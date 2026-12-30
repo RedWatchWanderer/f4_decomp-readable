@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x1416eb8a0
+// @f4 0x1416eb8a0  bsanimation/AnimationSpeedInformation.cpp:63
 namespace ns_AnimationSpeedContour_LoadBinary {
 // src: PC_PDB_2019 (BSFixedString: the pooled string entry, 8 bytes)
 class BSFixedString
@@ -248,7 +248,7 @@ bool AnimationSpeedContour::LoadBinary(NiBinaryStream& arStream, unsigned int au
 }
 }   // namespace ns_AnimationSpeedContour_LoadBinary
 
-// @f4 0x1416ebb00
+// @f4 0x1416ebb00  bsanimation/AnimationSpeedInformation.cpp:315
 namespace ns_AnimationSpeedInformation_LoadBinary {
 // src: PC_PDB_2019 0x1416ebb00
 
@@ -411,7 +411,7 @@ bool AnimationSpeedInformation::LoadBinary(NiBinaryStream& arStream)
 }
 }   // namespace ns_AnimationSpeedInformation_LoadBinary
 
-// @f4 0x1416ebe00
+// @f4 0x1416ebe00  bsanimation/AnimationSpeedInformation.cpp:474
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_SaveLoadBinaryHelpers_LoadContourArray {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -675,7 +675,7 @@ bool SaveLoadBinaryHelpers::LoadContourArray(NiBinaryStream& arStream, unsigned 
 }   // namespace ns_SaveLoadBinaryHelpers_LoadContourArray
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1416ec6d0
+// @f4 0x1416ec6d0  bscore/BSTObjectArena.h:195
 
 struct NamedStateEntry {
   explicit NamedStateEntry(const BSFixedString &value)
@@ -697,7 +697,7 @@ uint32_t AppendNamedStateEntry(void *owner, const BSFixedString &name) {
          1;
 }
 
-// @f4 0x1416eced0
+// @f4 0x1416eced0  bsanimation/AnimationSpeedInformation.cpp:410
 namespace ns_LoadStringHelper_BSFixedString {
 namespace MemoryManager
 {

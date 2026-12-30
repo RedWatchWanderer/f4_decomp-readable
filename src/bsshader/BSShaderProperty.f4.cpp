@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x1427bb950
+// @f4 0x1427bb950  bsshader/BSShaderProperty.cpp:157
 namespace ns_BSShaderProperty_ctor {
 class NiObjectNET;
 void NiObjectNET_ctor(NiObjectNET* object);
@@ -59,7 +59,7 @@ BSShaderProperty* BSShaderProperty::BSShaderProperty_ctor() {
 }
 }   // namespace ns_BSShaderProperty_ctor
 
-// @f4 0x1427bbb70
+// @f4 0x1427bbb70  bsshader/BSShaderProperty.cpp:657
 namespace ns_BSShaderProperty_RenderPassArray_Add {
 class BSShader;
 class BSGeometry;

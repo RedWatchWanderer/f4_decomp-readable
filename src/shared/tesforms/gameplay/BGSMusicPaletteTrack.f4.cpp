@@ -6,7 +6,7 @@
 #include "shared/TESCondition.h"
 #include "types/BSIMusicTrack.h"
 
-// @f4 0x1404b69c0
+// @f4 0x1404b69c0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:215
 
 // A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
 enum CHUNK_ID {
@@ -204,7 +204,7 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
     }
 }
 
-// @f4 0x1404b7010
+// @f4 0x1404b7010  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BSIMusicTrack {
 struct Ctx {
     int operator()(void* const& e, bool& remove) const {

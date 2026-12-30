@@ -19,7 +19,7 @@
 #include "types/IUIMessageData.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x14126d4e0
+// @f4 0x14126d4e0  game/interface/menus/FaderMenu.cpp:83
 namespace ns_FaderMenu_dtor {
 uint64_t BSTValueEventSource_FaderMenuDisplayState_dtor(uint64_t);
 uint64_t GameMenuBase_dtor(uint64_t);
@@ -90,7 +90,7 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
 }
 }   // namespace ns_FaderMenu_dtor
 
-// @f4 0x14126d580
+// @f4 0x14126d580  game/interface/menus/FaderMenu.cpp:126
 namespace ns_FaderMenu_ProcessMessage {
 
 namespace Scaleform {
@@ -327,7 +327,7 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_FaderMenu_ProcessMessage
 
-// @f4 0x14126d9b0
+// @f4 0x14126d9b0  game/interface/menus/FaderMenu.cpp:88
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void FaderMenu_MapCodeObjectFunctions(void* apArg1)
@@ -335,7 +335,7 @@ void FaderMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onFadeDone", 0);
 }
 
-// @f4 0x14126dab0
+// @f4 0x14126dab0  game/interface/menus/FaderMenu.cpp:36
 namespace ns_FaderMenu_FadeCallbackAccessor_dtor {
 // Reference-counted object (NiRefObject-style: virtual destructor first, count at +8).
 class IFadeDoneCallback
@@ -380,7 +380,7 @@ void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
 }
 }   // namespace ns_FaderMenu_FadeCallbackAccessor_dtor
 
-// @f4 0x14126db00
+// @f4 0x14126db00  game/interface/menus/FaderMenu.cpp:42
 namespace ns_FaderMenu_FadeCallbackAccessor_Set {
 struct IFadeDoneCallback {
     virtual void FUN_0000(int flag);
@@ -410,7 +410,7 @@ extern "C" void FaderMenu_FadeCallbackAccessor_Set(IFadeDoneCallback** self, IFa
 }
 }   // namespace ns_FaderMenu_FadeCallbackAccessor_Set
 
-// @f4 0x14126deb0
+// @f4 0x14126deb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FaderMenu_lambda_15a60b39_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -423,7 +423,7 @@ bool FaderMenu_lambda_15a60b39_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_FaderMenu_lambda_15a60b39_operator_call
 
-// @f4 0x14126df30
+// @f4 0x14126df30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FaderMenu_lambda_a305c010_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -436,7 +436,7 @@ bool FaderMenu_lambda_a305c010_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_FaderMenu_lambda_a305c010_operator_call
 
-// @f4 0x14126dfc0
+// @f4 0x14126dfc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FaderMenu_lambda_9b56ccc8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -463,7 +463,7 @@ bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_FaderMenu_lambda_9b56ccc8_operator_call
 
-// @f4 0x14126e010
+// @f4 0x14126e010  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -481,7 +481,7 @@ bool FaderMenu_lambda_9b56ccc8_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14126e090
+// @f4 0x14126e090  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FaderMenu_lambda_1f88eee2_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -494,7 +494,7 @@ bool FaderMenu_lambda_1f88eee2_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FaderMenu_lambda_1f88eee2_operator_call
 
-// @f4 0x14126e0b0
+// @f4 0x14126e0b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FaderMenu_lambda_1f88eee2_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -509,7 +509,7 @@ bool FaderMenu_lambda_1f88eee2_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_FaderMenu_lambda_1f88eee2_helper_func_cdecl
 
-// @f4 0x14126e0f0
+// @f4 0x14126e0f0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_FaderMenuDisplayState {
 struct Manager {
     char pad00[0x10];
@@ -541,7 +541,7 @@ void BSTGlobalEvent_Notify_FaderMenuDisplayState(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_FaderMenuDisplayState
 
-// @f4 0x14126e260
+// @f4 0x14126e260  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_ctor {
 extern "C" void* BSTValueEventSource_FaderMenuDisplayState_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
@@ -580,7 +580,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ctor
 
-// @f4 0x14126e2d0
+// @f4 0x14126e2d0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor {
 extern unsigned char g_pFaderMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -600,7 +600,7 @@ void* TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor(void* object, void* apfStati
 }
 }   // namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_ctor
 
-// @f4 0x14126e3e0
+// @f4 0x14126e3e0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_dtor {
 extern "C" void* BSTValueEventSource_FaderMenuDisplayState_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_FaderMenuDisplayState_vftable[];
@@ -668,7 +668,7 @@ EventSource::~EventSource()
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_dtor
 
-// @f4 0x14126e480
+// @f4 0x14126e480  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFadeDoneCallback {
@@ -704,7 +704,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_FaderMenu(const Smar
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_FaderMenu
 
-// @f4 0x14126e4c0
+// @f4 0x14126e4c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2 {
 struct IFadeDoneCallback
 {
@@ -833,7 +833,7 @@ void *FaderMenu::FaderMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_FaderMenu_scalar_deleting_dtor
 
-// @f4 0x14126e780
+// @f4 0x14126e780  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_ClearValue {
 extern "C" {
     void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
@@ -878,7 +878,7 @@ void Obj::LockedReset() {
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ClearValue
 
-// @f4 0x14126e900
+// @f4 0x14126e900  bscore/bstevent.h:207
 namespace ns_BSTEventSource_FaderMenuDisplayState_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1020,7 +1020,7 @@ void Unknown::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_FaderMenuDisplayState_Notify
 
-// @f4 0x14126ecc0
+// @f4 0x14126ecc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink {
 struct PointerArray
 {
@@ -1100,7 +1100,7 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(Regi
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink
 
-// @f4 0x14126ef30
+// @f4 0x14126ef30  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent {
 struct BSSpinLock;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
@@ -1176,7 +1176,7 @@ bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(con
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent
 
-// @f4 0x14126efc0
+// @f4 0x14126efc0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink {
 struct ListedObject;
 
@@ -1263,7 +1263,7 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink(Ob
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_UnregisterSink
 
-// @f4 0x142ac8860
+// @f4 0x142ac8860  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu();
@@ -1283,7 +1283,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu
 
-// @f4 0x142ac8890
+// @f4 0x142ac8890  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1292,7 +1292,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac88a0
+// @f4 0x142ac88a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1306,7 +1306,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac88f0
+// @f4 0x142ac88f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1318,7 +1318,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu
 
-// @f4 0x142ac8900
+// @f4 0x142ac8900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1330,7 +1330,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu
 
-// @f4 0x142ac8910
+// @f4 0x142ac8910  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FaderMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1339,7 +1339,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FaderMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FaderMenu, 0);
 }
 
-// @f4 0x142ac8980
+// @f4 0x142ac8980  game/interface/menus/FaderMenu.cpp:20
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);

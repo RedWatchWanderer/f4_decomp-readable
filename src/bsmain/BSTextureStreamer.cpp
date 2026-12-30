@@ -55,7 +55,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSTextureStreamer.h"
 
-// @f4 0x141caeb30
+// @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
 {
     uint64_t unk00;
@@ -72,7 +72,7 @@ extern "C" TargetStruct* BSTextureStreamer_ChunkDesc_ctor(TargetStruct* self)
     return self;
 }
 
-// @f4 0x141caeb50
+// @f4 0x141caeb50  bsmain/BSTextureStreamer.cpp:98
 namespace ns_BSTextureStreamer_ChunkDesc_ctor_2 {
 struct ChunkDesc
 {
@@ -95,13 +95,13 @@ extern "C" ChunkDesc* BSTextureStreamer_ChunkDesc_ctor_2(ChunkDesc* self, ChunkD
 }
 }   // namespace ns_BSTextureStreamer_ChunkDesc_ctor_2
 
-// @f4 0x141caeb80
+// @f4 0x141caeb80  bsmain/BSTextureStreamer.cpp:101
 // Does nothing (an empty override or callback).
 void BSTextureStreamer_ChunkDesc_dtor()
 {
 }
 
-// @f4 0x141caeb90
+// @f4 0x141caeb90  bsmain/BSTextureStreamer.cpp:104
 struct DataBlock
 {
     uint64_t unk00;
@@ -122,7 +122,7 @@ extern "C" DataBlock* BSTextureStreamer_ChunkDesc_operator_assign(DataBlock* sel
     return self;
 }
 
-// @f4 0x141caebc0
+// @f4 0x141caebc0  bsmain/BSTextureStreamer.cpp:117
 namespace ns_BSTextureStreamer_TextureDescHeader_ctor_ushort {
 // The four fields this routine writes, back to back with nothing between them: eight bytes, four bytes,
 // and two two-byte fields.
@@ -154,7 +154,7 @@ TextureDescHeader* BSTextureStreamer_TextureDescHeader_ctor_ushort(TextureDescHe
 }
 }   // namespace ns_BSTextureStreamer_TextureDescHeader_ctor_ushort
 
-// @f4 0x141caebe0
+// @f4 0x141caebe0  bsmain/BSTextureStreamer.cpp:125
 namespace ns_BSTextureStreamer_TextureDescHeader_ctor {
 struct Arg1;
 struct TextureDescHeader;
@@ -191,13 +191,13 @@ TextureDescHeader* BSTextureStreamer_TextureDescHeader_ctor(TextureDescHeader* a
 }
 }   // namespace ns_BSTextureStreamer_TextureDescHeader_ctor
 
-// @f4 0x141caec10
+// @f4 0x141caec10  bsmain/BSTextureStreamer.cpp:129
 // Does nothing (an empty override or callback).
 void BSTextureStreamer_TextureDescHeader_dtor()
 {
 }
 
-// @f4 0x141caec20
+// @f4 0x141caec20  bsmain/BSTextureStreamer.cpp:141
 struct BSTextureStreamer_TextureDescHeader_operator_assign_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -219,7 +219,7 @@ extern "C" BSTextureStreamer_TextureDescHeader_operator_assign_Struct* BSTexture
     return self;
 }
 
-// @f4 0x141caec60
+// @f4 0x141caec60  bsmain/BSTextureStreamer.cpp:133
 // Returns a pointer to data embedded in the object: the 16-bit relative
 // offset stored at +0xE is added to the object's base address.
 void* BSTextureStreamer_TextureDescHeader_QChunkA(void* obj)
@@ -227,7 +227,7 @@ void* BSTextureStreamer_TextureDescHeader_QChunkA(void* obj)
     return (char*)obj + *(uint16_t*)((char*)obj + 0xE);
 }
 
-// @f4 0x141caec70
+// @f4 0x141caec70  bsmain/BSTextureStreamer.cpp:137
 namespace ns_BSTextureStreamer_TextureDescHeader_QChunkA_2 {
 // An entry of a small record holder: the 16-bit field offsets from the
 // entry's base to its record buffer.
@@ -249,7 +249,7 @@ unsigned char* TextureDescHeader::QChunkA()
 }
 }   // namespace ns_BSTextureStreamer_TextureDescHeader_QChunkA_2
 
-// @f4 0x141caec80
+// @f4 0x141caec80  bsmain/BSTextureStreamer.cpp:149
 namespace ns_BSTextureStreamer_CopyChunkData {
 struct Entry
 {
@@ -292,7 +292,7 @@ void BSTextureStreamer_CopyChunkData(Block* arDest, Block* arSrc)
 }
 }   // namespace ns_BSTextureStreamer_CopyChunkData
 
-// @f4 0x141caece0
+// @f4 0x141caece0  bsmain/BSTextureStreamer.cpp:2533
 namespace ns_BSTextureStreamer_TextureModifyBatch_ctor {
 // name: vtable ??_7TextureModifyBatch@BSTextureStreamer@@6B@
 
@@ -318,7 +318,7 @@ BSTextureStreamer::TextureModifyBatch::TextureModifyBatch()
 }
 }   // namespace ns_BSTextureStreamer_TextureModifyBatch_ctor
 
-// @f4 0x141caed10
+// @f4 0x141caed10  bsmain/BSTextureStreamer.cpp:2535
 namespace ns_BSTextureStreamer_TextureModifyBatch_dtor {
 // The destructor of BSTextureStreamer::TextureModifyBatch: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -335,7 +335,7 @@ BSTextureStreamer::TextureModifyBatch::~TextureModifyBatch()
 }
 }   // namespace ns_BSTextureStreamer_TextureModifyBatch_dtor
 
-// @f4 0x141caed30
+// @f4 0x141caed30  bsmain/BSTextureStreamer.cpp:3414
 namespace ns_BSTextureStreamer_TextureModifyBatch_AllocRequest {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest(unsigned __int64);
@@ -346,7 +346,7 @@ void BSTextureStreamer_TextureModifyBatch_AllocRequest()
 }
 }   // namespace ns_BSTextureStreamer_TextureModifyBatch_AllocRequest
 
-// @f4 0x141caed50
+// @f4 0x141caed50  bsmain/BSTextureStreamer.cpp:3421
 namespace ns_BSTextureStreamer_CreateTextureModifyBatchNoLimit {
 // src: the import's mangled name
 class MemoryManager
@@ -424,7 +424,7 @@ namespace BSTextureStreamer
 }
 }   // namespace ns_BSTextureStreamer_CreateTextureModifyBatchNoLimit
 
-// @f4 0x141caedf0
+// @f4 0x141caedf0  bsmain/BSTextureStreamer.cpp:2538
 namespace ns_BSTextureStreamer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTextureStreamer_Manager_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
@@ -439,7 +439,7 @@ void BSTextureStreamer_InitSDM()
 }
 }   // namespace ns_BSTextureStreamer_InitSDM
 
-// @f4 0x141caee20
+// @f4 0x141caee20  bsmain/BSTextureStreamer.cpp:2543
 namespace ns_BSTextureStreamer_KillSDM {
 class Manager {
 public:
@@ -456,7 +456,7 @@ void BSTextureStreamer_KillSDM() {
 }
 }   // namespace ns_BSTextureStreamer_KillSDM
 
-// @f4 0x141caee50
+// @f4 0x141caee50  bsmain/BSTextureStreamer.cpp:2548
 namespace ns_BSTextureStreamer_RefreshFromSources {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_Refresh(void*);
@@ -467,7 +467,7 @@ void BSTextureStreamer_RefreshFromSources()
 }
 }   // namespace ns_BSTextureStreamer_RefreshFromSources
 
-// @f4 0x141caee70
+// @f4 0x141caee70  bsmain/BSTextureStreamer.cpp:2556
 namespace ns_BSTextureStreamer_GetDesc {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_GetDesc(void*, void*, void*);
@@ -478,7 +478,7 @@ void BSTextureStreamer_GetDesc(void* arID, void* arDesc)
 }
 }   // namespace ns_BSTextureStreamer_GetDesc
 
-// @f4 0x141caee90
+// @f4 0x141caee90  bsmain/BSTextureStreamer.cpp:2563
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_ExistsIn(void*, void*);
 
@@ -487,7 +487,7 @@ void BSTextureStreamer_ExistsIn(void* apArg1)
     BSTextureStreamer_Manager_ExistsIn(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, apArg1);
 }
 
-// @f4 0x141caeeb0
+// @f4 0x141caeeb0  bsmain/BSTextureStreamer.cpp:2586
 namespace ns_BSTextureStreamer_DemandLoadForHandle {
 // Forwards the call to the manager singleton.
 
@@ -504,7 +504,7 @@ void* BSTextureStreamer_DemandLoadForHandle(void* arHandle, void* apName, void* 
 }
 }   // namespace ns_BSTextureStreamer_DemandLoadForHandle
 
-// @f4 0x141caeef0
+// @f4 0x141caeef0  bsmain/BSTextureStreamer.cpp:2575
 namespace ns_BSTextureStreamer_RequestLoadForHandle {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_Request(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned int, unsigned char);
@@ -515,7 +515,7 @@ void BSTextureStreamer_RequestLoadForHandle(unsigned __int64 arHandle, unsigned 
 }
 }   // namespace ns_BSTextureStreamer_RequestLoadForHandle
 
-// @f4 0x141caef40
+// @f4 0x141caef40  bsmain/BSTextureStreamer.cpp:2599
 namespace ns_BSTextureStreamer_WaitForStreamedHandle {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_WaitForStreamedHandle(void*, void*);
@@ -526,7 +526,7 @@ void BSTextureStreamer_WaitForStreamedHandle(void* arHandle)
 }
 }   // namespace ns_BSTextureStreamer_WaitForStreamedHandle
 
-// @f4 0x141caef60
+// @f4 0x141caef60  bsmain/BSTextureStreamer.cpp:2592
 namespace ns_BSTextureStreamer_EscalateHandle {
 extern void *BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_EscalateHandle(void *global, void *object);
@@ -537,7 +537,7 @@ void BSTextureStreamer_EscalateHandle(void *arHandle) {
 }
 }   // namespace ns_BSTextureStreamer_EscalateHandle
 
-// @f4 0x141caef80
+// @f4 0x141caef80  bsmain/BSTextureStreamer.cpp:2605
 namespace ns_BSTextureStreamer_BeginBatch {
 struct Node {
     void* next;  // 00
@@ -557,7 +557,7 @@ void BSTextureStreamer_BeginBatch(TextureModifyBatch* arBatch)
 }
 }   // namespace ns_BSTextureStreamer_BeginBatch
 
-// @f4 0x141caefa0
+// @f4 0x141caefa0  bsmain/BSTextureStreamer.cpp:2614
 namespace ns_BSTextureStreamer_TryAddToBatch {
 class NiTexture;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;  // the global manager
@@ -572,7 +572,7 @@ void BSTextureStreamer_TryAddToBatch(void* arBatch, NiTexture* apTexture, void* 
 }
 }   // namespace ns_BSTextureStreamer_TryAddToBatch
 
-// @f4 0x141caefe0
+// @f4 0x141caefe0  bsmain/BSTextureStreamer.cpp:2623
 namespace ns_BSTextureStreamer_SubmitBatch {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* self, void* ptr);
@@ -599,7 +599,7 @@ extern "C" bool BSTextureStreamer_SubmitBatch(TextureModifyBatch* arBatch)
 }
 }   // namespace ns_BSTextureStreamer_SubmitBatch
 
-// @f4 0x141caf050
+// @f4 0x141caf050  bsmain/BSTextureStreamer.cpp:2629
 namespace ns_BSTextureStreamer_ReleaseBatch {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_ReleaseBatch(void*, void*);
@@ -610,7 +610,7 @@ void BSTextureStreamer_ReleaseBatch(void* arBatch)
 }
 }   // namespace ns_BSTextureStreamer_ReleaseBatch
 
-// @f4 0x141caf070
+// @f4 0x141caf070  bsmain/BSTextureStreamer.cpp:2640
 namespace ns_BSTextureStreamer_RequestLoadForArraySlice {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_RequestLoadForArraySlice(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
@@ -621,7 +621,7 @@ void BSTextureStreamer_RequestLoadForArraySlice(unsigned __int64 apTexture, unsi
 }
 }   // namespace ns_BSTextureStreamer_RequestLoadForArraySlice
 
-// @f4 0x141caf0d0
+// @f4 0x141caf0d0  bsmain/BSTextureStreamer.cpp:2658
 namespace ns_BSTextureStreamer_RequestPrefetch {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_RequestPrefetch(void*, void*, int, int);
@@ -632,7 +632,7 @@ void BSTextureStreamer_RequestPrefetch(void* arID, unsigned int auiMinLOD, unsig
 }
 }   // namespace ns_BSTextureStreamer_RequestPrefetch
 
-// @f4 0x141caf0f0
+// @f4 0x141caf0f0  bsmain/BSTextureStreamer.cpp:3219
 namespace ns_BSTextureStreamer_GetChunkUncompressedSizesFromStream {
 struct Stream;
 struct Arg2;
@@ -664,7 +664,7 @@ void BSTextureStreamer_GetChunkUncompressedSizesFromStream(Stream* arStream, Arg
 }
 }   // namespace ns_BSTextureStreamer_GetChunkUncompressedSizesFromStream
 
-// @f4 0x141caf110
+// @f4 0x141caf110  bsmain/BSTextureStreamer.cpp:3228
 namespace ns_BSTextureStreamer_GetAvailableMipsFromStream {
 struct Entry {
     char unk00[0x10];
@@ -689,7 +689,7 @@ void BSTextureStreamer_GetAvailableMipsFromStream(Stream* arStream, unsigned int
 }
 }   // namespace ns_BSTextureStreamer_GetAvailableMipsFromStream
 
-// @f4 0x141caf140
+// @f4 0x141caf140  bsmain/BSTextureStreamer.cpp:3237
 namespace ns_BSTextureStreamer_ReadMipsToTexture {
 struct Stream;
 
@@ -714,7 +714,7 @@ void Stream::BSTextureStreamer_ReadMipsToTexture(void* apDest)
 }
 }   // namespace ns_BSTextureStreamer_ReadMipsToTexture
 
-// @f4 0x141caf180
+// @f4 0x141caf180  bsmain/BSTextureStreamer.cpp:3255
 namespace ns_BSTextureStreamer_BeginMipIteration {
 // One 0x18-byte entry of the animation table.  src: reasoned name
 struct Entry {
@@ -767,20 +767,20 @@ bool BSTextureStreamer_BeginMipIteration(Stream* arStream, uint32_t* auiStartMip
 }
 }   // namespace ns_BSTextureStreamer_BeginMipIteration
 
-// @f4 0x141caf2a0
+// @f4 0x141caf2a0  bsmain/BSTextureStreamer.cpp:3311
 // Does nothing (an empty override or callback).
 void BSTextureStreamer_SetThreadAffinityEnabled()
 {
 }
 
-// @f4 0x141caf2b0
+// @f4 0x141caf2b0  bsmain/BSTextureStreamer.cpp:56
 // Always false (a trivial override).
 bool BSTextureStreamer_CanUseHardwareDecompression()
 {
     return false;
 }
 
-// @f4 0x141caf2c0
+// @f4 0x141caf2c0  bsmain/BSTextureStreamer.cpp:2666
 namespace ns_BSTextureStreamer_PreloadState_ReadMipsToTexture {
 namespace BSTextureStreamer {
 
@@ -872,7 +872,7 @@ bool PreloadState::ReadMipsToTexture(Stream& arStream, char* apDest)
 }
 }   // namespace ns_BSTextureStreamer_PreloadState_ReadMipsToTexture
 
-// @f4 0x141caf3f0
+// @f4 0x141caf3f0  bsmain/BSTextureStreamer.cpp:2721
 namespace ns_BSTextureStreamer_PreloadState_BeginMipIteration {
 struct Entry
 {
@@ -936,7 +936,7 @@ bool PreloadState::BSTextureStreamer_PreloadState_BeginMipIteration(Stream* arSt
 }
 }   // namespace ns_BSTextureStreamer_PreloadState_BeginMipIteration
 
-// @f4 0x141caf490
+// @f4 0x141caf490  bsmain/BSTextureStreamer.cpp:2751
 namespace ns_BSTextureStreamer_PreloadState_ReadNextMip {
 namespace BSTextureStreamer {
 
@@ -1060,7 +1060,7 @@ bool PreloadState::ReadNextMip(Stream& arStream, void* apDest, size_t auiDestSiz
 }  // namespace BSTextureStreamer
 }   // namespace ns_BSTextureStreamer_PreloadState_ReadNextMip
 
-// @f4 0x141caf6c0
+// @f4 0x141caf6c0  bsmain/BSTextureStreamer.cpp:2833
 namespace ns_BSTextureStreamer_PreloadState_SkipBytes {
 class BSEventFlag;
 
@@ -1180,7 +1180,7 @@ bool BSTextureStreamer::PreloadState::SkipBytes(Stream& arStream, unsigned __int
 }
 }   // namespace ns_BSTextureStreamer_PreloadState_SkipBytes
 
-// @f4 0x141caf820
+// @f4 0x141caf820  bsmain/BSTextureStreamer.cpp:2924
 namespace ns_BSTextureStreamer_ReadState_ReadMipsToTexture {
 struct Reader;
 struct ReaderMethods {
@@ -1312,7 +1312,7 @@ bool ReadState::BSTextureStreamer_ReadState_ReadMipsToTexture(Request &arStream,
 }
 }   // namespace ns_BSTextureStreamer_ReadState_ReadMipsToTexture
 
-// @f4 0x141cafb10
+// @f4 0x141cafb10  bsmain/BSTextureStreamer.cpp:3039
 namespace ns_BSTextureStreamer_ReadState_BeginMipIteration {
 // src: PC_PDB_2019 0x141cafb10
 
@@ -1439,7 +1439,7 @@ bool BSTextureStreamer::ReadState::BeginMipIteration(BSTextureStreamer::Stream& 
 }
 }   // namespace ns_BSTextureStreamer_ReadState_BeginMipIteration
 
-// @f4 0x141cafc10
+// @f4 0x141cafc10  bsmain/BSTextureStreamer.cpp:3070
 namespace ns_BSTextureStreamer_ReadState_ReadNextMip {
 // src: reasoned
 struct BSEventFlag;
@@ -1608,7 +1608,7 @@ bool BSTextureStreamer::ReadState::ReadNextMip(Stream& arStream, void* apDest, u
 }
 }   // namespace ns_BSTextureStreamer_ReadState_ReadNextMip
 
-// @f4 0x141cafde0
+// @f4 0x141cafde0  bsmain/BSTextureStreamer.cpp:3141
 namespace ns_BSTextureStreamer_ReadState_SkipBytes {
 // src: reasoned
 struct BSEventFlag;
@@ -1789,7 +1789,7 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
 }
 }   // namespace ns_BSTextureStreamer_ReadState_SkipBytes
 
-// @f4 0x141cb0030
+// @f4 0x141cb0030  bsmain/BSTextureStreamer.cpp:2880
 namespace ns_BSTextureStreamer_ReadState_StartNextFetch {
 class BSEventFlag;
 
@@ -1920,7 +1920,7 @@ void BSTextureStreamer::ReadState::StartNextFetch(BSTextureStreamer::Stream& arS
 }
 }   // namespace ns_BSTextureStreamer_ReadState_StartNextFetch
 
-// @f4 0x141cb0140
+// @f4 0x141cb0140  bsmain/BSTextureStreamer.cpp:601
 namespace ns_BSTextureStreamer_DecompressIntoShadowBuffer {
 struct Stream {
     void* unk00;
@@ -1958,7 +1958,7 @@ extern "C" bool BSTextureStreamer_DecompressIntoShadowBuffer(Stream* aStream)
 }
 }   // namespace ns_BSTextureStreamer_DecompressIntoShadowBuffer
 
-// @f4 0x141cb01c0
+// @f4 0x141cb01c0  bsmain/BSTextureStreamer.cpp:633
 namespace ns_BSTextureStreamer_DecompressThroughShadowBuffer {
 // src: PC_PDB_2019 0x141cb01c0
 
@@ -2034,7 +2034,7 @@ bool DecompressThroughShadowBuffer(Stream& aStream, char*& arpRealOut)
 } // namespace BSTextureStreamer
 }   // namespace ns_BSTextureStreamer_DecompressThroughShadowBuffer
 
-// @f4 0x141cb0300
+// @f4 0x141cb0300  bsmain/BSTextureStreamer.cpp:1577
 namespace ns_BSTextureStreamer_lambda_b4ccce7b_operator_call {
 struct BPTree;
 struct PagerCursor;
@@ -2061,7 +2061,7 @@ __int64 BSTextureStreamer_lambda_b4ccce7b_operator_call(PagerRemoveContext* self
 }
 }   // namespace ns_BSTextureStreamer_lambda_b4ccce7b_operator_call
 
-// @f4 0x141cb0590
+// @f4 0x141cb0590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTextureStreamer_lambda_7107e743_operator_call {
 struct Resource;
 struct ResourcePriorityQueue;
@@ -2094,7 +2094,7 @@ bool SetResourcePriority::BSTextureStreamer_lambda_7107e743_operator_call(Resour
 }
 }   // namespace ns_BSTextureStreamer_lambda_7107e743_operator_call
 
-// @f4 0x141cb0620
+// @f4 0x141cb0620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTextureStreamer_lambda_ef818c5b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -2107,7 +2107,7 @@ bool BSTextureStreamer_lambda_ef818c5b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTextureStreamer_lambda_ef818c5b_operator_call
 
-// @f4 0x141cb0640
+// @f4 0x141cb0640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTextureStreamer_lambda_ef818c5b_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -2122,7 +2122,7 @@ bool BSTextureStreamer_lambda_ef818c5b_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSTextureStreamer_lambda_ef818c5b_helper_func_cdecl
 
-// @f4 0x141cb0670
+// @f4 0x141cb0670  bscore/BSTObjectArena.h:169
 namespace ns_BSTObjectArena_Allocate_BSTextureStreamer {
 void* BSTObjectArena_Reserve_BSTextureStreamer(void* object, const unsigned char* key);
 void BSTextureStreamer_TextureRequest_ctor(void* entry, unsigned char key);
@@ -2137,7 +2137,7 @@ void BSTObjectArena_Allocate_BSTextureStreamer(void* object, const unsigned char
 }
 }   // namespace ns_BSTObjectArena_Allocate_BSTextureStreamer
 
-// @f4 0x141cb06d0
+// @f4 0x141cb06d0  bssystem/BSTBTreeFile.h:2070
 namespace ns_BSBTreeFile_PGFSEDL_ClearEach_BSTextureStreamer {
 
 namespace BSGraphics { struct TextureHeader; }
@@ -2186,7 +2186,7 @@ template void TexturePGFSEDL::ClearEach<BPTree<BSTextureStreamer::Pager, Texture
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_ClearEach_BSTextureStreamer
 
-// @f4 0x141cb0790
+// @f4 0x141cb0790  bssystem/BSTBTreeFile.h:1129
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSBTreeFile_BPTree_CursorClearEach_BSTextureStreamer {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2412,7 +2412,7 @@ void NativeTextureTree::CursorClearEach<NativeTextureTree::NOOPFunctor>(
 }   // namespace ns_BSBTreeFile_BPTree_CursorClearEach_BSTextureStreamer
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141cb09d0
+// @f4 0x141cb09d0  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629cb2bb {
 // src: PC_PDB_2019 0x141cb09d0 (BSResource::EntryDB<BSTextureDB::DBTraits>::DemandUserCreate)
 
@@ -2478,7 +2478,7 @@ bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629cb2bb(vo
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629cb2bb
 
-// @f4 0x141cb0c70
+// @f4 0x141cb0c70  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_BSResource {
 void BSTScatterTableBase_ForEachImpl_BSResource(void* self, void** value);
 
@@ -2489,7 +2489,7 @@ void BSTSetBase_ForEach_BSResource(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_BSResource
 
-// @f4 0x141cb0c90
+// @f4 0x141cb0c90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSResource {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -2645,7 +2645,7 @@ void ResourceIDSet::BSTScatterTableBase_ForEachImpl_BSResource<SetForEachConstSh
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSResource
 
-// @f4 0x141cb0d60
+// @f4 0x141cb0d60  bscore/bstintrusiverbtree.h:45
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt90(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -2675,7 +2675,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt90(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141cb0dd0
+// @f4 0x141cb0dd0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -2776,7 +2776,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight
 
-// @f4 0x141cb0f10
+// @f4 0x141cb0f10  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight {
 class TextureRequest;
 
@@ -2874,7 +2874,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_ui
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight
 
-// @f4 0x141cb1060
+// @f4 0x141cb1060  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -2975,7 +2975,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft
 
-// @f4 0x141cb11a0
+// @f4 0x141cb11a0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft {
 class TextureRequest;
 
@@ -3073,7 +3073,7 @@ bool RebalanceAfterRemove(TextureRequest*& arpTreeRoot, TextureRequest*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft
 
-// @f4 0x141cb13e0
+// @f4 0x141cb13e0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -3174,7 +3174,7 @@ bool FixupTaggedRBInsertLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, 
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight
 
-// @f4 0x141cb1530
+// @f4 0x141cb1530  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight {
 // src: PC_PDB_2019 0x141cb1530
 
@@ -3271,7 +3271,7 @@ bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* ap
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight
 
-// @f4 0x141cb1660
+// @f4 0x141cb1660  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -3372,7 +3372,7 @@ bool FixupTaggedRBInsertRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode,
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_RightLeft
 
-// @f4 0x141cb17b0
+// @f4 0x141cb17b0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft {
 // src: PC_PDB_2019 0x141cb17b0
 
@@ -3469,7 +3469,7 @@ bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* ap
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft
 
-// @f4 0x141cb18e0
+// @f4 0x141cb18e0  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight {
 struct TreeNode
 {
@@ -3520,7 +3520,7 @@ void FreeBlock::BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_LocalHeap_FreeBlock_uint64_FreeBlockAccess_LeftRight
 
-// @f4 0x141cb1950
+// @f4 0x141cb1950  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight {
 // Node of BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest, unsigned __int64,
 // BSTextureStreamer::TextureRequestAccess>.  // src: PDB 1.10.155
@@ -3566,7 +3566,7 @@ void BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRe
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight
 
-// @f4 0x141cb19f0
+// @f4 0x141cb19f0  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -3593,7 +3593,7 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 
-// @f4 0x141cb1a60
+// @f4 0x141cb1a60  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft {
 struct RBNode {
     char unk0[0x90];
@@ -3624,7 +3624,7 @@ void __fastcall LocalFn(RBNode** arpTreeRoot, RBNode* apNode) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_RightLeft
 
-// @f4 0x141cb1b00
+// @f4 0x141cb1b00  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSResource {
 struct ID {
     uint32_t file;
@@ -3707,7 +3707,7 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashV
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSResource
 
-// @f4 0x141cb1ca0
+// @f4 0x141cb1ca0  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 struct Table
 {
@@ -3734,7 +3734,7 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolic
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x141cb1d80
+// @f4 0x141cb1d80  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_BSTextureStreamer {
 // src: reasoned name
 struct Owner;
@@ -3778,7 +3778,7 @@ BlockWalker::BlockWalker(Owner* owner)
 }
 }   // namespace ns_BSBTreeFile_BPTree_ctor_BSTextureStreamer
 
-// @f4 0x141cb1df0
+// @f4 0x141cb1df0  bscore/BSTArray.inl:43
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -3798,7 +3798,7 @@ RecordArray* BSTArray_ctor_Stream(RecordArray* self)
     return self;
 }
 
-// @f4 0x141cb1fb0
+// @f4 0x141cb1fb0  bsmain/bstexturestreamertypes.h:135
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor {
 // BSFixedString copy constructor.  // src: PDB 1.10.155
 void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
@@ -3932,7 +3932,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_TextureRequest(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141cb20d0
+// @f4 0x141cb20d0  bscore/bstlocklessqueue.h:386
 namespace TextureStreaming {
 
 struct TextureEntry {
@@ -3974,7 +3974,7 @@ TextureEntryQueue::TextureEntryQueue() {
 
 }
 
-// @f4 0x141cb22e0
+// @f4 0x141cb22e0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_TextureRequest {
 namespace BSTextureStreamer {
 struct TextureHeaderDesc {
@@ -4075,7 +4075,7 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_TextureRequest
 
-// @f4 0x141cb24b0
+// @f4 0x141cb24b0  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_TextureEscalateRequest {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
@@ -4103,7 +4103,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_TextureEscalateRequest(
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_TextureEscalateRequest
 
-// @f4 0x141cb24f0
+// @f4 0x141cb24f0  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_TextureRequest {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
@@ -4131,7 +4131,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_TextureRequest()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_TextureRequest
 
-// @f4 0x141cb2580
+// @f4 0x141cb2580  bssystem/BSTBTreeFile.h:1244
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 struct Pair10 {
@@ -4152,7 +4152,7 @@ Cursor16::Cursor16() : depth140(0) {
     memset(vals, 0, sizeof(vals));
 }
 
-// @f4 0x141cb25f0
+// @f4 0x141cb25f0  bsmain/bstextureindex.h:85
 namespace ns_BSTextureIndex_Index_CursorWithEntry_ctor {
 extern "C" void BSBTreeFile_BPTree_Cursor_ctor_BSTextureStreamer(void* self);
 extern "C" void BSFixedString_ctor(void* self);
@@ -4208,7 +4208,7 @@ extern "C" Cls* BSTextureIndex_Index_CursorWithEntry_ctor(Cls* self)
 }
 }   // namespace ns_BSTextureIndex_Index_CursorWithEntry_ctor
 
-// @f4 0x141cb26c0
+// @f4 0x141cb26c0  bsmain/BSTextureStreamer.cpp:834
 namespace ns_BSTextureStreamer_LocalHeap_ctor {
 namespace BSTextureStreamer
 {
@@ -4257,7 +4257,7 @@ LocalHeap::LocalHeap()
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_ctor
 
-// @f4 0x141cb2a60
+// @f4 0x141cb2a60  bsmain/BSTextureStreamer.cpp:672
 void BSBTreeFile_MemoryPager_ctor(void*, void*, int);
 
 void* BSTextureStreamer_Pager_ctor(void* apArg1, void* apArg2)
@@ -4266,7 +4266,7 @@ void* BSTextureStreamer_Pager_ctor(void* apArg1, void* apArg2)
     return apArg1;
 }
 
-// @f4 0x141cb2a90
+// @f4 0x141cb2a90  bsmain/bstextureindex.h:125
 namespace ns_BSTextureIndex_Index_Reader_ctor {
 struct Arg1;
 struct Object;
@@ -4298,7 +4298,7 @@ Object* BSTextureIndex_Index_Reader_ctor(Object* apThis, Arg1* arIndex)
 }
 }   // namespace ns_BSTextureIndex_Index_Reader_ctor
 
-// @f4 0x141cb2b80
+// @f4 0x141cb2b80  bsmain/BSTextureStreamer.cpp:988
 namespace ns_BSTextureStreamer_TextureRequest_ctor {
 // src: PC_PDB_2019 0x141cb2b80
 class BSFixedString { public: BSFixedString(); const char* data; };
@@ -4352,7 +4352,7 @@ TextureRequest::TextureRequest(bool abQueueAllocated)
 }
 }   // namespace ns_BSTextureStreamer_TextureRequest_ctor
 
-// @f4 0x141cb2c90
+// @f4 0x141cb2c90  bsmain/BSTextureStreamer.cpp:1097
 namespace ns_BSTextureStreamer_Manager_UpdateContext_ctor {
 extern "C" void BSTextureStreamer_LocalHeap_ctor(void* self);
 extern "C" void* BSTextureStreamer_TextureModifyBatch_vftable;
@@ -4385,7 +4385,7 @@ extern "C" UpdateContext* BSTextureStreamer_Manager_UpdateContext_ctor(UpdateCon
 }
 }   // namespace ns_BSTextureStreamer_Manager_UpdateContext_ctor
 
-// @f4 0x141cb2cd0
+// @f4 0x141cb2cd0  bsmain/bstextureindex.h:105
 namespace ns_BSTextureIndex_Index_Writer_ctor {
 struct Arg1;
 struct Object;
@@ -4417,7 +4417,7 @@ Object* BSTextureIndex_Index_Writer_ctor(Object* apThis, Arg1* arIndex)
 }
 }   // namespace ns_BSTextureIndex_Index_Writer_ctor
 
-// @f4 0x141cb2d40
+// @f4 0x141cb2d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_Stream {
 struct RefCountedNode
 {
@@ -4472,7 +4472,7 @@ void BSTArray_dtor_Stream(ReferenceArrayOwner* owner)
 }
 }   // namespace ns_BSTArray_dtor_Stream
 
-// @f4 0x141cb2dd0
+// @f4 0x141cb2dd0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSTextureStreamer {
 struct QueueElem;
 extern void BSTextureStreamer_TextureRequest_dtor(QueueElem* elem);
@@ -4546,7 +4546,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 }
 }   // namespace ns_BSTObjectArena_dtor_BSTextureStreamer
 
-// @f4 0x141cb2f20
+// @f4 0x141cb2f20  bsmain/bstextureindex.h:215
 namespace ns_BSTextureIndex_Index_dtor {
 struct Object;
 
@@ -4647,7 +4647,7 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_TextureRequest(void* self)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_TextureRequest
 
-// @f4 0x141cb3520
+// @f4 0x141cb3520  bsmain/bstextureindex.h:127
 namespace ns_BSTextureIndex_Index_Reader_dtor {
 
 void BSReadWriteLock_UnlockRead(void* object);
@@ -4760,7 +4760,7 @@ void BSTextureStreamer_TextureModifyBatchNoLimit_dtor(TextureModifyBatchNoLimit*
 }
 }   // namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_dtor
 
-// @f4 0x141cb36f0
+// @f4 0x141cb36f0  bsmain/bstextureindex.h:107
 namespace ns_BSTextureIndex_Index_Writer_dtor {
 
 void BSReadWriteLock_UnlockWrite(void* object);
@@ -4801,7 +4801,7 @@ void BSTextureIndex_Index_Writer_dtor(Object* object)
 }
 }   // namespace ns_BSTextureIndex_Index_Writer_dtor
 
-// @f4 0x141cb3770
+// @f4 0x141cb3770  bsmain/bstexturestreamertypes.h:139
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign {
 // One 0x18-byte inline element of the record.  src: reasoned name
 struct Entry
@@ -4869,7 +4869,7 @@ Record* BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(Re
 }
 }   // namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign
 
-// @f4 0x141cb39f0
+// @f4 0x141cb39f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_b4ccce7b_operator_call {
 uint64_t BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(uint64_t, uint64_t, uint64_t);
 uint64_t BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer(uint64_t, uint64_t, uint64_t);
@@ -5326,7 +5326,7 @@ void* BSTextureStreamer_zlibStreamDetail_scalar_deleting_dtor(void** self, uint3
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_scalar_deleting_dtor
 
-// @f4 0x141cb3ed0
+// @f4 0x141cb3ed0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest {
 struct QueueItem;
 
@@ -5376,7 +5376,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(ConcurrentRing
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest
 
-// @f4 0x141cb3f90
+// @f4 0x141cb3f90  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest {
 struct LockFreeQueue {
     void* items[0x1000];
@@ -5463,7 +5463,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* a
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest
 
-// @f4 0x141cb4060
+// @f4 0x141cb4060  bsmain/bstextureindex.h:194
 namespace ns_BSTextureIndex_Index_AddDataFile {
 struct Stream { void* vtable; };
 struct FileID
@@ -5518,7 +5518,7 @@ void Index::AddDataFile(const SmartPtr* arspStream,
 }
 }   // namespace ns_BSTextureIndex_Index_AddDataFile
 
-// @f4 0x141cb4150
+// @f4 0x141cb4150  bsmain/BSTextureStreamer.cpp:3335
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_AllocRequest {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -5788,7 +5788,7 @@ BSTextureStreamer::TextureRequest* BSTextureStreamer::TextureModifyBatchNoLimit:
 }   // namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_AllocRequest
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141cb4380
+// @f4 0x141cb4380  bsmain/BSTextureStreamer.cpp:875
 namespace ns_BSTextureStreamer_LocalHeap_Allocate {
 class BSTextureStreamer
 {
@@ -5918,7 +5918,7 @@ void* BSTextureStreamer::LocalHeap::Allocate(unsigned int auiSize)
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_Allocate
 
-// @f4 0x141cb4900
+// @f4 0x141cb4900  bscore/BSTObjectArena.h:554
 // Position in a chunked buffer, paired with the buffer that owns it.
 struct ChunkCursor
 {
@@ -5959,7 +5959,7 @@ ChunkCursor ChunkReader::BSTObjectArena_Begin_BSTextureStreamer() const
     return current == start ? ChunkCursor(StartPosition(), 0) : ChunkCursor(owner ? current : 0, owner);
 }
 
-// @f4 0x141cb49b0
+// @f4 0x141cb49b0  bsmain/BSTextureStreamer.cpp:1341
 namespace ns_BSTextureStreamer_Manager_CalculateTotalSrcSize {
 namespace BSTextureStreamer
 {
@@ -6038,7 +6038,7 @@ namespace BSTextureStreamer
 }
 }   // namespace ns_BSTextureStreamer_Manager_CalculateTotalSrcSize
 
-// @f4 0x141cb4a90
+// @f4 0x141cb4a90  bsresource/BSResourceEntryDB.h:1744
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Cancel {
 struct RHandle {
     EntryNode* pEntry;
@@ -6087,13 +6087,13 @@ void EntryDB::Cancel(RHandle& arHandle) {
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Cancel
 
-// @f4 0x141cb4b00
+// @f4 0x141cb4b00  bsmain/BSTextureStreamer.h:76
 // Does nothing (an empty override or callback).
 void BSTextureStreamer_TextureModifyBatch_Cleanup()
 {
 }
 
-// @f4 0x141cb4b10
+// @f4 0x141cb4b10  bsmain/BSTextureStreamer.cpp:3374
 namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_Cleanup {
 // src: PC_PDB_2019 0x141cb4b10
 
@@ -6218,7 +6218,7 @@ void TextureModifyBatchNoLimit::Cleanup() {
 }
 }   // namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_Cleanup
 
-// @f4 0x141cb4c90
+// @f4 0x141cb4c90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Stream {
 namespace BSResource
 {
@@ -6292,7 +6292,7 @@ void BSTArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCou
 }
 }   // namespace ns_BSTArray_Clear_Stream
 
-// @f4 0x141cb4d30
+// @f4 0x141cb4d30  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSTextureStreamer {
 struct QueueElem;
 extern void BSTextureStreamer_TextureRequest_dtor(QueueElem* elem);
@@ -6368,7 +6368,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_BSTextureStreamer
 
-// @f4 0x141cb4e90
+// @f4 0x141cb4e90  bscore/BSTSmallIndexScatterTable.h:226
 namespace ns_BSTSmallIndexScatterTable_Clear_BSTextureIndex {
 extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
@@ -6409,7 +6409,7 @@ void BSTSmallIndexScatterTable_Clear_BSTextureIndex(Object* object, bool abFreeM
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Clear_BSTextureIndex
 
-// @f4 0x141cb4f00
+// @f4 0x141cb4f00  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest: clears the object's 0x200-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -6431,7 +6431,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest
 
-// @f4 0x141cb4f40
+// @f4 0x141cb4f40  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -6453,7 +6453,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest
 
-// @f4 0x141cb4f80
+// @f4 0x141cb4f80  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSTextureStreamer {
 extern "C" void BSTextureStreamer_TextureRequest_dtor(void* self);
 extern "C" void BSTObjectArena_RemoveHeadPage_BSTextureStreamer(void* self, uint8_t flag);
@@ -6477,7 +6477,7 @@ extern "C" void BSTObjectArena_ClearFront_BSTextureStreamer(Cls* self, uint8_t a
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTextureStreamer
 
-// @f4 0x141cb5000
+// @f4 0x141cb5000  bsmain/BSTextureStreamer.cpp:1214
 namespace ns_BSTextureStreamer_Manager_ConsumeRescheduleRequests {
 namespace BSTextureStreamer
 {
@@ -6528,7 +6528,7 @@ namespace BSTextureStreamer
 }
 }   // namespace ns_BSTextureStreamer_Manager_ConsumeRescheduleRequests
 
-// @f4 0x141cb5030
+// @f4 0x141cb5030  bsmain/BSTextureStreamer.cpp:1221
 namespace ns_BSTextureStreamer_Manager_ConsumeToSchedule {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -6735,7 +6735,7 @@ void Manager::ConsumeToSchedule(UpdateContext &arCtx) {
 }
 }   // namespace ns_BSTextureStreamer_Manager_ConsumeToSchedule
 
-// @f4 0x141cb53f0
+// @f4 0x141cb53f0  bssystem/BSTBTreeFile.h:1271
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
@@ -6745,7 +6745,7 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_BSTextureStreamer(uint64_t object, 
         BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer(object, source, value, context, count, flags);
 }
 
-// @f4 0x141cb5480
+// @f4 0x141cb5480  bssystem/BSTBTreeFile.h:859
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_BSTextureStreamer {
 // src: PC_PDB_2019 0x141cb5480
 
@@ -7166,7 +7166,7 @@ bool BPTree<BSTextureStreamer::Pager, PGFSEDL<BSTextureStreamer::NativeDesc<BSGr
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGetAt_BSTextureStreamer
 
-// @f4 0x141cb54e0
+// @f4 0x141cb54e0  bsmain/bstextureindex.h:144
 namespace ns_BSTextureIndex_Index_CursorGetAt {
 namespace BSResource {
 class Stream;
@@ -7303,7 +7303,7 @@ template <> bool TextureIndex::CursorGetAt(CursorWithEntry& cursor) const {
 }
 }   // namespace ns_BSTextureIndex_Index_CursorGetAt
 
-// @f4 0x141cb5540
+// @f4 0x141cb5540  bssystem/BSTBTreeFile.h:809
 namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer {
 struct ResourceNode
 {
@@ -7388,7 +7388,7 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(ResourcePath&
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer
 
-// @f4 0x141cb5640
+// @f4 0x141cb5640  bsmain/bstextureindex.h:150
 namespace ns_BSTextureIndex_Index_CursorInsert {
 uint64_t BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer(uint64_t);
 uint64_t BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
@@ -7401,7 +7401,7 @@ uint64_t BSTextureIndex_Index_CursorInsert(uint64_t self, uint64_t arWriter, uin
 }
 }   // namespace ns_BSTextureIndex_Index_CursorInsert
 
-// @f4 0x141cb5690
+// @f4 0x141cb5690  bssystem/BSTBTreeFile.h:1012
 namespace ns_BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer {
 // Source: disassembly of 0x141cb5690 + PC_PDB_2019 class layouts (BPTree, Cursor, PagePtr, PGFSEDL LeafNode,
 // NativeDesc, TextureDescHeader, TextureHeader, ChunkDesc, BSResource::ID/FileID, MemoryPager) and parameter names.
@@ -7574,7 +7574,7 @@ bool BSBTreeFile::BPTree<BSTextureStreamer::Pager, BSBTreeFile::PGFSEDL<BSTextur
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer
 
-// @f4 0x141cb5810
+// @f4 0x141cb5810  bsmain/bstextureindex.h:148
 namespace ns_BSTextureIndex_Index_CursorInsertAt {
 struct Arg1;
 
@@ -7597,7 +7597,7 @@ void BSTextureIndex_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* arWrite
 }
 }   // namespace ns_BSTextureIndex_Index_CursorInsertAt
 
-// @f4 0x141cb5840
+// @f4 0x141cb5840  bssystem/BSTBTreeFile.h:1339
 namespace ns_BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer {
 namespace BSResource {
     // src: PC_PDB_2019, member names describe the three components of a resource key.
@@ -7830,7 +7830,7 @@ namespace BSBTreeFile {
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertSplitNonRoot_BSTextureStreamer
 
-// @f4 0x141cb5bb0
+// @f4 0x141cb5bb0  bssystem/BSTBTreeFile.h:1077
 namespace ns_BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer {
 // Source: disassembly of 0x141cb5bb0 (and of 0x141cbae70 for TryRemoveAt) + PDB facts: pdb_function names/params,
 // pdb_class layouts of BPTree, Cursor, PageEntry, PGFSEDL LeafNode, NativeDesc, TextureDescHeader, TextureHeader,
@@ -8004,7 +8004,7 @@ bool TextureTree::CursorRemoveAt(Cursor& arCursor, BSTextureStreamer::NativeDesc
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorRemoveAt_BSTextureStreamer
 
-// @f4 0x141cb5d00
+// @f4 0x141cb5d00  bssystem/BSTBTreeFile.h:1296
 namespace ns_BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer {
 namespace BSResource
 {
@@ -8144,7 +8144,7 @@ bool BSBTreeFile::BPTree<
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorTrySiblingOverflow_BSTextureStreamer
 
-// @f4 0x141cb5db0
+// @f4 0x141cb5db0  bssystem/BSTBTreeFile.h:1426
 namespace ns_BSBTreeFile_BPTree_CursorUnderflow_BSTextureStreamer {
 namespace BSResource {
 struct ID {
@@ -8415,7 +8415,7 @@ template class BSBTreeFile::BPTree<BSTextureStreamer::Pager,
                                    16>;
 }   // namespace ns_BSBTreeFile_BPTree_CursorUnderflow_BSTextureStreamer
 
-// @f4 0x141cb60b0
+// @f4 0x141cb60b0  bsmain/BSTextureStreamer.cpp:916
 namespace ns_BSTextureStreamer_LocalHeap_Deallocate {
 struct LocalHeap;
 struct FreeBlock;
@@ -8512,7 +8512,7 @@ void LocalHeap::Deallocate(uint8_t* apBuffer)
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_Deallocate
 
-// @f4 0x141cb6200
+// @f4 0x141cb6200  bsmain/BSTextureStreamer.cpp:1293
 namespace ns_BSTextureStreamer_Manager_DecompressStreamedLoad {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -8729,7 +8729,7 @@ void Manager::DecompressStreamedLoad(TextureRequest *apReq) {
 }
 }   // namespace ns_BSTextureStreamer_Manager_DecompressStreamedLoad
 
-// @f4 0x141cb63e0
+// @f4 0x141cb63e0  bsmain/BSTextureStreamer.cpp:1902
 namespace ns_BSTextureStreamer_Manager_Demand {
 struct TextureResult
 {
@@ -8775,7 +8775,7 @@ bool BSTextureStreamer_Manager_Demand(void* self, void* arHandle, void* apName, 
 }
 }   // namespace ns_BSTextureStreamer_Manager_Demand
 
-// @f4 0x141cb64f0
+// @f4 0x141cb64f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Stream {
 struct RefCountedNode
 {
@@ -8818,7 +8818,7 @@ void BSTArray_DestructItems_Stream(ReferenceArrayOwner* owner, uint32_t aiStartI
 }
 }   // namespace ns_BSTArray_DestructItems_Stream
 
-// @f4 0x141cb65d0
+// @f4 0x141cb65d0  bsmain/BSTextureStreamer.cpp:1916
 namespace ns_BSTextureStreamer_Manager_EscalateHandle {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest(void* self);
 extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self, void* entry);
@@ -8854,7 +8854,7 @@ extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Manager* self, void** a
 }
 }   // namespace ns_BSTextureStreamer_Manager_EscalateHandle
 
-// @f4 0x141cb6840
+// @f4 0x141cb6840  bssystem/BSTBTreeFile.h:1798
 namespace ns_BSBTreeFile_PGFSEDL_GetAt_BSTextureStreamer {
 void BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(void* target, void* entry);
 
@@ -8879,7 +8879,7 @@ bool BSBTreeFile_PGFSEDL_GetAt_BSTextureStreamer(Table* apNode, unsigned int aui
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_GetAt_BSTextureStreamer
 
-// @f4 0x141cb6880
+// @f4 0x141cb6880  bsmain/bstextureindex.h:158
 namespace ns_BSTextureIndex_Index_GetDataFileAt {
 // Counted pointer whose count lives in the upper bits of the object's word at +0x0C.
 struct CountedPointer {
@@ -8914,7 +8914,7 @@ bool PointerArrayOwner::BSTextureIndex_Index_GetDataFileAt(CountedPointer& arspS
 }
 }   // namespace ns_BSTextureIndex_Index_GetDataFileAt
 
-// @f4 0x141cb68b0
+// @f4 0x141cb68b0  bsmain/bstextureindex.h:167
 namespace ns_BSTextureIndex_Index_GetDataFileIndex {
 namespace BSResource
 {
@@ -9012,7 +9012,7 @@ namespace BSTextureIndex
 }
 }   // namespace ns_BSTextureIndex_Index_GetDataFileIndex
 
-// @f4 0x141cb69b0
+// @f4 0x141cb69b0  bsmain/BSTextureStreamer.cpp:1591
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_Manager_GetDesc {
@@ -9584,7 +9584,7 @@ bool BSTextureStreamer::Manager::GetDesc(const BSResource::ID& arID, NativeDesc<
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141cb6d00
+// @f4 0x141cb6d00  bsmain/BSTextureStreamer.cpp:328
 namespace ns_BSTextureStreamer_zlibStreamDetail_GetTotalOut {
 struct zlibStreamDetail
 {
@@ -9607,7 +9607,7 @@ int BSTextureStreamer_zlibStreamDetail_GetTotalOut(const zlibStreamDetail* recor
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_GetTotalOut
 
-// @f4 0x141cb6d10
+// @f4 0x141cb6d10  bsmain/BSTextureStreamer.cpp:1961
 namespace ns_BSTextureStreamer_Manager_HandleLoadRequest {
 extern __declspec(thread) unsigned etMemContextS;
 namespace BSResource {
@@ -9772,7 +9772,7 @@ void Manager::HandleLoadRequest(TextureModifyBatch &arWaitQueue, LocalHeap &arHe
 } // namespace BSTextureStreamer
 }   // namespace ns_BSTextureStreamer_Manager_HandleLoadRequest
 
-// @f4 0x141cb6f50
+// @f4 0x141cb6f50  bsmain/BSTextureStreamer.cpp:2212
 namespace ns_BSTextureStreamer_Manager_HandleLoadToArraySliceRequest {
 namespace BSTextureStreamer
 {
@@ -9911,7 +9911,7 @@ void BSTextureStreamer::Manager::HandleLoadToArraySliceRequest(
 }
 }   // namespace ns_BSTextureStreamer_Manager_HandleLoadToArraySliceRequest
 
-// @f4 0x141cb7100
+// @f4 0x141cb7100  bsmain/BSTextureStreamer.cpp:2031
 namespace ns_BSTextureStreamer_Manager_HandleModifyRequest {
 extern __declspec(thread) unsigned etMemContextS;
 namespace BSResource {
@@ -10106,7 +10106,7 @@ release:
 }
 }   // namespace ns_BSTextureStreamer_Manager_HandleModifyRequest
 
-// @f4 0x141cb7530
+// @f4 0x141cb7530  bsmain/BSTextureStreamer.cpp:343
 namespace ns_BSTextureStreamer_zlibStreamDetail_Inflate {
 unsigned int inflate(void* lock, unsigned int mode);
 
@@ -10123,7 +10123,7 @@ bool BSTextureStreamer_zlibStreamDetail_Inflate(zlibStreamDetail* object)
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_Inflate
 
-// @f4 0x141cb7550
+// @f4 0x141cb7550  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSTextureStreamer {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTextureStreamer_Manager_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
@@ -10138,7 +10138,7 @@ void BSTSingletonSDM_InitSDM_BSTextureStreamer()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTextureStreamer
 
-// @f4 0x141cb7580
+// @f4 0x141cb7580  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTextureStreamer {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTextureStreamer_Manager_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
@@ -10153,7 +10153,7 @@ void BSTSingletonSDMBase_InitSDM_BSTextureStreamer()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTextureStreamer
 
-// @f4 0x141cb75c0
+// @f4 0x141cb75c0  bsmain/BSTextureStreamer.cpp:303
 namespace ns_BSTextureStreamer_zlibStreamDetail_InitStream {
 struct zlibStreamDetail;
 
@@ -10177,7 +10177,7 @@ unsigned char BSTextureStreamer_zlibStreamDetail_InitStream(zlibStreamDetail* ap
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_InitStream
 
-// @f4 0x141cb7630
+// @f4 0x141cb7630  bsmain/BSTextureStreamer.cpp:287
 namespace ns_BSTextureStreamer_zlibStreamDetail_InputAvailable {
 struct zlibStreamDetail
 {
@@ -10194,7 +10194,7 @@ bool zlibStreamDetail::BSTextureStreamer_zlibStreamDetail_InputAvailable() const
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_InputAvailable
 
-// @f4 0x141cb7640
+// @f4 0x141cb7640  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_LocalHeap {
 namespace BSTextureStreamer {
 struct LocalHeap {
@@ -10298,7 +10298,7 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_LocalHeap
 
-// @f4 0x141cb7780
+// @f4 0x141cb7780  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_TextureRequest {
 // src: PC_PDB_2019 0x141cb7780
 
@@ -10437,7 +10437,7 @@ template void BSTIntrusiveRBTree<BSTextureStreamer::TextureRequest, unsigned __i
     BSTextureStreamer::TextureRequest*& arpCurrent);
 }   // namespace ns_BSTIntrusiveRBTree_Insert_TextureRequest
 
-// @f4 0x141cb7930
+// @f4 0x141cb7930  bsmain/BSTextureStreamer.cpp:756
 uint64_t BSTIntrusiveRBTree_Insert_LocalHeap(uint64_t, uint64_t, uint64_t);
 
 uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(uint64_t self, uint64_t apFreeBlock)
@@ -10463,7 +10463,7 @@ uint64_t BSTextureStreamer_LocalHeap_InsertFreeBlock(uint64_t self, uint64_t apF
     return value7;
 }
 
-// @f4 0x141cb7b80
+// @f4 0x141cb7b80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTextureStreamer {
 // BSTextureStreamer::Manager: the singleton object (destroyed through its virtual destructor).
 class Manager {
@@ -10489,7 +10489,7 @@ void BSTextureStreamer_ManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTextureStreamer
 
-// @f4 0x141cb7bb0
+// @f4 0x141cb7bb0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTextureStreamer {
 // BSTextureStreamer::Manager: the singleton object (destroyed through its virtual destructor).
 class Manager {
@@ -10515,7 +10515,7 @@ void BSTextureStreamer_ManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTextureStreamer
 
-// @f4 0x141cb7be0
+// @f4 0x141cb7be0  bsmain/BSTextureStreamer.cpp:1733
 namespace ns_BSTextureStreamer_Manager_LoadChunks_TextureRequest {
 struct TextureRequest
 {
@@ -10547,7 +10547,7 @@ void BSTextureStreamer_Manager_LoadChunks_TextureRequest(Handler* handler, Textu
 }
 }   // namespace ns_BSTextureStreamer_Manager_LoadChunks_TextureRequest
 
-// @f4 0x141cb8040
+// @f4 0x141cb8040  bssystem/BSTBTreeFile.h:2088
 namespace ns_BSBTreeFile_PGFSEDL_MoveToNode_BSTextureStreamer {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -10562,7 +10562,7 @@ extern "C" void BSBTreeFile_PGFSEDL_MoveToNode_BSTextureStreamer(void* apDest, u
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_MoveToNode_BSTextureStreamer
 
-// @f4 0x141cb8090
+// @f4 0x141cb8090  bssystem/BSTBTreeFile.h:1619
 namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer {
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
@@ -10578,7 +10578,7 @@ uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t ar
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer
 
-// @f4 0x141cb80c0
+// @f4 0x141cb80c0  bssystem/BSTBTreeFile.h:1633
 namespace ns_BSBTreeFile_BPTree_NewRoot_BSTextureStreamer {
 struct Object;
 struct Local20;
@@ -10654,7 +10654,7 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(Object* apThis, ID* arKey, uns
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewRoot_BSTextureStreamer
 
-// @f4 0x141cb8160
+// @f4 0x141cb8160  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest {
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
@@ -10699,7 +10699,7 @@ void* RingQueuePop(RingQueue* q)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest
 
-// @f4 0x141cb8210
+// @f4 0x141cb8210  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest {
 struct LockFreeQueue {
     void* items[0x1000];
@@ -10771,7 +10771,7 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest() {
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest
 
-// @f4 0x141cb82d0
+// @f4 0x141cb82d0  bsmain/bstextureindex.h:206
 namespace ns_BSTextureIndex_Index_OnClearRegistry {
 
 class BSAutoWriteLock {
@@ -10910,7 +10910,7 @@ void BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>:
 }
 }   // namespace ns_BSTextureIndex_Index_OnClearRegistry
 
-// @f4 0x141cb8480
+// @f4 0x141cb8480  bsmain/BSTextureStreamer.cpp:1878
 namespace ns_BSTextureStreamer_Manager_PostLoadChunks {
 class NiTexture;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -10929,7 +10929,7 @@ extern "C" void BSTextureStreamer_Manager_PostLoadChunks(void* rcx, void* arHand
 }
 }   // namespace ns_BSTextureStreamer_Manager_PostLoadChunks
 
-// @f4 0x141cb84d0
+// @f4 0x141cb84d0  bsmain/BSTextureStreamer.cpp:1562
 namespace ns_BSTextureStreamer_Manager_ProcessEvent_ClearRegistryEvent {
 struct ResourceRepository;
 struct CriticalSection;
@@ -10971,7 +10971,7 @@ int BSTextureStreamer_Manager_ProcessEvent_Archive2(ResourceRepository* reposito
 }
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_ClearRegistryEvent
 
-// @f4 0x141cb8520
+// @f4 0x141cb8520  bsmain/BSTextureStreamer.cpp:1501
 namespace ns_BSTextureStreamer_Manager_ProcessEvent_NameFoundEvent {
 struct ID
 {
@@ -11048,7 +11048,7 @@ uint32_t Manager::BSTextureStreamer_Manager_ProcessEvent_NameFoundEvent(const Na
 }
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_NameFoundEvent
 
-// @f4 0x141cb8ff0
+// @f4 0x141cb8ff0  bsmain/BSTextureStreamer.cpp:2482
 namespace ns_BSTextureStreamer_Manager_ReleaseBatch {
 struct NiTexture
 {
@@ -11098,7 +11098,7 @@ void BSTextureStreamer_Manager_ReleaseBatch(Processor* self, TextureModifyBatch*
 }
 }   // namespace ns_BSTextureStreamer_Manager_ReleaseBatch
 
-// @f4 0x141cb9070
+// @f4 0x141cb9070  bsmain/BSTextureStreamer.cpp:1155
 namespace ns_BSTextureStreamer_Manager_ReleaseRequest {
 struct NiRefObject {
     virtual void s0();
@@ -11168,7 +11168,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
 }
 }   // namespace ns_BSTextureStreamer_Manager_ReleaseRequest
 
-// @f4 0x141cb9170
+// @f4 0x141cb9170  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_LocalHeap {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -11313,7 +11313,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_LocalHeap
 
-// @f4 0x141cb9310
+// @f4 0x141cb9310  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_TextureRequest {
 struct Node;
 extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSTextureStreamer_TextureRequest_uint64_TextureRequestAccess_LeftRight(Node** root, Node** fixNode, Node** fixParent);
@@ -11432,7 +11432,7 @@ void UnlinkRBNode(Node* z) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_TextureRequest
 
-// @f4 0x141cb9510
+// @f4 0x141cb9510  bssystem/BSTBTreeFile.h:621
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt {
 struct Object;
 
@@ -11453,7 +11453,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt
 
-// @f4 0x141cb9540
+// @f4 0x141cb9540  bsmain/BSTextureStreamer.cpp:779
 namespace ns_BSTextureStreamer_LocalHeap_RemoveFreeBlock {
 struct TaggedRBNode {
     uint64_t flags;
@@ -11517,7 +11517,7 @@ void remove_node(TaggedRBTree* tree, TaggedRBNode* apFreeBlock) {
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_RemoveFreeBlock
 
-// @f4 0x141cb9660
+// @f4 0x141cb9660  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTextureStreamer {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
@@ -11554,7 +11554,7 @@ void BSTObjectArena_RemoveHeadPage_BSTextureStreamer(Queue* q, bool abFreeMemory
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTextureStreamer
 
-// @f4 0x141cb9c60
+// @f4 0x141cb9c60  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSTextureStreamer {
 extern "C" uint8_t* BSTObjectArenaHeapAlloc_Allocate(void* alloc, uint32_t sz);
 
@@ -11586,7 +11586,7 @@ void* BSTObjectArena_Reserve_BSTextureStreamer(uint8_t* pool)
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTextureStreamer
 
-// @f4 0x141cb9d00
+// @f4 0x141cb9d00  bsmain/BSTextureStreamer.cpp:319
 int inflateReset_2(void* p);
 
 bool BSTextureStreamer_zlibStreamDetail_Reset(char* self)
@@ -11594,7 +11594,7 @@ bool BSTextureStreamer_zlibStreamDetail_Reset(char* self)
     return inflateReset_2(self + 0x10) == 0;
 }
 
-// @f4 0x141cb9d30
+// @f4 0x141cb9d30  bsmain/BSTextureStreamer.cpp:1133
 namespace ns_BSTextureStreamer_Manager_Schedule {
 struct TextureRequest
 {
@@ -11637,7 +11637,7 @@ void Manager::Schedule(TextureRequest* apReq)
 }
 }   // namespace ns_BSTextureStreamer_Manager_Schedule
 
-// @f4 0x141cb9db0
+// @f4 0x141cb9db0  bsmain/BSTextureStreamer.cpp:1202
 namespace ns_BSTextureStreamer_Manager_ScheduleList {
 void BSTIntrusiveRBTree_Insert_TextureRequest(uint64_t, uint64_t, uint64_t);
 
@@ -11686,7 +11686,7 @@ void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
 }
 }   // namespace ns_BSTextureStreamer_Manager_ScheduleList
 
-// @f4 0x141cb9ee0
+// @f4 0x141cb9ee0  bssystem/BSTBTreeFile.h:1770
 namespace ns_BSBTreeFile_PGFSEDL_Search_BSTextureStreamer {
 // src: PC_PDB_2019 0x141cb9ee0
 
@@ -12016,7 +12016,7 @@ bool PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResourc
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Search_BSTextureStreamer
 
-// @f4 0x141cba000
+// @f4 0x141cba000  bsmain/BSTextureStreamer.cpp:256
 namespace ns_BSTextureStreamer_zlibStreamDetail_SetAllocators {
 struct zlibStreamDetail;
 
@@ -12036,7 +12036,7 @@ void BSTextureStreamer_zlibStreamDetail_SetAllocators(zlibStreamDetail* apThis, 
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_SetAllocators
 
-// @f4 0x141cba020
+// @f4 0x141cba020  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource {
 // An owner of the hash table the lookup runs against.  src: reasoned name
 struct TableOwner {
@@ -12066,7 +12066,7 @@ bool TableOwner_InsertOrFind(TableOwner* owner, const void* aKey, void* aValue)
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSResource
 
-// @f4 0x141cba0d0
+// @f4 0x141cba0d0  bsmain/BSTextureStreamer.cpp:273
 namespace ns_BSTextureStreamer_zlibStreamDetail_SetAvailableIn {
 struct zlibStreamDetail
 {
@@ -12081,7 +12081,7 @@ void BSTextureStreamer_zlibStreamDetail_SetAvailableIn(zlibStreamDetail* object,
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_SetAvailableIn
 
-// @f4 0x141cba0e0
+// @f4 0x141cba0e0  bsmain/BSTextureStreamer.cpp:555
 namespace ns_BSTextureStreamer_Stream_SetAvailableOut {
 struct StreamDetailI
 {
@@ -12106,7 +12106,7 @@ void Stream::BSTextureStreamer_Stream_SetAvailableOut()
 }
 }   // namespace ns_BSTextureStreamer_Stream_SetAvailableOut
 
-// @f4 0x141cba0f0
+// @f4 0x141cba0f0  bsmain/BSTextureStreamer.cpp:280
 namespace ns_BSTextureStreamer_zlibStreamDetail_SetAvailableOut {
 struct zlibStreamDetail
 {
@@ -12128,7 +12128,7 @@ void BSTextureStreamer_zlibStreamDetail_SetAvailableOut(zlibStreamDetail* record
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_SetAvailableOut
 
-// @f4 0x141cba100
+// @f4 0x141cba100  bsmain/BSTextureStreamer.cpp:722
 // Sets or clears the low bit of the object's flag word.
 struct FlagOwner
 {
@@ -12144,7 +12144,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(FlagOwner* owner, bool
         owner->flags &= ~1ULL;
 }
 
-// @f4 0x141cba110
+// @f4 0x141cba110  bsmain/BSTextureStreamer.cpp:1033
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt90Mask1(uint64_t* fields, bool enabled) {
     if (enabled) {
@@ -12154,7 +12154,7 @@ void SetQwordBitAt90Mask1(uint64_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x141cba130
+// @f4 0x141cba130  bsmain/BSTextureStreamer.cpp:535
 namespace ns_BSTextureStreamer_Stream_SetInputBuffer {
 struct StreamDetailI
 {
@@ -12181,7 +12181,7 @@ void Stream::BSTextureStreamer_Stream_SetInputBuffer()
 }
 }   // namespace ns_BSTextureStreamer_Stream_SetInputBuffer
 
-// @f4 0x141cba140
+// @f4 0x141cba140  bsmain/BSTextureStreamer.cpp:295
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
 void BSTextureStreamer_zlibStreamDetail_SetInputBuffer(void* self, void* apBuffer, void* a3, void* a4)
@@ -12189,7 +12189,7 @@ void BSTextureStreamer_zlibStreamDetail_SetInputBuffer(void* self, void* apBuffe
     *(void**)((char*)self + 0x10) = apBuffer;
 }
 
-// @f4 0x141cba150
+// @f4 0x141cba150  bsmain/BSTextureStreamer.cpp:738
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
 void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* self, void* apChild, void* a3, void* a4)
@@ -12197,7 +12197,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* self, void* 
     *(void**)((char*)self + 0x10) = apChild;
 }
 
-// @f4 0x141cba160
+// @f4 0x141cba160  bsmain/BSTextureStreamer.cpp:1049
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild {
 struct TextureRequest {
     char m_pad_0x0[0x98];
@@ -12207,7 +12207,7 @@ struct TextureRequest {
 void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, void* apChild) { apReq->pRight = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild
 
-// @f4 0x141cba170
+// @f4 0x141cba170  bscore/bstintrusiverbtree.h:30
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
 void BSTIntrusiveRBTree_LeftRight_SetOtherSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
@@ -12215,7 +12215,7 @@ void BSTIntrusiveRBTree_LeftRight_SetOtherSide_LocalHeap(void* self, void* apChi
     *(void**)((char*)self + 0x18) = apChild;
 }
 
-// @f4 0x141cba180
+// @f4 0x141cba180  bscore/bstintrusiverbtree.h:30
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_TextureRequest {
 struct TextureRequest {
     char m_pad_0x0[0xa0];
@@ -12225,7 +12225,7 @@ struct TextureRequest {
 void BSTIntrusiveRBTree_LeftRight_SetOtherSide_TextureRequest(TextureRequest* apParent, void* apChild) { apParent->pLeft = apChild; }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_TextureRequest
 
-// @f4 0x141cba190
+// @f4 0x141cba190  bscore/bstintrusiverbtree.h:38
 // mov qword ptr [rcx + 0x10], rdx. // src: reasoned name
 
 void BSTIntrusiveRBTree_RightLeft_SetOtherSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
@@ -12233,7 +12233,7 @@ void BSTIntrusiveRBTree_RightLeft_SetOtherSide_LocalHeap(void* self, void* apChi
     *(void**)((char*)self + 0x10) = apChild;
 }
 
-// @f4 0x141cba1a0
+// @f4 0x141cba1a0  bscore/bstintrusiverbtree.h:38
 namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_TextureRequest {
 struct TextureRequest {
     char m_pad_0x0[0x98];
@@ -12243,7 +12243,7 @@ struct TextureRequest {
 void BSTIntrusiveRBTree_RightLeft_SetOtherSide_TextureRequest(TextureRequest* apParent, void* apChild) { apParent->m_value = apChild; }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_TextureRequest
 
-// @f4 0x141cba1b0
+// @f4 0x141cba1b0  bsmain/BSTextureStreamer.cpp:540
 namespace ns_BSTextureStreamer_Stream_SetOutputBuffer {
 struct StreamDetailI
 {
@@ -12275,7 +12275,7 @@ void Stream::BSTextureStreamer_Stream_SetOutputBuffer()
 }
 }   // namespace ns_BSTextureStreamer_Stream_SetOutputBuffer
 
-// @f4 0x141cba1c0
+// @f4 0x141cba1c0  bsmain/BSTextureStreamer.cpp:335
 // mov qword ptr [rcx + 0x20], rdx. // src: reasoned name
 
 void BSTextureStreamer_zlibStreamDetail_SetOutputBuffer(void* self, void* apBuffer, void* a3, void* a4)
@@ -12283,7 +12283,7 @@ void BSTextureStreamer_zlibStreamDetail_SetOutputBuffer(void* self, void* apBuff
     *(void**)((char*)self + 0x20) = apBuffer;
 }
 
-// @f4 0x141cba1d0
+// @f4 0x141cba1d0  bsmain/BSTextureStreamer.cpp:728
 namespace ns_BSTextureStreamer_LocalHeap_FreeBlockAccess_SetParent {
 struct FreeBlock;
 
@@ -12300,7 +12300,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetParent(FreeBlock* apBlock, u
 }
 }   // namespace ns_BSTextureStreamer_LocalHeap_FreeBlockAccess_SetParent
 
-// @f4 0x141cba1e0
+// @f4 0x141cba1e0  bsmain/BSTextureStreamer.cpp:1039
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetParent {
 struct TextureRequest;
 
@@ -12317,7 +12317,7 @@ void BSTextureStreamer_TextureRequestAccess_SetParent(TextureRequest* apReq, uns
 }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetParent
 
-// @f4 0x141cba1f0
+// @f4 0x141cba1f0  bsmain/BSTextureStreamer.cpp:724
 void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRed(void *object, uint8_t value) {
   uint64_t *flags =
       reinterpret_cast<uint64_t *>(static_cast<char *>(object) + 0x38);
@@ -12328,7 +12328,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRed(void *object, uint8_t va
   }
 }
 
-// @f4 0x141cba200
+// @f4 0x141cba200  bsmain/BSTextureStreamer.cpp:1035
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRed {
 struct TextureRequest {
     char unk00[0x90];
@@ -12346,7 +12346,7 @@ void BSTextureStreamer_TextureRequestAccess_SetRed(TextureRequest* apReq, bool a
 }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRed
 
-// @f4 0x141cba220
+// @f4 0x141cba220  bsmain/BSTextureStreamer.cpp:740
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
 void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* self, void* apChild, void* a3, void* a4)
@@ -12354,7 +12354,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* self, void*
     *(void**)((char*)self + 0x18) = apChild;
 }
 
-// @f4 0x141cba230
+// @f4 0x141cba230  bsmain/BSTextureStreamer.cpp:1051
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild {
 struct TextureRequest {
     char m_pad_0x0[0xa0];
@@ -12364,7 +12364,7 @@ struct TextureRequest {
 void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq, void* apChild) { apReq->ppRoot = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild
 
-// @f4 0x141cba240
+// @f4 0x141cba240  bsmain/BSTextureStreamer.cpp:744
 // mov qword ptr [rcx + 0x20], rdx. // src: reasoned name
 
 void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* self, void* appRoot, void* a3, void* a4)
@@ -12372,7 +12372,7 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* self, void* ap
     *(void**)((char*)self + 0x20) = appRoot;
 }
 
-// @f4 0x141cba250
+// @f4 0x141cba250  bsmain/BSTextureStreamer.cpp:1055
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr {
 struct TextureRequest {
     char m_pad_0x0[0xa8];
@@ -12382,13 +12382,13 @@ struct TextureRequest {
 void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, void* appRoot) { apReq->pLeft = appRoot; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr
 
-// @f4 0x141cba260
+// @f4 0x141cba260  bsmain/BSTextureStreamer.cpp:504
 void BSTextureStreamer_Stream_SetStreamDetail(__int64* destination, __int64 value)
 {
     *destination = value;
 }
 
-// @f4 0x141cba270
+// @f4 0x141cba270  bscore/bstintrusiverbtree.h:29
 struct ObjectWithWritablePointer10 {
   void *unk00;
   void *unk08;
@@ -12399,7 +12399,7 @@ void BSTIntrusiveRBTree_LeftRight_SetThisSide_LocalHeap(ObjectWithWritablePointe
   object->pointer10 = value;
 }
 
-// @f4 0x141cba280
+// @f4 0x141cba280  bscore/bstintrusiverbtree.h:29
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetThisSide_TextureRequest {
 struct TextureRequest {
     char m_pad_0x0[0x98];
@@ -12409,7 +12409,7 @@ struct TextureRequest {
 void BSTIntrusiveRBTree_LeftRight_SetThisSide_TextureRequest(TextureRequest* apParent, void* apChild) { apParent->pRight = apChild; }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetThisSide_TextureRequest
 
-// @f4 0x141cba290
+// @f4 0x141cba290  bscore/bstintrusiverbtree.h:37
 // mov qword ptr [rcx + 0x18], rdx. // src: reasoned name
 
 void BSTIntrusiveRBTree_RightLeft_SetThisSide_LocalHeap(void* self, void* apChild, void* a3, void* a4)
@@ -12417,7 +12417,7 @@ void BSTIntrusiveRBTree_RightLeft_SetThisSide_LocalHeap(void* self, void* apChil
     *(void**)((char*)self + 0x18) = apChild;
 }
 
-// @f4 0x141cba2a0
+// @f4 0x141cba2a0  bscore/bstintrusiverbtree.h:37
 namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_TextureRequest {
 struct TextureRequest {
     char m_pad_0x0[0xa0];
@@ -12427,7 +12427,7 @@ struct TextureRequest {
 void BSTIntrusiveRBTree_RightLeft_SetThisSide_TextureRequest(TextureRequest* apParent, void* apChild) { apParent->m_value = apChild; }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_TextureRequest
 
-// @f4 0x141cba2b0
+// @f4 0x141cba2b0  bsmain/BSTextureStreamer.cpp:545
 namespace ns_BSTextureStreamer_Stream_SetTotalOut {
 struct StreamDetailI
 {
@@ -12450,7 +12450,7 @@ void Stream::BSTextureStreamer_Stream_SetTotalOut()
 }
 }   // namespace ns_BSTextureStreamer_Stream_SetTotalOut
 
-// @f4 0x141cba2c0
+// @f4 0x141cba2c0  bsmain/BSTextureStreamer.cpp:266
 namespace ns_BSTextureStreamer_zlibStreamDetail_SetTotalOut {
 struct zlibStreamDetail
 {
@@ -12465,7 +12465,7 @@ void BSTextureStreamer_zlibStreamDetail_SetTotalOut(zlibStreamDetail* object, ui
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_SetTotalOut
 
-// @f4 0x141cba2d0
+// @f4 0x141cba2d0  bssystem/BSTBTreeFile.h:2116
 namespace ns_BSBTreeFile_PGFSEDL_ShiftLeft {
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -12492,7 +12492,7 @@ void Table::BSBTreeFile_PGFSEDL_ShiftLeft(uint32_t auiStart, uint32_t auiEnd)
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_ShiftLeft
 
-// @f4 0x141cba300
+// @f4 0x141cba300  bssystem/BSTBTreeFile.h:285
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft {
 // Removes entry a_index from two parallel arrays (12-byte entries at +0x000, 8-byte entries at +0x998) by shifting the
 // entries up to a_end down by one.
@@ -12525,7 +12525,7 @@ void ParallelArrays::BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(uint32_
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft
 
-// @f4 0x141cba3c0
+// @f4 0x141cba3c0  bsmain/BSTextureStreamer.cpp:1367
 namespace ns_BSTextureStreamer_Manager_StartStreamingChunks {
 class BSReadWriteLock {
 public:
@@ -12702,7 +12702,7 @@ void Manager::StartStreamingChunks(TextureRequest* apReq)
 }
 }   // namespace ns_BSTextureStreamer_Manager_StartStreamingChunks
 
-// @f4 0x141cba5c0
+// @f4 0x141cba5c0  bsmain/BSTextureStreamer.cpp:2470
 namespace ns_BSTextureStreamer_Manager_SubmitBatch {
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* self, void* ptr);
 extern "C" void* imp_SetEvent;
@@ -12731,7 +12731,7 @@ extern "C" bool BSTextureStreamer_Manager_SubmitBatch(Manager* self, TextureModi
 }
 }   // namespace ns_BSTextureStreamer_Manager_SubmitBatch
 
-// @f4 0x141cbad00
+// @f4 0x141cbad00  bsmain/BSTextureStreamer.cpp:2447
 namespace ns_BSTextureStreamer_Manager_TryAddToBatch {
 // src: PC_PDB_2019 0x141cbad00 (declaration types; members are read and written at byte offsets)
 
@@ -12778,7 +12778,7 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* arBatch, ui
 }
 }   // namespace ns_BSTextureStreamer_Manager_TryAddToBatch
 
-// @f4 0x141cbade0
+// @f4 0x141cbade0  bssystem/BSTBTreeFile.h:1837
 namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureStreamer {
 struct Element
 {
@@ -12821,7 +12821,7 @@ bool Table::BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureStreamer(const Source* arEn
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureStreamer
 
-// @f4 0x141cbae70
+// @f4 0x141cbae70  bssystem/BSTBTreeFile.h:1990
 namespace ns_BSBTreeFile_PGFSEDL_TryRemoveAt_BSTextureStreamer {
 // src: PC_PDB_2019 0x141cbae70
 
@@ -13152,7 +13152,7 @@ bool PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResourc
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryRemoveAt_BSTextureStreamer
 
-// @f4 0x141cbaf20
+// @f4 0x141cbaf20  bssystem/BSTBTreeFile.h:1823
 namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_BSTextureStreamer {
 struct Slot
 {
@@ -13170,7 +13170,7 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt_BSTextureStreamer(Slot* apNode, void* arEn
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_BSTextureStreamer
 
-// @f4 0x141cbaf60
+// @f4 0x141cbaf60  bssystem/BSTBTreeFile.h:2015
 namespace ns_BSBTreeFile_PGFSEDL_Underflow_BSTextureStreamer {
 namespace BSResource {
 struct FileID {
@@ -13304,7 +13304,7 @@ TexturePolicy::LeafNode* TexturePolicy::Underflow(LeafNode* __restrict apLeft, L
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Underflow_BSTextureStreamer
 
-// @f4 0x141cbb190
+// @f4 0x141cbb190  bssystem/BSTBTreeFile.h:643
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_Underflow {
 struct TreeKey {
     unsigned file;
@@ -13385,7 +13385,7 @@ TreePage* BSBTreeFile_PageBasics_BSResource_ID_4096_Underflow(TreePage* apLeft, 
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_Underflow
 
-// @f4 0x141cbb4c0
+// @f4 0x141cbb4c0  bsmain/BSTextureStreamer.cpp:312
 namespace ns_BSTextureStreamer_zlibStreamDetail_Uninitialize {
 struct zlibStreamDetail;
 
@@ -13403,7 +13403,7 @@ void BSTextureStreamer_zlibStreamDetail_Uninitialize(zlibStreamDetail* apArg1)
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_Uninitialize
 
-// @f4 0x141cbb4d0
+// @f4 0x141cbb4d0  bsmain/BSTextureStreamer.cpp:1145
 namespace ns_BSTextureStreamer_Manager_Unschedule {
 struct Manager;
 
@@ -13428,7 +13428,7 @@ void Manager::Unschedule(unsigned __int64 apReq)
 }
 }   // namespace ns_BSTextureStreamer_Manager_Unschedule
 
-// @f4 0x141cbb510
+// @f4 0x141cbb510  bsmain/BSTextureStreamer.cpp:1931
 namespace ns_BSTextureStreamer_Manager_WaitForStreamedHandle {
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
@@ -13556,7 +13556,7 @@ BSResource::ErrorCode BSTextureStreamer::Manager::WaitForStreamedHandle(const Te
 }
 }   // namespace ns_BSTextureStreamer_Manager_WaitForStreamedHandle
 
-// @f4 0x141cbb6a0
+// @f4 0x141cbb6a0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSTextureStreamer {
 struct Page
 {
@@ -13591,7 +13591,7 @@ Position PagedBuffer::BSTObjectArena_begin_BSTextureStreamer() const
 }
 }   // namespace ns_BSTObjectArena_begin_BSTextureStreamer
 
-// @f4 0x141cbb780
+// @f4 0x141cbb780  VC/Memory:1432
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -13607,7 +13607,7 @@ void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* apObj
 	}
 }
 
-// @f4 0x141cbb7c0
+// @f4 0x141cbb7c0  bsmain/BSTextureStreamer.cpp:1118
 namespace ns_BSTextureStreamer_Manager_zscrapAllocate {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13625,7 +13625,7 @@ void BSTextureStreamer_Manager_zscrapAllocate(void*, uint32_t auiNumItems, uint3
 }
 }   // namespace ns_BSTextureStreamer_Manager_zscrapAllocate
 
-// @f4 0x141cbb820
+// @f4 0x141cbb820  bsmain/BSTextureStreamer.cpp:1126
 namespace ns_BSTextureStreamer_Manager_zscrapDeallocate {
 class MemoryManager;
 
@@ -13649,7 +13649,7 @@ void BSTextureStreamer_Manager_zscrapDeallocate(ScrapAllocator*, void* apPtr)
 }
 }   // namespace ns_BSTextureStreamer_Manager_zscrapDeallocate
 
-// @f4 0x142af46e0
+// @f4 0x142af46e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer();
 void atexit_atonexit(void (*cleanup)());
@@ -13661,7 +13661,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTextureStreamer
 
-// @f4 0x142af46f0
+// @f4 0x142af46f0  bsmain/BSTextureStreamer.cpp:1078
 namespace ns_init_BSTextureStreamer_DDSEXT {
 extern unsigned char DDSEXT[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -13672,7 +13672,7 @@ void init_BSTextureStreamer_DDSEXT()
 }
 }   // namespace ns_init_BSTextureStreamer_DDSEXT
 
-// @f4 0x142af4710
+// @f4 0x142af4710  bsmain/BSTextureStreamer.cpp:1079
 namespace ns_init_BSTextureStreamer_DDXEXT {
 
 extern ResourceId DDXEXT;
@@ -13684,7 +13684,7 @@ ResourceId* init_BSTextureStreamer_DDXEXT()
 }
 }   // namespace ns_init_BSTextureStreamer_DDXEXT
 
-// @f4 0x142af4730
+// @f4 0x142af4730  bsmain/BSTextureStreamer.cpp:1080
 extern unsigned char GNFEXT[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
 
@@ -13693,7 +13693,7 @@ void init_BSTextureStreamer_GNFEXT()
     BSResource_ID_ctor_char_BSResourceID(GNFEXT, ".gnf");
 }
 
-// @f4 0x142af4750
+// @f4 0x142af4750  bsmain/BSTextureStreamer.cpp:1077
 namespace ns_init_BSTextureStreamer_TDXEXT {
 extern unsigned char TDXEXT[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);

@@ -46,7 +46,7 @@
 #include "AIProcess.h"
 #include "types/EquippedItemData.h"
 
-// @f4 0x140ca5280
+// @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -59,7 +59,7 @@ bool ActorUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_ActorUtils_lambda_3917b636_operator_call
 
-// @f4 0x140ca52d0
+// @f4 0x140ca52d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -86,7 +86,7 @@ bool ActorUtils_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_ActorUtils_lambda_4b841932_operator_call
 
-// @f4 0x140ca5320
+// @f4 0x140ca5320  game/misc/ActorUtils.cpp:66
 namespace ns_ActorUtils_IsDogmeat {
 struct AnimationManager;
 struct AnimationGraph;
@@ -123,7 +123,7 @@ bool ActorUtils_IsDogmeat(TESObjectREFR* arActor)
 }
 }   // namespace ns_ActorUtils_IsDogmeat
 
-// @f4 0x140ca5380
+// @f4 0x140ca5380  game/misc/ActorUtils.cpp:75
 namespace ns_ActorUtils_IsLegendaryNPC {
 // ActorUtils_IsLegendaryNPC: asks the object's part at +0x50 (its virtual at +8) about the global in LegendaryNPCKeyword_pForm and what
 // ExtraDataList_GetInstanceData gives for the object's entry at +0x100; false when the global is not set. The object, its part, its
@@ -167,7 +167,7 @@ bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
 }
 }   // namespace ns_ActorUtils_IsLegendaryNPC
 
-// @f4 0x140ca53e0
+// @f4 0x140ca53e0  game/misc/ActorUtils.cpp:84
 namespace ns_ActorUtils_PlayerCanStimpak {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint64_t KeywordPlayerCanStimpak_pForm;
@@ -196,7 +196,7 @@ uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
 }
 }   // namespace ns_ActorUtils_PlayerCanStimpak
 
-// @f4 0x140ca5450
+// @f4 0x140ca5450  game/misc/ActorUtils.cpp:93
 namespace ns_ActorUtils_IsRobot {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -222,7 +222,7 @@ uint8_t ActorUtils_IsRobot(int64_t arActor)
 }
 }   // namespace ns_ActorUtils_IsRobot
 
-// @f4 0x140ca54b0
+// @f4 0x140ca54b0  game/misc/ActorUtils.cpp:102
 namespace ns_ActorUtils_HasStimpaks {
 struct TrackedForm;
 
@@ -253,7 +253,7 @@ bool IsTrackedFormActiveForOwner(void* arActor)
 }
 }   // namespace ns_ActorUtils_HasStimpaks
 
-// @f4 0x140ca5510
+// @f4 0x140ca5510  game/misc/ActorUtils.cpp:111
 namespace ns_ActorUtils_PlayerHasHealObjectForTargetActor {
 struct CheckContext;
 struct CheckTarget;
@@ -331,7 +331,7 @@ bool Actor::ActorUtils_PlayerHasHealObjectForTargetActor()
 }
 }   // namespace ns_ActorUtils_PlayerHasHealObjectForTargetActor
 
-// @f4 0x140ca55d0
+// @f4 0x140ca55d0  game/misc/ActorUtils.cpp:128
 namespace ns_ActorUtils_PlayerCanCommandHealTarget {
 class AIProcess;
 enum COMMAND_TYPE {};
@@ -377,7 +377,7 @@ bool ActorUtils::PlayerCanCommandHealTarget(Actor const & arActor)
 }
 }   // namespace ns_ActorUtils_PlayerCanCommandHealTarget
 
-// @f4 0x140ca5660
+// @f4 0x140ca5660  game/misc/ActorUtils.cpp:141
 namespace ns_ActorUtils_IsReconScopeTarget {
 // The sub-object's vtable: slot 1 takes the payload and a flag.  src: reasoned name
 struct SubVtbl {
@@ -415,7 +415,7 @@ void ActorUtils_IsReconScopeTarget(Actor* arActor)
 }
 }   // namespace ns_ActorUtils_IsReconScopeTarget
 
-// @f4 0x140ca5690
+// @f4 0x140ca5690  game/misc/ActorUtils.cpp:149
 namespace ns_ActorUtils_IsInRoboticsExpertCommandMode {
 // ActorUtils_IsInRoboticsExpertCommandMode: asks the object's part at +0x50 (its virtual at +8) about the global in KeywordRoboticsExpertCommandMode_pForm and what
 // ExtraDataList_GetInstanceData gives for the object's entry at +0x100; false when the global is not set. The object, its part, its
@@ -459,7 +459,7 @@ bool Actor::ActorUtils_IsInRoboticsExpertCommandMode()
 }
 }   // namespace ns_ActorUtils_IsInRoboticsExpertCommandMode
 
-// @f4 0x140ca56f0
+// @f4 0x140ca56f0  game/misc/ActorUtils.cpp:158
 namespace ns_ActorUtils_PlayerCanRepairKit {
 class Checker
 {
@@ -498,7 +498,7 @@ bool TESObjectREFR::ActorUtils_PlayerCanRepairKit()
 }
 }   // namespace ns_ActorUtils_PlayerCanRepairKit
 
-// @f4 0x140ca5760
+// @f4 0x140ca5760  game/misc/ActorUtils.cpp:167
 namespace ns_ActorUtils_HasRepairKits {
 // src: reasoned (the current quest object: slot 46 says whether it is running, form id at 0x14)
 class TESForm
@@ -575,7 +575,7 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 }
 }   // namespace ns_ActorUtils_HasRepairKits
 
-// @f4 0x140ca57c0
+// @f4 0x140ca57c0  game/misc/ActorUtils.cpp:173
 namespace ns_ActorUtils_HasHealObject {
 
 
@@ -666,7 +666,7 @@ bool ActorUtils::HasHealObject(const TESObjectREFR& arActor)
 }
 }   // namespace ns_ActorUtils_HasHealObject
 
-// @f4 0x140ca58f0
+// @f4 0x140ca58f0  game/misc/ActorUtils.cpp:188
 namespace ns_ActorUtils_GetHealObjectForTarget {
 struct ConditionTester
 {
@@ -724,7 +724,7 @@ void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* arActor, bool abFinish)
 }
 }   // namespace ns_ActorUtils_GetHealObjectForTarget
 
-// @f4 0x140ca5a10
+// @f4 0x140ca5a10  game/misc/ActorUtils.cpp:208
 namespace ns_ActorUtils_IsIncorrectHealObject {
 // ActorUtils::IsIncorrectHealObject: whether a heal item is the wrong kind for the actor (a stimpak on a robot,
 // a robot repair kit on anyone else).
@@ -790,7 +790,7 @@ bool ActorUtils::IsIncorrectHealObject(const TESBoundObject& arItemToEquip, cons
 }
 }   // namespace ns_ActorUtils_IsIncorrectHealObject
 
-// @f4 0x140ca5ac0
+// @f4 0x140ca5ac0  game/misc/ActorUtils.cpp:228
 namespace ns_ActorUtils_GetBodyPart3D_Actor {
 char* Actor_GetBodyPartData(char*);
 void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
@@ -807,7 +807,7 @@ void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFi
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
 
-// @f4 0x140ca5b30
+// @f4 0x140ca5b30  game/misc/ActorUtils.cpp:239
 namespace ns_ActorUtils_GetBodyPart3D_Actor_NiAVObject {
 extern "C" void* Actor_GetBodyPartData(void* self);
 extern "C" void ActorUtils_GetBodyPart3D_BGSBodyPartData(void* a, void* b, void* c, uint8_t d);
@@ -819,7 +819,7 @@ extern "C" void ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* arActor, void* a
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor_NiAVObject
 
-// @f4 0x140ca5b80
+// @f4 0x140ca5b80  game/misc/ActorUtils.cpp:256
 namespace ns_ActorUtils_GetAttackAction_Actor {
 struct RefCounted
 {
@@ -870,7 +870,7 @@ int ActorUtils_GetAttackAction_Actor(void* arActor)
 }
 }   // namespace ns_ActorUtils_GetAttackAction_Actor
 
-// @f4 0x140ca5c10
+// @f4 0x140ca5c10  game/misc/ActorUtils.cpp:264
 namespace ns_ActorUtils_GetAttackAction_BGSObjectInstanceT {
 
 class BGSObjectInstance
@@ -1044,7 +1044,7 @@ int ActorUtils::GetAttackAction(const BGSObjectInstanceT<TESObjectWEAP>& arWeapo
 }
 }   // namespace ns_ActorUtils_GetAttackAction_BGSObjectInstanceT
 
-// @f4 0x140ca5cc0
+// @f4 0x140ca5cc0  game/misc/ActorUtils.cpp:291
 namespace ns_ActorUtils_GetKeywordForType {
 extern "C" void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c0694(void* self, void* arg);
 extern "C" uint8_t BGSKeyword_pTypedKeywordsA;
@@ -1069,7 +1069,7 @@ extern "C" void* ActorUtils_GetKeywordForType(void* self, int aeType)
 }
 }   // namespace ns_ActorUtils_GetKeywordForType
 
-// @f4 0x140ca5d20
+// @f4 0x140ca5d20  game/misc/ActorUtils.cpp:311
 namespace ns_ActorUtils_ChangeAnimArchetype {
 
 // The value AIProcess::SetArchetypeChangeType takes; 2 = the anim archetype changed.
@@ -1191,7 +1191,7 @@ bool ActorUtils::ChangeAnimArchetype(Actor &arActor, const BGSKeyword *apKeyword
 }
 }   // namespace ns_ActorUtils_ChangeAnimArchetype
 
-// @f4 0x140ca5ed0
+// @f4 0x140ca5ed0  game/misc/ActorUtils.cpp:353
 namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
@@ -1315,7 +1315,7 @@ bool ActorUtils::ChangeAnimFlavor(Actor &arActor, const BGSKeyword *apKeyword)
 }
 }   // namespace ns_ActorUtils_ChangeAnimFlavor
 
-// @f4 0x140ca63f0
+// @f4 0x140ca63f0  game/misc/ActorUtils.cpp:599
 namespace ns_ActorUtils_CanAlterActorValue {
 struct ActorValueInfo;
 struct Actor;
@@ -1555,7 +1555,7 @@ bool ActorUtils_CanAlterActorValue(Actor& arActor, ActorValueInfo* arInfo)
 }
 }   // namespace ns_ActorUtils_CanAlterActorValue
 
-// @f4 0x140ca64b0
+// @f4 0x140ca64b0  game/misc/ActorUtils.cpp:620
 namespace ns_ActorUtils_IsConditionDismembered {
 
 struct Actor
@@ -1620,7 +1620,7 @@ bool ActorUtils_IsConditionDismembered(Actor* arActor, const void* arCondition)
 }
 }   // namespace ns_ActorUtils_IsConditionDismembered
 
-// @f4 0x140ca6740
+// @f4 0x140ca6740  game/misc/ActorUtils.cpp:717
 namespace ns_ActorUtils_GetDrawnWeaponWeight {
 struct Actor
 {
@@ -1649,7 +1649,7 @@ float ActorUtils_GetDrawnWeaponWeight(const Actor& object)
 }
 }   // namespace ns_ActorUtils_GetDrawnWeaponWeight
 
-// @f4 0x140ca6aa0
+// @f4 0x140ca6aa0  game/misc/ActorUtils.cpp:853
 namespace ns_ActorUtils_GetActorBoundLocation {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -1719,7 +1719,7 @@ float GetActorBoundLocation(const Actor& arActor, NiPoint3& arBoundLocation)
 }
 }   // namespace ns_ActorUtils_GetActorBoundLocation
 
-// @f4 0x140ca6d90
+// @f4 0x140ca6d90  game/misc/ActorUtils.cpp:876
 namespace ns_ActorUtils_ShouldRedressForObject {
 struct TESBoundObject
 {
@@ -1763,7 +1763,7 @@ bool ActorUtils_ShouldRedressForObject(Actor* arActor, TESBoundObject* arObject)
 }
 }   // namespace ns_ActorUtils_ShouldRedressForObject
 
-// @f4 0x140ca7020
+// @f4 0x140ca7020  game/misc/ActorUtils.cpp:1026
 namespace ns_ActorUtils_FixupCollisionForLandedFlyingActor {
 // ActorUtils_FixupCollisionForLandedFlyingActor: when the character is eligible and has a free controller, tries to move it to
 // its current position scaled into world units; on failure flags it (0x20000) and returns
@@ -1876,7 +1876,7 @@ bool Actor::ActorUtils_FixupCollisionForLandedFlyingActor()
 }
 }   // namespace ns_ActorUtils_FixupCollisionForLandedFlyingActor
 
-// @f4 0x140ca7130
+// @f4 0x140ca7130  game/misc/ActorUtils.cpp:987
 namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call {
 
 class TBO_InstanceData {
@@ -1993,7 +1993,7 @@ BSContainer::ForEachResult ArmorRatingVisitorBase::operator()(const BGSInventory
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call
 
-// @f4 0x140ca7340
+// @f4 0x140ca7340  game/ai/AIProcess.h:1380
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2004,7 +2004,7 @@ int ActorUtils_lambda_a3416aed_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140ca7370
+// @f4 0x140ca7370  game/ai/AIProcess.h:1395
 namespace ns_ActorUtils_lambda_fb3c1545_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2017,7 +2017,7 @@ int ActorUtils_lambda_fb3c1545_operator_call(Target** slot)
 }
 }   // namespace ns_ActorUtils_lambda_fb3c1545_operator_call
 
-// @f4 0x140ca73b0
+// @f4 0x140ca73b0  game/misc/ActorUtils.cpp:295
 namespace ns_ActorUtils_lambda_006c0694_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
@@ -2042,7 +2042,7 @@ uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 }
 }   // namespace ns_ActorUtils_lambda_006c0694_operator_call
 
-// @f4 0x140ca7560
+// @f4 0x140ca7560  game/misc/ActorUtils.cpp:496
 namespace ns_ActorUtils_lambda_5dbedc48_operator_call {
 class Actor
 {
@@ -2090,7 +2090,7 @@ int Owner::operator()(Source* apDamageType, int aiValue)
 }
 }   // namespace ns_ActorUtils_lambda_5dbedc48_operator_call
 
-// @f4 0x140ca75b0
+// @f4 0x140ca75b0  game/misc/ActorUtils.cpp:509
 namespace ns_ActorUtils_lambda_27bc849b_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void* arg2, void* arg3)
@@ -2104,7 +2104,7 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
 }
 }   // namespace ns_ActorUtils_lambda_27bc849b_operator_call
 
-// @f4 0x140ca7600
+// @f4 0x140ca7600  game/misc/ActorUtils.cpp:662
 namespace ns_ActorUtils_lambda_f91bca49_operator_call {
 extern "C" bool BGSEquipSlot_ConditionRequired(void* self, void* arg);
 extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d, bool e);
@@ -2127,7 +2127,7 @@ extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* ar
 }
 }   // namespace ns_ActorUtils_lambda_f91bca49_operator_call
 
-// @f4 0x140ca7670
+// @f4 0x140ca7670  game/misc/ActorUtils.cpp:680
 namespace ns_ActorUtils_lambda_1d0727b0_operator_call {
 struct Resolver;
 
@@ -2315,7 +2315,7 @@ int ActorUtils_lambda_1d0727b0_operator_call(Source* source, Context* context)
 }
 }   // namespace ns_ActorUtils_lambda_1d0727b0_operator_call
 
-// @f4 0x140ca7860
+// @f4 0x140ca7860  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2326,7 +2326,7 @@ bool ActorUtils_lambda_8a2e8a6b_operator_call(unsigned int* apValue, void** appO
 	return false;
 }
 
-// @f4 0x140ca78e0
+// @f4 0x140ca78e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_e7c4731d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2339,7 +2339,7 @@ bool ActorUtils_lambda_e7c4731d_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_ActorUtils_lambda_e7c4731d_operator_call
 
-// @f4 0x140ca7990
+// @f4 0x140ca7990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorUtils_lambda_8e5e8c47_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2359,7 +2359,7 @@ bool ActorUtils_lambda_8e5e8c47_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ActorUtils_lambda_8e5e8c47_operator_call
 
-// @f4 0x140ca79e0
+// @f4 0x140ca79e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorUtils_lambda_8e5e8c47_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2379,7 +2379,7 @@ bool ActorUtils_lambda_8e5e8c47_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_ActorUtils_lambda_8e5e8c47_helper_func_cdecl
 
-// @f4 0x140ca7a60
+// @f4 0x140ca7a60  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2390,7 +2390,7 @@ bool ActorUtils_lambda_3790b1fb_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140ca7a80
+// @f4 0x140ca7a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorUtils_lambda_3790b1fb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -2402,7 +2402,7 @@ bool ActorUtils_lambda_3790b1fb_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActorUtils_lambda_3790b1fb_helper_func_cdecl
 
-// @f4 0x140ca7b20
+// @f4 0x140ca7b20  game/ai/AIProcess.h:1441
 namespace ns_ActorUtils_lambda_44f92950_operator_call {
 struct Target;
 
@@ -2423,7 +2423,7 @@ int ActorUtils_lambda_44f92950_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_ActorUtils_lambda_44f92950_operator_call
 
-// @f4 0x140ca7b60
+// @f4 0x140ca7b60  game/ai/AIProcess.h:1453
 namespace ns_ActorUtils_lambda_f26f4973_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2435,7 +2435,7 @@ int ActorUtils_lambda_f26f4973_operator_call(void* apArg1)
 }
 }   // namespace ns_ActorUtils_lambda_f26f4973_operator_call
 
-// @f4 0x140ca7b90
+// @f4 0x140ca7b90  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorUtils_lambda_b7a29f16_operator_call {
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_GetInstanceData(uint64_t, uint32_t);
@@ -2470,7 +2470,7 @@ uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem
 }
 }   // namespace ns_ActorUtils_lambda_b7a29f16_operator_call
 
-// @f4 0x140ca7c30
+// @f4 0x140ca7c30  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorUtils_lambda_bfa7a2eb_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int DamageResistanceCollector_operator_call(void*, void*);
@@ -2482,7 +2482,7 @@ int ActorUtils_lambda_bfa7a2eb_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_ActorUtils_lambda_bfa7a2eb_operator_call
 
-// @f4 0x140ca7ca0
+// @f4 0x140ca7ca0  game/misc/ActorUtils.h:61
 namespace ns_ActorUtils_lambda_a2a3701d_operator_call {
 extern "C" {
     extern float real_3f800000;
@@ -2524,7 +2524,7 @@ extern "C" int32_t ActorUtils_lambda_a2a3701d_operator_call(ActorUtils_lambda_a2
 }
 }   // namespace ns_ActorUtils_lambda_a2a3701d_operator_call
 
-// @f4 0x140ca7d30
+// @f4 0x140ca7d30  game/misc/ActorUtils.h:61
 namespace ns_ActorUtils_lambda_acc8e3ff_operator_call {
 extern "C" {
     extern float real_3f800000;
@@ -2566,7 +2566,7 @@ extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2
 }
 }   // namespace ns_ActorUtils_lambda_acc8e3ff_operator_call
 
-// @f4 0x140ca7db0
+// @f4 0x140ca7db0  shared/tesforms/world/TESObjectREFR.h:1072
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int ActorUtils_lambda_1d0727b0_operator_call(void*, void*);
 int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
@@ -2576,7 +2576,7 @@ int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
     return 1;
 }
 
-// @f4 0x140ca7ea0
+// @f4 0x140ca7ea0  game/ai/AIProcess.h:1441
 namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2600,7 +2600,7 @@ uint32_t ActorUtils_lambda_cc3b6c6f_operator_call(Functor* self, Form** arEquipp
 }
 }   // namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call
 
-// @f4 0x140ca7f30
+// @f4 0x140ca7f30  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_ActorValueInfo {
 extern "C" void* BSTObjectArena_Reserve_ActorValueInfo(void* self);
 
@@ -2620,7 +2620,7 @@ extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(void* self, void* aP0, flo
 }
 }   // namespace ns_BSTObjectArena_Add_ActorValueInfo
 
-// @f4 0x140ca7f70
+// @f4 0x140ca7f70  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2633,7 +2633,7 @@ uint32_t BSCRC32_CRC_BGSDamageType_ActorUtils(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x140ca7f90
+// @f4 0x140ca7f90  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSDamageType_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -2646,7 +2646,7 @@ uint32_t BSCRC32_CRC_BGSDamageType_BSIntToType(uint64_t* aData, uint32_t aInitia
 }
 }   // namespace ns_BSCRC32_CRC_BGSDamageType_BSIntToType
 
-// @f4 0x140ca7fb0
+// @f4 0x140ca7fb0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_EquippedItem {
 class BGSEquipSlot;
 
@@ -2739,7 +2739,7 @@ public:
 template bool BSTArray<EquippedItem, BSTArrayHeapAllocator>::CopyTo<EquippedItem, BSScrapArrayAllocator>(BSTArray<EquippedItem, BSScrapArrayAllocator>&) const;
 }   // namespace ns_BSTArray_CopyTo_EquippedItem
 
-// @f4 0x140ca8170
+// @f4 0x140ca8170  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c0694 {
 namespace BSContainer
 {
@@ -2888,7 +2888,7 @@ BSContainer::ForEachResult BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::ForEach
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c0694
 
-// @f4 0x140ca8230
+// @f4 0x140ca8230  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_ActorValueInfo {
 struct Cls {
     uint8_t unk00[8];
@@ -2933,7 +2933,7 @@ extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, void* aFunctor)
 }
 }   // namespace ns_BSTObjectArena_ForEach_ActorValueInfo
 
-// @f4 0x140ca8420
+// @f4 0x140ca8420  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688 {
 struct Element {
     uint64_t field_00;
@@ -2971,7 +2971,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(Elem
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688
 
-// @f4 0x140ca84b0
+// @f4 0x140ca84b0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_ba723688 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -3001,7 +3001,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ba723688(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ba723688
 
-// @f4 0x140ca8500
+// @f4 0x140ca8500  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb {
 struct Element {
     uint64_t field_00;
@@ -3039,7 +3039,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(Elem
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb
 
-// @f4 0x140ca8590
+// @f4 0x140ca8590  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_bfa7a2eb {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -3069,7 +3069,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_bfa7a2eb(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bfa7a2eb
 
-// @f4 0x140ca85e0
+// @f4 0x140ca85e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16 {
 // src: PC_PDB_2019 0x140ca85e0
 
@@ -3144,7 +3144,7 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16
 
-// @f4 0x140ca86a0
+// @f4 0x140ca86a0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_b7a29f16 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -3174,7 +3174,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_b7a29f16(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b7a29f16
 
-// @f4 0x140ca86f0
+// @f4 0x140ca86f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(void* element, void* first, void* second);
@@ -3191,7 +3191,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8
 
-// @f4 0x140ca8870
+// @f4 0x140ca8870  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef {
 struct BGSEquipSlot;
 struct Key;
@@ -3234,7 +3234,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef
 
-// @f4 0x140ca8940
+// @f4 0x140ca8940  shared/tesforms/objects/TESObjectARMO.h:129
 namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector {
 
 // src: PC_PDB_2019 (BSTTuple<T1, T2>: a pair)
@@ -3344,7 +3344,7 @@ void TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(cons
 }
 }   // namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector
 
-// @f4 0x140ca89b0
+// @f4 0x140ca89b0  shared/tesforms/objects/TESObjectARMO.h:129
 namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection {
 struct InstanceData {
     char m_pad_0[0x30];
@@ -3356,7 +3356,7 @@ extern "C" void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(unsigned 
 void InstanceData::ForEachDamageType(unsigned __int64 arFunc) { BGSTypedFormValuePair_ForEachPair_ResistanceCollection(arFunc, pDamageTypesA); }
 }   // namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection
 
-// @f4 0x140ca89c0
+// @f4 0x140ca89c0  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -3425,7 +3425,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector
 
-// @f4 0x140ca8a70
+// @f4 0x140ca8a70  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_ResistanceCollection {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(void* self, void* param);
@@ -3450,7 +3450,7 @@ extern "C" void TESObjectREFR_ForEachEquippedItem_ResistanceCollection(TESObject
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_ResistanceCollection
 
-// @f4 0x140ca8ac0
+// @f4 0x140ca8ac0  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_1d0727b0 {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -3519,7 +3519,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_1d0727b0
 
-// @f4 0x140ca8c40
+// @f4 0x140ca8c40  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -3530,7 +3530,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_40e92ce6(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_ee49d3d5(process, 0x2b, &slot);
 }
 
-// @f4 0x140ca8c60
+// @f4 0x140ca8c60  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_3150f22a {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -3556,7 +3556,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_3150f22a
 
-// @f4 0x140ca8d60
+// @f4 0x140ca8d60  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_ResistanceCollection {
 extern "C" int ResistanceCollection_operator_call_TESForm(void* self, void* a, uint32_t b);
 struct Pair {
@@ -3584,7 +3584,7 @@ void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(void* arFunc, Arr* a
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_ResistanceCollection
 
-// @f4 0x140ca8dd0
+// @f4 0x140ca8dd0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d {
 // BGSTypedFormValuePair::ForEachPair<<lambda_a2a3701dddf765035b85d4cc8f7f87d3> > (src: PC_PDB_2019 0x140ca8dd0)
 class TESForm
@@ -3656,7 +3656,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(const Lambda& arFunc, con
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d
 
-// @f4 0x140ca8e90
+// @f4 0x140ca8e90  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff {
 // src: PC_PDB_2019 0x140ca8e90
 struct PairVal { void* form; uint32_t value; };
@@ -3694,7 +3694,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BST
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff
 
-// @f4 0x140ca8f50
+// @f4 0x140ca8f50  shared/tesforms/character/BGSEquipSlot.h:79
 namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_821a44ef {
 // An empty tag object.
 struct Tag {
@@ -3707,7 +3707,7 @@ void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_821a44ef(void* a, void* arFunct
 }
 }   // namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_821a44ef
 
-// @f4 0x140ca8fc0
+// @f4 0x140ca8fc0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils {
 struct Entry {
     uint64_t key;
@@ -3744,7 +3744,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUt
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils
 
-// @f4 0x140ca9030
+// @f4 0x140ca9030  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSDamageType {
 // BSTScatterTableBase_KillTable_BGSDamageType: clears a hash table: runs a_destroy on every used entry and marks it free;
 // with a_release, also returns the entry block to the allocator and forgets it. The free
@@ -3794,7 +3794,7 @@ void ClearableTable::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy aF
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSDamageType
 
-// @f4 0x140ca90d0
+// @f4 0x140ca90d0  game/misc/ActorUtils.h:57
 namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData {
 // Runs the visitor over the object's sub-record.  src: reasoned name
 extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(void* aContext, void* aObject);
@@ -3813,7 +3813,7 @@ void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arAc
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData
 
-// @f4 0x140ca9110
+// @f4 0x140ca9110  game/misc/ActorUtils.h:57
 namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData {
 struct InstanceData
 {
@@ -3840,7 +3840,7 @@ void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* arAc
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData
 
-// @f4 0x140ca9150
+// @f4 0x140ca9150  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -3921,7 +3921,7 @@ bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
 
-// @f4 0x140ca92c0
+// @f4 0x140ca92c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSDamageType_int_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSDamageType(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -3939,7 +3939,7 @@ void BSTScatterTableBase_SetAtImpl_BGSDamageType_int_BSTScatterTableScrapAllocat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSDamageType_int_BSTScatterTableScrapAllocator_BSTScatterTableKernel
 
-// @f4 0x140ca9380
+// @f4 0x140ca9380  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_BGSDamageType_int_ctor {
 extern const char BSTScatterTableKernel_deadbeef_BGSDamageType[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -3976,7 +3976,7 @@ Entry* BSTDefaultScrapScatterTable_BGSDamageType_int_ctor(Entry* entry)
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BGSDamageType_int_ctor
 
-// @f4 0x140ca93e0
+// @f4 0x140ca93e0  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BGSDamageType {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4003,7 +4003,7 @@ InitObject* BSTHashMapBase_ctor_BGSDamageType(InitObject* self)
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSDamageType
 
-// @f4 0x140ca9440
+// @f4 0x140ca9440  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_ActorValueInfo {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4034,7 +4034,7 @@ void* BSTObjectArena_ctor_ActorValueInfo(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_ActorValueInfo
 
-// @f4 0x140ca9480
+// @f4 0x140ca9480  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_BGSDamageType {
 extern const char BSTScatterTableKernel_deadbeef_BGSDamageType[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -4071,7 +4071,7 @@ Entry* BSTScatterTableBase_ctor_BGSDamageType(Entry* entry)
 }
 }   // namespace ns_BSTScatterTableBase_ctor_BGSDamageType
 
-// @f4 0x140ca9540
+// @f4 0x140ca9540  bscore/bstscraphashmap.h:32
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
@@ -4088,7 +4088,7 @@ void* BSTScatterTableScrapAllocator_ctor_BGSDamageType(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x140ca9580
+// @f4 0x140ca9580  bscore/bstscraphashmap.h:81
 namespace ns_BSTScrapHashMap_BGSDamageType_int_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4115,7 +4115,7 @@ InitObject* BSTScrapHashMap_BGSDamageType_int_ctor(InitObject* self)
 }
 }   // namespace ns_BSTScrapHashMap_BGSDamageType_int_ctor
 
-// @f4 0x140ca9600
+// @f4 0x140ca9600  game/misc/ActorUtils.cpp:525
 namespace ns_DamageResistanceCollector_ctor {
 void TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(char*, char*);
 
@@ -4132,7 +4132,7 @@ char* DamageResistanceCollector_ctor(char* self, char* arActor, char* arInfo)
 }
 }   // namespace ns_DamageResistanceCollector_ctor
 
-// @f4 0x140ca9780
+// @f4 0x140ca9780  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_ActorValueInfo {
 typedef uint64_t ArenaSlot[2];
 
@@ -4201,7 +4201,7 @@ void BSTObjectArena_dtor_ActorValueInfo(ObjectArena* arena)
 }
 }   // namespace ns_BSTObjectArena_dtor_ActorValueInfo
 
-// @f4 0x140ca98a0
+// @f4 0x140ca98a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSDamageType {
 struct Entry {
     void* field_00;
@@ -4251,7 +4251,7 @@ void BSTScatterTableBase_dtor_BGSDamageType(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSDamageType
 
-// @f4 0x140ca9a60
+// @f4 0x140ca9a60  game/misc/ActorUtils.cpp:537
 namespace ns_DamageResistanceCollector_operator_call {
 extern "C" bool TESObjectARMO_Protects(void* self, void* a, int b);
 extern "C" void* BGSInventoryItem_GetInstanceData(void* self, int a);
@@ -4298,7 +4298,7 @@ extern "C" int DamageResistanceCollector_operator_call(Cls* self, void** arEquip
 }
 }   // namespace ns_DamageResistanceCollector_operator_call
 
-// @f4 0x140ca9b20
+// @f4 0x140ca9b20  game/misc/ActorUtils.cpp:403
 namespace ns_ResistanceCollection_operator_call_BGSInventoryItem {
 struct Armor;
 struct ArmorInstance;
@@ -4350,7 +4350,7 @@ uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visit
 }
 }   // namespace ns_ResistanceCollection_operator_call_BGSInventoryItem
 
-// @f4 0x140ca9b80
+// @f4 0x140ca9b80  game/misc/ActorUtils.cpp:424
 namespace ns_ResistanceCollection_operator_call_TESForm {
 // src: PC_PDB_2019 return type, with enumerator names inferred from callback behavior.
 namespace BSContainer
@@ -4500,7 +4500,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint3
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType
 
-// @f4 0x140ca9db0
+// @f4 0x140ca9db0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_ActorValueInfo {
 typedef uint64_t ArenaSlot[2];
 
@@ -4574,7 +4574,7 @@ void BSTObjectArena_Clear_ActorValueInfo(ObjectArena* arena, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_Clear_ActorValueInfo
 
-// @f4 0x140ca9f00
+// @f4 0x140ca9f00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 class ScrapHeap;
@@ -4645,7 +4645,7 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ActorValueInfo
 
-// @f4 0x140ca9f90
+// @f4 0x140ca9f90  shared/tesforms/character/BGSEquipSlot.h:67
 class ActorValueInfo;
 namespace BSContainer {
     enum ForEachResult { kStop, kContinue };
@@ -4710,7 +4710,7 @@ bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
     return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
 }
 
-// @f4 0x140caa040
+// @f4 0x140caa040  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems {
 void BGSObjectInstance_ctor_TESForm(void* member, uint32_t zero, uint32_t unused);
 
@@ -4747,7 +4747,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(SlotTable
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems
 
-// @f4 0x140caa180
+// @f4 0x140caa180  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2 {
 struct HashTable {
     uint32_t unk00;
@@ -4777,7 +4777,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDama
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2
 
-// @f4 0x140caa200
+// @f4 0x140caa200  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -4808,7 +4808,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
     return ok;
 }
 
-// @f4 0x140caa2a0
+// @f4 0x140caa2a0  game/ai/AIProcess.h:1372
 namespace ns_AIProcess_GetEquippedItems_ActorUtils {
 struct AIProcess_GetEquippedItems_ActorUtils_Owner;
 struct AIProcess_GetEquippedItems_ActorUtils_Target;
@@ -4835,7 +4835,7 @@ void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils
 }
 }   // namespace ns_AIProcess_GetEquippedItems_ActorUtils
 
-// @f4 0x140caa330
+// @f4 0x140caa330  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDamageType {
 
 
@@ -4862,7 +4862,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDamageType
 
-// @f4 0x140caa3b0
+// @f4 0x140caa3b0  bshavok/bhkCharacterController.inl:143
 namespace ns_bhkCharacterController_GetPosition_NiPoint3A {
 extern __m128 vHk2BSScaleSC_ActorUtils;
 
@@ -4931,7 +4931,7 @@ void bhkCharacterController::GetPosition(__m128* arPos)
 }
 }   // namespace ns_bhkCharacterController_GetPosition_NiPoint3A
 
-// @f4 0x140caa3e0
+// @f4 0x140caa3e0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -4943,19 +4943,19 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash(void* unused, const
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSDamageType_Hash
 
-// @f4 0x140caa4a0
+// @f4 0x140caa4a0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSDamageType()
 {
 }
 
-// @f4 0x140caa4b0
+// @f4 0x140caa4b0  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_ActorValueInfo(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
 
-// @f4 0x140caa4c0
+// @f4 0x140caa4c0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_ActorValueInfo {
 void* BSTObjectArena_PageEndT_ActorValueInfo(void* apPage)
 {
@@ -4963,7 +4963,7 @@ void* BSTObjectArena_PageEndT_ActorValueInfo(void* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEndT_ActorValueInfo
 
-// @f4 0x140caa4d0
+// @f4 0x140caa4d0  game/misc/ActorUtils.h:112
 namespace ns_ActorUtils_ArmorRatingVisitorBase_PostProcess {
 namespace ActorUtils {
     class ArmorRatingVisitorBase;
@@ -4975,7 +4975,7 @@ void ActorUtils_ArmorRatingVisitorBase_PostProcess(ActorUtils::ArmorRatingVisito
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_PostProcess
 
-// @f4 0x140caa4e0
+// @f4 0x140caa4e0  bscore/BSTArray.inl:367
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize {
 // The object this getter reads.
 struct UnkObject {
@@ -4992,7 +4992,7 @@ int32_t BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize(UnkObject *object
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize
 
-// @f4 0x140caa4f0
+// @f4 0x140caa4f0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_ActorValueInfo {
 class NiAVObject {
 public:
@@ -5009,7 +5009,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_ActorValueInfo()
 }
 }   // namespace ns_BSTObjectArena_QEmpty_ActorValueInfo
 
-// @f4 0x140caa500
+// @f4 0x140caa500  shared/ai/ActorValue.h:323
 namespace ns_ActorValue_QIGNORE_PLAYER_WHILE_FRENZIED {
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -5019,7 +5019,7 @@ uint64_t ReadSharedQwordSlot418() {
 }
 }   // namespace ns_ActorValue_QIGNORE_PLAYER_WHILE_FRENZIED
 
-// @f4 0x140caa590
+// @f4 0x140caa590  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSDamageType {
 // Element of the hashed array (0x18 bytes).
 struct Node {
@@ -5082,7 +5082,7 @@ void Cls::BSTScatterTableBase_Rehash_BGSDamageType()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSDamageType
 
-// @f4 0x140caa660
+// @f4 0x140caa660  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo {
 struct Node
 {
@@ -5133,7 +5133,7 @@ void BSTObjectArena_RemoveHeadPage_ActorValueInfo(Object* object, bool abFreeMem
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo
 
-// @f4 0x140caa6e0
+// @f4 0x140caa6e0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_ActorValueInfo {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -5177,7 +5177,7 @@ void* BSTObjectArena_Reserve_ActorValueInfo(Queue* q) {
 }
 }   // namespace ns_BSTObjectArena_Reserve_ActorValueInfo
 
-// @f4 0x140caa770
+// @f4 0x140caa770  bscore/BSTArray.inl:451
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -5197,7 +5197,7 @@ void Array::BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize(uint32_t ai
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140caa7c0
+// @f4 0x140caa7c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -5259,7 +5259,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamag
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType
 
-// @f4 0x140caa910
+// @f4 0x140caa910  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSDamageType(HashMap* map);
@@ -5274,7 +5274,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType(HashMap* 
         BSTScatterTableBase_Rehash_BGSDamageType(map);
 }
 
-// @f4 0x140caa9a0
+// @f4 0x140caa9a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize {
 void* BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(void* self, uint32_t auiStart, uint32_t auiCount);
 void BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems(void* self, uint32_t auiStart, uint32_t auiCount);
@@ -5414,7 +5414,7 @@ bool EquippedArray::BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize(uint32_t
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetSize
 
-// @f4 0x140caaaf0
+// @f4 0x140caaaf0  game/misc/ActorUtils.h:111
 namespace ns_ActorUtils_ArmorRatingVisitorBase_ShouldProcess {
 namespace ActorUtils {
 class ArmorRatingVisitorBase {
@@ -5429,7 +5429,7 @@ bool ArmorRatingVisitorBase::ShouldProcess() const
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_ShouldProcess
 
-// @f4 0x140caab00
+// @f4 0x140caab00  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -5449,7 +5449,7 @@ void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin
 
-// @f4 0x140caab20
+// @f4 0x140caab20  bscore/BSTArray.inl:286
 
 extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -5469,7 +5469,7 @@ extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStr
     return dest;
 }
 
-// @f4 0x140caab40
+// @f4 0x140caab40  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -5486,7 +5486,7 @@ extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct*
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end
 
-// @f4 0x140caab70
+// @f4 0x140caab70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end {
 struct SourceStruct {
     uint64_t unk00;
@@ -5511,7 +5511,7 @@ extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_end(SourceStruc
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end
 
-// @f4 0x142a9ad90
+// @f4 0x142a9ad90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils();
@@ -5531,7 +5531,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorU
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
-// @f4 0x142a9adc0
+// @f4 0x142a9adc0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5540,7 +5540,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a9add0
+// @f4 0x142a9add0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils();
 void atexit_atonexit(void (*cleanup)());
@@ -5552,7 +5552,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils
 
-// @f4 0x142a9ade0
+// @f4 0x142a9ade0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils();
 void atexit_atonexit(void (*cleanup)());
@@ -5564,7 +5564,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils
 
-// @f4 0x142a9adf0
+// @f4 0x142a9adf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils();
 void atexit_atonexit(void (*cleanup)());
@@ -5576,7 +5576,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils
 
-// @f4 0x142a9ae00
+// @f4 0x142a9ae00  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -5586,7 +5586,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils);
 }
 
-// @f4 0x142a9ae10
+// @f4 0x142a9ae10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorUtils {
 extern float DEG_1_ActorUtils;
 extern float real_41700000;
@@ -5598,7 +5598,7 @@ void init_DEG_15_ActorUtils()
 }
 }   // namespace ns_init_DEG_15_ActorUtils
 
-// @f4 0x142a9ae30
+// @f4 0x142a9ae30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActorUtils {
 extern float DEG_TO_RAD_ActorUtils;
 extern float DEG_1_ActorUtils;
@@ -5609,7 +5609,7 @@ void init_DEG_1_ActorUtils()
 }
 }   // namespace ns_init_DEG_1_ActorUtils
 
-// @f4 0x142a9ae50
+// @f4 0x142a9ae50  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils {
 extern unsigned char EmptyIdentifierSC_ActorUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -5620,7 +5620,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorUtils
 
-// @f4 0x142a9ae60
+// @f4 0x142a9ae60  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_ActorUtils;
 extern float fBS2HkScaleSC_ActorUtils;
 
@@ -5630,7 +5630,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActorUtils()
     return 1.0f / fHk2BSScaleSC_ActorUtils;
 }
 
-// @f4 0x142a9ae80
+// @f4 0x142a9ae80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorUtils {
 extern float DEG_15_ActorUtils;
 extern float fMaxAngleToConsiderForwardC_ActorUtils;
@@ -5641,7 +5641,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorUtils
 
-// @f4 0x142a9aea0
+// @f4 0x142a9aea0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorUtils {
 extern float DEG_15_ActorUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorUtils;
@@ -5652,7 +5652,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorUtils
 
-// @f4 0x142a9aec0
+// @f4 0x142a9aec0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorUtils {
 extern float DEG_1_ActorUtils;
 extern float fSmallAngleS_ActorUtils;
@@ -5663,7 +5663,7 @@ void init_Movement_Constants_fSmallAngleS_ActorUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorUtils
 
-// @f4 0x142a9aee0
+// @f4 0x142a9aee0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ActorUtils;
 extern float fSmallAngleSpeedS_ActorUtils;
 
@@ -5672,7 +5672,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorUtils()
     fSmallAngleSpeedS_ActorUtils = DEG_1_ActorUtils;
 }
 
-// @f4 0x142a9afe0
+// @f4 0x142a9afe0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorUtils {
 extern float fBS2HkScaleSC_ActorUtils;
 extern float vBS2HkScaleSC_ActorUtils;
@@ -5687,7 +5687,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActorUtils()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorUtils
 
-// @f4 0x142a9b010
+// @f4 0x142a9b010  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorUtils {
 extern float fHk2BSScaleSC_ActorUtils;
 extern float vHk2BSScaleSC_ActorUtils;

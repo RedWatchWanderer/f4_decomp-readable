@@ -6,7 +6,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x1401abfb0
+// @f4 0x1401abfb0  shared/misc/BGSInventoryList.cpp:505
 namespace ns_BGSInventoryList_RemoveFromItem {
 // src: PC_PDB_2019 0x1401abfb0
 // Removes up to a count from one stack of every entry for the given object, keeps the
@@ -104,7 +104,7 @@ unsigned int BGSInventoryList::RemoveFromItem(TESBoundObject* apTargetObj, unsig
 }
 }   // namespace ns_BGSInventoryList_RemoveFromItem
 
-// @f4 0x1401ac960
+// @f4 0x1401ac960  shared/misc/BGSInventoryList.cpp:876
 namespace ns_BGSInventoryList_GetWeight {
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -152,7 +152,7 @@ float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
 }
 }   // namespace ns_BGSInventoryList_GetWeight
 
-// @f4 0x1401ac9e0
+// @f4 0x1401ac9e0  shared/misc/BGSInventoryList.cpp:865
 extern uint32_t hPlayer_2;
 extern float real_bf800000;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;

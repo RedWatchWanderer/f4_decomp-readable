@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/BSRenderPass.h"
 
-// @f4 0x142889050
+// @f4 0x142889050  bsshader/shaders/BSDistantTreeShaderProperty.cpp:28
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {

@@ -11,7 +11,7 @@
 #include "types/hkClassEnum.h"
 #include "types/hkCustomAttributes.h"
 
-// @f4 0x141932690
+// @f4 0x141932690  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:28
 float hkVariantDataUtil_getReal(int type, const void* data)
 {
     switch (type)
@@ -28,7 +28,7 @@ float hkVariantDataUtil_getReal(int type, const void* data)
     }
 }
 
-// @f4 0x1419326c0
+// @f4 0x1419326c0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:41
 namespace ns_hkVariantDataUtil_setReal {
 
 struct hkVariantDataUtil
@@ -57,7 +57,7 @@ void hkVariantDataUtil::setReal(hkClassMember::Type type, void* data, float valu
 }
 }   // namespace ns_hkVariantDataUtil_setReal
 
-// @f4 0x1419326f0
+// @f4 0x1419326f0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:62
 namespace ns_hkVariantDataUtil_setHalf {
 class hkClassMember
 {
@@ -93,7 +93,7 @@ void hkVariantDataUtil::setHalf(hkClassMember::Type type, void* data, hkHalf val
 }
 }   // namespace ns_hkVariantDataUtil_setHalf
 
-// @f4 0x141932710
+// @f4 0x141932710  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:83
 namespace ns_hkVariantDataUtil_getInt {
 struct hkVariantDataUtil { static __int64 getInt(hkClassMember::Type type,const void* data); };
 // src: PC_PDB_2019 0x141932710
@@ -115,7 +115,7 @@ __int64 hkVariantDataUtil::getInt(hkClassMember::Type type,const void* data) {
 }
 }   // namespace ns_hkVariantDataUtil_getInt
 
-// @f4 0x1419327a0
+// @f4 0x1419327a0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:109
 namespace ns_hkVariantDataUtil_getInt_2 {
 // Havok variant-data utility types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1419327a0
@@ -136,7 +136,7 @@ __int64 hkVariantDataUtil::getInt(hkClassMember::Type type, hkClassMember::Type 
 }
 }   // namespace ns_hkVariantDataUtil_getInt_2
 
-// @f4 0x1419327c0
+// @f4 0x1419327c0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:122
 namespace ns_hkVariantDataUtil_setInt {
 // Havok 2014.1 hkVariantDataUtil.h
 
@@ -187,7 +187,7 @@ void __cdecl hkVariantDataUtil::setInt( hkClassMember::Type type, void* data, hk
 }
 }   // namespace ns_hkVariantDataUtil_setInt
 
-// @f4 0x141932840
+// @f4 0x141932840  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:185
 void hkVariantDataUtil_setInt(int code, void* arg, void* arg2);
 
 void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
@@ -198,13 +198,13 @@ void hkVariantDataUtil_setInt_2(int code, int value, void* arg, void* arg2)
         hkVariantDataUtil_setInt(code, arg, arg2);
 }
 
-// @f4 0x141932870
+// @f4 0x141932870  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:203
 // src: PC_PDB_2019 0x141932870
 unsigned long long hkVariantDataUtil_getString(int code, void* p) {
     switch (code) { case 0x1d: return *(unsigned long long*)p; case 0x21: return *(unsigned long long*)p & 0xfffffffffffffffeULL; default: return 0; }
 }
 
-// @f4 0x141932890
+// @f4 0x141932890  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:217
 namespace ns_hkVariantDataUtil_setString {
 // src: PC_PDB_2019 0x141932890
 
@@ -229,7 +229,7 @@ void hkVariantDataUtil::setString(hkClassMember::Type type, void* data, const ch
 }
 }   // namespace ns_hkVariantDataUtil_setString
 
-// @f4 0x1419328c0
+// @f4 0x1419328c0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:238
 namespace ns_hkVariantDataUtil_needsConstruction {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
@@ -325,7 +325,7 @@ hkBool hkVariantDataUtil::needsConstruction(const hkTypeInfoRegistry* infoReg, h
 }
 }   // namespace ns_hkVariantDataUtil_needsConstruction
 
-// @f4 0x141932980
+// @f4 0x141932980  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:262
 namespace ns_hkVariantDataUtil_newInstance {
 // src: PC_PDB_2019 0x141932980
 // Original: Havok/Common/Base/Reflection/Util/hkVariantDataUtil.cpp
@@ -389,7 +389,7 @@ void hkVariantDataUtil::newInstance(const hkClass& cls, void* data)
 }
 }   // namespace ns_hkVariantDataUtil_newInstance
 
-// @f4 0x1419329f0
+// @f4 0x1419329f0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:305
 namespace ns_hkVariantDataUtil_deleteInstance {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
@@ -410,7 +410,7 @@ void hkVariantDataUtil_deleteInstance(int64_t *infoReg,uint64_t cls,uint64_t dat
 }
 }   // namespace ns_hkVariantDataUtil_deleteInstance
 
-// @f4 0x141932a50
+// @f4 0x141932a50  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:279
 namespace ns_hkVariantDataUtil_finishObject {
 class hkTypeInfo;
 
@@ -452,7 +452,7 @@ void hkVariantDataUtil::finishObject(const hkTypeInfoRegistry* infoReg, const hk
 }
 }   // namespace ns_hkVariantDataUtil_finishObject
 
-// @f4 0x141932ab0
+// @f4 0x141932ab0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:292
 namespace ns_hkVariantDataUtil_finishObjectWithoutTracker {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
@@ -473,7 +473,7 @@ void hkVariantDataUtil_finishObjectWithoutTracker(int64_t *infoReg,uint64_t cls,
 }
 }   // namespace ns_hkVariantDataUtil_finishObjectWithoutTracker
 
-// @f4 0x141932b10
+// @f4 0x141932b10  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:315
 namespace ns_hkVariantDataUtil_newArray {
 
 class hkTypeInfo
@@ -517,7 +517,7 @@ void hkVariantDataUtil::newArray(const hkTypeInfoRegistry* infoReg, const hkClas
 }
 }   // namespace ns_hkVariantDataUtil_newArray
 
-// @f4 0x141932ca0
+// @f4 0x141932ca0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:337
 namespace ns_hkVariantDataUtil_finishObjectArray {
 class hkTypeInfo
 {
@@ -568,7 +568,7 @@ void hkVariantDataUtil::finishObjectArray(const hkTypeInfoRegistry* infoReg, con
 }
 }   // namespace ns_hkVariantDataUtil_finishObjectArray
 
-// @f4 0x141932d30
+// @f4 0x141932d30  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:401
 namespace ns_hkVariantDataUtil_deleteArray {
 class hkTypeInfo
 {
@@ -619,7 +619,7 @@ void hkVariantDataUtil::deleteArray(const hkTypeInfoRegistry* infoReg, const hkC
 }
 }   // namespace ns_hkVariantDataUtil_deleteArray
 
-// @f4 0x141932dc0
+// @f4 0x141932dc0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:418
 namespace ns_hkVariantDataUtil_deleteArray_hkClassMember {
 // src: PC_PDB_2019 0x141932dc0
 
@@ -659,7 +659,7 @@ void hkVariantDataUtil::deleteArray(hkTypeInfoRegistry const* infoReg, hkClassMe
 }
 }   // namespace ns_hkVariantDataUtil_deleteArray_hkClassMember
 
-// @f4 0x141932e40
+// @f4 0x141932e40  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:443
 namespace ns_hkVariantDataUtil_clearArray {
 class hkClass;
 class hkTypeInfoRegistry;
@@ -682,7 +682,7 @@ void hkVariantDataUtil_clearArray(void* infoReg, PendingState* arrayIn, uint32_t
 }
 }   // namespace ns_hkVariantDataUtil_clearArray
 
-// @f4 0x141932eb0
+// @f4 0x141932eb0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:459
 namespace ns_hkVariantDataUtil_setArraySize {
 class hkMemoryAllocator;
 
@@ -739,7 +739,7 @@ void* hkVariantDataUtil::setArraySize(const hkTypeInfoRegistry* infoReg, void* a
 }
 }   // namespace ns_hkVariantDataUtil_setArraySize
 
-// @f4 0x141932fa0
+// @f4 0x141932fa0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:491
 namespace ns_hkVariantDataUtil_getArraySize {
 // src: PC_PDB_2019 0x141932fa0  static int hkVariantDataUtil::getArraySize(void* arrayIn)
 struct hkArrayBase
@@ -755,7 +755,7 @@ int hkArrayBase::hkVariantDataUtil_getArraySize() const
 }
 }   // namespace ns_hkVariantDataUtil_getArraySize
 
-// @f4 0x141932fb0
+// @f4 0x141932fb0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:497
 // addr: 0x141932fb0
 // src: reasoned
 
@@ -772,7 +772,7 @@ void* hkVariantDataUtil_reserveArray(void* array, int type, const void* klass, i
     return *(void**)array;
 }
 
-// @f4 0x141933000
+// @f4 0x141933000  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:23
 extern uint64_t hkClass_getObjectSize(uint64_t);
 extern uint64_t hkClassMember_getClassMemberTypeProperties(void);
 
@@ -789,7 +789,7 @@ uint64_t hkVariantDataUtil_calcElementSize(int type,uint64_t cls)
   return (uint64_t)(uint32_t)(int)*(short *)(classMemberTypeProperties + 0x10);
 }
 
-// @f4 0x141933030
+// @f4 0x141933030  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:507
 namespace ns_hkVariantDataUtil_calcNumReals {
 
 class hkVariantDataUtil
@@ -826,7 +826,7 @@ int hkVariantDataUtil::calcNumReals(hkClassMember::Type type, int tupleSize)
 }
 }   // namespace ns_hkVariantDataUtil_calcNumReals
 
-// @f4 0x1419330b0
+// @f4 0x1419330b0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:544
 namespace ns_hkVariantDataUtil_setReals {
 typedef int16_t hkInt16;
 typedef float hkReal;
@@ -864,7 +864,7 @@ void hkVariantDataUtil::setReals(hkClassMember::Type type, int tupleSize, const 
 }
 }   // namespace ns_hkVariantDataUtil_setReals
 
-// @f4 0x141933250
+// @f4 0x141933250  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:571
 namespace ns_hkVariantDataUtil_getReals {
 typedef uint8_t hkUint8;
 typedef int16_t hkInt16;
@@ -906,7 +906,7 @@ const hkReal* hkVariantDataUtil::getReals(hkClassMember::Type type, int tupleSiz
 }
 }   // namespace ns_hkVariantDataUtil_getReals
 
-// @f4 0x1419333a0
+// @f4 0x1419333a0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:665
 namespace ns_hkVariantDataUtil_getObject {
 class hkClass;
 class hkVtableClassRegistry;
@@ -943,7 +943,7 @@ hkVariant hkVariantDataUtil::getObject(hkClassMember::Type type, const hkClass* 
 }
 }   // namespace ns_hkVariantDataUtil_getObject
 
-// @f4 0x141933440
+// @f4 0x141933440  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:624
 namespace ns_hkVariantDataUtil_findMostDerivedClass {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
@@ -965,7 +965,7 @@ void hkVariantDataUtil_findMostDerivedClass(uint64_t object,int64_t *vtable,int6
 }
 }   // namespace ns_hkVariantDataUtil_findMostDerivedClass
 
-// @f4 0x1419335d0
+// @f4 0x1419335d0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:692
 namespace ns_hkVariantDataUtil_setPointer {
 class hkBool {
 public:
@@ -1000,7 +1000,7 @@ void hkVariantDataUtil::setPointer(const hkClass& cls, void* obj, void** dst, hk
 }
 }   // namespace ns_hkVariantDataUtil_setPointer
 
-// @f4 0x141933680
+// @f4 0x141933680  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:712
 namespace ns_hkVariantDataUtil_calcBasicElementSize {
 class hkClass;
 struct Form {
@@ -1022,7 +1022,7 @@ int64_t hkVariantDataUtil_calcBasicElementSize(int type, void* klass)
 }
 }   // namespace ns_hkVariantDataUtil_calcBasicElementSize
 
-// @f4 0x1419336b0
+// @f4 0x1419336b0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:729
 namespace ns_hkVariantDataUtil_calcElementSize_int {
 typedef size_t hk_size_t;
 
@@ -1059,7 +1059,7 @@ hk_size_t hkVariantDataUtil::calcElementSize(hkClassMember::Type type, hkClassMe
 }
 }   // namespace ns_hkVariantDataUtil_calcElementSize_int
 
-// @f4 0x141933700
+// @f4 0x141933700  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:759
 namespace ns_hkVariantDataUtil_convertTypeToInt32Array {
 // src: PC_PDB_2019 0x141933700
 // src: PC_PDB_2019 0x141933700
@@ -1108,7 +1108,7 @@ void __cdecl hkVariantDataUtil::convertTypeToInt32Array(hkClassMember::Type srcT
 }
 }   // namespace ns_hkVariantDataUtil_convertTypeToInt32Array
 
-// @f4 0x141933850
+// @f4 0x141933850  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:803
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1150,7 +1150,7 @@ void LocalFn(const int* src, int type, void* dst, int count) {
     }
 }
 
-// @f4 0x1419339f0
+// @f4 0x1419339f0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:843
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1192,7 +1192,7 @@ void LocalFn(const unsigned int* src, int type, void* dst, int count) {
     }
 }
 
-// @f4 0x141933b90
+// @f4 0x141933b90  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:992
 extern "C" {
     void hkVariantDataUtil_convertTypeToBoolArray(int mode, const void* src, void* dst, int count);
     void hkString_memCpy(void* dst, const void* src, int bytes);
@@ -1234,7 +1234,7 @@ void LocalFn(const unsigned long long* src, int type, void* dst, int count) {
     }
 }
 
-// @f4 0x141933d30
+// @f4 0x141933d30  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:883
 namespace ns_hkVariantDataUtil_convertTypeToBoolArray {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -1304,7 +1304,7 @@ void hkVariantDataUtil::convertTypeToBoolArray(hkClassMember::Type srcType, cons
 }
 }   // namespace ns_hkVariantDataUtil_convertTypeToBoolArray
 
-// @f4 0x141933e60
+// @f4 0x141933e60  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:938
 namespace ns_hkVariantDataUtil_convertBoolToTypeArray {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -1374,7 +1374,7 @@ void hkVariantDataUtil::convertBoolToTypeArray(const hkBool* src, hkClassMember:
 }
 }   // namespace ns_hkVariantDataUtil_convertBoolToTypeArray
 
-// @f4 0x141933f90
+// @f4 0x141933f90  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:1032
 namespace ns_hkVariantDataUtil_convertTypeToTypeArray {
 extern void hkString_memCpy(void *dst, const void *src, int bytes);
 
@@ -1453,7 +1453,7 @@ void hkVariantDataUtil::convertTypeToTypeArray(Type srcType, const void *src, Ty
 }
 }   // namespace ns_hkVariantDataUtil_convertTypeToTypeArray
 
-// @f4 0x141934310
+// @f4 0x141934310  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:1138
 namespace ns_hkVariantDataUtil_stridedCopy {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -1544,7 +1544,7 @@ void hkVariantDataUtil::stridedCopy(const void* src, int srcStride, void* dst, i
 }
 }   // namespace ns_hkVariantDataUtil_stridedCopy
 
-// @f4 0x141934500
+// @f4 0x141934500  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:1250
 namespace ns_hkVariantDataUtil_convertArray {
 // src: PC_PDB_2019 0x141934500
 

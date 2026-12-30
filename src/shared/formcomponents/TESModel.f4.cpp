@@ -12,7 +12,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1401600f0
+// @f4 0x1401600f0  shared/formcomponents/TESModel.cpp:376
 namespace ns_TESModel_LoadModelChunk {
 enum CHUNK_ID
 {
@@ -105,7 +105,7 @@ void TESModel::LoadModelChunk(TESModel* apModel, TESFile* apFile)
 }
 }   // namespace ns_TESModel_LoadModelChunk
 
-// @f4 0x140160a20
+// @f4 0x140160a20  shared/formcomponents/TESModel.cpp:1471
 namespace ns_TESModel_QueueChildData {
 enum IO_TASK_PRIORITY {};
 enum MEM_CONTEXT {};
@@ -235,7 +235,7 @@ void TESModel::QueueChildData(QueuedFile* apParent, unsigned int auiLoadLevel) c
 }
 }   // namespace ns_TESModel_QueueChildData
 
-// @f4 0x140160c40
+// @f4 0x140160c40  shared/formcomponents/TESModel.cpp:1503
 namespace ns_TESModel_QueueTextures {
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -410,7 +410,7 @@ void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedH
 }
 }   // namespace ns_TESModel_QueueTextures
 
-// @f4 0x140161210
+// @f4 0x140161210  shared/formcomponents/TESModel.cpp:417
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator {
 
 
@@ -559,7 +559,7 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Unknown_Arra
 }
 }   // namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator
 
-// @f4 0x140161520
+// @f4 0x140161520  shared/formcomponents/TESModel.cpp:417
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator {
 
 
@@ -707,14 +707,14 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator(Unknown_Arra
 }
 }   // namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator
 
-// @f4 0x1429ac8b0
+// @f4 0x1429ac8b0  shared/formcomponents/TESModel.cpp:59
 namespace ns_init_bUseOptimizedTextureLoading {
 // src: PC_PDB_2019 0x1429ac8b0: bUseOptimizedTextureLoading. One definition, two functions: its dynamic initializer 0x1429ac8b0 and its atexit
 // destructor 0x142b58170.
 SettingT<INISettingCollection> bUseOptimizedTextureLoading("bUseOptimizedTextureLoading:General", true);
 }   // namespace ns_init_bUseOptimizedTextureLoading
 
-// @f4 0x1429ac910
+// @f4 0x1429ac910  shared/formcomponents/TESModel.cpp:58
 namespace ns_init_bWarnOnMissingFileEntry {
 // src: PC_PDB_2019 0x1429ac910: bWarnOnMissingFileEntry. One definition, two functions: its dynamic initializer 0x1429ac910 and its atexit
 // destructor 0x142b581b0.

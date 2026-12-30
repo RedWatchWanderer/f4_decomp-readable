@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x142af0460
+// @f4 0x142af0460  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_NiCollisionPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -15,7 +15,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_NiCollisionPCH);
 }
 
-// @f4 0x142af0470
+// @f4 0x142af0470  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_NiCollisionPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -26,7 +26,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_NiCollisionPCH);
 }
 
-// @f4 0x142af0480
+// @f4 0x142af0480  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_NiCollisionPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -37,7 +37,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_NiCollisionPCH);
 }
 
-// @f4 0x142af04b0
+// @f4 0x142af04b0  bscore/bscoremath.h:46
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_10_NiCollisionPCH;
 
@@ -47,7 +47,7 @@ void init_DEG_10_NiCollisionPCH()
     DEG_10_NiCollisionPCH = DEG_1_NiCollisionPCH * 10.0f;
 }
 
-// @f4 0x142af04d0
+// @f4 0x142af04d0  bscore/bscoremath.h:53
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_120_NiCollisionPCH;
 
@@ -57,7 +57,7 @@ void init_DEG_120_NiCollisionPCH()
     DEG_120_NiCollisionPCH = DEG_1_NiCollisionPCH * 120.0f;
 }
 
-// @f4 0x142af04f0
+// @f4 0x142af04f0  bscore/bscoremath.h:54
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_135_NiCollisionPCH;
 
@@ -67,7 +67,7 @@ void init_DEG_135_NiCollisionPCH()
     DEG_135_NiCollisionPCH = DEG_1_NiCollisionPCH * 135.0f;
 }
 
-// @f4 0x142af0510
+// @f4 0x142af0510  bscore/bscoremath.h:55
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_150_NiCollisionPCH;
 
@@ -77,7 +77,7 @@ void init_DEG_150_NiCollisionPCH()
     DEG_150_NiCollisionPCH = DEG_1_NiCollisionPCH * 150.0f;
 }
 
-// @f4 0x142af0530
+// @f4 0x142af0530  bscore/bscoremath.h:47
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_15_NiCollisionPCH;
 
@@ -87,7 +87,7 @@ void init_DEG_15_NiCollisionPCH()
     DEG_15_NiCollisionPCH = DEG_1_NiCollisionPCH * 15.0f;
 }
 
-// @f4 0x142af0550
+// @f4 0x142af0550  bscore/bscoremath.h:56
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_180_NiCollisionPCH;
 
@@ -97,7 +97,7 @@ void init_DEG_180_NiCollisionPCH()
     DEG_180_NiCollisionPCH = DEG_1_NiCollisionPCH * 180.0f;
 }
 
-// @f4 0x142af0570
+// @f4 0x142af0570  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NiCollisionPCH;
 extern float DEG_1_NiCollisionPCH;
 
@@ -106,7 +106,7 @@ void init_DEG_1_NiCollisionPCH()
     DEG_1_NiCollisionPCH = DEG_TO_RAD_NiCollisionPCH;
 }
 
-// @f4 0x142af0590
+// @f4 0x142af0590  bscore/bscoremath.h:57
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_270_NiCollisionPCH;
 
@@ -116,7 +116,7 @@ void init_DEG_270_NiCollisionPCH()
     DEG_270_NiCollisionPCH = DEG_1_NiCollisionPCH * 270.0f;
 }
 
-// @f4 0x142af05b0
+// @f4 0x142af05b0  bscore/bscoremath.h:48
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_30_NiCollisionPCH;
 
@@ -126,7 +126,7 @@ void init_DEG_30_NiCollisionPCH()
     DEG_30_NiCollisionPCH = DEG_1_NiCollisionPCH * 30.0f;
 }
 
-// @f4 0x142af05d0
+// @f4 0x142af05d0  bscore/bscoremath.h:58
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_360_NiCollisionPCH;
 
@@ -136,7 +136,7 @@ void init_DEG_360_NiCollisionPCH()
     DEG_360_NiCollisionPCH = DEG_1_NiCollisionPCH * 360.0f;
 }
 
-// @f4 0x142af05f0
+// @f4 0x142af05f0  bscore/bscoremath.h:49
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_45_NiCollisionPCH;
 
@@ -146,7 +146,7 @@ void init_DEG_45_NiCollisionPCH()
     DEG_45_NiCollisionPCH = DEG_1_NiCollisionPCH * 45.0f;
 }
 
-// @f4 0x142af0610
+// @f4 0x142af0610  bscore/bscoremath.h:45
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_5_NiCollisionPCH;
 
@@ -156,7 +156,7 @@ void init_DEG_5_NiCollisionPCH()
     DEG_5_NiCollisionPCH = DEG_1_NiCollisionPCH * 5.0f;
 }
 
-// @f4 0x142af0630
+// @f4 0x142af0630  bscore/bscoremath.h:50
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_60_NiCollisionPCH;
 
@@ -166,7 +166,7 @@ void init_DEG_60_NiCollisionPCH()
     DEG_60_NiCollisionPCH = DEG_1_NiCollisionPCH * 60.0f;
 }
 
-// @f4 0x142af0650
+// @f4 0x142af0650  bscore/bscoremath.h:51
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_75_NiCollisionPCH;
 
@@ -176,7 +176,7 @@ void init_DEG_75_NiCollisionPCH()
     DEG_75_NiCollisionPCH = DEG_1_NiCollisionPCH * 75.0f;
 }
 
-// @f4 0x142af0670
+// @f4 0x142af0670  bscore/bscoremath.h:52
 extern float DEG_1_NiCollisionPCH;
 extern float DEG_90_NiCollisionPCH;
 
@@ -186,7 +186,7 @@ void init_DEG_90_NiCollisionPCH()
     DEG_90_NiCollisionPCH = DEG_1_NiCollisionPCH * 90.0f;
 }
 
-// @f4 0x142af06e0
+// @f4 0x142af06e0  gamebryo/corelibs/nicollision/nicollision.h:51
 extern unsigned char NiCollisionSDMObject[];
 void NiCollisionSDM_ctor(void*);
 

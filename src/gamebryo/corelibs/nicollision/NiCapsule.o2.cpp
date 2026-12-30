@@ -5,7 +5,7 @@
 #include "BSFixedString.h"
 #include "types/NiStream.h"
 
-// @f4 0x141bfe3b0
+// @f4 0x141bfe3b0  gamebryo/corelibs/nicollision/NiCapsule.cpp:33
 // Stand-in for the accumulator object reached through parameter 2 at offset 0x398.
 // Only vtable slot 5 (byte 0x28) and the 64-bit running total at +0x08 are used;
 // the class is never constructed, so no vftable is emitted.
@@ -46,7 +46,7 @@ void NiCapsule_LoadBinary(State* self, NiStream& kStream)
     acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->field18, 4);
 }
 
-// @f4 0x141bfe400
+// @f4 0x141bfe400  gamebryo/corelibs/nicollision/NiCapsule.cpp:39
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();

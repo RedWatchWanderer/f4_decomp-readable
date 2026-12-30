@@ -23,7 +23,7 @@
 #include "fields/BGSBodyPartData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14055ef40
+// @f4 0x14055ef40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPartData_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -37,7 +37,7 @@ bool BGSBodyPartData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSBodyPartData_lambda_3917b636_operator_call
 
-// @f4 0x14055ef90
+// @f4 0x14055ef90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPartData_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -65,7 +65,7 @@ bool BGSBodyPartData_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_BGSBodyPartData_lambda_4b841932_operator_call
 
-// @f4 0x14055efe0
+// @f4 0x14055efe0  shared/tesforms/character/BGSBodyPartData.cpp:51
 namespace ns_BGSBodyPartData_ctor {
 extern uint8_t BGSBodyPartData_vftable_TESForm[];
 extern uint8_t BGSBodyPartData_vftable_TESModel[];
@@ -94,7 +94,7 @@ uint64_t * BGSBodyPartData_ctor(uint64_t *self)
 }
 }   // namespace ns_BGSBodyPartData_ctor
 
-// @f4 0x14055f130
+// @f4 0x14055f130  shared/tesforms/character/BGSBodyPartData.cpp:75
 namespace ns_BGSBodyPartData_ClearData {
 void BGSBodyPartData_ClearParts();
 
@@ -105,7 +105,7 @@ void BGSBodyPartData_ClearData(void)
 }
 }   // namespace ns_BGSBodyPartData_ClearData
 
-// @f4 0x14055f140
+// @f4 0x14055f140  shared/tesforms/character/BGSBodyPartData.cpp:66
 namespace ns_BGSBodyPartData_InitializeData {
 class BGSBodyPart;
 
@@ -135,7 +135,7 @@ void BGSBodyPartData::InitializeData()
 }
 }   // namespace ns_BGSBodyPartData_InitializeData
 
-// @f4 0x14055f160
+// @f4 0x14055f160  shared/tesforms/character/BGSBodyPartData.cpp:112
 namespace ns_BGSBodyPartData_Load {
 enum ChunkID
 {
@@ -449,7 +449,7 @@ bool BGSBodyPartData::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSBodyPartData_Load
 
-// @f4 0x14055f510
+// @f4 0x14055f510  shared/tesforms/character/BGSBodyPartData.cpp:82
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t BGSBodyPart_InitItem(uint64_t, uint64_t);
 
@@ -478,7 +478,7 @@ void BGSBodyPartData_InitItemImpl(uint64_t self)
     }
 }
 
-// @f4 0x14055f570
+// @f4 0x14055f570  shared/tesforms/character/BGSBodyPartData.cpp:262
 namespace ns_BGSBodyPartData_ClearParts {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -513,7 +513,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
 }
 }   // namespace ns_BGSBodyPartData_ClearParts
 
-// @f4 0x14055f600
+// @f4 0x14055f600  shared/tesforms/character/BGSBodyPartData.cpp:193
 uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t self, uint64_t aType)
 {
     if (!(static_cast<uint32_t>(aType) > 0x19)) {
@@ -523,7 +523,7 @@ uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t self, uint64_t aTy
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x14055f620
+// @f4 0x14055f620  shared/tesforms/character/BGSBodyPartData.cpp:222
 namespace ns_BGSBodyPartData_GetBodyPart_ActorValueInfo {
 class ActorValueInfo;
 
@@ -568,7 +568,7 @@ BGSBodyPart* BGSBodyPartData::GetBodyPart(const ActorValueInfo* apInfo) const
 }
 }   // namespace ns_BGSBodyPartData_GetBodyPart_ActorValueInfo
 
-// @f4 0x14055f660
+// @f4 0x14055f660  shared/tesforms/character/BGSBodyPartData.cpp:256
 struct FilterKey;
 struct FilterSet;
 
@@ -630,7 +630,7 @@ FilterSlot* FilterLookup::BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterS
     return result;
 }
 
-// @f4 0x14055f6d0
+// @f4 0x14055f6d0  shared/tesforms/character/BGSBodyPartData.cpp:283
 namespace ns_BGSBodyPartData_AddBodyPart {
 struct BGSBodyPart
 {
@@ -676,7 +676,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
 }
 }   // namespace ns_BGSBodyPartData_AddBodyPart
 
-// @f4 0x14055f760
+// @f4 0x14055f760  shared/tesforms/character/BGSBodyPartData.cpp:502
 uint64_t BGSBodyPart_TestHavokLayer(uint64_t);
 
 void BGSBodyPartData_TestHavokLayer(uint64_t self)
@@ -696,7 +696,7 @@ void BGSBodyPartData_TestHavokLayer(uint64_t self)
     }
 }
 
-// @f4 0x14055f7a0
+// @f4 0x14055f7a0  shared/tesforms/character/BGSBodyPartData.cpp:453
 namespace ns_BGSBodyPartData_GenerateDefaultBodyPartData {
 // src: RTTI (class key); only the virtual slots this code calls are named
 class TESForm
@@ -819,7 +819,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 }
 }   // namespace ns_BGSBodyPartData_GenerateDefaultBodyPartData
 
-// @f4 0x14055f980
+// @f4 0x14055f980  shared/tesforms/character/BGSBodyPartData.cpp:491
 struct BodyPart;
 struct FormLoadContext;
 struct FormLoadState;
@@ -844,7 +844,7 @@ void BodyPartData::BGSBodyPartData_QueueModelsImpl(FormLoadContext* context, uin
     }
 }
 
-// @f4 0x14055fa30
+// @f4 0x14055fa30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPartData_lambda_be26e286_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -858,7 +858,7 @@ bool BGSBodyPartData_lambda_be26e286_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSBodyPartData_lambda_be26e286_operator_call
 
-// @f4 0x14055fab0
+// @f4 0x14055fab0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -872,7 +872,7 @@ bool BGSBodyPartData_lambda_90e54c26_operator_call(const uint32_t& key, void* co
     return false;
 }
 
-// @f4 0x14055fb40
+// @f4 0x14055fb40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPartData_lambda_0d6aa625_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -900,7 +900,7 @@ bool BGSBodyPartData_lambda_0d6aa625_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_BGSBodyPartData_lambda_0d6aa625_operator_call
 
-// @f4 0x14055fb90
+// @f4 0x14055fb90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPartData_lambda_0d6aa625_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -920,7 +920,7 @@ bool BGSBodyPartData_lambda_0d6aa625_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BGSBodyPartData_lambda_0d6aa625_helper_func_cdecl
 
-// @f4 0x14055fc10
+// @f4 0x14055fc10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPartData_lambda_43d6b70b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -932,7 +932,7 @@ bool BGSBodyPartData_lambda_43d6b70b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSBodyPartData_lambda_43d6b70b_operator_call
 
-// @f4 0x14055fc30
+// @f4 0x14055fc30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPartData_lambda_43d6b70b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -946,7 +946,7 @@ bool BGSBodyPartData_lambda_43d6b70b_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSBodyPartData_lambda_43d6b70b_helper_func_cdecl
 
-// @f4 0x14055fcf0
+// @f4 0x14055fcf0  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(void* element, void* first, void* second);
 
@@ -961,7 +961,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b34b2bd4(PointerL
     return result;
 }
 
-// @f4 0x14055fd70
+// @f4 0x14055fd70  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd {
 struct BGSEquipSlot;
 struct Key;
@@ -1004,7 +1004,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd
 
-// @f4 0x14055fe40
+// @f4 0x14055fe40  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSBodyPartData_96_ctor {
 class BGSBodyPartData;
 
@@ -1029,7 +1029,7 @@ ConcreteFormFactory<BGSBodyPartData, 96>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSBodyPartData_96_ctor
 
-// @f4 0x14055feb0
+// @f4 0x14055feb0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSBodyPartData_96_dtor {
 class BGSBodyPartData;
 
@@ -1152,7 +1152,7 @@ void* BGSBodyPartData_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSBodyPartData_scalar_deleting_dtor
 
-// @f4 0x140560120
+// @f4 0x140560120  shared/formcomponents/TESForm.h:210
 class MemoryManager;
 class BGSBodyPartData;
 enum class ENUM_FORM_ID : int;
@@ -1189,7 +1189,7 @@ BGSBodyPartData* ConcreteFormFactory<BGSBodyPartData, static_cast<ENUM_FORM_ID>(
     return nullptr;
 }
 
-// @f4 0x140560170
+// @f4 0x140560170  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1205,7 +1205,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSBodyPartData, kBPTD>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormID
 
-// @f4 0x140560180
+// @f4 0x140560180  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1217,7 +1217,7 @@ void* ConcreteFormFactory_BGSBodyPartData_96_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSBodyPartData_96_GetFormName
 
-// @f4 0x140560190
+// @f4 0x140560190  shared/formcomponents/TESForm.h:235
 // Virtual slot 6 of the body-part-data object form factory (RTTI). This
 // override reports a constant zero.
 int ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory()
@@ -1225,7 +1225,7 @@ int ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectCategory()
     return 0;
 }
 
-// @f4 0x1405601a0
+// @f4 0x1405601a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1237,7 +1237,7 @@ void* ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectName
 
-// @f4 0x1405601b0
+// @f4 0x1405601b0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1258,7 +1258,7 @@ OBJECT_TYPE GetObjectType(const BGSBodyPartDataObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_GetObjectType
 
-// @f4 0x1405601c0
+// @f4 0x1405601c0  shared/tesforms/character/BGSBodyPart.h:154
 namespace ns_BGSBodyPart_IsHitReactionDefault {
 struct BGSBodyPart
 {
@@ -1274,7 +1274,7 @@ bool BGSBodyPart::IsHitReactionDefault() const
 }
 }   // namespace ns_BGSBodyPart_IsHitReactionDefault
 
-// @f4 0x1405601d0
+// @f4 0x1405601d0  shared/tesforms/character/BGSBodyPart.h:153
 struct BGSBodyPart
 {
 	char pad00[0x114];
@@ -1288,7 +1288,7 @@ bool BGSBodyPart::IsHitReactionEnabled() const
 	return ucField;
 }
 
-// @f4 0x1405601e0
+// @f4 0x1405601e0  shared/tesforms/character/BGSBodyPart.h:169
 namespace ns_BGSBodyPart_QHitReactionData {
 struct BGSBodyPart {
     uint64_t NodeName;
@@ -1303,7 +1303,7 @@ void* BGSBodyPart::QHitReactionData() {
 }
 }   // namespace ns_BGSBodyPart_QHitReactionData
 
-// @f4 0x1429d2c80
+// @f4 0x1429d2c80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPartData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPartData();
 void atexit_atonexit(void (*cleanup)());
@@ -1315,7 +1315,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPartDa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBodyPartData
 
-// @f4 0x1429d2c90
+// @f4 0x1429d2c90  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartData();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1325,7 +1325,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartDat
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBodyPartData);
 }
 
-// @f4 0x1429d2ca0
+// @f4 0x1429d2ca0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData();
 void atexit_atonexit(void (*cleanup)());
@@ -1337,7 +1337,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBodyPartData
 
-// @f4 0x1429d2cb0
+// @f4 0x1429d2cb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSBodyPartData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1346,7 +1346,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPartData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBodyPartData, 0);
 }
 
-// @f4 0x1429d2cc0
+// @f4 0x1429d2cc0  shared/tesforms/character/BGSBodyPartData.cpp:45
 namespace ns_init_sBodyPartDataFactory {
 extern void* sBodyPartDataFactory;
 extern void* ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_vftable[];

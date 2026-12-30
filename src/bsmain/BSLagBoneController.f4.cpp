@@ -8,7 +8,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141cfe850
+// @f4 0x141cfe850  bsmain/BSLagBoneController.cpp:47
 namespace ns_BSLagBoneController_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -84,7 +84,7 @@ NiObject* BSLagBoneController::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSLagBoneController_CreateClone
 
-// @f4 0x141cfec00
+// @f4 0x141cfec00  bsmain/BSLagBoneController.cpp:159
 namespace ns_BSLagBoneController_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

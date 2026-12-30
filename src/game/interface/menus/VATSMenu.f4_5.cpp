@@ -13,7 +13,7 @@
 #include "BSPointerHandle.h"
 #include "shared/BSTArrayIteratorBase.h"
 
-// @f4 0x140bda3c0
+// @f4 0x140bda3c0  game/interface/menus/VATSMenu.cpp:2129
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

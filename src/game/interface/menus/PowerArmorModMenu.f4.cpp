@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/ScrapHeap.h"
 
-// @f4 0x140ba35b0
+// @f4 0x140ba35b0  game/interface/menus/PowerArmorModMenu.cpp:210
 namespace ns_PowerArmorModMenu_HighlightWeaponPart {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);     // BSTArrayBase::BSTArrayBase
 void BSTArrayBase_dtor(BSTArrayBase* apArray);     // BSTArrayBase::~BSTArrayBase
@@ -340,7 +340,7 @@ void PowerArmorModMenu::HighlightWeaponPart()
 }
 }   // namespace ns_PowerArmorModMenu_HighlightWeaponPart
 
-// @f4 0x140ba3920
+// @f4 0x140ba3920  game/interface/menus/PowerArmorModMenu.cpp:321
 namespace ns_PowerArmorModMenu_RegisterMenuComponents {
 namespace Scaleform {
 namespace GFx {
@@ -550,7 +550,7 @@ void PowerArmorModMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHan
 }
 }   // namespace ns_PowerArmorModMenu_RegisterMenuComponents
 
-// @f4 0x140ba3b40
+// @f4 0x140ba3b40  game/interface/menus/PowerArmorModMenu.cpp:348
 namespace ns_PowerArmorModMenu_SetFilter {
 // src: PC_PDB_2019 0x140ba3b40
 
@@ -814,7 +814,7 @@ void PowerArmorModMenu::SetFilter()
 }
 }   // namespace ns_PowerArmorModMenu_SetFilter
 
-// @f4 0x140ba4040
+// @f4 0x140ba4040  game/interface/menus/PowerArmorModMenu.cpp:482
 namespace ns_PowerArmorModMenu_AddTemporaryItemsToPlayer {
 namespace BSContainer
 {
@@ -985,7 +985,7 @@ void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 }
 }   // namespace ns_PowerArmorModMenu_AddTemporaryItemsToPlayer
 
-// @f4 0x140ba4af0
+// @f4 0x140ba4af0  game/interface/menus/PowerArmorModMenu.cpp:229
 struct NiExtraData {
     uint64_t pad0[5];
     uint32_t id;
@@ -1090,7 +1090,7 @@ int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2*
     return 1;
 }
 
-// @f4 0x140ba6c00
+// @f4 0x140ba6c00  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_765d97b0 {
 
 struct Manager;
@@ -1149,7 +1149,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_765d97b0
 
-// @f4 0x140ba6d00
+// @f4 0x140ba6d00  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e5813745 {
 
 struct Manager;
@@ -1208,7 +1208,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e5813745
 
-// @f4 0x140ba7f10
+// @f4 0x140ba7f10  bsmenu/tmenufactory.h:49
 struct Object;
 struct Object2;
 

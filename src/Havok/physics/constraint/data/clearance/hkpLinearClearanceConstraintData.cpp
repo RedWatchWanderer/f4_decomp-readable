@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkpLinLimitConstraintAtom.h"
 
-// @f4 0x141f730b0
+// @f4 0x141f730b0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:67
 struct Obj
 {
     char pad00[0x94];
@@ -29,7 +29,7 @@ Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* s
     return self;
 }
 
-// @f4 0x141f730e0
+// @f4 0x141f730e0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:15
 namespace ns_hkpLinearClearanceConstraintData_ctor {
 
 extern "C" const unsigned char hkpLinearClearanceConstraintData_vftable[];
@@ -191,7 +191,7 @@ hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearCle
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_ctor
 
-// @f4 0x141f73260
+// @f4 0x141f73260  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:77
 namespace ns_hkpLinearClearanceConstraintData_dtor {
 
 
@@ -236,7 +236,7 @@ hkpLinearClearanceConstraintData::~hkpLinearClearanceConstraintData() throw()
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_dtor
 
-// @f4 0x141f732e0
+// @f4 0x141f732e0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:87
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpLinearClearanceConstraintData_setInWorldSpace {
@@ -272,7 +272,7 @@ void hkpLinearClearanceConstraintData::setInWorldSpace(Type type, const hkTransf
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f73550
+// @f4 0x141f73550  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:101
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")
 #pragma push_macro("hkSse_floatThree")
@@ -388,7 +388,7 @@ void hkpLinearClearanceConstraintData::setInBodySpace(Type type, hkVector4f cons
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x141f73750
+// @f4 0x141f73750  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:122
 class Shared
 {
 public:
@@ -452,14 +452,14 @@ void hkpLinearClearanceConstraintData_setMotor(Holder* self, Shared* incoming)
     self->ptr = incoming;
 }
 
-// @f4 0x141f73820
+// @f4 0x141f73820  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:159
 // Returns the constraint-data type identifier for this constraint.
 int hkpLinearClearanceConstraintData_getType()
 {
     return 0x19;
 }
 
-// @f4 0x141f73830
+// @f4 0x141f73830  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:150
 namespace ns_hkpLinearClearanceConstraintData_isValid {
 
 extern float real_3727c5ac; // 1e-5f
@@ -498,7 +498,7 @@ hkBool hkpLinearClearanceConstraintData::isValid() const
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_isValid
 
-// @f4 0x141f738d0
+// @f4 0x141f738d0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:137
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
 
 void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void* src)
@@ -506,7 +506,7 @@ void hkpLinearClearanceConstraintData_getConstraintInfo(void* object, const void
     hkpConstraintData_getConstraintInfoUtil(static_cast<char*>(object) + 0x20, 0x118, src);
 }
 
-// @f4 0x141f738f0
+// @f4 0x141f738f0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:142
 struct Object;
 
 struct Object
@@ -522,7 +522,7 @@ void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2,
     apArg3->m0 = 0x78;
 }
 
-// @f4 0x141f73900
+// @f4 0x141f73900  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:70
 // The numbers registered on the object: a kind word and a table of small
 // 0x10-byte parameter slots.  The slots are volatile: each one is published as
 // it is written and read back without further synchronisation.
@@ -577,21 +577,21 @@ InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
     return self;
 }
 
-// @f4 0x141f73990
+// @f4 0x141f73990  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:75
 // Returns its argument unchanged.
 void* hkpLinearClearanceConstraintData_Atoms_getAtoms(void* object)
 {
     return object;
 }
 
-// @f4 0x141f739a0
+// @f4 0x141f739a0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:167
 // Returns its argument unchanged.
 void* hkpLinearClearanceConstraintData_getRuntime(void* object)
 {
     return object;
 }
 
-// @f4 0x141f739b0
+// @f4 0x141f739b0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:78
 // src: reasoned - constant getter
 int hkpLinearClearanceConstraintData_Atoms_getSizeOfAllAtoms()
 {

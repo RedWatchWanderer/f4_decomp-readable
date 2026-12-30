@@ -41,7 +41,7 @@
 #include "enums/BSThreadEvent.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
-// @f4 0x141b6f3f0
+// @f4 0x141b6f3f0  bsresource/BSResourceArchive2.cpp:2401
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
 extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
 
@@ -54,7 +54,7 @@ void* BSResource_UnregisterArchiveRegisteredEventSink(void* apSink)
 }
 }   // namespace ns_BSResource_UnregisterArchiveRegisteredEventSink
 
-// @f4 0x141b6f410
+// @f4 0x141b6f410  bsresource/BSResourceArchive2.cpp:2388
 namespace ns_BSResource_RegisterArchiveMemoryCacheList {
 void BSResource_TraverseNameTextList_lambda_427b6610(__int64, __int64);
 
@@ -70,7 +70,7 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
 
-// @f4 0x141b6f420
+// @f4 0x141b6f420  bsresource/BSResourceArchive2.cpp:2379
 namespace ns_BSResource_RegisterArchive2MemoryCacheList {
 void BSResource_TraverseNameTextList_lambda_427b6610(__int64, __int64);
 
@@ -86,7 +86,7 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
 
-// @f4 0x141b6f430
+// @f4 0x141b6f430  bsresource/BSResourceArchive2.cpp:2419
 namespace ns_BSResource_RegisterArchiveRetainFileNameList {
 void BSResource_TraverseNameTextList_lambda_31941621(__int64, __int64);
 
@@ -102,7 +102,7 @@ void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList
 
-// @f4 0x141b6f440
+// @f4 0x141b6f440  bsresource/BSResourceArchive2.cpp:1917
 namespace ns_BSResource_Archive2_StreamOpenedEvent_ctor {
 // src: PC_PDB_2019 0x141b6f440
 class BSFixedString {
@@ -139,7 +139,7 @@ StreamOpenedEvent::StreamOpenedEvent(BSFixedString&& amStreamName, BSFixedString
 }
 }   // namespace ns_BSResource_Archive2_StreamOpenedEvent_ctor
 
-// @f4 0x141b6f490
+// @f4 0x141b6f490  bsresource/BSResourceArchive2.cpp:1920
 namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor {
 struct StreamOpenedEvent {
     uint8_t pad0[0x8];
@@ -155,7 +155,7 @@ void BSResource_Archive2_StreamOpenedEvent_dtor(StreamOpenedEvent* obj)
 }
 }   // namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor
 
-// @f4 0x141b6f5f0
+// @f4 0x141b6f5f0  bsresource/BSResourceArchive2.cpp:409
 namespace ns_BSResource_Archive2_DataReader_Reset {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -229,7 +229,7 @@ ErrorCode DataReader::Reset() const
 } // namespace BSResource
 }   // namespace ns_BSResource_Archive2_DataReader_Reset
 
-// @f4 0x141b6f640
+// @f4 0x141b6f640  bsresource/BSResourceArchive2.cpp:386
 namespace ns_BSResource_Archive2_DataReader_GetData {
 void* BSResource_Archive2_DataReader_DataLoader_GetData(void* owner, void* object, void* a, void* b);
 
@@ -246,7 +246,7 @@ void* DataReader::GetData(void* apBuffer, void* aSize)
 }
 }   // namespace ns_BSResource_Archive2_DataReader_GetData
 
-// @f4 0x141b6f660
+// @f4 0x141b6f660  bsresource/BSResourceArchive2.cpp:393
 namespace ns_BSResource_Archive2_DataReader_NextString {
 int BSResource_Archive2_DataReader_StringLoader_NextString(void* resource, void* object);
 
@@ -268,7 +268,7 @@ int DataReader::NextString()
 }
 }   // namespace ns_BSResource_Archive2_DataReader_NextString
 
-// @f4 0x141b6f680
+// @f4 0x141b6f680  bsresource/BSResourceArchive2.cpp:399
 namespace ns_BSResource_Archive2_DataReader_QCurrentString {
 // src: reasoned name
 struct Member {
@@ -296,7 +296,7 @@ Member* DataReader::BSResource_Archive2_DataReader_QCurrentString() const
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentString
 
-// @f4 0x141b6f6a0
+// @f4 0x141b6f6a0  bsresource/BSResourceArchive2.cpp:404
 namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength {
 // src: reasoned; the resource keeps a 16-bit value at +0x13c
 struct StringLoader {
@@ -319,7 +319,7 @@ unsigned int DataReader::QCurrentStringLength() const
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength
 
-// @f4 0x141b702e0
+// @f4 0x141b702e0  bsresource/BSResourceArchive2.cpp:424
 namespace ns_BSResource_Archive2_RegisteredEvent_ctor {
 // Constructs a record by taking over `data` (an owned pointer and a three-field buffer; the source is left empty),
 // initialising the part at +0x20 from `owner` (BSResource_ID_ctor_char_BSResourceID), and storing `owner` and the two values. Real names
@@ -388,7 +388,7 @@ Record::Record(Data&& amReader, Owner* apNameText, int32_t aContentsFormat, int3
 }
 }   // namespace ns_BSResource_Archive2_RegisteredEvent_ctor
 
-// @f4 0x141b70360
+// @f4 0x141b70360  bsresource/BSResourceArchive2.cpp:1071
 namespace ns_BSResource_Archive2_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_Archive2[];
 extern void* BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -403,7 +403,7 @@ void BSResource_Archive2_InitSDM()
 }
 }   // namespace ns_BSResource_Archive2_InitSDM
 
-// @f4 0x141b70390
+// @f4 0x141b70390  bsresource/BSResourceArchive2.cpp:1076
 namespace ns_BSResource_Archive2_KillSDM {
 // src: RTTI - the callee references MemoryCacheLocation@Manager@Archive2@BSResource, and the
 // neighbouring singletons in this module use the "Kill..." naming (BSResource::SDirectory2).
@@ -424,7 +424,7 @@ void KillArchive2ResourceManager()
 }
 }   // namespace ns_BSResource_Archive2_KillSDM
 
-// @f4 0x141b70490
+// @f4 0x141b70490  bsresource/BSResourceArchive2.cpp:1458
 namespace ns_BSResource_Archive2_ReaderStream_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* BSResource_Archive2_ReaderStream_vftable;
@@ -467,7 +467,7 @@ extern "C" void BSResource_Archive2_ReaderStream_dtor(ReaderStream* self)
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_dtor
 
-// @f4 0x141b70500
+// @f4 0x141b70500  bsresource/BSResourceArchive2.cpp:1454
 namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2 {
 extern const void* BSResource_StreamBase_vftable[];
 extern const void* BSResource_Archive2_ReaderStream_vftable[];
@@ -538,7 +538,7 @@ ReaderStream* BSResource_Archive2_ReaderStream_ctor(ReaderStream* stream, const 
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2
 
-// @f4 0x141b705c0
+// @f4 0x141b705c0  bsresource/BSResourceArchive2.cpp:1466
 namespace ns_BSResource_Archive2_ReaderStream_DoClone {
 // BSResource::Archive2::ReaderStream::DoClone  // src: PDB 1.10.155
 
@@ -561,7 +561,7 @@ void BSResource_Archive2_ReaderStream_DoClone(void* self, void* arspResult)
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoClone
 
-// @f4 0x141b70630
+// @f4 0x141b70630  bsresource/BSResourceArchive2.cpp:1577
 namespace ns_BSResource_Archive2_ReaderStream_DoOpen {
 // src: PC_PDB_2019 0x141b70630
 
@@ -677,7 +677,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::DoOpen()
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoOpen
 
-// @f4 0x141b707a0
+// @f4 0x141b707a0  bsresource/BSResourceArchive2.cpp:1737
 namespace ns_BSResource_Archive2_ReaderStream_DoRead {
 namespace BSResource {
 
@@ -749,7 +749,7 @@ uint32_t ReaderStream::DoRead(void* apBuffer, uint64_t aBytes, uint64_t& arRead)
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoRead
 
-// @f4 0x141b708e0
+// @f4 0x141b708e0  bsresource/BSResourceArchive2.cpp:1764
 namespace ns_BSResource_Archive2_ReaderStream_DoWrite {
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arWrite) {
@@ -758,7 +758,7 @@ uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, ui
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoWrite
 
-// @f4 0x141b70900
+// @f4 0x141b70900  bsresource/BSResourceArchive2.cpp:1850
 namespace ns_BSResource_Archive2_ReaderStream_DoPrefetchAll {
 // The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
 enum ErrorCode {
@@ -813,7 +813,7 @@ ErrorCode ReaderStream::DoPrefetchAll(uint32_t aPriority) const
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoPrefetchAll
 
-// @f4 0x141b70940
+// @f4 0x141b70940  bsresource/BSResourceArchive2.cpp:1636
 namespace ns_BSResource_Archive2_ReaderStream_DoClose {
 class ReaderStream;
 
@@ -841,7 +841,7 @@ void ReaderStream::DoClose()
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoClose
 
-// @f4 0x141b70990
+// @f4 0x141b70990  bsresource/BSResourceArchive2.cpp:1857
 namespace ns_BSResource_Archive2_ReaderStream_DoGetName {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSFixedString_QLength(uint64_t);
@@ -854,7 +854,7 @@ bool BSResource_Archive2_ReaderStream_DoGetName(uint64_t self, uint64_t arResult
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoGetName
 
-// @f4 0x141b70c80
+// @f4 0x141b70c80  bsresource/BSResourceArchive2.cpp:1869
 namespace ns_BSResource_Archive2_ReaderStream_DoGetKey {
 // A resource stream: slot 3 gives its key.  src: modding community (CommonLibF4 BSResource::StreamBase)
 class StreamBase {
@@ -885,7 +885,7 @@ uint64_t ReaderStream::DoGetKey() const
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoGetKey
 
-// @f4 0x141b70cb0
+// @f4 0x141b70cb0  bsresource/BSResourceArchive2.cpp:1907
 namespace ns_BSResource_Archive2_ReaderStream_DoGetIsFromArchive {
 namespace BSResource {
     namespace Archive2 {
@@ -900,7 +900,7 @@ bool BSResource_Archive2_ReaderStream_DoGetIsFromArchive(BSResource::Archive2::R
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoGetIsFromArchive
 
-// @f4 0x141b70ed0
+// @f4 0x141b70ed0  bsresource/BSResourceArchive2.cpp:1655
 namespace ns_BSResource_Archive2_ReaderStream_StandardRead {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1016,7 +1016,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardRead
 
-// @f4 0x141b71040
+// @f4 0x141b71040  bsresource/BSResourceArchive2.cpp:1724
 extern uint32_t BSResource_Archive2_ReaderStream_StandardRead(void *stream, uint32_t origin, uint64_t distance,
                               uint64_t *transferred);
 
@@ -1033,7 +1033,7 @@ uint32_t AdvanceCountedStream(void *stream, uint64_t distance,
   return result;
 }
 
-// @f4 0x141b710a0
+// @f4 0x141b710a0  bsresource/BSResourceArchive2.cpp:1550
 namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1074,7 +1074,7 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
 
-// @f4 0x141b714c0
+// @f4 0x141b714c0  bsresource/BSResourceArchive2.cpp:2366
 namespace ns_BSResource_RegisterArchive2RegisteredEvent {
 extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
 
@@ -1087,7 +1087,7 @@ void* BSResource_RegisterArchive2RegisteredEvent(void* apSink)
 }
 }   // namespace ns_BSResource_RegisterArchive2RegisteredEvent
 
-// @f4 0x141b714e0
+// @f4 0x141b714e0  bsresource/BSResourceArchive2.cpp:2372
 namespace ns_BSResource_UnregisterArchive2RegisteredEvent {
 extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
 
@@ -1100,7 +1100,7 @@ void* BSResource_UnregisterArchive2RegisteredEvent(void* apSink)
 }
 }   // namespace ns_BSResource_UnregisterArchive2RegisteredEvent
 
-// @f4 0x141b71500
+// @f4 0x141b71500  bsresource/BSResourceArchive2.cpp:2407
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
     extern void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink(uint64_t rcx, uint64_t rdx);
@@ -1113,7 +1113,7 @@ void BSResource_RegisterArchiveStreamOpenedEventSink(uint64_t rcx, uint64_t rdx)
     BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink(targetAddress, rcx);
 }
 
-// @f4 0x141b71520
+// @f4 0x141b71520  bsresource/BSResourceArchive2.cpp:2413
 namespace ns_BSResource_UnregisterArchiveStreamOpenedEventSink {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -1128,13 +1128,13 @@ void BSResource_UnregisterArchiveStreamOpenedEventSink(uint64_t apSink, uint64_t
 }
 }   // namespace ns_BSResource_UnregisterArchiveStreamOpenedEventSink
 
-// @f4 0x141b71540
+// @f4 0x141b71540  bsresource/BSResourceArchive2.cpp:2426
 // Does nothing (an empty override or callback).
 void BSResource_NotifyExternalStreamOpened()
 {
 }
 
-// @f4 0x141b71550
+// @f4 0x141b71550  bsresource/BSResourceArchive2.cpp:2436
 namespace ns_BSResource_RegisterClearArchiveRegistryEventSink {
 extern char* BSTSingletonSDMBase_pinstanceS_Archive2;
 
@@ -1147,7 +1147,7 @@ void* BSResource_RegisterClearArchiveRegistryEventSink(void* apSink)
 }
 }   // namespace ns_BSResource_RegisterClearArchiveRegistryEventSink
 
-// @f4 0x141b71570
+// @f4 0x141b71570  bsresource/BSResourceArchive2.cpp:2442
 namespace ns_BSResource_UnregisterClearArchiveRegistryEventSink {
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -1163,7 +1163,7 @@ void BSResource_UnregisterClearArchiveRegistryEventSink(void* apSink, void* rdx)
 }
 }   // namespace ns_BSResource_UnregisterClearArchiveRegistryEventSink
 
-// @f4 0x141b71590
+// @f4 0x141b71590  bsresource/BSResourceArchive2.cpp:2448
 extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_Archive2;
     extern void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(void* rcx, void* rdx);
@@ -1177,7 +1177,7 @@ void BSResource_NotifyClearArchiveRegistry(void* rcx, void* rdx) {
     BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(targetRcx, targetRdx);
 }
 
-// @f4 0x141b715b0
+// @f4 0x141b715b0  bsresource/BSResourceArchive2.cpp:2453
 namespace ns_UnitTestBSResourceArchive {
 // Does nothing (an empty override or callback).
 void UnitTestBSResourceArchive()
@@ -1185,7 +1185,7 @@ void UnitTestBSResourceArchive()
 }
 }   // namespace ns_UnitTestBSResourceArchive
 
-// @f4 0x141b715c0
+// @f4 0x141b715c0  bsresource/BSResourceArchive2.cpp:1989
 // src: reasoned; takes the held pointer out, leaving null (a release). Name unknown.
 void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
 {
@@ -1194,7 +1194,7 @@ void* BSResource_SDirectory2_HandlePolicy_Acquire(void** slot)
     return value;
 }
 
-// @f4 0x141b715e0
+// @f4 0x141b715e0  bsresource/BSResourceArchive2.cpp:1997
 namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseReader {
 // One 16-byte slot of the first table; only its first pointer is cleared.
 // src: reasoned name
@@ -1238,7 +1238,7 @@ void ClearTables(TableOwner* apPtr)
 }
 }   // namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseReader
 
-// @f4 0x141b71640
+// @f4 0x141b71640  bsresource/BSResourceArchive2.cpp:2007
 namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseWriter {
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 
@@ -1274,7 +1274,7 @@ extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(Cursor* apPtr)
 }
 }   // namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseWriter
 
-// @f4 0x141b716a0
+// @f4 0x141b716a0  bsresource/BSResourceArchive2.cpp:2081
 namespace ns_BSResource_SDirectory2_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_SDirectory2[];
 extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
@@ -1289,7 +1289,7 @@ void BSResource_SDirectory2_InitSDM()
 }
 }   // namespace ns_BSResource_SDirectory2_InitSDM
 
-// @f4 0x141b716d0
+// @f4 0x141b716d0  bsresource/BSResourceArchive2.cpp:2086
 namespace ns_BSResource_SDirectory2_KillSDM {
 class ThreadCursor {
 public:
@@ -1306,7 +1306,7 @@ void BSResource_SDirectory2_KillSDM() {
 }
 }   // namespace ns_BSResource_SDirectory2_KillSDM
 
-// @f4 0x141b71700
+// @f4 0x141b71700  bsresource/BSResourceArchive2.cpp:2091
 namespace ns_BSResource_SDirectory2_GetReader {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
 extern "C" void* BSResource_SDirectory2_ThreadCursor_GetCursor(void* self);
@@ -1322,7 +1322,7 @@ extern "C" void* BSResource_SDirectory2_GetReader(void* result)
 }
 }   // namespace ns_BSResource_SDirectory2_GetReader
 
-// @f4 0x141b71750
+// @f4 0x141b71750  bsresource/BSResourceArchive2.cpp:2098
 namespace ns_BSResource_SDirectory2_GetWriter {
 // Global owner of the physics world.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
@@ -1349,7 +1349,7 @@ World** BSResource_SDirectory2_GetWriter(World** out)
 }
 }   // namespace ns_BSResource_SDirectory2_GetWriter
 
-// @f4 0x141b71d90
+// @f4 0x141b71d90  bsresource/BSResourceArchive2.cpp:2178
 namespace ns_BSResource_SDirectory2_Retrieve_Cursor_ID_Stream {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
@@ -1487,7 +1487,7 @@ bool Retrieve(Cursor& arCursor, const ID& arID, BSTSmartPointer<Stream>& arspStr
 }
 }   // namespace ns_BSResource_SDirectory2_Retrieve_Cursor_ID_Stream
 
-// @f4 0x141b71e30
+// @f4 0x141b71e30  bsresource/BSResourceArchive2.cpp:2234
 namespace ns_BSResource_SDirectory2_Retrieve_ID_AsyncStream {
 // BSResource::SDirectory2::Retrieve  // src: PDB 1.10.155
 
@@ -1594,7 +1594,7 @@ bool Directory::BSResource_SDirectory2_Retrieve_AsyncStream(const BSResource::ID
 } // namespace
 }   // namespace ns_BSResource_SDirectory2_Retrieve_ID_AsyncStream
 
-// @f4 0x141b71ed0
+// @f4 0x141b71ed0  bsresource/BSResourceArchive2.cpp:2254
 namespace ns_BSResource_SDirectory2_Goto {
 void* BSBTreeFile_BPTree_CursorGoto_Archive2(void* part, void* object, void* value);
 
@@ -1610,7 +1610,7 @@ void* BSResource_SDirectory2_Goto(Cursor* arCursor, void* arID)
 }
 }   // namespace ns_BSResource_SDirectory2_Goto
 
-// @f4 0x141b71f00
+// @f4 0x141b71f00  bsresource/BSResourceArchive2.cpp:2262
 namespace ns_BSResource_SDirectory2_Next_BSResourceArchive2 {
 // src: PC_PDB_2019 0x141b71f00
 // Next-entry step of a directory cursor: advance the B-tree cursor, then copy the found key into arID.
@@ -1645,7 +1645,7 @@ bool BSResource_SDirectory2_Next_BSResourceArchive2(Cursor& arCursor, ID& arID)
 }
 }   // namespace ns_BSResource_SDirectory2_Next_BSResourceArchive2
 
-// @f4 0x141b71f60
+// @f4 0x141b71f60  bsresource/BSResourceArchive2.cpp:2276
 namespace ns_BSResource_SDirectory2_Next_BSTSmartPointer {
 // src: PC_PDB_2019 0x141b71f60
 // Advances an Archive2 SDirectory2 cursor, copies the resulting BSResource::ID, and retrieves its stream.
@@ -1774,7 +1774,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_SDirectory2_Next_BSTSmartPointer
 
-// @f4 0x141b72000
+// @f4 0x141b72000  bsresource/BSResourceArchive2.cpp:2327
 namespace ns_BSResource_SDirectory2_Exists {
 struct TreeEntry
 {
@@ -1863,7 +1863,7 @@ bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
 }
 }   // namespace ns_BSResource_SDirectory2_Exists
 
-// @f4 0x141b720d0
+// @f4 0x141b720d0  bsresource/BSResourceArchive2.cpp:2303
 namespace ns_BSResource_SDirectory2_QSize {
 
 class BSFixedString
@@ -1988,7 +1988,7 @@ unsigned int BSResource::SDirectory2::QSize(Cursor& arCursor)
 }
 }   // namespace ns_BSResource_SDirectory2_QSize
 
-// @f4 0x141b72590
+// @f4 0x141b72590  bsresource/BSResourceArchive2.cpp:1296
 namespace ns_BSResource_Archive2_scrapAlloc {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2006,7 +2006,7 @@ void BSResource_Archive2_scrapAlloc(void*, uint32_t aItemCount, uint32_t aItemSi
 }
 }   // namespace ns_BSResource_Archive2_scrapAlloc
 
-// @f4 0x141b725f0
+// @f4 0x141b725f0  bsresource/BSResourceArchive2.cpp:1302
 namespace ns_BSResource_Archive2_scrapFree {
 class MemoryManager;
 
@@ -2030,7 +2030,7 @@ void BSResource_Archive2_scrapFree(ScrapAllocator*, void* apPtr)
 }
 }   // namespace ns_BSResource_Archive2_scrapFree
 
-// @f4 0x141b72650
+// @f4 0x141b72650  bsresource/BSResourceArchive2.cpp:1584
 namespace ns_BSResourceArchive2_lambda_09e90382_operator_call {
 struct Stream {
     virtual void unk00() = 0;
@@ -2076,7 +2076,7 @@ int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
 }
 }   // namespace ns_BSResourceArchive2_lambda_09e90382_operator_call
 
-// @f4 0x141b726e0
+// @f4 0x141b726e0  bsresource/BSResourceArchive2.cpp:1593
 namespace ns_BSResourceArchive2_lambda_3026cdb7_operator_call {
 struct Stream
 {
@@ -2131,7 +2131,7 @@ uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
 }
 }   // namespace ns_BSResourceArchive2_lambda_3026cdb7_operator_call
 
-// @f4 0x141b72750
+// @f4 0x141b72750  bsresource/BSResourceArchive2.cpp:2192
 namespace ns_BSResource_SDirectory2_Retrieve_ID {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -2180,7 +2180,7 @@ bool LocalFn(void* arID, void* arspStream) {
 }
 }   // namespace ns_BSResource_SDirectory2_Retrieve_ID
 
-// @f4 0x141b72800
+// @f4 0x141b72800  bsresource/BSResourceArchive2.cpp:2200
 namespace ns_BSResource_SDirectory2_Retrieve_Cursor_AsyncStream {
 // src: RTTI
 class BSFixedString {
@@ -2411,7 +2411,7 @@ bool BSResource::Archive2::ReaderStream::OpenAsyncReader(StreamPtr<AsyncStream>&
 }
 }   // namespace ns_BSResource_SDirectory2_Retrieve_Cursor_AsyncStream
 
-// @f4 0x141b72a90
+// @f4 0x141b72a90  bsresource/BSResourceArchive2.cpp:2381
 namespace ns_BSResourceArchive2_lambda_427b6610_helper_func_cdecl {
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* string) throw();
 
@@ -2437,7 +2437,7 @@ void BSResourceArchive2_lambda_427b6610_helper_func_cdecl(const char* apPath)
 }
 }   // namespace ns_BSResourceArchive2_lambda_427b6610_helper_func_cdecl
 
-// @f4 0x141b72c40
+// @f4 0x141b72c40  bssystem/BSTBTreeFile.h:2070
 namespace ns_BSBTreeFile_PGFSEDL_ClearEach_Archive2 {
 
 struct TableEntry
@@ -2485,7 +2485,7 @@ void BSBTreeFile_PGFSEDL_ClearEach(InlineEntryTable* apNode)
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_ClearEach_Archive2
 
-// @f4 0x141b72db0
+// @f4 0x141b72db0  bssystem/BSTBTreeFile.h:1129
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSBTreeFile_BPTree_CursorClearEach_Archive2 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2739,7 +2739,7 @@ void Archive2Tree::CursorClearEach<Archive2Tree::NOOPFunctor>(Cursor& arCursor, 
 }   // namespace ns_BSBTreeFile_BPTree_CursorClearEach_Archive2
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b72fe0
+// @f4 0x141b72fe0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSResource_ArchiveRegisteredEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2757,7 +2757,7 @@ int32_t Find_ArchiveRegisteredEvent(BSTPointerArray* arArray, void* const* arVal
 }
 }   // namespace ns_Find_BSResource_ArchiveRegisteredEvent_ArrayEqualFunctor
 
-// @f4 0x141b73030
+// @f4 0x141b73030  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSResource_ArchiveRegisteredEvent {
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -2776,7 +2776,7 @@ int32_t BSTPointerArray::GetItemIndex(void* const& arValue) const
 }
 }   // namespace ns_Find_BSTEventSink_BSResource_ArchiveRegisteredEvent
 
-// @f4 0x141b73080
+// @f4 0x141b73080  bscore/bstarrayalg.h:197
 namespace ns_Find_BSResource_Archive2_ClearRegistryEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2794,7 +2794,7 @@ int32_t Find_ClearRegistryEvent(BSTPointerArray* arArray, void* const* arValue, 
 }
 }   // namespace ns_Find_BSResource_Archive2_ClearRegistryEvent_ArrayEqualFunctor
 
-// @f4 0x141b730d0
+// @f4 0x141b730d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSResource_Archive2_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -2816,7 +2816,7 @@ uint32_t Find(BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray& arArra
 }
 }   // namespace ns_Find_BSTEventSink_BSResource_Archive2_ClearRegistryEvent
 
-// @f4 0x141b73120
+// @f4 0x141b73120  bscore/bstarrayalg.h:197
 namespace ns_Find_BSResource_Archive2_RegisteredEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2834,7 +2834,7 @@ int32_t Find_RegisteredEvent(BSTPointerArray* arArray, void* const* arValue, uin
 }
 }   // namespace ns_Find_BSResource_Archive2_RegisteredEvent_ArrayEqualFunctor
 
-// @f4 0x141b73170
+// @f4 0x141b73170  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSResource_Archive2_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -2856,7 +2856,7 @@ uint32_t Find(BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray& arArray, 
 }
 }   // namespace ns_Find_BSTEventSink_BSResource_Archive2_RegisteredEvent
 
-// @f4 0x141b731c0
+// @f4 0x141b731c0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSResource_Archive2_StreamOpenedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2874,7 +2874,7 @@ int32_t Find_StreamOpenedEvent(BSTPointerArray* arArray, void* const* arValue, u
 }
 }   // namespace ns_Find_BSResource_Archive2_StreamOpenedEvent_ArrayEqualFunctor
 
-// @f4 0x141b73210
+// @f4 0x141b73210  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSResource_Archive2_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -2896,7 +2896,7 @@ uint32_t Find(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArray
 }
 }   // namespace ns_Find_BSTEventSink_BSResource_Archive2_StreamOpenedEvent
 
-// @f4 0x141b73260
+// @f4 0x141b73260  bscore/bstarrayalg.h:197
 namespace ns_Find_BSResource_SDirectory2_Cursor_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2914,7 +2914,7 @@ int32_t Find_SDirectory2(BSTPointerArray* arArray, void* const* arValue, uint32_
 }
 }   // namespace ns_Find_BSResource_SDirectory2_Cursor_ArrayEqualFunctor
 
-// @f4 0x141b732b0
+// @f4 0x141b732b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSResource_SDirectory2_Cursor_BSTArray {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 
@@ -2936,7 +2936,7 @@ uint32_t Find(BSResource_SDirectory2_CursorPtrArray& arArray, BSResource_SDirect
 }
 }   // namespace ns_Find_BSResource_SDirectory2_Cursor_BSTArray
 
-// @f4 0x141b733b0
+// @f4 0x141b733b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSResource_ArchiveRegisteredEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 
@@ -2963,7 +2963,7 @@ bool IsInArray(BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray& arArray, B
 }
 }   // namespace ns_IsInArray_BSResource_ArchiveRegisteredEvent_ArrayEqualFunctor
 
-// @f4 0x141b73410
+// @f4 0x141b73410  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSResource_ArchiveRegisteredEvent {
 namespace BSResource
 {
@@ -3005,7 +3005,7 @@ done:
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_ArchiveRegisteredEvent
 
-// @f4 0x141b73470
+// @f4 0x141b73470  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSResource_Archive2_ClearRegistryEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -3032,7 +3032,7 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray& arArr
 }
 }   // namespace ns_IsInArray_BSResource_Archive2_ClearRegistryEvent_ArrayEqualFunctor
 
-// @f4 0x141b734d0
+// @f4 0x141b734d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -3054,7 +3054,7 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray& arArr
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_ClearRegistryEvent
 
-// @f4 0x141b73530
+// @f4 0x141b73530  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSResource_Archive2_RegisteredEvent_ArrayEqualFunctor {
 struct Entry;
 struct EntryArray
@@ -3079,7 +3079,7 @@ bool EntryArray::IsInArray_Archive2(Entry* const& arValue) const
 }
 }   // namespace ns_IsInArray_BSResource_Archive2_RegisteredEvent_ArrayEqualFunctor
 
-// @f4 0x141b73590
+// @f4 0x141b73590  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -3101,7 +3101,7 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray& arArray,
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_RegisteredEvent
 
-// @f4 0x141b735f0
+// @f4 0x141b735f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSResource_Archive2_StreamOpenedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -3128,7 +3128,7 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArra
 }
 }   // namespace ns_IsInArray_BSResource_Archive2_StreamOpenedEvent_ArrayEqualFunctor
 
-// @f4 0x141b73650
+// @f4 0x141b73650  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -3150,7 +3150,7 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArra
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_Archive2_StreamOpenedEvent
 
-// @f4 0x141b73980
+// @f4 0x141b73980  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_Archive2 {
 // src: reasoned name
 struct Owner;
@@ -3194,7 +3194,7 @@ BlockWalker::BlockWalker(Owner* owner)
 }
 }   // namespace ns_BSBTreeFile_BPTree_ctor_Archive2
 
-// @f4 0x141b739f0
+// @f4 0x141b739f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ArchiveRegisteredEvent {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -3216,7 +3216,7 @@ RecordArray* BSTArray_ctor_ArchiveRegisteredEvent(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_ArchiveRegisteredEvent
 
-// @f4 0x141b73a10
+// @f4 0x141b73a10  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3230,7 +3230,7 @@ void* BSTArray_ctor_ClearRegistryEvent(void* array)
     return array;
 }
 
-// @f4 0x141b73a30
+// @f4 0x141b73a30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_RegisteredEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -3246,7 +3246,7 @@ void* BSTArray_ctor_RegisteredEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_RegisteredEvent
 
-// @f4 0x141b73a50
+// @f4 0x141b73a50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_StreamOpenedEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -3262,7 +3262,7 @@ void* BSTArray_ctor_StreamOpenedEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_StreamOpenedEvent
 
-// @f4 0x141b73a70
+// @f4 0x141b73a70  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_ctor {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -3286,7 +3286,7 @@ PointerEntryArray* BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141b73b60
+// @f4 0x141b73b60  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3329,7 +3329,7 @@ LockedLists141B73B60::LockedLists141B73B60() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_ctor
 
-// @f4 0x141b73bd0
+// @f4 0x141b73bd0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3372,7 +3372,7 @@ LockedLists141B73BD0::LockedLists141B73BD0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_ctor
 
-// @f4 0x141b73c40
+// @f4 0x141b73c40  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3415,7 +3415,7 @@ LockedLists141B73C40::LockedLists141B73C40() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_ctor
 
-// @f4 0x141b73cb0
+// @f4 0x141b73cb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3458,7 +3458,7 @@ LockedLists141B73CB0::LockedLists141B73CB0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_ctor
 
-// @f4 0x141b73d20
+// @f4 0x141b73d20  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_Archive2 {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -3489,7 +3489,7 @@ void* BSTObjectArena_ctor_Archive2(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_Archive2
 
-// @f4 0x141b73e00
+// @f4 0x141b73e00  bscore/BSTSmallIndexScatterTable.h:207
 namespace ns_BSTSmallIndexScatterTable_ctor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -3543,7 +3543,7 @@ Table* BSTSmallIndexScatterTable_ctor(Table* self, uint16_t ausInitalSize)
 }
 }   // namespace ns_BSTSmallIndexScatterTable_ctor
 
-// @f4 0x141b73f60
+// @f4 0x141b73f60  bsresource/BSResourceArchive2.cpp:1225
 namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2 {
 void BSFixedString_ctor(BSFixedString* string) throw();
 
@@ -3603,7 +3603,7 @@ AsyncReaderStream::AsyncReaderStream(const AsyncReaderStream& arRhs) throw()
 } // namespace BSResource
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2
 
-// @f4 0x141b740c0
+// @f4 0x141b740c0  bsresource/BSResourceArchive2.cpp:238
 namespace ns_BSResource_Archive2_BSALoader_ctor {
 struct ArchiveStream;
 struct ArchiveStreamMethods {
@@ -3725,7 +3725,7 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
 }
 }   // namespace ns_BSResource_Archive2_BSALoader_ctor
 
-// @f4 0x141b743b0
+// @f4 0x141b743b0  bssystem/BSTBTreeFile.h:1244
 struct Pair10 {
     uint64_t a;
     uint64_t b;
@@ -3744,7 +3744,7 @@ Cursor16::Cursor16() : depth140(0) {
     memset(vals, 0, sizeof(vals));
 }
 
-// @f4 0x141b74420
+// @f4 0x141b74420  bsresource/BSResourceArchive2.cpp:1098
 namespace ns_BSResource_SDirectory2_Cursor_ctor {
 extern "C" void BSBTreeFile_BPTree_Cursor_ctor_Archive2(void* self);
 
@@ -3802,7 +3802,7 @@ BuilderObject::BuilderObject(void* apIndex)
 }
 }   // namespace ns_BSResource_SDirectory2_Cursor_ctor
 
-// @f4 0x141b74470
+// @f4 0x141b74470  bsresource/BSResourceArchive2.cpp:711
 namespace ns_BSResource_Archive2_Index_CursorWithEntry_ctor {
 
 struct CursorWithEntry
@@ -3828,7 +3828,7 @@ CursorWithEntry* BSResource_Archive2_Index_CursorWithEntry_ctor(CursorWithEntry*
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorWithEntry_ctor
 
-// @f4 0x141b744b0
+// @f4 0x141b744b0  bsresource/BSResourceArchive2.cpp:79
 namespace ns_BSResource_Archive2_DataReader_DataLoader_ctor {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint32_t size, uint32_t align);
 
@@ -3854,7 +3854,7 @@ extern "C" DataLoader* BSResource_Archive2_DataReader_DataLoader_ctor(DataLoader
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_ctor
 
-// @f4 0x141b74590
+// @f4 0x141b74590  bsresource/BSResourceArchive2.cpp:549
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2 {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -3895,7 +3895,7 @@ extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry*
 }
 }   // namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2
 
-// @f4 0x141b74630
+// @f4 0x141b74630  bsresource/BSResourceArchive2.cpp:531
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2 {
 extern "C" void BSFixedString_ctor(void* self);
 
@@ -3916,7 +3916,7 @@ extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2(Entr
 }
 }   // namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2
 
-// @f4 0x141b746e0
+// @f4 0x141b746e0  bsresource/BSResourceArchive2.cpp:722
 namespace ns_BSResource_Archive2_Index_ctor {
 extern "C" const uint8_t BSResource_Archive2_Index_vftable_RegisteredEvent[];
 extern "C" const uint8_t BSResource_Archive2_Index_vftable_ClearRegistryEvent[];
@@ -4042,7 +4042,7 @@ Index::Index(Pager* apPager)
 }
 }   // namespace ns_BSResource_Archive2_Index_ctor
 
-// @f4 0x141b74860
+// @f4 0x141b74860  bsresource/BSResourceArchive2.cpp:487
 namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2 {
 struct Arg1;
 struct Loose;
@@ -4071,7 +4071,7 @@ Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Loose* apThis, Ar
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2
 
-// @f4 0x141b748a0
+// @f4 0x141b748a0  bsresource/BSResourceArchive2.cpp:483
 namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2 {
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
@@ -4091,7 +4091,7 @@ Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2(Loose* self, co
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2
 
-// @f4 0x141b748d0
+// @f4 0x141b748d0  bsresource/BSResourceArchive2.cpp:479
 namespace ns_BSResource_Archive2_Index_Loose_ctor_Location {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -4106,7 +4106,7 @@ void* BSResource_Archive2_Index_Loose_ctor_Location(void* apArg1, void* apLocati
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_ctor_Location
 
-// @f4 0x141b74900
+// @f4 0x141b74900  bsresource/BSResourceArchive2.cpp:976
 namespace ns_BSResource_Archive2_Manager_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
@@ -4228,7 +4228,7 @@ Manager::Manager() : ArchivePrefix(this), cacheLocation(str_MemoryCacheLocation)
 }
 }   // namespace ns_BSResource_Archive2_Manager_ctor
 
-// @f4 0x141b74b40
+// @f4 0x141b74b40  bsresource/BSResourceArchive2.cpp:967
 namespace ns_BSResource_Archive2_Manager_MemoryCacheLocation_ctor {
 struct MemoryCacheLocation;
 
@@ -4249,7 +4249,7 @@ MemoryCacheLocation* BSResource_Archive2_Manager_MemoryCacheLocation_ctor(Memory
 }
 }   // namespace ns_BSResource_Archive2_Manager_MemoryCacheLocation_ctor
 
-// @f4 0x141b74bc0
+// @f4 0x141b74bc0  bsresource/BSResourceArchive2.cpp:696
 namespace ns_BSResource_Archive2_Index_Pager_ctor {
 void BSBTreeFile_MemoryPager_ctor(void*, void*, int);
 
@@ -4260,7 +4260,7 @@ void* BSResource_Archive2_Index_Pager_ctor(void* apArg1, void* aPageCount)
 }
 }   // namespace ns_BSResource_Archive2_Index_Pager_ctor
 
-// @f4 0x141b74be0
+// @f4 0x141b74be0  bsresource/BSResourceArchive2.cpp:1326
 namespace ns_BSResource_Archive2_ReaderStream_StandardContext_ctor {
 extern "C" void* BSSystemFileStreamer_GetThreadEventFlag(void* self);
 extern "C" void* memset_2(void* dst, int val, size_t size);
@@ -4311,7 +4311,7 @@ extern "C" StandardContext* BSResource_Archive2_ReaderStream_StandardContext_cto
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_ctor
 
-// @f4 0x141b74d30
+// @f4 0x141b74d30  bsresource/BSResourceArchive2.cpp:153
 namespace ns_BSResource_Archive2_DataReader_StringLoader_ctor {
 // BSResource::Archive2::DataReader::StringLoader constructor.
 // src: PDB 1.10.155 (StringLoader::StringLoader)
@@ -4381,7 +4381,7 @@ BSResource::Archive2::DataReader::StringLoader::StringLoader(
 }
 }   // namespace ns_BSResource_Archive2_DataReader_StringLoader_ctor
 
-// @f4 0x141b74e70
+// @f4 0x141b74e70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ArchiveRegisteredEvent {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4406,7 +4406,7 @@ void BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::BSTArray_dtor_Archiv
 }
 }   // namespace ns_BSTArray_dtor_ArchiveRegisteredEvent
 
-// @f4 0x141b74eb0
+// @f4 0x141b74eb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4431,7 +4431,7 @@ void BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::BSTArray_dtor_C
 }
 }   // namespace ns_BSTArray_dtor_ClearRegistryEvent
 
-// @f4 0x141b74ef0
+// @f4 0x141b74ef0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4456,7 +4456,7 @@ void BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::BSTArray_dtor_Regi
 }
 }   // namespace ns_BSTArray_dtor_RegisteredEvent
 
-// @f4 0x141b74f30
+// @f4 0x141b74f30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4481,7 +4481,7 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::BSTArray_dtor_St
 }
 }   // namespace ns_BSTArray_dtor_StreamOpenedEvent
 
-// @f4 0x141b74f70
+// @f4 0x141b74f70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_dtor {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4691,7 +4691,7 @@ void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_dtor
 
-// @f4 0x141b752c0
+// @f4 0x141b752c0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_Archive2 {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -4733,7 +4733,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_dtor_Archive2
 
-// @f4 0x141b75460
+// @f4 0x141b75460  bsresource/BSResourceArchive2.cpp:1216
 namespace ns_BSResource_Archive2_AsyncReaderStream_dtor {
 
 struct AsyncStream
@@ -4800,7 +4800,7 @@ BSResource::Archive2::AsyncReaderStream::~AsyncReaderStream() throw()
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_dtor
 
-// @f4 0x141b754e0
+// @f4 0x141b754e0  bsresource/BSResourceArchive2.cpp:324
 namespace ns_BSResource_Archive2_BSALoader_dtor {
 // src: reasoned name
 struct AutoScrapBuffer {
@@ -4853,7 +4853,7 @@ extern "C" void BSResource_SDirectory2_Cursor_dtor(Cursor* self)
 }
 }   // namespace ns_BSResource_SDirectory2_Cursor_dtor
 
-// @f4 0x141b75540
+// @f4 0x141b75540  bsresource/BSResourceArchive2.cpp:713
 namespace ns_BSResource_Archive2_Index_CursorWithEntry_dtor {
 extern "C" {
     void BSFixedString_dtor(void* self);
@@ -4874,7 +4874,7 @@ extern "C" void BSResource_Archive2_Index_CursorWithEntry_dtor(CursorWithEntry* 
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorWithEntry_dtor
 
-// @f4 0x141b75570
+// @f4 0x141b75570  bsresource/BSResourceArchive2.cpp:81
 namespace ns_BSResource_Archive2_DataReader_DataLoader_dtor {
 class Stream
 {
@@ -4917,7 +4917,7 @@ void DataLoader::BSResource_Archive2_DataReader_DataLoader_dtor()
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_dtor
 
-// @f4 0x141b755d0
+// @f4 0x141b755d0  bsresource/BSResourceArchive2.cpp:579
 namespace ns_BSResource_Archive2_Index_Entry_dtor {
 void BSFixedString_dtor(void* object);
 
@@ -5010,7 +5010,7 @@ void BSResource_Archive2_Index_dtor(Index* object)
 }
 }   // namespace ns_BSResource_Archive2_Index_dtor
 
-// @f4 0x141b756f0
+// @f4 0x141b756f0  bsresource/BSResourceArchive2.cpp:982
 namespace ns_BSResource_Archive2_Manager_dtor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -5125,7 +5125,7 @@ Manager::~Manager()
 }
 }   // namespace ns_BSResource_Archive2_Manager_dtor
 
-// @f4 0x141b75890
+// @f4 0x141b75890  bsresource/BSResourceArchive2.cpp:158
 namespace ns_BSResource_Archive2_DataReader_StringLoader_dtor {
 // A reference-counted object whose count lives in the high bits.
 struct Stream
@@ -5168,7 +5168,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
 }
 }   // namespace ns_BSResource_Archive2_DataReader_StringLoader_dtor
 
-// @f4 0x141b758f0
+// @f4 0x141b758f0  bsresource/BSResourceArchive2.cpp:2029
 namespace ns_BSResource_SDirectory2_ThreadCursor_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -5241,7 +5241,7 @@ void BSResource_SDirectory2_ThreadCursor_dtor(ThreadCursor* self)
 }
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_dtor
 
-// @f4 0x141b759c0
+// @f4 0x141b759c0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSResourceArchive2 {
 struct AsyncStream {
     virtual void Release(int flag);
@@ -5282,7 +5282,7 @@ extern "C" AsyncStream** BSTSmartPointer_operator_assign_BSResourceArchive2(Asyn
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSResourceArchive2
 
-// @f4 0x141b75a30
+// @f4 0x141b75a30  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_SDirectory2 {
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -5350,7 +5350,7 @@ BindContextHolder& BindContextHolder::BSTSmartPointer_operator_assign_SDirectory
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_SDirectory2
 
-// @f4 0x141b75bf0
+// @f4 0x141b75bf0  bsresource/BSResourceArchive2.cpp:489
 namespace ns_BSResource_Archive2_Index_Loose_operator_assign {
 void BSFixedString_operator_assign(void* destination, void* source);
 
@@ -5367,7 +5367,7 @@ Object* BSResource_Archive2_Index_Loose_operator_assign(Object* object, Object* 
 }
 }   // namespace ns_BSResource_Archive2_Index_Loose_operator_assign
 
-// @f4 0x141b75f40
+// @f4 0x141b75f40  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSResource {
 struct Arg1;
 
@@ -5852,7 +5852,7 @@ void* ScalarDeletingDestructor(BSResource::SDirectory2::ThreadCursor* object, un
 }
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_scalar_deleting_dtor
 
-// @f4 0x141b76560
+// @f4 0x141b76560  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ArchiveRegisteredEvent {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 
@@ -5873,7 +5873,7 @@ uint32_t BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::Add(BSTEventSink
 }
 }   // namespace ns_BSTArray_Add_ArchiveRegisteredEvent
 
-// @f4 0x141b765c0
+// @f4 0x141b765c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -5894,7 +5894,7 @@ uint32_t BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::Add(BSTEven
 }
 }   // namespace ns_BSTArray_Add_ClearRegistryEvent
 
-// @f4 0x141b76620
+// @f4 0x141b76620  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -5915,7 +5915,7 @@ uint32_t BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::Add(BSTEventSi
 }
 }   // namespace ns_BSTArray_Add_RegisteredEvent
 
-// @f4 0x141b76680
+// @f4 0x141b76680  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -5936,7 +5936,7 @@ uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Add(BSTEvent
 }
 }   // namespace ns_BSTArray_Add_StreamOpenedEvent
 
-// @f4 0x141b766e0
+// @f4 0x141b766e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 
@@ -5957,7 +5957,7 @@ uint32_t BSResource_SDirectory2_CursorPtrArray::Add(BSResource_SDirectory2_Curso
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b76740
+// @f4 0x141b76740  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_Archive2 {
 // src: PDB 1.10.155
 struct BSStringPoolEntry;
@@ -6026,7 +6026,7 @@ unsigned int BSTObjectArena_Add_Archive2(ObjectArena* arena, const Entry* arElem
 }
 }   // namespace ns_BSTObjectArena_Add_Archive2
 
-// @f4 0x141b767f0
+// @f4 0x141b767f0  bsresource/BSResourceArchive2.cpp:830
 namespace ns_BSResource_Archive2_Index_AddDataFile {
 // src: PC_PDB_2019 0x141b767f0
 
@@ -6202,7 +6202,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Archive2_Index_AddDataFile
 
-// @f4 0x141b76d90
+// @f4 0x141b76d90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ArchiveRegisteredEvent {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 
@@ -6220,7 +6220,7 @@ uint32_t BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::AddUninitialized
 }
 }   // namespace ns_BSTArray_AddUninitialized_ArchiveRegisteredEvent
 
-// @f4 0x141b76dd0
+// @f4 0x141b76dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -6238,7 +6238,7 @@ uint32_t BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::AddUninitia
 }
 }   // namespace ns_BSTArray_AddUninitialized_ClearRegistryEvent
 
-// @f4 0x141b76e10
+// @f4 0x141b76e10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -6256,7 +6256,7 @@ uint32_t BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddUninitialized_RegisteredEvent
 
-// @f4 0x141b76e50
+// @f4 0x141b76e50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -6274,7 +6274,7 @@ uint32_t BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::AddUninitial
 }
 }   // namespace ns_BSTArray_AddUninitialized_StreamOpenedEvent
 
-// @f4 0x141b76e90
+// @f4 0x141b76e90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SDirectory2 {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 
@@ -6292,7 +6292,7 @@ uint32_t BSResource_SDirectory2_CursorPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_SDirectory2
 
-// @f4 0x141b772f0
+// @f4 0x141b772f0  bscore/BSTSmallIndexScatterTable.h:115
 namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSResource {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
@@ -6398,7 +6398,7 @@ typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID
 template bool IDScatterTable::BaseInsert(unsigned int, BSResource::ID* const&);
 }   // namespace ns_BSTSmallIndexScatterTable_BaseInsert_BSResource
 
-// @f4 0x141b77460
+// @f4 0x141b77460  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_Archive2 {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* result) {
@@ -6427,7 +6427,7 @@ uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* res
 }
 }   // namespace ns_BSTObjectArena_Begin_Archive2
 
-// @f4 0x141b774d0
+// @f4 0x141b774d0  bsresource/BSResourceArchive2.cpp:1341
 namespace ns_BSResource_Archive2_ReaderStream_StandardContext_BeginMultiplexed {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -6522,7 +6522,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::Begin
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_BeginMultiplexed
 
-// @f4 0x141b77580
+// @f4 0x141b77580  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ArchiveRegisteredEvent {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 
@@ -6543,7 +6543,7 @@ void BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_Clear_ArchiveRegisteredEvent
 
-// @f4 0x141b775b0
+// @f4 0x141b775b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -6564,7 +6564,7 @@ void BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::Clear(bool abFr
 }
 }   // namespace ns_BSTArray_Clear_ClearRegistryEvent
 
-// @f4 0x141b775e0
+// @f4 0x141b775e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -6585,7 +6585,7 @@ void BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_Clear_RegisteredEvent
 
-// @f4 0x141b77610
+// @f4 0x141b77610  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -6606,7 +6606,7 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::Clear(bool abFre
 }
 }   // namespace ns_BSTArray_Clear_StreamOpenedEvent
 
-// @f4 0x141b77640
+// @f4 0x141b77640  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 
@@ -6627,7 +6627,7 @@ void BSResource_SDirectory2_CursorPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b77670
+// @f4 0x141b77670  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_Archive2 {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -6712,7 +6712,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_Archive2
 
-// @f4 0x141b777d0
+// @f4 0x141b777d0  bscore/BSTSmallIndexScatterTable.h:226
 namespace ns_BSTSmallIndexScatterTable_Clear_Archive2 {
 extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
@@ -6753,7 +6753,7 @@ void BSTSmallIndexScatterTable_Clear_Archive2(Object* object, bool abFreeMemory)
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Clear_Archive2
 
-// @f4 0x141b77850
+// @f4 0x141b77850  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_Archive2 {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTObjectArena_RemoveHeadPage_Archive2(uint64_t, uint32_t);
@@ -6790,7 +6790,7 @@ void BSTObjectArena_ClearFront_Archive2(uint64_t self, uint8_t abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
 
-// @f4 0x141b778f0
+// @f4 0x141b778f0  bsresource/bsresourcelocation.h:246
 namespace ns_BSResource_Location_CreateAsyncStream {
 class Location {
 public:
@@ -6814,7 +6814,7 @@ uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, u
 }
 }   // namespace ns_BSResource_Location_CreateAsyncStream
 
-// @f4 0x141b77930
+// @f4 0x141b77930  bssystem/BSTBTreeFile.h:1271
 bool BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 void BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(uint64_t object, uint64_t source, uint64_t value, uint64_t context, uint32_t count, uint32_t flags);
 
@@ -6824,7 +6824,7 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_Archive2(uint64_t object, uint64_t 
         BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2(object, source, value, context, count, flags);
 }
 
-// @f4 0x141b779c0
+// @f4 0x141b779c0  bssystem/BSTBTreeFile.h:859
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_Archive2 {
 namespace BSResource { namespace Archive2 { namespace Index {
 class Entry
@@ -6890,7 +6890,7 @@ bool Tree::BSBTreeFile_BPTree_CursorGetAt_Archive2(const Cursor& arCursor, Local
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGetAt_Archive2
 
-// @f4 0x141b77a20
+// @f4 0x141b77a20  bsresource/BSResourceArchive2.cpp:733
 namespace ns_BSResource_Archive2_Index_CursorGetAt {
 namespace BSResource {
 class Stream;
@@ -7019,7 +7019,7 @@ bool Index::CursorGetAt(CursorWithEntry& cursor) const {
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorGetAt
 
-// @f4 0x141b77a90
+// @f4 0x141b77a90  bssystem/BSTBTreeFile.h:809
 namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2 {
 struct ResourceNode
 {
@@ -7104,7 +7104,7 @@ bool ResourceTree::BSBTreeFile_BPTree_CursorGoto_Archive2(ResourcePath& arCursor
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
 
-// @f4 0x141b77b90
+// @f4 0x141b77b90  bsresource/BSResourceArchive2.cpp:751
 namespace ns_BSResource_Archive2_Index_CursorInsert {
 extern "C" bool BSBTreeFile_BPTree_CursorGoto_Archive2(void* self);
 extern "C" void BSBTreeFile_BPTree_CursorInsertAt_Archive2(void* self, void* a, void* b, void* c, bool flag);
@@ -7118,7 +7118,7 @@ extern "C" void BSResource_Archive2_Index_CursorInsert(void* self, void* arCurso
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsert
 
-// @f4 0x141b77be0
+// @f4 0x141b77be0  bssystem/BSTBTreeFile.h:1012
 namespace ns_BSBTreeFile_BPTree_CursorInsertAt_Archive2 {
 
 namespace BSBTreeFile {
@@ -7258,7 +7258,7 @@ template<> bool ArchiveTree::CursorInsertAt(Cursor& arCursor, const ArchiveEntry
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertAt_Archive2
 
-// @f4 0x141b77d60
+// @f4 0x141b77d60  bsresource/BSResourceArchive2.cpp:745
 namespace ns_BSResource_Archive2_Index_CursorInsertAt {
 struct CursorWithEntry;
 
@@ -7281,7 +7281,7 @@ void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWi
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 
-// @f4 0x141b77d90
+// @f4 0x141b77d90  bssystem/BSTBTreeFile.h:1339
 namespace ns_BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2 {
 namespace BSBTreeFile
 {
@@ -7535,7 +7535,7 @@ namespace BSBTreeFile
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorInsertSplitNonRoot_Archive2
 
-// @f4 0x141b780c0
+// @f4 0x141b780c0  bssystem/BSTBTreeFile.h:871
 namespace ns_BSBTreeFile_BPTree_CursorNext_BSResource {
 namespace BSResource {
 struct FileID {
@@ -7695,7 +7695,7 @@ bool BPTree<Index::Pager, ArchivePage, 16>::CursorNext(Cursor& arCursor, Index::
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorNext_BSResource
 
-// @f4 0x141b78310
+// @f4 0x141b78310  bssystem/BSTBTreeFile.h:1296
 namespace ns_BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2 {
 namespace BSResource
 {
@@ -7832,7 +7832,7 @@ bool BSBTreeFile::BPTree<
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorTrySiblingOverflow_Archive2
 
-// @f4 0x141b78430
+// @f4 0x141b78430  bsresource/BSResourceArchive2.cpp:1235
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClone {
 // The node the new object is built against.  src: reasoned name
 struct AsyncReaderStream {
@@ -7881,7 +7881,7 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoClone
 
-// @f4 0x141b784e0
+// @f4 0x141b784e0  bsresource/BSResourceArchive2.cpp:1285
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClose {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
 class StreamBase {
@@ -7916,7 +7916,7 @@ void AsyncReaderStream::DoClose()
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoClose
 
-// @f4 0x141b78510
+// @f4 0x141b78510  bsresource/bsresourcestream.h:160
 namespace ns_BSResource_Stream_DoCreateAsync {
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -7935,7 +7935,7 @@ ErrorCode BSResource_Stream_DoCreateAsync(const Stream*, BSTSmartPointer<AsyncSt
 }
 }   // namespace ns_BSResource_Stream_DoCreateAsync
 
-// @f4 0x141b78520
+// @f4 0x141b78520  bsresource/bsresourcestream.h:164
 namespace ns_BSResource_Stream_DoCreateOp {
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -7954,7 +7954,7 @@ ErrorCode BSResource_Stream_DoCreateOp(const Stream*, BSTSmartPointer<ICacheDriv
 }
 }   // namespace ns_BSResource_Stream_DoCreateOp
 
-// @f4 0x141b78530
+// @f4 0x141b78530  bsresource/bsresourcestreambase.h:157
 namespace ns_BSResource_StreamBase_DoGetInfo {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -7969,7 +7969,7 @@ ErrorCode DoGetInfo(StreamBase*, Info&)
 }
 }   // namespace ns_BSResource_StreamBase_DoGetInfo
 
-// @f4 0x141b78540
+// @f4 0x141b78540  bsresource/bsresourcestream.h:166
 namespace ns_BSResource_Stream_DoGetIsFromArchive {
 namespace BSResource {
     class Stream;
@@ -7982,14 +7982,14 @@ bool BSResource_Stream_DoGetIsFromArchive(BSResource::Stream* object)
 }
 }   // namespace ns_BSResource_Stream_DoGetIsFromArchive
 
-// @f4 0x141b78550
+// @f4 0x141b78550  bsresource/bsresourcestreambase.h:156
 // Returns the constant.
 uint64_t BSResource_StreamBase_DoGetKey()
 {
     return 0xffffffff00000000ULL;
 }
 
-// @f4 0x141b78560
+// @f4 0x141b78560  bsresource/bsresourcestream.h:157
 namespace ns_BSResource_Stream_DoGetName {
 extern "C" void* BSFixedString_ctor_char(void* self, uint32_t value);
 extern "C" void BSFixedString_operator_assign_2(void* self, void* ptr);
@@ -8005,7 +8005,7 @@ extern "C" bool BSResource_Stream_DoGetName(void* self, void* arResult)
 }
 }   // namespace ns_BSResource_Stream_DoGetName
 
-// @f4 0x141b785a0
+// @f4 0x141b785a0  bsresource/BSResourceArchive2.cpp:1231
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoOpen {
 // An asynchronous resource stream: flags at 0xc (updated atomically), slot 1 opens, slot 2 closes.  src: modding community (CommonLibF4 BSResource::AsyncStream)
 class StreamBase {
@@ -8040,7 +8040,7 @@ uint32_t AsyncReaderStream::DoOpen()
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoOpen
 
-// @f4 0x141b785d0
+// @f4 0x141b785d0  bsresource/bsresourcestream.h:154
 namespace ns_BSResource_Stream_DoPrefetchAll {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8054,7 +8054,7 @@ ErrorCode DoPrefetchAll(const Stream*, uint32_t)
 }
 }   // namespace ns_BSResource_Stream_DoPrefetchAll
 
-// @f4 0x141b785e0
+// @f4 0x141b785e0  bsresource/bsresourceasyncstream.h:204
 namespace ns_BSResource_AsyncStream_DoPrefetchAt {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8068,7 +8068,7 @@ ErrorCode DoPrefetchAt(const AsyncStream*, uint64_t, uint64_t, uint32_t)
 }
 }   // namespace ns_BSResource_AsyncStream_DoPrefetchAt
 
-// @f4 0x141b785f0
+// @f4 0x141b785f0  bsresource/bsresourcestream.h:148
 namespace ns_BSResource_Stream_DoPrefetchAt {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8082,7 +8082,7 @@ ErrorCode DoPrefetchAt(const Stream*, uint64_t, uint64_t, uint32_t)
 }
 }   // namespace ns_BSResource_Stream_DoPrefetchAt
 
-// @f4 0x141b78600
+// @f4 0x141b78600  bsresource/bsresourcestream.h:162
 namespace ns_BSResource_Stream_DoQTaggedPrioritizedReadSupported {
 namespace BSResource {
     class Stream;
@@ -8095,7 +8095,7 @@ bool BSResource_Stream_DoQTaggedPrioritizedReadSupported(BSResource::Stream* obj
 }
 }   // namespace ns_BSResource_Stream_DoQTaggedPrioritizedReadSupported
 
-// @f4 0x141b78610
+// @f4 0x141b78610  bsresource/bsresourcestream.h:142
 namespace ns_BSResource_Stream_DoReadAt {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8109,7 +8109,7 @@ ErrorCode DoReadAt(const Stream*, void*, uint64_t, uint64_t, uint64_t&)
 }
 }   // namespace ns_BSResource_Stream_DoReadAt
 
-// @f4 0x141b78620
+// @f4 0x141b78620  bsresource/bsresourcestream.h:146
 namespace ns_BSResource_Stream_DoSetEndOfStream {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8123,7 +8123,7 @@ ErrorCode DoSetEndOfStream(Stream*)
 }
 }   // namespace ns_BSResource_Stream_DoSetEndOfStream
 
-// @f4 0x141b78630
+// @f4 0x141b78630  bsresource/BSResourceArchive2.cpp:1251
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartPacketAlignedBufferedRead {
 // The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
 enum ErrorCode {
@@ -8179,7 +8179,7 @@ ErrorCode AsyncReaderStream::DoStartPacketAlignedBufferedRead(PacketAlignedBuffe
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartPacketAlignedBufferedRead
 
-// @f4 0x141b78680
+// @f4 0x141b78680  bsresource/BSResourceArchive2.cpp:1245
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartRead {
 // The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
 enum ErrorCode {
@@ -8231,7 +8231,7 @@ ErrorCode AsyncReaderStream::DoStartRead(void* apBuffer, uint64_t aBytes, uint64
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartRead
 
-// @f4 0x141b786a0
+// @f4 0x141b786a0  bsresource/bsresourcestream.h:150
 namespace ns_BSResource_Stream_DoStartTaggedPrioritizedRead {
 class BSEventFlag;
 
@@ -8247,7 +8247,7 @@ ErrorCode BSResource_Stream_DoStartTaggedPrioritizedRead(const Stream*, void*, u
 }
 }   // namespace ns_BSResource_Stream_DoStartTaggedPrioritizedRead
 
-// @f4 0x141b786b0
+// @f4 0x141b786b0  bsresource/BSResourceArchive2.cpp:1263
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartWrite {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8263,7 +8263,7 @@ ErrorCode DoStartWrite(const AsyncReaderStream*, const void*, uint64_t, uint64_t
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoStartWrite
 
-// @f4 0x141b786c0
+// @f4 0x141b786c0  bsresource/BSResourceArchive2.cpp:1267
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoTruncate {
 namespace BSResource {
 enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
@@ -8279,7 +8279,7 @@ ErrorCode DoTruncate(const AsyncReaderStream*, uint64_t)
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoTruncate
 
-// @f4 0x141b786d0
+// @f4 0x141b786d0  bsresource/BSResourceArchive2.cpp:1274
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoWait {
 // The result of a stream operation.  src: modding community (CommonLibF4 BSResource::ErrorCode)
 enum ErrorCode {
@@ -8334,7 +8334,7 @@ ErrorCode AsyncReaderStream::DoWait(uint64_t& arTransferred, bool abBlock)
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_DoWait
 
-// @f4 0x141b78710
+// @f4 0x141b78710  bsresource/bsresourcestream.h:152
 namespace ns_BSResource_Stream_DoWaitTags {
 class BSEventFlag;
 
@@ -8350,7 +8350,7 @@ ErrorCode BSResource_Stream_DoWaitTags(const Stream*, volatile uint32_t*, uint32
 }
 }   // namespace ns_BSResource_Stream_DoWaitTags
 
-// @f4 0x141b78720
+// @f4 0x141b78720  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Archive2 {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary500(const uintptr_t* fields, uintptr_t* result) {
@@ -8366,7 +8366,7 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary500(const uintptr_t* fields, uintptr
 }
 }   // namespace ns_BSTObjectArena_End_Archive2
 
-// @f4 0x141b78760
+// @f4 0x141b78760  bsresource/BSResourceArchive2.cpp:95
 namespace ns_BSResource_Archive2_DataReader_DataLoader_FillIOBuffer {
 namespace BSResource {
 
@@ -8420,7 +8420,7 @@ ErrorCode DataReader::DataLoader::FillIOBuffer(StreamSmartPtr& arspStream)
 }}
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_FillIOBuffer
 
-// @f4 0x141b787c0
+// @f4 0x141b787c0  bssystem/BSTBTreeFile.h:1798
 namespace ns_BSBTreeFile_PGFSEDL_GetAt_Archive2 {
 // A 0x28-byte slot.
 struct Slot
@@ -8453,7 +8453,7 @@ bool Table::BSBTreeFile_PGFSEDL_GetAt_Archive2(uint32_t auiPos, Target* arEntry)
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_GetAt_Archive2
 
-// @f4 0x141b78970
+// @f4 0x141b78970  bsresource/BSResourceArchive2.cpp:110
 namespace ns_BSResource_Archive2_DataReader_DataLoader_GetData {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -8540,7 +8540,7 @@ BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(cons
 }
 }   // namespace ns_BSResource_Archive2_DataReader_DataLoader_GetData
 
-// @f4 0x141b78a70
+// @f4 0x141b78a70  bsresource/BSResourceArchive2.cpp:785
 namespace ns_BSResource_Archive2_Index_GetDataFileAt_AsyncStream {
 extern "C" void BSTSmartPointer_operator_assign_BSResourceArchive2(void* self, void* entry);
 
@@ -8560,7 +8560,7 @@ extern "C" bool BSResource_Archive2_Index_GetDataFileAt_AsyncStream(Index* self,
 }
 }   // namespace ns_BSResource_Archive2_Index_GetDataFileAt_AsyncStream
 
-// @f4 0x141b78ab0
+// @f4 0x141b78ab0  bsresource/BSResourceArchive2.cpp:772
 namespace ns_BSResource_Archive2_Index_GetDataFileAt_Stream {
 extern "C" void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* self, void* param);
 
@@ -8575,7 +8575,7 @@ extern "C" bool BSResource_Archive2_Index_GetDataFileAt_Stream(uint8_t* self, vo
 }
 }   // namespace ns_BSResource_Archive2_Index_GetDataFileAt_Stream
 
-// @f4 0x141b78af0
+// @f4 0x141b78af0  bsresource/BSResourceArchive2.cpp:799
 namespace ns_BSResource_Archive2_Index_GetDataFileIndex {
 namespace BSResource
 {
@@ -8651,7 +8651,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Archive2_Index_GetDataFileIndex
 
-// @f4 0x141b78ce0
+// @f4 0x141b78ce0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_Archive2 {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_Archive2[];
 extern void* BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -8666,7 +8666,7 @@ void BSTSingletonSDM_InitSDM_Archive2()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_Archive2
 
-// @f4 0x141b78d10
+// @f4 0x141b78d10  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_SDirectory2 {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_SDirectory2[];
 extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
@@ -8681,7 +8681,7 @@ void BSTSingletonSDM_InitSDM_SDirectory2()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_SDirectory2
 
-// @f4 0x141b78d40
+// @f4 0x141b78d40  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Archive2 {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_Archive2[];
 extern void* BSTSingletonSDMBase_pinstanceS_Archive2;
@@ -8696,7 +8696,7 @@ void BSTSingletonSDMBase_InitSDM_Archive2()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Archive2
 
-// @f4 0x141b78d70
+// @f4 0x141b78d70  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_SDirectory2 {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_SDirectory2[];
 extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
@@ -8711,7 +8711,7 @@ void BSTSingletonSDMBase_InitSDM_SDirectory2()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SDirectory2
 
-// @f4 0x141b78da0
+// @f4 0x141b78da0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_SDirectory2 {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -8731,7 +8731,7 @@ void Array::BSTArray_InitialReserve_SDirectory2(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_SDirectory2
 
-// @f4 0x141b78e10
+// @f4 0x141b78e10  bscore/BSTSmallIndexScatterTable.h:250
 namespace ns_BSTSmallIndexScatterTable_Insert_BSResource {
 class IndexedHashEntries;
 
@@ -8768,7 +8768,7 @@ bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const I
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_BSResource
 
-// @f4 0x141b78ff0
+// @f4 0x141b78ff0  bssystem/BSTBTreeFile.h:422
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_InsertSplit {
 extern "C" __declspec(dllimport) errno_t __cdecl memcpy_s(void*, size_t, const void*, size_t);
 namespace BSResource {
@@ -8829,7 +8829,7 @@ finish:
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_InsertSplit
 
-// @f4 0x141b791c0
+// @f4 0x141b791c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_Archive2 {
 extern void* BSTSingletonSDMBase_pinstanceS_Archive2;
 void BSResource_Archive2_Manager_dtor(void*);
@@ -8844,7 +8844,7 @@ void BSTSingletonSDM_KillSDM_Archive2()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_Archive2
 
-// @f4 0x141b791f0
+// @f4 0x141b791f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_SDirectory2 {
 // BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
 class ThreadCursor {
@@ -8870,7 +8870,7 @@ void BSResource_SDirectory2_ThreadCursorSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_SDirectory2
 
-// @f4 0x141b79220
+// @f4 0x141b79220  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Archive2 {
 extern void* BSTSingletonSDMBase_pinstanceS_Archive2;
 void BSResource_Archive2_Manager_dtor(void*);
@@ -8885,7 +8885,7 @@ void BSTSingletonSDMBase_KillSDM_Archive2()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Archive2
 
-// @f4 0x141b79250
+// @f4 0x141b79250  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_SDirectory2 {
 // BSResource::SDirectory2::ThreadCursor: the singleton object (destroyed through its virtual destructor).
 class ThreadCursor {
@@ -8911,7 +8911,7 @@ void BSResource_SDirectory2_ThreadCursorSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SDirectory2
 
-// @f4 0x141b792b0
+// @f4 0x141b792b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ArchiveRegisteredEvent {
 struct BSTEventSinkBSResource_ArchiveRegisteredEvent;  // BSTEventSink<BSResource::ArchiveRegisteredEvent>
 
@@ -8927,7 +8927,7 @@ void BSTEventSinkBSResource_ArchiveRegisteredEventPtrArray::MoveItems(uint32_t a
 }
 }   // namespace ns_BSTArray_MoveItems_ArchiveRegisteredEvent
 
-// @f4 0x141b792e0
+// @f4 0x141b792e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ClearRegistryEvent {
 struct BSTEventSinkBSResource_Archive2_ClearRegistryEvent;  // BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 
@@ -8943,7 +8943,7 @@ void BSTEventSinkBSResource_Archive2_ClearRegistryEventPtrArray::MoveItems(uint3
 }
 }   // namespace ns_BSTArray_MoveItems_ClearRegistryEvent
 
-// @f4 0x141b79310
+// @f4 0x141b79310  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_RegisteredEvent {
 struct BSTEventSinkBSResource_Archive2_RegisteredEvent;  // BSTEventSink<BSResource::Archive2::RegisteredEvent>
 
@@ -8959,7 +8959,7 @@ void BSTEventSinkBSResource_Archive2_RegisteredEventPtrArray::MoveItems(uint32_t
 }
 }   // namespace ns_BSTArray_MoveItems_RegisteredEvent
 
-// @f4 0x141b79340
+// @f4 0x141b79340  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_StreamOpenedEvent {
 struct BSTEventSinkBSResource_Archive2_StreamOpenedEvent;  // BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
 
@@ -8975,7 +8975,7 @@ void BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray::MoveItems(uint32
 }
 }   // namespace ns_BSTArray_MoveItems_StreamOpenedEvent
 
-// @f4 0x141b79370
+// @f4 0x141b79370  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems {
 struct BSResource_SDirectory2_Cursor;  // BSResource::SDirectory2::Cursor
 
@@ -8991,7 +8991,7 @@ void BSResource_SDirectory2_CursorPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b793e0
+// @f4 0x141b793e0  bssystem/BSTBTreeFile.h:324
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft {
 struct Vec3 { float x, y, z; };
 
@@ -9009,7 +9009,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft(Vec3* apNode, uint32_t a
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft
 
-// @f4 0x141b794b0
+// @f4 0x141b794b0  bssystem/BSTBTreeFile.h:345
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight {
 extern "C" {
 extern void* imp_memmove_s;
@@ -9053,7 +9053,7 @@ void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(InteriorNode* apNo
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight
 
-// @f4 0x141b79580
+// @f4 0x141b79580  bssystem/BSTBTreeFile.h:304
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode {
 // src: PC_PDB_2019 0x141b79580
 
@@ -9376,7 +9376,7 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
-// @f4 0x141b79620
+// @f4 0x141b79620  bssystem/BSTBTreeFile.h:1619
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
 uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
@@ -9390,7 +9390,7 @@ uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
     return callResult1;
 }
 
-// @f4 0x141b79650
+// @f4 0x141b79650  bssystem/BSTBTreeFile.h:1633
 namespace ns_BSBTreeFile_BPTree_NewRoot_Archive2 {
 struct BlockAllocator;
 
@@ -9437,7 +9437,7 @@ void StateStack::BSBTreeFile_BPTree_NewRoot_Archive2(const NiPoint3& arKey, void
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewRoot_Archive2
 
-// @f4 0x141b796f0
+// @f4 0x141b796f0  bsresource/BSResourceArchive2.cpp:166
 namespace ns_BSResource_Archive2_DataReader_StringLoader_NextString {
 namespace BSResource {
 enum ErrorCode {
@@ -9505,7 +9505,7 @@ BSResource::ErrorCode BSResource::Archive2::DataReader::StringLoader::NextString
 }
 }   // namespace ns_BSResource_Archive2_DataReader_StringLoader_NextString
 
-// @f4 0x141b79780
+// @f4 0x141b79780  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9647,7 +9647,7 @@ void Unknown::BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(const Unkn
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify
 
-// @f4 0x141b79a80
+// @f4 0x141b79a80  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9789,7 +9789,7 @@ void Unknown::BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify(const
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_Notify
 
-// @f4 0x141b79d80
+// @f4 0x141b79d80  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9931,7 +9931,7 @@ void Unknown::BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(const Un
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify
 
-// @f4 0x141b7a3d0
+// @f4 0x141b7a3d0  bsresource/BSResourceArchive2.cpp:2038
 namespace ns_BSResource_SDirectory2_ThreadCursor_ProcessEvent {
 
 
@@ -10012,7 +10012,7 @@ void* ThreadCursor::ProcessEvent(const ThreadEvent& arEvent, void* )
 }
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_ProcessEvent
 
-// @f4 0x141b7a6a0
+// @f4 0x141b7a6a0  bssystem/BSTBTreeFile.h:362
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey {
 namespace BSResource
 {
@@ -10080,7 +10080,7 @@ namespace BSBTreeFile
 template unsigned int BSBTreeFile::PageBasics<BSResource::ID, 4096>::QPosForKey(const BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode* apNode, const BSResource::ID& arKey);
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey
 
-// @f4 0x141b7ad40
+// @f4 0x141b7ad40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink {
 struct PointerArray
 {
@@ -10150,7 +10150,7 @@ void BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink(RegistrationL
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_RegisterSink
 
-// @f4 0x141b7aef0
+// @f4 0x141b7aef0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink {
 struct PointerArray
 {
@@ -10220,7 +10220,7 @@ void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink(Registra
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_RegisterSink
 
-// @f4 0x141b7b0a0
+// @f4 0x141b7b0a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink {
 struct PointerArray
 {
@@ -10290,7 +10290,7 @@ void BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink(Registratio
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_RegisterSink
 
-// @f4 0x141b7b250
+// @f4 0x141b7b250  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -10385,7 +10385,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_RegisterSink
 
-// @f4 0x141b7b400
+// @f4 0x141b7b400  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove {
 void BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10406,7 +10406,7 @@ void BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove(void* s
 }
 }   // namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141b7b460
+// @f4 0x141b7b460  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ArchiveRegisteredEvent {
 void BSTArray_RemoveFast_ArchiveRegisteredEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10423,7 +10423,7 @@ void BSTArray_RemoveFast_ArchiveRegisteredEvent(void* storage, uint32_t aiIndex,
 }
 }   // namespace ns_BSTArray_RemoveFast_ArchiveRegisteredEvent
 
-// @f4 0x141b7b4c0
+// @f4 0x141b7b4c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ClearRegistryEvent {
 void BSTArray_RemoveFast_ClearRegistryEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10440,7 +10440,7 @@ void BSTArray_RemoveFast_ClearRegistryEvent(void* storage, uint32_t aiIndex, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_ClearRegistryEvent
 
-// @f4 0x141b7b520
+// @f4 0x141b7b520  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_RegisteredEvent {
 void BSTArray_RemoveFast_RegisteredEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10457,7 +10457,7 @@ void BSTArray_RemoveFast_RegisteredEvent(void* storage, uint32_t aiIndex, uint32
 }
 }   // namespace ns_BSTArray_RemoveFast_RegisteredEvent
 
-// @f4 0x141b7b580
+// @f4 0x141b7b580  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_StreamOpenedEvent {
 void BSTArray_RemoveFast_StreamOpenedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10474,7 +10474,7 @@ void BSTArray_RemoveFast_StreamOpenedEvent(void* storage, uint32_t aiIndex, uint
 }
 }   // namespace ns_BSTArray_RemoveFast_StreamOpenedEvent
 
-// @f4 0x141b7b5e0
+// @f4 0x141b7b5e0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Archive2 {
 struct Block {
     uint64_t raw[0x500 / 8];
@@ -10517,7 +10517,7 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_Archive2(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_Archive2
 
-// @f4 0x141b7b660
+// @f4 0x141b7b660  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_Archive2 {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -10561,7 +10561,7 @@ void* BSTObjectArena_Reserve_Archive2(Queue* q) {
 }
 }   // namespace ns_BSTObjectArena_Reserve_Archive2
 
-// @f4 0x141b7b740
+// @f4 0x141b7b740  bscore/BSTSmallIndexScatterTable.h:164
 namespace ns_BSTSmallIndexScatterTable_Resize_BSResource {
 namespace BSResource {
 struct FileID {
@@ -10657,7 +10657,7 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Resize_BSResource
 
-// @f4 0x141b7b8d0
+// @f4 0x141b7b8d0  bssystem/BSTBTreeFile.h:1770
 namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2 {
 struct ID {
     __forceinline uint64_t Id() const {
@@ -10708,7 +10708,7 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* 
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2
 
-// @f4 0x141b7b9f0
+// @f4 0x141b7b9f0  bssystem/BSTBTreeFile.h:393
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt {
 struct ID
 {
@@ -10736,7 +10736,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(Object* apNode, const ID* a
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt
 
-// @f4 0x141b7ba90
+// @f4 0x141b7ba90  bssystem/BSTBTreeFile.h:269
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight {
 struct ID
 {
@@ -10768,7 +10768,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(InteriorNode* apNode, 
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight
 
-// @f4 0x141b7bb50
+// @f4 0x141b7bb50  bssystem/BSTBTreeFile.h:1837
 #pragma push_macro("memmove_s")
 namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_Archive2 {
 extern int (__cdecl *imp_memmove_s)(void*, size_t, const void*, size_t);
@@ -10813,7 +10813,7 @@ bool SmallArray::BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Entry* arEntry, 
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_Archive2
 #pragma pop_macro("memmove_s")
 
-// @f4 0x141b7bbe0
+// @f4 0x141b7bbe0  bssystem/BSTBTreeFile.h:403
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt {
 
 struct PathBuffer {
@@ -10841,7 +10841,7 @@ bool PathBuffer::BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt(const Pat
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt
 
-// @f4 0x141b7bc80
+// @f4 0x141b7bc80  bssystem/BSTBTreeFile.h:470
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowLeft {
 namespace BSResource
 {
@@ -10964,7 +10964,7 @@ namespace BSBTreeFile
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowLeft
 
-// @f4 0x141b7bf60
+// @f4 0x141b7bf60  bssystem/BSTBTreeFile.h:551
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight {
 struct ID {
   unsigned file;
@@ -11032,7 +11032,7 @@ bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __res
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight
 
-// @f4 0x141b7c1f0
+// @f4 0x141b7c1f0  bssystem/BSTBTreeFile.h:1823
 namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_Archive2 {
 extern "C" void BSResource_Archive2_Index_Entry_operator_assign(void* dst, void* src);
 
@@ -11046,7 +11046,7 @@ extern "C" bool BSBTreeFile_PGFSEDL_TryReplaceAt_Archive2(void* apNode, void* ar
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_Archive2
 
-// @f4 0x141b7c250
+// @f4 0x141b7c250  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -11120,7 +11120,7 @@ void BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink(EventSinkLi
 }
 }   // namespace ns_BSTEventSource_BSResource_ArchiveRegisteredEvent_UnregisterSink
 
-// @f4 0x141b7c3f0
+// @f4 0x141b7c3f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -11194,7 +11194,7 @@ void BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink(EventS
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_ClearRegistryEvent_UnregisterSink
 
-// @f4 0x141b7c590
+// @f4 0x141b7c590  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -11268,7 +11268,7 @@ void BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink(EventSink
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_RegisteredEvent_UnregisterSink
 
-// @f4 0x141b7c730
+// @f4 0x141b7c730  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -11342,7 +11342,7 @@ void BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink(EventSi
 }
 }   // namespace ns_BSTEventSource_BSResource_Archive2_StreamOpenedEvent_UnregisterSink
 
-// @f4 0x141b7c8d0
+// @f4 0x141b7c8d0  bsresource/BSResourceArchive2.cpp:1355
 namespace ns_BSResource_Archive2_ReaderStream_StandardContext_UpdateInput {
 // src: PC_PDB_2019 0x141b7c8d0
 // BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::UpdateInput(
@@ -11510,7 +11510,7 @@ ErrorCode ReaderStream::StandardContext::UpdateInput(
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_StandardContext_UpdateInput
 
-// @f4 0x141b7cb40
+// @f4 0x141b7cb40  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSResource {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* result) {
@@ -11539,7 +11539,7 @@ uint64_t* BuildChunkIteratorAtBoundary500(const uintptr_t* fields, uint64_t* res
 }
 }   // namespace ns_BSTObjectArena_begin_BSResource
 
-// @f4 0x141b7ccb0
+// @f4 0x141b7ccb0  bscore/newoverloads.h:169
 namespace ns_simpleFree {
 class MemoryManager;
 
@@ -11558,7 +11558,7 @@ void simpleFree(void*, void* apPtr)
 }
 }   // namespace ns_simpleFree
 
-// @f4 0x141b7ccf0
+// @f4 0x141b7ccf0  bscore/newoverloads.h:159
 namespace ns_simpleMalloc {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;

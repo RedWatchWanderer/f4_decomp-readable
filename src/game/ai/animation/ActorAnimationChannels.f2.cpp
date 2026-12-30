@@ -19,7 +19,7 @@
 #include "types/hkbBlendCurveUtils.h"
 #include "Actor.h"
 
-// @f4 0x140f627f0
+// @f4 0x140f627f0  game/ai/animation/ActorAnimationChannels.cpp:94
 namespace ns_ActorSpeedChannel_Actor_float_operator_call {
 extern const float real_40a00000;
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
@@ -154,7 +154,7 @@ template<> void ActorSpeedChannel<Actor,float>::operator()(const BSFixedString&,
 }
 }   // namespace ns_ActorSpeedChannel_Actor_float_operator_call
 
-// @f4 0x140f62b40
+// @f4 0x140f62b40  game/ai/animation/ActorAnimationChannels.cpp:173
 namespace ns_ActorTurnDeltaChannel_Actor_float_operator_call {
 // src: PDB 1.10.155 (class BSFixedString)
 
@@ -273,7 +273,7 @@ void ActorTurnDeltaChannel<Actor, float>::operator()(const BSFixedString& __form
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_operator_call
 
-// @f4 0x140f63440
+// @f4 0x140f63440  game/ai/animation/ActorAnimationChannels.cpp:444
 extern float appTimer_fDelta;
 extern const float real_3f800000;
 
@@ -327,7 +327,7 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
 }
 }
 
-// @f4 0x140f639f0
+// @f4 0x140f639f0  game/ai/animation/ActorAnimationChannels.cpp:610
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_operator_call {
 
 namespace MovementUtils
@@ -406,7 +406,7 @@ void PlayerDirectionSmoothedChannel<Actor, float>::operator()(
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_operator_call
 
-// @f4 0x140f63bb0
+// @f4 0x140f63bb0  game/ai/animation/ActorAnimationChannels.cpp:655
 namespace ns_PlayerControllerXSumChannel_Actor_float_operator_call {
 class IAnimationGraphManagerHolder {
 public:
@@ -478,7 +478,7 @@ void PlayerControllerXSumChannel<Actor, float>::operator()(const BSFixedString&,
 }
 }   // namespace ns_PlayerControllerXSumChannel_Actor_float_operator_call
 
-// @f4 0x140f63ca0
+// @f4 0x140f63ca0  game/ai/animation/ActorAnimationChannels.cpp:690
 namespace ns_PlayerControllerYSumChannel_Actor_float_operator_call {
 class IAnimationGraphManagerHolder {
 public:

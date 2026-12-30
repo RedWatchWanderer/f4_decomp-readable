@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140c73b00
+// @f4 0x140c73b00  game/magic/MagicUtilities.cpp:241
 namespace ns_MagicUtilities_CanBeReanimated {
 
 namespace BGSBodyPartDefs

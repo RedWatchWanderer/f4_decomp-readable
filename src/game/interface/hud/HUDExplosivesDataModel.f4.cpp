@@ -33,7 +33,7 @@
 #include "types/ExplosiveIndicatorResultEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140a30ae0
+// @f4 0x140a30ae0  game/interface/hud/HUDExplosivesDataModel.cpp:47
 namespace ns_HUDExplosivesDataModel_dtor {
 class BSFixedString {const char* data;public:~BSFixedString();};
 typedef BSFixedString HUDModeType;
@@ -66,7 +66,7 @@ HUDExplosivesDataModel::~HUDExplosivesDataModel() {
 
 }   // namespace ns_HUDExplosivesDataModel_dtor
 
-// @f4 0x140a30ba0
+// @f4 0x140a30ba0  game/interface/hud/HUDExplosivesDataModel.cpp:58
 namespace ns_HUDExplosivesDataModel_UpdateHUDModel {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -405,7 +405,7 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
 }
 }   // namespace ns_HUDExplosivesDataModel_UpdateHUDModel
 
-// @f4 0x140a315c0
+// @f4 0x140a315c0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -454,7 +454,7 @@ int HUDExplosivesDataModel_lambda_261214bc_operator_call(Closure* apThis, int, c
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call
 
-// @f4 0x140a31ee0
+// @f4 0x140a31ee0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_261214bc {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -615,7 +615,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitExplosiveHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_261214bc
 
-// @f4 0x140a32980
+// @f4 0x140a32980  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -685,7 +685,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32a30
+// @f4 0x140a32a30  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -755,7 +755,7 @@ BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>::EventSource(void* ma
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor
 
-// @f4 0x140a32eb0
+// @f4 0x140a32eb0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -860,7 +860,7 @@ BSTValueEventSource<ExplosiveIndicatorResultEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor
 
-// @f4 0x140a33860
+// @f4 0x140a33860  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -989,7 +989,7 @@ void BSTValueEventSource<ExplosiveIndicatorResultEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ClearValue
 
-// @f4 0x140a33ea0
+// @f4 0x140a33ea0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ProcessEvent {
 // src: PC_PDB_2019 0x140a33ea0
 
@@ -1133,7 +1133,7 @@ BSEventNotifyControl BSTValueEventSource<ExplosiveIndicatorResultEvent>::Process
 template class BSTValueEventSource<ExplosiveIndicatorResultEvent>;
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ProcessEvent
 
-// @f4 0x140a34570
+// @f4 0x140a34570  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent {
 // HUDExplosivesDataModel.cpp: BSTOptional<T>::SetValueIfDifferent for the HUD's explosive-indicator array.
 
@@ -1237,7 +1237,7 @@ bool BSTOptional<HUDExplosiveIndicatorDataArray>::SetValueIfDifferent(const HUDE
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_SetValueIfDifferent
 
-// @f4 0x142a7a0a0
+// @f4 0x142a7a0a0  game/interface/hud/HUDExplosivesDataModel.cpp:35
 namespace ns_init_fExplosiveIndicatorEvalRange {
 // src: PC_PDB_2019 0x142a7a0a0: fExplosiveIndicatorEvalRange. One definition, two functions: its dynamic initializer 0x142a7a0a0 and its atexit
 // destructor 0x142bc8b50.

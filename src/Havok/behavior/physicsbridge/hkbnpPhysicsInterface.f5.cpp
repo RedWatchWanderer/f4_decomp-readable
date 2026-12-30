@@ -7,7 +7,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkbRagdollInterface.h"
 
-// @f4 0x1418d67f0
+// @f4 0x1418d67f0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:1016
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkbnpPhysicsInterface_setRigidBodyTypeImpl {
@@ -284,7 +284,7 @@ void hkbnpPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject* handle,hkbR
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418dab50
+// @f4 0x1418dab50  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.inl:10
 namespace ns_hknpMotionCinfo_initializeFromBody {
 
 class hkLocalFrame : public hkReferencedObject {

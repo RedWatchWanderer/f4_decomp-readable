@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141cf9ab0
+// @f4 0x141cf9ab0  bsmain/BSNiNodeUtils.cpp:59
 void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item);
 
 // src: reasoned; BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils with the address of a copy of the item, when there is one. Name unknown.
@@ -18,7 +18,7 @@ void BSNiNodeUtils_ReparentSkinInstances(void* object, void* item)
     }
 }
 
-// @f4 0x141cf9ad0
+// @f4 0x141cf9ad0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils {
 struct Node_141cf9ad0;
 struct Leaf_141cf9ad0;
@@ -70,7 +70,7 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* apAVObject, vo
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils
 
-// @f4 0x141cf9ba0
+// @f4 0x141cf9ba0  bsmain/BSNiNodeUtils.cpp:25
 struct GeometryVisitTarget {
     char pad000[0x48];
     void* value;

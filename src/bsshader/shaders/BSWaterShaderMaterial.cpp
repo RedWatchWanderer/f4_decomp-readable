@@ -10,7 +10,7 @@
 #include "types/NiPlane.h"
 #include "types/BSShaderMaterial.h"
 
-// @f4 0x142889dc0
+// @f4 0x142889dc0  bsshader/shaders/BSWaterShaderMaterial.cpp:65
 namespace ns_BSWaterShaderMaterial_ctor {
 // BSWaterShaderMaterial constructor (real name from the 1.10.155 program database).
 // src: PDB 1.10.155
@@ -102,7 +102,7 @@ BSWaterShaderMaterial* BSWaterShaderMaterial_ctor(BSWaterShaderMaterial* self)
 }
 }   // namespace ns_BSWaterShaderMaterial_ctor
 
-// @f4 0x142889ff0
+// @f4 0x142889ff0  bsshader/shaders/BSWaterShaderMaterial.cpp:109
 namespace ns_BSWaterShaderMaterial_CopyMembers {
 struct NiTexture {
     virtual ~NiTexture();
@@ -185,7 +185,7 @@ void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* apSource) {
 }
 }   // namespace ns_BSWaterShaderMaterial_CopyMembers
 
-// @f4 0x14288a3d0
+// @f4 0x14288a3d0  bsshader/shaders/BSWaterShaderMaterial.cpp:172
 namespace ns_BSWaterShaderMaterial_ComputeCRC32 {
 // Gamebryo math types.
 class NiPoint3 {
@@ -307,7 +307,7 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(unsigned int auiUnique, bool aC
 }
 }   // namespace ns_BSWaterShaderMaterial_ComputeCRC32
 
-// @f4 0x14288a540
+// @f4 0x14288a540  bsshader/shaders/BSWaterShaderMaterial.cpp:84
 namespace ns_BSWaterShaderMaterial_Create {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -338,7 +338,7 @@ BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_Create()
 }
 }   // namespace ns_BSWaterShaderMaterial_Create
 
-// @f4 0x14288a5a0
+// @f4 0x14288a5a0  bsshader/shaders/BSWaterShaderMaterial.cpp:93
 extern void* BSWaterShaderMaterial_pWaterDefault;
 
 void* BSWaterShaderMaterial_GetDefault()
@@ -346,7 +346,7 @@ void* BSWaterShaderMaterial_GetDefault()
     return BSWaterShaderMaterial_pWaterDefault;
 }
 
-// @f4 0x14288a5b0
+// @f4 0x14288a5b0  bsshader/shaders/BSWaterShaderMaterial.cpp:99
 class BSWaterShaderMaterial;
 
 unsigned int BSWaterShaderMaterial_GetType(const BSWaterShaderMaterial*)
@@ -354,7 +354,7 @@ unsigned int BSWaterShaderMaterial_GetType(const BSWaterShaderMaterial*)
     return 3u;
 }
 
-// @f4 0x14288a5c0
+// @f4 0x14288a5c0  bsshader/shaders/BSWaterShaderMaterial.cpp:27
 namespace ns_BSWaterShaderMaterial_CreateDefault {
 extern void* BSWaterShaderMaterial_pWaterDefault;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
@@ -377,7 +377,7 @@ void BSWaterShaderMaterial_CreateDefault()
 }
 }   // namespace ns_BSWaterShaderMaterial_CreateDefault
 
-// @f4 0x14288a620
+// @f4 0x14288a620  bsshader/shaders/BSWaterShaderMaterial.cpp:40
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSWaterShaderMaterial_pWaterDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
@@ -388,7 +388,7 @@ void BSWaterShaderMaterial_DestroyDefault()
     BSWaterShaderMaterial_pWaterDefault = 0;
 }
 
-// @f4 0x14288aa50
+// @f4 0x14288aa50  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -407,7 +407,7 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer(Object* aDa
 }
 }   // namespace ns_BSCRC32_CRC_BSWaterShaderMaterial_ComputeCRC32_2_Databuffer
 
-// @f4 0x14288aa80
+// @f4 0x14288aa80  bscore/BSCRC32.h:71
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0xCC-byte object, continuing from seed.

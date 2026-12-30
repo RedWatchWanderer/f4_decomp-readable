@@ -9,7 +9,7 @@
 #include "types/bhkIWorldStepListener.h"
 #include "types/BShkbAnimationGraphSwapData.h"
 
-// @f4 0x141620ec0
+// @f4 0x141620ec0  bsanimation/BShkbAnimationGraph.cpp:969
 class NiPoint3 {
 public:
     float x, y, z;
@@ -216,7 +216,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
     }
 }
 
-// @f4 0x141621b70
+// @f4 0x141621b70  bsanimation/BShkbAnimationGraph.cpp:1739
 extern "C" void BShkbUtils_GetActiveClips(void* self, float value);
 
 extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float afDeltaTime)

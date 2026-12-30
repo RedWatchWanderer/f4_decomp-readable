@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x14144e9e0
+// @f4 0x14144e9e0  game/script/bindings/BGSTESTopicBindings.cpp:42
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

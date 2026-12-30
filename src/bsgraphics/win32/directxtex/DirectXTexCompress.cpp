@@ -9,7 +9,7 @@
 #include <windows.h>
 #include "shared/TexMetadata.h"
 
-// @f4 0x141d544f0
+// @f4 0x141d544f0  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:440
 namespace ns_DirectX_Compress_DirectXTexCompress {
 // src: DirectXTex (MIT License, Microsoft Corporation), Compress in
 // DirectXTexCompress.cpp: block-compresses one image.
@@ -120,7 +120,7 @@ HRESULT DirectX_Compress_DirectXTexCompress(const Image& srcImage, DXGI_FORMAT f
 }
 }   // namespace ns_DirectX_Compress_DirectXTexCompress
 
-// @f4 0x141d54650
+// @f4 0x141d54650  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:499
 namespace ns_DirectX_Compress_uint64 {
 // src: DirectXTex (MIT License, Microsoft Corporation), Compress in
 // DirectXTexCompress.cpp: block-compresses an array of images.
@@ -253,7 +253,7 @@ HRESULT DirectX_Compress_uint64(const Image* srcImages, size_t nimages, const Te
 }
 }   // namespace ns_DirectX_Compress_uint64
 
-// @f4 0x141d548b0
+// @f4 0x141d548b0  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:593
 namespace ns_DirectX_Decompress_DirectXTexCompress {
 // src: DirectXTex (MIT License, Microsoft Corporation), Decompress in
 // DirectXTexCompress.cpp: decodes one block-compressed image.
@@ -353,7 +353,7 @@ HRESULT DirectX_Decompress_DirectXTexCompress(const Image& cImage, DXGI_FORMAT f
 }
 }   // namespace ns_DirectX_Decompress_DirectXTexCompress
 
-// @f4 0x141d549b0
+// @f4 0x141d549b0  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:632
 namespace ns_DirectX_Decompress_uint64 {
 // src: DirectXTex (MIT License, Microsoft Corporation), Decompress in
 // DirectXTexCompress.cpp: decodes an array of block-compressed images.
@@ -482,7 +482,7 @@ HRESULT DirectX_Decompress_uint64(const Image* cImages, size_t nimages, const Te
 }
 }   // namespace ns_DirectX_Decompress_uint64
 
-// @f4 0x141d54bb0
+// @f4 0x141d54bb0  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:45
 namespace ns_DirectX_CompressBC {
 // Block-compresses one image into a BC1-BC7 destination image, four rows of pixels at a time.
 
@@ -647,7 +647,7 @@ HRESULT DirectX_CompressBC(const Image& image, const Image& result, unsigned lon
 }
 }   // namespace ns_DirectX_CompressBC
 
-// @f4 0x141d55040
+// @f4 0x141d55040  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:265
 namespace ns_DirectX_DefaultDecompress {
 // src: DirectXTex (MIT License, Microsoft Corporation), _DefaultDecompress in
 // DirectXTexCompress.cpp: picks a plain format to decode a block-compressed one into.
@@ -731,7 +731,7 @@ DXGI_FORMAT DirectX_DefaultDecompress(DXGI_FORMAT format)
 }
 }   // namespace ns_DirectX_DefaultDecompress
 
-// @f4 0x141d550e0
+// @f4 0x141d550e0  bsgraphics/win32/directxtex/DirectXTexCompress.cpp:313
 namespace ns_DirectX_DecompressBC {
 // src: DirectXTex (MIT License, Microsoft Corporation), _DecompressBC in
 // DirectXTexCompress.cpp: decodes a block-compressed image into a plain one.

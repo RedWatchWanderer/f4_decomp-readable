@@ -11,7 +11,7 @@
 #include "shared/Vector3.h"
 #include "NiPoint3A.h"
 
-// @f4 0x1424e9ac0
+// @f4 0x1424e9ac0  bspathfinding/MovementUtils.cpp:56
 extern float real_40490fdb;     // upper bound of the principal range
 extern float real_c0490fdb;     // lower bound
 extern float real_40c90fdb;     // full period
@@ -30,7 +30,7 @@ float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
     return 0.0f;
 }
 
-// @f4 0x1424e9b50
+// @f4 0x1424e9b50  bspathfinding/MovementUtils.cpp:72
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
 
 extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, float* dst)
@@ -46,7 +46,7 @@ extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, 
     dst[2] = result[2];
 }
 
-// @f4 0x1424e9ba0
+// @f4 0x1424e9ba0  bspathfinding/MovementUtils.cpp:86
 struct Rotation {
     float entry[3][3];
 };
@@ -62,14 +62,14 @@ void MovementUtils_ComputeEulerAnglesFromDirection(void* object, float* angles)
     NiMatrix3_ToEulerAnglesZXY(&rotation, angles + 2, angles, angles + 1);
 }
 
-// @f4 0x1424e9fa0
+// @f4 0x1424e9fa0  bspathfinding/MovementUtils.cpp:143
 // src: reasoned - atan2f(self[0], self[1])
 float MovementUtils_ComputeHeadingFromVector(float* self)
 {
     return atan2f(self[0], self[1]);
 }
 
-// @f4 0x1424ea160
+// @f4 0x1424ea160  bspathfinding/MovementUtils.cpp:198
 void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(void* object, void* context, uint32_t* first, uint32_t* second);
 
 // Calls MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float with two scratch outputs whose values are not used.
@@ -80,7 +80,7 @@ void MovementUtils_ComputeCurrentSpeedForNormalizedDirection(void* object, void*
     MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float(object, context, &first, &second);
 }
 
-// @f4 0x1424ea5a0
+// @f4 0x1424ea5a0  bspathfinding/MovementUtils.cpp:338
 extern const float real_40a00000;  // a float threshold
 
 // Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
@@ -91,7 +91,7 @@ bool MovementUtils_CanStrafe(const float* object)
     return (!(limit > object[1]) && !(limit > object[2])) || (!(limit > object[5]) && !(limit > object[6]));
 }
 
-// @f4 0x1424eb130
+// @f4 0x1424eb130  bspathfinding/MovementUtils.cpp:608
 float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t abSprintingC)
 {
     if (!(static_cast<uint8_t>(abSprintingC) == 0)) {
@@ -135,7 +135,7 @@ float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeeds
     }
 }
 
-// @f4 0x1424eb280
+// @f4 0x1424eb280  bspathfinding/MovementUtils.cpp:651
 namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
 extern float real_3f800000;
 extern float real_40000000;
@@ -175,12 +175,12 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
 }
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed
 
-// @f4 0x1424eb320
+// @f4 0x1424eb320  bspathfinding/MovementUtils.cpp:672
 struct LocalS { int f00; int f04; int f08; int f0c; int f10; int f14;
                   int f18; int f1c; int f20; int f24; float value28; };
 float MovementUtils_DenormalizeAcceleration(float lhs, LocalS* other) { return lhs * other->value28; }
 
-// @f4 0x1424ebe50
+// @f4 0x1424ebe50  bspathfinding/MovementUtils.cpp:914
 bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)
 {
     float t = -a;
@@ -195,7 +195,7 @@ bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRati
     return false;
 }
 
-// @f4 0x1424ec270
+// @f4 0x1424ec270  bspathfinding/MovementUtils.cpp:1084
 namespace ns_MovementUtils_CalcTimeDeltaAdjustedGain {
 extern const float real_3f800000;  // the upper limit
 extern const float real_41f00000;  // a scale factor
@@ -214,14 +214,14 @@ float MovementUtils_CalcTimeDeltaAdjustedGain(float afGain, float afTimeStep)
 }
 }   // namespace ns_MovementUtils_CalcTimeDeltaAdjustedGain
 
-// @f4 0x1424ec2a0
+// @f4 0x1424ec2a0  bspathfinding/MovementUtils.cpp:1097
 // Linear interpolation from start to end by t.
 float MovementUtils_InterpolateValue(float start, float end, float t)
 {
     return (end - start) * t + start;
 }
 
-// @f4 0x1424ec2c0
+// @f4 0x1424ec2c0  bspathfinding/MovementUtils.cpp:1107
 void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, float weight, Vector3* result)
 {
     result->x = (end.x - start.x) * weight + start.x;
@@ -229,7 +229,7 @@ void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, f
     result->z = (end.z - start.z) * weight + start.z;
 }
 
-// @f4 0x1424ec310
+// @f4 0x1424ec310  bspathfinding/MovementUtils.cpp:815
 // src: REASONED lowers the stored value only for a nonnegative candidate.
 void LowerValueIfNonnegative(float candidate, float* value) {
     if (candidate >= 0.0f) {
@@ -240,7 +240,7 @@ void LowerValueIfNonnegative(float candidate, float* value) {
     }
 }
 
-// @f4 0x1424ec330
+// @f4 0x1424ec330  bspathfinding/MovementUtils.h:167
 struct Vec3
 {
 	float x, y, z;
@@ -263,7 +263,7 @@ void MovementUtils_ClampEulerAngleVector(const Vec3* v, const Vec3* limit, Vec3*
 	out->z = Clamp(v->z, limit->z);
 }
 
-// @f4 0x1424ec3c0
+// @f4 0x1424ec3c0  bspathfinding/movementtypes.h:165
 namespace ns_MovementVector_SetDirectionAndSpeed_float {
 extern "C" float atan2f(float, float);
 
@@ -290,7 +290,7 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirection, float afS
 }
 }   // namespace ns_MovementVector_SetDirectionAndSpeed_float
 
-// @f4 0x142b397a0
+// @f4 0x142b397a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementUtils {
 extern float DEG_1_MovementUtils;
 extern float real_41700000;
@@ -302,7 +302,7 @@ void init_DEG_15_MovementUtils()
 }
 }   // namespace ns_init_DEG_15_MovementUtils
 
-// @f4 0x142b397c0
+// @f4 0x142b397c0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementUtils;
 extern float DEG_1_MovementUtils;
 
@@ -311,7 +311,7 @@ void init_DEG_1_MovementUtils()
     DEG_1_MovementUtils = DEG_TO_RAD_MovementUtils;
 }
 
-// @f4 0x142b397e0
+// @f4 0x142b397e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils {
 extern float DEG_15_MovementUtils;
 extern float fMaxAngleToConsiderForwardC_MovementUtils;
@@ -322,7 +322,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils
 
-// @f4 0x142b39800
+// @f4 0x142b39800  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementUtils;
 extern float fSmallAngleS_MovementUtils;
 
@@ -331,7 +331,7 @@ void init_Movement_Constants_fSmallAngleS_MovementUtils()
     fSmallAngleS_MovementUtils = DEG_1_MovementUtils;
 }
 
-// @f4 0x142b39820
+// @f4 0x142b39820  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementUtils {
 extern float DEG_1_MovementUtils;
 extern float fSmallAngleSpeedS_MovementUtils;

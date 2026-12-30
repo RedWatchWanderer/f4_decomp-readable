@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heapmh/HeapMH_AllocBitSet2 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f03a0
+// @f4 0x1422f03a0  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:28
 void Scaleform_HeapMH_ListBinMH_ctor(void*);
 
 void* Scaleform_HeapMH_AllocBitSet2MH_ctor(void* apArg1)
@@ -10,7 +10,7 @@ void* Scaleform_HeapMH_AllocBitSet2MH_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1422f03c0
+// @f4 0x1422f03c0  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:207
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocBitSet2.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -193,7 +193,7 @@ void* AllocBitSet2MH::Alloc(UPInt bytes, UPInt alignSize,
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc
 
-// @f4 0x1422f05c0
+// @f4 0x1422f05c0  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:122
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocBitSet2.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -362,7 +362,7 @@ void* AllocBitSet2MH::Alloc(UPInt bytes, MagicHeadersInfo* headers)
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Alloc_2
 
-// @f4 0x1422f0740
+// @f4 0x1422f0740  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:164
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Free {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocBitSet2.cpp, AllocBitSet2MH::Free (SF_64BIT_POINTERS)
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_HeapBitSet2.h (BitSet2), HeapMH_FreeBin.h (BinNodeMH)
@@ -520,7 +520,7 @@ void AllocBitSet2MH::Free(PageMH* page, void* ptr,
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_Free
 
-// @f4 0x1422f08e0
+// @f4 0x1422f08e0  Scaleform/kernel/sf_heapbitset2.h:242
 namespace ns_Scaleform_Heap_BitSet2_GetBlockSize {
 namespace Scaleform
 {
@@ -558,7 +558,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Heap_BitSet2_GetBlockSize
 
-// @f4 0x1422f0a30
+// @f4 0x1422f0a30  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:194
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize {
 struct Local {
     uint8_t unk00[0x10];
@@ -584,7 +584,7 @@ int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, PageMH* page
 }
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize
 
-// @f4 0x1422f0a90
+// @f4 0x1422f0a90  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:34
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_InitPage {
 namespace Scaleform {
 namespace HeapMH {
@@ -780,7 +780,7 @@ void AllocBitSet2MH::InitPage(PageMH* page, unsigned long index)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_InitPage
 
-// @f4 0x1422f0d20
+// @f4 0x1422f0d20  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:99
 namespace ns_Scaleform_HeapMH_BinNodeMH_MakeNode {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -824,7 +824,7 @@ Scaleform::HeapMH::BinNodeMH* Scaleform_HeapMH_BinNodeMH_MakeNode(Scaleform::Hea
 }
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_MakeNode
 
-// @f4 0x1422f0d80
+// @f4 0x1422f0d80  Scaleform/kernel/sf_heapbitset2.h:133
 namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapMH_AllocBitSet2 {
 namespace Scaleform {
 namespace Heap {
@@ -894,7 +894,7 @@ void BitSet2::MarkBusy(unsigned long* buf, unsigned __int64 start, unsigned __in
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Heap_BitSet2_MarkBusy_HeapMH_AllocBitSet2
 
-// @f4 0x1422f1040
+// @f4 0x1422f1040  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:262
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ReallocInPlace {
 namespace Scaleform {
 namespace HeapMH {
@@ -1125,7 +1125,7 @@ void* AllocBitSet2MH::ReallocInPlace(PageMH* page, void* oldPtr, UPInt newSize,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ReallocInPlace
 
-// @f4 0x1422f12d0
+// @f4 0x1422f12d0  Scaleform/kernel/heapmh/HeapMH_AllocBitSet2.cpp:95
 namespace ns_Scaleform_HeapMH_AllocBitSet2MH_ReleasePage {
 struct Local;
 

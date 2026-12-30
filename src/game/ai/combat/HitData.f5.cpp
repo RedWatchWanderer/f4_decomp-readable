@@ -32,7 +32,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSAttackData.h"
 
-// @f4 0x140fbe300
+// @f4 0x140fbe300  game/ai/combat/HitData.cpp:293
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -571,7 +571,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fc0980
+// @f4 0x140fc0980  game/ai/combat/HitData.cpp:975
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

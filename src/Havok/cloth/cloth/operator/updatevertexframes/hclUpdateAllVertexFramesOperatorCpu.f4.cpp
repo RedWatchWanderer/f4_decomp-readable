@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e284c0
+// @f4 0x141e284c0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:171
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")
@@ -472,7 +472,7 @@ template void hclUpdateAllVertexFramesOperator::_execute_N<FloatVertexFrameUpdat
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x141e29610
+// @f4 0x141e29610  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:171
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")

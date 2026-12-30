@@ -26,7 +26,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b14ba0
+// @f4 0x140b14ba0  game/interface/menus/ExamineConfirmMenu.cpp:37
 namespace ns_ExamineConfirmMenu_InitData_ctor {
 void BSFixedString_ctor_char(char*);
 void BSFixedStringCS_ctor_char(char*, void*);
@@ -44,7 +44,7 @@ char* ExamineConfirmMenu_InitData_ctor(char* self, void* apConfirmQuestion, void
 }
 }   // namespace ns_ExamineConfirmMenu_InitData_ctor
 
-// @f4 0x140b14c00
+// @f4 0x140b14c00  game/interface/menus/ExamineConfirmMenu.cpp:45
 namespace ns_ExamineConfirmMenu_InitDataBuild_ctor {
 uint64_t BSFixedString_ctor_char(uint64_t);
 uint64_t BSFixedStringCS_ctor_char(uint64_t, uint64_t);
@@ -72,7 +72,7 @@ uint64_t ExamineConfirmMenu_InitDataBuild_ctor(uint64_t self, uint64_t apConfirm
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataBuild_ctor
 
-// @f4 0x140b14ca0
+// @f4 0x140b14ca0  game/interface/menus/ExamineConfirmMenu.cpp:55
 namespace ns_ExamineConfirmMenu_InitDataScrap_ctor {
 uint64_t BSFixedString_ctor_char(uint64_t);
 uint64_t BSFixedStringCS_ctor_char(uint64_t, uint64_t);
@@ -100,7 +100,7 @@ uint64_t ExamineConfirmMenu_InitDataScrap_ctor(uint64_t self, uint64_t apConfirm
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataScrap_ctor
 
-// @f4 0x140b14d40
+// @f4 0x140b14d40  game/interface/menus/ExamineConfirmMenu.cpp:63
 namespace ns_ExamineConfirmMenu_InitDataRepairFailure_ctor {
 class TESBoundObject;
 class BSTDefaultScatterTable;
@@ -197,7 +197,7 @@ ExamineConfirmMenu::InitDataRepairFailure::InitDataRepairFailure(RequiredItemArr
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataRepairFailure_ctor
 
-// @f4 0x140b14e60
+// @f4 0x140b14e60  game/interface/menus/ExamineConfirmMenu.cpp:82
 namespace ns_ExamineConfirmMenu_dtor {
 extern "C" void* ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler;
 extern "C" void* ExamineConfirmMenu_vftable_BSInputEventUser;
@@ -233,7 +233,7 @@ extern "C" void ExamineConfirmMenu_dtor(ExamineConfirmMenu* self)
 }
 }   // namespace ns_ExamineConfirmMenu_dtor
 
-// @f4 0x140b14ed0
+// @f4 0x140b14ed0  game/interface/menus/ExamineConfirmMenu.cpp:30
 namespace ns_ExamineConfirmMenu_QLastResult {
 extern uint8_t nsExamineConfirmMenu_LastResult;
 
@@ -243,7 +243,7 @@ uint32_t ExamineConfirmMenu_QLastResult()
 }
 }   // namespace ns_ExamineConfirmMenu_QLastResult
 
-// @f4 0x140b14ee0
+// @f4 0x140b14ee0  game/interface/menus/ExamineConfirmMenu.cpp:301
 extern "C" void* ExamineConfirmMenu_pConfirmCallback;
 extern "C" uint8_t ExamineConfirmMenu_ConfirmDebounce;
 
@@ -258,7 +258,7 @@ extern "C" void ExamineConfirmMenu_SetConfirmCallback(void* obj)
     ExamineConfirmMenu_ConfirmDebounce = (obj != nullptr) ? 1 : 0;
 }
 
-// @f4 0x140b14f20
+// @f4 0x140b14f20  game/interface/menus/ExamineConfirmMenu.cpp:195
 namespace ns_ExamineConfirmMenu_AdvanceMovie {
 // src: PC_PDB_2019 0x140b14f20
 class GameMenuBase
@@ -281,7 +281,7 @@ void ExamineConfirmMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTim
 }
 }   // namespace ns_ExamineConfirmMenu_AdvanceMovie
 
-// @f4 0x140b14f30
+// @f4 0x140b14f30  game/interface/menus/ExamineConfirmMenu.cpp:202
 namespace ns_ExamineConfirmMenu_Call {
 // The event argument.  src: reasoned name
 struct Params {
@@ -329,7 +329,7 @@ void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* params)
 }
 }   // namespace ns_ExamineConfirmMenu_Call
 
-// @f4 0x140b14f90
+// @f4 0x140b14f90  game/interface/menus/ExamineConfirmMenu.cpp:186
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void ExamineConfirmMenu_MapCodeObjectFunctions(void* apArg1)
@@ -338,7 +338,7 @@ void ExamineConfirmMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onCancelPress", 1);
 }
 
-// @f4 0x140b14fd0
+// @f4 0x140b14fd0  game/interface/menus/ExamineConfirmMenu.cpp:226
 namespace ns_ExamineConfirmMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -533,7 +533,7 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_ExamineConfirmMenu_ProcessMessage
 
-// @f4 0x140b15210
+// @f4 0x140b15210  game/interface/menus/ExamineConfirmMenu.cpp:290
 namespace ns_ExamineConfirmMenu_HandleEvent_ThumbstickEvent {
 struct ExamineMenuValue;
 
@@ -624,7 +624,7 @@ void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ExamineThumbstickEvent
 }
 }   // namespace ns_ExamineConfirmMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x140b15390
+// @f4 0x140b15390  game/interface/menus/ExamineConfirmMenu.cpp:88
 namespace ns_ExamineConfirmMenu_Initialize {
 struct Value
 {
@@ -817,7 +817,7 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
 }
 }   // namespace ns_ExamineConfirmMenu_Initialize
 
-// @f4 0x140b15680
+// @f4 0x140b15680  game/interface/menus/ExamineConfirmMenu.cpp:98
 namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call {
 struct WorkItem {
     void* form;
@@ -893,7 +893,7 @@ extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(ExamineForm*
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call
 
-// @f4 0x140b15df0
+// @f4 0x140b15df0  game/interface/menus/ExamineConfirmMenu.cpp:100
 namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call {
 struct MovieValue;
 struct ObjectInterface;
@@ -989,7 +989,7 @@ int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visit
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call
 
-// @f4 0x140b16420
+// @f4 0x140b16420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1003,7 +1003,7 @@ bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call
 
-// @f4 0x140b164a0
+// @f4 0x140b164a0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1015,7 +1015,7 @@ bool ExamineConfirmMenu_lambda_c56ecb9e_operator_call(uint32_t* key, uint64_t* v
     return false;
 }
 
-// @f4 0x140b16530
+// @f4 0x140b16530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1042,7 +1042,7 @@ bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call
 
-// @f4 0x140b16580
+// @f4 0x140b16580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1062,7 +1062,7 @@ bool ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl
 
-// @f4 0x140b16600
+// @f4 0x140b16600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1075,7 +1075,7 @@ bool ExamineConfirmMenu_lambda_84e8574b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call
 
-// @f4 0x140b16620
+// @f4 0x140b16620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1091,7 +1091,7 @@ bool ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl
 
-// @f4 0x140b16650
+// @f4 0x140b16650  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_ExamineConfirmMenu {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1216,7 +1216,7 @@ bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& arDestAr
 }
 }   // namespace ns_BSTArray_CopyTo_ExamineConfirmMenu
 
-// @f4 0x140b167e0
+// @f4 0x140b167e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_739269c8 {
 struct FormEntry {
     __forceinline FormEntry(const FormEntry& other) : form(other.form), count(other.count) {}
@@ -1252,7 +1252,7 @@ uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_739269c8
 
-// @f4 0x140b16860
+// @f4 0x140b16860  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_bf116c57 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -1284,7 +1284,7 @@ uint32_t BSTArray_ForEach_lambda_bf116c57(EntryArray* entries, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_bf116c57
 
-// @f4 0x140b168d0
+// @f4 0x140b168d0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_880ec738 {
 // addr: 0x140b168d0
 // src: public symbol name, PC_PDB_2019 0x140b168d0
@@ -1376,7 +1376,7 @@ void BGSTypedFormValuePair::BGSTypedFormValuePair_ForEachPair_lambda_880ec738(co
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_880ec738
 
-// @f4 0x140b169e0
+// @f4 0x140b169e0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109 {
 extern "C" int ExamineConfirmMenu_lambda_fb438109_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -1404,7 +1404,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109
 
-// @f4 0x140b16a50
+// @f4 0x140b16a50  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu {
 struct Entry {
     uint64_t key;
@@ -1441,7 +1441,7 @@ bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* apTable, ui
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu
 
-// @f4 0x140b16ac0
+// @f4 0x140b16ac0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu {
 struct PoolAllocator;
 
@@ -1481,7 +1481,7 @@ void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*a
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu
 
-// @f4 0x140b16b80
+// @f4 0x140b16b80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1495,7 +1495,7 @@ Obj* BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_Ex
 }
 }   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu
 
-// @f4 0x140b16c70
+// @f4 0x140b16c70  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1519,7 +1519,7 @@ Registration* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor(Re
 }
 }   // namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor
 
-// @f4 0x140b16d10
+// @f4 0x140b16d10  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ExamineConfirmMenu {
 struct Entry {
     void* value;
@@ -1572,7 +1572,7 @@ void BSTScatterTableBase_dtor_ExamineConfirmMenu(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ExamineConfirmMenu
 
-// @f4 0x140b16e00
+// @f4 0x140b16e00  game/interface/menus/ExamineConfirmMenu.h:72
 namespace ns_ExamineConfirmMenu_InitData_dtor {
 void BSFixedString_dtor(char*);
 void BSFixedStringCS_dtor(char*);
@@ -1944,7 +1944,7 @@ void* ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor(void* apArg1, int ap
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor
 
-// @f4 0x140b172a0
+// @f4 0x140b172a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu {
 class MemoryManager;
 
@@ -1963,7 +1963,7 @@ void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu
 
-// @f4 0x140b17300
+// @f4 0x140b17300  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1991,7 +1991,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEnt
     return res;
 }
 
-// @f4 0x140b17360
+// @f4 0x140b17360  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -2022,7 +2022,7 @@ bool BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu(uint8_t* self, const uint6
     return ok;
 }
 
-// @f4 0x140b17450
+// @f4 0x140b17450  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu()
@@ -2030,7 +2030,7 @@ void BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu
 
-// @f4 0x140b17460
+// @f4 0x140b17460  bsdevices/UserEventDefines.h:100
 namespace ns_UserEvents_QAccept {
 extern int UserEvents_QAccept_local_static_guard;
 extern unsigned char UserEvents_QAccept_AcceptStr[];
@@ -2050,7 +2050,7 @@ void* UserEvents_QAccept()
 }
 }   // namespace ns_UserEvents_QAccept
 
-// @f4 0x140b174e0
+// @f4 0x140b174e0  bsdevices/UserEventDefines.h:129
 namespace ns_UserEvents_QLeftStick {
 extern int UserEvents_QLeftStick_local_static_guard;
 extern unsigned char UserEvents_QLeftStick_LeftStickStr[];
@@ -2070,7 +2070,7 @@ void* UserEvents_QLeftStick()
 }
 }   // namespace ns_UserEvents_QLeftStick
 
-// @f4 0x142a835b0
+// @f4 0x142a835b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu();
@@ -2090,7 +2090,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Examin
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu
 
-// @f4 0x142a835e0
+// @f4 0x142a835e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2099,7 +2099,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a835f0
+// @f4 0x142a835f0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2113,7 +2113,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a83640
+// @f4 0x142a83640  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu();
@@ -2124,7 +2124,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfir
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
-// @f4 0x142a83650
+// @f4 0x142a83650  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu();
@@ -2135,7 +2135,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirm
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu
 
-// @f4 0x142a83660
+// @f4 0x142a83660  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ExamineConfirmMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2144,7 +2144,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExamineConfirmMenu, 0);
 }
 
-// @f4 0x142a83670
+// @f4 0x142a83670  game/interface/menus/ExamineConfirmMenu.cpp:11
 namespace ns_init_g_ExamineConfirmMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;

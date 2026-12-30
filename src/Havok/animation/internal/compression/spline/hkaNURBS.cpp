@@ -9,7 +9,7 @@
 #include <atomic>
 #include "shared/ValueBuffer.h"
 
-// @f4 0x141fc0450
+// @f4 0x141fc0450  Havok/animation/internal/compression/spline/hkaNURBS.cpp:2083
 void hkaNURBS_ApproximateCurve();
 
 void hkaCompression_approximateNURBSCurve(void)
@@ -18,10 +18,10 @@ void hkaCompression_approximateNURBSCurve(void)
     return;
 }
 
-// @f4 0x141fc0830
+// @f4 0x141fc0830  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1776
 struct Type { float x,y,z,w; Type(float a,float b,float c,float d); }; Type::Type(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
 
-// @f4 0x141fc0860
+// @f4 0x141fc0860  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1784
 namespace ns_hkaNURBS_Point_operator_assign {
 struct FourDwordValue {
     FourDwordValue& operator=(const FourDwordValue& other);
@@ -43,7 +43,7 @@ FourDwordValue& FourDwordValue::operator=(const FourDwordValue& other)
 }
 }   // namespace ns_hkaNURBS_Point_operator_assign
 
-// @f4 0x141fc0880
+// @f4 0x141fc0880  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1794
 struct Components
 {
     float w, x, y, z;
@@ -59,7 +59,7 @@ Components& Components::hkaNURBS_Point_operator_add_assign(const Components& oth
     return *this;
 }
 
-// @f4 0x141fc08d0
+// @f4 0x141fc08d0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1804
 namespace ns_hkaNURBS_Point_operator_sub_assign {
 // A 4-component float vector.
 struct Vector4 {
@@ -79,7 +79,7 @@ Vector4& Vector4::hkaNURBS_Point_operator_sub_assign(const Vector4& a)
 }
 }   // namespace ns_hkaNURBS_Point_operator_sub_assign
 
-// @f4 0x141fc0920
+// @f4 0x141fc0920  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1814
 namespace ns_hkaNURBS_Point_operator_mul_assign {
 struct Vector4
 {
@@ -101,7 +101,7 @@ Vector4& Vector4::hkaNURBS_Point_operator_mul_assign(float d)
 }
 }   // namespace ns_hkaNURBS_Point_operator_mul_assign
 
-// @f4 0x141fc0960
+// @f4 0x141fc0960  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1824
 namespace ns_hkaNURBS_Point_operator_div_assign {
 // src: reasoned - four-component vector divided in place by a scalar (via one reciprocal).
 struct Vector4
@@ -125,7 +125,7 @@ Vector4& Vector4::hkaNURBS_Point_operator_div_assign(float d)
 }
 }   // namespace ns_hkaNURBS_Point_operator_div_assign
 
-// @f4 0x141fc09b0
+// @f4 0x141fc09b0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1834
 namespace ns_hkaNURBS_Point_operator_add {
 // src: PC_PDB_2019 0x141fc09b0
 class hkaNURBS {
@@ -146,7 +146,7 @@ hkaNURBS::Point hkaNURBS::Point::operator+(const Point& a) const
 }
 }   // namespace ns_hkaNURBS_Point_operator_add
 
-// @f4 0x141fc0a10
+// @f4 0x141fc0a10  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1841
 namespace ns_hkaNURBS_Point_operator_sub {
 // src: PDB 1.10.155
 // hkaNURBS::Point::operator- (Point const&) const.
@@ -173,7 +173,7 @@ hkaNURBS::Point hkaNURBS::Point::operator-(const hkaNURBS::Point& rhs) const
 }
 }   // namespace ns_hkaNURBS_Point_operator_sub
 
-// @f4 0x141fc0a70
+// @f4 0x141fc0a70  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1848
 namespace ns_hkaNURBS_Point_operator_mul {
 // src: PC_PDB_2019 0x141fc0a70
 class hkaNURBS {
@@ -194,7 +194,7 @@ hkaNURBS::Point hkaNURBS::Point::operator*(float d) const
 }
 }   // namespace ns_hkaNURBS_Point_operator_mul
 
-// @f4 0x141fc0ad0
+// @f4 0x141fc0ad0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1855
 namespace ns_hkaNURBS_Point_operator_div {
 // Four-float value with in-place scalar division and a by-value quotient.
 struct Vec4f {
@@ -214,20 +214,20 @@ Vec4f Vec4f::hkaNURBS_Point_operator_div(float d) const
 }
 }   // namespace ns_hkaNURBS_Point_operator_div
 
-// @f4 0x141fc0b30
+// @f4 0x141fc0b30  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1902
 // src: reasoned - reads a float using a signed array index.
 float GetIndexedFloat(const float* values, int index)
 {
     return values[index];
 }
 
-// @f4 0x141fc0b40
+// @f4 0x141fc0b40  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1909
 // src: REASONED returns the address of a 32-bit element at a signed index.
 const uint32_t* AddressOfSignedIndexDword(const uint32_t* values, int32_t index) {
     return values + index;
 }
 
-// @f4 0x141fc0b50
+// @f4 0x141fc0b50  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1872
 void hkaNURBS_Point_Dot(void*, void*);
 
 void hkaNURBS_Point_mag2(void* apArg1)
@@ -235,7 +235,7 @@ void hkaNURBS_Point_mag2(void* apArg1)
     hkaNURBS_Point_Dot(apArg1, apArg1);
 }
 
-// @f4 0x141fc0b60
+// @f4 0x141fc0b60  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1877
 namespace ns_hkaNURBS_Point_mag {
 float hkaNURBS_Point_mag2(const void* vector);
 
@@ -247,7 +247,7 @@ float hkaNURBS_Point_mag(const void* vector)
 }
 }   // namespace ns_hkaNURBS_Point_mag
 
-// @f4 0x141fc0b80
+// @f4 0x141fc0b80  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1882
 namespace ns_hkaNURBS_Point_abs {
 namespace hkMath
 {
@@ -287,7 +287,7 @@ hkaNURBS::Point hkaNURBS::Point::abs() const
 }
 }   // namespace ns_hkaNURBS_Point_abs
 
-// @f4 0x141fc0c20
+// @f4 0x141fc0c20  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1887
 namespace ns_hkaNURBS_Point_floor {
 typedef uint32_t hkUint32;
 
@@ -343,7 +343,7 @@ hkaNURBS::Point hkaNURBS::Point::floor() const
 }
 }   // namespace ns_hkaNURBS_Point_floor
 
-// @f4 0x141fc0e10
+// @f4 0x141fc0e10  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1892
 namespace ns_hkaNURBS_Point_ceil {
 typedef uint32_t hkUint32;
 
@@ -403,7 +403,7 @@ hkaNURBS::Point hkaNURBS::Point::ceil() const
 }
 }   // namespace ns_hkaNURBS_Point_ceil
 
-// @f4 0x141fc1010
+// @f4 0x141fc1010  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1897
 namespace ns_hkaNURBS_Point_normalize {
 float hkaNURBS_Point_mag(const void* vector);
 void hkaNURBS_Point_operator_div(const void* vector, void* out, float length);
@@ -417,7 +417,7 @@ void* hkaNURBS_Point_normalize(const void* vector, void* out)
 }
 }   // namespace ns_hkaNURBS_Point_normalize
 
-// @f4 0x141fc1050
+// @f4 0x141fc1050  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1916
 namespace ns_hkaNURBS_Point_Dist {
 __m128* hkaNURBS_Point_operator_sub(void* object, __m128* out, const void* other);
 float hkaNURBS_Point_mag(const void* vector);
@@ -430,7 +430,7 @@ float hkaNURBS_Point_Dist(void* P, const void* Q)
 }
 }   // namespace ns_hkaNURBS_Point_Dist
 
-// @f4 0x141fc1080
+// @f4 0x141fc1080  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1921
 extern "C" float hkaNURBS_Point_operator_index(const float*, int);
 
 float hkaNURBS_Point_Dot(const float* P, const float* Q)
@@ -442,7 +442,7 @@ float hkaNURBS_Point_Dot(const float* P, const float* Q)
     return (&sum)[0];
 }
 
-// @f4 0x141fc1140
+// @f4 0x141fc1140  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1926
 namespace ns_hkaNURBS_Point_Cos {
 namespace hkaNURBS {
 struct Point;
@@ -467,7 +467,7 @@ float Point::Cos(Point const& P, Point const& Q) {
 } // namespace hkaNURBS
 }   // namespace ns_hkaNURBS_Point_Cos
 
-// @f4 0x141fc11a0
+// @f4 0x141fc11a0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1931
 namespace ns_hkaNURBS_Point_Max {
 // src: PC_PDB_2019 0x141fc11a0
 extern "C" float hkaNURBS_Point_operator_index(const float* arr, int idx);
@@ -496,7 +496,7 @@ hkaNURBS::Point hkaNURBS::Point::Max(const hkaNURBS::Point& P, const hkaNURBS::P
 }
 }   // namespace ns_hkaNURBS_Point_Max
 
-// @f4 0x141fc1d90
+// @f4 0x141fc1d90  Havok/animation/internal/compression/spline/hkaNURBS.cpp:323
 namespace ns_hkaNURBS_CurvePoint {
 
 
@@ -539,7 +539,7 @@ hkaNURBS::Point hkaNURBS::CurvePoint(int n, int p, const hkArray<float, hkContai
 }
 }   // namespace ns_hkaNURBS_CurvePoint
 
-// @f4 0x141fc1e80
+// @f4 0x141fc1e80  Havok/animation/internal/compression/spline/hkaNURBS.cpp:355
 namespace ns_hkaNURBS_CurvePoint_2 {
 struct Point
 {
@@ -583,7 +583,7 @@ void hkaNURBS_CurvePoint_2(int n, int p, const SplineTimeArray* U,
 }
 }   // namespace ns_hkaNURBS_CurvePoint_2
 
-// @f4 0x141fc1fb0
+// @f4 0x141fc1fb0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:651
 namespace ns_hkaNURBS_ChordLengthParameterization {
 class hkaNURBS
 {
@@ -627,7 +627,7 @@ void hkaNURBS::ChordLengthParameterization(int m, const hkArray<Point>& Q, hkArr
 }
 }   // namespace ns_hkaNURBS_ChordLengthParameterization
 
-// @f4 0x141fc3090
+// @f4 0x141fc3090  Havok/animation/internal/compression/spline/hkaNURBS.cpp:121
 struct KnotArray {
     const float* data;
 };
@@ -653,7 +653,7 @@ void hkaNURBS_BasisFuns(int span, float parameter, int degree,
     }
 }
 
-// @f4 0x141fc4350
+// @f4 0x141fc4350  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1080
 namespace ns_hkaNURBS_Distance3D {
 __m128* hkaNURBS_Point_operator_sub(void* object, __m128* out, const void* other);
 float hkaNURBS_Point_mag(const void* vector);
@@ -666,7 +666,7 @@ float hkaNURBS_Distance3D(const void* a, void* b)
 }
 }   // namespace ns_hkaNURBS_Distance3D
 
-// @f4 0x141fc5410
+// @f4 0x141fc5410  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1112
 namespace ns_hkaNURBS_ComputeBounds {
 // Array of floats (data pointer first).
 struct FloatArray
@@ -710,7 +710,7 @@ void hkaNURBS_ComputeBounds(int n, int p, const FloatArray& U, CostTable* P, Flo
 }
 }   // namespace ns_hkaNURBS_ComputeBounds
 
-// @f4 0x141fc58c0
+// @f4 0x141fc58c0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1660
 namespace ns_hkaNURBS_WithinTolerance {
 
 class hkaNURBS
@@ -766,7 +766,7 @@ hkBool hkaNURBS::WithinTolerance(int n, int p, const hkArray<Point, hkContainerH
 }
 }   // namespace ns_hkaNURBS_WithinTolerance
 
-// @f4 0x141fc59d0
+// @f4 0x141fc59d0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1695
 namespace ns_hkaNURBS_WithinTolerance_2 {
 class hkaNURBS
 {
@@ -805,7 +805,7 @@ hkBool hkaNURBS::WithinTolerance(int n, int p, const hkArray<Point, hkContainerH
 }
 }   // namespace ns_hkaNURBS_WithinTolerance_2
 
-// @f4 0x141fc5af0
+// @f4 0x141fc5af0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1723
 namespace ns_hkaNURBS_WithinTolerance_3 {
 class hkaNURBS
 {
@@ -851,7 +851,7 @@ hkBool hkaNURBS::WithinTolerance(int n, int p, const hkArray<Point, hkContainerH
 }
 }   // namespace ns_hkaNURBS_WithinTolerance_3
 
-// @f4 0x141fc6600
+// @f4 0x141fc6600  Havok/animation/internal/compression/spline/hkaNURBS.cpp:469
 namespace ns_hkaNURBS_Bin {
 // src: PC_PDB_2019 0x141fc6600
 // Binomial coefficient "i choose j", computed from factorials.
@@ -866,7 +866,7 @@ int hkaNURBS::Bin(int i, int j)
 }
 }   // namespace ns_hkaNURBS_Bin
 
-// @f4 0x141fc6650
+// @f4 0x141fc6650  Havok/animation/internal/compression/spline/hkaNURBS.cpp:450
 uint32_t hkaNURBS_Factorial(int32_t n)
 {
     uint32_t table[12];
@@ -894,7 +894,7 @@ uint32_t hkaNURBS_Factorial(int32_t n)
     return result;
 }
 
-// @f4 0x141fc66f0
+// @f4 0x141fc66f0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1152
 namespace ns_hkaNURBS_UniqueKnot {
 
 
@@ -915,7 +915,7 @@ int hkaNURBS::UniqueKnot(int i, const hkArray<float, hkContainerHeapAllocator>& 
 }
 }   // namespace ns_hkaNURBS_UniqueKnot
 
-// @f4 0x141fc6760
+// @f4 0x141fc6760  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1166
 namespace ns_hkaNURBS_Remove {
 class hkaNURBS
 {
@@ -930,14 +930,14 @@ void hkaNURBS::Remove(int i, hkArray<float, hkContainerHeapAllocator>& U, int)
 }
 }   // namespace ns_hkaNURBS_Remove
 
-// @f4 0x141fc67b0
+// @f4 0x141fc67b0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1238
 namespace ns_hkaNURBS_RemoveSubtractOne {
 class hkaNURBS {static void RemoveSubtractOne(int,hkArray<int,hkContainerHeapAllocator>&,int);};
 // src: PC_PDB_2019 0x141fc67b0
 void hkaNURBS::RemoveSubtractOne(int i,hkArray<int,hkContainerHeapAllocator>& U,int m){U.removeAtAndCopy(i);for(int j=i;j<m;++j)--U[j];}
 }   // namespace ns_hkaNURBS_RemoveSubtractOne
 
-// @f4 0x141fc6820
+// @f4 0x141fc6820  Havok/animation/internal/compression/spline/hkaNURBS.cpp:290
 namespace ns_hkaNURBS_CurveDerivs {
 class hkaNURBS
 {
@@ -989,7 +989,7 @@ void hkaNURBS::CurveDerivs(int n, int p, const hkArray<float, hkContainerHeapAll
 }
 }   // namespace ns_hkaNURBS_CurveDerivs
 
-// @f4 0x141fc69f0
+// @f4 0x141fc69f0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1606
 namespace ns_hkaNURBS_UpdateFit {
 // src: PC_PDB_2019 0x141fc69f0
 class hkaNURBS
@@ -1039,7 +1039,7 @@ void hkaNURBS::UpdateFit(int m, const hkArray<Point>& Q, int n, int p,
 }
 }   // namespace ns_hkaNURBS_UpdateFit
 
-// @f4 0x141fc6fa0
+// @f4 0x141fc6fa0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1288
 struct FloatArrayHolder {
     float* values;
 };
@@ -1063,7 +1063,7 @@ int32_t hkaNURBS_MaxIndex(FloatArrayHolder* holder, int32_t count)
     return bestIndex;
 }
 
-// @f4 0x141fc7090
+// @f4 0x141fc7090  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1862
 void hkaNURBS_Point_operator_mul(unsigned __int64, unsigned __int64, float);
 
 unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
@@ -1072,7 +1072,7 @@ unsigned __int64 operator_mul_hkaNURBS(unsigned __int64 auiArg0, float afArg1, u
 	return auiArg0;
 }
 
-// @f4 0x141fc70c0
+// @f4 0x141fc70c0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1867
 void hkaNURBS_Point_operator_div(unsigned __int64, unsigned __int64, float);
 
 unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned __int64 auiArg2)
@@ -1081,7 +1081,7 @@ unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned _
 	return auiArg0;
 }
 
-// @f4 0x141fc7110
+// @f4 0x141fc7110  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaNURBS_Point {
 typedef __m128 Element;
 
@@ -1105,7 +1105,7 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& reqNu
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaNURBS_Point
 
-// @f4 0x141fc71c0
+// @f4 0x141fc71c0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkaNURBS {
 // The heap every buffer's block comes from.
 class Allocator;
@@ -1158,7 +1158,7 @@ ItemArray* hkArray_int_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkaNURBS
 
-// @f4 0x141fc7330
+// @f4 0x141fc7330  Havok/common/base/container/array/hkarray.inl:552
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_int {
 // Names and layouts of the Havok container types.  // src: PDB 1.10.155
 
@@ -1229,7 +1229,7 @@ hkArray* hkArray_hkBool_hkContainerHeapAllocator_ctor_int(hkArray* array, int n,
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_int
 
-// @f4 0x141fc73f0
+// @f4 0x141fc73f0  Havok/animation/internal/compression/spline/hkamatrix.h:87
 namespace ns_hkaMatrix_float_ctor_hkaNURBS {
 
 // The allocator the arrays use.
@@ -1290,7 +1290,7 @@ FloatMatrix::FloatMatrix(const FloatMatrix& A) : m_rows(A.m_rows), m_columns(A.m
 }
 }   // namespace ns_hkaMatrix_float_ctor_hkaNURBS
 
-// @f4 0x141fc74b0
+// @f4 0x141fc74b0  Havok/animation/internal/compression/spline/hkamatrix.h:70
 namespace ns_hkaMatrix_float_ctor_int_hkaNURBS {
 // A width x height grid of 4-byte values stored in a Havok array: the constructor sizes the array to
 // width * height (reserving through hkArrayUtil::_reserve with the container allocator). Real class name unknown.
@@ -1342,7 +1342,7 @@ Grid::Grid(int m, int n) : m_width(m), m_height(n)
 }
 }   // namespace ns_hkaMatrix_float_ctor_int_hkaNURBS
 
-// @f4 0x141fc7530
+// @f4 0x141fc7530  Havok/animation/internal/compression/spline/hkamatrix.h:76
 namespace ns_hkaMatrix_float_ctor_int_hkaNURBS_2 {
 // hkaMatrix<float>::hkaMatrix(int m, int n, float val)
 // src: PC_PDB_2019 0x141fc7530 (Havok/Animation/Internal/Compression/Spline/hkaNURBS.cpp); hkArray as in the Havok SDK.
@@ -1423,7 +1423,7 @@ hkaMatrix<T>::hkaMatrix(int m, int n, T val) : m_m(m), m_n(n)
 template hkaMatrix<float>::hkaMatrix(int m, int n, float val);
 }   // namespace ns_hkaMatrix_float_ctor_int_hkaNURBS_2
 
-// @f4 0x141fc7610
+// @f4 0x141fc7610  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:50
 namespace ns_hkaSparseLSQMatrix_float_ctor {
 enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -1448,7 +1448,7 @@ struct Holder
 Holder::Holder(int i, int j) throw() : x(i), y(j) {}
 }   // namespace ns_hkaSparseLSQMatrix_float_ctor
 
-// @f4 0x141fc7650
+// @f4 0x141fc7650  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1470,7 +1470,7 @@ void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* a
 }
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_dtor
 
-// @f4 0x141fc76c0
+// @f4 0x141fc76c0  Havok/animation/internal/compression/spline/hkamatrix.h:101
 namespace ns_hkaMatrix_float_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1500,7 +1500,7 @@ void hkaMatrix_float_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkaMatrix_float_dtor
 
-// @f4 0x141fc7720
+// @f4 0x141fc7720  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:58
 namespace ns_hkaSparseLSQMatrix_float_dtor {
 // Reference: FNV hkpconvexpiecestreamdataclass.cpp and matched local task-0826 array helper. This target has three dword arrays and no base/vtable finalization.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1509,7 +1509,7 @@ struct Object {Array<int> first,second,third;void hkaSparseLSQMatrix_float_dtor(
 void Object::hkaSparseLSQMatrix_float_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
 }   // namespace ns_hkaSparseLSQMatrix_float_dtor
 
-// @f4 0x141fc7800
+// @f4 0x141fc7800  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:112
 namespace ns_hkaSparseLSQMatrix_float_operator_mul {
 struct FloatMatrix
 {
@@ -1544,7 +1544,7 @@ FloatMatrix* MatrixSolver::hkaSparseLSQMatrix_float_operator_mul(FloatMatrix* so
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_operator_mul
 
-// @f4 0x141fc78a0
+// @f4 0x141fc78a0  Havok/animation/internal/compression/spline/hkamatrix.h:220
 void hkaMatrix_float_ctor_hkaNURBS(void*, void*, void*);
 void hkaMatrix_float_operator_sub_assign(void*, void*);
 
@@ -1555,7 +1555,7 @@ void* hkaMatrix_float_operator_sub(void* apArg1, void* apArg2, void* apArg3)
     return apArg2;
 }
 
-// @f4 0x141fc78e0
+// @f4 0x141fc78e0  Havok/animation/internal/compression/spline/hkamatrix.h:306
 namespace ns_hkaMatrix_float_operator_call_hkaNURBS {
 struct Object
 {
@@ -1571,7 +1571,7 @@ uint32_t* Object::hkaMatrix_float_operator_call_hkaNURBS(int32_t i) const
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS
 
-// @f4 0x141fc78f0
+// @f4 0x141fc78f0  Havok/animation/internal/compression/spline/hkamatrix.h:289
 namespace ns_hkaMatrix_float_operator_call_hkaNURBS_2 {
 struct Matrix {
     float* data;
@@ -1586,14 +1586,14 @@ float* hkaMatrix_float_operator_call_hkaNURBS_2(const Matrix* matrix, int i, int
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_2
 
-// @f4 0x141fc7910
+// @f4 0x141fc7910  Havok/animation/internal/compression/spline/hkamatrix.h:298
 // Returns float `index` of the array the object points to.
 float hkaMatrix_float_operator_call_hkaNURBS_3(float* const* array, int index)
 {
     return (*array)[index];
 }
 
-// @f4 0x141fc7920
+// @f4 0x141fc7920  Havok/animation/internal/compression/spline/hkamatrix.h:280
 namespace ns_hkaMatrix_float_operator_call_hkaNURBS_4 {
 struct Matrix {
     float* data;
@@ -1608,7 +1608,7 @@ float hkaMatrix_float_operator_call_hkaNURBS_4(const Matrix* matrix, int i, int 
 }
 }   // namespace ns_hkaMatrix_float_operator_call_hkaNURBS_4
 
-// @f4 0x141fc7940
+// @f4 0x141fc7940  Havok/animation/internal/compression/spline/hkamatrix.h:138
 namespace ns_hkaMatrix_float_operator_sub_assign {
 struct FloatMatrix {
     FloatMatrix& hkaMatrix_float_operator_sub_assign(FloatMatrix other);
@@ -1637,7 +1637,7 @@ void hkaNURBS_Point_default_ctor_closure(void* object)
     hkaNURBS_Point_ctor(object, 0.0f, 0.0f, 0.0f, 0.0f);
 }
 
-// @f4 0x141fc79b0
+// @f4 0x141fc79b0  Havok/animation/internal/compression/spline/hkacgsolver.h:208
 float* hkaMatrix_float_operator_call_hkaNURBS(void*, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(void*, int);
 int hkaMatrix_float_Size(void*);  // MultiplyDwordFieldsAt14And10 (src: f4decomp symbol map)
@@ -1663,7 +1663,7 @@ void hkaCGSolver_float_CopyNegative(void* object, void* entry)
     }
 }
 
-// @f4 0x141fc7a40
+// @f4 0x141fc7a40  Havok/animation/internal/compression/spline/hkamatrix.h:336
 namespace ns_hkaMatrix_float_Height {
 struct UnknownRecord
 {
@@ -1679,7 +1679,7 @@ int hkaMatrix_float_Height(const UnknownRecord* record)
 }
 }   // namespace ns_hkaMatrix_float_Height
 
-// @f4 0x141fc7a50
+// @f4 0x141fc7a50  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:65
 namespace ns_hkaSparseLSQMatrix_float_Height {
 struct UnknownRecord
 {
@@ -1703,7 +1703,7 @@ int hkaSparseLSQMatrix_float_Height(const UnknownRecord* record)
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_Height
 
-// @f4 0x141fc7a60
+// @f4 0x141fc7a60  Havok/animation/internal/compression/spline/hkacgsolver.h:145
 namespace ns_hkaCGSolver_float_InnerProduct {
 uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields);
 
@@ -1739,7 +1739,7 @@ float hkaCGSolver<float>::InnerProduct(const hkaMatrix<float>& a, const hkaMatri
 }
 }   // namespace ns_hkaCGSolver_float_InnerProduct
 
-// @f4 0x141fc7ae0
+// @f4 0x141fc7ae0  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:126
 struct SparseMatrix;
 struct FloatMatrix;
 
@@ -1757,7 +1757,7 @@ void hkaSparseLSQMatrix_float_Multiply(const SparseMatrix* coefficients, FloatMa
     return hkaSparseLSQMatrix_float_MultiplyAdd(coefficients, result, input, intermediate);
 }
 
-// @f4 0x141fc7b40
+// @f4 0x141fc7b40  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:138
 namespace ns_hkaSparseLSQMatrix_float_MultiplyAdd {
 struct hkaMatrix
 {
@@ -1825,7 +1825,7 @@ void SparseMatrix::hkaSparseLSQMatrix_float_MultiplyAdd(hkaMatrix& b, const hkaM
 }
 }   // namespace ns_hkaSparseLSQMatrix_float_MultiplyAdd
 
-// @f4 0x141fc7c90
+// @f4 0x141fc7c90  Havok/animation/internal/compression/spline/hkacgsolver.h:225
 namespace ns_hkaCGSolver_float_Negate {
 unsigned int MultiplyDwordFieldsAt14And10(const unsigned int* fields);
 
@@ -1843,7 +1843,7 @@ void hkaCGSolver_float_Negate(void* a)
 }
 }   // namespace ns_hkaCGSolver_float_Negate
 
-// @f4 0x141fc7d10
+// @f4 0x141fc7d10  Havok/animation/internal/compression/spline/hkacgsolver.h:168
 namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS {
 struct FloatMatrix
 {
@@ -1871,7 +1871,7 @@ void FloatMatrix::hkaCGSolver_float_ScaleAdd_hkaNURBS(const float& u, const Floa
 }
 }   // namespace ns_hkaCGSolver_float_ScaleAdd_hkaNURBS
 
-// @f4 0x141fc7d90
+// @f4 0x141fc7d90  Havok/animation/internal/compression/spline/hkacgsolver.h:188
 __int64 hkaMatrix_float_operator_call_hkaNURBS(__int64, int);
 float hkaMatrix_float_operator_call_hkaNURBS_3(__int64, int);
 int hkaMatrix_float_Size(__int64);
@@ -1934,7 +1934,7 @@ void hkaCGSolver_float_ScaleAdd_hkaNURBS_2(__int64 c, __int64 a, __int64 u, __in
     return;
 }
 
-// @f4 0x141fc7f10
+// @f4 0x141fc7f10  Havok/animation/internal/compression/spline/hkamatrix.h:268
 namespace ns_hkaMatrix_float_SetAll {
 // Fixed-size float matrix in the NURBS solver; every element is set to one value.
 // src: PDB 1.10.155
@@ -1963,13 +1963,13 @@ void hkaMatrix<float>::SetAll(const float* v)
 template class hkaMatrix<float>;
 }   // namespace ns_hkaMatrix_float_SetAll
 
-// @f4 0x141fc7fa0
+// @f4 0x141fc7fa0  Havok/animation/internal/compression/spline/hkamatrix.h:330
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t MultiplyDwordFieldsAt14And10(const uint32_t* fields) {
     return fields[5] * fields[4];
 }
 
-// @f4 0x141fc7fb0
+// @f4 0x141fc7fb0  Havok/animation/internal/compression/spline/hkacgsolver.h:48
 namespace ns_hkaCGSolver_float_Solve {
 // src: PC_PDB_2019 0x141fc7fb0
 // src: fnv_decomp (src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderprogramcreatorhlsl.cpp, SolveMatrixColumns; names and structure only)
@@ -2037,7 +2037,7 @@ hkBool hkaCGSolver<float>::Solve(const hkaSparseLSQMatrix<float>& A, hkaMatrix<f
 }
 }   // namespace ns_hkaCGSolver_float_Solve
 
-// @f4 0x141fc83a0
+// @f4 0x141fc83a0  Havok/animation/internal/compression/spline/hkamatrix.h:342
 namespace ns_hkaMatrix_float_Width {
 struct Object
 {
@@ -2052,7 +2052,7 @@ uint32_t hkaMatrix_float_Width(const Object* object)
 }
 }   // namespace ns_hkaMatrix_float_Width
 
-// @f4 0x141fc83b0
+// @f4 0x141fc83b0  Havok/common/base/container/array/hkarray.inl:169
 struct BlockAllocator
 {
     virtual void* Allocate(uint32_t bytes);
@@ -2081,7 +2081,7 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
     capacityAndFlags = INT32_MIN;
 }
 
-// @f4 0x141fc8410
+// @f4 0x141fc8410  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaNURBS_Point_reserve {
 
 // Havok's result code; its constructor makes functions return it through a hidden pointer.
@@ -2114,7 +2114,7 @@ hkResult hkArray16::reserve(hkMemoryAllocator& alloc, int n)
 }
 }   // namespace ns_hkArrayBase_hkaNURBS_Point_reserve
 
-// @f4 0x141fc8480
+// @f4 0x141fc8480  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkaNURBS_Point_setSize {
 // src: Havok (hkArrayBase<T>::_setSize for a 16-byte element with a constructor): reserves max(n, twice the
 // capacity) through hkArrayUtil::_reserve when needed, constructs the new elements (each set to (0, 0, 0, 0) by
@@ -2169,7 +2169,7 @@ void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 template class LocalHkArrayBase<Element>;
 }   // namespace ns_hkArrayBase_hkaNURBS_Point_setSize
 
-// @f4 0x141fc8540
+// @f4 0x141fc8540  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -2209,7 +2209,7 @@ void HavokArray::hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDealloc
 }
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141fc86d0
+// @f4 0x141fc86d0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_float_hkContainerHeapAllocator_swap {
 struct DataBlockSwap
 {
@@ -2237,7 +2237,7 @@ extern "C" void hkArray_float_hkContainerHeapAllocator_swap(DataBlockSwap* dest,
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_swap
 
-// @f4 0x141fc8700
+// @f4 0x141fc8700  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap {
 struct DataBlockSwap
 {

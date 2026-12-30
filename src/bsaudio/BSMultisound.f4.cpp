@@ -4,7 +4,7 @@
 #include "BSScrapArray.h"
 #include <new>
 
-// @f4 0x141af0360
+// @f4 0x141af0360  bsaudio/BSMultisound.cpp:123
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& aFunctor, uint32_t auiCount, uint32_t auiItemSize);

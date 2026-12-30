@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "NiPointer.h"
 
-// @f4 0x140ada560
+// @f4 0x140ada560  game/interface/hud/HUDTargetHealthModel.cpp:67
 namespace ns_HUDTargetHealthModel_GetAngleDeltaToPlayer {
 class NiPoint3
 {
@@ -81,7 +81,7 @@ float HUDTargetHealthModel::GetAngleDeltaToPlayer(const NiPointer<Actor>& arspAc
 }
 }   // namespace ns_HUDTargetHealthModel_GetAngleDeltaToPlayer
 
-// @f4 0x140adb820
+// @f4 0x140adb820  game/interface/hud/HUDTargetHealthModel.cpp:205
 namespace ns_HUDTargetHealthModel_lambda_0369d940_operator_call {
 
 struct __declspec(align(16)) NiPoint3A {
@@ -193,7 +193,7 @@ int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0369d940_operator_call
 
-// @f4 0x140adc170
+// @f4 0x140adc170  game/interface/hud/HUDTargetHealthModel.cpp:233
 namespace ns_HUDTargetHealthModel_lambda_41816e3c_operator_call {
 struct Closure
 {
@@ -239,7 +239,7 @@ float ClampedPercentLambda::operator()() const
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_41816e3c_operator_call
 
-// @f4 0x140adfe90
+// @f4 0x140adfe90  bscore/BSTOptional.h:275
 // BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent
 // src: PC_PDB_2019 0x140adfe90
 // Original unit: Game/Interface/HUD/HUDTargetHealthModel.cpp (HUDTargetHealthModel.obj)
@@ -310,7 +310,7 @@ bool BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent(const HUDEnemyH
     return bDifferent;
 }
 
-// @f4 0x140adff50
+// @f4 0x140adff50  bscore/BSTValueEvent.h:353
 struct Data_adff50 {
     uint64_t q00;
     float f08;

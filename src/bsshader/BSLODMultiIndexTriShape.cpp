@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x1428dd2a0
+// @f4 0x1428dd2a0  bsshader/BSLODMultiIndexTriShape.cpp:34
 namespace ns_BSLODMultiIndexTriShape_CopyMembers {
 class NiCloningProcess;
 
@@ -39,7 +39,7 @@ void BSLODMultiIndexTriShape::CopyMembers(BSLODMultiIndexTriShape* pkDest, NiClo
 }
 }   // namespace ns_BSLODMultiIndexTriShape_CopyMembers
 
-// @f4 0x1428dd300
+// @f4 0x1428dd300  bsshader/BSLODMultiIndexTriShape.cpp:75
 namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape {
 extern uint8_t BSLODMultiIndexTriShape_vftable;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -69,7 +69,7 @@ uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *
 }
 }   // namespace ns_BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape
 
-// @f4 0x1428dd3b0
+// @f4 0x1428dd3b0  bsshader/BSLODMultiIndexTriShape.cpp:90
 namespace ns_BSLODMultiIndexTriShape_ctor {
 struct BSLODMultiIndexTriShape
 {
@@ -96,7 +96,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape_ctor(BSLODMultiIndexTriShape* a
 }
 }   // namespace ns_BSLODMultiIndexTriShape_ctor
 
-// @f4 0x1428dd400
+// @f4 0x1428dd400  bsshader/BSLODMultiIndexTriShape.cpp:174
 namespace ns_BSLODMultiIndexTriShape_GetRenderableTris {
 class BSLODMultiIndexTriShape;
 void BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(void*, void*, int);
@@ -107,7 +107,7 @@ void BSLODMultiIndexTriShape_GetRenderableTris(BSLODMultiIndexTriShape* apArg1, 
 }
 }   // namespace ns_BSLODMultiIndexTriShape_GetRenderableTris
 
-// @f4 0x1428dd410
+// @f4 0x1428dd410  bsshader/BSLODMultiIndexTriShape.cpp:186
 struct ChannelSet {
     uint32_t BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(uint32_t channel, uint32_t mask);
     bool BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t second, uint32_t mask, bool checkSecond);
@@ -123,7 +123,7 @@ bool ChannelSet::BSLODMultiIndexTriShape_GetRenderable(uint32_t first, uint32_t 
     return firstMatch || secondMatch;
 }
 
-// @f4 0x1428dd5a0
+// @f4 0x1428dd5a0  bsshader/BSLODMultiIndexTriShape.cpp:150
 int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
 {
     unsigned int value4;
@@ -168,7 +168,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
     return value3 + (value3 << 1);
 }
 
-// @f4 0x1428dd640
+// @f4 0x1428dd640  bsshader/BSLODMultiIndexTriShape.cpp:122
 namespace ns_BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode {
 struct Pad64 {
     uint64_t a, b, c, d, e, f, g, h;
@@ -235,7 +235,7 @@ AlignedResource* BSLODMultiIndexTriShape_scalar_deleting_dtor(AlignedResource* r
     return resource;
 }
 
-// @f4 0x1428dd760
+// @f4 0x1428dd760  bsshader/BSLODMultiIndexTriShape.h:35
 class NiRTTI;
 class BSLODMultiIndexTriShape;
 extern const NiRTTI BSLODMultiIndexTriShape_ms_RTTI;
@@ -246,7 +246,7 @@ const NiRTTI* BSLODMultiIndexTriShape_GetRTTI(const BSLODMultiIndexTriShape*)
     return &BSLODMultiIndexTriShape_ms_RTTI;
 }
 
-// @f4 0x142b502d0
+// @f4 0x142b502d0  bsshader/BSLODMultiIndexTriShape.cpp:26
 namespace ns_init_BSLODMultiIndexTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

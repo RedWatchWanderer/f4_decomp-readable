@@ -11,7 +11,7 @@
 #include "types/BGSLocation.h"
 #include "types/BSMultiBoundRoom.h"
 
-// @f4 0x140090390
+// @f4 0x140090390  shared/extradata/ExtraDataList.cpp:11113
 namespace ns_ExtraDataList_SetLocation {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -128,7 +128,7 @@ void ExtraDataList::SetLocation(BGSLocation* apLoc)
 }
 }   // namespace ns_ExtraDataList_SetLocation
 
-// @f4 0x1400909d0
+// @f4 0x1400909d0  shared/extradata/ExtraDataList.cpp:11266
 namespace ns_ExtraDataList_SetMultiBound {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -222,7 +222,7 @@ void ExtraDataList::SetMultiBound(BSMultiBound* apBound)
 }
 }   // namespace ns_ExtraDataList_SetMultiBound
 
-// @f4 0x140090b40
+// @f4 0x140090b40  shared/extradata/ExtraDataList.cpp:11301
 namespace ns_ExtraDataList_SetOcclusionShape {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -316,7 +316,7 @@ void ExtraDataList::SetOcclusionShape(BSOcclusionShape* apPlane)
 }
 }   // namespace ns_ExtraDataList_SetOcclusionShape
 
-// @f4 0x140090d30
+// @f4 0x140090d30  shared/extradata/ExtraDataList.cpp:10530
 namespace ns_ExtraDataList_SetPortal {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -410,7 +410,7 @@ void ExtraDataList::SetPortal(BSPortal* apPortal)
 }
 }   // namespace ns_ExtraDataList_SetPortal
 
-// @f4 0x140090f20
+// @f4 0x140090f20  shared/extradata/ExtraDataList.cpp:10562
 namespace ns_ExtraDataList_SetRoom {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

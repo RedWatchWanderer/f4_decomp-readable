@@ -14,7 +14,7 @@
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141cac9c0
+// @f4 0x141cac9c0  bsmain/BSMultiBoundOBB.cpp:45
 namespace ns_BSMultiBoundOBB_CreateClone {
 struct NiObject;
 
@@ -53,7 +53,7 @@ NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64
 }
 }   // namespace ns_BSMultiBoundOBB_CreateClone
 
-// @f4 0x141caca50
+// @f4 0x141caca50  bsmain/BSMultiBoundOBB.cpp:57
 namespace ns_BSMultiBoundOBB_CopyMembers {
 struct NiMatrix3 {
     uint32_t mode;
@@ -102,7 +102,7 @@ void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* pDest) const {
 }
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 
-// @f4 0x141cacaf0
+// @f4 0x141cacaf0  bsmain/BSMultiBoundOBB.cpp:72
 struct Arg;
 
 // src: reasoned name
@@ -128,7 +128,7 @@ void Owner::BSMultiBoundOBB_LoadBinary(Arg* arg)
     NiMatrix3_LoadBinary(&member, arg);
 }
 
-// @f4 0x141cacb30
+// @f4 0x141cacb30  bsmain/BSMultiBoundOBB.cpp:83
 void BSMultiBoundAABB_LinkObject();
 
 void BSMultiBoundOBB_LinkObject(void)
@@ -137,7 +137,7 @@ void BSMultiBoundOBB_LinkObject(void)
     return;
 }
 
-// @f4 0x141cacb40
+// @f4 0x141cacb40  bsmain/BSMultiBoundOBB.cpp:95
 unsigned char BSMultiBoundAABB_RegisterStreamables();
 
 bool BSMultiBoundOBB_RegisterStreamables()
@@ -146,7 +146,7 @@ bool BSMultiBoundOBB_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cacb60
+// @f4 0x141cacb60  bsmain/BSMultiBoundOBB.cpp:109
 namespace ns_BSMultiBoundOBB_SaveBinary {
 // Writes an oriented multi-bound: its axis-aligned data, then its rotation.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -189,7 +189,7 @@ void BSMultiBoundOBB::BSMultiBoundOBB_SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSMultiBoundOBB_SaveBinary
 
-// @f4 0x141cacba0
+// @f4 0x141cacba0  bsmain/BSMultiBoundOBB.cpp:121
 namespace ns_BSMultiBoundOBB_IsEqual {
 // Compares this oriented multi-bound box with another object: equal as boxes (the base class's test) and with equal
 // rotations (NiMatrix3_operator_eq).
@@ -241,7 +241,7 @@ bool BSMultiBoundOBB::IsEqual(NiObject* apObject)
 }
 }   // namespace ns_BSMultiBoundOBB_IsEqual
 
-// @f4 0x141cacbe0
+// @f4 0x141cacbe0  bsmain/BSMultiBoundOBB.cpp:138
 namespace ns_BSMultiBoundOBB_CreateObject {
 struct MemoryManager;
 struct NiObject {
@@ -271,7 +271,7 @@ NiObject* BSMultiBoundOBB_CreateObject()
 }
 }   // namespace ns_BSMultiBoundOBB_CreateObject
 
-// @f4 0x141cacc50
+// @f4 0x141cacc50  bsmain/BSMultiBoundOBB.cpp:34
 // Base constructor of the object.
 void BSMultiBoundAABB_ctor(ConstructedObject* object);
 
@@ -285,7 +285,7 @@ ConstructedObject* BSMultiBoundOBB_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x141cacc80
+// @f4 0x141cacc80  bsmain/BSMultiBoundOBB.cpp:169
 class BSMultiBoundOBB;
 
 unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
@@ -293,7 +293,7 @@ unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
     return 0x2u;
 }
 
-// @f4 0x141cacc90
+// @f4 0x141cacc90  bsmain/BSMultiBoundOBB.cpp:180
 namespace ns_BSMultiBoundOBB_GetVertices {
 struct BoxCorner {
   float x, y, z;
@@ -373,7 +373,7 @@ void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *apPoints) {
 }
 }   // namespace ns_BSMultiBoundOBB_GetVertices
 
-// @f4 0x141cad5c0
+// @f4 0x141cad5c0  bsmain/BSMultiBoundOBB.cpp:399
 namespace ns_BSMultiBoundOBB_WithinFrustum {
 
 class NiPlane {
@@ -447,7 +447,7 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
 }
 }   // namespace ns_BSMultiBoundOBB_WithinFrustum
 
-// @f4 0x141cad790
+// @f4 0x141cad790  bsmain/BSMultiBoundOBB.cpp:481
 namespace ns_BSMultiBoundOBB_IntersectPlane {
 
 enum PlaneSide
@@ -495,7 +495,7 @@ bool BSMultiBoundOBB::IntersectPlane(const NiPlane& aPlane) const
 }
 }   // namespace ns_BSMultiBoundOBB_IntersectPlane
 
-// @f4 0x141cada30
+// @f4 0x141cada30  bsmain/BSMultiBoundOBB.cpp:587
 namespace ns_BSMultiBoundOBB_MoveToWorld {
 class BSMultiBoundOBB;
 
@@ -626,7 +626,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& akWorld)
 }
 }   // namespace ns_BSMultiBoundOBB_MoveToWorld
 
-// @f4 0x141cadbd0
+// @f4 0x141cadbd0  bsmain/BSMultiBoundOBB.cpp:141
 namespace ns_CreateNS_BSMultiBoundOBB_Create {
 struct NiObject;
 
@@ -658,7 +658,7 @@ NiObject* CreateNS_BSMultiBoundOBB_Create()
 }
 }   // namespace ns_CreateNS_BSMultiBoundOBB_Create
 
-// @f4 0x142af4640
+// @f4 0x142af4640  bsmain/BSMultiBoundOBB.cpp:28
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundOBB_ms_RTTI;

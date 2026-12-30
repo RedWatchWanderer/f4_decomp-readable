@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSIAudioEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141aebc30
+// @f4 0x141aebc30  bsaudio/BSIAudioEffect.cpp:86
 namespace ns_BSAudioEffects_BSOverdriveParams_IsEqual {
 namespace BSAudioEffects
 {
@@ -35,7 +35,7 @@ bool BSAudioEffects::BSOverdriveParams::IsEqual(const BSIAudioEffectParameters& 
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_IsEqual
 
-// @f4 0x141aec2b0
+// @f4 0x141aec2b0  bsaudio/BSIAudioEffect.cpp:191
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_IsEqual {
 // src: PC_PDB_2019 0x141aec2b0
 
@@ -80,7 +80,7 @@ bool BSAudioEffects::BSStateVariableFilterParams::IsEqual(const BSIAudioEffectPa
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_IsEqual
 
-// @f4 0x141aec840
+// @f4 0x141aec840  bsaudio/BSIAudioEffect.cpp:283
 namespace ns_BSAudioEffects_BSDelayEffectParams_IsEqual {
 // src: PDB 1.10.155
 struct BSIAudioEffectParameters

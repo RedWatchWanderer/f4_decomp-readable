@@ -12,7 +12,7 @@
 #include "shared/AllocatorVtable.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x14175afd0
+// @f4 0x14175afd0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:317
 struct FlagsObject
 {
     uint64_t unk00;
@@ -24,7 +24,7 @@ void hkMultiThreadCheck_disableChecks(FlagsObject* object)
     object->flags |= 0x8000;
 }
 
-// @f4 0x14175afe0
+// @f4 0x14175afe0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:322
 namespace ns_hkMultiThreadCheck_enableChecks {
 extern uint64_t hkMultiThreadCheck_m_criticalSection;
 
@@ -38,7 +38,7 @@ void hkMultiThreadCheck_enableChecks(uint32_t *self)
 }
 }   // namespace ns_hkMultiThreadCheck_enableChecks
 
-// @f4 0x14175b010
+// @f4 0x14175b010  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:332
 struct UnkObject {
     uint32_t unk00;
     uint32_t unk04;
@@ -50,7 +50,7 @@ void hkMultiThreadCheck_reenableChecks(UnkObject* obj)
     obj->flags &= 0x7fff;
 }
 
-// @f4 0x14175b020
+// @f4 0x14175b020  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:235
 // src: PC_PDB_2019 0x14175b020
 class hkMultiThreadCheck {
 public:
@@ -67,7 +67,7 @@ void hkMultiThreadCheck::accessCheckWithParent(hkMultiThreadCheck const* parentL
                                                hkMultiThreadCheck const& lock, AccessType type) {
 }
 
-// @f4 0x14175b030
+// @f4 0x14175b030  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:258
 // src: PC_PDB_2019 0x14175b030
 class hkMtcTarget {
 public:
@@ -76,7 +76,7 @@ public:
 
 void hkMtcTarget::mtcVirtual() {}
 
-// @f4 0x14175b040
+// @f4 0x14175b040  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:21
 namespace ns_hkMultiThreadCheck_staticInit {
 class hkMemoryAllocator;
 struct Object;
@@ -128,7 +128,7 @@ void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 }
 }   // namespace ns_hkMultiThreadCheck_staticInit
 
-// @f4 0x14175b0e0
+// @f4 0x14175b0e0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:31
 namespace ns_hkMultiThreadCheck_staticQuit {
 extern void* hkMultiThreadCheck_s_stackTree;
 extern void* hkMultiThreadCheck_m_criticalSection;
@@ -165,7 +165,7 @@ void hkMultiThreadCheck_staticQuit()
 }
 }   // namespace ns_hkMultiThreadCheck_staticQuit
 
-// @f4 0x14175b150
+// @f4 0x14175b150  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:62
 namespace ns_hkMultiThreadCheck_markForReadImpl {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -276,7 +276,7 @@ void hkMultiThreadCheck::markForReadImpl(ReadMode mode)
 }
 }   // namespace ns_hkMultiThreadCheck_markForReadImpl
 
-// @f4 0x14175b2b0
+// @f4 0x14175b2b0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:184
 namespace ns_hkMultiThreadCheck_unmarkForReadImpl {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -385,7 +385,7 @@ void hkMultiThreadCheck::unmarkForReadImpl()
 }
 }   // namespace ns_hkMultiThreadCheck_unmarkForReadImpl
 
-// @f4 0x14175b320
+// @f4 0x14175b320  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:208
 namespace ns_hkMultiThreadCheck_unmarkForWriteImpl {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -494,7 +494,7 @@ void hkMultiThreadCheck::unmarkForWriteImpl()
 }
 }   // namespace ns_hkMultiThreadCheck_unmarkForWriteImpl
 
-// @f4 0x14175b4a0
+// @f4 0x14175b4a0  Havok/common/base/thread/criticalsection/hkCriticalSection.h:198
 namespace ns_hkCriticalSectionLock_ctor {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 
@@ -506,7 +506,7 @@ uint64_t * hkCriticalSectionLock_ctor(uint64_t *self,uint64_t section)
 }
 }   // namespace ns_hkCriticalSectionLock_ctor
 
-// @f4 0x14175b4f0
+// @f4 0x14175b4f0  Havok/common/base/thread/criticalsection/hkCriticalSection.h:58
 namespace ns_hkCriticalSection_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -522,7 +522,7 @@ void hkCriticalSection_operator_new(void)
 }
 }   // namespace ns_hkCriticalSection_operator_new
 
-// @f4 0x14175b530
+// @f4 0x14175b530  Havok/common/base/thread/criticalsection/hkCriticalSection.h:58
 namespace ns_hkCriticalSection_operator_delete {
 extern int hkMemoryRouter_s_memoryRouter;
 
@@ -588,7 +588,7 @@ CRITICAL_SECTION* hkCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION* secti
 }
 }   // namespace ns_hkCriticalSection_scalar_deleting_dtor
 
-// @f4 0x142ae1a20
+// @f4 0x142ae1a20  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:15
 struct GlobalObject;
 extern GlobalObject hkMultiThreadCheck_s_stackTracer;
 void hkStackTracer_ctor(GlobalObject* object);

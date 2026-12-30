@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14180a340
+// @f4 0x14180a340  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:19
 namespace ns_hkcdDynamicTree_Tree_insert_DynamicStorage32 {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
@@ -118,7 +118,7 @@ unsigned Tree<DynamicStorage32>::insert<unsigned>(const hkAabb &aabb, unsigned d
 }
 }   // namespace ns_hkcdDynamicTree_Tree_insert_DynamicStorage32
 
-// @f4 0x14180af80
+// @f4 0x14180af80  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:539
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_hkGeometryProcessingInternals {

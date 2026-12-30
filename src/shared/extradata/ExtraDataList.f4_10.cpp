@@ -5,7 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x14008ea30
+// @f4 0x14008ea30  shared/extradata/ExtraDataList.cpp:9670
 namespace ns_ExtraDataList_AddActivateParent {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -155,7 +155,7 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_AddActivateParent
 
-// @f4 0x14008ed60
+// @f4 0x14008ed60  shared/extradata/ExtraDataList.cpp:9742
 namespace ns_ExtraDataList_SetActivateDelay {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

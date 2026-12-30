@@ -65,7 +65,7 @@
 #include "types/MovementMessageBlocked.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140768510
+// @f4 0x140768510  shared/pathfinding/pathing/Pathfind.cpp:2284
 namespace ns_Pathing_GetSelectedDebugRef {
 
 
@@ -107,7 +107,7 @@ unsigned int Pathing::GetSelectedDebugRef() const
 }
 }   // namespace ns_Pathing_GetSelectedDebugRef
 
-// @f4 0x140768b50
+// @f4 0x140768b50  shared/pathfinding/pathing/Pathfind.cpp:954
 namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter {
 struct NiPoint3 {
     __forceinline NiPoint3& operator=(const NiPoint3& other) {
@@ -178,7 +178,7 @@ bool Pathing::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(vo
 }
 }   // namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter
 
-// @f4 0x1407692b0
+// @f4 0x1407692b0  shared/pathfinding/pathing/Pathfind.cpp:268
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer {
@@ -489,7 +489,7 @@ bool Pathing::FindSafeStraightLinePathPoint(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14076ab60
+// @f4 0x14076ab60  shared/pathfinding/pathing/Pathfind.cpp:382
 namespace ns_Pathing_BuildTeleportDoorPath {
 class BSPathingLocation {
 public:
@@ -571,7 +571,7 @@ bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& aOrigin, const BSPa
 }
 }   // namespace ns_Pathing_BuildTeleportDoorPath
 
-// @f4 0x14076b7e0
+// @f4 0x14076b7e0  shared/pathfinding/pathing/Pathfind.cpp:639
 namespace ns_Pathing_ComputeLowPathDistance {
 
 namespace BSPathing {
@@ -608,7 +608,7 @@ bool Pathing::ComputeLowPathDistance(BSPathingLocation& aStartLocation, BSPathin
 }
 }   // namespace ns_Pathing_ComputeLowPathDistance
 
-// @f4 0x14076bfd0
+// @f4 0x14076bfd0  shared/pathfinding/pathing/Pathfind.cpp:1884
 namespace ns_Pathing_GetPathingCell_NiPoint3 {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -683,7 +683,7 @@ bool Pathing::GetPathingCell(const NiPoint3& aLocation, const BSTSmartPointer<BS
 }
 }   // namespace ns_Pathing_GetPathingCell_NiPoint3
 
-// @f4 0x14076c3b0
+// @f4 0x14076c3b0  shared/pathfinding/pathing/Pathfind.cpp:2095
 namespace ns_Pathing_GetPathingCell_BGSWorldLocation {
 // src: PC_PDB_2019 0x14076c3b0
 
@@ -754,7 +754,7 @@ bool Pathing::GetPathingCell(const BGSWorldLocation& arWorldLocation, BSTSmartPo
 }
 }   // namespace ns_Pathing_GetPathingCell_BGSWorldLocation
 
-// @f4 0x14076c470
+// @f4 0x14076c470  shared/pathfinding/pathing/Pathfind.cpp:2155
 namespace ns_Pathing_GetPathingCell_PathingCellInfo {
 // Memory contexts.  src: PDB 1.10.155
 enum MEM_CONTEXT
@@ -1056,7 +1056,7 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
 }
 }   // namespace ns_Pathing_GetPathingCell_PathingCellInfo
 
-// @f4 0x14076c9e0
+// @f4 0x14076c9e0  shared/pathfinding/pathing/Pathfind.cpp:2320
 namespace ns_Pathing_GetPathingDoorRefrAngle {
 
 class TESFileArray;
@@ -1169,7 +1169,7 @@ bool Pathing::GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor>& aspD
 }
 }   // namespace ns_Pathing_GetPathingDoorRefrAngle
 
-// @f4 0x14076cc70
+// @f4 0x14076cc70  shared/pathfinding/pathing/Pathfind.cpp:2372
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_Pathing_ProcessEvent {
@@ -1582,7 +1582,7 @@ BSEventNotifyControl Pathing::ProcessEvent(const CellAttachDetachEvent& arEvent,
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14076d890
+// @f4 0x14076d890  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_BSNavmesh_NavMesh {
 class BSIntrusiveRefCounted {
 public:
@@ -1671,7 +1671,7 @@ unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc
 }
 }   // namespace ns_BSTObjectArena_Add_BSNavmesh_NavMesh
 
-// @f4 0x14076df00
+// @f4 0x14076df00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_PathingCoverLocation {
 class NiPoint3 {
 public:
@@ -1718,7 +1718,7 @@ void BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::ConstructItems<const
 }
 }   // namespace ns_BSTArray_ConstructItems_PathingCoverLocation
 
-// @f4 0x14076f4b0
+// @f4 0x14076f4b0  shared/pathfinding/pathing/Pathfind.cpp:1196
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2007,7 +2007,7 @@ bool FindNavmeshesForLocation<MeshArena>(BSPathingLocation &aLocation, float afR
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140770770
+// @f4 0x140770770  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray {
 class NiPoint3 {
 public:
@@ -2144,7 +2144,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray
 
-// @f4 0x1407709c0
+// @f4 0x1407709c0  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena {
 class NiPoint3 {
 public:
@@ -2281,7 +2281,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena
 
-// @f4 0x140770c10
+// @f4 0x140770c10  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator {
 class NiPoint3 {
 public:
@@ -2418,7 +2418,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator
 
-// @f4 0x140770e60
+// @f4 0x140770e60  shared/pathfinding/pathing/Pathfind.cpp:1116
 namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor {
 class NiPoint3 {
 public:
@@ -2555,7 +2555,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor
 
-// @f4 0x140771420
+// @f4 0x140771420  shared/pathfinding/navmesh/NavMeshArray.h:149
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator {
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
@@ -2723,7 +2723,7 @@ void NavMeshArray::ForEachNonDeleted(Unknown_Fetch& arFunctor)
 }
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator
 
-// @f4 0x140771570
+// @f4 0x140771570  shared/pathfinding/navmesh/NavMeshArray.h:149
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator {
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
@@ -2891,7 +2891,7 @@ void NavMeshArray::ForEachNonDeleted(Unknown_Fetch& arFunctor)
 }
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator
 
-// @f4 0x1407716c0
+// @f4 0x1407716c0  shared/pathfinding/navmesh/NavMeshArray.h:149
 namespace ns_NavMeshArray_ForEachNonDeleted_BSTArray {
 namespace BSContainer
 {
@@ -3060,7 +3060,7 @@ void NavMeshArray::ForEachNonDeleted(FetchNavmeshPtr<BSNavmeshPtrArray>& arFunct
 }
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_BSTArray
 
-// @f4 0x140773350
+// @f4 0x140773350  shared/pathfinding/pathing/Pathfind.cpp:1068
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray {
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
@@ -3115,7 +3115,7 @@ namespace {
 }
 }   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray
 
-// @f4 0x140773450
+// @f4 0x140773450  shared/pathfinding/pathing/Pathfind.cpp:1068
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray {
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
@@ -3169,7 +3169,7 @@ namespace {
 }
 }   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray
 
-// @f4 0x140773540
+// @f4 0x140773540  shared/pathfinding/pathing/Pathfind.cpp:1068
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena {
 namespace BSContainer {
 enum ForEachResult {
@@ -3346,7 +3346,7 @@ BSContainer::ForEachResult FetchConnectedNavmeshPtrFunctor<NavmeshArena>::operat
 }
 }   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena
 
-// @f4 0x140773b20
+// @f4 0x140773b20  shared/pathfinding/navmesh/NavMeshArray.h:127
 namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTArray {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3474,7 +3474,7 @@ Unknown_Result Unknown_Wrapper::NavMeshArray_NonDeletedWrapper_operator_call_BST
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTArray
 
-// @f4 0x140773bf0
+// @f4 0x140773bf0  shared/pathfinding/navmesh/NavMeshArray.h:127
 namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena {
 class BSIntrusiveRefCounted
 {
@@ -3572,7 +3572,7 @@ int NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena(NavmeshCollector
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena
 
-// @f4 0x140773c70
+// @f4 0x140773c70  shared/pathfinding/navmesh/NavMeshArray.h:127
 namespace ns_NavMeshArray_NonDeletedWrapper_FetchNavmeshPtrIntoScrapMap_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);

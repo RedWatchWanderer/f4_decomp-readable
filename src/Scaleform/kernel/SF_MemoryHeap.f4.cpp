@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 
-// @f4 0x14210e8e0
+// @f4 0x14210e8e0  Scaleform/kernel/SF_MemoryHeap.cpp:118
 namespace ns_Scaleform_MemoryHeap_DumpMemoryLeaks {
 // src: PC_PDB_2019 0x14210e8e0
 
@@ -80,7 +80,7 @@ bool MemoryHeap::DumpMemoryLeaks()
 }
 }   // namespace ns_Scaleform_MemoryHeap_DumpMemoryLeaks
 
-// @f4 0x14210e990
+// @f4 0x14210e990  Scaleform/kernel/SF_MemoryHeap.cpp:110
 namespace ns_Scaleform_MemoryHeap_LockAndVisit {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* criticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* criticalSection);
@@ -126,7 +126,7 @@ void Scaleform::MemoryHeap::LockAndVisit(HeapVisitor* visitor)
 }
 }   // namespace ns_Scaleform_MemoryHeap_LockAndVisit
 
-// @f4 0x14210ea30
+// @f4 0x14210ea30  Scaleform/kernel/SF_MemoryHeap.cpp:94
 namespace ns_Scaleform_MemoryHeap_VisitChildHeaps {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);

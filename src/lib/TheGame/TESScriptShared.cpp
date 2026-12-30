@@ -16,7 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x140557f20
+// @f4 0x140557f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptShared_lambda_ce517557_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -30,7 +30,7 @@ bool TESScriptShared_lambda_ce517557_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_TESScriptShared_lambda_ce517557_operator_call
 
-// @f4 0x140557fa0
+// @f4 0x140557fa0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -44,7 +44,7 @@ bool TESScriptShared_lambda_68e0a1e7_operator_call(const uint32_t& key, void* co
     return false;
 }
 
-// @f4 0x140558030
+// @f4 0x140558030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptShared_lambda_613eabce_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -72,7 +72,7 @@ bool TESScriptShared_lambda_613eabce_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_TESScriptShared_lambda_613eabce_operator_call
 
-// @f4 0x140558080
+// @f4 0x140558080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptShared_lambda_613eabce_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -92,7 +92,7 @@ bool TESScriptShared_lambda_613eabce_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_TESScriptShared_lambda_613eabce_helper_func_cdecl
 
-// @f4 0x140558100
+// @f4 0x140558100  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -102,7 +102,7 @@ bool TESScriptShared_lambda_1807e903_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140558120
+// @f4 0x140558120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptShared_lambda_1807e903_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -116,7 +116,7 @@ bool TESScriptShared_lambda_1807e903_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESScriptShared_lambda_1807e903_helper_func_cdecl
 
-// @f4 0x1429d2420
+// @f4 0x1429d2420  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared();
 void atexit_atonexit(void (*cleanup)());
 
@@ -126,7 +126,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShar
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptShared);
 }
 
-// @f4 0x1429d2430
+// @f4 0x1429d2430  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared();
 void atexit_atonexit(void (*cleanup)());
@@ -138,7 +138,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShare
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptShared
 
-// @f4 0x1429d2440
+// @f4 0x1429d2440  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESScriptShared[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

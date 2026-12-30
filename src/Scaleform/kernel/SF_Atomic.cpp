@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <Windows.h>
 
-// @f4 0x14211e2e0
+// @f4 0x14211e2e0  Scaleform/kernel/SF_Atomic.cpp:40
 namespace ns_Scaleform_Lock_ctor {
 // Win32 entry points used for the one-time lookup.  src: reasoned name
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
@@ -48,7 +48,7 @@ void* Scaleform_Lock_ctor(void* criticalSection, unsigned int spinCount)
 }
 }   // namespace ns_Scaleform_Lock_ctor
 
-// @f4 0x14211e360
+// @f4 0x14211e360  Scaleform/kernel/SF_Atomic.cpp:72
 namespace Scaleform
 {
     // src: PC_PDB_2019 0x14211e360

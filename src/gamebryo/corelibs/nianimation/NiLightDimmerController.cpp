@@ -9,7 +9,7 @@
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c3c920
+// @f4 0x141c3c920  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:81
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -53,7 +53,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     return obj;
 }
 
-// @f4 0x141c3ca00
+// @f4 0x141c3ca00  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:96
 void NiFloatInterpController_LoadBinary();
 
 void NiLightDimmerController_LoadBinary(void)
@@ -62,7 +62,7 @@ void NiLightDimmerController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c3ca10
+// @f4 0x141c3ca10  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:101
 void NiFloatInterpController_LinkObject();
 
 void NiLightDimmerController_LinkObject(void)
@@ -71,7 +71,7 @@ void NiLightDimmerController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c3ca20
+// @f4 0x141c3ca20  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:106
 unsigned char NiFloatInterpController_RegisterStreamables();
 
 bool NiLightDimmerController_RegisterStreamables()
@@ -80,7 +80,7 @@ bool NiLightDimmerController_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c3ca40
+// @f4 0x141c3ca40  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:114
 void NiFloatInterpController_SaveBinary();
 
 void NiLightDimmerController_SaveBinary(void)
@@ -89,7 +89,7 @@ void NiLightDimmerController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c3ca50
+// @f4 0x141c3ca50  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:120
 unsigned char NiFloatInterpController_IsEqual();
 
 bool NiLightDimmerController_IsEqual()
@@ -98,7 +98,7 @@ bool NiLightDimmerController_IsEqual()
     return result != 0;
 }
 
-// @f4 0x141c3ca70
+// @f4 0x141c3ca70  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:93
 namespace ns_NiLightDimmerController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -145,7 +145,7 @@ void* Create_NiLightDimmerController()
 }
 }   // namespace ns_NiLightDimmerController_CreateObject
 
-// @f4 0x141c3cb20
+// @f4 0x141c3cb20  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:25
 namespace ns_NiLightDimmerController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiLightDimmerController_vftable[];
@@ -167,7 +167,7 @@ CombatInventoryItem* CombatInventoryItem::NiLightDimmerController_ctor()
 }
 }   // namespace ns_NiLightDimmerController_ctor
 
-// @f4 0x141c3cb50
+// @f4 0x141c3cb50  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:30
 namespace ns_NiLightDimmerController_dtor {
 class NiRefObject
 {
@@ -197,12 +197,12 @@ void NiLightDimmerController_dtor(NiLightDimmerController* apThis)
 }
 }   // namespace ns_NiLightDimmerController_dtor
 
-// @f4 0x141c3cb90
+// @f4 0x141c3cb90  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:40
 namespace ns_NiLightDimmerController_Update {
 extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Data{unsigned field000;unsigned field004;unsigned field008;unsigned field00c;unsigned field010;unsigned field014;unsigned field018;unsigned field01c;unsigned field020;unsigned field024;unsigned field028;unsigned field02c;unsigned field030;unsigned field034;unsigned field038;unsigned field03c;unsigned field040;unsigned field044;unsigned field048;unsigned field04c;unsigned field050;unsigned field054;unsigned field058;unsigned field05c;unsigned field060;unsigned field064;unsigned field068;unsigned field06c;unsigned field070;unsigned field074;unsigned field078;unsigned field07c;unsigned field080;unsigned field084;unsigned field088;unsigned field08c;unsigned field090;unsigned field094;unsigned field098;unsigned field09c;unsigned field0a0;unsigned field0a4;unsigned field0a8;unsigned field0ac;unsigned field0b0;unsigned field0b4;unsigned field0b8;unsigned field0bc;unsigned field0c0;unsigned field0c4;unsigned field0c8;unsigned field0cc;unsigned field0d0;unsigned field0d4;unsigned field0d8;unsigned field0dc;unsigned field0e0;unsigned field0e4;unsigned field0e8;unsigned field0ec;unsigned field0f0;unsigned field0f4;unsigned field0f8;unsigned field0fc;unsigned field100;unsigned field104;unsigned field108;unsigned field10c;unsigned field110;unsigned field114;unsigned field118;unsigned field11c;unsigned field120;unsigned field124;unsigned field128;unsigned field12c;unsigned field130;unsigned field134;unsigned field138;unsigned field13c;unsigned field140;float value;};struct NiObject{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual void v4();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual Data* GetData();};struct NiInterpolator{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual void v4();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone();virtual void PostLinkObject();virtual void StreamCanSkip();virtual void GetStreamableRTTI();virtual void GetBlockAllocationSize();virtual void GetGroup();virtual void SetGroup();virtual void IsNiControllerManager();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,NiObject*,float&);virtual void v45();virtual void IsBoolValueSupported();virtual void IsFloatValueSupported();virtual void IsQuaternionValueSupported();virtual void IsPoint3ValueSupported();virtual void IsColorAValueSupported();virtual void IsTransformValueSupported();virtual void Collapse();virtual void GuaranteeTimeRange();virtual void GetSequenceInterpolator();virtual void ResolveDependencies();virtual void SetUpDependencies();virtual bool AlwaysUpdate();};struct NiLightDimmerController{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;NiObject* target;void* field40;NiInterpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void NiLightDimmerController_Update(float&);};void NiLightDimmerController::NiLightDimmerController_Update(float& UpdateData){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(UpdateData)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float fValue;if(interpolator->Update(time,target,fValue)){if(target)target->GetData()->value=fValue;}}}
 }   // namespace ns_NiLightDimmerController_Update
 
-// @f4 0x141c3cc30
+// @f4 0x141c3cc30  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:35
 namespace ns_NiLightDimmerController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo NiLight_ms_RTTI;
@@ -235,7 +235,7 @@ bool NiLightDimmerController::NiLightDimmerController_InterpTargetIsCorrectType(
 }
 }   // namespace ns_NiLightDimmerController_InterpTargetIsCorrectType
 
-// @f4 0x141c3cc80
+// @f4 0x141c3cc80  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:68
 // The dimmer of the controller's target light, when it has a target; otherwise leaves the value as it is.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -271,7 +271,7 @@ void NiLightDimmerController::GetTargetFloatValue(float& value) const
         value = static_cast<NiLight*>(target)->dimmer;
 }
 
-// @f4 0x141c3cca0
+// @f4 0x141c3cca0  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:93
 void NiLightDimmerController_CreateObject();
 
 void CreateNS_NiLightDimmerController_Create(void)
@@ -365,7 +365,7 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 }
 }   // namespace ns_NiLightDimmerController_scalar_deleting_dtor
 
-// @f4 0x141c3cd60
+// @f4 0x141c3cd60  gamebryo/corelibs/nianimation/NiLightDimmerController.h:26
 namespace ns_NiLightDimmerController_GetRTTI {
 extern const NiRTTI NiLightDimmerController_ms_RTTI;
 
@@ -381,7 +381,7 @@ const NiRTTI* NiLightDimmerController::GetRTTI() const
 }
 }   // namespace ns_NiLightDimmerController_GetRTTI
 
-// @f4 0x142af18f0
+// @f4 0x142af18f0  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLightDimmerController_ms_RTTI;

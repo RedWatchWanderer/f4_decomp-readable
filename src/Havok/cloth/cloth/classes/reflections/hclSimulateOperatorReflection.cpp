@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141e012f0
+// @f4 0x141e012f0  Havok/cloth/cloth/classes/reflections/hclSimulateOperatorReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclSimulateOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthclSimulateOperator(hclSimulateOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclSimulateOperator
 
-// @f4 0x141e01330
+// @f4 0x141e01330  Havok/cloth/cloth/operator/simulate/hclSimulateOperator.h:150
 namespace ns_hclSimulateOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclSimulateOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (1).  src: RTTI (the vtables it stores); Havok SDK class names
@@ -60,7 +60,7 @@ hclSimulateOperator::hclSimulateOperator()
 }
 }   // namespace ns_hclSimulateOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e01370
+// @f4 0x141e01370  Havok/cloth/cloth/operator/simulate/hclSimulateOperator.h:62
 namespace ns_hclSimulateOperator_dtor {
 // Havok's memory allocator interface.  src: RTTI; layout: Havok SDK
 class hkMemoryAllocator {
@@ -112,7 +112,7 @@ hclSimulateOperator::~hclSimulateOperator() throw()
 }
 }   // namespace ns_hclSimulateOperator_dtor
 
-// @f4 0x141e01400
+// @f4 0x141e01400  Havok/cloth/cloth/operator/simulate/hclSimulateOperator.h:55
 namespace ns_hclSimulateOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -162,7 +162,7 @@ void* DeletehclSimulateOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimulateOperator_scalar_deleting_dtor
 
-// @f4 0x142b0e620
+// @f4 0x142b0e620  Havok/cloth/cloth/classes/reflections/hclSimulateOperatorReflection.cpp:61
 extern unsigned char hclSimulateOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclSimulateOperatorClass[];
@@ -174,7 +174,7 @@ void init_hclSimulateOperatorClass()
     hkClass_ctor(hclSimulateOperatorClass, "hclSimulateOperator", hclOperatorClass, 72, 0, 0, 0, 0, hclSimulateOperatorClass_Members, 5, 0, 0, 0, 3);
 }
 
-// @f4 0x142b0e690
+// @f4 0x142b0e690  Havok/cloth/cloth/classes/reflections/hclSimulateOperatorReflection.cpp:103
 extern const void* hclSimulateOperatorTypeInfo;
 extern const void* hclSimulateOperatorTypeInfo_m_scopedName;
 extern void (*hclSimulateOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -17,7 +17,7 @@
 #include "types/BSAudioManagerThread.h"
 #include "types/SoundMessageList.h"
 
-// @f4 0x141acdbd0
+// @f4 0x141acdbd0  bsaudio/BSAudioManager.cpp:1173
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

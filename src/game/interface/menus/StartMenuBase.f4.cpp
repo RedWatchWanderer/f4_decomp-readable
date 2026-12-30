@@ -10,7 +10,7 @@
 #include "types/ControlMap.h"
 #include "types/IUIMessageData.h"
 
-// @f4 0x140bbba70
+// @f4 0x140bbba70  game/interface/menus/StartMenuBase.cpp:69
 namespace ns_StartMenuBase_ctor {
 // The engine's optional value.  src: PC_PDB_2019 (class name); layout src: reasoned (the flag after the value)
 template <class T>
@@ -188,7 +188,7 @@ StartMenuBase::StartMenuBase()
 }
 }   // namespace ns_StartMenuBase_ctor
 
-// @f4 0x140bbbbe0
+// @f4 0x140bbbbe0  game/interface/menus/StartMenuBase.cpp:82
 namespace ns_StartMenuBase_dtor {
 // The engine's optional value.  src: PC_PDB_2019 (class name); layout src: reasoned (the flag after the value)
 template <class T>
@@ -365,7 +365,7 @@ StartMenuBase::~StartMenuBase()
 }
 }   // namespace ns_StartMenuBase_dtor
 
-// @f4 0x140bbc4b0
+// @f4 0x140bbc4b0  game/interface/menus/StartMenuBase.cpp:343
 namespace ns_StartMenuBase_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -520,7 +520,7 @@ UI_MESSAGE_RESULTS StartMenuBase::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_StartMenuBase_ProcessMessage
 
-// @f4 0x140bbc5d0
+// @f4 0x140bbc5d0  game/interface/menus/StartMenuBase.cpp:371
 #pragma push_macro("SF_INLINE")
 namespace ns_StartMenuBase_Call {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1051,7 +1051,7 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }   // namespace ns_StartMenuBase_Call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140bbcfd0
+// @f4 0x140bbcfd0  game/interface/menus/StartMenuBase.cpp:783
 namespace ns_StartMenuBase_OnRightStickInput {
 // src: PC_PDB_2019 0x140bbcfd0
 
@@ -1162,40 +1162,40 @@ void StartMenuBase::OnRightStickInput(float afXDelta, float afYDelta)
 }
 }   // namespace ns_StartMenuBase_OnRightStickInput
 
-// @f4 0x142a8ac20
+// @f4 0x142a8ac20  game/interface/menus/StartMenuBase.cpp:56
 namespace ns_init_sMenuCancelSoundFile {
 // src: PC_PDB_2019 0x142a8ac20: sMenuCancelSoundFile. One definition, two functions: its dynamic initializer 0x142a8ac20 and its atexit
 // destructor 0x142bd0140.
 SettingT<INISettingCollection> sMenuCancelSoundFile("sMenuCancelSoundFile:General", "Sound\\FX\\UI\\General\\UI_General_Cancel.wav");
 }   // namespace ns_init_sMenuCancelSoundFile
 
-// @f4 0x142a8ac80
+// @f4 0x142a8ac80  game/interface/menus/StartMenuBase.cpp:57
 namespace ns_init_sMenuFocusSoundFile {
 // src: PC_PDB_2019 0x142a8ac80: sMenuFocusSoundFile. One definition, two functions: its dynamic initializer 0x142a8ac80 and its atexit
 // destructor 0x142bd0180.
 SettingT<INISettingCollection> sMenuFocusSoundFile("sMenuFocusSoundFile:General", "Sound\\FX\\UI\\General\\UI_General_Focus.wav");
 }   // namespace ns_init_sMenuFocusSoundFile
 
-// @f4 0x142a8ace0
+// @f4 0x142a8ace0  game/interface/menus/StartMenuBase.cpp:55
 namespace ns_init_sMenuOKSoundFile {
 // src: PC_PDB_2019 0x142a8ace0: sMenuOKSoundFile. One definition, two functions: its dynamic initializer 0x142a8ace0 and its atexit
 // destructor 0x142bd01c0.
 SettingT<INISettingCollection> sMenuOKSoundFile("sMenuOKSoundFile:General", "Sound\\FX\\UI\\General\\UI_General_OK.wav");
 }   // namespace ns_init_sMenuOKSoundFile
 
-// @f4 0x142a8ad40
+// @f4 0x142a8ad40  game/interface/menus/StartMenuBase.cpp:58
 // src: PC_PDB_2019 0x142a8ad40: uMenuPreESMAttenmB. One definition, two functions: its dynamic initializer 0x142a8ad40 and its atexit
 // destructor 0x142bd0200.
 SettingT<INISettingCollection> uMenuPreESMAttenmB("uMenuPreESMAttenmB:General", 1000u);
 
-// @f4 0x142a8ada0
+// @f4 0x142a8ada0  game/interface/menus/StartMenuBase.cpp:60
 namespace ns_init_uScreenshotFastDelayTimer {
 // src: PC_PDB_2019 0x142a8ada0: uScreenshotFastDelayTimer. One definition, two functions: its dynamic initializer 0x142a8ada0 and its atexit
 // destructor 0x142bd0240.
 SettingT<INISettingCollection> uScreenshotFastDelayTimer("uScreenshotFastDelayTimer:General", 200u);
 }   // namespace ns_init_uScreenshotFastDelayTimer
 
-// @f4 0x142a8ae00
+// @f4 0x142a8ae00  game/interface/menus/StartMenuBase.cpp:59
 namespace ns_init_uScreenshotSlowDelayTimer {
 // src: PC_PDB_2019 0x142a8ae00: uScreenshotSlowDelayTimer. One definition, two functions: its dynamic initializer 0x142a8ae00 and its atexit
 // destructor 0x142bd0280.

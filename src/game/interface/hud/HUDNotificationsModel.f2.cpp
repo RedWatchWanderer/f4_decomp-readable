@@ -18,7 +18,7 @@
 #include "types/HUDNotificationDisplayEvent.h"
 #include "types/ExperienceMeterDisplayEvent.h"
 
-// @f4 0x140a660f0
+// @f4 0x140a660f0  game/interface/hud/HUDNotificationsModel.cpp:447
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestCompleted {
 // src: PC_PDB_2019 0x140a74720
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -309,7 +309,7 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestCompleted()
 }
 }   // namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestCompleted
 
-// @f4 0x140a664d0
+// @f4 0x140a664d0  game/interface/hud/HUDNotificationsModel.cpp:276
 namespace ns_HUDNotificationsModel_UpdateDisplayTimers {
 extern float appTimer_fRealTimeDelta;
 extern uint32_t uNotificationPostDisplayCooldown_uValue_str;
@@ -490,7 +490,7 @@ void HUDNotificationsModel::UpdateDisplayTimers(unsigned int aMinTime, unsigned 
 }
 }   // namespace ns_HUDNotificationsModel_UpdateDisplayTimers
 
-// @f4 0x140a66690
+// @f4 0x140a66690  game/interface/hud/HUDNotificationsModel.cpp:531
 namespace ns_HUDNotificationsModel_UpdateExperienceMeter {
 extern float appTimer_fRealTimeDelta;
 extern unsigned __int64 appTimer_uiLastTime;
@@ -649,7 +649,7 @@ void HUDNotificationsModel::UpdateExperienceMeter() {
 }
 }   // namespace ns_HUDNotificationsModel_UpdateExperienceMeter
 
-// @f4 0x140a66e30
+// @f4 0x140a66e30  game/interface/hud/HUDNotificationsModel.cpp:671
 namespace ns_HUDNotificationsModel_IsShowingXP {
 class HUDNotificationsModel {
     bool IsShowingXP() const;
@@ -678,7 +678,7 @@ bool HUDNotificationsModel::IsShowingXP() const
 }
 }   // namespace ns_HUDNotificationsModel_IsShowingXP
 
-// @f4 0x140a66fa0
+// @f4 0x140a66fa0  game/interface/hud/HUDNotificationsModel.cpp:687
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();

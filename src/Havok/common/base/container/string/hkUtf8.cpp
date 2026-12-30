@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141896380
+// @f4 0x141896380  Havok/common/base/container/string/hkUtf8.cpp:56
 int hkUtf8_strLen(const char* str)
 {
     int count = 0;
@@ -24,7 +24,7 @@ int hkUtf8_strLen(const char* str)
     return count;
 }
 
-// @f4 0x1418963b0
+// @f4 0x1418963b0  Havok/common/base/container/string/hkUtf8.cpp:69
 int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
 {
     if (ch <= 0x7f)
@@ -46,7 +46,7 @@ int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
     return 3;
 }
 
-// @f4 0x141896410
+// @f4 0x141896410  Havok/common/base/container/string/hkUtf8.cpp:114
 namespace ns_hkUtf8_utf8FromWide_int {
 namespace hkUtf8
 {
@@ -75,7 +75,7 @@ int utf8FromWide(char* dst, int dstSize, wchar_t const* src, int srcCount)
 }
 }   // namespace ns_hkUtf8_utf8FromWide_int
 
-// @f4 0x1418964e0
+// @f4 0x1418964e0  Havok/common/base/container/string/hkUtf8.cpp:142
 namespace ns_hkUtf8_wideFromUtf8 {
 namespace hkUtf8
 {
@@ -110,7 +110,7 @@ int hkUtf8::wideFromUtf8(wchar_t* dst, int dstCap, const char* src, int srcCount
 }
 }   // namespace ns_hkUtf8_wideFromUtf8
 
-// @f4 0x141896670
+// @f4 0x141896670  Havok/common/base/container/string/hkUtf8.cpp:277
 namespace ns_hkUtf8_WideFromUtf8_ctor {
 struct Object;
 
@@ -201,7 +201,7 @@ WideFromUtf8* WideFromUtf8::hkUtf8_WideFromUtf8_ctor(const char* __restrict s)
 }
 }   // namespace ns_hkUtf8_WideFromUtf8_ctor
 
-// @f4 0x1418968f0
+// @f4 0x1418968f0  Havok/common/base/container/string/hkUtf8.cpp:171
 // src: PC_PDB_2019 0x1418968f0
 bool hkUtf8_decodeLead_2(unsigned char value, unsigned int* out) {
     if ((value & 0xE0) == 0xC0) {
@@ -211,7 +211,7 @@ bool hkUtf8_decodeLead_2(unsigned char value, unsigned int* out) {
     return false;
 }
 
-// @f4 0x141896910
+// @f4 0x141896910  Havok/common/base/container/string/hkUtf8.cpp:171
 bool hkUtf8_decodeLead_3(unsigned char code, unsigned int* out) {
     if ((code & 0xF0) == 0xE0) {
         *out = code & ~0xF0;
@@ -220,7 +220,7 @@ bool hkUtf8_decodeLead_3(unsigned char code, unsigned int* out) {
     return false;
 }
 
-// @f4 0x141896930
+// @f4 0x141896930  Havok/common/base/container/string/hkUtf8.cpp:171
 // src: PC_PDB_2019 0x141896930
 bool hkUtf8_decodeLead_4(unsigned char value, unsigned int* out) {
     if ((value & 0xF8) == 0xF0) {
@@ -230,7 +230,7 @@ bool hkUtf8_decodeLead_4(unsigned char value, unsigned int* out) {
     return false;
 }
 
-// @f4 0x141896950
+// @f4 0x141896950  Havok/common/base/container/string/hkUtf8.cpp:171
 // src: PC_PDB_2019 0x141896950
 bool hkUtf8_decodeLead_5(unsigned char value, unsigned int* out) {
     if ((value & 0xFC) == 0xF8) {
@@ -240,7 +240,7 @@ bool hkUtf8_decodeLead_5(unsigned char value, unsigned int* out) {
     return false;
 }
 
-// @f4 0x141896970
+// @f4 0x141896970  Havok/common/base/container/string/hkUtf8.cpp:171
 // src: PC_PDB_2019 0x141896970
 bool hkUtf8_decodeLead_6(unsigned char value, unsigned int* out) {
     if ((value & 0xFE) == 0xFC) {
@@ -250,7 +250,7 @@ bool hkUtf8_decodeLead_6(unsigned char value, unsigned int* out) {
     return false;
 }
 
-// @f4 0x141896990
+// @f4 0x141896990  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_wchar_t {
 // hkArrayUtil_constructWithCopy_wchar_t: 30 bytes.
 // Real name (PC_PDB_2019): hkArrayUtil::constructWithCopy<wchar_t>
@@ -287,13 +287,13 @@ void __fastcall hkArrayUtil_constructWithCopy_wchar_t(wchar_t *t, int n, wchar_t
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_wchar_t
 
-// @f4 0x1418969b0
+// @f4 0x1418969b0  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_wchar_t: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_wchar_t(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x1418969c0
+// @f4 0x1418969c0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_ctor {
 struct Object;
 
@@ -314,7 +314,7 @@ Object* hkArray_wchar_t_hkContainerTempAllocator_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArray_wchar_t_hkContainerTempAllocator_ctor
 
-// @f4 0x1418969e0
+// @f4 0x1418969e0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_wchar_t_ctor {
 struct Object;
 
@@ -335,7 +335,7 @@ Object* hkArrayBase_wchar_t_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_wchar_t_ctor
 
-// @f4 0x141896a00
+// @f4 0x141896a00  Havok/common/base/container/string/hkUtf8.h:112
 namespace ns_hkUtf8_Iterator_ctor {
 // src: PC_PDB_2019 0x141896a00
 //
@@ -359,7 +359,7 @@ Iterator::Iterator(const char* s) : m_utf8((const unsigned char*)s), m_current(0
 }
 }   // namespace ns_hkUtf8_Iterator_ctor
 
-// @f4 0x141896a10
+// @f4 0x141896a10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_wchar_t_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
@@ -417,7 +417,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionPropertiesId& t);
 }   // namespace ns_hkArrayBase_wchar_t_pushBack
 
-// @f4 0x141896a70
+// @f4 0x141896a70  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_wchar_t_reserve {
 struct HashTable
 {
@@ -447,7 +447,7 @@ HashSlot* hkArrayBase_wchar_t_reserve(HashTable* table, HashSlot* slot, void* al
 }
 }   // namespace ns_hkArrayBase_wchar_t_reserve
 
-// @f4 0x141896ae0
+// @f4 0x141896ae0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -529,7 +529,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpMotionPropertiesId, hkContainerTempAllocator>::pushBack(const hknpMotionPropertiesId& e);
 }   // namespace ns_hkArray_wchar_t_hkContainerTempAllocator_pushBack
 
-// @f4 0x141896b40
+// @f4 0x141896b40  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {

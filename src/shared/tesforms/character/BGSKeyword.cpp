@@ -22,7 +22,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BGSAttractionRule.h"
 
-// @f4 0x140568740
+// @f4 0x140568740  shared/tesforms/character/BGSKeyword.cpp:33
 namespace ns_BGSKeyword_ctor {
 uint64_t TESForm_ctor();
 uint64_t BSFixedString_ctor(uint64_t);
@@ -43,7 +43,7 @@ uint64_t BGSKeyword_ctor(uint64_t self)
 }
 }   // namespace ns_BGSKeyword_ctor
 
-// @f4 0x140568790
+// @f4 0x140568790  shared/tesforms/character/BGSKeyword.cpp:41
 namespace ns_BGSKeyword_dtor {
 uint64_t BGSKeyword_ClearData();
 uint64_t BSFixedString_dtor(uint64_t);
@@ -60,7 +60,7 @@ uint64_t BGSKeyword_dtor(uint64_t self)
 }
 }   // namespace ns_BGSKeyword_dtor
 
-// @f4 0x1405687d0
+// @f4 0x1405687d0  shared/tesforms/character/BGSKeyword.cpp:48
 namespace ns_BGSKeyword_KillSDM {
 // BSTArray on the game heap.
 struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -90,7 +90,7 @@ void BGSKeyword_KillSDM()
 }
 }   // namespace ns_BGSKeyword_KillSDM
 
-// @f4 0x140568820
+// @f4 0x140568820  shared/tesforms/character/BGSKeyword.cpp:57
 namespace ns_BGSKeyword_InitializeData {
 void TESForm_InitializeData();
 
@@ -101,7 +101,7 @@ void BGSKeyword_InitializeData(void)
 }
 }   // namespace ns_BGSKeyword_InitializeData
 
-// @f4 0x140568830
+// @f4 0x140568830  shared/tesforms/character/BGSKeyword.cpp:70
 // src: PC_PDB_2019 0x140568830
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
@@ -214,7 +214,7 @@ void BGSKeyword::ClearData()
     KeywordToRuleMap_at_8.RemoveAt(this);
 }
 
-// @f4 0x140568cd0
+// @f4 0x140568cd0  shared/tesforms/character/BGSKeyword.cpp:232
 uint16_t BGSKeyword_GetIndexForTypedKeyword();
 
 bool BGSKeyword_IsType()
@@ -222,7 +222,7 @@ bool BGSKeyword_IsType()
     return BGSKeyword_GetIndexForTypedKeyword() != 0xffff;
 }
 
-// @f4 0x140568cf0
+// @f4 0x140568cf0  shared/tesforms/character/BGSKeyword.cpp:242
 namespace ns_BGSKeyword_InitItemImpl {
 class TESFile;
 
@@ -393,7 +393,7 @@ void BGSKeyword::InitItemImpl()
 }
 }   // namespace ns_BGSKeyword_InitItemImpl
 
-// @f4 0x140568f60
+// @f4 0x140568f60  shared/tesforms/character/BGSKeyword.cpp:174
 void TESFullName_GetFullName_TESForm();
 
 void BGSKeyword_GetDisplayName(void)
@@ -402,7 +402,7 @@ void BGSKeyword_GetDisplayName(void)
     return;
 }
 
-// @f4 0x140568f70
+// @f4 0x140568f70  shared/tesforms/character/BGSKeyword.cpp:277
 namespace ns_BGSKeyword_GetAttractionRuleForKeyword {
 // src: RTTI (class key)
 class BGSAttractionRule;
@@ -477,7 +477,7 @@ BGSAttractionRule* BGSKeyword::GetAttractionRuleForKeyword(const BGSKeyword* apA
 }
 }   // namespace ns_BGSKeyword_GetAttractionRuleForKeyword
 
-// @f4 0x140568ff0
+// @f4 0x140568ff0  shared/tesforms/character/BGSKeyword.cpp:184
 namespace ns_BGSKeyword_GetIndexForTypedKeyword {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -524,7 +524,7 @@ unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* apKeyword, 
 }
 }   // namespace ns_BGSKeyword_GetIndexForTypedKeyword
 
-// @f4 0x140569070
+// @f4 0x140569070  shared/tesforms/character/BGSKeyword.cpp:206
 namespace ns_BGSKeyword_GetTypedKeywordByIndex {
 class BGSKeyword;
 struct FormTable {
@@ -545,7 +545,7 @@ void* BGSKeyword_GetTypedKeywordByIndex(int aeType, uint16_t aIndex) {
 }
 }   // namespace ns_BGSKeyword_GetTypedKeywordByIndex
 
-// @f4 0x1405690b0
+// @f4 0x1405690b0  shared/tesforms/character/BGSKeyword.cpp:220
 namespace ns_BGSKeyword_ClearTypedKeywordArrays {
 extern unsigned char BGSKeyword_pTypedKeywordsA[];
 extern unsigned char BGSLocAlias_Type[];
@@ -566,7 +566,7 @@ void BGSKeyword_ClearTypedKeywordArrays()
 }
 }   // namespace ns_BGSKeyword_ClearTypedKeywordArrays
 
-// @f4 0x1405690e0
+// @f4 0x1405690e0  bscore/bstarrayalg.h:351
 struct Element;
 
 // An engine array of pointers laid out as the engine's arrays are.
@@ -599,7 +599,7 @@ uint32_t AddUnique_BGSKeyword_BSTArrayHeapAllocator(ElementArray* array, Element
     return result;
 }
 
-// @f4 0x140569190
+// @f4 0x140569190  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -612,7 +612,7 @@ uint32_t BSCRC32_CRC_BGSKeyword(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1405691b0
+// @f4 0x1405691b0  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -622,7 +622,7 @@ uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* source, uint32_t scale, ui
     return value;
 }
 
-// @f4 0x1405691d0
+// @f4 0x1405691d0  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -672,7 +672,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x1405692d0
+// @f4 0x1405692d0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -690,7 +690,7 @@ int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword(BSTPointerArray* a
 }
 }   // namespace ns_Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword
 
-// @f4 0x140569320
+// @f4 0x140569320  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2 {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -708,7 +708,7 @@ int32_t Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2(BSTPointerArray*
 }
 }   // namespace ns_Find_BGSKeyword_ArrayEqualFunctor_BSTArray_BGSKeyword_2
 
-// @f4 0x140569370
+// @f4 0x140569370  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword {
 struct PointerArray {
     void** elements;
@@ -728,7 +728,7 @@ int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(PointerArray* arArray, 
 }
 }   // namespace ns_Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword
 
-// @f4 0x1405693c0
+// @f4 0x1405693c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2 {
 struct PointerArray {
     void** elements;
@@ -748,7 +748,7 @@ int32_t Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2(PointerArray* arArray
 }
 }   // namespace ns_Find_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword_2
 
-// @f4 0x140569410
+// @f4 0x140569410  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BGSKeyword(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -775,7 +775,7 @@ bool BSTScatterTableKernel_GetAt_BGSKeyword(HashMapCtl* map, BucketNode** table,
     return found;
 }
 
-// @f4 0x1405694b0
+// @f4 0x1405694b0  shared/formcomponents/TESForm.h:1165
 class TESFile;
 
 
@@ -794,7 +794,7 @@ bool TESForm_InitItemTT_BGSAttractionRule(BGSAttractionRule** apSlot, unsigned i
     return true;
 }
 
-// @f4 0x140569530
+// @f4 0x140569530  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSAttractionRule {
 struct PoolAllocator;
 
@@ -834,7 +834,7 @@ void BSTScatterTableBase_KillTable_BGSAttractionRule(PoolOwner* owner, void (*aF
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAttractionRule
 
-// @f4 0x1405695f0
+// @f4 0x1405695f0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -909,7 +909,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_N
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor
 
-// @f4 0x140569760
+// @f4 0x140569760  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSAttractionRule(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -927,7 +927,7 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableK
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableKernel
 
-// @f4 0x1405697f0
+// @f4 0x1405697f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -941,7 +941,7 @@ Obj* BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140569930
+// @f4 0x140569930  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSKeyword_4_ctor {
 class BGSKeyword;
 
@@ -966,7 +966,7 @@ ConcreteFormFactory<BGSKeyword, 4>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_ctor
 
-// @f4 0x1405699a0
+// @f4 0x1405699a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor {
 struct BGSKeyword;  // BGSKeyword
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -991,7 +991,7 @@ void BGSKeywordPtrArray::BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140569a20
+// @f4 0x140569a20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAttractionRule {
 struct Entry {
     void* value;
@@ -1044,7 +1044,7 @@ void BSTScatterTableBase_dtor_BGSAttractionRule(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSAttractionRule
 
-// @f4 0x140569b20
+// @f4 0x140569b20  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSKeyword_4_dtor {
 class BGSKeyword;
 
@@ -1069,7 +1069,7 @@ ConcreteFormFactory<BGSKeyword, 4>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_dtor
 
-// @f4 0x140569bb0
+// @f4 0x140569bb0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSAttractionRule_operator_call {
 class BGSAttractionRule : public TESForm {};
 extern TESForm *TESForm_GetFormByNumericID(uint32_t formID);
@@ -1196,7 +1196,7 @@ void* BGSKeyword_scalar_deleting_dtor(BGSKeyword* apArg1, int apArg2)
 }
 }   // namespace ns_BGSKeyword_scalar_deleting_dtor
 
-// @f4 0x140569d90
+// @f4 0x140569d90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1219,7 +1219,7 @@ uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add(PointerArray* array, void
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Add
 
-// @f4 0x140569df0
+// @f4 0x140569df0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized {
 // Element type of the array; only its pointer is ever stored.
 struct BGSKeyword;
@@ -1239,7 +1239,7 @@ uint32_t BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized(BGSKeywordAr
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140569e30
+// @f4 0x140569e30  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1258,7 +1258,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule(ArrayAllocator*, u
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x140569e80
+// @f4 0x140569e80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1277,7 +1277,7 @@ void BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear(BGSKeywordPtrArray* array, 
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140569ed0
+// @f4 0x140569ed0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSKeyword_4_Create {
 class HeapManager;
 
@@ -1338,7 +1338,7 @@ BGSKeyword* ConcreteFormFactory<BGSKeyword, 4>::DoCreate()  // src: RTTI
 }
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_Create
 
-// @f4 0x140569f50
+// @f4 0x140569f50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule {
 class MemoryManager;
 
@@ -1357,7 +1357,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule
 
-// @f4 0x140569fa0
+// @f4 0x140569fa0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems()
@@ -1365,7 +1365,7 @@ void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140569fb0
+// @f4 0x140569fb0  bscore/BSTArray.inl:481
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt {
 // BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
@@ -1381,7 +1381,7 @@ uint64_t* Object::BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt(uint32_t aiInd
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_GetAt
 
-// @f4 0x140569fc0
+// @f4 0x140569fc0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule {
 struct Object;
 
@@ -1399,7 +1399,7 @@ void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule
 
-// @f4 0x140569fd0
+// @f4 0x140569fd0  bscore/BSTScatterTable.h:301
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1441,7 +1441,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSKeyword_2(ScatterTable24* table, 
     return result;
 }
 
-// @f4 0x14056a030
+// @f4 0x14056a030  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttractionRule {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1481,7 +1481,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAttractionRule(HashMap* map, const uint64_
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttractionRule
 
-// @f4 0x14056a0d0
+// @f4 0x14056a0d0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSKeyword_4_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1497,7 +1497,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSKeyword, kKYWD>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_GetFormID
 
-// @f4 0x14056a0e0
+// @f4 0x14056a0e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSKeyword_4_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1509,7 +1509,7 @@ void* ConcreteFormFactory_BGSKeyword_4_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSKeyword_4_GetFormName
 
-// @f4 0x14056a0f0
+// @f4 0x14056a0f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttractionRule {
 
 // Header of a chained scatter table: the bucket count, how many buckets are still free,
@@ -1548,7 +1548,7 @@ ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttractionRule
 
-// @f4 0x14056a150
+// @f4 0x14056a150  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1569,7 +1569,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSKeywordObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectCategory
 
-// @f4 0x14056a160
+// @f4 0x14056a160  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1581,7 +1581,7 @@ void* ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectName(UnkObject* self)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectName
 
-// @f4 0x14056a170
+// @f4 0x14056a170  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1602,7 +1602,7 @@ OBJECT_TYPE GetObjectType(const BGSKeywordObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSKeyword_4_70_4_GetObjectType
 
-// @f4 0x14056a180
+// @f4 0x14056a180  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash(void* unused, const uint64_t* value)
@@ -1612,7 +1612,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSKeyword_Hash(void* unused, const ui
     return hash;
 }
 
-// @f4 0x14056a210
+// @f4 0x14056a210  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule()
@@ -1620,15 +1620,15 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttractionRule
 
-// @f4 0x14056a220
+// @f4 0x14056a220  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QKey(void* self) { return self; }
 
-// @f4 0x14056a230
+// @f4 0x14056a230  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSAttractionRule(void* self) { return self; }
 
-// @f4 0x14056a240
+// @f4 0x14056a240  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_BGSAttractionRule;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143713b98.
@@ -1637,7 +1637,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAttractionRule()
     return &BSTScatterTableKernel_deadbeef_BGSAttractionRule;
 }
 
-// @f4 0x14056a250
+// @f4 0x14056a250  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1649,7 +1649,7 @@ void* BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QValue(UnkObj
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_BGSAttractionRule_QValue
 
-// @f4 0x14056a260
+// @f4 0x14056a260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSAttractionRule {
 struct UnkObject {
     uint64_t unk00;
@@ -1661,7 +1661,7 @@ void* BSTScatterTableEntry_QValue_BGSAttractionRule(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSAttractionRule
 
-// @f4 0x14056a270
+// @f4 0x14056a270  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSAttractionRule {
 // src: modding community
 struct MemoryManager;
@@ -1767,7 +1767,7 @@ void BSTScatterTable<uint64_t, uint64_t, CellWorldHandleMapTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAttractionRule
 
-// @f4 0x14056a380
+// @f4 0x14056a380  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSAttractionRule {
 struct UnkTable
 {
@@ -1797,7 +1797,7 @@ void BSTHashMapBase_Remove_BGSAttractionRule(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSAttractionRule
 
-// @f4 0x14056a3d0
+// @f4 0x14056a3d0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSAttractionRule {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
@@ -1833,7 +1833,7 @@ bool ScatterTable::BSTScatterTableKernel_Remove_BGSAttractionRule(Entry* apTable
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAttractionRule
 
-// @f4 0x14056a3f0
+// @f4 0x14056a3f0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttractionRule {
 struct HashedNameTable
 {
@@ -1854,7 +1854,7 @@ void InsertHashedName(HashedNameTable* table, const char** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttractionRule
 
-// @f4 0x14056a450
+// @f4 0x14056a450  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -1892,7 +1892,7 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator
 
-// @f4 0x14056a5a0
+// @f4 0x14056a5a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -1909,7 +1909,7 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableH
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_BGSAttractionRule_BSTScatterTableHeapAllocator
 
-// @f4 0x1429d3c20
+// @f4 0x1429d3c20  shared/tesforms/character/BGSKeyword.cpp:28
 namespace ns_init_BGSKeyword_pTypedKeywordsA {
 extern unsigned char BGSKeyword_pTypedKeywordsA[];
 void BSTArrayBase_ctor(void*);
@@ -1932,7 +1932,7 @@ void init_BGSKeyword_pTypedKeywordsA()
 }
 }   // namespace ns_init_BGSKeyword_pTypedKeywordsA
 
-// @f4 0x1429d3c70
+// @f4 0x1429d3c70  shared/tesforms/character/BGSKeyword.cpp:23
 void atexit_KeywordToRuleMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1942,7 +1942,7 @@ void init_KeywordToRuleMap()
     atexit_atonexit(atexit_KeywordToRuleMap);
 }
 
-// @f4 0x1429d3c80
+// @f4 0x1429d3c80  shared/tesforms/character/BGSKeyword.cpp:20
 namespace ns_init_sKeywordFactory {
 extern void* sKeywordFactory;
 extern void* ConcreteObjectFormFactory_BGSKeyword_4_70_4_vftable[];

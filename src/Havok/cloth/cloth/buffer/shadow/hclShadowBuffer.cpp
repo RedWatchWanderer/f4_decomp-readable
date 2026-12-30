@@ -8,7 +8,7 @@
 #include "fields/hclShadowBuffer.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141fadfa0
+// @f4 0x141fadfa0  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:21
 namespace ns_hclShadowBuffer_ctor {
 
 class hclShadowBufferDefinition {
@@ -139,7 +139,7 @@ hclShadowBuffer::hclShadowBuffer(const hclShadowBufferDefinition* bufferDefiniti
 }
 }   // namespace ns_hclShadowBuffer_ctor
 
-// @f4 0x141fae0b0
+// @f4 0x141fae0b0  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:15
 namespace ns_hclShadowBuffer_dtor {
 
 // Base-class destructor.
@@ -162,7 +162,7 @@ hclShadowBuffer::~hclShadowBuffer()
 }
 }   // namespace ns_hclShadowBuffer_dtor
 
-// @f4 0x141fae120
+// @f4 0x141fae120  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:101
 struct Layout {
     char pad00[0x20];
     int32_t count;
@@ -178,7 +178,7 @@ int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
     return (int32_t)(selected * block);
 }
 
-// @f4 0x141fae170
+// @f4 0x141fae170  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.cpp:113
 int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
 {
@@ -227,7 +227,7 @@ int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
 }
 
-// @f4 0x141fae1d0
+// @f4 0x141fae1d0  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.h:22
 namespace ns_hclShadowBuffer_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

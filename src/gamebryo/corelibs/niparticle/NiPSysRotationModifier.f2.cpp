@@ -37,7 +37,7 @@
 #include "types/NiRTTI.h"
 #include "types/IRendererResourceManager.h"
 
-// @f4 0x141c78380
+// @f4 0x141c78380  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:239
 namespace ns_NiPSysRotationModifier_IsEqual {
 // NiPSysRotationModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the rotation speeds, angles, flags and axis are the same.
@@ -72,7 +72,7 @@ bool NiPSysRotationModifier_IsEqual(NiPSysRotationModifier* self, NiPSysRotation
 }
 }   // namespace ns_NiPSysRotationModifier_IsEqual
 
-// @f4 0x141c785b0
+// @f4 0x141c785b0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:53
 namespace ns_NiPSysRotationModifier_Update {
 struct Tag {};
 
@@ -141,7 +141,7 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
 }
 }   // namespace ns_NiPSysRotationModifier_Update
 
-// @f4 0x141c786b0
+// @f4 0x141c786b0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:89
 namespace ns_NiPSysRotationModifier_Initialize {
 class NiParticlesData;
 class NiPSysData;
@@ -393,7 +393,7 @@ void NiPSysRotationModifier::Initialize(NiPSysData *pkData, unsigned short usNew
 }
 }   // namespace ns_NiPSysRotationModifier_Initialize
 
-// @f4 0x142af3c70
+// @f4 0x142af3c70  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier;
@@ -409,7 +409,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysRotationModifier = result;
 }
 
-// @f4 0x142af3c90
+// @f4 0x142af3c90  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

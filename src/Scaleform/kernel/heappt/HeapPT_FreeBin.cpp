@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_FreeBin in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f2120
+// @f4 0x1422f2120  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:453
 namespace ns_Scaleform_HeapPT_FreeBin_ctor {
 struct FreeBin;
 
@@ -34,7 +34,7 @@ void* Scaleform_HeapPT_FreeBin_ctor(FreeBin* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_ctor
 
-// @f4 0x1422f2190
+// @f4 0x1422f2190  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:27
 namespace ns_Scaleform_HeapPT_ListBin_ctor {
 struct ListBin;
 
@@ -54,7 +54,7 @@ void* Scaleform_HeapPT_ListBin_ctor(ListBin* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_ctor
 
-// @f4 0x1422f21c0
+// @f4 0x1422f21c0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:39
 namespace ns_Scaleform_HeapPT_TreeBin_ctor {
 struct TreeBin;
 
@@ -74,7 +74,7 @@ void* Scaleform_HeapPT_TreeBin_ctor(TreeBin* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_ctor
 
-// @f4 0x1422f21f0
+// @f4 0x1422f21f0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:64
 namespace ns_Scaleform_HeapPT_ListBin_AlignmentIsOK {
 struct BinLNode
 {
@@ -114,12 +114,12 @@ bool Scaleform_HeapPT_ListBin_AlignmentIsOK(const BinLNode* node, unsigned __int
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_AlignmentIsOK
 
-// @f4 0x1422f2250
+// @f4 0x1422f2250  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:876
 // Empty stub: returns immediately without touching any state.
 void Scaleform_HeapPT_FreeBin_CheckIntegrity() {
 }
 
-// @f4 0x1422f2260
+// @f4 0x1422f2260  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:198
 namespace ns_Scaleform_HeapPT_TreeBin_ComputeTreeIndex {
 namespace Scaleform
 {
@@ -149,7 +149,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_ComputeTreeIndex
 
-// @f4 0x1422f22b0
+// @f4 0x1422f22b0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:131
 namespace ns_Scaleform_HeapPT_ListBin_FindAligned {
 namespace Scaleform {
 namespace Heap {
@@ -217,7 +217,7 @@ Scaleform::HeapPT::BinLNode* Scaleform::HeapPT::ListBin::FindAligned(Scaleform::
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_FindAligned
 
-// @f4 0x1422f2350
+// @f4 0x1422f2350  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:342
 namespace ns_Scaleform_HeapPT_TreeBin_FindBest {
 namespace Scaleform
 {
@@ -331,7 +331,7 @@ BinTNode* TreeBin::FindBest(UPInt size)
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_FindBest
 
-// @f4 0x1422f24a0
+// @f4 0x1422f24a0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:433
 namespace ns_Scaleform_HeapPT_TreeBin_FindExactSize {
 namespace Scaleform {
 namespace HeapPT {
@@ -392,7 +392,7 @@ Scaleform::HeapPT::BinTNode const* Scaleform::HeapPT::TreeBin::FindExactSize(uin
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_FindExactSize
 
-// @f4 0x1422f2540
+// @f4 0x1422f2540  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:50
 uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask)
 {
   uint64_t value1;
@@ -405,7 +405,7 @@ uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask
   return value2;
 }
 
-// @f4 0x1422f2570
+// @f4 0x1422f2570  Scaleform/kernel/heappt/HeapPT_FreeBin.h:159
 struct BitField {
     uint64_t unk00;
     uint64_t unk08;
@@ -423,7 +423,7 @@ uint64_t Scaleform_HeapPT_FreeBin_GetBytes(BitField* field, uint64_t shift)
     return value << shift;
 }
 
-// @f4 0x1422f2590
+// @f4 0x1422f2590  Scaleform/kernel/heappt/HeapPT_FreeBin.h:147
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Node
@@ -443,7 +443,7 @@ uint64_t Scaleform_HeapPT_FreeBin_GetSize(const void* node)
     return bin->unknown020;
 }
 
-// @f4 0x1422f25a0
+// @f4 0x1422f25a0  Scaleform/kernel/sf_alg.h:771
 namespace ns_Scaleform_Alg_LowerBit {
 extern "C" const unsigned char Scaleform_Alg_LowerBitTable[256];
 
@@ -474,7 +474,7 @@ unsigned char LowerBit(unsigned __int64 val)
 }
 }   // namespace ns_Scaleform_Alg_LowerBit
 
-// @f4 0x1422f2670
+// @f4 0x1422f2670  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:667
 namespace ns_Scaleform_HeapPT_FreeBin_Merge {
 // src: PC_PDB_2019 0x1422f2670
 namespace Scaleform {
@@ -566,7 +566,7 @@ void FreeBin::Merge(UByte* node, UPInt shift, bool left, bool right)
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Merge
 
-// @f4 0x1422f2770
+// @f4 0x1422f2770  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:529
 namespace ns_Scaleform_HeapPT_FreeBin_Pull {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -685,7 +685,7 @@ void FreeBin::Pull(UByte* node)
 }}
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Pull
 
-// @f4 0x1422f2840
+// @f4 0x1422f2840  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:578
 namespace ns_Scaleform_HeapPT_FreeBin_PullBest {
 // src: PC_PDB_2019 0x1422f2840
 // unsigned char* Scaleform::HeapPT::FreeBin::PullBest(unsigned __int64 blocks, unsigned __int64 shift, unsigned __int64 alignMask)
@@ -809,7 +809,7 @@ Scaleform::UByte* Scaleform::HeapPT::FreeBin::PullBest(UPInt blocks, UPInt shift
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest
 
-// @f4 0x1422f29c0
+// @f4 0x1422f29c0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:548
 namespace ns_Scaleform_HeapPT_FreeBin_PullBest_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -957,7 +957,7 @@ UByte* FreeBin::PullBest(UPInt blocks)
 }}
 }   // namespace ns_Scaleform_HeapPT_FreeBin_PullBest_2
 
-// @f4 0x1422f2b80
+// @f4 0x1422f2b80  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:147
 namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin {
 // src: PC_PDB_2019 0x1422f2b80 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
@@ -1040,7 +1040,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin
 
-// @f4 0x1422f2c80
+// @f4 0x1422f2c80  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:113
 namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin_2 {
 // src: PC_PDB_2019 0x1422f2c80 (function name, parameter name)
 // src: PDB 1.10.155 (struct, member, method names, layouts of the stand-in types)
@@ -1127,7 +1127,7 @@ BinLNode* ListBin::PullBest(unsigned __int64 idx)
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PullBest_HeapPT_FreeBin_2
 
-// @f4 0x1422f2d20
+// @f4 0x1422f2d20  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:420
 namespace ns_Scaleform_HeapPT_TreeBin_PullBest {
 // Scaleform_HeapPT_TreeBin_PullBest: TreeBin::PullBest — pull the best fitting node from the bin.
 extern "C"
@@ -1163,7 +1163,7 @@ PullBinResult Scaleform_HeapPT_TreeBin_PullBest(void* self, unsigned __int64 siz
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_PullBest
 
-// @f4 0x1422f2dc0
+// @f4 0x1422f2dc0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:273
 namespace ns_Scaleform_HeapPT_TreeBin_PullNode {
 namespace Scaleform { namespace HeapPT {
 
@@ -1237,7 +1237,7 @@ void TreeBin::PullNode(BinTNode* node)
 }}
 }   // namespace ns_Scaleform_HeapPT_TreeBin_PullNode
 
-// @f4 0x1422f2ea0
+// @f4 0x1422f2ea0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:510
 namespace ns_Scaleform_HeapPT_FreeBin_Push {
 namespace Scaleform { namespace HeapPT {
 struct BinLNode {
@@ -1302,7 +1302,7 @@ void Scaleform::HeapPT::FreeBin::Push(uint8_t* node) {
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Push
 
-// @f4 0x1422f2f60
+// @f4 0x1422f2f60  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:73
 namespace ns_Scaleform_HeapPT_ListBin_PushNode {
 struct BinLNode
 {
@@ -1339,7 +1339,7 @@ void ListBin::PushNode(uint64_t idx, BinLNode* node)
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PushNode
 
-// @f4 0x1422f2fa0
+// @f4 0x1422f2fa0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:216
 namespace ns_Scaleform_HeapPT_TreeBin_PushNode {
 namespace Scaleform
 {
@@ -1455,7 +1455,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_PushNode
 
-// @f4 0x1422f30e0
+// @f4 0x1422f30e0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:456
 namespace ns_Scaleform_HeapPT_FreeBin_Reset {
 struct FreeBin;
 
@@ -1488,7 +1488,7 @@ void FreeBin::Reset()
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Reset
 
-// @f4 0x1422f31f0
+// @f4 0x1422f31f0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:778
 namespace ns_Scaleform_HeapPT_FreeBin_VisitMem {
 namespace Scaleform {
 
@@ -1578,7 +1578,7 @@ void FreeBin::VisitMem(Heap::MemVisitor* visitor, unsigned __int64 shift, Heap::
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_VisitMem
 
-// @f4 0x1422f32f0
+// @f4 0x1422f32f0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:730
 namespace ns_Scaleform_HeapPT_FreeBin_VisitUnused {
 // src: PC_PDB_2019 (Scaleform HeapPT free bins)
 namespace Scaleform {
@@ -1690,7 +1690,7 @@ void FreeBin::VisitUnused(Heap::SegVisitor* visitor, UPInt shift, unsigned cat) 
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_VisitUnused
 
-// @f4 0x1422f3500
+// @f4 0x1422f3500  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:759
 namespace ns_Scaleform_HeapPT_FreeBin_visitTree {
 namespace Scaleform {
 
@@ -1753,7 +1753,7 @@ void FreeBin::visitTree(
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_FreeBin_visitTree
 
-// @f4 0x1422f35a0
+// @f4 0x1422f35a0  Scaleform/kernel/heappt/HeapPT_FreeBin.cpp:713
 namespace ns_Scaleform_HeapPT_FreeBin_visitUnusedInTree {
 namespace Scaleform { namespace Heap {
 class SegVisitor

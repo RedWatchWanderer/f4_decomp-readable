@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/NiPath.h"
 
-// @f4 0x141b3e620
+// @f4 0x141b3e620  gamebryo/corelibs/nisystem/win32/NiPath_Win32.cpp:60
 namespace ns_NiPath_IsRelative {
 // src: reasoned classification of paths without a root or drive prefix.
 bool IsRelativeFilePath(const char *pcPath) {
@@ -23,7 +23,7 @@ bool IsRelativeFilePath(const char *pcPath) {
 }
 }   // namespace ns_NiPath_IsRelative
 
-// @f4 0x141b3e680
+// @f4 0x141b3e680  gamebryo/corelibs/nisystem/win32/NiPath_Win32.cpp:94
 extern "C" __declspec(dllimport) char* __cdecl _getcwd(char* buffer, int size);
 
 // src: CRT import (_getcwd); true when the working directory fits the buffer. Name unknown.
@@ -32,7 +32,7 @@ bool NiPath_GetCurrentWorkingDirectory(char* buffer, int size)
     return _getcwd(buffer, size) != 0;
 }
 
-// @f4 0x141b3e6a0
+// @f4 0x141b3e6a0  gamebryo/corelibs/nisystem/win32/NiPath_Win32.cpp:99
 namespace ns_NiPath_GetExecutableDirectory {
 // Resolves the running executable's directory into the caller's buffer.
 // src: reasoned name from the routine's behaviour (module file name, strip the last path component).
@@ -60,7 +60,7 @@ bool GetExecutableDirectory(char* pcPath, size_t auiDestSize)
 }
 }   // namespace ns_NiPath_GetExecutableDirectory
 
-// @f4 0x141b3e730
+// @f4 0x141b3e730  gamebryo/corelibs/nisystem/win32/NiPath_Win32.cpp:22
 
 // src: PC_PDB_2019 0x141b3e730
 const char* NiPath::StripAbsoluteBase(const char* pcAbsolutePath) {

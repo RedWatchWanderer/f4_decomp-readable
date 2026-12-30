@@ -13,7 +13,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbRagdollInterface.h"
 
-// @f4 0x141ed7a00
+// @f4 0x141ed7a00  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:64
 namespace ns_hkbFootIkControlsModifier_activate {
 class hkbFootIkControlsModifier;
 struct Source
@@ -52,7 +52,7 @@ void hkbFootIkControlsModifier_activate(hkbFootIkControlsModifier* dest, Source*
 }
 }   // namespace ns_hkbFootIkControlsModifier_activate
 
-// @f4 0x141ed7a40
+// @f4 0x141ed7a40  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:95
 namespace ns_hkbFootIkControlsModifier_update {
 class hkbNode {
 public:
@@ -167,7 +167,7 @@ void hkbFootIkControlsModifier::update(const hkbContext &context, float timestep
 }
 }   // namespace ns_hkbFootIkControlsModifier_update
 
-// @f4 0x141ed7b60
+// @f4 0x141ed7b60  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:76
 namespace ns_hkbFootIkControlsModifier_modify {
 extern "C" unsigned long hkMonitorStream_m_instance;
 
@@ -264,7 +264,7 @@ void hkbFootIkControlsModifier::modify(const hkbContext& context, hkbGeneratorOu
 }
 }   // namespace ns_hkbFootIkControlsModifier_modify
 
-// @f4 0x141ed7c40
+// @f4 0x141ed7c40  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:51
 namespace ns_hkbFootIkControlsModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
@@ -296,7 +296,7 @@ hkbFootIkControlsModifier::hkbFootIkControlsModifier(hkFinishLoadedObjectFlag fl
 }
 }   // namespace ns_hkbFootIkControlsModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ed7cd0
+// @f4 0x141ed7cd0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbFootIkControlsModifier_Leg {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -349,7 +349,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbFootIkControlsModifier_Leg
 
-// @f4 0x141ed7e40
+// @f4 0x141ed7e40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbFootIkControlsModifier_Leg_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141ed7e40
 class hkContainerHeapAllocator
@@ -409,7 +409,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkbFootIkControlsModifier_Leg_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ed8020
+// @f4 0x141ed8020  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.h:29
 namespace ns_hkbFootIkControlsModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -439,7 +439,7 @@ void hkbFootIkControlsModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbFootIkControlsModifier_operator_new
 
-// @f4 0x141ed8050
+// @f4 0x141ed8050  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -483,7 +483,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbFootIkControlsModifier_scalar_deleting_dtor
 
-// @f4 0x141ed8120
+// @f4 0x141ed8120  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -575,7 +575,7 @@ public:
 template void hkArrayBase<hkbFootIkControlsModifier::Leg>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clearAndDeallocate
 
-// @f4 0x141ed8200
+// @f4 0x141ed8200  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_reserve {
 struct hkResult {
     int m_enum;
@@ -609,7 +609,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_reserve
 
-// @f4 0x141ed8250
+// @f4 0x141ed8250  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -761,7 +761,7 @@ public:
 template void hkArrayBase<hkbFootIkControlsModifier::Leg>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_setSize
 
-// @f4 0x141ed8390
+// @f4 0x141ed8390  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -853,7 +853,7 @@ public:
 template void hkArrayBase<hkbFootIkControlsModifier::Leg>::clear();
 }   // namespace ns_hkArrayBase_hkbFootIkControlsModifier_Leg_clear
 
-// @f4 0x141ed8440
+// @f4 0x141ed8440  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier {
 // src: PC_PDB_2019 0x141ed8440
 class hkContainerHeapAllocator

@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 
-// @f4 0x141cf8d50
+// @f4 0x141cf8d50  bsmain/BSBoneLODExtraData.cpp:85
 namespace ns_BSBoneLODExtraData_LoadBinary {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -90,7 +90,7 @@ void BSBoneLODExtraData_LoadBinary(BSBoneLODExtraData* self, NiStream& stream, v
 }
 }   // namespace ns_BSBoneLODExtraData_LoadBinary
 
-// @f4 0x141cf8f90
+// @f4 0x141cf8f90  bsmain/BSBoneLODExtraData.cpp:166
 namespace ns_BSBoneLODExtraData_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
@@ -161,7 +161,7 @@ Node* BSBoneLODExtraData_CreateObject()
 }
 }   // namespace ns_BSBoneLODExtraData_CreateObject
 
-// @f4 0x141cf9110
+// @f4 0x141cf9110  bsmain/BSBoneLODExtraData.cpp:44
 namespace ns_BSBoneLODExtraData_AddBoneLODData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

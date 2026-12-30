@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "fields/hkbExtrapolatingTransitionEffect.h"
 
-// @f4 0x141ed5770
+// @f4 0x141ed5770  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:339
 namespace ns_hkbExtrapolatingTransitionEffect_getChildren {
 class hkbNode;
 class hkbGenerator;
@@ -115,7 +115,7 @@ void hkbExtrapolatingTransitionEffect::getChildren(int flags, hkbNode::ChildrenI
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_getChildren
 
-// @f4 0x141ed6bb0
+// @f4 0x141ed6bb0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:289
 namespace ns_hkbExtrapolatingTransitionEffect_isSyncable {
 struct hkbGeneratorSyncInfo
 {
@@ -184,7 +184,7 @@ bool hkbExtrapolatingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGrap
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_isSyncable
 
-// @f4 0x141ed6c60
+// @f4 0x141ed6c60  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:303
 uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(int64_t self)
 {
   if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition == 0.0) || (((fields::hkbExtrapolatingTransitionEffect *)self)->m_additivePose_m_size == 0)) &&
@@ -194,7 +194,7 @@ uint8_t hkbExtrapolatingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame(
   return 0;
 }
 
-// @f4 0x141ed6c90
+// @f4 0x141ed6c90  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:309
 uint8_t hkbExtrapolatingTransitionEffect_useFromGeneratorToSyncOnly(int64_t self)
 {
   if (((((fields::hkbExtrapolatingTransitionEffect *)self)->m_isFromGeneratorActive_m_bool == '\0') && (((fields::hkbExtrapolatingTransitionEffect *)self)->m_timeInTransition != 0.0)) &&

@@ -18,7 +18,7 @@
 #include "types/EffectItem.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141055760
+// @f4 0x141055760  game/ai/combat/CombatMagicCaster.cpp:952
 namespace ns_CombatMagicCasterWard_CheckStopCast {
 // Reference-counted handle base embedded in references at +0x20.
 class BSHandleRefObject
@@ -173,7 +173,7 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
 }
 }   // namespace ns_CombatMagicCasterWard_CheckStopCast
 
-// @f4 0x1410559c0
+// @f4 0x1410559c0  game/ai/combat/CombatMagicCaster.cpp:1028
 namespace ns_CombatMagicCasterWard_CheckForHostileTarget {
 class Actor;
 
@@ -437,7 +437,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(
 }
 }   // namespace ns_CombatMagicCasterWard_CheckForHostileTarget
 
-// @f4 0x141056350
+// @f4 0x141056350  game/ai/combat/CombatMagicCaster.cpp:1226
 namespace ns_CombatMagicCasterRestore_NotifyStopCast {
 class CombatController;
 extern float AITimer_fTimer;  // the current game time, in seconds
@@ -583,7 +583,7 @@ void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestore* restore, 
 }
 }   // namespace ns_CombatMagicCasterRestore_NotifyStopCast
 
-// @f4 0x141057490
+// @f4 0x141057490  game/ai/combat/CombatMagicCaster.cpp:1560
 namespace ns_CombatMagicCasterCloak_CheckShouldEquip {
 class TESObjectCELL;
 
@@ -769,7 +769,7 @@ bool CombatMagicCasterCloak::CheckShouldEquip(
 }
 }   // namespace ns_CombatMagicCasterCloak_CheckShouldEquip
 
-// @f4 0x141058840
+// @f4 0x141058840  game/ai/combat/CombatMagicCaster.cpp:152
 extern float fCombatMagicTacticalDuration_uValue_str;
 
 uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
@@ -788,7 +788,7 @@ uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
     }
 }
 
-// @f4 0x1410599e0
+// @f4 0x1410599e0  game/ai/combat/CombatMagicCaster.cpp:159
 namespace ns_CombatMagicCasterScript_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str; // the threshold
 
@@ -816,7 +816,7 @@ int32_t CombatMagicCasterScript::CombatMagicCasterScript_GetCategory() const
 }
 }   // namespace ns_CombatMagicCasterScript_GetCategory
 
-// @f4 0x141059f10
+// @f4 0x141059f10  game/ai/combat/CombatMagicCaster.cpp:715
 namespace ns_CombatMagicCaster_lambda_3e443665_operator_call {
 struct Actor;
 struct Target;
@@ -863,7 +863,7 @@ uint32_t NearbyCollector::CombatMagicCaster_lambda_3e443665_operator_call(Actor*
 }
 }   // namespace ns_CombatMagicCaster_lambda_3e443665_operator_call
 
-// @f4 0x14107f550
+// @f4 0x14107f550  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
@@ -881,7 +881,7 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMa
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript
 
-// @f4 0x14107f5b0
+// @f4 0x14107f5b0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
@@ -915,7 +915,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
-// @f4 0x14107f740
+// @f4 0x14107f740  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
@@ -933,7 +933,7 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatM
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript
 
-// @f4 0x14107f7a0
+// @f4 0x14107f7a0  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
@@ -967,7 +967,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
-// @f4 0x14107f930
+// @f4 0x14107f930  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
@@ -985,7 +985,7 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatM
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript
 
-// @f4 0x14107f990
+// @f4 0x14107f990  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;
@@ -1019,7 +1019,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
-// @f4 0x14107fb20
+// @f4 0x14107fb20  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript {
 // src: reasoned layout from this function: the inventory item (a float at +0x40)
 struct CombatMagicItemView {
@@ -1037,7 +1037,7 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMa
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript
 
-// @f4 0x14107fb80
+// @f4 0x14107fb80  game/ai/combat/CombatInventoryItem.h:453
 namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 extern "C" {
     extern float fCombatMagicTacticalDuration_uValue_str;

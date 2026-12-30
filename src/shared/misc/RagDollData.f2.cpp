@@ -12,7 +12,7 @@
 #include "types/RagDollBone.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1401e33b0
+// @f4 0x1401e33b0  shared/misc/RagDollData.cpp:166
 struct Rag { unsigned char kind; char pad[7]; void* data; float a, b, c; };
 unsigned char RagDollData_Compare(const Rag* self, const Rag* other) {
 
@@ -24,7 +24,7 @@ unsigned char RagDollData_Compare(const Rag* self, const Rag* other) {
     return 0;
 }
 
-// @f4 0x1401e3550
+// @f4 0x1401e3550  shared/misc/RagDollData.cpp:245
 namespace ns_RagDollData_UpdateReferenceFromData {
 struct NiPoint3 {
   float x, y, z;
@@ -247,7 +247,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
 }
 }   // namespace ns_RagDollData_UpdateReferenceFromData
 
-// @f4 0x1401e3f50
+// @f4 0x1401e3f50  shared/misc/RagDollData.cpp:531
 namespace ns_RagDollData_UpdateBip01NodeFromRagdollData {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;

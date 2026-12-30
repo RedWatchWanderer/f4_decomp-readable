@@ -5,7 +5,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141dfb660
+// @f4 0x141dfb660  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:72
 // finishLoadedObjecthclCopyVerticesOperator: finishes a loaded hclCopyVerticesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

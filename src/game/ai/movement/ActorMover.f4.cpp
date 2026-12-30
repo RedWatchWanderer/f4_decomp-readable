@@ -13,7 +13,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSPathingRequest.h"
 
-// @f4 0x140f1ee00
+// @f4 0x140f1ee00  game/ai/movement/ActorMover.cpp:140
 namespace ns_ActorMover_SetGoal_NiPoint3 {
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -255,7 +255,7 @@ bool ActorMover::SetGoal(const NiPoint3& aGoalLocation, TESObjectCELL* apCell, T
 }
 }   // namespace ns_ActorMover_SetGoal_NiPoint3
 
-// @f4 0x140f1f300
+// @f4 0x140f1f300  game/ai/movement/ActorMover.cpp:190
 namespace ns_ActorMover_SetStaticPath {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted
@@ -374,7 +374,7 @@ bool ActorMover::SetStaticPath(const BSTSmartPointer<BSPathingSolution>& aspPath
 }
 }   // namespace ns_ActorMover_SetStaticPath
 
-// @f4 0x140f20a70
+// @f4 0x140f20a70  game/ai/movement/ActorMover.cpp:632
 namespace ns_ActorMover_IsRequestComplete {
 // src: PC_PDB_2019 (class key)
 class BSIntrusiveRefCounted {
@@ -500,7 +500,7 @@ bool ActorMover::IsRequestComplete(BSTSmartPointer<BSPathingRequest>& arRequest,
 }
 }   // namespace ns_ActorMover_IsRequestComplete
 
-// @f4 0x140f20f60
+// @f4 0x140f20f60  game/ai/movement/ActorMover.cpp:828
 namespace ns_ActorMover_GetCurrentGoal_NiPoint3 {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted
@@ -620,7 +620,7 @@ bool ActorMover::GetCurrentGoal(NiPoint3& arRetLocation) const
 }
 }   // namespace ns_ActorMover_GetCurrentGoal_NiPoint3
 
-// @f4 0x140f21050
+// @f4 0x140f21050  game/ai/movement/ActorMover.cpp:859
 namespace ns_ActorMover_GetCurrentGoal_BSPathingLocation {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted
@@ -758,7 +758,7 @@ bool ActorMover::GetCurrentGoal(BSPathingLocation& arRetLocation) const
 }
 }   // namespace ns_ActorMover_GetCurrentGoal_BSPathingLocation
 
-// @f4 0x140f21130
+// @f4 0x140f21130  game/ai/movement/ActorMover.cpp:890
 namespace ns_ActorMover_GetCurrentRequest {
 class BSPathingRequest
 {
@@ -870,7 +870,7 @@ bool ActorMover::GetCurrentRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPoi
 }
 }   // namespace ns_ActorMover_GetCurrentRequest
 
-// @f4 0x140f213a0
+// @f4 0x140f213a0  game/ai/movement/ActorMover.cpp:943
 namespace ns_ActorMover_ComputeDistanceFromPathAndGoal {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted
@@ -990,7 +990,7 @@ bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocat
 }
 }   // namespace ns_ActorMover_ComputeDistanceFromPathAndGoal
 
-// @f4 0x140f214a0
+// @f4 0x140f214a0  game/ai/movement/ActorMover.cpp:1081
 namespace ns_ActorMover_GetNextTeleportDoorOnLoadedPath {
 
 template <unsigned int N, unsigned int I>

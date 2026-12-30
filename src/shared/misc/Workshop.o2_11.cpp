@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1401fc910
+// @f4 0x1401fc910  shared/misc/Workshop.cpp:619
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

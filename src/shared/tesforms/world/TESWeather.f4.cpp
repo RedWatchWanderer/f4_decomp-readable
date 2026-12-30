@@ -19,7 +19,7 @@
 #include "types/TESImageSpace.h"
 #include "types/FORM.h"
 
-// @f4 0x14048c2f0
+// @f4 0x14048c2f0  shared/tesforms/world/TESWeather.cpp:428
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESWeather_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -618,7 +618,7 @@ bool TESWeather::Load(TESFile *apFile) {
 }   // namespace ns_TESWeather_Load
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14048e3f0
+// @f4 0x14048e3f0  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -663,7 +663,7 @@ bool TESFile_GetChunkDataStructStream_TESWeather_SpellData(SaveSource* a_source,
     return result;
 }
 
-// @f4 0x14048e470
+// @f4 0x14048e470  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_TESWeather_WeatherSound {
 
 namespace BSStreamer {
@@ -753,7 +753,7 @@ bool TESFile::GetChunkDataStructStream<TESWeather::WeatherSound>(TESWeather::Wea
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESWeather_WeatherSound
 
-// @f4 0x14048e870
+// @f4 0x14048e870  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_ctor {
 // The constructor of ConcreteObjectFormFactory<TESWeather, 57, 55, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 57 (0x39); then it sets its own vtable.  src: RTTI (the vtables it stores)

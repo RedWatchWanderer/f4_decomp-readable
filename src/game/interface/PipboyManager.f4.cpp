@@ -17,7 +17,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140c1fd20
+// @f4 0x140c1fd20  game/interface/PipboyManager.cpp:639
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_PipboyManager_OnPipboyClosed {
@@ -189,7 +189,7 @@ void PipboyManager::OnPipboyClosed()
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140c20a20
+// @f4 0x140c20a20  game/interface/PipboyManager.cpp:1182
 namespace ns_PipboyManager_RefreshPipboyRenderSurface {
 
 class TESObjectREFR {
@@ -273,7 +273,7 @@ void PipboyManager::RefreshPipboyRenderSurface() {
 }
 }   // namespace ns_PipboyManager_RefreshPipboyRenderSurface
 
-// @f4 0x140c20e80
+// @f4 0x140c20e80  game/interface/PipboyManager.cpp:614
 namespace ns_PipboyManager_ClosedownPipboy {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
@@ -344,7 +344,7 @@ void PipboyManager::ClosedownPipboy() {
 }
 }   // namespace ns_PipboyManager_ClosedownPipboy
 
-// @f4 0x140c220c0
+// @f4 0x140c220c0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor {
 
 // The thread's current memory context (allocations are filed under it).
@@ -461,7 +461,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFu
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor
 
-// @f4 0x140c22910
+// @f4 0x140c22910  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ClearValue {
 // Under the object's spin lock, clears the pending flag and runs the update helper.
 
@@ -506,7 +506,7 @@ void BSTValueEventSource_IsPipboyActiveEvent_ClearValue(Owner* self)
 }
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ClearValue
 
-// @f4 0x140c22d40
+// @f4 0x140c22d40  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -563,7 +563,7 @@ int BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent(ValueSource* self, Valu
 }
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_ProcessEvent
 
-// @f4 0x140c23040
+// @f4 0x140c23040  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -614,82 +614,82 @@ bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(LockedValue* ob
 }
 }   // namespace ns_BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent
 
-// @f4 0x142a8fe50
+// @f4 0x142a8fe50  game/interface/PipboyManager.cpp:75
 namespace ns_init_bPipboyDisableFX {
 // src: PC_PDB_2019 0x142a8fe50: bPipboyDisableFX. One definition, two functions: its dynamic initializer 0x142a8fe50 and its atexit
 // destructor 0x142bd2c20.
 SettingT<INISettingCollection> bPipboyDisableFX("bPipboyDisableFX:Pipboy", false);
 }   // namespace ns_init_bPipboyDisableFX
 
-// @f4 0x142a903e0
+// @f4 0x142a903e0  game/interface/PipboyManager.cpp:87
 namespace ns_init_fPipboyFlickerFrequency {
 // src: PC_PDB_2019 0x142a903e0: fPipboyFlickerFrequency. One definition, two functions: its dynamic initializer 0x142a903e0 and its atexit
 // destructor 0x142bd2f20.
 SettingT<INISettingCollection> fPipboyFlickerFrequency("fPipboyFlickerFrequency:Pipboy", 22.0f);
 }   // namespace ns_init_fPipboyFlickerFrequency
 
-// @f4 0x142a90680
+// @f4 0x142a90680  game/interface/PipboyManager.cpp:85
 namespace ns_init_fPipboyPulseIntensity {
 // src: PC_PDB_2019 0x142a90680: fPipboyPulseIntensity. One definition, two functions: its dynamic initializer 0x142a90680 and its atexit
 // destructor 0x142bd30a0.
 SettingT<INISettingCollection> fPipboyPulseIntensity("fPipboyPulseIntensity:Pipboy", 0.5f);
 }   // namespace ns_init_fPipboyPulseIntensity
 
-// @f4 0x142a90b50
+// @f4 0x142a90b50  game/interface/PipboyManager.cpp:84
 namespace ns_init_fPipboySmallBurstFadeRate {
 // src: PC_PDB_2019 0x142a90b50: fPipboySmallBurstFadeRate. One definition, two functions: its dynamic initializer 0x142a90b50 and its atexit
 // destructor 0x142bd3360.
 SettingT<INISettingCollection> fPipboySmallBurstFadeRate("fPipboySmallBurstFadeRate:Pipboy", 2.0f);
 }   // namespace ns_init_fPipboySmallBurstFadeRate
 
-// @f4 0x142a91110
+// @f4 0x142a91110  game/interface/PipboyManager.cpp:110
 namespace ns_init_uPipboyConstraintHeight {
 // src: PC_PDB_2019 0x142a91110: uPipboyConstraintHeight. One definition, two functions: its dynamic initializer 0x142a91110 and its atexit
 // destructor 0x142bd3630.
 SettingT<INISettingCollection> uPipboyConstraintHeight("uPipboyConstraintHeight:Pipboy", 510u);
 }   // namespace ns_init_uPipboyConstraintHeight
 
-// @f4 0x142a91170
+// @f4 0x142a91170  game/interface/PipboyManager.cpp:115
 namespace ns_init_uPipboyConstraintHeight_PowerArmor {
 // src: PC_PDB_2019 0x142a91170: uPipboyConstraintHeight_PowerArmor. One definition, two functions: its dynamic initializer 0x142a91170 and its atexit
 // destructor 0x142bd3670.
 SettingT<INISettingCollection> uPipboyConstraintHeight_PowerArmor("uPipboyConstraintHeight_PowerArmor:Pipboy", 380u);
 }   // namespace ns_init_uPipboyConstraintHeight_PowerArmor
 
-// @f4 0x142a911d0
+// @f4 0x142a911d0  game/interface/PipboyManager.cpp:107
 namespace ns_init_uPipboyConstraintTLX {
 // src: PC_PDB_2019 0x142a911d0: uPipboyConstraintTLX. One definition, two functions: its dynamic initializer 0x142a911d0 and its atexit
 // destructor 0x142bd36b0.
 SettingT<INISettingCollection> uPipboyConstraintTLX("uPipboyConstraintTLX:Pipboy", 75u);
 }   // namespace ns_init_uPipboyConstraintTLX
 
-// @f4 0x142a91230
+// @f4 0x142a91230  game/interface/PipboyManager.cpp:112
 // src: PC_PDB_2019 0x142a91230: uPipboyConstraintTLX_PowerArmor. One definition, two functions: its dynamic initializer 0x142a91230 and its atexit
 // destructor 0x142bd36f0.
 SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor("uPipboyConstraintTLX_PowerArmor:Pipboy", 160u);
 
-// @f4 0x142a91290
+// @f4 0x142a91290  game/interface/PipboyManager.cpp:108
 namespace ns_init_uPipboyConstraintTLY {
 // src: PC_PDB_2019 0x142a91290: uPipboyConstraintTLY. One definition, two functions: its dynamic initializer 0x142a91290 and its atexit
 // destructor 0x142bd3730.
 SettingT<INISettingCollection> uPipboyConstraintTLY("uPipboyConstraintTLY:Pipboy", 95u);
 }   // namespace ns_init_uPipboyConstraintTLY
 
-// @f4 0x142a912f0
+// @f4 0x142a912f0  game/interface/PipboyManager.cpp:113
 namespace ns_init_uPipboyConstraintTLY_PowerArmor {
 // src: PC_PDB_2019 0x142a912f0: uPipboyConstraintTLY_PowerArmor. One definition, two functions: its dynamic initializer 0x142a912f0 and its atexit
 // destructor 0x142bd3770.
 SettingT<INISettingCollection> uPipboyConstraintTLY_PowerArmor("uPipboyConstraintTLY_PowerArmor:Pipboy", 160u);
 }   // namespace ns_init_uPipboyConstraintTLY_PowerArmor
 
-// @f4 0x142a91350
+// @f4 0x142a91350  game/interface/PipboyManager.cpp:109
 namespace ns_init_uPipboyConstraintWidth {
 // src: PC_PDB_2019 0x142a91350: uPipboyConstraintWidth. One definition, two functions: its dynamic initializer 0x142a91350 and its atexit
 // destructor 0x142bd37b0.
 SettingT<INISettingCollection> uPipboyConstraintWidth("uPipboyConstraintWidth:Pipboy", 725u);
 }   // namespace ns_init_uPipboyConstraintWidth
 
-// @f4 0x142a913b0
+// @f4 0x142a913b0  game/interface/PipboyManager.cpp:114
 namespace ns_init_uPipboyConstraintWidth_PowerArmor {
 // src: PC_PDB_2019 0x142a913b0: uPipboyConstraintWidth_PowerArmor. One definition, two functions: its dynamic initializer 0x142a913b0 and its atexit
 // destructor 0x142bd37f0.

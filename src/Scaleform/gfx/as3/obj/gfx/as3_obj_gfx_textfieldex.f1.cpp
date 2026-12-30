@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_textfieldex in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142415380
+// @f4 0x142415380  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_extensions.cpp:92
 // src: PC_PDB_2019 0x142415380 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots)
 namespace Scaleform

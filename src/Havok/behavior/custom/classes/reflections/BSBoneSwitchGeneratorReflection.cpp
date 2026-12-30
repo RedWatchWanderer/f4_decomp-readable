@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0aa0
+// @f4 0x141df0aa0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:90
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSBoneSwitchGenerator(void* apThis)
 		BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0ac0
+// @f4 0x141df0ac0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:96
 namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSBoneSwitchGenerator(BSBoneSwitchGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSBoneSwitchGenerator
 
-// @f4 0x141df0ad0
+// @f4 0x141df0ad0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:100
 namespace ns_getVtableBSBoneSwitchGenerator {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSBoneSwitchGenerator()
 }
 }   // namespace ns_getVtableBSBoneSwitchGenerator
 
-// @f4 0x142b063c0
+// @f4 0x142b063c0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:80
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -69,7 +69,7 @@ void init_BSBoneSwitchGeneratorClass()
                   0, 0, 0, 0, BSBoneSwitchGeneratorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b06430
+// @f4 0x142b06430  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:122
 extern const void* BSBoneSwitchGeneratorTypeInfo;
 extern const void* BSBoneSwitchGeneratorTypeInfo_m_scopedName;
 extern void (*BSBoneSwitchGeneratorTypeInfo_m_finishLoadedObjectFunction)();

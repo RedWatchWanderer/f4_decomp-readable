@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/Vector4.h"
 
-// @f4 0x141699630
+// @f4 0x141699630  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkQuaternionf(const __m128* values)
 {
@@ -17,7 +17,7 @@ __m128 hkMath_quadReciprocal_hkQuaternionf(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141699650
+// @f4 0x141699650  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkQuaternionf(const Vector4* vector)
 {
@@ -27,21 +27,21 @@ __m128 hkMath_quadReciprocalSquareRoot_hkQuaternionf(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141699680
+// @f4 0x141699680  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:220
 // Reasoned: the square root of a float.
 float hkMath_sqrt_hkQuaternionf(float value)
 {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&value)));
 }
 
-// @f4 0x1416996a0
+// @f4 0x1416996a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: reasoned; clears the sign bit of each lane (a vector absolute value). Name unknown.
 __m128 hkMath_quadFabs_hkQuaternionf(const __m128i* value)
 {
     return _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(*value, 1), 1));
 }
 
-// @f4 0x1416996c0
+// @f4 0x1416996c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:948
 extern "C" __m128 two23_hkQuaternionf;
 
 extern "C" __m128 hkMath_quadFloor_hkQuaternionf(__m128* self)
@@ -67,7 +67,7 @@ extern "C" __m128 hkMath_quadFloor_hkQuaternionf(__m128* self)
     return xmm0;
 }
 
-// @f4 0x141699710
+// @f4 0x141699710  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1116
 namespace ns_hkMath_quadSinApproximation {
 // Vector constants used by the sine approximation: pi, 2*pi, 4/pi, -4/pi^2 and 0.225,
 // four floats each.  src: reasoned name
@@ -102,7 +102,7 @@ __m128 hkMath_quadSinApproximation(const float* inX)
 }
 }   // namespace ns_hkMath_quadSinApproximation
 
-// @f4 0x141699780
+// @f4 0x141699780  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkQuaternionf {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -182,7 +182,7 @@ __m128 hkMath_quadSin_hkQuaternionf(const __m128* inX)
 }
 }   // namespace ns_hkMath_quadSin_hkQuaternionf
 
-// @f4 0x1416998d0
+// @f4 0x1416998d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -240,7 +240,7 @@ __m128 hkMath_quadCos_hkQuaternionf(__m128 value)
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
 
-// @f4 0x141699a00
+// @f4 0x141699a00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1721
 namespace ns_hkMath_quadSinCos_hkQuaternionf {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -338,7 +338,7 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSinCos_hkQuaternionf
 
-// @f4 0x141699b80
+// @f4 0x141699b80  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkQuaternionf {
 // Four-lane constants of the vector arcsine.  src: reasoned name
 extern "C" __m128 hkMath_hkSse_signMask;  // -0.0
@@ -394,7 +394,7 @@ __m128 hkMath_quadAsin_hkQuaternionf(__m128* xx)
 }
 }   // namespace ns_hkMath_quadAsin_hkQuaternionf
 
-// @f4 0x141699c80
+// @f4 0x141699c80  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkQuaternionf {
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
@@ -430,7 +430,7 @@ __m128 hkMath_quadAcos_hkQuaternionf(__m128 xx)
 }
 }   // namespace ns_hkMath_quadAcos_hkQuaternionf
 
-// @f4 0x141699e10
+// @f4 0x141699e10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_hkQuaternionf {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -520,7 +520,7 @@ float sin(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_sin_hkQuaternionf
 
-// @f4 0x141699f60
+// @f4 0x141699f60  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkQuaternionf {
 struct VectorConstant
 {
@@ -594,7 +594,7 @@ __m128 hkMath_cos_hkQuaternionf(float r)
 }
 }   // namespace ns_hkMath_cos_hkQuaternionf
 
-// @f4 0x14169a0a0
+// @f4 0x14169a0a0  Havok/common/base/math/quaternion/hkQuaternionf.cpp:26
 namespace ns_hkQuaternionf_setAxisAngle_float {
 
 struct hkSimdFloat32
@@ -620,7 +620,7 @@ void hkQuaternionf::setAxisAngle(const hkVector4f& axis, float angle)
 }
 }   // namespace ns_hkQuaternionf_setAxisAngle_float
 
-// @f4 0x14169a270
+// @f4 0x14169a270  Havok/common/base/math/quaternion/hkQuaternionf.cpp:31
 namespace ns_hkQuaternionf_setAxisAngle_Approximate {
 // src: PC_PDB_2019 0x14169a270 (declaration types; members are read and written at byte offsets)
 
@@ -638,7 +638,7 @@ void hkQuaternionf_setAxisAngle_Approximate(uint8_t* self, uint8_t* axis, uint8_
 }
 }   // namespace ns_hkQuaternionf_setAxisAngle_Approximate
 
-// @f4 0x14169a300
+// @f4 0x14169a300  Havok/common/base/math/quaternion/hkQuaternionf.cpp:86
 namespace ns_hkQuaternionf_setFromEulerAngles_float {
 // src: PC_PDB_2019 0x14169a300
 struct hkQuaternionf
@@ -660,7 +660,7 @@ void hkQuaternionf::setFromEulerAngles(float roll, float pitch, float yaw)
 }
 }   // namespace ns_hkQuaternionf_setFromEulerAngles_float
 
-// @f4 0x14169aa80
+// @f4 0x14169aa80  Havok/common/base/math/quaternion/hkQuaternionf.cpp:138
 namespace ns_hkQuaternionf_set {
 
 
@@ -718,7 +718,7 @@ void hkQuaternionf_set(hkQuaternionf* quaternion, const hkRotationf* r)
 }
 }   // namespace ns_hkQuaternionf_set
 
-// @f4 0x14169ba60
+// @f4 0x14169ba60  Havok/common/base/math/quaternion/hkQuaternionf.cpp:129
 namespace ns_hkQuaternionf_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -751,7 +751,7 @@ hkBool32 hkQuaternionf::isOk(float epsilon) const
 }
 }   // namespace ns_hkQuaternionf_isOk
 
-// @f4 0x14169bac0
+// @f4 0x14169bac0  Havok/common/base/math/quaternion/hkQuaternionf.cpp:143
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -768,7 +768,7 @@ void setQuaternionfFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter 
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14169bfa0
+// @f4 0x14169bfa0  Havok/common/base/math/vector/sse/hkssevector4util.inl:61
 namespace ns_hkVector4UtilImpl_float_sinCos_hkSimdFloat32 {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;

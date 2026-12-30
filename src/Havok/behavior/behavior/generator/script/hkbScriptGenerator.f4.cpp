@@ -6,7 +6,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 
-// @f4 0x141ef2b70
+// @f4 0x141ef2b70  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:40
 namespace ns_hkbScriptGenerator_ctor_2 {
 
 
@@ -76,7 +76,7 @@ hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& that)
 }
 }   // namespace ns_hkbScriptGenerator_ctor_2
 
-// @f4 0x141ef2ca0
+// @f4 0x141ef2ca0  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:57
 namespace ns_hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag {
 
 

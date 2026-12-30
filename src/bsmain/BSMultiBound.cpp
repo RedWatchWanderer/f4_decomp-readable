@@ -12,7 +12,7 @@
 #include "types/BSMultiBoundShape.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141caa600
+// @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
 uint64_t NiObject_CopyMembers();
 class BSMultiBoundShape {
@@ -84,7 +84,7 @@ uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arClon
 }
 }   // namespace ns_BSMultiBound_CopyMembers
 
-// @f4 0x141caa670
+// @f4 0x141caa670  bsmain/BSMultiBound.cpp:86
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -94,7 +94,7 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
 }
 
-// @f4 0x141caa6a0
+// @f4 0x141caa6a0  bsmain/BSMultiBound.cpp:97
 
 
 
@@ -120,7 +120,7 @@ void BSMultiBound::LinkObject(NiStream& stream)
     shape = NiStream_GetObjectFromLinkID(stream);
 }
 
-// @f4 0x141caa700
+// @f4 0x141caa700  bsmain/BSMultiBound.cpp:111
 namespace ns_BSMultiBound_RegisterStreamables {
 class BSMultiBound;
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
@@ -139,7 +139,7 @@ extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arStr
 }
 }   // namespace ns_BSMultiBound_RegisterStreamables
 
-// @f4 0x141caa750
+// @f4 0x141caa750  bsmain/BSMultiBound.cpp:127
 namespace ns_BSMultiBound_SaveBinary {
 class NiStream;
 struct BSMultiBound;
@@ -177,7 +177,7 @@ void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream& arStream)
 }
 }   // namespace ns_BSMultiBound_SaveBinary
 
-// @f4 0x141caa790
+// @f4 0x141caa790  bsmain/BSMultiBound.cpp:139
 namespace ns_BSMultiBound_IsEqual {
 struct Arg1;
 struct BSMultiBound;
@@ -215,7 +215,7 @@ unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apObject)
 }
 }   // namespace ns_BSMultiBound_IsEqual
 
-// @f4 0x141caa870
+// @f4 0x141caa870  bsmain/BSMultiBound.cpp:37
 namespace ns_BSMultiBound_ctor {
 extern void* BSMultiBound_vftable[]; // ??_7BSMultiBound@@6B@
 
@@ -272,7 +272,7 @@ BSMultiBound* BSMultiBound::BSMultiBound_ctor()
 }
 }   // namespace ns_BSMultiBound_ctor
 
-// @f4 0x141caa8c0
+// @f4 0x141caa8c0  bsmain/BSMultiBound.cpp:46
 namespace ns_BSMultiBound_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -319,7 +319,7 @@ uint64_t BSMultiBound_dtor(uint64_t self)
 }
 }   // namespace ns_BSMultiBound_dtor
 
-// @f4 0x141caa930
+// @f4 0x141caa930  bsmain/BSMultiBound.cpp:185
 namespace ns_BSMultiBound_GetPointWithin {
 class BSMultiBoundShape {
 public:
@@ -390,7 +390,7 @@ bool BSMultiBound::GetPointWithin() const
 }
 }   // namespace ns_BSMultiBound_GetPointWithin
 
-// @f4 0x141caa950
+// @f4 0x141caa950  bsmain/BSMultiBound.cpp:161
 void BSMultiBound_CreateObject();
 
 void CreateNS_BSMultiBound_Create(void)
@@ -399,14 +399,14 @@ void CreateNS_BSMultiBound_Create(void)
     return;
 }
 
-// @f4 0x141caa960
+// @f4 0x141caa960  gamebryo/corelibs/nimain/nismartpointer.h:36
 Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x141caa970
+// @f4 0x141caa970  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSMultiBoundShape_dtor {
 struct NiRefObject
 {
@@ -423,7 +423,7 @@ void NiPointer_BSMultiBoundShape_dtor(NiRefObject** apObject)
 }
 }   // namespace ns_NiPointer_BSMultiBoundShape_dtor
 
-// @f4 0x141caa990
+// @f4 0x141caa990  gamebryo/corelibs/nimain/nismartpointer.h:179
 namespace ns_NiPointer_BSMultiBoundShape_operator_eq {
 class NiObject {
 public:
@@ -461,7 +461,7 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x141caaa00
+// @f4 0x141caaa00  bsmain/BSMultiBound.h:41
 namespace ns_BSMultiBound_GetRTTI {
 extern const NiRTTI BSMultiBound_ms_RTTI;
 
@@ -477,7 +477,7 @@ const NiRTTI* BSMultiBound::GetRTTI() const
 }
 }   // namespace ns_BSMultiBound_GetRTTI
 
-// @f4 0x141caaa10
+// @f4 0x141caaa10  bsmain/BSMultiBound.h:54
 namespace ns_BSMultiBound_QBoundFrameCount {
 struct BSMultiBound
 {
@@ -493,7 +493,7 @@ uint32_t BSMultiBound::QBoundFrameCount() const
 }
 }   // namespace ns_BSMultiBound_QBoundFrameCount
 
-// @f4 0x142af45e0
+// @f4 0x142af45e0  bsmain/BSMultiBound.cpp:25
 extern unsigned char NiObject_ms_RTTI;
 extern unsigned char BSMultiBound_ms_RTTI;
 extern void NiRTTI_ctor(void* registration, const char* name, void* type);

@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141847080
+// @f4 0x141847080  Havok/geometry/internal/types/hkcdFourAabb.inl:22
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 struct hkcdFourAabb {
@@ -20,7 +20,7 @@ void hkcdFourAabb::getAabb(int index, hkAabb* __restrict aabb) const {
 
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1418474f0
+// @f4 0x1418474f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1482
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

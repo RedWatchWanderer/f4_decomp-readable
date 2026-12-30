@@ -7,7 +7,7 @@
 #include "shared/PipboyValue.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x140b8e5e0
+// @f4 0x140b8e5e0  game/interface/menus/PipboyInventoryMenu.cpp:455
 namespace ns_PipboyInventoryMenu_DropCurrentItem {
 // The engine's CRC-32.  src: f4decomp_symbols.json (BSCRC32::GenerateCRC)
 namespace BSCRC32 {
@@ -452,7 +452,7 @@ void PipboyInventoryMenu::DropCurrentItem(int aiSelectedIndex, uint32_t auiCount
 }
 }   // namespace ns_PipboyInventoryMenu_DropCurrentItem
 
-// @f4 0x140b8f370
+// @f4 0x140b8f370  game/interface/menus/PipboyInventoryMenu.cpp:834
 namespace ns_PipboyInventoryMenu_DropItem {
 // src: PC_PDB_2019 0x140b8f370
 class TESForm { public: char formData[0x1a]; unsigned char formType; };

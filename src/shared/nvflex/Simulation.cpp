@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x14026b180
+// @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -30,7 +30,7 @@ bool Simulation_lambda_3917b636_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_Simulation_lambda_3917b636_operator_call
 
-// @f4 0x14026b1d0
+// @f4 0x14026b1d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Simulation_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool Simulation_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_Simulation_lambda_4b841932_operator_call
 
-// @f4 0x14026b780
+// @f4 0x14026b780  shared/nvflex/simulation.cpp:161
 namespace ns_NVFlex_Simulation_dtor {
 struct FlexSolver;
 struct FlexContainer;
@@ -157,7 +157,7 @@ FlexSimulation::~FlexSimulation() {
 }
 }   // namespace ns_NVFlex_Simulation_dtor
 
-// @f4 0x14026baf0
+// @f4 0x14026baf0  shared/nvflex/simulation.cpp:178
 namespace ns_NVFlex_Simulation_beginAddDebris {
 // NVFlex_Simulation_beginAddDebris: passes the call on to the object held at +0x370.
 // src: reasoned (name unknown)
@@ -289,7 +289,7 @@ void Simulation::NVFlex_Simulation_beginAddDebris()
 }
 }   // namespace ns_NVFlex_Simulation_beginAddDebris
 
-// @f4 0x14026c040
+// @f4 0x14026c040  shared/nvflex/simulation.cpp:242
 namespace ns_NVFlex_Simulation_endAddDebris {
 // NVFlex_Simulation_endAddDebris: passes the call on to the object held at +0x370.
 // src: reasoned (name unknown)
@@ -421,7 +421,7 @@ void Simulation::NVFlex_Simulation_endAddDebris()
 }
 }   // namespace ns_NVFlex_Simulation_endAddDebris
 
-// @f4 0x14026c2b0
+// @f4 0x14026c2b0  shared/nvflex/simulation.cpp:267
 namespace ns_NVFlex_Simulation_computeBounds_hkAabb {
 extern float fBS2HkScaleSC_Simulation;
 
@@ -466,7 +466,7 @@ void Simulation::computeBounds(Point4Pair* aabb)
 }
 }   // namespace ns_NVFlex_Simulation_computeBounds_hkAabb
 
-// @f4 0x14026c710
+// @f4 0x14026c710  shared/nvflex/simulation.cpp:658
 void NVFlex_Simulation_updateInstances();
 
 void NVFlex_Simulation_finalize(void)
@@ -475,7 +475,7 @@ void NVFlex_Simulation_finalize(void)
     return;
 }
 
-// @f4 0x14026d0e0
+// @f4 0x14026d0e0  shared/nvflex/simulation.cpp:478
 namespace ns_NVFlex_Simulation_updateForceFields {
 // BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
@@ -732,7 +732,7 @@ void Simulation::updateForceFields(float dt)
 }
 }   // namespace ns_NVFlex_Simulation_updateForceFields
 
-// @f4 0x14026df40
+// @f4 0x14026df40  shared/nvflex/simulation.cpp:600
 namespace ns_NVFlex_Simulation_tick {
 struct Simulation;
 struct GlobalData;
@@ -860,7 +860,7 @@ void Simulation::tick(float dt)
 }
 }   // namespace ns_NVFlex_Simulation_tick
 
-// @f4 0x14026e220
+// @f4 0x14026e220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_18722f28_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -876,7 +876,7 @@ bool Simulation_lambda_18722f28_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_Simulation_lambda_18722f28_operator_call
 
-// @f4 0x14026e2a0
+// @f4 0x14026e2a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3b62c54d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -892,7 +892,7 @@ bool Simulation_lambda_3b62c54d_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_Simulation_lambda_3b62c54d_operator_call
 
-// @f4 0x14026e330
+// @f4 0x14026e330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Simulation_lambda_5fd29bf4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -912,7 +912,7 @@ bool Simulation_lambda_5fd29bf4_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_Simulation_lambda_5fd29bf4_operator_call
 
-// @f4 0x14026e380
+// @f4 0x14026e380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Simulation_lambda_5fd29bf4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -932,7 +932,7 @@ bool Simulation_lambda_5fd29bf4_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Simulation_lambda_5fd29bf4_helper_func_cdecl
 
-// @f4 0x14026e400
+// @f4 0x14026e400  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Simulation_lambda_b50b026b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -944,7 +944,7 @@ bool Simulation_lambda_b50b026b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Simulation_lambda_b50b026b_operator_call
 
-// @f4 0x14026e420
+// @f4 0x14026e420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -957,7 +957,7 @@ bool Simulation_lambda_b50b026b_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_Simulation_lambda_b50b026b_helper_func_cdecl
 
-// @f4 0x14026e490
+// @f4 0x14026e490  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Simulation_Explosion {
 // src: PC_PDB_2019 0x14026e490
 // BSTArray<NVFlex::Simulation::Explosion,BSTArrayHeapAllocator>::ConstructItems<NVFlex::Simulation::Explosion const&>
@@ -1004,7 +1004,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 template void BSTArray<NVFlex::Simulation::Explosion, BSTArrayHeapAllocator>::ConstructItems<const NVFlex::Simulation::Explosion&>(unsigned int, unsigned int, const NVFlex::Simulation::Explosion&);
 }   // namespace ns_BSTArray_ConstructItems_Simulation_Explosion
 
-// @f4 0x14026e6d0
+// @f4 0x14026e6d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Instance {
 // BSTArray_ConstructItems_Simulation: placement-copy loop of the NVFlex::Simulation::Instance array (heap allocator)
 
@@ -1066,7 +1066,7 @@ void InstanceArray::BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex
 }
 }   // namespace ns_BSTArray_ConstructItems_Instance
 
-// @f4 0x14026e770
+// @f4 0x14026e770  bscore/BSTArray.inl:1352
 struct ValueArray
 {
     uint32_t* elements;
@@ -1086,7 +1086,7 @@ void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueAr
     } while (--remaining != 0);
 }
 
-// @f4 0x14026e7a0
+// @f4 0x14026e7a0  Havok/common/base/math/vector/sse/hksseintvector.inl:343
 // A 32-byte block whose first 16 bytes form an aligned 128-bit field.
 struct Unk32 {
     __m128i unk00;
@@ -1099,7 +1099,7 @@ void hkIntVector_load_4(Unk32* dst, const Unk32* src) {
     dst->unk00 = src->unk00;
 }
 
-// @f4 0x14026e7b0
+// @f4 0x14026e7b0  Havok/common/base/math/vector/sse/hksseintvector.inl:477
 // src: reasoned - stores the first component of a packed double vector.
 void StoreFirstDouble(const __m128d* value, double* output)
 {
@@ -1107,14 +1107,14 @@ void StoreFirstDouble(const __m128d* value, double* output)
     _mm_store_sd(output, components);
 }
 
-// @f4 0x14026e7c0
+// @f4 0x14026e7c0  Havok/common/base/math/vector/sse/hksseintvector.inl:477
 // Copies the 16-byte-aligned 128-bit value pointed to by the first argument onto the second.
 void hkIntVector_store_4(const __m128i* src, __m128i* dst)
 {
     *dst = *src;
 }
 
-// @f4 0x14026e7d0
+// @f4 0x14026e7d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_Simulation {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1128,7 +1128,7 @@ Obj* BSTArray_int_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_ctor_Simulation
 
-// @f4 0x14026e7f0
+// @f4 0x14026e7f0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint {
@@ -1171,7 +1171,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAlloc
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026e860
+// @f4 0x14026e860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
@@ -1184,7 +1184,7 @@ void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation(void* apArg1)
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
-// @f4 0x14026e890
+// @f4 0x14026e890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -1197,7 +1197,7 @@ void* BSTArray_float_NVFlex_PinnedArrayAllocator_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ctor
 
-// @f4 0x14026e8c0
+// @f4 0x14026e8c0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor {
@@ -1240,7 +1240,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_FlexCollisionGeometry_NVFle
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026e930
+// @f4 0x14026e930  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1254,7 +1254,7 @@ Obj* BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026e950
+// @f4 0x14026e950  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1268,7 +1268,7 @@ Obj* BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026e970
+// @f4 0x14026e970  bscore/BSTArray.inl:43
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -1281,7 +1281,7 @@ void* BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor
 
-// @f4 0x14026e9a0
+// @f4 0x14026e9a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1295,7 +1295,7 @@ Obj* BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026e9c0
+// @f4 0x14026e9c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1309,7 +1309,7 @@ Obj* BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026e9e0
+// @f4 0x14026e9e0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint {
@@ -1352,7 +1352,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_Pi
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026ea50
+// @f4 0x14026ea50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
@@ -1365,7 +1365,7 @@ void* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation(voi
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
-// @f4 0x14026ea80
+// @f4 0x14026ea80  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor {
@@ -1408,7 +1408,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Triangle_NVFlex_Pinn
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026eaf0
+// @f4 0x14026eaf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1422,7 +1422,7 @@ Obj* BSTArray_hknpBodyId_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026eb10
+// @f4 0x14026eb10  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint {
@@ -1465,7 +1465,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArray
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026eb80
+// @f4 0x14026eb80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation {
 void BSTArrayBase_ctor(void*);
 
@@ -1478,7 +1478,7 @@ void* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation(void* apArg1
 }
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation
 
-// @f4 0x14026ebb0
+// @f4 0x14026ebb0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_ctor {
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1501,7 +1501,7 @@ HeapArray* HeapArray::BSTArray_NiPoint4_BSTArrayHeapAllocator_ctor()
 }
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14026ebd0
+// @f4 0x14026ebd0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor {
@@ -1544,7 +1544,7 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint4_NVFlex_PinnedArray
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_NVFLEX_PINNED_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14026ef60
+// @f4 0x14026ef60  shared/nvflex/CollisionGeometryCache.h:98
 namespace ns_NVFlex_CollisionGeometryCache_ctor {
 void BSTArrayBase_ctor(BSTArrayBase*);
 bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t);
@@ -1637,7 +1637,7 @@ CollisionGeometryCache::CollisionGeometryCache()
 }
 }   // namespace ns_NVFlex_CollisionGeometryCache_ctor
 
-// @f4 0x14026f410
+// @f4 0x14026f410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1661,7 +1661,7 @@ void IntArray::BSTArray_int_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f450
+// @f4 0x14026f450  bscore/BSTArray.inl:155
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_dtor {
 class NiAVObject {
 public:
@@ -1681,7 +1681,7 @@ void BSTArray_float_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_dtor
 
-// @f4 0x14026f480
+// @f4 0x14026f480  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_dtor {
 struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1706,7 +1706,7 @@ void NVFlex_Simulation_ExplosionArray::BSTArray_NVFlex_Simulation_Explosion_BSTA
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f4c0
+// @f4 0x14026f4c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor {
 class NiAVObject {
 public:
@@ -1726,7 +1726,7 @@ void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apA
 }
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor
 
-// @f4 0x14026f4f0
+// @f4 0x14026f4f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor {
 
 
@@ -1790,7 +1790,7 @@ BSTArray<T, Allocator>::~BSTArray()
 template BSTArray<NVFlex::Simulation::Instance, BSTArrayHeapAllocator>::~BSTArray();
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f570
+// @f4 0x14026f570  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_dtor {
 struct NVFlex_Quaternion;  // NVFlex::Quaternion
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1815,7 +1815,7 @@ void NVFlex_QuaternionArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_dt
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f5b0
+// @f4 0x14026f5b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_dtor {
 struct HknpBodyId;  // hknpBodyId
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1840,7 +1840,7 @@ void HknpBodyIdArray::BSTArray_hknpBodyId_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f5f0
+// @f4 0x14026f5f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor {
 struct NiPoint4;  // NiPoint4
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1865,7 +1865,7 @@ void NiPoint4Array::BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14026f680
+// @f4 0x14026f680  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2019,7 +2019,7 @@ uint8_t* NVFlex_Simulation_Instance_scalar_deleting_dtor(uint8_t* object, unsign
 }   // namespace ns_NVFlex_Simulation_Instance_scalar_deleting_dtor
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
-// @f4 0x14026f9b0
+// @f4 0x14026f9b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Add {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2069,7 +2069,7 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Add
 
-// @f4 0x14026fa50
+// @f4 0x14026fa50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Add {
 // Appends a copy of a force field to an array kept in pinned memory.
 
@@ -2124,7 +2124,7 @@ uint32_t BSTArray<T, Allocator>::Add(const T& aValue)
 template uint32_t BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add(const FlexExtForceField& item);
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Add
 
-// @f4 0x14026faf0
+// @f4 0x14026faf0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_Simulation(uint64_t, uint32_t, uint32_t, uint64_t);
 
@@ -2140,7 +2140,7 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add
 
-// @f4 0x14026fb60
+// @f4 0x14026fb60  bscore/BSTArray.inl:584
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -2162,7 +2162,7 @@ uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const
 	return array->PushBack(*value);
 }
 
-// @f4 0x14026fbc0
+// @f4 0x14026fbc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Simulation_Explosion {
 struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
 
@@ -2180,7 +2180,7 @@ uint32_t NVFlex_Simulation_ExplosionArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Simulation_Explosion
 
-// @f4 0x14026fc00
+// @f4 0x14026fc00  bscore/BSTArray.inl:731
 uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
@@ -2199,7 +2199,7 @@ uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
     return callResult1;
 }
 
-// @f4 0x14026fc40
+// @f4 0x14026fc40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Simulation_Instance {
 struct NVFlex_Simulation_Instance;  // NVFlex::Simulation::Instance
 
@@ -2217,7 +2217,7 @@ uint32_t NVFlex_Simulation_InstanceArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Simulation_Instance
 
-// @f4 0x14026fc80
+// @f4 0x14026fc80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized {
 struct HknpBodyId;  // hknpBodyId
 
@@ -2235,7 +2235,7 @@ uint32_t HknpBodyIdArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14026fcc0
+// @f4 0x14026fcc0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Allocate {
 class PinnedArrayAllocator;
 void NVFlex_PinnedArrayAllocator_Allocate(PinnedArrayAllocator* allocator);
@@ -2256,7 +2256,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAll
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Allocate
 
-// @f4 0x14026fcd0
+// @f4 0x14026fcd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_Clear {
 // BSTArray<int, BSTArrayHeapAllocator>
 struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2275,7 +2275,7 @@ void IntArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14026fd00
+// @f4 0x14026fd00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
@@ -2291,7 +2291,7 @@ void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(void* array, bool abFreeMe
 }
 }   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_Clear
 
-// @f4 0x14026fd30
+// @f4 0x14026fd30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Clear {
 struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
 
@@ -2312,7 +2312,7 @@ void NVFlex_Simulation_ExplosionArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14026fd60
+// @f4 0x14026fd60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear {
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
@@ -2328,7 +2328,7 @@ void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear(void* array, b
 }
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear
 
-// @f4 0x14026fd90
+// @f4 0x14026fd90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear {
 struct NVFlexQuaternion
 {
@@ -2405,7 +2405,7 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(NVFlexInsta
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14026fe10
+// @f4 0x14026fe10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_Clear {
 struct NVFlex_Quaternion;  // NVFlex::Quaternion
 
@@ -2426,7 +2426,7 @@ void NVFlex_QuaternionArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14026fe40
+// @f4 0x14026fe40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Clear {
 struct HknpBodyId;  // hknpBodyId
 
@@ -2447,7 +2447,7 @@ void HknpBodyIdArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14026fe70
+// @f4 0x14026fe70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_Clear {
 struct NiPoint4;  // NiPoint4
 
@@ -2468,19 +2468,19 @@ void NiPoint4Array::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140270000
+// @f4 0x140270000  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_int_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x140270010
+// @f4 0x140270010  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_float_NVFlex_PinnedArrayAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x140270020
+// @f4 0x140270020  bscore/BSTArray.inl:1313
 struct Entry
 {
     uint64_t value0;
@@ -2515,7 +2515,7 @@ void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t start, u
     }
 }
 
-// @f4 0x140270050
+// @f4 0x140270050  bscore/BSTArray.inl:1313
 // A 16-byte entry of the table.  src: reasoned name
 struct TableEntry {
     const void* first;   // 0x00
@@ -2544,23 +2544,23 @@ void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(Entr
     }
 }
 
-// @f4 0x140270080
+// @f4 0x140270080  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x140270090
+// @f4 0x140270090  bscore/BSTArray.inl:1313
 // Empty no-op stub.
 void __stdcall BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ConstructDefaultItems() {}
 
-// @f4 0x1402700a0
+// @f4 0x1402700a0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint4_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x1402700b0
+// @f4 0x1402700b0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate {
 class PinnedArrayAllocator;
 void NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* allocator);
@@ -2581,31 +2581,31 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAll
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate
 
-// @f4 0x1402700c0
+// @f4 0x1402700c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_int_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1402700d0
+// @f4 0x1402700d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_float_NVFlex_PinnedArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x1402700e0
+// @f4 0x1402700e0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1402700f0
+// @f4 0x1402700f0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x140270100
+// @f4 0x140270100  bscore/BSTArray.inl:1452
 struct RefCountedObject
 {
     virtual void unk00();
@@ -2643,7 +2643,7 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(Slo
     }
 }
 
-// @f4 0x140270190
+// @f4 0x140270190  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -2655,7 +2655,7 @@ bool ReservePinnedArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_InitialReserve
 
-// @f4 0x1402701d0
+// @f4 0x1402701d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry {
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -2667,7 +2667,7 @@ void BSTArray_InitialReserve_FlexCollisionGeometry(void* self, uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry
 
-// @f4 0x140270210
+// @f4 0x140270210  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -2679,7 +2679,7 @@ void BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve(void*
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve
 
-// @f4 0x140270250
+// @f4 0x140270250  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -2691,7 +2691,7 @@ bool ReservePinnedArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_InitialReserve
 
-// @f4 0x140270290
+// @f4 0x140270290  bscore/BSTArray.inl:1486
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
@@ -2709,7 +2709,7 @@ uint64_t BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve(uint64_t s
     return callResult1;
 }
 
-// @f4 0x1402702d0
+// @f4 0x1402702d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -2721,7 +2721,7 @@ void BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve(void* self, ui
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve
 
-// @f4 0x140270310
+// @f4 0x140270310  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems {
 struct NVFlex_Simulation_Explosion;  // NVFlex::Simulation::Explosion
 
@@ -2737,7 +2737,7 @@ void NVFlex_Simulation_ExplosionArray::MoveItems(uint32_t aiDestIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140270340
+// @f4 0x140270340  sdk/nvidia/include/flexext.h:418
 struct FlexExtSmoothTimeStepper
 {
     float mData[128];
@@ -2761,7 +2761,7 @@ float FlexExtSmoothTimeStepper::Pull() const
     return sum / count;
 }
 
-// @f4 0x1402703d0
+// @f4 0x1402703d0  sdk/nvidia/include/flexext.h:410
 struct SampleBuffer
 {
     void FlexExtSmoothTimeStepper_Push(float value);
@@ -2780,7 +2780,7 @@ void SampleBuffer::FlexExtSmoothTimeStepper_Push(float value)
     ++count;
 }
 
-// @f4 0x140270410
+// @f4 0x140270410  bshavok/bhkCollisionFilter.h:98
 struct CFilter
 {
     uint32_t CFilter_QNoCollision() const;
@@ -2795,7 +2795,7 @@ uint32_t CFilter::CFilter_QNoCollision() const
     return flag;
 }
 
-// @f4 0x140270420
+// @f4 0x140270420  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CachedShape {
 // src: reasoned name
 
@@ -2807,14 +2807,14 @@ void* BSTScatterTableKernel_QTerminatorAddr_CachedShape()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CachedShape
 
-// @f4 0x140270430
+// @f4 0x140270430  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ShapeRef {
 extern char BSTScatterTableKernel_deadbeef_ShapeRef;
 
 char *BSTScatterTableKernel_QTerminatorAddr_ShapeRef() { return &BSTScatterTableKernel_deadbeef_ShapeRef; }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_ShapeRef
 
-// @f4 0x140270440
+// @f4 0x140270440  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 
 // Returns the address of the global slot BSTScatterTableKernel_deadbeef_hknpBodyId_uint.
@@ -2823,7 +2823,7 @@ void** BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_uint()
     return &BSTScatterTableKernel_deadbeef_hknpBodyId_uint;
 }
 
-// @f4 0x140270450
+// @f4 0x140270450  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Reallocate {
 class PinnedArrayAllocator;
 void NVFlex_PinnedArrayAllocator_Reallocate(PinnedArrayAllocator* allocator);
@@ -2844,7 +2844,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAll
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Reallocate
 
-// @f4 0x140270460
+// @f4 0x140270460  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NVFlex_DebrisRenderer_Release {
 // NiPointer_NVFlex_DebrisRenderer_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2871,7 +2871,7 @@ void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
 
-// @f4 0x140270480
+// @f4 0x140270480  bscore/BSTArray.inl:1040
 void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2890,7 +2890,7 @@ void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* sto
     }
 }
 
-// @f4 0x140270660
+// @f4 0x140270660  bscore/BSTArray.inl:380
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize {
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -2927,7 +2927,7 @@ bool IntArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1402706f0
+// @f4 0x1402706f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_SetSize {
 namespace NVFlex
 {
@@ -3010,7 +3010,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<float, NVFlex::PinnedArrayAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_SetSize
 
-// @f4 0x1402708c0
+// @f4 0x1402708c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize {
 // addr: 0x14025cae0
 // src: public symbol name, PC_PDB_2019 0x14025cae0
@@ -3108,7 +3108,7 @@ bool QuatArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigne
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1402709b0
+// @f4 0x1402709b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize {
 struct NiPoint3;  // NiPoint3
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3146,7 +3146,7 @@ bool NiPoint3Array::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140270a40
+// @f4 0x140270a40  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize {
 struct NiPoint3;  // NiPoint3
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3184,7 +3184,7 @@ bool NiPoint3Array::BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize(uint32
 }
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_SetSize
 
-// @f4 0x140270ad0
+// @f4 0x140270ad0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize {
 struct NiPoint4;  // NiPoint4
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3222,7 +3222,7 @@ bool NiPoint4Array::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140270cb0
+// @f4 0x140270cb0  Havok/physics/physics/dynamics/world/hknpWorld.inl:128
 
 struct hknpBody
 {
@@ -3283,7 +3283,7 @@ hknpBodyManager::BodyIterator hknpWorld::getBodyIterator() const
 	return hknpBodyManager::BodyIterator(m_bodyManager);
 }
 
-// @f4 0x1429bdd00
+// @f4 0x1429bdd00  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation();
@@ -3303,7 +3303,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simula
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Simulation
 
-// @f4 0x1429bdd30
+// @f4 0x1429bdd30  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -3311,7 +3311,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429bdd40
+// @f4 0x1429bdd40  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation;
 void* atexit_atonexit(void*);
 
@@ -3319,7 +3319,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation(v
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Simulation);
 }
 
-// @f4 0x1429bdd50
+// @f4 0x1429bdd50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation;
 void* atexit_atonexit(void*);
@@ -3329,7 +3329,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simula
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Simulation
 
-// @f4 0x1429bdd60
+// @f4 0x1429bdd60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation;
 void* atexit_atonexit(void*);
@@ -3339,7 +3339,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Simulation
 
-// @f4 0x1429bdd70
+// @f4 0x1429bdd70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation;
 void* atexit_atonexit(void*);
@@ -3349,7 +3349,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Simulation
 
-// @f4 0x1429bdd80
+// @f4 0x1429bdd80  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation;
 void* atexit_atonexit(void*);
 
@@ -3357,7 +3357,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Simulation);
 }
 
-// @f4 0x1429bdd90
+// @f4 0x1429bdd90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Simulation {
 extern float DEG_1_Simulation;
 extern float real_41700000;
@@ -3369,7 +3369,7 @@ void init_DEG_15_Simulation()
 }
 }   // namespace ns_init_DEG_15_Simulation
 
-// @f4 0x1429bddb0
+// @f4 0x1429bddb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Simulation {
 extern float DEG_TO_RAD_Simulation;
 extern float DEG_1_Simulation;
@@ -3380,7 +3380,7 @@ void init_DEG_1_Simulation()
 }
 }   // namespace ns_init_DEG_1_Simulation
 
-// @f4 0x1429bddd0
+// @f4 0x1429bddd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Simulation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3389,7 +3389,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Simulation()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Simulation, 0);
 }
 
-// @f4 0x1429bdde0
+// @f4 0x1429bdde0  shared/nvflex/defaults.h:22
 extern float default_radius_Simulation;
 extern float real_3f000000;
 extern float default_collisionDistance_Simulation;
@@ -3399,7 +3399,7 @@ void init_NVFlex_default_collisionDistance_Simulation()
 	default_collisionDistance_Simulation = real_3f000000 * default_radius_Simulation;
 }
 
-// @f4 0x1429bde00
+// @f4 0x1429bde00  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_Simulation {
 extern float fHk2BSScaleSC_Simulation;
 extern float real_c11cf5c3;
@@ -3411,7 +3411,7 @@ void init_NVFlex_default_gravity_Simulation()
 }
 }   // namespace ns_init_NVFlex_default_gravity_Simulation
 
-// @f4 0x1429bde20
+// @f4 0x1429bde20  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_Simulation {
 extern float fHk2BSScaleSC_Simulation;
 extern float real_42480000;
@@ -3423,7 +3423,7 @@ void init_NVFlex_default_maxSpeed_Simulation()
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_Simulation
 
-// @f4 0x1429bde40
+// @f4 0x1429bde40  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_Simulation {
 extern float fHk2BSScaleSC_Simulation;
 extern float real_3d4ccccd;
@@ -3435,7 +3435,7 @@ void init_NVFlex_default_radius_Simulation()
 }
 }   // namespace ns_init_NVFlex_default_radius_Simulation
 
-// @f4 0x1429bde60
+// @f4 0x1429bde60  shared/nvflex/defaults.h:32
 extern float default_radius_Simulation;
 extern float real_3e99999a;
 extern float default_sleepThreshold_Simulation;
@@ -3445,7 +3445,7 @@ void init_NVFlex_default_sleepThreshold_Simulation()
 	default_sleepThreshold_Simulation = real_3e99999a * default_radius_Simulation;
 }
 
-// @f4 0x1429bde80
+// @f4 0x1429bde80  shared/nvflex/defaults.h:33
 namespace ns_init_NVFlex_default_solidRestDistance_Simulation {
 extern float default_radius_Simulation;
 extern float default_solidRestDistance_Simulation;
@@ -3456,7 +3456,7 @@ void init_NVFlex_default_solidRestDistance_Simulation()
 }
 }   // namespace ns_init_NVFlex_default_solidRestDistance_Simulation
 
-// @f4 0x1429bdea0
+// @f4 0x1429bdea0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Simulation {
 extern float fHk2BSScaleSC_Simulation;
 extern float fBS2HkScaleSC_Simulation;
@@ -3468,7 +3468,7 @@ float init_bhkConvert_fBS2HkScaleSC_Simulation()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Simulation
 
-// @f4 0x1429bdec0
+// @f4 0x1429bdec0  shared/nvflex/simulation.cpp:69
 namespace ns_init_NVFlex_fKillRadius0 {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3505,7 +3505,7 @@ void InitINIPrefSetting_fKillRadius0_NVFlex()
 }
 }   // namespace ns_init_NVFlex_fKillRadius0
 
-// @f4 0x1429bdf30
+// @f4 0x1429bdf30  shared/nvflex/simulation.cpp:70
 namespace ns_init_NVFlex_fKillRadius1 {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3542,7 +3542,7 @@ void InitINIPrefSetting_fKillRadius1_NVFlex()
 }
 }   // namespace ns_init_NVFlex_fKillRadius1
 
-// @f4 0x1429bdfa0
+// @f4 0x1429bdfa0  shared/nvflex/simulation.cpp:71
 namespace ns_init_NVFlex_fKillRadius2 {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3579,7 +3579,7 @@ void InitINIPrefSetting_fKillRadius2_NVFlex()
 }
 }   // namespace ns_init_NVFlex_fKillRadius2
 
-// @f4 0x1429be010
+// @f4 0x1429be010  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Simulation {
 extern float DEG_15_Simulation;
 extern float fMaxAngleToConsiderForwardC_Simulation;
@@ -3590,7 +3590,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Simulation()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Simulation
 
-// @f4 0x1429be030
+// @f4 0x1429be030  bspathfinding/MovementDefines.h:205
 extern float DEG_1_Simulation;
 extern float fSmallAngleS_Simulation;
 
@@ -3599,7 +3599,7 @@ void init_Movement_Constants_fSmallAngleS_Simulation()
     fSmallAngleS_Simulation = DEG_1_Simulation;
 }
 
-// @f4 0x1429be050
+// @f4 0x1429be050  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Simulation {
 extern float DEG_1_Simulation;
 extern float fSmallAngleSpeedS_Simulation;
@@ -3610,7 +3610,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Simulation()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Simulation
 
-// @f4 0x1429be070
+// @f4 0x1429be070  shared/nvflex/simulation.cpp:75
 namespace ns_init_NVFlex_iMaxNeighbors0 {
 
 
@@ -3634,7 +3634,7 @@ void InitINIPrefSetting_iMaxNeighbors0_NVFlex()
 }
 }   // namespace ns_init_NVFlex_iMaxNeighbors0
 
-// @f4 0x1429be0d0
+// @f4 0x1429be0d0  shared/nvflex/simulation.cpp:76
 namespace ns_init_NVFlex_iMaxNeighbors1 {
 
 
@@ -3658,7 +3658,7 @@ void InitINIPrefSetting_iMaxNeighbors1_NVFlex()
 }
 }   // namespace ns_init_NVFlex_iMaxNeighbors1
 
-// @f4 0x1429be130
+// @f4 0x1429be130  shared/nvflex/simulation.cpp:77
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3680,7 +3680,7 @@ void InitINIPrefSetting_iMaxNeighbors2_NVFlex()
     atexit_atonexit(atexit_NVFlex_iMaxNeighbors2);
 }
 
-// @f4 0x1429be190
+// @f4 0x1429be190  shared/nvflex/simulation.cpp:72
 namespace ns_init_NVFlex_iMaxParticles0 {
 
 
@@ -3704,7 +3704,7 @@ void InitINIPrefSetting_iMaxParticles0_NVFlex()
 }
 }   // namespace ns_init_NVFlex_iMaxParticles0
 
-// @f4 0x1429be1f0
+// @f4 0x1429be1f0  shared/nvflex/simulation.cpp:73
 namespace ns_init_NVFlex_iMaxParticles1 {
 
 
@@ -3728,7 +3728,7 @@ void InitINIPrefSetting_iMaxParticles1_NVFlex()
 }
 }   // namespace ns_init_NVFlex_iMaxParticles1
 
-// @f4 0x1429be250
+// @f4 0x1429be250  shared/nvflex/simulation.cpp:74
 namespace ns_init_NVFlex_iMaxParticles2 {
 
 
@@ -3752,7 +3752,7 @@ void InitINIPrefSetting_iMaxParticles2_NVFlex()
 }
 }   // namespace ns_init_NVFlex_iMaxParticles2
 
-// @f4 0x1429be2b0
+// @f4 0x1429be2b0  shared/nvflex/simulation.cpp:68
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3774,7 +3774,7 @@ void InitINIPrefSetting_iQuality_NVFlex()
     atexit_atonexit(atexit_NVFlex_iQuality);
 }
 
-// @f4 0x1429be310
+// @f4 0x1429be310  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Simulation {
 extern "C" float fBS2HkScaleSC_Simulation;
 extern "C" float vBS2HkScaleSC_Simulation;
@@ -3791,7 +3791,7 @@ void init_bhkConvert_vBS2HkScaleSC_Simulation()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Simulation
 
-// @f4 0x1429be340
+// @f4 0x1429be340  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Simulation {
 extern "C" float fHk2BSScaleSC_Simulation;
 extern "C" float vHk2BSScaleSC_Simulation;

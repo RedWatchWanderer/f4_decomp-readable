@@ -8,7 +8,7 @@
 #include <string.h>
 #include "types/BSGFxFunctionBase.h"
 
-// @f4 0x1420f0290
+// @f4 0x1420f0290  bsmenu/components/BSGFxFunctionHandler.cpp:42
 namespace ns_BSGFxFunctionHandler_InitFunctionHandler {
 namespace BSStringPool { class Entry; }
 

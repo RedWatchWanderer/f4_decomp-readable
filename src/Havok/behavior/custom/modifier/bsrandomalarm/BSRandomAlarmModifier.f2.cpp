@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 
-// @f4 0x141f72790
+// @f4 0x141f72790  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:80
 struct Object;
 
 struct Object
@@ -46,7 +46,7 @@ unsigned char BSRandomAlarmModifier_isValid(Object* apThis, void*, unsigned __in
 	return 1;
 }
 
-// @f4 0x141f72820
+// @f4 0x141f72820  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:100
 class BSRandomAlarmModifier;
 class BSRandomAlarmModifier {
 public:

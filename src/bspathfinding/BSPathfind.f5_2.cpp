@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b388f0
+// @f4 0x142b388f0  bspathfinding/BSPathfind.cpp:52
 namespace ns_init_fFindClosestEdgesRadius {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -40,7 +40,7 @@ void InitINISetting_fFindClosestEdgesRadius_BSPathing()
 }
 }   // namespace ns_init_fFindClosestEdgesRadius
 
-// @f4 0x142b38960
+// @f4 0x142b38960  bspathfinding/BSPathfind.cpp:60
 namespace ns_init_fLedgeJumpHeightBufferSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -70,7 +70,7 @@ int init_fLedgeJumpHeightBufferSC()
 }
 }   // namespace ns_init_fLedgeJumpHeightBufferSC
 
-// @f4 0x142b389f0
+// @f4 0x142b389f0  bspathfinding/BSPathfind.cpp:53
 namespace ns_init_fPseudoSweptSegmentMinObstacleWidth {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -100,7 +100,7 @@ int init_fPseudoSweptSegmentMinObstacleWidth()
 }
 }   // namespace ns_init_fPseudoSweptSegmentMinObstacleWidth
 
-// @f4 0x142b38aa0
+// @f4 0x142b38aa0  bspathfinding/BSPathfind.cpp:59
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -119,7 +119,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fStaticPathTangentSmoothingFactorC);
 }
 
-// @f4 0x142b38b10
+// @f4 0x142b38b10  bspathfinding/BSPathfind.cpp:70
 // src: PC_PDB_2019 0x142b38b10: fTangentMagnitudeForPathEndpoints. One definition, two functions: its dynamic initializer 0x142b38b10 and its atexit
 // destructor 0x142c01fd0.
 SettingT<INISettingCollection> fTangentMagnitudeForPathEndpoints("fTangentMagnitudeForPathEndpoints:Pathfinding", 1.0f);

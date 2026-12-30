@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x14274c550
+// @f4 0x14274c550  bsscript/BSScriptInternalVirtualMachine.cpp:4669
 // Builds the text of the object behind the context.  src: reasoned name
 struct SourceVTable {
     void* unknown[1];

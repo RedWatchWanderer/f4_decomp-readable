@@ -17,7 +17,7 @@
 #include "types/NiNode.h"
 #include "types/BGSTerrainNode.h"
 
-// @f4 0x1407c4e50
+// @f4 0x1407c4e50  shared/distantterrain/BGSTerrainNode.cpp:87
 namespace ns_BGSTerrainNode_ctor {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -130,7 +130,7 @@ BGSTerrainNode::BGSTerrainNode(BGSTerrainManager* apManager, BGSTerrainNode* apP
 }
 }   // namespace ns_BGSTerrainNode_ctor
 
-// @f4 0x1407c51b0
+// @f4 0x1407c51b0  shared/distantterrain/BGSTerrainNode.cpp:250
 namespace ns_BGSTerrainNode_Update {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -421,7 +421,7 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
 }
 }   // namespace ns_BGSTerrainNode_Update
 
-// @f4 0x1407c5470
+// @f4 0x1407c5470  shared/distantterrain/BGSTerrainNode.cpp:342
 namespace ns_BGSTerrainNode_UpdateTerrain {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -582,7 +582,7 @@ bool BGSTerrainNode::UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVis
 }
 }   // namespace ns_BGSTerrainNode_UpdateTerrain
 
-// @f4 0x1407c5600
+// @f4 0x1407c5600  shared/distantterrain/BGSTerrainNode.cpp:439
 namespace ns_BGSTerrainNode_UpdateBlocks {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -757,7 +757,7 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
 }
 }   // namespace ns_BGSTerrainNode_UpdateBlocks
 
-// @f4 0x1407c5790
+// @f4 0x1407c5790  shared/distantterrain/BGSTerrainNode.cpp:545
 namespace ns_BGSTerrainNode_UpdateTrees {
 class BGSTerrainNode;
 struct TreeEntry {
@@ -904,7 +904,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
 }
 }   // namespace ns_BGSTerrainNode_UpdateTrees
 
-// @f4 0x1407c5d30
+// @f4 0x1407c5d30  shared/distantterrain/BGSTerrainNode.cpp:144
 namespace ns_BGSTerrainNode_UnloadData {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
@@ -1010,7 +1010,7 @@ void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t aeDataToUnload)
 }
 }   // namespace ns_BGSTerrainNode_UnloadData
 
-// @f4 0x1407c65a0
+// @f4 0x1407c65a0  shared/distantterrain/BGSTerrainNode.cpp:1025
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSTerrainNode_UpdateBlockVisibility {
@@ -1123,7 +1123,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407c7bd0
+// @f4 0x1407c7bd0  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_BGSDistantObjectBlock {
 class BGSDistantObjectBlock;
 
@@ -1292,7 +1292,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Replicate_BGSDistantObjectBlock
 
-// @f4 0x1407c7cc0
+// @f4 0x1407c7cc0  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_BGSTerrainChunk {
 class BGSTerrainChunk;
 
@@ -1461,28 +1461,28 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Replicate_BGSTerrainChunk
 
-// @f4 0x142a67860
+// @f4 0x142a67860  shared/distantterrain/BGSTerrainNode.cpp:63
 namespace ns_init_bEnableCrossfading {
 // src: PC_PDB_2019 0x142a67860: bEnableCrossfading. One definition, two functions: its dynamic initializer 0x142a67860 and its atexit
 // destructor 0x142bbeef0.
 SettingT<INISettingCollection> bEnableCrossfading("bEnableCrossfading:TerrainManager", true);
 }   // namespace ns_init_bEnableCrossfading
 
-// @f4 0x142a678c0
+// @f4 0x142a678c0  shared/distantterrain/BGSTerrainNode.cpp:60
 namespace ns_init_bKeepLowDetailTerrain {
 // src: PC_PDB_2019 0x142a678c0: bKeepLowDetailTerrain. One definition, two functions: its dynamic initializer 0x142a678c0 and its atexit
 // destructor 0x142bbef30.
 SettingT<INISettingCollection> bKeepLowDetailTerrain("bKeepLowDetailTerrain:TerrainManager", true);
 }   // namespace ns_init_bKeepLowDetailTerrain
 
-// @f4 0x142a67c30
+// @f4 0x142a67c30  shared/distantterrain/BGSTerrainNode.cpp:68
 namespace ns_init_uLockedObjectMapLOD {
 // src: PC_PDB_2019 0x142a67c30: uLockedObjectMapLOD. One definition, two functions: its dynamic initializer 0x142a67c30 and its atexit
 // destructor 0x142bbf130.
 SettingT<INISettingCollection> uLockedObjectMapLOD("uLockedObjectMapLOD:MapMenu", 16u);
 }   // namespace ns_init_uLockedObjectMapLOD
 
-// @f4 0x142a67c90
+// @f4 0x142a67c90  shared/distantterrain/BGSTerrainNode.cpp:67
 // src: PC_PDB_2019 0x142a67c90: uLockedTerrainLOD. One definition, two functions: its dynamic initializer 0x142a67c90 and its atexit
 // destructor 0x142bbf170.
 SettingT<INISettingCollection> uLockedTerrainLOD("uLockedTerrainLOD:MapMenu", 32u);

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiColorKey.h"
 
-// @f4 0x141c1e750
+// @f4 0x141c1e750  gamebryo/corelibs/nianimation/NiColorData.cpp:104
 namespace ns_NiColorData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -76,7 +76,7 @@ NiObject* NiColorData::CreateObject()
 }
 }   // namespace ns_NiColorData_CreateObject
 
-// @f4 0x141c1e810
+// @f4 0x141c1e810  gamebryo/corelibs/nianimation/NiColorData.cpp:24
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiColorData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();

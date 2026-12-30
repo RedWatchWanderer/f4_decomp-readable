@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x141ba84d0
+// @f4 0x141ba84d0  gamebryo/corelibs/nimain/NiPointLight.cpp:38
 namespace ns_NiPointLight_CopyMembers {
 extern "C" void NiLight_CopyMembers(void* self, void* other);
 
@@ -30,7 +30,7 @@ extern "C" void NiPointLight_CopyMembers(NiPointLight* self, NiPointLight* pDest
 }
 }   // namespace ns_NiPointLight_CopyMembers
 
-// @f4 0x141ba8520
+// @f4 0x141ba8520  gamebryo/corelibs/nimain/NiPointLight.cpp:57
 namespace ns_NiPointLight_LoadBinary {
 // The scene-side accumulator stored in the lighting context at +0x398.  src: RTTI (vtable, count at +0x08)
 struct NiBinaryStream
@@ -241,7 +241,7 @@ void NiPointLight_AppendParameters(NiPointLight* self, NiStream* stream)
 }
 }   // namespace ns_NiPointLight_LoadBinary
 
-// @f4 0x141ba85c0
+// @f4 0x141ba85c0  gamebryo/corelibs/nimain/NiPointLight.cpp:66
 void NiLight_LinkObject();
 
 void NiPointLight_LinkObject(void)
@@ -250,7 +250,7 @@ void NiPointLight_LinkObject(void)
     return;
 }
 
-// @f4 0x141ba85d0
+// @f4 0x141ba85d0  gamebryo/corelibs/nimain/NiPointLight.cpp:74
 void NiLight_RegisterStreamables();
 
 void NiPointLight_RegisterStreamables(void)
@@ -259,7 +259,7 @@ void NiPointLight_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141ba85e0
+// @f4 0x141ba85e0  gamebryo/corelibs/nimain/NiPointLight.cpp:82
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -361,7 +361,7 @@ void SaveBinary(NiPointLightStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value178);
 }
 
-// @f4 0x141ba86f0
+// @f4 0x141ba86f0  gamebryo/corelibs/nimain/NiPointLight.cpp:54
 namespace ns_NiPointLight_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -455,7 +455,7 @@ NiPointLight* NiPointLight_CreateObject()
 }
 }   // namespace ns_NiPointLight_CreateObject
 
-// @f4 0x141ba87c0
+// @f4 0x141ba87c0  gamebryo/corelibs/nimain/NiPointLight.cpp:26
 namespace ns_NiPointLight_ctor {
 struct NiPointLight
 {
@@ -500,7 +500,7 @@ void* NiPointLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141ba8890
+// @f4 0x141ba8890  gamebryo/corelibs/nimain/NiPointLight.h:30
 namespace ns_NiPointLight_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPointLight_ms_RTTI;
@@ -517,7 +517,7 @@ const NiRTTI* NiPointLight::GetRTTI() const
 }
 }   // namespace ns_NiPointLight_GetRTTI
 
-// @f4 0x142aeee20
+// @f4 0x142aeee20  gamebryo/corelibs/nimain/NiPointLight.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPointLight_ms_RTTI;

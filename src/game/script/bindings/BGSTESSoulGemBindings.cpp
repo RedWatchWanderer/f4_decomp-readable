@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x14144d400
+// @f4 0x14144d400  game/script/bindings/BGSTESSoulGemBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESSoulGemTypeToScript(Holder* holder)
     holder->sink->Report(54, "SoulGem");
 }
 
-// @f4 0x142adcea0
+// @f4 0x142adcea0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESSoulGemBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESSoulGemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESSoulGemBindings
 
-// @f4 0x142adced0
+// @f4 0x142adced0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESSoulGemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESSoulGemBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESSoulGemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESSoulGemBindings
 
-// @f4 0x142adcf00
+// @f4 0x142adcf00  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESSoulGemBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESSoulGemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESSoulGemBindings
 
-// @f4 0x142adcf30
+// @f4 0x142adcf30  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESSoulGemBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESSoulGemBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESSoulGemBindings);
 }
 
-// @f4 0x142adcf60
+// @f4 0x142adcf60  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESSoulGemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESSoulGemBindings[];

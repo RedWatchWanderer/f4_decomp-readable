@@ -19,7 +19,7 @@
 #include "types/NiRTTI.h"
 #include "types/Sky.h"
 
-// @f4 0x140d55d60
+// @f4 0x140d55d60  game/misc/SceneGraph.cpp:44
 namespace ns_SceneGraph_ctor {
 uint64_t BSSceneGraph_ctor();
 uint64_t BSShaderUtil_SetCameraFOV_BSSceneGraph(uint64_t, float, uint8_t, uint32_t, uint8_t);
@@ -39,7 +39,7 @@ uint64_t SceneGraph_ctor(uint64_t self)
 }
 }   // namespace ns_SceneGraph_ctor
 
-// @f4 0x140d55e40
+// @f4 0x140d55e40  game/misc/SceneGraph.cpp:71
 
 
 // BSSceneGraph::GetNearDistance // src: PDB 1.10.155
@@ -55,7 +55,7 @@ float SceneGraph::GetNearDistance()
 }
 
 
-// @f4 0x140d55e60
+// @f4 0x140d55e60  game/misc/SceneGraph.cpp:103
 namespace ns_SceneGraph_GetFarDistance {
 class TESObjectCELL
 {
@@ -146,7 +146,7 @@ float SceneGraph::GetFarDistance()
 }
 }   // namespace ns_SceneGraph_GetFarDistance
 
-// @f4 0x140d55f70
+// @f4 0x140d55f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SceneGraph_lambda_5c167222_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -159,7 +159,7 @@ bool SceneGraph_lambda_5c167222_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_SceneGraph_lambda_5c167222_operator_call
 
-// @f4 0x140d55ff0
+// @f4 0x140d55ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SceneGraph_lambda_37f96fc0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -172,7 +172,7 @@ bool SceneGraph_lambda_37f96fc0_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_SceneGraph_lambda_37f96fc0_operator_call
 
-// @f4 0x140d56080
+// @f4 0x140d56080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SceneGraph_lambda_384c81f9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -199,7 +199,7 @@ bool SceneGraph_lambda_384c81f9_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_SceneGraph_lambda_384c81f9_operator_call
 
-// @f4 0x140d560d0
+// @f4 0x140d560d0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -217,7 +217,7 @@ bool SceneGraph_lambda_384c81f9_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140d56150
+// @f4 0x140d56150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SceneGraph_lambda_e0ef25c5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -230,7 +230,7 @@ bool SceneGraph_lambda_e0ef25c5_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SceneGraph_lambda_e0ef25c5_operator_call
 
-// @f4 0x140d56170
+// @f4 0x140d56170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SceneGraph_lambda_e0ef25c5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -274,7 +274,7 @@ void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
 }
 }   // namespace ns_SceneGraph_scalar_deleting_dtor
 
-// @f4 0x140d56240
+// @f4 0x140d56240  game/misc/SceneGraph.h:44
 extern const NiRTTI SceneGraph_ms_RTTI;
 
 
@@ -284,7 +284,7 @@ const NiRTTI* SceneGraph::GetRTTI() const
     return &SceneGraph_ms_RTTI;
 }
 
-// @f4 0x142aa38d0
+// @f4 0x142aa38d0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph();
@@ -304,7 +304,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneG
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph
 
-// @f4 0x142aa3900
+// @f4 0x142aa3900  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -313,7 +313,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa3910
+// @f4 0x142aa3910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
@@ -325,7 +325,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph
 
-// @f4 0x142aa3920
+// @f4 0x142aa3920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
@@ -337,7 +337,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGr
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph
 
-// @f4 0x142aa3930
+// @f4 0x142aa3930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
@@ -349,7 +349,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph
 
-// @f4 0x142aa3940
+// @f4 0x142aa3940  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph();
 void atexit_atonexit(void (*cleanup)());
 
@@ -359,7 +359,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph);
 }
 
-// @f4 0x142aa3950
+// @f4 0x142aa3950  game/misc/SceneGraph.cpp:31
 namespace ns_init_SceneGraph_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
@@ -374,7 +374,7 @@ void RegisterType_SceneGraph()
 }
 }   // namespace ns_init_SceneGraph_ms_RTTI
 
-// @f4 0x142aa3970
+// @f4 0x142aa3970  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SceneGraph {
 extern unsigned char EmptyIdentifierSC_SceneGraph[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);

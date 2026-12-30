@@ -16,7 +16,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x1422e5860
+// @f4 0x1422e5860  bsmenu/BSScaleformImageLoader.cpp:65
 namespace ns_BSScaleformImageLoader_ctor {
 // src: PC_PDB_2019 0x1422e5860 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -65,7 +65,7 @@ BSScaleformImageLoader::BSScaleformImageLoader(Scaleform::Render::TextureManager
 }
 }   // namespace ns_BSScaleformImageLoader_ctor
 
-// @f4 0x1422e58a0
+// @f4 0x1422e58a0  bsmenu/BSScaleformImageLoader.cpp:70
 namespace ns_BSScaleformImageLoader_dtor {
 extern void* BSScaleformImageLoader_vftable;
 extern void* Scaleform_GFx_State_vftable;
@@ -97,7 +97,7 @@ void BSScaleformImageLoader_dtor(BSScaleformImageLoader* object)
 }
 }   // namespace ns_BSScaleformImageLoader_dtor
 
-// @f4 0x1422e5ab0
+// @f4 0x1422e5ab0  bsmenu/BSScaleformImageLoader.cpp:98
 struct GlobalState {
     uint8_t unk000[0x1e0];
     uint32_t unk1e0;
@@ -114,7 +114,7 @@ uint32_t BSScaleformImageLoader_CreateImage()
     return 0;
 }
 
-// @f4 0x1422e5ad0
+// @f4 0x1422e5ad0  bsmenu/BSScaleformImageLoader.cpp:115
 namespace ns_BSScaleformImageLoader_AddTexture {
 class NiObjectNET : public NiObject
 {
@@ -515,7 +515,7 @@ bool BSScaleformImageLoader::AddTexture(BSScaleformExternalTexture& arTexture)
 }
 }   // namespace ns_BSScaleformImageLoader_AddTexture
 
-// @f4 0x1422e5fb0
+// @f4 0x1422e5fb0  bscore/BSTScatterTable.h:606
 extern "C" {
 void __fastcall Scaleform_RefCountImpl_Release(void*);
 }
@@ -584,7 +584,7 @@ bool RmScatterTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const 
     return removed;
 }
 
-// @f4 0x1422e60b0
+// @f4 0x1422e60b0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader {
 namespace Scaleform { namespace Render { class Texture; } }
 class NiTexture;
@@ -689,7 +689,7 @@ bool BSTScatterTableKernel<TextureTraits>::GetAt<BSScaleformImageLoader::Texture
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader
 
-// @f4 0x1422e6160
+// @f4 0x1422e6160  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSScaleformImageLoader {
 struct Entry {
     unsigned int key;       // +0
@@ -755,7 +755,7 @@ void BSTScatterTableBase_KillTable_BSScaleformImageLoader(Table* self, void (*aF
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScaleformImageLoader
 
-// @f4 0x1422e6240
+// @f4 0x1422e6240  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor {
 extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
@@ -853,7 +853,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor
 
-// @f4 0x1422e63e0
+// @f4 0x1422e63e0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel {
 struct Context {
     uint64_t unk00;
@@ -882,7 +882,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTS
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableKernel
 
-// @f4 0x1422e6510
+// @f4 0x1422e6510  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader {
 struct Object;
 struct Object2;
@@ -925,7 +925,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader(Object2* apArg
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScaleformImageLoader
 
-// @f4 0x1422e6560
+// @f4 0x1422e6560  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSScaleformImageLoader {
 // src: PC_PDB_2019 0x1422e6560
 // BSTScatterTableEntry<unsigned int, BSScaleformImageLoader::TextureEntry,
@@ -988,7 +988,7 @@ template BSTScatterTableEntry<unsigned int, TextureEntry, BSTScatterTableDefault
 	                     const unsigned int&, const TextureEntry&);
 }   // namespace ns_BSTScatterTableEntry_ctor_BSScaleformImageLoader
 
-// @f4 0x1422e65f0
+// @f4 0x1422e65f0  Scaleform/src/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_ctor {
 extern void Scaleform_RefCountImpl_AddRef(void* obj);
 
@@ -1056,7 +1056,7 @@ void* BSScaleformImageLoader_TextureEntry_ctor(Object2* apArg1, TextureEntry* ap
 }
 }   // namespace ns_BSScaleformImageLoader_TextureEntry_ctor
 
-// @f4 0x1422e66c0
+// @f4 0x1422e66c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSScaleformImageLoader {
 extern char MemoryManager_Instance_cbuffer[];      // cbuffer
 extern uint32_t MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -1168,7 +1168,7 @@ BSTScatterTableBase<TextureEntryTraits>::~BSTScatterTableBase()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSScaleformImageLoader
 
-// @f4 0x1422e67f0
+// @f4 0x1422e67f0  Scaleform/src/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader {
 struct Object;
 struct Object2;
@@ -1201,7 +1201,7 @@ void* Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoa
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader
 
-// @f4 0x1422e6830
+// @f4 0x1422e6830  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Texture_operator_assign_BSScaleformImageLoader_2 {
 struct Object;
 
@@ -1360,7 +1360,7 @@ void* BSScaleformImageLoader_scalar_deleting_dtor(BSScaleformImageLoader* apArg1
 }
 }   // namespace ns_BSScaleformImageLoader_scalar_deleting_dtor
 
-// @f4 0x1422e69c0
+// @f4 0x1422e69c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1377,7 +1377,7 @@ void BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader(uint64_t self,
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader
 
-// @f4 0x1422e6a10
+// @f4 0x1422e6a10  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader {
 struct RefCounted;
 
@@ -1411,7 +1411,7 @@ void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(Entry* apEntry,
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader
 
-// @f4 0x1422e6a70
+// @f4 0x1422e6a70  bscore/BSTScatterTable.h:1666
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1426,7 +1426,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSScaleformImageLoader(void* apArg1
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
 }
 
-// @f4 0x1422e6ad0
+// @f4 0x1422e6ad0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSScaleformImageLoader {
 // bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSScaleformImageLoader::TextureEntry, BSTDefaultScatterTable<...> > >::GetAt(
 //     unsigned int const& aKey, BSScaleformImageLoader::TextureEntry& aValue) const
@@ -1459,7 +1459,7 @@ bool HashMap::BSTHashMapBase_GetAt_BSScaleformImageLoader(const unsigned int& aK
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSScaleformImageLoader
 
-// @f4 0x1422e6b30
+// @f4 0x1422e6b30  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader_2 {
 class BSScaleformImageLoader
 {
@@ -1524,7 +1524,7 @@ const BSTScatterTableKernel<TexTraits>::Entry* BSTScatterTableKernel<TexTraits>:
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScaleformImageLoader_2
 
-// @f4 0x1422e6b90
+// @f4 0x1422e6b90  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader {
 extern void BSCRC32_GenerateCRC_2(uint64_t, uint64_t, uint64_t);
 extern void BSTScatterTableKernel_GetAt_BSScaleformImageLoader(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1539,7 +1539,7 @@ void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t self,uint32_t 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader
 
-// @f4 0x1422e6be0
+// @f4 0x1422e6be0  Scaleform/src/gfx/GFx_ImageCreator.h:161
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1550,7 +1550,7 @@ int BGSActionData::Scaleform_GFx_ImageCreator_GetBindKey() {
     return 0;
 }
 
-// @f4 0x1422e6bf0
+// @f4 0x1422e6bf0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader {
 class ScatterTable
 {
@@ -1588,27 +1588,27 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BSScaleform
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScaleformImageLoader
 
-// @f4 0x1422e6cd0
+// @f4 0x1422e6cd0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSScaleformImageLoader()
 {
 }
 
-// @f4 0x1422e6ce0
+// @f4 0x1422e6ce0  bscore/BSTScatterTable.h:1615
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSScaleformImageLoader(void* object)
 {
     return object;
 }
 
-// @f4 0x1422e6cf0
+// @f4 0x1422e6cf0  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSScaleformImageLoader(void* object)
 {
     return object;
 }
 
-// @f4 0x1422e6d00
+// @f4 0x1422e6d00  bsmenu/BSScaleformExternalTexture.h:47
 struct BSScaleformExternalTexture
 {
     uint8_t unk00[0x8];
@@ -1622,7 +1622,7 @@ uint32_t BSScaleformExternalTexture::QRenderTarget() const
     return uiRenderTarget;
 }
 
-// @f4 0x1422e6d10
+// @f4 0x1422e6d10  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader {
 extern char BSTScatterTableKernel_deadbeef_BSScaleformImageLoader;
 
@@ -1638,7 +1638,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader
 
-// @f4 0x1422e6d20
+// @f4 0x1422e6d20  bscore/BSTScatterTable.h:1616
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSScaleformImageLoader(void* self)
@@ -1646,7 +1646,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSScaleformImageLoader(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x1422e6d30
+// @f4 0x1422e6d30  bscore/BSTScatterTable.h:78
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableEntry_QValue_BSScaleformImageLoader(void* self)
@@ -1654,7 +1654,7 @@ void* BSTScatterTableEntry_QValue_BSScaleformImageLoader(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x1422e6d40
+// @f4 0x1422e6d40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScaleformImageLoader {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1733,7 +1733,7 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScaleformImageLoader
 
-// @f4 0x1422e6e50
+// @f4 0x1422e6e50  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BSScaleformImageLoader {
 struct UnkMap
 {
@@ -1763,7 +1763,7 @@ bool BSTHashMapBase_Remove_BSScaleformImageLoader(UnkOwner* a_this, const uint32
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSScaleformImageLoader
 
-// @f4 0x1422e6ea0
+// @f4 0x1422e6ea0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSScaleformImageLoader {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSScaleformImageLoader(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -1774,7 +1774,7 @@ uintptr_t BSTScatterTableKernel_Remove_BSScaleformImageLoader(void* self, void* 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSScaleformImageLoader
 
-// @f4 0x1422e6ec0
+// @f4 0x1422e6ec0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader {
 struct TableEntry;
 struct KeyTable {
@@ -1797,7 +1797,7 @@ bool KeyTable::BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader(const uint3
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScaleformImageLoader
 
-// @f4 0x1422e6f20
+// @f4 0x1422e6f20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint32_t key;
@@ -1853,7 +1853,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator
 
-// @f4 0x1422e7070
+// @f4 0x1422e7070  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSScaleformImageLoader(HashMap* map);
@@ -1875,7 +1875,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTS
     }
 }
 
-// @f4 0x1422e7110
+// @f4 0x1422e7110  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
@@ -1909,7 +1909,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader(
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSScaleformImageLoader
 
-// @f4 0x1422e7160
+// @f4 0x1422e7160  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_BSScaleformImageLoader {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);

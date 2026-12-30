@@ -87,7 +87,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/ENUM_LOD_MULT.h"
 
-// @f4 0x1409cb090
+// @f4 0x1409cb090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -107,7 +107,7 @@ bool PowerArmor_lambda_3917b636_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_PowerArmor_lambda_3917b636_operator_call
 
-// @f4 0x1409cb0e0
+// @f4 0x1409cb0e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -134,7 +134,7 @@ bool PowerArmor_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_PowerArmor_lambda_4b841932_operator_call
 
-// @f4 0x1409cb150
+// @f4 0x1409cb150  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -159,7 +159,7 @@ int PowerArmor_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     return true;
 }
 
-// @f4 0x1409cb1b0
+// @f4 0x1409cb1b0  bsmain/Setting.h:728
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -188,7 +188,7 @@ uint32_t PowerArmor_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, voi
     return 1;
 }
 
-// @f4 0x1409cb2b0
+// @f4 0x1409cb2b0  game/ai/PowerArmor.cpp:1145
 namespace ns_PowerArmor_ReferenceHasBattery {
 void* PowerArmor_GetBatteryKeyword(void*);
 uint32_t TESObjectREFR_GetKeywordItemCount(void*, void*, int, int, int64_t);
@@ -199,7 +199,7 @@ bool PowerArmor_ReferenceHasBattery(void* arRef)
 }
 }   // namespace ns_PowerArmor_ReferenceHasBattery
 
-// @f4 0x1409cb2f0
+// @f4 0x1409cb2f0  game/ai/PowerArmor.cpp:1314
 namespace ns_PowerArmor_IsPowerArmorBattery {
 // src: reasoned name unknown; kept as the placeholder.
 // True when a form of one of three types carries the keyword PowerArmor_GetBatteryKeyword returns.
@@ -240,7 +240,7 @@ bool PowerArmor_IsPowerArmorBattery(Form* apItemData)
 }
 }   // namespace ns_PowerArmor_IsPowerArmorBattery
 
-// @f4 0x1409cb3b0
+// @f4 0x1409cb3b0  game/ai/PowerArmor.cpp:1154
 namespace ns_PowerArmor_GetArmorFurnitureHandle {
 // src: modding community (ObjectRefHandle: a 32-bit handle to a reference).
 struct RefHandleValue {
@@ -268,7 +268,7 @@ RefHandleValue* PowerArmor_GetArmorFurnitureHandle(RefHandleValue* handle, Handl
 }
 }   // namespace ns_PowerArmor_GetArmorFurnitureHandle
 
-// @f4 0x1409cb710
+// @f4 0x1409cb710  game/ai/PowerArmor.cpp:1110
 namespace ns_PowerArmor_GetInternalBodyPartForDamage {
 // addr: 0x1409cb710
 // src: public symbol PowerArmor::GetInternalBodyPartForDamage(apActor, apBodyPart)
@@ -330,7 +330,7 @@ BodyPart* PowerArmor_GetInternalBodyPartForDamage(Actor* apActor, BGSBodyPart* a
 }
 }   // namespace ns_PowerArmor_GetInternalBodyPartForDamage
 
-// @f4 0x1409cb7a0
+// @f4 0x1409cb7a0  game/ai/PowerArmor.cpp:493
 namespace ns_PowerArmor_GetInternalHeadCondition {
 extern "C" void* TESRace_GetBodyPartData(void* self);
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int flag);
@@ -351,7 +351,7 @@ extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& arActor)
 }
 }   // namespace ns_PowerArmor_GetInternalHeadCondition
 
-// @f4 0x1409cb800
+// @f4 0x1409cb800  game/ai/PowerArmor.cpp:1452
 namespace ns_PowerArmor_DrainPlayerBattery {
 struct ActorValueInfo;
 
@@ -416,7 +416,7 @@ void PowerArmor::DrainPlayerBattery(float afAmountToDrain)
 }
 }   // namespace ns_PowerArmor_DrainPlayerBattery
 
-// @f4 0x1409cbe90
+// @f4 0x1409cbe90  game/ai/PowerArmor.cpp:1596
 namespace ns_PowerArmor_HandleAddWornItem {
 extern "C" void* GetPowerArmorConditionProtectedByArmor(void* arg);
 extern "C" void* ExtraDataList_GetInstanceData(void* arg);
@@ -577,7 +577,7 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arA
 }
 }   // namespace ns_PowerArmor_HandleAddWornItem
 
-// @f4 0x1409cc610
+// @f4 0x1409cc610  game/ai/PowerArmor.cpp:1614
 namespace ns_PowerArmor_HandleUnequipArmor {
 class ActorValueInfo;  // src: RTTI
 
@@ -634,7 +634,7 @@ void Actor::PowerArmor_HandleUnequipArmor(TESObjectARMO* arArmor)
 }
 }   // namespace ns_PowerArmor_HandleUnequipArmor
 
-// @f4 0x1409cc7d0
+// @f4 0x1409cc7d0  game/ai/PowerArmor.cpp:1663
 namespace ns_PowerArmor_HandleLeaveHigh {
 class BSHandleRefObject {
 public:
@@ -784,7 +784,7 @@ void PowerArmor::HandleLeaveHigh(Actor &arWearer, PROCESS_TYPE aNewProcessType) 
 }
 }   // namespace ns_PowerArmor_HandleLeaveHigh
 
-// @f4 0x1409ccb90
+// @f4 0x1409ccb90  game/ai/PowerArmor.cpp:1195
 namespace ns_PowerArmor_IsExitLocationClear {
 class TESWorldSpace
 {
@@ -1043,7 +1043,7 @@ bool PowerArmor::IsExitLocationClear(const Actor& arActor, TESObjectREFR** appHi
 }
 }   // namespace ns_PowerArmor_IsExitLocationClear
 
-// @f4 0x1409ccdd0
+// @f4 0x1409ccdd0  game/ai/PowerArmor.cpp:1267
 namespace ns_PowerArmor_IsLimbCoveredByPowerArmor {
 class Actor;
 class ActorValueInfo;
@@ -1116,7 +1116,7 @@ bool PowerArmor::IsLimbCoveredByPowerArmor(const Actor& arActor, const BGSBodyPa
 }
 }   // namespace ns_PowerArmor_IsLimbCoveredByPowerArmor
 
-// @f4 0x1409cce80
+// @f4 0x1409cce80  game/ai/PowerArmor.cpp:2401
 namespace ns_PowerArmor_InitiatePowerArmorEnter {
 class Actor;
 class TESObjectREFR;
@@ -1227,7 +1227,7 @@ void InitiatePowerArmorEnter(Actor& arWearer, TESObjectREFR& arArmorFurniture, b
 } // namespace PowerArmor
 }   // namespace ns_PowerArmor_InitiatePowerArmorEnter
 
-// @f4 0x1409cdf90
+// @f4 0x1409cdf90  game/ai/PowerArmor.cpp:1097
 namespace ns_PowerArmor_PlaySoundAtPlayer {
 struct BGSSoundDescriptorForm;
 struct PlayerCharacter;
@@ -1425,7 +1425,7 @@ void PowerArmor_PlaySoundAtPlayer(BGSSoundDescriptorForm* apArg1)
 }
 }   // namespace ns_PowerArmor_PlaySoundAtPlayer
 
-// @f4 0x1409ce320
+// @f4 0x1409ce320  game/ai/PowerArmor.cpp:3074
 namespace ns_PowerArmor_ResetActorInPowerArmor {
 class BSHandleRefObject {
 public:
@@ -1783,7 +1783,7 @@ void ResetActorInPowerArmor(Actor &arWearer, bool abRemoveItems) {
 } // namespace PowerArmor
 }   // namespace ns_PowerArmor_ResetActorInPowerArmor
 
-// @f4 0x1409cf550
+// @f4 0x1409cf550  game/ai/PowerArmor.cpp:2909
 void PowerArmor_SyncFurnitureVisualsToInventory(void*, int, int, int);
 
 void PowerArmor_HandleFurniture3DLoad(void* apArg1)
@@ -1791,7 +1791,7 @@ void PowerArmor_HandleFurniture3DLoad(void* apArg1)
     PowerArmor_SyncFurnitureVisualsToInventory(apArg1, 0, 0, 0);
 }
 
-// @f4 0x1409cfa00
+// @f4 0x1409cfa00  game/ai/PowerArmor.cpp:610
 namespace ns_PowerArmor_GetMobilityCrippled {
 struct ReferenceNode;
 
@@ -1842,7 +1842,7 @@ bool Actor::PowerArmor_GetMobilityCrippled()
 }
 }   // namespace ns_PowerArmor_GetMobilityCrippled
 
-// @f4 0x1409d03b0
+// @f4 0x1409d03b0  game/ai/AIProcess.h:1380
 namespace ns_PowerArmor_lambda_3e8e006e_operator_call {
 class VisitedItem;
 
@@ -1856,7 +1856,7 @@ uint32_t PowerArmor_lambda_3e8e006e_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_PowerArmor_lambda_3e8e006e_operator_call
 
-// @f4 0x1409d03e0
+// @f4 0x1409d03e0  game/ai/AIProcess.h:1395
 namespace ns_PowerArmor_lambda_bce2b7a5_operator_call {
 class VisitedItem;
 
@@ -1870,7 +1870,7 @@ uint32_t PowerArmor_lambda_bce2b7a5_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_PowerArmor_lambda_bce2b7a5_operator_call
 
-// @f4 0x1409d0430
+// @f4 0x1409d0430  game/ai/PowerArmor.cpp:113
 namespace ns_PowerArmor_ResetModLimbConditionActorValues {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t pModLimbConditionActorValuesA;
@@ -1897,7 +1897,7 @@ extern "C" void PowerArmor_ResetModLimbConditionActorValues()
 }
 }   // namespace ns_PowerArmor_ResetModLimbConditionActorValues
 
-// @f4 0x1409d04c0
+// @f4 0x1409d04c0  game/ai/PowerArmor.cpp:162
 namespace ns_CompareObjectFormTypes {
 // Match test for the inventory search of the power armor code: the same form, or two forms of the same type.
 bool CompareObjectFormTypes(const TESForm* apObj1, const TESForm* apObj2)
@@ -1906,7 +1906,7 @@ bool CompareObjectFormTypes(const TESForm* apObj1, const TESForm* apObj2)
 }
 }   // namespace ns_CompareObjectFormTypes
 
-// @f4 0x1409d04f0
+// @f4 0x1409d04f0  game/ai/PowerArmor.cpp:165
 namespace ns_CompareObjects {
 // Same code as 0x14042f280 (matched). Original name unknown.
 bool CompareObjects(const void* apObj1, const void* apObj2)
@@ -1915,7 +1915,7 @@ bool CompareObjects(const void* apObj1, const void* apObj2)
 }
 }   // namespace ns_CompareObjects
 
-// @f4 0x1409d0500
+// @f4 0x1409d0500  game/ai/PowerArmor.cpp:174
 namespace ns_GetArmorDamageResistance {
 
 namespace BGSTypedFormValuePair
@@ -2029,7 +2029,7 @@ float GetArmorDamageResistance(const HitData& arHitData, TESObjectARMO& arArmorO
 }
 }   // namespace ns_GetArmorDamageResistance
 
-// @f4 0x1409d05b0
+// @f4 0x1409d05b0  game/ai/PowerArmor.cpp:196
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -2044,7 +2044,7 @@ PairB220* PowerArmor_lambda_df568f18_ctor(PairB220* self, void* first, void* sec
     return self;
 }
 
-// @f4 0x1409d0640
+// @f4 0x1409d0640  game/ai/PowerArmor.cpp:184
 class StandIn {
 public:
     void* ptr1;
@@ -2061,7 +2061,7 @@ void* PowerArmor_lambda_f1e13723_ctor(void* rcx, void* rdx, void* r8, void* r9)
     return rcx;
 }
 
-// @f4 0x1409d0660
+// @f4 0x1409d0660  game/ai/PowerArmor.cpp:184
 // src: reasoned name. A visitor adding a count to a float total when it meets the wanted object.
 struct CountAdder {
     void** wanted;  // 00
@@ -2080,7 +2080,7 @@ bool PowerArmor_lambda_f1e13723_operator_call(CountAdder* adder, void* object, u
     return *adder->found == false;
 }
 
-// @f4 0x1409d0ae0
+// @f4 0x1409d0ae0  game/ai/PowerArmor.cpp:257
 namespace ns_PowerArmor_lambda_e1854635_operator_call {
 struct BGSKeywordForm
 {
@@ -2152,7 +2152,7 @@ exit_fn:
 }
 }   // namespace ns_PowerArmor_lambda_e1854635_operator_call
 
-// @f4 0x1409d1130
+// @f4 0x1409d1130  game/ai/PowerArmor.cpp:392
 namespace ns_PowerArmor_lambda_24d552ec_operator_call {
 typedef unsigned char (*Callback)(__int64, __int64, int);
 __int64 PowerArmor_GetArmorKeyword(__int64, __int64, int);
@@ -2189,7 +2189,7 @@ int PowerArmor_lambda_24d552ec_operator_call(__int64 obj, __int64 arEquippedItem
 }
 }   // namespace ns_PowerArmor_lambda_24d552ec_operator_call
 
-// @f4 0x1409d13d0
+// @f4 0x1409d13d0  game/ai/PowerArmor.cpp:438
 class LinkedObject;
 class ComputedValue;
 
@@ -2209,7 +2209,7 @@ void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
     return ExtraDataList_SetPowerArmorRace(owner->linked, value);
 }
 
-// @f4 0x1409d1400
+// @f4 0x1409d1400  game/ai/PowerArmor.cpp:448
 namespace ns_PowerArmor_GetFirstRequiredItem {
 // src: PC_PDB_2019 0x1409d1400
 
@@ -2275,10 +2275,10 @@ TESForm* PowerArmor::GetFirstRequiredItem(BGSConstructibleObject& arConstructObj
 }
 }   // namespace ns_PowerArmor_GetFirstRequiredItem
 
-// @f4 0x1409d1440
+// @f4 0x1409d1440  game/ai/PowerArmor.cpp:454
 void* PowerArmor_lambda_0b2ee2bb_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1409d1450
+// @f4 0x1409d1450  game/ai/PowerArmor.cpp:451
 // src: reasoned name. Stores the value through the held pointer and returns 0.
 uint32_t PowerArmor_lambda_0b2ee2bb_operator_call(void*** holder, void* value)
 {
@@ -2286,7 +2286,7 @@ uint32_t PowerArmor_lambda_0b2ee2bb_operator_call(void*** holder, void* value)
     return 0;
 }
 
-// @f4 0x1409d1460
+// @f4 0x1409d1460  game/ai/PowerArmor.cpp:463
 namespace ns_PowerArmor_GetItemRequiredToConstructMod {
 class TESForm {
 public: unsigned char base[0x10];unsigned int flags,formID;unsigned short unknown;unsigned char formType;unsigned char reserved[5];
@@ -2327,7 +2327,7 @@ TESBoundObject* GetItemRequiredToConstructMod(const BGSMod::Attachment::Mod& arM
 }
 }   // namespace ns_PowerArmor_GetItemRequiredToConstructMod
 
-// @f4 0x1409d1540
+// @f4 0x1409d1540  game/ai/PowerArmor.cpp:466
 uint64_t PowerArmor_GetFirstRequiredItem(uint64_t, uint64_t, uint64_t);
 
 struct ObservedLayout2 {
@@ -2372,7 +2372,7 @@ uint64_t PowerArmor_lambda_af355c13_operator_call(const ObservedLayout1* typed1,
     return static_cast<uint8_t>(value771 == static_cast<uint64_t>(0));
 }
 
-// @f4 0x1409d15b0
+// @f4 0x1409d15b0  game/ai/PowerArmor.cpp:551
 namespace ns_PowerArmor_lambda_2bab55ca_operator_call {
 class BGSKeywordForm
 {
@@ -2420,7 +2420,7 @@ int Collector::PowerArmor_lambda_2bab55ca_operator_call(Object* apForm)
 }
 }   // namespace ns_PowerArmor_lambda_2bab55ca_operator_call
 
-// @f4 0x1409d1680
+// @f4 0x1409d1680  game/ai/PowerArmor.cpp:562
 namespace ns_PowerArmor_lambda_0b2b5b05_operator_call {
 extern "C" void BGSKeywordForm_ForEachKeyword_lambda_310473cb(void* self, void* args);
 
@@ -2447,7 +2447,7 @@ extern "C" bool PowerArmor_lambda_0b2b5b05_operator_call(Cls* self, uint8_t* apF
 }
 }   // namespace ns_PowerArmor_lambda_0b2b5b05_operator_call
 
-// @f4 0x1409d1700
+// @f4 0x1409d1700  game/ai/PowerArmor.cpp:587
 namespace ns_PowerArmor_lambda_37cea51c_operator_call {
 struct Form;
 struct SceneObject;
@@ -2489,7 +2489,7 @@ bool PowerArmor_lambda_37cea51c_operator_call(const SceneLookup& lookup, SceneOb
 }
 }   // namespace ns_PowerArmor_lambda_37cea51c_operator_call
 
-// @f4 0x1409d1780
+// @f4 0x1409d1780  game/ai/PowerArmor.cpp:564
 namespace ns_PowerArmor_lambda_310473cb_operator_call {
 class TESForm;
 class BGSKeyword;
@@ -2519,7 +2519,7 @@ bool FindFirstMatchingKeywordFunctor::operator()(BGSKeyword* a_keyword)
 }
 }   // namespace ns_PowerArmor_lambda_310473cb_operator_call
 
-// @f4 0x1409d1800
+// @f4 0x1409d1800  game/ai/PowerArmor.cpp:589
 namespace ns_PowerArmor_lambda_0eff4c80_operator_call {
 // addr: 0x1409d1800
 // src: public symbol PC_PDB_2019 0x1409d1800
@@ -2576,7 +2576,7 @@ uint32_t PowerArmor_lambda_0eff4c80_operator_call(Lambda* self, void* apKeyword)
 }
 }   // namespace ns_PowerArmor_lambda_0eff4c80_operator_call
 
-// @f4 0x1409d18c0
+// @f4 0x1409d18c0  game/ai/PowerArmor.cpp:627
 namespace ns_PowerArmor_GetBatteryObject {
 class BSScrapArrayAllocator {
 public:
@@ -2640,7 +2640,7 @@ void* TESObjectREFR::PowerArmor_GetBatteryObject()
 }
 }   // namespace ns_PowerArmor_GetBatteryObject
 
-// @f4 0x1409d19a0
+// @f4 0x1409d19a0  game/ai/PowerArmor.cpp:658
 namespace ns_PowerArmor_RestoreBattery {
 struct ActorValueInfo;
 
@@ -2719,7 +2719,7 @@ void PowerArmor_RestoreBattery(Actor& arWearer, float afDelta)
 }
 }   // namespace ns_PowerArmor_RestoreBattery
 
-// @f4 0x1409d1a20
+// @f4 0x1409d1a20  game/ai/PowerArmor.cpp:671
 namespace ns_PowerArmor_GetInventoryObjectFirstStackExtra {
 struct Object;
 struct Entry;
@@ -2774,7 +2774,7 @@ void* PowerArmor::GetInventoryObjectFirstStackExtra(void* arRef, void* arObject)
 }
 }   // namespace ns_PowerArmor_GetInventoryObjectFirstStackExtra
 
-// @f4 0x1409d1aa0
+// @f4 0x1409d1aa0  game/ai/PowerArmor.cpp:690
 namespace ns_PowerArmor_RepositionFurnitureOnExit {
 // src: PC_PDB_2019 0x1409d1aa0
 
@@ -2914,7 +2914,7 @@ void RepositionFurnitureOnExit(Actor& arWearer, TESObjectREFR& arFurniture)
 } // namespace PowerArmor
 }   // namespace ns_PowerArmor_RepositionFurnitureOnExit
 
-// @f4 0x1409d1fb0
+// @f4 0x1409d1fb0  game/ai/PowerArmor.cpp:741
 namespace ns_PowerArmor_lambda_eaddc55d_operator_call {
 class KindVisitContext;
 
@@ -2942,7 +2942,7 @@ uint32_t PowerArmor_lambda_eaddc55d_operator_call(FormTypeVisitor* visitor, Type
 }
 }   // namespace ns_PowerArmor_lambda_eaddc55d_operator_call
 
-// @f4 0x1409d1ff0
+// @f4 0x1409d1ff0  game/ai/PowerArmor.cpp:749
 namespace ns_PowerArmor_lambda_e4c18245_operator_call {
 // The inline-buffer array's constructors and teardown.  src: traced callees
 extern "C" void BSTArrayBase_ctor(void* arrayBase);
@@ -3056,7 +3056,7 @@ int PowerArmor_lambda_e4c18245_operator_call(QuickContainerOwner* self, Transfer
 }
 }   // namespace ns_PowerArmor_lambda_e4c18245_operator_call
 
-// @f4 0x1409d20a0
+// @f4 0x1409d20a0  game/ai/PowerArmor.cpp:804
 namespace ns_PowerArmor_InitializeBatteryValue {
 // src: PC_PDB_2019 0x1409d20a0
 
@@ -3145,7 +3145,7 @@ namespace PowerArmor {
 }
 }   // namespace ns_PowerArmor_InitializeBatteryValue
 
-// @f4 0x1409d2880
+// @f4 0x1409d2880  game/ai/PowerArmor.cpp:1025
 namespace ns_PowerArmor_EventHandler_ProcessEvent_TESTriggerEnterEvent {
 struct TESForm {
     uint8_t unk00[0x1a];
@@ -3193,7 +3193,7 @@ uint32_t PowerArmor_EventHandler_ProcessEvent(void* unused, TESTriggerEnterEvent
 }
 }   // namespace ns_PowerArmor_EventHandler_ProcessEvent_TESTriggerEnterEvent
 
-// @f4 0x1409d2910
+// @f4 0x1409d2910  game/ai/PowerArmor.cpp:1038
 namespace ns_PowerArmor_EventHandler_ProcessEvent_TESTriggerLeaveEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -3307,7 +3307,7 @@ BSEventNotifyControl EventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEv
 }
 }   // namespace ns_PowerArmor_EventHandler_ProcessEvent_TESTriggerLeaveEvent
 
-// @f4 0x1409d29a0
+// @f4 0x1409d29a0  game/ai/PowerArmor.cpp:862
 namespace ns_PowerArmor_EventHandler_AddListener {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -3347,7 +3347,7 @@ void EventHandler::AddListener() {
 }
 }   // namespace ns_PowerArmor_EventHandler_AddListener
 
-// @f4 0x1409d2a20
+// @f4 0x1409d2a20  game/ai/PowerArmor.cpp:878
 namespace ns_PowerArmor_EventHandler_RemoveListener {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 extern "C" void TESObjectREFR_Events_UnregisterForHit(void* self);
@@ -3392,7 +3392,7 @@ extern "C" void PowerArmor_EventHandler_RemoveListener(EventHandler* self)
 }
 }   // namespace ns_PowerArmor_EventHandler_RemoveListener
 
-// @f4 0x1409d2aa0
+// @f4 0x1409d2aa0  game/ai/PowerArmor.cpp:897
 namespace ns_PowerArmor_ApplyDamageToBatteryItem {
 // addr: 0x1409d2aa0
 // src: public symbol PC_PDB_2019 0x1409d2aa0
@@ -3456,7 +3456,7 @@ void PowerArmor_ApplyDamageToBatteryItem(TESObjectREFR* arArmorFurniture, float 
 }
 }   // namespace ns_PowerArmor_ApplyDamageToBatteryItem
 
-// @f4 0x1409d2b50
+// @f4 0x1409d2b50  game/ai/PowerArmor.cpp:1057
 namespace ns_GetEquippedObjectExtra {
 extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void InventoryInterface_Handle_ctor_TESBoundObject(void* out, void* a, void* b);
@@ -3505,7 +3505,7 @@ extern "C" void* GetEquippedObjectExtra(void* arActor, void* arg)
 }
 }   // namespace ns_GetEquippedObjectExtra
 
-// @f4 0x1409d2bf0
+// @f4 0x1409d2bf0  game/ai/PowerArmor.cpp:1082
 namespace ns_GetEquippedObjectInstanceExtra {
 struct BSReadWriteLock
 {
@@ -3561,7 +3561,7 @@ Result* GetEquippedObjectInstanceExtra()
 }
 }   // namespace ns_GetEquippedObjectInstanceExtra
 
-// @f4 0x1409d2d80
+// @f4 0x1409d2d80  game/ai/PowerArmor.cpp:1279
 namespace ns_PowerArmor_lambda_8a9b1853_operator_call {
 extern "C" bool TESObjectARMO_Protects(void* a, void* b, uint32_t c);
 extern "C" void* BGSKeywordForm_GetFormAsKeywordForm(void* self);
@@ -3607,7 +3607,7 @@ extern "C" int PowerArmor_lambda_8a9b1853_operator_call(Cls* self, Sub** arItem)
 }
 }   // namespace ns_PowerArmor_lambda_8a9b1853_operator_call
 
-// @f4 0x1409d2e30
+// @f4 0x1409d2e30  game/ai/PowerArmor.cpp:1327
 namespace ns_LevelFurniture {
 struct Matrix { float v0; float v1; float v2; float v3; float v4; float v5; float v6; float v7; float v8; float v9; float v10; float v11; };
 struct Object { void* f00; void* f08; void* f10; void* f18; void* f20; void* f28; Matrix matrix; };
@@ -3804,7 +3804,7 @@ void LevelFurniture(TESObjectREFR* arFurniture)
 }
 }   // namespace ns_LevelFurniture
 
-// @f4 0x1409d2f10
+// @f4 0x1409d2f10  game/ai/PowerArmor.cpp:1346
 namespace ns_MoveItemToPlayerInventory {
 class TESObjectREFR;
 class TESBoundObject;
@@ -4174,7 +4174,7 @@ void MoveItemToPlayerInventory(TESObjectREFR* arFromContainerRef, TESBoundObject
 }
 }   // namespace ns_MoveItemToPlayerInventory
 
-// @f4 0x1409d3070
+// @f4 0x1409d3070  game/ai/PowerArmor.cpp:1367
 namespace ns_RemoveModGeometry_NiNode {
 struct Subject;
 struct Entry;
@@ -4217,7 +4217,7 @@ void RemoveModGeometry_NiNode(Subject* apNode, const EntryArray* arMods)
 }
 }   // namespace ns_RemoveModGeometry_NiNode
 
-// @f4 0x1409d3260
+// @f4 0x1409d3260  game/ai/PowerArmor.cpp:1376
 namespace ns_PowerArmor_lambda_0c6a0be4_operator_call {
 // src: PC_PDB_2019 0x1409d3260 (declaration types; members are read and written at byte offsets)
 
@@ -4303,7 +4303,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t self, uint64_t pobj)
 }
 }   // namespace ns_PowerArmor_lambda_0c6a0be4_operator_call
 
-// @f4 0x1409d3310
+// @f4 0x1409d3310  game/ai/PowerArmor.cpp:1404
 namespace ns_PowerArmor_lambda_e17eb040_operator_call {
 typedef uint64_t (*MemberCallback_18)(uint64_t, uint8_t);
 struct InterlockedWord4At8 {
@@ -4344,7 +4344,7 @@ uint32_t PowerArmor_lambda_e17eb040_operator_call(uint64_t self, uint64_t apNode
 }
 }   // namespace ns_PowerArmor_lambda_e17eb040_operator_call
 
-// @f4 0x1409d3390
+// @f4 0x1409d3390  game/ai/PowerArmor.cpp:1426
 namespace ns_GetModConstructedByObject {
 // src: reasoned name. What the request is given: the subject and where to put the answer.
 struct SubjectAnswerContext {
@@ -4366,7 +4366,7 @@ void* GetModConstructedByObject(void* subject)
 }
 }   // namespace ns_GetModConstructedByObject
 
-// @f4 0x1409d34a0
+// @f4 0x1409d34a0  game/ai/PowerArmor.cpp:1510
 namespace ns_PowerArmor_lambda_6471e187_operator_call {
 extern "C" void* PowerArmor_GetArmorKeyword();
 extern "C" void BGSObjectInstance_ctor_TESForm(void* out, void* self, uint32_t flags);
@@ -4404,7 +4404,7 @@ extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** arIt
 }
 }   // namespace ns_PowerArmor_lambda_6471e187_operator_call
 
-// @f4 0x1409d3590
+// @f4 0x1409d3590  game/ai/PowerArmor.cpp:1536
 namespace ns_GetPowerArmorConditionProtectedByArmor {
 typedef uint64_t (*Callback0R)(void);
 extern uint8_t pModLimbConditionActorValuesA[];
@@ -4446,7 +4446,7 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
 }
 }   // namespace ns_GetPowerArmorConditionProtectedByArmor
 
-// @f4 0x1409d3650
+// @f4 0x1409d3650  game/ai/PowerArmor.cpp:1560
 namespace ns_UnloadPowerArmorPreloadData {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -4490,7 +4490,7 @@ void UnloadPowerArmorPreloadData(Obj* arWearer) {
 }
 }   // namespace ns_UnloadPowerArmorPreloadData
 
-// @f4 0x1409d3c20
+// @f4 0x1409d3c20  game/ai/PowerArmor.cpp:1965
 namespace ns_PowerArmor_lambda_f59a42b8_operator_call {
 struct Object;
 struct Object2;
@@ -4595,7 +4595,7 @@ int PowerArmor_lambda_f59a42b8_operator_call(Object* apArg1, Object2* arFurnitur
 }
 }   // namespace ns_PowerArmor_lambda_f59a42b8_operator_call
 
-// @f4 0x1409d3d10
+// @f4 0x1409d3d10  game/ai/PowerArmor.cpp:1797
 namespace ns_PowerArmor_lambda_b13e0143_operator_call {
 // src: PC_PDB_2019 0x1409d3d10 (declaration types; members are read and written at byte offsets)
 
@@ -4628,7 +4628,7 @@ uint32_t PowerArmor_lambda_b13e0143_operator_call(uint8_t* self, uint8_t* arMod)
 }
 }   // namespace ns_PowerArmor_lambda_b13e0143_operator_call
 
-// @f4 0x1409d3dc0
+// @f4 0x1409d3dc0  game/ai/PowerArmor.cpp:1842
 namespace ns_PowerArmor_lambda_c7ee205f_operator_call {
 
 // src: PDB 1.10.155
@@ -4670,7 +4670,7 @@ bool PowerArmor_lambda_c7ee205f_operator_call(AttachPointMatchFunctor* apFunctor
 }
 }   // namespace ns_PowerArmor_lambda_c7ee205f_operator_call
 
-// @f4 0x1409d3e50
+// @f4 0x1409d3e50  game/ai/PowerArmor.cpp:1859
 namespace ns_PowerArmor_lambda_16dcd331_operator_call {
 class TESBoundObject;
 
@@ -4765,7 +4765,7 @@ BSContainer::ForEachResult PowerArmor_lambda_16dcd331_operator_call(const ModAtt
 }
 }   // namespace ns_PowerArmor_lambda_16dcd331_operator_call
 
-// @f4 0x1409d3f70
+// @f4 0x1409d3f70  game/ai/PowerArmor.cpp:1977
 namespace ns_PowerArmor_lambda_5cdb3bfc_operator_call {
 class ExtraDataList
 {
@@ -4813,7 +4813,7 @@ uint32_t StackCountFunctor::operator()(const BGSInventoryItem::Stack& arStack) c
 }
 }   // namespace ns_PowerArmor_lambda_5cdb3bfc_operator_call
 
-// @f4 0x1409d3ff0
+// @f4 0x1409d3ff0  game/ai/PowerArmor.cpp:2126
 namespace ns_PowerArmor_lambda_f1c3714a_operator_call {
 // src: PDB 1.10.155 - types and names from PowerArmor.obj
 struct TBO_InstanceData;
@@ -4893,7 +4893,7 @@ __int64 __fastcall PowerArmor_lambda_f1c3714a_operator_call(void* apObject, void
 }
 }   // namespace ns_PowerArmor_lambda_f1c3714a_operator_call
 
-// @f4 0x1409d4090
+// @f4 0x1409d4090  game/ai/PowerArmor.cpp:2137
 namespace ns_PowerArmor_lambda_f8b318cc_operator_call {
 // src: reasoned name. An element: its kind byte at +0x1a, the part used for kind 0x1d at +0x2a8.
 struct KindedElement090 {
@@ -4919,7 +4919,7 @@ uint32_t PowerArmor_lambda_f8b318cc_operator_call(void* const* visitor, KindedEl
 }
 }   // namespace ns_PowerArmor_lambda_f8b318cc_operator_call
 
-// @f4 0x1409d4680
+// @f4 0x1409d4680  game/ai/PowerArmor.cpp:2216
 namespace ns_PowerArmor_lambda_0d312ab5_operator_call {
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockRead(void* lock);
@@ -5010,7 +5010,7 @@ int MatchObject(VisitState* self, VisitData* arItem)
 }
 }   // namespace ns_PowerArmor_lambda_0d312ab5_operator_call
 
-// @f4 0x1409d4780
+// @f4 0x1409d4780  game/ai/PowerArmor.cpp:2275
 namespace ns_DemandAndSetTextureDegrade {
 struct TESModel : BaseFormComponent
 {
@@ -5124,7 +5124,7 @@ namespace
 }
 }   // namespace ns_DemandAndSetTextureDegrade
 
-// @f4 0x1409d4b50
+// @f4 0x1409d4b50  game/ai/PowerArmor.cpp:2520
 namespace ns_PowerArmor_lambda_2fc8e0af_operator_call {
 extern "C" float real_3f800000;
 
@@ -5168,7 +5168,7 @@ extern "C" uint32_t PowerArmor_lambda_2fc8e0af_operator_call(Cls* self, void* ar
 }
 }   // namespace ns_PowerArmor_lambda_2fc8e0af_operator_call
 
-// @f4 0x1409d4c00
+// @f4 0x1409d4c00  game/ai/PowerArmor.cpp:2540
 namespace ns_PowerArmor_lambda_a360cf6a_operator_call {
 struct Item;
 
@@ -5220,7 +5220,7 @@ uint32_t ValueVisitor::PowerArmor_lambda_a360cf6a_operator_call(Item* arInfo)
 }
 }   // namespace ns_PowerArmor_lambda_a360cf6a_operator_call
 
-// @f4 0x1409d4c70
+// @f4 0x1409d4c70  game/ai/PowerArmor.cpp:2875
 namespace ns_PowerArmor_lambda_053df561_operator_call {
 // A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
 struct BSReadWriteLock {
@@ -5340,7 +5340,7 @@ uint32_t ItemVisitor::PowerArmor_lambda_053df561_operator_call(BGSInventoryItem&
 }
 }   // namespace ns_PowerArmor_lambda_053df561_operator_call
 
-// @f4 0x1409d4d40
+// @f4 0x1409d4d40  game/ai/PowerArmor.cpp:2943
 namespace ns_PowerArmor_lambda_1574ab7f_operator_call {
 // A BSScrapArray of pointers: the allocator first, then the element count.
 struct PointerScrapArray {
@@ -5366,7 +5366,7 @@ uint32_t PowerArmor_lambda_1574ab7f_operator_call(ItemCollector* collector, void
 }
 }   // namespace ns_PowerArmor_lambda_1574ab7f_operator_call
 
-// @f4 0x1409d4e60
+// @f4 0x1409d4e60  game/ai/PowerArmor.cpp:2985
 namespace ns_PowerArmor_lambda_fde4714d_operator_call {
 // src: PC_PDB_2019 0x1409d4e60
 // Original source file: Game/AI/PowerArmor.cpp
@@ -5452,7 +5452,7 @@ int PowerArmor_lambda_fde4714d_operator_call(PowerArmorClosure* self, Item* arIt
 }
 }   // namespace ns_PowerArmor_lambda_fde4714d_operator_call
 
-// @f4 0x1409d5130
+// @f4 0x1409d5130  game/ai/PowerArmor.cpp:3042
 namespace ns_PowerArmor_lambda_e35733d4_operator_call {
 class NiAVObject;
 struct Object;
@@ -5559,7 +5559,7 @@ unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, NiAVObject
 }
 }   // namespace ns_PowerArmor_lambda_e35733d4_operator_call
 
-// @f4 0x1409d51c0
+// @f4 0x1409d51c0  game/ai/PowerArmor.cpp:3010
 namespace ns_PowerArmor_lambda_ce0f86c7_operator_call {
 struct Object;
 struct Type1_0;
@@ -5602,7 +5602,7 @@ unsigned int PowerArmor_lambda_ce0f86c7_operator_call(Object* apThis, unsigned _
 }
 }   // namespace ns_PowerArmor_lambda_ce0f86c7_operator_call
 
-// @f4 0x1409d5220
+// @f4 0x1409d5220  game/ai/PowerArmor.cpp:3109
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5640,7 +5640,7 @@ void RemoveArmorFromBiped(uint64_t arArmor, uint64_t arspBiped)
     }
 }
 
-// @f4 0x1409d54e0
+// @f4 0x1409d54e0  game/ai/PowerArmor.cpp:3309
 namespace ns_PowerArmor_lambda_9b45627d_operator_call {
 struct Form
 {
@@ -5770,7 +5770,7 @@ uint32_t PowerArmor_lambda_9b45627d_operator_call(InventoryVisitor* visitor, con
 }
 }   // namespace ns_PowerArmor_lambda_9b45627d_operator_call
 
-// @f4 0x1409d5610
+// @f4 0x1409d5610  game/ai/PowerArmor.cpp:3334
 namespace ns_PowerArmor_lambda_53e9ad93_operator_call {
 struct ActorData;
 struct Inventory;
@@ -5996,7 +5996,7 @@ uint32_t PowerArmor_lambda_53e9ad93_operator_call(Actor* apArg1, TESForm** apArg
 }
 }   // namespace ns_PowerArmor_lambda_53e9ad93_operator_call
 
-// @f4 0x1409d5ab0
+// @f4 0x1409d5ab0  game/ai/PowerArmor.cpp:3340
 namespace ns_PowerArmor_lambda_037cda40_operator_call {
 struct Stack {
     uint64_t unk00;
@@ -6047,7 +6047,7 @@ int PowerArmor_lambda_037cda40_operator_call(Context* context, BGSInventoryItem*
 }
 }   // namespace ns_PowerArmor_lambda_037cda40_operator_call
 
-// @f4 0x1409d5d60
+// @f4 0x1409d5d60  game/ai/PowerArmor.cpp:3345
 namespace ns_PowerArmor_lambda_8668ebd2_operator_call {
 extern "C" bool BGSInventoryItem_Stack_operator_eq(void* self);
 
@@ -6070,7 +6070,7 @@ extern "C" uint32_t PowerArmor_lambda_8668ebd2_operator_call(PowerArmor_lambda_8
 }
 }   // namespace ns_PowerArmor_lambda_8668ebd2_operator_call
 
-// @f4 0x1409d5db0
+// @f4 0x1409d5db0  game/ai/PowerArmor.cpp:3875
 namespace ns_RemoveModComponentItems {
 struct NiRefObject
 {
@@ -6135,7 +6135,7 @@ void Owner::RemoveModComponentItems(Target* arMods)
 }
 }   // namespace ns_RemoveModComponentItems
 
-// @f4 0x1409d5e50
+// @f4 0x1409d5e50  game/ai/PowerArmor.cpp:3882
 namespace ns_PowerArmor_lambda_a24e71df_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -6180,7 +6180,7 @@ int PowerArmor_lambda_a24e71df_operator_call(const void** pmod, const void* pmod
 }
 }   // namespace ns_PowerArmor_lambda_a24e71df_operator_call
 
-// @f4 0x1409d6080
+// @f4 0x1409d6080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_4e3d5fb0_operator_call {
 class RegistryItem;
 
@@ -6200,7 +6200,7 @@ bool PowerArmor_lambda_4e3d5fb0_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_PowerArmor_lambda_4e3d5fb0_operator_call
 
-// @f4 0x1409d6100
+// @f4 0x1409d6100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_b3d464ed_operator_call {
 class RegistryItem;
 
@@ -6220,7 +6220,7 @@ bool PowerArmor_lambda_b3d464ed_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_PowerArmor_lambda_b3d464ed_operator_call
 
-// @f4 0x1409d6180
+// @f4 0x1409d6180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_74592bea_operator_call {
 class RegistryItem;
 
@@ -6240,7 +6240,7 @@ bool PowerArmor_lambda_74592bea_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_PowerArmor_lambda_74592bea_operator_call
 
-// @f4 0x1409d6230
+// @f4 0x1409d6230  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -6251,7 +6251,7 @@ bool PowerArmor_lambda_2f6b4ae0_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1409d6250
+// @f4 0x1409d6250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_2f6b4ae0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -6263,7 +6263,7 @@ bool PowerArmor_lambda_2f6b4ae0_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_PowerArmor_lambda_2f6b4ae0_helper_func_cdecl
 
-// @f4 0x1409d62a0
+// @f4 0x1409d62a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_564212a7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6283,7 +6283,7 @@ bool PowerArmor_lambda_564212a7_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_PowerArmor_lambda_564212a7_operator_call
 
-// @f4 0x1409d62f0
+// @f4 0x1409d62f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_564212a7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6303,7 +6303,7 @@ bool PowerArmor_lambda_564212a7_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_PowerArmor_lambda_564212a7_helper_func_cdecl
 
-// @f4 0x1409d6350
+// @f4 0x1409d6350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_79fd7b9c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -6330,7 +6330,7 @@ bool PowerArmor_lambda_79fd7b9c_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_PowerArmor_lambda_79fd7b9c_operator_call
 
-// @f4 0x1409d63a0
+// @f4 0x1409d63a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_lambda_79fd7b9c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6350,7 +6350,7 @@ bool PowerArmor_lambda_79fd7b9c_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_PowerArmor_lambda_79fd7b9c_helper_func_cdecl
 
-// @f4 0x1409d6460
+// @f4 0x1409d6460  game/ai/AIProcess.h:1441
 namespace ns_PowerArmor_lambda_42a971d6_operator_call {
 struct SlotRecord {
     uint8_t unknown_00[0x1A];
@@ -6374,7 +6374,7 @@ int PowerArmor_lambda_42a971d6_operator_call(NodeRecord* node, SlotRecord** arEq
 }
 }   // namespace ns_PowerArmor_lambda_42a971d6_operator_call
 
-// @f4 0x1409d64a0
+// @f4 0x1409d64a0  game/ai/AIProcess.h:1453
 namespace ns_PowerArmor_lambda_725ad6b9_operator_call {
 class VisitedItem;
 
@@ -6389,7 +6389,7 @@ uint32_t PowerArmor_lambda_725ad6b9_operator_call(VisitedItem* const* const& hol
 }
 }   // namespace ns_PowerArmor_lambda_725ad6b9_operator_call
 
-// @f4 0x1409d64d0
+// @f4 0x1409d64d0  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PowerArmor_lambda_41933b2e_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PowerArmor_lambda_e1854635_operator_call(void*, void*);
@@ -6401,7 +6401,7 @@ int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_PowerArmor_lambda_41933b2e_operator_call
 
-// @f4 0x1409d6530
+// @f4 0x1409d6530  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PowerArmor_lambda_cbfb5b95_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PowerArmor_lambda_24d552ec_operator_call(void*, void*);
@@ -6413,7 +6413,7 @@ int PowerArmor_lambda_cbfb5b95_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_PowerArmor_lambda_cbfb5b95_operator_call
 
-// @f4 0x1409d65a0
+// @f4 0x1409d65a0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PowerArmor_lambda_4115239c_operator_call {
 struct InventoryForm
 {
@@ -6474,7 +6474,7 @@ uint32_t SelectionVisitor::PowerArmor_lambda_4115239c_operator_call(const Entry*
 }
 }   // namespace ns_PowerArmor_lambda_4115239c_operator_call
 
-// @f4 0x1409d6620
+// @f4 0x1409d6620  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_PowerArmor_lambda_fdcdf72a_operator_call {
 struct BGSInventoryItem; // src: PDB 1.10.155
 
@@ -6495,7 +6495,7 @@ __int64 __fastcall PowerArmor_lambda_fdcdf72a_operator_call(const BGSInventoryIt
 }
 }   // namespace ns_PowerArmor_lambda_fdcdf72a_operator_call
 
-// @f4 0x1409d6890
+// @f4 0x1409d6890  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_PowerArmor_lambda_76959bb4_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int FindPowerArmorUnwearablesConditionFunctor_operator_call(void*, void*);
@@ -6507,7 +6507,7 @@ int PowerArmor_lambda_76959bb4_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_PowerArmor_lambda_76959bb4_operator_call
 
-// @f4 0x1409d68f0
+// @f4 0x1409d68f0  game/ai/PowerArmor.cpp:2338
 namespace ns_PowerArmor_lambda_d6afe4bd_operator_call {
 extern "C" void BGSInventoryItem_ForEachStack_lambda_37ec90b4(void* self, void* out);
 
@@ -6534,7 +6534,7 @@ extern "C" int32_t PowerArmor_lambda_d6afe4bd_operator_call(void* self, Node** n
 }
 }   // namespace ns_PowerArmor_lambda_d6afe4bd_operator_call
 
-// @f4 0x1409d6c00
+// @f4 0x1409d6c00  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_PowerArmor_lambda_efda3b11_operator_call {
 struct Arg2;
 struct Object;
@@ -6611,7 +6611,7 @@ unsigned int PowerArmor_lambda_efda3b11_operator_call(Object* apThis, Arg1* arMo
 }
 }   // namespace ns_PowerArmor_lambda_efda3b11_operator_call
 
-// @f4 0x1409d6d70
+// @f4 0x1409d6d70  game/ai/PowerArmor.cpp:2338
 namespace ns_PowerArmor_lambda_58ed5df1_operator_call {
 extern "C" void BGSInventoryItem_ForEachStack_lambda_08bf08a3(void* self, void* out);
 
@@ -6638,7 +6638,7 @@ extern "C" int32_t PowerArmor_lambda_58ed5df1_operator_call(void* self, Node** n
 }
 }   // namespace ns_PowerArmor_lambda_58ed5df1_operator_call
 
-// @f4 0x1409d6de0
+// @f4 0x1409d6de0  game/ai/PowerArmor.cpp:2343
 namespace ns_PowerArmor_lambda_37ec90b4_operator_call {
 // addr: 0x1409d6e90
 // src: reasoned, PC_PDB_2019 0x1409d6e90
@@ -6704,7 +6704,7 @@ unsigned int Lambda::PowerArmor_lambda_37ec90b4_operator_call(const Stack& arSta
 }
 }   // namespace ns_PowerArmor_lambda_37ec90b4_operator_call
 
-// @f4 0x1409d6e90
+// @f4 0x1409d6e90  game/ai/PowerArmor.cpp:2343
 namespace ns_PowerArmor_lambda_08bf08a3_operator_call {
 // addr: 0x1409d6e90
 // src: reasoned, PC_PDB_2019 0x1409d6e90
@@ -6770,7 +6770,7 @@ unsigned int Lambda::PowerArmor_lambda_08bf08a3_operator_call(const Stack& arSta
 }
 }   // namespace ns_PowerArmor_lambda_08bf08a3_operator_call
 
-// @f4 0x1409d6f40
+// @f4 0x1409d6f40  game/ai/AIProcess.h:1441
 namespace ns_PowerArmor_lambda_85c388a5_operator_call {
 struct Target;
 
@@ -6791,7 +6791,7 @@ int PowerArmor_lambda_85c388a5_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_PowerArmor_lambda_85c388a5_operator_call
 
-// @f4 0x1409d6f90
+// @f4 0x1409d6f90  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_60a61ec4_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -6849,7 +6849,7 @@ int32_t EntryVisitor::PowerArmor_lambda_60a61ec4_operator_call(const Entry* arDa
 }
 }   // namespace ns_PowerArmor_lambda_60a61ec4_operator_call
 
-// @f4 0x1409d7010
+// @f4 0x1409d7010  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_e8c66abf_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -6907,7 +6907,7 @@ int32_t EntryVisitor::PowerArmor_lambda_e8c66abf_operator_call(const Entry* arDa
 }
 }   // namespace ns_PowerArmor_lambda_e8c66abf_operator_call
 
-// @f4 0x1409d70a0
+// @f4 0x1409d70a0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PowerArmor_lambda_35866f85_operator_call {
 struct BaseForm {
     void* vtable;
@@ -6980,7 +6980,7 @@ int32_t PowerArmor_lambda_35866f85_operator_call(VisitClosure* self, VisitParam*
 }
 }   // namespace ns_PowerArmor_lambda_35866f85_operator_call
 
-// @f4 0x1409d7140
+// @f4 0x1409d7140  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_ae2713e4_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -7038,7 +7038,7 @@ int32_t EntryVisitor::PowerArmor_lambda_ae2713e4_operator_call(const Entry* arDa
 }
 }   // namespace ns_PowerArmor_lambda_ae2713e4_operator_call
 
-// @f4 0x1409d71c0
+// @f4 0x1409d71c0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_576f6a9b_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int PowerArmor_lambda_efda3b11_operator_call(void* object, void* found, uint32_t* source);
@@ -7052,7 +7052,7 @@ int PowerArmor_lambda_576f6a9b_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_PowerArmor_lambda_576f6a9b_operator_call
 
-// @f4 0x1409d7230
+// @f4 0x1409d7230  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PowerArmor_lambda_329ee52b_operator_call {
 struct Form
 {
@@ -7132,7 +7132,7 @@ uint32_t ItemVisitor::PowerArmor_lambda_329ee52b_operator_call(const ItemSelecti
 }
 }   // namespace ns_PowerArmor_lambda_329ee52b_operator_call
 
-// @f4 0x1409d72b0
+// @f4 0x1409d72b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator {
 // BSTArray<T*, BSScrapArrayAllocator>::push_back: appends one pointer to a scrap-heap array, returns its index.
 
@@ -7156,7 +7156,7 @@ uint32_t BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator(ScrapArray<voi
 }
 }   // namespace ns_BSTArray_Add_BGSMod_Attachment_Mod_BSScrapArrayAllocator
 
-// @f4 0x1409d7310
+// @f4 0x1409d7310  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_PowerArmor {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -7184,7 +7184,7 @@ uint32_t __fastcall BSTArray_Add_PowerArmor(void* pThis, void* aP0, void* aP1) {
 }
 }   // namespace ns_BSTArray_Add_PowerArmor
 
-// @f4 0x1409d73a0
+// @f4 0x1409d73a0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_TESObjectARMO {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -7224,7 +7224,7 @@ uint32_t ScrapPairArray::BSTArray_Add_TESObjectARMO(void* aP0, uint32_t aP1)
 }
 }   // namespace ns_BSTArray_Add_TESObjectARMO
 
-// @f4 0x1409d7410
+// @f4 0x1409d7410  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiAVObject_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -7278,7 +7278,7 @@ uint32_t AddUnique_NiAVObject_BSScrapArrayAllocator(FunctorArray* arArray, Scrip
 }
 }   // namespace ns_AddUnique_NiAVObject_BSScrapArrayAllocator
 
-// @f4 0x1409d7500
+// @f4 0x1409d7500  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSInventoryItem_PowerArmor {
 void BGSInventoryItem_ctor(void* item, void* context);
 
@@ -7305,7 +7305,7 @@ void BSTArray_ConstructItems_BGSInventoryItem_PowerArmor(SlotArray* array, uint3
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_PowerArmor
 
-// @f4 0x1409d7580
+// @f4 0x1409d7580  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor {
 void BGSInventoryItem_ctor_Stack(void* item, void* arg1, void* arg2);
 
@@ -7330,7 +7330,7 @@ void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArra
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor
 
-// @f4 0x1409d7620
+// @f4 0x1409d7620  bscore/bstarrayalg.h:197
 int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -7345,7 +7345,7 @@ int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* 
     return idx;
 }
 
-// @f4 0x1409d7670
+// @f4 0x1409d7670  bscore/bstarrayalg.h:220
 namespace ns_Find_NiAVObject_BSScrapArrayAllocator_NiAVObject {
 struct PointerArray {
     void* vtbl;
@@ -7370,7 +7370,7 @@ int Find_NiAVObject_BSScrapArrayAllocator_NiAVObject(PointerArray* arArray, Look
 }
 }   // namespace ns_Find_NiAVObject_BSScrapArrayAllocator_NiAVObject
 
-// @f4 0x1409d76c0
+// @f4 0x1409d76c0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_QueueAddonsFunctor {
 struct Visitor;
 
@@ -7411,7 +7411,7 @@ uint32_t List::BSTArray_ForEach_QueueAddonsFunctor(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_QueueAddonsFunctor
 
-// @f4 0x1409d7730
+// @f4 0x1409d7730  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SetAddonTextureDegradeFunctor {
 // addr: 0x1409d7730
 // src: reasoned, PC_PDB_2019 0x1409d7730
@@ -7490,7 +7490,7 @@ ForEachResult Array::BSTArray_ForEach_SetAddonTextureDegradeFunctor(SetAddonText
 }
 }   // namespace ns_BSTArray_ForEach_SetAddonTextureDegradeFunctor
 
-// @f4 0x1409d7800
+// @f4 0x1409d7800  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40 {
 namespace BSContainer
 {
@@ -7615,7 +7615,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_037cda40
 
-// @f4 0x1409d78f0
+// @f4 0x1409d78f0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_037cda40 {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -7666,7 +7666,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_037cda40
 
-// @f4 0x1409d7940
+// @f4 0x1409d7940  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -7698,7 +7698,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561
 
-// @f4 0x1409d79b0
+// @f4 0x1409d79b0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_053df561 {
 
 // Holds a read lock for its lifetime.
@@ -7740,7 +7740,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_053df561
 
-// @f4 0x1409d7a00
+// @f4 0x1409d7a00  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_0b2b5b05 {
 namespace BSContainer
 {
@@ -8012,7 +8012,7 @@ BSContainer::ForEachResult BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::ForE
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_0b2b5b05
 
-// @f4 0x1409d7b50
+// @f4 0x1409d7b50  bscore/BSTArray.h:700
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0c015b9e {
 struct Element
 {
@@ -8052,7 +8052,7 @@ uint32_t ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lamb
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0c015b9e
 
-// @f4 0x1409d7bc0
+// @f4 0x1409d7bc0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6da538b7 {
 struct Element
 {
@@ -8091,7 +8091,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_6da538b7(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6da538b7
 
-// @f4 0x1409d7c30
+// @f4 0x1409d7c30  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd {
 namespace BSContainer
 {
@@ -8211,7 +8211,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd
 
-// @f4 0x1409d7d20
+// @f4 0x1409d7d20  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_d6afe4bd {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -8262,7 +8262,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_d6afe4bd
 
-// @f4 0x1409d7d70
+// @f4 0x1409d7d70  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c {
 
 struct Item
@@ -8320,7 +8320,7 @@ int ItemList::BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea5
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c
 
-// @f4 0x1409d7e30
+// @f4 0x1409d7e30  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_c8558838 {
 class Item;
 
@@ -8358,7 +8358,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_c8558838(ItemVisitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_c8558838
 
-// @f4 0x1409d7ea0
+// @f4 0x1409d7ea0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_53e9ad93 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8390,7 +8390,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_53e9ad93
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_53e9ad93
 
-// @f4 0x1409d7f10
+// @f4 0x1409d7f10  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8422,7 +8422,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187
 
-// @f4 0x1409d7f80
+// @f4 0x1409d7f80  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_6471e187 {
 
 // Holds a read lock for its lifetime.
@@ -8464,7 +8464,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6471e187
 
-// @f4 0x1409d7fd0
+// @f4 0x1409d7fd0  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a {
 struct ItemForm;
 struct InventoryManager;
@@ -8539,7 +8539,7 @@ uint32_t BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(c
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a
 
-// @f4 0x1409d80e0
+// @f4 0x1409d80e0  shared/tesforms/world/BGSLoadedReferenceCollection.h:58
 namespace ns_LoadedReferenceMap_ForEach_lambda_8b84efe2 {
 void BSReadWriteLock_LockForRead(void*);
 void BSTScatterTableBase_ForEachImpl_lambda_8b84efe2(void*, void*);
@@ -8556,7 +8556,7 @@ void LoadedReferenceMap_ForEach_lambda_8b84efe2(void* apArg1, void* arFunctor)
 }
 }   // namespace ns_LoadedReferenceMap_ForEach_lambda_8b84efe2
 
-// @f4 0x1409d81e0
+// @f4 0x1409d81e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e {
 struct Element {
     uint64_t field_00;
@@ -8594,7 +8594,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e(Elem
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_41933b2e
 
-// @f4 0x1409d8270
+// @f4 0x1409d8270  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_41933b2e {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -8645,7 +8645,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_41933b2e
 
-// @f4 0x1409d82c0
+// @f4 0x1409d82c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d {
 // One inventory entry: the object and its stack of extra data.  src: PDB 1.10.155
 class TESBoundObject;
@@ -8683,7 +8683,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d(cons
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d
 
-// @f4 0x1409d8330
+// @f4 0x1409d8330  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_9b45627d {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -8734,7 +8734,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9b45627d
 
-// @f4 0x1409d8380
+// @f4 0x1409d8380  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de {
 namespace BSContainer
 {
@@ -8874,7 +8874,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor) con
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_9fb7a8de59feceedd84ebf62bb0fc349>(const lambda_9fb7a8de59feceedd84ebf62bb0fc349& functor) const;
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9fb7a8de
 
-// @f4 0x1409d83f0
+// @f4 0x1409d83f0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_9fb7a8de {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -8925,7 +8925,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9fb7a8de
 
-// @f4 0x1409d8440
+// @f4 0x1409d8440  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4 {
 class HeapItem10Visitor;
 
@@ -8971,7 +8971,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_76959bb4
 
-// @f4 0x1409d84d0
+// @f4 0x1409d84d0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_76959bb4 {
 struct Registry;
 
@@ -9018,7 +9018,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_76959bb4(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_76959bb4
 
-// @f4 0x1409d8520
+// @f4 0x1409d8520  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95 {
 class HeapItem10Visitor;
 
@@ -9064,7 +9064,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cbfb5b95
 
-// @f4 0x1409d85b0
+// @f4 0x1409d85b0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_cbfb5b95 {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9115,7 +9115,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cbfb5b95
 
-// @f4 0x1409d8600
+// @f4 0x1409d8600  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1 {
 namespace BSContainer
 {
@@ -9235,7 +9235,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1
 
-// @f4 0x1409d86f0
+// @f4 0x1409d86f0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_58ed5df1 {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9286,7 +9286,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_58ed5df1
 
-// @f4 0x1409d8740
+// @f4 0x1409d8740  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_a24e71df {
 
 
@@ -9345,7 +9345,7 @@ int BSTArray_ForEach_lambda_a24e71df(FormList* apList, void** functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_a24e71df
 
-// @f4 0x1409d8830
+// @f4 0x1409d8830  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc {
 template <class T>
 struct ArrayIterator {
@@ -9437,7 +9437,7 @@ int BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc(FormLi
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f8b318cc
 
-// @f4 0x1409d88f0
+// @f4 0x1409d88f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -9469,7 +9469,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0d312ab5
 
-// @f4 0x1409d8960
+// @f4 0x1409d8960  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_0d312ab5 {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9520,7 +9520,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0d312ab5
 
-// @f4 0x1409d89b0
+// @f4 0x1409d89b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4c18245 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -9552,7 +9552,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4c18245
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4c18245
 
-// @f4 0x1409d8af0
+// @f4 0x1409d8af0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_eaddc55d {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9603,7 +9603,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_eaddc55d
 
-// @f4 0x1409d8b40
+// @f4 0x1409d8b40  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -9635,7 +9635,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f59a42b8
 
-// @f4 0x1409d8bb0
+// @f4 0x1409d8bb0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_f59a42b8 {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9686,7 +9686,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_f59a42b8
 
-// @f4 0x1409d8c00
+// @f4 0x1409d8c00  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a {
 struct Item16_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a { void* a; void* b; };
 
@@ -9733,7 +9733,7 @@ int ItemArray_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdc
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fdcdf72a
 
-// @f4 0x1409d8c90
+// @f4 0x1409d8c90  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_fdcdf72a {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9784,7 +9784,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fdcdf72a
 
-// @f4 0x1409d8ce0
+// @f4 0x1409d8ce0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -9816,7 +9816,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_fde4714d
 
-// @f4 0x1409d8d50
+// @f4 0x1409d8d50  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_fde4714d {
 // src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
 class BSReadWriteLock {
@@ -9867,7 +9867,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_fde4714d
 
-// @f4 0x1409d8da0
+// @f4 0x1409d8da0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_PowerArmor {
 struct Keyword;
 
@@ -9934,7 +9934,7 @@ VisitResult BSTArray_ForEach_PowerArmor(const FormArray* forms, CheckOutfitKeywo
 }
 }   // namespace ns_BSTArray_ForEach_PowerArmor
 
-// @f4 0x1409d8e40
+// @f4 0x1409d8e40  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_a360cf6a {
 class ActorValueInfo;
 
@@ -10043,7 +10043,7 @@ void ActorValue::ForEachActorValue(const RestoreSavedValueFunctor& arFunctor, in
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_a360cf6a
 
-// @f4 0x1409d8f30
+// @f4 0x1409d8f30  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_2fc8e0af {
 // ActorValue_ForEachActorValue_lambda_2fc8e0af: hands the actor values of one type to PowerArmor_lambda_2fc8e0af_operator_call with the visitor until it answers 0. For the
 // condition type the list is ActorValue's condition values; otherwise every actor value form of that type (or of any
@@ -10124,7 +10124,7 @@ void ActorValue_ForEachActorValue_lambda_2fc8e0af(Visitor* arFunctor, int32_t ae
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_2fc8e0af
 
-// @f4 0x1409d9010
+// @f4 0x1409d9010  game/ai/PowerArmor.cpp:2336
 namespace ns_ForEachArmorAddonToBeReequipped_QueueAddonsFunctor {
 uint64_t TESObjectREFR_HasContainer();
 uint64_t BGSInventoryItem_GetScratchItem();
@@ -10164,7 +10164,7 @@ void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(uint64_t arWearer, uint6
 }
 }   // namespace ns_ForEachArmorAddonToBeReequipped_QueueAddonsFunctor
 
-// @f4 0x1409d90a0
+// @f4 0x1409d90a0  game/ai/PowerArmor.cpp:2336
 namespace ns_ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor {
 uint64_t TESObjectREFR_HasContainer();
 uint64_t BGSInventoryItem_GetScratchItem();
@@ -10204,7 +10204,7 @@ void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(uint64_t arWe
 }
 }   // namespace ns_ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor
 
-// @f4 0x1409d9130
+// @f4 0x1409d9130  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f {
 struct Holder
 {
@@ -10224,7 +10224,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_1574ab7f
 
-// @f4 0x1409d9160
+// @f4 0x1409d9160  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_16dcd331 {
 struct Holder
 {
@@ -10244,7 +10244,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_16dcd331(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_16dcd331
 
-// @f4 0x1409d9190
+// @f4 0x1409d9190  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_b13e0143 {
 struct Holder
 {
@@ -10264,7 +10264,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_b13e0143(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_b13e0143
 
-// @f4 0x1409d91c0
+// @f4 0x1409d91c0  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7 {
 struct Holder
 {
@@ -10284,7 +10284,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7
 
-// @f4 0x1409d91f0
+// @f4 0x1409d91f0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_0c6a0be4 {
 class NiAVObject;
 // addr: 0x1409d91f0
@@ -10415,7 +10415,7 @@ ForEachResult NiNode::NiNode_ForEachChild_lambda_0c6a0be4(const CollectModGeomet
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_0c6a0be4
 
-// @f4 0x1409d92c0
+// @f4 0x1409d92c0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e35733d4 {
 
 namespace BSContainer
@@ -10572,7 +10572,7 @@ struct CullFormGeometryFunctor
 template BSContainer::ForEachResult NiNode::ForEachChild<CullFormGeometryFunctor>(const CullFormGeometryFunctor&) const;
 }   // namespace ns_NiNode_ForEachChild_lambda_e35733d4
 
-// @f4 0x1409d9360
+// @f4 0x1409d9360  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_4115239c {
 struct TESBoundObject
 {
@@ -10651,7 +10651,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_4115239c
 
-// @f4 0x1409d9400
+// @f4 0x1409d9400  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_329ee52b {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -10905,7 +10905,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerTexture
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_329ee52b
 
-// @f4 0x1409d9530
+// @f4 0x1409d9530  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_4ddb5175 {
 
 struct ContainerObject
@@ -10989,7 +10989,7 @@ VisitStatus TESContainer::ForEachContainerObject(EntryVisitor* arFunc)
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_4ddb5175
 
-// @f4 0x1409d95c0
+// @f4 0x1409d95c0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_50683bdc {
 struct Stack {
     uint8_t field_00[0x20];
@@ -11048,7 +11048,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_50683bdc(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_50683bdc
 
-// @f4 0x1409d9650
+// @f4 0x1409d9650  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_79eb443c {
 struct Stack
 {
@@ -11119,7 +11119,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_79eb443c(VisitClosu
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_79eb443c
 
-// @f4 0x1409d96e0
+// @f4 0x1409d96e0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_126c710e {
 struct Stack {
     uint8_t field_00[0x20];
@@ -11178,7 +11178,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_126c710e(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_126c710e
 
-// @f4 0x1409d9770
+// @f4 0x1409d9770  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_99958991 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -11237,7 +11237,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_99958991(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_99958991
 
-// @f4 0x1409d9800
+// @f4 0x1409d9800  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_bbf2af62 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -11296,7 +11296,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_bbf2af62(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_bbf2af62
 
-// @f4 0x1409d9890
+// @f4 0x1409d9890  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_35866f85 {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -11547,7 +11547,7 @@ BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_35866f85(T
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_35866f85
 
-// @f4 0x1409d99c0
+// @f4 0x1409d99c0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_c3f739a5 {
 struct Inner {
     uint8_t field_00[0x20];
@@ -11596,7 +11596,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c3f739a5(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_c3f739a5
 
-// @f4 0x1409d9a50
+// @f4 0x1409d9a50  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_c8ab5a56 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class TESBoundObject:public TESForm {};
@@ -11660,7 +11660,7 @@ template<>BSContainer::ForEachResult TESContainer::ForEachContainerObject<Contai
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_c8ab5a56
 
-// @f4 0x1409d9e10
+// @f4 0x1409d9e10  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_24d552ec {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -11729,7 +11729,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_24d552ec
 
-// @f4 0x1409d9ec0
+// @f4 0x1409d9ec0  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_8a9b1853 {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -11798,7 +11798,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_8a9b1853
 
-// @f4 0x1409d9f70
+// @f4 0x1409d9f70  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_e1854635 {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -11867,7 +11867,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_e1854635
 
-// @f4 0x1409da020
+// @f4 0x1409da020  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_FindPowerArmorUnwearablesConditionFunctor {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -11936,7 +11936,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_FindPowerArmorUnwearablesConditionFunctor
 
-// @f4 0x1409da0d0
+// @f4 0x1409da0d0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_0676c622 {
 // addr: 0x1409da0d0
 // src: public symbol PC_PDB_2019 0x1409da0d0
@@ -12046,7 +12046,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_0676c622(int aeType
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_0676c622
 
-// @f4 0x1409da1b0
+// @f4 0x1409da1b0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_14c69e20 {
 struct ListItem;
 
@@ -12095,7 +12095,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_14c69e20(int aeType
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_14c69e20
 
-// @f4 0x1409da220
+// @f4 0x1409da220  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_5211d430 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -12121,7 +12121,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_5211d430
 
-// @f4 0x1409da290
+// @f4 0x1409da290  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2bab55ca {
 struct Item;
 int PowerArmor_lambda_2bab55ca_operator_call(void* visitor, Item* item);
@@ -12157,7 +12157,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_2bab55ca
 
-// @f4 0x1409da300
+// @f4 0x1409da300  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_6ab38106 {
 struct Item {
     uint8_t field_000[0x16c];
@@ -12214,7 +12214,7 @@ void TESDataHandler_ForEachFormOfType_lambda_6ab38106(TESDataHandler* owner, int
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_6ab38106
 
-// @f4 0x1409da390
+// @f4 0x1409da390  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_9b9aee67 {
 namespace BSContainer
 {
@@ -12370,7 +12370,7 @@ template void TESDataHandler::ForEachFormOfType<lambda_9b9aee67d2484279ab02a0f5c
                                                                                        const lambda_9b9aee67d2484279ab02a0f5cf121028& arFunc);
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_9b9aee67
 
-// @f4 0x1409da460
+// @f4 0x1409da460  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_af355c13 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:
@@ -12412,7 +12412,7 @@ template<>void TESDataHandler::ForEachFormOfType<RequiredItemFinder>(ENUM_FORM_I
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_af355c13
 
-// @f4 0x1409da510
+// @f4 0x1409da510  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9 {
 struct Element {
     char pad000[0x16c];
@@ -12499,7 +12499,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, Context* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_8d7b9fb9
 
-// @f4 0x1409da600
+// @f4 0x1409da600  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8b84efe2 {
 // Scatter table entry: 0x10 bytes // src: reasoned
 struct ScatterEntry {
@@ -12555,7 +12555,7 @@ void __fastcall BSTScatterTableBase_ForEachImpl_lambda_8b84efe2(ScatterTable* se
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8b84efe2
 
-// @f4 0x1409da980
+// @f4 0x1409da980  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9fb7a8de {
 // The lambda of PowerArmor::SwitchToPowerArmor passed in by the caller.  src: PDB 1.10.155
 struct SwitchToPowerArmorItemFunctor;
@@ -12628,7 +12628,7 @@ void TESObjectREFR::ForEachInventoryItem(const SwitchToPowerArmorItemFunctor* ar
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9fb7a8de
 
-// @f4 0x1409dacf0
+// @f4 0x1409dacf0  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_0eff4c80 {
 
 namespace BSContainer
@@ -12746,7 +12746,7 @@ void BGSKeywordForm::ForEachKeyword<FindFrameArmorFunctor>(const FindFrameArmorF
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_0eff4c80
 
-// @f4 0x1409dae60
+// @f4 0x1409dae60  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_310473cb {
 
 struct Context {
@@ -12779,7 +12779,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_310473cb(BGSKeywordForm* container, Co
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_310473cb
 
-// @f4 0x1409daf20
+// @f4 0x1409daf20  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f {
 extern "C" uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint16_t b);
 
@@ -12821,7 +12821,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(Cls* 
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f
 
-// @f4 0x1409dafa0
+// @f4 0x1409dafa0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_098d265c {
 class ValueOwner;
 class PassedValue;
@@ -12836,7 +12836,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(ValueOwner* owner, Passed
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_098d265c
 
-// @f4 0x1409dafc0
+// @f4 0x1409dafc0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e {
 class ValueOwner;
 class PassedValue;
@@ -12851,7 +12851,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e(ValueOwner* owner, Passed
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e
 
-// @f4 0x1409dafe0
+// @f4 0x1409dafe0  shared/extradata/BGSObjectInstanceExtra.h:162
 struct MaterialData;
 struct MaterialVisitor;
 
@@ -12863,7 +12863,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1f7c5a07(MaterialData* data, Mater
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(data, activeVisitor);
 }
 
-// @f4 0x1409db000
+// @f4 0x1409db000  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11 {
 class ValueOwner;
 class PassedValue;
@@ -12878,7 +12878,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(ValueOwner* owner, Passed
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11
 
-// @f4 0x1409db020
+// @f4 0x1409db020  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -12983,7 +12983,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b
 
-// @f4 0x1409db130
+// @f4 0x1409db130  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4 {
 struct Header {
     uint32_t size : 24;
@@ -13067,7 +13067,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4
 
-// @f4 0x1409db220
+// @f4 0x1409db220  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4 {
 // The target's name is unknown; no RTTI or string in the executable identifies it.
 // BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4 (standards Q9).
@@ -13172,7 +13172,7 @@ found:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4
 
-// @f4 0x1409db310
+// @f4 0x1409db310  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf {
 struct Header {
     uint32_t size : 24;
@@ -13256,7 +13256,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf
 
-// @f4 0x1409db430
+// @f4 0x1409db430  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_f1e13723 {
 
 namespace BSContainer
@@ -13344,7 +13344,7 @@ namespace BGSTypedFormValuePair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_f1e13723
 
-// @f4 0x1409db540
+// @f4 0x1409db540  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_7d25e776 {
 struct Stack {
     uint64_t unk00;
@@ -13379,7 +13379,7 @@ int BGSInventoryItem::ForEachStack(int** arFunctor) {
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_7d25e776
 
-// @f4 0x1409db580
+// @f4 0x1409db580  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_5cdb3bfc {
 // addr: 0x1409db580
 // src: reasoned from the lambda body and the inventory stack list layout
@@ -13439,7 +13439,7 @@ int BGSInventoryItem_ForEachStack_lambda_5cdb3bfc(BGSInventoryItem* self, Lambda
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_5cdb3bfc
 
-// @f4 0x1409db610
+// @f4 0x1409db610  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_37ec90b4 {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // The lambda is the one ForEachArmorAddonToBeReequipped's lambda over the inventory items passes to this ForEachStack
@@ -13660,7 +13660,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonQueuer>(co
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_37ec90b4
 
-// @f4 0x1409dba70
+// @f4 0x1409dba70  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_8668ebd2 {
 // src: PDB 1.10.155 (BGSInventoryItem, BGSInventoryItem::Stack)
 struct Stack;
@@ -13710,7 +13710,7 @@ __int64 BGSInventoryItem_ForEachStack_lambda_8668ebd2(BGSInventoryItem* self, BG
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_8668ebd2
 
-// @f4 0x1409dbb30
+// @f4 0x1409dbb30  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_08bf08a3 {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // The lambda is the one ForEachArmorAddonToBeReequipped's lambda over the inventory items passes to this ForEachStack
@@ -13935,7 +13935,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSet
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_08bf08a3
 
-// @f4 0x1409dbbd0
+// @f4 0x1409dbbd0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_9e61a92d {
 class BGSMod;
 
@@ -14075,7 +14075,7 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_9e61a92d(BGSInve
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_9e61a92d
 
-// @f4 0x1409dbd10
+// @f4 0x1409dbd10  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_float_ctor_PowerArmor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -14101,7 +14101,7 @@ Cls* Cls::BSScrapArray_float_ctor_PowerArmor()
 }
 }   // namespace ns_BSScrapArray_float_ctor_PowerArmor
 
-// @f4 0x1409dbd40
+// @f4 0x1409dbd40  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_TESForm_ctor_uint {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14125,7 +14125,7 @@ ScrapArray8* BSScrapArray_TESForm_ctor_uint(ScrapArray8* array, uint32_t auiRese
 }
 }   // namespace ns_BSScrapArray_TESForm_ctor_uint
 
-// @f4 0x1409dbdb0
+// @f4 0x1409dbdb0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_TESObjectARMO_ctor {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14149,7 +14149,7 @@ ScrapArray8* BSScrapArray_TESObjectARMO_ctor(ScrapArray8* array, uint32_t auiRes
 }
 }   // namespace ns_BSScrapArray_TESObjectARMO_ctor
 
-// @f4 0x1409dbe20
+// @f4 0x1409dbe20  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor {
 // A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14173,7 +14173,7 @@ ScrapArray10* BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor(ScrapArray10
 }
 }   // namespace ns_BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_ctor
 
-// @f4 0x1409dbe90
+// @f4 0x1409dbe90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_PowerArmor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -14199,7 +14199,7 @@ Cls* Cls::BSTArray_float_BSScrapArrayAllocator_ctor_PowerArmor()
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_PowerArmor
 
-// @f4 0x1409dbec0
+// @f4 0x1409dbec0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14223,7 +14223,7 @@ ScrapArray8* BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint(ScrapArray8* array
 }
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x1409dbf30
+// @f4 0x1409dbf30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14247,7 +14247,7 @@ ScrapArray8* BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor(ScrapArray8* arra
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ctor
 
-// @f4 0x1409dbfa0
+// @f4 0x1409dbfa0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_ctor {
 // BSTArrayBase constructor (zeroes the size).
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -14276,7 +14276,7 @@ ScrapEntryArray* ScrapEntryArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_B
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_ctor
 
-// @f4 0x1409dc010
+// @f4 0x1409dc010  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint {
 // A BSTArray of 16-byte entries: the heap block, its capacity and the element count.
 struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -14299,7 +14299,7 @@ EntryArray* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint(EntryArray
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1409dc150
+// @f4 0x1409dc150  game/ai/PowerArmor.cpp:2091
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_ctor {
 class Actor;
 class ActorValueInfo;
@@ -14338,7 +14338,7 @@ FindPowerArmorUnwearablesConditionFunctor* FindPowerArmorUnwearablesConditionFun
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_ctor
 
-// @f4 0x1409dc190
+// @f4 0x1409dc190  game/ai/PowerArmor.cpp:138
 namespace ns_LoadWatcher_ctor {
 extern void* LoadWatcher_vftable[];
 void MainStatus_RegisterForStageEvents(void* apThis);
@@ -14398,7 +14398,7 @@ void BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_dtor(BSScrapArray* array)
 }
 }   // namespace ns_BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_dtor
 
-// @f4 0x1409dc2c0
+// @f4 0x1409dc2c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -14424,7 +14424,7 @@ void AllocatorArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_dtor
 
-// @f4 0x1409dc2f0
+// @f4 0x1409dc2f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -14481,7 +14481,7 @@ void FindPowerArmorUnwearablesConditionFunctor_dtor(FindPowerArmorUnwearablesCon
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_dtor
 
-// @f4 0x1409dc400
+// @f4 0x1409dc400  game/ai/PowerArmor.cpp:143
 namespace ns_LoadWatcher_dtor {
 extern void* LoadWatcher_vftable[];
 extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
@@ -14495,7 +14495,7 @@ void LoadWatcher_dtor(void** apThis)
 }
 }   // namespace ns_LoadWatcher_dtor
 
-// @f4 0x1409dc560
+// @f4 0x1409dc560  game/ai/PowerArmor.cpp:509
 class FormMatchContext;
 
 // src: reasoned name. The form's matcher at +0x210 (virtual slot 1).
@@ -14529,7 +14529,7 @@ bool PowerArmor_CheckOutfitKeywordFunctor_operator_call(FormMatchVisitor* visito
     return visitor->found == false;
 }
 
-// @f4 0x1409dc5a0
+// @f4 0x1409dc5a0  game/ai/PowerArmor.cpp:2098
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_operator_call {
 class ActorValueInfo;
 
@@ -14679,7 +14679,7 @@ BSContainer::ForEachResult FindPowerArmorUnwearablesConditionFunctor::operator()
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_operator_call
 
-// @f4 0x1409dc680
+// @f4 0x1409dc680  game/ai/PowerArmor.cpp:2053
 namespace ns_QueueAddonsFunctor_operator_call {
 class TESModel;
 class TESObjectARMA;
@@ -14762,7 +14762,7 @@ int QueueAddonsFunctor::QueueAddonsFunctor_operator_call(const ArmorAddon& arArm
 }
 }   // namespace ns_QueueAddonsFunctor_operator_call
 
-// @f4 0x1409dc7a0
+// @f4 0x1409dc7a0  game/ai/PowerArmor.cpp:2306
 namespace ns_SetAddonTextureDegradeFunctor_operator_call {
 uint64_t TESObjectARMA_GetBipedTESModel(uint64_t, uint32_t);
 uint64_t TESObjectARMA_GetBipedTESModel1stPerson(uint64_t, uint32_t);
@@ -14958,7 +14958,7 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
     }
 }
 
-// @f4 0x1409dc9f0
+// @f4 0x1409dc9f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -14980,7 +14980,7 @@ uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add(ScrapArray* array, voi
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Add
 
-// @f4 0x1409dca50
+// @f4 0x1409dca50  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor {
 struct Object;
 struct Arg1;
@@ -15016,7 +15016,7 @@ unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
 }
 }   // namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor
 
-// @f4 0x1409dcab0
+// @f4 0x1409dcab0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -15052,7 +15052,7 @@ extern "C" uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(LocalBST
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add
 
-// @f4 0x1409dcb30
+// @f4 0x1409dcb30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -15068,7 +15068,7 @@ uint32_t BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized(ScrapPoin
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1409dcb70
+// @f4 0x1409dcb70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESObjectARMO {
 // A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -15084,7 +15084,7 @@ uint32_t BSTArray_AddUninitialized_TESObjectARMO(ScrapArray10* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESObjectARMO
 
-// @f4 0x1409dcbb0
+// @f4 0x1409dcbb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -15110,7 +15110,7 @@ void NiCamera::BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_Clear
 
-// @f4 0x1409dcbe0
+// @f4 0x1409dcbe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -15136,7 +15136,7 @@ void NiCamera::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocato
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_Clear
 
-// @f4 0x1409dcc40
+// @f4 0x1409dcc40  shared/tesforms/world/BGSLoadedReferenceCollection.h:55
 namespace ns_LoadedReferenceMap_GetCount {
 
 class BSAutoReadLock
@@ -15178,7 +15178,7 @@ unsigned int LoadedReferenceMap::GetCount()
 }
 }   // namespace ns_LoadedReferenceMap_GetCount
 
-// @f4 0x1409dcc80
+// @f4 0x1409dcc80  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -15199,7 +15199,7 @@ bool ScrapPointerArray::BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve(ui
 }
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1409dccc0
+// @f4 0x1409dccc0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -15220,7 +15220,7 @@ bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialRese
 }
 }   // namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1409dcd00
+// @f4 0x1409dcd00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_TESObjectARMO {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -15241,7 +15241,7 @@ void Array::BSTArray_InitialReserve_TESObjectARMO(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_TESObjectARMO
 
-// @f4 0x1409dcd40
+// @f4 0x1409dcd40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve: reserves storage for a 16-byte-element BSTArray by allocating
 // through a temporary allocator functor.  src: reasoned from the vtable store.
@@ -15256,7 +15256,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve(BSTArrayHeap
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1409dcd80
+// @f4 0x1409dcd80  game/ai/PowerArmor.cpp:149
 namespace ns_LoadWatcher_ProcessEvent {
 struct StateChangeEvent {
     uint32_t state;
@@ -15273,7 +15273,7 @@ uint32_t ProcessStateChangeEvent(void* sink, const StateChangeEvent* akEvent)
 }
 }   // namespace ns_LoadWatcher_ProcessEvent
 
-// @f4 0x1409dce40
+// @f4 0x1409dce40  shared/ai/ActorValue.h:241
 namespace ns_ActorValue_QPOWER_ARMOR_BATTERY {
 // src: reasoned name. The object whose pointer at +0x190 is returned.
 struct ProvidedState {
@@ -15290,7 +15290,7 @@ void* ActorValue_QPOWER_ARMOR_BATTERY()
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_BATTERY
 
-// @f4 0x1409dce60
+// @f4 0x1409dce60  shared/ai/ActorValue.h:242
 namespace ns_ActorValue_QPOWER_ARMOR_HEAD_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x198 is wanted.
 struct GotRecord198 {
@@ -15307,7 +15307,7 @@ void* ActorValue_QPOWER_ARMOR_HEAD_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_HEAD_CONDITION
 
-// @f4 0x1409dce80
+// @f4 0x1409dce80  shared/ai/ActorValue.h:244
 namespace ns_ActorValue_QPOWER_ARMOR_LEFT_ARM_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x1a8 is wanted.
 struct GotRecord1a8 {
@@ -15324,7 +15324,7 @@ void* ActorValue_QPOWER_ARMOR_LEFT_ARM_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_LEFT_ARM_CONDITION
 
-// @f4 0x1409dcea0
+// @f4 0x1409dcea0  shared/ai/ActorValue.h:246
 namespace ns_ActorValue_QPOWER_ARMOR_LEFT_LEG_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x1b8 is wanted.
 struct GotRecord1b8 {
@@ -15341,7 +15341,7 @@ void* ActorValue_QPOWER_ARMOR_LEFT_LEG_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_LEFT_LEG_CONDITION
 
-// @f4 0x1409dcec0
+// @f4 0x1409dcec0  shared/ai/ActorValue.h:245
 namespace ns_ActorValue_QPOWER_ARMOR_RIGHT_ARM_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x1b0 is wanted.
 struct GotRecord1b0 {
@@ -15358,7 +15358,7 @@ void* ActorValue_QPOWER_ARMOR_RIGHT_ARM_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_RIGHT_ARM_CONDITION
 
-// @f4 0x1409dcee0
+// @f4 0x1409dcee0  shared/ai/ActorValue.h:247
 namespace ns_ActorValue_QPOWER_ARMOR_RIGHT_LEG_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x1c0 is wanted.
 struct GotRecord1c0 {
@@ -15375,7 +15375,7 @@ void* ActorValue_QPOWER_ARMOR_RIGHT_LEG_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_RIGHT_LEG_CONDITION
 
-// @f4 0x1409dcf00
+// @f4 0x1409dcf00  shared/ai/ActorValue.h:243
 namespace ns_ActorValue_QPOWER_ARMOR_TORSO_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x1a0 is wanted.
 struct GotRecord1a0 {
@@ -15392,7 +15392,7 @@ void* ActorValue_QPOWER_ARMOR_TORSO_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPOWER_ARMOR_TORSO_CONDITION
 
-// @f4 0x1409dcf70
+// @f4 0x1409dcf70  game/ai/PowerArmor.cpp:2135
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_QueueAllFound {
 struct Arg;
 
@@ -15419,7 +15419,7 @@ void FindPowerArmorUnwearablesConditionFunctor::FindPowerArmorUnwearablesConditi
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_QueueAllFound
 
-// @f4 0x1409dcfa0
+// @f4 0x1409dcfa0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
@@ -15458,7 +15458,7 @@ bool FloatArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize
 
-// @f4 0x1409dd040
+// @f4 0x1409dd040  game/ai/PowerArmor.cpp:2124
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound {
 void* BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a(void* part, void** object);
 
@@ -15470,7 +15470,7 @@ void* FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound(char* object)
 }
 }   // namespace ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound
 
-// @f4 0x1409dd060
+// @f4 0x1409dd060  game/ai/PowerArmor.cpp:2498
 namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl {
 // RemoveLeveledExtraFunctor_WriteDataImpl: 9 bytes, `anonymous namespace'::RemoveLeveledExtraFunctor, virtual function slot 0.
 // Tails the extra-data removal over the ExtraDataList held at offset 0x18 of the third argument.
@@ -15492,7 +15492,7 @@ bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Stack* arStack) {
 }
 }   // namespace ns_RemoveLeveledExtraFunctor_WriteDataImpl
 
-// @f4 0x1409dd070
+// @f4 0x1409dd070  bscore/BSTArray.inl:286
 
 extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -15512,7 +15512,7 @@ extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceSt
     return dest;
 }
 
-// @f4 0x1409dd090
+// @f4 0x1409dd090  bscore/BSTArray.inl:286
 
 extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -15532,7 +15532,7 @@ extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAl
     return dest;
 }
 
-// @f4 0x1409dd0b0
+// @f4 0x1409dd0b0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -15552,7 +15552,7 @@ void* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin(Owner* self, v
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_begin
 
-// @f4 0x1409dd0d0
+// @f4 0x1409dd0d0  bscore/BSTArray.inl:308
 // Private stand-in type for BSTArray_TESObjectARMO_BSScrapArrayAllocator_end (Q5 debt until shared headers land).
 struct Container {
     char pad0000[8];
@@ -15574,7 +15574,7 @@ void** BSTArray_TESObjectARMO_BSScrapArrayAllocator_end(Container* self, void** 
     return out;
 }
 
-// @f4 0x1409dd100
+// @f4 0x1409dd100  bscore/BSTArray.inl:308
 // 16-byte array element.
 struct PairEntry
 {
@@ -15608,7 +15608,7 @@ PairIterator PairArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArra
     return PairIterator(size == 0 ? 0 : data + size);
 }
 
-// @f4 0x1409dd130
+// @f4 0x1409dd130  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -15623,13 +15623,13 @@ extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(S
     return dest;
 }
 
-// @f4 0x1409dd160
+// @f4 0x1409dd160  VC/limits:437
 char std_numeric_limits_unsigned_char_max()
 {
     return -1;
 }
 
-// @f4 0x142a74240
+// @f4 0x142a74240  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor();
@@ -15649,7 +15649,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerA
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor
 
-// @f4 0x142a74270
+// @f4 0x142a74270  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -15658,7 +15658,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a74280
+// @f4 0x142a74280  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -15672,7 +15672,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a742d0
+// @f4 0x142a742d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor;
@@ -15683,7 +15683,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor
 
-// @f4 0x142a742e0
+// @f4 0x142a742e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor;
@@ -15694,7 +15694,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerAr
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PowerArmor
 
-// @f4 0x142a742f0
+// @f4 0x142a742f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor;
 
@@ -15703,7 +15703,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor);
 }
 
-// @f4 0x142a74300
+// @f4 0x142a74300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor;
@@ -15714,7 +15714,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PowerArmor
 
-// @f4 0x142a74310
+// @f4 0x142a74310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor;
@@ -15725,7 +15725,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PowerArmor
 
-// @f4 0x142a74320
+// @f4 0x142a74320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor;
@@ -15736,7 +15736,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor
 
-// @f4 0x142a74330
+// @f4 0x142a74330  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PowerArmor {
 extern float DEG_1_PowerArmor;
 extern float real_41700000;
@@ -15748,7 +15748,7 @@ void init_DEG_15_PowerArmor()
 }
 }   // namespace ns_init_DEG_15_PowerArmor
 
-// @f4 0x142a74350
+// @f4 0x142a74350  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PowerArmor {
 extern float DEG_TO_RAD_PowerArmor;
 extern float DEG_1_PowerArmor;
@@ -15759,7 +15759,7 @@ void init_DEG_1_PowerArmor()
 }
 }   // namespace ns_init_DEG_1_PowerArmor
 
-// @f4 0x142a74370
+// @f4 0x142a74370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PowerArmor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15768,7 +15768,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmor()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PowerArmor, 0);
 }
 
-// @f4 0x142a74380
+// @f4 0x142a74380  game/ai/PowerArmor.cpp:1046
 namespace ns_init_PowerArmor_EventHandlerInstance {
 extern volatile uint32_t PowerArmor_EventHandlerInstance_SpinLock_uiLockCount;
 extern volatile uint64_t PowerArmor_EventHandlerInstance_SpinLock_OwningThread;
@@ -15787,7 +15787,7 @@ void init_PowerArmor_EventHandlerInstance()
 }
 }   // namespace ns_init_PowerArmor_EventHandlerInstance
 
-// @f4 0x142a743b0
+// @f4 0x142a743b0  game/ai/PowerArmor.cpp:156
 namespace ns_init_LoadWatcher {
 extern unsigned char LoadWatcher[];
 void MainStatus_RegisterForStageEvents(void*);
@@ -15801,7 +15801,7 @@ void init_LoadWatcher()
 }
 }   // namespace ns_init_LoadWatcher
 
-// @f4 0x142a743d0
+// @f4 0x142a743d0  game/ai/PowerArmor.cpp:128
 namespace ns_init_PowerArmor_bPreloadPAEnter {
 extern unsigned tls_index;                        // _tls_index
 extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // game-settings collection pointer
@@ -15832,7 +15832,7 @@ __int64 init_PowerArmor_bPreloadPAEnter()
 }
 }   // namespace ns_init_PowerArmor_bPreloadPAEnter
 
-// @f4 0x142a74430
+// @f4 0x142a74430  game/ai/PowerArmor.cpp:129
 namespace ns_init_PowerArmor_bPreloadPAExit {
 
 
@@ -15856,7 +15856,7 @@ void InitINISetting_bPreloadPAExit_GamePlay()
 }
 }   // namespace ns_init_PowerArmor_bPreloadPAExit
 
-// @f4 0x142a74490
+// @f4 0x142a74490  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor {
 extern float fHk2BSScaleSC_PowerArmor;
 extern float fBS2HkScaleSC_PowerArmor;
@@ -15868,7 +15868,7 @@ float init_bhkConvert_fBS2HkScaleSC_PowerArmor()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor
 
-// @f4 0x142a744b0
+// @f4 0x142a744b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor {
 extern float DEG_15_PowerArmor;
 extern float fMaxAngleToConsiderForwardC_PowerArmor;
@@ -15879,7 +15879,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor
 
-// @f4 0x142a744d0
+// @f4 0x142a744d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PowerArmor {
 extern float DEG_15_PowerArmor;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PowerArmor;
@@ -15890,7 +15890,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PowerArmor
 
-// @f4 0x142a74800
+// @f4 0x142a74800  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PowerArmor {
 extern float DEG_1_PowerArmor;
 extern float fSmallAngleS_PowerArmor;
@@ -15901,7 +15901,7 @@ void init_Movement_Constants_fSmallAngleS_PowerArmor()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PowerArmor
 
-// @f4 0x142a74820
+// @f4 0x142a74820  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PowerArmor {
 extern float DEG_1_PowerArmor;
 extern float fSmallAngleSpeedS_PowerArmor;
@@ -15912,7 +15912,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PowerArmor()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PowerArmor
 
-// @f4 0x142a74840
+// @f4 0x142a74840  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PowerArmor {
 extern float fBS2HkScaleSC_PowerArmor;
 extern float vBS2HkScaleSC_PowerArmor;
@@ -15927,7 +15927,7 @@ void init_bhkConvert_vBS2HkScaleSC_PowerArmor()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PowerArmor
 
-// @f4 0x142a74870
+// @f4 0x142a74870  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_PowerArmor;
 extern float vHk2BSScaleSC_PowerArmor;
 extern float vHk2BSScaleSC_m128_f32_1_PowerArmor;

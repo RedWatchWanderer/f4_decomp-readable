@@ -4,7 +4,7 @@
 #include <string.h>
 #include "types/XAPO_REGISTRATION_PROPERTIES.h"
 
-// @f4 0x141b03d50
+// @f4 0x141b03d50  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:386
 
 class CXAPOBase
 {

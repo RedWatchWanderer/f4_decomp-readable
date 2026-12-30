@@ -5,7 +5,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 
-// @f4 0x140cfd120
+// @f4 0x140cfd120  game/savegame/BGSSaveLoadReferencesMap.cpp:123
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 

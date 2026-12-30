@@ -7,7 +7,7 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b8f40
+// @f4 0x1413b8f40  game/script/bindings/BGSBGSVoiceTypeBindings.cpp:18
 // src: STRING "VoiceType" (the script object type name it passes); reasoned name. It forwards the type id 0x65 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSVoiceTypeTypeToScript(void** owner)
@@ -17,7 +17,7 @@ void GameScript_BindBGSVoiceTypeTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x65, "VoiceType");
 }
 
-// @f4 0x142ad8620
+// @f4 0x142ad8620  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSVoiceTypeBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSVoiceTypeBindings;
@@ -33,7 +33,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSVoiceTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSVoiceTypeBindings
 
-// @f4 0x142ad8650
+// @f4 0x142ad8650  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSVoiceTypeBindings[];
@@ -48,7 +48,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings
 
-// @f4 0x142ad8680
+// @f4 0x142ad8680  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSVoiceTypeBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSVoiceTypeBindings;
@@ -64,7 +64,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSVoiceTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSVoiceTypeBindings
 
-// @f4 0x142ad86b0
+// @f4 0x142ad86b0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSVoiceTypeBindings;
 
@@ -78,7 +78,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSVoiceTypeBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSVoiceTypeBindings);
 }
 
-// @f4 0x142ad86e0
+// @f4 0x142ad86e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSVoiceTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSVoiceTypeBindings[];

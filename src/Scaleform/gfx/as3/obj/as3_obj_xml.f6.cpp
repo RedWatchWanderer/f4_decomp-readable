@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/as3/obj/as3_obj_xml in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14215da20
+// @f4 0x14215da20  Scaleform/kernel/SF_MsgFormat.h:1401
 namespace ns_Scaleform_Format_int_int_int_char_int {
 namespace Scaleform
 {
@@ -79,7 +79,7 @@ UPInt Format<int, int, int, const char*, int>(const MsgFormat::Sink& result, con
 }
 }   // namespace ns_Scaleform_Format_int_int_int_char_int
 
-// @f4 0x14215db00
+// @f4 0x14215db00  Scaleform/kernel/SF_MsgFormat.h:1311
 namespace ns_Scaleform_Format_char_char_int {
 namespace Scaleform
 {

@@ -17,7 +17,7 @@
 #include "types/BGSSoundOutput.h"
 #include "types/TESTopic.h"
 
-// @f4 0x1402c76a0
+// @f4 0x1402c76a0  shared/tesforms/character/BGSSceneActionRadio.cpp:245
 namespace ns_BGSSceneActionRadio_EndAction {
 class TESTopic;
 
@@ -243,7 +243,7 @@ void BGSSceneActionRadio::EndAction(BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionRadio_EndAction
 
-// @f4 0x1402c7ce0
+// @f4 0x1402c7ce0  shared/tesforms/character/BGSSceneActionRadio.cpp:411
 namespace ns_BGSSceneActionRadio_InitLoadGame {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

@@ -22,7 +22,7 @@
 #include "types/BSCriticalSection.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140c48880
+// @f4 0x140c48880  game/interface/PipboyWorkshopData.cpp:59
 namespace ns_PipboyWorkshopData_DoClearSink {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -350,7 +350,7 @@ void PipboyWorkshopData::DoClearSink()
 }
 }   // namespace ns_PipboyWorkshopData_DoClearSink
 
-// @f4 0x140c48c50
+// @f4 0x140c48c50  game/interface/PipboyWorkshopData.cpp:320
 namespace ns_PipboyWorkshopData_ProcessEvent_Workshop {
 // src: PC_PDB_2019 0x140c48c50
 
@@ -566,7 +566,7 @@ BSEventNotifyControl PipboyWorkshopData::ProcessEvent(const Workshop::WorkshopMo
 }
 }   // namespace ns_PipboyWorkshopData_ProcessEvent_Workshop
 
-// @f4 0x140c492b0
+// @f4 0x140c492b0  game/interface/PipboyWorkshopData.cpp:189
 namespace ns_PipboyWorkshopData_PopulateEntry_BGSDefaultObject {
 // src: PC_PDB_2019 0x140c492b0
 class PipboyArray;
@@ -610,7 +610,7 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BG
 }
 }   // namespace ns_PipboyWorkshopData_PopulateEntry_BGSDefaultObject
 
-// @f4 0x140c49320
+// @f4 0x140c49320  game/interface/PipboyWorkshopData.cpp:210
 namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo {
 class PipboyWorkshopData;
 struct NameSource;
@@ -640,7 +640,7 @@ void PipboyWorkshopData_PopulateEntry_ActorValueInfo(PipboyWorkshopData* unused,
 }
 }   // namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo
 
-// @f4 0x140c49390
+// @f4 0x140c49390  game/interface/PipboyWorkshopData.cpp:224
 namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS {
 
 class BGSKeywordForm {
@@ -741,7 +741,7 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BS
 }
 }   // namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS
 
-// @f4 0x140c49550
+// @f4 0x140c49550  game/interface/PipboyWorkshopData.cpp:241
 namespace ns_PipboyWorkshopData_SetRatingAndGetFunctions {
 
 class ActorValueInfo {

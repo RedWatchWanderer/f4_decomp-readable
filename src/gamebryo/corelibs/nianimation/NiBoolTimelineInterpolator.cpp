@@ -10,7 +10,7 @@
 #include "types/NiBoolTimelineInterpolator.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c348d0
+// @f4 0x141c348d0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:152
 void NiBoolInterpolator_LoadBinary();
 
 void NiBoolTimelineInterpolator_LoadBinary(void)
@@ -19,7 +19,7 @@ void NiBoolTimelineInterpolator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c348e0
+// @f4 0x141c348e0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:157
 void NiBoolInterpolator_LinkObject();
 
 void NiBoolTimelineInterpolator_LinkObject(void)
@@ -28,7 +28,7 @@ void NiBoolTimelineInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c348f0
+// @f4 0x141c348f0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:162
 void NiBoolInterpolator_RegisterStreamables();
 
 void NiBoolTimelineInterpolator_RegisterStreamables(void)
@@ -37,7 +37,7 @@ void NiBoolTimelineInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c34900
+// @f4 0x141c34900  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:167
 void NiBoolInterpolator_SaveBinary();
 
 void NiBoolTimelineInterpolator_SaveBinary(void)
@@ -46,7 +46,7 @@ void NiBoolTimelineInterpolator_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c34910
+// @f4 0x141c34910  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:172
 void NiBoolInterpolator_IsEqual();
 
 void NiBoolTimelineInterpolator_IsEqual(void)
@@ -55,7 +55,7 @@ void NiBoolTimelineInterpolator_IsEqual(void)
     return;
 }
 
-// @f4 0x141c34920
+// @f4 0x141c34920  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:148
 namespace ns_NiBoolTimelineInterpolator_CreateObject {
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
@@ -95,7 +95,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_CreateObject()
 }
 }   // namespace ns_NiBoolTimelineInterpolator_CreateObject
 
-// @f4 0x141c349e0
+// @f4 0x141c349e0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:26
 namespace ns_NiBoolTimelineInterpolator_ctor_NiBoolData {
 extern "C" uint8_t NiBoolTimelineInterpolator_vftable[];
 
@@ -121,7 +121,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_NiBoolData(NiBoolTim
 }
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_NiBoolData
 
-// @f4 0x141c34a20
+// @f4 0x141c34a20  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:32
 namespace ns_NiBoolTimelineInterpolator_ctor_bool {
 struct NiBoolTimelineInterpolator
 {
@@ -143,7 +143,7 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineI
 }
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_bool
 
-// @f4 0x141c34c20
+// @f4 0x141c34c20  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:148
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolTimelineInterpolator_CreateObject();
 
@@ -212,7 +212,7 @@ void* NiBoolTimelineInterpolator_scalar_deleting_dtor(void** self, uint32_t flag
     return self;
 }
 
-// @f4 0x141c34cd0
+// @f4 0x141c34cd0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:22
 namespace ns_NiBoolTimelineInterpolator_GetRTTI {
 extern const NiRTTI NiBoolTimelineInterpolator_ms_RTTI;
 
@@ -228,7 +228,7 @@ const NiRTTI* NiBoolTimelineInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBoolTimelineInterpolator_GetRTTI
 
-// @f4 0x141c34ce0
+// @f4 0x141c34ce0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:35
 void NiInterpolator_Update();
 
 void NiBoolTimelineInterpolator_Update(void)
@@ -237,7 +237,7 @@ void NiBoolTimelineInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c34cf0
+// @f4 0x141c34cf0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:38
 void NiInterpolator_Update_NiColorA();
 
 void NiBoolTimelineInterpolator_Update_NiColorA(void)
@@ -246,7 +246,7 @@ void NiBoolTimelineInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c34d00
+// @f4 0x141c34d00  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:37
 void NiInterpolator_Update_NiPoint3();
 
 void NiBoolTimelineInterpolator_Update_NiPoint3(void)
@@ -255,7 +255,7 @@ void NiBoolTimelineInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c34d10
+// @f4 0x141c34d10  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:39
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBoolTimelineInterpolator_Update_NiQuatTransform(void)
@@ -264,7 +264,7 @@ void NiBoolTimelineInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c34d20
+// @f4 0x141c34d20  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.h:36
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBoolTimelineInterpolator_Update_NiQuaternion(void)
@@ -273,7 +273,7 @@ void NiBoolTimelineInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x142af15b0
+// @f4 0x142af15b0  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolTimelineInterpolator_ms_RTTI;

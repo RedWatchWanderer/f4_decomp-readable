@@ -8,7 +8,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/BSPSysLODModifier.h"
 
-// @f4 0x1428c7c10
+// @f4 0x1428c7c10  bsshader/BSPSysLODModifier.cpp:100
 namespace ns_BSPSysLODModifier_CopyMembers {
 struct BSPSysLODModifier;
 struct Arg1;
@@ -45,7 +45,7 @@ void BSPSysLODModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers
 
-// @f4 0x1428c7c50
+// @f4 0x1428c7c50  bsshader/BSPSysLODModifier.cpp:114
 namespace ns_BSPSysLODModifier_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -100,7 +100,7 @@ void LoadBinary(BSPSysLODModifier* object, NiStream& kStream)
 }
 }   // namespace ns_BSPSysLODModifier_LoadBinary
 
-// @f4 0x1428c7d00
+// @f4 0x1428c7d00  bsshader/BSPSysLODModifier.cpp:126
 void NiPSysModifier_LinkObject();
 
 void BSPSysLODModifier_LinkObject(void)
@@ -109,7 +109,7 @@ void BSPSysLODModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x1428c7d10
+// @f4 0x1428c7d10  bsshader/BSPSysLODModifier.cpp:131
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysLODModifier_RegisterStreamables(void)
@@ -118,7 +118,7 @@ void BSPSysLODModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c7d20
+// @f4 0x1428c7d20  bsshader/BSPSysLODModifier.cpp:136
 namespace ns_BSPSysLODModifier_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -172,7 +172,7 @@ void SaveBinary(BSPSysLODModifier* object, NiStream& kStream)
 }
 }   // namespace ns_BSPSysLODModifier_SaveBinary
 
-// @f4 0x1428c7f90
+// @f4 0x1428c7f90  bsshader/BSPSysLODModifier.cpp:57
 // Target: BSPSysLODModifier_Update (170 bytes)
 struct R { char pad[0x108]; unsigned __int64 flags; char pad2[0x1b8 - 0x110]; float value; };
 struct Q { char pad[0x48]; R* r; };
@@ -205,7 +205,7 @@ bool BSPSysLODModifier_Update(Obj* self)
     return true;
 }
 
-// @f4 0x1428c8040
+// @f4 0x1428c8040  bsshader/BSPSysLODModifier.cpp:45
 namespace ns_BSPSysLODModifier_ctor {
 struct BSPSysLODModifier
 {
@@ -231,7 +231,7 @@ BSPSysLODModifier* BSPSysLODModifier_ctor(BSPSysLODModifier* apThis)
 }
 }   // namespace ns_BSPSysLODModifier_ctor
 
-// @f4 0x1428c8090
+// @f4 0x1428c8090  bsshader/BSPSysLODModifier.cpp:111
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysLODModifier_CreateObject();
 
@@ -263,7 +263,7 @@ NiPSysModifier* BSPSysLODModifier_scalar_deleting_dtor(NiPSysModifier* modifier,
     return modifier;
 }
 
-// @f4 0x1428c8110
+// @f4 0x1428c8110  bsshader/BSPSysLODModifier.h:30
 namespace ns_BSPSysLODModifier_GetRTTI {
 extern const NiRTTI BSPSysLODModifier_ms_RTTI;
 
@@ -279,7 +279,7 @@ const NiRTTI* BSPSysLODModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysLODModifier_GetRTTI
 
-// @f4 0x1428c8120
+// @f4 0x1428c8120  gamebryo/corelibs/niparticle/NiParticleSystem.h:100
 // A float kept in a one-member struct.
 struct NiParticleSystem_SetLODEmitScale_Value
 {
@@ -303,13 +303,13 @@ void NiParticleSystem_SetLODEmitScale_Object::NiParticleSystem_SetLODEmitScale(f
     previous = old;
 }
 
-// @f4 0x1428c8140
+// @f4 0x1428c8140  gamebryo/corelibs/niparticle/NiParticleSystem.h:106
 void NiParticleSystem_SetLODSizeScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x190) = value;
 }
 
-// @f4 0x142b4fc60
+// @f4 0x142b4fc60  bsshader/BSPSysLODModifier.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysLODModifier_ms_RTTI;

@@ -5,7 +5,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x142208720
+// @f4 0x142208720  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -17,7 +17,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destinat
     return destination;
 }
 
-// @f4 0x142208760
+// @f4 0x142208760  Scaleform/gfx/GFx_DisplayObjContainer.cpp:33
 namespace ns_Scaleform_GFx_DisplayObjContainer_ctor {
 struct Base;
 struct Member;
@@ -76,7 +76,7 @@ Object::Object(void* pbindingDefImpl, void* pasRoot, void* pparent, const Handle
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_ctor
 
-// @f4 0x1422087f0
+// @f4 0x1422087f0  Scaleform/gfx/GFx_DisplayList.h:251
 namespace ns_Scaleform_GFx_DisplayList_dtor {
 struct DisplayList;
 struct DepthToIndexContainer;
@@ -127,7 +127,7 @@ void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_dtor
 
-// @f4 0x142208840
+// @f4 0x142208840  Scaleform/gfx/GFx_DisplayObjContainer.cpp:38
 namespace ns_Scaleform_GFx_DisplayObjContainer_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport[];
@@ -172,7 +172,7 @@ void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_dtor
 
-// @f4 0x142208940
+// @f4 0x142208940  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontManager_operator_assign {
 namespace Scaleform {
 class RefCountVImpl { public: virtual ~RefCountVImpl(); void Scaleform_RefCountImpl_Release(); /* Release */ };
@@ -271,7 +271,7 @@ void* Scaleform_GFx_DisplayObjContainer_scalar_deleting_dtor(void* apArg1, int a
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_scalar_deleting_dtor
 
-// @f4 0x142208bd0
+// @f4 0x142208bd0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:295
 namespace ns_Scaleform_GFx_DisplayObjContainer_CalcDisplayListHitTestMaskArray {
 namespace Scaleform {
 
@@ -474,7 +474,7 @@ void Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray(
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_CalcDisplayListHitTestMaskArray
 
-// @f4 0x142208d80
+// @f4 0x142208d80  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc {
 void Scaleform_RefCountImpl_AddRef(void* value);
 
@@ -494,7 +494,7 @@ void Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc(ReferenceHolder* p, R
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc
 
-// @f4 0x142208dc0
+// @f4 0x142208dc0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:704
 namespace ns_Scaleform_GFx_DisplayObjContainer_Contains {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObjContainer.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -912,7 +912,7 @@ bool DisplayObjContainer::Contains(DisplayObjectBase* ch) const
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_Contains
 
-// @f4 0x142209000
+// @f4 0x142209000  Scaleform/gfx/GFx_DisplayObjContainer.cpp:698
 namespace ns_Scaleform_GFx_DisplayObjContainer_FillTabableArray {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -971,7 +971,7 @@ void Scaleform_GFx_DisplayObjContainer_FillTabableArray(Scaleform::GFx::DisplayO
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_FillTabableArray
 
-// @f4 0x142209040
+// @f4 0x142209040  Scaleform/gfx/GFx_DisplayObjContainer.cpp:99
 namespace ns_Scaleform_GFx_DisplayObjContainer_FindRootNode {
 // src: PC_PDB_2019 0x142209040
 
@@ -1029,7 +1029,7 @@ MovieDefRootNode* DisplayObjContainer::FindRootNode() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_FindRootNode
 
-// @f4 0x142209080
+// @f4 0x142209080  Scaleform/gfx/GFx_DisplayObjContainer.cpp:825
 namespace ns_Scaleform_GFx_DisplayObjContainer_ForceShutdown {
 struct DisplayObjContainer;
 
@@ -1047,7 +1047,7 @@ void Scaleform_GFx_DisplayObjContainer_ForceShutdown(DisplayObjContainer* apArg1
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_ForceShutdown
 
-// @f4 0x142209090
+// @f4 0x142209090  Scaleform/gfx/GFx_DisplayObjContainer.h:178
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetAvmDispContainer {
 // src: PC_PDB_2019 0x142209090
 
@@ -1082,13 +1082,13 @@ Scaleform::GFx::AvmDisplayObjContainerBase* Scaleform::GFx::DisplayObjContainer:
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetAvmDispContainer
 
-// @f4 0x1422090a0
+// @f4 0x1422090a0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422090b0
+// @f4 0x1422090b0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:236
 extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
 
 uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
@@ -1102,7 +1102,7 @@ uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
   return *(uint64_t *)(*(int64_t *)(self + 0xd8) + displayIndex * 0x10);
 }
 
-// @f4 0x1422090f0
+// @f4 0x1422090f0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:221
 struct Table
 {
     uint8_t unk00[0xd8];
@@ -1118,7 +1118,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetChildAt(const Table* table, uint32_t 
     return table->items[i * 2];
 }
 
-// @f4 0x1422092b0
+// @f4 0x1422092b0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:721
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetFontManager {
 struct Object
 {
@@ -1774,7 +1774,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetFontManager
 
-// @f4 0x1422092f0
+// @f4 0x1422092f0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:230
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetIdAtDepth {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObjContainer.cpp, DisplayObjContainer::GetIdAtDepth
 // src: PC_PDB_2019 0x1422092f0
@@ -1866,7 +1866,7 @@ Scaleform::GFx::ResourceId Scaleform::GFx::DisplayObjContainer::GetIdAtDepth(int
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetIdAtDepth
 
-// @f4 0x142209cc0
+// @f4 0x142209cc0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:831
 namespace ns_Scaleform_GFx_DisplayObjContainer_Has3D {
 namespace Scaleform { namespace GFx {
 
@@ -1941,7 +1941,7 @@ bool DisplayObjContainer::Has3D()
 } }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_Has3D
 
-// @f4 0x142209dc0
+// @f4 0x142209dc0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:137
 namespace ns_Scaleform_GFx_DisplayObjContainer_MoveDisplayObject {
 struct DisplayObjContainer;
 
@@ -1962,7 +1962,7 @@ void DisplayObjContainer::MoveDisplayObject(void* pos)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_MoveDisplayObject
 
-// @f4 0x142209df0
+// @f4 0x142209df0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:117
 namespace ns_Scaleform_GFx_DisplayObjContainer_OnInsertionAsLevel {
 namespace Scaleform { namespace GFx {
 
@@ -2235,7 +2235,7 @@ void DisplayObjContainer::OnInsertionAsLevel(int level)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_OnInsertionAsLevel
 
-// @f4 0x14220a340
+// @f4 0x14220a340  Scaleform/gfx/GFx_DisplayObjContainer.cpp:659
 namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateFocusGroupMask {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObjContainer.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2906,7 +2906,7 @@ void DisplayObjContainer::PropagateFocusGroupMask(unsigned mask)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateFocusGroupMask
 
-// @f4 0x14220a3d0
+// @f4 0x14220a3d0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:278
 namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent {
 struct CountedPtr;
 
@@ -3034,7 +3034,7 @@ void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(DisplayObjContainer* se
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent
 
-// @f4 0x14220a440
+// @f4 0x14220a440  Scaleform/gfx/GFx_DisplayObjContainer.cpp:255
 namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent {
 struct EventId
 {
@@ -3184,7 +3184,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent
 
-// @f4 0x14220a5a0
+// @f4 0x14220a5a0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc {
 struct Object
 {
@@ -3208,7 +3208,7 @@ void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Object* object, void* const
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc
 
-// @f4 0x14220a600
+// @f4 0x14220a600  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_AmpMovieObjectDesc {
 struct Object
 {
@@ -3232,7 +3232,7 @@ void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Object* object, void* const
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_AmpMovieObjectDesc
 
-// @f4 0x14220a6a0
+// @f4 0x14220a6a0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:204
 namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3266,7 +3266,7 @@ void DisplayObjContainer::RemoveDisplayObject(int depth, Object* id)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int
 
-// @f4 0x14220a6e0
+// @f4 0x14220a6e0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:211
 namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase {
 struct DisplayObjContainer;
 
@@ -3289,7 +3289,7 @@ void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase(Dis
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase
 
-// @f4 0x14220a720
+// @f4 0x14220a720  Scaleform/gfx/GFx_DisplayObjContainer.cpp:179
 namespace ns_Scaleform_GFx_DisplayObjContainer_ReplaceDisplayObject {
 // src: PC_PDB_2019 0x14220a720
 namespace Scaleform {
@@ -3374,7 +3374,7 @@ void DisplayObjContainer::ReplaceDisplayObject(const CharPosInfo& pos, DisplayOb
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_ReplaceDisplayObject
 
-// @f4 0x14220a7b0
+// @f4 0x14220a7b0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_AmpMovieObjectDesc {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -3485,7 +3485,7 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, AllocatorLH<Sc
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_AmpMovieObjectDesc
 
-// @f4 0x14220a860
+// @f4 0x14220a860  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_uchar_AllocatorGH {
 namespace Scaleform
 {
@@ -3563,7 +3563,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uchar_AllocatorGH
 
-// @f4 0x14220a8e0
+// @f4 0x14220a8e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc {
 namespace Scaleform {
 
@@ -3632,7 +3632,7 @@ void ArrayDataBase<Ptr<AmpMovieObjectDesc>, AllocatorLH<Ptr<AmpMovieObjectDesc>,
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc
 
-// @f4 0x14220aaa0
+// @f4 0x14220aaa0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:733
 namespace ns_Scaleform_GFx_DisplayObjContainer_SetStateChangeFlags {
 namespace Scaleform { namespace GFx {
 class DisplayObjectBase {
@@ -3782,7 +3782,7 @@ void DisplayObjContainer::SetStateChangeFlags(unsigned char flags) {
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_SetStateChangeFlags
 
-// @f4 0x14220ab20
+// @f4 0x14220ab20  Scaleform/gfx/GFx_DisplayObjContainer.cpp:846
 void Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective(void* self);
 
 class Item
@@ -3829,7 +3829,7 @@ void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(ItemArray* self)
     }
 }
 
-// @f4 0x142b1b0c0
+// @f4 0x142b1b0c0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

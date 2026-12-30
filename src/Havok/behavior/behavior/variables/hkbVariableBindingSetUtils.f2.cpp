@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbVariableValueSet.h"
 
-// @f4 0x1418d2060
+// @f4 0x1418d2060  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:394
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_float {
 // src: PC_PDB_2019 0x1418d2060
 
@@ -183,7 +183,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<float>(
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_float
 
-// @f4 0x1418d22d0
+// @f4 0x1418d22d0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:394
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_bool {
 // Private stand-ins (Q5 flag): hkbVariableValue, hkbVariableBounds, hkbSyncVariableSetup and the binding (only the
 // fields the listing touches, at the listing's offsets).
@@ -267,7 +267,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<bool>(hkbSyncVaria
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_bool
 
-// @f4 0x1418d2620
+// @f4 0x1418d2620  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:85
 bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_float(const float* value)
 {
     return 0.0f != *value;

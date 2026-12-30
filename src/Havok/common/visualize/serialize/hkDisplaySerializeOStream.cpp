@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141a90cf0
+// @f4 0x141a90cf0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:39
 // src: PC_PDB_2019 0x141a90cf0
 
 extern "C" { extern unsigned char hkDisplaySerializeOStream_vftable; }
@@ -73,7 +73,7 @@ hkDisplaySerializeOStream::hkDisplaySerializeOStream(hkStreamWriter* writer) thr
     m_writer = writer;
 }
 
-// @f4 0x141a90e20
+// @f4 0x141a90e20  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:52
 namespace ns_hkDisplaySerializeOStream_ctor_hkArray {
 struct hkDisplaySerializeOStream;
 
@@ -93,7 +93,7 @@ void* hkDisplaySerializeOStream_ctor_hkArray(hkDisplaySerializeOStream* apArg1, 
 }
 }   // namespace ns_hkDisplaySerializeOStream_ctor_hkArray
 
-// @f4 0x141a90e50
+// @f4 0x141a90e50  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:56
 void hkOArchive_writeArrayFloat32(void*, void*, int);
 
 void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* apArg2)
@@ -101,7 +101,7 @@ void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* apArg2)
     hkOArchive_writeArrayFloat32(apArg1, apArg2, 3);
 }
 
-// @f4 0x141a90e70
+// @f4 0x141a90e70  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:61
 namespace ns_hkDisplaySerializeOStream_writeTransform {
 class hkMatrix3f;
 class hkRotationf;
@@ -160,7 +160,7 @@ void hkDisplaySerializeOStream::writeTransform(hkTransformf const& t)
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeTransform
 
-// @f4 0x141a90ef0
+// @f4 0x141a90ef0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:81
 namespace ns_hkDisplaySerializeOStream_writeTriangle {
 struct Triangle;
 
@@ -181,7 +181,7 @@ void hkDisplaySerializeOStream_writeTriangle(hkDisplaySerializeOStream* apArg1, 
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeTriangle
 
-// @f4 0x141a90f30
+// @f4 0x141a90f30  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:101
 namespace ns_hkDisplaySerializeOStream_writeGeometry {
 struct Triangle {
     uint64_t unk00;
@@ -209,7 +209,7 @@ void hkDisplaySerializeOStream_writeGeometry(hkDisplaySerializeOStream* dest, hk
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeGeometry
 
-// @f4 0x141a90fb0
+// @f4 0x141a90fb0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:88
 namespace ns_hkDisplaySerializeOStream_writeVectorArray {
 
 
@@ -231,7 +231,7 @@ void hkDisplaySerializeOStream::writeVectorArray(const hkArrayBase<hkVector4f>& 
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeVectorArray
 
-// @f4 0x141a91020
+// @f4 0x141a91020  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:132
 namespace ns_hkDisplaySerializeOStream_writeDisplayGeometry {
 class hkOArchive {
 public:
@@ -443,7 +443,7 @@ void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeDisplayGeometry
 
-// @f4 0x141a913d0
+// @f4 0x141a913d0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:417
 struct Object;
 
 struct Object
@@ -458,7 +458,7 @@ void hkDisplaySerializeOStream_writeHash(hkDisplaySerializeOStream* apArg1, Obje
     hkOArchive_write64u(apArg1, apArg2->m0);
 }
 
-// @f4 0x141a913e0
+// @f4 0x141a913e0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:422
 namespace ns_hkDisplaySerializeOStream_writeAabb {
 struct hkAabb;
 
@@ -477,7 +477,7 @@ void hkDisplaySerializeOStream_writeAabb(void* apArg1, hkAabb* aabb)
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeAabb
 
-// @f4 0x141a91420
+// @f4 0x141a91420  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:117
 extern uint64_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(uint64_t);
 
 int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
@@ -488,7 +488,7 @@ int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
   return hkArrayBase + *(int *)(g + 0x28) * 0xc + 4;
 }
 
-// @f4 0x141a91450
+// @f4 0x141a91450  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:125
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase {
 struct Container
 {
@@ -503,7 +503,7 @@ uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const Contai
 }
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase
 
-// @f4 0x141a91470
+// @f4 0x141a91470  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:269
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry {
 // src: PC_PDB_2019 0x141a91470
 
@@ -602,7 +602,7 @@ unsigned int hkDisplaySerializeOStream::computeBytesRequired(hkDisplayGeometry* 
 }
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry
 
-// @f4 0x141a91580
+// @f4 0x141a91580  Havok/common/visualize/serialize/hkDisplaySerializeOStream.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

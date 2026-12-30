@@ -5,7 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1402f8410
+// @f4 0x1402f8410  shared/tesforms/objects/BGSOutfit.cpp:38
 namespace ns_BGSOutfit_dtor {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -64,7 +64,7 @@ BGSOutfit::~BGSOutfit()
 }
 }   // namespace ns_BGSOutfit_dtor
 
-// @f4 0x1402f84c0
+// @f4 0x1402f84c0  shared/tesforms/objects/BGSOutfit.cpp:44
 namespace ns_BGSOutfit_ClearData {
 // The thread-local dword at TLS offset 0x9C0.  src: reasoned name
 // (the slot ScopedThreadValue swaps; etMemContextS is the .tls template slot)
@@ -115,7 +115,7 @@ void BGSOutfit_ClearData(BGSOutfit* self)
 }
 }   // namespace ns_BGSOutfit_ClearData
 
-// @f4 0x1402f8530
+// @f4 0x1402f8530  shared/tesforms/objects/BGSOutfit.cpp:60
 namespace ns_BGSOutfit_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -472,7 +472,7 @@ bool BGSOutfit::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSOutfit_Load
 
-// @f4 0x1402f8880
+// @f4 0x1402f8880  shared/tesforms/objects/BGSOutfit.cpp:124
 namespace ns_BGSOutfit_InitItemImpl {
 class TESFile;
 
@@ -567,7 +567,7 @@ void BGSOutfit::InitItemImpl() {
 }
 }   // namespace ns_BGSOutfit_InitItemImpl
 
-// @f4 0x1402f8a40
+// @f4 0x1402f8a40  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSOutfit, 128, 83, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 128 (0x80); then it sets its own vtable.  src: RTTI (the vtables it stores)

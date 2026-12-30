@@ -8,7 +8,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarEntity.h"
 
-// @f4 0x141f2b390
+// @f4 0x141f2b390  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:21
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkcdPlanarSolid_ctor_int {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -81,7 +81,7 @@ hkcdPlanarSolid::hkcdPlanarSolid(const hkcdPlanarGeometryPlanesCollection* plane
 }   // namespace ns_hkcdPlanarSolid_ctor_int
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f2b5c0
+// @f4 0x141f2b5c0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:46
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkcdPlanarSolid_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -223,7 +223,7 @@ hkcdPlanarSolid::hkcdPlanarSolid(const hkcdPlanarSolid& other) :
 }   // namespace ns_hkcdPlanarSolid_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f2b770
+// @f4 0x141f2b770  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:63
 namespace ns_hkcdPlanarSolid_dtor {
 // src: PC_PDB_2019 0x141f2b770
 
@@ -242,7 +242,7 @@ hkcdPlanarSolid::~hkcdPlanarSolid() {
 }
 }   // namespace ns_hkcdPlanarSolid_dtor
 
-// @f4 0x141f2e4a0
+// @f4 0x141f2e4a0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:242
 namespace ns_hkcdPlanarSolid_optimizeStorage {
 // Havok: rebuilds the node storage of a planar solid without the free nodes and remaps every node id.
 
@@ -454,7 +454,7 @@ void hkcdPlanarSolid::optimizeStorage()
 }
 }   // namespace ns_hkcdPlanarSolid_optimizeStorage
 
-// @f4 0x141f2f200
+// @f4 0x141f2f200  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:1342
 namespace ns_hkcdPlanarSolid_computeBoundary {
 namespace hkcdPlanarGeometryPrimitives {
 template <int BlockSize> class Collection : public hkReferencedObject {
@@ -563,7 +563,7 @@ void hkcdPlanarSolid::computeBoundary(hkcdConvexCellsTree3D *cellGraph,hkcdPlana
 }
 }   // namespace ns_hkcdPlanarSolid_computeBoundary
 
-// @f4 0x141f2f700
+// @f4 0x141f2f700  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:1458
 namespace ns_hkcdPlanarSolid_dbgPrint {
 // Havok planar solid: prints every node of the BSP tree to the report stream.
 
@@ -659,7 +659,7 @@ void hkcdPlanarSolid::dbgPrint() const
 }
 }   // namespace ns_hkcdPlanarSolid_dbgPrint
 
-// @f4 0x141f31780
+// @f4 0x141f31780  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkArray {
 class hkMemoryAllocator {
 public:

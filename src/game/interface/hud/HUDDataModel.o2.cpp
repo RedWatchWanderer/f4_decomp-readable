@@ -17,7 +17,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a5d100
+// @f4 0x140a5d100  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent {
@@ -43,7 +43,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSinglet
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent
 
-// @f4 0x140a5d130
+// @f4 0x140a5d130  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent {
@@ -69,7 +69,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentE
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5d160
+// @f4 0x140a5d160  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<ConditionBoyEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceConditionBoyEvent {
@@ -95,7 +95,7 @@ void BSTGlobalEvent_EventSourceConditionBoyEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ConditionBoyEvent
 
-// @f4 0x140a5d190
+// @f4 0x140a5d190  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<FaderMenuDisplayState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceFaderMenuDisplayState {
@@ -121,7 +121,7 @@ void BSTGlobalEvent_EventSourceFaderMenuDisplayStateSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_FaderMenuDisplayState
 
-// @f4 0x140a5d1c0
+// @f4 0x140a5d1c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent {
@@ -147,7 +147,7 @@ void BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActivatePickRefEvent
 
-// @f4 0x140a5d1f0
+// @f4 0x140a5d1f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent {
@@ -173,7 +173,7 @@ void BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAutoAimActorEvent
 
-// @f4 0x140a5d220
+// @f4 0x140a5d220  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent {
@@ -199,7 +199,7 @@ void BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140a5d250
+// @f4 0x140a5d250  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_SaveLoadMessageTypeEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent {
@@ -225,7 +225,7 @@ void BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_SaveLoadMessageTypeEvent
 
-// @f4 0x140a5d280
+// @f4 0x140a5d280  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<VATSCommandTargetEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSCommandTargetEvent {
@@ -251,7 +251,7 @@ void BSTGlobalEvent_EventSourceVATSCommandTargetEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSCommandTargetEvent
 
-// @f4 0x140a5d2b0
+// @f4 0x140a5d2b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent {
@@ -277,7 +277,7 @@ void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSingleton::KillS
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5d2e0
+// @f4 0x140a5d2e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // src: reasoned name. A cached object released through its virtual at slot 1 (+8) with false.
 class HUDDataModel {
@@ -298,7 +298,7 @@ void BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_HUDDataModel_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140a5d310
+// @f4 0x140a5d310  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ColorUpdateEvent {
 // BSTGlobalEvent::EventSource<ColorUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceColorUpdateEvent {
@@ -324,7 +324,7 @@ void BSTGlobalEvent_EventSourceColorUpdateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ColorUpdateEvent
 
-// @f4 0x140a5d340
+// @f4 0x140a5d340  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_DoBeforeNewOrLoadCompletedEvent {
 // BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEvent {
@@ -350,7 +350,7 @@ void BSTGlobalEvent_EventSourceDoBeforeNewOrLoadCompletedEventSingleton::KillSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_DoBeforeNewOrLoadCompletedEvent
 
-// @f4 0x140a5d370
+// @f4 0x140a5d370  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_QueueSurvivalBumpDownMessage {
 // BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessage {
@@ -376,7 +376,7 @@ void BSTGlobalEvent_EventSourceQueueSurvivalBumpDownMessageSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_QueueSurvivalBumpDownMessage
 
-// @f4 0x140a5d3a0
+// @f4 0x140a5d3a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_RevertPlayerCharacterEvent {
 // BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceRevertPlayerCharacterEvent {
@@ -402,7 +402,7 @@ void BSTGlobalEvent_EventSourceRevertPlayerCharacterEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_RevertPlayerCharacterEvent
 
-// @f4 0x140a5d3d0
+// @f4 0x140a5d3d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEvent {
@@ -428,7 +428,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventConditionBoyEventSDMBase::Kil
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ConditionBoyEvent
 
-// @f4 0x140a5d400
+// @f4 0x140a5d400  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayState {
@@ -454,7 +454,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventFaderMenuDisplayStateSDMBase:
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_FaderMenuDisplayState
 
-// @f4 0x140a5d430
+// @f4 0x140a5d430  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEvent {
@@ -480,7 +480,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActivatePickRefEventSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
-// @f4 0x140a5d460
+// @f4 0x140a5d460  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEvent {
@@ -506,7 +506,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAutoAimActorEventSDMBas
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
-// @f4 0x140a5d490
+// @f4 0x140a5d490  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEvent {
@@ -532,7 +532,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventSaveLoadMessageStringEventSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140a5d4c0
+// @f4 0x140a5d4c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEvent {
@@ -558,7 +558,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSCommandTargetEventSDMBase
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSCommandTargetEvent
 
-// @f4 0x140a5d4f0
+// @f4 0x140a5d4f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentEvent {
@@ -584,7 +584,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventVATSForcedEnemyHealthPercentE
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5d520
+// @f4 0x140a5d520  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ConditionBoyEvent {
 // BSTGlobalEvent::EventSource<ConditionBoyEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceConditionBoyEvent {
@@ -610,7 +610,7 @@ void BSTGlobalEvent_EventSourceConditionBoyEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ConditionBoyEvent
 
-// @f4 0x140a5d550
+// @f4 0x140a5d550  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_FaderMenuDisplayState {
 // BSTGlobalEvent::EventSource<FaderMenuDisplayState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceFaderMenuDisplayState {
@@ -636,7 +636,7 @@ void BSTGlobalEvent_EventSourceFaderMenuDisplayStateSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_FaderMenuDisplayState
 
-// @f4 0x140a5d580
+// @f4 0x140a5d580  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActivatePickRefEvent {
 // BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActivatePickRefEvent {
@@ -662,7 +662,7 @@ void BSTGlobalEvent_EventSourcePlayerActivatePickRefEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActivatePickRefEvent
 
-// @f4 0x140a5d5b0
+// @f4 0x140a5d5b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAutoAimActorEvent {
 // BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAutoAimActorEvent {
@@ -688,7 +688,7 @@ void BSTGlobalEvent_EventSourcePlayerAutoAimActorEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAutoAimActorEvent
 
-// @f4 0x140a5d5e0
+// @f4 0x140a5d5e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_SaveLoadMessageStringEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageStringEvent {
@@ -714,7 +714,7 @@ void BSTGlobalEvent_EventSourceSaveLoadMessageStringEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_SaveLoadMessageStringEvent
 
-// @f4 0x140a5d610
+// @f4 0x140a5d610  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_SaveLoadMessageTypeEvent {
 // BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceSaveLoadMessageTypeEvent {
@@ -740,7 +740,7 @@ void BSTGlobalEvent_EventSourceSaveLoadMessageTypeEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SaveLoadMessageTypeEvent
 
-// @f4 0x140a5d640
+// @f4 0x140a5d640  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSCommandTargetEvent {
 // BSTGlobalEvent::EventSource<VATSCommandTargetEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSCommandTargetEvent {
@@ -766,7 +766,7 @@ void BSTGlobalEvent_EventSourceVATSCommandTargetEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSCommandTargetEvent
 
-// @f4 0x140a5d670
+// @f4 0x140a5d670  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSForcedEnemyHealthPercentEvent {
 // BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEvent {
@@ -792,7 +792,7 @@ void BSTGlobalEvent_EventSourceVATSForcedEnemyHealthPercentEventSDMBase::KillSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5d6a0
+// @f4 0x140a5d6a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel {
 struct HUDDataModel
 {
@@ -813,7 +813,7 @@ void BSTSingletonSDMBase_KillSDM_HUDDataModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDataModel
 
-// @f4 0x140a5d6d0
+// @f4 0x140a5d6d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkColorUpdateEvent;  // BSTEventSink<ColorUpdateEvent>
 
@@ -829,7 +829,7 @@ void BSTEventSinkColorUpdateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a5d700
+// @f4 0x140a5d700  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent {
 struct BSTEventSinkDoBeforeNewOrLoadCompletedEvent;  // BSTEventSink<DoBeforeNewOrLoadCompletedEvent>
 
@@ -845,7 +845,7 @@ void BSTEventSinkDoBeforeNewOrLoadCompletedEventPtrArray::MoveItems(uint32_t aiD
 }
 }   // namespace ns_BSTArray_MoveItems_DoBeforeNewOrLoadCompletedEvent
 
-// @f4 0x140a5d730
+// @f4 0x140a5d730  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage {
 struct BSTEventSinkQueueSurvivalBumpDownMessage;  // BSTEventSink<QueueSurvivalBumpDownMessage>
 
@@ -861,7 +861,7 @@ void BSTEventSinkQueueSurvivalBumpDownMessagePtrArray::MoveItems(uint32_t aiDest
 }
 }   // namespace ns_BSTArray_MoveItems_QueueSurvivalBumpDownMessage
 
-// @f4 0x140a5d760
+// @f4 0x140a5d760  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent {
 struct BSTEventSinkRevertPlayerCharacterEvent;  // BSTEventSink<RevertPlayerCharacterEvent>
 
@@ -877,7 +877,7 @@ void BSTEventSinkRevertPlayerCharacterEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_RevertPlayerCharacterEvent
 
-// @f4 0x140a5d790
+// @f4 0x140a5d790  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ConditionBoyEvent {
 struct BSTEventSinkBSTValueRequestEventConditionBoyEvent;  // BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>
 
@@ -893,7 +893,7 @@ void BSTEventSinkBSTValueRequestEventConditionBoyEventPtrArray::MoveItems(uint32
 }
 }   // namespace ns_BSTArray_MoveItems_ConditionBoyEvent
 
-// @f4 0x140a5d7c0
+// @f4 0x140a5d7c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState {
 struct BSTEventSinkBSTValueRequestEventFaderMenuDisplayState;  // BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>
 
@@ -909,7 +909,7 @@ void BSTEventSinkBSTValueRequestEventFaderMenuDisplayStatePtrArray::MoveItems(ui
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_FaderMenuDisplayState
 
-// @f4 0x140a5d7f0
+// @f4 0x140a5d7f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>
 
@@ -925,7 +925,7 @@ void BSTEventSinkBSTValueRequestEventPlayerActivatePickRefEventPtrArray::MoveIte
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActivatePickRefEvent
 
-// @f4 0x140a5d820
+// @f4 0x140a5d820  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>
 
@@ -941,7 +941,7 @@ void BSTEventSinkBSTValueRequestEventPlayerAutoAimActorEventPtrArray::MoveItems(
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAutoAimActorEvent
 
-// @f4 0x140a5d850
+// @f4 0x140a5d850  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 struct BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEvent;  // BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>
 
@@ -957,7 +957,7 @@ void BSTEventSinkBSTValueRequestEventSaveLoadMessageStringEventPtrArray::MoveIte
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140a5d880
+// @f4 0x140a5d880  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent {
 struct BSTEventSinkBSTValueRequestEventVATSCommandTargetEvent;  // BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>
 
@@ -973,7 +973,7 @@ void BSTEventSinkBSTValueRequestEventVATSCommandTargetEventPtrArray::MoveItems(u
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSCommandTargetEvent
 
-// @f4 0x140a5d8b0
+// @f4 0x140a5d8b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 struct BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>
 
@@ -989,7 +989,7 @@ void BSTEventSinkBSTValueRequestEventVATSForcedEnemyHealthPercentEventPtrArray::
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5d8e0
+// @f4 0x140a5d8e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkConditionBoyEvent;  // BSTEventSink<ConditionBoyEvent>
 
@@ -1005,7 +1005,7 @@ void BSTEventSinkConditionBoyEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a5d910
+// @f4 0x140a5d910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState {
 struct BSTEventSinkFaderMenuDisplayState;  // BSTEventSink<FaderMenuDisplayState>
 
@@ -1021,7 +1021,7 @@ void BSTEventSinkFaderMenuDisplayStatePtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_FaderMenuDisplayState
 
-// @f4 0x140a5d940
+// @f4 0x140a5d940  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent {
 struct BSTEventSinkPlayerActivatePickRefEvent;  // BSTEventSink<PlayerActivatePickRefEvent>
 
@@ -1037,7 +1037,7 @@ void BSTEventSinkPlayerActivatePickRefEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActivatePickRefEvent
 
-// @f4 0x140a5d970
+// @f4 0x140a5d970  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent {
 struct BSTEventSinkPlayerAutoAimActorEvent;  // BSTEventSink<PlayerAutoAimActorEvent>
 
@@ -1053,7 +1053,7 @@ void BSTEventSinkPlayerAutoAimActorEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAutoAimActorEvent
 
-// @f4 0x140a5d9a0
+// @f4 0x140a5d9a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent {
 struct BSTEventSinkSaveLoadMessageStringEvent;  // BSTEventSink<SaveLoadMessageStringEvent>
 
@@ -1069,7 +1069,7 @@ void BSTEventSinkSaveLoadMessageStringEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_SaveLoadMessageStringEvent
 
-// @f4 0x140a5d9d0
+// @f4 0x140a5d9d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent {
 struct BSTEventSinkSaveLoadMessageTypeEvent;  // BSTEventSink<SaveLoadMessageTypeEvent>
 
@@ -1085,7 +1085,7 @@ void BSTEventSinkSaveLoadMessageTypeEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_SaveLoadMessageTypeEvent
 
-// @f4 0x140a5da00
+// @f4 0x140a5da00  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent {
 struct BSTEventSinkVATSCommandTargetEvent;  // BSTEventSink<VATSCommandTargetEvent>
 
@@ -1101,7 +1101,7 @@ void BSTEventSinkVATSCommandTargetEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSCommandTargetEvent
 
-// @f4 0x140a5da30
+// @f4 0x140a5da30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
 struct BSTEventSinkVATSForcedEnemyHealthPercentEvent;  // BSTEventSink<VATSForcedEnemyHealthPercentEvent>
 
@@ -1117,7 +1117,7 @@ void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::MoveItems(uint32_t a
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5da60
+// @f4 0x140a5da60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1259,7 +1259,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify(c
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_Notify
 
-// @f4 0x140a5dd60
+// @f4 0x140a5dd60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1401,7 +1401,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Not
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_Notify
 
-// @f4 0x140a5e060
+// @f4 0x140a5e060  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1543,7 +1543,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_Notify
 
-// @f4 0x140a5e360
+// @f4 0x140a5e360  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1685,7 +1685,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify(
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_Notify
 
-// @f4 0x140a5e660
+// @f4 0x140a5e660  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1827,7 +1827,7 @@ void Unknown::BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent(const Unkn
 }
 }   // namespace ns_BSTEventSource_Notify_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5e960
+// @f4 0x140a5e960  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ConditionBoyEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1969,7 +1969,7 @@ void Unknown::BSTEventSource_ConditionBoyEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_ConditionBoyEvent_Notify
 
-// @f4 0x140a5ec60
+// @f4 0x140a5ec60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2111,7 +2111,7 @@ void Unknown::BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_Notify
 
-// @f4 0x140a5ef60
+// @f4 0x140a5ef60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SaveLoadMessageStringEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2253,7 +2253,7 @@ void Unknown::BSTEventSource_SaveLoadMessageStringEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_Notify
 
-// @f4 0x140a5f340
+// @f4 0x140a5f340  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_FaderMenuDisplayState_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2315,7 +2315,7 @@ void BoundsState::BSTValueEventSink_FaderMenuDisplayState_OnEventReceived(const 
 }
 }   // namespace ns_BSTValueEventSink_FaderMenuDisplayState_OnEventReceived
 
-// @f4 0x140a5f3f0
+// @f4 0x140a5f3f0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2375,7 +2375,7 @@ void BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived(ValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived
 
-// @f4 0x140a5f490
+// @f4 0x140a5f490  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2435,7 +2435,7 @@ void BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived(ValueEventSinkFie
 }
 }   // namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived
 
-// @f4 0x140a5f530
+// @f4 0x140a5f530  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2495,7 +2495,7 @@ void BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived(ValueEventSinkFiel
 }
 }   // namespace ns_BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived
 
-// @f4 0x140a5f5d0
+// @f4 0x140a5f5d0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount) throw();
 
@@ -2561,7 +2561,7 @@ void LockedOptionalValue::SetValue(const OptionalUInt32& arRHS)
 }
 }   // namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived
 
-// @f4 0x140a5f670
+// @f4 0x140a5f670  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_FaderMenuDisplayState_ProcessEvent {
 void BSTValueEventSink_FaderMenuDisplayState_OnEventReceived();
 
@@ -2572,7 +2572,7 @@ int BSTValueEventSink_FaderMenuDisplayState_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_FaderMenuDisplayState_ProcessEvent
 
-// @f4 0x140a5f680
+// @f4 0x140a5f680  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_ProcessEvent {
 void BSTValueEventSink_PlayerActivatePickRefEvent_OnEventReceived();
 
@@ -2583,7 +2583,7 @@ int BSTValueEventSink_PlayerActivatePickRefEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_ProcessEvent
 
-// @f4 0x140a5f690
+// @f4 0x140a5f690  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_ProcessEvent {
 void BSTValueEventSink_PlayerAutoAimActorEvent_OnEventReceived();
 
@@ -2594,7 +2594,7 @@ int BSTValueEventSink_PlayerAutoAimActorEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_ProcessEvent
 
-// @f4 0x140a5f6a0
+// @f4 0x140a5f6a0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent {
 void BSTValueEventSink_VATSCommandTargetEvent_OnEventReceived();
 
@@ -2605,7 +2605,7 @@ int BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_VATSCommandTargetEvent_ProcessEvent
 
-// @f4 0x140a5f6b0
+// @f4 0x140a5f6b0  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived();
 
 int BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent()
@@ -2614,7 +2614,7 @@ int BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140a5f6c0
+// @f4 0x140a5f6c0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ConditionBoyEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2702,7 +2702,7 @@ uint32_t BSTValueEventSource_ConditionBoyEvent_ProcessEvent(PackedValueSourceFie
 }
 }   // namespace ns_BSTValueEventSource_ConditionBoyEvent_ProcessEvent
 
-// @f4 0x140a5f860
+// @f4 0x140a5f860  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2790,7 +2790,7 @@ uint32_t BSTValueEventSource_PlayerAmmoCountEvent_ProcessEvent(PackedValueSource
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_ProcessEvent
 
-// @f4 0x140a5f9f0
+// @f4 0x140a5f9f0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ColorUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2850,7 +2850,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ColorUpdateEvent >::ProcessEven
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ColorUpdateEvent_ProcessEvent
 
-// @f4 0x140a5fa30
+// @f4 0x140a5fa30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2910,7 +2910,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ProcessEvent
 
-// @f4 0x140a5fa70
+// @f4 0x140a5fa70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2970,7 +2970,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >:
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ProcessEvent
 
-// @f4 0x140a5fab0
+// @f4 0x140a5fab0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3030,7 +3030,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent >::P
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ProcessEvent
 
-// @f4 0x140a5faf0
+// @f4 0x140a5faf0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ConditionBoyEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3092,7 +3092,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionB
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ConditionBoyEvent
 
-// @f4 0x140a5fb30
+// @f4 0x140a5fb30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_FaderMenuDisplayState {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3154,7 +3154,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuD
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_FaderMenuDisplayState
 
-// @f4 0x140a5fb70
+// @f4 0x140a5fb70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActivatePickRefEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3216,7 +3216,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActivatePickRefEvent
 
-// @f4 0x140a5fbb0
+// @f4 0x140a5fbb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAutoAimActorEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3278,7 +3278,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAuto
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAutoAimActorEvent
 
-// @f4 0x140a5fbf0
+// @f4 0x140a5fbf0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_SaveLoadMessageStringEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3340,7 +3340,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMe
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140a5fc30
+// @f4 0x140a5fc30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSCommandTargetEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3402,7 +3402,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSComman
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSCommandTargetEvent
 
-// @f4 0x140a5fc70
+// @f4 0x140a5fc70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3464,7 +3464,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForced
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a5fcb0
+// @f4 0x140a5fcb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3524,7 +3524,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ConditionBoyEvent >::ProcessEve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ProcessEvent
 
-// @f4 0x140a5fcf0
+// @f4 0x140a5fcf0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_FaderMenuDisplayState_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3584,7 +3584,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<FaderMenuDisplayState >::Proces
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_FaderMenuDisplayState_ProcessEvent
 
-// @f4 0x140a5fd30
+// @f4 0x140a5fd30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3644,7 +3644,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent >::P
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ProcessEvent
 
-// @f4 0x140a5fd70
+// @f4 0x140a5fd70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3704,7 +3704,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >::Proc
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ProcessEvent
 
-// @f4 0x140a5fdb0
+// @f4 0x140a5fdb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3764,7 +3764,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >::P
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ProcessEvent
 
-// @f4 0x140a5fdf0
+// @f4 0x140a5fdf0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3824,7 +3824,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ProcessEvent
 
-// @f4 0x140a5fe30
+// @f4 0x140a5fe30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3884,7 +3884,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<VATSCommandTargetEvent >::Proce
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ProcessEvent
 
-// @f4 0x140a5fe70
+// @f4 0x140a5fe70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSForcedEnemyHealthPercentEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3944,7 +3944,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a607a0
+// @f4 0x140a607a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ColorUpdateEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4024,7 +4024,7 @@ void BSTEventSource_ColorUpdateEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_ColorUpdateEvent_RegisterSink
 
-// @f4 0x140a60950
+// @f4 0x140a60950  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4104,7 +4104,7 @@ void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_RegisterSink(EventSinkLists*
 }
 }   // namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_RegisterSink
 
-// @f4 0x140a60b00
+// @f4 0x140a60b00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4184,7 +4184,7 @@ void BSTEventSource_QueueSurvivalBumpDownMessage_RegisterSink(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_RegisterSink
 
-// @f4 0x140a60cb0
+// @f4 0x140a60cb0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RevertPlayerCharacterEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4264,7 +4264,7 @@ void BSTEventSource_RevertPlayerCharacterEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_RevertPlayerCharacterEvent_RegisterSink
 
-// @f4 0x140a60e60
+// @f4 0x140a60e60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4344,7 +4344,7 @@ void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(EventSin
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink
 
-// @f4 0x140a61010
+// @f4 0x140a61010  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4424,7 +4424,7 @@ void BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_RegisterSink_HUDEnemyHealthDisplayEvent
 
-// @f4 0x140a611c0
+// @f4 0x140a611c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4504,7 +4504,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink(Event
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink
 
-// @f4 0x140a61370
+// @f4 0x140a61370  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_SaveLoadMessageStringEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4584,7 +4584,7 @@ void BSTEventSource_RegisterSink_SaveLoadMessageStringEvent(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_RegisterSink_SaveLoadMessageStringEvent
 
-// @f4 0x140a61520
+// @f4 0x140a61520  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FaderMenuDisplayState_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4664,7 +4664,7 @@ void BSTEventSource_FaderMenuDisplayState_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_FaderMenuDisplayState_RegisterSink
 
-// @f4 0x140a616d0
+// @f4 0x140a616d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerActivatePickRefEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4744,7 +4744,7 @@ void BSTEventSource_PlayerActivatePickRefEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_PlayerActivatePickRefEvent_RegisterSink
 
-// @f4 0x140a61880
+// @f4 0x140a61880  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerAutoAimActorEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4824,7 +4824,7 @@ void BSTEventSource_PlayerAutoAimActorEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_PlayerAutoAimActorEvent_RegisterSink
 
-// @f4 0x140a61a30
+// @f4 0x140a61a30  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4904,7 +4904,7 @@ void BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageTypeEvent_RegisterSink
 
-// @f4 0x140a61be0
+// @f4 0x140a61be0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_VATSCommandTargetEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4984,7 +4984,7 @@ void BSTEventSource_VATSCommandTargetEvent_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_VATSCommandTargetEvent_RegisterSink
 
-// @f4 0x140a61d90
+// @f4 0x140a61d90  bscore/bstevent.h:131
 namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink {
 // A list of pointers held in the engine's growable array.
 struct EntryList
@@ -5087,7 +5087,7 @@ void BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink(EntryQueue* q
 }
 }   // namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_RegisterSink
 
-// @f4 0x140a61f40
+// @f4 0x140a61f40  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5104,7 +5104,7 @@ void BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_ColorUpdateEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140a61fa0
+// @f4 0x140a61fa0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent {
 void BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5121,7 +5121,7 @@ void BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent(void* storage, uint32_t
 }
 }   // namespace ns_BSTArray_RemoveFast_DoBeforeNewOrLoadCompletedEvent
 
-// @f4 0x140a62000
+// @f4 0x140a62000  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage {
 void BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5138,7 +5138,7 @@ void BSTArray_RemoveFast_QueueSurvivalBumpDownMessage(void* storage, uint32_t ai
 }
 }   // namespace ns_BSTArray_RemoveFast_QueueSurvivalBumpDownMessage
 
-// @f4 0x140a62060
+// @f4 0x140a62060  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent {
 void BSTArray_RemoveFast_RevertPlayerCharacterEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5155,7 +5155,7 @@ void BSTArray_RemoveFast_RevertPlayerCharacterEvent(void* storage, uint32_t aiIn
 }
 }   // namespace ns_BSTArray_RemoveFast_RevertPlayerCharacterEvent
 
-// @f4 0x140a620c0
+// @f4 0x140a620c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ConditionBoyEvent {
 void BSTArray_RemoveFast_ConditionBoyEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5172,7 +5172,7 @@ void BSTArray_RemoveFast_ConditionBoyEvent(void* storage, uint32_t aiIndex, uint
 }
 }   // namespace ns_BSTArray_RemoveFast_ConditionBoyEvent
 
-// @f4 0x140a62120
+// @f4 0x140a62120  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5187,7 +5187,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_FaderMenuDisplayState(void* storag
     array->elements.size -= count;
 }
 
-// @f4 0x140a62180
+// @f4 0x140a62180  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5202,7 +5202,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActivatePickRefEvent(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x140a621e0
+// @f4 0x140a621e0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5217,7 +5217,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* stor
     array->elements.size -= count;
 }
 
-// @f4 0x140a62240
+// @f4 0x140a62240  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5234,7 +5234,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent(void* s
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140a622a0
+// @f4 0x140a622a0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5249,7 +5249,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_VATSCommandTargetEvent(void* stora
     array->elements.size -= count;
 }
 
-// @f4 0x140a62300
+// @f4 0x140a62300  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5264,7 +5264,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(
     array->elements.size -= count;
 }
 
-// @f4 0x140a62360
+// @f4 0x140a62360  bscore/BSTArray.inl:1146
 void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5279,7 +5279,7 @@ void BSTArray_BSTEventSink_ConditionBoyEvent_BSTArrayHeapAllocator_RemoveFast(vo
     array->elements.size -= count;
 }
 
-// @f4 0x140a623c0
+// @f4 0x140a623c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState {
 void BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5296,7 +5296,7 @@ void BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState(void* storage, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_FaderMenuDisplayState
 
-// @f4 0x140a62420
+// @f4 0x140a62420  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5313,7 +5313,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent(void* storage, 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActivatePickRefEvent
 
-// @f4 0x140a62480
+// @f4 0x140a62480  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5330,7 +5330,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent(void* storage, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAutoAimActorEvent
 
-// @f4 0x140a624e0
+// @f4 0x140a624e0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5345,7 +5345,7 @@ void BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(void* storage, 
     array->elements.size -= count;
 }
 
-// @f4 0x140a62540
+// @f4 0x140a62540  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent {
 void BSTArray_RemoveFast_SaveLoadMessageTypeEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5362,7 +5362,7 @@ void BSTArray_RemoveFast_SaveLoadMessageTypeEvent(void* storage, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_SaveLoadMessageTypeEvent
 
-// @f4 0x140a625a0
+// @f4 0x140a625a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent {
 void BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5379,7 +5379,7 @@ void BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent(void* storage, uint
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSCommandTargetEvent
 
-// @f4 0x140a62600
+// @f4 0x140a62600  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent {
 void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5396,7 +5396,7 @@ void BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent(void* st
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a62670
+// @f4 0x140a62670  bscore/BSTOptional.h:242
 extern "C" void BSFixedStringCS_operator_assign(void* self);
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" void BSFixedStringCS_ctor_2(void* self);
@@ -5420,7 +5420,7 @@ extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* o
     self->unk10 = 1;
 }
 
-// @f4 0x140a62750
+// @f4 0x140a62750  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -5473,7 +5473,7 @@ void BSTValueEventSource_ConditionBoyEvent_SetValue(ValueSourceFields8* source, 
 }
 }   // namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValue
 
-// @f4 0x140a62870
+// @f4 0x140a62870  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDifferent {
 struct Optional;
 bool nsStatsMenuUtils_ConditionBoyFunctor_operator_eq(Optional* self) throw();
@@ -5505,7 +5505,7 @@ bool Optional::BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDiffer
 }
 }   // namespace ns_BSTOptional_nsStatsMenuUtils_ConditionBoyFunctor_SetValueIfDifferent
 
-// @f4 0x140a62990
+// @f4 0x140a62990  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ColorUpdateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -5613,7 +5613,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ColorUpdateEvent_UnregisterSink
 
-// @f4 0x140a62b30
+// @f4 0x140a62b30  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -5721,7 +5721,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_UnregisterSink
 
-// @f4 0x140a62cd0
+// @f4 0x140a62cd0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -5829,7 +5829,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_UnregisterSink
 
-// @f4 0x140a62e70
+// @f4 0x140a62e70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_RevertPlayerCharacterEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -5937,7 +5937,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RevertPlayerCharacterEvent_UnregisterSink
 
-// @f4 0x140a63010
+// @f4 0x140a63010  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6038,7 +6038,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_UnregisterSink
 
-// @f4 0x140a631b0
+// @f4 0x140a631b0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6139,7 +6139,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_HUDEnemyHealthDisplayEvent
 
-// @f4 0x140a63350
+// @f4 0x140a63350  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6240,7 +6240,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_UnregisterSink
 
-// @f4 0x140a634f0
+// @f4 0x140a634f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6341,7 +6341,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_SaveLoadMessageStringEvent
 
-// @f4 0x140a63690
+// @f4 0x140a63690  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FaderMenuDisplayState_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6442,7 +6442,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FaderMenuDisplayState_UnregisterSink
 
-// @f4 0x140a63830
+// @f4 0x140a63830  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6543,7 +6543,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerActivatePickRefEvent_UnregisterSink
 
-// @f4 0x140a639d0
+// @f4 0x140a639d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6644,7 +6644,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerAutoAimActorEvent_UnregisterSink
 
-// @f4 0x140a63b70
+// @f4 0x140a63b70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SaveLoadMessageTypeEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6745,7 +6745,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageTypeEvent_UnregisterSink
 
-// @f4 0x140a63d10
+// @f4 0x140a63d10  bscore/bstevent.h:166
 namespace ns_BSTEventSource_VATSCommandTargetEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6846,7 +6846,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_VATSCommandTargetEvent_UnregisterSink
 
-// @f4 0x140a63eb0
+// @f4 0x140a63eb0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6947,7 +6947,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_VATSForcedEnemyHealthPercentEvent_UnregisterSink
 
-// @f4 0x142a7f9f0
+// @f4 0x142a7f9f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDDataModel {
 extern float DEG_1_HUDDataModel;
 extern float real_41700000;
@@ -6959,7 +6959,7 @@ void init_DEG_15_HUDDataModel()
 }
 }   // namespace ns_init_DEG_15_HUDDataModel
 
-// @f4 0x142a7fa10
+// @f4 0x142a7fa10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDDataModel {
 extern float DEG_TO_RAD_HUDDataModel;
 extern float DEG_1_HUDDataModel;
@@ -6970,7 +6970,7 @@ void init_DEG_1_HUDDataModel()
 }
 }   // namespace ns_init_DEG_1_HUDDataModel
 
-// @f4 0x142a7fa30
+// @f4 0x142a7fa30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6979,7 +6979,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDataModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDataModel, 0);
 }
 
-// @f4 0x142a7fb00
+// @f4 0x142a7fb00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDataModel {
 extern float fHk2BSScaleSC_HUDDataModel;
 extern float fBS2HkScaleSC_HUDDataModel;
@@ -6991,7 +6991,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDDataModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDataModel
 
-// @f4 0x142a7fb20
+// @f4 0x142a7fb20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDataModel {
 extern float DEG_15_HUDDataModel;
 extern float fMaxAngleToConsiderForwardC_HUDDataModel;
@@ -7002,7 +7002,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDataModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDataModel
 
-// @f4 0x142a7fb40
+// @f4 0x142a7fb40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDDataModel {
 extern float DEG_1_HUDDataModel;
 extern float fSmallAngleS_HUDDataModel;
@@ -7013,7 +7013,7 @@ void init_Movement_Constants_fSmallAngleS_HUDDataModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDDataModel
 
-// @f4 0x142a7fb60
+// @f4 0x142a7fb60  bspathfinding/MovementDefines.h:208
 extern float DEG_1_HUDDataModel;
 extern float fSmallAngleSpeedS_HUDDataModel;
 
@@ -7022,7 +7022,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDDataModel()
     fSmallAngleSpeedS_HUDDataModel = DEG_1_HUDDataModel;
 }
 
-// @f4 0x142a7fc40
+// @f4 0x142a7fc40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDDataModel {
 extern float fBS2HkScaleSC_HUDDataModel;
 extern float vBS2HkScaleSC_HUDDataModel;
@@ -7038,7 +7038,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDDataModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDDataModel
 
-// @f4 0x142a7fc70
+// @f4 0x142a7fc70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDDataModel {
 extern float fHk2BSScaleSC_HUDDataModel;
 extern float vHk2BSScaleSC_HUDDataModel;

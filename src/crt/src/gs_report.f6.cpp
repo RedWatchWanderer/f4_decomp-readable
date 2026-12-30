@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x1429373bc
+// @f4 0x1429373bc  VC/crt_bld/self_64_amd64/crt/src/gs_report.c:129
 extern "C" void __crtCapturePreviousContext(void* context);
 extern "C" uint64_t __security_cookie;
 

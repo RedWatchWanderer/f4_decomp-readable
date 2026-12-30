@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaMirroredSkeleton.h"
 
-// @f4 0x141987010
+// @f4 0x141987010  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:370
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -45,7 +45,7 @@ void hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(const hkQuaterni
     setAllBoneInvariantsFromSymmetricPose(worldAxis, tolerance, hkaPose_getSyncedPoseModelSpace(&pose).begin());
 }
 
-// @f4 0x141987a10
+// @f4 0x141987a10  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:322
 namespace ns_hkaMirroredSkeleton_computePartitionPairingFromNames {
 // src: PC_PDB_2019 0x141987a10
 // hkaMirroredSkeleton::computePartitionPairingFromNames

@@ -17,7 +17,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSPathSmootherPOV.h"
 
-// @f4 0x142557c50
+// @f4 0x142557c50  bspathfinding/BSPathingNodeGenerator.cpp:254
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor {
 // Allocator half of the object's array: the heap it draws from, then its block and capacity.
 struct ScrapAllocator
@@ -78,7 +78,7 @@ Object::Object(void* arOutNodes, void* arStart, void* arEnd, void* arUnitDelta, 
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor
 
-// @f4 0x142557d20
+// @f4 0x142557d20  bspathfinding/BSPathingNodeGenerator.cpp:263
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call {
 
 struct Element
@@ -136,7 +136,7 @@ bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Re
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call
 
-// @f4 0x142557e70
+// @f4 0x142557e70  bspathfinding/BSPathingNodeGenerator.cpp:324
 namespace ns_PathSmootherAddNodeForWaterPath_ctor {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
 class BSScrapArrayAllocator
@@ -208,7 +208,7 @@ PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath(const NiPoint3&
 }
 }   // namespace ns_PathSmootherAddNodeForWaterPath_ctor
 
-// @f4 0x142558460
+// @f4 0x142558460  bspathfinding/BSPathingNodeGenerator.cpp:755
 namespace ns_WaterPathPathingNodeGenerator_AddPathingNode {
 
 // src: PC_PDB_2019 0x142488f30
@@ -324,7 +324,7 @@ bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocati
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_AddPathingNode
 
-// @f4 0x14255a570
+// @f4 0x14255a570  bspathfinding/BSPathingNodeGenerator.cpp:386
 namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call {
 extern "C" const float NiPoint3_ZERO_z;
 
@@ -467,7 +467,7 @@ namespace
 }
 }   // namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call
 
-// @f4 0x14255a9a0
+// @f4 0x14255a9a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add {
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {

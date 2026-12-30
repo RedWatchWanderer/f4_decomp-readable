@@ -18,7 +18,7 @@
 #include "fields/MovementTweenerAgentFixedDelta.h"
 #include "IMovementState.h"
 
-// @f4 0x1424f7ec0
+// @f4 0x1424f7ec0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:53
 namespace ns_IMovementSetCorrectionData_dtor {
 extern const char IMovementSetCorrectionData_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -30,7 +30,7 @@ void IMovementSetCorrectionData_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementSetCorrectionData_dtor
 
-// @f4 0x1424f7ee0
+// @f4 0x1424f7ee0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:58
 namespace ns_IMovementQueryTweenerState_dtor {
 extern const char IMovementQueryTweenerState_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -42,7 +42,7 @@ void IMovementQueryTweenerState_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementQueryTweenerState_dtor
 
-// @f4 0x1424f7f00
+// @f4 0x1424f7f00  bspathfinding/MovementTweenerAgentFixedDelta.cpp:76
 namespace ns_MovementTweenerAgentFixedDelta_ctor {
 extern uint8_t MovementTweenerAgentFixedDelta_vftable_MovementAgent[];
 extern uint8_t MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent[];
@@ -87,7 +87,7 @@ uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *self)
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_ctor
 
-// @f4 0x1424f8060
+// @f4 0x1424f8060  bspathfinding/MovementTweenerAgentFixedDelta.cpp:82
 namespace ns_MovementTweenerAgentFixedDelta_dtor {
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementTweenerAgent_dtor(uint64_t);
@@ -143,7 +143,7 @@ uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_dtor
 
-// @f4 0x1424f8120
+// @f4 0x1424f8120  bspathfinding/MovementTweenerAgentFixedDelta.cpp:89
 namespace ns_MovementTweenerAgentFixedDelta_Activate {
 class MovementTweenerAgentFixedDelta;
 
@@ -161,7 +161,7 @@ void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* obj
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_Activate
 
-// @f4 0x1424f8150
+// @f4 0x1424f8150  bspathfinding/MovementTweenerAgentFixedDelta.cpp:102
 namespace ns_MovementTweenerAgentFixedDelta_Init {
 // A point or vector of three floats.
 struct NiPoint3
@@ -222,7 +222,7 @@ void MovementTweenerAgentFixedDelta::MovementTweenerAgentFixedDelta_Init()
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_Init
 
-// @f4 0x1424f8260
+// @f4 0x1424f8260  bspathfinding/MovementTweenerAgentFixedDelta.cpp:124
 namespace ns_MovementTweenerAgentFixedDelta_RegisterWithController {
 extern "C" void* IMovementSetCorrectionData_TypeString;
 extern "C" void* IMovementQueryTweenerState_TypeString;
@@ -251,7 +251,7 @@ extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTw
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_RegisterWithController
 
-// @f4 0x1424f82b0
+// @f4 0x1424f82b0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:139
 namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController {
 extern "C" void* IMovementSetCorrectionData_TypeString;
 extern "C" void* IMovementQueryTweenerState_TypeString;
@@ -277,7 +277,7 @@ extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(Movement
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController
 
-// @f4 0x1424f8300
+// @f4 0x1424f8300  bspathfinding/MovementTweenerAgentFixedDelta.cpp:158
 extern int S4_MovementTweenerAgentFixedDelta;
 extern unsigned char typeString_MovementTweenerAgentFixedDelta[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -295,7 +295,7 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
     return typeString_MovementTweenerAgentFixedDelta;
 }
 
-// @f4 0x1424f8360
+// @f4 0x1424f8360  bspathfinding/MovementTweenerAgentFixedDelta.cpp:166
 namespace ns_MovementTweenerAgentFixedDelta_QClassAgentType {
 extern int S4_MovementTweenerAgentFixedDelta;
 extern unsigned char typeString_MovementTweenerAgentFixedDelta[];
@@ -315,21 +315,21 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_QClassAgentType
 
-// @f4 0x1424f83c0
+// @f4 0x1424f83c0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:175
 // Returns the agent's fixed delta index.
 unsigned char MovementTweenerAgentFixedDelta_GetAgentSaveType()
 {
     return 0x13;
 }
 
-// @f4 0x1424f83d0
+// @f4 0x1424f83d0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:183
 // Returns the agent's fixed delta index.
 unsigned char MovementTweenerAgentFixedDelta_QClassAgentSaveType()
 {
     return 0x13;
 }
 
-// @f4 0x1424f86c0
+// @f4 0x1424f86c0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:394
 struct Object;
 class Arg1;
 
@@ -399,7 +399,7 @@ void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* apArg1)
 	apArg1->V1(apThis->f8c);
 }
 
-// @f4 0x1424f8840
+// @f4 0x1424f8840  bspathfinding/MovementTweenerAgentFixedDelta.cpp:413
 namespace ns_MovementTweenerAgentFixedDelta_LoadGame {
 // The reading side of a pathing stream.
 class BSPathingStreamRead {
@@ -493,7 +493,7 @@ void MovementTweenerAgentFixedDelta::LoadGame(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_LoadGame
 
-// @f4 0x1424f89c0
+// @f4 0x1424f89c0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:254
 struct MovementCorrectionData
 {
     NiPoint3 TargetLocation;
@@ -544,7 +544,7 @@ extern "C" void MovementTweenerAgentFixedDelta_SetCorrectionData(void* thisPtr, 
         arCorrection->fTotalTime);
 }
 
-// @f4 0x1424f8a80
+// @f4 0x1424f8a80  bspathfinding/MovementTweenerAgentFixedDelta.cpp:270
 class MovementTweenerAgentFixedDelta;
 
 // src: RTTI (slot 2 of MovementTweenerAgentFixedDelta's vtable); the function's name is not known. Returns how far the
@@ -562,7 +562,7 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     return 0.0f;
 }
 
-// @f4 0x1424f8e70
+// @f4 0x1424f8e70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta {
 class MovementTweenerAgentFixedDelta;
 
@@ -619,7 +619,7 @@ FixedDeltaCreator* FixedDeltaCreator::AutoRegisterCreator_ctor_MovementTweenerAg
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta
 
-// @f4 0x1424f8ec0
+// @f4 0x1424f8ec0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentFixedDelta {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -671,7 +671,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentFixedDelta
 
-// @f4 0x1424f8f10
+// @f4 0x1424f8f10  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementTweenerAgentFixedDelta;
@@ -910,7 +910,7 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apAr
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_scalar_deleting_dtor
 
-// @f4 0x1424f9280
+// @f4 0x1424f9280  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Create {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -941,7 +941,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentFixedDelta, Movement
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Create
 
-// @f4 0x1424f92d0
+// @f4 0x1424f92d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -955,7 +955,7 @@ void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1424f92f0
+// @f4 0x1424f92f0  bspathfinding/MovementTweenerAgentFixedDelta.h:113
 namespace ns_MovementTweenerAgentFixedDelta_StateData_Init {
 struct StateData {
     int fCurrentTime;
@@ -965,7 +965,7 @@ struct StateData {
 void StateData::Init() { fCurrentTime = 0; }
 }   // namespace ns_MovementTweenerAgentFixedDelta_StateData_Init
 
-// @f4 0x142b3a2e0
+// @f4 0x142b3a2e0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:48
 namespace ns_init_IMovementQueryTweenerState_TypeString {
 class BSFixedString;
 
@@ -981,7 +981,7 @@ void init_IMovementQueryTweenerState_TypeString()
 }
 }   // namespace ns_init_IMovementQueryTweenerState_TypeString
 
-// @f4 0x142b3a310
+// @f4 0x142b3a310  bspathfinding/MovementTweenerAgentFixedDelta.cpp:47
 namespace ns_init_IMovementSetCorrectionData_TypeString {
 class BSFixedString;
 
@@ -997,7 +997,7 @@ void init_IMovementSetCorrectionData_TypeString()
 }
 }   // namespace ns_init_IMovementSetCorrectionData_TypeString
 
-// @f4 0x142b3a340
+// @f4 0x142b3a340  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAgentFixedDelta {
 extern float DEG_1_MovementTweenerAgentFixedDelta;
 extern float real_41700000;
@@ -1009,7 +1009,7 @@ void init_DEG_15_MovementTweenerAgentFixedDelta()
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAgentFixedDelta
 
-// @f4 0x142b3a360
+// @f4 0x142b3a360  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementTweenerAgentFixedDelta;
 extern float DEG_1_MovementTweenerAgentFixedDelta;
 
@@ -1018,7 +1018,7 @@ void init_DEG_1_MovementTweenerAgentFixedDelta()
     DEG_1_MovementTweenerAgentFixedDelta = DEG_TO_RAD_MovementTweenerAgentFixedDelta;
 }
 
-// @f4 0x142b3a4a0
+// @f4 0x142b3a4a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentFixedDelta {
 extern float DEG_15_MovementTweenerAgentFixedDelta;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerAgentFixedDelta;
@@ -1029,7 +1029,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentFix
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentFixedDelta
 
-// @f4 0x142b3a4c0
+// @f4 0x142b3a4c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentFixedDelta {
 extern float DEG_1_MovementTweenerAgentFixedDelta;
 extern float fSmallAngleS_MovementTweenerAgentFixedDelta;
@@ -1040,7 +1040,7 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerAgentFixedDelta()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentFixedDelta
 
-// @f4 0x142b3a4e0
+// @f4 0x142b3a4e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta {
 extern float DEG_1_MovementTweenerAgentFixedDelta;
 extern float fSmallAngleSpeedS_MovementTweenerAgentFixedDelta;

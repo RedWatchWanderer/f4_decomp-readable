@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 
-// @f4 0x1401420f0
+// @f4 0x1401420f0  shared/formcomponents/BGSMenuDisplayObject.cpp:29
 extern void* BGSMenuDisplayObject_vftable[];
 
 void** BGSMenuDisplayObject_ctor(void** apThis)
@@ -18,7 +18,7 @@ void** BGSMenuDisplayObject_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x140142110
+// @f4 0x140142110  shared/formcomponents/BGSMenuDisplayObject.cpp:37
 namespace ns_BGSMenuDisplayObject_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -35,7 +35,7 @@ void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
 }
 }   // namespace ns_BGSMenuDisplayObject_dtor
 
-// @f4 0x140142130
+// @f4 0x140142130  shared/formcomponents/BGSMenuDisplayObject.cpp:45
 struct Self140142130 {
     long long unk00;
     long long field08;
@@ -47,13 +47,13 @@ void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
     self->field08 = 0;
 }
 
-// @f4 0x140142140
+// @f4 0x140142140  shared/formcomponents/BGSMenuDisplayObject.cpp:53
 // Does nothing (an empty override or callback).
 void BGSMenuDisplayObject_ClearDataComponent()
 {
 }
 
-// @f4 0x140142150
+// @f4 0x140142150  shared/formcomponents/BGSMenuDisplayObject.cpp:103
 namespace ns_BGSMenuDisplayObject_CopyComponent {
 // Copies the menu display object of another menu-display component, when the other component is one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -81,7 +81,7 @@ void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent*
 }
 }   // namespace ns_BGSMenuDisplayObject_CopyComponent
 
-// @f4 0x1401421a0
+// @f4 0x1401421a0  shared/formcomponents/BGSMenuDisplayObject.cpp:73
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -109,7 +109,7 @@ extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* fo
     }
 }
 
-// @f4 0x140142220
+// @f4 0x140142220  shared/formcomponents/BGSMenuDisplayObject.cpp:154
 namespace ns_BGSMenuDisplayObject_GetMenuDisplayObjectForForm {
 // Interface whose slot 7 reports a value.
 class BGSMenuDisplayObject
@@ -163,7 +163,7 @@ uint32_t BGSMenuDisplayObject_GetMenuDisplayObjectForForm(TESForm* apForm)
 }
 }   // namespace ns_BGSMenuDisplayObject_GetMenuDisplayObjectForForm
 
-// @f4 0x140142280
+// @f4 0x140142280  shared/formcomponents/BGSMenuDisplayObject.cpp:168
 namespace ns_BGSMenuDisplayObject_GetFormAsMenuDisplayObject {
 
 extern "C" bool TESFormUtils_IsSpellForm(TESForm* self);
@@ -184,7 +184,7 @@ void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* apForm)
 }
 }   // namespace ns_BGSMenuDisplayObject_GetFormAsMenuDisplayObject
 
-// @f4 0x1401422e0
+// @f4 0x1401422e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMenuDisplayObject_lambda_919e7761_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -200,7 +200,7 @@ bool BGSMenuDisplayObject_lambda_919e7761_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_919e7761_operator_call
 
-// @f4 0x140142360
+// @f4 0x140142360  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -214,7 +214,7 @@ bool BGSMenuDisplayObject_lambda_3864a182_operator_call(const uint32_t& key, voi
     return false;
 }
 
-// @f4 0x1401423f0
+// @f4 0x1401423f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -228,7 +228,7 @@ bool BGSMenuDisplayObject_lambda_6ab2d663_operator_call(void* context, void* con
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_operator_call
 
-// @f4 0x140142410
+// @f4 0x140142410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -242,7 +242,7 @@ bool BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl(void* const& aHandle
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl
 
-// @f4 0x140142440
+// @f4 0x140142440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMenuDisplayObject_lambda_17c98b57_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -262,7 +262,7 @@ bool BGSMenuDisplayObject_lambda_17c98b57_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSMenuDisplayObject_lambda_17c98b57_operator_call
 
-// @f4 0x140142490
+// @f4 0x140142490  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -310,7 +310,7 @@ BaseFormComponent* BGSMenuDisplayObject_scalar_deleting_dtor(BaseFormComponent* 
 }   // namespace ns_BGSMenuDisplayObject_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1429aadf0
+// @f4 0x1429aadf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject;
 void* atexit_atonexit(void*);
@@ -320,7 +320,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDispl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject
 
-// @f4 0x1429aae00
+// @f4 0x1429aae00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject;
 void* atexit_atonexit(void*);

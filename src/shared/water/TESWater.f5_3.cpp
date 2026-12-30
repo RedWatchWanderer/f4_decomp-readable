@@ -22,7 +22,7 @@
 #include "types/BSEffectShaderData.h"
 #include "types/BSMultiBound.h"
 
-// @f4 0x1407de5a0
+// @f4 0x1407de5a0  shared/water/TESWater.cpp:1097
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

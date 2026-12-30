@@ -19,7 +19,7 @@
 #include "types/BGSPrimitive.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140727110
+// @f4 0x140727110  shared/ai/PackageLocation.cpp:207
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PackageLocation_AllocateLocation {
@@ -265,7 +265,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140727910
+// @f4 0x140727910  shared/ai/PackageLocation.cpp:461
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PackageLocation_IsRefAtLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -610,7 +610,7 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
 }   // namespace ns_PackageLocation_IsRefAtLocation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140727d70
+// @f4 0x140727d70  shared/ai/PackageLocation.cpp:2669
 namespace ns_PackageLocation_GetDescription {
 class BGSBaseAlias;
 class TESCustomPackageData;

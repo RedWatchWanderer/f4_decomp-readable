@@ -5,7 +5,7 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x141b158a0
+// @f4 0x141b158a0  bscore/BSPrecisionTimer.cpp:27
 namespace ns_BSPrecisionTimer_Initialize {
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(int64_t* frequency);
 
@@ -23,7 +23,7 @@ void BSPrecisionTimer_Initialize()
 }
 }   // namespace ns_BSPrecisionTimer_Initialize
 
-// @f4 0x141b158f0
+// @f4 0x141b158f0  bscore/BSPrecisionTimer.cpp:44
 namespace ns_BSPrecisionTimer_GetTimer {
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);
 
@@ -36,7 +36,7 @@ long long BSPrecisionTimer_GetTimer()
 }
 }   // namespace ns_BSPrecisionTimer_GetTimer
 
-// @f4 0x141b15920
+// @f4 0x141b15920  bscore/BSPrecisionTimer.cpp:59
 namespace ns_BSPrecisionTimerInitializer_ctor {
 class BSPrecisionTimerInitializer;
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* freq);
@@ -58,7 +58,7 @@ extern "C" void* BSPrecisionTimerInitializer_ctor(BSPrecisionTimerInitializer* s
 }
 }   // namespace ns_BSPrecisionTimerInitializer_ctor
 
-// @f4 0x142aecdc0
+// @f4 0x142aecdc0  bscore/BSPrecisionTimer.cpp:62
 namespace ns_init_PrecisionTimerInitializer {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

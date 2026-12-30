@@ -35,7 +35,7 @@
 #include "types/TESObject.h"
 #include "types/TESContainer.h"
 
-// @f4 0x140aec980
+// @f4 0x140aec980  game/interface/InventoryUserUIInterface.cpp:199
 namespace ns_InventoryUserUIInterfaceEntry_GetEquipState {
 class TESForm;
 
@@ -316,7 +316,7 @@ EQUIP_TYPE InventoryUserUIInterfaceEntry::GetEquipState(const BSPointerHandle<TE
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_GetEquipState
 
-// @f4 0x140aed280
+// @f4 0x140aed280  game/interface/InventoryUserUIInterface.cpp:305
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InventoryUserUIInterface_UpdateInventory_Full {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -446,7 +446,7 @@ void InventoryUserUIInterface::UpdateInventory_Full()
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aed6d0
+// @f4 0x140aed6d0  game/interface/InventoryUserUIInterface.cpp:484
 namespace ns_InventoryUserUIUtils_PopulateMenuObj {
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -504,7 +504,7 @@ void InventoryUserUIUtils::PopulateMenuObj(ObjectRefHandle ahInventoryRef, const
 }
 }   // namespace ns_InventoryUserUIUtils_PopulateMenuObj
 
-// @f4 0x140aef450
+// @f4 0x140aef450  game/interface/InventoryUserUIInterface.cpp:516
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InventoryUserUIUtils_GetIsBetterThanEquipped {
@@ -842,7 +842,7 @@ namespace InventoryUserUIUtils
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aef920
+// @f4 0x140aef920  game/interface/InventoryUserUIInterface.cpp:1170
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InventoryUserUIUtils_GetTotalDamageTypesInfo {
@@ -1116,7 +1116,7 @@ void InventoryUserUIUtils::GetTotalDamageTypesInfo(Scaleform::GFx::Value& aInfoA
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aefb70
+// @f4 0x140aefb70  game/interface/InventoryUserUIInterface.cpp:1221
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InventoryUserUIUtils_GetTotalResistTypesInfo {
@@ -1416,7 +1416,7 @@ void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotal
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af2dd0
+// @f4 0x140af2dd0  game/interface/InventoryUserUIInterface.cpp:1394
 namespace ns_nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper {
 class TESForm {
 public:
@@ -1503,7 +1503,7 @@ float nsInventoryUserUIInterface::GetInventoryDisplayDamageHelper(const BGSInven
 }
 }   // namespace ns_nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper
 
-// @f4 0x140af49d0
+// @f4 0x140af49d0  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_lambda_670a1832 {
 class TESBoundObject;
 
@@ -1771,7 +1771,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_lambda_670a1832
 
-// @f4 0x140af4ac0
+// @f4 0x140af4ac0  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_lambda_e104b686 {
 class TESBoundObject;
 
@@ -2043,7 +2043,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_lambda_e104b686
 
-// @f4 0x140af4bc0
+// @f4 0x140af4bc0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_991ba1a3 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2270,7 +2270,7 @@ template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_991ba1a3
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af5590
+// @f4 0x140af5590  bscore/BSTArray.h:712
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead {
@@ -2418,7 +2418,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af6110
+// @f4 0x140af6110  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_232f0e82 {
 
 template <class T>
@@ -2524,7 +2524,7 @@ void TESObjectREFR::ForEachEquippedItem(const FillEquippedDamageTypesFunctor& ar
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_232f0e82
 
-// @f4 0x140af61d0
+// @f4 0x140af61d0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_446b67ed {
 struct Manager;
 struct Inner {
@@ -2582,7 +2582,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_446b67ed
 
-// @f4 0x140af6260
+// @f4 0x140af6260  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0c8daead {
 struct Manager;
 struct Inner {
@@ -2640,7 +2640,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0c8daead
 
-// @f4 0x140af62f0
+// @f4 0x140af62f0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_aca54ab5 {
 struct Manager;
 struct Inner {
@@ -2698,7 +2698,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_aca54ab5
 
-// @f4 0x140af6460
+// @f4 0x140af6460  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_35531029 {
 #define BSTARRAY_SPECIAL_MEMBERS

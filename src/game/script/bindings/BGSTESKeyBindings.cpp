@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/Sink.h"
 
-// @f4 0x1413f21e0
+// @f4 0x1413f21e0  game/script/bindings/BGSTESKeyBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindTESKeyTypeToScript(Holder* holder)
     holder->sink->Report(47, "Key");
 }
 
-// @f4 0x142adacf0
+// @f4 0x142adacf0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESKeyBindings {
 class BSFixedString;
 
@@ -36,7 +36,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESKeyBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESKeyBindings
 
-// @f4 0x142adad20
+// @f4 0x142adad20  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESKeyBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESKeyBindings[];
@@ -51,7 +51,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESKeyBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESKeyBindings
 
-// @f4 0x142adad50
+// @f4 0x142adad50  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESKeyBindings {
 class BSFixedString;
 
@@ -67,7 +67,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESKeyBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESKeyBindings
 
-// @f4 0x142adad80
+// @f4 0x142adad80  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESKeyBindings;
@@ -81,7 +81,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESKeyBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESKeyBindings);
 }
 
-// @f4 0x142adadb0
+// @f4 0x142adadb0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESKeyBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESKeyBindings[];

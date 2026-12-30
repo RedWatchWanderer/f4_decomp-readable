@@ -1,7 +1,7 @@
 // Functions of shared/audio/BGSAudioMonitors in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a6dca0
+// @f4 0x142a6dca0  shared/audio/BGSAudioMonitors.cpp:43
 namespace ns_init_fAudioRumbleBigExponent {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fAudioRumbleBigExponent
 
-// @f4 0x142a6dd10
+// @f4 0x142a6dd10  shared/audio/BGSAudioMonitors.cpp:42
 namespace ns_init_fAudioRumbleSmallExponent {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -43,7 +43,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fAudioRumbleSmallExponent
 
-// @f4 0x142a6dd80
+// @f4 0x142a6dd80  shared/audio/BGSAudioMonitors.cpp:47
 namespace ns_init_fBigRumbleDecayHalflife {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -64,7 +64,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fBigRumbleDecayHalflife
 
-// @f4 0x142a6ddf0
+// @f4 0x142a6ddf0  shared/audio/BGSAudioMonitors.cpp:45
 namespace ns_init_fSidechainDecayHalflife {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -85,7 +85,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fSidechainDecayHalflife
 
-// @f4 0x142a6de60
+// @f4 0x142a6de60  shared/audio/BGSAudioMonitors.cpp:46
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

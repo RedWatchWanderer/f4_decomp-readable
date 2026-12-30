@@ -8,7 +8,7 @@
 #include <windows.h>
 #include "types/NiCompUtility.h"
 
-// @f4 0x1429720f0
+// @f4 0x1429720f0  gamebryo/corelibs/nimain/NiCompUtility.cpp:55
 
 // src: PC_PDB_2019 0x1429720f0
 void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
@@ -20,7 +20,7 @@ void NiCompUtility::DecompressFloatArray(short const* psSrcArray,
         pfDestArray[i] = (float)psSrcArray[i] * fScale + fOffset;
 }
 
-// @f4 0x142972200
+// @f4 0x142972200  gamebryo/corelibs/nimain/NiCompUtility.cpp:68
 // NiCompUtility::GetMinMax  // src: PDB 1.10.155
 void NiCompUtility_GetMinMax(const float* pfArray, int uiCount, float* fMin, float* fMax)
 {

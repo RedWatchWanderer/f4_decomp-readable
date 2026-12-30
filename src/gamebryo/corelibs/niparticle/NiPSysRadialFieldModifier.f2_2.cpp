@@ -7,7 +7,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c773c0
+// @f4 0x141c773c0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:47
 namespace ns_NiPSysRadialFieldModifier_Update {
 using namespace DirectX;
 

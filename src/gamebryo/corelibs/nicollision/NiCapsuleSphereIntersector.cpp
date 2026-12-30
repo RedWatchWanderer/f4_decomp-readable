@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141bfe8e0
+// @f4 0x141bfe8e0  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:29
 namespace ns_NiCapsuleSphereIntersector_ctor {
 // Stand-in for the intersector base; its constructor is NiIntersector_ctor.
 class NiIntersector_ctor_
@@ -48,7 +48,7 @@ NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* kCapsule, Sp
 }
 }   // namespace ns_NiCapsuleSphereIntersector_ctor
 
-// @f4 0x141bfe970
+// @f4 0x141bfe970  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:38
 // Source: FNV nicapsulesphereintersector.cpp, x64 layouts verified.
 struct NiPoint3
 {

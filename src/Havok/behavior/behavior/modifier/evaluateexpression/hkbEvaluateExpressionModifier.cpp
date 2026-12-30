@@ -17,7 +17,7 @@
 #include "hkbContext.h"
 #include "types/hkbExpressionDataArray.h"
 
-// @f4 0x141ed09a0
+// @f4 0x141ed09a0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:34
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEvaluateExpressionModifier_ctor {
 #define HK_FORCE_INLINE __forceinline
@@ -126,7 +126,7 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier() throw()
 }   // namespace ns_hkbEvaluateExpressionModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed0bb0
+// @f4 0x141ed0bb0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:92
 #pragma push_macro("TIMER_INTERN")
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbEvaluateExpressionModifier_update {
@@ -282,7 +282,7 @@ void hkbEvaluateExpressionModifier::update(const hkbContext &context, float time
 #pragma pop_macro("TIMER_INTERN")
 #pragma pop_macro("TIMER_LIST")
 
-// @f4 0x141ed0f90
+// @f4 0x141ed0f90  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:68
 namespace ns_hkbEvaluateExpressionModifier_activate {
 // The context the behaviour graph activates a modifier in.
 
@@ -341,7 +341,7 @@ void hkbEvaluateExpressionModifier::activate(hkbContext const& context)
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_activate
 
-// @f4 0x141ed0fd0
+// @f4 0x141ed0fd0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:243
 namespace ns_hkbEvaluateExpressionModifier_precompute {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
@@ -478,7 +478,7 @@ void hkbEvaluateExpressionModifier::precompute(const hkbContext &context) throw(
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_precompute
 
-// @f4 0x141ed15b0
+// @f4 0x141ed15b0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:87
 namespace ns_hkbEvaluateExpressionModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -499,7 +499,7 @@ void hkbEvaluateExpressionModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_cloneNode
 
-// @f4 0x141ed1600
+// @f4 0x141ed1600  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:351
 namespace ns_hkbEvaluateExpressionModifier_getActiveVariablesSpecial {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 unsigned hkMapBase_insert_uint64(void* map, void* allocator, unsigned __int64 key, unsigned __int64 value);   // hkMapBase<uint64,uint64>::insert
@@ -541,7 +541,7 @@ void hkbEvaluateExpressionModifier::getActiveVariablesSpecial(hkPointerMap<int, 
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_getActiveVariablesSpecial
 
-// @f4 0x141ed1690
+// @f4 0x141ed1690  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:487
 namespace ns_hkbEvaluateExpressionModifier_getInternalStateUser {
 class hkbBehaviorGraph;
 struct hkbExpressionData {
@@ -587,7 +587,7 @@ void hkbEvaluateExpressionModifier::getInternalStateUser(const hkbBehaviorGraph&
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_getInternalStateUser
 
-// @f4 0x141ed1750
+// @f4 0x141ed1750  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:508
 namespace ns_hkbEvaluateExpressionModifier_setInternalStateUser {
 // src: PC_PDB_2019 (class name)
 struct hkbExpressionData {
@@ -653,7 +653,7 @@ void hkbEvaluateExpressionModifier::setInternalStateUser(const hkbContext& conte
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_setInternalStateUser
 
-// @f4 0x141ed1a30
+// @f4 0x141ed1a30  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:373
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
@@ -682,7 +682,7 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
   return -1;
 }
 
-// @f4 0x141ed1cd0
+// @f4 0x141ed1cd0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:442
 namespace ns_hkbEvaluateExpressionModifier_removeWhiteSpacesFromBeginAndEnd {
 // src: PC_PDB_2019 0x141ed1cd0
 
@@ -733,7 +733,7 @@ void hkbEvaluateExpressionModifier::removeWhiteSpacesFromBeginAndEnd(hkStringBuf
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_removeWhiteSpacesFromBeginAndEnd
 
-// @f4 0x141ed1d50
+// @f4 0x141ed1d50  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:56
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -769,7 +769,7 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjec
   m_flags |= 2;
 }
 
-// @f4 0x141ed1ea0
+// @f4 0x141ed1ea0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:468
 namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_signed_char {
 // src: reasoned hkbEvaluateExpressionModifier::copyResultToVariable<signed char>
 struct Range { signed char min; char pad[3]; signed char max; char pad2[3]; };
@@ -793,7 +793,7 @@ void hkbEvaluateExpressionModifier_copyResultToVariable_signed_char(float variab
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_signed_char
 
-// @f4 0x141ed1f00
+// @f4 0x141ed1f00  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:468
 namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_short {
 // src: reasoned hkbEvaluateExpressionModifier::copyResultToVariable<short>
 struct Range { short min; short pad; short max; short pad2; };
@@ -856,7 +856,7 @@ void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, hkbE
 }
 }   // namespace ns_hkbExpressionData_ctor_hkbEvaluateExpressionModifier
 
-// @f4 0x141ed21b0
+// @f4 0x141ed21b0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbExpressionDataArray_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -936,7 +936,7 @@ void hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier_dtor()
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_dtor
 
-// @f4 0x141ed22f0
+// @f4 0x141ed22f0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.h:104
 namespace ns_hkbEvaluateExpressionModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -966,7 +966,7 @@ void hkbEvaluateExpressionModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_operator_new
 
-// @f4 0x141ed2320
+// @f4 0x141ed2320  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.h:80
 namespace ns_hkbExpressionDataArray_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -996,7 +996,7 @@ void hkbExpressionDataArray_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbExpressionDataArray_operator_new
 
-// @f4 0x141ed2350
+// @f4 0x141ed2350  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.h:104
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1079,7 +1079,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_scalar_deleting_dtor
 
-// @f4 0x141ed2640
+// @f4 0x141ed2640  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve {
 struct LocalHashSlot
 {
@@ -1114,7 +1114,7 @@ LocalHashSlot* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_
 }
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve
 
-// @f4 0x141ed2690
+// @f4 0x141ed2690  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbExpressionData_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -1146,7 +1146,7 @@ HashSlot* hkArrayBase_hkbExpressionData_reserve(HashTable* table, HashSlot* slot
 }
 }   // namespace ns_hkArrayBase_hkbExpressionData_reserve
 
-// @f4 0x141ed26e0
+// @f4 0x141ed26e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize {
 class hkMemoryAllocator {
 public:
@@ -1187,7 +1187,7 @@ void hkArrayBase<IED>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize
 
-// @f4 0x141ed2740
+// @f4 0x141ed2740  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbExpressionData_copy {
 // Copies n expression entries from one Havok array buffer to another, element by element.
 
@@ -1221,7 +1221,7 @@ void hkArrayBase<T>::copy(T* dst, const T* src, int n)
 template class hkArrayBase<hkbExpressionData>;
 }   // namespace ns_hkArrayBase_hkbExpressionData_copy
 
-// @f4 0x141ed2960
+// @f4 0x141ed2960  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -1243,7 +1243,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount
 
-// @f4 0x141ed29d0
+// @f4 0x141ed29d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

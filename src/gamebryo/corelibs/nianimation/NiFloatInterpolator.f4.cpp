@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiFloatData.h"
 
-// @f4 0x141c1dad0
+// @f4 0x141c1dad0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:226
 namespace ns_NiFloatInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

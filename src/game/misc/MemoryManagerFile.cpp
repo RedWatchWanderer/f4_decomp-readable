@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x140d551c0
+// @f4 0x140d551c0  game/misc/MemoryManagerFile.cpp:23
 void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t, uint8_t);
 extern char MemoryManagerFile_vftable[];
 
@@ -22,7 +22,7 @@ char* MemoryManagerFile_ctor(char* self, char* apFileName)
     return self;
 }
 
-// @f4 0x140d55210
+// @f4 0x140d55210  game/misc/MemoryManagerFile.cpp:27
 namespace ns_MemoryManagerFile_dtor {
 
 struct MemoryManagerFile
@@ -42,7 +42,7 @@ void MemoryManagerFile_dtor(MemoryManagerFile* apThis)
 }
 }   // namespace ns_MemoryManagerFile_dtor
 
-// @f4 0x140d55240
+// @f4 0x140d55240  game/misc/MemoryManagerFile.cpp:38
 uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -56,7 +56,7 @@ uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
     return value2;
 }
 
-// @f4 0x140d55270
+// @f4 0x140d55270  game/misc/MemoryManagerFile.cpp:52
 uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -70,7 +70,7 @@ uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
     return value2;
 }
 
-// @f4 0x140d552a0
+// @f4 0x140d552a0  game/misc/MemoryManagerFile.cpp:64
 uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -84,7 +84,7 @@ uint32_t MemoryManagerFile_Size(char* self)
     return value2;
 }
 
-// @f4 0x140d552d0
+// @f4 0x140d552d0  game/misc/MemoryManagerFile.cpp:78
 extern "C" int BSSystemFile_DoSeek(void* field, int64_t offset, uint32_t zero, void* out);
 
 // src: reasoned name
@@ -202,7 +202,7 @@ MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryMa
 }
 }   // namespace ns_MemoryManagerFileFactory_scalar_deleting_dtor
 
-// @f4 0x140d55570
+// @f4 0x140d55570  game/misc/MemoryManagerFile.cpp:224
 // src: PC_PDB_2019 0x140d55570 = `anonymous namespace'::MemoryManagerFileFactory::CloseSingletonFile (facts: Mathisto). Kept as FUN_: the anonymous-namespace decorated name carries a per-file hash (?A0x89b154ec) that cannot be reproduced here.
 
 struct Task {
@@ -227,7 +227,7 @@ bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
     return closed;
 }
 
-// @f4 0x140d556a0
+// @f4 0x140d556a0  game/misc/MemoryManagerFile.cpp:191
 namespace ns_MemoryManagerFileFactory_OpenSingletonFile {
 struct BSSystemFile;
 void BSSystemFile_ctor_char(BSSystemFile* handle, const char* path, uint32_t mode, uint32_t share, bool flag0, void* extra,
@@ -284,7 +284,7 @@ bool MemoryManagerFileFactory::OpenSingletonFile(const char* apFileName, MemoryM
 }
 }   // namespace ns_MemoryManagerFileFactory_OpenSingletonFile
 
-// @f4 0x142aa3710
+// @f4 0x142aa3710  game/misc/MemoryManagerFile.cpp:247
 extern unsigned char theFactory[];
 extern void* BSTSingletonExplicit_IMemoryManagerFileFactory_QinstancePtr_pInstanceS;
 void atexit_atonexit(void (*)());

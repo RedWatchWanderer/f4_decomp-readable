@@ -6,7 +6,7 @@
 #include "types/NiCamera.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x141bc4ce0
+// @f4 0x141bc4ce0  gamebryo/corelibs/nimain/NiCullingProcess.cpp:159
 namespace ns_NiCullingProcess_DoCulling {
 struct NiPlane {
     NiPoint3 normal;
@@ -145,7 +145,7 @@ void NiCullingProcess::DoCulling(NiAVObject* apObject) {
 }
 }   // namespace ns_NiCullingProcess_DoCulling
 
-// @f4 0x142aef630
+// @f4 0x142aef630  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiCullingProcess;
@@ -161,7 +161,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiCullingProcess()
     ISQRT_ADDITIVE_CONSTANT_NiCullingProcess = result;
 }
 
-// @f4 0x142aef650
+// @f4 0x142aef650  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

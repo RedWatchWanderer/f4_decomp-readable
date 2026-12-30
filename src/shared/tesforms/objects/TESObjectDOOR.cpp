@@ -58,7 +58,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14033ac40
+// @f4 0x14033ac40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -73,7 +73,7 @@ PairB220* TESObjectDOOR_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     return self;
 }
 
-// @f4 0x14033ac60
+// @f4 0x14033ac60  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -97,7 +97,7 @@ bool HolderStub::TESObjectDOOR_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14033aca0
+// @f4 0x14033aca0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectDOOR_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -105,7 +105,7 @@ unsigned int* TESObjectDOOR_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x14033acb0
+// @f4 0x14033acb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectDOOR_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -121,7 +121,7 @@ bool TESObjectDOOR_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectDOOR_lambda_3917b636_operator_call
 
-// @f4 0x14033ad00
+// @f4 0x14033ad00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -149,7 +149,7 @@ bool TESObjectDOOR_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectDOOR_lambda_4b841932_operator_call
 
-// @f4 0x14033ad70
+// @f4 0x14033ad70  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -174,7 +174,7 @@ int TESObjectDOOR_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x14033add0
+// @f4 0x14033add0  bsmain/Setting.h:728
 namespace ns_TESObjectDOOR_lambda_8070c6ed_operator_call {
 struct Item;
 
@@ -209,7 +209,7 @@ int AllItemsPassVisitor::TESObjectDOOR_lambda_8070c6ed_operator_call(void* unuse
 }
 }   // namespace ns_TESObjectDOOR_lambda_8070c6ed_operator_call
 
-// @f4 0x14033ae10
+// @f4 0x14033ae10  shared/tesforms/objects/TESObjectDOOR.cpp:160
 namespace ns_DoorLockpick_RegisterSink {
 struct Object;
 struct Owner;
@@ -223,7 +223,7 @@ void DoorLockpick_RegisterSink(Object* apSink)
 }
 }   // namespace ns_DoorLockpick_RegisterSink
 
-// @f4 0x14033ae40
+// @f4 0x14033ae40  shared/tesforms/objects/TESObjectDOOR.cpp:165
 namespace ns_DoorLockpick_UnregisterSink {
 struct Object;
 struct Owner;
@@ -237,7 +237,7 @@ void DoorLockpick_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_DoorLockpick_UnregisterSink
 
-// @f4 0x14033ae70
+// @f4 0x14033ae70  shared/tesforms/objects/TESObjectDOOR.cpp:183
 namespace ns_TESObjectDOOR_ctor {
 uint64_t TESBoundAnimObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -290,7 +290,7 @@ uint64_t TESObjectDOOR_ctor(uint64_t self)
 }
 }   // namespace ns_TESObjectDOOR_ctor
 
-// @f4 0x14033afc0
+// @f4 0x14033afc0  shared/tesforms/objects/TESObjectDOOR.cpp:192
 namespace ns_TESObjectDOOR_dtor {
 extern uint8_t BaseFormComponent_vftable[];
 extern uint8_t BGSOpenCloseForm_vftable[];
@@ -343,7 +343,7 @@ void TESObjectDOOR_dtor(uint64_t *self)
 }
 }   // namespace ns_TESObjectDOOR_dtor
 
-// @f4 0x14033b110
+// @f4 0x14033b110  shared/tesforms/objects/TESObjectDOOR.cpp:199
 namespace ns_TESObjectDOOR_InitializeData {
 // Sets a door form's data to its defaults: no sounds, no flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -374,7 +374,7 @@ void TESObjectDOOR::InitializeData()
 }
 }   // namespace ns_TESObjectDOOR_InitializeData
 
-// @f4 0x14033b250
+// @f4 0x14033b250  shared/tesforms/objects/TESObjectDOOR.cpp:312
 namespace ns_TESObjectDOOR_Load {
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
@@ -666,7 +666,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectDOOR_Load
 
-// @f4 0x14033c9b0
+// @f4 0x14033c9b0  shared/tesforms/objects/TESObjectDOOR.cpp:1230
 namespace ns_TESObjectDOOR_GetActivateText {
 
 struct BSString {
@@ -828,7 +828,7 @@ bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* apItemAct
 }
 }   // namespace ns_TESObjectDOOR_GetActivateText
 
-// @f4 0x14033cd30
+// @f4 0x14033cd30  shared/tesforms/objects/TESObjectDOOR.cpp:1460
 #pragma push_macro("ConstructEventSource")
 #pragma push_macro("NotifyQuickContainer")
 namespace ns_TESObjectDOOR_HandlePlayerTeleport {
@@ -1106,7 +1106,7 @@ void TESObjectDOOR::HandlePlayerTeleport(
 #pragma pop_macro("ConstructEventSource")
 #pragma pop_macro("NotifyQuickContainer")
 
-// @f4 0x14033d010
+// @f4 0x14033d010  shared/tesforms/objects/TESObjectDOOR.cpp:530
 namespace ns_TESObjectDOOR_CalculateDoFavor {
 class Actor;
 class TESBoundObject;
@@ -1214,7 +1214,7 @@ done:
 }
 }   // namespace ns_TESObjectDOOR_CalculateDoFavor
 
-// @f4 0x14033d280
+// @f4 0x14033d280  shared/tesforms/objects/TESObjectDOOR.cpp:1319
 namespace ns_TESObjectDOOR_HandleOpenStart {
 class TESObjectREFR;
 struct Object;
@@ -1429,7 +1429,7 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 }
 }   // namespace ns_TESObjectDOOR_HandleOpenStart
 
-// @f4 0x14033d4a0
+// @f4 0x14033d4a0  shared/tesforms/objects/TESObjectDOOR.cpp:1341
 namespace ns_TESObjectDOOR_HandleCloseStart {
 class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
@@ -1458,7 +1458,7 @@ extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, TESObjectREF
 }
 }   // namespace ns_TESObjectDOOR_HandleCloseStart
 
-// @f4 0x14033dee0
+// @f4 0x14033dee0  shared/tesforms/objects/TESObjectDOOR.cpp:1621
 namespace ns_TESObjectDOOR_CanActorIgnoreLock {
 struct TESObjectREFR;
 struct Actor;
@@ -1480,7 +1480,7 @@ bool TESObjectREFR::TESObjectDOOR_CanActorIgnoreLock(Actor* apActor, bool abacti
 }
 }   // namespace ns_TESObjectDOOR_CanActorIgnoreLock
 
-// @f4 0x14033df70
+// @f4 0x14033df70  shared/tesforms/objects/TESObjectDOOR.cpp:1645
 namespace ns_TESObjectDOOR_CanActorOpenDoor {
 class Actor;
 class TESObjectREFR;
@@ -1495,7 +1495,7 @@ extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* apDoorRef, Actor* 
 }
 }   // namespace ns_TESObjectDOOR_CanActorOpenDoor
 
-// @f4 0x14033ecb0
+// @f4 0x14033ecb0  shared/tesforms/objects/TESObjectDOOR.cpp:844
 namespace ns_TESObjectDOOR_RequestTransitionCell {
 extern uint32_t ExtraDataList_IncTransCellCount(void *data);
 extern void TES_PreloadInterior(void *manager, void *object);
@@ -1509,7 +1509,7 @@ void DispatchObjectWithoutData(void *arCell) {
 }
 }   // namespace ns_TESObjectDOOR_RequestTransitionCell
 
-// @f4 0x14033ecf0
+// @f4 0x14033ecf0  shared/tesforms/objects/TESObjectDOOR.cpp:853
 namespace ns_TESObjectDOOR_ReleaseTransitionCell {
 // TESObjectDOOR_ReleaseTransitionCell: unless the object's handle is already in use or the global flags have bit 1
 // set, hands the object to the second manager.
@@ -1550,13 +1550,13 @@ void TESObjectCELL::TESObjectDOOR_ReleaseTransitionCell()
 }
 }   // namespace ns_TESObjectDOOR_ReleaseTransitionCell
 
-// @f4 0x14033ef30
+// @f4 0x14033ef30  shared/tesforms/objects/TESObjectDOOR.cpp:1909
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt148Positive(const uint32_t* fields) {
     return fields[82] > 0;
 }
 
-// @f4 0x14033ef50
+// @f4 0x14033ef50  shared/tesforms/objects/TESObjectDOOR.cpp:1916
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectDOOR_RandomlyTeleportsTo {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1625,7 +1625,7 @@ bool TESObjectDOOR::RandomlyTeleportsTo(TESForm* apSpace)
 }   // namespace ns_TESObjectDOOR_RandomlyTeleportsTo
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14033efc0
+// @f4 0x14033efc0  shared/tesforms/objects/TESObjectDOOR.cpp:1930
 namespace ns_TESObjectDOOR_AddRandomTeleport {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1685,7 +1685,7 @@ void TESObjectDOOR::AddRandomTeleport(TESForm* apSpace)
 }
 }   // namespace ns_TESObjectDOOR_AddRandomTeleport
 
-// @f4 0x14033f100
+// @f4 0x14033f100  shared/tesforms/objects/TESObjectDOOR.cpp:1955
 namespace ns_TESObjectDOOR_ClearRandomTeleportList {
 struct FormHeader;
 struct DoorTemplateItem;
@@ -1818,7 +1818,7 @@ void TESObjectDOOR::ClearRandomTeleportList()
 }
 }   // namespace ns_TESObjectDOOR_ClearRandomTeleportList
 
-// @f4 0x14033f3d0
+// @f4 0x14033f3d0  shared/tesforms/objects/TESObjectDOOR.cpp:2079
 namespace ns_TESObjectDOOR_LinkRandomTeleportDoors {
 class NiPoint3 {
 public:
@@ -1925,7 +1925,7 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR *apDoor1,
 }
 }   // namespace ns_TESObjectDOOR_LinkRandomTeleportDoors
 
-// @f4 0x14033f6d0
+// @f4 0x14033f6d0  shared/tesforms/objects/TESObjectDOOR.cpp:2142
 namespace ns_TESObjectDOOR_BreakTeleportLink {
 class TESObjectREFR;
 struct Object;
@@ -1991,7 +1991,7 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
 }
 }   // namespace ns_TESObjectDOOR_BreakTeleportLink
 
-// @f4 0x14033f770
+// @f4 0x14033f770  game/ai/AIProcess.h:1380
 namespace ns_TESObjectDOOR_lambda_4635e7ac_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2004,7 +2004,7 @@ int TESObjectDOOR_lambda_4635e7ac_operator_call(Target** slot)
 }
 }   // namespace ns_TESObjectDOOR_lambda_4635e7ac_operator_call
 
-// @f4 0x14033f7a0
+// @f4 0x14033f7a0  game/ai/AIProcess.h:1395
 namespace ns_TESObjectDOOR_lambda_30743647_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2017,7 +2017,7 @@ int TESObjectDOOR_lambda_30743647_operator_call(Target** slot)
 }
 }   // namespace ns_TESObjectDOOR_lambda_30743647_operator_call
 
-// @f4 0x14033f7c0
+// @f4 0x14033f7c0  shared/tesforms/objects/TESObjectDOOR.cpp:136
 namespace ns_GetComponentsDOOR {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -2040,7 +2040,7 @@ void* GetComponentsDOOR(Object* apForm, int auiType)
 }
 }   // namespace ns_GetComponentsDOOR
 
-// @f4 0x14033f7e0
+// @f4 0x14033f7e0  shared/tesforms/objects/TESObjectDOOR.cpp:153
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_DoorLockpick_QEventSource {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -2109,7 +2109,7 @@ EventSourceState* DoorLockpick_QEventSource()
 }   // namespace ns_DoorLockpick_QEventSource
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x14033f880
+// @f4 0x14033f880  shared/tesforms/objects/TESObjectDOOR.cpp:170
 namespace ns_DoorLockpick_NotifyOfLockpick {
 uint64_t DoorLockpick_QEventSource();
 void BSTEventSource_DoorLockpick_Event_Notify(uint64_t object, uint64_t* values);
@@ -2122,7 +2122,7 @@ void DoorLockpick_NotifyOfLockpick(uint64_t apLockpicker, uint64_t apDoor)
 }
 }   // namespace ns_DoorLockpick_NotifyOfLockpick
 
-// @f4 0x14033f8b0
+// @f4 0x14033f8b0  shared/tesforms/objects/TESObjectDOOR.cpp:218
 namespace ns_HasKeyframedDoorLayer {
 class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(void* self, void** out);
@@ -2139,7 +2139,7 @@ extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* self)
 }
 }   // namespace ns_HasKeyframedDoorLayer
 
-// @f4 0x14033f900
+// @f4 0x14033f900  shared/tesforms/objects/TESObjectDOOR.cpp:224
 namespace ns_TESObjectDOOR_lambda_1c064025_operator_call {
 struct hknpBodyId  // src: symbol registry
 {
@@ -2187,7 +2187,7 @@ int BipedLayerCheck::operator()(bhkNPCollisionObject* a_object)
 }
 }   // namespace ns_TESObjectDOOR_lambda_1c064025_operator_call
 
-// @f4 0x14033f9b0
+// @f4 0x14033f9b0  shared/tesforms/objects/TESObjectDOOR.cpp:255
 namespace ns_TESObjectDOOR_lambda_2be1e6d6_operator_call {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -2218,7 +2218,7 @@ uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(uint64_t self, uint64_t pfo
 }
 }   // namespace ns_TESObjectDOOR_lambda_2be1e6d6_operator_call
 
-// @f4 0x14033fa30
+// @f4 0x14033fa30  shared/tesforms/objects/TESObjectDOOR.cpp:579
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -2284,7 +2284,7 @@ TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arOutDelta,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x14033fc50
+// @f4 0x14033fc50  shared/tesforms/objects/TESObjectDOOR.cpp:609
 namespace ns_ShouldRefMoveWithTransCell {
 
 
@@ -2481,7 +2481,7 @@ bool ShouldRefMoveWithTransCell(TESObjectREFR& arRef)
 }
 }   // namespace ns_ShouldRefMoveWithTransCell
 
-// @f4 0x14033fce0
+// @f4 0x14033fce0  shared/tesforms/objects/TESObjectDOOR.cpp:633
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MoveRefToLinkedCell {
@@ -2637,7 +2637,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14033fff0
+// @f4 0x14033fff0  shared/tesforms/objects/TESObjectDOOR.cpp:678
 namespace ns_DetachTransitionCell {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -2694,7 +2694,7 @@ void DetachTransitionCell(TESObjectREFR* arLinkedDoor)
 }  // namespace
 }   // namespace ns_DetachTransitionCell
 
-// @f4 0x1403400a0
+// @f4 0x1403400a0  shared/tesforms/objects/TESObjectDOOR.cpp:771
 namespace ns_TESObjectDOOR_lambda_967a3103_operator_call {
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 
@@ -2768,7 +2768,7 @@ int TESObjectDOOR_lambda_967a3103_operator_call(Capture* cap, RefObj* ref)
 }
 }   // namespace ns_TESObjectDOOR_lambda_967a3103_operator_call
 
-// @f4 0x1403402d0
+// @f4 0x1403402d0  shared/tesforms/objects/TESObjectDOOR.cpp:788
 namespace ns_TESObjectDOOR_lambda_fe9cd563_operator_call {
 struct BSGeometry
 {
@@ -2837,7 +2837,7 @@ int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, BSGeometry* apGeo
 }
 }   // namespace ns_TESObjectDOOR_lambda_fe9cd563_operator_call
 
-// @f4 0x140340300
+// @f4 0x140340300  shared/tesforms/objects/TESObjectDOOR.cpp:788
 
 int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
 {
@@ -2846,7 +2846,7 @@ int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
     return 0;
 }
 
-// @f4 0x140340340
+// @f4 0x140340340  shared/tesforms/objects/TESObjectDOOR.cpp:818
 namespace ns_TESObjectDOOR_lambda_701ccec3_operator_call {
 struct BSGeometry
 {
@@ -2915,7 +2915,7 @@ int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, BSGeometry* apGeo
 }
 }   // namespace ns_TESObjectDOOR_lambda_701ccec3_operator_call
 
-// @f4 0x140340370
+// @f4 0x140340370  shared/tesforms/objects/TESObjectDOOR.cpp:818
 
 int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
 {
@@ -2924,7 +2924,7 @@ int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
     return 0;
 }
 
-// @f4 0x1403403d0
+// @f4 0x1403403d0  shared/tesforms/objects/TESObjectDOOR.cpp:1432
 namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call {
 extern "C" bool ShouldRefMoveWithTransCell(void* self);
 extern "C" bool TESObjectDOOR_IsRefInTransitionCell(void* self, void* a);
@@ -2950,7 +2950,7 @@ extern "C" int TESObjectDOOR_lambda_789b5c97_operator_call(Cls* self, void* apRe
 }
 }   // namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call
 
-// @f4 0x140340450
+// @f4 0x140340450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectDOOR_lambda_7f308c0e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2966,7 +2966,7 @@ bool TESObjectDOOR_lambda_7f308c0e_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectDOOR_lambda_7f308c0e_operator_call
 
-// @f4 0x1403404d0
+// @f4 0x1403404d0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -2980,7 +2980,7 @@ bool TESObjectDOOR_lambda_aba1be4e_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x140340550
+// @f4 0x140340550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectDOOR_lambda_a79332e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -2996,7 +2996,7 @@ bool TESObjectDOOR_lambda_a79332e9_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectDOOR_lambda_a79332e9_operator_call
 
-// @f4 0x1403405e0
+// @f4 0x1403405e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_f470645c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -3008,7 +3008,7 @@ bool TESObjectDOOR_lambda_f470645c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectDOOR_lambda_f470645c_operator_call
 
-// @f4 0x140340600
+// @f4 0x140340600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_f470645c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -3021,7 +3021,7 @@ bool TESObjectDOOR_lambda_f470645c_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectDOOR_lambda_f470645c_helper_func_cdecl
 
-// @f4 0x140340690
+// @f4 0x140340690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_52fcf17a_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -3049,7 +3049,7 @@ bool TESObjectDOOR_lambda_52fcf17a_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectDOOR_lambda_52fcf17a_operator_call
 
-// @f4 0x1403406e0
+// @f4 0x1403406e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_52fcf17a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3069,7 +3069,7 @@ bool TESObjectDOOR_lambda_52fcf17a_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectDOOR_lambda_52fcf17a_helper_func_cdecl
 
-// @f4 0x140340780
+// @f4 0x140340780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_763898af_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -3097,7 +3097,7 @@ bool TESObjectDOOR_lambda_763898af_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectDOOR_lambda_763898af_operator_call
 
-// @f4 0x1403407d0
+// @f4 0x1403407d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectDOOR_lambda_763898af_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -3117,7 +3117,7 @@ bool TESObjectDOOR_lambda_763898af_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectDOOR_lambda_763898af_helper_func_cdecl
 
-// @f4 0x140340870
+// @f4 0x140340870  game/ai/AIProcess.h:1441
 namespace ns_TESObjectDOOR_lambda_fb76ba1d_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -3133,7 +3133,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_TESObjectDOOR_lambda_fb76ba1d_operator_call
 
-// @f4 0x1403408b0
+// @f4 0x1403408b0  game/ai/AIProcess.h:1453
 namespace ns_TESObjectDOOR_lambda_4c9845c0_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -3145,7 +3145,7 @@ int TESObjectDOOR_lambda_4c9845c0_operator_call(void* apArg1)
 }
 }   // namespace ns_TESObjectDOOR_lambda_4c9845c0_operator_call
 
-// @f4 0x1403408d0
+// @f4 0x1403408d0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectDOOR_lambda_8cce1953_operator_call {
 class MemoryManager;
 class BSXFlags;
@@ -3173,7 +3173,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_operator_call()
 }
 }   // namespace ns_TESObjectDOOR_lambda_8cce1953_operator_call
 
-// @f4 0x140340930
+// @f4 0x140340930  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectDOOR_lambda_8cce1953_helper_func_cdecl {
 class MemoryManager;
 class BSXFlags;
@@ -3201,7 +3201,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_helper_func_cdecl()
 }
 }   // namespace ns_TESObjectDOOR_lambda_8cce1953_helper_func_cdecl
 
-// @f4 0x1403409c0
+// @f4 0x1403409c0  game/ai/AIProcess.h:1441
 namespace ns_TESObjectDOOR_lambda_f36e3ac5_operator_call {
 struct Target;
 
@@ -3222,7 +3222,7 @@ int TESObjectDOOR_lambda_f36e3ac5_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_TESObjectDOOR_lambda_f36e3ac5_operator_call
 
-// @f4 0x1403409f0
+// @f4 0x1403409f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 {
 extern "C" void* TESForm_GetFile(void* obj, int32_t idx);
 extern "C" void TESForm_AddCompileIndex(uint32_t* outId, void* res);
@@ -3312,7 +3312,7 @@ void Array::ForEachRemovable(Ctx* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6
 
-// @f4 0x140340c30
+// @f4 0x140340c30  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3328,7 +3328,7 @@ int32_t Find_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTPointerArray* array,
     return index;
 }
 
-// @f4 0x140340c80
+// @f4 0x140340c80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -3350,7 +3350,7 @@ uint32_t Find_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRol
 }
 }   // namespace ns_Find_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140340cd0
+// @f4 0x140340cd0  bscore/bstarrayalg.h:197
 namespace ns_Find_ClearQuickContainerEvent_ArrayEqualFunctor {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -3377,7 +3377,7 @@ uint32_t Find_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuickC
 }
 }   // namespace ns_Find_ClearQuickContainerEvent_ArrayEqualFunctor
 
-// @f4 0x140340d20
+// @f4 0x140340d20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -3399,7 +3399,7 @@ uint32_t Find_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickContai
 }
 }   // namespace ns_Find_BSTEventSink_ClearQuickContainerEvent
 
-// @f4 0x140340d70
+// @f4 0x140340d70  bscore/bstarrayalg.h:197
 namespace ns_Find_DoorLockpick_Event_ArrayEqualFunctor {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -3426,7 +3426,7 @@ uint32_t Find_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_Even
 }
 }   // namespace ns_Find_DoorLockpick_Event_ArrayEqualFunctor
 
-// @f4 0x140340dc0
+// @f4 0x140340dc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DoorLockpick_Event {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -3448,7 +3448,7 @@ uint32_t Find_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_DoorLockpick_Event
 
-// @f4 0x140340e10
+// @f4 0x140340e10  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9fe944 {
 class RefObject
 {
@@ -3517,7 +3517,7 @@ int RefArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_3b9fe944
 
-// @f4 0x140340fb0
+// @f4 0x140340fb0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_967a3103 {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount) throw();
 
@@ -3559,7 +3559,7 @@ uint32_t LockedItemArrayOwner::VisitItemsReverse(LockedItemVisitor* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_967a3103
 
-// @f4 0x140341110
+// @f4 0x140341110  gamebryo/corelibs/nimain/NiObjectNET.h:107
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_8cce1953 {
 struct SubMap {
     uint64_t unk00[3];
@@ -3634,7 +3634,7 @@ void Handler::Dispatch(void* arKey, void* arFunc) {
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_8cce1953
 
-// @f4 0x140341250
+// @f4 0x140341250  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
@@ -3649,7 +3649,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent(void* aArg
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140341280
+// @f4 0x140341280  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_ClearQuickContainerEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
@@ -3664,7 +3664,7 @@ void BSTSingletonSDM_InitSDM_ClearQuickContainerEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ClearQuickContainerEvent
 
-// @f4 0x1403412b0
+// @f4 0x1403412b0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
@@ -3679,7 +3679,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent(void* aAr
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_AutoLoadDoorRolloverEvent
 
-// @f4 0x1403412e0
+// @f4 0x1403412e0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ClearQuickContainerEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
@@ -3694,7 +3694,7 @@ void BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ClearQuickContainerEvent
 
-// @f4 0x140341310
+// @f4 0x140341310  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_AutoLoadDoorRolloverEvent_ArrayEqualFunctor {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -3721,7 +3721,7 @@ bool IsInArray_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BSTEventSinkAutoLoadD
 }
 }   // namespace ns_IsInArray_AutoLoadDoorRolloverEvent_ArrayEqualFunctor
 
-// @f4 0x140341370
+// @f4 0x140341370  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -3743,7 +3743,7 @@ bool IsInArray_BSTEventSink_AutoLoadDoorRolloverEvent(BSTEventSinkAutoLoadDoorRo
 }
 }   // namespace ns_IsInArray_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x1403413d0
+// @f4 0x1403413d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ClearQuickContainerEvent_ArrayEqualFunctor {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -3770,7 +3770,7 @@ bool IsInArray_ClearQuickContainerEvent_ArrayEqualFunctor(BSTEventSinkClearQuick
 }
 }   // namespace ns_IsInArray_ClearQuickContainerEvent_ArrayEqualFunctor
 
-// @f4 0x140341430
+// @f4 0x140341430  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -3792,7 +3792,7 @@ bool IsInArray_BSTEventSink_ClearQuickContainerEvent(BSTEventSinkClearQuickConta
 }
 }   // namespace ns_IsInArray_BSTEventSink_ClearQuickContainerEvent
 
-// @f4 0x140341490
+// @f4 0x140341490  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DoorLockpick_Event_ArrayEqualFunctor {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -3819,7 +3819,7 @@ bool IsInArray_DoorLockpick_Event_ArrayEqualFunctor(BSTEventSinkDoorLockpick_Eve
 }
 }   // namespace ns_IsInArray_DoorLockpick_Event_ArrayEqualFunctor
 
-// @f4 0x1403414f0
+// @f4 0x1403414f0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DoorLockpick_Event {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -3841,7 +3841,7 @@ bool IsInArray_BSTEventSink_DoorLockpick_Event(BSTEventSinkDoorLockpick_EventPtr
 }
 }   // namespace ns_IsInArray_BSTEventSink_DoorLockpick_Event
 
-// @f4 0x140341550
+// @f4 0x140341550  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent {
 struct Cache
 {
@@ -3868,7 +3868,7 @@ void BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_AutoLoadDoorRolloverEvent
 
-// @f4 0x1403415a0
+// @f4 0x1403415a0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ClearQuickContainerEvent {
 struct Manager {
     char pad00[0x10];
@@ -3900,7 +3900,7 @@ void BSTGlobalEvent_Notify_ClearQuickContainerEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ClearQuickContainerEvent
 
-// @f4 0x1403415f0
+// @f4 0x1403415f0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_701ccec3 {
 // addr: 0x1403415f0
 // src: public symbol PC_PDB_2019 0x1403415f0
@@ -3960,7 +3960,7 @@ BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_701ccec3(NiAVObject* 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_701ccec3
 
-// @f4 0x1403416b0
+// @f4 0x1403416b0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563 {
 struct NiNode;
 struct BSGeometry {
@@ -4066,7 +4066,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563
 
-// @f4 0x140341770
+// @f4 0x140341770  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1c064025 {
 struct Node;
 struct Context;
@@ -4117,7 +4117,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1c064025
 
-// @f4 0x140341850
+// @f4 0x140341850  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_AutoLoadDoorRolloverEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4131,7 +4131,7 @@ Obj* BSTArray_ctor_BSTEventSink_AutoLoadDoorRolloverEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140341870
+// @f4 0x140341870  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ClearQuickContainerEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4145,7 +4145,7 @@ Obj* BSTArray_ctor_ClearQuickContainerEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ClearQuickContainerEvent
 
-// @f4 0x140341890
+// @f4 0x140341890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4159,7 +4159,7 @@ Obj* BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140341950
+// @f4 0x140341950  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -4219,7 +4219,7 @@ EventSourceState* BSTEventSource_AutoLoadDoorRolloverEvent_ctor(EventSourceState
 }   // namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1403419c0
+// @f4 0x1403419c0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_ClearQuickContainerEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -4279,7 +4279,7 @@ EventSourceState* BSTEventSource_ClearQuickContainerEvent_ctor(EventSourceState*
 }   // namespace ns_BSTEventSource_ClearQuickContainerEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140341a30
+// @f4 0x140341a30  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_DoorLockpick_Event_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -4339,7 +4339,7 @@ EventSourceState* BSTEventSource_DoorLockpick_Event_ctor(EventSourceState* sourc
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140341aa0
+// @f4 0x140341aa0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR {
 extern "C" {
     void BSFixedStringCS_ctor_2(void* param1, void* param2);
@@ -4370,7 +4370,7 @@ TargetObject* BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR(TargetObje
 }
 }   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR
 
-// @f4 0x140341bc0
+// @f4 0x140341bc0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_AutoLoadDoorRolloverData_ctor {
 extern "C" {
     void BSFixedStringCS_ctor_2(void* param1, void* param2);
@@ -4401,7 +4401,7 @@ TargetObject* BSTValueEvent_AutoLoadDoorRolloverData_ctor(TargetObject* self, ui
 }
 }   // namespace ns_BSTValueEvent_AutoLoadDoorRolloverData_ctor
 
-// @f4 0x140341c00
+// @f4 0x140341c00  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_ctor {
 class TESObjectDOOR;
 
@@ -4438,7 +4438,7 @@ char* AutoLoadDoorRolloverData_ctor_TESObjectDOOR(char* apThis, char* apOther)
 }
 }   // namespace ns_AutoLoadDoorRolloverData_ctor_TESObjectDOOR
 
-// @f4 0x140341e20
+// @f4 0x140341e20  game/interface/hud/HUDEvents.h:334
 namespace ns_AutoLoadDoorRolloverData_ctor_BSPointerHandle {
 // The head of a record: a 32-bit value followed by an embedded container
 // starting at offset 8.
@@ -4460,7 +4460,7 @@ AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoad
 }
 }   // namespace ns_AutoLoadDoorRolloverData_ctor_BSPointerHandle
 
-// @f4 0x140341e50
+// @f4 0x140341e50  game/interface/hud/HUDEvents.h:344
 namespace ns_AutoLoadDoorRolloverEvent_ctor {
 extern "C" {
     void BSFixedStringCS_ctor_2(void* param1, void* param2);
@@ -4491,7 +4491,7 @@ AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEv
 }
 }   // namespace ns_AutoLoadDoorRolloverEvent_ctor
 
-// @f4 0x140341f70
+// @f4 0x140341f70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4516,7 +4516,7 @@ void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_dtor_BSTEventSink_A
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140341fb0
+// @f4 0x140341fb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4541,7 +4541,7 @@ void BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_dtor_ClearQuickConta
 }
 }   // namespace ns_BSTArray_dtor_ClearQuickContainerEvent
 
-// @f4 0x140341ff0
+// @f4 0x140341ff0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4731,7 +4731,7 @@ void DoorLockpick_EventSource::BSTEventSource_DoorLockpick_Event_dtor()
 }
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_dtor
 
-// @f4 0x140342290
+// @f4 0x140342290  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_dtor {
 extern "C" {
     void BSFixedStringCS_dtor(void* param);
@@ -4771,7 +4771,7 @@ void BSTValueEvent_AutoLoadDoorRolloverData_dtor(TargetObject* self) {
 }
 }   // namespace ns_BSTValueEvent_AutoLoadDoorRolloverData_dtor
 
-// @f4 0x140342350
+// @f4 0x140342350  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_dtor {
 class TESObjectDOOR;
 
@@ -5186,7 +5186,7 @@ void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESObjectDOOR_scalar_deleting_dtor
 
-// @f4 0x140342980
+// @f4 0x140342980  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -5207,7 +5207,7 @@ uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_Add_BSTEventSin
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x1403429e0
+// @f4 0x1403429e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -5228,7 +5228,7 @@ uint32_t BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_BSTEventSink_Cle
 }
 }   // namespace ns_BSTArray_BSTEventSink_ClearQuickContainerEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140342a40
+// @f4 0x140342a40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -5249,7 +5249,7 @@ uint32_t BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_BSTEventSink_DoorLockp
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140342aa0
+// @f4 0x140342aa0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -5267,7 +5267,7 @@ uint32_t BSTEventSinkAutoLoadDoorRolloverEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140342ae0
+// @f4 0x140342ae0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -5285,7 +5285,7 @@ uint32_t BSTEventSinkClearQuickContainerEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ClearQuickContainerEvent
 
-// @f4 0x140342b20
+// @f4 0x140342b20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DoorLockpick {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -5303,7 +5303,7 @@ uint32_t BSTEventSinkDoorLockpick_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DoorLockpick
 
-// @f4 0x140342b60
+// @f4 0x140342b60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -5324,7 +5324,7 @@ void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140342b90
+// @f4 0x140342b90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -5345,7 +5345,7 @@ void BSTEventSinkClearQuickContainerEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ClearQuickContainerEvent
 
-// @f4 0x140342bc0
+// @f4 0x140342bc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -5366,7 +5366,7 @@ void BSTEventSinkDoorLockpick_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140342bf0
+// @f4 0x140342bf0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_ClearValue {
 extern "C" {
     void BSFixedStringCS_dtor(void* param);
@@ -5386,7 +5386,7 @@ void BSTOptional_AutoLoadDoorRolloverData_ClearValue(TargetObject* self) {
 }
 }   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_ClearValue
 
-// @f4 0x140342c60
+// @f4 0x140342c60  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_Create {
 class MemoryManager;
 class TESObjectDOOR;
@@ -5425,7 +5425,7 @@ TESObjectDOOR* ConcreteFormFactory<TESObjectDOOR, static_cast<ENUM_FORM_ID>(32)>
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_Create
 
-// @f4 0x140342cf0
+// @f4 0x140342cf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DoorLockpick {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DoorLockpick()
@@ -5433,7 +5433,7 @@ void BSTArray_DestructItems_DoorLockpick()
 }
 }   // namespace ns_BSTArray_DestructItems_DoorLockpick
 
-// @f4 0x140342d00
+// @f4 0x140342d00  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_DestructValue {
 struct Member8
 {
@@ -5455,7 +5455,7 @@ void BSTOptional_AutoLoadDoorRolloverData_DestructValue(Object* apThis)
 }
 }   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_DestructValue
 
-// @f4 0x140342d30
+// @f4 0x140342d30  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -5467,7 +5467,7 @@ ENUM_FORM_ID GetTESObjectDOORFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormID
 
-// @f4 0x140342d40
+// @f4 0x140342d40  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -5479,7 +5479,7 @@ void* ConcreteFormFactory_TESObjectDOOR_32_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormName
 
-// @f4 0x140342d50
+// @f4 0x140342d50  bscore/BSTArray.inl:865
 int64_t BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -5487,7 +5487,7 @@ int64_t BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t
     return (a - b) >> 3;
 }
 
-// @f4 0x140342d60
+// @f4 0x140342d60  shared/extradata/TeleportData.h:69
 namespace ns_DoorTeleportData_GetInstant {
 struct DoorTeleportData
 {
@@ -5503,7 +5503,7 @@ bool DoorTeleportData::GetInstant() const
 }
 }   // namespace ns_DoorTeleportData_GetInstant
 
-// @f4 0x140342d70
+// @f4 0x140342d70  shared/formcomponents/TESForm.h:523
 // src: reasoned - flag bit 4 of the word at +0x10.
 struct FlaggedObject
 {
@@ -5519,7 +5519,7 @@ bool FlaggedObject::TESForm_GetNonOccluder() const
 	return (flags >> 4) & 1 ? true : false;
 }
 
-// @f4 0x140342d80
+// @f4 0x140342d80  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -5531,7 +5531,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectDOORFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectCategory
 
-// @f4 0x140342d90
+// @f4 0x140342d90  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -5543,7 +5543,7 @@ void* ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectName
 
-// @f4 0x140342da0
+// @f4 0x140342da0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -5555,7 +5555,7 @@ OBJECT_TYPE GetTESObjectDOORFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectType
 
-// @f4 0x140342db0
+// @f4 0x140342db0  shared/extradata/TeleportData.h:75
 namespace ns_DoorTeleportData_GetRelativePosition {
 struct DoorTeleportData
 {
@@ -5571,7 +5571,7 @@ bool DoorTeleportData::GetRelativePosition() const
 }
 }   // namespace ns_DoorTeleportData_GetRelativePosition
 
-// @f4 0x140342dc0
+// @f4 0x140342dc0  game/ai/ProcessLists.h:150
 // movzx eax, byte ptr [rcx + 0x217]. // src: reasoned name
 
 unsigned char ProcessLists_GetUpdateInPlayerCell(void* self, void* a2)
@@ -5579,7 +5579,7 @@ unsigned char ProcessLists_GetUpdateInPlayerCell(void* self, void* a2)
     return *(unsigned char *)&((fields::ProcessLists *)self)->bUpdateActorsInPlayerCell;
 }
 
-// @f4 0x140342dd0
+// @f4 0x140342dd0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent {
 // BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceAutoLoadDoorRolloverEvent {
@@ -5605,7 +5605,7 @@ void BSTGlobalEvent_EventSourceAutoLoadDoorRolloverEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140342e00
+// @f4 0x140342e00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_ClearQuickContainerEvent {
 // BSTGlobalEvent::EventSource<ClearQuickContainerEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceClearQuickContainerEvent {
@@ -5631,7 +5631,7 @@ void BSTGlobalEvent_EventSourceClearQuickContainerEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_ClearQuickContainerEvent
 
-// @f4 0x140342e30
+// @f4 0x140342e30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_AutoLoadDoorRolloverEvent {
 // BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceAutoLoadDoorRolloverEvent {
@@ -5657,7 +5657,7 @@ void BSTGlobalEvent_EventSourceAutoLoadDoorRolloverEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_AutoLoadDoorRolloverEvent
 
-// @f4 0x140342e60
+// @f4 0x140342e60  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ClearQuickContainerEvent {
 // BSTGlobalEvent::EventSource<ClearQuickContainerEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceClearQuickContainerEvent {
@@ -5683,7 +5683,7 @@ void BSTGlobalEvent_EventSourceClearQuickContainerEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ClearQuickContainerEvent
 
-// @f4 0x140342e90
+// @f4 0x140342e90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -5699,7 +5699,7 @@ void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140342ec0
+// @f4 0x140342ec0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -5715,7 +5715,7 @@ void BSTEventSinkClearQuickContainerEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_ClearQuickContainerEvent
 
-// @f4 0x140342ef0
+// @f4 0x140342ef0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -5731,7 +5731,7 @@ void BSTEventSinkDoorLockpick_EventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_DoorLockpick_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140342f20
+// @f4 0x140342f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5873,7 +5873,7 @@ void Unknown::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent
 }
 }   // namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_Notify
 
-// @f4 0x140343220
+// @f4 0x140343220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ClearQuickContainerEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6015,7 +6015,7 @@ void Unknown::BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_ClearQuickContainerEvent_Notify
 
-// @f4 0x140343520
+// @f4 0x140343520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DoorLockpick_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6157,7 +6157,7 @@ void Unknown::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_Notify
 
-// @f4 0x140343950
+// @f4 0x140343950  shared/tesforms/objects/TESObjectDOOR.cpp:1303
 extern void TESObjectDOOR_HandlePlayerTeleport(void *object, const uint32_t *handle);
 // src: RTTI for NormalDoorFadeCallback, reasoned forwarding of the stored
 // handle.
@@ -6170,7 +6170,7 @@ void InvokeDoorFadeCallback(const void *callback) {
   }
 }
 
-// @f4 0x140343980
+// @f4 0x140343980  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -6230,7 +6230,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::Pr
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent
 
-// @f4 0x1403439c0
+// @f4 0x1403439c0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -6290,7 +6290,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent
 
-// @f4 0x140343b10
+// @f4 0x140343b10  shared/ai/ActorValue.h:230
 // ActorValue_QLOCKPICKING: the pointer at +0x138 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -6343,7 +6343,7 @@ void* ActorValue_QLOCKPICKING()
     return BSTSingletonImplicit_ActorValue_QInstance()->value;
 }
 
-// @f4 0x140343b60
+// @f4 0x140343b60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DoorLockpick_Event_RegisterSink {
 // A list of pointers held in the engine's growable array.
 struct EntryList
@@ -6446,7 +6446,7 @@ void BSTEventSource_DoorLockpick_Event_RegisterSink(EntryQueue* queue, void* pSi
 }
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_RegisterSink
 
-// @f4 0x140343d10
+// @f4 0x140343d10  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -6494,7 +6494,7 @@ Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt(Iterator 
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140343db0
+// @f4 0x140343db0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkAutoLoadDoorRolloverEvent;  // BSTEventSink<AutoLoadDoorRolloverEvent>
 
@@ -6513,7 +6513,7 @@ void BSTEventSinkAutoLoadDoorRolloverEventPtrArray::BSTArray_RemoveFast_BSTEvent
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_AutoLoadDoorRolloverEvent
 
-// @f4 0x140343e10
+// @f4 0x140343e10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ClearQuickContainerEvent {
 struct BSTEventSinkClearQuickContainerEvent;  // BSTEventSink<ClearQuickContainerEvent>
 
@@ -6532,7 +6532,7 @@ void BSTEventSinkClearQuickContainerEventPtrArray::BSTArray_RemoveFast_ClearQuic
 }
 }   // namespace ns_BSTArray_RemoveFast_ClearQuickContainerEvent
 
-// @f4 0x140343e70
+// @f4 0x140343e70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_DoorLockpick {
 struct BSTEventSinkDoorLockpick_Event;  // BSTEventSink<DoorLockpick::Event>
 
@@ -6551,7 +6551,7 @@ void BSTEventSinkDoorLockpick_EventPtrArray::BSTArray_RemoveFast_DoorLockpick(ui
 }
 }   // namespace ns_BSTArray_RemoveFast_DoorLockpick
 
-// @f4 0x140343ed0
+// @f4 0x140343ed0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -6587,7 +6587,7 @@ Iterator PointerArray::BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArra
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140343f60
+// @f4 0x140343f60  game/ai/PlayerCharacter.h:870
 namespace ns_PlayerCharacter_SetForceActivateRef {
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -6610,7 +6610,7 @@ extern "C" void PlayerCharacter_SetForceActivateRef(PlayerCharacter* self, TESOb
 }
 }   // namespace ns_PlayerCharacter_SetForceActivateRef
 
-// @f4 0x140344000
+// @f4 0x140344000  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DoorLockpick_Event_UnregisterSink {
 struct ListedObject;
 
@@ -6697,7 +6697,7 @@ void BSTEventSource_DoorLockpick_Event_UnregisterSink(ObjectLists* lists, Listed
 }
 }   // namespace ns_BSTEventSource_DoorLockpick_Event_UnregisterSink
 
-// @f4 0x1429c5d40
+// @f4 0x1429c5d40  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR();
 int atexit_atonexit(void (*callback)());
@@ -6715,7 +6715,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR);
 }
 
-// @f4 0x1429c5d70
+// @f4 0x1429c5d70  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -6723,7 +6723,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c5d80
+// @f4 0x1429c5d80  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6737,7 +6737,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x1429c5dd0
+// @f4 0x1429c5dd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR;
 void* atexit_atonexit(void*);
@@ -6747,7 +6747,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOO
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR
 
-// @f4 0x1429c5de0
+// @f4 0x1429c5de0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6759,7 +6759,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObje
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectDOOR
 
-// @f4 0x1429c5df0
+// @f4 0x1429c5df0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6771,7 +6771,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR
 
-// @f4 0x1429c5e00
+// @f4 0x1429c5e00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR;
 void* atexit_atonexit(void*);
@@ -6781,7 +6781,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR
 
-// @f4 0x1429c5e10
+// @f4 0x1429c5e10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6793,7 +6793,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR
 
-// @f4 0x1429c5e20
+// @f4 0x1429c5e20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6805,7 +6805,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR
 
-// @f4 0x1429c5e30
+// @f4 0x1429c5e30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6817,7 +6817,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR
 
-// @f4 0x1429c5e40
+// @f4 0x1429c5e40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR();
 void atexit_atonexit(void (*cleanup)());
@@ -6829,7 +6829,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR
 
-// @f4 0x1429c5e50
+// @f4 0x1429c5e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectDOOR {
 extern float DEG_1_TESObjectDOOR;
 extern float real_41700000;
@@ -6841,7 +6841,7 @@ void init_DEG_15_TESObjectDOOR()
 }
 }   // namespace ns_init_DEG_15_TESObjectDOOR
 
-// @f4 0x1429c5e70
+// @f4 0x1429c5e70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectDOOR {
 extern float DEG_TO_RAD_TESObjectDOOR;
 extern float DEG_1_TESObjectDOOR;
@@ -6852,7 +6852,7 @@ void init_DEG_1_TESObjectDOOR()
 }
 }   // namespace ns_init_DEG_1_TESObjectDOOR
 
-// @f4 0x1429c5e90
+// @f4 0x1429c5e90  shared/tesforms/objects/TESObjectDOOR.cpp:146
 namespace ns_init_DOORregister {
 extern unsigned char DOORregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -6864,7 +6864,7 @@ void init_DOORregister()
 }
 }   // namespace ns_init_DOORregister
 
-// @f4 0x1429c5eb0
+// @f4 0x1429c5eb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectDOOR[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6873,7 +6873,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectDOOR()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectDOOR, 0);
 }
 
-// @f4 0x1429c5ec0
+// @f4 0x1429c5ec0  shared/tesforms/objects/TESObjectDOOR.cpp:106
 namespace ns_init_KeywordNoPackageLockUnlockDO_SC {
 struct Setting;
 extern Setting KeywordNoPackageLockUnlockDO_SC;
@@ -6890,7 +6890,7 @@ void init_KeywordNoPackageLockUnlockDO_SC()
 }
 }   // namespace ns_init_KeywordNoPackageLockUnlockDO_SC
 
-// @f4 0x1429c5f00
+// @f4 0x1429c5f00  shared/tesforms/objects/TESObjectDOOR.cpp:103
 struct Setting;
 struct Default;
 
@@ -6908,7 +6908,7 @@ void init_TransitionCellBoundObject()
     atexit_atonexit(atexit_TransitionCellBoundObject);
 }
 
-// @f4 0x1429c5f40
+// @f4 0x1429c5f40  shared/tesforms/objects/TESObjectDOOR.cpp:104
 namespace ns_init_TransitionCellEnterEffect {
 extern unsigned char TransitionCellEnterEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -6922,7 +6922,7 @@ void init_TransitionCellEnterEffect()
 }
 }   // namespace ns_init_TransitionCellEnterEffect
 
-// @f4 0x1429c5f80
+// @f4 0x1429c5f80  shared/tesforms/objects/TESObjectDOOR.cpp:105
 namespace ns_init_TransitionCellExitEffect {
 extern unsigned char TransitionCellExitEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -6936,7 +6936,7 @@ void init_TransitionCellExitEffect()
 }
 }   // namespace ns_init_TransitionCellExitEffect
 
-// @f4 0x1429c6110
+// @f4 0x1429c6110  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR {
 extern float fHk2BSScaleSC_TESObjectDOOR;
 extern float fBS2HkScaleSC_TESObjectDOOR;
@@ -6948,7 +6948,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR
 
-// @f4 0x1429c6130
+// @f4 0x1429c6130  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectDOOR {
 extern float DEG_15_TESObjectDOOR;
 extern float fMaxAngleToConsiderForwardC_TESObjectDOOR;
@@ -6959,7 +6959,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectDOOR()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectDOOR
 
-// @f4 0x1429c6150
+// @f4 0x1429c6150  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectDOOR {
 extern float DEG_15_TESObjectDOOR;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectDOOR;
@@ -6970,7 +6970,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectDOOR
 
-// @f4 0x1429c61e0
+// @f4 0x1429c61e0  shared/tesforms/objects/TESObjectDOOR.cpp:100
 namespace ns_init_fNormalDoorFadeWait {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -7007,7 +7007,7 @@ void InitINISetting_fNormalDoorFadeWait_General()
 }
 }   // namespace ns_init_fNormalDoorFadeWait
 
-// @f4 0x1429c62c0
+// @f4 0x1429c62c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectDOOR {
 extern float DEG_1_TESObjectDOOR;
 extern float fSmallAngleS_TESObjectDOOR;
@@ -7018,7 +7018,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectDOOR()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectDOOR
 
-// @f4 0x1429c62e0
+// @f4 0x1429c62e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectDOOR {
 extern float DEG_1_TESObjectDOOR;
 extern float fSmallAngleSpeedS_TESObjectDOOR;
@@ -7029,7 +7029,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectDOOR()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectDOOR
 
-// @f4 0x1429c6300
+// @f4 0x1429c6300  shared/tesforms/objects/TESObjectDOOR.cpp:129
 namespace ns_init_sDoorFactory {
 extern void* sDoorFactory;
 extern void* ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_vftable[];
@@ -7045,7 +7045,7 @@ void init_sDoorFactory()
 }
 }   // namespace ns_init_sDoorFactory
 
-// @f4 0x1429c6390
+// @f4 0x1429c6390  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectDOOR {
 extern "C" float fBS2HkScaleSC_TESObjectDOOR;
 extern "C" float vBS2HkScaleSC_TESObjectDOOR;
@@ -7062,7 +7062,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectDOOR()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectDOOR
 
-// @f4 0x1429c63c0
+// @f4 0x1429c63c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR {
 extern "C" float fHk2BSScaleSC_TESObjectDOOR;
 extern "C" float vHk2BSScaleSC_TESObjectDOOR;

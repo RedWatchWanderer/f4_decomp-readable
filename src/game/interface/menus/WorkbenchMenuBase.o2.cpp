@@ -8,7 +8,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x142a8d810
+// @f4 0x142a8d810  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_WorkbenchMenuBase {
 extern float DEG_1_WorkbenchMenuBase;
 extern float DEG_15_WorkbenchMenuBase;
@@ -20,7 +20,7 @@ void init_DEG_15_WorkbenchMenuBase()
 }
 }   // namespace ns_init_DEG_15_WorkbenchMenuBase
 
-// @f4 0x142a8d830
+// @f4 0x142a8d830  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_WorkbenchMenuBase {
 extern float DEG_TO_RAD_WorkbenchMenuBase;
 extern float DEG_1_WorkbenchMenuBase;
@@ -31,7 +31,7 @@ void init_DEG_1_WorkbenchMenuBase()
 }
 }   // namespace ns_init_DEG_1_WorkbenchMenuBase
 
-// @f4 0x142a8d850
+// @f4 0x142a8d850  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_WorkbenchMenuBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -40,7 +40,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_WorkbenchMenuBase()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WorkbenchMenuBase, 0);
 }
 
-// @f4 0x142a8d860
+// @f4 0x142a8d860  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase {
 extern float fHk2BSScaleSC_WorkbenchMenuBase;
 extern float fBS2HkScaleSC_WorkbenchMenuBase;
@@ -52,7 +52,7 @@ void init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_WorkbenchMenuBase
 
-// @f4 0x142a8d9d0
+// @f4 0x142a8d9d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_WorkbenchMenuBase;
 extern float fMaxAngleToConsiderForwardC_WorkbenchMenuBase;
 
@@ -61,7 +61,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_WorkbenchMenuBase()
     fMaxAngleToConsiderForwardC_WorkbenchMenuBase = DEG_15_WorkbenchMenuBase;
 }
 
-// @f4 0x142a8d9f0
+// @f4 0x142a8d9f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase {
 extern float DEG_1_WorkbenchMenuBase;
 extern float fSmallAngleS_WorkbenchMenuBase;
@@ -72,7 +72,7 @@ void init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_WorkbenchMenuBase
 
-// @f4 0x142a8da10
+// @f4 0x142a8da10  bspathfinding/MovementDefines.h:208
 extern float DEG_1_WorkbenchMenuBase;
 extern float fSmallAngleSpeedS_WorkbenchMenuBase;
 
@@ -81,7 +81,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_WorkbenchMenuBase()
     fSmallAngleSpeedS_WorkbenchMenuBase = DEG_1_WorkbenchMenuBase;
 }
 
-// @f4 0x142a8daa0
+// @f4 0x142a8daa0  game/interface/menus/WorkbenchMenuBase.cpp:90
 namespace ns_init_strWorkbenchItem3D {
 class BSFixedString;
 
@@ -98,7 +98,7 @@ void InitializeWorkbenchItem3DFixedString()
 }
 }   // namespace ns_init_strWorkbenchItem3D
 
-// @f4 0x142a8db30
+// @f4 0x142a8db30  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_WorkbenchMenuBase;
 extern float vBS2HkScaleSC_WorkbenchMenuBase;
 extern float vBS2HkScaleSC_m128_f32_1_WorkbenchMenuBase;
@@ -112,7 +112,7 @@ void init_bhkConvert_vBS2HkScaleSC_WorkbenchMenuBase()
     vBS2HkScaleSC_m128_f32_2_WorkbenchMenuBase = fBS2HkScaleSC_WorkbenchMenuBase;
 }
 
-// @f4 0x142a8db60
+// @f4 0x142a8db60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_WorkbenchMenuBase {
 extern float fHk2BSScaleSC_WorkbenchMenuBase;
 extern float vHk2BSScaleSC_WorkbenchMenuBase;

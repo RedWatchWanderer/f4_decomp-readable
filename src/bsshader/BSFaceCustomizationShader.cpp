@@ -10,7 +10,7 @@
 #include "types/BSRenderPass.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142883b20
+// @f4 0x142883b20  bsshader/BSFaceCustomizationShader.cpp:72
 namespace ns_BSFaceCustomizationShader_dtor {
 class BSTriShape
 {
@@ -49,7 +49,7 @@ void BSFaceCustomizationShader_dtor(BSFaceCustomizationShader* shader)
 }
 }   // namespace ns_BSFaceCustomizationShader_dtor
 
-// @f4 0x142883b80
+// @f4 0x142883b80  bsshader/BSFaceCustomizationShader.cpp:125
 namespace ns_BSFaceCustomizationShader_SetupTechnique {
 struct TextureResource {
   void *view;
@@ -166,7 +166,7 @@ bool BSFaceCustomizationShader::SetupTechnique(unsigned auiCurrentPass) {
 }
 }   // namespace ns_BSFaceCustomizationShader_SetupTechnique
 
-// @f4 0x142883f20
+// @f4 0x142883f20  bsshader/BSFaceCustomizationShader.cpp:169
 namespace ns_BSFaceCustomizationShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -250,7 +250,7 @@ void BSFaceCustomizationShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSFaceCustomizationShader_RestoreTechnique
 
-// @f4 0x142884090
+// @f4 0x142884090  bsshader/BSFaceCustomizationShader.cpp:191
 namespace ns_BSFaceCustomizationShader_SetupMaterial {
 
 class BSFaceCustomizationShader {
@@ -264,7 +264,7 @@ void BSFaceCustomizationShader::SetupMaterial(const BSShaderMaterial* apMaterial
 }
 }   // namespace ns_BSFaceCustomizationShader_SetupMaterial
 
-// @f4 0x1428840a0
+// @f4 0x1428840a0  bsshader/BSFaceCustomizationShader.cpp:200
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
@@ -272,7 +272,7 @@ void BSFaceCustomizationShader::RestoreMaterial(const BSShaderMaterial* material
 {
 }
 
-// @f4 0x1428840b0
+// @f4 0x1428840b0  bsshader/BSFaceCustomizationShader.cpp:207
 namespace ns_BSFaceCustomizationShader_SetupGeometry {
 struct FaceColor {
   float r, g, b, a;
@@ -418,7 +418,7 @@ void BSFaceCustomizationShader::SetupGeometry() {
 }
 }   // namespace ns_BSFaceCustomizationShader_SetupGeometry
 
-// @f4 0x1428843f0
+// @f4 0x1428843f0  bsshader/BSFaceCustomizationShader.cpp:263
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
@@ -426,11 +426,11 @@ void BSFaceCustomizationShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
 
-// @f4 0x142884400
+// @f4 0x142884400  bsshader/BSFaceCustomizationShader.cpp:80
 // Returns zero.
 int BSFaceCustomizationShader_GetShaderDeclFromID() { return 0; }
 
-// @f4 0x142884410
+// @f4 0x142884410  bsshader/BSFaceCustomizationShader.cpp:276
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes "BSFaceCustomization" into the buffer.
@@ -439,7 +439,7 @@ void BSFaceCustomizationShader_GetTechniqueName(void* unused1, void* unused2, vo
     BSsprintf_char_uint64(buffer, size, "BSFaceCustomization");
 }
 
-// @f4 0x142884430
+// @f4 0x142884430  bsshader/BSFaceCustomizationShader.cpp:285
 // mov eax, 1. // src: reasoned name
 
 int BSFaceCustomizationShader_GetTechniqueCount(void)

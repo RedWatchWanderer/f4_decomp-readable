@@ -13,7 +13,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x14073e4e0
+// @f4 0x14073e4e0  shared/pathfinding/navmesh/NavMesh.cpp:3063
 
 struct HitObject
 {
@@ -119,7 +119,7 @@ float NavMesh_HavokPick(void* cell, const Point3* point1, const Point3* point2)
     return result;
 }
 
-// @f4 0x140741630
+// @f4 0x140741630  shared/pathfinding/navmesh/NavMesh.cpp:2712
 namespace ns_NavMesh_IsValidVertexLocation {
 extern float real_56b5e621;
 
@@ -138,7 +138,7 @@ bool NavMesh::IsValidVertexLocation(NiPoint3 const& aLocation)
 }
 }   // namespace ns_NavMesh_IsValidVertexLocation
 
-// @f4 0x140741ab0
+// @f4 0x140741ab0  shared/pathfinding/navmesh/NavMesh.cpp:2931
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

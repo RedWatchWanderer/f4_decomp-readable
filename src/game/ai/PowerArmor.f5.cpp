@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a744f0
+// @f4 0x142a744f0  game/ai/PowerArmor.cpp:204
 namespace ns_init_fPowerArmorLimbArmorBase {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fPowerArmorLimbArmorBase
 
-// @f4 0x142a74560
+// @f4 0x142a74560  game/ai/PowerArmor.cpp:205
 namespace ns_init_fPowerArmorLimbArmorDmgReductionExp {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -61,7 +61,7 @@ void InitGameSetting_fPowerArmorLimbArmorDmgReductionExp()
 }
 }   // namespace ns_init_fPowerArmorLimbArmorDmgReductionExp
 
-// @f4 0x142a745d0
+// @f4 0x142a745d0  game/ai/PowerArmor.cpp:203
 namespace ns_init_fPowerArmorLimbArmorFactor {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -82,7 +82,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fPowerArmorLimbArmorFactor
 
-// @f4 0x142a74640
+// @f4 0x142a74640  game/ai/PowerArmor.cpp:202
 namespace ns_init_fPowerArmorLimbDamageBase {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -103,7 +103,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fPowerArmorLimbDamageBase
 
-// @f4 0x142a746b0
+// @f4 0x142a746b0  game/ai/PowerArmor.cpp:201
 namespace ns_init_fPowerArmorLimbDamageFactor {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -133,7 +133,7 @@ int init_fPowerArmorLimbDamageFactor()
 }
 }   // namespace ns_init_fPowerArmorLimbDamageFactor
 
-// @f4 0x142a74720
+// @f4 0x142a74720  game/ai/PowerArmor.cpp:207
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -152,7 +152,7 @@ void RegisterGameSetting() {
     atexit_atonexit(atexit_fPowerArmorLimbMaxDamageReduction);
 }
 
-// @f4 0x142a74790
+// @f4 0x142a74790  game/ai/PowerArmor.cpp:206
 namespace ns_init_fPowerArmorLimbMinDamageReduction {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();

@@ -21,7 +21,7 @@
 #include "BSSoundHandle.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1404b8df0
+// @f4 0x1404b8df0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:98
 extern int uiSingleClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -34,7 +34,7 @@ int BGSMusicSingleTrack_GetTrackTypeS()
     return uiSingleClassKey;
 }
 
-// @f4 0x1404b8ef0
+// @f4 0x1404b8ef0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:112
 namespace ns_BGSMusicSingleTrack_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -102,7 +102,7 @@ BGSMusicSingleTrack::~BGSMusicSingleTrack()
 }
 }   // namespace ns_BGSMusicSingleTrack_dtor
 
-// @f4 0x1404b8f80
+// @f4 0x1404b8f80  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:263
 namespace ns_BGSMusicSingleTrack_Load {
 enum ChunkID
 {
@@ -313,7 +313,7 @@ void BGSMusicSingleTrack::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMusicSingleTrack_Load
 
-// @f4 0x1404b9350
+// @f4 0x1404b9350  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:118
 namespace ns_BGSMusicSingleTrack_DoUpdate {
 namespace BSResource {
     struct FileID {
@@ -413,7 +413,7 @@ void BGSMusicSingleTrack::DoUpdate()
 }
 }   // namespace ns_BGSMusicSingleTrack_DoUpdate
 
-// @f4 0x1404b94d0
+// @f4 0x1404b94d0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:163
 namespace ns_BGSMusicSingleTrack_DoPlay {
 struct AudioManager;
 struct MusicRoute { void* dispatch; };
@@ -484,7 +484,7 @@ void BGSMusicSingleTrack_DoPlay(BGSMusicSingleTrack* track)
 }
 }   // namespace ns_BGSMusicSingleTrack_DoPlay
 
-// @f4 0x1404b9590
+// @f4 0x1404b9590  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:187
 namespace ns_BGSMusicSingleTrack_DoPause {
 // Sets a track value's setting.
 // src: reasoned name
@@ -529,7 +529,7 @@ void BGSMusicSingleTrack_ApplySettings(Track* self, int32_t argument)
 }
 }   // namespace ns_BGSMusicSingleTrack_DoPause
 
-// @f4 0x1404b95f0
+// @f4 0x1404b95f0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:208
 namespace ns_BGSMusicSingleTrack_DoFinish {
 namespace BSResource {
 struct ID {
@@ -629,7 +629,7 @@ void BGSMusicSingleTrack::DoFinish(bool abImmediate, float afFadeTime)
 }
 }   // namespace ns_BGSMusicSingleTrack_DoFinish
 
-// @f4 0x1404b9750
+// @f4 0x1404b9750  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:243
 namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation {
 // Sets the track's ducking: its sound fades to the ducking level over the ducking time setting, clamped to milliseconds.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -682,7 +682,7 @@ void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ausDucking)
 }
 }   // namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation
 
-// @f4 0x1404b9790
+// @f4 0x1404b9790  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:249
 namespace ns_BGSMusicSingleTrack_DoClearDucking {
 extern float fMusicUnDuckingSeconds_uValue_str;
 uint16_t BSAudioUtil_ClampFadeTimeSeconds(float v);
@@ -703,7 +703,7 @@ void BGSMusicSingleTrack::DoClearDucking()
 }
 }   // namespace ns_BGSMusicSingleTrack_DoClearDucking
 
-// @f4 0x1404b97c0
+// @f4 0x1404b97c0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:256
 namespace ns_BGSMusicSingleTrack_GetDurationImpl {
 // The track's duration in seconds: its sound's duration (in milliseconds) scaled by a global factor.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -744,7 +744,7 @@ float BGSMusicSingleTrack::GetDurationImpl() const
 }
 }   // namespace ns_BGSMusicSingleTrack_GetDurationImpl
 
-// @f4 0x1404b9800
+// @f4 0x1404b9800  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:58
 namespace ns_FindClosestCuePoint {
 struct FloatSamples
 {
@@ -775,7 +775,7 @@ uint32_t FindClosestCuePoint(const FloatSamples* arCuePointsA, float afCurrentTi
 }
 }   // namespace ns_FindClosestCuePoint
 
-// @f4 0x1404b98a0
+// @f4 0x1404b98a0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:85
 extern float fMusicFinaleCrossFadeTimeIn_uValue_str;
 extern float fMusicFinaleCrossFadeTimeOut_uValue_str;
 
@@ -789,7 +789,7 @@ void DoCrossFade(void* object, void* object2)
     BSSoundHandle_FadeInPlay(object2, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeIn_uValue_str));
 }
 
-// @f4 0x1404b9a00
+// @f4 0x1404b9a00  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -806,7 +806,7 @@ void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedRange* range, voi
     }
 }
 
-// @f4 0x1404b9aa0
+// @f4 0x1404b9aa0  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -826,7 +826,7 @@ void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedLi
     }
 }
 
-// @f4 0x1404b9b20
+// @f4 0x1404b9b20  bscore/bstarrayalg.inl:107
 namespace ns_QuickSort_float_BSTArrayHeapAllocator {
 
 // An array sorted in place; the element count sits at +0x10.  src: reasoned name
@@ -864,7 +864,7 @@ void SortedArray::QuickSort_float_BSTArrayHeapAllocator()
 }
 }   // namespace ns_QuickSort_float_BSTArrayHeapAllocator
 
-// @f4 0x1404b9ba0
+// @f4 0x1404b9ba0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack {
 extern const void* AutoRegisterFactory_vftable_BGSMusicSingleTrack[]; // base music track factory vtable
 extern const void* AutoRegisterCreator_vftable_BGSMusicSingleTrack[]; // single-track creator vtable
@@ -895,7 +895,7 @@ MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactor
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack
 
-// @f4 0x1404b9bf0
+// @f4 0x1404b9bf0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSingleTrack;
 
@@ -912,7 +912,7 @@ const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const
     return creator;
 }
 
-// @f4 0x1404b9c40
+// @f4 0x1404b9c40  bscore/BSTArray.inl:72
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack {
 struct UInt32HeapArray {
     BSTArrayHeapAllocator allocator;
@@ -940,7 +940,7 @@ UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t aiRe
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack
 
-// @f4 0x1404b9cf0
+// @f4 0x1404b9cf0  shared/audio/BGSAudio.h:90
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
@@ -1075,7 +1075,7 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dt
 }
 }   // namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor
 
-// @f4 0x1404b9ed0
+// @f4 0x1404b9ed0  bssystem/bstcreatefactory.h:110
 struct MemoryManager;
 struct BGSMusicSingleTrack;
 
@@ -1096,7 +1096,7 @@ BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create(
     return storage ? BGSMusicSingleTrack_ctor(storage) : 0;
 }
 
-// @f4 0x1404b9f20
+// @f4 0x1404b9f20  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1110,7 +1110,7 @@ void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusic
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
-// @f4 0x1404b9f40
+// @f4 0x1404b9f40  shared/tesforms/gameplay/BGSMusicSingleTrack.h:124
 extern int uiSingleClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -1123,7 +1123,7 @@ int BGSMusicSingleTrack_GetType()
     return uiSingleClassKey;
 }
 
-// @f4 0x1404b9f80
+// @f4 0x1404b9f80  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1143,7 +1143,7 @@ void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReser
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1404b9fc0
+// @f4 0x1404b9fc0  bscore/BSTArray.inl:1495
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -1158,7 +1158,7 @@ void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, 
     }
 }
 
-// @f4 0x1429d01d0
+// @f4 0x1429d01d0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:47
 namespace ns_init_fMusicDuckingSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1195,7 +1195,7 @@ void InitINISetting_fMusicDuckingSeconds_Audio()
 }
 }   // namespace ns_init_fMusicDuckingSeconds
 
-// @f4 0x1429d0240
+// @f4 0x1429d0240  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:49
 namespace ns_init_fMusicFinaleCrossFadeTimeIn {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1232,7 +1232,7 @@ void InitINISetting_fMusicFinaleCrossFadeTimeIn_Audio()
 }
 }   // namespace ns_init_fMusicFinaleCrossFadeTimeIn
 
-// @f4 0x1429d02b0
+// @f4 0x1429d02b0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:50
 namespace ns_init_fMusicFinaleCrossFadeTimeOut {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1269,7 +1269,7 @@ void InitINISetting_fMusicFinaleCrossFadeTimeOut_Audio()
 }
 }   // namespace ns_init_fMusicFinaleCrossFadeTimeOut
 
-// @f4 0x1429d0320
+// @f4 0x1429d0320  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:48
 namespace ns_init_fMusicUnDuckingSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1306,7 +1306,7 @@ void InitINISetting_fMusicUnDuckingSeconds_Audio()
 }
 }   // namespace ns_init_fMusicUnDuckingSeconds
 
-// @f4 0x1429d0390
+// @f4 0x1429d0390  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:36
 namespace ns_init_registerBGSMusicSingleTrackTrack {
 extern uint32_t uiSingleClassKey;
 extern void* registerBGSMusicSingleTrackTrack;

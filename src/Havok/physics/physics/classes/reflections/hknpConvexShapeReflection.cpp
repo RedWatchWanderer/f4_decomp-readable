@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df15e0
+// @f4 0x141df15e0  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:71
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpConvexShape_ctor(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthknpConvexShape(void* apThis)
 		hknpConvexShape_ctor(apThis);
 }
 
-// @f4 0x141df1600
+// @f4 0x141df1600  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpConvexShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthknpConvexShape(hknpConvexShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpConvexShape
 
-// @f4 0x141df1610
+// @f4 0x141df1610  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:81
 namespace ns_getVtablehknpConvexShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtablehknpConvexShape()
 }
 }   // namespace ns_getVtablehknpConvexShape
 
-// @f4 0x142b074b0
+// @f4 0x142b074b0  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:61
 extern unsigned char hknpConvexShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
@@ -61,7 +61,7 @@ void init_hknpConvexShapeClass()
     hkClass_ctor(hknpConvexShapeClass, "hknpConvexShape", hknpShapeClass, 64, 0, 0, 0, 0, hknpConvexShape_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b07520
+// @f4 0x142b07520  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:103
 extern const char* hknpConvexShapeTypeInfo;
 extern const char* hknpConvexShapeTypeInfo_m_scopedName;
 extern void* hknpConvexShapeTypeInfo_m_finishLoadedObjectFunction;

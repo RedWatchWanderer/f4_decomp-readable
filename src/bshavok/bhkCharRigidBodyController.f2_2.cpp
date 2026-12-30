@@ -12,7 +12,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141dcc1f0
+// @f4 0x141dcc1f0  bshavok/bhkCharRigidBodyController.cpp:758
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_bhkCharRigidBodyController_PostCollide {

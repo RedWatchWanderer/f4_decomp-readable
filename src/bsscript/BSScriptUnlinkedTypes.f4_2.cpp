@@ -5,7 +5,7 @@
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1427902a0
+// @f4 0x1427902a0  bscore/BSTArray.h:676
 namespace BSContainer {
     enum ForEachResult {
         Stop,

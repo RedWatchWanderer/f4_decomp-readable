@@ -64,7 +64,7 @@
 #include "enums/WEAPON_CULL_TYPE.h"
 #include "types/ActionInput.h"
 
-// @f4 0x140f673a0
+// @f4 0x140f673a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
 struct Manager {
     char pad000[0x200];
@@ -91,7 +91,7 @@ bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* co
 }
 }   // namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call
 
-// @f4 0x140f673f0
+// @f4 0x140f673f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -111,7 +111,7 @@ bool AnimationEventHandlers_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call
 
-// @f4 0x140f67460
+// @f4 0x140f67460  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -136,7 +136,7 @@ int AnimationEventHandlers_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     return true;
 }
 
-// @f4 0x140f674c0
+// @f4 0x140f674c0  bsmain/Setting.h:728
 namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call {
 // AnimationEventHandlers_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
@@ -169,7 +169,7 @@ uint32_t Callback::AnimationEventHandlers_lambda_8070c6ed_operator_call(void* a_
 }
 }   // namespace ns_AnimationEventHandlers_lambda_8070c6ed_operator_call
 
-// @f4 0x140f67500
+// @f4 0x140f67500  game/ai/animation/AnimationEventHandlers.cpp:1098
 namespace ns_AnimationEventHandlers_InitSDM {
 struct HandlerName {
     const char* text;
@@ -1179,7 +1179,7 @@ void AnimationEventHandlers_InitSDM()
 }
 }   // namespace ns_AnimationEventHandlers_InitSDM
 
-// @f4 0x140f6b180
+// @f4 0x140f6b180  game/ai/AIProcess.h:1380
 namespace ns_AnimationEventHandlers_lambda_f1e2f6dd_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -1190,7 +1190,7 @@ int32_t AnimationEventHandlers_lambda_f1e2f6dd_operator_call(void** owner)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_f1e2f6dd_operator_call
 
-// @f4 0x140f6b1b0
+// @f4 0x140f6b1b0  game/ai/AIProcess.h:1395
 namespace ns_AnimationEventHandlers_lambda_dd3e9cc0_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -1201,7 +1201,7 @@ int32_t AnimationEventHandlers_lambda_dd3e9cc0_operator_call(void** owner)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_dd3e9cc0_operator_call
 
-// @f4 0x140f6b2b0
+// @f4 0x140f6b2b0  game/ai/animation/AnimationEventHandlers.cpp:1270
 namespace ns_AttackWinStartHandler_executeHandler {
 class AttackWinStartHandler;
 struct Tag {};
@@ -1219,7 +1219,7 @@ uint8_t AttackWinStartHandler_executeHandler(AttackWinStartHandler* apThis, void
 }
 }   // namespace ns_AttackWinStartHandler_executeHandler
 
-// @f4 0x140f6b300
+// @f4 0x140f6b300  game/ai/animation/AnimationEventHandlers.cpp:1282
 namespace ns_AttackWinEndHandler_executeHandler {
 
 // src: PC_PDB_2019 (BGSEquipIndex)
@@ -1269,7 +1269,7 @@ bool AttackWinEndHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 }
 }   // namespace ns_AttackWinEndHandler_executeHandler
 
-// @f4 0x140f6b350
+// @f4 0x140f6b350  game/ai/animation/AnimationEventHandlers.cpp:1300
 namespace ns_AttackStopHandler_executeHandler {
 /* Forward declarations */
 struct AttackStopHandler; // src: PDB 1.10.155
@@ -1295,7 +1295,7 @@ char __fastcall AttackStopHandler_executeHandler(AttackStopHandler *pHandler, Ac
 }
 }   // namespace ns_AttackStopHandler_executeHandler
 
-// @f4 0x140f6b3b0
+// @f4 0x140f6b3b0  game/ai/animation/AnimationEventHandlers.cpp:1315
 namespace ns_RecoilStopHandler_executeHandler {
 class Actor;
 
@@ -1318,7 +1318,7 @@ bool ExecuteHandler(RecoilStopHandler* handler, Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_RecoilStopHandler_executeHandler
 
-// @f4 0x140f6b3d0
+// @f4 0x140f6b3d0  game/ai/animation/AnimationEventHandlers.cpp:1352
 namespace ns_LeftHandSpellFireHandler_executeHandler {
 class Actor;
 struct Result0;
@@ -1482,7 +1482,7 @@ unsigned char LeftHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 }
 }   // namespace ns_LeftHandSpellFireHandler_executeHandler
 
-// @f4 0x140f6b420
+// @f4 0x140f6b420  game/ai/animation/AnimationEventHandlers.cpp:1362
 namespace ns_RightHandSpellFireHandler_executeHandler {
 class Actor;
 struct Result0;
@@ -1646,7 +1646,7 @@ unsigned char RightHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 }
 }   // namespace ns_RightHandSpellFireHandler_executeHandler
 
-// @f4 0x140f6b470
+// @f4 0x140f6b470  game/ai/animation/AnimationEventHandlers.cpp:1373
 namespace ns_VoiceSpellFireHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6b470
 
@@ -1889,7 +1889,7 @@ bool VoiceSpellFireHandler::executeHandler(Actor& arActor, BSFixedString const&)
 }
 }   // namespace ns_VoiceSpellFireHandler_executeHandler
 
-// @f4 0x140f6b590
+// @f4 0x140f6b590  game/ai/animation/AnimationEventHandlers.cpp:1411
 namespace ns_LeftHandSpellCastHandler_executeHandler {
 extern "C" void MagicCaster_StartCharge(void* a1);
 
@@ -1921,7 +1921,7 @@ bool LeftHandSpellCastHandler_executeHandler(void* self, Actor* arActor)
 }
 }   // namespace ns_LeftHandSpellCastHandler_executeHandler
 
-// @f4 0x140f6b5e0
+// @f4 0x140f6b5e0  game/ai/animation/AnimationEventHandlers.cpp:1421
 namespace ns_RightHandSpellCastHandler_executeHandler {
 struct ResolvedNode;
 
@@ -2077,7 +2077,7 @@ bool RightHandSpellCastHandler_executeHandler(void* unused, Actor* arActor)
 }
 }   // namespace ns_RightHandSpellCastHandler_executeHandler
 
-// @f4 0x140f6b630
+// @f4 0x140f6b630  game/ai/animation/AnimationEventHandlers.cpp:1432
 namespace ns_VoiceSpellCastHandler_executeHandler {
 struct Actor;
 struct Object2;
@@ -2250,7 +2250,7 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* arActor)
 }
 }   // namespace ns_VoiceSpellCastHandler_executeHandler
 
-// @f4 0x140f6b6c0
+// @f4 0x140f6b6c0  game/ai/animation/AnimationEventHandlers.cpp:1473
 namespace ns_WeaponBeginDrawHandler_executeHandler {
 class WeaponBeginDrawHandler;
 
@@ -2316,7 +2316,7 @@ bool WeaponBeginDrawHandler_executeHandler(WeaponBeginDrawHandler* unused, Actor
 }
 }   // namespace ns_WeaponBeginDrawHandler_executeHandler
 
-// @f4 0x140f6b860
+// @f4 0x140f6b860  game/ai/animation/AnimationEventHandlers.cpp:1541
 namespace ns_WeaponDrawHandler_executeHandler {
 class Actor;
 
@@ -2335,7 +2335,7 @@ bool ExecuteHandler(WeaponDrawHandler* handler, Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_WeaponDrawHandler_executeHandler
 
-// @f4 0x140f6b880
+// @f4 0x140f6b880  game/ai/animation/AnimationEventHandlers.cpp:1553
 namespace ns_WeaponSheatheHandler_executeHandler {
 class Actor;
 
@@ -2354,7 +2354,7 @@ bool ExecuteHandler(WeaponSheatheHandler* handler, Actor& arActor, const BSFixed
 }
 }   // namespace ns_WeaponSheatheHandler_executeHandler
 
-// @f4 0x140f6b8a0
+// @f4 0x140f6b8a0  game/ai/animation/AnimationEventHandlers.cpp:1515
 namespace ns_CameraOverrideStartHandler_executeHandler {
 struct CameraOverrideState {
     char base[0x64];
@@ -2377,7 +2377,7 @@ bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* ar
 }
 }   // namespace ns_CameraOverrideStartHandler_executeHandler
 
-// @f4 0x140f6b8e0
+// @f4 0x140f6b8e0  game/ai/animation/AnimationEventHandlers.cpp:1527
 namespace ns_CameraOverrideStopHandler_executeHandler {
 // src: reasoned (the camera override: its owner id at 0x64)
 struct PlayerCamera
@@ -2409,7 +2409,7 @@ bool CameraOverrideStopHandler::executeHandler(void* arActor, void* source)
 }
 }   // namespace ns_CameraOverrideStopHandler_executeHandler
 
-// @f4 0x140f6b920
+// @f4 0x140f6b920  game/ai/animation/AnimationEventHandlers.cpp:1563
 namespace ns_HitFrameHandler_executeHandler {
 
 
@@ -2673,7 +2673,7 @@ bool HitFrameHandler::executeHandler(Actor& arActor, const BSFixedString& arPayl
 }
 }   // namespace ns_HitFrameHandler_executeHandler
 
-// @f4 0x140f6b9a0
+// @f4 0x140f6b9a0  game/ai/animation/AnimationEventHandlers.cpp:1591
 namespace ns_AnticipateAttackHandler_executeHandler {
 class AnticipateAttackHandler;
 // The 8-byte result filled by the lookup.  src: reasoned name
@@ -2700,7 +2700,7 @@ bool AnticipateAttackHandler_executeHandler(AnticipateAttackHandler* self, void*
 }
 }   // namespace ns_AnticipateAttackHandler_executeHandler
 
-// @f4 0x140f6b9d0
+// @f4 0x140f6b9d0  game/ai/animation/AnimationEventHandlers.cpp:1602
 namespace ns_StaggeredStopHandler_executeHandler {
 class Actor;
 
@@ -2723,7 +2723,7 @@ bool ExecuteHandler(StaggeredStopHandler* handler, Actor& arActor, const BSFixed
 }
 }   // namespace ns_StaggeredStopHandler_executeHandler
 
-// @f4 0x140f6bbc0
+// @f4 0x140f6bbc0  game/ai/animation/AnimationEventHandlers.cpp:1679
 namespace ns_PlayerChairEnterHandler_executeHandler {
 class TESObjectREFR;
 
@@ -2952,7 +2952,7 @@ bool PlayerChairEnterHandler::executeHandler(
 }
 }   // namespace ns_PlayerChairEnterHandler_executeHandler
 
-// @f4 0x140f6bfc0
+// @f4 0x140f6bfc0  game/ai/animation/AnimationEventHandlers.cpp:1750
 namespace ns_BedEnterHandler_executeHandler {
 
 // Sit and sleep states (names as in the modding community's Fallout 4 headers).
@@ -3057,7 +3057,7 @@ bool BedEnterHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_BedEnterHandler_executeHandler
 
-// @f4 0x140f6c060
+// @f4 0x140f6c060  game/ai/animation/AnimationEventHandlers.cpp:1763
 namespace ns_PlayerBedEnterHandler_executeHandler {
 struct Actor;
 
@@ -3081,7 +3081,7 @@ void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Actor& arAct
 }
 }   // namespace ns_PlayerBedEnterHandler_executeHandler
 
-// @f4 0x140f6c0c0
+// @f4 0x140f6c0c0  game/ai/animation/AnimationEventHandlers.cpp:1798
 namespace ns_ChairFurnitureExitHandler_executeHandler {
 struct ActorState {
 	virtual void Unk00();
@@ -3153,7 +3153,7 @@ bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* arActor)
 }
 }   // namespace ns_ChairFurnitureExitHandler_executeHandler
 
-// @f4 0x140f6c190
+// @f4 0x140f6c190  game/ai/animation/AnimationEventHandlers.cpp:1817
 namespace ns_BedFurnitureExitHandler_executeHandler {
 class Actor;
 
@@ -3253,7 +3253,7 @@ bool BedFurnitureExitHandler::executeHandler(Actor& arActor, const BSFixedString
 }
 }   // namespace ns_BedFurnitureExitHandler_executeHandler
 
-// @f4 0x140f6c250
+// @f4 0x140f6c250  game/ai/animation/AnimationEventHandlers.cpp:1830
 namespace ns_PlayerFurnitureExitHandler_executeHandler {
 struct BSPointerHandle;
 struct TESObjectREFR;
@@ -3567,7 +3567,7 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
 }
 }   // namespace ns_PlayerFurnitureExitHandler_executeHandler
 
-// @f4 0x140f6c3b0
+// @f4 0x140f6c3b0  game/ai/animation/AnimationEventHandlers.cpp:1874
 namespace ns_KillActorHandler_executeHandler {
 struct Actor;
 struct Process;
@@ -3599,7 +3599,7 @@ bool KillActorHandler::KillActorHandler_executeHandler(Actor* arActor) {
 }
 }   // namespace ns_KillActorHandler_executeHandler
 
-// @f4 0x140f6c420
+// @f4 0x140f6c420  game/ai/animation/AnimationEventHandlers.cpp:1893
 namespace ns_HeadTrackingOnHandler_executeHandler {
 class Actor;
 
@@ -3622,7 +3622,7 @@ bool ExecuteHandler(HeadTrackingOnHandler* handler, Actor& arActor, const BSFixe
 }
 }   // namespace ns_HeadTrackingOnHandler_executeHandler
 
-// @f4 0x140f6c440
+// @f4 0x140f6c440  game/ai/animation/AnimationEventHandlers.cpp:1904
 namespace ns_HeadTrackingOffHandler_executeHandler {
 class Actor;
 
@@ -3641,7 +3641,7 @@ bool ExecuteHandler(HeadTrackingOffHandler* handler, Actor& arActor, const BSFix
 }
 }   // namespace ns_HeadTrackingOffHandler_executeHandler
 
-// @f4 0x140f6c460
+// @f4 0x140f6c460  game/ai/animation/AnimationEventHandlers.cpp:1914
 namespace ns_HeadTrackingRotationOnHandler_executeHandler {
 class Actor;
 
@@ -3664,7 +3664,7 @@ bool ExecuteHandler(HeadTrackingRotationOnHandler* handler, Actor& arActor, cons
 }
 }   // namespace ns_HeadTrackingRotationOnHandler_executeHandler
 
-// @f4 0x140f6c480
+// @f4 0x140f6c480  game/ai/animation/AnimationEventHandlers.cpp:1925
 namespace ns_HeadTrackingRotationOffHandler_executeHandler {
 class Actor;
 
@@ -3687,7 +3687,7 @@ bool ExecuteHandler(HeadTrackingRotationOffHandler* handler, Actor& arActor, con
 }
 }   // namespace ns_HeadTrackingRotationOffHandler_executeHandler
 
-// @f4 0x140f6c4a0
+// @f4 0x140f6c4a0  game/ai/animation/AnimationEventHandlers.cpp:1934
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
@@ -3699,7 +3699,7 @@ uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
     return 1;
 }
 
-// @f4 0x140f6c4d0
+// @f4 0x140f6c4d0  game/ai/animation/AnimationEventHandlers.cpp:1943
 namespace ns_FlightCruisingHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
@@ -3713,7 +3713,7 @@ uint8_t FlightCruisingHandler_executeHandler(uint64_t self, uint64_t arActor)
 }
 }   // namespace ns_FlightCruisingHandler_executeHandler
 
-// @f4 0x140f6c500
+// @f4 0x140f6c500  game/ai/animation/AnimationEventHandlers.cpp:1952
 namespace ns_FlightHoveringHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
@@ -3727,7 +3727,7 @@ uint8_t FlightHoveringHandler_executeHandler(uint64_t self, uint64_t arActor)
 }
 }   // namespace ns_FlightHoveringHandler_executeHandler
 
-// @f4 0x140f6c530
+// @f4 0x140f6c530  game/ai/animation/AnimationEventHandlers.cpp:1961
 namespace ns_FlightLandingHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
@@ -3741,7 +3741,7 @@ uint8_t FlightLandingHandler_executeHandler(uint64_t self, uint64_t arActor)
 }
 }   // namespace ns_FlightLandingHandler_executeHandler
 
-// @f4 0x140f6c560
+// @f4 0x140f6c560  game/ai/animation/AnimationEventHandlers.cpp:1970
 namespace ns_FlightPerchingHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
@@ -3755,7 +3755,7 @@ uint8_t FlightPerchingHandler_executeHandler(uint64_t self, uint64_t arActor)
 }
 }   // namespace ns_FlightPerchingHandler_executeHandler
 
-// @f4 0x140f6c590
+// @f4 0x140f6c590  game/ai/animation/AnimationEventHandlers.cpp:1979
 namespace ns_FlightLandHandler_executeHandler {
 class Actor;
 
@@ -3776,7 +3776,7 @@ bool ExecuteHandler(FlightLandHandler* handler, Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_FlightLandHandler_executeHandler
 
-// @f4 0x140f6c5b0
+// @f4 0x140f6c5b0  game/ai/animation/AnimationEventHandlers.cpp:1988
 namespace ns_FlightLandEndHandler_executeHandler {
 void Actor_EndDeferredKill(void*, int);
 
@@ -3787,7 +3787,7 @@ bool FlightLandEndHandler_executeHandler(void*, void* arActor)
 }
 }   // namespace ns_FlightLandEndHandler_executeHandler
 
-// @f4 0x140f6c5d0
+// @f4 0x140f6c5d0  game/ai/animation/AnimationEventHandlers.cpp:2086
 namespace ns_FlightActionHandler_executeHandler {
 uint64_t TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(uint64_t, uint64_t, uint8_t);
 uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
@@ -3804,7 +3804,7 @@ uint8_t FlightActionHandler_executeHandler(uint64_t self, uint64_t arActor)
 }
 }   // namespace ns_FlightActionHandler_executeHandler
 
-// @f4 0x140f6c610
+// @f4 0x140f6c610  game/ai/animation/AnimationEventHandlers.cpp:2099
 namespace ns_FlightActionEntryEndHandler_executeHandler {
 class Actor;
 
@@ -3823,7 +3823,7 @@ bool ExecuteHandler(FlightActionEntryEndHandler* handler, Actor& arActor, const 
 }
 }   // namespace ns_FlightActionEntryEndHandler_executeHandler
 
-// @f4 0x140f6c630
+// @f4 0x140f6c630  game/ai/animation/AnimationEventHandlers.cpp:2109
 namespace ns_FlightActionEndHandler_executeHandler {
 class Actor;
 
@@ -3844,7 +3844,7 @@ bool ExecuteHandler(FlightActionEndHandler* handler, Actor& arActor, const BSFix
 }
 }   // namespace ns_FlightActionEndHandler_executeHandler
 
-// @f4 0x140f6c650
+// @f4 0x140f6c650  game/ai/animation/AnimationEventHandlers.cpp:2118
 namespace ns_FlightActionGrabHandler_executeHandler {
 class FlightActionGrabHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, unsigned char);
@@ -3855,7 +3855,7 @@ void FlightActionGrabHandler_executeHandler(FlightActionGrabHandler* apArg1, voi
 }
 }   // namespace ns_FlightActionGrabHandler_executeHandler
 
-// @f4 0x140f6c670
+// @f4 0x140f6c670  game/ai/animation/AnimationEventHandlers.cpp:2126
 namespace ns_FlightActionReleaseHandler_executeHandler {
 class FlightActionReleaseHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, int);
@@ -3866,7 +3866,7 @@ void FlightActionReleaseHandler_executeHandler(FlightActionReleaseHandler* apArg
 }
 }   // namespace ns_FlightActionReleaseHandler_executeHandler
 
-// @f4 0x140f6c8e0
+// @f4 0x140f6c8e0  game/ai/animation/AnimationEventHandlers.cpp:2180
 namespace ns_BowDrawnHandler_executeHandler {
 class BSFixedString
 {
@@ -3977,7 +3977,7 @@ bool BowDrawnHandler::executeHandler(Actor& arActor, const BSFixedString& arPayl
 }
 }   // namespace ns_BowDrawnHandler_executeHandler
 
-// @f4 0x140f6c9a0
+// @f4 0x140f6c9a0  game/ai/animation/AnimationEventHandlers.cpp:2190
 namespace ns_BowReleaseHandler_executeHandler {
 class Actor;
 class BowReleaseHandler;
@@ -4045,7 +4045,7 @@ char BowReleaseHandler_executeHandler(BowReleaseHandler* aThis, Actor& arActor, 
 }
 }   // namespace ns_BowReleaseHandler_executeHandler
 
-// @f4 0x140f6ca60
+// @f4 0x140f6ca60  game/ai/animation/AnimationEventHandlers.cpp:2200
 namespace ns_ArrowAttachHandler_executeHandler {
 class BSFixedString
 {
@@ -4402,7 +4402,7 @@ bool ArrowAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }
 }   // namespace ns_ArrowAttachHandler_executeHandler
 
-// @f4 0x140f6cb30
+// @f4 0x140f6cb30  game/ai/animation/AnimationEventHandlers.cpp:2212
 namespace ns_ArrowDetachHandler_executeHandler {
 class BSFixedString
 {
@@ -4764,7 +4764,7 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }
 }   // namespace ns_ArrowDetachHandler_executeHandler
 
-// @f4 0x140f6cdd0
+// @f4 0x140f6cdd0  game/ai/animation/AnimationEventHandlers.cpp:2277
 uint64_t Actor_InterruptCast(uint64_t, uint8_t);
 
 uint8_t InterruptCastHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -4774,7 +4774,7 @@ uint8_t InterruptCastHandler_executeHandler(uint64_t self, uint64_t arActor)
     return 1;
 }
 
-// @f4 0x140f6ce00
+// @f4 0x140f6ce00  game/ai/animation/AnimationEventHandlers.cpp:2291
 namespace ns_EndSummonAnimationHandler_executeHandler {
 class Actor;
 
@@ -4793,7 +4793,7 @@ bool ExecuteHandler(EndSummonAnimationHandler* handler, Actor& arActor, const BS
 }
 }   // namespace ns_EndSummonAnimationHandler_executeHandler
 
-// @f4 0x140f6cfb0
+// @f4 0x140f6cfb0  game/ai/animation/AnimationEventHandlers.cpp:2335
 namespace ns_DoNotInterruptAnimationHandler_executeHandler {
 struct AnimationState;
 struct AnimationManager;
@@ -4825,7 +4825,7 @@ bool DoNotInterruptAnimationHandler::executeHandler(const Actor& arActor)
 }
 }   // namespace ns_DoNotInterruptAnimationHandler_executeHandler
 
-// @f4 0x140f6d010
+// @f4 0x140f6d010  game/ai/animation/AnimationEventHandlers.cpp:2351
 namespace ns_DeathStopHandler_executeHandler {
 class Actor;
 
@@ -5046,7 +5046,7 @@ unsigned char DeathStopHandler_executeHandler(void*, Actor* arActor)
 }
 }   // namespace ns_DeathStopHandler_executeHandler
 
-// @f4 0x140f6d110
+// @f4 0x140f6d110  game/ai/animation/AnimationEventHandlers.cpp:2379
 namespace ns_StopMountCameraHandler_executeHandler {
 class Actor;
 
@@ -5127,7 +5127,7 @@ bool ExecuteHandler(StopMountCameraHandler* handler, Actor& arActor, const BSFix
 }
 }   // namespace ns_StopMountCameraHandler_executeHandler
 
-// @f4 0x140f6d1a0
+// @f4 0x140f6d1a0  game/ai/animation/AnimationEventHandlers.cpp:2393
 namespace ns_PairedStopHandler_executeHandler {
 class AIProcess;
 class RefrInteraction;
@@ -5174,7 +5174,7 @@ LocalLAB:
 }
 }   // namespace ns_PairedStopHandler_executeHandler
 
-// @f4 0x140f6d250
+// @f4 0x140f6d250  game/ai/animation/AnimationEventHandlers.cpp:2413
 namespace ns_CameraShakeHandler_executeHandler {
 void ShakeCamera(float afStrength, const NiPoint3& arPosition, float afDuration, float afFrequency);
 
@@ -5215,7 +5215,7 @@ bool CameraShakeHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }
 }   // namespace ns_CameraShakeHandler_executeHandler
 
-// @f4 0x140f6d360
+// @f4 0x140f6d360  game/ai/animation/AnimationEventHandlers.cpp:2444
 namespace ns_KillMoveStartHandler_executeHandler {
 class KillMoveStartHandler;
 
@@ -5225,7 +5225,7 @@ bool KillMoveStartHandler_executeHandler(const KillMoveStartHandler*)
 }
 }   // namespace ns_KillMoveStartHandler_executeHandler
 
-// @f4 0x140f6d370
+// @f4 0x140f6d370  game/ai/animation/AnimationEventHandlers.cpp:2456
 namespace ns_KillMoveEndHandler_executeHandler {
 class Actor;
 
@@ -5244,7 +5244,7 @@ bool ExecuteHandler(KillMoveEndHandler* handler, Actor& arActor, const BSFixedSt
 }
 }   // namespace ns_KillMoveEndHandler_executeHandler
 
-// @f4 0x140f6d390
+// @f4 0x140f6d390  game/ai/animation/AnimationEventHandlers.cpp:2467
 namespace ns_DeathEmoteHandler_executeHandler {
 class Actor;
 
@@ -5272,7 +5272,7 @@ bool ExecuteHandler(DeathEmoteHandler* handler, Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_DeathEmoteHandler_executeHandler
 
-// @f4 0x140f6d910
+// @f4 0x140f6d910  game/ai/animation/AnimationEventHandlers.cpp:2588
 namespace ns_RemoveRagdollHandler_executeHandler {
 class bhkWorld;
 
@@ -5313,7 +5313,7 @@ bool RemoveRagdollHandler::executeHandler(Actor* arActor)
 }
 }   // namespace ns_RemoveRagdollHandler_executeHandler
 
-// @f4 0x140f6dce0
+// @f4 0x140f6dce0  game/ai/animation/AnimationEventHandlers.cpp:2833
 class Actor;
 
 class BSFixedString;
@@ -5329,7 +5329,7 @@ bool ExecuteHandler(GetUpStartHandler* handler, Actor& actor, const BSFixedStrin
     return GetUpStartImpl(&actor);
 }
 
-// @f4 0x140f6dcf0
+// @f4 0x140f6dcf0  game/ai/animation/AnimationEventHandlers.cpp:2843
 namespace ns_GetUpEndHandler_executeHandler {
 class Actor;
 
@@ -5347,7 +5347,7 @@ bool ExecuteHandler(GetUpEndHandler* handler, Actor& arActor, const BSFixedStrin
 }
 }   // namespace ns_GetUpEndHandler_executeHandler
 
-// @f4 0x140f6dd00
+// @f4 0x140f6dd00  game/ai/animation/AnimationEventHandlers.cpp:2853
 namespace ns_RagdollAndGetUpHandler_executeHandler {
 struct Result0;
 struct Arg2;
@@ -5377,7 +5377,7 @@ unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 arAc
 }
 }   // namespace ns_RagdollAndGetUpHandler_executeHandler
 
-// @f4 0x140f6ddc0
+// @f4 0x140f6ddc0  game/ai/animation/AnimationEventHandlers.cpp:2878
 namespace ns_NPCAttachHandler_executeHandler {
 struct NiRefObject
 {
@@ -5585,7 +5585,7 @@ bool NPCAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arPay
 }
 }   // namespace ns_NPCAttachHandler_executeHandler
 
-// @f4 0x140f6de80
+// @f4 0x140f6de80  game/ai/animation/AnimationEventHandlers.cpp:2916
 namespace ns_NPCDetachHandler_executeHandler {
 class Actor;
 
@@ -5604,7 +5604,7 @@ bool ExecuteHandler(NPCDetachHandler* handler, Actor& arActor, const BSFixedStri
 }
 }   // namespace ns_NPCDetachHandler_executeHandler
 
-// @f4 0x140f6dea0
+// @f4 0x140f6dea0  game/ai/animation/AnimationEventHandlers.cpp:2925
 namespace ns_EnableCharacterBumperHandler_executeHandler {
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueCharConBumperState(void* manager, void* argument, bool flag);
@@ -5616,7 +5616,7 @@ bool EnableCharacterBumperHandler_executeHandler(void* unused, void* arActor)
 }
 }   // namespace ns_EnableCharacterBumperHandler_executeHandler
 
-// @f4 0x140f6dec0
+// @f4 0x140f6dec0  game/ai/animation/AnimationEventHandlers.cpp:2934
 namespace ns_DisableCharacterBumperHandler_executeHandler {
 class Actor;
 
@@ -5637,7 +5637,7 @@ bool ExecuteHandler(DisableCharacterBumperHandler* handler, Actor& arActor, cons
 }
 }   // namespace ns_DisableCharacterBumperHandler_executeHandler
 
-// @f4 0x140f6dee0
+// @f4 0x140f6dee0  game/ai/animation/AnimationEventHandlers.cpp:2943
 namespace ns_EnableCollisionHandler_executeHandler {
 class Actor;
 
@@ -5656,7 +5656,7 @@ bool ExecuteHandler(EnableCollisionHandler* handler, Actor& arActor, const BSFix
 }
 }   // namespace ns_EnableCollisionHandler_executeHandler
 
-// @f4 0x140f6df00
+// @f4 0x140f6df00  game/ai/animation/AnimationEventHandlers.cpp:2952
 namespace ns_DisableCollisionHandler_executeHandler {
 class Actor;
 
@@ -5675,7 +5675,7 @@ bool ExecuteHandler(DisableCollisionHandler* handler, Actor& arActor, const BSFi
 }
 }   // namespace ns_DisableCollisionHandler_executeHandler
 
-// @f4 0x140f6df20
+// @f4 0x140f6df20  game/ai/animation/AnimationEventHandlers.cpp:2961
 namespace ns_StartFloatingHandler_executeHandler {
 class Actor;
 
@@ -5694,7 +5694,7 @@ bool ExecuteHandler(StartFloatingHandler* handler, Actor& arActor, const BSFixed
 }
 }   // namespace ns_StartFloatingHandler_executeHandler
 
-// @f4 0x140f6df40
+// @f4 0x140f6df40  game/ai/animation/AnimationEventHandlers.cpp:2970
 namespace ns_StopFloatingHandler_executeHandler {
 class Actor;
 
@@ -5713,7 +5713,7 @@ bool ExecuteHandler(StopFloatingHandler* handler, Actor& arActor, const BSFixedS
 }
 }   // namespace ns_StopFloatingHandler_executeHandler
 
-// @f4 0x140f6df60
+// @f4 0x140f6df60  game/ai/animation/AnimationEventHandlers.cpp:2980
 namespace ns_AnimationObjectLoadHandler_executeHandler {
 
 TESObjectANIO* TESForm_GetFormByEditorID_BSFixedString(void* name);
@@ -5745,7 +5745,7 @@ bool AnimationObjectLoadHandler::executeHandler(void* arActor, void* arPayload)
 }
 }   // namespace ns_AnimationObjectLoadHandler_executeHandler
 
-// @f4 0x140f6dfe0
+// @f4 0x140f6dfe0  game/ai/animation/AnimationEventHandlers.cpp:3002
 namespace ns_AnimationObjectDrawHandler_executeHandler {
 class Actor;
 class BSFixedString;
@@ -5796,7 +5796,7 @@ bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& arActor, const B
 }
 }   // namespace ns_AnimationObjectDrawHandler_executeHandler
 
-// @f4 0x140f6e060
+// @f4 0x140f6e060  game/ai/animation/AnimationEventHandlers.cpp:3023
 namespace ns_EnableCharacterPitchHandler_executeHandler {
 uint64_t Actor_GetCharController(uint64_t);
 
@@ -5811,7 +5811,7 @@ uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAct
 }
 }   // namespace ns_EnableCharacterPitchHandler_executeHandler
 
-// @f4 0x140f6e090
+// @f4 0x140f6e090  game/ai/animation/AnimationEventHandlers.cpp:3037
 namespace ns_DisableCharacterPitchHandler_executeHandler {
 uint64_t Actor_GetCharController(uint64_t);
 
@@ -5827,7 +5827,7 @@ uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAc
 }
 }   // namespace ns_DisableCharacterPitchHandler_executeHandler
 
-// @f4 0x140f6e0d0
+// @f4 0x140f6e0d0  game/ai/animation/AnimationEventHandlers.cpp:3055
 namespace ns_JumpAnimEventHandler_executeHandler {
 class Actor;
 
@@ -5942,7 +5942,7 @@ bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& arActor, const BSFixed
 }
 }   // namespace ns_JumpAnimEventHandler_executeHandler
 
-// @f4 0x140f6e180
+// @f4 0x140f6e180  game/ai/animation/AnimationEventHandlers.cpp:3071
 namespace ns_IdleDialogueEnterHandler_executeHandler {
 class IdleDialogueEnterHandler;
 
@@ -5952,7 +5952,7 @@ bool IdleDialogueEnterHandler_executeHandler(const IdleDialogueEnterHandler*)
 }
 }   // namespace ns_IdleDialogueEnterHandler_executeHandler
 
-// @f4 0x140f6e190
+// @f4 0x140f6e190  game/ai/animation/AnimationEventHandlers.cpp:3076
 namespace ns_IdleDialogueExitHandler_executeHandler {
 struct Actor;
 struct ActorProcess;
@@ -6038,7 +6038,7 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
 }
 }   // namespace ns_IdleDialogueExitHandler_executeHandler
 
-// @f4 0x140f6e250
+// @f4 0x140f6e250  game/ai/animation/AnimationEventHandlers.cpp:3094
 namespace ns_AnimatedCameraStartHandler_executeHandler {
 extern void* TaskQueueInterface_pInstance;
 
@@ -6051,7 +6051,7 @@ bool AnimatedCameraStartHandler_executeHandler(void*, void*, void* arPayload)
 }
 }   // namespace ns_AnimatedCameraStartHandler_executeHandler
 
-// @f4 0x140f6e280
+// @f4 0x140f6e280  game/ai/animation/AnimationEventHandlers.cpp:3103
 namespace ns_AnimatedCameraDeltaStartHandler_executeHandler {
 extern void* TaskQueueInterface_pInstance;
 
@@ -6064,7 +6064,7 @@ bool AnimatedCameraDeltaStartHandler_executeHandler(void*, void*, void* arPayloa
 }
 }   // namespace ns_AnimatedCameraDeltaStartHandler_executeHandler
 
-// @f4 0x140f6e2b0
+// @f4 0x140f6e2b0  game/ai/animation/AnimationEventHandlers.cpp:3112
 namespace ns_AnimatedCameraEndHandler_executeHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -6078,7 +6078,7 @@ bool AnimatedCameraEndHandler_executeHandler(void* context, void* const& item)
 }
 }   // namespace ns_AnimatedCameraEndHandler_executeHandler
 
-// @f4 0x140f6e2d0
+// @f4 0x140f6e2d0  game/ai/animation/AnimationEventHandlers.cpp:3121
 namespace ns_PitchOverrideStartHandler_executeHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -6094,7 +6094,7 @@ bool PitchOverrideStartHandler_executeHandler()
 }
 }   // namespace ns_PitchOverrideStartHandler_executeHandler
 
-// @f4 0x140f6e310
+// @f4 0x140f6e310  game/ai/animation/AnimationEventHandlers.cpp:3132
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void PlayerCamera_Set1stPersonCameraPitchOverride(void*, int);
@@ -6108,7 +6108,7 @@ bool PitchOverrideEndHandler_executeHandler()
     return true;
 }
 
-// @f4 0x140f6e350
+// @f4 0x140f6e350  game/ai/animation/AnimationEventHandlers.cpp:3143
 namespace ns_ZeroPitchHandler_executeHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -6121,7 +6121,7 @@ bool ZeroPitchHandler_executeHandler()
 }
 }   // namespace ns_ZeroPitchHandler_executeHandler
 
-// @f4 0x140f6e370
+// @f4 0x140f6e370  game/ai/animation/AnimationEventHandlers.cpp:3154
 namespace ns_WeaponFireHandler_executeHandler {
 class BSStringPool
 {
@@ -6287,7 +6287,7 @@ bool WeaponFireHandler::executeHandler(Actor& arActor, const BSFixedString& arPa
 }
 }   // namespace ns_WeaponFireHandler_executeHandler
 
-// @f4 0x140f6e4e0
+// @f4 0x140f6e4e0  game/ai/animation/AnimationEventHandlers.cpp:3185
 namespace ns_ReloadStateChangeHandler_executeHandler {
 class Actor;
 
@@ -6371,7 +6371,7 @@ bool ExecuteHandler(ReloadStateChangeHandler* handler, Actor& arActor, const BSF
 }
 }   // namespace ns_ReloadStateChangeHandler_executeHandler
 
-// @f4 0x140f6e560
+// @f4 0x140f6e560  game/ai/animation/AnimationEventHandlers.cpp:3200
 namespace ns_ReloadCompleteHandler_executeHandler {
 class TESObjectWEAP : public TESForm { };
 
@@ -6704,7 +6704,7 @@ bool ReloadCompleteHandler::executeHandler(Actor& arActor, const BSFixedString& 
 }
 }   // namespace ns_ReloadCompleteHandler_executeHandler
 
-// @f4 0x140f6e640
+// @f4 0x140f6e640  game/ai/animation/AnimationEventHandlers.cpp:3239
 namespace ns_SightedStateChangeHandler_executeHandler {
 void HandleSightedStageChangeEvent(void*, void*);
 
@@ -6715,7 +6715,7 @@ bool SightedStateChangeHandler_executeHandler(void*, void* arActor, void* arPayl
 }
 }   // namespace ns_SightedStateChangeHandler_executeHandler
 
-// @f4 0x140f6e660
+// @f4 0x140f6e660  game/ai/animation/AnimationEventHandlers.cpp:3250
 namespace ns_PlayerSightedStateChangeHandler_executeHandler {
 class PlayerCharacter {
 public:
@@ -6889,7 +6889,7 @@ bool PlayerSightedStateChangeHandler::PlayerSightedStateChangeHandler_executeHan
 }
 }   // namespace ns_PlayerSightedStateChangeHandler_executeHandler
 
-// @f4 0x140f6e6c0
+// @f4 0x140f6e6c0  game/ai/animation/AnimationEventHandlers.cpp:3264
 namespace ns_AttackStateChangeHandler_HandleAttackStateChange {
 class BSStringPool
 {
@@ -6973,7 +6973,7 @@ void AttackStateChangeHandler::HandleAttackStateChange(Actor& arActor, const BSF
 }
 }   // namespace ns_AttackStateChangeHandler_HandleAttackStateChange
 
-// @f4 0x140f6e760
+// @f4 0x140f6e760  game/ai/animation/AnimationEventHandlers.cpp:3284
 namespace ns_AttackStateChangeHandler_executeHandler {
 class Actor;
 
@@ -7016,7 +7016,7 @@ bool ExecuteHandler(AttackStateChangeHandler* handler, Actor& arActor, const BSF
 }
 }   // namespace ns_AttackStateChangeHandler_executeHandler
 
-// @f4 0x140f6e7f0
+// @f4 0x140f6e7f0  game/ai/animation/AnimationEventHandlers.cpp:3293
 namespace ns_AttackStateChangeHandler0_executeHandler {
 class Actor;
 
@@ -7035,7 +7035,7 @@ bool ExecuteHandler(AttackStateChangeHandler0* handler, Actor& arActor, const BS
 }
 }   // namespace ns_AttackStateChangeHandler0_executeHandler
 
-// @f4 0x140f6e810
+// @f4 0x140f6e810  game/ai/animation/AnimationEventHandlers.cpp:3302
 namespace ns_AttackStateChangeHandler1_executeHandler {
 class AttackStateChangeHandler1;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
@@ -7047,7 +7047,7 @@ bool AttackStateChangeHandler1_executeHandler(AttackStateChangeHandler1* a, void
 }
 }   // namespace ns_AttackStateChangeHandler1_executeHandler
 
-// @f4 0x140f6e830
+// @f4 0x140f6e830  game/ai/animation/AnimationEventHandlers.cpp:3311
 namespace ns_AttackStateChangeHandler2_executeHandler {
 class AttackStateChangeHandler2;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
@@ -7059,7 +7059,7 @@ bool AttackStateChangeHandler2_executeHandler(AttackStateChangeHandler2* a, void
 }
 }   // namespace ns_AttackStateChangeHandler2_executeHandler
 
-// @f4 0x140f6e850
+// @f4 0x140f6e850  game/ai/animation/AnimationEventHandlers.cpp:3320
 namespace ns_AttackStateChangeHandler3_executeHandler {
 class AttackStateChangeHandler3;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
@@ -7071,7 +7071,7 @@ bool AttackStateChangeHandler3_executeHandler(AttackStateChangeHandler3* a, void
 }
 }   // namespace ns_AttackStateChangeHandler3_executeHandler
 
-// @f4 0x140f6e870
+// @f4 0x140f6e870  game/ai/animation/AnimationEventHandlers.cpp:3329
 namespace ns_AttackStateChangeHandler4_executeHandler {
 class AttackStateChangeHandler4;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
@@ -7083,7 +7083,7 @@ bool AttackStateChangeHandler4_executeHandler(AttackStateChangeHandler4* a, void
 }
 }   // namespace ns_AttackStateChangeHandler4_executeHandler
 
-// @f4 0x140f6e890
+// @f4 0x140f6e890  game/ai/animation/AnimationEventHandlers.cpp:3338
 void** BSAnimationGraphEventUtils_QStateEnterPayload(void* object);
 void** BSAnimationGraphEventUtils_QStateExitPayload(void* object);
 void Actor_SetGunState(void* target, int mode, bool flag);
@@ -7103,7 +7103,7 @@ bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, void**
     return true;
 }
 
-// @f4 0x140f6e8f0
+// @f4 0x140f6e8f0  game/ai/animation/AnimationEventHandlers.cpp:3353
 namespace ns_AlertStateChangeHandler_executeHandler {
 struct Actor;
 struct BSFixedString {
@@ -7130,7 +7130,7 @@ bool AlertStateChangeHandler::executeHandler(Actor& arActor, const BSFixedString
 }
 }   // namespace ns_AlertStateChangeHandler_executeHandler
 
-// @f4 0x140f6e950
+// @f4 0x140f6e950  game/ai/animation/AnimationEventHandlers.cpp:3368
 namespace ns_ReadyStateChangeHandler_executeHandler {
 extern void** BSAnimationGraphEventUtils_QStateEnterPayload();
 extern void** BSAnimationGraphEventUtils_QStateExitPayload();
@@ -7146,7 +7146,7 @@ bool HandlePairedObjectFlagEvent(void* handler, void* arActor, void* const* arPa
 }
 }   // namespace ns_ReadyStateChangeHandler_executeHandler
 
-// @f4 0x140f6e9b0
+// @f4 0x140f6e9b0  game/ai/animation/AnimationEventHandlers.cpp:3384
 namespace ns_GunDownStateChangeHandler_executeHandler {
 class GunDownStateChangeHandler;
 void* BSAnimationGraphEventUtils_QStateEnterPayload();
@@ -7174,7 +7174,7 @@ bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused,
 }
 }   // namespace ns_GunDownStateChangeHandler_executeHandler
 
-// @f4 0x140f6ea10
+// @f4 0x140f6ea10  game/ai/animation/AnimationEventHandlers.cpp:3413
 namespace ns_SneakStateChangeHandler_executeHandler {
 class SneakStateChangeHandler;
 // The object whose virtual is called.  src: reasoned name
@@ -7210,7 +7210,7 @@ bool SneakStateChangeHandler_executeHandler(SneakStateChangeHandler* self, Actor
 }
 }   // namespace ns_SneakStateChangeHandler_executeHandler
 
-// @f4 0x140f6ea60
+// @f4 0x140f6ea60  game/ai/animation/AnimationEventHandlers.cpp:3422
 namespace ns_PlayerSneakStateChangeHandler_executeHandler {
 class Actor {
 public:
@@ -7538,7 +7538,7 @@ bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler
 }
 }   // namespace ns_PlayerSneakStateChangeHandler_executeHandler
 
-// @f4 0x140f6eac0
+// @f4 0x140f6eac0  game/ai/animation/AnimationEventHandlers.cpp:3432
 namespace ns_LoopingActivateHandler_executeHandler {
 extern void* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
@@ -7554,7 +7554,7 @@ bool LoopingActivateHandler_executeHandler(void*, void* arActor)
 }
 }   // namespace ns_LoopingActivateHandler_executeHandler
 
-// @f4 0x140f6ebd0
+// @f4 0x140f6ebd0  game/ai/animation/AnimationEventHandlers.cpp:3532
 namespace ns_UncullBoneHandler_executeHandler {
 class UncullBoneHandler;
 void TESObjectREFR_SetBoneCulled(void*, void*, int);
@@ -7565,7 +7565,7 @@ void UncullBoneHandler_executeHandler(UncullBoneHandler* apArg1, void* arActor, 
 }
 }   // namespace ns_UncullBoneHandler_executeHandler
 
-// @f4 0x140f6ebf0
+// @f4 0x140f6ebf0  game/ai/animation/AnimationEventHandlers.cpp:3542
 namespace ns_CullFurnitureBoneHandler_executeHandler {
 struct NiRefObject {
     virtual void Unknown00();
@@ -7621,7 +7621,7 @@ bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
 }
 }   // namespace ns_CullFurnitureBoneHandler_executeHandler
 
-// @f4 0x140f6ecb0
+// @f4 0x140f6ecb0  game/ai/animation/AnimationEventHandlers.cpp:3556
 namespace ns_UncullFurnitureBoneHandler_executeHandler {
 struct NiRefObject {
     virtual void Unknown00();
@@ -7677,7 +7677,7 @@ bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
 }
 }   // namespace ns_UncullFurnitureBoneHandler_executeHandler
 
-// @f4 0x140f6ed70
+// @f4 0x140f6ed70  game/ai/animation/AnimationEventHandlers.cpp:3569
 namespace ns_CullWeaponsHandler_executeHandler {
 class AIProcess;
 struct Actor
@@ -7695,7 +7695,7 @@ bool CullWeaponsHandler_executeHandler(void* self, Actor* arActor)
 }
 }   // namespace ns_CullWeaponsHandler_executeHandler
 
-// @f4 0x140f6edb0
+// @f4 0x140f6edb0  game/ai/animation/AnimationEventHandlers.cpp:3577
 namespace ns_UncullWeaponsHandler_executeHandler {
 struct Arg1;
 
@@ -7723,7 +7723,7 @@ unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* arActor)
 }
 }   // namespace ns_UncullWeaponsHandler_executeHandler
 
-// @f4 0x140f6edf0
+// @f4 0x140f6edf0  game/ai/animation/AnimationEventHandlers.cpp:3460
 namespace ns_IdleFlavorHandler_executeHandler {
 class IdleFlavorHandler;
 struct Data { // ActionInput::Data  // src: PDB 1.10.155
@@ -7808,7 +7808,7 @@ bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, 
 }
 }   // namespace ns_IdleFlavorHandler_executeHandler
 
-// @f4 0x140f6ef10
+// @f4 0x140f6ef10  game/ai/animation/AnimationEventHandlers.cpp:3479
 namespace ns_PerformActivationHandler_executeHandler {
 // The object that owns the target pointer.  src: reasoned name
 class AIProcess;
@@ -7830,7 +7830,7 @@ bool PerformActivationHandler_executeHandler(void* pUnused, Actor* arActor)
 }
 }   // namespace ns_PerformActivationHandler_executeHandler
 
-// @f4 0x140f6f0d0
+// @f4 0x140f6f0d0  game/ai/animation/AnimationEventHandlers.cpp:3583
 namespace ns_PipboyBootSequenceHandler_executeHandler {
 extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -7853,7 +7853,7 @@ bool PipboyBootSequenceHandler_executeHandler()
 }
 }   // namespace ns_PipboyBootSequenceHandler_executeHandler
 
-// @f4 0x140f6f120
+// @f4 0x140f6f120  game/ai/animation/AnimationEventHandlers.cpp:3593
 uint64_t AIProcess_TransitionToExpression(uint64_t);
 
 uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -7866,7 +7866,7 @@ uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
     return 0;
 }
 
-// @f4 0x140f6f270
+// @f4 0x140f6f270  game/ai/animation/AnimationEventHandlers.cpp:3644
 namespace ns_UseStealthBoyHandler_executeHandler {
 struct TBO_InstanceData {
     virtual void Unk_00(int);
@@ -7953,7 +7953,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
 }
 }   // namespace ns_UseStealthBoyHandler_executeHandler
 
-// @f4 0x140f6f430
+// @f4 0x140f6f430  game/ai/animation/AnimationEventHandlers.cpp:3680
 namespace ns_HolotapeLoadedHandler_executeHandler {
 struct PlayerCharacter;
 struct ObjectReference;
@@ -7968,7 +7968,7 @@ bool HolotapeLoadedHandler_executeHandler()
 }
 }   // namespace ns_HolotapeLoadedHandler_executeHandler
 
-// @f4 0x140f6f450
+// @f4 0x140f6f450  game/ai/animation/AnimationEventHandlers.cpp:3692
 namespace ns_AwakeSoundFadeHandler_executeHandler {
 class Actor;
 
@@ -8029,7 +8029,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
 }
 }   // namespace ns_AwakeSoundFadeHandler_executeHandler
 
-// @f4 0x140f6f590
+// @f4 0x140f6f590  game/ai/animation/AnimationEventHandlers.cpp:3750
 namespace ns_AwakeSoundStopHandler_executeHandler {
 class Actor;
 
@@ -8048,7 +8048,7 @@ bool ExecuteHandler(AwakeSoundStopHandler* handler, Actor& arActor, const BSFixe
 }
 }   // namespace ns_AwakeSoundStopHandler_executeHandler
 
-// @f4 0x140f6f5b0
+// @f4 0x140f6f5b0  game/ai/animation/AnimationEventHandlers.cpp:3760
 namespace ns_AwakeSoundPauseHandler_executeHandler {
 class Actor;
 
@@ -8067,7 +8067,7 @@ bool ExecuteHandler(AwakeSoundPauseHandler* handler, Actor& arActor, const BSFix
 }
 }   // namespace ns_AwakeSoundPauseHandler_executeHandler
 
-// @f4 0x140f6f5d0
+// @f4 0x140f6f5d0  game/ai/animation/AnimationEventHandlers.cpp:3770
 namespace ns_AwakeSoundResumeHandler_executeHandler {
 class Actor;
 
@@ -8086,7 +8086,7 @@ bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& arActor, const BSFi
 }
 }   // namespace ns_AwakeSoundResumeHandler_executeHandler
 
-// @f4 0x140f6f5f0
+// @f4 0x140f6f5f0  game/ai/animation/AnimationEventHandlers.cpp:3780
 namespace ns_PairedAttackDialogueHandler_executeHandler {
 class PairedAttackDialogueHandler;
 struct BSFixedString {
@@ -8215,7 +8215,7 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
 }
 }   // namespace ns_PairedAttackDialogueHandler_executeHandler
 
-// @f4 0x140f6f870
+// @f4 0x140f6f870  game/ai/animation/AnimationEventHandlers.cpp:3821
 namespace ns_WeaponDetachHandler_executeHandler {
 class BSFixedString
 {
@@ -8342,7 +8342,7 @@ bool WeaponDetachHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 }
 }   // namespace ns_WeaponDetachHandler_executeHandler
 
-// @f4 0x140f6f980
+// @f4 0x140f6f980  game/ai/animation/AnimationEventHandlers.cpp:3835
 namespace ns_StartPCapVoiceHandler_executeHandler {
 class Actor;
 class BGSSoundOutput;
@@ -8422,7 +8422,7 @@ bool StartPCapVoiceHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_StartPCapVoiceHandler_executeHandler
 
-// @f4 0x140f6fa70
+// @f4 0x140f6fa70  game/ai/animation/AnimationEventHandlers.cpp:3867
 namespace ns_EjectShellCasingHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6fa70 (EjectShellCasingHandler::executeHandler, Game/AI/Animation/AnimationEventHandlers.cpp)
 // The animation event handler that ejects a shell casing from the weapon in the payload's equip slot (or the slot
@@ -8538,7 +8538,7 @@ bool EjectShellCasingHandler::executeHandler(Actor& arActor, const BSFixedString
 }
 }   // namespace ns_EjectShellCasingHandler_executeHandler
 
-// @f4 0x140f6fb70
+// @f4 0x140f6fb70  game/ai/animation/AnimationEventHandlers.cpp:3879
 namespace ns_SandManKillHandler_executeHandler {
 class Actor;
 
@@ -8566,7 +8566,7 @@ bool ExecuteHandler(SandManKillHandler* handler, Actor& arActor, const BSFixedSt
 }
 }   // namespace ns_SandManKillHandler_executeHandler
 
-// @f4 0x140f6fba0
+// @f4 0x140f6fba0  game/ai/animation/AnimationEventHandlers.cpp:3888
 namespace ns_KnockdownHandler_executeHandler {
 class KnockdownHandler;
 
@@ -8669,7 +8669,7 @@ char KnockdownHandler_executeHandler(KnockdownHandler* aThis, Actor& arActor, co
 }
 }   // namespace ns_KnockdownHandler_executeHandler
 
-// @f4 0x140f6fd00
+// @f4 0x140f6fd00  game/ai/animation/AnimationEventHandlers.cpp:3910
 namespace ns_KnockdownTargetHandler_executeHandler {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -8788,7 +8788,7 @@ bool KnockdownTargetHandler::executeHandler(Actor& arActor, const BSFixedString&
 }
 }   // namespace ns_KnockdownTargetHandler_executeHandler
 
-// @f4 0x140f6fde0
+// @f4 0x140f6fde0  game/ai/animation/AnimationEventHandlers.cpp:3926
 namespace ns_SyncDeferDeathHandler_executeHandler {
 struct Actor;
 
@@ -8815,7 +8815,7 @@ bool SyncDeferDeathHandler::executeHandler(Actor& arActor, const FixedString* ar
 }
 }   // namespace ns_SyncDeferDeathHandler_executeHandler
 
-// @f4 0x140f6fe40
+// @f4 0x140f6fe40  game/ai/animation/AnimationEventHandlers.cpp:3937
 namespace ns_SyncEarlyExitHandler_executeHandler {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
@@ -8829,7 +8829,7 @@ bool SyncEarlyExitHandler_executeHandler(void* context, void* const& arActor)
 }
 }   // namespace ns_SyncEarlyExitHandler_executeHandler
 
-// @f4 0x140f6fe60
+// @f4 0x140f6fe60  game/ai/animation/AnimationEventHandlers.cpp:3944
 namespace ns_PlayerFastEquipSoundHandler_executeHandler {
 class Actor;
 
@@ -9035,7 +9035,7 @@ bool ExecuteHandler(PlayerFastEquipSoundHandler* handler, Actor& arActor, const 
 }
 }   // namespace ns_PlayerFastEquipSoundHandler_executeHandler
 
-// @f4 0x140f6ff00
+// @f4 0x140f6ff00  game/ai/animation/AnimationEventHandlers.cpp:3956
 namespace ns_DesyncInteractionHandler_executeHandler {
 struct Actor;
 
@@ -9057,7 +9057,7 @@ bool DesyncInteractionHandler::executeHandler(Actor& arActor, const BSFixedStrin
 }
 }   // namespace ns_DesyncInteractionHandler_executeHandler
 
-// @f4 0x140f6ff20
+// @f4 0x140f6ff20  game/ai/animation/AnimationEventHandlers.cpp:3968
 namespace ns_UpdateSightedHandler_executeHandler {
 class Actor;
 class BSFixedString;
@@ -9131,7 +9131,7 @@ bool ExecuteHandler(UpdateSightedHandler* handler, Actor& actor, const BSFixedSt
 }
 }   // namespace ns_UpdateSightedHandler_executeHandler
 
-// @f4 0x140f6ffa0
+// @f4 0x140f6ffa0  game/ai/animation/AnimationEventHandlers.cpp:1251
 namespace ns_GetEquipIndexFromPayload {
 struct Object;
 struct Object2;
@@ -9202,7 +9202,7 @@ void* GetEquipIndexFromPayload(Object2* apArg1, void* arActor, void* arPayload)
 }
 }   // namespace ns_GetEquipIndexFromPayload
 
-// @f4 0x140f70050
+// @f4 0x140f70050  game/ai/animation/AnimationEventHandlers.cpp:1260
 namespace ns_GetMeleeEquipIndexFromPayload {
 extern "C" __declspec(dllimport) int atoi(const char* str);
 
@@ -9271,7 +9271,7 @@ Result* GetMeleeEquipIndexFromPayload(Result* result, void* arActor, const char*
 }
 }   // namespace ns_GetMeleeEquipIndexFromPayload
 
-// @f4 0x140f70120
+// @f4 0x140f70120  game/ai/animation/AnimationEventHandlers.cpp:1326
 namespace ns_MagicEventHelper_ReleaseCastForActor {
 class Actor;
 struct Arg1;
@@ -9441,7 +9441,7 @@ unsigned char MagicEventHelper_ReleaseCastForActor(Actor& arActor, Arg1* areSour
 }
 }   // namespace ns_MagicEventHelper_ReleaseCastForActor
 
-// @f4 0x140f70160
+// @f4 0x140f70160  game/ai/animation/AnimationEventHandlers.cpp:1336
 namespace ns_MagicEventHelper_StartCastForActor {
 struct Obj {
     char pad00[0x28];
@@ -9592,7 +9592,7 @@ bool Actor::MagicEventHelper_StartCastForActor(const uint32_t* areSource)
 }
 }   // namespace ns_MagicEventHelper_StartCastForActor
 
-// @f4 0x140f701c0
+// @f4 0x140f701c0  game/ai/animation/AnimationEventHandlers.cpp:1475
 namespace ns_AnimationEventHandlers_lambda_88f31714_operator_call {
 struct NiPoint3A {
     uint64_t unk00;
@@ -9872,7 +9872,7 @@ int32_t AnimationEventHandlers_lambda_88f31714_operator_call(Holder* self, Pair*
 }
 }   // namespace ns_AnimationEventHandlers_lambda_88f31714_operator_call
 
-// @f4 0x140f70250
+// @f4 0x140f70250  game/ai/animation/AnimationEventHandlers.cpp:1498
 namespace ns_AnimationEventHandlers_lambda_4ba64de5_operator_call {
 extern "C" void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* a, int b, void* c, void* d);
 
@@ -9927,7 +9927,7 @@ extern "C" int AnimationEventHandlers_lambda_4ba64de5_operator_call(Cls_outer* s
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4ba64de5_operator_call
 
-// @f4 0x140f702d0
+// @f4 0x140f702d0  game/ai/animation/AnimationEventHandlers.cpp:1614
 namespace ns_SitSleepIdleHandlerHelper_SetActorSitSleepState {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -10008,7 +10008,7 @@ bool SitSleepIdleHandlerHelper_SetActorSitSleepState(Actor& arActor, const SIT_S
 }
 }   // namespace ns_SitSleepIdleHandlerHelper_SetActorSitSleepState
 
-// @f4 0x140f70ad0
+// @f4 0x140f70ad0  game/ai/animation/AnimationEventHandlers.cpp:2774
 namespace ns_GetUpEndImpl {
 // src: PC_PDB_2019 0x140f70ad0 (declaration types; members are read and written at byte offsets)
 
@@ -10068,7 +10068,7 @@ bool GetUpEndImpl(uint64_t arActor)
 }
 }   // namespace ns_GetUpEndImpl
 
-// @f4 0x140f70d90
+// @f4 0x140f70d90  game/ai/animation/AnimationEventHandlers.cpp:3399
 namespace ns_HandleSneakingEvent {
 struct LocalId
 {
@@ -10383,7 +10383,7 @@ void Actor::HandleSneakingEvent(LocalId* arPayload)
 }
 }   // namespace ns_HandleSneakingEvent
 
-// @f4 0x140f70df0
+// @f4 0x140f70df0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_4357d07f_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -10405,7 +10405,7 @@ bool AnimationEventHandlers_lambda_4357d07f_operator_call(HandleOwner* owner, vo
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4357d07f_operator_call
 
-// @f4 0x140f70e70
+// @f4 0x140f70e70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -10418,7 +10418,7 @@ bool AnimationEventHandlers_lambda_a2367a4c_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_AnimationEventHandlers_lambda_a2367a4c_operator_call
 
-// @f4 0x140f70ef0
+// @f4 0x140f70ef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -10431,7 +10431,7 @@ bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_AnimationEventHandlers_lambda_bf6f3ed7_operator_call
 
-// @f4 0x140f70f70
+// @f4 0x140f70f70  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -10442,7 +10442,7 @@ bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue,
 	return false;
 }
 
-// @f4 0x140f70ff0
+// @f4 0x140f70ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -10455,7 +10455,7 @@ bool AnimationEventHandlers_lambda_37bc8f00_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_AnimationEventHandlers_lambda_37bc8f00_operator_call
 
-// @f4 0x140f710c0
+// @f4 0x140f710c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -10468,7 +10468,7 @@ bool AnimationEventHandlers_lambda_4a618095_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4a618095_operator_call
 
-// @f4 0x140f710e0
+// @f4 0x140f710e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -10480,7 +10480,7 @@ bool AnimationEventHandlers_lambda_4a618095_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_4a618095_helper_func_cdecl
 
-// @f4 0x140f71110
+// @f4 0x140f71110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_ec7c26de_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -10500,7 +10500,7 @@ bool AnimationEventHandlers_lambda_ec7c26de_operator_call(void* context, Managed
 }
 }   // namespace ns_AnimationEventHandlers_lambda_ec7c26de_operator_call
 
-// @f4 0x140f71160
+// @f4 0x140f71160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -10520,7 +10520,7 @@ bool AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl
 
-// @f4 0x140f71200
+// @f4 0x140f71200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_b9970e79_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -10540,7 +10540,7 @@ bool AnimationEventHandlers_lambda_b9970e79_operator_call(void* context, Managed
 }
 }   // namespace ns_AnimationEventHandlers_lambda_b9970e79_operator_call
 
-// @f4 0x140f71250
+// @f4 0x140f71250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -10560,7 +10560,7 @@ bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl
 
-// @f4 0x140f712b0
+// @f4 0x140f712b0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -10571,7 +10571,7 @@ bool AnimationEventHandlers_lambda_78f95ca7_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140f712d0
+// @f4 0x140f712d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -10583,7 +10583,7 @@ bool AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_78f95ca7_helper_func_cdecl
 
-// @f4 0x140f71300
+// @f4 0x140f71300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -10596,7 +10596,7 @@ bool AnimationEventHandlers_lambda_dbfea667_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_dbfea667_operator_call
 
-// @f4 0x140f71320
+// @f4 0x140f71320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -10608,7 +10608,7 @@ bool AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl
 
-// @f4 0x140f713c0
+// @f4 0x140f713c0  game/ai/AIProcess.h:1441
 namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call {
 struct Target;
 
@@ -10629,7 +10629,7 @@ int AnimationEventHandlers_lambda_3428d281_operator_call(TypeMatcher* matcher, F
 }
 }   // namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call
 
-// @f4 0x140f71400
+// @f4 0x140f71400  game/ai/AIProcess.h:1453
 namespace ns_AnimationEventHandlers_lambda_e14575f6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -10641,7 +10641,7 @@ int AnimationEventHandlers_lambda_e14575f6_operator_call(void* apArg1)
 }
 }   // namespace ns_AnimationEventHandlers_lambda_e14575f6_operator_call
 
-// @f4 0x140f71530
+// @f4 0x140f71530  game/ai/AIProcess.h:1441
 namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -10665,7 +10665,7 @@ uint32_t AnimationEventHandlers_lambda_8edccceb_operator_call(Functor* self, For
 }
 }   // namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call
 
-// @f4 0x140f71790
+// @f4 0x140f71790  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823 {
 struct Key
 {
@@ -10768,7 +10768,7 @@ int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823
 
-// @f4 0x140f71870
+// @f4 0x140f71870  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(void* element, void* first, void* second);
@@ -10785,7 +10785,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907
 
-// @f4 0x140f718f0
+// @f4 0x140f718f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e {
 // BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_fd55d80e656b8db94faebb6d2f1042ea> >
 // src: PC_PDB_2019 0x140f718f0
@@ -10877,7 +10877,7 @@ struct Lambda
 template BSContainer::ForEachResult Array<EquippedItem, BSTArrayHeapAllocator>::ForEach<Lambda>(const Lambda&) const;
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e
 
-// @f4 0x140f719d0
+// @f4 0x140f719d0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -10983,7 +10983,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints(BSAn
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints
 
-// @f4 0x140f71ab0
+// @f4 0x140f71ab0  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_EaseInRagdollConstraints, then drops the reference (deleting the result at zero).
@@ -11022,7 +11022,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_EaseInRagdollConstraints
 
-// @f4 0x140f71be0
+// @f4 0x140f71be0  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor, then drops the reference (deleting the result at zero).
@@ -11061,7 +11061,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
 
-// @f4 0x140f71c30
+// @f4 0x140f71c30  game/ai/Actor.h:3130
 namespace ns_Actor_ForEachAttackState_lambda_7a2acddf {
 struct TBO_InstanceData
 {
@@ -11216,7 +11216,7 @@ int Actor::ForEachAttackState(void* value)
 }
 }   // namespace ns_Actor_ForEachAttackState_lambda_7a2acddf
 
-// @f4 0x140f71cd0
+// @f4 0x140f71cd0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9 {
 struct BGSEquipSlot;
 struct Key;
@@ -11259,7 +11259,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9
 
-// @f4 0x140f71e90
+// @f4 0x140f71e90  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a3010043 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -11294,7 +11294,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_a3010043
 
-// @f4 0x140f71f40
+// @f4 0x140f71f40  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_fd800ed5 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -11329,7 +11329,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_fd800ed5
 
-// @f4 0x140f71ff0
+// @f4 0x140f71ff0  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -11340,7 +11340,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_3913d00b(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_75e11f0a(process, 0x2b, &slot);
 }
 
-// @f4 0x140f72010
+// @f4 0x140f72010  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4ba64de5 {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -11387,7 +11387,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4ba64de5
 
-// @f4 0x140f720b0
+// @f4 0x140f720b0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_88f31714 {
 struct Registry;
 struct RegistryEntries;
@@ -11461,7 +11461,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_88f31714(Registry* registry, VisitorC
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_88f31714
 
-// @f4 0x140f72470
+// @f4 0x140f72470  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -11559,7 +11559,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
-// @f4 0x140f725e0
+// @f4 0x140f725e0  bscore/BSTScatterTable.h:1058
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -11590,7 +11590,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     return result;
 }
 
-// @f4 0x140f72680
+// @f4 0x140f72680  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ActionActivateDoneHandler {
 class ActionActivateDoneHandler;
 class Actor;
@@ -11663,7 +11663,7 @@ AutoRegisterCreator<ActionActivateDoneHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ActionActivateDoneHandler
 
-// @f4 0x140f726d0
+// @f4 0x140f726d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AddRagdollHandler {
 class Actor;
 class AddRagdollHandler;
@@ -11736,7 +11736,7 @@ AutoRegisterCreator<AddRagdollHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AddRagdollHandler
 
-// @f4 0x140f72720
+// @f4 0x140f72720  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AlertStateChangeHandler {
 
 struct HandlerRegistry {};
@@ -11770,7 +11770,7 @@ AlertStateChangeRegistration* AlertStateChangeRegistration::AutoRegisterCreator_
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AlertStateChangeHandler
 
-// @f4 0x140f72770
+// @f4 0x140f72770  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AllowRotationHandler {
 class Actor;
 class AllowRotationHandler;
@@ -11843,7 +11843,7 @@ AutoRegisterCreator<AllowRotationHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AllowRotationHandler
 
-// @f4 0x140f727c0
+// @f4 0x140f727c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimatedCameraDeltaStartHandler {
 class Actor;
 class AnimatedCameraDeltaStartHandler;
@@ -11916,7 +11916,7 @@ AutoRegisterCreator<AnimatedCameraDeltaStartHandler, BSTCreateFactoryManager<BSF
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraDeltaStartHandler
 
-// @f4 0x140f72810
+// @f4 0x140f72810  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimatedCameraEndHandler {
 class Actor;
 class AnimatedCameraEndHandler;
@@ -11989,7 +11989,7 @@ AutoRegisterCreator<AnimatedCameraEndHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraEndHandler
 
-// @f4 0x140f72860
+// @f4 0x140f72860  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimatedCameraStartHandler {
 class Actor;
 class AnimatedCameraStartHandler;
@@ -12062,7 +12062,7 @@ AutoRegisterCreator<AnimatedCameraStartHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimatedCameraStartHandler
 
-// @f4 0x140f728b0
+// @f4 0x140f728b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationDrivenHandler {
 class Actor;
 class AnimationDrivenHandler;
@@ -12135,7 +12135,7 @@ AutoRegisterCreator<AnimationDrivenHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimationDrivenHandler
 
-// @f4 0x140f72900
+// @f4 0x140f72900  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationObjectDrawHandler {
 class Actor;
 class AnimationObjectDrawHandler;
@@ -12208,7 +12208,7 @@ AutoRegisterCreator<AnimationObjectDrawHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimationObjectDrawHandler
 
-// @f4 0x140f72950
+// @f4 0x140f72950  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationObjectLoadHandler {
 class Actor;
 class AnimationObjectLoadHandler;
@@ -12281,7 +12281,7 @@ AutoRegisterCreator<AnimationObjectLoadHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimationObjectLoadHandler
 
-// @f4 0x140f729a0
+// @f4 0x140f729a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnticipateAttackHandler {
 class Actor;
 class AnticipateAttackHandler;
@@ -12354,7 +12354,7 @@ AutoRegisterCreator<AnticipateAttackHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnticipateAttackHandler
 
-// @f4 0x140f729f0
+// @f4 0x140f729f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ArrowAttachHandler {
 class Actor;
 class ArrowAttachHandler;
@@ -12427,7 +12427,7 @@ AutoRegisterCreator<ArrowAttachHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ArrowAttachHandler
 
-// @f4 0x140f72a40
+// @f4 0x140f72a40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ArrowDetachHandler {
 class Actor;
 class ArrowDetachHandler;
@@ -12500,7 +12500,7 @@ AutoRegisterCreator<ArrowDetachHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ArrowDetachHandler
 
-// @f4 0x140f72a90
+// @f4 0x140f72a90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttachReferenceHandler {
 class Actor;
 class AttachReferenceHandler;
@@ -12573,7 +12573,7 @@ AutoRegisterCreator<AttachReferenceHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttachReferenceHandler
 
-// @f4 0x140f72ae0
+// @f4 0x140f72ae0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler0 {
 class Actor;
 class AttackStateChangeHandler0;
@@ -12646,7 +12646,7 @@ AutoRegisterCreator<AttackStateChangeHandler0, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler0
 
-// @f4 0x140f72b30
+// @f4 0x140f72b30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler1 {
 class Actor;
 class AttackStateChangeHandler1;
@@ -12719,7 +12719,7 @@ AutoRegisterCreator<AttackStateChangeHandler1, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler1
 
-// @f4 0x140f72b80
+// @f4 0x140f72b80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler2 {
 class Actor;
 class AttackStateChangeHandler2;
@@ -12792,7 +12792,7 @@ AutoRegisterCreator<AttackStateChangeHandler2, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler2
 
-// @f4 0x140f72bd0
+// @f4 0x140f72bd0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler3 {
 class Actor;
 class AttackStateChangeHandler3;
@@ -12865,7 +12865,7 @@ AutoRegisterCreator<AttackStateChangeHandler3, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler3
 
-// @f4 0x140f72c20
+// @f4 0x140f72c20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler4 {
 class Actor;
 class AttackStateChangeHandler4;
@@ -12938,7 +12938,7 @@ AutoRegisterCreator<AttackStateChangeHandler4, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler4
 
-// @f4 0x140f72c70
+// @f4 0x140f72c70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler {
 class Actor;
 class AttackStateChangeHandler;
@@ -13011,7 +13011,7 @@ AutoRegisterCreator<AttackStateChangeHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStateChangeHandler
 
-// @f4 0x140f72cc0
+// @f4 0x140f72cc0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackStopHandler {
 class Actor;
 class AttackStopHandler;
@@ -13084,7 +13084,7 @@ AutoRegisterCreator<AttackStopHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackStopHandler
 
-// @f4 0x140f72d10
+// @f4 0x140f72d10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackWinEndHandler {
 class Actor;
 class AttackWinEndHandler;
@@ -13157,7 +13157,7 @@ AutoRegisterCreator<AttackWinEndHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackWinEndHandler
 
-// @f4 0x140f72d60
+// @f4 0x140f72d60  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AttackWinStartHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -13191,7 +13191,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Att
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AttackWinStartHandler
 
-// @f4 0x140f72db0
+// @f4 0x140f72db0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AwakeSoundFadeHandler {
 class Actor;
 class AwakeSoundFadeHandler;
@@ -13264,7 +13264,7 @@ AutoRegisterCreator<AwakeSoundFadeHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundFadeHandler
 
-// @f4 0x140f72e00
+// @f4 0x140f72e00  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AwakeSoundPauseHandler {
 class Actor;
 class AwakeSoundPauseHandler;
@@ -13337,7 +13337,7 @@ AutoRegisterCreator<AwakeSoundPauseHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundPauseHandler
 
-// @f4 0x140f72e50
+// @f4 0x140f72e50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AwakeSoundResumeHandler {
 class Actor;
 class AwakeSoundResumeHandler;
@@ -13410,7 +13410,7 @@ AutoRegisterCreator<AwakeSoundResumeHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundResumeHandler
 
-// @f4 0x140f72ea0
+// @f4 0x140f72ea0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AwakeSoundStopHandler {
 class BSFixedString;
 class Actor;
@@ -13487,7 +13487,7 @@ AutoRegisterCreator<THandler, TManager>::AutoRegisterCreator(const BSFixedString
 template class AutoRegisterCreator<AwakeSoundStopHandler, SoundStopFactoryManager>;
 }   // namespace ns_AutoRegisterCreator_ctor_AwakeSoundStopHandler
 
-// @f4 0x140f72ef0
+// @f4 0x140f72ef0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BedEnterHandler {
 class Actor;
 class BSFixedString;
@@ -13560,7 +13560,7 @@ AutoRegisterCreator<BedEnterHandler, BSTCreateFactoryManager<BSFixedString, IHan
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BedEnterHandler
 
-// @f4 0x140f72f40
+// @f4 0x140f72f40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BedFurnitureExitHandler {
 class Actor;
 class BSFixedString;
@@ -13633,7 +13633,7 @@ AutoRegisterCreator<BedFurnitureExitHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BedFurnitureExitHandler
 
-// @f4 0x140f72f90
+// @f4 0x140f72f90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BowDrawnHandler {
 class Actor;
 class BSFixedString;
@@ -13706,7 +13706,7 @@ AutoRegisterCreator<BowDrawnHandler, BSTCreateFactoryManager<BSFixedString, IHan
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BowDrawnHandler
 
-// @f4 0x140f72fe0
+// @f4 0x140f72fe0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BowReleaseHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -13740,7 +13740,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Bow
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BowReleaseHandler
 
-// @f4 0x140f73030
+// @f4 0x140f73030  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BowZoomStartHandler {
 class Actor;
 class BSFixedString;
@@ -13813,7 +13813,7 @@ AutoRegisterCreator<BowZoomStartHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BowZoomStartHandler
 
-// @f4 0x140f73080
+// @f4 0x140f73080  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BowZoomStopHandler {
 class Actor;
 class BSFixedString;
@@ -13886,7 +13886,7 @@ AutoRegisterCreator<BowZoomStopHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BowZoomStopHandler
 
-// @f4 0x140f730d0
+// @f4 0x140f730d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CameraOverrideStartHandler {
 class Actor;
 class BSFixedString;
@@ -13959,7 +13959,7 @@ AutoRegisterCreator<CameraOverrideStartHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CameraOverrideStartHandler
 
-// @f4 0x140f73120
+// @f4 0x140f73120  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CameraOverrideStopHandler {
 class Actor;
 class BSFixedString;
@@ -14032,7 +14032,7 @@ AutoRegisterCreator<CameraOverrideStopHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CameraOverrideStopHandler
 
-// @f4 0x140f73170
+// @f4 0x140f73170  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CameraShakeHandler {
 class Actor;
 class BSFixedString;
@@ -14105,7 +14105,7 @@ AutoRegisterCreator<CameraShakeHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CameraShakeHandler
 
-// @f4 0x140f731c0
+// @f4 0x140f731c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ChairEnterHandler {
 class Actor;
 class BSFixedString;
@@ -14178,7 +14178,7 @@ AutoRegisterCreator<ChairEnterHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ChairEnterHandler
 
-// @f4 0x140f73210
+// @f4 0x140f73210  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ChairFurnitureExitHandler {
 class BSFixedString;
 struct HandlerRegistry;
@@ -14215,7 +14215,7 @@ ChairExitRegistration* ChairExitRegistration::AutoRegisterCreator_ctor_ChairFurn
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ChairFurnitureExitHandler
 
-// @f4 0x140f73260
+// @f4 0x140f73260  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
@@ -14288,7 +14288,7 @@ AutoRegisterCreator<CullFurnitureBoneHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CullFurnitureBoneHandler
 
-// @f4 0x140f732b0
+// @f4 0x140f732b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CullWeaponsHandler {
 class Actor;
 class BSFixedString;
@@ -14361,7 +14361,7 @@ AutoRegisterCreator<CullWeaponsHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CullWeaponsHandler
 
-// @f4 0x140f73300
+// @f4 0x140f73300  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DeathEmoteHandler {
 class Actor;
 class BSFixedString;
@@ -14434,7 +14434,7 @@ AutoRegisterCreator<DeathEmoteHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DeathEmoteHandler
 
-// @f4 0x140f73350
+// @f4 0x140f73350  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DeathStopHandler {
 class Actor;
 class BSFixedString;
@@ -14507,7 +14507,7 @@ AutoRegisterCreator<DeathStopHandler, BSTCreateFactoryManager<BSFixedString, IHa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DeathStopHandler
 
-// @f4 0x140f733a0
+// @f4 0x140f733a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DesyncInteractionHandler {
 class Actor;
 class BSFixedString;
@@ -14580,7 +14580,7 @@ AutoRegisterCreator<DesyncInteractionHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DesyncInteractionHandler
 
-// @f4 0x140f733f0
+// @f4 0x140f733f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DisableCharacterBumperHandler {
 class Actor;
 class BSFixedString;
@@ -14653,7 +14653,7 @@ AutoRegisterCreator<DisableCharacterBumperHandler, BSTCreateFactoryManager<BSFix
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DisableCharacterBumperHandler
 
-// @f4 0x140f73440
+// @f4 0x140f73440  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DisableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
@@ -14726,7 +14726,7 @@ AutoRegisterCreator<DisableCharacterPitchHandler, BSTCreateFactoryManager<BSFixe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DisableCharacterPitchHandler
 
-// @f4 0x140f73490
+// @f4 0x140f73490  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DisableCollisionHandler {
 class Actor;
 class BSFixedString;
@@ -14799,7 +14799,7 @@ AutoRegisterCreator<DisableCollisionHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DisableCollisionHandler
 
-// @f4 0x140f734e0
+// @f4 0x140f734e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler {
 class Actor;
 class BSFixedString;
@@ -14872,7 +14872,7 @@ AutoRegisterCreator<DoNotInterruptAnimationHandler, BSTCreateFactoryManager<BSFi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_DoNotInterruptAnimationHandler
 
-// @f4 0x140f73530
+// @f4 0x140f73530  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_EjectShellCasingHandler {
 class Actor;
 class BSFixedString;
@@ -14945,7 +14945,7 @@ AutoRegisterCreator<EjectShellCasingHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_EjectShellCasingHandler
 
-// @f4 0x140f73580
+// @f4 0x140f73580  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_EnableCharacterBumperHandler {
 class Actor;
 class BSFixedString;
@@ -15018,7 +15018,7 @@ AutoRegisterCreator<EnableCharacterBumperHandler, BSTCreateFactoryManager<BSFixe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_EnableCharacterBumperHandler
 
-// @f4 0x140f735d0
+// @f4 0x140f735d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_EnableCharacterPitchHandler {
 class Actor;
 class BSFixedString;
@@ -15091,7 +15091,7 @@ AutoRegisterCreator<EnableCharacterPitchHandler, BSTCreateFactoryManager<BSFixed
 }
 }   // namespace ns_AutoRegisterCreator_ctor_EnableCharacterPitchHandler
 
-// @f4 0x140f73620
+// @f4 0x140f73620  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_EnableCollisionHandler {
 class BSFixedString;
 
@@ -15123,7 +15123,7 @@ const void** AutoRegisterCreator_EnableCollisionHandler(const void** self, const
 }
 }   // namespace ns_AutoRegisterCreator_ctor_EnableCollisionHandler
 
-// @f4 0x140f73670
+// @f4 0x140f73670  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_EndSummonAnimationHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -15157,7 +15157,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_End
 }
 }   // namespace ns_AutoRegisterCreator_ctor_EndSummonAnimationHandler
 
-// @f4 0x140f736c0
+// @f4 0x140f736c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FaceEmotionalIdleHandler {
 // src: RTTI (vtable symbols of AutoRegisterCreator<FaceEmotionalIdleHandler, BSTCreateFactoryManager<...>>
 // and of its AutoRegisterFactory base). Constructor: sets the base vtable, registers the object with the
@@ -15179,7 +15179,7 @@ void* AutoRegisterCreator_FaceEmotionalIdleHandler_Init(void* self, const void* 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FaceEmotionalIdleHandler
 
-// @f4 0x140f73710
+// @f4 0x140f73710  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightActionEndHandler {
 class Actor;
 class BSFixedString;
@@ -15252,7 +15252,7 @@ AutoRegisterCreator<FlightActionEndHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightActionEndHandler
 
-// @f4 0x140f73760
+// @f4 0x140f73760  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightActionEntryEndHandler {
 class Actor;
 class BSFixedString;
@@ -15325,7 +15325,7 @@ AutoRegisterCreator<FlightActionEntryEndHandler, BSTCreateFactoryManager<BSFixed
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightActionEntryEndHandler
 
-// @f4 0x140f737b0
+// @f4 0x140f737b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightActionGrabHandler {
 class Actor;
 class BSFixedString;
@@ -15398,7 +15398,7 @@ AutoRegisterCreator<FlightActionGrabHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightActionGrabHandler
 
-// @f4 0x140f73800
+// @f4 0x140f73800  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightActionHandler {
 class Actor;
 class BSFixedString;
@@ -15471,7 +15471,7 @@ AutoRegisterCreator<FlightActionHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightActionHandler
 
-// @f4 0x140f73850
+// @f4 0x140f73850  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightActionReleaseHandler {
 class Actor;
 class BSFixedString;
@@ -15544,7 +15544,7 @@ AutoRegisterCreator<FlightActionReleaseHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightActionReleaseHandler
 
-// @f4 0x140f738a0
+// @f4 0x140f738a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightCrashLandStartHandler {
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
@@ -15581,7 +15581,7 @@ Creator* AutoRegisterCreator_ctor_FlightCrashLandStartHandler(Creator* thisObj, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightCrashLandStartHandler
 
-// @f4 0x140f738f0
+// @f4 0x140f738f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightCruisingHandler {
 // The registering object: a vtable, then the factory it registers with.
 // src: reasoned name (RTTI: AutoRegisterFactory / AutoRegisterCreator)
@@ -15613,7 +15613,7 @@ AutoRegister* RegisterFlightCruisingHandler(AutoRegister* self, void* arIdentifi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightCruisingHandler
 
-// @f4 0x140f73940
+// @f4 0x140f73940  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightHoveringHandler {
 class Actor;
 class BSFixedString;
@@ -15686,7 +15686,7 @@ AutoRegisterCreator<FlightHoveringHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightHoveringHandler
 
-// @f4 0x140f73990
+// @f4 0x140f73990  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightLandEndHandler {
 class Actor;
 class BSFixedString;
@@ -15759,7 +15759,7 @@ AutoRegisterCreator<FlightLandEndHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightLandEndHandler
 
-// @f4 0x140f739e0
+// @f4 0x140f739e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightLandHandler {
 class Actor;
 class BSFixedString;
@@ -15832,7 +15832,7 @@ AutoRegisterCreator<FlightLandHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightLandHandler
 
-// @f4 0x140f73a30
+// @f4 0x140f73a30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightLandingHandler {
 class Actor;
 class BSFixedString;
@@ -15905,7 +15905,7 @@ AutoRegisterCreator<FlightLandingHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightLandingHandler
 
-// @f4 0x140f73a80
+// @f4 0x140f73a80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightPerchingHandler {
 class Actor;
 class BSFixedString;
@@ -15978,7 +15978,7 @@ AutoRegisterCreator<FlightPerchingHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightPerchingHandler
 
-// @f4 0x140f73ad0
+// @f4 0x140f73ad0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_FlightTakeOffHandler {
 class Actor;
 class BSFixedString;
@@ -16051,7 +16051,7 @@ AutoRegisterCreator<FlightTakeOffHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_FlightTakeOffHandler
 
-// @f4 0x140f73b20
+// @f4 0x140f73b20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_GetUpEndHandler {
 class Actor;
 class BSFixedString;
@@ -16124,7 +16124,7 @@ AutoRegisterCreator<GetUpEndHandler, BSTCreateFactoryManager<BSFixedString, IHan
 }
 }   // namespace ns_AutoRegisterCreator_ctor_GetUpEndHandler
 
-// @f4 0x140f73b70
+// @f4 0x140f73b70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler {
 class GetUpStartHandler;
 
@@ -16185,7 +16185,7 @@ GetUpStartCreator* GetUpStartCreator::AutoRegisterCreator_ctor_GetUpStartHandler
 }
 }   // namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler
 
-// @f4 0x140f73bc0
+// @f4 0x140f73bc0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_GunDownStateChangeHandler {
 // Vtables
 extern const unsigned char AutoRegisterFactory_vftable_GunDownStateChangeHandler[];
@@ -16212,7 +16212,7 @@ AutoRegisterCreator * __fastcall AutoRegisterCreator_ctor_GunDownStateChangeHand
 }
 }   // namespace ns_AutoRegisterCreator_ctor_GunDownStateChangeHandler
 
-// @f4 0x140f73c10
+// @f4 0x140f73c10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HeadTrackingOffHandler {
 class Actor;
 class BSFixedString;
@@ -16285,7 +16285,7 @@ AutoRegisterCreator<HeadTrackingOffHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingOffHandler
 
-// @f4 0x140f73c60
+// @f4 0x140f73c60  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HeadTrackingOnHandler {
 class Actor;
 class BSFixedString;
@@ -16358,7 +16358,7 @@ AutoRegisterCreator<HeadTrackingOnHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingOnHandler
 
-// @f4 0x140f73cb0
+// @f4 0x140f73cb0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -16392,7 +16392,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Hea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler
 
-// @f4 0x140f73d00
+// @f4 0x140f73d00  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler {
 class Actor;
 class BSFixedString;
@@ -16465,7 +16465,7 @@ AutoRegisterCreator<HeadTrackingRotationOnHandler, BSTCreateFactoryManager<BSFix
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOnHandler
 
-// @f4 0x140f73d50
+// @f4 0x140f73d50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HitFrameHandler {
 class Actor;
 class BSFixedString;
@@ -16538,7 +16538,7 @@ AutoRegisterCreator<HitFrameHandler, BSTCreateFactoryManager<BSFixedString, IHan
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HitFrameHandler
 
-// @f4 0x140f73da0
+// @f4 0x140f73da0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_HolotapeLoadedHandler {
 class Actor;
 class BSFixedString;
@@ -16611,7 +16611,7 @@ AutoRegisterCreator<HolotapeLoadedHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_HolotapeLoadedHandler
 
-// @f4 0x140f73df0
+// @f4 0x140f73df0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_IdleDialogueEnterHandler {
 class Actor;
 class BSFixedString;
@@ -16684,7 +16684,7 @@ AutoRegisterCreator<IdleDialogueEnterHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_IdleDialogueEnterHandler
 
-// @f4 0x140f73e40
+// @f4 0x140f73e40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_IdleDialogueExitHandler {
 class Actor;
 class BSFixedString;
@@ -16757,7 +16757,7 @@ AutoRegisterCreator<IdleDialogueExitHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_IdleDialogueExitHandler
 
-// @f4 0x140f73e90
+// @f4 0x140f73e90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_IdleFlavorHandler {
 class Actor;
 class BSFixedString;
@@ -16830,7 +16830,7 @@ AutoRegisterCreator<IdleFlavorHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_IdleFlavorHandler
 
-// @f4 0x140f73ee0
+// @f4 0x140f73ee0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_InterruptCastHandler {
 class Actor;
 class BSFixedString;
@@ -16903,7 +16903,7 @@ AutoRegisterCreator<InterruptCastHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_InterruptCastHandler
 
-// @f4 0x140f73f30
+// @f4 0x140f73f30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_JumpAnimEventHandler {
 class Actor;
 class BSFixedString;
@@ -16976,7 +16976,7 @@ AutoRegisterCreator<JumpAnimEventHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_JumpAnimEventHandler
 
-// @f4 0x140f73f80
+// @f4 0x140f73f80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_KillActorHandler {
 class Actor;
 class BSFixedString;
@@ -17049,7 +17049,7 @@ AutoRegisterCreator<KillActorHandler, BSTCreateFactoryManager<BSFixedString, IHa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_KillActorHandler
 
-// @f4 0x140f73fd0
+// @f4 0x140f73fd0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_KillMoveEndHandler {
 class Actor;
 class BSFixedString;
@@ -17122,7 +17122,7 @@ AutoRegisterCreator<KillMoveEndHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_KillMoveEndHandler
 
-// @f4 0x140f74020
+// @f4 0x140f74020  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_KillMoveStartHandler {
 class Actor;
 class BSFixedString;
@@ -17195,7 +17195,7 @@ AutoRegisterCreator<KillMoveStartHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_KillMoveStartHandler
 
-// @f4 0x140f74070
+// @f4 0x140f74070  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_KnockdownHandler {
 class Actor;
 class BSFixedString;
@@ -17268,7 +17268,7 @@ AutoRegisterCreator<KnockdownHandler, BSTCreateFactoryManager<BSFixedString, IHa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_KnockdownHandler
 
-// @f4 0x140f740c0
+// @f4 0x140f740c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_KnockdownTargetHandler {
 class Actor;
 class BSFixedString;
@@ -17341,7 +17341,7 @@ AutoRegisterCreator<KnockdownTargetHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_KnockdownTargetHandler
 
-// @f4 0x140f74110
+// @f4 0x140f74110  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_LeftHandSpellCastHandler {
 class Actor;
 class BSFixedString;
@@ -17414,7 +17414,7 @@ AutoRegisterCreator<LeftHandSpellCastHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_LeftHandSpellCastHandler
 
-// @f4 0x140f74160
+// @f4 0x140f74160  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_LeftHandSpellFireHandler {
 class Actor;
 class BSFixedString;
@@ -17487,7 +17487,7 @@ AutoRegisterCreator<LeftHandSpellFireHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_LeftHandSpellFireHandler
 
-// @f4 0x140f741b0
+// @f4 0x140f741b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_LoopingActivateHandler {
 class Actor;
 class BSFixedString;
@@ -17560,7 +17560,7 @@ AutoRegisterCreator<LoopingActivateHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_LoopingActivateHandler
 
-// @f4 0x140f74200
+// @f4 0x140f74200  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MotionDrivenHandler {
 class Actor;
 class BSFixedString;
@@ -17633,7 +17633,7 @@ AutoRegisterCreator<MotionDrivenHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MotionDrivenHandler
 
-// @f4 0x140f74250
+// @f4 0x140f74250  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MountDismountEndHandler {
 class Actor;
 class BSFixedString;
@@ -17706,7 +17706,7 @@ AutoRegisterCreator<MountDismountEndHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MountDismountEndHandler
 
-// @f4 0x140f742a0
+// @f4 0x140f742a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_NPCAttachHandler {
 class Actor;
 class BSFixedString;
@@ -17779,7 +17779,7 @@ AutoRegisterCreator<NPCAttachHandler, BSTCreateFactoryManager<BSFixedString, IHa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_NPCAttachHandler
 
-// @f4 0x140f742f0
+// @f4 0x140f742f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_NPCDetachHandler {
 class Actor;
 class BSFixedString;
@@ -17852,7 +17852,7 @@ AutoRegisterCreator<NPCDetachHandler, BSTCreateFactoryManager<BSFixedString, IHa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_NPCDetachHandler
 
-// @f4 0x140f74340
+// @f4 0x140f74340  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler {
 template <class Receiver, class Event>
 class IHandlerFunctor;
@@ -17912,7 +17912,7 @@ PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ct
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler
 
-// @f4 0x140f74390
+// @f4 0x140f74390  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PairedStopHandler {
 class PairedStopHandler;
 
@@ -17973,7 +17973,7 @@ PairedStopCreator* PairedStopCreator::AutoRegisterCreator_ctor_PairedStopHandler
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PairedStopHandler
 
-// @f4 0x140f743e0
+// @f4 0x140f743e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PerformActivationHandler {
 class Actor;
 class BSFixedString;
@@ -18040,7 +18040,7 @@ AutoRegisterCreator<PerformActivationHandler, HandlerFactory>::AutoRegisterCreat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PerformActivationHandler
 
-// @f4 0x140f74430
+// @f4 0x140f74430  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PickNewIdleHandler {
 class Actor;
 class BSFixedString;
@@ -18113,7 +18113,7 @@ AutoRegisterCreator<PickNewIdleHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PickNewIdleHandler
 
-// @f4 0x140f74480
+// @f4 0x140f74480  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PipboyBootSequenceHandler {
 // AutoRegisterCreator<PipboyBootSequenceHandler, ...>'s constructor: the AutoRegisterFactory base registers the
 // object under its key in the factory manager's creator map, then the derived vtable is installed.
@@ -18159,7 +18159,7 @@ template AutoRegisterCreator<PipboyBootSequenceHandler,
     AutoRegisterCreator(const BSFixedString& key);
 }   // namespace ns_AutoRegisterCreator_ctor_PipboyBootSequenceHandler
 
-// @f4 0x140f744d0
+// @f4 0x140f744d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PitchOverrideEndHandler {
 class Actor;
 class BSFixedString;
@@ -18232,7 +18232,7 @@ AutoRegisterCreator<PitchOverrideEndHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PitchOverrideEndHandler
 
-// @f4 0x140f74520
+// @f4 0x140f74520  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PitchOverrideStartHandler {
 class Actor;
 class BSFixedString;
@@ -18305,7 +18305,7 @@ AutoRegisterCreator<PitchOverrideStartHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PitchOverrideStartHandler
 
-// @f4 0x140f74570
+// @f4 0x140f74570  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerBedEnterHandler {
 class Actor;
 class BSFixedString;
@@ -18378,7 +18378,7 @@ AutoRegisterCreator<PlayerBedEnterHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerBedEnterHandler
 
-// @f4 0x140f745c0
+// @f4 0x140f745c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerChairEnterHandler {
 class Actor;
 class BSFixedString;
@@ -18451,7 +18451,7 @@ AutoRegisterCreator<PlayerChairEnterHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerChairEnterHandler
 
-// @f4 0x140f74610
+// @f4 0x140f74610  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler {
 class Actor;
 class BSFixedString;
@@ -18524,7 +18524,7 @@ AutoRegisterCreator<PlayerFastEquipSoundHandler, BSTCreateFactoryManager<BSFixed
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerFastEquipSoundHandler
 
-// @f4 0x140f74660
+// @f4 0x140f74660  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerFurnitureExitHandler {
 class Actor;
 class BSFixedString;
@@ -18597,7 +18597,7 @@ AutoRegisterCreator<PlayerFurnitureExitHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerFurnitureExitHandler
 
-// @f4 0x140f746b0
+// @f4 0x140f746b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerSightedStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -18670,7 +18670,7 @@ AutoRegisterCreator<PlayerSightedStateChangeHandler, BSTCreateFactoryManager<BSF
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerSightedStateChangeHandler
 
-// @f4 0x140f74700
+// @f4 0x140f74700  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler {
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
@@ -18707,7 +18707,7 @@ Creator* AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler(Creator* thisObj
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler
 
-// @f4 0x140f74750
+// @f4 0x140f74750  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PlayerTerminalEnterHandler {
 class Actor;
 class BSFixedString;
@@ -18780,7 +18780,7 @@ AutoRegisterCreator<PlayerTerminalEnterHandler, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PlayerTerminalEnterHandler
 
-// @f4 0x140f747a0
+// @f4 0x140f747a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RagdollAndGetUpHandler {
 class Actor;
 class BSFixedString;
@@ -18853,7 +18853,7 @@ AutoRegisterCreator<RagdollAndGetUpHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RagdollAndGetUpHandler
 
-// @f4 0x140f747f0
+// @f4 0x140f747f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RagdollStartHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -18887,7 +18887,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Rag
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RagdollStartHandler
 
-// @f4 0x140f74840
+// @f4 0x140f74840  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ReadyStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -18960,7 +18960,7 @@ AutoRegisterCreator<ReadyStateChangeHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ReadyStateChangeHandler
 
-// @f4 0x140f74890
+// @f4 0x140f74890  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RecoilStopHandler {
 class Actor;
 class BSFixedString;
@@ -19033,7 +19033,7 @@ AutoRegisterCreator<RecoilStopHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RecoilStopHandler
 
-// @f4 0x140f748e0
+// @f4 0x140f748e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ReevaluateGraphStateHandler {
 class Actor;
 class BSFixedString;
@@ -19106,7 +19106,7 @@ AutoRegisterCreator<ReevaluateGraphStateHandler, BSTCreateFactoryManager<BSFixed
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ReevaluateGraphStateHandler
 
-// @f4 0x140f74930
+// @f4 0x140f74930  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RelaxedStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -19179,7 +19179,7 @@ AutoRegisterCreator<RelaxedStateChangeHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RelaxedStateChangeHandler
 
-// @f4 0x140f74980
+// @f4 0x140f74980  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ReloadCompleteHandler {
 class Actor;
 class BSFixedString;
@@ -19252,7 +19252,7 @@ AutoRegisterCreator<ReloadCompleteHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ReloadCompleteHandler
 
-// @f4 0x140f749d0
+// @f4 0x140f749d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ReloadStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -19325,7 +19325,7 @@ AutoRegisterCreator<ReloadStateChangeHandler, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ReloadStateChangeHandler
 
-// @f4 0x140f74a20
+// @f4 0x140f74a20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RemoveRagdollHandler {
 class Actor;
 class BSFixedString;
@@ -19398,7 +19398,7 @@ AutoRegisterCreator<RemoveRagdollHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RemoveRagdollHandler
 
-// @f4 0x140f74a70
+// @f4 0x140f74a70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RightHandSpellCastHandler {
 class Actor;
 class BSFixedString;
@@ -19471,7 +19471,7 @@ AutoRegisterCreator<RightHandSpellCastHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RightHandSpellCastHandler
 
-// @f4 0x140f74ac0
+// @f4 0x140f74ac0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_RightHandSpellFireHandler {
 class Actor;
 class BSFixedString;
@@ -19544,7 +19544,7 @@ AutoRegisterCreator<RightHandSpellFireHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_RightHandSpellFireHandler
 
-// @f4 0x140f74b10
+// @f4 0x140f74b10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SandManKillHandler {
 class Actor;
 class BSFixedString;
@@ -19617,7 +19617,7 @@ AutoRegisterCreator<SandManKillHandler, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SandManKillHandler
 
-// @f4 0x140f74b60
+// @f4 0x140f74b60  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SightedStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -19690,7 +19690,7 @@ AutoRegisterCreator<SightedStateChangeHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SightedStateChangeHandler
 
-// @f4 0x140f74bb0
+// @f4 0x140f74bb0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SneakStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -19763,7 +19763,7 @@ AutoRegisterCreator<SneakStateChangeHandler, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SneakStateChangeHandler
 
-// @f4 0x140f74c00
+// @f4 0x140f74c00  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_StaggeredStopHandler {
 class Actor;
 class BSFixedString;
@@ -19836,7 +19836,7 @@ AutoRegisterCreator<StaggeredStopHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_StaggeredStopHandler
 
-// @f4 0x140f74c50
+// @f4 0x140f74c50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_StartFloatingHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -19870,7 +19870,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Sta
 }
 }   // namespace ns_AutoRegisterCreator_ctor_StartFloatingHandler
 
-// @f4 0x140f74ca0
+// @f4 0x140f74ca0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_StartPCapVoiceHandler {
 class Actor;
 class BSFixedString;
@@ -19943,7 +19943,7 @@ AutoRegisterCreator<StartPCapVoiceHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_StartPCapVoiceHandler
 
-// @f4 0x140f74cf0
+// @f4 0x140f74cf0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_StopFloatingHandler {
 class Actor;
 class BSFixedString;
@@ -20016,7 +20016,7 @@ AutoRegisterCreator<StopFloatingHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_StopFloatingHandler
 
-// @f4 0x140f74d40
+// @f4 0x140f74d40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_StopMountCameraHandler {
 class Actor;
 class BSFixedString;
@@ -20089,7 +20089,7 @@ AutoRegisterCreator<StopMountCameraHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_StopMountCameraHandler
 
-// @f4 0x140f74d90
+// @f4 0x140f74d90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SyncDeferDeathHandler {
 class Actor;
 class BSFixedString;
@@ -20162,7 +20162,7 @@ AutoRegisterCreator<SyncDeferDeathHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SyncDeferDeathHandler
 
-// @f4 0x140f74de0
+// @f4 0x140f74de0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SyncEarlyExitHandler {
 class Actor;
 class BSFixedString;
@@ -20235,7 +20235,7 @@ AutoRegisterCreator<SyncEarlyExitHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SyncEarlyExitHandler
 
-// @f4 0x140f74e30
+// @f4 0x140f74e30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UncullBoneHandler {
 class Actor;
 class BSFixedString;
@@ -20308,7 +20308,7 @@ AutoRegisterCreator<UncullBoneHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UncullBoneHandler
 
-// @f4 0x140f74e80
+// @f4 0x140f74e80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UncullFurnitureBoneHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -20342,7 +20342,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Unc
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UncullFurnitureBoneHandler
 
-// @f4 0x140f74ed0
+// @f4 0x140f74ed0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UncullWeaponsHandler {
 class Actor;
 class BSFixedString;
@@ -20415,7 +20415,7 @@ AutoRegisterCreator<UncullWeaponsHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UncullWeaponsHandler
 
-// @f4 0x140f74f20
+// @f4 0x140f74f20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UpdateSightedHandler {
 class Actor;
 class BSFixedString;
@@ -20488,7 +20488,7 @@ AutoRegisterCreator<UpdateSightedHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UpdateSightedHandler
 
-// @f4 0x140f74f70
+// @f4 0x140f74f70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UseStealthBoyHandler {
 class Actor;
 class BSFixedString;
@@ -20561,7 +20561,7 @@ AutoRegisterCreator<UseStealthBoyHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UseStealthBoyHandler
 
-// @f4 0x140f74fc0
+// @f4 0x140f74fc0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_UseStimpakHandler {
 class Actor;
 class BSFixedString;
@@ -20634,7 +20634,7 @@ AutoRegisterCreator<UseStimpakHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_UseStimpakHandler
 
-// @f4 0x140f75010
+// @f4 0x140f75010  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_VoiceSpellCastHandler {
 class Actor;
 class BSFixedString;
@@ -20707,7 +20707,7 @@ AutoRegisterCreator<VoiceSpellCastHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_VoiceSpellCastHandler
 
-// @f4 0x140f75060
+// @f4 0x140f75060  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_VoiceSpellFireHandler {
 class Actor;
 class BSFixedString;
@@ -20780,7 +20780,7 @@ AutoRegisterCreator<VoiceSpellFireHandler, BSTCreateFactoryManager<BSFixedString
 }
 }   // namespace ns_AutoRegisterCreator_ctor_VoiceSpellFireHandler
 
-// @f4 0x140f750b0
+// @f4 0x140f750b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponAttachHandler {
 class Actor;
 class BSFixedString;
@@ -20853,7 +20853,7 @@ AutoRegisterCreator<WeaponAttachHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponAttachHandler
 
-// @f4 0x140f75100
+// @f4 0x140f75100  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponBeginDrawHandler {
 class Actor;
 class BSFixedString;
@@ -20926,7 +20926,7 @@ AutoRegisterCreator<WeaponBeginDrawHandler, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponBeginDrawHandler
 
-// @f4 0x140f75150
+// @f4 0x140f75150  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponBeginSheatheHandler {
 class Actor;
 class BSFixedString;
@@ -20999,7 +20999,7 @@ AutoRegisterCreator<WeaponBeginSheatheHandler, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponBeginSheatheHandler
 
-// @f4 0x140f751a0
+// @f4 0x140f751a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponDetachHandler {
 class Actor;
 class BSFixedString;
@@ -21072,7 +21072,7 @@ AutoRegisterCreator<WeaponDetachHandler, BSTCreateFactoryManager<BSFixedString, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponDetachHandler
 
-// @f4 0x140f751f0
+// @f4 0x140f751f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponDrawHandler {
 class Actor;
 class BSFixedString;
@@ -21145,7 +21145,7 @@ AutoRegisterCreator<WeaponDrawHandler, BSTCreateFactoryManager<BSFixedString, IH
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponDrawHandler
 
-// @f4 0x140f75240
+// @f4 0x140f75240  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponFireHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -21179,7 +21179,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Wea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponFireHandler
 
-// @f4 0x140f75290
+// @f4 0x140f75290  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponSheatheHandler {
 class Actor;
 class BSFixedString;
@@ -21252,7 +21252,7 @@ AutoRegisterCreator<WeaponSheatheHandler, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponSheatheHandler
 
-// @f4 0x140f752e0
+// @f4 0x140f752e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_WeaponSwingHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -21286,7 +21286,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Wea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_WeaponSwingHandler
 
-// @f4 0x140f75330
+// @f4 0x140f75330  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_ZeroPitchHandler {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -21320,7 +21320,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Zer
 }
 }   // namespace ns_AutoRegisterCreator_ctor_ZeroPitchHandler
 
-// @f4 0x140f75380
+// @f4 0x140f75380  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_ActionActivateDoneHandler {
 class ActionActivateDoneHandler;
 class Actor;
@@ -21375,7 +21375,7 @@ AutoRegisterFactory<BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ActionActivateDoneHandler
 
-// @f4 0x140f753d0
+// @f4 0x140f753d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_AddRagdollHandler[];
@@ -21410,7 +21410,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Add
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AddRagdollHandler
 
-// @f4 0x140f75420
+// @f4 0x140f75420  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AlertStateChangeHandler {
 class Actor;
 class AlertStateChangeHandler;
@@ -21465,7 +21465,7 @@ AutoRegisterFactory<BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AlertStateChangeHandler
 
-// @f4 0x140f75470
+// @f4 0x140f75470  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AllowRotationHandler {
 class Actor;
 class AllowRotationHandler;
@@ -21520,7 +21520,7 @@ AutoRegisterFactory<BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Acto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AllowRotationHandler
 
-// @f4 0x140f754c0
+// @f4 0x140f754c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimatedCameraDeltaStartHandler {
 class Actor;
 class AnimatedCameraDeltaStartHandler;
@@ -21575,7 +21575,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerF
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraDeltaStartHandler
 
-// @f4 0x140f75510
+// @f4 0x140f75510  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimatedCameraEndHandler {
 class Actor;
 class AnimatedCameraEndHandler;
@@ -21630,7 +21630,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraEndHandler
 
-// @f4 0x140f75560
+// @f4 0x140f75560  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimatedCameraStartHandler {
 class Actor;
 class AnimatedCameraStartHandler;
@@ -21685,7 +21685,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFuncto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimatedCameraStartHandler
 
-// @f4 0x140f755b0
+// @f4 0x140f755b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimationDrivenHandler {
 class Actor;
 class AnimationDrivenHandler;
@@ -21740,7 +21740,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimationDrivenHandler
 
-// @f4 0x140f75600
+// @f4 0x140f75600  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimationObjectDrawHandler {
 class Actor;
 class AnimationObjectDrawHandler;
@@ -21795,7 +21795,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFuncto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimationObjectDrawHandler
 
-// @f4 0x140f75650
+// @f4 0x140f75650  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimationObjectLoadHandler {
 class Actor;
 class AnimationObjectLoadHandler;
@@ -21850,7 +21850,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFuncto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimationObjectLoadHandler
 
-// @f4 0x140f756a0
+// @f4 0x140f756a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnticipateAttackHandler {
 class Actor;
 class AnticipateAttackHandler;
@@ -21905,7 +21905,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnticipateAttackHandler
 
-// @f4 0x140f756f0
+// @f4 0x140f756f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_ArrowAttachHandler {
 class Actor;
 class ArrowAttachHandler;
@@ -21960,7 +21960,7 @@ AutoRegisterFactory<BSTDerivedCreator<ArrowAttachHandler, IHandlerFunctor<Actor,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ArrowAttachHandler
 
-// @f4 0x140f75740
+// @f4 0x140f75740  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_ArrowDetachHandler {
 class Actor;
 class ArrowDetachHandler;
@@ -22015,7 +22015,7 @@ AutoRegisterFactory<BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ArrowDetachHandler
 
-// @f4 0x140f75790
+// @f4 0x140f75790  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttachReferenceHandler {
 class Actor;
 class AttachReferenceHandler;
@@ -22070,7 +22070,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttachReferenceHandler
 
-// @f4 0x140f757e0
+// @f4 0x140f757e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler0 {
 class Actor;
 class AttackStateChangeHandler0;
@@ -22125,7 +22125,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler0
 
-// @f4 0x140f75830
+// @f4 0x140f75830  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler1 {
 class Actor;
 class AttackStateChangeHandler1;
@@ -22180,7 +22180,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler1
 
-// @f4 0x140f75880
+// @f4 0x140f75880  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler2 {
 class Actor;
 class AttackStateChangeHandler2;
@@ -22235,7 +22235,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler2
 
-// @f4 0x140f758d0
+// @f4 0x140f758d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler3 {
 struct HandlerFactoryRegistration
 {
@@ -22281,7 +22281,7 @@ HandlerFactoryRegistration* AutoRegisterFactory_ctor_AttackStateChangeHandler3(H
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler3
 
-// @f4 0x140f75920
+// @f4 0x140f75920  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler4 {
 class Actor;
 class AttackStateChangeHandler4;
@@ -22336,7 +22336,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler4
 
-// @f4 0x140f75970
+// @f4 0x140f75970  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler {
 class Actor;
 class AttackStateChangeHandler;
@@ -22391,7 +22391,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStateChangeHandler
 
-// @f4 0x140f759c0
+// @f4 0x140f759c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackStopHandler {
 class Actor;
 class AttackStopHandler;
@@ -22446,7 +22446,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackStopHandler
 
-// @f4 0x140f75a10
+// @f4 0x140f75a10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackWinEndHandler {
 class Actor;
 class AttackWinEndHandler;
@@ -22501,7 +22501,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackWinEndHandler
 
-// @f4 0x140f75a60
+// @f4 0x140f75a60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AttackWinStartHandler {
 class Actor;
 class AttackWinStartHandler;
@@ -22556,7 +22556,7 @@ AutoRegisterFactory<BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AttackWinStartHandler
 
-// @f4 0x140f75ab0
+// @f4 0x140f75ab0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AwakeSoundFadeHandler {
 class Actor;
 class BSFixedString;
@@ -22610,7 +22610,7 @@ HandlerRegisterFactory::AutoRegisterFactory(const BSFixedString& name)
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundFadeHandler
 
-// @f4 0x140f75b00
+// @f4 0x140f75b00  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AwakeSoundPauseHandler {
 class Actor;
 class AwakeSoundPauseHandler;
@@ -22665,7 +22665,7 @@ AutoRegisterFactory<BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundPauseHandler
 
-// @f4 0x140f75b50
+// @f4 0x140f75b50  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler {
 class AwakeSoundResumeHandler;
 
@@ -22728,7 +22728,7 @@ AwakeSoundResumeFactory* AwakeSoundResumeFactory::AutoRegisterFactory_ctor_Awake
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler
 
-// @f4 0x140f75ba0
+// @f4 0x140f75ba0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AwakeSoundStopHandler {
 struct BSFixedString;
 struct HandlerRegistry {};
@@ -22756,7 +22756,7 @@ AwakeSoundStopRegistration* AutoRegisterFactory_ctor_AwakeSoundStopHandler(Awake
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AwakeSoundStopHandler
 
-// @f4 0x140f75bf0
+// @f4 0x140f75bf0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BedEnterHandler {
 class Actor;
 class BSFixedString;
@@ -22811,7 +22811,7 @@ AutoRegisterFactory<BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BedEnterHandler
 
-// @f4 0x140f75c40
+// @f4 0x140f75c40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BedFurnitureExitHandler {
 class Actor;
 class BSFixedString;
@@ -22866,7 +22866,7 @@ AutoRegisterFactory<BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BedFurnitureExitHandler
 
-// @f4 0x140f75c90
+// @f4 0x140f75c90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BowDrawnHandler {
 class Actor;
 class BSFixedString;
@@ -22921,7 +22921,7 @@ AutoRegisterFactory<BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BowDrawnHandler
 
-// @f4 0x140f75ce0
+// @f4 0x140f75ce0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BowReleaseHandler {
 class Actor;
 class BSFixedString;
@@ -22976,7 +22976,7 @@ AutoRegisterFactory<BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BowReleaseHandler
 
-// @f4 0x140f75d30
+// @f4 0x140f75d30  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BowZoomStartHandler {
 class Actor;
 class BSFixedString;
@@ -23031,7 +23031,7 @@ AutoRegisterFactory<BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BowZoomStartHandler
 
-// @f4 0x140f75d80
+// @f4 0x140f75d80  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BowZoomStopHandler {
 extern const void* AutoRegisterFactory_vftable_BowZoomStopHandler[];
 
@@ -23061,7 +23061,7 @@ BowZoomStopFactoryStorage* RegisterBowZoomStopHandlerFactory(
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BowZoomStopHandler
 
-// @f4 0x140f75dd0
+// @f4 0x140f75dd0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CameraOverrideStartHandler {
 class Actor;
 class BSFixedString;
@@ -23116,7 +23116,7 @@ AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFuncto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CameraOverrideStartHandler
 
-// @f4 0x140f75e20
+// @f4 0x140f75e20  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CameraOverrideStopHandler {
 class Actor;
 class BSFixedString;
@@ -23171,7 +23171,7 @@ AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CameraOverrideStopHandler
 
-// @f4 0x140f75e70
+// @f4 0x140f75e70  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CameraShakeHandler {
 class Actor;
 class BSFixedString;
@@ -23226,7 +23226,7 @@ AutoRegisterFactory<BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CameraShakeHandler
 
-// @f4 0x140f75ec0
+// @f4 0x140f75ec0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_ChairEnterHandler {
 // Vtable of the factory registrant; its address is taken, not read.
 extern char AutoRegisterFactory_vftable_ChairEnterHandler[];
@@ -23244,7 +23244,7 @@ void* AutoRegisterFactory_ctor_ChairEnterHandler(void* self, void* aIdentifier) 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ChairEnterHandler
 
-// @f4 0x140f75f10
+// @f4 0x140f75f10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_ChairFurnitureExitHandler {
 class Actor;
 class BSFixedString;
@@ -23299,7 +23299,7 @@ AutoRegisterFactory<BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_ChairFurnitureExitHandler
 
-// @f4 0x140f75f60
+// @f4 0x140f75f60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CullFurnitureBoneHandler {
 class Actor;
 class BSFixedString;
@@ -23354,7 +23354,7 @@ AutoRegisterFactory<BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CullFurnitureBoneHandler
 
-// @f4 0x140f75fb0
+// @f4 0x140f75fb0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CullWeaponsHandler[];
@@ -23389,7 +23389,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Cul
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CullWeaponsHandler
 
-// @f4 0x140f76000
+// @f4 0x140f76000  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DeathEmoteHandler {
 class Actor;
 class BSFixedString;
@@ -23444,7 +23444,7 @@ AutoRegisterFactory<BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DeathEmoteHandler
 
-// @f4 0x140f76050
+// @f4 0x140f76050  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DeathStopHandler {
 class Actor;
 class BSFixedString;
@@ -23499,7 +23499,7 @@ AutoRegisterFactory<BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, B
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DeathStopHandler
 
-// @f4 0x140f760a0
+// @f4 0x140f760a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DesyncInteractionHandler {
 extern const void* AutoRegisterFactory_vftable_DesyncInteractionHandler[];
 
@@ -23529,7 +23529,7 @@ DesyncInteractionFactoryStorage* RegisterDesyncInteractionHandlerFactory(
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DesyncInteractionHandler
 
-// @f4 0x140f760f0
+// @f4 0x140f760f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DisableCharacterBumperHandler {
 // Constructor of the auto-registering factory for the DisableCharacterBumper animation handler: registers the
 // creator with the actor handler factory manager under its name.  src: RTTI (vtable name)
@@ -23586,7 +23586,7 @@ AutoRegisterFactory<BSTDerivedCreator<DisableCharacterBumperHandler, ActorHandle
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DisableCharacterBumperHandler
 
-// @f4 0x140f76140
+// @f4 0x140f76140  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler {
 class DisableCharacterPitchHandler;
 
@@ -23637,7 +23637,7 @@ DisablePitchFactory* DisablePitchFactory::AutoRegisterFactory_ctor_DisableCharac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler
 
-// @f4 0x140f76190
+// @f4 0x140f76190  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_DisableCollisionHandler {
 class Actor;
 class BSFixedString;
@@ -23692,7 +23692,7 @@ AutoRegisterFactory<BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_DisableCollisionHandler
 
-// @f4 0x140f761e0
+// @f4 0x140f761e0  bssystem/bstfactory.h:205
 extern "C" {
 char AutoRegisterFactory_vftable_DoNotInterruptAnimationHandler[];
 void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
@@ -23715,7 +23715,7 @@ AutoRegisterFactoryDoNotInterrupt* AutoRegisterFactoryDoNotInterrupt::initialize
     return this;
 }
 
-// @f4 0x140f76230
+// @f4 0x140f76230  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_EjectShellCasingHandler {
 // Constructor of AutoRegisterFactory<BSTDerivedCreator<EjectShellCasingHandler,
 // IHandlerFunctor<Actor, BSFixedString>>,
@@ -23768,7 +23768,7 @@ EjectShellCasingCreator* AutoRegisterFactory_ctor_EjectShellCasingHandler(EjectS
 } // extern "C"
 }   // namespace ns_AutoRegisterFactory_ctor_EjectShellCasingHandler
 
-// @f4 0x140f76280
+// @f4 0x140f76280  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_EnableCharacterBumperHandler {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>
@@ -23790,7 +23790,7 @@ const void** AutoRegisterFactory_EnableCharacterBumperHandler(const void** creat
 }
 }   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterBumperHandler
 
-// @f4 0x140f762d0
+// @f4 0x140f762d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_EnableCharacterPitchHandler {
 extern const void* AutoRegisterFactory_vftable_EnableCharacterPitchHandler[];
 
@@ -23820,7 +23820,7 @@ PitchHandlerFactoryStorage* RegisterCharacterPitchHandlerFactory(
 }
 }   // namespace ns_AutoRegisterFactory_ctor_EnableCharacterPitchHandler
 
-// @f4 0x140f76320
+// @f4 0x140f76320  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_EnableCollisionHandler {
 class Actor;
 class BSFixedString;
@@ -23875,7 +23875,7 @@ AutoRegisterFactory<BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_EnableCollisionHandler
 
-// @f4 0x140f76370
+// @f4 0x140f76370  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_EndSummonAnimationHandler {
 // Class names, their nesting and the handler factory vtable are read from the
 // executable's RTTI.  src: RTTI
@@ -23909,7 +23909,7 @@ public:
 template class AutoRegisterFactory<EndSummonAnimationCreator, AnimationFactoryManager>;
 }   // namespace ns_AutoRegisterFactory_ctor_EndSummonAnimationHandler
 
-// @f4 0x140f763c0
+// @f4 0x140f763c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FaceEmotionalIdleHandler {
 class Actor;
 class BSFixedString;
@@ -23964,7 +23964,7 @@ AutoRegisterFactory<BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FaceEmotionalIdleHandler
 
-// @f4 0x140f76410
+// @f4 0x140f76410  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightActionEndHandler {
 class Actor;
 class BSFixedString;
@@ -24019,7 +24019,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightActionEndHandler
 
-// @f4 0x140f76460
+// @f4 0x140f76460  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightActionEntryEndHandler {
 class Actor;
 class BSFixedString;
@@ -24074,7 +24074,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunct
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightActionEntryEndHandler
 
-// @f4 0x140f764b0
+// @f4 0x140f764b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightActionGrabHandler {
 class Actor;
 class BSFixedString;
@@ -24129,7 +24129,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightActionGrabHandler
 
-// @f4 0x140f76500
+// @f4 0x140f76500  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightActionHandler {
 class Actor;
 class BSFixedString;
@@ -24184,7 +24184,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightActionHandler
 
-// @f4 0x140f76550
+// @f4 0x140f76550  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightActionReleaseHandler {
 class Actor;
 class BSFixedString;
@@ -24239,7 +24239,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFuncto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightActionReleaseHandler
 
-// @f4 0x140f765a0
+// @f4 0x140f765a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_FlightCrashLandStartHandler[];
@@ -24274,7 +24274,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Fli
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightCrashLandStartHandler
 
-// @f4 0x140f765f0
+// @f4 0x140f765f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightCruisingHandler {
 class Actor;
 class BSFixedString;
@@ -24329,7 +24329,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightCruisingHandler
 
-// @f4 0x140f76640
+// @f4 0x140f76640  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightHoveringHandler {
 class Actor;
 class BSFixedString;
@@ -24384,7 +24384,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightHoveringHandler
 
-// @f4 0x140f76690
+// @f4 0x140f76690  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightLandEndHandler {
 class Actor;
 class BSFixedString;
@@ -24439,7 +24439,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Acto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightLandEndHandler
 
-// @f4 0x140f766e0
+// @f4 0x140f766e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightLandHandler {
 class Actor;
 class BSFixedString;
@@ -24494,7 +24494,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightLandHandler
 
-// @f4 0x140f76730
+// @f4 0x140f76730  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_FlightLandingHandler[];
@@ -24529,7 +24529,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Fli
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightLandingHandler
 
-// @f4 0x140f76780
+// @f4 0x140f76780  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightPerchingHandler {
 class Actor;
 class BSFixedString;
@@ -24584,7 +24584,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightPerchingHandler
 
-// @f4 0x140f767d0
+// @f4 0x140f767d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_FlightTakeOffHandler {
 class Actor;
 class BSFixedString;
@@ -24639,7 +24639,7 @@ AutoRegisterFactory<BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Acto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_FlightTakeOffHandler
 
-// @f4 0x140f76820
+// @f4 0x140f76820  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_GetUpEndHandler {
 class Actor;
 class BSFixedString;
@@ -24694,7 +24694,7 @@ AutoRegisterFactory<BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_GetUpEndHandler
 
-// @f4 0x140f76870
+// @f4 0x140f76870  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_GetUpStartHandler {
 class Actor;
 class BSFixedString;
@@ -24749,7 +24749,7 @@ AutoRegisterFactory<BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_GetUpStartHandler
 
-// @f4 0x140f768c0
+// @f4 0x140f768c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_GunDownStateChangeHandler {
 class Actor;
 class BSFixedString;
@@ -24804,7 +24804,7 @@ AutoRegisterFactory<BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_GunDownStateChangeHandler
 
-// @f4 0x140f76910
+// @f4 0x140f76910  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HeadTrackingOffHandler {
 class Actor;
 class BSFixedString;
@@ -24859,7 +24859,7 @@ AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Ac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingOffHandler
 
-// @f4 0x140f76960
+// @f4 0x140f76960  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HeadTrackingOnHandler {
 class Actor;
 class BSFixedString;
@@ -24914,7 +24914,7 @@ AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingOnHandler
 
-// @f4 0x140f769b0
+// @f4 0x140f769b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOffHandler {
 class Actor;
 class BSFixedString;
@@ -24969,7 +24969,7 @@ AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFu
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOffHandler
 
-// @f4 0x140f76a00
+// @f4 0x140f76a00  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOnHandler {
 class Actor;
 class BSFixedString;
@@ -25024,7 +25024,7 @@ AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFun
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HeadTrackingRotationOnHandler
 
-// @f4 0x140f76a50
+// @f4 0x140f76a50  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HitFrameHandler {
 class Actor;
 class BSFixedString;
@@ -25079,7 +25079,7 @@ AutoRegisterFactory<BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HitFrameHandler
 
-// @f4 0x140f76aa0
+// @f4 0x140f76aa0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_HolotapeLoadedHandler {
 class Actor;
 class BSFixedString;
@@ -25134,7 +25134,7 @@ AutoRegisterFactory<BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Act
 }
 }   // namespace ns_AutoRegisterFactory_ctor_HolotapeLoadedHandler
 
-// @f4 0x140f76af0
+// @f4 0x140f76af0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_IdleDialogueEnterHandler {
 class Actor;
 class BSFixedString;
@@ -25189,7 +25189,7 @@ AutoRegisterFactory<BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<
 }
 }   // namespace ns_AutoRegisterFactory_ctor_IdleDialogueEnterHandler
 
-// @f4 0x140f76b40
+// @f4 0x140f76b40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_IdleDialogueExitHandler {
 class Actor;
 class BSFixedString;
@@ -25244,7 +25244,7 @@ AutoRegisterFactory<BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_IdleDialogueExitHandler
 
-// @f4 0x140f76b90
+// @f4 0x140f76b90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_IdleFlavorHandler {
 class Actor;
 class BSFixedString;
@@ -25299,7 +25299,7 @@ AutoRegisterFactory<BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_IdleFlavorHandler
 
-// @f4 0x140f76be0
+// @f4 0x140f76be0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_InterruptCastHandler {
 class Actor;
 class BSFixedString;
@@ -25354,7 +25354,7 @@ AutoRegisterFactory<BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Acto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_InterruptCastHandler
 
-// @f4 0x140f76c30
+// @f4 0x140f76c30  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_JumpAnimEventHandler {
 class Actor;
 class BSFixedString;
@@ -25409,7 +25409,7 @@ AutoRegisterFactory<BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Acto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_JumpAnimEventHandler
 
-// @f4 0x140f76c80
+// @f4 0x140f76c80  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_KillActorHandler {
 class Actor;
 class BSFixedString;

@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1414fea90
+// @f4 0x1414fea90  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:109
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkFinishLoadedObjectFlag {
 
 class hknpShape
@@ -62,7 +62,7 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(hkFinishLoadedObj
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1414fead0
+// @f4 0x1414fead0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:116
 namespace ns_hknpCompressedHeightFieldShape_calcSize {
 struct hknpCompressedHeightFieldShape
 {
@@ -75,7 +75,7 @@ int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_calcSize()
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_calcSize
 
-// @f4 0x1414feae0
+// @f4 0x1414feae0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.inl:21
 namespace ns_hknpCompressedHeightFieldShape_getHeightAt {
 // Minimal view of the compressed height-field shape: only the fields read here.
 typedef struct {
@@ -108,7 +108,7 @@ float hknpCompressedHeightFieldShape_getHeightAt(
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getHeightAt
 
-// @f4 0x1414feb50
+// @f4 0x1414feb50  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.inl:35
 namespace ns_hknpCompressedHeightFieldShape_getShapeTagAt {
 // src: PC_PDB_2019 0x1414feb50
 
@@ -147,7 +147,7 @@ unsigned short hknpCompressedHeightFieldShape_getShapeTagAt(
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getShapeTagAt
 
-// @f4 0x1414febb0
+// @f4 0x1414febb0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -159,7 +159,7 @@ unsigned short* hkMemoryAllocator_bufAlloc_unsigned_short(hkMemoryAllocator* obj
     return (unsigned short*)result;
 }
 
-// @f4 0x1414fec60
+// @f4 0x1414fec60  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.inl:15
 namespace ns_hknpCompositeShape_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1414fec60
 
@@ -197,7 +197,7 @@ hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpCompositeShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1414fec90
+// @f4 0x1414fec90  Havok/physics/physics/collide/shape/composite/heightfield/hknpHeightFieldShape.h:83
 namespace ns_hknpHeightFieldShape_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1414fec90
 
@@ -282,7 +282,7 @@ void hknpCompressedHeightFieldShape_dtor(hknpCompressedHeightFieldShape* apArg1)
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_dtor
 
-// @f4 0x1414feda0
+// @f4 0x1414feda0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -297,7 +297,7 @@ void hknpCompressedHeightFieldShape_operator_delete(GameObject* object, uint64_t
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1414fedf0
+// @f4 0x1414fedf0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator
 {
@@ -383,7 +383,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_scalar_deleting_dtor
 
-// @f4 0x1414fef20
+// @f4 0x1414fef20  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_unsigned_short_setSize_hknpCompressedHeightFieldShape {
 struct Elem {
     uint8_t unk00[2];
@@ -410,7 +410,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_unsigned_short_setSize_hknpCompressedHeightFieldShape
 
-// @f4 0x1414fefd0
+// @f4 0x1414fefd0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_unsigned_short_copyFromArray {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -605,7 +605,7 @@ hkArrayBase<unsigned short>& hkArrayBase<unsigned short>::copyFromArray(hkMemory
 }
 }   // namespace ns_hkArrayBase_unsigned_short_copyFromArray
 
-// @f4 0x1414ff0a0
+// @f4 0x1414ff0a0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.inl:48
 namespace ns_hknpCompressedHeightFieldShape_getQuadInfoAt {
 class hknpCompressedHeightFieldShape {
 public:
@@ -653,7 +653,7 @@ void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* hei
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getQuadInfoAt
 
-// @f4 0x1414ff2d0
+// @f4 0x1414ff2d0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.h:57
 namespace ns_hknpCompressedHeightFieldShape_getType {
 struct hknpCompressedHeightFieldShape
 {
@@ -666,7 +666,7 @@ int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_getType()
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getType
 
-// @f4 0x1414ff2e0
+// @f4 0x1414ff2e0  Havok/common/base/container/array/hkarray.inl:59
 // src: reasoned layout: a count at +8
 struct Counted {
     void* unk00;  // 00
@@ -680,7 +680,7 @@ bool* hkArrayBase_unsigned_short_isEmpty(const Counted* object, bool* result)
     return result;
 }
 
-// @f4 0x1414ff2f0
+// @f4 0x1414ff2f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpCompressedHeightFieldShape {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;

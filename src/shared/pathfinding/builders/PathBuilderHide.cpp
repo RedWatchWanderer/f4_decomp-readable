@@ -7,7 +7,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestHide.h"
 
-// @f4 0x1407a4cd0
+// @f4 0x1407a4cd0  bspathfinding/BSPathfind.h:553
 class PathBuilderHide
 {
 public:
@@ -78,7 +78,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestHide(Pol
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestHide
 
-// @f4 0x142a66d50
+// @f4 0x142a66d50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderHide {
 extern float DEG_1_PathBuilderHide;
 extern float DEG_15_PathBuilderHide;
@@ -90,7 +90,7 @@ void init_DEG_15_PathBuilderHide()
 }
 }   // namespace ns_init_DEG_15_PathBuilderHide
 
-// @f4 0x142a66d70
+// @f4 0x142a66d70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathBuilderHide {
 extern float DEG_TO_RAD_PathBuilderHide;
 extern float DEG_1_PathBuilderHide;
@@ -101,7 +101,7 @@ void init_DEG_1_PathBuilderHide()
 }
 }   // namespace ns_init_DEG_1_PathBuilderHide
 
-// @f4 0x142a66d90
+// @f4 0x142a66d90  shared/pathfinding/builders/PathBuilderHide.cpp:37
 namespace ns_init_PathBuilderHide_autoRegisterPathBuilderHidePath {
 extern char PathBuilderHide_autoRegisterPathBuilderHidePath;
 int PathingRequestHide_GetClassType();
@@ -116,7 +116,7 @@ void init_PathBuilderHide_autoRegisterPathBuilderHidePath()
 }
 }   // namespace ns_init_PathBuilderHide_autoRegisterPathBuilderHidePath
 
-// @f4 0x142a66dc0
+// @f4 0x142a66dc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderHide {
 extern float DEG_15_PathBuilderHide;
 extern float fMaxAngleToConsiderForwardC_PathBuilderHide;
@@ -127,7 +127,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderHide()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderHide
 
-// @f4 0x142a66de0
+// @f4 0x142a66de0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderHide {
 extern float DEG_1_PathBuilderHide;
 extern float fSmallAngleS_PathBuilderHide;
@@ -138,7 +138,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderHide()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderHide
 
-// @f4 0x142a66e00
+// @f4 0x142a66e00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderHide {
 extern float DEG_1_PathBuilderHide;
 extern float fSmallAngleSpeedS_PathBuilderHide;

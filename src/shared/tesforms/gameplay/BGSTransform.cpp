@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include "shared/IFormFactory.h"
 
-// @f4 0x1402e0990
+// @f4 0x1402e0990  shared/tesforms/gameplay/BGSTransform.cpp:25
 namespace ns_BGSTransform_ctor {
 extern "C" {
 extern const unsigned char BGSTransform_vftable[];
@@ -56,7 +56,7 @@ BGSTransform::BGSTransform()   // src: PDB 1.10.155
 }
 }   // namespace ns_BGSTransform_ctor
 
-// @f4 0x1402e0a30
+// @f4 0x1402e0a30  shared/tesforms/gameplay/BGSTransform.cpp:32
 namespace ns_BGSTransform_InitializeData {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -100,7 +100,7 @@ void BGSTransform_InitializeData(BGSTransform* object)
 }
 }   // namespace ns_BGSTransform_InitializeData
 
-// @f4 0x1402e0db0
+// @f4 0x1402e0db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTransform_lambda_ae0c2dea_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -116,7 +116,7 @@ bool BGSTransform_lambda_ae0c2dea_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSTransform_lambda_ae0c2dea_operator_call
 
-// @f4 0x1402e0e40
+// @f4 0x1402e0e40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -126,7 +126,7 @@ bool BGSTransform_lambda_ba6c15d3_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x1402e0e60
+// @f4 0x1402e0e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTransform_lambda_ba6c15d3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -139,7 +139,7 @@ bool BGSTransform_lambda_ba6c15d3_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSTransform_lambda_ba6c15d3_helper_func_cdecl
 
-// @f4 0x1402e0ea0
+// @f4 0x1402e0ea0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSTransform_7_ctor {
 class BGSTransform;
 
@@ -164,7 +164,7 @@ ConcreteFormFactory<BGSTransform, 7>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSTransform_7_ctor
 
-// @f4 0x1402e0f80
+// @f4 0x1402e0f80  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSTransform_7_dtor {
 class BGSTransform;
 
@@ -287,7 +287,7 @@ void* BGSTransform_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1402e1130
+// @f4 0x1402e1130  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSTransform_7_Create {
 class MemoryManager;
 class BGSTransform;
@@ -326,7 +326,7 @@ BGSTransform* ConcreteFormFactory<BGSTransform, static_cast<ENUM_FORM_ID>(7)>::D
 }
 }   // namespace ns_ConcreteFormFactory_BGSTransform_7_Create
 
-// @f4 0x1402e1180
+// @f4 0x1402e1180  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -336,7 +336,7 @@ ENUM_FORM_ID GetBGSTransformFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x7);
 }
 
-// @f4 0x1402e1190
+// @f4 0x1402e1190  shared/formcomponents/TESForm.h:215
 struct Object
 {
     uint8_t unk00[0x8];
@@ -349,7 +349,7 @@ uint64_t ConcreteFormFactory_BGSTransform_7_GetFormName(const Object* object)
     return object->value;
 }
 
-// @f4 0x1402e11a0
+// @f4 0x1402e11a0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -361,7 +361,7 @@ OBJECT_CATEGORY_TYPE GetBGSTransformFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectCategory
 
-// @f4 0x1402e11b0
+// @f4 0x1402e11b0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -371,7 +371,7 @@ void* ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName(UnkObject* se
     return self->unk08;
 }
 
-// @f4 0x1402e11c0
+// @f4 0x1402e11c0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -381,7 +381,7 @@ OBJECT_TYPE GetBGSTransformFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x70);
 }
 
-// @f4 0x1429c0e40
+// @f4 0x1429c0e40  shared/tesforms/gameplay/BGSTransform.cpp:20
 extern void* sTransformFactory;
 extern void* ConcreteObjectFormFactory_BGSTransform_7_112_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

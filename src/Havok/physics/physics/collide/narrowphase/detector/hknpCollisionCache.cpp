@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1418ecda0
+// @f4 0x1418ecda0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.cpp:71
 namespace ns_hknpCollisionCache_destructAndKillJacobian {
 class hknpThreadSafetyCheck {
 public:
@@ -162,7 +162,7 @@ void hknpCollisionCache::destructAndKillJacobian(const hknpSimulationThreadConte
 }
 }   // namespace ns_hknpCollisionCache_destructAndKillJacobian
 
-// @f4 0x1418ecf80
+// @f4 0x1418ecf80  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.cpp:27
 namespace ns_hknpCollisionShapeKeyArrayCache_construct {
 namespace hkBlockStreamBase
 {

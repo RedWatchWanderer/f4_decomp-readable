@@ -30,7 +30,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413e73d0
+// @f4 0x1413e73d0  game/script/bindings/BGSSpellItemBindings.cpp:113
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_CastFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -234,7 +234,7 @@ BSScript::Variable GameScript::CastFunctor::operator()()
 }   // namespace ns_GameScript_CastFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413e75b0
+// @f4 0x1413e75b0  game/script/bindings/BGSSpellItemBindings.cpp:130
 namespace ns_GameScript_CastFunctor_SaveImpl {
 
 // src: PC_PDB_2019 (NiRefObject)
@@ -391,7 +391,7 @@ bool CastFunctor::SaveImpl(BSStorage& arStorage) const
 } // namespace GameScript
 }   // namespace ns_GameScript_CastFunctor_SaveImpl
 
-// @f4 0x1413e77f0
+// @f4 0x1413e77f0  game/script/bindings/BGSSpellItemBindings.cpp:203
 namespace ns_GameScript_latentMem_Spell_Cast {
 // GameScript::(anonymous)::latentMem_Spell_Cast (0x1413e77f0): Spell.Cast queues a cast functor for the render-safe
 // point; the script waits on it.
@@ -532,7 +532,7 @@ namespace GameScript
 bool (*const kSpellCastNative)(BSScript::IVirtualMachine*, unsigned int, SpellItem*, TESObjectREFR*, TESObjectREFR*) = &GameScript::latentMem_Spell_Cast;
 }   // namespace ns_GameScript_latentMem_Spell_Cast
 
-// @f4 0x1413e8150
+// @f4 0x1413e8150  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413e8150
 
@@ -802,7 +802,7 @@ template NativeFunction2<SpellItem, bool, TESObjectREFR*, TESObjectREFR*>::Nativ
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor
 
-// @f4 0x1413e82e0
+// @f4 0x1413e82e0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_SpellItem {
 // src: PC_PDB_2019 0x1413e82e0
 
@@ -1076,7 +1076,7 @@ template NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjectREFR*
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_SpellItem
 
-// @f4 0x1413e8ae0
+// @f4 0x1413e8ae0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem {
 // src: PC_PDB_2019 0x1413e8ae0
 

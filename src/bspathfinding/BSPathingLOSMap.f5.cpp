@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "types/BSGeometryConstructor.h"
 
-// @f4 0x14251ff30
+// @f4 0x14251ff30  bspathfinding/BSPathingLOSMap.cpp:171
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS

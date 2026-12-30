@@ -15,7 +15,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 
-// @f4 0x142546f70
+// @f4 0x142546f70  bspathfinding/MovementHandlerAgentAngleGain.cpp:74
 namespace ns_MovementHandlerAgentAngleGain_ctor {
 extern void* MovementHandlerAgentAngleGain_vftable_MovementAgent[];
 extern void* MovementHandlerAgentAngleGain_vftable_IMovementHandlerAgent[];
@@ -30,7 +30,7 @@ void** MovementHandlerAgentAngleGain_ctor(void** apThis)
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_ctor
 
-// @f4 0x142546fb0
+// @f4 0x142546fb0  bspathfinding/MovementHandlerAgentAngleGain.cpp:81
 namespace ns_MovementHandlerAgentAngleGain_GetAgentType {
 // MovementHandlerAgentAngleGain: returns the lazily created "Angle Gain" handler name.
 // src: RTTI, virtual function slot 1.
@@ -60,7 +60,7 @@ BSFixedString& MovementHandlerAgentAngleGain()
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_GetAgentType
 
-// @f4 0x142547010
+// @f4 0x142547010  bspathfinding/MovementHandlerAgentAngleGain.cpp:89
 namespace ns_MovementHandlerAgentAngleGain_QClassAgentType {
 extern int S4_MovementHandlerAgentAngleGain;
 extern unsigned char typeString_MovementHandlerAgentAngleGain[];
@@ -80,17 +80,17 @@ void* MovementHandlerAgentAngleGain_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_QClassAgentType
 
-// @f4 0x142547070
+// @f4 0x142547070  bspathfinding/MovementHandlerAgentAngleGain.cpp:98
 unsigned char MovementHandlerAgentAngleGain_GetAgentSaveType()
 {
     return 3;
 }
 
-// @f4 0x142547080
+// @f4 0x142547080  bspathfinding/MovementHandlerAgentAngleGain.cpp:106
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentAngleGain_QClassAgentSaveType() { return 3; }
 
-// @f4 0x1425473b0
+// @f4 0x1425473b0  bspathfinding/MovementHandlerAgentAngleGain.cpp:204
 namespace ns_MovementHandlerAgentAngleGain_UpdateLargeDelta {
 class MovementHandlerAgentAngleGain;
 
@@ -99,7 +99,7 @@ void MovementHandlerAgentAngleGain_UpdateLargeDelta(MovementHandlerAgentAngleGai
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_UpdateLargeDelta
 
-// @f4 0x142547680
+// @f4 0x142547680  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAngleGain {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -168,7 +168,7 @@ AutoRegisterCreator<MovementHandlerAgentAngleGain, BSTCreateFactoryManager<BSFix
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAngleGain
 
-// @f4 0x1425476d0
+// @f4 0x1425476d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleGain {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -220,7 +220,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAngleGain, MovementAge
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleGain
 
-// @f4 0x142547720
+// @f4 0x142547720  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentAngleGain;
@@ -395,7 +395,7 @@ void* MovementHandlerAgentAngleGain_scalar_deleting_dtor(void* apArg1, int apArg
 }
 }   // namespace ns_MovementHandlerAgentAngleGain_scalar_deleting_dtor
 
-// @f4 0x1425479a0
+// @f4 0x1425479a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -434,7 +434,7 @@ MovementHandlerAgentAngleGain* CreateMovementHandlerAgentAngleGain()
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Create
 
-// @f4 0x142547a10
+// @f4 0x142547a10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -448,7 +448,7 @@ void BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Destroy(void*
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3dec0
+// @f4 0x142b3dec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float real_41700000;
@@ -460,7 +460,7 @@ void init_DEG_15_MovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentAngleGain
 
-// @f4 0x142b3dee0
+// @f4 0x142b3dee0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float real_43340000;
@@ -472,7 +472,7 @@ void init_DEG_180_MovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_DEG_180_MovementHandlerAgentAngleGain
 
-// @f4 0x142b3df00
+// @f4 0x142b3df00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentAngleGain {
 extern float DEG_TO_RAD_MovementHandlerAgentAngleGain;
 extern float DEG_1_MovementHandlerAgentAngleGain;
@@ -483,7 +483,7 @@ void init_DEG_1_MovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentAngleGain
 
-// @f4 0x142b3df20
+// @f4 0x142b3df20  bscore/bscoremath.h:58
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float real_43b40000;
 extern float DEG_360_MovementHandlerAgentAngleGain;
@@ -493,7 +493,7 @@ void init_DEG_360_MovementHandlerAgentAngleGain()
 	DEG_360_MovementHandlerAgentAngleGain = real_43b40000 * DEG_1_MovementHandlerAgentAngleGain;
 }
 
-// @f4 0x142b3df40
+// @f4 0x142b3df40  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float real_42b40000;
@@ -505,7 +505,7 @@ void init_DEG_90_MovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_DEG_90_MovementHandlerAgentAngleGain
 
-// @f4 0x142b3df60
+// @f4 0x142b3df60  bspathfinding/MovementHandlerAgentAngleGain.cpp:21
 namespace ns_init_autoRegisterMovementHandlerAgentAngleGain {
 extern "C" char typeString_MovementHandlerAgentAngleGain;
 extern "C" unsigned int S4_MovementHandlerAgentAngleGain;
@@ -558,7 +558,7 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_autoRegisterMovementHandlerAgentAngleGain
 
-// @f4 0x142b3e160
+// @f4 0x142b3e160  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAngleGain {
 extern float DEG_15_MovementHandlerAgentAngleGain;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentAngleGain;
@@ -569,7 +569,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAng
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAngleGain
 
-// @f4 0x142b3e180
+// @f4 0x142b3e180  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float fSmallAngleS_MovementHandlerAgentAngleGain;
 
@@ -578,7 +578,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAngleGain()
     fSmallAngleS_MovementHandlerAgentAngleGain = DEG_1_MovementHandlerAgentAngleGain;
 }
 
-// @f4 0x142b3e1a0
+// @f4 0x142b3e1a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAngleGain {
 extern float DEG_1_MovementHandlerAgentAngleGain;
 extern float fSmallAngleSpeedS_MovementHandlerAgentAngleGain;

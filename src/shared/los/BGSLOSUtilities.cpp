@@ -14,7 +14,7 @@
 #include "types/BSGeometryConstructor.h"
 #include "types/BGSLOSData.h"
 
-// @f4 0x1407fde70
+// @f4 0x1407fde70  shared/los/BGSLOSUtilities.cpp:21
 
 // src: PC_PDB_2019 0x1407fde70
 void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value) {
@@ -27,7 +27,7 @@ void BGSLOSUtilities::SetBit(unsigned char* bits, unsigned int index, bool value
     }
 }
 
-// @f4 0x1407fdea0
+// @f4 0x1407fdea0  shared/los/BGSLOSUtilities.cpp:37
 // name: bit test in byte array
 
 // src: reasoned name (tests bit `index` of a byte array)
@@ -36,7 +36,7 @@ bool IsBitSet(const uint8_t* bits, uint32_t index)
     return (bits[index >> 3] & (1 << (index & 7))) != 0;
 }
 
-// @f4 0x1407fded0
+// @f4 0x1407fded0  shared/los/BGSLOSUtilities.cpp:49
 struct Object;
 
 struct Object
@@ -59,7 +59,7 @@ unsigned short BGSLOSUtilities_CalculateCellIndex(Object* apThis)
 	return 0xffff;
 }
 
-// @f4 0x1407fdf00
+// @f4 0x1407fdf00  shared/los/BGSLOSUtilities.cpp:64
 namespace ns_BGSLOSUtilities_GetFullLOSData {
 // src: PC_PDB_2019 0x1407fdf00 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

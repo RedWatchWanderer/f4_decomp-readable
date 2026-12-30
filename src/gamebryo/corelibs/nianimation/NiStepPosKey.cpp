@@ -11,7 +11,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiStepPosKey.h"
 
-// @f4 0x141c512f0
+// @f4 0x141c512f0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:20
 
 typedef void (*HandlerFunction)();
 
@@ -66,7 +66,7 @@ int NiStepPosKey::RegisterLoader()
 }
 
 
-// @f4 0x141c513c0
+// @f4 0x141c513c0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:25
 namespace ns_NiStepPosKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_curves[];
 extern char NiStepPosKey_ComputeMaxCurvature_address[];
@@ -95,7 +95,7 @@ void NiStepPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int
 }
 }   // namespace ns_NiStepPosKey_RegisterSupportedFunctions
 
-// @f4 0x141c51550
+// @f4 0x141c51550  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:155
 namespace ns_NiStepPosKey_SaveToStream {
 struct NiAnimationKey
 {
@@ -120,7 +120,7 @@ void NiStepPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t ui
 }
 }   // namespace ns_NiStepPosKey_SaveToStream
 
-// @f4 0x141c515b0
+// @f4 0x141c515b0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:43
 // Same code as 0x141d28110 (matched). Original name unknown.
 
 struct FourU32 {
@@ -137,7 +137,7 @@ void NiStepPosKey_Copy(FourU32* dst, const FourU32* src) {
     dst->d = src->d;
 }
 
-// @f4 0x141c51670
+// @f4 0x141c51670  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:57
 
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
@@ -159,14 +159,14 @@ void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
 }
 
 
-// @f4 0x141c518a0
+// @f4 0x141c518a0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:36
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiStepPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
-// @f4 0x141c518f0
+// @f4 0x141c518f0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:75
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiStepPosKey_InterpolateD1 {
@@ -193,7 +193,7 @@ void NiStepPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c51930
+// @f4 0x141c51930  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:86
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -205,7 +205,7 @@ void NiStepPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*sta
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c51970
+// @f4 0x141c51970  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:20
 namespace ns_NiStepPosKeyautoloader_ctor {
 struct NiStepPosKeyautoloader;
 extern int NiStepPosKeyautoloaderresult;
@@ -251,7 +251,7 @@ void* NiStepPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 }   // namespace ns_NiStepPosKey_vector_deleting_dtor
 
-// @f4 0x141c51a30
+// @f4 0x141c51a30  gamebryo/corelibs/nianimation/NiStepPosKey.inl:28
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPosKey_Equal();
 
@@ -261,14 +261,14 @@ void NiStepPosKey_Equal(void)
     return;
 }
 
-// @f4 0x141c51a40
+// @f4 0x141c51a40  gamebryo/corelibs/nianimation/NiStepPosKey.inl:34
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiStepPosKey_FillDerivedVals()
 {
 }
 
-// @f4 0x142af2190
+// @f4 0x142af2190  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:20
 extern uint32_t NiStepPosKeyautoloaderresult;
 uint32_t NiStepPosKey_RegisterLoader();
 

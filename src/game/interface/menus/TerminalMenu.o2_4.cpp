@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140bcdb50
+// @f4 0x140bcdb50  game/interface/menus/TerminalMenu.cpp:1101
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 // src: PC_PDB_2019 0x140bcdb50 (function name and its parameter)
 // src: PDB 1.10.155 (namespace HackingGame, enumeration DIRECTION_VAL, struct WordMapping; class, struct, member and layout names of the stand-in types)

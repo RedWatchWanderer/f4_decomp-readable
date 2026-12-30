@@ -49,7 +49,7 @@
 #include "types/TESFullName.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140335c80
+// @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool TESObjectBOOK_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectBOOK_lambda_3917b636_operator_call
 
-// @f4 0x140335cd0
+// @f4 0x140335cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -85,7 +85,7 @@ bool TESObjectBOOK_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectBOOK_lambda_4b841932_operator_call
 
-// @f4 0x140335d20
+// @f4 0x140335d20  shared/tesforms/objects/TESObjectBOOK.cpp:86
 namespace ns_BooksRead_RegisterSink {
 struct Object;
 struct Owner;
@@ -99,7 +99,7 @@ void BooksRead_RegisterSink(Object* apSink)
 }
 }   // namespace ns_BooksRead_RegisterSink
 
-// @f4 0x140335d50
+// @f4 0x140335d50  shared/tesforms/objects/TESObjectBOOK.cpp:91
 namespace ns_BooksRead_UnregisterSink {
 struct Object;
 struct Owner;
@@ -113,7 +113,7 @@ void BooksRead_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_BooksRead_UnregisterSink
 
-// @f4 0x140335d80
+// @f4 0x140335d80  shared/tesforms/objects/TESObjectBOOK.cpp:561
 namespace ns_OBJ_BOOK_LoadFrom {
 struct OBJ_BOOK {
     uint8_t cFlags;
@@ -189,7 +189,7 @@ extern "C" void OBJ_BOOK_LoadFrom(OBJ_BOOK* self, ScrapStreamer* arStreamer)
 }
 }   // namespace ns_OBJ_BOOK_LoadFrom
 
-// @f4 0x140335e80
+// @f4 0x140335e80  shared/tesforms/objects/TESObjectBOOK.cpp:104
 namespace ns_TESObjectBOOK_ctor {
 extern void* TESFullName_vftable[];
 extern void* TESObjectBOOK_vftable_TESBoundObject[];
@@ -310,7 +310,7 @@ TESObjectBOOK* TESObjectBOOK::TESObjectBOOK_ctor()
 }
 }   // namespace ns_TESObjectBOOK_ctor
 
-// @f4 0x140336050
+// @f4 0x140336050  shared/tesforms/objects/TESObjectBOOK.cpp:113
 namespace ns_TESObjectBOOK_dtor {
 struct ActorValueInfo;
 struct BGSLocalizedString;
@@ -600,7 +600,7 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
 }
 }   // namespace ns_TESObjectBOOK_dtor
 
-// @f4 0x1403361e0
+// @f4 0x1403361e0  shared/tesforms/objects/TESObjectBOOK.cpp:119
 namespace ns_TESObjectBOOK_InitializeData {
 // Sets a book form's data to its defaults: empty book data and no inventory model, then the form's own defaults.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -637,7 +637,7 @@ void TESObjectBOOK::InitializeData()
 }
 }   // namespace ns_TESObjectBOOK_InitializeData
 
-// @f4 0x140336210
+// @f4 0x140336210  shared/tesforms/objects/TESObjectBOOK.cpp:130
 namespace ns_TESObjectBOOK_ClearData {
 void TESForm_ClearData();
 
@@ -648,7 +648,7 @@ void TESObjectBOOK_ClearData(void)
 }
 }   // namespace ns_TESObjectBOOK_ClearData
 
-// @f4 0x140336220
+// @f4 0x140336220  shared/tesforms/objects/TESObjectBOOK.cpp:196
 namespace ns_TESObjectBOOK_Load {
 // src: RTTI (TESObjectBOOK, virtual slot 9). Loads a book record from the
 // plugin file: reads every chunk into the form's parts.
@@ -939,7 +939,7 @@ bool TESObjectBOOK::Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectBOOK_Load
 
-// @f4 0x140336790
+// @f4 0x140336790  shared/tesforms/objects/TESObjectBOOK.cpp:136
 namespace ns_TESObjectBOOK_InitItemImpl {
 // src: RTTI
 class TESForm { public: virtual ~TESForm(); unsigned f8,fc,flags,f14; bool IsDeleted()const{return (flags>>3)&1;} void* GetFile(int); void TESForm_SetInitialized(bool); };
@@ -964,7 +964,7 @@ void TESObjectBOOK::TESObjectBOOK_InitItemImpl() {
 }
 }   // namespace ns_TESObjectBOOK_InitItemImpl
 
-// @f4 0x140336900
+// @f4 0x140336900  shared/tesforms/objects/TESObjectBOOK.cpp:554
 namespace ns_TESObjectBOOK_GetDefaultKeyword {
 // TESObjectBOOK_GetDefaultKeyword: the pointer at +0x760 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
@@ -1216,7 +1216,7 @@ void* TESObjectBOOK_GetDefaultKeyword()
 }
 }   // namespace ns_TESObjectBOOK_GetDefaultKeyword
 
-// @f4 0x140336940
+// @f4 0x140336940  shared/tesforms/objects/TESObjectBOOK.cpp:302
 namespace ns_TESObjectBOOK_SetActorValueToAdvance {
 class ActorValueInfo;
 void OBJ_BOOK_SetFlag(void* self, int index, void* arg);
@@ -1248,7 +1248,7 @@ void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* apVal)
 }
 }   // namespace ns_TESObjectBOOK_SetActorValueToAdvance
 
-// @f4 0x1403369e0
+// @f4 0x1403369e0  shared/tesforms/objects/TESObjectBOOK.cpp:327
 namespace ns_TESObjectBOOK_SetTeaches {
 // addr: 0x1403369e0
 // src: reasoned from PC_PDB_2019 0x1403369e0 (TESObjectBOOK::SetTeaches)
@@ -1288,7 +1288,7 @@ void TESObjectBOOK::SetTeaches(SpellItem* apSpell) {
 }
 }   // namespace ns_TESObjectBOOK_SetTeaches
 
-// @f4 0x140336a80
+// @f4 0x140336a80  shared/tesforms/objects/TESObjectBOOK.cpp:355
 namespace ns_TESObjectBOOK_SetPerkToAdd {
 class BGSPerk;
 void OBJ_BOOK_SetFlag(void*,unsigned int,unsigned int);
@@ -1328,7 +1328,7 @@ void TESObjectBOOK::SetPerkToAdd(BGSPerk* apPerk)
 }
 }   // namespace ns_TESObjectBOOK_SetPerkToAdd
 
-// @f4 0x140336b00
+// @f4 0x140336b00  shared/tesforms/objects/TESObjectBOOK.cpp:374
 namespace ns_TESObjectBOOK_Activate {
 class TESForm;
 class TESBoundObject;
@@ -1441,7 +1441,7 @@ bool TESObjectBOOK::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAc
 }
 }   // namespace ns_TESObjectBOOK_Activate
 
-// @f4 0x140336e00
+// @f4 0x140336e00  shared/tesforms/objects/TESObjectBOOK.cpp:419
 namespace ns_TESObjectBOOK_GetActivateText {
 // The object whose flags choose the log label.  src: reasoned name
 struct TESObjectBOOK
@@ -1489,7 +1489,7 @@ bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* apItemAct
 }
 }   // namespace ns_TESObjectBOOK_GetActivateText
 
-// @f4 0x140337140
+// @f4 0x140337140  shared/tesforms/objects/TESObjectBOOK.cpp:530
 uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
@@ -1516,7 +1516,7 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     }
 }
 
-// @f4 0x1403371b0
+// @f4 0x1403371b0  shared/tesforms/objects/TESObjectBOOK.cpp:541
 namespace ns_TESObjectBOOK_LoadGame {
 
 
@@ -1556,7 +1556,7 @@ void __fastcall TESObjectBOOK::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer)
 }
 }   // namespace ns_TESObjectBOOK_LoadGame
 
-// @f4 0x140337210
+// @f4 0x140337210  shared/tesforms/objects/TESObjectBOOK.cpp:61
 namespace ns_GetComponentsBOOK {
 class TESBoundObject : public TESForm
 {
@@ -1609,7 +1609,7 @@ BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 }
 }   // namespace ns_GetComponentsBOOK
 
-// @f4 0x140337230
+// @f4 0x140337230  shared/tesforms/objects/TESObjectBOOK.cpp:79
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BooksRead_QEventSource {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1678,7 +1678,7 @@ EventSourceState* BooksRead_QEventSource()
 }   // namespace ns_BooksRead_QEventSource
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1403372d0
+// @f4 0x1403372d0  shared/tesforms/objects/TESObjectBOOK.cpp:96
 namespace ns_BooksRead_NotifyOfBookRead {
 struct Event {
   void *pBook;
@@ -1696,7 +1696,7 @@ void DispatchObjectFlagRequest(void *apBook, bool abAdvancedActorValue, bool abA
 }
 }   // namespace ns_BooksRead_NotifyOfBookRead
 
-// @f4 0x140337320
+// @f4 0x140337320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_f4ae87c7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1712,7 +1712,7 @@ bool TESObjectBOOK_lambda_f4ae87c7_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectBOOK_lambda_f4ae87c7_operator_call
 
-// @f4 0x1403373a0
+// @f4 0x1403373a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_00645511_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1728,7 +1728,7 @@ bool TESObjectBOOK_lambda_00645511_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectBOOK_lambda_00645511_operator_call
 
-// @f4 0x140337420
+// @f4 0x140337420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_0ce8b929_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1744,7 +1744,7 @@ bool TESObjectBOOK_lambda_0ce8b929_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectBOOK_lambda_0ce8b929_operator_call
 
-// @f4 0x1403374b0
+// @f4 0x1403374b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_9b236f73_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1756,7 +1756,7 @@ bool TESObjectBOOK_lambda_9b236f73_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectBOOK_lambda_9b236f73_operator_call
 
-// @f4 0x1403374d0
+// @f4 0x1403374d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_9b236f73_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1769,7 +1769,7 @@ bool TESObjectBOOK_lambda_9b236f73_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectBOOK_lambda_9b236f73_helper_func_cdecl
 
-// @f4 0x140337500
+// @f4 0x140337500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_386c627b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1789,7 +1789,7 @@ bool TESObjectBOOK_lambda_386c627b_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectBOOK_lambda_386c627b_operator_call
 
-// @f4 0x140337550
+// @f4 0x140337550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_386c627b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1809,7 +1809,7 @@ bool TESObjectBOOK_lambda_386c627b_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectBOOK_lambda_386c627b_helper_func_cdecl
 
-// @f4 0x1403375d0
+// @f4 0x1403375d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_e5f42288_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1829,7 +1829,7 @@ bool TESObjectBOOK_lambda_e5f42288_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectBOOK_lambda_e5f42288_operator_call
 
-// @f4 0x140337620
+// @f4 0x140337620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectBOOK_lambda_e5f42288_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1849,7 +1849,7 @@ bool TESObjectBOOK_lambda_e5f42288_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectBOOK_lambda_e5f42288_helper_func_cdecl
 
-// @f4 0x1403376b0
+// @f4 0x1403376b0  bscore/bstarrayalg.h:197
 namespace ns_Find_BooksRead_Event_ArrayEqualFunctor {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -1876,7 +1876,7 @@ uint32_t Find_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrAr
 }
 }   // namespace ns_Find_BooksRead_Event_ArrayEqualFunctor
 
-// @f4 0x140337700
+// @f4 0x140337700  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BooksRead_Event {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -1898,7 +1898,7 @@ uint32_t Find_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray& 
 }
 }   // namespace ns_Find_BSTEventSink_BooksRead_Event
 
-// @f4 0x1403377d0
+// @f4 0x1403377d0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_OLD_DATA {
 struct RecordBuffer
 {
@@ -2056,7 +2056,7 @@ bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* aStruc
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_OLD_DATA
 
-// @f4 0x1403378b0
+// @f4 0x1403378b0  shared/fileio/TESFile.h:600
 namespace ns_TESFile_GetChunkFormID_BGSMessage {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
@@ -2071,7 +2071,7 @@ extern "C" bool TESFile_GetChunkFormID_BGSMessage(void* self, uint64_t* arpFormP
 }
 }   // namespace ns_TESFile_GetChunkFormID_BGSMessage
 
-// @f4 0x140337920
+// @f4 0x140337920  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectSTAT_DEFINED")
 namespace ns_TESForm_InitItemTT_TESObjectSTAT {
@@ -2110,7 +2110,7 @@ bool TESForm_InitItemTT_TESObjectSTAT(FormReference<TESObjectSTAT>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectSTAT_DEFINED")
 
-// @f4 0x1403379a0
+// @f4 0x1403379a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BooksRead_Event_ArrayEqualFunctor {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -2137,7 +2137,7 @@ bool IsInArray_BooksRead_Event_ArrayEqualFunctor(BSTEventSinkBooksRead_EventPtrA
 }
 }   // namespace ns_IsInArray_BooksRead_Event_ArrayEqualFunctor
 
-// @f4 0x140337a00
+// @f4 0x140337a00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BooksRead_Event {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -2159,7 +2159,7 @@ bool IsInArray_BSTEventSink_BooksRead_Event(BSTEventSinkBooksRead_EventPtrArray&
 }
 }   // namespace ns_IsInArray_BSTEventSink_BooksRead_Event
 
-// @f4 0x140337a60
+// @f4 0x140337a60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2173,7 +2173,7 @@ Obj* BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140337aa0
+// @f4 0x140337aa0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_BooksRead_Event_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -2233,7 +2233,7 @@ EventSourceState* BSTEventSource_BooksRead_Event_ctor(EventSourceState* source)
 }   // namespace ns_BSTEventSource_BooksRead_Event_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140337b10
+// @f4 0x140337b10  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_ctor {
 class TESObjectBOOK;
 
@@ -2258,7 +2258,7 @@ ConcreteFormFactory<TESObjectBOOK, 30>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_ctor
 
-// @f4 0x140337b90
+// @f4 0x140337b90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2338,7 +2338,7 @@ void BooksRead_EventSource::BSTEventSource_BooksRead_Event_dtor()
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_dtor
 
-// @f4 0x140337c90
+// @f4 0x140337c90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_dtor {
 class TESObjectBOOK;
 
@@ -2363,7 +2363,7 @@ ConcreteFormFactory<TESObjectBOOK, 30>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_dtor
 
-// @f4 0x140337d70
+// @f4 0x140337d70  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectSTAT_operator_call {
 // src: RTTI
 class TESObjectSTAT : public TESForm {
@@ -2497,7 +2497,7 @@ void* TESObjectBOOK_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESObjectBOOK_scalar_deleting_dtor
 
-// @f4 0x140337f70
+// @f4 0x140337f70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -2518,7 +2518,7 @@ uint32_t BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Ev
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140337fd0
+// @f4 0x140337fd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BooksRead {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -2536,7 +2536,7 @@ uint32_t BSTEventSinkBooksRead_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BooksRead
 
-// @f4 0x140338020
+// @f4 0x140338020  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2555,7 +2555,7 @@ void BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear(BGSKeywor
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140338050
+// @f4 0x140338050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_Create {
 class MemoryManager;
 class TESObjectBOOK;
@@ -2594,7 +2594,7 @@ TESObjectBOOK* ConcreteFormFactory<TESObjectBOOK, static_cast<ENUM_FORM_ID>(30)>
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_Create
 
-// @f4 0x1403380a0
+// @f4 0x1403380a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BooksRead {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BooksRead()
@@ -2602,7 +2602,7 @@ void BSTArray_DestructItems_BooksRead()
 }
 }   // namespace ns_BSTArray_DestructItems_BooksRead
 
-// @f4 0x1403380b0
+// @f4 0x1403380b0  shared/tesforms/objects/TESObjectBOOK.h:252
 namespace ns_TESObjectBOOK_GetAddsPerk {
 // An object with packed flags at +0x170.  src: reasoned name
 struct TESObjectBOOK {
@@ -2619,7 +2619,7 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetAddsPerk() const
 }
 }   // namespace ns_TESObjectBOOK_GetAddsPerk
 
-// @f4 0x1403380c0
+// @f4 0x1403380c0  shared/tesforms/objects/TESObjectBOOK.h:240
 namespace ns_TESObjectBOOK_GetAdvancesActorValue {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskByteAt170By1(const uint8_t* fields) {
@@ -2627,7 +2627,7 @@ uint32_t MaskByteAt170By1(const uint8_t* fields) {
 }
 }   // namespace ns_TESObjectBOOK_GetAdvancesActorValue
 
-// @f4 0x1403380d0
+// @f4 0x1403380d0  shared/tesforms/objects/TESObjectBOOK.h:233
 namespace ns_TESObjectBOOK_GetCantTake {
 // An object with packed flags at +0x170.  src: reasoned name
 struct TESObjectBOOK {
@@ -2644,7 +2644,7 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetCantTake() const
 }
 }   // namespace ns_TESObjectBOOK_GetCantTake
 
-// @f4 0x1403380e0
+// @f4 0x1403380e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2656,7 +2656,7 @@ ENUM_FORM_ID GetTESObjectBOOKFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormID
 
-// @f4 0x1403380f0
+// @f4 0x1403380f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2668,7 +2668,7 @@ void* ConcreteFormFactory_TESObjectBOOK_30_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormName
 
-// @f4 0x140338100
+// @f4 0x140338100  shared/tesforms/objects/TESObjectBOOK.h:257
 namespace ns_TESObjectBOOK_GetHasBeenRead {
 // An object with packed flags at +0x170.  src: reasoned name
 struct TESObjectBOOK {
@@ -2685,7 +2685,7 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetHasBeenRead() const
 }
 }   // namespace ns_TESObjectBOOK_GetHasBeenRead
 
-// @f4 0x140338110
+// @f4 0x140338110  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2697,7 +2697,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectBOOKFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectCategory
 
-// @f4 0x140338120
+// @f4 0x140338120  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2709,7 +2709,7 @@ void* ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectName
 
-// @f4 0x140338130
+// @f4 0x140338130  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2721,7 +2721,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectT
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectType
 
-// @f4 0x140338140
+// @f4 0x140338140  shared/tesforms/objects/TESObjectBOOK.h:247
 namespace ns_TESObjectBOOK_GetTeachesSpell {
 // An object with packed flags at +0x170.  src: reasoned name
 struct TESObjectBOOK {
@@ -2738,7 +2738,7 @@ uint32_t TESObjectBOOK::TESObjectBOOK_GetTeachesSpell() const
 }
 }   // namespace ns_TESObjectBOOK_GetTeachesSpell
 
-// @f4 0x140338150
+// @f4 0x140338150  shared/tesforms/objects/TESObjectBOOK.h:307
 namespace ns_TESObjectBOOK_GetText {
 void TESDescription_GetDescription(unsigned __int64, unsigned __int64, unsigned int);
 
@@ -2748,13 +2748,13 @@ void TESObjectBOOK_GetText(unsigned __int64 auiArg0, unsigned __int64 arOutStrin
 }
 }   // namespace ns_TESObjectBOOK_GetText
 
-// @f4 0x140338160
+// @f4 0x140338160  shared/tesforms/objects/TESObjectBOOK.h:116
 bool OBJ_BOOK_IsFlagSet(uint8_t* flags, uint32_t bit)
 {
     return (*flags & (1 << bit)) != 0;
 }
 
-// @f4 0x140338180
+// @f4 0x140338180  shared/tesforms/objects/TESObjectBOOK.cpp:179
 namespace ns_OLD_DATA_IsFlagSet {
 bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 {
@@ -2762,7 +2762,7 @@ bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 }
 }   // namespace ns_OLD_DATA_IsFlagSet
 
-// @f4 0x1403381a0
+// @f4 0x1403381a0  shared/tesforms/objects/TESObjectBOOK.h:134
 // src: reasoned — recognizes the three even operation codes at the start of the
 // range.
 bool IsInitialEvenOperation(uint32_t operation) {
@@ -2776,7 +2776,7 @@ bool IsInitialEvenOperation(uint32_t operation) {
   return supported;
 }
 
-// @f4 0x1403381c0
+// @f4 0x1403381c0  shared/tesforms/objects/TESObjectBOOK.cpp:182
 namespace ns_OLD_DATA_LoadFrom {
 // A buffer being read byte by byte.
 struct ScrapStreamer {
@@ -2820,7 +2820,7 @@ void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& arStreamer)
 }
 }   // namespace ns_OLD_DATA_LoadFrom
 
-// @f4 0x140338240
+// @f4 0x140338240  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -2836,7 +2836,7 @@ void BSTEventSinkBooksRead_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140338270
+// @f4 0x140338270  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BooksRead_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2978,7 +2978,7 @@ void Unknown::BSTEventSource_BooksRead_Event_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_Notify
 
-// @f4 0x140338570
+// @f4 0x140338570  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BooksRead_Event_RegisterSink {
 struct PointerArray
 {
@@ -3048,7 +3048,7 @@ void BSTEventSource_BooksRead_Event_RegisterSink(RegistrationLists* lists, void*
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_RegisterSink
 
-// @f4 0x140338720
+// @f4 0x140338720  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkBooksRead_Event;  // BSTEventSink<BooksRead::Event>
 
@@ -3067,7 +3067,7 @@ void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_
 }
 }   // namespace ns_BSTArray_BSTEventSink_BooksRead_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140338780
+// @f4 0x140338780  shared/tesforms/objects/TESObjectBOOK.h:253
 namespace ns_TESObjectBOOK_SetAddsPerk {
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* block, int channel, uint64_t value);
@@ -3101,7 +3101,7 @@ void TESObjectBOOK::TESObjectBOOK_SetAddsPerk(bool abVal)
 }
 }   // namespace ns_TESObjectBOOK_SetAddsPerk
 
-// @f4 0x1403387d0
+// @f4 0x1403387d0  shared/tesforms/objects/TESObjectBOOK.h:243
 namespace ns_TESObjectBOOK_SetAdvancesActorValue {
 class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, uint32_t index, uint32_t flag);
@@ -3122,7 +3122,7 @@ extern "C" void TESObjectBOOK_SetAdvancesActorValue(TESObjectBOOK* self, bool ab
 }
 }   // namespace ns_TESObjectBOOK_SetAdvancesActorValue
 
-// @f4 0x140338830
+// @f4 0x140338830  shared/tesforms/objects/TESObjectBOOK.h:262
 namespace ns_TESObjectBOOK_SetDoesNotTeach {
 void OBJ_BOOK_SetFlag(void* group, unsigned int slot, unsigned int value);
 
@@ -3147,7 +3147,7 @@ void TESObjectBOOK::TESObjectBOOK_SetDoesNotTeach()
 }
 }   // namespace ns_TESObjectBOOK_SetDoesNotTeach
 
-// @f4 0x140338870
+// @f4 0x140338870  shared/tesforms/objects/TESObjectBOOK.h:121
 namespace ns_OBJ_BOOK_SetFlag {
 void OBJ_BOOK_SetFlag(uint8_t* flags, int aeFlag, bool abVal)
 {
@@ -3170,7 +3170,7 @@ void OBJ_BOOK_SetFlag(uint8_t* flags, int aeFlag, bool abVal)
 }
 }   // namespace ns_OBJ_BOOK_SetFlag
 
-// @f4 0x140338910
+// @f4 0x140338910  shared/tesforms/objects/TESObjectBOOK.h:250
 namespace ns_TESObjectBOOK_SetTeachesSpell {
 class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, int index, int value);
@@ -3191,7 +3191,7 @@ extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool abVal)
 }
 }   // namespace ns_TESObjectBOOK_SetTeachesSpell
 
-// @f4 0x140338960
+// @f4 0x140338960  shared/tesforms/objects/TESObjectBOOK.h:153
 
 void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
@@ -3204,7 +3204,7 @@ void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t keepMode)
     }
 }
 
-// @f4 0x1403389b0
+// @f4 0x1403389b0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BooksRead_Event_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -3309,7 +3309,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BooksRead_Event_UnregisterSink
 
-// @f4 0x1429c58b0
+// @f4 0x1429c58b0  shared/tesforms/objects/TESObjectBOOK.cpp:72
 namespace ns_init_BOOKregister {
 extern unsigned char BOOKregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -3321,7 +3321,7 @@ void init_BOOKregister()
 }
 }   // namespace ns_init_BOOKregister
 
-// @f4 0x1429c58d0
+// @f4 0x1429c58d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectBOOK {
 extern float DEG_1_TESObjectBOOK;
 extern float real_41700000;
@@ -3333,7 +3333,7 @@ void init_DEG_15_TESObjectBOOK()
 }
 }   // namespace ns_init_DEG_15_TESObjectBOOK
 
-// @f4 0x1429c58f0
+// @f4 0x1429c58f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectBOOK {
 extern float DEG_TO_RAD_TESObjectBOOK;
 extern float DEG_1_TESObjectBOOK;
@@ -3344,7 +3344,7 @@ void init_DEG_1_TESObjectBOOK()
 }
 }   // namespace ns_init_DEG_1_TESObjectBOOK
 
-// @f4 0x1429c5910
+// @f4 0x1429c5910  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectBOOK[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3353,7 +3353,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectBOOK()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectBOOK, 0);
 }
 
-// @f4 0x1429c5920
+// @f4 0x1429c5920  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK {
 extern float fHk2BSScaleSC_TESObjectBOOK;
 extern float fBS2HkScaleSC_TESObjectBOOK;
@@ -3365,7 +3365,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK
 
-// @f4 0x1429c5940
+// @f4 0x1429c5940  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectBOOK {
 extern float DEG_15_TESObjectBOOK;
 extern float fMaxAngleToConsiderForwardC_TESObjectBOOK;
@@ -3376,7 +3376,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectBOOK()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectBOOK
 
-// @f4 0x1429c5960
+// @f4 0x1429c5960  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectBOOK {
 extern float DEG_1_TESObjectBOOK;
 extern float fSmallAngleS_TESObjectBOOK;
@@ -3387,7 +3387,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectBOOK()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectBOOK
 
-// @f4 0x1429c5980
+// @f4 0x1429c5980  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectBOOK {
 extern float DEG_1_TESObjectBOOK;
 extern float fSmallAngleSpeedS_TESObjectBOOK;
@@ -3398,7 +3398,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectBOOK()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectBOOK
 
-// @f4 0x1429c59a0
+// @f4 0x1429c59a0  shared/tesforms/objects/TESObjectBOOK.cpp:71
 namespace ns_init_sBookFactory {
 extern void* sBookFactory;
 extern void* ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_vftable[];
@@ -3414,7 +3414,7 @@ void init_sBookFactory()
 }
 }   // namespace ns_init_sBookFactory
 
-// @f4 0x1429c59d0
+// @f4 0x1429c59d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK {
 extern "C" float fBS2HkScaleSC_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_TESObjectBOOK;
@@ -3431,7 +3431,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK
 
-// @f4 0x1429c5a00
+// @f4 0x1429c5a00  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectBOOK {
 extern "C" float fHk2BSScaleSC_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_TESObjectBOOK;

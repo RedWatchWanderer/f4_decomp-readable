@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1413b7320
+// @f4 0x1413b7320  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:54
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 

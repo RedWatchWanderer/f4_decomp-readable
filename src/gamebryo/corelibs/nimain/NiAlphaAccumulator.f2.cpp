@@ -3,7 +3,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x142aefd70
+// @f4 0x142aefd70  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiAlphaAccumulator;
@@ -19,7 +19,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiAlphaAccumulator()
     ISQRT_ADDITIVE_CONSTANT_NiAlphaAccumulator = result;
 }
 
-// @f4 0x142aefd90
+// @f4 0x142aefd90  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

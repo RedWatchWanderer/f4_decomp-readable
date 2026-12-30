@@ -8,7 +8,7 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140568460
+// @f4 0x140568460  shared/tesforms/character/BGSInstancedQuestObjective.cpp:21
 struct BGSInstancedQuestObjective_ctor_Form
 {
     uint8_t unk00[0x1f];
@@ -33,7 +33,7 @@ BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor_Entry::BG
     return this;
 }
 
-// @f4 0x140568480
+// @f4 0x140568480  shared/tesforms/character/BGSInstancedQuestObjective.cpp:32
 struct Value
 {
     uint64_t component1;
@@ -46,7 +46,7 @@ bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& arOt
         && (left.component2 == arOtherObj.component2);
 }
 
-// @f4 0x1405684a0
+// @f4 0x1405684a0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:39
 // Reasoned: whether two (a, b) pairs differ.
 struct BGSInstancedQuestObjective_operator_ne_Pair
 {
@@ -62,7 +62,7 @@ bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_ope
     return !(*this == arOtherObj);
 }
 
-// @f4 0x1405684d0
+// @f4 0x1405684d0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:46
 struct Inner579 {
     char unk00[0x1f];
     signed char val1f;
@@ -79,7 +79,7 @@ void BGSInstancedQuestObjective_RefreshState(Outer579* p)
     p->field0c = p->ptr00->val1f;
 }
 
-// @f4 0x1405684f0
+// @f4 0x1405684f0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:53
 uint64_t BGSLocalizedString_QString(uint64_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 uint64_t BGSQuestInstanceText_ParseString(uint64_t, uint64_t, uint32_t);
@@ -96,7 +96,7 @@ void BGSInstancedQuestObjective_GetDisplayText(uint64_t self, uint64_t arReturnT
     return;
 }
 
-// @f4 0x140568540
+// @f4 0x140568540  shared/tesforms/character/BGSInstancedQuestObjective.cpp:62
 // src: PC_PDB_2019 0x140568540 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, the save helpers'
 // layering)
@@ -196,7 +196,7 @@ void BGSInstancedQuestObjective::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
     apSaveGameBuffer->SaveDataEndian(&estate, sizeof(estate), sizeof(estate), 0);
 }
 
-// @f4 0x1405685f0
+// @f4 0x1405685f0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:78
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
@@ -227,13 +227,13 @@ uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameB
     return callResult1631;
 }
 
-// @f4 0x1405686b0
+// @f4 0x1405686b0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:96
 bool BGSInstancedQuestObjective_IsValid(void* const* block)
 {
     return block[0] != NULL;
 }
 
-// @f4 0x1405686c0
+// @f4 0x1405686c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -254,7 +254,7 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closabl
     return BSContainer::Continue;
 }
 
-// @f4 0x1405686f0
+// @f4 0x1405686f0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
     virtual void open();

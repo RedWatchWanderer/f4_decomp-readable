@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 
-// @f4 0x142012970
+// @f4 0x142012970  Havok/physics/constraintsolver/vehiclefriction/hkpVehicleFrictionSolver.cpp:129
 // Friction circle description for one axis (type and field names are guesses; offsets from the loop below).
 struct AxisDescription
 {

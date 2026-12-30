@@ -4,7 +4,7 @@
 #include <string.h>
 #include "shared/BSStaticStringT.h"
 
-// @f4 0x14012e4a0
+// @f4 0x14012e4a0  shared/fileio/TESFile.cpp:556
 extern __declspec(thread) unsigned etMemContextS;
 extern char const str_empty_13[];
 extern bool bEnableFileStreamerForESM_uValue_str;

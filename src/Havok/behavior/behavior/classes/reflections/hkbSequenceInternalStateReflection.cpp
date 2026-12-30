@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7070
+// @f4 0x141de7070  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbSequenceInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbSequenceInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSequenceInternalState
 
-// @f4 0x141de7090
+// @f4 0x141de7090  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbSequenceInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbSequenceInternalState(hkbSequenceInternalState* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequenceInternalState
 
-// @f4 0x141de70a0
+// @f4 0x141de70a0  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:81
 namespace ns_getVtablehkbSequenceInternalState {
 extern unsigned char hkbSequenceInternalState_vftable[];
 
@@ -45,7 +45,7 @@ void* getVtablehkbSequenceInternalState()
 }
 }   // namespace ns_getVtablehkbSequenceInternalState
 
-// @f4 0x141de70b0
+// @f4 0x141de70b0  Havok/behavior/behavior/sequence/hkbSequenceInternalState.h:33
 namespace ns_hkbSequenceInternalState_ctor {
 struct hkbSequenceInternalState;
 
@@ -63,7 +63,7 @@ hkbSequenceInternalState* hkbSequenceInternalState_ctor(hkbSequenceInternalState
 }
 }   // namespace ns_hkbSequenceInternalState_ctor
 
-// @f4 0x141de70c0
+// @f4 0x141de70c0  Havok/behavior/behavior/sequence/hkbSequenceInternalState.h:24
 class hkbSequenceInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -74,7 +74,7 @@ void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142aff200
+// @f4 0x142aff200  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:61
 extern unsigned char hkbSequenceInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbSequenceInternalStateClass[];
@@ -86,7 +86,7 @@ void init_hkbSequenceInternalStateClass()
     hkClass_ctor(hkbSequenceInternalStateClass, "hkbSequenceInternalState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hkbSequenceInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142aff270
+// @f4 0x142aff270  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:103
 namespace ns_init_hkbSequenceInternalStateTypeInfo {
 extern const void* hkbSequenceInternalStateTypeInfo;
 extern const void* hkbSequenceInternalStateTypeInfo_m_scopedName;

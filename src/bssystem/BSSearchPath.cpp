@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141b67250
+// @f4 0x141b67250  bssystem/BSSearchPath.cpp:34
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 struct Lookup {
@@ -28,7 +28,7 @@ bool BSSearchPath_GetNextSearchPath(Lookup* lookup, char* destination)
     return true;
 }
 
-// @f4 0x141b67290
+// @f4 0x141b67290  bssystem/BSSearchPath.cpp:64
 class BSSearchPath;
 
 bool BSSearchPath_Access(const BSSearchPath*)
@@ -36,7 +36,7 @@ bool BSSearchPath_Access(const BSSearchPath*)
     return true;
 }
 
-// @f4 0x141b672a0
+// @f4 0x141b672a0  bssystem/BSSearchPath.cpp:72
 namespace ns_BSSearchPath_GetBSSearchPath {
 struct MemoryManager;
 
@@ -72,7 +72,7 @@ NiSearchPath* BSSearchPath_GetBSSearchPath()
 }
 }   // namespace ns_BSSearchPath_GetBSSearchPath
 
-// @f4 0x141b67310
+// @f4 0x141b67310  bssystem/BSSearchPath.h:46
 // Base constructor of the object.
 void NiSearchPath_ctor(ConstructedObject* object);
 

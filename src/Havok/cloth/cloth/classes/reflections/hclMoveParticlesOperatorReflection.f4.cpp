@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141dfcb10
+// @f4 0x141dfcb10  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:130
 // finishLoadedObjecthclMoveParticlesOperator: finishes a loaded hclMoveParticlesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

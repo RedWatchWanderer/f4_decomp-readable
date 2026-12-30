@@ -22,7 +22,7 @@
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1400178d0
+// @f4 0x1400178d0  shared/ai/BGSProcedureRange.cpp:1434
 namespace ns_BGSProcedureRange_UpdateSpeed {
 class IMovementState {
 public:
@@ -163,7 +163,7 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
 }
 }   // namespace ns_BGSProcedureRange_UpdateSpeed
 
-// @f4 0x140018920
+// @f4 0x140018920  shared/ai/BGSProcedureRange.cpp:1907
 extern float real_3c23d70a;
 
 struct Element {
@@ -230,7 +230,7 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
     return false;
 }
 
-// @f4 0x140018da0
+// @f4 0x140018da0  shared/ai/BGSProcedureRange.cpp:1859
 namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor {
 
 
@@ -462,7 +462,7 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
 }
 }   // namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor
 
-// @f4 0x140019170
+// @f4 0x140019170  shared/ai/BGSProcedureRange.cpp:1761
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -622,7 +622,7 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1400197e0
+// @f4 0x1400197e0  shared/ai/BGSProcedureRange.cpp:2088
 namespace ns_RangeLeaderInfo_AddFollower {
 
 template <int IndexBits, int AgeBits>
@@ -725,7 +725,7 @@ void RangeLeaderInfo::AddFollower(BSPointerHandle<Actor> ahFollower, BSPointerHa
 }
 }   // namespace ns_RangeLeaderInfo_AddFollower
 
-// @f4 0x14001b110
+// @f4 0x14001b110  shared/ai/BGSProcedureRange.cpp:185
 namespace ns_CalculateRangingSpeed {
 struct ActorState {
   void *methods;
@@ -830,7 +830,7 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
 }
 }   // namespace ns_CalculateRangingSpeed
 
-// @f4 0x140024de0
+// @f4 0x140024de0  bspathfinding/MovementParameters.h:157
 class MovementParameterStream
 {
 public:
@@ -881,7 +881,7 @@ void MovementParameters::Read(MovementParameterStream& stream)
     return stream.Serialize(turnRate);
 }
 
-// @f4 0x1400269b0
+// @f4 0x1400269b0  gamebryo/corelibs/nimain/NiPoint3.h:515
 namespace ns_NiPoint3_Unitize {
 extern const float real_358637bd;
 extern const float real_3f800000;

@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x142576940
+// @f4 0x142576940  bsplatform/BSBethesdaPlatform.cpp:3625
 extern float real_42c80000;
 
 

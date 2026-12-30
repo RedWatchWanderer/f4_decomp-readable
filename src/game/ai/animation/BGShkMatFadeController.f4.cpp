@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/BShkNonTransformController.h"
 
-// @f4 0x142ab3df0
+// @f4 0x142ab3df0  game/ai/animation/BGShkMatFadeController.cpp:99
 // A pooled, case-insensitive string handle.  src: modding community
 class BSFixedString {
 public:

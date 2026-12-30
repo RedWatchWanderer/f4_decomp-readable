@@ -19,7 +19,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x140f3bd50
+// @f4 0x140f3bd50  game/ai/movement/MovementPlannerAgentDirectControl.cpp:37
 namespace ns_MovementPlannerAgentDirectControl_ctor {
 class BSReadWriteLock {
 public:
@@ -96,7 +96,7 @@ MovementPlannerAgentDirectControl::MovementPlannerAgentDirectControl()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_ctor
 
-// @f4 0x140f3bfe0
+// @f4 0x140f3bfe0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:113
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementPlannerAgentDirectControl_UpdateSmallDelta {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -213,7 +213,7 @@ void MovementPlannerAgentDirectControl::UpdateSmallDelta(const MovementPlannerUp
 }   // namespace ns_MovementPlannerAgentDirectControl_UpdateSmallDelta
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142aaf700
+// @f4 0x142aaf700  game/ai/movement/MovementPlannerAgentDirectControl.cpp:29
 class BSFixedString {
 public:
     const char* data;

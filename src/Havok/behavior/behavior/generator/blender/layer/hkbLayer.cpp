@@ -12,7 +12,7 @@
 #include "types/hkbVariableBindingSet.h"
 #include "types/hkbBoneWeightArray.h"
 
-// @f4 0x141ee9be0
+// @f4 0x141ee9be0  Havok/behavior/behavior/generator/blender/layer/hkbLayer.cpp:24
 namespace ns_hkbLayer_ctor {
 struct hkbLayer;
 
@@ -60,7 +60,7 @@ hkbLayer* hkbLayer_ctor(hkbLayer* apArg1)
 }
 }   // namespace ns_hkbLayer_ctor
 
-// @f4 0x141ee9e60
+// @f4 0x141ee9e60  Havok/behavior/behavior/generator/blender/layer/hkbLayer.cpp:64
 namespace ns_hkbLayer_dtor {
 struct hkbLayer;
 
@@ -105,7 +105,7 @@ void hkbLayer_dtor(hkbLayer* apArg1)
 }
 }   // namespace ns_hkbLayer_dtor
 
-// @f4 0x141ee9ed0
+// @f4 0x141ee9ed0  Havok/behavior/behavior/generator/blender/layer/hkbLayer.cpp:60
 namespace ns_hkbLayer_ctor_hkFinishLoadedObjectFlag {
 struct hkbLayer;
 
@@ -130,7 +130,7 @@ hkbLayer* hkbLayer_ctor_hkFinishLoadedObjectFlag(hkbLayer* apArg1)
 }
 }   // namespace ns_hkbLayer_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ee9ef0
+// @f4 0x141ee9ef0  Havok/behavior/behavior/generator/blender/layer/hkbLayer.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

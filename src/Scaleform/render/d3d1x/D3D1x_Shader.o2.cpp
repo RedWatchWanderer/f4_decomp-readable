@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x14233a970
+// @f4 0x14233a970  Scaleform/render/d3d1x/D3D1x_Shader.cpp:293
 struct PoolOwner;
 
 extern const void* Scaleform_Render_D3D1x_ShaderManager_vftable[];

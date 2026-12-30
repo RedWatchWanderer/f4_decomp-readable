@@ -51,7 +51,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/DirectionalHitIndicatorResultEvent.h"
 
-// @f4 0x141278970
+// @f4 0x141278970  game/interface/menus/HUDMenu.cpp:361
 namespace ns_HUDMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -449,7 +449,7 @@ HUDMenu::HUDMenu(const UIMessage&)
 }
 }   // namespace ns_HUDMenu_ctor
 
-// @f4 0x141279160
+// @f4 0x141279160  game/interface/menus/HUDMenu.cpp:846
 namespace ns_HUDMenu_OnHUDMessage_SetMode {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -589,7 +589,7 @@ void HUDMenu::OnHUDMessage_SetMode(const HUDData& arHUDData)
 }
 }   // namespace ns_HUDMenu_OnHUDMessage_SetMode
 
-// @f4 0x141279260
+// @f4 0x141279260  game/interface/menus/HUDMenu.cpp:868
 namespace ns_HUDMenu_AdvanceMovie {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -635,7 +635,7 @@ void HUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_HUDMenu_AdvanceMovie
 
-// @f4 0x141279330
+// @f4 0x141279330  game/interface/menus/HUDMenu.cpp:466
 #pragma push_macro("SF_INLINE")
 namespace ns_HUDMenu_Call {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -902,7 +902,7 @@ void HUDMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }   // namespace ns_HUDMenu_Call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x141279470
+// @f4 0x141279470  game/interface/menus/HUDMenu.cpp:944
 namespace ns_HUDMenu_InitializeHUD {
 
 struct PickRefStateChangedEvent
@@ -1175,7 +1175,7 @@ void HUDMenu::InitializeHUD()
 }
 }   // namespace ns_HUDMenu_InitializeHUD
 
-// @f4 0x1412799d0
+// @f4 0x1412799d0  game/interface/menus/HUDMenu.cpp:1131
 namespace ns_PowerArmorHUDMenu_ctor {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -1430,7 +1430,7 @@ PowerArmorHUDMenu::PowerArmorHUDMenu(const UIMessage& __formal)
 }
 }   // namespace ns_PowerArmorHUDMenu_ctor
 
-// @f4 0x14127ae00
+// @f4 0x14127ae00  game/interface/menus/HUDMenu.cpp:1493
 namespace ns_PowerArmorGeometry_InitModels {
 // src: PC_PDB_2019 0x14127ae00 (function name, local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts; GetRenderer, QHUDRainRenderer)
@@ -1892,7 +1892,7 @@ void PowerArmorGeometry::InitModels()
 }
 }   // namespace ns_PowerArmorGeometry_InitModels
 
-// @f4 0x14127bac0
+// @f4 0x14127bac0  game/interface/menus/HUDMenu.cpp:1358
 namespace ns_PowerArmorGeometry_UpdateAmmoCount {
 // src: PC_PDB_2019 0x14127bac0 (function name and the local ammoEvent)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names, the layouts of the stand-in types;
@@ -2283,7 +2283,7 @@ void PowerArmorGeometry::UpdateAmmoCount()
 }
 }   // namespace ns_PowerArmorGeometry_UpdateAmmoCount
 
-// @f4 0x14127c020
+// @f4 0x14127c020  game/interface/menus/HUDMenu.cpp:1587
 namespace ns_PowerArmorGeometry_RequestPowerArmorGeometry {
 class NiNode;
 
@@ -2459,7 +2459,7 @@ void PowerArmorGeometry::RequestPowerArmorGeometry()
 }
 }   // namespace ns_PowerArmorGeometry_RequestPowerArmorGeometry
 
-// @f4 0x14127c450
+// @f4 0x14127c450  game/interface/menus/HUDMenu.cpp:1612
 namespace ns_HUDPowerArmorLowBatterWarningText_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -2758,7 +2758,7 @@ HUDPowerArmorLowBatterWarningText::HUDPowerArmorLowBatterWarningText(const Scale
 }
 }   // namespace ns_HUDPowerArmorLowBatterWarningText_ctor
 
-// @f4 0x14127c900
+// @f4 0x14127c900  game/interface/menus/HUDMenu.cpp:1086
 namespace ns_HUDLocationText_ProcessHUDMessage {
 struct BSFixedString {
     void* data;
@@ -2847,7 +2847,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
 }
 }   // namespace ns_HUDLocationText_ProcessHUDMessage
 
-// @f4 0x14127cc30
+// @f4 0x14127cc30  game/interface/menus/HUDMenu.cpp:1689
 namespace ns_DirectionalHitIndicators_UpdateDisplayObject {
 // The Scaleform object a HUD component draws itself through; its members are not used here.
 class BSGFxShaderFXTarget {
@@ -2969,7 +2969,7 @@ void DirectionalHitIndicators::UpdateDisplayObject()
 }
 }   // namespace ns_DirectionalHitIndicators_UpdateDisplayObject
 
-// @f4 0x14127e120
+// @f4 0x14127e120  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_DirectionalHitIndicators {
 class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3019,7 +3019,7 @@ template<> void HUDMenu::AddHUDObject<DirectionalHitIndicators>(const char* memb
 }
 }   // namespace ns_HUDMenu_AddHUDObject_DirectionalHitIndicators
 
-// @f4 0x14127e2a0
+// @f4 0x14127e2a0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_ExplosiveIndicators {
 class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3069,7 +3069,7 @@ template<> void HUDMenu::AddHUDObject<ExplosiveIndicators>(const char* member) {
 }
 }   // namespace ns_HUDMenu_AddHUDObject_ExplosiveIndicators
 
-// @f4 0x14127f780
+// @f4 0x14127f780  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDLocationText {
 class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); public: static MemoryManager& Get(); void* Allocate(size_t,unsigned,bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3121,7 +3121,7 @@ template<> void HUDMenu::AddHUDObject<HUDLocationText>(const char* member) {
 }
 }   // namespace ns_HUDMenu_AddHUDObject_HUDLocationText
 
-// @f4 0x1412806d0
+// @f4 0x1412806d0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDStealthMeter {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3278,7 +3278,7 @@ template <> void HUDMenu::AddHUDObject<HUDStealthMeter>(const char* name)
 }
 }   // namespace ns_HUDMenu_AddHUDObject_HUDStealthMeter
 
-// @f4 0x1412826c0
+// @f4 0x1412826c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3348,7 +3348,7 @@ BSTGlobalEvent::EventSource<PowerArmorLightData>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_ctor
 
-// @f4 0x141282770
+// @f4 0x141282770  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3418,7 +3418,7 @@ BSTGlobalEvent::EventSource<RequestHUDModesEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ctor
 
-// @f4 0x141282820
+// @f4 0x141282820  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3488,7 +3488,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >::EventSourc
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_PipboyLightEvent_ctor
 
-// @f4 0x1412833a0
+// @f4 0x1412833a0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3584,7 +3584,7 @@ BSTValueEventSink<DirectionalHitIndicatorResultEvent>::~BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor
 
-// @f4 0x141283420
+// @f4 0x141283420  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3680,7 +3680,7 @@ BSTValueEventSink<ExplosiveIndicatorResultEvent>::~BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor
 
-// @f4 0x141284d50
+// @f4 0x141284d50  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_CopyEventData {
 template <class T>
 class BSTOptional {
@@ -3771,7 +3771,7 @@ BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData BSTValu
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_CopyEventData
 
-// @f4 0x141284e30
+// @f4 0x141284e30  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_CopyEventData {
 template <class T>
 class BSTOptional {
@@ -3859,7 +3859,7 @@ BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData BSTValueEven
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_CopyEventData
 
-// @f4 0x141284fc0
+// @f4 0x141284fc0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -3934,7 +3934,7 @@ IMenu* TMenuFactory<HUDMenu, &g_pHUDMenuName>::CreateMenu(UIMessage& arMessage)
 }
 }   // namespace ns_TMenuFactory_HUDMenu_g_pHUDMenuNameA_CreateMenu
 
-// @f4 0x141287400
+// @f4 0x141287400  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4003,7 +4003,7 @@ void BSTValueEventSink<DirectionalHitIndicatorResultEvent>::OnEventReceived(BSTO
 }
 }   // namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived
 
-// @f4 0x141287470
+// @f4 0x141287470  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -4052,73 +4052,73 @@ void PendingQueue::BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceiv
 }
 }   // namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived
 
-// @f4 0x142ac8ee0
+// @f4 0x142ac8ee0  game/interface/menus/HUDMenu.cpp:85
 namespace ns_init_bShowAAAAPattern {
 // src: PC_PDB_2019 0x142ac8ee0: bShowAAAAPattern. One definition, two functions: its dynamic initializer 0x142ac8ee0 and its atexit
 // destructor 0x142bf1bc0.
 SettingT<INISettingCollection> bShowAAAAPattern("bShowAAAAPattern:Interface", false);
 }   // namespace ns_init_bShowAAAAPattern
 
-// @f4 0x142ac9280
+// @f4 0x142ac9280  game/interface/menus/HUDMenu.cpp:70
 namespace ns_init_fUIPowerArmorGeometry_TranslateY {
 // src: PC_PDB_2019 0x142ac9280: fUIPowerArmorGeometry_TranslateY. One definition, two functions: its dynamic initializer 0x142ac9280 and its atexit
 // destructor 0x142bf2110.
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateY("fUIPowerArmorGeometry_TranslateY:Interface", 350.0f);
 }   // namespace ns_init_fUIPowerArmorGeometry_TranslateY
 
-// @f4 0x142ac9450
+// @f4 0x142ac9450  game/interface/menus/HUDMenu.cpp:97
 namespace ns_init_iFavoritesDisplayTime {
 // src: PC_PDB_2019 0x142ac9450: iFavoritesDisplayTime. One definition, two functions: its dynamic initializer 0x142ac9450 and its atexit
 // destructor 0x142bf21d0.
 SettingT<GameSettingCollection> iFavoritesDisplayTime("iFavoritesDisplayTime:Interface", 3000);
 }   // namespace ns_init_iFavoritesDisplayTime
 
-// @f4 0x142ac94b0
+// @f4 0x142ac94b0  game/interface/menus/HUDMenu.cpp:84
 // src: PC_PDB_2019 0x142ac94b0: iHUDColorAltWarningB. One definition, two functions: its dynamic initializer 0x142ac94b0 and its atexit
 // destructor 0x142bf2210.
 SettingT<INISettingCollection> iHUDColorAltWarningB("iHUDColorAltWarningB:Interface", 0);
 
-// @f4 0x142ac9510
+// @f4 0x142ac9510  game/interface/menus/HUDMenu.cpp:83
 namespace ns_init_iHUDColorAltWarningG {
 // src: PC_PDB_2019 0x142ac9510: iHUDColorAltWarningG. One definition, two functions: its dynamic initializer 0x142ac9510 and its atexit
 // destructor 0x142bf2250.
 SettingT<INISettingCollection> iHUDColorAltWarningG("iHUDColorAltWarningG:Interface", 242);
 }   // namespace ns_init_iHUDColorAltWarningG
 
-// @f4 0x142ac9720
+// @f4 0x142ac9720  game/interface/menus/HUDMenu.cpp:81
 namespace ns_init_iHUDColorWarningB {
 // src: PC_PDB_2019 0x142ac9720: iHUDColorWarningB. One definition, two functions: its dynamic initializer 0x142ac9720 and its atexit
 // destructor 0x142bf2390.
 SettingT<INISettingCollection> iHUDColorWarningB("iHUDColorWarningB:Interface", 55);
 }   // namespace ns_init_iHUDColorWarningB
 
-// @f4 0x142ac9780
+// @f4 0x142ac9780  game/interface/menus/HUDMenu.cpp:80
 namespace ns_init_iHUDColorWarningG {
 // src: PC_PDB_2019 0x142ac9780: iHUDColorWarningG. One definition, two functions: its dynamic initializer 0x142ac9780 and its atexit
 // destructor 0x142bf23d0.
 SettingT<INISettingCollection> iHUDColorWarningG("iHUDColorWarningG:Interface", 86);
 }   // namespace ns_init_iHUDColorWarningG
 
-// @f4 0x142ac9840
+// @f4 0x142ac9840  game/interface/menus/HUDMenu.cpp:99
 // src: PC_PDB_2019 0x142ac9840: iHUDElementDisplayTime. One definition, two functions: its dynamic initializer 0x142ac9840 and its atexit
 // destructor 0x142bf2450.
 SettingT<GameSettingCollection> iHUDElementDisplayTime("iHUDElementDisplayTime", 5000);
 
-// @f4 0x142ac9c80
+// @f4 0x142ac9c80  game/interface/menus/HUDMenu.cpp:68
 namespace ns_init_sPowerArmorGeometryNif {
 // src: PC_PDB_2019 0x142ac9c80: sPowerArmorGeometryNif. One definition, two functions: its dynamic initializer 0x142ac9c80 and its atexit
 // destructor 0x142bf24d0.
 SettingT<INISettingCollection> sPowerArmorGeometryNif("sPowerArmorGeometryNif:Interface", "Interface/Objects/PADashDials01.nif");
 }   // namespace ns_init_sPowerArmorGeometryNif
 
-// @f4 0x142ac9ce0
+// @f4 0x142ac9ce0  game/interface/menus/HUDMenu.cpp:102
 namespace ns_init_uLocationTextThrottleTimeMS {
 // src: PC_PDB_2019 0x142ac9ce0: uLocationTextThrottleTimeMS. One definition, two functions: its dynamic initializer 0x142ac9ce0 and its atexit
 // destructor 0x142bf2510.
 SettingT<INISettingCollection> uLocationTextThrottleTimeMS("uLocationTextThrottleTimeMS:Interface", 30000u);
 }   // namespace ns_init_uLocationTextThrottleTimeMS
 
-// @f4 0x142ac9d40
+// @f4 0x142ac9d40  game/interface/menus/HUDMenu.cpp:95
 namespace ns_init_uPAEmergencyLIghtBlinkTimer {
 // src: PC_PDB_2019 0x142ac9d40: uPAEmergencyLIghtBlinkTimer. One definition, two functions: its dynamic initializer 0x142ac9d40 and its atexit
 // destructor 0x142bf2550.

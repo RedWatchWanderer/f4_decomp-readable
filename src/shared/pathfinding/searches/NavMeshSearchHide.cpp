@@ -6,7 +6,7 @@
 #include "shared/RefCounted.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x14078a020
+// @f4 0x14078a020  shared/pathfinding/searches/NavMeshSearchHide.cpp:139
 namespace ns_NavMeshSearchHide_ctor {
 // src: RTTI
 struct NavMeshSearchHide;
@@ -38,7 +38,7 @@ NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arReque
 }
 }   // namespace ns_NavMeshSearchHide_ctor
 
-// @f4 0x14078a090
+// @f4 0x14078a090  shared/pathfinding/searches/NavMeshSearchHide.cpp:145
 extern const char NavMeshSearchHide_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -48,7 +48,7 @@ void NavMeshSearchHide_dtor(DispatchObject* self)
     BSNavmeshSearch_dtor(self);
 }
 
-// @f4 0x14078a520
+// @f4 0x14078a520  shared/pathfinding/searches/NavMeshSearchHide.cpp:105
 struct Object;
 
 struct Object
@@ -182,7 +182,7 @@ NavMeshSearchHide* NavMeshSearchHide::NavMeshSearchHide_scalar_deleting_dtor(uin
 }
 }   // namespace ns_NavMeshSearchHide_scalar_deleting_dtor
 
-// @f4 0x14078a6d0
+// @f4 0x14078a6d0  shared/pathfinding/searches/NavMeshSearchHide.cpp:113
 // First-stage hide-filter test on the search object.
 extern bool BSNavmeshSearchFilters_CanCrossEdge(void* self, void* arg1, void* arg2);
 
@@ -197,7 +197,7 @@ bool BSNavmeshSearchHideFilter_CanCrossEdge(void* self, void* arTraversalData, v
     return false;
 }
 
-// @f4 0x142a65d10
+// @f4 0x142a65d10  bscore/bscoremath.h:47
 extern float DEG_1_NavMeshSearchHide;
 extern float DEG_15_NavMeshSearchHide;
 
@@ -207,7 +207,7 @@ void init_DEG_15_NavMeshSearchHide()
     DEG_15_NavMeshSearchHide = DEG_1_NavMeshSearchHide * 15.0f;
 }
 
-// @f4 0x142a65d30
+// @f4 0x142a65d30  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NavMeshSearchHide;
 extern float DEG_1_NavMeshSearchHide;
 
@@ -216,7 +216,7 @@ void init_DEG_1_NavMeshSearchHide()
     DEG_1_NavMeshSearchHide = DEG_TO_RAD_NavMeshSearchHide;
 }
 
-// @f4 0x142a65d50
+// @f4 0x142a65d50  bspathfinding/MovementDefines.h:247
 extern float DEG_15_NavMeshSearchHide;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchHide;
 
@@ -225,7 +225,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchHide()
     fMaxAngleToConsiderForwardC_NavMeshSearchHide = DEG_15_NavMeshSearchHide;
 }
 
-// @f4 0x142a65d70
+// @f4 0x142a65d70  bspathfinding/MovementDefines.h:205
 extern float DEG_1_NavMeshSearchHide;
 extern float fSmallAngleS_NavMeshSearchHide;
 
@@ -234,7 +234,7 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchHide()
     fSmallAngleS_NavMeshSearchHide = DEG_1_NavMeshSearchHide;
 }
 
-// @f4 0x142a65d90
+// @f4 0x142a65d90  bspathfinding/MovementDefines.h:208
 extern float DEG_1_NavMeshSearchHide;
 extern float fSmallAngleSpeedS_NavMeshSearchHide;
 

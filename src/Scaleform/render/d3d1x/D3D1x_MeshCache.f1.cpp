@@ -3,7 +3,7 @@
 #include <malloc.h>
 #include <d3d11.h>
 
-// @f4 0x142338790
+// @f4 0x142338790  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:695
 namespace ns_Scaleform_Render_D3D1x_MeshCache_GetStats {
 // src: PC_PDB_2019 0x142338790 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots, enum values, helpers)
@@ -131,7 +131,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_GetStats
 
-// @f4 0x142339580
+// @f4 0x142339580  Scaleform/render/d3d1x/D3D1x_MeshCache.h:353
 namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -175,7 +175,7 @@ bool Scaleform_Render_D3D1x_IndexBuffer_allocBuffer(IndexBuffer* object, ID3D11D
 }
 }   // namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer
 
-// @f4 0x142339850
+// @f4 0x142339850  Scaleform/render/d3d1x/D3D1x_MeshCache.h:332
 namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -217,7 +217,7 @@ bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D1
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer
 
-// @f4 0x142339a30
+// @f4 0x142339a30  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:327
 namespace ns_Scaleform_Render_D3D1x_MeshCache_createMaskEraseBatchVertexBuffer {
 namespace Scaleform {
 namespace Render {

@@ -9,7 +9,7 @@
 #include "types/hclStandardLinkConstraintSet.h"
 #include "types/hclStandardLinkConstraintSetMx.h"
 
-// @f4 0x141ebcdc0
+// @f4 0x141ebcdc0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:40
 struct Object;
 
 struct Object
@@ -54,7 +54,7 @@ void* hclSimulateOperator_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141ebd500
+// @f4 0x141ebd500  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:677
 class hclSimulateOperator;
 
 unsigned int hclSimulateOperator_spuElfsSupported(const hclSimulateOperator*)
@@ -62,7 +62,7 @@ unsigned int hclSimulateOperator_spuElfsSupported(const hclSimulateOperator*)
     return 1u;
 }
 
-// @f4 0x141ebd510
+// @f4 0x141ebd510  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:683
 namespace ns_hclSimulateOperator_spuSupported {
 extern "C" uint8_t HK_flyingcolors_cloth_hclSimulateOperatorCpu;
 
@@ -206,7 +206,7 @@ BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothI
 }
 }   // namespace ns_hclSimulateOperator_spuSupported
 
-// @f4 0x141ebd6c0
+// @f4 0x141ebd6c0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:764
 namespace ns_hclSimulateOperator_getBufferUsage {
 class hclBufferUsageTracker;
 
@@ -279,7 +279,7 @@ void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTrack
 }
 }   // namespace ns_hclSimulateOperator_getBufferUsage
 
-// @f4 0x141ebd790
+// @f4 0x141ebd790  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:793
 namespace ns_hclSimulateOperator_getTransformSetUsage {
 class hclConstraintSet
 {
@@ -404,7 +404,7 @@ void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, v
 }
 }   // namespace ns_hclSimulateOperator_getTransformSetUsage
 
-// @f4 0x141ebd8d0
+// @f4 0x141ebd8d0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:855
 class hclSimulateOperator;
 
 int hclSimulateOperator_getStepTempMemorySize(const hclSimulateOperator*)
@@ -412,7 +412,7 @@ int hclSimulateOperator_getStepTempMemorySize(const hclSimulateOperator*)
     return 0;
 }
 
-// @f4 0x141ebd8e0
+// @f4 0x141ebd8e0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:886
 class hclSimulateOperator;
 
 int hclSimulateOperator_prepareStepTempMemory(const hclSimulateOperator*)
@@ -420,7 +420,7 @@ int hclSimulateOperator_prepareStepTempMemory(const hclSimulateOperator*)
     return 0;
 }
 
-// @f4 0x141ebd8f0
+// @f4 0x141ebd8f0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:922
 namespace ns_hclSimulateOperator_getOperatorTempMemorySize {
 struct hclSimClothData {
     uint8_t unk00[0x10];
@@ -474,7 +474,7 @@ uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator
 }
 }   // namespace ns_hclSimulateOperator_getOperatorTempMemorySize
 
-// @f4 0x141ebd970
+// @f4 0x141ebd970  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:946
 namespace ns_hclSimulateOperator_prepareOperatorTempMemory {
 class hclClothData;
 
@@ -565,7 +565,7 @@ unsigned int hclSimulateOperator::_prepareOperatorTempMemory(const hclClothInsta
 }
 }   // namespace ns_hclSimulateOperator_prepareOperatorTempMemory
 
-// @f4 0x141ebe610
+// @f4 0x141ebe610  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:322
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -802,7 +802,7 @@ void hclSimulateOperator::_updateNormalsCpu(hclSimClothInstance* simClothInstanc
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ebf660
+// @f4 0x141ebf660  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:110
 namespace ns_hclSimulateOperator_releaseStuckParticlesCpu {
 struct hkSimdFloat32
 {
@@ -870,7 +870,7 @@ void hclSimulateOperator::_releaseStuckParticlesCpu(hclSimClothInstance* simClot
 }
 }   // namespace ns_hclSimulateOperator_releaseStuckParticlesCpu
 
-// @f4 0x141ebf770
+// @f4 0x141ebf770  Havok/cloth/cloth/operator/updatevertexframes/hclnormalsflipper.inl:215
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -915,7 +915,7 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N7.mul(f7);
 }
 
-// @f4 0x141ebfb20
+// @f4 0x141ebfb20  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:562
 namespace ns_mergeActiveActions {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -974,7 +974,7 @@ void _mergeActiveActions(hkArray<hclAction*>& actionsSource, hkArray<hclAction*>
 }
 }   // namespace ns_mergeActiveActions
 
-// @f4 0x141ebfbd0
+// @f4 0x141ebfbd0  Havok/common/internal/keycodecheck.cxx:176
 // src: PC_PDB_2019 0x141ebfbd0
 
 extern "C" {
@@ -1132,20 +1132,20 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     return result;
 }
 
-// @f4 0x141ebffe0
+// @f4 0x141ebffe0  Havok/common/internal/keycodecheck.cxx:365
 // Does nothing (an empty override or callback).
 void hclCheckKeycode()
 {
 }
 
-// @f4 0x141ebfff0
+// @f4 0x141ebfff0  Havok/common/base/math/functions/hkmathfuncs.h:89
 // Returns the absolute value of a 64-bit integer.
 int64_t hkMath_abs_int64(int64_t value)
 {
     return value < 0 ? -value : value;
 }
 
-// @f4 0x141ec0000
+// @f4 0x141ec0000  Havok/common/base/memory/router/hkMemoryRouter.h:286
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -1159,7 +1159,7 @@ void* hkAllocate_hclCollidable(int count)
     return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), count * 0x90);
 }
 
-// @f4 0x141ec0030
+// @f4 0x141ec0030  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1192,7 +1192,7 @@ ParticleInterpolation* hkAllocateStack_hclSimulateOperator_ParticleInterpolation
 }
 }   // namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation
 
-// @f4 0x141ec0080
+// @f4 0x141ec0080  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hclSimulateOperator_ParticleInterpolation {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1229,7 +1229,7 @@ void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(ParticleInterpo
 }
 }   // namespace ns_hkDeallocateStack_hclSimulateOperator_ParticleInterpolation
 
-// @f4 0x141ec0100
+// @f4 0x141ec0100  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1329,7 +1329,7 @@ hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::hkLocalBuffer(int num
 }
 }   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_ctor
 
-// @f4 0x141ec0170
+// @f4 0x141ec0170  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1428,7 +1428,7 @@ hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor
 
-// @f4 0x141ec0430
+// @f4 0x141ec0430  Havok/common/internal/keycodecheck.cxx:91
 // Parses a "YYYY-MM-DD" date string (stopping at '.' or 10 characters) into a day count since 1970-01-01.
 // src: PC_PDB_2019 0x141ec0430
 __int64 getExpiryValueFromStr(const char* s)

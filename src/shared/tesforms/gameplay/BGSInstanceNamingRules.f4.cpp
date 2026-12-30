@@ -20,7 +20,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeywordForm.h"
 
-// @f4 0x1402d2810
+// @f4 0x1402d2810  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:83
 namespace ns_BGSInstanceNamingRules_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -344,7 +344,7 @@ bool BGSInstanceNamingRules::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSInstanceNamingRules_Load
 
-// @f4 0x1402d2e30
+// @f4 0x1402d2e30  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:481
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *lpFileName);
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -453,7 +453,7 @@ void BGSInstanceNamingRules::Export() {
   }
 }
 
-// @f4 0x1402d4650
+// @f4 0x1402d4650  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_BGSInstanceNamingRules {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -663,7 +663,7 @@ void BSTArray_ConditionalRemove_BGSInstanceNamingRules(BSTArray<BGSInstanceNamin
 }   // namespace ns_BSTArray_ConditionalRemove_BGSInstanceNamingRules
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1402d47d0
+// @f4 0x1402d47d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_TESFile {
 class TESFile;
 
@@ -725,7 +725,7 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 }
 }   // namespace ns_BSTArray_ConstructItems_TESFile
 
-// @f4 0x1402d4860
+// @f4 0x1402d4860  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSInstanceNamingRules_RuleData {
 
 struct BGSLocalizedString {
@@ -796,7 +796,7 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSInstanceNamingRules_RuleData
 
-// @f4 0x1402d4f00
+// @f4 0x1402d4f00  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133
 namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_915ea2a9 {
 namespace BSContainer
 {
@@ -924,7 +924,7 @@ void BGSInstanceNamingRules::ForEachRuleSet(const Functor& arFunctor)
 template void BGSInstanceNamingRules::ForEachRuleSet(const lambda_915ea2a94c5821c3c3831bc98b3d0a1c&);
 }   // namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_915ea2a9
 
-// @f4 0x1402d5280
+// @f4 0x1402d5280  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSInstanceNamingRules, 147, 114, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 147 (0x93); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -1000,7 +1000,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSInstanceNam
 template void ConcreteFormFactory<BGSInstanceNamingRules, 147>::ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_dtor
 
-// @f4 0x1402d5800
+// @f4 0x1402d5800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Add {
 // src: PDB 1.10.155
 
@@ -1071,7 +1071,7 @@ uint32_t BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Add(
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402d6100
+// @f4 0x1402d6100  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);

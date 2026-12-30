@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429b2910
+// @f4 0x1429b2910  shared/misc/LipSynchAnim.cpp:221
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);

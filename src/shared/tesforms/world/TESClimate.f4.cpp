@@ -24,7 +24,7 @@
 #include "types/TESModel.h"
 #include "types/TESFullName.h"
 
-// @f4 0x140398880
+// @f4 0x140398880  shared/tesforms/world/TESClimate.cpp:69
 namespace ns_TESClimate_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -106,7 +106,7 @@ TESClimate::TESClimate()
 }
 }   // namespace ns_TESClimate_ctor
 
-// @f4 0x140398c40
+// @f4 0x140398c40  shared/tesforms/world/TESClimate.cpp:193
 namespace ns_TESClimate_MakeDefault {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -216,7 +216,7 @@ void TESClimate::MakeDefault() {
 }
 }   // namespace ns_TESClimate_MakeDefault
 
-// @f4 0x1403990f0
+// @f4 0x1403990f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_ctor {
 // The constructor of ConcreteObjectFormFactory<TESClimate, 58, 56, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 58 (0x3a); then it sets its own vtable.  src: RTTI (the vtables it stores)

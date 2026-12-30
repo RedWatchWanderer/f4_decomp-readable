@@ -29,7 +29,7 @@
 #include <intrin.h>
 #include <algorithm>
 
-// @f4 0x1414898f0
+// @f4 0x1414898f0  jsoncpp/src/lib_json/jsoncpp.cpp:4515
 #pragma push_macro("CPPTL_AUTOLINK_DLL")
 #pragma push_macro("CPPTL_AUTOLINK_NAME")
 #pragma push_macro("CPPTL_JSON_ASSERTIONS_H_INCLUDED")
@@ -879,7 +879,7 @@ StyledStreamWriter::StyledStreamWriter(std::string indentation)
 #pragma pop_macro("JSON_USE_INT64_DOUBLE_CONVERSION")
 #pragma pop_macro("JSON_WRITER_H_INCLUDED")
 
-// @f4 0x14148ac20
+// @f4 0x14148ac20  jsoncpp/src/lib_json/jsoncpp.cpp:2174
 #pragma push_macro("CPPTL_AUTOLINK_DLL")
 #pragma push_macro("CPPTL_AUTOLINK_NAME")
 #pragma push_macro("CPPTL_JSON_ASSERTIONS_H_INCLUDED")
@@ -1782,7 +1782,7 @@ std::istream& operator>>(std::istream& sin, Value& root) {
 #pragma pop_macro("JSON_USE_INT64_DOUBLE_CONVERSION")
 #pragma pop_macro("JSON_WRITER_H_INCLUDED")
 
-// @f4 0x141492300
+// @f4 0x141492300  jsoncpp/src/lib_json/jsoncpp.cpp:1748
 namespace ns_Json_OurReader_decodeDouble_Value {
 // src: PC_PDB_2019 0x141492300
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::decodeDouble)
@@ -1937,7 +1937,7 @@ bool OurReader::decodeDouble(Token& token, Value& decoded) {
 }
 }   // namespace ns_Json_OurReader_decodeDouble_Value
 
-// @f4 0x141492780
+// @f4 0x141492780  jsoncpp/src/lib_json/jsoncpp.cpp:785
 namespace ns_Json_Reader_decodeDouble_Value {
 // src: PC_PDB_2019 0x141492780
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::decodeDouble(Token&, Value&))
@@ -2048,7 +2048,7 @@ bool Reader::decodeDouble(Token& token, Value& decoded) {
 }
 }   // namespace ns_Json_Reader_decodeDouble_Value
 
-// @f4 0x141493070
+// @f4 0x141493070  jsoncpp/src/lib_json/jsoncpp.cpp:1784
 namespace ns_Json_OurReader_decodeString_jsoncpp {
 // JsonCpp 1.6.2, amalgamated into jsoncpp.cpp: the parts this function and its callees use.
 void FreeDefaultAlignedAllocation(void* memory);
@@ -2299,7 +2299,7 @@ namespace Json
 }
 }   // namespace ns_Json_OurReader_decodeString_jsoncpp
 
-// @f4 0x1414932a0
+// @f4 0x1414932a0  jsoncpp/src/lib_json/jsoncpp.cpp:1795
 namespace ns_Json_OurReader_decodeString_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -2478,7 +2478,7 @@ namespace Json
 }
 }   // namespace ns_Json_OurReader_decodeString_basic_string
 
-// @f4 0x141493a30
+// @f4 0x141493a30  jsoncpp/src/lib_json/jsoncpp.cpp:821
 namespace ns_Json_Reader_decodeString_jsoncpp {
 // JsonCpp 1.6.2, amalgamated into jsoncpp.cpp: the parts this function and its callees use.
 void FreeDefaultAlignedAllocation(void* memory);
@@ -2729,7 +2729,7 @@ namespace Json
 }
 }   // namespace ns_Json_Reader_decodeString_jsoncpp
 
-// @f4 0x141493c60
+// @f4 0x141493c60  jsoncpp/src/lib_json/jsoncpp.cpp:832
 namespace ns_Json_Reader_decodeString_basic_string {
 void FreeDefaultAlignedAllocation(void* memory);
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -2908,7 +2908,7 @@ namespace Json
 }
 }   // namespace ns_Json_Reader_decodeString_basic_string
 
-// @f4 0x141494ae0
+// @f4 0x141494ae0  jsoncpp/src/lib_json/jsoncpp.cpp:2483
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_duplicateAndPrefixStringValue {
@@ -2966,7 +2966,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x1414964a0
+// @f4 0x1414964a0  jsoncpp/src/lib_json/jsoncpp.cpp:1982
 namespace ns_Json_OurReader_getFormattedErrorMessages {
 // src: PC_PDB_2019 0x1414964a0
 
@@ -3025,7 +3025,7 @@ std::string OurReader::getFormattedErrorMessages() const {
 }
 }   // namespace ns_Json_OurReader_getFormattedErrorMessages
 
-// @f4 0x141496740
+// @f4 0x141496740  jsoncpp/src/lib_json/jsoncpp.cpp:1024
 namespace ns_Json_Reader_getFormattedErrorMessages {
 // src: PC_PDB_2019 0x141496740
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::getFormattedErrorMessages)
@@ -3086,7 +3086,7 @@ std::string Reader::getFormattedErrorMessages() const {
 }
 }   // namespace ns_Json_Reader_getFormattedErrorMessages
 
-// @f4 0x141496c40
+// @f4 0x141496c40  jsoncpp/src/lib_json/jsoncpp.cpp:3557
 namespace ns_Json_Value_getMemberNames {
 // src: PC_PDB_2019 0x141496c40
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::getMemberNames)
@@ -3157,7 +3157,7 @@ Value::Members Value::getMemberNames() const {
 }
 }   // namespace ns_Json_Value_getMemberNames
 
-// @f4 0x141496f50
+// @f4 0x141496f50  jsoncpp/src/lib_json/jsoncpp.cpp:1998
 namespace ns_Json_OurReader_getStructuredErrors {
 // src: PC_PDB_2019 0x141496f50
 
@@ -3335,7 +3335,7 @@ namespace Json
 }
 }   // namespace ns_Json_OurReader_getStructuredErrors
 
-// @f4 0x1414970b0
+// @f4 0x1414970b0  jsoncpp/src/lib_json/jsoncpp.cpp:1040
 namespace ns_Json_Reader_getStructuredErrors {
 void FreeDefaultAlignedAllocation(void* memory);
 
@@ -3415,7 +3415,7 @@ namespace Json
 }
 }   // namespace ns_Json_Reader_getStructuredErrors
 
-// @f4 0x141497590
+// @f4 0x141497590  jsoncpp/src/lib_json/jsoncpp.cpp:5049
 extern uint8_t Nil_obj;
 
 void std_Tree_Erase_Tset_traits_basic_string(void*, void*);
@@ -3453,7 +3453,7 @@ void Json_getValidWriterKeys(std::set<std::string>* valid_keys)
     }
 }
 
-// @f4 0x1414978f0
+// @f4 0x1414978f0  jsoncpp/src/lib_json/jsoncpp.cpp:4466
 namespace ns_Json_StyledWriter_indent {
 namespace Json {
 
@@ -3486,7 +3486,7 @@ void Json::StyledWriter::indent()
 }
 }   // namespace ns_Json_StyledWriter_indent
 
-// @f4 0x141497e90
+// @f4 0x141497e90  jsoncpp/src/lib_json/jsoncpp.cpp:3206
 namespace ns_Json_Value_isConvertibleTo {
 extern "C" __declspec(dllimport) void __cdecl _wassert(
     const wchar_t* expression, const wchar_t* file, unsigned int line);
@@ -3581,7 +3581,7 @@ bool Value::isConvertibleTo(ValueType other) const {
 }
 }   // namespace ns_Json_Value_isConvertibleTo
 
-// @f4 0x141498b10
+// @f4 0x141498b10  jsoncpp/src/lib_json/jsoncpp.cpp:3821
 namespace ns_Json_Path_makePath {
 namespace Json {
 class Value;
@@ -3687,7 +3687,7 @@ void Path::makePath(const std::string &path, const InArgs &in) {
 } // namespace Json
 }   // namespace ns_Json_Path_makePath
 
-// @f4 0x141499340
+// @f4 0x141499340  jsoncpp/src/lib_json/jsoncpp.cpp:5020
 namespace ns_Json_StreamWriterBuilder_newStreamWriter {
 // src: PC_PDB_2019 0x141499340
 // src: jsoncpp 1.6.2 json_writer.cpp, StreamWriterBuilder::newStreamWriter (BuiltStyledStreamWriter ctor inlined)
@@ -3816,7 +3816,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
 } // namespace Json
 }   // namespace ns_Json_StreamWriterBuilder_newStreamWriter
 
-// @f4 0x14149a040
+// @f4 0x14149a040  jsoncpp/src/lib_json/jsoncpp.cpp:2163
 namespace ns_Json_parseFromStream {
 namespace Json {
 class Value;
@@ -3844,7 +3844,7 @@ bool parseFromStream(const CharReader::Factory& fact, std::istream& sin, Value* 
 }
 }   // namespace ns_Json_parseFromStream
 
-// @f4 0x14149b190
+// @f4 0x14149b190  jsoncpp/src/lib_json/jsoncpp.cpp:1650
 namespace ns_Json_OurReader_readArray {
 // src: PC_PDB_2019 0x14149b190
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readArray)
@@ -4080,7 +4080,7 @@ bool OurReader::readArray(Token& tokenStart) {
 }
 }   // namespace ns_Json_OurReader_readArray
 
-// @f4 0x14149b620
+// @f4 0x14149b620  jsoncpp/src/lib_json/jsoncpp.cpp:687
 namespace ns_Json_Reader_readArray {
 // src: PC_PDB_2019 0x14149b620
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readArray)
@@ -4316,7 +4316,7 @@ bool Reader::readArray(Token& tokenStart) {
 }
 }   // namespace ns_Json_Reader_readArray
 
-// @f4 0x14149c030
+// @f4 0x14149c030  jsoncpp/src/lib_json/jsoncpp.cpp:1588
 namespace ns_Json_OurReader_readObject {
 // src: PC_PDB_2019 0x14149c030
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readObject)
@@ -4607,7 +4607,7 @@ bool OurReader::readObject(Token& tokenStart) {
 }
 }   // namespace ns_Json_OurReader_readObject
 
-// @f4 0x14149c920
+// @f4 0x14149c920  jsoncpp/src/lib_json/jsoncpp.cpp:631
 namespace ns_Json_Reader_readObject {
 // src: PC_PDB_2019 0x14149c920
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readObject)
@@ -4877,7 +4877,7 @@ bool Reader::readObject(Token& tokenStart) {
 }
 }   // namespace ns_Json_Reader_readObject
 
-// @f4 0x14149d7d0
+// @f4 0x14149d7d0  jsoncpp/src/lib_json/jsoncpp.cpp:1295
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_OurReader_readValue {
@@ -5313,7 +5313,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x14149dd20
+// @f4 0x14149dd20  jsoncpp/src/lib_json/jsoncpp.cpp:332
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_Reader_readValue {
@@ -5753,7 +5753,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x1414a17e0
+// @f4 0x1414a17e0  jsoncpp/src/lib_json/jsoncpp.cpp:4083
 namespace ns_Json_valueToQuotedString {
 // src: PC_PDB_2019 0x1414a17e0
 // src: jsoncpp 0.10.5 dist/jsoncpp.cpp, Json::valueToQuotedString (MIT licence, (c) Baptiste Lepilleur and The JsonCpp Authors)
@@ -5825,7 +5825,7 @@ std::string valueToQuotedString(const char* value) {
 }
 }   // namespace ns_Json_valueToQuotedString
 
-// @f4 0x1414a1df0
+// @f4 0x1414a1df0  jsoncpp/src/lib_json/jsoncpp.cpp:4160
 namespace ns_Json_valueToQuotedStringN {
 // src: PC_PDB_2019 0x1414a1df0
 // src: jsoncpp 0.10.5 dist/jsoncpp.cpp, Json::valueToQuotedStringN (MIT licence, (c) Baptiste Lepilleur and The JsonCpp Authors)
@@ -5901,7 +5901,7 @@ std::string valueToQuotedStringN(const char* value, unsigned length) {
 }
 }   // namespace ns_Json_valueToQuotedStringN
 
-// @f4 0x1414a2470
+// @f4 0x1414a2470  jsoncpp/src/lib_json/jsoncpp.cpp:4044
 namespace ns_Json_valueToString_double {
 extern const char str_src_lib_json_jsoncpp_cpp[];
 extern const char str_len_0[];
@@ -5933,7 +5933,7 @@ std::string valueToString(double value)
 }
 }   // namespace ns_Json_valueToString_double
 
-// @f4 0x1414a2560
+// @f4 0x1414a2560  jsoncpp/src/lib_json/jsoncpp.cpp:4011
 namespace ns_Json_valueToString_int64 {
 extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern wchar_t str_current_buffer[];
@@ -5964,7 +5964,7 @@ std::string valueToString(__int64 value)
 } // namespace Json
 }   // namespace ns_Json_valueToString_int64
 
-// @f4 0x1414a2a80
+// @f4 0x1414a2a80  jsoncpp/src/lib_json/jsoncpp.cpp:4857
 namespace ns_Json_BuiltStyledStreamWriter_writeArrayValue {
 extern const wchar_t str_childValues_size_size[];
 extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
@@ -6119,7 +6119,7 @@ void BuiltStyledStreamWriter::writeArrayValue(const Value& value)
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_writeArrayValue
 
-// @f4 0x1414a2e10
+// @f4 0x1414a2e10  jsoncpp/src/lib_json/jsoncpp.cpp:4583
 namespace ns_Json_StyledStreamWriter_writeArrayValue {
 // src: PC_PDB_2019 0x1414a2e10
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::writeArrayValue)
@@ -6217,7 +6217,7 @@ void StyledStreamWriter::writeArrayValue(const Value& value) {
 }
 }   // namespace ns_Json_StyledStreamWriter_writeArrayValue
 
-// @f4 0x1414a3130
+// @f4 0x1414a3130  jsoncpp/src/lib_json/jsoncpp.cpp:4372
 namespace ns_Json_StyledWriter_writeArrayValue {
 // src: PC_PDB_2019 0x1414a3130
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp, StyledWriter::writeArrayValue (MIT licence, (c) 2007-2010 Baptiste Lepilleur)
@@ -6319,7 +6319,7 @@ void StyledWriter::writeArrayValue(const Value& value) {
 }
 }   // namespace ns_Json_StyledWriter_writeArrayValue
 
-// @f4 0x1414a3f40
+// @f4 0x1414a3f40  jsoncpp/src/lib_json/jsoncpp.cpp:4798
 namespace ns_Json_BuiltStyledStreamWriter_writeValue {
 // src: PC_PDB_2019 0x1414a3f40
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (BuiltStyledStreamWriter::writeValue)
@@ -6508,7 +6508,7 @@ void BuiltStyledStreamWriter::writeValue(const Value& value) {
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_writeValue
 
-// @f4 0x1414a4520
+// @f4 0x1414a4520  jsoncpp/src/lib_json/jsoncpp.cpp:4248
 namespace ns_Json_FastWriter_writeValue {
 // src: PC_PDB_2019 0x1414a4520
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (FastWriter::writeValue)
@@ -6631,7 +6631,7 @@ void FastWriter::writeValue(const Value& value) {
 }
 }   // namespace ns_Json_FastWriter_writeValue
 
-// @f4 0x1414a4ca0
+// @f4 0x1414a4ca0  jsoncpp/src/lib_json/jsoncpp.cpp:4531
 namespace ns_Json_StyledStreamWriter_writeValue {
 // src: PC_PDB_2019 0x1414a4ca0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::writeValue)
@@ -6779,7 +6779,7 @@ void StyledStreamWriter::writeValue(const Value& value) {
 }
 }   // namespace ns_Json_StyledStreamWriter_writeValue
 
-// @f4 0x1414a5220
+// @f4 0x1414a5220  jsoncpp/src/lib_json/jsoncpp.cpp:4313
 namespace ns_Json_StyledWriter_writeValue {
 // src: PC_PDB_2019 0x1414a5220
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::writeValue)

@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "types/NiColorData.h"
 
-// @f4 0x141c6dc20
+// @f4 0x141c6dc20  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:113
 namespace ns_NiPSysColorModifier_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

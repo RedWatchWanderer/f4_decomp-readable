@@ -6,7 +6,7 @@
 #include "types/hknpMotionIdBaseDiscriminant.h"
 #include "types/hknpSolverIdDiscriminant.h"
 
-// @f4 0x14175ebb0
+// @f4 0x14175ebb0  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:85
 namespace ns_hknpMotionManager_dtor {
 // Destroying the physics motion manager: free the motion buffer unless the user owns it, then the motion grid and
 // motion arrays release themselves.
@@ -62,7 +62,7 @@ hknpMotionManager::~hknpMotionManager()
 }
 }   // namespace ns_hknpMotionManager_dtor
 
-// @f4 0x14175f1b0
+// @f4 0x14175f1b0  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:271
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionManager_allocateMotion {
 #define g_vectorfConstants g_vectorfConstants_2

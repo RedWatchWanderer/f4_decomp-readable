@@ -40,7 +40,7 @@
 #include "enums/BSClothUtils.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x141d6c590
+// @f4 0x141d6c590  bshavok/bhkWorld.cpp:3405
 namespace ns_hclBSWorld_AddClothInstances {
 // hclBSWorld::AddClothInstances: adds every cloth instance the world does not hold yet, under the world's write lock.
 
@@ -95,7 +95,7 @@ void hclBSWorld::AddClothInstances(const BSTArray<hkRefPtr<hclClothInstance>, BS
 }
 }   // namespace ns_hclBSWorld_AddClothInstances
 
-// @f4 0x141d6c840
+// @f4 0x141d6c840  bshavok/bhkWorld.cpp:3097
 namespace ns_hknpBSWorld_ProcessDeferredCommands {
 struct hknpBodyId {
     int value;
@@ -336,7 +336,7 @@ void hknpBSWorld::ProcessDeferredCommands() {
 }
 }   // namespace ns_hknpBSWorld_ProcessDeferredCommands
 
-// @f4 0x141d6d330
+// @f4 0x141d6d330  bshavok/bhkWorld.cpp:3355
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBSWorld_activateBody {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -411,7 +411,7 @@ void hknpBSWorld::activateBody(hknpBodyId aBodyId)
 }   // namespace ns_hknpBSWorld_activateBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d6d400
+// @f4 0x141d6d400  bshavok/bhkWorld.cpp:3284
 namespace ns_hknpBSWorld_clearBodyProperty {
 
 class hknpThreadSafetyCheck
@@ -471,7 +471,7 @@ void hknpBSWorld::clearBodyProperty(hknpBodyId bodyId, unsigned short key)
 }
 }   // namespace ns_hknpBSWorld_clearBodyProperty
 
-// @f4 0x141d6d530
+// @f4 0x141d6d530  bshavok/bhkWorld.cpp:3309
 namespace ns_hknpBSWorld_setBodyStatic {
 
 struct hknpMotionId
@@ -538,7 +538,7 @@ void hknpBSWorld::setBodyStatic(hknpBodyId bodyId, hknpWorld::RebuildCachesMode 
 }
 }   // namespace ns_hknpBSWorld_setBodyStatic
 
-// @f4 0x141d6e3b0
+// @f4 0x141d6e3b0  bshavok/bhkWorld.cpp:867
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_bhkWorld_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -668,7 +668,7 @@ bhkWorld::~bhkWorld()
 }   // namespace ns_bhkWorld_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141d6e840
+// @f4 0x141d6e840  bshavok/bhkWorld.cpp:2775
 namespace ns_bhkWorld_GetGravity {
 // Returns the gravity vector of the physics world, under a read mark of the world.
 
@@ -1006,7 +1006,7 @@ const hkVector4f& bhkWorld::GetGravity() const
 }
 }   // namespace ns_bhkWorld_GetGravity
 
-// @f4 0x141d6e910
+// @f4 0x141d6e910  bshavok/bhkWorld.cpp:2785
 namespace ns_bhkWorld_AddTrapListener {
 class hknpWorld;
 class bhkTrapListener;
@@ -1104,7 +1104,7 @@ void bhkWorld::AddTrapListener(bhkTrapListener* apListener)
 }
 }   // namespace ns_bhkWorld_AddTrapListener
 
-// @f4 0x141d6f7b0
+// @f4 0x141d6f7b0  bshavok/bhkWorld.cpp:1233
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_bhkWorld_InitializeClothJobs {
@@ -1295,7 +1295,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141d70240
+// @f4 0x141d70240  bshavok/bhkWorld.cpp:1050
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("ReleaseDefaultShape")
 #pragma push_macro("SetMemorySystemInstance")
@@ -1464,7 +1464,7 @@ void bhkWorld::QuitSystem() {
 #pragma pop_macro("windListenerCount")
 #pragma pop_macro("windListeners")
 
-// @f4 0x141d70640
+// @f4 0x141d70640  bshavok/bhkWorld.cpp:1668
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_bhkWorld_PickObject {
@@ -1730,7 +1730,7 @@ bool bhkWorld::PickObject(bhkPickData &arPickData) {
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141d70b30
+// @f4 0x141d70b30  bshavok/bhkWorld.cpp:1760
 namespace ns_bhkWorld_AddObjectsAndMoveController {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -1929,7 +1929,7 @@ bool bhkWorld::AddObjectsAndMoveController(NiAVObject* apObject, NiAVObject* apR
 }
 }   // namespace ns_bhkWorld_AddObjectsAndMoveController
 
-// @f4 0x141d71c50
+// @f4 0x141d71c50  bshavok/bhkWorld.cpp:2408
 namespace ns_bhkWorld_AddObject {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;  // set while this thread already holds the physics world
 extern bool bhkWorld_bInitGroupDuringAdd;
@@ -2125,7 +2125,7 @@ void bhkWorld::AddObject(bhkNPCollisionObject *apCollision, bhkWorldNS::ObjectRe
 }
 }   // namespace ns_bhkWorld_AddObject
 
-// @f4 0x141d72090
+// @f4 0x141d72090  bshavok/bhkWorld.cpp:2684
 namespace ns_bhkWorld_AddPhysicsStepListener {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -2198,7 +2198,7 @@ void bhkWorld::AddPhysicsStepListener(bhkIWorldStepListener& arListener)
 }
 }   // namespace ns_bhkWorld_AddPhysicsStepListener
 
-// @f4 0x141d72190
+// @f4 0x141d72190  bshavok/bhkWorld.cpp:2694
 namespace ns_bhkWorld_RemovePhysicsStepListener {
 
 
@@ -2276,7 +2276,7 @@ bool bhkWorld::RemovePhysicsStepListener(bhkIWorldStepListener& arListener)
 }
 }   // namespace ns_bhkWorld_RemovePhysicsStepListener
 
-// @f4 0x141d72510
+// @f4 0x141d72510  bshavok/bhkWorld.cpp:2802
 namespace ns_bhkWorld_AddPhysicsSystem {
 // The thread is inside a Havok world step (the world is already locked for it).
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -2369,7 +2369,7 @@ void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& arPhysicsSystem, bool aStartA
 }
 }   // namespace ns_bhkWorld_AddPhysicsSystem
 
-// @f4 0x141d72770
+// @f4 0x141d72770  bshavok/bhkWorld.cpp:2821
 namespace ns_bhkWorld_CreateRagdollInstance {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -2452,7 +2452,7 @@ hknpRagdoll* bhkWorld::CreateRagdollInstance(hknpRagdollData& arPhysicsSystem, c
 }
 }   // namespace ns_bhkWorld_CreateRagdollInstance
 
-// @f4 0x141d732b0
+// @f4 0x141d732b0  bshavok/bhkWorld.cpp:547
 namespace ns_BSClothJobs_SolveClothJob {
 extern unsigned long hkMonitorStream_m_instance;
 extern __declspec(thread) unsigned etMemContextS;
@@ -2753,7 +2753,7 @@ void SolveClothJob(void *apData) {
 } // namespace BSClothJobs
 }   // namespace ns_BSClothJobs_SolveClothJob
 
-// @f4 0x141d73bc0
+// @f4 0x141d73bc0  bshavok/bhkWorld.cpp:1776
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkWorld_lambda_298d2b16_operator_call {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3078,7 +3078,7 @@ int bhkWorld_lambda_298d2b16_operator_call(Closure *self, bhkNPCollisionObject *
 }   // namespace ns_bhkWorld_lambda_298d2b16_operator_call
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d758f0
+// @f4 0x141d758f0  bshavok/bhkWorld.cpp:482
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StepHelper_lambda_d99e8107 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3219,7 +3219,7 @@ void StepHelper_lambda_d99e8107(hkTaskGraph& arGraph, BSJobs::JobList* apJobList
 }   // namespace ns_StepHelper_lambda_d99e8107
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d7a2e0
+// @f4 0x141d7a2e0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpBSScaleConvexShapeCommand {
 // src: PDB 1.10.155
 
@@ -3274,7 +3274,7 @@ uint32_t BSTArray<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScal
 }
 }   // namespace ns_BSTArray_Add_hknpBSScaleConvexShapeCommand
 
-// @f4 0x141d7e1c0
+// @f4 0x141d7e1c0  Havok/physics/physics/dynamics/world/hknpWorld.inl:420
 namespace ns_hknpWorld_setBodyKeyframed {
 
 class hknpThreadSafetyCheck {
@@ -3315,7 +3315,7 @@ void hknpWorld::setBodyKeyframed(hknpBodyId bodyId, RebuildCachesMode)
 }
 }   // namespace ns_hknpWorld_setBodyKeyframed
 
-// @f4 0x141d7e210
+// @f4 0x141d7e210  Havok/physics/physics/dynamics/world/hknpWorld.inl:411
 namespace ns_hknpWorld_setBodyStatic {
 
 struct hknpMotionId

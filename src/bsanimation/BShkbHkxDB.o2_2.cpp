@@ -10,7 +10,7 @@
 #include "shared/ScatterEntry.h"
 #include "havok_base.h"
 
-// @f4 0x1414ae0b0
+// @f4 0x1414ae0b0  bscore/bstintrusiverbtree.h:349
 struct TreeKey {
     uint64_t high;
     uint64_t low;
@@ -68,7 +68,7 @@ TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* node, const Tree
     return result;
 }
 
-// @f4 0x1414ae1e0
+// @f4 0x1414ae1e0  bsresource/bsresourceentrycache.h:814
 struct HashKey
 {
     unsigned int low;    // 00
@@ -121,7 +121,7 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
     return result;
 }
 
-// @f4 0x1414ae2b0
+// @f4 0x1414ae2b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
 struct ScatterTable
 {
@@ -171,7 +171,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
-// @f4 0x1414ae400
+// @f4 0x1414ae400  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
 // Engine helpers, bound by address.
 extern void BSCRC32_GenerateCRC_uint64(void* result, void* key, bool flag);
@@ -195,7 +195,7 @@ void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** aKey, 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
-// @f4 0x1414ae500
+// @f4 0x1414ae500  bsresource/bsresourceentrycache.h:156
 // addr: 0x1414ae500
 // src: reasoned
 
@@ -242,13 +242,13 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryC
     return acquired;
 }
 
-// @f4 0x1414ae5c0
+// @f4 0x1414ae5c0  bsresource/BSResourceEntryDB.h:1377
 int BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush()
 {
     return 0;
 }
 
-// @f4 0x1414ae5d0
+// @f4 0x1414ae5d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkResource_clearAndDeallocate {
 // Empties an hkArray of 8-byte elements and gives its buffer back to the given allocator, unless the array does
 // not own its buffer.
@@ -292,7 +292,7 @@ void hkArray::hkArrayBase_hkResource_clearAndDeallocate(hkMemoryAllocator& alloc
 }
 }   // namespace ns_hkArrayBase_hkResource_clearAndDeallocate
 
-// @f4 0x1414ae630
+// @f4 0x1414ae630  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkResource_pushBack {
 // _pushBack: appends an 8-byte element to an array, growing the buffer through the given allocator first when
 // it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -343,7 +343,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<uint64_t>::_pushBack(hkMemoryAllocator& alloc, const uint64_t& t);
 }   // namespace ns_hkArrayBase_hkResource_pushBack
 
-// @f4 0x1414ae690
+// @f4 0x1414ae690  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -384,7 +384,7 @@ void BufferStub::hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate(
 }
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1414ae700
+// @f4 0x1414ae700  bsanimation/BShkbHkxDB.cpp:179
 struct Obj {
     char m_pad_0x0[0x10];
     void* m_value;
@@ -392,7 +392,7 @@ struct Obj {
 
 bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->m_value != 0; return out; }
 
-// @f4 0x1414ae710
+// @f4 0x1414ae710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -456,7 +456,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1414ae770
+// @f4 0x1414ae770  bsanimation/BShkbHkxDB.cpp:158
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -485,7 +485,7 @@ uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t a
     return value3;
 }
 
-// @f4 0x1414ae7a0
+// @f4 0x1414ae7a0  bsanimation/BShkbHkxDB.cpp:171
 struct Arg1;
 
 struct Arg1
@@ -499,14 +499,14 @@ Arg1* BShkbHkxDB_StreamAdaptor_seek(void*, Arg1* apArg1)
 	return apArg1;
 }
 
-// @f4 0x1414ae7b0
+// @f4 0x1414ae7b0  bsanimation/BShkbHkxDB.cpp:176
 unsigned char* BShkbHkxDB_StreamAdaptor_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x1414ae7c0
+// @f4 0x1414ae7c0  bsanimation/BShkbHkxDB.cpp:182
 // The record the adaptor points at; layout from this function's own accesses.
 struct BShkbHkxDB_StreamAdaptorRecord
 {
@@ -535,7 +535,7 @@ int32_t BShkbHkxDB::StreamAdaptor::sysGetFileSize()
     return unk10->unk08;
 }
 
-// @f4 0x1414ae7d0
+// @f4 0x1414ae7d0  bsanimation/BShkbHkxDB.cpp:174
 struct UnknownRecord
 {
     int unk00;

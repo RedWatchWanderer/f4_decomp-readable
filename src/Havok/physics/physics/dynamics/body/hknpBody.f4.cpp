@@ -17,7 +17,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x1414db1e0
+// @f4 0x1414db1e0  Havok/physics/physics/dynamics/body/hknpBody.cpp:28
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ??0hknpBodyCinfo@@QEAA@XZ

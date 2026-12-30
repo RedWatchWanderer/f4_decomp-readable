@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141ddc6e0
+// @f4 0x141ddc6e0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:150
 namespace ns_hclClothInstance_setBuffer {
 class hclBuffer;
 
@@ -127,7 +127,7 @@ void hclClothInstance::setBuffer(unsigned int index, hclBuffer* buffer)
 }
 }   // namespace ns_hclClothInstance_setBuffer
 
-// @f4 0x141ddc7a0
+// @f4 0x141ddc7a0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:164
 namespace ns_hclClothInstance_setTransformSet {
 // Havok object model layouts  // src: PDB 1.10.155
 struct hclTransformSet;
@@ -214,7 +214,7 @@ void hclClothInstance::setTransformSet(int index, hclTransformSet* transformSet)
 }
 }   // namespace ns_hclClothInstance_setTransformSet
 
-// @f4 0x141ddc850
+// @f4 0x141ddc850  Havok/cloth/cloth/cloth/hclClothInstance.cpp:177
 namespace ns_hclClothInstance_addAction {
 class hclAction
 {
@@ -274,7 +274,7 @@ void hclClothInstance::hclClothInstance_addAction(hclAction* action)
 }
 }   // namespace ns_hclClothInstance_addAction
 
-// @f4 0x141ddc960
+// @f4 0x141ddc960  Havok/cloth/cloth/cloth/hclClothInstance.cpp:89
 namespace ns_hclClothInstance_getActiveSimClothIndices {
 class hclOperator:public hkReferencedObject {public:
  unsigned __int64 m_name_m_stringAndFlag; int m_type; unsigned field1c;
@@ -307,7 +307,7 @@ void hclClothInstance::getActiveSimClothIndices(unsigned stateIndex,hkArray<unsi
 }
 }   // namespace ns_hclClothInstance_getActiveSimClothIndices
 
-// @f4 0x141ddcd00
+// @f4 0x141ddcd00  Havok/cloth/cloth/cloth/hclClothInstance.cpp:293
 namespace ns_hclClothInstance_preExecuteCloth {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -487,7 +487,7 @@ void hclClothInstance::_preExecuteCloth(hclOperatorExecutionData &executionData)
 }
 }   // namespace ns_hclClothInstance_preExecuteCloth
 
-// @f4 0x141ddd090
+// @f4 0x141ddd090  Havok/cloth/cloth/cloth/hclClothInstance.cpp:512
 namespace ns_hclClothInstance_postExecuteCloth {
 extern unsigned long hkMonitorStream_m_instance;   // TLS slot holding the thread's monitor stream
 
@@ -694,7 +694,7 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
 }
 }   // namespace ns_hclClothInstance_postExecuteCloth
 
-// @f4 0x141ddd2f0
+// @f4 0x141ddd2f0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:453
 namespace ns_hclClothInstance_prepareTempBuffers {
 extern uint32_t hkMonitorStream_m_instance;
 extern const char str_TtRuntime_Buffers_Prepare[];
@@ -825,7 +825,7 @@ void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, cons
 }
 }   // namespace ns_hclClothInstance_prepareTempBuffers
 
-// @f4 0x141ddd6a0
+// @f4 0x141ddd6a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -847,7 +847,7 @@ void hkArray_hclBuffer_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array)
 }
 }   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ddd700
+// @f4 0x141ddd700  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -869,7 +869,7 @@ void hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor(PhysicsArrayStora
 }
 }   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ddd760
+// @f4 0x141ddd760  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -891,7 +891,7 @@ void hkArray_hclTransformSet_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* 
 }
 }   // namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ddd7f0
+// @f4 0x141ddd7f0  Havok/cloth/cloth/cloth/hclClothInstance.h:32
 namespace ns_hclClothInstance_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -967,7 +967,7 @@ hclClothInstance* hclClothInstance::hclClothInstance_scalar_deleting_dtor(unsign
 }
 }   // namespace ns_hclClothInstance_scalar_deleting_dtor
 
-// @f4 0x141ddd8d0
+// @f4 0x141ddd8d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -993,7 +993,7 @@ void Array::hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate
 
-// @f4 0x141ddd930
+// @f4 0x141ddd930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclSimClothInstance_clearAndDeallocate {
 typedef void* Element;
 
@@ -1023,7 +1023,7 @@ void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hclSimClothInstance_clearAndDeallocate
 
-// @f4 0x141ddd990
+// @f4 0x141ddd990  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -1049,7 +1049,7 @@ void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& al
 }
 }   // namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate
 
-// @f4 0x141ddd9f0
+// @f4 0x141ddd9f0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclSimClothInstance_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1069,7 +1069,7 @@ void Array::hkArrayBase_hclSimClothInstance_pushBack(Allocator& alloc, const Ele
 }
 }   // namespace ns_hkArrayBase_hclSimClothInstance_pushBack
 
-// @f4 0x141ddda40
+// @f4 0x141ddda40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclBuffer_reserve {
 // The array-like object whose size field lives at offset 0xC.
 struct GrowTarget {
@@ -1099,7 +1099,7 @@ int* hkArrayBase_hclBuffer_reserve(GrowTarget* obj, int* out, void* alloc, int n
 }
 }   // namespace ns_hkArrayBase_hclBuffer_reserve
 
-// @f4 0x141ddda90
+// @f4 0x141ddda90  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclTransformSet_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -1121,7 +1121,7 @@ int32_t* hkArrayBase_hclTransformSet_reserve(hkArray16* self, int32_t* res, void
 }
 }   // namespace ns_hkArrayBase_hclTransformSet_reserve
 
-// @f4 0x141dddae0
+// @f4 0x141dddae0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hclBuffer_setSize {
 // src: Havok 2014 SDK (hkBaseTypes.h, hkArray.h, hkArray.inl, hkArrayUtil.h)
 
@@ -1177,7 +1177,7 @@ void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fill)
 template class hkArrayBase<void*>;
 }   // namespace ns_hkArrayBase_hclBuffer_setSize
 
-// @f4 0x141dddb70
+// @f4 0x141dddb70  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hclTransformSet_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -1198,7 +1198,7 @@ void hkArrayBase_hclTransformSet_setSize(hkArray8* self, void* alloc, int numEle
 }
 }   // namespace ns_hkArrayBase_hclTransformSet_setSize
 
-// @f4 0x141dddc30
+// @f4 0x141dddc30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate {
 // Allocator interface; slot 4 frees a block of the given size.
 class hkMemoryAllocator
@@ -1235,7 +1235,7 @@ void hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate(ItemArray* ar
 }
 }   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dddc90
+// @f4 0x141dddc90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -1276,7 +1276,7 @@ void BufferStub::FreeBlock()
 }
 }   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dddcf0
+// @f4 0x141dddcf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -1298,7 +1298,7 @@ void hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate(Physics
 }
 }   // namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dddda0
+// @f4 0x141dddda0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1362,7 +1362,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141ddde00
+// @f4 0x141ddde00  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -1384,7 +1384,7 @@ void hkArray_hclBuffer_hkContainerHeapAllocator_setSize(hkArray8* self, int numE
 }
 }   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_setSize
 
-// @f4 0x141dddea0
+// @f4 0x141dddea0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);

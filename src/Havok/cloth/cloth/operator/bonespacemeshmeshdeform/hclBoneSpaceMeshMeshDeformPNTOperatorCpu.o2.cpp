@@ -4,7 +4,7 @@
 #include "shared/Member40_Object.h"
 #include "enums/hclOperatorType.h"
 
-// @f4 0x141eb5930
+// @f4 0x141eb5930  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:15
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu {
 // Bone-space mesh mesh deform operator, PNT variant. Builds the operator: it runs the
 // hclBoneSpaceMeshMeshDeformOperator base with kind 0x1C, installs this operator's own
@@ -67,7 +67,7 @@ hclBoneSpaceMeshMeshDeformPNTOperator* hclBoneSpaceMeshMeshDeformPNTOperator_cto
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu
 
-// @f4 0x141eb59a0
+// @f4 0x141eb59a0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:20
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_dtor {
 struct Operator;
 
@@ -123,7 +123,7 @@ void hclBoneSpaceMeshMeshDeformPNTOperator_dtor(hclBoneSpaceMeshMeshDeformPNTOpe
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_dtor
 
-// @f4 0x141eb5a60
+// @f4 0x141eb5a60  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:25
 class hclBoneSpaceMeshMeshDeformPNTOperator;
 
 unsigned int hclBoneSpaceMeshMeshDeformPNTOperator_spuElfsSupported(const hclBoneSpaceMeshMeshDeformPNTOperator*)
@@ -131,7 +131,7 @@ unsigned int hclBoneSpaceMeshMeshDeformPNTOperator_spuElfsSupported(const hclBon
     return 0x1u;
 }
 
-// @f4 0x141eb5a70
+// @f4 0x141eb5a70  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:30
 void hclBoneSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclBoneSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* apArg2)
@@ -140,7 +140,7 @@ void* hclBoneSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* apA
     return apArg2;
 }
 
-// @f4 0x141eb5a90
+// @f4 0x141eb5a90  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:99
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage {
 struct hclBoneSpaceMeshMeshDeformPNTOperator;
 
@@ -167,7 +167,7 @@ void hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBoneSpaceMeshMeshDe
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage
 
-// @f4 0x141eb5b20
+// @f4 0x141eb5b20  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:46
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu {
 struct Object;
 struct Object2;

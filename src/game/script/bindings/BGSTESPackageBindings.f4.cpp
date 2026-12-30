@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/VarType.h"
 
-// @f4 0x141447f70
+// @f4 0x141447f70  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -146,7 +146,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings
 
-// @f4 0x1414481a0
+// @f4 0x1414481a0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -285,7 +285,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSTESPackageBindings
 
-// @f4 0x141448450
+// @f4 0x141448450  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings {
 // BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings: binds a script object to the game object it stands for: looks up the type id of the object's script
 // type, takes the object's handle from the handle policy, and binds when the handle is of that type or is the empty
@@ -424,7 +424,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings(const BSTSmart
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESPackageBindings
 
-// @f4 0x1414488e0
+// @f4 0x1414488e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest {
 // The object the native function is bound to.
 struct Self;
@@ -487,7 +487,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest(LocalVari
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_TESQuest
 
-// @f4 0x141448980
+// @f4 0x141448980  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESPackage_0 {
 // The object the native function is bound to.
 struct Self;

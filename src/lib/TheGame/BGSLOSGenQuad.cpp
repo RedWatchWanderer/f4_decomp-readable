@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142a6b9d0
+// @f4 0x142a6b9d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuad {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuad;
 void* atexit_atonexit(void*);
@@ -14,7 +14,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuad
 
-// @f4 0x142a6b9e0
+// @f4 0x142a6b9e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuad {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuad;
 void* atexit_atonexit(void*);

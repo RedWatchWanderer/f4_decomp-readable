@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1409c1820
+// @f4 0x1409c1820  game/ai/FaceEmotionalIdles.cpp:103
 // src: PC_PDB_2019 0x1409c1820
 extern float* state_pStateDataA;
 namespace

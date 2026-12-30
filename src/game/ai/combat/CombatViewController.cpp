@@ -32,7 +32,7 @@
 #include "AITimer.h"
 #include "types/CombatPathStateChangeEvent.h"
 
-// @f4 0x1409bbce0
+// @f4 0x1409bbce0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -47,7 +47,7 @@ PairB220* CombatViewController_lambda_3763db3e_ctor(PairB220* self, void* first,
     return self;
 }
 
-// @f4 0x1409bbd00
+// @f4 0x1409bbd00  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -71,7 +71,7 @@ bool HolderStub::CombatViewController_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1409bbd40
+// @f4 0x1409bbd40  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatViewController_lambda_3917b636_ctor(const Handle32& other);
@@ -86,7 +86,7 @@ Handle32& Handle32::CombatViewController_lambda_3917b636_ctor(const Handle32& ot
     return *this;
 }
 
-// @f4 0x1409bbd50
+// @f4 0x1409bbd50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatViewController_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -106,7 +106,7 @@ bool CombatViewController_lambda_3917b636_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_CombatViewController_lambda_3917b636_operator_call
 
-// @f4 0x1409bbda0
+// @f4 0x1409bbda0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatViewController_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -133,7 +133,7 @@ bool CombatViewController_lambda_4b841932_operator_call(void* context, Entry** a
 }
 }   // namespace ns_CombatViewController_lambda_4b841932_operator_call
 
-// @f4 0x1409bbdf0
+// @f4 0x1409bbdf0  game/ai/combat/CombatViewController.cpp:62
 namespace ns_CombatViewController_ctor {
 void CombatController_AddViewController(void* target, void* controller);
 
@@ -180,7 +180,7 @@ CombatViewController::CombatViewController(void* target, int mode) : target(targ
 }
 }   // namespace ns_CombatViewController_ctor
 
-// @f4 0x1409bbe40
+// @f4 0x1409bbe40  game/ai/combat/CombatViewController.cpp:68
 namespace ns_CombatViewController_dtor {
 extern "C" void* CombatViewController_vftable;
 extern "C" void CombatController_RemoveViewController(void* self, void* owner);
@@ -197,13 +197,13 @@ extern "C" void CombatViewController_dtor(CombatViewController* self)
 }
 }   // namespace ns_CombatViewController_dtor
 
-// @f4 0x1409bbe80
+// @f4 0x1409bbe80  game/ai/combat/CombatViewController.cpp:52
 // Does nothing (an empty override or callback).
 void CombatViewController_Update()
 {
 }
 
-// @f4 0x1409bbe90
+// @f4 0x1409bbe90  game/ai/combat/CombatViewController.cpp:76
 struct PlacedObject
 {
     uint64_t unk00;
@@ -222,7 +222,7 @@ void CombatViewController_SetView(PlacedObject* object, const NiPoint3* newPosit
     object->dirtyFlags |= 1;
 }
 
-// @f4 0x1409bbeb0
+// @f4 0x1409bbeb0  game/ai/combat/CombatViewController.cpp:84
 namespace ns_CombatViewController_ClearView {
 // ClearLowBit of the flag word at +0x2C.
 // src: reasoned name
@@ -242,7 +242,7 @@ void FlagWordOwner::ClearLowBit()
 }
 }   // namespace ns_CombatViewController_ClearView
 
-// @f4 0x1409bbec0
+// @f4 0x1409bbec0  game/ai/combat/CombatViewController.cpp:91
 namespace ns_CombatViewController_SaveGame {
 extern "C" void CombatObjectT_SaveGame_CombatObject();
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
@@ -286,7 +286,7 @@ extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSav
 }
 }   // namespace ns_CombatViewController_SaveGame
 
-// @f4 0x1409bbf80
+// @f4 0x1409bbf80  game/ai/combat/CombatViewController.cpp:102
 namespace ns_CombatViewController_LoadGame {
 extern "C" void CombatObjectT_LoadGame_CombatObject(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dest, uint32_t count, uint32_t itemSize);
@@ -310,13 +310,13 @@ extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoa
 }
 }   // namespace ns_CombatViewController_LoadGame
 
-// @f4 0x1409bbff0
+// @f4 0x1409bbff0  game/ai/combat/CombatViewController.cpp:115
 // Does nothing (an empty override or callback).
 void CombatViewController_FinishLoadGame()
 {
 }
 
-// @f4 0x1409bc000
+// @f4 0x1409bc000  game/ai/combat/CombatViewController.cpp:53
 namespace ns_CombatViewController_GetObjectType {
 extern uint32_t CombatViewController_GetClassType_local_static_guard;
 extern const char str_CombatViewController[];
@@ -333,7 +333,7 @@ uint32_t CombatViewController_GetObjectType()
 }
 }   // namespace ns_CombatViewController_GetObjectType
 
-// @f4 0x1409bc040
+// @f4 0x1409bc040  game/ai/combat/CombatViewController.cpp:160
 namespace ns_CombatViewControllerStandard_ctor {
 struct CombatViewControllerStandard;
 
@@ -370,7 +370,7 @@ void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, Co
 }
 }   // namespace ns_CombatViewControllerStandard_ctor
 
-// @f4 0x1409bc380
+// @f4 0x1409bc380  game/ai/combat/CombatViewController.cpp:54
 namespace ns_CombatViewControllerStandard_GetObjectType {
 extern uint32_t CombatViewControllerStandard_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerStandard[];
@@ -387,7 +387,7 @@ uint32_t CombatViewControllerStandard_GetObjectType()
 }
 }   // namespace ns_CombatViewControllerStandard_GetObjectType
 
-// @f4 0x1409bc3c0
+// @f4 0x1409bc3c0  game/ai/combat/CombatViewController.cpp:213
 namespace ns_CombatViewControllerGlance_ctor_NiPoint3 {
 void CombatController_AddViewController(void* target, void* controller);
 float BSRandom_Float(float first, float second);
@@ -471,7 +471,7 @@ CombatViewControllerGlance::CombatViewControllerGlance(void* apCombatController,
 }
 }   // namespace ns_CombatViewControllerGlance_ctor_NiPoint3
 
-// @f4 0x1409bc560
+// @f4 0x1409bc560  game/ai/combat/CombatViewController.cpp:233
 namespace ns_CombatViewControllerGlance_Update {
 // src: PC_PDB_2019 0x1409bc560  CombatViewControllerGlance::Update
 extern "C" float AITimer_fTimer;
@@ -522,7 +522,7 @@ void CombatViewControllerGlance::Update()
 }
 }   // namespace ns_CombatViewControllerGlance_Update
 
-// @f4 0x1409bc670
+// @f4 0x1409bc670  game/ai/combat/CombatViewController.cpp:295
 namespace ns_CombatViewControllerGlance_LoadGame {
 class BGSLoadGameBuffer;
 void CombatObjectT_LoadGame_CombatObject(void* object, void* arg);
@@ -554,7 +554,7 @@ void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, BGSLo
 }
 }   // namespace ns_CombatViewControllerGlance_LoadGame
 
-// @f4 0x1409bc6f0
+// @f4 0x1409bc6f0  game/ai/combat/CombatViewController.cpp:55
 namespace ns_CombatViewControllerGlance_GetObjectType {
 extern uint32_t CombatViewControllerGlance_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerGlance[];
@@ -571,7 +571,7 @@ uint32_t CombatViewControllerGlance_GetObjectType()
 }
 }   // namespace ns_CombatViewControllerGlance_GetObjectType
 
-// @f4 0x1409bc7b0
+// @f4 0x1409bc7b0  game/ai/combat/CombatViewController.cpp:306
 namespace ns_CombatViewControllerPath_ctor {
 struct CombatViewControllerPath;
 
@@ -627,7 +627,7 @@ void* CombatViewControllerPath_ctor(CombatViewControllerPath* apThis, CombatCont
 }
 }   // namespace ns_CombatViewControllerPath_ctor
 
-// @f4 0x1409bc860
+// @f4 0x1409bc860  game/ai/combat/CombatViewController.cpp:314
 namespace ns_CombatViewControllerPath_dtor {
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
@@ -689,7 +689,7 @@ void CombatViewControllerPath::CombatViewControllerPath_dtor()
 }
 }   // namespace ns_CombatViewControllerPath_dtor
 
-// @f4 0x1409bca70
+// @f4 0x1409bca70  game/ai/combat/CombatViewController.cpp:345
 namespace ns_CombatViewControllerPath_ClearCombatController {
 extern "C" void CombatPtr_ctor(void* out, void* self);
 extern "C" void CombatEventSource_Unregister(void* a, uint32_t b, void* c);
@@ -712,7 +712,7 @@ extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControl
 }
 }   // namespace ns_CombatViewControllerPath_ClearCombatController
 
-// @f4 0x1409bcb10
+// @f4 0x1409bcb10  game/ai/combat/CombatViewController.cpp:382
 namespace ns_CombatViewControllerPath_SaveGame {
 struct Arg;
 
@@ -736,7 +736,7 @@ void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGame
 }
 }   // namespace ns_CombatViewControllerPath_SaveGame
 
-// @f4 0x1409bcb50
+// @f4 0x1409bcb50  game/ai/combat/CombatViewController.cpp:391
 namespace ns_CombatViewControllerPath_LoadGame {
 struct LoadBuffer;
 
@@ -777,7 +777,7 @@ void CombatViewControllerPath::LoadGame(LoadBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatViewControllerPath_LoadGame
 
-// @f4 0x1409bcbc0
+// @f4 0x1409bcbc0  game/ai/combat/CombatViewController.cpp:400
 namespace ns_CombatViewControllerPath_FinishLoadGame {
 extern "C" void CombatPtr_ctor(void* out, void* self);
 extern "C" void CombatEventSource_Register(void* self, uint32_t id, void* out);
@@ -806,7 +806,7 @@ extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath
 }
 }   // namespace ns_CombatViewControllerPath_FinishLoadGame
 
-// @f4 0x1409bcc10
+// @f4 0x1409bcc10  game/ai/combat/CombatViewController.cpp:56
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
@@ -821,7 +821,7 @@ uint32_t CombatViewControllerPath_GetObjectType()
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
 
-// @f4 0x1409bcc60
+// @f4 0x1409bcc60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatViewController_lambda_ec5838b6_operator_call {
 class RegistryItem;
 
@@ -841,7 +841,7 @@ bool CombatViewController_lambda_ec5838b6_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_CombatViewController_lambda_ec5838b6_operator_call
 
-// @f4 0x1409bcce0
+// @f4 0x1409bcce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatViewController_lambda_342c3b41_operator_call {
 class RegistryItem;
 
@@ -861,7 +861,7 @@ bool CombatViewController_lambda_342c3b41_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_CombatViewController_lambda_342c3b41_operator_call
 
-// @f4 0x1409bcd70
+// @f4 0x1409bcd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatViewController_lambda_a28ae833_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -873,7 +873,7 @@ bool CombatViewController_lambda_a28ae833_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatViewController_lambda_a28ae833_operator_call
 
-// @f4 0x1409bcd90
+// @f4 0x1409bcd90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -883,7 +883,7 @@ bool CombatViewController_lambda_a28ae833_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x1409bcde0
+// @f4 0x1409bcde0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatViewController_lambda_ea34f255_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -903,7 +903,7 @@ bool CombatViewController_lambda_ea34f255_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_CombatViewController_lambda_ea34f255_operator_call
 
-// @f4 0x1409bce30
+// @f4 0x1409bce30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatViewController_lambda_ea34f255_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -923,7 +923,7 @@ bool CombatViewController_lambda_ea34f255_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_CombatViewController_lambda_ea34f255_helper_func_cdecl
 
-// @f4 0x1409bcea0
+// @f4 0x1409bcea0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewControllerPath {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(void);
@@ -942,7 +942,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewCo
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewControllerPath
 
-// @f4 0x1409bced0
+// @f4 0x1409bced0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath {
 struct StateHandle;
 
@@ -977,7 +977,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewC
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath
 
-// @f4 0x1409bcf30
+// @f4 0x1409bcf30  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatViewControllerGlance_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1024,7 +1024,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerGlance_ctor(Registrant*
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatViewControllerGlance_ctor
 
-// @f4 0x1409bd020
+// @f4 0x1409bd020  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatViewControllerPath_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1071,7 +1071,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerPath_ctor(Registrant* o
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatViewControllerPath_ctor
 
-// @f4 0x1409bd110
+// @f4 0x1409bd110  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatViewControllerStandard_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1118,7 +1118,7 @@ Registrant* AutoRegisterCombatObject_CombatViewControllerStandard_ctor(Registran
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatViewControllerStandard_ctor
 
-// @f4 0x1409bd200
+// @f4 0x1409bd200  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatViewControllerGlance {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1188,7 +1188,7 @@ AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<uint32_t
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatViewControllerGlance
 
-// @f4 0x1409bd250
+// @f4 0x1409bd250  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatViewControllerPath {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1258,7 +1258,7 @@ AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<uint32_t, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatViewControllerPath
 
-// @f4 0x1409bd2a0
+// @f4 0x1409bd2a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatViewControllerStandard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1328,7 +1328,7 @@ AutoRegisterCreator<CombatViewControllerStandard, BSTCreateFactoryManager<uint32
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatViewControllerStandard
 
-// @f4 0x1409bd2f0
+// @f4 0x1409bd2f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatViewControllerGlance {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1380,7 +1380,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatViewControllerGlance
 
-// @f4 0x1409bd340
+// @f4 0x1409bd340  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatViewControllerPath {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1432,7 +1432,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatViewControllerPath, CombatObjectBase
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatViewControllerPath
 
-// @f4 0x1409bd390
+// @f4 0x1409bd390  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatViewControllerStandard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -2097,13 +2097,13 @@ extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dt
     return self;
 }
 
-// @f4 0x1409bdc30
+// @f4 0x1409bdc30  game/ai/combat/CombatViewController.h:66
 void CombatViewController_ClearCombatController(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x20) = 0;
 }
 
-// @f4 0x1409bdc40
+// @f4 0x1409bdc40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2186,7 +2186,7 @@ CombatViewControllerGlance* BSTDerivedCreator<CombatViewControllerGlance, Combat
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Create
 
-// @f4 0x1409bdcc0
+// @f4 0x1409bdcc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2246,7 +2246,7 @@ CombatViewControllerPath* BSTDerivedCreator_CombatViewControllerPath_CombatObjec
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create
 
-// @f4 0x1409bdd40
+// @f4 0x1409bdd40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -2321,7 +2321,7 @@ CombatObjectBase* BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBa
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Create
 
-// @f4 0x1409bddb0
+// @f4 0x1409bddb0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -2334,7 +2334,7 @@ void ObjectDeleter::BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBas
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Destroy
 
-// @f4 0x1409bddd0
+// @f4 0x1409bddd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -2347,7 +2347,7 @@ void ObjectDeleter::BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Destroy
 
-// @f4 0x1409bddf0
+// @f4 0x1409bddf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -2360,7 +2360,7 @@ void ObjectDeleter::BSTDerivedCreator_CombatViewControllerStandard_CombatObjectB
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Destroy
 
-// @f4 0x1409bde10
+// @f4 0x1409bde10  game/ai/combat/CombatViewController.h:62
 namespace ns_CombatViewController_Disable {
 // SetSecondBit of the flag word at +0x2C.
 // src: reasoned name
@@ -2380,7 +2380,7 @@ void FlagWordOwner::SetSecondBit()
 }
 }   // namespace ns_CombatViewController_Disable
 
-// @f4 0x1409bde20
+// @f4 0x1409bde20  game/ai/combat/CombatViewController.h:61
 namespace ns_CombatViewController_Enable {
 // ClearSecondBit of the flag word at +0x2C.
 // src: reasoned name
@@ -2400,7 +2400,7 @@ void FlagWordOwner::ClearSecondBit()
 }
 }   // namespace ns_CombatViewController_Enable
 
-// @f4 0x1409bde30
+// @f4 0x1409bde30  game/ai/combat/CombatViewController.h:79
 namespace ns_CombatViewController_GetClassType {
 extern uint32_t CombatViewController_GetClassType_local_static_guard;
 extern const char str_CombatViewController[];
@@ -2417,7 +2417,7 @@ uint32_t CombatViewController_GetClassType()
 }
 }   // namespace ns_CombatViewController_GetClassType
 
-// @f4 0x1409bde70
+// @f4 0x1409bde70  game/ai/combat/CombatViewController.h:124
 namespace ns_CombatViewControllerGlance_GetClassType {
 extern uint32_t CombatViewControllerGlance_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerGlance[];
@@ -2434,7 +2434,7 @@ uint32_t CombatViewControllerGlance_GetClassType()
 }
 }   // namespace ns_CombatViewControllerGlance_GetClassType
 
-// @f4 0x1409bdeb0
+// @f4 0x1409bdeb0  game/ai/combat/CombatViewController.h:155
 extern uint32_t CombatViewControllerPath_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerPath[];
 extern uint32_t CombatViewControllerPath_GetClassType_uiclassType;
@@ -2449,7 +2449,7 @@ uint32_t CombatViewControllerPath_GetClassType()
     return CombatViewControllerPath_GetClassType_uiclassType;
 }
 
-// @f4 0x1409bdef0
+// @f4 0x1409bdef0  game/ai/combat/CombatViewController.h:103
 namespace ns_CombatViewControllerStandard_GetClassType {
 extern uint32_t CombatViewControllerStandard_GetClassType_local_static_guard;
 extern const char str_CombatViewControllerStandard[];
@@ -2466,7 +2466,7 @@ uint32_t CombatViewControllerStandard_GetClassType()
 }
 }   // namespace ns_CombatViewControllerStandard_GetClassType
 
-// @f4 0x142a737b0
+// @f4 0x142a737b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController();
@@ -2486,7 +2486,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatViewController
 
-// @f4 0x142a737e0
+// @f4 0x142a737e0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2495,7 +2495,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a737f0
+// @f4 0x142a737f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController;
 
@@ -2504,7 +2504,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewCon
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatViewController);
 }
 
-// @f4 0x142a73800
+// @f4 0x142a73800  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController;
@@ -2515,7 +2515,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewCont
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatViewController
 
-// @f4 0x142a73810
+// @f4 0x142a73810  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController;
@@ -2526,7 +2526,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatViewController
 
-// @f4 0x142a73820
+// @f4 0x142a73820  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
@@ -2539,7 +2539,7 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController
 }
 }   // namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatViewController
 
-// @f4 0x142a73840
+// @f4 0x142a73840  bscore/bscoremath.h:47
 extern float DEG_1_CombatViewController;
 extern float real_41700000;
 extern float DEG_15_CombatViewController;
@@ -2549,7 +2549,7 @@ void init_DEG_15_CombatViewController()
 	DEG_15_CombatViewController = real_41700000 * DEG_1_CombatViewController;
 }
 
-// @f4 0x142a73860
+// @f4 0x142a73860  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatViewController {
 extern float DEG_TO_RAD_CombatViewController;
 extern float DEG_1_CombatViewController;
@@ -2560,7 +2560,7 @@ void init_DEG_1_CombatViewController()
 }
 }   // namespace ns_init_DEG_1_CombatViewController
 
-// @f4 0x142a73880
+// @f4 0x142a73880  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatViewController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2569,7 +2569,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatViewController()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatViewController, 0);
 }
 
-// @f4 0x142a73890
+// @f4 0x142a73890  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatViewController {
 extern float fHk2BSScaleSC_CombatViewController;
 extern float fBS2HkScaleSC_CombatViewController;
@@ -2581,7 +2581,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatViewController()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatViewController
 
-// @f4 0x142a738b0
+// @f4 0x142a738b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatViewController;
 extern float fMaxAngleToConsiderForwardC_CombatViewController;
 
@@ -2590,7 +2590,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatViewController()
     fMaxAngleToConsiderForwardC_CombatViewController = DEG_15_CombatViewController;
 }
 
-// @f4 0x142a738d0
+// @f4 0x142a738d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatViewController {
 extern float DEG_1_CombatViewController;
 extern float fSmallAngleS_CombatViewController;
@@ -2601,7 +2601,7 @@ void init_Movement_Constants_fSmallAngleS_CombatViewController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatViewController
 
-// @f4 0x142a738f0
+// @f4 0x142a738f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatViewController {
 extern float DEG_1_CombatViewController;
 extern float fSmallAngleSpeedS_CombatViewController;
@@ -2612,7 +2612,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatViewController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatViewController
 
-// @f4 0x142a73910
+// @f4 0x142a73910  game/ai/combat/CombatViewController.cpp:42
 namespace ns_init_registerCombatViewControllerGlance {
 extern unsigned char registerCombatViewControllerGlance[];
 void AutoRegisterCombatObject_CombatViewControllerGlance_ctor(void*);
@@ -2626,7 +2626,7 @@ void init_registerCombatViewControllerGlance()
 }
 }   // namespace ns_init_registerCombatViewControllerGlance
 
-// @f4 0x142a73930
+// @f4 0x142a73930  game/ai/combat/CombatViewController.cpp:43
 extern unsigned char registerCombatViewControllerPath[];
 void AutoRegisterCombatObject_CombatViewControllerPath_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2638,7 +2638,7 @@ void init_registerCombatViewControllerPath()
     atexit_atonexit(atexit_registerCombatViewControllerPath);
 }
 
-// @f4 0x142a73950
+// @f4 0x142a73950  game/ai/combat/CombatViewController.cpp:41
 namespace ns_init_registerCombatViewControllerStandard {
 extern unsigned char registerCombatViewControllerStandard[];
 void AutoRegisterCombatObject_CombatViewControllerStandard_ctor(void*);
@@ -2652,7 +2652,7 @@ void init_registerCombatViewControllerStandard()
 }
 }   // namespace ns_init_registerCombatViewControllerStandard
 
-// @f4 0x142a73970
+// @f4 0x142a73970  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatViewController {
 extern float fBS2HkScaleSC_CombatViewController;
 extern float vBS2HkScaleSC_CombatViewController;
@@ -2667,7 +2667,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatViewController()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatViewController
 
-// @f4 0x142a739a0
+// @f4 0x142a739a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatViewController {
 extern float fHk2BSScaleSC_CombatViewController;
 extern float vHk2BSScaleSC_CombatViewController;

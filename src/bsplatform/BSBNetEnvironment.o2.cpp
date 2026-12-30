@@ -10,7 +10,7 @@
 #include <type_traits>
 #include "MemoryManager.h"
 
-// @f4 0x1425b2070
+// @f4 0x1425b2070  bsplatform/BSBNetEnvironment.cpp:337
 namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, bool flag);
 extern "C" void* szTestingClientKey;
@@ -65,7 +65,7 @@ extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* sel
 }
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting
 
-// @f4 0x1425b2140
+// @f4 0x1425b2140  bsplatform/BSBNetEnvironment.cpp:363
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szIntegrationClientKey;
@@ -106,7 +106,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t a
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
-// @f4 0x1425b2210
+// @f4 0x1425b2210  bsplatform/BSBNetEnvironment.cpp:389
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szStagingClientKey;
@@ -147,7 +147,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEdit
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
-// @f4 0x1425b22e0
+// @f4 0x1425b22e0  bsplatform/BSBNetEnvironment.cpp:415
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szCertificationClientKey;
@@ -188,7 +188,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t 
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
-// @f4 0x1425b23b0
+// @f4 0x1425b23b0  bsplatform/BSBNetEnvironment.cpp:441
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t szProductionClientKey;
@@ -229,7 +229,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t ab
     return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
-// @f4 0x1425b2480
+// @f4 0x1425b2480  bsplatform/BSBNetEnvironment.cpp:466
 extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

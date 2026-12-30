@@ -32,7 +32,7 @@
 #include "types/EXTERIOR_DATA.h"
 #include "enums/INITIAL_DATA_TYPE.h"
 
-// @f4 0x140cea690
+// @f4 0x140cea690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -45,7 +45,7 @@ bool BGSSaveLoadInitialData_lambda_3917b636_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call
 
-// @f4 0x140cea6e0
+// @f4 0x140cea6e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -63,7 +63,7 @@ bool BGSSaveLoadInitialData_lambda_4b841932_operator_call(void* context, Managed
     return true;
 }
 
-// @f4 0x140cea730
+// @f4 0x140cea730  game/savegame/BGSSaveLoadInitialData.cpp:74
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar {
 struct ExteriorCellInitialDataChar
 {
@@ -96,7 +96,7 @@ void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInit
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar
 
-// @f4 0x140cea770
+// @f4 0x140cea770  game/savegame/BGSSaveLoadInitialData.cpp:82
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort {
 uint32_t BGSSaveLoadFormIDMap_GetFormID(char*, uint16_t);
 extern char* pSaveLoadGame;
@@ -117,7 +117,7 @@ void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* a
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
 
-// @f4 0x140cea7d0
+// @f4 0x140cea7d0  game/savegame/BGSSaveLoadInitialData.cpp:99
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -138,7 +138,7 @@ void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* self, ch
     *((self + 0x2C)) = 0;
 }
 
-// @f4 0x140cea830
+// @f4 0x140cea830  game/savegame/BGSSaveLoadInitialData.cpp:111
 namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
@@ -164,7 +164,7 @@ void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, cha
 }
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 
-// @f4 0x140cea8a0
+// @f4 0x140cea8a0  game/savegame/BGSSaveLoadInitialData.cpp:124
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -190,7 +190,7 @@ void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char*
     *((self + 0x2C)) = 0;
 }
 
-// @f4 0x140cea910
+// @f4 0x140cea910  game/savegame/BGSSaveLoadInitialData.cpp:136
 namespace ns_ReferenceInitialData_GetLocationCellAndWorld {
 // src: PC_PDB_2019 0x140cea910
 
@@ -352,7 +352,7 @@ bool ReferenceInitialData::GetLocationCellAndWorld(TESObjectCELL*& arpCell, TESW
 }
 }   // namespace ns_ReferenceInitialData_GetLocationCellAndWorld
 
-// @f4 0x140ceaa00
+// @f4 0x140ceaa00  game/savegame/BGSSaveLoadInitialData.cpp:152
 namespace ns_ReferenceInitialData_GetOriginalLocationCellAndWorld {
 char* TESForm_GetFormByNumericID(uint32_t);
 bool GetLocationCellOrWorld_TESForm_TESObjectCELL(char*, char*, char*);
@@ -377,7 +377,7 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpC
 }
 }   // namespace ns_ReferenceInitialData_GetOriginalLocationCellAndWorld
 
-// @f4 0x140ceaa80
+// @f4 0x140ceaa80  game/savegame/BGSSaveLoadInitialData.cpp:167
 namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm {
 
 // The game's form records.  src: modding community (Buffout 4 PDB)
@@ -407,7 +407,7 @@ uint32_t BGSSaveLoadInitialData::GetInitialDataType(TESForm* apForm, BGSChangeFl
 }
 }   // namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm
 
-// @f4 0x140ceaaa0
+// @f4 0x140ceaaa0  game/savegame/BGSSaveLoadInitialData.cpp:177
 namespace ns_BGSSaveLoadInitialData_GetInitialDataType_uint {
 // src: PC_PDB_2019 0x140ceaaa0
 // Picks which initial-data payload type a form/change-flags pair needs.
@@ -487,7 +487,7 @@ INITIAL_DATA_TYPE BGSSaveLoadInitialData::GetInitialDataType(
 }
 }   // namespace ns_BGSSaveLoadInitialData_GetInitialDataType_uint
 
-// @f4 0x140ceab70
+// @f4 0x140ceab70  game/savegame/BGSSaveLoadInitialData.cpp:208
 extern "C" {
     extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 }
@@ -498,7 +498,7 @@ uint8_t BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int32_t index) {
     return BGSSaveLoadInitialData_iInitialDataTypeData[offset];
 }
 
-// @f4 0x140ceab90
+// @f4 0x140ceab90  game/savegame/BGSSaveLoadInitialData.cpp:224
 namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSSaveLoadFile {
 // src: PC_PDB_2019 0x140ceab90
 // Reads (and optionally decompresses) an initial-data blob from a save file, then dispatches it.
@@ -611,7 +611,7 @@ unsigned int BGSSaveLoadInitialData::LoadInitialDataStruct(
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSSaveLoadFile
 
-// @f4 0x140cead00
+// @f4 0x140cead00  game/savegame/BGSSaveLoadInitialData.cpp:255
 namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer {
 extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 void BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -632,7 +632,7 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
 
-// @f4 0x140cead80
+// @f4 0x140cead80  game/savegame/BGSSaveLoadInitialData.cpp:271
 extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 void BGSUnloadedFormBuffer_CopyData(uint64_t, uint64_t, uint64_t);
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, uint64_t);
@@ -651,7 +651,7 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint
   return value1;
 }
 
-// @f4 0x140ceadf0
+// @f4 0x140ceadf0  game/savegame/BGSSaveLoadInitialData.cpp:289
 namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_char {
 struct RecordFormat {
   unsigned char size;
@@ -805,7 +805,7 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *apBuffer,
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_char
 
-// @f4 0x140ceb030
+// @f4 0x140ceb030  game/savegame/BGSSaveLoadInitialData.cpp:371
 namespace ns_BGSSaveLoadInitialData_SaveInitialData {
 class TESObjectREFR;
 class BGSChangeFlags {
@@ -1231,7 +1231,7 @@ BGSSaveLoadInitialData::SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer,
 }
 }   // namespace ns_BGSSaveLoadInitialData_SaveInitialData
 
-// @f4 0x140cebf80
+// @f4 0x140cebf80  game/savegame/BGSSaveLoadInitialData.cpp:41
 namespace ns_GetSaveLocationFormForRef {
 // src: reasoned (field offset only)
 class TESForm {
@@ -1279,7 +1279,7 @@ TESForm* GetSaveLocationFormForRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_GetSaveLocationFormForRef
 
-// @f4 0x140cebff0
+// @f4 0x140cebff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadInitialData_lambda_1ca5882a_operator_call {
 struct Resource;
 struct ResourceCache;
@@ -1310,7 +1310,7 @@ bool BGSSaveLoadInitialData_lambda_1ca5882a_operator_call(const RequestPriority&
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_1ca5882a_operator_call
 
-// @f4 0x140cec070
+// @f4 0x140cec070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1323,7 +1323,7 @@ bool BGSSaveLoadInitialData_lambda_23f73547_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_23f73547_operator_call
 
-// @f4 0x140cec140
+// @f4 0x140cec140  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1334,7 +1334,7 @@ bool BGSSaveLoadInitialData_lambda_f7ef9679_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140cec160
+// @f4 0x140cec160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1346,7 +1346,7 @@ bool BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_f7ef9679_helper_func_cdecl
 
-// @f4 0x140cec1b0
+// @f4 0x140cec1b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1373,7 +1373,7 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_operator_call(void* context, Entry**
 }
 }   // namespace ns_BGSSaveLoadInitialData_lambda_73d13b16_operator_call
 
-// @f4 0x140cec200
+// @f4 0x140cec200  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1391,7 +1391,7 @@ bool BGSSaveLoadInitialData_lambda_73d13b16_helper_func_cdecl(ManagedObject* con
     return true;
 }
 
-// @f4 0x142a9cd30
+// @f4 0x142a9cd30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadInitialData {
 extern float DEG_1_BGSSaveLoadInitialData;
 extern float real_41700000;
@@ -1403,7 +1403,7 @@ void init_DEG_15_BGSSaveLoadInitialData()
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadInitialData
 
-// @f4 0x142a9cd50
+// @f4 0x142a9cd50  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSSaveLoadInitialData;
 extern float DEG_1_BGSSaveLoadInitialData;
 
@@ -1412,7 +1412,7 @@ void init_DEG_1_BGSSaveLoadInitialData()
     DEG_1_BGSSaveLoadInitialData = DEG_TO_RAD_BGSSaveLoadInitialData;
 }
 
-// @f4 0x142a9cd70
+// @f4 0x142a9cd70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadInitialData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1421,7 +1421,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadInitialData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadInitialData, 0);
 }
 
-// @f4 0x142a9cd80
+// @f4 0x142a9cd80  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 
@@ -1431,7 +1431,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadInitialData()
     return 1.0f / fHk2BSScaleSC_BGSSaveLoadInitialData;
 }
 
-// @f4 0x142a9cda0
+// @f4 0x142a9cda0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData {
 extern float DEG_15_BGSSaveLoadInitialData;
 extern float fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData;
@@ -1442,7 +1442,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadInitialData
 
-// @f4 0x142a9cdc0
+// @f4 0x142a9cdc0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BGSSaveLoadInitialData;
 extern float fSmallAngleS_BGSSaveLoadInitialData;
 
@@ -1451,7 +1451,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSaveLoadInitialData()
     fSmallAngleS_BGSSaveLoadInitialData = DEG_1_BGSSaveLoadInitialData;
 }
 
-// @f4 0x142a9cde0
+// @f4 0x142a9cde0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData {
 extern float DEG_1_BGSSaveLoadInitialData;
 extern float fSmallAngleSpeedS_BGSSaveLoadInitialData;
@@ -1462,7 +1462,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadInitialData
 
-// @f4 0x142a9ce00
+// @f4 0x142a9ce00  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BGSSaveLoadInitialData;
 extern float vBS2HkScaleSC_BGSSaveLoadInitialData;
 extern float vBS2HkScaleSC_m128_f32_1_BGSSaveLoadInitialData;
@@ -1475,7 +1475,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadInitialData()
 	vBS2HkScaleSC_m128_f32_2_BGSSaveLoadInitialData = fBS2HkScaleSC_BGSSaveLoadInitialData;
 }
 
-// @f4 0x142a9ce30
+// @f4 0x142a9ce30  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadInitialData {
 extern float fHk2BSScaleSC_BGSSaveLoadInitialData;
 extern float vHk2BSScaleSC_BGSSaveLoadInitialData;

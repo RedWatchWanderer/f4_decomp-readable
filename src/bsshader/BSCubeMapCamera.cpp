@@ -19,7 +19,7 @@
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x14288ae20
+// @f4 0x14288ae20  bsshader/BSCubeMapCamera.cpp:53
 namespace ns_BSCubeMapCamera_dtor {
 
 template <class T>
@@ -82,7 +82,7 @@ void BSCubeMapCamera::BSCubeMapCamera_dtor()
 }
 }   // namespace ns_BSCubeMapCamera_dtor
 
-// @f4 0x14288aeb0
+// @f4 0x14288aeb0  bsshader/BSCubeMapCamera.cpp:65
 void BSCubeMapCamera_ClickCubeMap(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5);
 
 // Forwards all five arguments to BSCubeMapCamera_ClickCubeMap.
@@ -91,7 +91,7 @@ void BSCubeMapCamera_Click(void* self, void* aeFaceEnableFlags, void* abSilhouet
 	BSCubeMapCamera_ClickCubeMap(self, aeFaceEnableFlags, abSilhouette, abClearScene, abLODOnly);
 }
 
-// @f4 0x14288aed0
+// @f4 0x14288aed0  bsshader/BSCubeMapCamera.cpp:178
 namespace ns_BSCubeMapCamera_SetupTransformation {
 // src: PC_PDB_2019 0x14288aed0 (function name)
 // src: PDB 1.10.155 (class, enum, enumerator, member, method, parameter and local names, layouts, virtual slots)
@@ -377,7 +377,7 @@ void BSCubeMapCamera::SetupTransformation(etFace aeFace)
 }
 }   // namespace ns_BSCubeMapCamera_SetupTransformation
 
-// @f4 0x14288b7c0
+// @f4 0x14288b7c0  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSCullingGroup_ctor {
 struct Object
 {
@@ -403,7 +403,7 @@ Object* BSScrapArray_BSCullingGroup_ctor(Object* object, uint32_t auiReserveSize
 }
 }   // namespace ns_BSScrapArray_BSCullingGroup_ctor
 
-// @f4 0x14288b810
+// @f4 0x14288b810  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor {
 struct Object
 {
@@ -439,7 +439,7 @@ void BSScrapArray_BSCullingGroup_dtor(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
 }
 
-// @f4 0x14288b880
+// @f4 0x14288b880  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_dtor {
 void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
@@ -472,7 +472,7 @@ void* BSCubeMapCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14288b910
+// @f4 0x14288b910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear {
 // src: PDB 1.10.155  --  BSTArray<BSCullingGroup,BSScrapArrayAllocator>::Clear
 
@@ -523,7 +523,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, boo
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear
 
-// @f4 0x14288b9c0
+// @f4 0x14288b9c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems {
 struct Sub {
     uint64_t f00;
@@ -571,7 +571,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* ar
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems
 
-// @f4 0x14288bad0
+// @f4 0x14288bad0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
 
@@ -632,7 +632,7 @@ void BSTArray<BSCullingGroup, BSScrapArrayAllocator>::DestructItems(unsigned aiS
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x14288bb50
+// @f4 0x14288bb50  bsshader/BSCubeMapCamera.h:28
 namespace ns_BSCubeMapCamera_GetRTTI {
 class NiRTTI;
 class BSCubeMapCamera;
@@ -645,7 +645,7 @@ const NiRTTI* BSCubeMapCamera_GetRTTI(const BSCubeMapCamera*)
 }
 }   // namespace ns_BSCubeMapCamera_GetRTTI
 
-// @f4 0x14288bb60
+// @f4 0x14288bb60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -666,7 +666,7 @@ void Array::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve(uint32_
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x14288bba0
+// @f4 0x14288bba0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup {
 class ScrapArray : public BSScrapArrayAllocator
 {
@@ -692,7 +692,7 @@ bool ScrapArray::BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(uint
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x142b4e360
+// @f4 0x142b4e360  bsshader/BSCubeMapCamera.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSCubeMapCamera_ms_RTTI;

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 
-// @f4 0x142355780
+// @f4 0x142355780  Scaleform/kernel/SF_Random.cpp:73
 namespace ns_Scaleform_Alg_Random_Generator_ctor {
 uint64_t Scaleform_Timer_GetTicksMs();
 uint64_t Scaleform_Alg_Random_Generator_SeedRandom(uint64_t, uint32_t);
@@ -20,7 +20,7 @@ uint64_t Scaleform_Alg_Random_Generator_ctor(uint64_t self)
 }
 }   // namespace ns_Scaleform_Alg_Random_Generator_ctor
 
-// @f4 0x1423557b0
+// @f4 0x1423557b0  Scaleform/kernel/SF_Random.cpp:125
 namespace ns_Scaleform_Alg_Random_Generator_GetUnitFloat {
 namespace Scaleform { namespace Alg { namespace Random {
 
@@ -59,7 +59,7 @@ float Generator::GetUnitFloat()
 }}}
 }   // namespace ns_Scaleform_Alg_Random_Generator_GetUnitFloat
 
-// @f4 0x142355810
+// @f4 0x142355810  Scaleform/kernel/SF_Random.cpp:35
 // State for the small PRNG that backs this helper.
 extern "C" {
 extern uint32_t Generator_1_I;      // ring index
@@ -91,7 +91,7 @@ float Scaleform_Alg_Random_GetUnitFloat(void)
     return (float)(next >> 8) / real_4b7fffff;
 }
 
-// @f4 0x142355880
+// @f4 0x142355880  Scaleform/kernel/SF_Random.cpp:100
 struct RandomGenerator {
     uint32_t Scaleform_Alg_Random_Generator_NextRandom();
 
@@ -114,7 +114,7 @@ uint32_t RandomGenerator::Scaleform_Alg_Random_Generator_NextRandom() {
     return *slot = 0xfffffffe - value;
 }
 
-// @f4 0x1423558d0
+// @f4 0x1423558d0  Scaleform/kernel/SF_Random.cpp:25
 namespace ns_Scaleform_Alg_Random_NextRandom {
 extern unsigned int Generator_1[8];
 extern unsigned int Generator_1_C;
@@ -143,7 +143,7 @@ unsigned long Random::NextRandom()
 }}
 }   // namespace ns_Scaleform_Alg_Random_NextRandom
 
-// @f4 0x142355930
+// @f4 0x142355930  Scaleform/kernel/SF_Random.cpp:84
 namespace ns_Scaleform_Alg_Random_Generator_SeedRandom {
 // src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
 class CMWCRandom {
@@ -170,7 +170,7 @@ void CMWCRandom::Seed(uint32_t seed)
 }
 }   // namespace ns_Scaleform_Alg_Random_Generator_SeedRandom
 
-// @f4 0x142355a40
+// @f4 0x142355a40  Scaleform/kernel/SF_Random.cpp:30
 namespace ns_Scaleform_Alg_Random_SeedRandom {
 extern unsigned char Generator_1[];
 void Scaleform_Alg_Random_Generator_SeedRandom(void*, int);
@@ -217,7 +217,7 @@ void InitializeFieldsFromArgumentAt28And0And8And20And18And10(uint8_t* fields, ui
 }
 }   // namespace f4m_142357000
 
-// @f4 0x142b31710
+// @f4 0x142b31710  Scaleform/kernel/SF_Random.cpp:22
 namespace ns_init_Scaleform_Alg_Generator_1 {
 // src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
 class CMWCRandom {

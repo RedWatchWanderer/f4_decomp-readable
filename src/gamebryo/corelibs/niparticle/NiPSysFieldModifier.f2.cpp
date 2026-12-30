@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <cmath>
 
-// @f4 0x141c80520
+// @f4 0x141c80520  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:129
 // NiPSysFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the field object, magnitude, attenuation, max-distance flag and max distance are the same.
 
@@ -29,7 +29,7 @@ bool NiPSysFieldModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier*
 		&& pkObject->m_fMaxDistance == self->m_fMaxDistance;
 }
 
-// @f4 0x142af4100
+// @f4 0x142af4100  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysFieldModifier;
@@ -45,7 +45,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysFieldModifier = result;
 }
 
-// @f4 0x142af4120
+// @f4 0x142af4120  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

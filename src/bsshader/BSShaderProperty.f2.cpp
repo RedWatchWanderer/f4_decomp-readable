@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "types/BSShaderProperty.h"
 
-// @f4 0x1427bc430
+// @f4 0x1427bc430  bsshader/BSShaderProperty.cpp:434
 extern float real_3f800000;
 
 float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
@@ -29,7 +29,7 @@ float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
     return value51;
 }
 
-// @f4 0x1427bc8e0
+// @f4 0x1427bc8e0  bsshader/BSShaderProperty.cpp:741
 template<class T> inline T Smaller(const T& a, const T& b) { return a < b ? a : b; }
 template<class T> inline T Larger(const T& a, const T& b) { return a > b ? a : b; }
 

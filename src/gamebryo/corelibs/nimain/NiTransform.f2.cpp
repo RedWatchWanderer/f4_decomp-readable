@@ -6,7 +6,7 @@
 #include <wchar.h>
 #include <xmmintrin.h>
 
-// @f4 0x141b8fe30
+// @f4 0x141b8fe30  gamebryo/corelibs/nimain/NiTransform.cpp:58
 extern "C" bool NiMatrix3_operator_eq(void* a, void* b);
 
 struct Cls {
@@ -30,7 +30,7 @@ extern "C" bool NiTransform_operator_ne(Cls* self, Cls* xform)
     return true;
 }
 
-// @f4 0x141b8fea0
+// @f4 0x141b8fea0  gamebryo/corelibs/nimain/NiTransform.cpp:48
 inline unsigned int XMVector4EqualR_(__m128 V1, __m128 V2)
 {
     unsigned int CR = 0;

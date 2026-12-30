@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f71f80
+// @f4 0x141f71f80  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:128
 class hkbCharacter;
 class hkbVariableBindingSet;
 struct hkbBoneIndexArray {
@@ -90,7 +90,7 @@ bool BSRagdollContactListenerModifier::isValid(
   return valid;
 }
 
-// @f4 0x141f723a0
+// @f4 0x141f723a0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:51
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_BSRagdollContactListenerModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

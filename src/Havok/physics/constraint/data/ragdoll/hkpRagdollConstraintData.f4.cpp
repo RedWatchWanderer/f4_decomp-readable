@@ -8,7 +8,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpConstraintAtom.h"
 
-// @f4 0x14192fa20
+// @f4 0x14192fa20  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpRagdollConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -141,7 +141,7 @@ hkpRagdollConstraintData::hkpRagdollConstraintData()
 }   // namespace ns_hkpRagdollConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192fbb0
+// @f4 0x14192fbb0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:246
 namespace ns_hkpRagdollConstraintData_dtor {
 class __declspec(novtable) hkReferencedObject : public hkBaseObject {
 public:

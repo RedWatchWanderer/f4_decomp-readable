@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141f71770
+// @f4 0x141f71770  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:80
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 

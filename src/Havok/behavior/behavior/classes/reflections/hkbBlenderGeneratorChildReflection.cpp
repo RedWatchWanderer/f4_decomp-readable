@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141a6b6b0
+// @f4 0x141a6b6b0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:115
 namespace ns_finishLoadedObjecthkbBlenderGeneratorChild {
 // Same code as 0x141de4830 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkbBlenderGeneratorChild
 
-// @f4 0x141a6b6e0
+// @f4 0x141a6b6e0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChild {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbBlenderGeneratorChild(hkbBlenderGeneratorChild* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChild
 
-// @f4 0x141a6b6f0
+// @f4 0x141a6b6f0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:125
 namespace ns_getVtablehkbBlenderGeneratorChild {
 extern unsigned char hkbBlenderGeneratorChild_vftable[];
 
@@ -50,7 +50,7 @@ void* getVtablehkbBlenderGeneratorChild()
 }
 }   // namespace ns_getVtablehkbBlenderGeneratorChild
 
-// @f4 0x141a6b700
+// @f4 0x141a6b700  Havok/common/base/types/hkrefptr.inl:15
 // src: PC_PDB_2019 0x141a6b700
 struct hkRefPtr_hkbBoneWeightArray_ctor
 {
@@ -61,7 +61,7 @@ hkRefPtr_hkbBoneWeightArray_ctor::hkRefPtr_hkbBoneWeightArray_ctor()
 {
 }
 
-// @f4 0x141a6b710
+// @f4 0x141a6b710  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.inl:43
 namespace ns_hkbBlenderGeneratorChild_ctor_hkFinishLoadedObjectFlag {
 struct hkbBlenderGeneratorChild;
 
@@ -86,14 +86,14 @@ hkbBlenderGeneratorChild* hkbBlenderGeneratorChild_ctor(hkbBlenderGeneratorChild
 }
 }   // namespace ns_hkbBlenderGeneratorChild_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141a6b730
+// @f4 0x141a6b730  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.h:26
 // src: PC_PDB_2019 0x141a6b730  static void* hkbBlenderGeneratorChild::operator new(unsigned __int64, void* p)
 void* hkbBlenderGeneratorChild_operator_new_hkbBlenderGeneratorChildReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae8570
+// @f4 0x142ae8570  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:105
 extern unsigned char hkbBlenderGeneratorChild_Default[];
 extern unsigned char hkbBlenderGeneratorChildClass_Members[];
 extern unsigned char hkbBlenderGeneratorChildClass[];
@@ -106,7 +106,7 @@ void init_hkbBlenderGeneratorChildClass()
     hkClass_ctor(hkbBlenderGeneratorChildClass, "hkbBlenderGeneratorChild", hkbBindableClass, 80, 0, 0, 0, 0, hkbBlenderGeneratorChildClass_Members, 4, hkbBlenderGeneratorChild_Default, 0, 0, 2);
 }
 
-// @f4 0x142ae85e0
+// @f4 0x142ae85e0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:147
 namespace ns_init_hkbBlenderGeneratorChildTypeInfo {
 extern const void* hkbBlenderGeneratorChildTypeInfo;
 extern const void* hkbBlenderGeneratorChildTypeInfo_m_scopedName;

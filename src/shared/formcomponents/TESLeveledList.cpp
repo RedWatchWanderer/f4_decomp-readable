@@ -37,7 +37,7 @@
 #include "types/TESLeveledList.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14015b170
+// @f4 0x14015b170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool TESLeveledList_lambda_3917b636_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESLeveledList_lambda_3917b636_operator_call
 
-// @f4 0x14015b1c0
+// @f4 0x14015b1c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -71,7 +71,7 @@ bool TESLeveledList_lambda_4b841932_operator_call(void* context, ManagedObject* 
     return true;
 }
 
-// @f4 0x14015b230
+// @f4 0x14015b230  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -96,7 +96,7 @@ int TESLeveledList_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     return true;
 }
 
-// @f4 0x14015b290
+// @f4 0x14015b290  bsmain/Setting.h:728
 namespace ns_TESLeveledList_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -124,7 +124,7 @@ int TESLeveledList_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused
 }
 }   // namespace ns_TESLeveledList_lambda_8070c6ed_operator_call
 
-// @f4 0x14015b2d0
+// @f4 0x14015b2d0  shared/formcomponents/TESLeveledList.cpp:1389
 namespace ns_INSTANCE_FILTER_operator_assign {
 struct Arg1;
 struct Object;
@@ -167,7 +167,7 @@ Object* INSTANCE_FILTER_operator_assign(Object* apThis, Arg1* arSource)
 }
 }   // namespace ns_INSTANCE_FILTER_operator_assign
 
-// @f4 0x14015b320
+// @f4 0x14015b320  shared/formcomponents/TESLeveledList.cpp:1401
 namespace ns_INSTANCE_FILTER_operator_eq {
 extern "C" bool CompareArrays_BSTTuple(const void* a, const void* b);
 
@@ -197,7 +197,7 @@ fail:
 }
 }   // namespace ns_INSTANCE_FILTER_operator_eq
 
-// @f4 0x14015b370
+// @f4 0x14015b370  shared/formcomponents/TESLeveledList.cpp:1413
 namespace ns_INSTANCE_FILTER_AddKeywordChance {
 class BGSKeyword;
 
@@ -247,7 +247,7 @@ void INSTANCE_FILTER::AddKeywordChance(BGSKeyword* apKeyword, unsigned int auiCh
 }
 }   // namespace ns_INSTANCE_FILTER_AddKeywordChance
 
-// @f4 0x14015b3d0
+// @f4 0x14015b3d0  shared/formcomponents/TESLeveledList.cpp:1426
 namespace ns_INSTANCE_FILTER_GetKeywordChance {
 // src: PC_PDB_2019 0x14015b3d0
 // Shared/FormComponents/TESLeveledList.cpp
@@ -336,7 +336,7 @@ unsigned int INSTANCE_FILTER::GetKeywordChance(BGSKeyword* apKeyword) const
 }
 }   // namespace ns_INSTANCE_FILTER_GetKeywordChance
 
-// @f4 0x14015b460
+// @f4 0x14015b460  shared/formcomponents/TESLeveledList.cpp:1377
 namespace ns_CALCED_OBJECT_operator_assign {
 struct Arg1;
 struct Object;
@@ -404,7 +404,7 @@ Object* CALCED_OBJECT_operator_assign(Object* apThis, Arg1* aC)
 }
 }   // namespace ns_CALCED_OBJECT_operator_assign
 
-// @f4 0x14015b560
+// @f4 0x14015b560  shared/formcomponents/TESLeveledList.cpp:1365
 namespace ns_LEVELED_OBJECT_Swap {
 
 // The thread's memory context id.
@@ -442,7 +442,7 @@ void LEVELED_OBJECT::Swap(LEVELED_OBJECT& arObj)
 }
 }   // namespace ns_LEVELED_OBJECT_Swap
 
-// @f4 0x14015b610
+// @f4 0x14015b610  shared/formcomponents/TESLeveledList.cpp:67
 namespace ns_TESLeveledList_ctor {
 struct TESLeveledList
 {
@@ -469,7 +469,7 @@ TESLeveledList* TESLeveledList_ctor(TESLeveledList* apThis)
 }
 }   // namespace ns_TESLeveledList_ctor
 
-// @f4 0x14015b640
+// @f4 0x14015b640  shared/formcomponents/TESLeveledList.cpp:78
 namespace ns_TESLeveledList_dtor {
 extern void* TESLeveledList_vftable[];
 extern void* BaseFormComponent_vftable[];
@@ -483,7 +483,7 @@ void TESLeveledList_dtor(void** apThis)
 }
 }   // namespace ns_TESLeveledList_dtor
 
-// @f4 0x14015b670
+// @f4 0x14015b670  shared/formcomponents/TESLeveledList.cpp:87
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -494,7 +494,7 @@ void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
 }
 
-// @f4 0x14015b690
+// @f4 0x14015b690  shared/formcomponents/TESLeveledList.cpp:105
 namespace ns_TESLeveledList_ClearDataComponent {
 class TESGlobal;
 class TESLeveledList;
@@ -578,7 +578,7 @@ void TESLeveledList::ClearDataComponent()
 }
 }   // namespace ns_TESLeveledList_ClearDataComponent
 
-// @f4 0x14015b770
+// @f4 0x14015b770  shared/formcomponents/TESLeveledList.cpp:117
 namespace ns_TESLeveledList_GetChanceNone {
 // The chance of none: the value of the chance global when there is one, else the stored chance.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -614,7 +614,7 @@ uint8_t TESLeveledList::GetChanceNone() const
 }
 }   // namespace ns_TESLeveledList_GetChanceNone
 
-// @f4 0x14015b790
+// @f4 0x14015b790  shared/formcomponents/TESLeveledList.cpp:128
 namespace ns_TESLeveledList_SetChanceNone {
 // Stand-in for the owner class until include/ defines it.
 struct TESLeveledList {
@@ -627,7 +627,7 @@ struct TESLeveledList {
 void TESLeveledList::SetChanceNone(bool acChance) { cChanceNone = acChance; }
 }   // namespace ns_TESLeveledList_SetChanceNone
 
-// @f4 0x14015b7a0
+// @f4 0x14015b7a0  shared/formcomponents/TESLeveledList.cpp:137
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; short f028; char f02a;
     unsigned char value;
@@ -641,7 +641,7 @@ bool TESLeveledList_GetCalcAllBelow(Self* self)
     return false;
 }
 
-// @f4 0x14015b7b0
+// @f4 0x14015b7b0  shared/formcomponents/TESLeveledList.cpp:147
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2BMask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -651,7 +651,7 @@ void SetByteBitAt2BMask1(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14015b7d0
+// @f4 0x14015b7d0  shared/formcomponents/TESLeveledList.cpp:159
 namespace ns_TESLeveledList_GetMultCalc {
 // Tells whether the leveled list calculates for each item: list flag bit 1.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -685,7 +685,7 @@ bool TESLeveledList::GetMultCalc() const
 }
 }   // namespace ns_TESLeveledList_GetMultCalc
 
-// @f4 0x14015b7e0
+// @f4 0x14015b7e0  shared/formcomponents/TESLeveledList.cpp:169
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -695,7 +695,7 @@ void SetByteBitAt2BMask2(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14015b800
+// @f4 0x14015b800  shared/formcomponents/TESLeveledList.cpp:180
 struct Flags
 {
 	char pad00[0x2b];
@@ -708,7 +708,7 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 	return apThis->ucField;
 }
 
-// @f4 0x14015b810
+// @f4 0x14015b810  shared/formcomponents/TESLeveledList.cpp:190
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2BMask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -718,7 +718,7 @@ void SetByteBitAt2BMask4(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14015b830
+// @f4 0x14015b830  shared/formcomponents/TESLeveledList.cpp:1444
 // src: RTTI (class key)
 class TESGlobal;
 
@@ -785,7 +785,7 @@ TESGlobal* TESLeveledList::GetSpecialGlobal() const
     return result;
 }
 
-// @f4 0x14015b8b0
+// @f4 0x14015b8b0  shared/formcomponents/TESLeveledList.cpp:1452
 namespace ns_TESLeveledList_SetSpecialGlobal {
 namespace BSCRC32
 {
@@ -989,7 +989,7 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 }
 }   // namespace ns_TESLeveledList_SetSpecialGlobal
 
-// @f4 0x14015ba20
+// @f4 0x14015ba20  shared/formcomponents/TESLeveledList.cpp:428
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
 uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
@@ -1001,7 +1001,7 @@ uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_
     return callResult1;
 }
 
-// @f4 0x14015c850
+// @f4 0x14015c850  shared/formcomponents/TESLeveledList.cpp:282
 namespace ns_TESLeveledList_AppendPointerToScriptAddedList {
 struct LEVELED_OBJECT;
 class MemoryManager  // src: RTTI
@@ -1055,7 +1055,7 @@ void TESLeveledList::TESLeveledList_AppendPointerToScriptAddedList(LEVELED_OBJEC
 }
 }   // namespace ns_TESLeveledList_AppendPointerToScriptAddedList
 
-// @f4 0x14015cbd0
+// @f4 0x14015cbd0  shared/formcomponents/TESLeveledList.cpp:748
 namespace ns_TESLeveledList_CombineCalcedObjects {
 struct Entry
 {
@@ -1092,7 +1092,7 @@ void Owner::TESLeveledList_CombineCalcedObjects(Array* arInCont)
 }
 }   // namespace ns_TESLeveledList_CombineCalcedObjects
 
-// @f4 0x14015d1b0
+// @f4 0x14015d1b0  shared/formcomponents/TESLeveledList.cpp:386
 namespace ns_TESLeveledList_GetFormAsLeveledList {
 // src: PC_PDB_2019 0x14015d1b0
 
@@ -1137,7 +1137,7 @@ TESLeveledList* TESLeveledList::GetFormAsLeveledList(TESForm* apForm)
 }
 }   // namespace ns_TESLeveledList_GetFormAsLeveledList
 
-// @f4 0x14015d490
+// @f4 0x14015d490  shared/formcomponents/TESLeveledList.cpp:1301
 namespace ns_TESLeveledList_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* item, uint32_t a);
@@ -1210,7 +1210,7 @@ extern "C" void TESLeveledList_SaveGame(TESLeveledList* src, BGSSaveFormBuffer* 
 }
 }   // namespace ns_TESLeveledList_SaveGame
 
-// @f4 0x14015d5a0
+// @f4 0x14015d5a0  shared/formcomponents/TESLeveledList.cpp:1317
 namespace ns_TESLeveledList_LoadGame {
 struct SavedForm;
 
@@ -1284,7 +1284,7 @@ void TESLeveledList::LoadGame(BGSLoadFormBuffer* stream)
 }
 }   // namespace ns_TESLeveledList_LoadGame
 
-// @f4 0x14015d6b0
+// @f4 0x14015d6b0  shared/formcomponents/TESLeveledList.cpp:1345
 struct TESLeveledList_Revert_Item
 {
     uint8_t  unk00[0x44];
@@ -1304,7 +1304,7 @@ void TESLeveledList_Revert_Owner::TESLeveledList_Revert(TESLeveledList_Revert_It
         TESLeveledList_RemoveAllScriptAddedLeveledObjects(item);
 }
 
-// @f4 0x14015da90
+// @f4 0x14015da90  shared/formcomponents/TESLeveledList.cpp:430
 // Visitor step: forms of type 4 are passed to the captured target; always continues.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -1324,7 +1324,7 @@ uint32_t LocalVisitor::TESLeveledList_lambda_41c785e8_operator_call(Form* form)
     return 1;
 }
 
-// @f4 0x14015dac0
+// @f4 0x14015dac0  shared/formcomponents/TESLeveledList.cpp:445
 namespace ns_RunEpicAdjustment {
 extern float fSpecialLootMinPCLevelBase_uValue_str;
 extern float fSpecialLootMinPCLevelMult_uValue_str;
@@ -1426,7 +1426,7 @@ void RunEpicAdjustment(unsigned short aPlayerLevel, int& arTargetLevel, INSTANCE
 }
 }   // namespace ns_RunEpicAdjustment
 
-// @f4 0x14015dc60
+// @f4 0x14015dc60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLeveledList_lambda_880c9dca_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1442,7 +1442,7 @@ bool TESLeveledList_lambda_880c9dca_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESLeveledList_lambda_880c9dca_operator_call
 
-// @f4 0x14015dce0
+// @f4 0x14015dce0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1456,7 +1456,7 @@ bool TESLeveledList_lambda_f93723b7_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x14015dd70
+// @f4 0x14015dd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLeveledList_lambda_17daca21_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1476,7 +1476,7 @@ bool TESLeveledList_lambda_17daca21_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_TESLeveledList_lambda_17daca21_operator_call
 
-// @f4 0x14015ddc0
+// @f4 0x14015ddc0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1494,7 +1494,7 @@ bool TESLeveledList_lambda_17daca21_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x14015de40
+// @f4 0x14015de40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLeveledList_lambda_eeb6b8a8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1508,7 +1508,7 @@ bool TESLeveledList_lambda_eeb6b8a8_operator_call(void* context, void* const& aH
 }
 }   // namespace ns_TESLeveledList_lambda_eeb6b8a8_operator_call
 
-// @f4 0x14015de60
+// @f4 0x14015de60  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1520,7 +1520,7 @@ bool TESLeveledList_lambda_eeb6b8a8_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14015deb0
+// @f4 0x14015deb0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -1560,7 +1560,7 @@ uint32_t ScrapPairArray::BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAlloc
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator
 
-// @f4 0x14015df30
+// @f4 0x14015df30  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1573,7 +1573,7 @@ uint32_t BSCRC32_CRC_TESLeveledList(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x14015df50
+// @f4 0x14015df50  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1583,7 +1583,7 @@ uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* source, uint32_t scale
     return value;
 }
 
-// @f4 0x14015df70
+// @f4 0x14015df70  bscore/bstarrayalg.inl:495
 namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_ArrayEqualFunctor {
 template<class T, class U>
 struct BSTTuple {
@@ -1620,7 +1620,7 @@ template bool CompareArrays<KeywordItem, ArrayEqualFunctor<KeywordItem, KeywordI
     const KeywordArray&, const KeywordArray&, const ArrayEqualFunctor<KeywordItem, KeywordItem>&);
 }   // namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_ArrayEqualFunctor
 
-// @f4 0x14015dfe0
+// @f4 0x14015dfe0  bscore/bstarrayalg.inl:511
 namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
 struct Element
 {
@@ -1657,7 +1657,7 @@ bool Array::CompareArrays_BSTTuple(const Array* arOtherArray) const
 }
 }   // namespace ns_CompareArrays_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator
 
-// @f4 0x14015e050
+// @f4 0x14015e050  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1707,7 +1707,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x14015e2b0
+// @f4 0x14015e2b0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSTTuple_BGSKeyword {
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_ScrapAllocator {
@@ -1832,7 +1832,7 @@ bool Unknown_Array::BSTArray_CopyTo_BGSKeyword_uint(Unknown_Array& arDestArray)
 }
 }   // namespace ns_BSTArray_CopyTo_BSTTuple_BGSKeyword
 
-// @f4 0x14015e440
+// @f4 0x14015e440  bscore/bstarrayalg.h:197
 namespace ns_Find_uchar_BSScrapArrayAllocator {
 struct Data
 {
@@ -1858,7 +1858,7 @@ int Find_uchar_BSScrapArrayAllocator(Data* arArray, uint8_t* arValue, unsigned i
 }
 }   // namespace ns_Find_uchar_BSScrapArrayAllocator
 
-// @f4 0x14015e4d0
+// @f4 0x14015e4d0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_41c785e8 {
 struct Keyword
 {
@@ -1950,7 +1950,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(ForEachFunc* arFunc, Pair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_41c785e8
 
-// @f4 0x14015e590
+// @f4 0x14015e590  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -1987,7 +1987,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGl
     return ok;
 }
 
-// @f4 0x14015e600
+// @f4 0x14015e600  bscore/bstarrayalg.h:305
 bool IsInArray_uchar(uint8_t* arr, const uint8_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x18);
@@ -2001,7 +2001,7 @@ bool IsInArray_uchar(uint8_t* arr, const uint8_t* key)
     return idx != static_cast<uint32_t>(-1);
 }
 
-// @f4 0x14015e660
+// @f4 0x14015e660  bscore/bstarrayalg.h:310
 bool IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char(uint8_t* arr, const uint8_t* key)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 24);
@@ -2015,7 +2015,7 @@ bool IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char(uint8_t* arr, c
     return idx != static_cast<uint32_t>(-1);
 }
 
-// @f4 0x14015e6c0
+// @f4 0x14015e6c0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_TESLeveledList {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2058,7 +2058,7 @@ void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*a
 }   // namespace ns_BSTScatterTableBase_KillTable_TESLeveledList
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x14015e780
+// @f4 0x14015e780  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -2133,7 +2133,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpP
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor
 
-// @f4 0x14015e8f0
+// @f4 0x14015e8f0  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_TESLeveledList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2149,7 +2149,7 @@ void BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableKerne
     }
 }
 
-// @f4 0x14015e980
+// @f4 0x14015e980  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_unsigned_char_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -2175,7 +2175,7 @@ Cls* Cls::BSScrapArray_unsigned_char_ctor()
 }
 }   // namespace ns_BSScrapArray_unsigned_char_ctor
 
-// @f4 0x14015e9b0
+// @f4 0x14015e9b0  bscore/BSScrapArray.inl:72
 namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_TESLeveledList {
 void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList(void* apThis);
 
@@ -2186,7 +2186,7 @@ void* BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_TESLeveledList(void* ap
 }
 }   // namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_TESLeveledList
 
-// @f4 0x14015e9d0
+// @f4 0x14015e9d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -2212,7 +2212,7 @@ Cls* Cls::BSTArray_unsigned_char_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_ctor
 
-// @f4 0x14015ea00
+// @f4 0x14015ea00  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2309,7 +2309,7 @@ Unknown* Unknown::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocato
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList
 
-// @f4 0x14015ec30
+// @f4 0x14015ec30  shared/formcomponents/TESLeveledList.h:94
 uint64_t ContainerItemExtra_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t ContainerItemExtra_Copy(uint64_t, uint64_t);
@@ -2344,7 +2344,7 @@ uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
     return self;
 }
 
-// @f4 0x14015ece0
+// @f4 0x14015ece0  shared/formcomponents/TESLeveledList.h:91
 namespace ns_CALCED_OBJECT_ctor_TESLeveledList {
 // A composite record built from a counter pair, a scaled block, a flag triple,
 // an indexed block and a tail counter. The scaled block and the tail counter are
@@ -2473,7 +2473,7 @@ void UcharArrayScrap::BSScrapArray_unsigned_char_dtor()
 }
 }   // namespace ns_BSScrapArray_unsigned_char_dtor
 
-// @f4 0x14015edf0
+// @f4 0x14015edf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -2499,7 +2499,7 @@ void AllocatorArray::BSTArray_unsigned_char_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_dtor
 
-// @f4 0x14015ee60
+// @f4 0x14015ee60  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESLeveledList {
 struct Entry {
     void* value;
@@ -2626,7 +2626,7 @@ TESLeveledList_scalar_deleting_dtor::TESLeveledList_scalar_deleting_dtor(int fla
     }
 }
 
-// @f4 0x14015f0c0
+// @f4 0x14015f0c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
@@ -2648,7 +2648,7 @@ uint32_t UcharArrayScrap::Add(const uint8_t& aValue)
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add
 
-// @f4 0x14015f120
+// @f4 0x14015f120  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_TESLeveledList {
 // BSTTuple<BGSKeyword*,uint>
 struct BSTTupleBGSKeywordUint {
@@ -2681,7 +2681,7 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::Add(const BSTTupleBGSKeywordUint& aVa
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_TESLeveledList
 
-// @f4 0x14015f190
+// @f4 0x14015f190  bscore/BSTArray.inl:584
 // Appends a copy of a_value to a scrap-heap array of 0x58-byte elements; returns the new element's index, or -1 when
 // the array could not grow.
 
@@ -2718,7 +2718,7 @@ uint32_t ScrapElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_Add(con
 	return index;
 }
 
-// @f4 0x14015f200
+// @f4 0x14015f200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_AddUninitialized {
 struct Uchar;  // uchar
 class ScrapHeap;
@@ -2737,7 +2737,7 @@ uint32_t UcharArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14015f240
+// @f4 0x14015f240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESLeveledList {
 class BGSKeyword;
 class ScrapHeap;
@@ -2762,7 +2762,7 @@ uint32_t BSTArray_AddUninitialized_BGSKeyword(BSTTupleBGSKeywordUintArrayScrap* 
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESLeveledList
 
-// @f4 0x14015f280
+// @f4 0x14015f280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_AddUninitialized {
 struct CALCED_OBJECT;  // CALCED_OBJECT
 class ScrapHeap;
@@ -2781,7 +2781,7 @@ uint32_t CALCED_OBJECTArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14015f2c0
+// @f4 0x14015f2c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2823,7 +2823,7 @@ void* TESLeveledListTESGlobalEntryAllocator::BSTScatterTableHeapAllocator_Alloca
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList
 
-// @f4 0x14015f310
+// @f4 0x14015f310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2849,7 +2849,7 @@ void NiCamera::BSTArray_unsigned_char_BSScrapArrayAllocator_Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Clear
 
-// @f4 0x14015f370
+// @f4 0x14015f370  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList {
 class MemoryManager;
 
@@ -2868,7 +2868,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESLeveledList(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList
 
-// @f4 0x14015f3e0
+// @f4 0x14015f3e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGlobal_TESLeveledList_2 {
 struct HashTable {
     uint32_t unk00;
@@ -2898,7 +2898,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeve
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGlobal_TESLeveledList_2
 
-// @f4 0x14015f440
+// @f4 0x14015f440  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESLeveledList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2938,13 +2938,13 @@ bool BSTScatterTableBase_GetAtImpl_TESLeveledList(HashMap* map, const uint64_t* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESLeveledList
 
-// @f4 0x14015f4f0
+// @f4 0x14015f4f0  shared/formcomponents/TESLeveledList.h:204
 int TESLeveledList_GetMaxLevelDifference()
 {
     return 0;
 }
 
-// @f4 0x14015f500
+// @f4 0x14015f500  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESLeveledList {
 // BSTScatterTableEntry<TESLeveledList*, TESGlobal*>: one slot of the hash table.
 struct TESLeveledListTESGlobalEntry {
@@ -2982,14 +2982,14 @@ TESLeveledListTESGlobalEntry* TESLeveledListTESGlobalEntryKernel::BSTScatterTabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESLeveledList
 
-// @f4 0x14015f560
+// @f4 0x14015f560  shared/formcomponents/TESLeveledList.h:205
 // TESLeveledList virtual slot 10 (src: RTTI): a stub that always reports zero.
 int TESLeveledList_GetOverrideName()
 {
     return 0;
 }
 
-// @f4 0x14015f570
+// @f4 0x14015f570  bscore/BSTScatterTable.h:1634
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -3001,7 +3001,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, cons
     return hash;
 }
 
-// @f4 0x14015f5e0
+// @f4 0x14015f5e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_TESLeveledList {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -3013,12 +3013,12 @@ void BSTArray_InitialReserve_TESLeveledList(void* self, uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_TESLeveledList
 
-// @f4 0x14015f640
+// @f4 0x14015f640  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
 {
 }
 
-// @f4 0x14015f650
+// @f4 0x14015f650  shared/tesforms/objects/TESObjectWEAP.h:999
 struct TESObjectWEAP_QAddAmmoList_Item
 {
     uint8_t unk00[0x60];
@@ -3041,7 +3041,7 @@ void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObje
     return defaultValue;
 }
 
-// @f4 0x14015f670
+// @f4 0x14015f670  bscore/BSTArray.inl:367
 namespace ns_BSTArray_QAllocSize_BGSKeyword {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -3053,15 +3053,15 @@ struct Owner {
 int BSTArray_QAllocSize_BGSKeyword(Owner* p) { return p->value; }
 }   // namespace ns_BSTArray_QAllocSize_BGSKeyword
 
-// @f4 0x14015f680
+// @f4 0x14015f680  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QKey(void* self) { return self; }
 
-// @f4 0x14015f690
+// @f4 0x14015f690  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESLeveledList(void* self) { return self; }
 
-// @f4 0x14015f6a0
+// @f4 0x14015f6a0  shared/formcomponents/TESLeveledList.h:200
 namespace ns_TESLeveledList_QKeywordChanceData {
 struct TESLeveledList {
     uint64_t unk00;
@@ -3075,7 +3075,7 @@ void* TESLeveledList::QKeywordChanceData() {
 }
 }   // namespace ns_TESLeveledList_QKeywordChanceData
 
-// @f4 0x14015f6b0
+// @f4 0x14015f6b0  shared/formcomponents/TESLeveledList.h:193
 namespace ns_TESLeveledList_QLeveledListSize {
 struct TESLeveledList {
     uint64_t unk00;
@@ -3093,14 +3093,14 @@ unsigned int TESLeveledList::QLeveledListSize() {
 }
 }   // namespace ns_TESLeveledList_QLeveledListSize
 
-// @f4 0x14015f6c0
+// @f4 0x14015f6c0  shared/formcomponents/TESLeveledList.h:197
 // Largest value this record's byte-sized field can hold.
 uint32_t TESLeveledList_QMaxListIndex()
 {
     return 0xff;
 }
 
-// @f4 0x14015f6d0
+// @f4 0x14015f6d0  shared/formcomponents/TESLeveledList.h:195
 namespace ns_TESLeveledList_QScriptAddedListSize {
 struct TESLeveledList {
     uint64_t unk00;
@@ -3117,7 +3117,7 @@ unsigned int TESLeveledList::QScriptAddedListSize() {
 }
 }   // namespace ns_TESLeveledList_QScriptAddedListSize
 
-// @f4 0x14015f6e0
+// @f4 0x14015f6e0  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESLeveledList[];
@@ -3127,7 +3127,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESLeveledList()
     return BSTScatterTableKernel_deadbeef_TESLeveledList;
 }
 
-// @f4 0x14015f6f0
+// @f4 0x14015f6f0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -3139,7 +3139,7 @@ void* BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QValue(UnkObject*
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESLeveledList_TESGlobal_QValue
 
-// @f4 0x14015f700
+// @f4 0x14015f700  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESLeveledList {
 struct UnkObject {
     uint64_t unk00;
@@ -3151,7 +3151,7 @@ void* BSTScatterTableEntry_QValue_TESLeveledList(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESLeveledList
 
-// @f4 0x14015f710
+// @f4 0x14015f710  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESLeveledList {
 // src: modding community
 struct MemoryManager;
@@ -3257,7 +3257,7 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLeveledList
 
-// @f4 0x14015f820
+// @f4 0x14015f820  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESLeveledList {
 struct UnkTable
 {
@@ -3287,7 +3287,7 @@ void BSTHashMapBase_Remove_TESLeveledList(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESLeveledList
 
-// @f4 0x14015f870
+// @f4 0x14015f870  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESLeveledList {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESLeveledList(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -3298,7 +3298,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESLeveledList(void* self, void* apTable,
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESLeveledList
 
-// @f4 0x14015f890
+// @f4 0x14015f890  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESLeveledList {
 
 struct HashTable
@@ -3324,7 +3324,7 @@ bool BSTScatterTableBase_RemoveImpl_TESLeveledList(HashTable* table, const uint6
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESLeveledList
 
-// @f4 0x14015f8e0
+// @f4 0x14015f8e0  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_RemoveLast {
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
@@ -3381,7 +3381,7 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::RemoveLast()
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_RemoveLast
 
-// @f4 0x14015f940
+// @f4 0x14015f940  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -3401,7 +3401,7 @@ void Array::BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator(uint
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator
 
-// @f4 0x14015f990
+// @f4 0x14015f990  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLeveledList(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3437,7 +3437,7 @@ bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAll
     return inserted;
 }
 
-// @f4 0x14015fae0
+// @f4 0x14015fae0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3454,7 +3454,7 @@ void BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator
 
-// @f4 0x14015fb70
+// @f4 0x14015fb70  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 class ScrapHeap;
@@ -3494,7 +3494,7 @@ bool BSTTupleBGSKeywordUintArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_SetSize
 
-// @f4 0x1429ac170
+// @f4 0x1429ac170  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList();
 int atexit_atonexit(void (*callback)());
@@ -3512,7 +3512,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLev
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList);
 }
 
-// @f4 0x1429ac1a0
+// @f4 0x1429ac1a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -3520,7 +3520,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429ac1b0
+// @f4 0x1429ac1b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList;
 void* atexit_atonexit(void*);
 
@@ -3528,7 +3528,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledLi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList);
 }
 
-// @f4 0x1429ac1c0
+// @f4 0x1429ac1c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList;
 void* atexit_atonexit(void*);
@@ -3538,7 +3538,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList
 
-// @f4 0x1429ac1d0
+// @f4 0x1429ac1d0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList;
 void* atexit_atonexit(void*);
 
@@ -3546,7 +3546,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList(void) 
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList);
 }
 
-// @f4 0x1429ac1e0
+// @f4 0x1429ac1e0  shared/formcomponents/TESLeveledList.cpp:51
 namespace ns_init_AllSpecialChanceGlobalsMap {
 extern uint8_t atexit_AllSpecialChanceGlobalsMap;
 void* atexit_atonexit(void*);
@@ -3556,7 +3556,7 @@ void* init_AllSpecialChanceGlobalsMap(void) {
 }
 }   // namespace ns_init_AllSpecialChanceGlobalsMap
 
-// @f4 0x1429ac1f0
+// @f4 0x1429ac1f0  bscore/bscoremath.h:47
 extern float DEG_1_TESLeveledList;
 extern float DEG_15_TESLeveledList;
 
@@ -3566,7 +3566,7 @@ void init_DEG_15_TESLeveledList()
     DEG_15_TESLeveledList = DEG_1_TESLeveledList * 15.0f;
 }
 
-// @f4 0x1429ac210
+// @f4 0x1429ac210  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESLeveledList {
 extern float DEG_TO_RAD_TESLeveledList;
 extern float DEG_1_TESLeveledList;
@@ -3577,7 +3577,7 @@ void init_DEG_1_TESLeveledList()
 }
 }   // namespace ns_init_DEG_1_TESLeveledList
 
-// @f4 0x1429ac230
+// @f4 0x1429ac230  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESLeveledList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3586,7 +3586,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLeveledList()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLeveledList, 0);
 }
 
-// @f4 0x1429ac240
+// @f4 0x1429ac240  shared/formcomponents/TESLeveledList.cpp:55
 namespace ns_init_EpicLootEpicKeyword {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -3605,7 +3605,7 @@ void init_EpicLootEpicKeyword()
 }
 }   // namespace ns_init_EpicLootEpicKeyword
 
-// @f4 0x1429ac280
+// @f4 0x1429ac280  shared/formcomponents/TESLeveledList.cpp:53
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -3627,7 +3627,7 @@ void InitINISetting_bShowLLRandomRolls_Debug()
     atexit_atonexit(atexit_bShowLLRandomRolls);
 }
 
-// @f4 0x1429ac2e0
+// @f4 0x1429ac2e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLeveledList {
 extern float fHk2BSScaleSC_TESLeveledList;
 extern float fBS2HkScaleSC_TESLeveledList;
@@ -3639,7 +3639,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESLeveledList()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLeveledList
 
-// @f4 0x1429ac300
+// @f4 0x1429ac300  bspathfinding/MovementDefines.h:247
 extern float DEG_15_TESLeveledList;
 extern float fMaxAngleToConsiderForwardC_TESLeveledList;
 
@@ -3648,7 +3648,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLeveledList()
     fMaxAngleToConsiderForwardC_TESLeveledList = DEG_15_TESLeveledList;
 }
 
-// @f4 0x1429ac320
+// @f4 0x1429ac320  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESLeveledList {
 extern float DEG_1_TESLeveledList;
 extern float fSmallAngleS_TESLeveledList;
@@ -3659,7 +3659,7 @@ void init_Movement_Constants_fSmallAngleS_TESLeveledList()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESLeveledList
 
-// @f4 0x1429ac340
+// @f4 0x1429ac340  bspathfinding/MovementDefines.h:208
 extern float DEG_1_TESLeveledList;
 extern float fSmallAngleSpeedS_TESLeveledList;
 
@@ -3668,7 +3668,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLeveledList()
     fSmallAngleSpeedS_TESLeveledList = DEG_1_TESLeveledList;
 }
 
-// @f4 0x1429ac810
+// @f4 0x1429ac810  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLeveledList {
 extern "C" float fBS2HkScaleSC_TESLeveledList;
 extern "C" float vBS2HkScaleSC_TESLeveledList;
@@ -3685,7 +3685,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESLeveledList()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLeveledList
 
-// @f4 0x1429ac840
+// @f4 0x1429ac840  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLeveledList;

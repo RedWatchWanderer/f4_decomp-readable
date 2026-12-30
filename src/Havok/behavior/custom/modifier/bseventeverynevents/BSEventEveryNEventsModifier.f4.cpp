@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141f66c90
+// @f4 0x141f66c90  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:63
 // BSEventEveryNEventsModifier copy constructor (src: RTTI vtable names stored). Copies the
 // two events and the counting settings.
 

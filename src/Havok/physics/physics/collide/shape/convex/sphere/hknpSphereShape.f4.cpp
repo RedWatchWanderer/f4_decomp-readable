@@ -4,7 +4,7 @@
 #include "types/hkGeometry.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x141578420
+// @f4 0x141578420  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.cpp:59
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

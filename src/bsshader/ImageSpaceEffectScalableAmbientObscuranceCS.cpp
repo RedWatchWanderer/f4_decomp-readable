@@ -20,7 +20,7 @@
 #include "types/NiCamera.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x14286b020
+// @f4 0x14286b020  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:63
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ctor {
 class ImageSpaceEffect {
 public:
@@ -72,7 +72,7 @@ ImageSpaceEffectScalableAmbientObscuranceCS::ImageSpaceEffectScalableAmbientObsc
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ctor
 
-// @f4 0x14286b0f0
+// @f4 0x14286b0f0  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:80
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_dtor {
 struct ImageSpaceEffectParam {
     virtual ~ImageSpaceEffectParam();
@@ -147,7 +147,7 @@ ImageSpaceEffectScalableAmbientObscuranceCS::~ImageSpaceEffectScalableAmbientObs
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_dtor
 
-// @f4 0x14286b320
+// @f4 0x14286b320  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:206
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -385,7 +385,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Setup(ImageSpaceManager* apMan
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Setup
 
-// @f4 0x14286c140
+// @f4 0x14286c140  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:387
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateParams {
 class NiTimeController;
 class NiNode;
@@ -555,7 +555,7 @@ bool ImageSpaceEffectScalableAmbientObscuranceCS::UpdateParams(
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateParams
 
-// @f4 0x14286c540
+// @f4 0x14286c540  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:75
 struct Object {
     char pad00[8];
     bool visible;     // 08
@@ -576,7 +576,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ToggleSAO(Object* object)
     }
 }
 
-// @f4 0x14286c570
+// @f4 0x14286c570  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:831
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateComputeShaderParam {
 class BSGraphicsRenderer;
 extern BSGraphicsRenderer BSGraphics_gRenderer;  // the renderer
@@ -640,7 +640,7 @@ void SetupPassConstants(ImageSpaceEffectScalableAmbientObscuranceCS* effect, uin
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_UpdateComputeShaderParam
 
-// @f4 0x14286c920
+// @f4 0x14286c920  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:143
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -760,7 +760,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateEditorMode()
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateEditorMode
 
-// @f4 0x14286ceb0
+// @f4 0x14286ceb0  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:542
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateDownsample2X {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -873,7 +873,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateDownsample2X()
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateDownsample2X
 
-// @f4 0x14286d3b0
+// @f4 0x14286d3b0  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:593
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -986,7 +986,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::ActivateFullResolution()
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution
 
-// @f4 0x14286d8a0
+// @f4 0x14286d8a0  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:50
 extern uint8_t ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
 
 void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
@@ -994,7 +994,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_Init()
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = 0;
 }
 
-// @f4 0x14286d8b0
+// @f4 0x14286d8b0  bsshader/ImageSpaceEffect.h:51
 struct TargetStruct
 {
     uint64_t unk00;

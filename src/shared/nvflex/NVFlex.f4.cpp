@@ -22,7 +22,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140267d70
+// @f4 0x140267d70  shared/nvflex/nvflex.cpp:292
 namespace ns_NVFlex_Initialize {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -116,7 +116,7 @@ void Initialize() {
 }
 }   // namespace ns_NVFlex_Initialize
 
-// @f4 0x140267f30
+// @f4 0x140267f30  shared/nvflex/nvflex.cpp:323
 namespace ns_NVFlex_Shutdown {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -220,7 +220,7 @@ void Shutdown() {
 }
 }   // namespace ns_NVFlex_Shutdown
 
-// @f4 0x140268430
+// @f4 0x140268430  shared/nvflex/nvflex.cpp:664
 namespace ns_NVFlex_SpawnDebrisFromImpact {
 
 class TESObjectCELL;
@@ -319,7 +319,7 @@ void SpawnDebrisFromImpact(TESObjectCELL* cell, const char* collideeName, float 
 }
 }   // namespace ns_NVFlex_SpawnDebrisFromImpact
 
-// @f4 0x140268680
+// @f4 0x140268680  shared/nvflex/nvflex.cpp:700
 namespace ns_NVFlex_SpawnDebrisFromCreature {
 // Spawns flex debris from a creature hit by a weapon whose projectile the creature's template accepts.
 // src: PC_PDB_2019 0x140268680
@@ -462,7 +462,7 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
 }
 }   // namespace ns_NVFlex_SpawnDebrisFromCreature
 
-// @f4 0x140268950
+// @f4 0x140268950  shared/nvflex/nvflex.cpp:760
 namespace ns_NVFlex_SpawnExplosion {
 
 
@@ -601,7 +601,7 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
 }
 }   // namespace ns_NVFlex_SpawnExplosion
 
-// @f4 0x140268d50
+// @f4 0x140268d50  shared/nvflex/nvflex.cpp:356
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -760,7 +760,7 @@ void ProcessDebrisEvents() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1402692f0
+// @f4 0x1402692f0  shared/nvflex/nvflex.cpp:435
 namespace ns_NVFlex_ProcessCreatureEvents {
 extern struct CreatureTemplate *NVFlex_GetCreatureTemplate(char const *creatureName);
 extern int BSRandom_Int_2(int aMin, int aMax);
@@ -837,7 +837,7 @@ void ProcessCreatureEvents() {
 } // namespace NVFlex
 }   // namespace ns_NVFlex_ProcessCreatureEvents
 
-// @f4 0x1429bd910
+// @f4 0x1429bd910  shared/nvflex/nvflex.cpp:156
 namespace ns_init_bNVFlexEnable {
 // src: PC_PDB_2019 0x1429bd910: bNVFlexEnable. One definition, two functions: its dynamic initializer 0x1429bd910 and its atexit
 // destructor 0x142b60e80.

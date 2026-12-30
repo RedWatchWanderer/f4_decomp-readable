@@ -62,7 +62,7 @@ Scaleform::Render::TextLayout::Builder::~Builder()
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_dtor
 
-// @f4 0x1422ff6e0
+// @f4 0x1422ff6e0  Scaleform/gfx/GFx_StaticText.cpp:979
 namespace ns_Scaleform_GFx_GFx_DefineTextLoader {
 // Scaleform::GFx::Resource vftable
 extern const void* const Scaleform_GFx_Resource_vftable[];
@@ -385,7 +385,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_GFx_DefineTextLoader
 
-// @f4 0x1422ffd90
+// @f4 0x1422ffd90  Scaleform/gfx/GFx_StaticText.cpp:899
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_HitTestTextNearPos {
 // Note: Scaleform_GFx_ClosestPointOnRectangle is a bound helper (kit 2026-12-03.6): faithful port of the library's static ClosestPointOnRectangle, Src/GFx/GFx_StaticText.cpp:834 (SF_MAX_FLOAT written out as 3.402823466e+38F); unions are the library/PDB ones already in the reduced text.
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
@@ -1292,7 +1292,7 @@ int     StaticTextSnapshotData::HitTestTextNearPos(float x, float y, float close
 }}
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_HitTestTextNearPos
 
-// @f4 0x142300270
+// @f4 0x142300270  Scaleform/gfx/GFx_StaticText.cpp:737
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_IsSelected {
 // src: PC_PDB_2019 0x142300270 (Scaleform/GFx/GFx_StaticText.cpp)
 // StaticTextSnapshotData::IsSelected: true when any character of [start, end) is highlighted as selected.
@@ -1427,7 +1427,7 @@ bool StaticTextSnapshotData::IsSelected(UPInt start, UPInt end) const
 }
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_IsSelected
 
-// @f4 0x142300550
+// @f4 0x142300550  Scaleform/gfx/GFx_StaticText.cpp:101
 namespace ns_Scaleform_GFx_StaticTextDef_Read {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp, StaticTextDef::Read
 // src: PC_PDB_2019 0x142300550

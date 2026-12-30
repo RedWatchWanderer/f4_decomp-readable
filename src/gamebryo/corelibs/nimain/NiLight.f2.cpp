@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "NiPoint4.h"
 
-// @f4 0x141bb59d0
+// @f4 0x141bb59d0  gamebryo/corelibs/nimain/NiLight.cpp:118
 namespace ns_NiLight_IsEqual {
 // src: PC_PDB_2019 0x141bb59d0
 
@@ -59,7 +59,7 @@ bool NiLight::IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiLight_IsEqual
 
-// @f4 0x141bb5c30
+// @f4 0x141bb5c30  gamebryo/corelibs/nimain/NiLight.cpp:171
 namespace ns_NiLight_UpdateWorldBound {
 // NiLight::UpdateWorldBound  // src: PC_PDB_2019 0x141bb5c30
 
@@ -221,7 +221,7 @@ void NiLight::UpdateWorldBound()
 }
 }   // namespace ns_NiLight_UpdateWorldBound
 
-// @f4 0x142aef270
+// @f4 0x142aef270  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLight;
@@ -237,7 +237,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLight()
     ISQRT_ADDITIVE_CONSTANT_NiLight = result;
 }
 
-// @f4 0x142aef290
+// @f4 0x142aef290  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern float real_3f758559;
 extern float real_bf000000;
 extern float real_3f800a31;

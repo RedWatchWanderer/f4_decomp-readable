@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "enums/MiscStatManager.h"
 
-// @f4 0x1401e70e0
+// @f4 0x1401e70e0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -32,7 +32,7 @@ int TESTrackedStats_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     return true;
 }
 
-// @f4 0x1401e7140
+// @f4 0x1401e7140  bsmain/Setting.h:728
 // TESTrackedStats_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -63,7 +63,7 @@ uint32_t Callback::TESTrackedStats_lambda_8070c6ed_operator_call(void* a_key, It
     return 1;
 }
 
-// @f4 0x1401e7180
+// @f4 0x1401e7180  shared/misc/TESTrackedStats.cpp:234
 namespace ns_TESTrackedEvents_InstallStats {
 struct BSFixedString;
 extern void MiscStatManager_AddStat(unsigned category, const BSFixedString& statistic, const char* displayName, unsigned value, bool enabled);
@@ -363,7 +363,7 @@ void TESTrackedEvents_InstallStats() {
 }
 }   // namespace ns_TESTrackedEvents_InstallStats
 
-// @f4 0x1429b5610
+// @f4 0x1429b5610  shared/misc/TESTrackedStats.cpp:152
 namespace ns_init_TESTrackedEvents_sMiscStatAnimalsFriended {
 class GameSettingCollectionForRegistration {
 public:
@@ -389,7 +389,7 @@ int RegisterSMiscStatAnimalsFriended() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatAnimalsFriended
 
-// @f4 0x1429b5670
+// @f4 0x1429b5670  shared/misc/TESTrackedStats.cpp:171
 namespace ns_init_TESTrackedEvents_sMiscStatAnimalsKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -415,7 +415,7 @@ int RegisterSMiscStatAnimalsKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatAnimalsKilled
 
-// @f4 0x1429b56d0
+// @f4 0x1429b56d0  shared/misc/TESTrackedStats.cpp:189
 namespace ns_init_TESTrackedEvents_sMiscStatArmorImproved {
 class GameSettingCollectionForRegistration {
 public:
@@ -441,7 +441,7 @@ int RegisterSMiscStatArmorImproved() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatArmorImproved
 
-// @f4 0x1429b5730
+// @f4 0x1429b5730  shared/misc/TESTrackedStats.cpp:202
 namespace ns_init_TESTrackedEvents_sMiscStatAssaults {
 struct GameSetting;
 
@@ -472,7 +472,7 @@ int init_TESTrackedEvents_sMiscStatAssaults()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatAssaults
 
-// @f4 0x1429b5790
+// @f4 0x1429b5790  shared/misc/TESTrackedStats.cpp:179
 namespace ns_init_TESTrackedEvents_sMiscStatBackstabs {
 class GameSettingCollectionForRegistration {
 public:
@@ -498,7 +498,7 @@ int RegisterSMiscStatBackstabs() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBackstabs
 
-// @f4 0x1429b57f0
+// @f4 0x1429b57f0  shared/misc/TESTrackedStats.cpp:164
 namespace ns_init_TESTrackedEvents_sMiscStatBoSQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -524,7 +524,7 @@ int RegisterSMiscStatBoSQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBoSQuestsCompleted
 
-// @f4 0x1429b5850
+// @f4 0x1429b5850  shared/misc/TESTrackedStats.cpp:146
 namespace ns_init_TESTrackedEvents_sMiscStatBobbleheadsCollected {
 class GameSettingCollectionForRegistration {
 public:
@@ -550,7 +550,7 @@ int RegisterSMiscStatBobbleheadsCollected() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBobbleheadsCollected
 
-// @f4 0x1429b58b0
+// @f4 0x1429b58b0  shared/misc/TESTrackedStats.cpp:156
 namespace ns_init_TESTrackedEvents_sMiscStatBrightIdeas {
 class GameSettingCollectionForRegistration {
 public:
@@ -576,7 +576,7 @@ int RegisterSMiscStatBrightIdeas() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBrightIdeas
 
-// @f4 0x1429b5910
+// @f4 0x1429b5910  shared/misc/TESTrackedStats.cpp:209
 namespace ns_init_TESTrackedEvents_sMiscStatBuildings {
 class GameSettingCollectionForRegistration {
 public:
@@ -602,7 +602,7 @@ int RegisterSMiscStatBuildings() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatBuildings
 
-// @f4 0x1429b5970
+// @f4 0x1429b5970  shared/misc/TESTrackedStats.cpp:130
 namespace ns_init_TESTrackedEvents_sMiscStatCapsFound {
 class GameSettingCollectionForRegistration {
 public:
@@ -628,7 +628,7 @@ int RegisterSMiscStatCapsFound() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCapsFound
 
-// @f4 0x1429b59d0
+// @f4 0x1429b59d0  shared/misc/TESTrackedStats.cpp:191
 namespace ns_init_TESTrackedEvents_sMiscStatChemsCrafted {
 class GameSettingCollectionForRegistration {
 public:
@@ -654,7 +654,7 @@ int RegisterSMiscStatChemsCrafted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChemsCrafted
 
-// @f4 0x1429b5a30
+// @f4 0x1429b5a30  shared/misc/TESTrackedStats.cpp:139
 namespace ns_init_TESTrackedEvents_sMiscStatChemsTaken {
 class GameSettingCollectionForRegistration {
 public:
@@ -680,7 +680,7 @@ int RegisterSMiscStatChemsTaken() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChemsTaken
 
-// @f4 0x1429b5a90
+// @f4 0x1429b5a90  shared/misc/TESTrackedStats.cpp:133
 namespace ns_init_TESTrackedEvents_sMiscStatChestsLooted {
 class GameSettingCollectionForRegistration {
 public:
@@ -706,7 +706,7 @@ int RegisterSMiscStatChestsLooted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatChestsLooted
 
-// @f4 0x1429b5af0
+// @f4 0x1429b5af0  shared/misc/TESTrackedStats.cpp:200
 namespace ns_init_TESTrackedEvents_sMiscStatComputersHacked {
 class GameSettingCollectionForRegistration {
 public:
@@ -732,7 +732,7 @@ int RegisterSMiscStatComputersHacked() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatComputersHacked
 
-// @f4 0x1429b5b50
+// @f4 0x1429b5b50  shared/misc/TESTrackedStats.cpp:155
 namespace ns_init_TESTrackedEvents_sMiscStatCoresEjected {
 class GameSettingCollectionForRegistration {
 public:
@@ -758,7 +758,7 @@ int RegisterSMiscStatCoresEjected() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCoresEjected
 
-// @f4 0x1429b5bb0
+// @f4 0x1429b5bb0  shared/misc/TESTrackedStats.cpp:144
 namespace ns_init_TESTrackedEvents_sMiscStatCorpsesEaten {
 class GameSettingCollectionForRegistration {
 public:
@@ -784,7 +784,7 @@ int RegisterSMiscStatCorpsesEaten() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCorpsesEaten
 
-// @f4 0x1429b5c10
+// @f4 0x1429b5c10  shared/misc/TESTrackedStats.cpp:172
 namespace ns_init_TESTrackedEvents_sMiscStatCreaturesKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -810,7 +810,7 @@ int RegisterSMiscStatCreaturesKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCreaturesKilled
 
-// @f4 0x1429b5c70
+// @f4 0x1429b5c70  shared/misc/TESTrackedStats.cpp:177
 namespace ns_init_TESTrackedEvents_sMiscStatCriticalStrikes {
 struct GameSetting;
 
@@ -838,7 +838,7 @@ int init_TESTrackedEvents_sMiscStatCriticalStrikes() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatCriticalStrikes
 
-// @f4 0x1429b5cd0
+// @f4 0x1429b5cd0  shared/misc/TESTrackedStats.cpp:168
 namespace ns_init_TESTrackedEvents_sMiscStatDLC01QuestsCompleted {
 struct RegistrationEntry;
 
@@ -883,7 +883,7 @@ int init_TESTrackedEvents_sMiscStatDLC01QuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDLC01QuestsCompleted
 
-// @f4 0x1429b5d30
+// @f4 0x1429b5d30  shared/misc/TESTrackedStats.cpp:127
 namespace ns_init_TESTrackedEvents_sMiscStatDaysPassed {
 class GameSettingCollectionForRegistration {
 public:
@@ -909,7 +909,7 @@ int RegisterSMiscStatDaysPassed() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDaysPassed
 
-// @f4 0x1429b5d90
+// @f4 0x1429b5d90  shared/misc/TESTrackedStats.cpp:158
 namespace ns_init_TESTrackedEvents_sMiscStatDaysSurvived {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -938,7 +938,7 @@ void RegisterStaticEntry()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDaysSurvived
 
-// @f4 0x1429b5df0
+// @f4 0x1429b5df0  shared/misc/TESTrackedStats.cpp:126
 namespace ns_init_TESTrackedEvents_sMiscStatDungeonsCleared {
 class GameSettingCollectionForRegistration {
 public:
@@ -964,7 +964,7 @@ int RegisterSMiscStatDungeonsCleared() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatDungeonsCleared
 
-// @f4 0x1429b5e50
+// @f4 0x1429b5e50  shared/misc/TESTrackedStats.cpp:206
 namespace ns_init_TESTrackedEvents_sMiscStatFatmanDeaths {
 class GameSettingCollectionForRegistration {
 public:
@@ -990,7 +990,7 @@ int RegisterSMiscStatFatmanDeaths() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFatmanDeaths
 
-// @f4 0x1429b5eb0
+// @f4 0x1429b5eb0  shared/misc/TESTrackedStats.cpp:182
 namespace ns_init_TESTrackedEvents_sMiscStatFitsOfRage {
 class GameSettingCollectionForRegistration {
 public:
@@ -1016,7 +1016,7 @@ int RegisterSMiscStatFitsOfRage() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFitsOfRage
 
-// @f4 0x1429b5f10
+// @f4 0x1429b5f10  shared/misc/TESTrackedStats.cpp:211
 namespace ns_init_TESTrackedEvents_sMiscStatFood {
 class GameSettingCollectionForRegistration {
 public:
@@ -1042,7 +1042,7 @@ int RegisterSMiscStatFood() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFood
 
-// @f4 0x1429b5f70
+// @f4 0x1429b5f70  shared/misc/TESTrackedStats.cpp:192
 namespace ns_init_TESTrackedEvents_sMiscStatFoodCooked {
 class GameSettingCollectionForRegistration {
 public:
@@ -1068,7 +1068,7 @@ int RegisterSMiscStatFoodCooked() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFoodCooked
 
-// @f4 0x1429b5fd0
+// @f4 0x1429b5fd0  shared/misc/TESTrackedStats.cpp:135
 namespace ns_init_TESTrackedEvents_sMiscStatFoodEaten {
 class GameSettingCollectionForRegistration {
 public:
@@ -1094,7 +1094,7 @@ int RegisterSMiscStatFoodEaten() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFoodEaten
 
-// @f4 0x1429b6030
+// @f4 0x1429b6030  shared/misc/TESTrackedStats.cpp:185
 namespace ns_init_TESTrackedEvents_sMiscStatFourLeafClovers {
 class GameSettingCollectionForRegistration {
 public:
@@ -1120,7 +1120,7 @@ int RegisterSMiscStatFourLeafClovers() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFourLeafClovers
 
-// @f4 0x1429b6090
+// @f4 0x1429b6090  shared/misc/TESTrackedStats.cpp:140
 namespace ns_init_TESTrackedEvents_sMiscStatFusionCoresConsumed {
 class GameSettingCollectionForRegistration {
 public:
@@ -1146,7 +1146,7 @@ int RegisterSMiscStatFusionCoresConsumed() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatFusionCoresConsumed
 
-// @f4 0x1429b60f0
+// @f4 0x1429b60f0  shared/misc/TESTrackedStats.cpp:181
 namespace ns_init_TESTrackedEvents_sMiscStatGrandSlams {
 class GameSettingCollectionForRegistration {
 public:
@@ -1172,7 +1172,7 @@ int RegisterSMiscStatGrandSlams() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatGrandSlams
 
-// @f4 0x1429b6150
+// @f4 0x1429b6150  shared/misc/TESTrackedStats.cpp:184
 namespace ns_init_TESTrackedEvents_sMiscStatGrimReaperSprints {
 class GameSettingCollectionForRegistration {
 public:
@@ -1198,7 +1198,7 @@ int RegisterSMiscStatGrimReaperSprints() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatGrimReaperSprints
 
-// @f4 0x1429b61b0
+// @f4 0x1429b61b0  shared/misc/TESTrackedStats.cpp:213
 namespace ns_init_TESTrackedEvents_sMiscStatHappiness {
 class GameSettingCollectionForRegistration {
 public:
@@ -1224,7 +1224,7 @@ int RegisterSMiscStatHappiness() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHappiness
 
-// @f4 0x1429b6210
+// @f4 0x1429b6210  shared/misc/TESTrackedStats.cpp:128
 namespace ns_init_TESTrackedEvents_sMiscStatHoursSlept {
 class GameSettingCollectionForRegistration {
 public:
@@ -1250,7 +1250,7 @@ int RegisterSMiscStatHoursSlept() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHoursSlept
 
-// @f4 0x1429b6270
+// @f4 0x1429b6270  shared/misc/TESTrackedStats.cpp:129
 namespace ns_init_TESTrackedEvents_sMiscStatHoursWaiting {
 class GameSettingCollectionForRegistration {
 public:
@@ -1276,7 +1276,7 @@ int RegisterSMiscStatHoursWaiting() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatHoursWaiting
 
-// @f4 0x1429b62d0
+// @f4 0x1429b62d0  shared/misc/TESTrackedStats.cpp:165
 namespace ns_init_TESTrackedEvents_sMiscStatInstQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -1302,7 +1302,7 @@ int RegisterSMiscStatInstQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatInstQuestsCompleted
 
-// @f4 0x1429b6330
+// @f4 0x1429b6330  shared/misc/TESTrackedStats.cpp:154
 namespace ns_init_TESTrackedEvents_sMiscStatIntimidations {
 class GameSettingCollectionForRegistration {
 public:
@@ -1328,7 +1328,7 @@ int RegisterSMiscStatIntimidations() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatIntimidations
 
-// @f4 0x1429b6390
+// @f4 0x1429b6390  shared/misc/TESTrackedStats.cpp:151
 namespace ns_init_TESTrackedEvents_sMiscStatInvestmentsMade {
 struct Registry;
 struct Registration;
@@ -1357,7 +1357,7 @@ int init_TESTrackedEvents_sMiscStatInvestmentsMade()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatInvestmentsMade
 
-// @f4 0x1429b63f0
+// @f4 0x1429b63f0  shared/misc/TESTrackedStats.cpp:194
 namespace ns_init_TESTrackedEvents_sMiscStatItemsScrapped {
 class GameSettingCollectionForRegistration {
 public:
@@ -1383,7 +1383,7 @@ int RegisterSMiscStatItemsScrapped() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatItemsScrapped
 
-// @f4 0x1429b6450
+// @f4 0x1429b6450  shared/misc/TESTrackedStats.cpp:201
 namespace ns_init_TESTrackedEvents_sMiscStatItemsStolen {
 class GameSettingCollectionForRegistration {
 public:
@@ -1409,7 +1409,7 @@ int RegisterSMiscStatItemsStolen() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatItemsStolen
 
-// @f4 0x1429b64b0
+// @f4 0x1429b64b0  shared/misc/TESTrackedStats.cpp:132
 namespace ns_init_TESTrackedEvents_sMiscStatJunkCollected {
 class GameSettingCollectionForRegistration {
 public:
@@ -1435,7 +1435,7 @@ int RegisterSMiscStatJunkCollected() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatJunkCollected
 
-// @f4 0x1429b6510
+// @f4 0x1429b6510  shared/misc/TESTrackedStats.cpp:176
 namespace ns_init_TESTrackedEvents_sMiscStatLegendaryEnemiesKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -1461,7 +1461,7 @@ int RegisterSMiscStatLegendaryEnemiesKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLegendaryEnemiesKilled
 
-// @f4 0x1429b6570
+// @f4 0x1429b6570  shared/misc/TESTrackedStats.cpp:125
 namespace ns_init_TESTrackedEvents_sMiscStatLocationsDiscovered {
 class GameSettingCollectionForRegistration {
 public:
@@ -1487,7 +1487,7 @@ int RegisterSMiscStatLocationsDiscovered() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLocationsDiscovered
 
-// @f4 0x1429b65d0
+// @f4 0x1429b65d0  shared/misc/TESTrackedStats.cpp:198
 namespace ns_init_TESTrackedEvents_sMiscStatLocksPicked {
 class GameSettingCollectionForRegistration {
 public:
@@ -1513,7 +1513,7 @@ int RegisterSMiscStatLocksPicked() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatLocksPicked
 
-// @f4 0x1429b6630
+// @f4 0x1429b6630  shared/misc/TESTrackedStats.cpp:166
 namespace ns_init_TESTrackedEvents_sMiscStatMMQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -1539,7 +1539,7 @@ int RegisterSMiscStatMMQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMMQuestsCompleted
 
-// @f4 0x1429b6690
+// @f4 0x1429b6690  shared/misc/TESTrackedStats.cpp:162
 namespace ns_init_TESTrackedEvents_sMiscStatMainQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -1565,7 +1565,7 @@ int RegisterSMiscStatMainQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMainQuestsCompleted
 
-// @f4 0x1429b66f0
+// @f4 0x1429b66f0  shared/misc/TESTrackedStats.cpp:142
 namespace ns_init_TESTrackedEvents_sMiscStatMinesDisarmed {
 class GameSettingCollectionForRegistration {
 public:
@@ -1591,7 +1591,7 @@ int RegisterSMiscStatMinesDisarmed() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinesDisarmed
 
-// @f4 0x1429b6750
+// @f4 0x1429b6750  shared/misc/TESTrackedStats.cpp:216
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameAtomicCommand {
 class GameSettingCollectionForRegistration {
 public:
@@ -1617,7 +1617,7 @@ int RegisterSMiscStatMinigameAtomicCommand() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameAtomicCommand
 
-// @f4 0x1429b67b0
+// @f4 0x1429b67b0  shared/misc/TESTrackedStats.cpp:221
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameAutomatron {
 struct Registration;
 extern Registration TESTrackedEvents_sMiscStatMinigameAutomatron;
@@ -1662,7 +1662,7 @@ void init_TESTrackedEvents_sMiscStatMinigameAutomatron()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameAutomatron
 
-// @f4 0x1429b6810
+// @f4 0x1429b6810  shared/misc/TESTrackedStats.cpp:220
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameGrognak {
 class GameSettingCollectionForRegistration {
 public:
@@ -1688,7 +1688,7 @@ int RegisterSMiscStatMinigameGrognak() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameGrognak
 
-// @f4 0x1429b6870
+// @f4 0x1429b6870  shared/misc/TESTrackedStats.cpp:219
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameJangles {
 class GameSettingCollectionForRegistration {
 public:
@@ -1714,7 +1714,7 @@ int RegisterSMiscStatMinigameJangles() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameJangles
 
-// @f4 0x1429b68d0
+// @f4 0x1429b68d0  shared/misc/TESTrackedStats.cpp:218
 namespace ns_init_TESTrackedEvents_sMiscStatMinigamePipfall {
 class GameSettingCollectionForRegistration {
 public:
@@ -1740,7 +1740,7 @@ int RegisterSMiscStatMinigamePipfall() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigamePipfall
 
-// @f4 0x1429b6930
+// @f4 0x1429b6930  shared/misc/TESTrackedStats.cpp:215
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameRedMenace {
 class GameSettingCollectionForRegistration {
 public:
@@ -1766,7 +1766,7 @@ int RegisterSMiscStatMinigameRedMenace() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameRedMenace
 
-// @f4 0x1429b6990
+// @f4 0x1429b6990  shared/misc/TESTrackedStats.cpp:217
 namespace ns_init_TESTrackedEvents_sMiscStatMinigameZetaInvaders {
 class GameSettingCollectionForRegistration {
 public:
@@ -1792,7 +1792,7 @@ int RegisterSMiscStatMinigameZetaInvaders() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMinigameZetaInvaders
 
-// @f4 0x1429b69f0
+// @f4 0x1429b69f0  shared/misc/TESTrackedStats.cpp:161
 namespace ns_init_TESTrackedEvents_sMiscStatMiscObjectivesCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -1818,7 +1818,7 @@ int RegisterSMiscStatMiscObjectivesCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMiscObjectivesCompleted
 
-// @f4 0x1429b6a50
+// @f4 0x1429b6a50  shared/misc/TESTrackedStats.cpp:183
 namespace ns_init_TESTrackedEvents_sMiscStatMoneyShots {
 struct GameSetting;
 struct GameSettingCollection
@@ -1847,7 +1847,7 @@ void init_TESTrackedEvents_sMiscStatMoneyShots()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMoneyShots
 
-// @f4 0x1429b6ab0
+// @f4 0x1429b6ab0  shared/misc/TESTrackedStats.cpp:131
 namespace ns_init_TESTrackedEvents_sMiscStatMostCapsCarried {
 class GameSettingCollectionForRegistration {
 public:
@@ -1873,7 +1873,7 @@ int RegisterSMiscStatMostCapsCarried() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMostCapsCarried
 
-// @f4 0x1429b6b10
+// @f4 0x1429b6b10  shared/misc/TESTrackedStats.cpp:203
 namespace ns_init_TESTrackedEvents_sMiscStatMurders {
 class GameSettingCollectionForRegistration {
 public:
@@ -1899,7 +1899,7 @@ int RegisterSMiscStatMurders() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMurders
 
-// @f4 0x1429b6b70
+// @f4 0x1429b6b70  shared/misc/TESTrackedStats.cpp:150
 namespace ns_init_TESTrackedEvents_sMiscStatMysteriousStrangerVisits {
 class GameSettingCollectionForRegistration {
 public:
@@ -1925,7 +1925,7 @@ int RegisterSMiscStatMysteriousStrangerVisits() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatMysteriousStrangerVisits
 
-// @f4 0x1429b6bd0
+// @f4 0x1429b6bd0  shared/misc/TESTrackedStats.cpp:195
 namespace ns_init_TESTrackedEvents_sMiscStatObjectsBuilt {
 class GameSettingCollectionForRegistration {
 public:
@@ -1951,7 +1951,7 @@ int RegisterSMiscStatObjectsBuilt() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatObjectsBuilt
 
-// @f4 0x1429b6c30
+// @f4 0x1429b6c30  shared/misc/TESTrackedStats.cpp:143
 namespace ns_init_TESTrackedEvents_sMiscStatPantsExploded {
 class GameSettingCollectionForRegistration {
 public:
@@ -1977,7 +1977,7 @@ int RegisterSMiscStatPantsExploded() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPantsExploded
 
-// @f4 0x1429b6c90
+// @f4 0x1429b6c90  shared/misc/TESTrackedStats.cpp:148
 namespace ns_init_TESTrackedEvents_sMiscStatParalyzingPunches {
 class GameSettingCollectionForRegistration {
 public:
@@ -2003,7 +2003,7 @@ int RegisterSMiscStatParalyzingPunches() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatParalyzingPunches
 
-// @f4 0x1429b6cf0
+// @f4 0x1429b6cf0  shared/misc/TESTrackedStats.cpp:208
 namespace ns_init_TESTrackedEvents_sMiscStatPeople {
 class GameSettingCollectionForRegistration {
 public:
@@ -2029,7 +2029,7 @@ int RegisterSMiscStatPeople() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPeople
 
-// @f4 0x1429b6d50
+// @f4 0x1429b6d50  shared/misc/TESTrackedStats.cpp:170
 namespace ns_init_TESTrackedEvents_sMiscStatPeopleKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -2055,7 +2055,7 @@ int RegisterSMiscStatPeopleKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPeopleKilled
 
-// @f4 0x1429b6db0
+// @f4 0x1429b6db0  shared/misc/TESTrackedStats.cpp:190
 namespace ns_init_TESTrackedEvents_sMiscStatPlantsHarvested {
 class GameSettingCollectionForRegistration {
 public:
@@ -2081,7 +2081,7 @@ int RegisterSMiscStatPlantsHarvested() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPlantsHarvested
 
-// @f4 0x1429b6e10
+// @f4 0x1429b6e10  shared/misc/TESTrackedStats.cpp:199
 namespace ns_init_TESTrackedEvents_sMiscStatPocketsPicked {
 class GameSettingCollectionForRegistration {
 public:
@@ -2107,7 +2107,7 @@ int RegisterSMiscStatPocketsPicked() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPocketsPicked
 
-// @f4 0x1429b6e70
+// @f4 0x1429b6e70  shared/misc/TESTrackedStats.cpp:210
 namespace ns_init_TESTrackedEvents_sMiscStatPower {
 class GameSettingCollectionForRegistration {
 public:
@@ -2133,7 +2133,7 @@ int RegisterSMiscStatPower() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatPower
 
-// @f4 0x1429b6ed0
+// @f4 0x1429b6ed0  shared/misc/TESTrackedStats.cpp:160
 namespace ns_init_TESTrackedEvents_sMiscStatQuestsCompleted {
 struct Registration;
 struct Registry
@@ -2161,7 +2161,7 @@ void init_TESTrackedEvents_sMiscStatQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatQuestsCompleted
 
-// @f4 0x1429b6f30
+// @f4 0x1429b6f30  shared/misc/TESTrackedStats.cpp:167
 namespace ns_init_TESTrackedEvents_sMiscStatRRQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -2187,7 +2187,7 @@ int RegisterSMiscStatRRQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRRQuestsCompleted
 
-// @f4 0x1429b6f90
+// @f4 0x1429b6f90  shared/misc/TESTrackedStats.cpp:138
 namespace ns_init_TESTrackedEvents_sMiscStatRadAwayTaken {
 class GameSettingCollectionForRegistration {
 public:
@@ -2213,7 +2213,7 @@ int RegisterSMiscStatRadAwayTaken() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRadAwayTaken
 
-// @f4 0x1429b6ff0
+// @f4 0x1429b6ff0  shared/misc/TESTrackedStats.cpp:137
 namespace ns_init_TESTrackedEvents_sMiscStatRadXTaken {
 class GameSettingCollectionForRegistration {
 public:
@@ -2239,7 +2239,7 @@ int RegisterSMiscStatRadXTaken() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRadXTaken
 
-// @f4 0x1429b7050
+// @f4 0x1429b7050  shared/misc/TESTrackedStats.cpp:186
 namespace ns_init_TESTrackedEvents_sMiscStatRicochets {
 class GameSettingCollectionForRegistration {
 public:
@@ -2265,7 +2265,7 @@ int RegisterSMiscStatRicochets() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRicochets
 
-// @f4 0x1429b70b0
+// @f4 0x1429b70b0  shared/misc/TESTrackedStats.cpp:149
 namespace ns_init_TESTrackedEvents_sMiscStatRobotsDisabled {
 class GameSettingCollectionForRegistration {
 public:
@@ -2291,7 +2291,7 @@ int RegisterSMiscStatRobotsDisabled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRobotsDisabled
 
-// @f4 0x1429b7110
+// @f4 0x1429b7110  shared/misc/TESTrackedStats.cpp:173
 namespace ns_init_TESTrackedEvents_sMiscStatRobotsKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -2317,7 +2317,7 @@ int RegisterSMiscStatRobotsKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatRobotsKilled
 
-// @f4 0x1429b7170
+// @f4 0x1429b7170  shared/misc/TESTrackedStats.cpp:147
 namespace ns_init_TESTrackedEvents_sMiscStatSandmanKills {
 class GameSettingCollectionForRegistration {
 public:
@@ -2343,7 +2343,7 @@ int RegisterSMiscStatSandmanKills() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSandmanKills
 
-// @f4 0x1429b71d0
+// @f4 0x1429b71d0  shared/misc/TESTrackedStats.cpp:163
 namespace ns_init_TESTrackedEvents_sMiscStatSideQuestsCompleted {
 class GameSettingCollectionForRegistration {
 public:
@@ -2369,7 +2369,7 @@ int RegisterSMiscStatSideQuestsCompleted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSideQuestsCompleted
 
-// @f4 0x1429b7230
+// @f4 0x1429b7230  shared/misc/TESTrackedStats.cpp:134
 namespace ns_init_TESTrackedEvents_sMiscStatSkillBooksRead {
 class GameSettingCollectionForRegistration {
 public:
@@ -2395,7 +2395,7 @@ int RegisterSMiscStatSkillBooksRead() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSkillBooksRead
 
-// @f4 0x1429b7290
+// @f4 0x1429b7290  shared/misc/TESTrackedStats.cpp:178
 namespace ns_init_TESTrackedEvents_sMiscStatSneakAttacks {
 class GameSettingCollectionForRegistration {
 public:
@@ -2421,7 +2421,7 @@ int RegisterSMiscStatSneakAttacks() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSneakAttacks
 
-// @f4 0x1429b72f0
+// @f4 0x1429b72f0  shared/misc/TESTrackedStats.cpp:145
 namespace ns_init_TESTrackedEvents_sMiscStatSpeechSuccesses {
 class GameSettingCollectionForRegistration {
 public:
@@ -2447,7 +2447,7 @@ int RegisterSMiscStatSpeechSuccesses() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSpeechSuccesses
 
-// @f4 0x1429b7350
+// @f4 0x1429b7350  shared/misc/TESTrackedStats.cpp:136
 namespace ns_init_TESTrackedEvents_sMiscStatStimpaksTaken {
 class GameSettingCollectionForRegistration {
 public:
@@ -2473,7 +2473,7 @@ int RegisterSMiscStatStimpaksTaken() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatStimpaksTaken
 
-// @f4 0x1429b73b0
+// @f4 0x1429b73b0  shared/misc/TESTrackedStats.cpp:196
 namespace ns_init_TESTrackedEvents_sMiscStatSupplyLinesCreated {
 class GameSettingCollectionForRegistration {
 public:
@@ -2499,7 +2499,7 @@ int RegisterSMiscStatSuppyLinesCreated() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSupplyLinesCreated
 
-// @f4 0x1429b7410
+// @f4 0x1429b7410  shared/misc/TESTrackedStats.cpp:157
 namespace ns_init_TESTrackedEvents_sMiscStatSurvivalLevelUps {
 class GameSettingCollectionForRegistration {
 public:
@@ -2525,7 +2525,7 @@ int RegisterSMiscStatSurvivalLevelUps() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSurvivalLevelUps
 
-// @f4 0x1429b7470
+// @f4 0x1429b7470  shared/misc/TESTrackedStats.cpp:174
 namespace ns_init_TESTrackedEvents_sMiscStatSynthsKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -2551,7 +2551,7 @@ int RegisterSMiscStatSynthsKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatSynthsKilled
 
-// @f4 0x1429b74d0
+// @f4 0x1429b74d0  shared/misc/TESTrackedStats.cpp:141
 namespace ns_init_TESTrackedEvents_sMiscStatTimesAddicted {
 class GameSettingCollectionForRegistration {
 public:
@@ -2577,7 +2577,7 @@ int RegisterSMiscStatTimesAddicted() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTimesAddicted
 
-// @f4 0x1429b7530
+// @f4 0x1429b7530  shared/misc/TESTrackedStats.cpp:204
 namespace ns_init_TESTrackedEvents_sMiscStatTrespasses {
 class GameSettingCollectionForRegistration {
 public:
@@ -2603,7 +2603,7 @@ int RegisterSMiscStatTrespasses() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTrespasses
 
-// @f4 0x1429b7590
+// @f4 0x1429b7590  shared/misc/TESTrackedStats.cpp:175
 namespace ns_init_TESTrackedEvents_sMiscStatTurretsKilled {
 class GameSettingCollectionForRegistration {
 public:
@@ -2629,7 +2629,7 @@ int RegisterSMiscStatTurretsKilled() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatTurretsKilled
 
-// @f4 0x1429b75f0
+// @f4 0x1429b75f0  shared/misc/TESTrackedStats.cpp:153
 namespace ns_init_TESTrackedEvents_sMiscStatWastelandWhispers {
 class GameSettingCollectionForRegistration {
 public:
@@ -2655,7 +2655,7 @@ int RegisterSMiscStatWastelandWhispers() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWastelandWhispers
 
-// @f4 0x1429b7650
+// @f4 0x1429b7650  shared/misc/TESTrackedStats.cpp:212
 namespace ns_init_TESTrackedEvents_sMiscStatWater {
 class GameSettingCollectionForRegistration {
 public:
@@ -2681,7 +2681,7 @@ int RegisterSMiscStatWater() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWater
 
-// @f4 0x1429b76b0
+// @f4 0x1429b76b0  shared/misc/TESTrackedStats.cpp:180
 namespace ns_init_TESTrackedEvents_sMiscStatWeaponsDisarmed {
 class GameSettingCollectionForRegistration {
 public:
@@ -2707,7 +2707,7 @@ int RegisterSMiscStatWeaponsDisarmed() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWeaponsDisarmed
 
-// @f4 0x1429b7710
+// @f4 0x1429b7710  shared/misc/TESTrackedStats.cpp:188
 namespace ns_init_TESTrackedEvents_sMiscStatWeaponsImproved {
 class GameSettingCollectionForRegistration {
 public:
@@ -2733,7 +2733,7 @@ int RegisterSMiscStatWeaponsImproved() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWeaponsImproved
 
-// @f4 0x1429b7770
+// @f4 0x1429b7770  shared/misc/TESTrackedStats.cpp:193
 namespace ns_init_TESTrackedEvents_sMiscStatWorkshopsUnlocked {
 class GameSettingCollectionForRegistration {
 public:
@@ -2759,7 +2759,7 @@ int RegisterSMiscStatWorkshopsUnlocked() {
 }
 }   // namespace ns_init_TESTrackedEvents_sMiscStatWorkshopsUnlocked
 
-// @f4 0x1429b77d0
+// @f4 0x1429b77d0  shared/misc/TESTrackedStats.cpp:222
 namespace ns_init_TESTrackedEvents_sPlayedFutureRetroHolotape {
 class GameSettingCollectionForRegistration {
 public:
@@ -2785,7 +2785,7 @@ int RegisterSPlayedFutureRetroHolotape() {
 }
 }   // namespace ns_init_TESTrackedEvents_sPlayedFutureRetroHolotape
 
-// @f4 0x1429b7830
+// @f4 0x1429b7830  shared/misc/TESTrackedStats.cpp:46
 namespace ns_init_TESTrackedEvents_strAnimalsFriended {
 class BSFixedString;
 
@@ -2801,7 +2801,7 @@ void init_TESTrackedEvents_strAnimalsFriended()
 }
 }   // namespace ns_init_TESTrackedEvents_strAnimalsFriended
 
-// @f4 0x1429b7860
+// @f4 0x1429b7860  shared/misc/TESTrackedStats.cpp:65
 namespace ns_init_TESTrackedEvents_strAnimalsKilled {
 class BSFixedString;
 
@@ -2817,7 +2817,7 @@ void init_TESTrackedEvents_strAnimalsKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strAnimalsKilled
 
-// @f4 0x1429b7890
+// @f4 0x1429b7890  shared/misc/TESTrackedStats.cpp:85
 namespace ns_init_TESTrackedEvents_strArmorImproved {
 class BSFixedString;
 
@@ -2833,7 +2833,7 @@ void init_TESTrackedEvents_strArmorImproved()
 }
 }   // namespace ns_init_TESTrackedEvents_strArmorImproved
 
-// @f4 0x1429b78c0
+// @f4 0x1429b78c0  shared/misc/TESTrackedStats.cpp:101
 namespace ns_init_TESTrackedEvents_strAssaults {
 class BSFixedString;
 
@@ -2849,7 +2849,7 @@ void init_TESTrackedEvents_strAssaults()
 }
 }   // namespace ns_init_TESTrackedEvents_strAssaults
 
-// @f4 0x1429b78f0
+// @f4 0x1429b78f0  shared/misc/TESTrackedStats.cpp:74
 namespace ns_init_TESTrackedEvents_strBackstabs {
 class BSFixedString;
 
@@ -2865,7 +2865,7 @@ void init_TESTrackedEvents_strBackstabs()
 }
 }   // namespace ns_init_TESTrackedEvents_strBackstabs
 
-// @f4 0x1429b7920
+// @f4 0x1429b7920  shared/misc/TESTrackedStats.cpp:58
 namespace ns_init_TESTrackedEvents_strBoSQuestsCompleted {
 class BSFixedString;
 
@@ -2881,7 +2881,7 @@ void init_TESTrackedEvents_strBoSQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strBoSQuestsCompleted
 
-// @f4 0x1429b7950
+// @f4 0x1429b7950  shared/misc/TESTrackedStats.cpp:40
 namespace ns_init_TESTrackedEvents_strBobbleheadsCollected {
 class BSFixedString;
 
@@ -2897,7 +2897,7 @@ void init_TESTrackedEvents_strBobbleheadsCollected()
 }
 }   // namespace ns_init_TESTrackedEvents_strBobbleheadsCollected
 
-// @f4 0x1429b7980
+// @f4 0x1429b7980  shared/misc/TESTrackedStats.cpp:50
 namespace ns_init_TESTrackedEvents_strBrightIdeas {
 // Mangled ctor ??0BSFixedString@@QEAA@PEBD@Z binds from this exact name/signature.
 struct BSFixedString {
@@ -2915,7 +2915,7 @@ void init_TESTrackedEvents_strBrightIdeas()
 }
 }   // namespace ns_init_TESTrackedEvents_strBrightIdeas
 
-// @f4 0x1429b79b0
+// @f4 0x1429b79b0  shared/misc/TESTrackedStats.cpp:110
 namespace ns_init_TESTrackedEvents_strBuildings {
 class BSFixedString;
 
@@ -2931,7 +2931,7 @@ void init_TESTrackedEvents_strBuildings()
 }
 }   // namespace ns_init_TESTrackedEvents_strBuildings
 
-// @f4 0x1429b79e0
+// @f4 0x1429b79e0  shared/misc/TESTrackedStats.cpp:24
 namespace ns_init_TESTrackedEvents_strCapsFound {
 class BSFixedString;
 
@@ -2947,7 +2947,7 @@ void init_TESTrackedEvents_strCapsFound()
 }
 }   // namespace ns_init_TESTrackedEvents_strCapsFound
 
-// @f4 0x1429b7a10
+// @f4 0x1429b7a10  shared/misc/TESTrackedStats.cpp:87
 namespace ns_init_TESTrackedEvents_strChemsCrafted {
 class BSFixedString;
 
@@ -2963,7 +2963,7 @@ void init_TESTrackedEvents_strChemsCrafted()
 }
 }   // namespace ns_init_TESTrackedEvents_strChemsCrafted
 
-// @f4 0x1429b7a40
+// @f4 0x1429b7a40  shared/misc/TESTrackedStats.cpp:33
 namespace ns_init_TESTrackedEvents_strChemsTaken {
 class BSFixedString;
 
@@ -2979,7 +2979,7 @@ void init_TESTrackedEvents_strChemsTaken()
 }
 }   // namespace ns_init_TESTrackedEvents_strChemsTaken
 
-// @f4 0x1429b7a70
+// @f4 0x1429b7a70  shared/misc/TESTrackedStats.cpp:27
 namespace ns_init_TESTrackedEvents_strChestsLooted {
 class BSFixedString;
 
@@ -2995,7 +2995,7 @@ void init_TESTrackedEvents_strChestsLooted()
 }
 }   // namespace ns_init_TESTrackedEvents_strChestsLooted
 
-// @f4 0x1429b7aa0
+// @f4 0x1429b7aa0  shared/misc/TESTrackedStats.cpp:226
 namespace ns_init_TESTrackedEvents_strCombat {
 class BSFixedString;
 
@@ -3011,7 +3011,7 @@ void init_TESTrackedEvents_strCombat()
 }
 }   // namespace ns_init_TESTrackedEvents_strCombat
 
-// @f4 0x1429b7ad0
+// @f4 0x1429b7ad0  shared/misc/TESTrackedStats.cpp:99
 namespace ns_init_TESTrackedEvents_strComputersHacked {
 class BSFixedString;
 
@@ -3027,7 +3027,7 @@ void init_TESTrackedEvents_strComputersHacked()
 }
 }   // namespace ns_init_TESTrackedEvents_strComputersHacked
 
-// @f4 0x1429b7b00
+// @f4 0x1429b7b00  shared/misc/TESTrackedStats.cpp:49
 class BSFixedString;
 
 extern BSFixedString TESTrackedEvents_strCoresEjected;
@@ -3041,7 +3041,7 @@ void init_TESTrackedEvents_strCoresEjected()
     atexit_atonexit(atexit_TESTrackedEvents_strCoresEjected);
 }
 
-// @f4 0x1429b7b30
+// @f4 0x1429b7b30  shared/misc/TESTrackedStats.cpp:38
 namespace ns_init_TESTrackedEvents_strCorpsesEaten {
 class BSFixedString;
 
@@ -3057,7 +3057,7 @@ void init_TESTrackedEvents_strCorpsesEaten()
 }
 }   // namespace ns_init_TESTrackedEvents_strCorpsesEaten
 
-// @f4 0x1429b7b60
+// @f4 0x1429b7b60  shared/misc/TESTrackedStats.cpp:227
 namespace ns_init_TESTrackedEvents_strCraftingCS {
 class BSFixedString;
 
@@ -3073,7 +3073,7 @@ void init_TESTrackedEvents_strCraftingCS()
 }
 }   // namespace ns_init_TESTrackedEvents_strCraftingCS
 
-// @f4 0x1429b7b90
+// @f4 0x1429b7b90  shared/misc/TESTrackedStats.cpp:66
 namespace ns_init_TESTrackedEvents_strCreaturesKilled {
 class BSFixedString;
 
@@ -3089,7 +3089,7 @@ void init_TESTrackedEvents_strCreaturesKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strCreaturesKilled
 
-// @f4 0x1429b7bc0
+// @f4 0x1429b7bc0  shared/misc/TESTrackedStats.cpp:67
 namespace ns_init_TESTrackedEvents_strCreaturesKilledDLC03 {
 class BSFixedString;
 
@@ -3105,7 +3105,7 @@ void init_TESTrackedEvents_strCreaturesKilledDLC03()
 }
 }   // namespace ns_init_TESTrackedEvents_strCreaturesKilledDLC03
 
-// @f4 0x1429b7bf0
+// @f4 0x1429b7bf0  shared/misc/TESTrackedStats.cpp:82
 namespace ns_init_TESTrackedEvents_strCreaturesKilledNukaWorld {
 class BSFixedString;
 
@@ -3121,7 +3121,7 @@ void init_TESTrackedEvents_strCreaturesKilledNukaWorld()
 }
 }   // namespace ns_init_TESTrackedEvents_strCreaturesKilledNukaWorld
 
-// @f4 0x1429b7c20
+// @f4 0x1429b7c20  shared/misc/TESTrackedStats.cpp:228
 namespace ns_init_TESTrackedEvents_strCrime {
 class BSFixedString;
 
@@ -3137,7 +3137,7 @@ void init_TESTrackedEvents_strCrime()
 }
 }   // namespace ns_init_TESTrackedEvents_strCrime
 
-// @f4 0x1429b7c50
+// @f4 0x1429b7c50  shared/misc/TESTrackedStats.cpp:72
 namespace ns_init_TESTrackedEvents_strCriticalStrikes {
 class BSFixedString;
 
@@ -3153,7 +3153,7 @@ void init_TESTrackedEvents_strCriticalStrikes()
 }
 }   // namespace ns_init_TESTrackedEvents_strCriticalStrikes
 
-// @f4 0x1429b7c80
+// @f4 0x1429b7c80  shared/misc/TESTrackedStats.cpp:62
 namespace ns_init_TESTrackedEvents_strDLC01QuestsCompleted {
 class BSFixedString;
 
@@ -3169,7 +3169,7 @@ void init_TESTrackedEvents_strDLC01QuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strDLC01QuestsCompleted
 
-// @f4 0x1429b7cb0
+// @f4 0x1429b7cb0  shared/misc/TESTrackedStats.cpp:21
 namespace ns_init_TESTrackedEvents_strDaysPassed {
 class BSFixedString;
 
@@ -3185,7 +3185,7 @@ void init_TESTrackedEvents_strDaysPassed()
 }
 }   // namespace ns_init_TESTrackedEvents_strDaysPassed
 
-// @f4 0x1429b7ce0
+// @f4 0x1429b7ce0  shared/misc/TESTrackedStats.cpp:52
 namespace ns_init_TESTrackedEvents_strDaysSurvived {
 class BSFixedString;
 
@@ -3201,7 +3201,7 @@ void init_TESTrackedEvents_strDaysSurvived()
 }
 }   // namespace ns_init_TESTrackedEvents_strDaysSurvived
 
-// @f4 0x1429b7d10
+// @f4 0x1429b7d10  shared/misc/TESTrackedStats.cpp:20
 namespace ns_init_TESTrackedEvents_strDungeonsCleared {
 class BSFixedString;
 
@@ -3217,7 +3217,7 @@ void init_TESTrackedEvents_strDungeonsCleared()
 }
 }   // namespace ns_init_TESTrackedEvents_strDungeonsCleared
 
-// @f4 0x1429b7d40
+// @f4 0x1429b7d40  shared/misc/TESTrackedStats.cpp:105
 namespace ns_init_TESTrackedEvents_strFatmanDeaths {
 // src: symbol map — BSFixedString::BSFixedString(char const *) at 0x141b41d40.
 extern "C" void BSFixedString_ctor_char(void* self, const char* text);
@@ -3238,7 +3238,7 @@ void InitFatmanDeathsName()
 }
 }   // namespace ns_init_TESTrackedEvents_strFatmanDeaths
 
-// @f4 0x1429b7d70
+// @f4 0x1429b7d70  shared/misc/TESTrackedStats.cpp:77
 namespace ns_init_TESTrackedEvents_strFitsOfRage {
 class BSFixedString;
 
@@ -3254,7 +3254,7 @@ void init_TESTrackedEvents_strFitsOfRage()
 }
 }   // namespace ns_init_TESTrackedEvents_strFitsOfRage
 
-// @f4 0x1429b7da0
+// @f4 0x1429b7da0  shared/misc/TESTrackedStats.cpp:112
 namespace ns_init_TESTrackedEvents_strFood {
 class BSFixedString;
 
@@ -3270,7 +3270,7 @@ void init_TESTrackedEvents_strFood()
 }
 }   // namespace ns_init_TESTrackedEvents_strFood
 
-// @f4 0x1429b7dd0
+// @f4 0x1429b7dd0  shared/misc/TESTrackedStats.cpp:88
 namespace ns_init_TESTrackedEvents_strFoodCooked {
 class BSFixedString;
 
@@ -3286,7 +3286,7 @@ void init_TESTrackedEvents_strFoodCooked()
 }
 }   // namespace ns_init_TESTrackedEvents_strFoodCooked
 
-// @f4 0x1429b7e00
+// @f4 0x1429b7e00  shared/misc/TESTrackedStats.cpp:29
 class BSFixedString;
 
 extern BSFixedString TESTrackedEvents_strFoodEaten;
@@ -3300,7 +3300,7 @@ void init_TESTrackedEvents_strFoodEaten()
     atexit_atonexit(atexit_TESTrackedEvents_strFoodEaten);
 }
 
-// @f4 0x1429b7e30
+// @f4 0x1429b7e30  shared/misc/TESTrackedStats.cpp:80
 namespace ns_init_TESTrackedEvents_strFourLeafClovers {
 class BSFixedString;
 
@@ -3316,7 +3316,7 @@ void init_TESTrackedEvents_strFourLeafClovers()
 }
 }   // namespace ns_init_TESTrackedEvents_strFourLeafClovers
 
-// @f4 0x1429b7e60
+// @f4 0x1429b7e60  shared/misc/TESTrackedStats.cpp:34
 namespace ns_init_TESTrackedEvents_strFusionCoresConsumed {
 class BSFixedString;
 
@@ -3332,7 +3332,7 @@ void init_TESTrackedEvents_strFusionCoresConsumed()
 }
 }   // namespace ns_init_TESTrackedEvents_strFusionCoresConsumed
 
-// @f4 0x1429b7e90
+// @f4 0x1429b7e90  shared/misc/TESTrackedStats.cpp:106
 namespace ns_init_TESTrackedEvents_strGameDifficulty {
 class BSFixedString;
 
@@ -3348,7 +3348,7 @@ void init_TESTrackedEvents_strGameDifficulty()
 }
 }   // namespace ns_init_TESTrackedEvents_strGameDifficulty
 
-// @f4 0x1429b7ec0
+// @f4 0x1429b7ec0  shared/misc/TESTrackedStats.cpp:224
 namespace ns_init_TESTrackedEvents_strGeneral {
 class BSFixedString;
 
@@ -3364,7 +3364,7 @@ void init_TESTrackedEvents_strGeneral()
 }
 }   // namespace ns_init_TESTrackedEvents_strGeneral
 
-// @f4 0x1429b7ef0
+// @f4 0x1429b7ef0  shared/misc/TESTrackedStats.cpp:76
 namespace ns_init_TESTrackedEvents_strGrandSlams {
 class BSFixedString;
 
@@ -3380,7 +3380,7 @@ void init_TESTrackedEvents_strGrandSlams()
 }
 }   // namespace ns_init_TESTrackedEvents_strGrandSlams
 
-// @f4 0x1429b7f20
+// @f4 0x1429b7f20  shared/misc/TESTrackedStats.cpp:79
 namespace ns_init_TESTrackedEvents_strGrimReaperSprints {
 class BSFixedString;
 
@@ -3396,7 +3396,7 @@ void init_TESTrackedEvents_strGrimReaperSprints()
 }
 }   // namespace ns_init_TESTrackedEvents_strGrimReaperSprints
 
-// @f4 0x1429b7f50
+// @f4 0x1429b7f50  shared/misc/TESTrackedStats.cpp:114
 namespace ns_init_TESTrackedEvents_strHappiness {
 extern unsigned char TESTrackedEvents_strHappiness[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3410,7 +3410,7 @@ void init_TESTrackedEvents_strHappiness()
 }
 }   // namespace ns_init_TESTrackedEvents_strHappiness
 
-// @f4 0x1429b7f80
+// @f4 0x1429b7f80  shared/misc/TESTrackedStats.cpp:22
 namespace ns_init_TESTrackedEvents_strHoursSlept {
 class BSFixedString;
 
@@ -3426,7 +3426,7 @@ void init_TESTrackedEvents_strHoursSlept()
 }
 }   // namespace ns_init_TESTrackedEvents_strHoursSlept
 
-// @f4 0x1429b7fb0
+// @f4 0x1429b7fb0  shared/misc/TESTrackedStats.cpp:23
 namespace ns_init_TESTrackedEvents_strHoursWaiting {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strHoursWaiting;
@@ -3442,7 +3442,7 @@ void init_TESTrackedEvents_strHoursWaiting()
 }
 }   // namespace ns_init_TESTrackedEvents_strHoursWaiting
 
-// @f4 0x1429b7fe0
+// @f4 0x1429b7fe0  shared/misc/TESTrackedStats.cpp:59
 namespace ns_init_TESTrackedEvents_strInstQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strInstQuestsCompleted;
@@ -3458,7 +3458,7 @@ void init_TESTrackedEvents_strInstQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strInstQuestsCompleted
 
-// @f4 0x1429b8010
+// @f4 0x1429b8010  shared/misc/TESTrackedStats.cpp:48
 namespace ns_init_TESTrackedEvents_strIntimidations {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strIntimidations;
@@ -3474,7 +3474,7 @@ void init_TESTrackedEvents_strIntimidations()
 }
 }   // namespace ns_init_TESTrackedEvents_strIntimidations
 
-// @f4 0x1429b8040
+// @f4 0x1429b8040  shared/misc/TESTrackedStats.cpp:45
 namespace ns_init_TESTrackedEvents_strInvestmentsMade {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strInvestmentsMade;
@@ -3490,7 +3490,7 @@ void init_TESTrackedEvents_strInvestmentsMade()
 }
 }   // namespace ns_init_TESTrackedEvents_strInvestmentsMade
 
-// @f4 0x1429b8070
+// @f4 0x1429b8070  shared/misc/TESTrackedStats.cpp:94
 namespace ns_init_TESTrackedEvents_strItemsCraftedDLC03 {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strItemsCraftedDLC03;
@@ -3506,7 +3506,7 @@ void init_TESTrackedEvents_strItemsCraftedDLC03()
 }
 }   // namespace ns_init_TESTrackedEvents_strItemsCraftedDLC03
 
-// @f4 0x1429b80a0
+// @f4 0x1429b80a0  shared/misc/TESTrackedStats.cpp:90
 namespace ns_init_TESTrackedEvents_strItemsScrapped {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strItemsScrapped;
@@ -3522,7 +3522,7 @@ void init_TESTrackedEvents_strItemsScrapped()
 }
 }   // namespace ns_init_TESTrackedEvents_strItemsScrapped
 
-// @f4 0x1429b80d0
+// @f4 0x1429b80d0  shared/misc/TESTrackedStats.cpp:100
 namespace ns_init_TESTrackedEvents_strItemsStolen {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strItemsStolen;
@@ -3538,7 +3538,7 @@ void init_TESTrackedEvents_strItemsStolen()
 }
 }   // namespace ns_init_TESTrackedEvents_strItemsStolen
 
-// @f4 0x1429b8100
+// @f4 0x1429b8100  shared/misc/TESTrackedStats.cpp:26
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strJunkCollected;
 
@@ -3552,7 +3552,7 @@ void init_TESTrackedEvents_strJunkCollected()
     atexit_atonexit(atexit_TESTrackedEvents_strJunkCollected);
 }
 
-// @f4 0x1429b8130
+// @f4 0x1429b8130  shared/misc/TESTrackedStats.cpp:71
 namespace ns_init_TESTrackedEvents_strLegendaryEnemiesKilled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strLegendaryEnemiesKilled;
@@ -3568,7 +3568,7 @@ void init_TESTrackedEvents_strLegendaryEnemiesKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strLegendaryEnemiesKilled
 
-// @f4 0x1429b8160
+// @f4 0x1429b8160  shared/misc/TESTrackedStats.cpp:18
 namespace ns_init_TESTrackedEvents_strLocationsDiscovered {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strLocationsDiscovered;
@@ -3584,7 +3584,7 @@ void init_TESTrackedEvents_strLocationsDiscovered()
 }
 }   // namespace ns_init_TESTrackedEvents_strLocationsDiscovered
 
-// @f4 0x1429b8190
+// @f4 0x1429b8190  shared/misc/TESTrackedStats.cpp:19
 namespace ns_init_TESTrackedEvents_strLocationsDiscoveredDLC03 {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strLocationsDiscoveredDLC03;
@@ -3600,7 +3600,7 @@ void init_TESTrackedEvents_strLocationsDiscoveredDLC03()
 }
 }   // namespace ns_init_TESTrackedEvents_strLocationsDiscoveredDLC03
 
-// @f4 0x1429b81c0
+// @f4 0x1429b81c0  shared/misc/TESTrackedStats.cpp:97
 namespace ns_init_TESTrackedEvents_strLocksPicked {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strLocksPicked;
@@ -3616,7 +3616,7 @@ void init_TESTrackedEvents_strLocksPicked()
 }
 }   // namespace ns_init_TESTrackedEvents_strLocksPicked
 
-// @f4 0x1429b81f0
+// @f4 0x1429b81f0  shared/misc/TESTrackedStats.cpp:230
 namespace ns_init_TESTrackedEvents_strLog {
 extern unsigned char strLog[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -3630,7 +3630,7 @@ void init_TESTrackedEvents_strLog()
 }
 }   // namespace ns_init_TESTrackedEvents_strLog
 
-// @f4 0x1429b8220
+// @f4 0x1429b8220  shared/misc/TESTrackedStats.cpp:60
 namespace ns_init_TESTrackedEvents_strMMQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMMQuestsCompleted;
@@ -3646,7 +3646,7 @@ void init_TESTrackedEvents_strMMQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strMMQuestsCompleted
 
-// @f4 0x1429b8250
+// @f4 0x1429b8250  shared/misc/TESTrackedStats.cpp:56
 namespace ns_init_TESTrackedEvents_strMainQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMainQuestsCompleted;
@@ -3662,7 +3662,7 @@ void init_TESTrackedEvents_strMainQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strMainQuestsCompleted
 
-// @f4 0x1429b8280
+// @f4 0x1429b8280  shared/misc/TESTrackedStats.cpp:36
 namespace ns_init_TESTrackedEvents_strMinesDisarmed {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinesDisarmed;
@@ -3678,7 +3678,7 @@ void init_TESTrackedEvents_strMinesDisarmed()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinesDisarmed
 
-// @f4 0x1429b82b0
+// @f4 0x1429b82b0  shared/misc/TESTrackedStats.cpp:117
 namespace ns_init_TESTrackedEvents_strMinigameAtomicCommand {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinigameAtomicCommand;
@@ -3694,7 +3694,7 @@ void init_TESTrackedEvents_strMinigameAtomicCommand()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameAtomicCommand
 
-// @f4 0x1429b82e0
+// @f4 0x1429b82e0  shared/misc/TESTrackedStats.cpp:122
 namespace ns_init_TESTrackedEvents_strMinigameAutomatron {
 struct FixedString;
 extern FixedString TESTrackedEvents_strMinigameAutomatron;
@@ -3710,7 +3710,7 @@ int init_TESTrackedEvents_strMinigameAutomatron()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameAutomatron
 
-// @f4 0x1429b8310
+// @f4 0x1429b8310  shared/misc/TESTrackedStats.cpp:121
 namespace ns_init_TESTrackedEvents_strMinigameGrognak {
 extern void* TESTrackedEvents_strMinigameGrognak;                         // the cached "HSGrognak" string
 void BSFixedString_ctor_char(void** str, const char* text);   // constructs the cached string
@@ -3725,7 +3725,7 @@ int InitHSGrognakString()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameGrognak
 
-// @f4 0x1429b8340
+// @f4 0x1429b8340  shared/misc/TESTrackedStats.cpp:120
 namespace ns_init_TESTrackedEvents_strMinigameJangles {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinigameJangles;
@@ -3741,7 +3741,7 @@ void init_TESTrackedEvents_strMinigameJangles()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameJangles
 
-// @f4 0x1429b8370
+// @f4 0x1429b8370  shared/misc/TESTrackedStats.cpp:119
 namespace ns_init_TESTrackedEvents_strMinigamePipfall {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinigamePipfall;
@@ -3757,7 +3757,7 @@ void init_TESTrackedEvents_strMinigamePipfall()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigamePipfall
 
-// @f4 0x1429b83a0
+// @f4 0x1429b83a0  shared/misc/TESTrackedStats.cpp:116
 namespace ns_init_TESTrackedEvents_strMinigameRedMenace {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinigameRedMenace;
@@ -3773,7 +3773,7 @@ void init_TESTrackedEvents_strMinigameRedMenace()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameRedMenace
 
-// @f4 0x1429b83d0
+// @f4 0x1429b83d0  shared/misc/TESTrackedStats.cpp:118
 namespace ns_init_TESTrackedEvents_strMinigameZetaInvaders {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMinigameZetaInvaders;
@@ -3789,7 +3789,7 @@ void init_TESTrackedEvents_strMinigameZetaInvaders()
 }
 }   // namespace ns_init_TESTrackedEvents_strMinigameZetaInvaders
 
-// @f4 0x1429b8400
+// @f4 0x1429b8400  shared/misc/TESTrackedStats.cpp:55
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMiscObjectivesCompleted;
 
@@ -3803,7 +3803,7 @@ void init_TESTrackedEvents_strMiscObjectivesCompleted()
     atexit_atonexit(atexit_TESTrackedEvents_strMiscObjectivesCompleted);
 }
 
-// @f4 0x1429b8430
+// @f4 0x1429b8430  shared/misc/TESTrackedStats.cpp:78
 namespace ns_init_TESTrackedEvents_strMoneyShots {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMoneyShots;
@@ -3819,7 +3819,7 @@ void init_TESTrackedEvents_strMoneyShots()
 }
 }   // namespace ns_init_TESTrackedEvents_strMoneyShots
 
-// @f4 0x1429b8460
+// @f4 0x1429b8460  shared/misc/TESTrackedStats.cpp:25
 namespace ns_init_TESTrackedEvents_strMostCapsCarried {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMostCapsCarried;
@@ -3835,7 +3835,7 @@ void init_TESTrackedEvents_strMostCapsCarried()
 }
 }   // namespace ns_init_TESTrackedEvents_strMostCapsCarried
 
-// @f4 0x1429b8490
+// @f4 0x1429b8490  shared/misc/TESTrackedStats.cpp:102
 namespace ns_init_TESTrackedEvents_strMurders {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMurders;
@@ -3851,7 +3851,7 @@ void init_TESTrackedEvents_strMurders()
 }
 }   // namespace ns_init_TESTrackedEvents_strMurders
 
-// @f4 0x1429b84c0
+// @f4 0x1429b84c0  shared/misc/TESTrackedStats.cpp:44
 namespace ns_init_TESTrackedEvents_strMysteriousStrangerVisits {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strMysteriousStrangerVisits;
@@ -3867,7 +3867,7 @@ void init_TESTrackedEvents_strMysteriousStrangerVisits()
 }
 }   // namespace ns_init_TESTrackedEvents_strMysteriousStrangerVisits
 
-// @f4 0x1429b84f0
+// @f4 0x1429b84f0  shared/misc/TESTrackedStats.cpp:95
 namespace ns_init_TESTrackedEvents_strNukaColaFlavorsCreated {
 extern const char* TESTrackedEvents_strNukaColaFlavorsCreated;
 
@@ -3882,7 +3882,7 @@ int init_TESTrackedEvents_strNukaColaFlavorsCreated()
 }
 }   // namespace ns_init_TESTrackedEvents_strNukaColaFlavorsCreated
 
-// @f4 0x1429b8520
+// @f4 0x1429b8520  shared/misc/TESTrackedStats.cpp:91
 namespace ns_init_TESTrackedEvents_strObjectsBuilt {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strObjectsBuilt;
@@ -3898,7 +3898,7 @@ void init_TESTrackedEvents_strObjectsBuilt()
 }
 }   // namespace ns_init_TESTrackedEvents_strObjectsBuilt
 
-// @f4 0x1429b8550
+// @f4 0x1429b8550  shared/misc/TESTrackedStats.cpp:37
 namespace ns_init_TESTrackedEvents_strPantsExploded {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPantsExploded;
@@ -3914,7 +3914,7 @@ void init_TESTrackedEvents_strPantsExploded()
 }
 }   // namespace ns_init_TESTrackedEvents_strPantsExploded
 
-// @f4 0x1429b8580
+// @f4 0x1429b8580  shared/misc/TESTrackedStats.cpp:42
 namespace ns_init_TESTrackedEvents_strParalyzingPunches {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strParalyzingPunches;
@@ -3930,7 +3930,7 @@ void init_TESTrackedEvents_strParalyzingPunches()
 }
 }   // namespace ns_init_TESTrackedEvents_strParalyzingPunches
 
-// @f4 0x1429b85b0
+// @f4 0x1429b85b0  shared/misc/TESTrackedStats.cpp:109
 namespace ns_init_TESTrackedEvents_strPeople {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPeople;
@@ -3946,7 +3946,7 @@ void init_TESTrackedEvents_strPeople()
 }
 }   // namespace ns_init_TESTrackedEvents_strPeople
 
-// @f4 0x1429b85e0
+// @f4 0x1429b85e0  shared/misc/TESTrackedStats.cpp:64
 namespace ns_init_TESTrackedEvents_strPeopleKilled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPeopleKilled;
@@ -3962,7 +3962,7 @@ void init_TESTrackedEvents_strPeopleKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strPeopleKilled
 
-// @f4 0x1429b8610
+// @f4 0x1429b8610  shared/misc/TESTrackedStats.cpp:86
 namespace ns_init_TESTrackedEvents_strPlantsHarvested {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPlantsHarvested;
@@ -3978,7 +3978,7 @@ void init_TESTrackedEvents_strPlantsHarvested()
 }
 }   // namespace ns_init_TESTrackedEvents_strPlantsHarvested
 
-// @f4 0x1429b8640
+// @f4 0x1429b8640  shared/misc/TESTrackedStats.cpp:123
 namespace ns_init_TESTrackedEvents_strPlayedFutureRetroHolotape {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPlayedFutureRetroHolotape;
@@ -3994,7 +3994,7 @@ void init_TESTrackedEvents_strPlayedFutureRetroHolotape()
 }
 }   // namespace ns_init_TESTrackedEvents_strPlayedFutureRetroHolotape
 
-// @f4 0x1429b8670
+// @f4 0x1429b8670  shared/misc/TESTrackedStats.cpp:98
 namespace ns_init_TESTrackedEvents_strPocketsPicked {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPocketsPicked;
@@ -4010,7 +4010,7 @@ void init_TESTrackedEvents_strPocketsPicked()
 }
 }   // namespace ns_init_TESTrackedEvents_strPocketsPicked
 
-// @f4 0x1429b86a0
+// @f4 0x1429b86a0  shared/misc/TESTrackedStats.cpp:111
 namespace ns_init_TESTrackedEvents_strPower {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strPower;
@@ -4026,7 +4026,7 @@ void init_TESTrackedEvents_strPower()
 }
 }   // namespace ns_init_TESTrackedEvents_strPower
 
-// @f4 0x1429b86d0
+// @f4 0x1429b86d0  shared/misc/TESTrackedStats.cpp:225
 namespace ns_init_TESTrackedEvents_strQuest {
 extern unsigned char strQuest[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -4040,7 +4040,7 @@ void init_TESTrackedEvents_strQuest()
 }
 }   // namespace ns_init_TESTrackedEvents_strQuest
 
-// @f4 0x1429b8700
+// @f4 0x1429b8700  shared/misc/TESTrackedStats.cpp:54
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strQuestsCompleted;
 
@@ -4054,7 +4054,7 @@ void init_TESTrackedEvents_strQuestsCompleted()
     atexit_atonexit(atexit_TESTrackedEvents_strQuestsCompleted);
 }
 
-// @f4 0x1429b8730
+// @f4 0x1429b8730  shared/misc/TESTrackedStats.cpp:61
 namespace ns_init_TESTrackedEvents_strRRQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRRQuestsCompleted;
@@ -4070,7 +4070,7 @@ void init_TESTrackedEvents_strRRQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strRRQuestsCompleted
 
-// @f4 0x1429b8760
+// @f4 0x1429b8760  shared/misc/TESTrackedStats.cpp:32
 namespace ns_init_TESTrackedEvents_strRadAwayTaken {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRadAwayTaken;
@@ -4086,7 +4086,7 @@ void init_TESTrackedEvents_strRadAwayTaken()
 }
 }   // namespace ns_init_TESTrackedEvents_strRadAwayTaken
 
-// @f4 0x1429b8790
+// @f4 0x1429b8790  shared/misc/TESTrackedStats.cpp:31
 namespace ns_init_TESTrackedEvents_strRadXTaken {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRadXTaken;
@@ -4102,7 +4102,7 @@ void init_TESTrackedEvents_strRadXTaken()
 }
 }   // namespace ns_init_TESTrackedEvents_strRadXTaken
 
-// @f4 0x1429b87c0
+// @f4 0x1429b87c0  shared/misc/TESTrackedStats.cpp:81
 namespace ns_init_TESTrackedEvents_strRicochets {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRicochets;
@@ -4118,7 +4118,7 @@ void init_TESTrackedEvents_strRicochets()
 }
 }   // namespace ns_init_TESTrackedEvents_strRicochets
 
-// @f4 0x1429b87f0
+// @f4 0x1429b87f0  shared/misc/TESTrackedStats.cpp:43
 namespace ns_init_TESTrackedEvents_strRobotsDisabled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRobotsDisabled;
@@ -4134,7 +4134,7 @@ void init_TESTrackedEvents_strRobotsDisabled()
 }
 }   // namespace ns_init_TESTrackedEvents_strRobotsDisabled
 
-// @f4 0x1429b8820
+// @f4 0x1429b8820  shared/misc/TESTrackedStats.cpp:93
 namespace ns_init_TESTrackedEvents_strRobotsImproved {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRobotsImproved;
@@ -4150,7 +4150,7 @@ void init_TESTrackedEvents_strRobotsImproved()
 }
 }   // namespace ns_init_TESTrackedEvents_strRobotsImproved
 
-// @f4 0x1429b8850
+// @f4 0x1429b8850  shared/misc/TESTrackedStats.cpp:68
 namespace ns_init_TESTrackedEvents_strRobotsKilled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strRobotsKilled;
@@ -4166,7 +4166,7 @@ void init_TESTrackedEvents_strRobotsKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strRobotsKilled
 
-// @f4 0x1429b8880
+// @f4 0x1429b8880  shared/misc/TESTrackedStats.cpp:229
 namespace ns_init_TESTrackedEvents_strSanctuary {
 extern unsigned char strSanctuary[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -4180,7 +4180,7 @@ void init_TESTrackedEvents_strSanctuary()
 }
 }   // namespace ns_init_TESTrackedEvents_strSanctuary
 
-// @f4 0x1429b88b0
+// @f4 0x1429b88b0  shared/misc/TESTrackedStats.cpp:41
 namespace ns_init_TESTrackedEvents_strSandmanKills {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSandmanKills;
@@ -4196,7 +4196,7 @@ void init_TESTrackedEvents_strSandmanKills()
 }
 }   // namespace ns_init_TESTrackedEvents_strSandmanKills
 
-// @f4 0x1429b88e0
+// @f4 0x1429b88e0  shared/misc/TESTrackedStats.cpp:57
 namespace ns_init_TESTrackedEvents_strSideQuestsCompleted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSideQuestsCompleted;
@@ -4212,7 +4212,7 @@ void init_TESTrackedEvents_strSideQuestsCompleted()
 }
 }   // namespace ns_init_TESTrackedEvents_strSideQuestsCompleted
 
-// @f4 0x1429b8910
+// @f4 0x1429b8910  shared/misc/TESTrackedStats.cpp:28
 namespace ns_init_TESTrackedEvents_strSkillBooksRead {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSkillBooksRead;
@@ -4228,7 +4228,7 @@ void init_TESTrackedEvents_strSkillBooksRead()
 }
 }   // namespace ns_init_TESTrackedEvents_strSkillBooksRead
 
-// @f4 0x1429b8940
+// @f4 0x1429b8940  shared/misc/TESTrackedStats.cpp:73
 namespace ns_init_TESTrackedEvents_strSneakAttacks {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSneakAttacks;
@@ -4244,7 +4244,7 @@ void init_TESTrackedEvents_strSneakAttacks()
 }
 }   // namespace ns_init_TESTrackedEvents_strSneakAttacks
 
-// @f4 0x1429b8970
+// @f4 0x1429b8970  shared/misc/TESTrackedStats.cpp:39
 namespace ns_init_TESTrackedEvents_strSpeechSuccesses {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSpeechSuccesses;
@@ -4260,7 +4260,7 @@ void init_TESTrackedEvents_strSpeechSuccesses()
 }
 }   // namespace ns_init_TESTrackedEvents_strSpeechSuccesses
 
-// @f4 0x1429b89a0
+// @f4 0x1429b89a0  shared/misc/TESTrackedStats.cpp:30
 namespace ns_init_TESTrackedEvents_strStimpaksTaken {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strStimpaksTaken;
@@ -4276,7 +4276,7 @@ void init_TESTrackedEvents_strStimpaksTaken()
 }
 }   // namespace ns_init_TESTrackedEvents_strStimpaksTaken
 
-// @f4 0x1429b89d0
+// @f4 0x1429b89d0  shared/misc/TESTrackedStats.cpp:92
 namespace ns_init_TESTrackedEvents_strSupplyLinesCreated {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSupplyLinesCreated;
@@ -4292,7 +4292,7 @@ void init_TESTrackedEvents_strSupplyLinesCreated()
 }
 }   // namespace ns_init_TESTrackedEvents_strSupplyLinesCreated
 
-// @f4 0x1429b8a00
+// @f4 0x1429b8a00  shared/misc/TESTrackedStats.cpp:107
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSurvivalDenied;
 
@@ -4306,7 +4306,7 @@ void init_TESTrackedEvents_strSurvivalDenied()
     atexit_atonexit(atexit_TESTrackedEvents_strSurvivalDenied);
 }
 
-// @f4 0x1429b8a30
+// @f4 0x1429b8a30  shared/misc/TESTrackedStats.cpp:51
 namespace ns_init_TESTrackedEvents_strSurvivalLevelUps {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSurvivalLevelUps;
@@ -4322,7 +4322,7 @@ void init_TESTrackedEvents_strSurvivalLevelUps()
 }
 }   // namespace ns_init_TESTrackedEvents_strSurvivalLevelUps
 
-// @f4 0x1429b8a60
+// @f4 0x1429b8a60  shared/misc/TESTrackedStats.cpp:69
 namespace ns_init_TESTrackedEvents_strSynthsKilled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strSynthsKilled;
@@ -4338,7 +4338,7 @@ void init_TESTrackedEvents_strSynthsKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strSynthsKilled
 
-// @f4 0x1429b8a90
+// @f4 0x1429b8a90  shared/misc/TESTrackedStats.cpp:35
 namespace ns_init_TESTrackedEvents_strTimesAddicted {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strTimesAddicted;
@@ -4354,7 +4354,7 @@ void init_TESTrackedEvents_strTimesAddicted()
 }
 }   // namespace ns_init_TESTrackedEvents_strTimesAddicted
 
-// @f4 0x1429b8ac0
+// @f4 0x1429b8ac0  shared/misc/TESTrackedStats.cpp:103
 namespace ns_init_TESTrackedEvents_strTrespasses {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strTrespasses;
@@ -4370,7 +4370,7 @@ void init_TESTrackedEvents_strTrespasses()
 }
 }   // namespace ns_init_TESTrackedEvents_strTrespasses
 
-// @f4 0x1429b8af0
+// @f4 0x1429b8af0  shared/misc/TESTrackedStats.cpp:70
 namespace ns_init_TESTrackedEvents_strTurretsKilled {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strTurretsKilled;
@@ -4386,7 +4386,7 @@ void init_TESTrackedEvents_strTurretsKilled()
 }
 }   // namespace ns_init_TESTrackedEvents_strTurretsKilled
 
-// @f4 0x1429b8b20
+// @f4 0x1429b8b20  shared/misc/TESTrackedStats.cpp:47
 namespace ns_init_TESTrackedEvents_strWastelandWhispers {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWastelandWhispers;
@@ -4402,7 +4402,7 @@ void init_TESTrackedEvents_strWastelandWhispers()
 }
 }   // namespace ns_init_TESTrackedEvents_strWastelandWhispers
 
-// @f4 0x1429b8b50
+// @f4 0x1429b8b50  shared/misc/TESTrackedStats.cpp:113
 namespace ns_init_TESTrackedEvents_strWater {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWater;
@@ -4418,7 +4418,7 @@ void init_TESTrackedEvents_strWater()
 }
 }   // namespace ns_init_TESTrackedEvents_strWater
 
-// @f4 0x1429b8b80
+// @f4 0x1429b8b80  shared/misc/TESTrackedStats.cpp:75
 namespace ns_init_TESTrackedEvents_strWeaponsDisarmed {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWeaponsDisarmed;
@@ -4434,7 +4434,7 @@ void init_TESTrackedEvents_strWeaponsDisarmed()
 }
 }   // namespace ns_init_TESTrackedEvents_strWeaponsDisarmed
 
-// @f4 0x1429b8bb0
+// @f4 0x1429b8bb0  shared/misc/TESTrackedStats.cpp:84
 namespace ns_init_TESTrackedEvents_strWeaponsImproved {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWeaponsImproved;
@@ -4450,7 +4450,7 @@ void init_TESTrackedEvents_strWeaponsImproved()
 }
 }   // namespace ns_init_TESTrackedEvents_strWeaponsImproved
 
-// @f4 0x1429b8be0
+// @f4 0x1429b8be0  shared/misc/TESTrackedStats.cpp:89
 namespace ns_init_TESTrackedEvents_strWorkshopsUnlocked {
 class BSFixedString;
 extern BSFixedString TESTrackedEvents_strWorkshopsUnlocked;

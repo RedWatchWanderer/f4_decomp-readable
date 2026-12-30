@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c6a790
+// @f4 0x141c6a790  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:152
 namespace ns_NiPSysBombModifier_CopyMembers {
 struct NiPSysBombModifier;
 struct Arg1;
@@ -57,7 +57,7 @@ void NiPSysBombModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysBombModifier_CopyMembers
 
-// @f4 0x141c6a7e0
+// @f4 0x141c6a7e0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:189
 namespace ns_NiPSysBombModifier_LoadBinary {
 // NiPSysBombModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the bomb object link, the axis, decay, delta-v and decay/symmetry types.
@@ -113,7 +113,7 @@ void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysBombModifier_LoadBinary
 
-// @f4 0x141c6a8a0
+// @f4 0x141c6a8a0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:201
 namespace ns_NiPSysBombModifier_LinkObject {
 struct NiPSysBombModifier;
 
@@ -136,7 +136,7 @@ void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 
 }
 }   // namespace ns_NiPSysBombModifier_LinkObject
 
-// @f4 0x141c6a8e0
+// @f4 0x141c6a8e0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:208
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysBombModifier_RegisterStreamables(void)
@@ -145,7 +145,7 @@ void NiPSysBombModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6a8f0
+// @f4 0x141c6a8f0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:213
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -225,7 +225,7 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult7;
 }
 
-// @f4 0x141c6ab60
+// @f4 0x141c6ab60  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:30
 namespace ns_NiPSysBombModifier_ctor_char {
 class NiPSysModifier;
 
@@ -289,7 +289,7 @@ NiPSysBombModifier::NiPSysBombModifier(const char* name, NiAVObject* bombObject,
 }
 }   // namespace ns_NiPSysBombModifier_ctor_char
 
-// @f4 0x141c6b210
+// @f4 0x141c6b210  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:163
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object (no null test here), else keeps the original one.
 
@@ -357,7 +357,7 @@ void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
     dest->field = cloned ? fieldClone : self->field;
 }
 
-// @f4 0x141c6b320
+// @f4 0x141c6b320  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:36
 namespace ns_NiPSysBombModifier_ctor {
 // The engine modifier constructor this type derives from.  src: reasoned name
 extern "C" void NiPSysModifier_ctor(void* self);
@@ -400,7 +400,7 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }
 }   // namespace ns_NiPSysBombModifier_ctor
 
-// @f4 0x141c6b380
+// @f4 0x141c6b380  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:186
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBombModifier_CreateObject();
 
@@ -410,7 +410,7 @@ void CreateNS_NiPSysBombModifier_Create(void)
     return;
 }
 
-// @f4 0x141c6b390
+// @f4 0x141c6b390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType {
 struct NiBinaryStream
 {
@@ -430,7 +430,7 @@ void NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType(NiBinaryStream* is, voi
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType
 
-// @f4 0x141c6b3b0
+// @f4 0x141c6b3b0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType {
 struct NiBinaryStream
 {
@@ -450,7 +450,7 @@ void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(NiBinaryStream* is, void
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType
 
-// @f4 0x141c6b3d0
+// @f4 0x141c6b3d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_DecayType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -467,7 +467,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_DecayType
 
-// @f4 0x141c6b3f0
+// @f4 0x141c6b3f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -484,7 +484,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType
 
-// @f4 0x141c6b410
+// @f4 0x141c6b410  gamebryo/corelibs/nimain/NiStream.inl:42
 struct DataStream {
     virtual ~DataStream();
     virtual bool IsOpen() const;
@@ -509,7 +509,7 @@ void DataReader::NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value)
     input->position += input->Read(value, sizeof(*value));
 }
 
-// @f4 0x141c6b440
+// @f4 0x141c6b440  gamebryo/corelibs/nimain/NiStream.inl:42
 // A data stream that reads through a virtual function and tracks its position.
 struct Stream {
     virtual void Unknown00();
@@ -536,7 +536,7 @@ void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
     source->position += source->Read(value, 4);
 }
 
-// @f4 0x141c6b470
+// @f4 0x141c6b470  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType {
 struct NiStream
 {
@@ -552,7 +552,7 @@ void NiStreamSaveEnum_NiPSysBombModifier_DecayType(NiStream* kStream, void* cont
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType
 
-// @f4 0x141c6b4a0
+// @f4 0x141c6b4a0  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType {
 struct NiStream
 {
@@ -589,7 +589,7 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c6b540
+// @f4 0x141c6b540  gamebryo/corelibs/niparticle/NiPSysBombModifier.h:26
 namespace ns_NiPSysBombModifier_GetRTTI {
 extern const NiRTTI NiPSysBombModifier_ms_RTTI;
 
@@ -605,7 +605,7 @@ const NiRTTI* NiPSysBombModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysBombModifier_GetRTTI
 
-// @f4 0x142af2f80
+// @f4 0x142af2f80  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBombModifier_ms_RTTI;

@@ -5,7 +5,7 @@
 #include "NiPointer.h"
 #include "types/bhkWorld.h"
 
-// @f4 0x14007f160
+// @f4 0x14007f160  shared/extradata/ExtraDataCell.cpp:54
 // src: RTTI (the listing's vtable symbols ??_7ExtraHavok@@6B@ and ??_7BSExtraData@@6B@ name the class).
 
 

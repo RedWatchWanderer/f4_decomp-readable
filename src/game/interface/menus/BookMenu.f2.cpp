@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14125a1c0
+// @f4 0x14125a1c0  game/interface/menus/BookMenu.cpp:152
 extern unsigned __int64 appTimer_uiLastTime;
 extern const float real_3f800000;
 // src: reasoned name; evaluates a timed sine or cosine easing curve and records expiration.

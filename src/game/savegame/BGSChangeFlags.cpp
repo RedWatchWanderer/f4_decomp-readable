@@ -10,7 +10,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x140cd6a60
+// @f4 0x140cd6a60  game/savegame/BGSChangeFlags.cpp:17
 const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
     if (flag == 1) return shortName ? "Flags" : "CHANGE_FORM_FLAGS";
     switch (formType) {
@@ -187,7 +187,7 @@ const char* BGSChangeFlags_GetFlagName(int flag, int formType, bool shortName) {
     return "Bad Flag Name";
 }
 
-// @f4 0x140cd76a0
+// @f4 0x140cd76a0  game/savegame/BGSChangeFlags.cpp:332
 // Decides whether a value belongs to the accepted value set of a few record
 // kinds (0x40-0x49 and 0x50), with a narrower set for kind 0x41.
 // src: reasoned name from the accepted value sets
@@ -219,7 +219,7 @@ bool BGSChangeFlags_IsForcedChange(int value, int kind)
     return false;
 }
 
-// @f4 0x140cd76f0
+// @f4 0x140cd76f0  game/savegame/BGSChangeFlags.cpp:377
 class TESDataHandler {
 public:
     bool IsFormIDCreated(uint32_t formID);
@@ -286,7 +286,7 @@ bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) 
     return (newFlags != 0 || keep);
 }
 
-// @f4 0x140cd77d0
+// @f4 0x140cd77d0  game/savegame/BGSChangeFlags.cpp:428
 // Form flags built for a query.
 struct QueryFlags {
     explicit QueryFlags(uint32_t value) : value(value) {}
@@ -303,7 +303,7 @@ QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t flags, uint32_t mask, 
     return QueryFlags(flags);
 }
 
-// @f4 0x140cd7800
+// @f4 0x140cd7800  bsmain/BSQueuedResourceCollection.h:216
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
 void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
@@ -312,7 +312,7 @@ void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void
     return self;
 }
 
-// @f4 0x140cd7810
+// @f4 0x140cd7810  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -332,7 +332,7 @@ bool BGSChangeFlags_lambda_bc4bdd05_operator_call(HandleOwner* owner, void** han
     return false;
 }
 
-// @f4 0x140cd7890
+// @f4 0x140cd7890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSChangeFlags_lambda_5eb88d5f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -345,7 +345,7 @@ bool BGSChangeFlags_lambda_5eb88d5f_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_BGSChangeFlags_lambda_5eb88d5f_operator_call
 
-// @f4 0x140cd7920
+// @f4 0x140cd7920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSChangeFlags_lambda_52f82046_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -358,7 +358,7 @@ bool BGSChangeFlags_lambda_52f82046_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSChangeFlags_lambda_52f82046_operator_call
 
-// @f4 0x140cd7940
+// @f4 0x140cd7940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSChangeFlags_lambda_52f82046_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -370,7 +370,7 @@ bool BGSChangeFlags_lambda_52f82046_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSChangeFlags_lambda_52f82046_helper_func_cdecl
 
-// @f4 0x140cd7990
+// @f4 0x140cd7990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSChangeFlags_lambda_4af20bfe_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -397,7 +397,7 @@ bool BGSChangeFlags_lambda_4af20bfe_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_BGSChangeFlags_lambda_4af20bfe_operator_call
 
-// @f4 0x140cd79e0
+// @f4 0x140cd79e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -415,7 +415,7 @@ bool BGSChangeFlags_lambda_4af20bfe_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x142a9c120
+// @f4 0x142a9c120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags();
 void atexit_atonexit(void (*cleanup)());
@@ -427,7 +427,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSChangeFlags
 
-// @f4 0x142a9c130
+// @f4 0x142a9c130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags();
 void atexit_atonexit(void (*cleanup)());
@@ -439,7 +439,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSChangeFlags
 
-// @f4 0x142a9c140
+// @f4 0x142a9c140  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSChangeFlags[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

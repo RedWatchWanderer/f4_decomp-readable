@@ -8,7 +8,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
 
-// @f4 0x141a99930
+// @f4 0x141a99930  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:166
 namespace ns_hkxAttributeGroup_getQuaternionValue {
 // src: PC_PDB_2019 0x141a99930 (hkxAttributeGroup::getQuaternionValue, Havok/Common/SceneData/Attributes/hkxAttributeGroup.cpp)
 // Looks up an animated quaternion attribute by name and copies its first key into quaternionOut;
@@ -71,7 +71,7 @@ hkResult hkxAttributeGroup::getQuaternionValue(const char* name, bool warnIfNotF
 }
 }   // namespace ns_hkxAttributeGroup_getQuaternionValue
 
-// @f4 0x141a99f30
+// @f4 0x141a99f30  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkxAttribute {
 
 
@@ -99,7 +99,7 @@ void hkArrayUtil::constructWithArray<hkxAttribute>(hkxAttribute* t, int n, const
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkxAttribute
 
-// @f4 0x141a9a0b0
+// @f4 0x141a9a0b0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkxAttribute_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -213,7 +213,7 @@ struct hkxAttribute
 template void hkArrayBase<hkxAttribute>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkxAttribute_setSize
 
-// @f4 0x141a9a1c0
+// @f4 0x141a9a1c0  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkxAttribute_spliceInto {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -301,7 +301,7 @@ public:
 template void hkArrayBase<hkxAttribute>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, const hkxAttribute* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkxAttribute_spliceInto
 
-// @f4 0x141a9a3b0
+// @f4 0x141a9a3b0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_setSize {
 extern "C" long __cdecl _InterlockedCompareExchange(long* dest, long exchange, long comparand);
 
@@ -373,7 +373,7 @@ void hkArray<hkxAttribute, hkContainerHeapAllocator>::setSize(int size)
 }
 }   // namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_setSize
 
-// @f4 0x141a99730
+// @f4 0x141a99730  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:132
 namespace ns_hkxAttributeGroup_getFloatValue {
 
 
@@ -422,7 +422,7 @@ hkResult hkxAttributeGroup::getFloatValue(const char* name, bool warnIfNotFound,
 }
 }   // namespace ns_hkxAttributeGroup_getFloatValue
 
-// @f4 0x141a99830
+// @f4 0x141a99830  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:149
 namespace ns_hkxAttributeGroup_getVectorValue {
 
 

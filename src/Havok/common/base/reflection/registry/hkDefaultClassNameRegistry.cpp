@@ -12,7 +12,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkClassNameRegistry.h"
 
-// @f4 0x1417fb7b0
+// @f4 0x1417fb7b0  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.cpp:12
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -51,7 +51,7 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistrycreate()
     return new hkDefaultClassNameRegistry;
 }
 
-// @f4 0x142ae1ed0
+// @f4 0x142ae1ed0  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.cpp:12
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkDefaultClassNameRegistry_m_next;

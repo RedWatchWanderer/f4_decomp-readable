@@ -12,7 +12,7 @@
 #include "types/TESRegionObjectBase.h"
 #include "types/TESRegionObjectList.h"
 
-// @f4 0x1402945a0
+// @f4 0x1402945a0  shared/regions/TESRegionObject.cpp:203
 namespace ns_TESRegionObject_AddToSaveArray {
 // src: PC_PDB_2019 0x1402945a0 (declaration types; members are read and written at byte offsets)
 
@@ -102,7 +102,7 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
 }
 }   // namespace ns_TESRegionObject_AddToSaveArray
 
-// @f4 0x140294c00
+// @f4 0x140294c00  shared/regions/TESRegionObject.cpp:165
 namespace ns_TESRegionObject_ctor {
 struct TESRegionObject;
 struct Arg1;
@@ -190,7 +190,7 @@ TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* aObject)
 }
 }   // namespace ns_TESRegionObject_ctor
 
-// @f4 0x140294cc0
+// @f4 0x140294cc0  shared/regions/TESRegionObject.cpp:193
 namespace ns_TESRegionObject_dtor {
 extern "C" void* TESRegionObject_vftable;
 extern "C" void* TESRegionObjectBase_vftable;
@@ -218,7 +218,7 @@ extern "C" void TESRegionObject_dtor(TESRegionObject* self)
 }
 }   // namespace ns_TESRegionObject_dtor
 
-// @f4 0x140294d40
+// @f4 0x140294d40  shared/regions/TESRegionObject.cpp:276
 namespace ns_TESRegionObject_SetCluster {
 uint64_t TESRegionObject_ConstrainData();
 
@@ -237,7 +237,7 @@ uint8_t TESRegionObject_SetCluster(uint64_t self, uint64_t acCluster)
 }
 }   // namespace ns_TESRegionObject_SetCluster
 
-// @f4 0x140294d70
+// @f4 0x140294d70  shared/regions/TESRegionObject.cpp:291
 namespace ns_TESRegionObject_SetMinSlopeDegrees {
 // src: PC_PDB_2019 0x140294d70
 // Shared/Regions/TESRegionObject.cpp
@@ -321,7 +321,7 @@ bool TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees)
 }
 }   // namespace ns_TESRegionObject_SetMinSlopeDegrees
 
-// @f4 0x140294e10
+// @f4 0x140294e10  shared/regions/TESRegionObject.cpp:312
 namespace ns_TESRegionObject_SetMaxSlopeDegrees {
 struct TESRegionObject;
 
@@ -391,7 +391,7 @@ bool TESRegionObject::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 }
 }   // namespace ns_TESRegionObject_SetMaxSlopeDegrees
 
-// @f4 0x140294eb0
+// @f4 0x140294eb0  shared/regions/TESRegionObject.cpp:333
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
@@ -409,7 +409,7 @@ uint8_t TESRegionObject_SetParentRadius(uint64_t self, uint64_t asParentRadius)
     return 0;
 }
 
-// @f4 0x140294ee0
+// @f4 0x140294ee0  shared/regions/TESRegionObject.cpp:348
 namespace ns_TESRegionObject_SetGenerateNearRadius {
 uint64_t TESRegionObject_ConstrainData();
 
@@ -425,7 +425,7 @@ uint8_t TESRegionObject_SetGenerateNearRadius(uint64_t self, uint64_t asGenerate
 }
 }   // namespace ns_TESRegionObject_SetGenerateNearRadius
 
-// @f4 0x140295140
+// @f4 0x140295140  shared/regions/TESRegionObject.cpp:492
 namespace ns_TESRegionObject_ConstrainData {
 struct TESRegionObject;
 
@@ -483,7 +483,7 @@ void TESRegionObject::ConstrainData()
 }
 }   // namespace ns_TESRegionObject_ConstrainData
 
-// @f4 0x140295550
+// @f4 0x140295550  shared/regions/TESRegionObject.cpp:679
 namespace ns_TESRegionObject_ValidObject {
 
 class TESModel : public BaseFormComponent
@@ -549,7 +549,7 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
 }
 }   // namespace ns_TESRegionObject_ValidObject
 
-// @f4 0x140295690
+// @f4 0x140295690  shared/regions/TESRegionObject.cpp:724
 
 template <class CharT, int MaxSize, class Alloc>
 class BSStringT {
@@ -582,7 +582,7 @@ bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicM
     }
 }
 
-// @f4 0x140295780
+// @f4 0x140295780  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESRegionObject_lambda_336fdb56_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -590,7 +590,7 @@ unsigned int* TESRegionObject_lambda_336fdb56_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x140295790
+// @f4 0x140295790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRegionObject_lambda_336fdb56_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -606,7 +606,7 @@ bool TESRegionObject_lambda_336fdb56_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_TESRegionObject_lambda_336fdb56_operator_call
 
-// @f4 0x140295820
+// @f4 0x140295820  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -616,7 +616,7 @@ bool TESRegionObject_lambda_b9dde23c_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140295840
+// @f4 0x140295840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -669,7 +669,7 @@ extern "C" TESRegionObject* TESRegionObject_scalar_deleting_dtor(TESRegionObject
 }
 }   // namespace ns_TESRegionObject_scalar_deleting_dtor
 
-// @f4 0x140295940
+// @f4 0x140295940  shared/regions/TESRegionObject.h:173
 class TESRegionObject {
 public:
     uint32_t GetID() const;
@@ -680,14 +680,14 @@ uint32_t TESRegionObject::GetID() const
     return 0;
 }
 
-// @f4 0x140295950
+// @f4 0x140295950  bscore/BSSimpleList.inl:80
 // Returns the object it is given, unchanged.
 void* BSSimpleList_TESRegionObject_GetItem(void* object)
 {
     return object;
 }
 
-// @f4 0x140295960
+// @f4 0x140295960  shared/regions/TESRegionObject.h:186
 struct ByteField {
     void* unk00;      // 0x00
     void* unk08;      // 0x08
@@ -701,7 +701,7 @@ uint8_t TESRegionObject_GetMaxSlopeDegrees(ByteField* self)
     return self->byte16;
 }
 
-// @f4 0x140295970
+// @f4 0x140295970  shared/regions/TESRegionObject.h:196
 namespace ns_TESRegionObject_GetMaximumZ {
 // The object this getter reads: a float at +0x20.
 struct TESRegionObject
@@ -720,7 +720,7 @@ float TESRegionObject::GetMaximumZ()
 }
 }   // namespace ns_TESRegionObject_GetMaximumZ
 
-// @f4 0x140295980
+// @f4 0x140295980  shared/regions/TESRegionObject.h:184
 namespace ns_TESRegionObject_GetMinSlopeDegrees {
 struct TESRegionObject
 {
@@ -736,7 +736,7 @@ uint32_t TESRegionObject::GetMinSlopeDegrees() const
 }
 }   // namespace ns_TESRegionObject_GetMinSlopeDegrees
 
-// @f4 0x140295990
+// @f4 0x140295990  shared/regions/TESRegionObject.h:194
 // The object this getter reads: a float at +0x1c.
 struct FloatValueAt1C
 {
@@ -752,7 +752,7 @@ float TESRegionObject_GetMinimumZ(FloatValueAt1C* object)
     return object->value;
 }
 
-// @f4 0x1402959a0
+// @f4 0x1402959a0  bscore/BSSimpleList.inl:86
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -762,7 +762,7 @@ void* BSSimpleList_TESRegionObject_GetNext(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1402959b0
+// @f4 0x1402959b0  shared/regions/TESRegionObject.h:176
 namespace ns_TESRegionObject_GetObjectA {
 class TESRegionObject {
 public:
@@ -775,7 +775,7 @@ uint64_t TESRegionObject::GetObjectA() const
 }
 }   // namespace ns_TESRegionObject_GetObjectA
 
-// @f4 0x1402959c0
+// @f4 0x1402959c0  shared/regions/TESRegionObject.h:190
 namespace ns_TESRegionObject_GetParentRadius {
 struct TESRegionObject {
     uint64_t unk00;
@@ -790,7 +790,7 @@ unsigned int TESRegionObject::GetParentRadius() {
 }
 }   // namespace ns_TESRegionObject_GetParentRadius
 
-// @f4 0x1402959d0
+// @f4 0x1402959d0  shared/regions/TESRegionObject.h:202
 namespace ns_TESRegionObject_GetSink {
 // The object this getter reads: a float at +0x24.
 struct TESRegionObject
@@ -810,7 +810,7 @@ float TESRegionObject::GetSink()
 }
 }   // namespace ns_TESRegionObject_GetSink
 
-// @f4 0x1402959e0
+// @f4 0x1402959e0  shared/regions/TESRegionObject.h:198
 // The object this getter reads: a float at +0x28.
 struct FloatValueAt28
 {
@@ -827,7 +827,7 @@ float TESRegionObject_GetSinkVariance(FloatValueAt28* object)
     return object->value;
 }
 
-// @f4 0x1402959f0
+// @f4 0x1402959f0  shared/regions/TESRegionObject.h:200
 namespace ns_TESRegionObject_GetSizeVariance {
 // The object this getter reads: a float at +0x2c.
 struct TESRegionObject
@@ -848,13 +848,13 @@ float TESRegionObject::GetSizeVariance()
 }
 }   // namespace ns_TESRegionObject_GetSizeVariance
 
-// @f4 0x140295a00
+// @f4 0x140295a00  shared/regions/TESRegionObject.h:244
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt38ByFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[14]) & 0xffffff;
 }
 
-// @f4 0x140295a10
+// @f4 0x140295a10  shared/regions/TESRegionObject.h:239
 namespace ns_TESRegionObject_SetColorFalloff {
 struct TESRegionObject {
     char pad00[0x38];
@@ -869,7 +869,7 @@ void TESRegionObject::SetColorFalloff(uint32_t aiIn)
 }
 }   // namespace ns_TESRegionObject_SetColorFalloff
 
-// @f4 0x140295a30
+// @f4 0x140295a30  shared/regions/TESRegionObject.h:205
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[23];
@@ -879,7 +879,7 @@ struct Owner {
 // Stores the incoming value into the object's field.
 void TESRegionObject_SetFlags(Owner* p, bool value) { p->value = value; }
 
-// @f4 0x140295a40
+// @f4 0x140295a40  shared/regions/TESRegionObject.h:179
 namespace ns_TESRegionObject_SetParent {
 struct TESRegionObject {
     uint64_t unk00;
@@ -900,7 +900,7 @@ void TESRegionObject::SetParent(TESRegionObject* apNewParent) {
 }
 }   // namespace ns_TESRegionObject_SetParent
 
-// @f4 0x140295a50
+// @f4 0x140295a50  shared/regions/TESRegionObject.h:246
 namespace ns_TESRegionObject_SetVertColor {
 struct TESRegionObject {
     char pad00[0x38];

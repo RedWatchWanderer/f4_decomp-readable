@@ -6,7 +6,7 @@
 #include "types/UI.h"
 #include "types/BSInputDeviceManager.h"
 
-// @f4 0x14210ecf0
+// @f4 0x14210ecf0  bsmenu/IMenu.cpp:47
 namespace ns_IMenu_ctor {
 namespace Scaleform {
 // The reference count of Scaleform objects.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -108,7 +108,7 @@ IMenu::IMenu()
 }
 }   // namespace ns_IMenu_ctor
 
-// @f4 0x14210ef40
+// @f4 0x14210ef40  bsmenu/IMenu.cpp:370
 namespace ns_IMenu_RefreshPlatform {
 namespace Scaleform {
 class RefCountVImpl {

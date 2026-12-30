@@ -3,7 +3,7 @@
 #include "BaseFormComponent.h"
 #include "types/TESDescription.h"
 
-// @f4 0x14014fa60
+// @f4 0x14014fa60  shared/formcomponents/TESDescription.cpp:129
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
     MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }

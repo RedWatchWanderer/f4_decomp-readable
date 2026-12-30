@@ -10,7 +10,7 @@
 #include "shared/BGSSaveLoadScrapBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140f0fdb0
+// @f4 0x140f0fdb0  game/ai/ProcessLists.cpp:5129
 namespace ns_ProcessLists_LoadTempEffects {
 // src: PC_PDB_2019 0x140f0fdb0
 
@@ -198,7 +198,7 @@ void ProcessLists::LoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ProcessLists_LoadTempEffects
 
-// @f4 0x140f1aa10
+// @f4 0x140f1aa10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PackageLocationsAwaitingPaths {
 class MemoryManager { public: static MemoryManager* GetSingleton(); };
 extern unsigned int MemoryManager_Instance_uiinitFence;

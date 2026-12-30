@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include "shared/PointerEntry.h"
 
-// @f4 0x140639d60
+// @f4 0x140639d60  bscore/BSTArray.inl:56
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {

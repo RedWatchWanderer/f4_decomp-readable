@@ -3,7 +3,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1420fbe60
+// @f4 0x1420fbe60  Scaleform/gfx/GFx_PlayerImpl.cpp:4729
 namespace ns_Scaleform_GFx_MovieImpl_AddTopmostLevelCharacter {
 // src: PC_PDB_2019 0x1420fbe60 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -798,7 +798,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddTopmostLevelCharacter
 
-// @f4 0x142107270
+// @f4 0x142107270  Scaleform/gfx/GFx_PlayerImpl.cpp:3407
 namespace ns_Scaleform_GFx_MovieImpl_ReleaseLevelMovie {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp:3361 (MovieImpl::ReleaseLevelMovie)
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp:2255 (MovieImpl::StopAllDrags, inlined),

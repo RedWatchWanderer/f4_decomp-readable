@@ -1,7 +1,7 @@
 // Functions of shared/radiant story/BGSStoryTeller in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a6b590
+// @f4 0x142a6b590  shared/radiant story/BGSStoryTeller.cpp:56
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

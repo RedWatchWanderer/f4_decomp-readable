@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x141890830
+// @f4 0x141890830  Havok/common/base/algorithm/collide/linesegment/hkLineSegmentUtil.cpp:15
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkLineSegmentUtil_closestLineSegLineSeg {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -135,7 +135,7 @@ finish:
 }   // namespace ns_hkLineSegmentUtil_closestLineSegLineSeg
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141891260
+// @f4 0x141891260  Havok/common/base/algorithm/collide/linesegment/hkLineSegmentUtil.cpp:438
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkLineSegmentUtil_closestPointLineSeg {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -172,7 +172,7 @@ int hkLineSegmentUtil_closestPointLineSeg(const hkVector4f& A, const hkVector4f&
 }   // namespace ns_hkLineSegmentUtil_closestPointLineSeg
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141891320
+// @f4 0x141891320  Havok/common/base/algorithm/collide/linesegment/hkLineSegmentUtil.cpp:469
 namespace ns_hkLineSegmentUtil_closestPointInfLineInfLine {
 class hkLineSegmentUtil
 {
@@ -236,7 +236,7 @@ hkResult hkLineSegmentUtil::closestPointInfLineInfLine(const hkVector4f& A, cons
 }
 }   // namespace ns_hkLineSegmentUtil_closestPointInfLineInfLine
 
-// @f4 0x141891520
+// @f4 0x141891520  Havok/common/base/algorithm/collide/linesegment/hkLineSegmentUtil.cpp:521
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkLineSegmentUtil_intersectionInfLinePlane {
 // hkLineSegmentUtil::intersectionInfLinePlane  // src: PC_PDB_2019 0x141891520

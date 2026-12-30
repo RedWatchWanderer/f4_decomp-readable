@@ -17,7 +17,7 @@
 #include "shared/NiTFlags.h"
 #include "types/NiStream.h"
 
-// @f4 0x141bd1ca0
+// @f4 0x141bd1ca0  gamebryo/corelibs/nimain/NiFogProperty.cpp:29
 namespace ns_NiFogProperty_CreateClone {
 struct MemoryManager;
 struct CloningProcess;
@@ -84,7 +84,7 @@ NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* kCloning
 }
 }   // namespace ns_NiFogProperty_CreateClone
 
-// @f4 0x141bd1d80
+// @f4 0x141bd1d80  gamebryo/corelibs/nimain/NiFogProperty.cpp:50
 namespace ns_NiFogProperty_CopyMembers {
 struct NiFogProperty;
 struct Arg1;
@@ -135,7 +135,7 @@ void NiFogProperty::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiFogProperty_CopyMembers
 
-// @f4 0x141bd1de0
+// @f4 0x141bd1de0  gamebryo/corelibs/nimain/NiFogProperty.cpp:68
 namespace ns_NiFogProperty_LoadBinary {
 // A binary read stream: the virtual read() at vtable slot 5 copies size bytes into dst
 // and returns the number of bytes consumed, which is added to the stream position.
@@ -180,7 +180,7 @@ void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream& kStream)
 }
 }   // namespace ns_NiFogProperty_LoadBinary
 
-// @f4 0x141bd1e60
+// @f4 0x141bd1e60  gamebryo/corelibs/nimain/NiFogProperty.cpp:78
 void NiProperty_LinkObject();
 
 void NiFogProperty_LinkObject(void)
@@ -189,7 +189,7 @@ void NiFogProperty_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd1e70
+// @f4 0x141bd1e70  gamebryo/corelibs/nimain/NiFogProperty.cpp:83
 void NiProperty_RegisterStreamables();
 
 void NiFogProperty_RegisterStreamables(void)
@@ -198,7 +198,7 @@ void NiFogProperty_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd1e80
+// @f4 0x141bd1e80  gamebryo/corelibs/nimain/NiFogProperty.cpp:88
 uint64_t NiProperty_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -234,7 +234,7 @@ uint64_t NiFogProperty_SaveBinary(uint64_t self, uint64_t kStream)
     return NiColor_SaveBinary(self + 0x30, kStream);
 }
 
-// @f4 0x141bd2030
+// @f4 0x141bd2030  gamebryo/corelibs/nimain/NiFogProperty.cpp:155
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -258,7 +258,7 @@ void NiFogProperty_SDMInit() {
     NiFogProperty_ms_spDefault = object;
 }
 
-// @f4 0x141bd20b0
+// @f4 0x141bd20b0  gamebryo/corelibs/nimain/NiFogProperty.cpp:161
 namespace ns_NiFogProperty_SDMShutdown {
 struct NiRefObject
 {
@@ -281,7 +281,7 @@ void NiFogProperty_SDMShutdown()
 }
 }   // namespace ns_NiFogProperty_SDMShutdown
 
-// @f4 0x141bd20e0
+// @f4 0x141bd20e0  gamebryo/corelibs/nimain/NiFogProperty.cpp:64
 void NiFogProperty_CreateObject();
 
 void CreateNS_NiFogProperty_Create(void)
@@ -290,7 +290,7 @@ void CreateNS_NiFogProperty_Create(void)
     return;
 }
 
-// @f4 0x141bd20f0
+// @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty {
 struct NiBinaryStream
 {
@@ -309,7 +309,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* is
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty
 
-// @f4 0x141bd2110
+// @f4 0x141bd2110  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiFogProperty {
 
 // src: RTTI (class key)
@@ -363,7 +363,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& strea
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiFogProperty
 
-// @f4 0x141bd2130
+// @f4 0x141bd2130  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -392,7 +392,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* valu
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty
 
-// @f4 0x141bd2160
+// @f4 0x141bd2160  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -422,7 +422,7 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty(void* valu
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty
 
-// @f4 0x141bd21b0
+// @f4 0x141bd21b0  gamebryo/corelibs/nimain/NiFogProperty.inl:19
 namespace ns_NiFogProperty_ctor {
 extern uint32_t NiColor_BLACK;
 extern uint32_t NiColor_BLACK_g;
@@ -474,7 +474,7 @@ NiFogProperty::NiFogProperty() throw()
 }
 }   // namespace ns_NiFogProperty_ctor
 
-// @f4 0x141bd2260
+// @f4 0x141bd2260  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -533,7 +533,7 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x141bd2380
+// @f4 0x141bd2380  gamebryo/corelibs/nimain/NiFogProperty.h:37
 namespace ns_NiFogProperty_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiFogProperty_ms_RTTI;
@@ -550,7 +550,7 @@ const NiRTTI* NiFogProperty::GetRTTI() const
 }
 }   // namespace ns_NiFogProperty_GetRTTI
 
-// @f4 0x141bd2390
+// @f4 0x141bd2390  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiFogProperty_Release {
 // NiPointer_NiFogProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -577,7 +577,7 @@ void Object::NiPointer_NiFogProperty_Release(NiFogProperty* apObject)
 }
 }   // namespace ns_NiPointer_NiFogProperty_Release
 
-// @f4 0x141bd23b0
+// @f4 0x141bd23b0  gamebryo/corelibs/nimain/niflags.h:33
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -597,7 +597,7 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     return this;
 }
 
-// @f4 0x141bd23d0
+// @f4 0x141bd23d0  gamebryo/corelibs/nimain/NiFogProperty.h:41
 namespace ns_NiFogProperty_SetField {
 struct NiFogProperty {
     char unk00[0x28];
@@ -613,7 +613,7 @@ NiFogProperty* NiFogProperty::SetField(unsigned short uVal, unsigned short uMask
 }
 }   // namespace ns_NiFogProperty_SetField
 
-// @f4 0x141bd23f0
+// @f4 0x141bd23f0  gamebryo/corelibs/nimain/NiFogProperty.inl:39
 namespace ns_NiFogProperty_SetFogFunction {
 // src: reasoned layout: 16-bit flags at +0x28
 struct NiFogProperty {
@@ -630,7 +630,7 @@ void NiFogProperty::SetFogFunction(unsigned short eFunc)
 }
 }   // namespace ns_NiFogProperty_SetFogFunction
 
-// @f4 0x141bd2410
+// @f4 0x141bd2410  gamebryo/corelibs/nimain/NiFogProperty.inl:86
 class NiFogProperty;
 
 unsigned int NiFogProperty_Type(const NiFogProperty*)
@@ -638,7 +638,7 @@ unsigned int NiFogProperty_Type(const NiFogProperty*)
     return 0x4u;
 }
 
-// @f4 0x142aeff40
+// @f4 0x142aeff40  gamebryo/corelibs/nimain/NiFogProperty.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFogProperty_ms_RTTI;
@@ -651,7 +651,7 @@ void init_NiFogProperty_ms_RTTI()
     NiRTTI_ctor(&NiFogProperty_ms_RTTI, "NiFogProperty", &NiProperty_ms_RTTI);
 }
 
-// @f4 0x142aeff60
+// @f4 0x142aeff60  gamebryo/corelibs/nimain/NiFogProperty.cpp:22
 void atexit_NiFogProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 

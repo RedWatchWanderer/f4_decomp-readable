@@ -9,7 +9,7 @@
 #include "types/ActorPackageData.h"
 #include "types/PackageTarget.h"
 
-// @f4 0x140f56bc0
+// @f4 0x140f56bc0  game/ai/custompackages/GuardPackage.cpp:128
 namespace ns_GuardActorPackageData_LoadGame {
 // src: FO3 procedure buffer-reader reference; FO4 input wrapper, helper addresses, field widths and optional24-byte object's construction recovered from target.
 struct Handle{unsigned value;};struct Value{void* value;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(Handle*);void IAIWorldLocationSaveLoadUtils_LoadGame(Value*);};struct ActorPackageLoadFormBuffer{BGSLoadFormBuffer* buffer;};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -18,7 +18,7 @@ struct GuardActorPackageData{void* field0;unsigned field8;Handle fieldc;unsigned
 void GuardActorPackageData::GuardActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer){BGSLoadFormBuffer* b=apCustomLoadGameBuffer->buffer;bool bspecificSuspicions=false;b->BGSLoadGameBuffer_LoadDataEndian(&field8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&field10,4,4);b->BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(&fieldc);b->IAIWorldLocationSaveLoadUtils_LoadGame(&field20);b->IAIWorldLocationSaveLoadUtils_LoadGame(&field18);b->IAIWorldLocationSaveLoadUtils_LoadGame(&field28);b->IAIWorldLocationSaveLoadUtils_LoadGame(&field38);b->BGSLoadGameBuffer_LoadDataEndian(&field40,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field41,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&bspecificSuspicions,1,1);if(bspecificSuspicions){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_PackageTarget_ctor),0,false);optional=memory?new(memory)Ctor_PackageTarget_ctor:0;optional->PackageTarget_LoadGame(b);}}
 }   // namespace ns_GuardActorPackageData_LoadGame
 
-// @f4 0x140f56d80
+// @f4 0x140f56d80  game/ai/custompackages/GuardPackage.cpp:169
 namespace ns_GuardActorPackageData_SetWarnedActor {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -201,7 +201,7 @@ void GuardActorPackageData::SetWarnedActor(BSPointerHandle<Actor, BSUntypedPoint
 }
 }   // namespace ns_GuardActorPackageData_SetWarnedActor
 
-// @f4 0x140f56e10
+// @f4 0x140f56e10  game/ai/custompackages/GuardPackage.cpp:181
 namespace ns_GuardActorPackageData_SetSuspiciousOf {
 class MemoryManager
 {

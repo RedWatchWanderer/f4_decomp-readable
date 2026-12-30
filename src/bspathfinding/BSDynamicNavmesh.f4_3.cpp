@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 
-// @f4 0x1424da5d0
+// @f4 0x1424da5d0  bspathfinding/BSDynamicNavmesh.cpp:1066
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

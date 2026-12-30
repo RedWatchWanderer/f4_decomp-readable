@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1402553c0
+// @f4 0x1402553c0  shared/nvflex/CollisionGeometryCache.cpp:36
 struct FlexTriangleMesh;
 extern "C" void flexDestroyTriangleMesh(FlexTriangleMesh *);
 void BSTArrayBase_dtor(BSTArrayBase *);

@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x14283b6a0
+// @f4 0x14283b6a0  bsshader/BSMeshCombiner.cpp:258
 namespace ns_BSMeshCombiner_DoCombine {
 template<class T> struct ArrayIterator {
     T *p;
@@ -120,7 +120,7 @@ NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
 }
 }   // namespace ns_BSMeshCombiner_DoCombine
 
-// @f4 0x14283d740
+// @f4 0x14283d740  bsshader/BSMeshCombiner.cpp:696
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSMeshCombiner_CombineSameFormatGPU {
 // Q14: static const float 0.0f emits xorps instead of movss [rip] for NiUpdateData::fTime.
@@ -778,7 +778,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
 }   // namespace ns_BSMeshCombiner_CombineSameFormatGPU
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142840d60
+// @f4 0x142840d60  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSMeshCombiner {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator&);
 extern void BSTArrayBase_ctor(BSTArrayBase&);
@@ -821,7 +821,7 @@ void BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::ConstructDefaul
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSMeshCombiner
 
-// @f4 0x142b4bec0
+// @f4 0x142b4bec0  bsshader/BSMeshCombiner.cpp:33
 namespace ns_init_bMeshCombinerMaterialComparison {
 // src: PC_PDB_2019 0x142b4bec0: bMeshCombinerMaterialComparison. One definition, two functions: its dynamic initializer 0x142b4bec0 and its atexit
 // destructor 0x142c094f0.

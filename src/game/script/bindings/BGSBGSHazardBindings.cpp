@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413a8260
+// @f4 0x1413a8260  game/script/bindings/BGSBGSHazardBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -17,7 +17,7 @@ void GameScript_BindBGSHazardTypeToScript(Holder* holder)
     holder->sink->Report(52, "Hazard");
 }
 
-// @f4 0x142ad6b00
+// @f4 0x142ad6b00  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSHazardBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSHazardBindings;
@@ -33,7 +33,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSHazardBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSHazardBindings
 
-// @f4 0x142ad6b30
+// @f4 0x142ad6b30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSHazardBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSHazardBindings[];
@@ -48,7 +48,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSHazardBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSHazardBindings
 
-// @f4 0x142ad6b60
+// @f4 0x142ad6b60  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSHazardBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSHazardBindings;
@@ -64,7 +64,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSHazardBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSHazardBindings
 
-// @f4 0x142ad6b90
+// @f4 0x142ad6b90  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSHazardBindings;
 
@@ -78,7 +78,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSHazardBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSHazardBindings);
 }
 
-// @f4 0x142ad6bc0
+// @f4 0x142ad6bc0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSHazardBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSHazardBindings[];

@@ -16,7 +16,7 @@
 #include "types/hkLocalFrameCollector.h"
 #include "types/hkbHandle.h"
 
-// @f4 0x141edd930
+// @f4 0x141edd930  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:22
 namespace ns_hkbGetHandleOnBoneModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_MODIFIER = 0x5e };
 extern "C" void hkStringPtr_ctor(void* stringPtr);
@@ -57,7 +57,7 @@ hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier()
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_ctor
 
-// @f4 0x141edd980
+// @f4 0x141edd980  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:30
 extern uint8_t hkbModifier_vftable[];
 extern uint8_t hkbGetHandleOnBoneModifier_vftable[];
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -76,7 +76,7 @@ uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
   return self;
 }
 
-// @f4 0x141edd9f0
+// @f4 0x141edd9f0  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:47
 namespace ns_hkbGetHandleOnBoneModifier_dtor {
 struct hkbGetHandleOnBoneModifier;
 
@@ -124,7 +124,7 @@ void hkbGetHandleOnBoneModifier_dtor(hkbGetHandleOnBoneModifier* apArg1)
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_dtor
 
-// @f4 0x141edda60
+// @f4 0x141edda60  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:51
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbGetHandleOnBoneModifier_activate {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -360,7 +360,7 @@ void hkbGetHandleOnBoneModifier::activate(const hkbContext &context) {
 }   // namespace ns_hkbGetHandleOnBoneModifier_activate
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141eddee0
+// @f4 0x141eddee0  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:138
 namespace ns_hkbGetHandleOnBoneModifier_deactivate {
 // src: PC_PDB_2019 0x141eddee0
 
@@ -377,7 +377,7 @@ void target(hkbClipTrigger* self) {
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_deactivate
 
-// @f4 0x141eddf50
+// @f4 0x141eddf50  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:144
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 extern uint64_t hkbVariableBindingSet_findBindingByMemberPath(uint64_t, uint64_t);
 
@@ -422,7 +422,7 @@ done:
   return value5;
 }
 
-// @f4 0x141ede000
+// @f4 0x141ede000  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:165
 namespace ns_hkbGetHandleOnBoneModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -443,7 +443,7 @@ void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_cloneNode
 
-// @f4 0x141ede090
+// @f4 0x141ede090  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.h:28
 namespace ns_hkbGetHandleOnBoneModifier_operator_new {
 
 struct hkMemoryRouter
@@ -479,7 +479,7 @@ void* hkbGetHandleOnBoneModifier::operator new(size_t nbytes)
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_operator_new
 
-// @f4 0x141ede0c0
+// @f4 0x141ede0c0  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

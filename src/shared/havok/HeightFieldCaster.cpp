@@ -41,7 +41,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140060f10
+// @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
 public:
     unsigned int QHighResEdgeSize();
@@ -52,13 +52,13 @@ unsigned int HeightField::QHighResEdgeSize() // src: PC_PDB_2019 0x140060f10
     return 0x21;
 }
 
-// @f4 0x140060f20
+// @f4 0x140060f20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 // src: PC_PDB_2019 0x140060f20
 extern "C" void notImplementedClosestPoints_HeightFieldCaster()
 {
 }
 
-// @f4 0x140060f30
+// @f4 0x140060f30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 namespace ns_nopClosestPoints_HeightFieldCaster {
 struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
@@ -75,7 +75,7 @@ void nopClosestPoints_HeightFieldCaster(hknpCollisionQueryContext* queryContext,
 }
 }   // namespace ns_nopClosestPoints_HeightFieldCaster
 
-// @f4 0x140060f40
+// @f4 0x140060f40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 namespace ns_notImplementedShapeCast_HeightFieldCaster {
 struct hknpCollisionQueryContext;
 struct hknpShapeCastQuery;
@@ -92,7 +92,7 @@ void notImplementedShapeCast_HeightFieldCaster(hknpCollisionQueryContext* queryC
 }
 }   // namespace ns_notImplementedShapeCast_HeightFieldCaster
 
-// @f4 0x140060f50
+// @f4 0x140060f50  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 struct hknpCollisionQueryContext;
 struct hknpShapeCastQuery;
 struct hknpShapeQueryInfo;
@@ -107,7 +107,7 @@ void nopShapeCast_HeightFieldCaster(hknpCollisionQueryContext* queryContext, con
 {
 }
 
-// @f4 0x140060f60
+// @f4 0x140060f60  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_HeightFieldCaster {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -497,7 +497,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_HeightFieldCaster
 
-// @f4 0x1400619c0
+// @f4 0x1400619c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -595,7 +595,7 @@ void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* queryCont
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster
 
-// @f4 0x140061c00
+// @f4 0x140061c00  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster {
 class hknpCollisionQueryCollector;
 // stand-in: QueryTransform (rotation columns, then the translation)
@@ -794,7 +794,7 @@ void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryC
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster
 
-// @f4 0x140061f40
+// @f4 0x140061f40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_HeightFieldCaster {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -809,7 +809,7 @@ void hknpClosestPointFuncs_compoundVsCompound_HeightFieldCaster(hknpCollisionQue
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_HeightFieldCaster
 
-// @f4 0x140061fb0
+// @f4 0x140061fb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1357,7 +1357,7 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x140062f70
+// @f4 0x140062f70  shared/havok/HeightFieldCaster.cpp:377
 namespace ns_InitHiResData {
 class TESObjectCELL;
 struct BSTSetKeyValuePolicy;
@@ -1463,7 +1463,7 @@ void InitHiResData()
 }
 }   // namespace ns_InitHiResData
 
-// @f4 0x140063010
+// @f4 0x140063010  shared/havok/HeightFieldCaster.cpp:390
 namespace ns_IsSetMember {
 // src: PC_PDB_2019 0x140063010
 // Shared/Havok/HeightFieldCaster.cpp
@@ -1648,7 +1648,7 @@ namespace
 }
 }   // namespace ns_IsSetMember
 
-// @f4 0x1400630a0
+// @f4 0x1400630a0  shared/havok/HeightFieldCaster.cpp:399
 namespace ns_CollectCellsMarkedHiRes {
 struct TESObjectCELL;
 struct TESObjectLAND;
@@ -1713,7 +1713,7 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
 } // namespace
 }   // namespace ns_CollectCellsMarkedHiRes
 
-// @f4 0x140063200
+// @f4 0x140063200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HeightFieldCaster_lambda_ac4f495c_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1735,7 +1735,7 @@ bool HeightFieldCaster_lambda_ac4f495c_operator_call(HandleOwner* owner, void** 
 }
 }   // namespace ns_HeightFieldCaster_lambda_ac4f495c_operator_call
 
-// @f4 0x140063280
+// @f4 0x140063280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HeightFieldCaster_lambda_f505e360_operator_call {
 // src: PC_PDB_2019 0x140063280 -- <lambda_f505e3606b021daa746af9ca727f2abb>::operator()
 // (Shared/Havok/HeightFieldCaster.cpp): reschedules the stream entry a handle still holds.
@@ -1766,7 +1766,7 @@ bool HFC_Reschedule::HeightFieldCaster_lambda_f505e360_operator_call(HFC_Handle&
 }
 }   // namespace ns_HeightFieldCaster_lambda_f505e360_operator_call
 
-// @f4 0x140063350
+// @f4 0x140063350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HeightFieldCaster_lambda_dae7bd69_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1786,7 +1786,7 @@ bool HeightFieldCaster_lambda_dae7bd69_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HeightFieldCaster_lambda_dae7bd69_operator_call
 
-// @f4 0x1400633a0
+// @f4 0x1400633a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl {
 // src: PC_PDB_2019 0x1400633a0
 
@@ -1819,7 +1819,7 @@ bool HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl(Entry **aHandle)
 }
 }   // namespace ns_HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl
 
-// @f4 0x140063420
+// @f4 0x140063420  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1831,7 +1831,7 @@ bool HeightFieldCaster_lambda_9a040334_operator_call(void* context, void* const&
     return true;
 }
 
-// @f4 0x140063440
+// @f4 0x140063440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HeightFieldCaster_lambda_9a040334_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1846,7 +1846,7 @@ bool HeightFieldCaster_lambda_9a040334_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_HeightFieldCaster_lambda_9a040334_helper_func_cdecl
 
-// @f4 0x140063470
+// @f4 0x140063470  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_int_HeightFieldCaster {
 namespace BSCRC32
 {
@@ -1870,7 +1870,7 @@ template unsigned int CRC<int>(const int& aData, unsigned int aInitialValue);
 }
 }   // namespace ns_BSCRC32_CRC_int_HeightFieldCaster
 
-// @f4 0x140063490
+// @f4 0x140063490  bscore/BSCRC32.h:88
 namespace ns_BSCRC32_CRC_int_BSIntToType {
 template <unsigned int N>
 struct BSIntToType
@@ -1903,7 +1903,7 @@ template unsigned int CRC<int>(const int& aData, unsigned int aInitialValue, BSI
 }
 }   // namespace ns_BSCRC32_CRC_int_BSIntToType
 
-// @f4 0x1400634b0
+// @f4 0x1400634b0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_TESObjectREFR_HeightFieldCaster {
 class TESObjectREFR;
 
@@ -1929,7 +1929,7 @@ template unsigned int CRC<TESObjectREFR*>(TESObjectREFR* const& aData, unsigned 
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectREFR_HeightFieldCaster
 
-// @f4 0x1400634d0
+// @f4 0x1400634d0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_HeightFieldCaster {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -1942,7 +1942,7 @@ uint32_t BSCRC32_CRC_TESObjectREFR_HeightFieldCaster(uint64_t* aData, uint32_t a
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_HeightFieldCaster
 
-// @f4 0x1400634f0
+// @f4 0x1400634f0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_TESObjectCELL_HeightFieldCaster {
 class TESObjectCELL;
 
@@ -1968,7 +1968,7 @@ template unsigned int CRC<TESObjectCELL const*>(TESObjectCELL const* const& aDat
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectCELL_HeightFieldCaster
 
-// @f4 0x140063510
+// @f4 0x140063510  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_HeightFieldCaster {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -1981,7 +1981,7 @@ uint32_t BSCRC32_CRC_TESObjectCELL_HeightFieldCaster(uint64_t* aData, uint32_t a
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_HeightFieldCaster
 
-// @f4 0x140063530
+// @f4 0x140063530  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet {
 // addr: 0x140063530
 // src: public symbol PC_PDB_2019 0x140063530
@@ -2020,7 +2020,7 @@ void BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet(Policy* self, void* 
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140063590
+// @f4 0x140063590  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet {
 class TESObjectREFR;
 
@@ -2086,7 +2086,7 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Node** a
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140063670
+// @f4 0x140063670  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster {
 class TESObjectCELL;
 
@@ -2136,7 +2136,7 @@ bool BSTScatterTableKernel_GetAt_int_TESObjectCELL(const ScatterKernelBase* tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster
 
-// @f4 0x140063740
+// @f4 0x140063740  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect {
 struct BTreeNode {
     void* entries[6];
@@ -2259,7 +2259,7 @@ bool BTree::InsertEntry(BTreeNode* apNode, uint32_t& aruiHeightModified, EntryAc
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect
 
-// @f4 0x140063a20
+// @f4 0x140063a20  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet {
 struct Object;
 struct Object2;
@@ -2353,7 +2353,7 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140063b00
+// @f4 0x140063b00  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet {
 
 template <class T>
@@ -2414,7 +2414,7 @@ bool ScrapSetPolicy::InsertEntryAtRoot<ScrapSetPolicy::NoOpFunctor>(TESObjectREF
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140063ba0
+// @f4 0x140063ba0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_BSTSetKeyValuePolicy {
 // src: PC_PDB_2019 0x140063ba0
 // Shared/Havok/HeightFieldCaster.cpp
@@ -2513,7 +2513,7 @@ typedef void CellFunctor(const TESObjectCELL* const&, const TESObjectCELL* const
 template void CellTable::KillTable<CellFunctor>(CellFunctor& aFunctor, bool abFreeMemory);
 }   // namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x140063c60
+// @f4 0x140063c60  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet {
 // addr: 0x140063c60
 // src: reasoned from disassembly
@@ -2567,7 +2567,7 @@ bool BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet(BTreeSearchNode const * apN
 }
 }   // namespace ns_BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140063ce0
+// @f4 0x140063ce0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer_NoOpPreviousValueFunctor {
 struct BaseForm {
     virtual ~BaseForm();
@@ -2680,7 +2680,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer_NoOpPreviousValueFunctor
 
-// @f4 0x140063eb0
+// @f4 0x140063eb0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint64_t key;
@@ -2748,7 +2748,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x140063fe0
+// @f4 0x140063fe0  bscore/bstbtree.h:251
 class BSObjectRef;
 
 bool BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(void* apThis, BSObjectRef* const& arKey, BSObjectRef* const& arValue, void* apFunctor, bool abValue);
@@ -2759,7 +2759,7 @@ bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_NoOpFunctor(void* apThis, BSObjectRe
     return BSTBTreePolicy_InsertEntryAtRoot_TESObjectREFR_BSTScrapSet(apThis, arKey, arValue, apFunctor, false);
 }
 
-// @f4 0x140064000
+// @f4 0x140064000  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds; the caller's out flag is passed on to each attempt.
@@ -2801,7 +2801,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel
 
-// @f4 0x140064090
+// @f4 0x140064090  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds; the caller's out flag is passed on to each attempt.
@@ -2843,7 +2843,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePol
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x140064210
+// @f4 0x140064210  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster {
 // src: PC_PDB_2019 0x140064210
 
@@ -3009,7 +3009,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster
 
-// @f4 0x140064450
+// @f4 0x140064450  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x140064450
 
@@ -3071,7 +3071,7 @@ T* hkAllocateStack(int n, const char* what)
 template hkcdVertex* hkAllocateStack<hkcdVertex>(int n, const char* what);
 }   // namespace ns_hkAllocateStack_hkcdVertex
 
-// @f4 0x1400644a0
+// @f4 0x1400644a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x1400644a0
 
@@ -3136,7 +3136,7 @@ void hkDeallocateStack(T* ptr, int n)
 template void hkDeallocateStack<hkcdVertex>(hkcdVertex* ptr, int n);
 }   // namespace ns_hkDeallocateStack_hkcdVertex
 
-// @f4 0x140064760
+// @f4 0x140064760  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
@@ -3158,7 +3158,7 @@ int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 }
 }   // namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet
 
-// @f4 0x1400647b0
+// @f4 0x1400647b0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
@@ -3180,7 +3180,7 @@ int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140064800
+// @f4 0x140064800  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_HeightFieldCaster {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
@@ -3202,7 +3202,7 @@ int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 }
 }   // namespace ns_BSTHashMapBase_ctor_HeightFieldCaster
 
-// @f4 0x140064940
+// @f4 0x140064940  bscore/bstscrapset.h:48
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
@@ -3222,7 +3222,7 @@ int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
   return self;
 }
 
-// @f4 0x140064d40
+// @f4 0x140064d40  bshavok/bhkAutoWorldMark.h:45
 struct bhkAutoWorldMark;
 struct bhkWorld;
 
@@ -3275,7 +3275,7 @@ bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWo
     return apArg1;
 }
 
-// @f4 0x140065000
+// @f4 0x140065000  Havok/physics/physics/collide/query/hknpCollisionQuery.inl:210
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeCastQuery_ctor_hknpShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3351,7 +3351,7 @@ hknpShapeCastQuery::hknpShapeCastQuery(const hknpShape& shape, const hkVector4f&
 }   // namespace ns_hknpShapeCastQuery_ctor_hknpShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x140065150
+// @f4 0x140065150  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet {
 // addr: 0x140065150
 // src: public symbol PC_PDB_2019 0x140065150
@@ -3414,7 +3414,7 @@ void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(Policy* self)
 }
 }   // namespace ns_BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140065230
+// @f4 0x140065230  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESObjectCELL_BSTSetKeyValuePolicy {
 class TESObjectCELL;
 
@@ -3485,7 +3485,7 @@ CellSetBase::~CellSetBase() {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x1400653a0
+// @f4 0x1400653a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1400653a0)
 
@@ -3523,7 +3523,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor
 
-// @f4 0x140065410
+// @f4 0x140065410  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hknpCollisionResult_10_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x140065410)
 
@@ -3561,7 +3561,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hknpCollisionResult_10_hkContainerHeapAllocator_dtor
 
-// @f4 0x140065470
+// @f4 0x140065470  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpSphereShape_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -3599,7 +3599,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hknpSphereShape_dtor
 
-// @f4 0x140065550
+// @f4 0x140065550  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.inl:16
 namespace ns_hknpAllHitsCollector_dtor {
 // addr: 0x140065550
 // src: PC_PDB_2019 0x140065550
@@ -3681,7 +3681,7 @@ void hknpAllHitsCollector::hknpAllHitsCollector_dtor()
 }
 }   // namespace ns_hknpAllHitsCollector_dtor
 
-// @f4 0x1400655f0
+// @f4 0x1400655f0  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.h:21
 namespace ns_hknpAllHitsCollector_operator_delete {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -3708,7 +3708,7 @@ void hknpAllHitsCollector_operator_delete(void* p)
 }
 }   // namespace ns_hknpAllHitsCollector_operator_delete
 
-// @f4 0x140065630
+// @f4 0x140065630  bshavok/bhkCollisionFilter.h:323
 namespace ns_hknpBSCustomCollisionFilter_operator_delete {
 // The heap a thread frees its objects to.
 class hkMemoryAllocator {
@@ -3745,7 +3745,7 @@ void hknpBSCustomCollisionFilter_operator_delete(void* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_operator_delete
 
-// @f4 0x140065680
+// @f4 0x140065680  Havok/physics/physics/collide/filter/hknpCollisionFilter.h:60
 namespace ns_hknpCollisionFilter_operator_delete {
 // The heap a thread frees its objects to.
 class hkMemoryAllocator {
@@ -3782,7 +3782,7 @@ void hknpCollisionFilter_operator_delete(void* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpCollisionFilter_operator_delete
 
-// @f4 0x1400656d0
+// @f4 0x1400656d0  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.h:22
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -4062,7 +4062,7 @@ hknpFlippedGetClosestPointsQueryCollector* hknpFlippedGetClosestPointsQueryColle
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_scalar_deleting_dtor
 
-// @f4 0x140066410
+// @f4 0x140066410  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet {
 void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t self,int64_t apNode,uint32_t auiIndex)
 {
@@ -4072,7 +4072,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t 
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140066460
+// @f4 0x140066460  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4089,7 +4089,7 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer(uint64_t self
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer
 
-// @f4 0x1400664b0
+// @f4 0x1400664b0  bscore/BSTScatterTable.h:1665
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -4104,7 +4104,7 @@ void BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy(ui
   return;
 }
 
-// @f4 0x140066540
+// @f4 0x140066540  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet {
 // addr: 0x140066540
 // src: reasoned; PC_PDB_2019 0x140066540 (BSTBTreePolicy ClearImpl, param abFreeMemory, local functor)
@@ -4146,7 +4146,7 @@ void BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet(Policy* self, bool abFre
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140066600
+// @f4 0x140066600  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4163,7 +4163,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer(void* apArg
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_NiPointer
 
-// @f4 0x140066640
+// @f4 0x140066640  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4180,7 +4180,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy(
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x140066680
+// @f4 0x140066680  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_TESObjectREFR_BSTScrapSet {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void*, void*);
 void BSTBTreePolicy_DeleteNode_TESObjectREFR(void* self, void* apNode, bool abFreeMemory) {
@@ -4197,7 +4197,7 @@ void BSTBTreePolicy_DeleteNode_TESObjectREFR(void* self, void* apNode, bool abFr
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140066750
+// @f4 0x140066750  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster_2 {
 // src: PC_PDB_2019 0x140066750
 // Shared/Havok/HeightFieldCaster.cpp
@@ -4273,7 +4273,7 @@ const HeightFieldKernel::Entry* HeightFieldKernel::GetAt(
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster_2
 
-// @f4 0x140066800
+// @f4 0x140066800  bscore/BSTScatterTable.h:1133
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
 struct TableBucket
@@ -4327,7 +4327,7 @@ bool BSTScatterTableBase_GetAtImpl_int_TESObjectCELL(HashTable* table, const uin
     return any;
 }
 
-// @f4 0x140066890
+// @f4 0x140066890  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy {
 // src: PC_PDB_2019 0x140066890
 
@@ -4390,7 +4390,7 @@ bool BSTScatterTableBase::GetAtImpl(const TESObjectCELL* const& aKey, const TESO
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x140066950
+// @f4 0x140066950  shared/tesforms/world/TESWorldSpace.h:359
 namespace ns_TESWorldSpace_GetCellFromKey {
 // addr: 0x140066950
 // src: PC_PDB_2019 0x140066950
@@ -4494,7 +4494,7 @@ TESObjectCELL* TESWorldSpace::TESWorldSpace_GetCellFromKey(unsigned int auiKey) 
 }
 }   // namespace ns_TESWorldSpace_GetCellFromKey
 
-// @f4 0x140066a30
+// @f4 0x140066a30  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_TESObjectCELL {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -4540,7 +4540,7 @@ bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
 }
 }   // namespace ns_BSTSetBase_GetIsElement_TESObjectCELL
 
-// @f4 0x140066ae0
+// @f4 0x140066ae0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer {
 // Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
 // an entry with no chain link, and counts it as used. Returns null when no entry is free.
@@ -4584,7 +4584,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectRE
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer
 
-// @f4 0x140066b40
+// @f4 0x140066b40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy {
 // Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
 // an entry with no chain link, and counts it as used. Returns null when no entry is free.
@@ -4628,7 +4628,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectCE
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x140066b90
+// @f4 0x140066b90  gamebryo/corelibs/nimain/NiAVObject.inl:18
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -4645,7 +4645,7 @@ uint64_t NiAVObject_GetParent_HeightFieldCaster(Word28Holder* object)
     return object->unk28;
 }
 
-// @f4 0x140066ba0
+// @f4 0x140066ba0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_int_Hash {
 // src: PC_PDB_2019 0x140066ba0
 
@@ -4677,7 +4677,7 @@ unsigned int BSTScatterTableDefaultHashPolicy<T>::Hash(const T& aKey) const
 template class BSTScatterTableDefaultHashPolicy<int>;
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_int_Hash
 
-// @f4 0x140066bc0
+// @f4 0x140066bc0  bscore/BSTScatterTable.h:1634
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -4689,7 +4689,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_HeightFieldCaster(v
     return hash;
 }
 
-// @f4 0x140066be0
+// @f4 0x140066be0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_HeightFieldCaster {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
@@ -4703,7 +4703,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_HeightFieldCaster(v
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_HeightFieldCaster
 
-// @f4 0x140066cf0
+// @f4 0x140066cf0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet {
 void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 {
@@ -4718,7 +4718,7 @@ void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t apDestNode,uint
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140066d70
+// @f4 0x140066d70  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet {
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(uint32_t auiSize) const;
@@ -4762,7 +4762,7 @@ RefTreePolicy::Node* RefTreePolicy::NewNode() {
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140066dc0
+// @f4 0x140066dc0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy {
 class TESObjectCELL;
 
@@ -4776,7 +4776,7 @@ void TESObjectCELL::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyVal
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x140066dd0
+// @f4 0x140066dd0  shared/havok/HeightFieldCaster.cpp:89
 struct HeightFieldCaster
 {
     char pad[64];
@@ -4789,14 +4789,14 @@ float HeightFieldCaster::HeightFieldCaster_QCastLen()
     return fCastLen;
 }
 
-// @f4 0x140066de0
+// @f4 0x140066de0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry {
 extern "C" void BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(void* self);
 // src: PC_PDB_2019 0x140066de0
 void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self) { BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(self); }
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry
 
-// @f4 0x140066df0
+// @f4 0x140066df0  bscore/bstbtree.h:347
 // addr: 0x140066df0
 // src: reasoned PC_PDB_2019 0x140066df0
 bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const uint8_t* self, const uint64_t* key)
@@ -4821,7 +4821,7 @@ bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const uint8_t* self, const ui
     return result;
 }
 
-// @f4 0x140066fa0
+// @f4 0x140066fa0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
@@ -4980,7 +4980,7 @@ typedef BSTScatterTableTraits<TESObjectREFR*, NiPointer<TESObjectREFR>, BSTScatt
 template void BSTScatterTableBase<RefrTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer
 
-// @f4 0x1400670b0
+// @f4 0x1400670b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESObjectCELL_BSTSetKeyValuePolicy {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
@@ -5139,7 +5139,7 @@ typedef BSTScatterTableTraits<const TESObjectCELL*, const TESObjectCELL*, BSTSet
 template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_TESObjectCELL_BSTSetKeyValuePolicy
 
-// @f4 0x1400671f0
+// @f4 0x1400671f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint64_t key;
@@ -5196,7 +5196,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator
 
-// @f4 0x140067340
+// @f4 0x140067340  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint64_t key;
@@ -5267,7 +5267,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x1400674e0
+// @f4 0x1400674e0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet {
 struct TESObjectREFR;
 
@@ -5364,7 +5364,7 @@ bool BSTBTreePolicy::SetAtImpl(TESObjectREFR* const& arKey,
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet
 
-// @f4 0x140067600
+// @f4 0x140067600  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds.
@@ -5412,7 +5412,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator
 
-// @f4 0x140067690
+// @f4 0x140067690  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 class TESObjectCELL;
 struct BSTSetKeyValuePolicy;
@@ -5473,7 +5473,7 @@ bool BSTScatterTableBase<CellTraits>::SetAtImpl(const TESObjectCELL* const& aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140067850
+// @f4 0x140067850  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_TESObjectREFR_BSTScrapSet {
 // src: PC_PDB_2019 0x140067850
 
@@ -5523,7 +5523,7 @@ void BSTBTreePolicy<Key, Value, Entry, Allocator, MaxEntries, Flags>::ShiftRight
 template class BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR*>::Entry, BSTObjectArenaScrapAlloc, 128, 0>;
 }   // namespace ns_BSTBTreePolicy_ShiftRight_TESObjectREFR_BSTScrapSet
 
-// @f4 0x1400678f0
+// @f4 0x1400678f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCollisionResult_clearAndDeallocate {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
@@ -5568,7 +5568,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hknpCollisionResult>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpCollisionResult_clearAndDeallocate
 
-// @f4 0x140067da0
+// @f4 0x140067da0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x140067da0)
 
@@ -5606,7 +5606,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140067ee0
+// @f4 0x140067ee0  Havok/physics/physics/dynamics/world/hknpWorld.inl:107
 namespace ns_hknpWorld_getBody {
 // addr: 0x14005b500
 // src: PC_PDB_2019 0x14005b500
@@ -5665,7 +5665,7 @@ const hknpBody& hknpWorld::hknpWorld_getBody(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpWorld_getBody
 
-// @f4 0x140067f60
+// @f4 0x140067f60  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.inl:283
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShapeUtil_getClosestPoints_hkcdVertex {
@@ -5789,7 +5789,7 @@ bool hknpConvexShapeUtil::getClosestPoints(const hkcdVertex* queryVertices,int n
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x140068530
+// @f4 0x140068530  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.inl:328
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -6122,7 +6122,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x140068f20
+// @f4 0x140068f20  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.inl:37
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -6171,7 +6171,7 @@ void * Object20::hknpAllHitsCollector_getHits()
     return this->unk20;
 }
 
-// @f4 0x140068f30
+// @f4 0x140068f30  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.inl:33
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits {
 struct hknpFlippedGetClosestPointsQueryCollector;
 struct hknpCollisionQueryCollector;
@@ -6200,7 +6200,7 @@ void hknpFlippedGetClosestPointsQueryCollector_getHits(const hknpFlippedGetClose
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits
 
-// @f4 0x140068f40
+// @f4 0x140068f40  Havok/common/base/math/matrix/hkRotationf.inl:11
 extern unsigned char g_vectorfConstants_29_m128_f32_0[];
 
 void* hkRotationf_getIdentity()
@@ -6208,7 +6208,7 @@ void* hkRotationf_getIdentity()
     return g_vectorfConstants_29_m128_f32_0;
 }
 
-// @f4 0x140068f50
+// @f4 0x140068f50  Havok/common/base/container/freelistarray/hkfreelistarray.inl:297
 namespace ns_hkFreeListArray_Iterator_getIndex {
 struct Object;
 struct Object2;
@@ -6232,7 +6232,7 @@ Object2* hkFreeListArray_Iterator_getIndex(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkFreeListArray_Iterator_getIndex
 
-// @f4 0x140068f60
+// @f4 0x140068f60  Havok/common/base/math/vector/hkVector4f.inl:765
 namespace ns_hkVector4f_getInt24W {
 struct hkVector4f;
 
@@ -6250,7 +6250,7 @@ int hkVector4f::getInt24W()
 }
 }   // namespace ns_hkVector4f_getInt24W
 
-// @f4 0x140068f70
+// @f4 0x140068f70  Havok/physics/physics/hknptypes.inl:48
 namespace ns_hknpShapeKeyPath_getKey {
 struct hknpShapeKeyPath
 {
@@ -6267,7 +6267,7 @@ unsigned int hknpShapeKeyPath::getKey() const
 }
 }   // namespace ns_hknpShapeKeyPath_getKey
 
-// @f4 0x140068f80
+// @f4 0x140068f80  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.inl:32
 namespace ns_hknpAllHitsCollector_getNumHits {
 // src: PC_PDB_2019 0x140068f80  hknpAllHitsCollector::getNumHits
 struct hknpAllHitsCollector
@@ -6284,7 +6284,7 @@ int hknpAllHitsCollector::getNumHits() const
 }
 }   // namespace ns_hknpAllHitsCollector_getNumHits
 
-// @f4 0x140068f90
+// @f4 0x140068f90  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.inl:28
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits {
 struct hknpFlippedGetClosestPointsQueryCollector;
 struct hknpCollisionQueryCollector;
@@ -6312,7 +6312,7 @@ void hknpFlippedGetClosestPointsQueryCollector_getNumHits(const hknpFlippedGetCl
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits
 
-// @f4 0x140068fa0
+// @f4 0x140068fa0  Havok/physics/physics/collide/shape/hknpShape.inl:190
 namespace ns_hknpShape_getNumShapeKeyBits {
 // src: PC_PDB_2019 0x140068fa0
 class hknpShape {
@@ -6326,7 +6326,7 @@ unsigned char hknpShape::getNumShapeKeyBits() const
 }
 }   // namespace ns_hknpShape_getNumShapeKeyBits
 
-// @f4 0x140068fb0
+// @f4 0x140068fb0  Havok/common/base/math/matrix/hkTransformf.inl:37
 namespace ns_hkTransformf_getRotation_HeightFieldCaster {
 // src: PC_PDB_2019 0x140068fb0  hkTransformf::getRotation
 struct hkRotationf;
@@ -6343,7 +6343,7 @@ hkRotationf& hkTransformf::getRotation()
 }
 }   // namespace ns_hkTransformf_getRotation_HeightFieldCaster
 
-// @f4 0x140068fc0
+// @f4 0x140068fc0  Havok/common/base/math/matrix/hkTransformf.inl:42
 namespace ns_hkTransformf_getRotation_HeightFieldCaster_2 {
 // src: PC_PDB_2019 0x140068fc0  hkTransformf::getRotation const
 struct hkRotationf;
@@ -6360,7 +6360,7 @@ const hkRotationf& hkTransformf::getRotation() const
 }
 }   // namespace ns_hkTransformf_getRotation_HeightFieldCaster_2
 
-// @f4 0x140068fd0
+// @f4 0x140068fd0  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:94
 namespace ns_hknpShapeInstance_getScale {
 // src: PC_PDB_2019 0x140068fd0
 class hkVector4f;
@@ -6375,7 +6375,7 @@ class hkVector4f const & hknpShapeInstance::getScale() const
 }
 }   // namespace ns_hknpShapeInstance_getScale
 
-// @f4 0x140068fe0
+// @f4 0x140068fe0  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:99
 namespace ns_hknpShapeInstance_getScaleMode {
 // src: PC_PDB_2019 0x140068fe0
 //
@@ -6403,7 +6403,7 @@ hknpShape::ScaleMode hknpShapeInstance::getScaleMode() const
 }
 }   // namespace ns_hknpShapeInstance_getScaleMode
 
-// @f4 0x140068ff0
+// @f4 0x140068ff0  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:84
 namespace ns_hknpShapeInstance_getShape {
 class hknpShape;
 struct hknpShapeInstance
@@ -6419,7 +6419,7 @@ const hknpShape* hknpShapeInstance::hknpShapeInstance_getShape()
 }
 }   // namespace ns_hknpShapeInstance_getShape
 
-// @f4 0x140069000
+// @f4 0x140069000  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.inl:59
 namespace ns_hknpCompoundShape_getShapeInstanceIterator {
 // addr: 0x140069000
 // src: PC_PDB_2019 0x140069000
@@ -6484,7 +6484,7 @@ Iterator& hknpCompoundShape::hknpCompoundShape_getShapeInstanceIterator(Iterator
 }
 }   // namespace ns_hknpCompoundShape_getShapeInstanceIterator
 
-// @f4 0x140069050
+// @f4 0x140069050  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:104
 namespace ns_hknpShapeInstance_getShapeTag {
 // NiMultiTargetTransformController is named by the game's RTTI. The shared
 // headers do not define it yet, so only the layout this function reads is
@@ -6520,7 +6520,7 @@ unsigned short NiMultiTargetTransformController::hknpShapeInstance_getShapeTag()
 }
 }   // namespace ns_hknpShapeInstance_getShapeTag
 
-// @f4 0x140069060
+// @f4 0x140069060  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_getSize {
 // src: PC_PDB_2019 0x140069060  hkArrayBase::getSize
 struct hkArrayBase
@@ -6535,7 +6535,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_getSize
 
-// @f4 0x140069070
+// @f4 0x140069070  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpCollisionResult_getSize {
 // src: PC_PDB_2019 0x140069070  hkArrayBase::getSize
 struct hkArrayBase
@@ -6550,7 +6550,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hknpCollisionResult_getSize
 
-// @f4 0x140069080
+// @f4 0x140069080  Havok/common/base/container/relarray/hkrelarray.inl:42
 namespace ns_hkRelArray_hkcdVertex_getSize {
 // src: PC_PDB_2019 0x140069080  hkRelArray::getSize
 struct hkRelArray
@@ -6565,7 +6565,7 @@ unsigned short hkRelArray::getSize() const
 }
 }   // namespace ns_hkRelArray_hkcdVertex_getSize
 
-// @f4 0x140069090
+// @f4 0x140069090  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:89
 // src: PC_PDB_2019 0x140069090  hknpShapeInstance::getTransform
 struct hkTransformf;
 
@@ -6579,7 +6579,7 @@ const hkTransformf& hknpShapeInstance::getTransform() const
     return *(const hkTransformf*)this;
 }
 
-// @f4 0x1400690a0
+// @f4 0x1400690a0  Havok/common/base/math/matrix/hkTransformf.inl:131
 namespace ns_hkTransformf_getTranslation_HeightFieldCaster {
 // src: PC_PDB_2019 0x1400690a0
 class hkVector4f;
@@ -6594,7 +6594,7 @@ class hkVector4f & hkTransformf::getTranslation()
 }
 }   // namespace ns_hkTransformf_getTranslation_HeightFieldCaster
 
-// @f4 0x1400690b0
+// @f4 0x1400690b0  Havok/common/base/math/matrix/hkTransformf.inl:136
 namespace ns_hkTransformf_getTranslation_HeightFieldCaster_2 {
 // src: PC_PDB_2019 0x1400690b0
 class hkVector4f;
@@ -6609,7 +6609,7 @@ class hkVector4f const & hkTransformf::getTranslation() const
 }
 }   // namespace ns_hkTransformf_getTranslation_HeightFieldCaster_2
 
-// @f4 0x1400690c0
+// @f4 0x1400690c0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:303
 struct Container
 {
     void** data;
@@ -6623,7 +6623,7 @@ void* hkFreeListArray_Iterator_getValue(Container* container)
     return (uint8_t*)*data + (index << 7);
 }
 
-// @f4 0x1400690d0
+// @f4 0x1400690d0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.h:154
 // A record whose payload begins after the leading descriptor fields.
 struct RecordData {
     uint8_t descriptor[0x30];
@@ -6635,7 +6635,7 @@ uint32_t* hknpConvexShape_getVertices(RecordData* self) {
     return &self->payload;
 }
 
-// @f4 0x1400690e0
+// @f4 0x1400690e0  Havok/common/base/math/vector/sse/hkssevector4.inl:205
 namespace ns_hkVector4f_greater {
 class hkVector4fComparison {
 public:
@@ -6655,7 +6655,7 @@ const hkVector4fComparison hkVector4f::greater(const hkVector4f& a) const {
 }
 }   // namespace ns_hkVector4f_greater
 
-// @f4 0x1400690f0
+// @f4 0x1400690f0  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.inl:27
 namespace ns_hknpAllHitsCollector_hasHit {
 // src: PC_PDB_2019 0x1400690f0
 // Shared/Havok/HeightFieldCaster.cpp
@@ -6683,7 +6683,7 @@ bool hknpAllHitsCollector::hasHit() const
 }
 }   // namespace ns_hknpAllHitsCollector_hasHit
 
-// @f4 0x140069100
+// @f4 0x140069100  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.inl:23
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit {
 struct hknpFlippedGetClosestPointsQueryCollector;
 struct hknpCollisionQueryCollector;
@@ -6710,7 +6710,7 @@ void hknpFlippedGetClosestPointsQueryCollector_hasHit(const hknpFlippedGetCloses
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit
 
-// @f4 0x140069620
+// @f4 0x140069620  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.inl:21
 namespace ns_hknpAllHitsCollector_reset {
 extern const __m128 g_vectorfConstants_34_m128_f32_0;
 
@@ -6739,7 +6739,7 @@ void hknpAllHitsCollector::reset() {
 }
 }   // namespace ns_hknpAllHitsCollector_reset
 
-// @f4 0x140069640
+// @f4 0x140069640  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.inl:18
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset {
 struct hknpFlippedGetClosestPointsQueryCollector;
 struct hknpCollisionQueryCollector;
@@ -6764,7 +6764,7 @@ void hknpFlippedGetClosestPointsQueryCollector_reset(hknpFlippedGetClosestPoints
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset
 
-// @f4 0x140069650
+// @f4 0x140069650  Havok/physics/physics/hknptypes.inl:13
 struct IndexedResult {
     int32_t index;
     uint32_t value;
@@ -6777,7 +6777,7 @@ void ResetIndexedResult(IndexedResult* result)
     result->value = 0;
 }
 
-// @f4 0x1400696c0
+// @f4 0x1400696c0  Havok/common/base/math/vector/hkSimdFloat32.inl:55
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -6790,7 +6790,7 @@ void LocalHkVector4::hkSimdFloat32_setAdd(const LocalHkVector4& a, const LocalHk
     quad = _mm_add_ps(a.quad, b.quad);
 }
 
-// @f4 0x1400696d0
+// @f4 0x1400696d0  Havok/common/base/math/vector/sse/hkssevector4.inl:126
 // A four-lane float vector.
 struct Vector4 {
     void hkVector4f_setAdd(const Vector4& first, const Vector4& second);
@@ -6804,7 +6804,7 @@ void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
     quad = _mm_add_ps(first.quad, second.quad);
 }
 
-// @f4 0x1400696e0
+// @f4 0x1400696e0  Havok/common/base/math/vector/sse/hkssevector4.inl:161
 // src: reasoned — component-wise multiplication followed by vector addition.
 void AddVectorProductSIMD(__m128* result, const __m128* base,
                           const __m128* left, const __m128* right)
@@ -6812,13 +6812,13 @@ void AddVectorProductSIMD(__m128* result, const __m128* base,
     *result = _mm_add_ps(_mm_mul_ps(*left, *right), *base);
 }
 
-// @f4 0x1400696f0
+// @f4 0x1400696f0  Havok/common/base/math/vector/sse/hkssevector4.inl:55
 void hkVector4f_setAll(__m128* destination, const __m128* source)
 {
     *destination = *source;
 }
 
-// @f4 0x140069700
+// @f4 0x140069700  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class RefCountedObject
@@ -6858,7 +6858,7 @@ void hkRefPtr_hknpSphereShape_setAndDontIncrementRefCount(RefCountedObject** slo
     *slot = object;
 }
 
-// @f4 0x1429a2e90
+// @f4 0x1429a2e90  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster();
 int atexit_atonexit(void (*fn)());
 
@@ -6868,7 +6868,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCas
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HeightFieldCaster);
 }
 
-// @f4 0x1429a2ea0
+// @f4 0x1429a2ea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster();
 int atexit_atonexit(void (*fn)());
@@ -6880,7 +6880,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HeightFieldCaster
 
-// @f4 0x1429a2eb0
+// @f4 0x1429a2eb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster();
 int atexit_atonexit(void (*fn)());
@@ -6892,7 +6892,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCast
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HeightFieldCaster
 
-// @f4 0x1429a2ec0
+// @f4 0x1429a2ec0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster();
 int atexit_atonexit(void (*fn)());
@@ -6904,7 +6904,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HeightFieldCaster
 
-// @f4 0x1429a2ed0
+// @f4 0x1429a2ed0  shared/havok/HeightFieldCaster.cpp:371
 void atexit_CellsWithHiRes();
 int atexit_atonexit(void (*fn)());
 
@@ -6914,7 +6914,7 @@ int init_CellsWithHiRes()
     return atexit_atonexit(atexit_CellsWithHiRes);
 }
 
-// @f4 0x1429a2ee0
+// @f4 0x1429a2ee0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HeightFieldCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6923,7 +6923,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HeightFieldCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HeightFieldCaster, 0);
 }
 
-// @f4 0x1429a2ef0
+// @f4 0x1429a2ef0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster {
 extern float fHk2BSScaleSC_HeightFieldCaster;
 extern float fBS2HkScaleSC_HeightFieldCaster;
@@ -6935,7 +6935,7 @@ void init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HeightFieldCaster
 
-// @f4 0x1429a2f10
+// @f4 0x1429a2f10  shared/havok/HeightFieldCaster.cpp:52
 extern float fstepC;
 extern float fsphereRadC;
 
@@ -6945,7 +6945,7 @@ void init_fsphereRadC()
     fsphereRadC = fstepC * 0.5f;
 }
 
-// @f4 0x1429a2f30
+// @f4 0x1429a2f30  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_HeightFieldCaster;
 extern "C" float vBS2HkScaleSC_m128_f32_1_HeightFieldCaster;
@@ -6960,7 +6960,7 @@ void init_bhkConvert_vBS2HkScaleSC_HeightFieldCaster()
     vBS2HkScaleSC_m128_f32_2_HeightFieldCaster = v;
 }
 
-// @f4 0x1429a2f60
+// @f4 0x1429a2f60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HeightFieldCaster {
 extern "C" float fHk2BSScaleSC_HeightFieldCaster;
 extern "C" float vHk2BSScaleSC_HeightFieldCaster;

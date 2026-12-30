@@ -7,7 +7,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141bd1270
+// @f4 0x141bd1270  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:25
 namespace ns_NiFloatExtraData_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -82,7 +82,7 @@ NiObject* NiFloatExtraData::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiFloatExtraData_CreateClone
 
-// @f4 0x141bd1460
+// @f4 0x141bd1460  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:39
 namespace ns_NiFloatExtraData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

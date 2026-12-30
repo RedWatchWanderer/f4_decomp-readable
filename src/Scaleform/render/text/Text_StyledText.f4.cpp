@@ -3,7 +3,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1422761c0
+// @f4 0x1422761c0  Scaleform/render/text/Text_StyledText.cpp:2325
 namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_int {
 namespace Scaleform
 {
@@ -342,7 +342,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_int
 
-// @f4 0x142276630
+// @f4 0x142276630  Scaleform/render/text/Text_StyledText.cpp:228
 namespace ns_Scaleform_Render_Text_Paragraph_ctor_Text_StyledText {
 // src: PC_PDB_2019 0x142276630 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -633,7 +633,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_ctor_Text_StyledText
 
-// @f4 0x142276890
+// @f4 0x142276890  Scaleform/render/text/Text_StyledText.cpp:885
 namespace ns_Scaleform_Render_Text_StyledText_ctor_Allocator {
 // src: PC_PDB_2019 0x142276890 — Scaleform::Render::Text::StyledText::StyledText
 
@@ -759,7 +759,7 @@ StyledText::StyledText(Allocator* pallocator)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_ctor_Allocator
 
-// @f4 0x1422769a0
+// @f4 0x1422769a0  Scaleform/render/text/Text_StyledText.cpp:877
 namespace ns_Scaleform_Render_Text_StyledText_ctor {
 // src: PC_PDB_2019 0x1422769a0 (declaration types; members are read and written at byte offsets)
 // Scaleform::Render::Text::StyledText::StyledText(void) (symbols file)
@@ -905,7 +905,7 @@ StyledText::StyledText() : unk40(false)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_ctor
 
-// @f4 0x142277b20
+// @f4 0x142277b20  Scaleform/render/text/Text_StyledText.cpp:2348
 namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_operator_inc {
 namespace Scaleform
 {
@@ -1287,7 +1287,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_operator_inc
 
-// @f4 0x142278150
+// @f4 0x142278150  Scaleform/render/text/Text_StyledText.cpp:33
 namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1341,7 +1341,7 @@ Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocatePara
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph
 
-// @f4 0x1422782c0
+// @f4 0x1422782c0  Scaleform/render/text/Text_StyledText.cpp:913
 namespace ns_Scaleform_Render_Text_StyledText_AppendCopyOfParagraph {
 namespace Scaleform
 {
@@ -1595,7 +1595,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_AppendCopyOfParagraph
 
-// @f4 0x1422791f0
+// @f4 0x1422791f0  Scaleform/kernel/sf_range.h:882
 namespace ns_Scaleform_RangeDataArray_ClearRange_Ptr {
 // src: PC_PDB_2019 0x1422791f0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -2108,7 +2108,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RangeDataArray_ClearRange_Ptr
 
-// @f4 0x142279520
+// @f4 0x142279520  Scaleform/render/text/Text_StyledText.cpp:358
 namespace ns_Scaleform_Render_Text_Paragraph_ClearTextFormat {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2625,7 +2625,7 @@ void Paragraph::FormatRunIterator::SetTextPos(UPInt newTextPos)
 }}}
 }   // namespace ns_Scaleform_Render_Text_Paragraph_ClearTextFormat
 
-// @f4 0x142279bc0
+// @f4 0x142279bc0  Scaleform/render/text/Text_StyledText.cpp:581
 namespace ns_Scaleform_Render_Text_Paragraph_Copy {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp, Paragraph::Copy
 // src: PC_PDB_2019 0x142279bc0
@@ -2968,7 +2968,7 @@ void Paragraph::Copy(TextAllocator* pallocator, const Paragraph& psrcPara,
 } } }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_Copy
 
-// @f4 0x14227a500
+// @f4 0x14227a500  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper {
 namespace Scaleform
 {
@@ -3091,7 +3091,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper
 
-// @f4 0x14227a8c0
+// @f4 0x14227a8c0  Scaleform/render/text/Text_StyledText.h:583
 namespace ns_Scaleform_Render_Text_StyledText_GetAllocator {
 namespace Scaleform {
 class MemoryHeap {
@@ -3169,7 +3169,7 @@ Allocator* StyledText::GetAllocator() const {
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_GetAllocator
 
-// @f4 0x14227d000
+// @f4 0x14227d000  Scaleform/render/text/Text_StyledText.cpp:1370
 namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat {
 namespace Scaleform {
 class MemoryHeap {
@@ -3330,7 +3330,7 @@ void StyledText::GetTextAndParagraphFormat(TextFormat *pdestTextFmt,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat
 
-// @f4 0x14227d490
+// @f4 0x14227d490  Scaleform/render/text/Text_StyledText.cpp:314
 namespace ns_Scaleform_Render_Text_Paragraph_GetTextFormat {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3898,7 +3898,7 @@ void Paragraph::FormatRunIterator::operator++()
 }}}
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetTextFormat
 
-// @f4 0x14227d730
+// @f4 0x14227d730  Scaleform/render/text/Text_StyledText.cpp:342
 namespace ns_Scaleform_Render_Text_Paragraph_GetTextFormatPtr {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4261,7 +4261,7 @@ const Paragraph::StyledTextRun& Paragraph::FormatRunIterator::operator* ()
 }}}
 }   // namespace ns_Scaleform_Render_Text_Paragraph_GetTextFormatPtr
 
-// @f4 0x14227daa0
+// @f4 0x14227daa0  Scaleform/render/text/Text_StyledText.cpp:960
 namespace ns_Scaleform_Render_Text_StyledText_InsertCopyOfParagraph {
 namespace Scaleform
 {
@@ -4544,7 +4544,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_InsertCopyOfParagraph
 
-// @f4 0x14227dbf0
+// @f4 0x14227dbf0  Scaleform/render/text/Text_StyledText.cpp:934
 namespace ns_Scaleform_Render_Text_StyledText_InsertNewParagraph {
 namespace Scaleform
 {
@@ -4831,7 +4831,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_InsertNewParagraph
 
-// @f4 0x14227f040
+// @f4 0x14227f040  Scaleform/render/text/Text_StyledText.cpp:2139
 namespace ns_Scaleform_Render_Text_StyledText_Remove {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp, StyledText::Remove
 // src: PC_PDB_2019 0x14227f040
@@ -5323,7 +5323,7 @@ void StyledText::Remove(UPInt startPos, UPInt length)
 }}} // Scaleform::Render::Text
 }   // namespace ns_Scaleform_Render_Text_StyledText_Remove
 
-// @f4 0x14227f640
+// @f4 0x14227f640  Scaleform/kernel/sf_range.h:758
 namespace ns_Scaleform_RangeDataArray_RemoveRange {
 // src: PC_PDB_2019 0x14227f640 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -5852,7 +5852,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RangeDataArray_RemoveRange
 
-// @f4 0x142280090
+// @f4 0x142280090  Scaleform/render/text/Text_StyledText.cpp:1444
 namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat {
 // src: PC_PDB_2019 0x142280090 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -6029,7 +6029,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat
 
-// @f4 0x142280220
+// @f4 0x142280220  Scaleform/render/text/Text_StyledText.cpp:386
 namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Allocator {
 namespace Scaleform {
 class MemoryHeap {
@@ -6093,7 +6093,7 @@ void Paragraph::SetFormat(Allocator* pallocator, const ParagraphFormat& fmt) {
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Allocator
 
-// @f4 0x1422804d0
+// @f4 0x1422804d0  Scaleform/kernel/sf_range.h:549
 namespace ns_Scaleform_RangeDataArray_SetRange_Text_StyledText {
 // src: PC_PDB_2019 0x1422804d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -6635,7 +6635,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RangeDataArray_SetRange_Text_StyledText
 
-// @f4 0x142280d60
+// @f4 0x142280d60  Scaleform/render/text/Text_StyledText.cpp:276
 namespace ns_Scaleform_Render_Text_Paragraph_SetTextFormat {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_StyledText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

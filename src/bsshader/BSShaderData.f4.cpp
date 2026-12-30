@@ -7,7 +7,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSEffectShaderProperty.h"
 
-// @f4 0x1427bdcc0
+// @f4 0x1427bdcc0  bsshader/BSShaderData.cpp:732
 namespace ns_BSShaderData_AddAlphaProperty {
 // The engine's thread-local memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -330,7 +330,7 @@ void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
 }
 }   // namespace ns_BSShaderData_AddAlphaProperty
 
-// @f4 0x1427bdea0
+// @f4 0x1427bdea0  bsshader/BSShaderData.cpp:289
 namespace ns_BSShaderData_GetShaderProperty {
 // Creates the shader property that matches the shader data's type.
 
@@ -580,7 +580,7 @@ BSShaderProperty* BSShaderData::GetShaderProperty()
 }
 }   // namespace ns_BSShaderData_GetShaderProperty
 
-// @f4 0x1427be4d0
+// @f4 0x1427be4d0  bsshader/BSShaderData.cpp:596
 namespace ns_BSShaderData_SetupDataEffectMaterial {
 class BSFixedString {
 public:

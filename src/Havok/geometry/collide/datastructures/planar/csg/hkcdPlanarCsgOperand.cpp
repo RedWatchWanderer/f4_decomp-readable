@@ -31,7 +31,7 @@
 #include "types/hkDataObjectImpl.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141efb600
+// @f4 0x141efb600  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:223
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int {
 struct hkcdPlanarCsgOperand;
 struct GeomSource;
@@ -79,7 +79,7 @@ void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, const hkcdPla
 }
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int
 
-// @f4 0x141efb660
+// @f4 0x141efb660  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:230
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag {
 namespace hkcdPlanarCsgOperand {
 class GeomSource {
@@ -93,7 +93,7 @@ hkcdPlanarCsgOperand::GeomSource::GeomSource(class hkFinishLoadedObjectFlag)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141efb670
+// @f4 0x141efb670  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:246
 namespace ns_hkcdPlanarCsgOperand_GeomSource_dtor {
 
 
@@ -117,7 +117,7 @@ hkcdPlanarCsgOperand::GeomSource::~GeomSource()
 }
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_dtor
 
-// @f4 0x141efb6e0
+// @f4 0x141efb6e0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:187
 extern uint8_t hkcdPlanarCsgOperand_vftable[];
 
 uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
@@ -134,7 +134,7 @@ uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141efb720
+// @f4 0x141efb720  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:198
 namespace ns_hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag {
 
 template <class T>
@@ -170,7 +170,7 @@ hkcdPlanarCsgOperand::hkcdPlanarCsgOperand(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141efbb10
+// @f4 0x141efbb10  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:336
 namespace ns_hkcdPlanarCsgOperand_getPlanesCollection {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -222,7 +222,7 @@ const hkcdPlanarGeometryPlanesCollection* hkcdPlanarCsgOperand::getPlanesCollect
 }
 }   // namespace ns_hkcdPlanarCsgOperand_getPlanesCollection
 
-// @f4 0x141efbb50
+// @f4 0x141efbb50  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:271
 namespace ns_hkcdPlanarCsgOperand_setPlanesCollection {
 class hkcdPlanarGeometryPlanesCollection;
 struct hkcdPlanarCsgOperand;
@@ -270,7 +270,7 @@ void hkcdPlanarCsgOperand::setPlanesCollection(void* newPlanes, void* planeRemap
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setPlanesCollection
 
-// @f4 0x141efbbd0
+// @f4 0x141efbbd0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:304
 namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds {
 struct hkcdPlanarCsgOperand;
 struct hkcdConvexCellsTree3D;
@@ -317,7 +317,7 @@ void hkcdPlanarCsgOperand::shiftPlaneIds(int offsetValue)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds
 
-// @f4 0x141efde50
+// @f4 0x141efde50  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:892
 namespace ns_hkcdPlanarCsgOperand_createGeometryFromGeometrySource {
 class hkcdPlanarGeometry;
 struct hkcdPlanarCsgOperand;
@@ -406,7 +406,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hk
 }
 }   // namespace ns_hkcdPlanarCsgOperand_createGeometryFromGeometrySource
 
-// @f4 0x141eff5a0
+// @f4 0x141eff5a0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:920
 namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds {
 struct hkcdPlanarCsgOperand;
 struct hkcdConvexCellsTree3D;
@@ -453,7 +453,7 @@ void hkcdPlanarCsgOperand::collectUsedPlaneIds(void* usedPlaneIdsOut)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds
 
-// @f4 0x141eff610
+// @f4 0x141eff610  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:976
 namespace ns_hkcdPlanarCsgOperand_addGeometrySource {
 // Registering a geometry source with a planar CSG operand: empty or already registered sources are ignored; a new
 // source is appended and its first index set right after the previous source's range. Returns the stored source.
@@ -525,7 +525,7 @@ hkcdPlanarCsgOperand::GeomSource* hkcdPlanarCsgOperand::addGeometrySource(const 
 }
 }   // namespace ns_hkcdPlanarCsgOperand_addGeometrySource
 
-// @f4 0x141f001f0
+// @f4 0x141f001f0  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x141f001f0
 struct Storage {
@@ -553,7 +553,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkcdPlanarCsgOperand(Storage* ret, const St
 }
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkcdPlanarCsgOperand
 
-// @f4 0x141f003b0
+// @f4 0x141f003b0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkcdPlanarCsgOperand_GeomSource {
 namespace hkTrait {
 template <int N>
@@ -585,7 +585,7 @@ void hkArrayUtil::constructWithArray(hkcdPlanarCsgOperand::GeomSource* t, int n,
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkcdPlanarCsgOperand_GeomSource
 
-// @f4 0x141f00580
+// @f4 0x141f00580  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource {
 void hkcdPlanarCsgOperand_GeomSource_dtor(void* entry);
 
@@ -606,7 +606,7 @@ void hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource(GeomSource* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource
 
-// @f4 0x141f005d0
+// @f4 0x141f005d0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkcdPlanarGeometryPolygonCollection {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -643,7 +643,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f00650
+// @f4 0x141f00650  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkcdPlanarSolid {
 // hkArrayUtil_destruct_hkRefPtr_hkcdPlanarSolid: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -670,7 +670,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkcdPlanarSolid<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkcdPlanarSolid
 
-// @f4 0x141f00710
+// @f4 0x141f00710  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkcdOperandImpl {
 // src: PC_PDB_2019 0x141f00710
 
@@ -736,7 +736,7 @@ begin:
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkcdOperandImpl
 
-// @f4 0x141f00e00
+// @f4 0x141f00e00  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.inl:289
 namespace ns_hkcdPlanarSolid_ArrayMgr_ctor {
 struct ArrayMgr {
     const void* vtable;
@@ -771,7 +771,7 @@ ArrayMgr* hkcdPlanarSolid_ArrayMgr_ctor(ArrayMgr* object)
 }
 }   // namespace ns_hkcdPlanarSolid_ArrayMgr_ctor
 
-// @f4 0x141f00ed0
+// @f4 0x141f00ed0  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.h:104
 extern uint8_t hkcdConvexCellsCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
@@ -786,7 +786,7 @@ uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141f00f10
+// @f4 0x141f00f10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_ArraySlot {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f00f10)
 
@@ -824,7 +824,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_ArraySlot
 
-// @f4 0x141f00f70
+// @f4 0x141f00f70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkcdConvexCellsCollection {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -854,7 +854,7 @@ void hkArray_dtor_hkcdConvexCellsCollection(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_dtor_hkcdConvexCellsCollection
 
-// @f4 0x141f00fd0
+// @f4 0x141f00fd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkHandle_uint_0_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f00fd0)
 
@@ -892,7 +892,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkHandle_uint_0_hkcdPlanarCsgOperand
 
-// @f4 0x141f01030
+// @f4 0x141f01030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_VPolygonCollectionBase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f01030)
 
@@ -907,7 +907,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_VPolygonCollectionBase
 
-// @f4 0x141f01090
+// @f4 0x141f01090  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkHandle_uint_268435455_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f01090)
 
@@ -945,7 +945,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkHandle_uint_268435455_hkcdPlanarCsgOperand
 
-// @f4 0x141f010f0
+// @f4 0x141f010f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdPlanarCsgOperand_GeomSource_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141f010f0
 class hkContainerHeapAllocator
@@ -1003,7 +1003,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkcdPlanarCsgOperand_GeomSource_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f01170
+// @f4 0x141f01170  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f01170)
 
@@ -1041,7 +1041,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f011d0
+// @f4 0x141f011d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkHandle_uint_0_hkcdPlanarCsgOperand_2 {
 // src: PC_PDB_2019 0x141572400 (twin 0x141f011d0)
 
@@ -1088,7 +1088,7 @@ hkArray::~hkArray() {
 }
 }   // namespace ns_hkArray_dtor_hkHandle_uint_0_hkcdPlanarCsgOperand_2
 
-// @f4 0x141f01290
+// @f4 0x141f01290  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkcdPlanarSolid_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1169,7 +1169,7 @@ hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkcdPlanarSolid_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f01570
+// @f4 0x141f01570  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1207,7 +1207,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_dtor
 
-// @f4 0x141f015d0
+// @f4 0x141f015d0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdConvexCellsCollection_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1245,7 +1245,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsCollection_dtor
 
-// @f4 0x141f01630
+// @f4 0x141f01630  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdConvexCellsTree3D_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1283,7 +1283,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsTree3D_dtor
 
-// @f4 0x141f01690
+// @f4 0x141f01690  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdPlanarGeometry_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1321,7 +1321,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometry_dtor
 
-// @f4 0x141f016f0
+// @f4 0x141f016f0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1359,7 +1359,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_dtor
 
-// @f4 0x141f01750
+// @f4 0x141f01750  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdPlanarSolid_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1542,7 +1542,7 @@ void hkcdConvexCellsCollection_dtor(hkcdConvexCellsCollection* buffer)
 }
 }   // namespace ns_hkcdConvexCellsCollection_dtor
 
-// @f4 0x141f019f0
+// @f4 0x141f019f0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:171
 namespace ns_hkcdPlanarSolid_ArrayMgr_operator_new {
 
 struct hkMemoryRouter
@@ -1578,7 +1578,7 @@ void* hkcdConvexCellsCollection::operator new(size_t nbytes)
 }
 }   // namespace ns_hkcdPlanarSolid_ArrayMgr_operator_new
 
-// @f4 0x141f01a20
+// @f4 0x141f01a20  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.h:22
 namespace ns_hkcdConvexCellsCollection_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1608,7 +1608,7 @@ void hkcdConvexCellsCollection_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdConvexCellsCollection_operator_new
 
-// @f4 0x141f01a50
+// @f4 0x141f01a50  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.h:21
 namespace ns_hkcdConvexCellsTree3D_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1638,7 +1638,7 @@ void hkcdConvexCellsTree3D_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdConvexCellsTree3D_operator_new
 
-// @f4 0x141f01a80
+// @f4 0x141f01a80  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.h:21
 namespace ns_hkcdPlanarCsgOperand_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1668,7 +1668,7 @@ void hkcdPlanarCsgOperand_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_operator_new
 
-// @f4 0x141f01ab0
+// @f4 0x141f01ab0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:22
 namespace ns_hkcdPlanarGeometry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1698,7 +1698,7 @@ void hkcdPlanarGeometry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdPlanarGeometry_operator_new
 
-// @f4 0x141f01ae0
+// @f4 0x141f01ae0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.h:25
 namespace ns_hkcdPlanarGeometryPlanesCollection_operator_new {
 // src: PC_PDB_2019 0x141f01ae0
 
@@ -1719,7 +1719,7 @@ void* hkcdPlanarGeometryPlanesCollection::operator new(unsigned __int64 nbytes)
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_operator_new
 
-// @f4 0x141f01b10
+// @f4 0x141f01b10  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.h:21
 namespace ns_hkcdPlanarGeometryPolygonCollection_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1749,7 +1749,7 @@ void hkcdPlanarGeometryPolygonCollection_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_operator_new
 
-// @f4 0x141f01b40
+// @f4 0x141f01b40  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:25
 namespace ns_hkcdPlanarSolid_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1779,7 +1779,7 @@ void hkcdPlanarSolid_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkcdPlanarSolid_operator_new
 
-// @f4 0x141f01b70
+// @f4 0x141f01b70  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_operator_delete_hkcdPlanarGeometryPolygonCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1809,7 +1809,7 @@ void hkArrayBase_operator_delete_hkcdPlanarGeometryPolygonCollection(void* p, ui
 }
 }   // namespace ns_hkArrayBase_operator_delete_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f01bc0
+// @f4 0x141f01bc0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:171
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1824,7 +1824,7 @@ void hkcdPlanarSolid_ArrayMgr_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f01c10
+// @f4 0x141f01c10  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.h:22
 namespace ns_hkcdConvexCellsCollection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1866,7 +1866,7 @@ void hkcdConvexCellsCollection::operator delete(void* p, size_t nbytes)
 }
 }   // namespace ns_hkcdConvexCellsCollection_operator_delete
 
-// @f4 0x141f01c60
+// @f4 0x141f01c60  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1881,7 +1881,7 @@ void hkcdPlanarCsgOperand_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f01cd0
+// @f4 0x141f01cd0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f01cd0)
 
@@ -1939,7 +1939,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_operator_assign
 
-// @f4 0x141f01d70
+// @f4 0x141f01d70  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkcdConvexCellsCollection_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f01d70)
 
@@ -1997,7 +1997,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsCollection_operator_assign
 
-// @f4 0x141f01e10
+// @f4 0x141f01e10  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkcdConvexCellsTree3D_operator_assign_hkcdPlanarCsgOperand {
 
 class Obj : public hkReferencedObject {};
@@ -2022,7 +2022,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsTree3D_operator_assign_hkcdPlanarCsgOperand
 
-// @f4 0x141f01ea0
+// @f4 0x141f01ea0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkcdPlanarGeometry_operator_assign_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f01ea0)
 
@@ -2080,7 +2080,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometry_operator_assign_hkcdPlanarCsgOperand
 
-// @f4 0x141f01f40
+// @f4 0x141f01f40  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkcdPlanarGeometry_operator_assign_hkcdPlanarCsgOperand_2 {
 
 class Obj : public hkReferencedObject {};
@@ -2105,7 +2105,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometry_operator_assign_hkcdPlanarCsgOperand_2
 
-// @f4 0x141f01fd0
+// @f4 0x141f01fd0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_operator_assign_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f01fd0)
 
@@ -2163,7 +2163,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_operator_assign_hkcdPlanarCsgOperand
 
-// @f4 0x141f02070
+// @f4 0x141f02070  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_operator_assign_hkcdPlanarCsgOperand_2 {
 
 class Obj : public hkReferencedObject {};
@@ -2188,7 +2188,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_operator_assign_hkcdPlanarCsgOperand_2
 
-// @f4 0x141f02100
+// @f4 0x141f02100  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkcdPlanarSolid_operator_assign_hkcdPlanarCsgOperand {
 
 class Obj : public hkReferencedObject {};
@@ -2365,7 +2365,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdPlanarCsgOperand_scalar_deleting_dtor
 
-// @f4 0x141f025e0
+// @f4 0x141f025e0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_append_hkcdPlanarGeometryPolygonCollection {
 // src: PDB 1.10.155
 struct hkcdPlanarGeometryPolygonCollection { struct PolygonIdDiscriminant {}; };
@@ -2406,7 +2406,7 @@ void hkArrayBase<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::
 }
 }   // namespace ns_hkArrayBase_append_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f02770
+// @f4 0x141f02770  Havok/common/base/container/freelistarray/hkfreelistarray.inl:48
 namespace ns_hkFreeListArray_clear_hkcdPlanarSolid_0 {
 // src: reasoned from the slab allocation fast path
 struct hkStackAllocatorAccess : hkLifoAllocator
@@ -2544,7 +2544,7 @@ void hkFreeListArray<hkcdPlanarSolid::ArraySlot,
 }
 }   // namespace ns_hkFreeListArray_clear_hkcdPlanarSolid_0
 
-// @f4 0x141f028c0
+// @f4 0x141f028c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ArraySlot {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2572,7 +2572,7 @@ void hkArrayBase_clearAndDeallocate_hkcdPlanarSolid(ValueBuffer* buffer, hkMemor
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_ArraySlot
 
-// @f4 0x141f02920
+// @f4 0x141f02920  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f02920)
 
@@ -2607,7 +2607,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkcdConvexCellsCollection
 
-// @f4 0x141f02980
+// @f4 0x141f02980  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f02980)
 
@@ -2642,7 +2642,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f029e0
+// @f4 0x141f029e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_VPolygonCollectionBase {
 // Havok's memory allocator interface.
 class hkMemoryAllocator {
@@ -2706,7 +2706,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_clearAndDeallocate_VPolygonCollectionBase
 
-// @f4 0x141f02a40
+// @f4 0x141f02a40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_268435455_hkcdPlanarGeometryPrimitives_PlaneIdDiscriminant {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f02a40)
 
@@ -2741,7 +2741,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_268435455_hkcdPlanarGeometryPrimitives_PlaneIdDiscriminant
 
-// @f4 0x141f02aa0
+// @f4 0x141f02aa0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clearAndDeallocate {
 // src: PC_PDB_2019 0x141f02aa0
 class hkMemoryAllocator
@@ -2795,7 +2795,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkcdPlanarCsgOperand::GeomSource>;
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clearAndDeallocate
 
-// @f4 0x141f02b30
+// @f4 0x141f02b30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2823,7 +2823,7 @@ void hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate(ValueBuffer* buffer,
 }
 }   // namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate
 
-// @f4 0x141f02b90
+// @f4 0x141f02b90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 // src: PC_PDB_2019 0x141571400 (twin 0x141f02b90)
 
@@ -2870,7 +2870,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f02c60
+// @f4 0x141f02c60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -2929,7 +2929,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clearAndDeallocate
 
-// @f4 0x141f02d30
+// @f4 0x141f02d30  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_ArrayMgr_expandOne {
 struct Entry
 {
@@ -2956,7 +2956,7 @@ Entry* hkArrayBase_hkRefPtr_hkcdPlanarSolid_ArrayMgr_expandOne(Array* array, voi
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_ArrayMgr_expandOne
 
-// @f4 0x141f02d90
+// @f4 0x141f02d90  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefPtr_hkcdConvexCellsCollection_expandOne {
 struct Entry
 {
@@ -2983,7 +2983,7 @@ Entry* hkArrayBase_hkRefPtr_hkcdConvexCellsCollection_expandOne(Array* array, vo
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdConvexCellsCollection_expandOne
 
-// @f4 0x141f02df0
+// @f4 0x141f02df0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarGeometryPolygonCollection_expandOne {
 struct Entry
 {
@@ -3010,7 +3010,7 @@ Entry* hkArrayBase_hkRefPtr_hkcdPlanarGeometryPolygonCollection_expandOne(Array*
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarGeometryPolygonCollection_expandOne
 
-// @f4 0x141f02e50
+// @f4 0x141f02e50  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkcdPlanarGeometryPolygonCollection {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -3207,7 +3207,7 @@ void hkArrayBase<hkHandle<unsigned int, 0x0u, hkcdPlanarGeometryPolygonCollectio
 }
 }   // namespace ns_hkArrayBase_pushBack_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f02ea0
+// @f4 0x141f02ea0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_pushBack {
 // src: PC_PDB_2019 0x141f02ea0 (hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::_pushBack); body follows the Havok hkArrayBase template.
 
@@ -3257,7 +3257,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::_pushBack(hkMemoryAllocator& alloc, const hkcdPlanarCsgOperand::GeomSource& t);
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_pushBack
 
-// @f4 0x141f02f40
+// @f4 0x141f02f40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 struct LocalHashSlot
 {
@@ -3292,7 +3292,7 @@ LocalHashSlot* hkArrayBase_reserve_PolygonIdDiscriminant(LocalHashTable* table, 
 }
 }   // namespace ns_hkArrayBase_reserve_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f02f90
+// @f4 0x141f02f90  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkcdPlanarGeometryPrimitives {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -3324,7 +3324,7 @@ HashSlot* hkArrayBase_reserve_hkcdPlanarGeometryPrimitives(HashTable* table, Has
 }
 }   // namespace ns_hkArrayBase_reserve_hkcdPlanarGeometryPrimitives
 
-// @f4 0x141f02fe0
+// @f4 0x141f02fe0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -3356,7 +3356,7 @@ HashSlot* hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve(HashTable* table, 
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve
 
-// @f4 0x141f03030
+// @f4 0x141f03030  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_reserve {
 struct HashSlot;
 struct HashTable;
@@ -3393,7 +3393,7 @@ LocalHashSlot* hkArrayBase_hkcdOperandImpl_SrcPoly_reserve(LocalHashTable* table
 }
 }   // namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_reserve
 
-// @f4 0x141f03080
+// @f4 0x141f03080  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 struct hkResult {
     int m_enum;
@@ -3427,7 +3427,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_reserve_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f030d0
+// @f4 0x141f030d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_reserve {
 struct HashSlot;
 struct HashTable;
@@ -3464,7 +3464,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkcdPlanarSolid_reserve(LocalHashTable* tabl
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_reserve
 
-// @f4 0x141f03120
+// @f4 0x141f03120  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3499,7 +3499,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_hkHandle_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f03180
+// @f4 0x141f03180  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkcdPlanarGeometryPrimitives {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3534,7 +3534,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_hkcdPlanarGeometryPrimitives
 
-// @f4 0x141f031e0
+// @f4 0x141f031e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3569,7 +3569,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_setSize
 
-// @f4 0x141f03240
+// @f4 0x141f03240  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {
 // src: PC_PDB_2019 0x1417607b0 (twin 0x141f03240)
 
@@ -3627,7 +3627,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant
 
-// @f4 0x141f03340
+// @f4 0x141f03340  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -3729,7 +3729,7 @@ public:
 template void hkArrayBase<hkRefPtr<hkcdPlanarSolid> >::_setSize(hkMemoryAllocator& alloc, int n, const hkRefPtr<hkcdPlanarSolid>& fill);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_setSize
 
-// @f4 0x141f03870
+// @f4 0x141f03870  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clear {
 
 namespace hkArrayUtil
@@ -3773,7 +3773,7 @@ namespace hkcdPlanarCsgOperand { struct GeomSource
 template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::clear();
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clear
 
-// @f4 0x141f038d0
+// @f4 0x141f038d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hkcdPlanarGeometryPolygonCollection {
 class hkMemoryAllocator
 {
@@ -3814,7 +3814,7 @@ void hkArrayBase<PolyArray>::clear()
 }
 }   // namespace ns_hkArrayBase_clear_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f03970
+// @f4 0x141f03970  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3867,7 +3867,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clear
 
-// @f4 0x141f03a20
+// @f4 0x141f03a20  Havok/common/base/container/freelistarray/hkfreelistarray.inl:41
 namespace ns_hkFreeListArray_clear_hkcdPlanarSolid_ArraySlot {
 // src: reasoned from the slab allocation fast path
 struct hkStackAllocatorAccess : hkLifoAllocator
@@ -4004,7 +4004,7 @@ void hkFreeListArray<hkcdPlanarSolid::ArraySlot,
 }
 }   // namespace ns_hkFreeListArray_clear_hkcdPlanarSolid_ArraySlot
 
-// @f4 0x141f03b70
+// @f4 0x141f03b70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ArraySlot {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03b70)
 
@@ -4035,7 +4035,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_ArraySlot
 
-// @f4 0x141f03bd0
+// @f4 0x141f03bd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03bd0)
 
@@ -4066,7 +4066,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdConvexCellsCollection
 
-// @f4 0x141f03c30
+// @f4 0x141f03c30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_0_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03c30)
 
@@ -4097,7 +4097,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_0_hkcdPlanarCsgOperand
 
-// @f4 0x141f03c90
+// @f4 0x141f03c90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_VPolygonCollectionBase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03c90)
 
@@ -4128,7 +4128,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_VPolygonCollectionBase
 
-// @f4 0x141f03cf0
+// @f4 0x141f03cf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_268435455_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03cf0)
 
@@ -4159,7 +4159,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_268435455_hkcdPlanarCsgOperand
 
-// @f4 0x141f03d50
+// @f4 0x141f03d50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkcdPlanarCsgOperand {
 // src: PC_PDB_2019 0x141f03d50
 class hkContainerHeapAllocator
@@ -4216,7 +4216,7 @@ hkArrOuter<T, A>::~hkArrOuter()
 template hkArrOuter<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::~hkArrOuter();
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdPlanarCsgOperand
 
-// @f4 0x141f03dd0
+// @f4 0x141f03dd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkcdOperandImpl {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f03dd0)
 
@@ -4247,7 +4247,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdOperandImpl
 
-// @f4 0x141f03e30
+// @f4 0x141f03e30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_0_hkcdPlanarCsgOperand_2 {
 // src: PC_PDB_2019 0x141572400 (twin 0x141f03e30)
 
@@ -4294,7 +4294,7 @@ hkArray::~hkArray() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_0_hkcdPlanarCsgOperand_2
 
-// @f4 0x141f03ef0
+// @f4 0x141f03ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkcdPlanarSolid {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -4379,7 +4379,7 @@ void hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::clearAndDeall
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkcdPlanarSolid
 
-// @f4 0x141f04080
+// @f4 0x141f04080  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkcdPlanarSolid {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -4470,7 +4470,7 @@ T& hkArray<T, Allocator>::expandOne()
 template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_hkcdPlanarSolid
 
-// @f4 0x141f040e0
+// @f4 0x141f040e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkRefPtr_hkcdConvexCellsCollection {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -4561,7 +4561,7 @@ T& hkArray<T, Allocator>::expandOne()
 template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_hkRefPtr_hkcdConvexCellsCollection
 
-// @f4 0x141f04140
+// @f4 0x141f04140  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkcdPlanarGeometryPolygonCollection {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -4652,7 +4652,7 @@ T& hkArray<T, Allocator>::expandOne()
 template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f04500
+// @f4 0x141f04500  Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollectionmanager.inl:23
 namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdPlanarSolid {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall
@@ -4745,7 +4745,7 @@ void CollectionManager<hkcdPlanarSolid::ArrayMgr>::getUnusedCollection(
 } // namespace hkcdPlanarGeometryPrimitives
 }   // namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdPlanarSolid
 
-// @f4 0x141f04b10
+// @f4 0x141f04b10  Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollectionmanager.inl:23
 #pragma push_macro("NOMINMAX")
 #pragma push_macro("WIN32_LEAN_AND_MEAN")
 namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdPlanarGeometryPolygonCollection {
@@ -4845,7 +4845,7 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
 #pragma pop_macro("NOMINMAX")
 #pragma pop_macro("WIN32_LEAN_AND_MEAN")
 
-// @f4 0x141f04df0
+// @f4 0x141f04df0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:65
 namespace ns_hkcdOperandImpl_SrcPoly_less {
 struct SrcPoly { unsigned char unknown[4]; unsigned key; };
 
@@ -4855,7 +4855,7 @@ bool hkcdOperandImpl_SrcPoly_less(const SrcPoly* pa, const SrcPoly* pb)
 }
 }   // namespace ns_hkcdOperandImpl_SrcPoly_less
 
-// @f4 0x141f04e00
+// @f4 0x141f04e00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection {
 // src: PC_PDB_2019 0x141f04e00
 class hkMemoryAllocator;
@@ -4887,7 +4887,7 @@ void hkArray<hkHandle<unsigned int, 0u, hkcdPlanarGeometryPolygonCollection::Pol
 }
 }   // namespace ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141f04e50
+// @f4 0x141f04e50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdPlanarCsgOperand {
 class hkMemoryAllocator
 {
@@ -4943,7 +4943,7 @@ void hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator>::pushBa
 }
 }   // namespace ns_hkArray_pushBack_hkcdPlanarCsgOperand
 
-// @f4 0x141f04ef0
+// @f4 0x141f04ef0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.inl:118
 namespace ns_hkcdPlanarCsgOperand_removeGeometrySources {
 class hkMemoryAllocator {
 public:
@@ -4997,7 +4997,7 @@ void hkcdPlanarCsgOperand::removeGeometrySources()
 }
 }   // namespace ns_hkcdPlanarCsgOperand_removeGeometrySources
 
-// @f4 0x141f05130
+// @f4 0x141f05130  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5019,7 +5019,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarSolid_ArrayMgr_setAndDontIncrementRefCount
 
-// @f4 0x141f051a0
+// @f4 0x141f051a0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdConvexCellsCollection_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5041,7 +5041,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsCollection_setAndDontIncrementRefCount
 
-// @f4 0x141f05210
+// @f4 0x141f05210  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdConvexCellsTree3D_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5063,7 +5063,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdConvexCellsTree3D_setAndDontIncrementRefCount
 
-// @f4 0x141f05280
+// @f4 0x141f05280  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdPlanarCsgOperand_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5085,7 +5085,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarCsgOperand_setAndDontIncrementRefCount
 
-// @f4 0x141f052f0
+// @f4 0x141f052f0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdPlanarGeometry_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5107,7 +5107,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometry_setAndDontIncrementRefCount
 
-// @f4 0x141f05360
+// @f4 0x141f05360  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5129,7 +5129,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometryPolygonCollection_setAndDontIncrementRefCount
 
-// @f4 0x141f053d0
+// @f4 0x141f053d0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkcdPlanarSolid_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -5151,7 +5151,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarSolid_setAndDontIncrementRefCount
 
-// @f4 0x141f05440
+// @f4 0x141f05440  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.inl:46
 namespace ns_hkcdPlanarCsgOperand_setDanglingGeometry {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -5175,7 +5175,7 @@ void hkcdPlanarCsgOperand::setDanglingGeometry(hkcdPlanarGeometry* geom)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setDanglingGeometry
 
-// @f4 0x141f054d0
+// @f4 0x141f054d0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.inl:27
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -5197,7 +5197,7 @@ void hkcdPlanarCsgOperand::setGeometry(hkcdPlanarGeometry* geom)
     m_geometry = geom;
 }
 
-// @f4 0x141f05580
+// @f4 0x141f05580  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.inl:89
 namespace ns_hkcdPlanarCsgOperand_setRegions {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -5228,7 +5228,7 @@ void hkcdPlanarCsgOperand::setRegions(hkcdConvexCellsTree3D* regions)
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setRegions
 
-// @f4 0x141f05610
+// @f4 0x141f05610  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkHandle_uint_0_hkcdPlanarCsgOperand {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -5260,7 +5260,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_hkHandle_uint_0_hkcdPlanarCsgOperand
 
-// @f4 0x141f05670
+// @f4 0x141f05670  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_PlaneIdDiscriminant {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -5292,7 +5292,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_PlaneIdDiscriminant
 
-// @f4 0x141f056d0
+// @f4 0x141f056d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -5324,7 +5324,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_setSize
 
-// @f4 0x141f059a0
+// @f4 0x141f059a0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.inl:68
 namespace ns_hkcdPlanarCsgOperand_setSolid {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;

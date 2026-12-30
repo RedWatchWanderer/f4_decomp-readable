@@ -7,7 +7,7 @@
 #include "shared/hkTypeInfo.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de26e0
+// @f4 0x141de26e0  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:128
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbEventDrivenModifier(void* apThis)
 		hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de2700
+// @f4 0x141de2700  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:134
 namespace ns_cleanupLoadedObjecthkbEventDrivenModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbEventDrivenModifier(hkbEventDrivenModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventDrivenModifier
 
-// @f4 0x141de2710
+// @f4 0x141de2710  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:138
 namespace ns_getVtablehkbEventDrivenModifier {
 
 struct hkbEventDrivenModifier
@@ -66,7 +66,7 @@ void* getVtablehkbEventDrivenModifier()
 }
 }   // namespace ns_getVtablehkbEventDrivenModifier
 
-// @f4 0x142afbad0
+// @f4 0x142afbad0  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:118
 extern unsigned char hkbEventDrivenModifier_Members[];
 extern unsigned char hkbEventDrivenModifier_Default[];
 extern unsigned char hkbEventDrivenModifierClass[];
@@ -79,7 +79,7 @@ void init_hkbEventDrivenModifierClass()
     hkClass_ctor(hkbEventDrivenModifierClass, "hkbEventDrivenModifier", hkbModifierWrapperClass, 112, 0, 0, 0, 0, hkbEventDrivenModifier_Members, 4, hkbEventDrivenModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afbb40
+// @f4 0x142afbb40  Havok/behavior/behavior/classes/reflections/hkbEventDrivenModifierReflection.cpp:160
 extern hkTypeInfo hkbEventDrivenModifierTypeInfo;
 const void* getVtablehkbEventDrivenModifier();
 void finishLoadedObjecthkbEventDrivenModifier(void* object, int finishing);

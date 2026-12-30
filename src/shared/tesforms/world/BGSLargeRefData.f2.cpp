@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <math.h>
 
-// @f4 0x140374f70
+// @f4 0x140374f70  shared/tesforms/world/BGSLargeRefData.cpp:455
 // src: PC_PDB_2019 0x140374f70
 
 extern SettingT<GameSettingCollection> fLargeRefMinSize;

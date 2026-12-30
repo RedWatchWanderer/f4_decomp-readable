@@ -11,7 +11,7 @@
 #include <stdio.h>
 #include "Setting.h"
 
-// @f4 0x1400462d0
+// @f4 0x1400462d0  shared/fileio/BGSPluginsFile.cpp:36
 namespace ns_PluginsFile_GetPluginsFileAndPath {
 // A fixed string buffer with inline storage: the data pointer refers to the
 // inline array once the buffer has been grown.  src: FormatFixedString260
@@ -44,7 +44,7 @@ void* PluginsFile_GetPluginsFileAndPath(void* self)
 }
 }   // namespace ns_PluginsFile_GetPluginsFileAndPath
 
-// @f4 0x140046330
+// @f4 0x140046330  shared/fileio/BGSPluginsFile.cpp:50
 namespace ns_PluginsFile_WriteOut {
 // FixedLengthMemoryManagementPol<char, LEN>  // src: PDB 1.10.155
 template <int LEN>
@@ -215,7 +215,7 @@ namespace PluginsFile
 }
 }   // namespace ns_PluginsFile_WriteOut
 
-// @f4 0x1400467d0
+// @f4 0x1400467d0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSFixedString_BSTArrayHeapAllocator {
 struct SearchContext {
     void** items;         // +0x00
@@ -244,7 +244,7 @@ int32_t AddUnique_BSFixedString_BSTArrayHeapAllocator(SearchContext* arArray, vo
 }
 }   // namespace ns_AddUnique_BSFixedString_BSTArrayHeapAllocator
 
-// @f4 0x140046830
+// @f4 0x140046830  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFixedString {
 // A fixed string handle: one pointer to the interned string data.
 class BSFixedString {
@@ -275,7 +275,7 @@ void BSTArray_ConstructItems_BSFixedString(FixedStringArray* array, uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString
 
-// @f4 0x140046880
+// @f4 0x140046880  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFixedString_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -296,7 +296,7 @@ int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& arVal
 }
 }   // namespace ns_Find_BSFixedString_ArrayEqualFunctor
 
-// @f4 0x1400468d0
+// @f4 0x1400468d0  bscore/bstarrayalg.h:220
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -314,7 +314,7 @@ int32_t Find_BSFixedString_BSTArrayHeapAllocator_BSFixedString(PointerArray* arr
     return index;
 }
 
-// @f4 0x140046930
+// @f4 0x140046930  bsmain/Setting.h:992
 namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile {
 extern "C" {
     extern void* SettingT_INISettingCollection_vftable[];
@@ -349,7 +349,7 @@ Setting::Setting(void* apID, void* apString)
 }
 }   // namespace ns_SettingT_INISettingCollection_ctor_BGSPluginsFile
 
-// @f4 0x140046a20
+// @f4 0x140046a20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile {
 struct BSFixedString
 {
@@ -397,7 +397,7 @@ uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringA
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile
 
-// @f4 0x140046aa0
+// @f4 0x140046aa0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_AddUninitialized {
 struct BSFixedString;  // BSFixedString
 
@@ -415,7 +415,7 @@ uint32_t BSFixedStringArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140046b00
+// @f4 0x140046b00  bssystem/BSSystemFile.h:141
 extern "C" uint32_t BSSystemFile_DoFlush();
 
 void BSSystemFile_Flush(uint32_t* self)
@@ -424,7 +424,7 @@ void BSSystemFile_Flush(uint32_t* self)
     *self = (*self & 0x80000000u) | v;
 }
 
-// @f4 0x140046b70
+// @f4 0x140046b70  bscore/bsstring.h:813
 class FixedStringBuffer260;
 int BSStringT_char_260_FixedLengthMemoryManagementPol_VSPrintF(FixedStringBuffer260* output, const char* format, va_list args);
 
@@ -438,7 +438,7 @@ int FormatFixedString260(FixedStringBuffer260* output, const char* format, ...)
     return length;
 }
 
-// @f4 0x140046bc0
+// @f4 0x140046bc0  bscore/bsstring.h:779
 struct BSString {
     uint8_t inlineBuf[0x108];
     char* data;
@@ -486,7 +486,7 @@ int BSString::Format(char* fmt, va_list args) {
     return r;
 }
 
-// @f4 0x140046cf0
+// @f4 0x140046cf0  bssystem/BSSystemFile.h:129
 extern "C" uint32_t BSSystemFile_DoWrite();
 
     struct BSSystemFile { uint32_t v;
@@ -500,7 +500,7 @@ void BSSystemFile::Write()
     v |= r;
 }
 
-// @f4 0x1429a2790
+// @f4 0x1429a2790  shared/fileio/BGSPluginsFile.cpp:28
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

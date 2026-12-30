@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141c72120
+// @f4 0x141c72120  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:73
 struct Object {
     void* vtable;
 };

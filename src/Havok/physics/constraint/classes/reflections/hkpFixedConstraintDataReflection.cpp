@@ -2,17 +2,17 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df2020
+// @f4 0x141df2020  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:75
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpFixedConstraintDataAtoms() {
 }
 
-// @f4 0x141df2030
+// @f4 0x141df2030  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:81
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpFixedConstraintDataAtoms() {
 }
 
-// @f4 0x141df2040
+// @f4 0x141df2040  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:129
 extern uint8_t hkpFixedConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkpFixedConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141df2070
+// @f4 0x141df2070  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:135
 namespace ns_cleanupLoadedObjecthkpFixedConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkpFixedConstraintData(hkpFixedConstraintData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpFixedConstraintData
 
-// @f4 0x141df2080
+// @f4 0x141df2080  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:139
 namespace ns_getVtablehkpFixedConstraintData {
 // src: PC_PDB_2019 0x141df2080
 
@@ -76,7 +76,7 @@ const void* getVtablehkpFixedConstraintData()
 }
 }   // namespace ns_getVtablehkpFixedConstraintData
 
-// @f4 0x141df20d0
+// @f4 0x141df20d0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.h:72
 namespace ns_hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag {
 struct hkpFixedConstraintData;
 
@@ -96,7 +96,7 @@ void* hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag(hkpFixedConstraintDat
 }
 }   // namespace ns_hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142b082d0
+// @f4 0x142b082d0  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:65
 extern unsigned char hkpFixedConstraintData_AtomsClass_Members[];
 extern unsigned char hkpFixedConstraintDataAtomsClass[];
 
@@ -107,7 +107,7 @@ void init_hkpFixedConstraintDataAtomsClass()
     hkClass_ctor(hkpFixedConstraintDataAtomsClass, "hkpFixedConstraintDataAtoms", 0, 192, 0, 0, 0, 0, hkpFixedConstraintData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08330
+// @f4 0x142b08330  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:119
 extern unsigned char hkpFixedConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpFixedConstraintDataClass[];
@@ -119,7 +119,7 @@ void init_hkpFixedConstraintDataClass()
     hkClass_ctor(hkpFixedConstraintDataClass, "hkpFixedConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpFixedConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b083a0
+// @f4 0x142b083a0  Havok/physics/constraint/classes/reflections/hkpFixedConstraintDataReflection.cpp:161
 namespace ns_init_hkpFixedConstraintDataTypeInfo {
 // Havok's description of a serializable class.  src: Havok SDK naming (reasoned from the fields this code fills)
 struct hkTypeInfo {

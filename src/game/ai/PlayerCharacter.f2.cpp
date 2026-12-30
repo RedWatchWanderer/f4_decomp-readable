@@ -42,7 +42,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140e9ea70
+// @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
 // addr: 0x140e9ea70
 // src: PC_PDB_2019 0x140e9ea70
@@ -110,7 +110,7 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
 }
 }   // namespace ns_PlayerCharacter_UpdateISM
 
-// @f4 0x140ea1ca0
+// @f4 0x140ea1ca0  game/ai/PlayerCharacter.cpp:6557
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
@@ -147,7 +147,7 @@ extern "C" bool PlayerCharacter_UpdateLevel(Cls* self)
     return result;
 }
 
-// @f4 0x140ea2360
+// @f4 0x140ea2360  game/ai/PlayerCharacter.cpp:11457
 #pragma push_macro("F4_PSLOT")
 #pragma push_macro("F4_SSLOT")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -333,7 +333,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
 #pragma pop_macro("F4_SSLOT")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140ea28c0
+// @f4 0x140ea28c0  game/ai/PlayerCharacter.cpp:11551
 namespace ns_PlayerCharacter_GetDialogueViewingOffsetAngle {
 
 class TESObjectREFR {
@@ -400,7 +400,7 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
 }
 }   // namespace ns_PlayerCharacter_GetDialogueViewingOffsetAngle
 
-// @f4 0x140ea6af0
+// @f4 0x140ea6af0  game/ai/PlayerCharacter.cpp:7863
 namespace ns_PlayerCharacter_GetHeading {
 extern "C" float Actor_GetHeading(void* self);
 extern "C" float fmodf_2(float x, float y);
@@ -423,7 +423,7 @@ extern "C" float PlayerCharacter_GetHeading(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_GetHeading
 
-// @f4 0x140eb0260
+// @f4 0x140eb0260  game/ai/PlayerCharacter.cpp:10074
 namespace ns_PlayerCharacter_ModGrabUserRotation {
 extern "C" float fmodf_2(float x, float y);
 extern "C" float DEG_360_PlayerCharacter;
@@ -445,7 +445,7 @@ extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8
 }
 }   // namespace ns_PlayerCharacter_ModGrabUserRotation
 
-// @f4 0x140eb1cd0
+// @f4 0x140eb1cd0  game/ai/PlayerCharacter.cpp:10890
 namespace ns_PlayerCharacter_ModStealWarning {
 class PlayerCharacter;
 extern float real_bf800000;
@@ -461,7 +461,7 @@ void PlayerCharacter_ModStealWarning(void *object) {
 }
 }   // namespace ns_PlayerCharacter_ModStealWarning
 
-// @f4 0x140eb1d00
+// @f4 0x140eb1d00  game/ai/PlayerCharacter.cpp:10898
 extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
@@ -479,7 +479,7 @@ float PlayerCharacter_ModPickPocketWarning(uint64_t self)
     }
 }
 
-// @f4 0x140eb1d30
+// @f4 0x140eb1d30  game/ai/PlayerCharacter.cpp:10905
 extern "C" {
     extern float AITimer_fTimer;
 }
@@ -501,7 +501,7 @@ extern "C" bool PlayerCharacter_QWarnToLeave(Target* self)
     return true;
 }
 
-// @f4 0x140eb1e40
+// @f4 0x140eb1e40  game/ai/PlayerCharacter.cpp:10969
 namespace ns_PlayerCharacter_IsStandingOnFurniture {
 class Actor;
 class PlayerCharacter;
@@ -587,7 +587,7 @@ bool PlayerCharacter::IsStandingOnFurniture()
 }
 }   // namespace ns_PlayerCharacter_IsStandingOnFurniture
 
-// @f4 0x140eb2ea0
+// @f4 0x140eb2ea0  game/ai/PlayerCharacter.cpp:3751
 namespace ns_PlayerCharacter_ShowStealthMeter {
 class Actor;
 class ActorValueInfo;
@@ -718,7 +718,7 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
 }
 }   // namespace ns_PlayerCharacter_ShowStealthMeter
 
-// @f4 0x140eb33d0
+// @f4 0x140eb33d0  game/ai/PlayerCharacter.cpp:10701
 namespace ns_PlayerCharacter_GetTimerforAction {
 extern float real_bf800000;
 
@@ -746,7 +746,7 @@ float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t aeAction) const
 }
 }   // namespace ns_PlayerCharacter_GetTimerforAction
 
-// @f4 0x140eb3850
+// @f4 0x140eb3850  game/ai/PlayerCharacter.cpp:12034
 namespace ns_PlayerCharacter_UpdateLowHealthIMod {
 class PlayerCharacter;
 extern uint8_t bLowHealthIModEnabled_uValue_str;
@@ -768,7 +768,7 @@ bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float afHealth
 }
 }   // namespace ns_PlayerCharacter_UpdateLowHealthIMod
 
-// @f4 0x140eb71f0
+// @f4 0x140eb71f0  game/ai/PlayerCharacter.cpp:14007
 namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate {
 extern float fActivatePickLength_G_uValue_str;
 
@@ -818,7 +818,7 @@ bool PlayerCharacter::CloseEnoughForPlayerToActivate(const TESObjectREFR* apRef)
 }
 }   // namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate
 
-// @f4 0x140eb91e0
+// @f4 0x140eb91e0  game/ai/PlayerCharacter.cpp:15548
 namespace ns_PlayerCharacter_UpdateDialogueMenuFOV {
 
 class PlayerCamera {
@@ -995,7 +995,7 @@ bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
 }
 }   // namespace ns_PlayerCharacter_UpdateDialogueMenuFOV
 
-// @f4 0x140eba310
+// @f4 0x140eba310  game/ai/PlayerCharacter.cpp:16450
 namespace ns_PlayerCharacter_SetVATSCriticalCharge {
 // src: PC_PDB_2019 0x140eba310
 
@@ -1027,7 +1027,7 @@ void PlayerCharacter::SetVATSCriticalCharge(float afCharge)
 }
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCharge
 
-// @f4 0x140eba430
+// @f4 0x140eba430  game/ai/PlayerCharacter.cpp:16620
 extern "C" {
 extern int iTerminalLockoutTime_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -1059,7 +1059,7 @@ void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
     BSTArray_Add_PlayerCharacter(&entity->unkdb0, &value, result);
 }
 
-// @f4 0x140ebd2f0
+// @f4 0x140ebd2f0  game/ai/PlayerCharacter.cpp:12066
 // src: PC_PDB_2019 0x140ebd2f0 (declaration types; members are read and written at byte offsets)
 
 extern float real_3fc00000;
@@ -1269,7 +1269,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     }
 }
 
-// @f4 0x140ebdf00
+// @f4 0x140ebdf00  game/ai/PlayerCharacter.cpp:14189
 namespace ns_PlayerCharacter_UpdateNearbyMapMarkers {
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
@@ -1516,7 +1516,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
 }
 }   // namespace ns_PlayerCharacter_UpdateNearbyMapMarkers
 
-// @f4 0x140ec07c0
+// @f4 0x140ec07c0  game/ai/PlayerCharacter.cpp:13760
 namespace ns_PlayerCharacter_UpdateControllerSprint {
 extern "C" long _InterlockedDecrement(volatile long*);
 
@@ -1711,7 +1711,7 @@ void PlayerCharacter::UpdateControllerSprint()
 }
 }   // namespace ns_PlayerCharacter_UpdateControllerSprint
 
-// @f4 0x140ec1700
+// @f4 0x140ec1700  game/ai/PlayerCharacter.cpp:15745
 namespace ns_PlayerCharacter_FilterControllerOutput {
 struct __declspec(align(16)) MovementData
 {
@@ -1903,7 +1903,7 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
 }
 }   // namespace ns_PlayerCharacter_FilterControllerOutput
 
-// @f4 0x140ec1b40
+// @f4 0x140ec1b40  game/ai/PlayerCharacter.cpp:15829
 namespace ns_PlayerCharacter_DampenInput {
 class TESRace;
 class MenuOpenCloseEvent;
@@ -2273,7 +2273,7 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
 }
 }   // namespace ns_PlayerCharacter_DampenInput
 
-// @f4 0x140ec69e0
+// @f4 0x140ec69e0  game/ai/PlayerCharacter.cpp:11985
 namespace ns_FireLowHealthIMod {
 // src: PC_PDB_2019 0x140ec69e0
 
@@ -2343,7 +2343,7 @@ void FireLowHealthIMod(float afHealthPct)
 }
 }   // namespace ns_FireLowHealthIMod
 
-// @f4 0x140ec70e0
+// @f4 0x140ec70e0  game/ai/PlayerCharacter.cpp:15387
 namespace ns_HandleShowTutorialMenu {
 // src: PC_PDB_2019 0x140ec70e0 (`anonymous namespace'::HandleShowTutorialMenu, Game/AI/PlayerCharacter.cpp)
 
@@ -2393,7 +2393,7 @@ bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, fl
 }
 }   // namespace ns_HandleShowTutorialMenu
 
-// @f4 0x140ec71e0
+// @f4 0x140ec71e0  game/ai/PlayerCharacter.cpp:15945
 
 extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
     float g = self->g;
@@ -2405,7 +2405,7 @@ extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
     self->b = (b - lum) * sat + lum;
 }
 
-// @f4 0x140ec72e0
+// @f4 0x140ec72e0  game/ai/PlayerCharacter.cpp:15964
 namespace ns_PlayerCharacter_lambda_81515686_operator_call {
 extern SettingT<INISettingCollection> strPipboyScreenGlowEffect;
 extern SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh;
@@ -2528,7 +2528,7 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
 }
 }   // namespace ns_PlayerCharacter_lambda_81515686_operator_call
 
-// @f4 0x140ec7590
+// @f4 0x140ec7590  game/ai/PlayerCharacter.cpp:16852
 namespace ns_PerkUtilities_CheckComponentRadarDistance {
 struct TESObjectREFR
 {
@@ -2584,7 +2584,7 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
 }
 }   // namespace ns_PerkUtilities_CheckComponentRadarDistance
 
-// @f4 0x140ec9100
+// @f4 0x140ec9100  shared/fileio/TES.h:712
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_lambda_09d1b657_operator_call {
@@ -2635,7 +2635,7 @@ int lambda_09d1b6570448e4977e391e4cdb580d88::operator()(TESObjectCELL* arCell) c
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140ecefb0
+// @f4 0x140ecefb0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_81515686 {
 extern SettingT<INIPrefSettingCollection> fPipboyEffectColorR;
 extern SettingT<INIPrefSettingCollection> fPipboyEffectColorG;

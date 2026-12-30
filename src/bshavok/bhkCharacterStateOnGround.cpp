@@ -9,7 +9,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 
-// @f4 0x141e15860
+// @f4 0x141e15860  bshavok/bhkCharacterStateOnGround.cpp:21
 struct Object
 {
 	void** pVtable;
@@ -27,7 +27,7 @@ Object* bhkCharacterStateOnGround_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141e15880
+// @f4 0x141e15880  bshavok/bhkCharacterStateOnGround.cpp:25
 class bhkCharacterStateOnGround;
 
 int bhkCharacterStateOnGround_getType(const bhkCharacterStateOnGround*)
@@ -55,7 +55,7 @@ void* DeletebhkCharacterStateOnGround(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x142b14800
+// @f4 0x142b14800  bshavok/bhkCharacterStateOnGround.cpp:32
 namespace ns_init_bUseUnsupportedCastS {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -84,7 +84,7 @@ void RegisterStaticEntry()
 }
 }   // namespace ns_init_bUseUnsupportedCastS
 
-// @f4 0x142b14860
+// @f4 0x142b14860  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterStateOnGround;
 extern float fBS2HkScaleSC_bhkCharacterStateOnGround;
 
@@ -94,7 +94,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateOnGround()
     fBS2HkScaleSC_bhkCharacterStateOnGround = 1.0f / fHk2BSScaleSC_bhkCharacterStateOnGround;
 }
 
-// @f4 0x142b14960
+// @f4 0x142b14960  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterStateOnGround;
 extern float vBS2HkScaleSC_bhkCharacterStateOnGround; // three consecutive floats (a vector)
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateOnGround;

@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hclTransformSetUsage.h"
 
-// @f4 0x141f80260
+// @f4 0x141f80260  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cpp:22
 namespace ns_hclBoneSpaceSkinOperator_ctor_hclOperatorType {
 extern "C" void* hclOperator_vftable;
 extern "C" void hkStringPtr_ctor_char(void* self, const char* s);
@@ -63,7 +63,7 @@ hclBoneSpaceSkinOperator::hclBoneSpaceSkinOperator(int type)
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_ctor_hclOperatorType
 
-// @f4 0x141f80330
+// @f4 0x141f80330  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cpp:27
 namespace ns_hclBoneSpaceSkinOperator_dtor {
 
 class hkMemoryAllocator {
@@ -137,7 +137,7 @@ hclBoneSpaceSkinOperator::~hclBoneSpaceSkinOperator() throw()
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_dtor
 
-// @f4 0x141f803c0
+// @f4 0x141f803c0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cpp:32
 namespace ns_hclBoneSpaceSkinOperator_getTransformSetUsage {
 // src: RTTI (hclBoneSpaceSkinOperator) and Havok Cloth's operator shape. Virtual slot 8: registers which transforms
 // of the transform set (+0x34) the operator reads: each listed bone index when the subset (+0x20) is non-empty,

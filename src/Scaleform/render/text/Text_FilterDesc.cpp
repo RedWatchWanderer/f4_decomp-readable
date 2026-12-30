@@ -5,7 +5,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x1423e59f0
+// @f4 0x1423e59f0  Scaleform/render/text/Text_FilterDesc.cpp:45
 namespace ns_Scaleform_Render_Text_TextFilter_LoadFilterDesc {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_FilterDesc.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -307,7 +307,7 @@ void TextFilter::LoadFilterDesc(const Filter* filter)
 }}}
 }   // namespace ns_Scaleform_Render_Text_TextFilter_LoadFilterDesc
 
-// @f4 0x1423e5af0
+// @f4 0x1423e5af0  Scaleform/render/text/Text_FilterDesc.cpp:24
 namespace ns_Scaleform_Render_Text_TextFilter_SetDefaultShadow {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_FilterDesc.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -517,7 +517,7 @@ void TextFilter::SetDefaultShadow()
 }}}
 }   // namespace ns_Scaleform_Render_Text_TextFilter_SetDefaultShadow
 
-// @f4 0x1423e5b80
+// @f4 0x1423e5b80  Scaleform/render/text/Text_FilterDesc.h:57
 struct Offset2
 {
     float x;

@@ -158,7 +158,7 @@ void* SwfShapeCharacterDef::Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_d
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor
 
-// @f4 0x142319ce0
+// @f4 0x142319ce0  Scaleform/gfx/GFx_ShapeSwf.cpp:1471
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_BindResourcesInStyles {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -693,7 +693,7 @@ void    ConstShapeWithStyles::BindResourcesInStyles(const GFx::ResourceBinding& 
 }}
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_BindResourcesInStyles
 
-// @f4 0x14231bfb0
+// @f4 0x14231bfb0  Scaleform/gfx/GFx_ShapeSwf.cpp:333
 namespace ns_Scaleform_GFx_StrokeStyleSwfReader_Read {
 // src: PC_PDB_2019 0x14231bfb0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; helper names)
@@ -979,7 +979,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_StrokeStyleSwfReader_Read
 
-// @f4 0x14231dc70
+// @f4 0x14231dc70  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StrokeStyleType_259 {
 namespace Scaleform {
 

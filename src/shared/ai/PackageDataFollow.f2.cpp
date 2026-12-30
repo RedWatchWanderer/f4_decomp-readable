@@ -4,7 +4,7 @@
 #include "types/PackageLocation.h"
 #include "types/TESFollowPackageData.h"
 
-// @f4 0x140723660
+// @f4 0x140723660  shared/ai/PackageDataFollow.cpp:76
 // src: PC_PDB_2019 0x140723660
 
 extern unsigned char TESFollowPackageData_RTTI_Type_Descriptor[];

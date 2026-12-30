@@ -23,7 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 
-// @f4 0x141c8d6b0
+// @f4 0x141c8d6b0  bsmain/BSModelDB.cpp:41
 namespace ns_BSModelDB_NameContext_ctor {
 extern "C" {
     void* BSResource_PrepareName(void* param1, uint32_t param2, const char* param3, const char* param4);
@@ -75,13 +75,13 @@ TargetObject* BSModelDB_NameContext_ctor(TargetObject* self, void* apNameText) {
 }
 }   // namespace ns_BSModelDB_NameContext_ctor
 
-// @f4 0x141c8d6f0
+// @f4 0x141c8d6f0  bsmain/BSModelDB.cpp:43
 // Does nothing (an empty override or callback).
 void BSModelDB_NameContext_dtor()
 {
 }
 
-// @f4 0x141c8dbf0
+// @f4 0x141c8dbf0  bsmain/BSModelDB.cpp:260
 class Counted {
 public:
     virtual void Slot00();
@@ -101,7 +101,7 @@ void BSModelDB_DBTraits_Destroy(Counted** pointer)
     }
 }
 
-// @f4 0x141c8dc20
+// @f4 0x141c8dc20  bsmain/BSModelDB.cpp:255
 namespace ns_BSModelDB_DBTraits_IsReleasable {
 struct Object;
 struct Object2;
@@ -129,7 +129,7 @@ bool BSModelDB_DBTraits_IsReleasable(void* apArg1, Object* arspNode)
 }
 }   // namespace ns_BSModelDB_DBTraits_IsReleasable
 
-// @f4 0x141c8dc60
+// @f4 0x141c8dc60  bsmain/BSModelDB.cpp:108
 namespace ns_BSModelDB_BSModelProcessor_dtor {
 struct Object;
 
@@ -148,7 +148,7 @@ void BSModelDB_BSModelProcessor_dtor(Object* apThis)
 }
 }   // namespace ns_BSModelDB_BSModelProcessor_dtor
 
-// @f4 0x141c8dc80
+// @f4 0x141c8dc80  bsmain/BSModelDB.cpp:115
 struct Arg4;
 
 struct Arg4
@@ -162,7 +162,7 @@ Arg4* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, void*, Arg4* ap
 	return apArg4;
 }
 
-// @f4 0x141c8dca0
+// @f4 0x141c8dca0  bsmain/BSModelDB.cpp:283
 namespace ns_BSModelDB_InitSDM {
 extern "C" void BSResource_GetLocationRoot(void* self, int32_t value);
 extern "C" void* BSResource_EntryDB_BSModelDB_DBTraits_ctor(void* self);
@@ -186,7 +186,7 @@ extern "C" void BSModelDB_InitSDM()
 }
 }   // namespace ns_BSModelDB_InitSDM
 
-// @f4 0x141c8dd00
+// @f4 0x141c8dd00  bsmain/BSModelDB.cpp:293
 namespace ns_BSModelDB_KillSDM {
 class NiNode;
 
@@ -337,7 +337,7 @@ void BSModelDB::KillSDM()
 }
 }   // namespace ns_BSModelDB_KillSDM
 
-// @f4 0x141c8de20
+// @f4 0x141c8de20  bsmain/BSModelDB.cpp:360
 namespace ns_BSModelDB_Request {
 // src: PC_PDB_2019
 class NiNode;
@@ -508,7 +508,7 @@ namespace BSModelDB
 }
 }   // namespace ns_BSModelDB_Request
 
-// @f4 0x141c8e0c0
+// @f4 0x141c8e0c0  bsmain/BSModelDB.cpp:473
 namespace ns_BSModelDB_Demand {
 
 
@@ -661,7 +661,7 @@ namespace BSModelDB
 }
 }   // namespace ns_BSModelDB_Demand
 
-// @f4 0x141c8e190
+// @f4 0x141c8e190  bsmain/BSModelDB.cpp:492
 namespace ns_BSModelDB_GetCached {
 namespace BSResource
 {
@@ -724,7 +724,7 @@ bool BSModelDB_GetCached(const char* apNameText, BSResource::RHandleType& arResu
 }
 }   // namespace ns_BSModelDB_GetCached
 
-// @f4 0x141c8e310
+// @f4 0x141c8e310  bsmain/BSModelDB.cpp:520
 namespace ns_BSModelDB_AddModel {
 namespace BSResource {
 struct EntryBase;
@@ -787,7 +787,7 @@ void BSModelDB_AddModel(const char* apNameText,uint8_t *arModel, uint8_t *arResu
 }
 }   // namespace ns_BSModelDB_AddModel
 
-// @f4 0x141c8e3f0
+// @f4 0x141c8e3f0  bsmain/BSModelDB.cpp:533
 namespace ns_BSModelDB_OutputCache {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BSModelDB[];
 void BSResource_EntryQueue_Push_NiNode(__int64, __int64);
@@ -867,7 +867,7 @@ void BSModelDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 }
 }   // namespace ns_BSModelDB_OutputCache
 
-// @f4 0x141c8e4a0
+// @f4 0x141c8e4a0  bsmain/BSModelDB.cpp:539
 namespace ns_BSModelDB_QueuedHandles_dtor {
 // The queue's vtables (primary, then the lock base's).  src: RTTI BSModelDB::QueuedHandles
 extern void* BSModelDB_QueuedHandles_vftable_QueuedFile[];
@@ -931,7 +931,7 @@ void BSModelDB_QueuedHandles_dtor(QueuedHandles* self)
 }
 }   // namespace ns_BSModelDB_QueuedHandles_dtor
 
-// @f4 0x141c8ea70
+// @f4 0x141c8ea70  bsmain/BSModelDB.cpp:595
 namespace ns_BSModelDB_QueuedHandles_AddRequestList {
 struct PathNode
 {
@@ -969,14 +969,14 @@ void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const PathNo
 }
 }   // namespace ns_BSModelDB_QueuedHandles_AddRequestList
 
-// @f4 0x141c8eb20
+// @f4 0x141c8eb20  bsmain/BSModelDB.cpp:621
 class QueuedActor;
 
 void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 {
 }
 
-// @f4 0x141c8eb30
+// @f4 0x141c8eb30  bsmain/BSModelDB.cpp:628
 struct ModelAnimationHandles {
     char base[0x78];
     unsigned int pendingRequests;
@@ -992,14 +992,14 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
     return true;
 }
 
-// @f4 0x141c8eb60
+// @f4 0x141c8eb60  bsmain/BSModelDB.cpp:100
 // Always false (a trivial override).
 bool BSModelDB_RegisterErrorStream()
 {
     return false;
 }
 
-// @f4 0x141c8eb70
+// @f4 0x141c8eb70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -1014,7 +1014,7 @@ PairB220* BSModelDB_lambda_cd7f0ba8_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x141c8eb90
+// @f4 0x141c8eb90  bsmain/BSModelDB.h:365
 namespace ns_BSModelDB_lambda_cd7f0ba8_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -1033,7 +1033,7 @@ extern "C" bool BSModelDB_lambda_cd7f0ba8_operator_call(void** self, void** arEn
 }
 }   // namespace ns_BSModelDB_lambda_cd7f0ba8_operator_call
 
-// @f4 0x141c8ebd0
+// @f4 0x141c8ebd0  bsmain/BSModelDB.cpp:310
 namespace ns_BSModelDB_Prepare {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1129,7 +1129,7 @@ void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
 }
 }   // namespace ns_BSModelDB_Prepare
 
-// @f4 0x141c8ecd0
+// @f4 0x141c8ecd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSModelDB_lambda_632a5948_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1142,7 +1142,7 @@ bool BSModelDB_lambda_632a5948_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_BSModelDB_lambda_632a5948_operator_call
 
-// @f4 0x141c8ed40
+// @f4 0x141c8ed40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSModelDB_lambda_01b159ed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1162,7 +1162,7 @@ bool BSModelDB_lambda_01b159ed_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BSModelDB_lambda_01b159ed_operator_call
 
-// @f4 0x141c8ed90
+// @f4 0x141c8ed90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSModelDB_lambda_01b159ed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1182,7 +1182,7 @@ bool BSModelDB_lambda_01b159ed_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BSModelDB_lambda_01b159ed_helper_func_cdecl
 
-// @f4 0x141c8ee00
+// @f4 0x141c8ee00  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1193,7 +1193,7 @@ bool BSModelDB_lambda_3089cd02_operator_call(unsigned int* apValue, void** appOb
 	return false;
 }
 
-// @f4 0x141c8eeb0
+// @f4 0x141c8eeb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSModelDB_lambda_1b5e23ef_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1206,7 +1206,7 @@ bool BSModelDB_lambda_1b5e23ef_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSModelDB_lambda_1b5e23ef_operator_call
 
-// @f4 0x141c8eed0
+// @f4 0x141c8eed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSModelDB_lambda_1b5e23ef_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1221,7 +1221,7 @@ bool BSModelDB_lambda_1b5e23ef_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSModelDB_lambda_1b5e23ef_helper_func_cdecl
 
-// @f4 0x141c8ef50
+// @f4 0x141c8ef50  bsresource/BSResourceEntryDB.h:1147
 namespace ns_BSModelDB_lambda_cdbd77e4_operator_call {
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* first, void* second);
 
@@ -1232,7 +1232,7 @@ uint32_t BSModelDB_lambda_cdbd77e4_operator_call(void* self, void* aKey, void* a
 }
 }   // namespace ns_BSModelDB_lambda_cdbd77e4_operator_call
 
-// @f4 0x141c8ef90
+// @f4 0x141c8ef90  bsresource/BSResourceEntryDB.h:1160
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* apA, void* apB);
 void BSModelDB_OutputModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
 
@@ -1242,7 +1242,7 @@ void BSModelDB_lambda_bfaa8ed0_operator_call(void** apThis, void* apA, void* apB
 	BSModelDB_OutputModelInfoFunctor_operator_call(apThis[0], apA, apThis[1]);
 }
 
-// @f4 0x141c8efd0
+// @f4 0x141c8efd0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_5a6cca69 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1454,7 +1454,7 @@ ResourceEntry *Cache::Acquire<lambda_5a6cca6903e991b2f0c042d7dbd7efc4>(
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_5a6cca69
 
-// @f4 0x141c8f420
+// @f4 0x141c8f420  bsresource/BSResourceEntryDB.h:1143
 namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OnShutdownFunctor {
 // src: PC_PDB_2019 0x141c8f420
 //
@@ -1538,7 +1538,7 @@ void HolderA::Release(Entry *aFunctor)
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OnShutdownFunctor
 
-// @f4 0x141c8f4b0
+// @f4 0x141c8f4b0  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_bfaa8ed0 {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -1586,7 +1586,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_bfaa8ed0
 
-// @f4 0x141c8f560
+// @f4 0x141c8f560  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_cdbd77e4 {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -1634,7 +1634,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_cdbd77e4
 
-// @f4 0x141c8f610
+// @f4 0x141c8f610  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0 {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -1696,7 +1696,7 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0
 
-// @f4 0x141c8f700
+// @f4 0x141c8f700  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4 {
 struct StreamedResource {
     char pad00[0xc];
@@ -1744,7 +1744,7 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4
 
-// @f4 0x141c8f7d0
+// @f4 0x141c8f7d0  bsresource/bsresourceentryqueue.h:275
 extern "C" void (__stdcall* const imp_Sleep)(unsigned long milliseconds);
 
 struct QueueEntry {  // src: reasoned name from the intrusive next link
@@ -1812,7 +1812,7 @@ void DrainNextWorkQueue(WorkQueueRing* ring, void** context) {
     }
 }
 
-// @f4 0x141c8f8d0
+// @f4 0x141c8f8d0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed {
 // src: reasoned from the reference count and queued load state.
 struct ModelResource {
@@ -1981,7 +1981,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed
 
-// @f4 0x141c8fa40
+// @f4 0x141c8fa40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948 {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -2038,7 +2038,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948
 
-// @f4 0x141c8fc70
+// @f4 0x141c8fc70  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint {
 void BSResource_EntryBase_ctor_uint(void*);
 
@@ -2061,7 +2061,7 @@ void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint
 
-// @f4 0x141c8fcd0
+// @f4 0x141c8fcd0  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BSModelDB(void* p);
@@ -2097,7 +2097,7 @@ Derived::Derived() {
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_ctor
 
-// @f4 0x141c8fd40
+// @f4 0x141c8fd40  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_BSModelDB {
 // src: PC_PDB_2019 0x141c8fd40
 // BSResource::EntryDBBase<...BSModelDB...>::EntryDBBase(): builds the entry cache, the streamer and the release queue.
@@ -2222,7 +2222,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiNode(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141c8fe40
+// @f4 0x141c8fe40  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode {
 struct Entry {
     int64_t f00;
@@ -2277,7 +2277,7 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiNode
 
-// @f4 0x141c90020
+// @f4 0x141c90020  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x10000];
@@ -2303,7 +2303,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_NiNode()
     return this;
 }
 
-// @f4 0x141c90060
+// @f4 0x141c90060  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_NiNode {
 // addr: 0x141c90060
 // src: RTTI
@@ -2346,7 +2346,7 @@ REntryCache* REntryCache::BSResource_REntryCache_ctor_NiPointer()
 }
 }   // namespace ns_BSResource_REntryCache_ctor_NiNode
 
-// @f4 0x141c90210
+// @f4 0x141c90210  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_dtor {
 extern "C" void BSFixedString_dtor(void* string);
 extern "C" void BSResource_IEntryDB_dtor(void* object);
@@ -2416,7 +2416,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_dtor(ModelEntryDB* self)
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_dtor
 
-// @f4 0x141c902d0
+// @f4 0x141c902d0  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_BSModelDB {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSResource_REntryCache_Clear_NiNode(void* self);
@@ -2445,7 +2445,7 @@ extern "C" void BSResource_EntryDBBase_dtor_BSModelDB(Cls* self)
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSModelDB
 
-// @f4 0x141c90360
+// @f4 0x141c90360  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_NiNode {
 class NiAVObject {
 public:
@@ -2463,7 +2463,7 @@ void BSResource_REntryCache_dtor_NiNode(NiAVObject* object)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_NiNode
 
-// @f4 0x141c90380
+// @f4 0x141c90380  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_NiNode {
 void BSFixedString_dtor(void* string);
 
@@ -2488,7 +2488,7 @@ void BSResource_Streamer_dtor_NiNode(Table* table)
 }
 }   // namespace ns_BSResource_Streamer_dtor_NiNode
 
-// @f4 0x141c90470
+// @f4 0x141c90470  bsmain/BSModelDB.cpp:68
 namespace ns_BSModelDB_OutputModelInfoFunctor_operator_call {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -2572,7 +2572,7 @@ void* BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor(void* object, u
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor
 
-// @f4 0x141c908c0
+// @f4 0x141c908c0  bsresource/bsresourceentrycache.h:534
 namespace ns_BSResource_REntryCache_AcquireIfAvail_NiNode {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2633,7 +2633,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_NiNode
 
-// @f4 0x141c90970
+// @f4 0x141c90970  bsresource/bsresourceentrycache.h:254
 namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_NiNode {
 struct Key {
     uint32_t a;
@@ -2675,7 +2675,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_NiNode
 
-// @f4 0x141c909f0
+// @f4 0x141c909f0  bsresource/bsresourceentrycache.h:548
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2740,7 +2740,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode
 
-// @f4 0x141c90aa0
+// @f4 0x141c90aa0  bsresource/bsresourceentrycache.h:275
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode {
 struct Key {
     uint32_t a;
@@ -2782,7 +2782,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode
 
-// @f4 0x141c90b20
+// @f4 0x141c90b20  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2810,7 +2810,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_NiNode(Ctrl* apCtrl, BSSafeSleep& a
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_NiNode
 
-// @f4 0x141c90ba0
+// @f4 0x141c90ba0  bsresource/BSResourceEntryDB.h:1664
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt {
 // BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt: finds the object for a key in the owner's table (BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode or, when the flag is clear,
 // BSResource_REntryCache_AcquireIfAvail_NiNode) and hands it to the given holder (BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2); when the holder already holds that object it is
@@ -2853,7 +2853,7 @@ bool TableOwner::BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt(void* arNameI
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_CachedGetAt
 
-// @f4 0x141c90c10
+// @f4 0x141c90c10  bsresource/BSResourceEntryDB.h:830
 namespace ns_BSResource_EntryDBBase_CachedGetAt_BSModelDB {
 // BSResource_EntryDBBase_CachedGetAt_BSModelDB: finds the object for a key in the owner's table (BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode or, when the flag is clear,
 // BSResource_REntryCache_AcquireIfAvail_NiNode), stores it through the given pointer and returns whether there is one. The owner, its table and the
@@ -2884,7 +2884,7 @@ bool TableOwner::BSResource_EntryDBBase_CachedGetAt_BSModelDB(void* arNameID, Fo
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSModelDB
 
-// @f4 0x141c90c50
+// @f4 0x141c90c50  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSModelDB {
 // BSResource::EntryDBBase<...>::CancelEntry
 // src: PC_PDB_2019
@@ -2932,7 +2932,7 @@ void EntryDBBase::CancelEntry(Entry *apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BSModelDB
 
-// @f4 0x141c90cb0
+// @f4 0x141c90cb0  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_CancelLoads {
 struct Object;
 
@@ -2950,7 +2950,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_CancelLoads
 
-// @f4 0x141c90cc0
+// @f4 0x141c90cc0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode: clears the object's 0x10000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -2972,7 +2972,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode
 
-// @f4 0x141c90d00
+// @f4 0x141c90d00  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3042,7 +3042,7 @@ void BSResource_REntryCache_Clear_NiNode(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_NiNode
 
-// @f4 0x141c90dd0
+// @f4 0x141c90dd0  bsresource/bsresourceentrycache.h:783
 namespace ns_BSResource_REntryCache_Create_NiNode_BSModelDB_uint {
 struct Result1;
 
@@ -3078,7 +3078,7 @@ Result1* BSResource_REntryCache_Create_NiNode_BSModelDB_uint(void*, unsigned __i
 }
 }   // namespace ns_BSResource_REntryCache_Create_NiNode_BSModelDB_uint
 
-// @f4 0x141c90e60
+// @f4 0x141c90e60  bsresource/BSResourceEntryDB.h:1624
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_char {
 namespace BSResource
 {
@@ -3099,7 +3099,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_Demand_char(uint64_t database, const 
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_char
 
-// @f4 0x141c90ed0
+// @f4 0x141c90ed0  bsresource/BSResourceEntryDB.h:1099
 namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_char_NiPointer_NiNode {
 struct TempBuffer {
     uint8_t data[0x10];
@@ -3115,13 +3115,13 @@ void BSResource_EntryDBBase_Demand_BSModelDB_char_NiPointer_NiNode(void* target,
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_char_NiPointer_NiNode
 
-// @f4 0x141c90f40
+// @f4 0x141c90f40  bsresource/BSResourceEntryDB.h:1371
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DoLoadIfSameOrBetter {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(char*, int, unsigned char);
 void BSResource_EntryDB_BSModelDB_DBTraits_DoLoadIfSameOrBetter(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(self + 0x100, aPriority, 1); }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DoLoadIfSameOrBetter
 
-// @f4 0x141c90f50
+// @f4 0x141c90f50  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DoMergeLoadsFromTo {
 struct Object;
 
@@ -3139,7 +3139,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DoMergeLoadsFromTo
 
-// @f4 0x141c91020
+// @f4 0x141c91020  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_FlushReleases {
 // Stand-in for the model database entry resource; only the fields this
 // function reaches are modelled.
@@ -3158,7 +3158,7 @@ void BSResource_EntryDB_BSModelDB_DBTraits_FlushReleases(char* self) {
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_FlushReleases
 
-// @f4 0x141c91050
+// @f4 0x141c91050  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSModelDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSModelDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3173,7 +3173,7 @@ void BSTSingletonSDM_InitSDM_BSModelDB()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSModelDB
 
-// @f4 0x141c91080
+// @f4 0x141c91080  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSModelDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSModelDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3188,7 +3188,7 @@ void BSTSingletonSDMBase_InitSDM_BSModelDB()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSModelDB
 
-// @f4 0x141c910b0
+// @f4 0x141c910b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSModelDB {
 // BSResource::EntryDB<BSModelDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSModelDB_DBTraits {
@@ -3214,7 +3214,7 @@ void BSResource_EntryDBBSModelDB_DBTraitsSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSModelDB
 
-// @f4 0x141c910e0
+// @f4 0x141c910e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSModelDB {
 // BSResource::EntryDB<BSModelDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSModelDB_DBTraits {
@@ -3240,7 +3240,7 @@ void BSResource_EntryDBBSModelDB_DBTraitsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSModelDB
 
-// @f4 0x141c91380
+// @f4 0x141c91380  bsresource/BSResourceEntryDB.h:1127
 namespace ns_BSResource_EntryDBBase_RegisterAt_BSModelDB {
 struct Object;
 struct Object2;
@@ -3314,7 +3314,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSModelDB
 
-// @f4 0x141c913f0
+// @f4 0x141c913f0  bsresource/bsresourceentry.h:207
 namespace ns_BSResource_Entry_ReplicateIfAvailable_NiNode {
 class NiTexture;
 
@@ -3362,7 +3362,7 @@ EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_NiNode()
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_NiNode
 
-// @f4 0x141c91440
+// @f4 0x141c91440  bsresource/bsresourceentry.h:223
 namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_NiNode {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3429,7 +3429,7 @@ BSResource::Entry<BGSCombinedCellGeometryDB::Data*,
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_NiNode
 
-// @f4 0x141c91490
+// @f4 0x141c91490  bsresource/BSResourceEntryDB.h:1457
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_char {
 // BSResource_EntryDB_BSModelDB_DBTraits_Request_char: forwards a request to BSResource_EntryDBBase_Request_BSModelDB_char on the owner's member, adding a value that BSResource_ID_ctor_char_BSResourceID builds in
 // a local buffer; when the answer is 6, also calls the function the global BSResource_IEntryDB_QRequestQueuedCB_instance points to. Returns the answer.
@@ -3467,7 +3467,7 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Request_char(Owner* owner, void* 
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_char
 
-// @f4 0x141c91520
+// @f4 0x141c91520  bsresource/BSResourceEntryDB.h:1020
 namespace ns_BSResource_EntryDBBase_Request_BSModelDB_char_NiPointer_NiNode {
 struct Object;
 
@@ -3487,7 +3487,7 @@ void BSResource_EntryDBBase_Request_BSModelDB_char_NiPointer_NiNode(Object* obje
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSModelDB_char_NiPointer_NiNode
 
-// @f4 0x141c91590
+// @f4 0x141c91590  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -3737,7 +3737,7 @@ void ModelStreamer::Reschedule(unsigned aOld, unsigned aNew) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_Reschedule_NiNode
 
-// @f4 0x141c91980
+// @f4 0x141c91980  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_NiNode {
 struct TreeNode {
     uint64_t keyHi;
@@ -3782,7 +3782,7 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_NiNode
 
-// @f4 0x141c91a40
+// @f4 0x141c91a40  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_NiNode {
 struct TreeKey {
     uint64_t high;
@@ -3842,7 +3842,7 @@ TreeNode* BSTIntrusiveRBTree_Search_NiNode(TreeNode* apTreeRoot, const TreeKey* 
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_NiNode
 
-// @f4 0x141c91bc0
+// @f4 0x141c91bc0  bsresource/BSResourceEntryDB.h:1377
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_UserFlush {
 // RTTI names this virtual slot EntryDB of BSResource::UDBTraits<BSModelDB>.
 // It is a plain stub: report no entry.
@@ -3852,7 +3852,7 @@ int BSResource_EntryDB_BSModelDB_DBTraits_UserFlush()
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_UserFlush
 
-// @f4 0x142af4280
+// @f4 0x142af4280  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB();
 void atexit_atonexit(void (*cleanup)());
@@ -3864,7 +3864,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB
 
-// @f4 0x142af4290
+// @f4 0x142af4290  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB();
 void atexit_atonexit(void (*cleanup)());
@@ -3876,7 +3876,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB
 
-// @f4 0x142af42a0
+// @f4 0x142af42a0  bsmain/BSModelDB.cpp:35
 namespace ns_init_BSModelDB_ErrorObjectName {
 extern unsigned char BSModelDB_ErrorObjectName[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -3890,7 +3890,7 @@ void init_BSModelDB_ErrorObjectName()
 }
 }   // namespace ns_init_BSModelDB_ErrorObjectName
 
-// @f4 0x142af42d0
+// @f4 0x142af42d0  bsmain/BSModelDB.cpp:32
 namespace ns_init_BSModelDB_NifExt {
 extern unsigned char BSModelDB_NifExt[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -3901,7 +3901,7 @@ void init_BSModelDB_NifExt()
 }
 }   // namespace ns_init_BSModelDB_NifExt
 
-// @f4 0x142af42f0
+// @f4 0x142af42f0  bsmain/BSModelDB.cpp:54
 namespace ns_init_BSModelDB_NifID {
 extern unsigned char BSModelDB_NifID[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -3912,7 +3912,7 @@ void init_BSModelDB_NifID()
 }
 }   // namespace ns_init_BSModelDB_NifID
 
-// @f4 0x142af4310
+// @f4 0x142af4310  bsmain/BSModelDB.cpp:34
 namespace ns_init_BSModelDB_bForbidNifErrorMarkers {
 class Setting;
 

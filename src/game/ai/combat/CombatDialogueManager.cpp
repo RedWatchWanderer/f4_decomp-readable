@@ -50,7 +50,7 @@
 #include "types/CombatGroupDetectionListener.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141022c60
+// @f4 0x141022c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -63,7 +63,7 @@ bool CombatDialogueManager_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CombatDialogueManager_lambda_3917b636_operator_call
 
-// @f4 0x141022cb0
+// @f4 0x141022cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDialogueManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool CombatDialogueManager_lambda_4b841932_operator_call(void* context, ManagedO
 }
 }   // namespace ns_CombatDialogueManager_lambda_4b841932_operator_call
 
-// @f4 0x141022d00
+// @f4 0x141022d00  game/ai/combat/CombatDialogueManager.cpp:162
 namespace ns_CombatDialogueManager_StartDialogue_CombatController {
 // src: modding community
 class TESFile;
@@ -271,7 +271,7 @@ bool CombatDialogueManager::StartDialogue(CombatController* apCombatController, 
 }
 }   // namespace ns_CombatDialogueManager_StartDialogue_CombatController
 
-// @f4 0x141022e80
+// @f4 0x141022e80  game/ai/combat/CombatDialogueManager.cpp:178
 bool CombatDialogueManager_StartDialogue_TESTopicInfo(void*, void*, void*, int, int, void*, float);  // CombatDialogueManager::StartDialogue (src: PDB 1.10.155)
 void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, float);  // CombatDialogueManager::FindDialogue (src: PDB 1.10.155)
 
@@ -285,7 +285,7 @@ bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void*
     return found;
 }
 
-// @f4 0x1410231b0
+// @f4 0x1410231b0  game/ai/combat/CombatDialogueManager.cpp:256
 namespace ns_CombatDialogueManager_FindDialogue {
 
 extern float AITimer_fTimer; // src: reasoned as the clock for dialogue timers
@@ -508,7 +508,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
 }
 }   // namespace ns_CombatDialogueManager_FindDialogue
 
-// @f4 0x1410233b0
+// @f4 0x1410233b0  game/ai/combat/CombatDialogueManager.cpp:374
 // src: PC_PDB_2019 0x1410233b0
 extern CombatDialogueTopicData CombatDialogueTopicDataArray[];
 extern CombatDialogueTopicData DetectionDialogueTopicDataArray[];
@@ -534,7 +534,7 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
     return CheckDialogueTimer(apCombatController, pTopic, afOverrideTimer);
 }
 
-// @f4 0x141023410
+// @f4 0x141023410  game/ai/combat/CombatDialogueManager.cpp:410
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int {
 struct EffectTarget;
 
@@ -570,7 +570,7 @@ void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTar
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int
 
-// @f4 0x141023480
+// @f4 0x141023480  game/ai/combat/CombatDialogueManager.cpp:420
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatBlackboard {
 extern "C" char CombatDialogueTopicDataArray;
 extern "C" char DetectionDialogueTopicDataArray;
@@ -641,7 +641,7 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int a
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatBlackboard
 
-// @f4 0x141023550
+// @f4 0x141023550  game/ai/combat/CombatDialogueManager.cpp:339
 namespace ns_CombatDialogueManager_CheckCanSpeak {
 class CombatDialogueManager;
 extern uint8_t bDisableCombatDialogue_uValue_str;
@@ -744,7 +744,7 @@ bool CombatDialogueManager_CheckCanSpeak(const CombatDialogueManager* self, Acto
 }
 }   // namespace ns_CombatDialogueManager_CheckCanSpeak
 
-// @f4 0x1410237c0
+// @f4 0x1410237c0  game/ai/combat/CombatDialogueManager.cpp:384
 namespace ns_CombatDialogueManager_CheckDialogueTimer_CombatDialogueTopicData {
 extern float AITimer_fTimer; // Current AI time.
 
@@ -837,7 +837,7 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
 }
 }   // namespace ns_CombatDialogueManager_CheckDialogueTimer_CombatDialogueTopicData
 
-// @f4 0x1410238f0
+// @f4 0x1410238f0  game/ai/combat/CombatDialogueManager.cpp:437
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData {
 // Stand-ins for the game's types that the shared headers do not define yet; the layouts are the ones the
 // 2019-10-20 PC development build has.
@@ -975,7 +975,7 @@ void CombatDialogueManager::SetDialogueTimer(CombatController* apCombatControlle
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData
 
-// @f4 0x141023a30
+// @f4 0x141023a30  game/ai/AIProcess.h:1380
 namespace ns_CombatDialogueManager_lambda_2a26f429_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -988,7 +988,7 @@ int CombatDialogueManager_lambda_2a26f429_operator_call(Target** slot)
 }
 }   // namespace ns_CombatDialogueManager_lambda_2a26f429_operator_call
 
-// @f4 0x141023a60
+// @f4 0x141023a60  game/ai/AIProcess.h:1395
 namespace ns_CombatDialogueManager_lambda_94712ee4_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1001,7 +1001,7 @@ int CombatDialogueManager_lambda_94712ee4_operator_call(Target** slot)
 }
 }   // namespace ns_CombatDialogueManager_lambda_94712ee4_operator_call
 
-// @f4 0x141023a90
+// @f4 0x141023a90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDialogueManager_lambda_f54280ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1014,7 +1014,7 @@ bool CombatDialogueManager_lambda_f54280ef_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CombatDialogueManager_lambda_f54280ef_operator_call
 
-// @f4 0x141023b10
+// @f4 0x141023b10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDialogueManager_lambda_95b386d4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1027,7 +1027,7 @@ bool CombatDialogueManager_lambda_95b386d4_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CombatDialogueManager_lambda_95b386d4_operator_call
 
-// @f4 0x141023bc0
+// @f4 0x141023bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDialogueManager_lambda_e593f824_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1040,7 +1040,7 @@ bool CombatDialogueManager_lambda_e593f824_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatDialogueManager_lambda_e593f824_operator_call
 
-// @f4 0x141023be0
+// @f4 0x141023be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDialogueManager_lambda_e593f824_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1052,7 +1052,7 @@ bool CombatDialogueManager_lambda_e593f824_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatDialogueManager_lambda_e593f824_helper_func_cdecl
 
-// @f4 0x141023c30
+// @f4 0x141023c30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDialogueManager_lambda_b2c10b9d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1079,7 +1079,7 @@ bool CombatDialogueManager_lambda_b2c10b9d_operator_call(void* context, Entry** 
 }
 }   // namespace ns_CombatDialogueManager_lambda_b2c10b9d_operator_call
 
-// @f4 0x141023c80
+// @f4 0x141023c80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1099,7 +1099,7 @@ bool CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl
 
-// @f4 0x141023d00
+// @f4 0x141023d00  game/ai/AIProcess.h:1441
 namespace ns_CombatDialogueManager_lambda_5a6e49cf_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -1115,7 +1115,7 @@ int CombatDialogueManager_lambda_5a6e49cf_operator_call(const EntryFilter* self,
 }
 }   // namespace ns_CombatDialogueManager_lambda_5a6e49cf_operator_call
 
-// @f4 0x141023d40
+// @f4 0x141023d40  game/ai/AIProcess.h:1453
 namespace ns_CombatDialogueManager_lambda_163d60cf_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1127,7 +1127,7 @@ int CombatDialogueManager_lambda_163d60cf_operator_call(void* apArg1)
 }
 }   // namespace ns_CombatDialogueManager_lambda_163d60cf_operator_call
 
-// @f4 0x141023d80
+// @f4 0x141023d80  game/ai/AIProcess.h:1441
 namespace ns_CombatDialogueManager_lambda_187b0f5d_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1151,7 +1151,7 @@ uint32_t CombatDialogueManager_lambda_187b0f5d_operator_call(Functor* self, Form
 }
 }   // namespace ns_CombatDialogueManager_lambda_187b0f5d_operator_call
 
-// @f4 0x141023db0
+// @f4 0x141023db0  game/ai/combat/CombatDialogueManager.cpp:86
 extern "C" {
     void BSReadWriteLock_LockForWrite(void* param);
 }
@@ -1168,7 +1168,7 @@ TargetObject* AutoCombatDialogueWriteLock_ctor(TargetObject* self, void* value) 
     return self;
 }
 
-// @f4 0x142ab83f0
+// @f4 0x142ab83f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager();
@@ -1188,7 +1188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager
 
-// @f4 0x142ab8420
+// @f4 0x142ab8420  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1197,7 +1197,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab8430
+// @f4 0x142ab8430  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager();
@@ -1208,7 +1208,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDialogueManager
 
-// @f4 0x142ab8440
+// @f4 0x142ab8440  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogueManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogueManager();
@@ -1219,7 +1219,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogue
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDialogueManager
 
-// @f4 0x142ab8450
+// @f4 0x142ab8450  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManager();
@@ -1230,7 +1230,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatDialogueManager
 
-// @f4 0x142ab8460
+// @f4 0x142ab8460  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager();
@@ -1241,7 +1241,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager
 
-// @f4 0x142ab8470
+// @f4 0x142ab8470  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAllyKilledTimerKey {
 extern char str_DialogueAllyKilledTimer;
 
@@ -1268,7 +1268,7 @@ int init_CombatDialogueAllyKilledTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueAllyKilledTimerKey
 
-// @f4 0x142ab84f0
+// @f4 0x142ab84f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAttackTimerKey {
 extern char str_DialogueAttackTimer;
 
@@ -1295,7 +1295,7 @@ int init_CombatDialogueAttackTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueAttackTimerKey
 
-// @f4 0x142ab8570
+// @f4 0x142ab8570  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueAvoidThreatTimerKey {
 extern char str_DialogueAvoidThreatTimer;
 
@@ -1322,7 +1322,7 @@ int init_CombatDialogueAvoidThreatTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueAvoidThreatTimerKey
 
-// @f4 0x142ab85f0
+// @f4 0x142ab85f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueBleedoutTimerKey {
 extern char str_DialogueBleedoutTimer;
 
@@ -1349,7 +1349,7 @@ int init_CombatDialogueBleedoutTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueBleedoutTimerKey
 
-// @f4 0x142ab8670
+// @f4 0x142ab8670  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueFleeTimerKey {
 extern char str_DialogueFleeTimer;
 
@@ -1376,7 +1376,7 @@ int init_CombatDialogueFleeTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueFleeTimerKey
 
-// @f4 0x142ab86f0
+// @f4 0x142ab86f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueOrderTimerKey {
 extern char str_DialogueOrderTimer;
 
@@ -1403,7 +1403,7 @@ int init_CombatDialogueOrderTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueOrderTimerKey
 
-// @f4 0x142ab8770
+// @f4 0x142ab8770  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueProvideSupportTimerKey {
 extern char str_DialogueProvideSupportTimer;
 
@@ -1430,7 +1430,7 @@ int init_CombatDialogueProvideSupportTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueProvideSupportTimerKey
 
-// @f4 0x142ab87f0
+// @f4 0x142ab87f0  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueRequestSupportTimerKey {
 
 // Named key into a combat blackboard holding a value of type T.
@@ -1465,7 +1465,7 @@ int InitDialogueRequestSupportTimerKey()
 }
 }   // namespace ns_init_CombatDialogueRequestSupportTimerKey
 
-// @f4 0x142ab8870
+// @f4 0x142ab8870  game/ai/combat/CombatDialogueManager.cpp:95
 namespace ns_init_CombatDialogueTauntTimerKey {
 extern char str_DialogueTauntTimer;
 
@@ -1492,7 +1492,7 @@ int init_CombatDialogueTauntTimerKey() {
 }
 }   // namespace ns_init_CombatDialogueTauntTimerKey
 
-// @f4 0x142ab88f0
+// @f4 0x142ab88f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatDialogueManager {
 extern float DEG_1_CombatDialogueManager;
 extern float DEG_15_CombatDialogueManager;
@@ -1504,7 +1504,7 @@ void init_DEG_15_CombatDialogueManager()
 }
 }   // namespace ns_init_DEG_15_CombatDialogueManager
 
-// @f4 0x142ab8910
+// @f4 0x142ab8910  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatDialogueManager {
 extern float DEG_TO_RAD_CombatDialogueManager;
 extern float DEG_1_CombatDialogueManager;
@@ -1515,7 +1515,7 @@ void init_DEG_1_CombatDialogueManager()
 }
 }   // namespace ns_init_DEG_1_CombatDialogueManager
 
-// @f4 0x142ab8930
+// @f4 0x142ab8930  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueEndTimerKey {
 extern char str_DetectionDialogueEndTimer;
 
@@ -1542,7 +1542,7 @@ int init_DetectionDialogueEndTimerKey() {
 }
 }   // namespace ns_init_DetectionDialogueEndTimerKey
 
-// @f4 0x142ab89b0
+// @f4 0x142ab89b0  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueIdleTimerKey {
 extern char str_DialogueDetectionIdleTimer;
 
@@ -1569,7 +1569,7 @@ int init_DetectionDialogueIdleTimerKey() {
 }
 }   // namespace ns_init_DetectionDialogueIdleTimerKey
 
-// @f4 0x142ab8a30
+// @f4 0x142ab8a30  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueStartTimerKey {
 extern char str_DialogueDetectionStartTimer;
 
@@ -1596,7 +1596,7 @@ int init_DetectionDialogueStartTimerKey() {
 }
 }   // namespace ns_init_DetectionDialogueStartTimerKey
 
-// @f4 0x142ab8ab0
+// @f4 0x142ab8ab0  game/ai/combat/CombatDialogueManager.cpp:96
 namespace ns_init_DetectionDialogueTransitionTimerKey {
 extern char str_DialogueDetectionTransitionTimer;
 
@@ -1623,7 +1623,7 @@ int init_DetectionDialogueTransitionTimerKey() {
 }
 }   // namespace ns_init_DetectionDialogueTransitionTimerKey
 
-// @f4 0x142ab8b30
+// @f4 0x142ab8b30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatDialogueManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1632,7 +1632,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatDialogueManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatDialogueManager, 0);
 }
 
-// @f4 0x142ab8c00
+// @f4 0x142ab8c00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDialogueManager {
 extern float fHk2BSScaleSC_CombatDialogueManager;
 extern float fBS2HkScaleSC_CombatDialogueManager;
@@ -1644,7 +1644,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatDialogueManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDialogueManager
 
-// @f4 0x142ab8c20
+// @f4 0x142ab8c20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDialogueManager {
 extern float DEG_15_CombatDialogueManager;
 extern float fMaxAngleToConsiderForwardC_CombatDialogueManager;
@@ -1655,7 +1655,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDialogueManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDialogueManager
 
-// @f4 0x142ab8c40
+// @f4 0x142ab8c40  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatDialogueManager {
 extern float DEG_15_CombatDialogueManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatDialogueManager;
@@ -1666,7 +1666,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatDialogueManager
 
-// @f4 0x142ab8c60
+// @f4 0x142ab8c60  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatDialogueManager {
 extern float DEG_1_CombatDialogueManager;
 extern float fSmallAngleS_CombatDialogueManager;
@@ -1677,7 +1677,7 @@ void init_Movement_Constants_fSmallAngleS_CombatDialogueManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatDialogueManager
 
-// @f4 0x142ab8c80
+// @f4 0x142ab8c80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatDialogueManager {
 extern float DEG_1_CombatDialogueManager;
 extern float fSmallAngleSpeedS_CombatDialogueManager;
@@ -1688,7 +1688,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatDialogueManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatDialogueManager
 
-// @f4 0x142ab8ca0
+// @f4 0x142ab8ca0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDialogueManager {
 extern float fBS2HkScaleSC_CombatDialogueManager;
 extern float vBS2HkScaleSC_CombatDialogueManager;
@@ -1703,7 +1703,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatDialogueManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDialogueManager
 
-// @f4 0x142ab8cd0
+// @f4 0x142ab8cd0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatDialogueManager;
 extern float vHk2BSScaleSC_CombatDialogueManager;
 extern float vHk2BSScaleSC_m128_f32_1_CombatDialogueManager;

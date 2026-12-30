@@ -25,7 +25,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSPSysRecycleBoundModifier.h"
 
-// @f4 0x141c7eba0
+// @f4 0x141c7eba0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:92
 extern "C" void NiPSysModifier_CopyMembers(void* self, void* other);
 
 struct Obj_141c7eba0 {
@@ -49,7 +49,7 @@ extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_
     other->unk44 = self->unk44;
 }
 
-// @f4 0x141c7ebf0
+// @f4 0x141c7ebf0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:132
 namespace ns_BSPSysRecycleBoundModifier_LoadBinary {
 struct BSPSysRecycleBoundModifier;
 
@@ -79,7 +79,7 @@ void BSPSysRecycleBoundModifier_LoadBinary(BSPSysRecycleBoundModifier* apThis, u
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LoadBinary
 
-// @f4 0x141c7ec40
+// @f4 0x141c7ec40  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:143
 namespace ns_BSPSysRecycleBoundModifier_LinkObject {
 
 
@@ -121,7 +121,7 @@ void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream&
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LinkObject
 
-// @f4 0x141c7eca0
+// @f4 0x141c7eca0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:153
 extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141c7eca0 {
@@ -144,7 +144,7 @@ extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* se
     return result;
 }
 
-// @f4 0x141c7ecf0
+// @f4 0x141c7ecf0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:121
 namespace ns_BSPSysRecycleBoundModifier_SaveBinary {
 struct BSPSysRecycleBoundModifier;
 class NiStream;
@@ -193,7 +193,7 @@ void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, N
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
 
-// @f4 0x141c7edc0
+// @f4 0x141c7edc0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:116
 namespace ns_BSPSysRecycleBoundModifier_CreateObject {
 // Allocates and constructs a 0x50-byte object with the TLS allocation context set to 62 for the duration
 // (restored by an RAII guard).
@@ -233,7 +233,7 @@ NiObject* BSPSysRecycleBoundModifier_CreateObject()
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_CreateObject
 
-// @f4 0x141c7ee50
+// @f4 0x141c7ee50  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:24
 namespace ns_BSPSysRecycleBoundModifier_ctor {
 // The particle-system modifier constructor this type chains to.  src: reasoned name
 extern "C" void NiPSysModifier_ctor_BSFixedString(void* self, const void* pName, uint32_t uiSize);
@@ -283,7 +283,7 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(BSPSysRecycleBoundMo
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ctor
 
-// @f4 0x141c7eee0
+// @f4 0x141c7eee0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:29
 namespace ns_BSPSysRecycleBoundModifier_dtor {
 class NiRefObject
 {
@@ -313,7 +313,7 @@ void BSPSysRecycleBoundModifier_dtor(BSPSysRecycleBoundModifier* apThis)
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_dtor
 
-// @f4 0x141c7ef20
+// @f4 0x141c7ef20  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:39
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -455,7 +455,7 @@ bool BSPSysRecycleBoundModifier::Update(float, NiPSysData *apData,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7f450
+// @f4 0x141c7f450  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:102
 namespace ns_BSPSysRecycleBoundModifier_ProcessClone {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
@@ -567,7 +567,7 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& arCloning) {
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_ProcessClone
 
-// @f4 0x141c7f560
+// @f4 0x141c7f560  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:116
 namespace ns_CreateNS_BSPSysRecycleBoundModifier_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysRecycleBoundModifier_CreateObject();
@@ -620,7 +620,7 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_scalar_deleting_dtor(BSPS
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_scalar_deleting_dtor
 
-// @f4 0x141c7f5f0
+// @f4 0x141c7f5f0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.h:28
 extern const NiRTTI BSPSysRecycleBoundModifier_ms_RTTI;
 
 
@@ -630,7 +630,7 @@ const NiRTTI* BSPSysRecycleBoundModifier::GetRTTI() const
     return &BSPSysRecycleBoundModifier_ms_RTTI;
 }
 
-// @f4 0x142af3f60
+// @f4 0x142af3f60  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:16
 namespace ns_init_BSPSysRecycleBoundModifier_ModifierTagS {
 class BSFixedString;
 
@@ -647,7 +647,7 @@ void InitializeBSPSysRecycleBoundModifierFixedString()
 }
 }   // namespace ns_init_BSPSysRecycleBoundModifier_ModifierTagS
 
-// @f4 0x142af3f90
+// @f4 0x142af3f90  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:18
 namespace ns_init_BSPSysRecycleBoundModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

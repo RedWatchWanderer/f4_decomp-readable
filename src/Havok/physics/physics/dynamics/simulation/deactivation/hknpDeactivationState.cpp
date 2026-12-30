@@ -10,7 +10,7 @@
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
-// @f4 0x141771ba0
+// @f4 0x141771ba0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationState.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -48,7 +48,7 @@ void hknpDeactivationState::initDeactivationState(int random, bool enableDeactiv
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141771c80
+// @f4 0x141771c80  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationState.cpp:38
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

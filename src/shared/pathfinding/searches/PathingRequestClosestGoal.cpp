@@ -16,7 +16,7 @@
 #include "types/BSPathingSolution.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14078ef20
+// @f4 0x14078ef20  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:41
 namespace ns_PathingRequestClosestGoal_ctor {
 class BSPathingDebugInterface;
 
@@ -79,7 +79,7 @@ private:
 PathingRequestClosestGoal::PathingRequestClosestGoal() : closestGoalIndex(-1) {}
 }   // namespace ns_PathingRequestClosestGoal_ctor
 
-// @f4 0x14078efa0
+// @f4 0x14078efa0  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:48
 extern "C" void BSPathingRequest_CopyTo(void* self, void* other);
 extern "C" void BSTArray_CopyTo_BSPathingLocation(void* self, void* other);
 
@@ -92,7 +92,7 @@ extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* other)
     *reinterpret_cast<uint32_t*>(rdi + 0x158) = *reinterpret_cast<uint32_t*>(rbx + 0x158);
 }
 
-// @f4 0x14078eff0
+// @f4 0x14078eff0  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:67
 namespace ns_PathingRequestClosestGoal_GetType {
 extern int icrc_PathingRequestClosestGoal;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -107,7 +107,7 @@ int PathingRequestClosestGoal_GetType()
 }
 }   // namespace ns_PathingRequestClosestGoal_GetType
 
-// @f4 0x14078f030
+// @f4 0x14078f030  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:74
 namespace ns_PathingRequestClosestGoal_GetClassType {
 extern int icrc_PathingRequestClosestGoal;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -122,7 +122,7 @@ int PathingRequestClosestGoal_GetClassType()
 }
 }   // namespace ns_PathingRequestClosestGoal_GetClassType
 
-// @f4 0x14078f070
+// @f4 0x14078f070  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:85
 namespace ns_PathingRequestClosestGoal_Write {
 struct PathingRequestClosestGoal;
 struct BSPathingStreamWrite;
@@ -171,7 +171,7 @@ void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathin
 }
 }   // namespace ns_PathingRequestClosestGoal_Write
 
-// @f4 0x14078f100
+// @f4 0x14078f100  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:98
 namespace ns_PathingRequestClosestGoal_Read {
 struct PathingRequestClosestGoal;
 class BSPathingStreamRead;
@@ -215,7 +215,7 @@ void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathing
 }
 }   // namespace ns_PathingRequestClosestGoal_Read
 
-// @f4 0x14078f7a0
+// @f4 0x14078f7a0  bscore/BSTArray.inl:1352
 void BSPathingLocation_ctor_2(void* entry, void* context);
 
 struct Slot
@@ -244,7 +244,7 @@ void BSTArray_ConstructItems_BSPathingLocation(SlotTable* table, uint32_t startI
     }
 }
 
-// @f4 0x14078f800
+// @f4 0x14078f800  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingLocation_BSScrapArrayAllocator {
 class BSPathingLocation
 {
@@ -311,7 +311,7 @@ bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::CopyTo<BSPathingLocatio
 }
 }   // namespace ns_BSTArray_CopyTo_BSPathingLocation_BSScrapArrayAllocator
 
-// @f4 0x14078f940
+// @f4 0x14078f940  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingLocation {
 class BSPathingLocation
 {
@@ -378,7 +378,7 @@ bool BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::CopyTo<BSPathingLocatio
 }
 }   // namespace ns_BSTArray_CopyTo_BSPathingLocation
 
-// @f4 0x14078fa80
+// @f4 0x14078fa80  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
@@ -400,7 +400,7 @@ uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingLocation(void* dst, uint8_t
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingLocation
 
-// @f4 0x14078fae0
+// @f4 0x14078fae0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestClosestGoal {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -434,7 +434,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fb30
+// @f4 0x14078fb30  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestClosestGoal {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -485,7 +485,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosestGoal, BSPathingReques
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fb80
+// @f4 0x14078fb80  bspathfinding/BSPathfind.h:553
 class PathingRequestClosestGoal
 {
 public:
@@ -527,7 +527,7 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 
 template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingRequestClosestGoal::PathBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
 
-// @f4 0x14078fc40
+// @f4 0x14078fc40  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestClosestGoal;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosestGoal;
@@ -569,7 +569,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(F
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fd00
+// @f4 0x14078fd00  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_PathingRequestClosestGoal {
 class ScrapHeap;
 
@@ -598,7 +598,7 @@ BSFastNavmeshEdgeHandleScrapArray* BSFastNavmeshEdgeHandleScrapArray::BSScrapArr
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fd70
+// @f4 0x14078fd70  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_PathingRequestClosestGoal {
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows BSScrapArray<BSFastNavmeshTriLocation> here. A plain pair until the real type is written.
 struct PairOfUInt32 {
@@ -636,7 +636,7 @@ BSScrapArray::BSScrapArray(uint32_t auiReserveSize) {
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fde0
+// @f4 0x14078fde0  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSPathingSolution_ctor {
 struct Object
 {
@@ -662,7 +662,7 @@ Object* BSScrapArray_BSPathingSolution_ctor(Object* object, uint32_t auiReserveS
 }
 }   // namespace ns_BSScrapArray_BSPathingSolution_ctor
 
-// @f4 0x14078fe30
+// @f4 0x14078fe30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal {
 struct BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal_Array {
     BSScrapArrayAllocator allocator;
@@ -685,7 +685,7 @@ BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestCloses
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078fea0
+// @f4 0x14078fea0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal {
 class ScrapHeap;
 
@@ -714,7 +714,7 @@ BSFastNavmeshTriLocationScrapBSTArray* BSFastNavmeshTriLocationScrapBSTArray::BS
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_PathingRequestClosestGoal
 
-// @f4 0x14078ff10
+// @f4 0x14078ff10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -728,7 +728,7 @@ Obj* BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14078ff30
+// @f4 0x14078ff30  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ctor {
 struct Object
 {
@@ -779,7 +779,7 @@ void BSScrapArray_BSPathingSolution_dtor(void* self)
     BSTArrayBase_dtor(base + 0x18);
 }
 
-// @f4 0x140790060
+// @f4 0x140790060  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_dtor {
 extern void BSPathingLocation_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -806,7 +806,7 @@ void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1407900d0
+// @f4 0x1407900d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_dtor {
 extern void BSPathingSolution_dtor(void* elem);
 extern void BSScrapArrayAllocator_Deallocate(void* self);
@@ -1056,7 +1056,7 @@ void* PathingRequestClosestGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestClosestGoal_scalar_deleting_dtor
 
-// @f4 0x1407904e0
+// @f4 0x1407904e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPathingLocation;  // BSPathingLocation
 
@@ -1074,7 +1074,7 @@ uint32_t BSPathingLocationArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140790520
+// @f4 0x140790520  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal {
 typedef uint64_t vfunc_t(...);
 
@@ -1149,7 +1149,7 @@ LAB:
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal
 
-// @f4 0x140790630
+// @f4 0x140790630  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -1187,7 +1187,7 @@ void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFre
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407906a0
+// @f4 0x1407906a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear {
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
@@ -1219,7 +1219,7 @@ extern "C" void BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear(Container
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_Clear
 
-// @f4 0x140790710
+// @f4 0x140790710  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ConstructDefaultItems {
 // BSPathingLocation (48 bytes)
 struct BSPathingLocation {
@@ -1247,7 +1247,7 @@ void BSPathingLocationArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x140790760
+// @f4 0x140790760  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems {
 
 // The dynamic array of elements: the heap allocator owns the block, the base holds the count.
@@ -1275,7 +1275,7 @@ void ElementArray::BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDef
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems
 
-// @f4 0x140790840
+// @f4 0x140790840  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1289,7 +1289,7 @@ void BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destroy(void*,
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140790860
+// @f4 0x140790860  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_DestructItems {
 // BSPathingLocation (48 bytes)
 struct BSPathingLocation {
@@ -1315,7 +1315,7 @@ void BSPathingLocationArray::DestructItems(uint32_t aiStartIndex, uint32_t aiCou
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1407908a0
+// @f4 0x1407908a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems {
 void BSPathingSolution_dtor(void* element);
 
@@ -1341,7 +1341,7 @@ void BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems(ElementOwner
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x1407908f0
+// @f4 0x1407908f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -1362,7 +1362,7 @@ void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint
 }
 }   // namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140790a00
+// @f4 0x140790a00  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_BSPathingLocation {
 // The object that reports the entry count.  src: reasoned name
 struct BSPathingStreamRead {
@@ -1403,7 +1403,7 @@ bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, 
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingLocation
 
-// @f4 0x140790ad0
+// @f4 0x140790ad0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1422,7 +1422,7 @@ void Array::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize(uint32
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140790b10
+// @f4 0x140790b10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize {
 struct PathingLocation
 {
@@ -1496,7 +1496,7 @@ bool BSPathingLocationArray::BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Se
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140790c00
+// @f4 0x140790c00  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingLocation {
 extern "C" void BSPathingLocation_Write(void* elem, void* dst);
 
@@ -1518,7 +1518,7 @@ uint8_t BSPathingStream_Trait_Write_BSPathingLocation(void* arStream, uint8_t* a
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingLocation
 
-// @f4 0x142a65ea0
+// @f4 0x142a65ea0  bscore/bscoremath.h:47
 extern float DEG_1_PathingRequestClosestGoal;
 extern float DEG_15_PathingRequestClosestGoal;
 
@@ -1528,7 +1528,7 @@ void init_DEG_15_PathingRequestClosestGoal()
     DEG_15_PathingRequestClosestGoal = DEG_1_PathingRequestClosestGoal * 15.0f;
 }
 
-// @f4 0x142a65ec0
+// @f4 0x142a65ec0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathingRequestClosestGoal {
 extern float DEG_TO_RAD_PathingRequestClosestGoal;
 extern float DEG_1_PathingRequestClosestGoal;
@@ -1539,7 +1539,7 @@ void init_DEG_1_PathingRequestClosestGoal()
 }
 }   // namespace ns_init_DEG_1_PathingRequestClosestGoal
 
-// @f4 0x142a65ee0
+// @f4 0x142a65ee0  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:33
 namespace ns_init_autoRegisterPathBuilderClosestGoal {
 extern int icrc_PathingRequestClosestGoal;
 extern unsigned char autoRegisterPathBuilderClosestGoal[];
@@ -1559,7 +1559,7 @@ void init_autoRegisterPathBuilderClosestGoal()
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosestGoal
 
-// @f4 0x142a65f30
+// @f4 0x142a65f30  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:30
 namespace ns_init_autoRegisterPathingRequestClosestGoal {
 extern int icrc_PathingRequestClosestGoal;
 extern unsigned char autoRegisterPathingRequestClosestGoal[];
@@ -1579,7 +1579,7 @@ void init_autoRegisterPathingRequestClosestGoal()
 }
 }   // namespace ns_init_autoRegisterPathingRequestClosestGoal
 
-// @f4 0x142a65f80
+// @f4 0x142a65f80  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathingRequestClosestGoal;
 extern float fMaxAngleToConsiderForwardC_PathingRequestClosestGoal;
 
@@ -1588,7 +1588,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingRequestClosestGo
     fMaxAngleToConsiderForwardC_PathingRequestClosestGoal = DEG_15_PathingRequestClosestGoal;
 }
 
-// @f4 0x142a65fa0
+// @f4 0x142a65fa0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathingRequestClosestGoal {
 extern float DEG_1_PathingRequestClosestGoal;
 extern float fSmallAngleS_PathingRequestClosestGoal;
@@ -1599,7 +1599,7 @@ void init_Movement_Constants_fSmallAngleS_PathingRequestClosestGoal()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathingRequestClosestGoal
 
-// @f4 0x142a65fc0
+// @f4 0x142a65fc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathingRequestClosestGoal {
 extern float DEG_1_PathingRequestClosestGoal;
 extern float fSmallAngleSpeedS_PathingRequestClosestGoal;

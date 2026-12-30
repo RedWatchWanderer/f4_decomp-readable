@@ -8,7 +8,7 @@
 #include <string.h>
 #include "shared/BSISoundDescriptor.h"
 
-// @f4 0x1404be970
+// @f4 0x1404be970  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:18
 // The destructor of BSISoundDescriptor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -16,7 +16,7 @@ BSISoundDescriptor::~BSISoundDescriptor()
 {
 }
 
-// @f4 0x1404be990
+// @f4 0x1404be990  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:24
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -42,7 +42,7 @@ void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
     }
 }
 
-// @f4 0x1404bea00
+// @f4 0x1404bea00  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:43
 struct RecordReader;
 uint32_t TESFile_GetTESChunk(RecordReader* reader);
 bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
@@ -75,7 +75,7 @@ void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* reader)
     }
 }
 
-// @f4 0x1404bea80
+// @f4 0x1404bea80  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:64
 class BGSSoundDescriptor;
 
 bool BGSSoundDescriptor_DoHasChildForm(const BGSSoundDescriptor*)

@@ -17,7 +17,7 @@
 #include "types/NiNode.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x1428a1180
+// @f4 0x1428a1180  bsshader/BSInstanceGroup.cpp:32
 namespace ns_BSInstanceGroup_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -71,7 +71,7 @@ BSInstanceGroup::BSInstanceGroup()
 }
 }   // namespace ns_BSInstanceGroup_ctor
 
-// @f4 0x1428a1200
+// @f4 0x1428a1200  bsshader/BSInstanceGroup.cpp:38
 namespace ns_BSInstanceGroup_CullInstances_BSCullingProcess {
 extern "C" float powf(float, float);
 
@@ -219,7 +219,7 @@ bool BSInstanceGroup::CullInstances(BSCullingProcess &arCuller) {
 }
 }   // namespace ns_BSInstanceGroup_CullInstances_BSCullingProcess
 
-// @f4 0x1428a1b20
+// @f4 0x1428a1b20  bsshader/BSInstanceGroup.cpp:242
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -354,7 +354,7 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
     return (__int64)(v1028);
 }
 
-// @f4 0x1428a1ca0
+// @f4 0x1428a1ca0  bsshader/BSInstanceGroup.cpp:255
 namespace ns_BSInstanceGroup_Remove {
 class BSGeometry;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
@@ -402,7 +402,7 @@ extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* apGeom
 }
 }   // namespace ns_BSInstanceGroup_Remove
 
-// @f4 0x1428a1d50
+// @f4 0x1428a1d50  bsshader/BSInstanceGroup.cpp:265
 namespace ns_BSInstanceGroup_RemoveAll {
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* block);
 
@@ -453,7 +453,7 @@ void BSInstanceGroup::RemoveAll()
 }
 }   // namespace ns_BSInstanceGroup_RemoveAll
 
-// @f4 0x1428a1dc0
+// @f4 0x1428a1dc0  bsshader/BSInstanceGroup.cpp:278
 namespace ns_BSInstanceGroup_GetRenderPasses {
 class BSShaderAccumulator;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -578,7 +578,7 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
 }
 }   // namespace ns_BSInstanceGroup_GetRenderPasses
 
-// @f4 0x1428a2020
+// @f4 0x1428a2020  bsshader/BSInstanceGroup.cpp:347
 struct Payload;
 
 void BSRenderPass_dtor(Payload* payload);
@@ -602,7 +602,7 @@ void BSInstanceGroupPass_dtor(PayloadOwner* owner)
     owner->current = 0;
 }
 
-// @f4 0x1428a2080
+// @f4 0x1428a2080  bsshader/BSInstanceGroup.cpp:353
 namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator {
 extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* a, void* b, uint32_t c);
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* a, uint32_t b);
@@ -635,7 +635,7 @@ extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(BSInstanceGroupPa
 }
 }   // namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator
 
-// @f4 0x1428a20e0
+// @f4 0x1428a20e0  bsshader/BSInstanceGroup.cpp:379
 namespace ns_BSInstanceGroupPass_Render {
 extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* self, void* src, uint32_t size);
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* data, uint32_t count);
@@ -661,7 +661,7 @@ extern "C" void BSInstanceGroupPass_Render(BSInstanceGroupPass* self)
 }
 }   // namespace ns_BSInstanceGroupPass_Render
 
-// @f4 0x1428a2140
+// @f4 0x1428a2140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -674,7 +674,7 @@ bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call
 
-// @f4 0x1428a21d0
+// @f4 0x1428a21d0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -685,7 +685,7 @@ bool BSInstanceGroup_lambda_acb57a91_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428a21f0
+// @f4 0x1428a21f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -697,7 +697,7 @@ bool BSInstanceGroup_lambda_acb57a91_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl
 
-// @f4 0x1428a2220
+// @f4 0x1428a2220  bscore/bstarrayalg.h:197
 namespace ns_Find_BSGeometry_ArrayEqualFunctor {
 struct BSGeometry;  // BSGeometry
 
@@ -724,7 +724,7 @@ uint32_t Find(BSGeometryPtrArray& arArray, BSGeometry*& arValue, uint32_t aiStar
 }
 }   // namespace ns_Find_BSGeometry_ArrayEqualFunctor
 
-// @f4 0x1428a2270
+// @f4 0x1428a2270  bscore/bstarrayalg.h:220
 namespace ns_Find_BSGeometry_BSTArrayHeapAllocator_BSGeometry {
 struct BSGeometry;  // BSGeometry
 
@@ -746,7 +746,7 @@ uint32_t Find(BSGeometryPtrArray& arArray, BSGeometry*& arValue)
 }
 }   // namespace ns_Find_BSGeometry_BSTArrayHeapAllocator_BSGeometry
 
-// @f4 0x1428a22c0
+// @f4 0x1428a22c0  bsshader/BSInstanceGroup.h:70
 struct Object {
     void* owner;      // 00
     void* pointer;    // 08
@@ -767,7 +767,7 @@ Object* BSInstanceGroupPass_ctor(Object* object, void* owner, uint32_t kind)
     return object;
 }
 
-// @f4 0x1428a2300
+// @f4 0x1428a2300  bsshader/BSInstanceGroup.h:36
 namespace ns_BSInstanceGroup_dtor {
 // The instance group's element array: the heap allocator first, the element count
 // behind it.  src: reasoned name
@@ -834,7 +834,7 @@ void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428a2400
+// @f4 0x1428a2400  bsshader/BSInstanceGroup.h:31
 namespace ns_BSInstanceGroup_GetRTTI {
 class NiRTTI;
 class BSInstanceGroup;
@@ -847,7 +847,7 @@ const NiRTTI* BSInstanceGroup_GetRTTI(const BSInstanceGroup*)
 }
 }   // namespace ns_BSInstanceGroup_GetRTTI
 
-// @f4 0x1428a2410
+// @f4 0x1428a2410  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems {
 struct BSGeometry;  // BSGeometry
 
@@ -863,7 +863,7 @@ void BSGeometryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, ui
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1428a2440
+// @f4 0x1428a2440  bscore/BSTArray.inl:1146
 void BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -878,7 +878,7 @@ void BSTArray_BSGeometry_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_
     array->elements.size -= count;
 }
 
-// @f4 0x142b4f640
+// @f4 0x142b4f640  bsshader/BSInstanceGroup.cpp:29
 namespace ns_init_BSInstanceGroup_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

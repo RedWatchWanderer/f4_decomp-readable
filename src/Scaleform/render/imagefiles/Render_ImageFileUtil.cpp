@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x142422fe0
+// @f4 0x142422fe0  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:120
 namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor {
 struct Item;
 
@@ -58,7 +58,7 @@ FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReade
 }
 }   // namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor
 
-// @f4 0x1424230c0
+// @f4 0x1424230c0  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:30
 namespace ns_Scaleform_Render_FileImageSource_ctor {
 struct FileImageSource;
 struct File;
@@ -110,7 +110,7 @@ FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, 
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_ctor
 
-// @f4 0x142423140
+// @f4 0x142423140  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:154
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_ctor {
 // Scaleform::Render::ImageScanlineBufferImpl's constructor: sizes the read and convert scanline buffers and
 // places them in the caller's temporary buffer, or in a heap block when that is too small.
@@ -221,7 +221,7 @@ ImageScanlineBufferImpl::ImageScanlineBufferImpl(ImageFormat readFormat, unsigne
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_ctor
 
-// @f4 0x142423400
+// @f4 0x142423400  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:36
 namespace ns_Scaleform_Render_FileImageSource_dtor {
 struct ScaleformReference;
 extern const void* const Scaleform_Render_FileImageSource_vftable[];
@@ -249,7 +249,7 @@ void FileImageSource::Scaleform_Render_FileImageSource_dtor()
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_dtor
 
-// @f4 0x142423430
+// @f4 0x142423430  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:184
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor {
 class MemoryHeap {
 public:
@@ -283,7 +283,7 @@ void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
 
-// @f4 0x142423450
+// @f4 0x142423450  Scaleform/kernel/sf_array.h:487
 // src: REASONED adds the offset to the stored base address.
 uintptr_t AddReferencedOffset(const uintptr_t* base, uintptr_t offset) {
     return *base + offset;
@@ -371,7 +371,7 @@ MemoryBufferImage* Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor(Memor
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor
 
-// @f4 0x142423530
+// @f4 0x142423530  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:191
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_ConvertReadBuffer {
 namespace Scaleform { namespace Render {
 
@@ -407,7 +407,7 @@ void ImageScanlineBufferImpl::ConvertReadBuffer(uint8_t* dest, Palette* pal, Cop
 }}
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_ConvertReadBuffer
 
-// @f4 0x1424235b0
+// @f4 0x1424235b0  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:89
 namespace ns_Scaleform_Render_MemoryBufferImage_GetTexture {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/Render_ImageFileUtil.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -779,7 +779,7 @@ Texture* MemoryBufferImage::GetTexture(TextureManager* pmanager)
 }}
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetTexture
 
-// @f4 0x142423640
+// @f4 0x142423640  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -880,7 +880,7 @@ void ArrayDataBase<unsigned char, AllocatorLH<unsigned char, 2>, ArrayDefaultPol
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH
 
-// @f4 0x1424236f0
+// @f4 0x1424236f0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_uchar_2 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* param_rdx, uint64_t param_r8);
 
@@ -912,7 +912,7 @@ extern "C" void Scaleform_ArrayData_Resize_uchar_2(Scaleform_ArrayData_Resize_Us
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uchar_2
 
-// @f4 0x142423770
+// @f4 0x142423770  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -939,7 +939,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* phe
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH
 
-// @f4 0x1424237d0
+// @f4 0x1424237d0  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:40
 struct Target
 {
     virtual void v0();

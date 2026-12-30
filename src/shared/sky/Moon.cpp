@@ -12,7 +12,7 @@
 #include "shared/FixedString.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140646eb0
+// @f4 0x140646eb0  shared/sky/Moon.cpp:453
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" uint32_t Moon_eCurrentPhase;
@@ -42,7 +42,7 @@ extern "C" bool Moon_UpdatePhase(Cls* self)
     return false;
 }
 
-// @f4 0x140646f20
+// @f4 0x140646f20  shared/sky/Moon.cpp:59
 namespace ns_Moon_ctor {
 struct NiRefObject {
     virtual void destroy() = 0;
@@ -126,7 +126,7 @@ Moon::Moon(const char* apMoonName,
 }
 }   // namespace ns_Moon_ctor
 
-// @f4 0x140647230
+// @f4 0x140647230  shared/sky/Moon.cpp:103
 namespace ns_Moon_dtor {
 struct Moon;
 struct BSTriShape;
@@ -382,7 +382,7 @@ void Moon_dtor(Moon* apThis)
 }
 }   // namespace ns_Moon_dtor
 
-// @f4 0x1406483a0
+// @f4 0x1406483a0  shared/sky/Moon.cpp:474
 namespace ns_Moon_RemoveTextures {
 struct TypeNode {
     uint64_t unk00;
@@ -481,7 +481,7 @@ void Moon::RemoveTextures()
 }
 }   // namespace ns_Moon_RemoveTextures
 
-// @f4 0x140648550
+// @f4 0x140648550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Moon_lambda_d26ee4a9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -495,7 +495,7 @@ bool Moon_lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Moon_lambda_d26ee4a9_operator_call
 
-// @f4 0x1406485d0
+// @f4 0x1406485d0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -509,7 +509,7 @@ bool Moon_lambda_a28fefef_operator_call(const uint32_t& key, void* const& item)
     return false;
 }
 
-// @f4 0x140648660
+// @f4 0x140648660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Moon_lambda_1e0d3821_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -537,7 +537,7 @@ bool Moon_lambda_1e0d3821_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Moon_lambda_1e0d3821_operator_call
 
-// @f4 0x1406486b0
+// @f4 0x1406486b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Moon_lambda_1e0d3821_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -557,7 +557,7 @@ bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Moon_lambda_1e0d3821_helper_func_cdecl
 
-// @f4 0x140648730
+// @f4 0x140648730  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -567,7 +567,7 @@ bool Moon_lambda_4dbb3a10_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140648750
+// @f4 0x140648750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -581,7 +581,7 @@ bool Moon_lambda_4dbb3a10_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl
 
-// @f4 0x1406487b0
+// @f4 0x1406487b0  gamebryo/corelibs/nimain/NiBillboardNode.inl:20
 namespace ns_NiBillboardNode_ctor {
 struct NiBillboardNode;
 
@@ -604,7 +604,7 @@ NiBillboardNode* NiBillboardNode_ctor(NiBillboardNode* apThis)
 }
 }   // namespace ns_NiBillboardNode_ctor
 
-// @f4 0x140648810
+// @f4 0x140648810  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiAlphaProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -641,7 +641,7 @@ RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, NiRefObj
 }
 }   // namespace ns_NiPointer_NiAlphaProperty_operator_assign
 
-// @f4 0x140648850
+// @f4 0x140648850  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiBillboardNode_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -723,7 +723,7 @@ void* NiBillboardNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiBillboardNode_scalar_deleting_dtor
 
-// @f4 0x140648a30
+// @f4 0x140648a30  gamebryo/corelibs/nimain/NiBillboardNode.h:33
 extern const NiRTTI NiBillboardNode_ms_RTTI;
 
 class NiBillboardNode {
@@ -737,7 +737,7 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
     return &NiBillboardNode_ms_RTTI;
 }
 
-// @f4 0x140648a40
+// @f4 0x140648a40  shared/sky/Sky.h:449
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -761,7 +761,7 @@ void* Sky_GetStars(UnkObject* self) {
     return self->unk78;
 }
 
-// @f4 0x140648a50
+// @f4 0x140648a50  shared/sky/Sky.h:706
 namespace ns_Sky_GetSunriseBegin {
 extern "C" float Sky_GetSunriseBegin_fcache;
 extern "C" const float real_3e2aaaab;
@@ -787,7 +787,7 @@ extern "C" float Sky_GetSunriseBegin(Sky* self)
 }
 }   // namespace ns_Sky_GetSunriseBegin
 
-// @f4 0x140648aa0
+// @f4 0x140648aa0  shared/sky/Sky.h:720
 // Settings block whose byte at 0x81 holds a level in sixths.
 struct LevelSource
 {
@@ -819,7 +819,7 @@ float LevelOwner::Sky_GetSunriseEnd()
     return Sky_GetSunriseEnd_fcache;
 }
 
-// @f4 0x140648af0
+// @f4 0x140648af0  shared/sky/Sky.h:734
 // Settings record; the level byte sits at 0x82.
 struct LevelSettings
 {
@@ -849,7 +849,7 @@ float Sky_GetSunsetBegin(SettingsOwner* owner)
     return Sky_GetSunsetBegin_fcache;
 }
 
-// @f4 0x140648b40
+// @f4 0x140648b40  shared/sky/Sky.h:748
 namespace ns_Sky_GetSunsetEnd {
 extern float real_3e2aaaab;
 extern float Sky_GetSunsetEnd_fcache;
@@ -875,7 +875,7 @@ float Sky_GetSunsetEnd(ActorState* state)
 }
 }   // namespace ns_Sky_GetSunsetEnd
 
-// @f4 0x140648b90
+// @f4 0x140648b90  shared/tesforms/world/TESClimate.h:115
 // Reasoned: byte i of the four at 0x80 (0 out of range).
 struct TESClimate_GetTransTime_Object
 {
@@ -892,7 +892,7 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
     return 0;
 }
 
-// @f4 0x140648bb0
+// @f4 0x140648bb0  shared/sky/Stars.h:53
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
 struct UnkFloatSource
@@ -908,7 +908,7 @@ float Stars_GetVisibility(UnkFloatSource* self)
     return self->unk18;
 }
 
-// @f4 0x140648bc0
+// @f4 0x140648bc0  shared/sky/Sun.h:113
 extern float Sun_fSunAlphaTransTime_uValue_str;
 
 float Sun_QSunAlphaTransTime()
@@ -916,7 +916,7 @@ float Sun_QSunAlphaTransTime()
     return Sun_fSunAlphaTransTime_uValue_str;
 }
 
-// @f4 0x140648bd0
+// @f4 0x140648bd0  shared/sky/Sun.h:114
 extern float Sun_fSunXExtreme_uValue_str;
 
 float Sun_QSunXExtreme()
@@ -924,7 +924,7 @@ float Sun_QSunXExtreme()
     return Sun_fSunXExtreme_uValue_str;
 }
 
-// @f4 0x140648be0
+// @f4 0x140648be0  shared/sky/Sun.h:115
 extern float Sun_fSunYExtreme_uValue_str;
 
 float Sun_QSunYExtreme()
@@ -932,7 +932,7 @@ float Sun_QSunYExtreme()
     return Sun_fSunYExtreme_uValue_str;
 }
 
-// @f4 0x140648bf0
+// @f4 0x140648bf0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiBillboardNode_Release {
 // NiPointer_NiBillboardNode_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -959,7 +959,7 @@ void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 }
 }   // namespace ns_NiPointer_NiBillboardNode_Release
 
-// @f4 0x140648c10
+// @f4 0x140648c10  gamebryo/corelibs/nimain/NiAVObject.inl:428
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
     if (enabled) {
@@ -969,7 +969,7 @@ void SetQwordBitAt108Mask20(uint64_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x140648c30
+// @f4 0x140648c30  gamebryo/corelibs/nimain/niflags.h:33
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -989,7 +989,7 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     return this;
 }
 
-// @f4 0x140648c50
+// @f4 0x140648c50  gamebryo/corelibs/nimain/NiBillboardNode.h:37
 uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
@@ -997,7 +997,7 @@ uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, 
     return self;
 }
 
-// @f4 0x140648c80
+// @f4 0x140648c80  gamebryo/corelibs/nimain/NiBillboardNode.inl:25
 namespace ns_NiBillboardNode_SetMode {
 struct NiBillboardNode;
 
@@ -1015,7 +1015,7 @@ void NiBillboardNode::SetMode(unsigned short eMode)
 }
 }   // namespace ns_NiBillboardNode_SetMode
 
-// @f4 0x140648ca0
+// @f4 0x140648ca0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:103
 // NiAlphaProperty_SetNoSorter: sets or clears flag 0x2000 of the 16-bit flags at +0x28.
 // src: reasoned (name unknown)
 struct NiAlphaProperty {
@@ -1038,7 +1038,7 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool a_set)
     }
 }
 
-// @f4 0x140648cc0
+// @f4 0x140648cc0  bsshader/shaders/BSSkyShaderProperty.h:79
 struct Obj {
     char m_pad[0xa8];
     int m_value;
@@ -1046,7 +1046,7 @@ struct Obj {
 
 void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int v) { self->m_value = v; }
 
-// @f4 0x1429da370
+// @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

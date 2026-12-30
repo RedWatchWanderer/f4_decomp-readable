@@ -16,7 +16,7 @@
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14013fdb0
+// @f4 0x14013fdb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -32,7 +32,7 @@ bool BGSIdleCollection_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSIdleCollection_lambda_3917b636_operator_call
 
-// @f4 0x14013fe00
+// @f4 0x14013fe00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSIdleCollection_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -52,7 +52,7 @@ bool BGSIdleCollection_lambda_4b841932_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BGSIdleCollection_lambda_4b841932_operator_call
 
-// @f4 0x14013fe50
+// @f4 0x14013fe50  shared/formcomponents/BGSIdleCollection.cpp:54
 // Constructs an empty idle collection.
 // Written after the matched Skyrim SE source of the same constructor (skyrim_decomp, CC0).
 
@@ -85,7 +85,7 @@ BGSIdleCollection::BGSIdleCollection() :
 {
 }
 
-// @f4 0x14013fe80
+// @f4 0x14013fe80  shared/formcomponents/BGSIdleCollection.cpp:60
 namespace ns_BGSIdleCollection_dtor {
 // BGSIdleCollection destructor: 40 bytes.
 // Class and base names are the game's own (src: RTTI): the destructor
@@ -114,7 +114,7 @@ BGSIdleCollection::~BGSIdleCollection()
 }
 }   // namespace ns_BGSIdleCollection_dtor
 
-// @f4 0x14013feb0
+// @f4 0x14013feb0  shared/formcomponents/BGSIdleCollection.cpp:66
 namespace ns_BGSIdleCollection_InitializeDataComponent {
 // BGSIdleCollection virtual slot 2: resets the collection to empty. // src: RTTI
 
@@ -138,7 +138,7 @@ void BGSIdleCollection::Unk10()
 }
 }   // namespace ns_BGSIdleCollection_InitializeDataComponent
 
-// @f4 0x140140520
+// @f4 0x140140520  shared/formcomponents/BGSIdleCollection.cpp:256
 struct Object
 {
     bool BGSIdleCollection_GetPickType() const;
@@ -153,7 +153,7 @@ bool Object::BGSIdleCollection_GetPickType() const
     return (flags & 1) != 0;
 }
 
-// @f4 0x140140530
+// @f4 0x140140530  shared/formcomponents/BGSIdleCollection.cpp:265
 // Object whose two selectable state bits live in the byte at offset 8.
 // Bits 0 and 1 are cleared first, then bit 0 is set for state 1.
 struct StateFlags {
@@ -174,7 +174,7 @@ void BGSIdleCollection_SetPickType(StateFlags* self, int state) {
     }
 }
 
-// @f4 0x1401408a0
+// @f4 0x1401408a0  shared/formcomponents/BGSIdleCollection.cpp:819
 namespace ns_BGSIdleCollection_HasIdleForActor {
 class TESIdleForm
 {
@@ -222,7 +222,7 @@ bool BGSIdleCollection::HasIdleForActor(Actor* apActor, TESObjectREFR* apTargetR
 }
 }   // namespace ns_BGSIdleCollection_HasIdleForActor
 
-// @f4 0x140140990
+// @f4 0x140140990  shared/formcomponents/BGSIdleCollection.cpp:847
 namespace ns_BGSIdleCollection_GetIdlesForActor {
 // addr: 0x140140990
 // src: reasoned from PC_PDB_2019 0x140140990
@@ -306,7 +306,7 @@ unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
 }
 }   // namespace ns_BGSIdleCollection_GetIdlesForActor
 
-// @f4 0x140140ab0
+// @f4 0x140140ab0  shared/formcomponents/BGSIdleCollection.cpp:36
 namespace ns_LoadBGSIdleCollectionHelper_LoadIdleArray {
 class TESIdleForm;
 
@@ -356,7 +356,7 @@ void LoadBGSIdleCollectionHelper::LoadIdleArray(TESFile* apFile, unsigned char a
 }
 }   // namespace ns_LoadBGSIdleCollectionHelper_LoadIdleArray
 
-// @f4 0x140140b70
+// @f4 0x140140b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSIdleCollection_lambda_65e6845d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -372,7 +372,7 @@ bool BGSIdleCollection_lambda_65e6845d_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSIdleCollection_lambda_65e6845d_operator_call
 
-// @f4 0x140140bf0
+// @f4 0x140140bf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSIdleCollection_lambda_de11cc67_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -388,7 +388,7 @@ bool BGSIdleCollection_lambda_de11cc67_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSIdleCollection_lambda_de11cc67_operator_call
 
-// @f4 0x140140c80
+// @f4 0x140140c80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSIdleCollection_lambda_63b9d3bb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -402,7 +402,7 @@ bool BGSIdleCollection_lambda_63b9d3bb_operator_call(void* context, void* const&
 }
 }   // namespace ns_BGSIdleCollection_lambda_63b9d3bb_operator_call
 
-// @f4 0x140140ca0
+// @f4 0x140140ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -416,7 +416,7 @@ bool BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl
 
-// @f4 0x140140cf0
+// @f4 0x140140cf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -436,7 +436,7 @@ bool BGSIdleCollection_lambda_b04e91e7_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call
 
-// @f4 0x140140d40
+// @f4 0x140140d40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -485,7 +485,7 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
     }
 }
 
-// @f4 0x140140e40
+// @f4 0x140140e40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -517,7 +517,7 @@ uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection(ScrapP
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection
 
-// @f4 0x140140ea0
+// @f4 0x140140ea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -535,7 +535,7 @@ uint32_t Array::BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSI
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection
 
-// @f4 0x1429aab70
+// @f4 0x1429aab70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection();
@@ -555,7 +555,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdl
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection
 
-// @f4 0x1429aaba0
+// @f4 0x1429aaba0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -563,7 +563,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429aabb0
+// @f4 0x1429aabb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection;
 void* atexit_atonexit(void*);
@@ -573,7 +573,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleColle
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIdleCollection
 
-// @f4 0x1429aabc0
+// @f4 0x1429aabc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection;
 void* atexit_atonexit(void*);
@@ -583,7 +583,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSIdleCollection
 
-// @f4 0x1429aabd0
+// @f4 0x1429aabd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection;
 void* atexit_atonexit(void*);
@@ -593,7 +593,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIdleCollection
 
-// @f4 0x1429aabe0
+// @f4 0x1429aabe0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSIdleCollection {
 extern float DEG_1_BGSIdleCollection;
 extern float DEG_15_BGSIdleCollection;
@@ -605,7 +605,7 @@ void init_DEG_15_BGSIdleCollection()
 }
 }   // namespace ns_init_DEG_15_BGSIdleCollection
 
-// @f4 0x1429aac00
+// @f4 0x1429aac00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSIdleCollection {
 extern float DEG_TO_RAD_BGSIdleCollection;
 extern float DEG_1_BGSIdleCollection;
@@ -616,7 +616,7 @@ void init_DEG_1_BGSIdleCollection()
 }
 }   // namespace ns_init_DEG_1_BGSIdleCollection
 
-// @f4 0x1429aac20
+// @f4 0x1429aac20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSIdleCollection[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -625,7 +625,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSIdleCollection()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSIdleCollection, 0);
 }
 
-// @f4 0x1429aac30
+// @f4 0x1429aac30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSIdleCollection {
 extern float fHk2BSScaleSC_BGSIdleCollection;
 extern float fBS2HkScaleSC_BGSIdleCollection;
@@ -637,7 +637,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSIdleCollection()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSIdleCollection
 
-// @f4 0x1429aac50
+// @f4 0x1429aac50  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSIdleCollection {
 extern float DEG_15_BGSIdleCollection;
 extern float fMaxAngleToConsiderForwardC_BGSIdleCollection;
@@ -648,7 +648,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSIdleCollection()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSIdleCollection
 
-// @f4 0x1429aac70
+// @f4 0x1429aac70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSIdleCollection {
 extern float DEG_1_BGSIdleCollection;
 extern float fSmallAngleS_BGSIdleCollection;
@@ -659,7 +659,7 @@ void init_Movement_Constants_fSmallAngleS_BGSIdleCollection()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSIdleCollection
 
-// @f4 0x1429aac90
+// @f4 0x1429aac90  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSIdleCollection {
 extern float DEG_1_BGSIdleCollection;
 extern float fSmallAngleSpeedS_BGSIdleCollection;
@@ -670,7 +670,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSIdleCollection()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSIdleCollection
 
-// @f4 0x1429aacb0
+// @f4 0x1429aacb0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSIdleCollection {
 extern "C" float fBS2HkScaleSC_BGSIdleCollection;
 extern "C" float vBS2HkScaleSC_BGSIdleCollection;
@@ -687,7 +687,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSIdleCollection()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSIdleCollection
 
-// @f4 0x1429aace0
+// @f4 0x1429aace0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSIdleCollection {
 extern "C" float fHk2BSScaleSC_BGSIdleCollection;
 extern "C" float vHk2BSScaleSC_BGSIdleCollection;

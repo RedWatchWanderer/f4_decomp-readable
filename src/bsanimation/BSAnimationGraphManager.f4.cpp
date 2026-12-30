@@ -25,7 +25,7 @@
 #include "types/AnimVariableCacheInfo.h"
 #include "types/BShkbAnimationGraph.h"
 
-// @f4 0x141607f80
+// @f4 0x141607f80  bsanimation/BSAnimationGraphManager.cpp:126
 namespace ns_BSAnimationGraphManager_SetTargets {
 class BSAnimationGraphManager;
 
@@ -165,7 +165,7 @@ bool BSAnimationGraphManager::SetTargets(const BSScrapArray<NiAVObject*>& arNode
 }
 }   // namespace ns_BSAnimationGraphManager_SetTargets
 
-// @f4 0x1416086a0
+// @f4 0x1416086a0  bsanimation/BSAnimationGraphManager.cpp:283
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAnimationGraphManager_ProcessGraphEvent {
@@ -399,7 +399,7 @@ unsigned int BSAnimationGraphManager::ProcessGraphEvent(const BSFixedString& arE
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141608a90
+// @f4 0x141608a90  bsanimation/BSAnimationGraphManager.cpp:355
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAnimationGraphManager_AddDependentManager_BSTArray {
@@ -563,7 +563,7 @@ bool BSAnimationGraphManager::AddDependentManager(const ManagerPtr& aspGraphMana
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141608e00
+// @f4 0x141608e00  bsanimation/BSAnimationGraphManager.cpp:387
 namespace ns_BSAnimationGraphManager_Save {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -626,7 +626,7 @@ uint8_t __fastcall LocalTarget(Obj_1608e00* self, IAnimationStreamWrite* s, uint
 }
 }   // namespace ns_BSAnimationGraphManager_Save
 
-// @f4 0x141608f50
+// @f4 0x141608f50  bsanimation/BSAnimationGraphManager.cpp:414
 namespace ns_BSAnimationGraphManager_Load {
 // src: PC_PDB_2019 0x141608f50
 
@@ -815,7 +815,7 @@ bool BSAnimationGraphManager::Load(IAnimationStreamRead& arReadFrom)
 }
 }   // namespace ns_BSAnimationGraphManager_Load
 
-// @f4 0x141609160
+// @f4 0x141609160  bsanimation/BSAnimationGraphManager.cpp:448
 namespace ns_BSAnimationGraphManager_RevertManager {
 template <class T>
 class BSScrapArray {
@@ -901,7 +901,7 @@ bool __fastcall TargetFunc(Obj* self) {
 }
 }   // namespace ns_BSAnimationGraphManager_RevertManager
 
-// @f4 0x141609910
+// @f4 0x141609910  bscore/BSTArray.inl:641
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_Add_DependentManagerSmartPtr {
@@ -1045,7 +1045,7 @@ unsigned int BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArra
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416099f0
+// @f4 0x1416099f0  bsanimation/BSAnimationGraphManager.cpp:526
 namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator {
 class BSAnimationGraphChannel;
 
@@ -1136,7 +1136,7 @@ bool BSAnimationGraphManager::AddDependentManagerHelper<BSScrapArrayAllocator>(
 }
 }   // namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator
 
-// @f4 0x141609cd0
+// @f4 0x141609cd0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSAnimationGraphChannel {
 // src: PC_PDB_2019 0x141609cd0
@@ -1222,7 +1222,7 @@ template bool BSTArray<ChannelPointer, BSTArrayHeapAllocator>::AppendTo<ChannelP
 }   // namespace ns_BSTArray_AppendTo_BSAnimationGraphChannel
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14160a4d0
+// @f4 0x14160a4d0  bsanimation/BSAnimationGraphManager.cpp:48
 namespace ns_MoveTo_BSAnimationGraphManager {
 class BSFixedString
 {
@@ -1283,7 +1283,7 @@ void MoveTo_BSAnimationGraphManager(BSScrapArray<Tuple>& arSource, BSTArray<Tupl
 }
 }   // namespace ns_MoveTo_BSAnimationGraphManager
 
-// @f4 0x14160b600
+// @f4 0x14160b600  bsanimation/BSAnimationGraphManager.cpp:634
 namespace ns_BSAnimationGraphManager_UnregisterChannels_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1440,7 +1440,7 @@ void BSAnimationGraphManager::UnregisterChannels(const Unknown_ScrapArray& aspGr
 }
 }   // namespace ns_BSAnimationGraphManager_UnregisterChannels_BSScrapArrayAllocator
 
-// @f4 0x14160b880
+// @f4 0x14160b880  bsanimation/BSAnimationGraphManager.cpp:634
 namespace ns_BSAnimationGraphManager_UnregisterChannels_BSTArrayHeapAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1598,7 +1598,7 @@ void BSAnimationGraphManager::UnregisterChannels(const Unknown_HeapArray& aspGra
 }
 }   // namespace ns_BSAnimationGraphManager_UnregisterChannels_BSTArrayHeapAllocator
 
-// @f4 0x14160bb00
+// @f4 0x14160bb00  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_ef7c0a6e {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;

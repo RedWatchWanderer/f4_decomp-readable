@@ -8,7 +8,7 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 
-// @f4 0x1413d4f40
+// @f4 0x1413d4f40  game/script/bindings/BGSMathBindings.cpp:54
 namespace ns_GameScript_st_Math_atan {
 extern float RAD_TO_DEG_BGSMathBindings;
 float atanf_2(float);
@@ -20,7 +20,7 @@ float GameScript_st_Math_atan(void* apVM, unsigned int auiStackID, void* formal,
 }
 }   // namespace ns_GameScript_st_Math_atan
 
-// @f4 0x1413d5050
+// @f4 0x1413d5050  game/script/bindings/BGSMathBindings.cpp:94
 extern const float DEG_TO_RAD_BGSMathBindings;
 
 float GameScript_st_Math_DegreesToRadians(void*, void*, void*, float value)
@@ -28,7 +28,7 @@ float GameScript_st_Math_DegreesToRadians(void*, void*, void*, float value)
     return DEG_TO_RAD_BGSMathBindings * value;
 }
 
-// @f4 0x1413d5120
+// @f4 0x1413d5120  game/script/bindings/BGSMathBindings.cpp:134
 namespace ns_GameScript_st_Math_RadiansToDegrees {
 extern const float RAD_TO_DEG_BGSMathBindings;
 
@@ -38,7 +38,7 @@ float GameScript_st_Math_RadiansToDegrees(void*, void*, void*, float arg1)
 }
 }   // namespace ns_GameScript_st_Math_RadiansToDegrees
 
-// @f4 0x1413d52a0
+// @f4 0x1413d52a0  game/script/bindings/BGSMathBindings.cpp:176
 namespace ns_GameScript_BindMathToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -279,7 +279,7 @@ void GameScript_BindMathToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindMathToScript
 
-// @f4 0x1413d5df0
+// @f4 0x1413d5df0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor {
 class TESFaction;
 typedef void (*StaticFloatCallback)(TESFaction*, uint32_t);
@@ -376,7 +376,7 @@ NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_Stat
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_ctor
 
-// @f4 0x1413d5e90
+// @f4 0x1413d5e90  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -427,7 +427,7 @@ NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_ctor
 
-// @f4 0x1413d5f30
+// @f4 0x1413d5f30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_BGSMathBindings {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -555,7 +555,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings(void* apArg1
 }
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings
 
-// @f4 0x1413d6140
+// @f4 0x1413d6140  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_int_float {
 // src: PC_PDB_2019 BSScript::Variable
 struct Variable;
@@ -615,7 +615,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_int_float
 
-// @f4 0x1413d6300
+// @f4 0x1413d6300  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -630,7 +630,7 @@ bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub(Attac
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_int_float_HasStub
 
-// @f4 0x1413d6310
+// @f4 0x1413d6310  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -645,7 +645,7 @@ bool BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub(Att
 }
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_HasStub
 
-// @f4 0x1413d6320
+// @f4 0x1413d6320  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -660,7 +660,7 @@ bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_float(Attached12ed* self
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_float
 
-// @f4 0x1413d6330
+// @f4 0x1413d6330  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_int_float {
 namespace BSScript {
 struct StaticFunctionTag;
@@ -749,7 +749,7 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, int, float>::Marshall
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_int_float
 
-// @f4 0x1413d63d0
+// @f4 0x1413d63d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings {
 namespace BSScript {
 struct StaticFunctionTag;
@@ -838,7 +838,7 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, float, float>::Marsha
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSMathBindings
 
-// @f4 0x1413d6470
+// @f4 0x1413d6470  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSMathBindings {
 class Actor;
 class BGSEncounterZone;
@@ -1047,7 +1047,7 @@ bool NativeFunction2<StaticFunctionTag, float, float, float >::MarshallAndDispat
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSMathBindings
 
-// @f4 0x142ad9520
+// @f4 0x142ad9520  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSMathBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSMathBindings;
@@ -1063,7 +1063,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSMathBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSMathBindings
 
-// @f4 0x142ad9550
+// @f4 0x142ad9550  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSMathBindings[];
@@ -1078,7 +1078,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSMathBindings
 
-// @f4 0x142ad9580
+// @f4 0x142ad9580  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSMathBindings;
 
@@ -1092,7 +1092,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSMathBindings()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSMathBindings);
 }
 
-// @f4 0x142ad95b0
+// @f4 0x142ad95b0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSMathBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSMathBindings;
@@ -1108,7 +1108,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSMathBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSMathBindings
 
-// @f4 0x142ad95e0
+// @f4 0x142ad95e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSMathBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSMathBindings[];

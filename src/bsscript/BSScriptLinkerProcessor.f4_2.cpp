@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
-// @f4 0x14279a000
+// @f4 0x14279a000  bsscript/BSScriptLinkerProcessor.cpp:186
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

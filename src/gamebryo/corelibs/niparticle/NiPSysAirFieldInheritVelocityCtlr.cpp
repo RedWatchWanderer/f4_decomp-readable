@@ -14,7 +14,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
 
-// @f4 0x141c67e40
+// @f4 0x141c67e40  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:62
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
 // NiPSysAirFieldInheritVelocityCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -63,7 +63,7 @@ NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVel
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone
 
-// @f4 0x141c67f20
+// @f4 0x141c67f20  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:77
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysAirFieldInheritVelocityCtlr_LoadBinary(void)
@@ -72,7 +72,7 @@ void NiPSysAirFieldInheritVelocityCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c67f30
+// @f4 0x141c67f30  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:82
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysAirFieldInheritVelocityCtlr_LinkObject(void)
@@ -81,7 +81,7 @@ void NiPSysAirFieldInheritVelocityCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c67f40
+// @f4 0x141c67f40  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:87
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables(void)
@@ -90,7 +90,7 @@ void NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c67f50
+// @f4 0x141c67f50  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:92
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
@@ -99,7 +99,7 @@ void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c67f60
+// @f4 0x141c67f60  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:97
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
@@ -108,7 +108,7 @@ void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c68020
+// @f4 0x141c68020  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:26
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldInheritVelocityCtlr_vftable[];
@@ -130,7 +130,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor_char
 
-// @f4 0x141c68050
+// @f4 0x141c68050  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:30
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldInheritVelocityCtlr_vftable[];
@@ -152,7 +152,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_ctor
 
-// @f4 0x141c68080
+// @f4 0x141c68080  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:35
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -296,7 +296,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
 
-// @f4 0x141c68120
+// @f4 0x141c68120  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:49
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue {
 // The inherited velocity of the controlled air field.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -338,7 +338,7 @@ void NiPSysAirFieldInheritVelocityCtlr::GetTargetFloatValue(float& fValue) const
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetTargetFloatValue
 
-// @f4 0x141c68130
+// @f4 0x141c68130  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:54
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_SetTargetFloatValue {
 
 class NiPSysAirFieldInheritVelocityCtlr
@@ -361,7 +361,7 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_SetTargetFloatValue
 
-// @f4 0x141c68160
+// @f4 0x141c68160  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:74
 void NiPSysAirFieldInheritVelocityCtlr_CreateObject();
 
 void CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create(void)
@@ -400,7 +400,7 @@ void* NiPSysAirFieldInheritVelocityCtlr_scalar_deleting_dtor(void* apArg1, int a
     return apArg1;
 }
 
-// @f4 0x141c681f0
+// @f4 0x141c681f0  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.h:24
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetRTTI {
 extern const NiRTTI NiPSysAirFieldInheritVelocityCtlr_ms_RTTI;
 
@@ -416,7 +416,7 @@ const NiRTTI* NiPSysAirFieldInheritVelocityCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_GetRTTI
 
-// @f4 0x141c68200
+// @f4 0x141c68200  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.inl:76
 class Cls {
 public:
     uint64_t unk00;
@@ -447,7 +447,7 @@ void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float v)
     m_f7c = t;
 }
 
-// @f4 0x142af2dc0
+// @f4 0x142af2dc0  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldInheritVelocityCtlr_ms_RTTI;

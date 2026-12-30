@@ -3,14 +3,14 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142b4fa90
+// @f4 0x142b4fa90  bsshader/shaders/BSDFLightShader.cpp:43
 namespace ns_init_uiOrthoShadowFilter {
 // src: PC_PDB_2019 0x142b4fa90: uiOrthoShadowFilter. One definition, two functions: its dynamic initializer 0x142b4fa90 and its atexit
 // destructor 0x142c0b7d0.
 SettingT<INIPrefSettingCollection> uiOrthoShadowFilter("uiOrthoShadowFilter:Display", 3u);
 }   // namespace ns_init_uiOrthoShadowFilter
 
-// @f4 0x142b4faf0
+// @f4 0x142b4faf0  bsshader/shaders/BSDFLightShader.cpp:42
 namespace ns_init_uiShadowFilter {
 // src: PC_PDB_2019 0x142b4faf0: uiShadowFilter. One definition, two functions: its dynamic initializer 0x142b4faf0 and its atexit
 // destructor 0x142c0b810.

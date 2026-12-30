@@ -12,7 +12,7 @@
 #include "Actor.h"
 #include "shared/CombatTargetLocationAngle.h"
 
-// @f4 0x141095360
+// @f4 0x141095360  game/ai/combat/CombatTargetMap.cpp:896
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTargetMap_FindTargetReservations {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -194,7 +194,7 @@ bool CombatTargetMap::FindTargetReservations(unsigned int auiTargetID, BSPointer
 }   // namespace ns_CombatTargetMap_FindTargetReservations
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141095580
+// @f4 0x141095580  game/ai/combat/CombatTargetMap.cpp:940
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTargetMap_ReserveTarget_uint {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -428,7 +428,7 @@ CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int auiTargetID, B
 }   // namespace ns_CombatTargetMap_ReserveTarget_uint
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141095750
+// @f4 0x141095750  game/ai/combat/CombatTargetMap.cpp:957
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTargetMap_UnreserveTarget {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -707,7 +707,7 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* apTargetLocation)
 }   // namespace ns_CombatTargetMap_UnreserveTarget
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1410958c0
+// @f4 0x1410958c0  game/ai/combat/CombatTargetMap.cpp:977
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTargetMap_ReserveTarget_CombatTargetLocation {
 #define BSTARRAY_SPECIAL_MEMBERS

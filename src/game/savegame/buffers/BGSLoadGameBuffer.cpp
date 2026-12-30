@@ -8,7 +8,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140d069a0
+// @f4 0x140d069a0  game/savegame/buffers/BGSLoadGameBuffer.cpp:21
 namespace ns_BGSLoadGameBuffer_ctor {
 struct BGSLoadGameBuffer
 {
@@ -32,7 +32,7 @@ BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* apThis)
 }
 }   // namespace ns_BGSLoadGameBuffer_ctor
 
-// @f4 0x140d069d0
+// @f4 0x140d069d0  game/savegame/buffers/BGSLoadGameBuffer.cpp:25
 extern uint8_t BGSLoadGameBuffer_vftable[];
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
@@ -47,7 +47,7 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x140d06a10
+// @f4 0x140d06a10  game/savegame/buffers/BGSLoadGameBuffer.cpp:37
 extern "C" void LoadGameDataFromFileFunction(void* self, void* src, uint32_t size);
 extern "C" void BGSLoadGameBuffer_Load_uint(void* self, void* dst, uint32_t size);
 
@@ -59,7 +59,7 @@ extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst)
     BGSLoadGameBuffer_Load_uint(self, dst, size);
 }
 
-// @f4 0x140d06a60
+// @f4 0x140d06a60  game/savegame/buffers/BGSLoadGameBuffer.cpp:47
 namespace ns_BGSLoadGameBuffer_Load_uint {
 class BGSSaveLoadFile;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -94,7 +94,7 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 }
 }   // namespace ns_BGSLoadGameBuffer_Load_uint
 
-// @f4 0x140d06af0
+// @f4 0x140d06af0  game/savegame/buffers/BGSLoadGameBuffer.cpp:62
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
@@ -108,7 +108,7 @@ void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, ui
     *reinterpret_cast<uint32_t*>((self + 0x24)) = aiPosition;
 }
 
-// @f4 0x140d06b20
+// @f4 0x140d06b20  game/savegame/buffers/BGSLoadGameBuffer.cpp:73
 namespace ns_BGSLoadGameBuffer_SetBufferSize {
 class BGSSaveLoadScrapBuffer
 {
@@ -155,7 +155,7 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 }
 }   // namespace ns_BGSLoadGameBuffer_SetBufferSize
 
-// @f4 0x140d06ba0
+// @f4 0x140d06ba0  game/savegame/buffers/BGSLoadGameBuffer.cpp:30
 extern void* pSaveLoadGame;
 void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
 
@@ -164,7 +164,7 @@ void BGSLoadGameBuffer_GetVersion()
     BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
 }
 
-// @f4 0x140d06bc0
+// @f4 0x140d06bc0  game/savegame/buffers/BGSLoadGameBuffer.cpp:98
 struct Bytes3_BGSLoadGameBuffer_LoadFormID { uint8_t a, b, c; };
 
 uint32_t BGSNumericIDIndex_GetNumericID(Bytes3_BGSLoadGameBuffer_LoadFormID* v);
@@ -191,7 +191,7 @@ bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t*
     return (v.a || v.b || v.c) && r == 0;
 }
 
-// @f4 0x140d06d40
+// @f4 0x140d06d40  game/savegame/buffers/BGSLoadGameBuffer.cpp:135
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString {
 class BGSLoadGameBuffer;
 class BSFixedString
@@ -210,7 +210,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* object, BSFi
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString
 
-// @f4 0x140d06d80
+// @f4 0x140d06d80  game/savegame/buffers/BGSLoadGameBuffer.cpp:144
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedStringCS {
 class BGSLoadGameBuffer;
 // The parsed description the reader fills.  src: reasoned name
@@ -233,7 +233,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(BGSLoadGameBuffer* source, vo
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedStringCS
 
-// @f4 0x140d06dc0
+// @f4 0x140d06dc0  game/savegame/buffers/BGSLoadGameBuffer.cpp:203
 namespace ns_BGSLoadGameBuffer_LoadVariableSizedValue {
 // src: PC_PDB_2019 0x140d06dc0
 // v18: off, then self=this, then Buffer.pData via implicit this ([rcx+8]), then add off.
@@ -286,7 +286,7 @@ unsigned int BGSLoadGameBuffer::LoadVariableSizedValue()
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadVariableSizedValue
 
-// @f4 0x140d06e20
+// @f4 0x140d06e20  game/savegame/buffers/BGSLoadGameBuffer.cpp:179
 // Copies the next bytes of the save data into the caller's storage and moves the read position past them; the
 // element size is not used here.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -311,7 +311,7 @@ void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t si
     position += size;
 }
 
-// @f4 0x140d06e60
+// @f4 0x140d06e60  game/savegame/buffers/BGSLoadGameBuffer.cpp:154
 namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3 {
 // addr: 0x140d06e60
 // src: PC_PDB_2019 0x140d06e60
@@ -349,7 +349,7 @@ void BGSLoadGameBuffer::LoadData(NiMatrix3* apData, unsigned int auiSize)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3
 
-// @f4 0x140d06ee0
+// @f4 0x140d06ee0  game/savegame/buffers/BGSLoadGameBuffer.cpp:168
 
 struct BGSLoadGameBuffer
 {
@@ -373,7 +373,7 @@ void BGSLoadGameBuffer::LoadData(NiPoint3A* apData, unsigned int auiSize)
     }
 }
 
-// @f4 0x140d06f20
+// @f4 0x140d06f20  game/savegame/buffers/BGSLoadGameBuffer.cpp:249
 namespace ns_BGSLoadGameBuffer_LoadDataHalf_float {
 namespace BSUtilities
 {
@@ -410,7 +410,7 @@ void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_float
 
-// @f4 0x140d06f80
+// @f4 0x140d06f80  game/savegame/buffers/BGSLoadGameBuffer.cpp:266
 namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3 {
 
 
@@ -461,7 +461,7 @@ void BGSLoadGameBuffer::LoadDataHalf(NiMatrix3* apData, unsigned int)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3
 
-// @f4 0x140d07000
+// @f4 0x140d07000  game/savegame/buffers/BGSLoadGameBuffer.cpp:80
 // An output stream over a fixed buffer.  src: reasoned name
 struct ByteStream {
     uint8_t m_pad00[8];         // 0x00
@@ -517,7 +517,7 @@ void* BGSLoadGameBuffer_scalar_deleting_dtor(BGSLoadGameBuffer* apArg1, int apAr
 }
 }   // namespace ns_BGSLoadGameBuffer_scalar_deleting_dtor
 
-// @f4 0x140d070f0
+// @f4 0x140d070f0  game/savegame/buffers/BGSLoadGameBuffer.h:105
 namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiQuaternion {
 namespace BSUtilities
 {

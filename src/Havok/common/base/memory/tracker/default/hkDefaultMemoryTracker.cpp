@@ -13,7 +13,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "fields/hkDefaultMemoryTracker.h"
 
-// @f4 0x141ac3630
+// @f4 0x141ac3630  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:44
 namespace ns_hkDefaultMemoryTracker_ClassAlloc_operator_eq {
 struct hkBool
 {
@@ -57,7 +57,7 @@ hkBool hkDefaultMemoryTracker::ClassAlloc::operator==(const ClassAlloc& rhs) con
 }
 }   // namespace ns_hkDefaultMemoryTracker_ClassAlloc_operator_eq
 
-// @f4 0x141ac36c0
+// @f4 0x141ac36c0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:239
 namespace ns_hkDefaultMemoryTracker_onNewReferencedObject {
 // src: PC_PDB_2019 0x141ac36c0
 // hkDefaultMemoryTracker::onNewObject
@@ -80,7 +80,7 @@ void hkDefaultMemoryTracker::onNewObject(const char* typeName, unsigned __int64 
 }
 }   // namespace ns_hkDefaultMemoryTracker_onNewReferencedObject
 
-// @f4 0x141ac36e0
+// @f4 0x141ac36e0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:244
 namespace ns_hkDefaultMemoryTracker_onDeleteReferencedObject {
 void hkDefaultMemoryTracker_removeClassAlloc();
 
@@ -91,7 +91,7 @@ void hkDefaultMemoryTracker_onDeleteReferencedObject(void)
 }
 }   // namespace ns_hkDefaultMemoryTracker_onDeleteReferencedObject
 
-// @f4 0x141ac36f0
+// @f4 0x141ac36f0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:250
 void* hkDefaultMemoryTracker_addClassAlloc(void* pThis, const char* name, unsigned __int64 size, void* ptr, int flag);
 
 void hkDefaultMemoryTracker_onNewObject(void* pThis, const char* name, unsigned __int64 size, void* ptr)
@@ -99,7 +99,7 @@ void hkDefaultMemoryTracker_onNewObject(void* pThis, const char* name, unsigned 
     hkDefaultMemoryTracker_addClassAlloc(pThis, name, size, ptr, 0);
 }
 
-// @f4 0x141ac3710
+// @f4 0x141ac3710  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:255
 namespace ns_hkDefaultMemoryTracker_onDeleteObject {
 void hkDefaultMemoryTracker_removeClassAlloc();
 
@@ -110,7 +110,7 @@ void hkDefaultMemoryTracker_onDeleteObject(void)
 }
 }   // namespace ns_hkDefaultMemoryTracker_onDeleteObject
 
-// @f4 0x141ac3720
+// @f4 0x141ac3720  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:260
 namespace ns_hkDefaultMemoryTracker_onNewRaw {
 // Memory tracker the engine reports allocations to.
 class hkDefaultMemoryTracker
@@ -131,7 +131,7 @@ void hkDefaultMemoryTracker::onNewRaw(const char* name, unsigned __int64 size, v
 }
 }   // namespace ns_hkDefaultMemoryTracker_onNewRaw
 
-// @f4 0x141ac3740
+// @f4 0x141ac3740  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:265
 void hkDefaultMemoryTracker_removeClassAlloc();
 
 void hkDefaultMemoryTracker_onDeleteRaw(void)
@@ -140,7 +140,7 @@ void hkDefaultMemoryTracker_onDeleteRaw(void)
     return;
 }
 
-// @f4 0x141ac37c0
+// @f4 0x141ac37c0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:283
 namespace ns_hkDefaultMemoryTracker_clearTypeDefinitions {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -174,7 +174,7 @@ void hkDefaultMemoryTracker::clearTypeDefinitions()
 }
 }   // namespace ns_hkDefaultMemoryTracker_clearTypeDefinitions
 
-// @f4 0x141ac3830
+// @f4 0x141ac3830  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:289
 namespace ns_hkDefaultMemoryTracker_findTypeDefinition {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -191,7 +191,7 @@ uint64_t hkDefaultMemoryTracker_findTypeDefinition(int64_t self,uint64_t typeNam
 }
 }   // namespace ns_hkDefaultMemoryTracker_findTypeDefinition
 
-// @f4 0x141ac3890
+// @f4 0x141ac3890  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:295
 namespace ns_hkDefaultMemoryTracker_getTypeDefinitions {
 // src: PC_PDB_2019 0x141ac3890
 // hkDefaultMemoryTracker::getTypeDefinitions (Havok/Common/Base/Memory/Tracker/Default/hkDefaultMemoryTracker.cpp):
@@ -279,7 +279,7 @@ unsigned __int64 hkDefaultMemoryTracker::getTypeDefinitions(const TypeDefinition
 }
 }   // namespace ns_hkDefaultMemoryTracker_getTypeDefinitions
 
-// @f4 0x141ac3960
+// @f4 0x141ac3960  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:215
 namespace ns_hkDefaultMemoryTracker_findClassAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -296,7 +296,7 @@ uint64_t hkDefaultMemoryTracker_findClassAlloc(int64_t self,uint64_t ptr)
 }
 }   // namespace ns_hkDefaultMemoryTracker_findClassAlloc
 
-// @f4 0x141ac39c0
+// @f4 0x141ac39c0  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:225
 namespace ns_hkDefaultMemoryTracker_setAssertRemoveAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -310,7 +310,7 @@ void hkDefaultMemoryTracker_setAssertRemoveAlloc(int64_t self,uint64_t alloc)
 }
 }   // namespace ns_hkDefaultMemoryTracker_setAssertRemoveAlloc
 
-// @f4 0x141ac3a10
+// @f4 0x141ac3a10  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:209
 namespace ns_hkDefaultMemoryTracker_clearTrackingHistory {
 struct hkDefaultMemoryTracker;
 
@@ -332,7 +332,7 @@ void hkDefaultMemoryTracker::clearTrackingHistory()
 }
 }   // namespace ns_hkDefaultMemoryTracker_clearTrackingHistory
 
-// @f4 0x141ac3b20
+// @f4 0x141ac3b20  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:102
 namespace ns_hkDefaultMemoryTracker_addClassAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -414,7 +414,7 @@ hkDefaultMemoryTracker::ClassAlloc* hkDefaultMemoryTracker::_addClassAlloc(const
 }
 }   // namespace ns_hkDefaultMemoryTracker_addClassAlloc
 
-// @f4 0x141ac3c20
+// @f4 0x141ac3c20  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:153
 namespace ns_hkDefaultMemoryTracker_removeClassAlloc {
 class hkDefaultMemoryTracker;
 class hkDefaultMemoryTracker {
@@ -465,7 +465,7 @@ void hkDefaultMemoryTracker::_removeClassAlloc(void * ptr)
 }
 }   // namespace ns_hkDefaultMemoryTracker_removeClassAlloc
 
-// @f4 0x141ac3d80
+// @f4 0x141ac3d80  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:34
 namespace ns_hkCachedHashMap_ctor {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern int64_t * hkDefaultMemoryTrackerAllocator_s_allocator;
@@ -484,7 +484,7 @@ uint64_t * hkCachedHashMap_ctor(uint64_t *self)
 }
 }   // namespace ns_hkCachedHashMap_ctor
 
-// @f4 0x141ac3dd0
+// @f4 0x141ac3dd0  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_hkDefaultMemoryTrackerAllocator {
 struct Object;
 
@@ -511,7 +511,7 @@ void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int nelem)
 }
 }   // namespace ns_hkMap_ctor_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac3e50
+// @f4 0x141ac3e50  Havok/common/base/container/stringmap/hkstringmap.h:48
 // src: PC_PDB_2019 0x141ac3e50
 
 
@@ -522,7 +522,7 @@ void* hkStringMap_ctor_hkMemoryTracker(void* self) {
     return self;
 }
 
-// @f4 0x141ac3e70
+// @f4 0x141ac3e70  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:45
 namespace ns_hkCachedHashMap_dtor {
 struct Item
 {
@@ -548,7 +548,7 @@ void hkCachedHashMap_dtor(Item* item)
 }
 }   // namespace ns_hkCachedHashMap_dtor
 
-// @f4 0x141ac3ea0
+// @f4 0x141ac3ea0  Havok/common/base/container/pointermap/hkMap.h:232
 namespace ns_hkMap_dtor_hkDefaultMemoryTrackerAllocator {
 extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
@@ -561,7 +561,7 @@ void hkMap_dtor_hkDefaultMemoryTrackerAllocator(void* apArg1)
 }
 }   // namespace ns_hkMap_dtor_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac3ed0
+// @f4 0x141ac3ed0  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_void_int_hkDefaultMemoryTrackerAllocator_dtor {
 extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
@@ -574,7 +574,7 @@ void hkPointerMap_void_int_hkDefaultMemoryTrackerAllocator_dtor(void* apArg1)
 }
 }   // namespace ns_hkPointerMap_void_int_hkDefaultMemoryTrackerAllocator_dtor
 
-// @f4 0x141ac3f00
+// @f4 0x141ac3f00  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_dtor_hkDefaultMemoryTracker {
 extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
@@ -611,7 +611,7 @@ void hkDefaultMemoryTracker_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x141ac3fe0
+// @f4 0x141ac3fe0  Havok/common/base/container/stringmap/hkCachedHashMap.h:18
 namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -627,7 +627,7 @@ void hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator(void)
 }
 }   // namespace ns_hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac4030
+// @f4 0x141ac4030  Havok/common/base/container/stringmap/hkCachedHashMap.h:18
 namespace ns_hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -646,7 +646,7 @@ void hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator(void* p)
 }
 }   // namespace ns_hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac4080
+// @f4 0x141ac4080  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:52
 namespace ns_hkCachedHashMap_operator_assign_hkDefaultMemoryTrackerAllocator {
 
 extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
@@ -700,7 +700,7 @@ void* hkDefaultMemoryTracker_scalar_deleting_dtor(void* apArg1)
 }
 }   // namespace ns_hkDefaultMemoryTracker_scalar_deleting_dtor
 
-// @f4 0x141ac41c0
+// @f4 0x141ac41c0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:167
 namespace ns_hkCachedHashMap_findKey {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -803,7 +803,7 @@ public:
 template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::findKey(hkUlong key) const;
 }   // namespace ns_hkCachedHashMap_findKey
 
-// @f4 0x141ac42a0
+// @f4 0x141ac42a0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:183
 namespace ns_hkCachedHashMap_findOrInsertKey_hkDefaultMemoryTrackerAllocator {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -894,7 +894,7 @@ public:
 template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::findOrInsertKey(hkUlong key, hkUlong value);
 }   // namespace ns_hkCachedHashMap_findOrInsertKey_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac43a0
+// @f4 0x141ac43a0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:213
 namespace ns_hkCachedHashMap_get {
 typedef uint64_t hkUlong;
 
@@ -936,7 +936,7 @@ hkResult hkCachedHashMap<Operations, Allocator>::get(hkUlong key, hkUlong* out) 
 template hkResult hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::get(hkUlong key, hkUlong* out) const;
 }   // namespace ns_hkCachedHashMap_get
 
-// @f4 0x141ac4440
+// @f4 0x141ac4440  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.h:86
 namespace ns_hkDefaultMemoryTracker_getClassType {
 extern unsigned char hkDefaultMemoryTrackerClass[];
 
@@ -946,7 +946,7 @@ void* hkDefaultMemoryTracker_getClassType()
 }
 }   // namespace ns_hkDefaultMemoryTracker_getClassType
 
-// @f4 0x141ac4450
+// @f4 0x141ac4450  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:70
 namespace ns_hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator {
 
 
@@ -996,7 +996,7 @@ Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::
 }
 }   // namespace ns_hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac4480
+// @f4 0x141ac4480  Havok/common/base/container/stringmap/hkstringmap.h:130
 void hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator();
 
 void hkStringMap_getIterator_hkMemoryTracker(void)
@@ -1005,7 +1005,7 @@ void hkStringMap_getIterator_hkMemoryTracker(void)
     return;
 }
 
-// @f4 0x141ac4490
+// @f4 0x141ac4490  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:84
 namespace ns_hkCachedHashMap_getKey {
 template <class Ops, class Allocator>
 class hkCachedHashMap {
@@ -1027,7 +1027,7 @@ size_t TrackerStrMap::getKey(Dummy* it) const {
 }
 }   // namespace ns_hkCachedHashMap_getKey
 
-// @f4 0x141ac44a0
+// @f4 0x141ac44a0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:108
 namespace ns_hkCachedHashMap_getNext {
 typedef size_t hkUlong;
 
@@ -1065,7 +1065,7 @@ public:
 template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::getNext(Dummy* it) const;
 }   // namespace ns_hkCachedHashMap_getNext
 
-// @f4 0x141ac44e0
+// @f4 0x141ac44e0  Havok/common/base/container/stringmap/hkstringmap.h:155
 void hkCachedHashMap_getNext();
 
 void hkStringMap_getNext(void)
@@ -1074,7 +1074,7 @@ void hkStringMap_getNext(void)
     return;
 }
 
-// @f4 0x141ac44f0
+// @f4 0x141ac44f0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:225
 namespace ns_hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator {
 struct Object;
 struct Object2;
@@ -1108,7 +1108,7 @@ uint64_t hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator(void* apArg
 }
 }   // namespace ns_hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac4580
+// @f4 0x141ac4580  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:92
 namespace ns_hkCachedHashMap_getValue {
 uint64_t hkCachedHashMap_getValue(int64_t *self,int it)
 {
@@ -1116,7 +1116,7 @@ uint64_t hkCachedHashMap_getValue(int64_t *self,int it)
 }
 }   // namespace ns_hkCachedHashMap_getValue
 
-// @f4 0x141ac4590
+// @f4 0x141ac4590  Havok/common/base/container/stringmap/hkstringmap.h:143
 namespace ns_hkStringMap_getValue {
 class Dummy;
 
@@ -1159,7 +1159,7 @@ template const hkMemoryTracker::TypeDefinition*
 hkStringMap<const hkMemoryTracker::TypeDefinition*, hkDefaultMemoryTrackerAllocator>::getValue(Dummy* it) const;
 }   // namespace ns_hkStringMap_getValue
 
-// @f4 0x141ac45a0
+// @f4 0x141ac45a0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:238
 namespace ns_hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator {
 
 
@@ -1185,7 +1185,7 @@ unsigned __int64 hkCachedHashMap<OPS, ALLOC>::getWithDefault(unsigned __int64 ke
 template unsigned __int64 hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::getWithDefault(unsigned __int64, unsigned __int64) const;
 }   // namespace ns_hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac45f0
+// @f4 0x141ac45f0  Havok/common/base/container/stringmap/hkCachedHashMap.h:60
 namespace ns_hkCachedHashMap_hasKey {
 extern uint64_t hkCachedHashMap_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_isValid(uint64_t, uint64_t, uint64_t);
@@ -1200,7 +1200,7 @@ uint64_t hkCachedHashMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t k
 }
 }   // namespace ns_hkCachedHashMap_hasKey
 
-// @f4 0x141ac4630
+// @f4 0x141ac4630  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:132
 namespace ns_hkCachedHashMap_insert {
 // src: PC_PDB_2019 0x141654840
 namespace hkString {
@@ -1274,7 +1274,7 @@ void hkCachedHashMap<Operations, Allocator>::insert(unsigned __int64 key, unsign
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::insert(unsigned __int64, unsigned __int64);
 }   // namespace ns_hkCachedHashMap_insert
 
-// @f4 0x141ac47b0
+// @f4 0x141ac47b0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:349
 namespace ns_hkCachedHashMap_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -1384,7 +1384,7 @@ public:
 template hkBool hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::isOk() const;
 }   // namespace ns_hkCachedHashMap_isOk
 
-// @f4 0x141ac4870
+// @f4 0x141ac4870  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:124
 namespace ns_hkCachedHashMap_isValid {
 struct Object;
 struct Object2;
@@ -1408,7 +1408,7 @@ Object2* hkCachedHashMap_isValid(Object* apArg1, Object2* apArg2, int it)
 }
 }   // namespace ns_hkCachedHashMap_isValid
 
-// @f4 0x141ac4880
+// @f4 0x141ac4880  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_isValid(void*, void*);
 
 void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2)
@@ -1417,7 +1417,7 @@ void* hkStringMap_isValid_hkMemoryTracker(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141ac48a0
+// @f4 0x141ac48a0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:403
 namespace ns_hkCachedHashMap_merge {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -1499,7 +1499,7 @@ public:
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::merge(const hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>& other);
 }   // namespace ns_hkCachedHashMap_merge
 
-// @f4 0x141ac4910
+// @f4 0x141ac4910  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:312
 namespace ns_hkCachedHashMap_remove_uint64 {
 struct Object;
 struct Object2;
@@ -1534,7 +1534,7 @@ void* hkCachedHashMap_remove_uint64(void* apArg1, Object2* apArg2, void* key)
 }
 }   // namespace ns_hkCachedHashMap_remove_uint64
 
-// @f4 0x141ac4990
+// @f4 0x141ac4990  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:246
 namespace ns_hkCachedHashMap_remove_Dummy {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -1619,7 +1619,7 @@ public:
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::remove(Dummy* it);
 }   // namespace ns_hkCachedHashMap_remove_Dummy
 
-// @f4 0x141ac4b00
+// @f4 0x141ac4b00  Havok/common/base/container/stringmap/hkstringmap.h:172
 namespace ns_hkStringMap_reset {
 // addr: 0x141ac4b00
 // src: reasoned name -- map swap helper
@@ -1644,7 +1644,7 @@ void hkStringMap_reset(void* object)
 }
 }   // namespace ns_hkStringMap_reset
 
-// @f4 0x141ac4b40
+// @f4 0x141ac4b40  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:324
 namespace ns_hkCachedHashMap_resizeTable_hkDefaultMemoryTrackerAllocator {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -1749,7 +1749,7 @@ public:
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::resizeTable(int newcap);
 }   // namespace ns_hkCachedHashMap_resizeTable_hkDefaultMemoryTrackerAllocator
 
-// @f4 0x141ac4c10
+// @f4 0x141ac4c10  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:389
 namespace ns_hkCachedHashMap_swap {
 // src: PC_PDB_2019 0x141ac4c10
 struct MapPair
@@ -1775,7 +1775,7 @@ void hkCachedHashMap_swap(MapPair* self, MapPair* other)
 }
 }   // namespace ns_hkCachedHashMap_swap
 
-// @f4 0x142aeb280
+// @f4 0x142aeb280  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:16
 namespace ns_init_hkDefaultMemoryTrackerClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkDefaultMemoryTrackerClass[];

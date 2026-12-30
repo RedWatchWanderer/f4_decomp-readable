@@ -19,7 +19,7 @@
 #include "types/EffectItem.h"
 #include "types/NiNode.h"
 
-// @f4 0x140c58050
+// @f4 0x140c58050  game/magic/CommandEffect.cpp:45
 namespace ns_CommandEffect_ClearTargetImpl {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -196,7 +196,7 @@ void CommandEffect::ClearTargetImpl()
 }
 }   // namespace ns_CommandEffect_ClearTargetImpl
 
-// @f4 0x140c58200
+// @f4 0x140c58200  game/magic/CommandEffect.cpp:102
 namespace ns_CommandEffect_Update {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -489,7 +489,7 @@ void CommandEffect::Update(float)
 }
 }   // namespace ns_CommandEffect_Update
 
-// @f4 0x140c584b0
+// @f4 0x140c584b0  game/magic/CommandEffect.cpp:84
 namespace ns_CommandEffect_Start {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -587,7 +587,7 @@ void CommandEffect::Start()
 }
 }   // namespace ns_CommandEffect_Start
 
-// @f4 0x140c58590
+// @f4 0x140c58590  game/magic/CommandEffect.cpp:131
 namespace ns_CommandEffect_Finish {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)

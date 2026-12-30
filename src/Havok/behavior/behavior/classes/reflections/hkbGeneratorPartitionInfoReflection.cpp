@@ -9,17 +9,17 @@
 #include <stdint.h>
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x1419cbda0
+// @f4 0x1419cbda0  Havok/behavior/behavior/classes/reflections/hkbGeneratorPartitionInfoReflection.cpp:67
 void finishLoadedObjecthkbGeneratorPartitionInfo()
 {
 }
 
-// @f4 0x1419cbdb0
+// @f4 0x1419cbdb0  Havok/behavior/behavior/classes/reflections/hkbGeneratorPartitionInfoReflection.cpp:73
 void cleanupLoadedObjecthkbGeneratorPartitionInfo()
 {
 }
 
-// @f4 0x1419cbdc0
+// @f4 0x1419cbdc0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.h:33
 // src: PC_PDB_2019 0x1419cbdc0  hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag flag)
 struct hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag
 {
@@ -30,7 +30,7 @@ hkbGeneratorPartitionInfo_ctor_hkFinishLoadedObjectFlag::hkbGeneratorPartitionIn
 {
 }
 
-// @f4 0x1419cbdd0
+// @f4 0x1419cbdd0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.h:18
 namespace ns_hkbGeneratorPartitionInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -69,7 +69,7 @@ int64_t hkbGeneratorPartitionInfo_scalar_deleting_dtor(int64_t argument1,uint64_
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_scalar_deleting_dtor
 
-// @f4 0x142ae5f40
+// @f4 0x142ae5f40  Havok/behavior/behavior/classes/reflections/hkbGeneratorPartitionInfoReflection.cpp:57
 extern unsigned char hkbGeneratorPartitionInfo_Members[];
 extern unsigned char hkbGeneratorPartitionInfoClass[];
 

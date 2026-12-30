@@ -6,17 +6,17 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de3400
+// @f4 0x141de3400  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:73
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpStiffSpringConstraintDataAtoms() {
 }
 
-// @f4 0x141de3410
+// @f4 0x141de3410  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:79
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpStiffSpringConstraintDataAtoms() {
 }
 
-// @f4 0x141de3420
+// @f4 0x141de3420  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:127
 extern uint8_t hkpStiffSpringConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkpStiffSpringConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141de3450
+// @f4 0x141de3450  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkpStiffSpringConstraintData(hkpStiffSpringConstraintDat
 }
 }   // namespace ns_cleanupLoadedObjecthkpStiffSpringConstraintData
 
-// @f4 0x141de3460
+// @f4 0x141de3460  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:137
 namespace ns_getVtablehkpStiffSpringConstraintData {
 class hkFinishLoadedObjectFlag
 {
@@ -78,7 +78,7 @@ void* getVtablehkpStiffSpringConstraintData()
 }
 }   // namespace ns_getVtablehkpStiffSpringConstraintData
 
-// @f4 0x141de34c0
+// @f4 0x141de34c0  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.h:69
 namespace ns_hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag {
 struct hkpStiffSpringConstraintData;
 
@@ -98,7 +98,7 @@ void* hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag(hkpStiffSpringC
 }
 }   // namespace ns_hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142afc030
+// @f4 0x142afc030  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:63
 extern unsigned char hkpStiffSpringConstraintData_AtomsClass_Members[];
 extern unsigned char hkpStiffSpringConstraintDataAtomsClass[];
 
@@ -109,7 +109,7 @@ void init_hkpStiffSpringConstraintDataAtomsClass()
     hkClass_ctor(hkpStiffSpringConstraintDataAtomsClass, "hkpStiffSpringConstraintDataAtoms", 0, 80, 0, 0, 0, 0, hkpStiffSpringConstraintData_AtomsClass_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142afc0a0
+// @f4 0x142afc0a0  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:117
 extern unsigned char hkpStiffSpringConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpStiffSpringConstraintDataClass[];
@@ -121,7 +121,7 @@ void init_hkpStiffSpringConstraintDataClass()
     hkClass_ctor(hkpStiffSpringConstraintDataClass, "hkpStiffSpringConstraintData", hkpConstraintDataClass, 112, 0, 0, 0, 0, hkpStiffSpringConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afc110
+// @f4 0x142afc110  Havok/physics/constraint/classes/reflections/hkpStiffSpringConstraintDataReflection.cpp:159
 namespace ns_init_hkpStiffSpringConstraintDataTypeInfo {
 struct HavokTypeInfo
 {

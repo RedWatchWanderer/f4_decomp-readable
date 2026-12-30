@@ -7,7 +7,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 
-// @f4 0x1406e2450
+// @f4 0x1406e2450  shared/ai/BGSProcedureGuard.cpp:483
 class Actor;
 class BGSKeyword;
 class IAIWorldLocation;
@@ -352,7 +352,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
     }
 }
 
-// @f4 0x1406e3aa0
+// @f4 0x1406e3aa0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -412,7 +412,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Create
 
-// @f4 0x1406e3b40
+// @f4 0x1406e3b40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

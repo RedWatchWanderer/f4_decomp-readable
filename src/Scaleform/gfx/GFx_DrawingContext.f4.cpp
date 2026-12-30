@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142265960
+// @f4 0x142265960  Scaleform/render/render_shapedatapacked.h:373
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_Render_ShapeDataPacked_AddFillStyle {
 // src: PC_PDB_2019 0x142265960
@@ -125,7 +125,7 @@ unsigned ShapeDataPacked<ArrayDH<unsigned char, 2, ArrayDefaultPolicy> >::AddFil
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_AddFillStyle
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x142265a30
+// @f4 0x142265a30  Scaleform/gfx/GFx_DrawingContext.cpp:216
 namespace ns_Scaleform_GFx_DrawingContext_BeginBitmapFill {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1068,7 +1068,7 @@ void DrawingContext::BeginBitmapFill(FillType fillType,
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_BeginBitmapFill
 
-// @f4 0x1422665e0
+// @f4 0x1422665e0  Scaleform/gfx/GFx_DrawingContext.cpp:162
 namespace ns_Scaleform_GFx_DrawingContext_CreateNewComplexFill {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1615,7 +1615,7 @@ ComplexFill* DrawingContext::CreateNewComplexFill()
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_CreateNewComplexFill
 
-// @f4 0x142268080
+// @f4 0x142268080  Scaleform/gfx/GFx_DrawingContext.cpp:125
 namespace ns_Scaleform_GFx_DrawingContext_SameLineStyle {
 // src: PC_PDB_2019 0x142268080 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, virtual slots)
@@ -1741,7 +1741,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_SameLineStyle
 
-// @f4 0x1422681a0
+// @f4 0x1422681a0  Scaleform/gfx/GFx_DrawingContext.cpp:77
 namespace ns_Scaleform_GFx_DrawingContext_SetLineStyle {
 // src: PC_PDB_2019 0x1422681a0
 namespace Scaleform {
@@ -1829,7 +1829,7 @@ void DrawingContext::SetLineStyle(float lineWidth, unsigned int rgba, bool hinti
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_SetLineStyle
 
-// @f4 0x1422684b0
+// @f4 0x1422684b0  Scaleform/gfx/GFx_DrawingContext.cpp:397
 namespace ns_Scaleform_GFx_DrawingContext_UpdateRenderNode {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

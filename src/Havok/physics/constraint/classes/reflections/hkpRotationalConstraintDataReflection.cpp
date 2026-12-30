@@ -6,17 +6,17 @@
 #include "shared/hkObj.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df3150
+// @f4 0x141df3150  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:71
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpRotationalConstraintDataAtoms() {
 }
 
-// @f4 0x141df3160
+// @f4 0x141df3160  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:77
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRotationalConstraintDataAtoms() {
 }
 
-// @f4 0x141df3170
+// @f4 0x141df3170  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:125
 extern uint8_t hkpRotationalConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkpRotationalConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141df31a0
+// @f4 0x141df31a0  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpRotationalConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkpRotationalConstraintData(hkpRotationalConstraintData*
 }
 }   // namespace ns_cleanupLoadedObjecthkpRotationalConstraintData
 
-// @f4 0x141df31b0
+// @f4 0x141df31b0  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:135
 namespace ns_getVtablehkpRotationalConstraintData {
 
 class hkpConstraintData
@@ -73,7 +73,7 @@ void* getVtablehkpRotationalConstraintData()
 }
 }   // namespace ns_getVtablehkpRotationalConstraintData
 
-// @f4 0x141df31f0
+// @f4 0x141df31f0  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.h:66
 namespace ns_hkpRotationalConstraintData_ctor {
 struct hkpRotationalConstraintData;
 
@@ -93,7 +93,7 @@ void* hkpRotationalConstraintData_ctor(hkpRotationalConstraintData* apArg1)
 }
 }   // namespace ns_hkpRotationalConstraintData_ctor
 
-// @f4 0x141df3250
+// @f4 0x141df3250  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.h:59
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -137,7 +137,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpRotationalConstraintData_scalar_deleting_dtor
 
-// @f4 0x142b09470
+// @f4 0x142b09470  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:61
 extern unsigned char hkpRotationalConstraintData_AtomsClass_Members[];
 extern unsigned char hkpRotationalConstraintDataAtomsClass[];
 
@@ -148,7 +148,7 @@ void init_hkpRotationalConstraintDataAtomsClass()
     hkClass_ctor(hkpRotationalConstraintDataAtomsClass, "hkpRotationalConstraintDataAtoms", 0, 128, 0, 0, 0, 0, hkpRotationalConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b094d0
+// @f4 0x142b094d0  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:115
 extern unsigned char hkpRotationalConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpRotationalConstraintDataClass[];
@@ -160,7 +160,7 @@ void init_hkpRotationalConstraintDataClass()
     hkClass_ctor(hkpRotationalConstraintDataClass, "hkpRotationalConstraintData", hkpConstraintDataClass, 160, 0, 0, 0, 0, hkpRotationalConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09540
+// @f4 0x142b09540  Havok/physics/constraint/classes/reflections/hkpRotationalConstraintDataReflection.cpp:157
 extern const void* hkpRotationalConstraintDataTypeInfo;
 extern const void* hkpRotationalConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpRotationalConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

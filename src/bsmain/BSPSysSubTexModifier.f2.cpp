@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/NiParticleSystem.h"
 
-// @f4 0x141cfddb0
+// @f4 0x141cfddb0  bsmain/BSPSysSubTexModifier.cpp:156
 // src: RTTI (.?AVBSPSysSubTexModifier@@); fields from this function, names from the modding community (nif format)
 class BSPSysSubTexModifier {
 public:
@@ -47,7 +47,7 @@ bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* pkObject)
     return true;
 }
 
-// @f4 0x141cfdfa0
+// @f4 0x141cfdfa0  bsmain/BSPSysSubTexModifier.cpp:55
 struct Elem141cf {
     char pad0[0xc];
     float m0c;

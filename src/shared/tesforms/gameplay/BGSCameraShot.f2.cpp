@@ -3,7 +3,7 @@
 #include <math.h>
 #include "types/PlayerCamera.h"
 
-// @f4 0x1404a51e0
+// @f4 0x1404a51e0  shared/tesforms/gameplay/BGSCameraShot.cpp:874
 namespace ns_BGSCameraShot_GetTargetPos {
 struct NiPoint3 {
   float x, y, z;
@@ -119,7 +119,7 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
 }
 }   // namespace ns_BGSCameraShot_GetTargetPos
 
-// @f4 0x1404a68a0
+// @f4 0x1404a68a0  bsmain/bsspring.h:30
 namespace ns_BSSpring_SpringState_float_Simulate {
 extern "C" float expf(float);
 
@@ -146,7 +146,7 @@ void BSSpring::SpringState<float>::Simulate(float afTimeDeltaSec, const float& a
 }
 }   // namespace ns_BSSpring_SpringState_float_Simulate
 
-// @f4 0x1404a6960
+// @f4 0x1404a6960  bsmain/bsspring.h:30
 namespace ns_BSSpring_SpringState_NiPoint3_Simulate {
 extern "C" float expf(float);
 

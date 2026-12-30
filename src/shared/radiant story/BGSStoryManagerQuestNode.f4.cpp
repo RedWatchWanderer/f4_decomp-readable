@@ -18,7 +18,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1407f7080
+// @f4 0x1407f7080  shared/radiant story/BGSStoryManagerQuestNode.h:31
 namespace ns_BGSStoryManagerQuestNode_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)

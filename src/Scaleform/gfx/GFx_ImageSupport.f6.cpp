@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x142303090
+// @f4 0x142303090  Scaleform/gfx/GFx_ImageSupport.cpp:415
 namespace ns_Scaleform_GFx_ZlibDecodeRGB16 {
 namespace Scaleform
 {
@@ -136,7 +136,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ZlibDecodeRGB16
 
-// @f4 0x142303260
+// @f4 0x142303260  Scaleform/gfx/GFx_ImageSupport.cpp:448
 namespace ns_Scaleform_GFx_ZlibDecodeRGB24 {
 namespace Scaleform
 {
@@ -272,7 +272,7 @@ bool ZlibDecodeRGB24(const ZlibDecodeParams* params, Render::ImageData* pdest, R
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ZlibDecodeRGB24
 
-// @f4 0x1423033b0
+// @f4 0x1423033b0  Scaleform/gfx/GFx_ImageSupport.cpp:481
 namespace ns_Scaleform_GFx_ZlibDecodeRGBA {
 namespace Scaleform
 {

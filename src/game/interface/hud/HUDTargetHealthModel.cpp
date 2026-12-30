@@ -29,7 +29,7 @@
 #include "types/HUDEnemyHealthDisplayEvent.h"
 #include "enums/EnemyHealthTargetType.h"
 
-// @f4 0x140ad99d0
+// @f4 0x140ad99d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -43,7 +43,7 @@ bool HUDTargetHealthModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call
 
-// @f4 0x140ad9a20
+// @f4 0x140ad9a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTargetHealthModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -63,7 +63,7 @@ bool HUDTargetHealthModel_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_4b841932_operator_call
 
-// @f4 0x140ad9a90
+// @f4 0x140ad9a90  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -88,7 +88,7 @@ int HUDTargetHealthModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, voi
     return true;
 }
 
-// @f4 0x140ad9af0
+// @f4 0x140ad9af0  bsmain/Setting.h:728
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -117,7 +117,7 @@ uint32_t HUDTargetHealthModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* vi
     return 1;
 }
 
-// @f4 0x140ada630
+// @f4 0x140ada630  game/interface/hud/HUDTargetHealthModel.cpp:100
 namespace ns_HUDTargetHealthModel_lambda_ab606b13_operator_call {
 // src: PC_PDB_2019 0x140ada630
 
@@ -166,7 +166,7 @@ Out Host::ReadAndClear() {
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ab606b13_operator_call
 
-// @f4 0x140ada6e0
+// @f4 0x140ada6e0  game/interface/hud/HUDTargetHealthModel.cpp:101
 namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call {
 uint64_t BSTCachedCalculation_lambda_ab606b13_operator_call(uint64_t);
 
@@ -199,7 +199,7 @@ uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(int64_t *self)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call
 
-// @f4 0x140ada740
+// @f4 0x140ada740  game/interface/hud/HUDTargetHealthModel.cpp:103
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -237,7 +237,7 @@ uint32_t * HUDTargetHealthModel_lambda_b43d9181_operator_call(int64_t *argument1
   return argument2;
 }
 
-// @f4 0x140ada7e0
+// @f4 0x140ada7e0  game/interface/hud/HUDTargetHealthModel.cpp:104
 namespace ns_HUDTargetHealthModel_lambda_6660e3ce_operator_call {
 class LookupKey;
 
@@ -262,7 +262,7 @@ uint8_t HUDTargetHealthModel_lambda_6660e3ce_operator_call(const LookupHolder* h
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_6660e3ce_operator_call
 
-// @f4 0x140ada810
+// @f4 0x140ada810  game/interface/hud/HUDTargetHealthModel.cpp:105
 namespace ns_HUDTargetHealthModel_lambda_399cb6fa_operator_call {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
 
@@ -287,7 +287,7 @@ bool HUDTargetHealthModel_lambda_399cb6fa_operator_call(HandleSourceHolder* hold
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_399cb6fa_operator_call
 
-// @f4 0x140ada870
+// @f4 0x140ada870  game/interface/hud/HUDTargetHealthModel.cpp:106
 namespace ns_HUDTargetHealthModel_lambda_e1ca7b0c_operator_call {
 struct Object;
 struct Object2;
@@ -402,7 +402,7 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_e1ca7b0c_operator_call
 
-// @f4 0x140ada940
+// @f4 0x140ada940  game/interface/hud/HUDTargetHealthModel.cpp:112
 namespace ns_HUDTargetHealthModel_lambda_165293f3_operator_call {
 struct Object;
 struct Object2;
@@ -536,7 +536,7 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_165293f3_operator_call
 
-// @f4 0x140adaa20
+// @f4 0x140adaa20  game/interface/hud/HUDTargetHealthModel.cpp:121
 namespace ns_HUDTargetHealthModel_lambda_c5b5acc7_operator_call {
 // HUDTargetHealthModel.cpp: reads the model's target health under the model's
 // spin lock and copies it into the caller's result.
@@ -582,7 +582,7 @@ TargetHealth* ReadTargetHealth(Closure* self, TargetHealth* out)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_c5b5acc7_operator_call
 
-// @f4 0x140adaac0
+// @f4 0x140adaac0  game/interface/hud/HUDTargetHealthModel.cpp:123
 namespace ns_HUDTargetHealthModel_lambda_4df57953_operator_call {
 class LookupGetterKey;
 
@@ -615,7 +615,7 @@ LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_4df57953_operator_ca
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_4df57953_operator_call
 
-// @f4 0x140adab00
+// @f4 0x140adab00  game/interface/hud/HUDTargetHealthModel.cpp:124
 namespace ns_HUDTargetHealthModel_lambda_b540a6ac_operator_call {
 class LookupGetterKey;
 
@@ -648,7 +648,7 @@ LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_b540a6ac_operator_ca
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_b540a6ac_operator_call
 
-// @f4 0x140adab40
+// @f4 0x140adab40  game/interface/hud/HUDTargetHealthModel.cpp:125
 namespace ns_HUDTargetHealthModel_lambda_689881a7_operator_call {
 class LookupGetterKey;
 
@@ -681,7 +681,7 @@ LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_689881a7_operator_ca
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_689881a7_operator_call
 
-// @f4 0x140adab80
+// @f4 0x140adab80  game/interface/hud/HUDTargetHealthModel.cpp:127
 namespace ns_HUDTargetHealthModel_lambda_b6076428_operator_call {
 extern "C" uint32_t* BSTCachedCalculation_lambda_ab606b13_operator_call(void* self);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void* out);
@@ -710,7 +710,7 @@ extern "C" void* HUDTargetHealthModel_lambda_b6076428_operator_call(HUDRolloverM
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_b6076428_operator_call
 
-// @f4 0x140adabf0
+// @f4 0x140adabf0  game/interface/hud/HUDTargetHealthModel.cpp:128
 namespace ns_HUDTargetHealthModel_lambda_773cb59d_operator_call {
 struct TargetHandle
 {
@@ -764,7 +764,7 @@ TargetSmartPtr& TargetHealthLambda::HUDTargetHealthModel_lambda_773cb59d_operato
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_773cb59d_operator_call
 
-// @f4 0x140adace0
+// @f4 0x140adace0  game/interface/hud/HUDTargetHealthModel.cpp:131
 namespace ns_HUDTargetHealthModel_lambda_26f1cecd_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_ab606b13_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_b6076428_operator_call(void* self);
@@ -787,7 +787,7 @@ extern "C" bool HUDTargetHealthModel_lambda_26f1cecd_operator_call(HUDTargetHeal
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_26f1cecd_operator_call
 
-// @f4 0x140adad40
+// @f4 0x140adad40  game/interface/hud/HUDTargetHealthModel.cpp:132
 namespace ns_HUDTargetHealthModel_lambda_3d5bff63_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_b43d9181_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_773cb59d_operator_call(void* self);
@@ -810,7 +810,7 @@ extern "C" bool HUDTargetHealthModel_lambda_3d5bff63_operator_call(HUDTargetHeal
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3d5bff63_operator_call
 
-// @f4 0x140adad90
+// @f4 0x140adad90  game/interface/hud/HUDTargetHealthModel.cpp:134
 namespace ns_HUDTargetHealthModel_lambda_aa5ded43_operator_call {
 class ChainKey;
 class ChainLink;
@@ -837,7 +837,7 @@ void* HUDTargetHealthModel_lambda_aa5ded43_operator_call(const ChainHolder* hold
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_aa5ded43_operator_call
 
-// @f4 0x140adadc0
+// @f4 0x140adadc0  game/interface/hud/HUDTargetHealthModel.cpp:135
 namespace ns_HUDTargetHealthModel_lambda_d13a8730_operator_call {
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -870,7 +870,7 @@ bool HUDTargetHealthModel_lambda_d13a8730_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_d13a8730_operator_call
 
-// @f4 0x140adae20
+// @f4 0x140adae20  game/interface/hud/HUDTargetHealthModel.cpp:136
 namespace ns_HUDTargetHealthModel_lambda_a6951061_operator_call {
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -908,7 +908,7 @@ uint32_t HUDTargetHealthModel_lambda_a6951061_operator_call(HeldLazyCache** hold
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_a6951061_operator_call
 
-// @f4 0x140adaee0
+// @f4 0x140adaee0  game/interface/hud/HUDTargetHealthModel.cpp:138
 namespace ns_HUDTargetHealthModel_lambda_026517e8_operator_call {
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -979,7 +979,7 @@ bool HUDTargetHealthModel_lambda_026517e8_operator_call(TwoLazyCaches* functor)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_026517e8_operator_call
 
-// @f4 0x140adaf70
+// @f4 0x140adaf70  game/interface/hud/HUDTargetHealthModel.cpp:139
 namespace ns_HUDTargetHealthModel_lambda_6ad64a4d_operator_call {
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -1013,7 +1013,7 @@ bool HUDTargetHealthModel_lambda_6ad64a4d_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_6ad64a4d_operator_call
 
-// @f4 0x140adafd0
+// @f4 0x140adafd0  game/interface/hud/HUDTargetHealthModel.cpp:140
 namespace ns_HUDTargetHealthModel_lambda_bb52476c_operator_call {
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -1051,7 +1051,7 @@ bool HUDTargetHealthModel_lambda_bb52476c_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_bb52476c_operator_call
 
-// @f4 0x140adb050
+// @f4 0x140adb050  game/interface/hud/HUDTargetHealthModel.cpp:143
 namespace ns_HUDTargetHealthModel_lambda_0c5868dc_operator_call {
 // The engine types this unit reads. The shared headers do not carry them yet.
 
@@ -1176,7 +1176,7 @@ bool HUDTargetHealthModel_lambda_0c5868dc_operator_call(TargetTests* a_self)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0c5868dc_operator_call
 
-// @f4 0x140adb180
+// @f4 0x140adb180  game/interface/hud/HUDTargetHealthModel.cpp:144
 namespace ns_HUDTargetHealthModel_lambda_1dcd6e1e_operator_call {
 // The lazily resolved first value.  src: reasoned name
 struct LazyFirst
@@ -1265,7 +1265,7 @@ fail:
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_1dcd6e1e_operator_call
 
-// @f4 0x140adb250
+// @f4 0x140adb250  game/interface/hud/HUDTargetHealthModel.cpp:145
 namespace ns_HUDTargetHealthModel_lambda_0decbe5d_operator_call {
 struct EventData
 {
@@ -1336,7 +1336,7 @@ fail:
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0decbe5d_operator_call
 
-// @f4 0x140adb300
+// @f4 0x140adb300  game/interface/hud/HUDTargetHealthModel.cpp:148
 namespace ns_HUDTargetHealthModel_lambda_80ecd673_operator_call {
 struct UnkFlagResult
 {
@@ -1452,7 +1452,7 @@ uint32_t HUDTargetHealthModel_lambda_80ecd673_operator_call(UnkConditionSet* set
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_80ecd673_operator_call
 
-// @f4 0x140adb480
+// @f4 0x140adb480  game/interface/hud/HUDTargetHealthModel.cpp:167
 namespace ns_HUDTargetHealthModel_lambda_ebed50ea_operator_call {
 struct Source;
 int HUDTargetHealthModel_lambda_80ecd673_operator_call(Source* source);
@@ -1485,7 +1485,7 @@ bool HUDTargetHealthModel_lambda_ebed50ea_operator_call(Check* self)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ebed50ea_operator_call
 
-// @f4 0x140adb4f0
+// @f4 0x140adb4f0  game/interface/hud/HUDTargetHealthModel.cpp:170
 namespace ns_HUDTargetHealthModel_lambda_bf636fe8_operator_call {
 // src: PDB 1.10.155 0x140adb4f0 (function name and captures; class, struct, member, method and layout of the
 // stand-in types; untouched ranges are gaps named by their offset)
@@ -1850,7 +1850,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > lambda_bf636fe8b8
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_bf636fe8_operator_call
 
-// @f4 0x140adb5c0
+// @f4 0x140adb5c0  game/interface/hud/HUDTargetHealthModel.cpp:193
 namespace ns_HUDTargetHealthModel_lambda_fc4892b8_operator_call {
 template <class T>
 class BSTOptional
@@ -1950,7 +1950,7 @@ bool UpdateTargetClosure::HUDTargetHealthModel_lambda_fc4892b8_operator_call() c
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_fc4892b8_operator_call
 
-// @f4 0x140adb660
+// @f4 0x140adb660  game/interface/hud/HUDTargetHealthModel.cpp:195
 namespace ns_HUDTargetHealthModel_lambda_bf069a7c_operator_call {
 struct Object;
 struct Arg1;
@@ -1976,7 +1976,7 @@ Arg1* HUDTargetHealthModel_lambda_bf069a7c_operator_call(Object* apThis, Arg1* a
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_bf069a7c_operator_call
 
-// @f4 0x140adb6a0
+// @f4 0x140adb6a0  game/interface/hud/HUDTargetHealthModel.cpp:196
 namespace ns_HUDTargetHealthModel_lambda_55370293_operator_call {
 class ChainKey;
 class ChainLink;
@@ -2003,7 +2003,7 @@ void* HUDTargetHealthModel_lambda_55370293_operator_call(const ChainHolder* hold
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_55370293_operator_call
 
-// @f4 0x140adb6d0
+// @f4 0x140adb6d0  game/interface/hud/HUDTargetHealthModel.cpp:198
 namespace ns_HUDTargetHealthModel_lambda_dbafc51c_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2043,7 +2043,7 @@ bool HUDTargetHealthModel_lambda_dbafc51c_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_dbafc51c_operator_call
 
-// @f4 0x140adb740
+// @f4 0x140adb740  game/interface/hud/HUDTargetHealthModel.cpp:199
 namespace ns_HUDTargetHealthModel_lambda_dd470f01_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2083,7 +2083,7 @@ bool HUDTargetHealthModel_lambda_dd470f01_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_dd470f01_operator_call
 
-// @f4 0x140adb7b0
+// @f4 0x140adb7b0  game/interface/hud/HUDTargetHealthModel.cpp:202
 namespace ns_HUDTargetHealthModel_lambda_3c71c23d_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2313,7 +2313,7 @@ bool HUDTargetHealthModel_lambda_3c71c23d_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3c71c23d_operator_call
 
-// @f4 0x140adb950
+// @f4 0x140adb950  game/interface/hud/HUDTargetHealthModel.cpp:206
 namespace ns_HUDTargetHealthModel_lambda_b80b6739_operator_call {
 extern int32_t iEnemyHealthDisplayAngle_uValue_str;  // the threshold
 
@@ -2347,7 +2347,7 @@ bool HUDTargetHealthModel_lambda_b80b6739_operator_call(LazyLevelHolder* holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_b80b6739_operator_call
 
-// @f4 0x140adb9b0
+// @f4 0x140adb9b0  game/interface/hud/HUDTargetHealthModel.cpp:207
 namespace ns_HUDTargetHealthModel_lambda_fccb8c66_operator_call {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" void* BSTCachedCalculation_lambda_bf069a7c_operator_call(void* self);
@@ -2376,7 +2376,7 @@ extern "C" void HUDTargetHealthModel_lambda_fccb8c66_operator_call(Cls* self)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_fccb8c66_operator_call
 
-// @f4 0x140adba70
+// @f4 0x140adba70  game/interface/hud/HUDTargetHealthModel.cpp:209
 namespace ns_HUDTargetHealthModel_lambda_711500ec_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2506,7 +2506,7 @@ bool HUDTargetHealthModel_lambda_711500ec_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_711500ec_operator_call
 
-// @f4 0x140adbae0
+// @f4 0x140adbae0  game/interface/hud/HUDTargetHealthModel.cpp:212
 namespace ns_HUDTargetHealthModel_lambda_3e26f1f2_operator_call {
 // The cached id record held by the object.  src: reasoned name
 struct CachedId {
@@ -2570,7 +2570,7 @@ fail:
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3e26f1f2_operator_call
 
-// @f4 0x140adbc20
+// @f4 0x140adbc20  game/interface/hud/HUDTargetHealthModel.cpp:221
 namespace ns_HUDTargetHealthModel_lambda_5dbb9043_operator_call {
 // addr: 0x140adbc20
 // src: PC_PDB_2019 0x140adbc20
@@ -2688,7 +2688,7 @@ bool HUDTargetHealthModel_lambda_5dbb9043_operator_call(Lambda* a_this)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_5dbb9043_operator_call
 
-// @f4 0x140adbd50
+// @f4 0x140adbd50  game/interface/hud/HUDTargetHealthModel.cpp:224
 namespace ns_HUDTargetHealthModel_lambda_db3130bb_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2731,7 +2731,7 @@ PooledNameResult* HUDTargetHealthModel_lambda_db3130bb_operator_call(HeldLazyCac
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_db3130bb_operator_call
 
-// @f4 0x140adbdd0
+// @f4 0x140adbdd0  game/interface/hud/HUDTargetHealthModel.cpp:227
 namespace ns_HUDTargetHealthModel_lambda_2af2aa84_operator_call {
 // src: PDB 1.10.155 0x140adbdd0 (function name and captures; class, struct, member, method and layout of the
 // stand-in types; untouched ranges are gaps named by their offset)
@@ -3153,7 +3153,7 @@ bool lambda_2af2aa84daa689d434709a8e5ee82d7e::operator()() const
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_2af2aa84_operator_call
 
-// @f4 0x140adbf30
+// @f4 0x140adbf30  game/interface/hud/HUDTargetHealthModel.cpp:228
 namespace ns_HUDTargetHealthModel_lambda_592c41d3_operator_call {
 struct Object;
 struct Object2;
@@ -3310,7 +3310,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_592c41d3_operator_call
 
-// @f4 0x140adc040
+// @f4 0x140adc040  game/interface/hud/HUDTargetHealthModel.cpp:229
 namespace ns_HUDTargetHealthModel_lambda_f736af1e_operator_call {
 struct Object;
 struct Type1_0;
@@ -3389,7 +3389,7 @@ unsigned int HUDTargetHealthModel_lambda_f736af1e_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_f736af1e_operator_call
 
-// @f4 0x140adc0e0
+// @f4 0x140adc0e0  game/interface/hud/HUDTargetHealthModel.cpp:232
 namespace ns_HUDTargetHealthModel_lambda_a988cd2d_operator_call {
 // Closure: 0 when the cached condition holds (BSTCachedCalculation_lambda_3c71c23d_operator_call); otherwise the value Actor_GetActorValuePercentage computes for the
 // lazily cached object (looked up once via BSTCachedCalculation_lambda_bf069a7c_operator_call and GetAsActor_TESForm) and the singleton's (BSTSingletonImplicit_ActorValue_QInstance)
@@ -3464,7 +3464,7 @@ float LocalClosure::operator()() const
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_a988cd2d_operator_call
 
-// @f4 0x140adc210
+// @f4 0x140adc210  game/interface/hud/HUDTargetHealthModel.cpp:234
 struct CopiedValue;
 
 // src: reasoned name. A source whose value is at +0x60.
@@ -3487,7 +3487,7 @@ CopiedValue* HUDTargetHealthModel_lambda_d2ce6ae4_operator_call(const ValueSourc
     return out;
 }
 
-// @f4 0x140adc250
+// @f4 0x140adc250  game/interface/hud/HUDTargetHealthModel.cpp:235
 namespace ns_HUDTargetHealthModel_lambda_5a03e611_operator_call {
 class LookupKeyC250;
 float* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(LookupKeyC250* key);  // finds the value for the key
@@ -3499,7 +3499,7 @@ float HUDTargetHealthModel_lambda_5a03e611_operator_call(LookupKeyC250* const* h
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_5a03e611_operator_call
 
-// @f4 0x140adc280
+// @f4 0x140adc280  game/interface/hud/HUDTargetHealthModel.cpp:236
 namespace ns_HUDTargetHealthModel_lambda_3b525078_operator_call {
 class LookupKey;
 
@@ -3524,7 +3524,7 @@ uint8_t HUDTargetHealthModel_lambda_3b525078_operator_call(const LookupHolder* h
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3b525078_operator_call
 
-// @f4 0x140adc2c0
+// @f4 0x140adc2c0  game/interface/hud/HUDTargetHealthModel.cpp:237
 namespace ns_HUDTargetHealthModel_lambda_ff05af96_operator_call {
 struct Object;
 struct Object2;
@@ -3601,7 +3601,7 @@ bool HUDTargetHealthModel_lambda_ff05af96_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ff05af96_operator_call
 
-// @f4 0x140adc350
+// @f4 0x140adc350  game/interface/hud/HUDTargetHealthModel.cpp:238
 namespace ns_HUDTargetHealthModel_lambda_d21961f4_operator_call {
 struct Value
 {
@@ -3654,7 +3654,7 @@ float HUDTargetHealthModel_lambda_d21961f4_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_d21961f4_operator_call
 
-// @f4 0x140adc3f0
+// @f4 0x140adc3f0  game/interface/hud/HUDTargetHealthModel.cpp:239
 namespace ns_HUDTargetHealthModel_lambda_3d413924_operator_call {
 struct Object;
 struct Type1_0;
@@ -3725,7 +3725,7 @@ float HUDTargetHealthModel_lambda_3d413924_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3d413924_operator_call
 
-// @f4 0x140adc4a0
+// @f4 0x140adc4a0  game/interface/hud/HUDTargetHealthModel.cpp:244
 namespace ns_HUDTargetHealthModel_lambda_ede42fd1_operator_call {
 // addr: 0x140adc4a0
 // src: public symbol PC_PDB_2019 0x140adc4a0
@@ -3853,7 +3853,7 @@ bool HUDTargetHealthLambda::HUDTargetHealthModel_lambda_ede42fd1_operator_call()
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ede42fd1_operator_call
 
-// @f4 0x140adc5b0
+// @f4 0x140adc5b0  game/interface/hud/HUDTargetHealthModel.cpp:246
 namespace ns_HUDTargetHealthModel_lambda_52100ce3_operator_call {
 struct Object;
 struct Object2;
@@ -3977,7 +3977,7 @@ bool HUDTargetHealthModel_lambda_52100ce3_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_52100ce3_operator_call
 
-// @f4 0x140adc690
+// @f4 0x140adc690  game/interface/hud/HUDTargetHealthModel.cpp:257
 namespace ns_HUDTargetHealthModel_lambda_de98560c_operator_call {
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -4011,7 +4011,7 @@ bool HUDTargetHealthModel_lambda_de98560c_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_de98560c_operator_call
 
-// @f4 0x140adc6e0
+// @f4 0x140adc6e0  game/interface/hud/HUDTargetHealthModel.cpp:258
 namespace ns_HUDTargetHealthModel_lambda_c802a36f_operator_call {
 class StampSource;
 class StampKey;
@@ -4062,7 +4062,7 @@ bool HUDTargetHealthModel_lambda_c802a36f_operator_call(StampSourceHolder* holde
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_c802a36f_operator_call
 
-// @f4 0x140adc770
+// @f4 0x140adc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_0fcf9aec_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -4076,7 +4076,7 @@ bool HUDTargetHealthModel_lambda_0fcf9aec_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0fcf9aec_operator_call
 
-// @f4 0x140adc7f0
+// @f4 0x140adc7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_de02b083_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -4090,7 +4090,7 @@ bool HUDTargetHealthModel_lambda_de02b083_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_de02b083_operator_call
 
-// @f4 0x140adc880
+// @f4 0x140adc880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4110,7 +4110,7 @@ bool HUDTargetHealthModel_lambda_ddfaa0c1_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_operator_call
 
-// @f4 0x140adc8d0
+// @f4 0x140adc8d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl {
 struct QueuedForm {
     char pad00[0xC];
@@ -4142,7 +4142,7 @@ bool HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl(QueuedForm** aHandle
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl
 
-// @f4 0x140adc950
+// @f4 0x140adc950  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -4153,7 +4153,7 @@ bool HUDTargetHealthModel_lambda_23cc784d_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140adc970
+// @f4 0x140adc970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTargetHealthModel_lambda_23cc784d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -4356,7 +4356,7 @@ void BSTCachedCalculation_lambda_db3130bb_dtor(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_db3130bb_dtor
 
-// @f4 0x140addd10
+// @f4 0x140addd10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_019abd0b_operator_call {
 class LazyWordSource;
 
@@ -4392,7 +4392,7 @@ LazySourcedWord* BSTCachedCalculation_lambda_019abd0b_operator_call(LazySourcedW
 }
 }   // namespace ns_BSTCachedCalculation_lambda_019abd0b_operator_call
 
-// @f4 0x140addd50
+// @f4 0x140addd50  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_026517e8_operator_call {
 extern "C" unsigned char HUDTargetHealthModel_lambda_026517e8_operator_call(void *obj);
 
@@ -4416,7 +4416,7 @@ void *ObjStub::EnsureInitialized()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_026517e8_operator_call
 
-// @f4 0x140addd90
+// @f4 0x140addd90  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_0369d940_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -4455,7 +4455,7 @@ CachedWord* BSTCachedCalculation_lambda_0369d940_operator_call(CachedWord* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_0369d940_operator_call
 
-// @f4 0x140adddd0
+// @f4 0x140adddd0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_07c84d5f_operator_call {
 struct HealthInfo { char pad0[4]; bool bFlag4; char pad5[3]; bool bValid; };
 struct HealthCalc;
@@ -4490,7 +4490,7 @@ bool& HiddenCalc::BSTCachedCalculation_lambda_07c84d5f_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_07c84d5f_operator_call
 
-// @f4 0x140adde30
+// @f4 0x140adde30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_0c5868dc_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -4521,7 +4521,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_0c5868dc_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_0c5868dc_operator_call
 
-// @f4 0x140adde70
+// @f4 0x140adde70  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_0decbe5d_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -4552,7 +4552,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_0decbe5d_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_0decbe5d_operator_call
 
-// @f4 0x140addeb0
+// @f4 0x140addeb0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_165293f3_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -4583,7 +4583,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_165293f3_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_165293f3_operator_call
 
-// @f4 0x140addef0
+// @f4 0x140addef0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1dcd6e1e_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -4614,7 +4614,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_1dcd6e1e_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1dcd6e1e_operator_call
 
-// @f4 0x140addf30
+// @f4 0x140addf30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_26f1cecd_operator_call {
 struct LazyProbe {
     bool cached;      // +0x00
@@ -4659,7 +4659,7 @@ LazyProbe* BSTCachedCalculation_lambda_26f1cecd_operator_call(LazyProbe* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_26f1cecd_operator_call
 
-// @f4 0x140addf90
+// @f4 0x140addf90  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2af2aa84_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -4690,7 +4690,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_2af2aa84_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2af2aa84_operator_call
 
-// @f4 0x140addfd0
+// @f4 0x140addfd0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_399cb6fa_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_b43d9181_operator_call(void* self);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -4722,7 +4722,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_399cb6fa_operator_call(Cls* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_399cb6fa_operator_call
 
-// @f4 0x140ade030
+// @f4 0x140ade030  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3b525078_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x4 is cached.
 struct CachedByteSourceRecord4 {
@@ -4764,7 +4764,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_3b525078_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3b525078_operator_call
 
-// @f4 0x140ade070
+// @f4 0x140ade070  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3c71c23d_operator_call {
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
@@ -5017,7 +5017,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_3c71c23d_operator_call(LazyObjectTes
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3c71c23d_operator_call
 
-// @f4 0x140ade0e0
+// @f4 0x140ade0e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3d413924_operator_call {
 class LazySource;
 
@@ -5053,7 +5053,7 @@ LazyValue_f32_4_addr8* BSTCachedCalculation_lambda_3d413924_operator_call(LazyVa
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3d413924_operator_call
 
-// @f4 0x140ade120
+// @f4 0x140ade120  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3d5bff63_operator_call {
 // A bool that may not have been set yet.
 struct OptionalBool {
@@ -5100,7 +5100,7 @@ CachedCondition* CachedCondition::BSTCachedCalculation_lambda_3d5bff63_operator_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3d5bff63_operator_call
 
-// @f4 0x140ade180
+// @f4 0x140ade180  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3e26f1f2_operator_call {
 unsigned char HUDTargetHealthModel_lambda_3e26f1f2_operator_call(void* source);
 
@@ -5128,7 +5128,7 @@ CachedFlag* CachedFlag::BSTCachedCalculation_lambda_3e26f1f2_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3e26f1f2_operator_call
 
-// @f4 0x140ade1c0
+// @f4 0x140ade1c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_41816e3c_operator_call {
 class LazySource;
 
@@ -5164,7 +5164,7 @@ LazyValue_f32_4_addr8* BSTCachedCalculation_lambda_41816e3c_operator_call(LazyVa
 }
 }   // namespace ns_BSTCachedCalculation_lambda_41816e3c_operator_call
 
-// @f4 0x140ade200
+// @f4 0x140ade200  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_4df57953_operator_call {
 class CacheSource;
 
@@ -5216,7 +5216,7 @@ CachedFieldU32_0* BSTCachedCalculation_lambda_4df57953_operator_call(CachedField
 }
 }   // namespace ns_BSTCachedCalculation_lambda_4df57953_operator_call
 
-// @f4 0x140ade240
+// @f4 0x140ade240  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_52100ce3_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -5247,7 +5247,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_52100ce3_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_52100ce3_operator_call
 
-// @f4 0x140ade280
+// @f4 0x140ade280  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_55370293_operator_call {
 class CacheSource;
 class CachedObject;
@@ -5285,7 +5285,7 @@ CachedLookup* BSTCachedCalculation_lambda_55370293_operator_call(CachedLookup* c
 }
 }   // namespace ns_BSTCachedCalculation_lambda_55370293_operator_call
 
-// @f4 0x140ade2c0
+// @f4 0x140ade2c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_592c41d3_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -5316,7 +5316,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_592c41d3_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_592c41d3_operator_call
 
-// @f4 0x140ade300
+// @f4 0x140ade300  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5a03e611_operator_call {
 const float* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(Sink* source);
 
@@ -5339,7 +5339,7 @@ Cached* BSTCachedCalculation_lambda_5a03e611_operator_call(Cached* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5a03e611_operator_call
 
-// @f4 0x140ade340
+// @f4 0x140ade340  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5b196d12_operator_call {
 class LazyGlobalSource;
 
@@ -5375,7 +5375,7 @@ LazyGlobalValue_ptr_8* BSTCachedCalculation_lambda_5b196d12_operator_call(LazyGl
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5b196d12_operator_call
 
-// @f4 0x140ade3a0
+// @f4 0x140ade3a0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5dbb9043_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -5406,7 +5406,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_5dbb9043_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5dbb9043_operator_call
 
-// @f4 0x140ade3e0
+// @f4 0x140ade3e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6660e3ce_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x8 is cached.
 struct CachedByteSourceRecord8 {
@@ -5448,7 +5448,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_6660e3ce_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6660e3ce_operator_call
 
-// @f4 0x140ade420
+// @f4 0x140ade420  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_689881a7_operator_call {
 class CacheSource;
 
@@ -5500,7 +5500,7 @@ CachedFieldU32_0* BSTCachedCalculation_lambda_689881a7_operator_call(CachedField
 }
 }   // namespace ns_BSTCachedCalculation_lambda_689881a7_operator_call
 
-// @f4 0x140ade460
+// @f4 0x140ade460  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6ad64a4d_operator_call {
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
@@ -5558,7 +5558,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_6ad64a4d_operator_call(LazyObjectTes
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6ad64a4d_operator_call
 
-// @f4 0x140ade4d0
+// @f4 0x140ade4d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_711500ec_operator_call {
 typedef uint64_t (*MemberCallback_42)(uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
@@ -5594,7 +5594,7 @@ uint64_t BSTCachedCalculation_lambda_711500ec_operator_call(uint64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_711500ec_operator_call
 
-// @f4 0x140ade540
+// @f4 0x140ade540  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_773cb59d_operator_call {
 struct Object;
 struct Object2;
@@ -5746,7 +5746,7 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_773cb59d_operator_call
 
-// @f4 0x140ade680
+// @f4 0x140ade680  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_a6951061_operator_call {
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
@@ -5807,7 +5807,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_a6951061_operator_call(LazyObjectTes
 }
 }   // namespace ns_BSTCachedCalculation_lambda_a6951061_operator_call
 
-// @f4 0x140ade6f0
+// @f4 0x140ade6f0  bscore/bstcachedcalculation.h:54
 struct OptionalFloat
 {
     float value;
@@ -5848,7 +5848,7 @@ const OptionalFloat& BSTCachedCalculation_lambda_a988cd2d_operator_call(CachedFl
     return cache->result;
 }
 
-// @f4 0x140ade730
+// @f4 0x140ade730  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_aa5ded43_operator_call {
 class CacheSource;
 class CachedObject;
@@ -5886,7 +5886,7 @@ CachedLookup* BSTCachedCalculation_lambda_aa5ded43_operator_call(CachedLookup* c
 }
 }   // namespace ns_BSTCachedCalculation_lambda_aa5ded43_operator_call
 
-// @f4 0x140ade950
+// @f4 0x140ade950  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b540a6ac_operator_call {
 class CacheSource;
 
@@ -5938,7 +5938,7 @@ CachedFieldU32_0* BSTCachedCalculation_lambda_b540a6ac_operator_call(CachedField
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b540a6ac_operator_call
 
-// @f4 0x140ade990
+// @f4 0x140ade990  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b6076428_operator_call {
 struct Object;
 struct Object2;
@@ -6088,7 +6088,7 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b6076428_operator_call
 
-// @f4 0x140adea80
+// @f4 0x140adea80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b80b6739_operator_call {
 struct CachedValue
 {
@@ -6124,7 +6124,7 @@ CachedResult *BSTCachedCalculation_lambda_b80b6739_operator_call(CachedResult *r
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b80b6739_operator_call
 
-// @f4 0x140adeaf0
+// @f4 0x140adeaf0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ba986178_operator_call {
 struct Object;
 struct Object2;
@@ -6274,7 +6274,7 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ba986178_operator_call
 
-// @f4 0x140adebe0
+// @f4 0x140adebe0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_bb52476c_operator_call {
 struct Form {
     char pad[0x130];
@@ -6320,7 +6320,7 @@ LazyFlag* BSTCachedCalculation_lambda_bb52476c_operator_call(LazyFlag* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_bb52476c_operator_call
 
-// @f4 0x140adec60
+// @f4 0x140adec60  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_bf069a7c_operator_call {
 struct Object;
 struct Object2;
@@ -6439,7 +6439,7 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_bf069a7c_operator_call
 
-// @f4 0x140adee20
+// @f4 0x140adee20  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_c802a36f_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6470,7 +6470,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_c802a36f_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_c802a36f_operator_call
 
-// @f4 0x140adee80
+// @f4 0x140adee80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_d21961f4_operator_call {
 class LazySource;
 
@@ -6506,7 +6506,7 @@ LazyValue_f32_4_addr8* BSTCachedCalculation_lambda_d21961f4_operator_call(LazyVa
 }
 }   // namespace ns_BSTCachedCalculation_lambda_d21961f4_operator_call
 
-// @f4 0x140adefc0
+// @f4 0x140adefc0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_db3130bb_operator_call {
 uint64_t GetAsActor_TESForm(uint64_t);
 uint64_t TESObjectREFR_GetDisplayFullName(uint64_t);
@@ -6548,7 +6548,7 @@ int64_t BSTCachedCalculation_lambda_db3130bb_operator_call(int64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_db3130bb_operator_call
 
-// @f4 0x140adf060
+// @f4 0x140adf060  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_dbafc51c_operator_call {
 uint64_t Actor_IsInCombatWithActor(uint64_t, uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
@@ -6586,7 +6586,7 @@ uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_dbafc51c_operator_call
 
-// @f4 0x140adf0e0
+// @f4 0x140adf0e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_dd470f01_operator_call {
 uint64_t Actor_GetHostileToActor(uint64_t, uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
@@ -6624,7 +6624,7 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_dd470f01_operator_call
 
-// @f4 0x140adf160
+// @f4 0x140adf160  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_de98560c_operator_call {
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
@@ -6682,7 +6682,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_de98560c_operator_call(LazyObjectTes
 }
 }   // namespace ns_BSTCachedCalculation_lambda_de98560c_operator_call
 
-// @f4 0x140adf1d0
+// @f4 0x140adf1d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_e1ca7b0c_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6713,7 +6713,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_e1ca7b0c_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_e1ca7b0c_operator_call
 
-// @f4 0x140adf210
+// @f4 0x140adf210  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ebed50ea_operator_call {
 uint64_t HUDTargetHealthModel_lambda_80ecd673_operator_call(uint64_t);
 
@@ -6745,7 +6745,7 @@ uint64_t BSTCachedCalculation_lambda_ebed50ea_operator_call(uint64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ebed50ea_operator_call
 
-// @f4 0x140adf280
+// @f4 0x140adf280  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ede42fd1_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6776,7 +6776,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_ede42fd1_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ede42fd1_operator_call
 
-// @f4 0x140adf2c0
+// @f4 0x140adf2c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_f736af1e_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6807,7 +6807,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_f736af1e_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_f736af1e_operator_call
 
-// @f4 0x140adf300
+// @f4 0x140adf300  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_fc4892b8_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6838,7 +6838,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_fc4892b8_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_fc4892b8_operator_call
 
-// @f4 0x140adf340
+// @f4 0x140adf340  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ff05af96_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -6977,7 +6977,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHe
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140adf560
+// @f4 0x140adf560  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValueIfHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -7048,7 +7048,7 @@ void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValueIfHasValue(LockedV
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValueIfHasValue
 
-// @f4 0x140adf5d0
+// @f4 0x140adf5d0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -7129,7 +7129,7 @@ BSTValueEventSink<PlayerActivatePickRefEvent>::CopyEventData(CopyEventDataAction
 }
 }   // namespace ns_BSTValueEventSink_PlayerActivatePickRefEvent_CopyEventData
 
-// @f4 0x140adf670
+// @f4 0x140adf670  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_CopyEventData {
 // The snapshot the function fills in.  src: reasoned name
 struct StateSnapshot
@@ -7205,7 +7205,7 @@ StateSnapshot& BSTValueEventSink_PlayerAutoAimActorEvent_CopyEventData(StateObje
 }
 }   // namespace ns_BSTValueEventSink_PlayerAutoAimActorEvent_CopyEventData
 
-// @f4 0x140adf710
+// @f4 0x140adf710  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_VATSCommandTargetEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -7286,7 +7286,7 @@ BSTValueEventSink<VATSCommandTargetEvent>::CopyEventData(CopyEventDataAction eAc
 }
 }   // namespace ns_BSTValueEventSink_VATSCommandTargetEvent_CopyEventData
 
-// @f4 0x140adf7b0
+// @f4 0x140adf7b0  bscore/BSTValueEvent.h:218
 namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7356,7 +7356,7 @@ BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData BSTValue
 }
 }   // namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData
 
-// @f4 0x140adfb90
+// @f4 0x140adfb90  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -7398,7 +7398,7 @@ bool BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue(LockedFlagF20L28* 
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue
 
-// @f4 0x142a81b50
+// @f4 0x142a81b50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDTargetHealthModel {
 extern float DEG_1_HUDTargetHealthModel;
 extern float DEG_15_HUDTargetHealthModel;
@@ -7410,7 +7410,7 @@ void init_DEG_15_HUDTargetHealthModel()
 }
 }   // namespace ns_init_DEG_15_HUDTargetHealthModel
 
-// @f4 0x142a81b70
+// @f4 0x142a81b70  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDTargetHealthModel;
 extern float DEG_1_HUDTargetHealthModel;
 
@@ -7419,7 +7419,7 @@ void init_DEG_1_HUDTargetHealthModel()
     DEG_1_HUDTargetHealthModel = DEG_TO_RAD_HUDTargetHealthModel;
 }
 
-// @f4 0x142a81b90
+// @f4 0x142a81b90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDTargetHealthModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7428,7 +7428,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDTargetHealthModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDTargetHealthModel, 0);
 }
 
-// @f4 0x142a81ba0
+// @f4 0x142a81ba0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDTargetHealthModel {
 extern float fHk2BSScaleSC_HUDTargetHealthModel;
 extern float fBS2HkScaleSC_HUDTargetHealthModel;
@@ -7440,7 +7440,7 @@ void init_bhkConvert_fBS2HkScaleSC_HUDTargetHealthModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDTargetHealthModel
 
-// @f4 0x142a81bc0
+// @f4 0x142a81bc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDTargetHealthModel {
 extern float DEG_15_HUDTargetHealthModel;
 extern float fMaxAngleToConsiderForwardC_HUDTargetHealthModel;
@@ -7451,7 +7451,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDTargetHealthModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDTargetHealthModel
 
-// @f4 0x142a81be0
+// @f4 0x142a81be0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDTargetHealthModel {
 extern float DEG_1_HUDTargetHealthModel;
 extern float fSmallAngleS_HUDTargetHealthModel;
@@ -7462,7 +7462,7 @@ void init_Movement_Constants_fSmallAngleS_HUDTargetHealthModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDTargetHealthModel
 
-// @f4 0x142a81c00
+// @f4 0x142a81c00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDTargetHealthModel {
 extern float DEG_1_HUDTargetHealthModel;
 extern float fSmallAngleSpeedS_HUDTargetHealthModel;
@@ -7473,7 +7473,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDTargetHealthModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDTargetHealthModel
 
-// @f4 0x142a81ce0
+// @f4 0x142a81ce0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDTargetHealthModel {
 extern float fBS2HkScaleSC_HUDTargetHealthModel;
 extern float vBS2HkScaleSC_HUDTargetHealthModel;
@@ -7489,7 +7489,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDTargetHealthModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDTargetHealthModel
 
-// @f4 0x142a81d10
+// @f4 0x142a81d10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDTargetHealthModel {
 extern float fHk2BSScaleSC_HUDTargetHealthModel;
 extern float vHk2BSScaleSC_HUDTargetHealthModel;

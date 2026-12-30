@@ -13,7 +13,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BGSActionData.h"
 
-// @f4 0x140e20ea0
+// @f4 0x140e20ea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMediator_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -35,7 +35,7 @@ bool ActorMediator_lambda_3917b636_operator_call(HandleOwner* owner, void** aHan
 }
 }   // namespace ns_ActorMediator_lambda_3917b636_operator_call
 
-// @f4 0x140e20ef0
+// @f4 0x140e20ef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMediator_lambda_4b841932_operator_call {
 // Model database singleton pointer.
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -67,7 +67,7 @@ char ActorMediator_lambda_4b841932_operator_call(void* aHandle, ModelResourceEnt
 }
 }   // namespace ns_ActorMediator_lambda_4b841932_operator_call
 
-// @f4 0x140e20f40
+// @f4 0x140e20f40  game/ai/ActorMediator.cpp:29
 namespace ns_ActorMediator_ctor {
 extern const void* const ActorMediator_vftable[];
 
@@ -94,7 +94,7 @@ ActorMediator* ActorMediator_ctor(ActorMediator* object)
 }
 }   // namespace ns_ActorMediator_ctor
 
-// @f4 0x140e20f90
+// @f4 0x140e20f90  game/ai/ActorMediator.cpp:34
 namespace ns_ActorMediator_dtor {
 struct ActorMediator;
 
@@ -113,7 +113,7 @@ void ActorMediator_dtor(ActorMediator* apThis)
 }
 }   // namespace ns_ActorMediator_dtor
 
-// @f4 0x140e20fb0
+// @f4 0x140e20fb0  game/ai/ActorMediator.cpp:69
 namespace ns_ActorMediator_DoAction {
 struct Context;
 
@@ -157,13 +157,13 @@ bool ActorMediator_DoAction(Context* context, BGSActionData& arData)
 }
 }   // namespace ns_ActorMediator_DoAction
 
-// @f4 0x140e21080
+// @f4 0x140e21080  game/ai/ActorMediator.cpp:52
 // Does nothing (an empty override or callback).
 void ActorMediator_SetEventTraceActorID()
 {
 }
 
-// @f4 0x140e21090
+// @f4 0x140e21090  game/ai/ActorMediator.cpp:193
 namespace ns_ActorMediator_ProcessEvent {
 extern "C" void* BGSAnimationSequencer_TriggerNextAnim(void* self, void* arg);
 extern "C" void ActorMediator_DoAction(void* self, void* arg);
@@ -187,7 +187,7 @@ extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* arEvent, v
 }
 }   // namespace ns_ActorMediator_ProcessEvent
 
-// @f4 0x140e21110
+// @f4 0x140e21110  game/ai/ActorMediator.cpp:106
 namespace ns_ActorMediator_DoActionGetEvent {
 class BGSActionData {
 public:
@@ -230,7 +230,7 @@ bool ActorMediator::DoActionGetEvent(BGSActionData& arData)
 }
 }   // namespace ns_ActorMediator_DoActionGetEvent
 
-// @f4 0x140e211a0
+// @f4 0x140e211a0  game/ai/ActorMediator.cpp:136
 namespace ns_ActorMediator_DoActionRunEvent {
 // src: PC_PDB_2019 0x140e211a0 (ActorMediator::DoActionRunEvent, Game/AI/ActorMediator.cpp)
 
@@ -318,7 +318,7 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
 }
 }   // namespace ns_ActorMediator_DoActionRunEvent
 
-// @f4 0x140e21280
+// @f4 0x140e21280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMediator_lambda_1e4f6a86_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -331,7 +331,7 @@ bool ActorMediator_lambda_1e4f6a86_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ActorMediator_lambda_1e4f6a86_operator_call
 
-// @f4 0x140e21300
+// @f4 0x140e21300  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMediator_lambda_a2de5a3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -344,7 +344,7 @@ bool ActorMediator_lambda_a2de5a3f_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ActorMediator_lambda_a2de5a3f_operator_call
 
-// @f4 0x140e21390
+// @f4 0x140e21390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMediator_lambda_e38a322b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -364,7 +364,7 @@ bool ActorMediator_lambda_e38a322b_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_ActorMediator_lambda_e38a322b_operator_call
 
-// @f4 0x140e213e0
+// @f4 0x140e213e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMediator_lambda_e38a322b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -384,7 +384,7 @@ bool ActorMediator_lambda_e38a322b_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_ActorMediator_lambda_e38a322b_helper_func_cdecl
 
-// @f4 0x140e21460
+// @f4 0x140e21460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -397,7 +397,7 @@ bool ActorMediator_lambda_7b8d9b5c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call
 
-// @f4 0x140e21480
+// @f4 0x140e21480  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -457,7 +457,7 @@ void* ActorMediator::ActorMediator_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_ActorMediator_scalar_deleting_dtor
 
-// @f4 0x142aa7670
+// @f4 0x142aa7670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
@@ -469,7 +469,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator
 
-// @f4 0x142aa7680
+// @f4 0x142aa7680  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
@@ -481,7 +481,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator
 
-// @f4 0x142aa7690
+// @f4 0x142aa7690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
@@ -493,7 +493,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator
 
-// @f4 0x142aa76a0
+// @f4 0x142aa76a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorMediator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

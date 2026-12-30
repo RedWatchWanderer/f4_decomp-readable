@@ -10,7 +10,7 @@
 #include "types/NiBoolInterpController.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c55660
+// @f4 0x141c55660  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:79
 namespace ns_NiBoolInterpController_CopyMembers {
 // src: PC_PDB_2019 0x141c1f7e0
 class NiSingleInterpController
@@ -32,7 +32,7 @@ void NiBoolInterpController::NiSingleInterpController_CopyMembers(NiBoolInterpCo
 }
 }   // namespace ns_NiBoolInterpController_CopyMembers
 
-// @f4 0x141c55670
+// @f4 0x141c55670  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:88
 namespace ns_NiBoolInterpController_LoadBinary {
 // src: PC_PDB_2019 0x141c1f850
 class NiSingleInterpController
@@ -54,7 +54,7 @@ void NiBoolInterpController::NiSingleInterpController_LoadBinary(NiStream& kStre
 }
 }   // namespace ns_NiBoolInterpController_LoadBinary
 
-// @f4 0x141c55680
+// @f4 0x141c55680  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:93
 namespace ns_NiBoolInterpController_LinkObject {
 // src: PC_PDB_2019 0x141c1f8b0
 class NiSingleInterpController
@@ -76,7 +76,7 @@ void NiBoolInterpController::NiSingleInterpController_LinkObject(NiStream& kStre
 }
 }   // namespace ns_NiBoolInterpController_LinkObject
 
-// @f4 0x141c55690
+// @f4 0x141c55690  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:98
 
 
 // src: PC_PDB_2019 0x141c55690
@@ -85,7 +85,7 @@ bool NiBoolInterpController::RegisterStreamables(NiStream& kStream)
     return NiSingleInterpController::RegisterStreamables(kStream);
 }
 
-// @f4 0x141c556a0
+// @f4 0x141c556a0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:103
 
 
 // src: PC_PDB_2019 0x141c556a0
@@ -94,7 +94,7 @@ void NiBoolInterpController::SaveBinary(NiStream& kStream)
     NiSingleInterpController::SaveBinary(kStream);
 }
 
-// @f4 0x141c556b0
+// @f4 0x141c556b0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:108
 
 
 // src: PC_PDB_2019 0x141c556b0
@@ -103,7 +103,7 @@ bool NiBoolInterpController::IsEqual(NiObject* pkObject)
     return NiSingleInterpController::IsEqual(pkObject);
 }
 
-// @f4 0x141c55730
+// @f4 0x141c55730  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:41
 namespace ns_NiBoolInterpController_SynchronizePoseInterpolator {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
@@ -142,7 +142,7 @@ finish:
 }
 }   // namespace ns_NiBoolInterpController_SynchronizePoseInterpolator
 
-// @f4 0x141c557c0
+// @f4 0x141c557c0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:57
 namespace ns_NiBoolInterpController_CreateBlendInterpolator {
 class NiBoolInterpController;
 struct MemoryManager;
@@ -165,7 +165,7 @@ void NiBoolInterpController_CreateBlendInterpolator(const NiBoolInterpController
 }
 }   // namespace ns_NiBoolInterpController_CreateBlendInterpolator
 
-// @f4 0x141c55830
+// @f4 0x141c55830  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:26
 // Base constructor of the object.
 void NiSingleInterpController_ctor(ConstructedObject* object);
 
@@ -179,7 +179,7 @@ ConstructedObject* NiBoolInterpController_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x141c55860
+// @f4 0x141c55860  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:67
 // NiBoolInterpController_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -297,7 +297,7 @@ void* ScalarDeletingDestructor(NiBoolInterpControllerDtorView* object, unsigned 
 }
 }   // namespace ns_NiBoolInterpController_scalar_deleting_dtor
 
-// @f4 0x141c558e0
+// @f4 0x141c558e0  gamebryo/corelibs/nianimation/NiBoolInterpController.h:23
 namespace ns_NiBoolInterpController_GetRTTI {
 extern const NiRTTI NiBoolInterpController_ms_RTTI;
 
@@ -313,7 +313,7 @@ const NiRTTI* NiBoolInterpController::GetRTTI() const
 }
 }   // namespace ns_NiBoolInterpController_GetRTTI
 
-// @f4 0x142af22f0
+// @f4 0x142af22f0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolInterpController_ms_RTTI;

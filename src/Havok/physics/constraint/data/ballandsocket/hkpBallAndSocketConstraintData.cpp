@@ -14,7 +14,7 @@
 #include "types/hkpConstraintData.h"
 #include "types/hkpConstraintMotor.h"
 
-// @f4 0x14192d3b0
+// @f4 0x14192d3b0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:29
 struct Transform
 {
     uint8_t unk00[0x30];
@@ -28,7 +28,7 @@ void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128
     self->field40 = *b;
 }
 
-// @f4 0x14192d3d0
+// @f4 0x14192d3d0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:22
 namespace ns_hkpBallAndSocketConstraintData_setInWorldSpace {
 
 struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom
@@ -60,7 +60,7 @@ void hkpBallAndSocketConstraintData::setInWorldSpace(hkTransformf const& bodyATr
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setInWorldSpace
 
-// @f4 0x14192d490
+// @f4 0x14192d490  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:105
 namespace ns_hkpBallAndSocketConstraintData_getType {
 // src: PC_PDB_2019 (hkpBallAndSocketConstraintData), 112 bytes
 class hkpBallAndSocketConstraintData {
@@ -76,7 +76,7 @@ int hkpBallAndSocketConstraintData::getType() const
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getType
 
-// @f4 0x14192d4a0
+// @f4 0x14192d4a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:92
 namespace ns_hkpBallAndSocketConstraintData_isValid {
 struct Object;
 struct Object2;
@@ -110,7 +110,7 @@ Object2* hkpBallAndSocketConstraintData_isValid(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_isValid
 
-// @f4 0x14192d4c0
+// @f4 0x14192d4c0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:72
 namespace ns_hkpBallAndSocketConstraintData_getConstraintInfo {
 struct hkpBallAndSocketConstraintData;
 
@@ -128,7 +128,7 @@ void hkpBallAndSocketConstraintData_getConstraintInfo(hkpBallAndSocketConstraint
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getConstraintInfo
 
-// @f4 0x14192d4e0
+// @f4 0x14192d4e0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:35
 namespace ns_hkpBallAndSocketConstraintData_setBreachImpulse {
 struct hkpBallAndSocketConstraintData
 {
@@ -143,7 +143,7 @@ void hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_setBreachImp
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setBreachImpulse
 
-// @f4 0x14192d4f0
+// @f4 0x14192d4f0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:40
 namespace ns_hkpBallAndSocketConstraintData_getBreachImpulse {
 struct hkpBallAndSocketConstraintData
 {
@@ -158,7 +158,7 @@ float hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_getBreachIm
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getBreachImpulse
 
-// @f4 0x14192d520
+// @f4 0x14192d520  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:52
 namespace ns_hkpBallAndSocketConstraintData_getMaximumLinearImpulse {
 struct hkpBallAndSocketConstraintData
 {
@@ -173,7 +173,7 @@ float hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_getMaximumL
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getMaximumLinearImpulse
 
-// @f4 0x14192d530
+// @f4 0x14192d530  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:57
 namespace ns_hkpBallAndSocketConstraintData_setBodyToNotify {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -197,7 +197,7 @@ void hkpBallAndSocketConstraintData_setBodyToNotify(hkpBallAndSocketConstraintDa
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setBodyToNotify
 
-// @f4 0x14192d550
+// @f4 0x14192d550  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:65
 namespace ns_hkpBallAndSocketConstraintData_getNotifiedBodyIndex {
 // src: PC_PDB_2019 0x14192d550
 // hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const
@@ -218,13 +218,13 @@ unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getNotifiedBodyIndex
 
-// @f4 0x14192d560
+// @f4 0x14192d560  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:113
 // src: PC_PDB_2019 0x14192d560
 void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int n) {
     switch (n) { case 0: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 1; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 0; break; case 1: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 0; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 1; break; }
 }
 
-// @f4 0x14192d580
+// @f4 0x14192d580  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:142
 namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor {
 struct Object;
 struct Object2;
@@ -256,7 +256,7 @@ Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* ap
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor
 
-// @f4 0x14192d5a0
+// @f4 0x14192d5a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:151
 extern float real_3f800000;
 
 struct Out { int value; };
@@ -274,7 +274,7 @@ Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, 
     return out;
 }
 
-// @f4 0x14192d620
+// @f4 0x14192d620  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.h:44
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
@@ -378,7 +378,7 @@ hkpBallAndSocketConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x14192d6a0
+// @f4 0x14192d6a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.h:60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

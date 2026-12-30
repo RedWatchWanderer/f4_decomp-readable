@@ -7,7 +7,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/CurrentRadsPercentOfLethal.h"
 
-// @f4 0x140a81ac0
+// @f4 0x140a81ac0  game/interface/hud/HUDPlayerHealthMeter.cpp:75
 namespace ns_HUDPlayerHealthMeter_UpdateRadsBar {
 template <class T>
 class BSTOptional
@@ -129,7 +129,7 @@ void HUDPlayerHealthMeter::UpdateRadsBar()
 }
 }   // namespace ns_HUDPlayerHealthMeter_UpdateRadsBar
 
-// @f4 0x140a825a0
+// @f4 0x140a825a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -199,7 +199,7 @@ BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor
 
-// @f4 0x140a82650
+// @f4 0x140a82650  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

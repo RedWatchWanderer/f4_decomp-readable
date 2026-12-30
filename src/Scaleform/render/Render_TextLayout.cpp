@@ -6,7 +6,7 @@
 #include <new>
 #include <type_traits>
 
-// @f4 0x1423e5d30
+// @f4 0x1423e5d30  Scaleform/render/Render_TextLayout.cpp:145
 namespace ns_Scaleform_Render_TextLayout_Builder_ctor {
 struct Allocator;
 
@@ -76,7 +76,7 @@ Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* heap
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_ctor
 
-// @f4 0x1423e5ff0
+// @f4 0x1423e5ff0  Scaleform/render/Render_TextLayout.cpp:53
 namespace ns_Scaleform_Render_TextLayout_dtor {
 struct TextLayout;
 class MemoryHeap;
@@ -185,7 +185,7 @@ extern "C" TextLayout* Scaleform_Render_TextLayout_scalar_deleting_dtor(TextLayo
 }
 }   // namespace ns_Scaleform_Render_TextLayout_scalar_deleting_dtor
 
-// @f4 0x1423e6160
+// @f4 0x1423e6160  Scaleform/render/Render_TextLayout.cpp:160
 namespace ns_Scaleform_Render_TextLayout_Builder_AddChar {
 extern "C" void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(void* array, const uint8_t* value);
 
@@ -236,7 +236,7 @@ void Scaleform::Render::TextLayout::Builder::AddChar(unsigned int glyphIndex, fl
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddChar
 
-// @f4 0x1423e6280
+// @f4 0x1423e6280  Scaleform/render/Render_TextLayout.cpp:262
 namespace ns_Scaleform_Render_TextLayout_Builder_AddImage {
 namespace Scaleform {
 class MemoryHeap;
@@ -329,7 +329,7 @@ void TextLayout::Builder::AddImage(Image* const img, float scaleX, float scaleY,
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddImage
 
-// @f4 0x1423e6350
+// @f4 0x1423e6350  Scaleform/render/Render_TextLayout.cpp:221
 namespace ns_Scaleform_Render_TextLayout_Builder_AddRefCntData {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextLayout.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -664,7 +664,7 @@ void TextLayout::Builder::AddRefCntData(RefCountImpl* p)
 }}
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddRefCntData
 
-// @f4 0x1423e6490
+// @f4 0x1423e6490  Scaleform/render/Render_TextLayout.cpp:179
 namespace ns_Scaleform_Render_TextLayout_Builder_AddText {
 namespace Scaleform {
 namespace UTF8Util {
@@ -741,7 +741,7 @@ void TextLayout::Builder::AddText(const char* utfStr) {
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddText
 
-// @f4 0x1423e65c0
+// @f4 0x1423e65c0  Scaleform/render/Render_TextLayout.cpp:192
 namespace ns_Scaleform_Render_TextLayout_Builder_ChangeColor {
 // src: PC_PDB_2019 0x1423e65c0
 // Scaleform::Render::TextLayout::Builder::ChangeColor: appends an 8-byte
@@ -769,7 +769,7 @@ void Builder::ChangeColor(unsigned long color)
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_ChangeColor
 
-// @f4 0x1423e6620
+// @f4 0x1423e6620  Scaleform/render/Render_TextLayout.cpp:206
 namespace ns_Scaleform_Render_TextLayout_Builder_ChangeFont {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextLayout.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1171,7 +1171,7 @@ void TextLayout::Builder::ChangeFont(Font* f, float size)
 }}
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_ChangeFont
 
-// @f4 0x1423e66f0
+// @f4 0x1423e66f0  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_uchar_74 {
 struct Buffer {
     void* data;
@@ -1189,7 +1189,7 @@ void Scaleform_ArrayBase_Clear_uchar_74(Buffer* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_uchar_74
 
-// @f4 0x1423e6740
+// @f4 0x1423e6740  Scaleform/render/Render_TextLayout.cpp:58
 namespace ns_Scaleform_Render_TextLayout_Clear {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
@@ -1249,7 +1249,7 @@ extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Clear
 
-// @f4 0x1423e6830
+// @f4 0x1423e6830  Scaleform/render/Render_TextLayout.cpp:71
 namespace ns_Scaleform_Render_TextLayout_Create {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextLayout.cpp, TextLayout::Create
 // src: PC_PDB_2019 0x1423e6830
@@ -1437,7 +1437,7 @@ void TextLayout::Create(const Builder& builder)
 }}
 }   // namespace ns_Scaleform_Render_TextLayout_Create
 
-// @f4 0x1423e6b30
+// @f4 0x1423e6b30  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -1489,7 +1489,7 @@ void ArrayStaticBuffPOD::PushBack(const uint8_t& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack
 
-// @f4 0x1423e6c70
+// @f4 0x1423e6c70  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_PushBack {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -1542,7 +1542,7 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_PushBack
 
-// @f4 0x1423e6dc0
+// @f4 0x1423e6dc0  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_PushBack {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -1595,7 +1595,7 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_PushBack
 
-// @f4 0x1423e6f10
+// @f4 0x1423e6f10  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_PushBack {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -1648,7 +1648,7 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_PushBack
 
-// @f4 0x1423e7060
+// @f4 0x1423e7060  Scaleform/render/Render_TextLayout.cpp:129
 namespace ns_Scaleform_Render_TextLayout_ReadNext {
 extern "C" uint32_t TextLayout_RecordSizes[];
 
@@ -1684,7 +1684,7 @@ extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(TextLayout* self, uint6
 }
 }   // namespace ns_Scaleform_Render_TextLayout_ReadNext
 
-// @f4 0x1423e70c0
+// @f4 0x1423e70c0  Scaleform/kernel/sf_allocator.h:158
 namespace ns_Scaleform_AllocatorBaseLH_74_Realloc {
 // src: Scaleform MemoryHeap (Realloc is virtual 0x58)
 class MemoryHeap
@@ -1712,7 +1712,7 @@ void* Scaleform_AllocatorBaseLH_74_Realloc(void* p, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_74_Realloc
 
-// @f4 0x1423e7190
+// @f4 0x1423e7190  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_uchar_74 {
 struct ByteArray
 {
@@ -1740,7 +1740,7 @@ void ByteArray::Scaleform_ArrayData_Resize_uchar_74(size_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uchar_74
 
-// @f4 0x1423e7210
+// @f4 0x1423e7210  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74 {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_74(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -1767,7 +1767,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* pheapAddr, s
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74
 
-// @f4 0x1423e7350
+// @f4 0x1423e7350  Scaleform/render/Render_TextLayout.cpp:152
 namespace ns_Scaleform_Render_TextLayout_Builder_recordData {
 namespace Scaleform
 {

@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1429727f0
+// @f4 0x1429727f0  gamebryo/corelibs/nimain/NiString.cpp:462
 namespace ns_NiString_GetSubstring {
 void NiFree(void* pvMem);
 
@@ -112,7 +112,7 @@ NiString NiString::GetSubstring(unsigned int uiBegin, unsigned int uiEnd) const
 }
 }   // namespace ns_NiString_GetSubstring
 
-// @f4 0x142972d40
+// @f4 0x142972d40  gamebryo/corelibs/nimain/NiString.cpp:1394
 namespace ns_NiString_Left {
 void NiFree(void* pvMem);
 
@@ -209,7 +209,7 @@ NiString NiString::Left(unsigned int uiCount) const
 }
 }   // namespace ns_NiString_Left
 
-// @f4 0x142972e60
+// @f4 0x142972e60  gamebryo/corelibs/nimain/NiString.cpp:1417
 namespace ns_NiString_Right {
 void NiFree(void* pvMem);
 
@@ -309,7 +309,7 @@ NiString NiString::Right(unsigned int uiCount) const
 }
 }   // namespace ns_NiString_Right
 
-// @f4 0x1429745c0
+// @f4 0x1429745c0  gamebryo/corelibs/nimain/NiString.cpp:977
 namespace ns_NiString_FromInt {
 void NiFree(void* pvMem) throw();
 int FormatTextBuffer(char* pcBuffer, size_t stBufferSize, const char* pcFormat, ...);
@@ -459,7 +459,7 @@ NiString NiString::FromInt(int i)
 }
 }   // namespace ns_NiString_FromInt
 
-// @f4 0x1429763f0
+// @f4 0x1429763f0  gamebryo/corelibs/nimain/NiString.cpp:1496
 namespace ns_IsTrue {
 void NiFree(void* apMemory);
 

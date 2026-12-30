@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x141fcf200
+// @f4 0x141fcf200  Havok/animation/animation/playback/sampleandblend/hkablend.inl:11
 // src: PC_PDB_2019 0x141fcf200
 void doBlendAddMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector4fParameter sampleWeights)
 {
@@ -28,7 +28,7 @@ void doBlendAddMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector
     base[3] = base3;
 }
 
-// @f4 0x141fcf530
+// @f4 0x141fcf530  Havok/animation/animation/playback/sampleandblend/hkablend.inl:42
 // src: PC_PDB_2019 0x141fcf530
 void doBlendSetMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector4fParameter sampleWeights)
 {
@@ -64,7 +64,7 @@ void doBlendSetMul4(hkQsTransformf* base, const hkQsTransformf* sample, hkVector
     base[3] = result[3];
 }
 
-// @f4 0x141fcf660
+// @f4 0x141fcf660  Havok/animation/animation/playback/sampleandblend/hkablend.inl:144
 // src: Havok 2014.1.0 SDK, Animation/Animation/Playback/SampleAndBlend/hkaBlend.inl (doBlendAdditive4),
 //      hkaBlend.h (BlendHint) and Animation/Animation/Animation/Util/hkaAdditiveAnimationUtility.inl
 //      (applyAdditiveTransform)
@@ -134,7 +134,7 @@ void __cdecl doBlendAdditive4( hkQsTransformf* base, const hkQsTransformf* sampl
 	base[3] = b3;
 }
 
-// @f4 0x141fd02b0
+// @f4 0x141fd02b0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorUtils.cpp:27
 namespace hkaBlend
 {
 	template <class T, int N>
@@ -175,7 +175,7 @@ void blendInPartitions(const hkQsTransformf* partitionPose, int numBones,
 	}
 }
 
-// @f4 0x141fd0580
+// @f4 0x141fd0580  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorUtils.cpp:77
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -223,7 +223,7 @@ void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141fd19c0
+// @f4 0x141fd19c0  Havok/animation/animation/rig/hkaSkeleton.h:64
 struct Partition;
 
 struct Partition

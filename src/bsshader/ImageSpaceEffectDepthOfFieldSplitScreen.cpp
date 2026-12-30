@@ -8,7 +8,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d1810
+// @f4 0x1428d1810  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:50
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
 struct Object;
 struct Object2;
@@ -176,7 +176,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(Object* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor
 
-// @f4 0x1428d19f0
+// @f4 0x1428d19f0  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:84
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_Setup {
 struct ImageSpaceEffect;
 struct ShaderPass {
@@ -288,7 +288,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldS
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_Setup
 
-// @f4 0x1428d24c0
+// @f4 0x1428d24c0  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:150
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams {
 struct ImageSpaceShaderParam { char shaderData[0x2c]; float kernelRadius; };
 template<class T>
@@ -415,7 +415,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams
 
-// @f4 0x1428d2a80
+// @f4 0x1428d2a80  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:235
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_SetRenderStates {
 extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
@@ -492,7 +492,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::SetRenderStates(ImageSpaceEffectPa
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_SetRenderStates
 
-// @f4 0x1428d2b30
+// @f4 0x1428d2b30  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:251
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_RestoreRenderStates {
 // src: PC_PDB_2019 0x1428d2b30
 
@@ -594,7 +594,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::RestoreRenderStates(ImageSpaceEffe
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_RestoreRenderStates
 
-// @f4 0x1428d2bd0
+// @f4 0x1428d2bd0  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:266
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures {
 struct ImageSpaceEffectParam;
 class NiTexture;
@@ -649,7 +649,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::BorrowTextures(ImageSpaceEffectPar
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures
 
-// @f4 0x1428d2e00
+// @f4 0x1428d2e00  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:298
 // src: PC_PDB_2019 (class name)
 class NiTexture;
 
@@ -713,7 +713,7 @@ void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1,
     return apArg1;
 }
 
-// @f4 0x1428d2fa0
+// @f4 0x1428d2fa0  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.h:107
 // src: PC_PDB_2019 0x1428d2fa0 (declaration types; members are read and written at byte offsets)
 
 void ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard(uint8_t* self)

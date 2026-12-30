@@ -7,7 +7,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141900110
+// @f4 0x141900110  Havok/physics/internal/collide/narrowphase/welding/hknpWeldingUtil.cpp:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWeldingUtil_neighborWeldConvex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -518,7 +518,7 @@ void hknpWeldingUtil::neighborWeldConvex( const hkcdWeldingUtil::Config& config,
 }   // namespace ns_hknpWeldingUtil_neighborWeldConvex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141901310
+// @f4 0x141901310  Havok/physics/internal/collide/narrowphase/welding/hknpWeldingUtil.cpp:229
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpWeldingUtil_setupMotionWeldConfigBodyB {
@@ -750,7 +750,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141901850
+// @f4 0x141901850  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpWeldingUtil {
 // src: PC_PDB_2019 0x141901850
 // hkAlgorithm::quickSort<hknpWeldingUtil::ManifoldData, hkAlgorithm::less<hknpWeldingUtil::ManifoldData>>
@@ -789,7 +789,7 @@ public:
 template void hkAlgorithm::quickSort<hknpWeldingUtil::ManifoldData, hkAlgorithm::less<hknpWeldingUtil::ManifoldData>>(hknpWeldingUtil::ManifoldData* pArr, int iSize, hkAlgorithm::less<hknpWeldingUtil::ManifoldData> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_hknpWeldingUtil
 
-// @f4 0x141901870
+// @f4 0x141901870  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpWeldingUtil {
 // src: PC_PDB_2019 0x141901870
 

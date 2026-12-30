@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x142038260
+// @f4 0x142038260  Havok/common/imageutilities/decoders/tga/hkTgaImageDecoder.cpp:19
 namespace ns_hkTgaDecoderImpl_flipY {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -76,7 +76,7 @@ void hkTgaDecoderImpl::flipY(unsigned char*& data, hkImage::Descriptor& textureI
 }
 }   // namespace ns_hkTgaDecoderImpl_flipY
 
-// @f4 0x1420383d0
+// @f4 0x1420383d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1420383d0)
 
@@ -143,7 +143,7 @@ void hkImage_Descriptor_dtor(Descriptor* buffer)
 }
 }   // namespace ns_hkImage_Descriptor_dtor
 
-// @f4 0x1420384d0
+// @f4 0x1420384d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x1420384d0
 
@@ -171,7 +171,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate
 
-// @f4 0x142038520
+// @f4 0x142038520  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne {
 
 
@@ -204,7 +204,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<Quad>;
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne
 
-// @f4 0x142038580
+// @f4 0x142038580  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142038580)
 
@@ -235,7 +235,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1420385e0
+// @f4 0x1420385e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne {
 // addr: 0x1414b88f0
 // src: reasoned

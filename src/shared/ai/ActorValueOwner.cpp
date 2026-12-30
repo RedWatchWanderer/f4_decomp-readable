@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x1406a1f60
+// @f4 0x1406a1f60  shared/ai/ActorValueOwner.cpp:43
 class ActorValueOwner;
 
 bool ActorValueOwner_GetIsPlayerOwner(const ActorValueOwner*)
@@ -18,7 +18,7 @@ bool ActorValueOwner_GetIsPlayerOwner(const ActorValueOwner*)
     return false;
 }
 
-// @f4 0x1406a1f70
+// @f4 0x1406a1f70  shared/ai/ActorValueOwner.cpp:33
 struct ActorValueOwner_GetClampedActorValue_Target;
 void ActorValueInfo_ClampActorValue(ActorValueOwner_GetClampedActorValue_Target* target, float value);
 
@@ -37,7 +37,7 @@ void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActo
     ActorValueInfo_ClampActorValue(target, GetValue());
 }
 
-// @f4 0x1406a1fb0
+// @f4 0x1406a1fb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorValueOwner_lambda_1252c717_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -51,7 +51,7 @@ bool ActorValueOwner_lambda_1252c717_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_ActorValueOwner_lambda_1252c717_operator_call
 
-// @f4 0x1406a2040
+// @f4 0x1406a2040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorValueOwner_lambda_eed14540_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -63,7 +63,7 @@ bool ActorValueOwner_lambda_eed14540_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_ActorValueOwner_lambda_eed14540_operator_call
 
-// @f4 0x1406a2060
+// @f4 0x1406a2060  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -75,7 +75,7 @@ bool ActorValueOwner_lambda_eed14540_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x142a55a60
+// @f4 0x142a55a60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner;
 void* atexit_atonexit(void*);

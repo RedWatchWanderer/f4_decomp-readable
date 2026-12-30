@@ -16,7 +16,7 @@
 #include "NiBound.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141bc2e90
+// @f4 0x141bc2e90  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:276
 namespace ns_BSDynamicTriShape_CreateClone {
 extern __declspec(thread) int etMemContextS;
 
@@ -58,7 +58,7 @@ struct StateGuard
 }
 }   // namespace ns_BSDynamicTriShape_CreateClone
 
-// @f4 0x141bc2f60
+// @f4 0x141bc2f60  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:279
 namespace ns_BSDynamicTriShape_CopyMembers {
 class NiCloningProcess;
 
@@ -147,7 +147,7 @@ void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* pkDest, NiCloningProcess&
 }
 }   // namespace ns_BSDynamicTriShape_CopyMembers
 
-// @f4 0x141bc3090
+// @f4 0x141bc3090  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:307
 namespace ns_BSDynamicTriShape_LoadBinary {
 // src: PC_PDB_2019 0x141bc3090
 
@@ -208,7 +208,7 @@ void BSDynamicTriShape::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSDynamicTriShape_LoadBinary
 
-// @f4 0x141bc3120
+// @f4 0x141bc3120  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:321
 void BSTriShape_LinkObject();
 
 void BSDynamicTriShape_LinkObject(void)
@@ -217,7 +217,7 @@ void BSDynamicTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc3130
+// @f4 0x141bc3130  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:326
 void BSTriShape_RegisterStreamables();
 
 void BSDynamicTriShape_RegisterStreamables(void)
@@ -226,7 +226,7 @@ void BSDynamicTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bc3140
+// @f4 0x141bc3140  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:331
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -263,7 +263,7 @@ void Record::BSDynamicTriShape_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x141bc3190
+// @f4 0x141bc3190  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:343
 class BSDynamicTriShape;
 
 bool BSDynamicTriShape_IsEqual(const BSDynamicTriShape*)
@@ -271,7 +271,7 @@ bool BSDynamicTriShape_IsEqual(const BSDynamicTriShape*)
     return false;
 }
 
-// @f4 0x141bc3230
+// @f4 0x141bc3230  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:28
 namespace ns_BSDynamicTriShape_ctor_uint64 {
 // src: PC_PDB_2019 0x141bc3230
 // BSDynamicTriShape::BSDynamicTriShape(unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
@@ -387,7 +387,7 @@ BSDynamicTriShape::BSDynamicTriShape(unsigned __int64 auiVertexDesc, unsigned in
 }
 }   // namespace ns_BSDynamicTriShape_ctor_uint64
 
-// @f4 0x141bc3320
+// @f4 0x141bc3320  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:51
 namespace ns_BSDynamicTriShape_ctor {
 class BSTriShape
 {
@@ -436,7 +436,7 @@ BSDynamicTriShape::BSDynamicTriShape() throw()
 }
 }   // namespace ns_BSDynamicTriShape_ctor
 
-// @f4 0x141bc33a0
+// @f4 0x141bc33a0  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:56
 namespace ns_BSDynamicTriShape_dtor {
 struct RenderGeometry;
 struct RenderDevice;
@@ -502,7 +502,7 @@ void BSDynamicTriShape_dtor(BSDynamicTriShape* shape)
 }
 }   // namespace ns_BSDynamicTriShape_dtor
 
-// @f4 0x141bc3430
+// @f4 0x141bc3430  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:75
 namespace ns_BSDynamicTriShape_LockDynamicData {
 struct BSDynamicTriShape;
 
@@ -524,7 +524,7 @@ unsigned __int64 BSDynamicTriShape::LockDynamicData()
 }
 }   // namespace ns_BSDynamicTriShape_LockDynamicData
 
-// @f4 0x141bc3460
+// @f4 0x141bc3460  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:80
 namespace ns_BSDynamicTriShape_LockDynamicDataForRead {
 // Acquires the engine lock stored at the given address.  src: reasoned name
 extern "C" void BSSpinLock_Lock(void* lock, bool wait);
@@ -546,7 +546,7 @@ void* BSDynamicTriShape::LockDynamicDataForRead()
 }
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
-// @f4 0x141bc3490
+// @f4 0x141bc3490  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:93
 struct RefCounted
 {
     uint8_t unknown000[0x178];
@@ -570,7 +570,7 @@ void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
     }
 }
 
-// @f4 0x141bc34c0
+// @f4 0x141bc34c0  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:98
 namespace ns_BSDynamicTriShape_SetDynamicDataSize {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void* NiMalloc_uint64(uint32_t size);
@@ -601,7 +601,7 @@ extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, ui
 }
 }   // namespace ns_BSDynamicTriShape_SetDynamicDataSize
 
-// @f4 0x141bc3540
+// @f4 0x141bc3540  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:118
 namespace ns_BSDynamicTriShape_UpdateDynamicPositions {
 
 namespace DirectX
@@ -653,7 +653,7 @@ void BSDynamicTriShape::UpdateDynamicPositions(NiPoint3* apPositions, bool abCom
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicPositions
 
-// @f4 0x141bc3650
+// @f4 0x141bc3650  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:137
 namespace ns_BSDynamicTriShape_UpdateDynamicPositionsEyeData {
 namespace DirectX {
 namespace PackedVector {
@@ -712,7 +712,7 @@ void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const flo
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicPositionsEyeData
 
-// @f4 0x141bc3820
+// @f4 0x141bc3820  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:174
 namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors {
 
 struct BSDynamicTriShape {
@@ -792,7 +792,7 @@ void BSDynamicTriShape::UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPosi
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors
 
-// @f4 0x141bc3ca0
+// @f4 0x141bc3ca0  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:241
 namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights {
 struct BSDynamicTriShape {
   char geometry[0x150];
@@ -840,7 +840,7 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, 
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights
 
-// @f4 0x141bc3f70
+// @f4 0x141bc3f70  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -896,7 +896,7 @@ void* BSDynamicTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bc4050
+// @f4 0x141bc4050  gamebryo/corelibs/nimain/BSDynamicTriShape.h:36
 namespace ns_BSDynamicTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSDynamicTriShape_ms_RTTI;
@@ -913,7 +913,7 @@ const NiRTTI* BSDynamicTriShape::GetRTTI() const
 }
 }   // namespace ns_BSDynamicTriShape_GetRTTI
 
-// @f4 0x141bc4060
+// @f4 0x141bc4060  gamebryo/corelibs/nimain/BSDynamicTriShape.h:61
 struct Obj {
     char m_pad_0x0[0x188];
     void* m_value;
@@ -921,7 +921,7 @@ struct Obj {
 
 void* BSDynamicTriShape_GetSegmentData(Obj* self) { return self->m_value; }
 
-// @f4 0x141bc4070
+// @f4 0x141bc4070  gamebryo/corelibs/nimain/BSDynamicTriShape.h:60
 class BSDynamicTriShape;
 
 BSDynamicTriShape* BSDynamicTriShape_IsDynamicTriShape(BSDynamicTriShape* self)
@@ -929,7 +929,7 @@ BSDynamicTriShape* BSDynamicTriShape_IsDynamicTriShape(BSDynamicTriShape* self)
     return self;
 }
 
-// @f4 0x141bc4080
+// @f4 0x141bc4080  gamebryo/corelibs/nimain/BSDynamicTriShape.h:62
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -958,7 +958,7 @@ void Holder::BSDynamicTriShape_SetSegmentData(RefObject* other)
     }
 }
 
-// @f4 0x141bc40c0
+// @f4 0x141bc40c0  WindowsKits/8.0/include/um/directxpackedvector.inl:148
 namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream {
 namespace DirectX {
 namespace PackedVector {
@@ -1002,7 +1002,7 @@ uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStrid
 } // namespace DirectX
 }   // namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream
 
-// @f4 0x142aef580
+// @f4 0x142aef580  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDynamicTriShape_ms_RTTI;

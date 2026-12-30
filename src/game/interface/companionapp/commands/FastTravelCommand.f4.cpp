@@ -4,7 +4,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1409f8790
+// @f4 0x1409f8790  game/interface/companionapp/commands/FastTravelCommand.cpp:75
 namespace ns_FastTravelCommand_DoExecute {
 extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -116,7 +116,7 @@ const PipboyCommandResult *FastTravelCommand::DoExecute() {
 }
 }   // namespace ns_FastTravelCommand_DoExecute
 
-// @f4 0x1409f8910
+// @f4 0x1409f8910  game/interface/companionapp/commands/FastTravelCommand.cpp:109
 namespace ns_CheckHardcoreFastTravelCommand_DoExecute {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

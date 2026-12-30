@@ -13,7 +13,7 @@
 #include "NiPointer.h"
 #include "types/EXTERIOR_DATA.h"
 
-// @f4 0x1403b7b30
+// @f4 0x1403b7b30  shared/tesforms/world/TESObjectCELL.cpp:14771
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 #define NIREFOBJECT_SPECIAL_MEMBERS

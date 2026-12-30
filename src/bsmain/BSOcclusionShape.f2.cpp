@@ -7,7 +7,7 @@
 #include "types/NiPlane.h"
 #include "types/BSOcclusionShape.h"
 
-// @f4 0x141cbeff0
+// @f4 0x141cbeff0  bsmain/BSOcclusionShape.cpp:70
 
 
 
@@ -31,7 +31,7 @@ bool BSOcclusionShape::TestLineSegment(NiPoint3& akPoint0, NiPoint3& akPoint1, N
     return true;
 }
 
-// @f4 0x141cbf140
+// @f4 0x141cbf140  bsmain/BSOcclusionShape.cpp:95
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

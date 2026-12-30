@@ -11,7 +11,7 @@
 #include "CHUNK_ID.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x14007c770
+// @f4 0x14007c770  shared/magic/ScrollItem.cpp:37
 namespace ns_ScrollItem_ctor {
 extern "C" void SpellItem_ctor(void* self);
 extern "C" void BGSModelMaterialSwap_ctor(void* self);
@@ -77,14 +77,14 @@ extern "C" ScrollItem* ScrollItem_ctor(ScrollItem* self)
 }
 }   // namespace ns_ScrollItem_ctor
 
-// @f4 0x14007c8a0
+// @f4 0x14007c8a0  shared/magic/ScrollItem.cpp:76
 // Always false (a trivial override).
 bool ScrollItem_GetSkillUsageData()
 {
     return false;
 }
 
-// @f4 0x14007c8b0
+// @f4 0x14007c8b0  shared/magic/ScrollItem.cpp:46
 struct Object {
     uint8_t unk00[0x10];
     uint32_t flags;
@@ -100,7 +100,7 @@ void ScrollItem_InitItemImpl(Object* object)
         SpellItem_InitItemImpl(object);
 }
 
-// @f4 0x14007c8d0
+// @f4 0x14007c8d0  shared/magic/ScrollItem.cpp:91
 class ScrollItem;
 
 unsigned int ScrollItem_GetSpellType(const ScrollItem*)
@@ -108,7 +108,7 @@ unsigned int ScrollItem_GetSpellType(const ScrollItem*)
     return 0xdu;
 }
 
-// @f4 0x14007c8e0
+// @f4 0x14007c8e0  shared/magic/ScrollItem.cpp:86
 namespace ns_ScrollItem_GetCastingType {
 class ScrollItem;
 
@@ -118,14 +118,14 @@ unsigned int ScrollItem_GetCastingType(const ScrollItem*)
 }
 }   // namespace ns_ScrollItem_GetCastingType
 
-// @f4 0x14007c8f0
+// @f4 0x14007c8f0  shared/magic/ScrollItem.cpp:82
 // Returns zero.
 int ScrollItem_GetAssociatedSkill()
 {
     return 0;
 }
 
-// @f4 0x14007c900
+// @f4 0x14007c900  shared/magic/ScrollItem.cpp:57
 namespace ns_ScrollItem_LoadMagicItemChunk {
 class TESFile;
 class ScrollItemBase
@@ -212,7 +212,7 @@ void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* apFile, int32_t ch
 }
 }   // namespace ns_ScrollItem_LoadMagicItemChunk
 
-// @f4 0x14007cb80
+// @f4 0x14007cb80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScrollItem_lambda_fec70dff_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -228,7 +228,7 @@ bool ScrollItem_lambda_fec70dff_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_ScrollItem_lambda_fec70dff_operator_call
 
-// @f4 0x14007cc00
+// @f4 0x14007cc00  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -242,7 +242,7 @@ bool ScrollItem_lambda_123104b1_operator_call(const uint32_t& key, void* const& 
     return false;
 }
 
-// @f4 0x14007cc90
+// @f4 0x14007cc90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScrollItem_lambda_8fe6ef03_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -254,7 +254,7 @@ bool ScrollItem_lambda_8fe6ef03_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_ScrollItem_lambda_8fe6ef03_operator_call
 
-// @f4 0x14007ccb0
+// @f4 0x14007ccb0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -265,7 +265,7 @@ bool ScrollItem_lambda_8fe6ef03_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x14007cce0
+// @f4 0x14007cce0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScrollItem_lambda_e1f14d73_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -285,7 +285,7 @@ bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ScrollItem_lambda_e1f14d73_operator_call
 
-// @f4 0x14007cd30
+// @f4 0x14007cd30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -303,7 +303,7 @@ bool ScrollItem_lambda_e1f14d73_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14007cd90
+// @f4 0x14007cd90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_ScrollItem_26_ctor {
 class ScrollItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -326,7 +326,7 @@ ConcreteFormFactory<ScrollItem, 26>::ConcreteFormFactory(const char* name) : nam
 }
 }   // namespace ns_ConcreteFormFactory_ScrollItem_26_ctor
 
-// @f4 0x14007cdc0
+// @f4 0x14007cdc0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_ctor {
 class ScrollItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -355,7 +355,7 @@ ConcreteObjectFormFactory<ScrollItem, 26, 100, 9>::ConcreteObjectFormFactory(con
 {}
 }   // namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_ctor
 
-// @f4 0x14007ce00
+// @f4 0x14007ce00  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_ScrollItem_26_dtor {
 class ScrollItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -539,7 +539,7 @@ void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
 }
 }   // namespace ns_ScrollItem_scalar_deleting_dtor
 
-// @f4 0x14007d0c0
+// @f4 0x14007d0c0  shared/formcomponents/TESForm.h:210
 class MemoryManager;
 class ScrollItem;
 enum class ENUM_FORM_ID : int;
@@ -575,7 +575,7 @@ ScrollItem* ConcreteFormFactory<ScrollItem, static_cast<ENUM_FORM_ID>(26)>::Crea
     return nullptr;
 }
 
-// @f4 0x14007d110
+// @f4 0x14007d110  shared/magic/SpellItem.h:165
 namespace ns_SpellItem_GetChunkID {
 class ScrollItem;
 
@@ -585,19 +585,19 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 }
 }   // namespace ns_SpellItem_GetChunkID
 
-// @f4 0x14007d120
+// @f4 0x14007d120  shared/magic/SpellItem.h:169
 namespace ns_SpellItem_GetData_ScrollItem {
 struct SpellItem { char m_pad[1]; };
 SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
-// @f4 0x14007d130
+// @f4 0x14007d130  shared/magic/SpellItem.h:170
 namespace ns_SpellItem_GetData_ScrollItem_2 {
 struct SpellItem { char m_pad[1]; };
 SpellItem* SpellItem_GetData_ScrollItem_2(const SpellItem* self) { return (SpellItem*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem_2
 
-// @f4 0x14007d140
+// @f4 0x14007d140  shared/magic/SpellItem.h:174
 class ScrollItem;
 
 unsigned int SpellItem_GetDataSize(const ScrollItem*)
@@ -605,7 +605,7 @@ unsigned int SpellItem_GetDataSize(const ScrollItem*)
     return 0x28u;
 }
 
-// @f4 0x14007d150
+// @f4 0x14007d150  shared/magic/SpellItem.h:125
 namespace ns_SpellItem_GetDelivery {
 struct SpellItem {
     char m_pad[0x11c];
@@ -615,7 +615,7 @@ struct SpellItem {
 int SpellItem_GetDelivery(const SpellItem* self) { return self->data_eDelivery; }
 }   // namespace ns_SpellItem_GetDelivery
 
-// @f4 0x14007d160
+// @f4 0x14007d160  shared/magic/SpellItem.h:140
 struct S {
     virtual int f0();
     virtual int f1();
@@ -734,7 +734,7 @@ float SpellItem_GetFixedCastDuration(S* self)
     return 0.0f;
 }
 
-// @f4 0x14007d190
+// @f4 0x14007d190  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -746,7 +746,7 @@ ENUM_FORM_ID GetScrollItemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_ScrollItem_26_GetFormID
 
-// @f4 0x14007d1a0
+// @f4 0x14007d1a0  shared/formcomponents/TESForm.h:215
 // src: RTTI ?$ConcreteFormFactory@VScrollItem@@$0BK@, virtual slot 2 of the
 // concrete form factory instantiated for ScrollItem; it hands back the form it
 // created, held in the pointer at offset 8.
@@ -761,7 +761,7 @@ void *ConcreteFormFactory_ScrollItem_26_GetFormName(ConcreteFormFactoryScrollIte
     return self->unk08;
 }
 
-// @f4 0x14007d1b0
+// @f4 0x14007d1b0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -771,7 +771,7 @@ OBJECT_CATEGORY_TYPE GetScrollItemFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
 
-// @f4 0x14007d1c0
+// @f4 0x14007d1c0  shared/formcomponents/TESForm.h:233
 struct StoredPointer {
     void* unk00;   // 0x00
     void* value;   // 0x08
@@ -782,7 +782,7 @@ void* ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectName(StoredPointer*
     return self->value;
 }
 
-// @f4 0x14007d1d0
+// @f4 0x14007d1d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -794,7 +794,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectTy
 }
 }   // namespace ns_ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectType
 
-// @f4 0x14007d1e0
+// @f4 0x14007d1e0  shared/magic/SpellItem.h:276
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x18.
 struct FloatValueAt18 {
@@ -810,14 +810,14 @@ float SpellItem_Data_QCastDuration(FloatValueAt18* self)
     return self->value18;
 }
 
-// @f4 0x14007d1f0
+// @f4 0x14007d1f0  shared/magic/SpellItem.h:275
 // Returns the 32-bit field at offset 0x14 of the object.
 int SpellItem_Data_QDelivery(int* object)
 {
     return object[5];
 }
 
-// @f4 0x1429a5b90
+// @f4 0x1429a5b90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem();
 int atexit_atonexit(void (*fn)());
@@ -829,7 +829,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem
 
-// @f4 0x1429a5ba0
+// @f4 0x1429a5ba0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem();
 int atexit_atonexit(void (*fn)());
 
@@ -839,7 +839,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem);
 }
 
-// @f4 0x1429a5bb0
+// @f4 0x1429a5bb0  shared/magic/ScrollItem.cpp:32
 namespace ns_init_sScrollItemFactory {
 extern void* sScrollItemFactory;
 extern void* ConcreteObjectFormFactory_ScrollItem_26_100_9_vftable[];

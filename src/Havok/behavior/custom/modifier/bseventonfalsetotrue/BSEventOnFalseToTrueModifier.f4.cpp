@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141f676b0
+// @f4 0x141f676b0  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:77
 // BSEventOnFalseToTrueModifier copy constructor (src: RTTI vtable names stored). Copies the
 // three event slots (enable flag, test flag, event id and payload) and clears the
 // per-slot "active last frame" flags.

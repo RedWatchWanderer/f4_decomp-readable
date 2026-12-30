@@ -122,7 +122,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/BGSRelationship.h"
 
-// @f4 0x140e958a0
+// @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
 // time() to this one thunk, a tail call on the CRT's _time64 entry.
 
@@ -131,7 +131,7 @@ __time64_t time_PlayerCharacter(__time64_t *timer)
     return _time64(timer);
 }
 
-// @f4 0x140e958b0
+// @f4 0x140e958b0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -139,7 +139,7 @@ TwoPointers* PlayerCharacter_lambda_3763db3e_ctor(TwoPointers* ptr, void* first,
     return ptr;
 }
 
-// @f4 0x140e958d0
+// @f4 0x140e958d0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -163,7 +163,7 @@ bool HolderStub::PlayerCharacter_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140e95910
+// @f4 0x140e95910  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
 {
@@ -172,7 +172,7 @@ __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x140e95930
+// @f4 0x140e95930  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
 {
@@ -182,13 +182,13 @@ __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x140e95960
+// @f4 0x140e95960  bsmain/BSQueuedResourceCollection.h:216
 uint32_t *PlayerCharacter_lambda_3917b636_ctor(uint32_t *destination, const uint32_t *source) {
   *destination = *source;
   return destination;
 }
 
-// @f4 0x140e95970
+// @f4 0x140e95970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -201,7 +201,7 @@ bool PlayerCharacter_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_PlayerCharacter_lambda_3917b636_operator_call
 
-// @f4 0x140e959c0
+// @f4 0x140e959c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -221,7 +221,7 @@ bool PlayerCharacter_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_PlayerCharacter_lambda_4b841932_operator_call
 
-// @f4 0x140e95a30
+// @f4 0x140e95a30  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -246,7 +246,7 @@ int PlayerCharacter_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     return true;
 }
 
-// @f4 0x140e95a90
+// @f4 0x140e95a90  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -272,7 +272,7 @@ int PlayerCharacter_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
     return 1;
 }
 
-// @f4 0x140e95ad0
+// @f4 0x140e95ad0  game/ai/PlayerCharacter.cpp:641
 struct Object;
 struct Owner;
 Owner* CriticalHitEvent_QEventSource(Object* object);
@@ -284,7 +284,7 @@ void CriticalHitEvent_RegisterSink(Object* object)
     BSTEventSource_CriticalHitEvent_Event_RegisterSink(CriticalHitEvent_QEventSource(object), object);
 }
 
-// @f4 0x140e95b00
+// @f4 0x140e95b00  game/ai/PlayerCharacter.cpp:646
 namespace ns_CriticalHitEvent_UnregisterSink {
 struct Object;
 struct Owner;
@@ -298,7 +298,7 @@ void CriticalHitEvent_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_CriticalHitEvent_UnregisterSink
 
-// @f4 0x140e95b30
+// @f4 0x140e95b30  game/ai/PlayerCharacter.cpp:676
 namespace ns_BobbleheadCollected_RegisterSink {
 struct Object;
 struct Owner;
@@ -312,7 +312,7 @@ void BobbleheadCollected_RegisterSink(Object* apSink)
 }
 }   // namespace ns_BobbleheadCollected_RegisterSink
 
-// @f4 0x140e95b60
+// @f4 0x140e95b60  game/ai/PlayerCharacter.cpp:676
 namespace ns_BobbleheadCollected_UnregisterSink {
 struct Object;
 struct Owner;
@@ -326,7 +326,7 @@ void BobbleheadCollected_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_BobbleheadCollected_UnregisterSink
 
-// @f4 0x140e95b90
+// @f4 0x140e95b90  game/ai/PlayerCharacter.cpp:676
 struct Manager;
 
 Manager* BobbleheadCollected_QEventSource();
@@ -339,7 +339,7 @@ void BobbleheadCollected_NotifyOfBobbleheadCollected()
     BSTEventSource_BobbleheadCollected_Event_Notify(BobbleheadCollected_QEventSource(), &scratch);
 }
 
-// @f4 0x140e95bc0
+// @f4 0x140e95bc0  game/ai/PlayerCharacter.cpp:677
 namespace ns_Bounty_RegisterSink {
 struct Object;
 struct Owner;
@@ -353,7 +353,7 @@ void Bounty_RegisterSink(Object* apSink)
 }
 }   // namespace ns_Bounty_RegisterSink
 
-// @f4 0x140e95bf0
+// @f4 0x140e95bf0  game/ai/PlayerCharacter.cpp:677
 namespace ns_Bounty_UnregisterSink {
 struct Object;
 struct Owner;
@@ -367,7 +367,7 @@ void Bounty_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_Bounty_UnregisterSink
 
-// @f4 0x140e95c20
+// @f4 0x140e95c20  game/ai/PlayerCharacter.cpp:677
 namespace ns_Bounty_NotifyOfBounty {
 class TESFaction;
 // src: reasoned layout from this function: the record passed on
@@ -389,7 +389,7 @@ void Bounty_NotifyOfBounty(void* apInFaction, int32_t aiCurrentBounty, int32_t a
 }
 }   // namespace ns_Bounty_NotifyOfBounty
 
-// @f4 0x140e95c50
+// @f4 0x140e95c50  game/ai/PlayerCharacter.cpp:678
 namespace ns_ChestLooted_RegisterSink {
 struct Object;
 struct Owner;
@@ -403,7 +403,7 @@ void ChestLooted_RegisterSink(Object* apSink)
 }
 }   // namespace ns_ChestLooted_RegisterSink
 
-// @f4 0x140e95c80
+// @f4 0x140e95c80  game/ai/PlayerCharacter.cpp:678
 struct Object;
 struct Owner;
 Owner* ChestLooted_QEventSource(Object* object);
@@ -415,7 +415,7 @@ void ChestLooted_UnregisterSink(Object* object)
     BSTEventSource_ChestLooted_Event_UnregisterSink(ChestLooted_QEventSource(object), object);
 }
 
-// @f4 0x140e95cb0
+// @f4 0x140e95cb0  game/ai/PlayerCharacter.cpp:678
 namespace ns_ChestLooted_NotifyOfChestLooted {
 uint64_t ChestLooted_QEventSource();
 uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
@@ -431,7 +431,7 @@ uint64_t ChestLooted_NotifyOfChestLooted(uint64_t ahChest)
 }
 }   // namespace ns_ChestLooted_NotifyOfChestLooted
 
-// @f4 0x140e95ce0
+// @f4 0x140e95ce0  game/ai/PlayerCharacter.cpp:679
 namespace ns_CorpseEaten_RegisterSink {
 struct Object;
 struct Owner;
@@ -445,7 +445,7 @@ void CorpseEaten_RegisterSink(Object* apSink)
 }
 }   // namespace ns_CorpseEaten_RegisterSink
 
-// @f4 0x140e95d10
+// @f4 0x140e95d10  game/ai/PlayerCharacter.cpp:679
 namespace ns_CorpseEaten_UnregisterSink {
 struct Object;
 struct Owner;
@@ -459,7 +459,7 @@ void CorpseEaten_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_CorpseEaten_UnregisterSink
 
-// @f4 0x140e95d40
+// @f4 0x140e95d40  game/ai/PlayerCharacter.cpp:679
 struct Manager;
 
 Manager* CorpseEaten_QEventSource();
@@ -472,7 +472,7 @@ void CorpseEaten_NotifyOfCorpseEaten()
     BSTEventSource_CorpseEaten_Event_Notify(CorpseEaten_QEventSource(), &scratch);
 }
 
-// @f4 0x140e95d70
+// @f4 0x140e95d70  game/ai/PlayerCharacter.cpp:680
 namespace ns_CustomMarkerUpdate_RegisterSink {
 struct Object;
 struct Owner;
@@ -486,7 +486,7 @@ void CustomMarkerUpdate_RegisterSink(Object* apSink)
 }
 }   // namespace ns_CustomMarkerUpdate_RegisterSink
 
-// @f4 0x140e95da0
+// @f4 0x140e95da0  game/ai/PlayerCharacter.cpp:680
 namespace ns_CustomMarkerUpdate_UnregisterSink {
 struct Object;
 struct Owner;
@@ -500,7 +500,7 @@ void CustomMarkerUpdate_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_CustomMarkerUpdate_UnregisterSink
 
-// @f4 0x140e95dd0
+// @f4 0x140e95dd0  game/ai/PlayerCharacter.cpp:680
 namespace ns_CustomMarkerUpdate_NotifyOfCustomMarkerUpdate {
 struct Manager;
 
@@ -515,7 +515,7 @@ void CustomMarkerUpdate_NotifyOfCustomMarkerUpdate()
 }
 }   // namespace ns_CustomMarkerUpdate_NotifyOfCustomMarkerUpdate
 
-// @f4 0x140e95e00
+// @f4 0x140e95e00  game/ai/PlayerCharacter.cpp:681
 struct Object;
 struct Owner;
 Owner* DaysJailed_QEventSource(Object* object);
@@ -527,7 +527,7 @@ void DaysJailed_RegisterSink(Object* object)
     BSTEventSource_DaysJailed_Event_RegisterSink(DaysJailed_QEventSource(object), object);
 }
 
-// @f4 0x140e95e30
+// @f4 0x140e95e30  game/ai/PlayerCharacter.cpp:681
 namespace ns_DaysJailed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -541,7 +541,7 @@ void DaysJailed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_DaysJailed_UnregisterSink
 
-// @f4 0x140e95e60
+// @f4 0x140e95e60  game/ai/PlayerCharacter.cpp:681
 namespace ns_DaysJailed_NotifyOfDaysJailed {
 void* DaysJailed_QEventSource();
 void BSTEventSource_DaysJailed_Event_Notify(void* apThis, int* apValue);
@@ -553,7 +553,7 @@ void DaysJailed_NotifyOfDaysJailed(int aiValue)
 }
 }   // namespace ns_DaysJailed_NotifyOfDaysJailed
 
-// @f4 0x140e95e90
+// @f4 0x140e95e90  game/ai/PlayerCharacter.cpp:682
 namespace ns_FatmanDeaths_RegisterSink {
 struct Object;
 struct Owner;
@@ -567,7 +567,7 @@ void FatmanDeaths_RegisterSink(Object* apSink)
 }
 }   // namespace ns_FatmanDeaths_RegisterSink
 
-// @f4 0x140e95ec0
+// @f4 0x140e95ec0  game/ai/PlayerCharacter.cpp:682
 struct Object;
 struct Owner;
 Owner* FatmanDeaths_QEventSource(Object* object);
@@ -579,7 +579,7 @@ void FatmanDeaths_UnregisterSink(Object* object)
     BSTEventSource_FatmanDeaths_Event_UnregisterSink(FatmanDeaths_QEventSource(object), object);
 }
 
-// @f4 0x140e95ef0
+// @f4 0x140e95ef0  game/ai/PlayerCharacter.cpp:682
 namespace ns_FatmanDeaths_NotifyOfFatmanDeaths {
 class Actor;
 void* FatmanDeaths_QEventSource();
@@ -592,7 +592,7 @@ void FatmanDeaths_NotifyOfFatmanDeaths(Actor* apValue)
 }
 }   // namespace ns_FatmanDeaths_NotifyOfFatmanDeaths
 
-// @f4 0x140e95f20
+// @f4 0x140e95f20  game/ai/PlayerCharacter.cpp:683
 namespace ns_FinePaid_RegisterSink {
 struct Object;
 struct Owner;
@@ -606,7 +606,7 @@ void FinePaid_RegisterSink(Object* apSink)
 }
 }   // namespace ns_FinePaid_RegisterSink
 
-// @f4 0x140e95f50
+// @f4 0x140e95f50  game/ai/PlayerCharacter.cpp:683
 namespace ns_FinePaid_UnregisterSink {
 struct Object;
 struct Owner;
@@ -620,7 +620,7 @@ void FinePaid_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_FinePaid_UnregisterSink
 
-// @f4 0x140e95f80
+// @f4 0x140e95f80  game/ai/PlayerCharacter.cpp:683
 void* FinePaid_QEventSource();
 void BSTEventSource_FinePaid_Event_Notify(void* apThis, int* apValue);
 
@@ -630,7 +630,7 @@ void FinePaid_NotifyOfFinePaid(int aiValue)
 	BSTEventSource_FinePaid_Event_Notify(FinePaid_QEventSource(), &iValue);
 }
 
-// @f4 0x140e95fb0
+// @f4 0x140e95fb0  game/ai/PlayerCharacter.cpp:684
 namespace ns_FusionCoreConsumed_RegisterSink {
 struct Object;
 struct Owner;
@@ -644,7 +644,7 @@ void FusionCoreConsumed_RegisterSink(Object* apSink)
 }
 }   // namespace ns_FusionCoreConsumed_RegisterSink
 
-// @f4 0x140e95fe0
+// @f4 0x140e95fe0  game/ai/PlayerCharacter.cpp:684
 namespace ns_FusionCoreConsumed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -658,7 +658,7 @@ void FusionCoreConsumed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_FusionCoreConsumed_UnregisterSink
 
-// @f4 0x140e96010
+// @f4 0x140e96010  game/ai/PlayerCharacter.cpp:684
 namespace ns_FusionCoreConsumed_NotifyOfFusionCoreConsumed {
 struct Manager;
 
@@ -673,7 +673,7 @@ void FusionCoreConsumed_NotifyOfFusionCoreConsumed()
 }
 }   // namespace ns_FusionCoreConsumed_NotifyOfFusionCoreConsumed
 
-// @f4 0x140e96040
+// @f4 0x140e96040  game/ai/PlayerCharacter.cpp:685
 struct Object;
 struct Owner;
 Owner* FusionCoreEjected_QEventSource(Object* object);
@@ -685,7 +685,7 @@ void FusionCoreEjected_RegisterSink(Object* object)
     BSTEventSource_FusionCoreEjected_Event_RegisterSink(FusionCoreEjected_QEventSource(object), object);
 }
 
-// @f4 0x140e96070
+// @f4 0x140e96070  game/ai/PlayerCharacter.cpp:685
 namespace ns_FusionCoreEjected_UnregisterSink {
 // Resolves the object through its source helper and forwards both the result and the
 // original argument to the sink.
@@ -697,7 +697,7 @@ void* FusionCoreEjected_UnregisterSink(void* apSink) {
 }
 }   // namespace ns_FusionCoreEjected_UnregisterSink
 
-// @f4 0x140e960a0
+// @f4 0x140e960a0  game/ai/PlayerCharacter.cpp:685
 namespace ns_FusionCoreEjected_NotifyOfFusionCoreEjected {
 struct Manager;
 
@@ -712,7 +712,7 @@ void FusionCoreEjected_NotifyOfFusionCoreEjected()
 }
 }   // namespace ns_FusionCoreEjected_NotifyOfFusionCoreEjected
 
-// @f4 0x140e960d0
+// @f4 0x140e960d0  game/ai/PlayerCharacter.cpp:686
 namespace ns_HolotapeStateChanged_RegisterSink {
 struct Object;
 struct Owner;
@@ -726,7 +726,7 @@ void HolotapeStateChanged_RegisterSink(Object* apSink)
 }
 }   // namespace ns_HolotapeStateChanged_RegisterSink
 
-// @f4 0x140e96100
+// @f4 0x140e96100  game/ai/PlayerCharacter.cpp:686
 struct Object;
 struct Owner;
 Owner* HolotapeStateChanged_QEventSource(Object* object);
@@ -738,7 +738,7 @@ void HolotapeStateChanged_UnregisterSink(Object* object)
     BSTEventSource_HolotapeStateChanged_Event_UnregisterSink(HolotapeStateChanged_QEventSource(object), object);
 }
 
-// @f4 0x140e96130
+// @f4 0x140e96130  game/ai/PlayerCharacter.cpp:686
 namespace ns_HolotapeStateChanged_NotifyOfHolotapeStateChanged {
 struct Manager;
 
@@ -753,7 +753,7 @@ void HolotapeStateChanged_NotifyOfHolotapeStateChanged()
 }
 }   // namespace ns_HolotapeStateChanged_NotifyOfHolotapeStateChanged
 
-// @f4 0x140e96160
+// @f4 0x140e96160  game/ai/PlayerCharacter.cpp:687
 namespace ns_InvestmentMade_RegisterSink {
 struct Object;
 struct Owner;
@@ -767,7 +767,7 @@ void InvestmentMade_RegisterSink(Object* apSink)
 }
 }   // namespace ns_InvestmentMade_RegisterSink
 
-// @f4 0x140e96190
+// @f4 0x140e96190  game/ai/PlayerCharacter.cpp:687
 namespace ns_InvestmentMade_UnregisterSink {
 struct Object;
 struct Owner;
@@ -781,7 +781,7 @@ void InvestmentMade_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_InvestmentMade_UnregisterSink
 
-// @f4 0x140e961c0
+// @f4 0x140e961c0  game/ai/PlayerCharacter.cpp:687
 struct Manager;
 
 Manager* InvestmentMade_QEventSource();
@@ -794,7 +794,7 @@ void InvestmentMade_NotifyOfInvestmentMade()
     BSTEventSource_InvestmentMade_Event_Notify(InvestmentMade_QEventSource(), &scratch);
 }
 
-// @f4 0x140e961f0
+// @f4 0x140e961f0  game/ai/PlayerCharacter.cpp:688
 namespace ns_ItemCrafted_RegisterSink {
 struct Object;
 struct Owner;
@@ -808,7 +808,7 @@ void ItemCrafted_RegisterSink(Object* apSink)
 }
 }   // namespace ns_ItemCrafted_RegisterSink
 
-// @f4 0x140e96220
+// @f4 0x140e96220  game/ai/PlayerCharacter.cpp:688
 namespace ns_ItemCrafted_UnregisterSink {
 struct Object;
 struct Owner;
@@ -822,7 +822,7 @@ void ItemCrafted_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_ItemCrafted_UnregisterSink
 
-// @f4 0x140e96250
+// @f4 0x140e96250  game/ai/PlayerCharacter.cpp:688
 namespace ns_ItemCrafted_NotifyOfItemCrafted {
 char* ItemCrafted_QEventSource();
 void BSTEventSource_ItemCrafted_Event_Notify(char*, void*);
@@ -842,7 +842,7 @@ void ItemCrafted_NotifyOfItemCrafted(char* apWorkbench, char* apRecipe)
 }
 }   // namespace ns_ItemCrafted_NotifyOfItemCrafted
 
-// @f4 0x140e96280
+// @f4 0x140e96280  game/ai/PlayerCharacter.cpp:689
 struct Object;
 struct Owner;
 Owner* ItemPickpocketed_QEventSource(Object* object);
@@ -854,7 +854,7 @@ void ItemPickpocketed_RegisterSink(Object* object)
     BSTEventSource_ItemPickpocketed_Event_RegisterSink(ItemPickpocketed_QEventSource(object), object);
 }
 
-// @f4 0x140e962b0
+// @f4 0x140e962b0  game/ai/PlayerCharacter.cpp:689
 namespace ns_ItemPickpocketed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -868,7 +868,7 @@ void ItemPickpocketed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_ItemPickpocketed_UnregisterSink
 
-// @f4 0x140e962e0
+// @f4 0x140e962e0  game/ai/PlayerCharacter.cpp:689
 namespace ns_ItemPickpocketed_NotifyOfItemPickpocketed {
 char* ItemPickpocketed_QEventSource();
 void BSTEventSource_ItemPickpocketed_Event_Notify(char*, void*);
@@ -890,7 +890,7 @@ void ItemPickpocketed_NotifyOfItemPickpocketed(char* apPickpocket, char* apVicti
 }
 }   // namespace ns_ItemPickpocketed_NotifyOfItemPickpocketed
 
-// @f4 0x140e96310
+// @f4 0x140e96310  game/ai/PlayerCharacter.cpp:690
 namespace ns_ItemSteal_RegisterSink {
 struct Object;
 struct Owner;
@@ -904,7 +904,7 @@ void ItemSteal_RegisterSink(Object* apSink)
 }
 }   // namespace ns_ItemSteal_RegisterSink
 
-// @f4 0x140e96340
+// @f4 0x140e96340  game/ai/PlayerCharacter.cpp:690
 struct Object;
 struct Owner;
 Owner* ItemSteal_QEventSource(Object* object);
@@ -916,7 +916,7 @@ void ItemSteal_UnregisterSink(Object* object)
     BSTEventSource_ItemSteal_Event_UnregisterSink(ItemSteal_QEventSource(object), object);
 }
 
-// @f4 0x140e96370
+// @f4 0x140e96370  game/ai/PlayerCharacter.cpp:690
 namespace ns_ItemSteal_NotifyOfItemSteal {
 void* ItemSteal_QEventSource();
 void BSTEventSource_ItemSteal_Event_Notify(void* apThis, int* apValue);
@@ -928,7 +928,7 @@ void ItemSteal_NotifyOfItemSteal(unsigned int aiValue)
 }
 }   // namespace ns_ItemSteal_NotifyOfItemSteal
 
-// @f4 0x140e963a0
+// @f4 0x140e963a0  game/ai/PlayerCharacter.cpp:691
 namespace ns_JailEscape_RegisterSink {
 struct Object;
 struct Owner;
@@ -942,7 +942,7 @@ void JailEscape_RegisterSink(Object* apSink)
 }
 }   // namespace ns_JailEscape_RegisterSink
 
-// @f4 0x140e963d0
+// @f4 0x140e963d0  game/ai/PlayerCharacter.cpp:691
 namespace ns_JailEscape_UnregisterSink {
 struct Object;
 struct Owner;
@@ -956,7 +956,7 @@ void JailEscape_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_JailEscape_UnregisterSink
 
-// @f4 0x140e96400
+// @f4 0x140e96400  game/ai/PlayerCharacter.cpp:691
 struct Manager;
 
 Manager* JailEscape_QEventSource();
@@ -969,7 +969,7 @@ void JailEscape_NotifyOfJailEscape()
     BSTEventSource_JailEscape_Event_Notify(JailEscape_QEventSource(), &scratch);
 }
 
-// @f4 0x140e96430
+// @f4 0x140e96430  game/ai/PlayerCharacter.cpp:692
 namespace ns_Jailing_RegisterSink {
 struct Object;
 struct Owner;
@@ -983,7 +983,7 @@ void Jailing_RegisterSink(Object* apSink)
 }
 }   // namespace ns_Jailing_RegisterSink
 
-// @f4 0x140e96460
+// @f4 0x140e96460  game/ai/PlayerCharacter.cpp:692
 namespace ns_Jailing_UnregisterSink {
 struct Object;
 struct Owner;
@@ -997,7 +997,7 @@ void Jailing_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_Jailing_UnregisterSink
 
-// @f4 0x140e96490
+// @f4 0x140e96490  game/ai/PlayerCharacter.cpp:692
 namespace ns_Jailing_NotifyOfJailing {
 struct Manager;
 
@@ -1012,7 +1012,7 @@ void Jailing_NotifyOfJailing()
 }
 }   // namespace ns_Jailing_NotifyOfJailing
 
-// @f4 0x140e964c0
+// @f4 0x140e964c0  game/ai/PlayerCharacter.cpp:693
 struct Object;
 struct Owner;
 Owner* JunkItemFound_QEventSource(Object* object);
@@ -1024,7 +1024,7 @@ void JunkItemFound_RegisterSink(Object* object)
     BSTEventSource_JunkItemFound_Event_RegisterSink(JunkItemFound_QEventSource(object), object);
 }
 
-// @f4 0x140e964f0
+// @f4 0x140e964f0  game/ai/PlayerCharacter.cpp:693
 namespace ns_JunkItemFound_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1038,7 +1038,7 @@ void JunkItemFound_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_JunkItemFound_UnregisterSink
 
-// @f4 0x140e96520
+// @f4 0x140e96520  game/ai/PlayerCharacter.cpp:693
 namespace ns_JunkItemFound_NotifyOfJunkItemFound {
 void* JunkItemFound_QEventSource();
 void BSTEventSource_JunkItemFound_Event_Notify(void* apThis, int* apValue);
@@ -1050,7 +1050,7 @@ void JunkItemFound_NotifyOfJunkItemFound(unsigned int aiValue)
 }
 }   // namespace ns_JunkItemFound_NotifyOfJunkItemFound
 
-// @f4 0x140e96550
+// @f4 0x140e96550  game/ai/PlayerCharacter.cpp:694
 namespace ns_LevelIncrease_RegisterSink {
 struct Object;
 struct Owner;
@@ -1064,7 +1064,7 @@ void LevelIncrease_RegisterSink(Object* apSink)
 }
 }   // namespace ns_LevelIncrease_RegisterSink
 
-// @f4 0x140e96580
+// @f4 0x140e96580  game/ai/PlayerCharacter.cpp:694
 struct Object;
 struct Owner;
 Owner* LevelIncrease_QEventSource(Object* object);
@@ -1076,7 +1076,7 @@ void LevelIncrease_UnregisterSink(Object* object)
     BSTEventSource_LevelIncrease_Event_UnregisterSink(LevelIncrease_QEventSource(object), object);
 }
 
-// @f4 0x140e965b0
+// @f4 0x140e965b0  game/ai/PlayerCharacter.cpp:694
 namespace ns_LevelIncrease_NotifyOfLevelIncrease {
 void* LevelIncrease_QEventSource();
 void BSTEventSource_LevelIncrease_Event_Notify(void* apThis, int* apValue);
@@ -1088,7 +1088,7 @@ void LevelIncrease_NotifyOfLevelIncrease(unsigned int aiValue)
 }
 }   // namespace ns_LevelIncrease_NotifyOfLevelIncrease
 
-// @f4 0x140e965e0
+// @f4 0x140e965e0  game/ai/PlayerCharacter.cpp:695
 namespace ns_LocationMarkerArrayUpdate_RegisterSink {
 struct Object;
 struct Owner;
@@ -1102,7 +1102,7 @@ void LocationMarkerArrayUpdate_RegisterSink(Object* apSink)
 }
 }   // namespace ns_LocationMarkerArrayUpdate_RegisterSink
 
-// @f4 0x140e96610
+// @f4 0x140e96610  game/ai/PlayerCharacter.cpp:695
 namespace ns_LocationMarkerArrayUpdate_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1116,7 +1116,7 @@ void LocationMarkerArrayUpdate_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_LocationMarkerArrayUpdate_UnregisterSink
 
-// @f4 0x140e96640
+// @f4 0x140e96640  game/ai/PlayerCharacter.cpp:695
 class ByteHandler;
 ByteHandler* LocationMarkerArrayUpdate_QEventSource();                                 // the handler
 void* BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
@@ -1128,7 +1128,7 @@ void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t value)
     return BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(LocationMarkerArrayUpdate_QEventSource(), &copy);
 }
 
-// @f4 0x140e96670
+// @f4 0x140e96670  game/ai/PlayerCharacter.cpp:696
 namespace ns_MineDisarmed_RegisterSink {
 struct Object;
 struct Owner;
@@ -1142,7 +1142,7 @@ void MineDisarmed_RegisterSink(Object* apSink)
 }
 }   // namespace ns_MineDisarmed_RegisterSink
 
-// @f4 0x140e966a0
+// @f4 0x140e966a0  game/ai/PlayerCharacter.cpp:696
 namespace ns_MineDisarmed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1156,7 +1156,7 @@ void MineDisarmed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_MineDisarmed_UnregisterSink
 
-// @f4 0x140e966d0
+// @f4 0x140e966d0  game/ai/PlayerCharacter.cpp:696
 namespace ns_MineDisarmed_NotifyOfMineDisarmed {
 struct Manager;
 
@@ -1171,7 +1171,7 @@ void MineDisarmed_NotifyOfMineDisarmed()
 }
 }   // namespace ns_MineDisarmed_NotifyOfMineDisarmed
 
-// @f4 0x140e96700
+// @f4 0x140e96700  game/ai/PlayerCharacter.cpp:697
 struct Object;
 struct Owner;
 Owner* MysteriousStrangerVisits_QEventSource(Object* object);
@@ -1183,7 +1183,7 @@ void MysteriousStrangerVisits_RegisterSink(Object* object)
     BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(MysteriousStrangerVisits_QEventSource(object), object);
 }
 
-// @f4 0x140e96730
+// @f4 0x140e96730  game/ai/PlayerCharacter.cpp:697
 namespace ns_MysteriousStrangerVisits_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1197,7 +1197,7 @@ void MysteriousStrangerVisits_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_MysteriousStrangerVisits_UnregisterSink
 
-// @f4 0x140e96760
+// @f4 0x140e96760  game/ai/PlayerCharacter.cpp:697
 namespace ns_MysteriousStrangerVisits_NotifyOfMysteriousStrangerVisits {
 struct Manager;
 
@@ -1212,7 +1212,7 @@ void MysteriousStrangerVisits_NotifyOfMysteriousStrangerVisits()
 }
 }   // namespace ns_MysteriousStrangerVisits_NotifyOfMysteriousStrangerVisits
 
-// @f4 0x140e96790
+// @f4 0x140e96790  game/ai/PlayerCharacter.cpp:698
 namespace ns_PlayerAddicted_RegisterSink {
 struct Object;
 struct Owner;
@@ -1226,7 +1226,7 @@ void PlayerAddicted_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerAddicted_RegisterSink
 
-// @f4 0x140e967c0
+// @f4 0x140e967c0  game/ai/PlayerCharacter.cpp:698
 struct Object;
 struct Owner;
 Owner* PlayerAddicted_QEventSource(Object* object);
@@ -1238,7 +1238,7 @@ void PlayerAddicted_UnregisterSink(Object* object)
     BSTEventSource_PlayerAddicted_Event_UnregisterSink(PlayerAddicted_QEventSource(object), object);
 }
 
-// @f4 0x140e967f0
+// @f4 0x140e967f0  game/ai/PlayerCharacter.cpp:698
 namespace ns_PlayerAddicted_NotifyOfPlayerAddicted {
 class AlchemyItem;
 void* PlayerAddicted_QEventSource();
@@ -1251,7 +1251,7 @@ void PlayerAddicted_NotifyOfPlayerAddicted(void* apValue)
 }
 }   // namespace ns_PlayerAddicted_NotifyOfPlayerAddicted
 
-// @f4 0x140e96820
+// @f4 0x140e96820  game/ai/PlayerCharacter.cpp:699
 namespace ns_PlayerDifficultySettingChanged_RegisterSink {
 struct Object;
 struct Owner;
@@ -1265,7 +1265,7 @@ void PlayerDifficultySettingChanged_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerDifficultySettingChanged_RegisterSink
 
-// @f4 0x140e96850
+// @f4 0x140e96850  game/ai/PlayerCharacter.cpp:699
 namespace ns_PlayerDifficultySettingChanged_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1279,7 +1279,7 @@ void PlayerDifficultySettingChanged_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerDifficultySettingChanged_UnregisterSink
 
-// @f4 0x140e96880
+// @f4 0x140e96880  game/ai/PlayerCharacter.cpp:699
 namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged {
 // src: reasoned layout from this function: the pair passed on
 struct Event {
@@ -1299,7 +1299,7 @@ void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32
 }
 }   // namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged
 
-// @f4 0x140e968b0
+// @f4 0x140e968b0  game/ai/PlayerCharacter.cpp:700
 struct Object;
 struct Owner;
 Owner* PlayerInDialogueChanged_QEventSource(Object* object);
@@ -1311,7 +1311,7 @@ void PlayerInDialogueChanged_RegisterSink(Object* object)
     BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(PlayerInDialogueChanged_QEventSource(object), object);
 }
 
-// @f4 0x140e968e0
+// @f4 0x140e968e0  game/ai/PlayerCharacter.cpp:700
 namespace ns_PlayerInDialogueChanged_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1325,7 +1325,7 @@ void PlayerInDialogueChanged_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerInDialogueChanged_UnregisterSink
 
-// @f4 0x140e96910
+// @f4 0x140e96910  game/ai/PlayerCharacter.cpp:700
 namespace ns_PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged {
 class ByteHandler;
 ByteHandler* PlayerInDialogueChanged_QEventSource();                                 // the handler
@@ -1339,7 +1339,7 @@ void* PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool value)
 }
 }   // namespace ns_PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged
 
-// @f4 0x140e96940
+// @f4 0x140e96940  game/ai/PlayerCharacter.cpp:701
 namespace ns_PlayerLifeStateChanged_RegisterSink {
 struct Object;
 struct Owner;
@@ -1353,7 +1353,7 @@ void PlayerLifeStateChanged_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerLifeStateChanged_RegisterSink
 
-// @f4 0x140e96970
+// @f4 0x140e96970  game/ai/PlayerCharacter.cpp:701
 struct Object;
 struct Owner;
 Owner* PlayerLifeStateChanged_QEventSource(Object* object);
@@ -1365,7 +1365,7 @@ void PlayerLifeStateChanged_UnregisterSink(Object* object)
     BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink(PlayerLifeStateChanged_QEventSource(object), object);
 }
 
-// @f4 0x140e969a0
+// @f4 0x140e969a0  game/ai/PlayerCharacter.cpp:701
 namespace ns_PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged {
 void* PlayerLifeStateChanged_QEventSource();
 void BSTEventSource_PlayerLifeStateChanged_Event_Notify(void* apThis, int* apValue);
@@ -1377,7 +1377,7 @@ void PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged(int aiValue)
 }
 }   // namespace ns_PlayerLifeStateChanged_NotifyOfPlayerLifeStateChanged
 
-// @f4 0x140e969d0
+// @f4 0x140e969d0  game/ai/PlayerCharacter.cpp:702
 namespace ns_PoisonedWeapon_RegisterSink {
 struct Object;
 struct Owner;
@@ -1391,7 +1391,7 @@ void PoisonedWeapon_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PoisonedWeapon_RegisterSink
 
-// @f4 0x140e96a00
+// @f4 0x140e96a00  game/ai/PlayerCharacter.cpp:702
 namespace ns_PoisonedWeapon_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1405,7 +1405,7 @@ void PoisonedWeapon_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PoisonedWeapon_UnregisterSink
 
-// @f4 0x140e96a30
+// @f4 0x140e96a30  game/ai/PlayerCharacter.cpp:702
 struct Manager;
 
 Manager* PoisonedWeapon_QEventSource();
@@ -1418,7 +1418,7 @@ void PoisonedWeapon_NotifyOfPoisonedWeapon()
     BSTEventSource_PoisonedWeapon_Event_Notify(PoisonedWeapon_QEventSource(), &scratch);
 }
 
-// @f4 0x140e96a60
+// @f4 0x140e96a60  game/ai/PlayerCharacter.cpp:703
 namespace ns_RelationshipChange_RegisterSink {
 struct Object;
 struct Owner;
@@ -1432,7 +1432,7 @@ void RelationshipChange_RegisterSink(Object* apSink)
 }
 }   // namespace ns_RelationshipChange_RegisterSink
 
-// @f4 0x140e96a90
+// @f4 0x140e96a90  game/ai/PlayerCharacter.cpp:703
 namespace ns_RelationshipChange_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1446,7 +1446,7 @@ void RelationshipChange_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_RelationshipChange_UnregisterSink
 
-// @f4 0x140e96ac0
+// @f4 0x140e96ac0  game/ai/PlayerCharacter.cpp:703
 namespace ns_RelationshipChange_NotifyOfRelationshipChange {
 class TESNPC;
 // src: reasoned layout from this function: the record passed on
@@ -1468,7 +1468,7 @@ void RelationshipChange_NotifyOfRelationshipChange(void* apWithThisNPC, int32_t 
 }
 }   // namespace ns_RelationshipChange_NotifyOfRelationshipChange
 
-// @f4 0x140e96af0
+// @f4 0x140e96af0  game/ai/PlayerCharacter.cpp:704
 namespace ns_RicochetHit_RegisterSink {
 struct Object;
 struct Owner;
@@ -1482,7 +1482,7 @@ void RicochetHit_RegisterSink(Object* apSink)
 }
 }   // namespace ns_RicochetHit_RegisterSink
 
-// @f4 0x140e96b20
+// @f4 0x140e96b20  game/ai/PlayerCharacter.cpp:704
 struct Object;
 struct Owner;
 Owner* RicochetHit_QEventSource(Object* object);
@@ -1494,7 +1494,7 @@ void RicochetHit_UnregisterSink(Object* object)
     BSTEventSource_RicochetHit_Event_UnregisterSink(RicochetHit_QEventSource(object), object);
 }
 
-// @f4 0x140e96b50
+// @f4 0x140e96b50  game/ai/PlayerCharacter.cpp:704
 namespace ns_RicochetHit_NotifyOfRicochetHit {
 struct Manager;
 
@@ -1509,7 +1509,7 @@ void RicochetHit_NotifyOfRicochetHit()
 }
 }   // namespace ns_RicochetHit_NotifyOfRicochetHit
 
-// @f4 0x140e96b80
+// @f4 0x140e96b80  game/ai/PlayerCharacter.cpp:705
 namespace ns_SandmanKill_RegisterSink {
 struct Object;
 struct Owner;
@@ -1523,7 +1523,7 @@ void SandmanKill_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SandmanKill_RegisterSink
 
-// @f4 0x140e96bb0
+// @f4 0x140e96bb0  game/ai/PlayerCharacter.cpp:705
 namespace ns_SandmanKill_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1537,7 +1537,7 @@ void SandmanKill_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_SandmanKill_UnregisterSink
 
-// @f4 0x140e96be0
+// @f4 0x140e96be0  game/ai/PlayerCharacter.cpp:705
 struct Manager;
 
 Manager* SandmanKill_QEventSource();
@@ -1550,7 +1550,7 @@ void SandmanKill_NotifyOfSandmanKill()
     BSTEventSource_SandmanKill_Event_Notify(SandmanKill_QEventSource(), &scratch);
 }
 
-// @f4 0x140e96c10
+// @f4 0x140e96c10  game/ai/PlayerCharacter.cpp:706
 namespace ns_SpeechChallengeSucceeded_RegisterSink {
 struct Object;
 struct Owner;
@@ -1564,7 +1564,7 @@ void SpeechChallengeSucceeded_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SpeechChallengeSucceeded_RegisterSink
 
-// @f4 0x140e96c40
+// @f4 0x140e96c40  game/ai/PlayerCharacter.cpp:706
 namespace ns_SpeechChallengeSucceeded_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1578,7 +1578,7 @@ void SpeechChallengeSucceeded_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_SpeechChallengeSucceeded_UnregisterSink
 
-// @f4 0x140e96c70
+// @f4 0x140e96c70  game/ai/PlayerCharacter.cpp:706
 namespace ns_SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded {
 struct Manager;
 
@@ -1593,7 +1593,7 @@ void SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded()
 }
 }   // namespace ns_SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded
 
-// @f4 0x140e96ca0
+// @f4 0x140e96ca0  game/ai/PlayerCharacter.cpp:707
 struct Object;
 struct Owner;
 Owner* TerminalHacked_QEventSource(Object* object);
@@ -1605,7 +1605,7 @@ void TerminalHacked_RegisterSink(Object* object)
     BSTEventSource_TerminalHacked_Event_RegisterSink(TerminalHacked_QEventSource(object), object);
 }
 
-// @f4 0x140e96cd0
+// @f4 0x140e96cd0  game/ai/PlayerCharacter.cpp:707
 namespace ns_TerminalHacked_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1619,7 +1619,7 @@ void TerminalHacked_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_TerminalHacked_UnregisterSink
 
-// @f4 0x140e96d00
+// @f4 0x140e96d00  game/ai/PlayerCharacter.cpp:707
 namespace ns_TerminalHacked_NotifyOfTerminalHacked {
 // The singleton returned by the initializer owns the registry updated below.
 void* TerminalHacked_QEventSource();
@@ -1638,7 +1638,7 @@ void TerminalHacked_NotifyOfTerminalHacked(RegistrationRequest* request) {
 }
 }   // namespace ns_TerminalHacked_NotifyOfTerminalHacked
 
-// @f4 0x140e96d30
+// @f4 0x140e96d30  game/ai/PlayerCharacter.cpp:708
 namespace ns_WeaponAttack_RegisterSink {
 struct Object;
 struct Owner;
@@ -1652,7 +1652,7 @@ void WeaponAttack_RegisterSink(Object* apSink)
 }
 }   // namespace ns_WeaponAttack_RegisterSink
 
-// @f4 0x140e96d60
+// @f4 0x140e96d60  game/ai/PlayerCharacter.cpp:708
 namespace ns_WeaponAttack_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1666,7 +1666,7 @@ void WeaponAttack_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_WeaponAttack_UnregisterSink
 
-// @f4 0x140e96d90
+// @f4 0x140e96d90  game/ai/PlayerCharacter.cpp:708
 void* WeaponAttack_QEventSource();
 void BSTEventSource_WeaponAttack_Event_Notify(void* apThis, void** apValue);
 
@@ -1676,7 +1676,7 @@ void WeaponAttack_NotifyOfWeaponAttack(void* apValue)
 	BSTEventSource_WeaponAttack_Event_Notify(WeaponAttack_QEventSource(), &pValue);
 }
 
-// @f4 0x140e96dc0
+// @f4 0x140e96dc0  game/ai/PlayerCharacter.cpp:721
 namespace ns_TravelMarkerStateChange_RegisterSink {
 struct Object;
 struct Owner;
@@ -1690,7 +1690,7 @@ void TravelMarkerStateChange_RegisterSink(Object* apSink)
 }
 }   // namespace ns_TravelMarkerStateChange_RegisterSink
 
-// @f4 0x140e96df0
+// @f4 0x140e96df0  game/ai/PlayerCharacter.cpp:726
 namespace ns_TravelMarkerStateChange_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1704,7 +1704,7 @@ void TravelMarkerStateChange_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_TravelMarkerStateChange_UnregisterSink
 
-// @f4 0x140e96e20
+// @f4 0x140e96e20  game/ai/PlayerCharacter.cpp:731
 namespace ns_TravelMarkerStateChange_NotifyOfChange {
 uint64_t TravelMarkerStateChange_QEventSource();
 uint64_t BSTEventSource_TravelMarkerStateChange_Event_Notify(uint64_t, uint64_t);
@@ -1729,7 +1729,7 @@ uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t ahMarkerRef, uint64_t a
 }
 }   // namespace ns_TravelMarkerStateChange_NotifyOfChange
 
-// @f4 0x140e96e60
+// @f4 0x140e96e60  game/ai/PlayerCharacter.cpp:772
 struct Object;
 struct Owner;
 Owner* FirstThirdPersonSwitch_QEventSource(Object* object);
@@ -1741,7 +1741,7 @@ void FirstThirdPersonSwitch_RegisterForEvent(Object* object)
     BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(FirstThirdPersonSwitch_QEventSource(object), object);
 }
 
-// @f4 0x140e96e90
+// @f4 0x140e96e90  game/ai/PlayerCharacter.cpp:777
 namespace ns_FirstThirdPersonSwitch_UnregisterForEvent {
 struct Object;
 struct Owner;
@@ -1755,7 +1755,7 @@ void FirstThirdPersonSwitch_UnregisterForEvent(Object* apSink)
 }
 }   // namespace ns_FirstThirdPersonSwitch_UnregisterForEvent
 
-// @f4 0x140e96ec0
+// @f4 0x140e96ec0  game/ai/PlayerCharacter.cpp:802
 namespace ns_PlayerActiveEffectChanged_RegisterSink {
 struct Object;
 struct Owner;
@@ -1769,7 +1769,7 @@ void PlayerActiveEffectChanged_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerActiveEffectChanged_RegisterSink
 
-// @f4 0x140e96ef0
+// @f4 0x140e96ef0  game/ai/PlayerCharacter.cpp:807
 namespace ns_PlayerActiveEffectChanged_UnregisterSink {
 struct Manager;
 struct Object;
@@ -1784,7 +1784,7 @@ void PlayerActiveEffectChanged_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerActiveEffectChanged_UnregisterSink
 
-// @f4 0x140e96f20
+// @f4 0x140e96f20  game/ai/PlayerCharacter.cpp:811
 namespace ns_PlayerActiveEffectChanged_Notify {
 // A reference-counted guard that keeps an object alive across a deferred callback.
 struct ActiveEffect
@@ -1826,7 +1826,7 @@ void PlayerActiveEffectChanged_Notify(ActiveEffect* apActiveEffect, unsigned int
 }
 }   // namespace ns_PlayerActiveEffectChanged_Notify
 
-// @f4 0x140e96f70
+// @f4 0x140e96f70  game/ai/PlayerCharacter.cpp:16767
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PLAYER_TARGET_LOC_SaveData {
 // PLAYER_TARGET_LOC::SaveData: writes where the player is being sent (world, position, rotation, references, options) to a save.
@@ -1952,14 +1952,14 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveFormBuffer* apSaveGameBuffer) const
 }   // namespace ns_PLAYER_TARGET_LOC_SaveData
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140e971f0
+// @f4 0x140e971f0  game/ai/PlayerCharacter.cpp:16787
 namespace ns_PLAYER_TARGET_LOC_LoadData {
 class TESWorldSpace:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Point{float x,y,z;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);};
 struct PLAYER_TARGET_LOC{TESWorldSpace* world;void* field8;void* field10;Point field18,field24;void* field30;void* field38;void* field40;unsigned field48,field4c,field50;unsigned char field54,field55,field56,field57;bool enabled;void PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer*);};
 void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer* apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&enabled,1,1);if(enabled){unsigned id=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&id);world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field48);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field4c);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field54,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field55,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field56,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&field57,1,1);}}
 }   // namespace ns_PLAYER_TARGET_LOC_LoadData
 
-// @f4 0x140e97310
+// @f4 0x140e97310  game/ai/PlayerCharacter.cpp:747
 struct Object;
 struct Owner;
 Owner* PlayerCharacterQuestEvent_QEventSource(Object* object);
@@ -1971,7 +1971,7 @@ void PlayerCharacterQuestEvent_RegisterSink(Object* object)
     BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(PlayerCharacterQuestEvent_QEventSource(object), object);
 }
 
-// @f4 0x140e97340
+// @f4 0x140e97340  game/ai/PlayerCharacter.cpp:752
 namespace ns_PlayerCharacterQuestEvent_UnregisterSink {
 struct Object;
 struct Owner;
@@ -1985,7 +1985,7 @@ void PlayerCharacterQuestEvent_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PlayerCharacterQuestEvent_UnregisterSink
 
-// @f4 0x140e97370
+// @f4 0x140e97370  game/ai/PlayerCharacter.cpp:740
 namespace ns_PlayerCharacterQuestEvent_QEventSource {
 struct Array
 {
@@ -2031,7 +2031,7 @@ EventSource* PlayerCharacterQuestEvent_QEventSource()
 }
 }   // namespace ns_PlayerCharacterQuestEvent_QEventSource
 
-// @f4 0x140e97410
+// @f4 0x140e97410  game/ai/PlayerCharacter.cpp:757
 namespace ns_PlayerCharacterQuestEvent_Notify {
 struct Event
 {
@@ -2052,7 +2052,7 @@ void PlayerCharacterQuestEvent_Notify(uint32_t aChangeType, uint64_t aQuestObjec
 }
 }   // namespace ns_PlayerCharacterQuestEvent_Notify
 
-// @f4 0x140e99470
+// @f4 0x140e99470  game/ai/PlayerCharacter.cpp:1183
 namespace ns_PlayerCharacter_CreateJunkContainer {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool a);
@@ -2090,7 +2090,7 @@ extern "C" void PlayerCharacter_CreateJunkContainer(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_CreateJunkContainer
 
-// @f4 0x140e99520
+// @f4 0x140e99520  game/ai/PlayerCharacter.cpp:4934
 namespace ns_PlayerCharacter_IsSleepingorResting {
 struct PlayerCharacter
 {
@@ -2107,7 +2107,7 @@ bool PlayerCharacter::PlayerCharacter_IsSleepingorResting() const
 }
 }   // namespace ns_PlayerCharacter_IsSleepingorResting
 
-// @f4 0x140e99650
+// @f4 0x140e99650  game/ai/PlayerCharacter.cpp:4975
 namespace ns_PlayerCharacter_Wait {
 // The target's name is unknown; no RTTI or string in the executable identifies it.
 // PlayerCharacter_Wait (standards Q9).
@@ -2153,7 +2153,7 @@ extern "C" void PlayerCharacter_Wait(Target* owner, int aiHours)
 }
 }   // namespace ns_PlayerCharacter_Wait
 
-// @f4 0x140e996d0
+// @f4 0x140e996d0  game/ai/PlayerCharacter.cpp:4990
 namespace ns_PlayerCharacter_InterruptSleep {
 extern unsigned char bSleepInterruptedS;
 void PlayerCharacter_WakeUp();
@@ -2165,7 +2165,7 @@ void PlayerCharacter_InterruptSleep()
 }
 }   // namespace ns_PlayerCharacter_InterruptSleep
 
-// @f4 0x140e99870
+// @f4 0x140e99870  game/ai/PlayerCharacter.cpp:13275
 namespace ns_PlayerCharacter_PassTime {
 struct Sky {
     uint8_t pad000[0x394];
@@ -2223,7 +2223,7 @@ void PlayerCharacter::PassTime(int aiHours, bool abAllowAutoSave)
 }
 }   // namespace ns_PlayerCharacter_PassTime
 
-// @f4 0x140e99940
+// @f4 0x140e99940  game/ai/PlayerCharacter.cpp:14613
 namespace ns_PlayerCharacter_HideShield {
 
 struct BGSObjectInstance
@@ -2374,7 +2374,7 @@ void PlayerCharacter::HideShield() // src: PC_PDB_2019 0x140e99940
 }
 }   // namespace ns_PlayerCharacter_HideShield
 
-// @f4 0x140e99c40
+// @f4 0x140e99c40  game/ai/PlayerCharacter.cpp:15136
 extern "C" void PlayerCharacter_SetReportCrime(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xdff;
@@ -2385,7 +2385,7 @@ extern "C" void PlayerCharacter_SetReportCrime(void* rcx, uint32_t edx)
     *target = (*target & 0xdf) | shifted;
 }
 
-// @f4 0x140e99c60
+// @f4 0x140e99c60  game/ai/PlayerCharacter.cpp:10382
 namespace ns_PlayerCharacter_CheckGetAwayFromGuards {
 class PlayerCharacter;
 struct Object;
@@ -2457,7 +2457,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
 }
 }   // namespace ns_PlayerCharacter_CheckGetAwayFromGuards
 
-// @f4 0x140e99d10
+// @f4 0x140e99d10  game/ai/PlayerCharacter.cpp:11441
 struct PlayerCharacter_GetCannibal_Struct {
     uint8_t unk000[0x300];
     void* unk300;
@@ -2479,7 +2479,7 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
     return false;
 }
 
-// @f4 0x140e99d50
+// @f4 0x140e99d50  game/ai/PlayerCharacter.cpp:11429
 namespace ns_PlayerCharacter_GetVampireFeed {
 class AIProcess;
 struct PlayerCharacter {
@@ -2503,7 +2503,7 @@ extern "C" bool PlayerCharacter_GetVampireFeed(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_GetVampireFeed
 
-// @f4 0x140e99d90
+// @f4 0x140e99d90  game/ai/PlayerCharacter.cpp:11312
 namespace ns_PlayerCharacter_InitiateWalkThroughDoor {
 struct Object;
 struct Object2;
@@ -2842,7 +2842,7 @@ void PlayerCharacter::InitiateWalkThroughDoor(TESObjectREFR* apDoor)
 }
 }   // namespace ns_PlayerCharacter_InitiateWalkThroughDoor
 
-// @f4 0x140e9a180
+// @f4 0x140e9a180  game/ai/PlayerCharacter.cpp:11393
 namespace ns_PlayerCharacter_InitiateCannibalPackage {
 struct Object;
 struct Object2;
@@ -3221,7 +3221,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
 }
 }   // namespace ns_PlayerCharacter_InitiateCannibalPackage
 
-// @f4 0x140e9a4c0
+// @f4 0x140e9a4c0  game/ai/PlayerCharacter.cpp:1284
 namespace ns_PlayerCharacter_GetInventoryEncumbrance {
 class TESObjectREFR {
 public:
@@ -3239,7 +3239,7 @@ void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* self, float* afCurre
 }
 }   // namespace ns_PlayerCharacter_GetInventoryEncumbrance
 
-// @f4 0x140e9a720
+// @f4 0x140e9a720  game/ai/PlayerCharacter.cpp:1294
 namespace ns_PlayerCharacter_GetWaterCell {
 struct CellPoint {
   float x, y;
@@ -3323,7 +3323,7 @@ TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float afCheckRadius) 
 }
 }   // namespace ns_PlayerCharacter_GetWaterCell
 
-// @f4 0x140e9a990
+// @f4 0x140e9a990  game/ai/PlayerCharacter.cpp:2919
 namespace ns_PlayerCharacter_CenterOnCell {
 class BGSEncounterZone;
 class TES;
@@ -3457,7 +3457,7 @@ bool PlayerCharacter::CenterOnCell(const char *apCellID,
 }
 }   // namespace ns_PlayerCharacter_CenterOnCell
 
-// @f4 0x140e9bde0
+// @f4 0x140e9bde0  game/ai/PlayerCharacter.cpp:14369
 namespace ns_PlayerCharacter_SetCurrentAmmoCount {
 
 // src: modding community (Buffout 4 PDB)
@@ -3481,7 +3481,7 @@ void PlayerCharacter::SetCurrentAmmoCount(uint32_t auiCount, BGSEquipIndex aEqui
 }
 }   // namespace ns_PlayerCharacter_SetCurrentAmmoCount
 
-// @f4 0x140e9be00
+// @f4 0x140e9be00  game/ai/PlayerCharacter.cpp:14375
 namespace ns_PlayerCharacter_ReloadWeapon {
 struct TESAmmo
 {
@@ -3572,7 +3572,7 @@ bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* arWeapon, BGSEq
 }
 }   // namespace ns_PlayerCharacter_ReloadWeapon
 
-// @f4 0x140e9bf30
+// @f4 0x140e9bf30  game/ai/PlayerCharacter.cpp:13885
 #pragma push_macro("RESERVED_VIRTUAL")
 #pragma push_macro("RESERVED_VIRTUALS_16")
 #pragma push_macro("RESERVED_VIRTUALS_2")
@@ -3746,7 +3746,7 @@ void PlayerCharacter::CopyToInventoryActor(Actor* apInvActor)
 #pragma pop_macro("RESERVED_VIRTUALS_64")
 #pragma pop_macro("RESERVED_VIRTUALS_8")
 
-// @f4 0x140e9c060
+// @f4 0x140e9c060  game/ai/PlayerCharacter.cpp:1193
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void TESObjectREFR_CreateInventoryList();
 void FavoritesManager_RegisterPlayer(void*);
@@ -3757,7 +3757,7 @@ void PlayerCharacter_CreateInventoryList()
     FavoritesManager_RegisterPlayer(BSTSingletonSDMBase_pinstanceS_FavoritesManager);
 }
 
-// @f4 0x140e9c080
+// @f4 0x140e9c080  game/ai/PlayerCharacter.cpp:1200
 namespace ns_PlayerCharacter_DestroyInventoryList {
 class PlayerCharacter;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -3774,13 +3774,13 @@ void PlayerCharacter_DestroyInventoryList(PlayerCharacter* apArg1)
 }
 }   // namespace ns_PlayerCharacter_DestroyInventoryList
 
-// @f4 0x140e9c0b0
+// @f4 0x140e9c0b0  game/ai/PlayerCharacter.cpp:1215
 // Does nothing (an empty override or callback).
 void PlayerCharacter_SetActorStartingPosition()
 {
 }
 
-// @f4 0x140e9c0c0
+// @f4 0x140e9c0c0  game/ai/PlayerCharacter.cpp:1220
 namespace ns_PlayerCharacter_SetLifeState {
 extern "C" void Actor_SetLifeState(void* self);
 extern "C" void* PlayerLifeStateChanged_QEventSource();
@@ -3800,7 +3800,7 @@ extern "C" void PlayerCharacter_SetLifeState(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_SetLifeState
 
-// @f4 0x140e9c100
+// @f4 0x140e9c100  game/ai/PlayerCharacter.cpp:1370
 namespace ns_PlayerCharacter_RequestPositionPlayer {
 struct PLAYER_TARGET_LOC {
 	uint64_t pWorld;
@@ -3875,14 +3875,14 @@ void PlayerCharacter::RequestPositionPlayer(const PLAYER_TARGET_LOC& arkTargetLo
 }
 }   // namespace ns_PlayerCharacter_RequestPositionPlayer
 
-// @f4 0x140e9c1d0
+// @f4 0x140e9c1d0  game/ai/PlayerCharacter.cpp:1381
 // src: reasoned - read byte at offset 0x940
 unsigned char PlayerCharacter_HasRequestedPositionPlayer(void* self)
 {
     return *(unsigned char *)&((fields::PlayerCharacter *)self)->kQueuedTargetLoc_bIsValid;
 }
 
-// @f4 0x140e9d2c0
+// @f4 0x140e9d2c0  game/ai/PlayerCharacter.cpp:2605
 namespace ns_PlayerCharacter_QueueFastTravel {
 struct TESWorldSpace;
 struct TESObjectCELL;
@@ -4019,7 +4019,7 @@ void PlayerCharacter::QueueFastTravel(BSPointerHandle<TESObjectREFR>* ahMarkerRe
 }
 }   // namespace ns_PlayerCharacter_QueueFastTravel
 
-// @f4 0x140e9d430
+// @f4 0x140e9d430  game/ai/PlayerCharacter.cpp:2629
 namespace ns_PlayerCharacter_ClearCellsIfTargetNotLoaded {
 extern "C" void* TESObjectCELL_Get3D(void* self);
 extern "C" void TESObjectCELL_RemoveReference(void* self, void* arg);
@@ -4080,7 +4080,7 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* sel
 }
 }   // namespace ns_PlayerCharacter_ClearCellsIfTargetNotLoaded
 
-// @f4 0x140e9e490
+// @f4 0x140e9e490  game/ai/PlayerCharacter.cpp:3845
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 void PlayerCharacter_UpdateDialogueRotation(void*);
 void PlayerCharacter_TryDialogueCamera(void*, int, int);
@@ -4093,7 +4093,7 @@ void PlayerCharacter_UpdateHeadingAndLooking(void* apArg1)
     PlayerCharacter_UpdateDialogueRotation(apArg1);
 }
 
-// @f4 0x140e9e4d0
+// @f4 0x140e9e4d0  game/ai/PlayerCharacter.cpp:4059
 namespace ns_PlayerCharacter_UpdateCamera {
 // src: Reasoned layout for subobjects outside the fields used here.
 #pragma pack(push, 1)
@@ -4378,7 +4378,7 @@ void PlayerCharacter::UpdateCamera()
 }
 }   // namespace ns_PlayerCharacter_UpdateCamera
 
-// @f4 0x140e9e910
+// @f4 0x140e9e910  game/ai/PlayerCharacter.cpp:13837
 namespace ns_PlayerCharacter_ModifyMovementData {
 
 
@@ -4481,7 +4481,7 @@ void PlayerCharacter::ModifyMovementData(float afDelta, NiPoint3& arMoveDelta, N
 }
 }   // namespace ns_PlayerCharacter_ModifyMovementData
 
-// @f4 0x140e9eb70
+// @f4 0x140e9eb70  game/ai/PlayerCharacter.cpp:12490
 namespace ns_PlayerCharacter_SelectPerk {
 class PlayerCharacter;
 struct BGSPerk {
@@ -4535,7 +4535,7 @@ void PlayerCharacter_SelectPerk(PlayerCharacter* self, unsigned int auiPerkID, u
 }
 }   // namespace ns_PlayerCharacter_SelectPerk
 
-// @f4 0x140e9ec40
+// @f4 0x140e9ec40  game/ai/PlayerCharacter.cpp:3945
 namespace ns_PlayerCharacter_UpdateAlpha {
 extern float fMagicPlayerMinimumInvisibility_uValue_str; // the minimum value
 
@@ -4820,7 +4820,7 @@ void PlayerCharacter::UpdateAlpha()
 }
 }   // namespace ns_PlayerCharacter_UpdateAlpha
 
-// @f4 0x140e9f180
+// @f4 0x140e9f180  game/ai/PlayerCharacter.cpp:8139
 namespace ns_PlayerCharacter_AddPlayerRemoveItemEvent {
 class TESObjectREFR;
 struct BGSRemoveFromPlayerEvent {
@@ -4856,7 +4856,7 @@ void PlayerCharacter::PlayerCharacter_AddPlayerRemoveItemEvent(Actor* pObject, T
 }
 }   // namespace ns_PlayerCharacter_AddPlayerRemoveItemEvent
 
-// @f4 0x140e9f370
+// @f4 0x140e9f370  game/ai/PlayerCharacter.cpp:8176
 namespace ns_PlayerCharacter_CheckedAddRelationshipRankChangeEvent {
 class Actor;
 class PlayerCharacter;
@@ -4901,7 +4901,7 @@ void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(PlayerCharacter* self
 }
 }   // namespace ns_PlayerCharacter_CheckedAddRelationshipRankChangeEvent
 
-// @f4 0x140e9fd20
+// @f4 0x140e9fd20  game/ai/PlayerCharacter.cpp:5882
 namespace ns_PlayerCharacter_Setup3rdPerson3D {
 class PlayerCharacter;
 extern "C" void PlayerCamera_Init3rdPersonCamera3D(void* a, void* b);
@@ -4928,7 +4928,7 @@ extern "C" void PlayerCharacter_Setup3rdPerson3D(PlayerCharacter* a, NiAVObject*
 }
 }   // namespace ns_PlayerCharacter_Setup3rdPerson3D
 
-// @f4 0x140e9fd60
+// @f4 0x140e9fd60  game/ai/PlayerCharacter.cpp:6806
 namespace ns_PlayerCharacter_Generate1stTo3rdBoneMap {
 
 class NiNode;
@@ -5053,7 +5053,7 @@ void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* ap3rdAV, BSFlattenedBo
 }
 }   // namespace ns_PlayerCharacter_Generate1stTo3rdBoneMap
 
-// @f4 0x140e9fe90
+// @f4 0x140e9fe90  game/ai/PlayerCharacter.cpp:6884
 namespace ns_PlayerCharacter_Get3D {
 class NiAVObject;
 struct PlayerCharacter;
@@ -5088,7 +5088,7 @@ void* PlayerCharacter_Get3D(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_Get3D
 
-// @f4 0x140e9fed0
+// @f4 0x140e9fed0  game/ai/PlayerCharacter.cpp:6904
 namespace ns_PlayerCharacter_GetCurrent3D {
 class NiAVObject;
 // The part of the object's virtual table this routine reaches.  src: reasoned name
@@ -5121,7 +5121,7 @@ void* PlayerCharacter_GetCurrent3D(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_GetCurrent3D
 
-// @f4 0x140e9ff10
+// @f4 0x140e9ff10  game/ai/PlayerCharacter.cpp:6895
 // Reasoned: the cached object at 0xb78, or the computed one.
 struct PlayerCharacter_Get3D_bool_Object
 {
@@ -5139,7 +5139,7 @@ void* PlayerCharacter_Get3D_bool_Object::PlayerCharacter_Get3D_bool(bool cached)
     return TESObjectREFR_Get3D();
 }
 
-// @f4 0x140e9ff30
+// @f4 0x140e9ff30  game/ai/PlayerCharacter.cpp:5898
 namespace ns_PlayerCharacter_Set3D {
 // src: PC_PDB_2019 0x140e9ff30
 // PlayerCharacter::Set3D
@@ -5602,7 +5602,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 }
 }   // namespace ns_PlayerCharacter_Set3D
 
-// @f4 0x140ea0630
+// @f4 0x140ea0630  game/ai/PlayerCharacter.cpp:6618
 struct Inner_140ea0630;
 void AIProcess_Update3dModel(Inner_140ea0630* inner, void* owner, bool flag);
 
@@ -5615,7 +5615,7 @@ void PlayerCharacter_UpdatePlayer3d(Owner_140ea0630* self) {
     AIProcess_Update3dModel(self->inner, self, true);
 }
 
-// @f4 0x140ea0650
+// @f4 0x140ea0650  game/ai/PlayerCharacter.cpp:10291
 // addr: 0x140ea0650
 // src: PC_PDB_2019 0x140ea0650
 // src: public symbol name, PC_PDB_2019 0x140ea0650
@@ -5820,7 +5820,7 @@ void PlayerCharacter_140ea0650::PlayerCharacter_SetRefraction(bool abEnable, flo
         BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_RefreshPipboyRenderSurface();
 }
 
-// @f4 0x140ea0b10
+// @f4 0x140ea0b10  game/ai/PlayerCharacter.cpp:4029
 namespace ns_PlayerCharacter_SetLastKnownGoodPosition {
 // src: PC_PDB_2019 0x140ea0b10
 
@@ -5928,7 +5928,7 @@ void PlayerCharacter::SetLastKnownGoodPosition()
 }
 }   // namespace ns_PlayerCharacter_SetLastKnownGoodPosition
 
-// @f4 0x140ea0c00
+// @f4 0x140ea0c00  game/ai/PlayerCharacter.cpp:6850
 namespace ns_PlayerCharacter_GetBiped {
 // The player's biped: the first-person one when the player is not visible in third person and has one, otherwise the
 // actor's own.
@@ -6124,7 +6124,7 @@ const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped() const
 }
 }   // namespace ns_PlayerCharacter_GetBiped
 
-// @f4 0x140ea0c40
+// @f4 0x140ea0c40  game/ai/PlayerCharacter.cpp:6862
 extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
@@ -6135,7 +6135,7 @@ extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
     reinterpret_cast<Func508>(vtable[0x508 / 8])(obj, result ? 0 : 1);
 }
 
-// @f4 0x140ea0c80
+// @f4 0x140ea0c80  game/ai/PlayerCharacter.cpp:6869
 namespace ns_PlayerCharacter_GetBiped_bool {
 // The player's biped: the first-person one when asked for it, otherwise the actor's own (Actor's version of the slot without the flag).
 // Written from the game's code with CommonLibF4's names.
@@ -6181,7 +6181,7 @@ const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool abFirstPerson) 
 }
 }   // namespace ns_PlayerCharacter_GetBiped_bool
 
-// @f4 0x140ea0ca0
+// @f4 0x140ea0ca0  game/ai/PlayerCharacter.cpp:6878
 namespace ns_PlayerCharacter_Is1stPersonBiped {
 class BipedAnim;
 struct PlayerCharacter
@@ -6205,7 +6205,7 @@ extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** a
 }
 }   // namespace ns_PlayerCharacter_Is1stPersonBiped
 
-// @f4 0x140ea0cc0
+// @f4 0x140ea0cc0  game/ai/PlayerCharacter.cpp:6937
 namespace ns_PlayerCharacter_Show1stPerson {
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueShow1stPerson(void*);
@@ -6216,7 +6216,7 @@ void PlayerCharacter_Show1stPerson()
 }
 }   // namespace ns_PlayerCharacter_Show1stPerson
 
-// @f4 0x140ea0ce0
+// @f4 0x140ea0ce0  game/ai/PlayerCharacter.cpp:16650
 struct Object_140ea0ce0
 {
     void* vtable;
@@ -6245,7 +6245,7 @@ float PlayerCharacter_GetCurrentEyeLevel(Object_140ea0ce0* actor)
     return other->unka8 - actor->unkd8;
 }
 
-// @f4 0x140ea0d30
+// @f4 0x140ea0d30  game/ai/PlayerCharacter.cpp:14085
 namespace ns_PlayerCharacter_RemoveWeapon {
 class BipedAnim;
 
@@ -6481,7 +6481,7 @@ void PlayerCharacter::RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWe
 }
 }   // namespace ns_PlayerCharacter_RemoveWeapon
 
-// @f4 0x140ea0e00
+// @f4 0x140ea0e00  game/ai/PlayerCharacter.cpp:12529
 namespace ns_PlayerCharacter_ShouldHandleEquipNow {
 struct Type_1458d0898;
 
@@ -6509,7 +6509,7 @@ unsigned char PlayerCharacter_ShouldHandleEquipNow()
 }
 }   // namespace ns_PlayerCharacter_ShouldHandleEquipNow
 
-// @f4 0x140ea0e40
+// @f4 0x140ea0e40  game/ai/PlayerCharacter.cpp:9427
 namespace ns_PlayerCharacter_CheckPoisonWeapon {
 extern int BGSEquipIndex_DEFAULT;
 extern const char* sPoisonUnableToPoison_uValue_str;
@@ -6647,7 +6647,7 @@ void PlayerCharacter::CheckPoisonWeapon(AlchemyItem* apPoison)
 }
 }   // namespace ns_PlayerCharacter_CheckPoisonWeapon
 
-// @f4 0x140ea1240
+// @f4 0x140ea1240  game/ai/PlayerCharacter.cpp:5036
 namespace ns_PlayerCharacter_PlayerSleep {
 class PlayerCharacter;
 class ProcessLists;
@@ -6732,7 +6732,7 @@ void PlayerCharacter::PlayerSleep()
 }
 }   // namespace ns_PlayerCharacter_PlayerSleep
 
-// @f4 0x140ea17a0
+// @f4 0x140ea17a0  game/ai/PlayerCharacter.cpp:7849
 namespace ns_PlayerCharacter_InitiateGetUpPackage {
 class Actor {
 public:
@@ -7015,7 +7015,7 @@ void PlayerCharacter::InitiateGetUpPackage() // src: PC_PDB_2019 0x140ea17a0
 }
 }   // namespace ns_PlayerCharacter_InitiateGetUpPackage
 
-// @f4 0x140ea1810
+// @f4 0x140ea1810  game/ai/PlayerCharacter.cpp:7760
 namespace ns_PlayerCharacter_PutActorInChairBedQuick {
 class TESObjectREFR;
 struct PlayerCharacter {
@@ -7240,19 +7240,19 @@ void PlayerCharacter_PutActorInChairBedQuick(PlayerCharacter* object, TESObjectR
 }
 }   // namespace ns_PlayerCharacter_PutActorInChairBedQuick
 
-// @f4 0x140ea1890
+// @f4 0x140ea1890  game/ai/PlayerCharacter.cpp:6348
 // Does nothing (an empty override or callback).
 void PlayerCharacter_UseSkill()
 {
 }
 
-// @f4 0x140ea18a0
+// @f4 0x140ea18a0  game/ai/PlayerCharacter.cpp:6356
 // Does nothing (an empty override or callback).
 void PlayerCharacter_IncrementSkill()
 {
 }
 
-// @f4 0x140ea18b0
+// @f4 0x140ea18b0  game/ai/PlayerCharacter.cpp:6414
 namespace ns_PlayerCharacter_GetLevelProgress {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
@@ -7276,7 +7276,7 @@ extern "C" float PlayerCharacter_GetLevelProgress(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_GetLevelProgress
 
-// @f4 0x140ea1910
+// @f4 0x140ea1910  game/ai/PlayerCharacter.cpp:6423
 namespace ns_PlayerCharacter_GetLevelProgressPct {
 // A provider object embedded in the owner: the requested value is its vtable's
 // second entry.  src: reasoned name
@@ -7335,7 +7335,7 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, floa
 }
 }   // namespace ns_PlayerCharacter_GetLevelProgressPct
 
-// @f4 0x140ea19d0
+// @f4 0x140ea19d0  game/ai/PlayerCharacter.cpp:6440
 extern "C" uint16_t Actor_GetLevel();
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
 
@@ -7347,7 +7347,7 @@ extern "C" float PlayerCharacter_GetLevelThreshold()
     return a - b;
 }
 
-// @f4 0x140ea1a10
+// @f4 0x140ea1a10  game/ai/PlayerCharacter.cpp:6450
 namespace ns_PlayerCharacter_IsReadyToLevelUp {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
@@ -7370,7 +7370,7 @@ extern "C" bool PlayerCharacter_IsReadyToLevelUp(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_IsReadyToLevelUp
 
-// @f4 0x140ea1a70
+// @f4 0x140ea1a70  game/ai/PlayerCharacter.cpp:6462
 namespace ns_PlayerCharacter_BeginLevelUp {
 struct Object;
 struct PlayerCharacter;
@@ -7431,7 +7431,7 @@ void PlayerCharacter::BeginLevelUp()
 }
 }   // namespace ns_PlayerCharacter_BeginLevelUp
 
-// @f4 0x140ea1b30
+// @f4 0x140ea1b30  game/ai/PlayerCharacter.cpp:6484
 namespace ns_PlayerCharacter_SetLevel {
 class PlayerCharacter;
 extern "C" void* Actor_GetActorBase(void* self);
@@ -7448,7 +7448,7 @@ extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t ausLeve
 }
 }   // namespace ns_PlayerCharacter_SetLevel
 
-// @f4 0x140ea1b80
+// @f4 0x140ea1b80  game/ai/PlayerCharacter.cpp:6517
 namespace ns_PlayerCharacter_FinishLevelUp {
 class PlayerCharacter;
 class ProcessLists;
@@ -7512,7 +7512,7 @@ void PlayerCharacter::FinishLevelUp()
 }
 }   // namespace ns_PlayerCharacter_FinishLevelUp
 
-// @f4 0x140ea1d60
+// @f4 0x140ea1d60  game/ai/PlayerCharacter.cpp:6574
 namespace ns_PlayerCharacter_RaiseLevelTo {
 class ActorValueInfo;
 class ActorValueOwner {
@@ -7591,7 +7591,7 @@ void PlayerCharacter::RaiseLevelTo(unsigned int aDesiredLevel)
 }
 }   // namespace ns_PlayerCharacter_RaiseLevelTo
 
-// @f4 0x140ea1ed0
+// @f4 0x140ea1ed0  game/ai/PlayerCharacter.cpp:6626
 namespace ns_PlayerCharacter_Resurrect {
 struct PlayerCharacter;
 struct Object2;
@@ -7810,7 +7810,7 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
 }
 }   // namespace ns_PlayerCharacter_Resurrect
 
-// @f4 0x140ea2000
+// @f4 0x140ea2000  game/ai/PlayerCharacter.cpp:6649
 namespace ns_PlayerCharacter_ResetInventory {
 class PlayerCharacter;
 extern "C" __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
@@ -7824,7 +7824,7 @@ void PlayerCharacter_ResetInventory(PlayerCharacter* self, bool abLeveledOnly)
 }
 }   // namespace ns_PlayerCharacter_ResetInventory
 
-// @f4 0x140ea2040
+// @f4 0x140ea2040  game/ai/PlayerCharacter.cpp:8234
 namespace ns_PlayerCharacter_IsActorFollowingEscortingPlayer {
 class Actor;
 class TESBoundObject;
@@ -8020,7 +8020,7 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* apActor)
 }
 }   // namespace ns_PlayerCharacter_IsActorFollowingEscortingPlayer
 
-// @f4 0x140ea2270
+// @f4 0x140ea2270  game/ai/PlayerCharacter.cpp:8216
 namespace ns_PlayerCharacter_IsActorFollowingPlayer {
 class AIProcess;
 class Actor
@@ -8259,7 +8259,7 @@ bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* apActor)
 }
 }   // namespace ns_PlayerCharacter_IsActorFollowingPlayer
 
-// @f4 0x140ea2320
+// @f4 0x140ea2320  game/ai/PlayerCharacter.cpp:13690
 namespace ns_PlayerCharacter_ModAwarePlayerTimer {
 // PlayerCharacter_ModAwarePlayerTimer: passes the call on to the object held at +0x300.
 // src: reasoned (name unknown)
@@ -8377,7 +8377,7 @@ void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 }
 }   // namespace ns_PlayerCharacter_ModAwarePlayerTimer
 
-// @f4 0x140ea2340
+// @f4 0x140ea2340  game/ai/PlayerCharacter.cpp:13697
 namespace ns_PlayerCharacter_GetPlayerAwareTimer {
 // PlayerCharacter_GetPlayerAwareTimer: passes the call on to the object held at +0x300.
 // src: reasoned (name unknown)
@@ -8495,7 +8495,7 @@ void PlayerCharacter::PlayerCharacter_GetPlayerAwareTimer()
 }
 }   // namespace ns_PlayerCharacter_GetPlayerAwareTimer
 
-// @f4 0x140ea2710
+// @f4 0x140ea2710  game/ai/PlayerCharacter.cpp:11518
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_UpdateDialogueRotation {
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -8648,7 +8648,7 @@ void PlayerCharacter::UpdateDialogueRotation()
 }   // namespace ns_PlayerCharacter_UpdateDialogueRotation
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
-// @f4 0x140ea38b0
+// @f4 0x140ea38b0  game/ai/PlayerCharacter.cpp:11851
 namespace ns_PlayerCharacter_StopDialogueCamera {
 struct GameSettings;
 extern GameSettings* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -8705,7 +8705,7 @@ void PlayerControls::PlayerCharacter_StopDialogueCamera(bool abConsiderResume, b
 }
 }   // namespace ns_PlayerCharacter_StopDialogueCamera
 
-// @f4 0x140ea3990
+// @f4 0x140ea3990  game/ai/PlayerCharacter.cpp:11876
 namespace ns_PlayerCharacter_StartDialogueCameraOrCenterOnTarget {
 
 class TESFileArray;
@@ -8787,7 +8787,7 @@ void PlayerCharacter::StartDialogueCameraOrCenterOnTarget(TESObjectREFR* target)
 }
 }   // namespace ns_PlayerCharacter_StartDialogueCameraOrCenterOnTarget
 
-// @f4 0x140ea3ac0
+// @f4 0x140ea3ac0  game/ai/PlayerCharacter.cpp:3860
 namespace ns_PlayerCharacter_QUpdatingDialogueRotation {
 extern uint8_t DialogueRotationInterp_bFinished;
 
@@ -8797,7 +8797,7 @@ bool PlayerCharacter_QUpdatingDialogueRotation()
 }
 }   // namespace ns_PlayerCharacter_QUpdatingDialogueRotation
 
-// @f4 0x140ea3ae0
+// @f4 0x140ea3ae0  game/ai/PlayerCharacter.cpp:11510
 namespace ns_PlayerCharacter_StopRotation {
 
 struct PlayerCamera
@@ -8837,7 +8837,7 @@ void PlayerCharacter::StopRotation()
 }
 }   // namespace ns_PlayerCharacter_StopRotation
 
-// @f4 0x140ea3b90
+// @f4 0x140ea3b90  game/ai/PlayerCharacter.cpp:7119
 // mov byte ptr [rip -> bGodMode], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bGodMode; }
@@ -8847,7 +8847,7 @@ void PlayerCharacter_SetGodMode(char v)
     bGodMode = v;
 }
 
-// @f4 0x140ea3ba0
+// @f4 0x140ea3ba0  game/ai/PlayerCharacter.cpp:7126
 namespace ns_PlayerCharacter_IsGodMode {
 struct DifficultyContext;
 
@@ -8895,7 +8895,7 @@ bool PlayerCharacter_IsGodMode()
 }
 }   // namespace ns_PlayerCharacter_IsGodMode
 
-// @f4 0x140ea3bf0
+// @f4 0x140ea3bf0  game/ai/PlayerCharacter.cpp:7137
 // mov byte ptr [rip -> bImmortalMode], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bImmortalMode; }
@@ -8905,7 +8905,7 @@ void PlayerCharacter_SetImmortal(char v)
     bImmortalMode = v;
 }
 
-// @f4 0x140ea3c00
+// @f4 0x140ea3c00  game/ai/PlayerCharacter.cpp:7144
 namespace ns_PlayerCharacter_IsImmortal {
 extern bool bImmortalMode;
 extern void* pPlayer_2;
@@ -8931,7 +8931,7 @@ ret_false:
 }
 }   // namespace ns_PlayerCharacter_IsImmortal
 
-// @f4 0x140ea3c50
+// @f4 0x140ea3c50  game/ai/PlayerCharacter.cpp:7156
 namespace ns_PlayerCharacter_IsInvulnerable {
 extern bool bGodMode; // God mode.
 extern int iDifficultySetting_G_uValue_str; // Configured difficulty.
@@ -8996,7 +8996,7 @@ bool PlayerCharacter::IsInvulnerable() const
 }
 }   // namespace ns_PlayerCharacter_IsInvulnerable
 
-// @f4 0x140ea3cd0
+// @f4 0x140ea3cd0  game/ai/PlayerCharacter.cpp:13704
 namespace ns_PlayerCharacter_GetEyeHeading {
 // src: RTTI
 struct Actor;
@@ -9219,7 +9219,7 @@ void PlayerCharacter_GetEyeHeading(PlayerCharacter* actor)
 }
 }   // namespace ns_PlayerCharacter_GetEyeHeading
 
-// @f4 0x140ea3d10
+// @f4 0x140ea3d10  game/ai/PlayerCharacter.cpp:13713
 namespace ns_PlayerCharacter_GetEyeAngles {
 class PlayerCharacter;
 void Actor_GetEyeAngles(PlayerCharacter* actor, float* first, float* second);  // the other way of getting both values
@@ -9443,7 +9443,7 @@ void PlayerCharacter_GetEyeAngles(PlayerCharacter* player, float* arfEyeHeading,
 }
 }   // namespace ns_PlayerCharacter_GetEyeAngles
 
-// @f4 0x140ea3d90
+// @f4 0x140ea3d90  game/ai/PlayerCharacter.cpp:13728
 namespace ns_PlayerCharacter_GetEyeVector {
 extern void DirectX_XMScalarSinCos(float *sine, float *cosine, float radians);
 extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMIdentityR0, DirectX_g_XMNegateX, DirectX_g_XMNegateY;
@@ -9575,7 +9575,7 @@ void PlayerCharacter_GetEyeVector(PlayerCharacter *actor, NiPoint3 &aOrigin,
 }
 }   // namespace ns_PlayerCharacter_GetEyeVector
 
-// @f4 0x140ea3fe0
+// @f4 0x140ea3fe0  game/ai/PlayerCharacter.cpp:15317
 namespace ns_PlayerCharacter_AllowHitEffects {
 struct GlobalSettings
 {
@@ -9611,7 +9611,7 @@ bool PlayerCharacter_AllowHitEffects(const ActiveEffect& arEffect)
 }
 }   // namespace ns_PlayerCharacter_AllowHitEffects
 
-// @f4 0x140ea41a0
+// @f4 0x140ea41a0  game/ai/PlayerCharacter.cpp:14268
 namespace ns_PlayerCharacter_OnQuestCompleted {
 
 class TESQuest
@@ -9663,7 +9663,7 @@ void PlayerCharacter::OnQuestCompleted(TESQuest& arQuest)
 }
 }   // namespace ns_PlayerCharacter_OnQuestCompleted
 
-// @f4 0x140ea4a70
+// @f4 0x140ea4a70  game/ai/PlayerCharacter.cpp:7502
 namespace ns_PlayerCharacter_HasActiveQuests {
 // src: PC_PDB_2019 (TESQuest: QUEST_DATA at 0xf0, quest type byte at 0xf7)
 enum QUEST_TYPE
@@ -9759,7 +9759,7 @@ bool PlayerCharacter::HasActiveQuests() const
 }
 }   // namespace ns_PlayerCharacter_HasActiveQuests
 
-// @f4 0x140ea4cf0
+// @f4 0x140ea4cf0  game/ai/PlayerCharacter.cpp:7413
 namespace ns_PlayerCharacter_GetQuestTargetArray {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -9789,7 +9789,7 @@ bool PlayerCharacter::GetQuestTargetArray(void* arQuest, void* arpOutArray) {
 }
 }   // namespace ns_PlayerCharacter_GetQuestTargetArray
 
-// @f4 0x140ea4d70
+// @f4 0x140ea4d70  game/ai/PlayerCharacter.cpp:7400
 namespace ns_PlayerCharacter_RemoveQuestObjectives {
 // addr: 0x140ea4d70
 // src: public symbol name, PC_PDB_2019 0x140ea4d70
@@ -9879,7 +9879,7 @@ void PlayerCharacter::PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest)
 }
 }   // namespace ns_PlayerCharacter_RemoveQuestObjectives
 
-// @f4 0x140ea5cc0
+// @f4 0x140ea5cc0  game/ai/PlayerCharacter.cpp:6746
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_UpdateScenegraph {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -10053,7 +10053,7 @@ void PlayerCharacter::UpdateScenegraph() {
 }   // namespace ns_PlayerCharacter_UpdateScenegraph
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140ea61b0
+// @f4 0x140ea61b0  game/ai/PlayerCharacter.cpp:6720
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_Update3rdPSceneGraph {
@@ -10146,7 +10146,7 @@ void PlayerCharacter::Update3rdPSceneGraph() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140ea6590
+// @f4 0x140ea6590  game/ai/PlayerCharacter.cpp:6795
 void PerkUtilities_UpdateGrenadeTrajectory();
 
 void PlayerCharacter_UpdateMainThread(void)
@@ -10155,7 +10155,7 @@ void PlayerCharacter_UpdateMainThread(void)
     return;
 }
 
-// @f4 0x140ea65a0
+// @f4 0x140ea65a0  game/ai/PlayerCharacter.cpp:5602
 namespace ns_PlayerCharacter_PopulateGraphProjectsToLoad {
 class NiAVObject;
 class PlayerCharacter;
@@ -10207,7 +10207,7 @@ int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* ap3D, Object
 }
 }   // namespace ns_PlayerCharacter_PopulateGraphProjectsToLoad
 
-// @f4 0x140ea6650
+// @f4 0x140ea6650  game/ai/PlayerCharacter.cpp:5686
 namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName {
 class TESObjectREFR;
 namespace BGSAnimationSystemUtils { char const * GetProjectForActor(Actor const &); }
@@ -10361,7 +10361,7 @@ LAB:
 }
 }   // namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName
 
-// @f4 0x140ea6940
+// @f4 0x140ea6940  game/ai/PlayerCharacter.cpp:5727
 void AnimationSystemUtils_GetPotentialFirstPersonProject(void*, void*);
 void* BGSAnimationSystemUtils_GetProjectForActor(void*, void*);
 
@@ -10371,7 +10371,7 @@ void PlayerCharacter_Get1stPersonGraphName(void* apArg1, void* apArg2)
     AnimationSystemUtils_GetPotentialFirstPersonProject(result, apArg2);
 }
 
-// @f4 0x140ea6970
+// @f4 0x140ea6970  game/ai/PlayerCharacter.cpp:7738
 namespace ns_PlayerCharacter_ResetPlayerGreetFlag {
 struct PlayerCharacter;
 
@@ -10391,7 +10391,7 @@ void PlayerCharacter::ResetPlayerGreetFlag()
 }
 }   // namespace ns_PlayerCharacter_ResetPlayerGreetFlag
 
-// @f4 0x140ea6990
+// @f4 0x140ea6990  game/ai/PlayerCharacter.cpp:7743
 extern float real_40a00000;
 
 void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
@@ -10410,7 +10410,7 @@ void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
     return;
 }
 
-// @f4 0x140ea69d0
+// @f4 0x140ea69d0  game/ai/PlayerCharacter.cpp:7750
 namespace ns_PlayerCharacter_ModPlayerGreetTimer {
 extern float appTimer_fDelta;
 
@@ -10425,7 +10425,7 @@ void PlayerCharacter_ModPlayerGreetTimer(uint64_t self)
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
 
-// @f4 0x140ea6a00
+// @f4 0x140ea6a00  game/ai/PlayerCharacter.cpp:13873
 namespace ns_PlayerCharacter_GetCanForceGreet {
 
 namespace InterfaceStrings
@@ -10738,14 +10738,14 @@ bool PlayerCharacter::GetCanForceGreet()
 }
 }   // namespace ns_PlayerCharacter_GetCanForceGreet
 
-// @f4 0x140ea6b30
+// @f4 0x140ea6b30  game/ai/PlayerCharacter.cpp:7875
 // Answers whether the flag at offset 0xcf0 is set.
 bool PlayerCharacter_IsAMurderer(const char* object)
 {
     return object[0xcf0] != 0;
 }
 
-// @f4 0x140ea6b50
+// @f4 0x140ea6b50  game/ai/PlayerCharacter.cpp:7879
 namespace ns_PlayerCharacter_SetIsAMurderer {
 // The object whose counter and flag are updated.
 struct PlayerCharacter
@@ -10764,7 +10764,7 @@ extern "C" void PlayerCharacter_SetIsAMurderer(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_SetIsAMurderer
 
-// @f4 0x140ea6b70
+// @f4 0x140ea6b70  game/ai/PlayerCharacter.cpp:7888
 namespace ns_PlayerCharacter_HasBeenAttacked {
 struct PlayerCharacter
 {
@@ -10779,7 +10779,7 @@ bool PlayerCharacter_HasBeenAttacked(PlayerCharacter* apThis)
 }
 }   // namespace ns_PlayerCharacter_HasBeenAttacked
 
-// @f4 0x140ea6b90
+// @f4 0x140ea6b90  game/ai/PlayerCharacter.cpp:7895
 extern "C" void PlayerCharacter_SetBeenAttacked(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xdfd;
@@ -10791,7 +10791,7 @@ extern "C" void PlayerCharacter_SetBeenAttacked(void* rcx, uint32_t edx)
     *target = (*target & 0xdf) | shifted;
 }
 
-// @f4 0x140ea71a0
+// @f4 0x140ea71a0  game/ai/PlayerCharacter.cpp:7523
 namespace ns_PlayerCharacter_QPlayerMarkerTrackingRef {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -10868,7 +10868,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
 }
 }   // namespace ns_PlayerCharacter_QPlayerMarkerTrackingRef
 
-// @f4 0x140ea7220
+// @f4 0x140ea7220  game/ai/PlayerCharacter.cpp:7583
 namespace ns_PlayerCharacter_SetPlayerMapMarker {
 struct PlayerCharacter;
 
@@ -10898,7 +10898,7 @@ void PlayerCharacter::SetPlayerMapMarker(unsigned __int64 aLocation, unsigned __
 }
 }   // namespace ns_PlayerCharacter_SetPlayerMapMarker
 
-// @f4 0x140ea7250
+// @f4 0x140ea7250  game/ai/PlayerCharacter.cpp:7589
 namespace ns_PlayerCharacter_RemovePlayerMapMarker {
 class TeleportPath
 {
@@ -11064,7 +11064,7 @@ void PlayerCharacter::RemovePlayerMapMarker()
 }
 }   // namespace ns_PlayerCharacter_RemovePlayerMapMarker
 
-// @f4 0x140ea73d0
+// @f4 0x140ea73d0  game/ai/PlayerCharacter.cpp:7619
 namespace ns_PlayerCharacter_RemoveLastUsedPowerArmor {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void TeleportPath_Clear(void* self);
@@ -11089,7 +11089,7 @@ extern "C" void PlayerCharacter_RemoveLastUsedPowerArmor(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_RemoveLastUsedPowerArmor
 
-// @f4 0x140ea7410
+// @f4 0x140ea7410  game/ai/PlayerCharacter.cpp:7627
 namespace ns_PlayerCharacter_EnablePowerArmorInteriorSounds {
 class BGSSoundCategorySnapshot;
 class BSSoundHandle;
@@ -11130,7 +11130,7 @@ void PlayerCharacter::EnablePowerArmorInteriorSounds()
 }
 }   // namespace ns_PlayerCharacter_EnablePowerArmorInteriorSounds
 
-// @f4 0x140ea7490
+// @f4 0x140ea7490  game/ai/PlayerCharacter.cpp:7644
 namespace ns_PlayerCharacter_DisablePowerArmorInteriorSounds {
 struct PlayerCharacter;
 
@@ -11162,7 +11162,7 @@ void PlayerCharacter::DisablePowerArmorInteriorSounds()
 }
 }   // namespace ns_PlayerCharacter_DisablePowerArmorInteriorSounds
 
-// @f4 0x140eabf20
+// @f4 0x140eabf20  game/ai/PlayerCharacter.cpp:9170
 namespace ns_PlayerCharacter_SynchronizePlayerLevelAndExperience {
 class ActorValueInfo;
 
@@ -11251,7 +11251,7 @@ void Actor::PlayerCharacter_SynchronizePlayerLevelAndExperience() throw()
 }
 }   // namespace ns_PlayerCharacter_SynchronizePlayerLevelAndExperience
 
-// @f4 0x140eacef0
+// @f4 0x140eacef0  game/ai/PlayerCharacter.cpp:15538
 namespace ns_PlayerCharacter_RequestQueueDoorAutosave {
 extern "C" uint8_t bSaveOnTravel_uValue_str;
 extern "C" int32_t iDifficultySetting_G_uValue_str;
@@ -11288,7 +11288,7 @@ extern "C" void PlayerCharacter_RequestQueueDoorAutosave(uint8_t* self)
 }
 }   // namespace ns_PlayerCharacter_RequestQueueDoorAutosave
 
-// @f4 0x140eacf30
+// @f4 0x140eacf30  game/ai/PlayerCharacter.cpp:4525
 namespace ns_PlayerCharacter_ActivatePickRef {
 class TESFileArray;
 class NiRefObject {
@@ -11436,14 +11436,14 @@ bool PlayerCharacter::ActivatePickRef()
 }
 }   // namespace ns_PlayerCharacter_ActivatePickRef
 
-// @f4 0x140ead9c0
+// @f4 0x140ead9c0  game/ai/PlayerCharacter.cpp:9418
 // src: reasoned - read qword at offset 0xbd8
 long long PlayerCharacter_CalculateClassCharGen(void* self)
 {
     return *(long long*)((char*)self + 0xbd8);
 }
 
-// @f4 0x140ead9d0
+// @f4 0x140ead9d0  game/ai/PlayerCharacter.cpp:12173
 namespace ns_PlayerCharacter_ExpireAIControlTimer {
 extern "C" float real_4f800000;
 extern "C" float fAiControlTimer;
@@ -11455,7 +11455,7 @@ void PlayerCharacter_ExpireAIControlTimer()
 }
 }   // namespace ns_PlayerCharacter_ExpireAIControlTimer
 
-// @f4 0x140ead9f0
+// @f4 0x140ead9f0  game/ai/PlayerCharacter.cpp:1275
 struct PlayerCharacter_GetUnderAIControl_Param
 {
     uint8_t unk00[0xdfd];
@@ -11477,7 +11477,7 @@ extern "C" bool PlayerCharacter_GetUnderAIControl(PlayerCharacter_GetUnderAICont
     return false;
 }
 
-// @f4 0x140eada20
+// @f4 0x140eada20  game/ai/PlayerCharacter.cpp:9491
 namespace ns_PlayerCharacter_ForceRestart {
 struct FlaggedObject {
     uint8_t unk00;
@@ -11528,7 +11528,7 @@ void PlayerCharacter_ForceRestart()
 }
 }   // namespace ns_PlayerCharacter_ForceRestart
 
-// @f4 0x140eada40
+// @f4 0x140eada40  game/ai/PlayerCharacter.cpp:14431
 namespace ns_PlayerCharacter_SetTelekinesis {
 extern const float fMagicTelekinesisBaseDistance_uValue_str;
 extern const float fMagicUnitsPerFoot_uValue_str;
@@ -11559,7 +11559,7 @@ void Actor::PlayerCharacter_SetTelekinesis(float afTelekinesisValue)
 }
 }   // namespace ns_PlayerCharacter_SetTelekinesis
 
-// @f4 0x140eadcb0
+// @f4 0x140eadcb0  game/ai/PlayerCharacter.cpp:9553
 // Reasoned: runs the update only while the count at 0xce8 is nonzero.
 struct PlayerCharacter_EndGrabObject_Object
 {
@@ -11576,7 +11576,7 @@ void PlayerCharacter_EndGrabObject_Object::PlayerCharacter_EndGrabObject()
         PlayerCharacter_DestroyMouseSprings();
 }
 
-// @f4 0x140eb02c0
+// @f4 0x140eb02c0  game/ai/PlayerCharacter.cpp:4683
 namespace ns_PlayerCharacter_SetPlayerStartSpells {
 class TESLevSpell;
 class TESShout;
@@ -11858,7 +11858,7 @@ void PlayerCharacter::SetPlayerStartSpells()
 }
 }   // namespace ns_PlayerCharacter_SetPlayerStartSpells
 
-// @f4 0x140eb03a0
+// @f4 0x140eb03a0  game/ai/PlayerCharacter.cpp:10321
 namespace ns_PlayerCharacter_DeathMenu {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -11890,7 +11890,7 @@ void PlayerCharacter_DeathMenu(char acButtonPressed)
 }
 }   // namespace ns_PlayerCharacter_DeathMenu
 
-// @f4 0x140eb03d0
+// @f4 0x140eb03d0  game/ai/PlayerCharacter.cpp:3964
 namespace ns_PlayerCharacter_CheckBorderRegion {
 // src: PC_PDB_2019 0x140eb03d0
 
@@ -11938,7 +11938,7 @@ void PlayerCharacter::CheckBorderRegion()
 }
 }   // namespace ns_PlayerCharacter_CheckBorderRegion
 
-// @f4 0x140eb0450
+// @f4 0x140eb0450  game/ai/PlayerCharacter.cpp:3986
 namespace ns_PlayerCharacter_CheckInBorderRegion {
 class NiRefObject {
 public:
@@ -12053,7 +12053,7 @@ bool PlayerCharacter::CheckInBorderRegion(bool *apbOutClose) const {
 }
 }   // namespace ns_PlayerCharacter_CheckInBorderRegion
 
-// @f4 0x140eb06b0
+// @f4 0x140eb06b0  game/ai/PlayerCharacter.cpp:17320
 extern int iDifficultySetting_G_uValue_str;
 extern uint8_t bStroud_uValue_str;
 
@@ -12070,7 +12070,7 @@ int PlayerCharacter_GetDifficultyLevel()
     return (bStroud_uValue_str != 0) + 5;
 }
 
-// @f4 0x140eb06e0
+// @f4 0x140eb06e0  game/ai/PlayerCharacter.cpp:17329
 namespace ns_PlayerCharacter_SetDifficultyLevel {
 // enumerator names: src: reasoned name
 enum DifficultyLevel
@@ -12165,7 +12165,7 @@ void PlayerCharacter::SetDifficultyLevel(DifficultyLevel aDifficulty, bool aForc
 }
 }   // namespace ns_PlayerCharacter_SetDifficultyLevel
 
-// @f4 0x140eb07c0
+// @f4 0x140eb07c0  game/ai/PlayerCharacter.cpp:17361
 namespace ns_PlayerCharacter_ConstrainDifficultyLevel {
 extern "C" uint8_t bStroud_uValue_str;
 
@@ -12186,7 +12186,7 @@ extern "C" int PlayerCharacter_ConstrainDifficultyLevel(int unused, int aDifficu
 }
 }   // namespace ns_PlayerCharacter_ConstrainDifficultyLevel
 
-// @f4 0x140eb07f0
+// @f4 0x140eb07f0  game/ai/PlayerCharacter.cpp:17372
 void PlayerCharacter_LoadGameDifficultyLevel();
 
 void PlayerCharacter_OnMiscStatsLoaded(void)
@@ -12195,7 +12195,7 @@ void PlayerCharacter_OnMiscStatsLoaded(void)
     return;
 }
 
-// @f4 0x140eb0800
+// @f4 0x140eb0800  game/ai/PlayerCharacter.cpp:17379
 void PlayerCharacter_UpdateHardcoreSettingsFormList();
 
 void PlayerCharacter_OnLoadGameCompleted(void)
@@ -12204,7 +12204,7 @@ void PlayerCharacter_OnLoadGameCompleted(void)
     return;
 }
 
-// @f4 0x140eb0810
+// @f4 0x140eb0810  game/ai/PlayerCharacter.cpp:17312
 namespace ns_PlayerCharacter_ApplyDifficultyForNewGame {
 // PlayerCharacter::ApplyDifficultyForNewGame
 // src: PC_PDB_2019 0x140eb0810 (Game/AI/PlayerCharacter.cpp)
@@ -12288,7 +12288,7 @@ void PlayerCharacter::ApplyDifficultyForNewGame()
 }
 }   // namespace ns_PlayerCharacter_ApplyDifficultyForNewGame
 
-// @f4 0x140eb0920
+// @f4 0x140eb0920  game/ai/PlayerCharacter.cpp:17386
 namespace ns_PlayerCharacter_LoadGameDifficultyLevel {
 namespace MiscStatManager
 {
@@ -12403,7 +12403,7 @@ void PlayerCharacter::LoadGameDifficultyLevel()
 }
 }   // namespace ns_PlayerCharacter_LoadGameDifficultyLevel
 
-// @f4 0x140eb0a20
+// @f4 0x140eb0a20  game/ai/PlayerCharacter.cpp:17415
 namespace ns_PlayerCharacter_UpdateHardcoreSettingsFormList {
 extern SettingT<INIPrefSettingCollection> iDifficultySetting_G;
 extern SettingT<INISettingCollection> bStroud;
@@ -12496,7 +12496,7 @@ void PlayerCharacter::UpdateHardcoreSettingsFormList() const {
 }
 }   // namespace ns_PlayerCharacter_UpdateHardcoreSettingsFormList
 
-// @f4 0x140eb0ab0
+// @f4 0x140eb0ab0  game/ai/PlayerCharacter.cpp:10338
 namespace ns_PlayerCharacter_PlayMagicFailureSound {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Stop(void* self);
@@ -12529,7 +12529,7 @@ extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uin
 }
 }   // namespace ns_PlayerCharacter_PlayMagicFailureSound
 
-// @f4 0x140eb0eb0
+// @f4 0x140eb0eb0  game/ai/PlayerCharacter.cpp:13610
 namespace ns_PlayerCharacter_Update1stPersonLights {
 struct NiPoint3
 {
@@ -12745,7 +12745,7 @@ void PlayerCharacter::PlayerCharacter_Update1stPersonLights(const NiPoint3& arOf
 }
 }   // namespace ns_PlayerCharacter_Update1stPersonLights
 
-// @f4 0x140eb0f60
+// @f4 0x140eb0f60  game/ai/PlayerCharacter.cpp:13625
 namespace ns_PlayerCharacter_EnableTorchLight {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -13010,7 +13010,7 @@ void PlayerCharacter::EnableTorchLight()
 }
 }   // namespace ns_PlayerCharacter_EnableTorchLight
 
-// @f4 0x140eb1070
+// @f4 0x140eb1070  game/ai/PlayerCharacter.cpp:13569
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -13152,7 +13152,7 @@ void PlayerCharacter::UpdateRefLight(float afDelta) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140eb1280
+// @f4 0x140eb1280  game/ai/PlayerCharacter.cpp:13477
 namespace ns_PlayerCharacter_SetLightPointer {
 struct PlayerCharacter {
     uint8_t unk00[0xc28];
@@ -13191,7 +13191,7 @@ extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounte
 }
 }   // namespace ns_PlayerCharacter_SetLightPointer
 
-// @f4 0x140eb12e0
+// @f4 0x140eb12e0  game/ai/PlayerCharacter.cpp:13489
 namespace ns_PlayerCharacter_ReAddLights {
 
 template <class T1, class T2>
@@ -13334,7 +13334,7 @@ void PlayerCharacter::ReAddLights()
 }
 }   // namespace ns_PlayerCharacter_ReAddLights
 
-// @f4 0x140eb1560
+// @f4 0x140eb1560  game/ai/PlayerCharacter.cpp:12629
 namespace ns_PlayerCharacter_OnPlayerAction {
 enum DEFAULT_OBJECT {
     kActionLeftAttack = 0x21,
@@ -13483,7 +13483,7 @@ void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apA
 }
 }   // namespace ns_PlayerCharacter_OnPlayerAction
 
-// @f4 0x140eb1840
+// @f4 0x140eb1840  game/ai/PlayerCharacter.cpp:10446
 namespace ns_PlayerCharacter_GetNumberOfFollowers {
 
 struct AutoWriteLock {
@@ -13579,7 +13579,7 @@ uint32_t PlayerCharacter::PlayerCharacter_GetNumberOfFollowers() {
 }
 }   // namespace ns_PlayerCharacter_GetNumberOfFollowers
 
-// @f4 0x140eb19a0
+// @f4 0x140eb19a0  game/ai/PlayerCharacter.cpp:10530
 extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_t r8)
 {
     uint8_t* target = (uint8_t*)((uint8_t*)rcx + 0xdfe);
@@ -13595,7 +13595,7 @@ extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_
     }
 }
 
-// @f4 0x140eb19c0
+// @f4 0x140eb19c0  game/ai/PlayerCharacter.cpp:10497
 namespace ns_PlayerCharacter_ShowInsufficientChargeMessage {
 struct BGSEquipIndex {};
 
@@ -13635,7 +13635,7 @@ void PlayerCharacter::ShowInsufficientChargeMessage(BGSEquipIndex)
 }
 }   // namespace ns_PlayerCharacter_ShowInsufficientChargeMessage
 
-// @f4 0x140eb1c10
+// @f4 0x140eb1c10  game/ai/PlayerCharacter.cpp:10541
 namespace ns_PlayerCharacter_GetLastSpaceForDoor {
 class TESObjectDOOR
 {
@@ -13695,7 +13695,7 @@ unsigned char PlayerCharacter::GetLastSpaceForDoor(TESObjectDOOR* apDoor)
 }
 }   // namespace ns_PlayerCharacter_GetLastSpaceForDoor
 
-// @f4 0x140eb1cb0
+// @f4 0x140eb1cb0  game/ai/PlayerCharacter.cpp:10554
 extern "C" {
     extern void NiTMapBase_SetAt_uchar(void* rcx, uint32_t rdx);
 }
@@ -13716,7 +13716,7 @@ extern "C" void PlayerCharacter_SetLastSpaceForDoor(void* rcx, PlayerCharacter_S
     }
 }
 
-// @f4 0x140eb1d50
+// @f4 0x140eb1d50  game/ai/PlayerCharacter.cpp:10910
 namespace ns_PlayerCharacter_ModWarnToLeave {
 extern float fWarningTimer_uValue_str;
 extern float AITimer_fTimer;
@@ -13734,7 +13734,7 @@ void PlayerCharacter::ModWarnToLeave()
 }
 }   // namespace ns_PlayerCharacter_ModWarnToLeave
 
-// @f4 0x140eb1d80
+// @f4 0x140eb1d80  game/ai/PlayerCharacter.cpp:10919
 namespace ns_PlayerCharacter_QIsBusyActivatingTeleportDoor {
 extern "C" {
     extern float AITimer_fTimer;
@@ -13761,7 +13761,7 @@ extern "C" bool PlayerCharacter_QIsBusyActivatingTeleportDoor(const PlayerCharac
 }
 }   // namespace ns_PlayerCharacter_QIsBusyActivatingTeleportDoor
 
-// @f4 0x140eb1da0
+// @f4 0x140eb1da0  game/ai/PlayerCharacter.cpp:10925
 namespace ns_PlayerCharacter_SetBusyActivatingTeleportDoor {
 extern float fTeleportDoorActivatePlayerBusyTimer_uValue_str; // the delay
 extern float AITimer_fTimer; // the running game time, in seconds
@@ -13781,7 +13781,7 @@ void PlayerCharacter::PlayerCharacter_SetBusyActivatingTeleportDoor()
 }
 }   // namespace ns_PlayerCharacter_SetBusyActivatingTeleportDoor
 
-// @f4 0x140eb1dc0
+// @f4 0x140eb1dc0  game/ai/PlayerCharacter.cpp:15031
 namespace ns_PlayerCharacter_SetAIControlledPackage {
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" void MovementControllerNPC_SetAIDriven(void* self);
@@ -13812,7 +13812,7 @@ extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, bo
 }
 }   // namespace ns_PlayerCharacter_SetAIControlledPackage
 
-// @f4 0x140eb1f00
+// @f4 0x140eb1f00  game/ai/PlayerCharacter.cpp:10990
 namespace ns_PlayerCharacter_GetBumpedRef {
 
 class TESObjectREFR
@@ -13898,7 +13898,7 @@ TESObjectREFR* PlayerCharacter::GetBumpedRef()
 }
 }   // namespace ns_PlayerCharacter_GetBumpedRef
 
-// @f4 0x140eb1fa0
+// @f4 0x140eb1fa0  game/ai/PlayerCharacter.cpp:11008
 namespace ns_PlayerCharacter_GetBumpedActor {
 class Actor;
 class PlayerCharacter;
@@ -13956,13 +13956,13 @@ Actor * PlayerCharacter::GetBumpedActor()
 }
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
-// @f4 0x140eb2010
+// @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
 // src: REASONED sets the field to the observed constant.
 void SetDwordAtBA4To3F000000(uint32_t* fields) {
     fields[745] = 0x3f000000;
 }
 
-// @f4 0x140eb2030
+// @f4 0x140eb2030  game/ai/PlayerCharacter.cpp:3872
 namespace ns_PlayerCharacter_ShouldPivotToFaceCamera {
 // src: PC_PDB_2019 0x140eb2030
 // PlayerCharacter::ShouldPivotToFaceCamera
@@ -14001,7 +14001,7 @@ pivot:
 }
 }   // namespace ns_PlayerCharacter_ShouldPivotToFaceCamera
 
-// @f4 0x140eb2e10
+// @f4 0x140eb2e10  game/ai/PlayerCharacter.cpp:11033
 namespace ns_PlayerCharacter_YieldRequest {
 class PlayerCharacter;
 struct Crime;
@@ -14308,7 +14308,7 @@ void PlayerCharacter::YieldRequest(bool abYield)
 }
 }   // namespace ns_PlayerCharacter_YieldRequest
 
-// @f4 0x140eb2e80
+// @f4 0x140eb2e80  game/ai/PlayerCharacter.cpp:11942
 // Reasoned: whether the object at 0xa00 is set.
 struct PlayerCharacter_IsImportantConversationRunning_Object
 {
@@ -14326,7 +14326,7 @@ bool PlayerCharacter_IsImportantConversationRunning_Object::PlayerCharacter_IsIm
     return result;
 }
 
-// @f4 0x140eb3110
+// @f4 0x140eb3110  game/ai/PlayerCharacter.cpp:3818
 namespace ns_PlayerCharacter_StealthMeterChanged {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float fSkillUsageSneakHidden_uValue_str;
@@ -14353,7 +14353,7 @@ extern "C" void PlayerCharacter_StealthMeterChanged(PlayerCharacter* self, bool 
 }
 }   // namespace ns_PlayerCharacter_StealthMeterChanged
 
-// @f4 0x140eb3180
+// @f4 0x140eb3180  game/ai/PlayerCharacter.cpp:8195
 namespace ns_PlayerCharacter_PlayPickUpSound {
 // src: modding community (BSSoundHandle: the sound ID, -1 when none, then two state bytes)
 struct PlayerSoundHandle {
@@ -14544,7 +14544,7 @@ void PlayerCharacter_PlayPickUpSound(PlayerCharacter* player, void* argument)
 }
 }   // namespace ns_PlayerCharacter_PlayPickUpSound
 
-// @f4 0x140eb3220
+// @f4 0x140eb3220  game/ai/PlayerCharacter.cpp:1209
 // Reasoned: the top bit of the flag byte at 0xdfd.
 struct PlayerCharacter_GetAIControlledToPosition_Object
 {
@@ -14560,7 +14560,7 @@ uint8_t PlayerCharacter_GetAIControlledToPosition_Object::PlayerCharacter_GetAIC
     return top;
 }
 
-// @f4 0x140eb3240
+// @f4 0x140eb3240  game/ai/PlayerCharacter.cpp:1231
 namespace ns_PlayerCharacter_SetAIControlledToPosition {
 extern float fAiControlTimer;
 
@@ -14801,7 +14801,7 @@ void PlayerCharacter::SetAIControlledToPosition(bool abTF)
 }
 }   // namespace ns_PlayerCharacter_SetAIControlledToPosition
 
-// @f4 0x140eb32b0
+// @f4 0x140eb32b0  game/ai/PlayerCharacter.cpp:1250
 namespace ns_PlayerCharacter_GetAIControlledFromPosition {
 struct PlayerCharacter
 {
@@ -14818,7 +14818,7 @@ bool PlayerCharacter::PlayerCharacter_GetAIControlledFromPosition() const
 }
 }   // namespace ns_PlayerCharacter_GetAIControlledFromPosition
 
-// @f4 0x140eb32c0
+// @f4 0x140eb32c0  game/ai/PlayerCharacter.cpp:1257
 namespace ns_PlayerCharacter_SetAIControlledFromPosition {
 extern float fAiControlTimer;
 
@@ -14897,7 +14897,7 @@ void PlayerCharacter::SetAIControlledFromPosition(bool abTF)
 }
 }   // namespace ns_PlayerCharacter_SetAIControlledFromPosition
 
-// @f4 0x140eb3340
+// @f4 0x140eb3340  game/ai/PlayerCharacter.cpp:10695
 namespace ns_PlayerCharacter_IsActionInList {
 // One of the owner's 15 slots.
 struct Slot {
@@ -14921,7 +14921,7 @@ bool PlayerCharacter::PlayerCharacter_IsActionInList(int32_t aeAction) const {
 }
 }   // namespace ns_PlayerCharacter_IsActionInList
 
-// @f4 0x140eb3370
+// @f4 0x140eb3370  game/ai/PlayerCharacter.cpp:10801
 // Reasoned: the level at 0xb18 when below 15, else 0.
 struct PlayerCharacter_GetRecentAction_Object
 {
@@ -14937,7 +14937,7 @@ int32_t PlayerCharacter_GetRecentAction_Object::PlayerCharacter_GetRecentAction(
     return v < 15 ? v : 0;
 }
 
-// @f4 0x140eb3390
+// @f4 0x140eb3390  game/ai/PlayerCharacter.cpp:10808
 namespace ns_PlayerCharacter_GetRecentActionObject {
 struct Entry
 {
@@ -14968,7 +14968,7 @@ int* PlayerCharacter_GetRecentActionObject(Self* self, int* out)
 }
 }   // namespace ns_PlayerCharacter_GetRecentActionObject
 
-// @f4 0x140eb3400
+// @f4 0x140eb3400  game/ai/PlayerCharacter.cpp:10759
 namespace ns_PlayerCharacter_AddPlayerAction {
 class TESObjectREFR {
 public:
@@ -15083,7 +15083,7 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apA
 }
 }   // namespace ns_PlayerCharacter_AddPlayerAction
 
-// @f4 0x140eb3680
+// @f4 0x140eb3680  game/ai/PlayerCharacter.cpp:10708
 namespace ns_PlayerCharacter_RemoveAllActionsForObject {
 class TESObjectREFR;
 
@@ -15176,7 +15176,7 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* apActObject) {
 }
 }   // namespace ns_PlayerCharacter_RemoveAllActionsForObject
 
-// @f4 0x140eb3790
+// @f4 0x140eb3790  game/ai/PlayerCharacter.cpp:12019
 namespace ns_PlayerCharacter_GetAutoAimActorSimple {
 // PlayerCharacter_GetAutoAimActorSimple: returns the 32-bit handle at +0xC58 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -15593,7 +15593,7 @@ Handle PlayerCharacter::PlayerCharacter_GetAutoAimActorSimple()
 }
 }   // namespace ns_PlayerCharacter_GetAutoAimActorSimple
 
-// @f4 0x140eb38a0
+// @f4 0x140eb38a0  game/ai/PlayerCharacter.cpp:12048
 namespace ns_PlayerCharacter_StopLowHealthIMod {
 extern unsigned char bshouldPlayLowHealthIMod;
 extern void* pLowHealthIMod;
@@ -15606,7 +15606,7 @@ void PlayerCharacter_StopLowHealthIMod()
 }
 }   // namespace ns_PlayerCharacter_StopLowHealthIMod
 
-// @f4 0x140eb38c0
+// @f4 0x140eb38c0  game/ai/PlayerCharacter.cpp:12056
 namespace ns_PlayerCharacter_UpdateConcussionIMod {
 extern float fConcussionIModTimer;
 extern uint8_t bShouldPlayConcussionIMod;
@@ -15624,7 +15624,7 @@ void PlayerCharacter_UpdateConcussionIMod(void*, bool abPlay)
 }
 }   // namespace ns_PlayerCharacter_UpdateConcussionIMod
 
-// @f4 0x140eb3900
+// @f4 0x140eb3900  game/ai/PlayerCharacter.cpp:12014
 extern void* pLowHealthIMod;
 
 void PlayerCharacter_ClearLowHealthIMod()
@@ -15632,7 +15632,7 @@ void PlayerCharacter_ClearLowHealthIMod()
     pLowHealthIMod = 0;
 }
 
-// @f4 0x140eb3920
+// @f4 0x140eb3920  game/ai/PlayerCharacter.cpp:10860
 namespace ns_PlayerCharacter_AddNote {
 
 class TESBoundObject;
@@ -15685,7 +15685,7 @@ void PlayerCharacter::AddNote(TESForm* apNote) {
 }
 }   // namespace ns_PlayerCharacter_AddNote
 
-// @f4 0x140eb3c60
+// @f4 0x140eb3c60  game/ai/PlayerCharacter.cpp:11026
 namespace ns_PlayerCharacter_SpeakDoneCallback {
 struct Type;
 
@@ -15704,7 +15704,7 @@ void PlayerCharacter_SpeakDoneCallback()
 }
 }   // namespace ns_PlayerCharacter_SpeakDoneCallback
 
-// @f4 0x140eb3c80
+// @f4 0x140eb3c80  game/ai/PlayerCharacter.cpp:12608
 namespace ns_PlayerCharacter_GetRelationshipValue {
 extern "C" void* Actor_GetActorBase(void* object);
 extern "C" bool Actor_GetIntimidatedbyPlayer(void* object);
@@ -15740,7 +15740,7 @@ uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* apActor)
 }
 }   // namespace ns_PlayerCharacter_GetRelationshipValue
 
-// @f4 0x140eb3d10
+// @f4 0x140eb3d10  game/ai/PlayerCharacter.cpp:12584
 namespace ns_PlayerCharacter_CalculateRelationshipShouldIgnoreCrime {
 class TESNPC;
 
@@ -15778,7 +15778,7 @@ bool PlayerCharacter::CalculateRelationshipShouldIgnoreCrime(Actor const* apActo
 }
 }   // namespace ns_PlayerCharacter_CalculateRelationshipShouldIgnoreCrime
 
-// @f4 0x140eb3dd0
+// @f4 0x140eb3dd0  game/ai/PlayerCharacter.cpp:15144
 namespace ns_PlayerCharacter_SetLightTarget {
 struct Local8;
 struct Result0;
@@ -15811,7 +15811,7 @@ void PlayerCharacter::SetLightTarget()
 }
 }   // namespace ns_PlayerCharacter_SetLightTarget
 
-// @f4 0x140eb3e00
+// @f4 0x140eb3e00  game/ai/PlayerCharacter.cpp:12789
 namespace ns_PlayerCharacter_SetCrimeGoldValue {
 namespace BSCRC32
 {
@@ -16071,7 +16071,7 @@ void PlayerCharacter::SetCrimeGoldValue(TESFaction* apFaction, bool abViolent, u
 }
 }   // namespace ns_PlayerCharacter_SetCrimeGoldValue
 
-// @f4 0x140eb3fd0
+// @f4 0x140eb3fd0  game/ai/PlayerCharacter.cpp:12823
 namespace ns_PlayerCharacter_ModCrimeGoldValue {
 // src: RTTI
 class TESFaction;
@@ -16106,7 +16106,7 @@ unsigned int PlayerCharacter_ModCrimeGoldValue(PlayerCharacter* self, TESFaction
 }
 }   // namespace ns_PlayerCharacter_ModCrimeGoldValue
 
-// @f4 0x140eb4060
+// @f4 0x140eb4060  game/ai/PlayerCharacter.cpp:12847
 namespace ns_PlayerCharacter_RemoveCrimeGoldValue {
 
 namespace BSCRC32
@@ -16474,7 +16474,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* apFaction, bool abViolent
 }
 }   // namespace ns_PlayerCharacter_RemoveCrimeGoldValue
 
-// @f4 0x140eb4350
+// @f4 0x140eb4350  game/ai/PlayerCharacter.cpp:12965
 namespace ns_PlayerCharacter_GetViolentCrimeGoldValue {
 class TESFaction;
 class BSReadWriteLock
@@ -16577,7 +16577,7 @@ uint32_t PlayerCharacter::GetViolentCrimeGoldValue(void* apFaction)
 }
 }   // namespace ns_PlayerCharacter_GetViolentCrimeGoldValue
 
-// @f4 0x140eb4410
+// @f4 0x140eb4410  game/ai/PlayerCharacter.cpp:12981
 namespace ns_PlayerCharacter_GetNonViolentCrimeGoldValue {
 struct LocalBSReadWriteLock
 {
@@ -16673,7 +16673,7 @@ int PlayerCharacter::PlayerCharacter_GetNonViolentCrimeGoldValue(uint64_t key)
 }
 }   // namespace ns_PlayerCharacter_GetNonViolentCrimeGoldValue
 
-// @f4 0x140eb45e0
+// @f4 0x140eb45e0  game/ai/PlayerCharacter.cpp:12911
 namespace ns_PlayerCharacter_GetViolentAccumulatedCrimeGoldValue {
 struct LocalBSReadWriteLock
 {
@@ -16769,7 +16769,7 @@ uint32_t PlayerCharacter::PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(ui
 }
 }   // namespace ns_PlayerCharacter_GetViolentAccumulatedCrimeGoldValue
 
-// @f4 0x140eb46c0
+// @f4 0x140eb46c0  game/ai/PlayerCharacter.cpp:12928
 namespace ns_PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue {
 extern uint8_t CrimeGoldMapLock;
 
@@ -16842,7 +16842,7 @@ uint32_t PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(uint64_t key)
 }
 }   // namespace ns_PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue
 
-// @f4 0x140eb4780
+// @f4 0x140eb4780  game/ai/PlayerCharacter.cpp:12998
 namespace ns_PlayerCharacter_GetStolenItemValueNoCrime {
 // PlayerCharacter::GetStolenItemValueNoCrime (0x140eb4780): the value of the items stolen from a faction without a
 // crime being reported.
@@ -17146,7 +17146,7 @@ unsigned int PlayerCharacter::GetStolenItemValueNoCrime(const TESFaction* apFact
 }
 }   // namespace ns_PlayerCharacter_GetStolenItemValueNoCrime
 
-// @f4 0x140eb4830
+// @f4 0x140eb4830  game/ai/PlayerCharacter.cpp:13013
 namespace ns_PlayerCharacter_GetStolenItemValueCrime {
 class TESFaction;
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
@@ -17227,7 +17227,7 @@ uint32_t PlayerCharacter::PlayerCharacter_GetStolenItemValueCrime(const TESFacti
 }
 }   // namespace ns_PlayerCharacter_GetStolenItemValueCrime
 
-// @f4 0x140eb48f0
+// @f4 0x140eb48f0  game/ai/PlayerCharacter.cpp:13027
 namespace ns_PlayerCharacter_SetStolenItemValueNoCrime {
 namespace BSCRC32
 {
@@ -17476,7 +17476,7 @@ void PlayerCharacter::SetStolenItemValueNoCrime(TESFaction* apFaction, uint32_t 
 }
 }   // namespace ns_PlayerCharacter_SetStolenItemValueNoCrime
 
-// @f4 0x140eb4a10
+// @f4 0x140eb4a10  game/ai/PlayerCharacter.cpp:13044
 extern "C" uint32_t PlayerCharacter_GetStolenItemValueNoCrime(void* self, void* ptr);
 extern "C" void PlayerCharacter_SetStolenItemValueNoCrime(void* self, void* ptr, uint32_t value);
 
@@ -17489,7 +17489,7 @@ extern "C" void PlayerCharacter_ModStolenItemValueNoCrime(void* self, void* ptr,
     PlayerCharacter_SetStolenItemValueNoCrime(self, ptr, sum);
 }
 
-// @f4 0x140eb4a60
+// @f4 0x140eb4a60  game/ai/PlayerCharacter.cpp:13058
 namespace ns_PlayerCharacter_SetStolenItemValueCrime {
 namespace BSCRC32
 {
@@ -17737,7 +17737,7 @@ void PlayerCharacter::SetStolenItemValueCrime(TESFaction* apFaction, uint32_t ai
 }
 }   // namespace ns_PlayerCharacter_SetStolenItemValueCrime
 
-// @f4 0x140eb4b80
+// @f4 0x140eb4b80  game/ai/PlayerCharacter.cpp:13073
 struct QueueItem;
 
 struct ItemQueue {
@@ -17753,7 +17753,7 @@ void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* item, uint32_
     }
 }
 
-// @f4 0x140eb5440
+// @f4 0x140eb5440  game/ai/PlayerCharacter.cpp:13301
 namespace ns_PlayerCharacter_ServePrisonTime {
 class TESForm;
 class TESObjectREFR;
@@ -17841,7 +17841,7 @@ void PlayerCharacter::ServePrisonTime()
 }
 }   // namespace ns_PlayerCharacter_ServePrisonTime
 
-// @f4 0x140eb5550
+// @f4 0x140eb5550  game/ai/PlayerCharacter.cpp:13384
 namespace ns_PlayerCharacter_PayFine {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -18386,7 +18386,7 @@ void PlayerCharacter::PayFine(TESFaction *apFaction, bool abMovetoMarker,
 }
 }   // namespace ns_PlayerCharacter_PayFine
 
-// @f4 0x140eb5740
+// @f4 0x140eb5740  game/ai/PlayerCharacter.cpp:14508
 namespace ns_PlayerCharacter_SetEscaping {
 typedef uint64_t vfunc_t(...);
 
@@ -18488,7 +18488,7 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
 }
 }   // namespace ns_PlayerCharacter_SetEscaping
 
-// @f4 0x140eb5900
+// @f4 0x140eb5900  game/ai/PlayerCharacter.cpp:13343
 namespace ns_PlayerCharacter_GoToOutsidePrisonMarker {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -19028,7 +19028,7 @@ void PlayerCharacter::GoToOutsidePrisonMarker() {
 }
 }   // namespace ns_PlayerCharacter_GoToOutsidePrisonMarker
 
-// @f4 0x140eb5ac0
+// @f4 0x140eb5ac0  game/ai/PlayerCharacter.cpp:13923
 namespace ns_PlayerCharacter_CalculateDaysInJail {
 extern "C" uint32_t iCrimeDaysInPrisonMod_uValue_str;
 extern "C" uint32_t iCrimeMaxNumberofDaysinJail_uValue_str;
@@ -19058,7 +19058,7 @@ extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_CalculateDaysInJail
 
-// @f4 0x140eb5b10
+// @f4 0x140eb5b10  game/ai/PlayerCharacter.cpp:14106
 namespace ns_PlayerCharacter_WeaponSwingCallBack {
 class Actor;
 
@@ -19173,7 +19173,7 @@ void PlayerCharacter::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 }
 }   // namespace ns_PlayerCharacter_WeaponSwingCallBack
 
-// @f4 0x140eb5c00
+// @f4 0x140eb5c00  game/ai/PlayerCharacter.cpp:14122
 bool ActorState_SetWeaponState();
 void SendHUDMessage_OnPlayerSetWeaponState();
 
@@ -19184,7 +19184,7 @@ bool PlayerCharacter_SetWeaponState()
     return result;
 }
 
-// @f4 0x140eb5c30
+// @f4 0x140eb5c30  game/ai/PlayerCharacter.cpp:10265
 namespace ns_PlayerCharacter_GetLookingAtLocation {
 // PlayerCharacter, virtual function slot 123 (src: RTTI). Only the part this
 // function reads is modelled here.
@@ -19379,7 +19379,7 @@ NiPoint3* PlayerCharacter::ComputeAttachmentOffset(NiPoint3* aResult)
 }
 }   // namespace ns_PlayerCharacter_GetLookingAtLocation
 
-// @f4 0x140eb5ce0
+// @f4 0x140eb5ce0  game/ai/PlayerCharacter.cpp:13932
 namespace ns_PlayerCharacter_GetActorDoingPlayerCommand {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 
@@ -19407,7 +19407,7 @@ extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(uint8_t* self)
 }
 }   // namespace ns_PlayerCharacter_GetActorDoingPlayerCommand
 
-// @f4 0x140eb5d40
+// @f4 0x140eb5d40  game/ai/PlayerCharacter.cpp:13938
 namespace ns_PlayerCharacter_GetActorDoingPlayerCommand_2 {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
 
@@ -19435,7 +19435,7 @@ extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand_2(uint8_t* self)
 }
 }   // namespace ns_PlayerCharacter_GetActorDoingPlayerCommand_2
 
-// @f4 0x140eb5da0
+// @f4 0x140eb5da0  game/ai/PlayerCharacter.cpp:13946
 namespace ns_PlayerCharacter_SetActorDoingPlayerCommand {
 // Replaces the reference the player is focused on: the previous one (looked up through its handle) is
 // told it lost focus, the new one is told it gained focus and its handle stored, and listeners are
@@ -19607,7 +19607,7 @@ void PlayerCharacter::PlayerCharacter_SetActorDoingPlayerCommand(Actor* referenc
 }
 }   // namespace ns_PlayerCharacter_SetActorDoingPlayerCommand
 
-// @f4 0x140eb5fc0
+// @f4 0x140eb5fc0  game/ai/PlayerCharacter.cpp:17304
 namespace ns_PlayerCharacter_SetCurrentCommandTarget {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" uint32_t PlayerCharacter_EvaluateForCommandType(void* self, void* a, void* b);
@@ -19643,7 +19643,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, T
 }
 }   // namespace ns_PlayerCharacter_SetCurrentCommandTarget
 
-// @f4 0x140eb7140
+// @f4 0x140eb7140  game/ai/PlayerCharacter.cpp:13988
 namespace ns_PlayerCharacter_ObjectCloseEnoughToPickUp {
 // src: PC_PDB_2019 0x140eb7140
 
@@ -19711,7 +19711,7 @@ bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) cons
 }
 }   // namespace ns_PlayerCharacter_ObjectCloseEnoughToPickUp
 
-// @f4 0x140eb72d0
+// @f4 0x140eb72d0  game/ai/PlayerCharacter.cpp:15052
 namespace ns_PlayerCharacter_AddOwnerFactionFriendship {
 namespace BSCRC32
 {
@@ -19977,7 +19977,7 @@ void PlayerCharacter::AddOwnerFactionFriendship(TESFaction* apFaction, BGSRelati
 }
 }   // namespace ns_PlayerCharacter_AddOwnerFactionFriendship
 
-// @f4 0x140eb7400
+// @f4 0x140eb7400  game/ai/PlayerCharacter.cpp:15065
 namespace ns_PlayerCharacter_RemoveOwnerFactionFriendship {
 namespace BSCRC32
 {
@@ -20245,7 +20245,7 @@ void PlayerCharacter::RemoveOwnerFactionFriendship(TESFaction* apFaction, BGSRel
 }
 }   // namespace ns_PlayerCharacter_RemoveOwnerFactionFriendship
 
-// @f4 0x140eb7540
+// @f4 0x140eb7540  game/ai/PlayerCharacter.cpp:15082
 namespace ns_PlayerCharacter_GetOwnerFactionFriendshipValue {
 struct TESFaction
 {
@@ -20332,7 +20332,7 @@ int PlayerCharacter::PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* 
 }
 }   // namespace ns_PlayerCharacter_GetOwnerFactionFriendshipValue
 
-// @f4 0x140eb7620
+// @f4 0x140eb7620  game/ai/PlayerCharacter.cpp:15103
 namespace ns_PlayerCharacter_IsFriendAnOwner {
 struct TESNPC;
 
@@ -20392,7 +20392,7 @@ bool PlayerCharacter::IsFriendAnOwner(TESForm* apOwner, int aiValue) const
 }
 }   // namespace ns_PlayerCharacter_IsFriendAnOwner
 
-// @f4 0x140eb7830
+// @f4 0x140eb7830  game/ai/PlayerCharacter.cpp:14135
 namespace ns_PlayerCharacter_ClearMapMarkerArray {
 // src: PC_PDB_2019 0x140eb7830 (the map-marker lock: BSSpinLock MapMarkerLock)
 extern BSSpinLock MapMarkerLock;
@@ -20421,7 +20421,7 @@ void PlayerCharacter::ClearMapMarkerArray()
 }
 }   // namespace ns_PlayerCharacter_ClearMapMarkerArray
 
-// @f4 0x140eb78b0
+// @f4 0x140eb78b0  game/ai/PlayerCharacter.cpp:14182
 namespace ns_PlayerCharacter_GetMapMarkerArray {
 extern "C" {
 extern BSSpinLock MapMarkerLock;
@@ -20460,7 +20460,7 @@ void LockedUpdater::UpdateLocked(void* arMarkers) {
 }
 }   // namespace ns_PlayerCharacter_GetMapMarkerArray
 
-// @f4 0x140eb7920
+// @f4 0x140eb7920  game/ai/PlayerCharacter.cpp:14334
 namespace ns_PlayerCharacter_TrackRune {
 class BSHandleRefObject {
 public:
@@ -20567,7 +20567,7 @@ void PlayerCharacter::TrackRune(GrenadeProjectile *apRune) {
 }
 }   // namespace ns_PlayerCharacter_TrackRune
 
-// @f4 0x140eb7b40
+// @f4 0x140eb7b40  game/ai/PlayerCharacter.cpp:14466
 namespace ns_PlayerCharacter_ClearAssumedIdentity {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -20643,7 +20643,7 @@ bool PlayerCharacter::ClearAssumedIdentity(Actor* apActorMatch)
 }
 }   // namespace ns_PlayerCharacter_ClearAssumedIdentity
 
-// @f4 0x140eb7bf0
+// @f4 0x140eb7bf0  game/ai/PlayerCharacter.cpp:14488
 namespace ns_PlayerCharacter_GetAssumedIdentity {
 class PlayerCharacter;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
@@ -20674,7 +20674,7 @@ Actor* PlayerCharacter_GetAssumedIdentity(const PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_GetAssumedIdentity
 
-// @f4 0x140eb7ce0
+// @f4 0x140eb7ce0  game/ai/PlayerCharacter.cpp:14555
 namespace ns_PlayerCharacter_CheckClampDamageModifier {
 struct Actor;
 struct ActorValues;
@@ -20760,7 +20760,7 @@ void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(Actor* arInfo, fl
 }
 }   // namespace ns_PlayerCharacter_CheckClampDamageModifier
 
-// @f4 0x140eb7de0
+// @f4 0x140eb7de0  game/ai/PlayerCharacter.cpp:15414
 namespace ns_PlayerCharacter_HandleAttributeDamaged {
 // src: PC_PDB_2019 0x140eb7de0 (declaration types; members are read and written at byte offsets)
 
@@ -20830,7 +20830,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
 }
 }   // namespace ns_PlayerCharacter_HandleAttributeDamaged
 
-// @f4 0x140eb7ec0
+// @f4 0x140eb7ec0  game/ai/PlayerCharacter.cpp:14589
 namespace ns_PlayerCharacter_DrinkPotion {
 // src: PC_PDB_2019 0x140eb7ec0
 
@@ -20888,7 +20888,7 @@ bool PlayerCharacter::DrinkPotion(AlchemyItem* apPotion, unsigned int auiStackID
 }
 }   // namespace ns_PlayerCharacter_DrinkPotion
 
-// @f4 0x140eb7f70
+// @f4 0x140eb7f70  game/ai/PlayerCharacter.cpp:14609
 class PlayerCharacter;
 
 // src: RTTI (slot 10 of PlayerCharacter's vtable); the function's name is not known. It returns true.
@@ -20897,7 +20897,7 @@ bool PlayerCharacter_GetIsPlayerOwner(PlayerCharacter* object)
     return true;
 }
 
-// @f4 0x140eb7f80
+// @f4 0x140eb7f80  game/ai/PlayerCharacter.cpp:14672
 namespace ns_PlayerCharacter_AddSayOnceTopicInfo {
 struct TESTopicInfo;
 struct PlayerCharacter;
@@ -20969,7 +20969,7 @@ void PlayerCharacter::AddSayOnceTopicInfo(const TESTopicInfo* apTopicInfo)
 }
 }   // namespace ns_PlayerCharacter_AddSayOnceTopicInfo
 
-// @f4 0x140eb8090
+// @f4 0x140eb8090  game/ai/PlayerCharacter.cpp:14796
 namespace ns_PlayerCharacter_RemoveSayOnceTopicInfo {
 // src: PC_PDB_2019 0x140eb8090
 
@@ -21058,7 +21058,7 @@ released:
 }
 }   // namespace ns_PlayerCharacter_RemoveSayOnceTopicInfo
 
-// @f4 0x140eb81b0
+// @f4 0x140eb81b0  game/ai/PlayerCharacter.cpp:14807
 namespace ns_PlayerCharacter_HasSaidTopicInfo {
 struct TESForm
 {
@@ -21389,7 +21389,7 @@ bool PlayerCharacter::HasSaidTopicInfo(const TESForm* a_form)
 }
 }   // namespace ns_PlayerCharacter_HasSaidTopicInfo
 
-// @f4 0x140eb82a0
+// @f4 0x140eb82a0  game/ai/PlayerCharacter.cpp:14814
 namespace ns_PlayerCharacter_UpdateTopicInfoSayOnce {
 class TESForm
 {
@@ -21602,7 +21602,7 @@ void PlayerCharacter::UpdateTopicInfoSayOnce()
 }
 }   // namespace ns_PlayerCharacter_UpdateTopicInfoSayOnce
 
-// @f4 0x140eb8600
+// @f4 0x140eb8600  game/ai/PlayerCharacter.cpp:14686
 namespace ns_PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo {
 struct TESTopicInfo;
 struct PlayerCharacter;
@@ -21670,7 +21670,7 @@ void PlayerCharacter::AddRepeatableSpeechChallengeTopicInfo(TESTopicInfo* apArg2
 }
 }   // namespace ns_PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo
 
-// @f4 0x140eb86d0
+// @f4 0x140eb86d0  game/ai/PlayerCharacter.cpp:14698
 namespace ns_PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo {
 // Walks a table of timed form records (form ID -> date and hour stamp) and removes every record whose form is gone,
 // is not of the expected type, has no active state, or whose stamp is more than a day old; expired forms are reset
@@ -21847,7 +21847,7 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
 }
 }   // namespace ns_PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo
 
-// @f4 0x140eb89a0
+// @f4 0x140eb89a0  game/ai/PlayerCharacter.cpp:14776
 namespace ns_PlayerCharacter_AddRumorInfo {
 class TESTopicInfo;
 
@@ -21885,7 +21885,7 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
-// @f4 0x140eb8a10
+// @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
 class MovementHandlerArbiter;
 
 // src: RTTI (slot 17 of MovementHandlerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
@@ -21898,7 +21898,7 @@ void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
     }
 }
 
-// @f4 0x140eb8a30
+// @f4 0x140eb8a30  game/ai/PlayerCharacter.cpp:14789
 namespace ns_PlayerCharacter_HasRumorInfo {
 
 
@@ -21932,7 +21932,7 @@ bool PlayerCharacter::HasRumorInfo(TESTopicInfo* apInfo) const
 }
 }   // namespace ns_PlayerCharacter_HasRumorInfo
 
-// @f4 0x140eb8a80
+// @f4 0x140eb8a80  game/ai/PlayerCharacter.cpp:16710
 namespace ns_PlayerCharacter_CopyTintingDataFrom {
 struct Member;
 
@@ -21953,7 +21953,7 @@ void PlayerCharacter::PlayerCharacter_CopyTintingDataFrom()
 }
 }   // namespace ns_PlayerCharacter_CopyTintingDataFrom
 
-// @f4 0x140eb8aa0
+// @f4 0x140eb8aa0  game/ai/PlayerCharacter.cpp:16716
 namespace ns_PlayerCharacter_FreeTintingData {
 // PlayerCharacter_FreeTintingData: passes the call on to the object held at +0xD00.
 // src: reasoned (name unknown)
@@ -22391,7 +22391,7 @@ void PlayerCharacter::PlayerCharacter_FreeTintingData()
 }
 }   // namespace ns_PlayerCharacter_FreeTintingData
 
-// @f4 0x140eb8ac0
+// @f4 0x140eb8ac0  game/ai/PlayerCharacter.cpp:16725
 namespace ns_PlayerCharacter_SetTintingData {
 
 namespace BGSCharacterTint
@@ -22459,7 +22459,7 @@ void PlayerCharacter::SetTintingData(unsigned short ausID, float afValue, unsign
 }
 }   // namespace ns_PlayerCharacter_SetTintingData
 
-// @f4 0x140eb8b40
+// @f4 0x140eb8b40  game/ai/PlayerCharacter.cpp:15023
 namespace ns_PlayerCharacter_RefreshMagicForUI {
 // The process-wide manager pointer.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -22502,7 +22502,7 @@ void PlayerCharacter::RefreshMagicForUI()
 }
 }   // namespace ns_PlayerCharacter_RefreshMagicForUI
 
-// @f4 0x140eb8ba0
+// @f4 0x140eb8ba0  game/ai/PlayerCharacter.cpp:6611
 namespace ns_PlayerCharacter_SetPerkCount {
 class PlayerCharacter;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
@@ -22524,7 +22524,7 @@ extern "C" void PlayerCharacter_SetPerkCount(PlayerCharacter* self, uint8_t valu
 }
 }   // namespace ns_PlayerCharacter_SetPerkCount
 
-// @f4 0x140eb8c00
+// @f4 0x140eb8c00  game/ai/PlayerCharacter.cpp:16736
 namespace ns_PlayerCharacter_GetChallengeTestInfo {
 struct Form;
 Form* TESForm_GetFormByNumericID(uint32_t formId);
@@ -22543,7 +22543,7 @@ Form* PlayerCharacter::PlayerCharacter_GetChallengeTestInfo() const
 }
 }   // namespace ns_PlayerCharacter_GetChallengeTestInfo
 
-// @f4 0x140eb8c20
+// @f4 0x140eb8c20  game/ai/PlayerCharacter.cpp:16747
 namespace ns_PlayerCharacter_SetChallengeTestInfo {
 struct TESTopicInfo;
 struct PlayerCharacter;
@@ -22577,7 +22577,7 @@ void PlayerCharacter::SetChallengeTestInfo(TESTopicInfo* apInfo)
 }
 }   // namespace ns_PlayerCharacter_SetChallengeTestInfo
 
-// @f4 0x140eb8df0
+// @f4 0x140eb8df0  game/ai/PlayerCharacter.cpp:15243
 namespace ns_PlayerCharacter_CanSaveOnPause {
 // The float getter.  src: traced callee
 extern "C" float Actor_GetHealthPercentage(void* p);
@@ -22612,7 +22612,7 @@ bool PlayerCharacter::CanSaveOnPause()
 }
 }   // namespace ns_PlayerCharacter_CanSaveOnPause
 
-// @f4 0x140eb8e40
+// @f4 0x140eb8e40  game/ai/PlayerCharacter.cpp:15335
 namespace ns_PlayerCharacter_StartPowerAttackCoolDown {
 // Starts the power attack cooldown: the timer takes the cooldown setting's value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -22639,7 +22639,7 @@ void PlayerCharacter::StartPowerAttackCoolDown()
 }
 }   // namespace ns_PlayerCharacter_StartPowerAttackCoolDown
 
-// @f4 0x140eb8e60
+// @f4 0x140eb8e60  game/ai/PlayerCharacter.cpp:15342
 namespace ns_PlayerCharacter_IsPowerAttackCoolingDown {
 // Whether the power attack is cooling down: its timer is above zero.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -22664,7 +22664,7 @@ bool PlayerCharacter::IsPowerAttackCoolingDown() const
 }
 }   // namespace ns_PlayerCharacter_IsPowerAttackCoolingDown
 
-// @f4 0x140eb8e80
+// @f4 0x140eb8e80  game/ai/PlayerCharacter.cpp:15355
 namespace ns_PlayerCharacter_AddWornItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -22729,7 +22729,7 @@ bool PlayerCharacter_AddWornItem(PlayerCharacter* player, PlayerItemForm* apObje
 }
 }   // namespace ns_PlayerCharacter_AddWornItem
 
-// @f4 0x140eb8f40
+// @f4 0x140eb8f40  game/ai/PlayerCharacter.cpp:15365
 namespace ns_PlayerCharacter_WornArmorChanged {
 // Worn armor changed: when the player has an inventory list, its cached weight is marked for recount and the change is handled as on any reference.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -22772,7 +22772,7 @@ void PlayerCharacter::WornArmorChanged()
 }
 }   // namespace ns_PlayerCharacter_WornArmorChanged
 
-// @f4 0x140eb8f80
+// @f4 0x140eb8f80  game/ai/PlayerCharacter.cpp:13086
 namespace ns_PlayerCharacter_ClearPrison {
 class PlayerCharacter;
 
@@ -23123,7 +23123,7 @@ void PlayerCharacter::ClearPrison()
 }
 }   // namespace ns_PlayerCharacter_ClearPrison
 
-// @f4 0x140eb8ff0
+// @f4 0x140eb8ff0  game/ai/PlayerCharacter.cpp:15433
 namespace ns_PlayerCharacter_GetAllowPromoteToPersistent {
 class PlayerCharacter;
 
@@ -23134,14 +23134,14 @@ bool PlayerCharacter_GetAllowPromoteToPersistent(const PlayerCharacter* object)
 }
 }   // namespace ns_PlayerCharacter_GetAllowPromoteToPersistent
 
-// @f4 0x140eb9000
+// @f4 0x140eb9000  game/ai/PlayerCharacter.cpp:15438
 void PlayerCharacter_ToggleControllerSprint(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe00);
     *reinterpret_cast<uint8_t*>(self + 0xe00) = (((((~(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1)))) >> 3)) << 3) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1))) & 8) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1)));
 }
 
-// @f4 0x140eb9030
+// @f4 0x140eb9030  game/ai/PlayerCharacter.cpp:15446
 namespace ns_PlayerCharacter_UpdateHighSpeedLoadingFlag {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESObjectCELL {
@@ -23256,7 +23256,7 @@ void PlayerCharacter::UpdateHighSpeedLoadingFlag() {
 }
 }   // namespace ns_PlayerCharacter_UpdateHighSpeedLoadingFlag
 
-// @f4 0x140eb9380
+// @f4 0x140eb9380  game/ai/PlayerCharacter.cpp:15917
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 uint64_t PlayerCharacter_ShowPipboyLight(uint64_t, bool, uint32_t);
 uint64_t BSInputDeviceManager_SetInputDeviceLightState(uint64_t, uint32_t, bool);
@@ -23276,7 +23276,7 @@ uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
     return BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
 }
 
-// @f4 0x140eb93f0
+// @f4 0x140eb93f0  game/ai/PlayerCharacter.cpp:15926
 namespace ns_PlayerCharacter_IsPipboyLightOn {
 class BSLight;
 struct PlayerCharacter {
@@ -23288,7 +23288,7 @@ struct PlayerCharacter {
 bool PlayerCharacter::IsPipboyLightOn() { return spPipboyLight != 0; }
 }   // namespace ns_PlayerCharacter_IsPipboyLightOn
 
-// @f4 0x140eb98b0
+// @f4 0x140eb98b0  game/ai/PlayerCharacter.cpp:16185
 namespace ns_PlayerCharacter_UpdatePipboyRadNeedle {
 struct Container;
 
@@ -23527,7 +23527,7 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
 }
 }   // namespace ns_PlayerCharacter_UpdatePipboyRadNeedle
 
-// @f4 0x140eb99b0
+// @f4 0x140eb99b0  game/ai/PlayerCharacter.cpp:10853
 struct PlayerCharacter_QHoloTapeScene_Object;
 #ifdef __clang__
 void* BGSNote_GetNoteScene(PlayerCharacter_QHoloTapeScene_Object* object)
@@ -23559,7 +23559,7 @@ uint32_t PlayerCharacter_QHoloTapeScene_Owner::PlayerCharacter_QHoloTapeScene() 
     return object ? BGSNote_GetNoteScene(object) : 0;
 }
 
-// @f4 0x140eb99d0
+// @f4 0x140eb99d0  game/ai/PlayerCharacter.cpp:16205
 namespace ns_PlayerCharacter_IsHolotapePlaying {
 // src: PC_PDB_2019 0x140eb99d0
 
@@ -23598,7 +23598,7 @@ bool PlayerCharacter::IsHolotapePlaying(BGSNote* apHolotape) const
 }
 }   // namespace ns_PlayerCharacter_IsHolotapePlaying
 
-// @f4 0x140eb9a30
+// @f4 0x140eb9a30  game/ai/PlayerCharacter.cpp:16255
 namespace ns_PlayerCharacter_PlayHolotape {
 // src: PC_PDB_2019 0x140eb9a30
 
@@ -23715,7 +23715,7 @@ notify:
 }
 }   // namespace ns_PlayerCharacter_PlayHolotape
 
-// @f4 0x140eb9b50
+// @f4 0x140eb9b50  game/ai/PlayerCharacter.cpp:16289
 namespace ns_PlayerCharacter_PauseHolotape {
 class BGSScene {
 public:
@@ -23822,7 +23822,7 @@ bool PlayerCharacter::PauseHolotape(BGSNote* note) {
 }
 }   // namespace ns_PlayerCharacter_PauseHolotape
 
-// @f4 0x140eb9cd0
+// @f4 0x140eb9cd0  game/ai/PlayerCharacter.cpp:16321
 namespace ns_PlayerCharacter_StopHolotape {
 void BSSoundHandle_Stop(BSSoundHandle* handle);
 
@@ -23904,7 +23904,7 @@ void PlayerCharacter::StopHolotape(BGSNote* apHolotape)
 }
 }   // namespace ns_PlayerCharacter_StopHolotape
 
-// @f4 0x140eb9d90
+// @f4 0x140eb9d90  game/ai/PlayerCharacter.cpp:16237
 namespace ns_PlayerCharacter_PlayHoloTapeSound {
 class PlayerCharacter;
 struct Object;
@@ -23946,7 +23946,7 @@ void PlayerCharacter_PlayHoloTapeSound(PlayerCharacter* apArg1, bool abPlay)
 }
 }   // namespace ns_PlayerCharacter_PlayHoloTapeSound
 
-// @f4 0x140eb9e20
+// @f4 0x140eb9e20  game/ai/PlayerCharacter.cpp:16215
 namespace ns_PlayerCharacter_EnableRadio {
 extern "C" bool RadioManager_QPlayerRadioEnabled();
 extern "C" void RadioManager_EnablePlayerRadio(uint8_t flag, uint8_t value);
@@ -23973,7 +23973,7 @@ extern "C" void PlayerCharacter_EnableRadio(PlayerCharacter* self, bool abEnable
 }
 }   // namespace ns_PlayerCharacter_EnableRadio
 
-// @f4 0x140eb9e80
+// @f4 0x140eb9e80  game/ai/PlayerCharacter.cpp:16359
 namespace ns_PlayerCharacter_NotifyOnLoadItemsInInventory {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();       // lock
@@ -24037,7 +24037,7 @@ void PlayerCharacter::NotifyOnLoadItemsInInventory()
 }
 }   // namespace ns_PlayerCharacter_NotifyOnLoadItemsInInventory
 
-// @f4 0x140eb9f10
+// @f4 0x140eb9f10  game/ai/PlayerCharacter.cpp:16279
 namespace ns_PlayerCharacter_StartHolotapeSoundfile {
 // src: reasoned (the parts of the three inputs the effect uses)
 struct BGSSoundDescriptorForm { uint8_t unk00[0x20]; uint8_t data[0x10]; }; // data at 0x20
@@ -24069,7 +24069,7 @@ void PlayerCharacter::PlayerCharacter_StartHolotapeSoundfile(BGSSoundDescriptorF
 }
 }   // namespace ns_PlayerCharacter_StartHolotapeSoundfile
 
-// @f4 0x140eb9fc0
+// @f4 0x140eb9fc0  game/ai/PlayerCharacter.cpp:16366
 namespace ns_PlayerCharacter_SetStimpakTarget {
 struct PlayerCharacter
 {
@@ -24098,7 +24098,7 @@ extern "C" void PlayerCharacter_SetStimpakTarget(PlayerCharacter* self, ActorVal
 }
 }   // namespace ns_PlayerCharacter_SetStimpakTarget
 
-// @f4 0x140eba170
+// @f4 0x140eba170  game/ai/PlayerCharacter.cpp:16409
 namespace ns_PlayerCharacter_FinishCommandHealTarget {
 class BGSEquipSlot;
 
@@ -24224,7 +24224,7 @@ bool PlayerCharacter::FinishCommandHealTarget()
 }
 }   // namespace ns_PlayerCharacter_FinishCommandHealTarget
 
-// @f4 0x140eba2c0
+// @f4 0x140eba2c0  game/ai/PlayerCharacter.cpp:16444
 namespace ns_PlayerCharacter_IsReadyForAttach {
 // Whether the player is ready to attach: the actor's version says so and BGSAnimationSystemUtils_IsAnimationSubGraphLoaded agrees for the Pip-Boy
 // animation subgraphs.
@@ -24269,7 +24269,7 @@ bool PlayerCharacter::IsReadyForAttach(const IO_TASK_PRIORITY& arePriority) cons
 }
 }   // namespace ns_PlayerCharacter_IsReadyForAttach
 
-// @f4 0x140eba340
+// @f4 0x140eba340  game/ai/PlayerCharacter.cpp:16456
 namespace ns_PlayerCharacter_SetVATSCriticalCount {
 struct PlayerCharacter {
     char m_pad[0xd4c];
@@ -24280,7 +24280,7 @@ struct PlayerCharacter {
 void PlayerCharacter::SetVATSCriticalCount(unsigned int auiCriticalCount) { uiVATSCriticalCount = auiCriticalCount; }
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCount
 
-// @f4 0x140eba350
+// @f4 0x140eba350  game/ai/PlayerCharacter.cpp:16464
 extern uint8_t bBlendInFirstPersonRotation;
 
 bool Actor_IsOnMount(void* object);
@@ -24314,7 +24314,7 @@ void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(FlagObject_140eba35
     object->unkd54 = 0;
 }
 
-// @f4 0x140eba3c0
+// @f4 0x140eba3c0  game/ai/PlayerCharacter.cpp:5181
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_GetVoiceFollowNode {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -24702,7 +24702,7 @@ NiAVObject* PlayerCharacter::GetVoiceFollowNode()
 }   // namespace ns_PlayerCharacter_GetVoiceFollowNode
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140eba4e0
+// @f4 0x140eba4e0  game/ai/PlayerCharacter.cpp:16596
 namespace ns_PlayerCharacter_IsLockedOutOfTerminal {
 extern "C" const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -24780,7 +24780,7 @@ bool PlayerCharacter::IsLockedOutOfTerminal(ObjectRefHandle ahTerminal)
 }
 }   // namespace ns_PlayerCharacter_IsLockedOutOfTerminal
 
-// @f4 0x140eba5f0
+// @f4 0x140eba5f0  game/ai/PlayerCharacter.cpp:16632
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_CalculateLOSLocation {
@@ -25164,7 +25164,7 @@ NiPoint3 PlayerCharacter::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) co
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140eba890
+// @f4 0x140eba890  game/ai/PlayerCharacter.cpp:16758
 namespace ns_PlayerCharacter_SetOnElevator {
 class PlayerCharacter;
 extern void *BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -25178,7 +25178,7 @@ void PlayerCharacter_SetOnElevator(void *object, bool abFlag) {
 }
 }   // namespace ns_PlayerCharacter_SetOnElevator
 
-// @f4 0x140eba8c0
+// @f4 0x140eba8c0  game/ai/PlayerCharacter.cpp:14409
 namespace ns_PlayerCharacter_UpdateLoadedAmmoRefCount {
 class BSReadWriteLock {
 public:
@@ -25344,7 +25344,7 @@ void PlayerCharacter::UpdateLoadedAmmoRefCount() {
 }
 }   // namespace ns_PlayerCharacter_UpdateLoadedAmmoRefCount
 
-// @f4 0x140ebaca0
+// @f4 0x140ebaca0  game/ai/PlayerCharacter.cpp:16697
 namespace ns_PlayerCharacter_RemovePlayerLight {
 class NiRefObject {
 public:
@@ -25414,7 +25414,7 @@ void PlayerCharacter::RemovePlayerLight(const NiPointer<NiLight>& aspLight, bool
 }
 }   // namespace ns_PlayerCharacter_RemovePlayerLight
 
-// @f4 0x140ebad30
+// @f4 0x140ebad30  game/ai/PlayerCharacter.cpp:16703
 namespace ns_PlayerCharacter_RemovePlayerLights {
 struct PlayerCharacter;
 struct Object2;
@@ -25486,7 +25486,7 @@ void PlayerCharacter::RemovePlayerLights()
 }
 }   // namespace ns_PlayerCharacter_RemovePlayerLights
 
-// @f4 0x140ebae90
+// @f4 0x140ebae90  game/ai/PlayerCharacter.cpp:17485
 void SpellExpiredFeedback_Request();
 
 void PlayerCharacter_RequestSpellExpiredFeedback(void)
@@ -25495,7 +25495,7 @@ void PlayerCharacter_RequestSpellExpiredFeedback(void)
     return;
 }
 
-// @f4 0x140ebaea0
+// @f4 0x140ebaea0  game/ai/PlayerCharacter.cpp:17491
 extern uint8_t SpellExpiredFeedback_RWLock[];   // handled first and last
 extern uint8_t SpellExpiredFeedback_DataA[];   // the list taken from
 
@@ -25515,7 +25515,7 @@ void PlayerCharacter_ProcessSpellExpiredFeedback()
     BSReadWriteLock_UnlockWrite(SpellExpiredFeedback_RWLock);
 }
 
-// @f4 0x140ebaee0
+// @f4 0x140ebaee0  game/ai/PlayerCharacter.cpp:6663
 #pragma push_macro("V1")
 #pragma push_macro("V10")
 namespace ns_PlayerCharacter_KillImpl {
@@ -25638,7 +25638,7 @@ void PlayerCharacter::KillImpl(Actor *apAttacker, float afDamage, bool abSendEve
 #pragma pop_macro("V1")
 #pragma pop_macro("V10")
 
-// @f4 0x140ebb050
+// @f4 0x140ebb050  game/ai/PlayerCharacter.cpp:12407
 namespace ns_PlayerCharacter_DoReparentWeapon {
 // src: RTTI (PlayerCharacter, virtual slot 280). Runs Actor_ReparentWeaponHelper for each hand: once with the slot-161 lookup for
 // the right hand (false), once for the left (true), passing the caller's arguments through. Real name unknown.
@@ -25823,7 +25823,7 @@ void PlayerCharacter::DoReparentWeapon(void* apWeapon, BGSEquipIndex aEquipIndex
 }
 }   // namespace ns_PlayerCharacter_DoReparentWeapon
 
-// @f4 0x140ebb7a0
+// @f4 0x140ebb7a0  game/ai/PlayerCharacter.cpp:10815
 namespace ns_PlayerCharacter_CreateMovementController {
 class PlayerCharacter;
 extern "C" void Actor_CreateMovementController(void* self);
@@ -25852,7 +25852,7 @@ extern "C" void PlayerCharacter_CreateMovementController(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_CreateMovementController
 
-// @f4 0x140ebb820
+// @f4 0x140ebb820  game/ai/PlayerCharacter.cpp:10832
 namespace ns_PlayerCharacter_UpdateMotionDrivenState {
 struct Object;
 
@@ -25895,7 +25895,7 @@ void PlayerCharacter_UpdateMotionDrivenState(Object* actor)
 }
 }   // namespace ns_PlayerCharacter_UpdateMotionDrivenState
 
-// @f4 0x140ebc080
+// @f4 0x140ebc080  game/ai/PlayerCharacter.cpp:12514
 namespace ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent {
 // A form reference: the form pointer and whether the reference is transient.
 struct MenuOpenCloseEvent {
@@ -25955,7 +25955,7 @@ int PlayerCharacter_ProcessEvent_MenuOpenCloseEvent(PlayerCharacter* self, MenuO
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140ebc130
+// @f4 0x140ebc130  game/ai/PlayerCharacter.cpp:15263
 namespace ns_PlayerCharacter_ProcessEvent_MenuModeChangeEvent {
 extern "C" void Actor_ClearCachedActorValues(void* self, uint32_t value);
 extern "C" uint32_t iDeferredHitEffectCount;
@@ -25977,7 +25977,7 @@ extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, 
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_MenuModeChangeEvent
 
-// @f4 0x140ebc550
+// @f4 0x140ebc550  game/ai/PlayerCharacter.cpp:12748
 uint64_t Actor_ForceUpdateCachedMovementType(uint64_t);
 
 uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_t arEvent)
@@ -25994,7 +25994,7 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     return 0;
 }
 
-// @f4 0x140ebc580
+// @f4 0x140ebc580  game/ai/PlayerCharacter.cpp:15282
 namespace ns_PlayerCharacter_ProcessEvent_PerkValueEvents {
 extern "C" void* pPlayer_2;
 extern "C" void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* param, float* out);
@@ -26010,7 +26010,7 @@ extern "C" int32_t PlayerCharacter_ProcessEvent_PerkValueEvents(uint8_t* self)
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_PerkValueEvents
 
-// @f4 0x140ebc5d0
+// @f4 0x140ebc5d0  game/ai/PlayerCharacter.cpp:15298
 namespace ns_PlayerCharacter_ProcessEvent_BGSInventoryListEvent {
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class TBO_InstanceData {
@@ -26073,7 +26073,7 @@ int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_BGSInventoryListEvent
 
-// @f4 0x140ebc6a0
+// @f4 0x140ebc6a0  game/ai/PlayerCharacter.cpp:13827
 // Three floats copied as a block.
 struct PlayerCharacter_DoGetEulerAngles_Point
 {
@@ -26109,7 +26109,7 @@ void PlayerCharacter_DoGetEulerAngles_Inner::PlayerCharacter_DoGetEulerAngles(Pl
     result->point.z = z;
 }
 
-// @f4 0x140ebd140
+// @f4 0x140ebd140  game/ai/PlayerCharacter.cpp:2316
 namespace ns_PlayerCharacter_PositionPlayerExterior {
 class BGSLocation {
 public:
@@ -26199,7 +26199,7 @@ void PlayerCharacter::PositionPlayerExterior(const NiPoint3& aPos, const NiPoint
 }
 }   // namespace ns_PlayerCharacter_PositionPlayerExterior
 
-// @f4 0x140ebdd20
+// @f4 0x140ebdd20  game/ai/PlayerCharacter.cpp:12330
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_AIControlledActivate {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -26473,7 +26473,7 @@ bool PlayerCharacter::AIControlledActivate() throw()
 }   // namespace ns_PlayerCharacter_AIControlledActivate
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140ebe2a0
+// @f4 0x140ebe2a0  game/ai/PlayerCharacter.cpp:3611
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_PreloadLinkedAreas {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -26648,7 +26648,7 @@ void PlayerCharacter::PreloadLinkedAreas() throw() {
 }   // namespace ns_PlayerCharacter_PreloadLinkedAreas
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140ebf3f0
+// @f4 0x140ebf3f0  game/ai/PlayerCharacter.cpp:5450
 namespace ns_PlayerCharacter_SetWeaponMagicDrawn {
 // src: modding community (ObjectRefHandle: a 32-bit handle, returned through the caller's buffer)
 struct PlayerSlotHandle {

@@ -3,17 +3,17 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df1e80
+// @f4 0x141df1e80  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:73
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpDeformableFixedConstraintDataAtoms() {
 }
 
-// @f4 0x141df1e90
+// @f4 0x141df1e90  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:79
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpDeformableFixedConstraintDataAtoms() {
 }
 
-// @f4 0x141df1ea0
+// @f4 0x141df1ea0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:127
 namespace ns_finishLoadedObjecthkpDeformableFixedConstraintData {
 extern uint8_t hkpDeformableFixedConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
@@ -28,7 +28,7 @@ void finishLoadedObjecthkpDeformableFixedConstraintData(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkpDeformableFixedConstraintData
 
-// @f4 0x141df1ed0
+// @f4 0x141df1ed0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -45,7 +45,7 @@ void cleanupLoadedObjecthkpDeformableFixedConstraintData(hkpDeformableFixedConst
 }
 }   // namespace ns_cleanupLoadedObjecthkpDeformableFixedConstraintData
 
-// @f4 0x141df1ee0
+// @f4 0x141df1ee0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:137
 namespace ns_getVtablehkpDeformableFixedConstraintData {
 // src: PC_PDB_2019 0x141df1ee0
 
@@ -65,7 +65,7 @@ void* getVtablehkpDeformableFixedConstraintData()
 }
 }   // namespace ns_getVtablehkpDeformableFixedConstraintData
 
-// @f4 0x141df1f30
+// @f4 0x141df1f30  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.h:71
 namespace ns_hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag {
 struct hkpDeformableFixedConstraintData;
 
@@ -85,7 +85,7 @@ void* hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag(hkpDeformab
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142b080d0
+// @f4 0x142b080d0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:63
 extern unsigned char hkpDeformableFixedConstraintData_AtomsClass_Members[];
 extern unsigned char hkpDeformableFixedConstraintDataAtomsClass[];
 
@@ -96,7 +96,7 @@ void init_hkpDeformableFixedConstraintDataAtomsClass()
     hkClass_ctor(hkpDeformableFixedConstraintDataAtomsClass, "hkpDeformableFixedConstraintDataAtoms", 0, 336, 0, 0, 0, 0, hkpDeformableFixedConstraintData_AtomsClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08130
+// @f4 0x142b08130  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:117
 namespace ns_init_hkpDeformableFixedConstraintDataClass {
 // Builds the static hkClass descriptor for hkpDeformableFixedConstraintData: the
 // hkClass named by the string below, derived from hkpConstraintData, 0x170 bytes
@@ -126,7 +126,7 @@ void hkpDeformableFixedConstraintData_RegisterClass()
 }
 }   // namespace ns_init_hkpDeformableFixedConstraintDataClass
 
-// @f4 0x142b081a0
+// @f4 0x142b081a0  Havok/physics/constraint/classes/reflections/hkpDeformableFixedConstraintDataReflection.cpp:159
 extern const char* hkpDeformableFixedConstraintDataTypeInfo;
 extern const char* hkpDeformableFixedConstraintDataTypeInfo_m_scopedName;
 extern void* hkpDeformableFixedConstraintDataTypeInfo_m_finishLoadedObjectFunction;

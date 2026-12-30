@@ -17,7 +17,7 @@
 #include "shared/NiBinaryStream.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x141b27a00
+// @f4 0x141b27a00  bsdevices/ControlMap.cpp:288
 namespace ns_ControlMap_SwitchGamepadBindings {
 class NiBinaryStream {
 public:
@@ -134,7 +134,7 @@ void ControlMap::SwitchGamepadBindings(PC_GAMEPAD_TYPE aGamePadToUse) {
 }
 }   // namespace ns_ControlMap_SwitchGamepadBindings
 
-// @f4 0x141b27e60
+// @f4 0x141b27e60  bsdevices/ControlMap.cpp:453
 namespace ns_ControlMap_SaveRemappings {
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* lpFileName);
 
@@ -247,7 +247,7 @@ void ControlMap::SaveRemappings()
 }
 }   // namespace ns_ControlMap_SaveRemappings
 
-// @f4 0x141b282d0
+// @f4 0x141b282d0  bsdevices/ControlMap.cpp:727
 namespace ns_ControlMap_MapToUserEvent {
 class BSFixedString {
 public:
@@ -438,7 +438,7 @@ void ControlMap::MapToUserEvent(InputEvent* apEvent)
 }
 }   // namespace ns_ControlMap_MapToUserEvent
 
-// @f4 0x141b28690
+// @f4 0x141b28690  bsdevices/ControlMap.cpp:832
 namespace ns_ControlMap_PopInputContext {
 namespace UserEvents {
 enum INPUT_CONTEXT_ID : int;
@@ -532,7 +532,7 @@ bool ControlMap::PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext)
 }
 }   // namespace ns_ControlMap_PopInputContext
 
-// @f4 0x141b29e90
+// @f4 0x141b29e90  bsdevices/ControlMap.cpp:672
 namespace ns_ControlMap_DoRemapButton {
 class BSFixedString {
 public:
@@ -722,7 +722,7 @@ bool ControlMap::DoRemapButton(const BSFixedString& aEventID, INPUT_DEVICE aeDev
 }
 }   // namespace ns_ControlMap_DoRemapButton
 
-// @f4 0x141b2a1d0
+// @f4 0x141b2a1d0  bsdevices/ControlMap.cpp:97
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ControlMap_DoLoadControlMapFile {
@@ -1044,7 +1044,7 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141b2a920
+// @f4 0x141b2a920  bscore/BSTArray.inl:1352
 
 struct NamedSetting {
     BSFixedString name;

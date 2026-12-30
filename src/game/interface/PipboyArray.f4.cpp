@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 
-// @f4 0x140c04160
+// @f4 0x140c04160  game/interface/PipboyArray.cpp:26
 namespace ns_PipboyArray_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -60,7 +60,7 @@ PipboyArray::PipboyArray(PipboyValue* apParent)
 
 }   // namespace ns_PipboyArray_ctor
 
-// @f4 0x140c041d0
+// @f4 0x140c041d0  game/interface/PipboyArray.cpp:30
 namespace ns_PipboyArray_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);

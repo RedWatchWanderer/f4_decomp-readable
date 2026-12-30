@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de1c00
+// @f4 0x141de1c00  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbDockingGeneratorInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbDockingGeneratorInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbDockingGeneratorInternalState
 
-// @f4 0x141de1c20
+// @f4 0x141de1c20  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbDockingGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbDockingGeneratorInternalState(hkbDockingGeneratorInte
 }
 }   // namespace ns_cleanupLoadedObjecthkbDockingGeneratorInternalState
 
-// @f4 0x141de1c30
+// @f4 0x141de1c30  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:79
 extern unsigned char hkbDockingGeneratorInternalState_vftable[];
 
 void* getVtablehkbDockingGeneratorInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbDockingGeneratorInternalState()
     return hkbDockingGeneratorInternalState_vftable;
 }
 
-// @f4 0x141de1c40
+// @f4 0x141de1c40  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:29
 namespace ns_hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbDockingGeneratorInternalState;
 
@@ -82,7 +82,7 @@ void* hkbDockingGeneratorInternalState_dtor(hkbDockingGeneratorInternalState* ap
 }
 }   // namespace ns_hkbDockingGeneratorInternalState_dtor
 
-// @f4 0x141de1c60
+// @f4 0x141de1c60  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:24
 class hkbDockingGeneratorInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbDockingGeneratorInternalState::operator new(unsigned __int64, void * a
     return arg1;
 }
 
-// @f4 0x141de1c70
+// @f4 0x141de1c70  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:24
 namespace ns_hkbDockingGeneratorInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -139,7 +139,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbDockingGeneratorInternalState_scalar_deleting_dtor
 
-// @f4 0x142afb5c0
+// @f4 0x142afb5c0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:59
 extern "C" {
 extern char hkbDockingGeneratorInternalStateClass_Members;
 extern char hkReferencedObjectClass_2;
@@ -160,7 +160,7 @@ void registerHkbDockingGeneratorInternalState()
                   nullptr, 0, nullptr, 0, &hkbDockingGeneratorInternalStateClass_Members, 4, nullptr, nullptr, 0, 0);
 }
 
-// @f4 0x142afb630
+// @f4 0x142afb630  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorInternalStateReflection.cpp:101
 namespace ns_init_hkbDockingGeneratorInternalStateTypeInfo {
 extern const char* hkbDockingGeneratorInternalStateTypeInfo;
 extern const char* hkbDockingGeneratorInternalStateTypeInfo_m_scopedName;

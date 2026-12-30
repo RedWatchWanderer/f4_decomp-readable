@@ -7,7 +7,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x141f70e50
+// @f4 0x141f70e50  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:32
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpCogWheelConstraintData_setInWorldSpace {
 // src: Havok 2013.2 hkpCogWheelConstraintData.cpp:29 (body); PC_PDB_2019 0x141f70e50 (layouts); Havok 2014.1.0 hkVector4f.inl/hkVector4Util.inl (inlines, in prelude)
@@ -104,7 +104,7 @@ void hkpCogWheelConstraintData::setInWorldSpace(hkTransformf const & bodyATransf
 }   // namespace ns_hkpCogWheelConstraintData_setInWorldSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f71270
+// @f4 0x141f71270  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -167,14 +167,14 @@ void hkpCogWheelConstraintData::setInBodySpace(hkVector4f const & rotationPivotA
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f714b0
+// @f4 0x141f714b0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:116
 namespace ns_hkpCogWheelConstraintData_getType {
 class hkpCogWheelConstraintData { public: virtual int getType() const; };
 // src: PC_PDB_2019 0x141f714b0
 int hkpCogWheelConstraintData::getType() const { return 22; }
 }   // namespace ns_hkpCogWheelConstraintData_getType
 
-// @f4 0x141f714c0
+// @f4 0x141f714c0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:108
 namespace ns_hkpCogWheelConstraintData_isValid {
 // src: PC_PDB_2019 0x141f714c0
 // hkpCogWheelConstraintData::isValid() const -- validates both rotations and
@@ -209,7 +209,7 @@ hkBool hkpCogWheelConstraintData::isValid() const
 }
 }   // namespace ns_hkpCogWheelConstraintData_isValid
 
-// @f4 0x141f715b0
+// @f4 0x141f715b0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:121
 namespace ns_hkpCogWheelConstraintData_getConstraintInfo {
 struct hkpCogWheelConstraintData;
 
@@ -227,7 +227,7 @@ void hkpCogWheelConstraintData_getConstraintInfo(hkpCogWheelConstraintData* apAr
 }
 }   // namespace ns_hkpCogWheelConstraintData_getConstraintInfo
 
-// @f4 0x141f715d0
+// @f4 0x141f715d0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.cpp:126
 namespace ns_hkpCogWheelConstraintData_getRuntimeInfo {
 class hkpCogWheelConstraintData;
 struct RuntimeInfo;
@@ -246,7 +246,7 @@ void hkpCogWheelConstraintData_getRuntimeInfo(const hkpCogWheelConstraintData* a
 }
 }   // namespace ns_hkpCogWheelConstraintData_getRuntimeInfo
 
-// @f4 0x141f715e0
+// @f4 0x141f715e0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.h:61
 namespace ns_hkpCogWheelConstraintData_Atoms_ctor {
 struct Atoms
 {
@@ -264,7 +264,7 @@ Atoms* hkpCogWheelConstraintData_Atoms_ctor(Atoms* apThis)
 }
 }   // namespace ns_hkpCogWheelConstraintData_Atoms_ctor
 
-// @f4 0x141f71600
+// @f4 0x141f71600  Havok/physics/constraint/atom/hkpConstraintAtom.h:1308
 namespace ns_hkpCogWheelConstraintAtom_ctor {
 struct hkpCogWheelConstraintAtom
 {
@@ -279,14 +279,14 @@ hkpCogWheelConstraintAtom* hkpCogWheelConstraintAtom_ctor(hkpCogWheelConstraintA
 }
 }   // namespace ns_hkpCogWheelConstraintAtom_ctor
 
-// @f4 0x141f71610
+// @f4 0x141f71610  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.h:66
 // Returns its argument unchanged.
 void* hkpCogWheelConstraintData_Atoms_getAtoms(void* object)
 {
     return object;
 }
 
-// @f4 0x141f71620
+// @f4 0x141f71620  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.h:69
 // src: reasoned - constant getter
 int hkpCogWheelConstraintData_Atoms_getSizeOfAllAtoms()
 {

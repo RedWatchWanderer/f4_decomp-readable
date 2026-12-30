@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x14287e860
+// @f4 0x14287e860  bsshader/BSBatchRenderer.cpp:249
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

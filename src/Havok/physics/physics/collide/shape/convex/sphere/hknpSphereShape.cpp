@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141578260
+// @f4 0x141578260  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.cpp:33
 namespace ns_hknpSphereShape_createSphereShape {
 
 // src: reasoned names for the size and byte offset of the inline vertices
@@ -102,7 +102,7 @@ hknpSphereShape* hknpSphereShape::createSphereShape(const hkVector4f& center, fl
 }
 }   // namespace ns_hknpSphereShape_createSphereShape
 
-// @f4 0x141578360
+// @f4 0x141578360  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.cpp:24
 namespace ns_hknpSphereShape_ctor {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -141,13 +141,13 @@ hknpSphereShape hknpSphereShape_ctor(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpSphereShape_ctor
 
-// @f4 0x1415783a0
+// @f4 0x1415783a0  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.cpp:43
 float hknpSphereShape_calcMinAngleBetweenFaces()
 {
     return 3.1415927f;
 }
 
-// @f4 0x1415783b0
+// @f4 0x1415783b0  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.cpp:48
 namespace ns_hknpSphereShape_buildMassProperties {
 struct hknpSphereShape {
     uint8_t unk00[0x14];
@@ -171,7 +171,7 @@ void hknpSphereShape_buildMassProperties(hknpSphereShape* self, void* massConfig
 }
 }   // namespace ns_hknpSphereShape_buildMassProperties
 
-// @f4 0x141578640
+// @f4 0x141578640  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkVector4f_reserve {
 struct hkResult {
     int m_enum;
@@ -205,7 +205,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkVector4f_reserve
 
-// @f4 0x141578690
+// @f4 0x141578690  Havok/physics/physics/collide/shape/convex/hknpConvexShape.inl:26
 namespace ns_hknpConvexShape_allocateConvexShape {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -235,7 +235,7 @@ void* hknpConvexShape_allocateConvexShape(int numVertices, int sizeOfBaseClass, 
 }
 }   // namespace ns_hknpConvexShape_allocateConvexShape
 
-// @f4 0x141578730
+// @f4 0x141578730  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_reserve {
 
 struct hkResult

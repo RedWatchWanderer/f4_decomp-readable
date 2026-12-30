@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x142121470
+// @f4 0x142121470  Scaleform/kernel/sf_radixtree.h:66
 namespace ns_Scaleform_RadixTree_ctor_DualTNode_AllocLite_AddrAccessor {
 struct Object;
 
@@ -21,7 +21,7 @@ Object* Scaleform_RadixTree_ctor_DualTNode_AllocLite_AddrAccessor(Object* apArg1
 }
 }   // namespace ns_Scaleform_RadixTree_ctor_DualTNode_AllocLite_AddrAccessor
 
-// @f4 0x142121480
+// @f4 0x142121480  Scaleform/kernel/sf_radixtree.h:66
 namespace ns_Scaleform_RadixTree_ctor_DualTNode_AllocLite_SizeAccessor {
 struct Object;
 
@@ -55,7 +55,7 @@ Object* Scaleform_RadixTreeMulti_ctor_HeapPT(Object* apArg1)
 }
 }   // namespace ns_Scaleform_RadixTreeMulti_ctor_HeapPT
 
-// @f4 0x1421214a0
+// @f4 0x1421214a0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:35
 namespace ns_Scaleform_HeapPT_AllocLite_ctor {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -95,7 +95,7 @@ AllocLite* Scaleform_HeapPT_AllocLite_ctor(AllocLite* object, uint64_t minSize)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_ctor
 
-// @f4 0x1421214f0
+// @f4 0x1421214f0  Scaleform/kernel/heappt/HeapPT_AllocLite.h:80
 namespace ns_Scaleform_HeapPT_DualTNode_AlignmentIsOK {
 namespace Scaleform {
 namespace HeapPT {
@@ -136,7 +136,7 @@ bool DualTNode::AlignmentIsOK(unsigned __int64 blocks, unsigned __int64 shift, u
 }
 }   // namespace ns_Scaleform_HeapPT_DualTNode_AlignmentIsOK
 
-// @f4 0x142121550
+// @f4 0x142121550  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:197
 namespace ns_Scaleform_HeapPT_AllocLite_Alloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocLite.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -228,7 +228,7 @@ void* AllocLite::Alloc(UPInt size, UPInt alignSize, TreeSeg** allocSeg)
 }}
 }   // namespace ns_Scaleform_HeapPT_AllocLite_Alloc
 
-// @f4 0x142121630
+// @f4 0x142121630  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:344
 namespace ns_Scaleform_HeapPT_AllocLite_Extend {
 namespace Scaleform {
 
@@ -325,7 +325,7 @@ void AllocLite::Extend(TreeSeg* seg, unsigned __int64 incSize)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_Extend
 
-// @f4 0x142121700
+// @f4 0x142121700  Scaleform/kernel/sf_radixtree.h:203
 namespace ns_Scaleform_RadixTree_FindGrEq_HeapPT_DualTNode_AllocLite_AddrAccessor {
 namespace Scaleform
 {
@@ -420,7 +420,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindGrEq_HeapPT_DualTNode_AllocLite_AddrAccessor
 
-// @f4 0x1421217b0
+// @f4 0x1421217b0  Scaleform/kernel/sf_radixtree.h:203
 namespace ns_Scaleform_RadixTree_FindGrEq_HeapPT_DualTNode_AllocLite_SizeAccessor {
 namespace Scaleform
 {
@@ -522,7 +522,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindGrEq_HeapPT_DualTNode_AllocLite_SizeAccessor
 
-// @f4 0x142121860
+// @f4 0x142121860  Scaleform/kernel/sf_radixtree.h:266
 namespace ns_Scaleform_RadixTree_FindLeEq_DualTNode {
 namespace Scaleform
 {
@@ -617,7 +617,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindLeEq_DualTNode
 
-// @f4 0x142121910
+// @f4 0x142121910  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:225
 namespace ns_Scaleform_HeapPT_AllocLite_Free {
 // src: PC_PDB_2019 0x142121910 (function name, class names, parameter names)
 // src: PDB 1.10.155 (members, layouts, methods of the stand-in types)
@@ -773,7 +773,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_Free
 
-// @f4 0x142121b40
+// @f4 0x142121b40  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:167
 namespace ns_Scaleform_HeapPT_AllocLite_InitSegment {
 namespace Scaleform
 {
@@ -809,7 +809,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_InitSegment
 
-// @f4 0x142121b60
+// @f4 0x142121b60  Scaleform/kernel/sf_radixtree.h:74
 namespace ns_Scaleform_RadixTree_Insert_AddrAccessor {
 namespace Scaleform
 {
@@ -895,7 +895,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_Insert_AddrAccessor
 
-// @f4 0x142121bc0
+// @f4 0x142121bc0  Scaleform/kernel/sf_radixtree.h:74
 namespace ns_Scaleform_RadixTree_Insert_SizeAccessor {
 namespace Scaleform
 {
@@ -981,7 +981,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_Insert_SizeAccessor
 
-// @f4 0x142121c20
+// @f4 0x142121c20  Scaleform/kernel/sf_radixtree.h:334
 namespace ns_Scaleform_RadixTreeMulti_Insert_HeapPT {
 // src: reasoned name unknown; kept as the placeholder (Scaleform::RadixTreeMulti<HeapPT::DualTNode, ...>::Insert).
 // Inserts a free-block node into the radix tree keyed by block size; equal sizes share a ring list.
@@ -1036,7 +1036,7 @@ void RadixTree::Scaleform_RadixTreeMulti_Insert(DualTNode* node)
 }
 }   // namespace ns_Scaleform_RadixTreeMulti_Insert_HeapPT
 
-// @f4 0x142121ca0
+// @f4 0x142121ca0  Scaleform/kernel/sf_radixtree.h:386
 namespace ns_Scaleform_RadixTreeMulti_PullBestGrEq_HeapPT {
 // Scaleform_RadixTreeMulti_PullBestGrEq_HeapPT: RadixTreeMulti::PullBestGrEq — pull the best node at or above a key.
 extern "C"
@@ -1072,7 +1072,7 @@ PullResult Scaleform_RadixTreeMulti_PullBestGrEq_HeapPT(void* self, unsigned __i
 }
 }   // namespace ns_Scaleform_RadixTreeMulti_PullBestGrEq_HeapPT
 
-// @f4 0x142121ce0
+// @f4 0x142121ce0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:287
 namespace ns_Scaleform_HeapPT_AllocLite_ReallocInPlace {
 // src: PC_PDB_2019 0x142121ce0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, template arguments, enum values)
@@ -1207,7 +1207,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_ReallocInPlace
 
-// @f4 0x142121e30
+// @f4 0x142121e30  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:174
 extern void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(uint64_t, uint64_t);
 extern void Scaleform_RadixTreeMulti_Remove_HeapPT(uint64_t, uint64_t);
 
@@ -1222,7 +1222,7 @@ void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t self,int64_t seg)
   return;
 }
 
-// @f4 0x142121ed0
+// @f4 0x142121ed0  Scaleform/kernel/sf_radixtree.h:157
 namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor {
 namespace Scaleform {
 template <class T> struct ListNode { T* pPrev; T* pNext; };
@@ -1297,7 +1297,7 @@ void RadixTree<DualTNode, AllocLite::AddrAccessor>::Remove(DualTNode* node) {
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor
 
-// @f4 0x142121ff0
+// @f4 0x142121ff0  Scaleform/kernel/sf_radixtree.h:157
 namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor {
 namespace Scaleform
 {
@@ -1418,7 +1418,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor
 
-// @f4 0x1421220b0
+// @f4 0x1421220b0  Scaleform/kernel/sf_radixtree.h:353
 // src: PC_PDB_2019 0x1421220b0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_RadixTree_Remove_DualTNode_AllocLite_SizeAccessor(uint8_t*, uint8_t*);
@@ -1481,7 +1481,7 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(uint8_t* self, uint8_t* node)
     }
 }
 
-// @f4 0x142122120
+// @f4 0x142122120  Scaleform/kernel/heappt/HeapPT_AllocLite.h:121
 struct SlotOwner
 {
     int unk00;
@@ -1504,7 +1504,7 @@ void Scaleform_HeapPT_AllocLite_AddrAccessor_SetChild(SlotOwner* owner, unsigned
     owner->slots[index] = value;
 }
 
-// @f4 0x142122130
+// @f4 0x142122130  Scaleform/kernel/heappt/HeapPT_AllocLite.h:105
 namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetChild {
 namespace Scaleform { namespace HeapPT {
 struct DualTNode { unsigned __int64 prefix[3]; DualTNode* children[2]; };
@@ -1514,7 +1514,7 @@ void AllocLite::SizeAccessor::SetChild(DualTNode* n, unsigned __int64 i, DualTNo
 } }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetChild
 
-// @f4 0x142122140
+// @f4 0x142122140  Scaleform/kernel/heappt/HeapPT_AllocLite.h:120
 struct Obj
 {
     char pad[40];
@@ -1526,7 +1526,7 @@ void Scaleform_HeapPT_AllocLite_AddrAccessor_SetParent(Obj* p, __int64 v)
     p->f = v;
 }
 
-// @f4 0x142122150
+// @f4 0x142122150  Scaleform/kernel/heappt/HeapPT_AllocLite.h:104
 namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetParent {
 // src: PC_PDB_2019 0x142122150
 struct DualTNode
@@ -1542,7 +1542,7 @@ void Scaleform_HeapPT_AllocLite_SizeAccessor_SetParent(DualTNode* n, DualTNode* 
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_SizeAccessor_SetParent
 
-// @f4 0x142122160
+// @f4 0x142122160  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:365
 namespace ns_Scaleform_HeapPT_AllocLite_TrimAt {
 namespace Scaleform {
 
@@ -1635,7 +1635,7 @@ bool AllocLite::TrimAt(TreeSeg* seg, unsigned char* ptrAt)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_TrimAt
 
-// @f4 0x142122230
+// @f4 0x142122230  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:413
 namespace ns_Scaleform_HeapPT_AllocLite_VisitMem {
 namespace Scaleform
 {
@@ -1725,7 +1725,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_VisitMem
 
-// @f4 0x142122270
+// @f4 0x142122270  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:461
 namespace ns_Scaleform_HeapPT_AllocLite_VisitUnused {
 // src: PC_PDB_2019 0x142122270
 //
@@ -1767,7 +1767,7 @@ void AllocLite::VisitUnused(Heap::SegVisitor* visitor, unsigned int cat) const
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_VisitUnused
 
-// @f4 0x142122450
+// @f4 0x142122450  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:72
 namespace ns_Scaleform_HeapPT_AllocLite_pullBest_2 {
 namespace Scaleform {
 
@@ -1850,7 +1850,7 @@ DualTNode* AllocLite::pullBest(unsigned __int64 blocks)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pullBest_2
 
-// @f4 0x1421224b0
+// @f4 0x1421224b0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:63
 namespace ns_Scaleform_HeapPT_AllocLite_pullNode {
 void Scaleform_RadixTreeMulti_Remove_HeapPT(void* self);
 void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(void* self, void* arg);
@@ -1889,7 +1889,7 @@ void AllocLite::pullNode(DualTNode* node)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pullNode
 
-// @f4 0x1421224f0
+// @f4 0x1421224f0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:52
 namespace ns_Scaleform_HeapPT_AllocLite_pushNode {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocLite.cpp, AllocLite::pushNode
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_RadixTree.h, RadixTree::Insert and RadixTreeMulti::Insert
@@ -2055,7 +2055,7 @@ void AllocLite::pushNode(FreeNode* node, TreeSeg* seg, UPInt blocks)
 }}
 }   // namespace ns_Scaleform_HeapPT_AllocLite_pushNode
 
-// @f4 0x142122580
+// @f4 0x142122580  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:149
 struct Context
 {
     uint64_t shift;
@@ -2098,7 +2098,7 @@ void Scaleform_HeapPT_AllocLite_splitNode(Context* context, Info* info, uintptr_
     }
 }
 
-// @f4 0x142122610
+// @f4 0x142122610  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:393
 namespace ns_Scaleform_HeapPT_AllocLite_visitTree {
 // src: PC_PDB_2019 0x142122610
 //
@@ -2180,7 +2180,7 @@ void AllocLite::visitTree(DualTNode const* root, HeapSegment* seg, MemVisitor* v
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_visitTree
 
-// @f4 0x1421226d0
+// @f4 0x1421226d0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:443
 namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedInTree {
 // src: PC_PDB_2019 0x1421226d0
 namespace Scaleform {
@@ -2251,7 +2251,7 @@ void AllocLite::visitUnusedInTree(const DualTNode* root, Heap::SegVisitor* visit
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_visitUnusedInTree
 
-// @f4 0x1421227a0
+// @f4 0x1421227a0  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:430
 struct ShiftArg {
     uint64_t shiftCount;
 };

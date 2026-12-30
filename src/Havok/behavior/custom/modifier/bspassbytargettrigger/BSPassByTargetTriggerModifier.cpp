@@ -6,7 +6,7 @@
 #include "shared/Vector4.h"
 #include "havok_base.h"
 
-// @f4 0x141f71630
+// @f4 0x141f71630  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vector4* vector)
 {
@@ -16,7 +16,7 @@ __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vecto
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141f71660
+// @f4 0x141f71660  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:30
 namespace ns_BSPassByTargetTriggerModifier_ctor {
 struct BSPassByTargetTriggerModifier;
 
@@ -59,7 +59,7 @@ void* BSPassByTargetTriggerModifier_ctor(BSPassByTargetTriggerModifier* apArg1)
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor
 
-// @f4 0x141f716c0
+// @f4 0x141f716c0  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:39
 namespace ns_BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag {
 // The modifier's virtual table.  src: reasoned name
 extern "C" char BSPassByTargetTriggerModifier_vftable[];
@@ -96,7 +96,7 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier_ctor_hkFinishLoaded
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f71700
+// @f4 0x141f71700  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:139
 class BSPassByTargetTriggerModifier;
 
 bool BSPassByTargetTriggerModifier_isValid(const BSPassByTargetTriggerModifier*)
@@ -104,7 +104,7 @@ bool BSPassByTargetTriggerModifier_isValid(const BSPassByTargetTriggerModifier*)
     return true;
 }
 
-// @f4 0x141f71710
+// @f4 0x141f71710  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:65
 namespace ns_BSPassByTargetTriggerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -124,13 +124,13 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_cloneNode
 
-// @f4 0x141f71760
+// @f4 0x141f71760  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:72
 // src: REASONED sets the field to the observed constant.
 void SetByteAtA0To1(uint8_t* fields) {
     fields[160] = 0x1;
 }
 
-// @f4 0x141f71a20
+// @f4 0x141f71a20  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:57
 namespace ns_BSPassByTargetTriggerModifier_ctor_2 {
 typedef volatile long vlong;
 typedef volatile uint16_t vu16;
@@ -273,7 +273,7 @@ void BSPassByTargetTriggerModifier_dtor(Holder* self)
 	hkbNode_dtor(self);
 }
 
-// @f4 0x141f71b90
+// @f4 0x141f71b90  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.h:25
 namespace ns_BSPassByTargetTriggerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -301,7 +301,7 @@ void* BSPassByTargetTriggerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_operator_new
 
-// @f4 0x141f71bc0
+// @f4 0x141f71bc0  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.h:25
 namespace ns_BSPassByTargetTriggerModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

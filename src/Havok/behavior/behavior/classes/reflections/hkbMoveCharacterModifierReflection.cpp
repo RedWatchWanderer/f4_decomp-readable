@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5a70
+// @f4 0x141de5a70  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:99
 namespace ns_finishLoadedObjecthkbMoveCharacterModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbMoveCharacterModifier(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbMoveCharacterModifier
 
-// @f4 0x141de5a90
+// @f4 0x141de5a90  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:105
 namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbMoveCharacterModifier(hkbMoveCharacterModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbMoveCharacterModifier
 
-// @f4 0x141de5aa0
+// @f4 0x141de5aa0  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:109
 namespace ns_getVtablehkbMoveCharacterModifier {
 // src: PC_PDB_2019 0x141de5aa0
 //
@@ -65,7 +65,7 @@ void* getVtablehkbMoveCharacterModifier()
 }
 }   // namespace ns_getVtablehkbMoveCharacterModifier
 
-// @f4 0x142afe150
+// @f4 0x142afe150  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:89
 extern unsigned char hkbMoveCharacterModifier_Members[];
 extern unsigned char hkbMoveCharacterModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -78,7 +78,7 @@ void init_hkbMoveCharacterModifierClass()
     hkClass_ctor(hkbMoveCharacterModifierClass, "hkbMoveCharacterModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbMoveCharacterModifier_Members, 2, hkbMoveCharacterModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afe1c0
+// @f4 0x142afe1c0  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierReflection.cpp:131
 // init_hkbMoveCharacterModifierTypeInfo: registers a Havok behaviour modifier type in the engine's type
 // registry.  // src: the strings "hkbMoveCharacterModifier" in the executable.
 

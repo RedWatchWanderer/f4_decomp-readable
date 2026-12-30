@@ -8,7 +8,7 @@
 #include "NiObjectNET.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141c3d5e0
+// @f4 0x141c3d5e0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:27
 class NiNode;
 class NiTimeController;
 
@@ -263,7 +263,7 @@ void NiLookAtController::Update(NiUpdateData&)
     target->m_kLocal.m_Rotate = kRot;
 }
 
-// @f4 0x142af19f0
+// @f4 0x142af19f0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLookAtController;
@@ -279,7 +279,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLookAtController()
     ISQRT_ADDITIVE_CONSTANT_NiLookAtController = result;
 }
 
-// @f4 0x142af1a10
+// @f4 0x142af1a10  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

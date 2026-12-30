@@ -11,7 +11,7 @@
 #include "shared/BSPathingSolution.h"
 #include "types/BSNavmeshEdgeLocation.h"
 
-// @f4 0x1411e3880
+// @f4 0x1411e3880  game/ai/combat/CombatPathBuilder.cpp:568
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

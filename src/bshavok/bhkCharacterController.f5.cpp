@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142af7ba0
+// @f4 0x142af7ba0  bshavok/bhkCharacterController.cpp:510
 namespace ns_init_bhkCharacterController_fCharControllerWarpDistSqr {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_bhkCharacterController_fCharControllerWarpDistSqr
 
-// @f4 0x142af7cd0
+// @f4 0x142af7cd0  bshavok/bhkCharacterController.cpp:3183
 namespace ns_init_fGoodPosCastCheckDepthS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -44,7 +44,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fGoodPosCastCheckDepthS
 
-// @f4 0x142af7d40
+// @f4 0x142af7d40  bshavok/bhkCharacterController.cpp:3182
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -63,7 +63,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fGoodPosCheckDepthS);
 }
 
-// @f4 0x142af7db0
+// @f4 0x142af7db0  bshavok/bhkCharacterController.cpp:3437
 namespace ns_init_fStepHeightModifier {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();

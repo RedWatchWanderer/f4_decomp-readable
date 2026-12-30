@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include "types/BSTableCurve.h"
 
-// @f4 0x141d09570
+// @f4 0x141d09570  bsmain/BSTableCurve.cpp:135
 
 // Rounds down to a whole number.
 inline float Floor(float afValue)

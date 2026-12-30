@@ -15,7 +15,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 
-// @f4 0x14056e290
+// @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -29,7 +29,7 @@ bool BGSNote_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_BGSNote_lambda_3917b636_operator_call
 
-// @f4 0x14056e2e0
+// @f4 0x14056e2e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNote_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -57,7 +57,7 @@ bool BGSNote_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSNote_lambda_4b841932_operator_call
 
-// @f4 0x14056e440
+// @f4 0x14056e440  shared/tesforms/character/BGSNote.cpp:76
 namespace ns_BGSNote_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void BSFixedString_dtor(void* self);
@@ -112,7 +112,7 @@ extern "C" void BGSNote_dtor(BGSNote* self)
 }
 }   // namespace ns_BGSNote_dtor
 
-// @f4 0x14056e540
+// @f4 0x14056e540  shared/tesforms/character/BGSNote.cpp:83
 namespace ns_BGSNote_InitializeData {
 // Sets a note form's data to its defaults: no sound, type 1, not read.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -145,7 +145,7 @@ void BGSNote::InitializeData()
 }
 }   // namespace ns_BGSNote_InitializeData
 
-// @f4 0x14056e9b0
+// @f4 0x14056e9b0  shared/tesforms/character/BGSNote.cpp:198
 namespace ns_BGSNote_InitItemImpl {
 // src: RTTI .?AVBGSNote@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -160,7 +160,7 @@ void BGSNote::InitItemImpl()
 }
 }   // namespace ns_BGSNote_InitItemImpl
 
-// @f4 0x14056e9c0
+// @f4 0x14056e9c0  shared/tesforms/character/BGSNote.cpp:231
 namespace ns_BGSNote_SetNoteType {
 // src: PC_PDB_2019 0x14056e9c0
 
@@ -246,7 +246,7 @@ void BGSNote::SetNoteType(NOTE_TYPE aeVal)
 }
 }   // namespace ns_BGSNote_SetNoteType
 
-// @f4 0x14056ea70
+// @f4 0x14056ea70  shared/tesforms/character/BGSNote.cpp:262
 namespace ns_BGSNote_GetNoteScene {
 class BGSScene;
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
@@ -270,7 +270,7 @@ void* BGSNote::BGSNote_GetNoteScene() const
 }
 }   // namespace ns_BGSNote_GetNoteScene
 
-// @f4 0x14056ea90
+// @f4 0x14056ea90  shared/tesforms/character/BGSNote.cpp:279
 namespace ns_BGSNote_GetNoteProgram {
 struct BGSNote;
 
@@ -306,7 +306,7 @@ void* BGSNote::GetNoteProgram()
 }
 }   // namespace ns_BGSNote_GetNoteProgram
 
-// @f4 0x14056eb10
+// @f4 0x14056eb10  shared/tesforms/character/BGSNote.cpp:297
 namespace ns_BGSNote_GetNoteTerminal {
 class BGSTerminal;
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
@@ -330,7 +330,7 @@ void* BGSNote::BGSNote_GetNoteTerminal() const
 }
 }   // namespace ns_BGSNote_GetNoteTerminal
 
-// @f4 0x14056eb30
+// @f4 0x14056eb30  shared/tesforms/character/BGSNote.cpp:314
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -383,7 +383,7 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
     return;
 }
 
-// @f4 0x14056eb60
+// @f4 0x14056eb60  shared/tesforms/character/BGSNote.cpp:331
 extern void* pPlayer_2;
 
 void PlayerCharacter_AddNote(void*);
@@ -397,7 +397,7 @@ bool BGSNote_Activate(void*, void*, void* value3)
     return false;
 }
 
-// @f4 0x14056eb90
+// @f4 0x14056eb90  shared/tesforms/character/BGSNote.cpp:345
 namespace ns_BGSNote_LoadGame {
 // Loads the note as any form; when the read change was saved, the note has been read.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -448,7 +448,7 @@ void BGSNote::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSNote_LoadGame
 
-// @f4 0x14056ebd0
+// @f4 0x14056ebd0  shared/tesforms/character/BGSNote.cpp:355
 struct UpdateContext
 {
     unsigned char state[0x44];
@@ -470,7 +470,7 @@ void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
         handler->active = false;
 }
 
-// @f4 0x14056ec10
+// @f4 0x14056ec10  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -491,7 +491,7 @@ int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x14056ec40
+// @f4 0x14056ec40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -512,7 +512,7 @@ int BGSNote_lambda_dd51502d_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x14056ec80
+// @f4 0x14056ec80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_934dd06e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -528,7 +528,7 @@ bool BGSNote_lambda_934dd06e_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_BGSNote_lambda_934dd06e_operator_call
 
-// @f4 0x14056ed00
+// @f4 0x14056ed00  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -540,7 +540,7 @@ bool BGSNote_lambda_de2156b0_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x14056ed90
+// @f4 0x14056ed90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNote_lambda_e230392e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -552,7 +552,7 @@ bool BGSNote_lambda_e230392e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSNote_lambda_e230392e_operator_call
 
-// @f4 0x14056edb0
+// @f4 0x14056edb0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -564,7 +564,7 @@ bool BGSNote_lambda_e230392e_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14056ee00
+// @f4 0x14056ee00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNote_lambda_77649cd6_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -592,7 +592,7 @@ bool BGSNote_lambda_77649cd6_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSNote_lambda_77649cd6_operator_call
 
-// @f4 0x14056ee50
+// @f4 0x14056ee50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNote_lambda_77649cd6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -612,7 +612,7 @@ bool BGSNote_lambda_77649cd6_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSNote_lambda_77649cd6_helper_func_cdecl
 
-// @f4 0x14056eed0
+// @f4 0x14056eed0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSNote_50_ctor {
 class BGSNote;
 
@@ -638,7 +638,7 @@ ConcreteFormFactory<BGSNote, 50>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSNote_50_ctor
 
-// @f4 0x14056ef40
+// @f4 0x14056ef40  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSNote_50_dtor {
 class BGSNote;
 
@@ -734,7 +734,7 @@ void* BGSNote_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x14056f120
+// @f4 0x14056f120  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSNote_50_Create {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -782,7 +782,7 @@ TESForm* BGSNoteFormFactory::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSNote_50_Create
 
-// @f4 0x14056f170
+// @f4 0x14056f170  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSNote_50_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -798,7 +798,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSNote, kNOTE>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSNote_50_GetFormID
 
-// @f4 0x14056f180
+// @f4 0x14056f180  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSNote_50_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -810,7 +810,7 @@ void* ConcreteFormFactory_BGSNote_50_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSNote_50_GetFormName
 
-// @f4 0x14056f190
+// @f4 0x14056f190  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -831,7 +831,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSNoteObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectCategory
 
-// @f4 0x14056f1a0
+// @f4 0x14056f1a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -843,7 +843,7 @@ void* ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectName
 
-// @f4 0x14056f1b0
+// @f4 0x14056f1b0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -864,7 +864,7 @@ OBJECT_TYPE GetObjectType(const BGSNoteObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_GetObjectType
 
-// @f4 0x1429d3e50
+// @f4 0x1429d3e50  bscore/bscoremath.h:47
 extern float DEG_1_BGSNote;
 extern float real_41700000;
 extern float DEG_15_BGSNote;
@@ -874,7 +874,7 @@ void init_DEG_15_BGSNote()
 	DEG_15_BGSNote = real_41700000 * DEG_1_BGSNote;
 }
 
-// @f4 0x1429d3e70
+// @f4 0x1429d3e70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSNote {
 extern float DEG_TO_RAD_BGSNote;
 extern float DEG_1_BGSNote;
@@ -885,7 +885,7 @@ void init_DEG_1_BGSNote()
 }
 }   // namespace ns_init_DEG_1_BGSNote
 
-// @f4 0x1429d3e90
+// @f4 0x1429d3e90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSNote[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -894,7 +894,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSNote()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSNote, 0);
 }
 
-// @f4 0x1429d3ea0
+// @f4 0x1429d3ea0  shared/tesforms/character/BGSNote.cpp:59
 namespace ns_init_FutureRetroHolotapes_DO {
 extern unsigned char FutureRetroHolotapes_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -908,7 +908,7 @@ void init_FutureRetroHolotapes_DO()
 }
 }   // namespace ns_init_FutureRetroHolotapes_DO
 
-// @f4 0x1429d3ee0
+// @f4 0x1429d3ee0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSNote;
 extern float fBS2HkScaleSC_BGSNote;
 
@@ -918,7 +918,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSNote()
     return 1.0f / fHk2BSScaleSC_BGSNote;
 }
 
-// @f4 0x1429d3f00
+// @f4 0x1429d3f00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote {
 extern float DEG_15_BGSNote;
 extern float fMaxAngleToConsiderForwardC_BGSNote;
@@ -929,7 +929,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSNote
 
-// @f4 0x1429d3f20
+// @f4 0x1429d3f20  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BGSNote;
 extern float fSmallAngleS_BGSNote;
 
@@ -938,7 +938,7 @@ void init_Movement_Constants_fSmallAngleS_BGSNote()
     fSmallAngleS_BGSNote = DEG_1_BGSNote;
 }
 
-// @f4 0x1429d3f40
+// @f4 0x1429d3f40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSNote {
 extern float DEG_1_BGSNote;
 extern float fSmallAngleSpeedS_BGSNote;
@@ -949,7 +949,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSNote()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSNote
 
-// @f4 0x1429d3f60
+// @f4 0x1429d3f60  shared/tesforms/character/BGSNote.cpp:63
 extern void* sNoteFactory;
 extern void* ConcreteObjectFormFactory_BGSNote_50_54_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -963,7 +963,7 @@ void init_sNoteFactory()
 	atexit_atonexit(atexit_sNoteFactory);
 }
 
-// @f4 0x1429d3f90
+// @f4 0x1429d3f90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSNote {
 extern float fBS2HkScaleSC_BGSNote;
 extern float vBS2HkScaleSC_BGSNote;
@@ -978,7 +978,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSNote()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSNote
 
-// @f4 0x1429d3fc0
+// @f4 0x1429d3fc0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSNote;
 extern float vHk2BSScaleSC_BGSNote;
 extern float vHk2BSScaleSC_m128_f32_1_BGSNote;

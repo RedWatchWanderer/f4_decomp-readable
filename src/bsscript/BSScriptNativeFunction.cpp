@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
 
-// @f4 0x14270d330
+// @f4 0x14270d330  bsscript/BSScriptNativeFunction.cpp:45
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetName {
 struct NativeFunctionBase {
     uint64_t unk00;
@@ -22,7 +22,7 @@ void* BSScript_NF_util_NativeFunctionBase_GetName(NativeFunctionBase* self) {
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetName
 
-// @f4 0x14270d340
+// @f4 0x14270d340  bsscript/BSScriptNativeFunction.cpp:49
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetObjectTypeName {
 struct NativeFunctionBase {
     uint64_t unk00;
@@ -36,7 +36,7 @@ void* BSScript_NF_util_NativeFunctionBase_GetObjectTypeName(NativeFunctionBase* 
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetObjectTypeName
 
-// @f4 0x14270d350
+// @f4 0x14270d350  bsscript/BSScriptNativeFunction.cpp:53
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetStateName {
 struct NativeFunctionBase {
     uint64_t unk00;
@@ -51,7 +51,7 @@ void* BSScript_NF_util_NativeFunctionBase_GetStateName(NativeFunctionBase* self)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetStateName
 
-// @f4 0x14270d360
+// @f4 0x14270d360  bsscript/BSScriptNativeFunction.cpp:57
 struct Object {
     char pad00[0x28];
     void* value;  // 28
@@ -64,7 +64,7 @@ void** BSScript_NF_util_NativeFunctionBase_GetReturnType(Object* object, void** 
     return result;
 }
 
-// @f4 0x14270d380
+// @f4 0x14270d380  bsscript/BSScriptNativeFunction.cpp:61
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetParamCount {
 // A record whose word-sized counter sits at offset 0x3a.
 struct NativeFunctionBase {
@@ -86,7 +86,7 @@ uint16_t BSScript_NF_util_NativeFunctionBase_GetParamCount(NativeFunctionBase* s
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetParamCount
 
-// @f4 0x14270d390
+// @f4 0x14270d390  bsscript/BSScriptNativeFunction.cpp:69
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetParam {
 struct NativeFunctionBase;
 
@@ -104,7 +104,7 @@ void BSScript_NF_util_NativeFunctionBase_GetParam(NativeFunctionBase* apArg1)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetParam
 
-// @f4 0x14270d3a0
+// @f4 0x14270d3a0  bsscript/BSScriptNativeFunction.cpp:75
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetStackFrameSize {
 // A record whose word-sized counter sits at offset 0x3a.
 struct NativeFunctionBase {
@@ -126,7 +126,7 @@ uint16_t BSScript_NF_util_NativeFunctionBase_GetStackFrameSize(NativeFunctionBas
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetStackFrameSize
 
-// @f4 0x14270d3b0
+// @f4 0x14270d3b0  bsscript/BSScriptNativeFunction.cpp:79
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsNative {
 namespace BSScript {
 namespace NF_util {
@@ -141,7 +141,7 @@ bool GetIsNative(const NativeFunctionBase*)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsNative
 
-// @f4 0x14270d3c0
+// @f4 0x14270d3c0  bsscript/BSScriptNativeFunction.cpp:83
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsStatic {
 // A record whose byte-sized flag sits at offset 0x40.
 struct NativeFunctionBase {
@@ -163,7 +163,7 @@ uint8_t BSScript_NF_util_NativeFunctionBase_GetIsStatic(NativeFunctionBase* self
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsStatic
 
-// @f4 0x14270d3d0
+// @f4 0x14270d3d0  bsscript/BSScriptNativeFunction.cpp:87
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsEmpty {
 namespace BSScript {
 namespace NF_util {
@@ -178,7 +178,7 @@ bool GetIsEmpty(const NativeFunctionBase*)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsEmpty
 
-// @f4 0x14270d3e0
+// @f4 0x14270d3e0  bsscript/BSScriptNativeFunction.cpp:91
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetFunctionType {
 namespace BSScript {
 class IFunction {
@@ -198,7 +198,7 @@ IFunction::FunctionType GetFunctionType(const NativeFunctionBase*)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetFunctionType
 
-// @f4 0x14270d3f0
+// @f4 0x14270d3f0  bsscript/BSScriptNativeFunction.cpp:95
 // Reads the 32-bit field at offset 0x44.
 // src: reasoned name (field getter)
 
@@ -207,7 +207,7 @@ uint32_t BSScript_NF_util_NativeFunctionBase_GetUserFlags(void* self)
     return *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x44);
 }
 
-// @f4 0x14270d400
+// @f4 0x14270d400  bsscript/BSScriptNativeFunction.cpp:99
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetDocString {
 struct NativeFunctionBase {
     uint64_t unk00;
@@ -227,7 +227,7 @@ void* BSScript_NF_util_NativeFunctionBase_GetDocString(NativeFunctionBase* self)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetDocString
 
-// @f4 0x14270d410
+// @f4 0x14270d410  bsscript/BSScriptNativeFunction.cpp:103
 namespace ns_BSScript_NF_util_NativeFunctionBase_InsertLocals {
 namespace BSScript {
 class StackFrame;
@@ -243,7 +243,7 @@ void InsertLocals(const NativeFunctionBase*, StackFrame&)
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_InsertLocals
 
-// @f4 0x14270d420
+// @f4 0x14270d420  bsscript/BSScriptNativeFunction.cpp:108
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetSourceFilename {
 class BSFixedString;
 
@@ -262,7 +262,7 @@ BSFixedString* NativeFunctionBase::GetSourceFile()
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetSourceFilename
 
-// @f4 0x14270d430
+// @f4 0x14270d430  bsscript/BSScriptNativeFunction.cpp:117
 // Clears the output count and answers false.
 bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, void* argument, uint32_t* count)
 {
@@ -270,7 +270,7 @@ bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, v
     return false;
 }
 
-// @f4 0x14270d530
+// @f4 0x14270d530  bsscript/BSScriptNativeFunction.cpp:138
 namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets {
 // Owner of a one-byte flag at 0x41; the class is not identified yet.
 class NativeFunctionBase {
@@ -296,7 +296,7 @@ bool NativeFunctionBase::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTask
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets
 
-// @f4 0x14270d540
+// @f4 0x14270d540  bsscript/BSScriptNativeFunction.cpp:145
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
@@ -305,7 +305,7 @@ void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, boo
     *(static_cast<char*>(self) + 0x41) = value;
 }
 
-// @f4 0x14270d970
+// @f4 0x14270d970  bsscript/BSScriptNativeFunction.cpp:165
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction {
 class BSFixedString {
 public:
@@ -380,7 +380,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction
 
-// @f4 0x14270da50
+// @f4 0x14270da50  bsscript/BSScriptNativeFunction.cpp:184
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2 {
 struct BSFixedString {
     void* pData;
@@ -456,7 +456,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2
 
-// @f4 0x14270db30
+// @f4 0x14270db30  bsscript/BSScriptNativeFunction.cpp:189
 namespace ns_BSScript_NF_util_NativeFunctionBase_InitParamNames {
 // src: PC_PDB_2019 0x14270db30 (declaration types; members are read and written at byte offsets)
 
@@ -514,7 +514,7 @@ void BSScript_NF_util_NativeFunctionBase_InitParamNames(uint8_t* self, uint32_t 
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_InitParamNames
 
-// @f4 0x14270dc70
+// @f4 0x14270dc70  bsscript/BSScriptNativeFunction.cpp:205
 namespace ns_BSScript_NF_util_NativeFunctionBase_dtor {
 void BSFixedString_dtor(void* string) throw();
 void BSScript_Internal_VDescTable_dtor(void* params) throw();
@@ -650,7 +650,7 @@ void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(NativeFunctionBas
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor
 
-// @f4 0x14270de00
+// @f4 0x14270de00  bsscript/BSScriptInternalVDescTable.h:77
 namespace ns_BSScript_Internal_VDescTable_GetParam {
 struct Element
 {
@@ -706,7 +706,7 @@ uint64_t VDescTable::GetParam(uint32_t auiParam, void* arsParamName, uint64_t* a
 }
 }   // namespace ns_BSScript_Internal_VDescTable_GetParam
 
-// @f4 0x142b47f30
+// @f4 0x142b47f30  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction {
 class BSFixedString;
 
@@ -722,7 +722,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction
 
-// @f4 0x142b47f60
+// @f4 0x142b47f60  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptNativeFunction[];
@@ -737,7 +737,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction
 
-// @f4 0x142b47f90
+// @f4 0x142b47f90  bsscript/BSScriptNativeFunction.cpp:30
 extern FixedString sNativeFilenameC;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -751,7 +751,7 @@ void init_sNativeFilenameC()
     atexit_atonexit(atexit_sNativeFilenameC);
 }
 
-// @f4 0x142b47fc0
+// @f4 0x142b47fc0  bsscript/BSScriptNativeFunction.cpp:27
 namespace ns_init_sNativeParam10NameC {
 class BSFixedString;
 
@@ -768,7 +768,7 @@ void InitializeParam10FixedString()
 }
 }   // namespace ns_init_sNativeParam10NameC
 
-// @f4 0x142b47ff0
+// @f4 0x142b47ff0  bsscript/BSScriptNativeFunction.cpp:28
 namespace ns_init_sNativeParam11NameC {
 class BSFixedString;
 
@@ -785,7 +785,7 @@ void InitializeParam11FixedString()
 }
 }   // namespace ns_init_sNativeParam11NameC
 
-// @f4 0x142b48020
+// @f4 0x142b48020  bsscript/BSScriptNativeFunction.cpp:18
 namespace ns_init_sNativeParam1NameC {
 class BSFixedString;
 
@@ -802,7 +802,7 @@ void InitializeParam1FixedString()
 }
 }   // namespace ns_init_sNativeParam1NameC
 
-// @f4 0x142b48050
+// @f4 0x142b48050  bsscript/BSScriptNativeFunction.cpp:19
 namespace ns_init_sNativeParam2NameC {
 class BSFixedString;
 
@@ -819,7 +819,7 @@ void InitializeParam2FixedString()
 }
 }   // namespace ns_init_sNativeParam2NameC
 
-// @f4 0x142b48080
+// @f4 0x142b48080  bsscript/BSScriptNativeFunction.cpp:20
 namespace ns_init_sNativeParam3NameC {
 class BSFixedString;
 
@@ -836,7 +836,7 @@ void InitializeParam3FixedString()
 }
 }   // namespace ns_init_sNativeParam3NameC
 
-// @f4 0x142b480b0
+// @f4 0x142b480b0  bsscript/BSScriptNativeFunction.cpp:21
 namespace ns_init_sNativeParam4NameC {
 class BSFixedString;
 
@@ -853,7 +853,7 @@ void InitializeParam4FixedString()
 }
 }   // namespace ns_init_sNativeParam4NameC
 
-// @f4 0x142b480e0
+// @f4 0x142b480e0  bsscript/BSScriptNativeFunction.cpp:22
 namespace ns_init_sNativeParam5NameC {
 class BSFixedString;
 
@@ -870,7 +870,7 @@ void InitializeParam5FixedString()
 }
 }   // namespace ns_init_sNativeParam5NameC
 
-// @f4 0x142b48110
+// @f4 0x142b48110  bsscript/BSScriptNativeFunction.cpp:23
 class BSFixedString;
 
 extern BSFixedString sNativeParam6NameC;
@@ -885,7 +885,7 @@ void InitializeParam6FixedString()
     atexit_atonexit(atexit_sNativeParam6NameC);
 }
 
-// @f4 0x142b48140
+// @f4 0x142b48140  bsscript/BSScriptNativeFunction.cpp:24
 namespace ns_init_sNativeParam7NameC {
 class BSFixedString;
 
@@ -902,7 +902,7 @@ void InitializeParam7FixedString()
 }
 }   // namespace ns_init_sNativeParam7NameC
 
-// @f4 0x142b48170
+// @f4 0x142b48170  bsscript/BSScriptNativeFunction.cpp:25
 namespace ns_init_sNativeParam8NameC {
 class BSFixedString;
 
@@ -919,7 +919,7 @@ void InitializeParam8FixedString()
 }
 }   // namespace ns_init_sNativeParam8NameC
 
-// @f4 0x142b481a0
+// @f4 0x142b481a0  bsscript/BSScriptNativeFunction.cpp:26
 namespace ns_init_sNativeParam9NameC {
 class BSFixedString;
 
@@ -936,7 +936,7 @@ void InitializeParam9FixedString()
 }
 }   // namespace ns_init_sNativeParam9NameC
 
-// @f4 0x142b481d0
+// @f4 0x142b481d0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptNativeFunction {
 class BSFixedString;
 
@@ -952,7 +952,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptNativeFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptNativeFunction
 
-// @f4 0x142b48200
+// @f4 0x142b48200  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction {
 class BSFixedString;
 
@@ -968,7 +968,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction
 
-// @f4 0x142b48230
+// @f4 0x142b48230  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptNativeFunction[];

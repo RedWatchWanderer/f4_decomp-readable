@@ -102,7 +102,7 @@ void SetBitRange(uint32_t* bits, int32_t start, int32_t end) {
     }
 }
 
-// @f4 0x1429268d0
+// @f4 0x1429268d0  bssystemmonitor/BSSystemMonitor.cpp:179
 namespace ns_BSSystemMonitor_Destroy {
 uint64_t BSThread_Close(uint64_t);
 uint64_t BSSocket_Disconnect(uint64_t);
@@ -117,7 +117,7 @@ uint64_t BSSystemMonitor_Destroy(uint64_t self)
 }
 }   // namespace ns_BSSystemMonitor_Destroy
 
-// @f4 0x142926af0
+// @f4 0x142926af0  bssystemmonitor/BSSystemMonitor.cpp:276
 namespace ns_BSSystemMonitor_SetVersionString {
 struct BSSystemMonitor {
     char pad00[0x90];
@@ -140,7 +140,7 @@ void BSSystemMonitor::SetVersionString()
 }
 }   // namespace ns_BSSystemMonitor_SetVersionString
 
-// @f4 0x142926bb0
+// @f4 0x142926bb0  bssystemmonitor/BSSystemMonitor.cpp:298
 namespace ns_BSSystemMonitor_SendClientMemOpMessage {
 typedef bool* volatile SendPtr;
 
@@ -243,7 +243,7 @@ void BSSystemMonitor::SendClientMemOpMessage(BSSystemMonitorMessageMemOps::MemOp
 }
 }   // namespace ns_BSSystemMonitor_SendClientMemOpMessage
 
-// @f4 0x142926d80
+// @f4 0x142926d80  bssystemmonitor/BSSystemMonitor.cpp:340
 namespace ns_BSSystemMonitor_StartTimer {
 struct TimerSlot {
     void* unk00;
@@ -269,7 +269,7 @@ void BSSystemMonitor_StartTimer(int aeTimerC)
 }
 }   // namespace ns_BSSystemMonitor_StartTimer
 
-// @f4 0x142926de0
+// @f4 0x142926de0  bssystemmonitor/BSSystemMonitor.cpp:352
 namespace ns_BSSystemMonitor_StopTimer {
 struct TimerSlot {
     void* unk00;
@@ -299,7 +299,7 @@ void BSSystemMonitor_StopTimer(int index)
 }
 }   // namespace ns_BSSystemMonitor_StopTimer
 
-// @f4 0x142926e60
+// @f4 0x142926e60  bssystemmonitor/BSSystemMonitor.cpp:365
 namespace ns_BSSystemMonitor_PauseTimer {
 struct Timer {
     int64_t start;   // 00
@@ -319,7 +319,7 @@ void BSSystemMonitor_PauseTimer(int aeTimerC)
 }
 }   // namespace ns_BSSystemMonitor_PauseTimer
 
-// @f4 0x142926eb0
+// @f4 0x142926eb0  bssystemmonitor/BSSystemMonitor.cpp:375
 namespace ns_BSSystemMonitor_ResumeTimer {
 struct PerformanceTimerRecord {
     int64_t counterStart;
@@ -341,7 +341,7 @@ void StartIndexedPerformanceTimer(int aeTimerC)
 }
 }   // namespace ns_BSSystemMonitor_ResumeTimer
 
-// @f4 0x142926f70
+// @f4 0x142926f70  bssystemmonitor/BSSystemMonitor.cpp:243
 namespace ns_BSSystemMonitor_CreateThreads {
 extern uint8_t SocketThreadNameC[];
 extern uint8_t MemOpsThreadNameC[];
@@ -363,7 +363,7 @@ void BSSystemMonitor_CreateThreads(int64_t self)
 }
 }   // namespace ns_BSSystemMonitor_CreateThreads
 
-// @f4 0x142926ff0
+// @f4 0x142926ff0  bssystemmonitor/BSSystemMonitor.cpp:264
 namespace ns_BSSystemMonitor_TerminateThreads {
 struct BSSystemMonitor {
     char pad00[8];
@@ -384,7 +384,7 @@ void BSSystemMonitor::TerminateThreads()
 }
 }   // namespace ns_BSSystemMonitor_TerminateThreads
 
-// @f4 0x142927030
+// @f4 0x142927030  bssystemmonitor/BSSystemMonitor.cpp:576
 namespace ns_BSSystemMonitor_ProcessSocketBuffer {
 
 class BSSystemMonitor
@@ -414,7 +414,7 @@ unsigned __int64 BSSystemMonitor::ProcessSocketBuffer(const unsigned char* apSoc
 }
 }   // namespace ns_BSSystemMonitor_ProcessSocketBuffer
 
-// @f4 0x142927840
+// @f4 0x142927840  bssystemmonitor/BSSystemMonitor.cpp:668
 namespace ns_BSSystemMonitor_DoMemOpsThreadProc {
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall
@@ -540,7 +540,7 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
 }
 }   // namespace ns_BSSystemMonitor_DoMemOpsThreadProc
 
-// @f4 0x142927c10
+// @f4 0x142927c10  bssystemmonitor/BSSystemMonitor.cpp:819
 namespace ns_BSSystemMonitor_SocketThread_ThreadProc {
 struct SocketThread {
     char pad00[0x50];
@@ -558,7 +558,7 @@ uint32_t BSSystemMonitor_SocketThread_ThreadProc(SocketThread* object)
 }
 }   // namespace ns_BSSystemMonitor_SocketThread_ThreadProc
 
-// @f4 0x142927c40
+// @f4 0x142927c40  bssystemmonitor/BSSystemMonitor.cpp:831
 namespace ns_BSSystemMonitor_MemOpsThread_ThreadProc {
 void ScrapHeap_SetMaxMemory(uint32_t size);
 void BSSystemMonitor_DoMemOpsThreadProc(void* arg);
@@ -584,7 +584,7 @@ int MemOpsThread::ThreadProc()
 }
 }   // namespace ns_BSSystemMonitor_MemOpsThread_ThreadProc
 
-// @f4 0x142927ce0
+// @f4 0x142927ce0  bssystemmonitor/BSSystemMonitor.cpp:121
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -617,7 +617,7 @@ uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t self, uint64_t a
     return 0;
 }
 
-// @f4 0x142927d40
+// @f4 0x142927d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSSystemMonitor_lambda_ca053472_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -639,7 +639,7 @@ bool BSSystemMonitor_lambda_ca053472_operator_call(HandleOwner* owner, void** aH
 }
 }   // namespace ns_BSSystemMonitor_lambda_ca053472_operator_call
 
-// @f4 0x142927dc0
+// @f4 0x142927dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -652,7 +652,7 @@ bool BSSystemMonitor_lambda_5dfa2f82_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_BSSystemMonitor_lambda_5dfa2f82_operator_call
 
-// @f4 0x142927e50
+// @f4 0x142927e50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSSystemMonitor_lambda_38293202_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -665,7 +665,7 @@ bool BSSystemMonitor_lambda_38293202_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSSystemMonitor_lambda_38293202_operator_call
 
-// @f4 0x142927e70
+// @f4 0x142927e70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSSystemMonitor_lambda_38293202_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -677,7 +677,7 @@ bool BSSystemMonitor_lambda_38293202_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSSystemMonitor_lambda_38293202_helper_func_cdecl
 
-// @f4 0x142927ec0
+// @f4 0x142927ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSSystemMonitor_lambda_87249459_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -697,7 +697,7 @@ bool BSSystemMonitor_lambda_87249459_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BSSystemMonitor_lambda_87249459_operator_call
 
-// @f4 0x142927f10
+// @f4 0x142927f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSSystemMonitor_lambda_87249459_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -717,7 +717,7 @@ bool BSSystemMonitor_lambda_87249459_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BSSystemMonitor_lambda_87249459_helper_func_cdecl
 
-// @f4 0x142927f90
+// @f4 0x142927f90  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call {
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* apA, void* apB);
 void SendModelInfoFunctor_operator_call(void* apA, void* apB, void* apC);
@@ -729,7 +729,7 @@ void BSSystemMonitor_lambda_363cf12c_operator_call(void** apThis, void* aKey, vo
 }
 }   // namespace ns_BSSystemMonitor_lambda_363cf12c_operator_call
 
-// @f4 0x142927fd0
+// @f4 0x142927fd0  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_SendModelInfoFunctor {
 // src: PC_PDB_2019 0x142927fd0
 //
@@ -813,7 +813,7 @@ void HolderB::Release(Entry *aFunctor)
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_SendModelInfoFunctor
 
-// @f4 0x142928090
+// @f4 0x142928090  bscore/bstarrayalg.h:197
 namespace ns_Find_BSSysMonFrameCaptured_ArrayEqualFunctor {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -840,7 +840,7 @@ uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkBS
 }
 }   // namespace ns_Find_BSSysMonFrameCaptured_ArrayEqualFunctor
 
-// @f4 0x1429280e0
+// @f4 0x1429280e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSSysMonFrameCaptured {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -862,7 +862,7 @@ uint32_t Find(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkBS
 }
 }   // namespace ns_Find_BSTEventSink_BSSysMonFrameCaptured
 
-// @f4 0x142928130
+// @f4 0x142928130  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_363cf12c {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -989,7 +989,7 @@ void REntryCache<NodeCacheTraits>::ForEach<Functor>(const Functor& arFunctor)
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_363cf12c
 
-// @f4 0x1429281e0
+// @f4 0x1429281e0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_363cf12c {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -1051,7 +1051,7 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_363cf12c
 
-// @f4 0x1429282d0
+// @f4 0x1429282d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSSysMonFrameCaptured_ArrayEqualFunctor {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -1078,7 +1078,7 @@ bool IsInArray(BSTEventSinkBSSysMonFrameCapturedPtrArray& arArray, BSTEventSinkB
 }
 }   // namespace ns_IsInArray_BSSysMonFrameCaptured_ArrayEqualFunctor
 
-// @f4 0x142928330
+// @f4 0x142928330  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSSysMonFrameCaptured {
 // Array of object pointers.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -1106,7 +1106,7 @@ bool PointerArray::IsInArray_BSSysMonFrameCaptured(void* const& arValue)
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSSysMonFrameCaptured
 
-// @f4 0x142928390
+// @f4 0x142928390  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c {
 namespace BSVisit {
     enum BSVisitControl {
@@ -1209,7 +1209,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c(NiA
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c
 
-// @f4 0x142928470
+// @f4 0x142928470  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_ctor {
 struct HeapArray
 {
@@ -1228,7 +1228,7 @@ HeapArray* BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_cto
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1429284b0
+// @f4 0x1429284b0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1280,7 +1280,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemMonitorMessageMemOps(void* 
 	return apThis;
 }
 
-// @f4 0x142928570
+// @f4 0x142928570  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps {
 namespace BSCoreUtils {
 struct StackTrace {
@@ -1343,7 +1343,7 @@ template <> ObjQueueBase<PointerQueue, BSSystemMonitorMessageMemOps::MemOp, 1024
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSSystemMonitorMessageMemOps
 
-// @f4 0x142928750
+// @f4 0x142928750  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x4000];
@@ -1369,7 +1369,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageM
     return this;
 }
 
-// @f4 0x142928880
+// @f4 0x142928880  bssystemmonitor/BSSystemMonitorMessage.h:1567
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ctor {
 class BSSystemMonitorMessage
 {
@@ -1408,7 +1408,7 @@ BSSystemMonitorMessageModelInfoSendPacket::BSSystemMonitorMessageModelInfoSendPa
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ctor
 
-// @f4 0x142928910
+// @f4 0x142928910  bssystemmonitor/BSSystemMonitorMessage.h:1703
 struct Message {
     uint32_t kind;     // 00
     uint32_t flags;    // 04
@@ -1431,7 +1431,7 @@ Message* BSSystemMonitorMessageScreenshotData_ctor(Message* message, void* sende
     return message;
 }
 
-// @f4 0x1429289b0
+// @f4 0x1429289b0  bssystemmonitor/BSSystemMonitorMessage.h:1419
 namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_ctor {
 // src: PC_PDB_2019 0x1429289b0 (declaration types; members are read and written at byte offsets)
 // BSSystemMonitorMessageTextureInfoSendPacket::BSSystemMonitorMessageTextureInfoSendPacket(void) (symbols file)
@@ -1499,7 +1499,7 @@ BSSystemMonitorMessageTextureInfoSendPacket::BSSystemMonitorMessageTextureInfoSe
 }
 }   // namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_ctor
 
-// @f4 0x142928a50
+// @f4 0x142928a50  bssystemmonitor/BSSystemMonitorMessage.h:1304
 namespace ns_BSSystemMonitorMessageMemOps_MemOp_ctor {
 namespace BSCoreUtils {
 
@@ -1583,7 +1583,7 @@ ConstructedObject* BSSystemMonitor_MemOpsThread_ctor(ConstructedObject* object)
 }
 }   // namespace ns_BSSystemMonitor_MemOpsThread_ctor
 
-// @f4 0x142928b10
+// @f4 0x142928b10  bssystemmonitor/BSSystemMonitorMessage.h:1580
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor {
 struct ModelInfo {
     char data[0x100];  // 000
@@ -1632,7 +1632,7 @@ CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
 }
 }   // namespace ns_BSSystemMonitor_SocketThread_ctor
 
-// @f4 0x142928bb0
+// @f4 0x142928bb0  bssystemmonitor/BSSystemMonitorMessage.h:1435
 struct ShaderGroup {
     __forceinline ShaderGroup()
         : unk108(0), unk110(0), unk118(0), unk120(0), unk128(0), unk130(0), unk138(0), unk140(0) {}
@@ -1668,7 +1668,7 @@ ShaderState* ShaderState::BSSystemMonitorMessageTextureInfoSendPacket_TextureInf
     return this;
 }
 
-// @f4 0x142928c30
+// @f4 0x142928c30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1744,7 +1744,7 @@ void BSTEventSource_BSSysMonFrameCaptured_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_dtor
 
-// @f4 0x142928d90
+// @f4 0x142928d90  bssystemmonitor/BSSystemMonitorMessage.h:1588
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign {
 // BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign: copies a fixed-size named record into another instance and returns the destination.
 // The 256-byte name buffer is copied with strcpy_s; the remaining scalar fields are copied by value.
@@ -1776,7 +1776,7 @@ NamedRecord* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign
 
-// @f4 0x142928e30
+// @f4 0x142928e30  bssystemmonitor/BSSystemMonitorMessage.h:1444
 namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign {
 namespace BSResource
 {
@@ -1846,7 +1846,7 @@ const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo& BSSystemMonitorM
 }
 }   // namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign
 
-// @f4 0x142928f60
+// @f4 0x142928f60  bssystemmonitor/BSSystemMonitor.cpp:108
 namespace ns_SendModelInfoFunctor_operator_call {
 // src: PC_PDB_2019 0x142928f60
 
@@ -2031,7 +2031,7 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
 }
 }   // namespace ns_BSSystemMonitor_SocketThread_scalar_deleting_dtor
 
-// @f4 0x1429291c0
+// @f4 0x1429291c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -2052,7 +2052,7 @@ uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFram
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Add
 
-// @f4 0x142929220
+// @f4 0x142929220  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps {
 struct LockFreeQueue {
     void* items[0x800];
@@ -2139,7 +2139,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessage
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps
 
-// @f4 0x1429292f0
+// @f4 0x1429292f0  bssystemmonitor/BSSystemMonitorMessage.h:1635
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_AddInfo {
 extern "C" void BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign(void* item);
 
@@ -2166,7 +2166,7 @@ void AppendRecord(RecordList* self)
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_AddInfo
 
-// @f4 0x142929320
+// @f4 0x142929320  bssystemmonitor/BSSystemMonitorMessage.h:1502
 // A record stored in the table below: a 256-character name, an 8-character extension and the
 // per-record data that follows them.
 struct TableEntry {
@@ -2207,7 +2207,7 @@ void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, cons
     table->count++;
 }
 
-// @f4 0x142929350
+// @f4 0x142929350  bssystemmonitor/BSSystemMonitorMessage.h:1360
 namespace ns_BSSystemMonitorMessageMemOps_AddMemOp {
 // src: reasoned from the target's 0x220-byte element stride and 16-byte alignment
 struct __declspec(align(16)) Record {
@@ -2228,7 +2228,7 @@ void AppendRecord(RecordArray* array, const Record& arMemOpC)
 }
 }   // namespace ns_BSSystemMonitorMessageMemOps_AddMemOp
 
-// @f4 0x142929400
+// @f4 0x142929400  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -2246,7 +2246,7 @@ uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSSysMonFrameCaptured
 
-// @f4 0x142929450
+// @f4 0x142929450  bscore/win32/bscoreutils_win32.inl:122
 namespace ns_BSCaptureStackBackTrace {
 extern uint32_t BSCoreUtils_StackTrace_uiFramesS;
 struct StackTrace {
@@ -2262,7 +2262,7 @@ void BSCaptureStackBackTrace(StackTrace* arStackTrace, uint32_t auiFramesToSkip)
 }
 }   // namespace ns_BSCaptureStackBackTrace
 
-// @f4 0x142929480
+// @f4 0x142929480  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBSSysMonFrameCaptured;  // BSTEventSink<BSSysMonFrameCaptured>
 
@@ -2283,7 +2283,7 @@ void BSTEventSinkBSSysMonFrameCapturedPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSSysMonFrameCaptured_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1429294b0
+// @f4 0x1429294b0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -2305,7 +2305,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOp
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps
 
-// @f4 0x1429295b0
+// @f4 0x1429295b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2318,7 +2318,7 @@ void BSTArray_MoveItems_BSSysMonFrameCaptured(CharPtrArray* array, uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_BSSysMonFrameCaptured
 
-// @f4 0x1429295e0
+// @f4 0x1429295e0  bscore/bstlocklessqueue.h:289
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -2363,7 +2363,7 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
     return nullptr;
 }
 
-// @f4 0x1429296a0
+// @f4 0x1429296a0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2505,7 +2505,7 @@ void Unknown::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify
 
-// @f4 0x142929a30
+// @f4 0x142929a30  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink {
 struct PointerArray
 {
@@ -2575,7 +2575,7 @@ void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(RegistrationLists* lists,
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink
 
-// @f4 0x142929be0
+// @f4 0x142929be0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured {
 void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2592,7 +2592,7 @@ void BSTArray_RemoveFast_BSSysMonFrameCaptured(void* storage, uint32_t aiIndex, 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSSysMonFrameCaptured
 
-// @f4 0x142929c60
+// @f4 0x142929c60  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2741,7 +2741,7 @@ void init_Umbra_rasterize_sixteen()
 	Umbra_RasterizerImpl_rasterize_data = xmm_41800000418000004180000041800000;
 }
 
-// @f4 0x142b50430
+// @f4 0x142b50430  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor;
 
@@ -2750,7 +2750,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSSystemMonitor);
 }
 
-// @f4 0x142b50440
+// @f4 0x142b50440  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor;
@@ -2761,7 +2761,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMoni
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSSystemMonitor
 
-// @f4 0x142b50450
+// @f4 0x142b50450  bssystemmonitor/BSSystemMonitor.cpp:33
 namespace ns_init_DefaultVersionStringC {
 class BSFixedString;
 
@@ -2778,7 +2778,7 @@ void InitializeNAFixedString()
 }
 }   // namespace ns_init_DefaultVersionStringC
 
-// @f4 0x142b50480
+// @f4 0x142b50480  bssystemmonitor/BSSystemMonitor.cpp:98
 namespace ns_init_FrameCapturedEventSource {
 struct ArrayStorage;
 struct ArrayCount;
@@ -2813,7 +2813,7 @@ void init_FrameCapturedEventSource()
 }
 }   // namespace ns_init_FrameCapturedEventSource
 
-// @f4 0x142b50550
+// @f4 0x142b50550  bssystemmonitor/BSSystemMonitor.cpp:32
 namespace ns_init_MemOpsThreadNameC {
 class BSFixedString;
 
@@ -2830,7 +2830,7 @@ void InitializeBSSysMonMemOpsFixedString()
 }
 }   // namespace ns_init_MemOpsThreadNameC
 
-// @f4 0x142b50580
+// @f4 0x142b50580  bssystemmonitor/BSSystemMonitor.cpp:31
 namespace ns_init_SocketThreadNameC {
 class BSFixedString;
 
@@ -2847,7 +2847,7 @@ void InitializeBSSysMonSocketFixedString()
 }
 }   // namespace ns_init_SocketThreadNameC
 
-// @f4 0x142b505b0
+// @f4 0x142b505b0  bssystemmonitor/BSSystemMonitor.cpp:95
 namespace ns_init_TimerAS {
 struct Timer
 {

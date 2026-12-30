@@ -5,7 +5,7 @@
 #include "NiTransform.h"
 #include "types/NiProperty.h"
 
-// @f4 0x141bc87e0
+// @f4 0x141bc87e0  gamebryo/corelibs/nimain/NiGeometry.cpp:132
 namespace ns_NiGeometry_UpdateWorldBound {
 // src: PC_PDB_2019 0x141bc87e0
 class NiPoint3
@@ -110,7 +110,7 @@ void NiGeometry::UpdateWorldBound()
 }
 }   // namespace ns_NiGeometry_UpdateWorldBound
 
-// @f4 0x142aefa80
+// @f4 0x142aefa80  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiGeometry;
@@ -126,7 +126,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiGeometry()
     ISQRT_ADDITIVE_CONSTANT_NiGeometry = result;
 }
 
-// @f4 0x142aefaa0
+// @f4 0x142aefaa0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

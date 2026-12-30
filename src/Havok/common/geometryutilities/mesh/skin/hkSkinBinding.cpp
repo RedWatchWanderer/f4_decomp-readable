@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkMeshShape.h"
 
-// @f4 0x141f625e0
+// @f4 0x141f625e0  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:31
 extern const char hkSkinBinding_vftable[];
 
 DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -20,7 +20,7 @@ DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self
     return self;
 }
 
-// @f4 0x141f62600
+// @f4 0x141f62600  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:37
 namespace ns_hkSkinBinding_getNumSections {
 struct hkSkinBinding;
 
@@ -38,7 +38,7 @@ void hkSkinBinding_getNumSections(const hkSkinBinding* apArg1)
 }
 }   // namespace ns_hkSkinBinding_getNumSections
 
-// @f4 0x141f62620
+// @f4 0x141f62620  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:45
 namespace ns_hkSkinBinding_lockSection {
 struct hkSkinBinding;
 struct hkMeshShape;
@@ -66,7 +66,7 @@ void hkSkinBinding_lockSection(hkSkinBinding* apArg1)
 }
 }   // namespace ns_hkSkinBinding_lockSection
 
-// @f4 0x141f62640
+// @f4 0x141f62640  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:54
 namespace ns_hkSkinBinding_unlockSection {
 struct hkSkinBinding;
 struct hkMeshShape;
@@ -95,7 +95,7 @@ void hkSkinBinding_unlockSection(hkSkinBinding* apArg1)
 }
 }   // namespace ns_hkSkinBinding_unlockSection
 
-// @f4 0x141f62660
+// @f4 0x141f62660  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:62
 namespace ns_hkSkinBinding_getName {
 struct hkSkinBinding;
 
@@ -113,7 +113,7 @@ void hkSkinBinding_getName(const hkSkinBinding* apArg1)
 }
 }   // namespace ns_hkSkinBinding_getName
 
-// @f4 0x141f62680
+// @f4 0x141f62680  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:70
 namespace ns_hkSkinBinding_setName {
 struct hkSkinBinding;
 struct hkMeshShape;
@@ -144,7 +144,7 @@ void hkSkinBinding_setName(hkSkinBinding* apArg1)
 }
 }   // namespace ns_hkSkinBinding_setName
 
-// @f4 0x141f626a0
+// @f4 0x141f626a0  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:78
 extern unsigned char hkSkinBindingClass[];
 
 void* hkSkinBinding_getClassType()
@@ -152,7 +152,7 @@ void* hkSkinBinding_getClassType()
     return hkSkinBindingClass;
 }
 
-// @f4 0x141f626b0
+// @f4 0x141f626b0  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:86
 // Havok string helpers.
 namespace hkString {
     int strCmp(const char* a, const char* b);
@@ -295,7 +295,7 @@ void hkSkinBinding_dtor(hkSkinBinding* object)
 }
 }   // namespace ns_hkSkinBinding_dtor
 
-// @f4 0x141f62880
+// @f4 0x141f62880  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -357,7 +357,7 @@ void* hkSkinBinding_scalar_deleting_dtor(hkSkinBinding* self, unsigned int flags
 }
 }   // namespace ns_hkSkinBinding_scalar_deleting_dtor
 
-// @f4 0x141f62940
+// @f4 0x141f62940  Havok/common/base/container/array/hkarray.inl:406
 struct Matrix {
     __m128 rows[4];
 

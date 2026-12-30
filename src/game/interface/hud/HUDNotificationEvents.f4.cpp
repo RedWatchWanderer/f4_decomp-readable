@@ -10,7 +10,7 @@
 #include "types/BGSQuestObjective.h"
 #include "types/MapMarkerData.h"
 
-// @f4 0x140a645d0
+// @f4 0x140a645d0  game/interface/hud/HUDNotificationEvents.cpp:107
 // Builds a HUD notification for a quest: its title is the quest's name with the instance text filled in; an
 // unnamed quest makes a suppressed notification.
 

@@ -73,7 +73,7 @@
 #include "enums/EffectArchetypes.h"
 #include "enums/FALLOUT_BEHAVIORS.h"
 
-// @f4 0x140dfd310
+// @f4 0x140dfd310  game/ai/Actor_Combat.cpp:2598
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_Actor_ReloadWeapon {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -342,7 +342,7 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 }   // namespace ns_Actor_ReloadWeapon
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 
-// @f4 0x140dfdf90
+// @f4 0x140dfdf90  game/ai/Actor_Combat.cpp:2852
 namespace ns_Actor_EquipAmmo {
 class TESBoundObject;
 class BGSProjectile;
@@ -456,7 +456,7 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
 }
 }   // namespace ns_Actor_EquipAmmo
 
-// @f4 0x140dfe180
+// @f4 0x140dfe180  game/ai/Actor_Combat.cpp:3096
 namespace ns_Actor_AreCombatTargetsInCombatantFaction {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -848,7 +848,7 @@ bool Actor::AreCombatTargetsInCombatantFaction() const
 }
 }   // namespace ns_Actor_AreCombatTargetsInCombatantFaction
 
-// @f4 0x140dfe540
+// @f4 0x140dfe540  game/ai/Actor_Combat.cpp:4234
 namespace ns_Actor_NotifyCombatStateChanged {
 // src: PC_PDB_2019 0x140dfe540
 
@@ -973,7 +973,7 @@ void Actor::NotifyCombatStateChanged(ACTOR_COMBAT_STATE aeState) {
 }
 }   // namespace ns_Actor_NotifyCombatStateChanged
 
-// @f4 0x140dff330
+// @f4 0x140dff330  game/ai/Actor_Combat.cpp:2112
 namespace ns_Actor_UpdateCombat {
 class Actor;
 class PlayerCharacter;
@@ -1089,7 +1089,7 @@ void Actor::UpdateCombat()
 }
 }   // namespace ns_Actor_UpdateCombat
 
-// @f4 0x140dff4d0
+// @f4 0x140dff4d0  game/ai/Actor_Combat.cpp:2199
 namespace ns_Actor_StopCombat {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1604,7 +1604,7 @@ void Actor::StopCombat()
 }
 }   // namespace ns_Actor_StopCombat
 
-// @f4 0x140dff9a0
+// @f4 0x140dff9a0  game/ai/Actor_Combat.cpp:2510
 namespace ns_Actor_GetEquippedItem {
 
 
@@ -1667,7 +1667,7 @@ BGSObjectInstance Actor::GetEquippedItem(BGSEquipIndex aEquipIndex) const {
 }
 }   // namespace ns_Actor_GetEquippedItem
 
-// @f4 0x140dffdd0
+// @f4 0x140dffdd0  game/ai/Actor_Combat.cpp:2352
 namespace ns_Actor_GetWeaponEquipIndex {
 class TESForm
 {
@@ -1942,7 +1942,7 @@ BGSEquipIndex Actor::GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>
 }
 }   // namespace ns_Actor_GetWeaponEquipIndex
 
-// @f4 0x140dfff60
+// @f4 0x140dfff60  game/ai/Actor_Combat.cpp:2369
 namespace ns_Actor_GetRangedWeaponEquipIndex {
 // src: PC_PDB_2019 0x140dfff60
 
@@ -2006,7 +2006,7 @@ uint32_t* Host_140dfff60::Get_140dfff60(uint32_t* a_out) {
 }
 }   // namespace ns_Actor_GetRangedWeaponEquipIndex
 
-// @f4 0x140e003b0
+// @f4 0x140e003b0  game/ai/Actor_Combat.cpp:4290
 namespace ns_Actor_WeaponSwingCallBack {
 class NiRefObject
 {
@@ -2334,7 +2334,7 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 }
 }   // namespace ns_Actor_WeaponSwingCallBack
 
-// @f4 0x140e00590
+// @f4 0x140e00590  game/ai/Actor_Combat.cpp:1220
 namespace ns_Actor_AnticipateHit {
 
 class TESIdleForm;
@@ -2457,7 +2457,7 @@ void Actor::AnticipateHit(Actor* apAttacker)
 }
 }   // namespace ns_Actor_AnticipateHit
 
-// @f4 0x140e014e0
+// @f4 0x140e014e0  game/ai/Actor_Combat.cpp:853
 namespace ns_Actor_FindMeleeTarget {
 class Actor;
 
@@ -2636,7 +2636,7 @@ Actor* Actor::FindMeleeTarget(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 }
 }   // namespace ns_Actor_FindMeleeTarget
 
-// @f4 0x140e03d80
+// @f4 0x140e03d80  game/ai/Actor_Combat.cpp:4170
 namespace ns_Actor_EndKillMove {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -2832,7 +2832,7 @@ void Actor::EndKillMove() {
 }
 }   // namespace ns_Actor_EndKillMove
 
-// @f4 0x140e04190
+// @f4 0x140e04190  game/ai/Actor_Combat.cpp:4370
 namespace ns_Actor_EnterCover {
 class BSFixedString {
 public:
@@ -2996,7 +2996,7 @@ bool Actor::EnterCover(ACTOR_STANCE aeCoverStance, bool abDirection, const NiPoi
 }
 }   // namespace ns_Actor_EnterCover
 
-// @f4 0x140e04340
+// @f4 0x140e04340  game/ai/Actor_Combat.cpp:4409
 namespace ns_Actor_ExitCover {
 class TESObjectREFR {};
 class TESIdleForm;
@@ -3118,7 +3118,7 @@ bool Actor::ExitCover()
 }
 }   // namespace ns_Actor_ExitCover
 
-// @f4 0x140e04fb0
+// @f4 0x140e04fb0  game/ai/Actor_Combat.cpp:4652
 namespace ns_Actor_PerformAction_BGSAction {
 class BSFixedString {public:const char* data;BSFixedString();~BSFixedString();};
 class ActionInput {
@@ -3153,7 +3153,7 @@ bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTarget) {
 }
 }   // namespace ns_Actor_PerformAction_BGSAction
 
-// @f4 0x140e05300
+// @f4 0x140e05300  game/ai/Actor_Combat.cpp:594
 namespace ns_Actor_AttackedBy {
 class Actor;
 class ExtraDataList;
@@ -3591,7 +3591,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
 }
 }   // namespace ns_Actor_AttackedBy
 
-// @f4 0x140e073d0
+// @f4 0x140e073d0  game/ai/Actor_Combat.cpp:3287
 namespace ns_Actor_DoWeaponKillForce_Actor_Combat {
 // src: PC_PDB_2019 0x140e073d0
 
@@ -3929,7 +3929,7 @@ void Actor::DoWeaponKillForce(const HitData& arData, bool abRanged)
 }
 }   // namespace ns_Actor_DoWeaponKillForce_Actor_Combat
 
-// @f4 0x140e081c0
+// @f4 0x140e081c0  game/ai/Actor_Combat.cpp:2620
 namespace ns_Actor_Combat_lambda_1460b8cc_operator_call {
 // <lambda_1460b8ccd97678ce942612c6fb71eeca>::operator()
 // src: PC_PDB_2019 0x140e081c0
@@ -4011,7 +4011,7 @@ BSContainer::ForEachResult Lambda::operator()(BGSInventoryItem::Stack* apStack) 
 }
 }   // namespace ns_Actor_Combat_lambda_1460b8cc_operator_call
 
-// @f4 0x140e0ab30
+// @f4 0x140e0ab30  game/ai/Actor.h:3130
 namespace ns_Actor_ForEachAttackState_lambda_3ce878d4 {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -4076,7 +4076,7 @@ BSContainer::ForEachResult Actor::ForEachAttackState(const AttackStateFunctor& a
 }
 }   // namespace ns_Actor_ForEachAttackState_lambda_3ce878d4
 
-// @f4 0x140e0add0
+// @f4 0x140e0add0  game/ai/Actor.h:3130
 namespace ns_Actor_ForEachAttackState_lambda_96379718 {
 struct TBO_InstanceData {
     virtual void DeleteThis(uint32_t flags);
@@ -4249,7 +4249,7 @@ uint32_t Actor::ForEachAttackState(void* target)
 }
 }   // namespace ns_Actor_ForEachAttackState_lambda_96379718
 
-// @f4 0x140e0b430
+// @f4 0x140e0b430  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_42b7009f {
 namespace BSContainer
 {
@@ -4395,7 +4395,7 @@ template BSContainer::ForEachResult AIProcess::ForEachEquippedItem<lambda_42b700
                                                                                                          const lambda_42b7009fab268de6a302703614fdccf9& arFunctor) const;
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_42b7009f
 
-// @f4 0x140e0b690
+// @f4 0x140e0b690  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_5eaa2077 {
 // AIProcess_ForEachEquippedItem_lambda_5eaa2077: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -4461,7 +4461,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_5eaa2077
 
-// @f4 0x140e0ba90
+// @f4 0x140e0ba90  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_be16747a {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -4559,7 +4559,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_be16747a
 
-// @f4 0x140e0bc30
+// @f4 0x140e0bc30  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_GetCurrentWeaponHealthPctFunctor {
 class TESBoundObject;
 class TESObjectREFR;
@@ -4702,7 +4702,7 @@ void TESObjectREFR::ForEachEquippedItem<GetCurrentWeaponHealthPctFunctor>(GetCur
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_GetCurrentWeaponHealthPctFunctor
 
-// @f4 0x140e0c3d0
+// @f4 0x140e0c3d0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_1460b8cc {
 namespace BSContainer
 {
@@ -4809,7 +4809,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_1460b8cc
 
-// @f4 0x140e0c490
+// @f4 0x140e0c490  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_f6564e63 {
 class TESBoundObject;
 
@@ -4891,7 +4891,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b1
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_f6564e63
 
-// @f4 0x140e0c550
+// @f4 0x140e0c550  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -5013,7 +5013,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealth
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor
 
-// @f4 0x140e0c680
+// @f4 0x140e0c680  game/ai/ProcessLists.h:413
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_ForHighProcessArray_SweepAttackFunctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5156,7 +5156,7 @@ void ProcessLists::ForHighProcessArray<SweepAttackFunctor>(SweepAttackFunctor& a
 }   // namespace ns_ProcessLists_ForHighProcessArray_SweepAttackFunctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e0c7a0
+// @f4 0x140e0c7a0  game/ai/Actor.h:1531
 namespace ns_Actor_GetCurrentItem_TESObjectLIGH_34 {
 struct TESForm
 {
@@ -5218,7 +5218,7 @@ BGSObjectInstance* Actor::GetCurrentItem(BGSObjectInstance* apResult, int aEquip
 }
 }   // namespace ns_Actor_GetCurrentItem_TESObjectLIGH_34
 
-// @f4 0x140e0c880
+// @f4 0x140e0c880  game/ai/Actor.h:1531
 namespace ns_Actor_GetCurrentItem_TESObjectWEAP_43 {
 enum ENUM_FORM_ID { kWeapon = 0x2b };
 
@@ -5296,14 +5296,14 @@ BGSObjectInstanceT<T> Actor::GetCurrentItem(BGSEquipIndex aEquipIndex) const {
 template BGSObjectInstanceT<TESObjectWEAP> Actor::GetCurrentItem<TESObjectWEAP, kWeapon>(BGSEquipIndex) const;
 }   // namespace ns_Actor_GetCurrentItem_TESObjectWEAP_43
 
-// @f4 0x142aa6dd0
+// @f4 0x142aa6dd0  game/ai/Actor_Combat.cpp:372
 namespace ns_init_bCombatDisableAmmoUsage {
 // src: PC_PDB_2019 0x142aa6dd0: bCombatDisableAmmoUsage. One definition, two functions: its dynamic initializer 0x142aa6dd0 and its atexit
 // destructor 0x142bdea60.
 SettingT<INISettingCollection> bCombatDisableAmmoUsage("bCombatDisableAmmoUsage:Combat", false);
 }   // namespace ns_init_bCombatDisableAmmoUsage
 
-// @f4 0x142aa6e30
+// @f4 0x142aa6e30  game/ai/Actor_Combat.cpp:1231
 namespace ns_init_bPlayerAlwaysStaggered {
 // src: PC_PDB_2019 0x142aa6e30: bPlayerAlwaysStaggered. One definition, two functions: its dynamic initializer 0x142aa6e30 and its atexit
 // destructor 0x142bdeaa0.

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ac4f90
+// @f4 0x141ac4f90  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerRefPtrLayoutHandler.cpp:17
 struct EntryArray;
 
 struct PtrArray {
@@ -42,7 +42,7 @@ void hkTrackerRefPtrLayoutHandler_getReferences(Owner* unused, Owner* curBlock, 
     array->unk08++;
 }
 
-// @f4 0x141ac4ff0
+// @f4 0x141ac4ff0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerRefPtrLayoutHandler.cpp:29
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkTrackerRefPtrLayoutHandler_getSize()

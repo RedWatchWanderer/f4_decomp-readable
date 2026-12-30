@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de18c0
+// @f4 0x141de18c0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbDelayedModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbDelayedModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbDelayedModifierInternalState
 
-// @f4 0x141de18e0
+// @f4 0x141de18e0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbDelayedModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbDelayedModifierInternalState(hkbDelayedModifierIntern
 }
 }   // namespace ns_cleanupLoadedObjecthkbDelayedModifierInternalState
 
-// @f4 0x141de18f0
+// @f4 0x141de18f0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:77
 extern unsigned char hkbDelayedModifierInternalState_vftable[];
 
 void* getVtablehkbDelayedModifierInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbDelayedModifierInternalState()
     return hkbDelayedModifierInternalState_vftable;
 }
 
-// @f4 0x141de1900
+// @f4 0x141de1900  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.h:29
 namespace ns_hkbDelayedModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbDelayedModifierInternalState;
 
@@ -82,7 +82,7 @@ void* hkbDelayedModifierInternalState_dtor(hkbDelayedModifierInternalState* apAr
 }
 }   // namespace ns_hkbDelayedModifierInternalState_dtor
 
-// @f4 0x141de1920
+// @f4 0x141de1920  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.h:24
 class hkbDelayedModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbDelayedModifierInternalState::operator new(unsigned __int64, void * ar
     return arg1;
 }
 
-// @f4 0x141de1930
+// @f4 0x141de1930  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.h:24
 namespace ns_hkbDelayedModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -139,7 +139,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbDelayedModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afb250
+// @f4 0x142afb250  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:57
 extern unsigned char hkbDelayedModifierInternalStateClass_Members[];
 extern unsigned char hkbDelayedModifierInternalStateClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -151,7 +151,7 @@ void init_hkbDelayedModifierInternalStateClass()
     hkClass_ctor(hkbDelayedModifierInternalStateClass, "hkbDelayedModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbDelayedModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afb2c0
+// @f4 0x142afb2c0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:99
 namespace ns_init_hkbDelayedModifierInternalStateTypeInfo {
 extern const char* hkbDelayedModifierInternalStateTypeInfo;
 extern const char* hkbDelayedModifierInternalStateTypeInfo_m_scopedName;

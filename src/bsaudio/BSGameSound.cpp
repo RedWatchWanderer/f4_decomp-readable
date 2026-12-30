@@ -13,7 +13,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/BSISoundCategory.h"
 
-// @f4 0x141aeeaf0
+// @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
 struct BSGameSound
 {
@@ -41,7 +41,7 @@ bool BSGameSound::OpenResult(bool abResult)
 }
 }   // namespace ns_BSGameSound_OpenResult
 
-// @f4 0x141aeeb30
+// @f4 0x141aeeb30  bsaudio/BSGameSound.cpp:290
 extern "C" float __cdecl powf(float base, float exponent);
 
 short BSGameSound_CalcEffectiveVolumeMillibels(void* object);
@@ -52,7 +52,7 @@ float BSGameSound_CalcEffectiveVolumeAmplitude(void* object)
     return powf(10.0f, (float)BSGameSound_CalcEffectiveVolumeMillibels(object) * 0.0005f);
 }
 
-// @f4 0x141aeeb70
+// @f4 0x141aeeb70  bsaudio/BSGameSound.cpp:297
 namespace ns_BSGameSound_CalcEffectiveVolumeMillibels {
 namespace BSISoundCategoryUtils {
 enum FadeType { kEffectiveAttenuation = 6 };
@@ -157,7 +157,7 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 }
 }   // namespace ns_BSGameSound_CalcEffectiveVolumeMillibels
 
-// @f4 0x141aeeec0
+// @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
 extern const float real_3dcccccd;
 extern const float real_3f800000;
@@ -233,7 +233,7 @@ float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
 }
 }   // namespace ns_BSGameSound_UpdateFrequencyModifier
 
-// @f4 0x141aeefa0
+// @f4 0x141aeefa0  bsaudio/BSGameSound.cpp:472
 __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, __int64);
 
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj)
@@ -266,14 +266,14 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     return result;
 }
 
-// @f4 0x141aef030
+// @f4 0x141aef030  bsaudio/BSGameSound.cpp:413
 class BSGameSound;
 
 void BSGameSound_OutputModelChangedImpl(BSGameSound*)
 {
 }
 
-// @f4 0x141aef0a0
+// @f4 0x141aef0a0  bsaudio/BSGameSound.cpp:48
 namespace ns_BSGameSound_ctor {
 struct BSGameSound;
 struct ID;
@@ -359,7 +359,7 @@ void* BSGameSound_ctor(BSGameSound* apArg1, ID* arFile)
 }
 }   // namespace ns_BSGameSound_ctor
 
-// @f4 0x141aef1a0
+// @f4 0x141aef1a0  bsaudio/BSGameSound.cpp:52
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGameSound_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -469,7 +469,7 @@ BSGameSound::~BSGameSound()
 }   // namespace ns_BSGameSound_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141aef240
+// @f4 0x141aef240  bsaudio/BSGameSound.cpp:59
 namespace ns_BSGameSound_QueueMessage {
 // src: PC_PDB_2019 0x141aef240
 class BSSoundMessage {
@@ -519,7 +519,7 @@ void BSGameSound::QueueMessage(BSSoundMessage* apMsgToQueue)
 }
 }   // namespace ns_BSGameSound_QueueMessage
 
-// @f4 0x141aef2b0
+// @f4 0x141aef2b0  bsaudio/BSGameSound.cpp:405
 class ReadyCheck {
 public:
     virtual void Slot00();
@@ -546,7 +546,7 @@ bool BSGameSound_Is3DSound(ReadyOwner* owner)
     return result;
 }
 
-// @f4 0x141aef300
+// @f4 0x141aef300  bsaudio/BSGameSound.cpp:395
 class StateProvider
 {
 public:
@@ -573,7 +573,7 @@ bool BSGameSound_Is2DRadiusSound(StateOwner* owner)
     return result;
 }
 
-// @f4 0x141aef350
+// @f4 0x141aef350  bsaudio/BSGameSound.cpp:86
 namespace ns_BSGameSound_Copy {
 struct SoundDescriptor;
 
@@ -656,7 +656,7 @@ void BSGameSound::Copy(BSGameSound& apToCopy)
 }
 }   // namespace ns_BSGameSound_Copy
 
-// @f4 0x141aef440
+// @f4 0x141aef440  bsaudio/BSGameSound.cpp:121
 namespace ns_BSGameSound_Play {
 struct BSGameSound;
 
@@ -691,7 +691,7 @@ void BSGameSound::Play()
 }
 }   // namespace ns_BSGameSound_Play
 
-// @f4 0x141aef450
+// @f4 0x141aef450  bsaudio/BSGameSound.cpp:131
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -736,7 +736,7 @@ void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
     return;
 }
 
-// @f4 0x141aef480
+// @f4 0x141aef480  bsaudio/BSGameSound.cpp:141
 class DispatchInterface_50 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -811,7 +811,7 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
     }
 }
 
-// @f4 0x141aef4f0
+// @f4 0x141aef4f0  bsaudio/BSGameSound.cpp:165
 namespace ns_BSGameSound_Stop {
 class BSGameSound {
 public:
@@ -850,7 +850,7 @@ void BSGameSound::Stop()
 }
 }   // namespace ns_BSGameSound_Stop
 
-// @f4 0x141aef510
+// @f4 0x141aef510  bsaudio/BSGameSound.cpp:450
 namespace ns_BSGameSound_StartSyncedPlayback {
 struct BSGameSound;
 
@@ -888,7 +888,7 @@ void BSGameSound::StartSyncedPlayback()
 }
 }   // namespace ns_BSGameSound_StartSyncedPlayback
 
-// @f4 0x141aef520
+// @f4 0x141aef520  bsaudio/BSGameSound.cpp:457
 namespace ns_BSGameSound_StopSyncedPlayback {
 struct BSGameSound;
 
@@ -927,7 +927,7 @@ void BSGameSound::StopSyncedPlayback()
 }
 }   // namespace ns_BSGameSound_StopSyncedPlayback
 
-// @f4 0x141aef570
+// @f4 0x141aef570  bsaudio/BSGameSound.cpp:173
 namespace ns_BSGameSound_Update {
 extern float real_7f7fffff;
 
@@ -1042,7 +1042,7 @@ altBlock:
 }
 }   // namespace ns_BSGameSound_Update
 
-// @f4 0x141aef6f0
+// @f4 0x141aef6f0  bsaudio/BSGameSound.cpp:199
 namespace ns_BSGameSound_SetEmitterPosition {
 
 class BSGameSound {
@@ -1089,7 +1089,7 @@ void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 }
 }   // namespace ns_BSGameSound_SetEmitterPosition
 
-// @f4 0x141aef720
+// @f4 0x141aef720  bsaudio/BSGameSound.cpp:207
 namespace ns_BSGameSound_GetEmitterPosition {
 struct BSGameSound;
 
@@ -1134,7 +1134,7 @@ void BSGameSound::GetEmitterPosition()
 }
 }   // namespace ns_BSGameSound_GetEmitterPosition
 
-// @f4 0x141aef730
+// @f4 0x141aef730  bsaudio/BSGameSound.cpp:235
 namespace ns_BSGameSound_GetMaxDistance {
 struct BSIAttenuationCharacteristics
 {
@@ -1173,7 +1173,7 @@ float BSGameSound::GetMaxDistance()
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
 
-// @f4 0x141aef780
+// @f4 0x141aef780  bsaudio/BSGameSound.cpp:244
 namespace ns_BSGameSound_CalcInitialFrequency {
 // src: PC_PDB_2019 0x141aef780
 
@@ -1214,7 +1214,7 @@ void BSGameSound::CalcInitialFrequency()
 }
 }   // namespace ns_BSGameSound_CalcInitialFrequency
 
-// @f4 0x141aef820
+// @f4 0x141aef820  bsaudio/BSGameSound.cpp:274
 // Answers a yes/no question.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -1235,7 +1235,7 @@ bool Owner::BSGameSound_IsInCategory() const
     return part && part->Check();
 }
 
-// @f4 0x141aef850
+// @f4 0x141aef850  bsaudio/BSGameSound.cpp:419
 namespace ns_BSGameSound_SetOutputModel {
 class BSAudioDataSrcBase;
 class BSSoundMessage;
@@ -1421,7 +1421,7 @@ void BSGameSound::SetOutputModel(BSISoundOutputModel const* apNewModel)
 }
 }   // namespace ns_BSGameSound_SetOutputModel
 
-// @f4 0x141aef980
+// @f4 0x141aef980  bsaudio/BSGameSound.cpp:213
 namespace ns_BSGameSound_Calc2DAttenuation {
 extern float real_7f7fffff;
 extern float real_3727c5ac;
@@ -1476,7 +1476,7 @@ unsigned short BSGameSound::Calc2DAttenuation() const
 }
 }   // namespace ns_BSGameSound_Calc2DAttenuation
 
-// @f4 0x141aefa70
+// @f4 0x141aefa70  bscore/bstarrayalg.inl:286
 namespace ns_FindFirstGreaterThanSorted_uint {
 // src: PC_PDB_2019 0x141aefa70
 // FindFirstGreaterThanSorted<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>
@@ -1522,7 +1522,7 @@ unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, c
 template unsigned int FindFirstGreaterThanSorted<unsigned int, ArrayQuickSortFunctor<unsigned int>, BSTArrayHeapAllocator, unsigned int>(const BSTArray<unsigned int, BSTArrayHeapAllocator>&, const unsigned int&, const ArrayQuickSortFunctor<unsigned int>&);
 }   // namespace ns_FindFirstGreaterThanSorted_uint
 
-// @f4 0x141aefb10
+// @f4 0x141aefb10  bscore/bstarrayalg.inl:329
 namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator {
 // src: reasoned name unknown; kept as the placeholder.
 // Binary search in a sorted key array: the index of the first key greater than *key, or -1 when there is none.
@@ -1575,7 +1575,7 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
 }
 }   // namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator
 
-// @f4 0x141aefc20
+// @f4 0x141aefc20  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1618,14 +1618,14 @@ void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141aefcd0
+// @f4 0x141aefcd0  bsaudio/BSGameSound.h:392
 class BSGameSound;
 
 void BSGameSound_DoApplyFrequency(BSGameSound*)
 {
 }
 
-// @f4 0x141aefce0
+// @f4 0x141aefce0  bsaudio/BSISoundOutputModel.h:63
 namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance {
 struct BSISoundOutputModel {
     virtual void s0();
@@ -1644,7 +1644,7 @@ void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
-// @f4 0x141aefcf0
+// @f4 0x141aefcf0  bsaudio/BSISoundOutputModel.h:73
 namespace ns_BSISoundOutputModel_GetEffectChain {
 struct BSISoundOutputModel {
     virtual void s0();
@@ -1672,7 +1672,7 @@ void BSISoundOutputModel_GetEffectChain(__int64 self)
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
 
-// @f4 0x141aefd00
+// @f4 0x141aefd00  bsaudio/BSISoundOutputModel.h:62
 namespace ns_BSISoundOutputModel_GetHasSpeakerBias {
 // src: PC_PDB_2019 0x141aefd00
 class BSISoundOutputModel
@@ -1694,7 +1694,7 @@ unsigned short BSISoundOutputModel::GetStaticAttenuation() const
 }
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 
-// @f4 0x141aefd10
+// @f4 0x141aefd10  bscore/BSTArray.inl:537
 // Reasoned: a BSTArray of 32-bit values; its last entry.
 struct BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array
 {
@@ -1710,7 +1710,7 @@ uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_un
     return &data[size - 1];
 }
 
-// @f4 0x141aefd20
+// @f4 0x141aefd20  bsaudio/BSISoundOutputModel.h:72
 namespace ns_BSISoundOutputModel_GetStaticAttenuation {
 struct BSISoundOutputModel {
     virtual void s0();
@@ -1737,7 +1737,7 @@ void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
-// @f4 0x141aefd30
+// @f4 0x141aefd30  bsaudio/BSISoundOutputModel.h:61
 namespace ns_BSISoundOutputModel_GetUsesHRTF {
 struct BSISoundOutputModel {
     virtual void s0();
@@ -1753,7 +1753,7 @@ void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 
-// @f4 0x141aefd40
+// @f4 0x141aefd40  bsaudio/BSGameSound.h:229
 namespace ns_BSGameSound_IsEnvelopeLoopFast {
 struct BSGameSound {
     char m_pad_0x0[0x94];
@@ -1764,7 +1764,7 @@ struct BSGameSound {
 unsigned BSGameSound::IsEnvelopeLoopFast() { return (uiSoundTypeFlags >> 12) & 1; }
 }   // namespace ns_BSGameSound_IsEnvelopeLoopFast
 
-// @f4 0x141aefd50
+// @f4 0x141aefd50  bsaudio/BSGameSound.h:227
 // Reasoned: whether any of flags 11, 13 or 12 (0x94) is set.
 struct BSGameSound_IsLoopingSound_Object
 {
@@ -1779,7 +1779,7 @@ bool BSGameSound_IsLoopingSound_Object::BSGameSound_IsLoopingSound() const
     return (flags & 0x800) || (flags & 0x2000) || (flags & 0x1000);
 }
 
-// @f4 0x141aefd70
+// @f4 0x141aefd70  bsaudio/BSGameSound.h:316
 // Reasoned: orders two objects by the priority byte at 0xbe.
 struct BSGameSound_PriorityTest_Object
 {
@@ -1794,7 +1794,7 @@ bool BSGameSound_PriorityTest_Object::BSGameSound_PriorityTest(const BSGameSound
     return priority < other->priority;
 }
 
-// @f4 0x141aefd90
+// @f4 0x141aefd90  bsaudio/BSGameSound.h:367
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1811,7 +1811,7 @@ void* BSGameSound_QBackupPosition(UnkObject* self) {
     return &self->unk3C;
 }
 
-// @f4 0x141aefda0
+// @f4 0x141aefda0  bsaudio/BSGameSound.h:182
 namespace ns_BSGameSound_QFreqDirty {
 struct BSGameSound {
     char m_pad_0x0[0x98];
@@ -1822,7 +1822,7 @@ struct BSGameSound {
 unsigned BSGameSound::QFreqDirty() { return (uiStateFlags >> 15) & 1; }
 }   // namespace ns_BSGameSound_QFreqDirty
 
-// @f4 0x141aefdb0
+// @f4 0x141aefdb0  bsaudio/BSGameSound.h:369
 namespace ns_BSGameSound_RecalcAttenuationCurve {
 struct BSGameSound;
 
@@ -1863,7 +1863,7 @@ void BSGameSound::RecalcAttenuationCurve()
 }
 }   // namespace ns_BSGameSound_RecalcAttenuationCurve
 
-// @f4 0x141aefdc0
+// @f4 0x141aefdc0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release {
 struct BSAudioDataSrcBase
 {
@@ -1879,7 +1879,7 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcB
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release
 
-// @f4 0x141aefde0
+// @f4 0x141aefde0  bsaudio/BSGameSound.h:366
 // src: REASONED copies the observed fields in order.
 void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
     dest[15] = src[0];
@@ -1887,7 +1887,7 @@ void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
     dest[17] = src[2];
 }
 
-// @f4 0x141aefe00
+// @f4 0x141aefe00  bsaudio/BSGameSound.h:193
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1897,7 +1897,7 @@ void SetDwordBitAt98Mask2000(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x141aefe20
+// @f4 0x141aefe20  bsaudio/BSGameSound.h:154
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1907,7 +1907,7 @@ void SetDwordBitAt98Mask4(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x141aefe40
+// @f4 0x141aefe40  bsaudio/BSGameSound.h:169
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt98Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {

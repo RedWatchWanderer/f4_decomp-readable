@@ -21,7 +21,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESFullName.h"
 
-// @f4 0x1404bcfa0
+// @f4 0x1404bcfa0  shared/tesforms/gameplay/BGSSoundCategory.cpp:91
 namespace ns_BGSSoundCategory_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -87,7 +87,7 @@ BGSSoundCategory::BGSSoundCategory()
 }
 }   // namespace ns_BGSSoundCategory_ctor
 
-// @f4 0x1404bdbc0
+// @f4 0x1404bdbc0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSSoundCategory, 134, 96, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 134 (0x86); then it sets its own vtable.  src: RTTI (the vtables it stores)

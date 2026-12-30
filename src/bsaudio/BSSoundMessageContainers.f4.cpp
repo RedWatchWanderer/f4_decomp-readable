@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 
-// @f4 0x141aee6c0
+// @f4 0x141aee6c0  bsaudio/BSSoundMessageContainers.cpp:131
 // src: Gamebryo (NiPointer)
 template <class T>
 class NiPointer

@@ -5,12 +5,12 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e06dd0
+// @f4 0x141e06dd0  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:71
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType() {
 }
 
-// @f4 0x141e06de0
+// @f4 0x141e06de0  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:121
 void hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpPairCollisionFilter(void* object)
@@ -19,7 +19,7 @@ void finishLoadedObjecthknpPairCollisionFilter(void* object)
         hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141e06e00
+// @f4 0x141e06e00  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:127
 namespace ns_cleanupLoadedObjecthknpPairCollisionFilter {
 struct hknpPairCollisionFilter;
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthknpPairCollisionFilter(hknpPairCollisionFilter* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpPairCollisionFilter
 
-// @f4 0x141e06e10
+// @f4 0x141e06e10  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:131
 namespace ns_getVtablehknpPairCollisionFilter {
 // src: PC_PDB_2019 0x141e06e10
 
@@ -58,7 +58,7 @@ const void* getVtablehknpPairCollisionFilter()
 }
 }   // namespace ns_getVtablehknpPairCollisionFilter
 
-// @f4 0x142b11640
+// @f4 0x142b11640  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:111
 extern unsigned char hknpPairCollisionFilterClass_Members[];
 extern unsigned char hknpCollisionFilterClass[];
 extern unsigned char hknpPairCollisionFilterClass[];
@@ -70,7 +70,7 @@ void init_hknpPairCollisionFilterClass()
     hkClass_ctor(hknpPairCollisionFilterClass, "hknpPairCollisionFilter", hknpCollisionFilterClass, 48, 0, 0, 0, 0, hknpPairCollisionFilterClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b116b0
+// @f4 0x142b116b0  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:61
 extern uint8_t hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass[];   // descriptor of the registered type
 extern uint8_t hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members[];   // its member layout table
 
@@ -87,7 +87,7 @@ void initPairFilterKeyOverrideType()
                   hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11710
+// @f4 0x142b11710  Havok/physics/physics/classes/reflections/hknpPairCollisionFilterReflection.cpp:153
 extern const char* hknpPairCollisionFilterTypeInfo;
 extern const char* hknpPairCollisionFilterTypeInfo_m_scopedName;
 extern void* hknpPairCollisionFilterTypeInfo_m_finishLoadedObjectFunction;

@@ -11,7 +11,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/NiNode.h"
 
-// @f4 0x1401d2f40
+// @f4 0x1401d2f40  shared/misc/GridCell.cpp:248
 namespace ns_GridCellArray_Detach {
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void * arFunctor, unsigned int auiAllocSize, unsigned int auiElemSize);
 extern bool RemoveFirstEqual_GridCellArray_QueuedAttach(void * arArray, class TESObjectCELL * const & arValue);
@@ -85,7 +85,7 @@ void GridCellArray::Detach(unsigned aiX, unsigned aiY)
 }
 }   // namespace ns_GridCellArray_Detach
 
-// @f4 0x1401d3230
+// @f4 0x1401d3230  shared/misc/GridCell.cpp:314
 namespace ns_GridCellArray_AttachAllLand3D {
 // The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
 enum MEM_CONTEXT
@@ -168,7 +168,7 @@ void GridCellArray::AttachAllLand3D()
 }
 }   // namespace ns_GridCellArray_AttachAllLand3D
 
-// @f4 0x1401d3430
+// @f4 0x1401d3430  shared/misc/GridCell.cpp:379
 namespace ns_GridCellArray_AttachToWorld {
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void *arFunctor,
                                   unsigned int auiAllocSize,
@@ -262,7 +262,7 @@ void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
 }
 }   // namespace ns_GridCellArray_AttachToWorld
 
-// @f4 0x1401d38e0
+// @f4 0x1401d38e0  shared/misc/GridCell.cpp:618
 namespace ns_GridCellArray_PerformQueuedCellAttachDetach {
 class TES {
 public:
@@ -381,19 +381,19 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
 }
 }   // namespace ns_GridCellArray_PerformQueuedCellAttachDetach
 
-// @f4 0x1429b2190
+// @f4 0x1429b2190  shared/misc/GridCell.cpp:44
 namespace ns_init_bProgressiveCellAttach {
 // src: PC_PDB_2019 0x1429b2190: bProgressiveCellAttach. One definition, two functions: its dynamic initializer 0x1429b2190 and its atexit
 // destructor 0x142b5a930.
 SettingT<INISettingCollection> bProgressiveCellAttach("bProgressiveCellAttach:General", false);
 }   // namespace ns_init_bProgressiveCellAttach
 
-// @f4 0x1429b21f0
+// @f4 0x1429b21f0  shared/misc/GridCell.cpp:45
 // src: PC_PDB_2019 0x1429b21f0: bProgressiveCellDetach. One definition, two functions: its dynamic initializer 0x1429b21f0 and its atexit
 // destructor 0x142b5a970.
 SettingT<INISettingCollection> bProgressiveCellDetach("bProgressiveCellDetach:General", false);
 
-// @f4 0x1429b22d0
+// @f4 0x1429b22d0  shared/misc/GridCell.cpp:40
 namespace ns_init_uGridsToLoad {
 // src: PC_PDB_2019 0x1429b22d0: uGridsToLoad. One definition, two functions: its dynamic initializer 0x1429b22d0 and its atexit
 // destructor 0x142b5a9f0.

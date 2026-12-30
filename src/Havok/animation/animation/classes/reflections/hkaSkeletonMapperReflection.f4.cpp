@@ -5,7 +5,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418ba910
+// @f4 0x1418ba910  Havok/animation/animation/mapper/hkaSkeletonMapper.h:255
 namespace ns_hkaSkeletonMapper_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418ba910 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

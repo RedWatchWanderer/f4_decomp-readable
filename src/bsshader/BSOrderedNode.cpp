@@ -15,7 +15,7 @@
 #include "NiObjectNET.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x1428be6d0
+// @f4 0x1428be6d0  bsshader/BSOrderedNode.cpp:133
 namespace ns_BSOrderedNode_CopyMembers {
 struct BSOrderedNode;
 struct Arg1;
@@ -56,7 +56,7 @@ void BSOrderedNode::CopyMembers(Arg1* apDest)
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 
-// @f4 0x1428be7f0
+// @f4 0x1428be7f0  bsshader/BSOrderedNode.cpp:165
 void NiNode_LinkObject();
 
 void BSOrderedNode_LinkObject(void)
@@ -65,7 +65,7 @@ void BSOrderedNode_LinkObject(void)
     return;
 }
 
-// @f4 0x1428be800
+// @f4 0x1428be800  bsshader/BSOrderedNode.cpp:171
 unsigned char NiNode_RegisterStreamables();
 
 bool BSOrderedNode_RegisterStreamables()
@@ -74,7 +74,7 @@ bool BSOrderedNode_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x1428be820
+// @f4 0x1428be820  bsshader/BSOrderedNode.cpp:181
 extern "C" void NiNode_SaveBinary(void* self, void* arg);
 extern "C" void NiBound_SaveBinary(void* self, void* arg);
 
@@ -100,7 +100,7 @@ extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* arg)
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
 }
 
-// @f4 0x1428beb80
+// @f4 0x1428beb80  bsshader/BSOrderedNode.cpp:66
 namespace ns_BSOrderedNode_OnVisible {
 class NiCullingProcess;
 class NiAVObject
@@ -205,7 +205,7 @@ void BSOrderedNode::OnVisible(NiCullingProcess& arCuller)
 }
 }   // namespace ns_BSOrderedNode_OnVisible
 
-// @f4 0x1428bec30
+// @f4 0x1428bec30  bsshader/BSOrderedNode.cpp:111
 namespace ns_BSOrderedNode_UpdateDownwardPass {
 void NiNode_UpdateDownwardPass(void*);
 void BSOrderedNode_UpdateOrderedBound(void*);
@@ -217,7 +217,7 @@ void BSOrderedNode_UpdateDownwardPass(void* apArg1)
 }
 }   // namespace ns_BSOrderedNode_UpdateDownwardPass
 
-// @f4 0x1428bec60
+// @f4 0x1428bec60  bsshader/BSOrderedNode.cpp:121
 void NiNode_UpdateSelectedDownwardPass(void*);
 void BSOrderedNode_UpdateOrderedBound(void*);
 
@@ -227,7 +227,7 @@ void BSOrderedNode_UpdateSelectedDownwardPass(void* apArg1)
     BSOrderedNode_UpdateOrderedBound(apArg1);
 }
 
-// @f4 0x1428bec90
+// @f4 0x1428bec90  bsshader/BSOrderedNode.cpp:94
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSOrderedNode_UpdateOrderedBound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -343,7 +343,7 @@ void BSOrderedNode::UpdateOrderedBound()
 }   // namespace ns_BSOrderedNode_UpdateOrderedBound
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1428bede0
+// @f4 0x1428bede0  bsshader/BSOrderedNode.cpp:143
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSOrderedNode_CreateObject();
 
@@ -374,7 +374,7 @@ void* DeleteBSOrderedNode(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x1428bee50
+// @f4 0x1428bee50  bsshader/BSOrderedNode.h:24
 namespace ns_BSOrderedNode_GetRTTI {
 class NiRTTI;
 class BSOrderedNode;
@@ -387,7 +387,7 @@ const NiRTTI* BSOrderedNode_GetRTTI(const BSOrderedNode*)
 }
 }   // namespace ns_BSOrderedNode_GetRTTI
 
-// @f4 0x1428bee60
+// @f4 0x1428bee60  bsmain/BSGeometryListCullingProcess.h:94
 struct BSGeometryListCullingProcess;
 
 struct BSGeometryListCullingProcess
@@ -408,7 +408,7 @@ void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1,
 	bAlphaGroupZPrePass = (unsigned char)auiArg2;
 }
 
-// @f4 0x142b4fa60
+// @f4 0x142b4fa60  bsshader/BSOrderedNode.cpp:17
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOrderedNode_ms_RTTI;

@@ -4,7 +4,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x142111210
+// @f4 0x142111210  bsmenu/BSScaleformManager.cpp:441
 namespace Scaleform {
 template <class T> struct Rect {
   T Left, Top, Right, Bottom;
@@ -111,7 +111,7 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
   arMovie.SetViewport(viewDesc);
 }
 
-// @f4 0x142113480
+// @f4 0x142113480  Scaleform/src/render/Render_Matrix2x4.h:984
 // Reasoned: the length of the (x, z) part of a vector (x at 0x00, z at 0x10).
 struct Scaleform_Render_Matrix2x4_float_GetXScale_Vector
 {
@@ -127,7 +127,7 @@ float Scaleform_Render_Matrix2x4_float_GetXScale_Vector::Scaleform_Render_Matrix
     return sqrtf(x * x + z * z);
 }
 
-// @f4 0x1421134a0
+// @f4 0x1421134a0  Scaleform/src/render/Render_Matrix2x4.h:990
 struct Scaleform_Render_Matrix2x4_float_GetYScale_Struct {
     float val0;
     float val1;
@@ -144,7 +144,7 @@ float Scaleform_Render_Matrix2x4_float_GetYScale(Scaleform_Render_Matrix2x4_floa
     return sqrtf(a + b);
 }
 
-// @f4 0x142b154f0
+// @f4 0x142b154f0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSScaleformManager;
@@ -160,7 +160,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSScaleformManager()
     ISQRT_ADDITIVE_CONSTANT_BSScaleformManager = result;
 }
 
-// @f4 0x142b15510
+// @f4 0x142b15510  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -4,7 +4,7 @@
 #include <float.h>
 #include "types/NiOBBRoot.h"
 
-// @f4 0x141c08120
+// @f4 0x141c08120  gamebryo/corelibs/nicollision/NiOBBox.cpp:46
 namespace ns_NiOBBox_TestIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
@@ -390,7 +390,7 @@ int NiOBBox::TestIntersection(const NiOBBox& box)
 }
 }   // namespace ns_NiOBBox_TestIntersection
 
-// @f4 0x141c093f0
+// @f4 0x141c093f0  gamebryo/corelibs/nicollision/NiOBBox.cpp:439
 namespace ns_NiOBBox_FindIntersection {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
@@ -1710,7 +1710,7 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3& p)
 }
 }   // namespace ns_NiOBBox_FindIntersection
 
-// @f4 0x141c0ba70
+// @f4 0x141c0ba70  gamebryo/corelibs/nicollision/NiOBBox.cpp:834
 namespace ns_NiOBBox_ComputeNormal {
 // src: PC_PDB_2019 0x141c0ba70 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts)
@@ -1805,7 +1805,7 @@ void NiOBBox::ComputeNormal(const NiPoint3& p, NiPoint3& normal) const
 }
 }   // namespace ns_NiOBBox_ComputeNormal
 
-// @f4 0x141c0bc10
+// @f4 0x141c0bc10  gamebryo/corelibs/nicollision/NiOBBox.cpp:877
 namespace ns_NiOBBox_TestIntersection_NiPoint3 {
 // src: PC_PDB_2019 0x141c0bc10 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -1913,7 +1913,7 @@ int NiOBBox::TestIntersection(const NiPoint3& origin, const NiPoint3& dir)
 }
 }   // namespace ns_NiOBBox_TestIntersection_NiPoint3
 
-// @f4 0x141c0bdf0
+// @f4 0x141c0bdf0  gamebryo/corelibs/nicollision/NiOBBox.cpp:931
 struct BoxVector
 {
     float x, y, z;

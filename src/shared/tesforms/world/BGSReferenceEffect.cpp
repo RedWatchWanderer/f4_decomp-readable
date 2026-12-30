@@ -13,7 +13,7 @@
 #include "TESForm.h"
 #include "types/TESEffectShader.h"
 
-// @f4 0x14038d6c0
+// @f4 0x14038d6c0  shared/tesforms/world/BGSReferenceEffect.cpp:25
 namespace ns_BGSReferenceEffect_ctor {
 struct BGSReferenceEffect
 {
@@ -40,7 +40,7 @@ BGSReferenceEffect* BGSReferenceEffect_ctor(BGSReferenceEffect* apThis)
 }
 }   // namespace ns_BGSReferenceEffect_ctor
 
-// @f4 0x14038d720
+// @f4 0x14038d720  shared/tesforms/world/BGSReferenceEffect.cpp:47
 namespace ns_BGSReferenceEffect_Load {
 enum ChunkID
 {
@@ -255,7 +255,7 @@ bool BGSReferenceEffect::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSReferenceEffect_Load
 
-// @f4 0x14038d8f0
+// @f4 0x14038d8f0  shared/tesforms/world/BGSReferenceEffect.cpp:77
 namespace ns_BGSReferenceEffect_InitItemImpl {
 extern "C" {
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -317,7 +317,7 @@ void BGSReferenceEffect_InitItemImpl(BGSReferenceEffect* self)
 }
 }   // namespace ns_BGSReferenceEffect_InitItemImpl
 
-// @f4 0x14038d9c0
+// @f4 0x14038d9c0  shared/tesforms/world/BGSReferenceEffect.cpp:37
 struct FormSourceFiles;
 struct BGSArtObject;
 
@@ -338,7 +338,7 @@ void BGSReferenceEffect::InitializeData()
     effectFlags = 0;
 }
 
-// @f4 0x14038d9e0
+// @f4 0x14038d9e0  shared/tesforms/world/BGSReferenceEffect.cpp:94
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -346,7 +346,7 @@ void InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
 }
 
-// @f4 0x14038da00
+// @f4 0x14038da00  shared/tesforms/world/BGSReferenceEffect.cpp:103
 namespace ns_BGSReferenceEffect_Data_LoadFrom {
 // src: RTTI
 class BGSArtObject;
@@ -415,7 +415,7 @@ void BGSReferenceEffect::Data::LoadFrom(const BSStreamer::ScrapStreamer& arStrea
 }
 }   // namespace ns_BGSReferenceEffect_Data_LoadFrom
 
-// @f4 0x14038dae0
+// @f4 0x14038dae0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -423,7 +423,7 @@ unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x14038daf0
+// @f4 0x14038daf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSReferenceEffect_lambda_4a57735c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -439,7 +439,7 @@ bool BGSReferenceEffect_lambda_4a57735c_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_BGSReferenceEffect_lambda_4a57735c_operator_call
 
-// @f4 0x14038db60
+// @f4 0x14038db60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSReferenceEffect_lambda_7bb9a946_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -467,7 +467,7 @@ bool BGSReferenceEffect_lambda_7bb9a946_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_BGSReferenceEffect_lambda_7bb9a946_operator_call
 
-// @f4 0x14038dbb0
+// @f4 0x14038dbb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl {
 struct RefTarget {
     uint32_t unk00;
@@ -492,7 +492,7 @@ bool BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl(RefTarget** aHandle)
 }
 }   // namespace ns_BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl
 
-// @f4 0x14038dd40
+// @f4 0x14038dd40  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_ctor {
 class BGSReferenceEffect;
 
@@ -626,7 +626,7 @@ void* BGSReferenceEffect::BGSReferenceEffect_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_BGSReferenceEffect_scalar_deleting_dtor
 
-// @f4 0x14038df60
+// @f4 0x14038df60  shared/tesforms/world/BGSReferenceEffect.h:54
 namespace ns_BGSReferenceEffect_ClearData {
 // Clears a reference effect form's data: no art object, no effect shader, no flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -661,7 +661,7 @@ void BGSReferenceEffect::ClearData()
 }
 }   // namespace ns_BGSReferenceEffect_ClearData
 
-// @f4 0x14038df70
+// @f4 0x14038df70  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -724,7 +724,7 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<BGSReferenceEffect, 60>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_Create
 
-// @f4 0x14038dff0
+// @f4 0x14038dff0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -736,7 +736,7 @@ ENUM_FORM_ID GetBGSReferenceEffectFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormID
 
-// @f4 0x14038e000
+// @f4 0x14038e000  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -748,7 +748,7 @@ void* ConcreteFormFactory_BGSReferenceEffect_60_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormName
 
-// @f4 0x14038e010
+// @f4 0x14038e010  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -760,7 +760,7 @@ OBJECT_CATEGORY_TYPE GetBGSReferenceEffectFactoryObjectCategory(const IFormFacto
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectCategory
 
-// @f4 0x14038e020
+// @f4 0x14038e020  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -772,7 +772,7 @@ void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName(UnkObje
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectName
 
-// @f4 0x14038e030
+// @f4 0x14038e030  shared/formcomponents/TESForm.h:234
 class ReferenceEffectFormFactory
 {
 public:
@@ -785,7 +785,7 @@ unsigned int ReferenceEffectFormFactory::ConcreteObjectFormFactory_BGSReferenceE
     return 89;
 }
 
-// @f4 0x1429cb040
+// @f4 0x1429cb040  shared/tesforms/world/BGSReferenceEffect.cpp:19
 extern void* sRefEffectFactory;
 extern void* ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

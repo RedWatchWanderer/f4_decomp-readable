@@ -1,7 +1,7 @@
 // Functions of bsmain/BSCompoundFrustum in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141cf28f0
+// @f4 0x141cf28f0  bsmain/BSCompoundFrustum.cpp:1010
 struct ExpressionToken
 {
     int32_t op;

@@ -5,7 +5,7 @@
 #include "shared/BSShader.h"
 #include "types/ImageSpaceEffectParam.h"
 
-// @f4 0x142871640
+// @f4 0x142871640  bsshader/ImageSpaceEffectMotionBlur.cpp:35
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
 public:
@@ -226,7 +226,7 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     SetEffect(0, shader, shaderParam, 0);
 }
 
-// @f4 0x142b4d3e0
+// @f4 0x142b4d3e0  bsshader/ImageSpaceEffectMotionBlur.cpp:11
 namespace ns_init_bMBEnable {
 // src: PC_PDB_2019 0x142b4d3e0: bMBEnable. One definition, two functions: its dynamic initializer 0x142b4d3e0 and its atexit
 // destructor 0x142c0a5b0.

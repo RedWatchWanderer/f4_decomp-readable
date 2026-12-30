@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14210d400
+// @f4 0x14210d400  bsmenu/components/BSGFxDisplayObject.cpp:131
 namespace ns_BSGFxDisplayObject_RemoveChild {
 namespace Scaleform
 {
@@ -74,7 +74,7 @@ void Display::BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& arChildDi
 }
 }   // namespace ns_BSGFxDisplayObject_RemoveChild
 
-// @f4 0x14210d590
+// @f4 0x14210d590  bsmenu/components/BSGFxDisplayObject.cpp:115
 namespace ns_BSGFxDisplayObject_dtor {
 class GFxObjectInterface;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, void* value, void* object) throw();

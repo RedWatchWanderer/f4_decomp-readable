@@ -21,7 +21,7 @@
 #include "types/BSFaceGenModel.h"
 #include "types/BSFaceGenModelMeshData.h"
 
-// @f4 0x14067ff10
+// @f4 0x14067ff10  shared/facegen/BSFaceGenModelMap.cpp:67
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenModelMap_SetAt_char {
 // BSFaceGenModelMap::SetAt
@@ -242,7 +242,7 @@ void BSFaceGenModelMap::SetAt(const char* apName, BSFaceGenModel* apModel)
 }   // namespace ns_BSFaceGenModelMap_SetAt_char
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140680260
+// @f4 0x140680260  shared/facegen/BSFaceGenModelMap.cpp:112
 namespace ns_BSFaceGenModelMap_GetAt_BSTSmartPointer {
 class BSFixedString
 {
@@ -394,7 +394,7 @@ bool BSFaceGenModelMap::GetAt(const char* apcKey, NiPointer<BSFaceGenModel>& asp
 }
 }   // namespace ns_BSFaceGenModelMap_GetAt_BSTSmartPointer
 
-// @f4 0x1406803d0
+// @f4 0x1406803d0  shared/facegen/BSFaceGenModelMap.cpp:131
 namespace ns_BSFaceGenModelMap_RemoveAllUnusedModels {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
@@ -580,7 +580,7 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
 }
 }   // namespace ns_BSFaceGenModelMap_RemoveAllUnusedModels
 
-// @f4 0x1406806a0
+// @f4 0x1406806a0  shared/facegen/BSFaceGenModelMap.cpp:155
 namespace ns_BSFaceGenModelMap_UnloadAllMeshData {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
@@ -772,7 +772,7 @@ void BSFaceGenModelMap::UnloadAllMeshData() {
 }
 }   // namespace ns_BSFaceGenModelMap_UnloadAllMeshData
 
-// @f4 0x140680920
+// @f4 0x140680920  shared/facegen/BSFaceGenModelMap.cpp:41
 namespace ns_BSFaceGenModelMap_GetAt_BSFixedString {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -826,7 +826,7 @@ bool BSFaceGenModelMap::BSFaceGenModelMap_GetAt(const uint64_t* arKey, RefPtr& a
 }
 }   // namespace ns_BSFaceGenModelMap_GetAt_BSFixedString
 
-// @f4 0x1406809b0
+// @f4 0x1406809b0  shared/facegen/BSFaceGenModelMap.cpp:50
 namespace ns_BSFaceGenModelMap_SetAt_BSFixedString {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
@@ -861,7 +861,7 @@ bool BSFaceGenModelMap::SetAt(void* arKey, void* arValue)
 }
 }   // namespace ns_BSFaceGenModelMap_SetAt_BSFixedString
 
-// @f4 0x140680c10
+// @f4 0x140680c10  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap {
 extern void BSFixedString_dtor(void* str);
 
@@ -945,7 +945,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap
 
-// @f4 0x140680de0
+// @f4 0x140680de0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFaceGenModelMap {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {

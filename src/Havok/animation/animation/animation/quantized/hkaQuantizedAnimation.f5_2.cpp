@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141fac8b0
+// @f4 0x141fac8b0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:219
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

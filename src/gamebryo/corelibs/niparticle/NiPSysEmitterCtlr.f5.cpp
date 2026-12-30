@@ -5,7 +5,7 @@
 #include <math.h>
 #include "types/NiParticleSystem.h"
 
-// @f4 0x141c5e4c0
+// @f4 0x141c5e4c0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:611
 class BSScrapArrayAllocator {
 public:
   void *heap, *data;

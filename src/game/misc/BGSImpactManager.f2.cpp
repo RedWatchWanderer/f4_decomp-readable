@@ -7,7 +7,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSAction.h"
 
-// @f4 0x140d1b490
+// @f4 0x140d1b490  game/misc/BGSImpactManager.cpp:969
 // BGSImpactManager::ApplyActorKnockEffect
 
 class HitData;
@@ -86,7 +86,7 @@ void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arS
 	apActor->Stagger(CombatFormulas::CalcStagger(0, pTarget, (int)fStagger), pAction, 0);
 }
 
-// @f4 0x140d1bd20
+// @f4 0x140d1bd20  game/misc/BGSImpactManager.cpp:178
 // The object whose position is being tested.
 struct PositionTestTag;
 

@@ -29,7 +29,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x14147a4c0
+// @f4 0x14147a4c0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:359
 namespace ns_GameScript_DistanceEventHandler_Update {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -146,7 +146,7 @@ void GameScript::DistanceEventHandler::Update(unsigned int& aruiEventCount)
 }
 }   // namespace ns_GameScript_DistanceEventHandler_Update
 
-// @f4 0x14147a690
+// @f4 0x14147a690  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:413
 namespace ns_GameScript_DistanceEventHandler_SaveGame {
 // GameScript::DistanceEventHandler::SaveGame (sibling of DistanceEventHandler::SaveGame 0x141330320): under the lock in the script memory context, saves the event count, then each
 // event's SaveGame until one fails. No exception frame in the game: builds without /EHsc.
@@ -272,7 +272,7 @@ bool GameScript::DistanceEventHandler::SaveGame(const BSScript::IVMSaveLoadInter
 }
 }   // namespace ns_GameScript_DistanceEventHandler_SaveGame
 
-// @f4 0x14147a800
+// @f4 0x14147a800  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:441
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_DistanceEventHandler_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -425,7 +425,7 @@ bool GameScript::DistanceEventHandler::LoadGame(const BSScript::IVMSaveLoadInter
 }   // namespace ns_GameScript_DistanceEventHandler_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14147aac0
+// @f4 0x14147aac0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:484
 namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -473,7 +473,7 @@ void GameScript::DistanceEventHandler::RegisterForDistanceGreaterThanEvent(const
 }
 }   // namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent
 
-// @f4 0x14147ad70
+// @f4 0x14147ad70  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:537
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_DistanceEventHandler_ForceReleaseObject {
 // DistanceEventHandler::ForceReleaseObject: drops every distance event that involves the object (an inlined ConditionalRemove with a lambda).
@@ -635,7 +635,7 @@ namespace GameScript
 }   // namespace ns_GameScript_DistanceEventHandler_ForceReleaseObject
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14147ae90
+// @f4 0x14147ae90  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:550
 namespace ns_GameScript_DistanceEventHandler_HandleChanged {
 
 template <class T>
@@ -700,7 +700,7 @@ void GameScript::DistanceEventHandler::HandleChanged(uint64_t aOldHandle, uint64
 }
 }   // namespace ns_GameScript_DistanceEventHandler_HandleChanged
 
-// @f4 0x14147af60
+// @f4 0x14147af60  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:563
 namespace ns_GameScript_DistanceEventHandler_DumpDistanceInfoToLog {
 // BSScript::ICachedErrorMessage built by hand: the lambda functor vtables are data.
 struct CachedErrorMessage {
@@ -798,7 +798,7 @@ void DistanceEventHandler::DumpDistanceInfoToLog() const {
 } // namespace GameScript
 }   // namespace ns_GameScript_DistanceEventHandler_DumpDistanceInfoToLog
 
-// @f4 0x14147b100
+// @f4 0x14147b100  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:585
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_DistanceEventHandler_DumpEventInformationToLog {
 // GameScript::DistanceEventHandler::DumpEventInformationToLog: builds the indented line prefix ("%s\t"), logs the
@@ -946,7 +946,7 @@ void GameScript::DistanceEventHandler::DumpEventInformationToLog(const char* apL
 }   // namespace ns_GameScript_DistanceEventHandler_DumpEventInformationToLog
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14147b260
+// @f4 0x14147b260  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:614
 namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceEventImpl {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -1121,7 +1121,7 @@ void DistanceEventHandler::RegisterForDistanceEventImpl(const BSTSmartPointer<BS
 }
 }   // namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceEventImpl
 
-// @f4 0x14147b6c0
+// @f4 0x14147b6c0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:199
 namespace ns_GameScript_Internal_DistanceEventData_LoadAndCreate {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1292,7 +1292,7 @@ bool DistanceEventData::LoadAndCreate(
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_DistanceEventData_LoadAndCreate
 
-// @f4 0x14147bbd0
+// @f4 0x14147bbd0  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:321
 namespace ns_GameScript_Internal_DistanceEventData_GetObjectA {
 class TESBoundObject;
 class TESObjectCELL;
@@ -1457,7 +1457,7 @@ bool DistanceEventData::GetObjectA(unsigned __int64 ahObj, const BSScript::IObje
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_GetObjectA
 
-// @f4 0x14147bf20
+// @f4 0x14147bf20  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:370
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call {
 // BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call (Game/Script/EventHandlers/BGSGameScriptDistanceEventHandler.cpp): the DistanceEventHandler lambda
 // that sends a script its OnDistanceLessThan / OnDistanceGreaterThan event, with a functor that fills in the two
@@ -1714,7 +1714,7 @@ void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_oper
 }
 }   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call
 
-// @f4 0x14147cd00
+// @f4 0x14147cd00  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

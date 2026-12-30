@@ -7,7 +7,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "TESForm.h"
 
-// @f4 0x140b26a80
+// @f4 0x140b26a80  game/interface/menus/ExamineMenu.cpp:3490
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

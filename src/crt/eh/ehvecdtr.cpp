@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142937308
+// @f4 0x142937308  VC/crt_bld/self_64_amd64/crt/prebuild/eh/ehvecdtr.cpp:89
 __declspec(noreturn) void terminate();
 
 int ArrayUnwindFilter_ehvecdtr(void** pExPtrs)
@@ -18,7 +18,7 @@ int ArrayUnwindFilter_ehvecdtr(void** pExPtrs)
     return 0;
 }
 
-// @f4 0x142937324
+// @f4 0x142937324  VC/crt_bld/self_64_amd64/crt/prebuild/eh/ehvecdtr.cpp:112
 static int ArrayUnwindFilter(void* pExPtrs)
 {
     if (pExPtrs) {

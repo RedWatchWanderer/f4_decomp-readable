@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141896590
+// @f4 0x141896590  Havok/common/base/container/string/hkUtf8.cpp:253
 namespace hkUtf8
 {
 	__declspec(noalias) int __cdecl utf8FromWide(char* const dst, wchar_t c);

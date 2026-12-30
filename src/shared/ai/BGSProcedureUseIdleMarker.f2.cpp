@@ -7,7 +7,7 @@
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 
-// @f4 0x14070a020
+// @f4 0x14070a020  shared/ai/BGSProcedureUseIdleMarker.cpp:500
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow {
 struct Point { float x, y, z; };
 class BSHandleRefObject {
@@ -222,7 +222,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow
 
-// @f4 0x14070b530
+// @f4 0x14070b530  bspathfinding/MovementDefines.h:287
 extern "C" float real_40490fdb;   // pi
 extern "C" float real_c0490fdb;   // -pi
 extern "C" float real_40c90fdb;   // 2*pi

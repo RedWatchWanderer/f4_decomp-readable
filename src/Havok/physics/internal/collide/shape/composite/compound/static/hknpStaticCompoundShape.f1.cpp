@@ -6,7 +6,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hknpCompoundShapeKeyMask.h"
 
-// @f4 0x1415487e0
+// @f4 0x1415487e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpStaticCompoundShapeInternals_1_hkArray {
 // hkcdTreeQueries_IfProcessChildren_Default_call_AabbOverlapsNearMissAabbWrapper_hkArray - hknpStaticCompoundShape.obj
@@ -156,7 +156,7 @@ int hkcdTreeQueries_IfProcessChildren_Default_call_AabbOverlapsNearMissAabbWrapp
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpStaticCompoundShapeInternals_1_hkArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141548950
+// @f4 0x141548950  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpStaticCompoundShape {
 // twin propagate: copied from matched 0x1415487e0 (byte-identical normalised body), references renamed positionally

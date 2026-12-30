@@ -25,7 +25,7 @@
 #include "types/BGSCameraPath.h"
 #include "types/PATH_DATA.h"
 
-// @f4 0x14049f320
+// @f4 0x14049f320  shared/tesforms/gameplay/BGSCameraPath.cpp:49
 namespace ns_BGSCameraPath_ctor {
 struct BGSCameraPath;
 
@@ -68,7 +68,7 @@ void* BGSCameraPath_ctor(BGSCameraPath* apArg1)
 }
 }   // namespace ns_BGSCameraPath_ctor
 
-// @f4 0x14049f4d0
+// @f4 0x14049f4d0  shared/tesforms/gameplay/BGSCameraPath.cpp:121
 namespace ns_BGSCameraPath_InitializeData {
 // Sets a camera path form's data to its defaults: no path flags, no parent or previous path.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -96,7 +96,7 @@ void BGSCameraPath::InitializeData()
 }
 }   // namespace ns_BGSCameraPath_InitializeData
 
-// @f4 0x14049f4f0
+// @f4 0x14049f4f0  shared/tesforms/gameplay/BGSCameraPath.cpp:133
 namespace ns_BGSCameraPath_ClearData {
 extern unsigned char MemoryManager_Instance_cbuffer[];     // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;            // MemoryManager uiinitFence
@@ -173,7 +173,7 @@ void BGSCameraPath::ClearData()
 }
 }   // namespace ns_BGSCameraPath_ClearData
 
-// @f4 0x14049f5f0
+// @f4 0x14049f5f0  shared/tesforms/gameplay/BGSCameraPath.cpp:156
 namespace ns_BGSCameraPath_CreateDuplicateForm {
 class BGSCameraPath;
 class NiFormArray;
@@ -291,7 +291,7 @@ TESForm* BGSCameraPath::CreateDuplicateForm(bool abCreateEditorID, CopyMap* apCo
 }
 }   // namespace ns_BGSCameraPath_CreateDuplicateForm
 
-// @f4 0x14049f810
+// @f4 0x14049f810  shared/tesforms/gameplay/BGSCameraPath.cpp:206
 namespace ns_BGSCameraPath_Load {
 enum ChunkID
 {
@@ -658,7 +658,7 @@ bool BGSCameraPath::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSCameraPath_Load
 
-// @f4 0x14049fb80
+// @f4 0x14049fb80  shared/tesforms/gameplay/BGSCameraPath.cpp:291
 namespace ns_BGSCameraPath_InitItemImpl {
 class TESFile;
 
@@ -805,7 +805,7 @@ void BGSCameraPath::InitItemImpl() {
 }
 }   // namespace ns_BGSCameraPath_InitItemImpl
 
-// @f4 0x1404a0100
+// @f4 0x1404a0100  shared/tesforms/gameplay/BGSCameraPath.cpp:523
 namespace ns_BGSCameraPath_CheckParents {
 class TESForm {
 public:
@@ -889,7 +889,7 @@ bool BGSCameraPath::CheckParents(NiFormArray *apParentArray) {
 }
 }   // namespace ns_BGSCameraPath_CheckParents
 
-// @f4 0x1404a0280
+// @f4 0x1404a0280  shared/tesforms/gameplay/BGSCameraPath.cpp:586
 namespace ns_BGSCameraPath_CreateChildArray {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -964,7 +964,7 @@ NiFormArray* BGSCameraPath::BGSCameraPath_CreateChildArray()
 }
 }   // namespace ns_BGSCameraPath_CreateChildArray
 
-// @f4 0x1404a0340
+// @f4 0x1404a0340  shared/tesforms/gameplay/BGSCameraPath.cpp:595
 struct RecordFlags
 {
     bool : 7;
@@ -978,7 +978,7 @@ bool BGSCameraPath_GetAllowNoShots(const void* record)
     return flags->highFlag;
 }
 
-// @f4 0x1404a0350
+// @f4 0x1404a0350  shared/tesforms/gameplay/BGSCameraPath.cpp:605
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -988,7 +988,7 @@ void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1404a0370
+// @f4 0x1404a0370  shared/tesforms/gameplay/BGSCameraPath.cpp:615
 namespace ns_BGSCameraPath_GetRandomPaths {
 struct BGSCameraPath
 {
@@ -1004,7 +1004,7 @@ bool BGSCameraPath::GetRandomPaths() const
 }
 }   // namespace ns_BGSCameraPath_GetRandomPaths
 
-// @f4 0x1404a0380
+// @f4 0x1404a0380  shared/tesforms/gameplay/BGSCameraPath.cpp:625
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1014,7 +1014,7 @@ void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1404a03a0
+// @f4 0x1404a03a0  shared/tesforms/gameplay/BGSCameraPath.cpp:635
 namespace ns_BGSCameraPath_GetZoomDefault {
 struct BGSCameraPath {
     uint8_t unk00[0x38];
@@ -1029,7 +1029,7 @@ bool BGSCameraPath::GetZoomDefault()
 }
 }   // namespace ns_BGSCameraPath_GetZoomDefault
 
-// @f4 0x1404a03c0
+// @f4 0x1404a03c0  shared/tesforms/gameplay/BGSCameraPath.cpp:644
 // Clears two flag bits in a byte field. // src: reasoned name
 
 void BGSCameraPath_SetZoomDefault(void* self)
@@ -1037,7 +1037,7 @@ void BGSCameraPath_SetZoomDefault(void* self)
     ((fields::BGSCameraPath *)self)->data_cFlags &= 0xfc;
 }
 
-// @f4 0x1404a03d0
+// @f4 0x1404a03d0  shared/tesforms/gameplay/BGSCameraPath.cpp:652
 namespace ns_BGSCameraPath_GetZoomDisable {
 struct BGSCameraPath
 {
@@ -1106,7 +1106,7 @@ bool BGSCameraPath::GetZoomDisable() const
 }
 }   // namespace ns_BGSCameraPath_GetZoomDisable
 
-// @f4 0x1404a03e0
+// @f4 0x1404a03e0  shared/tesforms/gameplay/BGSCameraPath.cpp:661
 // Reasoned: two flags in the byte at 0x38: sets bit 0, clears bit 1.
 struct BGSCameraPath_SetZoomDisable_Object
 {
@@ -1124,7 +1124,7 @@ void BGSCameraPath_SetZoomDisable_Object::BGSCameraPath_SetZoomDisable()
     pending = 0;
 }
 
-// @f4 0x1404a0400
+// @f4 0x1404a0400  shared/tesforms/gameplay/BGSCameraPath.cpp:669
 namespace ns_BGSCameraPath_GetZoomShotList {
 struct BGSCameraPath
 {
@@ -1140,7 +1140,7 @@ bool BGSCameraPath::GetZoomShotList() const
 }
 }   // namespace ns_BGSCameraPath_GetZoomShotList
 
-// @f4 0x1404a0410
+// @f4 0x1404a0410  shared/tesforms/gameplay/BGSCameraPath.cpp:678
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30;
@@ -1154,7 +1154,7 @@ void SetSecondAndClearFirstFlag(Record* record)
     record->flags |= 2;
 }
 
-// @f4 0x1404a06e0
+// @f4 0x1404a06e0  shared/tesforms/gameplay/BGSCameraPath.cpp:878
 namespace ns_BGSCameraPath_GetChildByIndex {
 
 TESForm* NiFormArray_GetFormAt(void* p);
@@ -1176,7 +1176,7 @@ BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex()
 }
 }   // namespace ns_BGSCameraPath_GetChildByIndex
 
-// @f4 0x1404a0750
+// @f4 0x1404a0750  shared/tesforms/gameplay/BGSCameraPath.cpp:907
 namespace ns_BGSCameraPath_InsertChildAtIndex {
 // src: PC_PDB_2019 0x1404a0750 (Shared/TESForms/Gameplay/BGSCameraPath.cpp)
 // BGSCameraPath::InsertChildAtIndex: links a child camera path into this path's child list at the given index
@@ -1280,7 +1280,7 @@ void BGSCameraPath::InsertChildAtIndex(unsigned int aiIndex, BGSCameraPath* apNe
 }
 }   // namespace ns_BGSCameraPath_InsertChildAtIndex
 
-// @f4 0x1404a0890
+// @f4 0x1404a0890  shared/tesforms/gameplay/BGSCameraPath.cpp:941
 namespace ns_BGSCameraPath_InsertChildAfterPath {
 struct ItemList;
 struct Item;
@@ -1322,7 +1322,7 @@ void BGSCameraPath::BGSCameraPath_InsertChildAfterPath(Item* apPrevPath, Entry* 
 }
 }   // namespace ns_BGSCameraPath_InsertChildAfterPath
 
-// @f4 0x1404a08f0
+// @f4 0x1404a08f0  shared/tesforms/gameplay/BGSCameraPath.cpp:962
 namespace ns_BGSCameraPath_RemoveChildAtIndex {
 extern "C" void* NiFormArray_GetFormAt(void* self, uint32_t index);
 extern "C" void* RTDynamicCast(void* obj, void* typeInfo, void* srcType, void* targetType, int flags);
@@ -1390,7 +1390,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(BGSCameraPath* self, uint32_t a
 }
 }   // namespace ns_BGSCameraPath_RemoveChildAtIndex
 
-// @f4 0x1404a09d0
+// @f4 0x1404a09d0  shared/tesforms/gameplay/BGSCameraPath.cpp:983
 uint64_t NiFormArray_GetIndexForForm(uint64_t);
 uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 
@@ -1405,7 +1405,7 @@ void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
     }
 }
 
-// @f4 0x1404a0a10
+// @f4 0x1404a0a10  shared/tesforms/gameplay/BGSCameraPath.cpp:999
 namespace ns_BGSCameraPath_ContainsChild {
 // src: reasoned name. True when the given camera path is this path or (recursively) one of the paths in its child
 // list (+0x40; entries are TESForms cast to BGSCameraPath through RTTI).
@@ -1456,7 +1456,7 @@ bool BGSCameraPath::ContainsPath(BGSCameraPath* apChild)
 }
 }   // namespace ns_BGSCameraPath_ContainsChild
 
-// @f4 0x1404a0ae0
+// @f4 0x1404a0ae0  shared/tesforms/gameplay/BGSCameraPath.cpp:1030
 namespace ns_BGSCameraPath_DetachFromParent {
 class TESForm;
 struct Parent;
@@ -1526,7 +1526,7 @@ void BGSCameraPath_DetachFromParent(TESForm* form)
 }
 }   // namespace ns_BGSCameraPath_DetachFromParent
 
-// @f4 0x1404a0ba0
+// @f4 0x1404a0ba0  shared/tesforms/gameplay/BGSCameraPath.cpp:687
 namespace ns_BGSCameraPath_InsertShotAfter {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1615,7 +1615,7 @@ void BGSCameraPath::InsertShotAfter(Entry *apShot, Entry *apAfterShot) {
 }
 }   // namespace ns_BGSCameraPath_InsertShotAfter
 
-// @f4 0x1404a0ea0
+// @f4 0x1404a0ea0  shared/tesforms/gameplay/BGSCameraPath.cpp:769
 namespace ns_BGSCameraPath_CheckShotConditions {
 class BGSCameraPath;
 class TESObjectREFR;
@@ -1649,7 +1649,7 @@ extern "C" bool BGSCameraPath_CheckShotConditions(BGSCameraPath* a, TESObjectREF
 }
 }   // namespace ns_BGSCameraPath_CheckShotConditions
 
-// @f4 0x1404a0f40
+// @f4 0x1404a0f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraPath_lambda_ff519182_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1665,7 +1665,7 @@ bool BGSCameraPath_lambda_ff519182_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSCameraPath_lambda_ff519182_operator_call
 
-// @f4 0x1404a0fd0
+// @f4 0x1404a0fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraPath_lambda_7a185656_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1677,7 +1677,7 @@ bool BGSCameraPath_lambda_7a185656_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSCameraPath_lambda_7a185656_operator_call
 
-// @f4 0x1404a0ff0
+// @f4 0x1404a0ff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1691,7 +1691,7 @@ bool BGSCameraPath_lambda_7a185656_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl
 
-// @f4 0x1404a1020
+// @f4 0x1404a1020  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1718,7 +1718,7 @@ bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** tab
     return found;
 }
 
-// @f4 0x1404a10c0
+// @f4 0x1404a10c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_ctor {
 class BGSCameraPath;
 
@@ -1743,7 +1743,7 @@ ConcreteFormFactory<BGSCameraPath, 100>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_ctor
 
-// @f4 0x1404a10f0
+// @f4 0x1404a10f0  gamebryo/corelibs/nimain/NiTLargeArray.inl:20
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_ctor {
 
 extern void* NiMalloc_uint64(size_t bytes);
@@ -1774,7 +1774,7 @@ NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::NiTLargeArray(
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_ctor
 
-// @f4 0x1404a1140
+// @f4 0x1404a1140  gamebryo/corelibs/nimain/NiTLargeArray.inl:399
 namespace ns_NiTLargePrimitiveArray_TESForm_ctor {
 extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
 extern "C" void* NiTLargePrimitiveArray_TESForm_vftable;
@@ -1806,7 +1806,7 @@ extern "C" NiTLargePrimitiveArray* NiTLargePrimitiveArray_TESForm_ctor(NiTLargeP
 }
 }   // namespace ns_NiTLargePrimitiveArray_TESForm_ctor
 
-// @f4 0x1404a11d0
+// @f4 0x1404a11d0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_BGSCameraShot_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1832,7 +1832,7 @@ void BSSimpleList_BGSCameraShot_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_dtor
 
-// @f4 0x1404a1270
+// @f4 0x1404a1270  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_dtor {
 class BGSCameraPath;
 
@@ -2030,7 +2030,7 @@ void* NiFormArray_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_NiFormArray_scalar_deleting_dtor
 
-// @f4 0x1404a1580
+// @f4 0x1404a1580  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_BGSCameraShot_AddHead {
 struct ListItem;
 
@@ -2087,7 +2087,7 @@ void BSSimpleList_BGSCameraShot_AddHead(ListNode* list, ListItem* const* item, N
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_AddHead
 
-// @f4 0x1404a1620
+// @f4 0x1404a1620  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_BGSCameraShot_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -2141,7 +2141,7 @@ void ListNode::BSSimpleList_BGSCameraShot_AddTail(void* const& value, ListNode* 
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_AddTail
 
-// @f4 0x1404a16f0
+// @f4 0x1404a16f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_Create {
 // The shared memory manager and its initialisation state.  src: shared header note
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
@@ -2200,7 +2200,7 @@ BGSCameraPath* ConcreteFormFactory_BGSCameraPath_100_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_Create
 
-// @f4 0x1404a1790
+// @f4 0x1404a1790  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2 {
 struct HashTable
 {
@@ -2235,7 +2235,7 @@ HashNode* BSTScatterTableKernel_GetAt_BGSCameraPath_2(HashTable* table, HashNode
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2
 
-// @f4 0x1404a17f0
+// @f4 0x1404a17f0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -2288,7 +2288,7 @@ bool BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator(HashTabl
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1404a18c0
+// @f4 0x1404a18c0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2300,7 +2300,7 @@ ENUM_FORM_ID GetBGSCameraPathFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID
 
-// @f4 0x1404a18d0
+// @f4 0x1404a18d0  shared/formcomponents/TESForm.h:215
 class BGSCameraPathFactory
 {
 public:
@@ -2316,11 +2316,11 @@ const char* BGSCameraPathFactory::ConcreteFormFactory_BGSCameraPath_100_GetFormN
     return formName;
 }
 
-// @f4 0x1404a18e0
+// @f4 0x1404a18e0  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_BGSCameraShot_GetItem(void* self) { return self; }
 
-// @f4 0x1404a18f0
+// @f4 0x1404a18f0  bscore/BSSimpleList.inl:86
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2330,7 +2330,7 @@ void* BSSimpleList_BGSCameraShot_GetNext(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1404a1900
+// @f4 0x1404a1900  shared/tesforms/gameplay/BGSCameraPath.h:95
 namespace ns_BGSCameraPath_GetParentPath {
 struct BGSCameraPath {
     uint64_t unk00;
@@ -2351,7 +2351,7 @@ BGSCameraPath* BGSCameraPath::GetParentPath() {
 }
 }   // namespace ns_BGSCameraPath_GetParentPath
 
-// @f4 0x1404a1910
+// @f4 0x1404a1910  shared/tesforms/gameplay/BGSCameraPath.h:101
 namespace ns_BGSCameraPath_GetPrevPath {
 struct BGSCameraPath {
     uint64_t unk00;
@@ -2373,7 +2373,7 @@ BGSCameraPath* BGSCameraPath::GetPrevPath() {
 }
 }   // namespace ns_BGSCameraPath_GetPrevPath
 
-// @f4 0x1404a1920
+// @f4 0x1404a1920  shared/tesforms/gameplay/BGSCameraPath.h:112
 namespace ns_BGSCameraPath_GetShotList {
 struct BGSCameraPath {
     uint64_t unk00;
@@ -2390,7 +2390,7 @@ void* BGSCameraPath::GetShotList() {
 }
 }   // namespace ns_BGSCameraPath_GetShotList
 
-// @f4 0x1404a1930
+// @f4 0x1404a1930  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2402,7 +2402,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, u
     return rdx + (offset * 8);
 }
 
-// @f4 0x1404a1950
+// @f4 0x1404a1950  bscore/BSSimpleList.inl:46
 
 extern "C" bool BSSimpleList_BGSCameraShot_IsEmpty(TargetStruct* self)
 {
@@ -2413,7 +2413,7 @@ extern "C" bool BSSimpleList_BGSCameraShot_IsEmpty(TargetStruct* self)
     return true;
 }
 
-// @f4 0x1404a1970
+// @f4 0x1404a1970  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_BGSCameraShot_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2484,7 +2484,7 @@ void BSSimpleList_BGSCameraShot_Remove(ListNode* list, void* const* item, NodeDe
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_Remove
 
-// @f4 0x1404a1aa0
+// @f4 0x1404a1aa0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_BGSCameraShot_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2523,7 +2523,7 @@ void BSSimpleList_BGSCameraShot_RemoveAll(void** self, void (*apDeallocateFn)(vo
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_RemoveAll
 
-// @f4 0x1404a1b70
+// @f4 0x1404a1b70  gamebryo/corelibs/nimain/NiTLargeArray.inl:226
 struct Container {
     uint64_t unk00;
     void** data;
@@ -2551,7 +2551,7 @@ extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(Conta
     return value;
 }
 
-// @f4 0x1404a1bb0
+// @f4 0x1404a1bb0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_BGSCameraShot_RemoveHead {
 struct ListNode
 {
@@ -2597,7 +2597,7 @@ void BSSimpleList_BGSCameraShot_RemoveHead(ListNode* head, NodeDisposer apDeallo
 }
 }   // namespace ns_BSSimpleList_BGSCameraShot_RemoveHead
 
-// @f4 0x1429cf640
+// @f4 0x1429cf640  shared/tesforms/gameplay/BGSCameraPath.cpp:36
 extern unsigned char sCameraPathFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());

@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkBool.h"
 
-// @f4 0x141930db0
+// @f4 0x141930db0  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:14
 namespace ns_hkpPulleyConstraintData_ctor {
 
 
@@ -78,7 +78,7 @@ hkpPulleyConstraintData::hkpPulleyConstraintData()
 }
 }   // namespace ns_hkpPulleyConstraintData_ctor
 
-// @f4 0x141930e10
+// @f4 0x141930e10  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:48
 struct Obj
 {
     int hkpPulleyConstraintData_getType();
@@ -89,7 +89,7 @@ int Obj::hkpPulleyConstraintData_getType()
     return 0xf;
 }
 
-// @f4 0x141930e50
+// @f4 0x141930e50  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:24
 void hkpConstraintData_getConstraintInfoUtil(void* dest, uint32_t size, const void* src);
 
 void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* src)
@@ -97,7 +97,7 @@ void hkpPulleyConstraintData_getConstraintInfo(char* object, const void* src)
     hkpConstraintData_getConstraintInfoUtil(object + 0x20, 0x70, src);
 }
 
-// @f4 0x141930e70
+// @f4 0x141930e70  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:29
 namespace ns_hkpPulleyConstraintData_getRuntimeInfo {
 // src: PC_PDB_2019 0x141930e70
 
@@ -134,7 +134,7 @@ void hkpPulleyConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstraintDa
 }
 }   // namespace ns_hkpPulleyConstraintData_getRuntimeInfo
 
-// @f4 0x141930e90
+// @f4 0x141930e90  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.h:38
 namespace ns_hkpPulleyConstraintData_Atoms_ctor {
 struct Atoms;
 
@@ -154,7 +154,7 @@ Atoms* hkpPulleyConstraintData_Atoms_ctor(Atoms* apArg1)
 }
 }   // namespace ns_hkpPulleyConstraintData_Atoms_ctor
 
-// @f4 0x141930eb0
+// @f4 0x141930eb0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1234
 namespace ns_hkpPulleyConstraintAtom_ctor {
 struct hkpPulleyConstraintAtom;
 
@@ -189,7 +189,7 @@ void* hkpPulleyConstraintData_dtor(hkpPulleyConstraintData* apArg1)
 }
 }   // namespace ns_hkpPulleyConstraintData_dtor
 
-// @f4 0x141930ed0
+// @f4 0x141930ed0  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.h:54
 namespace ns_hkpPulleyConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 

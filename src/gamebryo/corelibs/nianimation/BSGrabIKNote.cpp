@@ -10,7 +10,7 @@
 #include "types/NiStream.h"
 #include "types/BSGrabIKNote.h"
 
-// @f4 0x141c483f0
+// @f4 0x141c483f0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:88
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -69,7 +69,7 @@ void LoadBinary(BSGrabIKNoteStreamView* object, PairStream& stream)
     PairLoadBinary(stream, object->value20);
 }
 
-// @f4 0x141c48480
+// @f4 0x141c48480  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:101
 void BSAnimNote_LinkObject();
 
 void BSGrabIKNote_LinkObject(void)
@@ -78,7 +78,7 @@ void BSGrabIKNote_LinkObject(void)
     return;
 }
 
-// @f4 0x141c48490
+// @f4 0x141c48490  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:113
 unsigned char BSAnimNote_RegisterStreamables();
 
 bool BSGrabIKNote_RegisterStreamables()
@@ -87,7 +87,7 @@ bool BSGrabIKNote_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c484b0
+// @f4 0x141c484b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:127
 namespace ns_BSGrabIKNote_SaveBinary {
 // Binary input/output stream the object loader reads from.  src: RTTI
 class NiBinaryStream {
@@ -130,7 +130,7 @@ void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& arStream)
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary
 
-// @f4 0x141c48660
+// @f4 0x141c48660  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:59
 namespace ns_BSGrabIKNote_CreateClone {
 // src: PC_PDB_2019 0x141c48660
 // NiObject* BSGrabIKNote::CreateClone(NiCloningProcess& arCloneData) (Gamebryo/CoreLibs/NiAnimation/BSGrabIKNote.cpp):
@@ -229,7 +229,7 @@ NiObject* BSGrabIKNote::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSGrabIKNote_CreateClone
 
-// @f4 0x141c48710
+// @f4 0x141c48710  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:71
 namespace ns_BSGrabIKNote_CopyMembers {
 struct BSGrabIKNote;
 struct Arg1;
@@ -263,7 +263,7 @@ void BSGrabIKNote::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSGrabIKNote_CopyMembers
 
-// @f4 0x141c48750
+// @f4 0x141c48750  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:36
 namespace ns_BSGrabIKNote_ctor_GRABIK_ARM {
 struct BSGrabIKNote;
 
@@ -294,7 +294,7 @@ BSGrabIKNote* BSGrabIKNote_ctor_GRABIK_ARM(BSGrabIKNote* apThis, float afTime, u
 }
 }   // namespace ns_BSGrabIKNote_ctor_GRABIK_ARM
 
-// @f4 0x141c487c0
+// @f4 0x141c487c0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:41
 namespace ns_BSGrabIKNote_ctor_float {
 struct BSGrabIKNote;
 
@@ -323,7 +323,7 @@ BSGrabIKNote* BSGrabIKNote_ctor(BSGrabIKNote* apThis, float afTime)
 }
 }   // namespace ns_BSGrabIKNote_ctor_float
 
-// @f4 0x141c48810
+// @f4 0x141c48810  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:46
 namespace ns_BSGrabIKNote_ctor {
 struct BSGrabIKNote;
 
@@ -350,7 +350,7 @@ BSGrabIKNote::BSGrabIKNote()
 }
 }   // namespace ns_BSGrabIKNote_ctor
 
-// @f4 0x141c489b0
+// @f4 0x141c489b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSGrabIKNote_CreateObject();
 
@@ -360,7 +360,7 @@ void CreateNS_BSGrabIKNote_Create(void)
     return;
 }
 
-// @f4 0x141c489c0
+// @f4 0x141c489c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM {
 class NiBinaryStream
 {
@@ -386,7 +386,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM(NiBinaryStream* is, const void* 
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM
 
-// @f4 0x141c489e0
+// @f4 0x141c489e0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE {
 struct NiBinaryStream
 {
@@ -405,7 +405,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* is, uint64_t a
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE
 
-// @f4 0x141c48a00
+// @f4 0x141c48a00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
@@ -463,7 +463,7 @@ void NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM(NiBinaryStream& os, uint32_t* pV
 }
 }   // namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM
 
-// @f4 0x141c48a30
+// @f4 0x141c48a30  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_STATE {
 
 // src: RTTI
@@ -521,7 +521,7 @@ void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& stream, BSGr
 }
 }   // namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_STATE
 
-// @f4 0x141c48a60
+// @f4 0x141c48a60  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM {
 struct NiBinaryStream
 {
@@ -542,7 +542,7 @@ void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM
 
-// @f4 0x141c48a90
+// @f4 0x141c48a90  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE {
 struct NiBinaryStream
 {
@@ -563,7 +563,7 @@ void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE
 
-// @f4 0x141c48ac0
+// @f4 0x141c48ac0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM {
 struct NiStream
 {
@@ -579,7 +579,7 @@ void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(NiStream* kStream, void* context
 }
 }   // namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM
 
-// @f4 0x141c48af0
+// @f4 0x141c48af0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE {
 struct NiStream
 {
@@ -595,7 +595,7 @@ void NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE(NiStream* kStream, void* conte
 }
 }   // namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE
 
-// @f4 0x141c48b20
+// @f4 0x141c48b20  gamebryo/corelibs/nianimation/BSAnimNote.h:67
 namespace ns_BSAnimNote_ctor {
 struct BSAnimNote;
 
@@ -641,7 +641,7 @@ void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c48be0
+// @f4 0x141c48be0  gamebryo/corelibs/nianimation/BSAnimNote.h:42
 namespace ns_BSAnimNote_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSAnimNote_ms_RTTI;
@@ -658,7 +658,7 @@ const NiRTTI* BSAnimNote::GetRTTI() const
 }
 }   // namespace ns_BSAnimNote_GetRTTI
 
-// @f4 0x141c48bf0
+// @f4 0x141c48bf0  gamebryo/corelibs/nianimation/BSGrabIKNote.h:32
 namespace ns_BSGrabIKNote_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSGrabIKNote_ms_RTTI;
@@ -675,7 +675,7 @@ const NiRTTI* BSGrabIKNote::GetRTTI() const
 }
 }   // namespace ns_BSGrabIKNote_GetRTTI
 
-// @f4 0x142af1d90
+// @f4 0x142af1d90  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGrabIKNote_ms_RTTI;

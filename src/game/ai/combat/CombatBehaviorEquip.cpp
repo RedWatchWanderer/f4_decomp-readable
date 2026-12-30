@@ -25,7 +25,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141105e40
+// @f4 0x141105e40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -40,7 +40,7 @@ PairB220* CombatBehaviorEquip_lambda_3763db3e_ctor(PairB220* self, void* first, 
     return self;
 }
 
-// @f4 0x141105e60
+// @f4 0x141105e60  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -64,7 +64,7 @@ bool HolderStub::CombatBehaviorEquip_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x141105ea0
+// @f4 0x141105ea0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorEquip_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -72,7 +72,7 @@ unsigned int* CombatBehaviorEquip_lambda_3917b636_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x141105eb0
+// @f4 0x141105eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorEquip_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -94,7 +94,7 @@ bool CombatBehaviorEquip_lambda_3917b636_operator_call(HandleOwner* owner, void*
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_3917b636_operator_call
 
-// @f4 0x141105f00
+// @f4 0x141105f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -114,7 +114,7 @@ bool CombatBehaviorEquip_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_4b841932_operator_call
 
-// @f4 0x141105f50
+// @f4 0x141105f50  game/ai/combat/CombatBehaviorEquip.cpp:27
 namespace ns_CombatBehaviorEquipContext_ctor_uint {
 class CombatFormObject {
 public:
@@ -181,7 +181,7 @@ CombatBehaviorEquipContext::CombatBehaviorEquipContext(unsigned int auiSlot):uiS
 
 }   // namespace ns_CombatBehaviorEquipContext_ctor_uint
 
-// @f4 0x141105ff0
+// @f4 0x141105ff0  game/ai/combat/CombatBehaviorEquip.cpp:36
 namespace ns_CombatBehaviorEquipContext_CheckEquipmentChanged {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -265,7 +265,7 @@ bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 }
 }   // namespace ns_CombatBehaviorEquipContext_CheckEquipmentChanged
 
-// @f4 0x1411060e0
+// @f4 0x1411060e0  game/ai/combat/CombatBehaviorEquip.cpp:61
 class CombatInventoryItem;
 class CombatController
 {
@@ -306,7 +306,7 @@ bool CombatBehaviorEquipContext::CanEquipItem() const
     return inventory->CanEquip(slot, item);
 }
 
-// @f4 0x141106120
+// @f4 0x141106120  game/ai/combat/CombatBehaviorEquip.cpp:68
 namespace ns_CombatBehaviorEquipContext_EquipItem {
 uint64_t CombatInventory_Equip(uint64_t, uint32_t, uint64_t);
 
@@ -326,7 +326,7 @@ uint8_t CombatBehaviorEquipContext_EquipItem(uint64_t self)
 }
 }   // namespace ns_CombatBehaviorEquipContext_EquipItem
 
-// @f4 0x141106180
+// @f4 0x141106180  game/ai/combat/CombatBehaviorEquip.cpp:77
 namespace ns_CombatBehaviorEquipContext_GetEquipmentType {
 uint64_t CombatInventory_GetEquipSlot(uint64_t, uint32_t);
 uint64_t CombatInventoryItemSlot_GetSlotIndex(uint64_t, uint64_t);
@@ -366,7 +366,7 @@ uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 }
 }   // namespace ns_CombatBehaviorEquipContext_GetEquipmentType
 
-// @f4 0x141106210
+// @f4 0x141106210  game/ai/combat/CombatBehaviorEquip.cpp:92
 namespace ns_CombatBehaviorEquipContext_SaveGame {
 // A growable byte buffer that values are appended to.
 struct OutputStream;
@@ -423,7 +423,7 @@ void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStrea
 }
 }   // namespace ns_CombatBehaviorEquipContext_SaveGame
 
-// @f4 0x1411062a0
+// @f4 0x1411062a0  game/ai/combat/CombatBehaviorEquip.cpp:103
 namespace ns_CombatBehaviorEquipContext_LoadGame {
 
 
@@ -454,7 +454,7 @@ void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource*
 }
 }   // namespace ns_CombatBehaviorEquipContext_LoadGame
 
-// @f4 0x1411067c0
+// @f4 0x1411067c0  game/ai/combat/CombatBehaviorEquip.cpp:166
 void CombatBehaviorEquipObject_Enter();
 
 void CombatBehaviorEquipRangedWeapon_Enter(void)
@@ -463,7 +463,7 @@ void CombatBehaviorEquipRangedWeapon_Enter(void)
     return;
 }
 
-// @f4 0x1411069a0
+// @f4 0x1411069a0  game/ai/combat/CombatBehaviorEquip.cpp:195
 namespace ns_CombatBehaviorEquipSpell_Update {
 struct Actor;
 
@@ -593,7 +593,7 @@ void CombatBehaviorEquipSpell::Update()
 }
 }   // namespace ns_CombatBehaviorEquipSpell_Update
 
-// @f4 0x141106a90
+// @f4 0x141106a90  game/ai/AIProcess.h:1380
 namespace ns_CombatBehaviorEquip_lambda_ae7b9ce8_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -606,7 +606,7 @@ int CombatBehaviorEquip_lambda_ae7b9ce8_operator_call(Target** slot)
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_ae7b9ce8_operator_call
 
-// @f4 0x141106ac0
+// @f4 0x141106ac0  game/ai/AIProcess.h:1395
 namespace ns_CombatBehaviorEquip_lambda_924e7a75_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -619,7 +619,7 @@ int CombatBehaviorEquip_lambda_924e7a75_operator_call(Target** slot)
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_924e7a75_operator_call
 
-// @f4 0x141106b20
+// @f4 0x141106b20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorEquip_lambda_06d12051_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -632,7 +632,7 @@ bool CombatBehaviorEquip_lambda_06d12051_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_06d12051_operator_call
 
-// @f4 0x141106ba0
+// @f4 0x141106ba0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -643,7 +643,7 @@ bool CombatBehaviorEquip_lambda_052cc04c_operator_call(unsigned int* apValue, vo
 	return false;
 }
 
-// @f4 0x141106c20
+// @f4 0x141106c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorEquip_lambda_26478e74_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -656,7 +656,7 @@ bool CombatBehaviorEquip_lambda_26478e74_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_26478e74_operator_call
 
-// @f4 0x141106cb0
+// @f4 0x141106cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_f0e344a3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -669,7 +669,7 @@ bool CombatBehaviorEquip_lambda_f0e344a3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_f0e344a3_operator_call
 
-// @f4 0x141106cd0
+// @f4 0x141106cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -681,7 +681,7 @@ bool CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl
 
-// @f4 0x141106d20
+// @f4 0x141106d20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_0e826e2d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -701,7 +701,7 @@ bool CombatBehaviorEquip_lambda_0e826e2d_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_0e826e2d_operator_call
 
-// @f4 0x141106d70
+// @f4 0x141106d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -721,7 +721,7 @@ bool CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl
 
-// @f4 0x141106df0
+// @f4 0x141106df0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_9c64fc20_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -748,7 +748,7 @@ bool CombatBehaviorEquip_lambda_9c64fc20_operator_call(void* context, Entry** aH
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_9c64fc20_operator_call
 
-// @f4 0x141106e40
+// @f4 0x141106e40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -768,7 +768,7 @@ bool CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl
 
-// @f4 0x141106ec0
+// @f4 0x141106ec0  game/ai/AIProcess.h:1441
 namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -784,7 +784,7 @@ int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, c
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call
 
-// @f4 0x141106f00
+// @f4 0x141106f00  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int CombatBehaviorEquip_lambda_0a0e6669_operator_call(void* apArg1)
@@ -794,7 +794,7 @@ int CombatBehaviorEquip_lambda_0a0e6669_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x141106f90
+// @f4 0x141106f90  game/ai/AIProcess.h:1441
 namespace ns_CombatBehaviorEquip_lambda_5c2196ff_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -818,7 +818,7 @@ uint32_t CombatBehaviorEquip_lambda_5c2196ff_operator_call(Functor* self, Form**
 }
 }   // namespace ns_CombatBehaviorEquip_lambda_5c2196ff_operator_call
 
-// @f4 0x141107010
+// @f4 0x141107010  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(void* element, void* first, void* second);
@@ -835,7 +835,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5
 
-// @f4 0x141107090
+// @f4 0x141107090  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1 {
 struct BGSEquipSlot;
 struct Key;
@@ -878,7 +878,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1
 
-// @f4 0x141107160
+// @f4 0x141107160  game/ai/combat/CombatBlackboard.inl:568
 namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipContext {
 struct Item;
 struct Key;
@@ -906,7 +906,7 @@ Item* Array::CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipCon
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipContext
 
-// @f4 0x141107290
+// @f4 0x141107290  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext {
 // addr: 0x140886780
 // src: reasoned name
@@ -978,7 +978,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* a
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext
 
-// @f4 0x1411073f0
+// @f4 0x1411073f0  game/ai/combat/CombatBlackboard.inl:623
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext {
 
 struct Entry;
@@ -1026,7 +1026,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, BG
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext
 
-// @f4 0x142abd110
+// @f4 0x142abd110  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorEquip {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorEquip();
@@ -1046,7 +1046,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorEquip
 
-// @f4 0x142abd140
+// @f4 0x142abd140  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1055,7 +1055,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abd150
+// @f4 0x142abd150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip();
@@ -1066,7 +1066,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip
 
-// @f4 0x142abd160
+// @f4 0x142abd160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip();
@@ -1077,7 +1077,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip
 
-// @f4 0x142abd170
+// @f4 0x142abd170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip();
@@ -1088,7 +1088,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip
 
-// @f4 0x142abd180
+// @f4 0x142abd180  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip();
@@ -1099,7 +1099,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip
 
-// @f4 0x142abd190
+// @f4 0x142abd190  bscore/bscoremath.h:47
 extern float DEG_1_CombatBehaviorEquip;
 extern float DEG_15_CombatBehaviorEquip;
 
@@ -1109,7 +1109,7 @@ void init_DEG_15_CombatBehaviorEquip()
     DEG_15_CombatBehaviorEquip = DEG_1_CombatBehaviorEquip * 15.0f;
 }
 
-// @f4 0x142abd1b0
+// @f4 0x142abd1b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorEquip {
 extern float DEG_TO_RAD_CombatBehaviorEquip;
 extern float DEG_1_CombatBehaviorEquip;
@@ -1120,7 +1120,7 @@ void init_DEG_1_CombatBehaviorEquip()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorEquip
 
-// @f4 0x142abd1d0
+// @f4 0x142abd1d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorEquip[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1129,7 +1129,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorEquip()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorEquip, 0);
 }
 
-// @f4 0x142abd1e0
+// @f4 0x142abd1e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorEquip {
 extern float fHk2BSScaleSC_CombatBehaviorEquip;
 extern float fBS2HkScaleSC_CombatBehaviorEquip;
@@ -1141,7 +1141,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorEquip()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorEquip
 
-// @f4 0x142abd200
+// @f4 0x142abd200  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorEquip {
 extern float DEG_15_CombatBehaviorEquip;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorEquip;
@@ -1152,7 +1152,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorEquip()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorEquip
 
-// @f4 0x142abd220
+// @f4 0x142abd220  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorEquip {
 extern float DEG_15_CombatBehaviorEquip;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorEquip;
@@ -1163,7 +1163,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorEquip
 
-// @f4 0x142abd240
+// @f4 0x142abd240  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorEquip {
 extern float DEG_1_CombatBehaviorEquip;
 extern float fSmallAngleS_CombatBehaviorEquip;
@@ -1174,7 +1174,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorEquip()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorEquip
 
-// @f4 0x142abd260
+// @f4 0x142abd260  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorEquip {
 extern float DEG_1_CombatBehaviorEquip;
 extern float fSmallAngleSpeedS_CombatBehaviorEquip;
@@ -1185,7 +1185,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorEquip()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorEquip
 
-// @f4 0x142abd280
+// @f4 0x142abd280  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CombatBehaviorEquip;
 extern float vBS2HkScaleSC_CombatBehaviorEquip;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorEquip;
@@ -1198,7 +1198,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorEquip()
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorEquip = fBS2HkScaleSC_CombatBehaviorEquip;
 }
 
-// @f4 0x142abd2b0
+// @f4 0x142abd2b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorEquip {
 extern float fHk2BSScaleSC_CombatBehaviorEquip;
 extern float vHk2BSScaleSC_CombatBehaviorEquip;

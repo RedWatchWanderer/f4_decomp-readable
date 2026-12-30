@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x1401cfac0
+// @f4 0x1401cfac0  shared/misc/GlobalFunc.cpp:1329
 namespace ns_ConfigureFadeNodeRange {
 extern float CELL_WIDTH_FLOAT;
 extern float fLODBoundRadiusMult_uValue_str;
@@ -57,7 +57,7 @@ void ConfigureFadeNodeRange(BSFadeNode& arFadeNode, float afCellWidthMultiplier,
 }
 }   // namespace ns_ConfigureFadeNodeRange
 
-// @f4 0x1401cfdf0
+// @f4 0x1401cfdf0  shared/misc/GlobalFunc.cpp:578
 struct Vector4
 {
     float x;
@@ -122,7 +122,7 @@ int32_t GlobalFunc_lambda_f103ab6d_operator_call(ValueOutput* output, const Valu
     return output->value->w > 0.0f;
 }
 
-// @f4 0x1401d1f10
+// @f4 0x1401d1f10  gamebryo/corelibs/nimain/NiBound.inl:73
 class NiPlane {
 public:
     NiPoint3 normal;

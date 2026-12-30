@@ -23,7 +23,7 @@
 #include "enums/JobListManager.h"
 #include "enums/PluginsFile.h"
 
-// @f4 0x140d360a0
+// @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
 // Game start-up: sets up COM, the ini files, the managers and the main window.
 
@@ -705,7 +705,7 @@ bool Main_StartUp()
 }
 }   // namespace ns_Main_StartUp
 
-// @f4 0x140d36d50
+// @f4 0x140d36d50  game/misc/Main.cpp:10627
 namespace ns_Main_Run {
 class BSSystemMonitor { public: enum TIMER { T0 = 0 }; static void StartTimer(TIMER t); static void StopTimer(TIMER t); };
 class BSShaderAccumulator { public: void ClearSunQueries(); };
@@ -772,7 +772,7 @@ void Main::Run()
 }
 }   // namespace ns_Main_Run
 
-// @f4 0x140d38700
+// @f4 0x140d38700  game/misc/Main.cpp:5726
 namespace ns_Main_Swap {
 
 struct FloatTriple {
@@ -990,7 +990,7 @@ void Main::Swap()
 }
 }   // namespace ns_Main_Swap
 
-// @f4 0x140d38af0
+// @f4 0x140d38af0  game/misc/Main.cpp:6029
 namespace ns_Main_PostSwapProcess {
 struct Main;
 
@@ -1024,7 +1024,7 @@ void Main::PostSwapProcess()
 }
 }   // namespace ns_Main_PostSwapProcess
 
-// @f4 0x140d38de0
+// @f4 0x140d38de0  game/misc/Main.cpp:10861
 // Pumps the thread's window messages.
 void Main_ProcessWindowsMessages() {
     MSG message;
@@ -1035,7 +1035,7 @@ void Main_ProcessWindowsMessages() {
     }
 }
 
-// @f4 0x140d38e60
+// @f4 0x140d38e60  game/misc/Main.cpp:3786
 namespace ns_Main_OnIdle {
 // Main per-frame update: pauses or runs the world depending on open menus,
 // then ticks input, the player, sky, audio, UI, jobs and the renderer.
@@ -1570,7 +1570,7 @@ void Main::OnIdle()
 }
 }   // namespace ns_Main_OnIdle
 
-// @f4 0x140d3c120
+// @f4 0x140d3c120  game/misc/Main.cpp:4428
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
 
@@ -1624,7 +1624,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
     return;
 }
 
-// @f4 0x140d3c1f0
+// @f4 0x140d3c1f0  game/misc/Main.cpp:8441
 namespace ns_Main_ForceFileCacheCallback {
 void* BSAudioManager_QInstance();
 void BSAudioManager_KillAll(void*, int, int);
@@ -1637,7 +1637,7 @@ void Main_ForceFileCacheCallback(bool bPre)
 }
 }   // namespace ns_Main_ForceFileCacheCallback
 
-// @f4 0x140d3c220
+// @f4 0x140d3c220  game/misc/Main.cpp:9215
 namespace ns_Main_DoBeforeNewOrLoad {
 struct DoBeforeNewOrLoadCompletedEvent
 {
@@ -2014,7 +2014,7 @@ void Main::DoBeforeNewOrLoad()
 }
 }   // namespace ns_Main_DoBeforeNewOrLoad
 
-// @f4 0x140d3c320
+// @f4 0x140d3c320  game/misc/Main.cpp:9252
 void InitGameDataThread_Start();
 
 void Main_StartLoadGameData(void)
@@ -2023,7 +2023,7 @@ void Main_StartLoadGameData(void)
     return;
 }
 
-// @f4 0x140d3c330
+// @f4 0x140d3c330  game/misc/Main.cpp:9257
 extern "C" void* InitGameDataThread_pInstance;
 extern "C" void* imp_WaitForSingleObject;
 extern "C" void BSThread_Close(void* self);
@@ -2044,7 +2044,7 @@ extern "C" bool Main_GetCanLoad()
     return !result;
 }
 
-// @f4 0x140d3c5a0
+// @f4 0x140d3c5a0  game/misc/Main.cpp:6842
 namespace ns_Main_SetActive {
 struct Main {
     uint64_t unk00;
@@ -2124,7 +2124,7 @@ void Main::SetActive(bool abValue)
 }
 }   // namespace ns_Main_SetActive
 
-// @f4 0x140d3c6b0
+// @f4 0x140d3c6b0  game/misc/Main.cpp:6801
 namespace ns_Main_WorldRootCamera {
 class NiCamera;
 extern "C" void* Main_spWorldRoot;
@@ -2136,7 +2136,7 @@ struct Obj {
 void* Main_WorldRootCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
 }   // namespace ns_Main_WorldRootCamera
 
-// @f4 0x140d3c6d0
+// @f4 0x140d3c6d0  game/misc/Main.cpp:6811
 namespace ns_Main_MenuRootCamera {
 class NiCamera;
 extern "C" void* Main_spMenuRoot;
@@ -2148,7 +2148,7 @@ struct Obj {
 void* Main_MenuRootCamera() { return ((Obj*)Main_spMenuRoot)->m_v; }
 }   // namespace ns_Main_MenuRootCamera
 
-// @f4 0x140d3c6f0
+// @f4 0x140d3c6f0  game/misc/Main.cpp:6806
 namespace ns_Main_MenuRootCamera3D {
 class NiCamera;
 extern "C" void* Main_sp3DMenuRoot;
@@ -2160,7 +2160,7 @@ struct Obj {
 void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 }   // namespace ns_Main_MenuRootCamera3D
 
-// @f4 0x140d3c710
+// @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
 struct NiRefObject
 {
@@ -2183,7 +2183,7 @@ void Main_FreeMenuRootNode()
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
-// @f4 0x140d3c740
+// @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
 struct NiRefObject
 {
@@ -2206,7 +2206,7 @@ void Main_FreeMenuRootNode3D()
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 
-// @f4 0x140d3c770
+// @f4 0x140d3c770  game/misc/Main.cpp:6822
 namespace ns_Main_CreateMenuRootNode {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
@@ -2247,7 +2247,7 @@ extern "C" void Main_CreateMenuRootNode()
 }
 }   // namespace ns_Main_CreateMenuRootNode
 
-// @f4 0x140d3c810
+// @f4 0x140d3c810  game/misc/Main.cpp:6816
 #pragma push_macro("LocalMemoryManager")
 #pragma push_macro("LocalSceneGraph")
 namespace ns_Main_CreateMenuRootNode3D {
@@ -2333,7 +2333,7 @@ void Main_CreateMenuRootNode3D()
 #pragma pop_macro("LocalMemoryManager")
 #pragma pop_macro("LocalSceneGraph")
 
-// @f4 0x140d3c8b0
+// @f4 0x140d3c8b0  game/misc/Main.cpp:3663
 namespace ns_Main_AddLoadedComplexSceneObject {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* ComplexWatchRefsA;
@@ -2368,7 +2368,7 @@ void __fastcall Main_AddLoadedComplexSceneObject(TESObjectREFR* apRef) {
 }
 }   // namespace ns_Main_AddLoadedComplexSceneObject
 
-// @f4 0x140d3c920
+// @f4 0x140d3c920  game/misc/Main.cpp:3669
 namespace ns_Main_UpdateComplexCount {
 // addr: 0x140d3c920
 // src: public symbol name, PC_PDB_2019 0x140d3c920
@@ -2594,7 +2594,7 @@ void LocalMain::Main_UpdateComplexCount()
 }
 }   // namespace ns_Main_UpdateComplexCount
 
-// @f4 0x140d3ca30
+// @f4 0x140d3ca30  game/misc/Main.cpp:8777
 namespace ns_Main_GetCameraRootMultiBound {
 class Main;
 char* DrawWorld_QGeometryListCullingProcess(void*);
@@ -2609,7 +2609,7 @@ char* Main_GetCameraRootMultiBound(Main* self)
 }
 }   // namespace ns_Main_GetCameraRootMultiBound
 
-// @f4 0x140d3ca50
+// @f4 0x140d3ca50  game/misc/Main.cpp:8782
 namespace ns_Main_GetCameraPortalGraphEntry {
 struct UnkStruct {
     uint64_t unk_field_1;
@@ -2666,7 +2666,7 @@ extern "C" uint64_t Main_GetCameraPortalGraphEntry()
 }
 }   // namespace ns_Main_GetCameraPortalGraphEntry
 
-// @f4 0x140d3ca70
+// @f4 0x140d3ca70  game/misc/Main.cpp:8918
 namespace ns_Main_IsRoomVisible {
 class NiRTTI;
 
@@ -2730,25 +2730,25 @@ bool Main::IsRoomVisible(NiNode* apRoom) {
 }
 }   // namespace ns_Main_IsRoomVisible
 
-// @f4 0x140d3cb80
+// @f4 0x140d3cb80  game/misc/Main.cpp:8951
 // Does nothing (an empty override or callback).
 void Main_SaveGame()
 {
 }
 
-// @f4 0x140d3cb90
+// @f4 0x140d3cb90  game/misc/Main.cpp:8957
 // Does nothing (an empty override or callback).
 void Main_LoadGame()
 {
 }
 
-// @f4 0x140d3cba0
+// @f4 0x140d3cba0  game/misc/Main.cpp:8963
 // Does nothing (an empty override or callback).
 void Main_Revert()
 {
 }
 
-// @f4 0x140d3cbb0
+// @f4 0x140d3cbb0  game/misc/Main.cpp:8884
 namespace ns_Main_ProcessEvent {
 class Main;
 
@@ -2758,7 +2758,7 @@ int Main_ProcessEvent(const Main*)
 }
 }   // namespace ns_Main_ProcessEvent
 
-// @f4 0x140d3cbc0
+// @f4 0x140d3cbc0  game/misc/Main.cpp:5719
 struct UnknownRecord
 {
     int unk00;
@@ -2776,13 +2776,13 @@ void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int value)
     record->unk20 = value;
 }
 
-// @f4 0x140d3cbd0
+// @f4 0x140d3cbd0  game/misc/Main.cpp:9173
 // Does nothing (an empty override or callback).
 void Main_SendUptimeEvent()
 {
 }
 
-// @f4 0x140d3ce10
+// @f4 0x140d3ce10  game/misc/Main.cpp:10917
 namespace ns_Main_Init_UI_Systems {
 struct ServiceStorage;
 struct Service;
@@ -2973,7 +2973,7 @@ void InitializeStaticServices() {
 }
 }   // namespace ns_Main_Init_UI_Systems
 
-// @f4 0x140d3f900
+// @f4 0x140d3f900  game/misc/Main.cpp:8160
 namespace ns_Main_InitPlayerStart {
 
 class TESObjectCELL
@@ -3148,7 +3148,7 @@ finish:
 }
 }   // namespace ns_Main_InitPlayerStart
 
-// @f4 0x140d3faf0
+// @f4 0x140d3faf0  game/misc/Main.cpp:8241
 namespace ns_Main_InitCompanion {
 extern uint8_t bPipboyCompanionEnabled_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
@@ -3175,7 +3175,7 @@ void Main_InitCompanion()
 }
 }   // namespace ns_Main_InitCompanion
 
-// @f4 0x140d3fb40
+// @f4 0x140d3fb40  game/misc/Main.cpp:8265
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
@@ -3192,7 +3192,7 @@ void Main_InitCompanionServices()
     }
 }
 
-// @f4 0x140d3fb80
+// @f4 0x140d3fb80  game/misc/Main.cpp:8286
 namespace ns_Main_ShutdownCompanionServices {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
@@ -3213,7 +3213,7 @@ void Main_ShutdownCompanionServices()
 }
 }   // namespace ns_Main_ShutdownCompanionServices
 
-// @f4 0x140d3fbc0
+// @f4 0x140d3fbc0  game/misc/Main.cpp:8312
 extern "C" void BSCompanionAutodiscover_KillSDM();
 extern "C" void BSSocket_KillSDM();
 extern "C" void PipboyCompanionService_KillSDM();
@@ -3234,7 +3234,7 @@ extern "C" void Main_OnCompanionEnabledSettingChanged(void* self)
     }
 }
 
-// @f4 0x140d3fc00
+// @f4 0x140d3fc00  game/misc/Main.cpp:8829
 namespace ns_InitTESThread_ThreadProc {
 void Main_InitTES(char*, char*);
 void BSThread_Exit(char*, uint32_t);
@@ -3256,7 +3256,7 @@ uint32_t InitTESThread_ThreadProc(char* self)
 }
 }   // namespace ns_InitTESThread_ThreadProc
 
-// @f4 0x140d3fc50
+// @f4 0x140d3fc50  game/misc/Main.cpp:8844
 extern bool RecordRawInputFlag;
 
 struct MessagePump {
@@ -3281,7 +3281,7 @@ void MessagePump::InitTESThread_WaitFinished() {
     }
 }
 
-// @f4 0x140d3fd10
+// @f4 0x140d3fd10  game/misc/Main.cpp:2150
 // ShutdownModelLoaderAndIOManager  // src: PDB 1.10.155
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ModelLoader; // ModelLoader singleton instance  // src: PDB 1.10.155
 extern unsigned __int64 pIOManager_2; // IOManager instance  // src: PDB 1.10.155
@@ -3310,7 +3310,7 @@ void ShutdownModelLoaderAndIOManager()
         IOManager_Shutdown(ioManager);
 }
 
-// @f4 0x140d3fd60
+// @f4 0x140d3fd60  game/misc/Main.cpp:2169
 namespace ns_SystemUtilityEventNotificationCallback {
 class Main {
 public:

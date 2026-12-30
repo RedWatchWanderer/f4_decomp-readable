@@ -137,7 +137,7 @@ void* ImageFileHandlerRegistry::Scaleform_GFx_ImageFileHandlerRegistry_scalar_de
 }
 }   // namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor
 
-// @f4 0x1422fcea0
+// @f4 0x1422fcea0  Scaleform/gfx/GFx_ImageCreator.cpp:154
 struct SourceData
 {
     uint32_t unk00;
@@ -192,7 +192,7 @@ void Scaleform_GFx_ImageCreator_CreateImage(Holder* holder, SourceData* source, 
     target->unk60(&param);
 }
 
-// @f4 0x1422fd360
+// @f4 0x1422fd360  Scaleform/gfx/GFx_ImageCreator.cpp:53
 // Name unknown; returns zero.
 int Scaleform_GFx_ImageCreator_LoadProtocolImage()
 {

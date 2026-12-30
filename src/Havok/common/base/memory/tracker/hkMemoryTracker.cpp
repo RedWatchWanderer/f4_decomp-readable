@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 
-// @f4 0x141ac3410
+// @f4 0x141ac3410  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:68
 namespace ns_hkMemoryTracker_isBasicType {
 void* hkMemoryTracker_findTypeDefinition(void* a1, void* a2);
 
@@ -32,7 +32,7 @@ ResultFlag* hkMemoryTracker_isBasicType(void* a1, ResultFlag* flag, void* name)
 }
 }   // namespace ns_hkMemoryTracker_isBasicType
 
-// @f4 0x141ac3450
+// @f4 0x141ac3450  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:79
 namespace ns_hkMemoryTracker_findClassDefinition_hkSubString {
 extern uint64_t hkMemoryTracker_findTypeDefinition(void);
 
@@ -48,7 +48,7 @@ int64_t hkMemoryTracker_findClassDefinition_hkSubString(void)
 }
 }   // namespace ns_hkMemoryTracker_findClassDefinition_hkSubString
 
-// @f4 0x141ac3480
+// @f4 0x141ac3480  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:89
 namespace ns_hkMemoryTracker_findClassDefinition_char {
 typedef uint64_t (*Callback0R)(void);
 
@@ -64,7 +64,7 @@ int64_t hkMemoryTracker_findClassDefinition_char(int64_t *self)
 }
 }   // namespace ns_hkMemoryTracker_findClassDefinition_char
 
-// @f4 0x141ac34b0
+// @f4 0x141ac34b0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:33
 extern void* hkMemoryTracker_s_singleton;
 extern void* dummy;
 extern uint32_t S1_hkMemoryTracker;
@@ -125,17 +125,17 @@ hkMemoryTracker* hkMemoryTracker_scalar_deleting_dtor(hkMemoryTracker* apArg1)
 }
 }   // namespace ns_hkMemoryTracker_scalar_deleting_dtor
 
-// @f4 0x141ac3580
+// @f4 0x141ac3580  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:24
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_addTypeDefinition() {
 }
 
-// @f4 0x141ac3590
+// @f4 0x141ac3590  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:27
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_clearTypeDefinitions() {
 }
 
-// @f4 0x141ac35a0
+// @f4 0x141ac35a0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:25
 namespace ns_hkDummyMemoryTrackerImpl_findTypeDefinition {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -148,7 +148,7 @@ int BGSActionData::hkDummyMemoryTrackerImpl_findTypeDefinition() {
 }
 }   // namespace ns_hkDummyMemoryTrackerImpl_findTypeDefinition
 
-// @f4 0x141ac35b0
+// @f4 0x141ac35b0  Havok/common/base/memory/tracker/hkMemoryTracker.h:112
 namespace ns_hkMemoryTracker_getClassType {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -161,7 +161,7 @@ int BGSActionData::hkMemoryTracker_getClassType() {
 }
 }   // namespace ns_hkMemoryTracker_getClassType
 
-// @f4 0x141ac35c0
+// @f4 0x141ac35c0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:26
 namespace ns_hkDummyMemoryTrackerImpl_getTypeDefinitions {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -174,32 +174,32 @@ int BGSActionData::hkDummyMemoryTrackerImpl_getTypeDefinitions() {
 }
 }   // namespace ns_hkDummyMemoryTrackerImpl_getTypeDefinitions
 
-// @f4 0x141ac35d0
+// @f4 0x141ac35d0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:21
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteObject() {
 }
 
-// @f4 0x141ac35e0
+// @f4 0x141ac35e0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:23
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteRaw() {
 }
 
-// @f4 0x141ac35f0
+// @f4 0x141ac35f0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:19
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onDeleteReferencedObject() {
 }
 
-// @f4 0x141ac3600
+// @f4 0x141ac3600  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:20
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewObject() {
 }
 
-// @f4 0x141ac3610
+// @f4 0x141ac3610  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:22
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewRaw() {
 }
 
-// @f4 0x141ac3620
+// @f4 0x141ac3620  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:18
 // Empty stub: returns immediately without touching any state.
 void hkDummyMemoryTrackerImpl_onNewReferencedObject() {
 }

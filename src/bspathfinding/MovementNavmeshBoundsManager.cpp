@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include "BSPathingLocation.h"
 
-// @f4 0x142531d60
+// @f4 0x142531d60  bspathfinding/MovementNavmeshBoundsManager.cpp:28
 namespace ns_MovementNavmeshBoundsManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -61,7 +61,7 @@ MovementNavmeshBoundsManager::MovementNavmeshBoundsManager()
 }
 }   // namespace ns_MovementNavmeshBoundsManager_ctor
 
-// @f4 0x142531db0
+// @f4 0x142531db0  bspathfinding/MovementNavmeshBoundsManager.cpp:34
 namespace ns_MovementNavmeshBoundsManager_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;  // the current instance
 
@@ -81,7 +81,7 @@ void MovementNavmeshBoundsManager_dtor(char* object)
 }
 }   // namespace ns_MovementNavmeshBoundsManager_dtor
 
-// @f4 0x142531eb0
+// @f4 0x142531eb0  bspathfinding/MovementNavmeshBoundsManager.cpp:56
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -145,7 +145,7 @@ void Obj::target() {
     }
 }
 
-// @f4 0x1425321d0
+// @f4 0x1425321d0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -159,7 +159,7 @@ void* BSTArray_ctor_NavmeshBoundsBuildObstacleOperation(void* array)
     return array;
 }
 
-// @f4 0x142532240
+// @f4 0x142532240  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_NavmeshBoundsBuildObstacleOperation {
 void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -173,7 +173,7 @@ void BSTArray_dtor_NavmeshBoundsBuildObstacleOperation(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x142532270
+// @f4 0x142532270  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_VelocityObstacle {
 struct ResourceDescriptor;
 void VelocityObstacle_ObstaclePolygon_dtor(ResourceDescriptor* entry);
@@ -219,7 +219,7 @@ void BSTArray_dtor_VelocityObstacle(ResourceDescriptorArray* array)
 }
 }   // namespace ns_BSTArray_dtor_VelocityObstacle
 
-// @f4 0x142532340
+// @f4 0x142532340  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -249,7 +249,7 @@ void BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation(char* self)
 }
 }   // namespace ns_BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x1425323b0
+// @f4 0x1425323b0  bspathfinding/MovementNavmeshBoundsManager.h:67
 namespace ns_NavmeshBoundsBuildObstacleOperation_dtor {
 // src: reasoned name
 struct First {
@@ -367,7 +367,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_scalar_
 }
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor
 
-// @f4 0x142532530
+// @f4 0x142532530  bscore/BSTArray.inl:584
 struct RefCounted
 {
     volatile long refCount;         // 0x00
@@ -409,7 +409,7 @@ uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const Sm
     return index;
 }
 
-// @f4 0x1425325a0
+// @f4 0x1425325a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NavmeshBoundsBuildObstacleOperation {
 struct BSTSmartPointerNavmeshBoundsBuildObstacleOperationBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,BSTSmartPointerIntrusiveRefCount>
 
@@ -427,7 +427,7 @@ uint32_t BSTSmartPointerNavmeshBoundsBuildObstacleOperationBSTSmartPointerIntrus
 }
 }   // namespace ns_BSTArray_AddUninitialized_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x1425325e0
+// @f4 0x1425325e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NavmeshBoundsBuildObstacleOperation {
 struct Object;
 struct Object2;
@@ -509,7 +509,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned
 }
 }   // namespace ns_BSTArray_Clear_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x1425326a0
+// @f4 0x1425326a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_VelocityObstacle {
 // A 0xA8-byte item of the array.
 struct Item {
@@ -554,7 +554,7 @@ void BSTArray_Clear_VelocityObstacle(SmallArray* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_VelocityObstacle
 
-// @f4 0x1425327d0
+// @f4 0x1425327d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_VelocityObstacle {
 class VelocityObstacle {
 public:
@@ -596,7 +596,7 @@ void BSTArray<VelocityObstacle::ObstaclePolygon, BSTSmallArrayHeapAllocator<672>
 }
 }   // namespace ns_BSTArray_DestructItems_VelocityObstacle
 
-// @f4 0x142532820
+// @f4 0x142532820  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -609,7 +609,7 @@ void BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation(CharPtrArray* array,
 }
 }   // namespace ns_BSTArray_MoveItems_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x142532870
+// @f4 0x142532870  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -644,7 +644,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperatio
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x142b3c250
+// @f4 0x142b3c250  bspathfinding/MovementNavmeshBoundsManager.cpp:22
 namespace ns_init_iMaxObstacleBuildPerFrame {
 
 

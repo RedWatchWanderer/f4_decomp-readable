@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x1401ab1c0
+// @f4 0x1401ab1c0  shared/misc/BGSInventoryList.cpp:77
 // src: PC_PDB_2019 0x1401ab1c0
 
 namespace BGSInventoryListEvent {

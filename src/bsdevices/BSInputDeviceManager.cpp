@@ -11,7 +11,7 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x141b2bd10
+// @f4 0x141b2bd10  bsdevices/BSInputDeviceManager.cpp:41
 namespace ns_BSInputDeviceManager_ctor {
 struct BSInputDevice {
     virtual void Initialize(); virtual void Poll(); virtual void Shutdown();
@@ -62,7 +62,7 @@ BSInputDeviceManager* BSInputDeviceManager_ctor(BSInputDeviceManager* self) {
 }
 }   // namespace ns_BSInputDeviceManager_ctor
 
-// @f4 0x141b2bdb0
+// @f4 0x141b2bdb0  bsdevices/BSInputDeviceManager.cpp:50
 namespace ns_BSInputDeviceManager_dtor {
 extern "C" void BSInputEventQueue_dtor(void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
@@ -98,7 +98,7 @@ extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
 }
 }   // namespace ns_BSInputDeviceManager_dtor
 
-// @f4 0x141b2be30
+// @f4 0x141b2be30  bsdevices/BSInputDeviceManager.cpp:79
 
 void Rumble_Update(float timeDelta); // polls the remaining input sources
 
@@ -130,7 +130,7 @@ void BSInputDeviceManager::PollInputDevices(float timeDelta)
     }
 }
 
-// @f4 0x141b2bea0
+// @f4 0x141b2bea0  bsdevices/BSInputDeviceManager.cpp:114
 extern "C" bool BSInputDevice_GetButtonNameFromID(void* self, uint32_t index, void* arg);
 
 extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t index, uint32_t arg, void* ptr)
@@ -144,7 +144,7 @@ extern "C" bool BSInputDeviceManager_GetButtonNameFromID(void* self, int32_t ind
     return false;
 }
 
-// @f4 0x141b2bee0
+// @f4 0x141b2bee0  bsdevices/BSInputDeviceManager.cpp:123
 int BSInputDevice_GetButtonIDFromName(void* slot, void* value);
 
 // src: reasoned layout: slots from +8
@@ -163,7 +163,7 @@ int BSInputDeviceManager_GetButtonIDFromName(const Table* table, int i, void* va
     return -1;
 }
 
-// @f4 0x141b2bf00
+// @f4 0x141b2bf00  bsdevices/BSInputDeviceManager.cpp:133
 extern "C" bool BSInputDevice_GetKeyCodeFromID(void* self, uint32_t index, void* arg);
 
 extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index, uint32_t arg, void* ptr)
@@ -177,7 +177,7 @@ extern "C" bool BSInputDeviceManager_GetKeyCodeFromID(void* self, int32_t index,
     return false;
 }
 
-// @f4 0x141b2bf40
+// @f4 0x141b2bf40  bsdevices/BSInputDeviceManager.cpp:139
 namespace ns_BSInputDeviceManager_QUsingGamepad {
 // Answers a yes/no question.  src: reasoned name
 struct BSInputDevice {
@@ -202,7 +202,7 @@ bool BSInputDeviceManager::BSInputDeviceManager_QUsingGamepad() const
 }
 }   // namespace ns_BSInputDeviceManager_QUsingGamepad
 
-// @f4 0x141b2bf70
+// @f4 0x141b2bf70  bsdevices/BSInputDeviceManager.cpp:155
 namespace ns_BSInputDeviceManager_IsGamepadConnected {
 // Answers a yes/no question.  src: reasoned name
 struct BSInputDevice {
@@ -227,7 +227,7 @@ bool BSInputDeviceManager::BSInputDeviceManager_IsGamepadConnected() const
 }
 }   // namespace ns_BSInputDeviceManager_IsGamepadConnected
 
-// @f4 0x141b2bfa0
+// @f4 0x141b2bfa0  bsdevices/BSInputDeviceManager.cpp:162
 namespace ns_BSInputDeviceManager_IsDebugGamepadConnected {
 // Answers a yes/no question.  src: reasoned name
 struct BSInputDevice {
@@ -252,7 +252,7 @@ bool BSInputDeviceManager::BSInputDeviceManager_IsDebugGamepadConnected() const
 }
 }   // namespace ns_BSInputDeviceManager_IsDebugGamepadConnected
 
-// @f4 0x141b2bfd0
+// @f4 0x141b2bfd0  bsdevices/BSInputDeviceManager.cpp:147
 namespace ns_BSInputDeviceManager_QGamepad {
 class BSGamepadDevice;
 struct BSInputDeviceManager {
@@ -268,7 +268,7 @@ void* BSInputDeviceManager::QGamepad() {
 }
 }   // namespace ns_BSInputDeviceManager_QGamepad
 
-// @f4 0x141b2bfe0
+// @f4 0x141b2bfe0  bsdevices/BSInputDeviceManager.cpp:148
 namespace ns_BSInputDeviceManager_QDebugGamepad {
 class BSGamepadDevice;
 struct BSInputDeviceManager {
@@ -285,7 +285,7 @@ void* BSInputDeviceManager::QDebugGamepad() {
 }
 }   // namespace ns_BSInputDeviceManager_QDebugGamepad
 
-// @f4 0x141b2bff0
+// @f4 0x141b2bff0  bsdevices/BSInputDeviceManager.cpp:150
 namespace ns_BSInputDeviceManager_QKeyboard {
 class BSKeyboardDevice;
 struct BSInputDeviceManager {
@@ -299,7 +299,7 @@ void* BSInputDeviceManager::QKeyboard() {
 }
 }   // namespace ns_BSInputDeviceManager_QKeyboard
 
-// @f4 0x141b2c000
+// @f4 0x141b2c000  bsdevices/BSInputDeviceManager.cpp:151
 namespace ns_BSInputDeviceManager_QVkeyboard {
 class BSVirtualKeyboardDevice;
 struct BSInputDeviceManager {
@@ -317,7 +317,7 @@ void* BSInputDeviceManager::QVkeyboard() {
 }
 }   // namespace ns_BSInputDeviceManager_QVkeyboard
 
-// @f4 0x141b2c010
+// @f4 0x141b2c010  bsdevices/BSInputDeviceManager.cpp:149
 namespace ns_BSInputDeviceManager_QMouse {
 class BSMouseDevice;
 struct BSInputDeviceManager {
@@ -332,7 +332,7 @@ void* BSInputDeviceManager::QMouse() {
 }
 }   // namespace ns_BSInputDeviceManager_QMouse
 
-// @f4 0x141b2c020
+// @f4 0x141b2c020  bsdevices/BSInputDeviceManager.cpp:169
 class Device {
 public:
     virtual void Slot00();
@@ -359,7 +359,7 @@ void BSInputDeviceManager_ClearInputState(Manager* manager)
     }
 }
 
-// @f4 0x141b2c060
+// @f4 0x141b2c060  bsdevices/BSInputDeviceManager.cpp:180
 namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange {
 extern unsigned char bGamepadEnable_G_uValue_str;
 
@@ -381,7 +381,7 @@ void BSInputDeviceManager::ProcessGamepadEnabledChange()
 }
 }   // namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange
 
-// @f4 0x141b2c080
+// @f4 0x141b2c080  bsdevices/BSInputDeviceManager.cpp:194
 namespace ns_BSInputDeviceManager_SetInputDeviceLightState {
 extern uint32_t iGamepadLight_PowerArmorLightR_uValue_str;
 extern uint32_t iGamepadLight_PowerArmorLightG_uValue_str;
@@ -465,7 +465,7 @@ void BSInputDeviceManager::SetInputDeviceLightState(int aeLightState, bool abBeg
 }
 }   // namespace ns_BSInputDeviceManager_SetInputDeviceLightState
 
-// @f4 0x141b2c180
+// @f4 0x141b2c180  bsdevices/BSInputDeviceManager.cpp:57
 namespace ns_BSInputDeviceManager_CreateInputDevices {
 uint64_t BSInputDeviceFactory_CreateInputDevice(uint32_t);
 class BSInputDevice {
@@ -510,7 +510,7 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
 }
 }   // namespace ns_BSInputDeviceManager_CreateInputDevices
 
-// @f4 0x141b2c220
+// @f4 0x141b2c220  bsdevices/BSInputDeviceManager.cpp:96
 namespace ns_BSInputDeviceManager_DestroyInputDevices {
 struct BSInputDeviceManager {
     uint8_t unk00[8];
@@ -538,7 +538,7 @@ extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* s
 }
 }   // namespace ns_BSInputDeviceManager_DestroyInputDevices
 
-// @f4 0x141b2c850
+// @f4 0x141b2c850  bsdevices/BSInputEvent.h:171
 namespace ns_CursorMoveEvent_ctor {
 extern void* CursorMoveEvent_vftable[]; // ??_7CursorMoveEvent@@6B@
 
@@ -578,7 +578,7 @@ CursorMoveEvent* CursorMoveEvent::CursorMoveEvent_ctor()
 }
 }   // namespace ns_CursorMoveEvent_ctor
 
-// @f4 0x141b2c8d0
+// @f4 0x141b2c8d0  bsdevices/BSInputEvent.h:243
 namespace ns_KinectEvent_ctor {
 
 struct KinectEvent
@@ -605,7 +605,7 @@ KinectEvent* KinectEvent_ctor(KinectEvent* apThis)
 }
 }   // namespace ns_KinectEvent_ctor
 
-// @f4 0x141b2c910
+// @f4 0x141b2c910  bsdevices/BSInputEvent.h:155
 namespace ns_MouseMoveEvent_ctor {
 extern void* MouseMoveEvent_vftable[]; // ??_7MouseMoveEvent@@6B@
 
@@ -645,7 +645,7 @@ MouseMoveEvent* MouseMoveEvent::MouseMoveEvent_ctor()
 }
 }   // namespace ns_MouseMoveEvent_ctor
 
-// @f4 0x141b2c950
+// @f4 0x141b2c950  bsdevices/BSInputEvent.h:197
 namespace ns_ThumbstickEvent_ctor {
 struct ThumbstickEvent
 {
@@ -1036,7 +1036,7 @@ extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, ui
 }
 }   // namespace ns_ThumbstickEvent_scalar_deleting_dtor
 
-// @f4 0x141b2cf00
+// @f4 0x141b2cf00  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
@@ -1051,7 +1051,7 @@ void BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x141b2cf30
+// @f4 0x141b2cf30  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSInputEventQueue {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
@@ -1066,7 +1066,7 @@ void BSTSingletonSDMBase_InitSDM_BSInputEventQueue()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSInputEventQueue
 
-// @f4 0x141b2cf60
+// @f4 0x141b2cf60  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_dtor(void*);
 
@@ -1079,7 +1079,7 @@ void BSTSingletonSDM_BSInputEventQueue_BSTSingletonSDMOpStaticBuffer_KillSDM()
     }
 }
 
-// @f4 0x141b2cf90
+// @f4 0x141b2cf90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEventQueue {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_dtor(void*);

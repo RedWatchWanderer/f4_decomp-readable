@@ -10,7 +10,7 @@
 #include <new>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140279510
+// @f4 0x140279510  shared/nvflex/utility.cpp:467
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_NVFlex_getCollisionShapeGeometry {

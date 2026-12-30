@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TextLayout in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423e5e10
+// @f4 0x1423e5e10  Scaleform/render/Render_TextLayout.cpp:48
 // Scaleform::Render::TextLayout vftable
 extern const void* const Scaleform_Render_TextLayout_vftable[];
 

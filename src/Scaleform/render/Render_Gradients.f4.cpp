@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x142366890
+// @f4 0x142366890  Scaleform/render/Render_Gradients.cpp:412
 // Scaleform::Render::GradientImage vftable
 extern const void* const Scaleform_Render_GradientImage_vftable[];
 

@@ -23,7 +23,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
-// @f4 0x14254e6c0
+// @f4 0x14254e6c0  bspathfinding/MovementStateFollowPath.cpp:34
 namespace ns_MovementStateFollowPath_ctor {
 // MovementStateFollowPath: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
 struct MovementStateFollowPath {
@@ -50,7 +50,7 @@ MovementStateFollowPath* ConstructMovementStateFollowPath(MovementStateFollowPat
 }
 }   // namespace ns_MovementStateFollowPath_ctor
 
-// @f4 0x14254e700
+// @f4 0x14254e700  bspathfinding/MovementStateFollowPath.cpp:39
 namespace ns_MovementStateFollowPath_dtor {
 struct MovementStateFollowPath;
 struct IMovementControllerRegisterInterface;
@@ -104,7 +104,7 @@ void MovementStateFollowPath_dtor(MovementStateFollowPath* apArg1)
 }
 }   // namespace ns_MovementStateFollowPath_dtor
 
-// @f4 0x14254e7a0
+// @f4 0x14254e7a0  bspathfinding/MovementStateFollowPath.cpp:46
 namespace ns_MovementStateFollowPath_GetAgentType {
 extern int S4_MovementStateFollowPath;
 extern unsigned char typeString_MovementStateFollowPath[];
@@ -124,7 +124,7 @@ void* MovementStateFollowPath_GetAgentType()
 }
 }   // namespace ns_MovementStateFollowPath_GetAgentType
 
-// @f4 0x14254e800
+// @f4 0x14254e800  bspathfinding/MovementStateFollowPath.cpp:53
 extern int S4_MovementStateFollowPath;
 extern unsigned char typeString_MovementStateFollowPath[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -142,7 +142,7 @@ void* MovementStateFollowPath_QClassAgentType()
     return typeString_MovementStateFollowPath;
 }
 
-// @f4 0x14254e860
+// @f4 0x14254e860  bspathfinding/MovementStateFollowPath.cpp:61
 namespace ns_MovementStateFollowPath_GetAgentSaveType {
 class MovementStateFollowPath;
 
@@ -152,14 +152,14 @@ bool MovementStateFollowPath_GetAgentSaveType(const MovementStateFollowPath*)
 }
 }   // namespace ns_MovementStateFollowPath_GetAgentSaveType
 
-// @f4 0x14254e870
+// @f4 0x14254e870  bspathfinding/MovementStateFollowPath.cpp:68
 // Always false (a trivial override).
 bool MovementStateFollowPath_QClassAgentSaveType()
 {
     return false;
 }
 
-// @f4 0x14254e880
+// @f4 0x14254e880  bspathfinding/MovementStateFollowPath.cpp:76
 namespace ns_MovementStateFollowPath_GetPipelineStageInterface {
 class MovementStateFollowPath;
 
@@ -169,7 +169,7 @@ int MovementStateFollowPath_GetPipelineStageInterface(const MovementStateFollowP
 }
 }   // namespace ns_MovementStateFollowPath_GetPipelineStageInterface
 
-// @f4 0x14254e890
+// @f4 0x14254e890  bspathfinding/MovementStateFollowPath.cpp:83
 namespace ns_MovementStateFollowPath_RegisterWithController {
 struct Object
 {
@@ -214,7 +214,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __r
 }
 }   // namespace ns_MovementStateFollowPath_RegisterWithController
 
-// @f4 0x14254e900
+// @f4 0x14254e900  bspathfinding/MovementStateFollowPath.cpp:91
 namespace ns_MovementStateFollowPath_UnregisterWithController {
 struct MovementStateFollowPath;
 struct IMovementControllerRegisterInterface;
@@ -256,12 +256,12 @@ void MovementStateFollowPath_UnregisterWithController(MovementStateFollowPath* a
 }
 }   // namespace ns_MovementStateFollowPath_UnregisterWithController
 
-// @f4 0x14254e970
+// @f4 0x14254e970  bspathfinding/MovementStateFollowPath.cpp:103
 void* MovementStateFollowPath_GetBaseMovementState(void* self) {
     return *(void**)((char*)self - 8);
 }
 
-// @f4 0x14254e980
+// @f4 0x14254e980  bspathfinding/MovementStateFollowPath.cpp:111
 namespace ns_MovementStateFollowPath_DoGetLocation {
 
 class IMovementState;
@@ -357,7 +357,7 @@ void MovementStateFollowPath::DoGetLocation(NiPoint3* arRetLocation)
 }
 }   // namespace ns_MovementStateFollowPath_DoGetLocation
 
-// @f4 0x14254ea40
+// @f4 0x14254ea40  bspathfinding/MovementStateFollowPath.cpp:130
 namespace ns_MovementStateFollowPath_DoGetEulerAngles {
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
 extern BSFixedString IMovementQueryTweener_TypeString;
@@ -480,7 +480,7 @@ void MovementStateFollowPath::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 }
 }   // namespace ns_MovementStateFollowPath_DoGetEulerAngles
 
-// @f4 0x14254ee10
+// @f4 0x14254ee10  bspathfinding/MovementStateFollowPath.cpp:193
 class MovementStateFollowPath_DoGetAnimationSpeed_Target
 {
 public:
@@ -508,7 +508,7 @@ void MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_
     reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
 }
 
-// @f4 0x14254ee30
+// @f4 0x14254ee30  bspathfinding/MovementStateFollowPath.cpp:200
 class MovementStateFollowPath_DoGetCurrentSpeed_Target
 {
 public:
@@ -537,7 +537,7 @@ void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_Do
     reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->Run();
 }
 
-// @f4 0x14254ee50
+// @f4 0x14254ee50  bspathfinding/MovementStateFollowPath.cpp:208
 namespace ns_MovementStateFollowPath_DoGetRotationSpeed {
 
 // NiPoint3::ZERO
@@ -625,7 +625,7 @@ void MovementStateFollowPath::DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) c
 }
 }   // namespace ns_MovementStateFollowPath_DoGetRotationSpeed
 
-// @f4 0x14254ef50
+// @f4 0x14254ef50  bspathfinding/MovementStateFollowPath.cpp:232
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementStateFollowPath_DoGetMovementRotation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -738,7 +738,7 @@ void MovementStateFollowPath::DoGetMovementRotation(NiPoint3 &arRetMovementRotat
 }   // namespace ns_MovementStateFollowPath_DoGetMovementRotation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14254f0d0
+// @f4 0x14254f0d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementStateFollowPath {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -772,7 +772,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementStateFollowPath
 
-// @f4 0x14254f120
+// @f4 0x14254f120  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementStateFollowPath {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -823,7 +823,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementStateFollowPath, MovementAgent >, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementStateFollowPath
 
-// @f4 0x14254f170
+// @f4 0x14254f170  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor {
 // Both via the DAT address form (claim 155 rule): literal address bindings.
 extern char AutoRegisterFactory_vftable_MovementStateFollowPath;      // ??_7?$AutoRegisterFactory@...MovementStateFollowPath...
@@ -1010,7 +1010,7 @@ void* MovementStateFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementStateFollowPath_scalar_deleting_dtor
 
-// @f4 0x14254f3e0
+// @f4 0x14254f3e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -1051,7 +1051,7 @@ MovementStateFollowPath* CreateMovementStateFollowPath()
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Create
 
-// @f4 0x14254f460
+// @f4 0x14254f460  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1065,7 +1065,7 @@ void BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy(void*, Move
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3f080
+// @f4 0x142b3f080  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateFollowPath {
 extern float DEG_1_MovementStateFollowPath;
 extern float real_41700000;
@@ -1077,7 +1077,7 @@ void init_DEG_15_MovementStateFollowPath()
 }
 }   // namespace ns_init_DEG_15_MovementStateFollowPath
 
-// @f4 0x142b3f0a0
+// @f4 0x142b3f0a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementStateFollowPath;
 extern float DEG_1_MovementStateFollowPath;
 
@@ -1086,7 +1086,7 @@ void init_DEG_1_MovementStateFollowPath()
     DEG_1_MovementStateFollowPath = DEG_TO_RAD_MovementStateFollowPath;
 }
 
-// @f4 0x142b3f1e0
+// @f4 0x142b3f1e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath {
 extern float DEG_15_MovementStateFollowPath;
 extern float fMaxAngleToConsiderForwardC_MovementStateFollowPath;
@@ -1097,7 +1097,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateFollowPath
 
-// @f4 0x142b3f200
+// @f4 0x142b3f200  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementStateFollowPath;
 extern float fSmallAngleS_MovementStateFollowPath;
 
@@ -1106,7 +1106,7 @@ void init_Movement_Constants_fSmallAngleS_MovementStateFollowPath()
     fSmallAngleS_MovementStateFollowPath = DEG_1_MovementStateFollowPath;
 }
 
-// @f4 0x142b3f220
+// @f4 0x142b3f220  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateFollowPath {
 extern float DEG_1_MovementStateFollowPath;
 extern float fSmallAngleSpeedS_MovementStateFollowPath;

@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413aeef0
+// @f4 0x1413aeef0  game/script/bindings/BGSBGSLocationRefTypeBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +18,7 @@ void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* holder)
     holder->sink->Report(5, "LocationRefType");
 }
 
-// @f4 0x142ad7010
+// @f4 0x142ad7010  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSLocationRefTypeBindings;
@@ -34,7 +34,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings
 
-// @f4 0x142ad7040
+// @f4 0x142ad7040  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSLocationRefTypeBindings[];
@@ -49,7 +49,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings
 
-// @f4 0x142ad7070
+// @f4 0x142ad7070  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSLocationRefTypeBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSLocationRefTypeBindings;
@@ -65,7 +65,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSLocationRefTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSLocationRefTypeBindings
 
-// @f4 0x142ad70a0
+// @f4 0x142ad70a0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSLocationRefTypeBindings;
 
@@ -79,7 +79,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSLocationRefTypeBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationRefTypeBindings);
 }
 
-// @f4 0x142ad70d0
+// @f4 0x142ad70d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings[];

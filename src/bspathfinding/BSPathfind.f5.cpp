@@ -42,7 +42,7 @@
 #include "types/BSPathingNumericIDVisitor.h"
 #include "types/BSVirtualPathingNode.h"
 
-// @f4 0x14248d0a0
+// @f4 0x14248d0a0  bspathfinding/BSPathfind.cpp:512
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
@@ -140,7 +140,7 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(BSPathingLocation&
 }
 }   // namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults
 
-// @f4 0x14248d2e0
+// @f4 0x14248d2e0  bspathfinding/BSPathfind.cpp:680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -578,7 +578,7 @@ bool BSPathing::ComputeApproximatePathingDistance(BSPathingLocation& aStartLocat
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14248e920
+// @f4 0x14248e920  bspathfinding/BSPathfind.cpp:1199
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -954,7 +954,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14248f990
+// @f4 0x14248f990  bspathfinding/BSPathfind.cpp:1542
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSPathing_CheckArc_BSPathfind {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1249,7 +1249,7 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
 }   // namespace ns_BSPathing_CheckArc_BSPathfind
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142491a00
+// @f4 0x142491a00  bspathfinding/BSPathfind.cpp:2764
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1585,7 +1585,7 @@ bool BSPathing::ComputePathTangents(BSPathingSolution &arPath, bool abLockStartT
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142493400
+// @f4 0x142493400  bspathfinding/BSPathfind.cpp:3577
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1801,7 +1801,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(const BSFastNavmeshEdgeHan
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142497600
+// @f4 0x142497600  bspathfinding/BSPathfind.cpp:186
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2043,7 +2043,7 @@ bool FindClosestEdgesInternal<BSScrapArray<BSTSmartPointer<BSNavmesh> > >(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142497c80
+// @f4 0x142497c80  bspathfinding/BSPathfind.cpp:186
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

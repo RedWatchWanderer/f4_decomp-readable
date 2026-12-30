@@ -11,7 +11,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141f062d0
+// @f4 0x141f062d0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.cpp:28
 namespace ns_hkcdPlanarGeometry_ctor_int {
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {};
 class hkcdPlanarEntity : public hkReferencedObject {
@@ -64,7 +64,7 @@ hkcdPlanarGeometry::hkcdPlanarGeometry(hkcdPlanarGeometryPlanesCollection* plane
 
 }   // namespace ns_hkcdPlanarGeometry_ctor_int
 
-// @f4 0x141f06580
+// @f4 0x141f06580  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.cpp:55
 namespace ns_hkcdPlanarGeometry_ctor {
 namespace hkcdPlanarGeometryPrimitives {
     template <int Bits> class Collection;
@@ -109,7 +109,7 @@ hkcdPlanarGeometry::hkcdPlanarGeometry(const hkcdPlanarGeometry& other)
 }
 }   // namespace ns_hkcdPlanarGeometry_ctor
 
-// @f4 0x141f067c0
+// @f4 0x141f067c0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.cpp:80
 namespace ns_hkcdPlanarGeometry_dtor {
 // src: PC_PDB_2019 0x141f067c0
 
@@ -149,7 +149,7 @@ hkcdPlanarGeometry::~hkcdPlanarGeometry() {
 }
 }   // namespace ns_hkcdPlanarGeometry_dtor
 
-// @f4 0x141f0ade0
+// @f4 0x141f0ade0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.cpp:496
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarGeometry_clipPolygon {
 // src: PC_PDB_2019 0x141f0ade0
@@ -343,7 +343,7 @@ hkUint32 hkcdPlanarGeometry::clipPolygon(PlaneId supportPlaneId, PlaneId*& bound
 }   // namespace ns_hkcdPlanarGeometry_clipPolygon
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f0dac0
+// @f4 0x141f0dac0  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.cpp:90
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarGeometry_weldPlanes {
 // src: rebuilt from the listing and PDB layouts (hkcdPlanarGeometry.cpp is not in the SDK)
@@ -464,7 +464,7 @@ void hkcdPlanarGeometry::weldPlanes(hkArray<int,hkContainerHeapAllocator>* plane
 }   // namespace ns_hkcdPlanarGeometry_weldPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f1da10
+// @f4 0x141f1da10  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.inl:124
 namespace ns_hkcdPlanarGeometryPlanesCollection_getOrientationCache {
 // src: PC_PDB_2019 0x141f1da10
 

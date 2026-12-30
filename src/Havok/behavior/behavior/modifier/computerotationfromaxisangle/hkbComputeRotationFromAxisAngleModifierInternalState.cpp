@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fcaa90
+// @f4 0x141fcaa90  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.cpp:16
 namespace ns_hkbComputeRotationFromAxisAngleModifier_createInternalState {
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
@@ -51,7 +51,7 @@ void* hkbComputeRotationFromAxisAngleModifier::createInternalState()
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_createInternalState
 
-// @f4 0x141fcaae0
+// @f4 0x141fcaae0  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.cpp:21
 struct Source
 {
     uint8_t unk00[0x60];
@@ -69,7 +69,7 @@ void hkbComputeRotationFromAxisAngleModifier_getInternalState(Source* src, Dest*
     dst->value = src->value;
 }
 
-// @f4 0x141fcaaf0
+// @f4 0x141fcaaf0  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.cpp:28
 struct Target
 {
     uint8_t unk00[0x60];
@@ -81,7 +81,7 @@ void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target* target, co
     target->value = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 
-// @f4 0x141fcab00
+// @f4 0x141fcab00  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:26
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor {
 struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
@@ -101,7 +101,7 @@ hkbComputeRotationFromAxisAngleModifierInternalState* hkbComputeRotationFromAxis
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor
 
-// @f4 0x141fcab20
+// @f4 0x141fcab20  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:24
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

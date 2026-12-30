@@ -13,7 +13,7 @@
 #include "types/hkbAnimationBindingWithTriggers.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141878470
+// @f4 0x141878470  Havok/behavior/behavior/character/hkbAnimationBindingSet.cpp:13
 namespace ns_hkbAnimationBindingWithTriggers_ctor {
 extern void* hkbAnimationBindingWithTriggers_vftable;
 
@@ -45,7 +45,7 @@ hkbAnimationBindingWithTriggers* hkbAnimationBindingWithTriggers_ctor(hkbAnimati
 }
 }   // namespace ns_hkbAnimationBindingWithTriggers_ctor
 
-// @f4 0x141878770
+// @f4 0x141878770  Havok/behavior/behavior/character/hkbAnimationBindingSet.cpp:31
 // hkbAnimationBindingSet::clear
 // src: PC_PDB_2019 0x141878770
 
@@ -73,7 +73,7 @@ void hkbAnimationBindingSet::clear()
     m_assetBundles.clear();
 }
 
-// @f4 0x141878870
+// @f4 0x141878870  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbAnimationBindingWithTriggers_Trigger {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -126,7 +126,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbAnimationBindingWithTriggers_Trigger
 
-// @f4 0x141878930
+// @f4 0x141878930  Havok/common/base/types/hkbasedefs.h:385
 void hkStringPtr_ctor(void*);
 
 void* hkDebugOnlyMember_hkStringPtr_ctor(void* apArg1)
@@ -135,7 +135,7 @@ void* hkDebugOnlyMember_hkStringPtr_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1418789a0
+// @f4 0x1418789a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbAnimationBindingWithTriggers {
 // src: PC_PDB_2019 0x1418789a0
 class hkContainerHeapAllocator
@@ -194,7 +194,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hkbAnimationBindingWithTriggers
 
-// @f4 0x141878a90
+// @f4 0x141878a90  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkbAnimationBindingSet {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -232,7 +232,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkbAnimationBindingSet
 
-// @f4 0x141878af0
+// @f4 0x141878af0  Havok/behavior/behavior/character/hkbAnimationBindingSet.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -322,7 +322,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbAnimationBindingWithTriggers_scalar_deleting_dtor
 
-// @f4 0x141878c30
+// @f4 0x141878c30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_clearAndDeallocate {
 
 
@@ -367,7 +367,7 @@ void hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::_clearAndDeallocate(
 }
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_clearAndDeallocate
 
-// @f4 0x141878d10
+// @f4 0x141878d10  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -454,7 +454,7 @@ public:
 template void hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::clear();
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_clear
 
-// @f4 0x141878dc0
+// @f4 0x141878dc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Trigger {
 // src: PC_PDB_2019 0x141878dc0
 class hkContainerHeapAllocator

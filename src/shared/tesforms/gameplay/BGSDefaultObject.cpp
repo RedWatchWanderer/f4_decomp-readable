@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/BGSDefaultObject.h"
 
-// @f4 0x1402d1fa0
+// @f4 0x1402d1fa0  shared/tesforms/gameplay/BGSDefaultObject.cpp:117
 namespace ns_BGSDefaultObject_InitItemImpl {
 class TESFile;
 
@@ -66,11 +66,11 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
 }
 }   // namespace ns_BGSDefaultObject_InitItemImpl
 
-// @f4 0x1402d2020
+// @f4 0x1402d2020  shared/tesforms/gameplay/BGSDefaultObject.cpp:132
 
 void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm = 0; }
 
-// @f4 0x1402d2030
+// @f4 0x1402d2030  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -87,7 +87,7 @@ void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint
     }
 }
 
-// @f4 0x1402d2060
+// @f4 0x1402d2060  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSDefaultObject {
 struct BGSDefaultObject;  // BGSDefaultObject
 
@@ -114,7 +114,7 @@ uint32_t Find_BGSDefaultObject(BGSDefaultObjectPtrArray& arArray, BGSDefaultObje
 }
 }   // namespace ns_Find_BGSDefaultObject
 
-// @f4 0x1402d20b0
+// @f4 0x1402d20b0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_BGSDefaultObject {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -146,7 +146,7 @@ bool RemoveFirstEqual_BGSDefaultObject(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_BGSDefaultObject
 
-// @f4 0x1402d2150
+// @f4 0x1402d2150  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -178,7 +178,7 @@ bool RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject(Po
 }
 }   // namespace ns_RemoveFirstEqual_BGSDefaultObject_BSTArrayHeapAllocator_BGSDefaultObject
 
-// @f4 0x1402d21f0
+// @f4 0x1402d21f0  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -190,7 +190,7 @@ Obj* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x1402d2210
+// @f4 0x1402d2210  shared/tesforms/gameplay/BGSDefaultObject.cpp:31
 namespace ns_DefaultObjectFormFactory_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
@@ -204,7 +204,7 @@ uint64_t DefaultObjectFormFactory_ctor(uint64_t self)
 }
 }   // namespace ns_DefaultObjectFormFactory_ctor
 
-// @f4 0x1402d2240
+// @f4 0x1402d2240  shared/tesforms/gameplay/BGSDefaultObject.cpp:32
 namespace ns_DefaultObjectFormFactory_dtor {
 uint64_t IFormFactory_UnregisterFormFactory(uint8_t);
 uint64_t IFormFactory_dtor(uint64_t);
@@ -266,7 +266,7 @@ void* DeleteDefaultObjectFormFactory(void* object, uint32_t flags) {
 }
 }   // namespace ns_DefaultObjectFormFactory_scalar_deleting_dtor
 
-// @f4 0x1402d2360
+// @f4 0x1402d2360  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add {
 struct BGSDefaultObject;  // BGSDefaultObject
 
@@ -287,7 +287,7 @@ uint32_t BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402d23c0
+// @f4 0x1402d23c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSDefaultObject;  // BGSDefaultObject
 
@@ -305,7 +305,7 @@ uint32_t BGSDefaultObjectPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402d2400
+// @f4 0x1402d2400  shared/tesforms/gameplay/BGSDefaultObject.cpp:34
 namespace ns_DefaultObjectFormFactory_Create {
 extern const char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -327,7 +327,7 @@ void DefaultObjectFormFactory_Create()
 }
 }   // namespace ns_DefaultObjectFormFactory_Create
 
-// @f4 0x1402d2460
+// @f4 0x1402d2460  shared/tesforms/gameplay/BGSDefaultObject.h:84
 namespace ns_BGSDefaultObject_GetFormEditorID {
 struct BGSDefaultObject;
 
@@ -345,7 +345,7 @@ void BGSDefaultObject_GetFormEditorID(BGSDefaultObject* apArg1)
 }
 }   // namespace ns_BGSDefaultObject_GetFormEditorID
 
-// @f4 0x1402d2470
+// @f4 0x1402d2470  shared/tesforms/gameplay/BGSDefaultObject.cpp:36
 namespace ns_DefaultObjectFormFactory_GetFormID {
 enum class ENUM_FORM_ID : int32_t { kDFOB = 0x6F };
 namespace {
@@ -359,7 +359,7 @@ ENUM_FORM_ID GetFormID(const DefaultObjectFormFactory*)
 }
 }   // namespace ns_DefaultObjectFormFactory_GetFormID
 
-// @f4 0x1402d2480
+// @f4 0x1402d2480  shared/tesforms/gameplay/BGSDefaultObject.cpp:35
 namespace ns_DefaultObjectFormFactory_GetFormName {
 class IFormFactory;
 
@@ -370,14 +370,14 @@ const char* GetDefaultObjectFactoryFormName(const IFormFactory*)
 }
 }   // namespace ns_DefaultObjectFormFactory_GetFormName
 
-// @f4 0x1402d2490
+// @f4 0x1402d2490  shared/tesforms/gameplay/BGSDefaultObject.cpp:40
 // Returns the constant 4.
 int DefaultObjectFormFactory_GetObjectCategory()
 {
     return 4;
 }
 
-// @f4 0x1402d24a0
+// @f4 0x1402d24a0  shared/tesforms/gameplay/BGSDefaultObject.cpp:38
 namespace ns_DefaultObjectFormFactory_GetObjectName {
 class IFormFactory;
 
@@ -388,14 +388,14 @@ const char* GetDefaultObjectFactoryObjectName(const IFormFactory*)
 }
 }   // namespace ns_DefaultObjectFormFactory_GetObjectName
 
-// @f4 0x1402d24b0
+// @f4 0x1402d24b0  shared/tesforms/gameplay/BGSDefaultObject.cpp:39
 // Returns the fixed state value 107.
 int DefaultObjectFormFactory_GetObjectType()
 {
     return 107;
 }
 
-// @f4 0x1402d24c0
+// @f4 0x1402d24c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems {
 struct BGSDefaultObject;  // BGSDefaultObject
 
@@ -411,7 +411,7 @@ void BGSDefaultObjectPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInd
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1402d24f0
+// @f4 0x1402d24f0  bscore/BSTArray.inl:1040
 void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -430,7 +430,7 @@ void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint3
     }
 }
 
-// @f4 0x1402d2550
+// @f4 0x1402d2550  shared/tesforms/gameplay/BGSDefaultObject.h:81
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);
 extern "C" void  BSFixedString_operator_assign_2(void* a, void* b);
 extern "C" void  BSFixedString_dtor(void* string);
@@ -443,7 +443,7 @@ bool BGSDefaultObject_SetFormEditorID(void* self, const char* str)
     return true;
 }
 
-// @f4 0x1429c0c80
+// @f4 0x1429c0c80  shared/tesforms/gameplay/BGSDefaultObject.cpp:42
 namespace ns_init_DOFactory {
 extern unsigned char DOFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);

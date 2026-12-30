@@ -5,7 +5,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "enums/SyncPointTypes.h"
 
-// @f4 0x140f28370
+// @f4 0x140f28370  game/ai/movement/MovementControllerNPC.cpp:919
 class IAnimationGraphManagerHolder {};
 class SpeedQuery;
 struct SpeedMethods {

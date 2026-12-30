@@ -13,7 +13,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141b46f50
+// @f4 0x141b46f50  bssystem/BSSystemFile.cpp:63
 struct Packed
 {
     uint32_t flags;         // 0x00
@@ -31,7 +31,7 @@ Packed* Packed::BSSystemFile_ctor_char(void* a, uint32_t b, uint32_t c, uint8_t 
     return this;
 }
 
-// @f4 0x141b46fa0
+// @f4 0x141b46fa0  bssystem/BSSystemFile.cpp:71
 void BSSystemFile_DoClose();
 
 void BSSystemFile_dtor(void)
@@ -40,7 +40,7 @@ void BSSystemFile_dtor(void)
     return;
 }
 
-// @f4 0x141b46fb0
+// @f4 0x141b46fb0  bssystem/BSSystemFile.cpp:97
 namespace ns_BSSystemFile_SetErrorCallback {
 extern void* BSSystemFile_spErrorCallback;
 
@@ -50,7 +50,7 @@ void BSSystemFile_SetErrorCallback(void* apErrorCallback)
 }
 }   // namespace ns_BSSystemFile_SetErrorCallback
 
-// @f4 0x141b46fc0
+// @f4 0x141b46fc0  bssystem/BSSystemFile.cpp:107
 namespace ns_BSSystemFile_InvokeErrorCallback {
 // The process-wide critical section.  src: reasoned name
 extern "C" char ErrorCallbackLock[];
@@ -78,7 +78,7 @@ bool Dispatch(void* apcMessage, uint32_t aeOperation, uint32_t aiNativeErrorCode
 }
 }   // namespace ns_BSSystemFile_InvokeErrorCallback
 
-// @f4 0x141b47030
+// @f4 0x141b47030  bssystem/BSSystemFile.cpp:78
 // Moves the file pointer.  src: traced callee (SetFilePointerEx wrapper)
 extern "C" int32_t BSSystemFile_DoSeek(void* pFile, int64_t iDistance,
                                  uint32_t uMethod, int64_t* pNewPosition);
@@ -103,7 +103,7 @@ int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
     return iResult;
 }
 
-// @f4 0x141b47070
+// @f4 0x141b47070  bssystem/BSSystemFile.cpp:119
 namespace ns_BSSystemFile_Invalidate {
 struct BSSystemFile
 {
@@ -119,7 +119,7 @@ void BSSystemFile::Invalidate()
 }
 }   // namespace ns_BSSystemFile_Invalidate
 
-// @f4 0x141b47090
+// @f4 0x141b47090  bssystem/BSSystemFile.cpp:20
 namespace ns_BSSystemFileAsyncFunctor_dtor {
 // The destructor of BSSystemFileAsyncFunctor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -134,7 +134,7 @@ BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor()
 }
 }   // namespace ns_BSSystemFileAsyncFunctor_dtor
 
-// @f4 0x141b470b0
+// @f4 0x141b470b0  bssystem/BSSystemFile.cpp:25
 namespace ns_BSSystemFileAsyncFunctor_operator_call {
 class BSSystemFileAsyncFunctor;
 
@@ -171,7 +171,7 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 }
 }   // namespace ns_BSSystemFileAsyncFunctor_scalar_deleting_dtor
 
-// @f4 0x141b47340
+// @f4 0x141b47340  bssystem/BSSystemFile.h:144
 // Async file-read request object.  The high bit of status marks a usable handle,
 // the remaining bits carry the result of the most recent read.  src: reasoned name
 // from the ReadFileEx call in the callee at 0x141b47b80.
@@ -202,7 +202,7 @@ uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t b
     return result;
 }
 
-// @f4 0x141b47370
+// @f4 0x141b47370  bssystem/BSSystemFile.h:146
 struct BSSystemFile;
 
 struct BSSystemFile
@@ -221,7 +221,7 @@ void BSSystemFile::WriteAsync(unsigned __int64 auiArg1, unsigned __int64 auiArg2
 	uiFlags = uiFlags | (unsigned int)v0;
 }
 
-// @f4 0x142aee050
+// @f4 0x142aee050  bssystem/BSSystemFile.cpp:15
 namespace ns_init_ErrorCallbackLock {
 extern unsigned char ErrorCallbackLock[];
 extern unsigned char atexit_ErrorCallbackLock[];

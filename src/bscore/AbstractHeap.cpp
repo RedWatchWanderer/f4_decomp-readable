@@ -12,7 +12,7 @@
 #include "types/HeapBlock.h"
 #include "types/HeapBlockFreeHead.h"
 
-// @f4 0x141b1e110
+// @f4 0x141b1e110  bscore/AbstractHeap.cpp:43
 namespace ns_AbstractHeap_ctor {
 struct ConstructedObject;
 void IMemoryStore_ctor(ConstructedObject*);
@@ -69,7 +69,7 @@ AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t ai
 }
 }   // namespace ns_AbstractHeap_ctor
 
-// @f4 0x141b1e1e0
+// @f4 0x141b1e1e0  bscore/AbstractHeap.cpp:66
 uint64_t IMemoryHeap_dtor(uint64_t);
 
 extern unsigned char AbstractHeap_vftable[];
@@ -81,7 +81,7 @@ uint64_t AbstractHeap_dtor(uint64_t self)
     return IMemoryHeap_dtor(self);
 }
 
-// @f4 0x141b1e220
+// @f4 0x141b1e220  bscore/AbstractHeap.cpp:71
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -96,7 +96,7 @@ void* AbstractHeap_GetName(UnkObject* self) {
     return self->unk30;
 }
 
-// @f4 0x141b1e230
+// @f4 0x141b1e230  bscore/AbstractHeap.cpp:1056
 namespace ns_AbstractHeap_GetHeapStats {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
@@ -191,7 +191,7 @@ void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
 }
 }   // namespace ns_AbstractHeap_GetHeapStats
 
-// @f4 0x141b1e3b0
+// @f4 0x141b1e3b0  bscore/AbstractHeap.cpp:1130
 namespace ns_AbstractHeap_GetMemoryStats {
 struct AbstractHeap {
     char unk00[0x30];
@@ -230,7 +230,7 @@ void AbstractHeap_GetMemoryStats(AbstractHeap* heap, MemoryStats* apStats)
 }
 }   // namespace ns_AbstractHeap_GetMemoryStats
 
-// @f4 0x141b1e3f0
+// @f4 0x141b1e3f0  bscore/AbstractHeap.cpp:1146
 class MemoryHeap;
 
 bool AbstractHeap_ShouldTrySmallBlockPools(const MemoryHeap*)
@@ -238,7 +238,7 @@ bool AbstractHeap_ShouldTrySmallBlockPools(const MemoryHeap*)
     return true;
 }
 
-// @f4 0x141b1e400
+// @f4 0x141b1e400  bscore/AbstractHeap.cpp:76
 namespace ns_AbstractHeap_GetPageSize {
 struct AbstractHeap
 {
@@ -253,7 +253,7 @@ uint32_t AbstractHeap_GetPageSize(const AbstractHeap* object)
 }
 }   // namespace ns_AbstractHeap_GetPageSize
 
-// @f4 0x141b1e410
+// @f4 0x141b1e410  bscore/AbstractHeap.cpp:96
 struct AllocationContext;
 
 struct AllocationDispatch
@@ -286,7 +286,7 @@ void AbstractHeap_InitHeap(AllocationContext* context)
     memset(context->occupiedBins, 0, sizeof(context->occupiedBins));
 }
 
-// @f4 0x141b1e470
+// @f4 0x141b1e470  bscore/AbstractHeap.cpp:111
 namespace ns_AbstractHeap_DeleteHeap {
 extern "C" void HeapBlockFreeHead_TreeRemove(void* node);
 
@@ -384,7 +384,7 @@ extern "C" void AbstractHeap_DeleteHeap(AbstractHeap* self)
 }
 }   // namespace ns_AbstractHeap_DeleteHeap
 
-// @f4 0x141b1ee20
+// @f4 0x141b1ee20  bscore/AbstractHeap.cpp:582
 namespace ns_AbstractHeap_BaseFree {
 class AbstractHeap;
 class HeapBlock;
@@ -419,7 +419,7 @@ void AbstractHeap::BaseFree(void * apPointer)
 }
 }   // namespace ns_AbstractHeap_BaseFree
 
-// @f4 0x141b1eeb0
+// @f4 0x141b1eeb0  bscore/AbstractHeap.cpp:81
 class AbstractHeap;
 
 int AbstractHeap_CreateMorePages(const AbstractHeap*)
@@ -427,7 +427,7 @@ int AbstractHeap_CreateMorePages(const AbstractHeap*)
     return 0;
 }
 
-// @f4 0x141b1eec0
+// @f4 0x141b1eec0  bscore/AbstractHeap.cpp:86
 class AbstractHeap;
 
 int AbstractHeap_CleanExtraPages(const AbstractHeap*)
@@ -435,21 +435,21 @@ int AbstractHeap_CleanExtraPages(const AbstractHeap*)
     return 0;
 }
 
-// @f4 0x141b1eed0
+// @f4 0x141b1eed0  bscore/AbstractHeap.cpp:90
 class AbstractHeap;
 
 void AbstractHeap_DecommitPages(AbstractHeap*)
 {
 }
 
-// @f4 0x141b1eee0
+// @f4 0x141b1eee0  bscore/AbstractHeap.cpp:92
 class MemoryHeap;
 
 void AbstractHeap_CommitPages(MemoryHeap*)
 {
 }
 
-// @f4 0x141b1eef0
+// @f4 0x141b1eef0  bscore/AbstractHeap.cpp:644
 namespace ns_AbstractHeap_MergeFreeBlocks {
 
 class AbstractHeap
@@ -499,7 +499,7 @@ void AbstractHeap::MergeFreeBlocks(HeapBlock* apFree1, HeapBlock* apFree2)
 }
 }   // namespace ns_AbstractHeap_MergeFreeBlocks
 
-// @f4 0x141b1efb0
+// @f4 0x141b1efb0  bscore/AbstractHeap.cpp:732
 __int64 AbstractHeap_MergeFreeBlocks(__int64, __int64, __int64);
 void AbstractHeap_CleanEnd(__int64);
 void AbstractHeap_AddBlockToFreeList(__int64, __int64);
@@ -550,7 +550,7 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
     AbstractHeap_CleanEnd(obj);
 }
 
-// @f4 0x141b1f110
+// @f4 0x141b1f110  bscore/AbstractHeap.cpp:685
 namespace ns_AbstractHeap_CleanEnd {
 class HeapBlock {
 public:
@@ -639,7 +639,7 @@ void AbstractHeap::CleanEnd()
 }
 }   // namespace ns_AbstractHeap_CleanEnd
 
-// @f4 0x141b1f270
+// @f4 0x141b1f270  bscore/AbstractHeap.cpp:866
 namespace ns_AbstractHeap_AddBlockToFreeList {
 class HeapBlock
 {
@@ -724,7 +724,7 @@ void AbstractHeap::AddBlockToFreeList(HeapBlock* apBlock)
 }
 }   // namespace ns_AbstractHeap_AddBlockToFreeList
 
-// @f4 0x141b1f330
+// @f4 0x141b1f330  bscore/AbstractHeap.cpp:901
 namespace ns_AbstractHeap_RemoveBlockFromFreeList {
 extern "C" void HeapBlockFreeHead_TreeRemove(void* node);
 
@@ -774,7 +774,7 @@ extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlo
 }
 }   // namespace ns_AbstractHeap_RemoveBlockFromFreeList
 
-// @f4 0x141b1f3e0
+// @f4 0x141b1f3e0  bscore/AbstractHeap.cpp:157
 // src: reasoned; the index of the highest set bit of the size in KB (rounded up), a size class. Name unknown.
 unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
 {
@@ -783,7 +783,7 @@ unsigned long AbstractHeap_GetLargeFreeTreeForSize(unsigned long long size)
     return index;
 }
 
-// @f4 0x141b1f400
+// @f4 0x141b1f400  bscore/AbstractHeap.cpp:141
 namespace ns_AbstractHeap_AllocateAlignImpl {
 // Allocates an aligned block from the heap.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -821,7 +821,7 @@ void* AbstractHeap::AbstractHeap_AllocateAlignImpl(size_t auiSize, uint32_t auiA
 }
 }   // namespace ns_AbstractHeap_AllocateAlignImpl
 
-// @f4 0x141b1f420
+// @f4 0x141b1f420  bscore/AbstractHeap.cpp:152
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag clear. Name unknown.

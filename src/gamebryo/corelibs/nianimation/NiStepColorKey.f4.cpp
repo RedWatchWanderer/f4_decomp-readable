@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141c50840
+// @f4 0x141c50840  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:46
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
     extern unsigned int MemoryManager_Instance_uiinitFence;

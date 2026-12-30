@@ -6,7 +6,7 @@
 #include "shared/Member10_Object.h"
 #include "types/hkStringPtr.h"
 
-// @f4 0x1418b1510
+// @f4 0x1418b1510  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:15
 namespace ns_hkbSymbolLinker_ctor_char {
 class hkStringPtr;
 struct hkbSymbolLinker
@@ -31,7 +31,7 @@ hkbSymbolLinker* hkbSymbolLinker_ctor_char(hkbSymbolLinker* object, void* initia
 }
 }   // namespace ns_hkbSymbolLinker_ctor_char
 
-// @f4 0x1418b1570
+// @f4 0x1418b1570  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:20
 namespace ns_hkbSymbolLinker_ctor_hkStringPtr {
 struct hkbSymbolLinker
 {
@@ -55,7 +55,7 @@ hkbSymbolLinker* hkbSymbolLinker_ctor_hkStringPtr(hkbSymbolLinker* object, hkStr
 }
 }   // namespace ns_hkbSymbolLinker_ctor_hkStringPtr
 
-// @f4 0x1418b1890
+// @f4 0x1418b1890  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:62
 namespace ns_hkbSymbolLinker_addSymbols_char {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -106,7 +106,7 @@ void hkbSymbolLinker::hkbSymbolLinker_addSymbols_char(const char** symbolNames, 
 }
 }   // namespace ns_hkbSymbolLinker_addSymbols_char
 
-// @f4 0x1418b1960
+// @f4 0x1418b1960  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:70
 namespace ns_hkbSymbolLinker_addSymbols_hkStringPtr {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -157,7 +157,7 @@ void hkbSymbolLinker::hkbSymbolLinker_addSymbols_hkStringPtr(const hkStringPtr* 
 }
 }   // namespace ns_hkbSymbolLinker_addSymbols_hkStringPtr
 
-// @f4 0x1418b1a30
+// @f4 0x1418b1a30  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_char_hkbSymbolLinker {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -188,7 +188,7 @@ void* hkAllocateStack_char_hkbSymbolLinker(uint32_t n)
 }
 }   // namespace ns_hkAllocateStack_char_hkbSymbolLinker
 
-// @f4 0x1418b1a80
+// @f4 0x1418b1a80  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_char_hkbSymbolLinker {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -235,7 +235,7 @@ void hkDeallocateStack<char*>(char** elements, int numElements)
 }
 }   // namespace ns_hkDeallocateStack_char_hkbSymbolLinker
 
-// @f4 0x1418b1b00
+// @f4 0x1418b1b00  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_char_ctor_hkbSymbolLinker {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -326,7 +326,7 @@ hkLocalBuffer<char*>::hkLocalBuffer(int numElements, const char* what)
 }
 }   // namespace ns_hkLocalBuffer_char_ctor_hkbSymbolLinker
 
-// @f4 0x1418b1b70
+// @f4 0x1418b1b70  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_char_dtor_hkbSymbolLinker {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -416,7 +416,7 @@ hkLocalBuffer<char*>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_char_dtor_hkbSymbolLinker
 
-// @f4 0x1418b1c10
+// @f4 0x1418b1c10  Havok/behavior/behavior/linker/hkbSymbolLinker.inl:14
 namespace ns_hkbSymbolLinker_addSymbol {
 struct hkbSymbolLinker;
 struct Local8;

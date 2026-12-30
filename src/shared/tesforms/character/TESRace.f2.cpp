@@ -5,7 +5,7 @@
 #include <string.h>
 #include "types/TESRace.h"
 
-// @f4 0x140603bd0
+// @f4 0x140603bd0  shared/tesforms/character/TESRace.cpp:3286
 float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x220);
@@ -21,7 +21,7 @@ float TESRace_GetOnCrippleGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
     }
 }
 
-// @f4 0x140603cf0
+// @f4 0x140603cf0  shared/tesforms/character/TESRace.cpp:3391
 float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x240);
@@ -37,7 +37,7 @@ float TESRace_GetDismemberGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
     }
 }
 
-// @f4 0x140603e10
+// @f4 0x140603e10  shared/tesforms/character/TESRace.cpp:3493
 float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x260);
@@ -53,7 +53,7 @@ float TESRace_GetExplosionGenericDebrisScale(uint64_t self, uint64_t apBodyPart)
     }
 }
 
-// @f4 0x1406112e0
+// @f4 0x1406112e0  shared/tesforms/character/TESRace.h:949
 
 // src: TESRace record loader and its idle chatter subrecords.
 
@@ -150,7 +150,7 @@ void TESRace::SetChatterMaxValue(float amount) {
 }
 
 
-// @f4 0x140611520
+// @f4 0x140611520  shared/tesforms/character/TESRace.h:935
 namespace ns_TESRace_SetChatterMinValue {
 // src: TESRace record loader and its idle chatter subrecords.
 struct TESRace;

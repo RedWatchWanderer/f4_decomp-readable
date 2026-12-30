@@ -11,7 +11,7 @@
 #include "types/hkClassEnum.h"
 #include "types/hkCustomAttributes.h"
 
-// @f4 0x1417c4720
+// @f4 0x1417c4720  Havok/common/base/reflection/hkClassMember.cpp:346
 struct Record
 {
     unsigned __int64 unk00;
@@ -25,7 +25,7 @@ unsigned char hkClassMember_getArrayType(const Record* record)
     return record->value;
 }
 
-// @f4 0x1417c4c40
+// @f4 0x1417c4c40  Havok/common/base/reflection/hkClassMember.cpp:356
 namespace ns_hkClassMember_getArrayMemberSize {
 // src: PC_PDB_2019 0x1417c4c40
 
@@ -96,7 +96,7 @@ int hkClassMember::getArrayMemberSize() const
 }
 }   // namespace ns_hkClassMember_getArrayMemberSize
 
-// @f4 0x1417c4cb0
+// @f4 0x1417c4cb0  Havok/common/base/reflection/hkClassMember.cpp:381
 namespace ns_hkClassMember_getStructClass {
 class EnchantmentItem;
 
@@ -119,7 +119,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getStructClass()
 }
 }   // namespace ns_hkClassMember_getStructClass
 
-// @f4 0x1417c4cc0
+// @f4 0x1417c4cc0  Havok/common/base/reflection/hkClassMember.cpp:386
 namespace ns_hkClassMember_getClass {
 class EnchantmentItem;
 
@@ -142,13 +142,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getClass()
 }
 }   // namespace ns_hkClassMember_getClass
 
-// @f4 0x1417c4cd0
+// @f4 0x1417c4cd0  Havok/common/base/reflection/hkClassMember.cpp:391
 uint64_t hkClassMember_getEnumClass(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417c4ce0
+// @f4 0x1417c4ce0  Havok/common/base/reflection/hkClassMember.cpp:396
 namespace ns_hkClassMember_getCstyleArraySize {
 
 // Layout from the PDB: hkClassMember, 40 bytes.
@@ -171,13 +171,13 @@ public:
 int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
 }   // namespace ns_hkClassMember_getCstyleArraySize
 
-// @f4 0x1417c4cf0
+// @f4 0x1417c4cf0  Havok/common/base/reflection/hkClassMember.cpp:401
 uint64_t hkClassMember_getEnumType(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417c4d00
+// @f4 0x1417c4d00  Havok/common/base/reflection/hkClassMember.cpp:407
 struct FlagPair
 {
     uint8_t unk00;
@@ -215,7 +215,7 @@ void hkClassMember_getEnumValue(FlagPair* self, void* arg)
     hkVariantDataUtil_getInt(self->first, self->second, arg);
 }
 
-// @f4 0x1417c4d20
+// @f4 0x1417c4d20  Havok/common/base/reflection/hkClassMember.cpp:412
 extern void hkVariantDataUtil_setInt_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
@@ -224,7 +224,7 @@ void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
   return;
 }
 
-// @f4 0x1417c4d40
+// @f4 0x1417c4d40  Havok/common/base/reflection/hkClassMember.cpp:417
 struct Holder
 {
     uint64_t unk00;
@@ -255,7 +255,7 @@ int hkClassMember_getAttribute(Holder* holder)
 }
 #endif
 
-// @f4 0x1417c5180
+// @f4 0x1417c5180  Havok/common/base/reflection/hkClassMember.cpp:130
 namespace ns_hkClassMember_getClassMemberTypeProperties {
 // src: PC_PDB_2019 0x1417c5180
 
@@ -283,7 +283,7 @@ hkClassMember::TypeProperties const& hkClassMember::getClassMemberTypeProperties
 }
 }   // namespace ns_hkClassMember_getClassMemberTypeProperties
 
-// @f4 0x1417c51a0
+// @f4 0x1417c51a0  Havok/common/base/reflection/hkClassMember.cpp:242
 // src: PC_PDB_2019 0x1417c51a0
 bool isSimpleType(int type)
 {
@@ -294,7 +294,7 @@ bool isSimpleType(int type)
            type == 28 || type == 29 || type == 30 || type == 32 || type == 33;
 }
 
-// @f4 0x1417c51d0
+// @f4 0x1417c51d0  Havok/common/base/reflection/hkClassMember.cpp:251
 extern void* ClassMemberProperties;
 void hkStringBuf_operator_assign_char(void* buffer, void* name);
 void hkStringBuf_printf(void* buffer, const char* format, void* name, int index);
@@ -311,7 +311,7 @@ void getSimpleTypeName(int index, int kind, void* buffer)
     return hkStringBuf_printf(buffer, "%s[%i]", name, kind);
 }
 
-// @f4 0x1417c5220
+// @f4 0x1417c5220  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor {
 namespace hkClassMember {
 enum Type : int {
@@ -334,7 +334,7 @@ hkEnumByte* hkEnum_hkClassMember_Type_unsigned_char_ctor(hkEnumByte* self, hkCla
 }
 }   // namespace ns_hkEnum_hkClassMember_Type_unsigned_char_ctor
 
-// @f4 0x1417c5230
+// @f4 0x1417c5230  Havok/common/base/types/hkBaseTypes.h:808
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Flags {
@@ -346,14 +346,14 @@ bool hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet(const Flags* obje
     return (object->unknown000 & mask) == mask;
 }
 
-// @f4 0x1417c5240
+// @f4 0x1417c5240  Havok/common/base/types/hkBaseTypes.h:806
 // Tests a 16-bit flag word against a mask: returns the bits of aMask that are set.
 uint32_t hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet(const uint16_t* apFlags, uint16_t aMask)
 {
     return *apFlags & aMask;
 }
 
-// @f4 0x1417c5250
+// @f4 0x1417c5250  Havok/common/base/reflection/hkClassMember.inl:45
 namespace ns_hkClassMember_getFlags {
 class hkClassMember { public:
  enum FlagValues { FLAG_NONE = 0 };

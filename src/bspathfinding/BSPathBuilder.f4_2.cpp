@@ -15,7 +15,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/IPathBuilderTracker.h"
 
-// @f4 0x1425266f0
+// @f4 0x1425266f0  bspathfinding/BSPathBuilder.cpp:2377
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
 class NiPoint3 {
 public:
@@ -243,7 +243,7 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation aStartLocation, BSPath
 }
 }   // namespace ns_BSPathBuilder_FindClosestOpenEdge
 
-// @f4 0x1425270f0
+// @f4 0x1425270f0  bspathfinding/BSPathBuilder.cpp:2186
 namespace ns_BSPathBuilder_RunNavMeshSearch {
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;

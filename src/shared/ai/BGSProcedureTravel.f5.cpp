@@ -20,7 +20,7 @@
 #include "types/EquippedItemData.h"
 #include "types/BGSEquipSlot.h"
 
-// @f4 0x140702c70
+// @f4 0x140702c70  shared/ai/BGSProcedureTravel.cpp:322
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -9,7 +9,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x14082ffa0
+// @f4 0x14082ffa0  shared/audio/BGSAudio.cpp:103
 namespace ns_PrepareKeywordArray {
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
@@ -201,7 +201,7 @@ void PrepareKeywordArray(BSScrapArray<const BGSKeyword*>& arArrayToPrep)
 }
 }   // namespace ns_PrepareKeywordArray
 
-// @f4 0x140831af0
+// @f4 0x140831af0  shared/audio/BGSAudio.cpp:160
 namespace ns_KeywordStringSearchNode_AddChild {
 class BGSKeyword;
 

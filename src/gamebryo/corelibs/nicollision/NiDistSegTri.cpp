@@ -8,7 +8,7 @@
 #include <math.h>
 #include "types/NiTrigon.h"
 
-// @f4 0x141bffdf0
+// @f4 0x141bffdf0  gamebryo/corelibs/nicollision/NiDistSegTri.cpp:36
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

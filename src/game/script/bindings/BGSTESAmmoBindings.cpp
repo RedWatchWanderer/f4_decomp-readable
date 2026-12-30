@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413e8f40
+// @f4 0x1413e8f40  game/script/bindings/BGSTESAmmoBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +18,7 @@ void GameScript_BindTESAmmoTypeToScript(Holder* holder)
     holder->sink->Report(44, "Ammo");
 }
 
-// @f4 0x142ad9fa0
+// @f4 0x142ad9fa0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESAmmoBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESAmmoBindings;
@@ -34,7 +34,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESAmmoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESAmmoBindings
 
-// @f4 0x142ad9fd0
+// @f4 0x142ad9fd0  bsscript/bsscriptconstants.h:42
 class BSFixedString;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* text); // constructor
@@ -50,7 +50,7 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSTESAmmoBindings()
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESAmmoBindings);
 }
 
-// @f4 0x142ada000
+// @f4 0x142ada000  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESAmmoBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESAmmoBindings;
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESAmmoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESAmmoBindings
 
-// @f4 0x142ada030
+// @f4 0x142ada030  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESAmmoBindings;
 
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESAmmoBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESAmmoBindings);
 }
 
-// @f4 0x142ada060
+// @f4 0x142ada060  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESAmmoBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESAmmoBindings[];

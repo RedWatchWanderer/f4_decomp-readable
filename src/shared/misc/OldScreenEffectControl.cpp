@@ -3,7 +3,7 @@
 #include <math.h>
 #include "NiPoint2.h"
 
-// @f4 0x1401e2570
+// @f4 0x1401e2570  shared/misc/OldScreenEffectControl.cpp:49
 struct OldScreenEffectControl {
     NiPoint2 UVOffset;
     float impulseOutput, scale, phase, phaseRate, waveAmplitude, waveFrequency;

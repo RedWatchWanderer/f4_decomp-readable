@@ -14,7 +14,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiNode.h"
 
-// @f4 0x141c65330
+// @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
 struct NiAVObject;
 struct NiCloningProcess;
@@ -99,7 +99,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_CreateClone
 
-// @f4 0x141c654c0
+// @f4 0x141c654c0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:153
 namespace ns_NiPSysMeshUpdateModifier_LoadBinary {
 // NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, sets the update order, then reads the mesh link array.
@@ -122,7 +122,7 @@ void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStrea
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LoadBinary
 
-// @f4 0x141c65640
+// @f4 0x141c65640  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:176
 namespace ns_NiPSysMeshUpdateModifier_RegisterStreamables {
 // src: modding community (Gamebryo NiObject: vtable slot 29, here the per-mesh step the modifier forwards)
 class NiAVObject {
@@ -194,7 +194,7 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* kStream)
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_RegisterStreamables
 
-// @f4 0x141c656b0
+// @f4 0x141c656b0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:195
 namespace ns_NiPSysMeshUpdateModifier_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -278,7 +278,7 @@ void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_SaveBinary
 
-// @f4 0x141c65730
+// @f4 0x141c65730  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:208
 namespace ns_NiPSysMeshUpdateModifier_IsEqual {
 // NiPSysMeshUpdateModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both hold the same number of equal meshes.
@@ -320,7 +320,7 @@ bool NiPSysMeshUpdateModifier_IsEqual(NiPSysMeshUpdateModifier* self, NiPSysMesh
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_IsEqual
 
-// @f4 0x141c65d00
+// @f4 0x141c65d00  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:132
 uint64_t NiPSysModifier_ProcessClone();
 class DispatchInterface_35 {
 public:
@@ -386,7 +386,7 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
     }
 }
 
-// @f4 0x141c65d60
+// @f4 0x141c65d60  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:236
 namespace ns_NiPSysMeshUpdateModifier_PostLinkObject {
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@); fields from this function
@@ -529,7 +529,7 @@ void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_PostLinkObject
 
-// @f4 0x141c65de0
+// @f4 0x141c65de0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:31
 namespace ns_NiPSysMeshUpdateModifier_ctor {
 // The modifier's vtable.  src: RTTI (??_7NiPSysMeshUpdateModifier@@6B@)
 extern "C" char NiPSysMeshUpdateModifier_vftable[];
@@ -566,7 +566,7 @@ NiPSysMeshUpdateModifier* BuildMeshUpdateModifier(NiPSysMeshUpdateModifier* self
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_ctor
 
-// @f4 0x141c65e30
+// @f4 0x141c65e30  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:150
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysMeshUpdateModifier_CreateObject();
 
@@ -632,7 +632,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor
 
-// @f4 0x141c65eb0
+// @f4 0x141c65eb0  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:75
 namespace ns_NiMeshPSysData_FillPool {
 class NiAVObject;
 struct NiMeshPSysData;
@@ -706,7 +706,7 @@ void NiMeshPSysData::FillPool(unsigned int apArg2, NiAVObject* pkOriginal)
 }
 }   // namespace ns_NiMeshPSysData_FillPool
 
-// @f4 0x141c65f80
+// @f4 0x141c65f80  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.h:26
 namespace ns_NiPSysMeshUpdateModifier_GetRTTI {
 extern const NiRTTI NiPSysMeshUpdateModifier_ms_RTTI;
 
@@ -722,7 +722,7 @@ const NiRTTI* NiPSysMeshUpdateModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_GetRTTI
 
-// @f4 0x141c65f90
+// @f4 0x141c65f90  gamebryo/corelibs/nimain/NiParticlesData.inl:48
 struct NiParticlesData {
     long long unk00;
     long long unk08;
@@ -744,7 +744,7 @@ void* NiParticlesData::GetRotationAngles()
     return m_pfRotationAngles;
 }
 
-// @f4 0x141c65fa0
+// @f4 0x141c65fa0  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct C {
     long long unk00;
     long long unk08;
@@ -758,7 +758,7 @@ unsigned short NiTArray_GetSize_NiTObjectArray(C* self)
     return self->unk12;
 }
 
-// @f4 0x141c65fb0
+// @f4 0x141c65fb0  gamebryo/corelibs/nimain/NiTArray.inl:344
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class Object
@@ -812,7 +812,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
     return out;
 }
 
-// @f4 0x142af2c00
+// @f4 0x142af2c00  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysMeshUpdateModifier_ms_RTTI;

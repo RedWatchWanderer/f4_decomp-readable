@@ -20,7 +20,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiParticles.h"
 
-// @f4 0x1427cd790
+// @f4 0x1427cd790  bsshader/shaders/BSLightingShaderProperty.cpp:1211
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -689,7 +689,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses(
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1427ce4e0
+// @f4 0x1427ce4e0  bsshader/shaders/BSLightingShaderProperty.cpp:1789
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSLightingShaderProperty_GetRenderPasses_Forward {

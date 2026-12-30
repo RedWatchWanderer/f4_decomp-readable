@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f90cc0
+// @f4 0x141f90cc0  Havok/physics/physics/dynamics/modifier/surfacevelocity/circularsurfacevelocity/hknpCircularSurfaceVelocity.cpp:24
 struct hknpCircularSurfaceVelocity
 {
     uint8_t pad0[0x20];

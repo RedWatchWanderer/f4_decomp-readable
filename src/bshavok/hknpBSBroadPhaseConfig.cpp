@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x141dcdaf0
+// @f4 0x141dcdaf0  bshavok/hknpBSBroadPhaseConfig.cpp:17
 namespace ns_hknpBSBroadPhaseConfig_ctor {
 
 
@@ -111,20 +111,20 @@ hknpBSBroadPhaseConfig::hknpBSBroadPhaseConfig()
 }
 }   // namespace ns_hknpBSBroadPhaseConfig_ctor
 
-// @f4 0x141dcdbe0
+// @f4 0x141dcdbe0  bshavok/hknpBSBroadPhaseConfig.cpp:44
 namespace ns_hknpBSBroadPhaseConfig_getNumLayers {
 class hknpBSBroadPhaseConfig { public: virtual int getNumLayers() const; };
 // src: PC_PDB_2019 0x141dcdbe0
 int hknpBSBroadPhaseConfig::getNumLayers() const { return 7; }
 }   // namespace ns_hknpBSBroadPhaseConfig_getNumLayers
 
-// @f4 0x141dcdbf0
+// @f4 0x141dcdbf0  bshavok/hknpBSBroadPhaseConfig.cpp:54
 uint64_t* hknpBSBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 {
     return base + (uint64_t)index + 2;
 }
 
-// @f4 0x141dcdc10
+// @f4 0x141dcdc10  bshavok/hknpBSBroadPhaseConfig.cpp:68
 namespace ns_hknpBSBroadPhaseConfig_getLayerIndices {
 struct hknpBodyId {
     uint32_t m_serialAndIndex;
@@ -189,7 +189,7 @@ void hknpBSBroadPhaseConfig::getLayerIndices(const hknpBodyId* bodyIds, int numB
 }
 }   // namespace ns_hknpBSBroadPhaseConfig_getLayerIndices
 
-// @f4 0x141dcdc90
+// @f4 0x141dcdc90  bshavok/hknpBSBroadPhaseConfig.cpp:80
 namespace ns_hknpBSBroadPhaseConfigUtil_isCollisionEnabled {
 namespace hknpBSBroadPhaseConfigUtil {
 
@@ -235,7 +235,7 @@ bool isCollisionEnabled(int layerIndexA, int layerIndexB) {
 } // namespace hknpBSBroadPhaseConfigUtil
 }   // namespace ns_hknpBSBroadPhaseConfigUtil_isCollisionEnabled
 
-// @f4 0x141dcdce0
+// @f4 0x141dcdce0  bshavok/hknpBSBroadPhaseConfig.cpp:138
 namespace ns_hknpBSBroadPhaseConfigUtil_getBroadphaseLayer {
 class hknpBody
 {
@@ -272,7 +272,7 @@ unsigned char hknpBSBroadPhaseConfigUtil::getBroadphaseLayer(const hknpBody& bod
 }
 }   // namespace ns_hknpBSBroadPhaseConfigUtil_getBroadphaseLayer
 
-// @f4 0x141dcdd20
+// @f4 0x141dcdd20  bshavok/hknpBSBroadPhaseConfig.cpp:187
 namespace ns_hknpBSBroadPhaseConfigUtil_getBroadphaseLayerAsActive {
 struct hknpCollisionFlags
 {
@@ -345,7 +345,7 @@ void* hknpBSBroadPhaseConfig_dtor(hknpBSBroadPhaseConfig* apArg1)
 }
 }   // namespace ns_hknpBSBroadPhaseConfig_dtor
 
-// @f4 0x141dcdda0
+// @f4 0x141dcdda0  bshavok/hknpBSBroadPhaseConfig.h:75
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402f8e60
+// @f4 0x1402f8e60  shared/tesforms/objects/BGSPackIn.cpp:39
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct TESFile {
@@ -241,7 +241,7 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
     return true;
 }
 
-// @f4 0x1402f92e0
+// @f4 0x1402f92e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSPackIn, 139, 103, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 139 (0x8b); then it sets its own vtable.  src: RTTI (the vtables it stores)

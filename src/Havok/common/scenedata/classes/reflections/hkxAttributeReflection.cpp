@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141ab9b90
+// @f4 0x141ab9b90  Havok/common/scenedata/classes/reflections/hkxAttributeReflection.cpp:79
 extern unsigned char hkxAttributeClass[];
 
 void* hkxAttribute_staticClass()
@@ -14,7 +14,7 @@ void* hkxAttribute_staticClass()
     return hkxAttributeClass;
 }
 
-// @f4 0x141ab9ba0
+// @f4 0x141ab9ba0  Havok/common/scenedata/classes/reflections/hkxAttributeReflection.cpp:86
 void hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* pThis, int flag);
 
 void finishLoadedObjecthkxAttribute(void* p, int finishing)
@@ -23,7 +23,7 @@ void finishLoadedObjecthkxAttribute(void* p, int finishing)
         hkxAttribute_ctor_hkFinishLoadedObjectFlag(p, finishing);
 }
 
-// @f4 0x141ab9bc0
+// @f4 0x141ab9bc0  Havok/common/scenedata/classes/reflections/hkxAttributeReflection.cpp:92
 struct Object;
 
 struct Object
@@ -63,7 +63,7 @@ void cleanupLoadedObjecthkxAttribute(Object* p)
     hkStringPtr_dtor(p);
 }
 
-// @f4 0x142aeae60
+// @f4 0x142aeae60  Havok/common/scenedata/classes/reflections/hkxAttributeReflection.cpp:76
 extern unsigned char hkxAttributeEnums[];
 extern unsigned char hkxAttributeClass_Members[];
 extern unsigned char hkxAttributeClass[];

@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1419b5f30
+// @f4 0x1419b5f30  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:75
 extern unsigned char hknpPhysicsSystemDataClass[];
 
 void* hknpPhysicsSystemData_staticClass()
@@ -13,7 +13,7 @@ void* hknpPhysicsSystemData_staticClass()
     return hknpPhysicsSystemDataClass;
 }
 
-// @f4 0x1419b5f40
+// @f4 0x1419b5f40  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:82
 void hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpPhysicsSystemData(void* object)
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpPhysicsSystemData(void* object)
         hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x1419b5f60
+// @f4 0x1419b5f60  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:88
 namespace ns_cleanupLoadedObjecthknpPhysicsSystemData {
 struct hknpPhysicsSystemData;
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthknpPhysicsSystemData(hknpPhysicsSystemData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSystemData
 
-// @f4 0x1419b5f70
+// @f4 0x1419b5f70  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:92
 namespace ns_getVtablehknpPhysicsSystemData {
 // src: REASONED 0x1419b5f70
 //
@@ -69,7 +69,7 @@ void* getVtablehknpPhysicsSystemData()
 }
 }   // namespace ns_getVtablehknpPhysicsSystemData
 
-// @f4 0x142ae5840
+// @f4 0x142ae5840  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:72
 extern unsigned char hknpPhysicsSystemDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpPhysicsSystemDataClass[];
@@ -81,7 +81,7 @@ void init_hknpPhysicsSystemDataClass()
     hkClass_ctor(hknpPhysicsSystemDataClass, "hknpPhysicsSystemData", hkReferencedObjectClass_2, 120, 0, 0, 0, 0, hknpPhysicsSystemDataClass_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae58b0
+// @f4 0x142ae58b0  Havok/physics/physics/classes/reflections/hknpPhysicsSystemReflection.cpp:114
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

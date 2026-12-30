@@ -32,7 +32,7 @@
 #include "types/TESQuestTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5d950
+// @f4 0x140c5d950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -45,7 +45,7 @@ bool GuideEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_GuideEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5d9a0
+// @f4 0x140c5d9a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_GuideEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5d9f0
+// @f4 0x140c5d9f0  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -83,7 +83,7 @@ int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140c5da20
+// @f4 0x140c5da20  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -104,7 +104,7 @@ int GuideEffect_lambda_3b7089d2_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140c5dc50
+// @f4 0x140c5dc50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuideEffect_lambda_73202aea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -117,7 +117,7 @@ bool GuideEffect_lambda_73202aea_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_GuideEffect_lambda_73202aea_operator_call
 
-// @f4 0x140c5dcd0
+// @f4 0x140c5dcd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuideEffect_lambda_a96e544e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -130,7 +130,7 @@ bool GuideEffect_lambda_a96e544e_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_GuideEffect_lambda_a96e544e_operator_call
 
-// @f4 0x140c5dd50
+// @f4 0x140c5dd50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuideEffect_lambda_582031e8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -143,7 +143,7 @@ bool GuideEffect_lambda_582031e8_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_GuideEffect_lambda_582031e8_operator_call
 
-// @f4 0x140c5dde0
+// @f4 0x140c5dde0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_ebf47faa_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -156,7 +156,7 @@ bool GuideEffect_lambda_ebf47faa_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_GuideEffect_lambda_ebf47faa_operator_call
 
-// @f4 0x140c5de00
+// @f4 0x140c5de00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -168,7 +168,7 @@ bool GuideEffect_lambda_ebf47faa_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl
 
-// @f4 0x140c5de50
+// @f4 0x140c5de50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_c81bac20_operator_call {
 struct Asset
 {
@@ -208,7 +208,7 @@ bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& aHandl
 }
 }   // namespace ns_GuideEffect_lambda_c81bac20_operator_call
 
-// @f4 0x140c5dea0
+// @f4 0x140c5dea0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -226,7 +226,7 @@ bool GuideEffect_lambda_c81bac20_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140c5df00
+// @f4 0x140c5df00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_b27ff77c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -253,7 +253,7 @@ bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_GuideEffect_lambda_b27ff77c_operator_call
 
-// @f4 0x140c5df50
+// @f4 0x140c5df50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuideEffect_lambda_b27ff77c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -273,7 +273,7 @@ bool GuideEffect_lambda_b27ff77c_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_GuideEffect_lambda_b27ff77c_helper_func_cdecl
 
-// @f4 0x140c5e080
+// @f4 0x140c5e080  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor {
 struct Entry {
     void* key;
@@ -336,7 +336,7 @@ void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(Table* table, v
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor
 
-// @f4 0x140c5e120
+// @f4 0x140c5e120  game/ai/PlayerCharacter.h:772
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
 // Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
@@ -388,7 +388,7 @@ void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveF
     table.BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(visitor);
 }
 
-// @f4 0x140c5e1b0
+// @f4 0x140c5e1b0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard {
 
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
@@ -403,7 +403,7 @@ bool BGSLoadGameBuffer_LoadFormID_Hazard(void* a_stream, Hazard** a_spell)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard
 
-// @f4 0x140c5e210
+// @f4 0x140c5e210  game/savegame/buffers/BGSLoadGameBuffer.h:136
 namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5 {
 
 // The reference the cast produces; only the flag word at +0x28 is looked at.
@@ -444,7 +444,7 @@ bool BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5(void* a_obj
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5
 
-// @f4 0x140c5e2b0
+// @f4 0x140c5e2b0  game/savegame/buffers/BGSSaveGameBuffer.h:139
 namespace ns_BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5 {
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
@@ -479,7 +479,7 @@ void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSav
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5
 
-// @f4 0x140c5e360
+// @f4 0x140c5e360  bsmain/bspointerhandlesmartpointer.h:69
 namespace ns_BSPointerHandleSmartPointer_ctor_Hazard {
 void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(void*, char*);
 
@@ -492,7 +492,7 @@ char* BSPointerHandleSmartPointer_ctor_Hazard(char* self, void* ahHandle)
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Hazard
 
-// @f4 0x140c5e390
+// @f4 0x140c5e390  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_Hazard {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -506,7 +506,7 @@ Obj* BSTArray_ctor_Hazard(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_Hazard
 
-// @f4 0x140c5e3f0
+// @f4 0x140c5e3f0  game/magic/GuideEffect.cpp:146
 namespace ns_GuideEffect_ctor {
 struct ArrayHeap;
 struct ArrayCount;
@@ -567,7 +567,7 @@ GuideEffect::GuideEffect()
 }
 }   // namespace ns_GuideEffect_ctor
 
-// @f4 0x140c5e480
+// @f4 0x140c5e480  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -633,7 +633,7 @@ void GuideEffect::GuideEffect_dtor()
 }
 }   // namespace ns_GuideEffect_dtor
 
-// @f4 0x140c5e560
+// @f4 0x140c5e560  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct FirstBase {
     virtual void unk00();
 
@@ -743,7 +743,7 @@ GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_GuideEffect_scalar_deleting_dtor
 
-// @f4 0x140c5e7e0
+// @f4 0x140c5e7e0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_GuideEffect {
 // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 struct BSPointerHandleHazardBSUntypedPointerHandle215 {
@@ -771,7 +771,7 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandl
 }
 }   // namespace ns_BSTArray_Add_GuideEffect
 
-// @f4 0x140c5e840
+// @f4 0x140c5e840  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 
@@ -789,7 +789,7 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Hazard
 
-// @f4 0x140c5e880
+// @f4 0x140c5e880  game/magic/GuideEffect.cpp:152
 namespace ns_GuideEffect_CheckTarget {
 struct CheckTargetArgs;
 
@@ -820,7 +820,7 @@ unsigned char GuideEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_GuideEffect_CheckTarget
 
-// @f4 0x140c5e8b0
+// @f4 0x140c5e8b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 
@@ -841,7 +841,7 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_Hazard
 
-// @f4 0x140c5ee30
+// @f4 0x140c5ee30  bsmain/bspointerhandlemanager.h:269
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle {
 struct VolU32 {
     volatile uint32_t v;
@@ -948,7 +948,7 @@ BSPointerHandle __fastcall CreateHandle(Hazard* apPtr) {
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle
 
-// @f4 0x140c5f0a0
+// @f4 0x140c5f0a0  bsmain/bspointerhandlemanager.h:534
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle {
 struct Source
 {
@@ -976,7 +976,7 @@ Object* BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle(Object* o
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle
 
-// @f4 0x140c5f0e0
+// @f4 0x140c5f0e0  bsmain/bspointerhandlemanager.h:460
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer {
 // src: PC_PDB_2019 0x140c5f0e0
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -1104,7 +1104,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer
 
-// @f4 0x140c5f300
+// @f4 0x140c5f300  game/magic/GuideEffect.cpp:183
 namespace ns_GuideEffect_LoadGame {
 // src: PC_PDB_2019 (BSUntypedPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1231,7 +1231,7 @@ void GuideEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_GuideEffect_LoadGame
 
-// @f4 0x140c5f4c0
+// @f4 0x140c5f4c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_Hazard {
 struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     void clear() {
@@ -1284,7 +1284,7 @@ bool __fastcall Array::Resize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_SetSize_Hazard
 
-// @f4 0x140c5f780
+// @f4 0x140c5f780  game/magic/GuideEffect.cpp:251
 namespace ns_GuideEffect_Update {
 class GuideEffect;
 
@@ -1294,7 +1294,7 @@ void GuideEffect_Update(GuideEffect* object)
 }
 }   // namespace ns_GuideEffect_Update
 
-// @f4 0x142a95f70
+// @f4 0x142a95f70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect();
@@ -1314,7 +1314,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideE
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect
 
-// @f4 0x142a95fa0
+// @f4 0x142a95fa0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuideEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -1325,7 +1325,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuideEffect
 
-// @f4 0x142a95fb0
+// @f4 0x142a95fb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1337,7 +1337,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect
 
-// @f4 0x142a95fc0
+// @f4 0x142a95fc0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1347,7 +1347,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect);
 }
 
-// @f4 0x142a95fd0
+// @f4 0x142a95fd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1359,7 +1359,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect
 
-// @f4 0x142a95fe0
+// @f4 0x142a95fe0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_GuideEffect {
 extern float DEG_1_GuideEffect;
 extern float real_41700000;
@@ -1371,7 +1371,7 @@ void init_DEG_15_GuideEffect()
 }
 }   // namespace ns_init_DEG_15_GuideEffect
 
-// @f4 0x142a96000
+// @f4 0x142a96000  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_GuideEffect {
 extern float DEG_TO_RAD_GuideEffect;
 extern float DEG_1_GuideEffect;
@@ -1382,7 +1382,7 @@ void init_DEG_1_GuideEffect()
 }
 }   // namespace ns_init_DEG_1_GuideEffect
 
-// @f4 0x142a96020
+// @f4 0x142a96020  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_GuideEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1391,7 +1391,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GuideEffect, 0);
 }
 
-// @f4 0x142a96030
+// @f4 0x142a96030  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GuideEffect {
 extern float fHk2BSScaleSC_GuideEffect;
 extern float fBS2HkScaleSC_GuideEffect;
@@ -1403,7 +1403,7 @@ float init_bhkConvert_fBS2HkScaleSC_GuideEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GuideEffect
 
-// @f4 0x142a96050
+// @f4 0x142a96050  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GuideEffect {
 extern float DEG_15_GuideEffect;
 extern float fMaxAngleToConsiderForwardC_GuideEffect;
@@ -1414,7 +1414,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_GuideEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GuideEffect
 
-// @f4 0x142a96070
+// @f4 0x142a96070  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_GuideEffect {
 extern float DEG_1_GuideEffect;
 extern float fSmallAngleS_GuideEffect;
@@ -1425,7 +1425,7 @@ void init_Movement_Constants_fSmallAngleS_GuideEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GuideEffect
 
-// @f4 0x142a96090
+// @f4 0x142a96090  bspathfinding/MovementDefines.h:208
 extern float DEG_1_GuideEffect;
 extern float fSmallAngleSpeedS_GuideEffect;
 
@@ -1434,7 +1434,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_GuideEffect()
     fSmallAngleSpeedS_GuideEffect = DEG_1_GuideEffect;
 }
 
-// @f4 0x142a960b0
+// @f4 0x142a960b0  game/magic/GuideEffect.cpp:345
 namespace ns_init_guideRegistrar {
 extern unsigned char guideRegistrar[];
 
@@ -1448,7 +1448,7 @@ void init_guideRegistrar()
 }
 }   // namespace ns_init_guideRegistrar
 
-// @f4 0x142a960e0
+// @f4 0x142a960e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GuideEffect {
 extern float fBS2HkScaleSC_GuideEffect;
 extern float vBS2HkScaleSC_GuideEffect;
@@ -1463,7 +1463,7 @@ void init_bhkConvert_vBS2HkScaleSC_GuideEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GuideEffect
 
-// @f4 0x142a96110
+// @f4 0x142a96110  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GuideEffect {
 extern float fHk2BSScaleSC_GuideEffect;
 extern float vHk2BSScaleSC_GuideEffect;

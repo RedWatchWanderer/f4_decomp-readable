@@ -21,7 +21,7 @@
 #include "types/BSCriticalSection.h"
 #include "shared/BSPrecisionTimer.h"
 
-// @f4 0x140c25940
+// @f4 0x140c25940  game/interface/PipboyMapData.cpp:401
 namespace ns_PipboyMapData_UpdatePlayerMarkerRotation {
 // src: PC_PDB_2019 0x140c25940
 
@@ -115,7 +115,7 @@ void PipboyMapData::UpdatePlayerMarkerRotation()
 }
 }   // namespace ns_PipboyMapData_UpdatePlayerMarkerRotation
 
-// @f4 0x140c26200
+// @f4 0x140c26200  game/interface/PipboyMapData.cpp:511
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PipboyMapData_UpdateDoorVisibility {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -355,7 +355,7 @@ void PipboyMapData::UpdateDoorVisibility(PipboyObject& arDoorMarker, ObjectRefHa
 }   // namespace ns_PipboyMapData_UpdateDoorVisibility
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140c27740
+// @f4 0x140c27740  game/interface/PipboyMapData.cpp:774
 namespace ns_PipboyMapData_UpdateMarkerPosition {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
@@ -484,7 +484,7 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& rMarker, const NiPoint3& 
 }
 }   // namespace ns_PipboyMapData_UpdateMarkerPosition
 
-// @f4 0x140c27de0
+// @f4 0x140c27de0  game/interface/PipboyMapData.cpp:823
 namespace ns_PipboyMapData_UpdateMapExtents {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
@@ -577,7 +577,7 @@ void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* arExtents,
 }
 }   // namespace ns_PipboyMapData_UpdateMapExtents
 
-// @f4 0x140c2bfe0
+// @f4 0x140c2bfe0  game/interface/pipboyprimitivethrottledvalue.h:89
 namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_ctor {
 // src: PC_PDB_2019 0x140c2bfe0
 // Game/Interface/PipboyMapData.cpp
@@ -670,7 +670,7 @@ PipboyPrimitiveThrottledValue<unsigned char>::PipboyPrimitiveThrottledValue(Pipb
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_ctor
 
-// @f4 0x140c2c0d0
+// @f4 0x140c2c0d0  game/interface/pipboyprimitivethrottledvalue.h:89
 namespace ns_PipboyPrimitiveThrottledValue_float_ctor {
 // src: PC_PDB_2019 0x140c2c0d0
 // Game/Interface/PipboyMapData.cpp
@@ -758,7 +758,7 @@ PipboyPrimitiveThrottledValue<float>::PipboyPrimitiveThrottledValue(PipboyThrott
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_float_ctor
 
-// @f4 0x140c2c1b0
+// @f4 0x140c2c1b0  game/interface/pipboyprimitivethrottledvalue.h:89
 namespace ns_PipboyPrimitiveThrottledValue_bool_ctor {
 // src: PC_PDB_2019 0x140c2c1b0
 // Game/Interface/PipboyMapData.cpp
@@ -851,7 +851,7 @@ PipboyPrimitiveThrottledValue<bool>::PipboyPrimitiveThrottledValue(PipboyThrottl
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_ctor
 
-// @f4 0x140c30340
+// @f4 0x140c30340  game/interface/pipboyprimitivethrottledvalue.h:108
 namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_Update {
 // addr: 0x140c304d0
 // src: public symbol PC_PDB_2019 0x140c304d0
@@ -957,7 +957,7 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_unsigned_c
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_Update
 
-// @f4 0x140c30400
+// @f4 0x140c30400  game/interface/pipboyprimitivethrottledvalue.h:108
 namespace ns_PipboyPrimitiveThrottledValue_float_Update {
 extern const float real_bf800000;
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -1024,7 +1024,7 @@ done:
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_float_Update
 
-// @f4 0x140c304d0
+// @f4 0x140c304d0  game/interface/pipboyprimitivethrottledvalue.h:108
 namespace ns_PipboyPrimitiveThrottledValue_bool_Update {
 // addr: 0x140c304d0
 // src: public symbol PC_PDB_2019 0x140c304d0
@@ -1130,7 +1130,7 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_bool_Updat
 }
 }   // namespace ns_PipboyPrimitiveThrottledValue_bool_Update
 
-// @f4 0x140c30970
+// @f4 0x140c30970  VC/functional:239
 extern float real_40a00000;
 
 bool std_Func_impl_Do_call_lambda_b1f3e94a(void* object, const float& firstValue, const float& secondValue)
@@ -1138,7 +1138,7 @@ bool std_Func_impl_Do_call_lambda_b1f3e94a(void* object, const float& firstValue
     return fabsf(secondValue - firstValue) > real_40a00000;
 }
 
-// @f4 0x140c30990
+// @f4 0x140c30990  VC/functional:239
 // std_Func_impl_Do_call_lambda_c0f98d04: std::function call operator of a captured-threshold lambda: true when the two
 // values differ by more than the threshold.
 
@@ -1155,7 +1155,7 @@ bool ThresholdLambda::std_Func_impl_Do_call_lambda_c0f98d04(const float& a_first
     return fabsf(a_second - a_first) > threshold;
 }
 
-// @f4 0x140c309b0
+// @f4 0x140c309b0  VC/functional:239
 extern float real_41700000;
 
 bool std_Func_impl_Do_call_lambda_d254e71f(void* object, const float& firstValue, const float& secondValue)
@@ -1163,7 +1163,7 @@ bool std_Func_impl_Do_call_lambda_d254e71f(void* object, const float& firstValue
     return fabsf(secondValue - firstValue) > real_41700000;
 }
 
-// @f4 0x140c309d0
+// @f4 0x140c309d0  VC/functional:239
 extern float real_43160000;
 
 bool std_Func_impl_Do_call_lambda_ed11d247(void* object, const float& firstValue, const float& secondValue)

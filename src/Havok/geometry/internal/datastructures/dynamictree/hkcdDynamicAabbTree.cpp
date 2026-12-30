@@ -19,7 +19,7 @@
 #include "shared/ValueBuffer.h"
 #include "fields/hkcdDynamicAabbTree.h"
 
-// @f4 0x141f35040
+// @f4 0x141f35040  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:17
 namespace ns_hkcdDynamicAabbTree_ctor {
 // src: PC_PDB_2019 0x141f35040
 // hkcdDynamicAabbTree::hkcdDynamicAabbTree
@@ -74,7 +74,7 @@ hkcdDynamicAabbTree::hkcdDynamicAabbTree() throw()
 }
 }   // namespace ns_hkcdDynamicAabbTree_ctor
 
-// @f4 0x141f350b0
+// @f4 0x141f350b0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:24
 namespace ns_hkcdDynamicAabbTree_ctor_hkFinishLoadedObjectFlag {
 struct hkcdDynamicAabbTree;
 
@@ -100,7 +100,7 @@ hkcdDynamicAabbTree* hkcdDynamicAabbTree_ctor(hkcdDynamicAabbTree* apArg1, int f
 }
 }   // namespace ns_hkcdDynamicAabbTree_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f350e0
+// @f4 0x141f350e0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:32
 namespace ns_hkcdDynamicAabbTree_dtor {
 struct hkcdDynamicAabbTree;
 
@@ -132,7 +132,7 @@ void* hkcdDynamicAabbTree_dtor(hkcdDynamicAabbTree* apArg1)
 }
 }   // namespace ns_hkcdDynamicAabbTree_dtor
 
-// @f4 0x141f35130
+// @f4 0x141f35130  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:40
 namespace ns_hkcdDynamicAabbTree_reserveLeaves {
 uint32_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(uint32_t* holder, uint32_t* result, uint32_t value);
 
@@ -154,7 +154,7 @@ uint32_t* hkcdDynamicAabbTree_reserveLeaves(State* state, uint32_t* result, uint
 }
 }   // namespace ns_hkcdDynamicAabbTree_reserveLeaves
 
-// @f4 0x141f35480
+// @f4 0x141f35480  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:57
 namespace ns_hkcdDynamicAabbTree_insertPoint {
 // Havok compressed-dispatch dynamic tree types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141f35480
@@ -177,7 +177,7 @@ unsigned int hkcdDynamicAabbTree::insertPoint(const hkVector4f& point, unsigned 
 }
 }   // namespace ns_hkcdDynamicAabbTree_insertPoint
 
-// @f4 0x141f35810
+// @f4 0x141f35810  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:74
 namespace ns_hkcdDynamicAabbTree_tryInsertPoint {
 // Havok compressed-dispatch dynamic tree types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141f35810
@@ -202,7 +202,7 @@ unsigned int hkcdDynamicAabbTree::tryInsertPoint(const hkVector4f& point, unsign
 }
 }   // namespace ns_hkcdDynamicAabbTree_tryInsertPoint
 
-// @f4 0x141f35cc0
+// @f4 0x141f35cc0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:86
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicAabbTree_remove {
 // src: rebuilt from the listing and PDB layouts (hkcddynamictree.inl:255 remove, h:307 and inl:1119 internalRemove, inlined)
@@ -351,7 +351,7 @@ void hkcdDynamicAabbTree::remove(unsigned int handle) {
 }   // namespace ns_hkcdDynamicAabbTree_remove
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f35ed0
+// @f4 0x141f35ed0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:104
 namespace ns_hkcdDynamicAabbTree_rebuild {
 struct Object;
 struct Object2;
@@ -441,7 +441,7 @@ void* hkcdDynamicAabbTree_rebuild(Object3* apArg1, Object5* apArg2)
 }
 }   // namespace ns_hkcdDynamicAabbTree_rebuild
 
-// @f4 0x141f35fd0
+// @f4 0x141f35fd0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:92
 namespace ns_hkcdDynamicAabbTree_clear {
 class hkMemoryAllocator {
 public:
@@ -493,7 +493,7 @@ void hkcdDynamicAabbTree::clear()
 }
 }   // namespace ns_hkcdDynamicAabbTree_clear
 
-// @f4 0x141f36080
+// @f4 0x141f36080  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:148
 namespace ns_hkcdDynamicAabbTree_queryAabb {
 // addr: 0x141f36080
 // src: reasoned
@@ -532,7 +532,7 @@ void* hkcdDynamicAabbTree::queryAabb(void* out, hkArray<unsigned int, hkContaine
 }
 }   // namespace ns_hkcdDynamicAabbTree_queryAabb
 
-// @f4 0x141f360d0
+// @f4 0x141f360d0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:163
 extern void hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t maxDistance,uint64_t closestPointOut)
@@ -541,7 +541,7 @@ void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t ma
   return;
 }
 
-// @f4 0x141f361c0
+// @f4 0x141f361c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:240
 namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hkcdDynamicTree {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -647,7 +647,7 @@ void TreeQuery(void* tree, const Aabb* aabb, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hkcdDynamicTree
 
-// @f4 0x141f36300
+// @f4 0x141f36300  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:230
 namespace ns_hkcdTreeQueries_aabbOverlapsWithEarlyExit_DefaultTree48Storage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -755,7 +755,7 @@ void aabbOverlapsWithEarlyExit(const void* tree, const hkAabb& aabb, void* query
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsWithEarlyExit_DefaultTree48Storage
 
-// @f4 0x141f36450
+// @f4 0x141f36450  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:448
 namespace ns_hkcdTreeQueries_allPairs_hkcdDynamicAabbTree {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -849,7 +849,7 @@ void hkcdDynamicTree_self(void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_allPairs_hkcdDynamicAabbTree
 
-// @f4 0x141f365a0
+// @f4 0x141f365a0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:457
 namespace ns_hkcdTreeQueries_allPairs_hkcdDynamicAabbTree_2 {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -943,7 +943,7 @@ void hkcdDynamicTree_pair(void* treeA, void* treeB, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_allPairs_hkcdDynamicAabbTree_2
 
-// @f4 0x141f366f0
+// @f4 0x141f366f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:221
 namespace ns_hkcdTreeQueries_binary_hkcdDynamicTree_DefaultTree48Storage_AllPairsWrapper {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -1036,7 +1036,7 @@ void hkcdDynamicTree_binary(bool self, void* treeA, void* treeB, void* query, vo
 }
 }   // namespace ns_hkcdTreeQueries_binary_hkcdDynamicTree_DefaultTree48Storage_AllPairsWrapper
 
-// @f4 0x141f36860
+// @f4 0x141f36860  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:93
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_binary_hkcdDynamicTree_DefaultTree48Storage_SlotPair {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1245,7 +1245,7 @@ void Queries::binary<Tree48, Tree48, PairStack, PairQuery>(
 }   // namespace ns_hkcdTreeQueries_binary_hkcdDynamicTree_DefaultTree48Storage_SlotPair
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f37200
+// @f4 0x141f37200  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_RayCastWrapper_DefaultTree48Storage {
 // twin propagate: copied from matched 0x141f377d0 (byte-identical normalised body), references renamed positionally
@@ -1526,7 +1526,7 @@ int hkcdTreeQueries_IfProcessChildren_call_DefaultTree48Storage(RayCastQ& q, con
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_RayCastWrapper_DefaultTree48Storage
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f377d0
+// @f4 0x141f377d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_RayCastWrapper_DefaultTree48Storage {
 // src: PC_PDB_2019 0x141f377d0
@@ -1806,7 +1806,7 @@ int hkcdTreeQueries_IfProcessChildren_Member_call_DefaultTree48Storage(RayCastQ&
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_RayCastWrapper_DefaultTree48Storage
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f37900
+// @f4 0x141f37900  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_SphereCastWrapper_DefaultTree48Storage {
 // src: PC_PDB_2019 0x141f37900
@@ -1964,7 +1964,7 @@ int hkcdDynamicQueries64::IfProcessChildren<SphereCastW, hkcdDynamicTree::Defaul
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_SphereCastWrapper_DefaultTree48Storage
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f37f80
+// @f4 0x141f37f80  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_DefaultTree48Storage {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141f37f80)
 
@@ -1986,7 +1986,7 @@ void* hkAllocateStack_DefaultTree48Storage(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_DefaultTree48Storage
 
-// @f4 0x141f37fd0
+// @f4 0x141f37fd0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_DefaultTree48Storage {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141f37fd0)
 
@@ -2016,7 +2016,7 @@ void hkDeallocateStack_DefaultTree48Storage(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_DefaultTree48Storage
 
-// @f4 0x141f38040
+// @f4 0x141f38040  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:53
 namespace ns_hkcdAabbTree_castRay_hkcdDynamicTree_DefaultTree48Storage {
 namespace hkcdDynamicTree { class DefaultTree48Storage; }
 namespace hkcdAabbTreeQueries { class RaycastCollector; }
@@ -2062,7 +2062,7 @@ template unsigned int hkcdAabbTree_castRay<hkcdDynamicTree::DefaultTree48Storage
     const void*, const hkVector4f&, const hkVector4f&, hkcdAabbTreeQueries::RaycastCollector*);
 }   // namespace ns_hkcdAabbTree_castRay_hkcdDynamicTree_DefaultTree48Storage
 
-// @f4 0x141f38110
+// @f4 0x141f38110  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:64
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkcdAabbTree_castSphere_hkcdDynamicTree_DefaultTree48Storage {
 namespace hkMath
@@ -2161,7 +2161,7 @@ unsigned int hkcdAabbTree_castSphere<hkcdDynamicTree::DefaultTree48Storage>(
 }   // namespace ns_hkcdAabbTree_castSphere_hkcdDynamicTree_DefaultTree48Storage
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f381f0
+// @f4 0x141f381f0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:235
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(void* owner, void* value, void* valuePtr);
 
 void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(void* owner, void* value, void* third)
@@ -2171,7 +2171,7 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
     hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(owner, value, &saved);
 }
 
-// @f4 0x141f38210
+// @f4 0x141f38210  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:223
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(uint8_t*, uint8_t*);
 void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(uint64_t treePtr, uint64_t collector)
 {
@@ -2180,7 +2180,7 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
     hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree((uint8_t*)t, (uint8_t*)&treePtr);
 }
 
-// @f4 0x141f38230
+// @f4 0x141f38230  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:188
 namespace ns_hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage {
 // src: PC_PDB_2019 0x141f38230
 
@@ -2268,7 +2268,7 @@ template unsigned int hkcdAabbTree_getClosestPoint<hkcdDynamicTree::DefaultTree4
     hkVector4f&);
 }   // namespace ns_hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage
 
-// @f4 0x141f382a0
+// @f4 0x141f382a0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:94
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdAabbTree_queryAabb_hkcdDynamicTree_DefaultTree48Storage {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
@@ -2371,7 +2371,7 @@ void hkcdAabbTree_queryAabb<hkcdDynamicTree::DefaultTree48Storage>(const void* t
 }   // namespace ns_hkcdAabbTree_queryAabb_hkcdDynamicTree_DefaultTree48Storage
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141f38610
+// @f4 0x141f38610  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:799
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_RayCastWrapper_processChildren_hkcdDynamicTree {
 // twin propagate: copied from matched 0x141f377d0 (byte-identical normalised body), references renamed positionally
@@ -2652,7 +2652,7 @@ int hkcdTreeQueries_RayCastWrapper_processChildren_hkcdDynamicTree(RayCastQ& q, 
 }   // namespace ns_hkcdTreeQueries_RayCastWrapper_processChildren_hkcdDynamicTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f38740
+// @f4 0x141f38740  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1019
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_SphereCastWrapper_processChildren_hkcdDynamicTree {
 // src: PC_PDB_2019 0x141f38740
@@ -2813,7 +2813,7 @@ int SphereCastW::processChildren<hkcdDynamicTree::DefaultTree48Storage, NodeCont
 }   // namespace ns_hkcdTreeQueries_SphereCastWrapper_processChildren_hkcdDynamicTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f388a0
+// @f4 0x141f388a0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1682
 namespace ns_hkcdDynamicTree_Tree_processLeaf_WrappedAabbQuery {
 
 struct AabbCollector
@@ -2858,7 +2858,7 @@ void hkcdDynamicTree_Tree_processLeaf_DynamicStorage32(const void* tree, AabbOve
 }
 }   // namespace ns_hkcdDynamicTree_Tree_processLeaf_WrappedAabbQuery
 
-// @f4 0x141f38910
+// @f4 0x141f38910  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1682
 namespace ns_hkcdDynamicTree_Tree_processLeaf_RayCastWrapper {
 
 
@@ -2948,7 +2948,7 @@ template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::processL
     const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf) const;
 }   // namespace ns_hkcdDynamicTree_Tree_processLeaf_RayCastWrapper
 
-// @f4 0x141f38970
+// @f4 0x141f38970  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1682
 namespace ns_hkcdDynamicTree_Tree_processLeaf_SphereCastWrapper {
 namespace hkcdDynamicTree {
 
@@ -3033,7 +3033,7 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::processLeaf(
 }
 }   // namespace ns_hkcdDynamicTree_Tree_processLeaf_SphereCastWrapper
 
-// @f4 0x141f38a40
+// @f4 0x141f38a40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:828
 namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree {
 struct RaycastCollector {
     virtual void unk00() = 0;
@@ -3077,7 +3077,7 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree(Outer* outer, BS
 }
 }   // namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree
 
-// @f4 0x141f38aa0
+// @f4 0x141f38aa0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1050
 namespace ns_hkcdTreeQueries_SphereCastWrapper_processLeaf_hkcdDynamicTree {
 
 
@@ -3142,7 +3142,7 @@ template <class STACK, int N, int M> struct hkcdTreeQueries
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SphereCastWrapper<WrappedRaycastQuery<hkcdDynamicTree::DefaultTree48Storage> >::processLeaf<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext>(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext&);
 }   // namespace ns_hkcdTreeQueries_SphereCastWrapper_processLeaf_hkcdDynamicTree
 
-// @f4 0x141f38b10
+// @f4 0x141f38b10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_WrappedAabbQuery {
 
 namespace hkcdDynamicTree
@@ -3253,7 +3253,7 @@ void hkcdTreeQueries<Stack, N, M>::UnaryTrampoline<T, Dummy>::processLeaf(const 
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>, 0>::processLeaf<hkcdDynamicTree::DefaultTree48Storage, hkcdTreeQueriesStacks::Dynamic<64, unsigned int>, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsWithEarlyExitWrapper<WrappedAabbQuery<hkcdDynamicTree::DefaultTree48Storage> > >(const hkcdDynamicTree::DefaultTree48Storage&, hkcdTreeQueriesStacks::Dynamic<64, unsigned int>&, hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsWithEarlyExitWrapper<WrappedAabbQuery<hkcdDynamicTree::DefaultTree48Storage> >&, const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext&);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_WrappedAabbQuery
 
-// @f4 0x141f38b80
+// @f4 0x141f38b80  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_RayCastWrapper {
 struct RaycastCollector
 {
@@ -3315,7 +3315,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_RayCastWrapper(void* tree, void
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_RayCastWrapper
 
-// @f4 0x141f38be0
+// @f4 0x141f38be0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_SphereCastWrapper {
 struct RaycastCollector
 {
@@ -3377,7 +3377,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_SphereCastWrapper(void* tree, v
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_SphereCastWrapper
 
-// @f4 0x141f38c40
+// @f4 0x141f38c40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1265
 namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_DefaultTree48Storage {
 struct CodecRawUint {
     uint8_t unknown000[0x28];
@@ -3413,7 +3413,7 @@ void hkcdTreeQueries_AllPairsWrapper_processLeaves_DefaultTree48Storage(Wrapper*
 }
 }   // namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_DefaultTree48Storage
 
-// @f4 0x141f38ff0
+// @f4 0x141f38ff0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:333
 namespace ns_hkcdTreeQueries_rayCast_hkcdDynamicTree_DefaultTree48Storage_hkVector4f {
 namespace hkcdDynamicTree { class DefaultTree48Storage; }
 namespace hkcdAabbTreeQueries { class RaycastCollector; }
@@ -3475,7 +3475,7 @@ template hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::r
     WrappedRaycastQuery<hkcdDynamicTree::DefaultTree48Storage>&, const hkSimdFloat32&);
 }   // namespace ns_hkcdTreeQueries_rayCast_hkcdDynamicTree_DefaultTree48Storage_hkVector4f
 
-// @f4 0x141f395a0
+// @f4 0x141f395a0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_AabbOverlapsNoEarlyExitWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -3571,7 +3571,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_AabbOverlapsNoEarlyExitWrapper
 
-// @f4 0x141f396d0
+// @f4 0x141f396d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_AabbOverlapsWithEarlyExitWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -3667,7 +3667,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_AabbOverlapsWithEarlyExitWrapper
 
-// @f4 0x141f39800
+// @f4 0x141f39800  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_ClosestFromPointWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -3763,7 +3763,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_ClosestFromPointWrapper
 
-// @f4 0x141f39930
+// @f4 0x141f39930  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_AabbOverlapsNoEarlyExitWrapper {
 // src: PC_PDB_2019 0x141f39930
@@ -4627,7 +4627,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_AabbOverlapsNoEarlyExitWrapper
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f39b40
+// @f4 0x141f39b40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_AabbOverlapsWithEarlyExitWrapper {
 // src: PC_PDB_2019 0x141f39b40
@@ -5495,7 +5495,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_AabbOverlapsWithEarlyExitWrapper
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f39da0
+// @f4 0x141f39da0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_ClosestFromPointWrapper {
@@ -5835,7 +5835,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f3a150
+// @f4 0x141f3a150  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_RayCastWrapper {
@@ -6169,7 +6169,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f3a570
+// @f4 0x141f3a570  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_uint_SphereCastWrapper {
@@ -6547,7 +6547,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f3aaf0
+// @f4 0x141f3aaf0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_SphereCastWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -6643,7 +6643,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdDynamicTree_DefaultTree48Storage_SphereCastWrapper
 
-// @f4 0x141f3acb0
+// @f4 0x141f3acb0  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:61
 namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_DefaultTree48Storage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -6691,7 +6691,7 @@ template <>
 hkcdTreeQueriesStacks::Dynamic<64, SlotPair48>::Dynamic(int reserve) : m_stack(reserve > 64 ? reserve : 64) {}
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_DefaultTree48Storage
 
-// @f4 0x141f3ae10
+// @f4 0x141f3ae10  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_DefaultTree48Storage {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -6742,7 +6742,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_ctor_DefaultTree48Storage
 
-// @f4 0x141f3afd0
+// @f4 0x141f3afd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DefaultTree48Storage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f3afd0)
 
@@ -6757,7 +6757,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DefaultTree48Storage
 
-// @f4 0x141f3b100
+// @f4 0x141f3b100  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:518
 namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -6773,7 +6773,7 @@ void hkcdDynamicTree_DefaultTree48Storage_operator_new(void)
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_new
 
-// @f4 0x141f3b130
+// @f4 0x141f3b130  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.h:25
 namespace ns_hkcdDynamicAabbTree_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -6821,7 +6821,7 @@ void* hkcdDynamicAabbTree_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }
 }   // namespace ns_hkcdDynamicAabbTree_scalar_deleting_dtor
 
-// @f4 0x141f3b1f0
+// @f4 0x141f3b1f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -6849,7 +6849,7 @@ void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, hk
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage
 
-// @f4 0x141f3b250
+// @f4 0x141f3b250  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_DefaultTree48Storage {
 
 class hkArrayUtil
@@ -6888,7 +6888,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<Unnamed>;
 }   // namespace ns_hkArrayBase_expandOne_DefaultTree48Storage
 
-// @f4 0x141f3b2b0
+// @f4 0x141f3b2b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DefaultTree48Storage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f3b2b0)
 
@@ -6903,7 +6903,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DefaultTree48Storage
 
-// @f4 0x141f3b360
+// @f4 0x141f3b360  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_DefaultTree48Storage {
 struct QwordArray {
     uint64_t* data;
@@ -6926,7 +6926,7 @@ uint64_t* hkArray_expandOne_DefaultTree48Storage(QwordArray* array)
 }
 }   // namespace ns_hkArray_expandOne_DefaultTree48Storage
 
-// @f4 0x141f3b440
+// @f4 0x141f3b440  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:307
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalRemove_hkcdDynamicAabbTree {
 // src: rebuilt from the listing and PDB layouts
@@ -7040,7 +7040,7 @@ unsigned int Tree<DynamicStorage32>::internalRemove(unsigned int leafIndex) {
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_internalRemove_hkcdDynamicAabbTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f3b870
+// @f4 0x141f3b870  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:311
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicTree_Tree_optimizeIncremental_DynamicStorage32 {
 // src: rebuilt from the listing and PDB layouts (hkcdDynamicTree.inl optimizeIncremental, nextOptimizationNode/getAnscenstor/internalRemove/internalInsert inlined; idioms from work 141f35cc0 remove, 141f35170 insert, 141f3c350 update)
@@ -7351,7 +7351,7 @@ removed:
 }   // namespace ns_hkcdDynamicTree_Tree_optimizeIncremental_DynamicStorage32
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f3be30
+// @f4 0x141f3be30  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:115
 struct Sub20 {
     char pad[0x28];
     int m_28;
@@ -7381,7 +7381,7 @@ void Obj::WrappedAabbHitsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(
     }
 }
 
-// @f4 0x141f3bef0
+// @f4 0x141f3bef0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:156
 namespace ns_WrappedClosestPointQuery_processLeaf {
 // src: PC_PDB_2019 0x141f3bef0
 // WrappedClosestPointQuery<hkcdDynamicTree::DefaultTree48Storage>::processLeaf
@@ -7476,7 +7476,7 @@ extern "C" unsigned int WrappedClosestPointQuery_processLeaf(
 }
 }   // namespace ns_WrappedClosestPointQuery_processLeaf
 
-// @f4 0x141f3bfb0
+// @f4 0x141f3bfb0  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:34
 namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkcdDynamicAabbTree {
 struct State;
 struct Source;
@@ -7526,7 +7526,7 @@ uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(St
 }
 }   // namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkcdDynamicAabbTree
 
-// @f4 0x141f3c010
+// @f4 0x141f3c010  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:42
 namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkSimdFloat32 {
 // src: PC_PDB_2019 0x141f3c010
 // Passes the leaf to the raycast collector with the ray's current fraction (direction.w), then writes the
@@ -7595,7 +7595,7 @@ void WrappedRaycastQuery<S>::processLeaf(const typename hkcdDynamicTree::Tree<hk
 template void WrappedRaycastQuery<hkcdDynamicTree::DefaultTree48Storage>::processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext&, hkcdRay&, hkSimdFloat32&);
 }   // namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf_hkSimdFloat32
 
-// @f4 0x141f3c070
+// @f4 0x141f3c070  Havok/geometry/internal/algorithms/treequeries/hkcdaabbtreeinternals.h:211
 namespace ns_WrappedAllPairsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaves {
 typedef unsigned int hkUint32;
 
@@ -7664,7 +7664,7 @@ public:
 template class WrappedAllPairsQuery<hkcdDynamicTree::DefaultTree48Storage>;
 }   // namespace ns_WrappedAllPairsQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaves
 
-// @f4 0x141f3c0a0
+// @f4 0x141f3c0a0  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:64
 namespace ns_hkcdTreeQueriesStacks_Dynamic_push_DefaultTree48Storage {
 struct QwordArray;
 
@@ -7688,7 +7688,7 @@ uint64_t* hkcdTreeQueriesStacks_Dynamic_push_DefaultTree48Storage(LocalQwordArra
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_push_DefaultTree48Storage
 
-// @f4 0x141f3c110
+// @f4 0x141f3c110  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:254
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_remove {
 // src: rebuilt from the listing and PDB layouts (hkcddynamictree.h:307 and .inl:1119 internalRemove, inlined)

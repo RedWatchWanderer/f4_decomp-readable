@@ -10,7 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd40b0
+// @f4 0x141bd40b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:128
 namespace ns_NiParticleMeshes_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -77,7 +77,7 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiParticleMeshes_CreateClone
 
-// @f4 0x141bd41a0
+// @f4 0x141bd41a0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:143
 void NiParticles_LoadBinary();
 
 void NiParticleMeshes_LoadBinary(void)
@@ -86,7 +86,7 @@ void NiParticleMeshes_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bd41b0
+// @f4 0x141bd41b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:148
 void NiParticles_LinkObject();
 
 void NiParticleMeshes_LinkObject(void)
@@ -95,7 +95,7 @@ void NiParticleMeshes_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd41c0
+// @f4 0x141bd41c0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:153
 void NiParticles_RegisterStreamables();
 
 void NiParticleMeshes_RegisterStreamables(void)
@@ -104,7 +104,7 @@ void NiParticleMeshes_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd41d0
+// @f4 0x141bd41d0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:158
 void NiParticles_SaveBinary();
 
 void NiParticleMeshes_SaveBinary(void)
@@ -113,7 +113,7 @@ void NiParticleMeshes_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bd41e0
+// @f4 0x141bd41e0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:163
 void NiParticles_IsEqual();
 
 void NiParticleMeshes_IsEqual(void)
@@ -122,7 +122,7 @@ void NiParticleMeshes_IsEqual(void)
     return;
 }
 
-// @f4 0x141bd42b0
+// @f4 0x141bd42b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:24
 namespace ns_NiParticleMeshes_ctor_NiParticleMeshesData {
 extern "C" void NiParticles_ctor_NiParticlesData(void* self);
 extern "C" void* NiParticleMeshes_vftable;
@@ -144,7 +144,7 @@ extern "C" NiParticleMeshes* NiParticleMeshes_ctor_NiParticleMeshesData(NiPartic
 }
 }   // namespace ns_NiParticleMeshes_ctor_NiParticleMeshesData
 
-// @f4 0x141bd42f0
+// @f4 0x141bd42f0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:68
 extern "C" void BSGeometry_UpdateDownwardPass(void* rcx, void* rdx);
 
 struct TargetData {
@@ -164,7 +164,7 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
     BSGeometry_UpdateDownwardPass(rcx, rdx);
 }
 
-// @f4 0x141bd4310
+// @f4 0x141bd4310  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:79
 void BSGeometry_UpdateSelectedDownwardPass();
 
 struct Mesh
@@ -179,7 +179,7 @@ void NiParticleMeshes_UpdateSelectedDownwardPass(Mesh* object, const uint32_t& f
     BSGeometry_UpdateSelectedDownwardPass();
 }
 
-// @f4 0x141bd4330
+// @f4 0x141bd4330  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:90
 void BSGeometry_UpdateRigidDownwardPass(void *object);
 
 void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *source) {
@@ -188,7 +188,7 @@ void NiParticleMeshes_UpdateRigidDownwardPass(void *object, const uint32_t *sour
   BSGeometry_UpdateRigidDownwardPass(object);
 }
 
-// @f4 0x141bd4350
+// @f4 0x141bd4350  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:41
 namespace ns_NiParticleMeshes_UpdateWorldData {
 // src: PC_PDB_2019 0x141bd4350
 // NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
@@ -355,7 +355,7 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
 }
 }   // namespace ns_NiParticleMeshes_UpdateWorldData
 
-// @f4 0x141bd4470
+// @f4 0x141bd4470  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:118
 namespace ns_NiParticleMeshes_OnVisible {
 class NiNode {
 public:
@@ -436,7 +436,7 @@ void* NiParticleMeshes_OnVisible(const NiParticleMeshes* object, void* kCuller, 
 }
 }   // namespace ns_NiParticleMeshes_OnVisible
 
-// @f4 0x141bd4490
+// @f4 0x141bd4490  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:102
 struct Object;
 struct Type1_160;
 class Type2_90;
@@ -527,7 +527,7 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	p902->u108 = p902->u108 & 0xffffffffffffffef;
 }
 
-// @f4 0x141bd4500
+// @f4 0x141bd4500  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:32
 namespace ns_NiParticleMeshes_ctor {
 extern "C" void NiParticles_ctor(void* self);
 extern "C" void* NiParticleMeshes_vftable;
@@ -570,7 +570,7 @@ void* NiParticleMeshes_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bd45d0
+// @f4 0x141bd45d0  gamebryo/corelibs/nimain/NiParticleMeshes.h:26
 namespace ns_NiParticleMeshes_GetRTTI {
 extern const NiRTTI NiParticleMeshes_ms_RTTI;
 
@@ -586,13 +586,13 @@ const NiRTTI* NiParticleMeshes::GetRTTI() const
 }
 }   // namespace ns_NiParticleMeshes_GetRTTI
 
-// @f4 0x141bd45e0
+// @f4 0x141bd45e0  gamebryo/corelibs/nimain/nismartpointer.h:191
 __int64 NiPointer_NiParticlesData_getPtr(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142af0050
+// @f4 0x142af0050  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleMeshes_ms_RTTI;

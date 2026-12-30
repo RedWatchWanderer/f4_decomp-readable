@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x14200d0b0
+// @f4 0x14200d0b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_BSRetargetBodyBlendUtils {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -88,7 +88,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_BSRetargetBodyBlendUtils
 
-// @f4 0x14200d1e0
+// @f4 0x14200d1e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_BSRetargetBodyBlendUtils {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;

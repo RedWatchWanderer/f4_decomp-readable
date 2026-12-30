@@ -7,7 +7,7 @@
 #include "NiMatrix3.h"
 #include "NiObject.h"
 
-// @f4 0x141bcccb0
+// @f4 0x141bcccb0  gamebryo/corelibs/nimain/NiSkinData.cpp:365
 // src: PC_PDB_2019 0x141bcccb0
 
 
@@ -107,7 +107,7 @@ bool NiSkinData::IsEqual(NiObject* pkObject) {
     return true;
 }
 
-// @f4 0x142aefc60
+// @f4 0x142aefc60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiSkinData;
@@ -123,7 +123,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiSkinData()
     ISQRT_ADDITIVE_CONSTANT_NiSkinData = result;
 }
 
-// @f4 0x142aefc80
+// @f4 0x142aefc80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

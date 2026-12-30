@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "hkbContext.h"
 
-// @f4 0x141ede200
+// @f4 0x141ede200  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:43
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkbGetUpModifier_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -23,7 +23,7 @@ hkbGetUpModifier::hkbGetUpModifier():hkbModifier(GET_UP),m_groundNormal(0,0,0,0)
 }   // namespace ns_hkbGetUpModifier_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ede260
+// @f4 0x141ede260  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:51
 namespace ns_hkbGetUpModifier_ctor_2 {
 class hkbNode_ctor_
 {
@@ -72,7 +72,7 @@ hkbGetUpModifier::hkbGetUpModifier(const hkbGetUpModifier& mod)
 }
 }   // namespace ns_hkbGetUpModifier_ctor_2
 
-// @f4 0x141ede2d0
+// @f4 0x141ede2d0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:65
 namespace ns_hkbGetUpModifier_activate {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -97,7 +97,7 @@ void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& conte
 }
 }   // namespace ns_hkbGetUpModifier_activate
 
-// @f4 0x141ede2f0
+// @f4 0x141ede2f0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:205
 // src: PC_PDB_2019 0x141ede2f0
 
 
@@ -117,7 +117,7 @@ void hkbGetUpModifier::update(const hkbContext& context, float deltaTime)
     m_elapsedTime += deltaTime;
 }
 
-// @f4 0x141ede4e0
+// @f4 0x141ede4e0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:267
 namespace ns_hkbGetUpModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -138,7 +138,7 @@ void hkbGetUpModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbGetUpModifier_cloneNode
 
-// @f4 0x141eded50
+// @f4 0x141eded50  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:57
 namespace ns_hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141eded50
 
@@ -173,7 +173,7 @@ hkbGetUpModifier::hkbGetUpModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag
 }
 }   // namespace ns_hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141eded90
+// @f4 0x141eded90  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.h:28
 namespace ns_hkbGetUpModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -203,7 +203,7 @@ void hkbGetUpModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbGetUpModifier_operator_new
 
-// @f4 0x141ededc0
+// @f4 0x141ededc0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

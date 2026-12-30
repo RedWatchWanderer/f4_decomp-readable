@@ -21,7 +21,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatController.h"
 
-// @f4 0x140fef740
+// @f4 0x140fef740  game/ai/combat/CombatAimController.cpp:238
 namespace ns_CombatAimController_HasTargetLOS_float {
 class BSHandleRefObject {
 public:
@@ -197,7 +197,7 @@ bool CombatAimController::HasTargetLOS(float afTime) const {
 }
 }   // namespace ns_CombatAimController_HasTargetLOS_float
 
-// @f4 0x140fefe10
+// @f4 0x140fefe10  game/ai/combat/CombatAimController.cpp:312
 namespace ns_CombatAimController_IsTargetSeen {
 class BSHandleRefObject {
 public:
@@ -371,7 +371,7 @@ bool CombatAimController::IsTargetSeen() const {
 }
 }   // namespace ns_CombatAimController_IsTargetSeen
 
-// @f4 0x140feffe0
+// @f4 0x140feffe0  game/ai/combat/CombatAimController.cpp:330
 namespace ns_CombatAimController_GetTargetLastSeenLocation {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -513,7 +513,7 @@ bool CombatAimController::GetTargetLastSeenLocation(NiPoint3 &arLocation) const 
 }
 }   // namespace ns_CombatAimController_GetTargetLastSeenLocation
 
-// @f4 0x140ff1420
+// @f4 0x140ff1420  game/ai/combat/CombatAimController.cpp:676
 namespace ns_CombatMeleeAimController_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -676,7 +676,7 @@ void CombatMeleeAimController::Update() {
 }
 }   // namespace ns_CombatMeleeAimController_Update
 
-// @f4 0x140ff29f0
+// @f4 0x140ff29f0  game/ai/combat/CombatAimController.cpp:966
 namespace ns_CombatProjectileAimController_CheckExactAim_Actor {
 
 
@@ -831,7 +831,7 @@ bool CombatProjectileAimController::CheckExactAim(Actor& arAttacker, TESObjectRE
 }
 }   // namespace ns_CombatProjectileAimController_CheckExactAim_Actor
 
-// @f4 0x140ff2b70
+// @f4 0x140ff2b70  game/ai/combat/CombatAimController.cpp:990
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -926,7 +926,7 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140ff2e80
+// @f4 0x140ff2e80  game/ai/combat/CombatAimController.cpp:1310
 namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex {
 
 extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
@@ -974,7 +974,7 @@ bool CombatProjectileAimController::CalculateFireLocation(const Actor* apActor, 
 }
 }   // namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex
 
-// @f4 0x140ff41f0
+// @f4 0x140ff41f0  game/ai/combat/CombatAimController.cpp:1147
 namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR {
 struct NiPoint3 {
   float x, y, z;
@@ -1072,7 +1072,7 @@ void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimContr
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR
 
-// @f4 0x140ff45c0
+// @f4 0x140ff45c0  game/ai/combat/CombatAimController.cpp:1202
 namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3 {
 // src: PC_PDB_2019 0x140ff45c0
 // CombatProjectileAimController::CalculateAimLocation (Game/AI/Combat/CombatAimController.cpp): aims at the target,
@@ -1138,7 +1138,7 @@ void CombatProjectileAimController::CalculateAimLocation(const NiPoint3& arFireL
 }
 }   // namespace ns_CombatProjectileAimController_CalculateAimLocation_NiPoint3
 
-// @f4 0x140ff6400
+// @f4 0x140ff6400  game/ai/combat/CombatUtilities.h:139
 namespace ns_CombatUtilities_CalculateDistance_TESObjectREFR_NiPoint3 {
 class SquaredLengthSource;
 

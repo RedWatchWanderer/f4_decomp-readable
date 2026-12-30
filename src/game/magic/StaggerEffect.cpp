@@ -13,7 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c840e0
+// @f4 0x140c840e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StaggerEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -26,7 +26,7 @@ bool StaggerEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StaggerEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c84130
+// @f4 0x140c84130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StaggerEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -46,7 +46,7 @@ bool StaggerEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_StaggerEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c84180
+// @f4 0x140c84180  game/magic/StaggerEffect.cpp:42
 namespace ns_StaggerEffect_ctor {
 extern const char StaggerEffect_vftable[];
 void ActiveEffect_ctor(DispatchObject* self);
@@ -59,7 +59,7 @@ DispatchObject* StaggerEffect_ctor(DispatchObject* self)
 }
 }   // namespace ns_StaggerEffect_ctor
 
-// @f4 0x140c841b0
+// @f4 0x140c841b0  game/magic/StaggerEffect.cpp:74
 namespace ns_StaggerEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -99,7 +99,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_StaggerEffect_Instantiate
 
-// @f4 0x140c84270
+// @f4 0x140c84270  game/magic/StaggerEffect.cpp:49
 namespace ns_StaggerEffect_CheckTarget {
 // StaggerEffect_CheckTarget: tests a holder's object for a blocking state.
 
@@ -131,7 +131,7 @@ bool StaggerEffect_CheckTarget(CheckTargetArgs *arArgs)
 }
 }   // namespace ns_StaggerEffect_CheckTarget
 
-// @f4 0x140c843c0
+// @f4 0x140c843c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StaggerEffect_lambda_600bb910_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -144,7 +144,7 @@ bool StaggerEffect_lambda_600bb910_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StaggerEffect_lambda_600bb910_operator_call
 
-// @f4 0x140c84440
+// @f4 0x140c84440  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StaggerEffect_lambda_44c8e0a3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -157,7 +157,7 @@ bool StaggerEffect_lambda_44c8e0a3_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StaggerEffect_lambda_44c8e0a3_operator_call
 
-// @f4 0x140c844d0
+// @f4 0x140c844d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StaggerEffect_lambda_29587043_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -177,7 +177,7 @@ bool StaggerEffect_lambda_29587043_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_StaggerEffect_lambda_29587043_operator_call
 
-// @f4 0x140c84520
+// @f4 0x140c84520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StaggerEffect_lambda_29587043_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -197,7 +197,7 @@ bool StaggerEffect_lambda_29587043_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_StaggerEffect_lambda_29587043_helper_func_cdecl
 
-// @f4 0x140c845a0
+// @f4 0x140c845a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StaggerEffect_lambda_07621fd4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -210,7 +210,7 @@ bool StaggerEffect_lambda_07621fd4_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_StaggerEffect_lambda_07621fd4_operator_call
 
-// @f4 0x140c845c0
+// @f4 0x140c845c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StaggerEffect_lambda_07621fd4_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -250,7 +250,7 @@ void* ScalarDeletingDestructor(StaggerEffect* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x142a988d0
+// @f4 0x142a988d0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect();
@@ -270,7 +270,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stagge
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect
 
-// @f4 0x142a98900
+// @f4 0x142a98900  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -279,7 +279,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a98910
+// @f4 0x142a98910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect();
@@ -290,7 +290,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StaggerEffect
 
-// @f4 0x142a98920
+// @f4 0x142a98920  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect();
 
@@ -299,7 +299,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StaggerEffect);
 }
 
-// @f4 0x142a98930
+// @f4 0x142a98930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect();
@@ -310,7 +310,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StaggerEffect
 
-// @f4 0x142a98940
+// @f4 0x142a98940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_StaggerEffect {
 extern float DEG_1_StaggerEffect;
 extern float real_41700000;
@@ -322,7 +322,7 @@ void init_DEG_15_StaggerEffect()
 }
 }   // namespace ns_init_DEG_15_StaggerEffect
 
-// @f4 0x142a98960
+// @f4 0x142a98960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_StaggerEffect {
 extern float DEG_TO_RAD_StaggerEffect;
 extern float DEG_1_StaggerEffect;
@@ -333,7 +333,7 @@ void init_DEG_1_StaggerEffect()
 }
 }   // namespace ns_init_DEG_1_StaggerEffect
 
-// @f4 0x142a98980
+// @f4 0x142a98980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_StaggerEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -342,7 +342,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StaggerEffect, 0);
 }
 
-// @f4 0x142a98990
+// @f4 0x142a98990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect {
 extern float fHk2BSScaleSC_StaggerEffect;
 extern float fBS2HkScaleSC_StaggerEffect;
@@ -354,7 +354,7 @@ float init_bhkConvert_fBS2HkScaleSC_StaggerEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect
 
-// @f4 0x142a989b0
+// @f4 0x142a989b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect {
 extern float DEG_15_StaggerEffect;
 extern float fMaxAngleToConsiderForwardC_StaggerEffect;
@@ -365,7 +365,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect
 
-// @f4 0x142a989d0
+// @f4 0x142a989d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_StaggerEffect {
 extern float DEG_1_StaggerEffect;
 extern float fSmallAngleS_StaggerEffect;
@@ -376,7 +376,7 @@ void init_Movement_Constants_fSmallAngleS_StaggerEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_StaggerEffect
 
-// @f4 0x142a989f0
+// @f4 0x142a989f0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_StaggerEffect;
 extern float fSmallAngleSpeedS_StaggerEffect;
 
@@ -385,7 +385,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect()
     fSmallAngleSpeedS_StaggerEffect = DEG_1_StaggerEffect;
 }
 
-// @f4 0x142a98a10
+// @f4 0x142a98a10  game/magic/StaggerEffect.cpp:34
 namespace ns_init_staggerRegistrar {
 extern unsigned char staggerRegistrar[];
 
@@ -399,7 +399,7 @@ void init_staggerRegistrar()
 }
 }   // namespace ns_init_staggerRegistrar
 
-// @f4 0x142a98a40
+// @f4 0x142a98a40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_StaggerEffect {
 extern float fBS2HkScaleSC_StaggerEffect;
 extern float vBS2HkScaleSC_StaggerEffect;
@@ -414,7 +414,7 @@ void init_bhkConvert_vBS2HkScaleSC_StaggerEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StaggerEffect
 
-// @f4 0x142a98a70
+// @f4 0x142a98a70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_StaggerEffect {
 extern float fHk2BSScaleSC_StaggerEffect;
 extern float vHk2BSScaleSC_StaggerEffect;

@@ -7,7 +7,7 @@
 #include "BSScrapArray.h"
 #include "types/ShortVert.h"
 
-// @f4 0x142935730
+// @f4 0x142935730  facegen/TriFileIO.cpp:102
 // Source: disassembly of 0x142935730 + PC_PDB_2019 (ShortVert layout, RunLengthEncode parameter names)
 // + shared headers BSTArray.h, BSTArray_inst.h, BSScrapArray.h
 

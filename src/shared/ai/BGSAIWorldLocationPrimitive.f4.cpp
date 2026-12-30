@@ -23,7 +23,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140008b10
+// @f4 0x140008b10  shared/ai/BGSAIWorldLocationPrimitive.cpp:160
 namespace ns_BGSAIWorldLocationPrimitive_Clone {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -310,7 +310,7 @@ IAIWorldLocation* BGSAIWorldLocationPrimitive::Clone() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_Clone
 
-// @f4 0x140008bd0
+// @f4 0x140008bd0  shared/ai/BGSAIWorldLocationPrimitive.cpp:177
 namespace ns_BGSAIWorldLocationPrimitive_GetRefDistanceSqFrom {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -418,7 +418,7 @@ float BGSAIWorldLocationPrimitive::GetRefDistanceSqFrom(TESObjectREFR* apThatRef
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetRefDistanceSqFrom
 
-// @f4 0x140008ca0
+// @f4 0x140008ca0  shared/ai/BGSAIWorldLocationPrimitive.cpp:192
 namespace ns_BGSAIWorldLocationPrimitive_IsRefAt {
 struct __declspec(align(16)) NiPoint3A {
     float x, y, z;
@@ -601,7 +601,7 @@ bool BGSAIWorldLocationPrimitive::IsRefAt(TESObjectREFR *apThatRef) const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_IsRefAt
 
-// @f4 0x140008f80
+// @f4 0x140008f80  shared/ai/BGSAIWorldLocationPrimitive.cpp:235
 namespace ns_BGSAIWorldLocationPrimitive_GetWorldSpace {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -772,7 +772,7 @@ TESWorldSpace* BGSAIWorldLocationPrimitive::GetWorldSpace() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetWorldSpace
 
-// @f4 0x140009090
+// @f4 0x140009090  shared/ai/BGSAIWorldLocationPrimitive.cpp:254
 namespace ns_BGSAIWorldLocationPrimitive_GetRadius {
 
 
@@ -826,7 +826,7 @@ float BGSAIWorldLocationPrimitive::GetRadius() {
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetRadius
 
-// @f4 0x140009110
+// @f4 0x140009110  shared/ai/BGSAIWorldLocationPrimitive.cpp:272
 namespace ns_BGSAIWorldLocationPrimitive_IsMobile {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -993,7 +993,7 @@ bool BGSAIWorldLocationPrimitive::IsMobile() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_IsMobile
 
-// @f4 0x140009190
+// @f4 0x140009190  shared/ai/BGSAIWorldLocationPrimitive.cpp:284
 namespace ns_BGSAIWorldLocationPrimitive_GetPathingShouldOrientAtEnd {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1147,7 +1147,7 @@ bool BGSAIWorldLocationPrimitive::GetPathingShouldOrientAtEnd() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetPathingShouldOrientAtEnd
 
-// @f4 0x1400093e0
+// @f4 0x1400093e0  shared/ai/BGSAIWorldLocationPrimitive.cpp:352
 namespace ns_BGSAIWorldLocationPrimitive_GetHeight {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1317,7 +1317,7 @@ float BGSAIWorldLocationPrimitive::GetHeight() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetHeight
 
-// @f4 0x140009460
+// @f4 0x140009460  shared/ai/BGSAIWorldLocationPrimitive.cpp:369
 namespace ns_BGSAIWorldLocationPrimitive_SaveGame {
 // src: PC_PDB_2019 0x140009460 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)

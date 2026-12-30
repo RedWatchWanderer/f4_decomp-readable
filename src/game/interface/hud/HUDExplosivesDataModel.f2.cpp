@@ -7,7 +7,7 @@
 #include "NiPoint3A.h"
 #include "shared/ArrayEqualFunctor.h"
 
-// @f4 0x140a30ef0
+// @f4 0x140a30ef0  game/interface/hud/HUDExplosivesDataModel.cpp:74
 namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call {
 
 class BGSExplosion
@@ -317,7 +317,7 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call
 
-// @f4 0x140a316d0
+// @f4 0x140a316d0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_HUDExplosiveIndicatorData {
 // src: PDB 1.10.155 - 12-byte element, the middle float is the sort key.
 struct HUDExplosiveIndicatorData
@@ -377,7 +377,7 @@ unsigned int ArrayPartitionRecursive_HUDExplosiveIndicatorData(ExplosiveIndicato
 }
 }   // namespace ns_ArrayPartitionRecursive_HUDExplosiveIndicatorData
 
-// @f4 0x140a318f0
+// @f4 0x140a318f0  bscore/bstarrayalg.inl:495
 namespace ns_CompareArrays_HUDExplosiveIndicatorData {
 struct HUDExplosiveIndicatorData {
     unsigned handle;

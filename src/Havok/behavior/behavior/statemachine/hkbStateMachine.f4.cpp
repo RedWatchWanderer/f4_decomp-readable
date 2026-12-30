@@ -12,7 +12,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141897f80
+// @f4 0x141897f80  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:89
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbStateMachine_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -240,7 +240,7 @@ hkbStateMachine::hkbStateMachine() :
 }   // namespace ns_hkbStateMachine_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141898120
+// @f4 0x141898120  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:109
 namespace ns_hkbStateMachine_ctor_hkbBehaviorGraph {
 class hkMemoryAllocator
 {
@@ -759,7 +759,7 @@ hkbStateMachine::hkbStateMachine(const hkbStateMachine& sm, hkbBehaviorGraph& ro
 }
 }   // namespace ns_hkbStateMachine_ctor_hkbBehaviorGraph
 
-// @f4 0x1418986f0
+// @f4 0x1418986f0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:177
 namespace ns_hkbStateMachine_dtor {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -925,7 +925,7 @@ hkbStateMachine::~hkbStateMachine() {
 }
 }   // namespace ns_hkbStateMachine_dtor
 
-// @f4 0x141898d60
+// @f4 0x141898d60  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:1403
 namespace ns_hkbStateMachine_update {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_lt[];
@@ -1094,7 +1094,7 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
 }
 }   // namespace ns_hkbStateMachine_update
 
-// @f4 0x1418996b0
+// @f4 0x1418996b0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:349
 namespace ns_hkbStateMachine_isValid {
 class hkbCharacter;
 class hkbCondition;
@@ -1275,7 +1275,7 @@ bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) con
 }
 }   // namespace ns_hkbStateMachine_isValid
 
-// @f4 0x141899a70
+// @f4 0x141899a70  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:437
 namespace ns_hkbStateMachine_cloneNode {
 
 struct hkMemoryRouter
@@ -1325,7 +1325,7 @@ hkbNode* hkbStateMachine::cloneNode(hkbBehaviorGraph& rootBehavior) const
 }
 }   // namespace ns_hkbStateMachine_cloneNode
 
-// @f4 0x141899ad0
+// @f4 0x141899ad0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:443
 namespace ns_hkbStateMachine_getInternalStateUser {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
@@ -1497,7 +1497,7 @@ void hkbStateMachine::getInternalStateUser(const hkbBehaviorGraph& rootBehavior,
 }
 }   // namespace ns_hkbStateMachine_getInternalStateUser
 
-// @f4 0x14189a170
+// @f4 0x14189a170  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:1372
 namespace ns_hkbStateMachine_updateSync {
 struct hkbGeneratorSyncInfo {
     char pad00[0x8e];
@@ -1567,7 +1567,7 @@ void hkbStateMachine::updateSync(hkbContext const& context)
 }
 }   // namespace ns_hkbStateMachine_updateSync
 
-// @f4 0x14189a300
+// @f4 0x14189a300  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2133
 namespace ns_hkbStateMachine_TransitionInfoArray_dtor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -1614,7 +1614,7 @@ hkbStateMachine::TransitionInfoArray::~TransitionInfoArray()
 }
 }   // namespace ns_hkbStateMachine_TransitionInfoArray_dtor
 
-// @f4 0x14189a4c0
+// @f4 0x14189a4c0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2019
 namespace ns_hkbStateMachine_StateInfo_ctor_hkLocalArray {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
@@ -1699,7 +1699,7 @@ hkbStateMachine::StateInfo::StateInfo(const StateInfo& stateInfo, const hkLocalA
 }
 }   // namespace ns_hkbStateMachine_StateInfo_ctor_hkLocalArray
 
-// @f4 0x14189a7f0
+// @f4 0x14189a7f0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2033
 namespace ns_hkbStateMachine_StateInfo_dtor {
 // src: PC_PDB_2019 0x14189a7f0
 
@@ -1759,7 +1759,7 @@ hkbStateMachine::StateInfo::~StateInfo() {
 }
 }   // namespace ns_hkbStateMachine_StateInfo_dtor
 
-// @f4 0x14189aba0
+// @f4 0x14189aba0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2111
 namespace ns_hkbStateMachine_StateInfo_addEnterNotifyEvent {
 class hkbEventPayload : public hkReferencedObject {};
 class hkbEventProperty {
@@ -1804,7 +1804,7 @@ void hkbStateMachine::StateInfo::addEnterNotifyEvent(int eventId, hkbEventPayloa
 }
 }   // namespace ns_hkbStateMachine_StateInfo_addEnterNotifyEvent
 
-// @f4 0x14189ad90
+// @f4 0x14189ad90  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2122
 namespace ns_hkbStateMachine_StateInfo_addExitNotifyEvent {
 class hkbEventProperty {
 public:
@@ -1849,7 +1849,7 @@ void hkbStateMachine::StateInfo::addExitNotifyEvent(int eventId, hkbEventPayload
 }
 }   // namespace ns_hkbStateMachine_StateInfo_addExitNotifyEvent
 
-// @f4 0x14189b350
+// @f4 0x14189b350  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:603
 namespace ns_hkbStateMachine_addState {
 class hkbStateListener;
 class hkbEventPropertyArray;
@@ -1978,7 +1978,7 @@ void hkbStateMachine::addState(int stateId, hkbGenerator* generator, const char*
 }
 }   // namespace ns_hkbStateMachine_addState
 
-// @f4 0x14189b740
+// @f4 0x14189b740  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:678
 namespace ns_hkbStateMachine_setState {
 class hkbSymbolIdMap;
 class hkbBehaviorGraph {
@@ -2070,7 +2070,7 @@ void hkbStateMachine::setState(int stateId, const hkbContext &context, bool igno
 }
 }   // namespace ns_hkbStateMachine_setState
 
-// @f4 0x14189c300
+// @f4 0x14189c300  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:932
 namespace ns_hkbStateMachine_findValidTransitions_short {
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -2314,7 +2314,7 @@ void hkbStateMachine::findValidTransitions(const hkbStateMachine* currentNestedS
 }
 }   // namespace ns_hkbStateMachine_findValidTransitions_short
 
-// @f4 0x14189fa20
+// @f4 0x14189fa20  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2294
 namespace ns_hkbStateMachine_updateActiveTransitions {
 class hkbAttachmentManager;
 class hkbBehaviorGraph;
@@ -2615,7 +2615,7 @@ void hkbStateMachine::updateActiveTransitions(const hkbContext& context)
 }
 }   // namespace ns_hkbStateMachine_updateActiveTransitions
 
-// @f4 0x1418a0160
+// @f4 0x1418a0160  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2663
 #pragma push_macro("s_alloc")
 namespace ns_hkbStateMachine_getStartStateId {
 #define s_alloc hkContainerTempAllocator_s_alloc
@@ -2755,7 +2755,7 @@ int hkbStateMachine::getStartStateId(const hkbContext &context) {
 }   // namespace ns_hkbStateMachine_getStartStateId
 #pragma pop_macro("s_alloc")
 
-// @f4 0x1418a0a30
+// @f4 0x1418a0a30  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2844
 namespace ns_hkbStateMachine_ctor_hkFinishLoadedObjectFlag {
 
 
@@ -2822,7 +2822,7 @@ hkbStateMachine::hkbStateMachine(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hkbStateMachine_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418a4450
+// @f4 0x1418a4450  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:294
 namespace ns_hkbStateMachine_shouldTransition {
 
 

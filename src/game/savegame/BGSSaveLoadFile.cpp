@@ -9,7 +9,7 @@
 #include "enums/UI_SCREENSHOT_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
 
-// @f4 0x140cda2f0
+// @f4 0x140cda2f0  game/savegame/BGSSaveLoadFile.cpp:18
 namespace ns_BGSSaveLoadFile_ctor {
 struct Manager {
     uint8_t unk00[0x3c];
@@ -51,7 +51,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
 }
 }   // namespace ns_BGSSaveLoadFile_ctor
 
-// @f4 0x140cda3c0
+// @f4 0x140cda3c0  game/savegame/BGSSaveLoadFile.cpp:40
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
@@ -62,7 +62,7 @@ void BGSSaveLoadFile_dtor(char* self)
     }
 }
 
-// @f4 0x140cda3e0
+// @f4 0x140cda3e0  game/savegame/BGSSaveLoadFile.cpp:45
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_Read(char* self)
 {
@@ -72,7 +72,7 @@ void BGSSaveLoadFile_Read(char* self)
     *reinterpret_cast<uint64_t*>((value1 + 0x8)) += reinterpret_cast<uint64_t>(result3);
 }
 
-// @f4 0x140cda410
+// @f4 0x140cda410  game/savegame/BGSSaveLoadFile.cpp:50
 namespace ns_BGSSaveLoadFile_Write {
 // A file object whose concrete write routine sits at vtable slot 0x30 (BSFile::DoWrite).
 struct BSFileVtbl {
@@ -128,7 +128,7 @@ unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 a
 }
 }   // namespace ns_BGSSaveLoadFile_Write
 
-// @f4 0x140cda490
+// @f4 0x140cda490  game/savegame/BGSSaveLoadFile.cpp:73
 namespace ns_BGSSaveLoadFile_Open {
 extern char* pSaveLoadManager;
 
@@ -146,7 +146,7 @@ bool BGSSaveLoadFile_Open(char* self)
 }
 }   // namespace ns_BGSSaveLoadFile_Open
 
-// @f4 0x140cda4c0
+// @f4 0x140cda4c0  game/savegame/BGSSaveLoadFile.cpp:81
 extern uint64_t pSaveLoadManager;
 
 uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
@@ -166,7 +166,7 @@ uint64_t BGSSaveLoadFile_GetFilePosition(uint64_t self)
     return value5;
 }
 
-// @f4 0x140cda500
+// @f4 0x140cda500  game/savegame/BGSSaveLoadFile.cpp:89
 namespace ns_BGSSaveLoadFile_GetFileSize {
 extern char* pSaveLoadManager;
 
@@ -185,7 +185,7 @@ uint32_t BGSSaveLoadFile_GetFileSize(char* self)
 }
 }   // namespace ns_BGSSaveLoadFile_GetFileSize
 
-// @f4 0x140cda530
+// @f4 0x140cda530  game/savegame/BGSSaveLoadFile.cpp:98
 namespace ns_BGSSaveLoadFile_SeekSet {
 struct Type;
 struct BGSSaveLoadFile;
@@ -235,7 +235,7 @@ void BGSSaveLoadFile::SeekSet(int aiPosition)
 }
 }   // namespace ns_BGSSaveLoadFile_SeekSet
 
-// @f4 0x140cda570
+// @f4 0x140cda570  game/savegame/BGSSaveLoadFile.cpp:106
 namespace ns_BGSSaveLoadFile_SeekCurrent {
 struct Type;
 struct BGSSaveLoadFile;
@@ -285,7 +285,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 }
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 
-// @f4 0x140cda5b0
+// @f4 0x140cda5b0  game/savegame/BGSSaveLoadFile.cpp:114
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
@@ -296,7 +296,7 @@ char* BGSSaveLoadFile_GetFileName(char* self)
     return "Unknown";
 }
 
-// @f4 0x140cda5d0
+// @f4 0x140cda5d0  game/savegame/BGSSaveLoadFile.cpp:124
 namespace ns_BGSSaveLoadFile_CreateFileA {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -348,14 +348,14 @@ BGSSaveLoadFile* BGSSaveLoadFile::CreateFileA(const char* apFileName, bool abWri
 }
 }   // namespace ns_BGSSaveLoadFile_CreateFileA
 
-// @f4 0x140cda690
+// @f4 0x140cda690  game/savegame/BGSSaveLoadFile.cpp:119
 // Copies a_source into a 260-character buffer (MAX_PATH) with the bounds-checked C runtime copy.
 void BGSSaveLoadFile_SetSaveFileName(char* a_buffer, const char* a_source)
 {
 	strcpy_s(a_buffer, 260, a_source);
 }
 
-// @f4 0x140cda6b0
+// @f4 0x140cda6b0  game/savegame/BGSSaveLoadFile.cpp:137
 // src: PC_PDB_2019 0x140cda6b0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -392,7 +392,7 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
     return (uint64_t)self;
 }
 
-// @f4 0x140cda780
+// @f4 0x140cda780  game/savegame/BGSSaveLoadFile.cpp:146
 namespace ns_BGSSaveLoadFileEntry_dtor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -441,7 +441,7 @@ void BGSSaveLoadFileEntry_dtor(char* self)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_dtor
 
-// @f4 0x140cda8d0
+// @f4 0x140cda8d0  game/savegame/BGSSaveLoadFile.cpp:159
 namespace ns_BGSSaveLoadFileEntry_SaveGame {
 struct BGSSaveLoadFileEntry;
 
@@ -492,7 +492,7 @@ bool BGSSaveLoadFileEntry::SaveGame()
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SaveGame
 
-// @f4 0x140cda990
+// @f4 0x140cda990  game/savegame/BGSSaveLoadFile.cpp:184
 namespace ns_BGSSaveLoadFileEntry_LoadGame {
 void BGSSaveLoadManager_LoadGame(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 extern char* pSaveLoadManager;
@@ -507,7 +507,7 @@ void BGSSaveLoadFileEntry_LoadGame(char* self)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_LoadGame
 
-// @f4 0x140cda9c0
+// @f4 0x140cda9c0  game/savegame/BGSSaveLoadFile.cpp:190
 namespace ns_BGSSaveLoadFileEntry_DeleteGame {
 void BGSSaveLoadManager_DeleteSaveFile(char*, char*, uint32_t, uint32_t);
 void BGSSaveLoadManager_RemoveSaveGame(char*, char*);
@@ -525,7 +525,7 @@ void BGSSaveLoadFileEntry_DeleteGame(char* self)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_DeleteGame
 
-// @f4 0x140cdaa00
+// @f4 0x140cdaa00  game/savegame/BGSSaveLoadFile.cpp:355
 struct LazyObject {
     void* source;
     void* object;
@@ -543,7 +543,7 @@ void* LazyObject::BGSSaveLoadFileEntry_GetPlayerName()
     return object;
 }
 
-// @f4 0x140cdaa30
+// @f4 0x140cdaa30  game/savegame/BGSSaveLoadFile.cpp:393
 namespace ns_BGSSaveLoadFileEntry_GetPlayerLevel {
 struct BGSSaveLoadFileEntry {
     uint32_t unk00;
@@ -575,7 +575,7 @@ int BGSSaveLoadFileEntry::GetPlayerLevel()
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevel
 
-// @f4 0x140cdaa60
+// @f4 0x140cdaa60  game/savegame/BGSSaveLoadFile.cpp:366
 namespace ns_BGSSaveLoadFileEntry_GetPlayTime {
 // A game object whose cached data pointer is created on first access.
 // src: reasoned from the lazy-init getter at 0x140cdaa60 and its initializer
@@ -596,7 +596,7 @@ void* CachedDataHolder_GetData(CachedDataHolder* self)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayTime
 
-// @f4 0x140cdaa90
+// @f4 0x140cdaa90  game/savegame/BGSSaveLoadFile.cpp:414
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -619,7 +619,7 @@ unsigned int BGSSaveLoadFileEntry_GetNeedsSync(UnkObject* self) {
     return self->unk66;
 }
 
-// @f4 0x140cdaaa0
+// @f4 0x140cdaaa0  game/savegame/BGSSaveLoadFile.cpp:204
 namespace ns_BGSSaveLoadFileEntry_GetScreenshot {
 struct Manager;
 struct Entry;
@@ -664,7 +664,7 @@ void BGSSaveLoadFileEntry::GetScreenshot(uint32_t type, Target* aspTexture, uint
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshot
 
-// @f4 0x140cdab70
+// @f4 0x140cdab70  game/savegame/BGSSaveLoadFile.cpp:340
 namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight_UI_SCREENSHOT_TYPE {
 struct BGSSaveLoadFileEntry;
 
@@ -688,7 +688,7 @@ unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(unsigned int type)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight_UI_SCREENSHOT_TYPE
 
-// @f4 0x140cdabb0
+// @f4 0x140cdabb0  game/savegame/BGSSaveLoadFile.cpp:378
 namespace ns_BGSSaveLoadFileEntry_GetSaveCreationFileTime {
 extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 
@@ -707,7 +707,7 @@ extern "C" void BGSSaveLoadFileEntry_GetSaveCreationFileTime(BGSSaveLoadFileEntr
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetSaveCreationFileTime
 
-// @f4 0x140cdac00
+// @f4 0x140cdac00  game/savegame/BGSSaveLoadFile.cpp:271
 namespace ns_BGSSaveLoadFileEntry_CalculateFileTime {
 struct Manager;
 
@@ -769,7 +769,7 @@ void BGSSaveLoadFileEntry::CalculateFileTime()
 }
 }   // namespace ns_BGSSaveLoadFileEntry_CalculateFileTime
 
-// @f4 0x140cdacb0
+// @f4 0x140cdacb0  game/savegame/BGSSaveLoadFile.cpp:328
 // An object holding a pair of 32-bit values at +0x58/+0x5C (its earlier fields are not known here).
 struct ValuePairHolder
 {
@@ -797,7 +797,7 @@ void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int a_first, int a_second
 	m_second = a_second;
 }
 
-// @f4 0x140cdacc0
+// @f4 0x140cdacc0  game/savegame/BGSSaveLoadFile.cpp:347
 extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 
 extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
@@ -809,7 +809,7 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
     return (a * b) << 2;
 }
 
-// @f4 0x140cdad10
+// @f4 0x140cdad10  game/savegame/BGSSaveLoadFile.cpp:298
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
 class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
@@ -820,7 +820,7 @@ void BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsExitsave
 
-// @f4 0x140cdad20
+// @f4 0x140cdad20  game/savegame/BGSSaveLoadFile.cpp:303
 namespace ns_BGSSaveLoadFileEntry_IsQuicksave {
 class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
@@ -831,7 +831,7 @@ void BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsQuicksave
 
-// @f4 0x140cdad30
+// @f4 0x140cdad30  game/savegame/BGSSaveLoadFile.cpp:308
 namespace ns_BGSSaveLoadFileEntry_IsAutosave {
 class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
@@ -842,7 +842,7 @@ void BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsAutosave
 
-// @f4 0x140cdad40
+// @f4 0x140cdad40  game/savegame/BGSSaveLoadFile.cpp:313
 void BGSSaveLoadManager_IsSaveFileNameModded(void*);
 
 void BGSSaveLoadFileEntry_IsModded(void* apArg1)
@@ -850,7 +850,7 @@ void BGSSaveLoadFileEntry_IsModded(void* apArg1)
     BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
 }
 
-// @f4 0x140cdad50
+// @f4 0x140cdad50  game/savegame/BGSSaveLoadFile.cpp:318
 namespace ns_BGSSaveLoadFileEntry_IsCorrupt {
 struct BGSSaveLoadFileEntry
 {
@@ -873,7 +873,7 @@ bool BGSSaveLoadFileEntry::IsCorrupt()
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsCorrupt
 
-// @f4 0x140cdad80
+// @f4 0x140cdad80  game/savegame/BGSSaveLoadFile.cpp:224
 struct BGSSaveLoadFileEntry;
 struct Result1;
 
@@ -931,7 +931,7 @@ void BGSSaveLoadFileEntry::LoadData()
 	}
 }
 
-// @f4 0x140cdae20
+// @f4 0x140cdae20  game/savegame/BGSSaveLoadFile.cpp:254
 namespace ns_BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile {
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* self, void* a);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, void* a);
@@ -977,7 +977,7 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
 }
 }   // namespace ns_BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile
 
-// @f4 0x140cdaf00
+// @f4 0x140cdaf00  game/savegame/BGSSaveLoadFile.h:83
 namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight {
 void BGSSaveLoadFileEntry_LoadData(char*);
 
@@ -990,7 +990,7 @@ uint32_t BGSSaveLoadFileEntry_GetScreenshotHeight(char* self)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetScreenshotHeight
 
-// @f4 0x140cdaf20
+// @f4 0x140cdaf20  game/savegame/BGSSaveLoadFile.h:82
 namespace ns_BGSSaveLoadFileEntry_GetScreenshotWidth {
 void BGSSaveLoadFileEntry_LoadData(char*);
 

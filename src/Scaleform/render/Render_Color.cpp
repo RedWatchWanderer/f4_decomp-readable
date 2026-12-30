@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <math.h>
 
-// @f4 0x142365b10
+// @f4 0x142365b10  Scaleform/render/Render_Color.cpp:48
 extern double real_3fe0000000000000;
 
 uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uint8_t *argument3,float argument4)
@@ -42,7 +42,7 @@ uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uin
 
 }
 
-// @f4 0x142365bf0
+// @f4 0x142365bf0  Scaleform/render/Render_Color.cpp:620
 void Scaleform_Render_Color_ConvertHSIToRGB(double hue, double saturation, double intensity, double &red,
                    double &green, double &blue) {
   double r, g, b;
@@ -75,7 +75,7 @@ void Scaleform_Render_Color_ConvertHSIToRGB(double hue, double saturation, doubl
   blue = b;
 }
 
-// @f4 0x142365e10
+// @f4 0x142365e10  Scaleform/render/Render_Color.cpp:598
 namespace ns_Scaleform_Render_Color_ConvertRGBToHSI {
 // src: PC_PDB_2019 0x142365e10 (function name, class name)
 // src: PDB 1.10.155 (parameter names, layout)
@@ -129,7 +129,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Color_ConvertRGBToHSI
 
-// @f4 0x142365f40
+// @f4 0x142365f40  Scaleform/render/Render_Color.cpp:507
 struct Local20;
 struct Local18;
 struct Local10;
@@ -186,7 +186,7 @@ void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* apArg1, A
 	apArg3->u0 = (int)v1;
 }
 
-// @f4 0x142365fb0
+// @f4 0x142365fb0  Scaleform/render/Render_Color.cpp:550
 namespace ns_Scaleform_Render_Color_GetHSI_float {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Color.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -266,7 +266,7 @@ void    Color::ConvertRGBToHSI(Double r, Double g, Double b,
 }}
 }   // namespace ns_Scaleform_Render_Color_GetHSI_float
 
-// @f4 0x142366160
+// @f4 0x142366160  Scaleform/render/Render_Color.cpp:335
 namespace ns_Scaleform_Render_Color_GetHSV_int {
 // src: PC_PDB_2019 0x142366160 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, the local enum, helpers)
@@ -392,7 +392,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Color_GetHSV_int
 
-// @f4 0x1423662b0
+// @f4 0x1423662b0  Scaleform/render/Render_Color.cpp:452
 namespace ns_Scaleform_Render_Color_GetHSV_float {
 // src: PC_PDB_2019 0x1423662b0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts)
@@ -504,7 +504,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Color_GetHSV_float
 
-// @f4 0x142366480
+// @f4 0x142366480  Scaleform/render/Render_Color.cpp:516
 namespace ns_Scaleform_Render_Color_SetHSI {
     struct Color { uint8_t b, g, r;
     void SetHSI(float h, float s, float v);
@@ -520,7 +520,7 @@ void Color::SetHSI(float h, float s, float i)
 }
 }   // namespace ns_Scaleform_Render_Color_SetHSI
 
-// @f4 0x142366520
+// @f4 0x142366520  Scaleform/render/Render_Color.cpp:198
 namespace ns_Scaleform_Render_Color_SetHSV_int {
 // src: PC_PDB_2019 0x142366520 (function name, class name)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts)
@@ -632,7 +632,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Color_SetHSV_int
 
-// @f4 0x142366670
+// @f4 0x142366670  Scaleform/render/Render_Color.cpp:273
 namespace ns_Scaleform_Render_Color_SetHSV_float {
 namespace Scaleform {
 namespace Render {

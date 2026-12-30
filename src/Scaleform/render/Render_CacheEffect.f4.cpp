@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x14244e4a0
+// @f4 0x14244e4a0  Scaleform/render/Render_CacheEffect.cpp:556
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_Create {
 // src: PC_PDB_2019 0x14244e4a0
 // Scaleform::Render::ViewMatrix3DEffect::Create (Scaleform/Render/Render_CacheEffect.cpp): makes the cache
@@ -109,7 +109,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_Create
 
-// @f4 0x14244e520
+// @f4 0x14244e520  Scaleform/render/Render_CacheEffect.cpp:595
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_Create {
 // src: PC_PDB_2019 0x14244e520
 // Scaleform::Render::ProjectionMatrix3DEffect::Create (Scaleform/Render/Render_CacheEffect.cpp): makes the cache
@@ -216,7 +216,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_Create
 
-// @f4 0x14244e5a0
+// @f4 0x14244e5a0  Scaleform/render/Render_CacheEffect.cpp:634
 namespace ns_Scaleform_Render_UserDataEffect_Create {
 namespace Scaleform
 {
@@ -315,7 +315,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_Create
 
-// @f4 0x14244e7f0
+// @f4 0x14244e7f0  Scaleform/render/Render_CacheEffect.cpp:300
 namespace ns_Scaleform_Render_BlendModeEffect_ctor {
 bool IsInValueSet2_7_13_14(unsigned value);
 
@@ -427,7 +427,7 @@ BlendModeEffect::BlendModeEffect(TreeCacheNode* node, const MatrixPoolImpl::HMat
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_ctor
 
-// @f4 0x14244ee70
+// @f4 0x14244ee70  Scaleform/render/Render_CacheEffect.cpp:531
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor {
 // src: reasoned name unknown; kept as the placeholder.
 // Sets up an object holding two entries (kinds 10 and 11), each keeping a counted reference made by Scaleform_Render_SortKey_ctor_Matrix3x4Ref.
@@ -1253,7 +1253,7 @@ void Scaleform_Render_ViewMatrix3DEffect_dtor(ViewMatrix3DEffect* self)
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_dtor
 
-// @f4 0x14244fbe0
+// @f4 0x14244fbe0  Scaleform/render/Render_CacheEffect.cpp:318
 namespace ns_Scaleform_Render_BlendModeEffect_Update {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp, BlendModeEffect::Update
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Bundle.h (SortKey, BundleEntry::ClearBundle)
@@ -1439,7 +1439,7 @@ bool BlendModeEffect::Update(const State* stateArg)
 }}
 }   // namespace ns_Scaleform_Render_BlendModeEffect_Update
 
-// @f4 0x14244fd60
+// @f4 0x14244fd60  Scaleform/render/Render_CacheEffect.cpp:459
 namespace ns_Scaleform_Render_FilterEffect_Update {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1749,7 +1749,7 @@ bool FilterEffect::Update(const State* stateArg)
 }}
 }   // namespace ns_Scaleform_Render_FilterEffect_Update
 
-// @f4 0x1424500a0
+// @f4 0x1424500a0  Scaleform/render/Render_CacheEffect.cpp:574
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_Update {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2103,7 +2103,7 @@ bool ProjectionMatrix3DEffect::Update(const State* stateArg)
 }}
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_Update
 
-// @f4 0x142450170
+// @f4 0x142450170  Scaleform/render/Render_CacheEffect.cpp:613
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_UserDataEffect_Update {
 #define SF_NOVTABLE __declspec(novtable)
@@ -2338,7 +2338,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_UserDataEffect_Update
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142450240
+// @f4 0x142450240  Scaleform/render/Render_CacheEffect.cpp:535
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_Update {
 namespace Scaleform {
 class RefCountNTSImpl {

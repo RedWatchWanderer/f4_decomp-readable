@@ -8,14 +8,14 @@
 #include "shared/Matrix3x4.h"
 #include "shared/TargetStruct.h"
 
-// @f4 0x1423fb420
+// @f4 0x1423fb420  Scaleform/kernel/sf_alg.h:57
 int64_t Scaleform_Alg_Lerp_unsigned_char_float(uint8_t base, uint8_t offset, float scale)
 {
     int32_t difference = static_cast<int32_t>(offset) - static_cast<int32_t>(base);
     return static_cast<int64_t>(static_cast<float>(difference) * scale + static_cast<float>(base));
 }
 
-// @f4 0x1423fb450
+// @f4 0x1423fb450  Scaleform/kernel/sf_array.h:803
 extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -25,7 +25,7 @@ extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1423fb470
+// @f4 0x1423fb470  Scaleform/kernel/sf_array.h:430
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -35,7 +35,7 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1423fb490
+// @f4 0x1423fb490  Scaleform/kernel/sf_array.h:219
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -45,7 +45,7 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1423fb4b0
+// @f4 0x1423fb4b0  Scaleform/kernel/sf_array.h:88
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -55,7 +55,7 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1423fb4d0
+// @f4 0x1423fb4d0  Scaleform/render/render_types2d.h:368
 namespace ns_Scaleform_Render_Rect_long_ctor {
 // src: reasoned name. Combines two pairs of values into an output record.
 struct Pair { int first; int second; };
@@ -75,7 +75,7 @@ Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* tl, Pair* br)
 }
 }   // namespace ns_Scaleform_Render_Rect_long_ctor
 
-// @f4 0x1423fb4f0
+// @f4 0x1423fb4f0  Scaleform/render/Render_Image.h:734
 namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor {
 struct ImageSwizzlerContext {
     void* unk00;
@@ -103,7 +103,7 @@ extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(Imag
 }
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor
 
-// @f4 0x1423fb960
+// @f4 0x1423fb960  Scaleform/render/Render_DrawableImage_SW.cpp:777
 extern const float real_3f800000;  // 1.0f
 extern const float real_3f000000;  // 0.5f
 
@@ -121,7 +121,7 @@ float CosineInterpolator::Interpolate(float from, float to, float t) const
     return (real_3f800000 - weight) * from + weight * to;
 }
 
-// @f4 0x1423fb9e0
+// @f4 0x1423fb9e0  Scaleform/render/Render_DrawableImage_SW.cpp:51
 namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW {
 struct Ctx;
 
@@ -272,7 +272,7 @@ void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContex
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ExecuteSW
 
-// @f4 0x1423fbff0
+// @f4 0x1423fbff0  Scaleform/render/Render_DrawableImage_SW.cpp:156
 namespace ns_Scaleform_Render_DICommand_Compare_ExecuteSW {
 // src: PC_PDB_2019 0x1423fbff0
 // Compares two images pixel by pixel and writes the difference of every pixel
@@ -609,7 +609,7 @@ void DICommand_Compare::ExecuteSW(DICommandContext& context,
 }} // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_DICommand_Compare_ExecuteSW
 
-// @f4 0x1423fcbb0
+// @f4 0x1423fcbb0  Scaleform/render/Render_DrawableImage_SW.cpp:337
 namespace ns_Scaleform_Render_DICommand_FillRect_ExecuteSW {
 // src: PC_PDB_2019 0x1423fcbb0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots)
@@ -930,7 +930,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_FillRect_ExecuteSW
 
-// @f4 0x1423fd110
+// @f4 0x1423fd110  Scaleform/render/Render_DrawableImage_SW.cpp:407
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_ExecuteSW {
 // src: PC_PDB_2019 0x1423fd110 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots)
@@ -1249,7 +1249,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_ExecuteSW
 
-// @f4 0x1423fd2a0
+// @f4 0x1423fd2a0  Scaleform/render/Render_DrawableImage_SW.cpp:442
 struct DrawContext;
 struct DrawArguments;
 
@@ -1336,7 +1336,7 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
     }
 }
 
-// @f4 0x1423fd340
+// @f4 0x1423fd340  Scaleform/render/Render_DrawableImage_SW.cpp:450
 namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW {
 struct DICommandContext;
 struct HAL;
@@ -1523,7 +1523,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW
 
-// @f4 0x1423fd420
+// @f4 0x1423fd420  Scaleform/render/Render_DrawableImage_SW.cpp:466
 // src: PC_PDB_2019 0x1423fd420
 
 struct Dims {
@@ -1641,7 +1641,7 @@ void Histogram::compute(RenderTarget* rt, ImageInfo* info) {
     }
 }
 
-// @f4 0x1423fd570
+// @f4 0x1423fd570  Scaleform/render/Render_DrawableImage_SW.cpp:487
 namespace ns_Scaleform_Render_DICommand_HitTest_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp, DICommand_HitTest::ExecuteSW
 // src: PC_PDB_2019 0x1423fd570
@@ -2006,7 +2006,7 @@ void DICommand_HitTest::ExecuteSW(DICommandContext& context, ImageData& dest, Im
 }}
 }   // namespace ns_Scaleform_Render_DICommand_HitTest_ExecuteSW
 
-// @f4 0x1423fe250
+// @f4 0x1423fe250  Scaleform/render/Render_DrawableImage_SW.cpp:797
 namespace ns_Scaleform_Render_DICommand_PerlinNoise_ExecuteSW {
 // src: PC_PDB_2019 0x1423fe250 (function name, parameter names)
 // src: PDB 1.10.155 (class templates, structs, members and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -2547,7 +2547,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_PerlinNoise_ExecuteSW
 
-// @f4 0x1423fe630
+// @f4 0x1423fe630  Scaleform/render/Render_DrawableImage_SW.cpp:932
 namespace ns_Scaleform_Render_DICommand_PixelDissolve_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp, DICommand_PixelDissolve::ExecuteSW
 // src: PC_PDB_2019 0x1423fe630
@@ -2863,7 +2863,7 @@ void DICommand_PixelDissolve::ExecuteSW(DICommandContext& context, ImageData& de
 }}
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_ExecuteSW
 
-// @f4 0x1423fec40
+// @f4 0x1423fec40  Scaleform/render/Render_DrawableImage_SW.cpp:1037
 namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW {
 struct CallContext;
 
@@ -3015,7 +3015,7 @@ void Holder::Init(ProviderRequest* pRequest, void* dest)
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixel32_ExecuteSW
 
-// @f4 0x1423fed00
+// @f4 0x1423fed00  Scaleform/render/Render_DrawableImage_SW.cpp:1047
 namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW {
 struct PixelAccess;
 
@@ -3129,7 +3129,7 @@ void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, D
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW
 
-// @f4 0x1423ff160
+// @f4 0x1423ff160  Scaleform/render/Render_Image.h:749
 struct Object;
 class Type1_0;
 
@@ -3156,7 +3156,7 @@ unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object
 	return auiArg1;
 }
 
-// @f4 0x1423ff1b0
+// @f4 0x1423ff1b0  Scaleform/render/Render_DrawableImage_SW.cpp:729
 namespace ns_Scaleform_Render_PerlinGenerator_InterpolatedNoise {
 // src: PC_PDB_2019 0x1423ff1b0 (function name)
 // src: PDB 1.10.155 (class and member names and layout of the stand-in type; the gaps are named by offset)
@@ -3227,7 +3227,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PerlinGenerator_InterpolatedNoise
 
-// @f4 0x1423ff430
+// @f4 0x1423ff430  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Point_long {
 // src: Scaleform SDK (ArrayData<T>::PushBack with ResizeNoConstruct inlined) for an 8-byte element of two 32-bit
 // values: grows the size by one (reserving size + size/4 when over capacity, or shrinking to the new size when it
@@ -3289,7 +3289,7 @@ void PairArrayData::PushBack(const Pair& val)
 }   // Scaleform
 }   // namespace ns_Scaleform_ArrayData_PushBack_Point_long
 
-// @f4 0x1423ff4b0
+// @f4 0x1423ff4b0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Point_long {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -3400,7 +3400,7 @@ void ArrayDataBase<Scaleform::Render::Point<long>, AllocatorGH<Scaleform::Render
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Point_long
 
-// @f4 0x1423ff550
+// @f4 0x1423ff550  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Point_long {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* param_rdx, uint64_t param_r8);
 
@@ -3432,7 +3432,7 @@ extern "C" void Scaleform_ArrayData_Resize_Point(Scaleform_ArrayData_Resize_User
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Point_long
 
-// @f4 0x1423ff5d0
+// @f4 0x1423ff5d0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -3459,7 +3459,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* pheapAddr, size
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long
 
-// @f4 0x1423ff670
+// @f4 0x1423ff670  Scaleform/render/Render_DrawableImage_SW.cpp:764
 // src: the integer lattice hash and the center, edge and corner weights of a 3x3 smoothing kernel.
 struct LatticeNoise {
     uint32_t rowStride;
@@ -3488,7 +3488,7 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
     return corners + edges + center;
 }
 
-// @f4 0x142b365b0
+// @f4 0x142b365b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

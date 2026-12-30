@@ -13,7 +13,7 @@
 #include "shared/hkSignal.h"
 #include "types/hkSignal0.h"
 
-// @f4 0x141e14020
+// @f4 0x141e14020  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpStaticCompoundShape_ctor_hknpCompoundShapeCinfo {
 // Havok's forced inlining.  src: modding community (Havok headers)

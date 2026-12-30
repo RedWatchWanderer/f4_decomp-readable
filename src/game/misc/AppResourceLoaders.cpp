@@ -6,7 +6,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x140d111e0
+// @f4 0x140d111e0  game/misc/AppResourceLoaders.cpp:38
 namespace ns_AppResourceLoaders_InitSDM {
 struct ResourceDatabase {
     unsigned char databaseState[0x108];
@@ -87,13 +87,13 @@ void AppResourceLoaders_InitSDM()
 }
 }   // namespace ns_AppResourceLoaders_InitSDM
 
-// @f4 0x140d114b0
+// @f4 0x140d114b0  game/misc/AppResourceLoaders.cpp:70
 // Does nothing (an empty override or callback).
 void AppResourceLoaders_KillSDM()
 {
 }
 
-// @f4 0x140d114c0
+// @f4 0x140d114c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -101,7 +101,7 @@ unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x140d114d0
+// @f4 0x140d114d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppResourceLoaders_lambda_bbf72c11_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -123,7 +123,7 @@ bool AppResourceLoaders_lambda_bbf72c11_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_AppResourceLoaders_lambda_bbf72c11_operator_call
 
-// @f4 0x140d11550
+// @f4 0x140d11550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppResourceLoaders_lambda_74846edb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
@@ -136,7 +136,7 @@ bool AppResourceLoaders_lambda_74846edb_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_AppResourceLoaders_lambda_74846edb_operator_call
 
-// @f4 0x140d115d0
+// @f4 0x140d115d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
@@ -149,7 +149,7 @@ bool AppResourceLoaders_lambda_fc443c5c_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_AppResourceLoaders_lambda_fc443c5c_operator_call
 
-// @f4 0x140d11650
+// @f4 0x140d11650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppResourceLoaders_lambda_09b1da62_operator_call {
 struct Manager
 {
@@ -170,7 +170,7 @@ bool AppResourceLoaders_lambda_09b1da62_operator_call(const uint32_t* id, void**
 }
 }   // namespace ns_AppResourceLoaders_lambda_09b1da62_operator_call
 
-// @f4 0x140d11760
+// @f4 0x140d11760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_53500569_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -183,7 +183,7 @@ bool AppResourceLoaders_lambda_53500569_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AppResourceLoaders_lambda_53500569_operator_call
 
-// @f4 0x140d11780
+// @f4 0x140d11780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_53500569_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -195,7 +195,7 @@ bool AppResourceLoaders_lambda_53500569_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AppResourceLoaders_lambda_53500569_helper_func_cdecl
 
-// @f4 0x140d117d0
+// @f4 0x140d117d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_efbcd4c0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -215,7 +215,7 @@ bool AppResourceLoaders_lambda_efbcd4c0_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_AppResourceLoaders_lambda_efbcd4c0_operator_call
 
-// @f4 0x140d11820
+// @f4 0x140d11820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -235,7 +235,7 @@ bool AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl
 
-// @f4 0x140d118c0
+// @f4 0x140d118c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_68a45d6a_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -262,7 +262,7 @@ bool AppResourceLoaders_lambda_68a45d6a_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_AppResourceLoaders_lambda_68a45d6a_operator_call
 
-// @f4 0x140d11910
+// @f4 0x140d11910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
@@ -282,7 +282,7 @@ bool AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl
 
-// @f4 0x140d119d0
+// @f4 0x140d119d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_80639a3c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -302,7 +302,7 @@ bool AppResourceLoaders_lambda_80639a3c_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_AppResourceLoaders_lambda_80639a3c_operator_call
 
-// @f4 0x140d11a20
+// @f4 0x140d11a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppResourceLoaders_lambda_80639a3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -322,7 +322,7 @@ bool AppResourceLoaders_lambda_80639a3c_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_AppResourceLoaders_lambda_80639a3c_helper_func_cdecl
 
-// @f4 0x140d11aa0
+// @f4 0x140d11aa0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits {
 struct Object
 {
@@ -341,7 +341,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(Object* ap
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits
 
-// @f4 0x140d11ad0
+// @f4 0x140d11ad0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -353,7 +353,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits(void* apIn
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits
 
-// @f4 0x140d11b00
+// @f4 0x140d11b00  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -365,7 +365,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits(void* apIn
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits
 
-// @f4 0x140d11b30
+// @f4 0x140d11b30  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -377,7 +377,7 @@ void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apInstance, in
 }
 }   // namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB
 
-// @f4 0x140d11b60
+// @f4 0x140d11b60  game/misc/AppResourceLoaders.cpp:32
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
@@ -387,7 +387,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits(void* 
     *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
 }
 
-// @f4 0x140d11b90
+// @f4 0x140d11b90  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -399,7 +399,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits(void* apI
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits
 
-// @f4 0x140d11bc0
+// @f4 0x140d11bc0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -411,7 +411,7 @@ void AppResourceLoaders_Register_BSStaticTriShapeDB(void* apInstance, int aPrio)
 }
 }   // namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB
 
-// @f4 0x140d11bf0
+// @f4 0x140d11bf0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -423,7 +423,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits(void* a
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits
 
-// @f4 0x140d11c20
+// @f4 0x140d11c20  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -435,7 +435,7 @@ void AppResourceLoaders_Register_BSPrecomputedVisibility(void* apInstance, int a
 }
 }   // namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility
 
-// @f4 0x140d11c50
+// @f4 0x140d11c50  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -447,7 +447,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits(void* ap
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits
 
-// @f4 0x140d11c80
+// @f4 0x140d11c80  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -459,7 +459,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits(void
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits
 
-// @f4 0x140d11cb0
+// @f4 0x140d11cb0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -471,7 +471,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits
 
-// @f4 0x140d11ce0
+// @f4 0x140d11ce0  game/misc/AppResourceLoaders.cpp:32
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
 
@@ -481,7 +481,7 @@ void AppResourceLoaders_Register_BGSCombinedCellGeometryDB(void* apArg1, int aIn
     *(int*)((uint8_t*)apArg1 + 0x108) = aInt;
 }
 
-// @f4 0x140d11d10
+// @f4 0x140d11d10  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits {
 extern void* pIOManager_2;
 void IOManager_RegisterResourceDB(void*, void*);
@@ -493,7 +493,7 @@ void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits(voi
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits
 
-// @f4 0x142a9e120
+// @f4 0x142a9e120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -505,7 +505,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AppResourceLo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AppResourceLoaders
 
-// @f4 0x142a9e130
+// @f4 0x142a9e130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -517,7 +517,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_AppResourc
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_AppResourceLoaders
 
-// @f4 0x142a9e140
+// @f4 0x142a9e140  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -529,7 +529,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppResourceL
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_AppResourceLoaders
 
-// @f4 0x142a9e150
+// @f4 0x142a9e150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -541,7 +541,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppResourceLoade
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_AppResourceLoaders
 
-// @f4 0x142a9e160
+// @f4 0x142a9e160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -553,7 +553,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppReso
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AppResourceLoaders
 
-// @f4 0x142a9e170
+// @f4 0x142a9e170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -565,7 +565,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AppResourceLoaders
 
-// @f4 0x142a9e180
+// @f4 0x142a9e180  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
 
@@ -575,7 +575,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_A
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_AppResourceLoaders);
 }
 
-// @f4 0x142a9e190
+// @f4 0x142a9e190  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -587,7 +587,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AppResourceLoaders
 
-// @f4 0x142a9e1a0
+// @f4 0x142a9e1a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -599,7 +599,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_AppResourceLoaders
 
-// @f4 0x142a9e1b0
+// @f4 0x142a9e1b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -611,7 +611,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_AppResourceLoaders
 
-// @f4 0x142a9e1c0
+// @f4 0x142a9e1c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -623,7 +623,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_A
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_AppResourceLoaders
 
-// @f4 0x142a9e1d0
+// @f4 0x142a9e1d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppResourceLoaders {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppResourceLoaders();
 void atexit_atonexit(void (*cleanup)());
@@ -635,7 +635,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_AppResourceLoaders
 
-// @f4 0x142a9e1e0
+// @f4 0x142a9e1e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AppResourceLoaders[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -644,7 +644,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AppResourceLoaders()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AppResourceLoaders, 0);
 }
 
-// @f4 0x142a9e1f0
+// @f4 0x142a9e1f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders {
 extern float fHk2BSScaleSC_AppResourceLoaders;
 extern float fBS2HkScaleSC_AppResourceLoaders;
@@ -656,7 +656,7 @@ float init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AppResourceLoaders
 
-// @f4 0x142a9e210
+// @f4 0x142a9e210  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_AppResourceLoaders;
 extern float vBS2HkScaleSC_AppResourceLoaders;
 extern float vBS2HkScaleSC_m128_f32_1_AppResourceLoaders;
@@ -669,7 +669,7 @@ void init_bhkConvert_vBS2HkScaleSC_AppResourceLoaders()
 	vBS2HkScaleSC_m128_f32_2_AppResourceLoaders = fBS2HkScaleSC_AppResourceLoaders;
 }
 
-// @f4 0x142a9e240
+// @f4 0x142a9e240  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AppResourceLoaders {
 extern float fHk2BSScaleSC_AppResourceLoaders;
 extern float vHk2BSScaleSC_AppResourceLoaders;

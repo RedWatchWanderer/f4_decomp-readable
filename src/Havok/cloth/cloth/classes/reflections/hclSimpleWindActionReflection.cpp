@@ -5,7 +5,7 @@
 #include "shared/DispatchObject.h"
 #include "havok_base.h"
 
-// @f4 0x141e01110
+// @f4 0x141e01110  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:73
 namespace ns_finishLoadedObjecthclSimpleWindAction {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthclSimpleWindAction(void* p)
 }
 }   // namespace ns_finishLoadedObjecthclSimpleWindAction
 
-// @f4 0x141e01130
+// @f4 0x141e01130  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:79
 namespace ns_cleanupLoadedObjecthclSimpleWindAction {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthclSimpleWindAction(hclSimpleWindAction* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclSimpleWindAction
 
-// @f4 0x141e01140
+// @f4 0x141e01140  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:83
 namespace ns_getVtablehclSimpleWindAction {
 // src: reasoned name
 
@@ -49,7 +49,7 @@ void* getVtablehclSimpleWindAction()
 }
 }   // namespace ns_getVtablehclSimpleWindAction
 
-// @f4 0x141e01150
+// @f4 0x141e01150  Havok/cloth/cloth/action/hclAction.h:61
 extern const char hclAction_vftable[];
 
 DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -58,7 +58,7 @@ DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141e01160
+// @f4 0x141e01160  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.h:85
 extern const char hclSimpleWindAction_vftable[];
 
 DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -67,13 +67,13 @@ DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject
     return self;
 }
 
-// @f4 0x141e01170
+// @f4 0x141e01170  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.h:24
 void* hclSimpleWindAction_operator_new_hclSimpleWindActionReflection(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141e01180
+// @f4 0x141e01180  Havok/cloth/cloth/action/hclAction.h:39
 namespace ns_hclAction_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -145,7 +145,7 @@ void* DeletehclSimpleWindAction(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimpleWindAction_scalar_deleting_dtor
 
-// @f4 0x142b0e4f0
+// @f4 0x142b0e4f0  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:63
 extern unsigned char hclSimpleWindAction_Members[];
 extern unsigned char hclActionClass[];
 extern unsigned char hclSimpleWindActionClass[];
@@ -157,7 +157,7 @@ void init_hclSimpleWindActionClass()
     hkClass_ctor(hclSimpleWindActionClass, "hclSimpleWindAction", hclActionClass, 80, 0, 0, 0, 0, hclSimpleWindAction_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0e560
+// @f4 0x142b0e560  Havok/cloth/cloth/classes/reflections/hclSimpleWindActionReflection.cpp:105
 namespace ns_init_hclSimpleWindActionTypeInfo {
 extern const void* hclSimpleWindActionTypeInfo;
 extern const void* hclSimpleWindActionTypeInfo_m_scopedName;

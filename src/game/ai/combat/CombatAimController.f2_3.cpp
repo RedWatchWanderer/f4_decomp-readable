@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x140ff4960
+// @f4 0x140ff4960  game/ai/combat/CombatAimController.cpp:1261
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

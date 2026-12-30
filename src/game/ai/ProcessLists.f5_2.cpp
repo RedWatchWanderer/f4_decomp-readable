@@ -42,7 +42,7 @@
 #include "enums/FALLOUT_BEHAVIORS.h"
 #include "enums/PLAYER_ACTION.h"
 
-// @f4 0x140f058c0
+// @f4 0x140f058c0  game/ai/ProcessLists.cpp:5582
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_DisableExcessDeadActors {
 #define BSSIMPLELIST_SPECIAL_MEMBERS
@@ -264,7 +264,7 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
 }   // namespace ns_ProcessLists_DisableExcessDeadActors
 #pragma pop_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
 
-// @f4 0x140f08160
+// @f4 0x140f08160  game/ai/ProcessLists.cpp:3395
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_GetActorRefInHigh_TESFaction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -565,7 +565,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetActorRef
 }   // namespace ns_ProcessLists_GetActorRefInHigh_TESFaction
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140f0eb90
+// @f4 0x140f0eb90  game/ai/ProcessLists.cpp:3637
 namespace ns_ProcessLists_DistanceListCompareFn {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -675,7 +675,7 @@ int ProcessLists::DistanceListCompareFn(const BSPointerHandle<Actor>& ahCompare1
 }
 }   // namespace ns_ProcessLists_DistanceListCompareFn
 
-// @f4 0x140f11a30
+// @f4 0x140f11a30  game/ai/ProcessLists.cpp:5735
 namespace ns_CommentOnPlayerAction {
 template <class T> class NiPointer {
 public:

@@ -12,7 +12,7 @@
 #include "types/PackageEventAction.h"
 #include "enums/PACK_EVENT_ACTION_TYPE.h"
 
-// @f4 0x140725120
+// @f4 0x140725120  shared/ai/PackageEventAction.cpp:55
 namespace ns_PackageEventAction_ctor {
 struct BGSTopicSubtypeUnion
 {
@@ -36,7 +36,7 @@ PackageEventAction* PackageEventAction_ctor(PackageEventAction* apThis)
 }
 }   // namespace ns_PackageEventAction_ctor
 
-// @f4 0x140725150
+// @f4 0x140725150  shared/ai/PackageEventAction.cpp:62
 namespace ns_PackageEventAction_dtor {
 
 
@@ -52,7 +52,7 @@ void PackageEventAction_dtor(PackageEventAction* apThis)
 }
 }   // namespace ns_PackageEventAction_dtor
 
-// @f4 0x140725180
+// @f4 0x140725180  shared/ai/PackageEventAction.cpp:72
 extern "C" void BGSTopicSubtypeUnion_GetTopicInfo(void* param_rcx, void* param_rdx, uint32_t param_r8, void* param_r9);
 
 void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
@@ -61,7 +61,7 @@ void PackageEventAction_GetTopicInfo(void* self, void* apSpeaker)
     BGSTopicSubtypeUnion_GetTopicInfo((uint8_t*)self + 0xC, apSpeaker, 0, &stack_buffer_r9);
 }
 
-// @f4 0x1407251b0
+// @f4 0x1407251b0  shared/ai/PackageEventAction.cpp:118
 namespace ns_PackageEventAction_Load {
 struct TESFile;
 struct TESIdleForm;
@@ -112,7 +112,7 @@ void PackageEventAction::Load(TESFile* apFile)
 }
 }   // namespace ns_PackageEventAction_Load
 
-// @f4 0x140725270
+// @f4 0x140725270  shared/ai/PackageEventAction.cpp:155
 namespace ns_PackageEventAction_InitItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -149,7 +149,7 @@ uint64_t PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
 }
 }   // namespace ns_PackageEventAction_InitItem
 
-// @f4 0x140725310
+// @f4 0x140725310  shared/ai/PackageEventAction.cpp:94
 uint64_t BGSTopicSubtypeUnion_Compare(uint64_t, uint64_t);
 
 bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
@@ -163,7 +163,7 @@ bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
     return static_cast<uint8_t>(callResult1) != 0;
 }
 
-// @f4 0x140725340
+// @f4 0x140725340  shared/ai/PackageEventAction.cpp:86
 namespace ns_PackageEventAction_Copy {
 struct Arg1;
 struct PackageEventAction;

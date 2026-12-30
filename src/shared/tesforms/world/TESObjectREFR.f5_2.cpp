@@ -13,7 +13,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSPrimitive.h"
 
-// @f4 0x1404070d0
+// @f4 0x1404070d0  shared/tesforms/world/TESObjectREFR.cpp:7517
 namespace ns_TESObjectREFR_InitHavokForAcousticSpace {
 extern __declspec(thread) unsigned etMemContextS; // thread memory context
 

@@ -8,7 +8,7 @@
 #include "shared/BSStorage.h"
 #include "BSIntrusiveRefCounted.h"
 
-// @f4 0x1412d45e0
+// @f4 0x1412d45e0  game/script/BGSGameScriptDelayFunctor.cpp:34
 namespace ns_GameScript_DelayFunctor_dtor {
 // The destructor of GameScript::DelayFunctor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -25,14 +25,14 @@ GameScript::DelayFunctor::~DelayFunctor()
 }
 }   // namespace ns_GameScript_DelayFunctor_dtor
 
-// @f4 0x1412d4600
+// @f4 0x1412d4600  game/script/BGSGameScriptDelayFunctor.cpp:40
 // Always false (a trivial override).
 bool GameScript_DelayFunctor_WantsRequeue()
 {
     return false;
 }
 
-// @f4 0x1412d4610
+// @f4 0x1412d4610  game/script/BGSGameScriptDelayFunctor.cpp:48
 namespace ns_GameScript_DelayFunctor_Save {
 struct StreamBuffer
 {
@@ -102,7 +102,7 @@ bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& arStorage)
 }
 }   // namespace ns_GameScript_DelayFunctor_Save
 
-// @f4 0x1412d4710
+// @f4 0x1412d4710  game/script/BGSGameScriptDelayFunctor.cpp:70
 namespace ns_GameScript_DelayFunctor_LoadAndCreate {
 namespace BSStorageDefs
 {
@@ -202,7 +202,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_DelayFunctor_LoadAndCreate
 
-// @f4 0x1412d4820
+// @f4 0x1412d4820  game/script/BGSGameScriptDelayFunctor.cpp:103
 namespace ns_GameScript_DelayFunctor_Load {
 class BSStorage
 {
@@ -236,7 +236,7 @@ bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t aScr
 }
 }   // namespace ns_GameScript_DelayFunctor_Load
 
-// @f4 0x1412d48a0
+// @f4 0x1412d48a0  game/script/BGSGameScriptDelayFunctor.cpp:115
 namespace ns_GameScript_DelayFunctorFactory_dtor {
 // The destructor of GameScript::DelayFunctorFactory: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -253,7 +253,7 @@ GameScript::DelayFunctorFactory::~DelayFunctorFactory()
 }
 }   // namespace ns_GameScript_DelayFunctorFactory_dtor
 
-// @f4 0x1412d48c0
+// @f4 0x1412d48c0  game/script/BGSGameScriptDelayFunctor.cpp:122
 namespace ns_GameScript_DelayFunctorFactory_GetFactory {
 extern "C" void* memset_2(void* dest, int value, size_t size);
 extern "C" char GameScript_bDelayFunctorFactoriesInitialized;
@@ -272,7 +272,7 @@ extern "C" void* GameScript_DelayFunctorFactory_GetFactory(int aeType)
 }
 }   // namespace ns_GameScript_DelayFunctorFactory_GetFactory
 
-// @f4 0x1412d4920
+// @f4 0x1412d4920  game/script/BGSGameScriptDelayFunctor.cpp:134
 namespace ns_GameScript_DelayFunctorFactory_RegisterFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" char GameScript_bDelayFunctorFactoriesInitialized;
@@ -290,7 +290,7 @@ extern "C" void GameScript_DelayFunctorFactory_RegisterFactory(int aeType, void*
 }
 }   // namespace ns_GameScript_DelayFunctorFactory_RegisterFactory
 
-// @f4 0x1412d4980
+// @f4 0x1412d4980  game/script/BGSGameScriptDelayFunctor.cpp:146
 extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 extern void* GameScript_pDelayFunctorFactoriesA[31];
 
@@ -306,7 +306,7 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
         GameScript_pDelayFunctorFactoriesA[index] = 0;
 }
 
-// @f4 0x1412d49d0
+// @f4 0x1412d49d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -389,7 +389,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctorFactory* object, unsigned
 }
 }   // namespace ns_GameScript_DelayFunctorFactory_scalar_deleting_dtor
 
-// @f4 0x1412d4af0
+// @f4 0x1412d4af0  game/script/BGSGameScriptDelayFunctor.cpp:23
 namespace ns_GameScript_InitializeFactories {
 void memset_2(char*, uint32_t, uint32_t);
 extern char GameScript_pDelayFunctorFactoriesA[];
@@ -406,7 +406,7 @@ void GameScript_InitializeFactories()
 }
 }   // namespace ns_GameScript_InitializeFactories
 
-// @f4 0x142ad24e0
+// @f4 0x142ad24e0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptDelayFunctor;
@@ -422,7 +422,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor
 
-// @f4 0x142ad2510
+// @f4 0x142ad2510  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptDelayFunctor[];
@@ -437,7 +437,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor
 
-// @f4 0x142ad2540
+// @f4 0x142ad2540  bsscript/bsscriptconstants.h:45
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -451,7 +451,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor()
     return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor);
 }
 
-// @f4 0x142ad2570
+// @f4 0x142ad2570  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptDelayFunctor;
@@ -467,7 +467,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor
 
-// @f4 0x142ad25a0
+// @f4 0x142ad25a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor[];

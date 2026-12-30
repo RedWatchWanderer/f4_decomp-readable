@@ -25,7 +25,7 @@
 #include "types/NiNode.h"
 #include "types/AnimationStreamSaveGame.h"
 
-// @f4 0x140430d30
+// @f4 0x140430d30  shared/tesforms/world/TESObjectREFR_Animation.cpp:182
 namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder {
 class NiAVObject;
 class NiNode;
@@ -188,7 +188,7 @@ bool TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest)
 }
 }   // namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder
 
-// @f4 0x140431240
+// @f4 0x140431240  shared/tesforms/world/TESObjectREFR_Animation.cpp:612
 namespace ns_TESObjectREFR_EventSuccessfullyProcessed {
 
 
@@ -275,7 +275,7 @@ void TESObjectREFR::EventSuccessfullyProcessed() {
 }
 }   // namespace ns_TESObjectREFR_EventSuccessfullyProcessed
 
-// @f4 0x140431690
+// @f4 0x140431690  shared/tesforms/world/TESObjectREFR_Animation.cpp:534
 namespace ns_TESObjectREFR_IsAnimationGraphInactive {
 
 
@@ -373,7 +373,7 @@ bool TESObjectREFR::IsAnimationGraphInactive()
 }
 }   // namespace ns_TESObjectREFR_IsAnimationGraphInactive
 
-// @f4 0x140431a60
+// @f4 0x140431a60  shared/tesforms/world/TESObjectREFR_Animation.cpp:516
 namespace ns_TESObjectREFR_UpdateAnimation_GraphManager {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -647,7 +647,7 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float afDelta)
 }
 }   // namespace ns_TESObjectREFR_UpdateAnimation_GraphManager
 
-// @f4 0x140432ab0
+// @f4 0x140432ab0  bsanimation/BSAnimationGraphManager.h:170
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007 {
 // src: PC_PDB_2019 0x140432ab0
 
@@ -766,7 +766,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(const ReleaseGraphFunctor& a
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007
 
-// @f4 0x140432bf0
+// @f4 0x140432bf0  shared/misc/BipedAnim.h:189
 namespace ns_BipedAnim_ForEachBipedObject_LoadBipedObjectsFunctor {
 class BSAnimationGraphManager {
 public:
@@ -846,7 +846,7 @@ void BipedAnim::ForEachBipedObject<LoadBipedObjectsFunctor>(const LoadBipedObjec
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_LoadBipedObjectsFunctor
 
-// @f4 0x140432c70
+// @f4 0x140432c70  shared/misc/BipedAnim.h:189
 namespace ns_BipedAnim_ForEachBipedObject_SaveBipedObjectsFunctor {
 // src: PC_PDB_2019 0x140432c70
 
@@ -920,7 +920,7 @@ void BipedAnim::ForEachBipedObject<SaveBipedObjectsFunctor>(const SaveBipedObjec
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_SaveBipedObjectsFunctor
 
-// @f4 0x140433ab0
+// @f4 0x140433ab0  shared/extradata/ExtraDataList.h:1482
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
 void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
@@ -955,7 +955,7 @@ void Object::ExtraDataList_RemoveAnimationGraphManager()
     BaseExtraList_RemoveExtra_uchar(list, 0x10);
 }
 
-// @f4 0x1429ce110
+// @f4 0x1429ce110  shared/tesforms/world/TESObjectREFR_Animation.cpp:79
 namespace ns_init_bFileControllerOnRoot {
 // src: PC_PDB_2019 0x1429ce110: bFileControllerOnRoot. One definition, two functions: its dynamic initializer 0x1429ce110 and its atexit
 // destructor 0x142b6a400.

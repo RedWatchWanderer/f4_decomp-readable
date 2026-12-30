@@ -5,7 +5,7 @@
 #include "NiPointer_NiTexture.h"
 #include "types/EffectItem.h"
 
-// @f4 0x1412c1530
+// @f4 0x1412c1530  game/interface/UIUtils.cpp:1152
 class MagicItem;
 namespace EffectArchetypes
 {

@@ -7,7 +7,7 @@
 #include "shared/TableType.h"
 #include "shared/ScaleformHeap.h"
 
-// @f4 0x1422dd480
+// @f4 0x1422dd480  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
 struct TaggedStringData
 {
@@ -61,7 +61,7 @@ void Scaleform_HashSetBase_Add_FontHandle(void* self, void* pmemAddr, LookupCont
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_FontHandle
 
-// @f4 0x1422dd530
+// @f4 0x1422dd530  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_FontManager_NodePtr {
 struct TaggedStringData
 {
@@ -115,7 +115,7 @@ void Scaleform_HashSetBase_Add_FontManager_NodePtr(void* self, void* pmemAddr, N
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_FontManager_NodePtr
 
-// @f4 0x1422dd730
+// @f4 0x1422dd730  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_FontHandle {
 struct NodePtr
 {
@@ -138,7 +138,7 @@ NodePtr* Scaleform_HashSetBase_Get_FontHandle(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_FontHandle
 
-// @f4 0x1422dd760
+// @f4 0x1422dd760  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_FontKey {
 struct NodePtr
 {
@@ -161,7 +161,7 @@ NodePtr* Scaleform_HashSetBase_Get_FontKey(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_FontKey
 
-// @f4 0x1422dd7a0
+// @f4 0x1422dd7a0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_FontManager {
 namespace Scaleform {
 
@@ -381,7 +381,7 @@ void TargetHashSet::RemoveAlt<Scaleform::GFx::FontHandle* >(Scaleform::GFx::Font
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_FontManager
 
-// @f4 0x1422dd920
+// @f4 0x1422dd920  Scaleform/kernel/sf_hash.h:567
 namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_FontManager {
 namespace Scaleform {
 
@@ -602,7 +602,7 @@ void TargetHashSet::Iterator::RemoveAlt<NodeT >(const NodeT& key)
 }
 }   // namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_FontManager
 
-// @f4 0x1422ddaa0
+// @f4 0x1422ddaa0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle {
 // src: PC_PDB_2019 0x1422ddaa0
 
@@ -726,7 +726,7 @@ void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(Scal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle
 
-// @f4 0x1422ddc20
+// @f4 0x1422ddc20  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_HashsetCachedEntry {
 namespace Scaleform {
 
@@ -938,7 +938,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_HashsetCachedEntry
 
-// @f4 0x1422ddd60
+// @f4 0x1422ddd60  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_FontHandle {
 struct Font;
 
@@ -1010,7 +1010,7 @@ uint64_t Scaleform_HashSetBase_findIndex_FontHandle(Table* table, FontHandle** k
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_FontHandle
 
-// @f4 0x1422dde20
+// @f4 0x1422dde20  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_FontKey {
 struct HashContext {
     void* table;
@@ -1044,7 +1044,7 @@ uint64_t Scaleform_HashSetBase_findIndex_FontKey(HashContext* context, FontKey* 
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_FontKey
 
-// @f4 0x1422ddea0
+// @f4 0x1422ddea0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_FontManager_NodePtr {
 // src: PC_PDB_2019 0x1422ddea0
 
@@ -1186,7 +1186,7 @@ __int64 Scaleform_HashSetBase_findIndexCore_FontManager_NodePtr(const Scaleform:
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontManager_NodePtr
 
-// @f4 0x1422ddfd0
+// @f4 0x1422ddfd0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_FontKey {
 // src: PC_PDB_2019 0x1422ddfd0
 
@@ -1276,7 +1276,7 @@ __int64 Scaleform_HashSetBase_findIndexCore_FontKey(HashSet* self, const FontKey
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontKey
 
-// @f4 0x1422de250
+// @f4 0x1422de250  Scaleform/gfx/GFx_FontManager.h:63
 namespace ns_Scaleform_GFx_FontHandle_ctor_GFx_FontManager {
 struct FontHandle;
 struct Object2;
@@ -1311,7 +1311,7 @@ void* Scaleform_GFx_FontHandle_ctor_GFx_FontManager(FontHandle* apArg1, Object2*
 }
 }   // namespace ns_Scaleform_GFx_FontHandle_ctor_GFx_FontManager
 
-// @f4 0x1422de2a0
+// @f4 0x1422de2a0  Scaleform/render/text/text_fontmanager.h:81
 namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager {
 // rewrite: vol (insights L0646)
 
@@ -1345,7 +1345,7 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(uint8_t* self, ui
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager
 
-// @f4 0x1422de3d0
+// @f4 0x1422de3d0  Scaleform/gfx/GFx_FontManager.cpp:98
 namespace ns_Scaleform_GFx_FontManager_ctor_ResourceWeakLib {
 // src: PC_PDB_2019 0x1422de3d0
 // Scaleform::GFx::FontManager::FontManager(ResourceWeakLib* pweakLib, FontManagerStates* pstate)
@@ -1486,7 +1486,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_FontManager_ctor_ResourceWeakLib
 
-// @f4 0x1422de4d0
+// @f4 0x1422de4d0  Scaleform/gfx/GFx_Loader.h:918
 namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor_GFx_FontManager {
 struct MapEntry;
 
@@ -1667,7 +1667,7 @@ void Scaleform_ArrayData_dtor_Ptr_MovieDataDef(PointerArray* array)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MovieDataDef_AllocatorGH
 
-// @f4 0x1422de6b0
+// @f4 0x1422de6b0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_MovieDataDef_AllocatorGH {
 void Scaleform_GFx_Resource_Release(void* element);
 
@@ -1713,7 +1713,7 @@ void Scaleform_ArrayDataBase_dtor_MovieDataDef_AllocatorGH(PointerArray* array)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MovieDataDef_AllocatorGH
 
-// @f4 0x1422de720
+// @f4 0x1422de720  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_FontManager {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
@@ -1752,7 +1752,7 @@ void Scaleform_HashSet_dtor_FontManager(LocalHashSet* p)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_FontManager
 
-// @f4 0x1422de790
+// @f4 0x1422de790  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_FontManager {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1822,7 +1822,7 @@ HashSetBase<GFx::FontManager::NodePtr, GFx::FontManager::NodePtrHashOp, GFx::Fon
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_FontManager
 
-// @f4 0x1422de7f0
+// @f4 0x1422de7f0  Scaleform/kernel/sf_hash.h:976
 namespace ns_Scaleform_HashSetLH_dtor_GFx {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1906,7 +1906,7 @@ HashSetLH<GFx::FontManager::NodePtr, GFx::FontManager::NodePtrHashOp, GFx::FontM
 }
 }   // namespace ns_Scaleform_HashSetLH_dtor_GFx
 
-// @f4 0x1422de870
+// @f4 0x1422de870  Scaleform/gfx/GFx_FontManager.cpp:114
 namespace ns_Scaleform_GFx_FontManager_dtor {
 // src: PC_PDB_2019 0x1422de870
 
@@ -2098,7 +2098,7 @@ void Scaleform_GFx_MovieDefImpl_SearchInfo_dtor(SearchInfo* owner)
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_SearchInfo_dtor
 
-// @f4 0x1422de9f0
+// @f4 0x1422de9f0  Scaleform/kernel/SF_RefCount.h:223
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_75_operator_new {
 struct MemoryHeap;
 
@@ -2131,7 +2131,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_75_operator_new(void*
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_75_operator_new
 
-// @f4 0x1422dea20
+// @f4 0x1422dea20  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontHandle_operator_assign_GFx_FontManager {
 struct Object;
 
@@ -2158,7 +2158,7 @@ void* Scaleform_Ptr_Scaleform_GFx_FontHandle_operator_assign(Object* apArg1, voi
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontHandle_operator_assign_GFx_FontManager
 
-// @f4 0x1422dea60
+// @f4 0x1422dea60  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_FontManager {
 struct Object;
 
@@ -2185,7 +2185,7 @@ void* Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_FontManager(Object
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontLib_operator_assign_GFx_FontManager
 
-// @f4 0x1422deaa0
+// @f4 0x1422deaa0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontMap_operator_assign {
 struct Object;
 
@@ -2212,7 +2212,7 @@ void* Scaleform_Ptr_Scaleform_GFx_FontMap_operator_assign(Object* apArg1, void* 
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontMap_operator_assign
 
-// @f4 0x1422deae0
+// @f4 0x1422deae0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontProvider_operator_assign {
 struct Object;
 
@@ -2239,7 +2239,7 @@ void* Scaleform_Ptr_Scaleform_GFx_FontProvider_operator_assign(Object* apArg1, v
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontProvider_operator_assign
 
-// @f4 0x1422deb20
+// @f4 0x1422deb20  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Translator_operator_assign {
 struct Object;
 
@@ -2266,7 +2266,7 @@ void* Scaleform_Ptr_Scaleform_GFx_Translator_operator_assign(Object* apArg1, voi
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Translator_operator_assign
 
-// @f4 0x1422dec00
+// @f4 0x1422dec00  Scaleform/gfx/GFx_FontManager.h:135
 namespace ns_Scaleform_GFx_FontManager_NodePtr_operator_eq {
 namespace Scaleform {
     // src: PC_PDB_2019 (class name). The data pointer's low two bits are flags.
@@ -2345,7 +2345,7 @@ bool Scaleform::GFx::FontManager::NodePtr::operator==(const NodePtr& other) cons
 }
 }   // namespace ns_Scaleform_GFx_FontManager_NodePtr_operator_eq
 
-// @f4 0x1422decc0
+// @f4 0x1422decc0  Scaleform/gfx/GFx_FontManager.h:149
 namespace ns_Scaleform_GFx_FontManager_NodePtr_operator_eq_FontKey {
 // src: PC_PDB_2019 0x1422decc0
 namespace Scaleform {
@@ -2417,7 +2417,7 @@ bool FontManager::NodePtr::operator==(const FontKey& key) const
 }
 }   // namespace ns_Scaleform_GFx_FontManager_NodePtr_operator_eq_FontKey
 
-// @f4 0x1422def70
+// @f4 0x1422def70  Scaleform/gfx/GFx_FontManager.h:173
 namespace ns_Scaleform_GFx_FontManager_NodePtrHashOp_operator_call_FontKey {
 struct HashInput
 {
@@ -2436,7 +2436,7 @@ uint64_t Scaleform_GFx_FontManager_NodePtrHashOp_operator_call(void* unused, Has
 }
 }   // namespace ns_Scaleform_GFx_FontManager_NodePtrHashOp_operator_call_FontKey
 
-// @f4 0x1422defb0
+// @f4 0x1422defb0  Scaleform/gfx/GFx_FontManager.h:159
 namespace ns_Scaleform_GFx_FontManager_NodePtrHashOp_operator_call_NodePtr {
 namespace Scaleform
 {
@@ -2518,7 +2518,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontManager_NodePtrHashOp_operator_call_NodePtr
 
-// @f4 0x1422df030
+// @f4 0x1422df030  Scaleform/gfx/GFx_FontManager.h:166
 namespace ns_Scaleform_GFx_FontManager_NodePtrHashOp_operator_call_FontHandle {
 namespace Scaleform {
 
@@ -2726,7 +2726,7 @@ void* Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor(FontManagerBase
 }
 }   // namespace ns_Scaleform_Render_Text_FontManagerBase_scalar_deleting_dtor
 
-// @f4 0x1422df1c0
+// @f4 0x1422df1c0  Scaleform/gfx/GFx_FontManager.cpp:290
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2760,7 +2760,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t psearchInfo,uint64_t st
   return;
 }
 
-// @f4 0x1422df2c0
+// @f4 0x1422df2c0  Scaleform/gfx/GFx_FontManager.cpp:249
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2788,7 +2788,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t psearchInfo,uint64_t 
   return;
 }
 
-// @f4 0x1422df370
+// @f4 0x1422df370  Scaleform/gfx/GFx_FontManager.cpp:273
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2825,7 +2825,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t psearchInfo,uint64_t 
   return;
 }
 
-// @f4 0x1422df4a0
+// @f4 0x1422df4a0  Scaleform/gfx/GFx_FontManager.cpp:260
 extern uint8_t str_empty[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_StringBuffer_ctor_SF_String_2(uint64_t, uint64_t);
@@ -2858,7 +2858,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(int64_t psearchInfo,uint64_t 
   return;
 }
 
-// @f4 0x1422dff50
+// @f4 0x1422dff50  Scaleform/gfx/GFx_FontManager.h:110
 namespace ns_Scaleform_GFx_FontManager_FontKey_CalcHashCode {
 namespace Scaleform {
 
@@ -2897,7 +2897,7 @@ UPInt FontManager::FontKey::CalcHashCode(const char* pname, UPInt namelen, unsig
 }
 }   // namespace ns_Scaleform_GFx_FontManager_FontKey_CalcHashCode
 
-// @f4 0x1422dff80
+// @f4 0x1422dff80  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_FontManager {
 struct Data
 {
@@ -2928,7 +2928,7 @@ void Scaleform_HashSetBase_CheckExpand_FontManager(Container* object, void* pmem
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontManager
 
-// @f4 0x1422dffd0
+// @f4 0x1422dffd0  Scaleform/gfx/GFx_FontManager.cpp:56
 namespace ns_Scaleform_GFx_FontManagerStates_CheckStateChange {
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
@@ -3010,7 +3010,7 @@ unsigned char FontManagerStates::CheckStateChange(FontLib* pfontLib, FontMap* pf
 }
 }   // namespace ns_Scaleform_GFx_FontManagerStates_CheckStateChange
 
-// @f4 0x1422e00c0
+// @f4 0x1422e00c0  Scaleform/gfx/GFx_FontManager.cpp:773
 namespace ns_Scaleform_GFx_FontManager_CleanCache {
 // src: PC_PDB_2019 0x1422e00c0
 
@@ -3151,7 +3151,7 @@ void FontManager::CleanCache()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontManager_CleanCache
 
-// @f4 0x1422e0290
+// @f4 0x1422e0290  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_FontManager {
 // src: PC_PDB_2019 0x1422e0290 (Scaleform/GFx/GFx_FontManager.cpp)
 
@@ -3275,7 +3275,7 @@ template class HashSetBase<GFx::FontManager::NodePtr, GFx::FontManager::NodePtrH
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_FontManager
 
-// @f4 0x1422e0700
+// @f4 0x1422e0700  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_Ptr_MovieDataDef {
 namespace Scaleform {
 
@@ -3317,7 +3317,7 @@ void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>>::De
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_Ptr_MovieDataDef
 
-// @f4 0x1422e16d0
+// @f4 0x1422e16d0  Scaleform/gfx/GFx_FontManager.cpp:141
 namespace ns_Scaleform_GFx_FontFlagsToString {
 extern char* StrFlags;
 extern char* StrFlags_1;
@@ -3360,7 +3360,7 @@ const char* FontFlagsToString(unsigned int matchFontFlags)
 }}
 }   // namespace ns_Scaleform_GFx_FontFlagsToString
 
-// @f4 0x1422e1740
+// @f4 0x1422e1740  Scaleform/kernel/sf_hash.h:172
 namespace ns_Scaleform_HashsetCachedEntry_Free_FontManager {
 struct Object;
 
@@ -3376,7 +3376,7 @@ void Scaleform_HashsetCachedEntry_Free_FontManager(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_Free_FontManager
 
-// @f4 0x1422e1750
+// @f4 0x1422e1750  Scaleform/kernel/sf_hash.h:162
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -3397,7 +3397,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_Get
     return form;
 }
 
-// @f4 0x1422e1760
+// @f4 0x1422e1760  Scaleform/gfx/GFx_FontManager.cpp:767
 extern void Scaleform_RefCountImpl_AddRef(uint64_t);
 
 uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
@@ -3406,7 +3406,7 @@ uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
   return *(uint64_t *)(self + 0x48);
 }
 
-// @f4 0x1422e1890
+// @f4 0x1422e1890  Scaleform/gfx/GFx_FontManager.cpp:25
 namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef {
 struct FontManagerStates;
 struct StateBag;
@@ -3469,7 +3469,7 @@ void* Scaleform_GFx_FontManagerStates_GetStateAddRef(FontManagerStates* apArg1, 
 }
 }   // namespace ns_Scaleform_GFx_FontManagerStates_GetStateAddRef
 
-// @f4 0x1422e19a0
+// @f4 0x1422e19a0  Scaleform/gfx/GFx_FontManager.cpp:121
 extern void Scaleform_HashSetBase_RemoveAlt_FontManager(uint64_t, uint64_t);
 
 void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
@@ -3481,7 +3481,7 @@ void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
   return;
 }
 
-// @f4 0x1422e19d0
+// @f4 0x1422e19d0  Scaleform/kernel/SF_Std.h:156
 void strncpy_s_2(void*);
 
 void* Scaleform_SFstrncpy(void* apArg1)
@@ -3490,7 +3490,7 @@ void* Scaleform_SFstrncpy(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1422e1a00
+// @f4 0x1422e1a00  Scaleform/gfx/GFx_FontManager.cpp:747
 namespace ns_Scaleform_GFx_FontManager_SetIMECandidateFont {
 struct FontManager;
 
@@ -3518,7 +3518,7 @@ void FontManager::SetIMECandidateFont(void* pfont)
 }
 }   // namespace ns_Scaleform_GFx_FontManager_SetIMECandidateFont
 
-// @f4 0x1422e1bc0
+// @f4 0x1422e1bc0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontManager {
 // src: PC_PDB_2019 0x1422e1bc0
 
@@ -3744,7 +3744,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontManager
 
-// @f4 0x142b241c0
+// @f4 0x142b241c0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

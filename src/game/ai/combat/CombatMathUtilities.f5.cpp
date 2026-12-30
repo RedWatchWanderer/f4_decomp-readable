@@ -7,7 +7,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x140959300
+// @f4 0x140959300  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Capsule>: GJK intersection test.
@@ -235,7 +235,7 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Capsule &arShape2
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409603d0
+// @f4 0x1409603d0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<Capsule>,Point>: GJK intersection test of a swept capsule and a point.
@@ -435,7 +435,7 @@ bool CheckIntersection(const SweptShape<Capsule> &arShape1, const Point &arShape
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140970da0
+// @f4 0x140970da0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_2 {
 // CombatMathUtilities::CheckIntersection<Capsule,Capsule>: GJK intersection test of two capsules.

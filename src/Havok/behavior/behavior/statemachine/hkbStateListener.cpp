@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkbStateListener.h"
 
-// @f4 0x1418bc6f0
+// @f4 0x1418bc6f0  Havok/behavior/behavior/statemachine/hkbStateListener.cpp:13
 
 // The base listener cannot be copied.
 // src: PC_PDB_2019 0x1418bc6f0

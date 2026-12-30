@@ -14,7 +14,7 @@
 #include "types/NiNode.h"
 #include "types/BSValueNode.h"
 
-// @f4 0x141cd5970
+// @f4 0x141cd5970  bsmain/BSParticleSystemManager.cpp:781
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSParticleSystemManager_CreateClone {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -81,7 +81,7 @@ NiObject* BSParticleSystemManager::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_BSParticleSystemManager_CreateClone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141cd6460
+// @f4 0x141cd6460  bsmain/BSParticleSystemManager.cpp:758
 namespace ns_BSParticleSystemManager_MakeMasterParticleSystem {
 class NiAVObject
 {

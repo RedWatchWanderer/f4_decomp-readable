@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x142008b00
+// @f4 0x142008b00  Havok/behavior/custom/BSCustomUtils.cpp:20
 namespace ns_BSCustomUtils_CalcTimeDeltaAdjustedGain {
 // float BSCustomUtils::CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep)
 // src: PC_PDB_2019 0x142008b00
@@ -27,7 +27,7 @@ float CalcTimeDeltaAdjustedGain(float aGain, float aTimeStep)
 }
 }   // namespace ns_BSCustomUtils_CalcTimeDeltaAdjustedGain
 
-// @f4 0x142008b50
+// @f4 0x142008b50  Havok/behavior/custom/BSCustomUtils.cpp:31
 struct Object;
 
 struct Object
@@ -60,7 +60,7 @@ void BSCustomUtils_Wrap(Object* apArg1, float apArg2, float apArg3)
     }
 }
 
-// @f4 0x142008c40
+// @f4 0x142008c40  Havok/behavior/custom/BSCustomUtils.cpp:64
 namespace ns_BSCustomUtils_ComputeYawOffsetBetweenVectors {
 
 namespace BSCustomUtils
@@ -79,7 +79,7 @@ float BSCustomUtils::ComputeYawOffsetBetweenVectors(const hkVector4f& arVectorFr
 }
 }   // namespace ns_BSCustomUtils_ComputeYawOffsetBetweenVectors
 
-// @f4 0x142008cb0
+// @f4 0x142008cb0  Havok/behavior/custom/BSCustomUtils.cpp:82
 namespace ns_BSCustomUtils_ComputePitchOffsetBetweenVectors {
 extern "C" float atan2f(float y, float x);
 // src: PC_PDB_2019 0x142008cb0

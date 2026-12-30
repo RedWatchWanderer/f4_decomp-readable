@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1424fb140
+// @f4 0x1424fb140  bspathfinding/BSNavmeshObstacleData.cpp:82
 // The live count that NiRefObject's destructor drops.
 extern "C" long NiRefObject_ms_uiObjects;
 

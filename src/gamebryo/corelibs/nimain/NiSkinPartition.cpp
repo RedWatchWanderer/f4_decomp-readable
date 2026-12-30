@@ -13,7 +13,7 @@
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bca800
+// @f4 0x141bca800  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2526
 void NiObject_LinkObject();
 
 void NiSkinPartition_LinkObject(void)
@@ -22,7 +22,7 @@ void NiSkinPartition_LinkObject(void)
     return;
 }
 
-// @f4 0x141bca810
+// @f4 0x141bca810  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2531
 void NiObject_RegisterStreamables();
 
 void NiSkinPartition_RegisterStreamables(void)
@@ -31,7 +31,7 @@ void NiSkinPartition_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bca820
+// @f4 0x141bca820  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2536
 namespace ns_NiSkinPartition_SaveBinary {
 // src: PC_PDB_2019 0x141bca820
 
@@ -130,7 +130,7 @@ void NiSkinPartition::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiSkinPartition_SaveBinary
 
-// @f4 0x141bca970
+// @f4 0x141bca970  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2568
 namespace ns_NiSkinPartition_IsEqual {
 // NiSkinPartition equality: the base NiObject comparison, the partition count, then every
 // partition's scalars, bones, vertex map, weights, triangles or strips, and bone palette.
@@ -243,7 +243,7 @@ bool NiSkinPartition::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiSkinPartition_IsEqual
 
-// @f4 0x141bcac50
+// @f4 0x141bcac50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:458
 namespace ns_NiSkinPartition_Partition_dtor {
 struct Partition;
 struct BSGeometrySegmentData;
@@ -319,7 +319,7 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
 }
 }   // namespace ns_NiSkinPartition_Partition_dtor
 
-// @f4 0x141bcb3f0
+// @f4 0x141bcb3f0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:932
 namespace ns_NiSkinPartition_Partition_SaveBinary {
 struct NiBinaryStream {
     struct Methods {
@@ -442,7 +442,7 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
 }
 }   // namespace ns_NiSkinPartition_Partition_SaveBinary
 
-// @f4 0x141bcb760
+// @f4 0x141bcb760  gamebryo/corelibs/nimain/NiSkinPartition.cpp:1010
 namespace ns_NiSkinPartition_Partition_IsEqual {
 class BSGeometrySegmentData;
 
@@ -521,7 +521,7 @@ bool NiSkinPartition::Partition::IsEqual(Partition const& kPartition)
 }
 }   // namespace ns_NiSkinPartition_Partition_IsEqual
 
-// @f4 0x141bcb8e0
+// @f4 0x141bcb8e0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:477
 namespace ns_NiSkinPartition_Partition_PostPrecache {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
@@ -550,7 +550,7 @@ extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, bool bKe
 }
 }   // namespace ns_NiSkinPartition_Partition_PostPrecache
 
-// @f4 0x141bcb950
+// @f4 0x141bcb950  gamebryo/corelibs/nimain/NiSkinPartition.cpp:803
 namespace ns_NiSkinPartition_Partition_GetStripLengthSum {
 // src: PC_PDB_2019 0x141bcb950
 // Gamebryo/CoreLibs/NiMain/NiSkinPartition.cpp
@@ -591,7 +591,7 @@ unsigned int NiSkinPartition::Partition::GetStripLengthSum() const
 }
 }   // namespace ns_NiSkinPartition_Partition_GetStripLengthSum
 
-// @f4 0x141bcba30
+// @f4 0x141bcba30  gamebryo/corelibs/nimain/NiSkinPartition.cpp:1118
 namespace ns_NiSkinPartition_ctor {
 struct NiSkinPartition
 {
@@ -616,12 +616,12 @@ NiSkinPartition* NiSkinPartition_ctor(NiSkinPartition* apThis)
 }
 }   // namespace ns_NiSkinPartition_ctor
 
-// @f4 0x141bcba70
+// @f4 0x141bcba70  gamebryo/corelibs/nimain/NiSkinPartition.cpp:1129
 namespace ns_NiSkinPartition_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* keys;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=keys;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(header,false);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
 }   // namespace ns_NiSkinPartition_dtor
 
-// @f4 0x141bcbb20
+// @f4 0x141bcbb20  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2067
 namespace ns_NiSkinPartition_ReplacePartitions {
 // The game's shared allocator state and scrap heap.  src: modding community
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -670,7 +670,7 @@ void NiSkinPartition::ReplacePartitions(Partition* pkPartitions, unsigned int ui
 }
 }   // namespace ns_NiSkinPartition_ReplacePartitions
 
-// @f4 0x141bcbc30
+// @f4 0x141bcbc30  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2620
 namespace ns_NiSkinPartition_GetLevelActive {
 
 namespace BSGraphics { class TriShape; }
@@ -713,7 +713,7 @@ bool NiSkinPartition::GetLevelActive(unsigned int auiSingleLevelLOD, unsigned in
 }
 }   // namespace ns_NiSkinPartition_GetLevelActive
 
-// @f4 0x141bcbc90
+// @f4 0x141bcbc90  gamebryo/corelibs/nimain/NiSkinPartition.cpp:232
 struct SortedIndexArray {
     const uint16_t* entries;
     uint32_t capacity;
@@ -737,7 +737,7 @@ bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& 
     return true;
 }
 
-// @f4 0x141bcbd30
+// @f4 0x141bcbd30  gamebryo/corelibs/nimain/NiSkinPartition.cpp:259
 namespace ns_NiSkinPartition_BoneSet_MergedSize {
 // src: PC_PDB_2019 0x141bcbd30
 template <class T>
@@ -803,7 +803,7 @@ unsigned int NiSkinPartition::BoneSet::MergedSize(const BoneSet& kThat) const
 }
 }   // namespace ns_NiSkinPartition_BoneSet_MergedSize
 
-// @f4 0x141bcbde0
+// @f4 0x141bcbde0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:274
 namespace ns_NiSkinPartition_BoneSet_Merge {
 void* NiMalloc(size_t size);
 void NiFree(void* memory);
@@ -860,7 +860,7 @@ void NiSkinPartition::BoneSet::Merge(const BoneSet& kThat)
 }
 }   // namespace ns_NiSkinPartition_BoneSet_Merge
 
-// @f4 0x141bcbf00
+// @f4 0x141bcbf00  gamebryo/corelibs/nimain/NiSkinPartition.cpp:298
 namespace ns_NiSkinPartition_BoneSet_ContainsTriangle {
 // The compare function handed to bsearch.  src: reasoned name
 extern "C" char NiSkinPartition_BoneSet_CompareBones[];
@@ -916,7 +916,7 @@ bool BoneSet::ContainsTriangle(const uint16_t* pusTriangle, const VertexInteract
 }
 }   // namespace ns_NiSkinPartition_BoneSet_ContainsTriangle
 
-// @f4 0x141bcbfd0
+// @f4 0x141bcbfd0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:313
 namespace ns_NiSkinPartition_BoneSet_ContainsVertex {
 int __cdecl NiSkinPartition_BoneSet_CompareBones(const void* a, const void* b);
 
@@ -960,7 +960,7 @@ bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions*
 }
 }   // namespace ns_NiSkinPartition_BoneSet_ContainsVertex
 
-// @f4 0x141bcc080
+// @f4 0x141bcc080  gamebryo/corelibs/nimain/NiSkinPartition.cpp:343
 namespace ns_NiSkinPartition_BoneSet_CompareBones {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -988,7 +988,7 @@ int NiSkinPartition_BoneSet_CompareBones(Object* pv0, Object2* pv1)
 }
 }   // namespace ns_NiSkinPartition_BoneSet_CompareBones
 
-// @f4 0x141bcc150
+// @f4 0x141bcc150  gamebryo/corelibs/nimain/NiSkinPartition.cpp:132
 struct WeightEntry {
     uint8_t unk00[4];
     float weight;
@@ -1013,7 +1013,7 @@ void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
         list->entries[j].weight *= scale;
 }
 
-// @f4 0x141bcc3b0
+// @f4 0x141bcc3b0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:423
 struct TriangleSet
 {
     uint16_t* m_pBase;
@@ -1041,7 +1041,7 @@ void TriangleSet::AddTriangles(uint32_t value, const uint32_t* values, uint32_t 
     }
 }
 
-// @f4 0x141bcc450
+// @f4 0x141bcc450  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_unsigned_char_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1097,7 +1097,7 @@ void NiStreamLoadBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t cou
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_uint
 
-// @f4 0x141bcc480
+// @f4 0x141bcc480  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_unsigned_char_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1230,7 +1230,7 @@ Object* NiSkinPartition_scalar_deleting_dtor(Object* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x141bcc610
+// @f4 0x141bcc610  gamebryo/corelibs/nimain/nitset.inl:73
 struct U16Array
 {
     uint16_t* data;
@@ -1252,7 +1252,7 @@ void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Add(U16Array* self,
     ++self->size;
 }
 
-// @f4 0x141bcc6f0
+// @f4 0x141bcc6f0  gamebryo/corelibs/nimain/NiSkinPartition.h:45
 namespace ns_NiSkinPartition_GetRTTI {
 extern const NiRTTI NiSkinPartition_ms_RTTI;
 
@@ -1268,7 +1268,7 @@ const NiRTTI* NiSkinPartition::GetRTTI() const
 }
 }   // namespace ns_NiSkinPartition_GetRTTI
 
-// @f4 0x141bcc700
+// @f4 0x141bcc700  gamebryo/corelibs/nimain/nitset.inl:43
 namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_GetSize {
 struct Object
 {
@@ -1283,7 +1283,7 @@ uint32_t NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_GetSize(const O
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_GetSize
 
-// @f4 0x141bcc710
+// @f4 0x141bcc710  gamebryo/corelibs/nimain/nitset.inl:43
 struct UnknownRecord
 {
     int unk00;
@@ -1296,7 +1296,7 @@ int NiTSet_GetSize_NiSkinPartition(const UnknownRecord* record)
     return record->unk0c;
 }
 
-// @f4 0x141bcc720
+// @f4 0x141bcc720  gamebryo/corelibs/nimain/nitset.inl:127
 struct PtrArray
 {
     void** data;
@@ -1318,7 +1318,7 @@ void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t index)
     --array->size;
 }
 
-// @f4 0x141bcc760
+// @f4 0x141bcc760  gamebryo/corelibs/nimain/NiSkinPartition.h:89
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1339,7 +1339,7 @@ unsigned int NiSkinPartition_Partition_QGlobalVB(UnkObject* self) {
     return self->unk53;
 }
 
-// @f4 0x141bcc770
+// @f4 0x141bcc770  gamebryo/corelibs/nimain/nitset.inl:192
 namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc {
 extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -1377,7 +1377,7 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc
 
-// @f4 0x142aefbd0
+// @f4 0x142aefbd0  gamebryo/corelibs/nimain/NiSkinPartition.cpp:38
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSkinPartition_ms_RTTI;

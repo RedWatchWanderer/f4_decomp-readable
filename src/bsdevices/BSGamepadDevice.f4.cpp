@@ -3,26 +3,26 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142aed7d0
+// @f4 0x142aed7d0  bsdevices/BSGamepadDevice.cpp:33
 namespace ns_init_fLThumbDeadzoneMax_G {
 // src: PC_PDB_2019 0x142aed7d0: fLThumbDeadzoneMax_G. One definition, two functions: its dynamic initializer 0x142aed7d0 and its atexit
 // destructor 0x142bfda50.
 SettingT<INISettingCollection> fLThumbDeadzoneMax_G("fLThumbDeadzoneMax:Controls", 0.94f);
 }   // namespace ns_init_fLThumbDeadzoneMax_G
 
-// @f4 0x142aed840
+// @f4 0x142aed840  bsdevices/BSGamepadDevice.cpp:28
 namespace ns_init_fLThumbDeadzone_G {
 // src: PC_PDB_2019 0x142aed840: fLThumbDeadzone_G. One definition, two functions: its dynamic initializer 0x142aed840 and its atexit
 // destructor 0x142bfda90.
 SettingT<INISettingCollection> fLThumbDeadzone_G("fLThumbDeadzone:Controls", 0.25f);
 }   // namespace ns_init_fLThumbDeadzone_G
 
-// @f4 0x142aed8b0
+// @f4 0x142aed8b0  bsdevices/BSGamepadDevice.cpp:39
 // src: PC_PDB_2019 0x142aed8b0: fRThumbDeadzoneMax_G. One definition, two functions: its dynamic initializer 0x142aed8b0 and its atexit
 // destructor 0x142bfdad0.
 SettingT<INISettingCollection> fRThumbDeadzoneMax_G("fRThumbDeadzoneMax:Controls", 0.94f);
 
-// @f4 0x142aedae0
+// @f4 0x142aedae0  bsdevices/BSGamepadDevice.cpp:54
 namespace ns_init_uRepeatsUntilShort {
 // src: PC_PDB_2019 0x142aedae0: uRepeatsUntilShort. One definition, two functions: its dynamic initializer 0x142aedae0 and its atexit
 // destructor 0x142bfdc10.

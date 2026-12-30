@@ -16,7 +16,7 @@
 #include "shared/BGSLocalizedStringDL.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14014fa00
+// @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
 class TESDescription {
 public:
@@ -34,7 +34,7 @@ TESDescription::TESDescription() {
   chunkOffset = 0;
 }
 
-// @f4 0x14014fa40
+// @f4 0x14014fa40  shared/formcomponents/TESDescription.cpp:79
 // AlchemyItem virtual slot 2 (RTTI). The form keeps its source-file list at
 // offset 0x08 (the pointer TESForm::GetFile walks); this override detaches the
 // form from that list by clearing the pointer.
@@ -48,13 +48,13 @@ void TESDescription_InitializeDataComponent(Self* self)
     memset(&self->fileList, 0, sizeof(self->fileList));
 }
 
-// @f4 0x14014fa50
+// @f4 0x14014fa50  shared/formcomponents/TESDescription.cpp:89
 // Does nothing (an empty override or callback).
 void TESDescription_ClearDataComponent()
 {
 }
 
-// @f4 0x14014faf0
+// @f4 0x14014faf0  shared/formcomponents/TESDescription.cpp:164
 namespace ns_TESDescription_GetDescription {
 class BSString;
 struct DataLoadState {
@@ -83,7 +83,7 @@ void TESDescription::Get(BSString* arOutString, TESForm* apForm)
 }
 }   // namespace ns_TESDescription_GetDescription
 
-// @f4 0x14014fb50
+// @f4 0x14014fb50  shared/formcomponents/TESDescription.cpp:186
 namespace ns_TESDescription_GetDescriptionFormatted {
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESDescription_RTTI_Type_Descriptor[];
@@ -161,7 +161,7 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
 }
 }   // namespace ns_TESDescription_GetDescriptionFormatted
 
-// @f4 0x14014fe60
+// @f4 0x14014fe60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESDescription_lambda_8b1b16eb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -177,7 +177,7 @@ bool TESDescription_lambda_8b1b16eb_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESDescription_lambda_8b1b16eb_operator_call
 
-// @f4 0x14014fef0
+// @f4 0x14014fef0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -189,7 +189,7 @@ bool TESDescription_lambda_3e6a09c2_operator_call(void* context, void* const& it
     return true;
 }
 
-// @f4 0x14014ff10
+// @f4 0x14014ff10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -203,7 +203,7 @@ bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl
 
-// @f4 0x14014ff40
+// @f4 0x14014ff40  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
 class MemoryManager {
 public:
@@ -341,7 +341,7 @@ void DescriptionReplaceTagsFunc_dtor(void* apArg1)
 }
 }   // namespace ns_DescriptionReplaceTagsFunc_dtor
 
-// @f4 0x140150300
+// @f4 0x140150300  shared/formcomponents/TESDescription.cpp:45
 namespace ns_DescriptionReplaceTagsFunc_operator_call {
 // A string built from three pieces; its storage lives in the object itself.
 class BSString {
@@ -398,7 +398,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 }   // namespace ns_TESDescription_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1429abda0
+// @f4 0x1429abda0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription;
 void* atexit_atonexit(void*);

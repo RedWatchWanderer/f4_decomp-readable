@@ -11,7 +11,7 @@
 #include "types/BGSPrimitive.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140113d40
+// @f4 0x140113d40  shared/fileio/TESDataHandler.cpp:8488
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESDataHandler_CreateReferenceInLoadedArea {

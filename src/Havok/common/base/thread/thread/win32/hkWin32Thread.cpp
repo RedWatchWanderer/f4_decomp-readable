@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/hkThread.h"
 
-// @f4 0x14174e1a0
+// @f4 0x14174e1a0  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:19
 struct Object;
 
 struct Object
@@ -21,7 +21,7 @@ Object* hkThread_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x14174e1c0
+// @f4 0x14174e1c0  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:23
 namespace ns_hkThread_dtor {
 void hkThread_joinThread();
 
@@ -32,7 +32,7 @@ void hkThread_dtor(void)
 }
 }   // namespace ns_hkThread_dtor
 
-// @f4 0x14174e1d0
+// @f4 0x14174e1d0  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:47
 struct ThreadState
 {
     void* handle;
@@ -60,7 +60,7 @@ ThreadStatus* hkThread_startThread(ThreadState* state, ThreadStatus* status, LPT
     return status;
 }
 
-// @f4 0x14174e240
+// @f4 0x14174e240  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:28
 namespace ns_hkThread_joinThread {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
@@ -76,7 +76,7 @@ void hkThread_joinThread(int64_t *self)
 }
 }   // namespace ns_hkThread_joinThread
 
-// @f4 0x14174e280
+// @f4 0x14174e280  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:88
 namespace ns_hkThread_getStatus {
 struct hkThread
 {
@@ -97,7 +97,7 @@ uint32_t hkThread::getStatus()
 }
 }   // namespace ns_hkThread_getStatus
 
-// @f4 0x14174e2e0
+// @f4 0x14174e2e0  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:104
 // src: PC_PDB_2019 0x14174e2e0
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();

@@ -16,7 +16,7 @@
 #include "types/hkSecondaryCommandDispatcher.h"
 #include "types/hkCommand.h"
 
-// @f4 0x141774f30
+// @f4 0x141774f30  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:22
 namespace ns_hknpSimulationContext_getCurrentThreadNumber {
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -35,7 +35,7 @@ int hknpSimulationContext::getCurrentThreadNumber()
 }
 }   // namespace ns_hknpSimulationContext_getCurrentThreadNumber
 
-// @f4 0x141774f50
+// @f4 0x141774f50  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:30
 struct Entry
 {
     uint64_t m0;
@@ -152,7 +152,7 @@ void SimulationContext::hknpSimulationContext_init(World* world, const StepInput
     m_deferredCommandStreamAllocator = 0;
 }
 
-// @f4 0x1417750d0
+// @f4 0x1417750d0  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:69
 namespace ns_hknpSimulationContext_clear {
 // src: PC_PDB_2019 0x1417750d0
 
@@ -224,7 +224,7 @@ void hknpSimulationContext::clear() {
 }
 }   // namespace ns_hknpSimulationContext_clear
 
-// @f4 0x1417751e0
+// @f4 0x1417751e0  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:100
 extern DWORD hkThreadNumber;
 
 uint8_t* hknpSimulationContext_getThreadContext(uint8_t* base)
@@ -234,7 +234,7 @@ uint8_t* hknpSimulationContext_getThreadContext(uint8_t* base)
     return base + 0x10 + (int64_t)value * 0x3e0;
 }
 
-// @f4 0x141775220
+// @f4 0x141775220  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:107
 namespace ns_hknpSimulationContext_dispatchCommands {
 // src: Havok (hkCommand header)
 class hkCommand
@@ -378,7 +378,7 @@ void hknpSimulationContext::dispatchCommands(hkPrimaryCommandDispatcher* dispatc
 }
 }   // namespace ns_hknpSimulationContext_dispatchCommands
 
-// @f4 0x141775310
+// @f4 0x141775310  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:141
 namespace ns_hknpSimulationContext_dispatchPostCollideCommands {
 // src: PC_PDB_2019 0x141775310. Field names for the stream views describe their inferred roles.
 class hknpWorld;
@@ -650,7 +650,7 @@ void hknpSimulationContext::dispatchPostCollideCommands(hkPrimaryCommandDispatch
 }
 }   // namespace ns_hknpSimulationContext_dispatchPostCollideCommands
 
-// @f4 0x141775610
+// @f4 0x141775610  Havok/common/base/container/blockstream/hkblockstream.inl:69
 namespace ns_hkBlockStream_Writer_write16_hkCommand {
 // src: PC_PDB_2019 0x141775610
 // Havok's hkBlockStream<T>::Writer::write16: reserves room for the command in the current block (or a new one),
@@ -726,7 +726,7 @@ hkCommand* hkBlockStream<hkCommand>::Writer::write16(const hkCommand* data)
 }
 }   // namespace ns_hkBlockStream_Writer_write16_hkCommand
 
-// @f4 0x141775690
+// @f4 0x141775690  Havok/common/base/container/blockstream/hkblockstream.inl:48
 namespace ns_hkBlockStream_Writer_write16_hkCommand_int {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;

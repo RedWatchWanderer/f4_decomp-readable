@@ -7,7 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14275a510
+// @f4 0x14275a510  bsscript/BSScriptObjectTypeInfo.h:230
 namespace ns_BSScript_ObjectTypeInfo_ctor {
 class BSFixedString {
 public:

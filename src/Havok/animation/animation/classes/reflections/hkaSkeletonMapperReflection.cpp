@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418ba8a0
+// @f4 0x1418ba8a0  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:83
 namespace ns_finishLoadedObjecthkaSkeletonMapper {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkaSkeletonMapper(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthkaSkeletonMapper
 
-// @f4 0x1418ba8d0
+// @f4 0x1418ba8d0  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:89
 namespace ns_cleanupLoadedObjecthkaSkeletonMapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkaSkeletonMapper(hkaSkeletonMapper* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeletonMapper
 
-// @f4 0x1418ba8e0
+// @f4 0x1418ba8e0  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:93
 namespace ns_getVtablehkaSkeletonMapper {
 class hkFinishLoadedObjectFlag
 {
@@ -67,7 +67,7 @@ void* getVtablehkaSkeletonMapper()
 }
 }   // namespace ns_getVtablehkaSkeletonMapper
 
-// @f4 0x142ae2410
+// @f4 0x142ae2410  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:73
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -92,7 +92,7 @@ void init_hkaSkeletonMapperClass()
                   0, 0, &hkaSkeletonMapperEnums, 1, &hkaSkeletonMapperClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae2480
+// @f4 0x142ae2480  Havok/animation/animation/classes/reflections/hkaSkeletonMapperReflection.cpp:115
 namespace ns_init_hkaSkeletonMapperTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

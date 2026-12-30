@@ -9,7 +9,7 @@
 #include "shared/TESDataHandler.h"
 #include "types/BGSFormChanges.h"
 
-// @f4 0x140cd7fe0
+// @f4 0x140cd7fe0  game/savegame/BGSSaveLoadChangesMap.cpp:28
 namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -76,7 +76,7 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges
 
-// @f4 0x140cd80c0
+// @f4 0x140cd80c0  game/savegame/BGSSaveLoadChangesMap.cpp:38
 namespace ns_BGSSaveLoadChangesMap_HasChanges {
 
 // One 32-byte bucket of the table; also the node of a collision chain.
@@ -143,7 +143,7 @@ bool BGSSaveLoadChangesMap::HasChanges(uint32_t aiFormID)
 }
 }   // namespace ns_BGSSaveLoadChangesMap_HasChanges
 
-// @f4 0x140cd8160
+// @f4 0x140cd8160  game/savegame/BGSSaveLoadChangesMap.cpp:48
 namespace ns_BGSSaveLoadChangesMap_GetChanges {
 
 struct BGSSaveLoadChangesMap {
@@ -170,7 +170,7 @@ bool BGSSaveLoadChangesMap::GetChanges(uint32_t aiFormID, BGSFormChanges& arChan
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChanges
 
-// @f4 0x140cd81c0
+// @f4 0x140cd81c0  game/savegame/BGSSaveLoadChangesMap.cpp:57
 namespace ns_BGSSaveLoadChangesMap_GetChangeFlags {
 // The two words a slot stores.
 struct SlotValue {
@@ -251,7 +251,7 @@ uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(LockedTable* table, uint32_t* __r
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChangeFlags
 
-// @f4 0x140cd8290
+// @f4 0x140cd8290  game/savegame/BGSSaveLoadChangesMap.cpp:70
 namespace ns_BGSSaveLoadChangesMap_CheckChangeFlags {
 // The two words a slot stores.
 struct BGSFormChanges {
@@ -329,7 +329,7 @@ bool BGSSaveLoadChangesMap_CheckChangeFlags(BGSSaveLoadChangesMap* table, uint32
 }
 }   // namespace ns_BGSSaveLoadChangesMap_CheckChangeFlags
 
-// @f4 0x140cd8360
+// @f4 0x140cd8360  game/savegame/BGSSaveLoadChangesMap.cpp:80
 namespace ns_BGSSaveLoadChangesMap_GetChangeBuffer {
 // The two words a slot stores.
 struct SlotValue {
@@ -405,7 +405,7 @@ uint64_t* BGSSaveLoadChangesMap_GetChangeBuffer(LockedTable* table, uint64_t* ou
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChangeBuffer
 
-// @f4 0x140cd8430
+// @f4 0x140cd8430  game/savegame/BGSSaveLoadChangesMap.cpp:91
 namespace ns_BGSSaveLoadChangesMap_AddChangeFlags {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -662,7 +662,7 @@ void BGSSaveLoadChangesMap::AddChangeFlags(unsigned int aiFormID, BGSChangeFlags
 }
 }   // namespace ns_BGSSaveLoadChangesMap_AddChangeFlags
 
-// @f4 0x140cd8810
+// @f4 0x140cd8810  game/savegame/BGSSaveLoadChangesMap.cpp:128
 namespace ns_BGSSaveLoadChangesMap_RemoveChanges {
 // BGSSaveLoadChangesMap::RemoveChanges
 // src: New Vegas twin BGSSaveLoadChangesMap::RemoveChanges (fnv_decomp fallout/misc/saveload/bgssaveloadchangesmap.cpp), CC0
@@ -810,7 +810,7 @@ bool BGSSaveLoadChangesMap::RemoveChanges(unsigned int aiFormID)
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveChanges
 
-// @f4 0x140cd88e0
+// @f4 0x140cd88e0  game/savegame/BGSSaveLoadChangesMap.cpp:142
 namespace ns_BGSSaveLoadChangesMap_RemoveChangeFlags {
 class BGSChangeFlags {
 public:
@@ -925,7 +925,7 @@ bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned aiFormID, BGSChangeFlags 
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveChangeFlags
 
-// @f4 0x140cd8f10
+// @f4 0x140cd8f10  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 

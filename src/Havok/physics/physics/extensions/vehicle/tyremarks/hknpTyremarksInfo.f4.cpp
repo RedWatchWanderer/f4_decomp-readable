@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f947f0
+// @f4 0x141f947f0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:70
 namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -98,7 +98,7 @@ hknpTyremarksInfo::hknpTyremarksInfo(const hknpVehicleData& data, int num_points
 }
 }   // namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData
 
-// @f4 0x141f948f0
+// @f4 0x141f948f0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:84
 namespace ns_hknpTyremarksInfo_dtor {
 class hkMemoryAllocator {
 public:

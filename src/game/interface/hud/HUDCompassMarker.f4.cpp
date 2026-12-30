@@ -10,7 +10,7 @@
 #include "types/HUDComponentBase.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a21620
+// @f4 0x140a21620  game/interface/hud/HUDCompassMarker.cpp:104
 namespace ns_HUDCompassMarker_ctor {
 namespace Scaleform {
 namespace GFx {

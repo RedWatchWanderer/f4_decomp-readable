@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141f64fa0
+// @f4 0x141f64fa0  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:22
 namespace ns_BSDecomposeVectorModifier_ctor {
 struct BSDecomposeVectorModifier;
 
@@ -43,7 +43,7 @@ void* BSDecomposeVectorModifier_ctor(BSDecomposeVectorModifier* apArg1)
 }
 }   // namespace ns_BSDecomposeVectorModifier_ctor
 
-// @f4 0x141f64ff0
+// @f4 0x141f64ff0  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:30
 namespace ns_BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSDecomposeVectorModifier@@6B@ at BSDecomposeVectorModifier_vftable, the vtable installed here).
 extern const void* const BSDecomposeVectorModifier_vftable;
@@ -95,7 +95,7 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::BSDecomposeVectorModifier_
 }
 }   // namespace ns_BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f65030
+// @f4 0x141f65030  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:56
 namespace ns_BSDecomposeVectorModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -115,7 +115,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSDecomposeVectorModifier_cloneNode
 
-// @f4 0x141f65080
+// @f4 0x141f65080  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:64
 // Four floats (a colour or a vector of four).
 struct Float4
 {
@@ -152,7 +152,7 @@ void Float4History::BSDecomposeVectorModifier_update()
 	m_previous = m_current;
 }
 
-// @f4 0x141f650a0
+// @f4 0x141f650a0  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:48
 uint64_t hkbNode_ctor();
 
 extern unsigned char hkbModifier_vftable[];
@@ -179,7 +179,7 @@ uint64_t BSDecomposeVectorModifier_ctor_2(uint64_t self, uint64_t mod)
     return self;
 }
 
-// @f4 0x141f65120
+// @f4 0x141f65120  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.h:25
 namespace ns_BSDecomposeVectorModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -207,7 +207,7 @@ void* BSDecomposeVectorModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSDecomposeVectorModifier_operator_new
 
-// @f4 0x141f65150
+// @f4 0x141f65150  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.h:25
 namespace ns_BSDecomposeVectorModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

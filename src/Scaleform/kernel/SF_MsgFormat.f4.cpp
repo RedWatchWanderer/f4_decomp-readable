@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/SF_MsgFormat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1421b6130
+// @f4 0x1421b6130  Scaleform/kernel/SF_MsgFormat.cpp:1541
 namespace ns_Scaleform_MsgFormat_dtor {
 // Scaleform::MsgFormat vftable
 extern const void* const Scaleform_MsgFormat_vftable[];
@@ -176,7 +176,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MsgFormat_dtor
 
-// @f4 0x1421b6a50
+// @f4 0x1421b6a50  Scaleform/kernel/SF_MsgFormat.cpp:2064
 namespace ns_Scaleform_MsgFormat_BindNonPos {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp, MsgFormat::BindNonPos (Bind inlined);
 //      Src/Kernel/SF_MsgFormat.h (MsgFormat, StackArray, ResourceFormatter)

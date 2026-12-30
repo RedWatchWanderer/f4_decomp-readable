@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141de9af0
+// @f4 0x141de9af0  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:219
 namespace ns_hkcdPlanarSolid_staticClass {
 extern unsigned char hkcdPlanarSolidClass[];
 
@@ -21,7 +21,7 @@ void* hkcdPlanarSolid_staticClass()
 }
 }   // namespace ns_hkcdPlanarSolid_staticClass
 
-// @f4 0x141de9b00
+// @f4 0x141de9b00  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:84
 extern unsigned char hkcdPlanarSolidNodeStorageClass[];
 
 void* hkcdPlanarSolid_NodeStorage_staticClass()
@@ -29,7 +29,7 @@ void* hkcdPlanarSolid_NodeStorage_staticClass()
     return hkcdPlanarSolidNodeStorageClass;
 }
 
-// @f4 0x141de9b10
+// @f4 0x141de9b10  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:162
 namespace ns_hkcdPlanarSolid_Node_staticClass {
 extern unsigned char hkcdPlanarSolidNodeClass[];
 
@@ -39,7 +39,7 @@ void* hkcdPlanarSolid_Node_staticClass()
 }
 }   // namespace ns_hkcdPlanarSolid_Node_staticClass
 
-// @f4 0x141de9b20
+// @f4 0x141de9b20  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:91
 extern uint8_t hkcdPlanarSolid_NodeStorage_vftable;
 
 void finishLoadedObjecthkcdPlanarSolidNodeStorage(void* p)
@@ -50,7 +50,7 @@ void finishLoadedObjecthkcdPlanarSolidNodeStorage(void* p)
     }
 }
 
-// @f4 0x141de9b40
+// @f4 0x141de9b40  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:97
 namespace ns_cleanupLoadedObjecthkcdPlanarSolidNodeStorage {
 struct NodeStorage;
 
@@ -66,7 +66,7 @@ void cleanupLoadedObjecthkcdPlanarSolidNodeStorage(NodeStorage* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolidNodeStorage
 
-// @f4 0x141de9b50
+// @f4 0x141de9b50  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:101
 namespace ns_getVtablehkcdPlanarSolidNodeStorage {
 extern unsigned char hkcdPlanarSolid_NodeStorage_vftable[];
 
@@ -76,17 +76,17 @@ void* getVtablehkcdPlanarSolidNodeStorage()
 }
 }   // namespace ns_getVtablehkcdPlanarSolidNodeStorage
 
-// @f4 0x141de9b60
+// @f4 0x141de9b60  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:169
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdPlanarSolidNode() {
 }
 
-// @f4 0x141de9b70
+// @f4 0x141de9b70  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:175
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdPlanarSolidNode() {
 }
 
-// @f4 0x141de9b80
+// @f4 0x141de9b80  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:226
 void hkcdPlanarSolid_ctor(void* object);
 
 void finishLoadedObjecthkcdPlanarSolid(void* object)
@@ -95,7 +95,7 @@ void finishLoadedObjecthkcdPlanarSolid(void* object)
         hkcdPlanarSolid_ctor(object);
 }
 
-// @f4 0x141de9ba0
+// @f4 0x141de9ba0  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:232
 namespace ns_cleanupLoadedObjecthkcdPlanarSolid {
 struct hkcdPlanarSolid;
 
@@ -111,7 +111,7 @@ void cleanupLoadedObjecthkcdPlanarSolid(hkcdPlanarSolid* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarSolid
 
-// @f4 0x141de9bb0
+// @f4 0x141de9bb0  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:236
 namespace ns_getVtablehkcdPlanarSolid {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
@@ -134,7 +134,7 @@ void* getVtablehkcdPlanarSolid()
 }
 }   // namespace ns_getVtablehkcdPlanarSolid
 
-// @f4 0x141de9c50
+// @f4 0x141de9c50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_dtor {
 class hkcdPlanarSolid
 {
@@ -191,7 +191,7 @@ hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_dtor
 
-// @f4 0x141de9cc0
+// @f4 0x141de9cc0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:60
 namespace ns_hkcdPlanarSolid_NodeStorage_dtor {
 struct NodeStorage;
 struct hkMemoryAllocator;
@@ -234,7 +234,7 @@ void* hkcdPlanarSolid_NodeStorage_dtor(NodeStorage* apArg1)
 }
 }   // namespace ns_hkcdPlanarSolid_NodeStorage_dtor
 
-// @f4 0x141de9d60
+// @f4 0x141de9d60  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.h:35
 namespace ns_hkcdPlanarSolid_NodeStorage_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -323,7 +323,7 @@ void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int 
 }
 }   // namespace ns_hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor
 
-// @f4 0x141de9e60
+// @f4 0x141de9e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_clearAndDeallocate {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
@@ -372,7 +372,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_clearAndDeallocate
 
-// @f4 0x141de9ed0
+// @f4 0x141de9ed0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x141de9ed0
 class hkContainerHeapAllocator
@@ -423,7 +423,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142b01a90
+// @f4 0x142b01a90  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:216
 extern unsigned char hkcdPlanarSolidEnums[];
 extern unsigned char hkcdPlanarSolid_Members[];
 extern unsigned char hkcdPlanarEntityClass[];
@@ -436,7 +436,7 @@ void init_hkcdPlanarSolidClass()
     hkClass_ctor(hkcdPlanarSolidClass, "hkcdPlanarSolid", hkcdPlanarEntityClass, 48, 0, 0, hkcdPlanarSolidEnums, 1, hkcdPlanarSolid_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01b00
+// @f4 0x142b01b00  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:159
 namespace ns_init_hkcdPlanarSolidNodeClass {
 extern unsigned char hkcdPlanarSolid_NodeClass_Members[];
 extern unsigned char hkcdPlanarSolidNodeClass[];
@@ -449,7 +449,7 @@ void init_hkcdPlanarSolidNodeClass()
 }
 }   // namespace ns_init_hkcdPlanarSolidNodeClass
 
-// @f4 0x142b01b60
+// @f4 0x142b01b60  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:81
 extern unsigned char hkcdPlanarSolid_NodeStorage_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarSolidNodeStorageClass[];
@@ -461,7 +461,7 @@ void init_hkcdPlanarSolidNodeStorageClass()
     hkClass_ctor(hkcdPlanarSolidNodeStorageClass, "hkcdPlanarSolidNodeStorage", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkcdPlanarSolid_NodeStorage_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01bd0
+// @f4 0x142b01bd0  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:123
 namespace ns_init_hkcdPlanarSolidNodeStorageTypeInfo {
 // Havok's run-time type information for one class: names, the post-load and clean-up callbacks, the vtable and the
 // object size.
@@ -494,7 +494,7 @@ void init_hkcdPlanarSolidNodeStorageTypeInfo()
 }
 }   // namespace ns_init_hkcdPlanarSolidNodeStorageTypeInfo
 
-// @f4 0x142b01c30
+// @f4 0x142b01c30  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:258
 namespace ns_init_hkcdPlanarSolidTypeInfo {
 extern const char* hkcdPlanarSolidTypeInfo;
 extern const char* hkcdPlanarSolidTypeInfo_m_scopedName;

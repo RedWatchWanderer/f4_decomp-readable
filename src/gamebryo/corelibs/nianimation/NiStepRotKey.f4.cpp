@@ -6,7 +6,7 @@
 #include <new>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c51d30
+// @f4 0x141c51d30  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:52
 namespace ns_NiStepRotKey_CreateArray {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -40,7 +40,7 @@ Entry* NiStepRotKey_CreateArray(uint32_t uiNumKeys) throw()
 }
 }   // namespace ns_NiStepRotKey_CreateArray
 
-// @f4 0x141c51e60
+// @f4 0x141c51e60  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:75
 namespace ns_NiStepRotKey_Insert {
 class NiAnimationKey;
 

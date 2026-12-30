@@ -13,7 +13,7 @@
 #include "types/hknpCharacterRigidBodyListener.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
-// @f4 0x141dca1a0
+// @f4 0x141dca1a0  bshavok/bhkCharRigidBodyController.cpp:671
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

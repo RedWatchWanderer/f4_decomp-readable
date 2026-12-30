@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417678c0
+// @f4 0x1417678c0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1549
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_ASSERT2")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

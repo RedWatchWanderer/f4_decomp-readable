@@ -17,7 +17,7 @@
 #include "types/TESConditionItem.h"
 #include "types/NiNode.h"
 
-// @f4 0x140c4e230
+// @f4 0x140c4e230  game/magic/ActiveEffect.cpp:1112
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
 struct Actor;
 struct MagicItem;
@@ -117,7 +117,7 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
 }
 }   // namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude
 
-// @f4 0x140c4e360
+// @f4 0x140c4e360  game/magic/ActiveEffect.cpp:127
 namespace ns_ActiveEffect_ctor {
 class ActiveEffect;
 class ActorValueInfo;
@@ -420,7 +420,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
 }
 }   // namespace ns_ActiveEffect_ctor
 
-// @f4 0x140c4e780
+// @f4 0x140c4e780  game/magic/ActiveEffect.cpp:859
 namespace ns_ActiveEffect_Adjust {
 class MagicItem {
 public:
@@ -482,7 +482,7 @@ void ActiveEffect::Adjust(float afMultiplier, bool abOnlyHostile)
 }
 }   // namespace ns_ActiveEffect_Adjust
 
-// @f4 0x140c4ea50
+// @f4 0x140c4ea50  game/magic/ActiveEffect.cpp:209
 namespace ns_ActiveEffect_OnAdd {
 // Stand-in for the object an active effect keeps at offset 0x48: the slots this function
 // uses are the ones at table offsets 0x338, 0x348 and 0x358.
@@ -701,7 +701,7 @@ bool ActiveEffect::OnAdd()
 }
 }   // namespace ns_ActiveEffect_OnAdd
 
-// @f4 0x140c4ee40
+// @f4 0x140c4ee40  game/magic/ActiveEffect.cpp:306
 namespace ns_ActiveEffect_EvaluateConditions {
 // The function-local static 'const float fcheckConditionsRate' (PC_PDB_2019) and its init guard $S3; the shared map
 // has no names for them yet, so they are reached by address.
@@ -829,7 +829,7 @@ void ActiveEffect::EvaluateConditions(float afTimeDelta, bool abForceUpdate)
 }
 }   // namespace ns_ActiveEffect_EvaluateConditions
 
-// @f4 0x140c4f2c0
+// @f4 0x140c4f2c0  game/magic/ActiveEffect.cpp:1147
 namespace ns_ActiveEffect_IsExpired {
 // addr: 0x140c4f2c0
 // src: reasoned, PC_PDB_2019 0x140c4f2c0

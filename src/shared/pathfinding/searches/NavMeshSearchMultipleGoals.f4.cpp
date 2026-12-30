@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
-// @f4 0x14078cde0
+// @f4 0x14078cde0  shared/pathfinding/searches/NavMeshSearchMultipleGoals.cpp:27
 // src: PC_PDB_2019 0x14078cde0
 // NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals() (Shared/Pathfinding/Searches/NavMeshSearchMultipleGoals.cpp):
 // frees the goal node keys, then the navmesh search part.

@@ -8,7 +8,7 @@
 #include <string.h>
 #include "shared/BSStaticStringT.h"
 
-// @f4 0x141b6f6c0
+// @f4 0x141b6f6c0  bsresource/BSResourceArchive2.cpp:1113
 namespace ns_BSResource_Archive2_Register {
 // The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
 extern __declspec(thread) unsigned etMemContextS;
@@ -376,7 +376,7 @@ void Register(const char* apNameText, Location* apStart, ArchiveFoundStreamCB* a
 }  // namespace BSResource
 }   // namespace ns_BSResource_Archive2_Register
 
-// @f4 0x141b709d0
+// @f4 0x141b709d0  bsresource/BSResourceArchive2.cpp:1879
 namespace ns_BSResource_Archive2_ReaderStream_DoCreateAsync {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

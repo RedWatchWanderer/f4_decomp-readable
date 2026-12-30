@@ -19,7 +19,7 @@
 #include "BSFixedString.h"
 #include "types/NiSingleInterpController.h"
 
-// @f4 0x141c647e0
+// @f4 0x141c647e0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:89
 namespace ns_NiPSysModifierCtlr_CopyMembers {
 struct NiPSysModifierCtlr;
 struct Arg1;
@@ -57,7 +57,7 @@ void NiPSysModifierCtlr::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysModifierCtlr_CopyMembers
 
-// @f4 0x141c64820
+// @f4 0x141c64820  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:120
 namespace ns_NiPSysModifierCtlr_LoadBinary {
 // NiPSysModifierCtlr::LoadBinary (vtable slot 27): loads the base
 // controller data, then the modifier name (old or new string format).
@@ -110,7 +110,7 @@ void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifierCtlr_LoadBinary
 
-// @f4 0x141c64870
+// @f4 0x141c64870  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:134
 void NiSingleInterpController_LinkObject();
 
 void NiPSysModifierCtlr_LinkObject(void)
@@ -119,7 +119,7 @@ void NiPSysModifierCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c64880
+// @f4 0x141c64880  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:149
 void NiSingleInterpController_RegisterStreamables();
 
 void NiPSysModifierCtlr_RegisterStreamables(void)
@@ -128,7 +128,7 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c64890
+// @f4 0x141c64890  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:154
 namespace ns_NiPSysModifierCtlr_SaveBinary {
 struct NiPSysModifierCtlr;
 
@@ -153,7 +153,7 @@ void NiPSysModifierCtlr_SaveBinary(NiPSysModifierCtlr* apThis, unsigned __int64 
 }
 }   // namespace ns_NiPSysModifierCtlr_SaveBinary
 
-// @f4 0x141c648d0
+// @f4 0x141c648d0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:162
 namespace ns_NiPSysModifierCtlr_IsEqual {
 struct NiPSysModifierCtlr
 {
@@ -178,7 +178,7 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 }
 }   // namespace ns_NiPSysModifierCtlr_IsEqual
 
-// @f4 0x141c64950
+// @f4 0x141c64950  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:34
 namespace ns_NiPSysModifierCtlr_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiTimeController_dtor(uint64_t);
@@ -207,7 +207,7 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor
 
-// @f4 0x141c649a0
+// @f4 0x141c649a0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:38
 namespace ns_NiPSysModifierCtlr_SetTarget {
 // src: PC_PDB_2019 0x141c649a0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -341,14 +341,14 @@ void NiPSysModifierCtlr::SetTarget(NiObjectNET* pkTarget)
 }
 }   // namespace ns_NiPSysModifierCtlr_SetTarget
 
-// @f4 0x141c64a10
+// @f4 0x141c64a10  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:54
 class NiPSysEmitterCtlr;
 
 void NiPSysModifierCtlr_HandleReset(NiPSysEmitterCtlr*)
 {
 }
 
-// @f4 0x141c64a20
+// @f4 0x141c64a20  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:59
 namespace ns_NiPSysModifierCtlr_GetCtlrID {
 struct NiPSysModifierCtlr;
 
@@ -366,7 +366,7 @@ void NiPSysModifierCtlr_GetCtlrID(NiPSysModifierCtlr* apArg1)
 }
 }   // namespace ns_NiPSysModifierCtlr_GetCtlrID
 
-// @f4 0x141c64a30
+// @f4 0x141c64a30  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:96
 // The hash table the lookup walks: the bucket count, the end of every chain and
 // the bucket array.  src: reasoned name
 struct HashTable {
@@ -436,7 +436,7 @@ void NiPSysModifierCtlr_ResolveOwner(TableObject* object, HashTable* table)
     }
 }
 
-// @f4 0x141c64b40
+// @f4 0x141c64b40  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:139
 namespace ns_NiPSysModifierCtlr_PostLinkObject {
 class BSFixedString
 {
@@ -500,7 +500,7 @@ void NiPSysModifierCtlr::PostLinkObject(NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifierCtlr_PostLinkObject
 
-// @f4 0x141c64bb0
+// @f4 0x141c64bb0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:25
 namespace ns_NiPSysModifierCtlr_ctor_BSFixedString {
 struct NiPSysModifierCtlr;
 
@@ -529,7 +529,7 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* ap
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor_BSFixedString
 
-// @f4 0x141c64c10
+// @f4 0x141c64c10  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:30
 namespace ns_NiPSysModifierCtlr_ctor {
 struct BSFixedString
 {
@@ -557,7 +557,7 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor(NiPSysModifierCtlr* apThis)
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor
 
-// @f4 0x141c64c50
+// @f4 0x141c64c50  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:65
 namespace ns_NiPSysModifierCtlr_InterpTargetIsCorrectType {
 // NiPSysModifierCtlr::InterpTargetIsCorrectType
 // src: PC_PDB_2019 0x141c64c50
@@ -744,7 +744,7 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
 }
 }   // namespace ns_NiPSysModifierCtlr_scalar_deleting_dtor
 
-// @f4 0x141c64de0
+// @f4 0x141c64de0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.h:31
 namespace ns_NiPSysModifierCtlr_GetRTTI {
 extern const NiRTTI NiPSysModifierCtlr_ms_RTTI;
 
@@ -760,7 +760,7 @@ const NiRTTI* NiPSysModifierCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysModifierCtlr_GetRTTI
 
-// @f4 0x141c64df0
+// @f4 0x141c64df0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.inl:34
 namespace ns_NiPSysModifierCtlr_SetModifierName {
 struct NiPSysModifierCtlr;
 
@@ -779,7 +779,7 @@ void NiPSysModifierCtlr::SetModifierName()
 }
 }   // namespace ns_NiPSysModifierCtlr_SetModifierName
 
-// @f4 0x142af2b20
+// @f4 0x142af2b20  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifierCtlr_ms_RTTI;

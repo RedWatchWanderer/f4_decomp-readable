@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x140723c20
+// @f4 0x140723c20  shared/ai/PackageDataUseItem.cpp:30
 extern void* TESUseItemPackageData_vftable[];
 
 void** TESUseItemPackageData_ctor(void** apThis)
@@ -19,7 +19,7 @@ void** TESUseItemPackageData_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x140723c80
+// @f4 0x140723c80  shared/ai/PackageDataUseItem.cpp:41
 namespace ns_TESUseItemPackageData_Copy {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -60,7 +60,7 @@ void TESUseItemPackageData::Copy(TESPackageData* apCopy)
 }
 }   // namespace ns_TESUseItemPackageData_Copy
 
-// @f4 0x140723d50
+// @f4 0x140723d50  shared/ai/PackageDataUseItem.cpp:60
 namespace ns_TESUseItemPackageData_Compare {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 class AF50Location
@@ -97,7 +97,7 @@ bool TESUseItemPackageData::Compare(TESPackageData* apCompare)
 }
 }   // namespace ns_TESUseItemPackageData_Compare
 
-// @f4 0x140723dc0
+// @f4 0x140723dc0  shared/ai/PackageDataUseItem.cpp:80
 // src: RTTI .?AVTESUseItemPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESUseItemPackageData {
@@ -110,7 +110,7 @@ void TESUseItemPackageData::InitItem()
 {
 }
 
-// @f4 0x140723dd0
+// @f4 0x140723dd0  shared/ai/PackageDataUseItem.cpp:119
 namespace ns_TESUseItemPackageData_SaveGame {
 
 class BGSSaveGameBuffer
@@ -167,7 +167,7 @@ void TESUseItemPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESUseItemPackageData_SaveGame
 
-// @f4 0x140723e50
+// @f4 0x140723e50  shared/ai/PackageDataUseItem.cpp:129
 namespace ns_TESUseItemPackageData_LoadGame {
 struct Local18;
 struct TESUseItemPackageData;

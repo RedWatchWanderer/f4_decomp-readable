@@ -15,7 +15,7 @@
 #include "types/IAITarget.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 
-// @f4 0x1406b13b0
+// @f4 0x1406b13b0  shared/ai/BGSPackageDataRef.cpp:168
 namespace ns_BGSPackageDataRef_GetObjectA {
 class TESBoundObject;
 
@@ -182,7 +182,7 @@ TESBoundObject* BGSPackageDataRef::GetObjectA(AITargetContext& arContext) const
 }
 }   // namespace ns_BGSPackageDataRef_GetObjectA
 
-// @f4 0x1406b15e0
+// @f4 0x1406b15e0  shared/ai/BGSPackageDataRef.cpp:128
 namespace ns_BGSPackageDataRef_IsRefAtLocation {
 class TESQuest;
 
@@ -360,7 +360,7 @@ bool BGSPackageDataRef::IsRefAtLocation(AIWorldLocationContext& arContext, TESOb
 }
 }   // namespace ns_BGSPackageDataRef_IsRefAtLocation
 
-// @f4 0x1406b1840
+// @f4 0x1406b1840  shared/ai/BGSPackageDataRef.cpp:310
 namespace ns_UnitTestBGSPackageDataRef {
 namespace BSCRC32
 {
@@ -479,7 +479,7 @@ void UnitTestBGSPackageDataRef()
 }
 }   // namespace ns_UnitTestBGSPackageDataRef
 
-// @f4 0x1406b1ce0
+// @f4 0x1406b1ce0  shared/ai/BGSNamedPackageData.h:462
 namespace ns_BGSPackageDataPointerTemplate_ctor_IAITarget {
 class BSFixedString {
 public:

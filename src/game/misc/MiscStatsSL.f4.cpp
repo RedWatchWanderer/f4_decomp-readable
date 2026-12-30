@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140d558e0
+// @f4 0x140d558e0  game/misc/MiscStatsSL.cpp:69
 // An interned string.  src: f4decomp_symbols.json (BSFixedString constructor and destructor)
 class BSFixedString {
 public:

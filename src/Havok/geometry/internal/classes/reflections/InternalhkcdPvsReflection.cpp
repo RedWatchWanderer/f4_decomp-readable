@@ -7,17 +7,17 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141def090
+// @f4 0x141def090  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:86
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticPvsBlockHeader() {
 }
 
-// @f4 0x141def0a0
+// @f4 0x141def0a0  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:139
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdStaticPvs() {
 }
 
-// @f4 0x141def0b0
+// @f4 0x141def0b0  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:145
 void hkcdStaticPvs_dtor();
 
 void cleanupLoadedObjecthkcdStaticPvs(void)
@@ -26,12 +26,12 @@ void cleanupLoadedObjecthkcdStaticPvs(void)
     return;
 }
 
-// @f4 0x141def0c0
+// @f4 0x141def0c0  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkcdStaticPvs_BlockHeader() {
 }
 
-// @f4 0x141def0d0
+// @f4 0x141def0d0  Havok/common/base/container/array/hkarray.h:327
 class hkcdStaticPvs {
 public:
     hkcdStaticPvs(class hkFinishLoadedObjectFlag);
@@ -41,7 +41,7 @@ hkcdStaticPvs::hkcdStaticPvs(class hkFinishLoadedObjectFlag)
 {
 }
 
-// @f4 0x141def0e0
+// @f4 0x141def0e0  Havok/common/base/container/array/hkarray.h:291
 struct Obj
 {
     void* hkArrayBase_hkcdStaticPvs_BlockHeader_ctor();
@@ -52,7 +52,7 @@ void* Obj::hkArrayBase_hkcdStaticPvs_BlockHeader_ctor()
     return this;
 }
 
-// @f4 0x141def0f0
+// @f4 0x141def0f0  Havok/geometry/internal/datastructures/pvs/hkcdpvs.h:84
 namespace ns_hkcdStaticPvs_ctor {
 struct hkcdStaticPvs
 {
@@ -65,7 +65,7 @@ void* hkcdStaticPvs::hkcdStaticPvs_ctor()
 }
 }   // namespace ns_hkcdStaticPvs_ctor
 
-// @f4 0x141def100
+// @f4 0x141def100  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticPvs_BlockHeader_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def100)
 
@@ -96,7 +96,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdStaticPvs_BlockHeader_hkContainerHeapAllocator_dtor
 
-// @f4 0x141def270
+// @f4 0x141def270  Havok/geometry/internal/datastructures/pvs/hkcdpvs.h:20
 namespace ns_hkcdStaticPvs_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -152,7 +152,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdStaticPvs_scalar_deleting_dtor
 
-// @f4 0x141def300
+// @f4 0x141def300  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -180,7 +180,7 @@ void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffe
 }
 }   // namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate
 
-// @f4 0x141def370
+// @f4 0x141def370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def370)
 
@@ -211,7 +211,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs
 
-// @f4 0x142b05040
+// @f4 0x142b05040  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:76
 extern const char hkcdStaticPvs_BlockHeaderClass_Members[];
 extern unsigned char hkcdStaticPvsBlockHeaderClass[];
 
@@ -222,7 +222,7 @@ void init_hkcdStaticPvsBlockHeaderClass()
     hkClass_ctor(hkcdStaticPvsBlockHeaderClass, "hkcdStaticPvsBlockHeader", 0, 8, 0, 0, 0, 0, hkcdStaticPvs_BlockHeaderClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b050a0
+// @f4 0x142b050a0  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:129
 extern unsigned char hkcdStaticPvsClass_Members[];
 extern unsigned char hkcdStaticPvsClass[];
 

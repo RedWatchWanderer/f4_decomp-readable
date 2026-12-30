@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 
-// @f4 0x140822510
+// @f4 0x140822510  shared/animation/WeaponAnimationGraphManagerHolder.cpp:72
 namespace ns_WeaponAnimationGraphManagerHolder_ProcessEvent {
 namespace BSStringPool { class Entry; }
 

@@ -6,19 +6,19 @@
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
 
-// @f4 0x14028c480
+// @f4 0x14028c480  shared/regions/TESRegionData.cpp:24
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
 struct TESRegionData { virtual ~TESRegionData(); unsigned char m8; unsigned char m9; unsigned char ma; TESRegionData(); };
 // src: RTTI
 TESRegionData::TESRegionData() : m8(0), m9(0), ma(50) {}
 
-// @f4 0x14028c4a0
+// @f4 0x14028c4a0  shared/regions/TESRegionData.cpp:33
 namespace ns_TESRegionData_ctor_2 {
 extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool overrideValue,hasRegion;unsigned char priority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& aData){vtable=TESRegionData_vftable;overrideValue=aData.overrideValue;priority=aData.priority;hasRegion=aData.hasRegion;return this;}
 }   // namespace ns_TESRegionData_ctor_2
 
-// @f4 0x14028c4d0
+// @f4 0x14028c4d0  shared/regions/TESRegionData.cpp:42
 namespace ns_TESRegionData_dtor {
 // Object whose vtable is installed here (src: RTTI TESRegionData).
 struct TESRegionData {
@@ -35,7 +35,7 @@ void ConstructTESRegionData(TESRegionData* object)
 }
 }   // namespace ns_TESRegionData_dtor
 
-// @f4 0x14028c4f0
+// @f4 0x14028c4f0  shared/regions/TESRegionData.cpp:65
 namespace ns_TESRegionData_LoadRegionData {
 // Takes a region data entry's header from a plugin record: its flags, and its priority when that is at most 100;
 // fails without a header.
@@ -74,7 +74,7 @@ bool TESRegionData::LoadRegionData(REGION_DATA_BASE* apData)
 }
 }   // namespace ns_TESRegionData_LoadRegionData
 
-// @f4 0x14028c520
+// @f4 0x14028c520  shared/regions/TESRegionData.cpp:81
 struct Record
 {
     unsigned __int64 field00;
@@ -118,13 +118,13 @@ void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
     return object;
 }
 
-// @f4 0x14028c580
+// @f4 0x14028c580  shared/regions/TESRegionData.h:89
 // Does nothing (an empty override or callback).
 void TESRegionData_Initialize()
 {
 }
 
-// @f4 0x14028c590
+// @f4 0x14028c590  shared/regions/TESRegionData.h:93
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];

@@ -12,7 +12,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x142016290
+// @f4 0x142016290  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:25
 struct FloatData
 {
     float f00;
@@ -36,7 +36,7 @@ FloatData* hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor(FloatDat
     return data;
 }
 
-// @f4 0x1420162d0
+// @f4 0x1420162d0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:29
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
@@ -87,17 +87,17 @@ hkaPredictiveCompressedAnimation::CompressionParams::CompressionParams() {
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_ctor
 
-// @f4 0x142016990
+// @f4 0x142016990  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1023
 // Empty stub: returns immediately without touching any state.
 void hkaPredictiveCompressedAnimation_sampleIndividualTransformTracks() {
 }
 
-// @f4 0x1420169a0
+// @f4 0x1420169a0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1019
 // Empty stub: returns immediately without touching any state.
 void hkaPredictiveCompressedAnimation_sampleIndividualFloatTracks() {
 }
 
-// @f4 0x1420169b0
+// @f4 0x1420169b0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1027
 namespace ns_hkaPredictiveCompressedAnimation_getNumOriginalFrames {
 // hkaPredictiveCompressedAnimation::getNumOriginalFrames - returns the number
 // of original frames stored in m_numFrames at offset 0xa4.
@@ -113,14 +113,14 @@ int hkaPredictiveCompressedAnimation_getNumOriginalFrames(const hkaPredictiveCom
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getNumOriginalFrames
 
-// @f4 0x1420169c0
+// @f4 0x1420169c0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:849
 // Fixed result: always reports four.
 int hkaPredictiveCompressedAnimation_getNumDataChunks()
 {
     return 4;
 }
 
-// @f4 0x1420169d0
+// @f4 0x1420169d0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:863
 namespace ns_hkaPredictiveCompressedAnimation_getDataChunks {
 struct Object;
 struct hkaPredictiveCompressedAnimation;
@@ -183,7 +183,7 @@ int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimat
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getDataChunks
 
-// @f4 0x142016a60
+// @f4 0x142016a60  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:874
 namespace ns_hkaPredictiveCompressedAnimation_getMaxSizeOfCombinedDataChunks {
 // Havok's dynamic array: a block, its element count and its capacity.
 template <class T>
@@ -233,7 +233,7 @@ int hkaPredictiveCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getMaxSizeOfCombinedDataChunks
 
-// @f4 0x142016ab0
+// @f4 0x142016ab0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:884
 namespace ns_hkaPredictiveCompressedAnimation_getMaxDecompressionTempBytes {
 struct hkaSkeleton {
     char m_padding0[0x30];
@@ -270,14 +270,14 @@ int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getMaxDecompressionTempBytes
 
-// @f4 0x142016b10
+// @f4 0x142016b10  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1051
 // Constant affirmative answer for the interior-cell world location query.
 bool hkaPredictiveCompressedAnimation_requiresSkeleton()
 {
     return true;
 }
 
-// @f4 0x142016b20
+// @f4 0x142016b20  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1056
 namespace ns_hkaPredictiveCompressedAnimation_getSkeleton {
 struct hkaPredictiveCompressedAnimation;
 
@@ -295,7 +295,7 @@ const hkaSkeleton* hkaPredictiveCompressedAnimation_getSkeleton(const hkaPredict
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getSkeleton
 
-// @f4 0x142016b30
+// @f4 0x142016b30  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1061
 namespace ns_hkaPredictiveCompressedAnimation_setSkeleton {
 struct hkaPredictiveCompressedAnimation;
 
@@ -313,7 +313,7 @@ void hkaPredictiveCompressedAnimation_setSkeleton(hkaPredictiveCompressedAnimati
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_setSkeleton
 
-// @f4 0x142016b40
+// @f4 0x142016b40  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:854
 namespace ns_hkaPredictiveCompressedAnimation_recoverChunkData {
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
@@ -406,7 +406,7 @@ void hkaPredictiveCompressedAnimation::recoverChunkData(const DataChunk* ch, int
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_recoverChunkData
 
-// @f4 0x142016bb0
+// @f4 0x142016bb0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1032
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -508,7 +508,7 @@ void hkaPredictiveCompressedAnimation::sampleFullPose(hkQsTransformf* bonesOut, 
 }   // namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142019520
+// @f4 0x142019520  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1046
 struct Layout {
     uint8_t unk00[0x40];
     uint32_t field40;
@@ -528,7 +528,7 @@ uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout* self)
     return (uint32_t)(d + r8 * 2);
 }
 
-// @f4 0x142019980
+// @f4 0x142019980  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:291
 namespace ns_hkaPredictiveCompressedAnimation_getCompressedDataOffset {
 struct OffsetPair { unsigned short low,high; };
 class hkaPredictiveCompressedAnimation:public hkaAnimation {
@@ -551,7 +551,7 @@ void hkaPredictiveCompressedAnimation::getCompressedDataOffset(unsigned int fram
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getCompressedDataOffset
 
-// @f4 0x142019a80
+// @f4 0x142019a80  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:70
 // src: PC_PDB_2019 0x142019a80
 void applyWeights(uint16_t** bitmap, uint8_t* weights, int n)
 {
@@ -588,7 +588,7 @@ void applyWeights(uint16_t** bitmap, uint8_t* weights, int n)
     }
 }
 
-// @f4 0x142019bc0
+// @f4 0x142019bc0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:168
 namespace ns_expandParams {
 // src: Havok (hkSimdFloat32)
 class hkSimdFloat32
@@ -625,7 +625,7 @@ void expandParams(unsigned short& fixed, hkVector4f& scale, hkVector4f& offset, 
 }
 }   // namespace ns_expandParams
 
-// @f4 0x142019c80
+// @f4 0x142019c80  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:212
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -806,7 +806,7 @@ void loadDynamicData(const hkUint8*& compressedData, int frame, bool singleFrame
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14201a2c0
+// @f4 0x14201a2c0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_unsigned_char_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -852,7 +852,7 @@ hkLocalBuffer<unsigned char>::hkLocalBuffer(int capacity, const char*)
 }
 }   // namespace ns_hkLocalBuffer_unsigned_char_ctor
 
-// @f4 0x14201a320
+// @f4 0x14201a320  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_unsigned_char_dtor {
 // Release the buffer held by a hkLocalBuffer back to the per-thread LIFO allocator. The
 // allocator's fast path is inlined here: a block that exactly completes the region already
@@ -903,7 +903,7 @@ extern "C" void hkLocalBuffer_unsigned_char_dtor(hkLocalBuffer<unsigned char>* p
 }
 }   // namespace ns_hkLocalBuffer_unsigned_char_dtor
 
-// @f4 0x14201a3a0
+// @f4 0x14201a3a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkaPredictiveCompressedAnimation {
 struct Object;
 struct TrackCompressionParams;
@@ -964,7 +964,7 @@ void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void*
 }
 }   // namespace ns_hkArrayBase_pushBack_hkaPredictiveCompressedAnimation
 
-// @f4 0x14201a490
+// @f4 0x14201a490  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaPredictiveCompressedAnimation {
 struct Object;
 struct TrackCompressionParams;

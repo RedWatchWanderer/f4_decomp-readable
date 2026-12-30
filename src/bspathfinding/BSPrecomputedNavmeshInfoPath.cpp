@@ -20,7 +20,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x142515090
+// @f4 0x142515090  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:34
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
 extern void* BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap;  // the current instance
 extern char BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;   // the default settings
@@ -44,7 +44,7 @@ char* BSPrecomputedNavmeshInfoPathMap_ctor(char* object)
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor
 
-// @f4 0x1425150e0
+// @f4 0x1425150e0  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:40
 namespace ns_BSPrecomputedNavmeshInfoPathMap_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -94,7 +94,7 @@ void BSPrecomputedNavmeshInfoPathMap::BSPrecomputedNavmeshInfoPathMap_dtor()
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_dtor
 
-// @f4 0x142515570
+// @f4 0x142515570  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:144
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths {
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -223,7 +223,7 @@ void BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths()
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths
 
-// @f4 0x142515600
+// @f4 0x142515600  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:158
 namespace ns_BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath {
 class BSNavmeshInfo;
 typedef BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator> BSNavmeshInfoPath;
@@ -303,7 +303,7 @@ const BSNavmeshInfoPath* BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath(con
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath
 
-// @f4 0x142515750
+// @f4 0x142515750  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:298
 namespace ns_BSPrecomputedNavmeshInfoPathMap_Write {
 struct ReferenceCollectionStorage
 {
@@ -342,7 +342,7 @@ void SerializeReferenceCollection(ReferenceCollectionStorage* collection,
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_Write
 
-// @f4 0x1425157c0
+// @f4 0x1425157c0  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:307
 namespace ns_BSPrecomputedNavmeshInfoPathMap_Read {
 // BSPrecomputedNavmeshInfoPathMap::Read  // src: PDB 1.10.155
 
@@ -422,7 +422,7 @@ bool BSPrecomputedNavmeshInfoPathMap::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_Read
 
-// @f4 0x142515e90
+// @f4 0x142515e90  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:425
 namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths_BSTArray {
 class BSNavmeshInfo;
 class BSPathingDoor {
@@ -522,7 +522,7 @@ bool MergePaths(const BSScrapNavmeshInfoPath& arPathToStart,
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths_BSTArray
 
-// @f4 0x142516340
+// @f4 0x142516340  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BSNavmeshInfo {
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -543,7 +543,7 @@ void ClearArray_BSNavmeshInfo(Array* array, bool abFreeMemory)
 }
 }   // namespace ns_ClearArray_BSNavmeshInfo
 
-// @f4 0x1425163e0
+// @f4 0x1425163e0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath {
 class BSNavmeshInfo;
 
@@ -651,7 +651,7 @@ bool Unknown_Array::BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(Unknown_DestArr
 }
 }   // namespace ns_BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142516560
+// @f4 0x142516560  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BSPrecomputedNavmeshInfoPath {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -741,7 +741,7 @@ namespace BGSCharacterTint { class Template { public: class Entry; }; }
 template BSContainer::ForEachResult BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator> > >(BSContainer::ArrayElementDeleter<BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator> >& functor);
 }   // namespace ns_BSTArray_ForEach_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142516630
+// @f4 0x142516630  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BSPrecomputedNavmeshInfoPathMap {
 struct Visitor {
     void (**vtbl)(...);
@@ -809,7 +809,7 @@ void TraverseEntries(Table* table, Visitor** aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSPrecomputedNavmeshInfoPathMap
 
-// @f4 0x1425166d0
+// @f4 0x1425166d0  bscore/bsthashmaputils.h:141
 namespace ns_BSContainer_ForEachKey_BSNavmeshInfo {
 struct Visitor {
     void (**vtbl)(...);
@@ -877,7 +877,7 @@ void TraverseEntries(Table* arHashMap, Visitor* arFunctor) {
 }
 }   // namespace ns_BSContainer_ForEachKey_BSNavmeshInfo
 
-// @f4 0x142516770
+// @f4 0x142516770  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath {
 struct TableEntry {
     void* key;
@@ -916,7 +916,7 @@ bool BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath(Table* table, Tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x1425167e0
+// @f4 0x1425167e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshInfo_uint {
 struct PoolAllocator;
 
@@ -956,7 +956,7 @@ void BSTScatterTableBase_KillTable_BSNavmeshInfo_uint(PoolOwner* owner, void (*a
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSNavmeshInfo_uint
 
-// @f4 0x1425168a0
+// @f4 0x1425168a0  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_BSNavmeshInfo {
 // BSPathingStreamRead_Read_BSNavmeshInfo: ask the target for a count through its fifth virtual slot, set the
 // list up for that many entries, then hand every entry to BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read.
@@ -988,7 +988,7 @@ bool BSPathingStreamRead_Read_BSNavmeshInfo(BSPathingStreamRead* target, Element
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshInfo
 
-// @f4 0x142516930
+// @f4 0x142516930  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1069,7 +1069,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTabl
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor
 
-// @f4 0x142516aa0
+// @f4 0x142516aa0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1087,7 +1087,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel(Scat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel
 
-// @f4 0x142516b30
+// @f4 0x142516b30  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshInfo {
 struct BSPathingStreamWrite
 {
@@ -1117,7 +1117,7 @@ bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, Item
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshInfo
 
-// @f4 0x142516b90
+// @f4 0x142516b90  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
 struct BSPathingStreamWrite {
     void** vtable;
@@ -1153,7 +1153,7 @@ extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAl
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator
 
-// @f4 0x142516c30
+// @f4 0x142516c30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSNavmeshInfo {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1169,7 +1169,7 @@ void* BSTArray_ctor_BSNavmeshInfo(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSNavmeshInfo
 
-// @f4 0x142516c50
+// @f4 0x142516c50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor_BSPrecomputedNavmeshInfoPath {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1185,7 +1185,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor_BSPrecomputedNavmeshInfo
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142516de0
+// @f4 0x142516de0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSNavmeshInfo {
 struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocator;  // BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1210,7 +1210,7 @@ void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray::BSTArray_dtor_BSNavmeshInf
 }
 }   // namespace ns_BSTArray_dtor_BSNavmeshInfo
 
-// @f4 0x142516e20
+// @f4 0x142516e20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor_BSPrecomputedNavmeshInfoPath {
 struct BSNavmeshInfo;  // BSNavmeshInfo
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1235,7 +1235,7 @@ void BSNavmeshInfoPtrArray::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor_BS
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142516ec0
+// @f4 0x142516ec0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSNavmeshInfo_uint {
 struct Entry {
     void* value;
@@ -1288,7 +1288,7 @@ void BSTScatterTableBase_dtor_BSNavmeshInfo_uint(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSNavmeshInfo_uint
 
-// @f4 0x142517080
+// @f4 0x142517080  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSNavmeshInfo {
 extern "C" void BSTArrayBase_dtor(void* base);
 extern "C" void BSTArrayHeapAllocator_dtor(void* array);
@@ -1410,7 +1410,7 @@ void* BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor(v
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor
 
-// @f4 0x142517220
+// @f4 0x142517220  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -1433,7 +1433,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSNavmeshInfo_B
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142517280
+// @f4 0x142517280  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSPrecomputedNavmeshInfoPath {
 class BSPathingDoor;
 
@@ -1472,7 +1472,7 @@ uint32_t BSTArray_Add_BSPrecomputedNavmeshInfoPath(ScrapArray* array, DoorPtr&& 
 }
 }   // namespace ns_BSTArray_Add_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x1425172f0
+// @f4 0x1425172f0  bscore/BSTArray.inl:714
 namespace ns_BSTArray_AddN {
 struct Elem
 {
@@ -1505,7 +1505,7 @@ uint32_t BSTArray_AddN(Array* self, const Elem& aValue, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_AddN
 
-// @f4 0x1425173a0
+// @f4 0x1425173a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage {
 class ArrayAllocator;
 
@@ -1525,7 +1525,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefault
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshInfo_BSTScatterTableDefaultKVStorage
 
-// @f4 0x142517470
+// @f4 0x142517470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSNavmeshInfo {
 struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocator;  // BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*
 
@@ -1546,7 +1546,7 @@ void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSNavmeshInfo
 
-// @f4 0x1425174a0
+// @f4 0x1425174a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear_BSPrecomputedNavmeshInfoPath {
 // BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
 // then the element count.  src: modding community (array layout)
@@ -1565,7 +1565,7 @@ void BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear(BSTArrayOfKeywordPointer
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142517540
+// @f4 0x142517540  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1583,7 +1583,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint
 
-// @f4 0x142517640
+// @f4 0x142517640  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1613,7 +1613,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2
 
-// @f4 0x1425176c0
+// @f4 0x1425176c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshInfo_uint {
 
 struct BSTScatterTableEntry  // src: PDB 1.10.155
@@ -1667,7 +1667,7 @@ done:
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshInfo_uint
 
-// @f4 0x142517780
+// @f4 0x142517780  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshInfo_uint {
 // BSTScatterTableEntry<BSNavmeshInfo*, uint>: one slot of the hash table.
 struct BSNavmeshInfoUintEntry {
@@ -1705,7 +1705,7 @@ BSNavmeshInfoUintEntry* BSNavmeshInfoUintEntryKernel::GetNewEntry(BSNavmeshInfoU
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshInfo_uint
 
-// @f4 0x142517870
+// @f4 0x142517870  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint()
@@ -1713,7 +1713,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshInfo_uint
 
-// @f4 0x142517880
+// @f4 0x142517880  bscore/BSTArray.inl:367
 struct Object
 {
     uint8_t unk00[0x8];
@@ -1726,13 +1726,13 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_QAllocSize(const Object* o
     return object->value;
 }
 
-// @f4 0x142517890
+// @f4 0x142517890  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x1425178a0
+// @f4 0x1425178a0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSNavmeshInfo_uint {
 void* BSTScatterTableEntry_QKey_BSNavmeshInfo_uint(void* value)
 {
@@ -1740,7 +1740,7 @@ void* BSTScatterTableEntry_QKey_BSNavmeshInfo_uint(void* value)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSNavmeshInfo_uint
 
-// @f4 0x1425178b0
+// @f4 0x1425178b0  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_BSNavmeshInfo_uint {
 struct Obj {
     char m_pad_0x0[0xc];
@@ -1750,7 +1750,7 @@ struct Obj {
 int BSTHashMapBase_QSize_BSNavmeshInfo_uint(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace ns_BSTHashMapBase_QSize_BSNavmeshInfo_uint
 
-// @f4 0x1425178c0
+// @f4 0x1425178c0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSNavmeshInfo_uint {
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
@@ -1758,7 +1758,7 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSNavmeshInfo_uint
 
-// @f4 0x1425178d0
+// @f4 0x1425178d0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshInfo_uint {
 extern char BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;
 
@@ -1774,7 +1774,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSNavmeshInfo_uint
 
-// @f4 0x1425178e0
+// @f4 0x1425178e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1786,7 +1786,7 @@ void* BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QValue(UnkObjec
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSNavmeshInfo_unsigned_int_QValue
 
-// @f4 0x1425178f0
+// @f4 0x1425178f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSNavmeshInfo_uint {
 struct UnkObject {
     uint64_t unk00;
@@ -1798,7 +1798,7 @@ void* BSTScatterTableEntry_QValue_BSNavmeshInfo_uint(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSNavmeshInfo_uint
 
-// @f4 0x142517a20
+// @f4 0x142517a20  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_BSTArray_BSNavmeshInfo {
 // A source object whose vtable supplies the number of items to collect.  src: vtable slot +0x20
 struct BSPathingStreamRead {
@@ -1829,7 +1829,7 @@ bool CollectItemPointers(BSPathingStreamRead* self, ItemArray* arRetVal)
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSTArray_BSNavmeshInfo
 
-// @f4 0x142517a90
+// @f4 0x142517a90  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read_BSPrecomputedNavmeshInfoPath_2 {
 class BSNavmeshInfo;
 
@@ -1900,7 +1900,7 @@ bool BSPathingStream::Trait<BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read_BSPrecomputedNavmeshInfoPath_2
 
-// @f4 0x142517b30
+// @f4 0x142517b30  bspathfinding/bspathingstreamhelper.h:289
 namespace ns_BSPathingStream_Trait_Read_BSNavmeshInfo_uint {
 class BSNavmeshInfo;
 extern void BSCRC32_GenerateCRC_uint64(unsigned *, const BSNavmeshInfo *, unsigned);
@@ -2051,7 +2051,7 @@ bool BSPathingStream::Trait<NavInfoMap>::Read(BSPathingStreamRead &arStream,
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSNavmeshInfo_uint
 
-// @f4 0x142517da0
+// @f4 0x142517da0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSNavmeshInfo_uint {
 struct ScatterEntry
 {
@@ -2124,7 +2124,7 @@ void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshInfo_uint
 
-// @f4 0x142517eb0
+// @f4 0x142517eb0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSNavmeshInfo {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2143,7 +2143,7 @@ void Array::BSTArray_SetAllocSize_BSNavmeshInfo(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSNavmeshInfo
 
-// @f4 0x142517ef0
+// @f4 0x142517ef0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2162,7 +2162,7 @@ void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecompu
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142517f40
+// @f4 0x142517f40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -2212,7 +2212,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(Scat
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator
 
-// @f4 0x142518090
+// @f4 0x142518090  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2229,7 +2229,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x142518120
+// @f4 0x142518120  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSNavmeshInfo {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -2264,7 +2264,7 @@ bool BSTArray_SetSize_BSNavmeshInfo(PointerArray* array, uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_BSNavmeshInfo
 
-// @f4 0x1425181b0
+// @f4 0x1425181b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath {
 struct PointerArray
 {
@@ -2308,7 +2308,7 @@ bool BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshIn
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetSize_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142518270
+// @f4 0x142518270  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:240
 namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath {
 struct Array : public BSTArrayHeapAllocator
 {
@@ -2375,7 +2375,7 @@ bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BS
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath
 
-// @f4 0x142518350
+// @f4 0x142518350  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo {
 struct BSPathingStreamWrite
 {
@@ -2405,7 +2405,7 @@ bool BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo(BSPathingStreamWrite* ar
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo
 
-// @f4 0x1425183b0
+// @f4 0x1425183b0  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2 {
 // An object identified by the number in its first field.
 struct IdentifiedItem {
@@ -2452,7 +2452,7 @@ bool BSPathingStreamWrite::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArray
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2
 
-// @f4 0x142518420
+// @f4 0x142518420  bspathfinding/bspathingstreamhelper.h:272
 namespace ns_BSPathingStream_Trait_Write_BSNavmeshInfo_uint {
 
 struct BSTDefaultScatterTable

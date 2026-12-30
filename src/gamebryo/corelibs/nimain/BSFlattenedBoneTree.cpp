@@ -37,7 +37,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141ba13a0
+// @f4 0x141ba13a0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:621
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
 struct NiRefObject
 {
@@ -89,7 +89,7 @@ bool NiAVObject::BSFlattenedBoneTree_GetBoneByTransform(void* apTrans, BSFlatten
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneByTransform
 
-// @f4 0x141ba1420
+// @f4 0x141ba1420  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:681
 namespace ns_BSFlattenedBoneTree_GetBoneByName {
 
 
@@ -165,7 +165,7 @@ bool BSFlattenedBoneTree::GetBoneByName(NiAVObject* apRoot, const BSFixedString&
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneByName
 
-// @f4 0x141ba1510
+// @f4 0x141ba1510  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:881
 namespace ns_BSFlattenedBoneTree_RemoveAVObjectFromScenegraph {
 
 
@@ -200,7 +200,7 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 }
 }   // namespace ns_BSFlattenedBoneTree_RemoveAVObjectFromScenegraph
 
-// @f4 0x141ba1590
+// @f4 0x141ba1590  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:813
 namespace ns_BSFlattenedBoneTree_RemoveBone {
 class NiNode;
 
@@ -391,7 +391,7 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
 }
 }   // namespace ns_BSFlattenedBoneTree_RemoveBone
 
-// @f4 0x141ba1790
+// @f4 0x141ba1790  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:198
 namespace ns_BSFlattenedBoneTree_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -478,7 +478,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
 }
 }   // namespace ns_BSFlattenedBoneTree_dtor
 
-// @f4 0x141ba1860
+// @f4 0x141ba1860  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:427
 namespace ns_BSFlattenedBoneTree_GetBoneIndex {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aullData, unsigned int auiSeed);
@@ -563,7 +563,7 @@ int BSFlattenedBoneTree::GetBoneIndex(BSFixedString const& arBoneName) const {
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneIndex
 
-// @f4 0x141ba1bc0
+// @f4 0x141ba1bc0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:443
 extern "C" int BSFlattenedBoneTree_GetBoneIndex(void* self);
 extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* self, uint32_t index, void* out);
 
@@ -576,7 +576,7 @@ extern "C" void* BSFlattenedBoneTree_GetOrCreateBoneNode_BSFixedString(void* sel
     return nullptr;
 }
 
-// @f4 0x141ba1c10
+// @f4 0x141ba1c10  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:530
 namespace ns_BSFlattenedBoneTree_GetBoneNode_int {
 class NiNode {};
 
@@ -609,7 +609,7 @@ NiNode* BSFlattenedBoneTree::GetBoneNode(int aiBone) const
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneNode_int
 
-// @f4 0x141ba1c50
+// @f4 0x141ba1c50  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:457
 namespace ns_BSFlattenedBoneTree_GetBoneNode_BSFixedString {
 struct FlattenedBone
 {
@@ -642,7 +642,7 @@ void* BSFlattenedBoneTree::BSFlattenedBoneTree_GetBoneNode_BSFixedString()
 }
 }   // namespace ns_BSFlattenedBoneTree_GetBoneNode_BSFixedString
 
-// @f4 0x141ba1d10
+// @f4 0x141ba1d10  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:391
 void NiNode_UpdateDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
@@ -654,7 +654,7 @@ void BSFlattenedBoneTree_UpdateDownwardPass(void* apArg1, void* apArg2, int apAr
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
 
-// @f4 0x141ba1d60
+// @f4 0x141ba1d60  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:399
 namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass {
 
 
@@ -673,7 +673,7 @@ void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, Ni
 }
 }   // namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass
 
-// @f4 0x141ba1dc0
+// @f4 0x141ba1dc0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:409
 void NiNode_UpdateRigidDownwardPass(void*, void*, int);
 void BSFlattenedBoneTree_UpdateBoneArray(void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*, int);
@@ -685,7 +685,7 @@ void BSFlattenedBoneTree_UpdateRigidDownwardPass(void* apArg1, void* apArg2, int
     BSFlattenedBoneTree_UpdateBoneArray(apArg1);
 }
 
-// @f4 0x141ba1e10
+// @f4 0x141ba1e10  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:418
 void NiNode_UpdateTransformAndBounds(void*, void*);
 void BSFlattenedBoneTree_AttachDeferredNodes(void*, void*);
 
@@ -695,7 +695,7 @@ void BSFlattenedBoneTree_UpdateTransformAndBounds(void* apArg1, void* apArg2)
     NiNode_UpdateTransformAndBounds(apArg1, apArg2);
 }
 
-// @f4 0x141ba1e40
+// @f4 0x141ba1e40  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:599
 namespace ns_BSFlattenedBoneTree_GetObjectByName {
 // Shared headers
 
@@ -743,7 +743,7 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(const BSFixedString& arName)
 }
 }   // namespace ns_BSFlattenedBoneTree_GetObjectByName
 
-// @f4 0x141ba1eb0
+// @f4 0x141ba1eb0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:748
 namespace ns_BSFlattenedBoneTree_Find {
 // Searches a scene graph, down to the given depth, for a flattened bone tree.
 
@@ -842,7 +842,7 @@ const BSFlattenedBoneTree* BSFlattenedBoneTree::Find(const NiAVObject* apRoot, i
 }
 }   // namespace ns_BSFlattenedBoneTree_Find
 
-// @f4 0x141ba1f70
+// @f4 0x141ba1f70  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:781
 namespace ns_BSFlattenedBoneTree_Find_2 {
 class NiRTTI;
 class NiNode;
@@ -897,7 +897,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::Find(NiAVObject* apRoot, int aDepth)
 }
 }   // namespace ns_BSFlattenedBoneTree_Find_2
 
-// @f4 0x141ba2030
+// @f4 0x141ba2030  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:192
 namespace ns_BSFlattenedBoneTree_ctor {
 extern int BSTScatterTableKernel_deadbeef_BSFixedString_int;
 
@@ -946,7 +946,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree_ctor(BSFlattenedBoneTree* self, unsigne
 }
 }   // namespace ns_BSFlattenedBoneTree_ctor
 
-// @f4 0x141ba2090
+// @f4 0x141ba2090  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:371
 namespace ns_BSFlattenedBoneTree_UpdateBoneArray {
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -1020,7 +1020,7 @@ void BSFlattenedBoneTree::UpdateBoneArray() {
 }
 }   // namespace ns_BSFlattenedBoneTree_UpdateBoneArray
 
-// @f4 0x141ba2270
+// @f4 0x141ba2270  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:979
 namespace ns_BSFlattenedBoneTree_AttachDeferredNodes {
 class NiNode {
 public:
@@ -1140,7 +1140,7 @@ void BSFlattenedBoneTree::AttachDeferredNodes()
 }
 }   // namespace ns_BSFlattenedBoneTree_AttachDeferredNodes
 
-// @f4 0x141ba2340
+// @f4 0x141ba2340  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:43
 namespace ns_BSFlattenedBoneTree_FlattenedBone_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 
@@ -1164,7 +1164,7 @@ extern "C" void BSFlattenedBoneTree_FlattenedBone_dtor(FlattenedBone* self)
 }
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_dtor
 
-// @f4 0x141ba2650
+// @f4 0x141ba2650  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:629
 namespace ns_BSFlattenedBoneTree_lambda_697500f7_operator_call {
 extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 
@@ -1291,7 +1291,7 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
 }
 }   // namespace ns_BSFlattenedBoneTree_lambda_697500f7_operator_call
 
-// @f4 0x141ba2810
+// @f4 0x141ba2810  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:688
 namespace ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call {
 class NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
@@ -1381,7 +1381,7 @@ int FindBoneVisitor::operator()(NiAVObject *apObject) const {
 }
 }   // namespace ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call
 
-// @f4 0x141ba2960
+// @f4 0x141ba2960  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:851
 namespace ns_BSFlattenedBoneTree_lambda_d2f6edba_operator_call {
 class BSFixedString
 {
@@ -1446,7 +1446,7 @@ void Owner::BSFlattenedBoneTree_lambda_d2f6edba_operator_call(Item* arBone, void
 }
 }   // namespace ns_BSFlattenedBoneTree_lambda_d2f6edba_operator_call
 
-// @f4 0x141ba29f0
+// @f4 0x141ba29f0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
@@ -1509,7 +1509,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int
 
-// @f4 0x141ba2af0
+// @f4 0x141ba2af0  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_int {
 // BSTHashMapBase<BSTHashMapTraits<BSFixedString,int,BSTDefaultScatterTable<BSFixedString,int> > >::CopyTo<...>
 // src: PC_PDB_2019 0x141ba2af0
@@ -1592,7 +1592,7 @@ void HashMap::BSTHashMapBase_CopyTo_int(HashMap& arRhs) const
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_int
 
-// @f4 0x141ba2ba0
+// @f4 0x141ba2ba0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable {
 struct HashKey {
     uint32_t value;
@@ -1670,7 +1670,7 @@ void BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(HashTable* table
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable
 
-// @f4 0x141ba2cc0
+// @f4 0x141ba2cc0  bsmain/bsnodevisitation.h:431
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1698,7 +1698,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, Tra
     return result;
 }
 
-// @f4 0x141ba2d90
+// @f4 0x141ba2d90  bsmain/bsnodevisitation.h:431
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1726,7 +1726,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* node, Tra
     return result;
 }
 
-// @f4 0x141ba2e60
+// @f4 0x141ba2e60  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_ChildBoneAccum_ctor {
 // BSScrapArray_ChildBoneAccum_ctor: initialises an empty scrap-heap array and reserves room for a_count
 // 24-byte elements.
@@ -1755,7 +1755,7 @@ ScrapEntryArray* ScrapEntryArray::BSScrapArray_ChildBoneAccum_ctor(uint32_t auiR
 }
 }   // namespace ns_BSScrapArray_ChildBoneAccum_ctor
 
-// @f4 0x141ba2ed0
+// @f4 0x141ba2ed0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -1826,7 +1826,7 @@ void AllocatorArray::BSScrapArray_ChildBoneAccum_dtor()
 }
 }   // namespace ns_BSScrapArray_ChildBoneAccum_dtor
 
-// @f4 0x141ba2ff0
+// @f4 0x141ba2ff0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1945,7 +1945,7 @@ BSFlattenedBoneTree::FlattenedBone& BSFlattenedBoneTree::FlattenedBone::operator
 }
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign
 
-// @f4 0x141ba3200
+// @f4 0x141ba3200  bscore/bsthashmap.h:435
 void BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
@@ -2026,7 +2026,7 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
 }
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor
 
-// @f4 0x141ba3310
+// @f4 0x141ba3310  bscore/BSTArray.inl:616
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Add {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -2044,7 +2044,7 @@ uint32_t Array::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Add()
 }
 }   // namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Add
 
-// @f4 0x141ba3370
+// @f4 0x141ba3370  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_AddUninitialized {
 struct Anonymous_namespace_ChildBoneAccum;  // `anonymous_namespace'::ChildBoneAccum
 class ScrapHeap;
@@ -2063,7 +2063,7 @@ uint32_t Anonymous_namespace_ChildBoneAccumArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141ba33b0
+// @f4 0x141ba33b0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:107
 namespace ns_CanBeCollapsed {
 class NiNode;
 
@@ -2129,7 +2129,7 @@ bool CanBeCollapsed(const NiNode& arNode)
 }
 }   // namespace ns_CanBeCollapsed
 
-// @f4 0x141ba3410
+// @f4 0x141ba3410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2155,7 +2155,7 @@ void NiCamera::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear
 
-// @f4 0x141ba3490
+// @f4 0x141ba3490  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:242
 namespace ns_BSFlattenedBoneTree_GetRTTI {
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
@@ -2171,7 +2171,7 @@ const NiRTTI* BSFlattenedBoneTree::GetRTTI() const
 }
 }   // namespace ns_BSFlattenedBoneTree_GetRTTI
 
-// @f4 0x141ba34a0
+// @f4 0x141ba34a0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -2192,7 +2192,7 @@ void Array::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_InitialReserve(uint32_
 }
 }   // namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x141ba34e0
+// @f4 0x141ba34e0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:96
 namespace ns_IsCollapsibleNodeType {
 // Owner of the virtual slot that resolves the registered target object.
 class NiObject {
@@ -2216,19 +2216,19 @@ bool IsCollapsibleNodeType(NiObject* apObj)
 }
 }   // namespace ns_IsCollapsibleNodeType
 
-// @f4 0x141ba3510
+// @f4 0x141ba3510  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree {
 struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
 bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree
 
-// @f4 0x141ba3530
+// @f4 0x141ba3530  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
 struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType() const; };
 bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
-// @f4 0x141ba35d0
+// @f4 0x141ba35d0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int {
 // BSTHashMapBase_RemoveAt_BSFixedString_int: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2263,7 +2263,7 @@ void Owner_141ba35d0::BSTHashMapBase_RemoveAt_BSFixedString_int(void* const& aKe
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int
 
-// @f4 0x141ba3630
+// @f4 0x141ba3630  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int {
 struct Arg;
 
@@ -2283,7 +2283,7 @@ void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* apTable, Arg*
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int
 
-// @f4 0x141ba3660
+// @f4 0x141ba3660  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int {
 // BSTScatterTableBase_RemoveAtImpl_BSFixedString_int: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2312,7 +2312,7 @@ void Table_141ba3660::BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* c
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int
 
-// @f4 0x142aeeb50
+// @f4 0x142aeeb50  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:40
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFlattenedBoneTree_ms_RTTI;

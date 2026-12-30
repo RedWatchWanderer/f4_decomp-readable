@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141bfe440
+// @f4 0x141bfe440  gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector.cpp:29
 struct Arg2;
 struct NiCapsuleBV;
 struct NiCapsuleCapsuleIntersector;
@@ -46,7 +46,7 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIn
 	return apThis;
 }
 
-// @f4 0x141bfe4d0
+// @f4 0x141bfe4d0  gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector.cpp:39
 struct NiPoint3
 {
     float x, y, z;

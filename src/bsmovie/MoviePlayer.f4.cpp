@@ -4,7 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x142483c80
+// @f4 0x142483c80  bsmovie/MoviePlayer.cpp:329
 namespace ns_MoviePlayer_Open {
 struct BINK;
 extern "C" __declspec(dllimport) int BinkPause(BINK* handle, int pause);
@@ -101,7 +101,7 @@ bool MoviePlayer::Open(const Movie::PlaybackSettings& arSettings) {
 }
 }   // namespace ns_MoviePlayer_Open
 
-// @f4 0x142483db0
+// @f4 0x142483db0  bsmovie/MoviePlayer.cpp:345
 namespace ns_MoviePlayer_Play {
 extern "C" __declspec(dllimport) int BinkPause(void*, int);
 
@@ -187,28 +187,28 @@ bool MoviePlayer::Play(const Movie::PlaybackSettings& arSettings, bool aAlreadyO
 }
 }   // namespace ns_MoviePlayer_Play
 
-// @f4 0x142b38110
+// @f4 0x142b38110  bsmovie/MoviePlayer.cpp:37
 namespace ns_init_bPreloadIntroSequence {
 // src: PC_PDB_2019 0x142b38110: bPreloadIntroSequence. One definition, two functions: its dynamic initializer 0x142b38110 and its atexit
 // destructor 0x142c01c40.
 SettingT<INISettingCollection> bPreloadIntroSequence("bPreloadIntroSequence:General", true);
 }   // namespace ns_init_bPreloadIntroSequence
 
-// @f4 0x142b38170
+// @f4 0x142b38170  bsmovie/MoviePlayer.cpp:40
 namespace ns_init_iIntroSequencePriority {
 // src: PC_PDB_2019 0x142b38170: iIntroSequencePriority. One definition, two functions: its dynamic initializer 0x142b38170 and its atexit
 // destructor 0x142c01c80.
 SettingT<INISettingCollection> iIntroSequencePriority("iIntroSequencePriority:General", 3);
 }   // namespace ns_init_iIntroSequencePriority
 
-// @f4 0x142b381d0
+// @f4 0x142b381d0  bsmovie/MoviePlayer.cpp:38
 namespace ns_init_iPreloadSizeLimit {
 // src: PC_PDB_2019 0x142b381d0: iPreloadSizeLimit. One definition, two functions: its dynamic initializer 0x142b381d0 and its atexit
 // destructor 0x142c01cc0.
 SettingT<INISettingCollection> iPreloadSizeLimit("iPreloadSizeLimit:General", 419430400);
 }   // namespace ns_init_iPreloadSizeLimit
 
-// @f4 0x142b38230
+// @f4 0x142b38230  bsmovie/MoviePlayer.cpp:39
 namespace ns_init_iPreloadSizeLimitDefault {
 // src: PC_PDB_2019 0x142b38230: iPreloadSizeLimitDefault. One definition, two functions: its dynamic initializer 0x142b38230 and its atexit
 // destructor 0x142c01d00.

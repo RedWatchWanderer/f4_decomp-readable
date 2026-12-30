@@ -6,7 +6,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417486a0
+// @f4 0x1417486a0  Havok/common/serialize/util/hkLoader.cpp:17
 namespace ns_hkLoader_dtor {
 // src: PC_PDB_2019 0x1417486a0
 
@@ -102,7 +102,7 @@ hkLoader::~hkLoader() {
 }
 }   // namespace ns_hkLoader_dtor
 
-// @f4 0x1417489c0
+// @f4 0x1417489c0  Havok/common/serialize/util/hkLoader.cpp:81
 class hkTypeInfoRegistry;
 class hkResource {
 public:

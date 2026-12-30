@@ -8,7 +8,7 @@
 #include "types/hkClassEnum.h"
 #include "types/hkCustomAttributes.h"
 
-// @f4 0x1414ff350
+// @f4 0x1414ff350  Havok/common/base/reflection/hkClass.cpp:47
 namespace ns_hkClass_ctor {
 struct Object;
 
@@ -48,7 +48,7 @@ Object* hkClass_ctor(Object* apThis, unsigned __int64 className, unsigned __int6
 }
 }   // namespace ns_hkClass_ctor
 
-// @f4 0x1414ff3b0
+// @f4 0x1414ff3b0  Havok/common/base/reflection/hkClass.cpp:63
 namespace ns_hkClass_getName {
 __int64 hkClass_getName(const __int64* value)
 {
@@ -56,7 +56,7 @@ __int64 hkClass_getName(const __int64* value)
 }
 }   // namespace ns_hkClass_getName
 
-// @f4 0x1414ff3c0
+// @f4 0x1414ff3c0  Havok/common/base/reflection/hkClass.cpp:71
 const char* hkClass_getName(const hkClass* descriptor);
 int hkString_strCmp(const char* left, const char* right);
 
@@ -69,7 +69,7 @@ bool hkClass::equals(const hkClass* other) const
         hkString_strCmp(hkClass_getName(this), hkClass_getName(other)) == 0) ? 1 : 0;
 }
 
-// @f4 0x1414ff420
+// @f4 0x1414ff420  Havok/common/base/reflection/hkClass.cpp:82
 namespace ns_hkClass_getParent {
 struct hkClass {
     uint64_t m_name;
@@ -82,7 +82,7 @@ const hkClass*hkClass::getParent() const {
 }
 }   // namespace ns_hkClass_getParent
 
-// @f4 0x1414ff430
+// @f4 0x1414ff430  Havok/common/base/reflection/hkClass.cpp:87
 namespace ns_hkClass_getParent_2 {
 struct hkClass {
     uint64_t m_name;
@@ -95,7 +95,7 @@ hkClass* hkClass::getParent() {
 }
 }   // namespace ns_hkClass_getParent_2
 
-// @f4 0x1414ff440
+// @f4 0x1414ff440  Havok/common/base/reflection/hkClass.cpp:92
 namespace ns_hkClass_getInheritanceDepth {
 struct hkClass
 {
@@ -115,7 +115,7 @@ int hkClass_getInheritanceDepth(const hkClass* node)
 }
 }   // namespace ns_hkClass_getInheritanceDepth
 
-// @f4 0x1414ff470
+// @f4 0x1414ff470  Havok/common/base/reflection/hkClass.cpp:104
 extern "C" void* hkClass_getName(void* self);
 extern "C" int hkString_strCmp(void* a, void* b);
 extern "C" void* hkClass_getParent(void* self);
@@ -138,7 +138,7 @@ extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* b)
     return out;
 }
 
-// @f4 0x1414ff500
+// @f4 0x1414ff500  Havok/common/base/reflection/hkClass.cpp:129
 namespace ns_hkClass_getNumInterfaces {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x14
 struct hkClass {
@@ -161,14 +161,14 @@ int hkClass::getNumInterfaces() const
 }
 }   // namespace ns_hkClass_getNumInterfaces
 
-// @f4 0x1414ff530
+// @f4 0x1414ff530  Havok/common/base/reflection/hkClass.cpp:139
 // src: reasoned; a stub that reports no value.
 int hkClass_getDeclaredInterface()
 {
     return 0;
 }
 
-// @f4 0x1414ff540
+// @f4 0x1414ff540  Havok/common/base/reflection/hkClass.cpp:144
 namespace ns_hkClass_getNumDeclaredInterfaces {
 struct hkClass
 {
@@ -186,7 +186,7 @@ int hkClass::getNumDeclaredInterfaces() const
 }
 }   // namespace ns_hkClass_getNumDeclaredInterfaces
 
-// @f4 0x1414ff550
+// @f4 0x1414ff550  Havok/common/base/reflection/hkClass.cpp:154
 // hkClass::getEnum - look up an enum by its index in the class hierarchy.
 // Enum indices run from the most derived class down the parent chain, so the index is
 // reduced by each class' declared-enum count until it lands inside one class' table.
@@ -209,7 +209,7 @@ const hkClassEnum& hkClass::getEnum(int enumIndex) const {
     return m_declaredEnums[0];
 }
 
-// @f4 0x1414ff5c0
+// @f4 0x1414ff5c0  Havok/common/base/reflection/hkClass.cpp:173
 extern "C" int hkClass_getNumEnums(void* self);
 extern "C" void* hkClass_getEnum(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -229,7 +229,7 @@ extern "C" void* hkClass_getEnumByName(void* self, void* key)
     return nullptr;
 }
 
-// @f4 0x1414ff640
+// @f4 0x1414ff640  Havok/common/base/reflection/hkClass.cpp:149
 namespace ns_hkClass_getNumEnums {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x20
 struct hkClass {
@@ -253,7 +253,7 @@ int hkClass::getNumEnums() const
 }
 }   // namespace ns_hkClass_getNumEnums
 
-// @f4 0x1414ff670
+// @f4 0x1414ff670  Havok/common/base/reflection/hkClass.cpp:199
 namespace ns_hkClass_getDeclaredEnum {
 
 // src: reasoned layout: an element array pointer at +0x18
@@ -272,7 +272,7 @@ hkClassEnum*hkClass::getDeclaredEnum(int enumIndex) const
 }
 }   // namespace ns_hkClass_getDeclaredEnum
 
-// @f4 0x1414ff690
+// @f4 0x1414ff690  Havok/common/base/reflection/hkClass.cpp:186
 namespace ns_hkClass_getDeclaredEnumByName {
 class hkClass;
 extern "C" int hkClass_getNumDeclaredEnums(void* self);
@@ -295,13 +295,13 @@ extern "C" void* hkClass_getDeclaredEnumByName(void* self, void* name)
 }
 }   // namespace ns_hkClass_getDeclaredEnumByName
 
-// @f4 0x1414ff710
+// @f4 0x1414ff710  Havok/common/base/reflection/hkClass.cpp:205
 int hkClass::getNumDeclaredEnums() const
 {
     return m_numDeclaredEnums;
 }
 
-// @f4 0x1414ff720
+// @f4 0x1414ff720  Havok/common/base/reflection/hkClass.cpp:215
 namespace ns_hkClass_getMember {
 extern "C" int hkClass_getNumMembers(void* self);
 
@@ -332,7 +332,7 @@ extern "C" void* hkClass_getMember(hkClass* self, int memberIndex)
 }
 }   // namespace ns_hkClass_getMember
 
-// @f4 0x1414ff790
+// @f4 0x1414ff790  Havok/common/base/reflection/hkClass.cpp:234
 void hkClass_getMember();
 
 void hkClass_getMember_2(void)
@@ -341,7 +341,7 @@ void hkClass_getMember_2(void)
     return;
 }
 
-// @f4 0x1414ff7a0
+// @f4 0x1414ff7a0  Havok/common/base/reflection/hkClass.cpp:264
 namespace ns_hkClass_getMemberByName {
 class hkClass;
 extern "C" int hkClass_getNumMembers(void* self);
@@ -364,7 +364,7 @@ extern "C" void* hkClass_getMemberByName(void* self, void* name)
 }
 }   // namespace ns_hkClass_getMemberByName
 
-// @f4 0x1414ff820
+// @f4 0x1414ff820  Havok/common/base/reflection/hkClass.cpp:277
 namespace ns_hkClass_getMemberIndexByName {
 // Stand-in for the owning list and one of its 40-byte string entries. The entry's
 // name pointer is the only field this lookup reads.
@@ -395,7 +395,7 @@ int hkClass_getMemberIndexByName(NameList* list, const char* name)
 }
 }   // namespace ns_hkClass_getMemberIndexByName
 
-// @f4 0x1414ff8a0
+// @f4 0x1414ff8a0  Havok/common/base/reflection/hkClass.cpp:291
 extern "C" int hkClass_getNumMembers(void* self);
 extern "C" void* hkClass_getMember(void* self, uint32_t index);
 extern "C" int hkString_strCasecmp(void* a, void* b);
@@ -416,7 +416,7 @@ extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key
     return -1;
 }
 
-// @f4 0x1414ff920
+// @f4 0x1414ff920  Havok/common/base/reflection/hkClass.cpp:210
 namespace ns_hkClass_getNumMembers {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x30
 class hkClassEnum;
@@ -444,7 +444,7 @@ int hkClass::getNumMembers() const
 }
 }   // namespace ns_hkClass_getNumMembers
 
-// @f4 0x1414ff950
+// @f4 0x1414ff950  Havok/common/base/reflection/hkClass.cpp:245
 namespace ns_hkClass_getDeclaredMember {
 // src: reasoned; a 40-byte element
 struct hkClassMember {
@@ -470,7 +470,7 @@ hkClassMember*hkClass::getDeclaredMember(int i) const
 }
 }   // namespace ns_hkClass_getDeclaredMember
 
-// @f4 0x1414ff970
+// @f4 0x1414ff970  Havok/common/base/reflection/hkClass.cpp:251
 namespace ns_hkClass_getDeclaredMemberByName {
 class hkClass;
 extern "C" int hkClass_getNumDeclaredMembers(void* self);
@@ -493,7 +493,7 @@ extern "C" void* hkClass_getDeclaredMemberByName(void* self, void* name)
 }
 }   // namespace ns_hkClass_getDeclaredMemberByName
 
-// @f4 0x1414ff9f0
+// @f4 0x1414ff9f0  Havok/common/base/reflection/hkClass.cpp:304
 extern "C" int hkClass_getNumDeclaredMembers(void* self);
 extern "C" void* hkClass_getDeclaredMember(void* self, uint32_t index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -514,19 +514,19 @@ extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* key)
     return -1;
 }
 
-// @f4 0x1414ffa70
+// @f4 0x1414ffa70  Havok/common/base/reflection/hkClass.cpp:240
 int hkClass::getNumDeclaredMembers() const
 {
     return m_numDeclaredMembers;
 }
 
-// @f4 0x1414ffa80
+// @f4 0x1414ffa80  Havok/common/base/reflection/hkClass.cpp:317
 int hkClass::getObjectSize() const
 {
     return m_objectSize;
 }
 
-// @f4 0x1414ffa90
+// @f4 0x1414ffa90  Havok/common/base/reflection/hkClass.cpp:322
 
 // Sets the 32-bit field at offset 0x10.
 void hkClass::setObjectSize(int value)
@@ -534,7 +534,7 @@ void hkClass::setObjectSize(int value)
     m_objectSize = value;
 }
 
-// @f4 0x1414ffaa0
+// @f4 0x1414ffaa0  Havok/common/base/reflection/hkClass.cpp:327
 namespace ns_hkClass_hasVtable {
 extern "C" void* hkClass_getParent(void* self);
 
@@ -559,7 +559,7 @@ extern "C" uint8_t* hkClass_hasVtable(Node* self, uint8_t* out)
 }
 }   // namespace ns_hkClass_hasVtable
 
-// @f4 0x1414ffaf0
+// @f4 0x1414ffaf0  Havok/common/base/reflection/hkClass.cpp:393
 namespace ns_hkClass_hasDefault {
 class hkClass;
 struct Object;
@@ -580,7 +580,7 @@ unsigned int hkClass_hasDefault(void* apThis, int memberIndex)
 }
 }   // namespace ns_hkClass_hasDefault
 
-// @f4 0x1414ffb30
+// @f4 0x1414ffb30  Havok/common/base/reflection/hkClass.cpp:400
 namespace ns_hkClass_hasDeclaredDefault {
 struct hkClass
 {
@@ -602,7 +602,7 @@ int hkClass::hkClass_hasDeclaredDefault(int declaredIndex)
 }
 }   // namespace ns_hkClass_hasDeclaredDefault
 
-// @f4 0x1414ffb60
+// @f4 0x1414ffb60  Havok/common/base/reflection/hkClass.cpp:419
 namespace ns_hkClass_getDefault_hkStreamWriter {
 class hkStreamWriter
 {
@@ -629,7 +629,7 @@ int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberI
 }
 }   // namespace ns_hkClass_getDefault_hkStreamWriter
 
-// @f4 0x1414ffbd0
+// @f4 0x1414ffbd0  Havok/common/base/reflection/hkClass.cpp:407
 namespace ns_hkClass_getDefault {
 struct MemberDescriptor;
 struct MemberTable;
@@ -653,7 +653,7 @@ const char* hkClass_getDefault(MemberTable* table, int32_t memberIndex)
 }
 }   // namespace ns_hkClass_getDefault
 
-// @f4 0x1414ffc20
+// @f4 0x1414ffc20  Havok/common/base/reflection/hkClass.cpp:432
 namespace ns_hkClass_getDeclaredDefault_hkStreamWriter {
 extern const uint8_t s_defaultClassBuffer[];
 
@@ -711,7 +711,7 @@ OpResult hkClass::hkClass_getDeclaredDefault_hkStreamWriter(int declaredIndex, h
 }
 }   // namespace ns_hkClass_getDeclaredDefault_hkStreamWriter
 
-// @f4 0x1414ffcd0
+// @f4 0x1414ffcd0  Havok/common/base/reflection/hkClass.cpp:451
 namespace ns_hkClass_getDefault_hkTypedUnion {
 struct hkClassMember {
     uint8_t unk00[0x18];
@@ -782,7 +782,7 @@ int* hkClass_getDefault_hkTypedUnion(void* context, int* status, void* memberInd
 }
 }   // namespace ns_hkClass_getDefault_hkTypedUnion
 
-// @f4 0x1414ffdb0
+// @f4 0x1414ffdb0  Havok/common/base/reflection/hkClass.cpp:477
 namespace ns_hkClass_getDeclaredDefault {
 struct hkClass {
     uint64_t m_name;
@@ -811,7 +811,7 @@ void* hkClass::getDeclaredDefault(int declaredIndex) {
 }
 }   // namespace ns_hkClass_getDeclaredDefault
 
-// @f4 0x1414ffdf0
+// @f4 0x1414ffdf0  Havok/common/base/reflection/hkClass.cpp:491
 namespace ns_hkClass_getDeclaredDefault_hkTypedUnion {
 // src: PC_PDB_2019 0x1414ffdf0
 // Havok/Common/Base/Reflection/hkClass.cpp (hkClass.obj)
@@ -940,7 +940,7 @@ hkResult hkClass::getDeclaredDefault(int declaredIndex, hkTypedUnion& value) con
 }
 }   // namespace ns_hkClass_getDeclaredDefault_hkTypedUnion
 
-// @f4 0x1414fff60
+// @f4 0x1414fff60  Havok/common/base/reflection/hkClass.cpp:340
 namespace ns_hkClass_getSignature {
 extern "C" void* hkCrc32StreamWriter_vftable;
 extern "C" void hkClass_writeSignature(void* self, void* state);
@@ -980,13 +980,13 @@ extern "C" uint32_t hkClass_getSignature(hkClass* self, int signatureFlags)
 }
 }   // namespace ns_hkClass_getSignature
 
-// @f4 0x1414fffe0
+// @f4 0x1414fffe0  Havok/common/base/reflection/hkClass.cpp:354
 int hkClass::getDescribedVersion() const
 {
     return m_describedVersion;
 }
 
-// @f4 0x141500280
+// @f4 0x141500280  Havok/common/base/reflection/hkClass.cpp:605
 namespace ns_hkClass_getAttribute {
 struct Part;
 #ifdef __clang__
@@ -1025,7 +1025,7 @@ int hkClass::hkClass_getAttribute()
 #endif
 }   // namespace ns_hkClass_getAttribute
 
-// @f4 0x1415002a0
+// @f4 0x1415002a0  Havok/common/base/reflection/hkClass.cpp:610
 namespace ns_hkClass_getFlags {
 struct hkClass {
     uint64_t m_name;
@@ -1046,7 +1046,7 @@ void* hkClass::getFlags() {
 }
 }   // namespace ns_hkClass_getFlags
 
-// @f4 0x1415002b0
+// @f4 0x1415002b0  Havok/common/base/reflection/hkClass.cpp:615
 namespace ns_hkClass_getFlags_2 {
 struct hkClass {
     uint64_t m_name;
@@ -1067,7 +1067,7 @@ void* hkClass::getFlags() {
 }
 }   // namespace ns_hkClass_getFlags_2
 
-// @f4 0x1415002c0
+// @f4 0x1415002c0  Havok/common/base/reflection/hkClass.cpp:365
 #pragma push_macro("HK_CLASS_ZERO_DEFAULT")
 
 
@@ -1111,7 +1111,7 @@ hkResult hkClass::retrieveMember(int memberIndex, const void*& defaultOut, const
 }
 #pragma pop_macro("HK_CLASS_ZERO_DEFAULT")
 
-// @f4 0x1415003e0
+// @f4 0x1415003e0  Havok/common/base/system/io/writer/crc/hkcrcstreamwriter.h:36
 namespace ns_hkCrc32StreamWriter_operator_delete {
 struct ScriptReference;
 
@@ -1200,7 +1200,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkCrc32StreamWriter_scalar_deleting_dtor
 
-// @f4 0x1415005a0
+// @f4 0x1415005a0  Havok/common/base/reflection/hkCustomAttributes.h:24
 namespace ns_hkCustomAttributes_getAttribute {
 struct Entry {
     uint64_t key;
@@ -1234,7 +1234,7 @@ Entry*hkCustomAttributes::getAttribute(void* id) const
 }
 }   // namespace ns_hkCustomAttributes_getAttribute
 
-// @f4 0x141500680
+// @f4 0x141500680  Havok/common/base/types/hkTypedUnion.inl:161
 namespace ns_hkTypedUnion_setEnum {
 class hkClassEnum;
 // src: reasoned layout: a tagged value (kind 0x18 holds a 32-bit value)
@@ -1257,7 +1257,7 @@ void hkTypedUnion::setEnum(int val, void* eklass)
 }
 }   // namespace ns_hkTypedUnion_setEnum
 
-// @f4 0x141500690
+// @f4 0x141500690  Havok/common/base/types/hkTypedUnion.inl:154
 namespace ns_hkTypedUnion_setObject {
 class hkClass;
 // src: reasoned layout: a tagged value (kind 0x14 holds a 64-bit value)
@@ -1279,7 +1279,7 @@ void hkTypedUnion::setObject(void* orig, void* klass)
 }
 }   // namespace ns_hkTypedUnion_setObject
 
-// @f4 0x1415006a0
+// @f4 0x1415006a0  Havok/common/base/types/hkTypedUnion.inl:168
 namespace ns_hkTypedUnion_setSimple {
 // Havok 2014 class-member support types (hkClass.obj).
 

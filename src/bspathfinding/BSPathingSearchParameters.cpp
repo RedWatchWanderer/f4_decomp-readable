@@ -8,7 +8,7 @@
 #include "Setting.h"
 #include "shared/BSPathingSearchParameters.h"
 
-// @f4 0x142562420
+// @f4 0x142562420  bspathfinding/BSPathingSearchParameters.cpp:39
 // The two floats and the word below come from shared game data; the trailing
 // word is a fixed discriminator value of eight.
 extern float fDefaultPreferredFactorC_uValue_str;
@@ -30,7 +30,7 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
     return record;
 }
 
-// @f4 0x142562460
+// @f4 0x142562460  bspathfinding/BSPathingSearchParameters.cpp:45
 
 extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* obj)
 {
@@ -46,7 +46,7 @@ extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters*
     reinterpret_cast<Fn30>(vtable[6])(obj, self->uiFlags);
 }
 
-// @f4 0x1425624c0
+// @f4 0x1425624c0  bspathfinding/BSPathingSearchParameters.cpp:56
 namespace ns_BSPathingSearchParameters_Read {
 struct BSPathingSearchParameters {
     uint8_t unk00;
@@ -77,7 +77,7 @@ extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, 
 }
 }   // namespace ns_BSPathingSearchParameters_Read
 
-// @f4 0x142b404f0
+// @f4 0x142b404f0  bspathfinding/BSPathingSearchParameters.cpp:23
 namespace ns_init_iDefaultRetryCountC {
 
 

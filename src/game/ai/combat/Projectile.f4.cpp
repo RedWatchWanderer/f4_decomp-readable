@@ -92,7 +92,7 @@
 #include "types/BGSSaveLoadFormHeader.h"
 #include "enums/COL_LAYER.h"
 
-// @f4 0x140fc8380
+// @f4 0x140fc8380  game/ai/combat/Projectile.cpp:4972
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Projectile_ImpactData_SaveGame {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -340,7 +340,7 @@ void Projectile::ImpactData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_Projectile_ImpactData_SaveGame
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140fc8800
+// @f4 0x140fc8800  game/ai/combat/Projectile.cpp:5043
 namespace ns_Projectile_ImpactData_FinishLoadGame {
 
 
@@ -574,7 +574,7 @@ void Projectile::ImpactData::FinishLoadGame(BGSLoadFormBuffer* __formal)
 }
 }   // namespace ns_Projectile_ImpactData_FinishLoadGame
 
-// @f4 0x140fc8980
+// @f4 0x140fc8980  game/ai/combat/Projectile.cpp:5080
 namespace ns_Projectile_ImpactData_FindClosestBone {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -693,7 +693,7 @@ void Projectile::ImpactData::FindClosestBone()
 }
 }   // namespace ns_Projectile_ImpactData_FindClosestBone
 
-// @f4 0x140fc8aa0
+// @f4 0x140fc8aa0  game/ai/combat/Projectile.cpp:248
 namespace ns_Projectile_FindMatchingProjectileFunctor_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -906,7 +906,7 @@ bool Projectile::FindMatchingProjectileFunctor::operator()(
 }
 }   // namespace ns_Projectile_FindMatchingProjectileFunctor_operator_call
 
-// @f4 0x140fc91f0
+// @f4 0x140fc91f0  game/ai/combat/Projectile.cpp:354
 namespace ns_Projectile_Manager_Add {
 class NiLight;
 class BGSExplosion;
@@ -1122,7 +1122,7 @@ void Projectile::Manager::Add(Projectile* apProjectile)
 }
 }   // namespace ns_Projectile_Manager_Add
 
-// @f4 0x140fc9330
+// @f4 0x140fc9330  game/ai/combat/Projectile.cpp:423
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Projectile_Manager_Update_RunAnimationsParams {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1616,7 +1616,7 @@ void Projectile::Manager::Update(RunAnimationsParams& arParams)
 }   // namespace ns_Projectile_Manager_Update_RunAnimationsParams
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140fc9740
+// @f4 0x140fc9740  game/ai/combat/Projectile.cpp:545
 namespace ns_Projectile_Manager_ForceCleanup {
 namespace BSContainer
 {
@@ -1784,7 +1784,7 @@ void Projectile::Manager::ForceCleanup()
 }
 }   // namespace ns_Projectile_Manager_ForceCleanup
 
-// @f4 0x140fcab40
+// @f4 0x140fcab40  game/ai/combat/Projectile.cpp:1230
 namespace ns_Projectile_SpawnProjectileInInventory {
 class BGSExplosion;
 class TESObjectCELL;
@@ -1987,7 +1987,7 @@ Projectile *Projectile::SpawnProjectileInInventory(
 }
 }   // namespace ns_Projectile_SpawnProjectileInInventory
 
-// @f4 0x140fcb6d0
+// @f4 0x140fcb6d0  game/ai/combat/Projectile.cpp:1375
 namespace ns_Projectile_Initialize {
 class IntrusiveSharedObject : public NiRefObject {};
 
@@ -2368,7 +2368,7 @@ void Projectile::Initialize()
 }
 }   // namespace ns_Projectile_Initialize
 
-// @f4 0x140fcba30
+// @f4 0x140fcba30  game/ai/combat/Projectile.cpp:1728
 namespace ns_Projectile_InitHavok {
 extern __declspec(thread) unsigned etMemContextS; // thread memory context
 
@@ -2561,7 +2561,7 @@ void Projectile::InitHavok() {
 }
 }   // namespace ns_Projectile_InitHavok
 
-// @f4 0x140fcbf00
+// @f4 0x140fcbf00  game/ai/combat/Projectile.cpp:5214
 #pragma push_macro("VSLOT")
 namespace ns_Projectile_Load3D {
 class NiAVObject;
@@ -2736,7 +2736,7 @@ NiAVObject* Projectile::Load3D(bool abBackgroundLoading)
 }   // namespace ns_Projectile_Load3D
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140fcc010
+// @f4 0x140fcc010  game/ai/combat/Projectile.cpp:5239
 namespace ns_Projectile_Set3D {
 class NiNode;
 
@@ -2955,7 +2955,7 @@ void Projectile::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 }
 }   // namespace ns_Projectile_Set3D
 
-// @f4 0x140fcdaa0
+// @f4 0x140fcdaa0  game/ai/combat/Projectile.cpp:4364
 namespace ns_Projectile_LoadGame {
 
 class TESForm {
@@ -3282,7 +3282,7 @@ void Projectile::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_Projectile_LoadGame
 
-// @f4 0x140fce030
+// @f4 0x140fce030  game/ai/combat/Projectile.cpp:4455
 namespace ns_Projectile_Revert {
 extern "C" __declspec(thread) int etMemContextS;
 extern const NiPoint3 NiPoint3_ZERO;
@@ -3497,7 +3497,7 @@ void Projectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Projectile_Revert
 
-// @f4 0x140fcef60
+// @f4 0x140fcef60  game/ai/combat/Projectile.cpp:4567
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Projectile_PickSceneGraph_NiPoint3 {
@@ -3623,7 +3623,7 @@ NiAVObject *Projectile::PickSceneGraph(NiAVObject *apObject,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fcf690
+// @f4 0x140fcf690  game/ai/combat/Projectile.cpp:4019
 namespace ns_Projectile_GetMineReactsToTarget {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -3912,7 +3912,7 @@ bool Projectile::GetMineReactsToTarget(Actor* apTarget, Actor* apShooterActor, T
 }
 }   // namespace ns_Projectile_GetMineReactsToTarget
 
-// @f4 0x140fcf860
+// @f4 0x140fcf860  game/ai/combat/Projectile.cpp:2633
 namespace ns_Projectile_RunTargetPick {
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 struct hknpCollisionResult {
@@ -4062,7 +4062,7 @@ bool Projectile::RunTargetPick() {
 }
 }   // namespace ns_Projectile_RunTargetPick
 
-// @f4 0x140fd0850
+// @f4 0x140fd0850  game/ai/combat/Projectile.cpp:5368
 namespace ns_Projectile_DetermineMagicCaster {
 class MagicItem;
 
@@ -4273,7 +4273,7 @@ MagicCaster* Projectile::DetermineMagicCaster() const
 }
 }   // namespace ns_Projectile_DetermineMagicCaster
 
-// @f4 0x140fd08f0
+// @f4 0x140fd08f0  game/ai/combat/Projectile.cpp:4785
 namespace ns_Projectile_SetPosition {
 
 struct hknpBodyIdBaseDiscriminant;
@@ -4404,7 +4404,7 @@ void Projectile::SetPosition(const NiPoint3& arLoc)
 }
 }   // namespace ns_Projectile_SetPosition
 
-// @f4 0x140fd0e20
+// @f4 0x140fd0e20  game/ai/combat/Projectile.cpp:4922
 namespace ns_Projectile_GetFireNode {
 class MagicItem;
 
@@ -4713,7 +4713,7 @@ NiAVObject* Projectile::GetFireNode() const
 }
 }   // namespace ns_Projectile_GetFireNode
 
-// @f4 0x140fd0f10
+// @f4 0x140fd0f10  game/ai/combat/Projectile.cpp:4945
 namespace ns_Projectile_GetFireNodePos {
 
 
@@ -4965,7 +4965,7 @@ bool Projectile::GetFireNodePos(NiPoint3& arPos) const
 }
 }   // namespace ns_Projectile_GetFireNodePos
 
-// @f4 0x140fd2080
+// @f4 0x140fd2080  game/ai/combat/Projectile.cpp:5279
 namespace ns_Projectile_FreeCachedCollisionShapes {
 // src: PC_PDB_2019 0x140fd2080
 
@@ -5024,7 +5024,7 @@ void Projectile::FreeCachedCollisionShapes() {
 }
 }   // namespace ns_Projectile_FreeCachedCollisionShapes
 
-// @f4 0x140fd22b0
+// @f4 0x140fd22b0  game/ai/combat/Projectile.cpp:1691
 namespace ns_Projectile_GetCollisionGroup {
 class bhkNPCollisionObject;
 
@@ -5335,7 +5335,7 @@ unsigned int Projectile::GetCollisionGroup() const {
 }
 }   // namespace ns_Projectile_GetCollisionGroup
 
-// @f4 0x140fd2690
+// @f4 0x140fd2690  game/ai/combat/Projectile.cpp:2066
 #pragma push_macro("REFR_VIRTUAL_1")
 #pragma push_macro("REFR_VIRTUAL_10")
 namespace ns_Projectile_Move_NiPoint3_2 {
@@ -5697,7 +5697,7 @@ void Projectile::Move(const NiPoint3& arFrom, const NiPoint3& arTo)
 #pragma pop_macro("REFR_VIRTUAL_1")
 #pragma pop_macro("REFR_VIRTUAL_10")
 
-// @f4 0x140fd2b20
+// @f4 0x140fd2b20  game/ai/combat/Projectile.cpp:1289
 namespace ns_Projectile_AimProjectile {
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
@@ -5805,7 +5805,7 @@ void Projectile::AimProjectile() {
 }
 }   // namespace ns_Projectile_AimProjectile
 
-// @f4 0x140fd3680
+// @f4 0x140fd3680  game/ai/combat/Projectile.cpp:902
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Projectile_HandleAmmoRefLaunch {
@@ -6291,7 +6291,7 @@ TESBoundObject* Projectile::HandleAmmoRefLaunch(const ProjectileLaunchData& arDa
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140fd3be0
+// @f4 0x140fd3be0  game/ai/combat/Projectile.cpp:3672
 namespace ns_Projectile_IsValidImpact {
 class TESObjectREFR;
 class Actor;
@@ -6483,7 +6483,7 @@ bool Projectile::IsValidImpact(TESObjectREFR* apCollidee, CFilter aiFilter, Proj
 }
 }   // namespace ns_Projectile_IsValidImpact
 
-// @f4 0x140fd4370
+// @f4 0x140fd4370  game/ai/combat/Projectile.cpp:2231
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -6794,7 +6794,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fd4ad0
+// @f4 0x140fd4ad0  game/ai/combat/Projectile.cpp:2138
 namespace ns_Projectile_HandleSpellCollision {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 struct HandleEntry {
@@ -6992,7 +6992,7 @@ bool Projectile::HandleSpellCollision(TESObjectREFR *apTargetRef,
 }
 }   // namespace ns_Projectile_HandleSpellCollision
 
-// @f4 0x140fd5070
+// @f4 0x140fd5070  game/ai/combat/Projectile.cpp:5164
 namespace ns_Projectile_CheckTriggerBox {
 class HandleManager;
 class TESFileArray;
@@ -7479,7 +7479,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* apTarget, COL_LAYER aeCollisionL
 }
 }   // namespace ns_Projectile_CheckTriggerBox
 
-// @f4 0x140fd55f0
+// @f4 0x140fd55f0  game/ai/combat/Projectile.cpp:5386
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Projectile_GetRotation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -8085,7 +8085,7 @@ void Projectile::GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode)
 }   // namespace ns_Projectile_GetRotation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140fd7470
+// @f4 0x140fd7470  game/ai/combat/Projectile.cpp:4285
 namespace ns_Projectile_StartCountdownSound {
 class BGSProjectile;
 class TESObjectCELL;
@@ -8407,7 +8407,7 @@ void Projectile::StartCountdownSound()
 }
 }   // namespace ns_Projectile_StartCountdownSound
 
-// @f4 0x140fd7850
+// @f4 0x140fd7850  game/ai/combat/Projectile.cpp:1326
 namespace ns_Projectile_RequestArt {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -8625,7 +8625,7 @@ void Projectile::RequestArt()
 }
 }   // namespace ns_Projectile_RequestArt
 
-// @f4 0x140fda430
+// @f4 0x140fda430  game/ai/combat/Projectile.cpp:4507
 namespace ns_Projectile_lambda_3951ba7e_operator_call {
 enum COL_LAYER
 {
@@ -9159,7 +9159,7 @@ BSVisit::BSVisitControl lambda_3951ba7e7d986ceb1a09e2341f400625::operator()(bhkN
 }
 }   // namespace ns_Projectile_lambda_3951ba7e_operator_call
 
-// @f4 0x140fdb070
+// @f4 0x140fdb070  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_18394d3d {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -9297,7 +9297,7 @@ void ProjectileHandleList::ConditionalRemove<lambda_18394d3d1f885d14bf03714a8626
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_18394d3d
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140fdb250
+// @f4 0x140fdb250  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_5c3f1ea4 {
 namespace BSContainer
 {
@@ -9429,7 +9429,7 @@ template void BSTArray<ProjectileHandle>::ConditionalRemove<lambda_5c3f1ea466157
     const lambda_5c3f1ea466157aee1d324f1da157560e& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_5c3f1ea4
 
-// @f4 0x140fdb340
+// @f4 0x140fdb340  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_8640bcf2 {
 // src: PC_PDB_2019 0x1403cd810
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> >,BSTArrayHeapAllocator>::ConditionalRemove<lambda> (Shared/TESForms/World/TESObjectCELL.cpp):
@@ -9527,7 +9527,7 @@ template void BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterfa
     const CellReferenceRemoveFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_8640bcf2
 
-// @f4 0x140fdb440
+// @f4 0x140fdb440  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_lambda_b505f105 {
 // src: PC_PDB_2019 0x140fdb440
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile,HandleManager> >,
@@ -9685,7 +9685,7 @@ template void BSTArray<ProjectileHandle, BSTArrayHeapAllocator>::ConditionalRemo
                                                                                 bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_b505f105
 
-// @f4 0x140fdb5a0
+// @f4 0x140fdb5a0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_d5e3f59c {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -9891,7 +9891,7 @@ template void BSTArray<ProjectilePtr, BSTArrayHeapAllocator>::ConditionalRemove<
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_d5e3f59c
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140fdb900
+// @f4 0x140fdb900  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_WobbleControl {
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
@@ -9984,14 +9984,14 @@ void BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>::ConstructItems<
 }
 }   // namespace ns_BSTArray_ConstructItems_WobbleControl
 
-// @f4 0x142ab5e80
+// @f4 0x142ab5e80  game/ai/combat/Projectile.cpp:120
 namespace ns_init_bProjectileDebug {
 // src: PC_PDB_2019 0x142ab5e80: bProjectileDebug. One definition, two functions: its dynamic initializer 0x142ab5e80 and its atexit
 // destructor 0x142be8ed0.
 SettingT<INISettingCollection> bProjectileDebug("bProjectileDebug:Combat", false);
 }   // namespace ns_init_bProjectileDebug
 
-// @f4 0x142ab5ee0
+// @f4 0x142ab5ee0  game/ai/combat/Projectile.cpp:122
 namespace ns_init_bVATSProjectileDebug {
 // src: PC_PDB_2019 0x142ab5ee0: bVATSProjectileDebug. One definition, two functions: its dynamic initializer 0x142ab5ee0 and its atexit
 // destructor 0x142be8f10.

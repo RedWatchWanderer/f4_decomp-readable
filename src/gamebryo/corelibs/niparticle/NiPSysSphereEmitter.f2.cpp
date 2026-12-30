@@ -5,7 +5,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c795e0
+// @f4 0x141c795e0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:118
 extern "C" bool NiPSysVolumeEmitter_IsEqual(void* a, void* b);
 
 struct Obj {
@@ -24,7 +24,7 @@ extern "C" bool NiPSysSphereEmitter_IsEqual(Obj* self, Obj* pkObject)
     return true;
 }
 
-// @f4 0x141c79810
+// @f4 0x141c79810  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:43
 struct NiPoint3 {
     float x, y, z;
 
@@ -144,7 +144,7 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
     kVelocity = kEmitterToPSys.rotation.rotate(kVelocity);
 }
 
-// @f4 0x142af3d50
+// @f4 0x142af3d50  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter;
@@ -160,7 +160,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter = result;
 }
 
-// @f4 0x142af3d70
+// @f4 0x142af3d70  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

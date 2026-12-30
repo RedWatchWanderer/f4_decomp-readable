@@ -26,7 +26,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSAttachRefController.h"
 
-// @f4 0x1401c8f80
+// @f4 0x1401c8f80  bsmain/BSModelDB.h:365
 namespace ns_BSAttachRefController_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -43,7 +43,7 @@ PairB220* BSAttachRefController_lambda_3763db3e_ctor(PairB220* self, void* _ArHa
 }
 }   // namespace ns_BSAttachRefController_lambda_3763db3e_ctor
 
-// @f4 0x1401c8fa0
+// @f4 0x1401c8fa0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -67,7 +67,7 @@ bool HolderStub::BSAttachRefController_lambda_3763db3e_operator_call(void **item
     return *this->slot == 0;
 }
 
-// @f4 0x1401c8fe0
+// @f4 0x1401c8fe0  shared/misc/BSAttachRefController.cpp:33
 namespace ns_BSAttachRefController_ctor {
 extern "C" void NiTimeController_ctor(void* self);
 extern "C" void NiTransform_MakeIdentity(void* self);
@@ -106,7 +106,7 @@ extern "C" BSAttachRefController* BSAttachRefController_ctor(BSAttachRefControll
 }
 }   // namespace ns_BSAttachRefController_ctor
 
-// @f4 0x1401c9050
+// @f4 0x1401c9050  shared/misc/BSAttachRefController.cpp:43
 namespace ns_BSAttachRefController_Update {
 class NiTimeController;
 
@@ -227,7 +227,7 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSAttachRefController_Update
 
-// @f4 0x1401c9100
+// @f4 0x1401c9100  shared/misc/BSAttachRefController.cpp:74
 namespace ns_BSAttachRefController_SetParent {
 struct TESObjectREFR {
     uint8_t unk00[0x28];
@@ -275,7 +275,7 @@ extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TES
 }
 }   // namespace ns_BSAttachRefController_SetParent
 
-// @f4 0x1401c91a0
+// @f4 0x1401c91a0  shared/misc/BSAttachRefController.cpp:83
 // addr: 0x1401c91a0
 // src: reasoned name
 
@@ -298,7 +298,7 @@ void LocalD::BSAttachRefController_SetOffset(const LocalS* src)
     m = src->m; n = src->n; o = src->o; p = src->p;
 }
 
-// @f4 0x1401c9240
+// @f4 0x1401c9240  shared/misc/BSAttachRefController.cpp:112
 namespace ns_BSAttachRefController_TargetIsRequiredType {
 struct Node;
 
@@ -341,7 +341,7 @@ bool BSAttachRefController_TargetIsRequiredType(const BSAttachRefController* obj
 }
 }   // namespace ns_BSAttachRefController_TargetIsRequiredType
 
-// @f4 0x1401c9290
+// @f4 0x1401c9290  shared/misc/BSAttachRefController.cpp:91
 namespace ns_BSAttachRefController_ComputeWorldTransform {
 struct NiPoint4 {
   float x, y, z, w;
@@ -411,7 +411,7 @@ void BSAttachRefController::ComputeWorldTransform(NiAVObject *apNode,
 }
 }   // namespace ns_BSAttachRefController_ComputeWorldTransform
 
-// @f4 0x1401c94a0
+// @f4 0x1401c94a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSAttachRefController_lambda_3317954f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -427,7 +427,7 @@ bool BSAttachRefController_lambda_3317954f_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BSAttachRefController_lambda_3317954f_operator_call
 
-// @f4 0x1401c9520
+// @f4 0x1401c9520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSAttachRefController_lambda_ffe574b2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -443,7 +443,7 @@ bool BSAttachRefController_lambda_ffe574b2_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BSAttachRefController_lambda_ffe574b2_operator_call
 
-// @f4 0x1401c95b0
+// @f4 0x1401c95b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAttachRefController_lambda_d0e237ef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -463,7 +463,7 @@ bool BSAttachRefController_lambda_d0e237ef_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BSAttachRefController_lambda_d0e237ef_operator_call
 
-// @f4 0x1401c9600
+// @f4 0x1401c9600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAttachRefController_lambda_d0e237ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -483,7 +483,7 @@ bool BSAttachRefController_lambda_d0e237ef_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BSAttachRefController_lambda_d0e237ef_helper_func_cdecl
 
-// @f4 0x1401c9680
+// @f4 0x1401c9680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAttachRefController_lambda_04756931_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -495,7 +495,7 @@ bool BSAttachRefController_lambda_04756931_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BSAttachRefController_lambda_04756931_operator_call
 
-// @f4 0x1401c96a0
+// @f4 0x1401c96a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAttachRefController_lambda_04756931_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -631,7 +631,7 @@ void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, 
 }
 }   // namespace ns_BSAttachRefController_scalar_deleting_dtor
 
-// @f4 0x1401c9810
+// @f4 0x1401c9810  shared/misc/BSAttachRefController.h:51
 extern const NiRTTI BSAttachRefController_ms_RTTI;
 
 
@@ -640,7 +640,7 @@ const NiRTTI* BSAttachRefController::GetRTTI() const
     return &BSAttachRefController_ms_RTTI;
 }
 
-// @f4 0x1401c9820
+// @f4 0x1401c9820  gamebryo/corelibs/nimain/NiAVObject.inl:44
 namespace ns_NiAVObject_GetSelectiveUpdateTransforms {
 // An object with packed flags at +0x108.  src: reasoned name
 struct NiAVObject {
@@ -657,7 +657,7 @@ uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransforms() const
 }
 }   // namespace ns_NiAVObject_GetSelectiveUpdateTransforms
 
-// @f4 0x1401c9830
+// @f4 0x1401c9830  gamebryo/corelibs/nimain/NiAVObject.inl:85
 namespace ns_NiAVObject_GetTransIsIdentity {
 struct NiAVObject
 {
@@ -672,7 +672,7 @@ unsigned int NiAVObject::GetTransIsIdentity() const
 }
 }   // namespace ns_NiAVObject_GetTransIsIdentity
 
-// @f4 0x1401c9840
+// @f4 0x1401c9840  gamebryo/corelibs/nimain/NiTimeController.inl:206
 namespace ns_NiTimeController_SetComputeScaledTime {
 // An object with 16-bit flags at +0x10.  src: reasoned name
 struct NiTimeController {
@@ -692,7 +692,7 @@ void NiTimeController::NiTimeController_SetComputeScaledTime(bool bComputeScaled
 }
 }   // namespace ns_NiTimeController_SetComputeScaledTime
 
-// @f4 0x1429af8e0
+// @f4 0x1429af8e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController;
 void* atexit_atonexit(void*);
@@ -702,7 +702,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController
 
-// @f4 0x1429af8f0
+// @f4 0x1429af8f0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController;
 void* atexit_atonexit(void*);
 
@@ -710,7 +710,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefCo
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController);
 }
 
-// @f4 0x1429af900
+// @f4 0x1429af900  shared/misc/BSAttachRefController.cpp:25
 namespace ns_init_BSAttachRefController_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
@@ -725,7 +725,7 @@ void RegisterType_BSAttachRefController()
 }
 }   // namespace ns_init_BSAttachRefController_ms_RTTI
 
-// @f4 0x1429af920
+// @f4 0x1429af920  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSAttachRefController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -36,7 +36,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x1407f88e0
+// @f4 0x1407f88e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -50,7 +50,7 @@ bool BGSStoryTeller_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSStoryTeller_lambda_3917b636_operator_call
 
-// @f4 0x1407f8930
+// @f4 0x1407f8930  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryTeller_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -77,7 +77,7 @@ bool BGSStoryTeller_lambda_4b841932_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_BGSStoryTeller_lambda_4b841932_operator_call
 
-// @f4 0x1407f8980
+// @f4 0x1407f8980  shared/radiant story/BGSStoryTeller.cpp:76
 namespace ns_BGSStoryTeller_ctor {
 class BGSStoryTeller;
 
@@ -179,7 +179,7 @@ BGSStoryTeller* BGSStoryTeller_ctor(BGSStoryTeller* teller)
 }
 }   // namespace ns_BGSStoryTeller_ctor
 
-// @f4 0x1407f8d10
+// @f4 0x1407f8d10  shared/radiant story/BGSStoryTeller.cpp:93
 namespace ns_BGSStoryTeller_ProcessEvent {
 struct Object;
 
@@ -194,7 +194,7 @@ int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent
 }
 }   // namespace ns_BGSStoryTeller_ProcessEvent
 
-// @f4 0x1407f8de0
+// @f4 0x1407f8de0  shared/radiant story/BGSStoryTeller.cpp:537
 
 
 void BGSStoryTeller_FindQuestsForEvents(void*, void*);
@@ -207,7 +207,7 @@ void BGSStoryTeller::FindQuestsForEventsAndUpdate(void* apArg2)
 }
 
 
-// @f4 0x1407f93c0
+// @f4 0x1407f93c0  shared/radiant story/BGSStoryTeller.cpp:287
 namespace ns_BGSStoryTeller_FindQuestsForAllEventsInQueue {
 // The global manager queried before the deferred reset.  src: data reference
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
@@ -251,7 +251,7 @@ void BGSStoryTeller::FindQuestsForAllEventsInQueue()
 }
 }   // namespace ns_BGSStoryTeller_FindQuestsForAllEventsInQueue
 
-// @f4 0x1407f9420
+// @f4 0x1407f9420  shared/radiant story/BGSStoryTeller.cpp:514
 namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReference {
 extern __declspec(thread) uint32_t etMemContextS;
 struct ScopedStatePointerArgument {
@@ -270,7 +270,7 @@ void ForwardPointerInThreadState(void *owner, void *apRef) {
 }
 }   // namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReference
 
-// @f4 0x1407f9d40
+// @f4 0x1407f9d40  shared/radiant story/BGSStoryTeller.cpp:875
 namespace ns_BGSStoryTeller_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
@@ -400,7 +400,7 @@ void BGSStoryTeller::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_BGSStoryTeller_SaveGame
 
-// @f4 0x1407fa5a0
+// @f4 0x1407fa5a0  shared/radiant story/BGSStoryTeller.cpp:1005
 namespace ns_BGSStoryTeller_Revert {
 class BGSLoadGameBuffer;
 struct OwnedObject;
@@ -531,7 +531,7 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
 }
 }   // namespace ns_BGSStoryTeller_Revert
 
-// @f4 0x1407fa810
+// @f4 0x1407fa810  shared/radiant story/BGSStoryTeller.cpp:863
 namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning {
 struct BGSStoryTeller;
 struct Local8;
@@ -560,7 +560,7 @@ void BGSStoryTeller::MakeSureStartUpQuestsRunning()
 }
 }   // namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning
 
-// @f4 0x1407fa850
+// @f4 0x1407fa850  shared/radiant story/BGSStoryTeller.cpp:733
 namespace ns_BGSStoryTeller_HandleGoDormant {
 class TESQuest;
 
@@ -595,7 +595,7 @@ void BGSStoryTeller::HandleGoDormant(TESQuest& arQuest)
 }
 }   // namespace ns_BGSStoryTeller_HandleGoDormant
 
-// @f4 0x1407fad00
+// @f4 0x1407fad00  shared/radiant story/BGSStoryTeller.cpp:720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSStoryTeller_AddQuestToTopicArrays {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -681,7 +681,7 @@ void BGSStoryTeller::AddQuestToTopicArrays(TESQuest& arQuest)
 }   // namespace ns_BGSStoryTeller_AddQuestToTopicArrays
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1407fada0
+// @f4 0x1407fada0  shared/radiant story/BGSStoryTeller.cpp:366
 namespace ns_BGSStoryTeller_ShutDownQuestHelper {
 // src: PC_PDB_2019 0x1407fada0
 struct TESQuest
@@ -769,7 +769,7 @@ void BGSStoryTeller::ShutDownQuestHelper(TESQuest& arQuest)
 }
 }   // namespace ns_BGSStoryTeller_ShutDownQuestHelper
 
-// @f4 0x1407faf20
+// @f4 0x1407faf20  shared/radiant story/BGSStoryTeller.cpp:1024
 namespace ns_BGSStoryTeller_IsQuestWaitingOnStage {
 struct TESQuest;
 struct BGSStoryTeller;
@@ -876,7 +876,7 @@ unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& aQuest)
 }
 }   // namespace ns_BGSStoryTeller_IsQuestWaitingOnStage
 
-// @f4 0x1407fafd0
+// @f4 0x1407fafd0  shared/radiant story/BGSStoryTeller.cpp:1054
 namespace ns_BGSStoryTeller_RemoveWaitingStageForQuest {
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
@@ -984,7 +984,7 @@ void BGSStoryTeller::RemoveWaitingStageForQuest(unsigned auiQuestID, unsigned au
 }
 }   // namespace ns_BGSStoryTeller_RemoveWaitingStageForQuest
 
-// @f4 0x1407fb190
+// @f4 0x1407fb190  shared/radiant story/BGSStoryTeller.cpp:526
 namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1015,7 +1015,7 @@ int ObjectVisitor::BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_o
 }
 }   // namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call
 
-// @f4 0x1407fb200
+// @f4 0x1407fb200  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -1033,7 +1033,7 @@ int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x1407fb230
+// @f4 0x1407fb230  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1054,7 +1054,7 @@ int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1407fb280
+// @f4 0x1407fb280  shared/radiant story/BGSStoryTeller.cpp:567
 namespace ns_BGSStoryTeller_lambda_76fa7e9d_operator_call {
 extern "C" void BGSStoryTeller_ShutDownQuestHelper(void* a, void* b);
 
@@ -1072,7 +1072,7 @@ extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(void** self, void** 
 }
 }   // namespace ns_BGSStoryTeller_lambda_76fa7e9d_operator_call
 
-// @f4 0x1407fb2d0
+// @f4 0x1407fb2d0  shared/radiant story/BGSStoryTeller.cpp:603
 namespace ns_BGSStoryTeller_lambda_a33c8ffa_operator_call {
 namespace BSContainer
 {
@@ -1123,7 +1123,7 @@ BSContainer::ForEachResult FreeQuestInfosFunctor::operator()(TESQuest* const& ap
 }
 }   // namespace ns_BGSStoryTeller_lambda_a33c8ffa_operator_call
 
-// @f4 0x1407fb3a0
+// @f4 0x1407fb3a0  shared/radiant story/BGSStoryTeller.cpp:624
 namespace ns_BGSStoryTeller_lambda_b6de64c6_operator_call {
 struct Actor {
     uint8_t unk00[0xf4];
@@ -1168,7 +1168,7 @@ uint32_t ActorReleaseVisitor::BGSStoryTeller_lambda_b6de64c6_operator_call(Actor
 }
 }   // namespace ns_BGSStoryTeller_lambda_b6de64c6_operator_call
 
-// @f4 0x1407fb460
+// @f4 0x1407fb460  shared/radiant story/BGSStoryTeller.cpp:651
 namespace ns_BGSStoryTeller_lambda_a8a72435_operator_call {
 struct TESQuest
 {
@@ -1246,7 +1246,7 @@ int32_t BGSStoryTeller_lambda_a8a72435_operator_call(Lambda* lambda, TESQuest** 
 }
 }   // namespace ns_BGSStoryTeller_lambda_a8a72435_operator_call
 
-// @f4 0x1407fb570
+// @f4 0x1407fb570  shared/radiant story/BGSStoryTeller.cpp:912
 namespace ns_BGSStoryTeller_lambda_c8d321f0_operator_call {
 struct SaveBuffer
 {
@@ -1325,7 +1325,7 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
 }
 }   // namespace ns_BGSStoryTeller_lambda_c8d321f0_operator_call
 
-// @f4 0x1407fb670
+// @f4 0x1407fb670  shared/radiant story/BGSStoryTeller.cpp:922
 namespace ns_LoadQuestArrayHelper {
 
 // The base of every form.  src: RTTI, f4decomp_symbols.json (TESForm::GetFormByNumericID)
@@ -1395,7 +1395,7 @@ void LoadQuestArrayHelper(BGSLoadGameBuffer* apLoadGameBuffer, Unknown_Array& ar
 }
 }   // namespace ns_LoadQuestArrayHelper
 
-// @f4 0x1407fb7f0
+// @f4 0x1407fb7f0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1407,7 +1407,7 @@ bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x1407fb870
+// @f4 0x1407fb870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryTeller_lambda_e99c2b63_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1421,7 +1421,7 @@ bool BGSStoryTeller_lambda_e99c2b63_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSStoryTeller_lambda_e99c2b63_operator_call
 
-// @f4 0x1407fb900
+// @f4 0x1407fb900  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryTeller_lambda_5c0267dd_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1448,7 +1448,7 @@ bool BGSStoryTeller_lambda_5c0267dd_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_BGSStoryTeller_lambda_5c0267dd_operator_call
 
-// @f4 0x1407fb950
+// @f4 0x1407fb950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryTeller_lambda_5c0267dd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1468,7 +1468,7 @@ bool BGSStoryTeller_lambda_5c0267dd_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_BGSStoryTeller_lambda_5c0267dd_helper_func_cdecl
 
-// @f4 0x1407fb9d0
+// @f4 0x1407fb9d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryTeller_lambda_e09f45ef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1480,7 +1480,7 @@ bool BGSStoryTeller_lambda_e09f45ef_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSStoryTeller_lambda_e09f45ef_operator_call
 
-// @f4 0x1407fb9f0
+// @f4 0x1407fb9f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1492,7 +1492,7 @@ bool BGSStoryTeller_lambda_e09f45ef_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1407fba40
+// @f4 0x1407fba40  bscore/bstarrayalg.h:351
 struct Element;
 
 // An engine array of pointers laid out as the engine's arrays are.
@@ -1525,7 +1525,7 @@ uint32_t AddUnique_TESQuest_BSTArrayHeapAllocator(ElementArray* array, Element* 
     return result;
 }
 
-// @f4 0x1407fbaf0
+// @f4 0x1407fbaf0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_TESQuest_BSTArrayHeapAllocator {
 struct TESQuest;  // TESQuest
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -1547,7 +1547,7 @@ void AllocateSufficient(TESQuestPtrArray& arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_TESQuest_BSTArrayHeapAllocator
 
-// @f4 0x1407fbb30
+// @f4 0x1407fbb30  bscore/bstarrayalg.inl:118
 namespace ns_ArrayBuildHeap_TESQuest {
 struct HeapItem;
 typedef int (*Compare)(HeapItem** left, HeapItem** right);
@@ -1576,7 +1576,7 @@ void ArrayBuildHeap_TESQuest(HeapArray* self, uint32_t auiStart, uint32_t auiEnd
 }
 }   // namespace ns_ArrayBuildHeap_TESQuest
 
-// @f4 0x1407fbbf0
+// @f4 0x1407fbbf0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_76fa7e9d {
 extern "C" {
 void __fastcall BGSStoryTeller_ShutDownQuestHelper(void* teller, void* quest);
@@ -1642,7 +1642,7 @@ void RemovableArr::ForEachRemovable(CtxPair* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_76fa7e9d
 
-// @f4 0x1407fbd50
+// @f4 0x1407fbd50  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_a33c8ffa {
 struct TESQuestData
 {
@@ -1767,7 +1767,7 @@ void BSTArray_ConditionalRemove_lambda_a33c8ffa(QuestArray* apArray, const void*
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_a33c8ffa
 
-// @f4 0x1407fbee0
+// @f4 0x1407fbee0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_a8a72435 {
 extern "C" int BGSStoryTeller_lambda_a8a72435_operator_call(void* ctx, uint64_t* item, bool* removeFlag);
 
@@ -1841,7 +1841,7 @@ void UInt64Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_a8a72435
 
-// @f4 0x1407fc290
+// @f4 0x1407fc290  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTTuple_ArrayEqualFunctor {
 struct Entry
 {
@@ -1878,7 +1878,7 @@ int Find_BSTTuple_ArrayEqualFunctor(SearchArray* arArray, SearchValue* arValue, 
 }
 }   // namespace ns_Find_BSTTuple_ArrayEqualFunctor
 
-// @f4 0x1407fc2f0
+// @f4 0x1407fc2f0  bscore/bstarrayalg.h:220
 struct PairKey {
     uint32_t first;
     uint32_t second;
@@ -1902,7 +1902,7 @@ int Find_BSTTuple_uint(PairArray* array, const PairKey* key)
     return found;
 }
 
-// @f4 0x1407fc410
+// @f4 0x1407fc410  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_GetRunningQuestTopicInfoFunctor {
 namespace BSContainer {
 enum ForEachResult {
@@ -1960,7 +1960,7 @@ BSContainer::ForEachResult QuestArray::BSTArray_ForEach_GetRunningQuestTopicInfo
 }
 }   // namespace ns_BSTArray_ForEach_GetRunningQuestTopicInfoFunctor
 
-// @f4 0x1407fc4c0
+// @f4 0x1407fc4c0  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_RunQuestsFunctor {
 
 class BGSStoryEvent;
@@ -2088,7 +2088,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, Functor& arFunc)
 template void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID, RunQuestsFunctor&);
 }   // namespace ns_TESDataHandler_ForEachFormOfType_RunQuestsFunctor
 
-// @f4 0x1407fc570
+// @f4 0x1407fc570  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor {
 
 
@@ -2233,7 +2233,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, StartUpStartUpQuests
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor
 
-// @f4 0x1407fc640
+// @f4 0x1407fc640  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c8d321f0 {
 int BGSStoryTeller_lambda_c8d321f0_operator_call(void* context, void* key, void* value);
 
@@ -2282,7 +2282,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_c8d321f0(Table* table, void* aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c8d321f0
 
-// @f4 0x1407fc6e0
+// @f4 0x1407fc6e0  bscore/bstarrayalg.inl:148
 namespace ns_HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTArrayHeapAllocator {
 template <class T>
 inline void Exchange(T& first, T& second)
@@ -2317,7 +2317,7 @@ void HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTArrayHeapAllocator_Heap::H
 }
 }   // namespace ns_HeapSort_TESQuest_int_cdecl_TESQuest_TESQuest_BSTArrayHeapAllocator
 
-// @f4 0x1407fc780
+// @f4 0x1407fc780  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_TESQuest_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -2337,7 +2337,7 @@ bool IsInArray_TESQuest_ArrayEqualFunctor(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_IsInArray_TESQuest_ArrayEqualFunctor
 
-// @f4 0x1407fc7e0
+// @f4 0x1407fc7e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_TESQuest_BSTArrayHeapAllocator_TESQuest {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -2357,7 +2357,7 @@ bool IsInArray_TESQuest_BSTArrayHeapAllocator_TESQuest(PointerArray* arArray, vo
 }
 }   // namespace ns_IsInArray_TESQuest_BSTArrayHeapAllocator_TESQuest
 
-// @f4 0x1407fc840
+// @f4 0x1407fc840  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_TESQuest_ctor_uint {
 class TESQuest;
 class ScrapHeap;
@@ -2387,7 +2387,7 @@ TESQuestPtrScrapArray* TESQuestPtrScrapArray::BSScrapArray(uint32_t auiReserveSi
 }
 }   // namespace ns_BSScrapArray_TESQuest_ctor_uint
 
-// @f4 0x1407fc8b0
+// @f4 0x1407fc8b0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor_uint {
 class TESQuest;
 class ScrapHeap;
@@ -2417,7 +2417,7 @@ TESQuestPtrScrapBSTArray* TESQuestPtrScrapBSTArray::BSTArray(uint32_t aiReserveS
 }
 }   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x1407fc920
+// @f4 0x1407fc920  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2431,7 +2431,7 @@ Obj* BSTArray_TESTopicInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1407fc940
+// @f4 0x1407fc940  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_ctor_BGSStoryTeller {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -2455,7 +2455,7 @@ PointerEntryArray* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_ctor_BGSStoryTeller
 
-// @f4 0x1407fca50
+// @f4 0x1407fca50  shared/radiant story/BGSStoryTeller.cpp:397
 namespace ns_GetRunningQuestTopicInfoFunctor_ctor {
 struct GetRunningQuestTopicInfoFunctor;
 
@@ -2508,7 +2508,7 @@ void* GetRunningQuestTopicInfoFunctor_ctor(GetRunningQuestTopicInfoFunctor* apAr
 }
 }   // namespace ns_GetRunningQuestTopicInfoFunctor_ctor
 
-// @f4 0x1407fcaf0
+// @f4 0x1407fcaf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_dtor {
 struct TESTopicInfo;  // TESTopicInfo
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2550,7 +2550,7 @@ void GetRunningQuestTopicInfoFunctor_dtor(GetRunningQuestTopicInfoFunctor* self)
 }
 }   // namespace ns_GetRunningQuestTopicInfoFunctor_dtor
 
-// @f4 0x1407fcbe0
+// @f4 0x1407fcbe0  shared/radiant story/BGSStoryTeller.cpp:403
 extern bool TESQuest_GetAllMatchingInfos(void *object, void *context);
 inline bool HasObjectWordFlag(uint16_t flags, uint32_t bit) {
   return (flags >> bit) & 1;
@@ -2567,7 +2567,7 @@ uint32_t IsObjectOutsideEmbeddedContext(void *owner, void *object) {
   return !ObjectMatchesEmbeddedContext(owner, object);
 }
 
-// @f4 0x1407fcc30
+// @f4 0x1407fcc30  shared/radiant story/BGSStoryTeller.cpp:792
 namespace ns_RunQuestsFunctor_operator_call {
 // src: PC_PDB_2019 0x1407fcc30 (declaration types; members are read and written at byte offsets)
 
@@ -2604,7 +2604,7 @@ uint32_t Functor::RunQuestsFunctor_operator_call(TESQuest* apForm)
 }
 }   // namespace ns_RunQuestsFunctor_operator_call
 
-// @f4 0x1407fcca0
+// @f4 0x1407fcca0  shared/radiant story/BGSStoryTeller.cpp:850
 namespace ns_StartUpStartUpQuestsFunctor_operator_call {
 struct QUEST_DATA {
  float fQuestDelayTime;unsigned short usFlags;unsigned char ucPriority,ucQuestType;
@@ -2682,7 +2682,7 @@ void* BGSStoryTeller_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSStoryTeller_scalar_deleting_dtor
 
-// @f4 0x1407fce80
+// @f4 0x1407fce80  shared/radiant story/BGSStoryTeller.cpp:745
 void TESQuest_SetEnabled(void*, int);
 uint8_t TESQuest_FillAliases(void*, int, int, int);
 void BGSStoryTeller_BeginStartUpQuest(void*, void*);
@@ -2696,7 +2696,7 @@ void BeginStartUpQuest_bool_BGSStoryTeller(void*, void* object, void* object2)
     BGSStoryTeller_BeginStartUpQuest(object, object2);
 }
 
-// @f4 0x1407fced0
+// @f4 0x1407fced0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Clear {
 struct TESTopicInfo;  // TESTopicInfo
 
@@ -2717,7 +2717,7 @@ void TESTopicInfoPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407fcf60
+// @f4 0x1407fcf60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -2738,7 +2738,7 @@ bool ScrapPointerArray::BSTArray_TESQuest_BSScrapArrayAllocator_InitialReserve(u
 }
 }   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1407fcfa0
+// @f4 0x1407fcfa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSStoryTeller {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2758,7 +2758,7 @@ void Array::BSTArray_InitialReserve_BGSStoryTeller(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSStoryTeller
 
-// @f4 0x1407fcfe0
+// @f4 0x1407fcfe0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_MoveItems {
 struct TESTopicInfo;  // TESTopicInfo
 
@@ -2774,7 +2774,7 @@ void TESTopicInfoPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, 
 }
 }   // namespace ns_BSTArray_TESTopicInfo_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1407fd010
+// @f4 0x1407fd010  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_MoveItems {
 struct BGSStoryEvent;  // BGSStoryEvent
 
@@ -2790,7 +2790,7 @@ void BGSStoryEventArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, ui
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1407fd210
+// @f4 0x1407fd210  bscore/BSTArray.inl:1040
 void BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2809,7 +2809,7 @@ void BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
     }
 }
 
-// @f4 0x1407fd270
+// @f4 0x1407fd270  bscore/BSTArray.inl:1040
 void BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2828,7 +2828,7 @@ void BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
     }
 }
 
-// @f4 0x1407fd2d0
+// @f4 0x1407fd2d0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -2876,7 +2876,7 @@ Iterator PointerArray::BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveAt(Iterator
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1407fd370
+// @f4 0x1407fd370  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -2912,7 +2912,7 @@ Iterator PointerArray::BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_BSTArr
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1407fd400
+// @f4 0x1407fd400  bscore/BSTArray.inl:1146
 void BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2927,7 +2927,7 @@ void BSTArray_TESQuest_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint
     array->elements.size -= count;
 }
 
-// @f4 0x1407fd460
+// @f4 0x1407fd460  bscore/BSPrecisionTimer.h:89
 // src: reasoned name - builds a sized handle from a scale factor.
 extern float BSPrecisionTimer_fFrequencyMS;
 extern void* BSPrecisionTimer_GetTimer(void*, float);
@@ -2948,7 +2948,7 @@ void BuildSizedHandle(SizedHandle* self, float b)
     self->size = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * b);
 }
 
-// @f4 0x1407fd4b0
+// @f4 0x1407fd4b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2967,7 +2967,7 @@ void Array::BSTArray_TESQuest_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllo
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142a6b4a0
+// @f4 0x142a6b4a0  bscore/bscoremath.h:47
 extern float DEG_1_BGSStoryTeller;
 extern float DEG_15_BGSStoryTeller;
 
@@ -2977,7 +2977,7 @@ void init_DEG_15_BGSStoryTeller()
     DEG_15_BGSStoryTeller = DEG_1_BGSStoryTeller * 15.0f;
 }
 
-// @f4 0x142a6b4c0
+// @f4 0x142a6b4c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSStoryTeller {
 extern float DEG_TO_RAD_BGSStoryTeller;
 extern float DEG_1_BGSStoryTeller;
@@ -2988,7 +2988,7 @@ void init_DEG_1_BGSStoryTeller()
 }
 }   // namespace ns_init_DEG_1_BGSStoryTeller
 
-// @f4 0x142a6b4e0
+// @f4 0x142a6b4e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSStoryTeller[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2997,7 +2997,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryTeller()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryTeller, 0);
 }
 
-// @f4 0x142a6b4f0
+// @f4 0x142a6b4f0  shared/radiant story/BGSStoryTeller.cpp:62
 extern uint32_t FindQuestLock_uiLockCount;
 
 void init_FindQuestLock()
@@ -3005,7 +3005,7 @@ void init_FindQuestLock()
     FindQuestLock_uiLockCount = 0;
 }
 
-// @f4 0x142a6b500
+// @f4 0x142a6b500  shared/radiant story/BGSStoryTeller.cpp:60
 extern uint32_t QuestArrayLock_uiLockCount;
 
 void init_QuestArrayLock()
@@ -3013,7 +3013,7 @@ void init_QuestArrayLock()
     QuestArrayLock_uiLockCount = 0;
 }
 
-// @f4 0x142a6b510
+// @f4 0x142a6b510  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryTeller {
 extern float fHk2BSScaleSC_BGSStoryTeller;
 extern float fBS2HkScaleSC_BGSStoryTeller;
@@ -3025,7 +3025,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSStoryTeller()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryTeller
 
-// @f4 0x142a6b530
+// @f4 0x142a6b530  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryTeller {
 extern float DEG_15_BGSStoryTeller;
 extern float fMaxAngleToConsiderForwardC_BGSStoryTeller;
@@ -3036,7 +3036,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryTeller()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryTeller
 
-// @f4 0x142a6b550
+// @f4 0x142a6b550  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryTeller {
 extern float DEG_1_BGSStoryTeller;
 extern float fSmallAngleS_BGSStoryTeller;
@@ -3047,7 +3047,7 @@ void init_Movement_Constants_fSmallAngleS_BGSStoryTeller()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryTeller
 
-// @f4 0x142a6b570
+// @f4 0x142a6b570  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSStoryTeller;
 extern float fSmallAngleSpeedS_BGSStoryTeller;
 
@@ -3056,7 +3056,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStoryTeller()
     fSmallAngleSpeedS_BGSStoryTeller = DEG_1_BGSStoryTeller;
 }
 
-// @f4 0x142a6b600
+// @f4 0x142a6b600  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryTeller {
 extern float fBS2HkScaleSC_BGSStoryTeller;
 extern float vBS2HkScaleSC_BGSStoryTeller;
@@ -3072,7 +3072,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSStoryTeller()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryTeller
 
-// @f4 0x142a6b630
+// @f4 0x142a6b630  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller {
 extern float fHk2BSScaleSC_BGSStoryTeller;
 extern float vHk2BSScaleSC_BGSStoryTeller;

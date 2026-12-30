@@ -17,7 +17,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatTargetMap.h"
 
-// @f4 0x1410f9cc0
+// @f4 0x1410f9cc0  game/ai/combat/CombatBehaviorCloseMovement.cpp:668
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -306,7 +306,7 @@ void CombatBehaviorCircle::Enter() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 
-// @f4 0x1410fa710
+// @f4 0x1410fa710  game/ai/combat/CombatBehaviorCloseMovement.cpp:809
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

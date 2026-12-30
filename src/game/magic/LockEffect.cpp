@@ -12,7 +12,7 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c62790
+// @f4 0x140c62790  game/magic/LockEffect.cpp:49
 namespace ns_LockEffect_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const LockEffect_vftable[];
@@ -34,7 +34,7 @@ CombatInventoryItem* CombatInventoryItem::LockEffect_ctor()
 }
 }   // namespace ns_LockEffect_ctor
 
-// @f4 0x140c627c0
+// @f4 0x140c627c0  game/magic/LockEffect.cpp:84
 namespace ns_LockEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -74,10 +74,10 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_LockEffect_Instantiate
 
-// @f4 0x140c62880
+// @f4 0x140c62880  game/magic/LockEffect.cpp:55
 struct Lock{char level;unsigned char field01;unsigned short field02;unsigned field04;void* field08;unsigned char flags;void REFR_LOCK_SetLocked(bool);};struct Parent{Lock* TESObjectREFR_GetLock();Lock* TESObjectREFR_AddLock();void TESObjectREFR_AddLockChange();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetParent();virtual bool IsActor();};struct Effect{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Target* target;void ActiveEffect_Dispel(bool);float ActiveEffect_GetMagnitude();void LockEffect_Start();};void Effect::LockEffect_Start(){Parent* parent=target->GetParent();if(!parent || target->IsActor())return;Lock* lock=parent->TESObjectREFR_GetLock();if(lock && (!(lock->flags&2)||(lock->flags&1))){ActiveEffect_Dispel(false);return;}lock=parent->TESObjectREFR_AddLock();lock->level=(char)ActiveEffect_GetMagnitude();lock->field08=0;lock->flags=2;lock->REFR_LOCK_SetLocked(true);parent->TESObjectREFR_AddLockChange();}
 
-// @f4 0x140c62930
+// @f4 0x140c62930  game/magic/LockEffect.cpp:35
 namespace ns_CheckLockEffectTarget {
 
 struct CheckTargetArgs
@@ -100,7 +100,7 @@ bool CheckLockEffectTarget(CheckTargetArgs& arArgs)
 }
 }   // namespace ns_CheckLockEffectTarget
 
-// @f4 0x140c629a0
+// @f4 0x140c629a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LockEffect_lambda_74a8fd3a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -113,7 +113,7 @@ bool LockEffect_lambda_74a8fd3a_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_LockEffect_lambda_74a8fd3a_operator_call
 
-// @f4 0x140c62a20
+// @f4 0x140c62a20  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -124,7 +124,7 @@ bool LockEffect_lambda_b467c4de_operator_call(unsigned int* apValue, void** appO
 	return false;
 }
 
-// @f4 0x140c62ab0
+// @f4 0x140c62ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockEffect_lambda_ff45460a_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -151,7 +151,7 @@ bool LockEffect_lambda_ff45460a_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LockEffect_lambda_ff45460a_operator_call
 
-// @f4 0x140c62b00
+// @f4 0x140c62b00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockEffect_lambda_ff45460a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -171,7 +171,7 @@ bool LockEffect_lambda_ff45460a_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_LockEffect_lambda_ff45460a_helper_func_cdecl
 
-// @f4 0x140c62b80
+// @f4 0x140c62b80  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -182,7 +182,7 @@ bool LockEffect_lambda_5dabd6a3_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c62ba0
+// @f4 0x140c62ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockEffect_lambda_5dabd6a3_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -222,7 +222,7 @@ void* ScalarDeletingDestructor(LockEffect* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x142a96900
+// @f4 0x142a96900  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect();
@@ -242,7 +242,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEf
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockEffect
 
-// @f4 0x142a96930
+// @f4 0x142a96930  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -251,7 +251,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a96940
+// @f4 0x142a96940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -263,7 +263,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockEffect
 
-// @f4 0x142a96950
+// @f4 0x142a96950  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -273,7 +273,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockEffect);
 }
 
-// @f4 0x142a96960
+// @f4 0x142a96960  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -285,7 +285,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockEffect
 
-// @f4 0x142a96970
+// @f4 0x142a96970  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LockEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -294,7 +294,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LockEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LockEffect, 0);
 }
 
-// @f4 0x142a96980
+// @f4 0x142a96980  game/magic/LockEffect.cpp:41
 namespace ns_init_lockRegistrar {
 extern unsigned char lockRegistrar[];
 

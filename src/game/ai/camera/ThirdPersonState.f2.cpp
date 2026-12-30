@@ -21,7 +21,7 @@
 #include "types/PlayerControls.h"
 #include "types/bhkWorld.h"
 
-// @f4 0x1412523e0
+// @f4 0x1412523e0  game/ai/camera/ThirdPersonState.cpp:1161
 namespace ns_ThirdPersonState_HandleEvent {
 
 
@@ -237,7 +237,7 @@ void ThirdPersonState::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_ThirdPersonState_HandleEvent
 
-// @f4 0x1412531f0
+// @f4 0x1412531f0  game/ai/camera/ThirdPersonState.cpp:811
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -431,7 +431,7 @@ void ThirdPersonState::UpdateOffsets()
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1412548d0
+// @f4 0x1412548d0  game/ai/camera/ThirdPersonState.cpp:583
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -622,7 +622,7 @@ void ThirdPersonState::SearchForClosestCollisionPoint(NiPoint3& arCasterOrigin, 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1412556a0
+// @f4 0x1412556a0  game/ai/camera/ThirdPersonState.cpp:536
 namespace ns_CalcCameraDistanceFromSearchHitPoint {
 class NiPoint3 {
 public:

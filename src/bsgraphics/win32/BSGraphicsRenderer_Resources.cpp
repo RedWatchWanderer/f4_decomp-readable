@@ -13,7 +13,7 @@
 #include "shared/BSTAtomicValue.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
-// @f4 0x141d35ac0
+// @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
 extern __declspec(thread) unsigned int BSGraphics_uiLODLevel;
 
@@ -24,7 +24,7 @@ void BSGraphics_Renderer_SetTextureLoadLevel(void* unused, unsigned int auiLevel
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureLoadLevel
 
-// @f4 0x141d35af0
+// @f4 0x141d35af0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1128
 namespace ns_BSGraphics_Renderer_ReadStreamingTextureData {
 // src: PC_PDB_2019 0x141d35af0
 
@@ -145,7 +145,7 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
 }
 }   // namespace ns_BSGraphics_Renderer_ReadStreamingTextureData
 
-// @f4 0x141d35c00
+// @f4 0x141d35c00  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:929
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -412,7 +412,7 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
 }
 }   // namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream
 
-// @f4 0x141d35f40
+// @f4 0x141d35f40  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1298
 namespace ns_BSGraphics_Renderer_LoadUpgradeTextureDataFromStream {
 struct NiBinaryStream
 {
@@ -563,7 +563,7 @@ void BSGraphics::Renderer::LoadUpgradeTextureDataFromStream(BSGraphics::Texture*
 }
 }   // namespace ns_BSGraphics_Renderer_LoadUpgradeTextureDataFromStream
 
-// @f4 0x141d36060
+// @f4 0x141d36060  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1185
 namespace ns_BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -614,7 +614,7 @@ bool Renderer::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture*
 }
 }   // namespace ns_BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice
 
-// @f4 0x141d36190
+// @f4 0x141d36190  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1155
 namespace ns_BSGraphics_Renderer_ReadTextureDataToAraySlice {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -755,7 +755,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiB
 }
 }   // namespace ns_BSGraphics_Renderer_ReadTextureDataToAraySlice
 
-// @f4 0x141d363a0
+// @f4 0x141d363a0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1322
 namespace ns_BSGraphics_Renderer_CanTextureDegrade {
 extern uint8_t BSGraphics_bEnableDegrades;
 
@@ -778,7 +778,7 @@ bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *apTex
 }
 }   // namespace ns_BSGraphics_Renderer_CanTextureDegrade
 
-// @f4 0x141d363e0
+// @f4 0x141d363e0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:94
 namespace ns_BSGraphics_Renderer_SetDegradesEnabled {
 extern uint8_t BSGraphics_bEnableDegrades;
 
@@ -794,7 +794,7 @@ void Renderer::BSGraphics_Renderer_SetDegradesEnabled(bool abEnable)
 }
 }   // namespace ns_BSGraphics_Renderer_SetDegradesEnabled
 
-// @f4 0x141d363f0
+// @f4 0x141d363f0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1288
 // An object with a byte flag at +0x3e.
 struct FlaggedObject
 {
@@ -819,7 +819,7 @@ bool BSGraphics_Renderer_TextureUpgrade(void* a_context, FlaggedObject* a_object
 	return true;
 }
 
-// @f4 0x141d36410
+// @f4 0x141d36410  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1233
 namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade {
 namespace BSResource {
 struct ID {
@@ -900,13 +900,13 @@ bool BSGraphics::Renderer::StreamingTextureUpgrade(Texture *apTexture, unsigned 
 }
 }   // namespace ns_BSGraphics_Renderer_StreamingTextureUpgrade
 
-// @f4 0x141d36580
+// @f4 0x141d36580  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1282
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_FinishStreamingTextureUpgrade()
 {
 }
 
-// @f4 0x141d36590
+// @f4 0x141d36590  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1218
 namespace ns_BSGraphics_Renderer_TextureDegrade {
 extern "C" void* BSGraphics_pData;
 extern "C" void BSD3DResourceCreator_AddDeferredTextureCopy(void* self, void* a, uint32_t b, uint32_t c);
@@ -929,7 +929,7 @@ extern "C" Obj* BSGraphics_Renderer_TextureDegrade(Obj* self, Obj* apTexture, ui
 }
 }   // namespace ns_BSGraphics_Renderer_TextureDegrade
 
-// @f4 0x141d365e0
+// @f4 0x141d365e0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:106
 // Returns the number of bits per pixel of a DXGI format, or 0 for an unknown one.
 size_t BSGraphics_BitsPerPixel(int format)
 {
@@ -1053,7 +1053,7 @@ size_t BSGraphics_BitsPerPixel(int format)
     }
 }
 
-// @f4 0x141d366d0
+// @f4 0x141d366d0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:240
 namespace ns_BSGraphics_GetMipSizes {
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
@@ -1115,7 +1115,7 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }
 }   // namespace ns_BSGraphics_GetMipSizes
 
-// @f4 0x141d36800
+// @f4 0x141d36800  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:317
 struct BSGraphics_GetChunkSizes_Entry
 {
     uint8_t  unk00[0xc];
@@ -1130,7 +1130,7 @@ void BSGraphics_GetChunkSizes(uint32_t* out, const BSGraphics_GetChunkSizes_Entr
         out[i] = entries[i].value;
 }
 
-// @f4 0x141d36830
+// @f4 0x141d36830  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:327
 namespace ns_BSGraphics_CanDegrade {
 extern bool BSGraphics_bEnableDegrades;
 
@@ -1148,7 +1148,7 @@ bool BSGraphics_CanDegrade(uint32_t auiWidth, uint32_t auiHeight, uint32_t auiMi
 }
 }   // namespace ns_BSGraphics_CanDegrade
 
-// @f4 0x141d36860
+// @f4 0x141d36860  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:338
 namespace ns_BSGraphics_MakeSRGB {
 namespace BSGraphics
 {
@@ -1194,7 +1194,7 @@ namespace BSGraphics
 }
 }   // namespace ns_BSGraphics_MakeSRGB
 
-// @f4 0x141d36930
+// @f4 0x141d36930  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:373
 #pragma push_macro("FOUR_CC")
 namespace ns_BSGraphics_GetDXGIFormat {
 enum DXGI_FORMAT {
@@ -1294,7 +1294,7 @@ DXGI_FORMAT GetDdsDxgiFormat(const DdsPixelFormat& arPixelFormat) {
 }   // namespace ns_BSGraphics_GetDXGIFormat
 #pragma pop_macro("FOUR_CC")
 
-// @f4 0x141d36c10
+// @f4 0x141d36c10  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:556
 namespace ns_BSGraphics_GetSurfaceInfo {
 namespace BSGraphics
 {
@@ -1383,7 +1383,7 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
 }
 }   // namespace ns_BSGraphics_GetSurfaceInfo
 
-// @f4 0x141d36d00
+// @f4 0x141d36d00  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:634
 namespace ns_BSGraphics_FillInitData {
 // stand-in: the texture description stored with a texture archive record
 struct TextureHeader {
@@ -1470,7 +1470,7 @@ void BSGraphics_FillInitData(const TextureHeader* aHeader, uint32_t auiSkippedMi
 }
 }   // namespace ns_BSGraphics_FillInitData
 
-// @f4 0x141d36f10
+// @f4 0x141d36f10  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:686
 namespace ns_BSGraphics_CreateTexture {
 struct NodePool;
 
@@ -1552,7 +1552,7 @@ Texture* BSGraphics_CreateTexture(const TextureHeader* arHeader, bool abForceSRG
 }
 }   // namespace ns_BSGraphics_CreateTexture
 
-// @f4 0x141d36fd0
+// @f4 0x141d36fd0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:713
 namespace ns_BSGraphics_RegisterD3DTexture {
 extern long BSGraphics_uiTotalTextureCount;
 extern uint64_t BSGraphics_uiTotalTextureMemory;
@@ -1629,7 +1629,7 @@ void RegisterD3DTexture(ID3D11Texture2D* apTexture) {
 }
 }   // namespace ns_BSGraphics_RegisterD3DTexture
 
-// @f4 0x141d370b0
+// @f4 0x141d370b0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:733
 namespace ns_BSGraphics_UnregisterD3DTexture {
 struct ID3D11Texture2D;
 struct D3D11_TEXTURE2D_DESC {
@@ -1692,7 +1692,7 @@ void BSGraphics::UnregisterD3DTexture(ID3D11Texture2D* apTexture)
 }
 }   // namespace ns_BSGraphics_UnregisterD3DTexture
 
-// @f4 0x141d37190
+// @f4 0x141d37190  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:753
 namespace ns_BSGraphics_LoadTextureData {
 struct IUnknown {
   virtual long QueryInterface(const void *iid, void **object) = 0;
@@ -1893,7 +1893,7 @@ void LoadTextureData(Texture *apTexture, const char *apData,
 } // namespace BSGraphics
 }   // namespace ns_BSGraphics_LoadTextureData
 
-// @f4 0x141d37520
+// @f4 0x141d37520  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:864
 namespace ns_BSGraphics_LoadTextureDataToArraySlice {
 enum TextureFormat {
   format_R8G8_B8G8_UNORM = 68,
@@ -2051,7 +2051,7 @@ bool BSGraphics_LoadTextureDataToArraySlice(RenderTexture *apTexture, const unsi
 }
 }   // namespace ns_BSGraphics_LoadTextureDataToArraySlice
 
-// @f4 0x141d377a0
+// @f4 0x141d377a0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:901
 namespace ns_BSGraphics_CreateLooseDDSTexture {
 // The resource system's binary stream, as far as this function needs it (PC_PDB_2019: BSResourceNiBinaryStream is
 // 48 bytes, NiBinaryStream at 0, then spStream (16), pBuffer (24), uiStreamPos (32) and eLastError (40)).
@@ -2235,7 +2235,7 @@ BSGraphics::Texture* BSGraphics::CreateLooseDDSTexture(BSResourceNiBinaryStream*
 }
 }   // namespace ns_BSGraphics_CreateLooseDDSTexture
 
-// @f4 0x141d37990
+// @f4 0x141d37990  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1017
 namespace ns_BSGraphics_InitImagespaceLUT {
 namespace MemoryManager
 {
@@ -2365,7 +2365,7 @@ void InitImagespaceLUT()
 }
 }   // namespace ns_BSGraphics_InitImagespaceLUT
 
-// @f4 0x141d37b50
+// @f4 0x141d37b50  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:1078
 namespace ns_BSGraphics_CreateStreamingDDSTexture {
 namespace BSResource {
 struct ID {
@@ -2455,7 +2455,7 @@ bool BSGraphics::CreateStreamingDDSTexture(const BSTextureStreamer::NativeDesc<T
 }
 }   // namespace ns_BSGraphics_CreateStreamingDDSTexture
 
-// @f4 0x141d37d40
+// @f4 0x141d37d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2477,7 +2477,7 @@ bool BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call(HandleOwner* own
 }
 }   // namespace ns_BSGraphicsRenderer_Resources_lambda_bc2b3904_operator_call
 
-// @f4 0x141d37dd0
+// @f4 0x141d37dd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSGraphicsRenderer_Resources_lambda_1191c119_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
@@ -2497,7 +2497,7 @@ bool BSGraphicsRenderer_Resources_lambda_1191c119_operator_call(void* context, M
 }
 }   // namespace ns_BSGraphicsRenderer_Resources_lambda_1191c119_operator_call
 
-// @f4 0x141d37e20
+// @f4 0x141d37e20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
@@ -2515,7 +2515,7 @@ bool BSGraphicsRenderer_Resources_lambda_1191c119_helper_func_cdecl(ManagedObjec
     return true;
 }
 
-// @f4 0x141d37ee0
+// @f4 0x141d37ee0  bsgraphics/win32/directxtex/directxtex.inl:109
 namespace ns_DirectX_IsSRGB {
 // True for the value kinds 29, 72, 75, 78, 91, 93 and 99. Real name and enum unknown.
 
@@ -2536,7 +2536,7 @@ bool DirectX_IsSRGB(int32_t fmt)
 }
 }   // namespace ns_DirectX_IsSRGB
 
-// @f4 0x141d37f60
+// @f4 0x141d37f60  bsgraphics/BSGraphicsState.h:152
 // movzx eax, byte ptr [rcx + 0x3b1]. // src: reasoned name
 
 unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
@@ -2544,7 +2544,7 @@ unsigned char BSGraphics_State_QImmediateTextureLoads(void* self, void* a2)
     return *(unsigned char*)((char*)self + 0x3b1);
 }
 
-// @f4 0x141d37f70
+// @f4 0x141d37f70  bsgraphics/win32/BSD3DResourceCreator.h:177
 void BSD3DResourceCreator_TextureCreationRequest_Setup(uint64_t *destination, uint64_t first, uint64_t second,
                    uint64_t third) {
   destination[0] = first;

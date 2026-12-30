@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "BSPathingLocation.h"
 
-// @f4 0x14074cd80
+// @f4 0x14074cd80  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:318
 namespace ns_NavMeshInfo_RemoveDuplicateConnections {
 // src: PDB 1.10.155 (base, IncRef and DecRef; a private copy of the flag-only header with the inline count changes)
 struct BSIntrusiveRefCounted

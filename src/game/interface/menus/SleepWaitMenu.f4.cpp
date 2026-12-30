@@ -28,7 +28,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "types/UI.h"
 
-// @f4 0x1412b0ba0
+// @f4 0x1412b0ba0  game/interface/menus/SleepWaitMenu.cpp:90
 namespace ns_SleepWaitMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -345,7 +345,7 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
 }
 }   // namespace ns_SleepWaitMenu_ctor
 
-// @f4 0x1412b0df0
+// @f4 0x1412b0df0  game/interface/menus/SleepWaitMenu.cpp:130
 namespace ns_SleepWaitMenu_dtor {
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
   char menuState[0x50];
@@ -444,7 +444,7 @@ SleepWaitMenu::~SleepWaitMenu() {
 }
 }   // namespace ns_SleepWaitMenu_dtor
 
-// @f4 0x1412b0f40
+// @f4 0x1412b0f40  game/interface/menus/SleepWaitMenu.cpp:142
 namespace ns_SleepWaitMenu_ProcessMessage {
 namespace InterfaceStrings
 {
@@ -827,7 +827,7 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
 }
 }   // namespace ns_SleepWaitMenu_ProcessMessage
 
-// @f4 0x1412b1510
+// @f4 0x1412b1510  game/interface/menus/SleepWaitMenu.cpp:310
 namespace ns_SleepWaitMenu_ToggleOpenSleepWaitMenu {
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
@@ -930,7 +930,7 @@ void SleepWaitMenu::ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> ahFur
 }
 }   // namespace ns_SleepWaitMenu_ToggleOpenSleepWaitMenu
 
-// @f4 0x1412b1720
+// @f4 0x1412b1720  game/interface/menus/SleepWaitMenu.cpp:281
 namespace ns_SleepWaitMenu_OnAccept {
 namespace Scaleform {
 namespace GFx {
@@ -1041,7 +1041,7 @@ void SleepWaitMenu::OnAccept() {
 }
 }   // namespace ns_SleepWaitMenu_OnAccept
 
-// @f4 0x1412b2340
+// @f4 0x1412b2340  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1116,7 +1116,7 @@ IMenu* TMenuFactory<SleepWaitMenu, &g_pSleepWaitMenuName>::CreateMenu(UIMessage&
 }
 }   // namespace ns_TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu
 
-// @f4 0x142acee70
+// @f4 0x142acee70  game/interface/menus/SleepWaitMenu.cpp:35
 namespace ns_init_iDefaultWaitHours {
 // src: PC_PDB_2019 0x142acee70: iDefaultWaitHours. One definition, two functions: its dynamic initializer 0x142acee70 and its atexit
 // destructor 0x142bf5500.

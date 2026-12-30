@@ -32,7 +32,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14005b720
+// @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
 // src: signed comparisons bound the input to the supplied minimum and maximum.
 int ClampSignedInteger(int x, int mi, int ma)
@@ -43,7 +43,7 @@ int ClampSignedInteger(int x, int mi, int ma)
 }
 }   // namespace ns_hkMath_clamp_int_int_int_CellHfCollision
 
-// @f4 0x14005b740
+// @f4 0x14005b740  shared/havok/CellHfCollision.cpp:70
 namespace ns_CellHfCollision_ctor {
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a1);
@@ -86,7 +86,7 @@ CellHfCollision::CellHfCollision()
 }
 }   // namespace ns_CellHfCollision_ctor
 
-// @f4 0x14005b7a0
+// @f4 0x14005b7a0  shared/havok/CellHfCollision.cpp:73
 namespace ns_CellHfCollision_dtor {
 uint64_t CellHfCollision_Kill();
 uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(uint64_t);
@@ -106,7 +106,7 @@ uint64_t CellHfCollision_dtor(uint64_t self)
 }
 }   // namespace ns_CellHfCollision_dtor
 
-// @f4 0x14005c2c0
+// @f4 0x14005c2c0  shared/havok/CellHfCollision.cpp:209
 #pragma push_macro("NIOBJ_VSLOT")
 namespace ns_CellHfCollision_Add {
 class bhkWorld;
@@ -177,7 +177,7 @@ bool CellHfCollision::Add(bhkWorld* apWorld)
 }   // namespace ns_CellHfCollision_Add
 #pragma pop_macro("NIOBJ_VSLOT")
 
-// @f4 0x14005c390
+// @f4 0x14005c390  shared/havok/CellHfCollision.cpp:94
 namespace ns_CellHfCollision_Remove {
 class bhkNPCollisionObject {
 public:
@@ -218,7 +218,7 @@ void CellHfCollision::Remove()
 }
 }   // namespace ns_CellHfCollision_Remove
 
-// @f4 0x14005c3f0
+// @f4 0x14005c3f0  shared/havok/CellHfCollision.cpp:238
 namespace ns_CellHfCollision_CalcAabb {
 class bhkNPCollisionObject { public: const hknpBody* GetBody() const; };
 template<class T,class Allocator> class BSTArray {
@@ -250,7 +250,7 @@ void CellHfCollision::CalcAabb(hkAabb& arAabb) const {
 }
 }   // namespace ns_CellHfCollision_CalcAabb
 
-// @f4 0x14005cb90
+// @f4 0x14005cb90  shared/havok/CellHfCollision.cpp:325
 namespace ns_CellHfCollision_LoadChunkData {
 struct TESFile {
     unsigned char header[0x2b8];
@@ -310,7 +310,7 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 }
 }   // namespace ns_CellHfCollision_LoadChunkData
 
-// @f4 0x14005cc80
+// @f4 0x14005cc80  shared/havok/CellHfCollision.cpp:83
 namespace ns_CellHfCollision_lambda_99ec5571_operator_call {
 class NiCollisionObject {
 public:
@@ -388,7 +388,7 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
 }
 }   // namespace ns_CellHfCollision_lambda_99ec5571_operator_call
 
-// @f4 0x14005ccf0
+// @f4 0x14005ccf0  shared/havok/CellHfCollision.cpp:87
 namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl {
 class NiCollisionObject {
 public:
@@ -466,7 +466,7 @@ uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 }
 }   // namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl
 
-// @f4 0x14005cd70
+// @f4 0x14005cd70  shared/havok/CellHfCollision.cpp:96
 struct I {
     virtual void f0();
     virtual void f1();
@@ -524,7 +524,7 @@ int CellHfCollision_lambda_c751aa84_operator_call(void* a, I* p)
     return 1;
 }
 
-// @f4 0x14005cd90
+// @f4 0x14005cd90  shared/havok/CellHfCollision.cpp:99
 namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl {
 struct bhkNPCollisionObject {
     virtual void f0();
@@ -584,7 +584,7 @@ int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* pcol
 }
 }   // namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl
 
-// @f4 0x14005cdd0
+// @f4 0x14005cdd0  shared/havok/CellHfCollision.cpp:213
 namespace ns_CellHfCollision_lambda_d499f39c_operator_call {
 class NiCollisionObject {
 public:
@@ -688,7 +688,7 @@ uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t self, uint64_t p
 }
 }   // namespace ns_CellHfCollision_lambda_d499f39c_operator_call
 
-// @f4 0x14005ce40
+// @f4 0x14005ce40  shared/havok/CellHfCollision.cpp:241
 namespace ns_CellHfCollision_lambda_03967178_operator_call {
 struct Bound
 {
@@ -743,7 +743,7 @@ int BoundAccumulator::CellHfCollision_lambda_03967178_operator_call(void* pcolOb
 }
 }   // namespace ns_CellHfCollision_lambda_03967178_operator_call
 
-// @f4 0x14005cea0
+// @f4 0x14005cea0  bscore/BSTArray.inl:629
 struct Outer_cea0 { void* data; uint32_t cap; char pad[4]; BSTArrayBase array; };
 uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj)
 {
@@ -762,7 +762,7 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject(Outer_cea0* self, void* obj
     return idx;
 }
 
-// @f4 0x14005cf10
+// @f4 0x14005cf10  bscore/BSTArray.inl:629
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape {
 extern "C" long _InterlockedCompareExchange(long*, long, long);
 
@@ -825,7 +825,7 @@ uint32_t BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShap
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape
 
-// @f4 0x14005d030
+// @f4 0x14005d030  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_hknpShape {
 // addr: 0x14005d030
 // src: public symbol name, PC_PDB_2019 0x14005d030
@@ -857,7 +857,7 @@ void LocalBSTArray::BSTArray_ConstructItems_hknpShape(unsigned int aiStartIndex,
 }
 }   // namespace ns_BSTArray_ConstructItems_hknpShape
 
-// @f4 0x14005d0f0
+// @f4 0x14005d0f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_03967178 {
 void* bhkNPCollisionObject_GetBody(void* obj);
 
@@ -919,7 +919,7 @@ int BSTArray_ForEach_lambda_03967178(ObjList* list, Bounds** functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_03967178
 
-// @f4 0x14005d240
+// @f4 0x14005d240  bscore/BSTArray.h:700
 class BSTArray_ForEach_lambda_c751aa84Target;
 
 class Element
@@ -997,7 +997,7 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
     return 1;
 }
 
-// @f4 0x14005d2a0
+// @f4 0x14005d2a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d499f39c {
 namespace BSContainer
 {
@@ -1107,7 +1107,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_d499f39c(PtrArray* self, cons
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d499f39c
 
-// @f4 0x14005d340
+// @f4 0x14005d340  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hknpMaterial {
 extern "C" void hknpMaterial_ctor(void*);
 void hkArrayUtil_construct_hknpMaterial(void* t, int32_t n)
@@ -1121,7 +1121,7 @@ void hkArrayUtil_construct_hknpMaterial(void* t, int32_t n)
 }
 }   // namespace ns_hkArrayUtil_construct_hknpMaterial
 
-// @f4 0x14005d4c0
+// @f4 0x14005d4c0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hknpMaterial {
 extern "C" void hknpMaterial_ctor_2(void*, void*);
 void hkArrayUtil_constructWithCopy_hknpMaterial(void* t, int32_t n, void* tcopy)
@@ -1135,7 +1135,7 @@ void hkArrayUtil_constructWithCopy_hknpMaterial(void* t, int32_t n, void* tcopy)
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hknpMaterial
 
-// @f4 0x14005d530
+// @f4 0x14005d530  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMinMaxQuadTree_MinMaxLevel {
 // addr: 0x14005d530
 // src: public symbol name, PC_PDB_2019 0x14005d530
@@ -1190,7 +1190,7 @@ void hkArrayUtil_destruct_hknpMinMaxQuadTree_MinMaxLevel(MinMaxLevel* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpMinMaxQuadTree_MinMaxLevel
 
-// @f4 0x14005d660
+// @f4 0x14005d660  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision {
 // hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1216,7 +1216,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision
 
-// @f4 0x14005d6e0
+// @f4 0x14005d6e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpConstraintCinfo {
 
 
@@ -1255,7 +1255,7 @@ void hkArrayUtil::destruct<hknpConstraintCinfo>(hknpConstraintCinfo* elements, i
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpConstraintCinfo
 
-// @f4 0x14005d760
+// @f4 0x14005d760  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMaterial {
 // A plain pointer to a constant string; its destructor lives in another unit.
 class hkStringPtr
@@ -1295,7 +1295,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hknpMaterial>(hknpMaterial* t, int n, hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayUtil_destruct_hknpMaterial
 
-// @f4 0x14005d7e0
+// @f4 0x14005d7e0  Havok/common/serialize/util/hkSerializeUtil.inl:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSerializeUtil_loadObject_hknpShape {
 // src: Havok 2014.1 SDK (hk2014_1_0_r1) Source/Common/Serialize/Util/hkSerializeUtil.inl:33 (loadObject<T>(const void*, int, ErrorDetails*)),
@@ -1352,7 +1352,7 @@ hknpShape* hkSerializeUtil_loadObject_hknpShape(const void* buf, int bufLen, hkS
 }   // namespace ns_hkSerializeUtil_loadObject_hknpShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14005d8b0
+// @f4 0x14005d8b0  Havok/common/serialize/resource/hkObjectResource.h:43
 namespace ns_hkObjectResource_stealContents_hknpShape {
 class hkBuiltinTypeRegistry {
 public:
@@ -1381,7 +1381,7 @@ void hkObjectResource_stealContents_hknpShape(uint64_t self)
 }
 }   // namespace ns_hkObjectResource_stealContents_hknpShape
 
-// @f4 0x14005d910
+// @f4 0x14005d910  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_ctor {
 // BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::BSTArray  // src: PDB 1.10.155
 // Initializes the heap allocator base and the array-state base.
@@ -1402,7 +1402,7 @@ BSTArrayObj* BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_ctor(
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14005dd00
+// @f4 0x14005dd00  Havok/common/base/types/geometry/aabb/hkAabb.h:25
 namespace ns_hkAabb_ctor {
 class hkAabb;
 // Returns the given object unchanged.
@@ -1420,7 +1420,7 @@ __m128* CopyAlignedVector(__m128* destination, const __m128* source)
     return destination;
 }
 
-// @f4 0x14005dd20
+// @f4 0x14005dd20  shared/havok/CellHfCollision.cpp:33
 namespace ns_hknpBSHeightFieldShape_ctor {
 extern "C" {
 void hknpHeightFieldShape_ctor(void* shape, const void* config);
@@ -1539,7 +1539,7 @@ hknpBodyCinfo::hknpBodyCinfo(const hknpBodyCinfo& other) :
 }   // namespace ns_hknpBodyCinfo_ctor_CellHfCollision
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14005de80
+// @f4 0x14005de80  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:30
 namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision {
 struct hkStringPtr
 {
@@ -1601,7 +1601,7 @@ hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSys
 }
 }   // namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision
 
-// @f4 0x14005df10
+// @f4 0x14005df10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor {
 struct ScrapArr {
     RefBase** data;
@@ -1637,7 +1637,7 @@ void ScrapArr::BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dto
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14005dfc0
+// @f4 0x14005dfc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 typedef void (*Fn)(void*, void*, uint32_t);
@@ -1660,7 +1660,7 @@ void hkArray_unsigned_short_hkContainerHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e020
+// @f4 0x14005e020  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_dtor {
 // Empties an hkArray of 4-byte elements and gives its buffer back to the container allocator, unless the array
 // does not own its buffer.
@@ -1712,7 +1712,7 @@ void hkArray::hkArray_unsigned_int_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e080
+// @f4 0x14005e080  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -1761,7 +1761,7 @@ void hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor(HavokA
 }
 }   // namespace ns_hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e220
+// @f4 0x14005e220  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 typedef void (*Fn)(void*, void*, uint32_t);
@@ -1784,7 +1784,7 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e280
+// @f4 0x14005e280  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_CellHfCollision {
 // A reference-counted object: the low 16 bits of the counter word count references.
 struct hkReferencedObject
@@ -1881,7 +1881,7 @@ void Array::hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_CellHfCollision
 
-// @f4 0x14005e350
+// @f4 0x14005e350  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor {
 // hkArray<hknpConstraintCinfo, hkContainerHeapAllocator>::~hkArray
 // src: PDB 1.10.155 0x14005e350
@@ -1983,7 +1983,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor(hkArray* self)
 }
 }   // namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e420
+// @f4 0x14005e420  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -2036,7 +2036,7 @@ void hkArray::hkArray_hknpMaterial_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e4b0
+// @f4 0x14005e4b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor {
 // Empties an hkArray of 64-byte elements and gives its buffer back to the container allocator, unless the array
 // does not own its buffer.
@@ -2092,7 +2092,7 @@ void hkArray::hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor
 
-// @f4 0x14005e5a0
+// @f4 0x14005e5a0  Havok/common/base/types/hkrefptr.inl:61
 struct hkRefPtr_hkReferencedObject_dtor_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -2119,7 +2119,7 @@ void hkRefPtr_hkReferencedObject_dtor(hkRefPtr_hkReferencedObject_dtor_Object** 
     *pointer = 0;
 }
 
-// @f4 0x14005e600
+// @f4 0x14005e600  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkLocalFrame_dtor {
 class hkClass;
 
@@ -2162,7 +2162,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefPtr_hkLocalFrame_dtor
 
-// @f4 0x14005e660
+// @f4 0x14005e660  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkObjectResource_dtor {
 class hkClass;
 
@@ -2205,7 +2205,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefPtr_hkObjectResource_dtor
 
-// @f4 0x14005e6c0
+// @f4 0x14005e6c0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpShape_dtor_CellHfCollision {
 class hkClass;
 
@@ -2248,7 +2248,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefPtr_hknpShape_dtor_CellHfCollision
 
-// @f4 0x14005e720
+// @f4 0x14005e720  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkpConstraintData_dtor {
 class hkClass;
 
@@ -2350,7 +2350,7 @@ void hknpMinMaxQuadTree_MinMaxLevel_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_dtor
 
-// @f4 0x14005e890
+// @f4 0x14005e890  shared/havok/CellHfCollision.cpp:38
 namespace ns_hknpBSHeightFieldShape_dtor {
 struct Member30
 {
@@ -2553,7 +2553,7 @@ void hknpMinMaxQuadTree::hknpMinMaxQuadTree_dtor()
 }
 }   // namespace ns_hknpMinMaxQuadTree_dtor
 
-// @f4 0x14005eac0
+// @f4 0x14005eac0  Havok/common/base/types/properties/hkRefCountedProperties.h:24
 namespace ns_hkRefCountedProperties_operator_new_CellHfCollision {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2565,7 +2565,7 @@ void hkRefCountedProperties_operator_new_CellHfCollision()
 }
 }   // namespace ns_hkRefCountedProperties_operator_new_CellHfCollision
 
-// @f4 0x14005eaf0
+// @f4 0x14005eaf0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.h:21
 namespace ns_hknpCompressedHeightFieldShape_operator_new {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2577,7 +2577,7 @@ void hknpCompressedHeightFieldShape_operator_new(uint64_t nbytes)
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_operator_new
 
-// @f4 0x14005eb20
+// @f4 0x14005eb20  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:26
 namespace ns_hknpPhysicsSystemData_operator_new {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2589,7 +2589,7 @@ void hknpPhysicsSystemData_operator_new(uint64_t nbytes)
 }
 }   // namespace ns_hknpPhysicsSystemData_operator_new
 
-// @f4 0x14005eb60
+// @f4 0x14005eb60  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.h:29
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2619,7 +2619,7 @@ void hknpMinMaxQuadTree_MinMaxLevel_operator_delete(void* p)
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_delete
 
-// @f4 0x14005eba0
+// @f4 0x14005eba0  Havok/physics/physics/dynamics/body/hknpBody.h:273
 namespace ns_hknpBodyCinfo_operator_delete {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2632,7 +2632,7 @@ void hknpBodyCinfo_operator_delete(void* p)
 }
 }   // namespace ns_hknpBodyCinfo_operator_delete
 
-// @f4 0x14005ebe0
+// @f4 0x14005ebe0  Havok/physics/physics/dynamics/constraint/hknpConstraintCinfo.h:22
 namespace ns_hknpConstraintCinfo_operator_delete {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2645,7 +2645,7 @@ void hknpConstraintCinfo_operator_delete(void* p)
 }
 }   // namespace ns_hknpConstraintCinfo_operator_delete
 
-// @f4 0x14005ec20
+// @f4 0x14005ec20  Havok/physics/physics/collide/shape/composite/heightfield/hknpHeightFieldShape.h:74
 namespace ns_hknpHeightFieldShape_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2682,7 +2682,7 @@ void Cls::hknpHeightFieldShape_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hknpHeightFieldShape_operator_delete
 
-// @f4 0x14005ec70
+// @f4 0x14005ec70  Havok/physics/physics/dynamics/material/hknpMaterial.h:77
 namespace ns_hknpMaterial_operator_delete {
 extern "C" void* (*__imp_TlsGetValue)(uint32_t idx);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2695,7 +2695,7 @@ void hknpMaterial_operator_delete(void* p)
 }
 }   // namespace ns_hknpMaterial_operator_delete
 
-// @f4 0x14005ecb0
+// @f4 0x14005ecb0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:26
 namespace ns_hknpPhysicsSystemData_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2732,7 +2732,7 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hknpPhysicsSystemData_operator_delete
 
-// @f4 0x14005ed00
+// @f4 0x14005ed00  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3073,7 +3073,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpPhysicsSystemData_scalar_deleting_dtor
 
-// @f4 0x14005f300
+// @f4 0x14005f300  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -3091,7 +3091,7 @@ uint32_t BSTArray_AddUninitialized_bhkNPCollisionObject(BhkNPCollisionObjectPtrA
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x14005f340
+// @f4 0x14005f340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized {
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* self, void* functor, unsigned int n, unsigned int elem);
 extern "C" char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -3122,7 +3122,7 @@ unsigned int BSTArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14005f380
+// @f4 0x14005f380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear {
 struct Object;
 struct Object2;
@@ -3188,7 +3188,7 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14005f400
+// @f4 0x14005f400  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_CellHfCollision {
 // src: PC_PDB_2019 0x14005f400
 
@@ -3220,7 +3220,7 @@ void BSTArray<T, Allocator>::DestructItems(unsigned int aiStartIndex, unsigned i
 template class BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_DestructItems_CellHfCollision
 
-// @f4 0x14005f450
+// @f4 0x14005f450  gamebryo/corelibs/nimain/NiQuaternion.inl:184
 namespace ns_NiQuaternion_FromAngleAxisX {
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
@@ -3243,7 +3243,7 @@ void NiQuaternion::FromAngleAxisX(float fAngle)
 }
 }   // namespace ns_NiQuaternion_FromAngleAxisX
 
-// @f4 0x14005f580
+// @f4 0x14005f580  gamebryo/corelibs/nimain/win32/NiMath.inl:100
 // src: PC_PDB_2019 0x14005f580 (function name)
 // src: PDB 1.10.155 (parameter names)
 void NiSinCos(float fRadians, float& fSin, float& fCos)
@@ -3252,7 +3252,7 @@ void NiSinCos(float fRadians, float& fSin, float& fCos)
     fCos = cosf(fRadians);
 }
 
-// @f4 0x14005f600
+// @f4 0x14005f600  gamebryo/corelibs/nimain/NiAVObject.inl:439
 struct RefTarget
 {
     virtual void unk00();
@@ -3327,7 +3327,7 @@ void NiAVObject_SetCollisionObject(Owner* owner, RefTarget* incoming)
         target->unk140(owner);
 }
 
-// @f4 0x14005f660
+// @f4 0x14005f660  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_unsigned_short_clearAndDeallocate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3361,7 +3361,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_unsigned_short_clearAndDeallocate
 
-// @f4 0x14005f6c0
+// @f4 0x14005f6c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_unsigned_int_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14005f6c0)
 
@@ -3389,7 +3389,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_unsigned_int_clearAndDeallocate
 
-// @f4 0x14005f720
+// @f4 0x14005f720  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -3437,7 +3437,7 @@ void hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::_clearAndDeallocate(hkMemoryA
 }
 }   // namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_clearAndDeallocate
 
-// @f4 0x14005f8e0
+// @f4 0x14005f8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3490,7 +3490,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate
 
-// @f4 0x14005f940
+// @f4 0x14005f940  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_CellHfCollision {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3549,7 +3549,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_CellHfCollision
 
-// @f4 0x14005fa10
+// @f4 0x14005fa10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpConstraintCinfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005fa10
 
@@ -3611,7 +3611,7 @@ public:
 template class hkArrayBase<hknpConstraintCinfo>;
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_clearAndDeallocate
 
-// @f4 0x14005fae0
+// @f4 0x14005fae0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMaterial_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005fae0
 
@@ -3648,7 +3648,7 @@ void hkArrayBase<hknpMaterial>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_clearAndDeallocate
 
-// @f4 0x14005fb70
+// @f4 0x14005fb70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14005fb70)
 
@@ -3676,7 +3676,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate
 
-// @f4 0x14005fbd0
+// @f4 0x14005fbd0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpMaterial_expandOne {
 struct LocalObject;
 
@@ -3709,7 +3709,7 @@ hknpMaterial* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* alloc)
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_expandOne
 
-// @f4 0x14005fc30
+// @f4 0x14005fc30  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpBodyCinfo_pushBack {
 struct hknpBodyCinfo
 {
@@ -3739,7 +3739,7 @@ void hkArrayBase_hknpBodyCinfo_pushBack(LocalObject* array, void* alloc, const v
 }
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_pushBack
 
-// @f4 0x14005fc90
+// @f4 0x14005fc90  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_pushBack {
 
 
@@ -3784,7 +3784,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefPtr<const hkReferencedObject>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_pushBack
 
-// @f4 0x14005fd20
+// @f4 0x14005fd20  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpMaterial_pushBack {
 struct LocalObject;
 
@@ -3824,7 +3824,7 @@ void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* alloc, const voi
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_pushBack
 
-// @f4 0x14005fdd0
+// @f4 0x14005fdd0  shared/havok/CellHfCollision.cpp:40
 namespace ns_hknpBSHeightFieldShape_calcSize {
 struct hknpBSHeightFieldShape
 {
@@ -3837,7 +3837,7 @@ int hknpBSHeightFieldShape::hknpBSHeightFieldShape_calcSize()
 }
 }   // namespace ns_hknpBSHeightFieldShape_calcSize
 
-// @f4 0x14005fde0
+// @f4 0x14005fde0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_unsigned_short_clear {
 struct Object;
 
@@ -3854,7 +3854,7 @@ void hkArrayBase_unsigned_short_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_unsigned_short_clear
 
-// @f4 0x14005fdf0
+// @f4 0x14005fdf0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_unsigned_int_clear {
 struct Object;
 
@@ -3871,7 +3871,7 @@ void hkArrayBase_unsigned_int_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_unsigned_int_clear
 
-// @f4 0x14005fe00
+// @f4 0x14005fe00  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_clear {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -3907,7 +3907,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<MinMaxLevel>;
 }   // namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_clear
 
-// @f4 0x14005ff70
+// @f4 0x14005ff70  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_CellHfCollision {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3960,7 +3960,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_CellHfCollision
 
-// @f4 0x140060020
+// @f4 0x140060020  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpConstraintCinfo_clear {
 // src: PC_PDB_2019 0x140060020
 
@@ -3992,7 +3992,7 @@ void hkArrayBase<hknpConstraintCinfo>::clear() {
 }
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_clear
 
-// @f4 0x1400600d0
+// @f4 0x1400600d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpMaterial_clear {
 
 namespace hkArrayUtil
@@ -4027,7 +4027,7 @@ public:
 template void hkArrayBase<hknpMaterial>::clear();
 }   // namespace ns_hkArrayBase_hknpMaterial_clear
 
-// @f4 0x140060140
+// @f4 0x140060140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060140
 class hkContainerHeapAllocator
@@ -4087,7 +4087,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<unsigned short, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1400601a0
+// @f4 0x1400601a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -4117,7 +4117,7 @@ void hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffe
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140060200
+// @f4 0x140060200  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMinMaxQuadTree {
 // src: PC_PDB_2019 0x140060200
 class hkContainerHeapAllocator
@@ -4193,7 +4193,7 @@ void hkArray2<T, A>::clearAndDeallocate()
 template void hkArray2<hknpMinMaxQuadTree::MinMaxLevel, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMinMaxQuadTree
 
-// @f4 0x1400603a0
+// @f4 0x1400603a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -4231,7 +4231,7 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(Buffer*
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140060400
+// @f4 0x140060400  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CellHfCollision {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -4313,7 +4313,7 @@ void hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator>::clea
 }
 }   // namespace ns_hkArray_clearAndDeallocate_CellHfCollision
 
-// @f4 0x1400604d0
+// @f4 0x1400604d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400604d0
 class hkpConstraintData
@@ -4425,7 +4425,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hknpConstraintCinfo, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1400605a0
+// @f4 0x1400605a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400605a0
 class hkContainerHeapAllocator
@@ -4479,7 +4479,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140060630
+// @f4 0x140060630  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x140060630)
 
@@ -4494,7 +4494,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140060870
+// @f4 0x140060870  shared/havok/CellHfCollision.cpp:43
 namespace ns_hknpBSHeightFieldShape_getQuadInfoAt {
 namespace
 {
@@ -4562,7 +4562,7 @@ namespace
 }
 }   // namespace ns_hknpBSHeightFieldShape_getQuadInfoAt
 
-// @f4 0x140060ac0
+// @f4 0x140060ac0  Havok/physics/physics/collide/shape/composite/heightfield/hknpHeightFieldShape.h:123
 namespace ns_hknpHeightFieldShape_getType {
 // hknpHeightFieldShape::getType  // src: PC_PDB_2019 0x140060ac0
 
@@ -4585,7 +4585,7 @@ hknpShapeType::Enum hknpHeightFieldShape::getType() const
 }
 }   // namespace ns_hknpHeightFieldShape_getType
 
-// @f4 0x140060ad0
+// @f4 0x140060ad0  Havok/common/base/types/geometry/aabb/hkAabb.inl:93
 namespace ns_hkAabb_includeAabb {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -4605,7 +4605,7 @@ void hkAabb::includeAabb(const hkAabb& aabb)
 }
 }   // namespace ns_hkAabb_includeAabb
 
-// @f4 0x140060af0
+// @f4 0x140060af0  Havok/common/base/types/hkhandle.h:78
 namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_invalid {
 struct Object;
 
@@ -4622,7 +4622,7 @@ Object* hkHandle_unsigned_int_2_hknpMotionIdBaseDiscriminant_invalid(Object* apA
 }
 }   // namespace ns_hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant_invalid
 
-// @f4 0x140060b60
+// @f4 0x140060b60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack {
 // hkArray<hkRefPtr<hkReferencedObject const>, hkContainerHeapAllocator>::pushBack
 // src: PDB 1.10.155 0x140060b60
@@ -4693,7 +4693,7 @@ void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& e)
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack
 
-// @f4 0x140060bf0
+// @f4 0x140060bf0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack {
 class Object;
 
@@ -4723,7 +4723,7 @@ void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, c
 }
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack
 
-// @f4 0x140060c70
+// @f4 0x140060c70  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkObjectResource_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -4745,7 +4745,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkObjectResource_setAndDontIncrementRefCount
 
-// @f4 0x140060ce0
+// @f4 0x140060ce0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_CellHfCollision {
 
 struct Obj : public hkReferencedObject {};
@@ -4767,7 +4767,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_CellHfCollision
 
-// @f4 0x140060d70
+// @f4 0x140060d70  Havok/physics/physics/collide/shape/hknpShape.inl:82
 
 class hkReferencedObject;
 
@@ -4801,7 +4801,7 @@ void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
 }
 
 
-// @f4 0x1429a2dd0
+// @f4 0x1429a2dd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CellHfCollision {
 extern float DEG_TO_RAD_CellHfCollision;
 extern float DEG_1_CellHfCollision;
@@ -4812,7 +4812,7 @@ void init_DEG_1_CellHfCollision()
 }
 }   // namespace ns_init_DEG_1_CellHfCollision
 
-// @f4 0x1429a2df0
+// @f4 0x1429a2df0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CellHfCollision {
 extern float DEG_1_CellHfCollision;
 extern float DEG_90_CellHfCollision;
@@ -4824,7 +4824,7 @@ void init_DEG_90_CellHfCollision()
 }
 }   // namespace ns_init_DEG_90_CellHfCollision
 
-// @f4 0x1429a2e10
+// @f4 0x1429a2e10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CellHfCollision {
 extern float fHk2BSScaleSC_CellHfCollision;
 extern float fBS2HkScaleSC_CellHfCollision;
@@ -4836,7 +4836,7 @@ void init_bhkConvert_fBS2HkScaleSC_CellHfCollision()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CellHfCollision
 
-// @f4 0x1429a2e30
+// @f4 0x1429a2e30  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CellHfCollision {
 extern "C" float fBS2HkScaleSC_CellHfCollision;
 extern "C" float vBS2HkScaleSC_CellHfCollision;
@@ -4853,7 +4853,7 @@ void init_bhkConvert_vBS2HkScaleSC_CellHfCollision()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CellHfCollision
 
-// @f4 0x1429a2e60
+// @f4 0x1429a2e60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CellHfCollision {
 extern "C" float fHk2BSScaleSC_CellHfCollision;
 extern "C" float vHk2BSScaleSC_CellHfCollision;

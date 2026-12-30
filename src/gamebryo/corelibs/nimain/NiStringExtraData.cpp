@@ -37,7 +37,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 
-// @f4 0x141ba9ed0
+// @f4 0x141ba9ed0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:40
 namespace ns_NiStringExtraData_CopyMembers {
 struct NiStringExtraData;
 struct Arg1;
@@ -66,7 +66,7 @@ void NiStringExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiStringExtraData_CopyMembers
 
-// @f4 0x141ba9f10
+// @f4 0x141ba9f10  gamebryo/corelibs/nimain/NiStringExtraData.cpp:52
 namespace ns_NiStringExtraData_LoadBinary {
 // Reads string extra data: its base data, then its string.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -103,7 +103,7 @@ void NiStringExtraData::NiStringExtraData_LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiStringExtraData_LoadBinary
 
-// @f4 0x141ba9f50
+// @f4 0x141ba9f50  gamebryo/corelibs/nimain/NiStringExtraData.cpp:58
 void NiExtraData_LinkObject();
 
 void NiStringExtraData_LinkObject(void)
@@ -112,7 +112,7 @@ void NiStringExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141ba9f60
+// @f4 0x141ba9f60  gamebryo/corelibs/nimain/NiStringExtraData.cpp:63
 namespace ns_NiStringExtraData_RegisterStreamables {
 // Registers string extra data with the stream: its base data, then its string.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -153,7 +153,7 @@ bool NiStringExtraData::NiStringExtraData_RegisterStreamables(NiStream& stream)
 }
 }   // namespace ns_NiStringExtraData_RegisterStreamables
 
-// @f4 0x141ba9fb0
+// @f4 0x141ba9fb0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:73
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiStream_SaveFixedString(uint64_t, uint64_t);
 
@@ -163,7 +163,7 @@ uint64_t NiStringExtraData_SaveBinary(uint64_t self, uint64_t stream)
     return NiStream_SaveFixedString(stream, self + 0x18);
 }
 
-// @f4 0x141ba9ff0
+// @f4 0x141ba9ff0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:79
 namespace ns_NiStringExtraData_IsEqual {
 // Whether another object holds the same value (no object: no).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -189,7 +189,7 @@ bool NiStringExtraData::NiStringExtraData_IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiStringExtraData_IsEqual
 
-// @f4 0x141baa0d0
+// @f4 0x141baa0d0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:23
 namespace ns_NiStringExtraData_ctor_BSFixedString {
 // src: PDB 1.10.155
 struct NiExtraData {
@@ -222,7 +222,7 @@ NiStringExtraData::NiStringExtraData(const BSFixedString* kString)
 }
 }   // namespace ns_NiStringExtraData_ctor_BSFixedString
 
-// @f4 0x141baa150
+// @f4 0x141baa150  gamebryo/corelibs/nimain/NiStringExtraData.inl:18
 namespace ns_NiStringExtraData_ctor {
 // The vtable installed by the string-extra-data constructor.  src: RTTI
 extern "C" char NiStringExtraData_vftable[];   // ??_7NiStringExtraData@@6B@
@@ -248,7 +248,7 @@ NiStringExtraData* NiStringExtraData_ctor(NiStringExtraData* self)
 }
 }   // namespace ns_NiStringExtraData_ctor
 
-// @f4 0x141baa180
+// @f4 0x141baa180  gamebryo/corelibs/nimain/NiStringExtraData.inl:22
 namespace ns_NiStringExtraData_dtor {
 void BSFixedString_dtor(void* string) throw();
 void NiExtraData_dtor(void* extraData) throw();
@@ -310,7 +310,7 @@ NiStringExtraData* NiStringExtraData_ScalarDelete(NiStringExtraData* data, unsig
 }
 }   // namespace ns_NiStringExtraData_scalar_deleting_dtor
 
-// @f4 0x141baa220
+// @f4 0x141baa220  gamebryo/corelibs/nimain/NiStringExtraData.h:23
 namespace ns_NiStringExtraData_GetRTTI {
 extern const NiRTTI NiStringExtraData_ms_RTTI;
 
@@ -326,7 +326,7 @@ const NiRTTI* NiStringExtraData::GetRTTI() const
 }
 }   // namespace ns_NiStringExtraData_GetRTTI
 
-// @f4 0x142aeeee0
+// @f4 0x142aeeee0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiStringExtraData_ms_RTTI;

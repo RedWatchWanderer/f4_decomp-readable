@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <string.h>
 
-// @f4 0x141b46780
+// @f4 0x141b46780  bssystem/WildCard.cpp:197
 namespace ns_WildCard_MatchAll {
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -71,7 +71,7 @@ bool WildCard::MatchAll(const BSTArray<const char*, BSTArrayHeapAllocator>& arSt
 }
 }   // namespace ns_WildCard_MatchAll
 
-// @f4 0x141b46ab0
+// @f4 0x141b46ab0  bssystem/WildCard.cpp:297
 namespace ns_WildCard_Match {
 class MemoryManager {
 public:

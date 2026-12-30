@@ -12,7 +12,7 @@
 #include "types/TESFullName.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140339850
+// @f4 0x140339850  shared/tesforms/objects/TESObjectCONT.cpp:293
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCONT_Activate {
@@ -254,7 +254,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14033a8e0
+// @f4 0x14033a8e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectCONT, 31, 3, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 31 (0x1f); then it sets its own vtable.  src: RTTI (the vtables it stores)

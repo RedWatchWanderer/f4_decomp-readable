@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419347d0
+// @f4 0x1419347d0  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:14
 // src: PC_PDB_2019 0x1419347d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -26,14 +26,14 @@ hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter()
 {
 }
 
-// @f4 0x141934800
+// @f4 0x141934800  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:18
 unsigned char* hkOffsetOnlyStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141934810
+// @f4 0x141934810  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:23
 namespace ns_hkOffsetOnlyStreamWriter_write {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -58,14 +58,14 @@ int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* object, const void*
 }
 }   // namespace ns_hkOffsetOnlyStreamWriter_write
 
-// @f4 0x141934830
+// @f4 0x141934830  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:30
 unsigned char* hkOffsetOnlyStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141934840
+// @f4 0x141934840  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:35
 struct Gauge
 {
     uint64_t unk00;
@@ -96,7 +96,7 @@ int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value
     return out;
 }
 
-// @f4 0x141934890
+// @f4 0x141934890  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.cpp:56
 // src: PC_PDB_2019 0x141934890  virtual int hkOffsetOnlyStreamWriter::tell() const
 struct hkOffsetOnlyStreamWriter_tell
 {
@@ -110,7 +110,7 @@ int hkOffsetOnlyStreamWriter_tell::get() const
     return value;
 }
 
-// @f4 0x1419348a0
+// @f4 0x1419348a0  Havok/common/base/system/io/writer/offsetonly/hkOffsetOnlyStreamWriter.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

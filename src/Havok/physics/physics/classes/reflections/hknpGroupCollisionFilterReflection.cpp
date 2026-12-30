@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e062f0
+// @f4 0x141e062f0  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:63
 namespace ns_finishLoadedObjecthknpGroupCollisionFilter {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpGroupCollisionFilter(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpGroupCollisionFilter
 
-// @f4 0x141e06310
+// @f4 0x141e06310  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpGroupCollisionFilter {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpGroupCollisionFilter(hknpGroupCollisionFilter* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpGroupCollisionFilter
 
-// @f4 0x141e06320
+// @f4 0x141e06320  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:73
 namespace ns_getVtablehknpGroupCollisionFilter {
 extern unsigned char hknpGroupCollisionFilter_vftable[];
 
@@ -47,7 +47,7 @@ void* getVtablehknpGroupCollisionFilter()
 }
 }   // namespace ns_getVtablehknpGroupCollisionFilter
 
-// @f4 0x141e06330
+// @f4 0x141e06330  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:132
 namespace ns_finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516 {
 extern uint8_t hknpGroupCollisionFilterBase_vftable;
 
@@ -60,7 +60,7 @@ void finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypes
 }
 }   // namespace ns_finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516
 
-// @f4 0x141e06350
+// @f4 0x141e06350  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:138
 namespace ns_cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516 {
 struct Object;
 
@@ -76,7 +76,7 @@ void cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterType
 }
 }   // namespace ns_cleanupLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516
 
-// @f4 0x141e06360
+// @f4 0x141e06360  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:142
 extern unsigned char hknpGroupCollisionFilterBase_vftable[];
 
 void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516()
@@ -84,7 +84,7 @@ void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55
     return hknpGroupCollisionFilterBase_vftable;
 }
 
-// @f4 0x141e06370
+// @f4 0x141e06370  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:95
 namespace ns_hknpGroupCollisionFilterBase_ctor_hkFinishLoadedObjectFlag {
 struct Object;
 
@@ -102,7 +102,7 @@ Object* hknpGroupCollisionFilterBase_ctor_hkFinishLoadedObjectFlag(Object* apArg
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e06380
+// @f4 0x141e06380  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:167
 namespace ns_hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 struct hknpGroupCollisionFilter;
 
@@ -120,7 +120,7 @@ hknpGroupCollisionFilter* hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag
 }
 }   // namespace ns_hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e06390
+// @f4 0x141e06390  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:87
 // src: PC_PDB_2019 0x141e06390
 class hknpGroupCollisionFilter {
 public:
@@ -132,13 +132,13 @@ void * hknpGroupCollisionFilter::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141e063a0
+// @f4 0x141e063a0  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.h:162
 void* hknpGroupCollisionFilter_operator_new_hknpGroupCollisionFilterReflection(__int64, void* p)
 {
     return p;
 }
 
-// @f4 0x142b10d40
+// @f4 0x142b10d40  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:126
 namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class {
 extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516_typenameClass_Members[];
 extern unsigned char hknpCollisionFilterClass[];
@@ -152,7 +152,7 @@ void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Cl
 }
 }   // namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class
 
-// @f4 0x142b10db0
+// @f4 0x142b10db0  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:164
 namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo {
 extern const void* hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo;
 extern const void* hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo_m_scopedName;
@@ -178,7 +178,7 @@ void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Ty
 }
 }   // namespace ns_init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516TypeInfo
 
-// @f4 0x142b10e10
+// @f4 0x142b10e10  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:53
 extern unsigned char hknpGroupCollisionFilterClass[];
 extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class[];
 
@@ -189,7 +189,7 @@ void init_hknpGroupCollisionFilterClass()
     hkClass_ctor(hknpGroupCollisionFilterClass, "hknpGroupCollisionFilter", hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
 }
 
-// @f4 0x142b10e70
+// @f4 0x142b10e70  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:95
 namespace ns_init_hknpGroupCollisionFilterTypeInfo {
 extern const void* hknpGroupCollisionFilterTypeInfo;
 extern const void* hknpGroupCollisionFilterTypeInfo_m_scopedName;

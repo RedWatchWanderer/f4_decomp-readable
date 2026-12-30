@@ -11,7 +11,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpCompositeShape.h"
 
-// @f4 0x1418eab50
+// @f4 0x1418eab50  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionCache.cpp:79
 namespace ns_hknpCompositeCompositeCollisionCache_construct {
 struct hknpShapeInstance {
   hkTransformf m_transform;
@@ -174,7 +174,7 @@ void hknpCompositeCompositeCollisionCache::construct(
 }
 }   // namespace ns_hknpCompositeCompositeCollisionCache_construct
 
-// @f4 0x1418eae80
+// @f4 0x1418eae80  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionCache.cpp:17
 namespace ns_hknpCompositeCompositeCollisionCache_checkForBodySwap {
 struct hknpShapeInstance {
   hkTransformf m_transform;
@@ -249,7 +249,7 @@ bool hknpCompositeCompositeCollisionCache_checkForBodySwap(
 }
 }   // namespace ns_hknpCompositeCompositeCollisionCache_checkForBodySwap
 
-// @f4 0x1418eb0a0
+// @f4 0x1418eb0a0  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionCache.inl:17
 namespace ns_hknpCompositeCompositeCollisionCache_init {
 // src: PC_PDB_2019 0x1418eb0a0
 
@@ -298,7 +298,7 @@ void hknpCompositeCompositeCollisionCache::init()
 }
 }   // namespace ns_hknpCompositeCompositeCollisionCache_init
 
-// @f4 0x1418eb0e0
+// @f4 0x1418eb0e0  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionCache.inl:10
 struct hknpCompositeCompositeCollisionCache;
 
 struct hknpCompositeCompositeCollisionCache

@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/Subject.h"
 
-// @f4 0x142402560
+// @f4 0x142402560  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems {
 struct Value {
     char field_00[0x10];
@@ -60,7 +60,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Sub
 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems
 
-// @f4 0x1424027a0
+// @f4 0x1424027a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu {
 struct Value {
     char field_00[0x10];
@@ -116,7 +116,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu(void* unused, Subject* 
 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu
 
-// @f4 0x142402850
+// @f4 0x142402850  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse {
 struct Parent;
 
@@ -212,7 +212,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse(void* unused, VM* vm, Target* obj, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse
 
-// @f4 0x142402d80
+// @f4 0x142402d80  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch {
 struct Parent;
 
@@ -308,7 +308,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch(void* unused, VM* vm, Target* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch
 
-// @f4 0x142403530
+// @f4 0x142403530  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_ui {
 // Garbage-collected script object; the low 22 bits of refCount are the count.
 struct Object {
@@ -367,7 +367,7 @@ void Scaleform_GFx_AS3_ConvertUnsafe_fl_ui(Value* to, const ObjectPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_ui
 
-// @f4 0x142405d30
+// @f4 0x142405d30  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:42
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeGet {
 namespace Scaleform
 {
@@ -528,7 +528,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeGet
 
-// @f4 0x142406000
+// @f4 0x142406000  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:87
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportedGesturesGet {
 // src: PC_PDB_2019 0x142406000 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, virtual slots, enum values)

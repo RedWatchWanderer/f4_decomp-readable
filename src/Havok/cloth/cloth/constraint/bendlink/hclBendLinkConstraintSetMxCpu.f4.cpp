@@ -6,7 +6,7 @@
 #include "shared/hclConstraintSet.h"
 #include "havok_base.h"
 
-// @f4 0x141f79da0
+// @f4 0x141f79da0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMx.cxx:16
 // MATCH
 
 
@@ -188,7 +188,7 @@ void hclBendLinkConstraintSetMx::_solveBatches<hclMxBatchReaderCpu<hclBendLinkCo
     }
 }
 
-// @f4 0x141f7a800
+// @f4 0x141f7a800  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkMxVectorf_4_ctor {
 class hkMemoryAllocator
 {

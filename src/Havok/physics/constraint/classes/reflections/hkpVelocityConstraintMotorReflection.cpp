@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de8de0
+// @f4 0x141de8de0  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:62
 namespace ns_hkpVelocityConstraintMotor_staticClass {
 extern unsigned char hkpVelocityConstraintMotorClass[];
 
@@ -16,7 +16,7 @@ void* hkpVelocityConstraintMotor_staticClass()
 }
 }   // namespace ns_hkpVelocityConstraintMotor_staticClass
 
-// @f4 0x141de8df0
+// @f4 0x141de8df0  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:69
 extern uint8_t hkpVelocityConstraintMotor_vftable;
 
 void finishLoadedObjecthkpVelocityConstraintMotor(void* p)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkpVelocityConstraintMotor(void* p)
     }
 }
 
-// @f4 0x141de8e10
+// @f4 0x141de8e10  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkpVelocityConstraintMotor {
 struct hkpVelocityConstraintMotor;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkpVelocityConstraintMotor(hkpVelocityConstraintMotor* p
 }
 }   // namespace ns_cleanupLoadedObjecthkpVelocityConstraintMotor
 
-// @f4 0x141de8e20
+// @f4 0x141de8e20  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:79
 namespace ns_getVtablehkpVelocityConstraintMotor {
 extern unsigned char hkpVelocityConstraintMotor_vftable[];
 
@@ -53,7 +53,7 @@ void* getVtablehkpVelocityConstraintMotor()
 }
 }   // namespace ns_getVtablehkpVelocityConstraintMotor
 
-// @f4 0x141de8e30
+// @f4 0x141de8e30  Havok/physics/constraint/motor/velocity/hkpVelocityConstraintMotor.h:32
 namespace ns_hkpVelocityConstraintMotor_ctor {
 struct hkpVelocityConstraintMotor;
 
@@ -89,7 +89,7 @@ void* hkpVelocityConstraintMotor_dtor(hkpVelocityConstraintMotor* apArg1)
 }
 }   // namespace ns_hkpVelocityConstraintMotor_dtor
 
-// @f4 0x141de8e50
+// @f4 0x141de8e50  Havok/physics/constraint/motor/velocity/hkpVelocityConstraintMotor.h:22
 class hkpVelocityConstraintMotor {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -100,7 +100,7 @@ void * hkpVelocityConstraintMotor::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141de8e60
+// @f4 0x141de8e60  Havok/physics/constraint/motor/velocity/hkpVelocityConstraintMotor.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -144,7 +144,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpVelocityConstraintMotor_scalar_deleting_dtor
 
-// @f4 0x142b00d80
+// @f4 0x142b00d80  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:59
 namespace ns_init_hkpVelocityConstraintMotorClass {
 extern unsigned char hkpVelocityConstraintMotorClass_Members[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
@@ -158,7 +158,7 @@ void init_hkpVelocityConstraintMotorClass()
 }
 }   // namespace ns_init_hkpVelocityConstraintMotorClass
 
-// @f4 0x142b00df0
+// @f4 0x142b00df0  Havok/physics/constraint/classes/reflections/hkpVelocityConstraintMotorReflection.cpp:101
 extern const char* hkpVelocityConstraintMotorTypeInfo;
 extern const char* hkpVelocityConstraintMotorTypeInfo_m_scopedName;
 extern void* hkpVelocityConstraintMotorTypeInfo_m_finishLoadedObjectFunction;

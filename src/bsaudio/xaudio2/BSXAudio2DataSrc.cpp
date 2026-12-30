@@ -31,7 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSXAudio2LoopState.h"
 
-// @f4 0x141af5ab0
+// @f4 0x141af5ab0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:79
 namespace ns_BSXAudio2DataSrc_KillSDM {
 extern long TailReadMapLock;
 extern long TailReadMapLock_uiLockCount;
@@ -60,7 +60,7 @@ void BSXAudio2DataSrc_KillSDM()
 }
 }   // namespace ns_BSXAudio2DataSrc_KillSDM
 
-// @f4 0x141af5da0
+// @f4 0x141af5da0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:783
 namespace ns_BSXAudio2DataSrc_GetStorageSize {
 struct BSXAudio2DataSrc {
     char m_pad[0xc8];
@@ -70,7 +70,7 @@ struct BSXAudio2DataSrc {
 int BSXAudio2DataSrc_GetStorageSize(const BSXAudio2DataSrc* self) { return self->LeadBuff_uiSize; }
 }   // namespace ns_BSXAudio2DataSrc_GetStorageSize
 
-// @f4 0x141af5db0
+// @f4 0x141af5db0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:786
 namespace ns_BSXAudio2DataSrc_GetDurationMS {
 // src: Windows SDK (WAVEFORMATEX followed by the XMA2 fields of XMA2WAVEFORMATEX), reproduced for this file
 struct XAudio2CompatibleFormat {
@@ -152,7 +152,7 @@ uint32_t GetDurationMS(const BSXAudio2DataSrc* source)
 }
 }   // namespace ns_BSXAudio2DataSrc_GetDurationMS
 
-// @f4 0x141af5e40
+// @f4 0x141af5e40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:790
 namespace ns_BSXAudio2DataSrc_GetDecayMS {
 extern "C" unsigned int BSXAudio2DataSrc_GetTotalSamples(void*);
 extern const float real_447a0000;
@@ -237,7 +237,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
 }
 }   // namespace ns_BSXAudio2DataSrc_GetDecayMS
 
-// @f4 0x141af6b90
+// @f4 0x141af6b90  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:740
 namespace ns_BSXAudio2DataSrc_InitWithExternalData {
 // src: PC_PDB_2019 0x141af6b90 (the function name, its parameter and its local)
 
@@ -533,7 +533,7 @@ bool BSXAudio2DataSrc::InitWithExternalData(BSExternalAudioIO::ExternalLoad* apP
 }
 }   // namespace ns_BSXAudio2DataSrc_InitWithExternalData
 
-// @f4 0x141af6cd0
+// @f4 0x141af6cd0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:443
 namespace ns_BSXAudio2DataSrc_GetLoopPoints {
 // Reports a start/end range for the object depending on its type (+0x20): type 1 uses its explicit range when flag
 // bit 3 (+0x90) is set, otherwise 0 to BSXAudio2DataSrc_GetTotalSamples; type 0x166 uses offset/length at +0x48. Real name unknown.
@@ -576,7 +576,7 @@ void Ranged::GetRange(uint32_t& arLoopStart, uint32_t& arLoopEnd)
 }
 }   // namespace ns_BSXAudio2DataSrc_GetLoopPoints
 
-// @f4 0x141af6d40
+// @f4 0x141af6d40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:479
 namespace ns_BSXAudio2DataSrc_GetTotalSamples {
 struct XAudio2CompatibleFormat
 {
@@ -627,7 +627,7 @@ unsigned int BSXAudio2DataSrc::GetTotalSamples() const
 }
 }   // namespace ns_BSXAudio2DataSrc_GetTotalSamples
 
-// @f4 0x141af6da0
+// @f4 0x141af6da0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:508
 namespace ns_BSXAudio2DataSrc_GetPlayBegin {
 // Reasoned: a typed value (16-bit type at 0x20); the payload at 0x40 for types 1, 0x161 and 0x166, else 0.
 struct BSXAudio2DataSrc
@@ -655,7 +655,7 @@ uint32_t BSXAudio2DataSrc::BSXAudio2DataSrc_GetPlayBegin() const
 }
 }   // namespace ns_BSXAudio2DataSrc_GetPlayBegin
 
-// @f4 0x141af6dd0
+// @f4 0x141af6dd0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:532
 namespace ns_BSXAudio2DataSrc_GetDataOffsetForSample {
 struct BSXAudio2DataSrc
 {
@@ -703,7 +703,7 @@ uint32_t BSXAudio2DataSrc::GetDataOffsetForSample(uint32_t auiSampleIndex)
 }
 }   // namespace ns_BSXAudio2DataSrc_GetDataOffsetForSample
 
-// @f4 0x141af6e40
+// @f4 0x141af6e40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:571
 namespace ns_BSXAudio2DataSrc_GetSampleIndexForDataOffset {
 struct XAudio2CompatibleFormat
 {
@@ -754,7 +754,7 @@ unsigned int BSXAudio2DataSrc::GetSampleIndexForDataOffset(unsigned int auiDataO
 }
 }   // namespace ns_BSXAudio2DataSrc_GetSampleIndexForDataOffset
 
-// @f4 0x141af6eb0
+// @f4 0x141af6eb0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:604
 namespace ns_BSXAudio2DataSrc_SamplesToMilliseconds {
 class BSXAudio2DataSrc;
 struct Format {
@@ -769,7 +769,7 @@ unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int a
 }
 }   // namespace ns_BSXAudio2DataSrc_SamplesToMilliseconds
 
-// @f4 0x141af6ef0
+// @f4 0x141af6ef0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:615
 namespace ns_BSXAudio2DataSrc_MillisecondsToSamples {
 extern float fSecondsPerMillisecondC_BSXAudio2DataSrc;
 
@@ -794,7 +794,7 @@ int64_t BSXAudio2DataSrc::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t auiMil
 }
 }   // namespace ns_BSXAudio2DataSrc_MillisecondsToSamples
 
-// @f4 0x141af6f20
+// @f4 0x141af6f20  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:625
 namespace ns_BSXAudio2DataSrc_AlignForFormat {
 struct BSXAudio2DataSrc
 {
@@ -831,7 +831,7 @@ void BSXAudio2DataSrc::AlignForFormat(uint32_t* auirBufferPosition, bool abPad)
 }
 }   // namespace ns_BSXAudio2DataSrc_AlignForFormat
 
-// @f4 0x141af6f60
+// @f4 0x141af6f60  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:652
 namespace ns_BSXAudio2DataSrc_StartReadFromStream {
 extern __declspec(thread) int etMemContextS;
 
@@ -964,7 +964,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(StreamPacket& arPacket)
 }
 }   // namespace ns_BSXAudio2DataSrc_StartReadFromStream
 
-// @f4 0x141af7050
+// @f4 0x141af7050  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:677
 namespace ns_BSXAudio2DataSrc_TestReadFromStream {
 struct Local8;
 struct BSXAudio2DataSrc;
@@ -1013,7 +1013,7 @@ unsigned char BSXAudio2DataSrc::TestReadFromStream()
 }
 }   // namespace ns_BSXAudio2DataSrc_TestReadFromStream
 
-// @f4 0x141af70b0
+// @f4 0x141af70b0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:689
 namespace ns_BSXAudio2DataSrc_IsLastStreamPacket {
 // src: reasoned; a range (count at +4, start at +8)
 struct StreamPacket {
@@ -1037,7 +1037,7 @@ bool BSXAudio2DataSrc::IsLastStreamPacket(const StreamPacket* arPacket) const
 }
 }   // namespace ns_BSXAudio2DataSrc_IsLastStreamPacket
 
-// @f4 0x141af70d0
+// @f4 0x141af70d0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:943
 namespace ns_BSXAudio2StreamState_OnPacketReady {
 extern "C" void BSTEventSource_BSXAudio2StreamEvent_Notify(void* self, void* arg);
 
@@ -1090,7 +1090,7 @@ extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, S
 }
 }   // namespace ns_BSXAudio2StreamState_OnPacketReady
 
-// @f4 0x141af7180
+// @f4 0x141af7180  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:820
 namespace ns_BSXAudio2StreamState_ctor {
 struct SoundBuffer;
 extern SoundBuffer *BSXAudio2DataSrc_GetStreamPacket();
@@ -1202,7 +1202,7 @@ BSXAudio2DataSrc::BSXAudio2DataSrc(WaveData *arDataSrc, bool abIsLooping)
 }
 }   // namespace ns_BSXAudio2StreamState_ctor
 
-// @f4 0x141af7390
+// @f4 0x141af7390  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:835
 namespace ns_BSXAudio2StreamState_dtor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1310,7 +1310,7 @@ void BSXAudio2StreamState::BSXAudio2StreamState_dtor()
 }
 }   // namespace ns_BSXAudio2StreamState_dtor
 
-// @f4 0x141af7460
+// @f4 0x141af7460  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:1011
 namespace ns_BSXAudio2StreamState_GetActivePacketCount {
 struct BSXAudio2StreamState {
     uint8_t unk00[0x60];
@@ -1342,7 +1342,7 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(BSXAudio2StreamSta
 }
 }   // namespace ns_BSXAudio2StreamState_GetActivePacketCount
 
-// @f4 0x141af7620
+// @f4 0x141af7620  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:997
 namespace ns_BSXAudio2StreamState_RegisterForStreamEvents {
 struct BSXAudio2StreamState;
 
@@ -1361,7 +1361,7 @@ void BSXAudio2StreamState::RegisterForStreamEvents()
 }
 }   // namespace ns_BSXAudio2StreamState_RegisterForStreamEvents
 
-// @f4 0x141af7630
+// @f4 0x141af7630  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:1004
 namespace ns_BSXAudio2StreamState_UnregisterForStreamEvents {
 struct BSXAudio2StreamState;
 
@@ -1380,7 +1380,7 @@ void BSXAudio2StreamState::UnregisterForStreamEvents()
 }
 }   // namespace ns_BSXAudio2StreamState_UnregisterForStreamEvents
 
-// @f4 0x141af7640
+// @f4 0x141af7640  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:852
 namespace ns_BSXAudio2StreamState_Update {
 struct StreamPacket {
   long users;
@@ -1506,7 +1506,7 @@ void UpdateAudioStreamBuffers(BSXAudio2StreamState *pump) {
 }
 }   // namespace ns_BSXAudio2StreamState_Update
 
-// @f4 0x141af78f0
+// @f4 0x141af78f0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:969
 namespace ns_BSXAudio2StreamState_ResetStream {
 // src: reasoned layout from this function
 struct BSXAudio2StreamState {
@@ -1525,7 +1525,7 @@ void BSXAudio2StreamState::ResetStream()
 }
 }   // namespace ns_BSXAudio2StreamState_ResetStream
 
-// @f4 0x141af7910
+// @f4 0x141af7910  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:977
 namespace ns_BSXAudio2StreamState_Seek {
 struct StreamPacket
 {
@@ -1566,7 +1566,7 @@ void BSXAudio2StreamState::BSXAudio2StreamState_Seek(uint32_t auiDataOffset)
 }
 }   // namespace ns_BSXAudio2StreamState_Seek
 
-// @f4 0x141af7960
+// @f4 0x141af7960  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:49
 namespace ns_TrackInstance {
 // Does nothing (an empty override or callback).
 void TrackInstance()
@@ -1574,7 +1574,7 @@ void TrackInstance()
 }
 }   // namespace ns_TrackInstance
 
-// @f4 0x141af7970
+// @f4 0x141af7970  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:82
 namespace ns_BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1602,7 +1602,7 @@ void BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call(void* a, void* b, Block* apB
 }
 }   // namespace ns_BSXAudio2DataSrc_lambda_7e3a8f9c_operator_call
 
-// @f4 0x141af7a50
+// @f4 0x141af7a50  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1615,7 +1615,7 @@ uint32_t BSCRC32_CRC_BSXAudio2DataSrc(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x141af7a70
+// @f4 0x141af7a70  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
@@ -1628,7 +1628,7 @@ uint32_t BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType(uint64_t* aData, uint32_t aIni
 }
 }   // namespace ns_BSCRC32_CRC_BSXAudio2DataSrc_BSIntToType
 
-// @f4 0x141af7ab0
+// @f4 0x141af7ab0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -1680,7 +1680,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc
 
-// @f4 0x141af7c70
+// @f4 0x141af7c70  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1696,7 +1696,7 @@ int32_t Find_BSXAudio2StreamEvent_ArrayEqualFunctor(BSTPointerArray* array, void
     return index;
 }
 
-// @f4 0x141af7cc0
+// @f4 0x141af7cc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSXAudio2StreamEvent {
 struct PointerArray {
     void** elements;
@@ -1716,7 +1716,7 @@ int32_t Find_BSTEventSink_BSXAudio2StreamEvent(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_BSXAudio2StreamEvent
 
-// @f4 0x141af7d10
+// @f4 0x141af7d10  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc {
 struct StreamPacket {
     std::aligned_storage<0x14, 4>::type recordState;
@@ -1757,7 +1757,7 @@ int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc
 
-// @f4 0x141af7da0
+// @f4 0x141af7da0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_lambda_a15649cd_bool {
 
 // src: PC_PDB_2019 0x141af7da0
@@ -1837,7 +1837,7 @@ unsigned int FindFirstGreaterEqualSorted(
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_lambda_a15649cd_bool
 
-// @f4 0x141af7e40
+// @f4 0x141af7e40  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_AsyncStreamFinder {
 namespace BSContainer {
     enum ForEachResult {
@@ -1968,7 +1968,7 @@ template BSContainer::ForEachResult BSTArray<BSResource::ID, BSTSmallArrayHeapAl
     BSAudioDataSrc<BSXAudio2DataSrc>::AsyncStreamFinder&) const;
 }   // namespace ns_BSTArray_ForEach_AsyncStreamFinder
 
-// @f4 0x141af7f40
+// @f4 0x141af7f40  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SyncStreamFinder {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy> class BSTSmartPointer {
@@ -2077,7 +2077,7 @@ BSContainer::ForEachResult BSTArray<BSResource::ID, BSTSmallArrayHeapAllocator<3
 }
 }   // namespace ns_BSTArray_ForEach_SyncStreamFinder
 
-// @f4 0x141af8060
+// @f4 0x141af8060  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc {
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
                    const unsigned long long* aKey, unsigned long long* aValue)
@@ -2106,7 +2106,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc
 
-// @f4 0x141af80d0
+// @f4 0x141af80d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSXAudio2StreamEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -2133,7 +2133,7 @@ bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& arArray, BSTEventSinkBS
 }
 }   // namespace ns_IsInArray_BSXAudio2StreamEvent_ArrayEqualFunctor
 
-// @f4 0x141af8130
+// @f4 0x141af8130  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSXAudio2StreamEvent {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -2155,7 +2155,7 @@ bool IsInArray(BSTEventSinkBSXAudio2StreamEventPtrArray& arArray, BSTEventSinkBS
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSXAudio2StreamEvent
 
-// @f4 0x141af8190
+// @f4 0x141af8190  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream {
 struct PoolAllocator;
 
@@ -2195,7 +2195,7 @@ void BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream(PoolOwner* owner
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSXAudio2DataSrc_AsyncStream
 
-// @f4 0x141af8250
+// @f4 0x141af8250  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c {
 struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
@@ -2274,7 +2274,7 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(PairTable* self, void* aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7e3a8f9c
 
-// @f4 0x141af8380
+// @f4 0x141af8380  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc {
 struct BSTScatterTable;
 
@@ -2349,7 +2349,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc
 
-// @f4 0x141af84f0
+// @f4 0x141af84f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc {
 void BSTScatterTableBase_Rehash_BSXAudio2DataSrc(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -2367,7 +2367,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSReso
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc
 
-// @f4 0x141af8580
+// @f4 0x141af8580  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BSXAudio2DataSrc {
 int FindFirstGreaterEqualSorted_BSXAudio2DataSrc(void* object, void* value);
 void BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert(void* object, int index, void* value);
@@ -2381,7 +2381,7 @@ int SortedInsert_BSXAudio2DataSrc(void* arArray, void* arValue)
 }
 }   // namespace ns_SortedInsert_BSXAudio2DataSrc
 
-// @f4 0x141af85e0
+// @f4 0x141af85e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSXAudio2DataSrc {
 void BSTArrayBase_ctor(void*);
 
@@ -2393,7 +2393,7 @@ void* BSTArray_ctor_BSXAudio2DataSrc(void* apArg1)
 }
 }   // namespace ns_BSTArray_ctor_BSXAudio2DataSrc
 
-// @f4 0x141af8610
+// @f4 0x141af8610  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -2409,7 +2409,7 @@ void* BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_ctor(void
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141af8630
+// @f4 0x141af8630  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -2432,7 +2432,7 @@ TargetObject* BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_ctor(TargetOb
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_ctor
 
-// @f4 0x141af86d0
+// @f4 0x141af86d0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSXAudio2StreamEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2475,7 +2475,7 @@ LockedLists141AF86D0::LockedLists141AF86D0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_ctor
 
-// @f4 0x141af8840
+// @f4 0x141af8840  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSXAudio2DataSrc_StreamPacket_4_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -2487,7 +2487,7 @@ void* BSTSmallArray_BSXAudio2DataSrc_StreamPacket_4_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_BSXAudio2DataSrc_StreamPacket_4_ctor
 
-// @f4 0x141af8870
+// @f4 0x141af8870  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSResource_ID_3_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -2510,7 +2510,7 @@ TargetObject* BSTSmallArray_BSResource_ID_3_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_BSResource_ID_3_ctor
 
-// @f4 0x141af89b0
+// @f4 0x141af89b0  bsaudio/xaudio2/RiffFileUtils.h:45
 namespace ns_RiffFile_RiffMetaData_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -2550,7 +2550,7 @@ RiffMetaData::RiffMetaData(XAudio2CompatibleFormat& format) : format(&format), d
 }
 }   // namespace ns_RiffFile_RiffMetaData_ctor
 
-// @f4 0x141af8a40
+// @f4 0x141af8a40  bsaudio/bsaudiodatasrc.h:189
 namespace ns_BSAudioDataSrc_SupportedAudioExtension_ctor {
 namespace BSResource {
 class ID
@@ -2604,7 +2604,7 @@ RegisteredId::RegisteredId(const char* apExtString) : BSResource::ID(apExtString
 }
 }   // namespace ns_BSAudioDataSrc_SupportedAudioExtension_ctor
 
-// @f4 0x141af8b70
+// @f4 0x141af8b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSXAudio2DataSrc {
 // The storage of a small array: inline while the top capacity bit is set, otherwise on the heap.
 struct SmallArrayAllocator {
@@ -2636,7 +2636,7 @@ void BSTArray_dtor_BSXAudio2DataSrc(SmallArray* array)
 }
 }   // namespace ns_BSTArray_dtor_BSXAudio2DataSrc
 
-// @f4 0x141af8bb0
+// @f4 0x141af8bb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2661,7 +2661,7 @@ void BSTEventSinkBSXAudio2StreamEventPtrArray::BSTArray_BSTEventSink_BSXAudio2St
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141af8bf0
+// @f4 0x141af8bf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_dtor {
 // BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -2753,7 +2753,7 @@ void BSTEventSource_BSXAudio2StreamEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_dtor
 
-// @f4 0x141af8d50
+// @f4 0x141af8d50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSXAudio2DataSrc {
 struct Entry {
     void* value;
@@ -2911,7 +2911,7 @@ void RiffFile_RiffMetaData_dtor(char* apThis)
 }
 }   // namespace ns_RiffFile_RiffMetaData_dtor
 
-// @f4 0x141af8f30
+// @f4 0x141af8f30  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSXAudio2DataSrc {
 // BSResource::StreamBase layout and vftable.  // src: PDB 1.10.155
 struct StreamVftable
@@ -2969,7 +2969,7 @@ SmartPtr *BSTSmartPointer_operator_assign_BSXAudio2DataSrc(SmartPtr *pThis, Asyn
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSXAudio2DataSrc
 
-// @f4 0x141af90c0
+// @f4 0x141af90c0  bsaudio/bsaudiodatasrc.h:109
 namespace ns_BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder {
 extern "C" void BSResource_FileID_ctor_uint(void* self, uint32_t a, uint32_t b);
 extern "C" int32_t BSResource_GetAsyncStream(void* self, void* ptr);
@@ -3011,7 +3011,7 @@ extern "C" int32_t BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder(O
 }
 }   // namespace ns_BSAudioDataSrc_StreamFinder_operator_call_AsyncStreamFinder
 
-// @f4 0x141af9140
+// @f4 0x141af9140  bsaudio/bsaudiodatasrc.h:109
 namespace ns_BSAudioDataSrc_StreamFinder_operator_call_SyncStreamFinder {
 extern "C" void BSResource_FileID_ctor_uint(void* self, uint32_t a, uint32_t b);
 extern "C" int32_t BSResource_GetStream(void* self, void* ptr);
@@ -3177,7 +3177,7 @@ void* BSXAudio2DataSrc_StreamPacket_scalar_deleting_dtor(void* apArg1, unsigned 
 }
 }   // namespace ns_BSXAudio2DataSrc_StreamPacket_scalar_deleting_dtor
 
-// @f4 0x141af9450
+// @f4 0x141af9450  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Add {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -3219,7 +3219,7 @@ uint32_t BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Ad
 }
 }   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSTSmallArrayHeapAllocator_32_Add
 
-// @f4 0x141af94d0
+// @f4 0x141af94d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -3240,7 +3240,7 @@ uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::Add(BSTEventSinkBSXAudio2Stre
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x141af9530
+// @f4 0x141af9530  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
 uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
@@ -3284,7 +3284,7 @@ uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, c
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add
 
-// @f4 0x141af95c0
+// @f4 0x141af95c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSXAudio2DataSrc {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -3311,7 +3311,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSXAudio2DataSrc()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSXAudio2DataSrc
 
-// @f4 0x141af9600
+// @f4 0x141af9600  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSXAudio2StreamEvent {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -3329,7 +3329,7 @@ uint32_t BSTEventSinkBSXAudio2StreamEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSXAudio2StreamEvent
 
-// @f4 0x141af9640
+// @f4 0x141af9640  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
 
@@ -3342,7 +3342,7 @@ uint32_t AppendInlineEntryOfSizeC(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_AddUninitialized
 
-// @f4 0x141af9680
+// @f4 0x141af9680  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3353,7 +3353,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 36); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate
 
-// @f4 0x141af9690
+// @f4 0x141af9690  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc {
 class MemoryManager;
 class ArrayAllocator;
@@ -3374,7 +3374,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc(ArrayAllocator*, ui
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc
 
-// @f4 0x141af96f0
+// @f4 0x141af96f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSXAudio2DataSrc {
 // BSTArray_Clear_BSXAudio2DataSrc: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3413,7 +3413,7 @@ void SmallArray::BSTArray_Clear_BSXAudio2DataSrc(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSXAudio2DataSrc
 
-// @f4 0x141af9730
+// @f4 0x141af9730  bscore/BSTArray.inl:1188
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -3437,7 +3437,7 @@ void NiCamera::BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Clea
     }
 }
 
-// @f4 0x141af9760
+// @f4 0x141af9760  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -3458,7 +3458,7 @@ void BSTEventSinkBSXAudio2StreamEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSXAudio2StreamEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141af9790
+// @f4 0x141af9790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear {
 // BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3498,7 +3498,7 @@ void SmallArray::BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear(bool
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear
 
-// @f4 0x141af9800
+// @f4 0x141af9800  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -3519,7 +3519,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate
 
-// @f4 0x141af9810
+// @f4 0x141af9810  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc {
 class MemoryManager;
 
@@ -3538,13 +3538,13 @@ void BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSXAudio2DataSrc
 
-// @f4 0x141af9870
+// @f4 0x141af9870  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_32()
 {
 }
 
-// @f4 0x141af9880
+// @f4 0x141af9880  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator()
@@ -3552,13 +3552,13 @@ void BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator(
 }
 }   // namespace ns_BSTArray_DestructItems_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator
 
-// @f4 0x141af9890
+// @f4 0x141af9890  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSXAudio2StreamEvent()
 {
 }
 
-// @f4 0x141af98a0
+// @f4 0x141af98a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems()
@@ -3566,7 +3566,7 @@ void BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems()
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_DestructItems
 
-// @f4 0x141af98b0
+// @f4 0x141af98b0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSXAudio2DataSrc {
 struct Object;
 
@@ -3584,7 +3584,7 @@ void BSTHashMapBase_GetAt_BSXAudio2DataSrc(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSXAudio2DataSrc
 
-// @f4 0x141af98c0
+// @f4 0x141af98c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2 {
 struct RegistryEntry
 {
@@ -3626,7 +3626,7 @@ RegistryEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSr
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2
 
-// @f4 0x141af9920
+// @f4 0x141af9920  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -3679,7 +3679,7 @@ bool BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc(HashTable *table, const void
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSXAudio2DataSrc
 
-// @f4 0x141af99e0
+// @f4 0x141af99e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc {
 // BSTScatterTableEntry<BSXAudio2DataSrc*, BSResource::AsyncStream::PacketAlignedBuffer*>: one slot of the hash table.
 struct BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry {
@@ -3717,7 +3717,7 @@ BSXAudio2DataSrcBSResource_AsyncStream_PacketAlignedBufferEntry* BSXAudio2DataSr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc
 
-// @f4 0x141af9a60
+// @f4 0x141af9a60  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash {
 struct Key;
 struct Context;
@@ -3738,7 +3738,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash(Context* context
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSXAudio2DataSrc_Hash
 
-// @f4 0x141af9af0
+// @f4 0x141af9af0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -3771,7 +3771,7 @@ bool ScrapPointerArray::InsertPointer(uint32_t aiIndex, void* const& aValue) {
 }
 }   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_Insert
 
-// @f4 0x141af9b70
+// @f4 0x141af9b70  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -3793,7 +3793,7 @@ uint64_t BSTArray_InsertUninitialized_BSXAudio2DataSrc(uint64_t self, uint64_t a
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc
 
-// @f4 0x141af9bb0
+// @f4 0x141af9bb0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSXAudio2StreamEvent {
 struct BSTEventSinkBSXAudio2StreamEvent;  // BSTEventSink<BSXAudio2StreamEvent>
 
@@ -3809,7 +3809,7 @@ void BSTEventSinkBSXAudio2StreamEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_BSXAudio2StreamEvent
 
-// @f4 0x141af9be0
+// @f4 0x141af9be0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc()
@@ -3817,7 +3817,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSXAudio2DataSrc
 
-// @f4 0x141af9bf0
+// @f4 0x141af9bf0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSXAudio2StreamEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3959,7 +3959,7 @@ void Unknown::BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_Notify
 
-// @f4 0x141afa1f0
+// @f4 0x141afa1f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSXAudio2StreamEvent_RegisterSink {
 struct PointerArray
 {
@@ -4029,7 +4029,7 @@ void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_RegisterSink
 
-// @f4 0x141afa3a0
+// @f4 0x141afa3a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSXAudio2DataSrc {
 
 struct ScatterEntry
@@ -4103,7 +4103,7 @@ void BSTScatterTableBase_Rehash_BSXAudio2DataSrc(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSXAudio2DataSrc
 
-// @f4 0x141afa4b0
+// @f4 0x141afa4b0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BSXAudio2DataSrc {
 struct UnkTable
 {
@@ -4133,7 +4133,7 @@ void BSTHashMapBase_Remove_BSXAudio2DataSrc(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSXAudio2DataSrc
 
-// @f4 0x141afa500
+// @f4 0x141afa500  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSXAudio2DataSrc {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -4144,7 +4144,7 @@ uintptr_t BSTScatterTableKernel_Remove_BSXAudio2DataSrc(void* self, void* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSXAudio2DataSrc
 
-// @f4 0x141afa520
+// @f4 0x141afa520  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent {
 void BSTArray_RemoveFast_BSXAudio2StreamEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4161,7 +4161,7 @@ void BSTArray_RemoveFast_BSXAudio2StreamEvent(void* storage, uint32_t aiIndex, u
 }
 }   // namespace ns_BSTArray_RemoveFast_BSXAudio2StreamEvent
 
-// @f4 0x141afa580
+// @f4 0x141afa580  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSXAudio2DataSrc(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -4175,7 +4175,7 @@ bool BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc(HashMap* a_map, void** aKey
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc
 
-// @f4 0x141afa5e0
+// @f4 0x141afa5e0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -4195,7 +4195,7 @@ void Array::BSTArray_SetAllocSize_BSXAudio2DataSrc(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc
 
-// @f4 0x141afa650
+// @f4 0x141afa650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2 {
 struct ScatterTable
 {
@@ -4245,7 +4245,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2
 
-// @f4 0x141afa7a0
+// @f4 0x141afa7a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -4262,7 +4262,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSReso
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc_2
 
-// @f4 0x141afa8d0
+// @f4 0x141afa8d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSXAudio2StreamEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4336,7 +4336,7 @@ void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_BSXAudio2StreamEvent_UnregisterSink
 
-// @f4 0x142aebf40
+// @f4 0x142aebf40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:72
 namespace ns_init_BSXAudio2DataSrc_FuzExt {
 namespace BSResource { struct ID { unsigned file; unsigned ext; unsigned dir; ID(const char* name) throw(); }; }
 template <unsigned N> class BSTSmallArrayHeapAllocator
@@ -4366,7 +4366,7 @@ void init_BSXAudio2DataSrc_FuzExt()
 }
 }   // namespace ns_init_BSXAudio2DataSrc_FuzExt
 
-// @f4 0x142aebff0
+// @f4 0x142aebff0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:73
 namespace ns_init_BSXAudio2DataSrc_MusExt {
 extern const char str_xwm[];
 extern uint32_t BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA;
@@ -4415,7 +4415,7 @@ void init_BSXAudio2DataSrc_MusExt()
 }
 }   // namespace ns_init_BSXAudio2DataSrc_MusExt
 
-// @f4 0x142aec0a0
+// @f4 0x142aec0a0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:67
 namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA {
 struct GlobalObject;
 extern GlobalObject BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA_iSize;
@@ -4431,7 +4431,7 @@ int init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA()
 }
 }   // namespace ns_init_BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA
 
-// @f4 0x142aec0c0
+// @f4 0x142aec0c0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:71
 extern "C" {
 extern const char str_wav[];           // ".wav"
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];  // allocator functor vftable
@@ -4483,7 +4483,7 @@ void init_BSXAudio2DataSrc_WavExt()
     }
 }
 
-// @f4 0x142aec170
+// @f4 0x142aec170  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:29
 namespace ns_init_PacketLock {
 extern uint32_t PacketLock_uiLockCount;
 
@@ -4493,7 +4493,7 @@ void init_PacketLock()
 }
 }   // namespace ns_init_PacketLock
 
-// @f4 0x142aec180
+// @f4 0x142aec180  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:31
 namespace ns_init_PacketPool {
 struct GlobalObject;
 extern GlobalObject PacketPool_iSize;
@@ -4509,7 +4509,7 @@ int init_PacketPool()
 }
 }   // namespace ns_init_PacketPool
 
-// @f4 0x142aec1a0
+// @f4 0x142aec1a0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:33
 namespace ns_init_TailReadMap {
 void atexit_TailReadMap();
 void atexit_atonexit(void (*cleanup)());
@@ -4521,7 +4521,7 @@ void init_TailReadMap()
 }
 }   // namespace ns_init_TailReadMap
 
-// @f4 0x142aec1b0
+// @f4 0x142aec1b0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:32
 namespace ns_init_TailReadMapLock {
 extern uint32_t TailReadMapLock_uiLockCount;
 

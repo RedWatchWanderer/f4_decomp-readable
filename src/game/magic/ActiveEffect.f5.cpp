@@ -5,7 +5,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
 
-// @f4 0x140c50190
+// @f4 0x140c50190  game/magic/ActiveEffect.cpp:403
 
 struct BSHandleRefObject;
 struct BSHandleRefObject_vtbl

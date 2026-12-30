@@ -43,7 +43,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x14157aee0
+// @f4 0x14157aee0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hknpCompressedMeshShape {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -128,7 +128,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hknpCompressedMeshShape
 
-// @f4 0x14157b010
+// @f4 0x14157b010  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hknpCompressedMeshShape {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -221,7 +221,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hknpCompressedMeshShape
 
-// @f4 0x14157b1b0
+// @f4 0x14157b1b0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:302
 namespace ns_hknpCompressedMeshShape_optimizeForSpeed {
 struct hknpCompressedMeshShape;
 struct hknpCompressedMeshShapeData;
@@ -254,7 +254,7 @@ void hknpCompressedMeshShape::optimizeForSpeed(bool enable)
 }
 }   // namespace ns_hknpCompressedMeshShape_optimizeForSpeed
 
-// @f4 0x14157b230
+// @f4 0x14157b230  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:718
 namespace ns_hknpCompressedMeshShape_createShapeKeyMask {
 // src: PC_PDB_2019 0x14157b230
 // hknpCompressedMeshShape::createShapeKeyMask
@@ -298,7 +298,7 @@ hknpShapeKeyMask* hknpCompressedMeshShape::createShapeKeyMask() const {
 }
 }   // namespace ns_hknpCompressedMeshShape_createShapeKeyMask
 
-// @f4 0x14157b2c0
+// @f4 0x14157b2c0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:432
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShape_getShapeKeys {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -628,7 +628,7 @@ static_assert(sizeof(hknpShapeKeyPath) == 8, "path size");
 }   // namespace ns_hknpCompressedMeshShape_getShapeKeys
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14157cd30
+// @f4 0x14157cd30  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:683
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShape_castRayImpl {
 // hknpCompressedMeshShape::castRayImpl: cast the query ray through the mesh, using the SIMD tree when it has nodes
@@ -874,7 +874,7 @@ void hknpCompressedMeshShape::castRayImpl(hknpCollisionQueryContext* queryContex
 }   // namespace ns_hknpCompressedMeshShape_castRayImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14157cea0
+// @f4 0x14157cea0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:1195
 namespace ns_hknpCompressedMeshShape_buildSurfaceGeometry {
 extern void* CustomGeometryConverter_vftable[];
 
@@ -1026,7 +1026,7 @@ hkResult hknpCompressedMeshShape::buildSurfaceGeometry(
 }
 }   // namespace ns_hknpCompressedMeshShape_buildSurfaceGeometry
 
-// @f4 0x14157db80
+// @f4 0x14157db80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:103
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCompressedMeshShape_mergeCoplanarTriangles {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1301,7 +1301,7 @@ void hknpCompressedMeshShape::mergeCoplanarTriangles(float tolerance) {
 }   // namespace ns_hknpCompressedMeshShape_mergeCoplanarTriangles
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14157ff80
+// @f4 0x14157ff80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:337
 namespace ns_hknpCompressedMeshShape_getAabb {
 struct hknpCompressedMeshShape;
 struct hknpCompressedMeshShapeData;
@@ -1326,7 +1326,7 @@ void* hknpCompressedMeshShape::getAabb()
 }
 }   // namespace ns_hknpCompressedMeshShape_getAabb
 
-// @f4 0x14157ff90
+// @f4 0x14157ff90  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:317
 namespace ns_hknpCompressedMeshShape_computeRuntimeInfo {
 // The static mesh tree: only its primitive list is used here.
 struct hkcdStaticMeshTreeBase {
@@ -1403,7 +1403,7 @@ void hknpCompressedMeshShape::computeRuntimeInfo()
 }
 }   // namespace ns_hknpCompressedMeshShape_computeRuntimeInfo
 
-// @f4 0x141580060
+// @f4 0x141580060  Havok/geometry/internal/algorithms/distance/hkcddistancepointline.inl:37
 // src: PC_PDB_2019 0x141580060
 hkSimdFloat32 hkcdPointSegmentDistanceSquared(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1429,7 +1429,7 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared(hkVector4fParameter point, hkVecto
     return distSq;
 }
 
-// @f4 0x141581470
+// @f4 0x141581470  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpCompressedMeshShape {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1820,7 +1820,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpCompressedMeshShape
 
-// @f4 0x141581ed0
+// @f4 0x141581ed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpCompressedMeshShape {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -1918,7 +1918,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpCompressedMeshShape(Walker* que
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpCompressedMeshShape
 
-// @f4 0x141582110
+// @f4 0x141582110  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpCompressedMeshShape {
 class hknpCollisionQueryCollector;
 // stand-in: QueryTransform (rotation columns, then the translation)
@@ -2122,7 +2122,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpCompressedMeshShape(hknpCollision
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpCompressedMeshShape
 
-// @f4 0x141582450
+// @f4 0x141582450  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpCompressedMeshShape {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -2137,7 +2137,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpCompressedMeshShape(hknpCollis
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpCompressedMeshShape
 
-// @f4 0x1415830c0
+// @f4 0x1415830c0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_short {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2158,7 +2158,7 @@ unsigned short* hkMemoryAllocator_bufAlloc_short(hkMemoryAllocator* object, int&
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_short
 
-// @f4 0x141583100
+// @f4 0x141583100  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_RootToSectionData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2192,7 +2192,7 @@ RootToSectionData* hkMemoryAllocator_bufAlloc_RootToSectionData(hkMemoryAllocato
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_RootToSectionData
 
-// @f4 0x141583150
+// @f4 0x141583150  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_VertexMap {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -2210,7 +2210,7 @@ void* hkMemoryAllocator_bufAlloc_VertexMap(hkMemoryAllocator* allocator, uint32_
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_VertexMap
 
-// @f4 0x141583190
+// @f4 0x141583190  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.inl:65
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // hkcdRayCastTriangle::safeUsingDynamicTolerance  // src: PC_PDB_2019 0x141583190
@@ -2422,7 +2422,7 @@ template hkcdRayCastResult hkcdRayCastTriangle::_rayTriangleImpl<true, true, tru
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415853f0
+// @f4 0x1415853f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:409
 namespace ns_hkcdTreeQueries_aabbCastExternal_hknpCompressedMeshShapeTree {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -2533,7 +2533,7 @@ void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& ha
 }
 }   // namespace ns_hkcdTreeQueries_aabbCastExternal_hknpCompressedMeshShapeTree
 
-// @f4 0x141585550
+// @f4 0x141585550  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:250
 namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_hkArray {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -2649,7 +2649,7 @@ void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkA
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_hkArray
 
-// @f4 0x1415856d0
+// @f4 0x1415856d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:250
 namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -2765,7 +2765,7 @@ void aabbOverlapsNearMiss(const void* tree, const hkAabb& aabb, void* query, hkA
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpCompressedMeshShape
 
-// @f4 0x141585850
+// @f4 0x141585850  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:240
 namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpCompressedMeshShape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -2875,7 +2875,7 @@ void aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpCompressedMeshShape
 
-// @f4 0x141585990
+// @f4 0x141585990  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:240
 namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpCompressedMeshShape_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -2985,7 +2985,7 @@ void aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNoEarlyExit_hknpCompressedMeshShape_2
 
-// @f4 0x141585ae0
+// @f4 0x141585ae0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuilder.inl:1492
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_FLOAT_MAX")
 #pragma push_macro("HK_REAL_MAX")
@@ -3508,7 +3508,7 @@ template void VertexCounterType::append<hkcdDynamicTree::Tree<hkcdDynamicTree::D
 #pragma pop_macro("HK_FLOAT_MAX")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x141587000
+// @f4 0x141587000  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:93
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_SlotPair_hknpCompressedMeshShape_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3962,7 +3962,7 @@ void Queries::binary<Section, Section, Stack, Query>(
 }   // namespace ns_hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_SlotPair_hknpCompressedMeshShape_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141587f60
+// @f4 0x141587f60  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:93
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -4677,7 +4677,7 @@ void MeshQueries::binary<Mesh, Mesh, MeshStack, ScaledQuery>(
 }   // namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141589220
+// @f4 0x141589220  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:93
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -5382,7 +5382,7 @@ template<> template<> void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14158a400
+// @f4 0x14158a400  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:221
 namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -5475,7 +5475,7 @@ void hkcdDynamicTree_binary(bool self, void* treeA, void* treeB, void* query, vo
 }
 }   // namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled
 
-// @f4 0x14158a570
+// @f4 0x14158a570  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:221
 namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -5568,7 +5568,7 @@ void hkcdDynamicTree_binary(bool self, void* treeA, void* treeB, void* query, vo
 }
 }   // namespace ns_hkcdTreeQueries_binary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled
 
-// @f4 0x141592a70
+// @f4 0x141592a70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hkArray_uint_hkContainerHeapAllocator_hkcdStaticMeshTreeBase {
 struct NodeCtx {
     hkAabb child0;
@@ -5594,7 +5594,7 @@ int Query::Call(const NodeCtx& c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hkArray_uint_hkContainerHeapAllocator_hkcdStaticMeshTreeBase
 
-// @f4 0x141592b60
+// @f4 0x141592b60  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCollisionQueryCollector_hkcdStaticMeshTreeBase {
 struct NodeCtx {
     hkAabb child0;
@@ -5620,7 +5620,7 @@ int Query::Call(const NodeCtx& c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCollisionQueryCollector_hkcdStaticMeshTreeBase
 
-// @f4 0x141593020
+// @f4 0x141593020  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_GetClosestPointsToConvexQueryScaled_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x141593020
 
@@ -5687,7 +5687,7 @@ uint32_t GetClosestPointsQuery::call(const SectionNodeContext* c) const {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_GetClosestPointsToConvexQueryScaled_hkcdStaticMeshTreeBase
 
-// @f4 0x141593190
+// @f4 0x141593190  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_2 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -5749,7 +5749,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_2
 
-// @f4 0x1415932b0
+// @f4 0x1415932b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_3 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x1415932b0)
 
@@ -5809,7 +5809,7 @@ int hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape(GetClosestPoi
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_3
 
-// @f4 0x141593390
+// @f4 0x141593390  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_4 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -5866,7 +5866,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_4
 
-// @f4 0x1415934b0
+// @f4 0x1415934b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_5 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x1415934b0)
 
@@ -5926,7 +5926,7 @@ int hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_2(GetClosestP
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_5
 
-// @f4 0x141593a40
+// @f4 0x141593a40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape {
 struct NodeCtx {
     hkAabb child0;
@@ -5956,7 +5956,7 @@ int Query::Call(NodeCtx& children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape
 
-// @f4 0x141593b20
+// @f4 0x141593b20  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_2 {
 struct NodeCtx {
     hkAabb child0;
@@ -5986,7 +5986,7 @@ int Query::Call(NodeCtx& children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_2
 
-// @f4 0x141593e00
+// @f4 0x141593e00  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_3 {
 // src: PC_PDB_2019 0x141593e00
 
@@ -6053,7 +6053,7 @@ uint32_t GetClosestPointsQuery::call(const SectionNodeContext* children) const {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_3
 
-// @f4 0x1415940d0
+// @f4 0x1415940d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x1415940d0
@@ -6234,7 +6234,7 @@ int hkcdDynamicQueries64::IfProcessChildren<AabbCastWrapperUnscaled, hkcdStaticM
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415942d0
+// @f4 0x1415942d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_2 {
 // src: PC_PDB_2019 0x1415942d0
@@ -6413,7 +6413,7 @@ int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperCms, hkcdStaticMeshTre
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415943f0
+// @f4 0x1415943f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_3 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -6475,7 +6475,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_3
 
-// @f4 0x141594510
+// @f4 0x141594510  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_4 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x141594510)
 
@@ -6535,7 +6535,7 @@ int hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape(GetClo
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_4
 
-// @f4 0x1415945f0
+// @f4 0x1415945f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_5 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -6592,7 +6592,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_5
 
-// @f4 0x141594710
+// @f4 0x141594710  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_6 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x141594710)
 
@@ -6652,7 +6652,7 @@ int hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_2(GetC
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_6
 
-// @f4 0x1415947f0
+// @f4 0x1415947f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hkcdStaticMeshTreeBase {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6813,7 +6813,7 @@ template<> template<> template<> int QueryMember::call<NodeContext>(ScaledQuery&
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141594c90
+// @f4 0x141594c90  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_AabbOverlapsNearMissAabbWrapper_hknpCompressedMeshShapeInternals {
 struct NodeCtx {
     hkAabb child0;
@@ -6839,7 +6839,7 @@ int Query::Call(const NodeCtx& c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_AabbOverlapsNearMissAabbWrapper_hknpCompressedMeshShapeInternals
 
-// @f4 0x141594d80
+// @f4 0x141594d80  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCollisionQueryCollector_hknpCompressedMeshShapeTree {
 struct NodeCtx {
     hkAabb child0;
@@ -6865,7 +6865,7 @@ int Query::Call(const NodeCtx& c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCollisionQueryCollector_hknpCompressedMeshShapeTree
 
-// @f4 0x141595240
+// @f4 0x141595240  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled {
 // src: PC_PDB_2019 0x141595240
 
@@ -6932,7 +6932,7 @@ uint32_t GetClosestPointsQuery::call(const SectionNodeContext* c) const {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled
 
-// @f4 0x1415953b0
+// @f4 0x1415953b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_7 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -6994,7 +6994,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_7
 
-// @f4 0x1415954d0
+// @f4 0x1415954d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_8 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x1415954d0)
 
@@ -7054,7 +7054,7 @@ int hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_3(GetClosestP
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_8
 
-// @f4 0x1415955b0
+// @f4 0x1415955b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_9 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -7111,7 +7111,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* c) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_9
 
-// @f4 0x1415956d0
+// @f4 0x1415956d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_10 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x1415956d0)
 
@@ -7171,7 +7171,7 @@ int hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_4(GetClosestP
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpCompressedMeshShape_10
 
-// @f4 0x141595c60
+// @f4 0x141595c60  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_4 {
 struct NodeCtx {
     hkAabb child0;
@@ -7201,7 +7201,7 @@ int Query::Call(NodeCtx& children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_4
 
-// @f4 0x141595d40
+// @f4 0x141595d40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_5 {
 struct NodeCtx {
     hkAabb child0;
@@ -7231,7 +7231,7 @@ int Query::Call(NodeCtx& children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_5
 
-// @f4 0x141596020
+// @f4 0x141596020  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_6 {
 // src: PC_PDB_2019 0x141596020
 
@@ -7298,7 +7298,7 @@ uint32_t GetClosestPointsQuery::call(const SectionNodeContext* children) const {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpCompressedMeshShape_6
 
-// @f4 0x1415962f0
+// @f4 0x1415962f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_7 {
 // src: PC_PDB_2019 0x1415962f0
@@ -7479,7 +7479,7 @@ int hkcdDynamicQueries64::IfProcessChildren<AabbCastWrapperUnscaled, hknpCompres
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415964f0
+// @f4 0x1415964f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_8 {
 // src: PC_PDB_2019 0x1415964f0
@@ -7658,7 +7658,7 @@ int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperCms, hknpCompressedMes
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_8
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141596610
+// @f4 0x141596610  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_9 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -7720,7 +7720,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_9
 
-// @f4 0x141596730
+// @f4 0x141596730  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_10 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x141596730)
 
@@ -7780,7 +7780,7 @@ int hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_3(GetC
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_10
 
-// @f4 0x141596810
+// @f4 0x141596810  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_11 {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -7837,7 +7837,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* children) {
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_11
 
-// @f4 0x141596930
+// @f4 0x141596930  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_12 {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x141596930)
 
@@ -7897,7 +7897,7 @@ int hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_4(GetC
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_hknpCompressedMeshShape_12
 
-// @f4 0x141596a10
+// @f4 0x141596a10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hknpCompressedMeshShapeTree {
 // Builds on an earlier contributor's 397 B draft and on this account's 13-row checkpoint of the sibling 0x1415947f0
@@ -8092,7 +8092,7 @@ int hkcdDynamicQueries64::IfProcessChildren<hknpCompressedMeshShapeInternals::Sh
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Member_call_ShapeCastQueryScaled_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141598560
+// @f4 0x141598560  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1492
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_FLOAT_MAX")
 #pragma push_macro("HK_REAL_MAX")
@@ -8690,7 +8690,7 @@ template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::collect
 #pragma pop_macro("HK_FLOAT_MAX")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x141599bc0
+// @f4 0x141599bc0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuilder.inl:1477
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_FLOAT_MAX")
 #pragma push_macro("HK_REAL_MAX")
@@ -9317,7 +9317,7 @@ template int StaticMeshTreeType::SubTree::countVertices<BuildGeometryProviderTyp
 #pragma pop_macro("HK_FLOAT_MAX")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x14159a430
+// @f4 0x14159a430  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.inl:508
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdStaticMeshTree_Decoder_decompressCustomPrimitiveVertices_ushort {
 // src: PC_PDB_2019 0x14159a430
@@ -9408,7 +9408,7 @@ void hkcdStaticMeshTreeCms::Decoder::decompressCustomPrimitiveVertices<hkcdStati
 }   // namespace ns_hkcdStaticMeshTree_Decoder_decompressCustomPrimitiveVertices_ushort
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159a9e0
+// @f4 0x14159a9e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkcdStaticMeshTreeBase_Section {
 class hkMemoryAllocator {
 public:
@@ -9456,7 +9456,7 @@ void hkArrayUtil_destruct_hkcdStaticMeshTreeBase_Section(Section* t, uint32_t n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkcdStaticMeshTreeBase_Section
 
-// @f4 0x14159aac0
+// @f4 0x14159aac0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x14159aac0
 class hkContainerHeapAllocator
@@ -9519,7 +9519,7 @@ template void hkArrayUtil::destruct<hkArray<BuildEdge, hkContainerHeapAllocator>
 	hkArray<BuildEdge, hkContainerHeapAllocator>* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkcdStaticMeshTree
 
-// @f4 0x14159ab40
+// @f4 0x14159ab40  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkPointerMap_int_int_hkContainerHeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -9542,7 +9542,7 @@ void hkArrayUtil_destruct_hkPointerMap_int_int_hkContainerHeapAllocator(Object* 
 }
 }   // namespace ns_hkArrayUtil_destruct_hkPointerMap_int_int_hkContainerHeapAllocator
 
-// @f4 0x14159abe0
+// @f4 0x14159abe0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:489
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_hkArray {
 // src: PC_PDB_2019 0x14159abe0
@@ -9766,7 +9766,7 @@ hkBool32 hkcdDynamicQueries64::BaseWrapper<QueryT>::enterSubTree<hknpCompressedM
 }   // namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_hkArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159ad70
+// @f4 0x14159ad70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:489
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_hknpCollisionQueryCollector {
 // src: PC_PDB_2019 0x14159ad70
@@ -9991,7 +9991,7 @@ hkBool32 hkcdDynamicQueries64::BaseWrapper<QueryT>::enterSubTree<hknpCompressedM
 }   // namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_hknpCollisionQueryCollector
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159af00
+// @f4 0x14159af00  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:489
 namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_GetClosestPointsToConvexQueryUnscaled {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -10157,7 +10157,7 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::Ba
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_GetClosestPointsToConvexQueryUnscaled
 
-// @f4 0x14159b080
+// @f4 0x14159b080  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:489
 namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_ShapeCastQueryUnscaled {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -10323,7 +10323,7 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::Ba
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_BaseWrapper_enterSubTree_ShapeCastQueryUnscaled
 
-// @f4 0x14159b200
+// @f4 0x14159b200  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:868
 namespace ns_hkcdTreeQueries_RayCastWrapperExternal_enterSubTree {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -10494,7 +10494,7 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::Ra
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_enterSubTree
 
-// @f4 0x14159b380
+// @f4 0x14159b380  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:725
 namespace ns_hkcdTreeQueries_VisibilityWrapper_enterSubTree {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -10667,7 +10667,7 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::Vi
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_VisibilityWrapper_enterSubTree
 
-// @f4 0x14159b5f0
+// @f4 0x14159b5f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:404
 namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryScaled {
 extern void hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryScaled(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -10678,7 +10678,7 @@ void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQu
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryScaled
 
-// @f4 0x14159b630
+// @f4 0x14159b630  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:404
 extern void hkcdTreeQueries_binary_hkcdStaticMeshTreeBase_Section_GetClosestPointsToMeshQueryUnscaled(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQueryUnscaled(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t subTreeA, uint64_t subTreeB,uint64_t stack,uint64_t query)
@@ -10687,7 +10687,7 @@ void hkcdTreeQueries_BinaryTrampoline_Forwarder_forward_GetClosestPointsToMeshQu
   return;
 }
 
-// @f4 0x14159b870
+// @f4 0x14159b870  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x14159b870
 
@@ -10853,7 +10853,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape
 
-// @f4 0x14159ba30
+// @f4 0x14159ba30  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:63
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getCustomPrimitiveData {
 struct Object;
 struct GeometryProvider;
@@ -10896,7 +10896,7 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getCustomPrimitiveData(Object* apA
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getCustomPrimitiveData
 
-// @f4 0x14159ba50
+// @f4 0x14159ba50  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:201
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiveData {
 struct GeometryProvider;
 struct hknpCompressedMeshShapeCinfo;
@@ -10933,7 +10933,7 @@ void GeometryProvider::getCustomPrimitiveData(void* cpi, hknpCompressedMeshShape
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiveData
 
-// @f4 0x14159baa0
+// @f4 0x14159baa0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:55
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getTriangleData {
 struct Object;
 struct GeometryProvider;
@@ -10973,7 +10973,7 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getTriangleData(Object* apArg1, vo
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getTriangleData
 
-// @f4 0x14159bac0
+// @f4 0x14159bac0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:56
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getTriangleData {
 struct GeometryProvider;
 struct hknpCompressedMeshShapeCinfo;
@@ -11007,7 +11007,7 @@ void GeometryProvider::getTriangleData(void* ti, hknpCompressedMeshShapeTreeData
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getTriangleData
 
-// @f4 0x14159bb20
+// @f4 0x14159bb20  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x14159bb20)
 
@@ -11029,7 +11029,7 @@ void* hkAllocateStack_hkcdStaticMeshTree(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkcdStaticMeshTree
 
-// @f4 0x14159bb70
+// @f4 0x14159bb70  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hknpCompressedMeshShapeTree {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -11060,7 +11060,7 @@ void* hkLifoAllocator::hkAllocateStack_hknpCompressedMeshShapeTree(int n)
 }
 }   // namespace ns_hkAllocateStack_hknpCompressedMeshShapeTree
 
-// @f4 0x14159bbc0
+// @f4 0x14159bbc0  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_Slot {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -11110,7 +11110,7 @@ StackSlot* hkAllocateStack_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_Sl
 }
 }   // namespace ns_hkAllocateStack_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_Slot
 
-// @f4 0x14159bc10
+// @f4 0x14159bc10  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x14159bc10)
 
@@ -11140,7 +11140,7 @@ void hkDeallocateStack_hkcdStaticMeshTree(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkcdStaticMeshTree
 
-// @f4 0x14159bc80
+// @f4 0x14159bc80  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hknpCompressedMeshShapeTree {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -11185,7 +11185,7 @@ void hkDeallocateStack<MeshSlotPair>(MeshSlotPair* p, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hknpCompressedMeshShapeTree
 
-// @f4 0x14159bcf0
+// @f4 0x14159bcf0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_DynamicStorage5 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -11242,7 +11242,7 @@ template void hkDeallocateStack<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStor
     hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::Slot* ptr, int n);
 }   // namespace ns_hkDeallocateStack_DynamicStorage5
 
-// @f4 0x14159bd60
+// @f4 0x14159bd60  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:156
 namespace ns_hkcdStaticMeshTree_Quad_index {
 // src: PC_PDB_2019 0x14159bd60
 
@@ -11318,7 +11318,7 @@ int hkcdStaticMeshTree_Quad_index(const EdgeKey* key, const MeshData* provider, 
 }
 }   // namespace ns_hkcdStaticMeshTree_Quad_index
 
-// @f4 0x14159c660
+// @f4 0x14159c660  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x14159c660
@@ -11489,7 +11489,7 @@ int AabbCastWrapperUnscaled::processChildren<hkcdStaticMeshTreeBase::Section, hk
 }   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159c860
+// @f4 0x14159c860  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:854
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x14159c860
@@ -11675,7 +11675,7 @@ int RayCastWrapperCms::processChildren<hkcdStaticMeshTreeBase::Section, hkcdStat
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159c980
+// @f4 0x14159c980  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1194
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processChildren_hkcdStaticMeshTreeBase {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -11737,7 +11737,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* nodes) {
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processChildren_hkcdStaticMeshTreeBase
 
-// @f4 0x14159caa0
+// @f4 0x14159caa0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1231
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processChildren_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x14159caa0)
 
@@ -11797,7 +11797,7 @@ int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_p
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processChildren_hkcdStaticMeshTreeBase
 
-// @f4 0x14159cb80
+// @f4 0x14159cb80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1268
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processChildren_hkcdStaticMeshTreeBase {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -11854,7 +11854,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* nodes) {
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processChildren_hkcdStaticMeshTreeBase
 
-// @f4 0x14159cca0
+// @f4 0x14159cca0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1165
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processChildre_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x14159cca0)
 
@@ -11914,7 +11914,7 @@ int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processChildre_hkcdStaticMeshTreeBase
 
-// @f4 0x14159cd80
+// @f4 0x14159cd80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:686
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hkcdStaticMeshTreeBase {
 // Builds on an earlier contributor's 397 B draft of the sibling 0x1415947f0 (2026-12-04).
@@ -12064,7 +12064,7 @@ template int hknpCompressedMeshShapeInternals::ShapeCastQueryScaled::processChil
 }   // namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159cf10
+// @f4 0x14159cf10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1133
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x14159cf10
@@ -12241,7 +12241,7 @@ int AabbCastWrapperUnscaled::processChildren<hknpCompressedMeshShapeTree, hknpCo
 }   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159d110
+// @f4 0x14159d110  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:854
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x14159d110
@@ -12427,7 +12427,7 @@ int RayCastWrapperCms::processChildren<hknpCompressedMeshShapeTree, hknpCompress
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processChildren_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159d230
+// @f4 0x14159d230  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1194
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processChildren_hknpCompressedMeshShapeTree {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -12489,7 +12489,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* nodes) {
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processChildren_hknpCompressedMeshShapeTree
 
-// @f4 0x14159d350
+// @f4 0x14159d350  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1231
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processChildren_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x14159d350)
 
@@ -12549,7 +12549,7 @@ int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_p
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processChildren_hknpCompressedMeshShapeTree
 
-// @f4 0x14159d430
+// @f4 0x14159d430  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1268
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processChildren_hknpCompressedMeshShapeTree {
 extern "C" {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -12606,7 +12606,7 @@ int32_t IfProcessChildren(Query* q, const TwoNodes* nodes) {
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processChildren_hknpCompressedMeshShapeTree
 
-// @f4 0x14159d550
+// @f4 0x14159d550  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1165
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processChildre_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x1415932b0 (twin 0x14159d550)
 
@@ -12666,7 +12666,7 @@ int hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processChildre_hknpCompressedMeshShapeTree
 
-// @f4 0x14159d630
+// @f4 0x14159d630  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:686
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hknpCompressedMeshShapeTree {
 // Builds on an earlier contributor's 397 B draft of the sibling 0x1415947f0 (2026-12-04).
@@ -12810,7 +12810,7 @@ template int hknpCompressedMeshShapeInternals::ShapeCastQueryScaled::processChil
 }   // namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processChildren_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159eef0
+// @f4 0x14159eef0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:300
 namespace ns_hkcdStaticTree_Tree_processLeaf_hknpCompressedMeshShape_2 {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -13406,7 +13406,7 @@ void hkcdStaticTree_Tree_processLeaf_DynamicStorage4_AabbOverlapsNearMissAabbWra
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_hknpCompressedMeshShape_2
 
-// @f4 0x14159f7e0
+// @f4 0x14159f7e0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:300
 namespace ns_hkcdStaticTree_Tree_processLeaf_hknpCompressedMeshShape_4 {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -14002,7 +14002,7 @@ void hkcdStaticTree_Tree_processLeaf_DynamicStorage4_AabbOverlapsNoEarlyExitWrap
 }
 }   // namespace ns_hkcdStaticTree_Tree_processLeaf_hknpCompressedMeshShape_4
 
-// @f4 0x1415a5c70
+// @f4 0x1415a5c70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:576
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hknpCompressedMeshShapeInternals_hkArray {
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -14279,7 +14279,7 @@ void NearMissWrapper::processLeaf<Tree4::NodeContext>(
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hknpCompressedMeshShapeInternals_hkArray
 
-// @f4 0x1415a6030
+// @f4 0x1415a6030  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:576
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hknpCompressedMeshShapeInternals_hknpCollisionQueryCollector {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -14875,7 +14875,7 @@ void hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hknpCompressedM
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hknpCompressedMeshShapeInternals_hknpCollisionQueryCollector
 
-// @f4 0x1415a6550
+// @f4 0x1415a6550  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:555
 namespace ns_hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hknpCompressedMeshShapeInternals_hkArray {
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -15152,7 +15152,7 @@ void OverlapWrapper::processLeaf<Tree4::NodeContext>(
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hknpCompressedMeshShapeInternals_hkArray
 
-// @f4 0x1415a6910
+// @f4 0x1415a6910  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:555
 namespace ns_hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hknpCompressedMeshShapeInternals_hknpCollisionQueryCollector {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -15748,7 +15748,7 @@ void hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hknpCompressedMe
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hknpCompressedMeshShapeInternals_hknpCollisionQueryCollector
 
-// @f4 0x1415ab9d0
+// @f4 0x1415ab9d0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1080
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processLeaf {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;  // lower bound for the early-out distance
 
@@ -15811,7 +15811,7 @@ namespace hknpCompressedMeshShapeInternals
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processLeaf
 
-// @f4 0x1415ae170
+// @f4 0x1415ae170  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_2 {
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -16097,7 +16097,7 @@ void Queries::UnaryTrampoline<Queries, 0>::processLeaf<
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_2
 
-// @f4 0x1415ae530
+// @f4 0x1415ae530  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_3 {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -16695,7 +16695,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_3
 
-// @f4 0x1415aea50
+// @f4 0x1415aea50  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_4 {
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -16981,7 +16981,7 @@ void Queries::UnaryTrampoline<Queries, 0>::processLeaf<
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_4
 
-// @f4 0x1415aee10
+// @f4 0x1415aee10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_5 {
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -17579,7 +17579,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_
 }
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_hknpCompressedMeshSh_5
 
-// @f4 0x1415b65f0
+// @f4 0x1415b65f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha {
 // src: PC_PDB_2019 0x1415b65f0
@@ -17826,7 +17826,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b67b0
+// @f4 0x1415b67b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_2 {
 // src: PC_PDB_2019 0x1415b67b0
@@ -18075,7 +18075,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b6980
+// @f4 0x1415b6980  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_3 {
 // src: PC_PDB_2019 0x1415b6980
@@ -18323,7 +18323,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b6b50
+// @f4 0x1415b6b50  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_4 {
 // src: PC_PDB_2019 0x1415b6b50
@@ -18571,7 +18571,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b6d20
+// @f4 0x1415b6d20  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_5 {
 // src: PC_PDB_2019 0x1415b6d20
@@ -18819,7 +18819,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_5
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b6ef0
+// @f4 0x1415b6ef0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToConvexQueryUnscaled {
 // src: PC_PDB_2019 0x1415b6ef0
@@ -19066,7 +19066,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToConvexQueryUnscaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b70b0
+// @f4 0x1415b70b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_6 {
 // src: PC_PDB_2019 0x1415b70b0
@@ -19314,7 +19314,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_6
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b7270
+// @f4 0x1415b7270  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_7 {
 // src: PC_PDB_2019 0x1415b7270
@@ -19562,7 +19562,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_1_hknpCompressedMeshShapeTree_hkcdStaticTree_hknpCompressedMeshSha_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b7430
+// @f4 0x1415b7430  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToConvexQueryScaled {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -19742,7 +19742,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToConvexQueryScaled
 
-// @f4 0x1415b75e0
+// @f4 0x1415b75e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled0 {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -19922,7 +19922,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled0
 
-// @f4 0x1415b7790
+// @f4 0x1415b7790  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled1 {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -20102,7 +20102,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled1
 
-// @f4 0x1415b7940
+// @f4 0x1415b7940  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled2 {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -20282,7 +20282,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryScaled2
 
-// @f4 0x1415b7af0
+// @f4 0x1415b7af0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryUnscaled {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -20462,7 +20462,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_GetClosestPointsToHeightFieldQueryUnscaled
 
-// @f4 0x1415b7ca0
+// @f4 0x1415b7ca0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:365
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpCompressedMeshShapeTree_ShapeCastQueryScaled {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -20642,7 +20642,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_hknpCompressedMeshShapeTree_ShapeCastQueryScaled
 
-// @f4 0x1415b9ae0
+// @f4 0x1415b9ae0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:425
 namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_GetClosestPointsToMeshQueryScaled {
 namespace hkcdStaticTree {
 struct Codec3Axis4;
@@ -20787,7 +20787,7 @@ void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processLeaves<
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_GetClosestPointsToMeshQueryScaled
 
-// @f4 0x1415b9dd0
+// @f4 0x1415b9dd0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:425
 namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_GetClosestPointsToMeshQueryUnscaled {
 namespace hkcdStaticTree {
 struct Codec3Axis4;
@@ -20932,7 +20932,7 @@ void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processLeaves<
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_GetClosestPointsToMeshQueryUnscaled
 
-// @f4 0x1415ba150
+// @f4 0x1415ba150  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:567
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShapeInternals_hkArray_uint_hknp {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
@@ -20974,7 +20974,7 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompres
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShapeInternals_hkArray_uint_hknp
 
-// @f4 0x1415ba1c0
+// @f4 0x1415ba1c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:567
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShape {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
@@ -21016,7 +21016,7 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompres
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShape
 
-// @f4 0x1415ba3f0
+// @f4 0x1415ba3f0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1143
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode_hkcdStaticMeshTreeBase {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -21079,7 +21079,7 @@ template<> unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToConv
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415ba4a0
+// @f4 0x1415ba4a0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1215
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 uint32_t hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 void hkAabbUtil_calcAabb_hkTransformf(uint8_t *, uint8_t *, uint8_t *);
@@ -21099,7 +21099,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
     return calcClosestDistanceSquaredLowerEstimateWithScale;
 }
 
-// @f4 0x1415ba520
+// @f4 0x1415ba520  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1252
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processNode_hkcdStaticMeshTreeBase {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -21180,7 +21180,7 @@ template unsigned int GetClosestPointsToHeightFieldQueryScaled1::processNode<hkc
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processNode_hkcdStaticMeshTreeBase
 
-// @f4 0x1415ba580
+// @f4 0x1415ba580  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1289
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processNode_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x1415ba580
 
@@ -21307,7 +21307,7 @@ template unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToHeight
 >(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext&) const;
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processNode_hkcdStaticMeshTreeBase
 
-// @f4 0x1415ba5f0
+// @f4 0x1415ba5f0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1182
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode_hkcdStaticMeshTreeBase {
 class hkVector4f {
     __m128 m_quad;
@@ -21413,7 +21413,7 @@ unsigned int GetClosestPointsToHeightFieldQueryUnscaled::processNode<hkcdStaticM
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode_hkcdStaticMeshTreeBase
 
-// @f4 0x1415ba650
+// @f4 0x1415ba650  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:704
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processNode_hkcdStaticMeshTreeBase {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -21756,7 +21756,7 @@ unsigned int hknpCompressedMeshShapeInternals::ShapeCastQueryScaled::processNode
 }   // namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processNode_hkcdStaticMeshTreeBase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415ba7a0
+// @f4 0x1415ba7a0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:567
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShapeInternals_hkArray_uint_hknp_2 {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
@@ -21798,7 +21798,7 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompres
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShapeInternals_hkArray_uint_hknp_2
 
-// @f4 0x1415ba810
+// @f4 0x1415ba810  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:567
 namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShape_2 {
 // src: reasoned (segment clip against a four-vector bound pair)
 //
@@ -21840,7 +21840,7 @@ uint32_t hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompres
 }
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processNode_hknpCompressedMeshShape_2
 
-// @f4 0x1415baa40
+// @f4 0x1415baa40  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1143
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode_hknpCompressedMeshShapeTree {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -21906,7 +21906,7 @@ template<> unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToConv
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415baaf0
+// @f4 0x1415baaf0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1215
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processNode_hknpCompressedMeshShapeTree {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 uint32_t hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimateWithScale(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
@@ -21928,7 +21928,7 @@ uint32_t hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScal
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled0_processNode_hknpCompressedMeshShapeTree
 
-// @f4 0x1415bab70
+// @f4 0x1415bab70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1252
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processNode_hknpCompressedMeshShapeTree {
 class hkVector4f {
     __m128 m_quad;
@@ -22034,7 +22034,7 @@ unsigned int GetClosestPointsToHeightFieldQueryScaled1::processNode<hknpCompress
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled1_processNode_hknpCompressedMeshShapeTree
 
-// @f4 0x1415babd0
+// @f4 0x1415babd0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1289
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processNode_hknpCompressedMeshShapeTree {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -22117,7 +22117,7 @@ template unsigned int GetClosestPointsToHeightFieldQueryScaled2::processNode<hkn
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryScaled2_processNode_hknpCompressedMeshShapeTree
 
-// @f4 0x1415bac40
+// @f4 0x1415bac40  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1182
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode_hknpCompressedMeshShapeTree {
 extern "C" void hkAabbUtil_calcAabb_hkTransformf(void*, void*, void*);
 extern "C" unsigned int hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate(void*, void*, void*, void*);
@@ -22160,7 +22160,7 @@ unsigned int GetClosestPointsToHeightFieldQueryUnscaled::processNode(void* node)
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToHeightFieldQueryUnscaled_processNode_hknpCompressedMeshShapeTree
 
-// @f4 0x1415baca0
+// @f4 0x1415baca0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:704
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processNode_hknpCompressedMeshShapeTree {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -22837,7 +22837,7 @@ template<> unsigned int hknpCompressedMeshShapeInternals::ShapeCastQueryScaled::
 }   // namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processNode_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bad60
+// @f4 0x1415bad60  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:802
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled_processNodes_DynamicStorage4 {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -23825,7 +23825,7 @@ unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryScaled
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled_processNodes_DynamicStorage4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bae30
+// @f4 0x1415bae30  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:768
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_processNodes_DynamicStorage4 {
 extern "C" const __m128 g_vectorfConstants_2_m128_f32_0;
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
@@ -23887,7 +23887,7 @@ unsigned int hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscale
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_processNodes_DynamicStorage4
 
-// @f4 0x1415baee0
+// @f4 0x1415baee0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:802
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled_processNodes_DynamicStorage5 {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -24875,7 +24875,7 @@ unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryScaled
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryScaled_processNodes_DynamicStorage5
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bafb0
+// @f4 0x1415bafb0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:768
 namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_processNodes_DynamicStorage5 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -24940,7 +24940,7 @@ unsigned int hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscale
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_processNodes_DynamicStorage5
 
-// @f4 0x1415bb060
+// @f4 0x1415bb060  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbCastWrapperExternal {
 // src: PC_PDB_2019 0x1415bb060
@@ -25173,7 +25173,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbCastWrapperExternal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bb1f0
+// @f4 0x1415bb1f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNearMissAabbWrapper_hkArray {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -25379,7 +25379,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     hknpAabbWrapper_t& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNearMissAabbWrapper_hkArray
 
-// @f4 0x1415bb390
+// @f4 0x1415bb390  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNearMissAabbWrapper {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -25586,7 +25586,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     hknpAabbWrapper_t& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNearMissAabbWrapper
 
-// @f4 0x1415bb530
+// @f4 0x1415bb530  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNoEarlyExitWrapper_hkArray {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -25792,7 +25792,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     hknpAabbWrapper_t& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNoEarlyExitWrapper_hkArray
 
-// @f4 0x1415bb6d0
+// @f4 0x1415bb6d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNoEarlyExitWrapper {
 // Private layouts: the shared headers do not define these Havok types yet.
 template <typename T>
@@ -25999,7 +25999,7 @@ template void hkcdDynamicTreeQueries::UnaryTrampoline<hkcdDynamicTreeQueries, 1>
     hknpAabbWrapper_t& query, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext& context);
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_AabbOverlapsNoEarlyExitWrapper
 
-// @f4 0x1415bb870
+// @f4 0x1415bb870  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_ClosestFromAabbWrapper {
 // src: PC_PDB_2019 0x1415bb870
@@ -26232,7 +26232,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_ClosestFromAabbWrapper
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bba00
+// @f4 0x1415bba00  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_RayCastWrapperExternal {
 // src: PC_PDB_2019 0x1415bba00
@@ -26466,7 +26466,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_RayCastWrapperExternal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bbb90
+// @f4 0x1415bbb90  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_VisibilityWrapper {
 // src: PC_PDB_2019 0x1415bbb90
@@ -26700,7 +26700,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_VisibilityWrapper
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bbd20
+// @f4 0x1415bbd20  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToConvexQueryScaled {
 // src: PC_PDB_2019 0x1415bbd20
@@ -26922,7 +26922,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToConvexQueryScaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bbeb0
+// @f4 0x1415bbeb0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled0 {
 // src: PC_PDB_2019 0x1415bbeb0
@@ -27144,7 +27144,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bc040
+// @f4 0x1415bc040  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled1 {
 // src: PC_PDB_2019 0x1415bc040
@@ -27366,7 +27366,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bc1d0
+// @f4 0x1415bc1d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled2 {
 // src: PC_PDB_2019 0x1415bc1d0
@@ -27588,7 +27588,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryScaled2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bc360
+// @f4 0x1415bc360  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryUnscaled {
 // src: PC_PDB_2019 0x1415bc360
@@ -27810,7 +27810,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_GetClosestPointsToHeightFieldQueryUnscaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bc4f0
+// @f4 0x1415bc4f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:353
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_ShapeCastQueryScaled {
 // src: PC_PDB_2019 0x1415bc4f0
@@ -28032,7 +28032,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 1>::processSubT
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processSubTree_ShapeCastQueryScaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bc680
+// @f4 0x1415bc680  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:412
 namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryScaled {
 namespace hkcdStaticTree {
 struct Codec3Axis4;
@@ -28171,7 +28171,7 @@ void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processSubTrees<
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryScaled
 
-// @f4 0x1415bc910
+// @f4 0x1415bc910  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:412
 namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryUnscaled {
 namespace hkcdStaticTree {
 struct Codec3Axis4;
@@ -28311,7 +28311,7 @@ void MeshTreeQueries::BinaryTrampoline<MeshTreeQueries, 1, 1>::processSubTrees<
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processSubTrees_GetClosestPointsToMeshQueryUnscaled
 
-// @f4 0x1415bcba0
+// @f4 0x1415bcba0  Havok/common/base/algorithm/sort/hkSort.inl:143
 // src: PC_PDB_2019 0x1415bcba0
 
 // The comparison helper the mesh-tree sorting uses is a nested class of the tree template; it
@@ -28331,7 +28331,7 @@ void hkAlgorithm_quickSort_DataSorter(int* pArr, int iSize, DataSorter cmpLess)
         hkAlgorithm_quickSortRecursive_DataSorter(pArr, 0, iSize - 1, cmpLess);
 }
 
-// @f4 0x1415bcbe0
+// @f4 0x1415bcbe0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_HalfEdge {
 // src: REASONED 0x1415bcbe0
 
@@ -28351,7 +28351,7 @@ void quickSortHalfEdges(void* pArr, int iSize, less<HalfEdge> cmpLess)
 }
 }   // namespace ns_hkAlgorithm_quickSort_HalfEdge
 
-// @f4 0x1415bcc20
+// @f4 0x1415bcc20  Havok/common/base/algorithm/sort/hkSort.inl:143
 // src: PC_PDB_2019 0x1415bcc20
 
 struct InternalEdgeSortingStruct;
@@ -28375,7 +28375,7 @@ void hkAlgorithm_quickSort_InternalEdgeSortingStruct(InternalEdgeSortingStruct* 
     }
 }
 
-// @f4 0x1415bcc60
+// @f4 0x1415bcc60  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_Quad {
 // src: PC_PDB_2019 0x1415bcc60
 // No name is bound to this address in the shared symbol map, so the entry keeps
@@ -28401,7 +28401,7 @@ void hkAlgorithm_quickSort_Quad(Quad* pArr, int iSize, Less cmpLess)
 }
 }   // namespace ns_hkAlgorithm_quickSort_Quad
 
-// @f4 0x1415bcd60
+// @f4 0x1415bcd60  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_HalfEdge {
 // src: PDB 1.10.155
 
@@ -28457,7 +28457,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_HalfEdge
 
-// @f4 0x1415c2b10
+// @f4 0x1415c2b10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:342
 namespace ns_hkcdTreeQueries_rayCastExternal_hknpCompressedMeshShapeTree {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -28567,7 +28567,7 @@ void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_rayCastExternal_hknpCompressedMeshShapeTree
 
-// @f4 0x1415c4e50
+// @f4 0x1415c4e50  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_AabbOverlapsNearMissAabbWrapper_hkArray {
@@ -29424,7 +29424,7 @@ template void hkcdTreeQueriesDynamic::unary<hkcdStaticMeshTreeBase::Section, hkc
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415c5580
+// @f4 0x1415c5580  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_hknpCompressedMeshShape {
@@ -30353,7 +30353,7 @@ template void hkcdTreeQueriesDynamic::unary<hkcdStaticMeshTreeBase::Section, hkc
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415c5de0
+// @f4 0x1415c5de0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_hkArray {
@@ -31209,7 +31209,7 @@ template void hkcdTreeQueriesDynamic::unary<hkcdStaticMeshTreeBase::Section, hkc
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415c6400
+// @f4 0x1415c6400  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_hknpCollisionQueryCollector {
@@ -32124,7 +32124,7 @@ template void hkcdTreeQueriesDynamic::unary<hkcdStaticMeshTreeBase::Section, hkc
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415cc290
+// @f4 0x1415cc290  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToConvexQueryScaled {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -32454,7 +32454,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToConvexQueryScaled
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 
-// @f4 0x1415cc6f0
+// @f4 0x1415cc6f0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled0 {
 // src: PC_PDB_2019 0x1415cc6f0
@@ -33899,7 +33899,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415ccb50
+// @f4 0x1415ccb50  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled1 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -34287,7 +34287,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1415ccf50
+// @f4 0x1415ccf50  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled2 {
 // Closest points from a mesh tree section to a height field: a depth first walk of the section's node tree
@@ -34783,7 +34783,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryScaled2
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1415cd3c0
+// @f4 0x1415cd3c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryUnscaled {
 // src: PC_PDB_2019 0x1415cd3c0
@@ -36123,7 +36123,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_GetClosestPointsToHeightFieldQueryUnscaled
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415cf120
+// @f4 0x1415cf120  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_AabbCastWrapperExternal {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36219,7 +36219,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_AabbCastWrapperExternal
 
-// @f4 0x1415cf250
+// @f4 0x1415cf250  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36315,7 +36315,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape
 
-// @f4 0x1415cf380
+// @f4 0x1415cf380  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36411,7 +36411,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_2
 
-// @f4 0x1415cf4b0
+// @f4 0x1415cf4b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_3 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36507,7 +36507,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_3
 
-// @f4 0x1415cf5e0
+// @f4 0x1415cf5e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_4 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36603,7 +36603,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_4
 
-// @f4 0x1415cf710
+// @f4 0x1415cf710  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_ClosestFromAabbWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -36699,7 +36699,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_ClosestFromAabbWrapper
 
-// @f4 0x1415cf840
+// @f4 0x1415cf840  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -37070,7 +37070,7 @@ void Queries::unary<Mesh, MeshStack, Cast>(const Mesh &tree,
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415cfe00
+// @f4 0x1415cfe00  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x1415cfe00
@@ -38435,7 +38435,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d0310
+// @f4 0x1415d0310  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_2 {
 // src: PC_PDB_2019 0x1415d0310
@@ -39800,7 +39800,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d0820
+// @f4 0x1415d0820  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_3 {
@@ -40361,7 +40361,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d0c30
+// @f4 0x1415d0c30  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_4 {
@@ -40922,7 +40922,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d1040
+// @f4 0x1415d1040  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_DynamicStorage5_Slot_ClosestFromAabbWrapper {
@@ -41500,7 +41500,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d1520
+// @f4 0x1415d1520  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_DynamicStorage5_Slot_RayCastWrapperExternal {
@@ -42143,7 +42143,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d1ac0
+// @f4 0x1415d1ac0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_DynamicStorage5_Slot_VisibilityWrapper {
@@ -42815,7 +42815,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d2020
+// @f4 0x1415d2020  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_5 {
 // src: PC_PDB_2019 0x1415d2020
@@ -44226,7 +44226,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_5
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d2600
+// @f4 0x1415d2600  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_6 {
 // src: PC_PDB_2019 0x1415d2600
@@ -45670,7 +45670,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_6
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d2bf0
+// @f4 0x1415d2bf0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_7 {
 // src: PC_PDB_2019 0x1415d2bf0
@@ -47158,7 +47158,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d3180
+// @f4 0x1415d3180  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_8 {
@@ -47471,7 +47471,7 @@ void Queries::unary<Mesh, MeshStack, Closest>(const Mesh &tree, MeshStack &stack
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1415d3730
+// @f4 0x1415d3730  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_9 {
 // src: PC_PDB_2019 0x1415d3730
@@ -48832,7 +48832,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hkcdStaticTree_Tree_hknpCompressedMeshShape_9
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d3cc0
+// @f4 0x1415d3cc0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_DynamicStorage5_ShapeCastQueryScaled {
@@ -49425,7 +49425,7 @@ template void hkcdTreeQueriesDynamic::unary<hknpCompressedMeshShapeTree, hkcdDyn
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d4320
+// @f4 0x1415d4320  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_RayCastWrapperExternal {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -49521,7 +49521,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_RayCastWrapperExternal
 
-// @f4 0x1415d4450
+// @f4 0x1415d4450  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_VisibilityWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -49617,7 +49617,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_VisibilityWrapper
 
-// @f4 0x1415d4580
+// @f4 0x1415d4580  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -49713,7 +49713,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_GetClosestPointsToConvexQueryScaled
 
-// @f4 0x1415d46b0
+// @f4 0x1415d46b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_5 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -49809,7 +49809,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_5
 
-// @f4 0x1415d47e0
+// @f4 0x1415d47e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_6 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -49905,7 +49905,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_6
 
-// @f4 0x1415d4910
+// @f4 0x1415d4910  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_7 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -50001,7 +50001,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_7
 
-// @f4 0x1415d4a40
+// @f4 0x1415d4a40  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_8 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -50097,7 +50097,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShape_8
 
-// @f4 0x1415d4b70
+// @f4 0x1415d4b70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -50193,7 +50193,7 @@ void unary(const void* tree, void* query) {
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpCompressedMeshShapeTree_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled
 
-// @f4 0x1415d4ca0
+// @f4 0x1415d4ca0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:300
 namespace ns_hkcdTreeQueries_visible_hknpCompressedMeshShapeTree {
 struct hkMemoryAllocator {
     virtual void Pad0() = 0;
@@ -50306,7 +50306,7 @@ bool hkcdTreeQueries_visible(const void* tree, const hkcdRay& ray, void* query) 
 }
 }   // namespace ns_hkcdTreeQueries_visible_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d5050
+// @f4 0x1415d5050  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:61
 namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x1415d5050
 
@@ -50361,7 +50361,7 @@ hkLocalArray* hkcdTreeQueriesStacks_Dynamic_ctor_hknpCompressedMeshShapeTree(hkL
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d50e0
+// @f4 0x1415d50e0  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:61
 namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_DynamicStorage5 {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -50443,7 +50443,7 @@ hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicS
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_ctor_DynamicStorage5
 
-// @f4 0x1415d5570
+// @f4 0x1415d5570  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_ctor_RootToSectionData {
 // A fixed-capacity Havok array: elements are stored inline and m_size follows them.
 template <typename T, int N>
@@ -50499,7 +50499,7 @@ RootArrayImpl* RootArrayImpl::hkArray_ctor_hkcdStaticMeshTree(int n)
 }
 }   // namespace ns_hkArray_ctor_RootToSectionData
 
-// @f4 0x1415d5bc0
+// @f4 0x1415d5bc0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_hkcdStaticMeshTree {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -50550,7 +50550,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_ctor_hkcdStaticMeshTree
 
-// @f4 0x1415d5c50
+// @f4 0x1415d5c50  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_hknpCompressedMeshShapeTree {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -50610,7 +50610,7 @@ hkLocalArraySlotPair::hkLocalArraySlotPair(int capacity)
 }
 }   // namespace ns_hkLocalArray_ctor_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d5cd0
+// @f4 0x1415d5cd0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_DynamicStorage5 {
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
@@ -50728,7 +50728,7 @@ DynamicTree::DynamicTree()
 }
 }   // namespace ns_hkcdStaticMeshTree_DynamicTree_ctor
 
-// @f4 0x1415d67d0
+// @f4 0x1415d67d0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:28
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_ctor {
 struct KeyMask;
 struct Object2;
@@ -50777,7 +50777,7 @@ void* hknpCompressedMeshShapeInternals_KeyMask_ctor(KeyMask* apArg1, hknpCompres
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_ctor
 
-// @f4 0x1415d6c30
+// @f4 0x1415d6c30  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:223
 namespace ns_hkcdSimdTree_ctor_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x1415d6c30
 extern const unsigned char hkcdSimdTree_vftable[];
@@ -50859,7 +50859,7 @@ void hkcdStaticMeshTree_BuildGeometryProvider_dtor(Object* apArg1)
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_dtor
 
-// @f4 0x1415d6f80
+// @f4 0x1415d6f80  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:62
 namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_hknpCompressedMeshShapeTree {
 // src: placeholder name for hkLocalArray destructor hkcdTreeQueriesStacks_Dynamic_dtor_hknpCompressedMeshShapeTree (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -50904,7 +50904,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d7040
+// @f4 0x1415d7040  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:62
 namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_DynamicStorage5 {
 namespace hkcdTreeQueriesStacks { template <int N, class T> struct Dynamic; }
 
@@ -50999,7 +50999,7 @@ namespace hkcdTreeQueriesStacks
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_dtor_DynamicStorage5
 
-// @f4 0x1415d7100
+// @f4 0x1415d7100  Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:32
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -51029,7 +51029,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor(ValueBuffer* 
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor
 
-// @f4 0x1415d7160
+// @f4 0x1415d7160  Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:32
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_dtor {
 // addr: 0x1415d7160
 // src: reasoned name; array clear-and-deallocate, element size 5
@@ -51066,7 +51066,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_dtor(Buffer* buffe
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_dtor
 
-// @f4 0x1415d71c0
+// @f4 0x1415d71c0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:64
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d71c0)
 
@@ -51104,7 +51104,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_dtor
 
-// @f4 0x1415d7220
+// @f4 0x1415d7220  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:64
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor {
 // addr: 0x1415d7160
 // src: reasoned name; array clear-and-deallocate, element size 5
@@ -51141,7 +51141,7 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor
 
-// @f4 0x1415d7280
+// @f4 0x1415d7280  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_short_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x1415d7280
 class hkContainerHeapAllocator
@@ -51211,7 +51211,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<short, hkContainerTempAllocator>::~hkArray();
 }   // namespace ns_hkArray_short_hkContainerTempAllocator_dtor
 
-// @f4 0x1415d72e0
+// @f4 0x1415d72e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicTree {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d72e0)
 
@@ -51249,7 +51249,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DynamicTree
 
-// @f4 0x1415d7340
+// @f4 0x1415d7340  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCompressedMeshShapeInternals {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d7340)
 
@@ -51287,7 +51287,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpCompressedMeshShapeInternals
 
-// @f4 0x1415d73a0
+// @f4 0x1415d73a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d73a0)
 
@@ -51325,7 +51325,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d7400
+// @f4 0x1415d7400  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCompressedMeshShape {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d7400)
 
@@ -51363,7 +51363,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpCompressedMeshShape
 
-// @f4 0x1415d7460
+// @f4 0x1415d7460  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d7460)
 
@@ -51401,7 +51401,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdStaticTree_Codec3Axis4_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d74c0
+// @f4 0x1415d74c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor {
 // addr: 0x1415d7160
 // src: reasoned name; array clear-and-deallocate, element size 5
@@ -51438,7 +51438,7 @@ void hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor(Buffer* bu
 }
 }   // namespace ns_hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d7520
+// @f4 0x1415d7520  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_HalfEdge {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d7520)
 
@@ -51476,7 +51476,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_HalfEdge
 
-// @f4 0x1415d7580
+// @f4 0x1415d7580  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d7580)
 
@@ -51514,7 +51514,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d75e0
+// @f4 0x1415d75e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticMeshTreeBase_Links_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d75e0)
 
@@ -51552,7 +51552,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdStaticMeshTreeBase_Links_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d7640
+// @f4 0x1415d7640  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -51590,7 +51590,7 @@ void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d76a0
+// @f4 0x1415d76a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStoragePtr_NodeContext {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d76a0)
 
@@ -51628,7 +51628,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DynamicStoragePtr_NodeContext
 
-// @f4 0x1415d7700
+// @f4 0x1415d7700  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticMeshTreeBase_Primitive_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d7700)
 
@@ -51666,7 +51666,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdStaticMeshTreeBase_Primitive_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d7760
+// @f4 0x1415d7760  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_Quad {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d7760)
 
@@ -51704,7 +51704,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_Quad
 
-// @f4 0x1415d77c0
+// @f4 0x1415d77c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_RootToSectionData {
 // src: PC_PDB_2019 0x1415d77c0
 class hkContainerHeapAllocator
@@ -51759,7 +51759,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_RootToSectionData
 
-// @f4 0x1415d7830
+// @f4 0x1415d7830  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticMeshTreeBase_Section_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1415d7830
 class hkContainerHeapAllocator
@@ -51850,7 +51850,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkcdStaticMeshTreeBase::Section, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkcdStaticMeshTreeBase_Section_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d78f0
+// @f4 0x1415d78f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkcdStaticMeshTreeBase {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d78f0)
 
@@ -51888,7 +51888,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkcdStaticMeshTreeBase
 
-// @f4 0x1415d7950
+// @f4 0x1415d7950  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicStorage5 {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d7950)
 
@@ -51926,7 +51926,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DynamicStorage5
 
-// @f4 0x1415d79b0
+// @f4 0x1415d79b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_SubTree {
 class hkMemoryAllocator {
 public:
@@ -51960,7 +51960,7 @@ void hkArray_dtor_SubTree(RecordBuffer* buffer)
 }
 }   // namespace ns_hkArray_dtor_SubTree
 
-// @f4 0x1415d7a10
+// @f4 0x1415d7a10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_VertexMap {
 class Object;
 
@@ -51999,7 +51999,7 @@ void hkArray_dtor_VertexMap(PointerArray* array)
 }
 }   // namespace ns_hkArray_dtor_VertexMap
 
-// @f4 0x1415d7a70
+// @f4 0x1415d7a70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -52057,7 +52057,7 @@ hkArray<hknpCompressedMeshShapeTreeDataRun, hkContainerHeapAllocator>::~hkArray(
 }
 }   // namespace ns_hkArray_hknpCompressedMeshShapeTreeDataRun_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d7ad0
+// @f4 0x1415d7ad0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCompressedMeshShape_2 {
 // src: PC_PDB_2019 0x1415d7ad0 (twin 0x1415d7ad0)
 
@@ -52110,7 +52110,7 @@ hkArray::~hkArray() {
 }
 }   // namespace ns_hkArray_dtor_hknpCompressedMeshShape_2
 
-// @f4 0x1415d7b90
+// @f4 0x1415d7b90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkPointerMap_int {
 // src: PC_PDB_2019 0x1415d7b90
 class hkMemoryAllocator
@@ -52184,7 +52184,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<hkPointerMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_dtor_hkPointerMap_int
 
-// @f4 0x1415d7da0
+// @f4 0x1415d7da0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_32_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1415d7da0)
 
@@ -52222,7 +52222,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_int_32_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415d7e00
+// @f4 0x1415d7e00  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_DynamicStoragePtr {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1415d7e00)
 
@@ -52260,7 +52260,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_DynamicStoragePtr
 
-// @f4 0x1415d7e60
+// @f4 0x1415d7e60  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_hkArray {
 // src: PC_PDB_2019 0x1415d7e60
 class hkMemoryAllocator {
@@ -52308,7 +52308,7 @@ void hkInplaceArray_dtor_hkArray(Object* object)
 }
 }   // namespace ns_hkInplaceArray_dtor_hkArray
 
-// @f4 0x1415d8040
+// @f4 0x1415d8040  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_hknpCompressedMeshShapeTree {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_dtor_hknpCompressedMeshShapeTree (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -52353,7 +52353,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkLocalArray_dtor_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d8100
+// @f4 0x1415d8100  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_DynamicStorage5 {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_dtor_DynamicStorage5 (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -52398,7 +52398,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkLocalArray_dtor_DynamicStorage5
 
-// @f4 0x1415d81c0
+// @f4 0x1415d81c0  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -52566,7 +52566,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdStaticMeshTree_DynamicTree_dtor
 
-// @f4 0x1415d85a0
+// @f4 0x1415d85a0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:27
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_dtor {
 struct GeometryProvider;
 struct Object2;
@@ -52776,7 +52776,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_dtor
 
-// @f4 0x1415d87e0
+// @f4 0x1415d87e0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:229
 namespace ns_hkcdSimdTree_dtor {
 class Object;
 
@@ -52869,7 +52869,7 @@ void hknpCompressedMeshShapeData_dtor(hknpCompressedMeshShapeData* apArg1)
 }
 }   // namespace ns_hknpCompressedMeshShapeData_dtor
 
-// @f4 0x1415d8a70
+// @f4 0x1415d8a70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:174
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -52885,7 +52885,7 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_new(void)
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_new
 
-// @f4 0x1415d8aa0
+// @f4 0x1415d8aa0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:155
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -52901,7 +52901,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_n
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_new
 
-// @f4 0x1415d8ad0
+// @f4 0x1415d8ad0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:85
 namespace ns_hknpCompressedMeshShapeData_operator_new {
 // src: PC_PDB_2019 0x1415d8ad0
 
@@ -52950,7 +52950,7 @@ void* hknpCompressedMeshShapeData::operator new(size_t nbytes)
 }
 }   // namespace ns_hknpCompressedMeshShapeData_operator_new
 
-// @f4 0x1415d8b00
+// @f4 0x1415d8b00  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:253
 namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hkArray {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -52979,7 +52979,7 @@ void hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hkArray(void*
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hkArray
 
-// @f4 0x1415d8b40
+// @f4 0x1415d8b40  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:253
 namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hknpCollisionQueryCollector {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -53008,7 +53008,7 @@ void hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hknpCollision
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_operator_delete_hknpCollisionQueryCollector
 
-// @f4 0x1415d8b80
+// @f4 0x1415d8b80  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:87
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -53036,7 +53036,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete(void
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_delete
 
-// @f4 0x1415d8bc0
+// @f4 0x1415d8bc0  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_operator_delete_hkcdStaticMeshTree {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -53074,7 +53074,7 @@ void hkArrayBase_operator_delete_hkcdStaticMeshTree(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkArrayBase_operator_delete_hkcdStaticMeshTree
 
-// @f4 0x1415d8c00
+// @f4 0x1415d8c00  Havok/common/base/container/pointermap/hkpointermap.h:85
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -53141,7 +53141,7 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete
 
-// @f4 0x1415d8c40
+// @f4 0x1415d8c40  Havok/common/geometryutilities/misc/hkGeometryUtils.h:49
 namespace ns_hkGeometryUtils_IVertices_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -53159,7 +53159,7 @@ void hkGeometryUtils_IVertices_operator_delete(int64_t p)
 }
 }   // namespace ns_hkGeometryUtils_IVertices_operator_delete
 
-// @f4 0x1415d8c80
+// @f4 0x1415d8c80  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:174
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -53177,7 +53177,7 @@ void hknpCompressedMeshShapeInternals_KeyMask_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_operator_delete
 
-// @f4 0x1415d8cc0
+// @f4 0x1415d8cc0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:129
 namespace ns_hkcdSimdTree_LeafCollector_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -53195,7 +53195,7 @@ void hkcdSimdTree_LeafCollector_operator_delete(int64_t p)
 }
 }   // namespace ns_hkcdSimdTree_LeafCollector_operator_delete
 
-// @f4 0x1415d8d00
+// @f4 0x1415d8d00  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:155
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -53213,7 +53213,7 @@ void hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_d
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_PrimitiveCache_operator_delete
 
-// @f4 0x1415d8d40
+// @f4 0x1415d8d40  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:127
 namespace ns_hkcdStaticMeshTreeBase_Section_operator_delete {
 // addr: 0x1415d8d40
 // src: reasoned
@@ -53242,7 +53242,7 @@ void hkcdStaticMeshTreeBase_Section_operator_delete(void* p)
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_operator_delete
 
-// @f4 0x1415d8d80
+// @f4 0x1415d8d80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:33
 namespace ns_hkcdSimdTree_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -53292,7 +53292,7 @@ void hkcdSimdTree_operator_delete(void* p)
 }
 }   // namespace ns_hkcdSimdTree_operator_delete
 
-// @f4 0x1415d8dc0
+// @f4 0x1415d8dc0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:85
 namespace ns_hknpCompressedMeshShapeData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -53935,7 +53935,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCompressedMeshShapeData_scalar_deleting_dtor
 
-// @f4 0x1415d9a40
+// @f4 0x1415d9a40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_short_clearAndDeallocate {
 // src: PC_PDB_2019 0x1415d9a40
 class hkMemoryAllocator
@@ -53977,7 +53977,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<short>;
 }   // namespace ns_hkArrayBase_short_clearAndDeallocate
 
-// @f4 0x1415d9aa0
+// @f4 0x1415d9aa0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicTree {
 // addr: 0x1415d9aa0
 // src: reasoned (array buffer release through an allocator)
@@ -54005,7 +54005,7 @@ void hkArrayBase_clearAndDeallocate_DynamicTree(ValueBuffer* buffer, hkMemoryAll
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicTree
 
-// @f4 0x1415d9b00
+// @f4 0x1415d9b00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals {
 // addr: 0x1415d9b00
 // src: reasoned - array buffer release through allocator virtual (slot 4), capacity high bit marks unowned storage
@@ -54033,7 +54033,7 @@ void hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals(ValueBuffer
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals
 
-// @f4 0x1415d9b60
+// @f4 0x1415d9b60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeTree {
 // src: PC_PDB_2019 0x1415d9b60
 
@@ -54061,7 +54061,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeTree
 
-// @f4 0x1415d9bb0
+// @f4 0x1415d9bb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x1415d9bb0
 
@@ -54089,7 +54089,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkcdStaticMeshTree
 
-// @f4 0x1415d9c00
+// @f4 0x1415d9c00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1415d9c00)
 
@@ -54124,7 +54124,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clearAndDeallocate
 
-// @f4 0x1415d9c60
+// @f4 0x1415d9c60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -54156,7 +54156,7 @@ void hkArrayBase_hkcdStaticTree_Codec3Axis5_clearAndDeallocate(Object2* buffer, 
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_clearAndDeallocate
 
-// @f4 0x1415d9cb0
+// @f4 0x1415d9cb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_HalfEdge {
 // src: PC_PDB_2019 0x1415d9cb0
 
@@ -54184,7 +54184,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_HalfEdge
 
-// @f4 0x1415d9d00
+// @f4 0x1415d9d00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate {
 // addr: 0x1415d9d00
 // src: reasoned buffer release
@@ -54212,7 +54212,7 @@ void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffe
 }
 }   // namespace ns_hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate
 
-// @f4 0x1415d9d60
+// @f4 0x1415d9d60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clearAndDeallocate {
 // src: PC_PDB_2019 0x1415d9d60
 
@@ -54240,7 +54240,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clearAndDeallocate
 
-// @f4 0x1415d9db0
+// @f4 0x1415d9db0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdSimdTree_Node_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -54271,7 +54271,7 @@ void hkArrayBase_hkcdSimdTree_Node_clearAndDeallocate(Object2* buffer, hkMemoryA
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_clearAndDeallocate
 
-// @f4 0x1415d9e10
+// @f4 0x1415d9e10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicStoragePtr_NodeContext {
 class hkMemoryAllocator {
 public:
@@ -54329,7 +54329,7 @@ void hkArrayBase<DynNodeCtx>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicStoragePtr_NodeContext
 
-// @f4 0x1415d9e60
+// @f4 0x1415d9e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1415d9e60)
 
@@ -54364,7 +54364,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clearAndDeallocate
 
-// @f4 0x1415d9ec0
+// @f4 0x1415d9ec0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_Quad {
 // src: PC_PDB_2019 0x1415d9ec0
 
@@ -54392,7 +54392,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_Quad
 
-// @f4 0x1415d9f10
+// @f4 0x1415d9f10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_RootToSectionData {
 class hkMemoryAllocator {
 public:
@@ -54423,7 +54423,7 @@ void hkArrayBase_clearAndDeallocate_RootToSectionData(Object2* buffer, hkMemoryA
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_RootToSectionData
 
-// @f4 0x1415d9f70
+// @f4 0x1415d9f70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -54632,7 +54632,7 @@ public:
 template void hkArrayBase<hkcdStaticMeshTreeBase::Section>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clearAndDeallocate
 
-// @f4 0x1415da040
+// @f4 0x1415da040  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase {
 // addr: 0x1415da040
 // src: reasoned -- releases a scrap-style buffer through its allocator
@@ -54660,7 +54660,7 @@ void hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase(ValueBuffer* buffer, 
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase
 
-// @f4 0x1415da0a0
+// @f4 0x1415da0a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage5 {
 // src: PC_PDB_2019 0x1415da0a0
 
@@ -54688,7 +54688,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicStorage5
 
-// @f4 0x1415da0f0
+// @f4 0x1415da0f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_SubTree {
 // src: PC_PDB_2019 0x1415da0f0
 
@@ -54716,7 +54716,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_SubTree
 
-// @f4 0x1415da140
+// @f4 0x1415da140  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_VertexMap {
 // addr: 0x1415da140
 // src: reasoned array buffer release
@@ -54744,7 +54744,7 @@ void hkArrayBase_clearAndDeallocate_VertexMap(ValueBuffer* buffer, hkMemoryAlloc
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_VertexMap
 
-// @f4 0x1415da1a0
+// @f4 0x1415da1a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1415da1a0)
 
@@ -54779,7 +54779,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_clearAndDeallocate
 
-// @f4 0x1415da200
+// @f4 0x1415da200  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkArray_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x1415da200
 class hkMemoryAllocator
@@ -54847,7 +54847,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkArray<BuildEdge, hkContainerHeapAllocator> >;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkArray_hkcdStaticMeshTree
 
-// @f4 0x1415da370
+// @f4 0x1415da370  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_unsigned_char_expandBy {
 enum hkResultEnum
 {
@@ -54922,7 +54922,7 @@ public:
 template unsigned char* hkArrayBase<unsigned char>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_unsigned_char_expandBy
 
-// @f4 0x1415da3e0
+// @f4 0x1415da3e0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_unsigned_int_expandBy {
 class hkMemoryAllocator {
 public:
@@ -54993,7 +54993,7 @@ unsigned int* hkArrayBase<unsigned int>::_expandBy(hkMemoryAllocator& alloc, int
 }
 }   // namespace ns_hkArrayBase_unsigned_int_expandBy
 
-// @f4 0x1415da450
+// @f4 0x1415da450  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_unsigned_int64_expandBy {
 struct Buffer {
     uint64_t* data;
@@ -55020,7 +55020,7 @@ uint64_t* hkArrayBase_unsigned_int64_expandBy(Buffer* object, void* alloc, uint3
 }
 }   // namespace ns_hkArrayBase_unsigned_int64_expandBy
 
-// @f4 0x1415da4c0
+// @f4 0x1415da4c0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_unsigned_int_expandOne {
 struct IntArray
 {
@@ -55040,7 +55040,7 @@ int32_t* hkArrayBase_unsigned_int_expandOne(IntArray* array, void* alloc)
 }
 }   // namespace ns_hkArrayBase_unsigned_int_expandOne
 
-// @f4 0x1415da510
+// @f4 0x1415da510  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkcdStaticMeshTreeBase {
 struct IntArray;
 
@@ -55077,7 +55077,7 @@ Object* hkArrayBase_expandOne_hkcdStaticMeshTreeBase(EntryArray* array, void* al
 }
 }   // namespace ns_hkArrayBase_expandOne_hkcdStaticMeshTreeBase
 
-// @f4 0x1415da560
+// @f4 0x1415da560  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hknpCompressedMeshShapeTree {
 class hkMemoryAllocator
 {
@@ -55148,7 +55148,7 @@ typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SlotPair<hknpCom
 template MeshSlotPair& hkArrayBase<MeshSlotPair>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_expandOne_hknpCompressedMeshShapeTree
 
-// @f4 0x1415da5b0
+// @f4 0x1415da5b0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_InternalEdgeSortingStruct_expandOne {
 // src: PC_PDB_2019 0x1415da5b0
 class hkMemoryAllocator
@@ -55193,7 +55193,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<Unnamed>;
 }   // namespace ns_hkArrayBase_InternalEdgeSortingStruct_expandOne
 
-// @f4 0x1415da600
+// @f4 0x1415da600  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkcdSimdTree_Node_expandOne {
 struct Node
 {
@@ -55238,7 +55238,7 @@ Node* hkArrayBase_hkcdSimdTree_Node_expandOne(EntryArray* array, void* alloc)
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_expandOne
 
-// @f4 0x1415da650
+// @f4 0x1415da650  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_DynamicStoragePtr_NodeContext {
 struct Entry
 {
@@ -55262,7 +55262,7 @@ Entry* hkArrayBase_expandOne_hkcdDynamicTree_DynamicStoragePtr(Array* array, voi
 }
 }   // namespace ns_hkArrayBase_expandOne_DynamicStoragePtr_NodeContext
 
-// @f4 0x1415da6a0
+// @f4 0x1415da6a0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_expandOne {
 struct IntArray;
 
@@ -55283,7 +55283,7 @@ int32_t* hkArrayBase_hkcdStaticMeshTreeBase_Primitive_expandOne(LocalIntArray* a
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_expandOne
 
-// @f4 0x1415da6f0
+// @f4 0x1415da6f0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkcdStaticMeshTree {
 // src: PC_PDB_2019 0x1415da6f0
 class hkMemoryAllocator
@@ -55327,7 +55327,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<Quad>;
 }   // namespace ns_hkArrayBase_expandOne_hkcdStaticMeshTree
 
-// @f4 0x1415da740
+// @f4 0x1415da740  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_DynamicStorage4 {
 struct Entry
 {
@@ -55351,7 +55351,7 @@ Entry* hkArrayBase_expandOne_DynamicStorage4(Array* array, void* alloc)
 }
 }   // namespace ns_hkArrayBase_expandOne_DynamicStorage4
 
-// @f4 0x1415da790
+// @f4 0x1415da790  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_DynamicStorage5 {
 struct Entry
 {
@@ -55375,7 +55375,7 @@ Entry* hkArrayBase_expandOne_DynamicStorage5(Array* array, void* alloc)
 }
 }   // namespace ns_hkArrayBase_expandOne_DynamicStorage5
 
-// @f4 0x1415da7e0
+// @f4 0x1415da7e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne {
 // addr: 0x1415da7e0
 // src: FUN
@@ -55398,7 +55398,7 @@ int32_t* hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne(hkArrayBase* a
 }
 }   // namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne
 
-// @f4 0x1415da830
+// @f4 0x1415da830  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_unsigned_int64_expandOne {
 // src: PC_PDB_2019 0x1415da830
 class hkMemoryAllocator
@@ -55439,7 +55439,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<unsigned __int64>;
 }   // namespace ns_hkArrayBase_unsigned_int64_expandOne
 
-// @f4 0x1415da880
+// @f4 0x1415da880  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_unsigned_char_optimizeCapacity {
 enum hkResultEnum
 {
@@ -55538,7 +55538,7 @@ public:
 template void hkArrayBase<unsigned char>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_unsigned_char_optimizeCapacity
 
-// @f4 0x1415da8f0
+// @f4 0x1415da8f0  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_unsigned_short_optimizeCapacity {
 enum hkResultEnum
 {
@@ -55637,7 +55637,7 @@ public:
 template void hkArrayBase<unsigned short>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_unsigned_short_optimizeCapacity
 
-// @f4 0x1415da960
+// @f4 0x1415da960  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_unsigned_int_optimizeCapacity {
 // hkArrayBase<unsigned int>::_optimizeCapacity  // src: PDB 1.10.155
 
@@ -55687,7 +55687,7 @@ void hkArrayBase_unsigned_int_optimizeCapacity(hkArrayBase* self, hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_unsigned_int_optimizeCapacity
 
-// @f4 0x1415da9d0
+// @f4 0x1415da9d0  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_optimizeCapacity {
 enum hkResultEnum
 {
@@ -55792,7 +55792,7 @@ struct Codec3Axis4
 template void hkArrayBase<hkcdStaticTree::Codec3Axis4>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_optimizeCapacity
 
-// @f4 0x1415daa40
+// @f4 0x1415daa40  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_optimizeCapacity {
 enum hkResultEnum
 {
@@ -55901,7 +55901,7 @@ struct Codec3Axis5
 template void hkArrayBase<hkcdStaticTree::Codec3Axis5>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_optimizeCapacity
 
-// @f4 0x1415daab0
+// @f4 0x1415daab0  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_optimizeCapacity {
 enum hkResultEnum
 {
@@ -56006,7 +56006,7 @@ struct Primitive
 template void hkArrayBase<hkcdStaticMeshTreeBase::Primitive>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_optimizeCapacity
 
-// @f4 0x1415dab20
+// @f4 0x1415dab20  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_optimizeCapacity {
 enum hkResultEnum
 {
@@ -56111,7 +56111,7 @@ struct SectionHeader
 template void hkArrayBase<hkcdStaticMeshTreeBase::Connectivity::SectionHeader>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_optimizeCapacity
 
-// @f4 0x1415dab90
+// @f4 0x1415dab90  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_optimizeCapacity {
 enum hkResultEnum
 {
@@ -56214,7 +56214,7 @@ struct hknpCompressedMeshShapeTreeDataRun
 template void hkArrayBase<hknpCompressedMeshShapeTreeDataRun>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_optimizeCapacity
 
-// @f4 0x1415dac00
+// @f4 0x1415dac00  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_unsigned_int64_optimizeCapacity {
 enum hkResultEnum
 {
@@ -56313,7 +56313,7 @@ public:
 template void hkArrayBase<unsigned __int64>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_unsigned_int64_optimizeCapacity
 
-// @f4 0x1415dac70
+// @f4 0x1415dac70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_BuildEdge {
 struct Object;
 struct Object2;
@@ -56359,7 +56359,7 @@ void hkArrayBase_pushBack_BuildEdge(Object* apArg1, void* alloc, Object2* t)
 }
 }   // namespace ns_hkArrayBase_pushBack_BuildEdge
 
-// @f4 0x1415dace0
+// @f4 0x1415dace0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkcdDynamicTree {
 struct IntArray;
 class Object;
@@ -56397,7 +56397,7 @@ void hkArrayBase_pushBack_hkcdDynamicTree(EntryArray* array, void* alloc, const 
 }
 }   // namespace ns_hkArrayBase_pushBack_hkcdDynamicTree
 
-// @f4 0x1415dad50
+// @f4 0x1415dad50  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_SubTree {
 struct IntArray;
 
@@ -56430,7 +56430,7 @@ void hkArrayBase_pushBack_SubTree(EntryArray* array, void* alloc, const Object* 
 }
 }   // namespace ns_hkArrayBase_pushBack_SubTree
 
-// @f4 0x1415dadc0
+// @f4 0x1415dadc0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVector4f_pushBack {
 struct Object;
 
@@ -56455,7 +56455,7 @@ void hkArrayBase_hkVector4f_pushBack(Object* apArg1, void* alloc, __m128 t)
 }
 }   // namespace ns_hkArrayBase_hkVector4f_pushBack
 
-// @f4 0x1415dae10
+// @f4 0x1415dae10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_unsigned_char_reserve {
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h (hkResult), Common/Base/Container/Array/hkArray.h and
 // hkArray.inl (hkArrayBase::_reserve, getCapacity), Common/Base/Container/Array/hkArrayUtil.h
@@ -56510,7 +56510,7 @@ hkResult hkArrayBase<T>::_reserve(hkMemoryAllocator& alloc, int n)
 template hkResult hkArrayBase<unsigned char>::_reserve(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_unsigned_char_reserve
 
-// @f4 0x1415dae60
+// @f4 0x1415dae60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_int_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -56542,7 +56542,7 @@ HashSlot* hkArrayBase_int_reserve(HashTable* table, HashSlot* slot, void* alloc,
 }
 }   // namespace ns_hkArrayBase_int_reserve
 
-// @f4 0x1415daeb0
+// @f4 0x1415daeb0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_DynamicTree {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -56574,7 +56574,7 @@ HashSlot* hkArrayBase_reserve_DynamicTree(HashTable* table, HashSlot* slot, void
 }
 }   // namespace ns_hkArrayBase_reserve_DynamicTree
 
-// @f4 0x1415daf00
+// @f4 0x1415daf00  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hknpCompressedMeshShapeInternals {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -56606,7 +56606,7 @@ HashSlot* hkArrayBase_reserve_hknpCompressedMeshShapeInternals(HashTable* table,
 }
 }   // namespace ns_hkArrayBase_reserve_hknpCompressedMeshShapeInternals
 
-// @f4 0x1415daf50
+// @f4 0x1415daf50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -56638,7 +56638,7 @@ HashSlot* hkArrayBase_hkcdStaticTree_Codec3Axis4_reserve(HashTable* table, HashS
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_reserve
 
-// @f4 0x1415dafa0
+// @f4 0x1415dafa0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -56670,7 +56670,7 @@ HashSlot* hkArrayBase_hkcdStaticTree_Codec3Axis5_reserve(HashTable* table, HashS
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_reserve
 
-// @f4 0x1415daff0
+// @f4 0x1415daff0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_HalfEdge {
 struct LocalHashSlot
 {
@@ -56705,7 +56705,7 @@ LocalHashSlot* hkArrayBase_reserve_HalfEdge(LocalHashTable* table, LocalHashSlot
 }
 }   // namespace ns_hkArrayBase_reserve_HalfEdge
 
-// @f4 0x1415db040
+// @f4 0x1415db040  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_InternalEdgeSortingStruct_reserve {
 struct HashSlot;
 struct HashTable;
@@ -56742,7 +56742,7 @@ LocalHashSlot* hkArrayBase_InternalEdgeSortingStruct_reserve(LocalHashTable* tab
 }
 }   // namespace ns_hkArrayBase_InternalEdgeSortingStruct_reserve
 
-// @f4 0x1415db090
+// @f4 0x1415db090  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -56777,7 +56777,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_reserve
 
-// @f4 0x1415db0e0
+// @f4 0x1415db0e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdSimdTree_Node_reserve {
 struct HashSlot;
 struct HashTable;
@@ -56814,7 +56814,7 @@ LocalHashSlot* hkArrayBase_hkcdSimdTree_Node_reserve(LocalHashTable* table, Loca
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_reserve
 
-// @f4 0x1415db130
+// @f4 0x1415db130  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_reserve {
 struct HashSlot;
 struct HashTable;
@@ -56851,7 +56851,7 @@ LocalHashSlot* hkArrayBase_hkcdStaticMeshTreeBase_Primitive_reserve(LocalHashTab
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_reserve
 
-// @f4 0x1415db180
+// @f4 0x1415db180  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_Quad {
 struct HashSlot;
 struct HashTable;
@@ -56890,7 +56890,7 @@ HashSlotCopy* hkArrayBase_reserve_Quad(HashTableCopy* table, HashSlotCopy* slot,
 }
 }   // namespace ns_hkArrayBase_reserve_Quad
 
-// @f4 0x1415db1d0
+// @f4 0x1415db1d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_reserve {
 struct HashSlot;
 struct HashTable;
@@ -56927,7 +56927,7 @@ LocalHashSlot* hkArrayBase_hkcdStaticMeshTreeBase_Section_reserve(LocalHashTable
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_reserve
 
-// @f4 0x1415db220
+// @f4 0x1415db220  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_reserve {
 struct HashSlot;
 struct HashTable;
@@ -56964,7 +56964,7 @@ LocalHashSlot* hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_res
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_reserve
 
-// @f4 0x1415db270
+// @f4 0x1415db270  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometry_Triangle_reserve {
 struct hkResult {
     int m_enum;
@@ -56998,7 +56998,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_reserve
 
-// @f4 0x1415db2c0
+// @f4 0x1415db2c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57033,7 +57033,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_reserve
 
-// @f4 0x1415db340
+// @f4 0x1415db340  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_unsigned_char_setSize_hknpCompressedMeshShape {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -57243,7 +57243,7 @@ void hkArrayBase<unsigned char>::_setSize(hkMemoryAllocator& alloc, int n, unsig
 }
 }   // namespace ns_hkArrayBase_unsigned_char_setSize_hknpCompressedMeshShape
 
-// @f4 0x1415db3d0
+// @f4 0x1415db3d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_int_setSize_hknpCompressedMeshShape {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57278,7 +57278,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_int_setSize_hknpCompressedMeshShape
 
-// @f4 0x1415db430
+// @f4 0x1415db430  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_DynamicTree {
 
 
@@ -57312,7 +57312,7 @@ void hkArrayBaseDynamicTreePtr::_setSize(hkMemoryAllocator& alloc, int n, hkcdSt
 }
 }   // namespace ns_hkArrayBase_setSize_DynamicTree
 
-// @f4 0x1415db4c0
+// @f4 0x1415db4c0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hknpCompressedMeshShapeInternals {
 enum hkResultEnum
 {
@@ -57390,7 +57390,7 @@ struct PrimitiveCache;
 template void hkArrayBase<hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache*>::_setSize(hkMemoryAllocator& alloc, int n, hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache* const& fill);
 }   // namespace ns_hkArrayBase_setSize_hknpCompressedMeshShapeInternals
 
-// @f4 0x1415db550
+// @f4 0x1415db550  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57425,7 +57425,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_setSize
 
-// @f4 0x1415db5b0
+// @f4 0x1415db5b0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57460,7 +57460,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_setSize
 
-// @f4 0x1415db6a0
+// @f4 0x1415db6a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdSimdTree_Node_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57495,7 +57495,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_setSize
 
-// @f4 0x1415db700
+// @f4 0x1415db700  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57530,7 +57530,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_setSize
 
-// @f4 0x1415db760
+// @f4 0x1415db760  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_Quad {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57565,7 +57565,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_Quad
 
-// @f4 0x1415db7c0
+// @f4 0x1415db7c0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_setSize {
 enum hkResultEnum
 {
@@ -57769,7 +57769,7 @@ public:
 template void hkArrayBase<hkcdStaticMeshTreeBase::Section>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_setSize
 
-// @f4 0x1415db8f0
+// @f4 0x1415db8f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57804,7 +57804,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Connectivity_SectionHeader_setSize
 
-// @f4 0x1415dba30
+// @f4 0x1415dba30  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkVector4f_setSize_hknpCompressedMeshShape {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -57872,7 +57872,7 @@ void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 template void hkArrayBase<hkVector4f>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkVector4f_setSize_hknpCompressedMeshShape
 
-// @f4 0x1415dba90
+// @f4 0x1415dba90  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_unsigned_int64_setSize_hknpCompressedMeshShape {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -57907,7 +57907,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_unsigned_int64_setSize_hknpCompressedMeshShape
 
-// @f4 0x1415dbfd0
+// @f4 0x1415dbfd0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:278
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_addLeaves_hknpCollisionQueryCollector {
@@ -58697,7 +58697,7 @@ template void hkAabbOverlapsCollectorQuery::addLeaves(const hkUint32* leaves, in
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415dd570
+// @f4 0x1415dd570  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.inl:1247
 extern "C" unsigned char hkGeometry_vftable[];
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __int64 hkgpConvexHull_BuildConfig_ctor(__int64);
@@ -58820,7 +58820,7 @@ void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int
     return;
 }
 
-// @f4 0x1415ddc70
+// @f4 0x1415ddc70  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:970
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_balance {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -58925,7 +58925,7 @@ void Tree<DynamicStoragePtr>::balance(int maxDelta, hkUlong node)
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_balance
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415dec70
+// @f4 0x1415dec70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:62
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_calcSize {
 struct KeyMask
 {
@@ -58938,7 +58938,7 @@ int KeyMask::hknpCompressedMeshShapeInternals_KeyMask_calcSize()
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_calcSize
 
-// @f4 0x1415dec80
+// @f4 0x1415dec80  Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:38
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_clear {
 struct Object;
 
@@ -58955,7 +58955,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_clear(Object* apAr
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_clear
 
-// @f4 0x1415dec90
+// @f4 0x1415dec90  Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:38
 namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_clear {
 struct Object;
 
@@ -58972,7 +58972,7 @@ void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_clear(Object* apAr
 }
 }   // namespace ns_hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5_clear
 
-// @f4 0x1415deca0
+// @f4 0x1415deca0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:100
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_clear {
 extern const __m128 g_vectorfConstants_33_m128_f32_0;
 
@@ -58997,7 +58997,7 @@ void hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_clear(VectorState* objec
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_clear
 
-// @f4 0x1415decd0
+// @f4 0x1415decd0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:100
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_clear {
 // src: PC_PDB_2019 0x1415decd0
 // Empties the compressed static tree: the node array loses its size and the domain box goes back to empty.
@@ -59068,7 +59068,7 @@ namespace hkcdStaticTree
 }
 }   // namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_clear
 
-// @f4 0x1415ded00
+// @f4 0x1415ded00  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_short_clear {
 struct Object;
 
@@ -59085,7 +59085,7 @@ void hkArrayBase_short_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_short_clear
 
-// @f4 0x1415ded10
+// @f4 0x1415ded10  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_DynamicTree {
 struct Object;
 
@@ -59102,7 +59102,7 @@ void hkArrayBase_clear_DynamicTree(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_DynamicTree
 
-// @f4 0x1415ded20
+// @f4 0x1415ded20  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hknpCompressedMeshShapeInternals {
 struct Object;
 
@@ -59119,7 +59119,7 @@ void hkArrayBase_clear_hknpCompressedMeshShapeInternals(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_hknpCompressedMeshShapeInternals
 
-// @f4 0x1415ded30
+// @f4 0x1415ded30  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hkcdTreeQueries {
 struct Object;
 
@@ -59136,7 +59136,7 @@ void hkArrayBase_clear_hkcdTreeQueries(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_hkcdTreeQueries
 
-// @f4 0x1415ded40
+// @f4 0x1415ded40  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hkcdStaticMeshTree {
 struct Object;
 
@@ -59153,7 +59153,7 @@ void hkArrayBase_clear_BuildEdge(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_hkcdStaticMeshTree
 
-// @f4 0x1415ded50
+// @f4 0x1415ded50  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clear {
 struct Object;
 
@@ -59170,7 +59170,7 @@ void hkArrayBase_hkcdStaticTree_Codec3Axis4_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clear
 
-// @f4 0x1415ded60
+// @f4 0x1415ded60  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_clear {
 struct Object;
 
@@ -59187,7 +59187,7 @@ void hkArrayBase_hkcdStaticTree_Codec3Axis5_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_clear
 
-// @f4 0x1415ded70
+// @f4 0x1415ded70  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_HalfEdge {
 struct Object;
 
@@ -59204,7 +59204,7 @@ void hkArrayBase_clear_HalfEdge(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_HalfEdge
 
-// @f4 0x1415ded80
+// @f4 0x1415ded80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_InternalEdgeSortingStruct_clear {
 struct Object;
 
@@ -59221,7 +59221,7 @@ void hkArrayBase_InternalEdgeSortingStruct_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_InternalEdgeSortingStruct_clear
 
-// @f4 0x1415ded90
+// @f4 0x1415ded90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clear {
 struct Object;
 
@@ -59238,7 +59238,7 @@ void hkArrayBase_hkcdStaticMeshTreeBase_Links_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clear
 
-// @f4 0x1415deda0
+// @f4 0x1415deda0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdSimdTree_Node_clear {
 struct Object;
 
@@ -59255,7 +59255,7 @@ void hkArrayBase_hkcdSimdTree_Node_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_clear
 
-// @f4 0x1415dedb0
+// @f4 0x1415dedb0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_NodeContext {
 struct Object;
 
@@ -59272,7 +59272,7 @@ void hkArrayBase_clear_DynamicStoragePtr(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_NodeContext
 
-// @f4 0x1415dedc0
+// @f4 0x1415dedc0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clear {
 struct Object;
 
@@ -59289,7 +59289,7 @@ void hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clear
 
-// @f4 0x1415dedd0
+// @f4 0x1415dedd0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_Quad {
 struct Object;
 
@@ -59306,7 +59306,7 @@ void hkArrayBase_clear_Quad(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_Quad
 
-// @f4 0x1415dede0
+// @f4 0x1415dede0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_RootToSectionData {
 struct Object;
 
@@ -59323,7 +59323,7 @@ void hkArrayBase_clear_RootToSectionData(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_clear_RootToSectionData
 
-// @f4 0x1415dedf0
+// @f4 0x1415dedf0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -59532,7 +59532,7 @@ public:
 template void hkArrayBase<hkcdStaticMeshTreeBase::Section>::clear();
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Section_clear
 
-// @f4 0x1415deee0
+// @f4 0x1415deee0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hkArray {
 // src: PC_PDB_2019 0x1415deee0
 class hkMemoryAllocator

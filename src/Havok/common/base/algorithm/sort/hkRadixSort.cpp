@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x1419df3d0
+// @f4 0x1419df3d0  Havok/common/base/algorithm/sort/hkRadixSort.cpp:30
 namespace ns_hkRadixSort_sort16 {
 // src: PC_PDB_2019 0x1419df3d0
 
@@ -80,7 +80,7 @@ void hkRadixSort::sort16(SortData16* data, int numObjects, SortData16* buffer)
 }
 }   // namespace ns_hkRadixSort_sort16
 
-// @f4 0x1419df6b0
+// @f4 0x1419df6b0  Havok/common/base/algorithm/sort/hkRadixSort.cpp:120
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkRadixSort_sort32 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -256,7 +256,7 @@ void hkRadixSort::sort32(SortData32 *data, int numObjects, SortData32 *buffer)
 }   // namespace ns_hkRadixSort_sort32
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1419dfc00
+// @f4 0x1419dfc00  Havok/common/base/algorithm/sort/hkRadixSort.cpp:249
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS")

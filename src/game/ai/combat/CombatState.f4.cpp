@@ -27,7 +27,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x14108c560
+// @f4 0x14108c560  game/ai/combat/CombatState.cpp:975
 namespace ns_CombatUnreachableTarget_SaveGame {
 // src: PC_PDB_2019 0x14108c560 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -282,7 +282,7 @@ void CombatUnreachableTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) cons
 }
 }   // namespace ns_CombatUnreachableTarget_SaveGame
 
-// @f4 0x14108c920
+// @f4 0x14108c920  game/ai/combat/CombatState.cpp:95
 namespace ns_CombatState_DoInitialUpdate {
 class ActorValueInfo;
 
@@ -482,7 +482,7 @@ void CombatState::DoInitialUpdate()
 }
 }   // namespace ns_CombatState_DoInitialUpdate
 
-// @f4 0x14108c9f0
+// @f4 0x14108c9f0  game/ai/combat/CombatState.cpp:107
 namespace ns_CombatState_Update {
 // A reference-counted object.
 class NiRefObject {
@@ -979,7 +979,7 @@ void CombatState::Update()
 }
 }   // namespace ns_CombatState_Update
 
-// @f4 0x14108cf70
+// @f4 0x14108cf70  game/ai/combat/CombatState.cpp:236
 namespace ns_CombatState_TargetChanged {
 class BSHandleRefObject {
 public:
@@ -1153,7 +1153,7 @@ void CombatState::TargetChanged() {
 }
 }   // namespace ns_CombatState_TargetChanged
 
-// @f4 0x14108d150
+// @f4 0x14108d150  game/ai/combat/CombatState.cpp:515
 namespace ns_CombatState_GetTargetLastSeenLocation {
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -1257,7 +1257,7 @@ bool CombatState::GetTargetLastSeenLocation(NiPoint3& arLastSeenLocation) const 
 }
 }   // namespace ns_CombatState_GetTargetLastSeenLocation
 
-// @f4 0x14108d380
+// @f4 0x14108d380  game/ai/combat/CombatState.cpp:551
 namespace ns_CombatState_GetTargetLastDetectedLocation {
 
 class Actor
@@ -1438,7 +1438,7 @@ bool CombatState::GetTargetLastDetectedLocation(NiPoint3& arLastDetectedLocation
 }
 }   // namespace ns_CombatState_GetTargetLastDetectedLocation
 
-// @f4 0x14108d4e0
+// @f4 0x14108d4e0  game/ai/combat/CombatState.cpp:574
 namespace ns_CombatState_GetTargetLastKnownLocation {
 
 class Actor
@@ -1621,7 +1621,7 @@ bool CombatState::GetTargetLastKnownLocation(NiPoint3& arLastKnownLocation) cons
 }
 }   // namespace ns_CombatState_GetTargetLastKnownLocation
 
-// @f4 0x14108d640
+// @f4 0x14108d640  game/ai/combat/CombatState.cpp:597
 namespace ns_CombatState_GetTargetLastSuspectedLocation {
 class Actor;
 
@@ -1951,7 +1951,7 @@ bool CombatState::GetTargetLastSuspectedLocation(NiPoint3& arLastSuspectedLocati
 }
 }   // namespace ns_CombatState_GetTargetLastSuspectedLocation
 
-// @f4 0x14108d7a0
+// @f4 0x14108d7a0  game/ai/combat/CombatState.cpp:627
 namespace ns_CombatState_GetTargetLocation {
 
 class Actor
@@ -2140,7 +2140,7 @@ const NiPoint3& CombatState::GetTargetLocation() const
 }
 }   // namespace ns_CombatState_GetTargetLocation
 
-// @f4 0x14108da20
+// @f4 0x14108da20  game/ai/combat/CombatState.cpp:846
 namespace ns_CombatState_GetAnticipatedThreat {
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -2205,7 +2205,7 @@ CombatThreat* CombatState::GetAnticipatedThreat(unsigned int auiThreatType) cons
 }
 }   // namespace ns_CombatState_GetAnticipatedThreat
 
-// @f4 0x14108db50
+// @f4 0x14108db50  game/ai/combat/CombatState.cpp:780
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatState_UpdateAnticipatedThreats {
@@ -2500,7 +2500,7 @@ void CombatState::UpdateAnticipatedThreats()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14108f640
+// @f4 0x14108f640  game/ai/combat/CombatState.cpp:828
 namespace ns_CombatState_lambda_821059b4_operator_call {
 class BSHandleRefObject
 {
@@ -2575,7 +2575,7 @@ int ThreatVisitor::operator()(Threat* const& arspThreat) const
 }
 }   // namespace ns_CombatState_lambda_821059b4_operator_call
 
-// @f4 0x141090310
+// @f4 0x141090310  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatNewThreatEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -2660,7 +2660,7 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatNewThreatEvent
 
-// @f4 0x141090400
+// @f4 0x141090400  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -2745,7 +2745,7 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent
 
-// @f4 0x1410908f0
+// @f4 0x1410908f0  game/ai/combat/CombatBlackboard.inl:38
 namespace ns_CombatBlackboard_Set_BSTTuple_TESObjectREFR_AITimeStamp {
 
 

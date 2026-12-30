@@ -11,7 +11,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarEntity.h"
 
-// @f4 0x141fee9a0
+// @f4 0x141fee9a0  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:792
 
 namespace hkndPlanarSimplificationImpl {
     struct Simplifier {
@@ -30,7 +30,7 @@ void hkcdPlanarGeometrySimplifier::execute(hkcdPlanarGeometry* planarGeometry, h
     s.execute();
 }
 
-// @f4 0x141fee9e0
+// @f4 0x141fee9e0  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:802
 namespace ns_hkcdPlanarGeometrySimplifier_buildSimplifyingSolidForPolygonGroup {
 
 class hkcdVertexGeometry {
@@ -118,7 +118,7 @@ void hkcdPlanarGeometrySimplifier::buildSimplifyingSolidForPolygonGroup(
 }
 }   // namespace ns_hkcdPlanarGeometrySimplifier_buildSimplifyingSolidForPolygonGroup
 
-// @f4 0x141feec70
+// @f4 0x141feec70  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:179
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_execute {
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity {
@@ -217,7 +217,7 @@ void Simplifier::execute() {
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_execute
 
-// @f4 0x141feef00
+// @f4 0x141feef00  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:612
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup {
 using hkcdPlanarGeometryPrimitives::PlaneId;
 
@@ -483,7 +483,7 @@ bool Simplifier::buildSimplifyingSolidForBoundedGroup(hkcdPlanarSolid& solidOut,
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup
 
-// @f4 0x141fef280
+// @f4 0x141fef280  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:224
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar {
 class hkcdPlanarGeometry
 {
@@ -779,7 +779,7 @@ void Simplifier::simplifyCoplanar(const PolyMtlPair* polyMtlPairs, int numPairs,
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar
 
-// @f4 0x141fef7f0
+// @f4 0x141fef7f0  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:688
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_simplifyBoundedGroup {
 using hkcdPlanarGeometryPrimitives::PlaneId;
 
@@ -1005,7 +1005,7 @@ void Simplifier::simplifyBoundedGroup(const hkArray<VPolygonId>& vPolyIds, hkUin
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_simplifyBoundedGroup
 
-// @f4 0x141ff06b0
+// @f4 0x141ff06b0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_hkcdPlanarGeometryPolygonCollection {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 

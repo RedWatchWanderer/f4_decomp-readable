@@ -5,7 +5,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x141b261c0
+// @f4 0x141b261c0  bsdevices/BSRumble.cpp:136
 namespace ns_Rumble_AddPatternRumble {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -72,7 +72,7 @@ void Rumble::AddPatternRumble(RUMBLE_TYPE aeType, float afIntensity, float afTim
 }
 }   // namespace ns_Rumble_AddPatternRumble
 
-// @f4 0x141b26a10
+// @f4 0x141b26a10  bsdevices/BSRumble.cpp:244
 namespace ns_BSRumble_lambda_88d37b3a_operator_call {
 struct RumbleEffect {
     float strength;

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141891710
+// @f4 0x141891710  Havok/common/base/system/hardware/hkHardwareInfo.cpp:61
 extern int hkHardwareInfo_calcNumHardwareThreads();
 extern int get_cpuid(int, unsigned*, unsigned*, unsigned*, unsigned*);
 extern int hkString_strCmp(const char*, const char*);

@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1419b3890
+// @f4 0x1419b3890  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:72
 namespace ns_finishLoadedObjecthkaBoneAttachment {
 extern uint8_t hkaBoneAttachment_vftable;
 
@@ -40,7 +40,7 @@ void finishLoadedObjecthkaBoneAttachment(BoneAttachment* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkaBoneAttachment
 
-// @f4 0x1419b38e0
+// @f4 0x1419b38e0  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkaBoneAttachment {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -57,7 +57,7 @@ void cleanupLoadedObjecthkaBoneAttachment(hkaBoneAttachment* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaBoneAttachment
 
-// @f4 0x1419b38f0
+// @f4 0x1419b38f0  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:82
 namespace ns_getVtablehkaBoneAttachment {
 // addr: 0x1419b38f0
 // src: reasoned from hkaBoneAttachment load constructor
@@ -85,7 +85,7 @@ void* getVtablehkaBoneAttachment()
 }
 }   // namespace ns_getVtablehkaBoneAttachment
 
-// @f4 0x142ae49e0
+// @f4 0x142ae49e0  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:62
 extern unsigned char hkaBoneAttachmentClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaBoneAttachmentClass[];
@@ -97,7 +97,7 @@ void init_hkaBoneAttachmentClass()
     hkClass_ctor(hkaBoneAttachmentClass, "hkaBoneAttachment", hkReferencedObjectClass_2, 128, 0, 0, 0, 0, hkaBoneAttachmentClass_Members, 5, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae4a50
+// @f4 0x142ae4a50  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:104
 namespace ns_init_hkaBoneAttachmentTypeInfo {
 struct HavokTypeInfo
 {

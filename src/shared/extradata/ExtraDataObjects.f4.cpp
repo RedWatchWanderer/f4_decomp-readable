@@ -82,7 +82,7 @@
 #include "types/DialogueItem.h"
 #include "types/BGSSaveLoadFormHeader.h"
 
-// @f4 0x1400b71e0
+// @f4 0x1400b71e0  shared/extradata/ExtraDataObjects.cpp:164
 namespace ns_ExtraAnimGraphManager_dtor {
 struct BSAnimationGraphManager { virtual ~BSAnimationGraphManager(); long rc; };
 struct Ptr { BSAnimationGraphManager* p;
@@ -96,7 +96,7 @@ struct ExtraAnimGraphManager : BSExtraData { Ptr ptr; virtual ~ExtraAnimGraphMan
 ExtraAnimGraphManager::~ExtraAnimGraphManager() { ptr.Reset(); }
 }   // namespace ns_ExtraAnimGraphManager_dtor
 
-// @f4 0x1400b8170
+// @f4 0x1400b8170  shared/extradata/ExtraDataObjects.cpp:873
 namespace ns_ExtraTeleport_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -134,7 +134,7 @@ ExtraTeleport::~ExtraTeleport()
 }
 }   // namespace ns_ExtraTeleport_dtor
 
-// @f4 0x1400b8270
+// @f4 0x1400b8270  shared/extradata/ExtraDataObjects.cpp:901
 namespace ns_ExtraMapMarker_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -172,7 +172,7 @@ ExtraMapMarker::~ExtraMapMarker()
 }
 }   // namespace ns_ExtraMapMarker_dtor
 
-// @f4 0x1400b8f70
+// @f4 0x1400b8f70  shared/extradata/ExtraDataObjects.cpp:1410
 namespace ns_ExtraRagDollData_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -210,7 +210,7 @@ ExtraRagDollData::~ExtraRagDollData()
 }
 }   // namespace ns_ExtraRagDollData_dtor
 
-// @f4 0x1400b91c0
+// @f4 0x1400b91c0  shared/extradata/ExtraDataObjects.cpp:1520
 namespace ns_ExtraUsedMarkers_SetMarkerUsed {
 // Marks or clears an actor's use of one furniture marker of the owning reference.
 
@@ -320,7 +320,7 @@ void ExtraUsedMarkers::SetMarkerUsed(unsigned int auiMarkerIndex, Actor& arActor
 }
 }   // namespace ns_ExtraUsedMarkers_SetMarkerUsed
 
-// @f4 0x1400b9450
+// @f4 0x1400b9450  shared/extradata/ExtraDataObjects.cpp:1596
 namespace ns_ExtraReservedMarkers_SetMarkerReserved {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
@@ -446,7 +446,7 @@ void ExtraReservedMarkers::SetMarkerReserved(unsigned int auiMarkerIndex, Actor*
 }
 }   // namespace ns_ExtraReservedMarkers_SetMarkerReserved
 
-// @f4 0x1400b9930
+// @f4 0x1400b9930  shared/extradata/ExtraDataObjects.cpp:1648
 namespace ns_ExtraRunOncePacks_AddRunOncePack {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -532,7 +532,7 @@ done:
 
 }   // namespace ns_ExtraRunOncePacks_AddRunOncePack
 
-// @f4 0x1400ba060
+// @f4 0x1400ba060  shared/extradata/ExtraDataObjects.cpp:1849
 namespace ns_ExtraLinkedRef_SetLinkedRef {
 
 
@@ -634,7 +634,7 @@ void ExtraLinkedRef::SetLinkedRef(BGSKeyword* apKey, TESObjectREFR* apRef, bool 
 }
 }   // namespace ns_ExtraLinkedRef_SetLinkedRef
 
-// @f4 0x1400ba510
+// @f4 0x1400ba510  shared/extradata/ExtraDataObjects.cpp:1753
 namespace ns_ExtraLinkedRefChildren_ctor {
 // One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSExtraData {
@@ -675,7 +675,7 @@ ExtraLinkedRefChildren::ExtraLinkedRefChildren() : BSExtraData(0x51)
 }
 }   // namespace ns_ExtraLinkedRefChildren_ctor
 
-// @f4 0x1400bad50
+// @f4 0x1400bad50  shared/extradata/ExtraDataObjects.cpp:2174
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ExtraActivateRef_CompareImpl {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -878,7 +878,7 @@ bool ExtraActivateRef::CompareImpl(const BSExtraData& arCompare) const
 }   // namespace ns_ExtraActivateRef_CompareImpl
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x1400baf60
+// @f4 0x1400baf60  shared/extradata/ExtraDataObjects.cpp:2323
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExtraReflectedRefs_Copy {
@@ -954,7 +954,7 @@ void ExtraReflectedRefs::Copy(BSExtraData* apCopy)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400bb300
+// @f4 0x1400bb300  shared/extradata/ExtraDataObjects.cpp:2222
 namespace ns_ExtraReflectorRefs_InitItem {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -1120,7 +1120,7 @@ void ExtraReflectorRefs::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_ExtraReflectorRefs_InitItem
 
-// @f4 0x1400bb460
+// @f4 0x1400bb460  shared/extradata/ExtraDataObjects.cpp:2462
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExtraReflectorRefs_Copy {
@@ -1196,7 +1196,7 @@ void ExtraReflectorRefs::Copy(BSExtraData* apCopy)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400bb700
+// @f4 0x1400bb700  shared/extradata/ExtraDataObjects.cpp:2495
 namespace ns_ExtraReflectorRefs_AddReference {
 // src: PC_PDB_2019 0x1400bb700
 // ExtraReflectorRefs::AddReference: adds the reference's handle to the reflector list unless it is already there
@@ -1273,7 +1273,7 @@ void ExtraReflectorRefs::AddReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraReflectorRefs_AddReference
 
-// @f4 0x1400bcae0
+// @f4 0x1400bcae0  shared/extradata/ExtraDataObjects.cpp:2911
 namespace ns_ExtraSavedAnimation_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1288,7 +1288,7 @@ struct ExtraSavedAnimation : BSExtraData { BGSLoadGameSubBuffer data; virtual ~E
 ExtraSavedAnimation::~ExtraSavedAnimation() {}
 }   // namespace ns_ExtraSavedAnimation_dtor
 
-// @f4 0x1400bcbe0
+// @f4 0x1400bcbe0  shared/extradata/ExtraDataObjects.cpp:2926
 namespace ns_ExtraSavedHavokData_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1303,7 +1303,7 @@ struct ExtraSavedHavokData : BSExtraData { BGSLoadGameSubBuffer data; virtual ~E
 ExtraSavedHavokData::~ExtraSavedHavokData() {}
 }   // namespace ns_ExtraSavedHavokData_dtor
 
-// @f4 0x1400bcd00
+// @f4 0x1400bcd00  shared/extradata/ExtraDataObjects.cpp:2941
 namespace ns_ExtraFriendHits_AddHit {
 // The memory context of the current thread; scopes set it while they run.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1368,7 +1368,7 @@ void ExtraFriendHits::AddHit() {
 }
 }   // namespace ns_ExtraFriendHits_AddHit
 
-// @f4 0x1400bd540
+// @f4 0x1400bd540  shared/extradata/ExtraDataObjects.cpp:3160
 namespace ns_ExtraFactionChanges_AddToFaction {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -1438,7 +1438,7 @@ void ExtraFactionChanges::AddToFaction(TESFaction* apFaction, int aiRank)
 }
 }   // namespace ns_ExtraFactionChanges_AddToFaction
 
-// @f4 0x1400bd740
+// @f4 0x1400bd740  shared/extradata/ExtraDataObjects.cpp:3206
 namespace ns_ExtraFactionChanges_ExpelFromAllFactions {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -1533,7 +1533,7 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESActorBase* apActorBase)
 }
 }   // namespace ns_ExtraFactionChanges_ExpelFromAllFactions
 
-// @f4 0x1400be1b0
+// @f4 0x1400be1b0  shared/extradata/ExtraDataObjects.cpp:718
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExtraGuardedRefData_AddGuard {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1625,7 +1625,7 @@ void ExtraGuardedRefData::AddGuard(Actor* apActor, unsigned __int64 aiTimestamp,
 }   // namespace ns_ExtraGuardedRefData_AddGuard
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1400be2b0
+// @f4 0x1400be2b0  shared/extradata/ExtraDataObjects.cpp:742
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExtraGuardedRefData_RemoveGuard {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1719,7 +1719,7 @@ void ExtraGuardedRefData::RemoveGuard(Actor* apActor)
 }   // namespace ns_ExtraGuardedRefData_RemoveGuard
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1400be7d0
+// @f4 0x1400be7d0  shared/extradata/ExtraDataObjects.cpp:3355
 namespace ns_ExtraSayTopicInfoOnceADay_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1802,7 +1802,7 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
 }
 }   // namespace ns_ExtraSayTopicInfoOnceADay_dtor
 
-// @f4 0x1400be9d0
+// @f4 0x1400be9d0  shared/extradata/ExtraDataObjects.cpp:3381
 namespace ns_ExtraSayToTopicInfo_dtor {
 class TESTopic;
 class NiControllerSequence;
@@ -1985,7 +1985,7 @@ ExtraSayToTopicInfo::~ExtraSayToTopicInfo()
 }
 }   // namespace ns_ExtraSayToTopicInfo_dtor
 
-// @f4 0x1400beef0
+// @f4 0x1400beef0  shared/extradata/ExtraDataObjects.cpp:3785
 namespace ns_BGSRefAliasInstanceData_LoadGame {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2058,7 +2058,7 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSRefAliasInstanceData_LoadGame
 
-// @f4 0x1400bf120
+// @f4 0x1400bf120  shared/extradata/ExtraDataObjects.cpp:3621
 namespace ns_ExtraAliasInstanceArray_AddAlias {
 class TESQuest;
 class TESPackage;
@@ -2186,7 +2186,7 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* apQuest, const BGSRefAlias* apA
 }
 }   // namespace ns_ExtraAliasInstanceArray_AddAlias
 
-// @f4 0x1400bf330
+// @f4 0x1400bf330  shared/extradata/ExtraDataObjects.cpp:3650
 namespace ns_ExtraAliasInstanceArray_ForEachAlias {
 
 class BSAutoReadLock {
@@ -2265,7 +2265,7 @@ void ExtraAliasInstanceArray::ForEachAlias(TESObjectREFRDef::IAliasFunctor& arkF
 }
 }   // namespace ns_ExtraAliasInstanceArray_ForEachAlias
 
-// @f4 0x1400bf3e0
+// @f4 0x1400bf3e0  shared/extradata/ExtraDataObjects.cpp:3661
 namespace ns_ExtraAliasInstanceArray_FindCurrentPackage {
 class TESQuest;
 
@@ -2350,7 +2350,7 @@ TESPackage* ExtraAliasInstanceArray::FindCurrentPackage(Actor* apActor)
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindCurrentPackage
 
-// @f4 0x1400bfb40
+// @f4 0x1400bfb40  shared/extradata/ExtraDataObjects.cpp:3760
 namespace ns_ExtraAliasInstanceArray_PrinttoDebugtxtPackageList {
 // src: modding community (BSTArray<T, Allocator>, reduced to what this function reads)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2446,7 +2446,7 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
 }
 }   // namespace ns_ExtraAliasInstanceArray_PrinttoDebugtxtPackageList
 
-// @f4 0x1400bfc80
+// @f4 0x1400bfc80  shared/extradata/ExtraDataObjects.cpp:3820
 namespace ns_ExtraAliasInstanceArray_LoadGame {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2547,7 +2547,7 @@ void ExtraAliasInstanceArray::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraAliasInstanceArray_LoadGame
 
-// @f4 0x1400bfe00
+// @f4 0x1400bfe00  shared/extradata/ExtraDataObjects.cpp:3830
 namespace ns_ExtraAliasInstanceArray_FinishLoadGame {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -2733,7 +2733,7 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraAliasInstanceArray_FinishLoadGame
 
-// @f4 0x1400bff60
+// @f4 0x1400bff60  shared/extradata/ExtraDataObjects.cpp:3812
 namespace ns_ExtraAliasInstanceArray_SaveGame {
 
 
@@ -2819,7 +2819,7 @@ void ExtraAliasInstanceArray::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_ExtraAliasInstanceArray_SaveGame
 
-// @f4 0x1400c0050
+// @f4 0x1400c0050  shared/extradata/ExtraDataObjects.cpp:3893
 namespace ns_ExtraAliasInstanceArray_HasKeyWord {
 
 
@@ -2880,7 +2880,7 @@ bool ExtraAliasInstanceArray::HasKeyWord(const BGSKeyword* apKeyword) const
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasKeyWord
 
-// @f4 0x1400c04c0
+// @f4 0x1400c04c0  shared/extradata/ExtraDataObjects.cpp:3982
 namespace ns_ExtraPromotedRef_IsOwner {
 extern __declspec(thread) int32_t etMemContextS;
 extern BSSpinLock ExtraPromotedRef_Lock;
@@ -2913,7 +2913,7 @@ bool ExtraPromotedRef::IsOwner(TESForm* apOwner) const {
 }
 }   // namespace ns_ExtraPromotedRef_IsOwner
 
-// @f4 0x1400c0640
+// @f4 0x1400c0640  shared/extradata/ExtraDataObjects.cpp:3992
 namespace ns_ExtraPromotedRef_RemoveOwner {
 class TESForm;
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -2983,7 +2983,7 @@ void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* apOwner)
 }
 }   // namespace ns_ExtraPromotedRef_RemoveOwner
 
-// @f4 0x1400c07f0
+// @f4 0x1400c07f0  shared/extradata/ExtraDataObjects.cpp:4016
 namespace ns_ExtraAnimationSequencer_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3021,7 +3021,7 @@ ExtraAnimationSequencer::~ExtraAnimationSequencer()
 }
 }   // namespace ns_ExtraAnimationSequencer_dtor
 
-// @f4 0x1400c0e80
+// @f4 0x1400c0e80  shared/extradata/ExtraDataObjects.cpp:4798
 namespace ns_ExtraTextDisplayData_LoadGame {
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -3187,7 +3187,7 @@ void ExtraTextDisplayData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraTextDisplayData_LoadGame
 
-// @f4 0x1400c3b10
+// @f4 0x1400c3b10  shared/extradata/ExtraDataObjects.cpp:4881
 namespace ns_ExtraDecalGroup_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3225,7 +3225,7 @@ ExtraDecalGroup::~ExtraDecalGroup()
 }
 }   // namespace ns_ExtraDecalGroup_dtor
 
-// @f4 0x1400c4640
+// @f4 0x1400c4640  shared/extradata/ExtraDataObjects.cpp:5492
 namespace ns_ExtraScriptedAnimDependence_SaveGame {
 // src: PC_PDB_2019 0x1400c4640 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -3462,7 +3462,7 @@ void ExtraScriptedAnimDependence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) 
 }
 }   // namespace ns_ExtraScriptedAnimDependence_SaveGame
 
-// @f4 0x1400c4f20
+// @f4 0x1400c4f20  shared/extradata/ExtraDataObjects.cpp:5692
 namespace ns_ExtraKeywords_AddOverride {
 class TESFileArray;
 class BGSKeyword {
@@ -3646,7 +3646,7 @@ void ExtraKeywords::AddOverride(const BGSKeyword& arKeyword, bool aKeywordAdded)
 }
 }   // namespace ns_ExtraKeywords_AddOverride
 
-// @f4 0x1400c5250
+// @f4 0x1400c5250  shared/extradata/ExtraDataObjects.cpp:5729
 namespace ns_ExtraKeywords_GetOverride {
 class BGSKeyword;
 
@@ -3729,7 +3729,7 @@ bool ExtraKeywords::GetOverride(const BGSKeyword& arKeyword, bool& arKeywordAdde
 }
 }   // namespace ns_ExtraKeywords_GetOverride
 
-// @f4 0x1400c5350
+// @f4 0x1400c5350  shared/extradata/ExtraDataObjects.cpp:5744
 namespace ns_ExtraKeywords_ApplyOverrides_bool {
 struct BSReadWriteLock
 {
@@ -3828,7 +3828,7 @@ bool ExtraKeywords::ApplyOverrides(void* arKeyword, bool aAlreadyFound)
 }
 }   // namespace ns_ExtraKeywords_ApplyOverrides_bool
 
-// @f4 0x1400c5450
+// @f4 0x1400c5450  shared/extradata/ExtraDataObjects.cpp:5757
 namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray {
 
 class BSAutoReadLock {
@@ -3912,7 +3912,7 @@ void ExtraKeywords::ApplyOverrides(BSScrapArray<const BGSKeyword*>& arOutKeyword
 }
 }   // namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray
 
-// @f4 0x1400c5d10
+// @f4 0x1400c5d10  shared/extradata/ExtraDataObjects.cpp:5260
 namespace ns_ExtraPowerArmor_SaveGame {
 // src: PC_PDB_2019 0x1400c5d10 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -4130,7 +4130,7 @@ void ExtraPowerArmor::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraPowerArmor_SaveGame
 
-// @f4 0x1400c60c0
+// @f4 0x1400c60c0  shared/extradata/ExtraDataObjects.cpp:5916
 namespace ns_ExtraDirectAtTarget_SaveGame {
 // src: PC_PDB_2019 0x1400c60c0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -4315,7 +4315,7 @@ void ExtraDirectAtTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraDirectAtTarget_SaveGame
 
-// @f4 0x1400c6390
+// @f4 0x1400c6390  shared/extradata/ExtraDataObjects.cpp:5994
 namespace ns_ExtraRadioRepeater_SaveGame {
 // src: PC_PDB_2019 0x1400c6390 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -4541,7 +4541,7 @@ void ExtraRadioRepeater::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraRadioRepeater_SaveGame
 
-// @f4 0x1400c6df0
+// @f4 0x1400c6df0  shared/extradata/ExtraDataObjects.cpp:6165
 namespace ns_ExtraObjectBreakable_InitializeBreakableData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -4825,7 +4825,7 @@ void ExtraObjectBreakable::InitializeBreakableData(TESObjectREFR& arRefr)
 }
 }   // namespace ns_ExtraObjectBreakable_InitializeBreakableData
 
-// @f4 0x1400c7a00
+// @f4 0x1400c7a00  shared/extradata/ExtraDataObjects.cpp:6644
 namespace ns_ExtraObjectBreakable_BreakOffBody {
 // The memory-context guard: entering saves the thread's current context and
 // installs the given one, leaving restores the saved one.
@@ -5253,7 +5253,7 @@ void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
 }
 }   // namespace ns_ExtraObjectBreakable_BreakOffBody
 
-// @f4 0x1400c91c0
+// @f4 0x1400c91c0  shared/extradata/ExtraDataObjects.cpp:7332
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExtraFurnitureEntryData_ctor {
@@ -5375,7 +5375,7 @@ ExtraFurnitureEntryData::ExtraFurnitureEntryData(IO_TASK_PRIORITY aePriority, co
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400cb240
+// @f4 0x1400cb240  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -5441,7 +5441,7 @@ public:
 template uint32_t Unknown_Array<BSStaticStringT260>::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString<const BSFixedString&>(const BSFixedString& aP0);
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString
 
-// @f4 0x1400cb300
+// @f4 0x1400cb300  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BSFixedString {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
@@ -5493,7 +5493,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSTTuple_BSFixedString(const BSFixedString&
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BSFixedString
 
-// @f4 0x1400cb5b0
+// @f4 0x1400cb5b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -5551,7 +5551,7 @@ uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_c
 }
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char
 
-// @f4 0x1400cc220
+// @f4 0x1400cc220  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRef {
 class TESObjectREFR;
 class BGSKeyword;
@@ -5676,7 +5676,7 @@ void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& aFunct
 }
 }   // namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRef
 
-// @f4 0x1400cc400
+// @f4 0x1400cc400  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75 {
 class TESQuest;
 
@@ -5777,7 +5777,7 @@ void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::ConditionalRemove
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75
 
-// @f4 0x1400cc730
+// @f4 0x1400cc730  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a {
 // ForEachResult, iterator and the Remove helpers below are reasoned names (only ConditionalRemove and Remove are from the symbols).
 namespace BSContainer
@@ -5901,7 +5901,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::ConditionalRemove<RemovePairsWithValue>(const RemovePairsWithValue& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a
 
-// @f4 0x1400cc8a0
+// @f4 0x1400cc8a0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c {
 class TESQuest;
 
@@ -6026,7 +6026,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::ConditionalRemove<RemoveAliasFunctor>(const RemoveAliasFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c
 
-// @f4 0x1400cca70
+// @f4 0x1400cca70  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c {
 class BSHandleRefObject {
 public:
@@ -6245,7 +6245,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::ConditionalRemove(const RemoveNotFollowingFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c
 
-// @f4 0x1400cd040
+// @f4 0x1400cd040  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_MarkerUsedData {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
@@ -6296,7 +6296,7 @@ void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, A
 }
 }   // namespace ns_BSTArray_ConstructItems_MarkerUsedData
 
-// @f4 0x1400ce7f0
+// @f4 0x1400ce7f0  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -6423,7 +6423,7 @@ void MaterialParticlesTable::BSTScatterTableBase_ForEachImpl_BGSMaterialType(Cle
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400d38e0
+// @f4 0x1400d38e0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpBodyId_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -6533,7 +6533,7 @@ hkLocalArray<hknpBodyId>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hknpBodyId_dtor
 
-// @f4 0x1400d51f0
+// @f4 0x1400d51f0  shared/extradata/ExtraDataObjects.cpp:4558
 namespace ns_TextPairParserFunc_operator_call {
 struct FixedString;
 extern FixedString anonymous_namespace_TextPairParserFunc_operator_TokenTag;
@@ -6627,7 +6627,7 @@ const char* TextPairParserFunc::TextPairParserFunc_operator_call(const char* apT
 }
 }   // namespace ns_TextPairParserFunc_operator_call
 
-// @f4 0x1400d7f40
+// @f4 0x1400d7f40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
@@ -6677,7 +6677,7 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add
 
-// @f4 0x1400db700
+// @f4 0x1400db700  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSTTuple_BSFixedString {
 class BSFixedString {
 public:
@@ -6720,7 +6720,7 @@ void NamePairArray::BSTArray_Remove_BSTTuple_BSFixedString(uint32_t aiIndex, uin
 }
 }   // namespace ns_BSTArray_Remove_BSTTuple_BSFixedString
 
-// @f4 0x1400dc560
+// @f4 0x1400dc560  shared/extradata/ExtraDataObjects.h:3063
 namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWithNULL {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -6781,259 +6781,259 @@ bool DataItem::ReplaceWithNULL()
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWithNULL
 
-// @f4 0x1429a6510
+// @f4 0x1429a6510  shared/extradata/ExtraDataObjects.cpp:6138
 namespace ns_init_fDestructionMassHealthMult {
 // src: PC_PDB_2019 0x1429a6510: fDestructionMassHealthMult. One definition, two functions: its dynamic initializer 0x1429a6510 and its atexit
 // destructor 0x142b546c0.
 SettingT<GameSettingCollection> fDestructionMassHealthMult("fDestructionMassHealthMult", 4.0f);
 }   // namespace ns_init_fDestructionMassHealthMult
 
-// @f4 0x1429a6580
+// @f4 0x1429a6580  shared/extradata/ExtraDataObjects.cpp:1108
 // src: PC_PDB_2019 0x1429a6580: fHealthDataValue1. One definition, two functions: its dynamic initializer 0x1429a6580 and its atexit
 // destructor 0x142b54700.
 SettingT<GameSettingCollection> fHealthDataValue1("fHealthDataValue1", 1.1f);
 
-// @f4 0x1429a65f0
+// @f4 0x1429a65f0  shared/extradata/ExtraDataObjects.cpp:1111
 namespace ns_init_fHealthDataValue2 {
 // src: PC_PDB_2019 0x1429a65f0: fHealthDataValue2. One definition, two functions: its dynamic initializer 0x1429a65f0 and its atexit
 // destructor 0x142b54740.
 SettingT<GameSettingCollection> fHealthDataValue2("fHealthDataValue2", 1.2f);
 }   // namespace ns_init_fHealthDataValue2
 
-// @f4 0x1429a6660
+// @f4 0x1429a6660  shared/extradata/ExtraDataObjects.cpp:1114
 // src: PC_PDB_2019 0x1429a6660: fHealthDataValue3. One definition, two functions: its dynamic initializer 0x1429a6660 and its atexit
 // destructor 0x142b54780.
 SettingT<GameSettingCollection> fHealthDataValue3("fHealthDataValue3", 1.3f);
 
-// @f4 0x1429a66d0
+// @f4 0x1429a66d0  shared/extradata/ExtraDataObjects.cpp:1117
 namespace ns_init_fHealthDataValue4 {
 // src: PC_PDB_2019 0x1429a66d0: fHealthDataValue4. One definition, two functions: its dynamic initializer 0x1429a66d0 and its atexit
 // destructor 0x142b547c0.
 SettingT<GameSettingCollection> fHealthDataValue4("fHealthDataValue4", 1.4f);
 }   // namespace ns_init_fHealthDataValue4
 
-// @f4 0x1429a6740
+// @f4 0x1429a6740  shared/extradata/ExtraDataObjects.cpp:1120
 // src: PC_PDB_2019 0x1429a6740: fHealthDataValue5. One definition, two functions: its dynamic initializer 0x1429a6740 and its atexit
 // destructor 0x142b54800.
 SettingT<GameSettingCollection> fHealthDataValue5("fHealthDataValue5", 1.5f);
 
-// @f4 0x1429a67b0
+// @f4 0x1429a67b0  shared/extradata/ExtraDataObjects.cpp:1123
 namespace ns_init_fHealthDataValue6 {
 // src: PC_PDB_2019 0x1429a67b0: fHealthDataValue6. One definition, two functions: its dynamic initializer 0x1429a67b0 and its atexit
 // destructor 0x142b54840.
 SettingT<GameSettingCollection> fHealthDataValue6("fHealthDataValue6", 1.6f);
 }   // namespace ns_init_fHealthDataValue6
 
-// @f4 0x1429a6820
+// @f4 0x1429a6820  shared/extradata/ExtraDataObjects.cpp:2603
 // src: PC_PDB_2019 0x1429a6820: fLeveledActorMultEasy. One definition, two functions: its dynamic initializer 0x1429a6820 and its atexit
 // destructor 0x142b54880.
 SettingT<GameSettingCollection> fLeveledActorMultEasy("fLeveledActorMultEasy", 0.25f);
 
-// @f4 0x1429a6890
+// @f4 0x1429a6890  shared/extradata/ExtraDataObjects.cpp:2605
 namespace ns_init_fLeveledActorMultHard {
 // src: PC_PDB_2019 0x1429a6890: fLeveledActorMultHard. One definition, two functions: its dynamic initializer 0x1429a6890 and its atexit
 // destructor 0x142b548c0.
 SettingT<GameSettingCollection> fLeveledActorMultHard("fLeveledActorMultHard", 0.75f);
 }   // namespace ns_init_fLeveledActorMultHard
 
-// @f4 0x1429a6900
+// @f4 0x1429a6900  shared/extradata/ExtraDataObjects.cpp:2604
 // src: PC_PDB_2019 0x1429a6900: fLeveledActorMultMedium. One definition, two functions: its dynamic initializer 0x1429a6900 and its atexit
 // destructor 0x142b54900.
 SettingT<GameSettingCollection> fLeveledActorMultMedium("fLeveledActorMultMedium", 0.5f);
 
-// @f4 0x1429a6970
+// @f4 0x1429a6970  shared/extradata/ExtraDataObjects.cpp:2606
 namespace ns_init_fLeveledActorMultVeryHard {
 // src: PC_PDB_2019 0x1429a6970: fLeveledActorMultVeryHard. One definition, two functions: its dynamic initializer 0x1429a6970 and its atexit
 // destructor 0x142b54940.
 SettingT<GameSettingCollection> fLeveledActorMultVeryHard("fLeveledActorMultVeryHard", 1.0f);
 }   // namespace ns_init_fLeveledActorMultVeryHard
 
-// @f4 0x1429a69e0
+// @f4 0x1429a69e0  shared/extradata/ExtraDataObjects.cpp:124
 // src: PC_PDB_2019 0x1429a69e0: fLeveledLockMult. One definition, two functions: its dynamic initializer 0x1429a69e0 and its atexit
 // destructor 0x142b54980.
 SettingT<GameSettingCollection> fLeveledLockMult("fLeveledLockMult", 1.5f);
 
-// @f4 0x1429a6a90
+// @f4 0x1429a6a90  shared/extradata/ExtraDataObjects.cpp:122
 namespace ns_init_fRefTranslationAlmostDonePercentSC {
 // src: PC_PDB_2019 0x1429a6a90: fRefTranslationAlmostDonePercentSC. One definition, two functions: its dynamic initializer 0x1429a6a90 and its atexit
 // destructor 0x142b549c0.
 SettingT<GameSettingCollection> fRefTranslationAlmostDonePercentSC("fRefTranslationAlmostDonePercent", 0.9f);
 }   // namespace ns_init_fRefTranslationAlmostDonePercentSC
 
-// @f4 0x1429a6b40
+// @f4 0x1429a6b40  shared/extradata/ExtraDataObjects.cpp:496
 // src: PC_PDB_2019 0x1429a6b40: iLockLevelMaxAverage. One definition, two functions: its dynamic initializer 0x1429a6b40 and its atexit
 // destructor 0x142b54a00.
 SettingT<GameSettingCollection> iLockLevelMaxAverage("iLockLevelMaxAverage", 50);
 
-// @f4 0x1429a6ba0
+// @f4 0x1429a6ba0  shared/extradata/ExtraDataObjects.cpp:499
 namespace ns_init_iLockLevelMaxBarred {
 // src: PC_PDB_2019 0x1429a6ba0: iLockLevelMaxBarred. One definition, two functions: its dynamic initializer 0x1429a6ba0 and its atexit
 // destructor 0x142b54a40.
 SettingT<GameSettingCollection> iLockLevelMaxBarred("iLockLevelMaxBarred", 251);
 }   // namespace ns_init_iLockLevelMaxBarred
 
-// @f4 0x1429a6c00
+// @f4 0x1429a6c00  shared/extradata/ExtraDataObjects.cpp:500
 // src: PC_PDB_2019 0x1429a6c00: iLockLevelMaxChained. One definition, two functions: its dynamic initializer 0x1429a6c00 and its atexit
 // destructor 0x142b54a80.
 SettingT<GameSettingCollection> iLockLevelMaxChained("iLockLevelMaxChained", 252);
 
-// @f4 0x1429a6c60
+// @f4 0x1429a6c60  shared/extradata/ExtraDataObjects.cpp:495
 namespace ns_init_iLockLevelMaxEasy {
 // src: PC_PDB_2019 0x1429a6c60: iLockLevelMaxEasy. One definition, two functions: its dynamic initializer 0x1429a6c60 and its atexit
 // destructor 0x142b54ac0.
 SettingT<GameSettingCollection> iLockLevelMaxEasy("iLockLevelMaxEasy", 25);
 }   // namespace ns_init_iLockLevelMaxEasy
 
-// @f4 0x1429a6cc0
+// @f4 0x1429a6cc0  shared/extradata/ExtraDataObjects.cpp:497
 // src: PC_PDB_2019 0x1429a6cc0: iLockLevelMaxHard. One definition, two functions: its dynamic initializer 0x1429a6cc0 and its atexit
 // destructor 0x142b54b00.
 SettingT<GameSettingCollection> iLockLevelMaxHard("iLockLevelMaxHard", 75);
 
-// @f4 0x1429a6d20
+// @f4 0x1429a6d20  shared/extradata/ExtraDataObjects.cpp:503
 namespace ns_init_iLockLevelMaxImpossible {
 // src: PC_PDB_2019 0x1429a6d20: iLockLevelMaxImpossible. One definition, two functions: its dynamic initializer 0x1429a6d20 and its atexit
 // destructor 0x142b54b40.
 SettingT<GameSettingCollection> iLockLevelMaxImpossible("iLockLevelMaxImpossible", 255);
 }   // namespace ns_init_iLockLevelMaxImpossible
 
-// @f4 0x1429a6d80
+// @f4 0x1429a6d80  shared/extradata/ExtraDataObjects.cpp:502
 // src: PC_PDB_2019 0x1429a6d80: iLockLevelMaxInaccessible. One definition, two functions: its dynamic initializer 0x1429a6d80 and its atexit
 // destructor 0x142b54b80.
 SettingT<GameSettingCollection> iLockLevelMaxInaccessible("iLockLevelMaxInaccessible", 254);
 
-// @f4 0x1429a6de0
+// @f4 0x1429a6de0  shared/extradata/ExtraDataObjects.cpp:501
 namespace ns_init_iLockLevelMaxTerminal {
 // src: PC_PDB_2019 0x1429a6de0: iLockLevelMaxTerminal. One definition, two functions: its dynamic initializer 0x1429a6de0 and its atexit
 // destructor 0x142b54bc0.
 SettingT<GameSettingCollection> iLockLevelMaxTerminal("iLockLevelMaxTerminal", 253);
 }   // namespace ns_init_iLockLevelMaxTerminal
 
-// @f4 0x1429a6e40
+// @f4 0x1429a6e40  shared/extradata/ExtraDataObjects.cpp:498
 // src: PC_PDB_2019 0x1429a6e40: iLockLevelMaxVeryHard. One definition, two functions: its dynamic initializer 0x1429a6e40 and its atexit
 // destructor 0x142b54c00.
 SettingT<GameSettingCollection> iLockLevelMaxVeryHard("iLockLevelMaxVeryHard", 100);
 
-// @f4 0x1429a6ea0
+// @f4 0x1429a6ea0  shared/extradata/ExtraDataObjects.cpp:1110
 namespace ns_init_sHealthDataPrefixArmo1 {
 // src: PC_PDB_2019 0x1429a6ea0: sHealthDataPrefixArmo1. One definition, two functions: its dynamic initializer 0x1429a6ea0 and its atexit
 // destructor 0x142b54c40.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo1("sHealthDataPrefixArmo1", "Fine");
 }   // namespace ns_init_sHealthDataPrefixArmo1
 
-// @f4 0x1429a6f00
+// @f4 0x1429a6f00  shared/extradata/ExtraDataObjects.cpp:1113
 // src: PC_PDB_2019 0x1429a6f00: sHealthDataPrefixArmo2. One definition, two functions: its dynamic initializer 0x1429a6f00 and its atexit
 // destructor 0x142b54c80.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo2("sHealthDataPrefixArmo2", "Very Fine");
 
-// @f4 0x1429a6f60
+// @f4 0x1429a6f60  shared/extradata/ExtraDataObjects.cpp:1116
 namespace ns_init_sHealthDataPrefixArmo3 {
 // src: PC_PDB_2019 0x1429a6f60: sHealthDataPrefixArmo3. One definition, two functions: its dynamic initializer 0x1429a6f60 and its atexit
 // destructor 0x142b54cc0.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo3("sHealthDataPrefixArmo3", "Extra Fine");
 }   // namespace ns_init_sHealthDataPrefixArmo3
 
-// @f4 0x1429a6fc0
+// @f4 0x1429a6fc0  shared/extradata/ExtraDataObjects.cpp:1119
 // src: PC_PDB_2019 0x1429a6fc0: sHealthDataPrefixArmo4. One definition, two functions: its dynamic initializer 0x1429a6fc0 and its atexit
 // destructor 0x142b54d00.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo4("sHealthDataPrefixArmo4", "Super Fine");
 
-// @f4 0x1429a7020
+// @f4 0x1429a7020  shared/extradata/ExtraDataObjects.cpp:1122
 namespace ns_init_sHealthDataPrefixArmo5 {
 // src: PC_PDB_2019 0x1429a7020: sHealthDataPrefixArmo5. One definition, two functions: its dynamic initializer 0x1429a7020 and its atexit
 // destructor 0x142b54d40.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo5("sHealthDataPrefixArmo5", "Super Duper Fine");
 }   // namespace ns_init_sHealthDataPrefixArmo5
 
-// @f4 0x1429a7080
+// @f4 0x1429a7080  shared/extradata/ExtraDataObjects.cpp:1125
 // src: PC_PDB_2019 0x1429a7080: sHealthDataPrefixArmo6. One definition, two functions: its dynamic initializer 0x1429a7080 and its atexit
 // destructor 0x142b54d80.
 SettingT<GameSettingCollection> sHealthDataPrefixArmo6("sHealthDataPrefixArmo6", "Ultra Fine");
 
-// @f4 0x1429a70e0
+// @f4 0x1429a70e0  shared/extradata/ExtraDataObjects.cpp:1109
 namespace ns_init_sHealthDataPrefixWeap1 {
 // src: PC_PDB_2019 0x1429a70e0: sHealthDataPrefixWeap1. One definition, two functions: its dynamic initializer 0x1429a70e0 and its atexit
 // destructor 0x142b54dc0.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap1("sHealthDataPrefixWeap1", "Fine");
 }   // namespace ns_init_sHealthDataPrefixWeap1
 
-// @f4 0x1429a7140
+// @f4 0x1429a7140  shared/extradata/ExtraDataObjects.cpp:1112
 // src: PC_PDB_2019 0x1429a7140: sHealthDataPrefixWeap2. One definition, two functions: its dynamic initializer 0x1429a7140 and its atexit
 // destructor 0x142b54e00.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap2("sHealthDataPrefixWeap2", "Very Fine");
 
-// @f4 0x1429a71a0
+// @f4 0x1429a71a0  shared/extradata/ExtraDataObjects.cpp:1115
 namespace ns_init_sHealthDataPrefixWeap3 {
 // src: PC_PDB_2019 0x1429a71a0: sHealthDataPrefixWeap3. One definition, two functions: its dynamic initializer 0x1429a71a0 and its atexit
 // destructor 0x142b54e40.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap3("sHealthDataPrefixWeap3", "Extra Fine");
 }   // namespace ns_init_sHealthDataPrefixWeap3
 
-// @f4 0x1429a7200
+// @f4 0x1429a7200  shared/extradata/ExtraDataObjects.cpp:1118
 // src: PC_PDB_2019 0x1429a7200: sHealthDataPrefixWeap4. One definition, two functions: its dynamic initializer 0x1429a7200 and its atexit
 // destructor 0x142b54e80.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap4("sHealthDataPrefixWeap4", "Super Fine");
 
-// @f4 0x1429a7260
+// @f4 0x1429a7260  shared/extradata/ExtraDataObjects.cpp:1121
 namespace ns_init_sHealthDataPrefixWeap5 {
 // src: PC_PDB_2019 0x1429a7260: sHealthDataPrefixWeap5. One definition, two functions: its dynamic initializer 0x1429a7260 and its atexit
 // destructor 0x142b54ec0.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap5("sHealthDataPrefixWeap5", "Super Duper Fine");
 }   // namespace ns_init_sHealthDataPrefixWeap5
 
-// @f4 0x1429a72c0
+// @f4 0x1429a72c0  shared/extradata/ExtraDataObjects.cpp:1124
 // src: PC_PDB_2019 0x1429a72c0: sHealthDataPrefixWeap6. One definition, two functions: its dynamic initializer 0x1429a72c0 and its atexit
 // destructor 0x142b54f00.
 SettingT<GameSettingCollection> sHealthDataPrefixWeap6("sHealthDataPrefixWeap6", "Ultra Fine");
 
-// @f4 0x1429a7320
+// @f4 0x1429a7320  shared/extradata/ExtraDataObjects.cpp:486
 namespace ns_init_sLockLevelNameAverage {
 // src: PC_PDB_2019 0x1429a7320: sLockLevelNameAverage. One definition, two functions: its dynamic initializer 0x1429a7320 and its atexit
 // destructor 0x142b54f40.
 SettingT<GameSettingCollection> sLockLevelNameAverage("sLockLevelNameAverage", "Average");
 }   // namespace ns_init_sLockLevelNameAverage
 
-// @f4 0x1429a7380
+// @f4 0x1429a7380  shared/extradata/ExtraDataObjects.cpp:492
 // src: PC_PDB_2019 0x1429a7380: sLockLevelNameBarred. One definition, two functions: its dynamic initializer 0x1429a7380 and its atexit
 // destructor 0x142b54f80.
 SettingT<GameSettingCollection> sLockLevelNameBarred("sLockLevelNameBarred", "Barred");
 
-// @f4 0x1429a73e0
+// @f4 0x1429a73e0  shared/extradata/ExtraDataObjects.cpp:493
 namespace ns_init_sLockLevelNameChained {
 // src: PC_PDB_2019 0x1429a73e0: sLockLevelNameChained. One definition, two functions: its dynamic initializer 0x1429a73e0 and its atexit
 // destructor 0x142b54fc0.
 SettingT<GameSettingCollection> sLockLevelNameChained("sLockLevelNameChained", "Chained");
 }   // namespace ns_init_sLockLevelNameChained
 
-// @f4 0x1429a7440
+// @f4 0x1429a7440  shared/extradata/ExtraDataObjects.cpp:485
 // src: PC_PDB_2019 0x1429a7440: sLockLevelNameEasy. One definition, two functions: its dynamic initializer 0x1429a7440 and its atexit
 // destructor 0x142b55000.
 SettingT<GameSettingCollection> sLockLevelNameEasy("sLockLevelNameEasy", "Easy");
 
-// @f4 0x1429a74a0
+// @f4 0x1429a74a0  shared/extradata/ExtraDataObjects.cpp:487
 namespace ns_init_sLockLevelNameHard {
 // src: PC_PDB_2019 0x1429a74a0: sLockLevelNameHard. One definition, two functions: its dynamic initializer 0x1429a74a0 and its atexit
 // destructor 0x142b55040.
 SettingT<GameSettingCollection> sLockLevelNameHard("sLockLevelNameHard", "Hard");
 }   // namespace ns_init_sLockLevelNameHard
 
-// @f4 0x1429a7500
+// @f4 0x1429a7500  shared/extradata/ExtraDataObjects.cpp:491
 // src: PC_PDB_2019 0x1429a7500: sLockLevelNameImpossible. One definition, two functions: its dynamic initializer 0x1429a7500 and its atexit
 // destructor 0x142b55080.
 SettingT<GameSettingCollection> sLockLevelNameImpossible("sLockLevelNameImpossible", "Requires Key");
 
-// @f4 0x1429a7560
+// @f4 0x1429a7560  shared/extradata/ExtraDataObjects.cpp:490
 namespace ns_init_sLockLevelNameInaccessible {
 // src: PC_PDB_2019 0x1429a7560: sLockLevelNameInaccessible. One definition, two functions: its dynamic initializer 0x1429a7560 and its atexit
 // destructor 0x142b550c0.
 SettingT<GameSettingCollection> sLockLevelNameInaccessible("sLockLevelNameinaccessible", "Inaccessible");
 }   // namespace ns_init_sLockLevelNameInaccessible
 
-// @f4 0x1429a75c0
+// @f4 0x1429a75c0  shared/extradata/ExtraDataObjects.cpp:489
 // src: PC_PDB_2019 0x1429a75c0: sLockLevelNameTerminal. One definition, two functions: its dynamic initializer 0x1429a75c0 and its atexit
 // destructor 0x142b55100.
 SettingT<GameSettingCollection> sLockLevelNameTerminal("sLockLevelNameTerminal", "Requires Terminal");
 
-// @f4 0x1429a7620
+// @f4 0x1429a7620  shared/extradata/ExtraDataObjects.cpp:488
 namespace ns_init_sLockLevelNameVeryHard {
 // src: PC_PDB_2019 0x1429a7620: sLockLevelNameVeryHard. One definition, two functions: its dynamic initializer 0x1429a7620 and its atexit
 // destructor 0x142b55140.

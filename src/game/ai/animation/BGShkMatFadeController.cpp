@@ -6,7 +6,7 @@
 #include "shared/BShkNonTransformController.h"
 #include "shared/BSTDerivedCreator.h"
 
-// @f4 0x140f9a690
+// @f4 0x140f9a690  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGShkMatFadeController {
 class BGShkMatFadeController;
 template <class T0, class T1, uint32_t N2>
@@ -75,7 +75,7 @@ AutoRegisterCreator<BGShkMatFadeController, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGShkMatFadeController
 
-// @f4 0x140f9a6e0
+// @f4 0x140f9a6e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGShkMatFadeController {
 class BGShkMatFadeController;
 template <class T0, class T1, uint32_t N2>
@@ -333,7 +333,7 @@ BGShkMatFadeController* BGShkMatFadeController_scalar_deleting_dtor(BGShkMatFade
 }
 }   // namespace ns_BGShkMatFadeController_scalar_deleting_dtor
 
-// @f4 0x140f9a920
+// @f4 0x140f9a920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGShkMatFadeController {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -376,7 +376,7 @@ B* BSTDerivedCreator<T, B>::Create() const {
 template BShkNonTransformController* BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>::Create() const;
 }   // namespace ns_BSTDerivedCreator_Create_BGShkMatFadeController
 
-// @f4 0x140f9a990
+// @f4 0x140f9a990  bssystem/bstcreatefactory.h:111
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -393,7 +393,7 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
     delete object;
 }
 
-// @f4 0x140f9a9b0
+// @f4 0x140f9a9b0  game/ai/animation/BGShkMatFadeController.cpp:92
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -404,7 +404,7 @@ void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x140f9a9c0
+// @f4 0x140f9a9c0  game/ai/animation/BGShkMatFadeController.cpp:89
 // BGShkMatFadeController_Reset: stores a constant dword at offset 0x18.
 // src: reasoned â€” immediate dword store shape.
 struct Self { void* f00; void* f08; void* f10; int value; };

@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
-// @f4 0x1400886f0
+// @f4 0x1400886f0  shared/extradata/ExtraDataList.cpp:8242
 namespace ns_ExtraDataList_SetRagDollData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -111,7 +111,7 @@ void ExtraDataList::SetRagDollData(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_SetRagDollData
 
-// @f4 0x140088c80
+// @f4 0x140088c80  shared/extradata/ExtraDataList.cpp:11685
 namespace ns_ExtraDataList_SetLastFinishedSequence {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -201,7 +201,7 @@ void ExtraDataList::SetLastFinishedSequence(const char* apSequenceName)
 }
 }   // namespace ns_ExtraDataList_SetLastFinishedSequence
 
-// @f4 0x140088fe0
+// @f4 0x140088fe0  shared/extradata/ExtraDataList.cpp:11517
 namespace ns_ExtraDataList_AddFollowersUnchecked {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {

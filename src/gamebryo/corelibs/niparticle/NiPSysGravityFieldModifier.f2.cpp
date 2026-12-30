@@ -9,7 +9,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c72920
+// @f4 0x141c72920  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:233
 namespace ns_NiPSysGravityFieldModifier_IsEqual {
 // NiPSysGravityFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysGravityFieldModifier fields are the same.
@@ -30,7 +30,7 @@ bool NiPSysGravityFieldModifier_IsEqual(NiPSysGravityFieldModifier* self, NiPSys
 }
 }   // namespace ns_NiPSysGravityFieldModifier_IsEqual
 
-// @f4 0x141c72a70
+// @f4 0x141c72a70  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:47
 namespace ns_NiPSysGravityFieldModifier_Update {
 using namespace DirectX;
 
@@ -234,7 +234,7 @@ bool NiPSysGravityFieldModifier::Update(float fTime, NiPSysData* pkData, NiPoint
 }
 }   // namespace ns_NiPSysGravityFieldModifier_Update
 
-// @f4 0x141c73070
+// @f4 0x141c73070  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:120
 namespace ns_NiPSysGravityFieldModifier_UpdateNoAttenuationNoDist {
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
@@ -464,7 +464,7 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
 }
 }   // namespace ns_NiPSysGravityFieldModifier_UpdateNoAttenuationNoDist
 
-// @f4 0x141c73470
+// @f4 0x141c73470  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.inl:22
 namespace ns_NiPSysGravityFieldModifier_SetDirection {
 class NiPoint3 {
 public:
@@ -505,7 +505,7 @@ void NiPSysGravityFieldModifier::SetDirection(const NiPoint3& kDirection)
 }
 }   // namespace ns_NiPSysGravityFieldModifier_SetDirection
 
-// @f4 0x142af3730
+// @f4 0x142af3730  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier;
@@ -521,7 +521,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysGravityFieldModifier = result;
 }
 
-// @f4 0x142af3750
+// @f4 0x142af3750  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

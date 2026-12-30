@@ -6,17 +6,17 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df2db0
+// @f4 0x141df2db0  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:84
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpRackAndPinionConstraintDataAtoms() {
 }
 
-// @f4 0x141df2dc0
+// @f4 0x141df2dc0  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:90
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRackAndPinionConstraintDataAtoms() {
 }
 
-// @f4 0x141df2dd0
+// @f4 0x141df2dd0  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:138
 extern uint8_t hkpRackAndPinionConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkpRackAndPinionConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141df2e00
+// @f4 0x141df2e00  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:144
 namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkpRackAndPinionConstraintData(hkpRackAndPinionConstrain
 }
 }   // namespace ns_cleanupLoadedObjecthkpRackAndPinionConstraintData
 
-// @f4 0x141df2e10
+// @f4 0x141df2e10  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:148
 namespace ns_getVtablehkpRackAndPinionConstraintData {
 // src: PC_PDB_2019 0x141df2e10
 
@@ -80,7 +80,7 @@ const void* getVtablehkpRackAndPinionConstraintData()
 }
 }   // namespace ns_getVtablehkpRackAndPinionConstraintData
 
-// @f4 0x141df2e60
+// @f4 0x141df2e60  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:92
 namespace ns_hkpRackAndPinionConstraintData_ctor {
 struct hkpRackAndPinionConstraintData;
 
@@ -100,7 +100,7 @@ void* hkpRackAndPinionConstraintData_ctor(hkpRackAndPinionConstraintData* apArg1
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_ctor
 
-// @f4 0x141df2ec0
+// @f4 0x141df2ec0  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:85
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -144,7 +144,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_scalar_deleting_dtor
 
-// @f4 0x142b09130
+// @f4 0x142b09130  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:74
 extern unsigned char hkpRackAndPinionConstraintData_AtomsClass_Members[];
 extern unsigned char hkpRackAndPinionConstraintDataAtomsClass[];
 
@@ -155,7 +155,7 @@ void init_hkpRackAndPinionConstraintDataAtomsClass()
     hkClass_ctor(hkpRackAndPinionConstraintDataAtomsClass, "hkpRackAndPinionConstraintDataAtoms", 0, 160, 0, 0, 0, 0, hkpRackAndPinionConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09190
+// @f4 0x142b09190  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:128
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -178,7 +178,7 @@ void init_hkpRackAndPinionConstraintDataClass()
                   0xc0, 0, 0, &hkpRackAndPinionConstraintDataEnums, 1, &hkpRackAndPinionConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09200
+// @f4 0x142b09200  Havok/physics/constraint/classes/reflections/hkpRackAndPinionConstraintDataReflection.cpp:170
 extern const void* hkpRackAndPinionConstraintDataTypeInfo;
 extern const void* hkpRackAndPinionConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpRackAndPinionConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

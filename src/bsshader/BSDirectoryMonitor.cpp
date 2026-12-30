@@ -5,10 +5,10 @@
 #include <stdlib.h>
 #include "shared/BSSemaphore.h"
 
-// @f4 0x1428e0200
+// @f4 0x1428e0200  bsshader/BSDirectoryMonitor.cpp:194
 void* BSDirectoryMonitor_ctor(void** self) { *self = NULL; return self; }
 
-// @f4 0x1428e0220
+// @f4 0x1428e0220  bsshader/BSDirectoryMonitor.cpp:197
 namespace ns_BSDirectoryMonitor_dtor {
 // BSDirectoryMonitor_dtor: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -30,7 +30,7 @@ void BSDirectoryMonitor::BSDirectoryMonitor_dtor()
 }
 }   // namespace ns_BSDirectoryMonitor_dtor
 
-// @f4 0x1428e0250
+// @f4 0x1428e0250  bsshader/BSDirectoryMonitor.cpp:206
 namespace ns_BSDirectoryMonitor_StartMonitoring {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
@@ -76,7 +76,7 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(void** self, void* apDirector
 }
 }   // namespace ns_BSDirectoryMonitor_StartMonitoring
 
-// @f4 0x1428e0330
+// @f4 0x1428e0330  bsshader/BSDirectoryMonitor.cpp:221
 struct Object {
     char pad00[0x50];
     HANDLE done;     // 50
@@ -97,7 +97,7 @@ void BSDirectoryMonitor_StopMonitoring(Object** holder)
     }
 }
 
-// @f4 0x1428e0370
+// @f4 0x1428e0370  bsshader/BSDirectoryMonitor.cpp:60
 namespace ns_BSDirectoryMonitorThread_ctor {
 struct BSDirectoryMonitorThread;
 
@@ -130,7 +130,7 @@ void* BSDirectoryMonitorThread_ctor(BSDirectoryMonitorThread* apArg1, void* apDi
 }
 }   // namespace ns_BSDirectoryMonitorThread_ctor
 
-// @f4 0x1428e03f0
+// @f4 0x1428e03f0  bsshader/BSDirectoryMonitor.cpp:63
 namespace ns_BSDirectoryMonitorThread_dtor {
 extern "C" void* BSDirectoryMonitorThread_vftable;
 extern "C" void BSThread_dtor(void* self);
@@ -205,7 +205,7 @@ void* BSDirectoryMonitorThread_scalar_deleting_dtor(BSDirectoryMonitorThread* se
 }
 }   // namespace ns_BSDirectoryMonitorThread_scalar_deleting_dtor
 
-// @f4 0x1428e04c0
+// @f4 0x1428e04c0  bsshader/BSDirectoryMonitor.cpp:69
 void BSThread_Initialize(void* thread, uint32_t stackSize, const char* name);
 void BSThread_SetThreadPriority(void* thread, int32_t processor);
 void BSThread_SetName(void* thread, const char* name);
@@ -219,7 +219,7 @@ bool BSDirectoryMonitorThread_Init(void* thread)
     return true;
 }
 
-// @f4 0x1428e0520
+// @f4 0x1428e0520  bsshader/BSDirectoryMonitor.cpp:152
 struct BSDirectoryMonitorThread {
     char pad00[0x50];
     HANDLE done;     // 50
@@ -238,7 +238,7 @@ void BSDirectoryMonitorThread::Suspend()
     bSuspended = false;
 }
 
-// @f4 0x1428e0560
+// @f4 0x1428e0560  bsshader/BSDirectoryMonitor.cpp:78
 namespace ns_BSDirectoryMonitorThread_ThreadProc {
 // src: PC_PDB_2019 (BSDirectoryMonitor::NotificationReceiver; the virtual's name is reasoned: slot 1, called with the
 // changed file's path)

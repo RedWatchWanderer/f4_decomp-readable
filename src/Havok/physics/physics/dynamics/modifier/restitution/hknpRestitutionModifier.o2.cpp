@@ -5,7 +5,7 @@
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14177ef00
+// @f4 0x14177ef00  Havok/physics/physics/dynamics/modifier/restitution/hknpRestitutionModifier.cpp:84
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")

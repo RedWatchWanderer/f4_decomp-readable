@@ -40,7 +40,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 
-// @f4 0x142730b50
+// @f4 0x142730b50  bsscript/BSScriptInternalVirtualMachine.cpp:1555
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -545,7 +545,7 @@ BSScript::Internal::VirtualMachine::VirtualMachine(ErrorLogger& arkErrorLogger, 
 }   // namespace ns_BSScript_Internal_VirtualMachine_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427316d0
+// @f4 0x1427316d0  bsscript/BSScriptInternalVirtualMachine.cpp:1599
 namespace ns_BSScript_Internal_VirtualMachine_SetLoader {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -577,7 +577,7 @@ void BSScript_Internal_VirtualMachine_SetLoader(VirtualMachine* self, void* apNe
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetLoader
 
-// @f4 0x142732100
+// @f4 0x142732100  bsscript/BSScriptInternalVirtualMachine.cpp:1828
 namespace ns_BSScript_Internal_VirtualMachine_RegisterObjectType {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1043,7 +1043,7 @@ bool BSScript::Internal::VirtualMachine::RegisterObjectType(unsigned int auiType
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_RegisterObjectType
 
-// @f4 0x1427324d0
+// @f4 0x1427324d0  bsscript/BSScriptInternalVirtualMachine.cpp:1871
 namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectType_BSFixedString {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1084,7 +1084,7 @@ bool BSScript::Internal::VirtualMachine::GetScriptObjectType(const BSFixedString
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectType_BSFixedString
 
-// @f4 0x142732580
+// @f4 0x142732580  bsscript/BSScriptInternalVirtualMachine.cpp:1880
 namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectTypeNoLoad_uint {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1452,7 +1452,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectTypeNoLoad_uint
 
-// @f4 0x142732790
+// @f4 0x142732790  bsscript/BSScriptInternalVirtualMachine.cpp:1896
 namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectTypeNoLoad_BSFixedString {
 // BSScript::Internal::VirtualMachine::GetScriptObjectTypeNoLoad (0x142732790): the script object type of a name, but
 // only when it is already loaded and linked.
@@ -1882,7 +1882,7 @@ bool BSScript::Internal::VirtualMachine::GetScriptObjectTypeNoLoad(const BSFixed
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetScriptObjectTypeNoLoad_BSFixedString
 
-// @f4 0x142732cf0
+// @f4 0x142732cf0  bsscript/BSScriptInternalVirtualMachine.cpp:1971
 namespace ns_BSScript_Internal_VirtualMachine_ReloadType {
 // src: PC_PDB_2019 (BSFixedString: the pooled string entry)
 class BSFixedString
@@ -2146,7 +2146,7 @@ bool BSScript::Internal::VirtualMachine::ReloadType(char const* asObjectTypeName
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ReloadType
 
-// @f4 0x142732ea0
+// @f4 0x142732ea0  bsscript/BSScriptInternalVirtualMachine.cpp:1996
 namespace ns_BSScript_Internal_VirtualMachine_CalculateFullReloadList {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -2402,7 +2402,7 @@ void BSScript::Internal::VirtualMachine::CalculateFullReloadList(
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CalculateFullReloadList
 
-// @f4 0x142733100
+// @f4 0x142733100  bsscript/BSScriptInternalVirtualMachine.cpp:2021
 namespace ns_BSScript_Internal_VirtualMachine_GetScriptStructTypeNoLoad {
 // BSScript::Internal::VirtualMachine::GetScriptStructTypeNoLoad (0x142733100): the struct type of a name, but only
 // when it is already loaded and linked.
@@ -2831,7 +2831,7 @@ bool BSScript::Internal::VirtualMachine::GetScriptStructTypeNoLoad(const BSFixed
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetScriptStructTypeNoLoad
 
-// @f4 0x142733220
+// @f4 0x142733220  bsscript/BSScriptInternalVirtualMachine.cpp:2034
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_GetChildStructTypes {
@@ -3423,7 +3423,7 @@ bool BSScript::Internal::VirtualMachine::GetChildStructTypes(const BSFixedString
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427334b0
+// @f4 0x1427334b0  bsscript/BSScriptInternalVirtualMachine.cpp:2118
 namespace ns_BSScript_Internal_VirtualMachine_CreateStruct {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -3552,7 +3552,7 @@ bool VirtualMachine::CreateStruct(const BSFixedString &asStructTypeName, StructP
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateStruct
 
-// @f4 0x142733670
+// @f4 0x142733670  bsscript/BSScriptInternalVirtualMachine.cpp:2151
 namespace ns_BSScript_Internal_VirtualMachine_CreateArray_RawType {
 namespace BSStringPool { class Entry; }
 
@@ -3715,7 +3715,7 @@ bool VirtualMachine::CreateArray(TypeInfo::RawType aeElementType, const BSFixedS
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateArray_RawType
 
-// @f4 0x142733b30
+// @f4 0x142733b30  bsscript/BSScriptInternalVirtualMachine.cpp:3259
 namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine_2 {
 // src: PC_PDB_2019
 class BSFixedString
@@ -4054,7 +4054,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine_2
 
-// @f4 0x142733eb0
+// @f4 0x142733eb0  bsscript/BSScriptInternalVirtualMachine.cpp:3315
 namespace ns_BSScript_Internal_VirtualMachine_ForEachBoundObject {
 namespace BSCRC32
 {
@@ -4266,7 +4266,7 @@ void BSScript::Internal::VirtualMachine::ForEachBoundObject(unsigned __int64 aCO
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ForEachBoundObject
 
-// @f4 0x142734770
+// @f4 0x142734770  bsscript/BSScriptInternalVirtualMachine.cpp:3431
 namespace ns_BSScript_Internal_VirtualMachine_CastObject {
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Acquire/Release, kept copies e.g. 0x1400b3fa0)
 template <class T>
@@ -4470,7 +4470,7 @@ bool VirtualMachine::CastObject(const BSTSmartPointer<Object>& apSourceObj, cons
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CastObject
 
-// @f4 0x142735000
+// @f4 0x142735000  bsscript/BSScriptInternalVirtualMachine.cpp:3573
 namespace ns_BSScript_Internal_VirtualMachine_GetPropertyValue {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -4781,7 +4781,7 @@ bool BSScript::Internal::VirtualMachine::GetPropertyValue(
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetPropertyValue
 
-// @f4 0x142735830
+// @f4 0x142735830  bsscript/BSScriptInternalVirtualMachine.cpp:3685
 namespace ns_BSScript_Internal_VirtualMachine_AddEventRelay {
 // The running thread's memory context.  src: PDB 1.10.155
 extern __declspec(thread) unsigned int etMemContextS;
@@ -5215,7 +5215,7 @@ bool VirtualMachine::AddEventRelay(unsigned __int64 ahSourceObject, const BSFixe
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_AddEventRelay
 
-// @f4 0x142735cb0
+// @f4 0x142735cb0  bsscript/BSScriptInternalVirtualMachine.cpp:3723
 namespace ns_BSScript_Internal_VirtualMachine_RemoveAllEventRelays {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -5270,7 +5270,7 @@ void VirtualMachine::BSScript_Internal_VirtualMachine_RemoveAllEventRelays(UnkEn
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_RemoveAllEventRelays
 
-// @f4 0x1427369d0
+// @f4 0x1427369d0  bsscript/BSScriptInternalVirtualMachine.cpp:3906
 namespace ns_BSScript_Internal_VirtualMachine_DispatchUnboundMethodCall {
 typedef unsigned __int64 Handle;
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -5502,7 +5502,7 @@ bool VirtualMachine::DispatchUnboundMethodCall(
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_DispatchUnboundMethodCall
 
-// @f4 0x142737720
+// @f4 0x142737720  bsscript/BSScriptInternalVirtualMachine.cpp:4122
 namespace ns_BSScript_Internal_VirtualMachine_TypeCanBeBound {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -5678,7 +5678,7 @@ bool BSScript::Internal::VirtualMachine::TypeCanBeBound(const BSFixedString& asO
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_TypeCanBeBound
 
-// @f4 0x1427378a0
+// @f4 0x1427378a0  bsscript/BSScriptInternalVirtualMachine.cpp:4157
 namespace ns_BSScript_Internal_VirtualMachine_BindObject {
 // src: PC_PDB_2019 0x1427378a0
 
@@ -5869,7 +5869,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_BindObject
 
-// @f4 0x1427381f0
+// @f4 0x1427381f0  bsscript/BSScriptInternalVirtualMachine.cpp:4233
 namespace ns_BSScript_Internal_VirtualMachine_RemoveAllBoundObjects {
 // BSScript::Internal::VirtualMachine::RemoveAllBoundObjects (0x1427381f0): unbinds every script attached to a
 // native object handle and clears their object references.
@@ -6401,7 +6401,7 @@ void BSScript::Internal::VirtualMachine::RemoveAllBoundObjects(unsigned __int64 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_RemoveAllBoundObjects
 
-// @f4 0x142738330
+// @f4 0x142738330  bsscript/BSScriptInternalVirtualMachine.cpp:4244
 namespace ns_BSScript_Internal_VirtualMachine_RemoveAllDiskLoadedBoundObjects {
 typedef unsigned __int64 u64;
 extern __declspec(thread) unsigned etMemContextS;
@@ -6564,7 +6564,7 @@ void VirtualMachine::RemoveAllDiskLoadedBoundObjects(u64 auiCObjHandle) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_RemoveAllDiskLoadedBoundObjects
 
-// @f4 0x1427385c0
+// @f4 0x1427385c0  bsscript/BSScriptInternalVirtualMachine.cpp:4274
 namespace ns_BSScript_Internal_VirtualMachine_HandleCObjectDeletion {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -6916,7 +6916,7 @@ void BSScript::Internal::VirtualMachine::HandleCObjectDeletion(unsigned __int64 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_HandleCObjectDeletion
 
-// @f4 0x142739080
+// @f4 0x142739080  bsscript/BSScriptInternalVirtualMachine.cpp:2088
 namespace ns_BSScript_Internal_VirtualMachine_CreateObject_uint {
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
@@ -7040,7 +7040,7 @@ bool VirtualMachine::CreateObject(const BSFixedString& asObjectTypeName, unsigne
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateObject_uint
 
-// @f4 0x142739230
+// @f4 0x142739230  bsscript/BSScriptInternalVirtualMachine.cpp:2200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_InitObjectProperties {
@@ -7870,7 +7870,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14273b2d0
+// @f4 0x14273b2d0  bsscript/BSScriptInternalVirtualMachine.cpp:2657
 namespace ns_BSScript_Internal_VirtualMachine_CleanupLoad {
 extern __declspec(thread) int etMemContextS;
 
@@ -8077,7 +8077,7 @@ void BSScript::Internal::VirtualMachine::CleanupLoad()
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CleanupLoad
 
-// @f4 0x14273c3b0
+// @f4 0x14273c3b0  bsscript/BSScriptInternalVirtualMachine.cpp:2850
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_BSScriptInternalVirtualMachine {
 namespace BSScript { class Object; namespace Internal { class VirtualMachine; } }
 
@@ -8170,7 +8170,7 @@ bool BSScript::Internal::VirtualMachine::GetObjectBySaveHandle(unsigned __int64 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_BSScriptInternalVirtualMachine
 
-// @f4 0x14273c490
+// @f4 0x14273c490  bsscript/BSScriptInternalVirtualMachine.cpp:2862
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_TypeInfo {
 namespace BSStringPool {
 class Entry;
@@ -8418,7 +8418,7 @@ bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_TypeInfo
 
-// @f4 0x14273c740
+// @f4 0x14273c740  bsscript/BSScriptInternalVirtualMachine.cpp:2944
 namespace ns_BSScript_Internal_VirtualMachine_GetStructBySaveHandle {
 namespace BSScript { class Struct; namespace Internal { class VirtualMachine; } }
 
@@ -8511,7 +8511,7 @@ bool BSScript::Internal::VirtualMachine::GetStructBySaveHandle(unsigned __int64 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetStructBySaveHandle
 
-// @f4 0x14273c830
+// @f4 0x14273c830  bsscript/BSScriptInternalVirtualMachine.cpp:2986
 namespace ns_BSScript_Internal_VirtualMachine_GetArrayBySaveHandle {
 // BSScript::Internal::VirtualMachine::GetArrayBySaveHandle (0x14273c830): finds an array loaded from a save by its
 // save handle.
@@ -8997,7 +8997,7 @@ bool BSScript::Internal::VirtualMachine::GetArrayBySaveHandle(unsigned __int64 a
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetArrayBySaveHandle
 
-// @f4 0x14273c9e0
+// @f4 0x14273c9e0  bsscript/BSScriptInternalVirtualMachine.cpp:2999
 namespace ns_BSScript_Internal_VirtualMachine_GetStackByID {
 namespace BSScript { class Stack; namespace Internal { class VirtualMachine; } }
 
@@ -9090,7 +9090,7 @@ bool BSScript::Internal::VirtualMachine::GetStackByID(unsigned int auiStackID, S
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetStackByID
 
-// @f4 0x14273cb10
+// @f4 0x14273cb10  bsscript/BSScriptInternalVirtualMachine.cpp:3053
 namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -9102,7 +9102,7 @@ struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_Vir
 bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,CodeTasklet** arpNewTasklet){Context scope(0x13);CodeTasklet* result=new CodeTasklet(apStack,reinterpret_cast<char*>(this)-0x18,context);CodeTasklet* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->count);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet
 
-// @f4 0x14273d730
+// @f4 0x14273d730  bsscript/BSScriptInternalVirtualMachine.cpp:4419
 namespace ns_BSScript_Internal_VirtualMachine_GetStaticFunction {
 // Stand-ins for the engine's smart pointer and its intrusive reference policy (not in the shared headers yet).
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -9199,7 +9199,7 @@ bool BSScript::Internal::VirtualMachine::GetStaticFunction(const char* asObjectN
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetStaticFunction
 
-// @f4 0x14273db60
+// @f4 0x14273db60  bsscript/BSScriptInternalVirtualMachine.cpp:4515
 namespace ns_BSScript_Internal_VirtualMachine_QueueFunctionCall {
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
@@ -9325,7 +9325,7 @@ bool VirtualMachine::QueueFunctionCall(
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_QueueFunctionCall
 
-// @f4 0x14273dde0
+// @f4 0x14273dde0  bsscript/BSScriptInternalVirtualMachine.cpp:4542
 namespace ns_BSScript_Internal_VirtualMachine_QueueReturn {
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
@@ -9481,7 +9481,7 @@ bool VirtualMachine::QueueReturn(Stack *apStack) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_QueueReturn
 
-// @f4 0x14273faf0
+// @f4 0x14273faf0  bsscript/BSScriptInternalVirtualMachine.cpp:1613
 namespace ns_BSScript_Internal_VirtualMachine_TasksToJobs {
 
 template <class T>
@@ -9553,7 +9553,7 @@ void BSScript::Internal::VirtualMachine::TasksToJobs(BSJobs::JobList& arJobList)
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_TasksToJobs
 
-// @f4 0x14273fd10
+// @f4 0x14273fd10  bsscript/BSScriptInternalVirtualMachine.cpp:4707
 namespace ns_BSScript_Internal_VirtualMachine_ProcessResetQueue {
 class BSPrecisionTimer {
 public:
@@ -9677,7 +9677,7 @@ void VirtualMachine::ProcessResetQueue(float afTimeBudget)
 }}
 }   // namespace ns_BSScript_Internal_VirtualMachine_ProcessResetQueue
 
-// @f4 0x142740d60
+// @f4 0x142740d60  bsscript/BSScriptInternalVirtualMachine.cpp:4972
 namespace ns_BSScript_Internal_VirtualMachine_ProcessArrayCleanup {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -9714,7 +9714,7 @@ bool Obj::TargetFunc(float afTimeBudget) {
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ProcessArrayCleanup
 
-// @f4 0x142740e30
+// @f4 0x142740e30  bsscript/BSScriptInternalVirtualMachine.cpp:4985
 namespace ns_BSScript_Internal_VirtualMachine_ProcessStructCleanup {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -9751,7 +9751,7 @@ bool Obj::TargetFunc(float afTimeBudget) {
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ProcessStructCleanup
 
-// @f4 0x142740f00
+// @f4 0x142740f00  bsscript/BSScriptInternalVirtualMachine.cpp:4999
 namespace ns_BSScript_Internal_VirtualMachine_ProcessObjectCleanup {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -9793,7 +9793,7 @@ bool Obj::TargetFunc(float afTimeBudget, uint32_t* aruiDetachedObjectsCount) {
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ProcessObjectCleanup
 
-// @f4 0x142741940
+// @f4 0x142741940  bsscript/BSScriptInternalVirtualMachine.cpp:5839
 namespace ns_BSScript_Internal_VirtualMachine_AttemptObjectReset {
 extern uint32_t BSTScatterTableKernel_deadbeef_Variable;
 
@@ -10050,7 +10050,7 @@ bool BSScript::Internal::VirtualMachine::AttemptObjectReset(
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_AttemptObjectReset
 
-// @f4 0x142741d00
+// @f4 0x142741d00  bsscript/BSScriptInternalVirtualMachine.cpp:5919
 namespace ns_BSScript_Internal_VirtualMachine_SuspendStack {
 class MemoryManager {
 public:
@@ -10191,7 +10191,7 @@ bool VirtualMachine::SuspendStack(Stack* apStack, const BSTSmartPointer<IFuncCal
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SuspendStack
 
-// @f4 0x142741f50
+// @f4 0x142741f50  bsscript/BSScriptInternalVirtualMachine.cpp:5941
 namespace ns_BSScript_Internal_VirtualMachine_PopNextStackToResume {
 // The thread's memory context (see Setting.h).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -10278,7 +10278,7 @@ bool BSScript::Internal::VirtualMachine::PopNextStackToResume(SuspendedStack& ar
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PopNextStackToResume
 
-// @f4 0x142742070
+// @f4 0x142742070  bsscript/BSScriptInternalVirtualMachine.cpp:5980
 namespace ns_BSScript_Internal_VirtualMachine_CreateStack_BSScriptInternalVirtualMachine {
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -10656,7 +10656,7 @@ void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType aeType, co
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateStack_BSScriptInternalVirtualMachine
 
-// @f4 0x1427422c0
+// @f4 0x1427422c0  bsscript/BSScriptInternalVirtualMachine.cpp:6008
 namespace ns_BSScript_Internal_VirtualMachine_CreateStack_uint {
 extern __declspec(thread) unsigned etMemContextS;
 namespace BSCRC32 {
@@ -10874,7 +10874,7 @@ void VirtualMachine::CreateStack(unsigned auiStackID, Stack::StackType aeType,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateStack_uint
 
-// @f4 0x142742db0
+// @f4 0x142742db0  bsscript/BSScriptInternalVirtualMachine.cpp:6114
 namespace ns_BSScript_Internal_VirtualMachine_CreateDetachedObject {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -11047,7 +11047,7 @@ bool BSScript::Internal::VirtualMachine::CreateDetachedObject(
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateDetachedObject
 
-// @f4 0x142743070
+// @f4 0x142743070  bsscript/BSScriptInternalVirtualMachine.cpp:6163
 namespace ns_BSScript_Internal_VirtualMachine_AllStacksFrozen {
 // src: PC_PDB_2019 0x142743070
 
@@ -11129,7 +11129,7 @@ bool VirtualMachine::AllStacksFrozen() const {
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_AllStacksFrozen
 
-// @f4 0x142743240
+// @f4 0x142743240  bsscript/BSScriptInternalVirtualMachine.cpp:6203
 namespace ns_BSScript_Internal_VirtualMachine_PopNextFunctionMessage {
 // src: PC_PDB_2019 0x142743240
 
@@ -11228,7 +11228,7 @@ bool VirtualMachine::PopNextFunctionMessage(FunctionMessage& arkMessage)
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PopNextFunctionMessage
 
-// @f4 0x142743b10
+// @f4 0x142743b10  bsscript/BSScriptInternalVirtualMachine.cpp:6384
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_DispatchPropCallImpl {
@@ -11596,7 +11596,7 @@ bool BSScript::Internal::VirtualMachine::DispatchPropCallImpl(bool aIsGetter, co
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142743ea0
+// @f4 0x142743ea0  bsscript/BSScriptInternalVirtualMachine.cpp:6434
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_PreSave {
@@ -12589,7 +12589,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(const BSTCommonStaticMes
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427464e0
+// @f4 0x1427464e0  bsscript/BSScriptInternalVirtualMachine.cpp:6992
 namespace ns_BSScript_Internal_VirtualMachine_LoadStructTable {
 // BSScript::Internal::VirtualMachine::LoadStructTable (0x1427464e0): reads the save's struct handle table and creates
 // an empty struct of the named type for every handle.
@@ -13225,7 +13225,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadStructTable
 
-// @f4 0x142746990
+// @f4 0x142746990  bsscript/BSScriptInternalVirtualMachine.cpp:7048
 namespace ns_BSScript_Internal_VirtualMachine_SaveArrayTable {
 // src: PC_PDB_2019 0x142746990
 
@@ -13423,7 +13423,7 @@ bool VirtualMachine::SaveArrayTable(BSStorage& akStorage) const {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveArrayTable
 
-// @f4 0x142746af0
+// @f4 0x142746af0  bsscript/BSScriptInternalVirtualMachine.cpp:7071
 namespace ns_BSScript_Internal_VirtualMachine_LoadArrayTable {
 // BSScript::Internal::VirtualMachine::LoadArrayTable (0x142746af0): reads the save's array handle table and creates
 // an empty array of the saved element type and size for every handle.
@@ -14186,7 +14186,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadArrayTable
 
-// @f4 0x142747290
+// @f4 0x142747290  bsscript/BSScriptInternalVirtualMachine.cpp:7174
 namespace ns_BSScript_Internal_VirtualMachine_SaveStackTable {
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
@@ -14337,7 +14337,7 @@ bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveStackTable
 
-// @f4 0x142747e20
+// @f4 0x142747e20  bsscript/BSScriptInternalVirtualMachine.cpp:7288
 #pragma push_macro("VSLOT")
 namespace ns_BSScript_Internal_VirtualMachine_SaveObjects {
 // BSScript::Internal::VirtualMachine::SaveObjects: writes every attached script object (kAttachedScripts, a
@@ -14581,7 +14581,7 @@ bool VirtualMachine::SaveObjects(BSStorage& akStorage) const {
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveObjects
 #pragma pop_macro("VSLOT")
 
-// @f4 0x142748070
+// @f4 0x142748070  bsscript/BSScriptInternalVirtualMachine.cpp:7327
 namespace ns_BSScript_Internal_VirtualMachine_LoadObjects {
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
@@ -14813,7 +14813,7 @@ bool VirtualMachine::LoadObjects(
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadObjects
 
-// @f4 0x142748420
+// @f4 0x142748420  bsscript/BSScriptInternalVirtualMachine.cpp:7376
 namespace ns_BSScript_Internal_VirtualMachine_SaveStructs {
 // BSScript_Internal_VirtualMachine_SaveStructs  // src: PDB 1.10.155 BSScript::Internal::VirtualMachine::SaveStructs
 
@@ -14962,7 +14962,7 @@ bool BSScript_Internal_VirtualMachine_SaveStructs(BSScript::Internal::VirtualMac
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveStructs
 
-// @f4 0x142748530
+// @f4 0x142748530  bsscript/BSScriptInternalVirtualMachine.cpp:7429
 namespace ns_BSScript_Internal_VirtualMachine_LoadStructs {
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
@@ -15180,7 +15180,7 @@ bool VirtualMachine::LoadStructs(const BSStorage &aStorage,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadStructs
 
-// @f4 0x142748970
+// @f4 0x142748970  bsscript/BSScriptInternalVirtualMachine.cpp:7499
 namespace ns_BSScript_Internal_VirtualMachine_LoadArrays {
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
@@ -15376,7 +15376,7 @@ bool VirtualMachine::LoadArrays(IStore *akStorage, unsigned auiArrayCount, bool 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadArrays
 
-// @f4 0x142748d00
+// @f4 0x142748d00  bsscript/BSScriptInternalVirtualMachine.cpp:7545
 namespace ns_BSScript_Internal_VirtualMachine_SaveStacks {
 
 namespace BSContainer
@@ -15654,7 +15654,7 @@ bool VirtualMachine::SaveStacks(BSStorage& akStorage) const
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveStacks
 
-// @f4 0x142749820
+// @f4 0x142749820  bsscript/BSScriptInternalVirtualMachine.cpp:7665
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_LoadFuncMsgQueue {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -15889,7 +15889,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadFuncMsgQueue
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142749cb0
+// @f4 0x142749cb0  bsscript/BSScriptInternalVirtualMachine.cpp:7715
 namespace ns_BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray {
 // The engine's main heap.
 extern char MemoryManager_Instance_cbuffer[];
@@ -16171,7 +16171,7 @@ bool VirtualMachine::LoadQueuedUnbindArray(const BSStorage& akStorage, bool& arb
 }  // namespace BSScript
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray
 
-// @f4 0x14274a340
+// @f4 0x14274a340  bsscript/BSScriptInternalVirtualMachine.cpp:7895
 namespace ns_BSScript_Internal_VirtualMachine_SaveEventRelays {
 // src: PC_PDB_2019 0x14274a340
 
@@ -16407,7 +16407,7 @@ bool BSScript::Internal::VirtualMachine::SaveEventRelays(
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveEventRelays
 
-// @f4 0x14274a470
+// @f4 0x14274a470  bsscript/BSScriptInternalVirtualMachine.cpp:7923
 namespace ns_BSScript_Internal_VirtualMachine_LoadEventRelays {
 namespace BSStringPool {
 class Entry;
@@ -16773,7 +16773,7 @@ bool BSScript::Internal::VirtualMachine::LoadEventRelays(BSStorage const& akStor
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_LoadEventRelays
 
-// @f4 0x14274b470
+// @f4 0x14274b470  bsscript/BSScriptInternalVirtualMachine.cpp:775
 namespace ns_BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -16980,7 +16980,7 @@ void WriteSingleObjectFunctor::WriteObjectToDisk(const Object *apObj) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk
 
-// @f4 0x14274b7a0
+// @f4 0x14274b7a0  bsscript/BSScriptInternalVirtualMachine.cpp:1256
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_BuildChildReferenceFunctor_AddToParentNode {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -17296,7 +17296,7 @@ namespace BSScript
 }   // namespace ns_BSScript_Internal_BuildChildReferenceFunctor_AddToParentNode
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14274c600
+// @f4 0x14274c600  bsscript/BSScriptInternalVirtualMachine.cpp:4687
 namespace ns_BSScriptInternalVirtualMachine_lambda_82258dc9_operator_call {
 void BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t value, uint32_t seed);        // BSCRC32::GenerateCRC  src: PDB 1.10.155
 void BSScript_Stack_dtor(void* stack);                                            // BSScript::Stack::~Stack  src: PDB 1.10.155
@@ -17449,7 +17449,7 @@ void BSScriptInternalVirtualMachine_lambda_82258dc9_operator_call(PostCachedErro
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_82258dc9_operator_call
 
-// @f4 0x14274d110
+// @f4 0x14274d110  bsscript/BSScriptInternalVirtualMachine.cpp:6241
 namespace ns_BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call {
 namespace BSScript {
 class ObjectTypeInfo {
@@ -17553,7 +17553,7 @@ unsigned lambda_930cba5d84e5ab0d55e2fed36d85771f::operator()(const AttachedScrip
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call
 
-// @f4 0x14274d910
+// @f4 0x14274d910  bsscript/BSScriptInternalVirtualMachine.cpp:6944
 namespace ns_BSScriptInternalVirtualMachine_lambda_7f79f4e6_operator_call {
 
 namespace BSStorageDefs {
@@ -17754,7 +17754,7 @@ BSContainer::ForEachResult BSScriptInternalVirtualMachine_lambda_7f79f4e6_operat
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_7f79f4e6_operator_call
 
-// @f4 0x14274dd00
+// @f4 0x14274dd00  bsscript/BSScriptInternalVirtualMachine.cpp:7380
 namespace ns_BSScriptInternalVirtualMachine_lambda_2b59ae28_operator_call {
 
 namespace BSStorageDefs {
@@ -17941,7 +17941,7 @@ BSContainer::ForEachResult BSScriptInternalVirtualMachine_lambda_2b59ae28_operat
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_2b59ae28_operator_call
 
-// @f4 0x14274e3d0
+// @f4 0x14274e3d0  bscore/BSTArray.inl:121
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -18093,7 +18093,7 @@ Unknown_Array* Unknown_Array::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_c
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_BSScrapArrayAllocator
 
-// @f4 0x14274e830
+// @f4 0x14274e830  bscore/bstfreelist.h:156
 namespace ns_BSTFreeList_Allocate_BSScript {
 // src: PC_PDB_2019 0x14274e830
 
@@ -18264,7 +18264,7 @@ bool BSTFreeList<BSScript::Internal::FunctionMessage>::Allocate<BSScript::Intern
 }
 }   // namespace ns_BSTFreeList_Allocate_BSScript
 
-// @f4 0x14274ead0
+// @f4 0x14274ead0  bscore/BSTArray.h:648
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_SuspendedStack {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -18506,7 +18506,7 @@ void SuspendedStackArray::ConditionalRemove(BSScript::Internal::DeadlockedStacks
 }   // namespace ns_BSTArray_ConditionalRemove_SuspendedStack
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142751900
+// @f4 0x142751900  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c6b68e8a {
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -18688,7 +18688,7 @@ void BSTScatterTableBase<Traits>::ForEachImpl(const F& aFunctor) const
 template void TargetTable::ForEachImpl<CollectStructsFunctor>(const CollectStructsFunctor& aFunctor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c6b68e8a
 
-// @f4 0x142752990
+// @f4 0x142752990  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine {
 namespace BSScript {
 class Object {
@@ -18844,7 +18844,7 @@ bool ObjectScrapTree::InsertEntry(Node *apNode, unsigned &aruiHeightModified, En
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine
 
-// @f4 0x142752d10
+// @f4 0x142752d10  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2 {
 extern char MemoryManager_Instance_cbuffer;   // the global MemoryManager
 extern int MemoryManager_Instance_uiinitFence;    // its initialization state (2 = ready)
@@ -18942,7 +18942,7 @@ bool Table::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptI
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2
 
-// @f4 0x14275aef0
+// @f4 0x14275aef0  bssystem/BSTMessageQueue.h:456
 namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -19157,7 +19157,7 @@ ScriptNode::~ScriptNode() {}
 }   // namespace ns_BSScript_Internal_ScriptNode_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14275cef0
+// @f4 0x14275cef0  bscore/bstsmallsharedarray.h:126
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_operator_assign {
 // MemoryManager::UpdateInitState (protected static).
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -19289,7 +19289,7 @@ BSTSmallSharedArray<BSScript::Internal::AttachedScript>& BSTSmallSharedArray<BSS
 }
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_operator_assign
 
-// @f4 0x14275dfa0
+// @f4 0x14275dfa0  bsscript/BSScriptInternalVirtualMachine.cpp:1229
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_BuildChildReferenceFunctor_operator_call {
@@ -19543,7 +19543,7 @@ BuildChildReferenceFunctor::operator()(const BSFixedString &asScriptName,
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14275e6b0
+// @f4 0x14275e6b0  bsscript/BSScriptInternalVirtualMachine.cpp:618
 namespace ns_BSScript_Internal_WriteArrayTableFunctor_operator_call {
 // src: PC_PDB_2019 (string constructor, assignment and destructor)
 class BSFixedString {
@@ -19891,7 +19891,7 @@ BSContainer::ForEachResult WriteArrayTableFunctor::operator()(const BSTSmartPoin
 }  // namespace BSScript
 }   // namespace ns_BSScript_Internal_WriteArrayTableFunctor_operator_call
 
-// @f4 0x14275e940
+// @f4 0x14275e940  bsscript/BSScriptInternalVirtualMachine.cpp:870
 namespace ns_BSScript_Internal_WriteArraysFunctor_operator_call {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -20136,7 +20136,7 @@ BSContainer::ForEachResult ArraySaveFunctor::BSScript_Internal_WriteArraysFuncto
 }
 }   // namespace ns_BSScript_Internal_WriteArraysFunctor_operator_call
 
-// @f4 0x14275ee90
+// @f4 0x14275ee90  bsscript/BSScriptInternalVirtualMachine.cpp:449
 namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_operator_call {
 namespace BSScript {
 class ICachedErrorMessage {
@@ -20244,7 +20244,7 @@ int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_operator_call
 
-// @f4 0x14275f340
+// @f4 0x14275f340  bsscript/BSScriptInternalVirtualMachine.cpp:699
 namespace ns_BSScript_Internal_WriteStackTableFunctor_operator_call {
 namespace BSStringPool { class Entry; }
 
@@ -20422,7 +20422,7 @@ BSContainer::ForEachResult WriteStackTableFunctor::operator()(unsigned int auiSt
 }
 }   // namespace ns_BSScript_Internal_WriteStackTableFunctor_operator_call
 
-// @f4 0x14275f520
+// @f4 0x14275f520  bsscript/BSScriptInternalVirtualMachine.cpp:934
 namespace ns_BSScript_Internal_WriteStacksFunctor_operator_call {
 namespace BSStringPool { class Entry; }
 
@@ -20633,7 +20633,7 @@ BSContainer::ForEachResult WriteStacksFunctor::operator()(unsigned int auiStackI
 }
 }   // namespace ns_BSScript_Internal_WriteStacksFunctor_operator_call
 
-// @f4 0x142762ab0
+// @f4 0x142762ab0  bsscript/BSScriptInternalVirtualMachine.cpp:1305
 namespace ns_BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -20812,7 +20812,7 @@ void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_BuildChild
 }
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap
 
-// @f4 0x142763ea0
+// @f4 0x142763ea0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_FunctionMessage {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -20885,7 +20885,7 @@ void BSTArray<BSScript::Internal::FunctionMessage, BSTArrayHeapAllocator>::Destr
 }
 }   // namespace ns_BSTArray_DestructItems_FunctionMessage
 
-// @f4 0x142768060
+// @f4 0x142768060  bsscript/BSScriptInternalVirtualMachine.h:614
 namespace ns_BSScript_Internal_VirtualMachine_PushTask {
 struct Item {
     explicit Item(void* a_value) : value(a_value) {}

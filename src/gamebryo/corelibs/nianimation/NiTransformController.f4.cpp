@@ -4,7 +4,7 @@
 #include "shared/NiQuaternion.h"
 #include "NiObjectNET.h"
 
-// @f4 0x141c26520
+// @f4 0x141c26520  gamebryo/corelibs/nianimation/NiTransformController.cpp:34
 namespace ns_NiTransformController_CreatePoseInterpolator {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -118,7 +118,7 @@ NiInterpolator* NiTransformController::CreatePoseInterpolator(unsigned short usI
 }
 }   // namespace ns_NiTransformController_CreatePoseInterpolator
 
-// @f4 0x141c26960
+// @f4 0x141c26960  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:52
 namespace ns_NiBlendAccumTransformInterpolator_ctor_bool {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;

@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x141b10450
+// @f4 0x141b10450  bscore/BSCRC32.cpp:19
 namespace ns_BSCRC32_GetCRCTable {
 extern void* uiCRCTable[];
 
@@ -21,7 +21,7 @@ void BSCRC32_GetCRCTable(void** apCRCTable)
 }
 }   // namespace ns_BSCRC32_GetCRCTable
 
-// @f4 0x141b10470
+// @f4 0x141b10470  bscore/BSCRC32.cpp:71
 namespace ns_BSCRC32_GenerateCRC_char_ForceCaseMode {
 extern "C" const unsigned int uiCRCTable[256];
 
@@ -80,7 +80,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, F
 }
 }   // namespace ns_BSCRC32_GenerateCRC_char_ForceCaseMode
 
-// @f4 0x141b10580
+// @f4 0x141b10580  bscore/BSCRC32.cpp:122
 namespace ns_BSCRC32_GenerateCRC_char_uint64_ForceCaseMode {
 extern "C" unsigned int uiCRCTable[256];   // uiCRCTable
 
@@ -140,7 +140,7 @@ unsigned int GenerateCRC(unsigned int& aiCRC, const char* __restrict apString, u
 }  // namespace BSCRC32
 }   // namespace ns_BSCRC32_GenerateCRC_char_uint64_ForceCaseMode
 
-// @f4 0x141b106b0
+// @f4 0x141b106b0  bscore/BSCRC32.cpp:170
 namespace ns_BSCRC32_GenerateCRC_char_uint64 {
 extern unsigned int uiCRCTable[];
 namespace BSCRC32 {
@@ -168,7 +168,7 @@ unsigned int BSCRC32::GenerateCRC(unsigned int& aiCRC,const char* apString,uint6
 }
 }   // namespace ns_BSCRC32_GenerateCRC_char_uint64
 
-// @f4 0x141b10740
+// @f4 0x141b10740  bscore/BSCRC32.cpp:192
 namespace ns_BSCRC32_GenerateCRC {
 extern const unsigned int uiCRCTable[256];   // uiCRCTable
 
@@ -191,7 +191,7 @@ void BSCRC32::GenerateCRC(unsigned int& aiCRC, const void* apData, unsigned int 
 }
 }   // namespace ns_BSCRC32_GenerateCRC
 
-// @f4 0x141b107a0
+// @f4 0x141b107a0  bscore/BSCRC32.cpp:210
 // src: PC_PDB_2019 0x141b107a0
 
 extern "C" extern const uint32_t uiCRCTable[];
@@ -205,7 +205,7 @@ void BSCRC32_GenerateCRC_2(uint32_t& out, uint32_t val, uint32_t seed) {
     out = c;
 }
 
-// @f4 0x141b10830
+// @f4 0x141b10830  bscore/BSCRC32.cpp:229
 namespace ns_BSCRC32_GenerateCRC_uint64 {
 namespace BSCRC32 {
 extern const uint32_t uiCRCTable[256];   // uiCRCTable

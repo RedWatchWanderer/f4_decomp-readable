@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e07ce0
+// @f4 0x141e07ce0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:71
 namespace ns_finishLoadedObjecthknpVehicleDefaultAerodynamics {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpVehicleDefaultAerodynamics(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultAerodynamics
 
-// @f4 0x141e07d00
+// @f4 0x141e07d00  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthknpVehicleDefaultAerodynamics(hknpVehicleDefaultAerodyn
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics
 
-// @f4 0x141e07d10
+// @f4 0x141e07d10  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:81
 namespace ns_getVtablehknpVehicleDefaultAerodynamics {
 extern unsigned char hknpVehicleDefaultAerodynamics_vftable[];
 
@@ -50,7 +50,7 @@ void* getVtablehknpVehicleDefaultAerodynamics()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultAerodynamics
 
-// @f4 0x141e07d20
+// @f4 0x141e07d20  Havok/physics/physics/extensions/vehicle/aerodynamics/hknpVehicleAerodynamics.h:41
 namespace ns_hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag {
 struct hknpVehicleAerodynamics;
 
@@ -68,7 +68,7 @@ hknpVehicleAerodynamics* hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag(h
 }
 }   // namespace ns_hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e07d30
+// @f4 0x141e07d30  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.h:31
 namespace ns_hknpVehicleDefaultAerodynamics_ctor {
 struct hknpVehicleDefaultAerodynamics;
 
@@ -122,7 +122,7 @@ void* hknpVehicleDefaultAerodynamics_dtor(hknpVehicleDefaultAerodynamics* apArg1
 }
 }   // namespace ns_hknpVehicleDefaultAerodynamics_dtor
 
-// @f4 0x141e07d60
+// @f4 0x141e07d60  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.h:24
 // src: PC_PDB_2019 0x141e07d60
 class hknpVehicleDefaultAerodynamics {
 public:
@@ -134,7 +134,7 @@ void * hknpVehicleDefaultAerodynamics::operator new(unsigned __int64, void * arg
     return arg1;
 }
 
-// @f4 0x141e07d70
+// @f4 0x141e07d70  Havok/physics/physics/extensions/vehicle/aerodynamics/hknpVehicleAerodynamics.h:37
 namespace ns_hknpVehicleAerodynamics_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -151,7 +151,7 @@ void hknpVehicleAerodynamics_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpVehicleAerodynamics_operator_delete
 
-// @f4 0x141e07dc0
+// @f4 0x141e07dc0  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -224,7 +224,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleDefaultAerodynamics_scalar_deleting_dtor
 
-// @f4 0x142b11e90
+// @f4 0x142b11e90  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:61
 extern unsigned char hknpVehicleDefaultAerodynamicsClass_Members[];
 extern unsigned char hknpVehicleAerodynamicsClass[];
 extern unsigned char hknpVehicleDefaultAerodynamicsClass[];
@@ -236,7 +236,7 @@ void init_hknpVehicleDefaultAerodynamicsClass()
     hkClass_ctor(hknpVehicleDefaultAerodynamicsClass, "hknpVehicleDefaultAerodynamics", hknpVehicleAerodynamicsClass, 48, 0, 0, 0, 0, hknpVehicleDefaultAerodynamicsClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11f00
+// @f4 0x142b11f00  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection.cpp:103
 namespace ns_init_hknpVehicleDefaultAerodynamicsTypeInfo {
 extern const char str_hknpVehicleDefaultAerodynamics[];  // "hknpVehicleDefaultAerodynamics"
 extern const char str_hknpVehicleDefaultAerodynamics_2[];  // "!hknpVehicleDefaultAerodynamics"

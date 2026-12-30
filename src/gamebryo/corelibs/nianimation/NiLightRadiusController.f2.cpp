@@ -7,7 +7,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141c3cfc0
+// @f4 0x141c3cfc0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:30
 #pragma push_macro("FOUR")
 #pragma push_macro("RESERVED")
 namespace ns_NiLightRadiusController_Update {
@@ -99,7 +99,7 @@ void NiLightRadiusController::Update(NiUpdateData& arUpdateData) {
 #pragma pop_macro("FOUR")
 #pragma pop_macro("RESERVED")
 
-// @f4 0x142af1980
+// @f4 0x142af1980  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController;
@@ -115,7 +115,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController()
     ISQRT_ADDITIVE_CONSTANT_NiLightRadiusController = result;
 }
 
-// @f4 0x142af19a0
+// @f4 0x142af19a0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

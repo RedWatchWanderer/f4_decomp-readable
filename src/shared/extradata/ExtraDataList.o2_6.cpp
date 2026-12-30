@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x14009aac0
+// @f4 0x14009aac0  shared/extradata/ExtraDataList.cpp:17075
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 

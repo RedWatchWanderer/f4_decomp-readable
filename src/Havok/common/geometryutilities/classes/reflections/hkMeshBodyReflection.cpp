@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142aeaee0
+// @f4 0x142aeaee0  Havok/common/geometryutilities/classes/reflections/hkMeshBodyReflection.cpp:66
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

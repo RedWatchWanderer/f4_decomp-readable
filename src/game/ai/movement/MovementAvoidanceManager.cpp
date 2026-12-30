@@ -22,7 +22,7 @@
 #include "shared/Sorter.h"
 #include "types/MovementAvoidancePriority.h"
 
-// @f4 0x140f24c70
+// @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -35,7 +35,7 @@ bool MovementAvoidanceManager_lambda_3917b636_operator_call(unsigned int* apValu
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call
 
-// @f4 0x140f24cc0
+// @f4 0x140f24cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementAvoidanceManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -55,7 +55,7 @@ bool MovementAvoidanceManager_lambda_4b841932_operator_call(void* context, Manag
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_4b841932_operator_call
 
-// @f4 0x140f24d10
+// @f4 0x140f24d10  game/ai/movement/MovementAvoidanceManager.cpp:31
 namespace ns_MovementAvoidanceManager_ctor {
 class IMovementAvoidanceManager;
 class MovementAvoidanceManager;
@@ -129,7 +129,7 @@ MovementAvoidanceManager::MovementAvoidanceManager()
 }
 }   // namespace ns_MovementAvoidanceManager_ctor
 
-// @f4 0x140f24da0
+// @f4 0x140f24da0  game/ai/movement/MovementAvoidanceManager.cpp:37
 namespace ns_MovementAvoidanceManager_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidanceManager;
 extern void* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
@@ -190,7 +190,7 @@ MovementAvoidanceManager::~MovementAvoidanceManager() throw()
 }
 }   // namespace ns_MovementAvoidanceManager_dtor
 
-// @f4 0x140f24e20
+// @f4 0x140f24e20  game/ai/movement/MovementAvoidanceManager.cpp:134
 namespace ns_MovementAvoidanceManager_Update {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTSingletonSDMBase_pinstanceS_ProcessLists[];
@@ -320,7 +320,7 @@ void MovementAvoidanceManager_Update(__int64 self)
 }
 }   // namespace ns_MovementAvoidanceManager_Update
 
-// @f4 0x140f253a0
+// @f4 0x140f253a0  game/ai/movement/MovementAvoidanceManager.cpp:197
 namespace ns_MovementAvoidanceManager_GetAvoidancePriority {
 class MovementAvoidanceManager;
 
@@ -361,7 +361,7 @@ void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* man
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority
 
-// @f4 0x140f25460
+// @f4 0x140f25460  game/ai/movement/MovementAvoidanceManager.cpp:217
 namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float {
 class MovementAvoidanceManager;
 
@@ -391,7 +391,7 @@ void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManage
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float
 
-// @f4 0x140f254f0
+// @f4 0x140f254f0  game/ai/movement/MovementAvoidanceManager.cpp:260
 namespace ns_MovementAvoidanceManager_CanActorDetectActorForAvoidance {
 class TESWorldSpace;
 
@@ -701,7 +701,7 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned int aiTh
 }
 }   // namespace ns_MovementAvoidanceManager_CanActorDetectActorForAvoidance
 
-// @f4 0x140f255b0
+// @f4 0x140f255b0  game/ai/movement/MovementAvoidanceManager.cpp:237
 namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper {
 class MovementAvoidanceManager;
 extern "C" bool Actor_ShouldBeAvoided(void* self);
@@ -750,7 +750,7 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const Moveme
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper
 
-// @f4 0x140f256f0
+// @f4 0x140f256f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_a8010a47_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -763,7 +763,7 @@ bool MovementAvoidanceManager_lambda_a8010a47_operator_call(unsigned int* apValu
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_a8010a47_operator_call
 
-// @f4 0x140f25770
+// @f4 0x140f25770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_48a3ad93_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -776,7 +776,7 @@ bool MovementAvoidanceManager_lambda_48a3ad93_operator_call(unsigned int* apValu
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_48a3ad93_operator_call
 
-// @f4 0x140f25800
+// @f4 0x140f25800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementAvoidanceManager_lambda_50f6dee2_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -789,7 +789,7 @@ bool MovementAvoidanceManager_lambda_50f6dee2_operator_call(void*, void** aHandl
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_50f6dee2_operator_call
 
-// @f4 0x140f25820
+// @f4 0x140f25820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceHandle;
@@ -805,7 +805,7 @@ bool MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl(const ResourceHa
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_50f6dee2_helper_func_cdecl
 
-// @f4 0x140f25870
+// @f4 0x140f25870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementAvoidanceManager_lambda_17be0609_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -832,7 +832,7 @@ bool MovementAvoidanceManager_lambda_17be0609_operator_call(void* context, Entry
 }
 }   // namespace ns_MovementAvoidanceManager_lambda_17be0609_operator_call
 
-// @f4 0x140f258c0
+// @f4 0x140f258c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -850,7 +850,7 @@ bool MovementAvoidanceManager_lambda_17be0609_helper_func_cdecl(ManagedObject* c
     return true;
 }
 
-// @f4 0x140f25920
+// @f4 0x140f25920  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_IMovementAvoidanceManager_AvoidanceData {
 // The allocator a scrap array hands to BSTArrayBase.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -918,7 +918,7 @@ uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const Av
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_IMovementAvoidanceManager_AvoidanceData
 
-// @f4 0x140f25b90
+// @f4 0x140f25b90  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_IMovementAvoidanceManager {
 uint32_t ArrayPartitionRecursive_IMovementAvoidanceManager(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
@@ -938,7 +938,7 @@ void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* arArray, void* ar
 }
 }   // namespace ns_ArrayQuickSortRecursive_IMovementAvoidanceManager
 
-// @f4 0x140f25c20
+// @f4 0x140f25c20  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager {
 struct NiPoint3 {
     float x, y, z;
@@ -966,7 +966,7 @@ void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceData **storage, 
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager
 
-// @f4 0x140f25e30
+// @f4 0x140f25e30  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager_AvoidanceData_float {
 struct AvoidancePoint {
     float x, y, z;
@@ -1011,7 +1011,7 @@ void ConstructWeightedAvoidanceRecords(AvoidanceStorage* storage, unsigned aiSta
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f26060
+// @f4 0x140f26060  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_IMovementAvoidanceManager {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1168,7 +1168,7 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_IMovementAvoidanceManager(Unknown_HeapA
 }
 }   // namespace ns_BSTArray_CopyTo_IMovementAvoidanceManager
 
-// @f4 0x140f26280
+// @f4 0x140f26280  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData {
 extern "C" bool CollectHighActorsAvoidanceData_operator_call(void* self, uint32_t* value);
 
@@ -1196,7 +1196,7 @@ extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData
 
-// @f4 0x140f262e0
+// @f4 0x140f262e0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_IMovementAvoidanceManager {
 // The array whose elements are being sorted: the element buffer sits at +0x08 and
 // the element count at +0x18.  A partition/search context is threaded through the
@@ -1232,7 +1232,7 @@ void QuickSort_IMovementAvoidanceManager(SortableArray* arArray, SortContext* ar
 }
 }   // namespace ns_QuickSort_IMovementAvoidanceManager
 
-// @f4 0x140f26360
+// @f4 0x140f26360  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_float_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -1246,7 +1246,7 @@ InitializedOwner* BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_
 }
 }   // namespace ns_BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_float_ctor
 
-// @f4 0x140f26390
+// @f4 0x140f26390  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_IMovementAvoidanceManager_AvoidanceData_ctor {
 class ScrapHeap;
 
@@ -1275,7 +1275,7 @@ IMovementAvoidanceManager_AvoidanceDataScrapArray* IMovementAvoidanceManager_Avo
 }
 }   // namespace ns_BSScrapArray_IMovementAvoidanceManager_AvoidanceData_ctor
 
-// @f4 0x140f26400
+// @f4 0x140f26400  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_float {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -1298,7 +1298,7 @@ PointerListB* BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_float(Pointe
 }
 }   // namespace ns_BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f26430
+// @f4 0x140f26430  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
 class ScrapHeap;
 
@@ -1327,7 +1327,7 @@ IMovementAvoidanceManager_AvoidanceDataScrapBSTArray* IMovementAvoidanceManager_
 }
 }   // namespace ns_BSTArray_ctor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 
-// @f4 0x140f264a0
+// @f4 0x140f264a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_IMovementAvoidanceManager {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1393,7 +1393,7 @@ void AllocatorArray::BSScrapArray_IMovementAvoidanceManager_AvoidanceData_dtor()
 }
 }   // namespace ns_BSScrapArray_IMovementAvoidanceManager_AvoidanceData_dtor
 
-// @f4 0x140f26720
+// @f4 0x140f26720  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_float {
 struct AllocatorArray {
     void* allocator;
@@ -1419,7 +1419,7 @@ void AllocatorArray::BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_float
 }
 }   // namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f26750
+// @f4 0x140f26750  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
 struct AllocatorArray {
     void* allocator;
@@ -1445,7 +1445,7 @@ void AllocatorArray::BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_BSScr
 }
 }   // namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 
-// @f4 0x140f26780
+// @f4 0x140f26780  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_IMovementAvoidanceManager {
 struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1470,7 +1470,7 @@ void IMovementAvoidanceManager_AvoidanceDataArray::BSTArray_dtor_IMovementAvoida
 }
 }   // namespace ns_BSTArray_dtor_IMovementAvoidanceManager
 
-// @f4 0x140f26960
+// @f4 0x140f26960  game/ai/movement/MovementAvoidanceManager.cpp:57
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CollectHighActorsAvoidanceData_operator_call {
@@ -1783,7 +1783,7 @@ void* ScalarDeletingDestructor(MovementAvoidanceManager* object, unsigned int fl
 }
 }   // namespace ns_MovementAvoidanceManager_scalar_deleting_dtor
 
-// @f4 0x140f26e80
+// @f4 0x140f26e80  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
 class ScrapHeap;
 
@@ -1815,7 +1815,7 @@ uint32_t AvoidanceDataArray::Add()
 }
 }   // namespace ns_BSTArray_Add_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 
-// @f4 0x140f26ee0
+// @f4 0x140f26ee0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_IMovementAvoidanceManager {
 extern void BSTArray_ConstructItems_IMovementAvoidanceManager(uint8_t*, uint32_t, uint32_t, const void*);
 
@@ -1832,7 +1832,7 @@ uint32_t InsertHeapArrayValueOfSize2C(uint8_t* fields, const void* aValue) {
 }
 }   // namespace ns_BSTArray_Add_IMovementAvoidanceManager
 
-// @f4 0x140f26f50
+// @f4 0x140f26f50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_float {
 struct BSTTupleIMovementAvoidanceManager_AvoidanceDataFloat;  // BSTTuple<IMovementAvoidanceManager::AvoidanceData,float>
 class ScrapHeap;
@@ -1851,7 +1851,7 @@ uint32_t BSTTupleIMovementAvoidanceManager_AvoidanceDataFloatArrayScrap::AddUnin
 }
 }   // namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f26f90
+// @f4 0x140f26f90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
 struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
 class ScrapHeap;
@@ -1870,7 +1870,7 @@ uint32_t IMovementAvoidanceManager_AvoidanceDataArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 
-// @f4 0x140f26fd0
+// @f4 0x140f26fd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager {
 struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
 
@@ -1888,7 +1888,7 @@ uint32_t IMovementAvoidanceManager_AvoidanceDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager
 
-// @f4 0x140f27010
+// @f4 0x140f27010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float {
 class NiAVObject {
 public:
@@ -1914,7 +1914,7 @@ void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool
 }
 }   // namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f27040
+// @f4 0x140f27040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
 class NiAVObject {
 public:
@@ -1940,7 +1940,7 @@ void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArr
 }
 }   // namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
 
-// @f4 0x140f27070
+// @f4 0x140f27070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager {
 struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
 
@@ -1961,7 +1961,7 @@ void IMovementAvoidanceManager_AvoidanceDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_IMovementAvoidanceManager
 
-// @f4 0x140f27140
+// @f4 0x140f27140  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -1982,7 +1982,7 @@ void Array::BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager
 
-// @f4 0x140f271c0
+// @f4 0x140f271c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -2002,7 +2002,7 @@ void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float(
 }
 }   // namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float
 
-// @f4 0x140f27200
+// @f4 0x140f27200  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2021,7 +2021,7 @@ void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager(uint32_t aiAllocSize
 }
 }   // namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager
 
-// @f4 0x140f27240
+// @f4 0x140f27240  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_IMovementAvoidanceManager {
 // BSTArrayHeapAllocator::Allocate / Reallocate (bound members; the shared header does not declare them yet).
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
@@ -2120,7 +2120,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);
 }   // namespace ns_BSTArray_SetSize_IMovementAvoidanceManager
 
-// @f4 0x140f27340
+// @f4 0x140f27340  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_Swap_IMovementAvoidanceManager {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* out, uint32_t size);
 
@@ -2141,7 +2141,7 @@ extern "C" void BSTArray_Swap_IMovementAvoidanceManager(BSTArray_Swap_IMovementA
 }
 }   // namespace ns_BSTArray_Swap_IMovementAvoidanceManager
 
-// @f4 0x140f27380
+// @f4 0x140f27380  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager {
 void BSTArrayInternal_SwapElements(void* first, void* second, void* temporary, uint32_t itemSize);  // swaps two items through the temporary
 
@@ -2154,7 +2154,7 @@ void BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager(void* apItem1, vo
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_IMovementAvoidanceManager
 
-// @f4 0x142aae5c0
+// @f4 0x142aae5c0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager();
 int atexit_atonexit(void (*callback)());
@@ -2172,7 +2172,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager);
 }
 
-// @f4 0x142aae5f0
+// @f4 0x142aae5f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2181,7 +2181,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aae600
+// @f4 0x142aae600  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager();
@@ -2192,7 +2192,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoid
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager
 
-// @f4 0x142aae610
+// @f4 0x142aae610  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager();
@@ -2203,7 +2203,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoida
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager
 
-// @f4 0x142aae620
+// @f4 0x142aae620  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager();
@@ -2214,7 +2214,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager
 
-// @f4 0x142aae630
+// @f4 0x142aae630  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAvoidanceManager {
 extern float DEG_1_MovementAvoidanceManager;
 extern float real_41700000;
@@ -2226,7 +2226,7 @@ void init_DEG_15_MovementAvoidanceManager()
 }
 }   // namespace ns_init_DEG_15_MovementAvoidanceManager
 
-// @f4 0x142aae650
+// @f4 0x142aae650  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementAvoidanceManager {
 extern float DEG_TO_RAD_MovementAvoidanceManager;
 extern float DEG_1_MovementAvoidanceManager;
@@ -2237,7 +2237,7 @@ void init_DEG_1_MovementAvoidanceManager()
 }
 }   // namespace ns_init_DEG_1_MovementAvoidanceManager
 
-// @f4 0x142aae670
+// @f4 0x142aae670  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementAvoidanceManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2246,7 +2246,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementAvoidanceManager, 0);
 }
 
-// @f4 0x142aae6f0
+// @f4 0x142aae6f0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_MovementAvoidanceManager;
 extern float fBS2HkScaleSC_MovementAvoidanceManager;
 
@@ -2256,7 +2256,7 @@ float init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager()
     return 1.0f / fHk2BSScaleSC_MovementAvoidanceManager;
 }
 
-// @f4 0x142aae710
+// @f4 0x142aae710  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAvoidanceManager {
 extern float DEG_15_MovementAvoidanceManager;
 extern float fMaxAngleToConsiderForwardC_MovementAvoidanceManager;
@@ -2267,7 +2267,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAvoidanceManage
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAvoidanceManager
 
-// @f4 0x142aae730
+// @f4 0x142aae730  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementAvoidanceManager {
 extern float DEG_1_MovementAvoidanceManager;
 extern float fSmallAngleS_MovementAvoidanceManager;
@@ -2278,7 +2278,7 @@ void init_Movement_Constants_fSmallAngleS_MovementAvoidanceManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAvoidanceManager
 
-// @f4 0x142aae750
+// @f4 0x142aae750  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAvoidanceManager {
 extern float DEG_1_MovementAvoidanceManager;
 extern float fSmallAngleSpeedS_MovementAvoidanceManager;
@@ -2289,7 +2289,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAvoidanceManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAvoidanceManager
 
-// @f4 0x142aae770
+// @f4 0x142aae770  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementAvoidanceManager {
 extern float fBS2HkScaleSC_MovementAvoidanceManager;
 extern float vBS2HkScaleSC_MovementAvoidanceManager;
@@ -2304,7 +2304,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementAvoidanceManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementAvoidanceManager
 
-// @f4 0x142aae7a0
+// @f4 0x142aae7a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager {
 extern float fHk2BSScaleSC_MovementAvoidanceManager;
 extern float vHk2BSScaleSC_MovementAvoidanceManager;

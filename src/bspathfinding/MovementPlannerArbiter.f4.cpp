@@ -6,7 +6,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14253d020
+// @f4 0x14253d020  bspathfinding/MovementPlannerArbiter.cpp:801
 // src: PC_PDB_2019 0x14253d020
 
 
@@ -145,7 +145,7 @@ bool CheckVelocityAgainstPolygons(const BSTObjectArena<VelocityObstacle::Obstacl
 	return bResult;
 }
 
-// @f4 0x142b3cd30
+// @f4 0x142b3cd30  bspathfinding/MovementPlannerArbiter.cpp:46
 namespace ns_init_bFacePathVectorSC {
 // src: PC_PDB_2019 0x142b3cd30: bFacePathVectorSC. One definition, two functions: its dynamic initializer 0x142b3cd30 and its atexit
 // destructor 0x142c03300.

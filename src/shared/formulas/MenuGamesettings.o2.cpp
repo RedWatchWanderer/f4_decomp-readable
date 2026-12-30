@@ -9,7 +9,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 
-// @f4 0x140666480
+// @f4 0x140666480  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -34,7 +34,7 @@ int MenuGamesettings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     return true;
 }
 
-// @f4 0x1406664e0
+// @f4 0x1406664e0  bsmain/Setting.h:728
 // MenuGamesettings_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -65,7 +65,7 @@ uint32_t Callback::MenuGamesettings_lambda_8070c6ed_operator_call(void* a_key, I
     return 1;
 }
 
-// @f4 0x140666520
+// @f4 0x140666520  shared/formulas/MenuGamesettings.cpp:1000
 namespace ns_MenuGameSettings_IsStimpak {
 extern "C" void* StimpakObject_pForm;
 
@@ -95,7 +95,7 @@ extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
 }
 }   // namespace ns_MenuGameSettings_IsStimpak
 
-// @f4 0x140666540
+// @f4 0x140666540  shared/formulas/MenuGamesettings.cpp:1011
 namespace ns_MenuGameSettings_IsRepairKit {
 extern "C" void* RepairKitObject_pForm;
 
@@ -125,7 +125,7 @@ extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
 }
 }   // namespace ns_MenuGameSettings_IsRepairKit
 
-// @f4 0x140666560
+// @f4 0x140666560  shared/formulas/MenuGamesettings.cpp:1178
 struct TESForm {
     char baseFields[0x14];
     uint32_t formID;
@@ -163,7 +163,7 @@ void AppendGlobalFormIDs(FormIDArray& ids) {
     ids.Append(DLC_HolotapeGame1_DO_pForm);
 }
 
-// @f4 0x142a3c6e0
+// @f4 0x142a3c6e0  shared/formulas/MenuGamesettings.cpp:1167
 namespace ns_init_AtomicCommand_HolotapeGame_DO {
 extern unsigned char AtomicCommand_HolotapeGame_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -177,7 +177,7 @@ void init_AtomicCommand_HolotapeGame_DO()
 }
 }   // namespace ns_init_AtomicCommand_HolotapeGame_DO
 
-// @f4 0x142a3c720
+// @f4 0x142a3c720  shared/formulas/MenuGamesettings.cpp:652
 namespace ns_init_AutoLoadHolotape_DO {
 extern unsigned char AutoLoadHolotape_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -191,7 +191,7 @@ void init_AutoLoadHolotape_DO()
 }
 }   // namespace ns_init_AutoLoadHolotape_DO
 
-// @f4 0x142a3c760
+// @f4 0x142a3c760  shared/formulas/MenuGamesettings.cpp:1172
 namespace ns_init_DLC_HolotapeGame1_DO {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition DLC_HolotapeGame1_DO;
@@ -208,7 +208,7 @@ int init_DLC_HolotapeGame1_DO()
 }
 }   // namespace ns_init_DLC_HolotapeGame1_DO
 
-// @f4 0x142a3c7a0
+// @f4 0x142a3c7a0  shared/formulas/MenuGamesettings.cpp:1071
 namespace ns_init_FastTravelSkipEncumberanceTest_DO {
 extern unsigned char FastTravelSkipEncumberanceTest_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -222,7 +222,7 @@ void init_FastTravelSkipEncumberanceTest_DO()
 }
 }   // namespace ns_init_FastTravelSkipEncumberanceTest_DO
 
-// @f4 0x142a3c7e0
+// @f4 0x142a3c7e0  shared/formulas/MenuGamesettings.cpp:1171
 namespace ns_init_Grognak_HolotapeGame_DO {
 extern unsigned char Grognak_HolotapeGame_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -236,7 +236,7 @@ void init_Grognak_HolotapeGame_DO()
 }
 }   // namespace ns_init_Grognak_HolotapeGame_DO
 
-// @f4 0x142a3c820
+// @f4 0x142a3c820  shared/formulas/MenuGamesettings.cpp:1112
 namespace ns_init_HC_ActorValueCausesAlchemyItemRepopulateList {
 extern unsigned char HC_ActorValueCausesAlchemyItemRepopulateList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -250,7 +250,7 @@ void init_HC_ActorValueCausesAlchemyItemRepopulateList()
 }
 }   // namespace ns_init_HC_ActorValueCausesAlchemyItemRepopulateList
 
-// @f4 0x142a3c860
+// @f4 0x142a3c860  shared/formulas/MenuGamesettings.cpp:868
 namespace ns_init_HardcoreAdrenalineEffectKeyword_DO {
 extern unsigned char HardcoreAdrenalineEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -264,7 +264,7 @@ void init_HardcoreAdrenalineEffectKeyword_DO()
 }
 }   // namespace ns_init_HardcoreAdrenalineEffectKeyword_DO
 
-// @f4 0x142a3c8a0
+// @f4 0x142a3c8a0  shared/formulas/MenuGamesettings.cpp:863
 extern unsigned char HardcoreAllowFastTravelGlobal_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -276,7 +276,7 @@ void init_HardcoreAllowFastTravelGlobal_DO()
     atexit_atonexit(atexit_HardcoreAllowFastTravelGlobal_DO);
 }
 
-// @f4 0x142a3c8e0
+// @f4 0x142a3c8e0  shared/formulas/MenuGamesettings.cpp:862
 namespace ns_init_HardcoreAllowFastTravelList_DO {
 extern unsigned char HardcoreAllowFastTravelList_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -290,7 +290,7 @@ void init_HardcoreAllowFastTravelList_DO()
 }
 }   // namespace ns_init_HardcoreAllowFastTravelList_DO
 
-// @f4 0x142a3c920
+// @f4 0x142a3c920  shared/formulas/MenuGamesettings.cpp:867
 namespace ns_init_HardcoreDiseaseEffectKeyword_DO {
 extern unsigned char HardcoreDiseaseEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -304,7 +304,7 @@ void init_HardcoreDiseaseEffectKeyword_DO()
 }
 }   // namespace ns_init_HardcoreDiseaseEffectKeyword_DO
 
-// @f4 0x142a3c960
+// @f4 0x142a3c960  shared/formulas/MenuGamesettings.cpp:865
 namespace ns_init_HardcoreHungerEffectKeyword_DO {
 extern unsigned char HardcoreHungerEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -318,7 +318,7 @@ void init_HardcoreHungerEffectKeyword_DO()
 }
 }   // namespace ns_init_HardcoreHungerEffectKeyword_DO
 
-// @f4 0x142a3c9a0
+// @f4 0x142a3c9a0  shared/formulas/MenuGamesettings.cpp:872
 namespace ns_init_HardcoreIconColorKeywordOrange_DO {
 extern unsigned char HardcoreIconColorKeywordOrange_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -332,7 +332,7 @@ void init_HardcoreIconColorKeywordOrange_DO()
 }
 }   // namespace ns_init_HardcoreIconColorKeywordOrange_DO
 
-// @f4 0x142a3c9e0
+// @f4 0x142a3c9e0  shared/formulas/MenuGamesettings.cpp:871
 namespace ns_init_HardcoreIconColorKeywordRed_DO {
 extern unsigned char HardcoreIconColorKeywordRed_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -346,7 +346,7 @@ void init_HardcoreIconColorKeywordRed_DO()
 }
 }   // namespace ns_init_HardcoreIconColorKeywordRed_DO
 
-// @f4 0x142a3ca20
+// @f4 0x142a3ca20  shared/formulas/MenuGamesettings.cpp:873
 namespace ns_init_HardcoreIconColorKeywordYellow_DO {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition HardcoreIconColorKeywordYellow_DO;
@@ -363,7 +363,7 @@ int init_HardcoreIconColorKeywordYellow_DO()
 }
 }   // namespace ns_init_HardcoreIconColorKeywordYellow_DO
 
-// @f4 0x142a3ca60
+// @f4 0x142a3ca60  shared/formulas/MenuGamesettings.cpp:1111
 namespace ns_init_HardcoreModeSettingsFormList {
 extern unsigned char HardcoreModeSettingsFormList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -377,7 +377,7 @@ void init_HardcoreModeSettingsFormList()
 }
 }   // namespace ns_init_HardcoreModeSettingsFormList
 
-// @f4 0x142a3caa0
+// @f4 0x142a3caa0  shared/formulas/MenuGamesettings.cpp:864
 extern unsigned char HardcoreSleepEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -389,7 +389,7 @@ void init_HardcoreSleepEffectKeyword_DO()
     atexit_atonexit(atexit_HardcoreSleepEffectKeyword_DO);
 }
 
-// @f4 0x142a3cae0
+// @f4 0x142a3cae0  shared/formulas/MenuGamesettings.cpp:866
 namespace ns_init_HardcoreThirstEffectKeyword_DO {
 extern unsigned char HardcoreThirstEffectKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -403,7 +403,7 @@ void init_HardcoreThirstEffectKeyword_DO()
 }
 }   // namespace ns_init_HardcoreThirstEffectKeyword_DO
 
-// @f4 0x142a3cb20
+// @f4 0x142a3cb20  shared/formulas/MenuGamesettings.cpp:1070
 namespace ns_init_HoloTapeFSound_DO {
 extern unsigned char HoloTapeFSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -417,7 +417,7 @@ void init_HoloTapeFSound_DO()
 }
 }   // namespace ns_init_HoloTapeFSound_DO
 
-// @f4 0x142a3cb60
+// @f4 0x142a3cb60  shared/formulas/MenuGamesettings.cpp:1075
 namespace ns_init_ImmortalModeKillSound_DO {
 extern unsigned char ImmortalModeKillSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -431,7 +431,7 @@ void init_ImmortalModeKillSound_DO()
 }
 }   // namespace ns_init_ImmortalModeKillSound_DO
 
-// @f4 0x142a3cba0
+// @f4 0x142a3cba0  shared/formulas/MenuGamesettings.cpp:1083
 namespace ns_init_IronSightsSoundDefaultIn {
 extern unsigned char IronSightsSoundDefaultIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -445,7 +445,7 @@ void init_IronSightsSoundDefaultIn()
 }
 }   // namespace ns_init_IronSightsSoundDefaultIn
 
-// @f4 0x142a3cbe0
+// @f4 0x142a3cbe0  shared/formulas/MenuGamesettings.cpp:1084
 namespace ns_init_IronSightsSoundDefaultOut {
 extern unsigned char IronSightsSoundDefaultOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -459,7 +459,7 @@ void init_IronSightsSoundDefaultOut()
 }
 }   // namespace ns_init_IronSightsSoundDefaultOut
 
-// @f4 0x142a3cc20
+// @f4 0x142a3cc20  shared/formulas/MenuGamesettings.cpp:1086
 namespace ns_init_IronSightsSoundWeaponAIn {
 extern unsigned char IronSightsSoundWeaponAIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -473,7 +473,7 @@ void init_IronSightsSoundWeaponAIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponAIn
 
-// @f4 0x142a3cc60
+// @f4 0x142a3cc60  shared/formulas/MenuGamesettings.cpp:1104
 namespace ns_init_IronSightsSoundWeaponAKeyword {
 extern unsigned char IronSightsSoundWeaponAKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -487,7 +487,7 @@ void init_IronSightsSoundWeaponAKeyword()
 }
 }   // namespace ns_init_IronSightsSoundWeaponAKeyword
 
-// @f4 0x142a3cca0
+// @f4 0x142a3cca0  shared/formulas/MenuGamesettings.cpp:1087
 extern unsigned char IronSightsSoundWeaponAOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -499,7 +499,7 @@ void init_IronSightsSoundWeaponAOut()
     atexit_atonexit(atexit_IronSightsSoundWeaponAOut);
 }
 
-// @f4 0x142a3cce0
+// @f4 0x142a3cce0  shared/formulas/MenuGamesettings.cpp:1089
 namespace ns_init_IronSightsSoundWeaponBIn {
 extern unsigned char IronSightsSoundWeaponBIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -513,7 +513,7 @@ void init_IronSightsSoundWeaponBIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponBIn
 
-// @f4 0x142a3cd20
+// @f4 0x142a3cd20  shared/formulas/MenuGamesettings.cpp:1105
 namespace ns_init_IronSightsSoundWeaponBKeyword {
 extern unsigned char IronSightsSoundWeaponBKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -527,7 +527,7 @@ void init_IronSightsSoundWeaponBKeyword()
 }
 }   // namespace ns_init_IronSightsSoundWeaponBKeyword
 
-// @f4 0x142a3cd60
+// @f4 0x142a3cd60  shared/formulas/MenuGamesettings.cpp:1090
 namespace ns_init_IronSightsSoundWeaponBOut {
 extern unsigned char IronSightsSoundWeaponBOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -541,7 +541,7 @@ void init_IronSightsSoundWeaponBOut()
 }
 }   // namespace ns_init_IronSightsSoundWeaponBOut
 
-// @f4 0x142a3cda0
+// @f4 0x142a3cda0  shared/formulas/MenuGamesettings.cpp:1092
 namespace ns_init_IronSightsSoundWeaponCIn {
 extern unsigned char IronSightsSoundWeaponCIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -555,7 +555,7 @@ void init_IronSightsSoundWeaponCIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponCIn
 
-// @f4 0x142a3cde0
+// @f4 0x142a3cde0  shared/formulas/MenuGamesettings.cpp:1106
 namespace ns_init_IronSightsSoundWeaponCKeyword {
 extern unsigned char IronSightsSoundWeaponCKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -569,7 +569,7 @@ void init_IronSightsSoundWeaponCKeyword()
 }
 }   // namespace ns_init_IronSightsSoundWeaponCKeyword
 
-// @f4 0x142a3ce20
+// @f4 0x142a3ce20  shared/formulas/MenuGamesettings.cpp:1093
 namespace ns_init_IronSightsSoundWeaponCOut {
 extern unsigned char IronSightsSoundWeaponCOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -583,7 +583,7 @@ void init_IronSightsSoundWeaponCOut()
 }
 }   // namespace ns_init_IronSightsSoundWeaponCOut
 
-// @f4 0x142a3ce60
+// @f4 0x142a3ce60  shared/formulas/MenuGamesettings.cpp:1095
 namespace ns_init_IronSightsSoundWeaponDIn {
 extern unsigned char IronSightsSoundWeaponDIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -597,7 +597,7 @@ void init_IronSightsSoundWeaponDIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponDIn
 
-// @f4 0x142a3cea0
+// @f4 0x142a3cea0  shared/formulas/MenuGamesettings.cpp:1107
 extern unsigned char IronSightsSoundWeaponDKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -609,7 +609,7 @@ void init_IronSightsSoundWeaponDKeyword()
     atexit_atonexit(atexit_IronSightsSoundWeaponDKeyword);
 }
 
-// @f4 0x142a3cee0
+// @f4 0x142a3cee0  shared/formulas/MenuGamesettings.cpp:1096
 namespace ns_init_IronSightsSoundWeaponDOut {
 extern unsigned char IronSightsSoundWeaponDOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -623,7 +623,7 @@ void init_IronSightsSoundWeaponDOut()
 }
 }   // namespace ns_init_IronSightsSoundWeaponDOut
 
-// @f4 0x142a3cf20
+// @f4 0x142a3cf20  shared/formulas/MenuGamesettings.cpp:1098
 namespace ns_init_IronSightsSoundWeaponEIn {
 extern unsigned char IronSightsSoundWeaponEIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -637,7 +637,7 @@ void init_IronSightsSoundWeaponEIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponEIn
 
-// @f4 0x142a3cf60
+// @f4 0x142a3cf60  shared/formulas/MenuGamesettings.cpp:1108
 namespace ns_init_IronSightsSoundWeaponEKeyword {
 extern unsigned char IronSightsSoundWeaponEKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -651,7 +651,7 @@ void init_IronSightsSoundWeaponEKeyword()
 }
 }   // namespace ns_init_IronSightsSoundWeaponEKeyword
 
-// @f4 0x142a3cfa0
+// @f4 0x142a3cfa0  shared/formulas/MenuGamesettings.cpp:1099
 namespace ns_init_IronSightsSoundWeaponEOut {
 extern unsigned char IronSightsSoundWeaponEOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -665,7 +665,7 @@ void init_IronSightsSoundWeaponEOut()
 }
 }   // namespace ns_init_IronSightsSoundWeaponEOut
 
-// @f4 0x142a3cfe0
+// @f4 0x142a3cfe0  shared/formulas/MenuGamesettings.cpp:1101
 namespace ns_init_IronSightsSoundWeaponFIn {
 extern unsigned char IronSightsSoundWeaponFIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -679,7 +679,7 @@ void init_IronSightsSoundWeaponFIn()
 }
 }   // namespace ns_init_IronSightsSoundWeaponFIn
 
-// @f4 0x142a3d020
+// @f4 0x142a3d020  shared/formulas/MenuGamesettings.cpp:1109
 namespace ns_init_IronSightsSoundWeaponFKeyword {
 extern unsigned char IronSightsSoundWeaponFKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -693,7 +693,7 @@ void init_IronSightsSoundWeaponFKeyword()
 }
 }   // namespace ns_init_IronSightsSoundWeaponFKeyword
 
-// @f4 0x142a3d060
+// @f4 0x142a3d060  shared/formulas/MenuGamesettings.cpp:1102
 namespace ns_init_IronSightsSoundWeaponFOut {
 extern unsigned char IronSightsSoundWeaponFOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -707,7 +707,7 @@ void init_IronSightsSoundWeaponFOut()
 }
 }   // namespace ns_init_IronSightsSoundWeaponFOut
 
-// @f4 0x142a3d0a0
+// @f4 0x142a3d0a0  shared/formulas/MenuGamesettings.cpp:861
 extern unsigned char IsCircularTerminal_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -719,7 +719,7 @@ void init_IsCircularTerminal_DO()
     atexit_atonexit(atexit_IsCircularTerminal_DO);
 }
 
-// @f4 0x142a3d0e0
+// @f4 0x142a3d0e0  shared/formulas/MenuGamesettings.cpp:1025
 namespace ns_init_Keyword1HMeleeWeap_DO {
 extern unsigned char Keyword1HMeleeWeap_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -733,7 +733,7 @@ void init_Keyword1HMeleeWeap_DO()
 }
 }   // namespace ns_init_Keyword1HMeleeWeap_DO
 
-// @f4 0x142a3d120
+// @f4 0x142a3d120  shared/formulas/MenuGamesettings.cpp:1026
 namespace ns_init_Keyword2HMeleeWeap_DO {
 extern unsigned char Keyword2HMeleeWeap_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -747,7 +747,7 @@ void init_Keyword2HMeleeWeap_DO()
 }
 }   // namespace ns_init_Keyword2HMeleeWeap_DO
 
-// @f4 0x142a3d160
+// @f4 0x142a3d160  shared/formulas/MenuGamesettings.cpp:1040
 namespace ns_init_KeywordAlienBlaster_DO {
 extern unsigned char KeywordAlienBlaster_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -761,7 +761,7 @@ void init_KeywordAlienBlaster_DO()
 }
 }   // namespace ns_init_KeywordAlienBlaster_DO
 
-// @f4 0x142a3d1a0
+// @f4 0x142a3d1a0  shared/formulas/MenuGamesettings.cpp:1022
 namespace ns_init_KeywordAssaultRifle_DO {
 extern unsigned char KeywordAssaultRifle_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -775,7 +775,7 @@ void init_KeywordAssaultRifle_DO()
 }
 }   // namespace ns_init_KeywordAssaultRifle_DO
 
-// @f4 0x142a3d1e0
+// @f4 0x142a3d1e0  shared/formulas/MenuGamesettings.cpp:1017
 namespace ns_init_KeywordBasicPistol_DO {
 extern unsigned char KeywordBasicPistol_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -789,7 +789,7 @@ void init_KeywordBasicPistol_DO()
 }
 }   // namespace ns_init_KeywordBasicPistol_DO
 
-// @f4 0x142a3d220
+// @f4 0x142a3d220  shared/formulas/MenuGamesettings.cpp:1021
 namespace ns_init_KeywordBasicRifle_DO {
 extern unsigned char KeywordBasicRifle_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -803,7 +803,7 @@ void init_KeywordBasicRifle_DO()
 }
 }   // namespace ns_init_KeywordBasicRifle_DO
 
-// @f4 0x142a3d260
+// @f4 0x142a3d260  shared/formulas/MenuGamesettings.cpp:1043
 namespace ns_init_KeywordBottlecapMine_DO {
 // A default object slot registered by name (BGSDefaultObject).
 struct BGSDefaultObject;
@@ -823,7 +823,7 @@ void init_KeywordBottlecapMine_DO()
 }
 }   // namespace ns_init_KeywordBottlecapMine_DO
 
-// @f4 0x142a3d2a0
+// @f4 0x142a3d2a0  shared/formulas/MenuGamesettings.cpp:1039
 extern unsigned char KeywordBroadsider_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -835,7 +835,7 @@ void init_KeywordBroadsider_DO()
     atexit_atonexit(atexit_KeywordBroadsider_DO);
 }
 
-// @f4 0x142a3d2e0
+// @f4 0x142a3d2e0  shared/formulas/MenuGamesettings.cpp:1044
 namespace ns_init_KeywordCryoGrenade_DO {
 extern unsigned char KeywordCryoGrenade_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -849,7 +849,7 @@ void init_KeywordCryoGrenade_DO()
 }
 }   // namespace ns_init_KeywordCryoGrenade_DO
 
-// @f4 0x142a3d320
+// @f4 0x142a3d320  shared/formulas/MenuGamesettings.cpp:1045
 namespace ns_init_KeywordCryoMine_DO {
 extern unsigned char KeywordCryoMine_DO[]; // src: PDB 1.10.155 (KeywordCryoMine_DO)
 extern const char str_KeywordCryoMine_DO[];    // "KeywordCryoMine_DO"
@@ -867,7 +867,7 @@ __int64 init_KeywordCryoMine_DO()
 }
 }   // namespace ns_init_KeywordCryoMine_DO
 
-// @f4 0x142a3d360
+// @f4 0x142a3d360  shared/formulas/MenuGamesettings.cpp:1032
 namespace ns_init_KeywordCryolator_DO {
 extern unsigned char KeywordCryolator_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -881,7 +881,7 @@ void init_KeywordCryolator_DO()
 }
 }   // namespace ns_init_KeywordCryolator_DO
 
-// @f4 0x142a3d3a0
+// @f4 0x142a3d3a0  shared/formulas/MenuGamesettings.cpp:1029
 namespace ns_init_KeywordFatman_DO {
 extern unsigned char KeywordFatman_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -895,7 +895,7 @@ void init_KeywordFatman_DO()
 }
 }   // namespace ns_init_KeywordFatman_DO
 
-// @f4 0x142a3d3e0
+// @f4 0x142a3d3e0  shared/formulas/MenuGamesettings.cpp:1033
 namespace ns_init_KeywordFlamer_DO {
 extern unsigned char KeywordFlamer_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -909,7 +909,7 @@ void init_KeywordFlamer_DO()
 }
 }   // namespace ns_init_KeywordFlamer_DO
 
-// @f4 0x142a3d420
+// @f4 0x142a3d420  shared/formulas/MenuGamesettings.cpp:1034
 namespace ns_init_KeywordFlareGun_DO {
 extern unsigned char KeywordFlareGun_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -923,7 +923,7 @@ void init_KeywordFlareGun_DO()
 }
 }   // namespace ns_init_KeywordFlareGun_DO
 
-// @f4 0x142a3d460
+// @f4 0x142a3d460  shared/formulas/MenuGamesettings.cpp:1035
 namespace ns_init_KeywordGammaGun_DO {
 extern unsigned char KeywordGammaGun_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -937,7 +937,7 @@ void init_KeywordGammaGun_DO()
 }
 }   // namespace ns_init_KeywordGammaGun_DO
 
-// @f4 0x142a3d4a0
+// @f4 0x142a3d4a0  shared/formulas/MenuGamesettings.cpp:1031
 extern unsigned char KeywordGatlingLaser_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -949,7 +949,7 @@ void init_KeywordGatlingLaser_DO()
     atexit_atonexit(atexit_KeywordGatlingLaser_DO);
 }
 
-// @f4 0x142a3d4e0
+// @f4 0x142a3d4e0  shared/formulas/MenuGamesettings.cpp:1023
 namespace ns_init_KeywordGaussRifle_DO {
 extern unsigned char KeywordGaussRifle_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -963,7 +963,7 @@ void init_KeywordGaussRifle_DO()
 }
 }   // namespace ns_init_KeywordGaussRifle_DO
 
-// @f4 0x142a3d520
+// @f4 0x142a3d520  shared/formulas/MenuGamesettings.cpp:1027
 namespace ns_init_KeywordH2HWeap_DO {
 // A default object slot registered by name (BGSDefaultObject).
 struct BGSDefaultObject;
@@ -982,7 +982,7 @@ void init_KeywordH2HWeap_DO()
 }
 }   // namespace ns_init_KeywordH2HWeap_DO
 
-// @f4 0x142a3d560
+// @f4 0x142a3d560  shared/formulas/MenuGamesettings.cpp:1036
 namespace ns_init_KeywordJunkJet_DO {
 extern unsigned char KeywordJunkJet_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -996,7 +996,7 @@ void init_KeywordJunkJet_DO()
 }
 }   // namespace ns_init_KeywordJunkJet_DO
 
-// @f4 0x142a3d5a0
+// @f4 0x142a3d5a0  shared/formulas/MenuGamesettings.cpp:1024
 namespace ns_init_KeywordLaserMusket_DO {
 struct DefaultObjectDefinition;
 
@@ -1015,7 +1015,7 @@ int init_KeywordLaserMusket_DO()
 }
 }   // namespace ns_init_KeywordLaserMusket_DO
 
-// @f4 0x142a3d5e0
+// @f4 0x142a3d5e0  shared/formulas/MenuGamesettings.cpp:1018
 namespace ns_init_KeywordLaserType_DO {
 extern unsigned char KeywordLaserType_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1029,7 +1029,7 @@ void init_KeywordLaserType_DO()
 }
 }   // namespace ns_init_KeywordLaserType_DO
 
-// @f4 0x142a3d620
+// @f4 0x142a3d620  shared/formulas/MenuGamesettings.cpp:1030
 namespace ns_init_KeywordMinigun_DO {
 extern unsigned char KeywordMinigun_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1043,7 +1043,7 @@ void init_KeywordMinigun_DO()
 }
 }   // namespace ns_init_KeywordMinigun_DO
 
-// @f4 0x142a3d660
+// @f4 0x142a3d660  shared/formulas/MenuGamesettings.cpp:1028
 namespace ns_init_KeywordMissileLauncher_DO {
 extern unsigned char KeywordMissileLauncher_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1057,7 +1057,7 @@ void init_KeywordMissileLauncher_DO()
 }
 }   // namespace ns_init_KeywordMissileLauncher_DO
 
-// @f4 0x142a3d6a0
+// @f4 0x142a3d6a0  shared/formulas/MenuGamesettings.cpp:1050
 extern unsigned char KeywordMolotovCocktail_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1069,7 +1069,7 @@ void init_KeywordMolotovCocktail_DO()
     atexit_atonexit(atexit_KeywordMolotovCocktail_DO);
 }
 
-// @f4 0x142a3d6e0
+// @f4 0x142a3d6e0  shared/formulas/MenuGamesettings.cpp:1051
 namespace ns_init_KeywordNukaGrenade_DO {
 extern unsigned char KeywordNukaGrenade_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1083,7 +1083,7 @@ void init_KeywordNukaGrenade_DO()
 }
 }   // namespace ns_init_KeywordNukaGrenade_DO
 
-// @f4 0x142a3d720
+// @f4 0x142a3d720  shared/formulas/MenuGamesettings.cpp:1052
 namespace ns_init_KeywordNukaMine_DO {
 extern unsigned char KeywordNukaMine_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1097,7 +1097,7 @@ void init_KeywordNukaMine_DO()
 }
 }   // namespace ns_init_KeywordNukaMine_DO
 
-// @f4 0x142a3d760
+// @f4 0x142a3d760  shared/formulas/MenuGamesettings.cpp:1048
 namespace ns_init_KeywordPlasmaGrenade_DO {
 extern unsigned char KeywordPlasmaGrenade_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1111,7 +1111,7 @@ void init_KeywordPlasmaGrenade_DO()
 }
 }   // namespace ns_init_KeywordPlasmaGrenade_DO
 
-// @f4 0x142a3d7a0
+// @f4 0x142a3d7a0  shared/formulas/MenuGamesettings.cpp:1049
 namespace ns_init_KeywordPlasmaMine_DO {
 extern unsigned char KeywordPlasmaMine_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1125,7 +1125,7 @@ void init_KeywordPlasmaMine_DO()
 }
 }   // namespace ns_init_KeywordPlasmaMine_DO
 
-// @f4 0x142a3d7e0
+// @f4 0x142a3d7e0  shared/formulas/MenuGamesettings.cpp:1019
 namespace ns_init_KeywordPlasmaType_DO {
 extern unsigned char KeywordPlasmaType_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1139,7 +1139,7 @@ void init_KeywordPlasmaType_DO()
 }
 }   // namespace ns_init_KeywordPlasmaType_DO
 
-// @f4 0x142a3d820
+// @f4 0x142a3d820  shared/formulas/MenuGamesettings.cpp:1008
 namespace ns_init_KeywordPlayerCanRepairKit {
 extern unsigned char KeywordPlayerCanRepairKit[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1153,7 +1153,7 @@ void init_KeywordPlayerCanRepairKit()
 }
 }   // namespace ns_init_KeywordPlayerCanRepairKit
 
-// @f4 0x142a3d860
+// @f4 0x142a3d860  shared/formulas/MenuGamesettings.cpp:1046
 namespace ns_init_KeywordPulseGrenade_DO {
 extern unsigned char KeywordPulseGrenade_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1167,7 +1167,7 @@ void init_KeywordPulseGrenade_DO()
 }
 }   // namespace ns_init_KeywordPulseGrenade_DO
 
-// @f4 0x142a3d8a0
+// @f4 0x142a3d8a0  shared/formulas/MenuGamesettings.cpp:1047
 extern unsigned char KeywordPulseMine_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1179,7 +1179,7 @@ void init_KeywordPulseMine_DO()
     atexit_atonexit(atexit_KeywordPulseMine_DO);
 }
 
-// @f4 0x142a3d8e0
+// @f4 0x142a3d8e0  shared/formulas/MenuGamesettings.cpp:1037
 namespace ns_init_KeywordRailwayRifle_DO {
 extern unsigned char KeywordRailwayRifle_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1193,7 +1193,7 @@ void init_KeywordRailwayRifle_DO()
 }
 }   // namespace ns_init_KeywordRailwayRifle_DO
 
-// @f4 0x142a3d920
+// @f4 0x142a3d920  shared/formulas/MenuGamesettings.cpp:1007
 namespace ns_init_KeywordRepairKitObject {
 extern unsigned char KeywordRepairKitObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1207,7 +1207,7 @@ void init_KeywordRepairKitObject()
 }
 }   // namespace ns_init_KeywordRepairKitObject
 
-// @f4 0x142a3d960
+// @f4 0x142a3d960  shared/formulas/MenuGamesettings.cpp:1041
 namespace ns_init_KeywordRipper_DO {
 extern unsigned char KeywordRipper_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1221,7 +1221,7 @@ void init_KeywordRipper_DO()
 }
 }   // namespace ns_init_KeywordRipper_DO
 
-// @f4 0x142a3d9a0
+// @f4 0x142a3d9a0  shared/formulas/MenuGamesettings.cpp:1042
 namespace ns_init_KeywordShishkebab_DO {
 extern unsigned char KeywordShishkebab_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1235,7 +1235,7 @@ void init_KeywordShishkebab_DO()
 }
 }   // namespace ns_init_KeywordShishkebab_DO
 
-// @f4 0x142a3d9e0
+// @f4 0x142a3d9e0  shared/formulas/MenuGamesettings.cpp:1020
 namespace ns_init_KeywordShotgun_DO {
 extern unsigned char KeywordShotgun_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1249,7 +1249,7 @@ void init_KeywordShotgun_DO()
 }
 }   // namespace ns_init_KeywordShotgun_DO
 
-// @f4 0x142a3da20
+// @f4 0x142a3da20  shared/formulas/MenuGamesettings.cpp:987
 namespace ns_init_KeywordStimpakObject {
 extern unsigned char KeywordStimpakObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1263,7 +1263,7 @@ void init_KeywordStimpakObject()
 }
 }   // namespace ns_init_KeywordStimpakObject
 
-// @f4 0x142a3da60
+// @f4 0x142a3da60  shared/formulas/MenuGamesettings.cpp:1038
 namespace ns_init_KeywordSyringer_DO {
 extern unsigned char KeywordSyringer_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1277,7 +1277,7 @@ void init_KeywordSyringer_DO()
 }
 }   // namespace ns_init_KeywordSyringer_DO
 
-// @f4 0x142a3daa0
+// @f4 0x142a3daa0  shared/formulas/MenuGamesettings.cpp:1065
 extern unsigned char MapMarkerAlwaysExclude_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1289,7 +1289,7 @@ void init_MapMarkerAlwaysExclude_DO()
     atexit_atonexit(atexit_MapMarkerAlwaysExclude_DO);
 }
 
-// @f4 0x142a3dae0
+// @f4 0x142a3dae0  shared/formulas/MenuGamesettings.cpp:1063
 namespace ns_init_MapMarkerRaider_DO {
 extern unsigned char MapMarkerRaider_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1303,7 +1303,7 @@ void init_MapMarkerRaider_DO()
 }
 }   // namespace ns_init_MapMarkerRaider_DO
 
-// @f4 0x142a3db20
+// @f4 0x142a3db20  shared/formulas/MenuGamesettings.cpp:1061
 namespace ns_init_MapMarkerRefType_DO {
 extern unsigned char MapMarkerRefType_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1317,7 +1317,7 @@ void init_MapMarkerRefType_DO()
 }
 }   // namespace ns_init_MapMarkerRefType_DO
 
-// @f4 0x142a3db60
+// @f4 0x142a3db60  shared/formulas/MenuGamesettings.cpp:1064
 namespace ns_init_MapMarkerVassal_DO {
 extern unsigned char MapMarkerVassal_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1331,7 +1331,7 @@ void init_MapMarkerVassal_DO()
 }
 }   // namespace ns_init_MapMarkerVassal_DO
 
-// @f4 0x142a3dba0
+// @f4 0x142a3dba0  shared/formulas/MenuGamesettings.cpp:1123
 namespace ns_init_ModMenuSlotKeywordList {
 extern unsigned char ModMenuSlotKeywordList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1345,7 +1345,7 @@ void init_ModMenuSlotKeywordList()
 }
 }   // namespace ns_init_ModMenuSlotKeywordList
 
-// @f4 0x142a3dbe0
+// @f4 0x142a3dbe0  shared/formulas/MenuGamesettings.cpp:895
 namespace ns_init_ModdableBotKeyword {
 extern unsigned char ModdableBotKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1359,7 +1359,7 @@ void init_ModdableBotKeyword()
 }
 }   // namespace ns_init_ModdableBotKeyword
 
-// @f4 0x142a3dc20
+// @f4 0x142a3dc20  shared/formulas/MenuGamesettings.cpp:894
 namespace ns_init_NoDetachKeyword {
 extern unsigned char NoDetachKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1373,7 +1373,7 @@ void init_NoDetachKeyword()
 }
 }   // namespace ns_init_NoDetachKeyword
 
-// @f4 0x142a3dc60
+// @f4 0x142a3dc60  shared/formulas/MenuGamesettings.cpp:1067
 namespace ns_init_NoFirstTimeLootKeyword_DO {
 extern unsigned char NoFirstTimeLootKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1387,7 +1387,7 @@ void init_NoFirstTimeLootKeyword_DO()
 }
 }   // namespace ns_init_NoFirstTimeLootKeyword_DO
 
-// @f4 0x142a3dca0
+// @f4 0x142a3dca0  shared/formulas/MenuGamesettings.cpp:1058
 extern unsigned char PerkBulletPenetration[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1399,7 +1399,7 @@ void init_PerkBulletPenetration()
     atexit_atonexit(atexit_PerkBulletPenetration);
 }
 
-// @f4 0x142a3dce0
+// @f4 0x142a3dce0  shared/formulas/MenuGamesettings.cpp:1055
 namespace ns_init_PerkImmuneCold {
 extern unsigned char PerkImmuneCold[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1413,7 +1413,7 @@ void init_PerkImmuneCold()
 }
 }   // namespace ns_init_PerkImmuneCold
 
-// @f4 0x142a3dd20
+// @f4 0x142a3dd20  shared/formulas/MenuGamesettings.cpp:1054
 namespace ns_init_PerkImmuneFire {
 extern unsigned char PerkImmuneFire[]; // src: PDB 1.10.155 (PerkImmuneFire_DO)
 extern const char str_PerkImmuneFire_DO[];    // "PerkImmuneFire_DO"
@@ -1431,7 +1431,7 @@ __int64 init_PerkImmuneFire()
 }
 }   // namespace ns_init_PerkImmuneFire
 
-// @f4 0x142a3dd60
+// @f4 0x142a3dd60  shared/formulas/MenuGamesettings.cpp:1057
 namespace ns_init_PerkImmunePoison {
 extern unsigned char PerkImmunePoison[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1445,7 +1445,7 @@ void init_PerkImmunePoison()
 }
 }   // namespace ns_init_PerkImmunePoison
 
-// @f4 0x142a3dda0
+// @f4 0x142a3dda0  shared/formulas/MenuGamesettings.cpp:1056
 namespace ns_init_PerkImmuneRadiation {
 extern unsigned char PerkImmuneRadiation[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1459,7 +1459,7 @@ void init_PerkImmuneRadiation()
 }
 }   // namespace ns_init_PerkImmuneRadiation
 
-// @f4 0x142a3dde0
+// @f4 0x142a3dde0  shared/formulas/MenuGamesettings.cpp:992
 namespace ns_init_PipboyClean {
 extern unsigned char PipboyClean[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1473,7 +1473,7 @@ void init_PipboyClean()
 }
 }   // namespace ns_init_PipboyClean
 
-// @f4 0x142a3de20
+// @f4 0x142a3de20  shared/formulas/MenuGamesettings.cpp:993
 namespace ns_init_PipboyDusty {
 extern unsigned char PipboyDusty[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1487,7 +1487,7 @@ void init_PipboyDusty()
 }
 }   // namespace ns_init_PipboyDusty
 
-// @f4 0x142a3de60
+// @f4 0x142a3de60  shared/formulas/MenuGamesettings.cpp:1169
 namespace ns_init_Pipfall_HolotapeGame_DO {
 extern unsigned char Pipfall_HolotapeGame_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1501,7 +1501,7 @@ void init_Pipfall_HolotapeGame_DO()
 }
 }   // namespace ns_init_Pipfall_HolotapeGame_DO
 
-// @f4 0x142a3dea0
+// @f4 0x142a3dea0  shared/formulas/MenuGamesettings.cpp:994
 extern unsigned char PlayAnimOnActivateKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1513,7 +1513,7 @@ void init_PlayAnimOnActivateKeyword()
     atexit_atonexit(atexit_PlayAnimOnActivateKeyword);
 }
 
-// @f4 0x142a3dee0
+// @f4 0x142a3dee0  shared/formulas/MenuGamesettings.cpp:573
 namespace ns_init_PlayerCannotEquipKeyword {
 extern unsigned char PlayerCannotEquipKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1527,7 +1527,7 @@ void init_PlayerCannotEquipKeyword()
 }
 }   // namespace ns_init_PlayerCannotEquipKeyword
 
-// @f4 0x142a3df20
+// @f4 0x142a3df20  shared/formulas/MenuGamesettings.cpp:990
 namespace ns_init_RadAwayObject {
 extern unsigned char RadAwayObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1541,7 +1541,7 @@ void init_RadAwayObject()
 }
 }   // namespace ns_init_RadAwayObject
 
-// @f4 0x142a3df60
+// @f4 0x142a3df60  shared/formulas/MenuGamesettings.cpp:991
 namespace ns_init_RadXObject {
 extern unsigned char RadXObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1555,7 +1555,7 @@ void init_RadXObject()
 }
 }   // namespace ns_init_RadXObject
 
-// @f4 0x142a3dfa0
+// @f4 0x142a3dfa0  shared/formulas/MenuGamesettings.cpp:1170
 namespace ns_init_RedMenace_HolotapeGame_DO {
 extern unsigned char RedMenace_HolotapeGame_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1569,7 +1569,7 @@ void init_RedMenace_HolotapeGame_DO()
 }
 }   // namespace ns_init_RedMenace_HolotapeGame_DO
 
-// @f4 0x142a3dfe0
+// @f4 0x142a3dfe0  shared/formulas/MenuGamesettings.cpp:1006
 namespace ns_init_RepairKitObject {
 extern unsigned char RepairKitObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1583,7 +1583,7 @@ void init_RepairKitObject()
 }
 }   // namespace ns_init_RepairKitObject
 
-// @f4 0x142a3e020
+// @f4 0x142a3e020  shared/formulas/MenuGamesettings.cpp:1128
 namespace ns_init_RobotModMenuBaseBot {
 extern unsigned char RobotModMenuBaseBot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1597,7 +1597,7 @@ void init_RobotModMenuBaseBot()
 }
 }   // namespace ns_init_RobotModMenuBaseBot
 
-// @f4 0x142a3e060
+// @f4 0x142a3e060  shared/formulas/MenuGamesettings.cpp:1137
 namespace ns_init_RobotWorkBench_Codsworth {
 extern unsigned char RobotWorkBench_Codsworth[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1611,7 +1611,7 @@ void init_RobotWorkBench_Codsworth()
 }
 }   // namespace ns_init_RobotWorkBench_Codsworth
 
-// @f4 0x142a3e0a0
+// @f4 0x142a3e0a0  shared/formulas/MenuGamesettings.cpp:1138
 extern unsigned char RobotWorkBench_CodsworthOriginalModList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1623,7 +1623,7 @@ void init_RobotWorkBench_CodsworthOriginalModList()
     atexit_atonexit(atexit_RobotWorkBench_CodsworthOriginalModList);
 }
 
-// @f4 0x142a3e0e0
+// @f4 0x142a3e0e0  shared/formulas/MenuGamesettings.cpp:1139
 namespace ns_init_RobotWorkBench_CodsworthReplacementModList {
 extern unsigned char RobotWorkBench_CodsworthReplacementModList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1637,7 +1637,7 @@ void init_RobotWorkBench_CodsworthReplacementModList()
 }
 }   // namespace ns_init_RobotWorkBench_CodsworthReplacementModList
 
-// @f4 0x142a3e120
+// @f4 0x142a3e120  shared/formulas/MenuGamesettings.cpp:1141
 namespace ns_init_RobotWorkBench_Curie {
 extern unsigned char RobotWorkBench_Curie[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1651,7 +1651,7 @@ void init_RobotWorkBench_Curie()
 }
 }   // namespace ns_init_RobotWorkBench_Curie
 
-// @f4 0x142a3e160
+// @f4 0x142a3e160  shared/formulas/MenuGamesettings.cpp:1142
 namespace ns_init_RobotWorkBench_CurieOriginalModList {
 extern unsigned char RobotWorkBench_CurieOriginalModList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1665,7 +1665,7 @@ void init_RobotWorkBench_CurieOriginalModList()
 }
 }   // namespace ns_init_RobotWorkBench_CurieOriginalModList
 
-// @f4 0x142a3e1a0
+// @f4 0x142a3e1a0  shared/formulas/MenuGamesettings.cpp:1143
 namespace ns_init_RobotWorkBench_CurieReplacementModList {
 extern unsigned char RobotWorkBench_CurieReplacementModList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1679,7 +1679,7 @@ void init_RobotWorkBench_CurieReplacementModList()
 }
 }   // namespace ns_init_RobotWorkBench_CurieReplacementModList
 
-// @f4 0x142a3e1e0
+// @f4 0x142a3e1e0  shared/formulas/MenuGamesettings.cpp:1163
 namespace ns_init_RobotWorkBench_DefaultBotRecipe {
 extern unsigned char RobotWorkBench_DefaultBotRecipe[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1693,7 +1693,7 @@ void init_RobotWorkBench_DefaultBotRecipe()
 }
 }   // namespace ns_init_RobotWorkBench_DefaultBotRecipe
 
-// @f4 0x142a3e220
+// @f4 0x142a3e220  shared/formulas/MenuGamesettings.cpp:1159
 namespace ns_init_RobotWorkBench_EquipWeapFirstKeywordList {
 extern unsigned char RobotWorkBench_EquipWeapFirstKeywordList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1707,7 +1707,7 @@ void init_RobotWorkBench_EquipWeapFirstKeywordList()
 }
 }   // namespace ns_init_RobotWorkBench_EquipWeapFirstKeywordList
 
-// @f4 0x142a3e260
+// @f4 0x142a3e260  shared/formulas/MenuGamesettings.cpp:1157
 namespace ns_init_RobotWorkBench_LegsKeyword {
 extern unsigned char RobotWorkBench_LegsKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1721,7 +1721,7 @@ void init_RobotWorkBench_LegsKeyword()
 }
 }   // namespace ns_init_RobotWorkBench_LegsKeyword
 
-// @f4 0x142a3e2a0
+// @f4 0x142a3e2a0  shared/formulas/MenuGamesettings.cpp:1148
 extern unsigned char RobotWorkBench_ModExclusionList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1733,7 +1733,7 @@ void init_RobotWorkBench_ModExclusionList()
     atexit_atonexit(atexit_RobotWorkBench_ModExclusionList);
 }
 
-// @f4 0x142a3e2e0
+// @f4 0x142a3e2e0  shared/formulas/MenuGamesettings.cpp:1149
 namespace ns_init_RobotWorkBench_ModExclusionRemovalList {
 extern unsigned char RobotWorkBench_ModExclusionRemovalList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1747,7 +1747,7 @@ void init_RobotWorkBench_ModExclusionRemovalList()
 }
 }   // namespace ns_init_RobotWorkBench_ModExclusionRemovalList
 
-// @f4 0x142a3e320
+// @f4 0x142a3e320  shared/formulas/MenuGamesettings.cpp:1161
 namespace ns_init_RobotWorkBench_ModIndexAssignmentList {
 extern unsigned char RobotWorkBench_ModIndexAssignmentList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1761,7 +1761,7 @@ void init_RobotWorkBench_ModIndexAssignmentList()
 }
 }   // namespace ns_init_RobotWorkBench_ModIndexAssignmentList
 
-// @f4 0x142a3e360
+// @f4 0x142a3e360  shared/formulas/MenuGamesettings.cpp:1153
 namespace ns_init_RobotWorkBench_ModIndexPrefixLists {
 extern unsigned char RobotWorkBench_ModIndexPrefixLists[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1775,7 +1775,7 @@ void init_RobotWorkBench_ModIndexPrefixLists()
 }
 }   // namespace ns_init_RobotWorkBench_ModIndexPrefixLists
 
-// @f4 0x142a3e3a0
+// @f4 0x142a3e3a0  shared/formulas/MenuGamesettings.cpp:1154
 namespace ns_init_RobotWorkBench_ModIndexPrefix_ModSlotOnly {
 extern unsigned char RobotWorkBench_ModIndexPrefix_ModSlotOnly[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1789,7 +1789,7 @@ void init_RobotWorkBench_ModIndexPrefix_ModSlotOnly()
 }
 }   // namespace ns_init_RobotWorkBench_ModIndexPrefix_ModSlotOnly
 
-// @f4 0x142a3e3e0
+// @f4 0x142a3e3e0  shared/formulas/MenuGamesettings.cpp:1146
 namespace ns_init_RobotWorkBench_ModRaceChangeList {
 // The parser helper, its output target, and the registration target; they live in other units.
 void BGSDefaultObject_ctor(void* self, const char* name, unsigned char delimiter, void* out);
@@ -1807,7 +1807,7 @@ void init_RobotWorkBench_ModRaceChangeList() {
 }
 }   // namespace ns_init_RobotWorkBench_ModRaceChangeList
 
-// @f4 0x142a3e420
+// @f4 0x142a3e420  shared/formulas/MenuGamesettings.cpp:1145
 namespace ns_init_RobotWorkBench_RaceChangeList {
 extern unsigned char RobotWorkBench_RaceChangeList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1821,7 +1821,7 @@ void init_RobotWorkBench_RaceChangeList()
 }
 }   // namespace ns_init_RobotWorkBench_RaceChangeList
 
-// @f4 0x142a3e460
+// @f4 0x142a3e460  shared/formulas/MenuGamesettings.cpp:1152
 namespace ns_init_RobotWorkBench_SlotSubLists {
 extern unsigned char RobotWorkBench_SlotSubLists[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1835,7 +1835,7 @@ void init_RobotWorkBench_SlotSubLists()
 }
 }   // namespace ns_init_RobotWorkBench_SlotSubLists
 
-// @f4 0x142a3e4a0
+// @f4 0x142a3e4a0  shared/formulas/MenuGamesettings.cpp:1151
 extern unsigned char RobotWorkBench_TopSlotList[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1847,7 +1847,7 @@ void init_RobotWorkBench_TopSlotList()
     atexit_atonexit(atexit_RobotWorkBench_TopSlotList);
 }
 
-// @f4 0x142a3e4e0
+// @f4 0x142a3e4e0  shared/formulas/MenuGamesettings.cpp:1156
 namespace ns_init_RobotWorkBench_TorsoKeyword {
 extern unsigned char RobotWorkBench_TorsoKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1861,7 +1861,7 @@ void init_RobotWorkBench_TorsoKeyword()
 }
 }   // namespace ns_init_RobotWorkBench_TorsoKeyword
 
-// @f4 0x142a3e520
+// @f4 0x142a3e520  shared/formulas/MenuGamesettings.cpp:997
 namespace ns_init_ShowWornItemsKeyword_DO {
 extern unsigned char ShowWornItemsKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1875,7 +1875,7 @@ void init_ShowWornItemsKeyword_DO()
 }
 }   // namespace ns_init_ShowWornItemsKeyword_DO
 
-// @f4 0x142a3e560
+// @f4 0x142a3e560  shared/formulas/MenuGamesettings.cpp:995
 namespace ns_init_StealthBoyObject {
 extern unsigned char StealthBoyObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1889,7 +1889,7 @@ void init_StealthBoyObject()
 }
 }   // namespace ns_init_StealthBoyObject
 
-// @f4 0x142a3e5a0
+// @f4 0x142a3e5a0  shared/formulas/MenuGamesettings.cpp:988
 namespace ns_init_StimpakObject {
 extern unsigned char StimpakObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1903,7 +1903,7 @@ void init_StimpakObject()
 }
 }   // namespace ns_init_StimpakObject
 
-// @f4 0x142a3e5e0
+// @f4 0x142a3e5e0  shared/formulas/MenuGamesettings.cpp:989
 namespace ns_init_SuperStimpakObject {
 extern unsigned char SuperStimpakObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1917,7 +1917,7 @@ void init_SuperStimpakObject()
 }
 }   // namespace ns_init_SuperStimpakObject
 
-// @f4 0x142a3e620
+// @f4 0x142a3e620  shared/formulas/MenuGamesettings.cpp:859
 namespace ns_init_UltraLegendaryObject_DO {
 extern unsigned char UltraLegendaryObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1931,7 +1931,7 @@ void init_UltraLegendaryObject_DO()
 }
 }   // namespace ns_init_UltraLegendaryObject_DO
 
-// @f4 0x142a3e660
+// @f4 0x142a3e660  shared/formulas/MenuGamesettings.cpp:996
 namespace ns_init_UnarmedPlayerWeapon_DO {
 extern unsigned char UnarmedPlayerWeapon_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1945,7 +1945,7 @@ void init_UnarmedPlayerWeapon_DO()
 }
 }   // namespace ns_init_UnarmedPlayerWeapon_DO
 
-// @f4 0x142a3e6a0
+// @f4 0x142a3e6a0  shared/formulas/MenuGamesettings.cpp:858
 extern unsigned char UnscrappableObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1957,7 +1957,7 @@ void init_UnscrappableObject_DO()
     atexit_atonexit(atexit_UnscrappableObject_DO);
 }
 
-// @f4 0x142a3e6e0
+// @f4 0x142a3e6e0  shared/formulas/MenuGamesettings.cpp:562
 namespace ns_init_VATSApplyCriticalImageSpaceModifier {
 extern unsigned char VATSApplyCriticalImageSpaceModifier[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1971,7 +1971,7 @@ void init_VATSApplyCriticalImageSpaceModifier()
 }
 }   // namespace ns_init_VATSApplyCriticalImageSpaceModifier
 
-// @f4 0x142a3e720
+// @f4 0x142a3e720  shared/formulas/MenuGamesettings.cpp:561
 namespace ns_init_VATSCriticalButtonImageSpaceModifier {
 extern unsigned char VATSCriticalButtonImageSpaceModifier[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1985,7 +1985,7 @@ void init_VATSCriticalButtonImageSpaceModifier()
 }
 }   // namespace ns_init_VATSCriticalButtonImageSpaceModifier
 
-// @f4 0x142a3e760
+// @f4 0x142a3e760  shared/formulas/MenuGamesettings.cpp:570
 namespace ns_init_VATSGlassOccludeMaterial {
 extern unsigned char VATSGlassOccludeMaterial[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1999,7 +1999,7 @@ void init_VATSGlassOccludeMaterial()
 }
 }   // namespace ns_init_VATSGlassOccludeMaterial
 
-// @f4 0x142a3e7a0
+// @f4 0x142a3e7a0  shared/formulas/MenuGamesettings.cpp:564
 namespace ns_init_VATSLongBurstKeyword {
 extern unsigned char VATSLongBurstKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2013,7 +2013,7 @@ void init_VATSLongBurstKeyword()
 }
 }   // namespace ns_init_VATSLongBurstKeyword
 
-// @f4 0x142a3e7e0
+// @f4 0x142a3e7e0  shared/formulas/MenuGamesettings.cpp:563
 namespace ns_init_VATSMenuImageSpaceModifier {
 extern unsigned char VATSMenuImageSpaceModifier[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2027,7 +2027,7 @@ void init_VATSMenuImageSpaceModifier()
 }
 }   // namespace ns_init_VATSMenuImageSpaceModifier
 
-// @f4 0x142a3e820
+// @f4 0x142a3e820  shared/formulas/MenuGamesettings.cpp:567
 namespace ns_init_VATSMysteriousStranger {
 extern unsigned char VATSMysteriousStranger[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2041,7 +2041,7 @@ void init_VATSMysteriousStranger()
 }
 }   // namespace ns_init_VATSMysteriousStranger
 
-// @f4 0x142a3e860
+// @f4 0x142a3e860  shared/formulas/MenuGamesettings.cpp:568
 namespace ns_init_VATSMysteriousStrangerPerk {
 extern unsigned char VATSMysteriousStrangerPerk[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2055,7 +2055,7 @@ void init_VATSMysteriousStrangerPerk()
 }
 }   // namespace ns_init_VATSMysteriousStrangerPerk
 
-// @f4 0x142a3e8a0
+// @f4 0x142a3e8a0  shared/formulas/MenuGamesettings.cpp:569
 extern char VATSMysteriousStrangerSoundCategorySnapshot;
 extern char str_Sound_category_snapshot_applied_when_Mys;
 extern char atexit_VATSMysteriousStrangerSoundCategorySnapshot;
@@ -2068,7 +2068,7 @@ void init_VATSMysteriousStrangerSoundCategorySnapshot()
     atexit_atonexit(&atexit_VATSMysteriousStrangerSoundCategorySnapshot);
 }
 
-// @f4 0x142a3e8e0
+// @f4 0x142a3e8e0  shared/formulas/MenuGamesettings.cpp:565
 namespace ns_init_VATSRestrictedTarget_DO {
 extern unsigned char VATSRestrictedTarget_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2082,7 +2082,7 @@ void init_VATSRestrictedTarget_DO()
 }
 }   // namespace ns_init_VATSRestrictedTarget_DO
 
-// @f4 0x142a3e920
+// @f4 0x142a3e920  shared/formulas/MenuGamesettings.cpp:566
 namespace ns_init_VATSWeakSpotPerk {
 extern unsigned char VATSWeakSpotPerk[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2096,7 +2096,7 @@ void init_VATSWeakSpotPerk()
 }
 }   // namespace ns_init_VATSWeakSpotPerk
 
-// @f4 0x142a3e960
+// @f4 0x142a3e960  shared/formulas/MenuGamesettings.cpp:1068
 namespace ns_init_VaultSuit_DO {
 extern unsigned char VaultSuit_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2110,7 +2110,7 @@ void init_VaultSuit_DO()
 }
 }   // namespace ns_init_VaultSuit_DO
 
-// @f4 0x142a3e9a0
+// @f4 0x142a3e9a0  shared/formulas/MenuGamesettings.cpp:860
 namespace ns_init_WorkbenchScrappableKeyword {
 extern unsigned char WorkbenchScrappableKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2124,7 +2124,7 @@ void init_WorkbenchScrappableKeyword()
 }
 }   // namespace ns_init_WorkbenchScrappableKeyword
 
-// @f4 0x142a3e9e0
+// @f4 0x142a3e9e0  shared/formulas/MenuGamesettings.cpp:854
 namespace ns_init_WorkshopBonusHappiness_DO {
 extern unsigned char WorkshopBonusHappiness_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2138,7 +2138,7 @@ void init_WorkshopBonusHappiness_DO()
 }
 }   // namespace ns_init_WorkshopBonusHappiness_DO
 
-// @f4 0x142a3ea20
+// @f4 0x142a3ea20  shared/formulas/MenuGamesettings.cpp:853
 namespace ns_init_WorkshopHappiness_DO {
 extern unsigned char WorkshopHappiness_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2152,7 +2152,7 @@ void init_WorkshopHappiness_DO()
 }
 }   // namespace ns_init_WorkshopHappiness_DO
 
-// @f4 0x142a3ea60
+// @f4 0x142a3ea60  shared/formulas/MenuGamesettings.cpp:1060
 namespace ns_init_WorkshopLocRefType_DO {
 extern unsigned char WorkshopLocRefType_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2166,7 +2166,7 @@ void init_WorkshopLocRefType_DO()
 }
 }   // namespace ns_init_WorkshopLocRefType_DO
 
-// @f4 0x142a3eaa0
+// @f4 0x142a3eaa0  shared/formulas/MenuGamesettings.cpp:852
 extern unsigned char WorkshopPopulationNoBed_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -2178,7 +2178,7 @@ void init_WorkshopPopulationNoBed_DO()
     atexit_atonexit(atexit_WorkshopPopulationNoBed_DO);
 }
 
-// @f4 0x142a3eae0
+// @f4 0x142a3eae0  shared/formulas/MenuGamesettings.cpp:851
 namespace ns_init_WorkshopPopulation_DO {
 extern unsigned char WorkshopPopulation_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2192,7 +2192,7 @@ void init_WorkshopPopulation_DO()
 }
 }   // namespace ns_init_WorkshopPopulation_DO
 
-// @f4 0x142a3eb20
+// @f4 0x142a3eb20  shared/formulas/MenuGamesettings.cpp:855
 namespace ns_init_WorkshopRatingHappinessTarget_DO {
 extern unsigned char WorkshopRatingHappinessTarget_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2206,7 +2206,7 @@ void init_WorkshopRatingHappinessTarget_DO()
 }
 }   // namespace ns_init_WorkshopRatingHappinessTarget_DO
 
-// @f4 0x142a3eb60
+// @f4 0x142a3eb60  shared/formulas/MenuGamesettings.cpp:856
 namespace ns_init_WorkshopRatingMissingFood_DO {
 extern unsigned char WorkshopRatingMissingFood_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2220,7 +2220,7 @@ void init_WorkshopRatingMissingFood_DO()
 }
 }   // namespace ns_init_WorkshopRatingMissingFood_DO
 
-// @f4 0x142a3eba0
+// @f4 0x142a3eba0  shared/formulas/MenuGamesettings.cpp:857
 namespace ns_init_WorkshopRatingMissingWater_DO {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition WorkshopRatingMissingWater_DO;
@@ -2238,7 +2238,7 @@ int init_WorkshopRatingMissingWater_DO()
 }
 }   // namespace ns_init_WorkshopRatingMissingWater_DO
 
-// @f4 0x142a3ebe0
+// @f4 0x142a3ebe0  shared/formulas/MenuGamesettings.cpp:1168
 namespace ns_init_ZetaInvaders_HolotapeGame_DO {
 extern unsigned char ZetaInvaders_HolotapeGame_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);

@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419280f0
+// @f4 0x1419280f0  Havok/common/visualize/shape/hkDisplaySphere.cpp:14
 struct Pair16
 {
     uint64_t low;
@@ -78,7 +78,7 @@ Object* hkDisplaySphere_ctor(Object* object, const __m128* vec, uint32_t value)
     return object;
 }
 
-// @f4 0x1419281a0
+// @f4 0x1419281a0  Havok/common/visualize/shape/hkDisplaySphere.cpp:70
 namespace ns_hkDisplaySphere_buildGeometry {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -168,7 +168,7 @@ void hkDisplaySphere::buildGeometry()
 }
 }   // namespace ns_hkDisplaySphere_buildGeometry
 
-// @f4 0x1419284e0
+// @f4 0x1419284e0  Havok/common/visualize/shape/hkDisplaySphere.cpp:111
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplaySphere_buildIcosahedron {
 // src: rebuilt from the listing and PDB layouts; hkDisplaySphere::buildIcosahedron; Triangle::set per Havok 2014 SDK hkGeometry.h
@@ -274,7 +274,7 @@ void hkDisplaySphere::buildIcosahedron(hkGeometry & geomOut, hkSimdFloat32 const
 }   // namespace ns_hkDisplaySphere_buildIcosahedron
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419289b0
+// @f4 0x1419289b0  Havok/common/visualize/shape/hkDisplaySphere.cpp:20
 namespace ns_subdivideRecursive {
 struct hkGeometry : public hkReferencedObject {
   struct Triangle {
@@ -341,7 +341,7 @@ void _subdivideRecursive(hkGeometry *geometry, int triIndex, float radius,
 }
 }   // namespace ns_subdivideRecursive
 
-// @f4 0x141928db0
+// @f4 0x141928db0  Havok/common/visualize/shape/hkDisplaySphere.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

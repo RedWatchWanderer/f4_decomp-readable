@@ -65,7 +65,7 @@
 #include "enums/BSVisit.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x141d6c650
+// @f4 0x141d6c650  bshavok/bhkWorld.cpp:3419
 namespace ns_hclBSWorld_RemoveClothInstances {
 struct PhysicsObject;
 
@@ -154,7 +154,7 @@ void hclBSWorld::RemoveClothInstances(const ObjectList& arClothInstanceA)
 }
 }   // namespace ns_hclBSWorld_RemoveClothInstances
 
-// @f4 0x141d6c710
+// @f4 0x141d6c710  bshavok/bhkWorld.cpp:3433
 namespace ns_hclBSWorld_GetReadLock {
 class hclBSWorld;
 extern "C" void BSReadWriteLock_LockForRead(void* self);
@@ -174,7 +174,7 @@ extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, void** arReadLock)
 }
 }   // namespace ns_hclBSWorld_GetReadLock
 
-// @f4 0x141d6c760
+// @f4 0x141d6c760  bshavok/bhkWorld.cpp:3080
 namespace ns_hknpBSWorld_DeferPhysicsCommands {
 // Two per-thread flags that are switched together.
 extern __declspec(thread) bool hknpBSWorld_ShouldDeferCmds;
@@ -188,7 +188,7 @@ void hknpBSWorld_DeferPhysicsCommands(bool aDefer)
 }
 }   // namespace ns_hknpBSWorld_DeferPhysicsCommands
 
-// @f4 0x141d6c790
+// @f4 0x141d6c790  bshavok/bhkWorld.cpp:3067
 namespace ns_hknpBSWorld_RegisterDeferredCommandThread {
 // The per-thread busy flag.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
@@ -248,7 +248,7 @@ void hknpBSWorld_RegisterDeferredCommandThread()
 }
 }   // namespace ns_hknpBSWorld_RegisterDeferredCommandThread
 
-// @f4 0x141d6ced0
+// @f4 0x141d6ced0  bshavok/bhkWorld.cpp:3166
 namespace ns_hknpBSWorld_setBodyTransform {
 extern __declspec(thread) char hknpBSWorld_ShouldDeferCmds;
 
@@ -317,7 +317,7 @@ void hknpBSWorld::setBodyTransform(hknpBodyId bodyId, hkTransformf const& transf
 }
 }   // namespace ns_hknpBSWorld_setBodyTransform
 
-// @f4 0x141d6cf60
+// @f4 0x141d6cf60  bshavok/bhkWorld.cpp:3174
 namespace ns_hknpBSWorld_setBodyPosition {
 // src: PC_PDB_2019 0x141d6cf60
 // hknpBSWorld::setBodyPosition (BSHavok/bhkWorld.cpp): while the thread defers physics changes the move is queued
@@ -409,7 +409,7 @@ void hknpBSWorld::setBodyPosition(hknpBodyId bodyId, const hkVector4f& position,
 }
 }   // namespace ns_hknpBSWorld_setBodyPosition
 
-// @f4 0x141d6cfd0
+// @f4 0x141d6cfd0  bshavok/bhkWorld.cpp:3182
 namespace ns_hknpBSWorld_setBodyVelocity {
 
 class hknpWorld
@@ -478,7 +478,7 @@ void hknpBSWorld::setBodyVelocity(hknpBodyId bodyId, hkVector4f const& linearVel
 }
 }   // namespace ns_hknpBSWorld_setBodyVelocity
 
-// @f4 0x141d6d0c0
+// @f4 0x141d6d0c0  bshavok/bhkWorld.cpp:3202
 namespace ns_hknpBSWorld_setBodyLinearVelocity {
 // Sets a physics body's linear velocity through the Havok world, then, unless the new velocity is zero within
 // epsilon, defers the body's activation until it is no longer pending.
@@ -565,7 +565,7 @@ void hknpBSWorld::setBodyLinearVelocity(hknpBodyId bodyId, const hkVector4f& lin
 }
 }   // namespace ns_hknpBSWorld_setBodyLinearVelocity
 
-// @f4 0x141d6d120
+// @f4 0x141d6d120  bshavok/bhkWorld.cpp:3218
 namespace ns_hknpBSWorld_setBodyAngularVelocity {
 struct hknpBSWorld;
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
@@ -591,7 +591,7 @@ void hknpBSWorld::hknpBSWorld_setBodyAngularVelocity(hknpBodyId bodyId, const __
 }
 }   // namespace ns_hknpBSWorld_setBodyAngularVelocity
 
-// @f4 0x141d6d180
+// @f4 0x141d6d180  bshavok/bhkWorld.cpp:3234
 namespace ns_hknpBSWorld_applyBodyLinearImpulse {
 void hknpWorld_applyBodyLinearImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
@@ -603,7 +603,7 @@ void hknpBSWorld_applyBodyLinearImpulse(void* object, hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBSWorld_applyBodyLinearImpulse
 
-// @f4 0x141d6d1b0
+// @f4 0x141d6d1b0  bshavok/bhkWorld.cpp:3241
 namespace ns_hknpBSWorld_applyBodyAngularImpulse {
 void hknpWorld_applyBodyAngularImpulse(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
@@ -615,7 +615,7 @@ void hknpBSWorld_applyBodyAngularImpulse(void* object, hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBSWorld_applyBodyAngularImpulse
 
-// @f4 0x141d6d1e0
+// @f4 0x141d6d1e0  bshavok/bhkWorld.cpp:3248
 namespace ns_hknpBSWorld_applyBodyImpulseAt {
 void hknpWorld_applyBodyImpulseAt(void* object);
 void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
@@ -627,7 +627,7 @@ void hknpBSWorld_applyBodyImpulseAt(void* object, hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBSWorld_applyBodyImpulseAt
 
-// @f4 0x141d6d210
+// @f4 0x141d6d210  bshavok/bhkWorld.cpp:3255
 namespace ns_hknpBSWorld_applyHardKeyFrame {
 extern __declspec(thread) char hknpBSWorld_ShouldDeferCmds;
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
@@ -711,7 +711,7 @@ void hknpBSWorld::applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetP
 }
 }   // namespace ns_hknpBSWorld_applyHardKeyFrame
 
-// @f4 0x141d6d460
+// @f4 0x141d6d460  bshavok/bhkWorld.cpp:3289
 namespace ns_hknpBSWorld_setBodyCollisionFilterInfo {
 // hknpBSWorld_setBodyCollisionFilterInfo: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyCollisionFilterInfo. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -725,7 +725,7 @@ void hknpBSWorld_setBodyCollisionFilterInfo(void* a_first, void* bodyId, Less co
 }
 }   // namespace ns_hknpBSWorld_setBodyCollisionFilterInfo
 
-// @f4 0x141d6d480
+// @f4 0x141d6d480  bshavok/bhkWorld.cpp:3294
 namespace ns_hknpBSWorld_accessMotion {
 class hknpThreadSafetyCheck
 {
@@ -781,7 +781,7 @@ hknpMotion& hknpBSWorld::accessMotion(hknpMotionId motionId)
 }
 }   // namespace ns_hknpBSWorld_accessMotion
 
-// @f4 0x141d6d4f0
+// @f4 0x141d6d4f0  bshavok/bhkWorld.cpp:3299
 namespace ns_hknpBSWorld_createMotion {
 void hknpWorld_createMotion(void*, void*);
 
@@ -792,7 +792,7 @@ void* hknpBSWorld_createMotion(void* apArg1, void* apArg2)
 }
 }   // namespace ns_hknpBSWorld_createMotion
 
-// @f4 0x141d6d510
+// @f4 0x141d6d510  bshavok/bhkWorld.cpp:3304
 namespace ns_hknpBSWorld_setBodyMotion {
 // hknpBSWorld_setBodyMotion: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyMotion. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -806,7 +806,7 @@ void hknpBSWorld_setBodyMotion(void* a_first, void* bodyId, Less motionId)
 }
 }   // namespace ns_hknpBSWorld_setBodyMotion
 
-// @f4 0x141d6d590
+// @f4 0x141d6d590  bshavok/bhkWorld.cpp:3314
 namespace ns_hknpBSWorld_setBodyKeyframed {
 extern __declspec(thread) char hknpBSWorld_ShouldDeferCmds;
 
@@ -896,7 +896,7 @@ void hknpBSWorld::setBodyKeyframed(hknpBodyId bodyId, hknpWorld::RebuildCachesMo
 }
 }   // namespace ns_hknpBSWorld_setBodyKeyframed
 
-// @f4 0x141d6d630
+// @f4 0x141d6d630  bshavok/bhkWorld.cpp:3326
 namespace ns_hknpBSWorld_setBodyMass {
 class hknpBSWorld;
 // hknpBSWorld_setBodyMass: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyMass. The
@@ -911,7 +911,7 @@ void hknpBSWorld_setBodyMass(hknpBSWorld* a_first, void* bodyId, Less massOrNega
 }
 }   // namespace ns_hknpBSWorld_setBodyMass
 
-// @f4 0x141d6d650
+// @f4 0x141d6d650  bshavok/bhkWorld.cpp:3372
 namespace ns_hknpBSWorld_setScaledConvexShapeScale {
 extern __declspec(thread) bool hknpBSWorld_ShouldDeferCmds;
 struct hknpShapeType {
@@ -1034,7 +1034,7 @@ void hknpBSWorld::setScaledConvexShapeScale(hknpBodyId aBodyId, hknpScaledConvex
 }
 }   // namespace ns_hknpBSWorld_setScaledConvexShapeScale
 
-// @f4 0x141d6d830
+// @f4 0x141d6d830  bshavok/bhkWorld.cpp:3331
 namespace ns_hknpBSWorld_attachBodies {
 class hknpBSWorld;
 struct hknpBodyId;
@@ -1051,7 +1051,7 @@ uint32_t hknpBSWorld_attachBodies(void* a, void* targetBodyId, void* bodyIds, vo
 }
 }   // namespace ns_hknpBSWorld_attachBodies
 
-// @f4 0x141d6d850
+// @f4 0x141d6d850  bshavok/bhkWorld.cpp:3336
 void hknpWorld_detachBodies();
 
 void hknpBSWorld_detachBodies(void)
@@ -1060,7 +1060,7 @@ void hknpBSWorld_detachBodies(void)
     return;
 }
 
-// @f4 0x141d6d860
+// @f4 0x141d6d860  bshavok/bhkWorld.cpp:3341
 namespace ns_hknpBSWorld_rebuildBodyCollisionCaches {
 // hknpBSWorld_rebuildBodyCollisionCaches: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_rebuildBodyCollisionCaches. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -1074,7 +1074,7 @@ void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* bodyId, Less a_
 }
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
-// @f4 0x141d6d880
+// @f4 0x141d6d880  bshavok/bhkWorld.cpp:3346
 void hknpWorld_getActionManager();
 
 void hknpBSWorld_getActionManager(void)
@@ -1083,7 +1083,7 @@ void hknpBSWorld_getActionManager(void)
     return;
 }
 
-// @f4 0x141d6d890
+// @f4 0x141d6d890  bshavok/bhkWorld.cpp:3381
 namespace ns_hknpBSWorld_markForWrite {
 struct hknpBSWorld;
 
@@ -1102,7 +1102,7 @@ void hknpBSWorld::markForWrite()
 }
 }   // namespace ns_hknpBSWorld_markForWrite
 
-// @f4 0x141d6d8b0
+// @f4 0x141d6d8b0  bshavok/bhkWorld.cpp:3386
 namespace ns_hknpBSWorld_unmarkForWrite {
 struct hknpBSWorld;
 
@@ -1121,7 +1121,7 @@ void hknpBSWorld::unmarkForWrite()
 }
 }   // namespace ns_hknpBSWorld_unmarkForWrite
 
-// @f4 0x141d6d8d0
+// @f4 0x141d6d8d0  bshavok/bhkWorld.cpp:3391
 namespace ns_hknpBSWorld_markForRead {
 struct hknpBSWorld;
 
@@ -1140,7 +1140,7 @@ void hknpBSWorld::markForRead()
 }
 }   // namespace ns_hknpBSWorld_markForRead
 
-// @f4 0x141d6d8f0
+// @f4 0x141d6d8f0  bshavok/bhkWorld.cpp:3396
 namespace ns_hknpBSWorld_unmarkForRead {
 struct hknpBSWorld;
 
@@ -1159,7 +1159,7 @@ void hknpBSWorld::unmarkForRead()
 }
 }   // namespace ns_hknpBSWorld_unmarkForRead
 
-// @f4 0x141d6d910
+// @f4 0x141d6d910  bshavok/bhkWorld.cpp:2951
 namespace ns_hknpBSWorld_registerForSignals {
 class hknpWorld;
 class hknpSolverData;
@@ -1230,7 +1230,7 @@ void hknpBSWorld::registerForSignals()
 }
 }   // namespace ns_hknpBSWorld_registerForSignals
 
-// @f4 0x141d6d9a0
+// @f4 0x141d6d9a0  bshavok/bhkWorld.cpp:2836
 namespace ns_hknpBSWorld_deferActivationForPendingBody {
 // Private stand-ins for Havok types the shared headers do not define yet.
 struct hknpBodyId {
@@ -1308,7 +1308,7 @@ void hknpBSWorld::deferActivationForPendingBody(hknpBodyId aBodyId)
 }
 }   // namespace ns_hknpBSWorld_deferActivationForPendingBody
 
-// @f4 0x141d6db40
+// @f4 0x141d6db40  bshavok/bhkWorld.cpp:2851
 namespace ns_hknpBSWorld_activatePendingBodiesPostCollide {
 // src: PC_PDB_2019 0x141d6db40
 // hknpBSWorld::activatePendingBodiesPostCollide
@@ -1413,7 +1413,7 @@ void hknpBSWorld::activatePendingBodiesPostCollide(hknpWorld* world, hknpSolverD
 }
 }   // namespace ns_hknpBSWorld_activatePendingBodiesPostCollide
 
-// @f4 0x141d6dfb0
+// @f4 0x141d6dfb0  bshavok/bhkWorld.cpp:2933
 namespace ns_hknpBSWorld_addConstraintBodyMapEntry {
 struct hknpConstraintCinfo
 {
@@ -1446,7 +1446,7 @@ void hknpBSWorld::hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const hknpCo
 }
 }   // namespace ns_hknpBSWorld_addConstraintBodyMapEntry
 
-// @f4 0x141d6e000
+// @f4 0x141d6e000  bshavok/bhkWorld.cpp:2942
 namespace ns_hknpBSWorld_removeConstraintBodyMapEntry {
 
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -1531,7 +1531,7 @@ void hknpBSWorld::removeConstraintBodyMapEntry(hknpWorld*, hknpConstraintId aCon
 }
 }   // namespace ns_hknpBSWorld_removeConstraintBodyMapEntry
 
-// @f4 0x141d6e130
+// @f4 0x141d6e130  bshavok/bhkWorld.cpp:531
 namespace ns_BSClothJobs_Clear {
 
 // A counted Havok pointer.  src: modding community (hkRefPtr)
@@ -1567,7 +1567,7 @@ void BSClothJobs_Clear() {
 }
 }   // namespace ns_BSClothJobs_Clear
 
-// @f4 0x141d6e6a0
+// @f4 0x141d6e6a0  bshavok/bhkWorld.cpp:1631
 namespace ns_bhkWorld_SetOrigin {
 class bhkWorld;
 extern "C" float fBS2HkScaleSC_bhkWorld;
@@ -1598,7 +1598,7 @@ void bhkWorld_SetOrigin(bhkWorld* object, Vector4* arOrigin)
 }
 }   // namespace ns_bhkWorld_SetOrigin
 
-// @f4 0x141d6e6f0
+// @f4 0x141d6e6f0  bshavok/bhkWorld.cpp:1643
 namespace ns_bhkWorld_GetOrigin {
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_4_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_8_bhkWorld[];
@@ -1676,7 +1676,7 @@ void bhkWorld_GetOrigin(__int64 self, __int64 arOrigin)
 }
 }   // namespace ns_bhkWorld_GetOrigin
 
-// @f4 0x141d6e780
+// @f4 0x141d6e780  bshavok/bhkWorld.cpp:1652
 namespace ns_bhkWorld_SethkOrigin {
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpWorld_shiftBroadPhase(__int64, __int64, __int64, int);
@@ -1742,7 +1742,7 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
 }
 }   // namespace ns_bhkWorld_SethkOrigin
 
-// @f4 0x141d6fe20
+// @f4 0x141d6fe20  bshavok/bhkWorld.cpp:1359
 namespace ns_bhkWorld_FinishClothStep {
 void hclWorld_firePostSimulateCallback(void* target, float value);
 
@@ -1763,7 +1763,7 @@ void bhkWorld::FinishClothStep() const
 }
 }   // namespace ns_bhkWorld_FinishClothStep
 
-// @f4 0x141d705c0
+// @f4 0x141d705c0  bshavok/bhkWorld.cpp:1096
 namespace ns_bhkWorld_GarbageCollectHavokThreadMemory {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void* pmemSysS;
@@ -1782,7 +1782,7 @@ extern "C" void bhkWorld_GarbageCollectHavokThreadMemory()
 }
 }   // namespace ns_bhkWorld_GarbageCollectHavokThreadMemory
 
-// @f4 0x141d70600
+// @f4 0x141d70600  bshavok/bhkWorld.cpp:1105
 namespace ns_bhkWorld_GarbageCollectHavokMemory {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -1804,7 +1804,7 @@ extern "C" void bhkWorld_GarbageCollectHavokMemory()
 }
 }   // namespace ns_bhkWorld_GarbageCollectHavokMemory
 
-// @f4 0x141d70a50
+// @f4 0x141d70a50  bshavok/bhkWorld.cpp:1866
 namespace ns_bhkWorld_AddObjects {
 class NiTimeController;
 class bhkNPCollisionObject;
@@ -1965,7 +1965,7 @@ bool bhkWorld::AddObjects(NiAVObject* apObject, bool abRecurse, bool abNotify, u
 }
 }   // namespace ns_bhkWorld_AddObjects
 
-// @f4 0x141d70d60
+// @f4 0x141d70d60  bshavok/bhkWorld.cpp:1918
 namespace ns_bhkWorld_RemoveObjects {
 class bhkNPCollisionObject;
 
@@ -2026,7 +2026,7 @@ bool bhkWorld::RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
 }
 }   // namespace ns_bhkWorld_RemoveObjects
 
-// @f4 0x141d70df0
+// @f4 0x141d70df0  bshavok/bhkWorld.cpp:2116
 namespace ns_bhkWorld_SetCollisionGroup {
 class NiAVObject;
 extern unsigned char bhkWorld_pRecFunctionA_6[];
@@ -2075,7 +2075,7 @@ done:
 }
 }   // namespace ns_bhkWorld_SetCollisionGroup
 
-// @f4 0x141d70e90
+// @f4 0x141d70e90  bshavok/bhkWorld.cpp:2081
 namespace ns_bhkWorld_SetMotion {
 // Reference: saved FNV creature_o2_variant.cpp conditional traversal-context callback; target gate tests state bit2 and uses a 64-byte context prefix.
 struct Object;struct State {void* field0;void* field8;void* field10;unsigned flags;};extern State* BSXFlags_Find(Object*);
@@ -2085,7 +2085,7 @@ inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);ret
 bool bhkWorld_SetMotion(Object* apObject,int aeType,bool abRecurse,bool abForce,bool abAllowActivate){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=5;recData.value=aeType;recData.option=abAllowActivate;if(bhkWorld_pRecFunctionA_5)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_5);}return result;}
 }   // namespace ns_bhkWorld_SetMotion
 
-// @f4 0x141d70f30
+// @f4 0x141d70f30  bshavok/bhkWorld.cpp:1949
 namespace ns_bhkWorld_UpdatePosition {
 class NiIntegerExtraData : public NiExtraData {
 public:
@@ -2144,7 +2144,7 @@ bool bhkWorld::UpdatePosition(NiAVObject* apObject, bool abRecurse, bool abForce
 }
 }   // namespace ns_bhkWorld_UpdatePosition
 
-// @f4 0x141d70fb0
+// @f4 0x141d70fb0  bshavok/bhkWorld.cpp:1982
 namespace ns_bhkWorld_Enable {
 class BSXFlags {
 public:
@@ -2197,7 +2197,7 @@ bool bhkWorld::Enable(NiAVObject* apObject, bool abEnable, bool abRecurse, bool 
 }
 }   // namespace ns_bhkWorld_Enable
 
-// @f4 0x141d71050
+// @f4 0x141d71050  bshavok/bhkWorld.cpp:2015
 namespace ns_bhkWorld_SetDismemberedLimb {
 struct Localm48;
 
@@ -2234,7 +2234,7 @@ unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 apObject, bool abTF, 
 }
 }   // namespace ns_bhkWorld_SetDismemberedLimb
 
-// @f4 0x141d710a0
+// @f4 0x141d710a0  bshavok/bhkWorld.cpp:2042
 namespace ns_bhkWorld_KillHavok {
 
 class NiIntegerExtraData : public NiExtraData {
@@ -2280,7 +2280,7 @@ bool bhkWorld::KillHavok(NiAVObject* apObject, bool abForce)
 }
 }   // namespace ns_bhkWorld_KillHavok
 
-// @f4 0x141d710f0
+// @f4 0x141d710f0  bshavok/bhkWorld.cpp:2539
 namespace ns_bhkWorld_Activate {
 // Reference: saved FNV missileprojectile_o2_variant.cpp conditional traversal callback; own task0916 context/gate helper. Target flag8 and separate callback independently checked.
 struct Object;struct State {void* field0;void* field8;void* field10;unsigned flags;};extern State* BSXFlags_Find(Object*);
@@ -2290,7 +2290,7 @@ inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);ret
 bool bhkWorld_Activate(Object* apObject,bool abActivate,bool abRecurse,bool abForce){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=8;recData.value=abActivate;if(bhkWorld_pRecFunctionA_8)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_8);}return result;}
 }   // namespace ns_bhkWorld_Activate
 
-// @f4 0x141d71190
+// @f4 0x141d71190  bshavok/bhkWorld.cpp:2646
 namespace ns_bhkWorld_IsActive {
 class NiAVObject;
 extern unsigned char bhkWorld_pRecFunctionA_7[];
@@ -2339,7 +2339,7 @@ done:
 }
 }   // namespace ns_bhkWorld_IsActive
 
-// @f4 0x141d71220
+// @f4 0x141d71220  bshavok/bhkWorld.cpp:2584
 namespace ns_bhkWorld_EnableCollision {
 // Reference: saved FNV missileprojectile_o2_variant.cpp conditional traversal callback; own tasks0916/0937 context/gate helpers. Target flag9 and separate callback independently checked.
 struct Object;struct State {void* field0;void* field8;void* field10;unsigned flags;};extern State* BSXFlags_Find(Object*);
@@ -2349,7 +2349,7 @@ inline unsigned IsEnabled(Object* object){State* state=BSXFlags_Find(object);ret
 bool bhkWorld_EnableCollision(Object* apObject,bool abEnable,bool abRecurse,bool abForce){bool result=false;if(apObject && (abForce || IsEnabled(apObject))){Context recData;result=true;recData.current=0;recData.recurse=abRecurse;recData.traversalFlags=9;recData.value=abEnable;if(bhkWorld_pRecFunctionA_9)bhkWorld_DoObjectRec(apObject,&recData,bhkWorld_pRecFunctionA_9);}return result;}
 }   // namespace ns_bhkWorld_EnableCollision
 
-// @f4 0x141d712c0
+// @f4 0x141d712c0  bshavok/bhkWorld.cpp:2142
 namespace ns_bhkWorld_Init {
 // Construction and teardown have no exception cleanup paths in this routine.
 class hkTaskQueue : public hkReferencedObject {
@@ -2720,7 +2720,7 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
 }
 }   // namespace ns_bhkWorld_Init
 
-// @f4 0x141d71b20
+// @f4 0x141d71b20  bshavok/bhkWorld.cpp:2344
 namespace ns_bhkWorld_DoObjects {
 
 class NiIntegerExtraData : public NiExtraData {
@@ -2763,7 +2763,7 @@ bool bhkWorld::DoObjects(NiAVObject* apObject, bhkWorldNS::ObjectRecData& arData
 }
 }   // namespace ns_bhkWorld_DoObjects
 
-// @f4 0x141d71b90
+// @f4 0x141d71b90  bshavok/bhkWorld.cpp:2366
 namespace ns_bhkWorld_DoObjectRec {
 extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(void* node);
 
@@ -2824,7 +2824,7 @@ void WalkTree(Node* apObject, WalkArg* arData, WalkCallback apFunc)
 }
 }   // namespace ns_bhkWorld_DoObjectRec
 
-// @f4 0x141d71de0
+// @f4 0x141d71de0  bshavok/bhkWorld.cpp:2451
 namespace ns_bhkWorld_RemoveObject {
 class bhkNPCollisionObject {
 public:
@@ -2891,7 +2891,7 @@ void bhkWorld_RemoveObject(bhkNPCollisionObject* apCollision)
 }
 }   // namespace ns_bhkWorld_RemoveObject
 
-// @f4 0x141d71e00
+// @f4 0x141d71e00  bshavok/bhkWorld.cpp:2465
 namespace ns_bhkWorld_NI2HKObject {
 // Sets bit 0x40 of the 16-bit flag word at +0x18 of the object.
 void bhkWorld_NI2HKObject(void *apCollision)
@@ -2900,7 +2900,7 @@ void bhkWorld_NI2HKObject(void *apCollision)
 }
 }   // namespace ns_bhkWorld_NI2HKObject
 
-// @f4 0x141d71e10
+// @f4 0x141d71e10  bshavok/bhkWorld.cpp:2475
 namespace ns_bhkWorld_EnableObject {
 // Does nothing (an empty override or callback).
 void bhkWorld_EnableObject()
@@ -2908,7 +2908,7 @@ void bhkWorld_EnableObject()
 }
 }   // namespace ns_bhkWorld_EnableObject
 
-// @f4 0x141d71e20
+// @f4 0x141d71e20  bshavok/bhkWorld.cpp:2485
 namespace ns_bhkWorld_DismemberedLimbObject {
 struct bhkNPCollisionObject {
     char unk00[0x18];
@@ -2931,7 +2931,7 @@ void bhkWorld_DismemberedLimbObject(bhkNPCollisionObject* apCollision, const Obj
 }
 }   // namespace ns_bhkWorld_DismemberedLimbObject
 
-// @f4 0x141d71e40
+// @f4 0x141d71e40  bshavok/bhkWorld.cpp:2495
 
 struct Ref {
     void* vtable;
@@ -2965,7 +2965,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     reinterpret_cast<void(__fastcall*)(Ref*, void*)>(vt2[0x28])(r2, p);
 }
 
-// @f4 0x141d71eb0
+// @f4 0x141d71eb0  bshavok/bhkWorld.cpp:2509
 namespace ns_bhkWorld_SetMotionOnObject {
 class bhkNPCollisionObject;
 // Argument block read by the forwarder; only the field at 0x10 is used here.
@@ -2985,7 +2985,7 @@ void bhkWorld_SetMotionOnObject(bhkNPCollisionObject* apCollision, ObjectRecData
 }
 }   // namespace ns_bhkWorld_SetMotionOnObject
 
-// @f4 0x141d71ec0
+// @f4 0x141d71ec0  bshavok/bhkWorld.cpp:2520
 namespace ns_bhkWorld_GroupObject {
 class bhkNPCollisionObject;
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
@@ -3008,7 +3008,7 @@ extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arData)
 }
 }   // namespace ns_bhkWorld_GroupObject
 
-// @f4 0x141d71f10
+// @f4 0x141d71f10  bshavok/bhkWorld.cpp:2674
 namespace ns_bhkWorld_QActiveObject {
 class bhkNPCollisionObject;
 bool bhkNPCollisionObject_IsActive(void* a, void* b);
@@ -3030,7 +3030,7 @@ void bhkWorld_QActiveObject(bhkNPCollisionObject* apCollision, ObjectRecData* ar
 }
 }   // namespace ns_bhkWorld_QActiveObject
 
-// @f4 0x141d71f40
+// @f4 0x141d71f40  bshavok/bhkWorld.cpp:2567
 namespace ns_bhkWorld_ActivateObject {
 extern "C" void* bhkNPCollisionObject_AccessWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBodyId(void* self, void* out);
@@ -3052,7 +3052,7 @@ extern "C" void bhkWorld_ActivateObject(void* self)
 }
 }   // namespace ns_bhkWorld_ActivateObject
 
-// @f4 0x141d71f90
+// @f4 0x141d71f90  bshavok/bhkWorld.cpp:2612
 namespace ns_bhkWorld_DoEnableCollision {
 struct bhkNPCollisionObject;
 
@@ -3092,7 +3092,7 @@ void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecDat
 }
 }   // namespace ns_bhkWorld_DoEnableCollision
 
-// @f4 0x141d71ff0
+// @f4 0x141d71ff0  bshavok/bhkWorld.cpp:2627
 namespace ns_bhkWorld_SaveSnapshot {
 struct bhkWorld;
 struct Localm158;
@@ -3142,7 +3142,7 @@ unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 }
 }   // namespace ns_bhkWorld_SaveSnapshot
 
-// @f4 0x141d72080
+// @f4 0x141d72080  bshavok/bhkWorld.cpp:1187
 // mov byte ptr [rip -> bhkWorld_bPickCountOverride], cl. // src: reasoned name
 
 extern "C" { extern unsigned char bhkWorld_bPickCountOverride; }
@@ -3152,7 +3152,7 @@ void bhkWorld_SetPickCountOverride(char v)
     bhkWorld_bPickCountOverride = v;
 }
 
-// @f4 0x141d722a0
+// @f4 0x141d722a0  bshavok/bhkWorld.cpp:2712
 namespace ns_bhkWorld_RegisterCharacterForNextUpdate {
 // src: PC_PDB_2019 0x141d722a0
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -3234,7 +3234,7 @@ bool bhkWorld::RegisterCharacterForNextUpdate(bhkCharacterController& arCon)
 }
 }   // namespace ns_bhkWorld_RegisterCharacterForNextUpdate
 
-// @f4 0x141d72370
+// @f4 0x141d72370  bshavok/bhkWorld.cpp:2734
 namespace ns_bhkWorld_UnregisterCharacterForNextUpdate {
 // src: PC_PDB_2019 0x141d72370
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -3316,7 +3316,7 @@ bool bhkWorld::UnregisterCharacterForNextUpdate(bhkCharacterController& arCon)
 }
 }   // namespace ns_bhkWorld_UnregisterCharacterForNextUpdate
 
-// @f4 0x141d72440
+// @f4 0x141d72440  bshavok/bhkWorld.cpp:2756
 namespace ns_bhkWorld_IsCharacterRegisteredForNextUpdate {
 // src: PC_PDB_2019 0x141d72440
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -3398,7 +3398,7 @@ bool bhkWorld::IsCharacterRegisteredForNextUpdate(bhkCharacterController& arCon)
 }
 }   // namespace ns_bhkWorld_IsCharacterRegisteredForNextUpdate
 
-// @f4 0x141d725e0
+// @f4 0x141d725e0  bshavok/bhkWorld.cpp:2810
 namespace ns_bhkWorld_RemovePhysicsSystem {
 // bhkWorld_RemovePhysicsSystem - bhkWorld::RemovePhysicsSystem (context only)
 
@@ -3440,7 +3440,7 @@ void bhkWorld::RemovePhysicsSystem(hknpPhysicsSystem* arPhysicsSystem) {
 }
 }   // namespace ns_bhkWorld_RemovePhysicsSystem
 
-// @f4 0x141d72680
+// @f4 0x141d72680  bshavok/bhkWorld.cpp:2815
 namespace ns_bhkWorld_CreatePhysicsSystemInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3547,7 +3547,7 @@ hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemD
 }
 }   // namespace ns_bhkWorld_CreatePhysicsSystemInstance
 
-// @f4 0x141d72860
+// @f4 0x141d72860  bshavok/bhkWorld.cpp:898
 namespace ns_bhkWorld_GetRandomWindActionFromPool {
 uint64_t BSRandom_UnsignedInt_uint(uint32_t, uint64_t, uint64_t, uint64_t);
 
@@ -3564,7 +3564,7 @@ uint64_t bhkWorld_GetRandomWindActionFromPool(uint64_t arg1, uint64_t arg2, uint
 }
 }   // namespace ns_bhkWorld_GetRandomWindActionFromPool
 
-// @f4 0x141d729e0
+// @f4 0x141d729e0  bshavok/bhkWorld.cpp:1399
 namespace ns_bhkWorld_SetGlobalWindActivated {
 class bhkWorld;
 extern "C" uint32_t bhkWorld_uiactionPoolSize;
@@ -3593,7 +3593,7 @@ extern "C" void bhkWorld_SetGlobalWindActivated(bhkWorld* self, bool bActivated)
 }
 }   // namespace ns_bhkWorld_SetGlobalWindActivated
 
-// @f4 0x141d72a30
+// @f4 0x141d72a30  bshavok/bhkWorld.cpp:1193
 namespace ns_bhkWorld_ScaleSolverInfo {
 
 // src: PC_PDB_2019, solver type and method; reasoned name for the step count
@@ -3721,7 +3721,7 @@ void bhkWorld::ScaleSolverInfo()
 }
 }   // namespace ns_bhkWorld_ScaleSolverInfo
 
-// @f4 0x141d72b30
+// @f4 0x141d72b30  bshavok/bhkWorld.cpp:1218
 namespace ns_bhkWorld_ResizeClothBuffer {
 struct bhkWorld;
 struct Result1;
@@ -3774,7 +3774,7 @@ void bhkWorld::ResizeClothBuffer()
 }
 }   // namespace ns_bhkWorld_ResizeClothBuffer
 
-// @f4 0x141d72be0
+// @f4 0x141d72be0  bshavok/bhkWorld.cpp:2313
 namespace ns_bhkPickData_Reset {
 struct bhkPickData;
 struct hknpCollisionQueryCollector;
@@ -3834,7 +3834,7 @@ void bhkPickData::Reset()
 }
 }   // namespace ns_bhkPickData_Reset
 
-// @f4 0x141d72c70
+// @f4 0x141d72c70  bshavok/bhkWorld.cpp:2220
 namespace ns_bhkPickData_GetBody {
 
 class hknpAutoReadAccess
@@ -3882,7 +3882,7 @@ const hknpBody* bhkPickData::GetBody() const
 }
 }   // namespace ns_bhkPickData_GetBody
 
-// @f4 0x141d72d10
+// @f4 0x141d72d10  bshavok/bhkWorld.cpp:2215
 namespace ns_bhkPickData_GetNiAVObject_bhkWorld {
 uint64_t bhkUtilFunctions_GetAVObjectFromBodyID(uint64_t, uint32_t, uint64_t, uint64_t);
 
@@ -3901,7 +3901,7 @@ uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64
 }
 }   // namespace ns_bhkPickData_GetNiAVObject_bhkWorld
 
-// @f4 0x141d72d40
+// @f4 0x141d72d40  bshavok/bhkWorld.cpp:2256
 namespace ns_bhkPickData_GetNiAVObject_hknpRayCastQueryResult {
 
 struct hknpBodyId
@@ -3998,7 +3998,7 @@ NiAVObject* bhkPickData::GetNiAVObject(const hknpRayCastQueryResult& arResult) c
 }
 }   // namespace ns_bhkPickData_GetNiAVObject_hknpRayCastQueryResult
 
-// @f4 0x141d72e40
+// @f4 0x141d72e40  bshavok/bhkWorld.cpp:2246
 namespace ns_bhkPickData_GetAllCollectorRayHitSize {
 class hknpCollisionQueryCollector {
 public:
@@ -4027,7 +4027,7 @@ void* bhkPickData::GetAllCollectorRayHitSize() const
 }
 }   // namespace ns_bhkPickData_GetAllCollectorRayHitSize
 
-// @f4 0x141d72e60
+// @f4 0x141d72e60  bshavok/bhkWorld.cpp:2298
 namespace ns_bhkPickData_GetAllCollectorRayHitAt {
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -4092,7 +4092,7 @@ bool bhkPickData::GetAllCollectorRayHitAt(unsigned int auiIdx, hknpRayCastQueryR
 }
 }   // namespace ns_bhkPickData_GetAllCollectorRayHitAt
 
-// @f4 0x141d72f60
+// @f4 0x141d72f60  bshavok/bhkWorld.cpp:2238
 namespace ns_bhkPickData_SortAllCollectorHits {
 void hknpAllHitsCollector_sortHits(void* target);
 
@@ -4113,7 +4113,7 @@ void bhkPickData::SortAllCollectorHits() const
 }
 }   // namespace ns_bhkPickData_SortAllCollectorHits
 
-// @f4 0x141d72f80
+// @f4 0x141d72f80  bshavok/bhkWorld.cpp:2307
 namespace ns_bhkPickData_AddAllCollectorRayHit {
 class hknpCollisionQueryCollector {
 public:
@@ -4142,7 +4142,7 @@ void bhkPickData::AddAllCollectorRayHit() const
 }
 }   // namespace ns_bhkPickData_AddAllCollectorRayHit
 
-// @f4 0x141d72fb0
+// @f4 0x141d72fb0  bshavok/bhkWorld.cpp:2228
 namespace ns_bhkPickData_SetHitFraction {
 float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 {
@@ -4152,7 +4152,7 @@ float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 }
 }   // namespace ns_bhkPickData_SetHitFraction
 
-// @f4 0x141d72fd0
+// @f4 0x141d72fd0  bshavok/bhkWorld.cpp:2269
 namespace ns_bhkPickData_HasHit {
 // bhkPickData_HasHit: whether the 32-bit value at +0xBC is not zero.
 // src: reasoned (name unknown)
@@ -4192,7 +4192,7 @@ bool bhkPickData::bhkPickData_HasHit()
 }
 }   // namespace ns_bhkPickData_HasHit
 
-// @f4 0x141d72ff0
+// @f4 0x141d72ff0  bshavok/bhkWorld.cpp:2274
 namespace ns_bhkPickData_GetHitFraction_bhkWorld {
 extern "C" __m128 hkMath_hkSse_floatTwo;
 
@@ -4222,7 +4222,7 @@ extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(const bhkPickData* object)
 }
 }   // namespace ns_bhkPickData_GetHitFraction_bhkWorld
 
-// @f4 0x141d73040
+// @f4 0x141d73040  bshavok/bhkWorld.cpp:2278
 namespace ns_bhkPickData_GetHitFraction_hknpRayCastQueryResult {
 extern "C" __m128 hkMath_hkSse_floatTwo;
 
@@ -4257,7 +4257,7 @@ __m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(const bhkPickData* obje
 }
 }   // namespace ns_bhkPickData_GetHitFraction_hknpRayCastQueryResult
 
-// @f4 0x141d73090
+// @f4 0x141d73090  bshavok/bhkWorld.cpp:2282
 namespace ns_bhkPickData_IsHitTriggerVolume {
 struct Block64
 {
@@ -4372,7 +4372,7 @@ bool bhkPickData::IsHitTriggerVolume(const hknpRayCastQueryResult& arResult) con
 }
 }   // namespace ns_bhkPickData_IsHitTriggerVolume
 
-// @f4 0x141d73120
+// @f4 0x141d73120  bshavok/bhkWorld.cpp:2290
 namespace ns_bhkPickData_IsMotionDynamic {
 struct hknpRayCastQueryResult {
     char pad00[0x40];
@@ -4421,7 +4421,7 @@ bool bhkPickData::IsMotionDynamic(hknpRayCastQueryResult const& arResult) const
 }
 }   // namespace ns_bhkPickData_IsMotionDynamic
 
-// @f4 0x141d73190
+// @f4 0x141d73190  bshavok/bhkWorld.cpp:183
 namespace ns_onBodyBufferFullSignal {
 // The record the query runs against.  src: reasoned name
 struct QueryRecord
@@ -4441,7 +4441,7 @@ void onBodyBufferFullSignal(void* aUnused, QueryRecord* aRecord)
 }
 }   // namespace ns_onBodyBufferFullSignal
 
-// @f4 0x141d731c0
+// @f4 0x141d731c0  bshavok/bhkWorld.cpp:192
 namespace ns_onMotionBufferFullSignal {
 struct Arg1;
 struct Local10;
@@ -4466,7 +4466,7 @@ void onMotionBufferFullSignal(void*, Arg1* apArg1)
 }
 }   // namespace ns_onMotionBufferFullSignal
 
-// @f4 0x141d731f0
+// @f4 0x141d731f0  bshavok/bhkWorld.cpp:201
 namespace ns_onConstarintBufferFullSignal {
 struct Arg1;
 struct Local10;
@@ -4491,7 +4491,7 @@ void onConstarintBufferFullSignal(void*, Arg1* apArg1)
 }
 }   // namespace ns_onConstarintBufferFullSignal
 
-// @f4 0x141d73220
+// @f4 0x141d73220  bshavok/bhkWorld.cpp:210
 namespace ns_onBreakableConstraintForceExceeded {
 struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpConstraintIdDiscriminant> ConstraintHandle;
@@ -4504,7 +4504,7 @@ void onBreakableConstraintForceExceeded(hknpWorld** arInput, const ConstraintEnt
 }
 }   // namespace ns_onBreakableConstraintForceExceeded
 
-// @f4 0x141d73240
+// @f4 0x141d73240  bshavok/bhkWorld.cpp:469
 namespace ns_ProcessTaskScheduleFn {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bhkTaskSchedule_Process();
@@ -4516,7 +4516,7 @@ void ProcessTaskScheduleFn(void)
 }
 }   // namespace ns_ProcessTaskScheduleFn
 
-// @f4 0x141d73250
+// @f4 0x141d73250  bshavok/bhkWorld.cpp:540
 namespace ns_BSClothJobs_KillSDM {
 // src: PC_PDB_2019 0x141d73250
 // void BSClothJobs::KillSDM()
@@ -4561,7 +4561,7 @@ void BSClothJobs::KillSDM()
 }
 }   // namespace ns_BSClothJobs_KillSDM
 
-// @f4 0x141d739d0
+// @f4 0x141d739d0  bshavok/bhkWorld.cpp:955
 namespace ns_bhkSystemFree {
 class MemoryManager;
 
@@ -4580,7 +4580,7 @@ void bhkSystemFree(void* p)
 }
 }   // namespace ns_bhkSystemFree
 
-// @f4 0x141d73f30
+// @f4 0x141d73f30  bshavok/bhkWorld.cpp:2051
 namespace ns_bhkWorld_lambda_d08994a9_operator_call {
 struct RefCounted {
     void** vtable;
@@ -4619,7 +4619,7 @@ extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* 
 }
 }   // namespace ns_bhkWorld_lambda_d08994a9_operator_call
 
-// @f4 0x141d73f90
+// @f4 0x141d73f90  bshavok/bhkWorld.cpp:2054
 namespace ns_bhkWorld_lambda_d08994a9_helper_func_cdecl {
 struct NiAVObject;
 
@@ -4693,7 +4693,7 @@ extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* apObj
 }
 }   // namespace ns_bhkWorld_lambda_d08994a9_helper_func_cdecl
 
-// @f4 0x141d74010
+// @f4 0x141d74010  bshavok/bhkWorld.cpp:2855
 namespace ns_bhkWorld_lambda_6efd7864_operator_call {
 struct hknpBodyId
 {
@@ -4763,7 +4763,7 @@ int ActivateBody::bhkWorld_lambda_6efd7864_operator_call(hknpBodyId aBodyId) con
 }
 }   // namespace ns_bhkWorld_lambda_6efd7864_operator_call
 
-// @f4 0x141d740b0
+// @f4 0x141d740b0  bshavok/bhkWorld.cpp:2980
 namespace ns_DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_executeCommand {
 class hknpWorld;
 
@@ -4836,7 +4836,7 @@ void DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand::executeCommand(hknpWor
 }
 }   // namespace ns_DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_executeCommand
 
-// @f4 0x141d746e0
+// @f4 0x141d746e0  bshavok/bhkWorld.cpp:3104
 namespace ns_bhkWorld_lambda_dfcf8f7c_operator_call {
 
 // BSReadWriteLock::LockWrite (named after its bound neighbours TryLockWrite/UnlockWrite).
@@ -4850,7 +4850,7 @@ uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* apWorld)
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_operator_call
 
-// @f4 0x141d74700
+// @f4 0x141d74700  bshavok/bhkWorld.cpp:3104
 namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl {
 
 struct hknpBSWorld
@@ -4867,7 +4867,7 @@ int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apWorld)
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl
 
-// @f4 0x141d74730
+// @f4 0x141d74730  bshavok/bhkWorld.cpp:3152
 namespace ns_bhkWorld_lambda_7f50d2d3_operator_call {
 
 union ReferenceWord
@@ -4937,7 +4937,7 @@ int WorldUnlocker::bhkWorld_lambda_7f50d2d3_operator_call(LockedWorld* apWorld)
 }
 }   // namespace ns_bhkWorld_lambda_7f50d2d3_operator_call
 
-// @f4 0x141d74790
+// @f4 0x141d74790  bshavok/bhkWorld.cpp:3152
 namespace ns_bhkWorld_lambda_7f50d2d3_helper_func_cdecl {
 
 class hkReferencedObject
@@ -4991,7 +4991,7 @@ int hknpBSWorld::bhkWorld_lambda_7f50d2d3_helper_func_cdecl() throw()
 }
 }   // namespace ns_bhkWorld_lambda_7f50d2d3_helper_func_cdecl
 
-// @f4 0x141d74a00
+// @f4 0x141d74a00  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5004,7 +5004,7 @@ uint32_t BSCRC32_CRC_hknpBSWorld_bhkWorld(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x141d74a20
+// @f4 0x141d74a20  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_hknpBSWorld_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -5016,7 +5016,7 @@ uint32_t BSCRC32_CRC_hknpBSWorld_BSIntToType(uint64_t* aData, uint32_t aInitialV
 }
 }   // namespace ns_BSCRC32_CRC_hknpBSWorld_BSIntToType
 
-// @f4 0x141d74a40
+// @f4 0x141d74a40  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -5032,7 +5032,7 @@ int32_t Find_bhkIWorldStepListener(BSTPointerArray* array, void* const* key, uin
     return index;
 }
 
-// @f4 0x141d74a90
+// @f4 0x141d74a90  bscore/bstarrayalg.h:220
 namespace ns_Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener {
 // A qword array with its element count. The element data pointer is at offset 0
 // and the count at offset 0x10; the layout follows from the search's accesses.
@@ -5056,7 +5056,7 @@ int Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener(Qword
 }
 }   // namespace ns_Find_bhkIWorldStepListener_BSTArrayHeapAllocator_bhkIWorldStepListener
 
-// @f4 0x141d74ae0
+// @f4 0x141d74ae0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_6efd7864 {
 void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(void* self, void** value);
 
@@ -5067,7 +5067,7 @@ void BSTSetBase_ForEach_hknpBodyId(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_6efd7864
 
-// @f4 0x141d74b00
+// @f4 0x141d74b00  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_7f50d2d3 {
 void BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3(void* self, void** value);
 
@@ -5078,7 +5078,7 @@ void BSTSetBase_ForEach_hknpBSWorld(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_7f50d2d3
 
-// @f4 0x141d74b20
+// @f4 0x141d74b20  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_dfcf8f7c {
 extern "C" void BSReadWriteLock_LockForWrite(void* sub);
 struct Entry {
@@ -5139,7 +5139,7 @@ void TraverseEntries(Table* table) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_dfcf8f7c
 
-// @f4 0x141d74bc0
+// @f4 0x141d74bc0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6efd7864 {
 struct hknpBodyId { int m_value; };
 struct ScatterEntry { hknpBodyId value; int reserved; uint64_t key; };
@@ -5210,7 +5210,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_6efd7864(const ScatterTable* table, 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6efd7864
 
-// @f4 0x141d74cd0
+// @f4 0x141d74cd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3 {
 // src: PC_PDB_2019 0x141d74cd0
 
@@ -5483,7 +5483,7 @@ void SetTable::BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3() const
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3
 
-// @f4 0x141d74da0
+// @f4 0x141d74da0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -5600,7 +5600,7 @@ void WorldSet::BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c<LockWorldsDfcf8f7
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c
 
-// @f4 0x141d74e40
+// @f4 0x141d74e40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkCharProxyController {
 struct PoolAllocator;
 
@@ -5640,7 +5640,7 @@ void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_bhkCharProxyController
 
-// @f4 0x141d74f00
+// @f4 0x141d74f00  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkCharRigidBodyController {
 struct PoolAllocator;
 
@@ -5680,7 +5680,7 @@ void BSTScatterTableBase_KillTable_bhkCharRigidBodyController(PoolOwner* owner, 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_bhkCharRigidBodyController
 
-// @f4 0x141d74fc0
+// @f4 0x141d74fc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hknpBSWorld {
 struct Entry {
     void* field_00;
@@ -5734,7 +5734,7 @@ void BSTScatterTableBase_KillTable_hknpBSWorld(EntryTable* table, void (*aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_hknpBSWorld
 
-// @f4 0x141d75080
+// @f4 0x141d75080  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld {
 struct ScatterEntry {
     uint64_t key;
@@ -5800,7 +5800,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_hknpBSWorld
 
-// @f4 0x141d751d0
+// @f4 0x141d751d0  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
 
@@ -5837,7 +5837,7 @@ bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyVal
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x141d75270
+// @f4 0x141d75270  bshavok/bhkWorld.cpp:482
 namespace ns_StepHelper_lambda_6bb8fd84 {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -5944,7 +5944,7 @@ void StepHelper_lambda_6bb8fd84(Queue* arGraph, Pool* apJobList, uint32_t aTotal
 }
 }   // namespace ns_StepHelper_lambda_6bb8fd84
 
-// @f4 0x141d75410
+// @f4 0x141d75410  bshavok/bhkWorld.cpp:482
 namespace ns_StepHelper_lambda_9506c988 {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -6051,7 +6051,7 @@ void StepHelper_lambda_9506c988(Queue* arGraph, Pool* apJobList, uint32_t aTotal
 }
 }   // namespace ns_StepHelper_lambda_9506c988
 
-// @f4 0x141d755b0
+// @f4 0x141d755b0  bshavok/bhkWorld.cpp:482
 namespace ns_StepHelper_lambda_a931b903 {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -6158,7 +6158,7 @@ void StepHelper_lambda_a931b903(Queue* arGraph, Pool* apJobList, uint32_t aTotal
 }
 }   // namespace ns_StepHelper_lambda_a931b903
 
-// @f4 0x141d75750
+// @f4 0x141d75750  bshavok/bhkWorld.cpp:482
 namespace ns_StepHelper_lambda_b42a698c {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -6265,7 +6265,7 @@ void StepHelper_lambda_b42a698c(Queue* arGraph, Pool* apJobList, uint32_t aTotal
 }
 }   // namespace ns_StepHelper_lambda_b42a698c
 
-// @f4 0x141d75c90
+// @f4 0x141d75c90  bshavok/bhkWorld.cpp:482
 namespace ns_StepHelper_lambda_eb280a05 {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
@@ -6372,7 +6372,7 @@ void StepHelper_lambda_eb280a05(Queue* arGraph, Pool* apJobList, uint32_t aTotal
 }
 }   // namespace ns_StepHelper_lambda_eb280a05
 
-// @f4 0x141d75e30
+// @f4 0x141d75e30  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9 {
 struct NiAVObject;
 struct SceneNode;
@@ -6490,7 +6490,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9
 
-// @f4 0x141d75f20
+// @f4 0x141d75f20  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16 {
 struct NiAVObject;
 struct Context;
@@ -6541,7 +6541,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* apAVObject
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16
 
-// @f4 0x141d76020
+// @f4 0x141d76020  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -6555,7 +6555,7 @@ extern "C" void hkAlignedAllocate_BSTLocklessQueue_PtrMultiProdCons(uint32_t ali
 }
 }   // namespace ns_hkAlignedAllocate
 
-// @f4 0x141d76060
+// @f4 0x141d76060  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -6572,7 +6572,7 @@ void hkAlignedDeallocate_BSTLocklessQueue_PtrMultiProdCons(void* ptr) {
 }
 }   // namespace ns_hkAlignedDeallocate
 
-// @f4 0x141d76110
+// @f4 0x141d76110  Havok/common/base/types/hkSignalSlots.hxx:77
 namespace ns_hkSignal2_subscribe_hknpBodyManager {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -6641,7 +6641,7 @@ SignalSlot* BodyManagerSignal::hkSignal2_subscribe_hknpBodyManager(BodyManagerCa
 }
 }   // namespace ns_hkSignal2_subscribe_hknpBodyManager
 
-// @f4 0x141d76190
+// @f4 0x141d76190  Havok/common/base/types/hkSignalSlots.hxx:77
 namespace ns_hkSignal2_subscribe_hknpConstraintManager {
 // src: PDB 1.10.155 - hkSignal2<hknpWorld*,hknpConstraintManager*>::subscribe<void (*)(hknpWorld*,hknpConstraintManager*)>
 
@@ -6681,7 +6681,7 @@ void* hkSignal2_subscribe_hknpConstraintManager(Signal* signal, const void* meth
 }
 }   // namespace ns_hkSignal2_subscribe_hknpConstraintManager
 
-// @f4 0x141d76210
+// @f4 0x141d76210  Havok/common/base/types/hkSignalSlots.hxx:77
 namespace ns_hkSignal2_subscribe_hknpMotionManager {
 // src: PDB 1.10.155 - hkSignal2<hknpWorld*,hknpMotionManager*>::subscribe<void (*)(hknpWorld*,hknpMotionManager*)>
 
@@ -6721,7 +6721,7 @@ void* hkSignal2_subscribe_hknpMotionManager(Signal* signal, const void* method)
 }
 }   // namespace ns_hkSignal2_subscribe_hknpMotionManager
 
-// @f4 0x141d76290
+// @f4 0x141d76290  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_bhkTrapListener {
 // hkSignal2_subscribe_bhkTrapListener: subscribes a member function of a bhkTrapListener to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -6838,7 +6838,7 @@ typedef void (bhkTrapListener::*SlotMethod)(hknpWorld*, hknpBodyId);
 template SignalType::Slot* SignalType::hkSignal2_subscribe_bhkTrapListener<bhkTrapListener, SlotMethod>(bhkTrapListener* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_bhkTrapListener
 
-// @f4 0x141d76320
+// @f4 0x141d76320  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpSolverData_hknpBSWorld {
 // hkSignal2_subscribe_hknpSolverData_hknpBSWorld: subscribes a member function of a hknpBSWorld to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -6956,7 +6956,7 @@ typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, hknpSolverData*);
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpSolverData_hknpBSWorld<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpSolverData_hknpBSWorld
 
-// @f4 0x141d763b0
+// @f4 0x141d763b0  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal3_subscribe_hknpConstraintCinfo {
 // hkSignal3_subscribe_hknpConstraintCinfo: subscribes a member function of a hknpBSWorld to a Havok three-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -7076,7 +7076,7 @@ typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, const hknpConstraintCinfo*, 
 template SignalType::Slot* SignalType::hkSignal3_subscribe_hknpConstraintCinfo<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal3_subscribe_hknpConstraintCinfo
 
-// @f4 0x141d76440
+// @f4 0x141d76440  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hkHandle_hknpBSWorld {
 // src: PDB 1.10.155 - hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::subscribe<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld *, hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>)>
 // Registers: rcx = signal, rdx = observer, r8 = method, r9 = debug name (unused).
@@ -7134,7 +7134,7 @@ void* hkSignal2_subscribe_hkHandle_hknpBSWorld(Signal* signal, void* object, con
 }
 }   // namespace ns_hkSignal2_subscribe_hkHandle_hknpBSWorld
 
-// @f4 0x141d764d0
+// @f4 0x141d764d0  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpBodyId_hknpBSWorld {
 // hkSignal2_subscribe_hknpBodyId_hknpBSWorld: subscribes a member function of a hknpBSWorld to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -7251,7 +7251,7 @@ typedef void (hknpBSWorld::*SlotMethod)(hknpWorld*, hknpBodyId);
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpBodyId_hknpBSWorld<hknpBSWorld, SlotMethod>(hknpBSWorld* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpBodyId_hknpBSWorld
 
-// @f4 0x141d76560
+// @f4 0x141d76560  bscore/bsautolock.h:104
 namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld {
 extern void BSReadWriteLock_LockForRead(void* object);
 
@@ -7265,7 +7265,7 @@ void** InitializeRetainedObjectPointer(void** destination, void* apLock)
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_ctor_bhkWorld
 
-// @f4 0x141d76590
+// @f4 0x141d76590  bscore/BSTArray.inl:43
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -7287,7 +7287,7 @@ RecordArray* BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_ctor(RecordAr
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141d765b0
+// @f4 0x141d765b0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7301,7 +7301,7 @@ void* BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_ctor(void* array
     return array;
 }
 
-// @f4 0x141d765d0
+// @f4 0x141d765d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -7317,7 +7317,7 @@ void* BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141d765f0
+// @f4 0x141d765f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_hknpBSScaleConvexShapeCommand {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -7333,7 +7333,7 @@ void* BSTArray_ctor_hknpBSScaleConvexShapeCommand(void* array)
 }
 }   // namespace ns_BSTArray_ctor_hknpBSScaleConvexShapeCommand
 
-// @f4 0x141d76610
+// @f4 0x141d76610  bscore/BSTArray.inl:43
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7347,7 +7347,7 @@ void* BSTArray_ctor_hknpSetBodyMassCommand(void* array)
     return array;
 }
 
-// @f4 0x141d76630
+// @f4 0x141d76630  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_hknpSetBodyPositionCommand {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -7363,7 +7363,7 @@ void* BSTArray_ctor_hknpSetBodyPositionCommand(void* array)
 }
 }   // namespace ns_BSTArray_ctor_hknpSetBodyPositionCommand
 
-// @f4 0x141d76650
+// @f4 0x141d76650  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_hknpSetBodyTransformCommand {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -7379,7 +7379,7 @@ void* BSTArray_ctor_hknpSetBodyTransformCommand(void* array)
 }
 }   // namespace ns_BSTArray_ctor_hknpSetBodyTransformCommand
 
-// @f4 0x141d76670
+// @f4 0x141d76670  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_hknpSetBodyVelocityCommand {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -7395,7 +7395,7 @@ void* BSTArray_ctor_hknpSetBodyVelocityCommand(void* array)
 }
 }   // namespace ns_BSTArray_ctor_hknpSetBodyVelocityCommand
 
-// @f4 0x141d76690
+// @f4 0x141d76690  bscore/BSTArray.inl:43
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7409,7 +7409,7 @@ void* BSTArray_ctor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(void* arra
     return array;
 }
 
-// @f4 0x141d766b0
+// @f4 0x141d766b0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -7423,7 +7423,7 @@ void* BSTArray_ctor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(void* 
     return array;
 }
 
-// @f4 0x141d766d0
+// @f4 0x141d766d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ThreadLocalCommands {
 // A heap-allocated BSTArray: allocator block, then the element count.
 struct HeapArrayHeader {
@@ -7443,7 +7443,7 @@ HeapArrayHeader* HeapArrayHeader_Construct(HeapArrayHeader* array)
 }
 }   // namespace ns_BSTArray_ctor_ThreadLocalCommands
 
-// @f4 0x141d766f0
+// @f4 0x141d766f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_NiPointer_bhkNPCollisionObject {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -7459,7 +7459,7 @@ void* BSTArray_ctor_NiPointer_bhkNPCollisionObject(void* array)
 }
 }   // namespace ns_BSTArray_ctor_NiPointer_bhkNPCollisionObject
 
-// @f4 0x141d76710
+// @f4 0x141d76710  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_hkRefPtr {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -7510,7 +7510,7 @@ HavokReferenceRecord::HavokReferenceRecord(const HavokReferenceRecord& other)
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_ctor_bhkWorld
 
-// @f4 0x141d76c20
+// @f4 0x141d76c20  bshavok/bhkWorld.cpp:2994
 namespace ns_DeferredPhysicsWorld_Command_ctor_hknpBSWorld {
 class hknpBSWorld;
 
@@ -7558,7 +7558,7 @@ Command<hknpBSScaleConvexShapeCommand>::Command(
 } // namespace DeferredPhysicsWorld
 }   // namespace ns_DeferredPhysicsWorld_Command_ctor_hknpBSWorld
 
-// @f4 0x141d76c90
+// @f4 0x141d76c90  bshavok/bhkWorld.cpp:2994
 namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor {
 struct hknpSetBodyMassCommand;
 struct Object;
@@ -7618,7 +7618,7 @@ VectorRecord& VectorRecord::DeferredPhysicsWorld_Command_hknpSetBodyPositionComm
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_bhkWorld
 
-// @f4 0x141d76ce0
+// @f4 0x141d76ce0  bshavok/bhkWorld.cpp:2994
 uint64_t DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_hknpBSWorld(uint64_t self, uint64_t arNPCommand, uint64_t apPhysicsWorld)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arNPCommand);
@@ -7670,7 +7670,7 @@ Base* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_bhkWorld(Bas
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_bhkWorld
 
-// @f4 0x141d76d60
+// @f4 0x141d76d60  bshavok/bhkWorld.cpp:2994
 namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld {
 // src: reasoned name. Copies a fixed-size header block and stores a trailing id.
 struct hknpSetBodyTransformCommand
@@ -7735,7 +7735,7 @@ DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_bhkWorld_Data* Defe
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_bhkWorld
 
-// @f4 0x141d76dd0
+// @f4 0x141d76dd0  bshavok/bhkWorld.cpp:2994
 namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld {
 // src: reasoned name. Copies a short header block and stores a trailing id.
 struct Data
@@ -7762,7 +7762,7 @@ Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(D
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld
 
-// @f4 0x141d76e00
+// @f4 0x141d76e00  Havok/common/base/types/hkSignalSlots.hxx:39
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor {
 // src: PC_PDB_2019 0x141d76e00 (declaration types; members are read and written at byte offsets)
 
@@ -7781,7 +7781,7 @@ uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t*
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor
 
-// @f4 0x141d76e40
+// @f4 0x141d76e40  Havok/common/base/types/hkSignalSlots.hxx:39
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor {
 // src: PC_PDB_2019 0x141d76e40 (declaration types; members are read and written at byte offsets)
 
@@ -7800,7 +7800,7 @@ uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(ui
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor
 
-// @f4 0x141d76e80
+// @f4 0x141d76e80  Havok/common/base/types/hkSignalSlots.hxx:39
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_ctor {
 class hknpWorld;
 class hknpMotionManager;
@@ -7851,7 +7851,7 @@ hkSignal2<hknpWorld*, hknpMotionManager*>::GlobalSlot<void (*)(hknpWorld*, hknpM
     : hkSlot(signal), function(callback) {}
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_ctor
 
-// @f4 0x141d76ec0
+// @f4 0x141d76ec0  Havok/common/base/types/hkSignalSlots.hxx:55
 namespace ns_hkSignal2_MemberSlot_ctor_bhkTrapListener {
 // src: RTTI (??_7hkSlot@@6B@ at hkSlot_vftable, and the MemberSlot vtable at hkSignal2_MemberSlot_vftable_bhkTrapListener: MemberSlot of bhkTrapListener).
 extern const void* const hkSlot_vftable;
@@ -7903,7 +7903,7 @@ LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_bhkTrapListener(Havo
 }
 }   // namespace ns_hkSignal2_MemberSlot_ctor_bhkTrapListener
 
-// @f4 0x141d76f00
+// @f4 0x141d76f00  Havok/common/base/types/hkSignalSlots.hxx:55
 namespace ns_hkSignal2_MemberSlot_ctor_hknpSolverData {
 // src: RTTI (??_7hkSlot@@6B@ at hkSlot_vftable, and the MemberSlot vtable at hkSignal2_MemberSlot_vftable_hknpSolverData: MemberSlot of hknpBSWorld).
 extern const void* const hkSlot_vftable;
@@ -7959,7 +7959,7 @@ LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpSolverData(Havok
 }
 }   // namespace ns_hkSignal2_MemberSlot_ctor_hknpSolverData
 
-// @f4 0x141d76f40
+// @f4 0x141d76f40  Havok/common/base/types/hkSignalSlots.hxx:55
 namespace ns_hkSignal3_MemberSlot_ctor {
 // src: RTTI (??_7hkSlot@@6B@ at hkSlot_vftable, and the MemberSlot vtable at hkSignal3_MemberSlot_vftable_hknpConstraintCinfo: MemberSlot of hknpBSWorld).
 extern const void* const hkSlot_vftable;
@@ -8015,7 +8015,7 @@ LocalMemberSlot* LocalMemberSlot::hkSignal3_MemberSlot_ctor(HavokSignalHead* _sl
 }
 }   // namespace ns_hkSignal3_MemberSlot_ctor
 
-// @f4 0x141d76f80
+// @f4 0x141d76f80  Havok/common/base/types/hkSignalSlots.hxx:55
 namespace ns_hkSignal2_MemberSlot_ctor_hkHandle {
 // src: RTTI (??_7hkSlot@@6B@ at hkSlot_vftable, and the MemberSlot vtable at hkSignal2_MemberSlot_vftable_hknpWorld_hkHandle_uint_2_hknpConstraintIdDiscriminant_hknpBSWorld: MemberSlot of hknpBSWorld).
 extern const void* const hkSlot_vftable;
@@ -8071,7 +8071,7 @@ LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hkHandle(HavokSignal
 }
 }   // namespace ns_hkSignal2_MemberSlot_ctor_hkHandle
 
-// @f4 0x141d76fc0
+// @f4 0x141d76fc0  Havok/common/base/types/hkSignalSlots.hxx:55
 namespace ns_hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld {
 // src: RTTI (??_7hkSlot@@6B@ at hkSlot_vftable, and the MemberSlot vtable at hkSignal2_MemberSlot_vftable_hknpBodyId_hknpBSWorld: MemberSlot of hknpBSWorld).
 extern const void* const hkSlot_vftable;
@@ -8127,7 +8127,7 @@ LocalMemberSlot* LocalMemberSlot::hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWor
 }
 }   // namespace ns_hkSignal2_MemberSlot_ctor_hknpBodyId_hknpBSWorld
 
-// @f4 0x141d77000
+// @f4 0x141d77000  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x8000];
@@ -8153,7 +8153,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096
     return this;
 }
 
-// @f4 0x141d771a0
+// @f4 0x141d771a0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:33
 namespace ns_hkMultiMap_ctor_uint {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -8364,7 +8364,7 @@ public:
 bhkCharRigidBodyManager::bhkCharRigidBodyManager() {}
 }   // namespace ns_bhkCharRigidBodyManager_ctor
 
-// @f4 0x141d77490
+// @f4 0x141d77490  bshavok/bhkWorld.cpp:295
 namespace ns_bhkTaskSchedule_ctor {
 // src: PC_PDB_2019 (BSTAtomicValue)
 template <typename T>
@@ -8469,7 +8469,7 @@ bhkTaskSchedule::bhkTaskSchedule(hkTaskGraph& arGraph)
 }
 }   // namespace ns_bhkTaskSchedule_ctor
 
-// @f4 0x141d77630
+// @f4 0x141d77630  bshavok/bhkWorld.h:134
 namespace ns_hclBSWorld_ctor {
 
 class BSReadWriteLock
@@ -8511,7 +8511,7 @@ hclBSWorld::hclBSWorld(const Options& options) throw()
 }
 }   // namespace ns_hclBSWorld_ctor
 
-// @f4 0x141d77780
+// @f4 0x141d77780  bshavok/bhkWorld.h:161
 namespace ns_hknpBSWorld_ctor {
 extern uint32_t BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy;
 
@@ -8573,7 +8573,7 @@ hknpBSWorld::hknpBSWorld(const hknpWorldCinfo& arInfo) : hknpWorld(arInfo) {
 }
 }   // namespace ns_hknpBSWorld_ctor
 
-// @f4 0x141d77900
+// @f4 0x141d77900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_dtor {
 struct BhkCharProxyController;  // bhkCharProxyController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -8598,7 +8598,7 @@ void BhkCharProxyControllerPtrArray::BSTArray_bhkCharProxyController_BSTArrayHea
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d77940
+// @f4 0x141d77940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_dtor {
 struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -8623,7 +8623,7 @@ void BhkCharRigidBodyControllerPtrArray::BSTArray_bhkCharRigidBodyController_BST
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d77980
+// @f4 0x141d77980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_dtor {
 struct BhkIWorldStepListener;  // bhkIWorldStepListener
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -8648,7 +8648,7 @@ void BhkIWorldStepListenerPtrArray::BSTArray_bhkIWorldStepListener_BSTArrayHeapA
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d779c0
+// @f4 0x141d779c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpBSScaleConvexShapeCommand {
 void BSTArray_Clear_hknpBSScaleConvexShapeCommand(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -8662,7 +8662,7 @@ void BSTArray_dtor_hknpBSScaleConvexShapeCommand(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_hknpBSScaleConvexShapeCommand
 
-// @f4 0x141d779f0
+// @f4 0x141d779f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyMassCommand {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8680,7 +8680,7 @@ void BSTArray_dtor_hknpSetBodyMassCommand(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_hknpSetBodyMassCommand
 
-// @f4 0x141d77a30
+// @f4 0x141d77a30  bscore/BSTArray.inl:155
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
@@ -8696,7 +8696,7 @@ void BSTArray_dtor_hknpSetBodyPositionCommand(void* array) {
     BSTAlignedHeapArrayAllocatorBase_dtor(array);
 }
 
-// @f4 0x141d77a70
+// @f4 0x141d77a70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyTransformCommand {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8714,7 +8714,7 @@ void BSTArray_dtor_hknpSetBodyTransformCommand(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_hknpSetBodyTransformCommand
 
-// @f4 0x141d77ab0
+// @f4 0x141d77ab0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hknpSetBodyVelocityCommand {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8732,7 +8732,7 @@ void BSTArray_dtor_hknpSetBodyVelocityCommand(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_hknpSetBodyVelocityCommand
 
-// @f4 0x141d77af0
+// @f4 0x141d77af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AddConstraintImmediateCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8750,7 +8750,7 @@ void BSTArray_dtor_AddConstraintImmediateCmd(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_AddConstraintImmediateCmd
 
-// @f4 0x141d77b30
+// @f4 0x141d77b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AddDynamicBodyContactCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8768,7 +8768,7 @@ void BSTArray_dtor_AddDynamicBodyContactCmd(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_AddDynamicBodyContactCmd
 
-// @f4 0x141d77b70
+// @f4 0x141d77b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_DeferredHkObjectInteractionsCmd {
 void BSTArray_Clear_DeferredHkObjectInteractionsCmd(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -8782,7 +8782,7 @@ void BSTArray_dtor_DeferredHkObjectInteractionsCmd(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141d77ba0
+// @f4 0x141d77ba0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8800,7 +8800,7 @@ void BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_bhkCharProxyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141d77be0
+// @f4 0x141d77be0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8818,7 +8818,7 @@ void BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array)
 }
 }   // namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141d77c20
+// @f4 0x141d77c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_SetCharRBLinVelCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8836,7 +8836,7 @@ void BSTArray_dtor_SetCharRBLinVelCmd(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_SetCharRBLinVelCmd
 
-// @f4 0x141d77c60
+// @f4 0x141d77c60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds {
 struct ArrayElement60 { uint8_t bytes[0x60]; };
 struct ArrayHeader { ArrayElement60* data; uint32_t capacity; uint32_t pad0; uint32_t size; uint32_t pad1; };
@@ -8860,7 +8860,7 @@ void BSTArray_dtor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(ArrayHeader
 }
 }   // namespace ns_BSTArray_dtor_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds
 
-// @f4 0x141d77cd0
+// @f4 0x141d77cd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds {
 void bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(uint64_t);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(uint64_t);
@@ -8892,7 +8892,7 @@ void BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(int64_t
 }
 }   // namespace ns_BSTArray_dtor_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds
 
-// @f4 0x141d77d40
+// @f4 0x141d77d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ThreadLocalCommands {
 extern void DeferredPhysicsWorld_ThreadLocalCommands_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -8919,7 +8919,7 @@ void BSTArray_dtor_ThreadLocalCommands(BSTArrayHeapAllocator* self)
 }
 }   // namespace ns_BSTArray_dtor_ThreadLocalCommands
 
-// @f4 0x141d77db0
+// @f4 0x141d77db0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_TriggerVolumeEventCmd {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -8937,7 +8937,7 @@ void BSTArray_dtor_TriggerVolumeEventCmd(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_TriggerVolumeEventCmd
 
-// @f4 0x141d77df0
+// @f4 0x141d77df0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_NiPointer_bhkNPCollisionObject {
 struct Array
 {
@@ -8962,7 +8962,7 @@ void BSTArray_dtor_NiPointer_bhkNPCollisionObject(Array* apThis)
 }
 }   // namespace ns_BSTArray_dtor_NiPointer_bhkNPCollisionObject
 
-// @f4 0x141d77e30
+// @f4 0x141d77e30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_hkRefPtr {
 void BSTArray_Clear_hkRefPtr(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -8976,7 +8976,7 @@ void BSTArray_dtor_hkRefPtr(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_hkRefPtr
 
-// @f4 0x141d77fe0
+// @f4 0x141d77fe0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_bhkCharProxyController {
 struct Entry {
     void* value;
@@ -9029,7 +9029,7 @@ void BSTScatterTableBase_dtor_bhkCharProxyController(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_bhkCharProxyController
 
-// @f4 0x141d780a0
+// @f4 0x141d780a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_bhkCharRigidBodyController {
 struct Entry {
     void* value;
@@ -9082,7 +9082,7 @@ void BSTScatterTableBase_dtor_bhkCharRigidBodyController(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_bhkCharRigidBodyController
 
-// @f4 0x141d78160
+// @f4 0x141d78160  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_hknpBSWorld {
 struct Entry {
     uint64_t field_00;
@@ -9197,7 +9197,7 @@ void HavokReferenceOwner::ClearReference()
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_dtor
 
-// @f4 0x141d78460
+// @f4 0x141d78460  bshavok/bhkMemory.h:197
 namespace ns_bhkBlockStreamAllocator_2048_dtor {
 // The stream allocator: a vtable, two heap blocks and a pad.  src: reasoned name
 struct StreamAllocator {
@@ -9235,7 +9235,7 @@ void bhkBlockStreamAllocator_2048_dtor(StreamAllocator* self)
 }
 }   // namespace ns_bhkBlockStreamAllocator_2048_dtor
 
-// @f4 0x141d784d0
+// @f4 0x141d784d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCharacterProxy {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -9256,7 +9256,7 @@ void hkArray_dtor_hknpCharacterProxy(hkArray48* self) {
 }
 }   // namespace ns_hkArray_dtor_hknpCharacterProxy
 
-// @f4 0x141d78530
+// @f4 0x141d78530  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -9278,7 +9278,7 @@ void hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* 
 }
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor
 
-// @f4 0x141d785e0
+// @f4 0x141d785e0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclBSClothParameterizedWindAction_dtor(SharedObject** slot)
@@ -9297,7 +9297,7 @@ void hkRefPtr_hclBSClothParameterizedWindAction_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141d78640
+// @f4 0x141d78640  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hclBSWorld_dtor {
 extern "C" long _InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 
@@ -9344,7 +9344,7 @@ void RefCountedHandle::hkRefPtr_hclBSWorld_dtor()
 }
 }   // namespace ns_hkRefPtr_hclBSWorld_dtor
 
-// @f4 0x141d786a0
+// @f4 0x141d786a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpScaledConvexShape_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
@@ -9590,7 +9590,7 @@ void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexSh
 }
 }   // namespace ns_DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor
 
-// @f4 0x141d78a90
+// @f4 0x141d78a90  bshavok/bhkWorld.h:163
 namespace ns_hknpBSWorld_dtor {
 class hkMemoryAllocator
 {
@@ -9646,7 +9646,7 @@ hknpBSWorld::~hknpBSWorld() throw()
 }
 }   // namespace ns_hknpBSWorld_dtor
 
-// @f4 0x141d78b60
+// @f4 0x141d78b60  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9674,7 +9674,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_operator_new()
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_operator_new
 
-// @f4 0x141d78b90
+// @f4 0x141d78b90  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_operator_new_hknpWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9702,7 +9702,7 @@ void* hkSignal2_GlobalSlot_operator_new_hknpWorld()
 }
 }   // namespace ns_hkSignal2_GlobalSlot_operator_new_hknpWorld
 
-// @f4 0x141d78bc0
+// @f4 0x141d78bc0  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9730,7 +9730,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_operator_new()
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_operator_new
 
-// @f4 0x141d78bf0
+// @f4 0x141d78bf0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_bhkTrapListener {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9758,7 +9758,7 @@ void* hkSignal2_MemberSlot_operator_new_bhkTrapListener()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_bhkTrapListener
 
-// @f4 0x141d78c20
+// @f4 0x141d78c20  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9786,7 +9786,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpBSWorld()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpBSWorld
 
-// @f4 0x141d78c50
+// @f4 0x141d78c50  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal3_MemberSlot_operator_new_hknpConstraintCinfo {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9814,7 +9814,7 @@ void* hkSignal3_MemberSlot_operator_new_hknpConstraintCinfo()
 }
 }   // namespace ns_hkSignal3_MemberSlot_operator_new_hknpConstraintCinfo
 
-// @f4 0x141d78c80
+// @f4 0x141d78c80  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9842,7 +9842,7 @@ void* hkSignal2_MemberSlot_operator_new_hkHandle_hknpBSWorld()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hknpBSWorld
 
-// @f4 0x141d78cb0
+// @f4 0x141d78cb0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9870,7 +9870,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpBodyId_hknpBSWorld()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hknpBSWorld
 
-// @f4 0x141d78cf0
+// @f4 0x141d78cf0  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.h:24
 namespace ns_hclSimpleWindAction_operator_new_bhkWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9898,7 +9898,7 @@ void* hclSimpleWindAction_operator_new_bhkWorld(hk_size_t nbytes)
 }
 }   // namespace ns_hclSimpleWindAction_operator_new_bhkWorld
 
-// @f4 0x141d78d20
+// @f4 0x141d78d20  Havok/cloth/cloth/world/hclWorld.h:28
 namespace ns_hclWorld_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9926,7 +9926,7 @@ void* hclWorld_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclWorld_operator_new
 
-// @f4 0x141d78d50
+// @f4 0x141d78d50  Havok/common/base/container/blockstream/allocator/hkBlockStreamAllocator.h:18
 namespace ns_hkBlockStreamAllocator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9954,7 +9954,7 @@ void* hkBlockStreamAllocator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkBlockStreamAllocator_operator_new
 
-// @f4 0x141d78d90
+// @f4 0x141d78d90  Havok/common/base/thread/task/hkTaskQueue.h:120
 namespace ns_hkTaskQueue_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -9982,7 +9982,7 @@ void* hkTaskQueue_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkTaskQueue_operator_new
 
-// @f4 0x141d78dc0
+// @f4 0x141d78dc0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
 namespace ns_hkbnpPhysicsInterface_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10010,7 +10010,7 @@ void* hkbnpPhysicsInterface_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_new
 
-// @f4 0x141d78df0
+// @f4 0x141d78df0  bshavok/hknpBSBroadPhaseConfig.h:75
 namespace ns_hknpBSBroadPhaseConfig_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10038,7 +10038,7 @@ void* hknpBSBroadPhaseConfig_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpBSBroadPhaseConfig_operator_new
 
-// @f4 0x141d78e30
+// @f4 0x141d78e30  bshavok/bhkWorld.h:158
 namespace ns_hknpBSWorld_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10066,7 +10066,7 @@ void* hknpBSWorld_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpBSWorld_operator_new
 
-// @f4 0x141d78e80
+// @f4 0x141d78e80  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:125
 namespace ns_hknpPhysicsSystem_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10094,7 +10094,7 @@ void* hknpPhysicsSystem_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpPhysicsSystem_operator_new
 
-// @f4 0x141d78eb0
+// @f4 0x141d78eb0  bshavok/bhkWorld.cpp:2992
 namespace ns_DeferredPhysicsWorld_Command_operator_delete {
 class MemoryManager;
 
@@ -10113,7 +10113,7 @@ void DeferredPhysicsWorld_Command_operator_delete(void* ptr)
 }
 }   // namespace ns_DeferredPhysicsWorld_Command_operator_delete
 
-// @f4 0x141d78ef0
+// @f4 0x141d78ef0  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpBodyManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10144,7 +10144,7 @@ void hkSignal2_GlobalSlot_operator_delete_hknpBodyManager(void* p)
 }
 }   // namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpBodyManager
 
-// @f4 0x141d78f30
+// @f4 0x141d78f30  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpConstraintManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10175,7 +10175,7 @@ void hkSignal2_GlobalSlot_operator_delete_hknpConstraintManager(void* p)
 }
 }   // namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpConstraintManager
 
-// @f4 0x141d78f70
+// @f4 0x141d78f70  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpMotionManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10206,7 +10206,7 @@ void hkSignal2_GlobalSlot_operator_delete_hknpMotionManager(void* p)
 }
 }   // namespace ns_hkSignal2_GlobalSlot_operator_delete_hknpMotionManager
 
-// @f4 0x141d78fb0
+// @f4 0x141d78fb0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_bhkTrapListener {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10237,7 +10237,7 @@ void hkSignal2_MemberSlot_operator_delete_bhkTrapListener(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_bhkTrapListener
 
-// @f4 0x141d78ff0
+// @f4 0x141d78ff0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10268,7 +10268,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpBSWorld(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpBSWorld
 
-// @f4 0x141d79030
+// @f4 0x141d79030  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal3_MemberSlot_operator_delete_hknpConstraintCinfo {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10299,7 +10299,7 @@ void hkSignal3_MemberSlot_operator_delete_hknpConstraintCinfo(void* p)
 }
 }   // namespace ns_hkSignal3_MemberSlot_operator_delete_hknpConstraintCinfo
 
-// @f4 0x141d79070
+// @f4 0x141d79070  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hkHandle_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10330,7 +10330,7 @@ void hkSignal2_MemberSlot_operator_delete_hkHandle_hknpBSWorld(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hkHandle_hknpBSWorld
 
-// @f4 0x141d790b0
+// @f4 0x141d790b0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBodyId_hknpBSWorld {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10361,7 +10361,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpBodyId_hknpBSWorld(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBodyId_hknpBSWorld
 
-// @f4 0x141d79100
+// @f4 0x141d79100  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hknpBodyManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10392,7 +10392,7 @@ void hkSignal2_Slot_operator_delete_hknpBodyManager(void* p)
 }
 }   // namespace ns_hkSignal2_Slot_operator_delete_hknpBodyManager
 
-// @f4 0x141d79140
+// @f4 0x141d79140  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hknpConstraintManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10423,7 +10423,7 @@ void hkSignal2_Slot_operator_delete_hknpConstraintManager(void* p)
 }
 }   // namespace ns_hkSignal2_Slot_operator_delete_hknpConstraintManager
 
-// @f4 0x141d79180
+// @f4 0x141d79180  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hknpMotionManager {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10454,7 +10454,7 @@ void hkSignal2_Slot_operator_delete_hknpMotionManager(void* p)
 }
 }   // namespace ns_hkSignal2_Slot_operator_delete_hknpMotionManager
 
-// @f4 0x141d791c0
+// @f4 0x141d791c0  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal3_Slot_operator_delete_hknpConstraintCinfo {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10485,7 +10485,7 @@ void hkSignal3_Slot_operator_delete_hknpConstraintCinfo(void* p)
 }
 }   // namespace ns_hkSignal3_Slot_operator_delete_hknpConstraintCinfo
 
-// @f4 0x141d79200
+// @f4 0x141d79200  bshavok/bhkWorld.h:334
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10502,7 +10502,7 @@ void bhkWorld_operator_delete(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
 
-// @f4 0x141d79240
+// @f4 0x141d79240  Havok/cloth/cloth/world/hclWorld.h:28
 namespace ns_hclWorld_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10530,7 +10530,7 @@ void hclWorld_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclWorld_operator_delete
 
-// @f4 0x141d79290
+// @f4 0x141d79290  bshavok/hknpBSShapeCodec.h:35
 namespace ns_hknpBSShapeCodec_operator_delete {
 // Header Havok puts in front of every reference-counted allocation; the allocator remembers the
 // block size there.
@@ -10569,7 +10569,7 @@ void __fastcall hknpBSShapeCodec_operator_delete(hkReferencedObject* p, unsigned
 }
 }   // namespace ns_hknpBSShapeCodec_operator_delete
 
-// @f4 0x141d792e0
+// @f4 0x141d792e0  bshavok/bhkWorld.h:158
 namespace ns_hknpBSWorld_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
@@ -10609,7 +10609,7 @@ void SizedBlock::hknpBSWorld_operator_delete(unsigned long long nbytes)
 }
 }   // namespace ns_hknpBSWorld_operator_delete
 
-// @f4 0x141d79330
+// @f4 0x141d79330  bshavok/hknpBackfaceCollisionModifier.h:39
 namespace ns_hknpBackfaceCollisionModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -10640,7 +10640,7 @@ void hknpBackfaceCollisionModifier_operator_delete(void* p)
 }
 }   // namespace ns_hknpBackfaceCollisionModifier_operator_delete
 
-// @f4 0x141d79370
+// @f4 0x141d79370  bscore/bsautolock.h:118
 namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_operator_assign {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
@@ -10662,7 +10662,7 @@ extern "C" Cls* BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_operator_ass
 }
 }   // namespace ns_BSAutoLock_BSReadWriteLock_BSAutoLockReadLockPolicy_operator_assign
 
-// @f4 0x141d79420
+// @f4 0x141d79420  Havok/physics/physics/dynamics/body/hknpBodyQuality.inl:11
 namespace ns_hknpBodyQuality_operator_eq {
 int hkString_memCmp(const void* a, const void* b, unsigned long long size);
 
@@ -10673,7 +10673,7 @@ bool hknpBodyQuality_operator_eq(const void* a, const void* other)
 }
 }   // namespace ns_hknpBodyQuality_operator_eq
 
-// @f4 0x141d79700
+// @f4 0x141d79700  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call {
 
 
@@ -10692,7 +10692,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call(voi
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7f50d2d3_operator_call
 
-// @f4 0x141d79750
+// @f4 0x141d79750  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_dfcf8f7c_operator_call {
 struct Arg1;
 
@@ -11654,7 +11654,7 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
 }
 }   // namespace ns_hknpBackfaceCollisionModifier_scalar_deleting_dtor
 
-// @f4 0x141d7a280
+// @f4 0x141d7a280  bscore/BSTArray.inl:602
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
@@ -11677,7 +11677,7 @@ uint32_t BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add(KeywordPointer
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Add
 
-// @f4 0x141d7a360
+// @f4 0x141d7a360  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyMassCommand {
 extern "C" void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -11708,7 +11708,7 @@ extern "C" void BSTArray_Add_DeferredPhysicsWorld(Cls* self, const __m128* amVal
 }
 }   // namespace ns_BSTArray_Add_hknpSetBodyMassCommand
 
-// @f4 0x141d7a3c0
+// @f4 0x141d7a3c0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyPositionCommand {
 class hknpBSWorld;
 
@@ -11770,7 +11770,7 @@ uint32_t MyArray::Add(Cmd&& amValue)
 }
 }   // namespace ns_BSTArray_Add_hknpSetBodyPositionCommand
 
-// @f4 0x141d7a440
+// @f4 0x141d7a440  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyTransformCommand {
 class hknpApiCommand : public hkCommand { public: hknpBodyId m_bodyId; };
 
@@ -11810,7 +11810,7 @@ template<> unsigned int BSTArray<DeferredPhysicsWorld::Command<hknpSetBodyTransf
 
 }   // namespace ns_BSTArray_Add_hknpSetBodyTransformCommand
 
-// @f4 0x141d7a4e0
+// @f4 0x141d7a4e0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_hknpSetBodyVelocityCommand {
 template <uint32_t Alignment>
 class BSTAlignedHeapArrayAllocator
@@ -11881,7 +11881,7 @@ uint32_t BSTArray<T, A>::Add(T&& amValue)
 template class BSTArray<DeferredPhysicsWorld::Command<hknpSetBodyVelocityCommand>, BSTAlignedHeapArrayAllocator<16>::Allocator>;
 }   // namespace ns_BSTArray_Add_hknpSetBodyVelocityCommand
 
-// @f4 0x141d7a570
+// @f4 0x141d7a570  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add {
 struct LockFreeQueue {
     void* items[0x1000];
@@ -11968,7 +11968,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_40
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Add
 
-// @f4 0x141d7a650
+// @f4 0x141d7a650  bscore/BSTArray.inl:731
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized {
 struct BhkIWorldStepListener;  // bhkIWorldStepListener
 
@@ -11986,7 +11986,7 @@ uint32_t BhkIWorldStepListenerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141d7a690
+// @f4 0x141d7a690  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpBSScaleConvexShapeCommand {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -11999,7 +11999,7 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpBSScaleConvexShapeCommand
 
-// @f4 0x141d7a6d0
+// @f4 0x141d7a6d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpSetBodyMassCommand {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -12012,7 +12012,7 @@ uint32_t AppendAlignedEntryOfSize20(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpSetBodyMassCommand
 
-// @f4 0x141d7a710
+// @f4 0x141d7a710  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpSetBodyPositionCommand {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -12025,7 +12025,7 @@ uint32_t AppendAlignedEntryOfSize30(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpSetBodyPositionCommand
 
-// @f4 0x141d7a750
+// @f4 0x141d7a750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpSetBodyTransformCommand {
 // Heap block of a BSTArray aligned to N bytes.  src: RTTI
 template <uint32_t N>
@@ -12063,7 +12063,7 @@ uint32_t AlignedElementArray::BSTArray_AddUninitialized_DeferredPhysicsWorld()
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpSetBodyTransformCommand
 
-// @f4 0x141d7a790
+// @f4 0x141d7a790  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpSetBodyVelocityCommand {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -12076,7 +12076,7 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpSetBodyVelocityCommand
 
-// @f4 0x141d7a810
+// @f4 0x141d7a810  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -12095,7 +12095,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBSWorld(ArrayAllocator*, uint32_
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x141d7a970
+// @f4 0x141d7a970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear {
 struct BhkCharProxyController;  // bhkCharProxyController
 
@@ -12116,7 +12116,7 @@ void BhkCharProxyControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d7a9a0
+// @f4 0x141d7a9a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear {
 struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
 
@@ -12137,7 +12137,7 @@ void BhkCharRigidBodyControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d7a9d0
+// @f4 0x141d7a9d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear {
 struct BhkIWorldStepListener;  // bhkIWorldStepListener
 
@@ -12158,7 +12158,7 @@ void BhkIWorldStepListenerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d7aa00
+// @f4 0x141d7aa00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand {
 typedef uint64_t code_t(...);
 
@@ -12213,7 +12213,7 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(int64_t *self,char abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand
 
-// @f4 0x141d7aab0
+// @f4 0x141d7aab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyMassCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12229,7 +12229,7 @@ void BSTArray_Clear_hknpSetBodyMassCommand(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_hknpSetBodyMassCommand
 
-// @f4 0x141d7aae0
+// @f4 0x141d7aae0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyPositionCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12245,7 +12245,7 @@ void BSTArray_Clear_hknpSetBodyPositionCommand(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_hknpSetBodyPositionCommand
 
-// @f4 0x141d7ab10
+// @f4 0x141d7ab10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyTransformCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12261,7 +12261,7 @@ void BSTArray_Clear_hknpSetBodyTransformCommand(void* array, bool abFreeMemory) 
 }
 }   // namespace ns_BSTArray_Clear_hknpSetBodyTransformCommand
 
-// @f4 0x141d7ab40
+// @f4 0x141d7ab40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hknpSetBodyVelocityCommand {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12277,7 +12277,7 @@ void BSTArray_Clear_hknpSetBodyVelocityCommand(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_hknpSetBodyVelocityCommand
 
-// @f4 0x141d7ab70
+// @f4 0x141d7ab70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AddConstraintImmediateCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12293,7 +12293,7 @@ void BSTArray_Clear_AddConstraintImmediateCmd(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_AddConstraintImmediateCmd
 
-// @f4 0x141d7aba0
+// @f4 0x141d7aba0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AddDynamicBodyContactCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12309,7 +12309,7 @@ void BSTArray_Clear_AddDynamicBodyContactCmd(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_AddDynamicBodyContactCmd
 
-// @f4 0x141d7abd0
+// @f4 0x141d7abd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DeferredHkObjectInteractionsCmd {
 struct Object;
 struct Object2;
@@ -12385,7 +12385,7 @@ void BSTArray_Clear_DeferredHkObjectInteractionsCmd(Object* apArg1, unsigned cha
 }
 }   // namespace ns_BSTArray_Clear_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141d7ac80
+// @f4 0x141d7ac80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12401,7 +12401,7 @@ void BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array, bo
 }
 }   // namespace ns_BSTArray_Clear_bhkCharProxyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141d7acb0
+// @f4 0x141d7acb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12417,7 +12417,7 @@ void BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array
 }
 }   // namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141d7ace0
+// @f4 0x141d7ace0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SetCharRBLinVelCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12433,7 +12433,7 @@ void BSTArray_Clear_SetCharRBLinVelCmd(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_SetCharRBLinVelCmd
 
-// @f4 0x141d7ad10
+// @f4 0x141d7ad10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds {
 extern "C" void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(void*);
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void*);
@@ -12477,7 +12477,7 @@ void BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(Arr* arr, 
 }
 }   // namespace ns_BSTArray_Clear_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds
 
-// @f4 0x141d7ad80
+// @f4 0x141d7ad80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds {
 extern "C" void bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(void*);
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void*);
@@ -12518,7 +12518,7 @@ void BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds(Arr* a
 }
 }   // namespace ns_BSTArray_Clear_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds
 
-// @f4 0x141d7adf0
+// @f4 0x141d7adf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ThreadLocalCommands {
 // DeferredPhysicsWorld::ThreadLocalCommands (168 bytes)
 struct DeferredPhysicsWorld_ThreadLocalCommands {
@@ -12550,7 +12550,7 @@ void DeferredPhysicsWorld_ThreadLocalCommandsArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ThreadLocalCommands
 
-// @f4 0x141d7ae60
+// @f4 0x141d7ae60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TriggerVolumeEventCmd {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -12566,7 +12566,7 @@ void BSTArray_Clear_TriggerVolumeEventCmd(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_TriggerVolumeEventCmd
 
-// @f4 0x141d7ae90
+// @f4 0x141d7ae90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NiPointer_bhkNPCollisionObject {
 struct Entry;
 
@@ -12595,7 +12595,7 @@ void EntryArray::BSTArray_Clear_NiPointer_bhkNPCollisionObject(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_NiPointer_bhkNPCollisionObject
 
-// @f4 0x141d7aed0
+// @f4 0x141d7aed0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_hkRefPtr {
 // An object whose low 16 bits at +08 hold the reference count.
 class hkReferencedObject {
@@ -12647,7 +12647,7 @@ void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_hkRefPtr
 
-// @f4 0x141d7afa0
+// @f4 0x141d7afa0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -12669,7 +12669,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Cl
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear
 
-// @f4 0x141d7aff0
+// @f4 0x141d7aff0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_DeferredPhysicsWorld {
 extern char BSTScatterTableKernel_deadbeef_hknpBSWorld[];
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* allocator) throw();
@@ -12725,7 +12725,7 @@ void BSTArray_ConstructDefaultItems_DeferredPhysicsWorld(EntryArray* array, uint
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_DeferredPhysicsWorld
 
-// @f4 0x141d7b0d0
+// @f4 0x141d7b0d0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_bhkNPCollisionObject {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
@@ -12733,7 +12733,7 @@ struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, u
 void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkNPCollisionObject
 
-// @f4 0x141d7b1f0
+// @f4 0x141d7b1f0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController {
 class MemoryManager;
 
@@ -12752,7 +12752,7 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController(void*, void*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharProxyController
 
-// @f4 0x141d7b230
+// @f4 0x141d7b230  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController {
 class MemoryManager;
 
@@ -12771,7 +12771,7 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController(void*, v
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharRigidBodyController
 
-// @f4 0x141d7b270
+// @f4 0x141d7b270  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld {
 class MemoryManager;
 
@@ -12790,7 +12790,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hknpBSWorld
 
-// @f4 0x141d7b370
+// @f4 0x141d7b370  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Command {
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
@@ -12826,7 +12826,7 @@ void DestructHavokElements(HavokReferenceElementArray* array, unsigned int aiSta
 }
 }   // namespace ns_BSTArray_DestructItems_Command
 
-// @f4 0x141d7b450
+// @f4 0x141d7b450  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DeferredHkObjectInteractionsCmd {
 class hkMemoryAllocator {
 public:
@@ -12875,7 +12875,7 @@ void Holder::BSTArray_DestructItems_DeferredHkObjectInteractionsCmd(uint32_t aiS
 }
 }   // namespace ns_BSTArray_DestructItems_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141d7b510
+// @f4 0x141d7b510  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds {
 struct Element96 { char bytes[0x60]; };
 void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(Element96* e);
@@ -12883,7 +12883,7 @@ struct Element96Array { Element96* data; void DestroyRange(uint32_t index, uint3
 void Element96Array::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { Element96* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(&p[i]); }
 }   // namespace ns_BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds
 
-// @f4 0x141d7b550
+// @f4 0x141d7b550  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkCharRigidBodyManager {
 // The same machine code as BSTArray<BSPathingNode,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x1407a4250); the declarations below are named after that copy's types.
 
@@ -12911,7 +12911,7 @@ void BSPathingNodeArray::BSTArray_DestructItems_bhkCharRigidBodyManager(uint32_t
 }
 }   // namespace ns_BSTArray_DestructItems_bhkCharRigidBodyManager
 
-// @f4 0x141d7b590
+// @f4 0x141d7b590  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ThreadLocalCommands {
 void DeferredPhysicsWorld_ThreadLocalCommands_dtor(void* element);
 
@@ -12931,7 +12931,7 @@ void BSTArray_DestructItems_DeferredPhysicsWorld(ElementArrayOwner* owner, uint3
 }
 }   // namespace ns_BSTArray_DestructItems_ThreadLocalCommands
 
-// @f4 0x141d7b5e0
+// @f4 0x141d7b5e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkWorld {
 struct bhkNPCollisionObject;
 
@@ -12994,7 +12994,7 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
 }
 }   // namespace ns_BSTArray_DestructItems_bhkWorld
 
-// @f4 0x141d7b690
+// @f4 0x141d7b690  bscore/BSTArray.inl:1452
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -13012,7 +13012,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int coun
     }
 }
 
-// @f4 0x141d7b760
+// @f4 0x141d7b760  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBSWorld {
 struct hknpBSWorld; // src: PDB 1.10.155
 
@@ -13061,7 +13061,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBSWorld
 
-// @f4 0x141d7b7b0
+// @f4 0x141d7b7b0  bscore/bstlocklessqueue.h:211
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkBlockStreamBase {
 // src: REASONED returns the forward distance between two masked ring indices.
 int MeasureRingDistance4096At8000And8100(const int* fields) {
@@ -13074,7 +13074,7 @@ int MeasureRingDistance4096At8000And8100(const int* fields) {
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkBlockStreamBase
 
-// @f4 0x141d7b7e0
+// @f4 0x141d7b7e0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_hknpBSWorld {
 // BSTScatterTableKernel_GetOccupied_hknpBSWorld: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -13098,7 +13098,7 @@ Entry* BSTScatterTableKernel_GetOccupied_hknpBSWorld(Entry* apStart, Entry* apEn
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hknpBSWorld
 
-// @f4 0x141d7b800
+// @f4 0x141d7b800  bshavok/bhkWorld.h:331
 namespace ns_bhkWorld_GetRTTI {
 class NiRTTI;
 class bhkWorld;
@@ -13111,7 +13111,7 @@ const NiRTTI* bhkWorld_GetRTTI(const bhkWorld*)
 }
 }   // namespace ns_bhkWorld_GetRTTI
 
-// @f4 0x141d7b810
+// @f4 0x141d7b810  bshavok/bhkWorld.h:436
 extern void* bhkWorld_pRecFunctionA[];
 
 void* bhkWorld_GetRecFunction(int32_t index)
@@ -13119,7 +13119,7 @@ void* bhkWorld_GetRecFunction(int32_t index)
     return bhkWorld_pRecFunctionA[index];
 }
 
-// @f4 0x141d7b820
+// @f4 0x141d7b820  bshavok/bhkWorld.h:358
 // lea rax, [rcx + 0x50]. // src: reasoned name
 
 void* bhkWorld_GethkOrigin(void* self)
@@ -13127,7 +13127,7 @@ void* bhkWorld_GethkOrigin(void* self)
     return (char*)self + 0x50;
 }
 
-// @f4 0x141d7b830
+// @f4 0x141d7b830  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -13139,7 +13139,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash(void* unused, const u
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hknpBSWorld_Hash
 
-// @f4 0x141d7b880
+// @f4 0x141d7b880  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_bhkBipedOrientationController {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkBipedOrientationController[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
@@ -13154,7 +13154,7 @@ void BSTSingletonSDM_InitSDM_bhkBipedOrientationController()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_bhkBipedOrientationController
 
-// @f4 0x141d7b8b0
+// @f4 0x141d7b8b0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -13169,7 +13169,7 @@ void BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x141d7b8e0
+// @f4 0x141d7b8e0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_bhkMultithreadedSystem {
 // Looks up and caches the shared entry from the registry the first time it is needed.
 
@@ -13188,7 +13188,7 @@ void BSTSingletonSDM_InitSDM_bhkMultithreadedSystem()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_bhkMultithreadedSystem
 
-// @f4 0x141d7b980
+// @f4 0x141d7b980  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_bhkBipedOrientationController {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkBipedOrientationController[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
@@ -13203,7 +13203,7 @@ void BSTSingletonSDMBase_InitSDM_bhkBipedOrientationController()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkBipedOrientationController
 
-// @f4 0x141d7b9b0
+// @f4 0x141d7b9b0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_bhkCollisionFilter {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -13218,7 +13218,7 @@ void BSTSingletonSDMBase_InitSDM_bhkCollisionFilter()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkCollisionFilter
 
-// @f4 0x141d7b9e0
+// @f4 0x141d7b9e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_bhkMultithreadedSystem {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_bhkMultithreadedSystem_QBuffer_cBuffer[];
@@ -13232,7 +13232,7 @@ void BSTSingletonSDMBase_InitSDM_bhkMultithreadedSystem()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkMultithreadedSystem
 
-// @f4 0x141d7baa0
+// @f4 0x141d7baa0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_bhkBipedOrientationController {
 // Object held by the global pointer BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController; its first virtual slot releases it.
 class bhkBipedOrientationController
@@ -13253,7 +13253,7 @@ void BSTSingletonSDM_KillSDM_bhkBipedOrientationController(void)
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_bhkBipedOrientationController
 
-// @f4 0x141d7bad0
+// @f4 0x141d7bad0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // bhkCollisionFilter: the singleton object (destroyed through its virtual destructor).
 class bhkCollisionFilter {
@@ -13279,7 +13279,7 @@ void BhkCollisionFilterSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x141d7bb00
+// @f4 0x141d7bb00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_bhkMultithreadedSystem {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 void bhkMultithreadedSystem_dtor(void*);
@@ -13294,7 +13294,7 @@ void BSTSingletonSDM_KillSDM_bhkMultithreadedSystem()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_bhkMultithreadedSystem
 
-// @f4 0x141d7bb30
+// @f4 0x141d7bb30  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_hknpBSShapeCodec_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // hknpBSShapeCodec: the singleton object (destroyed through its virtual destructor).
 class hknpBSShapeCodec {
@@ -13320,7 +13320,7 @@ void HknpBSShapeCodecSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_hknpBSShapeCodec_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x141d7bb60
+// @f4 0x141d7bb60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_hknpBackfaceCollisionModifier {
 // hknpBackfaceCollisionModifier: the singleton object (destroyed through its virtual destructor).
 class hknpBackfaceCollisionModifier {
@@ -13346,7 +13346,7 @@ void HknpBackfaceCollisionModifierSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_hknpBackfaceCollisionModifier
 
-// @f4 0x141d7bb90
+// @f4 0x141d7bb90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkBipedOrientationController {
 // bhkBipedOrientationController: the singleton object (destroyed through its virtual destructor).
 class bhkBipedOrientationController {
@@ -13372,7 +13372,7 @@ void BhkBipedOrientationControllerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkBipedOrientationController
 
-// @f4 0x141d7bbc0
+// @f4 0x141d7bbc0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkCollisionFilter {
 // bhkCollisionFilter: the singleton object (destroyed through its virtual destructor).
 class bhkCollisionFilter {
@@ -13398,7 +13398,7 @@ void BhkCollisionFilterSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkCollisionFilter
 
-// @f4 0x141d7bbf0
+// @f4 0x141d7bbf0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkMultithreadedSystem {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 void bhkMultithreadedSystem_dtor(void*);
@@ -13413,7 +13413,7 @@ void BSTSingletonSDMBase_KillSDM_bhkMultithreadedSystem()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkMultithreadedSystem
 
-// @f4 0x141d7bc20
+// @f4 0x141d7bc20  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_hknpBSShapeCodec {
 // hknpBSShapeCodec: the singleton object (destroyed through its virtual destructor).
 class hknpBSShapeCodec {
@@ -13439,7 +13439,7 @@ void HknpBSShapeCodecSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_hknpBSShapeCodec
 
-// @f4 0x141d7bc50
+// @f4 0x141d7bc50  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_hknpBackfaceCollisionModifier {
 // hknpBackfaceCollisionModifier: the singleton object (destroyed through its virtual destructor).
 class hknpBackfaceCollisionModifier {
@@ -13465,7 +13465,7 @@ void HknpBackfaceCollisionModifierSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_hknpBackfaceCollisionModifier
 
-// @f4 0x141d7bc80
+// @f4 0x141d7bc80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems {
 struct BhkIWorldStepListener;  // bhkIWorldStepListener
 
@@ -13481,7 +13481,7 @@ void BhkIWorldStepListenerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141d7bcb0
+// @f4 0x141d7bcb0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next {
 struct LockFreeQueue {
     void* items[0x1000];
@@ -13553,7 +13553,7 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Next
 
-// @f4 0x141d7bd70
+// @f4 0x141d7bd70  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController()
@@ -13561,7 +13561,7 @@ void BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController
 
-// @f4 0x141d7bd80
+// @f4 0x141d7bd80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController()
@@ -13569,7 +13569,7 @@ void BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController
 
-// @f4 0x141d7bd90
+// @f4 0x141d7bd90  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hknpBSWorld {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hknpBSWorld()
@@ -13577,7 +13577,7 @@ void BSTScatterTableKernel_NoOpFunctor_hknpBSWorld()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hknpBSWorld
 
-// @f4 0x141d7bda0
+// @f4 0x141d7bda0  bshavok/bhkWorld.cpp:254
 namespace ns_bhkTaskSchedule_OnTaskFinish {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
 
@@ -13634,7 +13634,7 @@ void bhkTaskSchedule::OnTaskFinish(const TaskDesc& arTask)
 }
 }   // namespace ns_bhkTaskSchedule_OnTaskFinish
 
-// @f4 0x141d7be20
+// @f4 0x141d7be20  bshavok/bhkWorld.cpp:368
 namespace ns_bhkTaskSchedule_Process {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long releaseCount, long* previousCount);
@@ -13726,7 +13726,7 @@ void bhkTaskSchedule::bhkTaskSchedule_Process()
 }
 }   // namespace ns_bhkTaskSchedule_Process
 
-// @f4 0x141d7c210
+// @f4 0x141d7c210  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_hknpBSWorld {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -13803,7 +13803,7 @@ void BSTScatterTableBase_Rehash_hknpBSWorld(Table_BSTScatterTableBase_Rehash_hkn
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBSWorld
 
-// @f4 0x141d7c320
+// @f4 0x141d7c320  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove {
 void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -13824,7 +13824,7 @@ void BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove(void* storage, 
 }
 }   // namespace ns_BSTArray_bhkIWorldStepListener_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141d7c380
+// @f4 0x141d7c380  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hknpBSWorld {
 struct SetEntry
 {
@@ -13893,7 +13893,7 @@ bool BSTScatterTableKernel_SetAt_hknpBSWorld(SetTable* table, SetEntry* entries,
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hknpBSWorld
 
-// @f4 0x141d7c520
+// @f4 0x141d7c520  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
@@ -13939,7 +13939,7 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld(const u
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_hknpBSWorld
 
-// @f4 0x141d7c620
+// @f4 0x141d7c620  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_DeferredPhysicsWorld {
 class Owner {
 public:
@@ -14000,7 +14000,7 @@ bool BSTArray_SetSize_DeferredPhysicsWorld(OwnerArray_BSTArray_SetSize_DeferredP
 }
 }   // namespace ns_BSTArray_SetSize_DeferredPhysicsWorld
 
-// @f4 0x141d7c710
+// @f4 0x141d7c710  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_bhkNPCollisionObject {
 struct Array {
     void* data; unsigned int capacity; char pad[4]; unsigned int size;
@@ -14035,7 +14035,7 @@ done:
 }
 }   // namespace ns_BSTArray_SetSize_bhkNPCollisionObject
 
-// @f4 0x141d7c7d0
+// @f4 0x141d7c7d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_hkRefPtr {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -14150,7 +14150,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_SetSize_hkRefPtr
 
-// @f4 0x141d7c960
+// @f4 0x141d7c960  bshavok/bhkWorld.cpp:355
 namespace ns_bhkTaskSchedule_SetupThreads {
 struct bhkTaskSchedule
 {
@@ -14173,7 +14173,7 @@ void bhkTaskSchedule::SetupThreads(uint32_t aThreadCount)
 }
 }   // namespace ns_bhkTaskSchedule_SetupThreads
 
-// @f4 0x141d7c9c0
+// @f4 0x141d7c9c0  bscore/bstlocklessqueue.h:254
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd {
 // src: PC_PDB_2019 0x141d7c9c0
 namespace hkBlockStreamBase { struct Block { char data[0x1000]; }; }
@@ -14224,7 +14224,7 @@ bool PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::TryAdd(hkBlockStreamBa
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_TryAdd
 
-// @f4 0x141d7ca70
+// @f4 0x141d7ca70  bshavok/bhkMultithreadedSystem.h:56
 namespace ns_bhkMultithreadedSystem_WaitJobsComplete {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 
@@ -14241,7 +14241,7 @@ unsigned long bhkMultithreadedSystem::WaitJobsComplete() const
 }
 }   // namespace ns_bhkMultithreadedSystem_WaitJobsComplete
 
-// @f4 0x141d7ca90
+// @f4 0x141d7ca90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate {
 struct ObjectInteraction { unsigned int values[12]; };
 struct hkMemoryAllocator
@@ -14271,7 +14271,7 @@ void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(
 }
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate
 
-// @f4 0x141d7cae0
+// @f4 0x141d7cae0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate {
 struct hclFullClothJob { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
@@ -14301,7 +14301,7 @@ void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& al
 }
 }   // namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate
 
-// @f4 0x141d7cb40
+// @f4 0x141d7cb40  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpBodyQualityId_fire {
 struct Arg { uint8_t v; };
 
@@ -14349,7 +14349,7 @@ void Signal::Fire(Arg p0) {
 }
 }   // namespace ns_hkSignal1_hknpBodyQualityId_fire
 
-// @f4 0x141d7cc00
+// @f4 0x141d7cc00  Havok/common/base/container/array/hkarray.inl:76
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
 struct hkArray16 {
@@ -14369,7 +14369,7 @@ int32_t* hkArrayBase_hclFullClothJob_reserve(hkArray16* self, int32_t* res, void
     return res;
 }
 
-// @f4 0x141d7d160
+// @f4 0x141d7d160  Havok/common/base/types/hkSignalSlots.hxx:40
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call {
 struct Callback {
     void* unk00;   // 00
@@ -14385,7 +14385,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call(const Callb
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_call
 
-// @f4 0x141d7d170
+// @f4 0x141d7d170  Havok/common/base/types/hkSignalSlots.hxx:40
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call {
 struct Callback {
     void* unk00;   // 00
@@ -14401,7 +14401,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call(const
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_call
 
-// @f4 0x141d7d180
+// @f4 0x141d7d180  Havok/common/base/types/hkSignalSlots.hxx:40
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call {
 // Reasoned: a stored callback (function pointer at 0x18).
 struct hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call_Callback
@@ -14418,7 +14418,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call_Callback:
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_call
 
-// @f4 0x141d7d190
+// @f4 0x141d7d190  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_bhkTrapListener {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -14462,7 +14462,7 @@ class __single_inheritance bhkTrapListener;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<bhkTrapListener, void (bhkTrapListener::*)(hknpWorld*, hknpBodyId)>::call(hknpWorld* p0, hknpBodyId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_bhkTrapListener
 
-// @f4 0x141d7d1b0
+// @f4 0x141d7d1b0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpSolverData_hknpBSWorld {
 struct Object
 {
@@ -14480,7 +14480,7 @@ void Object::hkSignal2_MemberSlot_call_hknpSolverData_hknpBSWorld()
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpSolverData_hknpBSWorld
 
-// @f4 0x141d7d1c0
+// @f4 0x141d7d1c0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal3_MemberSlot_call_hknpConstraintCinfo {
 class hknpWorld;
 class hknpConstraintCinfo;
@@ -14515,7 +14515,7 @@ void ConstraintMemberSlot::hkSignal3_MemberSlot_call_hknpConstraintCinfo(hknpWor
 }
 }   // namespace ns_hkSignal3_MemberSlot_call_hknpConstraintCinfo
 
-// @f4 0x141d7d1e0
+// @f4 0x141d7d1e0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hkHandle_hknpBSWorld {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -14556,7 +14556,7 @@ class __single_inheritance hknpBSWorld;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld*, hknpConstraintId)>::call(hknpWorld* p0, hknpConstraintId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_hkHandle_hknpBSWorld
 
-// @f4 0x141d7d200
+// @f4 0x141d7d200  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hknpBSWorld {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -14600,7 +14600,7 @@ class __single_inheritance hknpBSWorld;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpBSWorld, void (hknpBSWorld::*)(hknpWorld*, hknpBodyId)>::call(hknpWorld* p0, hknpBodyId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hknpBSWorld
 
-// @f4 0x141d7d270
+// @f4 0x141d7d270  Havok/common/base/thread/task/hkTaskGraph.inl:48
 namespace ns_hkTaskGraph_clear {
 
 
@@ -14651,7 +14651,7 @@ void hkTaskGraph::clear()
 }
 }   // namespace ns_hkTaskGraph_clear
 
-// @f4 0x141d7d310
+// @f4 0x141d7d310  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ObjectInteraction {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -14672,7 +14672,7 @@ void hkArray_clearAndDeallocate_ObjectInteraction(hkArray48* self) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ObjectInteraction
 
-// @f4 0x141d7d370
+// @f4 0x141d7d370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -14694,7 +14694,7 @@ void hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate(Physics
 }
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141d7d7f0
+// @f4 0x141d7d7f0  bshavok/bhkMemory.h:315
 namespace ns_bhkBlockStreamAllocator_2048_getBytesUsed {
 struct UnknownRecord
 {
@@ -14717,7 +14717,7 @@ int bhkBlockStreamAllocator_2048_getBytesUsed(const UnknownRecord* record)
 }
 }   // namespace ns_bhkBlockStreamAllocator_2048_getBytesUsed
 
-// @f4 0x141d7d850
+// @f4 0x141d7d850  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclFullClothJob_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -14730,7 +14730,7 @@ uint32_t hkArrayBase_hclFullClothJob_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_hclFullClothJob_getCapacity
 
-// @f4 0x141d7d860
+// @f4 0x141d7d860  Havok/cloth/cloth/cloth/hclClothData.inl:87
 namespace ns_hclClothData_getClothState {
 class hclClothState;
 // Reasoned: pointer i of the array at 0x58.
@@ -14748,7 +14748,7 @@ void* hclClothData::hclClothData_getClothState(int32_t index) const
 }
 }   // namespace ns_hclClothData_getClothState
 
-// @f4 0x141d7d870
+// @f4 0x141d7d870  Havok/cloth/cloth/cloth/hclClothInstance.inl:10
 struct hclClothInstance
 {
     int unk00;
@@ -14765,7 +14765,7 @@ int hclClothInstance::getCurrentState() const
     return m_currentState;
 }
 
-// @f4 0x141d7d880
+// @f4 0x141d7d880  bshavok/bhkMemory.h:318
 namespace ns_bhkBlockStreamAllocator_2048_getMaxBytesUsed {
 struct UnknownRecord
 {
@@ -14789,7 +14789,7 @@ int bhkBlockStreamAllocator_2048_getMaxBytesUsed(const UnknownRecord* record)
 }
 }   // namespace ns_bhkBlockStreamAllocator_2048_getMaxBytesUsed
 
-// @f4 0x141d7d890
+// @f4 0x141d7d890  bshavok/bhkMemory.h:406
 namespace ns_bhkBlockStreamAllocator_2048_getMemoryStatistics {
 namespace hkMemoryAllocator
 {
@@ -14849,7 +14849,7 @@ void bhkBlockStreamAllocator_2048_getMemoryStatistics(bhkBlockStreamAllocator<20
 }
 }   // namespace ns_bhkBlockStreamAllocator_2048_getMemoryStatistics
 
-// @f4 0x141d7d900
+// @f4 0x141d7d900  Havok/common/base/container/pointermultimap/hkMultiMap.h:248
 namespace ns_hkMultiMap_getNext_uint {
 class Dummy;
 
@@ -14893,7 +14893,7 @@ Dummy* hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>
 }
 }   // namespace ns_hkMultiMap_getNext_uint
 
-// @f4 0x141d7da20
+// @f4 0x141d7da20  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:184
 namespace ns_hkMultiMap_insert_uint {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -14972,7 +14972,7 @@ public:
 template void hkMultiMap<unsigned int, unsigned int, hkMultiMapOperations<unsigned int>, hkContainerHeapAllocator>::insert(unsigned int key, unsigned int val);
 }   // namespace ns_hkMultiMap_insert_uint
 
-// @f4 0x141d7daf0
+// @f4 0x141d7daf0  Havok/common/base/types/hkSignalSlots.hxx:41
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod {
 int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod(void* a, void* methodData, int methodLength)
 {
@@ -14988,7 +14988,7 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod(void* 
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_matchMethod
 
-// @f4 0x141d7db10
+// @f4 0x141d7db10  Havok/common/base/types/hkSignalSlots.hxx:41
 int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15002,7 +15002,7 @@ int hkSignal2_GlobalSlot_matchMethod(void* a, void* b, int c)
     return 0;
 }
 
-// @f4 0x141d7db30
+// @f4 0x141d7db30  Havok/common/base/types/hkSignalSlots.hxx:41
 int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15016,7 +15016,7 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpMotionManager_matchMethod(void
     return 0;
 }
 
-// @f4 0x141d7db50
+// @f4 0x141d7db50  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15030,7 +15030,7 @@ int hkSignal2_MemberSlot_matchMethod_bhkTrapListener(void* a, void* b, int c)
     return 0;
 }
 
-// @f4 0x141d7db70
+// @f4 0x141d7db70  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld {
 int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld(void* a, void* methodData, int methodLength)
 {
@@ -15046,7 +15046,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld(void* a, void* m
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpBSWorld
 
-// @f4 0x141d7db90
+// @f4 0x141d7db90  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo {
 int hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo(void* a, void* methodData, int methodLength)
 {
@@ -15062,7 +15062,7 @@ int hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo(void* a, void* methodDa
 }
 }   // namespace ns_hkSignal3_MemberSlot_matchMethod_hknpConstraintCinfo
 
-// @f4 0x141d7dbb0
+// @f4 0x141d7dbb0  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld {
 int hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld(void* a, void* methodData, int methodLength)
 {
@@ -15078,7 +15078,7 @@ int hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld(void* a, void* methodD
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_hkHandle_hknpBSWorld
 
-// @f4 0x141d7dbd0
+// @f4 0x141d7dbd0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpBSWorld(void* a, void* b, int c)
 {
     if (c == 8)
@@ -15092,7 +15092,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpBSWorld(void* a, void* b, in
     return 0;
 }
 
-// @f4 0x141d7dbf0
+// @f4 0x141d7dbf0  bshavok/bhkWorld.h:872
 namespace ns_bhkTrapListener_onBodyAddedSignal {
 // An interface with a function in its fifth virtual slot.
 struct bhkTrapListener
@@ -15119,7 +15119,7 @@ void bhkTrapListener_onBodyAddedSignal(bhkTrapListener* a_object, Handle apWorld
 }
 }   // namespace ns_bhkTrapListener_onBodyAddedSignal
 
-// @f4 0x141d7dc00
+// @f4 0x141d7dc00  bshavok/bhkWorld.h:871
 namespace ns_bhkTrapListener_onBodyRemovedSignal {
 // An interface with a function in its fifth virtual slot.
 struct bhkTrapListener
@@ -15146,7 +15146,7 @@ void bhkTrapListener_onBodyRemovedSignal(bhkTrapListener* a_object, Handle apWor
 }
 }   // namespace ns_bhkTrapListener_onBodyRemovedSignal
 
-// @f4 0x141d7dc10
+// @f4 0x141d7dc10  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:416
 namespace ns_hkMultiMap_remove_uint_hkMultiMapOperations {
 
 
@@ -15206,7 +15206,7 @@ hkResult* hkMultiMap_remove_uint_hkMultiMapOperations(hkMultiMapUint* self, hkRe
 }
 }   // namespace ns_hkMultiMap_remove_uint_hkMultiMapOperations
 
-// @f4 0x141d7dcb0
+// @f4 0x141d7dcb0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:337
 namespace ns_hkMultiMap_remove_uint_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;

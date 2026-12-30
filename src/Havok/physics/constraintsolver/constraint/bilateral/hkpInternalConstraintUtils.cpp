@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <time.h>
 
-// @f4 0x141931c40
+// @f4 0x141931c40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:490
 namespace ns_hkMath_quadAtan_hkpInternalConstraintUtils {
 // hkMath SSE constants (not in the symbol map; bound by address).
 extern __declspec(align(16)) const int hkMath_hkSse_signMask[4];  // hkSse_signMask
@@ -76,7 +76,7 @@ __m128 __cdecl hkMath::LocalQuadAtan(const __m128& inX)
 }
 }   // namespace ns_hkMath_quadAtan_hkpInternalConstraintUtils
 
-// @f4 0x141931e90
+// @f4 0x141931e90  Havok/physics/constraintsolver/constraint/bilateral/hkpInternalConstraintUtils.cpp:15
 namespace ns_hkInternalConstraintUtils_calcRelativeAngle {
 // src: PC_PDB_2019 coefficient tables for the arctangent approximation
 extern "C" {
@@ -203,7 +203,7 @@ extern "C" void __cdecl hkInternalConstraintUtils_calcRelativeAngle(
 }
 }   // namespace ns_hkInternalConstraintUtils_calcRelativeAngle
 
-// @f4 0x1419322e0
+// @f4 0x1419322e0  Havok/physics/constraintsolver/constraint/bilateral/hkpInternalConstraintUtils.h:30
 // src: PC_PDB_2019 0x1419322e0
 
 void hkInternalConstraintUtils_inlineCalcRelativeAngle(

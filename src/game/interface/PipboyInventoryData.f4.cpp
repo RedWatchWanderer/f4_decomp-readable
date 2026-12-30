@@ -42,7 +42,7 @@
 #include "types/BGSKeywordForm.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c0b4a0
+// @f4 0x140c0b4a0  game/interface/PipboyInventoryData.cpp:2124
 namespace ns_PipboyInventoryUtils_GetEquipState {
 class TESForm {
 public:
@@ -198,7 +198,7 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
 }
 }   // namespace ns_PipboyInventoryUtils_GetEquipState
 
-// @f4 0x140c0b920
+// @f4 0x140c0b920  game/interface/PipboyInventoryData.cpp:555
 namespace ns_PipboyInventoryData_Populate {
 // src: RTTI (PipboyInventoryData, slot 1). Registers the inventory data with
 // its event sources, fills the Pipboy object with its default members, then
@@ -500,7 +500,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
 }
 }   // namespace ns_PipboyInventoryData_Populate
 
-// @f4 0x140c0c100
+// @f4 0x140c0c100  game/interface/PipboyInventoryData.cpp:1282
 namespace ns_PipboyInventoryData_SortItems {
 class BSFixedString {
 public:
@@ -670,7 +670,7 @@ void PipboyInventoryData::SortItems(SORT_ON_FIELD aSortType)
 }
 }   // namespace ns_PipboyInventoryData_SortItems
 
-// @f4 0x140c0c4a0
+// @f4 0x140c0c4a0  game/interface/PipboyInventoryData.cpp:1388
 namespace ns_PipboyInventoryData_GetItemIconID {
 // PipboyInventoryData_GetItemIconID: sorts an object into a display category from its form type and keywords
 // (reasoned; the address is kept as the name).
@@ -1019,7 +1019,7 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
 }
 }   // namespace ns_PipboyInventoryData_GetItemIconID
 
-// @f4 0x140c0d460
+// @f4 0x140c0d460  game/interface/PipboyInventoryData.cpp:2553
 namespace ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events {
 // src: PC_PDB_2019 0x140c0d460
 // Game/Interface/PipboyInventoryData.cpp
@@ -1362,7 +1362,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events:
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events
 
-// @f4 0x140c0df50
+// @f4 0x140c0df50  game/interface/PipboyInventoryData.cpp:1345
 namespace ns_PipboyInventoryData_InitializeItem {
 class PipboyInventoryData;
 // src: RTTI (PipboyPrimitiveValue<T>). Fills a Pipboy object with the members
@@ -1598,7 +1598,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 }
 }   // namespace ns_PipboyInventoryData_InitializeItem
 
-// @f4 0x140c0f690
+// @f4 0x140c0f690  game/interface/PipboyInventoryData.cpp:1904
 namespace ns_PipboyInventoryData_AddItemCardInfoEntry_int {
 class PipboyInventoryData;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1662,7 +1662,7 @@ uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self,
 }
 }   // namespace ns_PipboyInventoryData_AddItemCardInfoEntry_int
 
-// @f4 0x140c0f7c0
+// @f4 0x140c0f7c0  game/interface/PipboyInventoryData.cpp:1918
 namespace ns_PipboyInventoryData_BaseAddItemCardInfoEntry {
 class MemoryManager;
 MemoryManager& GetMemoryManager();
@@ -1742,7 +1742,7 @@ PipboyObject& PipboyInventoryData::BaseAddItemCardInfoEntry(const BSFixedStringC
 }
 }   // namespace ns_PipboyInventoryData_BaseAddItemCardInfoEntry
 
-// @f4 0x140c0fcb0
+// @f4 0x140c0fcb0  game/interface/PipboyInventoryData.cpp:790
 namespace ns_PipboyInventoryData_PopulateComparisonInfoForItem {
 class PipboyObject;
 // The block of a BSScrapArray (scrap-heap backed).  src: RTTI (class key)
@@ -1796,7 +1796,7 @@ void PipboyInventoryData::PipboyInventoryData_PopulateComparisonInfoForItem(uint
 }
 }   // namespace ns_PipboyInventoryData_PopulateComparisonInfoForItem
 
-// @f4 0x140c0fd40
+// @f4 0x140c0fd40  game/interface/PipboyInventoryData.cpp:799
 namespace ns_PipboyInventoryData_GetComparisonItems {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2051,7 +2051,7 @@ void PipboyInventoryData::GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapAr
 }
 }   // namespace ns_PipboyInventoryData_GetComparisonItems
 
-// @f4 0x140c10240
+// @f4 0x140c10240  game/interface/PipboyInventoryData.cpp:738
 namespace ns_PipboyInventoryData_RetrievePipboyArrayFromItem {
 
 class TESFileArray;
@@ -2240,7 +2240,7 @@ PipboyArray* PipboyInventoryData::RetrievePipboyArrayFromItem(const BGSInventory
 }
 }   // namespace ns_PipboyInventoryData_RetrievePipboyArrayFromItem
 
-// @f4 0x140c105b0
+// @f4 0x140c105b0  game/interface/PipboyInventoryData.cpp:1949
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PipboyInventoryData_RepopulateItemCardOnSection {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2619,7 +2619,7 @@ void PipboyInventoryData::RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID)
 }   // namespace ns_PipboyInventoryData_RepopulateItemCardOnSection
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140c11300
+// @f4 0x140c11300  game/interface/PipboyInventoryData.cpp:2324
 namespace ns_PipboyInventoryData_RemoveItem {
 
 class TESFileArray;
@@ -2998,7 +2998,7 @@ void PipboyInventoryData::RemoveItem(const BGSInventoryItem* apInventoryItem)
 }
 }   // namespace ns_PipboyInventoryData_RemoveItem
 
-// @f4 0x140c11df0
+// @f4 0x140c11df0  game/interface/PipboyInventoryData.cpp:2763
 namespace ns_PipboyInventoryData_ClearAllItemsOnSection {
 namespace BSCRC32
 {
@@ -3101,7 +3101,7 @@ void PipboyInventoryData::ClearAllItemsOnSection(ENUM_FORM_ID aiItemtypeID)
 }
 }   // namespace ns_PipboyInventoryData_ClearAllItemsOnSection
 
-// @f4 0x140c11fb0
+// @f4 0x140c11fb0  game/interface/PipboyInventoryData.cpp:379
 namespace ns_PipboyInventoryData_lambda_fd9100b3_operator_call {
 // A reference-counted object released through a virtual call.
 struct TBO_InstanceData {
@@ -3214,7 +3214,7 @@ int PipboyInventoryData_lambda_fd9100b3_operator_call(AccumulateCaptures* captur
 }
 }   // namespace ns_PipboyInventoryData_lambda_fd9100b3_operator_call
 
-// @f4 0x140c120f0
+// @f4 0x140c120f0  game/interface/PipboyInventoryData.cpp:401
 namespace ns_PipboyInventoryData_lambda_ecc0a0cc_operator_call {
 namespace BSContainer
 {
@@ -3341,7 +3341,7 @@ BSContainer::ForEachResult EnchantmentVisitor::operator()(EnchantmentItem* apEnc
 }
 }   // namespace ns_PipboyInventoryData_lambda_ecc0a0cc_operator_call
 
-// @f4 0x140c12560
+// @f4 0x140c12560  game/interface/PipboyInventoryData.cpp:644
 namespace ns_PipboyInventoryData_lambda_7659d2c7_operator_call {
 struct BSFixedString {
   const char *data;
@@ -3580,7 +3580,7 @@ int lambda_7659d2c78939f22cee978fc47b83666e::operator()(
 }
 }   // namespace ns_PipboyInventoryData_lambda_7659d2c7_operator_call
 
-// @f4 0x140c129f0
+// @f4 0x140c129f0  game/interface/PipboyInventoryData.cpp:686
 namespace ns_PipboyInventoryData_lambda_4ac3eecd_operator_call {
 struct PipboyValue;
 struct ValueMethods {
@@ -3789,7 +3789,7 @@ int lambda_4ac3eecd5200524db0fa507f046e3eae::operator()(const void *apForm,
 }
 }   // namespace ns_PipboyInventoryData_lambda_4ac3eecd_operator_call
 
-// @f4 0x140c12e60
+// @f4 0x140c12e60  game/interface/PipboyInventoryData.cpp:823
 namespace ns_GetItemCardEntry {
 // Pipboy value layouts as in the submitted siblings 0x140c142f0 and 0x140c129f0 (PipboyInventoryData.obj).
 class BSFixedStringCS {
@@ -3883,7 +3883,7 @@ PipboyObject* GetItemCardEntry(PipboyObject* apItemObj, const BSFixedStringCS& a
 }
 }   // namespace ns_GetItemCardEntry
 
-// @f4 0x140c13930
+// @f4 0x140c13930  game/interface/PipboyInventoryData.cpp:1671
 namespace ns_PipboyInventoryData_lambda_9f7090dd_operator_call {
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
@@ -3993,7 +3993,7 @@ BSContainer::ForEachResult lambda_9f7090dd335f61535d6a9f8f8742851e::operator()(c
 }
 }   // namespace ns_PipboyInventoryData_lambda_9f7090dd_operator_call
 
-// @f4 0x140c142f0
+// @f4 0x140c142f0  game/interface/PipboyInventoryData.cpp:2568
 namespace ns_PipboyInventoryData_lambda_c2c85e48_operator_call {
 struct PipboyValue;
 struct ValueMethods {
@@ -4161,7 +4161,7 @@ void lambda_c2c85e48c587e3423afd91b2ce165a49::operator()(
 }
 }   // namespace ns_PipboyInventoryData_lambda_c2c85e48_operator_call
 
-// @f4 0x140c15e70
+// @f4 0x140c15e70  bscore/BSTArray.h:700
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_88d973a9 {
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
@@ -4269,7 +4269,7 @@ public:
 template BSContainer::ForEachResult BSTArray<PipboyObject*, BSTArrayHeapAllocator>::ForEach<lambda_88d973a9abc28ee6f881faad85d12ae9>(const lambda_88d973a9abc28ee6f881faad85d12ae9& functor);
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_88d973a9
 
-// @f4 0x140c16920
+// @f4 0x140c16920  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51 {
 
 struct Manager;
@@ -4328,7 +4328,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51
 
-// @f4 0x140c169b0
+// @f4 0x140c169b0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f {
 
 struct Manager;
@@ -4387,7 +4387,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f
 
-// @f4 0x140c18df0
+// @f4 0x140c18df0  game/interface/PipboyInventoryData.cpp:1177
 namespace ns_ItemEntrySorter_operator_call {
 class BSFixedStringCS {
 public:
@@ -4589,7 +4589,7 @@ int ItemEntrySorter::ItemEntrySorter_operator_call(PipboyObject* apP0, PipboyObj
 }
 }   // namespace ns_ItemEntrySorter_operator_call
 
-// @f4 0x140c1ab10
+// @f4 0x140c1ab10  shared/extradata/ExtraDataList.h:863
 namespace ns_ExtraDataList_ItemsInList {
 void BSReadWriteLock_LockForRead(void* lock); // LockForRead
 void BSReadWriteLock_UnlockRead(void* lock); // UnlockRead
@@ -4626,7 +4626,7 @@ int ExtraDataList::ExtraDataList_ItemsInList()
 }
 }   // namespace ns_ExtraDataList_ItemsInList
 
-// @f4 0x142a8fab0
+// @f4 0x142a8fab0  game/interface/PipboyInventoryData.cpp:60
 namespace ns_init_uAmmoWeightPrecision {
 // src: PC_PDB_2019 0x142a8fab0: uAmmoWeightPrecision. One definition, two functions: its dynamic initializer 0x142a8fab0 and its atexit
 // destructor 0x142bd2ab0.

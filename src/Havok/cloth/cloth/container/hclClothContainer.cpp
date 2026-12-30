@@ -10,7 +10,7 @@
 #include "shared/SharedObject.h"
 #include "havok_base.h"
 
-// @f4 0x141f808b0
+// @f4 0x141f808b0  Havok/cloth/cloth/container/hclClothContainer.cpp:14
 // A small owned handle table used by hclClothContainer: a data pointer, a live
 // count, and an index sentinel that marks the empty table.  src: reasoned name
 // from the layout (two identical tables at 0x10 and 0x20).
@@ -41,7 +41,7 @@ hclClothContainer::hclClothContainer()
 {
 }
 
-// @f4 0x141f808f0
+// @f4 0x141f808f0  Havok/cloth/cloth/container/hclClothContainer.cpp:20
 extern const char hclClothContainer_vftable[];
 
 DispatchObject* hclClothContainer_ctor(DispatchObject* self)
@@ -50,7 +50,7 @@ DispatchObject* hclClothContainer_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141f80900
+// @f4 0x141f80900  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hclClothData {
 // hkArrayUtil_destruct_hkRefPtr_hclClothData: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -77,7 +77,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hclClothData<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hclClothData
 
-// @f4 0x141f80980
+// @f4 0x141f80980  Havok/common/base/container/array/hkArrayUtil.inl:66
 struct hclCollidable;
 
 struct hclCollidableVTable
@@ -139,7 +139,7 @@ void hkArrayUtil_destruct_hkRefPtr_hclCollidable(hclCollidableRef* t, int n)
     }
 }
 
-// @f4 0x141f80ac0
+// @f4 0x141f80ac0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {
@@ -200,7 +200,7 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* a
 }
 }   // namespace ns_hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f80b90
+// @f4 0x141f80b90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {
@@ -261,7 +261,7 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
 }
 }   // namespace ns_hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f80c80
+// @f4 0x141f80c80  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclCollidable_dtor(SharedObject** slot)
@@ -280,7 +280,7 @@ void hkRefPtr_hclCollidable_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141f80e60
+// @f4 0x141f80e60  Havok/cloth/cloth/container/hclClothContainer.h:23
 namespace ns_hclClothContainer_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -348,7 +348,7 @@ void* DeletehclClothContainer(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclClothContainer_scalar_deleting_dtor
 
-// @f4 0x141f80f80
+// @f4 0x141f80f80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hclClothData_clearAndDeallocate {
 
 
@@ -398,7 +398,7 @@ void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator&
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hclClothData_clearAndDeallocate
 
-// @f4 0x141f81050
+// @f4 0x141f81050  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate {
 class hkReferencedObject
 {
@@ -473,7 +473,7 @@ void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate
 
-// @f4 0x141f81120
+// @f4 0x141f81120  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hclClothData_clear {
 // The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class hkReferencedObject {
@@ -586,7 +586,7 @@ void hkArrayBase<hkRefPtr<hclClothData>>::clear()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hclClothData_clear
 
-// @f4 0x141f811d0
+// @f4 0x141f811d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clear {
 // The same machine code as hkArrayBase<hkRefPtr<hknpAction>>::clear(void) (0x1414d6ba0); the declarations below are named after that copy's types.
 
@@ -701,7 +701,7 @@ void hkArrayBase<hkRefPtr<hknpAction>>::clear()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clear
 
-// @f4 0x141f81280
+// @f4 0x141f81280  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclClothData {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {
@@ -762,7 +762,7 @@ void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclClothData
 
-// @f4 0x141f81350
+// @f4 0x141f81350  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclCollidable {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {

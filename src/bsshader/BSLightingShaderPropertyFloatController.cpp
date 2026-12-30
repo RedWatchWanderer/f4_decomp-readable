@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "types/BSShaderMaterial.h"
 
-// @f4 0x1428c4710
+// @f4 0x1428c4710  bsshader/BSLightingShaderPropertyFloatController.cpp:23
 namespace ns_BSLightingShaderPropertyFloatController_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -69,7 +69,7 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_CreateClone
 
-// @f4 0x1428c47f0
+// @f4 0x1428c47f0  bsshader/BSLightingShaderPropertyFloatController.cpp:31
 extern "C" {
     void NiFloatInterpController_CopyMembers(void* param);
 }
@@ -125,7 +125,7 @@ void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, Tar
     target->unk_field_50 = self->unk_field_50;
 }
 
-// @f4 0x1428c4820
+// @f4 0x1428c4820  bsshader/BSLightingShaderPropertyFloatController.cpp:44
 namespace ns_BSLightingShaderPropertyFloatController_LoadBinary {
 struct BSLightingShaderPropertyFloatController {
     uint8_t unknown000[0x50];
@@ -160,7 +160,7 @@ void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderProperty
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
 
-// @f4 0x1428c4870
+// @f4 0x1428c4870  bsshader/BSLightingShaderPropertyFloatController.cpp:56
 namespace ns_BSLightingShaderPropertyFloatController_LinkObject {
 struct BSLightingShaderPropertyFloatController;
 struct NiStream;
@@ -177,7 +177,7 @@ void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderProperty
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LinkObject
 
-// @f4 0x1428c48c0
+// @f4 0x1428c48c0  bsshader/BSLightingShaderPropertyFloatController.cpp:67
 void NiFloatInterpController_RegisterStreamables();
 
 void BSLightingShaderPropertyFloatController_RegisterStreamables(void)
@@ -186,7 +186,7 @@ void BSLightingShaderPropertyFloatController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c48d0
+// @f4 0x1428c48d0  bsshader/BSLightingShaderPropertyFloatController.cpp:78
 namespace ns_BSLightingShaderPropertyFloatController_SaveBinary {
 struct AccumulatorBase {
     virtual void unknown000();
@@ -224,7 +224,7 @@ void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderProperty
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_SaveBinary
 
-// @f4 0x1428c4920
+// @f4 0x1428c4920  bsshader/BSLightingShaderPropertyFloatController.cpp:90
 void NiFloatInterpController_IsEqual();
 
 void BSLightingShaderPropertyFloatController_IsEqual(void)
@@ -233,7 +233,7 @@ void BSLightingShaderPropertyFloatController_IsEqual(void)
     return;
 }
 
-// @f4 0x1428c4930
+// @f4 0x1428c4930  bsshader/BSLightingShaderPropertyFloatController.cpp:24
 namespace ns_BSLightingShaderPropertyFloatController_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -287,7 +287,7 @@ BSLightingShaderPropertyFloatController* BSLightingShaderPropertyFloatController
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_CreateObject
 
-// @f4 0x1428c49f0
+// @f4 0x1428c49f0  bsshader/BSLightingShaderPropertyFloatController.cpp:112
 namespace ns_BSLightingShaderPropertyFloatController_ctor {
 // The constructor of BSLightingShaderPropertyFloatController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
@@ -326,7 +326,7 @@ BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_ctor
 
-// @f4 0x1428c4a20
+// @f4 0x1428c4a20  bsshader/BSLightingShaderPropertyFloatController.cpp:141
 namespace ns_BSLightingShaderPropertyFloatController_Update {
 // src: RTTI (BSLightingShaderPropertyFloatController, virtual slot 42 = Update).
 // Samples the float interpolator and writes the value into the lighting shader
@@ -441,7 +441,7 @@ void BSLightingShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_Update
 
-// @f4 0x1428c4b50
+// @f4 0x1428c4b50  bsshader/BSLightingShaderPropertyFloatController.cpp:189
 // Static table of field offsets, set up at start-up then turned from byte
 // offsets into dword indices.
 extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[24];
@@ -477,7 +477,7 @@ void BSLightingShaderPropertyFloatController_InitSDM()
         *p++ >>= 2;
 }
 
-// @f4 0x1428c4c60
+// @f4 0x1428c4c60  bsshader/BSLightingShaderPropertyFloatController.cpp:122
 namespace ns_BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
@@ -510,7 +510,7 @@ bool BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatContr
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType
 
-// @f4 0x1428c4cb0
+// @f4 0x1428c4cb0  bsshader/BSLightingShaderPropertyFloatController.cpp:132
 // Reads the value a lighting shader property's float controller drives: the controlled variable's float in the
 // target property's material, found through the table of each variable's place there.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -551,7 +551,7 @@ void BSLightingShaderPropertyFloatController::GetTargetFloatValue(float& value) 
     value = floats[index];
 }
 
-// @f4 0x1428c4ce0
+// @f4 0x1428c4ce0  bsshader/BSLightingShaderPropertyFloatController.cpp:24
 namespace ns_CreateNS_BSLightingShaderPropertyFloatController_Create {
 void BSLightingShaderPropertyFloatController_CreateObject();
 
@@ -562,7 +562,7 @@ void CreateNS_BSLightingShaderPropertyFloatController_Create(void)
 }
 }   // namespace ns_CreateNS_BSLightingShaderPropertyFloatController_Create
 
-// @f4 0x1428c4cf0
+// @f4 0x1428c4cf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -570,7 +570,7 @@ unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsig
     return self;
 }
 
-// @f4 0x1428c4d00
+// @f4 0x1428c4d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -583,7 +583,7 @@ bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsig
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call
 
-// @f4 0x1428c4d90
+// @f4 0x1428c4d90  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -594,7 +594,7 @@ bool BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call(void*
     return true;
 }
 
-// @f4 0x1428c4db0
+// @f4 0x1428c4db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceEntry;
@@ -682,7 +682,7 @@ void* BSLightingShaderPropertyFloatController_scalar_deleting_dtor(void** self, 
     return self;
 }
 
-// @f4 0x1428c4e80
+// @f4 0x1428c4e80  bsshader/BSLightingShaderPropertyFloatController.h:88
 namespace ns_BSLightingShaderPropertyFloatController_GetCtlrID {
 // The controller ID of a lighting shader property's float controller: the name of the variable it controls.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -708,7 +708,7 @@ const char* BSLightingShaderPropertyFloatController::GetCtlrID()
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_GetCtlrID
 
-// @f4 0x1428c4e90
+// @f4 0x1428c4e90  bsshader/BSLightingShaderPropertyFloatController.h:31
 namespace ns_BSLightingShaderPropertyFloatController_GetRTTI {
 class NiRTTI;
 class BSLightingShaderPropertyFloatController;
@@ -721,7 +721,7 @@ const NiRTTI* BSLightingShaderPropertyFloatController_GetRTTI(const BSLightingSh
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_GetRTTI
 
-// @f4 0x1428c4ea0
+// @f4 0x1428c4ea0  bsshader/BSLightingShaderPropertyFloatController.h:147
 namespace ns_BSLightingShaderPropertyFloatController_QTarget {
 // A block of float values; the values start at offset 0x58.
 struct FloatBlock {
@@ -766,7 +766,7 @@ float* BSLightingShaderPropertyFloatController::QTarget()
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QTarget
 
-// @f4 0x1428c4ec0
+// @f4 0x1428c4ec0  bsshader/BSShaderManager.h:584
 // mov eax, dword ptr [rip -> BSShaderManager_St_uiTextureTransformFlipMode]. // src: reasoned name
 
 extern "C" { extern int BSShaderManager_St_uiTextureTransformFlipMode; }
@@ -776,7 +776,7 @@ int BSShaderManager_QTextureTransformFlipMode(void)
     return BSShaderManager_St_uiTextureTransformFlipMode;
 }
 
-// @f4 0x1428c4ed0
+// @f4 0x1428c4ed0  bsshader/BSLightingShaderPropertyFloatController.h:135
 namespace ns_BSLightingShaderPropertyFloatController_QType {
 struct BSLightingShaderPropertyFloatController
 {
@@ -811,7 +811,7 @@ int BSLightingShaderPropertyFloatController::QType()
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QType
 
-// @f4 0x1428c4ee0
+// @f4 0x1428c4ee0  bsshader/BSLightingShaderPropertyFloatController.h:141
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -830,7 +830,7 @@ void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int value)
     self->unk50 = value;
 }
 
-// @f4 0x142b4fb60
+// @f4 0x142b4fb60  bsshader/BSLightingShaderPropertyFloatController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLightingShaderPropertyFloatController_ms_RTTI;

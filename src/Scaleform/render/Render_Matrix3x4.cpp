@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1422d09a0
+// @f4 0x1422d09a0  Scaleform/render/Render_Matrix3x4.cpp:193
 namespace ns_Scaleform_Render_Matrix3x4_float_MultiplyMatrix {
 // src: PC_PDB_2019 0x1422d09a0
 // Scaleform/Render/Render_Matrix3x4.cpp, SSE build: this = m1 * m2 (rows of three-by-four matrices,
@@ -63,7 +63,7 @@ namespace Render
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_MultiplyMatrix
 
-// @f4 0x1422d0a90
+// @f4 0x1422d0a90  Scaleform/render/Render_Matrix3x4.cpp:227
 namespace ns_Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4 {
 // src: PC_PDB_2019 0x1422d0a90
 // Scaleform/Render/Render_Matrix3x4.cpp, SSE build: this = m1 * m2 with a 2D matrix m2 (its rows act on
@@ -128,7 +128,7 @@ namespace Render
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4
 
-// @f4 0x1422d0b30
+// @f4 0x1422d0b30  Scaleform/render/Render_Matrix3x4.cpp:256
 namespace ns_Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2 {
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
 

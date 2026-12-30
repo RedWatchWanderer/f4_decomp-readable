@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 
-// @f4 0x141c2d170
+// @f4 0x141c2d170  gamebryo/corelibs/nianimation/NiFloatKey.cpp:104
 struct Obj
 {
     char pad00[4];
@@ -19,7 +19,7 @@ bool Obj::NiFloatKey_Equal(const Obj* key1) const
     return value == key1->value;
 }
 
-// @f4 0x141c2d1d0
+// @f4 0x141c2d1d0  gamebryo/corelibs/nianimation/NiFloatKey.cpp:41
 // src: PC_PDB_2019 0x141c2d1d0
 
 class NiAnimationKey {
@@ -87,7 +87,7 @@ float NiFloatKey::GenInterp(float fTime, NiFloatKey* pkKeys, NiAnimationKey::Key
 	return fReturn;
 }
 
-// @f4 0x141c2d3a0
+// @f4 0x141c2d3a0  gamebryo/corelibs/nianimation/NiFloatKey.cpp:123
 struct KeyF { float time; float value; };
 float NiFloatKey_GenInterp(unsigned lo, const char* table, int a, unsigned count, unsigned* tmp, uint8_t stride);
 extern float NiFloatKey_ms_fDefault;

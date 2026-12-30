@@ -11,7 +11,7 @@
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x142833a40
+// @f4 0x142833a40  bsshader/ImageSpaceEffectVatsTarget.cpp:32
 struct Object
 {
 	void** pVtable;
@@ -31,7 +31,7 @@ Object* ImageSpaceEffectVatsTarget_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x142833a80
+// @f4 0x142833a80  bsshader/ImageSpaceEffectVatsTarget.cpp:38
 namespace ns_ImageSpaceEffectVatsTarget_dtor {
 struct NiRefObject
 {
@@ -122,7 +122,7 @@ void ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_dtor()
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_dtor
 
-// @f4 0x142833f00
+// @f4 0x142833f00  bsshader/ImageSpaceEffectVatsTarget.cpp:101
 namespace ns_ImageSpaceEffectVatsTarget_UpdateParams {
 struct ModeEntry {
     uint32_t width;
@@ -184,14 +184,14 @@ bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_UpdateParams
 
-// @f4 0x142834060
+// @f4 0x142834060  bsshader/ImageSpaceEffectVatsTarget.cpp:155
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectVatsTarget::ReturnTextures()
 {
 }
 
-// @f4 0x142834070
+// @f4 0x142834070  bsshader/ImageSpaceEffectVatsTarget.cpp:126
 extern "C" float powf(float, float);
 
 
@@ -203,7 +203,7 @@ void ImageSpaceEffectVatsTarget::SetVatsEffectColor(const NiColor& arColor) {
     ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized = linear;
 }
 
-// @f4 0x1428340f0
+// @f4 0x1428340f0  bsshader/ImageSpaceEffectVatsTarget.cpp:137
 namespace ns_ImageSpaceEffectVatsTarget_SetOverrideColor {
 extern "C" float powf_2(float x, float y);
 extern "C" float ImageSpaceEffectVatsTarget_OverrideColor_Linearized;
@@ -223,7 +223,7 @@ extern "C" void ImageSpaceEffectVatsTarget_SetOverrideColor(float aRed, float aG
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_SetOverrideColor
 
-// @f4 0x142834180
+// @f4 0x142834180  bsshader/ImageSpaceEffectVatsTarget.cpp:146
 
 extern uint8_t ImageSpaceEffectVatsTarget_UseOverrideColor;
 
@@ -233,7 +233,7 @@ void ImageSpaceEffectVatsTarget::ClearOverrideColor()
 }
 
 
-// @f4 0x142834190
+// @f4 0x142834190  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -241,7 +241,7 @@ unsigned int* ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_ctor(unsigned int* self
     return self;
 }
 
-// @f4 0x1428341a0
+// @f4 0x1428341a0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -252,7 +252,7 @@ bool ImageSpaceEffectVatsTarget_lambda_fdfb7d9b_operator_call(unsigned int* apVa
 	return false;
 }
 
-// @f4 0x142834230
+// @f4 0x142834230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -265,7 +265,7 @@ bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call(void*, void** aHan
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_operator_call
 
-// @f4 0x142834250
+// @f4 0x142834250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -300,7 +300,7 @@ void* ImageSpaceEffectVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ImageSpaceEffectVatsTarget_scalar_deleting_dtor
 
-// @f4 0x1428343b0
+// @f4 0x1428343b0  bsshader/ImageSpaceEffect.h:58
 namespace ns_ImageSpaceEffect_Shutdown {
 class ImageSpaceEffectVatsTarget {
 public:
@@ -313,7 +313,7 @@ void ImageSpaceEffectVatsTarget::Shutdown()
 }
 }   // namespace ns_ImageSpaceEffect_Shutdown
 
-// @f4 0x142b4bce0
+// @f4 0x142b4bce0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectVatsTarget();
 

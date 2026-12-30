@@ -20,7 +20,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiSwitchNode.h"
 
-// @f4 0x140d6a120
+// @f4 0x140d6a120  game/misc/TextureManager.cpp:98
 namespace ns_ResetToggle {
 class NiAVObject;
 class NiNode;
@@ -126,7 +126,7 @@ BSContainer::ForEachResult ResetToggle(NiAVObject* apObject)
 }
 }   // namespace ns_ResetToggle
 
-// @f4 0x140d6a5b0
+// @f4 0x140d6a5b0  game/misc/TextureManager.cpp:402
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_GetDesiredDegradeLevel {
@@ -181,7 +181,7 @@ unsigned int GetDesiredDegradeLevel(const NiPoint3& arLocation, float afAddition
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140d6c5b0
+// @f4 0x140d6c5b0  game/misc/TextureManager.cpp:947
 namespace ns_ProcessObjects4_Run {
 namespace BSVisit {
 enum BSVisitControl { Continue, Stop };
@@ -389,7 +389,7 @@ BSVisitControl ProcessObjects4::Run() {
 }
 }   // namespace ns_ProcessObjects4_Run
 
-// @f4 0x140d6d450
+// @f4 0x140d6d450  game/misc/TextureManager.cpp:644
 namespace ns_ProcessObjects_UpdateRec {
 namespace BSVisit {
 enum BSVisitControl { Continue, Stop };
@@ -565,7 +565,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
 }
 }   // namespace ns_ProcessObjects_UpdateRec
 
-// @f4 0x140d6d730
+// @f4 0x140d6d730  game/misc/TextureManager.cpp:1496
 namespace ns_ProcessObjectsLocal_UpdateRec {
 class NiAVObject;
 class NiNode;

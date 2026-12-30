@@ -17,7 +17,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 
-// @f4 0x14144d480
+// @f4 0x14144d480  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:33
 namespace ns_GameScript_mem_Sound_Play {
 
 class BSFixedString
@@ -374,7 +374,7 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Sound_Play
 
-// @f4 0x14144df30
+// @f4 0x14144df30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -428,7 +428,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSS
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm
 
-// @f4 0x14144e030
+// @f4 0x14144e030  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -559,7 +559,7 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSo
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor
 
-// @f4 0x14144e400
+// @f4 0x14144e400  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0 {
 // src: PC_PDB_2019 0x14144e400
 

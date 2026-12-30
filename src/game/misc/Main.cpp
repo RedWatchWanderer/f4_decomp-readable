@@ -58,7 +58,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/MovementAvoidBoxResultSignal.h"
 
-// @f4 0x140d4aed0
+// @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MainStatus {
 struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
 
@@ -76,7 +76,7 @@ uint32_t BSTEventSinkMainStatus_StageEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MainStatus
 
-// @f4 0x140d4af10
+// @f4 0x140d4af10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_Actor {
 struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 
@@ -94,7 +94,7 @@ uint32_t BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::AddUni
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_Actor
 
-// @f4 0x140d4af50
+// @f4 0x140d4af50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTPoint2 {
 struct BSTPoint2IntBSTPointDefaultOpsInt;  // BSTPoint2<int,BSTPointDefaultOps<int>>
 class ScrapHeap;
@@ -113,7 +113,7 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTPoint2
 
-// @f4 0x140d4af90
+// @f4 0x140d4af90  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:1110
 namespace ns_BSFlattenedBoneTree_AdjustBonesWorldTranslate {
 struct NiPoint3 {
     float x, y, z;
@@ -147,7 +147,7 @@ void BSFlattenedBoneTree::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const fl
 }
 }   // namespace ns_BSFlattenedBoneTree_AdjustBonesWorldTranslate
 
-// @f4 0x140d4b000
+// @f4 0x140d4b000  bscore/win32/bscoreutils_win32.inl:397
 namespace ns_BSCopyFile {
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char*, const char*, int);
 
@@ -158,7 +158,7 @@ int BSCopyFile(const char* apExistingFileNameC, const char* apNewFileNameC, int 
 }
 }   // namespace ns_BSCopyFile
 
-// @f4 0x140d4b010
+// @f4 0x140d4b010  bscore/win32/bscoreutils_win32.inl:916
 namespace ns_BSFindWindow {
 struct HWND__;
 extern "C" __declspec(dllimport) HWND__* __stdcall FindWindowA(const char*, const char*);
@@ -170,7 +170,7 @@ HWND__* BSFindWindow(const char* apClassNameC, const char* apWindowNameC)
 }
 }   // namespace ns_BSFindWindow
 
-// @f4 0x140d4b020
+// @f4 0x140d4b020  bscore/win32/bscoreutils_win32.inl:898
 namespace ns_BSGetDriveType {
 extern "C" __declspec(dllimport) unsigned int __stdcall GetDriveTypeA(const char*);
 
@@ -181,7 +181,7 @@ unsigned int BSGetDriveTypeA(const char* apRootPathNameC)
 }
 }   // namespace ns_BSGetDriveType
 
-// @f4 0x140d4b030
+// @f4 0x140d4b030  bscore/win32/bscoreutils_win32.inl:1017
 namespace ns_BSGetLogicalDriveStrings {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLogicalDriveStringsA(unsigned long, char*);
 
@@ -192,7 +192,7 @@ unsigned long BSGetLogicalDriveStrings(unsigned long auiBufferLength, char* apBu
 }
 }   // namespace ns_BSGetLogicalDriveStrings
 
-// @f4 0x140d4b040
+// @f4 0x140d4b040  bscore/win32/bscoreutils_win32.inl:140
 namespace ns_BSIsDebuggerPresent {
 extern "C" __declspec(dllimport) int __stdcall IsDebuggerPresent(void);
 
@@ -203,7 +203,7 @@ bool BSIsDebuggerPresent()
 }
 }   // namespace ns_BSIsDebuggerPresent
 
-// @f4 0x140d4b070
+// @f4 0x140d4b070  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_float_TESObjectREFR {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -234,7 +234,7 @@ Cursor* BSTObjectArena_Begin_BSPointerHandle(Container* container, Cursor* resul
 }
 }   // namespace ns_BSTObjectArena_Begin_float_TESObjectREFR
 
-// @f4 0x140d4b0e0
+// @f4 0x140d4b0e0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_BSPointerHandle_Actor {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
@@ -263,7 +263,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
 }
 }   // namespace ns_BSTObjectArena_Begin_BSPointerHandle_Actor
 
-// @f4 0x140d4b150
+// @f4 0x140d4b150  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_BroadcastEvent {
 extern "C" {
     void __fastcall BSFixedStringCS_ctor_2(void* dst, const void* src); // BSFixedStringCS copy ctor
@@ -336,7 +336,7 @@ void SubtitleSource::BroadcastEvent() {
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_BroadcastEvent
 
-// @f4 0x140d4b2c0
+// @f4 0x140d4b2c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ActorEquipManagerEvent {
 struct BSTEventSinkActorEquipManagerEvent_Event;  // BSTEventSink<ActorEquipManagerEvent::Event>
 
@@ -357,7 +357,7 @@ void BSTEventSinkActorEquipManagerEvent_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ActorEquipManagerEvent
 
-// @f4 0x140d4b2f0
+// @f4 0x140d4b2f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
 
@@ -378,7 +378,7 @@ void BSTEventSinkMainStatus_StageEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b320
+// @f4 0x140d4b320  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_InputEnableLayerDestroyedEvent {
 struct BSTEventSinkInputEnableLayerDestroyedEvent;  // BSTEventSink<InputEnableLayerDestroyedEvent>
 
@@ -399,7 +399,7 @@ void BSTEventSinkInputEnableLayerDestroyedEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_InputEnableLayerDestroyedEvent
 
-// @f4 0x140d4b350
+// @f4 0x140d4b350  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkOtherEventEnabledEvent;  // BSTEventSink<OtherEventEnabledEvent>
 
@@ -420,7 +420,7 @@ void BSTEventSinkOtherEventEnabledEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_OtherEventEnabledEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b380
+// @f4 0x140d4b380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkUserEventEnabledEvent;  // BSTEventSink<UserEventEnabledEvent>
 
@@ -441,7 +441,7 @@ void BSTEventSinkUserEventEnabledEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_UserEventEnabledEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b3b0
+// @f4 0x140d4b3b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_Actor {
 struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 
@@ -462,7 +462,7 @@ void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool
 }
 }   // namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_Actor
 
-// @f4 0x140d4b3e0
+// @f4 0x140d4b3e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_Description {
 
 struct Pair
@@ -512,7 +512,7 @@ void SmallArray<T>::BSTArray_Clear_MovementControllerActiveSetDescription_Descri
 template struct SmallArray<Pair>;
 }   // namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_Description
 
-// @f4 0x140d4b500
+// @f4 0x140d4b500  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Clear {
 extern "C" void BSFixedStringCS_dtor(void* member);
 
@@ -548,7 +548,7 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b570
+// @f4 0x140d4b570  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Explosion_Manager_TransientRefData_BSTArrayHeapAllocator_Clear {
 struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
 
@@ -569,7 +569,7 @@ void Explosion_Manager_TransientRefDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Explosion_Manager_TransientRefData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b5a0
+// @f4 0x140d4b5a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Explosion {
 struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
 
@@ -590,7 +590,7 @@ void BSPointerHandleExplosionBSUntypedPointerHandle215Array::Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_Clear_Explosion
 
-// @f4 0x140d4b5d0
+// @f4 0x140d4b5d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTPoint2 {
 class NiAVObject {
 public:
@@ -616,7 +616,7 @@ void NiCamera::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTPoint2
 
-// @f4 0x140d4b600
+// @f4 0x140d4b600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSInputEnableLayer {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -657,7 +657,7 @@ void BSTArray_Clear_BSInputEnableLayer(int64_t *self,char abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSInputEnableLayer
 
-// @f4 0x140d4b6b0
+// @f4 0x140d4b6b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Clear {
 extern "C" {
 void BSFixedString_dtor(void* elem);
@@ -710,7 +710,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_Clear
 
-// @f4 0x140d4b740
+// @f4 0x140d4b740  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear {
 struct SmallArray
 {
@@ -741,7 +741,7 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear(bool
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Clear
 
-// @f4 0x140d4b7c0
+// @f4 0x140d4b7c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -773,7 +773,7 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *self,
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b840
+// @f4 0x140d4b840  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_Clear {
 struct BSInputEnableManager_EnableLayer;  // BSInputEnableManager::EnableLayer
 
@@ -794,7 +794,7 @@ void BSInputEnableManager_EnableLayerArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSInputEnableManager_EnableLayer_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d4b870
+// @f4 0x140d4b870  bscore/bsthashmap.h:283
 namespace ns_BSTHashMapBase_Clear_BSFixedString {
 // src: reasoned name — releases the embedded block and frees the tracked node list.
 // Stand-in for a node of the linked list owned by the block.
@@ -836,7 +836,7 @@ void ReleaseDisposeBlock(DisposeOwner* owner, bool flag)
 }
 }   // namespace ns_BSTHashMapBase_Clear_BSFixedString
 
-// @f4 0x140d4b8e0
+// @f4 0x140d4b8e0  bscore/bstlist.inl:970
 namespace ns_BSTList_Clear_BGSImpactManager {
 struct MemoryPool;
 
@@ -876,7 +876,7 @@ void BSTList_Clear_BGSImpactManager(ListOwner* owner)
 }
 }   // namespace ns_BSTList_Clear_BGSImpactManager
 
-// @f4 0x140d4b960
+// @f4 0x140d4b960  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_float_TESObjectREFR {
 struct Block {
     void* items[32];
@@ -946,7 +946,7 @@ void BSTObjectArena_Clear_float_TESObjectREFR(BlockList* list, bool abFreeMemory
 }
 }   // namespace ns_BSTObjectArena_Clear_float_TESObjectREFR
 
-// @f4 0x140d4bab0
+// @f4 0x140d4bab0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSPointerHandle_Actor {
 typedef uint32_t ArenaSlot;
 
@@ -1020,7 +1020,7 @@ void BSTObjectArena_Clear_BSPointerHandle_Actor(ObjectArena* arena, bool abFreeM
 }
 }   // namespace ns_BSTObjectArena_Clear_BSPointerHandle_Actor
 
-// @f4 0x140d4bc00
+// @f4 0x140d4bc00  bsmain/Setting.h:584
 namespace ns_SettingCollectionMap_Setting_Clear {
 struct Object;
 struct Object2;
@@ -1087,7 +1087,7 @@ void SettingCollectionMap_Setting_Clear(Object* apArg1)
 }
 }   // namespace ns_SettingCollectionMap_Setting_Clear
 
-// @f4 0x140d4bcd0
+// @f4 0x140d4bcd0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_float_BSPointerHandle {
 // BSTObjectArena_ClearFront_BSTTuple_float: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -1147,7 +1147,7 @@ void SlotPool::BSTObjectArena_ClearFront_BSTTuple_float(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_float_BSPointerHandle
 
-// @f4 0x140d4bd60
+// @f4 0x140d4bd60  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSPointerHandle_Actor {
 struct Page {
     uint32_t items[32];
@@ -1194,7 +1194,7 @@ void ChunkQueue_PopFrontItem(ChunkQueue* q, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSPointerHandle_Actor
 
-// @f4 0x140d4be80
+// @f4 0x140d4be80  bssystem/FileFinder.h:160
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1217,7 +1217,7 @@ void FileFinder::Close()
 }
 
 
-// @f4 0x140d4bfb0
+// @f4 0x140d4bfb0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create {
 // src: PC_PDB_2019 0x140d4bfb0
 // BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSingleton>::Create: builds the range-formations singleton in its
@@ -1296,7 +1296,7 @@ BGSRangeFormationsSingleton* BSTSingletonSDMOpStaticBuffer<BGSRangeFormationsSin
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create
 
-// @f4 0x140d4c030
+// @f4 0x140d4c030  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Create {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main[];
@@ -1314,7 +1314,7 @@ void* BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Create
 
-// @f4 0x140d4c240
+// @f4 0x140d4c240  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_Explosion_Manager_QBuffer_cBuffer[];
 union LockStorage {
@@ -1346,7 +1346,7 @@ void* BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create(void)
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create
 
-// @f4 0x140d4c2b0
+// @f4 0x140d4c2b0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Create {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_Hazard_Manager_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main_3[];
@@ -1364,7 +1364,7 @@ void* BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Create
 
-// @f4 0x140d4c400
+// @f4 0x140d4c400  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_SubtitleManager_Create {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int cBuffer_32_Main_2;
@@ -1388,7 +1388,7 @@ void* BSTSingletonSDMOpStaticBuffer_SubtitleManager_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_SubtitleManager_Create
 
-// @f4 0x140d4c490
+// @f4 0x140d4c490  shared/distantterrain/BGSTerrainManager.h:76
 namespace ns_BGSTerrainManager_DeallocateStaticNodes {
 // A reference-counted engine object: the vtable, then the shared count.
 // src: reasoned name (??_7NiRefObject@@6B@: deleting destructor, DeleteThis)
@@ -1425,14 +1425,14 @@ void BGSTerrainManager_DeallocateStaticNodes()
 }
 }   // namespace ns_BGSTerrainManager_DeallocateStaticNodes
 
-// @f4 0x140d4c530
+// @f4 0x140d4c530  shared/sky/Sky.h:441
 namespace ns_Sky_DeleteInstance {
 // Reference: saved FNV singleton material teardown. Target singleton independently bound; concrete type unknown.
 struct Sky {virtual ~Sky();};extern Sky* Sky_pInstance;
 void Sky_DeleteInstance(){delete Sky_pInstance;Sky_pInstance=0;}
 }   // namespace ns_Sky_DeleteInstance
 
-// @f4 0x140d4c570
+// @f4 0x140d4c570  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy {
 extern "C" void BSTEventSource_ActorEquipManagerEvent_Event_dtor(void* arg1);
 
@@ -1448,7 +1448,7 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy(void* ap
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_ActorEquipManager_Destroy
 
-// @f4 0x140d4c630
+// @f4 0x140d4c630  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy {
 void BSTScatterTableBase_dtor_RangeFollowerInfo(char*);
 void BSTScatterTableBase_dtor_RangeLeaderInfo(char*);
@@ -1463,7 +1463,7 @@ void BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy(char* apP
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy
 
-// @f4 0x140d4c660
+// @f4 0x140d4c660  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy {
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
@@ -1491,7 +1491,7 @@ void BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy(BGSSceneFille
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy
 
-// @f4 0x140d4c870
+// @f4 0x140d4c870  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy {
 extern "C" void BSTEventSource_LooksMenuEvent_dtor(void* arg1);
 
@@ -1507,7 +1507,7 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy(void*
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_LooksMenuEventHelper_Destroy
 
-// @f4 0x140d4c8b0
+// @f4 0x140d4c8b0  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy {
 // Resets the array's size field.  src: reasoned name
 void BSTArrayBase_dtor(uint32_t* size);
@@ -1545,7 +1545,7 @@ void BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy(Manager* apPtr)
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy
 
-// @f4 0x140d4c900
+// @f4 0x140d4c900  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy {
 // BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy: tears down the given object, the one BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster points to: destroys it in place (its array's block
 // goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -1587,7 +1587,7 @@ void BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy(Manager* 
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy
 
-// @f4 0x140d4ca50
+// @f4 0x140d4ca50  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy {
 struct SubtitleEntry;
 
@@ -1624,7 +1624,7 @@ void BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy(SubtitleManager* apPt
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy
 
-// @f4 0x140d4cb00
+// @f4 0x140d4cb00  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BGSImpactManager {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1643,7 +1643,7 @@ void BSTList_DestroyList_BGSImpactManager(void* apArg1)
 }
 }   // namespace ns_BSTList_DestroyList_BGSImpactManager
 
-// @f4 0x140d4cbb0
+// @f4 0x140d4cbb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementControllerActiveSetDescription_Description_256 {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
@@ -1691,7 +1691,7 @@ void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArray
 }
 }   // namespace ns_BSTArray_DestructItems_MovementControllerActiveSetDescription_Description_256
 
-// @f4 0x140d4cc10
+// @f4 0x140d4cc10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementControllerActiveSetDescription_Description_1024 {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
@@ -1739,7 +1739,7 @@ void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArray
 }
 }   // namespace ns_BSTArray_DestructItems_MovementControllerActiveSetDescription_Description_1024
 
-// @f4 0x140d4cc70
+// @f4 0x140d4cc70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems {
 void BSFixedStringCS_dtor(void* str); // destroys a fixed string
 
@@ -1770,7 +1770,7 @@ void EntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems(uint3
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140d4cce0
+// @f4 0x140d4cce0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSInputEnableLayer {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1817,7 +1817,7 @@ template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrus
                        BSTArrayHeapAllocator>::DestructItems(unsigned, unsigned);
 }   // namespace ns_BSTArray_DestructItems_BSInputEnableLayer
 
-// @f4 0x140d4cd60
+// @f4 0x140d4cd60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems {
 void BSFixedString_dtor(BSFixedString* item);
 
@@ -1850,7 +1850,7 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_D
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems
 
-// @f4 0x140d4cdb0
+// @f4 0x140d4cdb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems {
 void BSFixedString_dtor(BSFixedString* item);
 
@@ -1883,7 +1883,7 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_De
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems
 
-// @f4 0x140d4ce00
+// @f4 0x140d4ce00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_DestructItems {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
@@ -1922,7 +1922,7 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(un
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140d4ce70
+// @f4 0x140d4ce70  bsaudio/bsaudiodefines.h:46
 
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -1931,7 +1931,7 @@ void BSAudioCallbacks::DoNothingPostProcessFunc()
 }
 
 
-// @f4 0x140d4ce80
+// @f4 0x140d4ce80  bssystem/BSTMessageQueue.h:85
 namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPop {
 struct BSPackedTask;
 
@@ -1944,7 +1944,7 @@ bool BSTCommonMessageQueue_BSPackedTask_DoTryPop(BSTCommonMessageQueue<BSPackedT
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPop
 
-// @f4 0x140d4ce90
+// @f4 0x140d4ce90  bssystem/BSTMessageQueue.h:655
 namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPop {
 
 
@@ -1993,7 +1993,7 @@ bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop(BSPackedTask& aMessa
 }
 }   // namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPop
 
-// @f4 0x140d4cf50
+// @f4 0x140d4cf50  bssystem/BSTMessageQueue.h:84
 namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPush {
 struct BSPackedTask;
 
@@ -2006,7 +2006,7 @@ bool BSTCommonMessageQueue_BSPackedTask_DoTryPush(BSTCommonMessageQueue<BSPacked
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_DoTryPush
 
-// @f4 0x140d4cf60
+// @f4 0x140d4cf60  bssystem/BSTMessageQueue.h:630
 namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush {
 extern "C" void* ScrapHeap_Allocate(void* self, uint32_t size, uint32_t align);
 extern "C" void* memset_2(void* dst, int val, size_t size);
@@ -2042,7 +2042,7 @@ extern "C" bool BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush(Cls* self,
 }
 }   // namespace ns_BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush
 
-// @f4 0x140d4d110
+// @f4 0x140d4d110  bsmain/BSParticleSystemManager.h:93
 namespace ns_BSParticleSystemManager_FreeMasterParticleSystemManager {
 class NiAVObject
 {
@@ -2075,7 +2075,7 @@ void BSParticleSystemManager_FreeMasterParticleSystemManager()
 }
 }   // namespace ns_BSParticleSystemManager_FreeMasterParticleSystemManager
 
-// @f4 0x140d4d170
+// @f4 0x140d4d170  game/misc/Main.cpp:1015
 namespace ns_MainCullingCamera_GetCamera {
 extern "C" void* Main_spWorldRoot;
 struct Obj {
@@ -2086,7 +2086,7 @@ struct Obj {
 void* MainCullingCamera_GetCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
 }   // namespace ns_MainCullingCamera_GetCamera
 
-// @f4 0x140d4d180
+// @f4 0x140d4d180  shared/misc/ScreenSplatter.h:137
 namespace ns_ScreenSplatter_GetCamera {
 class NiCamera;
 extern void* ScreenSplatter_spCamera;
@@ -2097,13 +2097,13 @@ void* ScreenSplatter_GetCamera()
 }
 }   // namespace ns_ScreenSplatter_GetCamera
 
-// @f4 0x140d4d190
+// @f4 0x140d4d190  bspathfinding/BSPathingRequest.h:161
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetCenter();
 };
 BSPathingRequest* BSPathingRequest::GetCenter() { return (BSPathingRequest*)(this + 0xa0); }
 
-// @f4 0x140d4d1a0
+// @f4 0x140d4d1a0  shared/sky/Sun.h:102
 namespace ns_Sun_GetCloudSunLight {
 struct Sun {
     uint64_t unk00;
@@ -2123,11 +2123,11 @@ void* Sun::GetCloudSunLight() {
 }
 }   // namespace ns_Sun_GetCloudSunLight
 
-// @f4 0x140d4d1b0
+// @f4 0x140d4d1b0  bsmain/BSSceneGraph.h:78
 
 BSCullingProcess* BSSceneGraph::GetCullingProcess() { return pCuller; }
 
-// @f4 0x140d4d1c0
+// @f4 0x140d4d1c0  shared/tesforms/world/TESImageSpaceModifier.h:383
 namespace ns_TESImageSpaceModifier_GetEnable {
 extern uint8_t TESImageSpaceModifier_bEnable;
 
@@ -2137,7 +2137,7 @@ uint32_t TESImageSpaceModifier_GetEnable()
 }
 }   // namespace ns_TESImageSpaceModifier_GetEnable
 
-// @f4 0x140d4d1d0
+// @f4 0x140d4d1d0  game/misc/Main.h:309
 namespace ns_Main_GetFreezeNextFrame {
 struct Main {
     uint64_t unk00;
@@ -2156,7 +2156,7 @@ unsigned int Main::GetFreezeNextFrame() {
 }
 }   // namespace ns_Main_GetFreezeNextFrame
 
-// @f4 0x140d4d1e0
+// @f4 0x140d4d1e0  shared/animation/IAnimationGraphManagerHolder.h:77
 namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_uint {
 struct IAnimationGraphManagerHolder;
 
@@ -2190,7 +2190,7 @@ void IAnimationGraphManagerHolder::GetGraphVariable()
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_uint
 
-// @f4 0x140d4d1f0
+// @f4 0x140d4d1f0  bsmain/IOManager.h:319
 namespace ns_IOManager_GetPaused {
 // movzx eax, byte ptr [rcx + 0x1438]. // src: reasoned name
 
@@ -2200,7 +2200,7 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 }
 }   // namespace ns_IOManager_GetPaused
 
-// @f4 0x140d4d200
+// @f4 0x140d4d200  bsmenu/MenuCursor.h:59
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 {
@@ -2209,7 +2209,7 @@ uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
     return value1;
 }
 
-// @f4 0x140d4d210
+// @f4 0x140d4d210  shared/tesforms/world/TESObjectCELL.h:701
 // TESObjectCELL_GetSkyLightShadows: tests two status bits packed into the 16-bit word at offset 0x40.
 // src: reasoned name (the word holds flag bits 8 and 11 of the object's status).
 bool TESObjectCELL_GetSkyLightShadows(const void* object) {
@@ -2221,7 +2221,7 @@ bool TESObjectCELL_GetSkyLightShadows(const void* object) {
     return (first & 1) && (second & 1);
 }
 
-// @f4 0x140d4d230
+// @f4 0x140d4d230  shared/sky/Sun.h:110
 struct Sun {
     uint64_t unk00;
     uint64_t spRoot;
@@ -2236,7 +2236,7 @@ void* Sun::GetSunQueryGeo() {
     return &unk28;
 }
 
-// @f4 0x140d4d270
+// @f4 0x140d4d270  bsshader/BSFadeNode.h:233
 
 extern unsigned int BSFadeNode_iFadeCounter;
 void BSFadeNode::IncFadeCounter()
@@ -2245,7 +2245,7 @@ void BSFadeNode::IncFadeCounter()
 }
 
 
-// @f4 0x140d4d280
+// @f4 0x140d4d280  bssystem/BSSearchPath.h:62
 namespace ns_BSSearchPath_InitCallback {
 extern char BSSearchPath_GetBSSearchPath[];
 extern char* NiSearchPath_spSearchPathCreateCallback;
@@ -2257,7 +2257,7 @@ void BSSearchPath_InitCallback()
 }
 }   // namespace ns_BSSearchPath_InitCallback
 
-// @f4 0x140d4d290
+// @f4 0x140d4d290  bsmain/Setting.h:1137
 namespace ns_SettingT_RegSettingCollection_InitCollection {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
@@ -2298,7 +2298,7 @@ extern "C" void SettingT_RegSettingCollection_InitCollection()
 }
 }   // namespace ns_SettingT_RegSettingCollection_InitCollection
 
-// @f4 0x140d4d320
+// @f4 0x140d4d320  bsmain/bspointerhandlemanager.h:124
 namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM {
 extern uint32_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead;
 extern uint32_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail;
@@ -2331,7 +2331,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM(void)
 }
 }   // namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM
 
-// @f4 0x140d4d390
+// @f4 0x140d4d390  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_MovementControllerSetDescriptions {
 struct Singleton;
 struct SingletonSource;
@@ -2347,7 +2347,7 @@ void BSTSingletonSDM_InitSDM_MovementControllerSetDescriptions()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MovementControllerSetDescriptions
 
-// @f4 0x140d4d3c0
+// @f4 0x140d4d3c0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2363,7 +2363,7 @@ void BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d3f0
+// @f4 0x140d4d3f0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2379,7 +2379,7 @@ void BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d420
+// @f4 0x140d4d420  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2395,7 +2395,7 @@ void BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d450
+// @f4 0x140d4d450  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_AttractionObjectLOSManager {
 struct Singleton;
 struct SingletonSource;
@@ -2411,7 +2411,7 @@ void BSTSingletonSDM_InitSDM_AttractionObjectLOSManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_AttractionObjectLOSManager
 
-// @f4 0x140d4d480
+// @f4 0x140d4d480  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSAIOperationsMeter {
 struct Singleton;
 struct SingletonSource;
@@ -2427,7 +2427,7 @@ void BSTSingletonSDM_InitSDM_BGSAIOperationsMeter()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSAIOperationsMeter
 
-// @f4 0x140d4d4b0
+// @f4 0x140d4d4b0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSCreatedObjectManager {
 struct Singleton;
 struct SingletonSource;
@@ -2443,7 +2443,7 @@ void BSTSingletonSDM_InitSDM_BGSCreatedObjectManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSCreatedObjectManager
 
-// @f4 0x140d4d4e0
+// @f4 0x140d4d4e0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2459,7 +2459,7 @@ void BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d510
+// @f4 0x140d4d510  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSDismembermentManager {
 struct Singleton;
 struct SingletonSource;
@@ -2475,7 +2475,7 @@ void BSTSingletonSDM_InitSDM_BGSDismembermentManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSDismembermentManager
 
-// @f4 0x140d4d540
+// @f4 0x140d4d540  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSFootstepManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2491,7 +2491,7 @@ void BSTSingletonSDM_BGSFootstepManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSFootstepManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d570
+// @f4 0x140d4d570  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2507,7 +2507,7 @@ void BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d5a0
+// @f4 0x140d4d5a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2523,7 +2523,7 @@ void BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d5d0
+// @f4 0x140d4d5d0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSInventoryInterface {
 struct Singleton;
 struct SingletonSource;
@@ -2539,7 +2539,7 @@ void BSTSingletonSDM_InitSDM_BGSInventoryInterface()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSInventoryInterface
 
-// @f4 0x140d4d600
+// @f4 0x140d4d600  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSRangeFormationsSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 void* BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create();
@@ -2553,7 +2553,7 @@ void BSTSingletonSDM_InitSDM_BGSRangeFormationsSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSRangeFormationsSingleton
 
-// @f4 0x140d4d620
+// @f4 0x140d4d620  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSSceneFillerSingleton {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main[];
@@ -2574,7 +2574,7 @@ void BSTSingletonSDM_InitSDM_BGSSceneFillerSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSSceneFillerSingleton
 
-// @f4 0x140d4d670
+// @f4 0x140d4d670  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2590,7 +2590,7 @@ void BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d6a0
+// @f4 0x140d4d6a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2606,7 +2606,7 @@ void BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d6d0
+// @f4 0x140d4d6d0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2622,7 +2622,7 @@ void BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d700
+// @f4 0x140d4d700  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSGFxEventBuffer_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2638,7 +2638,7 @@ void BSTSingletonSDM_BSGFxEventBuffer_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSGFxEventBuffer_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d730
+// @f4 0x140d4d730  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2654,7 +2654,7 @@ void BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d760
+// @f4 0x140d4d760  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSInputDeviceManager {
 struct Singleton;
 struct SingletonSource;
@@ -2670,7 +2670,7 @@ void BSTSingletonSDM_InitSDM_BSInputDeviceManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSInputDeviceManager
 
-// @f4 0x140d4d790
+// @f4 0x140d4d790  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2686,7 +2686,7 @@ void BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d7c0
+// @f4 0x140d4d7c0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSResourceReloadManager {
 struct Singleton;
 struct SingletonSource;
@@ -2702,7 +2702,7 @@ void BSTSingletonSDM_InitSDM_BSResourceReloadManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSResourceReloadManager
 
-// @f4 0x140d4d7f0
+// @f4 0x140d4d7f0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSScaleformManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2718,7 +2718,7 @@ void BSTSingletonSDM_BSScaleformManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSScaleformManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d820
+// @f4 0x140d4d820  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2734,7 +2734,7 @@ void BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d850
+// @f4 0x140d4d850  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BackgroundScreenModel {
 struct Singleton;
 struct SingletonSource;
@@ -2750,7 +2750,7 @@ void BSTSingletonSDM_InitSDM_BackgroundScreenModel()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BackgroundScreenModel
 
-// @f4 0x140d4d880
+// @f4 0x140d4d880  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_CharacterCollisionHandler {
 struct Singleton;
 struct SingletonSource;
@@ -2766,7 +2766,7 @@ void BSTSingletonSDM_InitSDM_CharacterCollisionHandler()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_CharacterCollisionHandler
 
-// @f4 0x140d4d8b0
+// @f4 0x140d4d8b0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2782,7 +2782,7 @@ void BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d910
+// @f4 0x140d4d910  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2798,7 +2798,7 @@ void BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d940
+// @f4 0x140d4d940  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2814,7 +2814,7 @@ void BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d970
+// @f4 0x140d4d970  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_FOCollisionListener {
 struct Singleton;
 struct SingletonSource;
@@ -2830,7 +2830,7 @@ void BSTSingletonSDM_InitSDM_FOCollisionListener()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_FOCollisionListener
 
-// @f4 0x140d4d9a0
+// @f4 0x140d4d9a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2846,7 +2846,7 @@ void BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4d9d0
+// @f4 0x140d4d9d0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_FlatScreenModel_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;
@@ -2861,7 +2861,7 @@ void BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4da00
+// @f4 0x140d4da00  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_GameUIModel_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct GameUIModel;
 
@@ -2878,7 +2878,7 @@ void BSTSingletonSDM_GameUIModel_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_GameUIModel_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4da30
+// @f4 0x140d4da30  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_GameVM_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2894,7 +2894,7 @@ void BSTSingletonSDM_GameVM_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_GameVM_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4da60
+// @f4 0x140d4da60  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -2910,7 +2910,7 @@ void BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4da90
+// @f4 0x140d4da90  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 // BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_InitSDM: lazily creates the cached singleton the first time it is needed.
 
@@ -2932,7 +2932,7 @@ void BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dac0
+// @f4 0x140d4dac0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_HolotapeDataManager {
 struct Singleton;
 struct SingletonSource;
@@ -2948,7 +2948,7 @@ void BSTSingletonSDM_InitSDM_HolotapeDataManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HolotapeDataManager
 
-// @f4 0x140d4daf0
+// @f4 0x140d4daf0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_LooksMenuEventHelper {
 struct Singleton;
 struct SingletonSource;
@@ -2964,7 +2964,7 @@ void BSTSingletonSDM_InitSDM_LooksMenuEventHelper()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_LooksMenuEventHelper
 
-// @f4 0x140d4db50
+// @f4 0x140d4db50  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void* BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create();
@@ -2978,7 +2978,7 @@ void BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4db70
+// @f4 0x140d4db70  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_Hazard_Manager_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main_3[];
@@ -2999,7 +2999,7 @@ void BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dbc0
+// @f4 0x140d4dbc0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_NonActorMagicCaster {
 struct Singleton;
 struct SingletonSource;
@@ -3015,7 +3015,7 @@ void BSTSingletonSDM_InitSDM_NonActorMagicCaster()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_NonActorMagicCaster
 
-// @f4 0x140d4dbf0
+// @f4 0x140d4dbf0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3031,7 +3031,7 @@ void BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dc20
+// @f4 0x140d4dc20  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3047,7 +3047,7 @@ void BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dc50
+// @f4 0x140d4dc50  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_InitSDM {
 // One-time initializer for the MenuCursor singleton: constructs it into the
 // static buffer on first use.  // src: PDB 1.10.155
@@ -3064,7 +3064,7 @@ void BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dc80
+// @f4 0x140d4dc80  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3080,7 +3080,7 @@ void BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dcb0
+// @f4 0x140d4dcb0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3096,7 +3096,7 @@ void BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dce0
+// @f4 0x140d4dce0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_MovementAvoidBoxManager {
 struct Singleton;
 struct SingletonSource;
@@ -3112,7 +3112,7 @@ void BSTSingletonSDM_InitSDM_MovementAvoidBoxManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MovementAvoidBoxManager
 
-// @f4 0x140d4dd10
+// @f4 0x140d4dd10  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_MovementAvoidanceManager {
 struct Singleton;
 struct SingletonSource;
@@ -3128,7 +3128,7 @@ void BSTSingletonSDM_InitSDM_MovementAvoidanceManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MovementAvoidanceManager
 
-// @f4 0x140d4dd40
+// @f4 0x140d4dd40  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_MovementNavmeshBoundsManager {
 struct Singleton;
 struct SingletonSource;
@@ -3144,7 +3144,7 @@ void BSTSingletonSDM_InitSDM_MovementNavmeshBoundsManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MovementNavmeshBoundsManager
 
-// @f4 0x140d4dd70
+// @f4 0x140d4dd70  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_MultiActivateManager {
 struct Singleton;
 struct SingletonSource;
@@ -3160,7 +3160,7 @@ void BSTSingletonSDM_InitSDM_MultiActivateManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MultiActivateManager
 
-// @f4 0x140d4dda0
+// @f4 0x140d4dda0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_NavMeshObstacleManager {
 struct Singleton;
 struct SingletonSource;
@@ -3176,7 +3176,7 @@ void BSTSingletonSDM_InitSDM_NavMeshObstacleManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_NavMeshObstacleManager
 
-// @f4 0x140d4ddd0
+// @f4 0x140d4ddd0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3192,7 +3192,7 @@ void BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4de00
+// @f4 0x140d4de00  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3208,7 +3208,7 @@ void BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4de30
+// @f4 0x140d4de30  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_PipboyManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3224,7 +3224,7 @@ void BSTSingletonSDM_PipboyManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PipboyManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4de60
+// @f4 0x140d4de60  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3240,7 +3240,7 @@ void BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4de90
+// @f4 0x140d4de90  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_ProcessLists_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3256,7 +3256,7 @@ void BSTSingletonSDM_ProcessLists_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ProcessLists_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dec0
+// @f4 0x140d4dec0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_StaticAvoidNodeManager {
 struct Singleton;
 struct SingletonSource;
@@ -3272,7 +3272,7 @@ void BSTSingletonSDM_InitSDM_StaticAvoidNodeManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_StaticAvoidNodeManager
 
-// @f4 0x140d4def0
+// @f4 0x140d4def0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int cBuffer_32_Main_2;
@@ -3299,7 +3299,7 @@ void BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4df60
+// @f4 0x140d4df60  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3315,7 +3315,7 @@ void BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4df90
+// @f4 0x140d4df90  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_UIBlurManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3331,7 +3331,7 @@ void BSTSingletonSDM_UIBlurManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UIBlurManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dfc0
+// @f4 0x140d4dfc0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3347,7 +3347,7 @@ void BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4dff0
+// @f4 0x140d4dff0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -3363,7 +3363,7 @@ void BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140d4e020
+// @f4 0x140d4e020  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MovementControllerSetDescriptions {
 struct Singleton;
 struct SingletonSource;
@@ -3379,7 +3379,7 @@ void BSTSingletonSDMBase_InitSDM_MovementControllerSetDescriptions()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MovementControllerSetDescriptions
 
-// @f4 0x140d4e050
+// @f4 0x140d4e050  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ActorEquipManager {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_ActorEquipManager_QBuffer_cBuffer[];
@@ -3395,7 +3395,7 @@ void BSTSingletonSDMBase_InitSDM_ActorEquipManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ActorEquipManager
 
-// @f4 0x140d4e080
+// @f4 0x140d4e080  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ActorMediator {
 struct Singleton;
 struct SingletonSource;
@@ -3411,7 +3411,7 @@ void BSTSingletonSDMBase_InitSDM_ActorMediator()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ActorMediator
 
-// @f4 0x140d4e0b0
+// @f4 0x140d4e0b0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationObjects {
 struct Singleton;
 struct SingletonSource;
@@ -3427,7 +3427,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationObjects()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationObjects
 
-// @f4 0x140d4e0e0
+// @f4 0x140d4e0e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_AttractionObjectLOSManager {
 struct Singleton;
 struct SingletonSource;
@@ -3443,7 +3443,7 @@ void BSTSingletonSDMBase_InitSDM_AttractionObjectLOSManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AttractionObjectLOSManager
 
-// @f4 0x140d4e110
+// @f4 0x140d4e110  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSAIOperationsMeter {
 struct Singleton;
 struct SingletonSource;
@@ -3459,7 +3459,7 @@ void BSTSingletonSDMBase_InitSDM_BGSAIOperationsMeter()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSAIOperationsMeter
 
-// @f4 0x140d4e140
+// @f4 0x140d4e140  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSCreatedObjectManager {
 struct Singleton;
 struct SingletonSource;
@@ -3475,7 +3475,7 @@ void BSTSingletonSDMBase_InitSDM_BGSCreatedObjectManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSCreatedObjectManager
 
-// @f4 0x140d4e170
+// @f4 0x140d4e170  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSDecalManager {
 struct Singleton;
 struct SingletonSource;
@@ -3491,7 +3491,7 @@ void BSTSingletonSDMBase_InitSDM_BGSDecalManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSDecalManager
 
-// @f4 0x140d4e1a0
+// @f4 0x140d4e1a0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSDismembermentManager {
 struct Singleton;
 struct SingletonSource;
@@ -3507,7 +3507,7 @@ void BSTSingletonSDMBase_InitSDM_BGSDismembermentManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSDismembermentManager
 
-// @f4 0x140d4e1d0
+// @f4 0x140d4e1d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSFootstepManager {
 struct Singleton;
 struct SingletonSource;
@@ -3523,7 +3523,7 @@ void BSTSingletonSDMBase_InitSDM_BGSFootstepManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSFootstepManager
 
-// @f4 0x140d4e200
+// @f4 0x140d4e200  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSGrassManager {
 struct Singleton;
 struct SingletonSource;
@@ -3539,7 +3539,7 @@ void BSTSingletonSDMBase_InitSDM_BGSGrassManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSGrassManager
 
-// @f4 0x140d4e230
+// @f4 0x140d4e230  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSImpactManager {
 struct Singleton;
 struct SingletonSource;
@@ -3555,7 +3555,7 @@ void BSTSingletonSDMBase_InitSDM_BGSImpactManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSImpactManager
 
-// @f4 0x140d4e260
+// @f4 0x140d4e260  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSInventoryInterface {
 struct Singleton;
 struct SingletonSource;
@@ -3571,7 +3571,7 @@ void BSTSingletonSDMBase_InitSDM_BGSInventoryInterface()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSInventoryInterface
 
-// @f4 0x140d4e290
+// @f4 0x140d4e290  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSRangeFormationsSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 void* BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Create();
@@ -3585,7 +3585,7 @@ void BSTSingletonSDMBase_InitSDM_BGSRangeFormationsSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSRangeFormationsSingleton
 
-// @f4 0x140d4e2b0
+// @f4 0x140d4e2b0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSSceneFillerSingleton {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main[];
@@ -3606,7 +3606,7 @@ void BSTSingletonSDMBase_InitSDM_BGSSceneFillerSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSSceneFillerSingleton
 
-// @f4 0x140d4e300
+// @f4 0x140d4e300  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSStoryManager {
 struct Singleton;
 struct SingletonSource;
@@ -3622,7 +3622,7 @@ void BSTSingletonSDMBase_InitSDM_BGSStoryManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSStoryManager
 
-// @f4 0x140d4e330
+// @f4 0x140d4e330  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSStoryTeller {
 struct Singleton;
 struct SingletonSource;
@@ -3638,7 +3638,7 @@ void BSTSingletonSDMBase_InitSDM_BGSStoryTeller()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSStoryTeller
 
-// @f4 0x140d4e360
+// @f4 0x140d4e360  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSFaceGenManager {
 struct Singleton;
 struct SingletonSource;
@@ -3654,7 +3654,7 @@ void BSTSingletonSDMBase_InitSDM_BSFaceGenManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSFaceGenManager
 
-// @f4 0x140d4e390
+// @f4 0x140d4e390  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSGFxEventBuffer {
 struct Singleton;
 struct SingletonSource;
@@ -3670,7 +3670,7 @@ void BSTSingletonSDMBase_InitSDM_BSGFxEventBuffer()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSGFxEventBuffer
 
-// @f4 0x140d4e3c0
+// @f4 0x140d4e3c0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSIdleInputWatcher {
 struct Singleton;
 struct SingletonSource;
@@ -3686,7 +3686,7 @@ void BSTSingletonSDMBase_InitSDM_BSIdleInputWatcher()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSIdleInputWatcher
 
-// @f4 0x140d4e3f0
+// @f4 0x140d4e3f0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSInputDeviceManager {
 struct Singleton;
 struct SingletonSource;
@@ -3702,7 +3702,7 @@ void BSTSingletonSDMBase_InitSDM_BSInputDeviceManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSInputDeviceManager
 
-// @f4 0x140d4e420
+// @f4 0x140d4e420  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSPathEventManager {
 struct Singleton;
 struct SingletonSource;
@@ -3718,7 +3718,7 @@ void BSTSingletonSDMBase_InitSDM_BSPathEventManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSPathEventManager
 
-// @f4 0x140d4e450
+// @f4 0x140d4e450  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSResourceReloadManager {
 struct Singleton;
 struct SingletonSource;
@@ -3734,7 +3734,7 @@ void BSTSingletonSDMBase_InitSDM_BSResourceReloadManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSResourceReloadManager
 
-// @f4 0x140d4e480
+// @f4 0x140d4e480  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSScaleformManager {
 struct Singleton;
 struct SingletonSource;
@@ -3750,7 +3750,7 @@ void BSTSingletonSDMBase_InitSDM_BSScaleformManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSScaleformManager
 
-// @f4 0x140d4e4b0
+// @f4 0x140d4e4b0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTreeManager {
 struct Singleton;
 struct SingletonSource;
@@ -3766,7 +3766,7 @@ void BSTSingletonSDMBase_InitSDM_BSTreeManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTreeManager
 
-// @f4 0x140d4e4e0
+// @f4 0x140d4e4e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BackgroundScreenModel {
 struct Singleton;
 struct SingletonSource;
@@ -3782,7 +3782,7 @@ void BSTSingletonSDMBase_InitSDM_BackgroundScreenModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BackgroundScreenModel
 
-// @f4 0x140d4e510
+// @f4 0x140d4e510  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_CharacterCollisionHandler {
 struct Singleton;
 struct SingletonSource;
@@ -3798,7 +3798,7 @@ void BSTSingletonSDMBase_InitSDM_CharacterCollisionHandler()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_CharacterCollisionHandler
 
-// @f4 0x140d4e540
+// @f4 0x140d4e540  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_CombatManager {
 struct Singleton;
 struct SingletonSource;
@@ -3814,7 +3814,7 @@ void BSTSingletonSDMBase_InitSDM_CombatManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_CombatManager
 
-// @f4 0x140d4e5a0
+// @f4 0x140d4e5a0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ControlMap {
 struct Singleton;
 struct SingletonSource;
@@ -3830,7 +3830,7 @@ void BSTSingletonSDMBase_InitSDM_ControlMap()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ControlMap
 
-// @f4 0x140d4e5d0
+// @f4 0x140d4e5d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_DynamicNavmesh {
 struct Singleton;
 struct SingletonSource;
@@ -3846,7 +3846,7 @@ void BSTSingletonSDMBase_InitSDM_DynamicNavmesh()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_DynamicNavmesh
 
-// @f4 0x140d4e600
+// @f4 0x140d4e600  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_FOCollisionListener {
 struct Singleton;
 struct SingletonSource;
@@ -3862,7 +3862,7 @@ void BSTSingletonSDMBase_InitSDM_FOCollisionListener()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_FOCollisionListener
 
-// @f4 0x140d4e630
+// @f4 0x140d4e630  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_FavoritesManager {
 struct Singleton;
 struct SingletonSource;
@@ -3878,7 +3878,7 @@ void BSTSingletonSDMBase_InitSDM_FavoritesManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_FavoritesManager
 
-// @f4 0x140d4e660
+// @f4 0x140d4e660  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_FlatScreenModel {
 struct Singleton;
 struct SingletonSource;
@@ -3894,7 +3894,7 @@ void BSTSingletonSDMBase_InitSDM_FlatScreenModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_FlatScreenModel
 
-// @f4 0x140d4e690
+// @f4 0x140d4e690  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_GameUIModel {
 struct GameUIModel;
 
@@ -3911,7 +3911,7 @@ void BSTSingletonSDMBase_InitSDM_GameUIModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_GameUIModel
 
-// @f4 0x140d4e6c0
+// @f4 0x140d4e6c0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_GameVM_BSTSingletonSDMOpStaticBuffer {
 struct Singleton;
 struct SingletonSource;
@@ -3927,7 +3927,7 @@ void BSTSingletonSDMBase_InitSDM_GameVM_BSTSingletonSDMOpStaticBuffer()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_GameVM_BSTSingletonSDMOpStaticBuffer
 
-// @f4 0x140d4e6f0
+// @f4 0x140d4e6f0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDScreenModel {
 struct Singleton;
 struct SingletonSource;
@@ -3943,7 +3943,7 @@ void BSTSingletonSDMBase_InitSDM_HUDScreenModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDScreenModel
 
-// @f4 0x140d4e720
+// @f4 0x140d4e720  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_HelpMessageManager {
 struct Singleton;
 struct SingletonSource;
@@ -3959,7 +3959,7 @@ void BSTSingletonSDMBase_InitSDM_HelpMessageManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HelpMessageManager
 
-// @f4 0x140d4e750
+// @f4 0x140d4e750  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_HolotapeDataManager {
 struct Singleton;
 struct SingletonSource;
@@ -3975,7 +3975,7 @@ void BSTSingletonSDMBase_InitSDM_HolotapeDataManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HolotapeDataManager
 
-// @f4 0x140d4e780
+// @f4 0x140d4e780  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_LooksMenuEventHelper {
 struct LookupTable;
 struct LookupEntry;
@@ -3993,7 +3993,7 @@ void BSTSingletonSDMBase_InitSDM_LooksMenuEventHelper()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_LooksMenuEventHelper
 
-// @f4 0x140d4e7e0
+// @f4 0x140d4e7e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Explosion {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void* BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create();
@@ -4007,7 +4007,7 @@ void BSTSingletonSDMBase_InitSDM_Explosion()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Explosion
 
-// @f4 0x140d4e800
+// @f4 0x140d4e800  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Hazard {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_Hazard_Manager_QBuffer_cBuffer[];
 extern unsigned char cBuffer_8_Main_3[];
@@ -4028,7 +4028,7 @@ void BSTSingletonSDMBase_InitSDM_Hazard()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Hazard
 
-// @f4 0x140d4e850
+// @f4 0x140d4e850  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_NonActorMagicCaster {
 struct Singleton;
 struct SingletonSource;
@@ -4044,7 +4044,7 @@ void BSTSingletonSDMBase_InitSDM_NonActorMagicCaster()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_NonActorMagicCaster
 
-// @f4 0x140d4e880
+// @f4 0x140d4e880  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Projectile {
 struct Singleton;
 struct SingletonSource;
@@ -4060,7 +4060,7 @@ void BSTSingletonSDMBase_InitSDM_Projectile()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Projectile
 
-// @f4 0x140d4e8b0
+// @f4 0x140d4e8b0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MenuControls {
 struct Singleton;
 struct SingletonSource;
@@ -4076,7 +4076,7 @@ void BSTSingletonSDMBase_InitSDM_MenuControls()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MenuControls
 
-// @f4 0x140d4e8e0
+// @f4 0x140d4e8e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MenuCursor {
 struct Singleton;
 struct SingletonSource;
@@ -4092,7 +4092,7 @@ void BSTSingletonSDMBase_InitSDM_MenuCursor()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MenuCursor
 
-// @f4 0x140d4e910
+// @f4 0x140d4e910  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MenuTopicManager {
 struct Singleton;
 struct SingletonSource;
@@ -4108,7 +4108,7 @@ void BSTSingletonSDMBase_InitSDM_MenuTopicManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MenuTopicManager
 
-// @f4 0x140d4e940
+// @f4 0x140d4e940  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MessageMenuManager {
 struct Singleton;
 struct SingletonSource;
@@ -4124,7 +4124,7 @@ void BSTSingletonSDMBase_InitSDM_MessageMenuManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MessageMenuManager
 
-// @f4 0x140d4e970
+// @f4 0x140d4e970  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MovementAvoidBoxManager {
 struct Singleton;
 struct SingletonSource;
@@ -4140,7 +4140,7 @@ void BSTSingletonSDMBase_InitSDM_MovementAvoidBoxManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MovementAvoidBoxManager
 
-// @f4 0x140d4e9a0
+// @f4 0x140d4e9a0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MovementAvoidanceManager {
 struct Singleton;
 struct SingletonSource;
@@ -4156,7 +4156,7 @@ void BSTSingletonSDMBase_InitSDM_MovementAvoidanceManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MovementAvoidanceManager
 
-// @f4 0x140d4e9d0
+// @f4 0x140d4e9d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MovementNavmeshBoundsManager {
 struct Singleton;
 struct SingletonSource;
@@ -4172,7 +4172,7 @@ void BSTSingletonSDMBase_InitSDM_MovementNavmeshBoundsManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MovementNavmeshBoundsManager
 
-// @f4 0x140d4ea00
+// @f4 0x140d4ea00  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_MultiActivateManager {
 struct Singleton;
 struct SingletonSource;
@@ -4188,7 +4188,7 @@ void BSTSingletonSDMBase_InitSDM_MultiActivateManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MultiActivateManager
 
-// @f4 0x140d4ea30
+// @f4 0x140d4ea30  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_NavMeshObstacleManager {
 struct Singleton;
 struct SingletonSource;
@@ -4204,7 +4204,7 @@ void BSTSingletonSDMBase_InitSDM_NavMeshObstacleManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_NavMeshObstacleManager
 
-// @f4 0x140d4ea60
+// @f4 0x140d4ea60  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Pathing {
 struct Singleton;
 struct SingletonSource;
@@ -4220,7 +4220,7 @@ void BSTSingletonSDMBase_InitSDM_Pathing()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Pathing
 
-// @f4 0x140d4ea90
+// @f4 0x140d4ea90  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_PipboyDataManager {
 struct Singleton;
 struct SingletonSource;
@@ -4236,7 +4236,7 @@ void BSTSingletonSDMBase_InitSDM_PipboyDataManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_PipboyDataManager
 
-// @f4 0x140d4eac0
+// @f4 0x140d4eac0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_PipboyManager {
 struct Singleton;
 struct SingletonSource;
@@ -4252,7 +4252,7 @@ void BSTSingletonSDMBase_InitSDM_PipboyManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_PipboyManager
 
-// @f4 0x140d4eaf0
+// @f4 0x140d4eaf0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_PlayerControls {
 struct Singleton;
 struct SingletonSource;
@@ -4268,7 +4268,7 @@ void BSTSingletonSDMBase_InitSDM_PlayerControls()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_PlayerControls
 
-// @f4 0x140d4eb20
+// @f4 0x140d4eb20  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ProcessLists {
 struct Singleton;
 struct SingletonSource;
@@ -4284,7 +4284,7 @@ void BSTSingletonSDMBase_InitSDM_ProcessLists()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ProcessLists
 
-// @f4 0x140d4eb50
+// @f4 0x140d4eb50  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_StaticAvoidNodeManager {
 struct Singleton;
 struct SingletonSource;
@@ -4300,7 +4300,7 @@ void BSTSingletonSDMBase_InitSDM_StaticAvoidNodeManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_StaticAvoidNodeManager
 
-// @f4 0x140d4eb80
+// @f4 0x140d4eb80  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_SubtitleManager {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int cBuffer_32_Main_2;
@@ -4327,7 +4327,7 @@ void BSTSingletonSDMBase_InitSDM_SubtitleManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SubtitleManager
 
-// @f4 0x140d4ebf0
+// @f4 0x140d4ebf0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_UI3DSceneManager {
 struct Singleton;
 struct SingletonSource;
@@ -4343,7 +4343,7 @@ void BSTSingletonSDMBase_InitSDM_UI3DSceneManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UI3DSceneManager
 
-// @f4 0x140d4ec20
+// @f4 0x140d4ec20  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_UIBlurManager {
 struct Singleton;
 struct SingletonSource;
@@ -4359,7 +4359,7 @@ void BSTSingletonSDMBase_InitSDM_UIBlurManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UIBlurManager
 
-// @f4 0x140d4ec50
+// @f4 0x140d4ec50  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_UISaveLoadManager {
 struct Singleton;
 struct SingletonSource;
@@ -4375,7 +4375,7 @@ void BSTSingletonSDMBase_InitSDM_UISaveLoadManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UISaveLoadManager
 
-// @f4 0x140d4ec80
+// @f4 0x140d4ec80  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_VATS {
 struct Singleton;
 struct SingletonSource;
@@ -4391,7 +4391,7 @@ void BSTSingletonSDMBase_InitSDM_VATS()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_VATS
 
-// @f4 0x140d4ecc0
+// @f4 0x140d4ecc0  bssystemutilities/BSAwardsSystemUtility.h:30
 namespace ns_BSAwardsSystemUtility_Initialize {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSAwardsSystemUtility_Initialize(char* self)
@@ -4403,7 +4403,7 @@ void BSAwardsSystemUtility_Initialize(char* self)
 }
 }   // namespace ns_BSAwardsSystemUtility_Initialize
 
-// @f4 0x140d4ed10
+// @f4 0x140d4ed10  game/misc/Main.cpp:1293
 namespace ns_InitGameDataThread_IsActive {
 void BSThread_Close(char*);
 extern char* InitGameDataThread_pInstance;
@@ -4427,7 +4427,7 @@ bool InitGameDataThread_IsActive()
 }
 }   // namespace ns_InitGameDataThread_IsActive
 
-// @f4 0x140d4ed80
+// @f4 0x140d4ed80  bssystem/BSPackedTaskQueue.h:189
 namespace ns_BSPackedTaskQueue_Kill {
 class BSPackedTaskQueue {
 public:
@@ -4450,7 +4450,7 @@ void BSPackedTaskQueue::BSPackedTaskQueue_Kill()
 }
 }   // namespace ns_BSPackedTaskQueue_Kill
 
-// @f4 0x140d4edc0
+// @f4 0x140d4edc0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MovementControllerSetDescriptions {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementControllerSetDescriptions;
 void MovementControllerSetDescriptions_dtor(void*);
@@ -4465,7 +4465,7 @@ void BSTSingletonSDM_KillSDM_MovementControllerSetDescriptions()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MovementControllerSetDescriptions
 
-// @f4 0x140d4edf0
+// @f4 0x140d4edf0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern "C" {
     void BSTEventSource_ActorEquipManagerEvent_Event_dtor(void* arg1);
@@ -4487,7 +4487,7 @@ void BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4ee20
+// @f4 0x140d4ee20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator_global;  // the singleton, constructed in a static buffer
@@ -4508,7 +4508,7 @@ void ActorMediatorSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ActorMediator_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4ee50
+// @f4 0x140d4ee50  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 void AnimationObjects_dtor(void*);
@@ -4523,7 +4523,7 @@ void BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_AnimationObjects_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4ee80
+// @f4 0x140d4ee80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AttractionObjectLOSManager {
 extern void* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 void AttractionObjectLOSManager_dtor(void*);
@@ -4538,7 +4538,7 @@ void BSTSingletonSDM_KillSDM_AttractionObjectLOSManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AttractionObjectLOSManager
 
-// @f4 0x140d4eec0
+// @f4 0x140d4eec0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_dtor(void*);
@@ -4553,7 +4553,7 @@ void BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4eef0
+// @f4 0x140d4eef0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSDismembermentManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
 void BGSDismembermentManager_dtor(void*);
@@ -4568,7 +4568,7 @@ void BSTSingletonSDM_KillSDM_BGSDismembermentManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSDismembermentManager
 
-// @f4 0x140d4ef20
+// @f4 0x140d4ef20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSFootstepManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // BGSFootstepManager: the singleton object (destroyed through its virtual destructor).
 class BGSFootstepManager {
@@ -4594,7 +4594,7 @@ void BGSFootstepManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSFootstepManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4ef50
+// @f4 0x140d4ef50  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 void BGSGrassManager_dtor(void*);
@@ -4609,7 +4609,7 @@ void BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSGrassManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4ef80
+// @f4 0x140d4ef80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager_global;  // the singleton, constructed in a static buffer
@@ -4630,7 +4630,7 @@ void BGSImpactManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSImpactManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4efb0
+// @f4 0x140d4efb0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSInventoryInterface {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void BGSInventoryInterface_dtor(void*);
@@ -4645,7 +4645,7 @@ void BSTSingletonSDM_KillSDM_BGSInventoryInterface()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSInventoryInterface
 
-// @f4 0x140d4efe0
+// @f4 0x140d4efe0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSRangeFormationsSingleton {
 extern "C" void BSTScatterTableBase_dtor_RangeLeaderInfo(void* self);
 extern "C" void BSTScatterTableBase_dtor_RangeFollowerInfo(void* self);
@@ -4662,7 +4662,7 @@ extern "C" void BSTSingletonSDM_KillSDM_BGSRangeFormationsSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSRangeFormationsSingleton
 
-// @f4 0x140d4f020
+// @f4 0x140d4f020  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSSceneFillerSingleton {
 // BSTSingletonSDM_KillSDM_BGSSceneFillerSingleton: tears down the object that BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton points to, when there is one: destroys it in place (its
 // array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -4707,7 +4707,7 @@ void BSTSingletonSDM_KillSDM_BGSSceneFillerSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSSceneFillerSingleton
 
-// @f4 0x140d4f070
+// @f4 0x140d4f070  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;  // the singleton, constructed in a static buffer
@@ -4728,7 +4728,7 @@ void BGSStoryManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSStoryManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f0a0
+// @f4 0x140d4f0a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;  // the singleton, constructed in a static buffer
@@ -4749,7 +4749,7 @@ void BGSStoryTellerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSStoryTeller_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f0d0
+// @f4 0x140d4f0d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 void BSFaceGenManager_dtor(void*);
@@ -4764,7 +4764,7 @@ void BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSFaceGenManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f110
+// @f4 0x140d4f110  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct BSIdleInputWatcher
 {
@@ -4790,7 +4790,7 @@ void BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSIdleInputWatcher_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f140
+// @f4 0x140d4f140  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSInputDeviceManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 void BSInputDeviceManager_dtor(void*);
@@ -4805,7 +4805,7 @@ void BSTSingletonSDM_KillSDM_BSInputDeviceManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSInputDeviceManager
 
-// @f4 0x140d4f170
+// @f4 0x140d4f170  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSInputEnableManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_dtor(void*);
@@ -4820,7 +4820,7 @@ void BSTSingletonSDM_KillSDM_BSInputEnableManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSInputEnableManager
 
-// @f4 0x140d4f1a0
+// @f4 0x140d4f1a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 void BSMaterialManager_dtor(void*);
@@ -4835,7 +4835,7 @@ void BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f1d0
+// @f4 0x140d4f1d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;  // the singleton, constructed in a static buffer
@@ -4856,7 +4856,7 @@ void BSPathEventManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSPathEventManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f200
+// @f4 0x140d4f200  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSResourceReloadManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSResourceReloadManager;
 void BSResourceReloadManager_dtor(void*);
@@ -4871,7 +4871,7 @@ void BSTSingletonSDM_KillSDM_BSResourceReloadManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSResourceReloadManager
 
-// @f4 0x140d4f230
+// @f4 0x140d4f230  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSScaleformManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // BSScaleformManager: the singleton object (destroyed through its virtual destructor).
 class BSScaleformManager {
@@ -4897,7 +4897,7 @@ void BSScaleformManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSScaleformManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f260
+// @f4 0x140d4f260  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSThreadStagesManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 void BSThreadStagesManager_dtor(void*);
@@ -4912,7 +4912,7 @@ void BSTSingletonSDM_KillSDM_BSThreadStagesManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSThreadStagesManager
 
-// @f4 0x140d4f290
+// @f4 0x140d4f290  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 void BSTreeManager_dtor(void*);
@@ -4927,7 +4927,7 @@ void BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSTreeManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f2c0
+// @f4 0x140d4f2c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BackgroundScreenModel {
 extern void* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 void BackgroundScreenModel_dtor(void*);
@@ -4942,7 +4942,7 @@ void BSTSingletonSDM_KillSDM_BackgroundScreenModel()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BackgroundScreenModel
 
-// @f4 0x140d4f2f0
+// @f4 0x140d4f2f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 void Calendar_dtor(void*);
@@ -4957,7 +4957,7 @@ void BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Calendar_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f320
+// @f4 0x140d4f320  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_CharacterCollisionHandler {
 // CharacterCollisionHandler: the singleton object (destroyed through its virtual destructor).
 class CharacterCollisionHandler {
@@ -4983,7 +4983,7 @@ void CharacterCollisionHandlerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_CharacterCollisionHandler
 
-// @f4 0x140d4f350
+// @f4 0x140d4f350  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 void CombatManager_dtor(void*);
@@ -4998,7 +4998,7 @@ void BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_CombatManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f380
+// @f4 0x140d4f380  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_ConsoleLog_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_dtor(void*);
@@ -5013,7 +5013,7 @@ void BSTSingletonSDM_ConsoleLog_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ConsoleLog_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f3b0
+// @f4 0x140d4f3b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_dtor(void*);
@@ -5028,7 +5028,7 @@ void BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f3e0
+// @f4 0x140d4f3e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 void DynamicNavmesh_dtor(void*);
@@ -5043,7 +5043,7 @@ void BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_DynamicNavmesh_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f410
+// @f4 0x140d4f410  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_FOCollisionListener {
 
 extern FOCollisionListener* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;  // the singleton, constructed in a static buffer
@@ -5064,7 +5064,7 @@ void FOCollisionListenerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_FOCollisionListener
 
-// @f4 0x140d4f440
+// @f4 0x140d4f440  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct FavoritesManager
 {
@@ -5082,7 +5082,7 @@ void BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_FavoritesManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f470
+// @f4 0x140d4f470  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern FlatScreenModel* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;  // the singleton, constructed in a static buffer
@@ -5103,7 +5103,7 @@ void FlatScreenModelSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_FlatScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f4a0
+// @f4 0x140d4f4a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_GameUIModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // GameUIModel: the singleton object (destroyed through its virtual destructor).
 class GameUIModel {
@@ -5129,7 +5129,7 @@ void GameUIModelSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_GameUIModel_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f4d0
+// @f4 0x140d4f4d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_GameVM_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // GameVM: the singleton object (destroyed through its virtual destructor).
 class GameVM {
@@ -5155,7 +5155,7 @@ void GameVMSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_GameVM_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f500
+// @f4 0x140d4f500  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;  // the singleton, constructed in a static buffer
@@ -5176,7 +5176,7 @@ void HUDScreenModelSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_HUDScreenModel_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f530
+// @f4 0x140d4f530  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct HelpMessageManager
 {
@@ -5194,7 +5194,7 @@ void BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_HelpMessageManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f560
+// @f4 0x140d4f560  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HolotapeDataManager {
 
 extern HolotapeDataManager* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;  // the singleton, constructed in a static buffer
@@ -5215,7 +5215,7 @@ void HolotapeDataManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HolotapeDataManager
 
-// @f4 0x140d4f590
+// @f4 0x140d4f590  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_LooksMenuEventHelper {
 extern "C" {
     void BSTEventSource_LooksMenuEvent_dtor(void* arg1);
@@ -5237,7 +5237,7 @@ void BSTSingletonSDM_KillSDM_LooksMenuEventHelper()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_LooksMenuEventHelper
 
-// @f4 0x140d4f5c0
+// @f4 0x140d4f5c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_MainCullingCamera_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // `anonymous_namespace'::MainCullingCamera: the singleton object (destroyed through its virtual destructor).
 class MainCullingCamera {
@@ -5263,7 +5263,7 @@ void Anonymous_namespace_MainCullingCameraSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MainCullingCamera_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f5f0
+// @f4 0x140d4f5f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void Explosion_Manager_dtor(void*);
@@ -5278,7 +5278,7 @@ void BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Explosion_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f620
+// @f4 0x140d4f620  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -5316,7 +5316,7 @@ void BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Hazard_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f670
+// @f4 0x140d4f670  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_NonActorMagicCaster {
 // BSTSingletonSDM_KillSDM_NonActorMagicCaster: tears down the object that BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster points to, when there is one: destroys it in place (its
 // array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -5361,7 +5361,7 @@ void BSTSingletonSDM_KillSDM_NonActorMagicCaster()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_NonActorMagicCaster
 
-// @f4 0x140d4f6c0
+// @f4 0x140d4f6c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_Projectile;
 void Projectile_Manager_dtor(void*);
@@ -5376,7 +5376,7 @@ void BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Projectile_Manager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f6f0
+// @f4 0x140d4f6f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
 void MenuControls_dtor(void*);
@@ -5391,7 +5391,7 @@ void BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuControls_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f720
+// @f4 0x140d4f720  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct MenuCursor
 {
@@ -5409,7 +5409,7 @@ void BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuCursor_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f750
+// @f4 0x140d4f750  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;  // the singleton, constructed in a static buffer
@@ -5430,7 +5430,7 @@ void MenuTopicManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MenuTopicManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f780
+// @f4 0x140d4f780  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 void MessageMenuManager_dtor(void*);
@@ -5445,7 +5445,7 @@ void BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_MessageMenuManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f7b0
+// @f4 0x140d4f7b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MovementAvoidBoxManager {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 void MovementAvoidBoxManager_dtor(void*);
@@ -5460,7 +5460,7 @@ void BSTSingletonSDM_KillSDM_MovementAvoidBoxManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MovementAvoidBoxManager
 
-// @f4 0x140d4f7e0
+// @f4 0x140d4f7e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MovementAvoidanceManager {
 // MovementAvoidanceManager: the singleton object (destroyed through its virtual destructor).
 class MovementAvoidanceManager {
@@ -5486,7 +5486,7 @@ void MovementAvoidanceManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MovementAvoidanceManager
 
-// @f4 0x140d4f810
+// @f4 0x140d4f810  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MovementNavmeshBoundsManager {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 void MovementNavmeshBoundsManager_dtor(void*);
@@ -5501,7 +5501,7 @@ void BSTSingletonSDM_KillSDM_MovementNavmeshBoundsManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MovementNavmeshBoundsManager
 
-// @f4 0x140d4f840
+// @f4 0x140d4f840  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MultiActivateManager {
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;  // the singleton, constructed in a static buffer
@@ -5522,7 +5522,7 @@ void MultiActivateManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MultiActivateManager
 
-// @f4 0x140d4f870
+// @f4 0x140d4f870  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_NavMeshObstacleManager {
 extern void* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 void NavMeshObstacleManager_dtor(void*);
@@ -5537,7 +5537,7 @@ void BSTSingletonSDM_KillSDM_NavMeshObstacleManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_NavMeshObstacleManager
 
-// @f4 0x140d4f8a0
+// @f4 0x140d4f8a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // Pathing: the singleton object (destroyed through its virtual destructor).
 class Pathing {
@@ -5563,7 +5563,7 @@ void PathingSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Pathing_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f8d0
+// @f4 0x140d4f8d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void PipboyDataManager_dtor(void*);
@@ -5578,7 +5578,7 @@ void BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PipboyDataManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f900
+// @f4 0x140d4f900  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_PipboyManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // PipboyManager: the singleton object (destroyed through its virtual destructor).
 class PipboyManager {
@@ -5604,7 +5604,7 @@ void PipboyManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PipboyManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f930
+// @f4 0x140d4f930  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct PlayerControls
 {
@@ -5622,7 +5622,7 @@ void BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f960
+// @f4 0x140d4f960  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_ProcessLists_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // ProcessLists: the singleton object (destroyed through its virtual destructor).
 class ProcessLists {
@@ -5648,7 +5648,7 @@ void ProcessListsSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_ProcessLists_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4f990
+// @f4 0x140d4f990  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_StaticAvoidNodeManager {
 // StaticAvoidNodeManager: the singleton object (destroyed through its virtual destructor).
 class StaticAvoidNodeManager {
@@ -5674,7 +5674,7 @@ void StaticAvoidNodeManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_StaticAvoidNodeManager
 
-// @f4 0x140d4f9c0
+// @f4 0x140d4f9c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern "C" void BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void* self);
@@ -5691,7 +5691,7 @@ extern "C" void BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_Ki
 }
 }   // namespace ns_BSTSingletonSDM_SubtitleManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fa00
+// @f4 0x140d4fa00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 void UI3DSceneManager_dtor(void*);
@@ -5706,7 +5706,7 @@ void BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UI3DSceneManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fa30
+// @f4 0x140d4fa30  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_KillSDM {
 struct UI
 {
@@ -5727,7 +5727,7 @@ void BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fa60
+// @f4 0x140d4fa60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_UIBlurManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 // UIBlurManager: the singleton object (destroyed through its virtual destructor).
 class UIBlurManager {
@@ -5753,7 +5753,7 @@ void UIBlurManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UIBlurManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fa90
+// @f4 0x140d4fa90  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_UIMessageQueue_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void UIMessageQueue_dtor(void*);
@@ -5768,7 +5768,7 @@ void BSTSingletonSDM_UIMessageQueue_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UIMessageQueue_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fac0
+// @f4 0x140d4fac0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;  // the singleton, constructed in a static buffer
@@ -5789,7 +5789,7 @@ void UISaveLoadManagerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UISaveLoadManager_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4faf0
+// @f4 0x140d4faf0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;  // the singleton, constructed in a static buffer
@@ -5810,7 +5810,7 @@ void VATSSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_VATS_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x140d4fb20
+// @f4 0x140d4fb20  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MovementControllerSetDescriptions {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementControllerSetDescriptions;
 void MovementControllerSetDescriptions_dtor(void*);
@@ -5825,7 +5825,7 @@ void BSTSingletonSDMBase_KillSDM_MovementControllerSetDescriptions()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MovementControllerSetDescriptions
 
-// @f4 0x140d4fb50
+// @f4 0x140d4fb50  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ActorEquipManager {
 extern "C" {
     void BSTEventSource_ActorEquipManagerEvent_Event_dtor(void* arg1);
@@ -5847,7 +5847,7 @@ void BSTSingletonSDMBase_KillSDM_ActorEquipManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ActorEquipManager
 
-// @f4 0x140d4fb80
+// @f4 0x140d4fb80  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ActorMediator {
 
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;  // the singleton, constructed in a static buffer
@@ -5868,7 +5868,7 @@ void ActorMediatorSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ActorMediator
 
-// @f4 0x140d4fbb0
+// @f4 0x140d4fbb0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationObjects {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 void AnimationObjects_dtor(void*);
@@ -5883,7 +5883,7 @@ void BSTSingletonSDMBase_KillSDM_AnimationObjects()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationObjects
 
-// @f4 0x140d4fbe0
+// @f4 0x140d4fbe0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AttractionObjectLOSManager {
 extern void* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
 void AttractionObjectLOSManager_dtor(void*);
@@ -5898,7 +5898,7 @@ void BSTSingletonSDMBase_KillSDM_AttractionObjectLOSManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AttractionObjectLOSManager
 
-// @f4 0x140d4fc20
+// @f4 0x140d4fc20  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSDecalManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_dtor(void*);
@@ -5913,7 +5913,7 @@ void BSTSingletonSDMBase_KillSDM_BGSDecalManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSDecalManager
 
-// @f4 0x140d4fc50
+// @f4 0x140d4fc50  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSDismembermentManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
 void BGSDismembermentManager_dtor(void*);
@@ -5928,7 +5928,7 @@ void BSTSingletonSDMBase_KillSDM_BGSDismembermentManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSDismembermentManager
 
-// @f4 0x140d4fc80
+// @f4 0x140d4fc80  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSFootstepManager {
 // BGSFootstepManager: the singleton object (destroyed through its virtual destructor).
 class BGSFootstepManager {
@@ -5954,7 +5954,7 @@ void BGSFootstepManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSFootstepManager
 
-// @f4 0x140d4fcb0
+// @f4 0x140d4fcb0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSGrassManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 void BGSGrassManager_dtor(void*);
@@ -5969,7 +5969,7 @@ void BSTSingletonSDMBase_KillSDM_BGSGrassManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSGrassManager
 
-// @f4 0x140d4fce0
+// @f4 0x140d4fce0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSImpactManager {
 
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;  // the singleton, constructed in a static buffer
@@ -5990,7 +5990,7 @@ void BGSImpactManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSImpactManager
 
-// @f4 0x140d4fd10
+// @f4 0x140d4fd10  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSInventoryInterface {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void BGSInventoryInterface_dtor(void* arg);
@@ -6005,7 +6005,7 @@ void BSTSingletonSDMBase_KillSDM_BGSInventoryInterface()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSInventoryInterface
 
-// @f4 0x140d4fd40
+// @f4 0x140d4fd40  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSRangeFormationsSingleton {
 void BSTScatterTableBase_dtor_RangeLeaderInfo(char*);
 void BSTScatterTableBase_dtor_RangeFollowerInfo(char*);
@@ -6023,7 +6023,7 @@ void BSTSingletonSDMBase_KillSDM_BGSRangeFormationsSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSRangeFormationsSingleton
 
-// @f4 0x140d4fd80
+// @f4 0x140d4fd80  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSSceneFillerSingleton {
 // BSTSingletonSDMBase_KillSDM_BGSSceneFillerSingleton: tears down the object that BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton points to, when there is one: destroys it in place (its
 // array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -6068,7 +6068,7 @@ void BSTSingletonSDMBase_KillSDM_BGSSceneFillerSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSSceneFillerSingleton
 
-// @f4 0x140d4fdd0
+// @f4 0x140d4fdd0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryManager {
 
 extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;  // the singleton, constructed in a static buffer
@@ -6089,7 +6089,7 @@ void BGSStoryManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryManager
 
-// @f4 0x140d4fe00
+// @f4 0x140d4fe00  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryTeller {
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;  // the singleton, constructed in a static buffer
@@ -6110,7 +6110,7 @@ void BGSStoryTellerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSStoryTeller
 
-// @f4 0x140d4fe30
+// @f4 0x140d4fe30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSFaceGenManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 void BSFaceGenManager_dtor(void*);
@@ -6125,7 +6125,7 @@ void BSTSingletonSDMBase_KillSDM_BSFaceGenManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSFaceGenManager
 
-// @f4 0x140d4fe70
+// @f4 0x140d4fe70  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSIdleInputWatcher {
 struct BSIdleInputWatcher
 {
@@ -6143,7 +6143,7 @@ void BSTSingletonSDMBase_KillSDM_BSIdleInputWatcher()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSIdleInputWatcher
 
-// @f4 0x140d4fea0
+// @f4 0x140d4fea0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSInputDeviceManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 void BSInputDeviceManager_dtor(void*);
@@ -6158,7 +6158,7 @@ void BSTSingletonSDMBase_KillSDM_BSInputDeviceManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSInputDeviceManager
 
-// @f4 0x140d4fed0
+// @f4 0x140d4fed0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEnableManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_dtor(void*);
@@ -6173,7 +6173,7 @@ void BSTSingletonSDMBase_KillSDM_BSInputEnableManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSInputEnableManager
 
-// @f4 0x140d4ff00
+// @f4 0x140d4ff00  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSMaterialManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 void BSMaterialManager_dtor(void*);
@@ -6188,7 +6188,7 @@ void BSTSingletonSDMBase_KillSDM_BSMaterialManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSMaterialManager
 
-// @f4 0x140d4ff30
+// @f4 0x140d4ff30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSPathEventManager {
 
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;  // the singleton, constructed in a static buffer
@@ -6209,7 +6209,7 @@ void BSPathEventManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSPathEventManager
 
-// @f4 0x140d4ff60
+// @f4 0x140d4ff60  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSResourceReloadManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSResourceReloadManager;
 void BSResourceReloadManager_dtor(void*);
@@ -6224,7 +6224,7 @@ void BSTSingletonSDMBase_KillSDM_BSResourceReloadManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSResourceReloadManager
 
-// @f4 0x140d4ff90
+// @f4 0x140d4ff90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformManager {
 // BSScaleformManager: the singleton object (destroyed through its virtual destructor).
 class BSScaleformManager {
@@ -6250,7 +6250,7 @@ void BSScaleformManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformManager
 
-// @f4 0x140d4ffc0
+// @f4 0x140d4ffc0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadStagesManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 void BSThreadStagesManager_dtor(void*);
@@ -6265,7 +6265,7 @@ void BSTSingletonSDMBase_KillSDM_BSThreadStagesManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadStagesManager
 
-// @f4 0x140d4fff0
+// @f4 0x140d4fff0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTreeManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 void BSTreeManager_dtor(void*);
@@ -6280,7 +6280,7 @@ void BSTSingletonSDMBase_KillSDM_BSTreeManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTreeManager
 
-// @f4 0x140d50020
+// @f4 0x140d50020  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BackgroundScreenModel {
 extern void* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 void BackgroundScreenModel_dtor(void*);
@@ -6295,7 +6295,7 @@ void BSTSingletonSDMBase_KillSDM_BackgroundScreenModel()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BackgroundScreenModel
 
-// @f4 0x140d50050
+// @f4 0x140d50050  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Calendar {
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 void Calendar_dtor(void*);
@@ -6310,7 +6310,7 @@ void BSTSingletonSDMBase_KillSDM_Calendar()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Calendar
 
-// @f4 0x140d50080
+// @f4 0x140d50080  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_CharacterCollisionHandler {
 // CharacterCollisionHandler: the singleton object (destroyed through its virtual destructor).
 class CharacterCollisionHandler {
@@ -6336,7 +6336,7 @@ void CharacterCollisionHandlerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_CharacterCollisionHandler
 
-// @f4 0x140d500b0
+// @f4 0x140d500b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_CombatManager {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 void CombatManager_dtor(void*);
@@ -6351,7 +6351,7 @@ void BSTSingletonSDMBase_KillSDM_CombatManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_CombatManager
 
-// @f4 0x140d500e0
+// @f4 0x140d500e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ConsoleLog {
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_dtor(void*);
@@ -6366,7 +6366,7 @@ void BSTSingletonSDMBase_KillSDM_ConsoleLog()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ConsoleLog
 
-// @f4 0x140d50110
+// @f4 0x140d50110  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ControlMap {
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_dtor(void*);
@@ -6381,7 +6381,7 @@ void BSTSingletonSDMBase_KillSDM_ControlMap()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ControlMap
 
-// @f4 0x140d50140
+// @f4 0x140d50140  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_DynamicNavmesh {
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 void DynamicNavmesh_dtor(void*);
@@ -6396,7 +6396,7 @@ void BSTSingletonSDMBase_KillSDM_DynamicNavmesh()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_DynamicNavmesh
 
-// @f4 0x140d50170
+// @f4 0x140d50170  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_FOCollisionListener {
 
 extern FOCollisionListener* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;  // the singleton, constructed in a static buffer
@@ -6417,7 +6417,7 @@ void FOCollisionListenerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_FOCollisionListener
 
-// @f4 0x140d501a0
+// @f4 0x140d501a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_FavoritesManager {
 struct FavoritesManager
 {
@@ -6435,7 +6435,7 @@ void BSTSingletonSDMBase_KillSDM_FavoritesManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_FavoritesManager
 
-// @f4 0x140d501d0
+// @f4 0x140d501d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_FlatScreenModel {
 
 extern FlatScreenModel* BSTSingletonSDMBase_pinstanceS_FlatScreenModel;  // the singleton, constructed in a static buffer
@@ -6456,7 +6456,7 @@ void FlatScreenModelSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_FlatScreenModel
 
-// @f4 0x140d50200
+// @f4 0x140d50200  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_GameUIModel {
 // GameUIModel: the singleton object (destroyed through its virtual destructor).
 class GameUIModel {
@@ -6482,7 +6482,7 @@ void GameUIModelSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_GameUIModel
 
-// @f4 0x140d50230
+// @f4 0x140d50230  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_GameVM {
 // GameVM: the singleton object (destroyed through its virtual destructor).
 class GameVM {
@@ -6508,7 +6508,7 @@ void GameVMSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_GameVM
 
-// @f4 0x140d50260
+// @f4 0x140d50260  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDScreenModel {
 
 extern HUDScreenModel* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;  // the singleton, constructed in a static buffer
@@ -6529,7 +6529,7 @@ void HUDScreenModelSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDScreenModel
 
-// @f4 0x140d50290
+// @f4 0x140d50290  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HelpMessageManager {
 struct HelpMessageManager
 {
@@ -6547,7 +6547,7 @@ void BSTSingletonSDMBase_KillSDM_HelpMessageManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HelpMessageManager
 
-// @f4 0x140d502c0
+// @f4 0x140d502c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HolotapeDataManager {
 
 extern HolotapeDataManager* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;  // the singleton, constructed in a static buffer
@@ -6568,7 +6568,7 @@ void HolotapeDataManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HolotapeDataManager
 
-// @f4 0x140d502f0
+// @f4 0x140d502f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_LooksMenuEventHelper {
 extern void* BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
 void BSTEventSource_LooksMenuEvent_dtor(void*);
@@ -6584,7 +6584,7 @@ void BSTSingletonSDMBase_KillSDM_LooksMenuEventHelper()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_LooksMenuEventHelper
 
-// @f4 0x140d50320
+// @f4 0x140d50320  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MainCullingCamera {
 // `anonymous_namespace'::MainCullingCamera: the singleton object (destroyed through its virtual destructor).
 class MainCullingCamera {
@@ -6610,7 +6610,7 @@ void Anonymous_namespace_MainCullingCameraSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MainCullingCamera
 
-// @f4 0x140d50350
+// @f4 0x140d50350  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Explosion {
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void Explosion_Manager_dtor(void*);
@@ -6625,7 +6625,7 @@ void BSTSingletonSDMBase_KillSDM_Explosion()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Explosion
 
-// @f4 0x140d50380
+// @f4 0x140d50380  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Hazard {
 // BSTSingletonSDMBase_KillSDM_Hazard: tears down the object that BSTSingletonSDMBase_pinstanceS_Hazard points to, when there is one: destroys it in place (its
 // array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -6670,7 +6670,7 @@ void BSTSingletonSDMBase_KillSDM_Hazard()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Hazard
 
-// @f4 0x140d503d0
+// @f4 0x140d503d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_NonActorMagicCaster {
 // BSTSingletonSDMBase_KillSDM_NonActorMagicCaster: tears down the object that BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster points to, when there is one: destroys it in place (its
 // array's block goes back to its allocator) and clears the pointer. The array uses include/ BSTArray.h; its base
@@ -6715,7 +6715,7 @@ void BSTSingletonSDMBase_KillSDM_NonActorMagicCaster()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_NonActorMagicCaster
 
-// @f4 0x140d50420
+// @f4 0x140d50420  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Projectile {
 extern void* BSTSingletonSDMBase_pinstanceS_Projectile;
 void Projectile_Manager_dtor(void*);
@@ -6730,7 +6730,7 @@ void BSTSingletonSDMBase_KillSDM_Projectile()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Projectile
 
-// @f4 0x140d50450
+// @f4 0x140d50450  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuControls {
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
 void MenuControls_dtor(void*);
@@ -6745,7 +6745,7 @@ void BSTSingletonSDMBase_KillSDM_MenuControls()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MenuControls
 
-// @f4 0x140d50480
+// @f4 0x140d50480  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuCursor {
 struct MenuCursor
 {
@@ -6763,7 +6763,7 @@ void BSTSingletonSDMBase_KillSDM_MenuCursor()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MenuCursor
 
-// @f4 0x140d504b0
+// @f4 0x140d504b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MenuTopicManager {
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;  // the singleton, constructed in a static buffer
@@ -6784,7 +6784,7 @@ void MenuTopicManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MenuTopicManager
 
-// @f4 0x140d504e0
+// @f4 0x140d504e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MessageMenuManager {
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 void MessageMenuManager_dtor(void*);
@@ -6799,7 +6799,7 @@ void BSTSingletonSDMBase_KillSDM_MessageMenuManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MessageMenuManager
 
-// @f4 0x140d50510
+// @f4 0x140d50510  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MovementAvoidBoxManager {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 void MovementAvoidBoxManager_dtor(void*);
@@ -6814,7 +6814,7 @@ void BSTSingletonSDMBase_KillSDM_MovementAvoidBoxManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MovementAvoidBoxManager
 
-// @f4 0x140d50540
+// @f4 0x140d50540  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MovementAvoidanceManager {
 // MovementAvoidanceManager: the singleton object (destroyed through its virtual destructor).
 class MovementAvoidanceManager {
@@ -6840,7 +6840,7 @@ void MovementAvoidanceManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MovementAvoidanceManager
 
-// @f4 0x140d50570
+// @f4 0x140d50570  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MovementNavmeshBoundsManager {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 void MovementNavmeshBoundsManager_dtor(void*);
@@ -6855,7 +6855,7 @@ void BSTSingletonSDMBase_KillSDM_MovementNavmeshBoundsManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MovementNavmeshBoundsManager
 
-// @f4 0x140d505a0
+// @f4 0x140d505a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MultiActivateManager {
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;  // the singleton, constructed in a static buffer
@@ -6876,7 +6876,7 @@ void MultiActivateManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MultiActivateManager
 
-// @f4 0x140d505d0
+// @f4 0x140d505d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_NavMeshObstacleManager {
 extern void* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 void NavMeshObstacleManager_dtor(void*);
@@ -6891,7 +6891,7 @@ void BSTSingletonSDMBase_KillSDM_NavMeshObstacleManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_NavMeshObstacleManager
 
-// @f4 0x140d50600
+// @f4 0x140d50600  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Pathing {
 // Pathing: the singleton object (destroyed through its virtual destructor).
 class Pathing {
@@ -6917,7 +6917,7 @@ void PathingSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Pathing
 
-// @f4 0x140d50630
+// @f4 0x140d50630  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_PipboyDataManager {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void PipboyDataManager_dtor(void*);
@@ -6932,7 +6932,7 @@ void BSTSingletonSDMBase_KillSDM_PipboyDataManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PipboyDataManager
 
-// @f4 0x140d50660
+// @f4 0x140d50660  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_PipboyManager {
 // PipboyManager: the singleton object (destroyed through its virtual destructor).
 class PipboyManager {
@@ -6958,7 +6958,7 @@ void PipboyManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PipboyManager
 
-// @f4 0x140d50690
+// @f4 0x140d50690  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_PlayerControls {
 struct PlayerControls
 {
@@ -6976,7 +6976,7 @@ void BSTSingletonSDMBase_KillSDM_PlayerControls()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PlayerControls
 
-// @f4 0x140d506c0
+// @f4 0x140d506c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ProcessLists {
 // ProcessLists: the singleton object (destroyed through its virtual destructor).
 class ProcessLists {
@@ -7002,7 +7002,7 @@ void ProcessListsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ProcessLists
 
-// @f4 0x140d506f0
+// @f4 0x140d506f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_StaticAvoidNodeManager {
 // StaticAvoidNodeManager: the singleton object (destroyed through its virtual destructor).
 class StaticAvoidNodeManager {
@@ -7028,7 +7028,7 @@ void StaticAvoidNodeManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_StaticAvoidNodeManager
 
-// @f4 0x140d50720
+// @f4 0x140d50720  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_SubtitleManager {
 void BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(char*);
 void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(char*);
@@ -7046,7 +7046,7 @@ void BSTSingletonSDMBase_KillSDM_SubtitleManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SubtitleManager
 
-// @f4 0x140d50760
+// @f4 0x140d50760  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UI3DSceneManager {
 extern void* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 void UI3DSceneManager_dtor(void*);
@@ -7061,7 +7061,7 @@ void BSTSingletonSDMBase_KillSDM_UI3DSceneManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UI3DSceneManager
 
-// @f4 0x140d50790
+// @f4 0x140d50790  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UI_BSTSingletonSDMOpStaticBuffer {
 extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -7077,7 +7077,7 @@ void BSTSingletonSDMBase_KillSDM_UI_BSTSingletonSDMOpStaticBuffer()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UI_BSTSingletonSDMOpStaticBuffer
 
-// @f4 0x140d507c0
+// @f4 0x140d507c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UIBlurManager {
 // UIBlurManager: the singleton object (destroyed through its virtual destructor).
 class UIBlurManager {
@@ -7103,7 +7103,7 @@ void UIBlurManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UIBlurManager
 
-// @f4 0x140d507f0
+// @f4 0x140d507f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UIMessageQueue {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void UIMessageQueue_dtor(void*);
@@ -7118,7 +7118,7 @@ void BSTSingletonSDMBase_KillSDM_UIMessageQueue()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UIMessageQueue
 
-// @f4 0x140d50820
+// @f4 0x140d50820  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UISaveLoadManager {
 
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;  // the singleton, constructed in a static buffer
@@ -7139,7 +7139,7 @@ void UISaveLoadManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UISaveLoadManager
 
-// @f4 0x140d50850
+// @f4 0x140d50850  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_VATS {
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;  // the singleton, constructed in a static buffer
@@ -7160,7 +7160,7 @@ void VATSSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_VATS
 
-// @f4 0x140d508c0
+// @f4 0x140d508c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
 
@@ -7176,7 +7176,7 @@ void BSTEventSinkBGSFootstepEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140d508f0
+// @f4 0x140d508f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_MainStatus {
 struct BSTEventSinkMainStatus_StageEvent;  // BSTEventSink<MainStatus::StageEvent>
 
@@ -7192,7 +7192,7 @@ void BSTEventSinkMainStatus_StageEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_MainStatus
 
-// @f4 0x140d50920
+// @f4 0x140d50920  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo()
@@ -7200,7 +7200,7 @@ void BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo
 
-// @f4 0x140d50930
+// @f4 0x140d50930  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo()
@@ -7208,7 +7208,7 @@ void BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo
 
-// @f4 0x140d50940
+// @f4 0x140d50940  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7350,7 +7350,7 @@ void Unknown::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const Unknow
 }
 }   // namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify
 
-// @f4 0x140d50c40
+// @f4 0x140d50c40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerUpdateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7492,7 +7492,7 @@ void Unknown::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_PlayerUpdateEvent_Notify
 
-// @f4 0x140d50f40
+// @f4 0x140d50f40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_MainStatus_StageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7634,7 +7634,7 @@ void Unknown::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_MainStatus_StageEvent_Notify
 
-// @f4 0x140d51240
+// @f4 0x140d51240  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7776,7 +7776,7 @@ void Unknown::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_HUDSubtitleDisplayEvent_Notify
 
-// @f4 0x140d51590
+// @f4 0x140d51590  bssystem/BSTMessageQueue.h:119
 namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop {
 struct LockedCaller;
 typedef bool (*LocalFn)(LockedCaller* self, void* arg);
@@ -7784,7 +7784,7 @@ struct LockedCaller { LocalFn* vtable; volatile long lock; bool CallLocked(void*
 bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool r = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return r; }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_Pop
 
-// @f4 0x140d516d0
+// @f4 0x140d516d0  game/misc/Main.cpp:1946
 namespace ns_CharacterCollisionMessagePlayerAdapter_ProcessEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7844,7 +7844,7 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const 
 }
 }   // namespace ns_CharacterCollisionMessagePlayerAdapter_ProcessEvent
 
-// @f4 0x140d51810
+// @f4 0x140d51810  game/misc/Main.cpp:1850
 namespace ns_MovementAvoidBoxEventAdapter_ProcessEvent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -7882,7 +7882,7 @@ uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* a
 }
 }   // namespace ns_MovementAvoidBoxEventAdapter_ProcessEvent
 
-// @f4 0x140d51970
+// @f4 0x140d51970  game/misc/Main.cpp:1898
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStartEvent {
 // src: PC_PDB_2019 0x140d51970
 
@@ -7947,7 +7947,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(TESSleepStar
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStartEvent
 
-// @f4 0x140d519e0
+// @f4 0x140d519e0  game/misc/Main.cpp:1908
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStopEvent {
 // src: PC_PDB_2019 0x140d519e0
 
@@ -7992,7 +7992,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESSleepStopEvent
 
-// @f4 0x140d51a50
+// @f4 0x140d51a50  game/misc/Main.cpp:1918
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStartEvent {
 struct RegistryState
 {
@@ -8043,7 +8043,7 @@ int32_t PathManagerPositionPlayerAdapter_ProcessEvent()
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStartEvent
 
-// @f4 0x140d51ac0
+// @f4 0x140d51ac0  game/misc/Main.cpp:1928
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStopEvent {
 // src: PC_PDB_2019 0x140d51ac0
 
@@ -8111,7 +8111,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(TESWaitStopE
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_TESWaitStopEvent
 
-// @f4 0x140d51b30
+// @f4 0x140d51b30  game/misc/Main.cpp:2060
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_PositionPlayerEvent {
 struct Message
 {
@@ -8160,7 +8160,7 @@ int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* msg)
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_PositionPlayerEvent
 
-// @f4 0x140d51b90
+// @f4 0x140d51b90  game/misc/Main.cpp:2027
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent {
 class PlayerSleepWaitMovementControllerAdapter;
 extern "C" const unsigned char PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
@@ -8180,7 +8180,7 @@ __int64 PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent
 
-// @f4 0x140d51bd0
+// @f4 0x140d51bd0  game/misc/Main.cpp:2035
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent {
 // src: RTTI (PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor)
 struct PlayerSleepWaitMovementControllerAdapter
@@ -8218,7 +8218,7 @@ int32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent(
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent
 
-// @f4 0x140d51c30
+// @f4 0x140d51c30  game/misc/Main.cpp:2043
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent {
 class PlayerSleepWaitMovementControllerAdapter;
 // The movement controller manager pointer.  src: reasoned name
@@ -8253,7 +8253,7 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent
 
-// @f4 0x140d51c70
+// @f4 0x140d51c70  game/misc/Main.cpp:2051
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStopEvent {
 
 // A handle to a reference: index and age bits.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -8356,7 +8356,7 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent(cons
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStopEvent
 
-// @f4 0x140d51cd0
+// @f4 0x140d51cd0  bssystem/BSTMessageQueue.h:97
 #pragma push_macro("ENGINE_LOCKS_H")
 namespace ns_BSTCommonMessageQueue_BSPackedTask_Push {
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
@@ -8443,7 +8443,7 @@ template bool BSTCommonMessageQueue<BSPackedTask>::Push(const BSPackedTask& mess
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_Push
 #pragma pop_macro("ENGINE_LOCKS_H")
 
-// @f4 0x140d52190
+// @f4 0x140d52190  bsmain/Setting.h:1131
 namespace ns_SettingT_RegSettingCollection_QCollection {
 extern void* SettingT_RegSettingCollection_pCollection;
 void SettingT_RegSettingCollection_InitCollection();
@@ -8455,7 +8455,7 @@ void* SettingT_RegSettingCollection_QCollection()
 }
 }   // namespace ns_SettingT_RegSettingCollection_QCollection
 
-// @f4 0x140d52290
+// @f4 0x140d52290  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_StageEventSource_QInstance {
 // src: PC_PDB_2019 0x140d52290
 
@@ -8540,7 +8540,7 @@ uint32_t* BSTSingletonImplicit_StageEventSource_QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_StageEventSource_QInstance
 
-// @f4 0x140d527a0
+// @f4 0x140d527a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSFootstepEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -8620,7 +8620,7 @@ void BSTEventSource_BGSFootstepEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_RegisterSink
 
-// @f4 0x140d52950
+// @f4 0x140d52950  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MainStatus_StageEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -8700,7 +8700,7 @@ void BSTEventSource_MainStatus_StageEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_MainStatus_StageEvent_RegisterSink
 
-// @f4 0x140d52b00
+// @f4 0x140d52b00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -8780,7 +8780,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink(Ev
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDSubtitleDisplayEvent_RegisterSink
 
-// @f4 0x140d52cf0
+// @f4 0x140d52cf0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -8797,7 +8797,7 @@ void BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140d52d50
+// @f4 0x140d52d50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_MainStatus {
 void BSTArray_RemoveFast_MainStatus(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -8814,7 +8814,7 @@ void BSTArray_RemoveFast_MainStatus(void* storage, uint32_t aiIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_RemoveFast_MainStatus
 
-// @f4 0x140d52db0
+// @f4 0x140d52db0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_float_BSPointerHandle {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -8849,7 +8849,7 @@ void BSTObjectArena_RemoveHeadPage_float_BSPointerHandle(NodeQueue* queue, bool 
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_float_BSPointerHandle
 
-// @f4 0x140d52e30
+// @f4 0x140d52e30  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor {
 struct Node
 {
@@ -8902,7 +8902,7 @@ void BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor(Object* object, bool ab
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_Actor
 
-// @f4 0x140d52eb0
+// @f4 0x140d52eb0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_float_BSPointerHandle {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
@@ -8933,7 +8933,7 @@ void** BSTObjectArena_Reserve_float_BSPointerHandle(BlockPool* pool)
 }
 }   // namespace ns_BSTObjectArena_Reserve_float_BSPointerHandle
 
-// @f4 0x140d52f40
+// @f4 0x140d52f40  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSPointerHandle_Actor {
 // One 32-entry block of a ChunkedQueue.
 struct ChunkedQueueBlock {
@@ -8987,7 +8987,7 @@ uint32_t* ChunkedQueue::AddEntry()
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSPointerHandle_Actor
 
-// @f4 0x140d53350
+// @f4 0x140d53350  game/misc/Main.cpp:1314
 namespace ns_InitGameDataThread_Start {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9034,7 +9034,7 @@ void InitGameDataThread_Start()
 }
 }   // namespace ns_InitGameDataThread_Start
 
-// @f4 0x140d53420
+// @f4 0x140d53420  game/misc/Main.cpp:1120
 namespace ns_VMInitThread_Start {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
 
@@ -9089,7 +9089,7 @@ void VMInitThread_Start()
 }
 }   // namespace ns_VMInitThread_Start
 
-// @f4 0x140d534e0
+// @f4 0x140d534e0  game/misc/Main.cpp:2071
 namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet {
 struct IdArray
 {
@@ -9126,7 +9126,7 @@ void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet()
 }
 }   // namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet
 
-// @f4 0x140d53540
+// @f4 0x140d53540  game/misc/Main.cpp:2078
 
 
 extern const void* const PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
@@ -9149,7 +9149,7 @@ void PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSet()
 }
 
 
-// @f4 0x140d53580
+// @f4 0x140d53580  game/misc/Main.cpp:1235
 namespace ns_InitGameDataThread_ThreadProc {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
@@ -9191,7 +9191,7 @@ uint32_t InitGameDataThread::InitGameDataThread_ThreadProc()
 }
 }   // namespace ns_InitGameDataThread_ThreadProc
 
-// @f4 0x140d535f0
+// @f4 0x140d535f0  game/misc/Main.cpp:1089
 namespace ns_VMInitThread_ThreadProc {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
@@ -9239,7 +9239,7 @@ uint32_t VMInitThread::VMInitThread_ThreadProc()
 }
 }   // namespace ns_VMInitThread_ThreadProc
 
-// @f4 0x140d536c0
+// @f4 0x140d536c0  bssystem/BSTMessageQueue.h:160
 namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPop {
 
 
@@ -9271,7 +9271,7 @@ bool BSTCommonMessageQueue<BSPackedTask>::TryPop(BSPackedTask& aMessage)
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPop
 
-// @f4 0x140d53720
+// @f4 0x140d53720  bssystem/BSTMessageQueue.h:142
 namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPush {
 struct BSPackedTask;
 
@@ -9301,7 +9301,7 @@ bool MessageQueue::BSTCommonMessageQueue_BSPackedTask_TryPush(BSPackedTask& aMes
 }
 }   // namespace ns_BSTCommonMessageQueue_BSPackedTask_TryPush
 
-// @f4 0x140d53790
+// @f4 0x140d53790  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BGSFootstepEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9403,7 +9403,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_UnregisterSink
 
-// @f4 0x140d53930
+// @f4 0x140d53930  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MainStatus_StageEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9505,7 +9505,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_MainStatus_StageEvent_UnregisterSink
 
-// @f4 0x140d53ad0
+// @f4 0x140d53ad0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_HUDSubtitleDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9607,7 +9607,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_HUDSubtitleDisplayEvent
 
-// @f4 0x140d53cc0
+// @f4 0x140d53cc0  game/misc/Main.cpp:1106
 namespace ns_VMInitThread_WaitEnd {
 extern char* VMInitThread_pInstance;
 extern void* imp_WaitForSingleObjectEx;
@@ -9631,7 +9631,7 @@ bool VMInitThread_WaitEnd(char* arg0, uint32_t arg1)
 }
 }   // namespace ns_VMInitThread_WaitEnd
 
-// @f4 0x140d53d10
+// @f4 0x140d53d10  game/misc/Main.cpp:1257
 namespace ns_InitGameDataThread_WaitFinished {
 struct tagPOINT {
     long x;
@@ -9696,7 +9696,7 @@ bool InitGameDataThread_WaitFinished()
 }
 }   // namespace ns_InitGameDataThread_WaitFinished
 
-// @f4 0x140d53eb0
+// @f4 0x140d53eb0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_float_TESObjectREFR {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -9727,7 +9727,7 @@ Cursor* BSTObjectArena_begin_float(Container* container, Cursor* result)
 }
 }   // namespace ns_BSTObjectArena_begin_float_TESObjectREFR
 
-// @f4 0x142a9f220
+// @f4 0x142a9f220  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main();
@@ -9747,7 +9747,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main()
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main
 
-// @f4 0x142a9f250
+// @f4 0x142a9f250  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Main {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -9758,7 +9758,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Main
 
-// @f4 0x142a9f260
+// @f4 0x142a9f260  bscore/BSTScatterTable.h:163
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Main {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
@@ -9774,7 +9774,7 @@ void InitIdentityMatrix()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Main
 
-// @f4 0x142a9f2b0
+// @f4 0x142a9f2b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -9786,7 +9786,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Main
 
-// @f4 0x142a9f2c0
+// @f4 0x142a9f2c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -9798,7 +9798,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_Main
 
-// @f4 0x142a9f2d0
+// @f4 0x142a9f2d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -9810,7 +9810,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_Main
 
-// @f4 0x142a9f2e0
+// @f4 0x142a9f2e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -9822,7 +9822,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_Main
 
-// @f4 0x142a9f2f0
+// @f4 0x142a9f2f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -9834,7 +9834,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Main
 
-// @f4 0x142a9f300
+// @f4 0x142a9f300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Main();
 void atexit_atonexit(void (*cleanup)());

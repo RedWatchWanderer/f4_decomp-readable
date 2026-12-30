@@ -10,7 +10,7 @@
 #include "shared/hkFixedArray.h"
 #include "fields/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141872490
+// @f4 0x141872490  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:20
 namespace ns_hkbGeneratorPartitionInfo_ctor {
 // src: PC_PDB_2019 0x141872490 (class name, constructor)
 // src: PDB 1.10.155 (member names and types)
@@ -35,7 +35,7 @@ hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo()
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_ctor
 
-// @f4 0x1418724d0
+// @f4 0x1418724d0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:28
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 
 int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
@@ -47,7 +47,7 @@ int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
   return self;
 }
 
-// @f4 0x141872530
+// @f4 0x141872530  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:34
 namespace ns_hkbGeneratorPartitionInfo_initWithPartitionIndices {
 class hkaSkeleton
 {
@@ -116,7 +116,7 @@ void hkbGeneratorPartitionInfo::initWithPartitionIndices(const hkaSkeleton& skel
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_initWithPartitionIndices
 
-// @f4 0x141872680
+// @f4 0x141872680  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:66
 namespace ns_hkbGeneratorPartitionInfo_initWithAllPartitions {
 typedef int16_t hkInt16;
 typedef int32_t hkInt32;
@@ -222,7 +222,7 @@ void hkbGeneratorPartitionInfo::initWithAllPartitions(const hkaSkeleton& skeleto
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_initWithAllPartitions
 
-// @f4 0x141872770
+// @f4 0x141872770  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:79
 namespace ns_hkbGeneratorPartitionInfo_mirror {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?mirror@hkbGeneratorPartitionInfo@@QEAAXAEBVhkaSkeleton@@AEBVhkaMirroredSkeleton@@@Z
@@ -315,7 +315,7 @@ void hkbGeneratorPartitionInfo::mirror(hkaSkeleton const & skeleton, hkaMirrored
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_mirror
 
-// @f4 0x1418728c0
+// @f4 0x1418728c0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:101
 extern uint64_t hkBitFieldBase_countOnes(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, uint64_t, uint32_t);
@@ -335,7 +335,7 @@ void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,sho
   return;
 }
 
-// @f4 0x141872a00
+// @f4 0x141872a00  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:142
 struct hkaBone;
 
 class hkaSkeleton : public hkReferencedObject
@@ -394,7 +394,7 @@ short hkbGeneratorPartitionInfo::getBoneIndexFromTrackIdx(hkaSkeleton const& ske
     return boneIdxOut;
 }
 
-// @f4 0x141872ae0
+// @f4 0x141872ae0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:168
 namespace ns_hkbGeneratorPartitionInfo_truncateMasksToLOD {
 typedef int16_t hkInt16;
 typedef int32_t hkInt32;
@@ -470,7 +470,7 @@ void hkbGeneratorPartitionInfo::truncateMasksToLOD(const hkaSkeleton& skeleton)
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_truncateMasksToLOD
 
-// @f4 0x141872e30
+// @f4 0x141872e30  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo {
 struct BitFieldWords {
     unsigned int* m_words;  // 00 (the word array)
@@ -490,7 +490,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo(BitFieldWords* re
 }
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkbGeneratorPartitionInfo
 
-// @f4 0x141872e90
+// @f4 0x141872e90  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray {
 struct BitFieldWords {
     unsigned int* m_words;  // 00 (the word array)
@@ -510,7 +510,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray(BitFieldWords* ret, const BitF
 }
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkLocalArray
 
-// @f4 0x141872f30
+// @f4 0x141872f30  Havok/common/base/container/bitfield/hkBitField.inl:87
 struct DataBuffer
 {
     uint32_t* data;
@@ -525,7 +525,7 @@ void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll_0(Data
         *data++ = 0;
 }
 
-// @f4 0x141873070
+// @f4 0x141873070  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_short_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long idx);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;                          // hkMemoryRouter TLS index
@@ -580,7 +580,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template hkLocalBuffer<short>::hkLocalBuffer(int, const char*);
 }   // namespace ns_hkLocalBuffer_short_ctor
 
-// @f4 0x1418730e0
+// @f4 0x1418730e0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_short_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -608,7 +608,7 @@ void hkLocalBuffer_short_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkLocalBuffer_short_dtor
 
-// @f4 0x141873190
+// @f4 0x141873190  Havok/common/base/container/bitfield/hkBitField.inl:96
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignRange {
 typedef uint32_t hkUint32;
 

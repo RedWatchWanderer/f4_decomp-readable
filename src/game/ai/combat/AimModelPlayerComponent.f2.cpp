@@ -10,7 +10,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 
-// @f4 0x140844cb0
+// @f4 0x140844cb0  game/ai/combat/AimModelPlayerComponent.cpp:81
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_Initialize {
 extern __m128 DirectX_g_XMMask3;
 

@@ -9,7 +9,7 @@
 #include "NiPoint3A.h"
 #include "IMovementState.h"
 
-// @f4 0x1425682e0
+// @f4 0x1425682e0  bspathfinding/PathFollowerStateFollowToParameter.cpp:296
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

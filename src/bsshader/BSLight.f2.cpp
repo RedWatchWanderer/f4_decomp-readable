@@ -38,7 +38,7 @@
 #include "types/BSCompoundFrustum.h"
 #include "shared/NiTNewInterface.h"
 
-// @f4 0x14285acb0
+// @f4 0x14285acb0  bsshader/BSLight.cpp:146
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -210,7 +210,7 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14285ba90
+// @f4 0x14285ba90  bsshader/BSLight.cpp:781
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSLight_BoundWithinLightRadius {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -287,7 +287,7 @@ bool BSLight::BoundWithinLightRadius(const NiBound& apBound, NiLight* apLight, f
 }   // namespace ns_BSLight_BoundWithinLightRadius
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x14285be50
+// @f4 0x14285be50  bsshader/BSLight.cpp:917
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -442,7 +442,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14285c300
+// @f4 0x14285c300  bsshader/BSLight.cpp:1005
 namespace ns_BSLight_GetLuminanceToBound {
 
 struct NiLight {
@@ -478,7 +478,7 @@ float BSLight::GetLuminanceToBound(NiBound* apBound)
 }
 }   // namespace ns_BSLight_GetLuminanceToBound
 
-// @f4 0x14285c360
+// @f4 0x14285c360  bsshader/BSLight.cpp:997
 namespace ns_BSLight_CalculateLuminanceToBound {
 // src: PC_PDB_2019 0x14285c360
 
@@ -513,7 +513,7 @@ float BSLight::CalculateLuminanceToBound(NiBound const* apBound) const
 }
 }   // namespace ns_BSLight_CalculateLuminanceToBound
 
-// @f4 0x14285c570
+// @f4 0x14285c570  bsshader/BSLight.cpp:1333
 namespace ns_BSLight_SetFrustumFOV {
 // src: PC_PDB_2019 0x14285c570 (function name, parameter names, the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and virtual
@@ -624,7 +624,7 @@ void BSLight::SetFrustumFOV(float afXFOV, float afYFOV, NiCamera* apCamera, floa
 }
 }   // namespace ns_BSLight_SetFrustumFOV
 
-// @f4 0x14285d000
+// @f4 0x14285d000  bsshader/BSLight.cpp:537
 namespace ns_BSLight_UpdateGoboProjection {
 struct NiPoint4 {
   float x, y, z, w;
@@ -740,7 +740,7 @@ void BSLight::UpdateGoboProjection() {
 }
 }   // namespace ns_BSLight_UpdateGoboProjection
 
-// @f4 0x14285d360
+// @f4 0x14285d360  bsshader/BSLight.cpp:121
 namespace ns_BSLight_CreateConeGeometry {
 class NiAVObject {
 public:
@@ -851,7 +851,7 @@ void BSLight::CreateConeGeometry() {
 }
 }   // namespace ns_BSLight_CreateConeGeometry
 
-// @f4 0x14285d4f0
+// @f4 0x14285d4f0  bsshader/BSLight.cpp:586
 namespace ns_BSLight_ParseObjectAddRadiusRec {
 // src: PC_PDB_2019 0x14285d4f0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and virtual

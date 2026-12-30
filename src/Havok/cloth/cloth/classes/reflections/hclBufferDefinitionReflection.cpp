@@ -8,7 +8,7 @@
 #include "shared/Member10_Object.h"
 #include "havok_base.h"
 
-// @f4 0x141df7f90
+// @f4 0x141df7f90  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:100
 namespace ns_finishLoadedObjecthclBufferDefinition {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthclBufferDefinition(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthclBufferDefinition
 
-// @f4 0x141df7fc0
+// @f4 0x141df7fc0  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:106
 namespace ns_cleanupLoadedObjecthclBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthclBufferDefinition(hclBufferDefinition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclBufferDefinition
 
-// @f4 0x141df7fd0
+// @f4 0x141df7fd0  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:110
 namespace ns_getVtablehclBufferDefinition {
 // The hclBufferDefinition vtable, used as the class's key.  src: RTTI
 extern "C" char hclBufferDefinition_vftable[];
@@ -70,7 +70,7 @@ void* getVtablehclBufferDefinition()
 }
 }   // namespace ns_getVtablehclBufferDefinition
 
-// @f4 0x141df8050
+// @f4 0x141df8050  Havok/cloth/cloth/buffer/hclBufferDefinition.h:117
 namespace ns_hclBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -95,7 +95,7 @@ void hclBufferDefinition_dtor(void** apThis)
 }
 }   // namespace ns_hclBufferDefinition_dtor
 
-// @f4 0x141df80d0
+// @f4 0x141df80d0  Havok/cloth/cloth/buffer/hclBufferDefinition.h:70
 namespace ns_hclBufferDefinition_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -178,7 +178,7 @@ hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinitio
 }
 }   // namespace ns_hclBufferDefinition_scalar_deleting_dtor
 
-// @f4 0x142b0ba60
+// @f4 0x142b0ba60  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:90
 extern const char str_hclBufferDefinition[];          // "hclBufferDefinition"
 extern const unsigned char hclBufferDefinitionClass_Members[]; // member descriptions
 extern unsigned char hkReferencedObjectClass_2[];       // hkReferencedObjectClass
@@ -196,7 +196,7 @@ void* init_hclBufferDefinitionClass() // src: PDB 1.10.155 dynamic initializer f
                          nullptr, nullptr, 0, 1u);
 }
 
-// @f4 0x142b0bad0
+// @f4 0x142b0bad0  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:132
 namespace ns_init_hclBufferDefinitionTypeInfo {
 extern const void* hclBufferDefinitionTypeInfo;
 extern const void* hclBufferDefinitionTypeInfo_m_scopedName;

@@ -11,7 +11,7 @@
 #include "types/TESTopic.h"
 #include "enums/PDIAL_TRIGGER_TYPE.h"
 
-// @f4 0x140722760
+// @f4 0x140722760  shared/ai/PackageDataDialogue.cpp:43
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
 struct TESDialoguePackageData
 {
@@ -43,7 +43,7 @@ TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue(TESDialo
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue
 
-// @f4 0x1407227a0
+// @f4 0x1407227a0  shared/ai/PackageDataDialogue.cpp:56
 namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA {
 extern void* const TESDialoguePackageData_vftable[];
 
@@ -98,7 +98,7 @@ TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialog
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA
 
-// @f4 0x1407227f0
+// @f4 0x1407227f0  shared/ai/PackageDataDialogue.cpp:70
 namespace ns_TESDialoguePackageData_dtor {
 extern "C" void* TESDialoguePackageData_vftable;
 extern "C" void* TESPackageData_vftable;
@@ -122,7 +122,7 @@ extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData* self)
 }
 }   // namespace ns_TESDialoguePackageData_dtor
 
-// @f4 0x140722830
+// @f4 0x140722830  shared/ai/PackageDataDialogue.cpp:76
 namespace ns_TESDialoguePackageData_Copy {
 struct Object;
 struct TESDialoguePackageData;
@@ -217,7 +217,7 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
 }
 }   // namespace ns_TESDialoguePackageData_Copy
 
-// @f4 0x140722a00
+// @f4 0x140722a00  shared/ai/PackageDataDialogue.cpp:143
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -240,7 +240,7 @@ uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
     return callResult791;
 }
 
-// @f4 0x140722a70
+// @f4 0x140722a70  shared/ai/PackageDataDialogue.cpp:245
 namespace ns_TESDialoguePackageData_SaveGame {
 
 

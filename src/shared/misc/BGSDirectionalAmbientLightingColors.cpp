@@ -9,7 +9,7 @@
 #include "fields/BGSDirectionalAmbientLightingColors.h"
 
 class TESFile;
-// @f4 0x14018b4c0
+// @f4 0x14018b4c0  shared/misc/BGSDirectionalAmbientLightingColors.cpp:17
 uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 
 {
@@ -28,7 +28,7 @@ uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 
 }
 
-// @f4 0x14018b4f0
+// @f4 0x14018b4f0  shared/misc/BGSDirectionalAmbientLightingColors.cpp:28
 void TESFile_GetChunkData_uint(void*, void*, int);
 
 void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apFile)
@@ -36,7 +36,7 @@ void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apFile)
     TESFile_GetChunkData_uint(apFile, apArg1, 0x20);
 }
 
-// @f4 0x14018b510
+// @f4 0x14018b510  shared/misc/BGSDirectionalAmbientLightingColors.cpp:42
 struct BGSDirectionalAmbientLightingColors
 {
     void* first;        // 0x00
@@ -55,7 +55,7 @@ void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLighti
     value = aCopy.value;
 }
 
-// @f4 0x14018b540
+// @f4 0x14018b540  shared/misc/BGSDirectionalAmbientLightingColors.cpp:48
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }

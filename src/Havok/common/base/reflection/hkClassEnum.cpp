@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkCustomAttributes.h"
 
-// @f4 0x1417c5260
+// @f4 0x1417c5260  Havok/common/base/reflection/hkClassEnum.cpp:46
 namespace ns_hkClassEnum_getNameOfValue {
 
 
@@ -49,7 +49,7 @@ hkResult hkClassEnum::getNameOfValue(int val, const char** name) const
 }
 }   // namespace ns_hkClassEnum_getNameOfValue
 
-// @f4 0x1417c52d0
+// @f4 0x1417c52d0  Havok/common/base/reflection/hkClassEnum.cpp:59
 namespace ns_hkClassEnum_getValueOfName {
 // hkClassEnum::getValueOfName
 // src: PC_PDB_2019 0x1417c52d0
@@ -86,7 +86,7 @@ hkResult hkClassEnum::getValueOfName(const char* name, int* val) const
 }
 }   // namespace ns_hkClassEnum_getValueOfName
 
-// @f4 0x1417c5370
+// @f4 0x1417c5370  Havok/common/base/reflection/hkClassEnum.cpp:16
 namespace ns_hkClassEnum_decomposeFlags {
 // src: PC_PDB_2019 0x1417c5370
 // Havok/Common/Base/Reflection/hkClassEnum.cpp
@@ -177,7 +177,7 @@ hkResult hkClassEnum::decomposeFlags(int flagValue, hkArray<const char*, hkConta
 }
 }   // namespace ns_hkClassEnum_decomposeFlags
 
-// @f4 0x1417c5450
+// @f4 0x1417c5450  Havok/common/base/reflection/hkClassEnum.cpp:72
 namespace ns_hkClassEnum_getSignature {
 class hkClassEnum;
 struct CrcWriter
@@ -203,7 +203,7 @@ uint32_t hkClassEnum_getSignature(void* data)
 }
 }   // namespace ns_hkClassEnum_getSignature
 
-// @f4 0x1417c5490
+// @f4 0x1417c5490  Havok/common/base/reflection/hkClassEnum.cpp:79
 extern uint64_t hkString_strLen(uint64_t);
 extern void hkOArchive_ctor_hkStreamWriter(uint64_t, uint64_t, uint64_t);
 extern void hkOArchive_dtor(uint64_t);
@@ -243,7 +243,7 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
   return;
 }
 
-// @f4 0x1417c55a0
+// @f4 0x1417c55a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkClassEnum {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

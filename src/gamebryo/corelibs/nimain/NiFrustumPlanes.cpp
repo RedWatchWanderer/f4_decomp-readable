@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141bab570
+// @f4 0x141bab570  gamebryo/corelibs/nimain/NiFrustumPlanes.cpp:25
 class NiPoint3 {
 public:
     float x;
@@ -149,7 +149,7 @@ void NiFrustumPlanes::Set(const NiFrustum& kFrust, const NiTransform& kXform)
     }
 }
 
-// @f4 0x142aeeff0
+// @f4 0x142aeeff0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes;
@@ -162,7 +162,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes()
     ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aef010
+// @f4 0x142aef010  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

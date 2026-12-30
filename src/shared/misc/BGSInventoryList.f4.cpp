@@ -35,7 +35,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 
-// @f4 0x1401ab350
+// @f4 0x1401ab350  shared/misc/BGSInventoryList.cpp:45
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 void TESContainer_ForEachContainerObject_lambda_3e19872c(void* target, void** owner);
@@ -67,7 +67,7 @@ void BGSInventoryList_BuildFromContainer(Holder_1401ab350* holder, void* target)
     TESContainer_ForEachContainerObject_lambda_3e19872c(target, &owner);
 }
 
-// @f4 0x1401aba60
+// @f4 0x1401aba60  shared/misc/BGSInventoryList.cpp:83
 namespace ns_BGSInventoryList_Clear {
 // src: PC_PDB_2019 0x1401aba60
 // void BGSInventoryList::Clear() (Shared/misc/BGSInventoryList.cpp): under the write lock, destroys every item stack,
@@ -208,7 +208,7 @@ void BGSInventoryList::Clear()
 }
 }   // namespace ns_BGSInventoryList_Clear
 
-// @f4 0x1401abbb0
+// @f4 0x1401abbb0  shared/misc/BGSInventoryList.cpp:116
 namespace ns_BGSInventoryList_GetQuestItemCount {
 
 
@@ -303,7 +303,7 @@ unsigned int BGSInventoryList::GetQuestItemCount(const TESBoundObject* apObject)
 }
 }   // namespace ns_BGSInventoryList_GetQuestItemCount
 
-// @f4 0x1401abcc0
+// @f4 0x1401abcc0  shared/misc/BGSInventoryList.cpp:140
 namespace ns_BGSInventoryList_EquipItem {
 class TESBoundObject;
 
@@ -493,7 +493,7 @@ void BGSInventoryList::EquipItem(TESBoundObject* apObject, unsigned int auiNumbe
 }
 }   // namespace ns_BGSInventoryList_EquipItem
 
-// @f4 0x1401abe70
+// @f4 0x1401abe70  shared/misc/BGSInventoryList.cpp:180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryList_ProcessShouldEquipItems {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -582,7 +582,7 @@ void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, u
 }   // namespace ns_BGSInventoryList_ProcessShouldEquipItems
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401ac0a0
+// @f4 0x1401ac0a0  shared/misc/BGSInventoryList.cpp:550
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryList_RemoveItemsConditionally {
@@ -714,7 +714,7 @@ void BGSInventoryList::RemoveItemsConditionally(bool (*aConditionFn)(const BGSIn
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401ac3e0
+// @f4 0x1401ac3e0  shared/misc/BGSInventoryList.cpp:663
 namespace ns_BGSInventoryList_ModTorchTimer {
 
 
@@ -862,7 +862,7 @@ float BGSInventoryList::ModTorchTimer(float afDelta)
 }
 }   // namespace ns_BGSInventoryList_ModTorchTimer
 
-// @f4 0x1401ac510
+// @f4 0x1401ac510  shared/misc/BGSInventoryList.cpp:727
 namespace ns_BGSInventoryList_ProcessWeaponStrikeMagic {
 // src: PC_PDB_2019 0x1401ac510
 
@@ -990,7 +990,7 @@ void BGSInventoryList::ProcessWeaponStrikeMagic(
 }
 }   // namespace ns_BGSInventoryList_ProcessWeaponStrikeMagic
 
-// @f4 0x1401ac610
+// @f4 0x1401ac610  shared/misc/BGSInventoryList.cpp:757
 namespace ns_BGSInventoryList_GetDisplayFullName {
 namespace BSContainer
 {
@@ -1104,7 +1104,7 @@ const char* BGSInventoryList::GetDisplayFullName(TESBoundObject* apObj, unsigned
 }
 }   // namespace ns_BGSInventoryList_GetDisplayFullName
 
-// @f4 0x1401ac6c0
+// @f4 0x1401ac6c0  shared/misc/BGSInventoryList.cpp:775
 namespace ns_BGSInventoryList_PoisonObject {
 class AlchemyItem;
 class TESBoundObject;
@@ -1154,7 +1154,7 @@ void BGSInventoryList::PoisonObject(TESBoundObject* apTargetObj, AlchemyItem* ap
 }
 }   // namespace ns_BGSInventoryList_PoisonObject
 
-// @f4 0x1401ac7f0
+// @f4 0x1401ac7f0  shared/misc/BGSInventoryList.cpp:819
 namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject {
 // src: PC_PDB_2019 0x1401ac7f0
 
@@ -1226,7 +1226,7 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
 }
 }   // namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject
 
-// @f4 0x1401acaa0
+// @f4 0x1401acaa0  shared/misc/BGSInventoryList.cpp:943
 namespace ns_BGSInventoryList_SetItemOriginalReference {
 
 template <uint32_t IndexBits, uint32_t AgeBits>
@@ -1311,7 +1311,7 @@ void BGSInventoryList::SetItemOriginalReference(BSPointerHandle<TESObjectREFR> a
 }
 }   // namespace ns_BGSInventoryList_SetItemOriginalReference
 
-// @f4 0x1401ad330
+// @f4 0x1401ad330  shared/misc/BGSInventoryList.cpp:403
 namespace ns_BGSInventoryList_InitLoadGame {
 class BGSLoadFormBuffer;
 
@@ -1450,7 +1450,7 @@ void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 }
 }   // namespace ns_BGSInventoryList_InitLoadGame
 
-// @f4 0x1401ad400
+// @f4 0x1401ad400  shared/misc/BGSInventoryList.cpp:424
 namespace ns_BGSInventoryList_FinishLoadGame {
 
 class BSAutoReadLock
@@ -1517,7 +1517,7 @@ void BGSInventoryList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSInventoryList_FinishLoadGame
 
-// @f4 0x1401ad570
+// @f4 0x1401ad570  shared/misc/BGSInventoryList.cpp:481
 namespace ns_BGSInventoryList_RemoveItem {
 
 struct BSAutoWriteLock {
@@ -1605,7 +1605,7 @@ void BGSInventoryList::RemoveItem(uint32_t auiIndex) {
 }
 }   // namespace ns_BGSInventoryList_RemoveItem
 
-// @f4 0x1401adc30
+// @f4 0x1401adc30  shared/misc/BGSInventoryList.cpp:142
 namespace ns_BGSInventoryList_lambda_6706c004_operator_call {
 class TESBoundObject;
 
@@ -1741,7 +1741,7 @@ BSContainer::ForEachResult lambda_6706c0046e2f7160a7798cee567b09b0::operator()(B
 }
 }   // namespace ns_BGSInventoryList_lambda_6706c004_operator_call
 
-// @f4 0x1401ae910
+// @f4 0x1401ae910  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_ExtraDataList {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1790,7 +1790,7 @@ uint32_t BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject*,
 }
 }   // namespace ns_BSTArray_Add_ExtraDataList
 
-// @f4 0x1401afbd0
+// @f4 0x1401afbd0  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_SaveGameFunctor {
 namespace BSContainer
 {
@@ -1867,7 +1867,7 @@ void BGSInventoryList::ForEach(SaveGameFunctor& arFunctor) const
 }
 }   // namespace ns_BGSInventoryList_ForEach_SaveGameFunctor
 
-// @f4 0x1401afc60
+// @f4 0x1401afc60  shared/formcomponents/TESContainer.h:196
 namespace ns_TESContainer_ForEachContainerObject_lambda_3e19872c {
 
 

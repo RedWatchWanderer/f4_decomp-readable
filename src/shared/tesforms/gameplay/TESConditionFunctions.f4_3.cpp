@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1404d66a0
+// @f4 0x1404d66a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11106
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
 class BSScrapArrayAllocator {
 public:

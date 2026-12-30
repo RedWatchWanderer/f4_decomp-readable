@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "shared/HeapAllocator.h"
 
-// @f4 0x141837e30
+// @f4 0x141837e30  Havok/common/base/math/functions/hkmathfuncs.h:100
 void powf_2();
 
 void hkMath_pow(void)
@@ -22,7 +22,7 @@ void hkMath_pow(void)
     return;
 }
 
-// @f4 0x141837e40
+// @f4 0x141837e40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:904
 namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag {
 struct hkcdSimdTree;
 
@@ -50,7 +50,7 @@ void* hkcdSimdTree_ctor(hkcdSimdTree* apArg1, int f)
 }
 }   // namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141838590
+// @f4 0x141838590  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:923
 namespace ns_hkcdSimdTree_buildFromAabbs_hkAabb {
 class hkAabb;
 struct hkcdSimdTree;
@@ -72,7 +72,7 @@ void hkcdSimdTree_buildFromAabbs(hkcdSimdTree* apArg1, void* buildContext, void*
 }
 }   // namespace ns_hkcdSimdTree_buildFromAabbs_hkAabb
 
-// @f4 0x1418385d0
+// @f4 0x1418385d0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:935
 namespace ns_hkcdSimdTree_buildFromAabbs_hkIntSpaceUtil {
 // hkcdSimdTree::buildFromAabbs, Havok SimdTree builder entry point.
 // src: PC_PDB_2019 0x1418385d0
@@ -147,7 +147,7 @@ void hkcdSimdTree::buildFromAabbs(BuildContext& buildContext, const hkIntSpaceUt
 }
 }   // namespace ns_hkcdSimdTree_buildFromAabbs_hkIntSpaceUtil
 
-// @f4 0x141838670
+// @f4 0x141838670  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:947
 namespace ns_hkcdSimdTree_buildFromSpheres {
 class hkVector4f;
 struct hkcdSimdTree;
@@ -169,7 +169,7 @@ void hkcdSimdTree_buildFromSpheres(hkcdSimdTree* apArg1, void* buildContext, voi
 }
 }   // namespace ns_hkcdSimdTree_buildFromSpheres
 
-// @f4 0x1418386b0
+// @f4 0x1418386b0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:959
 namespace ns_hkcdSimdTree_buildCustom {
 struct hkcdSimdTree;
 struct StackObj20
@@ -190,7 +190,7 @@ void hkcdSimdTree_buildCustom(hkcdSimdTree* apArg1, void* buildContext, void* cu
 }
 }   // namespace ns_hkcdSimdTree_buildCustom
 
-// @f4 0x1418386f0
+// @f4 0x1418386f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1068
 namespace ns_hkcdSimdTree_countLeaves_bool {
 struct hkcdSimdTreeNode
 {
@@ -229,7 +229,7 @@ int hkcdSimdTree::countLeaves(int nodeIndex, bool recurse) const
 }
 }   // namespace ns_hkcdSimdTree_countLeaves_bool
 
-// @f4 0x141838770
+// @f4 0x141838770  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1087
 namespace ns_hkcdSimdTree_countLeaves_hkArray {
 
 class hkMemoryAllocator;
@@ -299,7 +299,7 @@ void hkcdSimdTree::countLeaves(hkArray<int>& counters) const
 }
 }   // namespace ns_hkcdSimdTree_countLeaves_hkArray
 
-// @f4 0x141838ac0
+// @f4 0x141838ac0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1140
 namespace ns_hkcdDynamicSimdTree_clear {
 struct HashSlot;
 struct HashTable;
@@ -439,7 +439,7 @@ void hkcdDynamicSimdTree::clear(bool keepLeaves)
 }
 }   // namespace ns_hkcdDynamicSimdTree_clear
 
-// @f4 0x141838ba0
+// @f4 0x141838ba0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1163
 struct Elem70_838ba0 {
     char pad[0x70];
 };
@@ -468,7 +468,7 @@ void Obj::hkcdDynamicSimdTree_reserveLeaves(int n, bool resizeFlag) {
     }
 }
 
-// @f4 0x141838d00
+// @f4 0x141838d00  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1179
 namespace ns_hkcdDynamicSimdTree_allocateLeaf {
 // src: PC_PDB_2019 0x141838d00
 
@@ -502,7 +502,7 @@ int hkcdDynamicSimdTree::allocateLeaf()
 }
 }   // namespace ns_hkcdDynamicSimdTree_allocateLeaf
 
-// @f4 0x141838d90
+// @f4 0x141838d90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1197
 namespace ns_hkcdDynamicSimdTree_releaseLeaf {
 class hkMemoryAllocator {
 public:
@@ -549,7 +549,7 @@ void hkcdDynamicSimdTree::releaseLeaf(int leaf)
 }
 }   // namespace ns_hkcdDynamicSimdTree_releaseLeaf
 
-// @f4 0x141839460
+// @f4 0x141839460  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1296
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicSimdTree_insertLeaf {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -736,7 +736,7 @@ int hkcdDynamicSimdTree::insertLeaf(int leaf, const hkAabb& aabb, int root, Thre
 }   // namespace ns_hkcdDynamicSimdTree_insertLeaf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418398a0
+// @f4 0x1418398a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1373
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdDynamicSimdTree_updateLeaf {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -827,7 +827,7 @@ bool hkcdDynamicSimdTree::updateLeaf(int leaf, const hkAabb& aabb, bool reinsert
 }   // namespace ns_hkcdDynamicSimdTree_updateLeaf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14183abd0
+// @f4 0x14183abd0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1558
 namespace ns_hkcdDynamicSimdTree_releaseThreadContexts {
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -864,7 +864,7 @@ void hkcdDynamicSimdTree::releaseThreadContexts(ThreadContext* contexts, int num
 }
 }   // namespace ns_hkcdDynamicSimdTree_releaseThreadContexts
 
-// @f4 0x14183ae30
+// @f4 0x14183ae30  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:195
 namespace ns_hkcdSimdTreeUtils_countLeavesRecurse {
 struct Object
 {
@@ -931,7 +931,7 @@ int hkcdSimdTreeUtils_countLeavesRecurse(Node* nodes, int nodeIndex, int* counte
 }
 }   // namespace ns_hkcdSimdTreeUtils_countLeavesRecurse
 
-// @f4 0x14183aeb0
+// @f4 0x14183aeb0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:216
 namespace ns_hkcdSimdTreeUtils_getMaxDepth {
 namespace hkcdSimdTree {
 struct Node {
@@ -960,7 +960,7 @@ int Node::getMaxDepth(hkcdSimdTree::Node const* nodes, int nodeIndex, int depth)
 }
 }   // namespace ns_hkcdSimdTreeUtils_getMaxDepth
 
-// @f4 0x14183af40
+// @f4 0x14183af40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -1176,7 +1176,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<1,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183b2e0
+// @f4 0x14183b2e0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -1392,7 +1392,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<1,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183bb60
+// @f4 0x14183bb60  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -1608,7 +1608,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<2,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183bf00
+// @f4 0x14183bf00  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -1824,7 +1824,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<2,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183c780
+// @f4 0x14183c780  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -2040,7 +2040,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<3,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183cb20
+// @f4 0x14183cb20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -2256,7 +2256,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<3,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183d3a0
+// @f4 0x14183d3a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -2472,7 +2472,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<0,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183d740
+// @f4 0x14183d740  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:352
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -2688,7 +2688,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_getAabb<0,hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183dfc0
+// @f4 0x14183dfc0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -2925,7 +2925,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183e850
+// @f4 0x14183e850  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -3162,7 +3162,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14183fe80
+// @f4 0x14183fe80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -3423,7 +3423,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141840490
+// @f4 0x141840490  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -3660,7 +3660,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141840ff0
+// @f4 0x141840ff0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -3800,7 +3800,7 @@ static_assert(sizeof(hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres) == 8,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141841590
+// @f4 0x141841590  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -4016,7 +4016,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141841da0
+// @f4 0x141841da0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -4232,7 +4232,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141843810
+// @f4 0x141843810  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -4448,7 +4448,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Bu
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141844290
+// @f4 0x141844290  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -4574,7 +4574,7 @@ static_assert(sizeof(hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres) == 8,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141844c40
+// @f4 0x141844c40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_bool_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141844c40
 
@@ -4603,7 +4603,7 @@ void hkArray_bool_hkContainerHeapAllocator_dtor(BoolArray* self) {
 }
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_dtor
 
-// @f4 0x141844cb0
+// @f4 0x141844cb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_64_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -4633,7 +4633,7 @@ void hkInplaceArray_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_int_64_hkContainerHeapAllocator_dtor
 
-// @f4 0x141844d50
+// @f4 0x141844d50  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.h:152
 namespace ns_hkcdSimdTree_IParallelBuild_IRunnable_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -4651,7 +4651,7 @@ void hkcdSimdTree_IParallelBuild_IRunnable_operator_delete(int64_t p)
 }
 }   // namespace ns_hkcdSimdTree_IParallelBuild_IRunnable_operator_delete
 
-// @f4 0x141844e00
+// @f4 0x141844e00  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:331
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -4867,7 +4867,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141844f80
+// @f4 0x141844f80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:331
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_GetClusterAabb_operator_call_GetLeafAabbFromICustomRefit {
 
 
@@ -5093,7 +5093,7 @@ uint64_t * hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor(uint64_t *argument1
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_Task_scalar_deleting_dtor
 
-// @f4 0x141845330
+// @f4 0x141845330  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_bool_clearAndDeallocate {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
@@ -5133,7 +5133,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_bool_clearAndDeallocate
 
-// @f4 0x141845390
+// @f4 0x141845390  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy {
 
 
@@ -5183,7 +5183,7 @@ struct Location
 template hkcdDynamicSimdTree::Location* hkArrayBase<hkcdDynamicSimdTree::Location>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy
 
-// @f4 0x141845400
+// @f4 0x141845400  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy {
 
 
@@ -5246,7 +5246,7 @@ struct Node
 template hkcdSimdTree::Node* hkArrayBase<hkcdSimdTree::Node>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy
 
-// @f4 0x141845470
+// @f4 0x141845470  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne {
 struct LocalIntArray;
 
@@ -5267,7 +5267,7 @@ int32_t* hkArrayBase_hkcdDynamicSimdTree_Location_expandOne(IntArray* array, voi
 }
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne
 
-// @f4 0x1418454c0
+// @f4 0x1418454c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -5299,7 +5299,7 @@ HashSlot* hkArrayBase_hkcdDynamicSimdTree_Location_reserve(HashTable* table, Has
 }
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve
 
-// @f4 0x141845510
+// @f4 0x141845510  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_bool_reserve {
 struct hkResult {
     int m_enum;
@@ -5333,7 +5333,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_bool_reserve
 
-// @f4 0x141845560
+// @f4 0x141845560  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize {
 struct hkResult {
     int m_enum;
@@ -5364,7 +5364,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize
 
-// @f4 0x1418455c0
+// @f4 0x1418455c0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_bool_setSize_hkcdSimdTree {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -5558,7 +5558,7 @@ void hkArrayBase<bool>::_setSize(hkMemoryAllocator& alloc, int n, bool const& fi
 }
 }   // namespace ns_hkArrayBase_bool_setSize_hkcdSimdTree
 
-// @f4 0x141845650
+// @f4 0x141845650  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1537
 namespace ns_hkcdDynamicSimdTree_allocateNodeAndSetParent {
 struct hkcdSimdTree
 {
@@ -5631,7 +5631,7 @@ int hkcdDynamicSimdTree::allocateNodeAndSetParent(Location parent, ThreadContext
 }
 }   // namespace ns_hkcdDynamicSimdTree_allocateNodeAndSetParent
 
-// @f4 0x141846990
+// @f4 0x141846990  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -5662,7 +5662,7 @@ void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer
 }
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141846e50
+// @f4 0x141846e50  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
@@ -5688,7 +5688,7 @@ Location *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAlloc
 }
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141846ec0
+// @f4 0x141846ec0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy {
 
 
@@ -5798,7 +5798,7 @@ public:
 template hkcdSimdTree::Node* hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141846f30
+// @f4 0x141846f30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne {
 struct IntArray
 {
@@ -5823,7 +5823,7 @@ int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
 }
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141846f80
+// @f4 0x141846f80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1520
 
 
 // src: PC_PDB_2019 (hkcdSimdTree, reduced)
@@ -5890,7 +5890,7 @@ int hkcdDynamicSimdTree::findInsertionPoint(const hkAabb& aabb, int nodeIndex) c
     return nodeIndex;
 }
 
-// @f4 0x141847320
+// @f4 0x141847320  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:406
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs16 {
 
 namespace hkcdSimdTree
@@ -5957,7 +5957,7 @@ template class RefitT<GetLeafAabbFromAabbs16>;
 }}
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs16
 
-// @f4 0x1418473d0
+// @f4 0x1418473d0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:406
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs {
 struct Owner
 {
@@ -5994,7 +5994,7 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs(Owner* owne
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs
 
-// @f4 0x141847430
+// @f4 0x141847430  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:406
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit {
 struct Owner
 {
@@ -6031,7 +6031,7 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit(Owne
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit
 
-// @f4 0x141847490
+// @f4 0x141847490  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:406
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres {
 struct Owner
 {
@@ -6068,7 +6068,7 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(Owner* ow
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres
 
-// @f4 0x14184a960
+// @f4 0x14184a960  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -6101,7 +6101,7 @@ HashSlot* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve(
 }
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve
 
-// @f4 0x14184a9c0
+// @f4 0x14184a9c0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot
 {
@@ -6138,12 +6138,12 @@ LocalHashSlot* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve(LocalH
 }
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve
 
-// @f4 0x14184aa20
+// @f4 0x14184aa20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:261
 void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
 {
 }
 
-// @f4 0x14184b140
+// @f4 0x14184b140  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -6175,7 +6175,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize
 
-// @f4 0x14184b1a0
+// @f4 0x14184b1a0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_hkcdSimdTree {
 
 
@@ -6267,7 +6267,7 @@ public:
 template void hkArray<bool, hkContainerHeapAllocator>::setSize(int n, bool const& fill);
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_hkcdSimdTree
 
-// @f4 0x14184b230
+// @f4 0x14184b230  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:448
 namespace ns_hkcdSimdTreeUtils_Build_splitRange {
 struct hkcdSimdTree {
     struct IParallelBuild;
@@ -6344,7 +6344,7 @@ void Build::splitRange(hkcdSimdTree::BuildContext& context, const Range& range, 
 } // namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_Build_splitRange
 
-// @f4 0x14184b420
+// @f4 0x14184b420  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:551
 namespace ns_hkcdSimdTreeUtils_Build_splitRangeInFour {
 // Havok hkcdSimdTree build: split a point range into (up to) four sub ranges.
 

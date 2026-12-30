@@ -12,7 +12,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
 
-// @f4 0x1418db4d0
+// @f4 0x1418db4d0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:53
 namespace ns_hknpRagdollData_copyPhysicsSystemData {
 class hkMemoryAllocator
 {
@@ -560,7 +560,7 @@ static_assert(offsetof(hknpPhysicsSystemData, m_referencedObjects) == 96,
 static_assert(offsetof(hknpPhysicsSystemData, m_name) == 112, "hknpPhysicsSystemData m_name offset");
 }   // namespace ns_hknpRagdollData_copyPhysicsSystemData
 
-// @f4 0x1418dbef0
+// @f4 0x1418dbef0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:107
 namespace ns_hknpRagdoll_ctor {
 // Havok 2014.1 hkaSkeleton.h
 class hkaSkeleton : public hkReferencedObject
@@ -635,7 +635,7 @@ hknpRagdoll::hknpRagdoll(const hknpRagdollData* data, hknpWorld* world, const hk
 }
 }   // namespace ns_hknpRagdoll_ctor
 
-// @f4 0x1418dc640
+// @f4 0x1418dc640  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:191
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -715,7 +715,7 @@ void hknpRagdoll::setPoseModelSpace(const hkQsTransformf *poseModelSpaceIn,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418dd090
+// @f4 0x1418dd090  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hknpBodyCinfo {
 
 
@@ -780,7 +780,7 @@ void hkArrayUtil::constructWithArray<hknpBodyCinfo>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hknpBodyCinfo
 
-// @f4 0x1418dd5c0
+// @f4 0x1418dd5c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_operator_assign {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -1025,7 +1025,7 @@ struct hknpBodyCinfo
 template hkArray<hknpBodyCinfo, hkContainerHeapAllocator>& hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::operator=(const hkArray<hknpBodyCinfo, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1418de1b0
+// @f4 0x1418de1b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hknpBodyCinfo_copyFromArray {
 class hkMemoryAllocator {};
 

@@ -11,7 +11,7 @@
 #include "types/FffTriStatMorphS.h"
 #include "types/WrinkleWeightData.h"
 
-// @f4 0x1406833e0
+// @f4 0x1406833e0  shared/facegen/BSFaceGenMorphData.cpp:162
 namespace ns_BSFaceGenMorphDataHead_ctor {
 // The memory context of the current thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -194,7 +194,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
 }
 }   // namespace ns_BSFaceGenMorphDataHead_ctor
 
-// @f4 0x140684130
+// @f4 0x140684130  shared/facegen/BSFaceGenMorphData.cpp:497
 namespace ns_BSFaceGenMorphDataHair_ApplyMorph {
 struct WrinkleWeightData;
 
@@ -257,7 +257,7 @@ void BSFaceGenMorphDataHair::ApplyMorph(BSTriShape* apGeom, float afModifierValu
 }
 }   // namespace ns_BSFaceGenMorphDataHair_ApplyMorph
 
-// @f4 0x1406842d0
+// @f4 0x1406842d0  shared/facegen/BSFaceGenMorphData.cpp:517
 namespace ns_BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS {
 extern BSFixedString BSFaceGenBaseMorphExtraData_sTag;
 class NiExtraData {

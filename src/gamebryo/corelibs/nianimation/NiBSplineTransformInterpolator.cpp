@@ -14,12 +14,12 @@
 #include "types/NiBSplineData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c393a0
+// @f4 0x141c393a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:240
 // src: FNV derived clone member-copy reference; target eleven dword fields with unresolved semantic types.
 struct Clone;struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned field44;unsigned field48;unsigned field4c;unsigned field50;unsigned field54;unsigned field58;void NiBSplineInterpolator_CopyMembers(Object*,Clone&);void NiBSplineTransformInterpolator_CopyMembers(Object*,Clone&);};
 void Object::NiBSplineTransformInterpolator_CopyMembers(Object* destination,Clone& clone){NiBSplineInterpolator_CopyMembers(destination,clone);destination->field30=field30;destination->field34=field34;destination->field38=field38;destination->field3c=field3c;destination->field40=field40;destination->field44=field44;destination->field48=field48;destination->field4c=field4c;destination->field50=field50;destination->field54=field54;destination->field58=field58;}
 
-// @f4 0x141c39410
+// @f4 0x141c39410  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:257
 extern "C" void NiBSplineInterpolator_LoadBinary(void* self);
 extern "C" void NiQuatTransform_LoadBinary(void* self, void* param);
 
@@ -71,7 +71,7 @@ extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* 
     stream->unk08 += reinterpret_cast<uint64_t>(result);
 }
 
-// @f4 0x141c394b0
+// @f4 0x141c394b0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:268
 void NiBSplineInterpolator_LinkObject();
 
 void NiBSplineTransformInterpolator_LinkObject(void)
@@ -80,7 +80,7 @@ void NiBSplineTransformInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c394c0
+// @f4 0x141c394c0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:273
 unsigned char NiBSplineInterpolator_RegisterStreamables();
 
 bool NiBSplineTransformInterpolator_RegisterStreamables()
@@ -89,7 +89,7 @@ bool NiBSplineTransformInterpolator_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c394e0
+// @f4 0x141c394e0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:283
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class SplineBinaryStream {
 public:
@@ -149,7 +149,7 @@ void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineSt
     SplineSaveBinary(stream, interpolator->scaleHandle);
 }
 
-// @f4 0x141c39580
+// @f4 0x141c39580  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:293
 namespace ns_NiBSplineTransformInterpolator_IsEqual {
 struct NiQuatTransform {
     unsigned __int64 unk00, unk08, unk10, unk18;
@@ -171,7 +171,7 @@ bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkO
 }
 }   // namespace ns_NiBSplineTransformInterpolator_IsEqual
 
-// @f4 0x141c395f0
+// @f4 0x141c395f0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:253
 namespace ns_NiBSplineTransformInterpolator_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -219,7 +219,7 @@ Created_NiBSplineTransformInterpolator_ctor_NiBSplineData* NiBSplineTransformInt
 }
 }   // namespace ns_NiBSplineTransformInterpolator_CreateObject
 
-// @f4 0x141c396a0
+// @f4 0x141c396a0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:30
 namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData {
 
 
@@ -279,7 +279,7 @@ NiBSplineTransformInterpolator::NiBSplineTransformInterpolator(NiBSplineData* pk
 }
 }   // namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData
 
-// @f4 0x141c39750
+// @f4 0x141c39750  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:39
 namespace ns_NiBSplineTransformInterpolator_ctor_NiQuatTransform {
 struct NiBSplineTransformInterpolator;
 
@@ -313,7 +313,7 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransfo
 }
 }   // namespace ns_NiBSplineTransformInterpolator_ctor_NiQuatTransform
 
-// @f4 0x141c39a00
+// @f4 0x141c39a00  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:43
 class NiBSplineCompTransformInterpolator;
 
 bool NiBSplineTransformInterpolator_IsTransformValueSupported(const NiBSplineCompTransformInterpolator*)
@@ -321,7 +321,7 @@ bool NiBSplineTransformInterpolator_IsTransformValueSupported(const NiBSplineCom
     return true;
 }
 
-// @f4 0x141c39a10
+// @f4 0x141c39a10  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:169
 namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate {
 struct NiQuatTransform {
     float m_kTranslate_x;
@@ -357,7 +357,7 @@ void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* kTr
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate
 
-// @f4 0x141c39a40
+// @f4 0x141c39a40  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:176
 namespace ns_NiBSplineTransformInterpolator_SetPoseRotate {
 struct NiQuaternion {
     float m_fW;
@@ -395,7 +395,7 @@ void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseRotate
 
-// @f4 0x141c39a70
+// @f4 0x141c39a70  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:183
 struct StandInStruct {
     uint8_t pad0[0x20];
     uint64_t field20;
@@ -415,7 +415,7 @@ void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value
     }
 }
 
-// @f4 0x141c39a90
+// @f4 0x141c39a90  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:190
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiBSplineTransformInterpolator_SetPoseValue {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -480,7 +480,7 @@ void NiBSplineTransformInterpolator::SetPoseValue(NiQuatTransform kPoseValue)
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseValue
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c39b40
+// @f4 0x141c39b40  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:48
 class NiBSplineCompTransformInterpolator;
 
 unsigned int NiBSplineTransformInterpolator_GetChannelCount(const NiBSplineCompTransformInterpolator*)
@@ -488,7 +488,7 @@ unsigned int NiBSplineTransformInterpolator_GetChannelCount(const NiBSplineCompT
     return 3u;
 }
 
-// @f4 0x141c39b50
+// @f4 0x141c39b50  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:138
 // The number of components a channel's values have: 3 (translation), 4 (rotation), 1 (scale), 0 for any other channel.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -511,7 +511,7 @@ uint32_t NiBSplineTransformInterpolator::GetDimension(uint16_t channel) const
     }
 }
 
-// @f4 0x141c39b80
+// @f4 0x141c39b80  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:154
 // The degree of a B-spline transform interpolator's curve on a channel: cubic (3) for translation, rotation and
 // scale, 0 for any other channel.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -533,7 +533,7 @@ uint32_t NiBSplineTransformInterpolator::GetDegree(uint16_t channel) const
     }
 }
 
-// @f4 0x141c39c40
+// @f4 0x141c39c40  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:199
 namespace ns_NiBSplineTransformInterpolator_GetControlHandle {
 // The data handle of a channel: translation, rotation or scale for channels 0 to 2; 0xFFFF (none) for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -571,7 +571,7 @@ uint32_t NiBSplineTransformInterpolator::GetControlHandle(uint16_t usChannel) co
 }
 }   // namespace ns_NiBSplineTransformInterpolator_GetControlHandle
 
-// @f4 0x141c39c70
+// @f4 0x141c39c70  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:216
 namespace ns_NiBSplineTransformInterpolator_SetControlHandle {
 // Sets the handle of one channel of a B-spline transform interpolator: 0 translation, 1 rotation, 2 scale; any
 // other channel is ignored.
@@ -608,7 +608,7 @@ void NiBSplineTransformInterpolator::SetControlHandle(uint32_t kControlHandle, u
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetControlHandle
 
-// @f4 0x141c39ca0
+// @f4 0x141c39ca0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:253
 void NiBSplineTransformInterpolator_CreateObject();
 
 void CreateNS_NiBSplineTransformInterpolator_Create(void)
@@ -638,7 +638,7 @@ void* NiBSplineTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apAr
     return apArg1;
 }
 
-// @f4 0x141c39d10
+// @f4 0x141c39d10  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:25
 namespace ns_NiBSplineTransformInterpolator_GetRTTI {
 extern const NiRTTI NiBSplineTransformInterpolator_ms_RTTI;
 
@@ -654,7 +654,7 @@ const NiRTTI* NiBSplineTransformInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplineTransformInterpolator_GetRTTI
 
-// @f4 0x141c39d20
+// @f4 0x141c39d20  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:70
 void NiInterpolator_Update();
 
 void NiBSplineTransformInterpolator_Update(void)
@@ -663,7 +663,7 @@ void NiBSplineTransformInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c39d30
+// @f4 0x141c39d30  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:72
 void NiInterpolator_Update_NiColorA();
 
 void NiBSplineTransformInterpolator_Update_NiColorA(void)
@@ -672,7 +672,7 @@ void NiBSplineTransformInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c39d40
+// @f4 0x141c39d40  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:71
 void NiInterpolator_Update_NiPoint3();
 
 void NiBSplineTransformInterpolator_Update_NiPoint3(void)
@@ -681,7 +681,7 @@ void NiBSplineTransformInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c39d50
+// @f4 0x141c39d50  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:73
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineTransformInterpolator_Update_NiQuaternion(void)
@@ -690,7 +690,7 @@ void NiBSplineTransformInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c39d60
+// @f4 0x141c39d60  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.h:69
 void NiInterpolator_Update_bool();
 
 void NiBSplineTransformInterpolator_Update_bool(void)
@@ -699,7 +699,7 @@ void NiBSplineTransformInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1740
+// @f4 0x142af1740  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineTransformInterpolator_ms_RTTI;

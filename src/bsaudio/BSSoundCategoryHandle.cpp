@@ -6,10 +6,10 @@
 #include <intrin.h>
 #include "enums/SOUND_MSG.h"
 
-// @f4 0x141aee0e0
+// @f4 0x141aee0e0  bsaudio/BSSoundCategoryHandle.cpp:22
 void* BSSoundCategoryHandle_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x141aee0f0
+// @f4 0x141aee0f0  bsaudio/BSSoundCategoryHandle.cpp:31
 namespace ns_BSSoundCategoryHandle_Pause {
 struct AudioManager;
 struct PlayingSound;
@@ -45,7 +45,7 @@ void BSSoundCategoryHandle::BSSoundCategoryHandle_Pause(bool abExclusive, uint16
 }
 }   // namespace ns_BSSoundCategoryHandle_Pause
 
-// @f4 0x141aee160
+// @f4 0x141aee160  bsaudio/BSSoundCategoryHandle.cpp:47
 namespace ns_BSSoundCategoryHandle_Unpause {
 struct Holder {
     void* obj;
@@ -63,7 +63,7 @@ void send_holder_14(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
 }
 }   // namespace ns_BSSoundCategoryHandle_Unpause
 
-// @f4 0x141aee1d0
+// @f4 0x141aee1d0  bsaudio/BSSoundCategoryHandle.cpp:63
 namespace ns_BSSoundCategoryHandle_Mute {
 struct SoundManager;
 struct SoundSource;
@@ -87,7 +87,7 @@ void BSSoundCategoryHandle::BSSoundCategoryHandle_Mute(bool abExclusive, uint16_
 }
 }   // namespace ns_BSSoundCategoryHandle_Mute
 
-// @f4 0x141aee240
+// @f4 0x141aee240  bsaudio/BSSoundCategoryHandle.cpp:78
 namespace ns_BSSoundCategoryHandle_Unmute {
 struct Holder {
     void* obj;
@@ -105,7 +105,7 @@ void send_holder(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
 }
 }   // namespace ns_BSSoundCategoryHandle_Unmute
 
-// @f4 0x141aee2b0
+// @f4 0x141aee2b0  bsaudio/BSSoundCategoryHandle.cpp:94
 namespace ns_BSSoundCategoryHandle_FadeTo {
 // BSSoundCategoryHandle_FadeTo: asks the global manager to apply the held object with mode 0 (when a_flag is
 // set) or 3, passing the two 16-bit parameters.
@@ -137,7 +137,7 @@ void BSSoundCategoryHandle::BSSoundCategoryHandle_FadeTo(bool abExclusive, unsig
 }
 }   // namespace ns_BSSoundCategoryHandle_FadeTo
 
-// @f4 0x141aee320
+// @f4 0x141aee320  bsaudio/BSSoundCategoryHandle.cpp:108
 namespace ns_BSSoundCategoryHandle_SetVolume {
 class BSISoundCategory
 {
@@ -170,7 +170,7 @@ void BSSoundCategoryHandle::SetVolume()
 }
 }   // namespace ns_BSSoundCategoryHandle_SetVolume
 
-// @f4 0x141aee370
+// @f4 0x141aee370  bsaudio/BSSoundCategoryHandle.cpp:122
 namespace ns_BSSoundCategoryHandle_SetFrequency {
 // src: PC_PDB_2019 0x141aee370
 

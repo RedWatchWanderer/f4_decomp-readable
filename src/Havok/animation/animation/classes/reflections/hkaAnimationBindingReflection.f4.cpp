@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418b8cd0
+// @f4 0x1418b8cd0  Havok/animation/animation/animation/hkaAnimationBinding.inl:32
 namespace ns_hkaAnimationBinding_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418b8cd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

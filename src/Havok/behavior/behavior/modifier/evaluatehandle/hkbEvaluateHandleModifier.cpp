@@ -18,7 +18,7 @@
 #include "types/hkbHandle.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ed2ad0
+// @f4 0x141ed2ad0  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:22
 namespace ns_hkbEvaluateHandleModifier_ctor {
 struct hkbEvaluateHandleModifier;
 
@@ -69,7 +69,7 @@ void* hkbEvaluateHandleModifier_ctor(hkbEvaluateHandleModifier* apArg1)
 }
 }   // namespace ns_hkbEvaluateHandleModifier_ctor
 
-// @f4 0x141ed2b60
+// @f4 0x141ed2b60  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:33
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEvaluateHandleModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -180,7 +180,7 @@ hkbEvaluateHandleModifier::hkbEvaluateHandleModifier(const hkbEvaluateHandleModi
 }   // namespace ns_hkbEvaluateHandleModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed2cf0
+// @f4 0x141ed2cf0  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:52
 namespace ns_hkbEvaluateHandleModifier_activate {
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
 
@@ -229,7 +229,7 @@ void hkbEvaluateHandleModifier::activate(const hkbContext &context) {
 }
 }   // namespace ns_hkbEvaluateHandleModifier_activate
 
-// @f4 0x141ed2da0
+// @f4 0x141ed2da0  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:198
 namespace ns_hkbEvaluateHandleModifier_update {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -248,7 +248,7 @@ void hkbEvaluateHandleModifier_update(hkbEvaluateHandleModifier* object, const h
 }
 }   // namespace ns_hkbEvaluateHandleModifier_update
 
-// @f4 0x141ed2dc0
+// @f4 0x141ed2dc0  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:63
 namespace ns_hkbEvaluateHandleModifier_deactivate {
 // src: PC_PDB_2019 0x141ed2dc0
 
@@ -265,7 +265,7 @@ void target(hkbClipTrigger* self) {
 }
 }   // namespace ns_hkbEvaluateHandleModifier_deactivate
 
-// @f4 0x141ed2e30
+// @f4 0x141ed2e30  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:69
 namespace ns_hkbEvaluateHandleModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -286,7 +286,7 @@ void hkbEvaluateHandleModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbEvaluateHandleModifier_cloneNode
 
-// @f4 0x141ed3430
+// @f4 0x141ed3430  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:39
 namespace ns_hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ed3430
 
@@ -383,7 +383,7 @@ hkbEvaluateHandleModifier::hkbEvaluateHandleModifier(hkFinishLoadedObjectFlag fl
 }
 }   // namespace ns_hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ed34d0
+// @f4 0x141ed34d0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbHandle_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -421,7 +421,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbHandle_dtor
 
-// @f4 0x141ed3530
+// @f4 0x141ed3530  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.h:26
 namespace ns_hkbEvaluateHandleModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -451,7 +451,7 @@ void hkbEvaluateHandleModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbEvaluateHandleModifier_operator_new
 
-// @f4 0x141ed3560
+// @f4 0x141ed3560  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -466,7 +466,7 @@ void hkbEvaluateHandleModifier_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ed35b0
+// @f4 0x141ed35b0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbHandle_operator_assign {
 
 class Obj : public hkReferencedObject {};

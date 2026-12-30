@@ -11,7 +11,7 @@
 #include "types/BSSaveDataSystemUtility.h"
 #include "types/BSSystemUtilitiesStrings.h"
 
-// @f4 0x14292c470
+// @f4 0x14292c470  bssystemutilities/BSSystemUtility.cpp:35
 namespace ns_BSSystemUtility_dtor {
 struct CallbackVtbl
 {
@@ -57,7 +57,7 @@ BSSystemUtility::~BSSystemUtility()
 }
 }   // namespace ns_BSSystemUtility_dtor
 
-// @f4 0x14292c4d0
+// @f4 0x14292c4d0  bssystemutilities/BSSystemUtility.cpp:51
 namespace ns_BSSystemUtility_Initialize {
 struct BSCacheDriveSystemUtility;
 
@@ -114,7 +114,7 @@ void BSSystemUtility::Initialize(const char* apcTitle, const char* apcDefaultTit
 }
 }   // namespace ns_BSSystemUtility_Initialize
 
-// @f4 0x14292c5f0
+// @f4 0x14292c5f0  bssystemutilities/BSSystemUtility.cpp:82
 namespace ns_BSSystemUtility_Destroy {
 class Resettable
 {
@@ -195,7 +195,7 @@ void BSSystemUtility::BSSystemUtility_Destroy()
 }
 }   // namespace ns_BSSystemUtility_Destroy
 
-// @f4 0x14292c6c0
+// @f4 0x14292c6c0  bssystemutilities/BSSystemUtility.cpp:253
 namespace ns_BSSystemUtility_Update {
 struct BSSystemUtility {
     virtual void s0();
@@ -215,7 +215,7 @@ void BSSystemUtility_Update(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_Update
 
-// @f4 0x14292c6d0
+// @f4 0x14292c6d0  bssystemutilities/BSSystemUtility.cpp:125
 namespace ns_BSSystemUtility_GetUserSignedIn {
 struct BSSystemUtility {
     virtual void s0();
@@ -236,7 +236,7 @@ void BSSystemUtility_GetUserSignedIn(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_GetUserSignedIn
 
-// @f4 0x14292c6e0
+// @f4 0x14292c6e0  bssystemutilities/BSSystemUtility.cpp:135
 namespace ns_BSSystemUtility_GetUserNameA {
 struct BSSystemUtility {
     virtual void s0();
@@ -258,7 +258,7 @@ void BSSystemUtility_GetUserNameA(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_GetUserNameA
 
-// @f4 0x14292c6f0
+// @f4 0x14292c6f0  bssystemutilities/BSSystemUtility.cpp:147
 namespace ns_BSSystemUtility_GetUserIcon {
 struct BSSystemUtility {
     virtual void s0();
@@ -281,7 +281,7 @@ void BSSystemUtility_GetUserIcon(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_GetUserIcon
 
-// @f4 0x14292c700
+// @f4 0x14292c700  bssystemutilities/BSSystemUtility.cpp:163
 namespace ns_BSSystemUtility_AuthenticateUser {
 struct BSSystemUtility;
 
@@ -320,7 +320,7 @@ void BSSystemUtility::AuthenticateUser()
 }
 }   // namespace ns_BSSystemUtility_AuthenticateUser
 
-// @f4 0x14292c710
+// @f4 0x14292c710  bssystemutilities/BSSystemUtility.cpp:155
 namespace ns_BSSystemUtility_DisplaySelectUserDialog {
 // src: PC_PDB_2019 0x14292c710
 class BSSystemUtility
@@ -350,7 +350,7 @@ void BSSystemUtility::DisplayNoUserWarningDialog()
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialog
 
-// @f4 0x14292c720
+// @f4 0x14292c720  bssystemutilities/BSSystemUtility.cpp:171
 namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync {
 struct BSSystemUtility {
     virtual void s0();
@@ -376,7 +376,7 @@ void BSSystemUtility_DisplaySelectUserDialogAsync(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_DisplaySelectUserDialogAsync
 
-// @f4 0x14292c730
+// @f4 0x14292c730  bssystemutilities/BSSystemUtility.cpp:179
 namespace ns_BSSystemUtility_DisplayNoUserWarningDialog {
 struct BSSystemUtility {
     virtual void s0();
@@ -401,7 +401,7 @@ void BSSystemUtility_DisplayNoUserWarningDialog(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_DisplayNoUserWarningDialog
 
-// @f4 0x14292c740
+// @f4 0x14292c740  bssystemutilities/BSSystemUtility.cpp:187
 namespace ns_BSSystemUtility_DisplayMarketplaceDialog {
 struct BSSystemUtility {
     virtual void s0();
@@ -428,7 +428,7 @@ void BSSystemUtility_DisplayMarketplaceDialog(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_DisplayMarketplaceDialog
 
-// @f4 0x14292c750
+// @f4 0x14292c750  bssystemutilities/BSSystemUtility.cpp:195
 namespace ns_BSSystemUtility_GetAdditionalContentIsOwned {
 struct BSSystemUtility {
     virtual void s0();
@@ -456,7 +456,7 @@ void BSSystemUtility_GetAdditionalContentIsOwned(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsOwned
 
-// @f4 0x14292c760
+// @f4 0x14292c760  bssystemutilities/BSSystemUtility.cpp:211
 namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable {
 struct BSSystemUtility {
     virtual void s0();
@@ -486,7 +486,7 @@ void BSSystemUtility_GetAdditionalContentIsAvailable(__int64 self)
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsAvailable
 
-// @f4 0x14292c770
+// @f4 0x14292c770  bssystemutilities/BSSystemUtility.cpp:203
 namespace ns_BSSystemUtility_GetAdditionalContentIsInstalled {
 // src: PC_PDB_2019 0x14292c770
 class BSSystemUtility
@@ -520,7 +520,7 @@ bool BSSystemUtility::GetAdditionalContentIsInstalled(unsigned int aDLCIndex) co
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsInstalled
 
-// @f4 0x14292c780
+// @f4 0x14292c780  bssystemutilities/BSSystemUtility.cpp:219
 namespace ns_BSSystemUtility_GetAdditionalContentIsDownloaded {
 struct BSSystemUtility;
 
@@ -553,7 +553,7 @@ void BSSystemUtility::GetAdditionalContentIsDownloaded()
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsDownloaded
 
-// @f4 0x14292c790
+// @f4 0x14292c790  bssystemutilities/BSSystemUtility.cpp:227
 namespace ns_BSSystemUtility_DeleteAdditionalContent {
 struct BSSystemUtility;
 
@@ -587,7 +587,7 @@ void BSSystemUtility::DeleteAdditionalContent()
 }
 }   // namespace ns_BSSystemUtility_DeleteAdditionalContent
 
-// @f4 0x14292c7a0
+// @f4 0x14292c7a0  bssystemutilities/BSSystemUtility.cpp:235
 namespace ns_BSSystemUtility_GetAdditionalContentDataPrefix {
 struct BSSystemUtility;
 
@@ -622,7 +622,7 @@ void BSSystemUtility::GetAdditionalContentDataPrefix()
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentDataPrefix
 
-// @f4 0x14292c7b0
+// @f4 0x14292c7b0  bssystemutilities/BSSystemUtility.cpp:245
 namespace ns_BSSystemUtility_SetUserFromController {
 struct BSSystemUtility;
 
@@ -659,7 +659,7 @@ void BSSystemUtility::SetUserFromController()
 }
 }   // namespace ns_BSSystemUtility_SetUserFromController
 
-// @f4 0x14292c7c0
+// @f4 0x14292c7c0  bssystemutilities/BSSystemUtility.cpp:273
 namespace ns_BSSystemUtility_ResumeDeferredSignOut {
 struct BSSystemUtility;
 
@@ -697,7 +697,7 @@ void BSSystemUtility::ResumeDeferredSignOut()
 }
 }   // namespace ns_BSSystemUtility_ResumeDeferredSignOut
 
-// @f4 0x14292c7d0
+// @f4 0x14292c7d0  bssystemutilities/BSSystemUtility.cpp:261
 // The object whose mode changes.  src: reasoned name
 struct ModeOwner {
     uint8_t m_pad00[0xa0];
@@ -716,7 +716,7 @@ void SetMode(ModeOwner* self, uint8_t mode)
     self->m_modeBC = mode;
 }
 
-// @f4 0x14292c830
+// @f4 0x14292c830  bssystemutilities/BSSystemUtility.cpp:115
 namespace ns_BSSystemUtility_RequireMinimumProcessorResources {
 class BSSystemUtility {
 public:
@@ -754,7 +754,7 @@ void BSSystemUtility::RequireMinimumProcessorResources(bool aRequire)
 }
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources
 
-// @f4 0x14292c860
+// @f4 0x14292c860  bssystemutilities/BSSystemUtility.cpp:27
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSSystemUtility_vftable[];
@@ -837,28 +837,28 @@ BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, i
 }
 }   // namespace ns_BSSystemUtility_scalar_deleting_dtor
 
-// @f4 0x14292c9a0
+// @f4 0x14292c9a0  bssystemutilities/BSSystemUtility.h:331
 class BSSystemUtility;
 
 void BSSystemUtility_DoAuthenticateUser(BSSystemUtility*)
 {
 }
 
-// @f4 0x14292c9b0
+// @f4 0x14292c9b0  bssystemutilities/BSSystemUtility.h:279
 class BSSystemUtility;
 
 void BSSystemUtility_DoDestroy(BSSystemUtility*)
 {
 }
 
-// @f4 0x14292c9c0
+// @f4 0x14292c9c0  bssystemutilities/BSSystemUtility.h:301
 class BSSystemUtility;
 
 void BSSystemUtility_DoDisplayMarketplaceDialog(BSSystemUtility*)
 {
 }
 
-// @f4 0x14292c9d0
+// @f4 0x14292c9d0  bssystemutilities/BSSystemUtility.h:310
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsAvailable(const BSSystemUtility*)
@@ -866,7 +866,7 @@ bool BSSystemUtility_DoGetAdditionalContentIsAvailable(const BSSystemUtility*)
     return false;
 }
 
-// @f4 0x14292c9e0
+// @f4 0x14292c9e0  bssystemutilities/BSSystemUtility.h:313
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsDownloaded(const BSSystemUtility*)
@@ -874,7 +874,7 @@ bool BSSystemUtility_DoGetAdditionalContentIsDownloaded(const BSSystemUtility*)
     return false;
 }
 
-// @f4 0x14292c9f0
+// @f4 0x14292c9f0  bssystemutilities/BSSystemUtility.h:307
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsInstalled(const BSSystemUtility*)
@@ -882,7 +882,7 @@ bool BSSystemUtility_DoGetAdditionalContentIsInstalled(const BSSystemUtility*)
     return false;
 }
 
-// @f4 0x14292ca00
+// @f4 0x14292ca00  bssystemutilities/BSSystemUtility.h:304
 class BSSystemUtility;
 
 bool BSSystemUtility_DoGetAdditionalContentIsOwned(const BSSystemUtility*)
@@ -890,21 +890,21 @@ bool BSSystemUtility_DoGetAdditionalContentIsOwned(const BSSystemUtility*)
     return false;
 }
 
-// @f4 0x14292ca10
+// @f4 0x14292ca10  bssystemutilities/BSSystemUtility.h:277
 class BSSystemUtility;
 
 void BSSystemUtility_DoInitialize(BSSystemUtility*)
 {
 }
 
-// @f4 0x14292ca20
+// @f4 0x14292ca20  bssystemutilities/BSSystemUtility.h:281
 class BSSystemUtility;
 
 void BSSystemUtility_DoUpdate(BSSystemUtility*)
 {
 }
 
-// @f4 0x14292ca30
+// @f4 0x14292ca30  bssystemutilities/BSSystemUtility.h:84
 class BSSystemUtility;
 
 void BSSystemUtility_GetAuthenticationInfo(BSSystemUtility*)

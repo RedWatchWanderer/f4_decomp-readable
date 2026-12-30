@@ -9,7 +9,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x14065c080
+// @f4 0x14065c080  shared/formulas/AiFormulas.cpp:806
 extern "C" float BSRandom_Float(float, float);
 extern "C" float real_41c00000;
 
@@ -27,7 +27,7 @@ extern "C" float AiFormulas_RandomHour(float a, float b)
     return t;
 }
 
-// @f4 0x14065c300
+// @f4 0x14065c300  shared/formulas/AiFormulas.cpp:1094
 namespace ns_AiFormulas_CalculateDetectionEventFormula {
 extern "C" float powf(float, float);
 extern SettingT<GameSettingCollection> fSneakPerceptionSkillMin;
@@ -97,7 +97,7 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
 }
 }   // namespace ns_AiFormulas_CalculateDetectionEventFormula
 
-// @f4 0x14065c500
+// @f4 0x14065c500  shared/formulas/AiFormulas.cpp:1134
 namespace ns_AiFormulas_CalculateDetectionFormula {
 extern "C" float powf(float, float);
 extern SettingT<GameSettingCollection> fSneakAmbushTargetMod;
@@ -293,7 +293,7 @@ void AiFormulas::CalculateDetectionFormula(
 }
 }   // namespace ns_AiFormulas_CalculateDetectionFormula
 
-// @f4 0x14065ca10
+// @f4 0x14065ca10  shared/formulas/AiFormulas.cpp:1204
 namespace ns_AiFormulas_CalculateDetectionRange {
 extern float fSneakVisualBaseValue_uValue_str;
 extern float real_3f800000;
@@ -351,7 +351,7 @@ float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetection
 }
 }   // namespace ns_AiFormulas_CalculateDetectionRange
 
-// @f4 0x14065cac0
+// @f4 0x14065cac0  shared/formulas/AiFormulas.cpp:1232
 namespace ns_AiFormulas_CalculateSoundDetectionRange {
 extern float fSneakSoundBaseValue_uValue_str;
 extern float real_3f800000;
@@ -407,7 +407,7 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
 }
 }   // namespace ns_AiFormulas_CalculateSoundDetectionRange
 
-// @f4 0x14065d550
+// @f4 0x14065d550  shared/formulas/AiFormulas.cpp:1334
 // Maps an integer level to a 0..60 factor: scales and offsets it with three runtime settings, measures its
 // distance from 100 in hundredths, and returns 60 - 40 * distance (0 when the distance is zero or the result is
 // negative). Real name unknown.
@@ -428,7 +428,7 @@ float AiFormulas_ComputeTimeTillNextIdle(int level)
     return 0.0f;
 }
 
-// @f4 0x14065d800
+// @f4 0x14065d800  shared/formulas/AiFormulas.cpp:1627
 namespace ns_AiFormulas_CalcBleedoutHealth {
 struct TESActorBase {
     uint8_t unk00[0x70];
@@ -467,7 +467,7 @@ float AiFormulas_CalcBleedoutHealth(ActorValueOwner* apActor, TESActorBase* apAc
 }
 }   // namespace ns_AiFormulas_CalcBleedoutHealth
 
-// @f4 0x14065d970
+// @f4 0x14065d970  shared/formulas/AiFormulas.cpp:1707
 namespace ns_AiFormulas_DetermineStimpakTarget {
 struct ActorValueInfo;
 
@@ -549,7 +549,7 @@ ActorValueInfo* AiFormulas_DetermineStimpakTarget(void* arTarget)
 }
 }   // namespace ns_AiFormulas_DetermineStimpakTarget
 
-// @f4 0x14065dcc0
+// @f4 0x14065dcc0  shared/formulas/AiFormulas.cpp:1795
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c);
 extern "C" float powf_2(float base, float exp);
@@ -581,7 +581,7 @@ extern "C" float AiFormulas_AVDeriveRadHealthMax(void* self)
     return result;
 }
 
-// @f4 0x14065e030
+// @f4 0x14065e030  shared/formulas/AiFormulas.cpp:1712
 namespace ns_AiFormulas_lambda_785c366e_operator_call {
 extern "C" float Actor_GetActorValuePercentage(void* self);
 
@@ -604,7 +604,7 @@ extern "C" int AiFormulas_lambda_785c366e_operator_call(AiFormulas_lambda_785c36
 }
 }   // namespace ns_AiFormulas_lambda_785c366e_operator_call
 
-// @f4 0x14065e340
+// @f4 0x14065e340  shared/ai/ActorValue.h:345
 namespace ns_AiFormulas_lambda_cebdbe90_operator_call {
 struct SearchOrigin;
 
@@ -658,7 +658,7 @@ uint32_t ClosestVisitor::AiFormulas_lambda_cebdbe90_operator_call(Candidate* apF
 }
 }   // namespace ns_AiFormulas_lambda_cebdbe90_operator_call
 
-// @f4 0x14065e3b0
+// @f4 0x14065e3b0  bscore/bstarrayalg.inl:49
 struct FollowerEntry {
   void *follower;
   float distanceSquared, followDistance;
@@ -702,7 +702,7 @@ unsigned ArrayPartitionRecursive_FollowerDist(FollowerEntries &array, const Foll
   return last;
 }
 
-// @f4 0x14065e680
+// @f4 0x14065e680  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_785c366e {
 struct ActorValueInfo;
 

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpExternMeshShape[64]; }
 
-// @f4 0x14168ab50
+// @f4 0x14168ab50  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_1 {
@@ -144,7 +144,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168ae00
+// @f4 0x14168ae00  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_2 {
@@ -283,7 +283,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168b0b0
+// @f4 0x14168b0b0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_3 {
@@ -422,7 +422,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168b370
+// @f4 0x14168b370  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_4 {
@@ -561,7 +561,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168b620
+// @f4 0x14168b620  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_5 {
@@ -700,7 +700,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168b8e0
+// @f4 0x14168b8e0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_6 {
@@ -839,7 +839,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168bba0
+// @f4 0x14168bba0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_7 {
@@ -978,7 +978,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168be70
+// @f4 0x14168be70  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_8 {
@@ -1117,7 +1117,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168c120
+// @f4 0x14168c120  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_9 {
@@ -1256,7 +1256,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168c3e0
+// @f4 0x14168c3e0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:357
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_10 {
@@ -1395,7 +1395,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141697040
+// @f4 0x141697040  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:368
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_updateNmpAndPush {

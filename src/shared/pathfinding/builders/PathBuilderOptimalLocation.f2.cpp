@@ -7,7 +7,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1407a5bf0
+// @f4 0x1407a5bf0  shared/pathfinding/builders/PathBuilderOptimalLocation.cpp:45
 class BSNavmeshInfo;
 
 struct NiPoint3 {

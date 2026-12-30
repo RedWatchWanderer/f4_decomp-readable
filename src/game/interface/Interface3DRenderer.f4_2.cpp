@@ -10,7 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 
-// @f4 0x140ae75a0
+// @f4 0x140ae75a0  game/interface/Interface3DRenderer.cpp:309
 namespace ns_Interface3D_Renderer_ctor {
 class BSFixedString {
 public:
@@ -205,7 +205,7 @@ Renderer::Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRender
 }
 }   // namespace ns_Interface3D_Renderer_ctor
 
-// @f4 0x140aeb7f0
+// @f4 0x140aeb7f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor {
 
 

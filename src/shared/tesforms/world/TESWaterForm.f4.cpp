@@ -23,7 +23,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x140489ba0
+// @f4 0x140489ba0  shared/tesforms/world/TESWaterForm.cpp:173
 namespace ns_TESWaterForm_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -170,7 +170,7 @@ TESWaterForm::TESWaterForm()
 }
 }   // namespace ns_TESWaterForm_ctor
 
-// @f4 0x14048b500
+// @f4 0x14048b500  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -215,7 +215,7 @@ bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void
     return result;
 }
 
-// @f4 0x14048b710
+// @f4 0x14048b710  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_ctor {
 // The constructor of ConcreteObjectFormFactory<TESWaterForm, 87, 29, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 87 (0x57); then it sets its own vtable.  src: RTTI (the vtables it stores)

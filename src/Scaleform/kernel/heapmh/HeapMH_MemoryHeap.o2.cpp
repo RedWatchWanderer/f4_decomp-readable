@@ -3,7 +3,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 
-// @f4 0x14203a520
+// @f4 0x14203a520  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:234
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 

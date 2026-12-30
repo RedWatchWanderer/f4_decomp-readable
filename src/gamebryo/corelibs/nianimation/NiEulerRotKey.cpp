@@ -14,7 +14,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiEulerRotKey.h"
 
-// @f4 0x141c4d4d0
+// @f4 0x141c4d4d0  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:22
 // src: reasoned name - runtime subsystem initializer that registers callbacks once.
 // Global slots bound by their image addresses; declarations only, no definitions here.
 extern "C" {
@@ -66,7 +66,7 @@ int InitializeModuleCallbacks() {
     return 1;
 }
 
-// @f4 0x141c4d590
+// @f4 0x141c4d590  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:27
 
 // A callback slot in a dispatch table.
 typedef void (*Handler)();
@@ -98,7 +98,7 @@ void NiEulerRotKey::RegisterSupportedFunctions(int first, int second)
 }
 
 
-// @f4 0x141c4d750
+// @f4 0x141c4d750  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:286
 namespace ns_NiEulerRotKey_LoadBinary {
 class NiBinaryStream {
 public:
@@ -156,7 +156,7 @@ void NiEulerRotKey::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiEulerRotKey_LoadBinary
 
-// @f4 0x141c4d840
+// @f4 0x141c4d840  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:312
 namespace ns_NiEulerRotKey_SaveToStream {
 class NiAnimationKey;
 typedef void (*SaveFunction)(NiStream&, NiAnimationKey*, unsigned int);
@@ -216,7 +216,7 @@ void NiEulerRotKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsig
 }
 }   // namespace ns_NiEulerRotKey_SaveToStream
 
-// @f4 0x141c4d950
+// @f4 0x141c4d950  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:322
 namespace ns_NiEulerRotKey_SaveBinary {
 
 class NiStream {
@@ -255,7 +255,7 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 }
 }   // namespace ns_NiEulerRotKey_SaveBinary
 
-// @f4 0x141c4da20
+// @f4 0x141c4da20  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:154
 namespace ns_NiEulerRotKey_Copy {
 
 
@@ -304,7 +304,7 @@ void NiEulerRotKey::Copy(NiAnimationKey* pkNewKey, NiAnimationKey const* pkOrigK
 }
 }   // namespace ns_NiEulerRotKey_Copy
 
-// @f4 0x141c4dc20
+// @f4 0x141c4dc20  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:194
 namespace ns_NiEulerRotKey_DeleteArray {
 
 // src: PC_PDB_2019 0x141c4dc20 (NiEulerRotKey)
@@ -347,7 +347,7 @@ void NiEulerRotKey::DeleteArray(NiAnimationKey* pkKeyArray)
 }
 }   // namespace ns_NiEulerRotKey_DeleteArray
 
-// @f4 0x141c4dc80
+// @f4 0x141c4dc80  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:220
 namespace ns_NiEulerRotKey_Insert {
 
 
@@ -433,7 +433,7 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
 }
 }   // namespace ns_NiEulerRotKey_Insert
 
-// @f4 0x141c4ddf0
+// @f4 0x141c4ddf0  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:75
 namespace ns_NiEulerRotKey_Interpolate {
 // src: PC_PDB_2019 0x141c4ddf0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts)
@@ -546,7 +546,7 @@ void NiEulerRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const
 }
 }   // namespace ns_NiEulerRotKey_Interpolate
 
-// @f4 0x141c4dfd0
+// @f4 0x141c4dfd0  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:117
 namespace ns_NiEulerRotKey_Equal {
 
 class NiAnimationKey
@@ -660,7 +660,7 @@ bool NiEulerRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1
 }
 }   // namespace ns_NiEulerRotKey_Equal
 
-// @f4 0x141c4e100
+// @f4 0x141c4e100  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:201
 namespace ns_NiEulerRotKey_FillDerivedVals {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint8_t NiAnimationKey_ms_fillderived[];
@@ -708,7 +708,7 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
 }
 }   // namespace ns_NiEulerRotKey_FillDerivedVals
 
-// @f4 0x141c4e180
+// @f4 0x141c4e180  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:38
 extern void (*NiAnimationKey_ms_deletes[])(void*);
 
 struct SlotTable
@@ -747,7 +747,7 @@ void NiEulerRotKey_CleanUp(SlotTable* table)
     }
 }
 
-// @f4 0x141c4e200
+// @f4 0x141c4e200  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:57
 
 
 extern void (*NiAnimationKey_ms_deletes[])(void*); // src: PDB 1.10.155
@@ -764,7 +764,7 @@ void __fastcall NiEulerRotKey::ReplaceKeys(
     this->m_uiLastIdx[ucIndex] = 0;
 }
 
-// @f4 0x141c4e270
+// @f4 0x141c4e270  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:345
 struct BoundsSource {
     uint8_t unk00[0x14];
     uint32_t counts[3];
@@ -811,7 +811,7 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float
     } while (remaining != 0);
 }
 
-// @f4 0x141c4e310
+// @f4 0x141c4e310  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:22
 namespace ns_NiEulerRotKeyautoloader_ctor {
 struct NiEulerRotKeyautoloader;
 extern int NiEulerRotKeyautoloaderresult;
@@ -824,7 +824,7 @@ void* NiEulerRotKeyautoloader_ctor(NiEulerRotKeyautoloader* apArg1)
 }
 }   // namespace ns_NiEulerRotKeyautoloader_ctor
 
-// @f4 0x142af2040
+// @f4 0x142af2040  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:22
 extern uint32_t NiEulerRotKeyautoloaderresult;
 uint32_t NiEulerRotKey_RegisterLoader();
 

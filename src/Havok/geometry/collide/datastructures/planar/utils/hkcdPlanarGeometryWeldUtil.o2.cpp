@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdPlanarGeometryWeldUtil[64];
 
-// @f4 0x141ffd910
+// @f4 0x141ffd910  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil.cpp:34
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
 

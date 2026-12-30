@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14164d170
+// @f4 0x14164d170  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:214
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_hknpConvexShape_createFromVertices {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -221,7 +221,7 @@ hknpConvexShape* hknpConvexShape::createFromVertices(const hkStridedVertices& ve
 }   // namespace ns_hknpConvexShape_createFromVertices
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x14164dac0
+// @f4 0x14164dac0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:341
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpConvexShape_createFromIndexedVertices {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -445,7 +445,7 @@ hknpConvexShape *hknpConvexShape::createFromIndexedVertices(
 }   // namespace ns_hknpConvexShape_createFromIndexedVertices
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141653df0
+// @f4 0x141653df0  Havok/physics/physics/collide/shape/hknpShape.inl:91
 namespace ns_hknpShape_setMassProperties_MassConfig {
 struct hkDiagonalizedMassProperties {
     hkReal m_volume;
@@ -610,7 +610,7 @@ void hknpShape::setMassProperties(const MassConfig& massConfig)
 }
 }   // namespace ns_hknpShape_setMassProperties_MassConfig
 
-// @f4 0x141653f20
+// @f4 0x141653f20  Havok/physics/physics/collide/shape/hknpShape.inl:98
 namespace ns_hknpShape_setMassProperties_hkDiagonalizedMassProperties {
 struct hkDiagonalizedMassProperties {
     float m_volume;

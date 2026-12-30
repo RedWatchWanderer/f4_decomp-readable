@@ -8,7 +8,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x14188a3b0
+// @f4 0x14188a3b0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:802
 namespace ns_hkbGeneratorOutputUtils_zeroTracks {
 extern hkVector4f xmm_7f7fffee7f7fffee7f7fffee7f7fffee;
 
@@ -68,7 +68,7 @@ void hkbGeneratorOutputUtils::zeroTracks(hkbGeneratorOutput &output)
 }
 }   // namespace ns_hkbGeneratorOutputUtils_zeroTracks
 
-// @f4 0x14188a960
+// @f4 0x14188a960  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:547
 namespace ns_hkbGeneratorOutputUtils_overlayPaletteTrack {
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int);
@@ -140,7 +140,7 @@ void hkbGeneratorOutputUtils::overlayPaletteTrack(const hkbGeneratorOutput::Cons
 }
 }   // namespace ns_hkbGeneratorOutputUtils_overlayPaletteTrack
 
-// @f4 0x14188aa40
+// @f4 0x14188aa40  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:556
 namespace ns_hkbGeneratorOutputUtils_overlaySparseTrack {
 extern "C" {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -193,7 +193,7 @@ void hkbGeneratorOutputUtils::overlaySparseTrack(
 }
 }   // namespace ns_hkbGeneratorOutputUtils_overlaySparseTrack
 
-// @f4 0x14188ace0
+// @f4 0x14188ace0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:594
 namespace ns_hkbGeneratorOutputUtils_scaleTracksOnFraction {
 // Track headers follow the aligned master header in the same allocation.
 class hkbGeneratorOutput
@@ -263,7 +263,7 @@ void hkbGeneratorOutputUtils::scaleTracksOnFraction(float scalar, hkbGeneratorOu
 }
 }   // namespace ns_hkbGeneratorOutputUtils_scaleTracksOnFraction
 
-// @f4 0x14188b200
+// @f4 0x14188b200  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:706
 void hkbGeneratorOutputUtils_copyTrackData(void*, void*, unsigned char);
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
@@ -271,7 +271,7 @@ void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
     hkbGeneratorOutputUtils_copyTrackData(apArg1, apArg2, 1);
 }
 
-// @f4 0x14188b380
+// @f4 0x14188b380  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:914
 namespace ns_hkbGeneratorOutputUtils_initTrackInfos {
 // src: PC_PDB_2019 0x14188b380 hkbGeneratorOutputUtils::initTrackInfos
 struct hkBitField {
@@ -316,7 +316,7 @@ void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, i
 }
 }   // namespace ns_hkbGeneratorOutputUtils_initTrackInfos
 
-// @f4 0x14188b4a0
+// @f4 0x14188b4a0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:979
 namespace ns_hkbGeneratorOutputUtils_computeTrackBufferSizeBytes {
 // hkbGeneratorOutputUtils::computeTrackBufferSizeBytes
 // src: PC_PDB_2019 0x14188b4a0
@@ -352,7 +352,7 @@ int hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(int numTracks, TrackInf
 }
 }   // namespace ns_hkbGeneratorOutputUtils_computeTrackBufferSizeBytes
 
-// @f4 0x14188b530
+// @f4 0x14188b530  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1007
 namespace ns_hkbGeneratorOutputUtils_adjustTrackBufferSizeBytes {
 int hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(int numBones);
 
@@ -374,7 +374,7 @@ namespace hkbGeneratorOutputUtils
 }
 }   // namespace ns_hkbGeneratorOutputUtils_adjustTrackBufferSizeBytes
 
-// @f4 0x14188b5a0
+// @f4 0x14188b5a0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1027
 namespace ns_hkbGeneratorOutputUtils_initTracks {
 class hkbGeneratorOutput
 {
@@ -440,7 +440,7 @@ void hkbGeneratorOutputUtils::initTracks(uint32_t numBytes, int32_t numTracks, c
 }
 }   // namespace ns_hkbGeneratorOutputUtils_initTracks
 
-// @f4 0x14188b750
+// @f4 0x14188b750  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1057
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")
 namespace ns_hkbGeneratorOutputUtils_initOffsets {
 // src: PC_PDB_2019 0x14188b750
@@ -502,7 +502,7 @@ void hkbGeneratorOutputUtils::initOffsets(hkbGeneratorOutput::Tracks* tracks)
 }   // namespace ns_hkbGeneratorOutputUtils_initOffsets
 #pragma pop_macro("HK_NEXT_MULTIPLE_OF")
 
-// @f4 0x14188bcf0
+// @f4 0x14188bcf0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1260
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -589,7 +589,7 @@ void hkbGeneratorOutputUtils::blendPose(const hkaSkeleton *skeleton, const hkQsT
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14188bfe0
+// @f4 0x14188bfe0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1320
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -688,7 +688,7 @@ void hkbGeneratorOutputUtils::blendAdditivePose(const hkaSkeleton *skeleton, con
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14188c3f0
+// @f4 0x14188c3f0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1385
 namespace ns_hkbGeneratorOutputUtils_subtractPose {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -791,7 +791,7 @@ void hkbGeneratorOutputUtils::subtractPose(const hkaSkeleton* skeleton, const hk
 }
 }   // namespace ns_hkbGeneratorOutputUtils_subtractPose
 
-// @f4 0x14188cfa0
+// @f4 0x14188cfa0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1574
 namespace ns_hkbGeneratorOutputUtils_computeNumSparseTrackWeights {
 // The pose and property tracks a behavior generator writes (layout from the 2019 PC symbols and the Havok SDK).
 class hkbGeneratorOutput
@@ -885,20 +885,20 @@ int hkbGeneratorOutputUtils::computeNumSparseTrackWeights(const hkbGeneratorOutp
 }
 }   // namespace ns_hkbGeneratorOutputUtils_computeNumSparseTrackWeights
 
-// @f4 0x14188d020
+// @f4 0x14188d020  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1595
 uint64_t hkbGeneratorOutputUtils_getSizeOfBoneWeightsBuffer(uint32_t count)
 {
     uint64_t n = (uint64_t)(uint32_t)(count + 1);
     return (n * 4 + 0xf) & 0xfffffffffffffff0ull;
 }
 
-// @f4 0x14188d040
+// @f4 0x14188d040  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1601
 int hkbGeneratorOutputUtils_getSizeOfPartitionInfoBuffer()
 {
     return 0x30;
 }
 
-// @f4 0x14188d050
+// @f4 0x14188d050  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1680
 namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange {
 class hkaBone;
 
@@ -1054,7 +1054,7 @@ bool hkbGeneratorOutputUtils::isBoneWithinRange(const hkbGeneratorOutput& output
 }
 }   // namespace ns_hkbGeneratorOutputUtils_isBoneWithinRange
 
-// @f4 0x14188d170
+// @f4 0x14188d170  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1655
 namespace ns_hkbGeneratorOutputUtils_hasBoneIndex {
 class hkbGeneratorPartitionInfo
 {
@@ -1083,7 +1083,7 @@ bool hkbGeneratorPartitionInfo::hkbGeneratorOutputUtils_hasBoneIndex(int32_t num
 }
 }   // namespace ns_hkbGeneratorOutputUtils_hasBoneIndex
 
-// @f4 0x14188e630
+// @f4 0x14188e630  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1550
 namespace ns_hkbGeneratorOutputUtils_blendOutput {
 class hkaSkeleton;
 
@@ -1158,7 +1158,7 @@ void hkbGeneratorOutputUtils::blendOutput(const hkaSkeleton* skeleton, const hkb
 }
 }   // namespace ns_hkbGeneratorOutputUtils_blendOutput
 
-// @f4 0x14188e770
+// @f4 0x14188e770  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_signed_char {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -1191,7 +1191,7 @@ void* hkAllocateStack_signed_char(int n)
 }
 }   // namespace ns_hkAllocateStack_signed_char
 
-// @f4 0x14188e7c0
+// @f4 0x14188e7c0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_signed_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
@@ -1229,7 +1229,7 @@ template <typename T> void hkDeallocateStack(T* ptr, int n)
 template void hkDeallocateStack<signed char>(signed char* ptr, int n);
 }   // namespace ns_hkDeallocateStack_signed_char
 
-// @f4 0x14188e8a0
+// @f4 0x14188e8a0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_signed_char_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1276,7 +1276,7 @@ hkLocalBuffer<signed char>::hkLocalBuffer(int capacity, const char*)
 }
 }   // namespace ns_hkLocalBuffer_signed_char_ctor
 
-// @f4 0x14188e910
+// @f4 0x14188e910  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_signed_char_dtor {
 // Release the buffer held by a hkLocalBuffer back to the per-thread LIFO allocator. The
 // allocator's fast path is inlined here: a block that exactly completes the region already

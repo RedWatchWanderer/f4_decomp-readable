@@ -11,7 +11,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbEventProperty.h"
 
-// @f4 0x141f6cc20
+// @f4 0x141f6cc20  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:86
 namespace ns_BSLookAtModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (BSLookAtModifier : hkbModifier : hkbNode) and Havok's serialization shape: the
 // hkFinishLoadedObjectFlag constructor. Rebuilds the node part (hkbNode_ctor_hkFinishLoadedObjectFlag) and the bone data at +0x60
@@ -103,7 +103,7 @@ BSLookAtModifier::BSLookAtModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_BSLookAtModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f6d050
+// @f4 0x141f6d050  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:203
 class BSLookAtModifier;
 
 // src: RTTI (slot 10 of BSLookAtModifier's vtable); the function's name is not known. Clears the modifier's state flags
@@ -117,7 +117,7 @@ void BSLookAtModifier_deactivate(BSLookAtModifier* object)
     bytes[0x2ED] = 0;
 }
 
-// @f4 0x141f6d070
+// @f4 0x141f6d070  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:377
 namespace ns_BSLookAtModifier_isValid {
 extern "C" const char str_The_BSLookAtModifier_requires_at_least_o[];
 extern "C" const char str_The_BSLookAtModifier_requires_that_all_b[];
@@ -212,7 +212,7 @@ bool BSLookAtModifier::isValid(const hkbCharacter*, hkStringPtr& errorString) co
 }
 }   // namespace ns_BSLookAtModifier_isValid
 
-// @f4 0x141f6d280
+// @f4 0x141f6d280  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:216
 namespace ns_BSLookAtModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -232,7 +232,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSLookAtModifier_cloneNode
 
-// @f4 0x141f6d2d0
+// @f4 0x141f6d2d0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:223
 namespace ns_BSLookAtModifier_getActiveEvents {
 struct BSLookAtModifier;
 
@@ -262,7 +262,7 @@ void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned _
 }
 }   // namespace ns_BSLookAtModifier_getActiveEvents
 
-// @f4 0x141f6d340
+// @f4 0x141f6d340  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:232
 struct BSLookAtModifier_handleEvent_Modifier {
     uint8_t base[0x2b4];
     uint32_t firstId;
@@ -295,7 +295,7 @@ void BSLookAtModifier_handleEvent(BSLookAtModifier_handleEvent_Modifier* modifie
     }
 }
 
-// @f4 0x141f6d390
+// @f4 0x141f6d390  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:249
 namespace ns_BSLookAtModifier_update {
 class hkbContext;
 struct BSLookAtModifierBoneData {
@@ -367,7 +367,7 @@ void BSLookAtModifier::update(const hkbContext& context, float timestep) {
 }
 }   // namespace ns_BSLookAtModifier_update
 
-// @f4 0x141f6dae0
+// @f4 0x141f6dae0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:442
 struct Entry {
     uint8_t unk00[0xb0];
     uint32_t value;
@@ -392,7 +392,7 @@ void BSLookAtModifier_ResetGains(Container* container)
         container->secondList[i].value = 0;
 }
 
-// @f4 0x141f6db60
+// @f4 0x141f6db60  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:452
 namespace ns_BSLookAtModifier_BlendBoneRefPoseData {
 class hkbNodeInternalStateInfo;
 
@@ -622,7 +622,7 @@ BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor(BSLookAtModifierBoneData
 }
 }   // namespace ns_BSLookAtModifierBoneData_ctor
 
-// @f4 0x141f6e7e0
+// @f4 0x141f6e7e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_BSLookAtModifierBoneData_hkContainerHeapAllocator_dtor {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -662,7 +662,7 @@ struct BSLookAtModifier{void* unk000;void* unk008;void* unk010;void* unk018;void
 void BSLookAtModifier::BSLookAtModifier_dtor(){reference.Reset();array280.Clear(hkContainerHeapAllocator_s_alloc);array270.Clear(hkContainerHeapAllocator_s_alloc);hkbNode_dtor();}
 }   // namespace ns_BSLookAtModifier_dtor
 
-// @f4 0x141f6e970
+// @f4 0x141f6e970  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.h:35
 namespace ns_BSLookAtModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -690,7 +690,7 @@ void* BSLookAtModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSLookAtModifier_operator_new
 
-// @f4 0x141f6e9a0
+// @f4 0x141f6e9a0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.h:35
 namespace ns_BSLookAtModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -811,7 +811,7 @@ constraint_detail::ConstraintSettings* CopyConstraintSettings(constraint_detail:
     return target;
 }
 
-// @f4 0x141f6ed00
+// @f4 0x141f6ed00  Havok/common/base/container/array/hkarray.inl:20
 struct Item {
     char bytes[0x210];
 };
@@ -822,7 +822,7 @@ Item* hkArrayBase_BSLookAtModifierBoneData_operator_index(Item** array, int inde
     return *array + index;
 }
 
-// @f4 0x141f6ed10
+// @f4 0x141f6ed10  Havok/common/base/types/hkBaseTypes.h:759
 int hkEnum_operator_enum_BSLookAtModifier_TARGET(const signed char* value)
 {
     return *value;
@@ -850,7 +850,7 @@ void* DeleteBSLookAtModifier(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSLookAtModifier_scalar_deleting_dtor
 
-// @f4 0x141f6edd0
+// @f4 0x141f6edd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate {
 
 struct Element
@@ -890,7 +890,7 @@ void hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate(hkArray<Element>* a
 }
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate
 
-// @f4 0x141f6ee30
+// @f4 0x141f6ee30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_reserve {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 
@@ -932,7 +932,7 @@ hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& allo
 }
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_reserve
 
-// @f4 0x141f6ee90
+// @f4 0x141f6ee90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 

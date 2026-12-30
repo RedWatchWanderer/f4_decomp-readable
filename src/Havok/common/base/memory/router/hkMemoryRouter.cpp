@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1414ae8c0
+// @f4 0x1414ae8c0  Havok/common/base/memory/router/hkMemoryRouter.cpp:28
 namespace ns_hkMemoryRouter_replaceInstance {
 class hkMemoryRouter;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -23,7 +23,7 @@ int hkMemoryRouter_replaceInstance(hkMemoryRouter* a)
 }
 }   // namespace ns_hkMemoryRouter_replaceInstance
 
-// @f4 0x1414ae8e0
+// @f4 0x1414ae8e0  Havok/common/base/memory/router/hkMemoryRouter.cpp:38
 namespace ns_hkMemoryRouter_ctor {
 struct hkMemoryRouter;
 
@@ -52,7 +52,7 @@ hkMemoryRouter* hkMemoryRouter_ctor(hkMemoryRouter* apThis)
 }
 }   // namespace ns_hkMemoryRouter_ctor
 
-// @f4 0x1414ae920
+// @f4 0x1414ae920  Havok/common/base/memory/router/hkMemoryRouter.cpp:104
 namespace ns_hkMemoryRouter_resetPeakMemoryStatistics {
 struct hkMemoryRouter;
 class hkMemoryAllocator;
@@ -147,7 +147,7 @@ void hkMemoryRouter::resetPeakMemoryStatistics()
 }
 }   // namespace ns_hkMemoryRouter_resetPeakMemoryStatistics
 
-// @f4 0x1414ae960
+// @f4 0x1414ae960  Havok/common/base/memory/router/hkMemoryRouter.cpp:42
 namespace ns_hkMemoryRouter_alignedAlloc {
 
 struct BlockHeader
@@ -173,7 +173,7 @@ void* hkMemoryRouter_alignedAlloc(hkMemoryAllocator* b, uint64_t nbytes, int ali
 }
 }   // namespace ns_hkMemoryRouter_alignedAlloc
 
-// @f4 0x1414ae9c0
+// @f4 0x1414ae9c0  Havok/common/base/memory/router/hkMemoryRouter.cpp:63
 namespace ns_hkMemoryRouter_alignedFree {
 class hkMemoryAllocator
 {
@@ -204,7 +204,7 @@ void hkMemoryRouter_alignedFree(hkMemoryAllocator& b, char* p)
 }
 }   // namespace ns_hkMemoryRouter_alignedFree
 
-// @f4 0x1414ae9f0
+// @f4 0x1414ae9f0  Havok/common/base/memory/router/hkMemoryRouter.cpp:74
 namespace ns_hkMemoryRouter_easyAlloc {
 class hkMemoryAllocator;
 struct Result0;
@@ -239,20 +239,20 @@ void* hkMemoryRouter_easyAlloc(hkMemoryAllocator& b, int nbytes)
 }
 }   // namespace ns_hkMemoryRouter_easyAlloc
 
-// @f4 0x1414aea30
+// @f4 0x1414aea30  Havok/common/base/memory/router/hkMemoryRouter.cpp:82
 __int64 hkMemoryRouter_getEasyAllocSize(int a, int *p)
 {
     return p[-2];
 }
 
-// @f4 0x1414aea40
+// @f4 0x1414aea40  Havok/common/base/memory/router/hkMemoryRouter.cpp:88
 // Returns the second argument shifted back by sixteen bytes.
 void* hkMemoryRouter_getEasyAllocStartAddress(void* unused, void* p)
 {
     return (char*)p - 16;
 }
 
-// @f4 0x1414aea50
+// @f4 0x1414aea50  Havok/common/base/memory/router/hkMemoryRouter.cpp:94
 
 
 // src: PC_PDB_2019 0x1414aea50
@@ -266,14 +266,14 @@ void hkMemoryRouter::easyFree(hkMemoryAllocator& b, void* p) {
     f(&b, q, (int)(n + 0x10));
 }
 
-// @f4 0x1414aea80
+// @f4 0x1414aea80  Havok/common/base/thread/thread/hkthreadlocaldata.h:87
 uint32_t* hkThreadLocalData_hkMemoryRouter_ctor(uint32_t* index)
 {
     *index = TlsAlloc();
     return index;
 }
 
-// @f4 0x142adfaf0
+// @f4 0x142adfaf0  Havok/common/base/memory/router/hkMemoryRouter.cpp:25
 namespace ns_init_hkMemoryRouter_s_memoryRouter {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint32_t atexit_hkMemoryRouter_s_memoryRouter;

@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/text/Text_Core in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14226f220
+// @f4 0x14226f220  Scaleform/render/text/Text_Core.cpp:389
 namespace ns_Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash {
 namespace Scaleform {
 
@@ -116,7 +116,7 @@ size_t TextFormat::HashFunctor::CalcHash(const TextFormat& data) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash
 
-// @f4 0x14226fa00
+// @f4 0x14226fa00  Scaleform/render/text/Text_Core.cpp:24
 namespace ns_Scaleform_Render_Text_HTMLImageTagDesc_GetHash {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Core.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

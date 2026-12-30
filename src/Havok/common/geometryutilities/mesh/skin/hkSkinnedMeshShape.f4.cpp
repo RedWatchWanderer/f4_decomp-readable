@@ -8,7 +8,7 @@
 #include "types/hkMeshShape.h"
 #include "types/hkMeshSection.h"
 
-// @f4 0x141f56e70
+// @f4 0x141f56e70  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:57
 namespace ns_hkSkinnedMeshShape_dbgOut {
 class hkMeshMaterial;
 struct hkMeshBoneIndexMapping;
@@ -322,7 +322,7 @@ void hkSkinnedMeshShape::dbgOut() const
 }
 }   // namespace ns_hkSkinnedMeshShape_dbgOut
 
-// @f4 0x141f57640
+// @f4 0x141f57640  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:163
 namespace ns_hkSkinnedMeshShape_computeBoneSectionMapping {
 struct hkMeshBoneIndexMapping {
     hkArray<short> m_mapping;
@@ -384,7 +384,7 @@ void hkSkinnedMeshShape::computeBoneSectionMapping(int boneSectionIdx, hkMeshBon
 }
 }   // namespace ns_hkSkinnedMeshShape_computeBoneSectionMapping
 
-// @f4 0x141f57950
+// @f4 0x141f57950  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:217
 namespace ns_hkSkinnedMeshShape_computeMeshSectionMappings {
 
 
@@ -507,7 +507,7 @@ void hkSkinnedMeshShape::computeMeshSectionMappings(hkArray<hkMeshBoneIndexMappi
 }
 }   // namespace ns_hkSkinnedMeshShape_computeMeshSectionMappings
 
-// @f4 0x141f57dd0
+// @f4 0x141f57dd0  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.cpp:289
 namespace ns_hkStorageSkinnedMeshShape_ctor_hkSkinnedMeshShape {
 // src: PC_PDB_2019 0x141f57dd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -575,7 +575,7 @@ hkStorageSkinnedMeshShape::hkStorageSkinnedMeshShape()
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_ctor_hkSkinnedMeshShape
 
-// @f4 0x141f59230
+// @f4 0x141f59230  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_expandOne {
 typedef unsigned short hkUint16;
 
@@ -640,7 +640,7 @@ public:
 template hkSkinnedMeshShape::BoneSection& hkArrayBase<hkSkinnedMeshShape::BoneSection>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_expandOne
 
-// @f4 0x141f59710
+// @f4 0x141f59710  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkSkinnedMeshShape {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 

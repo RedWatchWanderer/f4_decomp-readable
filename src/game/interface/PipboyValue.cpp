@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x140c47ac0
+// @f4 0x140c47ac0  game/interface/PipboyValue.cpp:32
 namespace ns_PipboyValue_ctor {
 extern int32_t PipboyValue_uiNextIdS;
 
@@ -24,7 +24,7 @@ PipboyValue::PipboyValue(uint64_t value)
 }
 }   // namespace ns_PipboyValue_ctor
 
-// @f4 0x140c47af0
+// @f4 0x140c47af0  game/interface/PipboyValue.cpp:37
 namespace ns_PipboyValue_dtor {
 // The destructor of PipboyValue: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -39,7 +39,7 @@ PipboyValue::~PipboyValue()
 }
 }   // namespace ns_PipboyValue_dtor
 
-// @f4 0x140c47b10
+// @f4 0x140c47b10  game/interface/PipboyValue.cpp:42
 // Stand-in for the object this accessor reads a counter from.
 struct CounterObject
 {
@@ -52,7 +52,7 @@ int PipboyValue_GetId(CounterObject *self)
     return self->unk08;
 }
 
-// @f4 0x140c47b20
+// @f4 0x140c47b20  game/interface/PipboyValue.cpp:98
 namespace ns_PipboyValue_SerializeChanges {
 class Stream;
 
@@ -85,7 +85,7 @@ void PipboyValue::PipboyValue_SerializeChanges(Stream** arSerializer)
 }
 }   // namespace ns_PipboyValue_SerializeChanges
 
-// @f4 0x140c47b80
+// @f4 0x140c47b80  game/interface/PipboyValue.cpp:50
 // name: tail-called by 16 functions
 
 // src: reasoned name (walks a linked list of nodes, initializing each node's two flags to 1 and
@@ -111,7 +111,7 @@ void MarkNodeChainDone(FlagNode* node)
     }
 }
 
-// @f4 0x140c47bb0
+// @f4 0x140c47bb0  game/interface/PipboyValue.cpp:67
 // Reasoned: marks this node and its unmarked parents (flag 0xc, parent 0x10).
 struct PipboyValue_SetDirtyToGame_Node
 {
@@ -135,7 +135,7 @@ void PipboyValue_SetDirtyToGame_Node::PipboyValue_SetDirtyToGame()
     } while (node && !node->marked);
 }
 
-// @f4 0x140c47be0
+// @f4 0x140c47be0  game/interface/PipboyValue.cpp:83
 // Reasoned: marks this node and its unmarked parents (flag 0xd, parent 0x10).
 struct PipboyValue_SetDirtyToCompanion_Node
 {
@@ -159,7 +159,7 @@ void PipboyValue_SetDirtyToCompanion_Node::PipboyValue_SetDirtyToCompanion()
     } while (node && !node->marked);
 }
 
-// @f4 0x140c47c10
+// @f4 0x140c47c10  bscompanion/BSBinarySerializer.h:46
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 1, then answers 1).

@@ -3,7 +3,7 @@
 #include "shared/hkTypeInfo.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df22b0
+// @f4 0x141df22b0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:69
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSRetargetBodyBlend(void* apThis)
 		BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df22d0
+// @f4 0x141df22d0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:75
 namespace ns_cleanupLoadedObjectBSRetargetBodyBlend {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSRetargetBodyBlend(BSRetargetBodyBlend* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSRetargetBodyBlend
 
-// @f4 0x141df22e0
+// @f4 0x141df22e0  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:79
 namespace ns_getVtableBSRetargetBodyBlend {
 // src: PC_PDB_2019 0x141df22e0
 
@@ -53,7 +53,7 @@ void* getVtableBSRetargetBodyBlend()
 }
 }   // namespace ns_getVtableBSRetargetBodyBlend
 
-// @f4 0x142b08610
+// @f4 0x142b08610  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:59
 extern unsigned char BSRetargetBodyBlendClass_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char BSRetargetBodyBlendClass[];
@@ -65,7 +65,7 @@ void init_BSRetargetBodyBlendClass()
     hkClass_ctor(BSRetargetBodyBlendClass, "BSRetargetBodyBlend", hkbGeneratorClass, 176, 0, 0, 0, 0, BSRetargetBodyBlendClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b08680
+// @f4 0x142b08680  Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection.cpp:101
 extern hkTypeInfo BSRetargetBodyBlendTypeInfo;
 const void* getVtableBSRetargetBodyBlend();
 void finishLoadedObjectBSRetargetBodyBlend(void* object, int finishing);

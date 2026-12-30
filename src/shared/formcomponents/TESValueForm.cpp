@@ -17,7 +17,7 @@
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140169a30
+// @f4 0x140169a30  shared/formcomponents/TESValueForm.cpp:36
 extern void* TESValueForm_vftable[];
 
 void** TESValueForm_ctor(void** apThis)
@@ -27,7 +27,7 @@ void** TESValueForm_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x140169a50
+// @f4 0x140169a50  shared/formcomponents/TESValueForm.cpp:43
 namespace ns_TESValueForm_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -44,19 +44,19 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_TESValueForm_dtor
 
-// @f4 0x140169a70
+// @f4 0x140169a70  shared/formcomponents/TESValueForm.cpp:51
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt8To0(uint32_t* fields) {
     fields[2] = 0x0;
 }
 
-// @f4 0x140169a80
+// @f4 0x140169a80  shared/formcomponents/TESValueForm.cpp:59
 // Does nothing (an empty override or callback).
 void TESValueForm_ClearDataComponent()
 {
 }
 
-// @f4 0x140169a90
+// @f4 0x140169a90  shared/formcomponents/TESValueForm.cpp:66
 namespace ns_TESValueForm_CopyComponent {
 // Copies the value of another value component and marks the owning form's value as changed.
 // Written from the game's code with CommonLibF4's names.
@@ -100,7 +100,7 @@ void TESValueForm::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_TESValueForm_CopyComponent
 
-// @f4 0x140169b10
+// @f4 0x140169b10  shared/formcomponents/TESValueForm.cpp:101
 namespace ns_TESValueForm_GetFormValue {
 
 
@@ -229,7 +229,7 @@ int TESValueForm::GetFormValue(const TESForm* apForm, const TBO_InstanceData* ap
 }
 }   // namespace ns_TESValueForm_GetFormValue
 
-// @f4 0x140169c70
+// @f4 0x140169c70  shared/formcomponents/TESValueForm.cpp:139
 namespace ns_TESValueForm_SetFormValue {
 // Stand-in for the form base: the value dword sits right behind the table pointer, and the
 // virtual used at the end is the fourteenth slot.
@@ -274,7 +274,7 @@ void TESValueForm::SetFormValue(int32_t aiValue)
 }
 }   // namespace ns_TESValueForm_SetFormValue
 
-// @f4 0x140169cc0
+// @f4 0x140169cc0  shared/formcomponents/TESValueForm.cpp:268
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
@@ -294,7 +294,7 @@ void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     }
 }
 
-// @f4 0x140169d20
+// @f4 0x140169d20  shared/formcomponents/TESValueForm.cpp:276
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
 void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
@@ -307,10 +307,10 @@ void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     return;
 }
 
-// @f4 0x140169d50
+// @f4 0x140169d50  shared/formcomponents/TESValueForm.cpp:120
 void* TESValueForm_lambda_829165e5_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140169d60
+// @f4 0x140169d60  shared/formcomponents/TESValueForm.cpp:117
 namespace ns_TESValueForm_lambda_829165e5_operator_call {
 extern "C" uint32_t TESValueForm_GetFormValue(void* self, uint32_t arg);
 
@@ -323,7 +323,7 @@ extern "C" uint32_t TESValueForm_lambda_829165e5_operator_call(uint32_t** self, 
 }
 }   // namespace ns_TESValueForm_lambda_829165e5_operator_call
 
-// @f4 0x140169db0
+// @f4 0x140169db0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -337,7 +337,7 @@ bool TESValueForm_lambda_5005d6f1_operator_call(const uint32_t& key, void* const
     return false;
 }
 
-// @f4 0x140169e30
+// @f4 0x140169e30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESValueForm_lambda_e6f4af5b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -353,7 +353,7 @@ bool TESValueForm_lambda_e6f4af5b_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESValueForm_lambda_e6f4af5b_operator_call
 
-// @f4 0x140169ec0
+// @f4 0x140169ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESValueForm_lambda_63bf4ea8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -365,7 +365,7 @@ bool TESValueForm_lambda_63bf4ea8_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESValueForm_lambda_63bf4ea8_operator_call
 
-// @f4 0x140169ee0
+// @f4 0x140169ee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -378,7 +378,7 @@ bool TESValueForm_lambda_63bf4ea8_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESValueForm_lambda_63bf4ea8_helper_func_cdecl
 
-// @f4 0x140169f10
+// @f4 0x140169f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESValueForm_lambda_4257305c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -398,7 +398,7 @@ bool TESValueForm_lambda_4257305c_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TESValueForm_lambda_4257305c_operator_call
 
-// @f4 0x140169f60
+// @f4 0x140169f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESValueForm_lambda_4257305c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -418,7 +418,7 @@ bool TESValueForm_lambda_4257305c_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESValueForm_lambda_4257305c_helper_func_cdecl
 
-// @f4 0x140169fc0
+// @f4 0x140169fc0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_829165e5 {
 // addr: 0x140169fc0
 // src: reasoned
@@ -497,7 +497,7 @@ BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* componen
 }
 }   // namespace ns_TESValueForm_scalar_deleting_dtor
 
-// @f4 0x1429aced0
+// @f4 0x1429aced0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm;
 void* atexit_atonexit(void*);
@@ -507,7 +507,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm
 
-// @f4 0x1429acee0
+// @f4 0x1429acee0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm;
 void* atexit_atonexit(void*);

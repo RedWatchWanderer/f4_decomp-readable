@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/bhkCharProxyController.h"
 
-// @f4 0x141dd1ea0
+// @f4 0x141dd1ea0  bshavok/bhkCharProxyManager.cpp:121
 namespace ns_bhkCharProxyManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);

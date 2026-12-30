@@ -29,7 +29,7 @@
 #include "types/BGSExplosionData.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x140139bd0
+// @f4 0x140139bd0  shared/formcomponents/BGSDestructibleObjectForm.cpp:2245
 namespace ns_BGSDestructibleObjectForm_InitComponent {
 // src: PC_PDB_2019 0x140139bd0
 // Shared/FormComponents/BGSDestructibleObjectForm.cpp
@@ -259,7 +259,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
 }
 }   // namespace ns_BGSDestructibleObjectForm_InitComponent
 
-// @f4 0x14013c160
+// @f4 0x14013c160  shared/formcomponents/BGSDestructibleObjectForm.cpp:1071
 namespace ns_BGSDestructibleObjectForm_ApplyTerminalDamage {
 class TESFileArray;
 class NiAVObject;
@@ -458,7 +458,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSDestructibleObjectForm_ApplyTerminalDamage
 
-// @f4 0x14013c5b0
+// @f4 0x14013c5b0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1186
 namespace ns_BGSDestructibleObjectForm_CalcDestructionStage {
 
 class TESBoundObject : public TESForm {
@@ -541,7 +541,7 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSDestructibleObjectForm_CalcDestructionStage
 
-// @f4 0x14013cb10
+// @f4 0x14013cb10  shared/formcomponents/BGSDestructibleObjectForm.cpp:1307
 extern "C" {
 extern float fDangerousObjectExplosionRadius_uValue_str;
 extern float fDangerousObjectExplosionDamage_uValue_str;
@@ -587,7 +587,7 @@ bool LocalFn(void* self) {
     return false;
 }
 
-// @f4 0x14013cb90
+// @f4 0x14013cb90  shared/formcomponents/BGSDestructibleObjectForm.cpp:1333
 class BGSDestructibleObjectForm;
 class BGSExplosion;
 class TESObjectREFR;
@@ -626,7 +626,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     return v3;
 }
 
-// @f4 0x14013cd60
+// @f4 0x14013cd60  shared/formcomponents/BGSDestructibleObjectForm.cpp:1395
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionTerminalTime {
 class BGSExplosion;
 
@@ -722,7 +722,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
 }
 }   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionTerminalTime
 
-// @f4 0x14013d090
+// @f4 0x14013d090  shared/formcomponents/BGSDestructibleObjectForm.cpp:1766
 namespace ns_BGSDestructibleObjectForm_GetSelfDamage {
 
 class TESObjectREFR
@@ -784,7 +784,7 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* apRef, floa
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetSelfDamage
 
-// @f4 0x14013d230
+// @f4 0x14013d230  shared/formcomponents/BGSDestructibleObjectForm.cpp:1816
 namespace ns_BGSDestructibleObjectForm_ClearDestruction {
 class NiAVObject
 {
@@ -1212,7 +1212,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearDestruction
 
-// @f4 0x14013e930
+// @f4 0x14013e930  bsmain/BSUtilities.h:125
 // src: rounds a fractional value up from its integer part.
 float RoundUpToWholeFloat(float value)
 {

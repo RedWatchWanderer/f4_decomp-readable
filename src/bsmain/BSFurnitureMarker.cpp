@@ -13,7 +13,7 @@
 #include "types/BSFurnitureMarkerNode.h"
 #include "types/NiStream.h"
 
-// @f4 0x141cc6620
+// @f4 0x141cc6620  bsmain/BSFurnitureMarker.cpp:31
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
 extern unsigned char BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
 extern unsigned char BSFurnitureMarkerUtils_FurnitureAnimationFilterNames_1_pData[];
@@ -32,7 +32,7 @@ void BSFurnitureMarkerUtils_InitSDM()
 }
 }   // namespace ns_BSFurnitureMarkerUtils_InitSDM
 
-// @f4 0x141cc6690
+// @f4 0x141cc6690  bsmain/BSFurnitureMarker.cpp:42
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString {
 extern uint64_t BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 
@@ -49,7 +49,7 @@ uint32_t BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString(const 
 }
 }   // namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterTypeFromString
 
-// @f4 0x141cc6750
+// @f4 0x141cc6750  bsmain/BSFurnitureMarker.cpp:292
 namespace ns_BSFurnitureMarker_LoadBinary {
 uint64_t NiPoint3_LoadBinary();
 class NiBinaryStream {
@@ -86,7 +86,7 @@ uint64_t BSFurnitureMarker_LoadBinary(uint64_t self, NiStream* aStream)
 }
 }   // namespace ns_BSFurnitureMarker_LoadBinary
 
-// @f4 0x141cc67d0
+// @f4 0x141cc67d0  bsmain/BSFurnitureMarker.cpp:302
 namespace ns_BSFurnitureMarker_SaveBinary {
 uint64_t NiPoint3_SaveBinary();
 class NiBinaryStream {
@@ -125,7 +125,7 @@ uint64_t BSFurnitureMarker_SaveBinary(uint64_t self, NiStream* aStream)
 }
 }   // namespace ns_BSFurnitureMarker_SaveBinary
 
-// @f4 0x141cc6850
+// @f4 0x141cc6850  bsmain/BSFurnitureMarker.cpp:94
 namespace ns_BSFurnitureMarkerNode_CreateClone {
 class BSFurnitureMarkerNode;
 
@@ -135,7 +135,7 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode_CreateClone(BSFurnitureMarkerNode* 
 }
 }   // namespace ns_BSFurnitureMarkerNode_CreateClone
 
-// @f4 0x141cc6980
+// @f4 0x141cc6980  bsmain/BSFurnitureMarker.cpp:124
 namespace ns_BSFurnitureMarkerNode_LoadBinary {
 struct Object_141cc6980 {
     float unk00;
@@ -221,7 +221,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
 }
 }   // namespace ns_BSFurnitureMarkerNode_LoadBinary
 
-// @f4 0x141cc6af0
+// @f4 0x141cc6af0  bsmain/BSFurnitureMarker.cpp:150
 void NiExtraData_LinkObject();
 
 void BSFurnitureMarkerNode_LinkObject(void)
@@ -230,7 +230,7 @@ void BSFurnitureMarkerNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc6b00
+// @f4 0x141cc6b00  bsmain/BSFurnitureMarker.cpp:163
 void NiExtraData_RegisterStreamables();
 
 void BSFurnitureMarkerNode_RegisterStreamables(void)
@@ -239,7 +239,7 @@ void BSFurnitureMarkerNode_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cc6b10
+// @f4 0x141cc6b10  bsmain/BSFurnitureMarker.cpp:172
 namespace ns_BSFurnitureMarkerNode_SaveBinary {
 class NiBinaryStream {
 public:
@@ -340,7 +340,7 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
 }
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary
 
-// @f4 0x141cc6be0
+// @f4 0x141cc6be0  bsmain/BSFurnitureMarker.cpp:192
 void NiExtraData_IsEqual();
 
 void BSFurnitureMarkerNode_IsEqual(void)
@@ -349,7 +349,7 @@ void BSFurnitureMarkerNode_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc6d00
+// @f4 0x141cc6d00  bsmain/BSFurnitureMarker.cpp:252
 namespace ns_BSFurnitureMarkerNode_FindBSFurnitureMarkerNode {
 // src: PC_PDB_2019 0x141cc6d00 (BSFurnitureMarkerNode::FindBSFurnitureMarkerNode)
 struct RTTIEntry
@@ -406,7 +406,7 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectN
 }
 }   // namespace ns_BSFurnitureMarkerNode_FindBSFurnitureMarkerNode
 
-// @f4 0x141cc6d80
+// @f4 0x141cc6d80  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& functor,
                    uint32_t capacity, uint32_t count, uint32_t itemSize);
@@ -422,7 +422,7 @@ void AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator(Arr* arArray, ui
 }
 }   // namespace ns_AllocateSufficient_BSFurnitureMarker_BSTArrayHeapAllocator
 
-// @f4 0x141cc6dc0
+// @f4 0x141cc6dc0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFurnitureMarker {
 class NiPoint3 {
 public:
@@ -522,7 +522,7 @@ void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_scalar_deleting_dtor(uint32_t
 }
 }   // namespace ns_BSFurnitureMarkerNode_scalar_deleting_dtor
 
-// @f4 0x141cc70e0
+// @f4 0x141cc70e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Add {
 // BSFurnitureMarker
 struct BSFurnitureMarker {
@@ -562,7 +562,7 @@ uint32_t BSFurnitureMarkerArray::Add(const BSFurnitureMarker& aValue)
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Add
 
-// @f4 0x141cc7160
+// @f4 0x141cc7160  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -579,7 +579,7 @@ uint32_t Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialize
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141cc71a0
+// @f4 0x141cc71a0  bsmain/BSFurnitureMarker.h:143
 extern const NiRTTI BSFurnitureMarkerNode_ms_RTTI;
 
 
@@ -589,7 +589,7 @@ const NiRTTI* BSFurnitureMarkerNode::GetRTTI() const
     return &BSFurnitureMarkerNode_ms_RTTI;
 }
 
-// @f4 0x141cc71b0
+// @f4 0x141cc71b0  bsmain/BSFurnitureMarker.h:165
 namespace ns_BSFurnitureMarkerNode_GetTag {
 extern char BSFurnitureMarkerNode_TagS;
 
@@ -605,7 +605,7 @@ const void* BGSProcedureRangeExecState::BSFurnitureMarkerNode_GetTag() const
 }
 }   // namespace ns_BSFurnitureMarkerNode_GetTag
 
-// @f4 0x141cc71c0
+// @f4 0x141cc71c0  bsmain/BSFurnitureMarker.h:168
 namespace ns_BSFurnitureMarkerNode_KeepForExport {
 class BSFurnitureMarkerNode;
 
@@ -615,7 +615,7 @@ bool BSFurnitureMarkerNode_KeepForExport(const BSFurnitureMarkerNode*)
 }
 }   // namespace ns_BSFurnitureMarkerNode_KeepForExport
 
-// @f4 0x141cc71d0
+// @f4 0x141cc71d0  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
     int unk00;
@@ -627,7 +627,7 @@ int BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_QAllocSize(const UnknownRec
     return record->unk08;
 }
 
-// @f4 0x141cc71e0
+// @f4 0x141cc71e0  bsmain/BSFurnitureMarker.h:153
 struct Object
 {
     uint8_t unk00[0x28];
@@ -640,7 +640,7 @@ uint32_t BSFurnitureMarkerNode_QNumMarkers(const Object* object)
     return object->value;
 }
 
-// @f4 0x141cc71f0
+// @f4 0x141cc71f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -659,7 +659,7 @@ void Array::BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize(uint32
 }
 }   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142af4a10
+// @f4 0x142af4a10  bsmain/BSFurnitureMarker.cpp:72
 class BSFixedString;
 
 extern BSFixedString BSFurnitureMarkerNode_TagS;
@@ -674,7 +674,7 @@ void InitializeFRNFixedString()
     atexit_atonexit(atexit_BSFurnitureMarkerNode_TagS);
 }
 
-// @f4 0x142af4a40
+// @f4 0x142af4a40  bsmain/BSFurnitureMarker.cpp:70
 namespace ns_init_BSFurnitureMarkerNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -689,7 +689,7 @@ void init_BSFurnitureMarkerNode_ms_RTTI()
 }
 }   // namespace ns_init_BSFurnitureMarkerNode_ms_RTTI
 
-// @f4 0x142af4a60
+// @f4 0x142af4a60  bsmain/BSFurnitureMarker.cpp:28
 namespace ns_init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames {
 extern "C" void BSFixedString_ctor(void* self);
 extern "C" void atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames();

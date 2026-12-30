@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141e13370
+// @f4 0x141e13370  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:93
 namespace ns_finishLoadedObjecthkaLosslessCompressedAnimation {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkaLosslessCompressedAnimation(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaLosslessCompressedAnimation
 
-// @f4 0x141e13390
+// @f4 0x141e13390  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:99
 namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkaLosslessCompressedAnimation(hkaLosslessCompressedAnim
 }
 }   // namespace ns_cleanupLoadedObjecthkaLosslessCompressedAnimation
 
-// @f4 0x141e133a0
+// @f4 0x141e133a0  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:103
 extern unsigned char hkaLosslessCompressedAnimation_vftable[];
 
 void* getVtablehkaLosslessCompressedAnimation()
@@ -48,7 +48,7 @@ void* getVtablehkaLosslessCompressedAnimation()
     return hkaLosslessCompressedAnimation_vftable;
 }
 
-// @f4 0x141e133b0
+// @f4 0x141e133b0  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_ctor {
 struct Obj
 {
@@ -61,7 +61,7 @@ void* Obj::hkArray_hkQuaternionf_hkContainerHeapAllocator_ctor()
 }
 }   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_ctor
 
-// @f4 0x141e133c0
+// @f4 0x141e133c0  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hkQuaternionf_ctor {
 struct Obj
 {
@@ -74,7 +74,7 @@ void* Obj::hkArrayBase_hkQuaternionf_ctor()
 }
 }   // namespace ns_hkArrayBase_hkQuaternionf_ctor
 
-// @f4 0x141e133d0
+// @f4 0x141e133d0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.h:112
 namespace ns_hkaLosslessCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
 struct hkaLosslessCompressedAnimation;
 
@@ -92,7 +92,7 @@ hkaLosslessCompressedAnimation* hkaLosslessCompressedAnimation_ctor(hkaLosslessC
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e13690
+// @f4 0x141e13690  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.h:19
 namespace ns_hkaLosslessCompressedAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -140,7 +140,7 @@ void* hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation_scalar_dele
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_scalar_deleting_dtor
 
-// @f4 0x142b141f0
+// @f4 0x142b141f0  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:83
 extern unsigned char hkaLosslessCompressedAnimationEnums[];
 extern unsigned char hkaLosslessCompressedAnimationClass_Members[];
 extern unsigned char hkaAnimationClass[];
@@ -153,7 +153,7 @@ void init_hkaLosslessCompressedAnimationClass()
     hkClass_ctor(hkaLosslessCompressedAnimationClass, "hkaLosslessCompressedAnimation", hkaAnimationClass, 224, 0, 0, hkaLosslessCompressedAnimationEnums, 1, hkaLosslessCompressedAnimationClass_Members, 11, 0, 0, 0, 0);
 }
 
-// @f4 0x142b14260
+// @f4 0x142b14260  Havok/animation/animation/classes/reflections/hkaLosslessAnimationReflection.cpp:125
 namespace ns_init_hkaLosslessCompressedAnimationTypeInfo {
 extern const void* hkaLosslessCompressedAnimationTypeInfo;
 extern const void* hkaLosslessCompressedAnimationTypeInfo_m_scopedName;

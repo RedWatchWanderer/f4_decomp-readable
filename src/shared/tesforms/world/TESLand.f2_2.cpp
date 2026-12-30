@@ -7,7 +7,7 @@
 #include "types/BGSMaterialType.h"
 #include "types/BGSTerrainChunk.h"
 
-// @f4 0x1403a63a0
+// @f4 0x1403a63a0  shared/tesforms/world/TESLand.cpp:5598
 namespace ns_TESObjectLAND_InitDistantTextureBlending {
 struct NiPoint2 {
   float x, y;
@@ -177,7 +177,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
 }
 }   // namespace ns_TESObjectLAND_InitDistantTextureBlending
 
-// @f4 0x1403a7190
+// @f4 0x1403a7190  shared/tesforms/world/TESLand.cpp:5778
 namespace ns_TESObjectLAND_LoadedLandData_InitSDM {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -344,7 +344,7 @@ void TESObjectLAND::LoadedLandData::InitSDM() throw() {
 }
 }   // namespace ns_TESObjectLAND_LoadedLandData_InitSDM
 
-// @f4 0x1403a9250
+// @f4 0x1403a9250  shared/tesforms/world/TESLand.cpp:1033
 namespace ns_TESLand_lambda_1dca6b4e_operator_call {
 // addr: 0x1403a9250
 // src: reasoned, PC_PDB_2019 0x1403a9250

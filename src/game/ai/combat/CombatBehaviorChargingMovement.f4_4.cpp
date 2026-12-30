@@ -15,7 +15,7 @@
 #include "types/CombatBehaviorContextChargingMovement.h"
 #include "shared/CombatBehaviorEventSink.h"
 
-// @f4 0x1408499f0
+// @f4 0x1408499f0  game/ai/combat/CombatBehaviorChargingMovement.cpp:2055
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorWithdraw_Initialize {

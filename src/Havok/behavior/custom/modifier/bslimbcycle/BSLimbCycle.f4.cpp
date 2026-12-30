@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141f68ec0
+// @f4 0x141f68ec0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:47
 namespace ns_BSLimbCycleModifier_ctor_2 {
 // src: PC_PDB_2019 0x141f68ec0
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void Release();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void AddReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)Release();}}};
@@ -19,7 +19,7 @@ m_EventCycleReset.id=arCopy.m_EventCycleReset.id;m_EventCycleReset.payload.value
 m_boneChainIndexA.Init();m_iFrontIndex=arCopy.m_iFrontIndex;}
 }   // namespace ns_BSLimbCycleModifier_ctor_2
 
-// @f4 0x141f690f0
+// @f4 0x141f690f0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:55
 namespace ns_BSLimbCycleModifier_isValid {
 class hkaSkeleton final : public hkReferencedObject { public: char m_skeleton[0x18]; hkArray<short> m_parentIndices; };
 struct hkbCharacterSetup { char m_prefix[32]; hkRefPtr<hkaSkeleton> m_animationSkeleton; };
@@ -72,7 +72,7 @@ bool BSLimbCycleModifier::isValid(const hkbCharacter* character,hkStringPtr& err
 }
 }   // namespace ns_BSLimbCycleModifier_isValid
 
-// @f4 0x141f69370
+// @f4 0x141f69370  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:108
 namespace ns_BSLimbCycleModifier_modify {
 extern void hkString_memCpy(void *dst, const void *src, int bytes);
 class hkaSkeleton : public hkReferencedObject {};
@@ -200,7 +200,7 @@ void BSLimbCycleModifier::modify(const hkbContext &context,
 }
 }   // namespace ns_BSLimbCycleModifier_modify
 
-// @f4 0x141f69940
+// @f4 0x141f69940  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:91
 namespace ns_BSLimbCycleModifier_activate {
 class hkaSkeleton : public hkReferencedObject {};
 class hkbCharacterSetup {public: char m_data[32]; hkRefPtr<hkaSkeleton> m_animationSkeleton;};

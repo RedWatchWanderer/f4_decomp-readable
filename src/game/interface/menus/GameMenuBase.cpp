@@ -11,7 +11,7 @@
 #include "types/ButtonHintBar.h"
 #include "enums/HUDColorTypes.h"
 
-// @f4 0x140b325a0
+// @f4 0x140b325a0  game/interface/menus/GameMenuBase.cpp:28
 namespace ns_GameMenuBase_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t GameMenuBase_vftable_SWFToCodeFunctionHandler[];
@@ -65,7 +65,7 @@ void GameMenuBase_dtor(uint64_t *self)
 }
 }   // namespace ns_GameMenuBase_dtor
 
-// @f4 0x140b326d0
+// @f4 0x140b326d0  game/interface/menus/GameMenuBase.cpp:175
 namespace ns_GameMenuBase_SetUpButtonBar {
 // addr: 0x140b326d0
 // src: reasoned from disassembly; PC_PDB_2019 0x140b326d0 (GameMenuBase::SetUpButtonBar)
@@ -125,7 +125,7 @@ void GameMenuBase::SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const cha
 }
 }   // namespace ns_GameMenuBase_SetUpButtonBar
 
-// @f4 0x140b327c0
+// @f4 0x140b327c0  game/interface/menus/GameMenuBase.cpp:187
 namespace ns_GameMenuBase_SetMenuHUDMode {
 extern "C" void BSFixedString_operator_assign(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self);
@@ -157,7 +157,7 @@ extern "C" void GameMenuBase_SetMenuHUDMode(GameMenuBase* self, void* arHUDModeT
 }
 }   // namespace ns_GameMenuBase_SetMenuHUDMode
 
-// @f4 0x140b32820
+// @f4 0x140b32820  game/interface/menus/GameMenuBase.cpp:197
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t SendHUDMessage_PopHudMode(uint64_t);
 
@@ -177,7 +177,7 @@ void GameMenuBase_ClearMenuHUDMode(uint64_t self)
     }
 }
 
-// @f4 0x140b32900
+// @f4 0x140b32900  game/interface/menus/GameMenuBase.cpp:33
 // A lock taken and released through the two routines.
 struct ItemLock {
     void BSReadWriteLock_LockForRead() throw();
@@ -253,7 +253,7 @@ void BarterMenu::GameMenuBase_TransferCachedShaderFXQuadsForRenderer()
     }
 }
 
-// @f4 0x140b32970
+// @f4 0x140b32970  game/interface/menus/GameMenuBase.cpp:154
 namespace ns_GameMenuBase_SetViewportRect {
 class Movie;
 template <class T> struct NiRect;
@@ -289,7 +289,7 @@ void GameMenuBase::SetViewportRect(const NiRect<float>& arViewportRect)
 }
 }   // namespace ns_GameMenuBase_SetViewportRect
 
-// @f4 0x140b329c0
+// @f4 0x140b329c0  game/interface/menus/GameMenuBase.cpp:164
 namespace ns_GameMenuBase_AppendShaderFXInfos {
 // src: PC_PDB_2019 0x140b329c0
 // Game/Interface/Menus/GameMenuBase.cpp
@@ -352,7 +352,7 @@ void GameMenuBase::AppendShaderFXInfos(ShaderFXInfoArray& arColorFXInfosA, Shade
 }
 }   // namespace ns_GameMenuBase_AppendShaderFXInfos
 
-// @f4 0x140b32a50
+// @f4 0x140b32a50  game/interface/menus/GameMenuBase.cpp:206
 namespace ns_GameMenuBase_SetIsTopButtonBar {
 extern "C" void IMenu_UpdateFlag(void* self, uint32_t flags, uint8_t arg);
 extern "C" bool IMenu_IsMenuDisplayEnabled(void* self);
@@ -381,7 +381,7 @@ extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, bool abIsTopB
 }
 }   // namespace ns_GameMenuBase_SetIsTopButtonBar
 
-// @f4 0x140b32ac0
+// @f4 0x140b32ac0  game/interface/menus/GameMenuBase.cpp:238
 namespace ns_GameMenuBase_OnMenuDisplayStateChanged {
 class ButtonHintBar;
 class GameMenuBase;
@@ -409,7 +409,7 @@ void GameMenuBase::OnMenuDisplayStateChanged()
 }
 }   // namespace ns_GameMenuBase_OnMenuDisplayStateChanged
 
-// @f4 0x140b32b20
+// @f4 0x140b32b20  game/interface/menus/GameMenuBase.cpp:212
 struct GameMenuBase {
     uint8_t unknown000[0x58];
     uint32_t uiMenuFlags;
@@ -433,7 +433,7 @@ void GameMenuBase::UpdateButtonBarVisibility()
         ButtonHintBar_SetIsTopButtonBar(pButtonHintBar_mc, 0);
 }
 
-// @f4 0x140b32b80
+// @f4 0x140b32b80  game/interface/menus/GameMenuBase.cpp:220
 namespace ns_GameMenuBase_OnAddedToMenuStack {
 class GameMenuBase;
 
@@ -466,7 +466,7 @@ void GameMenuBase::OnAddedToMenuStack()
 }
 }   // namespace ns_GameMenuBase_OnAddedToMenuStack
 
-// @f4 0x140b32bc0
+// @f4 0x140b32bc0  game/interface/menus/GameMenuBase.cpp:229
 namespace ns_GameMenuBase_OnRemovedFromMenuStack {
 class GameMenuBase;
 
@@ -499,7 +499,7 @@ void GameMenuBase::OnRemovedFromMenuStack()
 }
 }   // namespace ns_GameMenuBase_OnRemovedFromMenuStack
 
-// @f4 0x140b32cd0
+// @f4 0x140b32cd0  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -511,7 +511,7 @@ Obj* BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x140b32d60
+// @f4 0x140b32d60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_dtor {
 struct BSGFxShaderFXTarget;  // BSGFxShaderFXTarget
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -536,7 +536,7 @@ void BSGFxShaderFXTargetPtrArray::BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b32db0
+// @f4 0x140b32db0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDModeType_dtor {
 class NiAVObject {
 public:
@@ -555,7 +555,7 @@ void BSTOptional_HUDModeType_dtor(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_HUDModeType_dtor
 
-// @f4 0x140b32df0
+// @f4 0x140b32df0  VC/Memory:1381
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -582,7 +582,7 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     return this;
 }
 
-// @f4 0x140b32e40
+// @f4 0x140b32e40  game/interface/hud/HUDModes.h:34
 void BSFixedString_operator_assign(void*, void*);
 
 void* HUDModeType_operator_assign(void* apArg1, void* apArg2)
@@ -640,7 +640,7 @@ void *GameMenuBase::GameMenuBase_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_GameMenuBase_scalar_deleting_dtor
 
-// @f4 0x140b32f20
+// @f4 0x140b32f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Clear {
 struct BSGFxShaderFXTarget;  // BSGFxShaderFXTarget
 
@@ -661,7 +661,7 @@ void BSGFxShaderFXTargetPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b32f50
+// @f4 0x140b32f50  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDModeType_ClearValue {
 class NiAVObject {
 public:
@@ -680,7 +680,7 @@ void BSTOptional_HUDModeType_ClearValue(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_HUDModeType_ClearValue
 
-// @f4 0x140b32f70
+// @f4 0x140b32f70  bscore/BSTOptional.h:348
 extern "C" {
     void BSFixedString_ctor_2(void* param);
 }
@@ -692,7 +692,7 @@ void BSTOptional_HUDModeType_Create(void* param) {
     ((uint8_t*)param)[8] = 1;
 }
 
-// @f4 0x140b32fb0
+// @f4 0x140b32fb0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDModeType_DestructValue {
 // An object with a byte flag at +0x8.  src: reasoned name
 struct Object {
@@ -712,7 +712,7 @@ void Object::BSTOptional_HUDModeType_DestructValue()
 }
 }   // namespace ns_BSTOptional_HUDModeType_DestructValue
 
-// @f4 0x140b33060
+// @f4 0x140b33060  bscore/BSTOptional.h:242
 void BSFixedString_ctor_2();
 void BSFixedString_operator_assign();
 
@@ -730,7 +730,7 @@ void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
     *((self + 0x8)) = 1;
 }
 
-// @f4 0x140b33130
+// @f4 0x140b33130  VC/Memory:1432
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -746,7 +746,7 @@ void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletab
 	}
 }
 
-// @f4 0x142a83df0
+// @f4 0x142a83df0  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

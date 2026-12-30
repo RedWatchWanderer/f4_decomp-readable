@@ -9,40 +9,40 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141994d70
+// @f4 0x141994d70  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:86
 namespace ns_cleanupLoadedObjecthkArrayTypeAttribute {
 void cleanupLoadedObjecthkArrayTypeAttribute()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkArrayTypeAttribute
 
-// @f4 0x141994d80
+// @f4 0x141994d80  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:132
 namespace ns_cleanupLoadedObjecthkDataObjectTypeAttribute {
 void cleanupLoadedObjecthkDataObjectTypeAttribute()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkDataObjectTypeAttribute
 
-// @f4 0x141994d90
+// @f4 0x141994d90  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:178
 namespace ns_cleanupLoadedObjecthkDescriptionAttribute {
 void cleanupLoadedObjecthkDescriptionAttribute()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkDescriptionAttribute
 
-// @f4 0x141994da0
+// @f4 0x141994da0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:224
 void cleanupLoadedObjecthkDocumentationAttribute()
 {
 }
 
-// @f4 0x141994db0
+// @f4 0x141994db0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:287
 // Nothing to unload for a modeller node type attribute.
 // src: PC_PDB_2019 0x141994db0
 void cleanupLoadedObjecthkModelerNodeTypeAttribute()
 {
 }
 
-// @f4 0x141994dc0
+// @f4 0x141994dc0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:350
 namespace ns_cleanupLoadedObjecthkLinkAttribute {
 // Nothing to unload for a link attribute.
 // src: PC_PDB_2019 0x141994dc0
@@ -51,7 +51,7 @@ void cleanupLoadedObjecthkLinkAttribute()
 }
 }   // namespace ns_cleanupLoadedObjecthkLinkAttribute
 
-// @f4 0x141994dd0
+// @f4 0x141994dd0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:409
 namespace ns_cleanupLoadedObjecthkModelerNodeTypeAttribute {
 // Nothing to unload for an int32 range attribute.
 // src: PC_PDB_2019 0x141994dd0
@@ -60,33 +60,33 @@ void cleanupLoadedObjecthkRangeInt32Attribute()
 }
 }   // namespace ns_cleanupLoadedObjecthkModelerNodeTypeAttribute
 
-// @f4 0x141994de0
+// @f4 0x141994de0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:455
 // Nothing to unload for a post-finish attribute.
 // src: PC_PDB_2019 0x141994de0
 void cleanupLoadedObjecthkPostFinishAttribute()
 {
 }
 
-// @f4 0x141994df0
+// @f4 0x141994df0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:504
 namespace ns_cleanupLoadedObjecthkRangeInt32Attribute {
 void cleanupLoadedObjecthkRangeInt32Attribute_hkAttributesReflection()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkRangeInt32Attribute
 
-// @f4 0x141994e00
+// @f4 0x141994e00  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:553
 void cleanupLoadedObjecthkRangeRealAttribute()
 {
 }
 
-// @f4 0x141994e10
+// @f4 0x141994e10  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:595
 namespace ns_cleanupLoadedObjecthkScriptableAttribute {
 void cleanupLoadedObjecthkScriptableAttribute()
 {
 }
 }   // namespace ns_cleanupLoadedObjecthkScriptableAttribute
 
-// @f4 0x141994e20
+// @f4 0x141994e20  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:658
 namespace ns_cleanupLoadedObjecthkSemanticsAttribute {
 // src: PC_PDB_2019 0x141994e20
 class hkBaseObject { public: virtual void cleanupLoadedObjecthkSemanticsAttribute(); };
@@ -94,12 +94,12 @@ class hkBaseObject { public: virtual void cleanupLoadedObjecthkSemanticsAttribut
 void hkBaseObject::cleanupLoadedObjecthkSemanticsAttribute() {}
 }   // namespace ns_cleanupLoadedObjecthkSemanticsAttribute
 
-// @f4 0x141994e30
+// @f4 0x141994e30  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:728
 void cleanupLoadedObjecthkUiAttribute()
 {
 }
 
-// @f4 0x142ae3e80
+// @f4 0x142ae3e80  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:76
 namespace ns_init_hkArrayTypeAttributeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -121,7 +121,7 @@ void init_hkArrayTypeAttributeClass()
 }
 }   // namespace ns_init_hkArrayTypeAttributeClass
 
-// @f4 0x142ae3ef0
+// @f4 0x142ae3ef0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:59
 namespace ns_init_hkArrayTypeAttributeClass_Members {
 extern uint64_t hkArrayTypeAttributeArrayTypeEnum;
 extern uint64_t hkArrayTypeAttributeClass_Members_0_m_enum;
@@ -132,7 +132,7 @@ void init_hkArrayTypeAttributeClass_Members()
 }
 }   // namespace ns_init_hkArrayTypeAttributeClass_Members
 
-// @f4 0x142ae3f00
+// @f4 0x142ae3f00  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:122
 namespace ns_init_hkDataObjectTypeAttributeClass {
 class hkClass;
 class hkClassEnum;
@@ -155,7 +155,7 @@ void InitHkDataObjectTypeAttributeClass()
 }
 }   // namespace ns_init_hkDataObjectTypeAttributeClass
 
-// @f4 0x142ae3f60
+// @f4 0x142ae3f60  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:168
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -178,7 +178,7 @@ void hkClassInit_hkDescriptionAttribute()
     hkClass_ctor(&hkDescriptionAttributeClass, "hkDescriptionAttribute", 0, 8, 0, 0, 0, 0, hkDescriptionAttributeClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae3fc0
+// @f4 0x142ae3fc0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:214
 namespace ns_init_hkDocumentationAttributeClass {
 class hkClass;
 class hkClassEnum;
@@ -203,7 +203,7 @@ void hkClassInit_hkDocumentationAttribute()
 }
 }   // namespace ns_init_hkDocumentationAttributeClass
 
-// @f4 0x142ae4020
+// @f4 0x142ae4020  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:277
 namespace ns_init_hkGizmoAttributeClass {
 extern unsigned char hkGizmoAttributeEnums[];
 extern unsigned char hkGizmoAttributeClass_Members[];
@@ -217,7 +217,7 @@ void init_hkGizmoAttributeClass()
 }
 }   // namespace ns_init_hkGizmoAttributeClass
 
-// @f4 0x142ae4090
+// @f4 0x142ae4090  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:260
 extern uint64_t hkGizmoAttributeGizmoTypeEnum;
 extern uint64_t hkGizmoAttributeClass_Members_2_m_enum;
 
@@ -226,7 +226,7 @@ void init_hkGizmoAttributeClass_Members()
     hkGizmoAttributeClass_Members_2_m_enum = hkGizmoAttributeGizmoTypeEnum;
 }
 
-// @f4 0x142ae40a0
+// @f4 0x142ae40a0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:340
 extern unsigned char hkLinkAttributeEnums[];
 extern unsigned char hkLinkAttributeClass_Members[];
 extern unsigned char hkLinkAttributeClass[];
@@ -238,7 +238,7 @@ void init_hkLinkAttributeClass()
     hkClass_ctor(hkLinkAttributeClass, "hkLinkAttribute", 0, 1, 0, 0, hkLinkAttributeEnums, 1, hkLinkAttributeClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4110
+// @f4 0x142ae4110  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:323
 namespace ns_init_hkLinkAttributeClass_Members {
 extern uint64_t hkLinkAttributeLinkEnum;
 extern uint64_t hkLinkAttributeClass_Members_0_m_enum;
@@ -249,7 +249,7 @@ void init_hkLinkAttributeClass_Members()
 }
 }   // namespace ns_init_hkLinkAttributeClass_Members
 
-// @f4 0x142ae4120
+// @f4 0x142ae4120  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:399
 namespace ns_init_hkModelerNodeTypeAttributeClass {
 extern unsigned char hkModelerNodeTypeAttributeEnums[];
 extern unsigned char hkModelerNodeTypeAttributeClass_Members[];
@@ -263,7 +263,7 @@ void init_hkModelerNodeTypeAttributeClass()
 }
 }   // namespace ns_init_hkModelerNodeTypeAttributeClass
 
-// @f4 0x142ae4190
+// @f4 0x142ae4190  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:382
 namespace ns_init_hkModelerNodeTypeAttributeClass_Members {
 extern uint64_t hkModelerNodeTypeAttributeModelerTypeEnum;
 extern uint64_t hkModelerNodeTypeAttributeClass_Members_0_m_enum;
@@ -274,7 +274,7 @@ void init_hkModelerNodeTypeAttributeClass_Members()
 }
 }   // namespace ns_init_hkModelerNodeTypeAttributeClass_Members
 
-// @f4 0x142ae41a0
+// @f4 0x142ae41a0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:445
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -297,7 +297,7 @@ void hkClassInit_hkPostFinishAttribute()
     hkClass_ctor(&hkPostFinishAttributeClass, "hkPostFinishAttribute", 0, 8, 0, 0, 0, 0, hkPostFinishAttributeClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4200
+// @f4 0x142ae4200  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:494
 namespace ns_init_hkRangeInt32AttributeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -317,7 +317,7 @@ void init_hkRangeInt32AttributeClass()
 }
 }   // namespace ns_init_hkRangeInt32AttributeClass
 
-// @f4 0x142ae4260
+// @f4 0x142ae4260  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:543
 namespace ns_init_hkRangeRealAttributeClass {
 extern "C" {
 extern unsigned char hkRangeRealAttributeClass[];
@@ -334,7 +334,7 @@ void *init_hkRangeRealAttributeClass()
 }
 }   // namespace ns_init_hkRangeRealAttributeClass
 
-// @f4 0x142ae42c0
+// @f4 0x142ae42c0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:585
 namespace ns_init_hkScriptableAttributeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -353,7 +353,7 @@ void init_hkScriptableAttributeClass()
 }
 }   // namespace ns_init_hkScriptableAttributeClass
 
-// @f4 0x142ae4320
+// @f4 0x142ae4320  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:648
 extern unsigned char hkSemanticsAttributeEnums[];
 extern unsigned char hkSemanticsAttributeClass_Members[];
 extern unsigned char hkSemanticsAttributeClass[];
@@ -365,7 +365,7 @@ void init_hkSemanticsAttributeClass()
     hkClass_ctor(hkSemanticsAttributeClass, "hkSemanticsAttribute", 0, 1, 0, 0, hkSemanticsAttributeEnums, 1, hkSemanticsAttributeClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4390
+// @f4 0x142ae4390  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:631
 extern uint64_t hkSemanticsAttributeSemanticsEnum;
 extern uint64_t hkSemanticsAttributeClass_Members_0_m_enum;
 
@@ -374,7 +374,7 @@ void init_hkSemanticsAttributeClass_Members()
     hkSemanticsAttributeClass_Members_0_m_enum = hkSemanticsAttributeSemanticsEnum;
 }
 
-// @f4 0x142ae43a0
+// @f4 0x142ae43a0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:718
 namespace ns_init_hkUiAttributeClass {
 extern const char hkUiAttributeEnums[];
 extern unsigned char hkUiAttributeClass_Members[];
@@ -388,7 +388,7 @@ void init_hkUiAttributeClass()
 }
 }   // namespace ns_init_hkUiAttributeClass
 
-// @f4 0x142ae4410
+// @f4 0x142ae4410  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:695
 namespace ns_init_hkUiAttributeClass_Members {
 extern uint64_t hkUiAttributeHideCriteriaEnum;
 extern uint64_t hkUiAttributeClass_Members_2_m_enum;

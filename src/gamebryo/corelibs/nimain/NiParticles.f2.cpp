@@ -5,7 +5,7 @@
 #include <cmath>
 #include "types/NiParticles.h"
 
-// @f4 0x141bb7110
+// @f4 0x141bb7110  gamebryo/corelibs/nimain/NiParticles.cpp:244
 
 // NiParticles::ComputeParticleDistanceFadeSettings: the particles' opacity (0 to 1) at the camera's distance, from the
 // near and far fade distances (a far fade only applies when sFarFadeEnd is set).
@@ -35,7 +35,7 @@ float NiParticles::ComputeParticleDistanceFadeSettings(const NiPoint3& aCameraPo
     return fFade;
 }
 
-// @f4 0x142aef350
+// @f4 0x142aef350  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticles;
@@ -51,7 +51,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticles()
     ISQRT_ADDITIVE_CONSTANT_NiParticles = result;
 }
 
-// @f4 0x142aef370
+// @f4 0x142aef370  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

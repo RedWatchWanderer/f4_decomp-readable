@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x14131baf0
+// @f4 0x14131baf0  game/script/BGSGameScriptLogger.cpp:18
 namespace ns_GameScript_Logger_dtor {
 // The engine's fixed string; only its destructor is needed here.  src: reasoned name
 class BSFixedString
@@ -61,7 +61,7 @@ GameScript::Logger::~Logger() throw()
 }
 }   // namespace ns_GameScript_Logger_dtor
 
-// @f4 0x14131bb70
+// @f4 0x14131bb70  game/script/BGSGameScriptLogger.cpp:25
 struct Obj { uint8_t unknown0[0x28]; uint32_t f28; };
 Obj* GameScript_Logger_GetLog();
 void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
@@ -73,7 +73,7 @@ void GameScript_Logger_Flush()
         BSLog_FlushBuffer(p, p->f28, true);
 }
 
-// @f4 0x14131bba0
+// @f4 0x14131bba0  game/script/BGSGameScriptLogger.cpp:35
 namespace ns_GameScript_Logger_PostErrorImpl {
 // A lazy resource owner: resolves its resource on first use.  src: symbol
 class Logger {
@@ -130,7 +130,7 @@ void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* aErrMsg,
 }
 }   // namespace ns_GameScript_Logger_PostErrorImpl
 
-// @f4 0x14131bc40
+// @f4 0x14131bc40  game/script/BGSGameScriptLogger.cpp:57
 namespace ns_GameScript_Logger_GetLog {
 struct LocalMemoryManager;
 extern LocalMemoryManager MemoryManager_Instance_cbuffer;
@@ -190,7 +190,7 @@ void* GameScript_Logger_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14131be10
+// @f4 0x14131be10  bsscript/BSScriptErrorLogger.h:105
 // Does nothing (an empty override or callback).
 void BSScript_ErrorLogger_ResetImpl()
 {

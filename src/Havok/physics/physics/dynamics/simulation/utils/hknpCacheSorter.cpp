@@ -17,7 +17,7 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpBodyQualityIdBaseDiscriminant.h"
 
-// @f4 0x1418ed640
+// @f4 0x1418ed640  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:307
 namespace ns_hknpCollisionCacheSorter_mergeCacheRanges {
 
 class hkBlockStreamBase
@@ -170,7 +170,7 @@ void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContex
 }
 }   // namespace ns_hknpCollisionCacheSorter_mergeCacheRanges
 
-// @f4 0x1418edc40
+// @f4 0x1418edc40  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:67
 namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId {
 struct CacheInfo {
   int m_linkIndex;
@@ -236,7 +236,7 @@ void hknpCacheSorter_sortCachesByLinkAndBodyId(CacheInfo *__restrict data,
 }
 }   // namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId
 
-// @f4 0x1418eded0
+// @f4 0x1418eded0  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:399
 namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches {
 class hkThreadLocalBlockStreamAllocator;
 
@@ -680,7 +680,7 @@ void hknpCacheSorter_sortAndCopyDeactivatedCaches(const hknpSimulationThreadCont
 }
 }   // namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches
 
-// @f4 0x1418ee160
+// @f4 0x1418ee160  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:464
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting {
 // src: PDB facts (PC_PDB_2019 via functions_linked/classes, hknpCacheSorter.obj) and
@@ -830,7 +830,7 @@ void hknpCacheSorter_putCacheInfosIntoArrayForSorting(const hknpSimulationThread
 }   // namespace ns_hknpCacheSorter_putCacheInfosIntoArrayForSorting
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418ee2c0
+// @f4 0x1418ee2c0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_CacheInfo {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -863,7 +863,7 @@ void* hkAllocateStack_CacheInfo(int n)
 }
 }   // namespace ns_hkAllocateStack_CacheInfo
 
-// @f4 0x1418ee310
+// @f4 0x1418ee310  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_CacheInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
@@ -900,7 +900,7 @@ void hkDeallocateStack_CacheInfo(void* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_CacheInfo
 
-// @f4 0x1418ee3a0
+// @f4 0x1418ee3a0  Havok/common/base/algorithm/sort/hkSort.inl:143
 // src: PC_PDB_2019 0x1418ee3a0
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -919,7 +919,7 @@ void hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyIds(CacheI
         hkAlgorithm_quickSortRecursive_CacheInfo(pArr, 0, iSize - 1, cmpLess);
 }
 
-// @f4 0x1418ee3c0
+// @f4 0x1418ee3c0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo {
 // src: REASONED - hkAlgorithm::quickSort over an element type in an anonymous namespace; the shared
 // map holds no name for the element or for the recursive helper, so both are placed by address.
@@ -943,7 +943,7 @@ void hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *pArr,
 }
 }   // namespace ns_hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo
 
-// @f4 0x1418ee3e0
+// @f4 0x1418ee3e0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo {
 
 
@@ -1006,7 +1006,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo
 
-// @f4 0x1418ee560
+// @f4 0x1418ee560  Havok/common/base/algorithm/sort/hkSort.inl:92
 #pragma push_macro("HK_ALIGN16")
 namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo {
 #define HK_ALIGN16(x) __declspec(align(16)) x
@@ -1093,7 +1093,7 @@ begin:
 }   // namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo
 #pragma pop_macro("HK_ALIGN16")
 
-// @f4 0x1418ee770
+// @f4 0x1418ee770  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_CacheInfo_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1195,7 +1195,7 @@ hkLocalArray<CacheInfo>::hkLocalArray(int capacity) : m_initialCapacity(capacity
 }
 }   // namespace ns_hkLocalArray_CacheInfo_ctor
 
-// @f4 0x1418ee800
+// @f4 0x1418ee800  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_CacheInfo_ctor {
 // src: PC_PDB_2019 0x1418ee800
 // hkLocalBuffer<`anonymous namespace'::CacheInfo>::hkLocalBuffer
@@ -1259,7 +1259,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template hkLocalBuffer<CacheInfo>::hkLocalBuffer(int, const char*);
 }   // namespace ns_hkLocalBuffer_CacheInfo_ctor
 
-// @f4 0x1418ee890
+// @f4 0x1418ee890  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418ee890)
 
@@ -1290,7 +1290,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418ee900
+// @f4 0x1418ee900  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_CacheInfo_dtor {
 // src: Havok (hkLocalArray<T>::~hkLocalArray): returns the local buffer to the thread's LIFO allocator (hkDeallocateStack; frees in place when it is
 // the last block of the slab, otherwise hkLifoAllocator::slowBlockFree, hkLifoAllocator_slowBlockFree), then
@@ -1402,7 +1402,7 @@ public:
 template class LocalHkLocalArray<Element>;
 }   // namespace ns_hkLocalArray_CacheInfo_dtor
 
-// @f4 0x1418ee9c0
+// @f4 0x1418ee9c0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_CacheInfo_dtor {
 // Thread-local heap state used by the scrap-allocation fast path.
 struct ScrapHeapTls {
@@ -1452,7 +1452,7 @@ void hkLocalBuffer_CacheInfo_dtor(ScrapRequest* request)
 }
 }   // namespace ns_hkLocalBuffer_CacheInfo_dtor
 
-// @f4 0x1418eeb00
+// @f4 0x1418eeb00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_CacheInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418eeb00
 
@@ -1480,7 +1480,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_CacheInfo_clearAndDeallocate
 
-// @f4 0x1418eeb70
+// @f4 0x1418eeb70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418eeb70)
 
@@ -1511,7 +1511,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418eec40
+// @f4 0x1418eec40  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:70
 namespace ns_hkBlockStreamBase_Range_setEndPointExclusive {
 struct Writer {
     uint8_t unk00[0x10];
@@ -1531,7 +1531,7 @@ void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Writer* it)
 }
 }   // namespace ns_hkBlockStreamBase_Range_setEndPointExclusive
 
-// @f4 0x1418eec80
+// @f4 0x1418eec80  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:64
 namespace ns_hkBlockStreamBase_Range_setStartPointExclusive {
 struct Data;
 

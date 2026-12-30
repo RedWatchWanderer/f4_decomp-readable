@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include <stdint.h>
 
-// @f4 0x1418bc700
+// @f4 0x1418bc700  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:116
 namespace ns_BSiStateTaggingGenerator_staticClass {
 extern unsigned char BSiStateTaggingGeneratorClass[];
 
@@ -15,7 +15,7 @@ void* BSiStateTaggingGenerator_staticClass()
 }
 }   // namespace ns_BSiStateTaggingGenerator_staticClass
 
-// @f4 0x1418bc710
+// @f4 0x1418bc710  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:186
 extern unsigned char BSiStateTaggingStateListenerClass[];
 
 void* BSiStateTaggingStateListener_staticClass()
@@ -23,7 +23,7 @@ void* BSiStateTaggingStateListener_staticClass()
     return BSiStateTaggingStateListenerClass;
 }
 
-// @f4 0x1418bc720
+// @f4 0x1418bc720  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:123
 namespace ns_finishLoadedObjectBSiStateTaggingGenerator {
 void BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -34,7 +34,7 @@ void finishLoadedObjectBSiStateTaggingGenerator(void* p)
 }
 }   // namespace ns_finishLoadedObjectBSiStateTaggingGenerator
 
-// @f4 0x1418bc740
+// @f4 0x1418bc740  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:129
 namespace ns_cleanupLoadedObjectBSiStateTaggingGenerator {
 struct BSiStateTaggingGenerator;
 
@@ -50,7 +50,7 @@ void cleanupLoadedObjectBSiStateTaggingGenerator(BSiStateTaggingGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingGenerator
 
-// @f4 0x1418bc750
+// @f4 0x1418bc750  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:133
 namespace ns_getVtableBSiStateTaggingGenerator {
 struct BSiStateTaggingGenerator
 {
@@ -67,7 +67,7 @@ void* getVtableBSiStateTaggingGenerator()
 }
 }   // namespace ns_getVtableBSiStateTaggingGenerator
 
-// @f4 0x1418bc780
+// @f4 0x1418bc780  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:193
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -78,7 +78,7 @@ void finishLoadedObjectBSiStateTaggingStateListener(void* apThis)
 		BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x1418bc7a0
+// @f4 0x1418bc7a0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:199
 namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -95,7 +95,7 @@ void cleanupLoadedObjectBSiStateTaggingStateListener(BSiStateTaggingStateListene
 }
 }   // namespace ns_cleanupLoadedObjectBSiStateTaggingStateListener
 
-// @f4 0x1418bc7b0
+// @f4 0x1418bc7b0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:203
 namespace ns_getVtableBSiStateTaggingStateListener {
 // Flag Havok passes while it finishes loading an object.
 class hkFinishLoadedObjectFlag
@@ -125,7 +125,7 @@ const void* getVtableBSiStateTaggingStateListener()
 }
 }   // namespace ns_getVtableBSiStateTaggingStateListener
 
-// @f4 0x142ae2770
+// @f4 0x142ae2770  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:113
 namespace ns_init_BSiStateTaggingGeneratorClass {
 extern unsigned char BSiStateTaggingGeneratorClass_Members[];
 extern unsigned char BSiStateTaggingGenerator_Default[];
@@ -140,7 +140,7 @@ void init_BSiStateTaggingGeneratorClass()
 }
 }   // namespace ns_init_BSiStateTaggingGeneratorClass
 
-// @f4 0x142ae27e0
+// @f4 0x142ae27e0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:155
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -166,7 +166,7 @@ void init_BSiStateTaggingGeneratorTypeInfo()
     BSiStateTaggingGeneratorTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142ae2840
+// @f4 0x142ae2840  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:183
 namespace ns_init_BSiStateTaggingStateListenerClass {
 extern unsigned char BSiStateTaggingStateListener_Members[];
 extern unsigned char BSiStateTaggingStateListenerClass[];
@@ -180,7 +180,7 @@ void init_BSiStateTaggingStateListenerClass()
 }
 }   // namespace ns_init_BSiStateTaggingStateListenerClass
 
-// @f4 0x142ae28b0
+// @f4 0x142ae28b0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:225
 extern const char* BSiStateTaggingStateListenerTypeInfo;
 extern const char* BSiStateTaggingStateListenerTypeInfo_m_scopedName;
 extern void* BSiStateTaggingStateListenerTypeInfo_m_finishLoadedObjectFunction;

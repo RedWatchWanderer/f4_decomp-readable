@@ -7,7 +7,7 @@
 #include "shared/HashSlot.h"
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141ab5f80
+// @f4 0x141ab5f80  Havok/common/scenedata/material/hkxMaterial.cpp:38
 namespace ns_hkxMaterial_addProperty {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
@@ -40,7 +40,7 @@ void hkxMaterial::addProperty(int key, int value)
 }
 }   // namespace ns_hkxMaterial_addProperty
 
-// @f4 0x141ab6020
+// @f4 0x141ab6020  Havok/common/scenedata/material/hkxMaterial.cpp:50
 namespace ns_hkxMaterial_getProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -80,7 +80,7 @@ unsigned int hkxMaterial::getProperty(int key) const
 }
 }   // namespace ns_hkxMaterial_getProperty
 
-// @f4 0x141ab6060
+// @f4 0x141ab6060  Havok/common/scenedata/material/hkxMaterial.cpp:67
 // src: PC_PDB_2019 0x141ab6060
 
 
@@ -187,7 +187,7 @@ void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
     return apArg1;
 }
 
-// @f4 0x141ab67c0
+// @f4 0x141ab67c0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkxMaterial_Property_expandBy {
 struct Buffer {
     uint64_t* data;
@@ -214,7 +214,7 @@ uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* alloc,
 }
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_expandBy
 
-// @f4 0x141ab6830
+// @f4 0x141ab6830  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkxMaterial_Property_reserve {
 struct HashTable
 {
@@ -244,7 +244,7 @@ HashSlot* hkArrayBase_hkxMaterial_Property_reserve(HashTable* table, HashSlot* s
 }
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_reserve
 
-// @f4 0x141ab6890
+// @f4 0x141ab6890  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142ab2b80
+// @f4 0x142ab2b80  game/ai/animation/ActorAnimationChannels.cpp:49
 namespace ns_init_fControllerIronSightMultSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_fControllerIronSightMultSC()
 }
 }   // namespace ns_init_fControllerIronSightMultSC
 
-// @f4 0x142ab2bf0
+// @f4 0x142ab2bf0  game/ai/animation/ActorAnimationChannels.cpp:45
 namespace ns_init_fControllerXMaxSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -53,7 +53,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fControllerXMaxSC
 
-// @f4 0x142ab2c60
+// @f4 0x142ab2c60  game/ai/animation/ActorAnimationChannels.cpp:50
 namespace ns_init_fControllerXOffsetSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -83,7 +83,7 @@ int init_fControllerXOffsetSC()
 }
 }   // namespace ns_init_fControllerXOffsetSC
 
-// @f4 0x142ab2cd0
+// @f4 0x142ab2cd0  game/ai/animation/ActorAnimationChannels.cpp:47
 namespace ns_init_fControllerXSpeedSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -104,7 +104,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fControllerXSpeedSC
 
-// @f4 0x142ab2d40
+// @f4 0x142ab2d40  game/ai/animation/ActorAnimationChannels.cpp:46
 namespace ns_init_fControllerYMaxSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -125,7 +125,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fControllerYMaxSC
 
-// @f4 0x142ab2db0
+// @f4 0x142ab2db0  game/ai/animation/ActorAnimationChannels.cpp:51
 namespace ns_init_fControllerYOffsetSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -155,7 +155,7 @@ int init_fControllerYOffsetSC()
 }
 }   // namespace ns_init_fControllerYOffsetSC
 
-// @f4 0x142ab2e20
+// @f4 0x142ab2e20  game/ai/animation/ActorAnimationChannels.cpp:48
 namespace ns_init_fControllerYSpeedSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -176,7 +176,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fControllerYSpeedSC
 
-// @f4 0x142ab2e90
+// @f4 0x142ab2e90  game/ai/animation/ActorAnimationChannels.cpp:36
 namespace ns_init_fDirectionDeadZoneS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -206,7 +206,7 @@ int init_fDirectionDeadZoneS()
 }
 }   // namespace ns_init_fDirectionDeadZoneS
 
-// @f4 0x142ab2f00
+// @f4 0x142ab2f00  game/ai/animation/ActorAnimationChannels.cpp:44
 namespace ns_init_fDirectionSmoothedAccelerationSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -236,7 +236,7 @@ int init_fDirectionSmoothedAccelerationSC()
 }
 }   // namespace ns_init_fDirectionSmoothedAccelerationSC
 
-// @f4 0x142ab2f70
+// @f4 0x142ab2f70  game/ai/animation/ActorAnimationChannels.cpp:43
 namespace ns_init_fDirectionSmoothedMaxSpeedSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -257,7 +257,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fDirectionSmoothedMaxSpeedSC
 
-// @f4 0x142ab3020
+// @f4 0x142ab3020  game/ai/animation/ActorAnimationChannels.cpp:42
 namespace ns_init_fPlayerFirstSpeedBlendOutTimeSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -278,7 +278,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerFirstSpeedBlendOutTimeSC
 
-// @f4 0x142ab3100
+// @f4 0x142ab3100  game/ai/animation/ActorAnimationChannels.cpp:40
 namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -299,7 +299,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC
 
-// @f4 0x142ab3170
+// @f4 0x142ab3170  game/ai/animation/ActorAnimationChannels.cpp:39
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -318,7 +318,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fRotationSpeedBlendOutTimeSC);
 }
 
-// @f4 0x142ab3250
+// @f4 0x142ab3250  game/ai/animation/ActorAnimationChannels.cpp:37
 namespace ns_init_fRotationSpeedDeltaSmoothedMaxSpeedSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

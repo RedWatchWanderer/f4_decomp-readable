@@ -12,7 +12,7 @@
 #include "types/TESObject.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x140af68f0
+// @f4 0x140af68f0  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -11,7 +11,7 @@
 #include "fields/BGSSceneFillerSingleton.h"
 #include "types/BGSSceneFillerData.h"
 
-// @f4 0x140029e50
+// @f4 0x140029e50  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -25,7 +25,7 @@ bool BGSSceneFiller_lambda_3917b636_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x140029ea0
+// @f4 0x140029ea0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -43,7 +43,7 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
     return true;
 }
 
-// @f4 0x140029fb0
+// @f4 0x140029fb0  shared/ai/BGSSceneFiller.cpp:48
 struct ActorRecordFields {
     uint32_t actorHandle;
     float angle;
@@ -61,13 +61,13 @@ void ReadActorRecordFields(ActorRecordFields* record, void* reader) {
     BGSLoadGameBuffer_LoadDataEndian(reader, &record->flags, 1, 1);
 }
 
-// @f4 0x14002a000
+// @f4 0x14002a000  shared/ai/BGSSceneFiller.cpp:65
 // Does nothing (an empty override or callback).
 void BGSSceneFillerSingleton_RegisterSceneFiller()
 {
 }
 
-// @f4 0x14002a010
+// @f4 0x14002a010  shared/ai/BGSSceneFiller.cpp:88
 namespace ns_BGSSceneFillerSingleton_UnRegisterSceneFiller {
 struct ActorHandle
 {
@@ -128,7 +128,7 @@ void BGSSceneFillerSingleton::UnRegisterSceneFiller(Actor& arActor)
 }
 }   // namespace ns_BGSSceneFillerSingleton_UnRegisterSceneFiller
 
-// @f4 0x14002a210
+// @f4 0x14002a210  shared/ai/BGSSceneFiller.cpp:145
 // rewrite: select (insights buffy-p48)
 
 // src: PC_PDB_2019 0x14002a210 (declaration types; members are read and written at byte offsets)
@@ -163,7 +163,7 @@ void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
     }
 }
 
-// @f4 0x14002a290
+// @f4 0x14002a290  shared/ai/BGSSceneFiller.cpp:154
 namespace ns_BGSSceneFillerSingleton_LoadGame {
 // An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
 template <int IndexBits, int AgeBits>
@@ -251,7 +251,7 @@ void BGSSceneFillerSingleton::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSSceneFillerSingleton_LoadGame
 
-// @f4 0x14002a350
+// @f4 0x14002a350  shared/ai/BGSSceneFiller.cpp:165
 extern "C" void BGSSceneFillerSingleton_Revert(void* self)
 {
     BSTArrayHeapAllocator* allocator =
@@ -263,7 +263,7 @@ extern "C" void BGSSceneFillerSingleton_Revert(void* self)
     }
 }
 
-// @f4 0x14002a390
+// @f4 0x14002a390  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -277,7 +277,7 @@ bool BGSSceneFiller_lambda_5b6b5f48_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x14002a410
+// @f4 0x14002a410  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -291,7 +291,7 @@ bool BGSSceneFiller_lambda_213b2b6f_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x14002a4a0
+// @f4 0x14002a4a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -303,7 +303,7 @@ bool BGSSceneFiller_lambda_98a9c93d_operator_call(void* context, void* const& it
     return true;
 }
 
-// @f4 0x14002a4c0
+// @f4 0x14002a4c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -315,7 +315,7 @@ bool BGSSceneFiller_lambda_98a9c93d_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14002a510
+// @f4 0x14002a510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneFiller_lambda_d1be4906_operator_call {
 struct ResourceStreamEntry {
     char pad00[0xc];
@@ -346,7 +346,7 @@ bool ResourceStreamRequeueFunctor::operator()(ResourceStreamEntry** entryRef)
 }
 }   // namespace ns_BGSSceneFiller_lambda_d1be4906_operator_call
 
-// @f4 0x14002a560
+// @f4 0x14002a560  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -364,7 +364,7 @@ bool BGSSceneFiller_lambda_d1be4906_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x14002a5c0
+// @f4 0x14002a5c0  bscore/bstarrayalg.h:197
 // src: Fallout 4 1.10.163 disassembly
 uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
                                     const uint32_t* key, uint32_t index)
@@ -382,7 +382,7 @@ uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
     return result;
 }
 
-// @f4 0x14002a610
+// @f4 0x14002a610  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_BGSSceneFillerData {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -468,7 +468,7 @@ template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::Mat
     const BGSSceneFillerData::MatchFunctor&);
 }   // namespace ns_RemoveAllEqual_BGSSceneFillerData
 
-// @f4 0x14002a810
+// @f4 0x14002a810  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear {
 struct BGSSceneFillerData;  // BGSSceneFillerData
 
@@ -489,7 +489,7 @@ void BGSSceneFillerDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14002a840
+// @f4 0x14002a840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems {
 struct ObjectHandle {
     unsigned int value;
@@ -522,13 +522,13 @@ void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x14002a880
+// @f4 0x14002a880  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14002a890
+// @f4 0x14002a890  game/ai/AITimer.h:78
 struct Object;
 
 struct Object
@@ -544,13 +544,13 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 	return AITimer_fTimer - apThis->f0;
 }
 
-// @f4 0x14002a8a0
+// @f4 0x14002a8a0  bscore/BSTArray.inl:865
 int64_t FUN_0(const int64_t* first, const int64_t* last)
 {
     return (*last - *first) / 12;
 }
 
-// @f4 0x14002a8d0
+// @f4 0x14002a8d0  game/ai/Actor.h:755
 struct Obj {
     char m_pad_0x0[0x2d0];
     unsigned m_value;
@@ -558,7 +558,7 @@ struct Obj {
 
 unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_value >> 21) & 1; }
 
-// @f4 0x14002a8e0
+// @f4 0x14002a8e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {
 struct BGSSceneFillerData;  // BGSSceneFillerData
 
@@ -574,7 +574,7 @@ void BGSSceneFillerDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14002a910
+// @f4 0x14002a910  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove {
 struct Array12 : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -593,7 +593,7 @@ void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, ui
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove
 
-// @f4 0x14002a970
+// @f4 0x14002a970  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
 
 struct BSTArrayIterator
@@ -630,7 +630,7 @@ BSTArrayIterator LocalBSTArray::BSTArray_BGSSceneFillerData_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x14002aa30
+// @f4 0x14002aa30  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_SetSize {
 struct BGSSceneFillerData;  // BGSSceneFillerData
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -675,7 +675,7 @@ bool BGSSceneFillerDataArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429a20a0
+// @f4 0x1429a20a0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];   // registration table base
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller();
@@ -696,7 +696,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSc
     atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller);
 }
 
-// @f4 0x1429a20d0
+// @f4 0x1429a20d0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -704,7 +704,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429a20e0
+// @f4 0x1429a20e0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller();
 int atexit_atonexit(void (*fn)());
 
@@ -714,7 +714,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller);
 }
 
-// @f4 0x1429a20f0
+// @f4 0x1429a20f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller();
 int atexit_atonexit(void (*fn)());
 
@@ -724,7 +724,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller(
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller);
 }
 
-// @f4 0x1429a2100
+// @f4 0x1429a2100  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller();
 int atexit_atonexit(void (*fn)());
 
@@ -734,7 +734,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller);
 }
 
-// @f4 0x1429a2110
+// @f4 0x1429a2110  bscore/bscoremath.h:47
 extern float DEG_1_BGSSceneFiller;
 extern float DEG_15_BGSSceneFiller;
 
@@ -744,7 +744,7 @@ void init_DEG_15_BGSSceneFiller()
     DEG_15_BGSSceneFiller = DEG_1_BGSSceneFiller * 15.0f;
 }
 
-// @f4 0x1429a2130
+// @f4 0x1429a2130  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSSceneFiller;
 extern float DEG_1_BGSSceneFiller;
 
@@ -753,7 +753,7 @@ void init_DEG_1_BGSSceneFiller()
     DEG_1_BGSSceneFiller = DEG_TO_RAD_BGSSceneFiller;
 }
 
-// @f4 0x1429a2150
+// @f4 0x1429a2150  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSceneFiller[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -762,7 +762,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneFiller()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneFiller, 0);
 }
 
-// @f4 0x1429a2160
+// @f4 0x1429a2160  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSSceneFiller;
 extern float fBS2HkScaleSC_BGSSceneFiller;
 
@@ -772,7 +772,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSSceneFiller()
     fBS2HkScaleSC_BGSSceneFiller = 1.0f / fHk2BSScaleSC_BGSSceneFiller;
 }
 
-// @f4 0x1429a2180
+// @f4 0x1429a2180  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSSceneFiller;
 extern float fMaxAngleToConsiderForwardC_BGSSceneFiller;
 
@@ -781,7 +781,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneFiller()
     fMaxAngleToConsiderForwardC_BGSSceneFiller = DEG_15_BGSSceneFiller;
 }
 
-// @f4 0x1429a21a0
+// @f4 0x1429a21a0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BGSSceneFiller;
 extern float fSmallAngleS_BGSSceneFiller;
 
@@ -790,7 +790,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSceneFiller()
     fSmallAngleS_BGSSceneFiller = DEG_1_BGSSceneFiller;
 }
 
-// @f4 0x1429a21c0
+// @f4 0x1429a21c0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSSceneFiller;
 extern float fSmallAngleSpeedS_BGSSceneFiller;
 
@@ -799,7 +799,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneFiller()
     fSmallAngleSpeedS_BGSSceneFiller = DEG_1_BGSSceneFiller;
 }
 
-// @f4 0x1429a21e0
+// @f4 0x1429a21e0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneFiller;
@@ -814,7 +814,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller()
     vBS2HkScaleSC_m128_f32_2_BGSSceneFiller = v;
 }
 
-// @f4 0x1429a2210
+// @f4 0x1429a2210  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneFiller;

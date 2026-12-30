@@ -16,7 +16,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSEffectShaderData.h"
 
-// @f4 0x14288d100
+// @f4 0x14288d100  bsshader/shaders/BSWaterShader.cpp:514
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_BSWaterShader_SetupGeometry {
 // BSWaterShader::SetupGeometry: sets up one water surface for drawing. It maps the per-geometry constants of the

@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "shared/SettingLifetime.h"
 
-// @f4 0x142af5c70
+// @f4 0x142af5c70  bsgraphics/win32/BSGraphicsRenderer.cpp:105
 namespace ns_init_NVHBAO_bBackgroundAOEnable {
 
 // Dynamic initializer of NVHBAO::bBackgroundAOEnable: files the allocation under context 99 and adds the
@@ -53,7 +53,7 @@ void init_NVHBAO_bBackgroundAOEnable()
 }
 }   // namespace ns_init_NVHBAO_bBackgroundAOEnable
 
-// @f4 0x142af5ce0
+// @f4 0x142af5ce0  bsgraphics/win32/BSGraphicsRenderer.cpp:89
 namespace ns_init_NVHBAO_bBlurEnable {
 
 // src: placeholder name init_NVHBAO_bBlurEnable (dynamic initializer for 'bBlurEnable', PC_PDB_2019 0x142af5ce0)
@@ -90,7 +90,7 @@ int init_NVHBAO_bBlurEnable()
 }
 }   // namespace ns_init_NVHBAO_bBlurEnable
 
-// @f4 0x142af5d50
+// @f4 0x142af5d50  bsgraphics/win32/BSGraphicsRenderer.cpp:92
 namespace ns_init_NVHBAO_bBlurSharpnessProfileEnable {
 
 // src: placeholder name init_NVHBAO_bBlurSharpnessProfileEnable (dynamic initializer for 'bBlurSharpnessProfileEnable', PC_PDB_2019 0x142af5d50)
@@ -127,7 +127,7 @@ int init_NVHBAO_bBlurSharpnessProfileEnable()
 }
 }   // namespace ns_init_NVHBAO_bBlurSharpnessProfileEnable
 
-// @f4 0x142af5dc0
+// @f4 0x142af5dc0  bsgraphics/win32/BSGraphicsRenderer.cpp:101
 namespace ns_init_NVHBAO_bDepthThresholdEnable {
 
 // src: placeholder name init_NVHBAO_bDepthThresholdEnable (dynamic initializer for 'bDepthThresholdEnable', PC_PDB_2019 0x142af5dc0)
@@ -164,7 +164,7 @@ int init_NVHBAO_bDepthThresholdEnable()
 }
 }   // namespace ns_init_NVHBAO_bDepthThresholdEnable
 
-// @f4 0x142af5e30
+// @f4 0x142af5e30  bsgraphics/win32/BSGraphicsRenderer.cpp:84
 namespace ns_init_NVHBAO_bEnable {
 
 // src: placeholder name init_NVHBAO_bEnable (dynamic initializer for 'bEnable', PC_PDB_2019 0x142af5e30)
@@ -201,7 +201,7 @@ int init_NVHBAO_bEnable()
 }
 }   // namespace ns_init_NVHBAO_bEnable
 
-// @f4 0x142af5ea0
+// @f4 0x142af5ea0  bsgraphics/win32/BSGraphicsRenderer.cpp:208
 namespace ns_init_BSGraphics_bShaderCache {
 // src: placeholder name init_BSGraphics_bShaderCache (dynamic initializer for 'bShaderCache', PC_PDB_2019 0x142af5ea0)
 
@@ -238,7 +238,7 @@ int init_BSGraphics_bShaderCache()
 }
 }   // namespace ns_init_BSGraphics_bShaderCache
 
-// @f4 0x142af5f10
+// @f4 0x142af5f10  bsgraphics/win32/BSGraphicsRenderer.cpp:90
 namespace ns_init_NVHBAO_eBlurRadius {
 
 // src: placeholder name init_NVHBAO_eBlurRadius (dynamic initializer for 'eBlurRadius', PC_PDB_2019 0x142af5f10)
@@ -275,7 +275,7 @@ int init_NVHBAO_eBlurRadius()
 }
 }   // namespace ns_init_NVHBAO_eBlurRadius
 
-// @f4 0x142af5f80
+// @f4 0x142af5f80  bsgraphics/win32/BSGraphicsRenderer.cpp:100
 namespace ns_init_NVHBAO_eDepthClampMode {
 
 // src: placeholder name init_NVHBAO_eDepthClampMode (dynamic initializer for 'eDepthClampMode', PC_PDB_2019 0x142af5f80)
@@ -312,7 +312,7 @@ int init_NVHBAO_eDepthClampMode()
 }
 }   // namespace ns_init_NVHBAO_eDepthClampMode
 
-// @f4 0x142af65f0
+// @f4 0x142af65f0  bsgraphics/win32/BSGraphicsRenderer.cpp:214
 extern uint64_t BSGraphics_pData;
 extern volatile uint64_t BSGraphics_pDefaultContext;
 extern uint64_t BSGraphics_gRenderer_Data_pShadowState;
@@ -372,7 +372,7 @@ void init_BSGraphics_gRenderer(void)
     atexit_atonexit((void*)&atexit_BSGraphics_gRenderer);
 }
 
-// @f4 0x142af66e0
+// @f4 0x142af66e0  bsgraphics/win32/BSGraphicsRenderer.cpp:9523
 extern unsigned char BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA_0_TexCoordTransform_b[];
 
 void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
@@ -387,12 +387,12 @@ void init_BSGraphics_pAlphaTestMergeInstancedZPrePassDrawDataA()
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
 
-// @f4 0x142af6710
+// @f4 0x142af6710  bsgraphics/win32/BSGraphicsRenderer.cpp:9520
 struct Slot48 { void* pad; void* a; void* b; char rest[0x30]; };
 extern Slot48 BSGraphics_pAlphaTestZPrePassDrawDataA_0_pAlpha[];
 void ClearSlotTable() { Slot48* p = BSGraphics_pAlphaTestZPrePassDrawDataA_0_pAlpha; for (int i = 0x3fff; i >= 0; --i, ++p) { p->a = 0; p->b = 0; } }
 
-// @f4 0x142af6740
+// @f4 0x142af6740  bsgraphics/win32/BSGraphicsRenderer.cpp:9521
 extern unsigned char BSGraphics_pFPAlphaTestZPrePassDrawDataA_0_TexCoordTransform_b[];
 
 void init_BSGraphics_pFPAlphaTestZPrePassDrawDataA()
@@ -407,7 +407,7 @@ void init_BSGraphics_pFPAlphaTestZPrePassDrawDataA()
     } while (static_cast<int32_t>(loopValue1) >= 0);
 }
 
-// @f4 0x142af6770
+// @f4 0x142af6770  bsgraphics/win32/BSGraphicsRenderer.cpp:211
 namespace ns_init_BSGraphics_strShaderIDPath {
 // src: placeholder name init_BSGraphics_strShaderIDPath (dynamic initializer for 'strShaderIDPath', PC_PDB_2019 0x142af6770)
 

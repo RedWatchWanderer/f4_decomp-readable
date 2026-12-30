@@ -4,7 +4,7 @@
 #include "NiAVObject.h"
 #include "shared/BGSEquipIndex.h"
 
-// @f4 0x14040a190
+// @f4 0x14040a190  shared/tesforms/world/TESObjectREFR.cpp:9301
 class Actor;
 class TESObjectREFR;
 

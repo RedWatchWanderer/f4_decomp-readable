@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9d30
+// @f4 0x1417b9d30  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:62
 namespace ns_hkReferencedObject_staticClass {
 extern unsigned char hkReferencedObjectClass_2[];
 
@@ -16,7 +16,7 @@ void* hkReferencedObject_staticClass()
 }
 }   // namespace ns_hkReferencedObject_staticClass
 
-// @f4 0x1417b9d40
+// @f4 0x1417b9d40  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:69
 extern uint8_t hkReferencedObject_vftable;
 
 void finishLoadedObjecthkReferencedObject(void* p)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkReferencedObject(void* p)
     }
 }
 
-// @f4 0x1417b9d60
+// @f4 0x1417b9d60  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkReferencedObject {
 struct hkReferencedObject;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkReferencedObject(hkReferencedObject* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkReferencedObject
 
-// @f4 0x1417b9d70
+// @f4 0x1417b9d70  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:79
 namespace ns_getVtablehkReferencedObject {
 extern unsigned char hkReferencedObject_vftable[];
 
@@ -53,14 +53,14 @@ void* getVtablehkReferencedObject()
 }
 }   // namespace ns_getVtablehkReferencedObject
 
-// @f4 0x1417b9d80
+// @f4 0x1417b9d80  Havok/common/base/object/HkReferencedObject.h:29
 // src: PC_PDB_2019 0x1417b9d80  static void* hkReferencedObject::operator new(unsigned __int64, void* p)
 void* hkReferencedObject_operator_new_BaseObjecthkReferencedObjectReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae1ae0
+// @f4 0x142ae1ae0  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:59
 namespace ns_init_hkReferencedObjectClass {
 extern unsigned char hkReferencedObject_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -74,7 +74,7 @@ void init_hkReferencedObjectClass()
 }
 }   // namespace ns_init_hkReferencedObjectClass
 
-// @f4 0x142ae1b50
+// @f4 0x142ae1b50  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:101
 extern const char* hkReferencedObjectTypeInfo;
 extern const char* hkReferencedObjectTypeInfo_m_scopedName;
 extern void* hkReferencedObjectTypeInfo_m_finishLoadedObjectFunction;

@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x141246100
+// @f4 0x141246100  game/ai/camera/FurnitureCameraState.cpp:45
 class Actor;
 
 enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };

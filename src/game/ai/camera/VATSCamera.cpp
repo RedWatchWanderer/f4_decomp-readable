@@ -15,7 +15,7 @@
 #include "shared/Part.h"
 #include "types/NiNode.h"
 
-// @f4 0x14083dc80
+// @f4 0x14083dc80  game/ai/camera/VATSCamera.cpp:129
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
 
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
@@ -90,7 +90,7 @@ void VATSCamera::BaseCamera::InitCameraRoot(const NiPointer<NiNode>& aspRoot, co
 }
 }   // namespace ns_VATSCamera_BaseCamera_InitCameraRoot
 
-// @f4 0x14083ddf0
+// @f4 0x14083ddf0  game/ai/camera/VATSCamera.cpp:143
 namespace ns_VATSCamera_BaseCamera_SetCurrentState {
 // addr: 0x14083ddf0
 // src: public symbol name, PC_PDB_2019 0x14083ddf0
@@ -148,7 +148,7 @@ void BaseCamera::VATSCamera_BaseCamera_SetCurrentState(BaseState* apState, float
 }
 }   // namespace ns_VATSCamera_BaseCamera_SetCurrentState
 
-// @f4 0x14083def0
+// @f4 0x14083def0  game/ai/camera/VATSCamera.cpp:40
 namespace ns_VATSCamera_BaseCamera_ctor {
 // src: reasoned layout for the three aligned rows of the rotation matrix
 struct __declspec(align(16)) CameraRotation
@@ -216,7 +216,7 @@ VATSCamera::BaseCamera::BaseCamera()
 }
 }   // namespace ns_VATSCamera_BaseCamera_ctor
 
-// @f4 0x14083dfc0
+// @f4 0x14083dfc0  game/ai/camera/VATSCamera.cpp:44
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedAt90 {
 public:
@@ -241,7 +241,7 @@ void VATSCamera_BaseCamera_dtor(HolderAt90* holder)
     }
 }
 
-// @f4 0x14083dff0
+// @f4 0x14083dff0  game/ai/camera/VATSCamera.cpp:174
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void VATSCamera_BaseCamera_ctor();
@@ -272,7 +272,7 @@ int64_t VATSCamera_Camera_ctor(int64_t self)
   return self;
 }
 
-// @f4 0x14083e0a0
+// @f4 0x14083e0a0  game/ai/camera/VATSCamera.cpp:180
 namespace ns_VATSCamera_Camera_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -355,7 +355,7 @@ Camera::~Camera() throw()
 }
 }   // namespace ns_VATSCamera_Camera_dtor
 
-// @f4 0x14083e140
+// @f4 0x14083e140  game/ai/camera/VATSCamera.cpp:186
 // src: reasoned name. An object with a void* field at +0xb0.
 struct FieldHolder_ptr_b0 {
     char unk00[0xb0];
@@ -368,7 +368,7 @@ void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_
     return holder->field;
 }
 
-// @f4 0x14083e150
+// @f4 0x14083e150  game/ai/camera/VATSCamera.cpp:187
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState {
 
 struct CameraData {
@@ -449,7 +449,7 @@ Part* Camera::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
 }
 }   // namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState
 
-// @f4 0x14083e170
+// @f4 0x14083e170  game/ai/camera/VATSCamera.cpp:188
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState {
 
 struct CameraData {
@@ -699,7 +699,7 @@ CameraData* CameraData::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flag
 }
 }   // namespace ns_VATSCamera_CameraData_scalar_deleting_dtor
 
-// @f4 0x142a6f680
+// @f4 0x142a6f680  bscore/bscoremath.h:47
 extern float DEG_1_VATSCamera;
 extern float DEG_15_VATSCamera;
 
@@ -709,7 +709,7 @@ void init_DEG_15_VATSCamera()
     DEG_15_VATSCamera = DEG_1_VATSCamera * 15.0f;
 }
 
-// @f4 0x142a6f6a0
+// @f4 0x142a6f6a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_VATSCamera;
 extern float DEG_1_VATSCamera;
 
@@ -718,7 +718,7 @@ void init_DEG_1_VATSCamera()
     DEG_1_VATSCamera = DEG_TO_RAD_VATSCamera;
 }
 
-// @f4 0x142a6f6c0
+// @f4 0x142a6f6c0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_VATSCamera;
 extern float fMaxAngleToConsiderForwardC_VATSCamera;
 
@@ -727,7 +727,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera()
     fMaxAngleToConsiderForwardC_VATSCamera = DEG_15_VATSCamera;
 }
 
-// @f4 0x142a6f6e0
+// @f4 0x142a6f6e0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_VATSCamera;
 extern float fSmallAngleS_VATSCamera;
 
@@ -736,7 +736,7 @@ void init_Movement_Constants_fSmallAngleS_VATSCamera()
     fSmallAngleS_VATSCamera = DEG_1_VATSCamera;
 }
 
-// @f4 0x142a6f700
+// @f4 0x142a6f700  bspathfinding/MovementDefines.h:208
 extern float DEG_1_VATSCamera;
 extern float fSmallAngleSpeedS_VATSCamera;
 

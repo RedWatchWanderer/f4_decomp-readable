@@ -13,7 +13,7 @@
 #include "types/BGSPropertySheet.h"
 #include "types/BGSSkinForm.h"
 
-// @f4 0x140138260
+// @f4 0x140138260  shared/formcomponents/BGSAttackDataForm.cpp:76
 class TESForm;
 
 

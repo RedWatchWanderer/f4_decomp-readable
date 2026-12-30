@@ -11,7 +11,7 @@
 #include "types/hkbVariableValueSet.h"
 #include "types/hkaMirroredSkeleton.h"
 
-// @f4 0x1418d1690
+// @f4 0x1418d1690  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:24
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
 {
   int64_t value1;
@@ -28,7 +28,7 @@ void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
   return;
 }
 
-// @f4 0x1418d16d0
+// @f4 0x1418d16d0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:41
 void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavior)
 {
   int64_t value1;
@@ -49,7 +49,7 @@ void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavio
   return;
 }
 
-// @f4 0x1418d1730
+// @f4 0x1418d1730  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:63
 namespace ns_hkbSyncVariableSetup_setCharacterSetup {
 struct hkbVariableValueSet;
 struct hkbVariableInfo;
@@ -111,7 +111,7 @@ void hkbSyncVariableSetup::setCharacterSetup(hkbCharacterSetup const& characterS
 }
 }   // namespace ns_hkbSyncVariableSetup_setCharacterSetup
 
-// @f4 0x1418d1750
+// @f4 0x1418d1750  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:72
 namespace ns_hkbVariableBindingSetUtils_copyVariablesToMembersInternal {
 class hkbBindable {
 public:
@@ -342,7 +342,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariablesToMembersInternal
 
-// @f4 0x1418d1b40
+// @f4 0x1418d1b40  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:366
 namespace ns_hkbVariableBindingSetUtils_computeMemberDataPtr {
 // src: PC_PDB_2019 0x1418d1b40
 // hkbVariableBindingSetUtils::computeMemberDataPtr
@@ -378,7 +378,7 @@ void* hkbVariableBindingSetUtils::computeMemberDataPtr(const hkbVariableBindingS
 }
 }   // namespace ns_hkbVariableBindingSetUtils_computeMemberDataPtr
 
-// @f4 0x1418d1b70
+// @f4 0x1418d1b70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 bool hkMath_clamp_bool_bool_bool(bool x, bool mi, bool ma)
 {
     if (x < mi)
@@ -386,7 +386,7 @@ bool hkMath_clamp_bool_bool_bool(bool x, bool mi, bool ma)
     return x > ma ? ma : x;
 }
 
-// @f4 0x1418d1ba0
+// @f4 0x1418d1ba0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 uint8_t hkMath_clamp_signed_char_signed_char_signed_char(int8_t first, int8_t second, int8_t third)
 {
     if (first < second)
@@ -394,7 +394,7 @@ uint8_t hkMath_clamp_signed_char_signed_char_signed_char(int8_t first, int8_t se
     return first > third ? third : first;
 }
 
-// @f4 0x1418d1bd0
+// @f4 0x1418d1bd0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 int hkMath_clamp_short_short_short(unsigned short apArg1, unsigned short apArg2, unsigned short apArg3)
 {
     if ((short)apArg1 < (short)apArg2)
@@ -404,7 +404,7 @@ int hkMath_clamp_short_short_short(unsigned short apArg1, unsigned short apArg2,
     return ((short)apArg1 > (short)apArg3 ? apArg3 : apArg1);
 }
 
-// @f4 0x1418d1bf0
+// @f4 0x1418d1bf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 int hkMath_clamp_int_int_int_hkbVariableBindingSetUtils(int apArg1, int apArg2, int apArg3)
 {
     if (apArg1 < apArg2)
@@ -414,13 +414,13 @@ int hkMath_clamp_int_int_int_hkbVariableBindingSetUtils(int apArg1, int apArg2, 
     return (apArg1 > apArg3 ? apArg3 : apArg1);
 }
 
-// @f4 0x1418d1c10
+// @f4 0x1418d1c10  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
 bool hkbVariableBindingSetUtils_checkIsFinite_signed_char()
 {
     return true;
 }
 
-// @f4 0x1418d1c20
+// @f4 0x1418d1c20  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
 namespace ns_hkbVariableBindingSetUtils_checkIsFinite_short {
 // src: PC_PDB_2019 (hkbVariableBindingSetUtils), 1 byte
 class hkbVariableBindingSetUtils {
@@ -437,7 +437,7 @@ private:
 template bool hkbVariableBindingSetUtils::checkIsFinite<short>(short value);
 }   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_short
 
-// @f4 0x1418d1c30
+// @f4 0x1418d1c30  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
 namespace ns_hkbVariableBindingSetUtils_checkIsFinite_int {
 // src: PC_PDB_2019 (hkbVariableBindingSetUtils), 1 byte
 class hkbVariableBindingSetUtils {
@@ -454,7 +454,7 @@ private:
 template bool hkbVariableBindingSetUtils::checkIsFinite<bool>(bool value);
 }   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_int
 
-// @f4 0x1418d1c40
+// @f4 0x1418d1c40  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:73
 namespace ns_hkbVariableBindingSetUtils_checkIsFinite_float {
 class hkbVariableBindingSetUtils  // src: PC_PDB_2019 0x1418d1c40
 {
@@ -470,13 +470,13 @@ bool hkbVariableBindingSetUtils::checkIsFinite<float>(float value)  // src: PC_P
 }
 }   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_float
 
-// @f4 0x1418d1c60
+// @f4 0x1418d1c60  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
 bool hkbVariableBindingSetUtils_checkIsFinite_bool()
 {
     return true;
 }
 
-// @f4 0x1418d1c70
+// @f4 0x1418d1c70  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:394
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_signed_char {
 struct hkBoolLite {
 	char m_bool;
@@ -561,7 +561,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<signed char>(hkbSy
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_signed_char
 
-// @f4 0x1418d1dc0
+// @f4 0x1418d1dc0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:394
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_short {
 class hkbVariableValue {
 public:
@@ -653,7 +653,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<short>(hkbSyncVari
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_short
 
-// @f4 0x1418d1f20
+// @f4 0x1418d1f20  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:394
 namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_int {
 class hkbVariableValue {
 public:
@@ -745,7 +745,7 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<int>(hkbSyncVariab
 }
 }   // namespace ns_hkbVariableBindingSetUtils_copyVariableToMemberInternal_int
 
-// @f4 0x1418d2460
+// @f4 0x1418d2460  Havok/behavior/behavior/variables/hkbVariableValue.inl:11
 namespace ns_hkbVariableValue_get_signed_char {
 // src: PC_PDB_2019 0x1418d2460  hkbVariableValue::get<short>
 struct hkbVariableValue
@@ -760,7 +760,7 @@ unsigned short hkbVariableValue::get() const
 }
 }   // namespace ns_hkbVariableValue_get_signed_char
 
-// @f4 0x1418d2470
+// @f4 0x1418d2470  Havok/behavior/behavior/variables/hkbVariableValue.inl:11
 namespace ns_hkbVariableValue_get_short {
 // src: PC_PDB_2019 0x1418d2470  hkbVariableValue::get<short>
 struct hkbVariableValue
@@ -775,18 +775,18 @@ unsigned short hkbVariableValue::get() const
 }
 }   // namespace ns_hkbVariableValue_get_short
 
-// @f4 0x1418d2480
+// @f4 0x1418d2480  Havok/behavior/behavior/variables/hkbVariableValue.inl:57
 namespace ns_hkbVariableValue_set_signed_char {
 class hkbVariableValue { public: int value; template<class T> void set(T input); };
 // src: PC_PDB_2019 0x1418d2480
 template<> void hkbVariableValue::set<short>(short input) { value = static_cast<signed char>(input); }
 }   // namespace ns_hkbVariableValue_set_signed_char
 
-// @f4 0x1418d2490
+// @f4 0x1418d2490  Havok/behavior/behavior/variables/hkbVariableValue.inl:57
 struct Obj { int f; void hkbVariableValue_set_short(short v); };
 void Obj::hkbVariableValue_set_short(short v) { f = v; }
 
-// @f4 0x1418d24a0
+// @f4 0x1418d24a0  Havok/behavior/behavior/variables/hkbVariableValueSet.inl:85
 namespace ns_hkbVariableValueSet_accessObject {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -808,7 +808,7 @@ hkRefVariant& hkbVariableValueSet::accessObject(int variableIndex)
 }
 }   // namespace ns_hkbVariableValueSet_accessObject
 
-// @f4 0x1418d24c0
+// @f4 0x1418d24c0  Havok/common/base/types/hkBaseTypes.h:806
 namespace ns_hkFlags_anyIsSet {
 // Havok flag word over an enum, stored in a storage type.
 template <class BITS, class STORAGE>
@@ -841,7 +841,7 @@ unsigned int hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signe
 }
 }   // namespace ns_hkFlags_anyIsSet
 
-// @f4 0x1418d24d0
+// @f4 0x1418d24d0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableBounds_begin {
 // src: PC_PDB_2019 0x1418d24d0  hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter
 struct hkbVariableBindingSetUtils
@@ -856,7 +856,7 @@ void* hkbVariableBindingSetUtils::getPtr() const
 }
 }   // namespace ns_hkArrayBase_hkbVariableBounds_begin
 
-// @f4 0x1418d24e0
+// @f4 0x1418d24e0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableInfo_begin {
 // src: PC_PDB_2019 0x1418d24e0  hkbVariableInfo* hkArrayBase<hkbVariableInfo>::begin()
 struct hkArrayBase_hkbVariableInfo_begin
@@ -871,7 +871,7 @@ void* hkArrayBase_hkbVariableInfo_begin::getPtr() const
 }
 }   // namespace ns_hkArrayBase_hkbVariableInfo_begin
 
-// @f4 0x1418d24f0
+// @f4 0x1418d24f0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed {
 // src: PC_PDB_2019 0x1418d24f0  static signed char hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<signed char,int>::convert(int* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed
@@ -886,7 +886,7 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed
 
-// @f4 0x1418d2500
+// @f4 0x1418d2500  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_short {
 // src: PC_PDB_2019 0x1418d2500  static signed char hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<signed char,short>::convert(short* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_short
@@ -901,7 +901,7 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_short
 
-// @f4 0x1418d2510
+// @f4 0x1418d2510  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_int {
 // src: PC_PDB_2019 0x1418d2510  static short hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<short,signed char>::convert(signed char* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_int
@@ -916,10 +916,10 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_int
 
-// @f4 0x1418d2520
+// @f4 0x1418d2520  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_signed_char_float(float* m) { return (signed char)*m; }
 
-// @f4 0x1418d2530
+// @f4 0x1418d2530  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_signed {
 // src: PC_PDB_2019 0x1418d2530  static short hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<short,int>::convert(int* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_signed
@@ -934,7 +934,7 @@ int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_s
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_signed
 
-// @f4 0x1418d2540
+// @f4 0x1418d2540  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short {
 // src: PC_PDB_2019 0x1418d2540  static short hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<short,short>::convert(short* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short
@@ -949,7 +949,7 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short
 
-// @f4 0x1418d2550
+// @f4 0x1418d2550  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_int {
 // src: PC_PDB_2019 0x1418d2550  static int hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<int,signed char>::convert(signed char* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_int
@@ -964,10 +964,10 @@ unsigned int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_conver
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_int
 
-// @f4 0x1418d2560
+// @f4 0x1418d2560  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_short_float(float* m) { return (signed char)*m; }
 
-// @f4 0x1418d2570
+// @f4 0x1418d2570  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_signed {
 // src: PC_PDB_2019 0x1418d2570  static int hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<int,short>::convert(short* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_signed
@@ -982,7 +982,7 @@ int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_sig
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_signed
 
-// @f4 0x1418d2580
+// @f4 0x1418d2580  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_short {
 // src: PC_PDB_2019 0x1418d2580  static int hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<int,short>::convert(short* member)
 struct hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_short
@@ -997,7 +997,7 @@ int hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_sho
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_short
 
-// @f4 0x1418d2590
+// @f4 0x1418d2590  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int {
 // src: PC_PDB_2019 (hkbVariableBindingSetUtils), 1 byte
 class hkbVariableBindingSetUtils {
@@ -1020,36 +1020,36 @@ typedef hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter<int, int> 
 int (*g_pfnConvertIntToInt)(int*) = &IntToIntConverter::convert;
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int
 
-// @f4 0x1418d25a0
+// @f4 0x1418d25a0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 signed char hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_int_float(float* m) { return (signed char)*m; }
 
-// @f4 0x1418d25b0
+// @f4 0x1418d25b0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_signed(const int8_t* value)
 {
     return (float)*value;
 }
 
-// @f4 0x1418d25c0
+// @f4 0x1418d25c0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_short(const int16_t* value)
 {
     return (float)*value;
 }
 
-// @f4 0x1418d25d0
+// @f4 0x1418d25d0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 // Converts the int the pointer refers to into the low lane of a float vector.
 __m128 hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float_int(const int* value)
 {
     return _mm_cvtepi32_ps(_mm_cvtsi32_si128(*value));
 }
 
-// @f4 0x1418d25e0
+// @f4 0x1418d25e0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:79
 // Returns the float stored at the start of the given object.
 float hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_float(const float* value)
 {
     return *value;
 }
 
-// @f4 0x1418d25f0
+// @f4 0x1418d25f0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:85
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_signed {
 struct Object;
 
@@ -1065,7 +1065,7 @@ bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_s
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_signed
 
-// @f4 0x1418d2600
+// @f4 0x1418d2600  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:85
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_short {
 struct Object;
 
@@ -1081,7 +1081,7 @@ bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_s
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_short
 
-// @f4 0x1418d2610
+// @f4 0x1418d2610  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:85
 namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_int {
 struct Object;
 
@@ -1097,7 +1097,7 @@ bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_i
 }
 }   // namespace ns_hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_int
 
-// @f4 0x1418d2630
+// @f4 0x1418d2630  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_copy_hkbSyncVariableSetup {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1147,7 +1147,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_copy(hkbSyncVariableSetup
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_copy_hkbSyncVariableSetup
 
-// @f4 0x1418d2680
+// @f4 0x1418d2680  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy {
 struct hkbVariableBounds
 {
@@ -1193,7 +1193,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hk
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy
 
-// @f4 0x1418d26d0
+// @f4 0x1418d26d0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1247,7 +1247,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy(hkbS
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy
 
-// @f4 0x1418d2720
+// @f4 0x1418d2720  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_float_copy {
 // src: PC_PDB_2019 0x1418d2720
 class hkbVariableValue
@@ -1317,7 +1317,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<VAR_TYPE, MEMBER_TYPE>::
 template void hkbVariableBindingSetUtils::VariableToMemberCopier<signed char, float>::copy(hkbSyncVariableSetup&, hkbVariableValue&, int, float*, bool);
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_float_copy
 
-// @f4 0x1418d27c0
+// @f4 0x1418d27c0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_signed_char_copy {
 // src: PC_PDB_2019 0x1418d27c0
 
@@ -1380,7 +1380,7 @@ template void VariableToMemberCopier<short, signed char>::copy(hkbSyncVariableSe
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_signed_char_copy
 
-// @f4 0x1418d2810
+// @f4 0x1418d2810  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 struct hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy_Entry {
     uint16_t value;
     uint16_t pad02;
@@ -1415,7 +1415,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVaria
     *value = (uint16_t)*out;
 }
 
-// @f4 0x1418d2860
+// @f4 0x1418d2860  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy {
 struct hkbVariableBounds
 {
@@ -1457,7 +1457,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(hkbSyncVar
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy
 
-// @f4 0x1418d28b0
+// @f4 0x1418d28b0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_float_copy {
 // src: PC_PDB_2019 0x1418d28b0
 class hkbVariableValue
@@ -1527,7 +1527,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<VAR_TYPE, MEMBER_TYPE>::
 template void hkbVariableBindingSetUtils::VariableToMemberCopier<short, float>::copy(hkbSyncVariableSetup&, hkbVariableValue&, int, float*, bool);
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_float_copy
 
-// @f4 0x1418d2950
+// @f4 0x1418d2950  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_signed_char_copy {
 struct hkbVariableInfo;
 struct hkbVariableValueSet;
@@ -1582,7 +1582,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<int, signed char>::copy(
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_signed_char_copy
 
-// @f4 0x1418d29a0
+// @f4 0x1418d29a0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_short_copy {
 class hkbVariableValue
 {
@@ -1661,7 +1661,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<int, short>::copy(
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_short_copy
 
-// @f4 0x1418d29f0
+// @f4 0x1418d29f0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1703,7 +1703,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy(hkbSyncVaria
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy
 
-// @f4 0x1418d2a40
+// @f4 0x1418d2a40  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_float_copy {
 struct hkbVariableInfo;
 struct hkbVariableValueSet;
@@ -1758,7 +1758,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<int, float>::copy(hkbSyn
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_float_copy
 
-// @f4 0x1418d2ad0
+// @f4 0x1418d2ad0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_signed_char_copy {
 struct hkbVariableValue {
 	int m_word;
@@ -1798,7 +1798,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<float, signed char>::cop
 }
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_signed_char_copy
 
-// @f4 0x1418d2b70
+// @f4 0x1418d2b70  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_short_copy {
 // src: PC_PDB_2019 0x1418d2b70
 namespace hkMath {
@@ -1891,7 +1891,7 @@ public:
 template class hkbVariableBindingSetUtils::VariableToMemberCopier<float, short>;
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_short_copy
 
-// @f4 0x1418d2c10
+// @f4 0x1418d2c10  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_int_copy {
 typedef float hkReal;
 typedef unsigned int hkUint32;
@@ -2015,7 +2015,7 @@ void hkbVariableBindingSetUtils::VariableToMemberCopier<VT, MT>::copy(hkbSyncVar
 template struct hkbVariableBindingSetUtils::VariableToMemberCopier<float, int>;
 }   // namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_int_copy
 
-// @f4 0x1418d2cb0
+// @f4 0x1418d2cb0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:15
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_float_float_copy {
 struct hkbVariableValue { int m_value; template<typename T> T get() const { union { int i; T t; } u; u.i = m_value; return u.t; } template<typename T> void set(T v) { union { int i; T t; } u; u.t = v; m_value = u.i; } };
 struct hkbVariableBounds { hkbVariableValue m_min, m_max; };

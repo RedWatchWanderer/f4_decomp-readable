@@ -5,7 +5,7 @@
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 
-// @f4 0x141c937e0
+// @f4 0x141c937e0  bsmain/XINISetting.cpp:93
 struct INISettingCollection
 {
     uint8_t objectState[0x110];
@@ -20,7 +20,7 @@ bool INISettingCollection::INISettingCollection_Open()
     return true;
 }
 
-// @f4 0x141c937f0
+// @f4 0x141c937f0  bsmain/XINISetting.cpp:103
 // Stand-in for INISettingCollection.
 struct SettingCollection {
     char pad000[0x110];
@@ -36,7 +36,7 @@ bool SettingCollection::INISettingCollection_Close()
     return true;
 }
 
-// @f4 0x141c93870
+// @f4 0x141c93870  bsmain/XINISetting.cpp:149
 struct Setting {
     void INISettingCollection_SubKey(char* prefix);
 

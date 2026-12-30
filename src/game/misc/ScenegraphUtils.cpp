@@ -20,7 +20,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
 
-// @f4 0x140d56250
+// @f4 0x140d56250  game/misc/ScenegraphUtils.cpp:109
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
 class hknpBody { public: char unk00[0x40]; unsigned int uiFlags; };
 struct hknpBodyId { unsigned int value; };
@@ -82,7 +82,7 @@ BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
 }
 }   // namespace ns_ScenegraphUtils_IsRigidBodyActive
 
-// @f4 0x140d562f0
+// @f4 0x140d562f0  game/misc/ScenegraphUtils.cpp:146
 namespace ns_ScenegraphUtils_ReparentChildrenByName {
 class NiNode;
 
@@ -194,7 +194,7 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
 }
 }   // namespace ns_ScenegraphUtils_ReparentChildrenByName
 
-// @f4 0x140d56410
+// @f4 0x140d56410  game/misc/ScenegraphUtils.cpp:233
 void NiTransform_MakeIdentity(char*);
 void ScenegraphUtils_AccumulateTransformToChildRec(char*, char*, char*);
 
@@ -209,7 +209,7 @@ void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apCh
     ScenegraphUtils_AccumulateTransformToChildRec(apParentObject, apChildObject, arTransf);
 }
 
-// @f4 0x140d56460
+// @f4 0x140d56460  game/misc/ScenegraphUtils.cpp:44
 namespace ns_FindbhkNiCollisionObject {
 // src: PC_PDB_2019 0x140d56460
 
@@ -256,7 +256,7 @@ bhkNPCollisionObject* FindbhkNiCollisionObject(NiAVObject* obj) {
 }
 }   // namespace ns_FindbhkNiCollisionObject
 
-// @f4 0x140d56530
+// @f4 0x140d56530  game/misc/ScenegraphUtils.cpp:209
 namespace ns_ScenegraphUtils_AccumulateTransformToChildRec {
 struct Row {
     float v[4];
@@ -333,7 +333,7 @@ bool ScenegraphUtils_AccumulateTransformToChildRec(Node* apParentObject, Node* a
 }
 }   // namespace ns_ScenegraphUtils_AccumulateTransformToChildRec
 
-// @f4 0x140d56620
+// @f4 0x140d56620  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor {
 class NiAVObject;
 class NiNode;
@@ -456,7 +456,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FindCollisionObjectFunctor
 
-// @f4 0x140d566e0
+// @f4 0x140d566e0  game/misc/ScenegraphUtils.cpp:37
 char* bhkNPCollisionObject_GetbhkNPCollisionObject(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).

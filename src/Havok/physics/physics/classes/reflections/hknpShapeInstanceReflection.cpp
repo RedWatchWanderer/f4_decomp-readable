@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "shared/hkRefObj.h"
 
-// @f4 0x141a5e740
+// @f4 0x141a5e740  Havok/physics/physics/classes/reflections/hknpShapeInstanceReflection.cpp:84
 extern unsigned char hknpShapeInstanceClass[];
 
 void* hknpShapeInstance_staticClass()
@@ -13,12 +13,12 @@ void* hknpShapeInstance_staticClass()
     return hknpShapeInstanceClass;
 }
 
-// @f4 0x141a5e750
+// @f4 0x141a5e750  Havok/physics/physics/classes/reflections/hknpShapeInstanceReflection.cpp:91
 void finishLoadedObjecthknpShapeInstance()
 {
 }
 
-// @f4 0x141a5e760
+// @f4 0x141a5e760  Havok/physics/physics/classes/reflections/hknpShapeInstanceReflection.cpp:97
 // src: PC_PDB_2019 0x141a5e760
 
 struct hkbClipTrigger {
@@ -33,7 +33,7 @@ void target(hkbClipTrigger* p) {
     p->m_pntr = nullptr;
 }
 
-// @f4 0x142ae7680
+// @f4 0x142ae7680  Havok/physics/physics/classes/reflections/hknpShapeInstanceReflection.cpp:81
 extern unsigned char hknpShapeInstance_Members[];
 extern unsigned char hknpShapeInstanceEnums[];
 extern unsigned char hknpShapeInstanceClass[];

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141090510
+// @f4 0x141090510  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatNewThreatEvent {
 struct Callback;
 struct CombatEventSource;
@@ -160,7 +160,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatNewThreatEvent
 
-// @f4 0x141090700
+// @f4 0x141090700  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatUnreachableTargetAddedEvent {
 struct Callback;
 struct CombatEventSource;

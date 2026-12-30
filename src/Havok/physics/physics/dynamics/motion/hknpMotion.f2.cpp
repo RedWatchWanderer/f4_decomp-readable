@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14174e900
+// @f4 0x14174e900  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:85
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotion_setFromMassProperties {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -85,7 +85,7 @@ void hknpMotion::setFromMassProperties(const hkMassProperties& mp, const hkTrans
 }   // namespace ns_hknpMotion_setFromMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14174f400
+// @f4 0x14174f400  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:157
 #pragma push_macro("hkSse_floatTwo")
 // Bind the reciprocal helper's SIMD constant to the original data symbol.
 #define hkSse_floatTwo hkMath_hkSse_floatTwo

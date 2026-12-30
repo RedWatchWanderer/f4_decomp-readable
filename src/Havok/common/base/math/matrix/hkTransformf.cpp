@@ -7,14 +7,14 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141507880
+// @f4 0x141507880  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 __m128i hkMath_quadFabs_hkTransformf(const __m128i& value)
 {
     __m128i result = _mm_slli_epi32(value, 1);
     return _mm_srli_epi32(result, 1);
 }
 
-// @f4 0x1415078a0
+// @f4 0x1415078a0  Havok/common/base/math/matrix/hkTransformf.cpp:357
 namespace ns_hkTransformf_isApproximatelyEqual {
 
 class hkTransformf
@@ -40,7 +40,7 @@ bool hkTransformf::isApproximatelyEqual(const hkTransformf& t, float zero) const
 }
 }   // namespace ns_hkTransformf_isApproximatelyEqual
 
-// @f4 0x141507920
+// @f4 0x141507920  Havok/common/base/math/matrix/hkTransformf.cpp:364
 struct Vec4
 {
     float x;
@@ -80,7 +80,7 @@ int hkTransformf_isApproximatelyEqualSimd(const Bounds* a, const Bounds* b, cons
     return mask == 7;
 }
 
-// @f4 0x141507a10
+// @f4 0x141507a10  Havok/common/base/math/matrix/hkTransformf.cpp:175
 namespace ns_hkTransformf_setMul {
 typedef __int64 hkLong;
 
@@ -143,7 +143,7 @@ void hkTransformf::setMul(const hkTransformf& aTb, const hkTransformf& bTc)
 }
 }   // namespace ns_hkTransformf_setMul
 
-// @f4 0x141507d90
+// @f4 0x141507d90  Havok/common/base/math/matrix/hkTransformf.cpp:54
 namespace ns_hkTransformf_get4x4ColumnMajor_double {
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -183,7 +183,7 @@ void hkTransformf::get4x4ColumnMajor(double* d) const
 }
 }   // namespace ns_hkTransformf_get4x4ColumnMajor_double
 
-// @f4 0x141507e80
+// @f4 0x141507e80  Havok/common/base/math/matrix/hkTransformf.cpp:130
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -204,7 +204,7 @@ void setTransformFromDoubleColumns(hkTransformf* __restrict transform, const dou
 }
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141507fe0
+// @f4 0x141507fe0  Havok/common/base/math/matrix/hkTransformf.cpp:347
 struct Transform
 {
     uint8_t unk00[0x30];
@@ -229,7 +229,7 @@ bool hkTransformf_isOk(void* object)
     return false;
 }
 
-// @f4 0x141508060
+// @f4 0x141508060  Havok/common/base/math/matrix/hkmatrix3util.inl:414
 template <typename T>
 class hkMatrix3UtilImpl;
 
@@ -260,7 +260,7 @@ void hkMatrix3UtilImpl<float>::_computeMulInverse(const hkMatrix3f& mtxA, const 
     mtxOut = ret;
 }
 
-// @f4 0x141508110
+// @f4 0x141508110  Havok/common/base/math/matrix/hktransformutil.inl:15
 namespace ns_hkTransformUtilImpl_float_computeMulInverse {
 template <typename FT>
 class hkTransformUtilImpl

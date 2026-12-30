@@ -14,7 +14,7 @@
 #include "types/ControlsRemappedEvent.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x141276800
+// @f4 0x141276800  game/interface/HelpMessageManager.cpp:82
 namespace ns_HelpMessageManager_AddHelpMessage {
 class BSFixedString {
 public:
@@ -136,7 +136,7 @@ void HelpMessageManager::AddHelpMessage(const BGSMessage *apMessage,
 }
 }   // namespace ns_HelpMessageManager_AddHelpMessage
 
-// @f4 0x141276f40
+// @f4 0x141276f40  game/interface/HelpMessageManager.cpp:334
 struct Item {
     char unk00[0x40];
 };
@@ -182,7 +182,7 @@ void HelpMessageManager_LoadGame(Task* self, Source* source)
     self->flag48 = 1;
 }
 
-// @f4 0x141277050
+// @f4 0x141277050  game/interface/HelpMessageManager.cpp:364
 namespace ns_HelpMessageManager_Revert {
 class BSFixedString {
 public:
@@ -250,7 +250,7 @@ void HelpMessageManager::HelpMessageManager_Revert()
 }
 }   // namespace ns_HelpMessageManager_Revert
 
-// @f4 0x141277190
+// @f4 0x141277190  game/interface/HelpMessageManager.cpp:256
 namespace ns_HelpMessageManager_PerformInputProcessing {
 // src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -340,7 +340,7 @@ void HelpMessageManager::PerformInputProcessing(InputEvent const* apQueueHead)
 }
 }   // namespace ns_HelpMessageManager_PerformInputProcessing
 
-// @f4 0x141277260
+// @f4 0x141277260  game/interface/HelpMessageManager.cpp:277
 namespace ns_HelpMessageManager_ShowHelpMessage {
 struct Data
 {
@@ -397,7 +397,7 @@ void HelpMessageManager::ShowHelpMessage(uint32_t auiIndex)
 }
 }   // namespace ns_HelpMessageManager_ShowHelpMessage
 
-// @f4 0x1412773a0
+// @f4 0x1412773a0  game/interface/HelpMessageManager.cpp:154
 namespace ns_HelpMessageManager_DeactivateMessageIndex {
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)
 template <class T>
@@ -458,7 +458,7 @@ void HelpMessageManager::DeactivateMessageIndex(unsigned int auiIndex)
 }
 }   // namespace ns_HelpMessageManager_DeactivateMessageIndex
 
-// @f4 0x141277560
+// @f4 0x141277560  game/interface/HelpMessageManager.cpp:32
 namespace ns_HelpMessageManager_Data_IsInContext {
 // Interned string handle; its constructor is the game's.
 class BSFixedString
@@ -595,7 +595,7 @@ bool HelpMessageManager::Data::IsInContext() const
 }
 }   // namespace ns_HelpMessageManager_Data_IsInContext
 
-// @f4 0x141277960
+// @f4 0x141277960  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_HelpMessageManager {
 class BSFixedString {
     const char* data;
@@ -632,7 +632,7 @@ void BSTArray<MessageData, BSTArrayHeapAllocator>::ConstructItems<const MessageD
 }
 }   // namespace ns_BSTArray_ConstructItems_HelpMessageManager
 
-// @f4 0x1412781b0
+// @f4 0x1412781b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);

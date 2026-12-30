@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
 
-// @f4 0x140f3be10
+// @f4 0x140f3be10  game/ai/movement/MovementPlannerAgentDirectControl.cpp:43
 namespace ns_MovementPlannerAgentDirectControl_dtor {
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementPlannerAgent_dtor(uint64_t);
@@ -54,7 +54,7 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_dtor
 
-// @f4 0x140f3be90
+// @f4 0x140f3be90  game/ai/movement/MovementPlannerAgentDirectControl.cpp:52
 namespace ns_MovementPlannerAgentDirectControl_RegisterWithController {
 struct MovementPlannerAgentDirectControl
 {
@@ -80,7 +80,7 @@ void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAge
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_RegisterWithController
 
-// @f4 0x140f3bec0
+// @f4 0x140f3bec0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:64
 namespace ns_MovementPlannerAgentDirectControl_UnregisterWithController {
 // src: reasoned layout from this function: the held object (slot 4 takes a key)
 class IMovementControllerRegisterInterface {
@@ -110,7 +110,7 @@ void MovementPlannerAgentDirectControl_UnregisterWithController(MovementPlannerA
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_UnregisterWithController
 
-// @f4 0x140f3bf00
+// @f4 0x140f3bf00  game/ai/movement/MovementPlannerAgentDirectControl.cpp:80
 namespace ns_MovementPlannerAgentDirectControl_GetAgentType {
 extern int S2_MovementPlannerAgentDirectControl;
 extern unsigned char typeString_MovementPlannerAgentDirectControl[];
@@ -130,7 +130,7 @@ void* MovementPlannerAgentDirectControl_GetAgentType()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetAgentType
 
-// @f4 0x140f3bf60
+// @f4 0x140f3bf60  game/ai/movement/MovementPlannerAgentDirectControl.cpp:88
 namespace ns_MovementPlannerAgentDirectControl_QClassAgentType {
 extern int S2_MovementPlannerAgentDirectControl;
 extern unsigned char typeString_MovementPlannerAgentDirectControl[];
@@ -150,19 +150,19 @@ void* MovementPlannerAgentDirectControl_QClassAgentType()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_QClassAgentType
 
-// @f4 0x140f3bfc0
+// @f4 0x140f3bfc0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:97
 uint8_t MovementPlannerAgentDirectControl_GetAgentSaveType()
 {
     return 0x88;
 }
 
-// @f4 0x140f3bfd0
+// @f4 0x140f3bfd0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:105
 unsigned char MovementPlannerAgentDirectControl_QClassAgentSaveType()
 {
     return 0x88;
 }
 
-// @f4 0x140f3c0e0
+// @f4 0x140f3c0e0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:130
 namespace ns_MovementPlannerAgentDirectControl_UpdateLargeDelta {
 class MovementPlannerAgentDirectControl;
 
@@ -172,7 +172,7 @@ void MovementPlannerAgentDirectControl_UpdateLargeDelta(MovementPlannerAgentDire
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_UpdateLargeDelta
 
-// @f4 0x140f3c0f0
+// @f4 0x140f3c0f0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:137
 namespace ns_MovementPlannerAgentDirectControl_GetTargetDirection {
 // Takes the read lock.  src: reasoned name
 extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -211,7 +211,7 @@ uint8_t* MovementPlannerAgentDirectControl::GetTargetDirection()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetTargetDirection
 
-// @f4 0x140f3c130
+// @f4 0x140f3c130  game/ai/movement/MovementPlannerAgentDirectControl.cpp:146
 namespace ns_MovementPlannerAgentDirectControl_GetTargetSpeed {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -249,7 +249,7 @@ float MovementPlannerAgentDirectControl::GetTargetSpeed()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetTargetSpeed
 
-// @f4 0x140f3c180
+// @f4 0x140f3c180  game/ai/movement/MovementPlannerAgentDirectControl.cpp:154
 namespace ns_MovementPlannerAgentDirectControl_SetTargetDirection {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *lock);
 
@@ -275,7 +275,7 @@ void SetLockedPoint(void *object, const NiPoint3 &arTargetDirection) {
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetDirection
 
-// @f4 0x140f3c1e0
+// @f4 0x140f3c1e0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:163
 namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
@@ -313,7 +313,7 @@ void MovementPlannerAgentDirectControl::SetTargetSpeed(float afTargetSpeedMult)
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed
 
-// @f4 0x140f3c230
+// @f4 0x140f3c230  game/ai/movement/MovementPlannerAgentDirectControl.cpp:172
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -382,7 +382,7 @@ void MovementPlannerAgentDirectControl::SetTargetAngle(const NiPoint3& arTargetA
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140f3c2c0
+// @f4 0x140f3c2c0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:180
 namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement {
 
 class BSAutoWriteLock
@@ -449,7 +449,7 @@ void MovementPlannerAgentDirectControl::ClearTargetMovement()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement
 
-// @f4 0x140f3c360
+// @f4 0x140f3c360  game/ai/movement/MovementPlannerAgentDirectControl.cpp:188
 namespace ns_MovementPlannerAgentDirectControl_QFaceTarget {
 // Takes the read lock.  src: reasoned name
 extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -487,7 +487,7 @@ uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(MovementPlannerAgentDirec
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_QFaceTarget
 
-// @f4 0x140f3c4c0
+// @f4 0x140f3c4c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentDirectControl {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -556,7 +556,7 @@ AutoRegisterCreator<MovementPlannerAgentDirectControl, BSTCreateFactoryManager<B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentDirectControl
 
-// @f4 0x140f3c510
+// @f4 0x140f3c510  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentDirectControl {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -608,7 +608,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentDirectControl, Movemen
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentDirectControl
 
-// @f4 0x140f3c560
+// @f4 0x140f3c560  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
@@ -933,7 +933,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentDirectControl* object, unsign
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_scalar_deleting_dtor
 
-// @f4 0x140f3c940
+// @f4 0x140f3c940  bssystem/bstcreatefactory.h:110
 class MemoryManager;
 class MovementPlannerAgentDirectControl;
 class MovementAgent;
@@ -970,7 +970,7 @@ MovementPlannerAgentDirectControl* BSTDerivedCreator<MovementPlannerAgentDirectC
     return nullptr;
 }
 
-// @f4 0x140f3c990
+// @f4 0x140f3c990  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -996,7 +996,7 @@ void Destroy(BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentDirectControl
 
-// @f4 0x140f3c9b0
+// @f4 0x140f3c9b0  bspathfinding/movementtypes.h:172
 namespace ns_MovementVector_SetEulerAnglesAndSpeed {
 struct NiPoint3;
 struct MovementVector;
@@ -1028,7 +1028,7 @@ void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed
 
-// @f4 0x142aaf6c0
+// @f4 0x142aaf6c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerAgentDirectControl {
 extern float DEG_1_MovementPlannerAgentDirectControl;
 extern float real_41700000;
@@ -1040,7 +1040,7 @@ void init_DEG_15_MovementPlannerAgentDirectControl()
 }
 }   // namespace ns_init_DEG_15_MovementPlannerAgentDirectControl
 
-// @f4 0x142aaf6e0
+// @f4 0x142aaf6e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPlannerAgentDirectControl {
 extern float DEG_TO_RAD_MovementPlannerAgentDirectControl;
 extern float DEG_1_MovementPlannerAgentDirectControl;
@@ -1051,7 +1051,7 @@ void init_DEG_1_MovementPlannerAgentDirectControl()
 }
 }   // namespace ns_init_DEG_1_MovementPlannerAgentDirectControl
 
-// @f4 0x142aaf820
+// @f4 0x142aaf820  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentDirectControl {
 extern float DEG_15_MovementPlannerAgentDirectControl;
 extern float fMaxAngleToConsiderForwardC_MovementPlannerAgentDirectControl;
@@ -1062,7 +1062,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentDir
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentDirectControl
 
-// @f4 0x142aaf840
+// @f4 0x142aaf840  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementPlannerAgentDirectControl;
 extern float fSmallAngleS_MovementPlannerAgentDirectControl;
 
@@ -1071,7 +1071,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerAgentDirectControl()
     fSmallAngleS_MovementPlannerAgentDirectControl = DEG_1_MovementPlannerAgentDirectControl;
 }
 
-// @f4 0x142aaf860
+// @f4 0x142aaf860  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl {
 extern float DEG_1_MovementPlannerAgentDirectControl;
 extern float fSmallAngleSpeedS_MovementPlannerAgentDirectControl;

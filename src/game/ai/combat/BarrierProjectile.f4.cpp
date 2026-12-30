@@ -15,7 +15,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ActiveEffect.h"
 
-// @f4 0x140fa2f20
+// @f4 0x140fa2f20  game/ai/combat/BarrierProjectile.cpp:69
 namespace ns_BarrierProjectile_dtor {
 
 
@@ -84,7 +84,7 @@ BarrierProjectile::~BarrierProjectile()
 }
 }   // namespace ns_BarrierProjectile_dtor
 
-// @f4 0x140fa3560
+// @f4 0x140fa3560  game/ai/combat/BarrierProjectile.cpp:367
 namespace ns_BarrierProjectile_OnLeaveBarrier {
 class EffectSetting {
 public:
@@ -359,7 +359,7 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
 }
 }   // namespace ns_BarrierProjectile_OnLeaveBarrier
 
-// @f4 0x140fa3b30
+// @f4 0x140fa3b30  gamebryo/corelibs/nimain/NiExtraData.h:166
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

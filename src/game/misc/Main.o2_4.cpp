@@ -22,7 +22,7 @@
 #include "types/NiCamera.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x140d3ab00
+// @f4 0x140d3ab00  game/misc/Main.cpp:5483
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

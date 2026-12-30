@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141d88d10
+// @f4 0x141d88d10  bshavok/bhkCollisionFilter.cpp:118
 // Private types: not yet in the shared headers.
 class BSFixedString {
 public:

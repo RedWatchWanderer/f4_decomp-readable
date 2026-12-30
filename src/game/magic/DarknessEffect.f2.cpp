@@ -1,7 +1,7 @@
 // Functions of game/magic/DarknessEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140c5a150
+// @f4 0x140c5a150  game/magic/DarknessEffect.cpp:43
 class MagicTarget;
 class NiAVObject;
 

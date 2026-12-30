@@ -12,7 +12,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiBoolData.h"
 
-// @f4 0x141c5d050
+// @f4 0x141c5d050  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:879
 namespace ns_NiPSysEmitterCtlr_CopyMembers {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -108,7 +108,7 @@ void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* pkDest, void* kClon
 }
 }   // namespace ns_NiPSysEmitterCtlr_CopyMembers
 
-// @f4 0x141c5d120
+// @f4 0x141c5d120  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:927
 namespace ns_NiPSysEmitterCtlr_LinkObject {
 class NiObject {
 public:
@@ -212,7 +212,7 @@ void NiPSysEmitterCtlr::LinkObject(NiStream &kStream)
 }
 }   // namespace ns_NiPSysEmitterCtlr_LinkObject
 
-// @f4 0x141c5d540
+// @f4 0x141c5d540  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:66
 namespace ns_NiPSysEmitterCtlr_Update {
 
 // src: Gamebryo 2.6 NiMain/NiRTTI.h (NiRTTI, NiObject::IsKindOf)
@@ -925,14 +925,14 @@ void NiPSysEmitterCtlr::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiPSysEmitterCtlr_Update
 
-// @f4 0x141c5eb60
+// @f4 0x141c5eb60  gamebryo/corelibs/nimain/win32/NiMath.inl:75
 // src: PC_PDB_2019 0x141c5eb60
 float NiFloor(float value)
 {
     return floorf(value);
 }
 
-// @f4 0x142af2500
+// @f4 0x142af2500  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr;
@@ -948,7 +948,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr()
     ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterCtlr = result;
 }
 
-// @f4 0x142af2520
+// @f4 0x142af2520  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

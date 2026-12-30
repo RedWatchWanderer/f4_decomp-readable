@@ -5,7 +5,7 @@
 #include "hknpSolverInfo.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
-// @f4 0x141787460
+// @f4 0x141787460  Havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpSignedDistanceFieldCollisionDetector.cpp:483
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

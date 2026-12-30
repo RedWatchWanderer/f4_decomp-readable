@@ -10,7 +10,7 @@
 #include "shared/VirtualObject.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c47c80
+// @f4 0x141c47c80  gamebryo/corelibs/nianimation/BSAnimNote.cpp:66
 namespace ns_BSAnimNote_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -68,7 +68,7 @@ void LoadBinary(BSAnimNote* object, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNote_LoadBinary
 
-// @f4 0x141c47cf0
+// @f4 0x141c47cf0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:78
 void NiObject_LinkObject();
 
 void BSAnimNote_LinkObject(void)
@@ -77,7 +77,7 @@ void BSAnimNote_LinkObject(void)
     return;
 }
 
-// @f4 0x141c47d00
+// @f4 0x141c47d00  gamebryo/corelibs/nianimation/BSAnimNote.cpp:90
 unsigned char NiObject_RegisterStreamables();
 
 bool BSAnimNote_RegisterStreamables()
@@ -86,7 +86,7 @@ bool BSAnimNote_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c47d20
+// @f4 0x141c47d20  gamebryo/corelibs/nianimation/BSAnimNote.cpp:104
 namespace ns_BSAnimNote_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -144,7 +144,7 @@ void SaveBinary(BSAnimNote* object, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNote_SaveBinary
 
-// @f4 0x141c47de0
+// @f4 0x141c47de0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:40
 class BSAnimNote;
 
 BSAnimNote* BSAnimNote_CreateClone(BSAnimNote* self)
@@ -152,7 +152,7 @@ BSAnimNote* BSAnimNote_CreateClone(BSAnimNote* self)
     return self;
 }
 
-// @f4 0x141c47df0
+// @f4 0x141c47df0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:50
 namespace ns_BSAnimNote_CopyMembers {
 struct BSAnimNote;
 struct Arg1;
@@ -183,7 +183,7 @@ void BSAnimNote::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSAnimNote_CopyMembers
 
-// @f4 0x141c47e30
+// @f4 0x141c47e30  gamebryo/corelibs/nianimation/BSAnimNote.cpp:30
 namespace ns_BSAnimNote_dtor {
 struct BSAnimNote {
     void* m_vt;
@@ -194,7 +194,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void BSAnimNote_dtor(BSAnimNote* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_BSAnimNote_dtor
 
-// @f4 0x141c47e50
+// @f4 0x141c47e50  gamebryo/corelibs/nianimation/BSAnimNote.cpp:155
 namespace ns_BSAnimNote_ParseTextKey {
 // BSAnimNote is not in the shared headers yet; only the fields this
 // function touches are declared here.
@@ -221,7 +221,7 @@ bool BSAnimNote::ParseTextKey(uint32_t* apTextKey)
 }
 }   // namespace ns_BSAnimNote_ParseTextKey
 
-// @f4 0x141c47e60
+// @f4 0x141c47e60  gamebryo/corelibs/nianimation/BSAnimNote.cpp:219
 namespace ns_BSAnimNotes_LoadBinary {
 class Stream;
 
@@ -287,7 +287,7 @@ void BSAnimNotes_LoadBinary(BSAnimNotes* self, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNotes_LoadBinary
 
-// @f4 0x141c47f30
+// @f4 0x141c47f30  gamebryo/corelibs/nianimation/BSAnimNote.cpp:238
 namespace ns_BSAnimNotes_LinkObject {
 class NiStream;
 
@@ -325,7 +325,7 @@ void LinkObject(BSAnimNotes* notes, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNotes_LinkObject
 
-// @f4 0x141c47fb0
+// @f4 0x141c47fb0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:258
 namespace ns_BSAnimNotes_RegisterStreamables {
 class NiStream;
 
@@ -390,7 +390,7 @@ bool RegisterStreamables(BSAnimNotes* notes, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNotes_RegisterStreamables
 
-// @f4 0x141c48030
+// @f4 0x141c48030  gamebryo/corelibs/nianimation/BSAnimNote.cpp:276
 namespace ns_BSAnimNotes_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -473,7 +473,7 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 }
 }   // namespace ns_BSAnimNotes_SaveBinary
 
-// @f4 0x141c480c0
+// @f4 0x141c480c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:292
 void NiObject_IsEqual();
 
 void BSAnimNotes_IsEqual(void)
@@ -482,7 +482,7 @@ void BSAnimNotes_IsEqual(void)
     return;
 }
 
-// @f4 0x141c480d0
+// @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
 namespace ns_BSAnimNotes_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -539,7 +539,7 @@ NiObject* BSAnimNotes::CreateObject()
 }
 }   // namespace ns_BSAnimNotes_CreateObject
 
-// @f4 0x141c48190
+// @f4 0x141c48190  gamebryo/corelibs/nianimation/BSAnimNote.cpp:196
 class BSAnimNotes;
 
 BSAnimNotes* BSAnimNotes_CreateClone(BSAnimNotes* self)
@@ -547,7 +547,7 @@ BSAnimNotes* BSAnimNotes_CreateClone(BSAnimNotes* self)
     return self;
 }
 
-// @f4 0x141c481a0
+// @f4 0x141c481a0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:206
 namespace ns_BSAnimNotes_CopyMembers {
 class NiCloningProcess;
 class BSAnimNote;
@@ -575,7 +575,7 @@ void BSAnimNotes::CopyMembers(BSAnimNotes* pDest, NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSAnimNotes_CopyMembers
 
-// @f4 0x141c481b0
+// @f4 0x141c481b0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:173
 namespace ns_BSAnimNotes_ctor {
 struct BSAnimNotes
 {
@@ -597,7 +597,7 @@ BSAnimNotes* BSAnimNotes_ctor(BSAnimNotes* apThis)
 }
 }   // namespace ns_BSAnimNotes_ctor
 
-// @f4 0x141c481f0
+// @f4 0x141c481f0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:179
 namespace ns_BSAnimNotes_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -646,7 +646,7 @@ BSAnimNotes::~BSAnimNotes() throw()
 }
 }   // namespace ns_BSAnimNotes_dtor
 
-// @f4 0x141c482c0
+// @f4 0x141c482c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSAnimNotes_CreateObject();
 
@@ -656,7 +656,7 @@ void CreateNS_BSAnimNotes_Create(void)
     return;
 }
 
-// @f4 0x141c482d0
+// @f4 0x141c482d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType {
 struct NiBinaryStream
 {
@@ -675,7 +675,7 @@ void NiBinaryStreamLoad_BSAnimNote_AnimNoteType(NiBinaryStream* is, uint64_t apV
 }
 }   // namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType
 
-// @f4 0x141c482f0
+// @f4 0x141c482f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
 
@@ -724,7 +724,7 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& stream, uint32_t
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x141c48320
+// @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
 struct NiBinaryStream
 {
@@ -745,7 +745,7 @@ void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
 
-// @f4 0x141c48350
+// @f4 0x141c48350  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_BSAnimNote_AnimNoteType {
 struct NiStream
 {
@@ -782,7 +782,7 @@ void* BSAnimNotes_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c483e0
+// @f4 0x141c483e0  gamebryo/corelibs/nianimation/BSAnimNote.h:84
 namespace ns_BSAnimNotes_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSAnimNotes_ms_RTTI;
@@ -799,7 +799,7 @@ const NiRTTI* BSAnimNotes::GetRTTI() const
 }
 }   // namespace ns_BSAnimNotes_GetRTTI
 
-// @f4 0x142af1d50
+// @f4 0x142af1d50  gamebryo/corelibs/nianimation/BSAnimNote.cpp:28
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSAnimNote_ms_RTTI;
@@ -812,7 +812,7 @@ void init_BSAnimNote_ms_RTTI()
     NiRTTI_ctor(&BSAnimNote_ms_RTTI, "BSAnimNote", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142af1d70
+// @f4 0x142af1d70  gamebryo/corelibs/nianimation/BSAnimNote.cpp:163
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSAnimNotes_ms_RTTI;

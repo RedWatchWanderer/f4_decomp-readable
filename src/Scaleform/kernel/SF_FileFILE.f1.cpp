@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/SF_FileFILE in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14241c330
+// @f4 0x14241c330  Scaleform/kernel/SF_FileFILE.cpp:498
 namespace ns_Scaleform_FILEFile_CopyFromStream {
 
 
@@ -63,7 +63,7 @@ int Scaleform::FILEFile::CopyFromStream(Scaleform::File* pstream, int byteSize)
 }
 }   // namespace ns_Scaleform_FILEFile_CopyFromStream
 
-// @f4 0x14241c540
+// @f4 0x14241c540  Scaleform/kernel/SF_FileFILE.cpp:622
 namespace ns_Scaleform_SysFile_GetFileStat {
 // src: PC_PDB_2019 0x14241c540
 //

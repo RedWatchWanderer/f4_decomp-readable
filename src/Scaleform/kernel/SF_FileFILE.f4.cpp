@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdio.h>
 
-// @f4 0x14241bf70
+// @f4 0x14241bf70  Scaleform/kernel/SF_FileFILE.cpp:193
 namespace ns_Scaleform_FILEFile_ctor_String {
 struct _iobuf;
 
@@ -70,7 +70,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_FILEFile_ctor_String
 
-// @f4 0x14241c060
+// @f4 0x14241c060  Scaleform/kernel/SF_FileFILE.cpp:201
 namespace ns_Scaleform_FILEFile_ctor_char {
 extern "C" const void* const Scaleform_RefCountImplCore_vftable[];
 extern "C" const void* const Scaleform_FILEFile_vftable[];

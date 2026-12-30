@@ -29,7 +29,7 @@
 #include "types/NiNode.h"
 #include "types/TESWaterForm.h"
 
-// @f4 0x140fa2db0
+// @f4 0x140fa2db0  game/ai/combat/BarrierProjectile.cpp:53
 namespace ns_BarrierProjectile_ctor {
 // src: PC_PDB_2019 0x140fa2db0
 // BarrierProjectile::BarrierProjectile() (Game/AI/Combat/BarrierProjectile.cpp): builds the projectile, clears
@@ -123,7 +123,7 @@ BarrierProjectile::BarrierProjectile() : fWidth(0.0f)
 }
 }   // namespace ns_BarrierProjectile_ctor
 
-// @f4 0x140fa2e60
+// @f4 0x140fa2e60  game/ai/combat/BarrierProjectile.cpp:60
 namespace ns_BarrierProjectile_ctor_ProjectileLaunchData {
 extern void* BarrierProjectile_vftable_TESForm[];    // ??_7BarrierProjectile@@6B@
 extern void* BarrierProjectile_vftable_BSHandleRefObject[]; // the vtables of the secondary bases
@@ -187,7 +187,7 @@ BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* arLaunchData,
 }
 }   // namespace ns_BarrierProjectile_ctor_ProjectileLaunchData
 
-// @f4 0x140fa3310
+// @f4 0x140fa3310  game/ai/combat/BarrierProjectile.cpp:212
 namespace ns_BarrierProjectile_InitHavok {
 
 
@@ -450,7 +450,7 @@ void BarrierProjectile::InitHavok()
 }
 }   // namespace ns_BarrierProjectile_InitHavok
 
-// @f4 0x140fa33c0
+// @f4 0x140fa33c0  game/ai/combat/BarrierProjectile.cpp:290
 namespace ns_BarrierProjectile_ProcessImpacts {
 // Processes the barrier's impacts through the projectile's version, then Projectile_RemoveImpacts, and clears bit 0x400000 of
 // the flags; returns the projectile's result.
@@ -487,7 +487,7 @@ bool BarrierProjectile::ProcessImpacts()
 }
 }   // namespace ns_BarrierProjectile_ProcessImpacts
 
-// @f4 0x140fa3400
+// @f4 0x140fa3400  game/ai/combat/BarrierProjectile.cpp:96
 namespace ns_BarrierProjectile_UpdateImpl {
 // Updates a barrier projectile: once its age reaches the lifetime its base projectile form gives, it is killed.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -548,7 +548,7 @@ void BarrierProjectile::BarrierProjectile_UpdateImpl(float delta)
 }
 }   // namespace ns_BarrierProjectile_UpdateImpl
 
-// @f4 0x140fa3430
+// @f4 0x140fa3430  game/ai/combat/BarrierProjectile.cpp:104
 namespace ns_BarrierProjectile_SaveGame {
 // Growable byte buffer used when saving.
 struct BGSSaveFormBuffer
@@ -584,7 +584,7 @@ void BarrierProjectile::BarrierProjectile_SaveGame(BGSSaveFormBuffer* apSaveGame
 }
 }   // namespace ns_BarrierProjectile_SaveGame
 
-// @f4 0x140fa3490
+// @f4 0x140fa3490  game/ai/combat/BarrierProjectile.cpp:113
 namespace ns_BarrierProjectile_LoadGame {
 // Loads a barrier projectile from a save: the projectile's own state, then its width.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -622,7 +622,7 @@ void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* apLoadGame
 }
 }   // namespace ns_BarrierProjectile_LoadGame
 
-// @f4 0x140fa34d0
+// @f4 0x140fa34d0  game/ai/combat/BarrierProjectile.cpp:122
 void Projectile_InitLoadGame();
 
 void BarrierProjectile_InitLoadGame(void)
@@ -631,7 +631,7 @@ void BarrierProjectile_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140fa34e0
+// @f4 0x140fa34e0  game/ai/combat/BarrierProjectile.cpp:129
 void Projectile_FinishLoadGame();
 
 void BarrierProjectile_FinishLoadGame(void)
@@ -640,7 +640,7 @@ void BarrierProjectile_FinishLoadGame(void)
     return;
 }
 
-// @f4 0x140fa34f0
+// @f4 0x140fa34f0  game/ai/combat/BarrierProjectile.cpp:136
 namespace ns_BarrierProjectile_Revert {
 // Reverts a barrier projectile: the projectile's own revert, then its width goes back to zero.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -673,7 +673,7 @@ void BarrierProjectile::BarrierProjectile_Revert(BGSLoadFormBuffer* apLoadGameBu
 }
 }   // namespace ns_BarrierProjectile_Revert
 
-// @f4 0x140fa36a0
+// @f4 0x140fa36a0  game/ai/combat/BarrierProjectile.cpp:88
 namespace ns_BarrierProjectile_GetKillOnCollision {
 class BarrierProjectile;
 
@@ -683,7 +683,7 @@ bool BarrierProjectile_GetKillOnCollision(const BarrierProjectile*)
 }
 }   // namespace ns_BarrierProjectile_GetKillOnCollision
 
-// @f4 0x140fa36b0
+// @f4 0x140fa36b0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BarrierProjectile_lambda_bf1ddc14_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -691,7 +691,7 @@ unsigned int* BarrierProjectile_lambda_bf1ddc14_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x140fa36c0
+// @f4 0x140fa36c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarrierProjectile_lambda_bf1ddc14_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -704,7 +704,7 @@ bool BarrierProjectile_lambda_bf1ddc14_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BarrierProjectile_lambda_bf1ddc14_operator_call
 
-// @f4 0x140fa3740
+// @f4 0x140fa3740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarrierProjectile_lambda_2d5b3189_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -717,7 +717,7 @@ bool BarrierProjectile_lambda_2d5b3189_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BarrierProjectile_lambda_2d5b3189_operator_call
 
-// @f4 0x140fa37c0
+// @f4 0x140fa37c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarrierProjectile_lambda_e274d757_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -730,7 +730,7 @@ bool BarrierProjectile_lambda_e274d757_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BarrierProjectile_lambda_e274d757_operator_call
 
-// @f4 0x140fa3850
+// @f4 0x140fa3850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_7dc08893_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -750,7 +750,7 @@ bool BarrierProjectile_lambda_7dc08893_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BarrierProjectile_lambda_7dc08893_operator_call
 
-// @f4 0x140fa38a0
+// @f4 0x140fa38a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_7dc08893_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -770,7 +770,7 @@ bool BarrierProjectile_lambda_7dc08893_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BarrierProjectile_lambda_7dc08893_helper_func_cdecl
 
-// @f4 0x140fa3920
+// @f4 0x140fa3920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_5fdb248f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -783,7 +783,7 @@ bool BarrierProjectile_lambda_5fdb248f_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BarrierProjectile_lambda_5fdb248f_operator_call
 
-// @f4 0x140fa3940
+// @f4 0x140fa3940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_5fdb248f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -795,7 +795,7 @@ bool BarrierProjectile_lambda_5fdb248f_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BarrierProjectile_lambda_5fdb248f_helper_func_cdecl
 
-// @f4 0x140fa39b0
+// @f4 0x140fa39b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_044d2bae_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -815,7 +815,7 @@ bool BarrierProjectile_lambda_044d2bae_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BarrierProjectile_lambda_044d2bae_operator_call
 
-// @f4 0x140fa3a00
+// @f4 0x140fa3a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarrierProjectile_lambda_044d2bae_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -835,7 +835,7 @@ bool BarrierProjectile_lambda_044d2bae_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BarrierProjectile_lambda_044d2bae_helper_func_cdecl
 
-// @f4 0x140fa3a60
+// @f4 0x140fa3a60  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BarrierProjectile_lambda_5aabf553_operator_call {
 class MemoryManager;
 class BSXFlags;
@@ -863,7 +863,7 @@ BSXFlags* BarrierProjectile_lambda_5aabf553_operator_call()
 }
 }   // namespace ns_BarrierProjectile_lambda_5aabf553_operator_call
 
-// @f4 0x140fa3ac0
+// @f4 0x140fa3ac0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BarrierProjectile_lambda_5aabf553_helper_func_cdecl {
 class MemoryManager;
 class BSXFlags;
@@ -891,7 +891,7 @@ BSXFlags* BarrierProjectile_lambda_5aabf553_helper_func_cdecl()
 }
 }   // namespace ns_BarrierProjectile_lambda_5aabf553_helper_func_cdecl
 
-// @f4 0x140fa3bf0
+// @f4 0x140fa3bf0  gamebryo/corelibs/nimain/NiObjectNET.h:107
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_5aabf553 {
 struct SubMap_140fa3bf0 {
     uint64_t unk00[3];
@@ -961,7 +961,7 @@ void Handler_140fa3bf0::Dispatch(void* arKey, void* arFunc) {
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_5aabf553
 
-// @f4 0x140fa3d30
+// @f4 0x140fa3d30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -975,7 +975,7 @@ Obj* BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140fa3d50
+// @f4 0x140fa3d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -1075,7 +1075,7 @@ void* Projectile_ImpactData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Projectile_ImpactData_scalar_deleting_dtor
 
-// @f4 0x140fa3eb0
+// @f4 0x140fa3eb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_Clear {
 struct BarrierProjectile_CollisionData;  // BarrierProjectile::CollisionData
 
@@ -1096,7 +1096,7 @@ void BarrierProjectile_CollisionDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140fa3ee0
+// @f4 0x140fa3ee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear {
 extern "C" void Projectile_ImpactData_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -1140,7 +1140,7 @@ void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool a
 }
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140fa3f60
+// @f4 0x140fa3f60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_DestructItems {
 // Projectile::ImpactData (96 bytes)
 struct Projectile_ImpactData {
@@ -1166,7 +1166,7 @@ void Projectile_ImpactDataArray::DestructItems(uint32_t aiStartIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140fa3fa0
+// @f4 0x140fa3fa0  game/ai/combat/Projectile.h:762
 namespace ns_Projectile_Handle3DLoaded {
 class BarrierProjectile;
 
@@ -1176,7 +1176,7 @@ void Projectile_Handle3DLoaded(BarrierProjectile* object)
 }
 }   // namespace ns_Projectile_Handle3DLoaded
 
-// @f4 0x140fa3fb0
+// @f4 0x140fa3fb0  game/ai/combat/BarrierProjectile.cpp:82
 namespace ns_BarrierProjectile_IsBarrierProjectile {
 class BarrierProjectile;
 
@@ -1186,7 +1186,7 @@ bool BarrierProjectile_IsBarrierProjectile(const BarrierProjectile*)
 }
 }   // namespace ns_BarrierProjectile_IsBarrierProjectile
 
-// @f4 0x140fa3fc0
+// @f4 0x140fa3fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems {
 struct BarrierProjectile_CollisionData;  // BarrierProjectile::CollisionData
 
@@ -1202,7 +1202,7 @@ void BarrierProjectile_CollisionDataArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140fa4000
+// @f4 0x140fa4000  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1217,7 +1217,7 @@ void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32
     array->elements.size -= count;
 }
 
-// @f4 0x140fa4060
+// @f4 0x140fa4060  game/ai/combat/Projectile.h:640
 namespace ns_Projectile_RemoveImpacts {
 void Projectile_ImpactData_dtor(uint64_t);
 
@@ -1260,7 +1260,7 @@ void Projectile_RemoveImpacts(int64_t self)
 }
 }   // namespace ns_Projectile_RemoveImpacts
 
-// @f4 0x142ab4750
+// @f4 0x142ab4750  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile();
@@ -1280,7 +1280,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barrie
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarrierProjectile
 
-// @f4 0x142ab4780
+// @f4 0x142ab4780  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1289,7 +1289,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab4790
+// @f4 0x142ab4790  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile();
 
@@ -1298,7 +1298,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjec
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile);
 }
 
-// @f4 0x142ab47a0
+// @f4 0x142ab47a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile();
@@ -1309,7 +1309,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Barrier
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile
 
-// @f4 0x142ab47b0
+// @f4 0x142ab47b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProjectile();
@@ -1320,7 +1320,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProject
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProjectile
 
-// @f4 0x142ab47c0
+// @f4 0x142ab47c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectile();
@@ -1331,7 +1331,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectil
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectile
 
-// @f4 0x142ab47d0
+// @f4 0x142ab47d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile();
@@ -1342,7 +1342,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile
 
-// @f4 0x142ab47e0
+// @f4 0x142ab47e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BarrierProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1351,7 +1351,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BarrierProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BarrierProjectile, 0);
 }
 
-// @f4 0x142ab47f0
+// @f4 0x142ab47f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BarrierProjectile {
 extern float fHk2BSScaleSC_BarrierProjectile;
 extern float fBS2HkScaleSC_BarrierProjectile;
@@ -1363,7 +1363,7 @@ void init_bhkConvert_fBS2HkScaleSC_BarrierProjectile()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BarrierProjectile
 
-// @f4 0x142ab4810
+// @f4 0x142ab4810  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BarrierProjectile {
 extern float fBS2HkScaleSC_BarrierProjectile;
 extern float vBS2HkScaleSC_BarrierProjectile;
@@ -1379,7 +1379,7 @@ void init_bhkConvert_vBS2HkScaleSC_BarrierProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BarrierProjectile
 
-// @f4 0x142ab4840
+// @f4 0x142ab4840  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BarrierProjectile;
 extern float vHk2BSScaleSC_BarrierProjectile;
 extern float vHk2BSScaleSC_m128_f32_1_BarrierProjectile;

@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f621d0
+// @f4 0x141f621d0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.cpp:36
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_BSBoneSwitchGeneratorBoneData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

@@ -9,7 +9,7 @@
 #include "shared/BSTArrayConstIterator.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AnimationStanceData[64];
 
-// @f4 0x1416b1940
+// @f4 0x1416b1940  bsanimation/AnimationStanceData.cpp:129
 #pragma push_macro("HK_MASKTOCMP_F")
 // Source: the game's disassembly and the PDB's class layouts for AnimationStanceNodeLocationData<AnimationBoneTransform>, AnimationBoneTransform, AnimationBoneTransformData and NiQuaternion; shared headers hkPlanarPrelude.h, BSTArray.h, BSTAlignedHeapArrayAllocator_16.h, BSFixedString.h, NiPoint3.h
 // The mask table at 0x142dc0960 is this object file's own copy (the code loads its X, Y and Z rows).

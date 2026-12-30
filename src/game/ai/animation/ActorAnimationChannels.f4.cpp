@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x140f631e0
+// @f4 0x140f631e0  game/ai/animation/ActorAnimationChannels.cpp:345
 // A reference-counted object deleted through its virtual destructor.
 class TBO_InstanceData {
 public:
@@ -35,7 +35,7 @@ void ActorLeftWeaponSpeedChannel_Actor_float_operator_call(void* unused1, void* 
     *arfVal = arActorC->CombatFormulas_CalcWeaponAnimationSpeed(result, 1);
 }
 
-// @f4 0x140f64360
+// @f4 0x140f64360  bscore/BSTObjectArena.h:149
 // Destroys a paged object arena: destroys every queued item, frees every page and the free list.
 
 class BSFixedString

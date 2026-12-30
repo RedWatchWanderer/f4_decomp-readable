@@ -6,7 +6,7 @@
 #include "types/hkClass.h"
 #include "types/hkStructureLayout.h"
 
-// @f4 0x141934e50
+// @f4 0x141934e50  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:20
 namespace ns_hkPlatformObjectWriter_Cache_dtor {
 class hkMemoryAllocator
 {
@@ -100,7 +100,7 @@ hkPlatformObjectWriter::Cache::~Cache()
 }
 }   // namespace ns_hkPlatformObjectWriter_Cache_dtor
 
-// @f4 0x141935000
+// @f4 0x141935000  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:42
 namespace ns_hkPlatformObjectWriter_ctor {
 // src: PC_PDB_2019 0x141935000
 
@@ -204,7 +204,7 @@ hkPlatformObjectWriter::hkPlatformObjectWriter(hkStructureLayout const& layout, 
 }
 }   // namespace ns_hkPlatformObjectWriter_ctor
 
-// @f4 0x1419351f0
+// @f4 0x1419351f0  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:77
 namespace ns_hkPlatformObjectWriter_writeObject {
 namespace hkString { int strCmp(const char*,const char*); }
 extern hkClass hkClassClass;

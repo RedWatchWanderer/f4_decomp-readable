@@ -26,7 +26,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1407779a0
+// @f4 0x1407779a0  shared/pathfinding/pathing/PathingDoor.cpp:54
 namespace ns_PathingDoor_dtor {
 
 struct Member48
@@ -54,7 +54,7 @@ void PathingDoor_dtor(PathingDoor* apThis)
 }
 }   // namespace ns_PathingDoor_dtor
 
-// @f4 0x140777a40
+// @f4 0x140777a40  shared/pathfinding/pathing/PathingDoor.cpp:70
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
 
@@ -66,7 +66,7 @@ uint32_t PathingDoor::GetClassType()
 }
 
 
-// @f4 0x140777a70
+// @f4 0x140777a70  shared/pathfinding/pathing/PathingDoor.cpp:80
 namespace ns_PathingDoor_GetType {
 namespace BSCRC32 {
 // src: modding community (Buffout 4 PDB)
@@ -92,7 +92,7 @@ uint32_t PathingDoor::GetType()
 }
 }   // namespace ns_PathingDoor_GetType
 
-// @f4 0x140777aa0
+// @f4 0x140777aa0  shared/pathfinding/pathing/PathingDoor.cpp:88
 // An object with a 32-bit field at 0x10; the words below it are not read here.
 struct Word10Holder
 {
@@ -107,7 +107,7 @@ uint32_t PathingDoor_GetNumericID(Word10Holder* target)
     return target->word10;
 }
 
-// @f4 0x140777ab0
+// @f4 0x140777ab0  shared/pathfinding/pathing/PathingDoor.cpp:99
 namespace ns_PathingDoor_Write {
 // src: reasoned (a save stream with a 32-bit writer in slot 11)
 class BSPathingStreamWrite
@@ -147,7 +147,7 @@ void PathingDoor::Save(BSPathingStreamWrite* arStream)
 }
 }   // namespace ns_PathingDoor_Write
 
-// @f4 0x140777ad0
+// @f4 0x140777ad0  shared/pathfinding/pathing/PathingDoor.cpp:107
 namespace ns_PathingDoor_Read {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -189,7 +189,7 @@ void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
 }
 }   // namespace ns_PathingDoor_Read
 
-// @f4 0x140777b10
+// @f4 0x140777b10  shared/pathfinding/pathing/PathingDoor.cpp:120
 struct PathingDoor_FixupNumericID_Data;
 
 class PathingDoor_FixupNumericID_Visitor
@@ -213,7 +213,7 @@ void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_Fi
     visitor->Visit(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
 
-// @f4 0x140778020
+// @f4 0x140778020  shared/pathfinding/pathing/PathingDoor.cpp:228
 namespace ns_PathingDoor_GetOtherSideDoorLoc {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -401,7 +401,7 @@ bool PathingDoor::GetOtherSideDoorLoc(BSPathingLocation &arRetLocation) const {
 }
 }   // namespace ns_PathingDoor_GetOtherSideDoorLoc
 
-// @f4 0x140778220
+// @f4 0x140778220  shared/pathfinding/pathing/PathingDoor.cpp:261
 namespace ns_PathingDoor_GetThisSideHeading {
 // The handle-counted part of a reference.  src: modding community (BSHandleRefObject)
 class BSHandleRefObject {
@@ -493,7 +493,7 @@ bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* arfOutHeading) {
 }
 }   // namespace ns_PathingDoor_GetThisSideHeading
 
-// @f4 0x140778300
+// @f4 0x140778300  shared/pathfinding/pathing/PathingDoor.cpp:281
 namespace ns_PathingDoor_GetOtherSideHeading {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -625,7 +625,7 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
 }
 }   // namespace ns_PathingDoor_GetOtherSideHeading
 
-// @f4 0x140778460
+// @f4 0x140778460  shared/pathfinding/pathing/PathingDoor.cpp:187
 namespace ns_PathingDoor_GetApproachDistance {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -796,7 +796,7 @@ float PathingDoor::GetApproachDistance() const
 }
 }   // namespace ns_PathingDoor_GetApproachDistance
 
-// @f4 0x140778540
+// @f4 0x140778540  shared/pathfinding/pathing/PathingDoor.cpp:308
 namespace ns_PathingDoor_GetAdditionalPathingCost {
 struct NiRefObject {
     virtual void Unk_00();
@@ -875,7 +875,7 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
 }
 }   // namespace ns_PathingDoor_GetAdditionalPathingCost
 
-// @f4 0x140778810
+// @f4 0x140778810  shared/pathfinding/pathing/PathingDoor.cpp:351
 namespace ns_PathingDoor_IsEqual {
 // Stand-in declarations for the pathing door hierarchy (shared headers do not carry them yet).
 
@@ -950,7 +950,7 @@ bool PathingDoor::IsEqual(const BSTSmartPointer<const BSPathingDoor, BSTSmartPoi
 }
 }   // namespace ns_PathingDoor_IsEqual
 
-// @f4 0x1407789b0
+// @f4 0x1407789b0  shared/pathfinding/pathing/PathingDoor.cpp:378
 namespace ns_PathingDoor_QDoor {
 // src: PC_PDB_2019 0x1407789b0
 
@@ -1035,7 +1035,7 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
 }
 }   // namespace ns_PathingDoor_QDoor
 
-// @f4 0x140778a40
+// @f4 0x140778a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingDoor_lambda_2fe95135_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1049,7 +1049,7 @@ bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_PathingDoor_lambda_2fe95135_operator_call
 
-// @f4 0x140778ac0
+// @f4 0x140778ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingDoor_lambda_e5f6539b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1063,7 +1063,7 @@ bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_PathingDoor_lambda_e5f6539b_operator_call
 
-// @f4 0x140778b70
+// @f4 0x140778b70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingDoor_lambda_37b7f8fb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1083,7 +1083,7 @@ bool PathingDoor_lambda_37b7f8fb_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_PathingDoor_lambda_37b7f8fb_operator_call
 
-// @f4 0x140778bc0
+// @f4 0x140778bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingDoor_lambda_37b7f8fb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1103,7 +1103,7 @@ bool PathingDoor_lambda_37b7f8fb_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_PathingDoor_lambda_37b7f8fb_helper_func_cdecl
 
-// @f4 0x140778c40
+// @f4 0x140778c40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingDoor_lambda_781539b9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1116,7 +1116,7 @@ bool PathingDoor_lambda_781539b9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingDoor_lambda_781539b9_operator_call
 
-// @f4 0x140778c60
+// @f4 0x140778c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1130,7 +1130,7 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl
 
-// @f4 0x140778c90
+// @f4 0x140778c90  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1149,7 +1149,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 	return apThis;
 }
 
-// @f4 0x140778cd0
+// @f4 0x140778cd0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool resetCount)
@@ -1178,7 +1178,7 @@ void BSTScatterTableBase_KillTable_BSPathingDoor(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x140778d60
+// @f4 0x140778d60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor {
 struct HashEntry
 {
@@ -1259,7 +1259,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor
 
-// @f4 0x140778ed0
+// @f4 0x140778ed0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor {
 // BSTScatterTableBase for pathing-door creators  // src: PDB 1.10.155
 struct PathingDoorCreatorTable
@@ -1296,7 +1296,7 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor
 
-// @f4 0x140778f70
+// @f4 0x140778f70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingDoor {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1330,7 +1330,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingDoor
 
-// @f4 0x140778fc0
+// @f4 0x140778fc0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingDoor {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -1380,7 +1380,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingDoor, BSPathingDoor >, BSTSmartPoin
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingDoor
 
-// @f4 0x140779200
+// @f4 0x140779200  bscore/BSTScatterTable.h:1024
 void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
@@ -1627,7 +1627,7 @@ void* PathingDoor::PathingDoor_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_PathingDoor_scalar_deleting_dtor
 
-// @f4 0x140779680
+// @f4 0x140779680  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -1647,13 +1647,13 @@ void BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy(void*, BSPathingDoor* a
 }   // namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Destroy
 #pragma pop_macro("BSPathingDoor_DESTRUCTOR_DECLARED")
 
-// @f4 0x1407796a0
+// @f4 0x1407796a0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x1407796b0
+// @f4 0x1407796b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingDoor {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1691,7 +1691,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable24* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingDoor
 
-// @f4 0x140779770
+// @f4 0x140779770  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingDoor {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor()
@@ -1699,7 +1699,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingDoor()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingDoor
 
-// @f4 0x140779780
+// @f4 0x140779780  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x140779780
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1785,7 +1785,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     return BSTSingletonImplicit_instance_BSPathingDoor;
 }
 
-// @f4 0x1407798b0
+// @f4 0x1407798b0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingDoor {
 struct Arg;
 
@@ -1811,7 +1811,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSPathingDoor(Arg* arName, Arg* a
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingDoor
 
-// @f4 0x1407798d0
+// @f4 0x1407798d0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPathingDoor {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -1851,7 +1851,7 @@ void BSTScatterTableBase_Rehash_BSPathingDoor(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingDoor
 
-// @f4 0x140779990
+// @f4 0x140779990  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2 {
 
 struct ScatterTable
@@ -1902,7 +1902,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2
 
-// @f4 0x140779ae0
+// @f4 0x140779ae0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_BSPathingDoor(char* a_map);
@@ -1920,7 +1920,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 	}
 }
 
-// @f4 0x142a65630
+// @f4 0x142a65630  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PathingDoor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1929,7 +1929,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingDoor()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingDoor, 0);
 }
 
-// @f4 0x142a65640
+// @f4 0x142a65640  shared/pathfinding/pathing/PathingDoor.cpp:39
 namespace ns_init_ExpensivePathingDoorDO_SC {
 extern unsigned char ExpensivePathingDoorDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1943,7 +1943,7 @@ void init_ExpensivePathingDoorDO_SC()
 }
 }   // namespace ns_init_ExpensivePathingDoorDO_SC
 
-// @f4 0x142a656f0
+// @f4 0x142a656f0  shared/pathfinding/pathing/PathingDoor.cpp:33
 namespace ns_init_registerPathingDoor {
 struct Object;
 struct Object2;

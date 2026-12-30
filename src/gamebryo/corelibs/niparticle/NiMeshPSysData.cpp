@@ -20,7 +20,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141c66140
+// @f4 0x141c66140  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:183
 namespace ns_NiMeshPSysData_CreateClone {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -125,7 +125,7 @@ NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiMeshPSysData_CreateClone
 
-// @f4 0x141c66250
+// @f4 0x141c66250  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:187
 namespace ns_NiMeshPSysData_CopyMembers {
 uint64_t NiPSysData_CopyMembers();
 class NiNode {
@@ -193,7 +193,7 @@ uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCl
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
 
-// @f4 0x141c662d0
+// @f4 0x141c662d0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:210
 namespace ns_NiMeshPSysData_LoadBinary {
 class NiMeshPSysData;
 class NiStream;
@@ -329,7 +329,7 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
 }
 }   // namespace ns_NiMeshPSysData_LoadBinary
 
-// @f4 0x141c664e0
+// @f4 0x141c664e0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:259
 namespace ns_NiMeshPSysData_LinkObject {
 uint64_t NiPSysData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
@@ -371,7 +371,7 @@ uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
 }
 }   // namespace ns_NiMeshPSysData_LinkObject
 
-// @f4 0x141c66540
+// @f4 0x141c66540  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:266
 namespace ns_NiMeshPSysData_RegisterStreamables {
 class BinaryStream;
 class NiNode {
@@ -425,7 +425,7 @@ bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream*
 }
 }   // namespace ns_NiMeshPSysData_RegisterStreamables
 
-// @f4 0x141c66590
+// @f4 0x141c66590  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:278
 namespace ns_NiMeshPSysData_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot0();
@@ -539,7 +539,7 @@ void NiMeshPSysData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiMeshPSysData_SaveBinary
 
-// @f4 0x141c666b0
+// @f4 0x141c666b0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:306
 class ParticleGeometry {
 public:
     virtual void Slot0();
@@ -591,7 +591,7 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
     return data->geometry->IsEqual(other->geometry) != false;
 }
 
-// @f4 0x141c66cd0
+// @f4 0x141c66cd0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:109
 namespace ns_NiMeshPSysData_ResolveAddedParticles {
 
 // src: reasoned layout. The node holding the particle meshes (its child array storage at +0x128, NiNode's).
@@ -683,7 +683,7 @@ void ResetMeshes(NiMeshPSysData* data)
 }
 }   // namespace ns_NiMeshPSysData_ResolveAddedParticles
 
-// @f4 0x141c66d50
+// @f4 0x141c66d50  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:170
 uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0xd2);
@@ -695,7 +695,7 @@ uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x141c67000
+// @f4 0x141c67000  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:197
 // src: reasoned name (forwards an event to the graph manager held by the object).
 
 extern "C" void NiObject_ProcessClone(void* self, void* arg);
@@ -749,7 +749,7 @@ void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
     self->m_pManager->SendEvent(arg);
 }
 
-// @f4 0x141c67040
+// @f4 0x141c67040  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:64
 namespace ns_NiMeshPSysData_ctor {
 struct NiMeshPSysData
 {
@@ -783,7 +783,7 @@ NiMeshPSysData* NiMeshPSysData_ctor(NiMeshPSysData* apThis)
 }
 }   // namespace ns_NiMeshPSysData_ctor
 
-// @f4 0x141c670b0
+// @f4 0x141c670b0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:207
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMeshPSysData_CreateObject();
 
@@ -793,7 +793,7 @@ void CreateNS_NiMeshPSysData_Create(void)
     return;
 }
 
-// @f4 0x141c670c0
+// @f4 0x141c670c0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiTObjectArray {
 // NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>>*>> (Gamebryo array of 8-byte NiTObjectArray<NiPointer<NiAVObject>>* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiTObjectArray_NiPointer_NiAVObject {
@@ -827,7 +827,7 @@ NiTArray_NiTObjectArray_NiPointer_NiAVObject* ConstructNiTArray_NiTObjectArray_N
 }
 }   // namespace ns_NiTArray_ctor_NiTObjectArray
 
-// @f4 0x141c67110
+// @f4 0x141c67110  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_ctor {
 // NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>>*>, a NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>>*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -961,7 +961,7 @@ void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c67380
+// @f4 0x141c67380  gamebryo/corelibs/niparticle/NiMeshPSysData.h:22
 namespace ns_NiMeshPSysData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiMeshPSysData_ms_RTTI;
@@ -978,7 +978,7 @@ const NiRTTI* NiMeshPSysData::GetRTTI() const
 }
 }   // namespace ns_NiMeshPSysData_GetRTTI
 
-// @f4 0x141c67390
+// @f4 0x141c67390  gamebryo/corelibs/nimain/NiTArray.inl:344
 // The object pool.  src: reasoned name
 struct ObjectPool
 {
@@ -1009,7 +1009,7 @@ void* NiTArray_RemoveEnd_NiTObjectArray(ObjectPool* self)
     return p;
 }
 
-// @f4 0x141c673d0
+// @f4 0x141c673d0  gamebryo/corelibs/nimain/NiTArray.inl:151
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
 struct SlotArray
@@ -1038,7 +1038,7 @@ void NiTArray_SetAt_NiTObjectArray(SlotArray* array, unsigned int index, void** 
     array->slots[index] = *value;
 }
 
-// @f4 0x141c67440
+// @f4 0x141c67440  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:135
 struct Obj {
     char m_pad[0xb8];
     unsigned char m_value;
@@ -1046,7 +1046,7 @@ struct Obj {
 
 void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char v) { self->m_value = v; }
 
-// @f4 0x141c67450
+// @f4 0x141c67450  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiTObjectArray {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -1102,7 +1102,7 @@ void NiTArray_SetSize_NiTObjectArray(PointerArray* array, uint16_t uiMaxSize)
 }
 }   // namespace ns_NiTArray_SetSize_NiTObjectArray
 
-// @f4 0x142af2c70
+// @f4 0x142af2c70  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:20
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t NiMeshPSysData_ms_RTTI;

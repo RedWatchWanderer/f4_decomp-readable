@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x1424969c0
+// @f4 0x1424969c0  bspathfinding/BSPathfind.cpp:2543
 struct BSNavmesh;
 struct __declspec(align(16)) Direction { float x, y, z, w; };
 struct TriangleHandle { BSNavmesh* mesh; unsigned short triangle; };

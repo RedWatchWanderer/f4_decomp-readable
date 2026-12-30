@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14174e5b0
+// @f4 0x14174e5b0  Havok/common/geometryutilities/inertia/hkCompressedInertiaTensor.cpp:32
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkCompressedMassProperties_pack_hkDiagonalizedMassProperties {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -58,7 +58,7 @@ void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagona
 }   // namespace ns_hkCompressedMassProperties_pack_hkDiagonalizedMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14174e780
+// @f4 0x14174e780  Havok/common/geometryutilities/inertia/hkCompressedInertiaTensor.cpp:75
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: Havok 2014.1 SDK (hk2014_1_0_r1) Source/Common/Base/Math/Vector/hkPackedVector3.h:38 (hkPackedUnitVector<4>::unpack, inlined by hand with in-place forms); the rest from the listing and PDB layouts
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -153,7 +153,7 @@ void hkCompressedMassProperties::unpack(hkDiagonalizedMassProperties* props) con
 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14174e830
+// @f4 0x14174e830  Havok/common/base/math/vector/sse/hksseintvector.inl:1119
 // src: PC_PDB_2019 0x14174e830
 // The helper has no name in the development build's symbols; it stores the
 // fourth component of a four-float vector into every lane of another.
@@ -163,7 +163,7 @@ extern "C" void hkIntVector_setBroadcast_3(__m128i* out, const __m128i* a)
     *out = _mm_shuffle_epi32(*a, 0xFF);
 }
 
-// @f4 0x14174e840
+// @f4 0x14174e840  Havok/common/base/math/matrix/hkmatrix3util.inl:154
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_8_hkCompressedInertiaTensor[4];
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_hkCompressedInertiaTensor[4];
 
@@ -185,7 +185,7 @@ void hkMatrix3UtilImpl_float_getDiagonal(const __m128* src, __m128* dst)
     dst[0] = v2;
 }
 
-// @f4 0x14174e880
+// @f4 0x14174e880  Havok/common/base/math/vector/sse/hksseintvector.inl:54
 namespace ns_hkIntVector_storeAsFloat32BitRepresentation {
 
 struct hkIntVector
@@ -202,7 +202,7 @@ void hkIntVector::storeAsFloat32BitRepresentation(hkVector4f& out) const
 }
 }   // namespace ns_hkIntVector_storeAsFloat32BitRepresentation
 
-// @f4 0x14174e890
+// @f4 0x14174e890  Havok/common/base/math/vector/hkPackedVector3.h:39
 void hkPackedVector3_unpack(const void* src, __m128* out)
 {
     __m128i packed = _mm_castpd_si128(_mm_load_sd((const double*)src));

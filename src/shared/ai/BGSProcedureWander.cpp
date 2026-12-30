@@ -30,7 +30,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140714c10
+// @f4 0x140714c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -45,7 +45,7 @@ PairB220* BGSProcedureWander_lambda_3763db3e_ctor(PairB220* self, void* first, v
     return self;
 }
 
-// @f4 0x140714c30
+// @f4 0x140714c30  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -69,7 +69,7 @@ bool HolderStub::BGSProcedureWander_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140714c70
+// @f4 0x140714c70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -77,7 +77,7 @@ unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x140714c80
+// @f4 0x140714c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWander_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -91,7 +91,7 @@ bool BGSProcedureWander_lambda_3917b636_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BGSProcedureWander_lambda_3917b636_operator_call
 
-// @f4 0x140714cd0
+// @f4 0x140714cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProcedureWander_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -118,7 +118,7 @@ bool BGSProcedureWander_lambda_4b841932_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_BGSProcedureWander_lambda_4b841932_operator_call
 
-// @f4 0x140714d20
+// @f4 0x140714d20  shared/ai/BGSProcedureWander.cpp:75
 namespace ns_BGSProcedureWander_GetNumParamsExpected {
 // src: RTTI .?AVBGSProcedureWander@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -134,7 +134,7 @@ uint32_t BGSProcedureWander::GetNumParamsExpected()
 }
 }   // namespace ns_BGSProcedureWander_GetNumParamsExpected
 
-// @f4 0x140714d30
+// @f4 0x140714d30  shared/ai/BGSProcedureWander.cpp:153
 namespace ns_BGSProcedureWander_Process {
 struct BGSProcessContext;
 
@@ -250,7 +250,7 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* a
 }
 }   // namespace ns_BGSProcedureWander_Process
 
-// @f4 0x140714e10
+// @f4 0x140714e10  shared/ai/BGSProcedureWander.cpp:124
 struct Node {
     virtual void Slot00();
     virtual void Slot01();
@@ -308,7 +308,7 @@ void BGSProcedureWander_InitActorLocation(Handler* self, Request* request, void*
         BGSVisitProceduresInitActorLocation_SetInitialLocation(target, link->node);
 }
 
-// @f4 0x140714e90
+// @f4 0x140714e90  shared/ai/BGSProcedureWander.cpp:96
 namespace ns_BGSProcedureWander_InitExecState {
 // addr: 0x140714e90
 // src: public symbol name, PC_PDB_2019 0x140714e90
@@ -415,7 +415,7 @@ void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext& arContext)
 }
 }   // namespace ns_BGSProcedureWander_InitExecState
 
-// @f4 0x140714f60
+// @f4 0x140714f60  shared/ai/BGSProcedureWander.cpp:82
 namespace ns_BGSProcedureWander_InitSDM {
 class BGSProcedureWander; // src: RTTI
 
@@ -514,7 +514,7 @@ void RegisterProcedureWanderFactory() // src: RTTI
 }
 }   // namespace ns_BGSProcedureWander_InitSDM
 
-// @f4 0x140715090
+// @f4 0x140715090  shared/ai/BGSProcedureWander.cpp:510
 namespace ns_BGSProcedureWanderExecState_ctor {
 // src: PC_PDB_2019 0x140715090 (class layouts from the same build)
 class PathingRequest;
@@ -552,7 +552,7 @@ BGSProcedureWanderExecState::BGSProcedureWanderExecState()
 }
 }   // namespace ns_BGSProcedureWanderExecState_ctor
 
-// @f4 0x1407150c0
+// @f4 0x1407150c0  shared/ai/BGSProcedureWander.cpp:540
 namespace ns_BGSProcedureWanderExecState_SetTimeRemaining {
 extern float AITimer_fTimer;
 
@@ -571,7 +571,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_SetTimeRemaining(f
 }
 }   // namespace ns_BGSProcedureWanderExecState_SetTimeRemaining
 
-// @f4 0x1407150f0
+// @f4 0x1407150f0  shared/ai/BGSProcedureWander.cpp:185
 namespace ns_BGSProcedureWanderExecState_Process {
 uint64_t BGSProcedureWanderExecState_ProcessHigh(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSProcedureWanderExecState_ProcessLow(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -595,7 +595,7 @@ uint64_t BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, 
 }
 }   // namespace ns_BGSProcedureWanderExecState_Process
 
-// @f4 0x140715130
+// @f4 0x140715130  shared/ai/BGSProcedureWander.cpp:515
 namespace ns_BGSProcedureWanderExecState_dtor {
 struct PathingRequest {
     virtual void* Destroy(uint32_t flags) throw();
@@ -623,7 +623,7 @@ BGSProcedureWanderExecState::~BGSProcedureWanderExecState() throw() {
 }
 }   // namespace ns_BGSProcedureWanderExecState_dtor
 
-// @f4 0x140715180
+// @f4 0x140715180  shared/ai/BGSProcedureWander.cpp:550
 namespace ns_BGSProcedureWanderExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
@@ -704,7 +704,7 @@ void BGSProcedureWanderExecState::clear() {
 }
 }   // namespace ns_BGSProcedureWanderExecState_RecycleChildren
 
-// @f4 0x140715210
+// @f4 0x140715210  shared/ai/BGSProcedureWander.cpp:522
 namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation {
 struct IAIWorldLocation
 {
@@ -738,7 +738,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocat
 }
 }   // namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation
 
-// @f4 0x140715310
+// @f4 0x140715310  shared/ai/BGSProcedureWander.cpp:450
 namespace ns_BGSProcedureWanderExecState_SaveGame {
 
 // src: symbol map (BGSSaveGameBuffer)
@@ -910,7 +910,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
 }
 }   // namespace ns_BGSProcedureWanderExecState_SaveGame
 
-// @f4 0x140715460
+// @f4 0x140715460  shared/ai/BGSProcedureWander.cpp:470
 namespace ns_BGSProcedureWanderExecState_LoadGame {
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
@@ -1148,7 +1148,7 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 }
 }   // namespace ns_BGSProcedureWanderExecState_LoadGame
 
-// @f4 0x140715630
+// @f4 0x140715630  shared/ai/BGSProcedureWander.cpp:497
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1189,7 +1189,7 @@ void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
     }
 }
 
-// @f4 0x140715f20
+// @f4 0x140715f20  shared/ai/BGSProcedureWander.cpp:407
 namespace ns_BGSProcedureWanderExecState_ProcessLow {
 class TESWorldSpace;
 
@@ -1315,7 +1315,7 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
 }
 }   // namespace ns_BGSProcedureWanderExecState_ProcessLow
 
-// @f4 0x140716140
+// @f4 0x140716140  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureWander_lambda_5f3f689f_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -1326,7 +1326,7 @@ int32_t BGSProcedureWander_lambda_5f3f689f_operator_call(void** owner)
 }
 }   // namespace ns_BGSProcedureWander_lambda_5f3f689f_operator_call
 
-// @f4 0x140716170
+// @f4 0x140716170  game/ai/AIProcess.h:1395
 namespace ns_BGSProcedureWander_lambda_96be119a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -1337,7 +1337,7 @@ int32_t BGSProcedureWander_lambda_96be119a_operator_call(void** owner)
 }
 }   // namespace ns_BGSProcedureWander_lambda_96be119a_operator_call
 
-// @f4 0x140716190
+// @f4 0x140716190  shared/ai/BGSProcedureWander.cpp:560
 namespace ns_UnitTestBGSProcedureWander {
 struct BSFixedString {
     const char* data;
@@ -1416,7 +1416,7 @@ void DestroyNamedEntry() {
 }
 }   // namespace ns_UnitTestBGSProcedureWander
 
-// @f4 0x140716250
+// @f4 0x140716250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWander_lambda_b374c971_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1430,7 +1430,7 @@ bool BGSProcedureWander_lambda_b374c971_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BGSProcedureWander_lambda_b374c971_operator_call
 
-// @f4 0x1407162d0
+// @f4 0x1407162d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWander_lambda_661e83b7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1444,7 +1444,7 @@ bool BGSProcedureWander_lambda_661e83b7_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BGSProcedureWander_lambda_661e83b7_operator_call
 
-// @f4 0x140716380
+// @f4 0x140716380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProcedureWander_lambda_22ff365c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1464,7 +1464,7 @@ bool BGSProcedureWander_lambda_22ff365c_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BGSProcedureWander_lambda_22ff365c_operator_call
 
-// @f4 0x1407163d0
+// @f4 0x1407163d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProcedureWander_lambda_22ff365c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1484,7 +1484,7 @@ bool BGSProcedureWander_lambda_22ff365c_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_BGSProcedureWander_lambda_22ff365c_helper_func_cdecl
 
-// @f4 0x140716450
+// @f4 0x140716450  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProcedureWander_lambda_c13a2231_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1497,7 +1497,7 @@ bool BGSProcedureWander_lambda_c13a2231_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSProcedureWander_lambda_c13a2231_operator_call
 
-// @f4 0x140716470
+// @f4 0x140716470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProcedureWander_lambda_c13a2231_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1511,7 +1511,7 @@ bool BGSProcedureWander_lambda_c13a2231_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSProcedureWander_lambda_c13a2231_helper_func_cdecl
 
-// @f4 0x1407164c0
+// @f4 0x1407164c0  game/ai/AIProcess.h:1441
 namespace ns_BGSProcedureWander_lambda_a5373626_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
@@ -1542,7 +1542,7 @@ uint32_t BGSProcedureWander_lambda_a5373626_operator_call(const FormTypeFilter* 
 }
 }   // namespace ns_BGSProcedureWander_lambda_a5373626_operator_call
 
-// @f4 0x140716500
+// @f4 0x140716500  game/ai/AIProcess.h:1453
 namespace ns_BGSProcedureWander_lambda_0e936e3b_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1554,7 +1554,7 @@ int BGSProcedureWander_lambda_0e936e3b_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSProcedureWander_lambda_0e936e3b_operator_call
 
-// @f4 0x140716540
+// @f4 0x140716540  game/ai/AIProcess.h:1441
 namespace ns_BGSProcedureWander_lambda_55b30771_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1578,7 +1578,7 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 }
 }   // namespace ns_BGSProcedureWander_lambda_55b30771_operator_call
 
-// @f4 0x140716590
+// @f4 0x140716590  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1597,7 +1597,7 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestCloseP
 	return apThis;
 }
 
-// @f4 0x1407165d0
+// @f4 0x1407165d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWander {
 class BGSProcedureWander;
 template <class T0, class T1, uint32_t N2>
@@ -1666,7 +1666,7 @@ AutoRegisterCreator<BGSProcedureWander, BSTCreateFactoryManager<BSFixedString, I
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureWander
 
-// @f4 0x140716620
+// @f4 0x140716620  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureWander {
 class BGSProcedureWander;
 template <class T0, class T1, uint32_t N2>
@@ -1784,7 +1784,7 @@ WanderProcedure* BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_c
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ctor
 
-// @f4 0x140716700
+// @f4 0x140716700  shared/ai/BGSProcedureWander.h:56
 namespace ns_BGSProcedureWander_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureWander)
 
@@ -2071,7 +2071,7 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
 }
 }   // namespace ns_BGSProcedureWanderExecState_scalar_deleting_dtor
 
-// @f4 0x140716b20
+// @f4 0x140716b20  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2085,7 +2085,7 @@ void BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy(void*, IProcedure* 
 }
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
-// @f4 0x140716b40
+// @f4 0x140716b40  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes {
 struct Entry18b
 {
@@ -2100,19 +2100,19 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes(void
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes
 
-// @f4 0x140716b60
+// @f4 0x140716b60  shared/ai/BGSProcedure.h:342
 extern "C" char kProcedureWanderParamTypes_2[];
 
 void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWanderParamTypes_2 + (unsigned __int64)i * 24); }
 
-// @f4 0x140716b80
+// @f4 0x140716b80  shared/ai/BGSProcedure.h:336
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes {
 extern "C" char kProcedureWanderParamTypes_0_pTypeCheck[];
 
 void* BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureWanderParamTypes_0_pTypeCheck + (unsigned __int64)iparamIndex * 24); }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes
 
-// @f4 0x140716ba0
+// @f4 0x140716ba0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes {
 // BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureWanderParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
@@ -2142,7 +2142,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureWanderParamTypes
 
-// @f4 0x140716bc0
+// @f4 0x140716bc0  shared/pathfinding/searches/PathingRequestClosePoint.h:76
 // PathingRequestClosePoint_QSucceeded: 8 bytes.
 // Returns the byte stored at offset 0x183 in the object pointed to by its argument.
 uint8_t PathingRequestClosePoint_QSucceeded(void* a)
@@ -2150,7 +2150,7 @@ uint8_t PathingRequestClosePoint_QSucceeded(void* a)
     return *(uint8_t *)&((fields::PathingRequestClosePoint *)a)->bSucceeded;
 }
 
-// @f4 0x140716bd0
+// @f4 0x140716bd0  shared/ai/BGSProcedure.h:313
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QType {
 class BSFixedString;
 extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
@@ -2174,7 +2174,7 @@ const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureWanderParamTy
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QType
 
-// @f4 0x140716be0
+// @f4 0x140716be0  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_QType {
 // src: reasoned name
 
@@ -2186,7 +2186,7 @@ void* BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_QType()
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureWanderExecState_IProcedureTreeExecState_QType
 
-// @f4 0x140716bf0
+// @f4 0x140716bf0  shared/ai/BGSProcedure.h:314
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QTypeS {
 // src: reasoned name
 
@@ -2198,7 +2198,7 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QTypeS()
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QTypeS
 
-// @f4 0x140716c00
+// @f4 0x140716c00  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release {
 struct PathingRequestClosePoint
 {
@@ -2214,7 +2214,7 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(PathingRe
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release
 
-// @f4 0x140716c20
+// @f4 0x140716c20  shared/pathfinding/searches/PathingRequestClosePoint.h:125
 namespace ns_PathingRequestClosePoint_SetMaxDistance {
 // PathingRequestClosePoint_SetMaxDistance: sets the float at +0x17C.
 // src: reasoned (name unknown)
@@ -2278,7 +2278,7 @@ void PathingRequestClosePoint::PathingRequestClosePoint_SetMaxDistance(float afD
 }
 }   // namespace ns_PathingRequestClosePoint_SetMaxDistance
 
-// @f4 0x140716c30
+// @f4 0x140716c30  shared/pathfinding/searches/PathingRequestClosePoint.h:117
 namespace ns_PathingRequestClosePoint_SetMinDistance {
 // PathingRequestClosePoint_SetMinDistance: sets the float at +0x178.
 // src: reasoned (name unknown)
@@ -2341,7 +2341,7 @@ void PathingRequestClosePoint::PathingRequestClosePoint_SetMinDistance(float afD
 }
 }   // namespace ns_PathingRequestClosePoint_SetMinDistance
 
-// @f4 0x140716c40
+// @f4 0x140716c40  shared/pathfinding/searches/PathingRequestClosePoint.h:121
 struct PathingRequestClosePoint;
 
 struct PathingRequestClosePoint
@@ -2358,7 +2358,7 @@ void PathingRequestClosePoint::SetMinDistanceLocation()
     BSPathingLocation_operator_assign(&m8);
 }
 
-// @f4 0x140716c50
+// @f4 0x140716c50  shared/pathfinding/searches/PathingRequestClosePoint.h:135
 namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly {
 struct PathingRequestClosePoint
 {
@@ -2378,7 +2378,7 @@ void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool aNonPreferredTrisOnl
 }
 }   // namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly
 
-// @f4 0x140716c70
+// @f4 0x140716c70  shared/pathfinding/searches/PathingRequestClosePoint.h:129
 namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly {
 struct PathingRequestClosePoint
 {
@@ -2396,7 +2396,7 @@ void PathingRequestClosePoint::SetPreferredTrisOnly(bool abPreferredTrisOnly)
 }
 }   // namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly
 
-// @f4 0x140716c90
+// @f4 0x140716c90  shared/pathfinding/searches/PathingRequestClosePoint.h:65
 namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch {
 struct PathingRequestClosePoint {
     char m_pad[0x182];
@@ -2407,7 +2407,7 @@ struct PathingRequestClosePoint {
 void PathingRequestClosePoint::SetStochasticGoalSearch(bool abStochastic) { bStochastic = abStochastic; }
 }   // namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch
 
-// @f4 0x142a61fc0
+// @f4 0x142a61fc0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWander {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWander();
@@ -2427,7 +2427,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPro
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWander
 
-// @f4 0x142a61ff0
+// @f4 0x142a61ff0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2436,7 +2436,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a62000
+// @f4 0x142a62000  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureWander {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureWander();
 void atexit_atonexit(void (*cleanup)());
@@ -2448,7 +2448,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureW
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureWander
 
-// @f4 0x142a62010
+// @f4 0x142a62010  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWander {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWander();
 void atexit_atonexit(void (*cleanup)());
@@ -2460,7 +2460,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureWander
 
-// @f4 0x142a62020
+// @f4 0x142a62020  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureWander {
 // Data object whose address is passed to the callee.
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureWander;
@@ -2475,7 +2475,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureWander(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureWander
 
-// @f4 0x142a62030
+// @f4 0x142a62030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureWander {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureWander();
 void atexit_atonexit(void (*cleanup)());
@@ -2487,7 +2487,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureWander()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureWander
 
-// @f4 0x142a62040
+// @f4 0x142a62040  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
@@ -2503,7 +2503,7 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedu
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureWander
 
-// @f4 0x142a62060
+// @f4 0x142a62060  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
@@ -2519,7 +2519,7 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProce
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureWander
 
-// @f4 0x142a62080
+// @f4 0x142a62080  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
@@ -2535,7 +2535,7 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSProce
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes_BGSProcedureWander
 
-// @f4 0x142a620a0
+// @f4 0x142a620a0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
@@ -2551,7 +2551,7 @@ int init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BG
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureWander
 
-// @f4 0x142a620c0
+// @f4 0x142a620c0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
@@ -2567,7 +2567,7 @@ int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureWander
 
-// @f4 0x142a620e0
+// @f4 0x142a620e0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTravelExecState;
@@ -2583,7 +2583,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureWander()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureWander
 
-// @f4 0x142a62100
+// @f4 0x142a62100  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
@@ -2599,7 +2599,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureWander()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureWander
 
-// @f4 0x142a62120
+// @f4 0x142a62120  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
@@ -2615,7 +2615,7 @@ int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGS
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureWander
 
-// @f4 0x142a62140
+// @f4 0x142a62140  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
@@ -2631,7 +2631,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWande
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureWander
 
-// @f4 0x142a62160
+// @f4 0x142a62160  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
@@ -2647,7 +2647,7 @@ int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_B
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureWander
 
-// @f4 0x142a62180
+// @f4 0x142a62180  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
@@ -2663,7 +2663,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureWan
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureWander
 
-// @f4 0x142a621a0
+// @f4 0x142a621a0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
@@ -2679,7 +2679,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureWander()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureWander
 
-// @f4 0x142a621c0
+// @f4 0x142a621c0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
@@ -2695,7 +2695,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedur
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureWander
 
-// @f4 0x142a621e0
+// @f4 0x142a621e0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
@@ -2711,7 +2711,7 @@ int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BG
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureWander
 
-// @f4 0x142a62200
+// @f4 0x142a62200  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
@@ -2727,7 +2727,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureWand
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureWander
 
-// @f4 0x142a62220
+// @f4 0x142a62220  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureWander {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_TypeName_BGSProcedureWanderExecState;
@@ -2743,7 +2743,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureWander()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureWanderExecState_BGSProcedureWander
 
-// @f4 0x142a62240
+// @f4 0x142a62240  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProcedureWander {
 extern float DEG_1_BGSProcedureWander;
 extern float DEG_15_BGSProcedureWander;
@@ -2755,7 +2755,7 @@ void init_DEG_15_BGSProcedureWander()
 }
 }   // namespace ns_init_DEG_15_BGSProcedureWander
 
-// @f4 0x142a62260
+// @f4 0x142a62260  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSProcedureWander {
 extern float DEG_TO_RAD_BGSProcedureWander;
 extern float DEG_1_BGSProcedureWander;
@@ -2766,7 +2766,7 @@ void init_DEG_1_BGSProcedureWander()
 }
 }   // namespace ns_init_DEG_1_BGSProcedureWander
 
-// @f4 0x142a62280
+// @f4 0x142a62280  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSProcedureWander[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2775,7 +2775,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureWander()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProcedureWander, 0);
 }
 
-// @f4 0x142a62290
+// @f4 0x142a62290  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureWander {
 extern float fHk2BSScaleSC_BGSProcedureWander;
 extern float fBS2HkScaleSC_BGSProcedureWander;
@@ -2787,7 +2787,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSProcedureWander()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureWander
 
-// @f4 0x142a622b0
+// @f4 0x142a622b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureWander {
 extern float DEG_15_BGSProcedureWander;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureWander;
@@ -2798,7 +2798,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureWander()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureWander
 
-// @f4 0x142a622d0
+// @f4 0x142a622d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWander {
 extern float DEG_15_BGSProcedureWander;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWander;
@@ -2809,7 +2809,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureWander
 
-// @f4 0x142a622f0
+// @f4 0x142a622f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureWander {
 extern float DEG_1_BGSProcedureWander;
 extern float fSmallAngleS_BGSProcedureWander;
@@ -2820,7 +2820,7 @@ void init_Movement_Constants_fSmallAngleS_BGSProcedureWander()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureWander
 
-// @f4 0x142a62310
+// @f4 0x142a62310  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureWander {
 extern float DEG_1_BGSProcedureWander;
 extern float fSmallAngleSpeedS_BGSProcedureWander;
@@ -2831,7 +2831,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureWander()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureWander
 
-// @f4 0x142a62390
+// @f4 0x142a62390  shared/ai/BGSProcedureWander.cpp:66
 namespace ns_init_kProcedureWanderParamTypes {
 extern const char* kProcedureWanderParamTypes_1_pParamName;
 extern const char* kProcedureWanderParamTypes_2_pParamName;
@@ -2899,7 +2899,7 @@ void* init_kProcedureWanderParamTypes()
 }
 }   // namespace ns_init_kProcedureWanderParamTypes
 
-// @f4 0x142a624d0
+// @f4 0x142a624d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureWander {
 extern float fBS2HkScaleSC_BGSProcedureWander;
 extern float vBS2HkScaleSC_BGSProcedureWander;
@@ -2915,7 +2915,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSProcedureWander()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureWander
 
-// @f4 0x142a62500
+// @f4 0x142a62500  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureWander {
 extern float fHk2BSScaleSC_BGSProcedureWander;
 extern float vHk2BSScaleSC_BGSProcedureWander;

@@ -20,7 +20,7 @@
 #include "Actor.h"
 #include "types/MenuCursor.h"
 
-// @f4 0x140b38060
+// @f4 0x140b38060  game/interface/menus/LevelUpMenu.cpp:155
 namespace ns_LevelUpMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -240,7 +240,7 @@ LevelUpMenu::LevelUpMenu(const UIMessage&)
 }
 }   // namespace ns_LevelUpMenu_ctor
 
-// @f4 0x140b388e0
+// @f4 0x140b388e0  game/interface/menus/LevelUpMenu.cpp:227
 #pragma push_macro("SF_INLINE")
 namespace ns_LevelUpMenu_Call {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -541,7 +541,7 @@ void LevelUpMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }   // namespace ns_LevelUpMenu_Call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b38fb0
+// @f4 0x140b38fb0  game/interface/menus/LevelUpMenu.cpp:365
 namespace ns_LevelUpMenu_InitTextures {
 struct NiTexture : NiRefObject {
     BSFixedString m_kName;
@@ -630,7 +630,7 @@ void LevelUpMenu::LevelUpMenu_InitTextures() const {
 }
 }   // namespace ns_LevelUpMenu_InitTextures
 
-// @f4 0x140b39660
+// @f4 0x140b39660  game/interface/menus/LevelUpMenu.cpp:460
 namespace ns_LevelUpMenu_OnLeftStickInput {
 namespace Scaleform {
 namespace GFx {
@@ -704,7 +704,7 @@ void LevelUpMenu::OnLeftStickInput(float afXVal, float afYVal) {
 }
 }   // namespace ns_LevelUpMenu_OnLeftStickInput
 
-// @f4 0x140b397a0
+// @f4 0x140b397a0  game/interface/menus/LevelUpMenu.cpp:473
 namespace ns_LevelUpMenu_ZoomGrid {
 namespace Scaleform {
 namespace GFx {
@@ -785,7 +785,7 @@ void LevelUpMenu::ZoomGrid(float afZoomVal) {
 }
 }   // namespace ns_LevelUpMenu_ZoomGrid
 
-// @f4 0x140b39970
+// @f4 0x140b39970  game/interface/menus/LevelUpMenu.cpp:590
 #pragma push_macro("SF_INLINE")
 namespace ns_LevelUpMenu_GetPerkDescByRank {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1081,7 +1081,7 @@ void LevelUpMenu::GetPerkDescByRank(unsigned int aPerkID, unsigned int aRankToSh
 }   // namespace ns_LevelUpMenu_GetPerkDescByRank
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b3b7e0
+// @f4 0x140b3b7e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1156,14 +1156,14 @@ IMenu* TMenuFactory<LevelUpMenu, &g_pLevelUpMenuName>::CreateMenu(UIMessage& arM
 }
 }   // namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_CreateMenu
 
-// @f4 0x142a84880
+// @f4 0x142a84880  game/interface/menus/LevelUpMenu.cpp:53
 namespace ns_init_bTEMPGridRowsByLevel {
 // src: PC_PDB_2019 0x142a84880: bTEMPGridRowsByLevel. One definition, two functions: its dynamic initializer 0x142a84880 and its atexit
 // destructor 0x142bcc810.
 SettingT<INISettingCollection> bTEMPGridRowsByLevel("bTEMPGridRowsByLevel:Pipboy", false);
 }   // namespace ns_init_bTEMPGridRowsByLevel
 
-// @f4 0x142a84990
+// @f4 0x142a84990  game/interface/menus/LevelUpMenu.cpp:51
 // src: PC_PDB_2019 0x142a84990: fPipboyGridZoomSpeed. One definition, two functions: its dynamic initializer 0x142a84990 and its atexit
 // destructor 0x142bcc8a0.
 SettingT<INISettingCollection> fPipboyGridZoomSpeed("fPipboyGridZoomSpeed:Pipboy", 2.0f);

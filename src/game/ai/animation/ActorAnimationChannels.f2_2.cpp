@@ -4,7 +4,7 @@
 #include <float.h>
 #include "BSFixedString.h"
 
-// @f4 0x140f63f00
+// @f4 0x140f63f00  game/ai/animation/ActorAnimationChannels.cpp:760
 // src: PDB 1.10.155
 struct ActorMovementDeltaSmoothedChannel
 {

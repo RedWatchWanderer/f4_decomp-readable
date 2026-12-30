@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141d2ed10
+// @f4 0x141d2ed10  bsmain/bsnodevisitation.h:130
 namespace BSVisit {
 enum BSVisitControl { Continue = 0, Stop = 1 };
 }

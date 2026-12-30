@@ -19,7 +19,7 @@
 #include "types/NiPSysColliderManager.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c75500
+// @f4 0x141c75500  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:315
 namespace ns_NiPSysPlanarCollider_IsEqual {
 // NiPSysPlanarCollider::IsEqual (vtable slot 31): equal when the base class data matches and
 // the collider object, width, height and axes are the same.
@@ -54,7 +54,7 @@ bool NiPSysPlanarCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollid
 }
 }   // namespace ns_NiPSysPlanarCollider_IsEqual
 
-// @f4 0x141c75840
+// @f4 0x141c75840  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:44
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -199,7 +199,7 @@ NiPSysCollider* NiPSysPlanarCollider::Resolve(float fInitialTime, float& fCollis
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c76030
+// @f4 0x141c76030  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:160
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -272,7 +272,7 @@ void NiPSysPlanarCollider::Update(float fTime, NiPSysData* pkData, unsigned shor
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c76160
+// @f4 0x141c76160  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:183
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -556,7 +556,7 @@ void NiPSysPlanarCollider::SetResolveConstants() {
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af3ab0
+// @f4 0x142af3ab0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider;
@@ -572,7 +572,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider()
     ISQRT_ADDITIVE_CONSTANT_NiPSysPlanarCollider = result;
 }
 
-// @f4 0x142af3ad0
+// @f4 0x142af3ad0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

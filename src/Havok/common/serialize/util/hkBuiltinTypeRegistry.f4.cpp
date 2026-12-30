@@ -5,7 +5,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkClass.h"
 
-// @f4 0x141505530
+// @f4 0x141505530  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:81
 namespace ns_hkCreateBuiltInTypeRegistry {
 extern void* hkSingleton_hkVtableClassRegistry_s_instance;
 extern void* hkSingleton_hkDefaultClassNameRegistry_s_instance;
@@ -28,7 +28,7 @@ hkDefaultBuiltinTypeRegistry* hkCreateBuiltInTypeRegistry()
 }
 }   // namespace ns_hkCreateBuiltInTypeRegistry
 
-// @f4 0x141506830
+// @f4 0x141506830  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:71
 namespace ns_hkDefaultBuiltinTypeRegistry_reinitialize {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 

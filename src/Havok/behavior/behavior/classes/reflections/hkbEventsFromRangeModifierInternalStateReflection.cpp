@@ -9,7 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141de3230
+// @f4 0x141de3230  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbEventsFromRangeModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbEventsFromRangeModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbEventsFromRangeModifierInternalState
 
-// @f4 0x141de3250
+// @f4 0x141de3250  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbEventsFromRangeModifierInternalState(hkbEventsFromRan
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState
 
-// @f4 0x141de3260
+// @f4 0x141de3260  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:79
 extern unsigned char hkbEventsFromRangeModifierInternalState_vftable[];
 
 void* getVtablehkbEventsFromRangeModifierInternalState()
@@ -49,7 +49,7 @@ void* getVtablehkbEventsFromRangeModifierInternalState()
     return hkbEventsFromRangeModifierInternalState_vftable;
 }
 
-// @f4 0x141de3270
+// @f4 0x141de3270  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.h:30
 namespace ns_hkbEventsFromRangeModifierInternalState_ctor {
 struct hkbEventsFromRangeModifierInternalState;
 
@@ -108,7 +108,7 @@ void hkbEventsFromRangeModifierInternalState_dtor(hkbEventsFromRangeModifierInte
 }
 }   // namespace ns_hkbEventsFromRangeModifierInternalState_dtor
 
-// @f4 0x141de32f0
+// @f4 0x141de32f0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -123,7 +123,7 @@ void hkbEventsFromRangeModifierInternalState_operator_delete(GameObject* object,
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x142afbf60
+// @f4 0x142afbf60  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:59
 extern unsigned char hkbEventsFromRangeModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbEventsFromRangeModifierInternalStateClass[];
@@ -135,7 +135,7 @@ void init_hkbEventsFromRangeModifierInternalStateClass()
     hkClass_ctor(hkbEventsFromRangeModifierInternalStateClass, "hkbEventsFromRangeModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventsFromRangeModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afbfd0
+// @f4 0x142afbfd0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:101
 namespace ns_init_hkbEventsFromRangeModifierInternalStateTypeInfo {
 extern const char* hkbEventsFromRangeModifierInternalStateTypeInfo;
 extern const char* hkbEventsFromRangeModifierInternalStateTypeInfo_m_scopedName;

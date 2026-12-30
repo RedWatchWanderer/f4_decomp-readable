@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x140705ef0
+// @f4 0x140705ef0  shared/ai/BGSProcedureTree.cpp:363
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -62,7 +62,7 @@ BGSProcedureTreeBranch::~BGSProcedureTreeBranch() {
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140706730
+// @f4 0x140706730  shared/ai/BGSProcedureTree.cpp:669
 namespace ns_BGSProcedureTreeOneChildExecState_LoadGame {
 class CustomActorPackageData;
 class BGSLoadGameBuffer;
@@ -182,7 +182,7 @@ void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_LoadGa
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_LoadGame
 
-// @f4 0x140707660
+// @f4 0x140707660  shared/ai/BGSProcedureTree.cpp:1306
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame {
 class CustomActorPackageData;
 // addr: 0x140707660

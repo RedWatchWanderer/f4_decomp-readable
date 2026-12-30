@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141cfe190
+// @f4 0x141cfe190  bsmain/BSPSysScaleModifier.cpp:76
 namespace ns_BSPSysScaleModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)

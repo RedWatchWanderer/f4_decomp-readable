@@ -8,19 +8,19 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e032d0
+// @f4 0x141e032d0  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:71
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStretchLinkConstraintSetMxBatch()
 {
 }
 
-// @f4 0x141e032e0
+// @f4 0x141e032e0  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:119
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStretchLinkConstraintSetMxSingle()
 {
 }
 
-// @f4 0x141e032f0
+// @f4 0x141e032f0  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:168
 namespace ns_finishLoadedObjecthclStretchLinkConstraintSetMx {
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 
@@ -58,7 +58,7 @@ void finishLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSet
 }
 }   // namespace ns_finishLoadedObjecthclStretchLinkConstraintSetMx
 
-// @f4 0x141e03330
+// @f4 0x141e03330  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:174
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -75,7 +75,7 @@ void cleanupLoadedObjecthclStretchLinkConstraintSetMx(hclStretchLinkConstraintSe
 }
 }   // namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSetMx
 
-// @f4 0x141e03340
+// @f4 0x141e03340  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:178
 namespace ns_getVtablehclStretchLinkConstraintSetMx {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -101,7 +101,7 @@ const void* const* getVtablehclStretchLinkConstraintSetMx()
 }
 }   // namespace ns_getVtablehclStretchLinkConstraintSetMx
 
-// @f4 0x141e033d0
+// @f4 0x141e033d0  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMx.h:96
 // The default constructor of hclStretchLinkConstraintSetMx: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (15).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -138,7 +138,7 @@ hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx()
     type = 15;
 }
 
-// @f4 0x141e03410
+// @f4 0x141e03410  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -163,7 +163,7 @@ void Arr::Clear() {
 }
 }   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch
 
-// @f4 0x141e03470
+// @f4 0x141e03470  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Single {
 // Allocator interface; slot 4 frees a block of a given size.
 class hkMemoryAllocator
@@ -227,7 +227,7 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 struct hclStretchLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclStretchLinkConstraintSetMx_dtor();};void hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx_dtor(){second.release(16);first.release(192);hclConstraintSet_dtor();}
 }   // namespace ns_hclStretchLinkConstraintSetMx_dtor
 
-// @f4 0x141e03590
+// @f4 0x141e03590  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMx.h:29
 namespace ns_hclStretchLinkConstraintSetMx_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -277,7 +277,7 @@ void* DeletehclStretchLinkConstraintSetMx(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclStretchLinkConstraintSetMx_scalar_deleting_dtor
 
-// @f4 0x141e03640
+// @f4 0x141e03640  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Batch_clearAndDeallocate {
 
 // src: RTTI (class key)
@@ -315,7 +315,7 @@ void hkArrayBase<hclStretchLinkConstraintSetMx::Batch>::_clearAndDeallocate(hkMe
 }
 }   // namespace ns_hkArrayBase_hclStretchLinkConstraintSetMx_Batch_clearAndDeallocate
 
-// @f4 0x141e03690
+// @f4 0x141e03690  Havok/common/base/container/array/hkarray.inl:169
 struct Element { void* agent; void* collidable; };
 
 struct Allocator
@@ -343,7 +343,7 @@ void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(
     capacity = 0x80000000;
 }
 
-// @f4 0x141e03710
+// @f4 0x141e03710  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch {
 // Havok memory allocator interface; slot 4 frees a buffer of a known size.
 class hkMemoryAllocator
@@ -393,7 +393,7 @@ void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_B
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch
 
-// @f4 0x141e03770
+// @f4 0x141e03770  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -433,7 +433,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 
-// @f4 0x142b0f430
+// @f4 0x142b0f430  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:61
 extern unsigned char hclStretchLinkConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclStretchLinkConstraintSetMxBatchClass[];
 
@@ -444,7 +444,7 @@ void init_hclStretchLinkConstraintSetMxBatchClass()
     hkClass_ctor(hclStretchLinkConstraintSetMxBatchClass, "hclStretchLinkConstraintSetMxBatch", 0, 192, 0, 0, 0, 0, hclStretchLinkConstraintSetMx_BatchClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f490
+// @f4 0x142b0f490  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:158
 extern unsigned char hclStretchLinkConstraintSetMxClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclStretchLinkConstraintSetMxClass[];
@@ -456,7 +456,7 @@ void init_hclStretchLinkConstraintSetMxClass()
     hkClass_ctor(hclStretchLinkConstraintSetMxClass, "hclStretchLinkConstraintSetMx", hclConstraintSetClass, 64, 0, 0, 0, 0, hclStretchLinkConstraintSetMxClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f500
+// @f4 0x142b0f500  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:109
 struct hkClass;
 struct hkClassMember;
 struct hkClassEnum;
@@ -475,7 +475,7 @@ void init_hclStretchLinkConstraintSetMxSingleClass()
     hkClass_ctor(&hclStretchLinkConstraintSetMxSingleClass, "hclStretchLinkConstraintSetMxSingle", 0, 0x10, 0, 0, 0, 0, hclStretchLinkConstraintSetMx_SingleClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f560
+// @f4 0x142b0f560  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetMxReflection.cpp:200
 extern const char* hclStretchLinkConstraintSetMxTypeInfo;
 extern const char* hclStretchLinkConstraintSetMxTypeInfo_m_scopedName;
 extern void* hclStretchLinkConstraintSetMxTypeInfo_m_finishLoadedObjectFunction;

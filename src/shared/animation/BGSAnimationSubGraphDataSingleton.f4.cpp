@@ -31,7 +31,7 @@
 #include "types/IRaceSubGraphDataFunctor.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1400301e0
+// @f4 0x1400301e0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:121
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -174,7 +174,7 @@ bool BGSAnimationSubGraphDataSingleton::AddSubGraphData(unsigned int aOwningRace
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140030420
+// @f4 0x140030420  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:161
 namespace ns_BGSAnimationSubGraphDataSingleton_AddMatchedRace {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -506,7 +506,7 @@ bool BGSAnimationSubGraphDataSingleton::AddMatchedRace(unsigned int auiRaceFormI
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_AddMatchedRace
 
-// @f4 0x140030600
+// @f4 0x140030600  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:186
 namespace ns_BGSAnimationSubGraphDataSingleton_ClearSubGraphData {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -757,7 +757,7 @@ void BGSAnimationSubGraphDataSingleton::ClearSubGraphData(unsigned int aRaceForm
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ClearSubGraphData
 
-// @f4 0x1400307b0
+// @f4 0x1400307b0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:229
 namespace ns_BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData {
 struct Slot {
     uint32_t key;
@@ -833,7 +833,7 @@ bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t auiRaceF
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData
 
-// @f4 0x1400309c0
+// @f4 0x1400309c0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:273
 namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData {
 struct Object {
     uint8_t unk00[0x10];
@@ -920,7 +920,7 @@ bool BGSAnimationSubGraphDataSingleton::HasSubgraphData(uint32_t auiRaceFormID, 
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData
 
-// @f4 0x140030b50
+// @f4 0x140030b50  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:315
 namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSScrapArray {
 // Looks up the animation subgraph data of a race and identifier under the singleton's read lock; when found, copies
 // its graph name out and appends its animation paths to the caller's array, and answers whether it was found.
@@ -1010,7 +1010,7 @@ bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFor
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSScrapArray
 
-// @f4 0x140030bf0
+// @f4 0x140030bf0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:335
 namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_SubGraphData {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -1049,7 +1049,7 @@ bool LocalFn(Obj0030bf0* self, uint32_t auiRaceFormID, void* arIdentifier, void*
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_SubGraphData
 
-// @f4 0x140030c80
+// @f4 0x140030c80  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:352
 namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
@@ -1130,7 +1130,7 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace
 
-// @f4 0x140030d50
+// @f4 0x140030d50  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:363
 namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_2 {
 template<class T> struct BSAutoReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -1220,7 +1220,7 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(unsigned int aRaceForm
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_2
 
-// @f4 0x140030e20
+// @f4 0x140030e20  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:376
 namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role {
 struct Slot {
     uint32_t key;
@@ -1296,7 +1296,7 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID
 }
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role
 
-// @f4 0x140030f00
+// @f4 0x140030f00  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:387
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSubGraphDataSingleton_GetOrCreateSubGraphIndex {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1597,7 +1597,7 @@ unsigned int BGSAnimationSubGraphDataSingleton::GetOrCreateSubGraphIndex(unsigne
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_GetOrCreateSubGraphIndex
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140031d60
+// @f4 0x140031d60  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:598
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RaceSubGraphData_InitializeData {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1698,7 +1698,7 @@ void RaceSubGraphData::InitializeData()
 }   // namespace ns_RaceSubGraphData_InitializeData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140031f30
+// @f4 0x140031f30  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:639
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1920,7 +1920,7 @@ bool RaceSubGraphData::GetBestMatch(const Role& areRole, const IKeywordFormBase&
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140032230
+// @f4 0x140032230  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:734
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RaceSubGraphData_HasSubGraphData {
@@ -2094,7 +2094,7 @@ bool RaceSubGraphData::HasSubGraphData(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140032cc0
+// @f4 0x140032cc0  bscore/BSTArray.inl:140
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc {
 
 
@@ -2221,7 +2221,7 @@ Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc
 
-// @f4 0x140032f90
+// @f4 0x140032f90  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BGSKeyword {
 // src: PC_PDB_2019 0x140032f90
@@ -2312,7 +2312,7 @@ template bool BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> >::Appen
 }   // namespace ns_BSTArray_AppendTo_BGSKeyword
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400330c0
+// @f4 0x1400330c0  bscore/BSTArray.inl:238
 namespace ns_BSTArray_AppendTo_BSFixedString_8_32 {
 // src: PC_PDB_2019 0x1400330c0
 
@@ -2422,7 +2422,7 @@ template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::AppendTo<
     BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>&) const;
 }   // namespace ns_BSTArray_AppendTo_BSFixedString_8_32
 
-// @f4 0x1400332a0
+// @f4 0x1400332a0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x1400332a0
@@ -2510,7 +2510,7 @@ template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::AppendTo<
 }   // namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScrapArrayAllocator
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400339b0
+// @f4 0x1400339b0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2 {
 struct Item { uint8_t pad00[0x18]; uint8_t flags; };
 struct Ctx {
@@ -2581,7 +2581,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2
 
-// @f4 0x140033b00
+// @f4 0x140033b00  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_cc347b25 {
 struct Item { uint8_t pad00[0x18]; uint8_t flags; };
 struct Ctx {

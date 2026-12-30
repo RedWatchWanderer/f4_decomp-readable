@@ -8,7 +8,7 @@
 #include "shared/hclConstraintSet.h"
 #include "types/hclAction.h"
 
-// @f4 0x141ec1880
+// @f4 0x141ec1880  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:69
 class hclSimClothPose;
 
 class hclSimClothData : public hkReferencedObject {
@@ -103,7 +103,7 @@ hclSimClothData::hclSimClothData(const char *name, int numParticles)
     m_perParticlePinchDetectionEnabledFlags.setSize(numParticles, false);
 }
 
-// @f4 0x141ec1b40
+// @f4 0x141ec1b40  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:76
 namespace ns_hclSimClothData_dtor {
 // hclSimClothData::~hclSimClothData (src: RTTI vtable name stored first). Releases the
 // referenced objects held in five pointer arrays, then the member arrays are freed.
@@ -218,7 +218,7 @@ hclSimClothData::~hclSimClothData()
 }
 }   // namespace ns_hclSimClothData_dtor
 
-// @f4 0x141ec2f30
+// @f4 0x141ec2f30  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hclSimClothData_ParticleData_setSize {
 
 

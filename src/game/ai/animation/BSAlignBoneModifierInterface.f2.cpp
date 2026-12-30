@@ -4,7 +4,7 @@
 #include <emmintrin.h>
 #include <math.h>
 
-// @f4 0x140834280
+// @f4 0x140834280  bshavok/bhkconvert.h:391
 struct Quaternion
 {
     float w, x, y, z;

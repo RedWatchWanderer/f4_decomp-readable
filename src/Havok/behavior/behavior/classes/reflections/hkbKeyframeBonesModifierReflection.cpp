@@ -8,17 +8,17 @@
 #include "shared/hkTypeInfo.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de4c20
+// @f4 0x141de4c20  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:141
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbKeyframeBonesModifierKeyframeInfo() {
 }
 
-// @f4 0x141de4c30
+// @f4 0x141de4c30  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:147
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbKeyframeBonesModifierKeyframeInfo() {
 }
 
-// @f4 0x141de4c40
+// @f4 0x141de4c40  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:222
 void hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbKeyframeBonesModifier(void* object)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbKeyframeBonesModifier(void* object)
         hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de4c60
+// @f4 0x141de4c60  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:228
 namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier {
 struct hkbKeyframeBonesModifier;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkbKeyframeBonesModifier(hkbKeyframeBonesModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbKeyframeBonesModifier
 
-// @f4 0x141de4c70
+// @f4 0x141de4c70  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:232
 namespace ns_getVtablehkbKeyframeBonesModifier {
 // src: PC_PDB_2019 0x141de4c70
 
@@ -65,7 +65,7 @@ void* getVtablehkbKeyframeBonesModifier()
 }
 }   // namespace ns_getVtablehkbKeyframeBonesModifier
 
-// @f4 0x142afd400
+// @f4 0x142afd400  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:212
 extern unsigned char hkbKeyframeBonesModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbKeyframeBonesModifierClass[];
@@ -77,7 +77,7 @@ void init_hkbKeyframeBonesModifierClass()
     hkClass_ctor(hkbKeyframeBonesModifierClass, "hkbKeyframeBonesModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbKeyframeBonesModifierClass_Members, 2, 0, 0, 0, 3);
 }
 
-// @f4 0x142afd470
+// @f4 0x142afd470  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:131
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -102,7 +102,7 @@ void hkClassInit_hkbKeyframeBonesModifierKeyframeInfo()
                   0, 0, hkbKeyframeBonesModifier_KeyframeInfoClass_Members, 4, hkbKeyframeBonesModifierKeyframeInfo_Default, 0, 0, 0);
 }
 
-// @f4 0x142afd4e0
+// @f4 0x142afd4e0  Havok/behavior/behavior/classes/reflections/hkbKeyframeBonesModifierReflection.cpp:254
 extern hkTypeInfo hkbKeyframeBonesModifierTypeInfo;
 const void* getVtablehkbKeyframeBonesModifier();
 void finishLoadedObjecthkbKeyframeBonesModifier(void* object, int finishing);

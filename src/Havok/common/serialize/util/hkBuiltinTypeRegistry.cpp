@@ -17,7 +17,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkClass.h"
 
-// @f4 0x1415054a0
+// @f4 0x1415054a0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:30
 namespace ns_hkBuiltinTypeRegistry_addType {
 class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finish; void* m_cleanup; const void* m_vtable; unsigned long long m_size; };
 
@@ -59,7 +59,7 @@ void hkBuiltinTypeRegistry::addType(const hkTypeInfo* info, const hkClass* klass
 }
 }   // namespace ns_hkBuiltinTypeRegistry_addType
 
-// @f4 0x1415056d0
+// @f4 0x1415056d0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1415056d0
 // hkStringMap<hkClass const*, hkContainerHeapAllocator>::hkStringMap
@@ -85,7 +85,7 @@ hkStringMap<KEY, ALLOC>::hkStringMap()
 template class hkStringMap<hkClass const*, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_ctor
 
-// @f4 0x141505730
+// @f4 0x141505730  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:43
 namespace ns_hkDefaultBuiltinTypeRegistry_ctor {
 struct hkDefaultBuiltinTypeRegistry;
 
@@ -107,7 +107,7 @@ void* hkDefaultBuiltinTypeRegistry_ctor(hkDefaultBuiltinTypeRegistry* apArg1)
 }
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_ctor
 
-// @f4 0x141505760
+// @f4 0x141505760  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.h:21
 namespace ns_hkDefaultClassNameRegistry_ctor {
 // addr: 0x141505760
 // src: reasoned name -- hkDefaultClassNameRegistry constructor
@@ -141,7 +141,7 @@ hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_ctor(hkDefaultClassNameRe
 }
 }   // namespace ns_hkDefaultClassNameRegistry_ctor
 
-// @f4 0x1415057b0
+// @f4 0x1415057b0  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:23
 namespace ns_hkDynamicClassNameRegistry_ctor {
 extern const void* const hkDynamicClassNameRegistry_vftable[];
 
@@ -177,7 +177,7 @@ hkDynamicClassNameRegistry::hkDynamicClassNameRegistry(char const* name)
 }
 }   // namespace ns_hkDynamicClassNameRegistry_ctor
 
-// @f4 0x141505820
+// @f4 0x141505820  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_dtor {
 
 class hkMemoryAllocator
@@ -225,7 +225,7 @@ hkArray<const hkClass*, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_dtor
 
-// @f4 0x141505890
+// @f4 0x141505890  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
@@ -307,7 +307,7 @@ void* hkVtableClassRegistry_dtor(hkVtableClassRegistry* apArg1)
 }
 }   // namespace ns_hkVtableClassRegistry_dtor
 
-// @f4 0x1415059b0
+// @f4 0x1415059b0  Havok/common/serialize/util/hkBuiltinTypeRegistry.h:24
 namespace ns_hkBuiltinTypeRegistry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -337,7 +337,7 @@ void hkBuiltinTypeRegistry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkBuiltinTypeRegistry_operator_new
 
-// @f4 0x1415059e0
+// @f4 0x1415059e0  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.h:20
 namespace ns_hkDefaultClassNameRegistry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -367,7 +367,7 @@ void hkDefaultClassNameRegistry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDefaultClassNameRegistry_operator_new
 
-// @f4 0x141505a10
+// @f4 0x141505a10  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:22
 namespace ns_hkTypeInfoRegistry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -397,7 +397,7 @@ void hkTypeInfoRegistry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTypeInfoRegistry_operator_new
 
-// @f4 0x141505a40
+// @f4 0x141505a40  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:23
 namespace ns_hkVtableClassRegistry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -427,7 +427,7 @@ void hkVtableClassRegistry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkVtableClassRegistry_operator_new
 
-// @f4 0x141505a70
+// @f4 0x141505a70  Havok/common/serialize/util/hkBuiltinTypeRegistry.h:24
 namespace ns_hkBuiltinTypeRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -444,7 +444,7 @@ void hkBuiltinTypeRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkBuiltinTypeRegistry_operator_delete
 
-// @f4 0x141505ac0
+// @f4 0x141505ac0  Havok/common/base/reflection/registry/hkClassNameRegistry.h:17
 namespace ns_hkClassNameRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -461,7 +461,7 @@ void hkClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkClassNameRegistry_operator_delete
 
-// @f4 0x141505b10
+// @f4 0x141505b10  Havok/common/base/reflection/registry/hkDefaultClassNameRegistry.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -476,7 +476,7 @@ void hkDefaultClassNameRegistry_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141505b60
+// @f4 0x141505b60  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:20
 namespace ns_hkDynamicClassNameRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -493,7 +493,7 @@ void hkDynamicClassNameRegistry_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkDynamicClassNameRegistry_operator_delete
 
-// @f4 0x141505bb0
+// @f4 0x141505bb0  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:23
 namespace ns_hkVtableClassRegistry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -745,7 +745,7 @@ void* hkVtableClassRegistry_scalar_deleting_dtor(hkVtableClassRegistry* apArg1, 
 }
 }   // namespace ns_hkVtableClassRegistry_scalar_deleting_dtor
 
-// @f4 0x141505ed0
+// @f4 0x141505ed0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -773,7 +773,7 @@ void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* b
 }
 }   // namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry
 
-// @f4 0x141505f30
+// @f4 0x141505f30  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkClass_expandOne {
 
 class hkArrayUtil
@@ -808,7 +808,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<const hkClass*>;
 }   // namespace ns_hkArrayBase_hkClass_expandOne
 
-// @f4 0x141505f80
+// @f4 0x141505f80  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkClass_pushBack {
 
 class hkArrayUtil
@@ -855,7 +855,7 @@ public:
 template void hkArrayBase<const hkClass*>::_pushBack(hkMemoryAllocator& alloc, const hkClass* const& t);
 }   // namespace ns_hkArrayBase_hkClass_pushBack
 
-// @f4 0x141505fe0
+// @f4 0x141505fe0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141505fe0)
 
@@ -870,7 +870,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141506040
+// @f4 0x141506040  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandOne {
 struct QwordArray {
     uint64_t* data;
@@ -893,7 +893,7 @@ uint64_t* hkArray_hkClass_hkContainerHeapAllocator_expandOne(QwordArray* array)
 }
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1415060a0
+// @f4 0x1415060a0  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:39
 namespace ns_hkDynamicClassNameRegistry_getClassByName {
 struct hkDynamicClassNameRegistry;
 
@@ -911,7 +911,7 @@ void hkDynamicClassNameRegistry_getClassByName(hkDynamicClassNameRegistry* apArg
 }
 }   // namespace ns_hkDynamicClassNameRegistry_getClassByName
 
-// @f4 0x1415060b0
+// @f4 0x1415060b0  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:41
 namespace ns_hkVtableClassRegistry_getClassFromVirtualInstance {
 struct Object;
 struct hkVtableClassRegistry;
@@ -935,7 +935,7 @@ void hkVtableClassRegistry_getClassFromVirtualInstance(hkVtableClassRegistry* ap
 }
 }   // namespace ns_hkVtableClassRegistry_getClassFromVirtualInstance
 
-// @f4 0x1415060c0
+// @f4 0x1415060c0  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:31
 namespace ns_hkVtableClassRegistry_getClassFromVtable {
 struct hkVtableClassRegistry;
 
@@ -953,7 +953,7 @@ void hkVtableClassRegistry_getClassFromVtable(hkVtableClassRegistry* apArg1, voi
 }
 }   // namespace ns_hkVtableClassRegistry_getClassFromVtable
 
-// @f4 0x1415060d0
+// @f4 0x1415060d0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:61
 namespace ns_hkDefaultBuiltinTypeRegistry_getClassNameRegistry {
 extern void* hkSingleton_hkDefaultClassNameRegistry_s_instance;
 
@@ -963,7 +963,7 @@ void* hkDefaultBuiltinTypeRegistry_getClassNameRegistry()
 }
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_getClassNameRegistry
 
-// @f4 0x1415060e0
+// @f4 0x1415060e0  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:45
 namespace ns_hkDynamicClassNameRegistry_getClasses {
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
@@ -1052,7 +1052,7 @@ void hkDynamicClassNameRegistry::getClasses(hkArray<const hkClass*>& classes) co
 }
 }   // namespace ns_hkDynamicClassNameRegistry_getClasses
 
-// @f4 0x1415061a0
+// @f4 0x1415061a0  Havok/common/base/reflection/registry/hkVtableClassRegistry.h:59
 namespace ns_hkVtableClassRegistry_getClasses {
 class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVtableClassRegistry>
 {
@@ -1079,13 +1079,13 @@ void hkVtableClassRegistry::getClasses(hkArray<const hkClass*>& classes) const
 }
 }   // namespace ns_hkVtableClassRegistry_getClasses
 
-// @f4 0x141506330
+// @f4 0x141506330  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:27
 uint64_t hkDynamicClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x141506340
+// @f4 0x141506340  Havok/common/base/container/pointermap/hkMap.h:298
 namespace ns_hkMapBase_getNext {
 struct Entry
 {
@@ -1121,7 +1121,7 @@ int64_t hkMapBase_getNext(Container* object, int32_t it)
 }
 }   // namespace ns_hkMapBase_getNext
 
-// @f4 0x141506380
+// @f4 0x141506380  Havok/common/base/container/pointermap/hkpointermap.h:269
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext {
 struct Entry
 {
@@ -1157,7 +1157,7 @@ int64_t hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext(Container* ob
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getNext
 
-// @f4 0x1415063c0
+// @f4 0x1415063c0  Havok/common/base/container/stringmap/hkstringmap.h:155
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
@@ -1166,7 +1166,7 @@ void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
     return;
 }
 
-// @f4 0x1415063d0
+// @f4 0x1415063d0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkClass_getSize {
 // src: PC_PDB_2019 0x1415063d0  int hkArrayBase<hkClass const*>::getSize() const
 struct hkArrayBase
@@ -1182,7 +1182,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkClass_getSize
 
-// @f4 0x1415063e0
+// @f4 0x1415063e0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:56
 namespace ns_hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry {
 extern void* hkSingleton_hkTypeInfoRegistry_s_instance;
 
@@ -1192,7 +1192,7 @@ void* hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry()
 }
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry
 
-// @f4 0x1415063f0
+// @f4 0x1415063f0  Havok/common/base/container/pointermap/hkMap.h:282
 namespace ns_hkMapBase_getValue {
 struct Table
 {
@@ -1205,7 +1205,7 @@ void* hkMapBase_getValue(Table* table, int it)
 }
 }   // namespace ns_hkMapBase_getValue
 
-// @f4 0x141506400
+// @f4 0x141506400  Havok/common/base/container/pointermap/hkpointermap.h:257
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue {
 struct Table
 {
@@ -1218,7 +1218,7 @@ void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue(Table* table, 
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getValue
 
-// @f4 0x141506410
+// @f4 0x141506410  Havok/common/base/container/stringmap/hkstringmap.h:143
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_hkClass_hkContainerHeapAllocator_getValue(void)
@@ -1227,7 +1227,7 @@ void hkStringMap_hkClass_hkContainerHeapAllocator_getValue(void)
     return;
 }
 
-// @f4 0x141506420
+// @f4 0x141506420  Havok/common/base/reflection/hkTypeInfo.h:45
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -1276,7 +1276,7 @@ void * Object20::hkTypeInfo_getVtable()
     return this->unk20;
 }
 
-// @f4 0x141506430
+// @f4 0x141506430  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:66
 extern void* hkSingleton_hkVtableClassRegistry_s_instance;
 
 void* hkDefaultBuiltinTypeRegistry_getVtableClassRegistry()
@@ -1284,7 +1284,7 @@ void* hkDefaultBuiltinTypeRegistry_getVtableClassRegistry()
     return hkSingleton_hkVtableClassRegistry_s_instance;
 }
 
-// @f4 0x141506440
+// @f4 0x141506440  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault {
 void hkMapBase_getWithDefault_uint64();
 
@@ -1295,7 +1295,7 @@ void hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault(void)
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_getWithDefault
 
-// @f4 0x141506450
+// @f4 0x141506450  Havok/common/base/container/stringmap/hkstringmap.h:87
 namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getWithDefault {
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
@@ -1306,7 +1306,7 @@ void hkStringMap_hkClass_hkContainerHeapAllocator_getWithDefault(void)
 }
 }   // namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_getWithDefault
 
-// @f4 0x141506460
+// @f4 0x141506460  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:49
 namespace ns_hkDefaultBuiltinTypeRegistry_init {
 // src: reasoned (stand-in types)
 class hkTypeInfo;
@@ -1356,7 +1356,7 @@ void hkDefaultBuiltinTypeRegistry::init() {
 }
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_init
 
-// @f4 0x141506580
+// @f4 0x141506580  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1365,7 +1365,7 @@ void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* a
     return apArg2;
 }
 
-// @f4 0x1415065a0
+// @f4 0x1415065a0  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:76
 namespace ns_hkDynamicClassNameRegistry_merge_hkStringMap {
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
@@ -1459,7 +1459,7 @@ void hkDynamicClassNameRegistry::merge(const hkStringMap<const hkClass*>& mergeF
 }
 }   // namespace ns_hkDynamicClassNameRegistry_merge_hkStringMap
 
-// @f4 0x141506630
+// @f4 0x141506630  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:87
 namespace ns_hkDynamicClassNameRegistry_merge_hkClassNameRegistry {
 class Allocator;
 
@@ -1527,7 +1527,7 @@ void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClas
 }
 }   // namespace ns_hkDynamicClassNameRegistry_merge_hkClassNameRegistry
 
-// @f4 0x1415066f0
+// @f4 0x1415066f0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1591,7 +1591,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141506750
+// @f4 0x141506750  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:59
 namespace ns_hkDynamicClassNameRegistry_registerClass {
 class hkClass;
 struct hkDynamicClassNameRegistry
@@ -1613,7 +1613,7 @@ void hkDynamicClassNameRegistry_registerClass(hkDynamicClassNameRegistry* self, 
 }
 }   // namespace ns_hkDynamicClassNameRegistry_registerClass
 
-// @f4 0x141506790
+// @f4 0x141506790  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:65
 namespace ns_hkDynamicClassNameRegistry_registerList {
 struct Object;
 
@@ -1641,7 +1641,7 @@ void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* process
 }
 }   // namespace ns_hkDynamicClassNameRegistry_registerList
 
-// @f4 0x1415067e0
+// @f4 0x1415067e0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:67
 struct ItemLink
 {
     void* value;
@@ -1667,7 +1667,7 @@ void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
     }
 }
 
-// @f4 0x141506aa0
+// @f4 0x141506aa0  Havok/common/base/object/hkSingleton.h:34
 namespace ns_hkSingleton_hkTypeInfoRegistry_replaceInstance {
 
 class hkTypeInfoRegistry : public hkReferencedObject
@@ -1690,7 +1690,7 @@ public:
 template void hkSingleton<hkTypeInfoRegistry>::replaceInstance(hkTypeInfoRegistry*);
 }   // namespace ns_hkSingleton_hkTypeInfoRegistry_replaceInstance
 
-// @f4 0x141506b00
+// @f4 0x141506b00  Havok/common/base/object/hkSingleton.h:34
 namespace ns_hkSingleton_hkVtableClassRegistry_replaceInstance {
 // src: PC_PDB_2019 0x141506b00
 // Havok/Common/Serialize/Util/hkBuiltinTypeRegistry.cpp: swaps the vtable class registry singleton, dropping
@@ -1723,7 +1723,7 @@ void hkSingleton<hkVtableClassRegistry>::replaceInstance(hkVtableClassRegistry* 
 }
 }   // namespace ns_hkSingleton_hkVtableClassRegistry_replaceInstance
 
-// @f4 0x141506b60
+// @f4 0x141506b60  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:33
 namespace ns_hkDynamicClassNameRegistry_setName {
 // src: PC_PDB_2019 0x141506b60
 class hkDynamicClassNameRegistry {
@@ -1737,7 +1737,7 @@ void hkDynamicClassNameRegistry::setName(char const * name)
 }
 }   // namespace ns_hkDynamicClassNameRegistry_setName
 
-// @f4 0x142adfe90
+// @f4 0x142adfe90  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:26
 extern unsigned char hkBuiltinTypeRegistry_StaticLinkedClasses[];
 extern unsigned char hkHavokCurrentClasses_hkHavokDefaultClassRegistry[];
 
@@ -1751,7 +1751,7 @@ void init_hkHavokCurrentClasses_hkHavokDefaultClassRegistry(void*, void*, uint32
     atexit_atonexit(atexit_hkHavokCurrentClasses_hkHavokDefaultClassRegistry);
 }
 
-// @f4 0x142adfed0
+// @f4 0x142adfed0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:99
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkBuiltinTypeRegistry_m_next;

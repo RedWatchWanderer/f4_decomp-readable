@@ -15,7 +15,7 @@
 #include "shared/ListNode.h"
 #include "BSNonReentrantSpinLock.h"
 
-// @f4 0x141b60b10
+// @f4 0x141b60b10  bssystem/BSTaskJobber.cpp:26
 namespace ns_BSTaskJobber_Task_ctor {
 // Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
 // src: original RTTI ??_7Task@BSTaskJobber@@6B@. Explicit ABI storage view.
@@ -27,7 +27,7 @@ Task* Task::BSTaskJobber_Task_ctor(){vtable=BSTaskJobber_Task_vftable;memset(&fi
 }
 }   // namespace ns_BSTaskJobber_Task_ctor
 
-// @f4 0x141b60b30
+// @f4 0x141b60b30  bssystem/BSTaskJobber.cpp:30
 namespace ns_BSTaskJobber_Task_dtor {
 // The destructor of BSTaskJobber::Task: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -44,7 +44,7 @@ BSTaskJobber::Task::~Task()
 }
 }   // namespace ns_BSTaskJobber_Task_dtor
 
-// @f4 0x141b60b50
+// @f4 0x141b60b50  bssystem/BSTaskJobber.cpp:34
 namespace ns_BSTaskJobber_Task_TaskYield {
 void* BSTaskJobber_YieldTask(void* owner, void* task);
 
@@ -62,7 +62,7 @@ void* Task::TaskYield()
 }
 }   // namespace ns_BSTaskJobber_Task_TaskYield
 
-// @f4 0x141b60b70
+// @f4 0x141b60b70  bssystem/BSTaskJobber.cpp:55
 namespace ns_BSTaskJobber_ctor {
 // src: PC_PDB_2019 0x141b60b70
 
@@ -138,7 +138,7 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 }
 }   // namespace ns_BSTaskJobber_ctor
 
-// @f4 0x141b60c30
+// @f4 0x141b60c30  bssystem/BSTaskJobber.cpp:70
 extern "C" void* BSTaskJobber_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
@@ -155,7 +155,7 @@ extern "C" void BSTaskJobber_dtor(void* self)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
 
-// @f4 0x141b60de0
+// @f4 0x141b60de0  bssystem/BSTaskJobber.cpp:130
 namespace ns_BSTaskJobber_Shutdown {
 extern "C" void BSTaskJobber_Reset(void* self);
 extern "C" void BSJobs_JobList_dtor(void* self);
@@ -194,7 +194,7 @@ extern "C" void BSTaskJobber_Shutdown(BSTaskJobber* self)
 }
 }   // namespace ns_BSTaskJobber_Shutdown
 
-// @f4 0x141b60e90
+// @f4 0x141b60e90  bssystem/BSTaskJobber.cpp:240
 namespace ns_BSTaskJobber_AttachTask {
 // The intrusive list node.  src: reasoned name
 struct Task {
@@ -234,7 +234,7 @@ bool BSTaskJobber::AttachTask(Task* apTask)
 }
 }   // namespace ns_BSTaskJobber_AttachTask
 
-// @f4 0x141b60ee0
+// @f4 0x141b60ee0  bssystem/BSTaskJobber.cpp:253
 namespace ns_BSTaskJobber_ForceProcess {
 struct BSNonReentrantSpinLock
 {
@@ -286,7 +286,7 @@ void BSTaskJobber::ForceProcess(float afUpdateBudgetMS)
 }
 }   // namespace ns_BSTaskJobber_ForceProcess
 
-// @f4 0x141b60fb0
+// @f4 0x141b60fb0  bssystem/BSTaskJobber.cpp:282
 namespace ns_BSTaskJobber_YieldTask {
 
 struct BSTaskJobber {
@@ -328,7 +328,7 @@ void BSTaskJobber::YieldTask(ListNode* apTask, void* data)
 }
 }   // namespace ns_BSTaskJobber_YieldTask
 
-// @f4 0x141b61050
+// @f4 0x141b61050  bssystem/BSTaskJobber.cpp:291
 namespace ns_BSTaskJobber_Flush {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -460,7 +460,7 @@ void BSTaskJobber::Flush()
 }
 }   // namespace ns_BSTaskJobber_Flush
 
-// @f4 0x141b611e0
+// @f4 0x141b611e0  bssystem/BSTaskJobber.cpp:106
 namespace ns_BSTaskJobber_Reset {
 bool BSJobs_JobList_IsSubmitted(void* object);
 void BSJobs_JobList_Wait(void* object);
@@ -531,7 +531,7 @@ void BSTaskJobber::Reset()
 }
 }   // namespace ns_BSTaskJobber_Reset
 
-// @f4 0x141b612f0
+// @f4 0x141b612f0  bssystem/BSTaskJobber.cpp:351
 struct Node {
     void* vtable;
     Node* next;
@@ -549,7 +549,7 @@ extern "C" void BSTaskJobber_JobFn(Node* self)
     } while (node != nullptr);
 }
 
-// @f4 0x141b61340
+// @f4 0x141b61340  bssystem/BSTaskJobber.cpp:309
 namespace ns_BSTaskJobber_lambda_224d95ed_operator_call {
 namespace BSJobs {
 class JobList {
@@ -667,7 +667,7 @@ void* ScalarDeletingDestructor(BSTaskJobber::Task* object, unsigned int flags)
 }
 }   // namespace ns_BSTaskJobber_Task_scalar_deleting_dtor
 
-// @f4 0x141b614d0
+// @f4 0x141b614d0  bssystem/BSTaskJobber.cpp:178
 #pragma push_macro("_VARIADIC_MAX")
 #define _VARIADIC_MAX 10
 
@@ -751,7 +751,7 @@ bool BSTaskJobber::AddTaskJob(Task* apTask)
 }
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x141b615c0
+// @f4 0x141b615c0  bssystem/BSTaskJobber.cpp:145
 namespace ns_BSTaskJobber_GetJobListAvailable {
 extern "C" bool BSJobs_JobList_IsSubmitted(void* ptr);
 extern "C" bool BSJobs_JobList_TryWait(void* ptr);
@@ -785,7 +785,7 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
 }
 }   // namespace ns_BSTaskJobber_GetJobListAvailable
 
-// @f4 0x141b61690
+// @f4 0x141b61690  bssystem/BSTaskJobber.cpp:164
 uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
 void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t self)

@@ -95,7 +95,7 @@ void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_in
     }
 }
 
-// @f4 0x142483730
+// @f4 0x142483730  bsmovie/MoviePlayer.cpp:54
 struct Object;
 
 struct Object
@@ -116,7 +116,7 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 auiArg1, 
 	return apThis;
 }
 
-// @f4 0x142483750
+// @f4 0x142483750  bsmovie/MoviePlayer.cpp:65
 namespace ns_Movie_ctor {
 #pragma pack(push, 1)
 struct Movie
@@ -147,7 +147,7 @@ Movie* Movie_ctor(Movie* apThis)
 }
 }   // namespace ns_Movie_ctor
 
-// @f4 0x142483790
+// @f4 0x142483790  bsmovie/MoviePlayer.cpp:70
 namespace ns_Movie_dtor {
 struct Movie;
 
@@ -173,7 +173,7 @@ void Movie_dtor(Movie* apThis)
 }
 }   // namespace ns_Movie_dtor
 
-// @f4 0x1424837d0
+// @f4 0x1424837d0  bsmovie/MoviePlayer.cpp:100
 namespace ns_Movie_Play {
 struct MoviePlayer
 {
@@ -228,7 +228,7 @@ bool SessionProcessor::RunWithSessions(void* arSettings)
 }
 }   // namespace ns_Movie_Play
 
-// @f4 0x1424838b0
+// @f4 0x1424838b0  bsmovie/MoviePlayer.cpp:171
 namespace ns_Movie_PlayBackground {
 extern "C" bool Movie_LoadBink(void* self);
 
@@ -259,7 +259,7 @@ extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
 }
 }   // namespace ns_Movie_PlayBackground
 
-// @f4 0x142483910
+// @f4 0x142483910  bsmovie/MoviePlayer.cpp:148
 namespace ns_Movie_Stop {
 extern "C" __declspec(dllimport) int __stdcall BinkClose(void* bink);
 extern "C" void* pMoviePlayer;
@@ -303,7 +303,7 @@ extern "C" void Movie_Stop(Movie* self)
 }
 }   // namespace ns_Movie_Stop
 
-// @f4 0x1424839f0
+// @f4 0x1424839f0  bsmovie/MoviePlayer.cpp:201
 namespace ns_Movie_AppendSuffixToFilename {
 class Movie // src: PC_PDB_2019
 {
@@ -335,7 +335,7 @@ void Movie::AppendSuffixToFilename(char* apPath, size_t aPathSize, const char* c
 }
 }   // namespace ns_Movie_AppendSuffixToFilename
 
-// @f4 0x142483ac0
+// @f4 0x142483ac0  bsmovie/MoviePlayer.cpp:234
 // Sets the Bink sound track list.  src: symbol (__imp_BinkSetSoundTrack)
 extern "C" __declspec(dllimport) void BinkSetSoundTrack(unsigned int aCount, unsigned int* aTracks);
 
@@ -348,7 +348,7 @@ void Movie_SelectSoundTrack(unsigned int aTrack, unsigned int* aFlags)
     BinkSetSoundTrack(1, &track);
 }
 
-// @f4 0x142483af0
+// @f4 0x142483af0  bsmovie/MoviePlayer.cpp:245
 namespace ns_Movie_GetPreloadSizeLimit {
 struct Movie_GetPreloadSizeLimit_Settings
 {
@@ -374,7 +374,7 @@ uint32_t Movie_GetPreloadSizeLimit()
 }
 }   // namespace ns_Movie_GetPreloadSizeLimit
 
-// @f4 0x142483b20
+// @f4 0x142483b20  bsmovie/MoviePlayer.cpp:262
 namespace ns_Movie_ProcessEvent {
 extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, uint32_t track, int32_t volume);
 
@@ -402,7 +402,7 @@ int Movie::Movie_ProcessEvent(const float* arEvt)
 }
 }   // namespace ns_Movie_ProcessEvent
 
-// @f4 0x142483b60
+// @f4 0x142483b60  bsmovie/MoviePlayer.cpp:252
 namespace ns_Movie_SetupAudioHandler {
 struct BinkMovie;
 struct Movie;
@@ -436,7 +436,7 @@ void Movie::Movie_SetupAudioHandler(uint32_t aTrackID)
 }
 }   // namespace ns_Movie_SetupAudioHandler
 
-// @f4 0x142483bc0
+// @f4 0x142483bc0  bsmovie/MoviePlayer.cpp:270
 namespace ns_Movie_SetSoundVolume {
 extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, unsigned long trackID, long volume);
 
@@ -463,7 +463,7 @@ void Movie::Movie_SetSoundVolume(float aVolume)
 }
 }   // namespace ns_Movie_SetSoundVolume
 
-// @f4 0x142483c00
+// @f4 0x142483c00  bsmovie/MoviePlayer.cpp:305
 namespace ns_MoviePlayer_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -507,7 +507,7 @@ MoviePlayer::MoviePlayer() : movie(0), texture(0), sound(0), file(0), callback(0
 }
 }   // namespace ns_MoviePlayer_ctor
 
-// @f4 0x142483c60
+// @f4 0x142483c60  bsmovie/MoviePlayer.cpp:310
 namespace ns_MoviePlayer_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle); // src: kernel32 import
 
@@ -531,7 +531,7 @@ void MoviePlayer::MoviePlayer_dtor()
 }
 }   // namespace ns_MoviePlayer_dtor
 
-// @f4 0x1424840d0
+// @f4 0x1424840d0  bsmovie/MoviePlayer.cpp:429
 namespace ns_MoviePlayer_Update {
 struct Movie;
 struct BinkMovieStoppedPlayingEvent
@@ -617,7 +617,7 @@ bool MoviePlayer::Update()
 }
 }   // namespace ns_MoviePlayer_Update
 
-// @f4 0x1424841c0
+// @f4 0x1424841c0  bsmovie/MoviePlayer.cpp:405
 namespace ns_MoviePlayer_Stop {
 struct BinkMovie;
 
@@ -661,7 +661,7 @@ void MoviePlayer::Stop()
 }
 }   // namespace ns_MoviePlayer_Stop
 
-// @f4 0x142484220
+// @f4 0x142484220  bsmovie/MoviePlayer.cpp:417
 class DispatchInterface_1a {
 public:
 
@@ -680,7 +680,7 @@ void MoviePlayer_ClearPreloaded(uint64_t self)
     return;
 }
 
-// @f4 0x142484260
+// @f4 0x142484260  bsmovie/MoviePlayer.cpp:520
 namespace ns_MoviePlayer_Pause {
 extern "C" __declspec(dllimport) int BinkPause(void* bink, int pause);
 
@@ -714,7 +714,7 @@ void MoviePlayer::Pause()
 }
 }   // namespace ns_MoviePlayer_Pause
 
-// @f4 0x142484530
+// @f4 0x142484530  bsmovie/MoviePlayer.cpp:508
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -732,7 +732,7 @@ void MoviePlayer_StopSequence(UnkObject* self) {
     self->unk41 = 1;
 }
 
-// @f4 0x142484540
+// @f4 0x142484540  bsmovie/MoviePlayer.cpp:514
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
 struct MoviePlayer_WaitForSequenceToBegin_Struct {
@@ -753,7 +753,7 @@ extern "C" void MoviePlayer_WaitForSequenceToBegin(MoviePlayer_WaitForSequenceTo
     }
 }
 
-// @f4 0x142484580
+// @f4 0x142484580  bsmovie/MoviePlayer.cpp:545
 namespace ns_MoviePlayer_CalculateScale {
 struct MoviePlayer
 {
@@ -779,7 +779,7 @@ float MoviePlayer::CalculateScale(uint32_t afWidth, uint32_t afHeight, bool abLe
 }
 }   // namespace ns_MoviePlayer_CalculateScale
 
-// @f4 0x1424845d0
+// @f4 0x1424845d0  bsmovie/MoviePlayer.cpp:553
 namespace ns_MoviePlayer_CalculateXOffset {
 class MoviePlayer;
 
@@ -812,7 +812,7 @@ float MoviePlayer::CalculateXOffset(float afScale, unsigned int afWidth, bool ab
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
 
-// @f4 0x142484630
+// @f4 0x142484630  bsmovie/MoviePlayer.cpp:561
 namespace ns_MoviePlayer_CalculateYOffset {
 class MoviePlayer;
 
@@ -846,7 +846,7 @@ float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool a
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
 
-// @f4 0x1424846d0
+// @f4 0x1424846d0  bsmovie/MoviePlayer.cpp:584
 namespace ns_MoviePlayer_MovieLoadingThread {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -956,7 +956,7 @@ unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
 }
 }   // namespace ns_MoviePlayer_MovieLoadingThread
 
-// @f4 0x1424847c0
+// @f4 0x1424847c0  bsmovie/MoviePlayer.cpp:599
 namespace ns_MoviePlayer_MovieLoadingThreadWithSettings {
 // src: PC_PDB_2019 0x1424847c0 (MoviePlayer::MovieLoadingThreadWithSettings, BSMovie/MoviePlayer.cpp)
 // Loading-thread entry point: creates a Movie, opens the Bink file described by the settings, hands the movie to the
@@ -1050,7 +1050,7 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 }
 }   // namespace ns_MoviePlayer_MovieLoadingThreadWithSettings
 
-// @f4 0x1424848c0
+// @f4 0x1424848c0  bsmovie/MoviePlayer.cpp:617
 namespace ns_MoviePlayer_SetThreadLoadedMovie {
 class Movie;
 struct MoviePlayer
@@ -1075,7 +1075,7 @@ void MoviePlayer::SetThreadLoadedMovie(Movie* apMovie)
 }
 }   // namespace ns_MoviePlayer_SetThreadLoadedMovie
 
-// @f4 0x142484900
+// @f4 0x142484900  bsmovie/MoviePlayer.cpp:314
 namespace ns_MoviePlayer_StopCurrentMovie {
 // src: reasoned name. Stops the Bink movie queue: deletes the current movie; when another is queued it becomes the
 // current one and is un-paused (BinkPause(bink, 0)), and that one is deleted in turn, until none is left.
@@ -1116,7 +1116,7 @@ void BinkMovieQueue::Clear()
 }
 }   // namespace ns_MoviePlayer_StopCurrentMovie
 
-// @f4 0x142484980
+// @f4 0x142484980  bsmovie/MoviePlayer.cpp:289
 namespace ns_BinkAlloc {
 // src: reasoned name. Allocation hook of the audio code (BSAudio neighbours): takes a 32-bit size and allocates it
 // from the MemoryManager under memory context 0x46.
@@ -1156,7 +1156,7 @@ void* AudioMemoryAllocate(uint32_t num_bytes)
 }
 }   // namespace ns_BinkAlloc
 
-// @f4 0x142484a00
+// @f4 0x142484a00  bsmovie/MoviePlayer.cpp:295
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1173,7 +1173,7 @@ void BinkFree(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x142484a40
+// @f4 0x142484a40  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent {
 struct Manager {
     char pad00[0x10];
@@ -1312,7 +1312,7 @@ void* MoviePlayer_scalar_deleting_dtor(MoviePlayer* apArg1, int apArg2)
 }
 }   // namespace ns_MoviePlayer_scalar_deleting_dtor
 
-// @f4 0x142484c60
+// @f4 0x142484c60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1454,7 +1454,7 @@ void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_Notify
 
-// @f4 0x142484f70
+// @f4 0x142484f70  bsmovie/MoviePlayer.h:238
 // The object whose semaphore is released.  src: reasoned name
 struct MoviePlayer
 {

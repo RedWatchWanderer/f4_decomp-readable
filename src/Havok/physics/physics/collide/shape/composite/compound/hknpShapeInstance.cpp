@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141659a30
+// @f4 0x141659a30  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:40
 namespace ns_hknpShapeInstance_setShape {
 // src: PC_PDB_2019 0x141659a30
 // void hknpShapeInstance::setShape(hknpShape const* shape) (Havok/Physics/.../Compound/hknpShapeInstance.cpp):
@@ -47,7 +47,7 @@ void hknpShapeInstance::setShape(const hknpShape* shape)
 }
 }   // namespace ns_hknpShapeInstance_setShape
 
-// @f4 0x141659af0
+// @f4 0x141659af0  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:53
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpShapeInstance_setTransform {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -72,7 +72,7 @@ void hknpShapeInstance::setTransform(hkTransformf const& transform){
 }   // namespace ns_hknpShapeInstance_setTransform
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141659bc0
+// @f4 0x141659bc0  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:75
 namespace ns_hknpShapeInstance_setScale {
 // src: PC_PDB_2019 0x141659bc0
 
@@ -140,7 +140,7 @@ void hknpShapeInstance::setScale(const hkVector4f& scale, hknpShape::ScaleMode m
 }
 }   // namespace ns_hknpShapeInstance_setScale
 
-// @f4 0x141659c40
+// @f4 0x141659c40  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:16
 namespace ns_hknpShapeInstance_getFullTransform {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -169,7 +169,7 @@ void hknpShapeInstance::getFullTransform(hkTransformf& transformOut) const
 }
 }   // namespace ns_hknpShapeInstance_getFullTransform
 
-// @f4 0x141659c80
+// @f4 0x141659c80  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 struct hknpShapeInstance {
@@ -190,7 +190,7 @@ void hknpShapeInstance::getFullTransformInverse(hkTransformf& transformOut) cons
 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141659d20
+// @f4 0x141659d20  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.cpp:102
 namespace ns_hknpShapeInstance_calculateAabb {
 
 class hkRefCountedProperties;
@@ -296,7 +296,7 @@ void hknpShapeInstance::calculateAabb(hkAabb& aabbOut) const
 }
 }   // namespace ns_hknpShapeInstance_calculateAabb
 
-// @f4 0x141659ea0
+// @f4 0x141659ea0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpShape_operator_assign_hknpShapeInstance {
 
 class Obj : public hkReferencedObject {};

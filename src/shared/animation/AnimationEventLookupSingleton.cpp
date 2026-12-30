@@ -30,7 +30,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x14002acc0
+// @f4 0x14002acc0  shared/animation/AnimationEventLookupSingleton.cpp:87
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
 struct ImportantEventData;
 void BSFixedString_ctor(void*);
@@ -46,7 +46,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton(ImportantEventData* 
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton
 
-// @f4 0x14002ad00
+// @f4 0x14002ad00  shared/animation/AnimationEventLookupSingleton.cpp:92
 namespace ns_ImportantEventData_ctor_char {
 void BSFixedString_ctor_char(void*);
 void BSTArrayBase_ctor(void*);
@@ -61,7 +61,7 @@ void* ImportantEventData_ctor_char(void* self)
 }
 }   // namespace ns_ImportantEventData_ctor_char
 
-// @f4 0x14002ad40
+// @f4 0x14002ad40  shared/animation/AnimationEventLookupSingleton.cpp:97
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2 {
 struct ImportantEventData;
 void BSFixedString_ctor_2(void*);
@@ -76,7 +76,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(ImportantEventData
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2
 
-// @f4 0x14002ad80
+// @f4 0x14002ad80  shared/animation/AnimationEventLookupSingleton.cpp:103
 namespace ns_ImportantEventData_operator_eq {
 // src: PC_PDB_2019 (class name).  Equal strings share one pool entry, so equality compares the entries.
 class BSFixedString {
@@ -145,7 +145,7 @@ bool ImportantEventData::operator==(const ImportantEventData& arOther) const
 }
 }   // namespace ns_ImportantEventData_operator_eq
 
-// @f4 0x14002ae50
+// @f4 0x14002ae50  shared/animation/AnimationEventLookupSingleton.cpp:119
 namespace ns_BehaviorDataUtils_SetEventDataFindEventFunctorFunction {
 class NiObject {
 public:
@@ -160,7 +160,7 @@ bool NiObject::BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const NiOb
 }
 }   // namespace ns_BehaviorDataUtils_SetEventDataFindEventFunctorFunction
 
-// @f4 0x14002ae60
+// @f4 0x14002ae60  shared/animation/AnimationEventLookupSingleton.cpp:124
 namespace ns_AnimationEventLookupSingleton_InitSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphSpecificDataLookupSingleton[];
@@ -176,7 +176,7 @@ void AnimationEventLookupSingleton_InitSDM()
 }
 }   // namespace ns_AnimationEventLookupSingleton_InitSDM
 
-// @f4 0x14002ae90
+// @f4 0x14002ae90  shared/animation/AnimationEventLookupSingleton.cpp:129
 namespace ns_AnimationEventLookupSingleton_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 
@@ -191,7 +191,7 @@ void AnimationEventLookupSingleton_KillSDM()
 }
 }   // namespace ns_AnimationEventLookupSingleton_KillSDM
 
-// @f4 0x14002aec0
+// @f4 0x14002aec0  shared/animation/AnimationEventLookupSingleton.cpp:138
 namespace ns_AnimationEventLookupSingleton_GetClipGeneratorForEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 void BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent(void*, void*, void*, void*);
@@ -202,7 +202,7 @@ void AnimationEventLookupSingleton_GetClipGeneratorForEvent(void* arRootBehavior
 }
 }   // namespace ns_AnimationEventLookupSingleton_GetClipGeneratorForEvent
 
-// @f4 0x14002aee0
+// @f4 0x14002aee0  shared/animation/AnimationEventLookupSingleton.cpp:146
 namespace ns_AnimationEventLookupSingleton_ForEachImportantEventData {
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 void BehaviorGraphSpecificDataLookupSingleton_ForEachImportantEventData(void*, void*, void*);
@@ -213,14 +213,14 @@ void AnimationEventLookupSingleton_ForEachImportantEventData(void* arRootBehavio
 }
 }   // namespace ns_AnimationEventLookupSingleton_ForEachImportantEventData
 
-// @f4 0x14002af00
+// @f4 0x14002af00  shared/animation/AnimationEventLookupSingleton.cpp:153
 // src: the AnimEventInfoDirectory string literal returned by this getter.
 const char* GetAnimEventInfoDirectory()
 {
     return "Meshes/AnimTextData/AnimEventInfo/";
 }
 
-// @f4 0x14002af10
+// @f4 0x14002af10  shared/animation/AnimationEventLookupSingleton.cpp:196
 namespace ns_BehaviorNameRemappingSingleton_GetRemappedBehaviorName {
 namespace BSStringPool
 {
@@ -352,7 +352,7 @@ bool BehaviorNameRemappingSingleton::GetRemappedBehaviorName(BSFixedString& arRo
 }
 }   // namespace ns_BehaviorNameRemappingSingleton_GetRemappedBehaviorName
 
-// @f4 0x14002b010
+// @f4 0x14002b010  shared/animation/AnimationEventLookupSingleton.cpp:204
 namespace ns_IAnimationEventDataForEachFunctor_dtor {
 // Object whose vtable is installed here (src: RTTI IAnimationEventDataForEachFunctor).
 struct IAnimationEventDataForEachFunctor {
@@ -369,7 +369,7 @@ void ConstructIAnimationEventDataForEachFunctor(IAnimationEventDataForEachFuncto
 }
 }   // namespace ns_IAnimationEventDataForEachFunctor_dtor
 
-// @f4 0x14002b030
+// @f4 0x14002b030  shared/animation/AnimationEventLookupSingleton.cpp:209
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ctor {
 struct BehaviorGraphSpecificDataLookupSingleton
 {
@@ -454,7 +454,7 @@ BehaviorGraphSpecificDataLookupSingleton* BehaviorGraphSpecificDataLookupSinglet
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ctor
 
-// @f4 0x14002b290
+// @f4 0x14002b290  shared/animation/AnimationEventLookupSingleton.cpp:223
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataSetupEvent {
 extern "C" {
 uint64_t AnimationSystemUtils_GetDirectoryFileID(void* self);
@@ -482,7 +482,7 @@ int RegisterAnimEventInfo(void* self)
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataSetupEvent
 
-// @f4 0x14002b2f0
+// @f4 0x14002b2f0  shared/animation/AnimationEventLookupSingleton.cpp:252
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataCleanupEvent {
 // src: PC_PDB_2019 0x14002b2f0
 
@@ -592,7 +592,7 @@ BSEventNotifyControl BehaviorGraphSpecificDataLookupSingleton::ProcessEvent(
 } // namespace
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ProcessEvent_AnimationDataCleanupEvent
 
-// @f4 0x14002b3f0
+// @f4 0x14002b3f0  shared/animation/AnimationEventLookupSingleton.cpp:263
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent {
 // Pooled string handle: BehaviorDataUtils_SetEventDataFindEventFunctorFunction compares two handles, BSFixedString_operator_assign assigns one.
 struct BSFixedString {
@@ -703,7 +703,7 @@ bool BehaviorGraphSpecificDataLookupSingleton::BehaviorGraphSpecificDataLookupSi
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent
 
-// @f4 0x14002b530
+// @f4 0x14002b530  shared/animation/AnimationEventLookupSingleton.cpp:282
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ForEachImportantEventData {
 // src: PC_PDB_2019 0x14002b530
 
@@ -810,7 +810,7 @@ bool BehaviorGraphSpecificDataLookupSingleton::ForEachImportantEventData(const B
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_ForEachImportantEventData
 
-// @f4 0x14002b5f0
+// @f4 0x14002b5f0  shared/animation/AnimationEventLookupSingleton.cpp:295
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_GetRemappedBehaviorName {
 namespace BSStringPool
 {
@@ -941,7 +941,7 @@ namespace
 }
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_GetRemappedBehaviorName
 
-// @f4 0x14002ba10
+// @f4 0x14002ba10  shared/animation/AnimationEventLookupSingleton.cpp:227
 namespace ns_AnimationEventLookupSingleton_lambda_cffafe94_operator_call {
 struct IDPair
 {
@@ -1091,7 +1091,7 @@ int Lambda::AnimationEventLookupSingleton_lambda_cffafe94_operator_call(IDPair* 
 }
 }   // namespace ns_AnimationEventLookupSingleton_lambda_cffafe94_operator_call
 
-// @f4 0x14002bc60
+// @f4 0x14002bc60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventLookupSingleton_lambda_5e1f0cd9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1107,7 +1107,7 @@ bool AnimationEventLookupSingleton_lambda_5e1f0cd9_operator_call(const uint32_t&
 }
 }   // namespace ns_AnimationEventLookupSingleton_lambda_5e1f0cd9_operator_call
 
-// @f4 0x14002bcf0
+// @f4 0x14002bcf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventLookupSingleton_lambda_aa0eab46_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1127,7 +1127,7 @@ bool AnimationEventLookupSingleton_lambda_aa0eab46_operator_call(void* context, 
 }
 }   // namespace ns_AnimationEventLookupSingleton_lambda_aa0eab46_operator_call
 
-// @f4 0x14002bd40
+// @f4 0x14002bd40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationEventLookupSingleton_lambda_aa0eab46_helper_func_cdecl {
 struct Asset
 {
@@ -1163,7 +1163,7 @@ bool AnimationEventLookupSingleton_lambda_aa0eab46_helper_func_cdecl(Asset* cons
 }
 }   // namespace ns_AnimationEventLookupSingleton_lambda_aa0eab46_helper_func_cdecl
 
-// @f4 0x14002bda0
+// @f4 0x14002bda0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString {
 struct Item_bda0 { char data[0x28]; };
 struct Outer_bda0 {
@@ -1197,7 +1197,7 @@ uint32_t BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString(Out
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Add_BSFixedString
 
-// @f4 0x14002be40
+// @f4 0x14002be40  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add_char {
 template<int N> class BSTSmallArrayHeapAllocator {};
 
@@ -1227,7 +1227,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add_char(Outer_be40
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add_char
 
-// @f4 0x14002bfc0
+// @f4 0x14002bfc0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ImportantEventData {
 const char* BSFixedString_QString(const void* str) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
@@ -1276,7 +1276,7 @@ void EntryArray::BSTArray_ConstructItems_ImportantEventData(uint32_t aiStartInde
 }
 }   // namespace ns_BSTArray_ConstructItems_ImportantEventData
 
-// @f4 0x14002c030
+// @f4 0x14002c030  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFixedString_8 {
 void BSFixedString_ctor_2(void* element, void* argument);
 
@@ -1304,7 +1304,7 @@ void BSTArray_ConstructItems_BSFixedString_8(ElementArray* object, uint32_t aiSt
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString_8
 
-// @f4 0x14002c090
+// @f4 0x14002c090  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char {
 struct Outer_c090 { uint32_t flags; char pad[0xc]; };
 extern "C" void BSFixedString_ctor_char(void*, void*);
@@ -1323,7 +1323,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char(Out
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ConstructItems_char
 
-// @f4 0x14002c110
+// @f4 0x14002c110  bsresource/BSResourceEntryDB.h:1029
 namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94 {
 // Two-part identifier.
 struct EntryId
@@ -1420,7 +1420,7 @@ uint32_t EntryTypeQuery::BSResource_EntryDBBase_DirectoryForEachStream_lambda_cf
 }
 }   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_cffafe94
 
-// @f4 0x14002c210
+// @f4 0x14002c210  bscore/bstarrayalg.h:197
 namespace ns_Find_AnimationDataCleanupEvent_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1441,7 +1441,7 @@ int32_t BSTPointerArray::Find_AnimationDataCleanupEvent_ArrayEqualFunctor(void* 
 }
 }   // namespace ns_Find_AnimationDataCleanupEvent_ArrayEqualFunctor
 
-// @f4 0x14002c260
+// @f4 0x14002c260  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -1463,7 +1463,7 @@ uint32_t Find_BSTEventSink_AnimationDataCleanupEvent(BSTEventSinkAnimationDataCl
 }
 }   // namespace ns_Find_BSTEventSink_AnimationDataCleanupEvent
 
-// @f4 0x14002c2b0
+// @f4 0x14002c2b0  bscore/bstarrayalg.h:197
 namespace ns_Find_AnimationDataSetupEvent_ArrayEqualFunctor {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -1490,7 +1490,7 @@ uint32_t Find_AnimationDataSetupEvent_ArrayEqualFunctor(BSTEventSinkAnimationDat
 }
 }   // namespace ns_Find_AnimationDataSetupEvent_ArrayEqualFunctor
 
-// @f4 0x14002c300
+// @f4 0x14002c300  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -1512,7 +1512,7 @@ uint32_t Find_BSTEventSink_AnimationDataSetupEvent(BSTEventSinkAnimationDataSetu
 }
 }   // namespace ns_Find_BSTEventSink_AnimationDataSetupEvent
 
-// @f4 0x14002c350
+// @f4 0x14002c350  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -1539,7 +1539,7 @@ uint32_t Find_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor(BSTEventSinkBSTGloba
 }
 }   // namespace ns_Find_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor
 
-// @f4 0x14002c3a0
+// @f4 0x14002c3a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTGlobalEvent_KillSDMEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -1561,7 +1561,7 @@ uint32_t Find_BSTEventSink_BSTGlobalEvent_KillSDMEvent(BSTEventSinkBSTGlobalEven
 }
 }   // namespace ns_Find_BSTEventSink_BSTGlobalEvent_KillSDMEvent
 
-// @f4 0x14002c3f0
+// @f4 0x14002c3f0  bscore/bstarrayalg.h:197
 namespace ns_Find_ImportantEventData {
 
 
@@ -1600,7 +1600,7 @@ template unsigned Find<ImportantEventData, EventPredicate, BSTArrayHeapAllocator
     const BSTArray<ImportantEventData, BSTArrayHeapAllocator>&, const BSFixedString&, unsigned, EventPredicate&);
 }   // namespace ns_Find_ImportantEventData
 
-// @f4 0x14002c460
+// @f4 0x14002c460  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFixedString_8 {
 struct PointerArray
 {
@@ -1631,7 +1631,7 @@ uint32_t Find_BSFixedString_8(const PointerArray* arArray, const uint64_t* arVal
 }
 }   // namespace ns_Find_BSFixedString_8
 
-// @f4 0x14002c4c0
+// @f4 0x14002c4c0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_ImportantEventData {
 struct ProcedureEntry;
 
@@ -1679,7 +1679,7 @@ ProcedureVisitResult BSTArray_ForEach_ImportantEventData(const ProcedureEntries*
 }
 }   // namespace ns_BSTArray_ForEach_ImportantEventData
 
-// @f4 0x14002c540
+// @f4 0x14002c540  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton {
 bool BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
                    const unsigned long long* aKey, unsigned long long* aValue)
@@ -1708,7 +1708,7 @@ bool BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton(HashMapCtl* map, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton
 
-// @f4 0x14002c5c0
+// @f4 0x14002c5c0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_AnimationDataCleanupEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent[];
@@ -1724,7 +1724,7 @@ void BSTSingletonSDM_InitSDM_AnimationDataCleanupEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_AnimationDataCleanupEvent
 
-// @f4 0x14002c5f0
+// @f4 0x14002c5f0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_AnimationDataSetupEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
@@ -1739,7 +1739,7 @@ void BSTSingletonSDM_InitSDM_AnimationDataSetupEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_AnimationDataSetupEvent
 
-// @f4 0x14002c620
+// @f4 0x14002c620  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationDataCleanupEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
@@ -1754,7 +1754,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationDataCleanupEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationDataCleanupEvent
 
-// @f4 0x14002c650
+// @f4 0x14002c650  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationDataSetupEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
@@ -1769,7 +1769,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationDataSetupEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationDataSetupEvent
 
-// @f4 0x14002c680
+// @f4 0x14002c680  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_AnimationDataCleanupEvent_ArrayEqualFunctor {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -1796,7 +1796,7 @@ bool IsInArray_AnimationDataCleanupEvent_ArrayEqualFunctor(BSTEventSinkAnimation
 }
 }   // namespace ns_IsInArray_AnimationDataCleanupEvent_ArrayEqualFunctor
 
-// @f4 0x14002c6e0
+// @f4 0x14002c6e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -1818,7 +1818,7 @@ bool IsInArray_BSTEventSink_AnimationDataCleanupEvent(BSTEventSinkAnimationDataC
 }
 }   // namespace ns_IsInArray_BSTEventSink_AnimationDataCleanupEvent
 
-// @f4 0x14002c740
+// @f4 0x14002c740  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_AnimationDataSetupEvent_ArrayEqualFunctor {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -1845,7 +1845,7 @@ bool IsInArray_AnimationDataSetupEvent_ArrayEqualFunctor(BSTEventSinkAnimationDa
 }
 }   // namespace ns_IsInArray_AnimationDataSetupEvent_ArrayEqualFunctor
 
-// @f4 0x14002c7a0
+// @f4 0x14002c7a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -1867,7 +1867,7 @@ bool IsInArray_BSTEventSink_AnimationDataSetupEvent(BSTEventSinkAnimationDataSet
 }
 }   // namespace ns_IsInArray_BSTEventSink_AnimationDataSetupEvent
 
-// @f4 0x14002c800
+// @f4 0x14002c800  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -1894,7 +1894,7 @@ bool IsInArray_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor(BSTEventSinkBSTGlob
 }
 }   // namespace ns_IsInArray_BSTGlobalEvent_KillSDMEvent_ArrayEqualFunctor
 
-// @f4 0x14002c860
+// @f4 0x14002c860  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTGlobalEvent_KillSDMEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -1916,7 +1916,7 @@ bool IsInArray_BSTEventSink_BSTGlobalEvent_KillSDMEvent(BSTEventSinkBSTGlobalEve
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTGlobalEvent_KillSDMEvent
 
-// @f4 0x14002c8c0
+// @f4 0x14002c8c0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSFixedString_8 {
 // Pointer array that keeps a few entries inline before moving to the heap.  src: RTTI (BSTSmallArray)
 struct SmallPointerArray {
@@ -1942,7 +1942,7 @@ bool IsInArray_BSFixedString_8(SmallPointerArray* arArray, void* const& arValue)
 }
 }   // namespace ns_IsInArray_BSFixedString_8
 
-// @f4 0x14002c930
+// @f4 0x14002c930  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString {
 // Pointer array that keeps a few entries inline before moving to the heap.  src: RTTI (BSTSmallArray)
 struct SmallPointerArray {
@@ -1968,7 +1968,7 @@ bool IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString(SmallPoi
 }
 }   // namespace ns_IsInArray_BSFixedString_BSTSmallArrayHeapAllocator_8_BSFixedString
 
-// @f4 0x14002c9a0
+// @f4 0x14002c9a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpecificData {
 // Empties a scatter table: calls the given function on the key and value of every used entry, unlinks it and
 // releases its key; when asked, also frees the entry array. The free count and index restart at the capacity.
@@ -2045,7 +2045,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpec
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpecificData
 
-// @f4 0x14002ca60
+// @f4 0x14002ca60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer {
 extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(void*, void*, void*);
@@ -2106,7 +2106,7 @@ void BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer(Self* s
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer
 
-// @f4 0x14002cb40
+// @f4 0x14002cb40  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent {
 struct Singleton
 {
@@ -2133,7 +2133,7 @@ void* BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent
 
-// @f4 0x14002cb90
+// @f4 0x14002cb90  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataSetupEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent[];
@@ -2152,7 +2152,7 @@ void BSTGlobalEvent_RegisterSink_AnimationDataSetupEvent(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataSetupEvent
 
-// @f4 0x14002cbe0
+// @f4 0x14002cbe0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -2250,7 +2250,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecif
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_NoOpPreviousValueFunctor
 
-// @f4 0x14002cd50
+// @f4 0x14002cd50  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableKernel {
 struct EarlyFormTableTag {};
 
@@ -2282,7 +2282,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpecificData_BSTSc
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableKernel
 
-// @f4 0x14002ce60
+// @f4 0x14002ce60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AnimationDataCleanupEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2296,7 +2296,7 @@ Obj* BSTArray_ctor_AnimationDataCleanupEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_AnimationDataCleanupEvent
 
-// @f4 0x14002ce80
+// @f4 0x14002ce80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2310,7 +2310,7 @@ Obj* BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_ctor(Ob
 }
 }   // namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14002cea0
+// @f4 0x14002cea0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2324,7 +2324,7 @@ Obj* BSTArray_ImportantEventData_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14002cfe0
+// @f4 0x14002cfe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton_2 {
 void BSTArrayBase_ctor(uint8_t* object);
 
@@ -2343,7 +2343,7 @@ Object* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventL
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton_2
 
-// @f4 0x14002d0b0
+// @f4 0x14002d0b0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_AnimationDataCleanupEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -2403,7 +2403,7 @@ EventSourceState* BSTEventSource_AnimationDataCleanupEvent_ctor(EventSourceState
 }   // namespace ns_BSTEventSource_AnimationDataCleanupEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x14002d120
+// @f4 0x14002d120  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_AnimationDataSetupEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -2463,7 +2463,7 @@ EventSourceState* BSTEventSource_AnimationDataSetupEvent_ctor(EventSourceState* 
 }   // namespace ns_BSTEventSource_AnimationDataSetupEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x14002d210
+// @f4 0x14002d210  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BehaviorGraphSpecificData {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -2475,7 +2475,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_BehaviorGraphSpecificData(void* apArg
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BehaviorGraphSpecificData
 
-// @f4 0x14002d240
+// @f4 0x14002d240  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BehaviorGraphSpecificData {
 extern "C" void BSFixedString_ctor_2(void*, uint64_t, uint64_t, void*);
 
@@ -2492,18 +2492,18 @@ void* BSTScatterTableEntry_ctor_BehaviorGraphSpecificData(void* self, void* apNe
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BehaviorGraphSpecificData
 
-// @f4 0x14002d400
+// @f4 0x14002d400  bscore/BSTSmallArray.inl:165
 extern "C" void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(void* self);
 void* BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton(void* self) { BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(self); return self; }
 
-// @f4 0x14002d420
+// @f4 0x14002d420  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2 {
 struct S { uint32_t f0; char pad[0xc]; void* f10; };
 extern "C" void BSTArrayBase_ctor(void* p);
 S* BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2(S* self) { self->f0 = 0x80000000u; BSTArrayBase_ctor(&self->f10); return self; }
 }   // namespace ns_BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2
 
-// @f4 0x14002d5c0
+// @f4 0x14002d5c0  shared/animation/AnimationEventLookupSingleton.cpp:41
 namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton {
 
 struct BehaviorGraphSpecificData
@@ -2545,7 +2545,7 @@ BehaviorGraphSpecificData* BehaviorGraphSpecificData_ctor_AnimationEventLookupSi
 }
 }   // namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton
 
-// @f4 0x14002d630
+// @f4 0x14002d630  shared/animation/AnimationEventLookupSingleton.cpp:34
 namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2 {
 struct BehaviorGraphSpecificData { char pad[0x10]; void* f10; void* f18; };
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
@@ -2554,7 +2554,7 @@ extern "C" void BSFixedString_ctor(void*);
 BehaviorGraphSpecificData* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2(BehaviorGraphSpecificData* self) { BSTArrayHeapAllocator_ctor(self); BSTArrayBase_ctor(&self->f10); BSFixedString_ctor(&self->f18); return self; }
 }   // namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2
 
-// @f4 0x14002d670
+// @f4 0x14002d670  bsresource/BSResourceID.h:104
 namespace ns_BSResource_ID_ctor_uint {
 void BSResource_FileID_ctor_uint(void*, uint32_t, uint32_t);
 
@@ -2566,7 +2566,7 @@ void* BSResource_ID_ctor_uint(void* self, uint32_t auiDir, uint32_t auiFile, uin
 }
 }   // namespace ns_BSResource_ID_ctor_uint
 
-// @f4 0x14002d6b0
+// @f4 0x14002d6b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2591,7 +2591,7 @@ void BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_dtor_AnimationDataC
 }
 }   // namespace ns_BSTArray_dtor_AnimationDataCleanupEvent
 
-// @f4 0x14002d6f0
+// @f4 0x14002d6f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2616,7 +2616,7 @@ void BSTEventSinkAnimationDataSetupEventPtrArray::BSTArray_BSTEventSink_Animatio
 }
 }   // namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14002d730
+// @f4 0x14002d730  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_dtor {
 void BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems(void*, uint32_t, uint32_t);
 void BSTArrayBase_dtor(void*);
@@ -2638,7 +2638,7 @@ void BSTArray_ImportantEventData_BSTArrayHeapAllocator_dtor(S* self)
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14002d770
+// @f4 0x14002d770  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_dtor {
 extern "C" {
 void BSFixedString_dtor(void* elem);
@@ -2790,7 +2790,7 @@ void AnimationDataSetupEventSource::BSTEventSource_AnimationDataSetupEvent_dtor(
 }
 }   // namespace ns_BSTEventSource_AnimationDataSetupEvent_dtor
 
-// @f4 0x14002d9e0
+// @f4 0x14002d9e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BehaviorGraphSpecificData {
 struct TableEntry
 {
@@ -2929,7 +2929,7 @@ void ImportantEventData_dtor(char* self)
 }
 }   // namespace ns_ImportantEventData_dtor
 
-// @f4 0x14002dd90
+// @f4 0x14002dd90  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -3312,7 +3312,7 @@ void* ImportantEventData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ImportantEventData_scalar_deleting_dtor
 
-// @f4 0x14002e2d0
+// @f4 0x14002e2d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -3333,7 +3333,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_AnimationDa
 }
 }   // namespace ns_BSTArray_Add_AnimationDataCleanupEvent
 
-// @f4 0x14002e330
+// @f4 0x14002e330  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -3354,7 +3354,7 @@ uint32_t BSTEventSinkAnimationDataSetupEventPtrArray::BSTArray_BSTEventSink_Anim
 }
 }   // namespace ns_BSTArray_BSTEventSink_AnimationDataSetupEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x14002e390
+// @f4 0x14002e390  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -3375,7 +3375,7 @@ uint32_t BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::BSTArray_Add_BSTGlobal
 }
 }   // namespace ns_BSTArray_Add_BSTGlobalEvent
 
-// @f4 0x14002e480
+// @f4 0x14002e480  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -3393,7 +3393,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationDataCleanupEvent
 
-// @f4 0x14002e4c0
+// @f4 0x14002e4c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -3411,7 +3411,7 @@ uint32_t BSTEventSinkAnimationDataSetupEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationDataSetupEvent
 
-// @f4 0x14002e500
+// @f4 0x14002e500  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -3429,7 +3429,7 @@ uint32_t BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTGlobalEvent
 
-// @f4 0x14002e540
+// @f4 0x14002e540  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_AddUninitialized {
 struct ImportantEventData;  // ImportantEventData
 
@@ -3447,7 +3447,7 @@ uint32_t ImportantEventDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14002e580
+// @f4 0x14002e580  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -3471,7 +3471,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized(Sm
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
-// @f4 0x14002e5c0
+// @f4 0x14002e5c0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3482,7 +3482,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 8); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Allocate
 
-// @f4 0x14002e5d0
+// @f4 0x14002e5d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BehaviorGraphSpecificData {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -3524,7 +3524,7 @@ void* BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntryAllocator::
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BehaviorGraphSpecificData
 
-// @f4 0x14002e650
+// @f4 0x14002e650  bscore/bsstring.h:350
 namespace ns_BSstrempty {
 // True when the string is missing or empty.
 bool BSstrempty(const char* apString)
@@ -3536,7 +3536,7 @@ bool BSstrempty(const char* apString)
 }
 }   // namespace ns_BSstrempty
 
-// @f4 0x14002e660
+// @f4 0x14002e660  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationDataCleanupEvent {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3555,7 +3555,7 @@ void BSTArray_Clear_AnimationDataCleanupEvent(BGSKeywordPtrArray* array, bool ab
 }
 }   // namespace ns_BSTArray_Clear_AnimationDataCleanupEvent
 
-// @f4 0x14002e690
+// @f4 0x14002e690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -3576,7 +3576,7 @@ void BSTEventSinkAnimationDataSetupEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_AnimationDataSetupEvent
 
-// @f4 0x14002e6c0
+// @f4 0x14002e6c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear {
 extern "C" void BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems(void*, uint32_t, uint32_t);
 struct S { void* data; char pad[8]; uint32_t count; };
@@ -3591,7 +3591,7 @@ void BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear(S* self, bool abFre
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14002e700
+// @f4 0x14002e700  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear {
 extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
@@ -3619,7 +3619,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear(S* self, bool abF
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear
 
-// @f4 0x14002e780
+// @f4 0x14002e780  bsresource/bsresourcestreambase.h:128
 namespace ns_BSResource_StreamBase_Close {
 // Reasoned: atomically clears flags 1-3 (0x0c) and notifies (virtual at 0x10).
 class StreamBase
@@ -3646,7 +3646,7 @@ void StreamBase::BSResource_StreamBase_Close()
 }
 }   // namespace ns_BSResource_StreamBase_Close
 
-// @f4 0x14002e7b0
+// @f4 0x14002e7b0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData {
 struct ReferenceObject;
 struct TaskContext;
@@ -3677,7 +3677,7 @@ void BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData(ReferenceTas
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData
 
-// @f4 0x14002e810
+// @f4 0x14002e810  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -3698,7 +3698,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Deallocate
 
-// @f4 0x14002e820
+// @f4 0x14002e820  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData {
 class MemoryManager;
 
@@ -3718,7 +3718,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData(void*, vo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData
 
-// @f4 0x14002e9c0
+// @f4 0x14002e9c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems {
 void BSFixedString_dtor(void* element);
 
@@ -3745,7 +3745,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(ElementAr
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems
 
-// @f4 0x14002ea20
+// @f4 0x14002ea20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2 {
 struct HashTable
 {
@@ -3780,7 +3780,7 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2(HashTable*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2
 
-// @f4 0x14002ea80
+// @f4 0x14002ea80  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BehaviorGraphSpecificData {
 // Looks a 64-bit key up in a scatter table; when it is there, copies its value out. Returns whether it was found.
 
@@ -3846,7 +3846,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_BehaviorGraphSpecificData(const
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BehaviorGraphSpecificData
 
-// @f4 0x14002eb40
+// @f4 0x14002eb40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData {
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::BehaviorGraphSpecificData*>: one slot of the hash table.
 struct BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntry {
@@ -3884,7 +3884,7 @@ BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntry* BSFixedStringAn
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData
 
-// @f4 0x14002ec00
+// @f4 0x14002ec00  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BehaviorGraphSpecificDataLookupSingleton {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphSpecificDataLookupSingleton[];
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
@@ -3899,7 +3899,7 @@ void BSTSingletonSDM_InitSDM_BehaviorGraphSpecificDataLookupSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BehaviorGraphSpecificDataLookupSingleton
 
-// @f4 0x14002ec30
+// @f4 0x14002ec30  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BehaviorGraphSpecificDataLookupSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphSpecificDataLookupSingleton;
@@ -3911,7 +3911,7 @@ void BSTSingletonSDMBase_InitSDM_BehaviorGraphSpecificDataLookupSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BehaviorGraphSpecificDataLookupSingleton
 
-// @f4 0x14002ec60
+// @f4 0x14002ec60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve {
 template<unsigned N> class BSTSmallArrayHeapAllocator {};
 extern "C" void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
@@ -3923,7 +3923,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve(S* self,
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_InitialReserve
 
-// @f4 0x14002ecc0
+// @f4 0x14002ecc0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationDataCleanupEvent {
 struct I { virtual void fn(uint32_t) {} };
 extern I* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
@@ -3937,7 +3937,7 @@ void BSTSingletonSDM_KillSDM_AnimationDataCleanupEvent()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationDataCleanupEvent
 
-// @f4 0x14002ecf0
+// @f4 0x14002ecf0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationDataSetupEvent {
 // BSTGlobalEvent::EventSource<AnimationDataSetupEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceAnimationDataSetupEvent {
@@ -3963,7 +3963,7 @@ void BSTGlobalEvent_EventSourceAnimationDataSetupEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationDataSetupEvent
 
-// @f4 0x14002ed20
+// @f4 0x14002ed20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BehaviorGraphSpecificDataLookupSingleton {
 // `anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton: the singleton object (destroyed through its virtual destructor).
 class BehaviorGraphSpecificDataLookupSingleton {
@@ -3989,7 +3989,7 @@ void Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSingleton::Kill
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BehaviorGraphSpecificDataLookupSingleton
 
-// @f4 0x14002ed50
+// @f4 0x14002ed50  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationDataCleanupEvent {
 // BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceAnimationDataCleanupEvent {
@@ -4015,7 +4015,7 @@ void BSTGlobalEvent_EventSourceAnimationDataCleanupEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationDataCleanupEvent
 
-// @f4 0x14002ed80
+// @f4 0x14002ed80  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationDataSetupEvent {
 // BSTGlobalEvent::EventSource<AnimationDataSetupEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceAnimationDataSetupEvent {
@@ -4041,7 +4041,7 @@ void BSTGlobalEvent_EventSourceAnimationDataSetupEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationDataSetupEvent
 
-// @f4 0x14002edb0
+// @f4 0x14002edb0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphSpecificDataLookupSingleton {
 // `anonymous_namespace'::BehaviorGraphSpecificDataLookupSingleton: the singleton object (destroyed through its virtual destructor).
 class BehaviorGraphSpecificDataLookupSingleton {
@@ -4067,7 +4067,7 @@ void Anonymous_namespace_BehaviorGraphSpecificDataLookupSingletonSDMBase::KillSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphSpecificDataLookupSingleton
 
-// @f4 0x14002ede0
+// @f4 0x14002ede0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -4083,7 +4083,7 @@ void BSTEventSinkAnimationDataCleanupEventPtrArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_AnimationDataCleanupEvent
 
-// @f4 0x14002ee10
+// @f4 0x14002ee10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -4099,7 +4099,7 @@ void BSTEventSinkAnimationDataSetupEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_AnimationDataSetupEvent
 
-// @f4 0x14002ee40
+// @f4 0x14002ee40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -4115,13 +4115,13 @@ void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BSTGlobalEvent
 
-// @f4 0x14002ee70
+// @f4 0x14002ee70  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BehaviorGraphSpecificData()
 {
 }
 
-// @f4 0x14002ee80
+// @f4 0x14002ee80  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent {
 struct GlobalService
 {
@@ -4145,7 +4145,7 @@ int BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent(void* dest
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ProcessEvent
 
-// @f4 0x14002eec0
+// @f4 0x14002eec0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -4196,7 +4196,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AnimationDataSetupEvent >::Proc
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent
 
-// @f4 0x14002f100
+// @f4 0x14002f100  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate {
 void BSTSmallArrayHeapAllocatorCore_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -4208,7 +4208,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate(S* self, u
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_Reallocate
 
-// @f4 0x14002f130
+// @f4 0x14002f130  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_8_Reallocate {
 void BSTSmallArrayHeapAllocatorCore_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -4218,7 +4218,7 @@ void BSTSmallArrayHeapAllocator_8_Reallocate(void* self, uint32_t auiMinNewSizeI
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_8_Reallocate
 
-// @f4 0x14002f160
+// @f4 0x14002f160  bscore/bstevent.h:131
 namespace ns_BSTEventSource_AnimationDataCleanupEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4298,7 +4298,7 @@ void BSTEventSource_AnimationDataCleanupEvent_RegisterSink(EventSinkLists* sourc
 }
 }   // namespace ns_BSTEventSource_AnimationDataCleanupEvent_RegisterSink
 
-// @f4 0x14002f310
+// @f4 0x14002f310  bscore/bstevent.h:131
 namespace ns_BSTEventSource_AnimationDataSetupEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4378,7 +4378,7 @@ void BSTEventSource_AnimationDataSetupEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_AnimationDataSetupEvent_RegisterSink
 
-// @f4 0x14002f4c0
+// @f4 0x14002f4c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4458,7 +4458,7 @@ void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink
 
-// @f4 0x14002f670
+// @f4 0x14002f670  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BehaviorGraphSpecificData {
 // src: modding community
 struct MemoryManager;
@@ -4564,7 +4564,7 @@ void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BehaviorGraphSpecificData
 
-// @f4 0x14002f790
+// @f4 0x14002f790  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_AnimationDataCleanupEvent {
 struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
 
@@ -4583,7 +4583,7 @@ void BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_RemoveFast_Animatio
 }
 }   // namespace ns_BSTArray_RemoveFast_AnimationDataCleanupEvent
 
-// @f4 0x14002f7f0
+// @f4 0x14002f7f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_AnimationDataSetupEvent {
 struct BSTEventSinkAnimationDataSetupEvent;  // BSTEventSink<AnimationDataSetupEvent>
 
@@ -4602,7 +4602,7 @@ void BSTEventSinkAnimationDataSetupEventPtrArray::BSTArray_RemoveFast_AnimationD
 }
 }   // namespace ns_BSTArray_RemoveFast_AnimationDataSetupEvent
 
-// @f4 0x14002f850
+// @f4 0x14002f850  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -4621,7 +4621,7 @@ void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::BSTArray_RemoveFast_BSTGlo
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTGlobalEvent
 
-// @f4 0x14002f8b0
+// @f4 0x14002f8b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_SetAllocSize {
 struct ImportantEventData;  // ImportantEventData
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -4641,7 +4641,7 @@ void ImportantEventDataArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14002f900
+// @f4 0x14002f900  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -4679,7 +4679,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScat
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator
 
-// @f4 0x14002fa50
+// @f4 0x14002fa50  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds.
@@ -4727,7 +4727,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpec
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator
 
-// @f4 0x14002fb40
+// @f4 0x14002fb40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_AnimationDataCleanupEvent_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -4832,7 +4832,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_AnimationDataCleanupEvent_UnregisterSink
 
-// @f4 0x14002fce0
+// @f4 0x14002fce0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_AnimationDataSetupEvent_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -4937,7 +4937,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_AnimationDataSetupEvent_UnregisterSink
 
-// @f4 0x14002fe80
+// @f4 0x14002fe80  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -5042,7 +5042,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink
 
-// @f4 0x1429a2240
+// @f4 0x1429a2240  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton();
 int atexit_atonexit(void (*fn)());
@@ -5054,7 +5054,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationEventLookupSingleton
 
-// @f4 0x1429a2250
+// @f4 0x1429a2250  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AnimationEventLookupSingleton {
 extern unsigned char EmptyIdentifierSC_AnimationEventLookupSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);

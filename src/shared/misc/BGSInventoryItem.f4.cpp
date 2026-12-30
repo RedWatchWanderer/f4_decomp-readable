@@ -25,7 +25,7 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401a5bb0
+// @f4 0x1401a5bb0  shared/misc/BGSInventoryItem.cpp:828
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
 class TESBoundObject;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -256,7 +256,7 @@ void BGSInventoryItem::Stack::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSInventoryItem_Stack_InitLoadGame
 
-// @f4 0x1401a5db0
+// @f4 0x1401a5db0  shared/misc/BGSInventoryItem.cpp:51
 namespace ns_BGSInventoryItem_ctor_ExtraDataList {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -344,7 +344,7 @@ BGSInventoryItem::BGSInventoryItem(TESBoundObject* apObject, ExtraDataList* apEx
 }
 }   // namespace ns_BGSInventoryItem_ctor_ExtraDataList
 
-// @f4 0x1401a5f80
+// @f4 0x1401a5f80  shared/misc/BGSInventoryItem.cpp:87
 namespace ns_BGSInventoryItem_GetScratchItem {
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
@@ -411,7 +411,7 @@ BGSInventoryItem& BGSInventoryItem::GetScratchItem()
 }
 }   // namespace ns_BGSInventoryItem_GetScratchItem
 
-// @f4 0x1401a6dc0
+// @f4 0x1401a6dc0  shared/misc/BGSInventoryItem.cpp:905
 namespace ns_BGSInventoryItem_HasExtra_uint {
 enum EXTRA_DATA_TYPE
 {
@@ -492,7 +492,7 @@ bool BGSInventoryItem::HasExtra(unsigned int auiStackID, EXTRA_DATA_TYPE aeExtra
 }
 }   // namespace ns_BGSInventoryItem_HasExtra_uint
 
-// @f4 0x1401a6fd0
+// @f4 0x1401a6fd0  shared/misc/BGSInventoryItem.cpp:944
 namespace ns_BGSInventoryItem_SetEquipState {
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -651,7 +651,7 @@ void BGSInventoryItem::SetEquipState(bool abEquip, ExtraDataList* apExtra, void*
 }
 }   // namespace ns_BGSInventoryItem_SetEquipState
 
-// @f4 0x1401a78d0
+// @f4 0x1401a78d0  shared/misc/BGSInventoryItem.cpp:616
 namespace ns_BGSInventoryItem_RemoveStack {
 class TESBoundObject;
 
@@ -906,7 +906,7 @@ bool BGSInventoryItem::RemoveStack(Stack* apStackToRemove)
 }
 }   // namespace ns_BGSInventoryItem_RemoveStack
 
-// @f4 0x1401a81b0
+// @f4 0x1401a81b0  shared/misc/BGSInventoryItem.cpp:1416
 namespace ns_BGSInventoryItem_WriteTextExtra_WriteDataImpl {
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -973,7 +973,7 @@ void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arStack) {
 }
 }   // namespace ns_BGSInventoryItem_WriteTextExtra_WriteDataImpl
 
-// @f4 0x1401a8280
+// @f4 0x1401a8280  shared/misc/BGSInventoryItem.cpp:1437
 namespace ns_BGSInventoryItem_ModifyModDataFunctor_WriteDataImpl {
 // src: PC_PDB_2019 0x1401a8280
 
@@ -1193,7 +1193,7 @@ void BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl(TESBoundObject& arBas
 }
 }   // namespace ns_BGSInventoryItem_ModifyModDataFunctor_WriteDataImpl
 
-// @f4 0x1401a9550
+// @f4 0x1401a9550  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_5cf4822e {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -1467,7 +1467,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<EquippedSlotGatherer>(
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_5cf4822e
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401a96e0
+// @f4 0x1401a96e0  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor {
 namespace BSContainer {
     enum ForEachResult {
@@ -1568,7 +1568,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetE
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor
 
-// @f4 0x1401aa030
+// @f4 0x1401aa030  shared/misc/BGSInventoryItem.cpp:874
 namespace ns_FindExtraFunctor_operator_call {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -1615,7 +1615,7 @@ uint32_t LocalFn(Arg1* a1, Arg2* arExtra) {
 }
 }   // namespace ns_FindExtraFunctor_operator_call
 
-// @f4 0x1401aa0b0
+// @f4 0x1401aa0b0  shared/misc/BGSInventoryItem.h:545
 namespace ns_BGSInventoryItem_GetEquippedStackFunctor_operator_call {
 class TESBoundObject : public TESForm
 {

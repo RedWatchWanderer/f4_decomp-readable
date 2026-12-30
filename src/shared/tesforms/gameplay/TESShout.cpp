@@ -27,7 +27,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405583c0
+// @f4 0x1405583c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -52,7 +52,7 @@ int TESShout_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
     return true;
 }
 
-// @f4 0x140558420
+// @f4 0x140558420  bsmain/Setting.h:728
 // TESShout_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -83,7 +83,7 @@ uint32_t Callback::TESShout_lambda_8070c6ed_operator_call(void* a_key, Item* a_i
     return 1;
 }
 
-// @f4 0x140558540
+// @f4 0x140558540  shared/tesforms/gameplay/TESShout.cpp:69
 namespace ns_TESShout_dtor {
 struct TESShout;
 struct Object2;
@@ -130,7 +130,7 @@ void TESShout_dtor(TESShout* apArg1)
 }
 }   // namespace ns_TESShout_dtor
 
-// @f4 0x1405585b0
+// @f4 0x1405585b0  shared/tesforms/gameplay/TESShout.cpp:79
 namespace ns_TESShout_Load {
 enum ChunkID
 {
@@ -420,7 +420,7 @@ bool TESShout::Load(TESFile* apFile)
 }
 }   // namespace ns_TESShout_Load
 
-// @f4 0x140558850
+// @f4 0x140558850  shared/tesforms/gameplay/TESShout.cpp:123
 namespace ns_TESShout_InitItemImpl {
 // src: PC_PDB_2019 0x140558850
 
@@ -509,7 +509,7 @@ void TESShout::InitItemImpl() {
 }
 }   // namespace ns_TESShout_InitItemImpl
 
-// @f4 0x140558940
+// @f4 0x140558940  shared/tesforms/gameplay/TESShout.cpp:176
 namespace ns_TESShout_GetHighestKnownVariation {
 // Vtable entries of TESWordOfPower in their recorded order; GetKnown is the
 // method called by the variation scan.  // src: PDB 1.10.155
@@ -571,7 +571,7 @@ unsigned int TESShout::GetHighestKnownVariation()
 }
 }   // namespace ns_TESShout_GetHighestKnownVariation
 
-// @f4 0x1405589d0
+// @f4 0x1405589d0  shared/tesforms/gameplay/TESShout.cpp:207
 namespace ns_TESShout_GetHighestVariation {
 struct Variation
 {
@@ -601,7 +601,7 @@ int TESShout::GetHighestVariation()
 }
 }   // namespace ns_TESShout_GetHighestVariation
 
-// @f4 0x140558a10
+// @f4 0x140558a10  shared/tesforms/gameplay/TESShout.cpp:226
 namespace ns_TESShout_GetLowestVariation {
 struct Variation
 {
@@ -631,7 +631,7 @@ int TESShout::GetLowestVariation()
 }
 }   // namespace ns_TESShout_GetLowestVariation
 
-// @f4 0x140558a50
+// @f4 0x140558a50  shared/tesforms/gameplay/TESShout.cpp:238
 namespace ns_TESShout_GetKnown {
 // Minimal view of TESWordOfPower/TESForm; only the flag byte is needed.
 // iFormFlags sits at +0x10; byte 2 of it is the "known" bit. (src: PDB 1.10.155)
@@ -675,7 +675,7 @@ bool GetKnown(TESShout* self)
 }
 }   // namespace ns_TESShout_GetKnown
 
-// @f4 0x140558a80
+// @f4 0x140558a80  shared/tesforms/gameplay/TESShout.cpp:294
 namespace ns_TESShout_BuildWordDisplayString {
 
 
@@ -751,7 +751,7 @@ bool TESShout::BuildWordDisplayString(char* apDisplayString, uint32_t uiLength)
 }
 }   // namespace ns_TESShout_BuildWordDisplayString
 
-// @f4 0x140558bd0
+// @f4 0x140558bd0  shared/tesforms/gameplay/TESShout.cpp:258
 // TESShout_GetEquipSlot: the pointer at +0xA0 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -785,7 +785,7 @@ void* TESShout_GetEquipSlot()
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
 
-// @f4 0x140558bf0
+// @f4 0x140558bf0  shared/tesforms/gameplay/TESShout.cpp:265
 // src: RTTI .?AVTESShout@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESShout {
@@ -798,7 +798,7 @@ void TESShout::SetEquipSlot()
 {
 }
 
-// @f4 0x140558c00
+// @f4 0x140558c00  shared/tesforms/gameplay/TESShout.cpp:331
 uint64_t MagicItem_Preload(uint64_t);
 
 void TESShout_Preload(uint64_t self)
@@ -818,7 +818,7 @@ void TESShout_Preload(uint64_t self)
     }
 }
 
-// @f4 0x140558c40
+// @f4 0x140558c40  shared/tesforms/gameplay/TESShout.cpp:339
 uint64_t MagicItem_Unload(uint64_t, uint8_t);
 
 void TESShout_Unload(uint64_t self)
@@ -838,7 +838,7 @@ void TESShout_Unload(uint64_t self)
     }
 }
 
-// @f4 0x140558c80
+// @f4 0x140558c80  shared/tesforms/gameplay/TESShout.cpp:348
 namespace ns_TESShout_Rumble {
 namespace Rumble
 {
@@ -920,7 +920,7 @@ void TESShout::Rumble(VariationID aeVariation)
 }
 }   // namespace ns_TESShout_Rumble
 
-// @f4 0x140558d90
+// @f4 0x140558d90  shared/tesforms/gameplay/TESShout.cpp:276
 namespace ns_TESShout_GetWordText {
 
 // One localized shout word.  src: reasoned layout (the text at +0x30)
@@ -973,7 +973,7 @@ const char* TESShout::GetWordText(VariationID aeVariation, unsigned int* apStrin
 }
 }   // namespace ns_TESShout_GetWordText
 
-// @f4 0x140558f10
+// @f4 0x140558f10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESShout_lambda_8eecd80f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -989,7 +989,7 @@ bool TESShout_lambda_8eecd80f_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_TESShout_lambda_8eecd80f_operator_call
 
-// @f4 0x140558f90
+// @f4 0x140558f90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1001,7 +1001,7 @@ bool TESShout_lambda_21ca8bef_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140559020
+// @f4 0x140559020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESShout_lambda_641f8fb8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1013,7 +1013,7 @@ bool TESShout_lambda_641f8fb8_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESShout_lambda_641f8fb8_operator_call
 
-// @f4 0x140559040
+// @f4 0x140559040  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1025,7 +1025,7 @@ bool TESShout_lambda_641f8fb8_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140559070
+// @f4 0x140559070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESShout_lambda_dd80361e_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1053,7 +1053,7 @@ bool TESShout_lambda_dd80361e_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESShout_lambda_dd80361e_operator_call
 
-// @f4 0x1405590c0
+// @f4 0x1405590c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESShout_lambda_dd80361e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1073,7 +1073,7 @@ bool TESShout_lambda_dd80361e_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESShout_lambda_dd80361e_helper_func_cdecl
 
-// @f4 0x1405591b0
+// @f4 0x1405591b0  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(void* element, void* first, void* second);
 
@@ -1088,7 +1088,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8(PointerL
     return result;
 }
 
-// @f4 0x140559230
+// @f4 0x140559230  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904 {
 struct BGSEquipSlot;
 struct Key;
@@ -1131,7 +1131,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904
 
-// @f4 0x140559300
+// @f4 0x140559300  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_TESShout_Variation {
 // A record's raw bytes are slurped into a scratch buffer first, so the loader can
 // pick the fields it knows out of the front of the record and still let the buffer
@@ -1199,7 +1199,7 @@ bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variat
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESShout_Variation
 
-// @f4 0x140559430
+// @f4 0x140559430  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESShout_123_ctor {
 class TESShout;
 
@@ -1350,7 +1350,7 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 }
 }   // namespace ns_TESShout_scalar_deleting_dtor
 
-// @f4 0x1405596f0
+// @f4 0x1405596f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESShout_123_Create {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1398,7 +1398,7 @@ TESForm* TESShoutFormFactory::Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESShout_123_Create
 
-// @f4 0x140559740
+// @f4 0x140559740  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESShout_123_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1414,7 +1414,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESShout, kSHOU>*)
 }
 }   // namespace ns_ConcreteFormFactory_TESShout_123_GetFormID
 
-// @f4 0x140559750
+// @f4 0x140559750  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESShout_123_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1426,7 +1426,7 @@ void* ConcreteFormFactory_TESShout_123_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESShout_123_GetFormName
 
-// @f4 0x140559760
+// @f4 0x140559760  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1447,7 +1447,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESShoutObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectCategory
 
-// @f4 0x140559770
+// @f4 0x140559770  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1459,7 +1459,7 @@ void* ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName(UnkObject* self)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectName
 
-// @f4 0x140559780
+// @f4 0x140559780  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1480,7 +1480,7 @@ OBJECT_TYPE GetObjectType(const TESShoutObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_GetObjectType
 
-// @f4 0x140559790
+// @f4 0x140559790  shared/tesforms/gameplay/TESWordOfPower.h:51
 namespace ns_TESWordOfPower_GetTranslation {
 struct TESWordOfPower;
 
@@ -1499,7 +1499,7 @@ void TESWordOfPower::GetTranslation()
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 
-// @f4 0x1405597a0
+// @f4 0x1405597a0  shared/tesforms/gameplay/TESWordOfPower.h:52
 namespace ns_TESWordOfPower_GetTranslationLength {
 struct TESWordOfPower;
 
@@ -1518,7 +1518,7 @@ void TESWordOfPower::GetTranslationLength()
 }
 }   // namespace ns_TESWordOfPower_GetTranslationLength
 
-// @f4 0x1405597b0
+// @f4 0x1405597b0  shared/formcomponents/TESForm.h:492
 namespace ns_TESForm_GetUnlocked {
 struct TESForm
 {
@@ -1549,7 +1549,7 @@ bool TESForm::GetUnlocked() const
 }
 }   // namespace ns_TESForm_GetUnlocked
 
-// @f4 0x1405597c0
+// @f4 0x1405597c0  shared/tesforms/gameplay/TESShout.h:172
 // True when both pointers of the pair are set.
 
 struct PointerPair
@@ -1565,14 +1565,14 @@ bool PointerPair::TESShout_Variation_IsValid() const
 	return first && second;
 }
 
-// @f4 0x1405597e0
+// @f4 0x1405597e0  shared/tesforms/gameplay/TESShout.h:124
 // src: reasoned - reads a 64-bit slot from records spaced three slots apart after fourteen leading slots.
 unsigned __int64 GetStridedRecordValue(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) * 3 + 14];
 }
 
-// @f4 0x1429d2450
+// @f4 0x1429d2450  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout();
 void atexit_atonexit(void (*cleanup)());
@@ -1584,7 +1584,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout
 
-// @f4 0x1429d2460
+// @f4 0x1429d2460  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1594,7 +1594,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout);
 }
 
-// @f4 0x1429d29b0
+// @f4 0x1429d29b0  shared/tesforms/gameplay/TESShout.cpp:58
 namespace ns_init_sShoutFactory {
 extern void* sShoutFactory;
 extern void* ConcreteObjectFormFactory_TESShout_123_79_9_vftable[];

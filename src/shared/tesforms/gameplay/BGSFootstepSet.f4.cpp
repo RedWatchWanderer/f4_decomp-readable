@@ -13,7 +13,7 @@
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1404aa850
+// @f4 0x1404aa850  shared/tesforms/gameplay/BGSFootstepSet.cpp:44
 namespace ns_BGSFootstepSet_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -317,7 +317,7 @@ bool BGSFootstepSet::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSFootstepSet_Load
 
-// @f4 0x1404aac10
+// @f4 0x1404aac10  shared/tesforms/gameplay/BGSFootstepSet.cpp:111
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSFootstepSet_InitItemImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -437,7 +437,7 @@ void BGSFootstepSet::InitItemImpl()
 }   // namespace ns_BGSFootstepSet_InitItemImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1404ab1f0
+// @f4 0x1404ab1f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSFootstepSet, 115, 74, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 115 (0x73); then it sets its own vtable.  src: RTTI (the vtables it stores)

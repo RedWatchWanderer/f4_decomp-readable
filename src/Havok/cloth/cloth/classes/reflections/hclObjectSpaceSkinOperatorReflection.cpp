@@ -1,7 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinOperatorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b0a890
+// @f4 0x142b0a890  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinOperatorReflection.cpp:65
 extern unsigned char hclObjectSpaceSkinOperatorClass_Members[];
 extern unsigned char hclObjectSpaceSkinOperatorClass[];
 extern unsigned char hclOperatorClass[];

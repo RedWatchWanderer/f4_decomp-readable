@@ -4,7 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b13b50
+// @f4 0x141b13b50  bscore/BSStringUtilities.cpp:15
 bool BSStringUtilities_IsWhitespace(char acTestChar)
 {
     switch (acTestChar)
@@ -19,7 +19,7 @@ bool BSStringUtilities_IsWhitespace(char acTestChar)
     }
 }
 
-// @f4 0x141b13b80
+// @f4 0x141b13b80  bscore/BSStringUtilities.cpp:24
 // True when the text is null, empty or only spaces, tabs and line breaks.
 bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 {
@@ -37,7 +37,7 @@ bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
     return blank;
 }
 
-// @f4 0x141b13bc0
+// @f4 0x141b13bc0  bscore/BSStringUtilities.cpp:39
 // Checks that a string is a plain number: digits, at most one decimal point,
 // and an optional leading minus sign.
 // src: reasoned name
@@ -66,7 +66,7 @@ bool IsValidNumberString(const char* apTestString)
     return valid;
 }
 
-// @f4 0x141b13c20
+// @f4 0x141b13c20  bscore/BSStringUtilities.cpp:65
 // Removes trailing whitespace from a null-terminated string in place.
 char* BSStringUtilities_Rstrip(char* apString)
 {
@@ -82,7 +82,7 @@ char* BSStringUtilities_Rstrip(char* apString)
     return apString;
 }
 
-// @f4 0x141b13c80
+// @f4 0x141b13c80  bscore/BSStringUtilities.cpp:78
 inline bool IsSpace(char c)
 {
     switch (c)
@@ -113,7 +113,7 @@ char* BSStringUtilities::Strip(char* apString)
     return apString;
 }
 
-// @f4 0x141b13cf0
+// @f4 0x141b13cf0  bscore/BSStringUtilities.cpp:95
 // src: reasoned name; finds inclusive bounds after trimming ASCII whitespace.
 bool FindTrimmedStringBounds(const char* apString, size_t* aruiStart, size_t* aruiEnd)
 {

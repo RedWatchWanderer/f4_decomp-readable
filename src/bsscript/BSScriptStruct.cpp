@@ -12,7 +12,7 @@
 #include "shared/ThreadScrapAllocatorCopy.h"
 #include "shared/StreamBuffer.h"
 
-// @f4 0x14271b7e0
+// @f4 0x14271b7e0  bsscript/BSScriptStruct.cpp:36
 namespace ns_BSScript_Struct_dtor {
 extern void BSScript_Variable_Cleanup(void* var);
 
@@ -66,7 +66,7 @@ Struct::~Struct() {
 } // namespace BSScript
 }   // namespace ns_BSScript_Struct_dtor
 
-// @f4 0x14271baf0
+// @f4 0x14271baf0  bsscript/BSScriptStruct.cpp:125
 namespace ns_BSScript_Struct_PreSave {
 struct Stream;
 struct TypeInfo;
@@ -143,7 +143,7 @@ void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* arSaveLoadInterf
 }
 }   // namespace ns_BSScript_Struct_PreSave
 
-// @f4 0x14271be00
+// @f4 0x14271be00  bsscript/BSScriptStruct.cpp:186
 namespace ns_BSScript_Struct_SaveEmptyStruct {
 
 // Output stream: writes go straight into the buffer when direct access is on, else through Write.
@@ -191,7 +191,7 @@ bool BSStorage::BSScript_Struct_SaveEmptyStruct()
 }
 }   // namespace ns_BSScript_Struct_SaveEmptyStruct
 
-// @f4 0x14271c440
+// @f4 0x14271c440  bsscript/BSScriptStruct.cpp:32
 namespace ns_BSScript_Struct_ctor {
 struct StructTypeInfo {
     void* vptr;
@@ -221,7 +221,7 @@ Struct* BSScript_Struct_ctor(Struct* self, const TypePtr* apType)
 }
 }   // namespace ns_BSScript_Struct_ctor
 
-// @f4 0x14271c470
+// @f4 0x14271c470  bsscript/BSScriptStruct.cpp:308
 namespace ns_BSScript_Struct_Construct {
 struct Source {
     char pad00[0x68];
@@ -248,7 +248,7 @@ void BSScript_Struct_Construct(Object* object)
 }
 }   // namespace ns_BSScript_Struct_Construct
 
-// @f4 0x14271c4b0
+// @f4 0x14271c4b0  bsscript/BSScriptStruct.cpp:323
 namespace ns_BSScript_Struct_Reset {
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_StructTypeInfo_ConstructInstanceVars(uint64_t, uint64_t);
@@ -308,7 +308,7 @@ void BSScript_Struct_Reset(int64_t self)
 }
 }   // namespace ns_BSScript_Struct_Reset
 
-// @f4 0x14271c530
+// @f4 0x14271c530  bsscript/BSScriptStruct.cpp:333
 namespace ns_BSScript_Struct_DestructVariables {
 uint64_t BSScript_Variable_Cleanup(uint64_t);
 
@@ -342,7 +342,7 @@ void BSScript_Struct_DestructVariables(uint64_t self)
 }
 }   // namespace ns_BSScript_Struct_DestructVariables
 
-// @f4 0x14271c670
+// @f4 0x14271c670  bsscript/BSScriptStruct.cpp:361
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
 uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
@@ -367,7 +367,7 @@ uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
     }
 }
 
-// @f4 0x14271c6c0
+// @f4 0x14271c6c0  bsscript/BSScriptStruct.cpp:369
 namespace ns_BSScript_Struct_ClearRefVariables {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -505,7 +505,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Struct_ClearRefVariables
 
-// @f4 0x14271cd50
+// @f4 0x14271cd50  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
@@ -557,7 +557,7 @@ void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03
 
-// @f4 0x14271cdf0
+// @f4 0x14271cdf0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
@@ -635,7 +635,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_7f4e4e03(void** self, uint32_t f
 }
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_7f4e4e03
 
-// @f4 0x14271cfd0
+// @f4 0x14271cfd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
@@ -689,7 +689,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_7f4e4e03_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_7f4e4e03
 
-// @f4 0x14271d060
+// @f4 0x14271d060  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_7f4e4e03 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_7f4e4e03...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -739,7 +739,7 @@ void Lambda7f4e4e03FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_7f4e4e03
 
-// @f4 0x14271d0c0
+// @f4 0x14271d0c0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_7f4e4e03 {
 struct Object;
 
@@ -757,7 +757,7 @@ void std_Func_impl_Do_call_lambda_7f4e4e03(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_7f4e4e03
 
-// @f4 0x14271d0d0
+// @f4 0x14271d0d0  VC/xrefwrap:326
 struct Obj;
 
 Obj* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct(Obj* self)
@@ -765,7 +765,7 @@ Obj* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct(Obj* self)
     return self;
 }
 
-// @f4 0x14271d0e0
+// @f4 0x14271d0e0  VC/xrefwrap:321
 namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2 {
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2(void* object)
@@ -774,7 +774,7 @@ void* std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2(void* object)
 }
 }   // namespace ns_std_Callable_base_lambda_7f4e4e03_0_Get_BSScriptStruct_2
 
-// @f4 0x14271d0f0
+// @f4 0x14271d0f0  VC/functional:239
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -784,7 +784,7 @@ void* std_Func_impl_Get_lambda_7f4e4e03(UnkObject* self) {
     return &self->unk08;
 }
 
-// @f4 0x14271d100
+// @f4 0x14271d100  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
@@ -838,7 +838,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_7f4e4e03_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_7f4e4e03
 
-// @f4 0x14271d190
+// @f4 0x14271d190  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_7f4e4e03_RTTI_Type_Descriptor[];
@@ -848,7 +848,7 @@ void* std_Func_impl_Target_type_lambda_7f4e4e03()
     return lambda_7f4e4e03_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14271d1a0
+// @f4 0x14271d1a0  bscore/bstscrapstlallocator.h:105
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -871,7 +871,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_7f4e4e03(ScrapAllocator*, size_
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
 
-// @f4 0x14271d1f0
+// @f4 0x14271d1f0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03 {
 class MemoryManager;
 
@@ -895,7 +895,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03
 
-// @f4 0x142b487a0
+// @f4 0x142b487a0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptStruct {
 class BSFixedString;
 
@@ -911,7 +911,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptStruct()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptStruct
 
-// @f4 0x142b487d0
+// @f4 0x142b487d0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStruct {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptStruct[];
@@ -926,7 +926,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptStruct()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStruct
 
-// @f4 0x142b48800
+// @f4 0x142b48800  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptStruct {
 class BSFixedString;
 
@@ -942,7 +942,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptStruct()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptStruct
 
-// @f4 0x142b48830
+// @f4 0x142b48830  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptStruct {
 class BSFixedString;
 
@@ -958,7 +958,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptStruct()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptStruct
 
-// @f4 0x142b48860
+// @f4 0x142b48860  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStruct {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptStruct[];
@@ -973,7 +973,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStruct()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStruct
 
-// @f4 0x142b48890
+// @f4 0x142b48890  bsscript/BSScriptStruct.cpp:28
 extern unsigned __int64 uiEllipsisLenC;
 extern unsigned __int64 uiTerminatorLenC;
 

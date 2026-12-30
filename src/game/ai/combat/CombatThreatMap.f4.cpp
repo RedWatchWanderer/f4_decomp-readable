@@ -20,7 +20,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/CombatPathingRequest.h"
 
-// @f4 0x1410a6300
+// @f4 0x1410a6300  game/ai/combat/CombatThreatMap.cpp:133
 namespace ns_CombatThreat_Update {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -234,7 +234,7 @@ bool CombatThreat::Update()
 }
 }   // namespace ns_CombatThreat_Update
 
-// @f4 0x1410a7ae0
+// @f4 0x1410a7ae0  game/ai/combat/CombatThreatMap.cpp:527
 namespace ns_CombatThreatMap_UpdateThreats {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
@@ -408,7 +408,7 @@ void CombatThreatMap::UpdateThreats() {
 }
 }   // namespace ns_CombatThreatMap_UpdateThreats
 
-// @f4 0x1410a7d50
+// @f4 0x1410a7d50  game/ai/combat/CombatThreatMap.cpp:553
 namespace ns_CombatThreatMap_RemoveThreat {
 extern "C" {
 void BSReadWriteLock_LockForWrite(void*);
@@ -480,7 +480,7 @@ void LocalFn(CombatThreatMap* self, TESForm* apForm) {
 }
 }   // namespace ns_CombatThreatMap_RemoveThreat
 
-// @f4 0x1410a92f0
+// @f4 0x1410a92f0  game/ai/combat/CombatThreatMap.cpp:935
 namespace ns_CombatThreatMap_SetupPathingRequest {
 // BSAutoReadLock: scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock, 8 bytes: pLock)
 class BSAutoReadLock {
@@ -589,7 +589,7 @@ void CombatThreatMap::SetupPathingRequest(CombatPathingRequest *apRequest) const
 }
 }   // namespace ns_CombatThreatMap_SetupPathingRequest
 
-// @f4 0x142abb0e0
+// @f4 0x142abb0e0  game/ai/combat/CombatThreatMap.cpp:62
 namespace ns_init_bDebugCombatThreats {
 // src: PC_PDB_2019 0x142abb0e0: bDebugCombatThreats. One definition, two functions: its dynamic initializer 0x142abb0e0 and its atexit
 // destructor 0x142beafb0.

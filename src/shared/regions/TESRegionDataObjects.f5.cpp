@@ -5,7 +5,7 @@
 #include <new>
 #include "types/TESRegionObject.h"
 
-// @f4 0x14028f280
+// @f4 0x14028f280  shared/regions/TESRegionDataObjects.cpp:391
 class TESRegionObjectList : public BSSimpleList<TESRegionObject *> {
 public:
   virtual ~TESRegionObjectList();

@@ -17,7 +17,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c7bce0
+// @f4 0x141c7bce0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:267
 namespace ns_NiPSysVortexFieldModifier_IsEqual {
 // NiPSysVortexFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysVortexFieldModifier fields are the same.
@@ -38,7 +38,7 @@ bool NiPSysVortexFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVo
 }
 }   // namespace ns_NiPSysVortexFieldModifier_IsEqual
 
-// @f4 0x141c7be80
+// @f4 0x141c7be80  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:47
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -215,7 +215,7 @@ bool NiPSysVortexFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7c510
+// @f4 0x141c7c510  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:118
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -433,7 +433,7 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuation(float fTime, NiPSysData *pkD
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7ca20
+// @f4 0x141c7ca20  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:161
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -646,7 +646,7 @@ void NiPSysVortexFieldModifier::UpdateNoAttenuationNoDist(float fTime, NiPSysDat
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7cf80
+// @f4 0x141c7cf80  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.inl:27
 namespace ns_NiPSysVortexFieldModifier_VortexDirection {
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3
@@ -687,7 +687,7 @@ NiPoint3 NiPSysVortexFieldModifier::VortexDirection(NiPoint3& kVortexPos, NiPoin
 }
 }   // namespace ns_NiPSysVortexFieldModifier_VortexDirection
 
-// @f4 0x142af3ea0
+// @f4 0x142af3ea0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier;
@@ -703,7 +703,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysVortexFieldModifier = result;
 }
 
-// @f4 0x142af3ec0
+// @f4 0x142af3ec0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

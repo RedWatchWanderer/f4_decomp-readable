@@ -26,7 +26,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a0a030
+// @f4 0x140a0a030  game/interface/hud/HUDActiveEffectsModel.cpp:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PlayerActiveEffectIcons_GetIconArray {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -92,7 +92,7 @@ void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arOut
 }   // namespace ns_PlayerActiveEffectIcons_GetIconArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a0a2c0
+// @f4 0x140a0a2c0  game/interface/hud/HUDActiveEffectsModel.cpp:328
 namespace ns_HUDActiveEffectsModel_UpdateHUDModel {
 struct EffectArray;
 struct EffectIterator
@@ -217,7 +217,7 @@ void HUDActiveEffectsModel::UpdateHUDModel()
 }
 }   // namespace ns_HUDActiveEffectsModel_UpdateHUDModel
 
-// @f4 0x140a0a740
+// @f4 0x140a0a740  game/interface/hud/HUDActiveEffectsModel.cpp:423
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDActiveEffectsModel_PopulateActiveEffects {
@@ -440,7 +440,7 @@ void HUDActiveEffectsModel::PopulateActiveEffects()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a0a8a0
+// @f4 0x140a0a8a0  game/interface/hud/HUDActiveEffectsModel.cpp:459
 namespace ns_HUDActiveEffectsModel_RemoveActiveEffect {
 // src: PC_PDB_2019 (class name)
 enum BSEventNotifyControl {
@@ -532,7 +532,7 @@ void HUDActiveEffectsModel::RemoveActiveEffect(const PlayerActiveEffectData& arE
 }
 }   // namespace ns_HUDActiveEffectsModel_RemoveActiveEffect
 
-// @f4 0x140a0ac00
+// @f4 0x140a0ac00  game/interface/hud/HUDActiveEffectsModel.cpp:428
 namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call {
 class ActiveEffect
 {
@@ -636,7 +636,7 @@ uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(cons
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call
 
-// @f4 0x140a0b090
+// @f4 0x140a0b090  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_PlayerActiveEffectData {
 namespace BSContainer
 {
@@ -751,7 +751,7 @@ template void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> 
     lambda_f09adf5ee9c8e1133c65616dc07da57a& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_PlayerActiveEffectData
 
-// @f4 0x140a0cb60
+// @f4 0x140a0cb60  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 

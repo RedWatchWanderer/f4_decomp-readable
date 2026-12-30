@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141cdf900
+// @f4 0x141cdf900  bsmain/BSTestObjects.cpp:896
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);

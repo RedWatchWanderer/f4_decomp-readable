@@ -34,7 +34,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSInputEnableLayer.h"
 
-// @f4 0x1412e2370
+// @f4 0x1412e2370  game/script/BGSGameScriptHandlePolicy.cpp:884
 namespace ns_GameScript_HandlePolicy_GetHandleForObject {
 class Actor;
 class ExtraDataList;
@@ -338,7 +338,7 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
 } // namespace GameScript
 }   // namespace ns_GameScript_HandlePolicy_GetHandleForObject
 
-// @f4 0x1412e27a0
+// @f4 0x1412e27a0  game/script/BGSGameScriptHandlePolicy.cpp:1030
 namespace ns_GameScript_HandlePolicy_GetSaveRemappedHandle {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -433,7 +433,7 @@ uint64_t GameScript::HandlePolicy::GetSaveRemappedHandle(uint64_t aSaveHandle) c
 }
 }   // namespace ns_GameScript_HandlePolicy_GetSaveRemappedHandle
 
-// @f4 0x1412e28c0
+// @f4 0x1412e28c0  game/script/BGSGameScriptHandlePolicy.cpp:1058
 namespace ns_GameScript_HandlePolicy_GetObjectForHandle {
 namespace BSContainer
 {
@@ -726,7 +726,7 @@ void* GameScript::HandlePolicy::GetObjectForHandle(unsigned int auiType, unsigne
 }
 }   // namespace ns_GameScript_HandlePolicy_GetObjectForHandle
 
-// @f4 0x1412e2a90
+// @f4 0x1412e2a90  game/script/BGSGameScriptHandlePolicy.cpp:1103
 namespace ns_GameScript_HandlePolicy_PersistHandle {
 struct MemoryContextScope
 {
@@ -1067,7 +1067,7 @@ void GameScript::HandlePolicy::PersistHandle(unsigned __int64 auiHandle)
 }
 }   // namespace ns_GameScript_HandlePolicy_PersistHandle
 
-// @f4 0x1412e37c0
+// @f4 0x1412e37c0  game/script/BGSGameScriptHandlePolicy.cpp:1375
 namespace ns_GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle {
 class TESObjectREFR;
 
@@ -1267,7 +1267,7 @@ void GameScript::HandlePolicy::GetInventoryObjOrFormFromHandle(uint64_t ahCObj, 
 }
 }   // namespace ns_GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle
 
-// @f4 0x1412e3960
+// @f4 0x1412e3960  game/script/BGSGameScriptHandlePolicy.cpp:1429
 namespace ns_GameScript_HandlePolicy_GetInventoryObjFromHandle {
 namespace BSContainer
 {
@@ -1496,7 +1496,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_HandlePolicy_GetInventoryObjFromHandle
 
-// @f4 0x1412e3ad0
+// @f4 0x1412e3ad0  game/script/BGSGameScriptHandlePolicy.cpp:1476
 namespace ns_GameScript_HandlePolicy_TemporaryPersistHandle {
 typedef unsigned __int64 Handle;
 struct Overwrite {};
@@ -1631,7 +1631,7 @@ void GameScript::HandlePolicy::TemporaryPersistHandle(Handle auiHandle) {
 }
 }   // namespace ns_GameScript_HandlePolicy_TemporaryPersistHandle
 
-// @f4 0x1412e3de0
+// @f4 0x1412e3de0  game/script/BGSGameScriptHandlePolicy.cpp:1510
 namespace ns_GameScript_HandlePolicy_UpdatePersistence {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -1919,7 +1919,7 @@ void GameScript::HandlePolicy::UpdatePersistence()
 }
 }   // namespace ns_GameScript_HandlePolicy_UpdatePersistence
 
-// @f4 0x1412e3fc0
+// @f4 0x1412e3fc0  game/script/BGSGameScriptHandlePolicy.cpp:1554
 namespace ns_GameScript_HandlePolicy_DropAllPersistenceData {
 typedef unsigned __int64 Handle;
 extern __declspec(thread) unsigned etMemContextS;
@@ -2025,7 +2025,7 @@ void GameScript::HandlePolicy::DropAllPersistenceData() {
 }
 }   // namespace ns_GameScript_HandlePolicy_DropAllPersistenceData
 
-// @f4 0x1412e4180
+// @f4 0x1412e4180  game/script/BGSGameScriptHandlePolicy.cpp:1568
 namespace ns_GameScript_HandlePolicy_HandleSaveLoadRemap {
 // GameScript::HandlePolicy::HandleSaveLoadRemap: records that a form ID saved in the game maps to a new one on load.
 
@@ -2329,7 +2329,7 @@ void GameScript::HandlePolicy::HandleSaveLoadRemap(unsigned int aOldFormID, unsi
 }
 }   // namespace ns_GameScript_HandlePolicy_HandleSaveLoadRemap
 
-// @f4 0x1412e4cf0
+// @f4 0x1412e4cf0  game/script/BGSGameScriptHandlePolicy.cpp:346
 namespace ns_GameScript_GetInventoryObjectRefr {
 namespace BSContainer
 {
@@ -2604,7 +2604,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_GetInventoryObjectRefr
 
-// @f4 0x1412e4f60
+// @f4 0x1412e4f60  game/script/BGSGameScriptHandlePolicy.cpp:489
 namespace ns_GameScript_PersistObject {
 class TESObjectREFR : public TESForm {
   public:
@@ -2791,7 +2791,7 @@ bool PersistObject(uint64_t auiHandle) {
 } // namespace GameScript
 }   // namespace ns_GameScript_PersistObject
 
-// @f4 0x1412e5b40
+// @f4 0x1412e5b40  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FindActiveEffectFunctor {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2855,7 +2855,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 }   // namespace ns_BSTArray_ForEach_FindActiveEffectFunctor
 
-// @f4 0x1412e6140
+// @f4 0x1412e6140  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor {
 namespace BSContainer {
 enum ForEachResult {
@@ -3009,7 +3009,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindUn
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor
 
-// @f4 0x1412e6200
+// @f4 0x1412e6200  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor {
 struct Manager;
 struct Inner {
@@ -3067,7 +3067,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor
 
-// @f4 0x1412e6290
+// @f4 0x1412e6290  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor {
 struct Manager;
 struct Inner {
@@ -3125,7 +3125,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor
 
-// @f4 0x1412e6fb0
+// @f4 0x1412e6fb0  game/script/BGSGameScriptHandlePolicy.cpp:315
 namespace ns_GameScript_FindRefrObjVisitor_operator_call_ExtraDataList {
 namespace BSContainer
 {
@@ -3215,7 +3215,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_FindRefrObjVisitor_operator_call_ExtraDataList
 
-// @f4 0x1412e7730
+// @f4 0x1412e7730  game/script/BGSGameScriptHandlePolicy.cpp:406
 namespace ns_GameScript_AddUniqueIDVisitor_CompareData {
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {

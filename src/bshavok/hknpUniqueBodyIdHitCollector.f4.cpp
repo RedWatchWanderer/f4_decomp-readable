@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "shared/hkSignal.h"
 
-// @f4 0x141db48f0
+// @f4 0x141db48f0  bshavok/hknpUniqueBodyIdHitCollector.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpUniqueBodyIdHitCollector_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

@@ -19,7 +19,7 @@
 #include "types/BSActorPathingMessage.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x140f3d7e0
+// @f4 0x140f3d7e0  game/ai/movement/MovementPlannerAgentWarp.cpp:507
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
 extern SettingT<INISettingCollection> bWarpOnConsecutiveFailuresSC; // bWarpOnConsecutiveFailures:Pathfinding
 extern SettingT<INISettingCollection> iWarpMaxPathFailureCountSC; // iWarpMaxPathFailureCount:Pathfinding
@@ -324,7 +324,7 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
 }
 }   // namespace ns_MovementPlannerAgentWarp_OnPathFailed
 
-// @f4 0x140f3dd00
+// @f4 0x140f3dd00  game/ai/movement/MovementPlannerAgentWarp.cpp:665
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementPlannerAgentWarp_ResetStateToIdle {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -474,7 +474,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle()
 }   // namespace ns_MovementPlannerAgentWarp_ResetStateToIdle
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142aaf970
+// @f4 0x142aaf970  game/ai/movement/MovementPlannerAgentWarp.cpp:48
 class BSFixedString {
 public:
     const char* data;

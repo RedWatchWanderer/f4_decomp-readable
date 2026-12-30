@@ -14,7 +14,7 @@
 #include "types/NiRTTI.h"
 #include "types/ScreenSplatter.h"
 
-// @f4 0x1401e4ab0
+// @f4 0x1401e4ab0  shared/misc/ScreenSplatter.cpp:47
 namespace ns_BSSplatterExtraData_InitSDM {
 // The engine's fixed string.  src: RTTI (BSFixedString)
 class BSFixedString {
@@ -43,7 +43,7 @@ void BSSplatterExtraData_InitSDM()
 }
 }   // namespace ns_BSSplatterExtraData_InitSDM
 
-// @f4 0x1401e4ee0
+// @f4 0x1401e4ee0  shared/misc/ScreenSplatter.cpp:302
 
 extern int ScreenSplatter_uiCount;
 extern unsigned char ScreenSplatter_bEnabled;
@@ -60,7 +60,7 @@ void ScreenSplatter::Clear()
 }
 
 
-// @f4 0x1401e51c0
+// @f4 0x1401e51c0  shared/misc/ScreenSplatter.cpp:280
 namespace ns_ScreenSplatter_Shutdown {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -117,7 +117,7 @@ void ScreenSplatter::Shutdown()
 }
 }   // namespace ns_ScreenSplatter_Shutdown
 
-// @f4 0x1401e6170
+// @f4 0x1401e6170  bscore/BSTArray.inl:72
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator constructor
 void BSTArrayBase_ctor(BSTArrayBase* a_base);  // BSTArrayBase constructor
@@ -143,7 +143,7 @@ ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1401e6250
+// @f4 0x1401e6250  shared/misc/ScreenSplatter.h:56
 namespace ns_BSSplatterExtraData_ctor {
 struct BSSplatterExtraData;
 struct BSSplatterData;
@@ -182,7 +182,7 @@ BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, const
 }
 }   // namespace ns_BSSplatterExtraData_ctor
 
-// @f4 0x1401e62a0
+// @f4 0x1401e62a0  shared/misc/ScreenSplatter.cpp:91
 namespace ns_ScreenSplatterTextureManager_ctor {
 namespace BSResource
 {
@@ -267,7 +267,7 @@ ScreenSplatterTextureManager::ScreenSplatterTextureManager()
 }
 }   // namespace ns_ScreenSplatterTextureManager_ctor
 
-// @f4 0x1401e6360
+// @f4 0x1401e6360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor {
 struct Ushort;  // ushort
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -292,7 +292,7 @@ void UshortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401e6490
+// @f4 0x1401e6490  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiCamera_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -303,7 +303,7 @@ struct Owner {
 uint64_t NiPointer_NiCamera_operator_arrow(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiCamera_operator_arrow
 
-// @f4 0x1401e64a0
+// @f4 0x1401e64a0  gamebryo/corelibs/nimain/NiPoint2.inl:52
 namespace ns_NiPoint2_operator_add {
 struct Vector2
 {
@@ -346,7 +346,7 @@ NiExtraData* BSSplatterExtraData_scalar_deleting_dtor(NiExtraData* data, uint32_
 }
 }   // namespace ns_BSSplatterExtraData_scalar_deleting_dtor
 
-// @f4 0x1401e6540
+// @f4 0x1401e6540  shared/misc/ScreenSplatter.cpp:101
 uint64_t BSTextureDB_Request_char(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint8_t, uint8_t, uint8_t);
 
 extern uint64_t sBloodSplatterAlpha01OPTFilename_uValue_str;
@@ -364,7 +364,7 @@ uint64_t ScreenSplatterTextureManager_Begin(uint64_t self)
     return callResult3;
 }
 
-// @f4 0x1401e65e0
+// @f4 0x1401e65e0  bscore/BSRandom.h:56
 namespace ns_BSRandom_Bool_float {
 float BSRandom_Float0To1();
 
@@ -375,7 +375,7 @@ bool BSRandom_Bool_float(float afPercentTrue)
 }
 }   // namespace ns_BSRandom_Bool_float
 
-// @f4 0x1401e6610
+// @f4 0x1401e6610  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Clear {
 struct Ushort;  // ushort
 
@@ -396,7 +396,7 @@ void UshortArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401e66a0
+// @f4 0x1401e66a0  shared/misc/ScreenSplatter.h:51
 extern const NiRTTI BSSplatterExtraData_ms_RTTI;
 
 class BSSplatterExtraData {
@@ -410,7 +410,7 @@ const NiRTTI* BSSplatterExtraData::GetRTTI() const
     return &BSSplatterExtraData_ms_RTTI;
 }
 
-// @f4 0x1401e66b0
+// @f4 0x1401e66b0  shared/misc/ScreenSplatter.h:62
 namespace ns_BSSplatterExtraData_GetValue {
 struct BSSplatterExtraData {
     uint64_t unk00;
@@ -425,7 +425,7 @@ void* BSSplatterExtraData::GetValue() {
 }
 }   // namespace ns_BSSplatterExtraData_GetValue
 
-// @f4 0x1401e66c0
+// @f4 0x1401e66c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 2-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -447,7 +447,7 @@ void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve(uint32_
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1401e6700
+// @f4 0x1401e6700  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup {
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -475,7 +475,7 @@ void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(uint64_t self, u
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x1401e6770
+// @f4 0x1401e6770  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance {
 // The managed texture instance; only its address and constructor matter here.
 // src: PDB 1.10.155 ScreenSplatterTextureManager
@@ -534,7 +534,7 @@ extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_ScreenSplatterText
 }
 }   // namespace ns_BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance
 
-// @f4 0x1401e6820
+// @f4 0x1401e6820  bscore/BSRandom.h:116
 namespace ns_RandomBool_float {
 float BSRandom_Float0To1();
 
@@ -545,7 +545,7 @@ bool RandomBool(float afPercentTrue)
 }
 }   // namespace ns_RandomBool_float
 
-// @f4 0x1401e6880
+// @f4 0x1401e6880  shared/misc/ScreenSplatter.cpp:120
 namespace ns_ScreenSplatterTextureManager_ReleaseAll {
 // src: PC_PDB_2019 0x1401e6880
 
@@ -589,7 +589,7 @@ void ScreenSplatterTextureManager::ReleaseAll() {
 }
 }   // namespace ns_ScreenSplatterTextureManager_ReleaseAll
 
-// @f4 0x1401e6990
+// @f4 0x1401e6990  shared/misc/ScreenSplatter.cpp:108
 namespace ns_ScreenSplatterTextureManager_Update {
 extern void* ScreenSplatter_spTextures[3]; // the loaded resources
 
@@ -618,7 +618,7 @@ void ScreenSplatterTextureManager::ScreenSplatterTextureManager_Update()
 }
 }   // namespace ns_ScreenSplatterTextureManager_Update
 
-// @f4 0x1429b3880
+// @f4 0x1429b3880  shared/misc/ScreenSplatter.cpp:35
 namespace ns_init_BSSplatterExtraData_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
@@ -633,7 +633,7 @@ void RegisterType_BSSplatterExtraData()
 }
 }   // namespace ns_init_BSSplatterExtraData_ms_RTTI
 
-// @f4 0x1429b38a0
+// @f4 0x1429b38a0  shared/misc/ScreenSplatter.cpp:36
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSSplatterExtraData_sTag();
@@ -646,7 +646,7 @@ void init_BSSplatterExtraData_sTag() {
     atexit_atonexit(atexit_BSSplatterExtraData_sTag);
 }
 
-// @f4 0x1429b38c0
+// @f4 0x1429b38c0  shared/misc/ScreenSplatter.cpp:59
 namespace ns_init_ScreenSplatter_spCamera {
 extern uint8_t atexit_ScreenSplatter_spCamera;
 void* atexit_atonexit(void*);
@@ -656,7 +656,7 @@ void* init_ScreenSplatter_spCamera(void) {
 }
 }   // namespace ns_init_ScreenSplatter_spCamera
 
-// @f4 0x1429b38d0
+// @f4 0x1429b38d0  shared/misc/ScreenSplatter.cpp:62
 namespace ns_init_ScreenSplatter_spRoot {
 extern uint8_t atexit_ScreenSplatter_spRoot;
 void* atexit_atonexit(void*);
@@ -666,7 +666,7 @@ void* init_ScreenSplatter_spRoot(void) {
 }
 }   // namespace ns_init_ScreenSplatter_spRoot
 
-// @f4 0x1429b38e0
+// @f4 0x1429b38e0  shared/misc/ScreenSplatter.cpp:38
 namespace ns_init_ScreenSplatter_spTextures {
 extern void* ScreenSplatter_spTextures;
 extern void* ScreenSplatter_spTextures_1_m_pObject;

@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c7fe60
+// @f4 0x141c7fe60  gamebryo/corelibs/niparticle/NiParticleInfo.cpp:61
 // One entry of the particle data array of a NiPSysData object: six floats followed by two
 // 16-bit values, laid out as the save/load code for the same array writes them.
 // src: RTTI (the only caller is a NiPSysData virtual, which walks this array)

@@ -23,7 +23,7 @@
 #include "types/BSByteBuffer.h"
 #include "enums/Json.h"
 
-// @f4 0x141b0ab70
+// @f4 0x141b0ab70  bscompanion/BSCompanionConnection.cpp:38
 namespace ns_BSCompanionConnection_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* apAttributes, long aiInitialCount,
                                                                   long aiMaximumCount, const char* apName);
@@ -194,7 +194,7 @@ BSCompanionConnection::BSCompanionConnection()
 }
 }   // namespace ns_BSCompanionConnection_ctor
 
-// @f4 0x141b0ac70
+// @f4 0x141b0ac70  bscompanion/BSCompanionConnection.cpp:52
 namespace ns_BSCompanionConnection_dtor {
 // BSCompanionConnection vftable  // src: PDB 1.10.155
 extern "C" const unsigned char BSCompanionConnection_vftable[];
@@ -403,7 +403,7 @@ BSCompanionConnection::~BSCompanionConnection()
 }
 }   // namespace ns_BSCompanionConnection_dtor
 
-// @f4 0x141b0aee0
+// @f4 0x141b0aee0  bscompanion/BSCompanionConnection.cpp:72
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 // src: reasoned layout: a semaphore handle at +0x38
@@ -419,7 +419,7 @@ int BSCompanionConnection::End() const
     return ReleaseSemaphore(SendSemaphore, 1, 0);
 }
 
-// @f4 0x141b0af00
+// @f4 0x141b0af00  bscompanion/BSCompanionConnection.cpp:81
 namespace ns_BSCompanionConnection_ReceiveRoutine {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -482,7 +482,7 @@ void BSCompanionConnection::ReceiveRoutine()
 }
 }   // namespace ns_BSCompanionConnection_ReceiveRoutine
 
-// @f4 0x141b0afb0
+// @f4 0x141b0afb0  bscompanion/BSCompanionConnection.cpp:106
 namespace ns_BSCompanionConnection_SendRoutine {
 // src: PC_PDB_2019 0x141b0afb0
 
@@ -591,7 +591,7 @@ void BSCompanionConnection::SendRoutine() throw()
 }
 }   // namespace ns_BSCompanionConnection_SendRoutine
 
-// @f4 0x141b0b220
+// @f4 0x141b0b220  bscompanion/BSCompanionConnection.cpp:163
 namespace ns_BSCompanionConnection_QueueMessageNoCopy {
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void* semaphore, long releaseCount,
                                                      long* previousCount);
@@ -675,7 +675,7 @@ int BSCompanionConnection::QueueMessageNoCopy(Request* apMessage, RequestContext
 }
 }   // namespace ns_BSCompanionConnection_QueueMessageNoCopy
 
-// @f4 0x141b0b2d0
+// @f4 0x141b0b2d0  bscompanion/BSCompanionConnection.cpp:186
 namespace ns_BSCompanionConnection_SyncSendMessage {
 struct ItemBuffer
 {
@@ -718,7 +718,7 @@ void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uin
 }
 }   // namespace ns_BSCompanionConnection_SyncSendMessage
 
-// @f4 0x141b0b380
+// @f4 0x141b0b380  bscompanion/BSCompanionConnection.cpp:324
 namespace ns_BSCompanionConnection_IsReceptionQueueEmpty {
 // Takes the spin lock (spins, then sleeps, until this thread owns it).
 void BSSpinLock_Lock(BSSpinLock* a_lock, int a_unused);
@@ -773,7 +773,7 @@ bool BSCompanionConnection::BSCompanionConnection_IsReceptionQueueEmpty()
 }
 }   // namespace ns_BSCompanionConnection_IsReceptionQueueEmpty
 
-// @f4 0x141b0b3f0
+// @f4 0x141b0b3f0  bscompanion/BSCompanionConnection.cpp:206
 namespace ns_BSCompanionConnection_UnqueueReceivedMessage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 void Json_Value_ctor_jsoncpp(void* dst, void* src) throw();
@@ -827,7 +827,7 @@ void* BSCompanionConnection::BSCompanionConnection_UnqueueReceivedMessage(void* 
 }
 }   // namespace ns_BSCompanionConnection_UnqueueReceivedMessage
 
-// @f4 0x141b0b480
+// @f4 0x141b0b480  bscompanion/BSCompanionConnection.cpp:333
 namespace ns_BSCompanionConnection_ClearReceptionQueue {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 void BSTList_Json_Value_BSTListHeapAllocator_Clear(void* member) throw();
@@ -874,7 +874,7 @@ void BSCompanionConnection::BSCompanionConnection_ClearReceptionQueue()
 }
 }   // namespace ns_BSCompanionConnection_ClearReceptionQueue
 
-// @f4 0x141b0b4e0
+// @f4 0x141b0b4e0  bscompanion/BSCompanionConnection.cpp:367
 namespace ns_BSCompanionConnection_PrepareHeader {
 class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, unsigned long long size, const void* source, unsigned long long count);
@@ -894,7 +894,7 @@ int BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned 
 }
 }   // namespace ns_BSCompanionConnection_PrepareHeader
 
-// @f4 0x141b0b510
+// @f4 0x141b0b510  bscompanion/BSCompanionConnection.cpp:382
 namespace ns_BSCompanionConnection_ParseHeader {
 class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
@@ -908,7 +908,7 @@ extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* u
 }
 }   // namespace ns_BSCompanionConnection_ParseHeader
 
-// @f4 0x141b0b550
+// @f4 0x141b0b550  bscompanion/BSCompanionConnection.cpp:340
 namespace ns_BSCompanionConnection_QueueReceivedMessage {
 struct Value
 {
@@ -993,7 +993,7 @@ void BSCompanionConnection::QueueReceivedMessage(const char* apMessageStart, con
 }
 }   // namespace ns_BSCompanionConnection_QueueReceivedMessage
 
-// @f4 0x141b0b610
+// @f4 0x141b0b610  bscompanion/BSCompanionConnection.cpp:218
 namespace ns_BSCompanionConnection_Receive {
 extern float fKeepAliveReceiveTimeoutMs_uValue_str;
 extern unsigned iMaxIncomingMessageSize_uValue_str;
@@ -1099,7 +1099,7 @@ void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
 }
 }   // namespace ns_BSCompanionConnection_Receive
 
-// @f4 0x141b0b870
+// @f4 0x141b0b870  bscompanion/BSCompanionConnection.cpp:314
 namespace ns_BSCompanionConnection_IsSendQueueEmpty {
 // Takes the spin lock (spins, then sleeps, until this thread owns it).
 void BSSpinLock_Lock(BSSpinLock* a_lock, int a_unused);
@@ -1152,7 +1152,7 @@ bool BSCompanionConnection::BSCompanionConnection_IsSendQueueEmpty()
 }
 }   // namespace ns_BSCompanionConnection_IsSendQueueEmpty
 
-// @f4 0x141b0b980
+// @f4 0x141b0b980  VC/functional:689
 namespace ns_std_function_operator_assign_uchar {
 extern "C" void* std_Func_impl_vftable_uchar;
 
@@ -1180,7 +1180,7 @@ extern "C" Cls* std_function_operator_assign_uchar(Cls* self, void** _Func)
 }
 }   // namespace ns_std_function_operator_assign_uchar
 
-// @f4 0x141b0b9d0
+// @f4 0x141b0b9d0  VC/xmemory0:22
 namespace ns_std_Allocate_uchar {
 // std_Allocate_uchar: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1217,7 +1217,7 @@ Item* std_Allocate_uchar(size_t _Count)
 }
 }   // namespace ns_std_Allocate_uchar
 
-// @f4 0x141b0bc30
+// @f4 0x141b0bc30  VC/functional:575
 namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor {
 // A reference-counted object with a cloning virtual.  src: reasoned name
 class SharedObject
@@ -1248,7 +1248,7 @@ SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int6
 }
 }   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor
 
-// @f4 0x141b0bc90
+// @f4 0x141b0bc90  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BSCompanionConnection {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1272,7 +1272,7 @@ void BSTList_dtor_BSCompanionConnection(void* apArg1)
 }
 }   // namespace ns_BSTList_dtor_BSCompanionConnection
 
-// @f4 0x141b0bcf0
+// @f4 0x141b0bcf0  bscore/bstlist.inl:138
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1397,7 +1397,7 @@ void* Json_Value_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Json_Value_scalar_deleting_dtor
 
-// @f4 0x141b0bf50
+// @f4 0x141b0bf50  bscore/bstlist.inl:311
 namespace ns_BSTList_AddBack_BSCompanionConnection {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1468,7 +1468,7 @@ bool BSTListBSCompanionMessage::BSTList_AddBack_BSCompanionConnection(const BSCo
 }
 }   // namespace ns_BSTList_AddBack_BSCompanionConnection
 
-// @f4 0x141b0c190
+// @f4 0x141b0c190  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate {
 class MemoryManager;
 
@@ -1487,7 +1487,7 @@ void* BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate()
 }
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate
 
-// @f4 0x141b0c1d0
+// @f4 0x141b0c1d0  bscore/bstlist.inl:1306
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1504,7 +1504,7 @@ void* BSTListHeapAllocator_Json_Value_Allocate()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 56, 0, false);
 }
 
-// @f4 0x141b0c230
+// @f4 0x141b0c230  bscore/bstlist.inl:970
 namespace ns_BSTList_Clear_BSCompanionConnection {
 struct MemoryPool;
 
@@ -1544,7 +1544,7 @@ void BSTList_Clear_BSCompanionConnection(ListOwner* owner)
 }
 }   // namespace ns_BSTList_Clear_BSCompanionConnection
 
-// @f4 0x141b0c2b0
+// @f4 0x141b0c2b0  bscore/bstlist.inl:970
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear {
 extern "C" void Json_Value_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1587,7 +1587,7 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(List* self)
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear
 
-// @f4 0x141b0c370
+// @f4 0x141b0c370  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BSCompanionConnection {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
@@ -1619,7 +1619,7 @@ extern "C" bool BSTList_CreateList_BSCompanionConnection(List* self)
 }
 }   // namespace ns_BSTList_CreateList_BSCompanionConnection
 
-// @f4 0x141b0c3d0
+// @f4 0x141b0c3d0  bscore/bstlist.inl:1057
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1658,7 +1658,7 @@ int32_t LinkedList::BSTList_Json_Value_BSTListHeapAllocator_CreateList()
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList
 
-// @f4 0x141b0c430
+// @f4 0x141b0c430  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BSCompanionConnection {
 // src: reasoned name (std::list _Buynode shape with the engine allocator): allocates a list node from the
 // MemoryManager and copy-constructs the 24-byte value into it; the links are set by the caller.
@@ -1698,7 +1698,7 @@ Node* List::BuyNode(const Value& aP0)
 }
 }   // namespace ns_BSTList_CreateNode_BSCompanionConnection
 
-// @f4 0x141b0c4a0
+// @f4 0x141b0c4a0  bscore/bstlist.inl:1095
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateNode {
 struct Result1;
 
@@ -1736,7 +1736,7 @@ Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __in
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateNode
 
-// @f4 0x141b0c510
+// @f4 0x141b0c510  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate {
 class MemoryManager;
 
@@ -1755,7 +1755,7 @@ void BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate(vo
 }
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate
 
-// @f4 0x141b0c550
+// @f4 0x141b0c550  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_Json_Value_Deallocate {
 class MemoryManager;
 
@@ -1774,7 +1774,7 @@ void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* apNode)
 }
 }   // namespace ns_BSTListHeapAllocator_Json_Value_Deallocate
 
-// @f4 0x141b0c590
+// @f4 0x141b0c590  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BSCompanionConnection {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1793,7 +1793,7 @@ void BSTList_DestroyList_BSCompanionConnection(void* apArg1)
 }
 }   // namespace ns_BSTList_DestroyList_BSCompanionConnection
 
-// @f4 0x141b0c5e0
+// @f4 0x141b0c5e0  bscore/bstlist.inl:1077
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1812,7 +1812,7 @@ void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(void* apArg1)
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList
 
-// @f4 0x141b0c740
+// @f4 0x141b0c740  bscore/bstlist.inl:921
 namespace ns_BSTList_RemoveFirst {
 struct ListNode
 {
@@ -1852,7 +1852,7 @@ void BSTList_RemoveFirst(Object* object)
 }
 }   // namespace ns_BSTList_RemoveFirst
 
-// @f4 0x141b0c7a0
+// @f4 0x141b0c7a0  bscore/bstlist.inl:921
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst {
 extern "C" void Json_Value_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1885,7 +1885,7 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(List* self)
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst
 
-// @f4 0x141b0c810
+// @f4 0x141b0c810  VC/functional:239
 namespace ns_std_Func_impl_Copy_uchar {
 extern char std_Func_impl_vftable_uchar;
 extern char MemoryManager_Instance_cbuffer;
@@ -1915,7 +1915,7 @@ CopyableBlock* std_Func_impl_Copy_uchar(CopyableBlock* source, CopyableBlock* _W
 }
 }   // namespace ns_std_Func_impl_Copy_uchar
 
-// @f4 0x141b0c880
+// @f4 0x141b0c880  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_uchar {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_6bb2d850...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -1959,7 +1959,7 @@ void Lambda6bb2d850FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_uchar
 
-// @f4 0x141b0c8e0
+// @f4 0x141b0c8e0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_uchar {
 class BSCompanionConnection {
 public:
@@ -1984,19 +1984,19 @@ void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* _V0, void* 
 }
 }   // namespace ns_std_Func_impl_Do_call_uchar
 
-// @f4 0x141b0c900
+// @f4 0x141b0c900  VC/xrefwrap:326
 void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection(void* value)
 {
     return value;
 }
 
-// @f4 0x141b0c910
+// @f4 0x141b0c910  VC/xrefwrap:321
 void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2(void* value)
 {
     return value;
 }
 
-// @f4 0x141b0c920
+// @f4 0x141b0c920  VC/functional:239
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -2006,7 +2006,7 @@ void* std_Func_impl_Get_uchar(UnkObject* self) {
     return &self->unk08;
 }
 
-// @f4 0x141b0c930
+// @f4 0x141b0c930  VC/functional:239
 namespace ns_std_Func_impl_Move_uchar {
 extern char std_Func_impl_vftable_uchar;
 extern char MemoryManager_Instance_cbuffer;
@@ -2036,7 +2036,7 @@ CopyableBlock* std_Func_impl_Move_uchar(CopyableBlock* source, CopyableBlock* _W
 }
 }   // namespace ns_std_Func_impl_Move_uchar
 
-// @f4 0x141b0c9a0
+// @f4 0x141b0c9a0  VC/functional:516
 namespace ns_std_Func_class_Reset_uchar_Func_class {
 struct Node
 {
@@ -2060,7 +2060,7 @@ void std_Func_class_Reset_uchar_Func_class(Node* object, Node* _Right)
 }
 }   // namespace ns_std_Func_class_Reset_uchar_Func_class
 
-// @f4 0x141b0ca10
+// @f4 0x141b0ca10  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_6bb2d850_RTTI_Type_Descriptor[];
@@ -2070,7 +2070,7 @@ void* std_Func_impl_Target_type_uchar()
     return lambda_6bb2d850_RTTI_Type_Descriptor;
 }
 
-// @f4 0x141b0ca20
+// @f4 0x141b0ca20  VC/xmemory0:590
 class MemoryManager;
 class GameAllocator;
 
@@ -2099,7 +2099,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     return memory;
 }
 
-// @f4 0x141b0ca90
+// @f4 0x141b0ca90  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_uchar {
 class MemoryManager;
 

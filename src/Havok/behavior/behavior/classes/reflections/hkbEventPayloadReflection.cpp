@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141986080
+// @f4 0x141986080  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:689
 namespace ns_hkbStringEventPayload_staticClass {
 extern unsigned char hkbStringEventPayloadClass[];
 
@@ -22,7 +22,7 @@ void* hkbStringEventPayload_staticClass()
 }
 }   // namespace ns_hkbStringEventPayload_staticClass
 
-// @f4 0x141986090
+// @f4 0x141986090  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:294
 namespace ns_hkbNamedEventPayload_staticClass {
 extern unsigned char hkbNamedEventPayloadClass[];
 
@@ -32,7 +32,7 @@ void* hkbNamedEventPayload_staticClass()
 }
 }   // namespace ns_hkbNamedEventPayload_staticClass
 
-// @f4 0x1419860a0
+// @f4 0x1419860a0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:452
 namespace ns_hkbNamedRealEventPayload_staticClass {
 extern unsigned char hkbNamedRealEventPayloadClass[];
 
@@ -42,7 +42,7 @@ void* hkbNamedRealEventPayload_staticClass()
 }
 }   // namespace ns_hkbNamedRealEventPayload_staticClass
 
-// @f4 0x1419860b0
+// @f4 0x1419860b0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:373
 namespace ns_hkbNamedIntEventPayload_staticClass {
 extern unsigned char hkbNamedIntEventPayloadClass[];
 
@@ -52,7 +52,7 @@ void* hkbNamedIntEventPayload_staticClass()
 }
 }   // namespace ns_hkbNamedIntEventPayload_staticClass
 
-// @f4 0x1419860c0
+// @f4 0x1419860c0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:531
 namespace ns_hkbNamedStringEventPayload_staticClass {
 extern unsigned char hkbNamedStringEventPayloadClass[];
 
@@ -62,7 +62,7 @@ void* hkbNamedStringEventPayload_staticClass()
 }
 }   // namespace ns_hkbNamedStringEventPayload_staticClass
 
-// @f4 0x1419860d0
+// @f4 0x1419860d0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:136
 namespace ns_hkbEventPayloadList_staticClass {
 extern unsigned char hkbEventPayloadListClass[];
 
@@ -72,7 +72,7 @@ void* hkbEventPayloadList_staticClass()
 }
 }   // namespace ns_hkbEventPayloadList_staticClass
 
-// @f4 0x1419860e0
+// @f4 0x1419860e0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:64
 namespace ns_finishLoadedObjecthkbEventPayload {
 extern uint8_t hkbEventPayload_vftable;
 
@@ -85,7 +85,7 @@ void finishLoadedObjecthkbEventPayload(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbEventPayload
 
-// @f4 0x141986100
+// @f4 0x141986100  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:70
 namespace ns_cleanupLoadedObjecthkbEventPayload {
 struct hkbEventPayload;
 
@@ -101,7 +101,7 @@ void cleanupLoadedObjecthkbEventPayload(hkbEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventPayload
 
-// @f4 0x141986110
+// @f4 0x141986110  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:74
 extern unsigned char hkbEventPayload_vftable[];
 
 void* getVtablehkbEventPayload()
@@ -109,7 +109,7 @@ void* getVtablehkbEventPayload()
     return hkbEventPayload_vftable;
 }
 
-// @f4 0x141986120
+// @f4 0x141986120  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:143
 namespace ns_finishLoadedObjecthkbEventPayloadList {
 extern uint8_t hkbEventPayloadList_vftable;
 
@@ -122,7 +122,7 @@ void finishLoadedObjecthkbEventPayloadList(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbEventPayloadList
 
-// @f4 0x141986140
+// @f4 0x141986140  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:149
 namespace ns_cleanupLoadedObjecthkbEventPayloadList {
 struct hkbEventPayloadList;
 
@@ -138,7 +138,7 @@ void cleanupLoadedObjecthkbEventPayloadList(hkbEventPayloadList* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventPayloadList
 
-// @f4 0x141986150
+// @f4 0x141986150  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:153
 namespace ns_getVtablehkbEventPayloadList {
 extern unsigned char hkbEventPayloadList_vftable[];
 
@@ -148,7 +148,7 @@ void* getVtablehkbEventPayloadList()
 }
 }   // namespace ns_getVtablehkbEventPayloadList
 
-// @f4 0x141986160
+// @f4 0x141986160  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:222
 namespace ns_finishLoadedObjecthkbIntEventPayload {
 extern uint8_t hkbIntEventPayload_vftable;
 
@@ -161,7 +161,7 @@ void finishLoadedObjecthkbIntEventPayload(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbIntEventPayload
 
-// @f4 0x141986180
+// @f4 0x141986180  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:228
 namespace ns_cleanupLoadedObjecthkbIntEventPayload {
 struct hkbIntEventPayload;
 
@@ -177,7 +177,7 @@ void cleanupLoadedObjecthkbIntEventPayload(hkbIntEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbIntEventPayload
 
-// @f4 0x141986190
+// @f4 0x141986190  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:232
 namespace ns_getVtablehkbIntEventPayload {
 extern unsigned char hkbIntEventPayload_vftable[];
 
@@ -187,7 +187,7 @@ void* getVtablehkbIntEventPayload()
 }
 }   // namespace ns_getVtablehkbIntEventPayload
 
-// @f4 0x1419861a0
+// @f4 0x1419861a0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:301
 namespace ns_finishLoadedObjecthkbNamedEventPayload {
 extern void* hkbNamedEventPayload_vftable;
 
@@ -203,7 +203,7 @@ void finishLoadedObjecthkbNamedEventPayload(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbNamedEventPayload
 
-// @f4 0x1419861d0
+// @f4 0x1419861d0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:307
 namespace ns_cleanupLoadedObjecthkbNamedEventPayload {
 struct hkbNamedEventPayload;
 
@@ -219,7 +219,7 @@ void cleanupLoadedObjecthkbNamedEventPayload(hkbNamedEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedEventPayload
 
-// @f4 0x1419861e0
+// @f4 0x1419861e0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:311
 namespace ns_getVtablehkbNamedEventPayload {
 // src: PC_PDB_2019 0x1419861e0
 
@@ -252,7 +252,7 @@ const void* getVtablehkbNamedEventPayload()
 }
 }   // namespace ns_getVtablehkbNamedEventPayload
 
-// @f4 0x141986210
+// @f4 0x141986210  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:380
 namespace ns_finishLoadedObjecthkbNamedIntEventPayload {
 // src: PC_PDB_2019 0x141986210
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
@@ -275,7 +275,7 @@ void finishLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 }
 }   // namespace ns_finishLoadedObjecthkbNamedIntEventPayload
 
-// @f4 0x141986250
+// @f4 0x141986250  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:386
 namespace ns_cleanupLoadedObjecthkbNamedIntEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -292,7 +292,7 @@ void cleanupLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedIntEventPayload
 
-// @f4 0x141986260
+// @f4 0x141986260  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:390
 namespace ns_getVtablehkbNamedIntEventPayload {
 extern unsigned char hkbNamedEventPayload_vftable[];
 extern unsigned char hkbNamedIntEventPayload_vftable[];
@@ -315,7 +315,7 @@ void* getVtablehkbNamedIntEventPayload()
 }
 }   // namespace ns_getVtablehkbNamedIntEventPayload
 
-// @f4 0x141986290
+// @f4 0x141986290  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:459
 namespace ns_finishLoadedObjecthkbNamedRealEventPayload {
 struct Object;
 
@@ -341,7 +341,7 @@ void finishLoadedObjecthkbNamedRealEventPayload(Object* p)
 }
 }   // namespace ns_finishLoadedObjecthkbNamedRealEventPayload
 
-// @f4 0x1419862d0
+// @f4 0x1419862d0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:465
 namespace ns_cleanupLoadedObjecthkbNamedRealEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -358,7 +358,7 @@ void cleanupLoadedObjecthkbNamedRealEventPayload(hkbNamedRealEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedRealEventPayload
 
-// @f4 0x1419862e0
+// @f4 0x1419862e0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:469
 namespace ns_getVtablehkbNamedRealEventPayload {
 extern unsigned char hkbNamedEventPayload_vftable[];
 extern unsigned char hkbNamedRealEventPayload_vftable[];
@@ -381,7 +381,7 @@ void* getVtablehkbNamedRealEventPayload()
 }
 }   // namespace ns_getVtablehkbNamedRealEventPayload
 
-// @f4 0x141986310
+// @f4 0x141986310  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:538
 namespace ns_finishLoadedObjecthkbNamedStringEventPayload {
 
 
@@ -425,7 +425,7 @@ void finishLoadedObjecthkbNamedStringEventPayload(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkbNamedStringEventPayload
 
-// @f4 0x141986360
+// @f4 0x141986360  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:544
 namespace ns_cleanupLoadedObjecthkbNamedStringEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -442,7 +442,7 @@ void cleanupLoadedObjecthkbNamedStringEventPayload(hkbNamedStringEventPayload* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbNamedStringEventPayload
 
-// @f4 0x141986370
+// @f4 0x141986370  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:548
 namespace ns_getVtablehkbNamedStringEventPayload {
 // addr: 0x141986370
 // src: RTTI (hkbNamedStringEventPayload finish-constructed vtable getter)
@@ -476,7 +476,7 @@ const void* getVtablehkbNamedStringEventPayload()
 }
 }   // namespace ns_getVtablehkbNamedStringEventPayload
 
-// @f4 0x1419863c0
+// @f4 0x1419863c0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:617
 namespace ns_finishLoadedObjecthkbRealEventPayload {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -491,7 +491,7 @@ void finishLoadedObjecthkbRealEventPayload(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbRealEventPayload
 
-// @f4 0x1419863e0
+// @f4 0x1419863e0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:623
 namespace ns_cleanupLoadedObjecthkbRealEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -508,7 +508,7 @@ void cleanupLoadedObjecthkbRealEventPayload(hkbRealEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbRealEventPayload
 
-// @f4 0x1419863f0
+// @f4 0x1419863f0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:627
 namespace ns_getVtablehkbRealEventPayload {
 extern unsigned char hkbRealEventPayload_vftable[];
 
@@ -518,7 +518,7 @@ void* getVtablehkbRealEventPayload()
 }
 }   // namespace ns_getVtablehkbRealEventPayload
 
-// @f4 0x141986400
+// @f4 0x141986400  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:696
 extern void* hkbStringEventPayload_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
@@ -532,7 +532,7 @@ void finishLoadedObjecthkbStringEventPayload(void* self)
     }
 }
 
-// @f4 0x141986430
+// @f4 0x141986430  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:702
 namespace ns_cleanupLoadedObjecthkbStringEventPayload {
 struct hkbStringEventPayload;
 
@@ -548,7 +548,7 @@ void cleanupLoadedObjecthkbStringEventPayload(hkbStringEventPayload* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStringEventPayload
 
-// @f4 0x1419864f0
+// @f4 0x1419864f0  Havok/behavior/behavior/event/hkbEventPayload.h:182
 namespace ns_hkbNamedIntEventPayload_ctor {
 
 class hkStringPtr {
@@ -582,7 +582,7 @@ hkbNamedIntEventPayload *hkbNamedIntEventPayload_ctor(hkbNamedIntEventPayload *s
 }
 }   // namespace ns_hkbNamedIntEventPayload_ctor
 
-// @f4 0x141986520
+// @f4 0x141986520  Havok/behavior/behavior/event/hkbEventPayload.h:161
 namespace ns_hkbNamedRealEventPayload_ctor {
 // src: PC_PDB_2019 0x141986520
 
@@ -619,7 +619,7 @@ hkbNamedRealEventPayload::hkbNamedRealEventPayload(hkFinishLoadedObjectFlag flag
 }
 }   // namespace ns_hkbNamedRealEventPayload_ctor
 
-// @f4 0x141986550
+// @f4 0x141986550  Havok/behavior/behavior/event/hkbEventPayload.h:203
 namespace ns_hkbNamedStringEventPayload_ctor {
 class hkFinishLoadedObjectFlag
 {
@@ -762,7 +762,7 @@ void* hkbNamedStringEventPayload_dtor(hkbNamedStringEventPayload* apArg1)
 }
 }   // namespace ns_hkbNamedStringEventPayload_dtor
 
-// @f4 0x141986740
+// @f4 0x141986740  Havok/behavior/behavior/event/hkbEventPayload.h:76
 namespace ns_hkbIntEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -779,7 +779,7 @@ void hkbIntEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbIntEventPayload_operator_delete
 
-// @f4 0x141986790
+// @f4 0x141986790  Havok/behavior/behavior/event/hkbEventPayload.h:128
 namespace ns_hkbNamedEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -796,7 +796,7 @@ void hkbNamedEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbNamedEventPayload_operator_delete
 
-// @f4 0x1419867e0
+// @f4 0x1419867e0  Havok/behavior/behavior/event/hkbEventPayload.h:170
 namespace ns_hkbNamedIntEventPayload_operator_delete {
 // src: PC_PDB_2019 0x1419867e0
 
@@ -851,7 +851,7 @@ void hkbNamedIntEventPayload::operator delete(void* p, unsigned __int64 nbytes)
 }
 }   // namespace ns_hkbNamedIntEventPayload_operator_delete
 
-// @f4 0x141986830
+// @f4 0x141986830  Havok/behavior/behavior/event/hkbEventPayload.h:149
 namespace ns_hkbNamedRealEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -868,7 +868,7 @@ void hkbNamedRealEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbNamedRealEventPayload_operator_delete
 
-// @f4 0x141986880
+// @f4 0x141986880  Havok/behavior/behavior/event/hkbEventPayload.h:191
 namespace ns_hkbNamedStringEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -885,7 +885,7 @@ void hkbNamedStringEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbNamedStringEventPayload_operator_delete
 
-// @f4 0x1419868d0
+// @f4 0x1419868d0  Havok/behavior/behavior/event/hkbEventPayload.h:55
 namespace ns_hkbRealEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1062,7 +1062,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbRealEventPayload_scalar_deleting_dtor
 
-// @f4 0x142ae3490
+// @f4 0x142ae3490  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:54
 namespace ns_init_hkbEventPayloadClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1082,7 +1082,7 @@ void init_hkbEventPayloadClass()
 }
 }   // namespace ns_init_hkbEventPayloadClass
 
-// @f4 0x142ae34f0
+// @f4 0x142ae34f0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:133
 namespace ns_init_hkbEventPayloadListClass {
 class hkClass;
 class hkClassEnum;
@@ -1109,7 +1109,7 @@ void hkClassInit_hkbEventPayloadList()
 }
 }   // namespace ns_init_hkbEventPayloadListClass
 
-// @f4 0x142ae3560
+// @f4 0x142ae3560  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:175
 extern const char* hkbEventPayloadListTypeInfo;
 extern const char* hkbEventPayloadListTypeInfo_m_scopedName;
 extern void* hkbEventPayloadListTypeInfo_m_finishLoadedObjectFunction;
@@ -1131,7 +1131,7 @@ void init_hkbEventPayloadListTypeInfo()
 	hkbEventPayloadListTypeInfo_m_size = 0x20;
 }
 
-// @f4 0x142ae35c0
+// @f4 0x142ae35c0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:96
 namespace ns_init_hkbEventPayloadTypeInfo {
 void cleanupLoadedObjecthkbEventPayload(void* object);
 void finishLoadedObjecthkbEventPayload(void* object);
@@ -1162,7 +1162,7 @@ void init_hkbEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbEventPayloadTypeInfo
 
-// @f4 0x142ae3620
+// @f4 0x142ae3620  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:212
 namespace ns_init_hkbIntEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1189,7 +1189,7 @@ void hkClassInit_hkbIntEventPayload()
 }
 }   // namespace ns_init_hkbIntEventPayloadClass
 
-// @f4 0x142ae3690
+// @f4 0x142ae3690  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:254
 namespace ns_init_hkbIntEventPayloadTypeInfo {
 extern const char* hkbIntEventPayloadTypeInfo;
 extern const char* hkbIntEventPayloadTypeInfo_m_scopedName;
@@ -1213,7 +1213,7 @@ void init_hkbIntEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbIntEventPayloadTypeInfo
 
-// @f4 0x142ae36f0
+// @f4 0x142ae36f0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:291
 namespace ns_init_hkbNamedEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1240,7 +1240,7 @@ void hkClassInit_hkbNamedEventPayload()
 }
 }   // namespace ns_init_hkbNamedEventPayloadClass
 
-// @f4 0x142ae3760
+// @f4 0x142ae3760  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:333
 namespace ns_init_hkbNamedEventPayloadTypeInfo {
 struct hkbNamedEventPayload
 {
@@ -1274,7 +1274,7 @@ void init_hkbNamedEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbNamedEventPayloadTypeInfo
 
-// @f4 0x142ae37c0
+// @f4 0x142ae37c0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:370
 namespace ns_init_hkbNamedIntEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1301,7 +1301,7 @@ void hkClassInit_hkbNamedIntEventPayload()
 }
 }   // namespace ns_init_hkbNamedIntEventPayloadClass
 
-// @f4 0x142ae3830
+// @f4 0x142ae3830  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:412
 namespace ns_init_hkbNamedIntEventPayloadTypeInfo {
 extern const char* hkbNamedIntEventPayloadTypeInfo;
 extern const char* hkbNamedIntEventPayloadTypeInfo_m_scopedName;
@@ -1325,7 +1325,7 @@ void init_hkbNamedIntEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbNamedIntEventPayloadTypeInfo
 
-// @f4 0x142ae3890
+// @f4 0x142ae3890  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:449
 namespace ns_init_hkbNamedRealEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1352,7 +1352,7 @@ void hkClassInit_hkbNamedRealEventPayload()
 }
 }   // namespace ns_init_hkbNamedRealEventPayloadClass
 
-// @f4 0x142ae3900
+// @f4 0x142ae3900  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:491
 namespace ns_init_hkbNamedRealEventPayloadTypeInfo {
 extern const char* hkbNamedRealEventPayloadTypeInfo;
 extern const char* hkbNamedRealEventPayloadTypeInfo_m_scopedName;
@@ -1376,7 +1376,7 @@ void init_hkbNamedRealEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbNamedRealEventPayloadTypeInfo
 
-// @f4 0x142ae3960
+// @f4 0x142ae3960  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:528
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -1401,7 +1401,7 @@ void hkClassInit_hkbNamedStringEventPayload()
                   0, 0, hkbNamedStringEventPayloadClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae39d0
+// @f4 0x142ae39d0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:570
 namespace ns_init_hkbNamedStringEventPayloadTypeInfo {
 extern const char* hkbNamedStringEventPayloadTypeInfo;
 extern const char* hkbNamedStringEventPayloadTypeInfo_m_scopedName;
@@ -1425,7 +1425,7 @@ void init_hkbNamedStringEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbNamedStringEventPayloadTypeInfo
 
-// @f4 0x142ae3a30
+// @f4 0x142ae3a30  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:607
 namespace ns_init_hkbRealEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1452,7 +1452,7 @@ void hkClassInit_hkbRealEventPayload()
 }
 }   // namespace ns_init_hkbRealEventPayloadClass
 
-// @f4 0x142ae3aa0
+// @f4 0x142ae3aa0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:649
 namespace ns_init_hkbRealEventPayloadTypeInfo {
 // A Havok class registration entry (hkTypeInfo-style): names, finish/cleanup callbacks, class and size.
 struct HavokClassEntry {
@@ -1483,7 +1483,7 @@ void init_hkbRealEventPayloadTypeInfo()
 }
 }   // namespace ns_init_hkbRealEventPayloadTypeInfo
 
-// @f4 0x142ae3b00
+// @f4 0x142ae3b00  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:686
 namespace ns_init_hkbStringEventPayloadClass {
 class hkClass;
 class hkClassEnum;
@@ -1510,7 +1510,7 @@ void hkClassInit_hkbStringEventPayload()
 }
 }   // namespace ns_init_hkbStringEventPayloadClass
 
-// @f4 0x142ae3b70
+// @f4 0x142ae3b70  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:728
 namespace ns_init_hkbStringEventPayloadTypeInfo {
 extern const char* hkbStringEventPayloadTypeInfo;
 extern const char* hkbStringEventPayloadTypeInfo_m_scopedName;

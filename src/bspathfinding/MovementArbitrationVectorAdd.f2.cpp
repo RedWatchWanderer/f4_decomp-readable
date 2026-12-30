@@ -5,7 +5,7 @@
 #include "NiPoint3A.h"
 
 class MovementVector;
-// @f4 0x14256a320
+// @f4 0x14256a320  bspathfinding/MovementArbitrationVectorAdd.cpp:37
 
 // src: PDB 1.10.155
 struct __declspec(align(16)) MovementVector

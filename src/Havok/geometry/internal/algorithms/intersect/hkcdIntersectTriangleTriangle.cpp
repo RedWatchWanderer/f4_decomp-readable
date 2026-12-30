@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1419ec330
+// @f4 0x1419ec330  Havok/geometry/internal/algorithms/intersect/hkcdIntersectTriangleTriangle.cpp:74
 static __forceinline void projectTriangle(const hkVector4f (&triangle)[3],
     const hkVector4f& d0, const hkVector4f& d1, const hkVector4f& d2, const hkVector4f& d3,
     hkVector4f& minimum, hkVector4f& maximum) {
@@ -63,7 +63,7 @@ unsigned int hkcdIntersectTriangleTriangle(const hkVector4f (&triangleA)[3],cons
     return cmp.allAreSet();
 }
 
-// @f4 0x1419ecff0
+// @f4 0x1419ecff0  Havok/geometry/internal/algorithms/intersect/hkcdIntersectTriangleTriangle.cpp:63
 namespace ns_updateIntersection {
 struct TriangleSpan {
   hkVector4f min, max;
@@ -95,7 +95,7 @@ void updateIntersection(const hkVector4f &d0, const hkVector4f &d1,
 }
 }   // namespace ns_updateIntersection
 
-// @f4 0x1419ed280
+// @f4 0x1419ed280  Havok/geometry/internal/algorithms/intersect/hkcdIntersectTriangleTriangle.cpp:37
 // 295 bytes. Real name (PC_PDB_2019): hkcdInterval4::hkcdInterval4
 // src: PC_PDB_2019 0x1419ed280
 class hkcdInterval4

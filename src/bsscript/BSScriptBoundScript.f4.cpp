@@ -14,7 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x1426fd360
+// @f4 0x1426fd360  bsscript/BSScriptBoundScript.cpp:143
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript {
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString&);
@@ -124,7 +124,7 @@ BoundScript::SimpleValue::SimpleValue(const SimpleValue& arOther)
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript
 
-// @f4 0x1426fd800
+// @f4 0x1426fd800  bsscript/BSScriptBoundScript.cpp:310
 namespace ns_BSScript_BoundScript_SimpleValue_FromArray {
 class BSFixedString
 {
@@ -327,7 +327,7 @@ void BSScript::BoundScript::SimpleValue::FromArray(const BSScrapArray<SimpleValu
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromArray
 
-// @f4 0x1426fdad0
+// @f4 0x1426fdad0  bsscript/BSScriptBoundScript.cpp:404
 namespace ns_BSScript_BoundScript_SimpleValue_FromStruct {
 namespace BSStringPool { class Entry; }
 
@@ -551,7 +551,7 @@ void BoundScript::SimpleValue::FromStruct(const BSTScrapHashMap<BSFixedString, S
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromStruct
 
-// @f4 0x1426fdd20
+// @f4 0x1426fdd20  bsscript/BSScriptBoundScript.cpp:477
 namespace ns_BSScript_BoundScript_SimpleValue_AsArray {
 class BSScrapArrayAllocator {
 public:
@@ -694,7 +694,7 @@ void SimpleValue::AsArray(BSScrapArray<SimpleValue> &arkValue) const {
 } // namespace BSScript
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsArray
 
-// @f4 0x1426fe730
+// @f4 0x1426fe730  bsscript/BSScriptBoundScript.cpp:778
 namespace ns_BSScript_BoundScript_Create_uint {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -706,7 +706,7 @@ struct Owner {BoundScript* ref;void BSScript_BoundScript_Create(void*,unsigned,u
 void Owner::BSScript_BoundScript_Create(void* asType,unsigned aeDiffType,unsigned auiPropCount,void* apValues){Context scope(0x16);BoundScript* result=new(auiPropCount) BoundScript(asType,aeDiffType,auiPropCount,apValues);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Create_uint
 
-// @f4 0x1426fe820
+// @f4 0x1426fe820  bsscript/BSScriptBoundScript.cpp:788
 namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript {
 // src: PC_PDB_2019 0x1426fe820
 
@@ -812,7 +812,7 @@ void BoundScript::Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRe
 }
 }   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript
 
-// @f4 0x1426fe960
+// @f4 0x1426fe960  bsscript/BSScriptBoundScript.cpp:799
 namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2 {
 struct PropertySetting { char data[32]; };
 struct BoundScript {
@@ -857,7 +857,7 @@ void BoundScript_Create(BoundScriptPtr& arOutResult, const BSFixedString& asType
 }
 }   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2
 
-// @f4 0x1426fec80
+// @f4 0x1426fec80  bsscript/BSScriptBoundScript.cpp:809
 namespace ns_BSScript_BoundScript_Copy {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -869,7 +869,7 @@ struct Owner {BoundScript* ref;void BSScript_BoundScript_Copy(Source*);};
 void Owner::BSScript_BoundScript_Copy(Source* arCopyFrom){Context scope(0x16);unsigned n=arCopyFrom->packed>>3;BoundScript* result=new(n) BoundScript(&arCopyFrom->fields[8],(int)(arCopyFrom->packed<<29)>>29,n,n?&arCopyFrom->entries:0);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Copy
 
-// @f4 0x1426fee70
+// @f4 0x1426fee70  bsscript/BSScriptBoundScript.cpp:879
 namespace ns_BSScript_BoundScript_MakeDiff {
 // The memory context of the current thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1026,7 +1026,7 @@ void BoundScript::MakeDiff(BSTSmartPointer<BoundScript>& arOutDiff, const BoundS
 } // namespace BSScript
 }   // namespace ns_BSScript_BoundScript_MakeDiff
 
-// @f4 0x1427001f0
+// @f4 0x1427001f0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect {
 class BSFixedString {
 public:
@@ -1179,7 +1179,7 @@ bool StringScrapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect
 
-// @f4 0x142700560
+// @f4 0x142700560  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet {
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
@@ -1293,7 +1293,7 @@ typedef BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>:
 template bool FixedStringTreePolicy::InsertEntry<FixedStringTreePolicy::NoOpFunctor>(FixedStringTreePolicy::Node*&, const BSFixedString&, const BSFixedString&, FixedStringTreePolicy::NoOpFunctor&, bool);
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet
 
-// @f4 0x1427011f0
+// @f4 0x1427011f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_Add {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {

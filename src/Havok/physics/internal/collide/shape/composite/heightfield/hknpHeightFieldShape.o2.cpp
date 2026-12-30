@@ -15,7 +15,7 @@
 #include "types/hkClass.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x1414e4cf0
+// @f4 0x1414e4cf0  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:24
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -1043,7 +1043,7 @@ void hknpHeightFieldShape::castRayImpl(hknpCollisionQueryContext* queryContext, 
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414e8520
+// @f4 0x1414e8520  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:383
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1306,7 +1306,7 @@ void hknpHeightFieldShape_getCellMinMax(hknpHeightFieldShape* self, int x, int z
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1414e8c50
+// @f4 0x1414e8c50  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:765
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1591,7 +1591,7 @@ unsigned hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate_0(const hk
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414e9330
+// @f4 0x1414e9330  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:765
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1939,7 +1939,7 @@ template unsigned int hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstima
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414f46c0
+// @f4 0x1414f46c0  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:862
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -2473,7 +2473,7 @@ void hknpHeightFieldShape_queryAabb<hknpCollisionQueryCollector, 0>(const hknpCo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414f6100
+// @f4 0x1414f6100  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:415
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -2583,7 +2583,7 @@ void descendQuadTreeWithClosestPoint<1>(
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1414fa660
+// @f4 0x1414fa660  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:640
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_evalHeightAndDiffHeight {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
@@ -2693,7 +2693,7 @@ hkVector4f TriangleEvaluator<hknpHeightFieldShape, HeightCacheT<3> >::evalHeight
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_evalHeightAndDiffHeight
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414fc900
+// @f4 0x1414fc900  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:252
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -66,7 +66,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1401bd4e0
+// @f4 0x1401bd4e0  bsmain/BSModelDB.h:365
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -83,7 +83,7 @@ PairB220* BipedAnim_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* 
 }
 }   // namespace ns_BipedAnim_lambda_3763db3e_ctor
 
-// @f4 0x1401bd500
+// @f4 0x1401bd500  bsmain/BSModelDB.h:365
 namespace ns_BipedAnim_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -109,7 +109,7 @@ bool HolderStub::BipedAnim_lambda_3763db3e_operator_call(void **arEntry)
 }
 }   // namespace ns_BipedAnim_lambda_3763db3e_operator_call
 
-// @f4 0x1401bd540
+// @f4 0x1401bd540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BipedAnim_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -119,7 +119,7 @@ unsigned int* BipedAnim_lambda_3917b636_ctor(unsigned int* self, const unsigned 
 }
 }   // namespace ns_BipedAnim_lambda_3917b636_ctor
 
-// @f4 0x1401bd550
+// @f4 0x1401bd550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_3917b636_operator_call {
 struct Form;
 struct FormIndex;
@@ -150,7 +150,7 @@ bool BipedAnim_lambda_3917b636_operator_call(const FormVisitor* visitor, Form* c
 }
 }   // namespace ns_BipedAnim_lambda_3917b636_operator_call
 
-// @f4 0x1401bd5a0
+// @f4 0x1401bd5a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -170,7 +170,7 @@ bool BipedAnim_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BipedAnim_lambda_4b841932_operator_call
 
-// @f4 0x1401bd610
+// @f4 0x1401bd610  bsmain/Setting.h:704
 namespace ns_BipedAnim_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -197,7 +197,7 @@ int BipedAnim_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
 }
 }   // namespace ns_BipedAnim_lambda_b4f61d57_operator_call
 
-// @f4 0x1401bd670
+// @f4 0x1401bd670  bsmain/Setting.h:728
 namespace ns_BipedAnim_lambda_8070c6ed_operator_call {
 // BipedAnim_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
@@ -230,7 +230,7 @@ uint32_t Callback::BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* ap
 }
 }   // namespace ns_BipedAnim_lambda_8070c6ed_operator_call
 
-// @f4 0x1401bd6b0
+// @f4 0x1401bd6b0  shared/misc/BipedAnim.cpp:204
 namespace ns_BIPOBJECT_ctor {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 
@@ -264,7 +264,7 @@ extern "C" BIPOBJECT* BIPOBJECT_ctor(BIPOBJECT* self)
 }
 }   // namespace ns_BIPOBJECT_ctor
 
-// @f4 0x1401bd8b0
+// @f4 0x1401bd8b0  shared/misc/BipedAnim.cpp:224
 namespace ns_BIPOBJECT_SetModExtra {
 extern "C" void* BGSObjectInstanceExtra_MakeCopy(void* param);
 
@@ -291,7 +291,7 @@ extern "C" void BIPOBJECT_SetModExtra(BIPOBJECT* self, void* apExtra)
 }
 }   // namespace ns_BIPOBJECT_SetModExtra
 
-// @f4 0x1401bd900
+// @f4 0x1401bd900  shared/misc/BipedAnim.cpp:237
 namespace ns_BIPOBJECT_operator_assign {
 // src: PC_PDB_2019 0x1401bd900 (declaration types; members are read and written at byte offsets)
 
@@ -391,10 +391,10 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
 }
 }   // namespace ns_BIPOBJECT_operator_assign
 
-// @f4 0x1401bda20
+// @f4 0x1401bda20  shared/misc/BipedAnim.cpp:273
 void* UpdateAnimationBIPObjectVisitor_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1401bda30
+// @f4 0x1401bda30  shared/misc/BipedAnim.cpp:280
 namespace ns_UpdateAnimationBIPObjectVisitor_operator_call {
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void* target, void* value);
 
@@ -413,7 +413,7 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* const* value, void* unu
 }
 }   // namespace ns_UpdateAnimationBIPObjectVisitor_operator_call
 
-// @f4 0x1401bda60
+// @f4 0x1401bda60  shared/misc/BipedAnim.cpp:318
 #pragma push_macro("V1")
 #pragma push_macro("V10")
 namespace ns_BipedAnim_ctor {
@@ -537,7 +537,7 @@ BipedAnim::BipedAnim(TESObjectREFR *apRef, bool abFirst) : pRoot(0) {
 #pragma pop_macro("V1")
 #pragma pop_macro("V10")
 
-// @f4 0x1401bdc10
+// @f4 0x1401bdc10  shared/misc/BipedAnim.cpp:352
 namespace ns_BipedAnim_dtor {
 extern "C" void BipedAnim_RemoveAllParts(void* self);
 extern "C" void BIPOBJECT_dtor(void* self);
@@ -564,7 +564,7 @@ extern "C" void BipedAnim_dtor(BipedAnim* self)
 }
 }   // namespace ns_BipedAnim_dtor
 
-// @f4 0x1401bdc90
+// @f4 0x1401bdc90  shared/misc/BipedAnim.cpp:335
 namespace ns_BipedAnim_InitRoot {
 extern unsigned char NiNode_ms_RTTI[];  // NiNode::ms_RTTI  // src: PDB 1.10.155
 
@@ -627,7 +627,7 @@ void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject& arRoot)
 }
 }   // namespace ns_BipedAnim_InitRoot
 
-// @f4 0x1401bdd20
+// @f4 0x1401bdd20  shared/misc/BipedAnim.cpp:373
 
 // BipedAnim::RemoveClothingAndArmor: strip every clothing/armor part from the object slots. // src: PDB 1.10.155
 
@@ -648,7 +648,7 @@ void BipedAnim::RemoveClothingAndArmor()
 }
 
 
-// @f4 0x1401bdd80
+// @f4 0x1401bdd80  shared/misc/BipedAnim.cpp:362
 namespace ns_BipedAnim_RemoveAllParts {
 struct SceneNode;
 struct EquipmentForm;
@@ -713,7 +713,7 @@ void BipedAnim::RemoveAllParts()
 }
 }   // namespace ns_BipedAnim_RemoveAllParts
 
-// @f4 0x1401be4f0
+// @f4 0x1401be4f0  shared/misc/BipedAnim.cpp:444
 namespace ns_BipedAnim_RemovePart_BIPED_OBJECT {
 extern bool bSkipRemovePart;
 extern void BipedAnim_RemovePart_BIPOBJECT(void *owner, void *record);
@@ -727,7 +727,7 @@ void ProcessIndexedRecordUnlessBypassed(void *owner, int32_t aeObj) {
 }
 }   // namespace ns_BipedAnim_RemovePart_BIPED_OBJECT
 
-// @f4 0x1401be520
+// @f4 0x1401be520  shared/misc/BipedAnim.cpp:427
 namespace ns_BipedAnim_RemovePart_TESModel {
 extern bool bSkipRemovePart;
 
@@ -762,7 +762,7 @@ void BipedAnim::BipedAnim_RemovePart_TESModel(TESModel* apModel, bool abQueue3DT
 }
 }   // namespace ns_BipedAnim_RemovePart_TESModel
 
-// @f4 0x1401be5b0
+// @f4 0x1401be5b0  shared/misc/BipedAnim.cpp:3652
 namespace ns_BipedAnim_Revert {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -823,7 +823,7 @@ void BipedAnim::Revert()
 }
 }   // namespace ns_BipedAnim_Revert
 
-// @f4 0x1401bfe50
+// @f4 0x1401bfe50  shared/misc/BipedAnim.cpp:3670
 
 
 // src: PC_PDB_2019 0x1401bfe50
@@ -855,7 +855,7 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
     return bCulled;
 }
 
-// @f4 0x1401c08e0
+// @f4 0x1401c08e0  shared/misc/BipedAnim.cpp:3204
 namespace ns_BipedAnim_GetGearedUpWeaponCount {
 struct BipedAnim
 {
@@ -901,7 +901,7 @@ uint8_t BipedAnim::GetGearedUpWeaponCount()
 }
 }   // namespace ns_BipedAnim_GetGearedUpWeaponCount
 
-// @f4 0x1401c0ce0
+// @f4 0x1401c0ce0  shared/misc/BipedAnim.cpp:992
 namespace ns_BipedAnim_RemoveBipedAmmo {
 class BipedAnim;
 extern "C" {
@@ -919,7 +919,7 @@ extern "C" void BipedAnim_RemoveBipedAmmo(BipedAnim* rcx)
 }
 }   // namespace ns_BipedAnim_RemoveBipedAmmo
 
-// @f4 0x1401c15b0
+// @f4 0x1401c15b0  shared/misc/BipedAnim.cpp:1196
 namespace ns_BipedAnim_GetShieldObject {
 // addr: 0x1401c1650
 // src: Fallout 4 PC_PDB_2019 0x1401c1650 (BipedAnim::GetBodyObject); Gamebryo (NiPointer<T>)
@@ -985,7 +985,7 @@ BIPOBJECT* BipedAnim::GetShieldObject() {
 }
 }   // namespace ns_BipedAnim_GetShieldObject
 
-// @f4 0x1401c1650
+// @f4 0x1401c1650  shared/misc/BipedAnim.cpp:1216
 namespace ns_BipedAnim_GetBodyObject {
 // addr: 0x1401c1650
 // src: Fallout 4 PC_PDB_2019 0x1401c1650 (BipedAnim::GetBodyObject); Gamebryo (NiPointer<T>)
@@ -1051,7 +1051,7 @@ BIPOBJECT* BipedAnim::GetBodyObject() {
 }
 }   // namespace ns_BipedAnim_GetBodyObject
 
-// @f4 0x1401c1720
+// @f4 0x1401c1720  shared/misc/BipedAnim.cpp:2648
 namespace ns_BipedAnim_LoadFaceBonesModel {
 template<class T> class NiPointer {
 public:
@@ -1217,7 +1217,7 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
 }
 }   // namespace ns_BipedAnim_LoadFaceBonesModel
 
-// @f4 0x1401c1980
+// @f4 0x1401c1980  shared/misc/BipedAnim.cpp:3628
 namespace ns_BipedAnim_SetBipObjectGraphVar_int {
 struct Target;
 // Apply (argument, flags) to the slot's target.
@@ -1249,7 +1249,7 @@ bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t aeBipedObject, void* 
 }
 }   // namespace ns_BipedAnim_SetBipObjectGraphVar_int
 
-// @f4 0x1401c19b0
+// @f4 0x1401c19b0  shared/misc/BipedAnim.cpp:3642
 namespace ns_BipedAnim_SetBipObjectGraphVar_float {
 // An 0x58-byte entry with a target at +0x40.
 struct BIPOBJECT {
@@ -1285,7 +1285,7 @@ bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float 
 }
 }   // namespace ns_BipedAnim_SetBipObjectGraphVar_float
 
-// @f4 0x1401c19e0
+// @f4 0x1401c19e0  shared/misc/BipedAnim.cpp:2426
 namespace ns_BipedAnim_AttachToSkeleton {
 class NiNode;
 class NiAVObject;
@@ -1526,7 +1526,7 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
 }
 }   // namespace ns_BipedAnim_AttachToSkeleton
 
-// @f4 0x1401c1d50
+// @f4 0x1401c1d50  shared/misc/BipedAnim.cpp:2571
 namespace ns_BipedAnim_AddMissingBones {
 namespace BSContainer {
 enum ForEachResult {
@@ -1701,7 +1701,7 @@ void BipedAnim::AddMissingBones(NiNode* apSkeleton, NiAVObject* apSkin, NiNode* 
 }
 }   // namespace ns_BipedAnim_AddMissingBones
 
-// @f4 0x1401c2420
+// @f4 0x1401c2420  shared/misc/BipedAnim.cpp:2805
 namespace ns_BipedAnim_AddAddonNodes {
 class NiNode;
 class BSLight;
@@ -1953,7 +1953,7 @@ void BipedAnim::AddAddonNodes(NiNode* apClonedFrom, NiNode* apNode, BIPED_OBJECT
 }
 }   // namespace ns_BipedAnim_AddAddonNodes
 
-// @f4 0x1401c2510
+// @f4 0x1401c2510  shared/misc/BipedAnim.cpp:2845
 namespace ns_BipedAnim_GetLightingProperty {
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t);
@@ -2002,7 +2002,7 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 }
 }   // namespace ns_BipedAnim_GetLightingProperty
 
-// @f4 0x1401c2570
+// @f4 0x1401c2570  shared/misc/BipedAnim.cpp:2864
 namespace ns_BipedAnim_GetSkinBipedObject {
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 
@@ -2043,7 +2043,7 @@ NiObject* GetSkinBipedObject(NiAVObject* apObj)
 }
 }   // namespace ns_BipedAnim_GetSkinBipedObject
 
-// @f4 0x1401c25e0
+// @f4 0x1401c25e0  shared/misc/BipedAnim.cpp:2878
 namespace ns_BipedAnim_GetSkinModelFlags {
 class NiNode;
 
@@ -2096,7 +2096,7 @@ uint32_t BipedAnim_GetSkinModelFlags(NiAVObject* apObj)
 }
 }   // namespace ns_BipedAnim_GetSkinModelFlags
 
-// @f4 0x1401c2670
+// @f4 0x1401c2670  shared/misc/BipedAnim.cpp:3000
 
 class NiAVObject;
 void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** appResult);
@@ -2110,7 +2110,7 @@ bool BipedAnim::FindSkinnedNode(NiAVObject* apThis)
 }
 
 
-// @f4 0x1401c26a0
+// @f4 0x1401c26a0  shared/misc/BipedAnim.cpp:3280
 void BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void* object, uint64_t** output);
 
 uint64_t BipedAnim_FindParentExtra(void* object)
@@ -2121,7 +2121,7 @@ uint64_t BipedAnim_FindParentExtra(void* object)
     return result;
 }
 
-// @f4 0x1401c2dd0
+// @f4 0x1401c2dd0  shared/misc/BipedAnim.cpp:3250
 namespace ns_BipedAnim_GetBipedObject {
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
@@ -2175,7 +2175,7 @@ int32_t BipedAnim_GetBipedObject(TESObjectREFR* apActor, const TESNPC* apItem, B
 }
 }   // namespace ns_BipedAnim_GetBipedObject
 
-// @f4 0x1401c2e20
+// @f4 0x1401c2e20  shared/misc/BipedAnim.cpp:3271
 namespace ns_BipedAnim_GetBipedObjectEquipIndex {
 extern uint32_t TESObjectREFR_GetShieldObject(void *object);
 struct ObjectEqualityResult {
@@ -2189,7 +2189,7 @@ ObjectEqualityResult::ObjectEqualityResult(void *apActor, void *,
     : equal(aeBipedObject == TESObjectREFR_GetShieldObject(apActor)) {}
 }   // namespace ns_BipedAnim_GetBipedObjectEquipIndex
 
-// @f4 0x1401c31a0
+// @f4 0x1401c31a0  shared/misc/BipedAnim.cpp:3238
 namespace ns_BipedAnim_BuildObjectArray {
 class TESBoundObject {
 public:
@@ -2293,7 +2293,7 @@ void BipedAnim::BuildObjectArray(BSTArray<BGSObjectInstance, BSTArrayHeapAllocat
 }
 }   // namespace ns_BipedAnim_BuildObjectArray
 
-// @f4 0x1401c3470
+// @f4 0x1401c3470  shared/misc/BipedAnim.cpp:2241
 namespace ns_BipedAnim_HideShowBufferedSkin {
 class BipedAnim;
 struct Node;
@@ -2346,7 +2346,7 @@ void BipedAnim_HideShowBufferedSkin(BipedAnim* ctx, NiAVObject* apObj, uint32_t 
 }
 }   // namespace ns_BipedAnim_HideShowBufferedSkin
 
-// @f4 0x1401c39e0
+// @f4 0x1401c39e0  shared/misc/BipedAnim.cpp:2394
 
 
 class NiAVObject;
@@ -2362,7 +2362,7 @@ void BipedAnim::HideHeadTri(NiAVObject* aObject, int aCount)
 }
 
 
-// @f4 0x1401c4110
+// @f4 0x1401c4110  shared/misc/BipedAnim.cpp:2990
 namespace ns_BipedAnim_AdjustSkinComplexion {
 // src: RTTI
 class Object;
@@ -2422,7 +2422,7 @@ void BipedAnim::AdjustSkinComplexion(NiAVObject* apObj, BIPED_OBJECT aeBipedObje
 }
 }   // namespace ns_BipedAnim_AdjustSkinComplexion
 
-// @f4 0x1401c46f0
+// @f4 0x1401c46f0  game/ai/AIProcess.h:1380
 namespace ns_BipedAnim_lambda_2b709dc2_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2435,7 +2435,7 @@ int BipedAnim_lambda_2b709dc2_operator_call(Target** slot)
 }
 }   // namespace ns_BipedAnim_lambda_2b709dc2_operator_call
 
-// @f4 0x1401c4720
+// @f4 0x1401c4720  game/ai/AIProcess.h:1395
 namespace ns_BipedAnim_lambda_b43830f0_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2448,7 +2448,7 @@ int BipedAnim_lambda_b43830f0_operator_call(Target** slot)
 }
 }   // namespace ns_BipedAnim_lambda_b43830f0_operator_call
 
-// @f4 0x1401c4740
+// @f4 0x1401c4740  shared/misc/BipedAnim.cpp:134
 namespace ns_StripFaceBonesName {
 
 struct AutoScrapBuffer
@@ -2489,7 +2489,7 @@ FixedString* StripFaceBonesName(FixedString* result, const FixedString* aOrigina
 }
 }   // namespace ns_StripFaceBonesName
 
-// @f4 0x1401c4820
+// @f4 0x1401c4820  shared/misc/BipedAnim.cpp:166
 namespace ns_StripFaceBonesNamesFromSkins {
 // StripFaceBonesNamesFromSkins: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphGeometries_lambda_46f8217d) with a fresh visitor, and returns
 // the walk's answer. The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
@@ -2506,7 +2506,7 @@ int StripFaceBonesNamesFromSkins(void* arNode)
 }
 }   // namespace ns_StripFaceBonesNamesFromSkins
 
-// @f4 0x1401c48f0
+// @f4 0x1401c48f0  shared/misc/BipedAnim.cpp:186
 namespace ns_ScaleSkinBones {
 struct Pair {
     void* first;    // 00
@@ -2523,7 +2523,7 @@ void ScaleSkinBones(void* arNPC, void* arRootNode, void* arBoneScaleMap)
 }
 }   // namespace ns_ScaleSkinBones
 
-// @f4 0x1401c4940
+// @f4 0x1401c4940  shared/misc/BipedAnim.cpp:188
 uint64_t TESNPC_ScaleSkinBones_BSSkin(uint64_t, uint64_t, uint32_t, uint32_t);
 
 uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
@@ -2540,7 +2540,7 @@ uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
     return 0;
 }
 
-// @f4 0x1401c49c0
+// @f4 0x1401c49c0  shared/misc/BipedAnim.cpp:566
 namespace ns_BipedAnim_lambda_48165cac_operator_call {
 struct Object;
 struct Object2;
@@ -2584,7 +2584,7 @@ int BipedAnim_lambda_48165cac_operator_call(Object* apArg1, void* arMod, unsigne
 }
 }   // namespace ns_BipedAnim_lambda_48165cac_operator_call
 
-// @f4 0x1401c4a30
+// @f4 0x1401c4a30  shared/misc/BipedAnim.cpp:569
 namespace ns_BipedAnim_lambda_ef41a04c_operator_call {
 struct Target
 {
@@ -2636,7 +2636,7 @@ int Visitor::BipedAnim_lambda_ef41a04c_operator_call(Object* apChild)
 }
 }   // namespace ns_BipedAnim_lambda_ef41a04c_operator_call
 
-// @f4 0x1401c4ad0
+// @f4 0x1401c4ad0  shared/misc/BipedAnim.cpp:830
 namespace ns_BipedAnim_lambda_bb9b499b_operator_call {
 class NiObject {
 public:
@@ -2712,7 +2712,7 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
 }
 }   // namespace ns_BipedAnim_lambda_bb9b499b_operator_call
 
-// @f4 0x1401c4ee0
+// @f4 0x1401c4ee0  shared/misc/BipedAnim.cpp:1808
 namespace ns_BipedAnim_lambda_ba6f0b0c_operator_call {
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* arg);
 extern "C" void* BSClothExtraData_ExtraDataStr;
@@ -2731,7 +2731,7 @@ extern "C" bool BipedAnim_lambda_ba6f0b0c_operator_call(BipedAnim_lambda_ba6f0b0
 }
 }   // namespace ns_BipedAnim_lambda_ba6f0b0c_operator_call
 
-// @f4 0x1401c4f40
+// @f4 0x1401c4f40  shared/misc/BipedAnim.cpp:1934
 namespace ns_BipedAnim_lambda_8a2b0c07_operator_call {
 class NiObject;
 struct Object;
@@ -2791,7 +2791,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 }
 }   // namespace ns_BipedAnim_lambda_8a2b0c07_operator_call
 
-// @f4 0x1401c5120
+// @f4 0x1401c5120  shared/misc/BipedAnim.cpp:2396
 namespace ns_BipedAnim_lambda_79cae000_operator_call {
 enum BIPED_OBJECT
 {
@@ -2835,7 +2835,7 @@ BSVisit::BSVisitControl BipedAnim_lambda_79cae000_operator_call(HideHeadTriLambd
 }
 }   // namespace ns_BipedAnim_lambda_79cae000_operator_call
 
-// @f4 0x1401c5610
+// @f4 0x1401c5610  shared/misc/BipedAnim.cpp:2627
 namespace ns_BipedAnim_lambda_61e0ec46_operator_call {
 struct Object;
 struct Type1_0;
@@ -2866,7 +2866,7 @@ unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __
 }
 }   // namespace ns_BipedAnim_lambda_61e0ec46_operator_call
 
-// @f4 0x1401c5650
+// @f4 0x1401c5650  shared/misc/BipedAnim.cpp:3005
 namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
@@ -2894,7 +2894,7 @@ extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apOb
 }
 }   // namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call
 
-// @f4 0x1401c56a0
+// @f4 0x1401c56a0  shared/misc/BipedAnim.cpp:3282
 namespace ns_BipedAnim_lambda_170789d2_operator_call {
 // The table this lookup reads and its first-stage lookup.  src: reasoned name
 extern "C" uint8_t FixedStrings_strPrn[];
@@ -2909,7 +2909,7 @@ bool BipedAnim_lambda_170789d2_operator_call(void*** pppDest, const void* apObje
 }
 }   // namespace ns_BipedAnim_lambda_170789d2_operator_call
 
-// @f4 0x1401c5700
+// @f4 0x1401c5700  shared/misc/BipedAnim.cpp:3610
 namespace ns_BipedAnim_lambda_1de7ca08_operator_call {
 // Saves the record to a stream: its pointer through slot +0x168, its value through slot +0x180, then a type-2
 // trailer. Always reports success (0).
@@ -2983,7 +2983,7 @@ uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, bhkNPCollisionO
 }
 }   // namespace ns_BipedAnim_lambda_1de7ca08_operator_call
 
-// @f4 0x1401c5760
+// @f4 0x1401c5760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_a63eeb20_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2999,7 +2999,7 @@ bool BipedAnim_lambda_a63eeb20_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BipedAnim_lambda_a63eeb20_operator_call
 
-// @f4 0x1401c57e0
+// @f4 0x1401c57e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_9ebca2b1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -3015,7 +3015,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BipedAnim_lambda_9ebca2b1_operator_call
 
-// @f4 0x1401c5830
+// @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
 // Same code as 0x141a02b80 (matched). Original name unknown.
 
@@ -3025,7 +3025,7 @@ bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 }
 }   // namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl
 
-// @f4 0x1401c5840
+// @f4 0x1401c5840  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType {
 // src: reasoned name
 
@@ -3037,7 +3037,7 @@ void* BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType()
 }
 }   // namespace ns_BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType
 
-// @f4 0x1401c5850
+// @f4 0x1401c5850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -3045,7 +3045,7 @@ unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x1401c5860
+// @f4 0x1401c5860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_fe292b18_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
@@ -3061,7 +3061,7 @@ bool BipedAnim_lambda_fe292b18_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BipedAnim_lambda_fe292b18_operator_call
 
-// @f4 0x1401c58e0
+// @f4 0x1401c58e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BipedAnim_lambda_64070ba2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3077,7 +3077,7 @@ bool BipedAnim_lambda_64070ba2_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BipedAnim_lambda_64070ba2_operator_call
 
-// @f4 0x1401c5970
+// @f4 0x1401c5970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_c223a6b8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3097,7 +3097,7 @@ bool BipedAnim_lambda_c223a6b8_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BipedAnim_lambda_c223a6b8_operator_call
 
-// @f4 0x1401c59c0
+// @f4 0x1401c59c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3115,7 +3115,7 @@ bool BipedAnim_lambda_c223a6b8_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1401c5a60
+// @f4 0x1401c5a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_f7787319_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -3127,7 +3127,7 @@ bool BipedAnim_lambda_f7787319_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BipedAnim_lambda_f7787319_operator_call
 
-// @f4 0x1401c5a80
+// @f4 0x1401c5a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_f7787319_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -3141,7 +3141,7 @@ bool BipedAnim_lambda_f7787319_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BipedAnim_lambda_f7787319_helper_func_cdecl
 
-// @f4 0x1401c5ad0
+// @f4 0x1401c5ad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
@@ -3161,7 +3161,7 @@ bool BipedAnim_lambda_0e1d8e7b_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call
 
-// @f4 0x1401c5b20
+// @f4 0x1401c5b20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3179,7 +3179,7 @@ bool BipedAnim_lambda_0e1d8e7b_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1401c5ba0
+// @f4 0x1401c5ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_39cb396c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3199,7 +3199,7 @@ bool BipedAnim_lambda_39cb396c_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BipedAnim_lambda_39cb396c_operator_call
 
-// @f4 0x1401c5bf0
+// @f4 0x1401c5bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BipedAnim_lambda_39cb396c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3219,7 +3219,7 @@ bool BipedAnim_lambda_39cb396c_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BipedAnim_lambda_39cb396c_helper_func_cdecl
 
-// @f4 0x1401c5cb0
+// @f4 0x1401c5cb0  game/ai/AIProcess.h:1441
 namespace ns_BipedAnim_lambda_660359dd_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -3235,7 +3235,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BipedAnim_lambda_660359dd_operator_call
 
-// @f4 0x1401c5cf0
+// @f4 0x1401c5cf0  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int BipedAnim_lambda_90c6c741_operator_call(void* apArg1)
@@ -3245,7 +3245,7 @@ int BipedAnim_lambda_90c6c741_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x1401c5d30
+// @f4 0x1401c5d30  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_BipedAnim_lambda_e8e6ca59_operator_call {
 // src: PC_PDB_2019 0x1401c5d30 (declaration types; members are read and written at byte offsets)
 
@@ -3307,7 +3307,7 @@ int BipedAnim_lambda_e8e6ca59_operator_call(Outer* self, Item* arMod, Stack* arD
 }
 }   // namespace ns_BipedAnim_lambda_e8e6ca59_operator_call
 
-// @f4 0x1401c5dc0
+// @f4 0x1401c5dc0  game/ai/AIProcess.h:1441
 namespace ns_BipedAnim_lambda_2aef960e_operator_call {
 struct Target;
 
@@ -3328,7 +3328,7 @@ int BipedAnim_lambda_2aef960e_operator_call(TypeMatcher* matcher, Form** arEquip
 }
 }   // namespace ns_BipedAnim_lambda_2aef960e_operator_call
 
-// @f4 0x1401c5e10
+// @f4 0x1401c5e10  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BipedAnim_lambda_a72887d3_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int BipedAnim_lambda_e8e6ca59_operator_call(void* object, void* found, uint32_t* source);
@@ -3342,7 +3342,7 @@ int BipedAnim_lambda_a72887d3_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_BipedAnim_lambda_a72887d3_operator_call
 
-// @f4 0x1401c5ee0
+// @f4 0x1401c5ee0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject {
 // A reference-counted object the array keeps pointers to.
 struct NiAVObject {
@@ -3387,7 +3387,7 @@ uint32_t BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject(Obje
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject
 
-// @f4 0x1401c5f50
+// @f4 0x1401c5f50  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSConnectPoint {
 struct EightByteArrayStorage {
     uint64_t* data;
@@ -3414,7 +3414,7 @@ extern "C" void AllocateSufficient_BSConnectPoint(EightByteArray* arArray, uint3
 }
 }   // namespace ns_AllocateSufficient_BSConnectPoint
 
-// @f4 0x1401c5fb0
+// @f4 0x1401c5fb0  shared/misc/BipedAnim.cpp:3035
 namespace ns_BipedAnim_CollectBipedAnimationProjects_6 {
 extern "C" void BSFixedString_ctor(void* self);
 extern "C" bool BipedAnim_RetrieveProjectForBipedSlot(void* self, uint32_t index, void* out);
@@ -3445,7 +3445,7 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
 }
 }   // namespace ns_BipedAnim_CollectBipedAnimationProjects_6
 
-// @f4 0x1401c6080
+// @f4 0x1401c6080  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSObjectInstance {
 void BGSObjectInstance_ctor(void* item, void* context);
 
@@ -3472,7 +3472,7 @@ void BSTArray_ConstructItems_BGSObjectInstance(SlotArray* array, uint32_t aiStar
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSObjectInstance
 
-// @f4 0x1401c6100
+// @f4 0x1401c6100  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSObjectInstance_ArrayEqualFunctor {
 struct Entry
 {
@@ -3509,7 +3509,7 @@ int Find_BGSObjectInstance_ArrayEqualFunctor(Container* arArray, BGSObjectInstan
 }
 }   // namespace ns_Find_BGSObjectInstance_ArrayEqualFunctor
 
-// @f4 0x1401c6150
+// @f4 0x1401c6150  bscore/BSTArray.h:712
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_626d7614 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3534,7 +3534,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_626d7614(ElementLis
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_626d7614
 
-// @f4 0x1401c61c0
+// @f4 0x1401c61c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_85d514ab {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3559,7 +3559,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_85d514ab(ElementLis
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_85d514ab
 
-// @f4 0x1401c6230
+// @f4 0x1401c6230  bscore/BSTArray.h:712
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_91cfe80c {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3584,7 +3584,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_91cfe80c(ElementLis
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_91cfe80c
 
-// @f4 0x1401c62a0
+// @f4 0x1401c62a0  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac {
 struct Holder
 {
@@ -3604,7 +3604,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac
 
-// @f4 0x1401c62d0
+// @f4 0x1401c62d0  shared/misc/BipedAnim.h:189
 namespace ns_BipedAnim_ForEachBipedObject_BuildObjectArrayFunctor {
 
 
@@ -3673,7 +3673,7 @@ void BipedAnim::ForEachBipedObject<BuildObjectArrayFunctor>(const BuildObjectArr
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_BuildObjectArrayFunctor
 
-// @f4 0x1401c63b0
+// @f4 0x1401c63b0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_61e0ec46 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -3794,7 +3794,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones6
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_61e0ec46
 
-// @f4 0x1401c6420
+// @f4 0x1401c6420  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_8a2b0c07 {
 class NiObject {
 public:
@@ -3845,7 +3845,7 @@ int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* aFunctor)
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_8a2b0c07
 
-// @f4 0x1401c64b0
+// @f4 0x1401c64b0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_ef41a04c {
 // src: PC_PDB_2019 class and member names, with scene object layouts from the modding community.
 class NiNode;
@@ -3996,7 +3996,7 @@ BSContainer::ForEachResult NiNode::ForEachChild<QueueBipedDetach>(const QueueBip
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_ef41a04c
 
-// @f4 0x1401c6570
+// @f4 0x1401c6570  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(void* owner, void* value);
@@ -4008,7 +4008,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_e8e6ca59
 
-// @f4 0x1401c6590
+// @f4 0x1401c6590  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3 {
 // addr: 0x1401c6590
 
@@ -4163,7 +4163,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3
 
-// @f4 0x1401c6870
+// @f4 0x1401c6870  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor {
 
 // Table of scope entries with the element count in the functor vtable slot
@@ -4188,7 +4188,7 @@ bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* arArray, const BG
 }
 }   // namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor
 
-// @f4 0x1401c68d0
+// @f4 0x1401c68d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance {
 struct BGSObjectInstance
 {
@@ -4232,7 +4232,7 @@ bool IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance(const B
 }
 }   // namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance
 
-// @f4 0x1401c6930
+// @f4 0x1401c6930  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_170789d2 {
 extern void* NiObjectNET_GetExtraData(void*, void*);
 extern unsigned char FixedStrings_strPrn[];
@@ -4293,7 +4293,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** visi
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_170789d2
 
-// @f4 0x1401c69f0
+// @f4 0x1401c69f0  bsmain/bsnodevisitation.h:431
 struct TraversalVisitor;
 
 int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -4321,7 +4321,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
     return result;
 }
 
-// @f4 0x1401c6ac0
+// @f4 0x1401c6ac0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c {
 void* NiObjectNET_GetExtraData(void*, void*);
 extern uint8_t BSClothExtraData_ExtraDataStr;
@@ -4377,7 +4377,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c
 
-// @f4 0x1401c6b80
+// @f4 0x1401c6b80  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b {
 struct TraversalVisitor;
 
@@ -4407,7 +4407,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b
 
-// @f4 0x1401c6c50
+// @f4 0x1401c6c50  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa {
 // Scene graph visit: stops at the first object whose geometry has a skin.
 
@@ -4483,7 +4483,7 @@ BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(NiAVObject* a
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa
 
-// @f4 0x1401c6d20
+// @f4 0x1401c6d20  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_08be9c43 {
 extern "C" void TESNPC_ScaleSkinBones_BSSkin(void* p, void* arg, uint32_t a, uint32_t b);
 
@@ -4543,7 +4543,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_08be9c43
 
-// @f4 0x1401c6de0
+// @f4 0x1401c6de0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_79cae000 {
 struct Node;
 struct Leaf;
@@ -4593,7 +4593,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_79cae000
 
-// @f4 0x1401c6ea0
+// @f4 0x1401c6ea0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_46f8217d {
 extern "C" void* StripFaceBonesName(void* outStr, void* namePtr);
 extern "C" void NiObjectNET_SetName_2(void* g, void* str);
@@ -4659,7 +4659,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_46f8217d
 
-// @f4 0x1401c6f90
+// @f4 0x1401c6f90  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion {
 struct Node;
 struct Leaf;
@@ -4709,7 +4709,7 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion
 
-// @f4 0x1401c7050
+// @f4 0x1401c7050  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor {
 struct Node;
 struct Leaf;
@@ -4758,7 +4758,7 @@ int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* apAVObj
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor
 
-// @f4 0x1401c7120
+// @f4 0x1401c7120  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08 {
 struct Node;
 struct Context;
@@ -4809,7 +4809,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08
 
-// @f4 0x1401c7230
+// @f4 0x1401c7230  shared/tesforms/objects/BGSObjectInstance.h:63
 namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData {
 void BGSObjectInstance_ctor_TESForm(void* apThis);
 
@@ -4820,7 +4820,7 @@ void* BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData(void* apThis)
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData
 
-// @f4 0x1401c7250
+// @f4 0x1401c7250  shared/tesforms/objects/BGSObjectInstance.h:64
 namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance {
 struct BGSObjectInstance;
 
@@ -4839,7 +4839,7 @@ unsigned __int64 BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance(unsigne
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance
 
-// @f4 0x1401c7270
+// @f4 0x1401c7270  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_NiPointer_NiAVObject_ctor {
@@ -4878,7 +4878,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_NiAVObject_ctor(Arra
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1401c72e0
+// @f4 0x1401c72e0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_ctor {
@@ -4917,7 +4917,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_NiAVObject_BSScrapArrayA
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1401c7580
+// @f4 0x1401c7580  game/magic/ReferenceEffectControllers.h:210
 namespace ns_OwnedController_ctor_BGSArtObject {
 class BGSArtObject;
 class OwnedController;
@@ -4980,7 +4980,7 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, T
 }
 }   // namespace ns_OwnedController_ctor_BGSArtObject
 
-// @f4 0x1401c7680
+// @f4 0x1401c7680  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_dtor {
 class ScrapHeap;
 
@@ -5140,7 +5140,7 @@ void OwnedController_dtor(OwnedController* apThis)
 }
 }   // namespace ns_OwnedController_dtor
 
-// @f4 0x1401c7840
+// @f4 0x1401c7840  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim {
 struct WeaponAnimationGraphManagerHolder
 {
@@ -5173,7 +5173,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BipedAnim(RefPointerSlot* target
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim
 
-// @f4 0x1401c7880
+// @f4 0x1401c7880  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2 {
 // A reference-counted object with a virtual destructor; the count lives at +0x10.  src: modding community (BSIntrusiveRefCounted)
 struct WeaponAnimationGraphManagerHolder {
@@ -5204,7 +5204,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(WeaponAnimationGraph
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2
 
-// @f4 0x1401c78c0
+// @f4 0x1401c78c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5221,7 +5221,7 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
     return destination;
 }
 
-// @f4 0x1401c7900
+// @f4 0x1401c7900  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -5258,7 +5258,7 @@ RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42
 }
 }   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2
 
-// @f4 0x1401c7940
+// @f4 0x1401c7940  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NiNode_operator_assign_BipedAnim {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
@@ -5277,7 +5277,7 @@ OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, Ow
 }
 }   // namespace ns_NiPointer_NiNode_operator_assign_BipedAnim
 
-// @f4 0x1401c7980
+// @f4 0x1401c7980  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -5314,7 +5314,7 @@ RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, NiRef
 }
 }   // namespace ns_NiPointer_NiObject_operator_assign_BipedAnim
 
-// @f4 0x1401c79c0
+// @f4 0x1401c79c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
@@ -5333,7 +5333,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination,
 }
 }   // namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim
 
-// @f4 0x1401c7bc0
+// @f4 0x1401c7bc0  shared/misc/BipedAnim.cpp:3221
 namespace ns_BuildObjectArrayFunctor_operator_call {
 // BuildObjectArrayFunctor::operator()  // src: PDB 1.10.155
 
@@ -5379,7 +5379,7 @@ char BuildObjectArrayFunctor_operator_call(BuildObjectArrayFunctor* self, const 
 }
 }   // namespace ns_BuildObjectArrayFunctor_operator_call
 
-// @f4 0x1401c7e30
+// @f4 0x1401c7e30  shared/misc/BipedAnim.cpp:634
 namespace ns_RemoveDecalsFunctor_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_RemoveAllDecalsFrom3D(void*);
@@ -5391,7 +5391,7 @@ int RemoveDecalsFunctor_operator_call()
 }
 }   // namespace ns_RemoveDecalsFunctor_operator_call
 
-// @f4 0x1401c7e50
+// @f4 0x1401c7e50  shared/misc/BipedAnim.cpp:3299
 namespace ns_Unculler_operator_call {
 struct Node {
     void* vtable;
@@ -5532,7 +5532,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     return object;
 }
 
-// @f4 0x1401c8070
+// @f4 0x1401c8070  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTSmartPointer_BipedAnim {
 // The reference count that BSTSmartPointerIntrusiveRefCount uses.  src: modding community (Buffout 4 PDB)
 class BSIntrusiveRefCounted {
@@ -5587,7 +5587,7 @@ uint32_t BSConnectPoint_ParentPtrArray::Add(const BSConnectPoint_ParentPtr& aVal
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BipedAnim
 
-// @f4 0x1401c8160
+// @f4 0x1401c8160  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add {
 extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
@@ -5602,7 +5602,7 @@ extern "C" uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add(
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add
 
-// @f4 0x1401c81a0
+// @f4 0x1401c81a0  bsmain/BSModelDB.h:382
 #pragma push_macro("LocalMemoryManager")
 namespace ns_BSModelDB_HandleListHead_Add {
 // addr: 0x1401c81a0
@@ -5675,7 +5675,7 @@ void BSModelDB_HandleListHead_Add(HandleListHead* self, LocalHandle& aHandle)
 }   // namespace ns_BSModelDB_HandleListHead_Add
 #pragma pop_macro("LocalMemoryManager")
 
-// @f4 0x1401c8250
+// @f4 0x1401c8250  bshavok/BSConnectPoint.h:246
 namespace ns_BSConnectPoint_Parents_Add {
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
@@ -5733,7 +5733,7 @@ void BSConnectPoint::Parents::Add(const Parents& arAddParents)
 }
 }   // namespace ns_BSConnectPoint_Parents_Add
 
-// @f4 0x1401c8340
+// @f4 0x1401c8340  bsmain/BSModelDB.h:299
 namespace ns_BSModelDB_HandleListHead_HandleList_AddTo {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5779,7 +5779,7 @@ HandleList* BSModelDB_HandleListHead_HandleList_AddTo(HandleList* apHead, ItemPt
 }
 }   // namespace ns_BSModelDB_HandleListHead_HandleList_AddTo
 
-// @f4 0x1401c83d0
+// @f4 0x1401c83d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSConnectPoint {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
@@ -5799,7 +5799,7 @@ uint32_t BSTArray_AddUninitialized_BSConnectPoint(BhkNPCollisionObjectPtrArray* 
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSConnectPoint
 
-// @f4 0x1401c8410
+// @f4 0x1401c8410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized {
 struct NiPointerNiAVObject;  // NiPointer<NiAVObject>
 class ScrapHeap;
@@ -5818,7 +5818,7 @@ uint32_t NiPointerNiAVObjectArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1401c8450
+// @f4 0x1401c8450  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSObjectInstance;  // BGSObjectInstance
 
@@ -5836,7 +5836,7 @@ uint32_t BGSObjectInstanceArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401c8530
+// @f4 0x1401c8530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear {
 struct NiRefObject {
     virtual void DeleteThis();
@@ -5884,7 +5884,7 @@ void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear(RefCountedArray* 
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear
 
-// @f4 0x1401c85b0
+// @f4 0x1401c85b0  bsmain/BSModelDB.h:385
 namespace ns_BSModelDB_HandleListHead_Clear {
 // src: PC_PDB_2019 0x1401c85b0
 // BSModelDB::HandleListHead::Clear (Shared/Misc/BipedAnim.cpp)
@@ -5991,7 +5991,7 @@ void BSModelDB::HandleListHead::Clear()
 }
 }   // namespace ns_BSModelDB_HandleListHead_Clear
 
-// @f4 0x1401c8680
+// @f4 0x1401c8680  gamebryo/corelibs/nimain/NiTArray.inl:400
 namespace ns_NiTArray_Compact_NiTNewInterface {
 // Source: disassembly of 0x1401c8680 + PDB layouts (NiTArray<NiPointer<NiAVObject>,...>, NiPointer<NiAVObject>) + NiRefObject.h
 
@@ -6060,7 +6060,7 @@ void NiTArray<T, Alloc>::Compact()
 template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::Compact();
 }   // namespace ns_NiTArray_Compact_NiTNewInterface
 
-// @f4 0x1401c87c0
+// @f4 0x1401c87c0  gamebryo/corelibs/nimain/NiNode.inl:24
 namespace ns_NiNode_CompactChildArray {
 class NiCollisionObject;
 class NiExtraDataContainer;
@@ -6110,7 +6110,7 @@ void NiNode::CompactChildArray() {
 }
 }   // namespace ns_NiNode_CompactChildArray
 
-// @f4 0x1401c8800
+// @f4 0x1401c8800  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -6150,7 +6150,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate
 
-// @f4 0x1401c88a0
+// @f4 0x1401c88a0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:437
 struct BSFlattenedBoneRef
 {
     NiAVObject* spBaseObj;
@@ -6171,14 +6171,14 @@ void BSFlattenedBoneRef::DemandBoneNode()
     }
 }
 
-// @f4 0x1401c88d0
+// @f4 0x1401c88d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems {
 class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
 struct RefPtrArray { void* owner; NiRefObject** data; void ReleaseRange(uint32_t index, uint32_t count); };
 void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x1401c8930
+// @f4 0x1401c8930  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim {
 struct NiRTTI
 {
@@ -6209,7 +6209,7 @@ NiObject* NiObject::NiObject_DynamicCast_BipedAnim(const NiRTTI* pkRTTI)
 }
 }   // namespace ns_NiObject_DynamicCast_BipedAnim
 
-// @f4 0x1401c8980
+// @f4 0x1401c8980  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim_2 {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 
@@ -6243,7 +6243,7 @@ finish:
 }
 }   // namespace ns_NiObject_DynamicCast_BipedAnim_2
 
-// @f4 0x1401c8af0
+// @f4 0x1401c8af0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -6264,7 +6264,7 @@ bool ScrapPointerArray::BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Init
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1401c8c10
+// @f4 0x1401c8c10  shared/tesforms/gameplay/BGSTextureSet.h:79
 namespace ns_BGSTextureSet_QHasMaterial {
 class BGSTextureSet;
 extern "C" {
@@ -6280,7 +6280,7 @@ extern "C" bool BGSTextureSet_QHasMaterial(const BGSTextureSet* self)
 }
 }   // namespace ns_BGSTextureSet_QHasMaterial
 
-// @f4 0x1401c8dd0
+// @f4 0x1401c8dd0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSConnectPoint {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -6299,7 +6299,7 @@ void Array::BSTArray_SetAllocSize_BSConnectPoint(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSConnectPoint
 
-// @f4 0x1401c8e20
+// @f4 0x1401c8e20  gamebryo/corelibs/nimain/NiAVObject.h:77
 namespace ns_NiAVObject_SetLocalTransform {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -6357,7 +6357,7 @@ void NiAVObject::SetLocalTransform(const NiTransform& arTrans)
 }
 }   // namespace ns_NiAVObject_SetLocalTransform
 
-// @f4 0x1401c8eb0
+// @f4 0x1401c8eb0  gamebryo/corelibs/nimain/BSSkinInstance.h:142
 namespace ns_BSSkin_Instance_SetRootParent {
 class NiAVObject;
 struct Instance {
@@ -6379,7 +6379,7 @@ void Instance::SetRootParent(void* apParent) {
 }
 }   // namespace ns_BSSkin_Instance_SetRootParent
 
-// @f4 0x1401c8ec0
+// @f4 0x1401c8ec0  gamebryo/corelibs/nimain/NiCloningProcess.h:163
 struct NiCloningProcess;
 
 struct NiCloningProcess
@@ -6398,7 +6398,7 @@ void NiCloningProcess::SetScale(float afArg1)
 	Scale_x = afArg1;
 }
 
-// @f4 0x1401c8ed0
+// @f4 0x1401c8ed0  bsmain/BSModelDB.h:403
 namespace ns_BSModelDB_HandleListHead_Swap {
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* arWith) {
@@ -6409,7 +6409,7 @@ void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* arWith) {
 }
 }   // namespace ns_BSModelDB_HandleListHead_Swap
 
-// @f4 0x1401c8ee0
+// @f4 0x1401c8ee0  gamebryo/corelibs/nimain/NiTArray.inl:448
 namespace ns_NiTArray_UpdateSize {
 struct Array
 {
@@ -6433,7 +6433,7 @@ void NiTArray_UpdateSize(Array* self)
 }
 }   // namespace ns_NiTArray_UpdateSize
 
-// @f4 0x1401c8f10
+// @f4 0x1401c8f10  shared/tesforms/character/TESRace.h:586
 namespace ns_TESRace_UseBipedObjectFor1stPerson {
 // The interface held at 0x68 (virtual 0x38).
 class BGSBipedObjectForm
@@ -6463,7 +6463,7 @@ void TESRace::TESRace_UseBipedObjectFor1stPerson()
 }
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 
-// @f4 0x1401c8f20
+// @f4 0x1401c8f20  bscore/BSTArray.inl:276
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -6483,7 +6483,7 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim(Owner* self, voi
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim
 
-// @f4 0x1401c8f40
+// @f4 0x1401c8f40  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -6498,7 +6498,7 @@ extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(Sou
     return dest;
 }
 
-// @f4 0x1401c8f70
+// @f4 0x1401c8f70  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hclBSWorld_val {
 // Returns the pointer stored in the given slot.
 void* hkRefPtr_hclBSWorld_val(void* const* slot)
@@ -6507,7 +6507,7 @@ void* hkRefPtr_hclBSWorld_val(void* const* slot)
 }
 }   // namespace ns_hkRefPtr_hclBSWorld_val
 
-// @f4 0x1429af5c0
+// @f4 0x1429af5c0  shared/misc/BipedAnim.cpp:968
 namespace ns_init_AmmoWornKeyword {
 extern unsigned char AmmoWornKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -6521,7 +6521,7 @@ void init_AmmoWornKeyword()
 }
 }   // namespace ns_init_AmmoWornKeyword
 
-// @f4 0x1429af600
+// @f4 0x1429af600  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim;
 void* atexit_atonexit(void*);
@@ -6531,7 +6531,7 @@ void* init_BSAttachTechniques_AttachTechniqueM_BipedAnim(void) {
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BipedAnim
 
-// @f4 0x1429af610
+// @f4 0x1429af610  bscore/bscoremath.h:47
 extern float DEG_1_BipedAnim;
 extern float DEG_15_BipedAnim;
 
@@ -6541,7 +6541,7 @@ void init_DEG_15_BipedAnim()
     DEG_15_BipedAnim = DEG_1_BipedAnim * 15.0f;
 }
 
-// @f4 0x1429af630
+// @f4 0x1429af630  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BipedAnim {
 extern float DEG_TO_RAD_BipedAnim;
 extern float DEG_1_BipedAnim;
@@ -6552,7 +6552,7 @@ void init_DEG_1_BipedAnim()
 }
 }   // namespace ns_init_DEG_1_BipedAnim
 
-// @f4 0x1429af650
+// @f4 0x1429af650  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim {
 extern unsigned char EmptyIdentifierSC_BipedAnim[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -6563,7 +6563,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BipedAnim
 
-// @f4 0x1429af660
+// @f4 0x1429af660  shared/misc/BipedAnim.cpp:1862
 namespace ns_init_SkipSegmentChecksKeyword {
 // Registers the global default object named "SkipSegmentChecksKeyword_DO" and
 // installs its teardown callback.  src: string in the executable
@@ -6582,7 +6582,7 @@ void init_SkipSegmentChecksKeyword()
 }
 }   // namespace ns_init_SkipSegmentChecksKeyword
 
-// @f4 0x1429af6a0
+// @f4 0x1429af6a0  shared/misc/BipedAnim.cpp:116
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6604,7 +6604,7 @@ void InitINISetting_bLoadHelmetsInBackground_BackgroundLoad()
     atexit_atonexit(atexit_bLoadHelmetsInBackground);
 }
 
-// @f4 0x1429af700
+// @f4 0x1429af700  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BipedAnim {
 extern float fHk2BSScaleSC_BipedAnim;
 extern float fBS2HkScaleSC_BipedAnim;
@@ -6616,7 +6616,7 @@ void init_bhkConvert_fBS2HkScaleSC_BipedAnim()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BipedAnim
 
-// @f4 0x1429af790
+// @f4 0x1429af790  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BipedAnim {
 extern float DEG_15_BipedAnim;
 extern float fMaxAngleToConsiderForwardC_BipedAnim;
@@ -6627,7 +6627,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BipedAnim()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BipedAnim
 
-// @f4 0x1429af7b0
+// @f4 0x1429af7b0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BipedAnim {
 extern float DEG_15_BipedAnim;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BipedAnim;
@@ -6638,7 +6638,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BipedAnim
 
-// @f4 0x1429af7d0
+// @f4 0x1429af7d0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BipedAnim;
 extern float fSmallAngleS_BipedAnim;
 
@@ -6647,7 +6647,7 @@ void init_Movement_Constants_fSmallAngleS_BipedAnim()
     fSmallAngleS_BipedAnim = DEG_1_BipedAnim;
 }
 
-// @f4 0x1429af7f0
+// @f4 0x1429af7f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BipedAnim {
 extern float DEG_1_BipedAnim;
 extern float fSmallAngleSpeedS_BipedAnim;
@@ -6658,7 +6658,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BipedAnim()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BipedAnim
 
-// @f4 0x1429af870
+// @f4 0x1429af870  shared/misc/BipedAnim.cpp:122
 namespace ns_init_sPartsCriticalSection {
 extern uint32_t sPartsCriticalSection_uiLockCount;
 
@@ -6668,7 +6668,7 @@ void init_sPartsCriticalSection()
 }
 }   // namespace ns_init_sPartsCriticalSection
 
-// @f4 0x1429af880
+// @f4 0x1429af880  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BipedAnim {
 extern "C" float fBS2HkScaleSC_BipedAnim;
 extern "C" float vBS2HkScaleSC_BipedAnim;
@@ -6685,7 +6685,7 @@ void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BipedAnim
 
-// @f4 0x1429af8b0
+// @f4 0x1429af8b0  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;

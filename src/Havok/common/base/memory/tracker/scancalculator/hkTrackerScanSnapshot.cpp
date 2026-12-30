@@ -21,7 +21,7 @@
 #include "types/hkMemorySnapshot.h"
 #include "types/hkFreeList.h"
 
-// @f4 0x141aba020
+// @f4 0x141aba020  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:87
 namespace ns_hkTrackerScanSnapshot_addBlock {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -104,7 +104,7 @@ hkTrackerScanSnapshot::Block* hkTrackerScanSnapshot::addBlock(const hkTrackerTyp
 }
 }   // namespace ns_hkTrackerScanSnapshot_addBlock
 
-// @f4 0x141aba120
+// @f4 0x141aba120  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:97
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
 void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
@@ -118,7 +118,7 @@ void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
   return;
 }
 
-// @f4 0x141aba170
+// @f4 0x141aba170  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:78
 namespace ns_hkTrackerScanSnapshot_clear {
 struct hkMemoryAllocator
 {
@@ -175,7 +175,7 @@ void hkTrackerScanSnapshot::hkTrackerScanSnapshot_clear()
 }
 }   // namespace ns_hkTrackerScanSnapshot_clear
 
-// @f4 0x141aba280
+// @f4 0x141aba280  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:228
 namespace ns_hkTrackerScanSnapshot_findBlocksByType {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 class hkContainerHeapAllocator { public: static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } static hkMemoryAllocator hkContainerHeapAllocator_s_alloc; };
@@ -243,7 +243,7 @@ void hkTrackerScanSnapshot::findBlocksByType(const char* name, hkArray<Block*>& 
 }
 }   // namespace ns_hkTrackerScanSnapshot_findBlocksByType
 
-// @f4 0x141aba380
+// @f4 0x141aba380  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:52
 namespace ns_hkTrackerScanSnapshot_getTraceText {
 struct hkTrackerScanSnapshot {
     char unk00[0x118];
@@ -264,7 +264,7 @@ uint8_t* hkTrackerScanSnapshot::getTraceText(const char* addr)
 }
 }   // namespace ns_hkTrackerScanSnapshot_getTraceText
 
-// @f4 0x141aba3c0
+// @f4 0x141aba3c0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:62
 
 
 
@@ -304,7 +304,7 @@ void hkTrackerScanSnapshot::setTraceText( hkUlong addr, const char* text )
 	m_traceMap.insert( addr, start );
 }
 
-// @f4 0x141aba4a0
+// @f4 0x141aba4a0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:117
 namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics {
 struct hkTrackerScanSnapshot;
 
@@ -327,7 +327,7 @@ void* hkTrackerScanSnapshot::getMemorySystemStatistics()
 }
 }   // namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics
 
-// @f4 0x141aba4c0
+// @f4 0x141aba4c0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:30
 namespace ns_hkTrackerScanSnapshot_ctor_hkTrackerSnapshot {
 extern unsigned char hkTrackerScanSnapshot_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -421,7 +421,7 @@ hkTrackerScanSnapshot* hkTrackerScanSnapshot_ctor(hkTrackerScanSnapshot* self, c
 }
 }   // namespace ns_hkTrackerScanSnapshot_ctor_hkTrackerSnapshot
 
-// @f4 0x141aba750
+// @f4 0x141aba750  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:47
 namespace ns_hkTrackerScanSnapshot_dtor {
 struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
@@ -438,7 +438,7 @@ class hkTrackerScanSnapshot{public:void* vt;unsigned refs,unk0c;Array blocks;Map
 hkTrackerScanSnapshot::~hkTrackerScanSnapshot(){vt=&hkTrackerScanSnapshot_vftable;hkTrackerScanSnapshot_clear();statistics.Clear(1);type.Clear(1);trace.Clear(1);traceMap.Clear();if(calculator)calculator->Drop();calculator=0;freeList.hkFreeList_freeAllMemory();references.Clear(8);snapshot.hkMemorySnapshot_dtor();blockMap.Clear();blocks.Clear(8);vt=&hkBaseObject_vftable;}
 }   // namespace ns_hkTrackerScanSnapshot_dtor
 
-// @f4 0x141abaa40
+// @f4 0x141abaa40  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:184
 namespace ns_hkTrackerScanSnapshot_calcOrderedTotalUsed {
 struct Block
 {
@@ -477,7 +477,7 @@ uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** blocks, int numBlock
 }
 }   // namespace ns_hkTrackerScanSnapshot_calcOrderedTotalUsed
 
-// @f4 0x141abaab0
+// @f4 0x141abaab0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:167
 void hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(void* object, int start, int count, void (*fn)(void*, int));
 
 void orderBlocks(void* object, int index);
@@ -488,7 +488,7 @@ void hkTrackerScanSnapshot_orderBlocks(void* object, int count)
         hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(object, 0, count - 1, orderBlocks);
 }
 
-// @f4 0x141abaad0
+// @f4 0x141abaad0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:129
 namespace ns_orderBlocks {
 struct Block {
     unsigned long long unk00;
@@ -514,7 +514,7 @@ CompareKey* orderBlocks(CompareKey* a,
 }
 }   // namespace ns_orderBlocks
 
-// @f4 0x141abab00
+// @f4 0x141abab00  Havok/common/base/container/pointermap/hkpointermap.h:97
 // src: PC_PDB_2019 0x141abab00  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<void const*>(void const* t)
 struct hkPointerMap_LoadCast_hkTrackerScanSnapshot
 {
@@ -525,7 +525,7 @@ hkPointerMap_LoadCast_hkTrackerScanSnapshot::hkPointerMap_LoadCast_hkTrackerScan
 {
 }
 
-// @f4 0x141abab10
+// @f4 0x141abab10  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141abab10  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<hkTrackerScanSnapshot::Block*>(hkTrackerScanSnapshot::Block* t)
 struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot
 {
@@ -536,7 +536,7 @@ hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot::hkPoin
 {
 }
 
-// @f4 0x141abab20
+// @f4 0x141abab20  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141abab20  static unsigned __int64 hkPointerMap<void const*,hkTrackerScanSnapshot::Block*,hkContainerHeapAllocator>::StoreCast<void const*>(void const* t)
 struct hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2
 {
@@ -547,12 +547,12 @@ hkPointerMap_StoreCast_hkTrackerScanSnapshot_Block_hkTrackerScanSnapshot_2::hkPo
 {
 }
 
-// @f4 0x141abab30
+// @f4 0x141abab30  Havok/common/base/container/array/hkArrayUtil.inl:10
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_construct_hkTrackerScanSnapshot_Block() {
 }
 
-// @f4 0x141abab40
+// @f4 0x141abab40  Havok/common/base/container/array/hkArrayUtil.inl:24
 namespace ns_hkArrayUtil_constructWithCopy_hkTrackerScanSnapshot_Block {
 // src: PC_PDB_2019 0x141abab40
 // hkArrayUtil::constructWithCopy<hkTrackerScanSnapshot::Block*>
@@ -594,17 +594,17 @@ void hkArrayUtil::constructWithCopy(T* t, int n, T const& tcopy, hkTrait::TraitB
 template void hkArrayUtil::constructWithCopy<hkTrackerScanSnapshot::Block*>(hkTrackerScanSnapshot::Block** t, int n, hkTrackerScanSnapshot::Block* const& tcopy, hkTrait::TraitBool<1>);
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkTrackerScanSnapshot_Block
 
-// @f4 0x141abab70
+// @f4 0x141abab70  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkTrackerScanSnapshot_Block() {
 }
 
-// @f4 0x141abab80
+// @f4 0x141abab80  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkTrackerScanSnapshot_Block_2() {
 }
 
-// @f4 0x141abab90
+// @f4 0x141abab90  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot {
 
 class hkTrackerScanSnapshot {
@@ -635,7 +635,7 @@ void hkAlgorithm::quickSort<const hkTrackerScanSnapshot::Block*, hkAlgorithm::Bl
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot
 
-// @f4 0x141ababb0
+// @f4 0x141ababb0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2 {
 struct Block;
 
@@ -650,7 +650,7 @@ void hkAlgorithm_quickSort_hkTrackerScanSnapshot(const Block** pArr, int iSize, 
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2
 
-// @f4 0x141ababd0
+// @f4 0x141ababd0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot {
 // src: PC_PDB_2019 0x141ababd0
 
@@ -722,7 +722,7 @@ begin:
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot
 
-// @f4 0x141abad90
+// @f4 0x141abad90  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2 {
 // src: PC_PDB_2019 0x141abad90
 
@@ -794,7 +794,7 @@ begin:
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot_2
 
-// @f4 0x141abb070
+// @f4 0x141abb070  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb070)
 
@@ -825,7 +825,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor
 
-// @f4 0x141abb0d0
+// @f4 0x141abb0d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb0d0)
 
@@ -856,7 +856,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor_2
 
-// @f4 0x141abb150
+// @f4 0x141abb150  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -867,7 +867,7 @@ void hkPointerMap_dtor_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator(void
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141abb180
+// @f4 0x141abb180  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkTrackerLayoutCalculator_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -905,7 +905,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkTrackerLayoutCalculator_dtor
 
-// @f4 0x141abb1f0
+// @f4 0x141abb1f0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.h:66
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -949,7 +949,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkTrackerScanSnapshot_scalar_deleting_dtor
 
-// @f4 0x141abb2c0
+// @f4 0x141abb2c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -977,7 +977,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buf
 }
 }   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate
 
-// @f4 0x141abb320
+// @f4 0x141abb320  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2 {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1005,7 +1005,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* b
 }
 }   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2
 
-// @f4 0x141abb380
+// @f4 0x141abb380  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_pushBack {
 
 class hkArrayUtil
@@ -1052,7 +1052,7 @@ public:
 template void hkArrayBase<hkTrackerScanSnapshot::Block*>::_pushBack(hkMemoryAllocator& alloc, hkTrackerScanSnapshot::Block* const& t);
 }   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_pushBack
 
-// @f4 0x141abb3d0
+// @f4 0x141abb3d0  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -1087,7 +1087,7 @@ LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* t
     return slot;
 }
 
-// @f4 0x141abb420
+// @f4 0x141abb420  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_setSize {
 struct Elem {
     uint8_t unk00[8];
@@ -1114,7 +1114,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_setSize
 
-// @f4 0x141abb4d0
+// @f4 0x141abb4d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb4d0)
 
@@ -1145,7 +1145,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot
 
-// @f4 0x141abb530
+// @f4 0x141abb530  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb530)
 
@@ -1176,7 +1176,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot_2
 
-// @f4 0x141abb630
+// @f4 0x141abb630  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1240,7 +1240,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141abb690
+// @f4 0x141abb690  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

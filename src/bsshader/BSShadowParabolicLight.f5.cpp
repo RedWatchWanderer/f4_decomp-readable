@@ -28,7 +28,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiParticleSystem.h"
 
-// @f4 0x1428dadd0
+// @f4 0x1428dadd0  bsshader/BSShadowParabolicLight.cpp:152
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")

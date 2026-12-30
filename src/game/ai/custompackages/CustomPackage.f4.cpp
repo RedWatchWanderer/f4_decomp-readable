@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "Actor.h"
 
-// @f4 0x140f52080
+// @f4 0x140f52080  game/ai/custompackages/CustomPackage.cpp:117
 // The engine's interned string handle.  src: modding community
 class BSFixedString
 {

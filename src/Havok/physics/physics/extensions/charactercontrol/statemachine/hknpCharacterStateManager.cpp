@@ -8,7 +8,7 @@
 #include "BSFixedString.h"
 #include "havok_base.h"
 
-// @f4 0x141720fd0
+// @f4 0x141720fd0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:14
 extern unsigned char hknpCharacterStateManager_vftable[];
 
 uint64_t hknpCharacterStateManager_ctor(uint64_t self)
@@ -19,7 +19,7 @@ uint64_t hknpCharacterStateManager_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x1417210c0
+// @f4 0x1417210c0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:34
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -52,13 +52,13 @@ void SetHavokReferenceSlot(HavokReferenceSlots* owner, hkReferencedObject& objec
     slot.object = &object;
 }
 
-// @f4 0x141721160
+// @f4 0x141721160  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:48
 unsigned __int64 hknpCharacterStateManager_getState(const unsigned __int64* values, int index)
 {
     return values[static_cast<__int64>(index) + 2];
 }
 
-// @f4 0x141721170
+// @f4 0x141721170  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.h:25
 namespace ns_hknpCharacterStateManager_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

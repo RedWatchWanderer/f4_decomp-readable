@@ -12,7 +12,7 @@
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142552c30
+// @f4 0x142552c30  bspathfinding/MovementHandlerAgentStandard.cpp:714
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
 extern char IMovementSelectIdle_TypeString;
 extern const float real_7f7fffff;
@@ -230,7 +230,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
 }
 }   // namespace ns_MovementHandlerAgentStandard_UpdateCurrentState
 
-// @f4 0x142552fc0
+// @f4 0x142552fc0  bspathfinding/MovementHandlerAgentStandard.cpp:824
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -616,7 +616,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1425539c0
+// @f4 0x1425539c0  bspathfinding/MovementHandlerAgentStandard.cpp:209
 namespace ns_ShouldReduceSpeedForRemainingDistanceToGoal {
 struct MoveParams { char pad[0x10]; float speed; };
 
@@ -651,7 +651,7 @@ bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, 
 }
 }   // namespace ns_ShouldReduceSpeedForRemainingDistanceToGoal
 
-// @f4 0x142553f60
+// @f4 0x142553f60  bspathfinding/MovementHandlerAgentStandard.cpp:176
 namespace ns_DampenFacingVelocity {
 // DampenFacingVelocity_float: 255 bytes.
 // Real name (PC_PDB_2019): `anonymous namespace'::DampenFacingVelocity

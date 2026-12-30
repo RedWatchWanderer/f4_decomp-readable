@@ -7,7 +7,7 @@
 #include "types/BSSkyShader.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x14287abf0
+// @f4 0x14287abf0  bsshader/shaders/BSSkyShader.cpp:52
 namespace ns_BSSkyShader_ctor {
 
 class BSSkyShader;
@@ -47,7 +47,7 @@ BSSkyShader* BSSkyShader::BSSkyShader_ctor()
 }
 }   // namespace ns_BSSkyShader_ctor
 
-// @f4 0x14287acd0
+// @f4 0x14287acd0  bsshader/shaders/BSSkyShader.cpp:189
 namespace ns_BSSkyShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -127,7 +127,7 @@ void BSSkyShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSSkyShader_RestoreTechnique
 
-// @f4 0x14287add0
+// @f4 0x14287add0  bsshader/shaders/BSSkyShader.cpp:105
 namespace ns_BSSkyShader_SetupTechnique {
 struct SlotMask {
     unsigned value;
@@ -267,7 +267,7 @@ bool BSSkyShader::SetupTechnique(unsigned auiCurrentPass) {
 }
 }   // namespace ns_BSSkyShader_SetupTechnique
 
-// @f4 0x14287b130
+// @f4 0x14287b130  bsshader/shaders/BSSkyShader.cpp:206
 namespace ns_BSSkyShader_SetupGeometry {
 extern "C" float powf(float, float);
 
@@ -621,7 +621,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 }
 }   // namespace ns_BSSkyShader_SetupGeometry
 
-// @f4 0x14287bad0
+// @f4 0x14287bad0  bsshader/shaders/BSSkyShader.cpp:433
 namespace ns_BSSkyShader_RestoreGeometry {
 extern uint64_t volatile BSGraphics_pDefaultContext;
 extern __declspec(thread) bool BSGraphics_pCurContext[];
@@ -669,7 +669,7 @@ __int64 BSSkyShader_RestoreGeometry(__int64 self, __int64 apCurrentPass)
 }
 }   // namespace ns_BSSkyShader_RestoreGeometry
 
-// @f4 0x14287bb30
+// @f4 0x14287bb30  bsshader/shaders/BSSkyShader.cpp:453
 namespace ns_BSSkyShader_GetTechniqueName {
 int BSsprintf_char_uint64(char* buffer, size_t bufferSize, const char* format, ...);
 
@@ -712,7 +712,7 @@ void BSSkyShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, uint
 }
 }   // namespace ns_BSSkyShader_GetTechniqueName
 
-// @f4 0x14287bc30
+// @f4 0x14287bc30  bsshader/shaders/BSSkyShader.cpp:506
 // src: PC_PDB_2019 0x14287bc30
 
 extern volatile __int64 BSSkyShader_pCloudTexCoordOffset[32];
@@ -726,14 +726,14 @@ void BSSkyShader::ResetCloudTexcoordOffsets()
 	}
 }
 
-// @f4 0x14287bc60
+// @f4 0x14287bc60  bsshader/shaders/BSSkyShader.cpp:499
 // Returns argument 1 unchanged.
 int BSSkyShader_GetTechniqueID(int value) { return value; }
 
-// @f4 0x14287bc70
+// @f4 0x14287bc70  bsshader/shaders/BSSkyShader.cpp:493
 int BSSkyShader_GetTechniqueCount(void* self) { return 9; }
 
-// @f4 0x14287bc80
+// @f4 0x14287bc80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSSkyShader_lambda_d82c530f_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -741,7 +741,7 @@ unsigned int* BSSkyShader_lambda_d82c530f_ctor(unsigned int* self, const unsigne
     return self;
 }
 
-// @f4 0x14287bc90
+// @f4 0x14287bc90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSSkyShader_lambda_d82c530f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -754,7 +754,7 @@ bool BSSkyShader_lambda_d82c530f_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_BSSkyShader_lambda_d82c530f_operator_call
 
-// @f4 0x14287bd20
+// @f4 0x14287bd20  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -765,7 +765,7 @@ bool BSSkyShader_lambda_fdbdf0e6_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14287bd40
+// @f4 0x14287bd40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSSkyShader_lambda_fdbdf0e6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -819,7 +819,7 @@ BSSkyShader* BSSkyShader_scalar_deleting_dtor(BSSkyShader* self, unsigned int fl
 }
 }   // namespace ns_BSSkyShader_scalar_deleting_dtor
 
-// @f4 0x142b4deb0
+// @f4 0x142b4deb0  bsshader/shaders/BSSkyShader.cpp:37
 namespace ns_init_BSSkyShader_pSkyColor {
 struct GlobalBlock {
   float f[12];

@@ -18,7 +18,7 @@
 #include "types/NiStream.h"
 #include "types/NiProperty.h"
 
-// @f4 0x141baaf90
+// @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
 struct MemoryManager;
 struct CloneContext;
@@ -80,7 +80,7 @@ NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
 }
 }   // namespace ns_NiAlphaProperty_CreateClone
 
-// @f4 0x141bab040
+// @f4 0x141bab040  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:40
 namespace ns_NiAlphaProperty_CopyMembers {
 struct NiAlphaProperty;
 struct Arg1;
@@ -111,7 +111,7 @@ void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
-// @f4 0x141bab080
+// @f4 0x141bab080  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:53
 namespace ns_NiAlphaProperty_LoadBinary {
 // src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
 class NiAlphaProperty {
@@ -172,7 +172,7 @@ void LoadBinary(NiAlphaProperty* property, NiStream& kStream)
 }
 }   // namespace ns_NiAlphaProperty_LoadBinary
 
-// @f4 0x141bab0f0
+// @f4 0x141bab0f0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:60
 void NiProperty_LinkObject();
 
 void NiAlphaProperty_LinkObject(void)
@@ -181,7 +181,7 @@ void NiAlphaProperty_LinkObject(void)
     return;
 }
 
-// @f4 0x141bab100
+// @f4 0x141bab100  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:65
 void NiProperty_RegisterStreamables();
 
 void NiAlphaProperty_RegisterStreamables(void)
@@ -190,7 +190,7 @@ void NiAlphaProperty_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bab110
+// @f4 0x141bab110  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:70
 class SaveStream
 {
 public:
@@ -232,7 +232,7 @@ void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
     context->stream->WriteField(&record->category, sizeof(record->category));
 }
 
-// @f4 0x141bab180
+// @f4 0x141bab180  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:79
 namespace ns_NiAlphaProperty_IsEqual {
 // src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
 class NiTimeController;
@@ -278,7 +278,7 @@ bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* pkObject)
 }
 }   // namespace ns_NiAlphaProperty_IsEqual
 
-// @f4 0x141bab230
+// @f4 0x141bab230  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:50
 namespace ns_NiAlphaProperty_CreateObject {
 // The per-thread flag that is briefly changed; it lives at offset 0x9c0 of the
 // module's thread-local block.  src: reasoned name
@@ -338,7 +338,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
 }
 }   // namespace ns_NiAlphaProperty_CreateObject
 
-// @f4 0x141bab2f0
+// @f4 0x141bab2f0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:210
 // src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t NiAlphaProperty_ms_spDefault;
@@ -397,7 +397,7 @@ void NiAlphaProperty_SDMInit()
     }
 }
 
-// @f4 0x141bab3a0
+// @f4 0x141bab3a0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:216
 namespace ns_NiAlphaProperty_SDMShutdown {
 struct NiRefObject
 {
@@ -420,7 +420,7 @@ void NiAlphaProperty_SDMShutdown()
 }
 }   // namespace ns_NiAlphaProperty_SDMShutdown
 
-// @f4 0x141bab3d0
+// @f4 0x141bab3d0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:50
 void NiAlphaProperty_CreateObject();
 
 void CreateNS_NiAlphaProperty_Create(void)
@@ -429,7 +429,7 @@ void CreateNS_NiAlphaProperty_Create(void)
     return;
 }
 
-// @f4 0x141bab3e0
+// @f4 0x141bab3e0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty {
 struct NiBinaryStream
 {
@@ -448,7 +448,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(NiBinaryStream* is, v
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty
 
-// @f4 0x141bab400
+// @f4 0x141bab400  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
 // src: RTTI (class key)
 
@@ -499,7 +499,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiProperty>>(NiBinaryStream& stream, 
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x141bab420
+// @f4 0x141bab420  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_unsigned_char_NiStream {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -528,7 +528,7 @@ void Reader::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
 
-// @f4 0x141bab450
+// @f4 0x141bab450  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -557,7 +557,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
 
-// @f4 0x141bab480
+// @f4 0x141bab480  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_unsigned_char_NiStream {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -587,7 +587,7 @@ void Reader::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream
 
-// @f4 0x141bab4b0
+// @f4 0x141bab4b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -617,7 +617,7 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty
 
-// @f4 0x142aeefc0
+// @f4 0x142aeefc0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:20
 // Run-time type information of a Gamebryo class: its name and the information of its base class.
 struct NiRTTI;
 
@@ -633,7 +633,7 @@ void init_NiAlphaProperty_ms_RTTI()
     NiRTTI_ctor(&NiAlphaProperty_ms_RTTI, "NiAlphaProperty", &NiProperty_ms_RTTI);
 }
 
-// @f4 0x142aeefe0
+// @f4 0x142aeefe0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:22
 void atexit_NiAlphaProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 

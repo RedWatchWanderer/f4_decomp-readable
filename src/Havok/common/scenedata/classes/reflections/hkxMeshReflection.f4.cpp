@@ -9,7 +9,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141a68f50
+// @f4 0x141a68f50  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkxAttribute {
 
 
@@ -60,7 +60,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkxAttribute
 
-// @f4 0x141a69050
+// @f4 0x141a69050  Havok/common/scenedata/mesh/hkxMesh.h:40
 namespace ns_hkxMesh_UserChannelInfo_ctor {
 // src: PC_PDB_2019 0x141a69050 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -93,7 +93,7 @@ hkxMesh::UserChannelInfo::UserChannelInfo(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hkxMesh_UserChannelInfo_ctor
 
-// @f4 0x141a690a0
+// @f4 0x141a690a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141a690a0
 class hkContainerHeapAllocator
@@ -202,7 +202,7 @@ hkxAttributeGroup::~hkxAttributeGroup()
 {
 }
 
-// @f4 0x141a69690
+// @f4 0x141a69690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxAttribute_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -277,7 +277,7 @@ struct hkxAttribute
 template void hkArrayBase<hkxAttribute>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkxAttribute_clearAndDeallocate
 
-// @f4 0x141a69800
+// @f4 0x141a69800  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxAttribute_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -352,7 +352,7 @@ struct hkxAttribute
 template void hkArrayBase<hkxAttribute>::clear();
 }   // namespace ns_hkArrayBase_hkxAttribute_clear
 
-// @f4 0x141a69920
+// @f4 0x141a69920  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a69920
 class hkContainerHeapAllocator

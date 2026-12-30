@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "fields/hkbAttachmentModifier.h"
 
-// @f4 0x141ecb140
+// @f4 0x141ecb140  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.cpp:144
 extern uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbAttachmentModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)

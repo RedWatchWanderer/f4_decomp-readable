@@ -29,7 +29,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
 
-// @f4 0x140c20210
+// @f4 0x140c20210  game/interface/PipboyManager.cpp:1092
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_PipboyManager_HandleEvent_MouseMoveEvent {
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -236,7 +236,7 @@ void PipboyManager::HandleEvent(const MouseMoveEvent* apEvent)
 }   // namespace ns_PipboyManager_HandleEvent_MouseMoveEvent
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
-// @f4 0x140c20420
+// @f4 0x140c20420  game/interface/PipboyManager.cpp:787
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -355,7 +355,7 @@ void match(Target0C20420* self) {
     PipboyRadioController_UpdateStationChase(self->m1ac);
 }
 
-// @f4 0x140c20fb0
+// @f4 0x140c20fb0  game/interface/PipboyManager.cpp:974
 namespace ns_PipboyManager_SetInputGraphVariables {
 struct StickPoint {
   float x, y;
@@ -440,7 +440,7 @@ void PipboyManager::SetInputGraphVariables() {
 }
 }   // namespace ns_PipboyManager_SetInputGraphVariables
 
-// @f4 0x140c21580
+// @f4 0x140c21580  game/interface/PipboyManager.cpp:1008
 namespace ns_PipboyManager_SmoothInput {
 template <class T, class Ops = BSTPointDefaultOps<T> >
 struct BSTPoint2 {

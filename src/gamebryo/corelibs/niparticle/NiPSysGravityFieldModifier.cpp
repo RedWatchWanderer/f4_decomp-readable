@@ -7,7 +7,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c72760
+// @f4 0x141c72760  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:162
 namespace ns_NiPSysGravityFieldModifier_CreateClone {
 // NiPSysGravityFieldModifier::CreateClone (vtable slot 26): makes a new modifier
 // on the game heap (memory context 0x3E), copies the base field-modifier
@@ -59,7 +59,7 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 }
 }   // namespace ns_NiPSysGravityFieldModifier_CreateClone
 
-// @f4 0x141c72830
+// @f4 0x141c72830  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:166
 struct NiPSysGravityFieldModifier;
 
 
@@ -79,7 +79,7 @@ void NiPSysGravityFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 	NiPSysGravityFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
 
-// @f4 0x141c72870
+// @f4 0x141c72870  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:204
 namespace ns_NiPSysGravityFieldModifier_LoadBinary {
 // NiPSysGravityFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data and the direction, then sets the direction.
@@ -128,7 +128,7 @@ void NiPSysGravityFieldModifier_LoadBinary(NiPSysGravityFieldModifier* self, NiS
 }
 }   // namespace ns_NiPSysGravityFieldModifier_LoadBinary
 
-// @f4 0x141c728c0
+// @f4 0x141c728c0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:215
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysGravityFieldModifier_LinkObject(void)
@@ -137,7 +137,7 @@ void NiPSysGravityFieldModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c728d0
+// @f4 0x141c728d0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:220
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysGravityFieldModifier_RegisterStreamables(void)
@@ -146,7 +146,7 @@ void NiPSysGravityFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c728e0
+// @f4 0x141c728e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:225
 namespace ns_NiPSysGravityFieldModifier_SaveBinary {
 // Writes a gravity field modifier: its base class's data, then its direction.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -191,7 +191,7 @@ void NiPSysGravityFieldModifier::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysGravityFieldModifier_SaveBinary
 
-// @f4 0x141c72a10
+// @f4 0x141c72a10  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:29
 // The virtual table of NiPSysGravityFieldModifier, written into the object before the derived members.
 // src: RTTI
 extern "C" uint8_t NiPSysGravityFieldModifier_vftable[];
@@ -209,7 +209,7 @@ void* NiPSysGravityFieldModifier_Init(void* self, void* pcName, void* pkFieldObj
     return self;
 }
 
-// @f4 0x141c72e60
+// @f4 0x141c72e60  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:173
 namespace ns_NiPSysGravityFieldModifier_ProcessClone {
 // NiPSysGravityFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -281,7 +281,7 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
 }
 }   // namespace ns_NiPSysGravityFieldModifier_ProcessClone
 
-// @f4 0x141c733e0
+// @f4 0x141c733e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGravityFieldModifier_CreateObject();
 
@@ -312,7 +312,7 @@ void* NiPSysGravityFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c73460
+// @f4 0x141c73460  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.h:28
 namespace ns_NiPSysGravityFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysGravityFieldModifier_ms_RTTI;
 
@@ -328,7 +328,7 @@ const NiRTTI* NiPSysGravityFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysGravityFieldModifier_GetRTTI
 
-// @f4 0x142af3710
+// @f4 0x142af3710  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityFieldModifier_ms_RTTI;

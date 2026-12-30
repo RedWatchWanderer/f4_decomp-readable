@@ -12,7 +12,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatTargetSelectorData.h"
 
-// @f4 0x1410a3360
+// @f4 0x1410a3360  game/ai/combat/CombatTargetSelector.cpp:326
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatTargetSelectorStandard_CalculateTargetScore {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -771,7 +771,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
 }   // namespace ns_CombatTargetSelectorStandard_CalculateTargetScore
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410a41b0
+// @f4 0x1410a41b0  game/ai/combat/CombatTargetSelector.cpp:668
 namespace ns_CombatTargetSelectorRandom_SelectTarget {
 
 class NiRefObject

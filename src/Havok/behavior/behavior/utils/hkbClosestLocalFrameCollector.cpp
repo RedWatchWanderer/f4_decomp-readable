@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkLocalFrameCollector.h"
 
-// @f4 0x1419f7220
+// @f4 0x1419f7220  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:17
 namespace ns_hkbClosestLocalFrameCollector_ctor {
 extern unsigned char hkbClosestLocalFrameCollector_vftable[];
 extern unsigned char hkbHandle_vftable[];
@@ -104,7 +104,7 @@ hkbClosestLocalFrameCollector* hkbClosestLocalFrameCollector_ctor(hkbClosestLoca
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_ctor
 
-// @f4 0x1419f7340
+// @f4 0x1419f7340  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:23
 namespace ns_hkbClosestLocalFrameCollector_addFrame {
 // src: PC_PDB_2019 0x1419f7340
 // Havok/Behavior/Behavior/Utils/hkbClosestLocalFrameCollector.cpp
@@ -206,7 +206,7 @@ void hkbClosestLocalFrameCollector::addFrame(const hkLocalFrame* frame, hkReal d
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_addFrame
 
-// @f4 0x1419f7500
+// @f4 0x1419f7500  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:102
 namespace ns_hkbClosestLocalFrameCollector_setRigidBody {
 struct hkbClosestLocalFrameCollector;
 
@@ -281,7 +281,7 @@ void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict rigidBody)
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setRigidBody
 
-// @f4 0x1419f75f0
+// @f4 0x1419f75f0  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:108
 namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone {
 struct hkbClosestLocalFrameCollector;
 
@@ -334,7 +334,7 @@ void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* character,
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone
 
-// @f4 0x1419f7690
+// @f4 0x1419f7690  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:115
 // The collector stores its minimum-distance setting at offset 0x78.
 struct hkbClosestLocalFrameCollector
 {
@@ -350,7 +350,7 @@ void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
     m_minDistance = minDistance;
 }
 
-// @f4 0x1419f76a0
+// @f4 0x1419f76a0  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.cpp:120
 namespace ns_hkbClosestLocalFrameCollector_setGroup {
 struct hkbClosestLocalFrameCollector;
 
@@ -389,7 +389,7 @@ hkLocalFrameCollector* hkLocalFrameCollector_ctor(hkLocalFrameCollector* apArg1)
 }
 }   // namespace ns_hkLocalFrameCollector_ctor
 
-// @f4 0x1419f76d0
+// @f4 0x1419f76d0  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:95
 namespace ns_hkLocalFrameCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -413,7 +413,7 @@ void hkLocalFrameCollector::operator delete(void* p, size_t nbytes) {
 }
 }   // namespace ns_hkLocalFrameCollector_operator_delete
 
-// @f4 0x1419f7720
+// @f4 0x1419f7720  Havok/behavior/behavior/utils/hkbClosestLocalFrameCollector.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -9,7 +9,7 @@
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
 
-// @f4 0x140150420
+// @f4 0x140150420  shared/formcomponents/TESEnchantableForm.cpp:28
 namespace ns_TESEnchantableForm_ctor {
 extern void* TESEnchantableForm_vftable[]; // ??_7TESEnchantableForm@@6B@
 
@@ -32,7 +32,7 @@ TESEnchantableForm* TESEnchantableForm::TESEnchantableForm_ctor()
 }
 }   // namespace ns_TESEnchantableForm_ctor
 
-// @f4 0x140150450
+// @f4 0x140150450  shared/formcomponents/TESEnchantableForm.cpp:36
 namespace ns_TESEnchantableForm_InitializeDataComponent {
 // Sets an enchantable-form component's data to its defaults: no enchantment, casting type 3, no amount.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -62,13 +62,13 @@ void TESEnchantableForm::TESEnchantableForm_InitializeDataComponent()
 }
 }   // namespace ns_TESEnchantableForm_InitializeDataComponent
 
-// @f4 0x140150470
+// @f4 0x140150470  shared/formcomponents/TESEnchantableForm.cpp:45
 // Does nothing (an empty override or callback).
 void TESEnchantableForm_ClearDataComponent()
 {
 }
 
-// @f4 0x140150480
+// @f4 0x140150480  shared/formcomponents/TESEnchantableForm.cpp:126
 namespace ns_TESEnchantableForm_InitComponent {
 class EnchantmentItem : public TESForm
 {
@@ -116,7 +116,7 @@ void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* apOwner
 }
 }   // namespace ns_TESEnchantableForm_InitComponent
 
-// @f4 0x140150540
+// @f4 0x140150540  shared/formcomponents/TESEnchantableForm.cpp:70
 namespace ns_TESEnchantableForm_CopyComponent {
 // Copies the enchantment, its amount and the casting type of another enchantable-form component, when the other
 // component is one.
@@ -153,7 +153,7 @@ void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* apC
 }
 }   // namespace ns_TESEnchantableForm_CopyComponent
 
-// @f4 0x1401505a0
+// @f4 0x1401505a0  shared/formcomponents/TESEnchantableForm.cpp:173
 namespace ns_TESEnchantableForm_GetFormEnchanting {
 class ExtraDataList;
 class TESForm;
@@ -179,7 +179,7 @@ extern "C" void* TESEnchantableForm_GetFormEnchanting(TESForm* apForm, void* apE
 }
 }   // namespace ns_TESEnchantableForm_GetFormEnchanting
 
-// @f4 0x140150610
+// @f4 0x140150610  shared/formcomponents/TESEnchantableForm.cpp:188
 namespace ns_TESEnchantableForm_GetFormBaseCharge {
 class ExtraDataList;
 class TESForm;
@@ -212,7 +212,7 @@ uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* apForm, void* apExtra)
 }
 }   // namespace ns_TESEnchantableForm_GetFormBaseCharge
 
-// @f4 0x140150690
+// @f4 0x140150690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESEnchantableForm_lambda_4ec82376_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -228,7 +228,7 @@ bool TESEnchantableForm_lambda_4ec82376_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESEnchantableForm_lambda_4ec82376_operator_call
 
-// @f4 0x140150710
+// @f4 0x140150710  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -242,7 +242,7 @@ bool TESEnchantableForm_lambda_2421dda6_operator_call(const uint32_t& key, void*
     return false;
 }
 
-// @f4 0x1401507a0
+// @f4 0x1401507a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEnchantableForm_lambda_c20a0e6e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -256,7 +256,7 @@ bool TESEnchantableForm_lambda_c20a0e6e_operator_call(void* context, void* const
 }
 }   // namespace ns_TESEnchantableForm_lambda_c20a0e6e_operator_call
 
-// @f4 0x1401507c0
+// @f4 0x1401507c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -270,7 +270,7 @@ bool TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl
 
-// @f4 0x1401507f0
+// @f4 0x1401507f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEnchantableForm_lambda_6e8c59af_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -290,7 +290,7 @@ bool TESEnchantableForm_lambda_6e8c59af_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_TESEnchantableForm_lambda_6e8c59af_operator_call
 
-// @f4 0x140150840
+// @f4 0x140150840  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -335,7 +335,7 @@ void* TESEnchantableForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_
     return object;
 }
 
-// @f4 0x140150900
+// @f4 0x140150900  shared/formcomponents/TESEnchantableForm.h:46
 namespace ns_TESEnchantableForm_GetCastingType {
 class TESEnchantableForm {
 public:
@@ -348,7 +348,7 @@ uint32_t TESEnchantableForm::TESEnchantableForm_GetCastingType() const
 }
 }   // namespace ns_TESEnchantableForm_GetCastingType
 
-// @f4 0x140150910
+// @f4 0x140150910  shared/formcomponents/TESEnchantableForm.h:67
 namespace ns_TESEnchantableForm_QBaseCharge {
 struct TESEnchantableForm {
     uint64_t unk00;
@@ -363,7 +363,7 @@ unsigned int TESEnchantableForm::QBaseCharge() {
 }
 }   // namespace ns_TESEnchantableForm_QBaseCharge
 
-// @f4 0x140150920
+// @f4 0x140150920  shared/formcomponents/TESEnchantableForm.h:62
 namespace ns_TESEnchantableForm_QBaseEnchanting {
 class EnchantmentItem;
 struct TESEnchantableForm {
@@ -377,7 +377,7 @@ EnchantmentItem* TESEnchantableForm::QBaseEnchanting() {
 }
 }   // namespace ns_TESEnchantableForm_QBaseEnchanting
 
-// @f4 0x140150930
+// @f4 0x140150930  shared/formcomponents/TESEnchantableForm.h:70
 namespace ns_TESEnchantableForm_SetBaseCharge {
 struct TESEnchantableForm {
     uint64_t unk00;
@@ -392,7 +392,7 @@ void TESEnchantableForm::SetBaseCharge(uint16_t ausAmount) {
 }
 }   // namespace ns_TESEnchantableForm_SetBaseCharge
 
-// @f4 0x140150940
+// @f4 0x140150940  shared/formcomponents/TESEnchantableForm.h:64
 namespace ns_TESEnchantableForm_SetBaseEnchanting {
 class EnchantmentItem;
 struct TESEnchantableForm {
@@ -406,7 +406,7 @@ void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* apEnch) {
 }
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting
 
-// @f4 0x140150950
+// @f4 0x140150950  shared/formcomponents/TESEnchantableForm.h:43
 struct TESEnchantableForm {
     uint64_t unk00;
     uint64_t pFormEnchanting;
@@ -418,7 +418,7 @@ void TESEnchantableForm::SetCastingType(uint16_t value) {
     eCastingType = value;
 }
 
-// @f4 0x1429abdb0
+// @f4 0x1429abdb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm;
 void* atexit_atonexit(void*);
@@ -428,7 +428,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantab
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESEnchantableForm
 
-// @f4 0x1429abdc0
+// @f4 0x1429abdc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESEnchantableForm;
 void* atexit_atonexit(void*);

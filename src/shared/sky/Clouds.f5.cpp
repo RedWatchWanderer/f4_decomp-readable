@@ -11,7 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiNode.h"
 
-// @f4 0x140645e20
+// @f4 0x140645e20  shared/sky/Clouds.cpp:103
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #define NIPOINT2_SPECIAL_MEMBERS
 

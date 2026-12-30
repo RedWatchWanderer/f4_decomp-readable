@@ -9,7 +9,7 @@
 #include "types/ExtraDataList.h"
 #include "types/InputEvent.h"
 
-// @f4 0x1412aaa00
+// @f4 0x1412aaa00  game/interface/MenuControls.cpp:228
 namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent {
 extern SettingT<INISettingCollection> fKeyboardRepeatDelay_G;
 extern SettingT<INISettingCollection> fKeyboardRepeatRate_G;
@@ -239,7 +239,7 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent
 
-// @f4 0x1412ab100
+// @f4 0x1412ab100  game/interface/MenuControls.cpp:567
 namespace ns_MenuOpenHandler_HandleEvent {
 // src: PC_PDB_2019 0x1412ab100 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, enumerator and parameter names, layouts, virtual
@@ -642,7 +642,7 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_MenuOpenHandler_HandleEvent
 
-// @f4 0x1412ab7f0
+// @f4 0x1412ab7f0  game/interface/MenuControls.cpp:645
 namespace ns_ScreenshotHandler_HandleEvent {
 // Interned string handle; its constructor is the game's.
 class BSFixedString

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1421aed80
+// @f4 0x1421aed80  Scaleform/gfx/GFx_ASUtils.cpp:749
 namespace ns_Scaleform_GFx_NumberUtil_StringToInt {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASUtils.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x1423f46c0
+// @f4 0x1423f46c0  Scaleform/kernel/SF_RefCount.h:409
 struct Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImage_Queue_Object {
     void* vtable;
 };
@@ -23,7 +23,7 @@ extern "C" Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImag
     return out;
 }
 
-// @f4 0x1423f4790
+// @f4 0x1423f4790  Scaleform/render/Render_DrawableImage_Queue.h:88
 namespace ns_Scaleform_Render_DICommandContext_ctor {
 struct DICommandContext {
     void* unk00;
@@ -45,7 +45,7 @@ extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandCon
 }
 }   // namespace ns_Scaleform_Render_DICommandContext_ctor
 
-// @f4 0x1423f47f0
+// @f4 0x1423f47f0  Scaleform/render/Render_DrawableImage_Queue.cpp:213
 namespace ns_Scaleform_Render_DICommandQueue_ctor {
 // src: reasoned, reference-counted object dispatch tables
 struct VTable;
@@ -297,7 +297,7 @@ DICommandQueue::DICommandQueue(DrawableImageContext* dicontext) throw()
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_ctor
 
-// @f4 0x1423f4950
+// @f4 0x1423f4950  Scaleform/render/Render_DrawableImage_Queue.h:341
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_ctor {
 extern uint8_t Scaleform_RefCountImplCore_vftable;
 extern uint8_t Scaleform_Render_DICommandQueue_ExecuteCommand_vftable;
@@ -463,7 +463,7 @@ ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_d
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_dtor
 
-// @f4 0x1423f4c40
+// @f4 0x1423f4c40  Scaleform/render/Render_DrawableImage_Queue.cpp:528
 struct Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene_Struct {
     void* unk00;
     uint8_t unk08;
@@ -487,7 +487,7 @@ extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_CloseScene(Sca
     }
 }
 
-// @f4 0x1423f4c80
+// @f4 0x1423f4c80  Scaleform/render/Render_DrawableImage_Queue.cpp:455
 namespace ns_Scaleform_Render_DICommandQueue_DiscardCommands {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_Queue.cpp, DICommandQueue::DiscardCommands
 // src: PC_PDB_2019 0x1423f4c80
@@ -710,7 +710,7 @@ void DICommandQueue::DiscardCommands()
 }}
 }   // namespace ns_Scaleform_Render_DICommandQueue_DiscardCommands
 
-// @f4 0x1423f4fe0
+// @f4 0x1423f4fe0  Scaleform/render/Render_DrawableImage_Queue.cpp:442
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_Event_Wait(void* self, int value);
@@ -737,7 +737,7 @@ extern "C" void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(DICommand
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait
 
-// @f4 0x1423f5940
+// @f4 0x1423f5940  Scaleform/render/Render_DrawableImage_Queue.cpp:122
 namespace ns_Scaleform_Render_DICommand_ExecuteRT {
 typedef uint64_t vfunc_t(...);
 
@@ -819,7 +819,7 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
 }
 }   // namespace ns_Scaleform_Render_DICommand_ExecuteRT
 
-// @f4 0x1423f5c00
+// @f4 0x1423f5c00  Scaleform/render/Render_DrawableImage_Queue.cpp:37
 namespace ns_Scaleform_Render_DICommand_GetRenderCaps {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_Queue.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1618,7 +1618,7 @@ unsigned DICommand::GetRenderCaps() const
 }}
 }   // namespace ns_Scaleform_Render_DICommand_GetRenderCaps
 
-// @f4 0x1423f5cd0
+// @f4 0x1423f5cd0  Scaleform/render/Render_DrawableImage_Queue.cpp:375
 namespace ns_Scaleform_Render_DICommandQueue_OnCapture {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -1729,7 +1729,7 @@ void DICommandQueue::OnCapture()
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_OnCapture
 
-// @f4 0x1423f5d80
+// @f4 0x1423f5d80  Scaleform/render/Render_DrawableImage_Queue.cpp:387
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_DICommandQueue_ExecuteNextCapture(void*, void*);
@@ -1743,7 +1743,7 @@ void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
     Scaleform_RefCountImpl_Release(apArg1);
 }
 
-// @f4 0x1423f5dd0
+// @f4 0x1423f5dd0  Scaleform/render/Render_DrawableImage_Queue.cpp:510
 struct ExecuteCommandsRTSceneManagement {
     void* hal;
     uint8_t SceneHandled;
@@ -1771,7 +1771,7 @@ extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene(Exec
     self->SceneHandled = 1;
 }
 
-// @f4 0x1423f5e90
+// @f4 0x1423f5e90  Scaleform/render/Render_DrawableImage_Queue.h:347
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_WaitDoneAndReset {
 // Scaleform::Event::Wait // src: PDB 1.10.155
 void __fastcall Scaleform_Event_Wait(void* pEvent, int timeout);
@@ -1793,7 +1793,7 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommand_WaitDoneAndReset(
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_WaitDoneAndReset
 
-// @f4 0x1423f5ec0
+// @f4 0x1423f5ec0  Scaleform/render/Render_DrawableImage_Queue.cpp:256
 namespace ns_Scaleform_Render_DICommandQueue_allocCommandFromPage {
 namespace Scaleform {
 
@@ -1878,7 +1878,7 @@ void* DICommandQueue::allocCommandFromPage(unsigned int size, Scaleform::Lock* l
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_DICommandQueue_allocCommandFromPage
 
-// @f4 0x1423f5f70
+// @f4 0x1423f5f70  Scaleform/render/Render_DrawableImage_Queue.cpp:278
 namespace ns_Scaleform_Render_DICommandQueue_allocPage {
 struct DICommandQueue;
 struct Object2;
@@ -2014,7 +2014,7 @@ void* DICommandQueue::allocPage()
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_allocPage
 
-// @f4 0x1423f6020
+// @f4 0x1423f6020  Scaleform/render/Render_DrawableImage_Queue.h:217
 struct Source {
     virtual void unk00(uint32_t flags);
     virtual void unk08();
@@ -2042,7 +2042,7 @@ Source* Scaleform_Render_DIQueuePage_destroyAndGetNext(Owner* owner, Source* sou
     return (Source*)result;
 }
 
-// @f4 0x1423f6080
+// @f4 0x1423f6080  Scaleform/render/Render_DrawableImage_Queue.cpp:190
 uint64_t Scaleform_Render_DrawableImage_unmapTextureRT(uint64_t);
 class DispatchInterface_29 {
 public:
@@ -2075,7 +2075,7 @@ uint8_t Scaleform_Render_DICommand_executeHWHelper(uint64_t self, uint64_t conte
     return 1;
 }
 
-// @f4 0x1423f6310
+// @f4 0x1423f6310  Scaleform/render/Render_DrawableImage_Queue.h:206
 class BufferRecord
 {
 public:
@@ -2103,7 +2103,7 @@ BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* a
 	return next >= data + used ? 0 : reinterpret_cast<BufferRecord*>(next);
 }
 
-// @f4 0x1423f6360
+// @f4 0x1423f6360  Scaleform/render/Render_DrawableImage_Queue.cpp:236
 namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS {
 struct DICommandQueue {
     uint8_t unk00[0xa0];
@@ -2136,7 +2136,7 @@ fail:
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS
 
-// @f4 0x1423f6390
+// @f4 0x1423f6390  Scaleform/render/Render_DrawableImage_Queue.cpp:311
 namespace ns_Scaleform_Render_DICommandQueue_lockCommandSetAndWait {
 extern "C" void Scaleform_Mutex_DoLock(void* self);
 extern "C" void Scaleform_WaitCondition_Wait(void* self, void* src, int32_t count);
@@ -2156,7 +2156,7 @@ extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQ
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_lockCommandSetAndWait
 
-// @f4 0x1423f6430
+// @f4 0x1423f6430  Scaleform/render/Render_DrawableImage_Queue.cpp:243
 namespace ns_Scaleform_Render_DICommandQueue_popCommandSet {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_Queue.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2441,7 +2441,7 @@ void DICommandQueue::popCommandSet(DICommandSet* cmdSet, DICommandSetType type)
 }}
 }   // namespace ns_Scaleform_Render_DICommandQueue_popCommandSet
 
-// @f4 0x142b36530
+// @f4 0x142b36530  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

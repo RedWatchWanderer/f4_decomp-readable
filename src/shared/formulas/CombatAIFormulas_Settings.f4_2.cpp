@@ -2,557 +2,557 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a0d780
+// @f4 0x142a0d780  shared/formulas/CombatAIFormulas_Settings.cpp:1435
 // src: PC_PDB_2019 0x142a0d780: fCombatSearchLocationCoverDistanceMax. One definition, two functions: its dynamic initializer 0x142a0d780 and its atexit
 // destructor 0x142b8e0d0.
 SettingT<GameSettingCollection> fCombatSearchLocationCoverDistanceMax("fCombatSearchLocationCoverDistanceMax", 1280.0f);
 
-// @f4 0x142a0d7f0
+// @f4 0x142a0d7f0  shared/formulas/CombatAIFormulas_Settings.cpp:1434
 // src: PC_PDB_2019 0x142a0d7f0: fCombatSearchLocationCoverDistanceMin. One definition, two functions: its dynamic initializer 0x142a0d7f0 and its atexit
 // destructor 0x142b8e110.
 SettingT<GameSettingCollection> fCombatSearchLocationCoverDistanceMin("fCombatSearchLocationCoverDistanceMin", 768.0f);
 
-// @f4 0x142a0d860
+// @f4 0x142a0d860  shared/formulas/CombatAIFormulas_Settings.cpp:1461
 // src: PC_PDB_2019 0x142a0d860: fCombatSearchLocationCriticalScore. One definition, two functions: its dynamic initializer 0x142a0d860 and its atexit
 // destructor 0x142b8e150.
 SettingT<GameSettingCollection> fCombatSearchLocationCriticalScore("fCombatSearchLocationCriticalScore", 40.0f);
 
-// @f4 0x142a0d8d0
+// @f4 0x142a0d8d0  shared/formulas/CombatAIFormulas_Settings.cpp:1458
 // src: PC_PDB_2019 0x142a0d8d0: fCombatSearchLocationDetectionEventScore. One definition, two functions: its dynamic initializer 0x142a0d8d0 and its atexit
 // destructor 0x142b8e190.
 SettingT<GameSettingCollection> fCombatSearchLocationDetectionEventScore("fCombatSearchLocationDetectionEventScore", 35.0f);
 
-// @f4 0x142a0d940
+// @f4 0x142a0d940  shared/formulas/CombatAIFormulas_Settings.cpp:1443
 // src: PC_PDB_2019 0x142a0d940: fCombatSearchLocationDuplicateDistance. One definition, two functions: its dynamic initializer 0x142a0d940 and its atexit
 // destructor 0x142b8e1d0.
 SettingT<GameSettingCollection> fCombatSearchLocationDuplicateDistance("fCombatSearchLocationDuplicateDistance", 128.0f);
 
-// @f4 0x142a0d9b0
+// @f4 0x142a0d9b0  shared/formulas/CombatAIFormulas_Settings.cpp:1451
 // src: PC_PDB_2019 0x142a0d9b0: fCombatSearchLocationEventHeardRadius. One definition, two functions: its dynamic initializer 0x142a0d9b0 and its atexit
 // destructor 0x142b8e210.
 SettingT<GameSettingCollection> fCombatSearchLocationEventHeardRadius("fCombatSearchLocationEventHeardRadius", 256.0f);
 
-// @f4 0x142a0da20
+// @f4 0x142a0da20  shared/formulas/CombatAIFormulas_Settings.cpp:1452
 // src: PC_PDB_2019 0x142a0da20: fCombatSearchLocationEventInitialRadius. One definition, two functions: its dynamic initializer 0x142a0da20 and its atexit
 // destructor 0x142b8e250.
 SettingT<GameSettingCollection> fCombatSearchLocationEventInitialRadius("fCombatSearchLocationEventInitialRadius", 256.0f);
 
-// @f4 0x142a0da90
+// @f4 0x142a0da90  shared/formulas/CombatAIFormulas_Settings.cpp:1450
 // src: PC_PDB_2019 0x142a0da90: fCombatSearchLocationEventSeenRadius. One definition, two functions: its dynamic initializer 0x142a0da90 and its atexit
 // destructor 0x142b8e290.
 SettingT<GameSettingCollection> fCombatSearchLocationEventSeenRadius("fCombatSearchLocationEventSeenRadius", 64.0f);
 
-// @f4 0x142a0db00
+// @f4 0x142a0db00  shared/formulas/CombatAIFormulas_Settings.cpp:1453
 // src: PC_PDB_2019 0x142a0db00: fCombatSearchLocationFindPartnerDistance. One definition, two functions: its dynamic initializer 0x142a0db00 and its atexit
 // destructor 0x142b8e2d0.
 SettingT<GameSettingCollection> fCombatSearchLocationFindPartnerDistance("fCombatSearchLocationFindPartnerDistance", 384.0f);
 
-// @f4 0x142a0db70
+// @f4 0x142a0db70  shared/formulas/CombatAIFormulas_Settings.cpp:1462
 // src: PC_PDB_2019 0x142a0db70: fCombatSearchLocationImportantScore. One definition, two functions: its dynamic initializer 0x142a0db70 and its atexit
 // destructor 0x142b8e310.
 SettingT<GameSettingCollection> fCombatSearchLocationImportantScore("fCombatSearchLocationImportantScore", 30.0f);
 
-// @f4 0x142a0dbe0
+// @f4 0x142a0dbe0  shared/formulas/CombatAIFormulas_Settings.cpp:1441
 // src: PC_PDB_2019 0x142a0dbe0: fCombatSearchLocationInitialCheckTime. One definition, two functions: its dynamic initializer 0x142a0dbe0 and its atexit
 // destructor 0x142b8e350.
 SettingT<GameSettingCollection> fCombatSearchLocationInitialCheckTime("fCombatSearchLocationInitialCheckTime", 2.0f);
 
-// @f4 0x142a0dcc0
+// @f4 0x142a0dcc0  shared/formulas/CombatAIFormulas_Settings.cpp:1437
 // src: PC_PDB_2019 0x142a0dcc0: fCombatSearchLocationLOSDistance. One definition, two functions: its dynamic initializer 0x142a0dcc0 and its atexit
 // destructor 0x142b8e3d0.
 SettingT<GameSettingCollection> fCombatSearchLocationLOSDistance("fCombatSearchLocationLOSDistance", 768.0f);
 
-// @f4 0x142a0de10
+// @f4 0x142a0de10  shared/formulas/CombatAIFormulas_Settings.cpp:1444
 // src: PC_PDB_2019 0x142a0de10: fCombatSearchLocationRadiusStandard. One definition, two functions: its dynamic initializer 0x142a0de10 and its atexit
 // destructor 0x142b8e490.
 SettingT<GameSettingCollection> fCombatSearchLocationRadiusStandard("fCombatSearchLocationRadiusStandard", 64.0f);
 
-// @f4 0x142a0e040
+// @f4 0x142a0e040  shared/formulas/CombatAIFormulas_Settings.cpp:1463
 // src: PC_PDB_2019 0x142a0e040: fCombatSearchLocationStandardScore. One definition, two functions: its dynamic initializer 0x142a0e040 and its atexit
 // destructor 0x142b8e5d0.
 SettingT<GameSettingCollection> fCombatSearchLocationStandardScore("fCombatSearchLocationStandardScore", 0.0f);
 
-// @f4 0x142a0e200
+// @f4 0x142a0e200  shared/formulas/CombatAIFormulas_Settings.cpp:1408
 // src: PC_PDB_2019 0x142a0e200: fCombatSearchSightRadius. One definition, two functions: its dynamic initializer 0x142a0e200 and its atexit
 // destructor 0x142b8e6d0.
 SettingT<GameSettingCollection> fCombatSearchSightRadius("fCombatSearchSightRadius", 1536.0f);
 
-// @f4 0x142a0e270
+// @f4 0x142a0e270  shared/formulas/CombatAIFormulas_Settings.cpp:1476
 // src: PC_PDB_2019 0x142a0e270: fCombatSearchStartAttackLocationTimeLimit. One definition, two functions: its dynamic initializer 0x142a0e270 and its atexit
 // destructor 0x142b8e710.
 SettingT<GameSettingCollection> fCombatSearchStartAttackLocationTimeLimit("fCombatSearchStartAttackLocationTimeLimit", 10.0f);
 
-// @f4 0x142a0e2e0
+// @f4 0x142a0e2e0  shared/formulas/CombatAIFormulas_Settings.cpp:1478
 // src: PC_PDB_2019 0x142a0e2e0: fCombatSearchStartDetectionEventTimeLimit. One definition, two functions: its dynamic initializer 0x142a0e2e0 and its atexit
 // destructor 0x142b8e750.
 SettingT<GameSettingCollection> fCombatSearchStartDetectionEventTimeLimit("fCombatSearchStartDetectionEventTimeLimit", 5.0f);
 
-// @f4 0x142a0f3f0
+// @f4 0x142a0f3f0  shared/formulas/CombatAIFormulas_Settings.cpp:1352
 // src: PC_PDB_2019 0x142a0f3f0: fCombatStealthPointMax. One definition, two functions: its dynamic initializer 0x142a0f3f0 and its atexit
 // destructor 0x142b8f110.
 SettingT<GameSettingCollection> fCombatStealthPointMax("fCombatStealthPointMax", 100.0f);
 
-// @f4 0x142a0f770
+// @f4 0x142a0f770  shared/formulas/CombatAIFormulas_Settings.cpp:1371
 // src: PC_PDB_2019 0x142a0f770: fCombatStealthPointRegenMin. One definition, two functions: its dynamic initializer 0x142a0f770 and its atexit
 // destructor 0x142b8f310.
 SettingT<GameSettingCollection> fCombatStealthPointRegenMin("fCombatStealthPointRegenMin", 1.0f);
 
-// @f4 0x142a0fa80
+// @f4 0x142a0fa80  shared/formulas/CombatAIFormulas_Settings.cpp:436
 // src: PC_PDB_2019 0x142a0fa80: fCombatStrafeCrouchChance. One definition, two functions: its dynamic initializer 0x142a0fa80 and its atexit
 // destructor 0x142b8f4d0.
 SettingT<GameSettingCollection> fCombatStrafeCrouchChance("fCombatStrafeCrouchChance", 0.75f);
 
-// @f4 0x142a0fb60
+// @f4 0x142a0fb60  shared/formulas/CombatAIFormulas_Settings.cpp:440
 // src: PC_PDB_2019 0x142a0fb60: fCombatStrafeDelayTimeMax. One definition, two functions: its dynamic initializer 0x142a0fb60 and its atexit
 // destructor 0x142b8f550.
 SettingT<GameSettingCollection> fCombatStrafeDelayTimeMax("fCombatStrafeDelayTimeMax", 5.0f);
 
-// @f4 0x142a0fd20
+// @f4 0x142a0fd20  shared/formulas/CombatAIFormulas_Settings.cpp:430
 // src: PC_PDB_2019 0x142a0fd20: fCombatStrafeMaxAngle. One definition, two functions: its dynamic initializer 0x142a0fd20 and its atexit
 // destructor 0x142b8f650.
 SettingT<GameSettingCollection> fCombatStrafeMaxAngle("fCombatStrafeMaxAngle", 45.0f);
 
-// @f4 0x142a0fe00
+// @f4 0x142a0fe00  shared/formulas/CombatAIFormulas_Settings.cpp:431
 // src: PC_PDB_2019 0x142a0fe00: fCombatStrafeOffsetMult. One definition, two functions: its dynamic initializer 0x142a0fe00 and its atexit
 // destructor 0x142b8f6d0.
 SettingT<GameSettingCollection> fCombatStrafeOffsetMult("fCombatStrafeOffsetMult", 0.25f);
 
-// @f4 0x142a0fe70
+// @f4 0x142a0fe70  shared/formulas/CombatAIFormulas_Settings.cpp:441
 // src: PC_PDB_2019 0x142a0fe70: fCombatStrafeShuffleChance. One definition, two functions: its dynamic initializer 0x142a0fe70 and its atexit
 // destructor 0x142b8f710.
 SettingT<GameSettingCollection> fCombatStrafeShuffleChance("fCombatStrafeShuffleChance", 1.0f);
 
-// @f4 0x142a0fee0
+// @f4 0x142a0fee0  shared/formulas/CombatAIFormulas_Settings.cpp:443
 // src: PC_PDB_2019 0x142a0fee0: fCombatStrafeShuffleDistanceMult. One definition, two functions: its dynamic initializer 0x142a0fee0 and its atexit
 // destructor 0x142b8f750.
 SettingT<GameSettingCollection> fCombatStrafeShuffleDistanceMult("fCombatStrafeShuffleDistanceMult", 0.67f);
 
-// @f4 0x142a0ff50
+// @f4 0x142a0ff50  shared/formulas/CombatAIFormulas_Settings.cpp:442
 // src: PC_PDB_2019 0x142a0ff50: fCombatStrafeShuffleDistanceOffset. One definition, two functions: its dynamic initializer 0x142a0ff50 and its atexit
 // destructor 0x142b8f790.
 SettingT<GameSettingCollection> fCombatStrafeShuffleDistanceOffset("fCombatStrafeShuffleDistanceOffset", 192.0f);
 
-// @f4 0x142a0ffc0
+// @f4 0x142a0ffc0  shared/formulas/CombatAIFormulas_Settings.cpp:1757
 // src: PC_PDB_2019 0x142a0ffc0: fCombatSuppressiveFireAdvanceDistance. One definition, two functions: its dynamic initializer 0x142a0ffc0 and its atexit
 // destructor 0x142b8f7d0.
 SettingT<GameSettingCollection> fCombatSuppressiveFireAdvanceDistance("fCombatSuppressiveFireAdvanceDistance", 128.0f);
 
-// @f4 0x142a100a0
+// @f4 0x142a100a0  shared/formulas/CombatAIFormulas_Settings.cpp:1755
 // src: PC_PDB_2019 0x142a100a0: fCombatSuppressiveFireOrderChance. One definition, two functions: its dynamic initializer 0x142a100a0 and its atexit
 // destructor 0x142b8f850.
 SettingT<GameSettingCollection> fCombatSuppressiveFireOrderChance("fCombatSuppressiveFireOrderChance", 0.5f);
 
-// @f4 0x142a10110
+// @f4 0x142a10110  shared/formulas/CombatAIFormulas_Settings.cpp:1756
 // src: PC_PDB_2019 0x142a10110: fCombatSuppressiveFireOrderChanceFallback. One definition, two functions: its dynamic initializer 0x142a10110 and its atexit
 // destructor 0x142b8f890.
 SettingT<GameSettingCollection> fCombatSuppressiveFireOrderChanceFallback("fCombatSuppressiveFireOrderChanceFallback", 1.0f);
 
-// @f4 0x142a10180
+// @f4 0x142a10180  shared/formulas/CombatAIFormulas_Settings.cpp:1754
 // src: PC_PDB_2019 0x142a10180: fCombatSuppressiveFirePathingWaitTime. One definition, two functions: its dynamic initializer 0x142a10180 and its atexit
 // destructor 0x142b8f8d0.
 SettingT<GameSettingCollection> fCombatSuppressiveFirePathingWaitTime("fCombatSuppressiveFirePathingWaitTime", 0.5f);
 
-// @f4 0x142a101f0
+// @f4 0x142a101f0  shared/formulas/CombatAIFormulas_Settings.cpp:1750
 // src: PC_PDB_2019 0x142a101f0: fCombatSuppressiveFireReloadCheckCoverTime. One definition, two functions: its dynamic initializer 0x142a101f0 and its atexit
 // destructor 0x142b8f910.
 SettingT<GameSettingCollection> fCombatSuppressiveFireReloadCheckCoverTime("fCombatSuppressiveFireReloadCheckCoverTime", 1.0f);
 
-// @f4 0x142a10260
+// @f4 0x142a10260  shared/formulas/CombatAIFormulas_Settings.cpp:1749
 // src: PC_PDB_2019 0x142a10260: fCombatSuppressiveFireReloadCheckTime. One definition, two functions: its dynamic initializer 0x142a10260 and its atexit
 // destructor 0x142b8f950.
 SettingT<GameSettingCollection> fCombatSuppressiveFireReloadCheckTime("fCombatSuppressiveFireReloadCheckTime", 1.5f);
 
-// @f4 0x142a10420
+// @f4 0x142a10420  shared/formulas/CombatAIFormulas_Settings.cpp:1748
 // src: PC_PDB_2019 0x142a10420: fCombatSuppressiveFireScoreAngleMax. One definition, two functions: its dynamic initializer 0x142a10420 and its atexit
 // destructor 0x142b8fa50.
 SettingT<GameSettingCollection> fCombatSuppressiveFireScoreAngleMax("fCombatSuppressiveFireScoreAngleMax", 4.0f);
 
-// @f4 0x142a10730
+// @f4 0x142a10730  shared/formulas/CombatAIFormulas_Settings.cpp:46
 // src: PC_PDB_2019 0x142a10730: fCombatTargetEngagedLastSeenDistance. One definition, two functions: its dynamic initializer 0x142a10730 and its atexit
 // destructor 0x142b8fc10.
 SettingT<GameSettingCollection> fCombatTargetEngagedLastSeenDistance("fCombatTargetEngagedLastSeenDistance", 128.0f);
 
-// @f4 0x142a10810
+// @f4 0x142a10810  shared/formulas/CombatAIFormulas_Settings.cpp:44
 // src: PC_PDB_2019 0x142a10810: fCombatTargetEngagedLastSeenTimeMin. One definition, two functions: its dynamic initializer 0x142a10810 and its atexit
 // destructor 0x142b8fc90.
 SettingT<GameSettingCollection> fCombatTargetEngagedLastSeenTimeMin("fCombatTargetEngagedLastSeenTimeMin", 3.0f);
 
-// @f4 0x142a10880
+// @f4 0x142a10880  shared/formulas/CombatAIFormulas_Settings.cpp:675
 // src: PC_PDB_2019 0x142a10880: fCombatTargetLocationAvoidNodeRadiusOffset. One definition, two functions: its dynamic initializer 0x142a10880 and its atexit
 // destructor 0x142b8fcd0.
 SettingT<GameSettingCollection> fCombatTargetLocationAvoidNodeRadiusOffset("fCombatTargetLocationAvoidNodeRadiusOffset", -16.0f);
 
-// @f4 0x142a10960
+// @f4 0x142a10960  shared/formulas/CombatAIFormulas_Settings.cpp:676
 // src: PC_PDB_2019 0x142a10960: fCombatTargetLocationGoalDistanceOffsetAngle. One definition, two functions: its dynamic initializer 0x142a10960 and its atexit
 // destructor 0x142b8fd50.
 SettingT<GameSettingCollection> fCombatTargetLocationGoalDistanceOffsetAngle("fCombatTargetLocationGoalDistanceOffsetAngle", 120.0f);
 
-// @f4 0x142a109d0
+// @f4 0x142a109d0  shared/formulas/CombatAIFormulas_Settings.cpp:673
 // src: PC_PDB_2019 0x142a109d0: fCombatTargetLocationMaxDistance. One definition, two functions: its dynamic initializer 0x142a109d0 and its atexit
 // destructor 0x142b8fd90.
 SettingT<GameSettingCollection> fCombatTargetLocationMaxDistance("fCombatTargetLocationMaxDistance", 2048.0f);
 
-// @f4 0x142a10a40
+// @f4 0x142a10a40  shared/formulas/CombatAIFormulas_Settings.cpp:671
 // src: PC_PDB_2019 0x142a10a40: fCombatTargetLocationMinDistanceMult. One definition, two functions: its dynamic initializer 0x142a10a40 and its atexit
 // destructor 0x142b8fdd0.
 SettingT<GameSettingCollection> fCombatTargetLocationMinDistanceMult("fCombatTargetLocationMinDistanceMult", 0.67f);
 
-// @f4 0x142a10ab0
+// @f4 0x142a10ab0  shared/formulas/CombatAIFormulas_Settings.cpp:666
 // src: PC_PDB_2019 0x142a10ab0: fCombatTargetLocationRadiusSizeMult. One definition, two functions: its dynamic initializer 0x142a10ab0 and its atexit
 // destructor 0x142b8fe10.
 SettingT<GameSettingCollection> fCombatTargetLocationRadiusSizeMult("fCombatTargetLocationRadiusSizeMult", 1.25f);
 
-// @f4 0x142a10b20
+// @f4 0x142a10b20  shared/formulas/CombatAIFormulas_Settings.cpp:672
 // src: PC_PDB_2019 0x142a10b20: fCombatTargetLocationRepositionAngleMult. One definition, two functions: its dynamic initializer 0x142a10b20 and its atexit
 // destructor 0x142b8fe50.
 SettingT<GameSettingCollection> fCombatTargetLocationRepositionAngleMult("fCombatTargetLocationRepositionAngleMult", 0.67f);
 
-// @f4 0x142a10b90
+// @f4 0x142a10b90  shared/formulas/CombatAIFormulas_Settings.cpp:669
 // src: PC_PDB_2019 0x142a10b90: fCombatTargetLocationWidthMax. One definition, two functions: its dynamic initializer 0x142a10b90 and its atexit
 // destructor 0x142b8fe90.
 SettingT<GameSettingCollection> fCombatTargetLocationWidthMax("fCombatTargetLocationWidthMax", 180.0f);
 
-// @f4 0x142a10c00
+// @f4 0x142a10c00  shared/formulas/CombatAIFormulas_Settings.cpp:668
 // src: PC_PDB_2019 0x142a10c00: fCombatTargetLocationWidthMin. One definition, two functions: its dynamic initializer 0x142a10c00 and its atexit
 // destructor 0x142b8fed0.
 SettingT<GameSettingCollection> fCombatTargetLocationWidthMin("fCombatTargetLocationWidthMin", 10.0f);
 
-// @f4 0x142a10c70
+// @f4 0x142a10c70  shared/formulas/CombatAIFormulas_Settings.cpp:667
 // src: PC_PDB_2019 0x142a10c70: fCombatTargetLocationWidthSizeMult. One definition, two functions: its dynamic initializer 0x142a10c70 and its atexit
 // destructor 0x142b8ff10.
 SettingT<GameSettingCollection> fCombatTargetLocationWidthSizeMult("fCombatTargetLocationWidthSizeMult", 2.0f);
 
-// @f4 0x142a10dc0
+// @f4 0x142a10dc0  shared/formulas/CombatAIFormulas_Settings.cpp:1731
 // src: PC_PDB_2019 0x142a10dc0: fCombatTargetSelectorAimConeOffset. One definition, two functions: its dynamic initializer 0x142a10dc0 and its atexit
 // destructor 0x142b8ffd0.
 SettingT<GameSettingCollection> fCombatTargetSelectorAimConeOffset("fCombatTargetSelectorAimConeOffset", 15.0f);
 
-// @f4 0x142a10e30
+// @f4 0x142a10e30  shared/formulas/CombatAIFormulas_Settings.cpp:1686
 // src: PC_PDB_2019 0x142a10e30: fCombatTargetSelectorDetectionTimeLimit. One definition, two functions: its dynamic initializer 0x142a10e30 and its atexit
 // destructor 0x142b90010.
 SettingT<GameSettingCollection> fCombatTargetSelectorDetectionTimeLimit("fCombatTargetSelectorDetectionTimeLimit", 2.0f);
 
-// @f4 0x142a11450
+// @f4 0x142a11450  shared/formulas/CombatAIFormulas_Settings.cpp:1698
 // src: PC_PDB_2019 0x142a11450: fCombatTargetSelectorScoreDistanceMax. One definition, two functions: its dynamic initializer 0x142a11450 and its atexit
 // destructor 0x142b90390.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreDistanceMax("fCombatTargetSelectorScoreDistanceMax", 1000.0f);
 
-// @f4 0x142a114c0
+// @f4 0x142a114c0  shared/formulas/CombatAIFormulas_Settings.cpp:1697
 // src: PC_PDB_2019 0x142a114c0: fCombatTargetSelectorScoreDistanceMin. One definition, two functions: its dynamic initializer 0x142a114c0 and its atexit
 // destructor 0x142b903d0.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreDistanceMin("fCombatTargetSelectorScoreDistanceMin", 1250.0f);
 
-// @f4 0x142a11530
+// @f4 0x142a11530  shared/formulas/CombatAIFormulas_Settings.cpp:1729
 // src: PC_PDB_2019 0x142a11530: fCombatTargetSelectorScoreFocusTarget. One definition, two functions: its dynamic initializer 0x142a11530 and its atexit
 // destructor 0x142b90410.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreFocusTarget("fCombatTargetSelectorScoreFocusTarget", -500.0f);
 
-// @f4 0x142a115a0
+// @f4 0x142a115a0  shared/formulas/CombatAIFormulas_Settings.cpp:1737
 // src: PC_PDB_2019 0x142a115a0: fCombatTargetSelectorScoreLastKnownTime. One definition, two functions: its dynamic initializer 0x142a115a0 and its atexit
 // destructor 0x142b90450.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreLastKnownTime("fCombatTargetSelectorScoreLastKnownTime", -1.0f);
 
-// @f4 0x142a11610
+// @f4 0x142a11610  shared/formulas/CombatAIFormulas_Settings.cpp:1738
 // src: PC_PDB_2019 0x142a11610: fCombatTargetSelectorScorePreferredTarget. One definition, two functions: its dynamic initializer 0x142a11610 and its atexit
 // destructor 0x142b90490.
 SettingT<GameSettingCollection> fCombatTargetSelectorScorePreferredTarget("fCombatTargetSelectorScorePreferredTarget", 10000.0f);
 
-// @f4 0x142a11680
+// @f4 0x142a11680  shared/formulas/CombatAIFormulas_Settings.cpp:1708
 // src: PC_PDB_2019 0x142a11680: fCombatTargetSelectorScoreTargetBehind. One definition, two functions: its dynamic initializer 0x142a11680 and its atexit
 // destructor 0x142b904d0.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetBehind("fCombatTargetSelectorScoreTargetBehind ", 100.0f);
 
-// @f4 0x142a11760
+// @f4 0x142a11760  shared/formulas/CombatAIFormulas_Settings.cpp:1703
 // src: PC_PDB_2019 0x142a11760: fCombatTargetSelectorScoreTargetDirection. One definition, two functions: its dynamic initializer 0x142a11760 and its atexit
 // destructor 0x142b90550.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetDirection("fCombatTargetSelectorScoreTargetDirection", 100.0f);
 
-// @f4 0x142a11840
+// @f4 0x142a11840  shared/formulas/CombatAIFormulas_Settings.cpp:1701
 // src: PC_PDB_2019 0x142a11840: fCombatTargetSelectorScoreTargetEngaged. One definition, two functions: its dynamic initializer 0x142a11840 and its atexit
 // destructor 0x142b905d0.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetEngaged("fCombatTargetSelectorScoreTargetEngaged", 100.0f);
 
-// @f4 0x142a118b0
+// @f4 0x142a118b0  shared/formulas/CombatAIFormulas_Settings.cpp:1734
 // src: PC_PDB_2019 0x142a118b0: fCombatTargetSelectorScoreTargetFleeing. One definition, two functions: its dynamic initializer 0x142a118b0 and its atexit
 // destructor 0x142b90610.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetFleeing("fCombatTargetSelectorScoreTargetFleeing", -500.0f);
 
-// @f4 0x142a11920
+// @f4 0x142a11920  shared/formulas/CombatAIFormulas_Settings.cpp:1735
 // src: PC_PDB_2019 0x142a11920: fCombatTargetSelectorScoreTargetMountedMelee. One definition, two functions: its dynamic initializer 0x142a11920 and its atexit
 // destructor 0x142b90650.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetMountedMelee("fCombatTargetSelectorScoreTargetMountedMelee", -1000.0f);
 
-// @f4 0x142a11990
+// @f4 0x142a11990  shared/formulas/CombatAIFormulas_Settings.cpp:1705
 // src: PC_PDB_2019 0x142a11990: fCombatTargetSelectorScoreTargetSharedBonus. One definition, two functions: its dynamic initializer 0x142a11990 and its atexit
 // destructor 0x142b90690.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetSharedBonus("fCombatTargetSelectorScoreTargetSharedBonus", 50.0f);
 
-// @f4 0x142a11a00
+// @f4 0x142a11a00  shared/formulas/CombatAIFormulas_Settings.cpp:1706
 // src: PC_PDB_2019 0x142a11a00: fCombatTargetSelectorScoreTargetSharedPenalty. One definition, two functions: its dynamic initializer 0x142a11a00 and its atexit
 // destructor 0x142b906d0.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetSharedPenalty("fCombatTargetSelectorScoreTargetSharedPenalty", -100.0f);
 
-// @f4 0x142a11a70
+// @f4 0x142a11a70  shared/formulas/CombatAIFormulas_Settings.cpp:1732
 // src: PC_PDB_2019 0x142a11a70: fCombatTargetSelectorScoreTargetSpaceInvalid. One definition, two functions: its dynamic initializer 0x142a11a70 and its atexit
 // destructor 0x142b90710.
 SettingT<GameSettingCollection> fCombatTargetSelectorScoreTargetSpaceInvalid("fCombatTargetSelectorScoreTargetSpaceInvalid", -2500.0f);
 
-// @f4 0x142a12b80
+// @f4 0x142a12b80  shared/formulas/CombatAIFormulas_Settings.cpp:1341
 // src: PC_PDB_2019 0x142a12b80: fCombatThreatExplosionMinimumRadius. One definition, two functions: its dynamic initializer 0x142a12b80 and its atexit
 // destructor 0x142b910d0.
 SettingT<GameSettingCollection> fCombatThreatExplosionMinimumRadius("fCombatThreatExplosionMinimumRadius", 32.0f);
 
-// @f4 0x142a12bf0
+// @f4 0x142a12bf0  shared/formulas/CombatAIFormulas_Settings.cpp:1334
 // src: PC_PDB_2019 0x142a12bf0: fCombatThreatExplosiveObjectThreatTime. One definition, two functions: its dynamic initializer 0x142a12bf0 and its atexit
 // destructor 0x142b91110.
 SettingT<GameSettingCollection> fCombatThreatExplosiveObjectThreatTime("fCombatThreatExplosiveObjectThreatTime", 3.0f);
 
-// @f4 0x142a12c60
+// @f4 0x142a12c60  shared/formulas/CombatAIFormulas_Settings.cpp:1337
 // src: PC_PDB_2019 0x142a12c60: fCombatThreatGrenadeStartTime. One definition, two functions: its dynamic initializer 0x142a12c60 and its atexit
 // destructor 0x142b91150.
 SettingT<GameSettingCollection> fCombatThreatGrenadeStartTime("fCombatThreatGrenadeStartTime", 0.5f);
 
-// @f4 0x142a12cd0
+// @f4 0x142a12cd0  shared/formulas/CombatAIFormulas_Settings.cpp:1345
 // src: PC_PDB_2019 0x142a12cd0: fCombatThreatLOFExpireTime. One definition, two functions: its dynamic initializer 0x142a12cd0 and its atexit
 // destructor 0x142b91190.
 SettingT<GameSettingCollection> fCombatThreatLOFExpireTime("fCombatThreatLOFExpireTime", 0.25f);
 
-// @f4 0x142a12db0
+// @f4 0x142a12db0  shared/formulas/CombatAIFormulas_Settings.cpp:1343
 // src: PC_PDB_2019 0x142a12db0: fCombatThreatLOFSpeedThreshold. One definition, two functions: its dynamic initializer 0x142a12db0 and its atexit
 // destructor 0x142b91210.
 SettingT<GameSettingCollection> fCombatThreatLOFSpeedThreshold("fCombatThreatLOFSpeedThreshold", 2500.0f);
 
-// @f4 0x142a12e20
+// @f4 0x142a12e20  shared/formulas/CombatAIFormulas_Settings.cpp:1346
 // src: PC_PDB_2019 0x142a12e20: fCombatThreatMeleeExpireTime. One definition, two functions: its dynamic initializer 0x142a12e20 and its atexit
 // destructor 0x142b91250.
 SettingT<GameSettingCollection> fCombatThreatMeleeExpireTime("fCombatThreatMeleeExpireTime", 0.5f);
 
-// @f4 0x142a12e90
+// @f4 0x142a12e90  shared/formulas/CombatAIFormulas_Settings.cpp:1338
 // src: PC_PDB_2019 0x142a12e90: fCombatThreatMineEndTime. One definition, two functions: its dynamic initializer 0x142a12e90 and its atexit
 // destructor 0x142b91290.
 SettingT<GameSettingCollection> fCombatThreatMineEndTime("fCombatThreatMineEndTime", 3.0f);
 
-// @f4 0x142a12fe0
+// @f4 0x142a12fe0  shared/formulas/CombatAIFormulas_Settings.cpp:1320
 // src: PC_PDB_2019 0x142a12fe0: fCombatThreatProjectileCacheVelocityTime. One definition, two functions: its dynamic initializer 0x142a12fe0 and its atexit
 // destructor 0x142b91350.
 SettingT<GameSettingCollection> fCombatThreatProjectileCacheVelocityTime("fCombatThreatProjectileCacheVelocityTime", 0.1f);
 
-// @f4 0x142a131a0
+// @f4 0x142a131a0  shared/formulas/CombatAIFormulas_Settings.cpp:1330
 // src: PC_PDB_2019 0x142a131a0: fCombatThreatSetupPathEndTime. One definition, two functions: its dynamic initializer 0x142a131a0 and its atexit
 // destructor 0x142b91450.
 SettingT<GameSettingCollection> fCombatThreatSetupPathEndTime("fCombatThreatSetupPathEndTime", 10.0f);
 
-// @f4 0x142a13360
+// @f4 0x142a13360  shared/formulas/CombatAIFormulas_Settings.cpp:1321
 // src: PC_PDB_2019 0x142a13360: fCombatThreatUpdateTimeMin. One definition, two functions: its dynamic initializer 0x142a13360 and its atexit
 // destructor 0x142b91550.
 SettingT<GameSettingCollection> fCombatThreatUpdateTimeMin("fCombatThreatUpdateTimeMin", 0.125f);
 
-// @f4 0x142a133d0
+// @f4 0x142a133d0  shared/formulas/CombatAIFormulas_Settings.cpp:1318
 // src: PC_PDB_2019 0x142a133d0: fCombatThreatViewCone. One definition, two functions: its dynamic initializer 0x142a133d0 and its atexit
 // destructor 0x142b91590.
 SettingT<GameSettingCollection> fCombatThreatViewCone("fCombatThreatViewCone", 120.0f);
 
-// @f4 0x142a13600
+// @f4 0x142a13600  shared/formulas/CombatAIFormulas_Settings.cpp:1638
 // src: PC_PDB_2019 0x142a13600: fCombatUseTurretTargetAngleThreshold. One definition, two functions: its dynamic initializer 0x142a13600 and its atexit
 // destructor 0x142b916d0.
 SettingT<GameSettingCollection> fCombatUseTurretTargetAngleThreshold("fCombatUseTurretTargetAngleThreshold", 50.0f);
 
-// @f4 0x142a13670
+// @f4 0x142a13670  shared/formulas/CombatAIFormulas_Settings.cpp:1640
 // src: PC_PDB_2019 0x142a13670: fCombatUseTurretUpdateTime. One definition, two functions: its dynamic initializer 0x142a13670 and its atexit
 // destructor 0x142b91710.
 SettingT<GameSettingCollection> fCombatUseTurretUpdateTime("fCombatUseTurretUpdateTime", 0.5f);
 
-// @f4 0x142a13750
+// @f4 0x142a13750  shared/formulas/CombatAIFormulas_Settings.cpp:1149
 // src: PC_PDB_2019 0x142a13750: fCombatViewAngleThresholdMin. One definition, two functions: its dynamic initializer 0x142a13750 and its atexit
 // destructor 0x142b91790.
 SettingT<GameSettingCollection> fCombatViewAngleThresholdMin("fCombatViewAngleThresholdMin", 90.0f);
 
-// @f4 0x142a137c0
+// @f4 0x142a137c0  shared/formulas/CombatAIFormulas_Settings.cpp:1151
 // src: PC_PDB_2019 0x142a137c0: fCombatViewDistanceThreshold. One definition, two functions: its dynamic initializer 0x142a137c0 and its atexit
 // destructor 0x142b917d0.
 SettingT<GameSettingCollection> fCombatViewDistanceThreshold("fCombatViewDistanceThreshold", 384.0f);
 
-// @f4 0x142a13830
+// @f4 0x142a13830  shared/formulas/CombatAIFormulas_Settings.cpp:1153
 // src: PC_PDB_2019 0x142a13830: fCombatViewGlanceTimeMax. One definition, two functions: its dynamic initializer 0x142a13830 and its atexit
 // destructor 0x142b91810.
 SettingT<GameSettingCollection> fCombatViewGlanceTimeMax("fCombatViewGlanceTimeMax", 0.4f);
 
-// @f4 0x142a138a0
+// @f4 0x142a138a0  shared/formulas/CombatAIFormulas_Settings.cpp:1152
 // src: PC_PDB_2019 0x142a138a0: fCombatViewGlanceTimeMin. One definition, two functions: its dynamic initializer 0x142a138a0 and its atexit
 // destructor 0x142b91850.
 SettingT<GameSettingCollection> fCombatViewGlanceTimeMin("fCombatViewGlanceTimeMin", 0.25f);
 
-// @f4 0x142a13980
+// @f4 0x142a13980  shared/formulas/CombatAIFormulas_Settings.cpp:1156
 // src: PC_PDB_2019 0x142a13980: fCombatViewPathDistanceMin. One definition, two functions: its dynamic initializer 0x142a13980 and its atexit
 // destructor 0x142b918d0.
 SettingT<GameSettingCollection> fCombatViewPathDistanceMin("fCombatViewPathDistanceMin", 128.0f);
 
-// @f4 0x142a13a60
+// @f4 0x142a13a60  shared/formulas/CombatAIFormulas_Settings.cpp:1159
 // src: PC_PDB_2019 0x142a13a60: fCombatViewPathUpdateTime. One definition, two functions: its dynamic initializer 0x142a13a60 and its atexit
 // destructor 0x142b91950.
 SettingT<GameSettingCollection> fCombatViewPathUpdateTime("fCombatViewPathUpdateTime", 0.1f);
 
-// @f4 0x142a13ad0
+// @f4 0x142a13ad0  shared/formulas/CombatAIFormulas_Settings.cpp:1155
 // src: PC_PDB_2019 0x142a13ad0: fCombatViewPathWaitTimeMax. One definition, two functions: its dynamic initializer 0x142a13ad0 and its atexit
 // destructor 0x142b91990.
 SettingT<GameSettingCollection> fCombatViewPathWaitTimeMax("fCombatViewPathWaitTimeMax", 5.0f);
 
-// @f4 0x142a13c90
+// @f4 0x142a13c90  shared/formulas/CombatAIFormulas_Settings.cpp:1112
 // src: PC_PDB_2019 0x142a13c90: iCombatAimMaxIterations. One definition, two functions: its dynamic initializer 0x142a13c90 and its atexit
 // destructor 0x142b91a90.
 SettingT<GameSettingCollection> iCombatAimMaxIterations("iCombatAimMaxIterations", 10);
 
-// @f4 0x142a13cf0
+// @f4 0x142a13cf0  shared/formulas/CombatAIFormulas_Settings.cpp:1772
 // src: PC_PDB_2019 0x142a13cf0: iCombatAlternateTargetAttractionMinGroupCount. One definition, two functions: its dynamic initializer 0x142a13cf0 and its atexit
 // destructor 0x142b91ad0.
 SettingT<GameSettingCollection> iCombatAlternateTargetAttractionMinGroupCount("iCombatAlternateTargetAttractionMinGroupCount", 4);
 
-// @f4 0x142a13d50
+// @f4 0x142a13d50  shared/formulas/CombatAIFormulas_Settings.cpp:582
 // src: PC_PDB_2019 0x142a13d50: iCombatChargingAngleOffsetCount. One definition, two functions: its dynamic initializer 0x142a13d50 and its atexit
 // destructor 0x142b91b10.
 SettingT<GameSettingCollection> iCombatChargingAngleOffsetCount("iCombatChargingAngleOffsetCount", 2);
 
-// @f4 0x142a13db0
+// @f4 0x142a13db0  shared/formulas/CombatAIFormulas_Settings.cpp:583
 // src: PC_PDB_2019 0x142a13db0: iCombatChargingAngleOffsetGoalCount. One definition, two functions: its dynamic initializer 0x142a13db0 and its atexit
 // destructor 0x142b91b50.
 SettingT<GameSettingCollection> iCombatChargingAngleOffsetGoalCount("iCombatChargingAngleOffsetGoalCount", 2);
 
-// @f4 0x142a13e10
+// @f4 0x142a13e10  shared/formulas/CombatAIFormulas_Settings.cpp:584
 // src: PC_PDB_2019 0x142a13e10: iCombatChargingDirectionOffsetCount. One definition, two functions: its dynamic initializer 0x142a13e10 and its atexit
 // destructor 0x142b91b90.
 SettingT<GameSettingCollection> iCombatChargingDirectionOffsetCount("iCombatChargingDirectionOffsetCount", 2);
 
-// @f4 0x142a13e70
+// @f4 0x142a13e70  shared/formulas/CombatAIFormulas_Settings.cpp:802
 // src: PC_PDB_2019 0x142a13e70: iCombatCoverBlindFireMinClipCount. One definition, two functions: its dynamic initializer 0x142a13e70 and its atexit
 // destructor 0x142b91bd0.
 SettingT<GameSettingCollection> iCombatCoverBlindFireMinClipCount("iCombatCoverBlindFireMinClipCount", 5);
 
-// @f4 0x142a13ed0
+// @f4 0x142a13ed0  shared/formulas/CombatAIFormulas_Settings.cpp:867
 // src: PC_PDB_2019 0x142a13ed0: iCombatCoverFlankMemberCount. One definition, two functions: its dynamic initializer 0x142a13ed0 and its atexit
 // destructor 0x142b91c10.
 SettingT<GameSettingCollection> iCombatCoverFlankMemberCount("iCombatCoverFlankMemberCount", 2);
 
-// @f4 0x142a13f30
+// @f4 0x142a13f30  shared/formulas/CombatAIFormulas_Settings.cpp:729
 // src: PC_PDB_2019 0x142a13f30: iCombatCoverMantleCollisionQueryCount. One definition, two functions: its dynamic initializer 0x142a13f30 and its atexit
 // destructor 0x142b91c50.
 SettingT<GameSettingCollection> iCombatCoverMantleCollisionQueryCount("iCombatMantleCollisionQueryCount", 6);
 
-// @f4 0x142a13f90
+// @f4 0x142a13f90  shared/formulas/CombatAIFormulas_Settings.cpp:522
 // src: PC_PDB_2019 0x142a13f90: iCombatFlankingAngleOffsetCount. One definition, two functions: its dynamic initializer 0x142a13f90 and its atexit
 // destructor 0x142b91c90.
 SettingT<GameSettingCollection> iCombatFlankingAngleOffsetCount("iCombatFlankingAngleOffsetCount", 2);
 
-// @f4 0x142a13ff0
+// @f4 0x142a13ff0  shared/formulas/CombatAIFormulas_Settings.cpp:523
 // src: PC_PDB_2019 0x142a13ff0: iCombatFlankingAngleOffsetGoalCount. One definition, two functions: its dynamic initializer 0x142a13ff0 and its atexit
 // destructor 0x142b91cd0.
 SettingT<GameSettingCollection> iCombatFlankingAngleOffsetGoalCount("iCombatFlankingAngleOffsetGoalCount", 2);
 
-// @f4 0x142a14050
+// @f4 0x142a14050  shared/formulas/CombatAIFormulas_Settings.cpp:524
 // src: PC_PDB_2019 0x142a14050: iCombatFlankingDirectionOffsetCount. One definition, two functions: its dynamic initializer 0x142a14050 and its atexit
 // destructor 0x142b91d10.
 SettingT<GameSettingCollection> iCombatFlankingDirectionOffsetCount("iCombatFlankingDirectionOffsetCount", 2);
 
-// @f4 0x142a140b0
+// @f4 0x142a140b0  shared/formulas/CombatAIFormulas_Settings.cpp:1553
 // src: PC_PDB_2019 0x142a140b0: iCombatFollowTargetGoalLocationCount. One definition, two functions: its dynamic initializer 0x142a140b0 and its atexit
 // destructor 0x142b91d50.
 SettingT<GameSettingCollection> iCombatFollowTargetGoalLocationCount("iCombatFollowTargetGoalLocationCount", 24);
 
-// @f4 0x142a14110
+// @f4 0x142a14110  shared/formulas/CombatAIFormulas_Settings.cpp:85
 // src: PC_PDB_2019 0x142a14110: iCombatGroupMemberKilledGlanceCount. One definition, two functions: its dynamic initializer 0x142a14110 and its atexit
 // destructor 0x142b91d90.
 SettingT<GameSettingCollection> iCombatGroupMemberKilledGlanceCount("iCombatGroupMemberKilledGlanceCount", 2);
 
-// @f4 0x142a14170
+// @f4 0x142a14170  shared/formulas/CombatAIFormulas_Settings.cpp:977
 // src: PC_PDB_2019 0x142a14170: iCombatHoverLocationCheckCount. One definition, two functions: its dynamic initializer 0x142a14170 and its atexit
 // destructor 0x142b91dd0.
 SettingT<GameSettingCollection> iCombatHoverLocationCheckCount("iCombatHoverLocationCheckCount", 8);
 
-// @f4 0x142a141d0
+// @f4 0x142a141d0  shared/formulas/CombatAIFormulas_Settings.cpp:459
 // src: PC_PDB_2019 0x142a141d0: iCombatMaintainOptimalRangeLocationCount. One definition, two functions: its dynamic initializer 0x142a141d0 and its atexit
 // destructor 0x142b91e10.
 SettingT<GameSettingCollection> iCombatMaintainOptimalRangeLocationCount("iCombatMaintainOptimalRangeLocationCount", 5);
 
-// @f4 0x142a14230
+// @f4 0x142a14230  shared/formulas/CombatAIFormulas_Settings.cpp:38
 // src: PC_PDB_2019 0x142a14230: iCombatOptimalRangeTargetVisibilityGroupCount. One definition, two functions: its dynamic initializer 0x142a14230 and its atexit
 // destructor 0x142b91e50.
 SettingT<GameSettingCollection> iCombatOptimalRangeTargetVisibilityGroupCount("iCombatOptimalRangeTargetVisibilityGroupCount", 2);
 
-// @f4 0x142a14290
+// @f4 0x142a14290  shared/formulas/CombatAIFormulas_Settings.cpp:1521
 // src: PC_PDB_2019 0x142a14290: iCombatPathingSplineSubSegmentCount. One definition, two functions: its dynamic initializer 0x142a14290 and its atexit
 // destructor 0x142b91e90.
 SettingT<GameSettingCollection> iCombatPathingSplineSubSegmentCount("iCombatPathingSplineSubSegmentCount", 10);
 
-// @f4 0x142a142f0
+// @f4 0x142a142f0  shared/formulas/CombatAIFormulas_Settings.cpp:1534
 // src: PC_PDB_2019 0x142a142f0: iCombatPathingStraightPathIntervalMaxCount. One definition, two functions: its dynamic initializer 0x142a142f0 and its atexit
 // destructor 0x142b91ed0.
 SettingT<GameSettingCollection> iCombatPathingStraightPathIntervalMaxCount("iCombatPathingStraightPathIntervalMaxCount", 4);
 
-// @f4 0x142a14350
+// @f4 0x142a14350  shared/formulas/CombatAIFormulas_Settings.cpp:352
 // src: PC_PDB_2019 0x142a14350: iCombatRangedGrenadeThrowAtGroupTargetCountMax. One definition, two functions: its dynamic initializer 0x142a14350 and its atexit
 // destructor 0x142b91f10.
 SettingT<GameSettingCollection> iCombatRangedGrenadeThrowAtGroupTargetCountMax("iCombatRangedGrenadeThrowAtGroupTargetCountMax", 3);
 
-// @f4 0x142a143b0
+// @f4 0x142a143b0  shared/formulas/CombatAIFormulas_Settings.cpp:351
 // src: PC_PDB_2019 0x142a143b0: iCombatRangedGrenadeThrowAtGroupTargetCountMin. One definition, two functions: its dynamic initializer 0x142a143b0 and its atexit
 // destructor 0x142b91f50.
 SettingT<GameSettingCollection> iCombatRangedGrenadeThrowAtGroupTargetCountMin("iCombatRangedGrenadeThrowAtGroupTargetCountMin", 2);
 
-// @f4 0x142a14410
+// @f4 0x142a14410  shared/formulas/CombatAIFormulas_Settings.cpp:146
 // src: PC_PDB_2019 0x142a14410: iCombatRetargetAttackMinimumTargetCount. One definition, two functions: its dynamic initializer 0x142a14410 and its atexit
 // destructor 0x142b91f90.
 SettingT<GameSettingCollection> iCombatRetargetAttackMinimumTargetCount("iCombatRetargetAttackMinimumTargetCount", 2);
 
-// @f4 0x142a14470
+// @f4 0x142a14470  shared/formulas/CombatAIFormulas_Settings.cpp:1489
 // src: PC_PDB_2019 0x142a14470: iCombatSearchDoorFailureMax. One definition, two functions: its dynamic initializer 0x142a14470 and its atexit
 // destructor 0x142b91fd0.
 SettingT<GameSettingCollection> iCombatSearchDoorFailureMax("iCombatSearchDoorFailureMax", 3);
 
-// @f4 0x142a144d0
+// @f4 0x142a144d0  shared/formulas/CombatAIFormulas_Settings.cpp:1356
 // src: PC_PDB_2019 0x142a144d0: iCombatStealthPointDetectionSoundThreshold. One definition, two functions: its dynamic initializer 0x142a144d0 and its atexit
 // destructor 0x142b92010.
 SettingT<GameSettingCollection> iCombatStealthPointDetectionSoundThreshold("iCombatStealthPointDetectionSoundThreshold", 30);
 
-// @f4 0x142a14530
+// @f4 0x142a14530  shared/formulas/CombatAIFormulas_Settings.cpp:1354
 // src: PC_PDB_2019 0x142a14530: iCombatStealthPointDetectionVisualThreshold. One definition, two functions: its dynamic initializer 0x142a14530 and its atexit
 // destructor 0x142b92050.
 SettingT<GameSettingCollection> iCombatStealthPointDetectionVisualThreshold("iCombatStealthPointDetectionVisualThreshold", 25);
 
-// @f4 0x142a14590
+// @f4 0x142a14590  shared/formulas/CombatAIFormulas_Settings.cpp:1355
 // src: PC_PDB_2019 0x142a14590: iCombatStealthPointSneakDetectionSoundThreshold. One definition, two functions: its dynamic initializer 0x142a14590 and its atexit
 // destructor 0x142b92090.
 SettingT<GameSettingCollection> iCombatStealthPointSneakDetectionSoundThreshold("iCombatStealthPointSneakDetectionSoundThreshold", 40);
 
-// @f4 0x142a145f0
+// @f4 0x142a145f0  shared/formulas/CombatAIFormulas_Settings.cpp:1353
 // src: PC_PDB_2019 0x142a145f0: iCombatStealthPointSneakDetectionVisualThreshold. One definition, two functions: its dynamic initializer 0x142a145f0 and its atexit
 // destructor 0x142b920d0.
 SettingT<GameSettingCollection> iCombatStealthPointSneakDetectionVisualThreshold("iCombatStealthPointSneakDetectionVisualThreshold", 70);
 
-// @f4 0x142a14650
+// @f4 0x142a14650  shared/formulas/CombatAIFormulas_Settings.cpp:670
 // src: PC_PDB_2019 0x142a14650: iCombatTargetLocationCount. One definition, two functions: its dynamic initializer 0x142a14650 and its atexit
 // destructor 0x142b92110.
 SettingT<GameSettingCollection> iCombatTargetLocationCount("iCombatTargetLocationCount", 24);
 
-// @f4 0x142a146b0
+// @f4 0x142a146b0  shared/formulas/CombatAIFormulas_Settings.cpp:1726
 // src: PC_PDB_2019 0x142a146b0: iCombatTargetSelectorFocusTargetMinLevel. One definition, two functions: its dynamic initializer 0x142a146b0 and its atexit
 // destructor 0x142b92150.
 SettingT<GameSettingCollection> iCombatTargetSelectorFocusTargetMinLevel("iCombatTargetSelectorFocusTargetMinLevel", 25);
 
-// @f4 0x142a14710
+// @f4 0x142a14710  shared/formulas/CombatAIFormulas_Settings.cpp:1704
 // src: PC_PDB_2019 0x142a14710: iCombatTargetSelectorTargetSharedPenaltyThreshold. One definition, two functions: its dynamic initializer 0x142a14710 and its atexit
 // destructor 0x142b92190.
 SettingT<GameSettingCollection> iCombatTargetSelectorTargetSharedPenaltyThreshold("iCombatTargetSelectorTargetSharedPenaltyThreshold", 2);
 
-// @f4 0x142a14770
+// @f4 0x142a14770  shared/formulas/CombatAIFormulas_Settings.cpp:61
 // src: PC_PDB_2019 0x142a14770: iCombatUnloadedActorLastSeenTimeLimit. One definition, two functions: its dynamic initializer 0x142a14770 and its atexit
 // destructor 0x142b921d0.
 SettingT<GameSettingCollection> iCombatUnloadedActorLastSeenTimeLimit("iCombatUnloadedActorLastSeenTimeLimit", 6);
 
-// @f4 0x142a147d0
+// @f4 0x142a147d0  shared/formulas/CombatAIFormulas_Settings.cpp:603
 // src: PC_PDB_2019 0x142a147d0: uiCombatChargingRepathThresholdFail. One definition, two functions: its dynamic initializer 0x142a147d0 and its atexit
 // destructor 0x142b92210.
 SettingT<GameSettingCollection> uiCombatChargingRepathThresholdFail("uiCombatChargingRepathThresholdFail", 6u);
 
-// @f4 0x142a14830
+// @f4 0x142a14830  shared/formulas/CombatAIFormulas_Settings.cpp:602
 // src: PC_PDB_2019 0x142a14830: uiCombatChargingRepathThresholdGoDirect. One definition, two functions: its dynamic initializer 0x142a14830 and its atexit
 // destructor 0x142b92250.
 SettingT<GameSettingCollection> uiCombatChargingRepathThresholdGoDirect("uiCombatChargingRepathThresholdGoDirect", 3u);

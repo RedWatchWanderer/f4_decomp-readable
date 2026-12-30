@@ -9,7 +9,7 @@
 #include "NiObjectNET.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x1428bcdf0
+// @f4 0x1428bcdf0  bsshader/BSMeshLODTriShape.cpp:34
 namespace ns_BSMeshLODTriShape_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -101,7 +101,7 @@ NiObject* BSMeshLODTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSMeshLODTriShape_CreateClone
 
-// @f4 0x1428bd300
+// @f4 0x1428bd300  bsshader/BSMeshLODTriShape.cpp:212
 namespace ns_BSMeshLODTriShape_OnVisible {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

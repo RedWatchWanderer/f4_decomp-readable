@@ -19,7 +19,7 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140fbf390
+// @f4 0x140fbf390  game/ai/combat/HitData.cpp:171
 namespace ns_HitData_PredictVATSCommandHealthDamage {
 class TESForm;
 class TESObjectWEAP;
@@ -279,7 +279,7 @@ float HitData::PredictVATSCommandHealthDamage(const BSTSmartPointer<VATSCommand,
 }
 }   // namespace ns_HitData_PredictVATSCommandHealthDamage
 
-// @f4 0x140fbf4e0
+// @f4 0x140fbf4e0  game/ai/combat/HitData.cpp:191
 namespace ns_HitData_PredictBaseDamage {
 class TESAmmo;
 class EnchantmentItem;
@@ -492,7 +492,7 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
 }
 }   // namespace ns_HitData_PredictBaseDamage
 
-// @f4 0x140fbf8f0
+// @f4 0x140fbf8f0  game/ai/combat/HitData.cpp:773
 namespace ns_HitData_CalculateStagger {
 enum STAGGER_MAGNITUDE { kNone, kSmall };
 class TESForm {
@@ -617,7 +617,7 @@ STAGGER_MAGNITUDE HitData::CalculateStagger(Actor *apAggressor,
 }
 }   // namespace ns_HitData_CalculateStagger
 
-// @f4 0x140fbff70
+// @f4 0x140fbff70  game/ai/combat/HitData.cpp:673
 namespace ns_HitData_CollectDamage {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -857,7 +857,7 @@ void HitData::CollectDamage(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, f
 }
 }   // namespace ns_HitData_CollectDamage
 
-// @f4 0x140fc1290
+// @f4 0x140fc1290  game/ai/combat/HitData.cpp:1273
 namespace ns_HitData_AdjustAttackDamage {
 class ActorValueInfo;
 class TBO_InstanceData {
@@ -1152,7 +1152,7 @@ void HitData::AdjustAttackDamage() {
 }
 }   // namespace ns_HitData_AdjustAttackDamage
 
-// @f4 0x140fc17e0
+// @f4 0x140fc17e0  game/ai/combat/HitData.cpp:1364
 namespace ns_HitData_DetermineOutcome {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1391,7 +1391,7 @@ void HitData::DetermineOutcome()
 }
 }   // namespace ns_HitData_DetermineOutcome
 
-// @f4 0x140fc2110
+// @f4 0x140fc2110  game/ai/combat/HitData.cpp:681
 namespace ns_HitData_lambda_86cde355_operator_call {
 class ActorValueInfo;
 class BGSDamageType;

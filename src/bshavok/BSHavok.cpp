@@ -19,7 +19,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-// @f4 0x141dbacf0
+// @f4 0x141dbacf0  bshavok/bshavok.cpp:110
 namespace ns_BSHavok_InitSDM {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -54,7 +54,7 @@ void InitializeHavokSystem()
 }
 }   // namespace ns_BSHavok_InitSDM
 
-// @f4 0x141dbad60
+// @f4 0x141dbad60  bshavok/bshavok.cpp:118
 namespace ns_BSHavok_KillSDM {
 struct HavokThreadMemorySink {
     virtual void Destroy(uint32_t flags);
@@ -76,7 +76,7 @@ void BSHavok_KillSDM()
 }
 }   // namespace ns_BSHavok_KillSDM
 
-// @f4 0x141dbb030
+// @f4 0x141dbb030  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSThread_BSHavok {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -91,7 +91,7 @@ uint32_t BSCRC32_CRC_BSThread_BSHavok(uint64_t* aData, uint32_t aInitialValue)
 }
 }   // namespace ns_BSCRC32_CRC_BSThread_BSHavok
 
-// @f4 0x141dbb050
+// @f4 0x141dbb050  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSThread_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -103,7 +103,7 @@ uint32_t BSCRC32_CRC_BSThread_BSIntToType(uint64_t* aData, uint32_t aInitialValu
 }
 }   // namespace ns_BSCRC32_CRC_BSThread_BSIntToType
 
-// @f4 0x141dbb070
+// @f4 0x141dbb070  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSThread {
 class BSThread;
 class bhkThreadMemoryRouter
@@ -246,7 +246,7 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, uns
 template bool RouterKernel::ConditionalRemoveAt<RouterKernel::AlwaysMatchExtractValueFunctor>(RouterEntry*, unsigned int, const BSThread* const&, RouterKernel::AlwaysMatchExtractValueFunctor&);
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSThread
 
-// @f4 0x141dbb190
+// @f4 0x141dbb190  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSThread {
 void BSTSmartPointer_operator_assign_BSHavok(void* dest, void* src);
 
@@ -302,7 +302,7 @@ bool BSTScatterTableKernel_GetAt_BSThread(HashTable* table, HashNode* apTable, u
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSThread
 
-// @f4 0x141dbb230
+// @f4 0x141dbb230  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSThread {
 struct RefCountedBlock;
 void bhkThreadMemoryRouter_dtor(RefCountedBlock*);
@@ -368,7 +368,7 @@ void BSTScatterTableBase_KillTable_BSThread(Table* table, Callback aFunctor, boo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSThread
 
-// @f4 0x141dbb320
+// @f4 0x141dbb320  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiKey, unsigned int auiSeed);
@@ -475,7 +475,7 @@ bool HandleKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BS
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
 
-// @f4 0x141dbb4d0
+// @f4 0x141dbb4d0  bscore/BSTScatterTable.h:1058
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -538,7 +538,7 @@ void BSTScatterTableDefaultKVStorage_dtor_BSThread(RefHolder* holder)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSThread
 
-// @f4 0x141dbb920
+// @f4 0x141dbb920  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BSThread {
 // BSTScatterTableEntry_dtor_BSThread: clears the cached pointer and drops the shared block's reference; the last
 // reference tears down the block and returns the block to the small-block pool.
@@ -580,7 +580,7 @@ void SharedHandle::BSTScatterTableEntry_dtor_BSThread()
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSThread
 
-// @f4 0x141dbb980
+// @f4 0x141dbb980  bscore/BSTScatterTable.h:753
 namespace ns_BSTScatterTableKernel_dtor_BSThread {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_BSThread()
@@ -588,7 +588,7 @@ void BSTScatterTableKernel_dtor_BSThread()
 }
 }   // namespace ns_BSTScatterTableKernel_dtor_BSThread
 
-// @f4 0x141dbb990
+// @f4 0x141dbb990  bscore/bstsingleton.h:179
 extern void* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
 
 void BSTSingletonSDM_HavokThreadMemorySink_BSTSingletonSDMOpStaticBuffer_dtor()
@@ -596,7 +596,7 @@ void BSTSingletonSDM_HavokThreadMemorySink_BSTSingletonSDMOpStaticBuffer_dtor()
     BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink = 0;
 }
 
-// @f4 0x141dbb9a0
+// @f4 0x141dbb9a0  bscore/bstsingleton.h:92
 namespace ns_BSTSingletonSDMBase_dtor_HavokThreadMemorySink {
 extern void* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
 
@@ -606,13 +606,13 @@ void BSTSingletonSDMBase_dtor_HavokThreadMemorySink()
 }
 }   // namespace ns_BSTSingletonSDMBase_dtor_HavokThreadMemorySink
 
-// @f4 0x141dbb9b0
+// @f4 0x141dbb9b0  bscore/bstsingleton.h:210
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_dtor()
 {
 }
 
-// @f4 0x141dbb9c0
+// @f4 0x141dbb9c0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_bhkThreadMemoryRouter {
 struct RefCountedBlock;
 
@@ -679,7 +679,7 @@ void BSTTuple_dtor_bhkThreadMemoryRouter(RefCountedBlock** slot)
 }
 }   // namespace ns_BSTTuple_dtor_bhkThreadMemoryRouter
 
-// @f4 0x141dbbab0
+// @f4 0x141dbbab0  bshavok/bshavok.cpp:91
 namespace ns_HavokThreadMemorySink_dtor {
 extern unsigned char HavokThreadMemorySink_vftable[];  // HavokThreadMemorySink vftable
 extern unsigned char BSTEventSink_BSThreadEvent_ThreadEvent_vftable[];  // BSTEventSink<BSThreadEvent::ThreadEvent> vftable
@@ -773,7 +773,7 @@ void HavokThreadMemorySink_dtor(HavokThreadMemorySink* self)
 }
 }   // namespace ns_HavokThreadMemorySink_dtor
 
-// @f4 0x141dbbbf0
+// @f4 0x141dbbbf0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSHavok {
 struct Counted {
     uint32_t refCount;
@@ -809,7 +809,7 @@ Handle* BSTSmartPointer_operator_assign_BSHavok(Handle* handle, Handle* aRhs)
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSHavok
 
-// @f4 0x141dbbc70
+// @f4 0x141dbbc70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSHavok_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
 
@@ -849,7 +849,7 @@ RefCountedPtr* BSTSmartPointer_operator_assign_BSHavok_2(RefCountedPtr* a_this, 
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSHavok_2
 
-// @f4 0x141dbbce0
+// @f4 0x141dbbce0  bscore/bsttuple.h:46
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the target: the common part with BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8, unless both are
@@ -863,7 +863,7 @@ char* BSTTuple_operator_assign(char* target, const char* source)
     return target;
 }
 
-// @f4 0x141dbbd30
+// @f4 0x141dbbd30  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread {
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
@@ -979,7 +979,7 @@ void* bhkThreadMemoryRouter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_bhkThreadMemoryRouter_scalar_deleting_dtor
 
-// @f4 0x141dbbfa0
+// @f4 0x141dbbfa0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSThread {
 struct Arg1;
 struct Object;
@@ -1020,7 +1020,7 @@ void BSTHashMapBase_GetAt_BSThread(Object* apThis, Arg1* aKey, unsigned __int64 
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSThread
 
-// @f4 0x141dbc050
+// @f4 0x141dbc050  bscore/BSTScatterTable.h:1133
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t BSTScatterTableKernel_GetAt_BSThread(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
@@ -1035,7 +1035,7 @@ uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, ui
     return callResult2;
 }
 
-// @f4 0x141dbc0b0
+// @f4 0x141dbc0b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSThread {
 struct HashEntry
 {
@@ -1063,7 +1063,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSThread
 
-// @f4 0x141dbc100
+// @f4 0x141dbc100  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSThread_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1075,7 +1075,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSThread_Hash(void* unused, const uint
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSThread_Hash
 
-// @f4 0x141dbc170
+// @f4 0x141dbc170  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_HavokThreadMemorySink {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
@@ -1090,7 +1090,7 @@ void BSTSingletonSDM_InitSDM_HavokThreadMemorySink()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HavokThreadMemorySink
 
-// @f4 0x141dbc1a0
+// @f4 0x141dbc1a0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_HavokThreadMemorySink {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_HavokThreadMemorySink_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;
@@ -1105,7 +1105,7 @@ void BSTSingletonSDMBase_InitSDM_HavokThreadMemorySink()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HavokThreadMemorySink
 
-// @f4 0x141dbc1f0
+// @f4 0x141dbc1f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HavokThreadMemorySink {
 class HavokThreadMemorySink {
 public:
@@ -1122,7 +1122,7 @@ void BSTSingletonSDM_KillSDM_HavokThreadMemorySink() {
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HavokThreadMemorySink
 
-// @f4 0x141dbc220
+// @f4 0x141dbc220  bscore/bstsingleton.h:128
 // `anonymous_namespace'::HavokThreadMemorySink: the singleton object (destroyed through its virtual destructor).
 class Anonymous_namespace_HavokThreadMemorySink {
 public:
@@ -1146,13 +1146,13 @@ void Anonymous_namespace_HavokThreadMemorySinkSDMBase::KillSDM()
     }
 }
 
-// @f4 0x141dbc250
+// @f4 0x141dbc250  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSThread()
 {
 }
 
-// @f4 0x141dbc650
+// @f4 0x141dbc650  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSThread {
 struct BSTScatterTableBase_Rehash_BSThread_Bucket {
     void* key;
@@ -1210,7 +1210,7 @@ void BSTScatterTableBase_Rehash_BSThread_Table::BSTScatterTableBase_Rehash_BSThr
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSThread
 
-// @f4 0x141dbc700
+// @f4 0x141dbc700  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release {
 class MemoryManager;
 
@@ -1238,7 +1238,7 @@ void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release
 
-// @f4 0x141dbc750
+// @f4 0x141dbc750  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BSThread {
 struct Sub
 {
@@ -1268,7 +1268,7 @@ void* Owner::BSTHashMapBase_RemoveAt_BSThread(void** aKey, void* value)
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSThread
 
-// @f4 0x141dbc7b0
+// @f4 0x141dbc7b0  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BSThread {
 // src: PDB 1.10.155
 struct AlwaysMatchExtractValueFunctor {
@@ -1285,7 +1285,7 @@ __int64 BSTScatterTableKernel_RemoveAt_BSThread(void* self, void* apTable, unsig
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSThread
 
-// @f4 0x141dbc7e0
+// @f4 0x141dbc7e0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSThread {
 void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 void BSTScatterTableKernel_ConditionalRemoveAt_BSThread(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1309,7 +1309,7 @@ void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t self,uint64_t *aKey,uint6
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSThread
 
-// @f4 0x141dbc840
+// @f4 0x141dbc840  bscore/bsttuple.h:37
 namespace ns_BSTTuple_Set {
 struct Arg1;
 struct Object;
@@ -1336,7 +1336,7 @@ void BSTTuple_Set(Object* apThis, Arg1* aRhs)
 }
 }   // namespace ns_BSTTuple_Set
 
-// @f4 0x141dbc880
+// @f4 0x141dbc880  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2 {
 struct SetEntry
 {
@@ -1406,7 +1406,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2
 
-// @f4 0x141dbca20
+// @f4 0x141dbca20  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2 {
 struct BSThread;
 struct bhkThreadMemoryRouter;
@@ -1492,7 +1492,7 @@ bool BSTScatterTableBase<ScatterTableTraits, 128>::SetAtImpl(const BSThread* con
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2
 
-// @f4 0x141dbcac0
+// @f4 0x141dbcac0  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSThread {
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
@@ -1508,7 +1508,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSThread(char* object, const char*
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSThread
 
-// @f4 0x141dbcaf0
+// @f4 0x141dbcaf0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_BSThread {
 void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
@@ -1524,7 +1524,7 @@ void BSTScatterTableEntry_SetValue_BSThread(char* object, const char* aValue)
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BSThread
 
-// @f4 0x142af85e0
+// @f4 0x142af85e0  bshavok/bshavok.cpp:102
 void atexit_HavokThreadMemorySink_HavokThreadMemoryMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1534,7 +1534,7 @@ void init_HavokThreadMemorySink_HavokThreadMemoryMap()
     atexit_atonexit(atexit_HavokThreadMemorySink_HavokThreadMemoryMap);
 }
 
-// @f4 0x142af85f0
+// @f4 0x142af85f0  bshavok/bshavok.cpp:103
 namespace ns_init_HavokThreadMemorySink_MapLock {
 void atexit_HavokThreadMemorySink_MapLock();
 void atexit_atonexit(void (*cleanup)());
@@ -1546,7 +1546,7 @@ void init_HavokThreadMemorySink_MapLock()
 }
 }   // namespace ns_init_HavokThreadMemorySink_MapLock
 
-// @f4 0x142af8600
+// @f4 0x142af8600  bshavok/bshavok.cpp:24
 namespace ns_init_HavokStackThreadNameSC {
 class BSFixedString;
 
@@ -1563,7 +1563,7 @@ void InitializeBSThreadFixedString()
 }
 }   // namespace ns_init_HavokStackThreadNameSC
 
-// @f4 0x142af8630
+// @f4 0x142af8630  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSHavok {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_BSHavok;
@@ -1575,7 +1575,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSHavok()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSHavok
 
-// @f4 0x142af8650
+// @f4 0x142af8650  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BSHavok;
 extern float vBS2HkScaleSC_BSHavok;
 extern float vBS2HkScaleSC_m128_f32_1_BSHavok;

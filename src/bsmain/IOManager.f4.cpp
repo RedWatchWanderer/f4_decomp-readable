@@ -16,7 +16,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "stddef.h"
 
-// @f4 0x141ca2820
+// @f4 0x141ca2820  bsmain/IOManager.cpp:684
 namespace ns_IOManager_ProcessQueue_RemoveAll {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -126,7 +126,7 @@ void IOManager::ProcessQueue::RemoveAll() {
 }
 }   // namespace ns_IOManager_ProcessQueue_RemoveAll
 
-// @f4 0x141ca3080
+// @f4 0x141ca3080  bsmain/IOManager.cpp:790
 namespace ns_IOManager_Shutdown {
 // src: PC_PDB_2019 0x141ca3080
 
@@ -219,7 +219,7 @@ void IOManager::Shutdown() {
 }
 }   // namespace ns_IOManager_Shutdown
 
-// @f4 0x141ca3420
+// @f4 0x141ca3420  bsmain/IOManager.cpp:1055
 namespace ns_IOManager_CancelTask {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -331,7 +331,7 @@ void IOManager::CancelTask(IOTask *apTask, void *apTaskOwner) {
 }
 }   // namespace ns_IOManager_CancelTask
 
-// @f4 0x141ca35a0
+// @f4 0x141ca35a0  bsmain/IOManager.cpp:1119
 namespace ns_IOManager_TryCancelTask {
 // src: reasoned name (what a waiting task manager asks its listeners to do; 0 = keep waiting)
 enum BSTaskManagerWaitAction
@@ -492,7 +492,7 @@ bool IOManager::TryCancelTask(IOTask* apTask, void* apTaskOwner)
 }
 }   // namespace ns_IOManager_TryCancelTask
 
-// @f4 0x141ca37d0
+// @f4 0x141ca37d0  bsmain/IOManager.cpp:1406
 namespace ns_IOManager_UpdateQueue {
 // src: PC_PDB_2019 0x141ca37d0
 
@@ -778,7 +778,7 @@ bool IOManager::UpdateQueue()
 }
 }   // namespace ns_IOManager_UpdateQueue
 
-// @f4 0x141ca3d20
+// @f4 0x141ca3d20  bsmain/IOManager.cpp:1269
 namespace ns_IOManager_RequeuePrioritiesToNewPriority {
 enum IO_TASK_PRIORITY : int { IO_PRIORITY_DEFAULT = 0 };
 class IOTask {
@@ -919,7 +919,7 @@ void IOManager::RequeuePrioritiesToNewPriority(IO_TASK_PRIORITY aeOldPriority, I
 }
 }   // namespace ns_IOManager_RequeuePrioritiesToNewPriority
 
-// @f4 0x141ca3f10
+// @f4 0x141ca3f10  bsmain/IOManager.cpp:1538
 namespace ns_IOManager_CancelAllTasks {
 enum IO_TASK_PRIORITY
 {
@@ -1123,7 +1123,7 @@ void IOManager::CancelAllTasks()
 }
 }   // namespace ns_IOManager_CancelAllTasks
 
-// @f4 0x141ca4550
+// @f4 0x141ca4550  bsmain/IOManager.cpp:1761
 namespace ns_IOManager_RemoveSystemTask {
 struct IOManager
 {
@@ -1160,7 +1160,7 @@ void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* apTask)
 }
 }   // namespace ns_IOManager_RemoveSystemTask
 
-// @f4 0x141ca4a40
+// @f4 0x141ca4a40  bsmain/IOManager.cpp:1682
 namespace ns_IOManager_OnProcessSystemTasks {
 struct IOSystemTask
 {
@@ -1232,7 +1232,7 @@ void IOManager::OnProcessSystemTasks()
 }
 }   // namespace ns_IOManager_OnProcessSystemTasks
 
-// @f4 0x141ca74a0
+// @f4 0x141ca74a0  bsmain/IOManager.cpp:166
 namespace ns_IOManagerThread_ThreadProc {
 enum BS_TASK_STATE : long { Queued = 1, Running = 3, Canceled = 5 };
 enum IO_TASK_PRIORITY : int { IO_PRIORITY_DEFAULT = 0 };
@@ -1506,28 +1506,28 @@ unsigned IOManagerThread::ThreadProc() {
 }
 }   // namespace ns_IOManagerThread_ThreadProc
 
-// @f4 0x142af4460
+// @f4 0x142af4460  bsmain/IOManager.cpp:723
 namespace ns_init_iPostProcessMilliseconds {
 // src: PC_PDB_2019 0x142af4460: iPostProcessMilliseconds. One definition, two functions: its dynamic initializer 0x142af4460 and its atexit
 // destructor 0x142bfe3e0.
 SettingT<INISettingCollection> iPostProcessMilliseconds("iPostProcessMilliseconds:BackgroundLoad", 5);
 }   // namespace ns_init_iPostProcessMilliseconds
 
-// @f4 0x142af44c0
+// @f4 0x142af44c0  bsmain/IOManager.cpp:725
 namespace ns_init_iPostProcessMillisecondsEditor {
 // src: PC_PDB_2019 0x142af44c0: iPostProcessMillisecondsEditor. One definition, two functions: its dynamic initializer 0x142af44c0 and its atexit
 // destructor 0x142bfe420.
 SettingT<INISettingCollection> iPostProcessMillisecondsEditor("iPostProcessMillisecondsEditor:BackgroundLoad", 50);
 }   // namespace ns_init_iPostProcessMillisecondsEditor
 
-// @f4 0x142af4520
+// @f4 0x142af4520  bsmain/IOManager.cpp:724
 namespace ns_init_iPostProcessMillisecondsLoadingQueuedPriority {
 // src: PC_PDB_2019 0x142af4520: iPostProcessMillisecondsLoadingQueuedPriority. One definition, two functions: its dynamic initializer 0x142af4520 and its atexit
 // destructor 0x142bfe460.
 SettingT<INISettingCollection> iPostProcessMillisecondsLoadingQueuedPriority("iPostProcessMillisecondsLoadingQueuedPriority:BackgroundLoad", 20);
 }   // namespace ns_init_iPostProcessMillisecondsLoadingQueuedPriority
 
-// @f4 0x142af4580
+// @f4 0x142af4580  bsmain/IOManager.cpp:726
 namespace ns_init_iPostProcessTaskWarningMilliseconds {
 // src: PC_PDB_2019 0x142af4580: iPostProcessTaskWarningMilliseconds. One definition, two functions: its dynamic initializer 0x142af4580 and its atexit
 // destructor 0x142bfe4a0.

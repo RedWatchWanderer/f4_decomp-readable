@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "fields/BSTweenerModifier.h"
 
-// @f4 0x141f762e0
+// @f4 0x141f762e0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:34
 namespace ns_BSTweenerModifier_ctor {
 struct BSTweenerModifier;
 
@@ -72,7 +72,7 @@ void* BSTweenerModifier_ctor(BSTweenerModifier* apArg1)
 }
 }   // namespace ns_BSTweenerModifier_ctor
 
-// @f4 0x141f76360
+// @f4 0x141f76360  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:41
 namespace ns_BSTweenerModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f76360
 
@@ -95,7 +95,7 @@ __fastcall BSTweenerModifier::BSTweenerModifier(hkFinishLoadedObjectFlag flag) {
 }
 }   // namespace ns_BSTweenerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f763a0
+// @f4 0x141f763a0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:177
 class BSTweenerModifier;
 
 bool BSTweenerModifier_isValid(const BSTweenerModifier*)
@@ -103,7 +103,7 @@ bool BSTweenerModifier_isValid(const BSTweenerModifier*)
     return true;
 }
 
-// @f4 0x141f763b0
+// @f4 0x141f763b0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:68
 namespace ns_BSTweenerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -123,7 +123,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSTweenerModifier_cloneNode
 
-// @f4 0x141f76400
+// @f4 0x141f76400  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:75
 struct BSTweenerModifier_activate_Inner {
     uint8_t unk00[0x14];
     int16_t offset;
@@ -161,13 +161,13 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
     *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
 }
 
-// @f4 0x141f76450
+// @f4 0x141f76450  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:88
 // Adds the delta to the float stored at offset 0xC0 of the modifier.
 void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
     ((fields::BSTweenerModifier *)self)->m_time = delta + ((fields::BSTweenerModifier *)self)->m_time;
 }
 
-// @f4 0x141f765f0
+// @f4 0x141f765f0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:152
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -205,7 +205,7 @@ void BSTweenerModifier::InterpolateRotation(const hkQuaternionf& q0, const hkQua
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f766f0
+// @f4 0x141f766f0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:61
 namespace ns_BSTweenerModifier_ctor_2 {
 typedef __m128 hkVector4;
 
@@ -265,7 +265,7 @@ BSTweenerModifier::BSTweenerModifier(const BSTweenerModifier& mod)
 }
 }   // namespace ns_BSTweenerModifier_ctor_2
 
-// @f4 0x141f767b0
+// @f4 0x141f767b0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.h:25
 namespace ns_BSTweenerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -293,7 +293,7 @@ void* BSTweenerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSTweenerModifier_operator_new
 
-// @f4 0x141f767e0
+// @f4 0x141f767e0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.h:25
 namespace ns_BSTweenerModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

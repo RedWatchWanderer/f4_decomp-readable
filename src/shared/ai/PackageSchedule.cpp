@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x140728e90
+// @f4 0x140728e90  shared/ai/PackageSchedule.cpp:94
 namespace ns_PackageSchedule_ctor {
 struct PackageSchedule
 {
@@ -25,7 +25,7 @@ PackageSchedule* PackageSchedule_ctor(PackageSchedule* apThis)
 }
 }   // namespace ns_PackageSchedule_ctor
 
-// @f4 0x140728eb0
+// @f4 0x140728eb0  shared/ai/PackageSchedule.cpp:107
 namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA {
 struct PACK_SCHED_DATA;
 struct PackageSchedule;
@@ -64,13 +64,13 @@ PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, P
 }
 }   // namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA
 
-// @f4 0x140728ef0
+// @f4 0x140728ef0  shared/ai/PackageSchedule.cpp:119
 // Does nothing (an empty override or callback).
 void PackageSchedule_dtor()
 {
 }
 
-// @f4 0x140728f00
+// @f4 0x140728f00  shared/ai/PackageSchedule.cpp:201
 extern "C" float real_3c888889;
 
 struct PackageSchedule_GetPackageStartTime_Struct {
@@ -86,7 +86,7 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
     return a + b;
 }
 
-// @f4 0x140728f30
+// @f4 0x140728f30  shared/ai/PackageSchedule.cpp:126
 void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
 {
     if (!(apCopy == 0)) {
@@ -105,7 +105,7 @@ void PackageSchedule_Copy(uint64_t self, uint64_t apCopy)
     }
 }
 
-// @f4 0x140728f70
+// @f4 0x140728f70  shared/ai/PackageSchedule.cpp:143
 struct Entry
 {
     uint8_t unknown000;
@@ -134,7 +134,7 @@ uint8_t PackageSchedule_Compare(Entry* first, Entry* second)
     return first->unknown008 != second->unknown008;
 }
 
-// @f4 0x140728fc0
+// @f4 0x140728fc0  shared/ai/PackageSchedule.cpp:181
 extern unsigned char str_Any[];
 extern unsigned char DayOfWeekNames[];
 
@@ -148,7 +148,7 @@ uint64_t PackageSchedule_GetDayOfWeekName(uint64_t self)
     return reinterpret_cast<uintptr_t>(str_Any);
 }
 
-// @f4 0x140728ff0
+// @f4 0x140728ff0  shared/ai/PackageSchedule.cpp:192
 extern unsigned char str_Any[];
 extern unsigned char MonthNames[];
 
@@ -162,7 +162,7 @@ uint64_t PackageSchedule_GetMonthName(uint64_t self)
     return reinterpret_cast<uintptr_t>(str_Any);
 }
 
-// @f4 0x140729020
+// @f4 0x140729020  shared/ai/PackageSchedule.h:134
 struct UnkObject {
     uint32_t unk00;
     uint8_t unk04;
@@ -172,7 +172,7 @@ unsigned int PackageSchedule_QStartMins(UnkObject* self) {
     return self->unk04;
 }
 
-// @f4 0x140729030
+// @f4 0x140729030  shared/ai/PackageSchedule.h:146
 // Stores a 32-bit value at offset 8 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetDuration(int* object, int value)
@@ -180,7 +180,7 @@ void PackageSchedule_SetDuration(int* object, int value)
     object[2] = value;
 }
 
-// @f4 0x140729040
+// @f4 0x140729040  shared/ai/PackageSchedule.h:123
 // Stores a byte at offset 2 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartDate(unsigned char* object, unsigned char value)
@@ -188,7 +188,7 @@ void PackageSchedule_SetStartDate(unsigned char* object, unsigned char value)
     object[2] = value;
 }
 
-// @f4 0x140729050
+// @f4 0x140729050  shared/ai/PackageSchedule.h:116
 // Stores a byte at offset 1 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartDayOfWeek(unsigned char* object, unsigned char value)
@@ -196,7 +196,7 @@ void PackageSchedule_SetStartDayOfWeek(unsigned char* object, unsigned char valu
     object[1] = value;
 }
 
-// @f4 0x140729060
+// @f4 0x140729060  shared/ai/PackageSchedule.h:130
 // Stores a byte at offset 3 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartHour(unsigned char* object, unsigned char value)
@@ -204,7 +204,7 @@ void PackageSchedule_SetStartHour(unsigned char* object, unsigned char value)
     object[3] = value;
 }
 
-// @f4 0x140729070
+// @f4 0x140729070  shared/ai/PackageSchedule.h:137
 // Stores a byte at offset 4 of the object.
 // src: reasoned name from the stored field offset
 void PackageSchedule_SetStartMins(unsigned char* object, unsigned char value)
@@ -212,7 +212,7 @@ void PackageSchedule_SetStartMins(unsigned char* object, unsigned char value)
     object[4] = value;
 }
 
-// @f4 0x140729080
+// @f4 0x140729080  shared/ai/PackageSchedule.h:109
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     bool flag;

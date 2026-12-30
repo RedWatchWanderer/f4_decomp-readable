@@ -36,7 +36,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSMagicShaderParticles.h"
 
-// @f4 0x1400b72e0
+// @f4 0x1400b72e0  shared/extradata/ExtraDataObjects.cpp:203
 namespace ns_ExtraDismemberedLimbs_ctor {
 // One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSExtraData {
@@ -81,7 +81,7 @@ ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), pr
 }
 }   // namespace ns_ExtraDismemberedLimbs_ctor
 
-// @f4 0x1400b7350
+// @f4 0x1400b7350  shared/extradata/ExtraDataObjects.cpp:207
 namespace ns_ExtraDismemberedLimbs_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -172,7 +172,7 @@ ExtraDismemberedLimbs::~ExtraDismemberedLimbs()
 }
 }   // namespace ns_ExtraDismemberedLimbs_dtor
 
-// @f4 0x1400b7490
+// @f4 0x1400b7490  shared/extradata/ExtraDataObjects.cpp:215
 namespace ns_ExtraDismemberedLimbs_Dismember {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -330,7 +330,7 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
 }
 }   // namespace ns_ExtraDismemberedLimbs_Dismember
 
-// @f4 0x1400b9110
+// @f4 0x1400b9110  shared/extradata/ExtraDataObjects.cpp:1463
 namespace ns_ExtraUsedMarkers_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -343,7 +343,7 @@ struct ExtraUsedMarkers : BSExtraData { Arr arr; ExtraUsedMarkers(); virtual ~Ex
 ExtraUsedMarkers::ExtraUsedMarkers() : BSExtraData(0x12) {}
 }   // namespace ns_ExtraUsedMarkers_ctor
 
-// @f4 0x1400b93b0
+// @f4 0x1400b93b0  shared/extradata/ExtraDataObjects.cpp:1546
 namespace ns_ExtraReservedMarkers_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -356,7 +356,7 @@ struct ExtraReservedMarkers : BSExtraData { Arr arr; ExtraReservedMarkers(); vir
 ExtraReservedMarkers::ExtraReservedMarkers() : BSExtraData(0x7e) {}
 }   // namespace ns_ExtraReservedMarkers_ctor
 
-// @f4 0x1400ba550
+// @f4 0x1400ba550  shared/extradata/ExtraDataObjects.cpp:1759
 namespace ns_ExtraLinkedRefChildren_dtor {
 // The block of a BSTSmallArray while its elements are stored in the object itself.
 const uint32_t kBlockIsInline = 0x80000000;
@@ -420,7 +420,7 @@ ExtraLinkedRefChildren::~ExtraLinkedRefChildren()
 }
 }   // namespace ns_ExtraLinkedRefChildren_dtor
 
-// @f4 0x1400ba710
+// @f4 0x1400ba710  shared/extradata/ExtraDataObjects.cpp:7283
 namespace ns_ExtraPowerLinks_LoadGame {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -597,7 +597,7 @@ void ExtraPowerLinks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraPowerLinks_LoadGame
 
-// @f4 0x1400baaf0
+// @f4 0x1400baaf0  shared/extradata/ExtraDataObjects.cpp:2197
 namespace ns_ExtraActivateRef_Copy {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -684,7 +684,7 @@ void ExtraActivateRef::Copy(BSExtraData* apCopy) {
 }
 }   // namespace ns_ExtraActivateRef_Copy
 
-// @f4 0x1400bccb0
+// @f4 0x1400bccb0  shared/extradata/ExtraDataObjects.cpp:2937
 namespace ns_ExtraFriendHits_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -697,7 +697,7 @@ struct ExtraFriendHits : BSExtraData { Arr arr; ExtraFriendHits(); virtual ~Extr
 ExtraFriendHits::ExtraFriendHits() : BSExtraData(0x44) {}
 }   // namespace ns_ExtraFriendHits_ctor
 
-// @f4 0x1400bd490
+// @f4 0x1400bd490  shared/extradata/ExtraDataObjects.cpp:3127
 namespace ns_ExtraFactionChanges_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -738,7 +738,7 @@ ExtraFactionChanges::~ExtraFactionChanges()
 }
 }   // namespace ns_ExtraFactionChanges_dtor
 
-// @f4 0x1400be100
+// @f4 0x1400be100  shared/extradata/ExtraDataObjects.cpp:687
 namespace ns_ExtraGuardedRefData_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -751,7 +751,7 @@ struct ExtraGuardedRefData : BSExtraData { Arr arr; ExtraGuardedRefData(); virtu
 ExtraGuardedRefData::ExtraGuardedRefData() : BSExtraData(0x78) {}
 }   // namespace ns_ExtraGuardedRefData_ctor
 
-// @f4 0x1400bf040
+// @f4 0x1400bf040  shared/extradata/ExtraDataObjects.cpp:3591
 namespace ns_ExtraAliasInstanceArray_ctor {
 class BSExtraData
 {
@@ -786,7 +786,7 @@ public:
 ExtraAliasInstanceArray::ExtraAliasInstanceArray() : BSExtraData(0x88), AliasArrayLock(BSReadWriteLock()) {}
 }   // namespace ns_ExtraAliasInstanceArray_ctor
 
-// @f4 0x1400c0470
+// @f4 0x1400c0470  shared/extradata/ExtraDataObjects.cpp:3966
 namespace ns_ExtraPromotedRef_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -799,7 +799,7 @@ struct ExtraPromotedRef : BSExtraData { Arr arr; ExtraPromotedRef(); virtual ~Ex
 ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(0x8c) {}
 }   // namespace ns_ExtraPromotedRef_ctor
 
-// @f4 0x1400c0cd0
+// @f4 0x1400c0cd0  shared/extradata/ExtraDataObjects.cpp:4699
 namespace ns_ExtraTextDisplayData_SetTextPair {
 class MemoryManager {
 public:
@@ -902,7 +902,7 @@ void ExtraTextDisplayData::SetTextPair(const BSFixedString& arString, TESForm* a
 }
 }   // namespace ns_ExtraTextDisplayData_SetTextPair
 
-// @f4 0x1400c3bc0
+// @f4 0x1400c3bc0  shared/extradata/ExtraDataObjects.cpp:5458
 namespace ns_ExtraCellGrassData_ctor {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -916,7 +916,7 @@ struct ExtraCellGrassData : BSExtraData { Arr arr; void* extra; ExtraCellGrassDa
 ExtraCellGrassData::ExtraCellGrassData() : BSExtraData(0xa7), extra(0) {}
 }   // namespace ns_ExtraCellGrassData_ctor
 
-// @f4 0x1400c58a0
+// @f4 0x1400c58a0  shared/extradata/ExtraDataObjects.cpp:5807
 namespace ns_ExtraKeywords_SaveGame {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1069,7 +1069,7 @@ void ExtraKeywords::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ExtraKeywords_SaveGame
 
-// @f4 0x1400c86e0
+// @f4 0x1400c86e0  shared/extradata/ExtraDataObjects.cpp:7009
 namespace ns_ExtraAnimGraphPreload_LoadAnimGraphs {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1443,7 +1443,7 @@ bool ExtraAnimGraphPreload::LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurn
 }
 }   // namespace ns_ExtraAnimGraphPreload_LoadAnimGraphs
 
-// @f4 0x1400c8a50
+// @f4 0x1400c8a50  shared/extradata/ExtraDataObjects.cpp:7120
 namespace ns_ExtraAnimGraphPreload_ReloadWeaponGraph {
 // Preloaded animation graphs: releases the weapon sub-graphs and requests them again for the actor's current weapons.
 
@@ -1705,7 +1705,7 @@ void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor& arActor)
 }
 }   // namespace ns_ExtraAnimGraphPreload_ReloadWeaponGraph
 
-// @f4 0x1400c9ff0
+// @f4 0x1400c9ff0  shared/extradata/ExtraDataObjects.cpp:6487
 namespace ns_ExtraDataObjects_lambda_41d616da_operator_call {
 class BSFixedString {
 public:

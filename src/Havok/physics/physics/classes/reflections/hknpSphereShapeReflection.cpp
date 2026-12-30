@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9270
+// @f4 0x141de9270  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:56
 extern unsigned char hknpSphereShapeClass[];
 
 void* hknpSphereShape_staticClass()
@@ -14,7 +14,7 @@ void* hknpSphereShape_staticClass()
     return hknpSphereShapeClass;
 }
 
-// @f4 0x141de9280
+// @f4 0x141de9280  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:63
 void hknpSphereShape_ctor(void* object);
 
 void finishLoadedObjecthknpSphereShape(void* object)
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpSphereShape(void* object)
         hknpSphereShape_ctor(object);
 }
 
-// @f4 0x141de92a0
+// @f4 0x141de92a0  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpSphereShape {
 struct hknpSphereShape;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpSphereShape(hknpSphereShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpSphereShape
 
-// @f4 0x141de92b0
+// @f4 0x141de92b0  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:73
 namespace ns_getVtablehknpSphereShape {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -73,7 +73,7 @@ void* getVtablehknpSphereShape()
 }
 }   // namespace ns_getVtablehknpSphereShape
 
-// @f4 0x142b012f0
+// @f4 0x142b012f0  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:53
 extern unsigned char hknpSphereShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
 
@@ -84,7 +84,7 @@ void init_hknpSphereShapeClass()
     hkClass_ctor(hknpSphereShapeClass, "hknpSphereShape", hknpConvexShapeClass, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01350
+// @f4 0x142b01350  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:95
 extern const char* hknpSphereShapeTypeInfo;
 extern const char* hknpSphereShapeTypeInfo_m_scopedName;
 extern void* hknpSphereShapeTypeInfo_m_finishLoadedObjectFunction;

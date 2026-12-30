@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417fe320
+// @f4 0x1417fe320  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:468
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

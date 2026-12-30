@@ -10,7 +10,7 @@
 #include "types/ObjectListItem.h"
 #include "types/IAITarget.h"
 
-// @f4 0x1406ae9e0
+// @f4 0x1406ae9e0  shared/ai/BGSPackageDataObjectList.cpp:83
 namespace ns_ObjectListItem_operator_gt {
 struct TargetStruct
 {
@@ -30,7 +30,7 @@ extern "C" bool ObjectListItem_operator_gt(TargetStruct* self, TargetStruct* arT
 }
 }   // namespace ns_ObjectListItem_operator_gt
 
-// @f4 0x1406aea10
+// @f4 0x1406aea10  shared/ai/BGSPackageDataObjectList.cpp:94
 namespace ns_ObjectListItem_operator_ge {
 struct TargetStruct
 {
@@ -50,7 +50,7 @@ extern "C" bool ObjectListItem_operator_ge(TargetStruct* self, TargetStruct* arT
 }
 }   // namespace ns_ObjectListItem_operator_ge
 
-// @f4 0x1406aee30
+// @f4 0x1406aee30  shared/ai/BGSPackageDataObjectList.cpp:373
 namespace ns_BGSPackageDataObjectList_Compare {
 // One entry of a package data object list.  src: PC_PDB_2019
 
@@ -124,7 +124,7 @@ bool BGSPackageDataObjectList::Compare(IPackageData const* apCompare) const
 }
 }   // namespace ns_BGSPackageDataObjectList_Compare
 
-// @f4 0x1406af4c0
+// @f4 0x1406af4c0  shared/ai/BGSPackageDataObjectList.cpp:583
 extern "C" float fAIDistanceRadiusMinLocation_uValue_str;
 
 struct BGSPackageDataObjectList_SortedInsert_Struct {
@@ -149,7 +149,7 @@ extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_S
     SortedInsert_ObjectListItem_BSTArrayHeapAllocator((BGSPackageDataObjectList_SortedInsert_Struct*)((uint8_t*)self + 0x20), out);
 }
 
-// @f4 0x1406b0140
+// @f4 0x1406b0140  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor_bool {
 class TESBoundObject;
 

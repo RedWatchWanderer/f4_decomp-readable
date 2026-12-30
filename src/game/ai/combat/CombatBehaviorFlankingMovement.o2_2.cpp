@@ -10,7 +10,7 @@
 #include "shared/CombatObjectBase.h"
 #include "fields/CombatBehaviorTreeNode.h"
 
-// @f4 0x14113a230
+// @f4 0x14113a230  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 // CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract: asks the part at +0x98 about the object (CombatPathDestinationRef_Update); on answer 1 runs CombatPath_SetState with 6, on
 // answer 2 runs CombatPath_Restart.
@@ -64,7 +64,7 @@ void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPa
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x14113a280
+// @f4 0x14113a280  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank {
 struct FlankCombatPath;
 
@@ -123,7 +123,7 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
-// @f4 0x14113a2d0
+// @f4 0x14113a2d0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 struct Obj {
     uint64_t unk00;
@@ -160,7 +160,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14113a300
+// @f4 0x14113a300  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
@@ -187,7 +187,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x14113a350
+// @f4 0x14113a350  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank {
 struct FlankCombatPath;
 
@@ -242,7 +242,7 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatCoveredPath_CombatPath
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
-// @f4 0x14113a3a0
+// @f4 0x14113a3a0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 struct Obj {
     uint64_t unk00;
@@ -279,7 +279,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14113a3d0
+// @f4 0x14113a3d0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
@@ -306,7 +306,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x14113a420
+// @f4 0x14113a420  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
@@ -333,7 +333,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
-// @f4 0x14113a470
+// @f4 0x14113a470  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant {
 struct Obj {
     uint64_t unk00;
@@ -370,17 +370,17 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14113a4a0
+// @f4 0x14113a4a0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 
-// @f4 0x14113a4b0
+// @f4 0x14113a4b0  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 
-// @f4 0x14113a4c0
+// @f4 0x14113a4c0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate {
 class CombatBehaviorChase;
 
@@ -397,7 +397,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate(CombatBehavio
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate
 
-// @f4 0x14113a4d0
+// @f4 0x14113a4d0  game/ai/combat/CombatBehaviorTreeNode.h:89
 class CombatBehaviorDistract;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -412,7 +412,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate(CombatBeha
     return CombatBehaviorAction_Validate(thread);
 }
 
-// @f4 0x14113a4e0
+// @f4 0x14113a4e0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate {
 class CombatBehaviorFlank;
 
@@ -429,7 +429,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate(CombatBehavio
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate
 
-// @f4 0x14113a4f0
+// @f4 0x14113a4f0  game/ai/combat/CombatBehaviorTreeNode.h:89
 class CombatBehaviorFlankDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -444,7 +444,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate(Combat
     return CombatBehaviorAction_Validate(thread);
 }
 
-// @f4 0x14113a500
+// @f4 0x14113a500  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate {
 class CombatBehaviorStalk;
 
@@ -461,7 +461,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate(CombatBehavio
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate
 
-// @f4 0x14113a510
+// @f4 0x14113a510  game/ai/combat/CombatBehaviorTreeNode.h:89
 class CombatBehaviorWatchTarget;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -476,7 +476,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate(CombatB
     return CombatBehaviorAction_Validate(thread);
 }
 
-// @f4 0x142abd600
+// @f4 0x142abd600  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement();
@@ -496,7 +496,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd630
+// @f4 0x142abd630  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -505,7 +505,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abd640
+// @f4 0x142abd640  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement();
 int atexit_atonexit(void (*function)());
@@ -517,7 +517,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd650
+// @f4 0x142abd650  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement();
 
@@ -526,7 +526,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlankingMovement);
 }
 
-// @f4 0x142abd660
+// @f4 0x142abd660  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement();
@@ -537,7 +537,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlanking
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd670
+// @f4 0x142abd670  bscore/bscoremath.h:47
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_15_CombatBehaviorFlankingMovement;
 
@@ -547,7 +547,7 @@ void init_DEG_15_CombatBehaviorFlankingMovement()
     DEG_15_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 15.0f;
 }
 
-// @f4 0x142abd690
+// @f4 0x142abd690  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_180_CombatBehaviorFlankingMovement;
@@ -559,7 +559,7 @@ void init_DEG_180_CombatBehaviorFlankingMovement()
 }
 }   // namespace ns_init_DEG_180_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd6b0
+// @f4 0x142abd6b0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CombatBehaviorFlankingMovement;
 extern float DEG_1_CombatBehaviorFlankingMovement;
 
@@ -568,7 +568,7 @@ void init_DEG_1_CombatBehaviorFlankingMovement()
     DEG_1_CombatBehaviorFlankingMovement = DEG_TO_RAD_CombatBehaviorFlankingMovement;
 }
 
-// @f4 0x142abd6d0
+// @f4 0x142abd6d0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_360_CombatBehaviorFlankingMovement;
@@ -580,7 +580,7 @@ void init_DEG_360_CombatBehaviorFlankingMovement()
 }
 }   // namespace ns_init_DEG_360_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd6f0
+// @f4 0x142abd6f0  bscore/bscoremath.h:49
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_45_CombatBehaviorFlankingMovement;
 
@@ -590,7 +590,7 @@ void init_DEG_45_CombatBehaviorFlankingMovement()
     DEG_45_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 45.0f;
 }
 
-// @f4 0x142abd710
+// @f4 0x142abd710  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_60_CombatBehaviorFlankingMovement;
@@ -602,7 +602,7 @@ void init_DEG_60_CombatBehaviorFlankingMovement()
 }
 }   // namespace ns_init_DEG_60_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd730
+// @f4 0x142abd730  bscore/bscoremath.h:52
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_90_CombatBehaviorFlankingMovement;
 
@@ -612,7 +612,7 @@ void init_DEG_90_CombatBehaviorFlankingMovement()
     DEG_90_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement * 90.0f;
 }
 
-// @f4 0x142abd750
+// @f4 0x142abd750  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlankingMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -621,7 +621,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlankingMovement()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlankingMovement, 0);
 }
 
-// @f4 0x142abd760
+// @f4 0x142abd760  game/ai/combat/CombatBehaviorFlankingMovement.cpp:112
 namespace ns_init_FlankingMovementTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeFlankingMovement {
@@ -648,7 +648,7 @@ void InitCombatBehaviorTreeFlankingMovement()
 }
 }   // namespace ns_init_FlankingMovementTree
 
-// @f4 0x142abd7a0
+// @f4 0x142abd7a0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1409
 namespace ns_init_autoRegisterCombatPathDistract {
 
 struct StaticSlot {
@@ -690,7 +690,7 @@ void init_autoRegisterCombatPathDistract() {
 }
 }   // namespace ns_init_autoRegisterCombatPathDistract
 
-// @f4 0x142abd840
+// @f4 0x142abd840  game/ai/combat/CombatBehaviorFlankingMovement.cpp:794
 // Registers the combat-pathing request specialization whose goal/selection/destination
 // policies are all the flanking variants.  src: RTTI 0x1437d4f40
 
@@ -734,7 +734,7 @@ void init_autoRegisterCombatPathFlank()
     atexit_atonexit(&atexit_autoRegisterCombatPathFlank);
 }
 
-// @f4 0x142abd8e0
+// @f4 0x142abd8e0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1101
 namespace ns_init_autoRegisterCombatPathingGoalPolicyFlankDistant {
 
 struct StaticSlot {
@@ -776,7 +776,7 @@ void init_autoRegisterCombatPathingGoalPolicyFlankDistant() {
 }
 }   // namespace ns_init_autoRegisterCombatPathingGoalPolicyFlankDistant
 
-// @f4 0x142abd980
+// @f4 0x142abd980  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlankingMovement {
 extern float fHk2BSScaleSC_CombatBehaviorFlankingMovement;
 extern float fBS2HkScaleSC_CombatBehaviorFlankingMovement;
@@ -788,7 +788,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlankingMovement()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd9a0
+// @f4 0x142abd9a0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatBehaviorFlankingMovement;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement;
 
@@ -797,7 +797,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlankingM
     fMaxAngleToConsiderForwardC_CombatBehaviorFlankingMovement = DEG_15_CombatBehaviorFlankingMovement;
 }
 
-// @f4 0x142abd9c0
+// @f4 0x142abd9c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement {
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float fSmallAngleS_CombatBehaviorFlankingMovement;
@@ -808,7 +808,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlankingMovement
 
-// @f4 0x142abd9e0
+// @f4 0x142abd9e0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float fSmallAngleSpeedS_CombatBehaviorFlankingMovement;
 
@@ -817,7 +817,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlankingMovement()
     fSmallAngleSpeedS_CombatBehaviorFlankingMovement = DEG_1_CombatBehaviorFlankingMovement;
 }
 
-// @f4 0x142abda00
+// @f4 0x142abda00  game/ai/combat/CombatBehaviorFlankingMovement.cpp:260
 namespace ns_init_registerCombatFlankingSearchData {
 struct GlobalObject;
 extern GlobalObject registerCombatFlankingSearchData;
@@ -833,7 +833,7 @@ int init_registerCombatFlankingSearchData()
 }
 }   // namespace ns_init_registerCombatFlankingSearchData
 
-// @f4 0x142abda20
+// @f4 0x142abda20  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CombatBehaviorFlankingMovement;
 extern float vBS2HkScaleSC_CombatBehaviorFlankingMovement;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorFlankingMovement;
@@ -846,7 +846,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlankingMovement()
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorFlankingMovement = fBS2HkScaleSC_CombatBehaviorFlankingMovement;
 }
 
-// @f4 0x142abda50
+// @f4 0x142abda50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFlankingMovement {
 extern float fHk2BSScaleSC_CombatBehaviorFlankingMovement;
 extern float vHk2BSScaleSC_CombatBehaviorFlankingMovement;

@@ -4,7 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x142272120
+// @f4 0x142272120  Scaleform/gfx/GFx_PlayerTasks.cpp:194
 namespace ns_Scaleform_GFx_LoadBinaryTask_ctor {
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_GFx_Task_vftable[];
@@ -56,7 +56,7 @@ Scaleform_GFx_LoadBinaryTask_ctor::Scaleform_GFx_LoadBinaryTask_ctor(void* pls, 
 }
 }   // namespace ns_Scaleform_GFx_LoadBinaryTask_ctor
 
-// @f4 0x1422721e0
+// @f4 0x1422721e0  Scaleform/gfx/GFx_PlayerTasks.cpp:84
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_ctor {
 struct LoadQueueEntryMT;
 
@@ -82,7 +82,7 @@ LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, 
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_ctor
 
-// @f4 0x142272810
+// @f4 0x142272810  Scaleform/gfx/GFx_PlayerTasks.cpp:88
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t Scaleform_GFx_LoadQueueEntryMT_vftable[];
@@ -101,7 +101,7 @@ void Scaleform_GFx_LoadQueueEntryMT_dtor(uint64_t *self)
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_dtor
 
-// @f4 0x142272830
+// @f4 0x142272830  Scaleform/gfx/GFx_PlayerTasks.cpp:257
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -146,7 +146,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor(LoadQueueEntryMT_LoadBinary*
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor
 
-// @f4 0x142272890
+// @f4 0x142272890  Scaleform/gfx/GFx_PlayerTasks.cpp:165
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -363,7 +363,7 @@ MoviePreloadTask::~MoviePreloadTask()
 }}  // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_MoviePreloadTask_dtor
 
-// @f4 0x142272a20
+// @f4 0x142272a20  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadBinaryTask_operator_assign {
 // src: PC_PDB_2019 0x142272a20
 namespace Scaleform
@@ -393,7 +393,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadBinaryTask_operator_assign
 
-// @f4 0x142272a60
+// @f4 0x142272a60  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadVarsTask_operator_assign {
 namespace Scaleform {
 class RefCountVImpl { public: virtual ~RefCountVImpl(); void Scaleform_RefCountImpl_Release();   // RefCountVImpl::Release (unnamed)
@@ -682,7 +682,7 @@ void* Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor(void* apArg1, int apAr
 }
 }   // namespace ns_Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor
 
-// @f4 0x142272cf0
+// @f4 0x142272cf0  Scaleform/gfx/GFx_PlayerTasks.cpp:93
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel {
 struct LoadQueueEntryMT;
 struct LoadQueueEntry;
@@ -709,7 +709,7 @@ void* LoadQueueEntryMT::Cancel()
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel
 
-// @f4 0x1422730b0
+// @f4 0x1422730b0  Scaleform/gfx/GFx_PlayerTasks.cpp:231
 namespace ns_Scaleform_GFx_LoadBinaryTask_GetData {
 namespace Scaleform {
 
@@ -787,7 +787,7 @@ bool LoadBinaryTask::GetData(Scaleform::ArrayPOD<unsigned char, 2, Scaleform::Ar
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadBinaryTask_GetData
 
-// @f4 0x142273120
+// @f4 0x142273120  Scaleform/gfx/GFx_PlayerTasks.cpp:140
 namespace ns_Scaleform_GFx_LoadVarsTask_GetData {
 namespace Scaleform {
 
@@ -837,7 +837,7 @@ bool LoadVarsTask::GetData(String* data, int* fileLen, bool* succeeded) const
 }
 }   // namespace ns_Scaleform_GFx_LoadVarsTask_GetData
 
-// @f4 0x142273180
+// @f4 0x142273180  Scaleform/gfx/GFx_PlayerTasks.cpp:76
 struct Record
 {
     unsigned __int64 unk00;
@@ -855,7 +855,7 @@ unsigned __int64 Scaleform_GFx_MoviePreloadTask_GetMoiveDefImpl(const Record* re
     return record->value;
 }
 
-// @f4 0x142273190
+// @f4 0x142273190  Scaleform/gfx/GFx_PlayerTasks.cpp:25
 namespace ns_Scaleform_GFx_GetUrlStrGfx {
 extern char str_swf[];
 extern char str_gfx[];
@@ -900,7 +900,7 @@ void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* url)
 }
 }   // namespace ns_Scaleform_GFx_GetUrlStrGfx
 
-// @f4 0x142273230
+// @f4 0x142273230  Scaleform/gfx/GFx_PlayerTasks.cpp:70
 namespace ns_Scaleform_GFx_MoviePreloadTask_IsDone {
 // src: PC_PDB_2019 0x142273230
 namespace Scaleform { namespace GFx {
@@ -927,7 +927,7 @@ bool MoviePreloadTask::IsDone() const
 }}
 }   // namespace ns_Scaleform_GFx_MoviePreloadTask_IsDone
 
-// @f4 0x142273240
+// @f4 0x142273240  Scaleform/gfx/GFx_PlayerTasks.h:139
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_IsPreloadingFinished {
 namespace Scaleform
 {
@@ -950,7 +950,7 @@ bool LoadQueueEntryMT::IsPreloadingFinished() // src: PC_PDB_2019 0x142273240
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_IsPreloadingFinished
 
-// @f4 0x142b212d0
+// @f4 0x142b212d0  Scaleform/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer setting a global 3x4 matrix to identity)

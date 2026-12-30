@@ -4,7 +4,7 @@
 #include <math.h>
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c397d0
+// @f4 0x141c397d0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:54
 struct NiPoint3
 {
     float x, y, z;
@@ -115,7 +115,7 @@ bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQua
 
 }
 
-// @f4 0x141c39ba0
+// @f4 0x141c39ba0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:113
 struct TransformInterpolator {
 virtual void slot0();
 virtual void DeleteThis();
@@ -191,7 +191,7 @@ bool TransformInterpolator::NiBSplineTransformInterpolator_GetChannelPosed(unsig
  }
 }
 
-// @f4 0x142af1760
+// @f4 0x142af1760  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator;
@@ -207,7 +207,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBSplineTransformInterpolator = result;
 }
 
-// @f4 0x142af1780
+// @f4 0x142af1780  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

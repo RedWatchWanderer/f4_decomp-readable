@@ -7,7 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c58970
+// @f4 0x140c58970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandSummonedEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -20,7 +20,7 @@ bool CommandSummonedEffect_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CommandSummonedEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c589c0
+// @f4 0x140c589c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandSummonedEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -40,7 +40,7 @@ bool CommandSummonedEffect_lambda_4b841932_operator_call(void* context, ManagedO
 }
 }   // namespace ns_CommandSummonedEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c58a10
+// @f4 0x140c58a10  game/magic/CommandSummonedEffect.cpp:69
 namespace ns_CommandSummonedEffect_ctor {
 // Base constructor of the object.
 void ActiveEffect_ctor(ConstructedObject* object);
@@ -56,7 +56,7 @@ ConstructedObject* CommandSummonedEffect_ctor(ConstructedObject* object)
 }
 }   // namespace ns_CommandSummonedEffect_ctor
 
-// @f4 0x140c58a40
+// @f4 0x140c58a40  game/magic/CommandSummonedEffect.cpp:86
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -94,7 +94,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c58b00
+// @f4 0x140c58b00  game/magic/CommandSummonedEffect.cpp:75
 struct Object;
 struct Object2;
 struct Object3;
@@ -150,7 +150,7 @@ void Object::CommandSummonedEffect_Start()
     }
 }
 
-// @f4 0x140c58c50
+// @f4 0x140c58c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandSummonedEffect_lambda_6503be58_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -163,7 +163,7 @@ bool CommandSummonedEffect_lambda_6503be58_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CommandSummonedEffect_lambda_6503be58_operator_call
 
-// @f4 0x140c58cd0
+// @f4 0x140c58cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandSummonedEffect_lambda_f794ebae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -176,7 +176,7 @@ bool CommandSummonedEffect_lambda_f794ebae_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_CommandSummonedEffect_lambda_f794ebae_operator_call
 
-// @f4 0x140c58d60
+// @f4 0x140c58d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandSummonedEffect_lambda_762cba1d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -189,7 +189,7 @@ bool CommandSummonedEffect_lambda_762cba1d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CommandSummonedEffect_lambda_762cba1d_operator_call
 
-// @f4 0x140c58d80
+// @f4 0x140c58d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandSummonedEffect_lambda_762cba1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -201,7 +201,7 @@ bool CommandSummonedEffect_lambda_762cba1d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CommandSummonedEffect_lambda_762cba1d_helper_func_cdecl
 
-// @f4 0x140c58dd0
+// @f4 0x140c58dd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandSummonedEffect_lambda_8ebe113b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -221,7 +221,7 @@ bool CommandSummonedEffect_lambda_8ebe113b_operator_call(void* context, ManagedO
 }
 }   // namespace ns_CommandSummonedEffect_lambda_8ebe113b_operator_call
 
-// @f4 0x140c58e20
+// @f4 0x140c58e20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandSummonedEffect_lambda_8ebe113b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -267,7 +267,7 @@ void* ScalarDeletingDestructor(CommandSummonedEffect* object, unsigned int flags
 }
 }   // namespace ns_CommandSummonedEffect_scalar_deleting_dtor
 
-// @f4 0x142a94cc0
+// @f4 0x142a94cc0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandSummonedEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandSummonedEffect();
@@ -287,7 +287,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comman
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandSummonedEffect
 
-// @f4 0x142a94cf0
+// @f4 0x142a94cf0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -296,7 +296,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94d00
+// @f4 0x142a94d00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -308,7 +308,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummon
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandSummonedEffect
 
-// @f4 0x142a94d10
+// @f4 0x142a94d10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummonedEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummonedEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -320,7 +320,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummone
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandSummonedEffect
 
-// @f4 0x142a94d20
+// @f4 0x142a94d20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -332,7 +332,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandSummonedEffect
 
-// @f4 0x142a94d30
+// @f4 0x142a94d30  bscore/bscoremath.h:47
 extern float DEG_1_CommandSummonedEffect;
 extern float real_41700000;
 extern float DEG_15_CommandSummonedEffect;
@@ -342,7 +342,7 @@ void init_DEG_15_CommandSummonedEffect()
 	DEG_15_CommandSummonedEffect = real_41700000 * DEG_1_CommandSummonedEffect;
 }
 
-// @f4 0x142a94d50
+// @f4 0x142a94d50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CommandSummonedEffect {
 extern float DEG_TO_RAD_CommandSummonedEffect;
 extern float DEG_1_CommandSummonedEffect;
@@ -353,7 +353,7 @@ void init_DEG_1_CommandSummonedEffect()
 }
 }   // namespace ns_init_DEG_1_CommandSummonedEffect
 
-// @f4 0x142a94d70
+// @f4 0x142a94d70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CommandSummonedEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -362,7 +362,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CommandSummonedEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CommandSummonedEffect, 0);
 }
 
-// @f4 0x142a94d80
+// @f4 0x142a94d80  game/magic/CommandSummonedEffect.cpp:61
 extern unsigned char commandSummonedRegistrar[];
 
 void CommandSummonedEffect_Instantiate();
@@ -374,7 +374,7 @@ void init_commandSummonedRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(commandSummonedRegistrar, EffectArchetypes::COMMAND_SUMMONED, CommandSummonedEffect_Instantiate, 0, CheckCommandSummonedTarget);
 }
 
-// @f4 0x142a94db0
+// @f4 0x142a94db0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandSummonedEffect {
 extern float fHk2BSScaleSC_CommandSummonedEffect;
 extern float fBS2HkScaleSC_CommandSummonedEffect;
@@ -386,7 +386,7 @@ float init_bhkConvert_fBS2HkScaleSC_CommandSummonedEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandSummonedEffect
 
-// @f4 0x142a94dd0
+// @f4 0x142a94dd0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandSummonedEffect {
 extern float DEG_15_CommandSummonedEffect;
 extern float fMaxAngleToConsiderForwardC_CommandSummonedEffect;
@@ -397,7 +397,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandSummonedEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandSummonedEffect
 
-// @f4 0x142a94df0
+// @f4 0x142a94df0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CommandSummonedEffect {
 extern float DEG_1_CommandSummonedEffect;
 extern float fSmallAngleS_CommandSummonedEffect;
@@ -408,7 +408,7 @@ void init_Movement_Constants_fSmallAngleS_CommandSummonedEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CommandSummonedEffect
 
-// @f4 0x142a94e10
+// @f4 0x142a94e10  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CommandSummonedEffect {
 extern float DEG_1_CommandSummonedEffect;
 extern float fSmallAngleSpeedS_CommandSummonedEffect;
@@ -419,7 +419,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CommandSummonedEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CommandSummonedEffect
 
-// @f4 0x142a94e30
+// @f4 0x142a94e30  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CommandSummonedEffect;
 extern float vBS2HkScaleSC_CommandSummonedEffect;
 extern float vBS2HkScaleSC_m128_f32_1_CommandSummonedEffect;
@@ -432,7 +432,7 @@ void init_bhkConvert_vBS2HkScaleSC_CommandSummonedEffect()
 	vBS2HkScaleSC_m128_f32_2_CommandSummonedEffect = fBS2HkScaleSC_CommandSummonedEffect;
 }
 
-// @f4 0x142a94e60
+// @f4 0x142a94e60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CommandSummonedEffect {
 extern float fHk2BSScaleSC_CommandSummonedEffect;
 extern float vHk2BSScaleSC_CommandSummonedEffect;

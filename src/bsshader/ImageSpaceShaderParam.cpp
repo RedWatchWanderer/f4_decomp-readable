@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "types/ImageSpaceShaderParam.h"
 
-// @f4 0x14282c200
+// @f4 0x14282c200  bsshader/ImageSpaceShaderParam.cpp:34
 namespace ns_ImageSpaceShaderParam_ctor {
 class NiTexture;
 
@@ -88,7 +88,7 @@ ImageSpaceShaderParam::ImageSpaceShaderParam() throw()
 }
 }   // namespace ns_ImageSpaceShaderParam_ctor
 
-// @f4 0x14282c290
+// @f4 0x14282c290  bsshader/ImageSpaceShaderParam.cpp:39
 uint64_t ImageSpaceShaderParam_ClearConstantGroup();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiTNewInterface_NiPointer_NiTexture_Deallocate(uint64_t);
@@ -112,7 +112,7 @@ uint64_t ImageSpaceShaderParam_dtor(uint64_t self)
     return reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
 }
 
-// @f4 0x14282c2f0
+// @f4 0x14282c2f0  bsshader/ImageSpaceShaderParam.cpp:44
 namespace ns_ImageSpaceShaderParam_ClearConstantGroup {
 struct ImageSpaceShaderParam;
 
@@ -158,7 +158,7 @@ void ImageSpaceShaderParam::ClearConstantGroup()
 }
 }   // namespace ns_ImageSpaceShaderParam_ClearConstantGroup
 
-// @f4 0x14282c3e0
+// @f4 0x14282c3e0  bsshader/ImageSpaceShaderParam.cpp:66
 struct ImageSpaceShaderParam_SetVertexConstant_Object
 {
     uint8_t unknown000[0x30];
@@ -174,7 +174,7 @@ void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam_SetVertexCons
     slot[3] = fourth;
 }
 
-// @f4 0x14282c420
+// @f4 0x14282c420  bsshader/ImageSpaceShaderParam.cpp:76
 struct Record { uint32_t tag; float x; float y; float z; };
 struct Container { char header[0x40]; uint32_t* data; };
 void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, const Record* source)
@@ -185,7 +185,7 @@ void ImageSpaceShaderParam_SetPixelConstant(Container* container, int index, con
  dst->tag=tag; dst->x=fx; dst->y=fy; dst->z=fz;
 }
 
-// @f4 0x14282c460
+// @f4 0x14282c460  bsshader/ImageSpaceShaderParam.cpp:81
 struct ImageSpaceShaderParam_SetPixelConstant_2_Object
 {
     uint8_t unknown000[0x40];
@@ -202,7 +202,7 @@ void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelCons
     values[offset + 3] = fourth;
 }
 
-// @f4 0x14282c4a0
+// @f4 0x14282c4a0  bsshader/ImageSpaceShaderParam.cpp:111
 namespace ns_ImageSpaceShaderParam_SetPixelConstant_3 {
 struct ImageSpaceShaderParam {
     char pad00[0x40];
@@ -217,7 +217,7 @@ void ImageSpaceShaderParam::SetPixelConstant(int32_t aiIndex, const void* apSrc,
 }
 }   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
-// @f4 0x14282c4d0
+// @f4 0x14282c4d0  bsshader/ImageSpaceShaderParam.cpp:91
 extern bool BSShaderManager_bSLIMode;
 
 // Copies the global flag at 0x146721acb into the object's flag at +0xc.
@@ -226,7 +226,7 @@ void ImageSpaceShaderParam::SetBlurClearMode()
     bClear = BSShaderManager_bSLIMode != 0;
 }
 
-// @f4 0x14282c4e0
+// @f4 0x14282c4e0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_ctor {
 // The allocator used by NiTArray<T, NiTNewInterface<T> >: returns a pointer to
 // an array of 8-byte element slots (a count header followed by the elements).
@@ -256,7 +256,7 @@ NiTArrayNiTexture* ConstructNiTArrayNiTexture(NiTArrayNiTexture* self, uint16_t 
 }
 }   // namespace ns_NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_ctor
 
-// @f4 0x14282c530
+// @f4 0x14282c530  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_BSGraphics {
 // Allocation service used by the array's allocator interface (src: callee at 0x141b3d6c0).
 extern "C" void* NiMalloc_uint64(size_t byteCount);
@@ -292,7 +292,7 @@ TypedArrayHeader* NiTArray_ctor_BSGraphics(TypedArrayHeader* self, uint16_t uiMa
 }
 }   // namespace ns_NiTArray_ctor_BSGraphics
 
-// @f4 0x14282c580
+// @f4 0x14282c580  gamebryo/corelibs/nimain/NiTArray.inl:464
 namespace ns_NiTObjectArray_NiPointer_NiTexture_ctor {
 struct NiTArray_NiTexture { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable[]; extern const void* const NiTObjectArray_NiPointer_NiTexture_vftable[];
@@ -300,7 +300,7 @@ void* NiTNewInterface_NiPointer_NiTexture_Allocate(size_t count);
 NiTArray_NiTexture* ConstructNiTObjectArray_NiPointer_NiTexture(NiTArray_NiTexture* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiTexture_Allocate(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiTexture_vftable; return a; }
 }   // namespace ns_NiTObjectArray_NiPointer_NiTexture_ctor
 
-// @f4 0x14282c5e0
+// @f4 0x14282c5e0  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_BSGraphics_TextureFilterMode_ctor {
 namespace BSGraphics {
 // A texture filtering mode.  src: RTTI (template argument)
@@ -672,7 +672,7 @@ void* ImageSpaceShaderParam::ImageSpaceShaderParam_scalar_deleting_dtor(unsigned
 }
 }   // namespace ns_ImageSpaceShaderParam_scalar_deleting_dtor
 
-// @f4 0x14282cb60
+// @f4 0x14282cb60  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiTexture_Deallocate {
 struct NiRefObject {
     virtual void Slot0();

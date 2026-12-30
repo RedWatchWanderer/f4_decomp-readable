@@ -9,7 +9,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x140047410
+// @f4 0x140047410  shared/formcomponents/BGSAttachParentArray.cpp:194
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAttachParentArray_ClearAllParentGroups {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -203,7 +203,7 @@ void BGSAttachParentArray::ClearAllParentGroups()
 }   // namespace ns_BGSAttachParentArray_ClearAllParentGroups
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140047620
+// @f4 0x140047620  shared/formcomponents/BGSAttachParentArray.cpp:209
 namespace ns_BGSAttachParentArray_Load_TESFile {
 
 // Reads a form's attach parent slots (APPR/PNAM) and their parent groups (GNAM/APGD) from a plugin record.
@@ -414,7 +414,7 @@ void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
 }
 }   // namespace ns_BGSAttachParentArray_Load_TESFile
 
-// @f4 0x1400491d0
+// @f4 0x1400491d0  shared/tesforms/character/BGSKeyword.h:422
 namespace ns_BGSTypedKeywordValueArray_2_LoadData_TESFile {
 class TESFile {
 public:

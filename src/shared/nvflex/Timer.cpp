@@ -16,7 +16,7 @@
 #include "shared/Less.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x1402714c0
+// @f4 0x1402714c0  shared/nvflex/timer.cpp:40
 namespace ns_NVFlex_setupTimer {
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* lpFrequency);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* lpPerformanceCount);
@@ -36,7 +36,7 @@ extern "C" void NVFlex_setupTimer()
 }
 }   // namespace ns_NVFlex_setupTimer
 
-// @f4 0x140271510
+// @f4 0x140271510  shared/nvflex/timer.cpp:48
 namespace ns_NVFlex_getTimeDouble {
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(int64_t* frequency);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(int64_t* count);
@@ -63,7 +63,7 @@ double NVFlex_getTimeDouble()
 }
 }   // namespace ns_NVFlex_getTimeDouble
 
-// @f4 0x1402715e0
+// @f4 0x1402715e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Timer_lambda_b2b9f7d5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -79,7 +79,7 @@ bool Timer_lambda_b2b9f7d5_operator_call(const uint32_t& key, void* const& aHand
 }
 }   // namespace ns_Timer_lambda_b2b9f7d5_operator_call
 
-// @f4 0x140271660
+// @f4 0x140271660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Timer_lambda_77986f5c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -95,7 +95,7 @@ bool Timer_lambda_77986f5c_operator_call(const uint32_t& key, void* const& aHand
 }
 }   // namespace ns_Timer_lambda_77986f5c_operator_call
 
-// @f4 0x1402716f0
+// @f4 0x1402716f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Timer_lambda_6a5ec10b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -115,7 +115,7 @@ bool Timer_lambda_6a5ec10b_operator_call(void* context, ManagedObject* const& aH
 }
 }   // namespace ns_Timer_lambda_6a5ec10b_operator_call
 
-// @f4 0x140271740
+// @f4 0x140271740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Timer_lambda_6a5ec10b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -135,7 +135,7 @@ bool Timer_lambda_6a5ec10b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Timer_lambda_6a5ec10b_helper_func_cdecl
 
-// @f4 0x1402717c0
+// @f4 0x1402717c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Timer_lambda_e6da2d7a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -147,7 +147,7 @@ bool Timer_lambda_e6da2d7a_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Timer_lambda_e6da2d7a_operator_call
 
-// @f4 0x1402717e0
+// @f4 0x1402717e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Timer_lambda_e6da2d7a_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -160,7 +160,7 @@ bool Timer_lambda_e6da2d7a_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_Timer_lambda_e6da2d7a_helper_func_cdecl
 
-// @f4 0x140271850
+// @f4 0x140271850  VC/algorithm:2571
 namespace ns_std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, ptrdiff_t _Hole, ptrdiff_t _Bottom, const char* const& _Val)
 {
@@ -192,7 +192,7 @@ void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const 
 }
 }   // namespace ns_std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271950
+// @f4 0x140271950  VC/xmemory0:22
 namespace ns_std_Allocate_char_Timer {
 // std_Allocate_char_Timer: allocates room for a_count 8-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -227,7 +227,7 @@ Item* std_Allocate_char_Timer(size_t _Count)
 }
 }   // namespace ns_std_Allocate_char_Timer
 
-// @f4 0x1402719f0
+// @f4 0x1402719f0  VC/algorithm:3710
 namespace ns_std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char {
 struct compCharStar
 {
@@ -241,7 +241,7 @@ struct compCharStar
 template void std::_Insertion_sort1<char const**, compCharStar, char const*>(char const**, char const**, compCharStar, char const**);
 }   // namespace ns_std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char
 
-// @f4 0x140271b20
+// @f4 0x140271b20  VC/algorithm:3736
 namespace ns_std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar {
 struct compCharStar {};
 extern void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char** first, const char** last, compCharStar predicate, const char*);
@@ -252,7 +252,7 @@ void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** _
 }
 }   // namespace ns_std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271b40
+// @f4 0x140271b40  VC/algorithm:2664
 namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // std::_Make_heap over const char*, sifting timer names with a strcmp comparator.
 void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64* _Pred)	// src: PDB 1.10.155
@@ -292,7 +292,7 @@ void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
 }
 }   // namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271c80
+// @f4 0x140271c80  VC/algorithm:3743
 namespace ns_std_Med3_char_NVFlex_printTimerInfo_6_compCharStar {
 // Median-of-three C-string helper matching std::_Med3 with strcmp comparator.
 void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Mid, const char** _Last)
@@ -318,7 +318,7 @@ void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, con
 }
 }   // namespace ns_std_Med3_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271d50
+// @f4 0x140271d50  VC/algorithm:3757
 namespace ns_std_Median_char_NVFlex_printTimerInfo_6_compCharStar {
 // src: reasoned name unknown; kept as the placeholder.
 // Median-of-nine pivot selection for sorting C strings (the standard library's _Median shape).
@@ -348,7 +348,7 @@ void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, c
 }
 }   // namespace ns_std_Median_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271e50
+// @f4 0x140271e50  VC/xutility:2592
 namespace ns_std_Move_backward_char_char_Timer {
 // src: copies eight-byte entries and returns the start of the destination range.
 uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
@@ -357,7 +357,7 @@ uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uin
 }
 }   // namespace ns_std_Move_backward_char_char_Timer
 
-// @f4 0x140271e80
+// @f4 0x140271e80  VC/xutility:2581
 namespace ns_std_Move_backward_char_char_Scalar_ptr_iterator_tag {
 // src: copies eight-byte entries and returns the start of the destination range.
 uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
@@ -366,7 +366,7 @@ uint64_t* CopyEntriesBackward(const uint64_t* _First, const uint64_t* _Last, uin
 }
 }   // namespace ns_std_Move_backward_char_char_Scalar_ptr_iterator_tag
 
-// @f4 0x140271eb0
+// @f4 0x140271eb0  VC/algorithm:2616
 namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 uint64_t std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t);
 
@@ -382,7 +382,7 @@ uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First,
 }
 }   // namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271ef0
+// @f4 0x140271ef0  VC/algorithm:2597
 namespace ns_std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // The by-value flag argument.  src: reasoned name
 struct compCharStar
@@ -401,7 +401,7 @@ void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t*
 }
 }   // namespace ns_std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271f20
+// @f4 0x140271f20  VC/algorithm:2607
 namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar {
 extern void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void*, int, int64_t, void*, uint8_t);
 
@@ -414,7 +414,7 @@ void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _Fi
 }
 }   // namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140271f70
+// @f4 0x140271f70  VC/algorithm:2461
 // Max-heap upward sift helper matching std::_Push_heap with strcmp comparator.
 void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, __int64 hole, __int64 top, const char*&& val)
 {
@@ -426,7 +426,7 @@ void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
     first[hole] = val;
 }
 
-// @f4 0x140272020
+// @f4 0x140272020  VC/algorithm:3833
 namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar {
 struct compCharStar
 {
@@ -479,7 +479,7 @@ void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _Firs
 }
 }   // namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x1402722d0
+// @f4 0x1402722d0  VC/vector:1557
 // src: moves a range of eight-byte entries and returns the end of the destination range.
 uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uint64_t* destination)
 {
@@ -488,7 +488,7 @@ uint64_t* CopyEntryRange(void*, const uint64_t* first, const uint64_t* last, uin
     return copied + count;
 }
 
-// @f4 0x1402725e0
+// @f4 0x1402725e0  VC/xmemory:458
 namespace ns_std_Uninit_move_char_char_char_Timer {
 // src: moves eight-byte entries and returns the end of the copied range.
 uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
@@ -499,7 +499,7 @@ uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint
 }
 }   // namespace ns_std_Uninit_move_char_char_char_Timer
 
-// @f4 0x140272610
+// @f4 0x140272610  VC/xmemory:471
 namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_Timer {
 // src: moves eight-byte entries and returns the end of the copied range.
 uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint64_t* _Dest)
@@ -510,7 +510,7 @@ uint64_t* CopyEntriesForward(const uint64_t* _First, const uint64_t* _Last, uint
 }
 }   // namespace ns_std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char_Timer
 
-// @f4 0x1402726f0
+// @f4 0x1402726f0  VC/algorithm:2678
 namespace ns_std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void* first, void* last, void* extra, uint64_t flags, uint64_t options);
 
@@ -522,7 +522,7 @@ void std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint8_t* _First, ui
 }
 }   // namespace ns_std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140272720
+// @f4 0x140272720  VC/algorithm:3865
 namespace ns_std_sort {
 struct Elem { void* p; };
 
@@ -535,7 +535,7 @@ void std_sort(Elem* _First, Elem* _Last, Less _Pred)
 }
 }   // namespace ns_std_sort
 
-// @f4 0x140272740
+// @f4 0x140272740  VC/algorithm:2714
 namespace ns_std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 // std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -549,7 +549,7 @@ void std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* _First, void*
 }
 }   // namespace ns_std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar
 
-// @f4 0x140272770
+// @f4 0x140272770  VC/list:706
 namespace ns_std_List_alloc_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -591,7 +591,7 @@ List* List::std_List_alloc_ctor()
 }
 }   // namespace ns_std_List_alloc_ctor
 
-// @f4 0x1402727e0
+// @f4 0x1402727e0  VC/list:829
 namespace ns_std_List_buy_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -633,7 +633,7 @@ List* List::std_List_buy_ctor()
 }
 }   // namespace ns_std_List_buy_ctor
 
-// @f4 0x140272860
+// @f4 0x140272860  VC/xtree:1071
 namespace ns_std_Tree_ctor_char_double {
 struct Object
 {
@@ -652,7 +652,7 @@ Object* std_Tree_ctor_char_double(Object* object)
 }
 }   // namespace ns_std_Tree_ctor_char_double
 
-// @f4 0x140272890
+// @f4 0x140272890  VC/xtree:1071
 namespace ns_std_Tree_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
@@ -666,7 +666,7 @@ void* std_Tree_ctor_long(void* apArg1)
 }
 }   // namespace ns_std_Tree_ctor_long
 
-// @f4 0x1402728c0
+// @f4 0x1402728c0  VC/xtree:776
 namespace ns_std_Tree_alloc_ctor_char_double {
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
@@ -680,7 +680,7 @@ void* std_Tree_alloc_ctor_char_double(void* apArg1)
 }
 }   // namespace ns_std_Tree_alloc_ctor_char_double
 
-// @f4 0x1402728f0
+// @f4 0x1402728f0  VC/xtree:776
 namespace ns_std_Tree_alloc_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
@@ -694,7 +694,7 @@ void* std_Tree_alloc_ctor_long(void* apArg1)
 }
 }   // namespace ns_std_Tree_alloc_ctor_long
 
-// @f4 0x140272920
+// @f4 0x140272920  VC/xtree:893
 namespace ns_std_Tree_buy_ctor_char_double {
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
@@ -708,7 +708,7 @@ void* std_Tree_buy_ctor_char_double(void* apArg1)
 }
 }   // namespace ns_std_Tree_buy_ctor_char_double
 
-// @f4 0x140272950
+// @f4 0x140272950  VC/xtree:893
 namespace ns_std_Tree_buy_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
@@ -722,7 +722,7 @@ void* std_Tree_buy_ctor_long(void* apArg1)
 }
 }   // namespace ns_std_Tree_buy_ctor_long
 
-// @f4 0x140272980
+// @f4 0x140272980  VC/xtree:1007
 namespace ns_std_Tree_comp_ctor_char_double {
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
@@ -736,7 +736,7 @@ void* std_Tree_comp_ctor_char_double(void* apArg1)
 }
 }   // namespace ns_std_Tree_comp_ctor_char_double
 
-// @f4 0x1402729b0
+// @f4 0x1402729b0  VC/xtree:1007
 namespace ns_std_Tree_comp_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
@@ -750,7 +750,7 @@ void* std_Tree_comp_ctor_long(void* apArg1)
 }
 }   // namespace ns_std_Tree_comp_ctor_long
 
-// @f4 0x140272ab0
+// @f4 0x140272ab0  VC/list:899
 namespace ns_std_list_ctor {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
@@ -804,7 +804,7 @@ DoubleList* std_list_ctor(DoubleList* self)
 }
 }   // namespace ns_std_list_ctor
 
-// @f4 0x140272b20
+// @f4 0x140272b20  VC/map:92
 namespace ns_std_map_ctor_char_double {
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
@@ -818,7 +818,7 @@ void* std_map_ctor_char_double(void* apArg1)
 }
 }   // namespace ns_std_map_ctor_char_double
 
-// @f4 0x140272b50
+// @f4 0x140272b50  VC/map:92
 namespace ns_std_map_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
@@ -832,7 +832,7 @@ void* std_map_ctor_long(void* apArg1)
 }
 }   // namespace ns_std_map_ctor_long
 
-// @f4 0x140272ba0
+// @f4 0x140272ba0  VC/list:712
 namespace ns_std_List_alloc_dtor {
 class MemoryManager;
 
@@ -874,7 +874,7 @@ void std_List_buy_dtor(void* const* storage)
 }
 }   // namespace ns_std_List_buy_dtor
 
-// @f4 0x140272c20
+// @f4 0x140272c20  VC/xtree:1188
 namespace ns_std_Tree_dtor_char_double {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -909,7 +909,7 @@ void* std_Tree_dtor_char_double(ListHead* head)
 }
 }   // namespace ns_std_Tree_dtor_char_double
 
-// @f4 0x140272c80
+// @f4 0x140272c80  VC/xtree:1188
 namespace ns_std_Tree_dtor_long {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -944,7 +944,7 @@ void* std_Tree_dtor_long(ListHead* head)
 }
 }   // namespace ns_std_Tree_dtor_long
 
-// @f4 0x140272ce0
+// @f4 0x140272ce0  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_char_double {
 class MemoryManager;
 
@@ -965,7 +965,7 @@ void std_Tree_alloc_dtor_char_double(void* const* storage)
 }
 }   // namespace ns_std_Tree_alloc_dtor_char_double
 
-// @f4 0x140272d20
+// @f4 0x140272d20  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_long {
 class MemoryManager;
 
@@ -1070,7 +1070,7 @@ void std_Tree_comp_dtor_long(void* const* storage)
 }
 }   // namespace ns_std_Tree_comp_dtor_long
 
-// @f4 0x140272e60
+// @f4 0x140272e60  VC/list:1091
 namespace ns_std_list_dtor {
 struct MemoryManager;
 struct ListNode;
@@ -1175,7 +1175,7 @@ void* std_map_dtor_long(ListHead* head)
 }
 }   // namespace ns_std_map_dtor_long
 
-// @f4 0x140272f70
+// @f4 0x140272f70  VC/vector:899
 namespace ns_std_vector_char_std_allocator_char_dtor_Timer {
 struct Self {
     void* p0;
@@ -1207,7 +1207,7 @@ void std_vector_char_std_allocator_char_dtor_Timer(Self* self)
 }
 }   // namespace ns_std_vector_char_std_allocator_char_dtor_Timer
 
-// @f4 0x140273340
+// @f4 0x140273340  VC/xtree:841
 namespace ns_std_Tree_alloc_Buyheadnode_long {
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1249,7 +1249,7 @@ Node* std_Tree_alloc_Buyheadnode_long()
 }
 }   // namespace ns_std_Tree_alloc_Buyheadnode_long
 
-// @f4 0x1402733d0
+// @f4 0x1402733d0  VC/xtree:2060
 namespace ns_std_Tree_Erase_char_double {
 struct OrderedTree;
 
@@ -1288,7 +1288,7 @@ void std_Tree_Erase_char_double(OrderedTree* tree, TreeNode* _Rootnode)
 }
 }   // namespace ns_std_Tree_Erase_char_double
 
-// @f4 0x140273450
+// @f4 0x140273450  VC/xtree:2060
 namespace ns_std_Tree_Erase_long {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1324,7 +1324,7 @@ void Tree::std_Tree_Erase_long(TreeNode* _Rootnode)
 }
 }   // namespace ns_std_Tree_Erase_long
 
-// @f4 0x1402734d0
+// @f4 0x1402734d0  VC/list:777
 namespace ns_std_List_alloc_Freeheadnode {
 class MemoryManager;
 
@@ -1343,7 +1343,7 @@ void std_List_alloc_Freeheadnode(void*, void* _Pnode)
 }
 }   // namespace ns_std_List_alloc_Freeheadnode
 
-// @f4 0x140273510
+// @f4 0x140273510  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_char_double {
 class MemoryManager;
 
@@ -1362,7 +1362,7 @@ void std_Tree_alloc_Freeheadnode_char_double(void*, void* _Pnode)
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_char_double
 
-// @f4 0x140273550
+// @f4 0x140273550  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_long {
 class MemoryManager;
 
@@ -1381,7 +1381,7 @@ void std_Tree_alloc_Freeheadnode_long(void*, void* _Pnode)
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_long
 
-// @f4 0x140273610
+// @f4 0x140273610  VC/vector:1500
 namespace ns_std_vector_char_std_allocator_char_Reallocate_Timer {
 namespace std {
     struct __declspec(dllimport) _Container_base0 {
@@ -1449,7 +1449,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Reallocate_Timer
 
-// @f4 0x140273720
+// @f4 0x140273720  VC/vector:1525
 namespace ns_std_vector_char_std_allocator_char_Reserve_Timer {
 // The engine's vector of eight-byte elements: first, last and end.
 // src: reasoned STL vector layout
@@ -1496,7 +1496,7 @@ void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t 
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Reserve_Timer
 
-// @f4 0x1402737b0
+// @f4 0x1402737b0  VC/xtree:2215
 namespace ns_std_Tree_Tidy_char_double {
 struct TreeContainer;
 struct TreeNode;
@@ -1534,7 +1534,7 @@ void std_Tree_Tidy_char_double(TreeContainer* self)
 }
 }   // namespace ns_std_Tree_Tidy_char_double
 
-// @f4 0x1402737d0
+// @f4 0x1402737d0  VC/xtree:2215
 namespace ns_std_Tree_Tidy_long {
 // Stand-in for the intrusive node type shared with std_Tree_erase_Tmap_traits_char_pair_Timer.
 struct ListNode {
@@ -1556,7 +1556,7 @@ void std_Tree_Tidy_long(ListOwner* owner) {
 }
 }   // namespace ns_std_Tree_Tidy_long
 
-// @f4 0x140273800
+// @f4 0x140273800  VC/vector:1535
 namespace ns_std_vector_char_std_allocator_char_Tidy_Timer {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1588,14 +1588,14 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(Container* self)
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_Timer
 
-// @f4 0x140273890
+// @f4 0x140273890  VC/vector:1666
 // src: the executable passes "vector<T> too long" to the Visual C++ runtime.
 void ReportVectorLengthError()
 {
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x1402738b0
+// @f4 0x1402738b0  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Timer {
 // std_Wrap_alloc_std_allocator_char_allocate: allocates room for a_count 8-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1635,7 +1635,7 @@ Item* Allocator::std_Wrap_alloc_std_allocator_char_allocate(size_t _Count)
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Timer
 
-// @f4 0x140273920
+// @f4 0x140273920  VC/xmemory0:590
 namespace ns_std_allocator_char_allocate_Timer {
 // std_allocator_char_allocate_Timer: allocates room for a_count 8-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1675,7 +1675,7 @@ Item* Allocator::std_allocator_char_allocate_Timer(size_t _Count)
 }
 }   // namespace ns_std_allocator_char_allocate_Timer
 
-// @f4 0x1402739b0
+// @f4 0x1402739b0  VC/xtree:1532
 namespace ns_std_Tree_clear_char_double {
 extern "C" void std_Tree_Erase_char_double(void* self, void* node);
 
@@ -1698,7 +1698,7 @@ extern "C" void std_Tree_clear_char_double(List* self)
 }
 }   // namespace ns_std_Tree_clear_char_double
 
-// @f4 0x1402739f0
+// @f4 0x1402739f0  VC/xtree:1532
 namespace ns_std_Tree_clear_long {
 extern "C" void std_Tree_Erase_long(void* self, void* node);
 
@@ -1721,7 +1721,7 @@ extern "C" void std_Tree_clear_long(List* self)
 }
 }   // namespace ns_std_Tree_clear_long
 
-// @f4 0x140273a30
+// @f4 0x140273a30  VC/list:1470
 namespace ns_std_list_clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1753,7 +1753,7 @@ void std_list_clear(int64_t *self)
 }
 }   // namespace ns_std_list_clear
 
-// @f4 0x140273ac0
+// @f4 0x140273ac0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer {
 class MemoryManager;
 
@@ -1772,7 +1772,7 @@ void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr)
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer
 
-// @f4 0x140273b00
+// @f4 0x140273b00  VC/xmemory0:585
 namespace ns_std_allocator_char_deallocate_Timer {
 class MemoryManager;
 
@@ -1791,7 +1791,7 @@ void std_allocator_char_deallocate_Timer(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_char_deallocate_Timer
 
-// @f4 0x140273b50
+// @f4 0x140273b50  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer {
 struct TreeNode
 {
@@ -1879,7 +1879,7 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator _Fi
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer
 
-// @f4 0x140273c50
+// @f4 0x140273c50  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
 extern const char str_invalid_map_set_T_iterator[];
@@ -2106,7 +2106,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_double_Timer_2(co
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2
 
-// @f4 0x140273fc0
+// @f4 0x140273fc0  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer {
 struct TreeNode
 {
@@ -2194,7 +2194,7 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator _Firs
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer
 
-// @f4 0x1402740c0
+// @f4 0x1402740c0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2 {
 // Reference: FNV idvspline_ob1_variant.cpp; target red-black layout and wide-string payload cleanup.
 extern void (*std_Alloc_destroy_Fn_data)(void*);
@@ -2533,7 +2533,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(cons
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2
 
-// @f4 0x140274470
+// @f4 0x140274470  VC/vector:1184
 namespace ns_std_vector_char_std_allocator_char_push_back_Timer {
 struct PointerVector {
     void** first;
@@ -2564,7 +2564,7 @@ void std_vector_char_std_allocator_char_push_back_Timer(PointerVector* vector, v
 }
 }   // namespace ns_std_vector_char_std_allocator_char_push_back_Timer
 
-// @f4 0x1429be370
+// @f4 0x1429be370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer;
 void* atexit_atonexit(void*);
@@ -2574,7 +2574,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Timer
 
-// @f4 0x1429be380
+// @f4 0x1429be380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer;
 void* atexit_atonexit(void*);
@@ -2584,7 +2584,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Timer
 
-// @f4 0x1429be390
+// @f4 0x1429be390  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Timer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2593,7 +2593,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Timer()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Timer, 0);
 }
 
-// @f4 0x1429be3a0
+// @f4 0x1429be3a0  shared/nvflex/timer.cpp:30
 namespace ns_init_NVFlex_timeStack {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2653,7 +2653,7 @@ void init_NVFlex_timeStack()
 }
 }   // namespace ns_init_NVFlex_timeStack
 
-// @f4 0x1429be430
+// @f4 0x1429be430  shared/nvflex/timer.cpp:28
 namespace ns_init_NVFlex_timings {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2732,7 +2732,7 @@ void init_NVFlex_timings()
 }
 }   // namespace ns_init_NVFlex_timings
 
-// @f4 0x1429be4e0
+// @f4 0x1429be4e0  shared/nvflex/timer.cpp:29
 namespace ns_init_NVFlex_timingsCountAndLast {
 // src: PC_PDB_2019 0x1429be4e0
 

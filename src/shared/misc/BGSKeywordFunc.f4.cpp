@@ -12,7 +12,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiNode.h"
 
-// @f4 0x1401b1290
+// @f4 0x1401b1290  shared/misc/BGSKeywordFunc.cpp:147
 namespace ns_BGSKeywordFunc_InterpretKeyword {
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

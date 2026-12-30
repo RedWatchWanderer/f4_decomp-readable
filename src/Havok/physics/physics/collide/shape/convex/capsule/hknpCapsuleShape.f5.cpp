@@ -6,7 +6,7 @@
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141658b00
+// @f4 0x141658b00  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:248
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #define HK_DISABLE_MATH_CONSTRUCTORS

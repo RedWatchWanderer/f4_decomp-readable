@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1425158c0
+// @f4 0x1425158c0  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:321
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPrecomputedNavmeshInfoPathUtils_ReversePath {
 // src: PC_PDB_2019 (declaration, layout of BSScrapNavmeshInfoPath, local names)
@@ -152,7 +152,7 @@ bool ReversePath(const BSScrapNavmeshInfoPath& arPath, BSScrapNavmeshInfoPath& a
 }   // namespace ns_BSPrecomputedNavmeshInfoPathUtils_ReversePath
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142515b20
+// @f4 0x142515b20  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPrecomputedNavmeshInfoPathUtils_MergePaths {
 #define BSTARRAY_SPECIAL_MEMBERS

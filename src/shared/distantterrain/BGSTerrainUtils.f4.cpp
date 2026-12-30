@@ -1,7 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1407caf30
+// @f4 0x1407caf30  shared/distantterrain/BGSTerrainUtils.cpp:284
 extern const char str_LODSettings_s_LOD[];
 int BSsprintf(char* buf, size_t size, const char* fmt, ...);
 

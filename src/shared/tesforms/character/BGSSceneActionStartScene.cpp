@@ -18,7 +18,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
 
-// @f4 0x1402c8390
+// @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -34,7 +34,7 @@ bool BGSSceneActionStartScene_lambda_3917b636_operator_call(const uint32_t& key,
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call
 
-// @f4 0x1402c83e0
+// @f4 0x1402c83e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionStartScene_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -54,7 +54,7 @@ bool BGSSceneActionStartScene_lambda_4b841932_operator_call(void* context, Manag
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_4b841932_operator_call
 
-// @f4 0x1402c8560
+// @f4 0x1402c8560  shared/tesforms/character/BGSSceneActionStartScene.cpp:263
 namespace ns_BGSSceneActionStartScene_InitItem {
 class TESFile;
 
@@ -168,7 +168,7 @@ void BGSSceneActionStartScene::InitItem(BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionStartScene_InitItem
 
-// @f4 0x1402c8850
+// @f4 0x1402c8850  shared/tesforms/character/BGSSceneActionStartScene.cpp:113
 extern "C" {
     void BGSSceneAction_ClearData(void* param_rcx);
     void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(void* param_rcx, uint8_t param_rdx);
@@ -182,7 +182,7 @@ void BGSSceneActionStartScene_ClearData(void* self) {
     ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator((uint8_t*)rbx + 0x20, 1);
 }
 
-// @f4 0x1402c89d0
+// @f4 0x1402c89d0  shared/tesforms/character/BGSSceneActionStartScene.cpp:256
 namespace ns_BGSSceneActionStartScene_GetActionType {
 class BGSSceneActionStartScene;
 
@@ -192,7 +192,7 @@ unsigned int BGSSceneActionStartScene_GetActionType(const BGSSceneActionStartSce
 }
 }   // namespace ns_BGSSceneActionStartScene_GetActionType
 
-// @f4 0x1402c8d10
+// @f4 0x1402c8d10  shared/tesforms/character/BGSSceneActionStartScene.cpp:208
 void BGSSceneAction_EndAction(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
@@ -202,7 +202,7 @@ void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
 	BGSSceneAction_EndAction(apThis);
 }
 
-// @f4 0x1402c8d30
+// @f4 0x1402c8d30  shared/tesforms/character/BGSSceneActionStartScene.cpp:217
 void BGSSceneAction_ResetActionData();
 
 void BGSSceneActionStartScene_ResetActionData(void)
@@ -211,7 +211,7 @@ void BGSSceneActionStartScene_ResetActionData(void)
     return;
 }
 
-// @f4 0x1402c8d40
+// @f4 0x1402c8d40  shared/tesforms/character/BGSSceneActionStartScene.cpp:224
 namespace ns_BGSSceneActionStartScene_LoadGame {
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
@@ -248,7 +248,7 @@ void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* apPar
 }
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
 
-// @f4 0x1402c8df0
+// @f4 0x1402c8df0  shared/tesforms/character/BGSSceneActionStartScene.cpp:234
 struct ByteBufferWriter_1402c8df0 {
     void* vtable;
     char* data;
@@ -294,7 +294,7 @@ void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWrite
     BGSSceneAction_SaveGame(source, buffer);
 }
 
-// @f4 0x1402c8e90
+// @f4 0x1402c8e90  shared/tesforms/character/BGSSceneActionStartScene.cpp:244
 void BGSSceneAction_Revert(BGSSceneActionStartScene* apThis);
 
 void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
@@ -304,7 +304,7 @@ void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
 	BGSSceneAction_Revert(apThis);
 }
 
-// @f4 0x1402c8eb0
+// @f4 0x1402c8eb0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -325,7 +325,7 @@ int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable2
     return 1;
 }
 
-// @f4 0x1402c8ee0
+// @f4 0x1402c8ee0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -346,7 +346,7 @@ int BGSSceneActionStartScene_lambda_44aa3296_helper_func_cdecl(Closable221* self
     return 1;
 }
 
-// @f4 0x1402c8f20
+// @f4 0x1402c8f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_34023c4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -362,7 +362,7 @@ bool BGSSceneActionStartScene_lambda_34023c4f_operator_call(const uint32_t& key,
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_34023c4f_operator_call
 
-// @f4 0x1402c8fa0
+// @f4 0x1402c8fa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_8dd4b20e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -378,7 +378,7 @@ bool BGSSceneActionStartScene_lambda_8dd4b20e_operator_call(const uint32_t& key,
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_8dd4b20e_operator_call
 
-// @f4 0x1402c9030
+// @f4 0x1402c9030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionStartScene_lambda_f2162899_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -398,7 +398,7 @@ bool BGSSceneActionStartScene_lambda_f2162899_operator_call(void* context, Manag
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_f2162899_operator_call
 
-// @f4 0x1402c9080
+// @f4 0x1402c9080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -418,7 +418,7 @@ bool BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl
 
-// @f4 0x1402c9100
+// @f4 0x1402c9100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -430,7 +430,7 @@ bool BGSSceneActionStartScene_lambda_fa2e78c4_operator_call(void*, void* aHandle
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_operator_call
 
-// @f4 0x1402c9120
+// @f4 0x1402c9120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -444,7 +444,7 @@ bool BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl(void* const& aHa
 }
 }   // namespace ns_BGSSceneActionStartScene_lambda_fa2e78c4_helper_func_cdecl
 
-// @f4 0x1402c9150
+// @f4 0x1402c9150  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -457,7 +457,7 @@ uint32_t BSCRC32_CRC_BGSScene_BGSSceneActionStartScene(uint64_t* value, uint32_t
     return hash;
 }
 
-// @f4 0x1402c9170
+// @f4 0x1402c9170  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -470,7 +470,7 @@ uint32_t BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene(uint64_t* aDa
 }
 }   // namespace ns_BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene
 
-// @f4 0x1402c9190
+// @f4 0x1402c9190  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator {
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -532,7 +532,7 @@ void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(StartSceneActionArray
 }
 }   // namespace ns_ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator
 
-// @f4 0x1402c9290
+// @f4 0x1402c9290  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_STARTSCENEACTIONDATA {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -622,7 +622,7 @@ BSContainer::ForEachResult BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_ForEach_STARTSCENEACTIONDATA
 
-// @f4 0x1402c9390
+// @f4 0x1402c9390  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
 namespace ns_TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest {
@@ -661,7 +661,7 @@ bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormRefe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
 
-// @f4 0x1402c9420
+// @f4 0x1402c9420  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -673,7 +673,7 @@ Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x1402c9460
+// @f4 0x1402c9460  shared/tesforms/character/BGSSceneActionStartScene.h:33
 namespace ns_STARTSCENEACTIONDATA_ctor {
 struct STARTSCENEACTIONDATA;
 
@@ -698,7 +698,7 @@ STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, un
 }
 }   // namespace ns_STARTSCENEACTIONDATA_ctor
 
-// @f4 0x1402c94a0
+// @f4 0x1402c94a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor {
 struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -723,7 +723,7 @@ void STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402c9560
+// @f4 0x1402c9560  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call {
 extern "C" void TESCondition_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -744,7 +744,7 @@ extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_cal
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call
 
-// @f4 0x1402c95b0
+// @f4 0x1402c95b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESQuest_operator_call {
 // src: RTTI
 class TESQuest : public TESForm {
@@ -830,7 +830,7 @@ extern "C" void* STARTSCENEACTIONDATA_scalar_deleting_dtor(void* self, uint32_t 
 }
 }   // namespace ns_STARTSCENEACTIONDATA_scalar_deleting_dtor
 
-// @f4 0x1402c96f0
+// @f4 0x1402c96f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add {
 struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
 
@@ -851,7 +851,7 @@ uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHea
 }
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402c9750
+// @f4 0x1402c9750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized {
 struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
 
@@ -869,7 +869,7 @@ uint32_t STARTSCENEACTIONDATAPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402c9790
+// @f4 0x1402c9790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear {
 struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
 
@@ -890,7 +890,7 @@ void STARTSCENEACTIONDATAPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402c97e0
+// @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -918,7 +918,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTabl
     return res;
 }
 
-// @f4 0x1402c9840
+// @f4 0x1402c9840  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
 struct BGSScene;
 
@@ -967,7 +967,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const SceneTable* table, BGSSc
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator
 
-// @f4 0x1402c9910
+// @f4 0x1402c9910  shared/tesforms/character/BGSScene.h:475
 namespace ns_BGSScene_GetMaxDialogueDistanceRaw {
 // src: RTTI (class key)
 class BGSScene;
@@ -1040,7 +1040,7 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 }
 }   // namespace ns_BGSScene_GetMaxDialogueDistanceRaw
 
-// @f4 0x1402c9990
+// @f4 0x1402c9990  bscore/BSTScatterTable.h:1634
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1052,7 +1052,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene
     return hash;
 }
 
-// @f4 0x1429c0630
+// @f4 0x1429c0630  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene();
@@ -1072,7 +1072,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
-// @f4 0x1429c0660
+// @f4 0x1429c0660  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1080,7 +1080,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c0670
+// @f4 0x1429c0670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
@@ -1090,7 +1090,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene
 
-// @f4 0x1429c0680
+// @f4 0x1429c0680  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
@@ -1100,7 +1100,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene
 
-// @f4 0x1429c0690
+// @f4 0x1429c0690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
@@ -1110,7 +1110,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartSc
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene
 
-// @f4 0x1429c06a0
+// @f4 0x1429c06a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionStartScene {
 extern float DEG_1_BGSSceneActionStartScene;
 extern float real_41700000;
@@ -1122,7 +1122,7 @@ void init_DEG_15_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionStartScene
 
-// @f4 0x1429c06c0
+// @f4 0x1429c06c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSSceneActionStartScene {
 extern float DEG_TO_RAD_BGSSceneActionStartScene;
 extern float DEG_1_BGSSceneActionStartScene;
@@ -1133,7 +1133,7 @@ void init_DEG_1_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_DEG_1_BGSSceneActionStartScene
 
-// @f4 0x1429c06e0
+// @f4 0x1429c06e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSceneActionStartScene[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1142,7 +1142,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionStartScene()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionStartScene, 0);
 }
 
-// @f4 0x1429c06f0
+// @f4 0x1429c06f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene {
 extern float fHk2BSScaleSC_BGSSceneActionStartScene;
 extern float fBS2HkScaleSC_BGSSceneActionStartScene;
@@ -1154,7 +1154,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene
 
-// @f4 0x1429c0710
+// @f4 0x1429c0710  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionStartScene {
 extern float DEG_15_BGSSceneActionStartScene;
 extern float fMaxAngleToConsiderForwardC_BGSSceneActionStartScene;
@@ -1165,7 +1165,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionStartScen
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionStartScene
 
-// @f4 0x1429c0730
+// @f4 0x1429c0730  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionStartScene {
 extern float DEG_1_BGSSceneActionStartScene;
 extern float fSmallAngleS_BGSSceneActionStartScene;
@@ -1176,7 +1176,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionStartScene
 
-// @f4 0x1429c0750
+// @f4 0x1429c0750  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionStartScene {
 extern float DEG_1_BGSSceneActionStartScene;
 extern float fSmallAngleSpeedS_BGSSceneActionStartScene;
@@ -1187,7 +1187,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionStartScene
 
-// @f4 0x1429c0770
+// @f4 0x1429c0770  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionStartScene {
 extern "C" float fBS2HkScaleSC_BGSSceneActionStartScene;
 extern "C" float vBS2HkScaleSC_BGSSceneActionStartScene;
@@ -1204,7 +1204,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionStartScene()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionStartScene
 
-// @f4 0x1429c07a0
+// @f4 0x1429c07a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene {
 extern "C" float fHk2BSScaleSC_BGSSceneActionStartScene;
 extern "C" float vHk2BSScaleSC_BGSSceneActionStartScene;

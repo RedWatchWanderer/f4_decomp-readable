@@ -15,7 +15,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141ef16b0
+// @f4 0x141ef16b0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:17
 namespace ns_hkbMoveCharacterModifier_ctor {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
@@ -94,7 +94,7 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier()
 }
 }   // namespace ns_hkbMoveCharacterModifier_ctor
 
-// @f4 0x141ef16f0
+// @f4 0x141ef16f0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:24
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbMoveCharacterModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -179,7 +179,7 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(const hkbMoveCharacterModifie
 }   // namespace ns_hkbMoveCharacterModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef1750
+// @f4 0x141ef1750  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:37
 struct Object;
 
 struct Object
@@ -194,7 +194,7 @@ void hkbMoveCharacterModifier_activate(Object* apArg1)
     apArg1->m70 = 0;
 }
 
-// @f4 0x141ef1760
+// @f4 0x141ef1760  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:57
 struct Record
 {
     unsigned int unk00;
@@ -232,7 +232,7 @@ void hkbMoveCharacterModifier_update(Record* record, unsigned int context, float
     record->value = value;
 }
 
-// @f4 0x141ef1770
+// @f4 0x141ef1770  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:42
 namespace ns_hkbMoveCharacterModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -253,7 +253,7 @@ void hkbMoveCharacterModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbMoveCharacterModifier_cloneNode
 
-// @f4 0x141ef17c0
+// @f4 0x141ef17c0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:52
 namespace ns_hkbMoveCharacterModifier_modify {
 class hkbContext;
 class hkbGeneratorOutput;
@@ -278,7 +278,7 @@ void hkbMoveCharacterModifier::predictiveModify(const hkbContext& context, hkbGe
 }
 }   // namespace ns_hkbMoveCharacterModifier_modify
 
-// @f4 0x141ef17e0
+// @f4 0x141ef17e0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:47
 namespace ns_hkbMoveCharacterModifier_predictiveModify {
 // src: PC_PDB_2019 0x141ef17e0
 
@@ -304,7 +304,7 @@ void hkbMoveCharacterModifier::predictiveModify(const hkbContext& context, hkbGe
 }
 }   // namespace ns_hkbMoveCharacterModifier_predictiveModify
 
-// @f4 0x141ef1800
+// @f4 0x141ef1800  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:29
 // src: PC_PDB_2019 0x141ef1800
 // hkbMoveCharacterModifier's load-finish constructor: it calls the hkbNode
 // base constructor, installs the vtable, then marks the object during
@@ -328,7 +328,7 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag
         m_flags40.b3 = 0x54;
 }
 
-// @f4 0x141ef1840
+// @f4 0x141ef1840  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.h:21
 namespace ns_hkbMoveCharacterModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -358,7 +358,7 @@ void hkbMoveCharacterModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbMoveCharacterModifier_operator_new
 
-// @f4 0x141ef1870
+// @f4 0x141ef1870  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

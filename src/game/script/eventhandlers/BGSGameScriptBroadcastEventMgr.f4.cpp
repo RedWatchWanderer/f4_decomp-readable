@@ -10,7 +10,7 @@
 #include <new>
 #include "enums/BSContainer.h"
 
-// @f4 0x1412e8980
+// @f4 0x1412e8980  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:34
 namespace ns_GameScript_Internal_BroadcastEventManager_DropAllRunningData {
 namespace BSScript { class Object; }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -60,7 +60,7 @@ void GameScript::Internal::BroadcastEventManager::DropAllRunningData()
 }
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_DropAllRunningData
 
-// @f4 0x1412e8b10
+// @f4 0x1412e8b10  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:73
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_BroadcastEventManager_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -225,7 +225,7 @@ bool BroadcastEventManager::LoadGame(
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412e8d80
+// @f4 0x1412e8d80  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:111
 namespace ns_GameScript_Internal_BroadcastEventManager_Register {
 // src: PC_PDB_2019 0x1412e8d80
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -287,7 +287,7 @@ void BroadcastEventManager::Register(const BSTSmartPointer<BSScript::Object>& ap
 } }
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_Register
 
-// @f4 0x1412e8e60
+// @f4 0x1412e8e60  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:120
 namespace ns_GameScript_Internal_BroadcastEventManager_Unregister {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -365,7 +365,7 @@ void BroadcastEventManager::Unregister(const ObjectPtr& apObject)
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_Unregister
 
-// @f4 0x1412e8f40
+// @f4 0x1412e8f40  game/script/eventhandlers/BGSGameScriptBroadcastEventMgr.cpp:133
 namespace ns_GameScript_Internal_BroadcastEventManager_Broadcast {
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -460,7 +460,7 @@ void GameScript::Internal::BroadcastEventManager::Broadcast(BSScript::IVirtualMa
 }
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_Broadcast
 
-// @f4 0x1412e9710
+// @f4 0x1412e9710  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_0f4e478a {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

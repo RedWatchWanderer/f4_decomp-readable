@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "NiPoint3.h"
 
-// @f4 0x141cf7710
+// @f4 0x141cf7710  bsmain/XRegSetting.cpp:72
 namespace ns_RegSettingCollection_WriteSetting {
 struct Setting
 {
@@ -97,7 +97,7 @@ bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting& ar
 }
 }   // namespace ns_RegSettingCollection_WriteSetting
 
-// @f4 0x141cf7950
+// @f4 0x141cf7950  bsmain/XRegSetting.cpp:180
 struct RegSettingCollection {
     void* vtable;
     char keyName[264];
@@ -115,7 +115,7 @@ bool RegSettingCollection::Open(bool create)
     return result;
 }
 
-// @f4 0x141cf79d0
+// @f4 0x141cf79d0  bsmain/XRegSetting.cpp:206
 namespace ns_RegSettingCollection_Close {
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hkey);
 
@@ -136,7 +136,7 @@ extern "C" bool RegSettingCollection_Close(RegSettingCollection* self) {
 }
 }   // namespace ns_RegSettingCollection_Close
 
-// @f4 0x141cf7a10
+// @f4 0x141cf7a10  bsmain/XRegSetting.cpp:226
 namespace ns_RegSettingCollection_GetType {
 struct Request;
 

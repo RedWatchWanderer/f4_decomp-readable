@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x142ae30e0
+// @f4 0x142ae30e0  Havok/common/base/classes/reflections/BaseObjecthkBaseObjectReflection.cpp:53
 extern unsigned char hkBaseObjectClass_2[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, uint32_t, int64_t, int, int64_t, int, int64_t, int64_t, int, int);

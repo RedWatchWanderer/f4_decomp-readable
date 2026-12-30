@@ -45,7 +45,7 @@
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x140734370
+// @f4 0x140734370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -59,7 +59,7 @@ bool BSTempEffectParticle_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call
 
-// @f4 0x1407343c0
+// @f4 0x1407343c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectParticle_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -79,7 +79,7 @@ bool BSTempEffectParticle_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BSTempEffectParticle_lambda_4b841932_operator_call
 
-// @f4 0x140734560
+// @f4 0x140734560  shared/tempeffects/BSTempEffectParticle.cpp:192
 namespace ns_BSTempEffectParticle_Spawn {
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
 namespace BSRandom {
@@ -196,7 +196,7 @@ BSTempEffectParticle::Spawn(TESObjectCELL *apCell, float afLifetime,
 }
 }   // namespace ns_BSTempEffectParticle_Spawn
 
-// @f4 0x140734770
+// @f4 0x140734770  shared/tempeffects/BSTempEffectParticle.cpp:215
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_BSTempEffectParticle_Spawn_NiMatrix3 {
@@ -538,7 +538,7 @@ BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* apCell, float a
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x140734cc0
+// @f4 0x140734cc0  shared/tempeffects/BSTempEffectParticle.cpp:519
 namespace ns_BSTempEffectParticle_SetDecalImpactData {
 class BGSImpactData;
 class BSTempEffectParticle;
@@ -551,7 +551,7 @@ void BSTempEffectParticle_SetDecalImpactData(void *object, void *apObject) {
 }
 }   // namespace ns_BSTempEffectParticle_SetDecalImpactData
 
-// @f4 0x140734ce0
+// @f4 0x140734ce0  shared/tempeffects/BSTempEffectParticle.cpp:477
 namespace ns_BSTempEffectParticle_StartSounds {
 struct NiAVObject {
     uint8_t unk00[0xa0];
@@ -609,7 +609,7 @@ void BSTempEffectParticle::StartSounds()
 }
 }   // namespace ns_BSTempEffectParticle_StartSounds
 
-// @f4 0x140734d70
+// @f4 0x140734d70  shared/tempeffects/BSTempEffectParticle.cpp:494
 namespace ns_BSTempEffectParticle_StopSounds {
 struct BSTempEffectParticle;
 
@@ -660,7 +660,7 @@ void BSTempEffectParticle::StopSounds()
 }
 }   // namespace ns_BSTempEffectParticle_StopSounds
 
-// @f4 0x140734e10
+// @f4 0x140734e10  shared/tempeffects/BSTempEffectParticle.cpp:356
 class ParticleEffectNode;
 struct ParticleSystem;
 struct ParticleEffectRegistry;
@@ -766,7 +766,7 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
         TESObjectREFR_RemoveMasterParticleAddonNodes(particles);
 }
 
-// @f4 0x140734e70
+// @f4 0x140734e70  shared/tempeffects/BSTempEffectParticle.cpp:444
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSTempEffectParticle_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -927,7 +927,7 @@ bool BSTempEffectParticle::Update(float afTimeDelta)
 }   // namespace ns_BSTempEffectParticle_Update
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140735040
+// @f4 0x140735040  shared/tempeffects/BSTempEffectParticle.cpp:316
 namespace ns_BSTempEffectParticle_CheckAttachParticleObject {
 // Reference-counted pointer.
 template <class T>
@@ -1106,7 +1106,7 @@ bool BSTempEffectParticle::CheckAttachParticleObject()
 }
 }   // namespace ns_BSTempEffectParticle_CheckAttachParticleObject
 
-// @f4 0x140735160
+// @f4 0x140735160  shared/tempeffects/BSTempEffectParticle.cpp:184
 namespace ns_BSTempEffectParticle_ctor {
 struct BSTempEffectParticle;
 struct Object2;
@@ -1229,7 +1229,7 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, TESObjectCELL* apC
 }
 }   // namespace ns_BSTempEffectParticle_ctor
 
-// @f4 0x1407354c0
+// @f4 0x1407354c0  shared/tempeffects/BSTempEffectParticle.cpp:563
 namespace ns_BSTempEffectParticle_ResetGravity {
 extern __declspec(thread) unsigned int etMemContextS;
 extern const __m128 DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
@@ -1367,7 +1367,7 @@ void BSTempEffectParticle::ResetGravity(NiAVObject *apObject) {
 }
 }   // namespace ns_BSTempEffectParticle_ResetGravity
 
-// @f4 0x140735650
+// @f4 0x140735650  shared/tempeffects/BSTempEffectParticle.cpp:65
 namespace ns_CloneFromModelHandle {
 extern "C" unsigned char appMain[];
 extern "C" unsigned char str_Resource[];
@@ -1491,7 +1491,7 @@ void CloneFromModelHandle(IntrusivePtr* arspResult, Source* arHandle, uint32_t a
 }
 }   // namespace ns_CloneFromModelHandle
 
-// @f4 0x1407357e0
+// @f4 0x1407357e0  shared/tempeffects/BSTempEffectParticle.cpp:531
 namespace ns_ResetGravityRecursive {
 class NiNode;
 struct NiRTTI
@@ -1679,7 +1679,7 @@ void ResetGravityRecursive(NiAVObject* apObject, BSTScrapSet<NiAVObject*>& arSet
 }
 }   // namespace ns_ResetGravityRecursive
 
-// @f4 0x140735b00
+// @f4 0x140735b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectParticle_lambda_a1a55597_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1693,7 +1693,7 @@ bool BSTempEffectParticle_lambda_a1a55597_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_BSTempEffectParticle_lambda_a1a55597_operator_call
 
-// @f4 0x140735b80
+// @f4 0x140735b80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectParticle_lambda_12f2ec80_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1707,7 +1707,7 @@ bool BSTempEffectParticle_lambda_12f2ec80_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_BSTempEffectParticle_lambda_12f2ec80_operator_call
 
-// @f4 0x140735c10
+// @f4 0x140735c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectParticle_lambda_459409f5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1727,7 +1727,7 @@ bool BSTempEffectParticle_lambda_459409f5_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BSTempEffectParticle_lambda_459409f5_operator_call
 
-// @f4 0x140735c60
+// @f4 0x140735c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectParticle_lambda_459409f5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1747,7 +1747,7 @@ bool BSTempEffectParticle_lambda_459409f5_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_BSTempEffectParticle_lambda_459409f5_helper_func_cdecl
 
-// @f4 0x140735ce0
+// @f4 0x140735ce0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectParticle_lambda_b7085680_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1760,7 +1760,7 @@ bool BSTempEffectParticle_lambda_b7085680_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTempEffectParticle_lambda_b7085680_operator_call
 
-// @f4 0x140735d00
+// @f4 0x140735d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectParticle_lambda_b7085680_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1774,7 +1774,7 @@ bool BSTempEffectParticle_lambda_b7085680_helper_func_cdecl(void* const& aHandle
 }
 }   // namespace ns_BSTempEffectParticle_lambda_b7085680_helper_func_cdecl
 
-// @f4 0x140735d70
+// @f4 0x140735d70  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_NiAVObject {
 // Stand-in for the linked-list node owned by the container.  src: reasoned name
 struct ListNode {
@@ -1813,7 +1813,7 @@ void ClearOwnerContents(Owner* owner, void* arFunctor, bool abFreeMemory) {
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_NiAVObject
 
-// @f4 0x140735dd0
+// @f4 0x140735dd0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_NiAVObject {
 struct TreeNode;
 
@@ -1860,7 +1860,7 @@ void BSTBTreePolicy_ClearNode_NiAVObject(TreeOwner* owner, TreeNode** appNode, v
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_NiAVObject
 
-// @f4 0x140735eb0
+// @f4 0x140735eb0  bscore/bstscrapset.h:82
 namespace ns_BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86 {
 // BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86: in-order walk of a B-tree root: visits each child subtree and key in turn,
 // stopping as soon as a visit asks to stop (returns anything but 1), then the last child.
@@ -1914,7 +1914,7 @@ void KeyTree::BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86(TreeVisitor* arFunc
 }
 }   // namespace ns_BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86
 
-// @f4 0x140735f60
+// @f4 0x140735f60  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect {
 class NiAVObject;
 struct BSTObjectArenaScrapAlloc;
@@ -2047,7 +2047,7 @@ bool NiAVObjectScrapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect
 
-// @f4 0x140736240
+// @f4 0x140736240  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
@@ -2109,7 +2109,7 @@ bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** arpNode
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet
 
-// @f4 0x140736320
+// @f4 0x140736320  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_NiAVObject {
 struct Node {
     char field_00[0x30];
@@ -2147,7 +2147,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Pool* pool, void* arKey, void* 
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_NiAVObject
 
-// @f4 0x1407363c0
+// @f4 0x1407363c0  bscore/bstbtree.h:1018
 namespace ns_BSTBTreePolicy_IterateNode_NiAVObject {
 struct Visitor;
 
@@ -2189,7 +2189,7 @@ int Node::BSTBTreePolicy_IterateNode_NiAVObject(Visitor** arFunctor)
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_NiAVObject
 
-// @f4 0x140736550
+// @f4 0x140736550  bscore/bstbtree.h:251
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -2199,7 +2199,7 @@ void BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
     BSTBTreePolicy_InsertEntryAtRoot_NiAVObject(a, b, c, d, false);
 }
 
-// @f4 0x140736570
+// @f4 0x140736570  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_NiAVObject {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -2220,7 +2220,7 @@ BlockTree* BSTBTree_ctor_NiAVObject(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_NiAVObject
 
-// @f4 0x1407365c0
+// @f4 0x1407365c0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_NiAVObject {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -2241,7 +2241,7 @@ BlockTree* BSTBTreePolicy_ctor_NiAVObject(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_NiAVObject
 
-// @f4 0x140736610
+// @f4 0x140736610  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTScrapSet {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -2262,7 +2262,7 @@ BlockTree* BSTHashMapBase_ctor_NiAVObject_BSTScrapSet(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTScrapSet
 
-// @f4 0x140736660
+// @f4 0x140736660  bscore/bstscrapset.h:48
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2281,7 +2281,7 @@ BlockTree* BSTScrapSet_NiAVObject_ctor(BlockTree* tree)
 	return tree;
 }
 
-// @f4 0x1407366e0
+// @f4 0x1407366e0  shared/tempeffects/BSTempEffectParticle.cpp:110
 namespace ns_BGSParticleObjectCloneTask_ctor {
 extern uint8_t BGSParticleObjectCloneTask_vftable[];
 void IOTask_ctor(uint64_t, uint64_t, uint8_t);
@@ -2303,7 +2303,7 @@ uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *self,uint64_t *arHandle,uin
 }
 }   // namespace ns_BGSParticleObjectCloneTask_ctor
 
-// @f4 0x1407367e0
+// @f4 0x1407367e0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_NiAVObject {
 struct TreeNode {
     uint64_t keys[6];
@@ -2358,7 +2358,7 @@ void NodeTree::BSTBTreePolicy_dtor_NiAVObject()
 }
 }   // namespace ns_BSTBTreePolicy_dtor_NiAVObject
 
-// @f4 0x140736990
+// @f4 0x140736990  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2445,7 +2445,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_NiAVObject(void* apArg1, unsigned c
     return apArg1;
 }
 
-// @f4 0x140736b90
+// @f4 0x140736b90  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -2468,7 +2468,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject(Output* output, SourceT
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_NiAVObject
 
-// @f4 0x140736be0
+// @f4 0x140736be0  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_NiAVObject {
 extern void BSTBTreePolicy_ClearNode_NiAVObject(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -2489,7 +2489,7 @@ void BSTBTreePolicy_ClearImpl_NiAVObject(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_NiAVObject
 
-// @f4 0x140736c40
+// @f4 0x140736c40  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_NiAVObject {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
@@ -2511,14 +2511,14 @@ void BSTBTreePolicy_DeleteNode_NiAVObject(void* apArg1, void* apNode, uint8_t ab
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_NiAVObject
 
-// @f4 0x140736c80
+// @f4 0x140736c80  shared/tempeffects/BSTempEffectParticle.cpp:128
 
 // Does nothing in this class.
 void BGSParticleObjectCloneTask::Finish()
 {
 }
 
-// @f4 0x140736c90
+// @f4 0x140736c90  gamebryo/corelibs/nimain/NiTimeController.inl:84
 // src: reasoned name - the owner of the float this accessor returns.
 class RateHolder
 {
@@ -2535,14 +2535,14 @@ float NiTimeController_GetBeginKeyTime(RateHolder* object)
     return object->unk1C;
 }
 
-// @f4 0x140736ca0
+// @f4 0x140736ca0  gamebryo/corelibs/nimain/NiTimeController.inl:94
 // Returns the float at offset 0x20 of the object, the ninth float slot.
 float NiTimeController_GetEndKeyTime(float* fields)
 {
     return fields[8];
 }
 
-// @f4 0x140736cb0
+// @f4 0x140736cb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:16
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2557,7 +2557,7 @@ void* NiPSysGravityModifier_GetGravityObj(UnkObject* self) {
     return self->unk30;
 }
 
-// @f4 0x140736cc0
+// @f4 0x140736cc0  gamebryo/corelibs/niparticle/NiParticleSystem.inl:59
 namespace ns_NiParticleSystem_GetModifierAt {
 struct Node {
     Node* next;
@@ -2592,7 +2592,7 @@ void* NiParticleSystem::GetModifierAt(uint32_t uiIndex)
 }
 }   // namespace ns_NiParticleSystem_GetModifierAt
 
-// @f4 0x140736d00
+// @f4 0x140736d00  gamebryo/corelibs/niparticle/NiParticleSystem.inl:54
 struct C {
     long long unk00;
     long long unk08;
@@ -2650,7 +2650,7 @@ unsigned int NiParticleSystem_GetModifierCount(C* self)
     return self->unk180;
 }
 
-// @f4 0x140736d10
+// @f4 0x140736d10  shared/tempeffects/BSTempEffectParticle.h:62
 extern const NiRTTI BSTempEffectParticle_ms_RTTI;
 
 
@@ -2660,7 +2660,7 @@ const NiRTTI* BSTempEffectParticle::GetRTTI() const
     return &BSTempEffectParticle_ms_RTTI;
 }
 
-// @f4 0x140736d20
+// @f4 0x140736d20  gamebryo/corelibs/nimain/nitlistbase.inl:36
 struct Object
 {
     uint8_t unk00[0x10];
@@ -2673,7 +2673,7 @@ uint32_t NiTListBase_GetSize(const Object* object)
     return object->value;
 }
 
-// @f4 0x140736d30
+// @f4 0x140736d30  shared/tempeffects/BSTempEffectParticle.h:87
 namespace ns_BSTempEffectParticle_GetType {
 // src: RTTI .?AVBSTempEffectParticle@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2689,7 +2689,7 @@ uint32_t BSTempEffectParticle::GetType()
 }
 }   // namespace ns_BSTempEffectParticle_GetType
 
-// @f4 0x140736d40
+// @f4 0x140736d40  shared/tempeffects/BSTempEffectParticle.cpp:146
 namespace ns_BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess {
 struct BGSParticleObjectCloneTask
 {
@@ -2706,7 +2706,7 @@ void BGSParticleObjectCloneTask::BGSParticleObjectCloneTask_MarkAsAddedToBackgro
 }
 }   // namespace ns_BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess
 
-// @f4 0x140736d50
+// @f4 0x140736d50  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -2719,7 +2719,7 @@ void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* destination, uint32_t destin
     }
 }
 
-// @f4 0x140736dd0
+// @f4 0x140736dd0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_NiAVObject {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
@@ -2739,7 +2739,7 @@ void* BSTBTreePolicy_NewNode_NiAVObject(void* pool)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_NiAVObject
 
-// @f4 0x140736e20
+// @f4 0x140736e20  shared/tempeffects/BSTempEffectParticle.cpp:119
 namespace ns_BGSParticleObjectCloneTask_Process {
 // src: reasoned name
 struct Source {
@@ -2771,20 +2771,20 @@ bool BGSParticleObjectCloneTask::BGSParticleObjectCloneTask_Process()
 }
 }   // namespace ns_BGSParticleObjectCloneTask_Process
 
-// @f4 0x140736ef0
+// @f4 0x140736ef0  shared/tempeffects/BSTempEffectParticle.cpp:125
 
 // Does nothing in this class.
 void BGSParticleObjectCloneTask::Run()
 {
 }
 
-// @f4 0x140736f00
+// @f4 0x140736f00  bscore/bstscrapset.h:35
 // Copies the leading pointer-sized value from src into dst.
 void BSTScrapSet_Entry_Set_NiAVObject(void** dst, void** src) {
     *dst = *src;
 }
 
-// @f4 0x140736f10
+// @f4 0x140736f10  bscore/bsthashmap.h:182
 namespace ns_BSTHashMapBase_SetAt_BSTBTreePolicy {
 void BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet();
 
@@ -2795,7 +2795,7 @@ void BSTHashMapBase_SetAt_BSTBTreePolicy(void)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_BSTBTreePolicy
 
-// @f4 0x140736f20
+// @f4 0x140736f20  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet {
 struct BTreeNode {
     uint64_t keys[6];
@@ -2865,7 +2865,7 @@ bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BTree* tree, const uint64_t
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet
 
-// @f4 0x140737090
+// @f4 0x140737090  bscore/bstbtree.h:883
 struct Slot;
 
 void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** slots, uint32_t first, uint32_t last)
@@ -2881,7 +2881,7 @@ void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** slots, uint32_t first, uint32_t
     }
 }
 
-// @f4 0x142a64070
+// @f4 0x142a64070  shared/tempeffects/BSTempEffectParticle.cpp:56
 namespace ns_init_BSTempEffectParticle_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -2896,7 +2896,7 @@ void init_BSTempEffectParticle_ms_RTTI()
 }
 }   // namespace ns_init_BSTempEffectParticle_ms_RTTI
 
-// @f4 0x142a64090
+// @f4 0x142a64090  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSTempEffectParticle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

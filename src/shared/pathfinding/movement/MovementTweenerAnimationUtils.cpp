@@ -9,7 +9,7 @@
 #include "NiPoint3A.h"
 #include "BSFixedString.h"
 
-// @f4 0x140285a90
+// @f4 0x140285a90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -24,7 +24,7 @@ PairB220* MovementTweenerAnimationUtils_lambda_3763db3e_ctor(PairB220* self, voi
     return self;
 }
 
-// @f4 0x140285ab0
+// @f4 0x140285ab0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -48,7 +48,7 @@ bool HolderStub::MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(voi
     return *this->slot == 0;
 }
 
-// @f4 0x140285af0
+// @f4 0x140285af0  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:143
 namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData {
 extern "C" float fTweenerAnimDurationOffsetS_uValue_str;
 
@@ -122,7 +122,7 @@ bool GetAnimationMovementData(TESObjectREFR const& arObjectToCheckC,
 } // namespace MovementTweenerAnimationUtils
 }   // namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData
 
-// @f4 0x140285c30
+// @f4 0x140285c30  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:178
 struct Arg4;
 
 struct Memberd0_Arg4
@@ -147,7 +147,7 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int6
 	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(auiArg0, auiArg3, apArg4, (unsigned char)auiArg5);
 }
 
-// @f4 0x140286020
+// @f4 0x140286020  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:93
 namespace ns_GetSplitAnimationTweenerData {
 struct UnkValueReader;
 struct UnkScaledValue;
@@ -237,7 +237,7 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
 }
 }   // namespace ns_GetSplitAnimationTweenerData
 
-// @f4 0x140286240
+// @f4 0x140286240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAnimationUtils_lambda_1dd11a5b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -253,7 +253,7 @@ bool MovementTweenerAnimationUtils_lambda_1dd11a5b_operator_call(const uint32_t&
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_1dd11a5b_operator_call
 
-// @f4 0x1402862c0
+// @f4 0x1402862c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAnimationUtils_lambda_667fdee4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -269,7 +269,7 @@ bool MovementTweenerAnimationUtils_lambda_667fdee4_operator_call(const uint32_t&
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_667fdee4_operator_call
 
-// @f4 0x140286350
+// @f4 0x140286350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -289,7 +289,7 @@ bool MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call(void* context, 
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call
 
-// @f4 0x1402863a0
+// @f4 0x1402863a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -309,7 +309,7 @@ bool MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl(ManagedObje
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl
 
-// @f4 0x140286420
+// @f4 0x140286420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -321,7 +321,7 @@ bool MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call(void*, void* aH
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_operator_call
 
-// @f4 0x140286440
+// @f4 0x140286440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -334,7 +334,7 @@ bool MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl(void** aHan
 }
 }   // namespace ns_MovementTweenerAnimationUtils_lambda_7941a3f1_helper_func_cdecl
 
-// @f4 0x1429bf160
+// @f4 0x1429bf160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils;
 void* atexit_atonexit(void*);
@@ -344,7 +344,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTwee
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf170
+// @f4 0x1429bf170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils;
 void* atexit_atonexit(void*);
@@ -354,7 +354,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTween
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf180
+// @f4 0x1429bf180  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAnimationUtils {
 extern float DEG_1_MovementTweenerAnimationUtils;
 extern float real_41700000;
@@ -366,7 +366,7 @@ void init_DEG_15_MovementTweenerAnimationUtils()
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf1a0
+// @f4 0x1429bf1a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementTweenerAnimationUtils {
 extern float DEG_TO_RAD_MovementTweenerAnimationUtils;
 extern float DEG_1_MovementTweenerAnimationUtils;
@@ -377,7 +377,7 @@ void init_DEG_1_MovementTweenerAnimationUtils()
 }
 }   // namespace ns_init_DEG_1_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf1c0
+// @f4 0x1429bf1c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementTweenerAnimationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -386,7 +386,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAnimationUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementTweenerAnimationUtils, 0);
 }
 
-// @f4 0x1429bf1d0
+// @f4 0x1429bf1d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAnimationUtils {
 extern float DEG_15_MovementTweenerAnimationUtils;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerAnimationUtils;
@@ -397,7 +397,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAnimatio
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf1f0
+// @f4 0x1429bf1f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAnimationUtils {
 extern float DEG_1_MovementTweenerAnimationUtils;
 extern float fSmallAngleS_MovementTweenerAnimationUtils;
@@ -408,7 +408,7 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerAnimationUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAnimationUtils
 
-// @f4 0x1429bf210
+// @f4 0x1429bf210  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAnimationUtils {
 extern float DEG_1_MovementTweenerAnimationUtils;
 extern float fSmallAngleSpeedS_MovementTweenerAnimationUtils;

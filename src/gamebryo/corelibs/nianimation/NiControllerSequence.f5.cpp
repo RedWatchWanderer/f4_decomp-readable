@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "types/NiControllerManager.h"
 
-// @f4 0x141c12f40
+// @f4 0x141c12f40  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:92
 namespace ns_NiControllerSequence_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -101,7 +101,7 @@ NiControllerSequence::~NiControllerSequence() {
 }
 }   // namespace ns_NiControllerSequence_dtor
 
-// @f4 0x141c15860
+// @f4 0x141c15860  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1365
 // src: PC_PDB_2019 0x141c15860 (function name)
 // src: PDB 1.10.155 (class, method and parameter names, layouts)
 

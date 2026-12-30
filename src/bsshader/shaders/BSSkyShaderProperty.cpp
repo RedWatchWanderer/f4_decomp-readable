@@ -7,7 +7,7 @@
 #include "shared/FixedString.h"
 #include "fields/BSSkyShaderProperty.h"
 
-// @f4 0x14287beb0
+// @f4 0x14287beb0  bsshader/shaders/BSSkyShaderProperty.cpp:150
 namespace ns_BSSkyShaderProperty_CreateClone {
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -38,7 +38,7 @@ BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& 
 }
 }   // namespace ns_BSSkyShaderProperty_CreateClone
 
-// @f4 0x14287bf40
+// @f4 0x14287bf40  bsshader/shaders/BSSkyShaderProperty.cpp:161
 namespace ns_BSSkyShaderProperty_CopyMembers {
 struct NiRefObject {
     virtual void Unk_00();
@@ -81,7 +81,7 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 }
 }   // namespace ns_BSSkyShaderProperty_CopyMembers
 
-// @f4 0x14287bfe0
+// @f4 0x14287bfe0  bsshader/shaders/BSSkyShaderProperty.cpp:26
 namespace ns_BSSkyShaderProperty_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
@@ -146,7 +146,7 @@ void LoadBinary(BSSkyShaderProperty* property, NiStream& kStream)
 }
 }   // namespace ns_BSSkyShaderProperty_LoadBinary
 
-// @f4 0x14287c090
+// @f4 0x14287c090  bsshader/shaders/BSSkyShaderProperty.cpp:39
 void BSShaderProperty_LinkObject();
 
 void BSSkyShaderProperty_LinkObject(void)
@@ -155,7 +155,7 @@ void BSSkyShaderProperty_LinkObject(void)
     return;
 }
 
-// @f4 0x14287c0a0
+// @f4 0x14287c0a0  bsshader/shaders/BSSkyShaderProperty.cpp:44
 void BSShaderProperty_RegisterStreamables();
 
 void BSSkyShaderProperty_RegisterStreamables(void)
@@ -164,7 +164,7 @@ void BSSkyShaderProperty_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x14287c0b0
+// @f4 0x14287c0b0  bsshader/shaders/BSSkyShaderProperty.cpp:49
 namespace ns_BSSkyShaderProperty_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot0();
@@ -205,7 +205,7 @@ void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
-// @f4 0x14287c110
+// @f4 0x14287c110  bsshader/shaders/BSSkyShaderProperty.cpp:56
 void BSShaderProperty_IsEqual();
 
 void BSSkyShaderProperty_IsEqual(void)
@@ -214,7 +214,7 @@ void BSSkyShaderProperty_IsEqual(void)
     return;
 }
 
-// @f4 0x14287c120
+// @f4 0x14287c120  bsshader/shaders/BSSkyShaderProperty.cpp:19
 namespace ns_BSSkyShaderProperty_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -259,7 +259,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_BSSkyShaderProperty_CreateObject
 
-// @f4 0x14287c260
+// @f4 0x14287c260  bsshader/shaders/BSSkyShaderProperty.cpp:77
 namespace ns_BSSkyShaderProperty_ctor {
 class NiRefObject
 {
@@ -337,7 +337,7 @@ BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
 }
 }   // namespace ns_BSSkyShaderProperty_ctor
 
-// @f4 0x14287c330
+// @f4 0x14287c330  bsshader/shaders/BSSkyShaderProperty.cpp:91
 namespace ns_BSSkyShaderProperty_dtor {
 struct BSSkyShaderProperty;
 struct Object2;
@@ -433,7 +433,7 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
 }
 }   // namespace ns_BSSkyShaderProperty_dtor
 
-// @f4 0x14287c3f0
+// @f4 0x14287c3f0  bsshader/shaders/BSSkyShaderProperty.cpp:104
 class BSSkyShaderProperty;
 
 unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
@@ -441,7 +441,7 @@ unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
     return 7u;
 }
 
-// @f4 0x14287c620
+// @f4 0x14287c620  bsshader/shaders/BSSkyShaderProperty.cpp:258
 struct SkyTexture;
 class SkyTextureVisitor {
 public:
@@ -465,7 +465,7 @@ int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVi
     return status;
 }
 
-// @f4 0x14287c680
+// @f4 0x14287c680  bsshader/shaders/BSSkyShaderProperty.cpp:19
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSSkyShaderProperty_CreateObject();
 
@@ -496,7 +496,7 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14287c6f0
+// @f4 0x14287c6f0  bsshader/shaders/BSSkyShaderProperty.h:65
 namespace ns_BSSkyShaderProperty_GetBaseTexture {
 class NiTexture;
 struct BSSkyShaderProperty {
@@ -510,7 +510,7 @@ void* BSSkyShaderProperty_GetBaseTexture(const BSSkyShaderProperty* obj)
 }
 }   // namespace ns_BSSkyShaderProperty_GetBaseTexture
 
-// @f4 0x14287c700
+// @f4 0x14287c700  bsshader/shaders/BSSkyShaderProperty.h:30
 namespace ns_BSSkyShaderProperty_GetRTTI {
 class NiRTTI;
 class BSSkyShaderProperty;
@@ -523,7 +523,7 @@ const NiRTTI* BSSkyShaderProperty_GetRTTI(const BSSkyShaderProperty*)
 }
 }   // namespace ns_BSSkyShaderProperty_GetRTTI
 
-// @f4 0x14287c710
+// @f4 0x14287c710  bsshader/shaders/BSSkyShaderProperty.h:95
 namespace ns_BSSkyShaderProperty_GetVCOnly {
 struct BSSkyShaderProperty {
     char pad00[0xa8];
@@ -538,7 +538,7 @@ bool BSSkyShaderProperty::GetVCOnly()
 }
 }   // namespace ns_BSSkyShaderProperty_GetVCOnly
 
-// @f4 0x142b4df00
+// @f4 0x142b4df00  bsshader/shaders/BSSkyShaderProperty.cpp:71
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSkyShaderProperty_ms_RTTI;

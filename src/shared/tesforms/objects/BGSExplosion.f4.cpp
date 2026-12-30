@@ -13,7 +13,7 @@
 #include "types/TESFullName.h"
 #include "enums/ENUM_LOD_MULT.h"
 
-// @f4 0x1402ed140
+// @f4 0x1402ed140  shared/tesforms/objects/BGSExplosion.cpp:158
 namespace ns_BGSExplosion_ctor {
 class NiPoint3 {
 public:
@@ -127,7 +127,7 @@ BGSExplosion::BGSExplosion() {
 }
 }   // namespace ns_BGSExplosion_ctor
 
-// @f4 0x1402ed960
+// @f4 0x1402ed960  shared/tesforms/objects/BGSExplosion.cpp:361
 namespace ns_BGSExplosion_Clone3D {
 class NiNode;
 class NiAVObject;
@@ -341,7 +341,7 @@ void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& ar
 }
 }   // namespace ns_BGSExplosion_Clone3D
 
-// @f4 0x1402ee090
+// @f4 0x1402ee090  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSExplosion, 90, 34, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 90 (0x5a); then it sets its own vtable.  src: RTTI (the vtables it stores)

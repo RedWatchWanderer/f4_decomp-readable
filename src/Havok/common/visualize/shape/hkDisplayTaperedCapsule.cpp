@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141aabf00
+// @f4 0x141aabf00  Havok/common/visualize/shape/hkDisplayTaperedCapsule.cpp:16
 namespace ns_hkDisplayTaperedCapsule_ctor {
 
 extern hkVector4f g_vectorfConstants_29_m128_f32_0; // (1,0,0,0)
@@ -59,7 +59,7 @@ hkDisplayTaperedCapsule::hkDisplayTaperedCapsule(const hkVector4f& top, const hk
 }
 }   // namespace ns_hkDisplayTaperedCapsule_ctor
 
-// @f4 0x141aabfa0
+// @f4 0x141aabfa0  Havok/common/visualize/shape/hkDisplayTaperedCapsule.cpp:24
 namespace ns_hkDisplayTaperedCapsule_buildGeometry {
 class hkDisplayTaperedCapsule;
 class hkDisplayTaperedCapsule {
@@ -112,7 +112,7 @@ void hkDisplayTaperedCapsule::buildGeometry()
 }
 }   // namespace ns_hkDisplayTaperedCapsule_buildGeometry
 
-// @f4 0x141aac060
+// @f4 0x141aac060  Havok/common/visualize/shape/hkDisplayTaperedCapsule.cpp:31
 // Empty stub: returns immediately without touching any state.
 void hkDisplayTaperedCapsule_getWireframeGeometry() {
 }
@@ -126,7 +126,7 @@ void hkDisplayTaperedCapsule_dtor(void)
     return;
 }
 
-// @f4 0x141aac080
+// @f4 0x141aac080  Havok/common/visualize/shape/hkDisplayTaperedCapsule.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

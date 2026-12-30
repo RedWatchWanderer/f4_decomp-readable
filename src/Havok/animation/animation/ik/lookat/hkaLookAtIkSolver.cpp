@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaLookAtIkSolver.h"
 
-// @f4 0x1420355a0
+// @f4 0x1420355a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:490
 namespace ns_hkMath_quadAtan_hkaLookAtIkSolver {
 // hkMath SSE constants (not in the symbol map; bound by address).
 extern __declspec(align(16)) const int hkMath_hkSse_signMask[4];  // hkSse_signMask
@@ -75,7 +75,7 @@ __m128 __cdecl hkMath::LocalQuadAtan(const __m128& inX)
 }
 }   // namespace ns_hkMath_quadAtan_hkaLookAtIkSolver
 
-// @f4 0x142035810
+// @f4 0x142035810  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkaLookAtIkSolver {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -160,7 +160,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hkaLookAtIkSolver
 
-// @f4 0x142035940
+// @f4 0x142035940  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1721
 namespace ns_hkMath_quadSinCos_hkaLookAtIkSolver {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -258,7 +258,7 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSinCos_hkaLookAtIkSolver
 
-// @f4 0x142035ac0
+// @f4 0x142035ac0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_hkaLookAtIkSolver (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -314,7 +314,7 @@ extern "C" __m128 hkMath_quadAsin_hkaLookAtIkSolver(const __m128* apIn)
     return _mm_xor_ps(vResult, vSign);
 }
 
-// @f4 0x142035bc0
+// @f4 0x142035bc0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkaLookAtIkSolver {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -367,7 +367,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkaLookAtIkSolver
 
-// @f4 0x142035ce0
+// @f4 0x142035ce0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkaLookAtIkSolver {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -460,7 +460,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hkaLookAtIkSolver
 
-// @f4 0x142035e20
+// @f4 0x142035e20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2138
 namespace ns_hkMath_asin_hkaLookAtIkSolver {
 extern "C" {
 extern const __m128 hkMath_hkSse_floatOne;   // one
@@ -514,7 +514,7 @@ float asin(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_asin_hkaLookAtIkSolver
 
-// @f4 0x142035f30
+// @f4 0x142035f30  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_hkaLookAtIkSolver {
 // src: PC_PDB_2019 0x14187a520
 
@@ -573,7 +573,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_hkaLookAtIkSolver
 
-// @f4 0x142036ed0
+// @f4 0x142036ed0  Havok/animation/animation/ik/lookat/hkaLookAtIkSolver.cpp:251
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")

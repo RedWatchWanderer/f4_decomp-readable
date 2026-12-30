@@ -7,7 +7,7 @@
 #include "shared/AlwaysMatchFunctor.h"
 #include "Actor.h"
 
-// @f4 0x141045770
+// @f4 0x141045770  game/ai/combat/CombatInventory.cpp:384
 namespace ns_CombatInventory_lambda_26edd084_operator_call {
 class TBO_InstanceData
 {
@@ -225,7 +225,7 @@ BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_ope
 }
 }   // namespace ns_CombatInventory_lambda_26edd084_operator_call
 
-// @f4 0x141045e10
+// @f4 0x141045e10  game/ai/combat/CombatInventory.cpp:552
 namespace ns_CombatInventory_lambda_be1f6e86_operator_call {
 class TBO_InstanceData
 {
@@ -456,7 +456,7 @@ BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(B
 }
 }   // namespace ns_CombatInventory_lambda_be1f6e86_operator_call
 
-// @f4 0x141048620
+// @f4 0x141048620  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_26edd084 {
 class TBO_InstanceData
 {
@@ -680,7 +680,7 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_26edd084(const B
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_26edd084
 
-// @f4 0x1410488a0
+// @f4 0x1410488a0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_be1f6e86 {
 class TBO_InstanceData
 {

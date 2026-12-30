@@ -20,7 +20,7 @@
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
 
-// @f4 0x1402c2af0
+// @f4 0x1402c2af0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:113
 namespace ns_BGSSceneActionNPCResponseDialogue_StartAction {
 class Actor;
 class AIProcess;
@@ -364,7 +364,7 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* apParentScene) {
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_StartAction
 
-// @f4 0x1402c2fd0
+// @f4 0x1402c2fd0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:251
 namespace ns_BGSSceneActionNPCResponseDialogue_EndAction {
 class AIProcess;
 class Actor;
@@ -683,7 +683,7 @@ void BGSSceneActionNPCResponseDialogue::EndAction(BGSScene *apParentScene) {
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_EndAction
 
-// @f4 0x1402c31a0
+// @f4 0x1402c31a0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:305
 namespace ns_BGSSceneActionNPCResponseDialogue_UpdateAction {
 class AIProcess;
 class Actor;
@@ -1059,7 +1059,7 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_UpdateAction
 
-// @f4 0x1402c3700
+// @f4 0x1402c3700  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:458
 namespace ns_BGSSceneActionNPCResponseDialogue_InitLoadGame {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1279,7 +1279,7 @@ void BGSSceneActionNPCResponseDialogue::InitLoadGame(BGSScene* apParentScene, BG
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_InitLoadGame
 
-// @f4 0x1402c3790
+// @f4 0x1402c3790  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:63
 namespace ns_BGSSceneActionNPCResponseDialogue_GetCurrentTopic {
 class BGSScene;
 
@@ -1468,7 +1468,7 @@ TESTopic* BGSSceneActionNPCResponseDialogue::GetCurrentTopic(BGSScene* apParentS
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_GetCurrentTopic
 
-// @f4 0x1402c3880
+// @f4 0x1402c3880  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:88
 namespace ns_BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo {
 class BGSScene;
 
@@ -1656,7 +1656,7 @@ TESTopicInfo* BGSSceneActionNPCResponseDialogue::GetCurrentTopicInfo(BGSScene* a
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo
 
-// @f4 0x1402c3970
+// @f4 0x1402c3970  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:475
 namespace ns_BGSSceneActionNPCResponseDialogue_GetActionPercentDone {
 class BGSScene;
 class DialogueResponse;

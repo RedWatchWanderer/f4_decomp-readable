@@ -4,17 +4,17 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x141defd00
+// @f4 0x141defd00  Havok/common/geometryutilities/classes/reflections/hkMeshTextureReflection.cpp:119
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMeshTextureRawBufferDescriptor() {
 }
 
-// @f4 0x141defd10
+// @f4 0x141defd10  Havok/common/geometryutilities/classes/reflections/hkMeshTextureReflection.cpp:125
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMeshTextureRawBufferDescriptor() {
 }
 
-// @f4 0x141defd20
+// @f4 0x141defd20  Havok/common/geometryutilities/mesh/hkMeshTexture.h:61
 struct Obj
 {
     void* hkMeshTexture_RawBufferDescriptor_ctor();
@@ -25,7 +25,7 @@ void* Obj::hkMeshTexture_RawBufferDescriptor_ctor()
     return this;
 }
 
-// @f4 0x141defd30
+// @f4 0x141defd30  Havok/common/geometryutilities/mesh/hkMeshTexture.h:52
 // src: PC_PDB_2019 0x141defd30
 namespace hkMeshTexture {
 class RawBufferDescriptor {
@@ -39,7 +39,7 @@ void * hkMeshTexture::RawBufferDescriptor::operator new(unsigned __int64, void *
     return arg1;
 }
 
-// @f4 0x142b057d0
+// @f4 0x142b057d0  Havok/common/geometryutilities/classes/reflections/hkMeshTextureReflection.cpp:159
 namespace ns_init_hkMeshTextureClass {
 extern char hkMeshTextureEnums[];
 extern char hkReferencedObjectClass_2[];
@@ -53,7 +53,7 @@ void init_hkMeshTextureClass()
 }
 }   // namespace ns_init_hkMeshTextureClass
 
-// @f4 0x142b05830
+// @f4 0x142b05830  Havok/common/geometryutilities/classes/reflections/hkMeshTextureReflection.cpp:109
 extern unsigned char hkMeshTexture_RawBufferDescriptorClass_Members[];
 extern unsigned char hkMeshTextureRawBufferDescriptorClass[];
 

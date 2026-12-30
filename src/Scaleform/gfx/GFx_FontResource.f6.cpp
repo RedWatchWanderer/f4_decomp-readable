@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x142303950
+// @f4 0x142303950  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_unsigned_short {
 namespace Scaleform
 {
@@ -76,7 +76,7 @@ UPInt Format<unsigned short>(const MsgFormat::Sink& result, const char* fmt, uns
 }
 }   // namespace ns_Scaleform_Format_unsigned_short
 
-// @f4 0x1423039e0
+// @f4 0x1423039e0  Scaleform/kernel/SF_MsgFormat.h:1272
 namespace ns_Scaleform_Format_unsigned_short_unsigned_short {
 namespace Scaleform
 {

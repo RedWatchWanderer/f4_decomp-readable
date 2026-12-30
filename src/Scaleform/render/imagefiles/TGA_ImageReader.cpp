@@ -6,7 +6,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/RefCountedBlock.h"
 
-// @f4 0x14241fad0
+// @f4 0x14241fad0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
 
 struct Object
@@ -23,7 +23,7 @@ Object* Scaleform_Render_FileHeaderReader_18_ctor(Object* apThis, unsigned __int
 	return apThis;
 }
 
-// @f4 0x14241fb40
+// @f4 0x14241fb40  Scaleform/render/imagefiles/TGA_ImageReader.cpp:38
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ctor {
 struct TGAFileImageSource;
 
@@ -93,7 +93,7 @@ void Scaleform_Render_TGA_TGAFileImageSource_dtor(TGAFileImageSource* owner)
 }
 }   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_dtor
 
-// @f4 0x14241fbf0
+// @f4 0x14241fbf0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_TGA_ImageReader {
 struct SharedBuffer
 {
@@ -300,21 +300,21 @@ typedef void (*TgaVTableFn)();
 TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 }   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_scalar_deleting_dtor
 
-// @f4 0x14241ff60
+// @f4 0x14241ff60  Scaleform/render/imagefiles/tga_imagefile.h:33
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_TGA_FileReader_GetFormat()
 {
     return 0x5;
 }
 
-// @f4 0x14241ff70
+// @f4 0x14241ff70  Scaleform/render/imagefiles/Render_ImageFile.h:81
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_ImageFileHandler_GetFormat()
 {
     return 0x1;
 }
 
-// @f4 0x14241ff80
+// @f4 0x14241ff80  Scaleform/render/imagefiles/TGA_ImageReader.cpp:43
 // Returns a constant nonzero status value.
 // src: reasoned name -- unconditional "true"/success predicate.
 int AlwaysTrue()
@@ -322,21 +322,21 @@ int AlwaysTrue()
     return 1;
 }
 
-// @f4 0x14241ff90
+// @f4 0x14241ff90  Scaleform/render/imagefiles/Render_ImageFile.h:82
 // Always false (a trivial override).
 bool Scaleform_Render_ImageFileHandler_IsReader()
 {
     return false;
 }
 
-// @f4 0x14241ffa0
+// @f4 0x14241ffa0  Scaleform/render/imagefiles/Render_ImageFile.h:89
 // Always true (a trivial override).
 bool Scaleform_Render_ImageFileReader_IsReader()
 {
     return true;
 }
 
-// @f4 0x14241ffb0
+// @f4 0x14241ffb0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:173
 struct UnknownData
 {
     uint32_t unknown000;
@@ -353,14 +353,14 @@ bool Scaleform_Render_ImageScanlineBufferImpl_IsValid(const UnknownData* object)
     return false;
 }
 
-// @f4 0x14241ffd0
+// @f4 0x14241ffd0  Scaleform/render/imagefiles/Render_ImageFile.h:83
 // Always false (a trivial override).
 bool Scaleform_Render_ImageFileHandler_IsWriter()
 {
     return false;
 }
 
-// @f4 0x142420100
+// @f4 0x142420100  Scaleform/render/imagefiles/TGA_ImageReader.cpp:48
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ReadHeader {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/TGA_ImageReader.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -891,7 +891,7 @@ bool TGAFileImageSource::ReadHeader(MemoryHeap *pheap)
 }}}
 }   // namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ReadHeader
 
-// @f4 0x142420410
+// @f4 0x142420410  Scaleform/render/imagefiles/TGA_ImageReader.cpp:232
 namespace ns_Scaleform_Render_TGA_FileReader_ReadImageSource {
 struct MemoryHeap {
     virtual void s0();
@@ -984,7 +984,7 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
 }
 }   // namespace ns_Scaleform_Render_TGA_FileReader_ReadImageSource
 
-// @f4 0x142b37e00
+// @f4 0x142b37e00  Scaleform/render/imagefiles/TGA_ImageReader.cpp:245
 void atexit_Scaleform_Render_TGA_FileReader_Instance();
 void atexit_atonexit(void (*cleanup)());
 

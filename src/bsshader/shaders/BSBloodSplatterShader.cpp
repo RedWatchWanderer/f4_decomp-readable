@@ -14,7 +14,7 @@
 #include "types/BSRenderPass.h"
 #include "types/BSReloadShaderI.h"
 
-// @f4 0x142832b20
+// @f4 0x142832b20  bsshader/shaders/BSBloodSplatterShader.cpp:50
 namespace ns_BSBloodSplatterShader_ctor {
 // src: PC_PDB_2019 0x142832b20 (declaration types; members are read and written at byte offsets)
 // BSBloodSplatterShader::BSBloodSplatterShader(void) (symbols file); callees BSShader::BSShader(char const *),
@@ -67,7 +67,7 @@ BSBloodSplatterShader::BSBloodSplatterShader() : BSShader("BloodSplatter")
 }
 }   // namespace ns_BSBloodSplatterShader_ctor
 
-// @f4 0x142832bc0
+// @f4 0x142832bc0  bsshader/shaders/BSBloodSplatterShader.cpp:65
 namespace ns_BSBloodSplatterShader_dtor {
 extern "C" void* BSBloodSplatterShader_vftable_NiRefObject;
 extern "C" void* BSBloodSplatterShader_vftable_BSReloadShaderI;
@@ -99,7 +99,7 @@ extern "C" void BSBloodSplatterShader_dtor(BSBloodSplatterShader* self)
 }
 }   // namespace ns_BSBloodSplatterShader_dtor
 
-// @f4 0x142832c20
+// @f4 0x142832c20  bsshader/shaders/BSBloodSplatterShader.cpp:123
 namespace ns_BSBloodSplatterShader_RestoreTechnique {
 struct BloodSplatterShaderState {
     uint32_t dirtyFlags;
@@ -153,7 +153,7 @@ void BSBloodSplatterShader::RestoreTechnique()
 }
 }   // namespace ns_BSBloodSplatterShader_RestoreTechnique
 
-// @f4 0x142832cb0
+// @f4 0x142832cb0  bsshader/shaders/BSBloodSplatterShader.cpp:76
 namespace ns_BSBloodSplatterShader_SetupTechnique {
 
 struct RendererState {
@@ -268,7 +268,7 @@ bool BSBloodSplatterShader::SetupTechnique(unsigned int auiCurrentPass) {
 }
 }   // namespace ns_BSBloodSplatterShader_SetupTechnique
 
-// @f4 0x142833440
+// @f4 0x142833440  bsshader/shaders/BSBloodSplatterShader.cpp:209
 
 class BSBloodSplatterShader {
 public:
@@ -280,7 +280,7 @@ void BSBloodSplatterShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
 
-// @f4 0x142833450
+// @f4 0x142833450  bsshader/shaders/BSBloodSplatterShader.cpp:220
 namespace ns_BSBloodSplatterShader_GetTechniqueName {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -300,7 +300,7 @@ void BSBloodSplatterShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBu
 }
 }   // namespace ns_BSBloodSplatterShader_GetTechniqueName
 
-// @f4 0x1428337c0
+// @f4 0x1428337c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSBloodSplatterShader_lambda_fcd1d6f3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -313,7 +313,7 @@ bool BSBloodSplatterShader_lambda_fcd1d6f3_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BSBloodSplatterShader_lambda_fcd1d6f3_operator_call
 
-// @f4 0x142833850
+// @f4 0x142833850  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -324,7 +324,7 @@ bool BSBloodSplatterShader_lambda_9af8c162_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x142833870
+// @f4 0x142833870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSBloodSplatterShader_lambda_9af8c162_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -347,7 +347,7 @@ struct BSBloodSplatterShader {const void* vtable0;void* field8;const void* vtabl
 BSBloodSplatterShader* BSBloodSplatterShader::BSBloodSplatterShader_scalar_deleting_dtor(unsigned flags){vtable0=BSBloodSplatterShader_vftable_NiRefObject;vtable10=BSBloodSplatterShader_vftable_BSReloadShaderI;NiRefObject* p=BSBloodSplatterShader_spDefaultFlareTexture;BSBloodSplatterShader_pInstance=0;if(p){BSBloodSplatterShader_spDefaultFlareTexture=0;if(!_InterlockedDecrement(&p->count))p->DeleteThis();}BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_BSBloodSplatterShader_scalar_deleting_dtor
 
-// @f4 0x142833970
+// @f4 0x142833970  bsshader/BSShaderUtil.h:247
 namespace ns_BSShaderUtil_GetXMFromNi {
 struct NiTransform {
 	__m128 m_Rotate[3];
@@ -403,11 +403,11 @@ DirectX::XMMATRIX BSShaderUtil::GetXMFromNi(const NiTransform& kNi)
 }
 }   // namespace ns_BSShaderUtil_GetXMFromNi
 
-// @f4 0x1428339f0
+// @f4 0x1428339f0  bsshader/ShadowSceneNode.h:439
 struct Obj { char m_pad[1]; };
 Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return (Obj*)(self + 0x218); }
 
-// @f4 0x142833a00
+// @f4 0x142833a00  bsshader/BSShader.h:192
 // An object with a pointer at +0x38.
 struct Holder
 {
@@ -427,7 +427,7 @@ void* BSShader_QBSGraphicsTexture(const Holder* a_holder)
 	return a_holder ? a_holder->m_value : 0;
 }
 
-// @f4 0x142833a10
+// @f4 0x142833a10  bsshader/ImageSpaceTexture.h:80
 // An object with a signed 32-bit value at +0x10.
 struct Signed
 {
@@ -444,7 +444,7 @@ int Signed::ImageSpaceTexture_QIsRenderTarget()
 	return m_value >= 0;
 }
 
-// @f4 0x142833a20
+// @f4 0x142833a20  bsshader/BSShaderUtil.h:241
 // Replaces the w component of a with the x component of b.
 __m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
 {
@@ -453,7 +453,7 @@ __m128 BSShaderUtil_SetW(const __m128* a, const __m128* b)
     return _mm_shuffle_ps(r, r, 0x27);
 }
 
-// @f4 0x142b4bcc0
+// @f4 0x142b4bcc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader();
@@ -464,7 +464,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader
 
-// @f4 0x142b4bcd0
+// @f4 0x142b4bcd0  bsshader/shaders/BSBloodSplatterShader.cpp:36
 void atexit_atonexit(void (*)());
 void atexit_BSBloodSplatterShader_spDefaultFlareTexture();
 

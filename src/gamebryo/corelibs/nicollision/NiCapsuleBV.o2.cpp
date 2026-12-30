@@ -4,7 +4,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsuleBV.h"
 
-// @f4 0x141bed720
+// @f4 0x141bed720  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:352
 
 
 class NiIntersectorStorage

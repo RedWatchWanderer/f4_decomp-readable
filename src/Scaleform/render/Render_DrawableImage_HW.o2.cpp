@@ -8,7 +8,7 @@
 #include <math.h>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x1423f67b0
+// @f4 0x1423f67b0  Scaleform/render/Render_DrawableImage_HW.cpp:137
 namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard {
 struct DICommand_Draw;
 struct DrawableImage;
@@ -34,7 +34,7 @@ void Scaleform_Render_DICommand_Draw_ExecuteDiscard(DICommand_Draw* apThis)
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard
 
-// @f4 0x1423fa310
+// @f4 0x1423fa310  Scaleform/render/Render_DrawableImage_HW.cpp:26
 struct RenderImage;
 struct TextureImage;
 struct TextureManager;
@@ -70,7 +70,7 @@ bool Scaleform_Render_DICommand_CreateTexture_ExecuteHW(TextureImageRef* destina
     return Scaleform_Render_DrawableImage_createTextureFromManager(destination->image, source->image, manager);
 }
 
-// @f4 0x1423fa350
+// @f4 0x1423fa350  Scaleform/render/Render_DrawableImage_HW.cpp:109
 namespace ns_Scaleform_Render_DICommand_Draw_ExecuteHW {
 // src: PC_PDB_2019 0x1423fa350
 // Scaleform::Render::DICommand_Draw::ExecuteHW (Render_DrawableImage_HW.cpp): draws a tree root into a drawable image,
@@ -240,7 +240,7 @@ namespace Render
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ExecuteHW
 
-// @f4 0x1423faa60
+// @f4 0x1423faa60  Scaleform/render/Render_DrawableImage_HW.cpp:306
 struct Cls {
     uint8_t unk00[0x10];
     void* unk10;
@@ -274,13 +274,13 @@ extern "C" void* Scaleform_Render_DICommand_Compare_ExecuteHWCopyAction(Cls* sel
     return reinterpret_cast<void*(*)(void*, void**, void*)>(vtbl5[0x35])(v3, out, r9);
 }
 
-// @f4 0x1423fb300
+// @f4 0x1423fb300  Scaleform/render/Render_DrawableImage_HW.cpp:366
 // Does nothing (an empty override or callback).
 void Scaleform_Render_DICommand_Threshold_ExecuteHWCopyAction()
 {
 }
 
-// @f4 0x1423fb310
+// @f4 0x1423fb310  Scaleform/render/Render_DrawableImage_HW.cpp:43
 struct Src
 {
     uint64_t a;      // 0x00
@@ -311,7 +311,7 @@ void Scaleform_Render_DICommand_ApplyFilter_ExecuteHWGetImages(Src* src, uint64_
     out[3] = f0.y;
 }
 
-// @f4 0x1423fb360
+// @f4 0x1423fb360  Scaleform/render/Render_DrawableImage_HW.cpp:274
 namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteHWGetImages {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_HW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -509,7 +509,7 @@ void DICommand_CopyPixels::ExecuteHWGetImages( DrawableImage** images, Size<floa
 }}
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteHWGetImages
 
-// @f4 0x1423fb3d0
+// @f4 0x1423fb3d0  Scaleform/render/Renderer2D.h:66
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -520,7 +520,7 @@ void* Scaleform_Render_Renderer2D_GetImpl(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x1423fb3e0
+// @f4 0x1423fb3e0  Scaleform/render/render_types2d.h:452
 struct Object;
 struct Arg1;
 
@@ -545,7 +545,7 @@ Arg1* Scaleform_Render_Rect_long_GetSize(Object* apThis, Arg1* apArg1)
 	return apArg1;
 }
 
-// @f4 0x1423fb400
+// @f4 0x1423fb400  Scaleform/render/render_types2d.h:65
 // movss dword ptr [rcx + 4], xmm1. // src: reasoned name
 
 void Scaleform_Render_Size_float_SetHeight(void* self, float h)
@@ -553,7 +553,7 @@ void Scaleform_Render_Size_float_SetHeight(void* self, float h)
     *(float*)((char*)self + 4) = h;
 }
 
-// @f4 0x1423fb410
+// @f4 0x1423fb410  Scaleform/render/render_types2d.h:64
 // Stores the second of two incoming floats in the object's first field.
 struct FloatHolder {
     float value;  // 0x00
@@ -564,7 +564,7 @@ void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
     object->value = value;
 }
 
-// @f4 0x142b36570
+// @f4 0x142b36570  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

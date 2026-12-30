@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 
-// @f4 0x14278c8f0
+// @f4 0x14278c8f0  bsscript/BSScriptUnlinkedTypes.cpp:1234
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 

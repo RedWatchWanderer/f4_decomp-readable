@@ -7,7 +7,7 @@
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
 
-// @f4 0x140667e50
+// @f4 0x140667e50  shared/facegen/BSFaceGenAnimationData.cpp:611
 struct LipResourceEntry {
   unsigned fileID[3];
   volatile unsigned Ctrl;
@@ -134,7 +134,7 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
   return bChanged;
 }
 
-// @f4 0x140669840
+// @f4 0x140669840  shared/facegen/BSFaceGenAnimationData.cpp:443
 namespace ns_BlendOutLipFile {
 // src: PC_PDB_2019 0x140669840
 namespace

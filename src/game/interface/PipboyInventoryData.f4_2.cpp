@@ -7,7 +7,7 @@
 #include "ENUM_FORM_ID.h"
 #include "shared/PipboyValue.h"
 
-// @f4 0x140c0f980
+// @f4 0x140c0f980  game/interface/PipboyInventoryData.cpp:757
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

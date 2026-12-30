@@ -17,7 +17,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x14178f300
+// @f4 0x14178f300  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -112,7 +112,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase(Walker* queryC
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase
 
-// @f4 0x14178f540
+// @f4 0x14178f540  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase {
 class hknpCollisionQueryCollector;
 // sets the first transform to the one from the query space into the instance space (not bound yet)
@@ -306,7 +306,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(hknpCollisionQue
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase
 
-// @f4 0x14178f880
+// @f4 0x14178f880  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 

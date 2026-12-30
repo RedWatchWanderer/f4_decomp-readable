@@ -7,7 +7,7 @@
 #include <type_traits>
 #include "shared/PolymorphicObject.h"
 
-// @f4 0x1407990d0
+// @f4 0x1407990d0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode {
 struct Tag {};
 
@@ -82,7 +82,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
 }
 }   // namespace ns_BSTArray_Add_BSPathingNode
 
-// @f4 0x1407991a0
+// @f4 0x1407991a0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation {
 extern "C" void BSPathingNode_ctor_BSPathingLocation_NiPoint3(void* self, void* a, void* b);
 extern "C" void BSPathingLocation_dtor(void* self);
@@ -108,7 +108,7 @@ extern "C" void BSTArray_ConstructItems_BSPathingNode_BSPathingLocation(Cls* sel
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSPathingLocation
 
-// @f4 0x140799210
+// @f4 0x140799210  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint {
 class PathingRequestClosePoint;
 namespace { class PathBuilderClosePointPath; }
@@ -168,7 +168,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint
 
-// @f4 0x140799330
+// @f4 0x140799330  bspathfinding/BSPathingSolution.h:417
 namespace ns_BSPathingSolution_AddPathingNode {
 struct PositionVector {
     float x;
@@ -216,7 +216,7 @@ uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryVa
 }
 }   // namespace ns_BSPathingSolution_AddPathingNode
 
-// @f4 0x140799380
+// @f4 0x140799380  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -233,7 +233,7 @@ uint32_t Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1407993c0
+// @f4 0x1407993c0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -318,7 +318,7 @@ bool ClosePointPathBuilderFactory::BuildPath(const PathingRequestPtr& request, C
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint
 
-// @f4 0x142a66640
+// @f4 0x142a66640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderClosePoint {
 extern float DEG_1_PathBuilderClosePoint;
 extern float DEG_15_PathBuilderClosePoint;
@@ -330,7 +330,7 @@ void init_DEG_15_PathBuilderClosePoint()
 }
 }   // namespace ns_init_DEG_15_PathBuilderClosePoint
 
-// @f4 0x142a66660
+// @f4 0x142a66660  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathBuilderClosePoint {
 extern float DEG_TO_RAD_PathBuilderClosePoint;
 extern float DEG_1_PathBuilderClosePoint;
@@ -341,7 +341,7 @@ void init_DEG_1_PathBuilderClosePoint()
 }
 }   // namespace ns_init_DEG_1_PathBuilderClosePoint
 
-// @f4 0x142a66680
+// @f4 0x142a66680  shared/pathfinding/builders/PathBuilderClosePoint.cpp:95
 namespace ns_init_autoRegisterPathBuilderClosePointPath {
 extern "C" {
 int PathingRequestClosePoint_GetClassType();
@@ -358,7 +358,7 @@ int init_autoRegisterPathBuilderClosePointPath() {
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosePointPath
 
-// @f4 0x142a666b0
+// @f4 0x142a666b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderClosePoint {
 extern float DEG_15_PathBuilderClosePoint;
 extern float fMaxAngleToConsiderForwardC_PathBuilderClosePoint;
@@ -369,7 +369,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderClosePoint()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderClosePoint
 
-// @f4 0x142a666d0
+// @f4 0x142a666d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderClosePoint {
 extern float DEG_1_PathBuilderClosePoint;
 extern float fSmallAngleS_PathBuilderClosePoint;
@@ -380,7 +380,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderClosePoint()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderClosePoint
 
-// @f4 0x142a666f0
+// @f4 0x142a666f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint {
 extern float DEG_1_PathBuilderClosePoint;
 extern float fSmallAngleSpeedS_PathBuilderClosePoint;

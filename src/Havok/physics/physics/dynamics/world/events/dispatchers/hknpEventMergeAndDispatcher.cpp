@@ -13,7 +13,7 @@
 #include "types/hknpEvent.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417745b0
+// @f4 0x1417745b0  Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher.cpp:16
 void hknpEventDispatcher_ctor(void* object);
 
 extern const char hknpEventMergeAndDispatcher_vftable;
@@ -36,7 +36,7 @@ EventDispatcher* hknpEventMergeAndDispatcher_ctor(EventDispatcher* object)
     return object;
 }
 
-// @f4 0x1417745f0
+// @f4 0x1417745f0  Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher.cpp:20
 namespace ns_hknpEventMergeAndDispatcher_exec {
 struct hknpBinaryBodyEvent : hknpEvent {
   int m_bodyIds[2];
@@ -141,7 +141,7 @@ void hknpEventMergeAndDispatcher::exec(const hkCommand &command) {
 }
 }   // namespace ns_hknpEventMergeAndDispatcher_exec
 
-// @f4 0x141774880
+// @f4 0x141774880  Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher.cpp:57
 namespace ns_hknpEventMergeAndDispatcher_flushRemainingEvents {
 // src: PC_PDB_2019 0x141774880
 struct hknpEvent {
@@ -265,7 +265,7 @@ void hknpEventMergeAndDispatcher::flushRemainingEvents() {
 }
 }   // namespace ns_hknpEventMergeAndDispatcher_flushRemainingEvents
 
-// @f4 0x141774b60
+// @f4 0x141774b60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpEventMergeAndDispatcher {
 // src: PC_PDB_2019 0x140060630 (twin 0x141774b60)
 
@@ -351,7 +351,7 @@ void hknpEventMergeAndDispatcher_dtor(hknpEventMergeAndDispatcher* buffer)
 }
 }   // namespace ns_hknpEventMergeAndDispatcher_dtor
 
-// @f4 0x141774c30
+// @f4 0x141774c30  Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -366,7 +366,7 @@ void hknpEventMergeAndDispatcher_operator_delete(GameObject* object, uint64_t in
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141774d40
+// @f4 0x141774d40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141774d40)
 
@@ -401,7 +401,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher
 
-// @f4 0x141774da0
+// @f4 0x141774da0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack {
 struct IntArray;
 
@@ -438,7 +438,7 @@ void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(Entr
 }
 }   // namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack
 
-// @f4 0x141774e30
+// @f4 0x141774e30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher {
 // src: PC_PDB_2019 0x140060630 (twin 0x141774e30)
 
@@ -476,7 +476,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher
 
-// @f4 0x141774eb0
+// @f4 0x141774eb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher {
 struct IntArray;
 

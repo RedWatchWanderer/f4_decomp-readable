@@ -13,7 +13,7 @@
 #include "types/BGSNumericIDIndex.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x140d098b0
+// @f4 0x140d098b0  game/savegame/buffers/BGSSaveGameBuffer.cpp:25
 namespace ns_BGSSaveGameBuffer_ctor {
 extern const void* const BGSSaveGameBuffer_vftable[];
 
@@ -33,7 +33,7 @@ BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* buffer)
 }
 }   // namespace ns_BGSSaveGameBuffer_ctor
 
-// @f4 0x140d098d0
+// @f4 0x140d098d0  game/savegame/buffers/BGSSaveGameBuffer.cpp:32
 namespace ns_BGSSaveGameBuffer_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -72,7 +72,7 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 }
 }   // namespace ns_BGSSaveGameBuffer_dtor
 
-// @f4 0x140d09940
+// @f4 0x140d09940  game/savegame/buffers/BGSSaveGameBuffer.cpp:39
 namespace ns_BGSSaveGameBuffer_GetVersion {
 extern void* pSaveLoadManager;
 void BGSSaveLoadManager_GetMinorVersion(void*);
@@ -83,7 +83,7 @@ void BGSSaveGameBuffer_GetVersion()
 }
 }   // namespace ns_BGSSaveGameBuffer_GetVersion
 
-// @f4 0x140d09960
+// @f4 0x140d09960  game/savegame/buffers/BGSSaveGameBuffer.cpp:46
 void SaveGameDataToFileFunction(char*, char*, uint32_t);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
 extern char* pSaveLoadManager;
@@ -109,7 +109,7 @@ void BGSSaveGameBuffer_Save(char* self, char* apFile)
     }
 }
 
-// @f4 0x140d09a20
+// @f4 0x140d09a20  game/savegame/buffers/BGSSaveGameBuffer.cpp:118
 namespace ns_BGSSaveGameBuffer_SaveFormID {
 // src: PC_PDB_2019 0x140d09a20
 // Packs a numeric form ID into a 3-byte index and writes it to the buffer.
@@ -164,7 +164,7 @@ void BGSSaveGameBuffer::SaveFormID(unsigned int aiFormID, unsigned int aiUnusued
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveFormID
 
-// @f4 0x140d09aa0
+// @f4 0x140d09aa0  game/savegame/buffers/BGSSaveGameBuffer.cpp:126
 namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm {
 // src: PC_PDB_2019 0x140d09aa0
 // Packs a form's numeric ID into a 3-byte index and writes it to the buffer.
@@ -226,7 +226,7 @@ void BGSSaveGameBuffer::SaveFormID(const TESForm* apForm, unsigned int aiUnusued
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm
 
-// @f4 0x140d09b30
+// @f4 0x140d09b30  game/savegame/buffers/BGSSaveGameBuffer.cpp:137
 namespace ns_BGSSaveGameBuffer_SaveString {
 // src: PC_PDB_2019 0x140d09b30
 // Writes a 2-byte length, then the string bytes if the length is non-zero.
@@ -291,7 +291,7 @@ void BGSSaveGameBuffer::SaveString(const char* apString, unsigned int aiUnusuedM
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveString
 
-// @f4 0x140d09c10
+// @f4 0x140d09c10  game/savegame/buffers/BGSSaveGameBuffer.cpp:218
 namespace ns_BGSSaveGameBuffer_StartVariableSizedValue {
 // src: PC_PDB_2019 0x140d09c10
 // Writes a '#' marker at the current position and returns the prior position.
@@ -343,7 +343,7 @@ unsigned int BGSSaveGameBuffer::StartVariableSizedValue()
 }
 }   // namespace ns_BGSSaveGameBuffer_StartVariableSizedValue
 
-// @f4 0x140d09c70
+// @f4 0x140d09c70  game/savegame/buffers/BGSSaveGameBuffer.cpp:230
 namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue {
 // src: PC_PDB_2019 0x140d09c70
 // Writes the value shifted left by 2 with its size class (1, 2 or 4 bytes) in the low 2 bits.
@@ -406,7 +406,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue)
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue
 
-// @f4 0x140d09d80
+// @f4 0x140d09d80  game/savegame/buffers/BGSSaveGameBuffer.cpp:260
 namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2 {
 // src: PC_PDB_2019 0x140d09d80
 // Writes the value shifted left by 2 with its size class at aiPosition, shifting the buffer when the encoding grows.
@@ -472,7 +472,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue, uns
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2
 
-// @f4 0x140d09eb0
+// @f4 0x140d09eb0  game/savegame/buffers/BGSSaveGameBuffer.cpp:185
 namespace ns_BGSSaveGameBuffer_SaveDataEndian {
 struct StreamSettings {
     uint8_t unk00[0x3c];
@@ -508,7 +508,7 @@ void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* apData, uin
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataEndian
 
-// @f4 0x140d09f30
+// @f4 0x140d09f30  game/savegame/buffers/BGSSaveGameBuffer.cpp:156
 namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3 {
 
 
@@ -548,7 +548,7 @@ void BGSSaveGameBuffer::SaveData(const NiMatrix3* apData, unsigned int auiSize, 
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3
 
-// @f4 0x140d09fd0
+// @f4 0x140d09fd0  game/savegame/buffers/BGSSaveGameBuffer.cpp:172
 namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A {
 struct NiPoint4
 {
@@ -590,7 +590,7 @@ void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* apD
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A
 
-// @f4 0x140d0a090
+// @f4 0x140d0a090  game/savegame/buffers/BGSSaveGameBuffer.cpp:75
 namespace ns_BGSSaveGameBuffer_SaveDataToBuffer {
 extern "C" void* memcpy_2(void* dst, const void* src, size_t size);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -618,7 +618,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, cons
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer
 
-// @f4 0x140d0a220
+// @f4 0x140d0a220  game/savegame/buffers/BGSSaveGameBuffer.cpp:332
 namespace ns_BGSSaveGameBuffer_ShiftBuffer {
 
 class BGSSaveGameBuffer
@@ -721,7 +721,7 @@ void* BGSSaveGameBuffer_scalar_deleting_dtor(BGSSaveGameBuffer* p, unsigned int 
 }
 }   // namespace ns_BGSSaveGameBuffer_scalar_deleting_dtor
 
-// @f4 0x140d0a340
+// @f4 0x140d0a340  game/savegame/buffers/BGSSaveGameBuffer.h:118
 namespace ns_BGSSaveGameBuffer_GetActor {
 class BGSSaveGameBuffer;
 
@@ -731,7 +731,7 @@ int BGSSaveGameBuffer_GetActor(const BGSSaveGameBuffer*)
 }
 }   // namespace ns_BGSSaveGameBuffer_GetActor
 
-// @f4 0x140d0a350
+// @f4 0x140d0a350  game/savegame/buffers/BGSSaveGameBuffer.h:116
 class BGSSaveGameBuffer;
 
 int BGSSaveGameBuffer_GetForm(const BGSSaveGameBuffer*)
@@ -739,7 +739,7 @@ int BGSSaveGameBuffer_GetForm(const BGSSaveGameBuffer*)
     return 0;
 }
 
-// @f4 0x140d0a360
+// @f4 0x140d0a360  game/savegame/buffers/BGSSaveGameBuffer.h:117
 namespace ns_BGSSaveGameBuffer_GetReference {
 class BGSSaveGameBuffer;
 

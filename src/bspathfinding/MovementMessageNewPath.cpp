@@ -14,7 +14,7 @@
 #include "shared/IBSTCreator.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1425540c0
+// @f4 0x1425540c0  bspathfinding/MovementMessageNewPath.cpp:35
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -26,7 +26,7 @@ void MovementMessage_dtor(void* self)
     *(void**)self = MovementMessage_vftable;
 }
 
-// @f4 0x1425540e0
+// @f4 0x1425540e0  bspathfinding/MovementMessageNewPath.cpp:41
 namespace ns_MovementMessage_FixupNumericID {
 class MovementMessage;
 
@@ -36,7 +36,7 @@ void MovementMessage_FixupNumericID(MovementMessage* object)
 }
 }   // namespace ns_MovementMessage_FixupNumericID
 
-// @f4 0x1425540f0
+// @f4 0x1425540f0  bspathfinding/MovementMessageNewPath.cpp:46
 namespace ns_MovementMessage_GetPathFollowerActionInterface {
 class MovementMessage;
 
@@ -46,7 +46,7 @@ int MovementMessage_GetPathFollowerActionInterface(const MovementMessage*)
 }
 }   // namespace ns_MovementMessage_GetPathFollowerActionInterface
 
-// @f4 0x142554100
+// @f4 0x142554100  bspathfinding/MovementMessageNewPath.cpp:69
 extern char MovementMessage_vftable[];
 extern char MovementMessagePathEvent_vftable[];
 
@@ -65,7 +65,7 @@ void MovementMessagePathEvent_dtor(char* self)
     *reinterpret_cast<char**>(self) = MovementMessage_vftable;
 }
 
-// @f4 0x142554150
+// @f4 0x142554150  bspathfinding/MovementMessageNewPath.cpp:76
 namespace ns_MovementMessagePathEvent_Write {
 class MovementMessagePathEvent;
 
@@ -93,7 +93,7 @@ void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingS
 }
 }   // namespace ns_MovementMessagePathEvent_Write
 
-// @f4 0x142554170
+// @f4 0x142554170  bspathfinding/MovementMessageNewPath.cpp:84
 namespace ns_MovementMessagePathEvent_Read {
 class MovementMessagePathEvent;
 
@@ -122,7 +122,7 @@ void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingSt
 }
 }   // namespace ns_MovementMessagePathEvent_Read
 
-// @f4 0x142554190
+// @f4 0x142554190  bspathfinding/MovementMessageNewPath.cpp:92
 namespace ns_MovementMessagePathEvent_FixupNumericID {
 class MovementMessageNewPath;
 
@@ -132,7 +132,7 @@ void MovementMessagePathEvent_FixupNumericID(MovementMessageNewPath* object)
 }
 }   // namespace ns_MovementMessagePathEvent_FixupNumericID
 
-// @f4 0x1425541a0
+// @f4 0x1425541a0  bspathfinding/MovementMessageNewPath.cpp:54
 namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
@@ -142,7 +142,7 @@ struct MovementMessagePathEvent : RC { virtual ~MovementMessagePathEvent(); W<vo
 MovementMessagePathEvent::MovementMessagePathEvent() : m10(0) {}
 }   // namespace ns_MovementMessagePathEvent_ctor_MovementMessageNewPath
 
-// @f4 0x1425541c0
+// @f4 0x1425541c0  bspathfinding/MovementMessageNewPath.cpp:63
 namespace ns_MovementMessagePathEvent_ctor_BSTSmartPointer {
 struct RefObj8 { void* vt; volatile long refCount; };
 struct PathEventPtr { RefObj8* p; PathEventPtr(const PathEventPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
@@ -151,7 +151,7 @@ class MovementMessagePathEvent : public MovementMessage { public: MovementMessag
 MovementMessagePathEvent::MovementMessagePathEvent(const PathEventPtr& aspRequest) : door(aspRequest) {}
 }   // namespace ns_MovementMessagePathEvent_ctor_BSTSmartPointer
 
-// @f4 0x1425541f0
+// @f4 0x1425541f0  bspathfinding/MovementMessageNewPath.cpp:101
 namespace ns_MovementMessageNewPath_Write {
 class MovementMessageNewPath;
 
@@ -182,7 +182,7 @@ void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStrea
 }
 }   // namespace ns_MovementMessageNewPath_Write
 
-// @f4 0x142554230
+// @f4 0x142554230  bspathfinding/MovementMessageNewPath.cpp:111
 namespace ns_MovementMessageNewPath_Read {
 struct BSPathingStreamRead
 {
@@ -211,7 +211,7 @@ void MovementMessageNewPath::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_MovementMessageNewPath_Read
 
-// @f4 0x1425542a0
+// @f4 0x1425542a0  bspathfinding/MovementMessageNewPath.cpp:131
 namespace ns_MovementMessagePathComplete_ctor {
 // src: Bethesda's BSTSmartPointer (intrusive count at the given offset)
 struct MovementPathRef
@@ -279,7 +279,7 @@ MovementMessagePathComplete* MovementMessagePathComplete::MovementMessagePathCom
 }
 }   // namespace ns_MovementMessagePathComplete_ctor
 
-// @f4 0x1425542f0
+// @f4 0x1425542f0  bspathfinding/MovementMessageNewPath.cpp:136
 namespace ns_MovementMessagePathComplete_dtor {
 struct MessageOperations;
 
@@ -359,7 +359,7 @@ void MovementMessagePathComplete::MovementMessagePathComplete_dtor()
 }
 }   // namespace ns_MovementMessagePathComplete_dtor
 
-// @f4 0x1425543d0
+// @f4 0x1425543d0  bspathfinding/MovementMessageNewPath.cpp:154
 namespace ns_MovementMessagePathFailed_ctor {
 extern uint8_t MovementMessagePathEvent_vftable[];
 extern uint8_t MovementMessagePathFailed_vftable[];
@@ -386,7 +386,7 @@ uint64_t * MovementMessagePathFailed_ctor(uint64_t *self,int64_t *aspRequest,uin
 }
 }   // namespace ns_MovementMessagePathFailed_ctor
 
-// @f4 0x142554420
+// @f4 0x142554420  bspathfinding/MovementMessageNewPath.cpp:159
 namespace ns_MovementMessagePathFailed_dtor {
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -466,7 +466,7 @@ MovementMessagePathFailed::~MovementMessagePathFailed() throw()
 }
 }   // namespace ns_MovementMessagePathFailed_dtor
 
-// @f4 0x142554500
+// @f4 0x142554500  bspathfinding/MovementMessageNewPath.cpp:177
 namespace ns_MovementMessagePathCleared_ctor {
 extern uint8_t MovementMessagePathEvent_vftable[];
 extern uint8_t MovementMessagePathCleared_vftable[];
@@ -493,7 +493,7 @@ uint64_t * MovementMessagePathCleared_ctor(uint64_t *self,int64_t *aspRequest,ui
 }
 }   // namespace ns_MovementMessagePathCleared_ctor
 
-// @f4 0x142554550
+// @f4 0x142554550  bspathfinding/MovementMessageNewPath.cpp:182
 namespace ns_MovementMessagePathCleared_dtor {
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -573,7 +573,7 @@ MovementMessagePathCleared::~MovementMessagePathCleared() throw()
 }
 }   // namespace ns_MovementMessagePathCleared_dtor
 
-// @f4 0x1425545f0
+// @f4 0x1425545f0  bssystem/bstcreatefactory.h:124
 // src: RTTI — the two vtables in this unit identify AutoRegisterFactory and
 // AutoRegisterCreator instantiated for MovementMessageNewPath.
 extern "C" {
@@ -595,7 +595,7 @@ void* AutoRegisterCreator_MovementMessageNewPath_ctor(void* self, void* key)
     return self;
 }
 
-// @f4 0x142554640
+// @f4 0x142554640  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessagePathComplete {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -665,7 +665,7 @@ AutoRegisterCreator<MovementMessagePathComplete, BSTSmartPointerPathingFactoryMa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePathComplete
 
-// @f4 0x142554690
+// @f4 0x142554690  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessagePathFailed {
 
 class MovementMessagePathFailed
@@ -713,7 +713,7 @@ AutoRegisterCreator<MovementMessagePathFailed, MovementMessageFactories>::AutoRe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePathFailed
 
-// @f4 0x1425546e0
+// @f4 0x1425546e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -765,7 +765,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageNewPath, MovementMessage >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageNewPath
 
-// @f4 0x142554730
+// @f4 0x142554730  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessagePathComplete {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -817,7 +817,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathComplete, MovementMessa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePathComplete
 
-// @f4 0x142554780
+// @f4 0x142554780  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessagePathFailed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -869,7 +869,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathFailed, MovementMessage
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePathFailed
 
-// @f4 0x1425547d0
+// @f4 0x1425547d0  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageNewPath;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageNewPath;
@@ -911,7 +911,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint3
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath
 
-// @f4 0x142554890
+// @f4 0x142554890  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessagePathComplete {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathComplete;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathComplete;
@@ -953,7 +953,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, 
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessagePathComplete
 
-// @f4 0x142554950
+// @f4 0x142554950  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessagePathFailed {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathFailed;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathFailed;
@@ -1510,7 +1510,7 @@ void* MovementMessagePathFailed_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementMessagePathFailed_scalar_deleting_dtor
 
-// @f4 0x142555080
+// @f4 0x142555080  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1570,7 +1570,7 @@ MovementMessage* BSTDerivedCreator<MovementMessageNewPath, MovementMessage>::Cre
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Create
 
-// @f4 0x1425550f0
+// @f4 0x1425550f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Create {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -1627,7 +1627,7 @@ MovementMessagePathComplete* BSTDerivedCreator_MovementMessagePathComplete_Movem
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Create
 
-// @f4 0x142555160
+// @f4 0x142555160  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Create {
 // Creates a MovementMessagePathFailed message on the game heap.  src: RTTI (vtable name)
 
@@ -1681,7 +1681,7 @@ MovementMessagePathFailed* BSTDerivedCreator_MovementMessagePathFailed_MovementM
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Create
 
-// @f4 0x1425551d0
+// @f4 0x1425551d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1695,7 +1695,7 @@ void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, Mov
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x1425551f0
+// @f4 0x1425551f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1709,7 +1709,7 @@ void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142555210
+// @f4 0x142555210  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1723,7 +1723,7 @@ void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, 
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142555230
+// @f4 0x142555230  bspathfinding/MovementMessageNewPath.h:177
 namespace ns_MovementMessagePathCleared_GetType {
 extern int MovementMessagePathFailed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1738,7 +1738,7 @@ int MovementMessagePathCleared_GetType()
 }
 }   // namespace ns_MovementMessagePathCleared_GetType
 
-// @f4 0x142555270
+// @f4 0x142555270  bspathfinding/MovementMessageNewPath.h:125
 extern int MovementMessagePathComplete_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -1751,7 +1751,7 @@ int MovementMessagePathComplete_GetType()
     return MovementMessagePathComplete_GetClassType_icrc;
 }
 
-// @f4 0x1425552b0
+// @f4 0x1425552b0  bspathfinding/MovementMessageNewPath.h:151
 namespace ns_MovementMessagePathFailed_GetType {
 extern int MovementMessagePathFailed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1766,7 +1766,7 @@ int MovementMessagePathFailed_GetType()
 }
 }   // namespace ns_MovementMessagePathFailed_GetType
 
-// @f4 0x142b3fab0
+// @f4 0x142b3fab0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementMessageNewPath {
 extern float DEG_1_MovementMessageNewPath;
 extern float real_41700000;
@@ -1778,7 +1778,7 @@ void init_DEG_15_MovementMessageNewPath()
 }
 }   // namespace ns_init_DEG_15_MovementMessageNewPath
 
-// @f4 0x142b3fad0
+// @f4 0x142b3fad0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementMessageNewPath {
 extern float DEG_TO_RAD_MovementMessageNewPath;
 extern float DEG_1_MovementMessageNewPath;
@@ -1789,7 +1789,7 @@ void init_DEG_1_MovementMessageNewPath()
 }
 }   // namespace ns_init_DEG_1_MovementMessageNewPath
 
-// @f4 0x142b3faf0
+// @f4 0x142b3faf0  bspathfinding/MovementMessageNewPath.cpp:25
 extern int MovementMessageNewPath_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessageNewPath[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1807,7 +1807,7 @@ void init_autoRegisterMovementMessageNewPath()
     atexit_atonexit(atexit_autoRegisterMovementMessageNewPath);
 }
 
-// @f4 0x142b3fb40
+// @f4 0x142b3fb40  bspathfinding/MovementMessageNewPath.cpp:26
 namespace ns_init_autoRegisterMovementMessagePathComplete {
 extern int MovementMessagePathComplete_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessagePathComplete[];
@@ -1827,7 +1827,7 @@ void init_autoRegisterMovementMessagePathComplete()
 }
 }   // namespace ns_init_autoRegisterMovementMessagePathComplete
 
-// @f4 0x142b3fb90
+// @f4 0x142b3fb90  bspathfinding/MovementMessageNewPath.cpp:27
 namespace ns_init_autoRegisterMovementMessagePathFailed {
 extern int MovementMessagePathFailed_GetClassType_icrc;
 extern unsigned char autoRegisterMovementMessagePathFailed[];
@@ -1847,7 +1847,7 @@ void init_autoRegisterMovementMessagePathFailed()
 }
 }   // namespace ns_init_autoRegisterMovementMessagePathFailed
 
-// @f4 0x142b3fbe0
+// @f4 0x142b3fbe0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageNewPath {
 extern float DEG_15_MovementMessageNewPath;
 extern float fMaxAngleToConsiderForwardC_MovementMessageNewPath;
@@ -1858,7 +1858,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageNewPath(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageNewPath
 
-// @f4 0x142b3fc00
+// @f4 0x142b3fc00  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementMessageNewPath;
 extern float fSmallAngleS_MovementMessageNewPath;
 
@@ -1867,7 +1867,7 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageNewPath()
     fSmallAngleS_MovementMessageNewPath = DEG_1_MovementMessageNewPath;
 }
 
-// @f4 0x142b3fc20
+// @f4 0x142b3fc20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageNewPath {
 extern float DEG_1_MovementMessageNewPath;
 extern float fSmallAngleSpeedS_MovementMessageNewPath;

@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x14250fc20
+// @f4 0x14250fc20  bspathfinding/BSNavmeshTriangle.cpp:130
 struct Stream
 {
     virtual void v0();
@@ -45,7 +45,7 @@ void Data::BSNavmeshTriangle_Write(Stream* aStream)
     aStream->WriteUInt32(id);
 }
 
-// @f4 0x14250fcd0
+// @f4 0x14250fcd0  bspathfinding/BSNavmeshTriangle.cpp:146
 // Input stream with typed reads and the data version.
 struct BSPathingStreamRead {
     virtual void v00();
@@ -106,7 +106,7 @@ void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
     }
 }
 
-// @f4 0x14250fde0
+// @f4 0x14250fde0  bspathfinding/BSNavmeshTriangle.cpp:27
 
 // src: PC_PDB_2019 0x14250fde0
 int BSNavmeshTriangle::Rotate(int aiManualDir)

@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de1580
+// @f4 0x141de1580  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbComputeRotationToTargetModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbComputeRotationToTargetModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbComputeRotationToTargetModifierInternalState
 
-// @f4 0x141de15a0
+// @f4 0x141de15a0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState(hkbCompu
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifierInternalState
 
-// @f4 0x141de15b0
+// @f4 0x141de15b0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:76
 extern unsigned char hkbComputeRotationToTargetModifierInternalState_vftable[];
 
 void* getVtablehkbComputeRotationToTargetModifierInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbComputeRotationToTargetModifierInternalState()
     return hkbComputeRotationToTargetModifierInternalState_vftable;
 }
 
-// @f4 0x141de15c0
+// @f4 0x141de15c0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.h:29
 namespace ns_hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbComputeRotationToTargetModifierInternalState;
 
@@ -82,14 +82,14 @@ void* hkbComputeRotationToTargetModifierInternalState_dtor(hkbComputeRotationToT
 }
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_dtor
 
-// @f4 0x141de15e0
+// @f4 0x141de15e0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.h:24
 // src: PC_PDB_2019 0x141de15e0  static void* hkbComputeRotationToTargetModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbComputeRotationToTargetModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141de15f0
+// @f4 0x141de15f0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -133,7 +133,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbComputeRotationToTargetModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afaf10
+// @f4 0x142afaf10  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:56
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbComputeRotationToTargetModifierInternalStateClass[];
@@ -145,7 +145,7 @@ void init_hkbComputeRotationToTargetModifierInternalStateClass()
     hkClass_ctor(hkbComputeRotationToTargetModifierInternalStateClass, "hkbComputeRotationToTargetModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbComputeRotationToTargetModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afaf80
+// @f4 0x142afaf80  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbComputeRotationToTargetModifierInternalStateTypeInfo {
 struct ReflectionType
 {

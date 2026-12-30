@@ -16,7 +16,7 @@
 #include "types/bhkICharOrientationController.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141e168c0
+// @f4 0x141e168c0  bshavok/bhkQuadOrientationController.cpp:633
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
 class bhkQuadOrientationController;
 
@@ -26,7 +26,7 @@ void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* obje
 }
 }   // namespace ns_bhkQuadOrientationController_SetSizeImpl
 
-// @f4 0x141e168d0
+// @f4 0x141e168d0  bshavok/bhkQuadOrientationController.cpp:170
 
 // Four floats in one 16-byte record.  src: reasoned name
 struct Vec4 {
@@ -72,7 +72,7 @@ void UpdateVectors(UpdateTarget* target, GameObject* obj)
     }
 }
 
-// @f4 0x141e16a50
+// @f4 0x141e16a50  bshavok/bhkQuadOrientationController.cpp:242
 namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl {
 class bhkCharacterController {
 public:
@@ -130,7 +130,7 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 }
 }   // namespace ns_bhkQuadOrientationController_AdjustCastBasedOnSupportImpl
 
-// @f4 0x141e16b60
+// @f4 0x141e16b60  bshavok/bhkQuadOrientationController.cpp:642
 class bhkQuadOrientationController;
 
 // src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -138,7 +138,7 @@ void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientatio
 {
 }
 
-// @f4 0x141e16e70
+// @f4 0x141e16e70  bshavok/bhkQuadOrientationController.cpp:328
 struct ObjectElement
 {
     float unknown000;
@@ -171,7 +171,7 @@ bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Othe
     return result;
 }
 
-// @f4 0x141e16ff0
+// @f4 0x141e16ff0  bshavok/bhkQuadOrientationController.cpp:366
 namespace ns_bhkQuadOrientationController_ResetSupportImpl {
 
 class bhkQuadOrientationController : public bhkICharOrientationController
@@ -197,7 +197,7 @@ void bhkQuadOrientationController::ResetSupportImpl()
 }
 }   // namespace ns_bhkQuadOrientationController_ResetSupportImpl
 
-// @f4 0x141e17030
+// @f4 0x141e17030  bshavok/bhkQuadOrientationController.cpp:626
 namespace ns_bhkQuadOrientationController_IsReleasableImpl {
 class bhkQuadOrientationController;
 
@@ -207,7 +207,7 @@ bool bhkQuadOrientationController_IsReleasableImpl(const bhkQuadOrientationContr
 }
 }   // namespace ns_bhkQuadOrientationController_IsReleasableImpl
 
-// @f4 0x141e17040
+// @f4 0x141e17040  bshavok/bhkQuadOrientationController.cpp:372
 namespace ns_bhkQuadOrientationController_ClearSupportHeight {
 
 class bhkQuadOrientationController : public bhkICharOrientationController
@@ -234,7 +234,7 @@ void bhkQuadOrientationController::ClearSupportHeight()
 }
 }   // namespace ns_bhkQuadOrientationController_ClearSupportHeight
 
-// @f4 0x141e170d0
+// @f4 0x141e170d0  bshavok/bhkQuadOrientationController.cpp:406
 extern "C" float real_3f800000;
 
 extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self, uint32_t index, __m128* out)
@@ -252,7 +252,7 @@ extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self
     return count != 0;
 }
 
-// @f4 0x141e17b00
+// @f4 0x141e17b00  bshavok/bhkQuadOrientationController.cpp:70
 namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call {
 // Four-float SIMD vector.
 struct hkVector4
@@ -327,7 +327,7 @@ int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVis
 }
 }   // namespace ns_bhkQuadOrientationController_lambda_39e30753_operator_call
 
-// @f4 0x141e17c10
+// @f4 0x141e17c10  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_39e30753 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -352,7 +352,7 @@ int BSTArray_ForEach_lambda_39e30753(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_39e30753
 
-// @f4 0x141e17d30
+// @f4 0x141e17d30  bshavok/bhkQuadOrientationController.cpp:493
 struct hknpBSWorld;
 
 struct Collector
@@ -443,7 +443,7 @@ void hknpBSQuadOrientationCollector_dtor(void* self)
     *(void**)self = hkBaseObject_vftable;
 }
 
-// @f4 0x141e17e30
+// @f4 0x141e17e30  bshavok/bhkQuadOrientationController.h:26
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -503,7 +503,7 @@ uint64_t * hknpBSQuadOrientationCollector_scalar_deleting_dtor(uint64_t *argumen
 }
 }   // namespace ns_hknpBSQuadOrientationCollector_scalar_deleting_dtor
 
-// @f4 0x141e17f30
+// @f4 0x141e17f30  bshavok/bhkQuadOrientationController.cpp:494
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #undef hkSse_floatTwo
@@ -698,7 +698,7 @@ void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
 }
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x142b149e0
+// @f4 0x142b149e0  bshavok/bhkQuadOrientationController.cpp:42
 class BSFixedString;
 
 extern BSFixedString StabilityBackC;
@@ -712,7 +712,7 @@ void init_StabilityBackC()
     atexit_atonexit(atexit_StabilityBackC);
 }
 
-// @f4 0x142b14a10
+// @f4 0x142b14a10  bshavok/bhkQuadOrientationController.cpp:41
 namespace ns_init_StabilityFrontC {
 class BSFixedString;
 
@@ -728,7 +728,7 @@ void init_StabilityFrontC()
 }
 }   // namespace ns_init_StabilityFrontC
 
-// @f4 0x142b14a40
+// @f4 0x142b14a40  bshavok/bhkQuadOrientationController.cpp:43
 class BSFixedString;
 
 extern BSFixedString StabilityLeftC;
@@ -742,7 +742,7 @@ void init_StabilityLeftC()
     atexit_atonexit(atexit_StabilityLeftC);
 }
 
-// @f4 0x142b14a70
+// @f4 0x142b14a70  bshavok/bhkQuadOrientationController.cpp:44
 namespace ns_init_StabilityRightC {
 class BSFixedString;
 
@@ -758,7 +758,7 @@ void init_StabilityRightC()
 }
 }   // namespace ns_init_StabilityRightC
 
-// @f4 0x142b14aa0
+// @f4 0x142b14aa0  bshavok/bhkQuadOrientationController.cpp:39
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -780,7 +780,7 @@ void InitINISetting_bUseCastFromOffset_Havok()
     atexit_atonexit(atexit_bUseCastFromOffset);
 }
 
-// @f4 0x142b14b00
+// @f4 0x142b14b00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController {
 extern float fHk2BSScaleSC_bhkQuadOrientationController;
 extern float fBS2HkScaleSC_bhkQuadOrientationController;
@@ -792,7 +792,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkQuadOrientationController
 
-// @f4 0x142b14b20
+// @f4 0x142b14b20  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkQuadOrientationController;
 extern float vBS2HkScaleSC_bhkQuadOrientationController;
 extern float vBS2HkScaleSC_m128_f32_1_bhkQuadOrientationController;

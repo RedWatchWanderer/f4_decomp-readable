@@ -16,7 +16,7 @@
 #include "types/GROUP_REACTION.h"
 #include "enums/FIGHT_REACTION.h"
 
-// @f4 0x140165180
+// @f4 0x140165180  shared/formcomponents/TESReactionForm.cpp:1403
 struct ByteStream {
     uint64_t unk00;
     uint64_t unk08;
@@ -54,7 +54,7 @@ void GROUP_REACTION_LoadFrom(Record* out, ByteStream* stream)
     out->head = head.value;
 }
 
-// @f4 0x140165250
+// @f4 0x140165250  shared/formcomponents/TESReactionForm.cpp:49
 namespace ns_TESReactionForm_ctor {
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows TESReactionForm: BSSimpleList<GROUP_REACTION*> m_reactionList at +8 here. A plain pair until the real type is written.
 struct PairOfUInt32 {
@@ -80,7 +80,7 @@ TESReactionForm* TESReactionForm_ctor(TESReactionForm* p)
 }
 }   // namespace ns_TESReactionForm_ctor
 
-// @f4 0x140165280
+// @f4 0x140165280  shared/formcomponents/TESReactionForm.cpp:57
 namespace ns_TESReactionForm_dtor {
 struct Member8
 {
@@ -106,7 +106,7 @@ void TESReactionForm_dtor(TESReactionForm* apThis)
 }
 }   // namespace ns_TESReactionForm_dtor
 
-// @f4 0x1401652c0
+// @f4 0x1401652c0  shared/formcomponents/TESReactionForm.cpp:65
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -118,7 +118,7 @@ void TESReactionForm_InitializeDataComponent(UnkObject* self) {
     self->unk18 = 14;
 }
 
-// @f4 0x1401652d0
+// @f4 0x1401652d0  shared/formcomponents/TESReactionForm.cpp:74
 namespace ns_TESReactionForm_ClearDataComponent {
 class TESReactionForm;
 extern "C" void TESReactionForm_FreeReactionList(void* self);
@@ -126,7 +126,7 @@ extern "C" void TESReactionForm_FreeReactionList(void* self);
 void TESReactionForm_ClearDataComponent(TESReactionForm* self) { TESReactionForm_FreeReactionList(self); }
 }   // namespace ns_TESReactionForm_ClearDataComponent
 
-// @f4 0x1401652e0
+// @f4 0x1401652e0  shared/formcomponents/TESReactionForm.cpp:176
 namespace ns_TESReactionForm_CopyComponent {
 
 
@@ -217,7 +217,7 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_TESReactionForm_CopyComponent
 
-// @f4 0x140165490
+// @f4 0x140165490  shared/formcomponents/TESReactionForm.cpp:121
 namespace ns_TESReactionForm_InitComponent {
 // src: PC_PDB_2019 0x140165490
 
@@ -316,7 +316,7 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
 }
 }   // namespace ns_TESReactionForm_InitComponent
 
-// @f4 0x140165710
+// @f4 0x140165710  shared/formcomponents/TESReactionForm.cpp:1121
 namespace ns_TESReactionForm_GetLowestReaction {
 
 // A node of the engine's singly linked list; the head node is stored in the owner.
@@ -360,7 +360,7 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool 
 }
 }   // namespace ns_TESReactionForm_GetLowestReaction
 
-// @f4 0x1401657b0
+// @f4 0x1401657b0  shared/formcomponents/TESReactionForm.cpp:1155
 namespace ns_TESReactionForm_GetHighestReaction {
 
 struct PriorityNode {
@@ -401,7 +401,7 @@ int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** retForm, Prio
 }
 }   // namespace ns_TESReactionForm_GetHighestReaction
 
-// @f4 0x1401659e0
+// @f4 0x1401659e0  shared/formcomponents/TESReactionForm.cpp:1187
 namespace ns_TESReactionForm_GetReaction {
 
 struct Link
@@ -435,7 +435,7 @@ uint32_t TESReactionForm::GetReaction(TESForm* apForm)
 }
 }   // namespace ns_TESReactionForm_GetReaction
 
-// @f4 0x140165a20
+// @f4 0x140165a20  shared/formcomponents/TESReactionForm.cpp:1253
 namespace ns_TESReactionForm_ModReaction {
 // src: PC_PDB_2019 0x140165a20
 
@@ -552,7 +552,7 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 }
 }   // namespace ns_TESReactionForm_ModReaction
 
-// @f4 0x140165ba0
+// @f4 0x140165ba0  shared/formcomponents/TESReactionForm.cpp:1297
 namespace ns_TESReactionForm_GetFactionCombatRelation {
 
 struct Node
@@ -586,7 +586,7 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* apForm)
 }
 }   // namespace ns_TESReactionForm_GetFactionCombatRelation
 
-// @f4 0x140165d30
+// @f4 0x140165d30  shared/formcomponents/TESReactionForm.cpp:1357
 namespace ns_TESReactionForm_SaveGame {
 
 
@@ -662,7 +662,7 @@ void TESReactionForm::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_TESReactionForm_SaveGame
 
-// @f4 0x140165e20
+// @f4 0x140165e20  shared/formcomponents/TESReactionForm.cpp:1371
 namespace ns_TESReactionForm_LoadGame {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;                          // the memory manager
@@ -774,7 +774,7 @@ void TESReactionForm::TESReactionForm_LoadGame(TESFile* file)
 }
 }   // namespace ns_TESReactionForm_LoadGame
 
-// @f4 0x140165fd0
+// @f4 0x140165fd0  shared/formcomponents/TESReactionForm.cpp:290
 namespace ns_TESReactionForm_RemoveReactionItem {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -840,7 +840,7 @@ void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* apRemov
 }
 }   // namespace ns_TESReactionForm_RemoveReactionItem
 
-// @f4 0x1401660f0
+// @f4 0x1401660f0  bscore/BSSimpleList.inl:40
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -954,7 +954,7 @@ TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_dtor(unsigned 
 }
 }   // namespace ns_TESReactionForm_scalar_deleting_dtor
 
-// @f4 0x140166270
+// @f4 0x140166270  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_GROUP_REACTION_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -990,7 +990,7 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, Valu
 }
 }   // namespace ns_BSSimpleList_GROUP_REACTION_AddHead
 
-// @f4 0x140166310
+// @f4 0x140166310  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_GROUP_REACTION_AddTail {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1047,7 +1047,7 @@ void BSSimpleList_GROUP_REACTION_AddTail(ListNode* list, void* const* item, Node
 }
 }   // namespace ns_BSSimpleList_GROUP_REACTION_AddTail
 
-// @f4 0x140166430
+// @f4 0x140166430  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_GROUP_REACTION_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1118,7 +1118,7 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
 }
 }   // namespace ns_BSSimpleList_GROUP_REACTION_Remove
 
-// @f4 0x140166560
+// @f4 0x140166560  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_GROUP_REACTION_RemoveAll {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1170,7 +1170,7 @@ void ListNode::BSSimpleList_GROUP_REACTION_RemoveAll(RemoveCallback apDeallocate
 }
 }   // namespace ns_BSSimpleList_GROUP_REACTION_RemoveAll
 
-// @f4 0x140166630
+// @f4 0x140166630  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_GROUP_REACTION_RemoveHead {
 struct ListNode
 {

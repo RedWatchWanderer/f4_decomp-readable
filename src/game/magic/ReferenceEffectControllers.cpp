@@ -29,7 +29,7 @@
 #include "types/ActiveEffectReferenceEffectController.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c7ce20
+// @f4 0x140c7ce20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -44,7 +44,7 @@ PairB220* ReferenceEffectControllers_lambda_3763db3e_ctor(PairB220* self, void* 
     return self;
 }
 
-// @f4 0x140c7ce40
+// @f4 0x140c7ce40  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -68,7 +68,7 @@ bool HolderStub::ReferenceEffectControllers_lambda_3763db3e_operator_call(void *
     return *this->slot == 0;
 }
 
-// @f4 0x140c7ce80
+// @f4 0x140c7ce80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -76,7 +76,7 @@ unsigned int* ReferenceEffectControllers_lambda_3917b636_ctor(unsigned int* self
     return self;
 }
 
-// @f4 0x140c7ce90
+// @f4 0x140c7ce90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -89,7 +89,7 @@ bool ReferenceEffectControllers_lambda_3917b636_operator_call(unsigned int* apVa
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_3917b636_operator_call
 
-// @f4 0x140c7cee0
+// @f4 0x140c7cee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -109,7 +109,7 @@ bool ReferenceEffectControllers_lambda_4b841932_operator_call(void* context, Man
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_4b841932_operator_call
 
-// @f4 0x140c7cf30
+// @f4 0x140c7cf30  game/magic/ReferenceEffectControllers.cpp:80
 namespace ns_ReferenceEffectController_dtor {
 // src: RTTI
 class ReferenceEffectController
@@ -128,7 +128,7 @@ void ReferenceEffectController::ReferenceEffectController_dtor()
 }
 }   // namespace ns_ReferenceEffectController_dtor
 
-// @f4 0x140c7cf50
+// @f4 0x140c7cf50  game/magic/ReferenceEffectControllers.cpp:74
 namespace ns_ReferenceEffectController_HandleEvent {
 class ReferenceEffectController;
 
@@ -138,14 +138,14 @@ void ReferenceEffectController_HandleEvent(ReferenceEffectController* object)
 }
 }   // namespace ns_ReferenceEffectController_HandleEvent
 
-// @f4 0x140c7cf60
+// @f4 0x140c7cf60  game/magic/ReferenceEffectControllers.cpp:85
 // Returns a zero value.
 float ReferenceEffectController_GetElapsedTime()
 {
     return 0.0f;
 }
 
-// @f4 0x140c7cf70
+// @f4 0x140c7cf70  game/magic/ReferenceEffectControllers.cpp:91
 namespace ns_ReferenceEffectController_GetScale {
 extern float real_3f800000;
 
@@ -155,7 +155,7 @@ float ReferenceEffectController_GetScale()
 }
 }   // namespace ns_ReferenceEffectController_GetScale
 
-// @f4 0x140c7cf80
+// @f4 0x140c7cf80  game/magic/ReferenceEffectControllers.cpp:97
 namespace ns_ReferenceEffectController_SwitchAttachedRoot {
 class ReferenceEffectController;
 
@@ -165,7 +165,7 @@ void ReferenceEffectController_SwitchAttachedRoot(ReferenceEffectController* obj
 }
 }   // namespace ns_ReferenceEffectController_SwitchAttachedRoot
 
-// @f4 0x140c7cf90
+// @f4 0x140c7cf90  game/magic/ReferenceEffectControllers.cpp:103
 namespace ns_ReferenceEffectController_GetSourcePosition {
 extern char NiPoint3_ZERO;
 
@@ -181,7 +181,7 @@ const void* BGSProcedureRangeExecState::ReferenceEffectController_GetSourcePosit
 }
 }   // namespace ns_ReferenceEffectController_GetSourcePosition
 
-// @f4 0x140c7cfa0
+// @f4 0x140c7cfa0  game/magic/ReferenceEffectControllers.cpp:109
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetUseSourcePosition(const ReferenceEffectController*)
@@ -189,7 +189,7 @@ bool ReferenceEffectController_GetUseSourcePosition(const ReferenceEffectControl
     return false;
 }
 
-// @f4 0x140c7cfb0
+// @f4 0x140c7cfb0  game/magic/ReferenceEffectControllers.cpp:115
 namespace ns_ReferenceEffectController_GetNoInitialFlare {
 class ReferenceEffectController;
 
@@ -199,7 +199,7 @@ bool ReferenceEffectController_GetNoInitialFlare(const ReferenceEffectController
 }
 }   // namespace ns_ReferenceEffectController_GetNoInitialFlare
 
-// @f4 0x140c7cfc0
+// @f4 0x140c7cfc0  game/magic/ReferenceEffectControllers.cpp:121
 namespace ns_ReferenceEffectController_GetEffectPersists {
 class ReferenceEffectController;
 
@@ -209,7 +209,7 @@ bool ReferenceEffectController_GetEffectPersists(const ReferenceEffectController
 }
 }   // namespace ns_ReferenceEffectController_GetEffectPersists
 
-// @f4 0x140c7cfd0
+// @f4 0x140c7cfd0  game/magic/ReferenceEffectControllers.cpp:127
 namespace ns_ReferenceEffectController_GetGoryVisuals {
 class ReferenceEffectController;
 
@@ -219,7 +219,7 @@ bool ReferenceEffectController_GetGoryVisuals(const ReferenceEffectController*)
 }
 }   // namespace ns_ReferenceEffectController_GetGoryVisuals
 
-// @f4 0x140c7cfe0
+// @f4 0x140c7cfe0  game/magic/ReferenceEffectControllers.cpp:133
 namespace ns_ReferenceEffectController_RemoveHitEffect {
 class ReferenceEffectController;
 
@@ -229,7 +229,7 @@ void ReferenceEffectController_RemoveHitEffect(ReferenceEffectController* object
 }
 }   // namespace ns_ReferenceEffectController_RemoveHitEffect
 
-// @f4 0x140c7cff0
+// @f4 0x140c7cff0  game/magic/ReferenceEffectControllers.cpp:55
 namespace ns_ReferenceEffectController_GetAttachRoot {
 class TESObjectREFR
 {
@@ -405,14 +405,14 @@ void* ReferenceEffectController::GetAttachRoot()
 }
 }   // namespace ns_ReferenceEffectController_GetAttachRoot
 
-// @f4 0x140c7d020
+// @f4 0x140c7d020  game/magic/ReferenceEffectControllers.cpp:139
 // Returns a zero value.
 float ReferenceEffectController_GetParticleAttachExtent()
 {
     return 0.0f;
 }
 
-// @f4 0x140c7d030
+// @f4 0x140c7d030  game/magic/ReferenceEffectControllers.cpp:145
 namespace ns_ReferenceEffectController_GetUseParticleAttachExtent {
 class ReferenceEffectController;
 
@@ -422,7 +422,7 @@ bool ReferenceEffectController_GetUseParticleAttachExtent(const ReferenceEffectC
 }
 }   // namespace ns_ReferenceEffectController_GetUseParticleAttachExtent
 
-// @f4 0x140c7d040
+// @f4 0x140c7d040  game/magic/ReferenceEffectControllers.cpp:151
 namespace ns_ReferenceEffectController_GetDoParticles {
 class ReferenceEffectController;
 
@@ -432,7 +432,7 @@ bool ReferenceEffectController_GetDoParticles(const ReferenceEffectController*)
 }
 }   // namespace ns_ReferenceEffectController_GetDoParticles
 
-// @f4 0x140c7d050
+// @f4 0x140c7d050  game/magic/ReferenceEffectControllers.cpp:157
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetParticlesUseLocalSpace(const ReferenceEffectController*)
@@ -440,7 +440,7 @@ bool ReferenceEffectController_GetParticlesUseLocalSpace(const ReferenceEffectCo
     return false;
 }
 
-// @f4 0x140c7d060
+// @f4 0x140c7d060  game/magic/ReferenceEffectControllers.cpp:163
 namespace ns_ReferenceEffectController_GetUseRootWorldRotate {
 class ReferenceEffectController;
 
@@ -450,7 +450,7 @@ bool ReferenceEffectController_GetUseRootWorldRotate(const ReferenceEffectContro
 }
 }   // namespace ns_ReferenceEffectController_GetUseRootWorldRotate
 
-// @f4 0x140c7d070
+// @f4 0x140c7d070  game/magic/ReferenceEffectControllers.cpp:47
 namespace ns_ReferenceEffectController_GetIsRootActor {
 // Whether the controller's target reference (its virtual at +0x58) is an actor (ACHR).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -517,7 +517,7 @@ bool ReferenceEffectController::GetIsRootActor()
 }
 }   // namespace ns_ReferenceEffectController_GetIsRootActor
 
-// @f4 0x140c7d0b0
+// @f4 0x140c7d0b0  game/magic/ReferenceEffectControllers.cpp:169
 namespace ns_ReferenceEffectController_GetClearWhenCellIsUnloaded {
 class ReferenceEffectController;
 
@@ -527,7 +527,7 @@ bool ReferenceEffectController_GetClearWhenCellIsUnloaded(const ReferenceEffectC
 }
 }   // namespace ns_ReferenceEffectController_GetClearWhenCellIsUnloaded
 
-// @f4 0x140c7d0c0
+// @f4 0x140c7d0c0  game/magic/ReferenceEffectControllers.cpp:175
 namespace ns_ReferenceEffectController_EffectShouldFaceTarget {
 class ReferenceEffectController;
 
@@ -537,7 +537,7 @@ bool ReferenceEffectController_EffectShouldFaceTarget(const ReferenceEffectContr
 }
 }   // namespace ns_ReferenceEffectController_EffectShouldFaceTarget
 
-// @f4 0x140c7d0d0
+// @f4 0x140c7d0d0  game/magic/ReferenceEffectControllers.cpp:181
 namespace ns_ReferenceEffectController_GetFacingTarget {
 class ReferenceEffectController;
 
@@ -547,7 +547,7 @@ int ReferenceEffectController_GetFacingTarget(const ReferenceEffectController*)
 }
 }   // namespace ns_ReferenceEffectController_GetFacingTarget
 
-// @f4 0x140c7d0e0
+// @f4 0x140c7d0e0  game/magic/ReferenceEffectControllers.cpp:187
 namespace ns_ReferenceEffectController_GetShaderUseParentCell {
 class ReferenceEffectController;
 
@@ -557,7 +557,7 @@ bool ReferenceEffectController_GetShaderUseParentCell(const ReferenceEffectContr
 }
 }   // namespace ns_ReferenceEffectController_GetShaderUseParentCell
 
-// @f4 0x140c7d0f0
+// @f4 0x140c7d0f0  game/magic/ReferenceEffectControllers.cpp:193
 namespace ns_ReferenceEffectController_EffectAttachesToCamera {
 class ReferenceEffectController;
 
@@ -567,7 +567,7 @@ bool ReferenceEffectController_EffectAttachesToCamera(const ReferenceEffectContr
 }
 }   // namespace ns_ReferenceEffectController_EffectAttachesToCamera
 
-// @f4 0x140c7d100
+// @f4 0x140c7d100  game/magic/ReferenceEffectControllers.cpp:199
 namespace ns_ReferenceEffectController_EffectRotatesWithCamera {
 class ReferenceEffectController;
 
@@ -577,7 +577,7 @@ bool ReferenceEffectController_EffectRotatesWithCamera(const ReferenceEffectCont
 }
 }   // namespace ns_ReferenceEffectController_EffectRotatesWithCamera
 
-// @f4 0x140c7d110
+// @f4 0x140c7d110  game/magic/ReferenceEffectControllers.cpp:63
 class ReferenceEffectController;
 
 bool ReferenceEffectController_GetAllowTargetRoot(const ReferenceEffectController*)
@@ -585,7 +585,7 @@ bool ReferenceEffectController_GetAllowTargetRoot(const ReferenceEffectControlle
     return true;
 }
 
-// @f4 0x140c7d120
+// @f4 0x140c7d120  game/magic/ReferenceEffectControllers.cpp:66
 namespace ns_ReferenceEffectController_IsReadyForAttach {
 class ReferenceEffectController;
 
@@ -595,7 +595,7 @@ bool ReferenceEffectController_IsReadyForAttach(const ReferenceEffectController*
 }
 }   // namespace ns_ReferenceEffectController_IsReadyForAttach
 
-// @f4 0x140c7d130
+// @f4 0x140c7d130  game/magic/ReferenceEffectControllers.cpp:70
 namespace ns_ReferenceEffectController_SetWindPoint {
 class ReferenceEffectController;
 
@@ -605,7 +605,7 @@ void ReferenceEffectController_SetWindPoint(ReferenceEffectController* object)
 }
 }   // namespace ns_ReferenceEffectController_SetWindPoint
 
-// @f4 0x140c7d140
+// @f4 0x140c7d140  game/magic/ReferenceEffectControllers.cpp:69
 namespace ns_ReferenceEffectController_GetWindPoint {
 extern char NiPoint3_ZERO;
 
@@ -621,7 +621,7 @@ const void* BGSProcedureRangeExecState::ReferenceEffectController_GetWindPoint()
 }
 }   // namespace ns_ReferenceEffectController_GetWindPoint
 
-// @f4 0x140c7d150
+// @f4 0x140c7d150  game/magic/ReferenceEffectControllers.cpp:217
 namespace ns_ReferenceEffectController_GetAllowNo3D {
 class ReferenceEffectController;
 
@@ -631,7 +631,7 @@ bool ReferenceEffectController_GetAllowNo3D(const ReferenceEffectController*)
 }
 }   // namespace ns_ReferenceEffectController_GetAllowNo3D
 
-// @f4 0x140c7d160
+// @f4 0x140c7d160  game/magic/ReferenceEffectControllers.cpp:205
 namespace ns_ReferenceEffectController_SaveGame {
 class ReferenceEffectController;
 
@@ -641,7 +641,7 @@ void ReferenceEffectController_SaveGame(ReferenceEffectController* object)
 }
 }   // namespace ns_ReferenceEffectController_SaveGame
 
-// @f4 0x140c7d170
+// @f4 0x140c7d170  game/magic/ReferenceEffectControllers.cpp:211
 namespace ns_ReferenceEffectController_LoadGame {
 class ReferenceEffectController;
 
@@ -651,7 +651,7 @@ void ReferenceEffectController_LoadGame(ReferenceEffectController* object)
 }
 }   // namespace ns_ReferenceEffectController_LoadGame
 
-// @f4 0x140c7d180
+// @f4 0x140c7d180  game/magic/ReferenceEffectControllers.cpp:326
 namespace ns_OwnedController_GetTargetReference {
 class NiRefObject {
 public:
@@ -687,7 +687,7 @@ TESObjectREFR* OwnedController_GetTargetReference(OwnedController* controller)
 }
 }   // namespace ns_OwnedController_GetTargetReference
 
-// @f4 0x140c7d1d0
+// @f4 0x140c7d1d0  game/magic/ReferenceEffectControllers.cpp:341
 namespace ns_OwnedController_GetHitEffectArt {
 class BGSArtObject;
 struct OwnedController {
@@ -701,7 +701,7 @@ BGSArtObject* OwnedController_GetHitEffectArt(const OwnedController* self) {
 }
 }   // namespace ns_OwnedController_GetHitEffectArt
 
-// @f4 0x140c7d1e0
+// @f4 0x140c7d1e0  game/magic/ReferenceEffectControllers.cpp:347
 namespace ns_OwnedController_GetHitEffectShader {
 class TESEffectShader;
 struct OwnedController {
@@ -714,7 +714,7 @@ TESEffectShader* OwnedController_GetHitEffectShader(const OwnedController* self)
 }
 }   // namespace ns_OwnedController_GetHitEffectShader
 
-// @f4 0x140c7d1f0
+// @f4 0x140c7d1f0  game/magic/ReferenceEffectControllers.cpp:353
 namespace ns_OwnedController_EffectShouldFaceTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -728,7 +728,7 @@ bool OwnedController_EffectShouldFaceTarget(char* self)
 }
 }   // namespace ns_OwnedController_EffectShouldFaceTarget
 
-// @f4 0x140c7d210
+// @f4 0x140c7d210  game/magic/ReferenceEffectControllers.cpp:359
 namespace ns_OwnedController_GetFacingTarget {
 class OwnedController;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
@@ -752,7 +752,7 @@ extern "C" void* OwnedController_GetFacingTarget(void* self)
 }
 }   // namespace ns_OwnedController_GetFacingTarget
 
-// @f4 0x140c7d260
+// @f4 0x140c7d260  game/magic/ReferenceEffectControllers.cpp:366
 class OwnedController;
 
 bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
@@ -760,7 +760,7 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
     return true;
 }
 
-// @f4 0x140c7d270
+// @f4 0x140c7d270  game/magic/ReferenceEffectControllers.cpp:314
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* OwnedController_GetAttachRoot(char* self)
 {
@@ -777,7 +777,7 @@ char* OwnedController_GetAttachRoot(char* self)
     return value1;
 }
 
-// @f4 0x140c7d3a0
+// @f4 0x140c7d3a0  game/magic/ReferenceEffectControllers.cpp:250
 namespace ns_OwnedController_LoadGame {
 
 // src: RTTI
@@ -822,7 +822,7 @@ void OwnedController_LoadGame(OwnedController* data, Reader* apLoadGameBuffer)
 }
 }   // namespace ns_OwnedController_LoadGame
 
-// @f4 0x140c7d550
+// @f4 0x140c7d550  game/magic/ReferenceEffectControllers.cpp:335
 namespace ns_OwnedController_SetTargetReference {
 
 struct OwnedController
@@ -847,7 +847,7 @@ void OwnedController::SetTargetReference(TESObjectREFR* apTarget)
 }
 }   // namespace ns_OwnedController_SetTargetReference
 
-// @f4 0x140c7d5a0
+// @f4 0x140c7d5a0  game/magic/ReferenceEffectControllers.cpp:283
 namespace ns_OwnedCameraEffectController_ctor {
 struct BGSArtObject;
 
@@ -928,7 +928,7 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
 }
 }   // namespace ns_OwnedCameraEffectController_ctor
 
-// @f4 0x140c7d660
+// @f4 0x140c7d660  game/magic/ReferenceEffectControllers.cpp:288
 
 
 bool OwnedCameraEffectController::EffectAttachesToCamera() const
@@ -937,13 +937,13 @@ bool OwnedCameraEffectController::EffectAttachesToCamera() const
 }
 
 
-// @f4 0x140c7d670
+// @f4 0x140c7d670  game/magic/ReferenceEffectControllers.cpp:294
 
 unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(const OwnedCameraEffectController* self) {
     return self->bInheritRotation;
 }
 
-// @f4 0x140c7d680
+// @f4 0x140c7d680  game/magic/ReferenceEffectControllers.cpp:300
 
 
 bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
@@ -952,7 +952,7 @@ bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const
 }
 
 
-// @f4 0x140c7d690
+// @f4 0x140c7d690  game/magic/ReferenceEffectControllers.cpp:262
 struct CameraEffectSaveBuffer {
     char base[8];
     unsigned char* data;
@@ -980,7 +980,7 @@ void OwnedCameraEffectController_SaveGame(OwnedCameraEffect* effect, CameraEffec
     OwnedController_SaveGame(effect, buffer);
 }
 
-// @f4 0x140c7d700
+// @f4 0x140c7d700  game/magic/ReferenceEffectControllers.cpp:271
 namespace ns_OwnedCameraEffectController_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 void OwnedController_LoadGame(char*, char*);
@@ -1009,7 +1009,7 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 }
 }   // namespace ns_OwnedCameraEffectController_LoadGame
 
-// @f4 0x140c7d770
+// @f4 0x140c7d770  game/magic/ReferenceEffectControllers.cpp:410
 namespace ns_ActiveEffectReferenceEffectController_dtor {
 // src: RTTI
 class ReferenceEffectController
@@ -1028,7 +1028,7 @@ void ReferenceEffectController::ActiveEffectReferenceEffectController_dtor()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_dtor
 
-// @f4 0x140c7d790
+// @f4 0x140c7d790  game/magic/ReferenceEffectControllers.cpp:418
 namespace ns_ActiveEffectReferenceEffectController_SetTarget {
 // A 32-bit object handle.  src: reasoned name
 struct Handle {
@@ -1061,7 +1061,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_SetTarget
 
-// @f4 0x140c7d7e0
+// @f4 0x140c7d7e0  game/magic/ReferenceEffectControllers.cpp:425
 namespace ns_ActiveEffectReferenceEffectController_HandleEvent {
 // ActiveEffectReferenceEffectController_HandleEvent: calls virtual function 16 of the object held at +0x08.
 // src: reasoned (name unknown)
@@ -1099,7 +1099,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_HandleEvent
 
-// @f4 0x140c7d800
+// @f4 0x140c7d800  game/magic/ReferenceEffectControllers.cpp:433
 namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime {
 struct ActiveEffect
 {
@@ -1122,7 +1122,7 @@ float ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControll
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime
 
-// @f4 0x140c7d810
+// @f4 0x140c7d810  game/magic/ReferenceEffectControllers.cpp:440
 namespace ns_ActiveEffectReferenceEffectController_GetScale {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
@@ -1150,7 +1150,7 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetScale
 
-// @f4 0x140c7d870
+// @f4 0x140c7d870  game/magic/ReferenceEffectControllers.cpp:456
 namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot {
 // ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls virtual function 17 of the object held at +0x08.
 // src: reasoned (name unknown)
@@ -1189,7 +1189,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot
 
-// @f4 0x140c7d890
+// @f4 0x140c7d890  game/magic/ReferenceEffectControllers.cpp:464
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
 {
@@ -1198,7 +1198,7 @@ char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
     return (value2 + 0xA0);
 }
 
-// @f4 0x140c7d8b0
+// @f4 0x140c7d8b0  game/magic/ReferenceEffectControllers.cpp:472
 namespace ns_ActiveEffectReferenceEffectController_GetUseSourcePosition {
 class TESForm
 {
@@ -1357,7 +1357,7 @@ bool ActiveEffectReferenceEffectController::GetUseSourcePosition()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetUseSourcePosition
 
-// @f4 0x140c7d920
+// @f4 0x140c7d920  game/magic/ReferenceEffectControllers.cpp:483
 namespace ns_ActiveEffectReferenceEffectController_GetNoInitialFlare {
 // Bit 4 of the owning active effect's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1391,7 +1391,7 @@ bool ActiveEffectReferenceEffectController::GetNoInitialFlare()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetNoInitialFlare
 
-// @f4 0x140c7d940
+// @f4 0x140c7d940  game/magic/ReferenceEffectControllers.cpp:491
 namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists {
 struct ActiveEffectReferenceEffectController;
 struct Result0;
@@ -1417,7 +1417,7 @@ unsigned int ActiveEffectReferenceEffectController_GetEffectPersists(const Activ
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists
 
-// @f4 0x140c7d970
+// @f4 0x140c7d970  game/magic/ReferenceEffectControllers.cpp:507
 namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals {
 struct ActiveEffectReferenceEffectController;
 struct Result0;
@@ -1443,7 +1443,7 @@ unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(const ActiveEf
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals
 
-// @f4 0x140c7d9a0
+// @f4 0x140c7d9a0  game/magic/ReferenceEffectControllers.cpp:499
 namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect {
 void BSSimpleList_ReferenceEffect_Remove(char*, uint64_t*, uint32_t, uint32_t);
 
@@ -1460,7 +1460,7 @@ void ActiveEffectReferenceEffectController_RemoveHitEffect(char* self, uint64_t 
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect
 
-// @f4 0x140c7d9e0
+// @f4 0x140c7d9e0  game/magic/ReferenceEffectControllers.cpp:515
 namespace ns_ActiveEffectReferenceEffectController_GetTargetReference {
 class ActiveEffectReferenceEffectController;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
@@ -1489,7 +1489,7 @@ extern "C" void* ActiveEffectReferenceEffectController_GetTargetReference(void* 
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetTargetReference
 
-// @f4 0x140c7da30
+// @f4 0x140c7da30  game/magic/ReferenceEffectControllers.cpp:524
 namespace ns_ActiveEffectReferenceEffectController_GetHitEffectArt {
 // The hit effect art: none when flag bit 2 is set, otherwise the base effect's art, chosen with flag bit 12.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1542,7 +1542,7 @@ BGSArtObject* ActiveEffectReferenceEffectController::GetHitEffectArt()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetHitEffectArt
 
-// @f4 0x140c7da80
+// @f4 0x140c7da80  game/magic/ReferenceEffectControllers.cpp:538
 namespace ns_ActiveEffectReferenceEffectController_GetHitEffectShader {
 // The hit effect shader: none when flag bit 1 is set, otherwise the base effect's shader, chosen with flag bit 12.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1588,7 +1588,7 @@ TESEffectShader* ActiveEffectReferenceEffectController::GetHitEffectShader()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetHitEffectShader
 
-// @f4 0x140c7dad0
+// @f4 0x140c7dad0  game/magic/ReferenceEffectControllers.cpp:585
 class ActiveEffectReferenceEffectController;
 
 bool ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad(const ActiveEffectReferenceEffectController*)
@@ -1596,7 +1596,7 @@ bool ActiveEffectReferenceEffectController_GetManagerHandlesSaveLoad(const Activ
     return false;
 }
 
-// @f4 0x140c7dae0
+// @f4 0x140c7dae0  game/magic/ReferenceEffectControllers.cpp:551
 namespace ns_ActiveEffectReferenceEffectController_EffectShouldFaceTarget {
 struct ActiveEffectReferenceEffectController;
 struct Entry;
@@ -1650,7 +1650,7 @@ bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget()
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_EffectShouldFaceTarget
 
-// @f4 0x140c7db40
+// @f4 0x140c7db40  game/magic/ReferenceEffectControllers.cpp:558
 namespace ns_ActiveEffectReferenceEffectController_GetFacingTarget {
 class ActiveEffectReferenceEffectController;
 
@@ -1721,7 +1721,7 @@ TESObjectREFR* ActiveEffectReferenceEffectController_GetFacingTarget(const Activ
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetFacingTarget
 
-// @f4 0x140c7dbc0
+// @f4 0x140c7dbc0  game/magic/ReferenceEffectControllers.cpp:567
 struct TargetStruct
 {
     uint32_t unk00;
@@ -1747,7 +1747,7 @@ extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct*
     dest->unk18 = src->unk08;
 }
 
-// @f4 0x140c7dbe0
+// @f4 0x140c7dbe0  game/magic/ReferenceEffectControllers.cpp:564
 namespace ns_ActiveEffectReferenceEffectController_GetWindPoint {
 struct ActiveEffectReferenceEffectController {
     uint64_t unk00;
@@ -1760,7 +1760,7 @@ void* ActiveEffectReferenceEffectController_GetWindPoint(ActiveEffectReferenceEf
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetWindPoint
 
-// @f4 0x140c7dbf0
+// @f4 0x140c7dbf0  game/magic/ReferenceEffectControllers.cpp:596
 namespace ns_ActiveEffectReferenceEffectController_GetAllowNo3D {
 class TESObjectREFR
 {
@@ -1846,7 +1846,7 @@ bool ActiveEffectReferenceEffectController::GetAllowNo3D() const
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetAllowNo3D
 
-// @f4 0x140c7dcb0
+// @f4 0x140c7dcb0  game/magic/ReferenceEffectControllers.cpp:579
 namespace ns_ActiveEffectReferenceEffectController_LoadGame {
 class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* arg, uint32_t* handle);
@@ -1866,7 +1866,7 @@ void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer* apLoadGa
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_LoadGame
 
-// @f4 0x140c7dcd0
+// @f4 0x140c7dcd0  game/magic/ReferenceEffectControllers.cpp:633
 namespace ns_WeaponEnchantmentController_ctor {
 struct Inner
 {
@@ -2062,7 +2062,7 @@ WeaponEnchantmentController::WeaponEnchantmentController(void* apCaster, Actor* 
 }
 }   // namespace ns_WeaponEnchantmentController_ctor
 
-// @f4 0x140c7ddc0
+// @f4 0x140c7ddc0  game/magic/ReferenceEffectControllers.cpp:765
 namespace ns_WeaponEnchantmentController_GetTargetReference {
 class TESObjectREFR;
 class Actor;
@@ -2077,7 +2077,7 @@ void* WeaponEnchantmentController_GetTargetReference(const WeaponEnchantmentCont
 }
 }   // namespace ns_WeaponEnchantmentController_GetTargetReference
 
-// @f4 0x140c7ddd0
+// @f4 0x140c7ddd0  game/magic/ReferenceEffectControllers.cpp:771
 namespace ns_WeaponEnchantmentController_GetHitEffectArt {
 class BGSArtObject;
 struct WeaponEnchantmentController {
@@ -2093,7 +2093,7 @@ BGSArtObject* WeaponEnchantmentController_GetHitEffectArt(const WeaponEnchantmen
 }
 }   // namespace ns_WeaponEnchantmentController_GetHitEffectArt
 
-// @f4 0x140c7dde0
+// @f4 0x140c7dde0  game/magic/ReferenceEffectControllers.cpp:777
 namespace ns_WeaponEnchantmentController_GetHitEffectShader {
 class TESEffectShader;
 struct WeaponEnchantmentController {
@@ -2108,7 +2108,7 @@ TESEffectShader* WeaponEnchantmentController_GetHitEffectShader(const WeaponEnch
 }
 }   // namespace ns_WeaponEnchantmentController_GetHitEffectShader
 
-// @f4 0x140c7ddf0
+// @f4 0x140c7ddf0  game/magic/ReferenceEffectControllers.cpp:783
 namespace ns_WeaponEnchantmentController_GetManagerHandlesSaveLoad {
 class WeaponEnchantmentController;
 
@@ -2118,7 +2118,7 @@ bool WeaponEnchantmentController_GetManagerHandlesSaveLoad(const WeaponEnchantme
 }
 }   // namespace ns_WeaponEnchantmentController_GetManagerHandlesSaveLoad
 
-// @f4 0x140c7de00
+// @f4 0x140c7de00  game/magic/ReferenceEffectControllers.cpp:735
 namespace ns_WeaponEnchantmentController_GetAttachRoot {
 // src: PC_PDB_2019 0x140c7de00
 // WeaponEnchantmentController::GetAttachRoot -- virtual function slot 15.
@@ -2190,7 +2190,7 @@ NiAVObject* WeaponEnchantmentController::GetAttachRoot() const
 }
 }   // namespace ns_WeaponEnchantmentController_GetAttachRoot
 
-// @f4 0x140c7e000
+// @f4 0x140c7e000  game/magic/ReferenceEffectControllers.cpp:789
 namespace ns_WeaponEnchantmentController_GetUseParticleAttachExtent {
 class WeaponEnchantmentController;
 
@@ -2200,7 +2200,7 @@ bool WeaponEnchantmentController_GetUseParticleAttachExtent(const WeaponEnchantm
 }
 }   // namespace ns_WeaponEnchantmentController_GetUseParticleAttachExtent
 
-// @f4 0x140c7e010
+// @f4 0x140c7e010  game/magic/ReferenceEffectControllers.cpp:676
 namespace ns_WeaponEnchantmentController_GetDoParticles {
 class WeaponEnchantmentController;
 
@@ -2210,7 +2210,7 @@ bool WeaponEnchantmentController_GetDoParticles(const WeaponEnchantmentControlle
 }
 }   // namespace ns_WeaponEnchantmentController_GetDoParticles
 
-// @f4 0x140c7e020
+// @f4 0x140c7e020  game/magic/ReferenceEffectControllers.cpp:795
 namespace ns_WeaponEnchantmentController_GetParticlesUseLocalSpace {
 class WeaponEnchantmentController;
 
@@ -2220,7 +2220,7 @@ bool WeaponEnchantmentController_GetParticlesUseLocalSpace(const WeaponEnchantme
 }
 }   // namespace ns_WeaponEnchantmentController_GetParticlesUseLocalSpace
 
-// @f4 0x140c7e030
+// @f4 0x140c7e030  game/magic/ReferenceEffectControllers.cpp:801
 namespace ns_WeaponEnchantmentController_GetUseRootWorldRotate {
 class WeaponEnchantmentController;
 
@@ -2230,7 +2230,7 @@ bool WeaponEnchantmentController_GetUseRootWorldRotate(const WeaponEnchantmentCo
 }
 }   // namespace ns_WeaponEnchantmentController_GetUseRootWorldRotate
 
-// @f4 0x140c7e040
+// @f4 0x140c7e040  game/magic/ReferenceEffectControllers.cpp:813
 namespace ns_WeaponEnchantmentController_GetIsRootActor {
 class WeaponEnchantmentController;
 
@@ -2240,7 +2240,7 @@ bool WeaponEnchantmentController_GetIsRootActor(const WeaponEnchantmentControlle
 }
 }   // namespace ns_WeaponEnchantmentController_GetIsRootActor
 
-// @f4 0x140c7e050
+// @f4 0x140c7e050  game/magic/ReferenceEffectControllers.cpp:807
 namespace ns_WeaponEnchantmentController_GetShaderUseParentCell {
 class WeaponEnchantmentController;
 
@@ -2250,7 +2250,7 @@ bool WeaponEnchantmentController_GetShaderUseParentCell(const WeaponEnchantmentC
 }
 }   // namespace ns_WeaponEnchantmentController_GetShaderUseParentCell
 
-// @f4 0x140c7e060
+// @f4 0x140c7e060  game/magic/ReferenceEffectControllers.cpp:755
 class WeaponEnchantmentController;
 
 bool WeaponEnchantmentController_GetAllowTargetRoot(const WeaponEnchantmentController*)
@@ -2258,7 +2258,7 @@ bool WeaponEnchantmentController_GetAllowTargetRoot(const WeaponEnchantmentContr
     return false;
 }
 
-// @f4 0x140c7e070
+// @f4 0x140c7e070  game/magic/ReferenceEffectControllers.cpp:759
 namespace ns_WeaponEnchantmentController_IsReadyForAttach {
 struct WeaponEnchantmentController;
 class NiAVObject;
@@ -2306,7 +2306,7 @@ unsigned char WeaponEnchantmentController_IsReadyForAttach(const WeaponEnchantme
 }
 }   // namespace ns_WeaponEnchantmentController_IsReadyForAttach
 
-// @f4 0x140c7e0b0
+// @f4 0x140c7e0b0  game/magic/ReferenceEffectControllers.cpp:687
 namespace ns_WeaponEnchantmentController_SetAttachRoot {
 typedef uint64_t code_t(...);
 
@@ -2390,7 +2390,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
 }
 }   // namespace ns_WeaponEnchantmentController_SetAttachRoot
 
-// @f4 0x140c7e220
+// @f4 0x140c7e220  game/magic/ReferenceEffectControllers.cpp:848
 namespace ns_SkyEffectController_dtor {
 // The destructor of ReferenceEffectController: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -2405,7 +2405,7 @@ ReferenceEffectController::~ReferenceEffectController()
 }
 }   // namespace ns_SkyEffectController_dtor
 
-// @f4 0x140c7e240
+// @f4 0x140c7e240  game/magic/ReferenceEffectControllers.cpp:844
 namespace ns_SkyEffectController_GetTargetReference {
 // A global singleton pointer.
 extern void* pPlayer_2;
@@ -2417,7 +2417,7 @@ void* SkyEffectController_GetTargetReference()
 }
 }   // namespace ns_SkyEffectController_GetTargetReference
 
-// @f4 0x140c7e250
+// @f4 0x140c7e250  game/magic/ReferenceEffectControllers.cpp:832
 void Sky_GetCurrentEffectArt();
 
 void SkyEffectController_GetHitEffectArt(void)
@@ -2426,7 +2426,7 @@ void SkyEffectController_GetHitEffectArt(void)
     return;
 }
 
-// @f4 0x140c7e260
+// @f4 0x140c7e260  game/magic/ReferenceEffectControllers.cpp:855
 namespace ns_SkyEffectController_GetHitEffectShader {
 class SkyEffectController;
 
@@ -2436,7 +2436,7 @@ int SkyEffectController_GetHitEffectShader(const SkyEffectController*)
 }
 }   // namespace ns_SkyEffectController_GetHitEffectShader
 
-// @f4 0x140c7e270
+// @f4 0x140c7e270  game/magic/ReferenceEffectControllers.cpp:861
 namespace ns_SkyEffectController_GetManagerHandlesSaveLoad {
 class SkyEffectController;
 
@@ -2446,7 +2446,7 @@ bool SkyEffectController_GetManagerHandlesSaveLoad(const SkyEffectController*)
 }
 }   // namespace ns_SkyEffectController_GetManagerHandlesSaveLoad
 
-// @f4 0x140c7e280
+// @f4 0x140c7e280  game/magic/ReferenceEffectControllers.cpp:867
 namespace ns_SkyEffectController_EffectAttachesToCamera {
 class SkyEffectController;
 
@@ -2456,7 +2456,7 @@ bool SkyEffectController_EffectAttachesToCamera(const SkyEffectController*)
 }
 }   // namespace ns_SkyEffectController_EffectAttachesToCamera
 
-// @f4 0x140c7e290
+// @f4 0x140c7e290  game/magic/ReferenceEffectControllers.cpp:836
 void Sky_ReferenceEffectRotatesWithCamera();
 
 void SkyEffectController_EffectRotatesWithCamera(void)
@@ -2465,7 +2465,7 @@ void SkyEffectController_EffectRotatesWithCamera(void)
     return;
 }
 
-// @f4 0x140c7e2a0
+// @f4 0x140c7e2a0  game/magic/ReferenceEffectControllers.cpp:840
 extern void Sky_RemoveReferenceEffect(void* value);
 
 void SkyEffectController_RemoveHitEffect(void*, void* value)
@@ -2473,7 +2473,7 @@ void SkyEffectController_RemoveHitEffect(void*, void* value)
     Sky_RemoveReferenceEffect(value);
 }
 
-// @f4 0x140c7e2b0
+// @f4 0x140c7e2b0  game/magic/ReferenceEffectControllers.cpp:874
 extern void* Main_spWeatherRoot;
 
 void* SkyEffectController_GetAttachRoot()
@@ -2481,10 +2481,10 @@ void* SkyEffectController_GetAttachRoot()
     return Main_spWeatherRoot;
 }
 
-// @f4 0x140c7e2c0
+// @f4 0x140c7e2c0  game/ai/AIProcess.h:1380
 void* ReferenceEffectControllers_lambda_4378a6d9_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140c7e2d0
+// @f4 0x140c7e2d0  game/ai/AIProcess.h:1380
 namespace ns_ReferenceEffectControllers_lambda_4378a6d9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2497,7 +2497,7 @@ int ReferenceEffectControllers_lambda_4378a6d9_operator_call(Target** slot)
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_4378a6d9_operator_call
 
-// @f4 0x140c7e300
+// @f4 0x140c7e300  game/ai/AIProcess.h:1395
 namespace ns_ReferenceEffectControllers_lambda_c95dfff9_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2510,7 +2510,7 @@ int ReferenceEffectControllers_lambda_c95dfff9_operator_call(Target** slot)
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_c95dfff9_operator_call
 
-// @f4 0x140c7e3b0
+// @f4 0x140c7e3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2523,7 +2523,7 @@ bool ReferenceEffectControllers_lambda_1f6f58d3_operator_call(unsigned int* apVa
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_1f6f58d3_operator_call
 
-// @f4 0x140c7e430
+// @f4 0x140c7e430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2536,7 +2536,7 @@ bool ReferenceEffectControllers_lambda_97fe5ed8_operator_call(unsigned int* apVa
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_97fe5ed8_operator_call
 
-// @f4 0x140c7e4b0
+// @f4 0x140c7e4b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2549,7 +2549,7 @@ bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apVa
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_185ae8eb_operator_call
 
-// @f4 0x140c7e540
+// @f4 0x140c7e540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2569,7 +2569,7 @@ bool ReferenceEffectControllers_lambda_ce1d5d8c_operator_call(void* context, Man
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_operator_call
 
-// @f4 0x140c7e590
+// @f4 0x140c7e590  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2587,7 +2587,7 @@ bool ReferenceEffectControllers_lambda_ce1d5d8c_helper_func_cdecl(ManagedObject*
     return true;
 }
 
-// @f4 0x140c7e610
+// @f4 0x140c7e610  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_8960c764_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2600,7 +2600,7 @@ bool ReferenceEffectControllers_lambda_8960c764_operator_call(void*, void** aHan
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_8960c764_operator_call
 
-// @f4 0x140c7e630
+// @f4 0x140c7e630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -2616,7 +2616,7 @@ bool ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl(EventSink* aHa
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_8960c764_helper_func_cdecl
 
-// @f4 0x140c7e680
+// @f4 0x140c7e680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2643,7 +2643,7 @@ bool ReferenceEffectControllers_lambda_6c8ebaaf_operator_call(void* context, Ent
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_operator_call
 
-// @f4 0x140c7e6d0
+// @f4 0x140c7e6d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2663,7 +2663,7 @@ bool ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl(ManagedObject*
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl
 
-// @f4 0x140c7e750
+// @f4 0x140c7e750  game/ai/AIProcess.h:1441
 namespace ns_ReferenceEffectControllers_lambda_292abc07_operator_call {
 struct Target;
 
@@ -2684,7 +2684,7 @@ int ReferenceEffectControllers_lambda_292abc07_operator_call(TypeMatcher* matche
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_292abc07_operator_call
 
-// @f4 0x140c7e790
+// @f4 0x140c7e790  game/ai/AIProcess.h:1453
 namespace ns_ReferenceEffectControllers_lambda_90a6dff4_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2696,7 +2696,7 @@ int ReferenceEffectControllers_lambda_90a6dff4_operator_call(void* apArg1)
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_90a6dff4_operator_call
 
-// @f4 0x140c7e7d0
+// @f4 0x140c7e7d0  game/ai/AIProcess.h:1441
 namespace ns_ReferenceEffectControllers_lambda_5c2f1f68_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2720,7 +2720,7 @@ uint32_t ReferenceEffectControllers_lambda_5c2f1f68_operator_call(Functor* self,
 }
 }   // namespace ns_ReferenceEffectControllers_lambda_5c2f1f68_operator_call
 
-// @f4 0x140c7e800
+// @f4 0x140c7e800  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESEffectShader {
 
 struct Reader;
@@ -2771,7 +2771,7 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 }
 }   // namespace ns_WeaponEnchantmentController_scalar_deleting_dtor
 
-// @f4 0x140c7e8f0
+// @f4 0x140c7e8f0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_ReferenceEffect_Remove {
 struct ListNode {
     void* item;
@@ -2835,7 +2835,7 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
 }
 }   // namespace ns_BSSimpleList_ReferenceEffect_Remove
 
-// @f4 0x140c7ea20
+// @f4 0x140c7ea20  game/magic/ActiveEffect.h:231
 struct ActiveEffect;
 
 struct ActiveEffect
@@ -2856,7 +2856,7 @@ void ActiveEffect::RemoveHitEffect(unsigned __int64 auiArg1)
 	}
 }
 
-// @f4 0x142a97ee0
+// @f4 0x142a97ee0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers();
@@ -2876,7 +2876,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers
 
-// @f4 0x142a97f10
+// @f4 0x142a97f10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2885,7 +2885,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97f20
+// @f4 0x142a97f20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers();
@@ -2896,7 +2896,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers
 
-// @f4 0x142a97f30
+// @f4 0x142a97f30  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers();
 
@@ -2905,7 +2905,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffec
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers);
 }
 
-// @f4 0x142a97f40
+// @f4 0x142a97f40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers();
@@ -2916,7 +2916,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectCont
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers
 
-// @f4 0x142a97f50
+// @f4 0x142a97f50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControllers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControllers();
@@ -2927,7 +2927,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControllers
 
-// @f4 0x142a97f60
+// @f4 0x142a97f60  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers();
@@ -2938,7 +2938,7 @@ void init_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers
 
-// @f4 0x142a97f70
+// @f4 0x142a97f70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ReferenceEffectControllers {
 extern float DEG_1_ReferenceEffectControllers;
 extern float real_41700000;
@@ -2950,7 +2950,7 @@ void init_DEG_15_ReferenceEffectControllers()
 }
 }   // namespace ns_init_DEG_15_ReferenceEffectControllers
 
-// @f4 0x142a97f90
+// @f4 0x142a97f90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ReferenceEffectControllers {
 extern float DEG_TO_RAD_ReferenceEffectControllers;
 extern float DEG_1_ReferenceEffectControllers;
@@ -2961,7 +2961,7 @@ void init_DEG_1_ReferenceEffectControllers()
 }
 }   // namespace ns_init_DEG_1_ReferenceEffectControllers
 
-// @f4 0x142a97fb0
+// @f4 0x142a97fb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ReferenceEffectControllers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2970,7 +2970,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffectControllers()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReferenceEffectControllers, 0);
 }
 
-// @f4 0x142a97fc0
+// @f4 0x142a97fc0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers {
 extern float fHk2BSScaleSC_ReferenceEffectControllers;
 extern float fBS2HkScaleSC_ReferenceEffectControllers;
@@ -2982,7 +2982,7 @@ float init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffectControllers
 
-// @f4 0x142a97fe0
+// @f4 0x142a97fe0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_ReferenceEffectControllers;
 extern float fMaxAngleToConsiderForwardC_ReferenceEffectControllers;
 
@@ -2991,7 +2991,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffectControll
     fMaxAngleToConsiderForwardC_ReferenceEffectControllers = DEG_15_ReferenceEffectControllers;
 }
 
-// @f4 0x142a98000
+// @f4 0x142a98000  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReferenceEffectControllers {
 extern float DEG_15_ReferenceEffectControllers;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReferenceEffectControllers;
@@ -3002,7 +3002,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReferenceEffectControllers
 
-// @f4 0x142a98020
+// @f4 0x142a98020  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ReferenceEffectControllers {
 extern float DEG_1_ReferenceEffectControllers;
 extern float fSmallAngleS_ReferenceEffectControllers;
@@ -3013,7 +3013,7 @@ void init_Movement_Constants_fSmallAngleS_ReferenceEffectControllers()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ReferenceEffectControllers
 
-// @f4 0x142a98040
+// @f4 0x142a98040  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffectControllers {
 extern float DEG_1_ReferenceEffectControllers;
 extern float fSmallAngleSpeedS_ReferenceEffectControllers;
@@ -3024,7 +3024,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffectControllers()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffectControllers
 
-// @f4 0x142a98060
+// @f4 0x142a98060  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ReferenceEffectControllers {
 extern float fBS2HkScaleSC_ReferenceEffectControllers;
 extern float vBS2HkScaleSC_ReferenceEffectControllers;
@@ -3039,7 +3039,7 @@ void init_bhkConvert_vBS2HkScaleSC_ReferenceEffectControllers()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ReferenceEffectControllers
 
-// @f4 0x142a98090
+// @f4 0x142a98090  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ReferenceEffectControllers {
 extern float fHk2BSScaleSC_ReferenceEffectControllers;
 extern float vHk2BSScaleSC_ReferenceEffectControllers;

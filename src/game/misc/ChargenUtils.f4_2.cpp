@@ -6,7 +6,7 @@
 #include "SEX.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140cac870
+// @f4 0x140cac870  game/misc/ChargenUtils.cpp:100
 namespace ns_BGSChargenUtils_ClearMetadata {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -123,7 +123,7 @@ void BGSChargenUtils::ClearMetadata() {
 }
 }   // namespace ns_BGSChargenUtils_ClearMetadata
 
-// @f4 0x140cacb10
+// @f4 0x140cacb10  game/misc/ChargenUtils.cpp:114
 namespace ns_BGSChargenUtils_ChangeSex {
 
 void BSTArrayBase_ctor(BSTArrayBase*) throw();

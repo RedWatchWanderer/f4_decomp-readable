@@ -64,7 +64,7 @@
 #include "types/SummonPlacementEffect.h"
 #include "enums/SOUND_LEVEL.h"
 
-// @f4 0x140c85af0
+// @f4 0x140c85af0  game/magic/SummonCreatureEffect.cpp:720
 namespace ns_SummonCreatureEffect_DoSummon {
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -291,7 +291,7 @@ void SummonCreatureEffect::DoSummon() {
 }
 }   // namespace ns_SummonCreatureEffect_DoSummon
 
-// @f4 0x140c85dd0
+// @f4 0x140c85dd0  game/magic/SummonCreatureEffect.cpp:635
 namespace ns_SummonCreatureEffect_GetBestSummonLocation {
 class NiPoint3
 {
@@ -709,7 +709,7 @@ bool SummonCreatureEffect::GetBestSummonLocation(Actor* apOwnerActor, NiPoint3& 
 }
 }   // namespace ns_SummonCreatureEffect_GetBestSummonLocation
 
-// @f4 0x140c86370
+// @f4 0x140c86370  game/magic/SummonCreatureEffect.cpp:779
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1072,7 +1072,7 @@ void SummonCreatureEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140c865a0
+// @f4 0x140c865a0  game/magic/SummonCreatureEffect.cpp:801
 namespace ns_SummonCreatureEffect_LoadGame {
 typedef uint64_t vfunc_t(...);
 

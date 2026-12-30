@@ -9,7 +9,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPlane.h"
 
-// @f4 0x141bd05b0
+// @f4 0x141bd05b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:83
 namespace ns_NiBSPNode_CreateClone {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -85,7 +85,7 @@ NiBSPNode* NiBSPNode_CreateClone(NiBSPNode* source, void* kCloning)
 }
 }   // namespace ns_NiBSPNode_CreateClone
 
-// @f4 0x141bd06f0
+// @f4 0x141bd06f0  gamebryo/corelibs/nimain/NiBSPNode.cpp:87
 namespace ns_NiBSPNode_CopyMembers {
 struct NiBSPNode;
 struct Arg1;
@@ -122,7 +122,7 @@ void NiBSPNode::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiBSPNode_CopyMembers
 
-// @f4 0x141bd0750
+// @f4 0x141bd0750  gamebryo/corelibs/nimain/NiBSPNode.cpp:100
 namespace ns_NiBSPNode_LoadBinary {
 struct Arg;
 
@@ -146,7 +146,7 @@ void NiBSPNode::NiBSPNode_LoadBinary(Arg* stream)
 }
 }   // namespace ns_NiBSPNode_LoadBinary
 
-// @f4 0x141bd0790
+// @f4 0x141bd0790  gamebryo/corelibs/nimain/NiBSPNode.cpp:106
 void NiNode_LinkObject();
 
 void NiBSPNode_LinkObject(void)
@@ -155,7 +155,7 @@ void NiBSPNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd07a0
+// @f4 0x141bd07a0  gamebryo/corelibs/nimain/NiBSPNode.cpp:111
 void NiNode_RegisterStreamables();
 
 void NiBSPNode_RegisterStreamables(void)
@@ -164,7 +164,7 @@ void NiBSPNode_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd07b0
+// @f4 0x141bd07b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:116
 namespace ns_NiBSPNode_SaveBinary {
 struct Arg;
 
@@ -188,7 +188,7 @@ void NiBSPNode::NiBSPNode_SaveBinary(Arg* stream)
 }
 }   // namespace ns_NiBSPNode_SaveBinary
 
-// @f4 0x141bd0a80
+// @f4 0x141bd0a80  gamebryo/corelibs/nimain/NiBSPNode.cpp:46
 void NiAVObject_UpdateWorldData(void*);
 void NiBSPNode_UpdateWorldPlane(void*);
 
@@ -198,7 +198,7 @@ void NiBSPNode_UpdateWorldData(void* apArg1)
     NiBSPNode_UpdateWorldPlane(apArg1);
 }
 
-// @f4 0x141bd0ab0
+// @f4 0x141bd0ab0  gamebryo/corelibs/nimain/NiBSPNode.cpp:26
 namespace ns_NiBSPNode_UpdateWorldPlane {
 // Reference: FNV nibspnode.cpp; target uses scalar float precision.
 struct NiMatrix3 {float x,y,z;NiMatrix3(){}NiMatrix3& operator=(const NiMatrix3& v){x=v.x;y=v.y;z=v.z;return *this;}NiMatrix3(float a,float b,float c):x(a),y(b),z(c){}float Dot(const NiMatrix3& b)const{return x*b.x+y*b.y+z*b.z;}};
@@ -276,7 +276,7 @@ PlaneValue model,world;
 void NiBSPNode::NiBSPNode_UpdateWorldPlane(){NiMatrix3 normal=m_kWorld*model.normal;float constant=translation.Dot(normal);world=PlaneValue(normal,constant+scale*model.constant);}
 }   // namespace ns_NiBSPNode_UpdateWorldPlane
 
-// @f4 0x141bd0bc0
+// @f4 0x141bd0bc0  gamebryo/corelibs/nimain/NiBSPNode.inl:18
 namespace ns_NiBSPNode_ctor {
 extern "C" void* NiBSPNode_vftable;
 extern "C" void NiNode_ctor(void* self, uint32_t flags);
@@ -326,7 +326,7 @@ void* NiBSPNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bd0d00
+// @f4 0x141bd0d00  gamebryo/corelibs/nimain/NiBSPNode.h:33
 namespace ns_NiBSPNode_GetRTTI {
 extern const NiRTTI NiBSPNode_ms_RTTI;
 
@@ -342,7 +342,7 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 }
 }   // namespace ns_NiBSPNode_GetRTTI
 
-// @f4 0x141bd0d10
+// @f4 0x141bd0d10  gamebryo/corelibs/nimain/NiPlane.inl:42
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
@@ -350,7 +350,7 @@ void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* src) 
     dest[2] = src[2];
 }
 
-// @f4 0x142aefe70
+// @f4 0x142aefe70  gamebryo/corelibs/nimain/NiBSPNode.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSPNode_ms_RTTI;

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1414b0260
+// @f4 0x1414b0260  Havok/common/base/container/string/hkStringPtr.cpp:114
 // src: FNV hkStringPtr inplace formatting reference; target255-byte buffer, required+1 growth, helper bindings and two assignments recovered from FO4.
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void Free(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;struct Array;struct Result{int value;Result(int v):value(v){}};Result hkArrayUtil_reserve(hkMemoryAllocator*,Array*,int,int);
 struct Array{char* data;int count;unsigned capacity;int Capacity()const{return capacity&0x3fffffff;}Result Reserve(int n){int cap=Capacity();if(cap<n){if(n<cap*2)n=cap*2;return hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc,this,n,1);}else return Result(0);}void Clear(hkMemoryAllocator& a){count=0;if((int)capacity>=0)a.Free(data,Capacity());data=0;capacity=0x80000000u;}~Array(){Clear(hkContainerHeapAllocator_s_alloc);}};

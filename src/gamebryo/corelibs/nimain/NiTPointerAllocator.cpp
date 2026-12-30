@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bb7450
+// @f4 0x141bb7450  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:46
 namespace ns_BSPointerAllocator_Allocate {
 uint64_t BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -23,7 +23,7 @@ uint64_t BSPointerAllocator_Allocate(uint64_t self, uint64_t arg2, uint64_t arg3
 }
 }   // namespace ns_BSPointerAllocator_Allocate
 
-// @f4 0x141bb7480
+// @f4 0x141bb7480  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:56
 extern void* pAlloc;
 
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(void* arg);
@@ -33,7 +33,7 @@ void BSPointerAllocator_Deallocate()
     BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(pAlloc);
 }
 
-// @f4 0x141bb74a0
+// @f4 0x141bb74a0  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:64
 namespace ns_BSPointerAllocator_SDMInit {
 extern int MemoryManager_Instance_uiinitFence;
 extern int allocInstance_56;
@@ -59,7 +59,7 @@ void* BSPointerAllocator_SDMInit()
 }
 }   // namespace ns_BSPointerAllocator_SDMInit
 
-// @f4 0x141bb7510
+// @f4 0x141bb7510  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:71
 namespace ns_BSPointerAllocator_SDMShutdown {
 class DispatchSlots141bb7510 {
 public:
@@ -78,7 +78,7 @@ uint64_t BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t a
 }
 }   // namespace ns_BSPointerAllocator_SDMShutdown
 
-// @f4 0x141bb7540
+// @f4 0x141bb7540  bscore/BSSmallBlockAllocator.h:409
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator {
 // src: RTTI (??_7?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0x79735cb7@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
 // at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator, the vtable installed here).
@@ -146,7 +146,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerA
     return apArg1;
 }
 
-// @f4 0x141bb75f0
+// @f4 0x141bb75f0  bscore/BSSmallBlockAllocator.h:412
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -217,7 +217,7 @@ void* BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSSmallBlockAllocatorUtil:
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator
 
-// @f4 0x141bb76a0
+// @f4 0x141bb76a0  bscore/BSSmallBlockAllocator.h:419
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -268,7 +268,7 @@ void AddQueuedItem(SpinGuardedQueue* queue, void* apPtr)
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator
 
-// @f4 0x141bb7750
+// @f4 0x141bb7750  bscore/BSSmallBlockAllocator.h:128
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator {
 struct Entry
 {
@@ -314,7 +314,7 @@ int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocat
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator
 
-// @f4 0x141bb77c0
+// @f4 0x141bb77c0  bscore/BSSmallBlockAllocator.h:165
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator {
 // BSSmallBlockAllocatorUtil::ExternalAllocHelper<`anonymous namespace'::BSPointerAllocatorPageAllocator>::ExternalDealloc
 // src: PC_PDB_2019 0x141bb77c0
@@ -376,7 +376,7 @@ bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAlloca
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator
 
-// @f4 0x142aef3a0
+// @f4 0x142aef3a0  gamebryo/corelibs/nimain/NiTPointerAllocator.cpp:23
 extern uint32_t NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock_uiLockCount;
 
 void init_NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock()

@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/AllocInfo.h"
 
-// @f4 0x14203e6d0
+// @f4 0x14203e6d0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread {
 namespace Scaleform
 {
@@ -126,7 +126,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread
 
-// @f4 0x14203e7b0
+// @f4 0x14203e7b0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Thread {
 // src: PC_PDB_2019 0x14203e7b0
 
@@ -202,7 +202,7 @@ void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long 
 }
 }   // namespace ns_Scaleform_HashSetBase_add_Thread
 
-// @f4 0x14203e9b0
+// @f4 0x14203e9b0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:209
 namespace ns_Scaleform_Mutex_ctor {
 // Scaleform::Mutex::Mutex  // src: PC_PDB_2019 0x14203e9b0
 
@@ -309,7 +309,7 @@ Mutex::Mutex(bool recursive, bool multiWait)
 }
 }   // namespace ns_Scaleform_Mutex_ctor
 
-// @f4 0x14203ea90
+// @f4 0x14203ea90  Scaleform/kernel/SF_ThreadsWinAPI.cpp:119
 namespace ns_Scaleform_MutexImpl_ctor {
 // src: PC_PDB_2019 0x14203ea90 (declaration types; members are read and written at byte offsets)
 
@@ -337,7 +337,7 @@ uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, bool recursive
 }
 }   // namespace ns_Scaleform_MutexImpl_ctor
 
-// @f4 0x14203eb20
+// @f4 0x14203eb20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:632
 namespace ns_Scaleform_Thread_ctor_CreateParams {
 extern "C" {
     extern uint8_t Scaleform_Thread_vftable_Waitable[];
@@ -406,7 +406,7 @@ Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* p
 }
 }   // namespace ns_Scaleform_Thread_ctor_CreateParams
 
-// @f4 0x14203ec60
+// @f4 0x14203ec60  Scaleform/kernel/SF_ThreadsWinAPI.cpp:615
 namespace ns_Scaleform_Thread_ctor_uint64_int {
 extern uint8_t Scaleform_Thread_vftable_Waitable[];
 extern uint8_t Scaleform_Thread_vftable_AcquireInterface[];
@@ -454,7 +454,7 @@ Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* stackSize, int proces
 }
 }   // namespace ns_Scaleform_Thread_ctor_uint64_int
 
-// @f4 0x14203ece0
+// @f4 0x14203ece0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:744
 namespace ns_Scaleform_ThreadList_ctor {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern void Scaleform_Mutex_ctor(uint64_t, uint8_t, uint64_t);
@@ -473,7 +473,7 @@ uint64_t * Scaleform_ThreadList_ctor(uint64_t *self)
 }
 }   // namespace ns_Scaleform_ThreadList_ctor
 
-// @f4 0x14203ed20
+// @f4 0x14203ed20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:573
 namespace ns_Scaleform_WaitCondition_ctor {
 struct Manager;
 
@@ -521,7 +521,7 @@ Object** Scaleform_WaitCondition_ctor(Object** out)
 }
 }   // namespace ns_Scaleform_WaitCondition_ctor
 
-// @f4 0x14203ed90
+// @f4 0x14203ed90  Scaleform/kernel/SF_ThreadsWinAPI.cpp:317
 namespace ns_Scaleform_WaitConditionImpl_ctor {
 struct WaitConditionImpl;
 
@@ -545,7 +545,7 @@ void* Scaleform_WaitConditionImpl_ctor(WaitConditionImpl* apArg1)
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ctor
 
-// @f4 0x14203edc0
+// @f4 0x14203edc0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_Thread {
 struct Manager;
 
@@ -598,7 +598,7 @@ void Scaleform_HashSet_dtor_Thread(Table** self)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_Thread
 
-// @f4 0x14203ee20
+// @f4 0x14203ee20  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_Thread {
 struct Element
 {
@@ -654,7 +654,7 @@ void Scaleform_HashSetBase_dtor_Thread(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_Thread
 
-// @f4 0x14203ee80
+// @f4 0x14203ee80  Scaleform/kernel/SF_ThreadsWinAPI.cpp:214
 namespace ns_Scaleform_Mutex_dtor {
 extern "C" __declspec(dllimport) int CloseHandle(void *hObject);
 
@@ -722,7 +722,7 @@ void Scaleform__Mutex__dtor(Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
 }
 }   // namespace ns_Scaleform_Mutex_dtor
 
-// @f4 0x14203eef0
+// @f4 0x14203eef0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:126
 namespace ns_Scaleform_MutexImpl_dtor {
 extern uint8_t Scaleform_AcquireInterface_vftable[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
@@ -735,7 +735,7 @@ void Scaleform_MutexImpl_dtor(uint64_t *self)
 }
 }   // namespace ns_Scaleform_MutexImpl_dtor
 
-// @f4 0x14203ef30
+// @f4 0x14203ef30  Scaleform/kernel/SF_ThreadsWinAPI.cpp:656
 namespace ns_Scaleform_Thread_dtor {
 extern void* Scaleform_Thread_vftable_Waitable;
 extern void* Scaleform_Thread_vftable_AcquireInterface;
@@ -773,7 +773,7 @@ void Scaleform_Thread_dtor(Thread* object)
 }
 }   // namespace ns_Scaleform_Thread_dtor
 
-// @f4 0x14203f030
+// @f4 0x14203f030  Scaleform/kernel/SF_ThreadsWinAPI.cpp:577
 namespace ns_Scaleform_WaitCondition_dtor {
 struct Object;
 
@@ -810,7 +810,7 @@ void Scaleform_WaitCondition_dtor(WaitCondition* holder) {
 }
 }   // namespace ns_Scaleform_WaitCondition_dtor
 
-// @f4 0x14203f070
+// @f4 0x14203f070  Scaleform/kernel/SF_ThreadsWinAPI.cpp:324
 namespace ns_Scaleform_WaitConditionImpl_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
@@ -1097,19 +1097,19 @@ void* Scaleform_WaitConditionImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_scalar_deleting_dtor
 
-// @f4 0x14203f360
+// @f4 0x14203f360  Scaleform/kernel/SF_ThreadsWinAPI.cpp:58
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Mutex_AreadyLockedAcquireInterface_AddRef() {
 }
 
-// @f4 0x14203f460
+// @f4 0x14203f460  Scaleform/kernel/SF_ThreadsWinAPI.cpp:64
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire()
 {
     return true;
 }
 
-// @f4 0x14203f470
+// @f4 0x14203f470  Scaleform/kernel/SF_Threads.h:871
 typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_Thread_CanAcquire(int64_t self)
@@ -1118,7 +1118,7 @@ void Scaleform_Thread_CanAcquire(int64_t self)
   return;
 }
 
-// @f4 0x14203f480
+// @f4 0x14203f480  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_Thread {
 struct Data
 {
@@ -1149,7 +1149,7 @@ void Scaleform_HashSetBase_CheckExpand_Thread(Container* object, void* pmemAddr)
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_Thread
 
-// @f4 0x14203f4d0
+// @f4 0x14203f4d0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1021
 namespace ns_Scaleform_Thread_CleanupSystemThread {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1176,7 +1176,7 @@ void Scaleform::Thread::CleanupSystemThread()
 }
 }   // namespace ns_Scaleform_Thread_CleanupSystemThread
 
-// @f4 0x14203f500
+// @f4 0x14203f500  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_Thread {
 struct Element
 {
@@ -1232,7 +1232,7 @@ void Scaleform_HashSetBase_Clear_Thread(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_Thread
 
-// @f4 0x14203f5b0
+// @f4 0x14203f5b0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:220
 namespace ns_Scaleform_Mutex_DoLock {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
@@ -1252,7 +1252,7 @@ void Scaleform_Mutex_DoLock(int64_t self)
 }
 }   // namespace ns_Scaleform_Mutex_DoLock
 
-// @f4 0x14203f5e0
+// @f4 0x14203f5e0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:133
 namespace ns_Scaleform_MutexImpl_DoLock {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
@@ -1268,7 +1268,7 @@ void Scaleform_MutexImpl_DoLock(uint64_t *self)
 }
 }   // namespace ns_Scaleform_MutexImpl_DoLock
 
-// @f4 0x14203f650
+// @f4 0x14203f650  Scaleform/kernel/SF_ThreadsWinAPI.cpp:999
 namespace ns_Scaleform_Thread_Exit {
 struct Thread;
 
@@ -1295,7 +1295,7 @@ void Scaleform_Thread_Exit(Thread* apArg1, int exitCode)
 }
 }   // namespace ns_Scaleform_Thread_Exit
 
-// @f4 0x14203f690
+// @f4 0x14203f690  Scaleform/kernel/SF_ThreadsWinAPI.cpp:789
 void Scaleform_ThreadList_FinishAllThreads();
 
 void Scaleform_Thread_FinishAllThreads(void)
@@ -1304,7 +1304,7 @@ void Scaleform_Thread_FinishAllThreads(void)
     return;
 }
 
-// @f4 0x14203f6a0
+// @f4 0x14203f6a0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:772
 namespace ns_Scaleform_ThreadList_FinishAllThreads {
 namespace Scaleform {
 
@@ -1365,7 +1365,7 @@ void Scaleform::ThreadList::FinishAllThreads()
 }
 }   // namespace ns_Scaleform_ThreadList_FinishAllThreads
 
-// @f4 0x14203f7c0
+// @f4 0x14203f7c0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:241
 namespace ns_Scaleform_Mutex_GetAcquireInterface {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 
@@ -1441,7 +1441,7 @@ AcquireInterface* Mutex::GetAcquireInterface()
 }
 }   // namespace ns_Scaleform_Mutex_GetAcquireInterface
 
-// @f4 0x14203f820
+// @f4 0x14203f820  Scaleform/kernel/SF_ThreadsWinAPI.cpp:195
 namespace ns_Scaleform_MutexImpl_GetAcquireInterface {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 
@@ -1512,7 +1512,7 @@ AcquireInterface* MutexImpl::GetAcquireInterface(Mutex* pmutex)
 }
 }   // namespace ns_Scaleform_MutexImpl_GetAcquireInterface
 
-// @f4 0x14203f890
+// @f4 0x14203f890  Scaleform/kernel/SF_Threads.h:868
 namespace ns_Scaleform_Thread_GetAcquireInterface {
 struct Thread;
 
@@ -1533,7 +1533,7 @@ void* Scaleform_Thread_GetAcquireInterface(Thread* apArg1)
 }
 }   // namespace ns_Scaleform_Thread_GetAcquireInterface
 
-// @f4 0x14203f8a0
+// @f4 0x14203f8a0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1084
 namespace ns_Scaleform_Thread_GetCPUCount {
 namespace Scaleform
 {
@@ -1555,7 +1555,7 @@ int Thread::GetCPUCount()
 }
 }   // namespace ns_Scaleform_Thread_GetCPUCount
 
-// @f4 0x14203f8d0
+// @f4 0x14203f8d0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1101
 namespace ns_Scaleform_GetCurrentThreadId {
 // src: PC_PDB_2019 0x14203f8d0
 // Scaleform::GetCurrentThreadId
@@ -1574,7 +1574,7 @@ void* Scaleform::GetCurrentThreadId()
 }
 }   // namespace ns_Scaleform_GetCurrentThreadId
 
-// @f4 0x14203f900
+// @f4 0x14203f900  Scaleform/kernel/SF_ThreadsWinAPI.cpp:349
 namespace ns_Scaleform_WaitConditionImpl_GetNewEvent {
 struct Manager;
 
@@ -1616,7 +1616,7 @@ EventPoolEntry* WaitConditionImpl::GetNewEvent()
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_GetNewEvent
 
-// @f4 0x14203fa80
+// @f4 0x14203fa80  Scaleform/kernel/SF_ThreadsWinAPI.cpp:232
 namespace ns_Scaleform_Mutex_IsLockedByAnotherThread {
 extern unsigned long (__stdcall* imp_WaitForSingleObject)(void* hHandle, unsigned long dwMilliseconds);   // __imp_WaitForSingleObject
 
@@ -1660,7 +1660,7 @@ bool Scaleform::Mutex::IsLockedByAnotherThread() {
 }
 }   // namespace ns_Scaleform_Mutex_IsLockedByAnotherThread
 
-// @f4 0x14203fad0
+// @f4 0x14203fad0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:175
 namespace ns_Scaleform_MutexImpl_IsLockedByAnotherThread {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* a_handle, unsigned long a_timeout);
 
@@ -1699,7 +1699,7 @@ bool IsLockedByAnotherThread(MutexImpl* a_this, Mutex* pmutex)
 }
 }   // namespace ns_Scaleform_MutexImpl_IsLockedByAnotherThread
 
-// @f4 0x14203fb20
+// @f4 0x14203fb20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:236
 namespace ns_Scaleform_Mutex_IsSignaled {
 namespace Scaleform {
 
@@ -1747,7 +1747,7 @@ bool Scaleform::Mutex::IsSignaled() const
 }
 }   // namespace ns_Scaleform_Mutex_IsSignaled
 
-// @f4 0x14203fb30
+// @f4 0x14203fb30  Scaleform/kernel/SF_ThreadsWinAPI.cpp:186
 namespace ns_Scaleform_MutexImpl_IsSignaled {
 namespace Scaleform
 {
@@ -1782,7 +1782,7 @@ bool Scaleform::Thread::Scaleform_MutexImpl_IsSignaled() const
 }
 }   // namespace ns_Scaleform_MutexImpl_IsSignaled
 
-// @f4 0x14203fb40
+// @f4 0x14203fb40  Scaleform/kernel/SF_Threads.h:864
 namespace ns_Scaleform_Thread_IsSignaled {
 struct Thread {
     uint8_t unk00[0x30];
@@ -1795,7 +1795,7 @@ uint32_t Scaleform_Thread_IsSignaled(Thread* obj)
 }
 }   // namespace ns_Scaleform_Thread_IsSignaled
 
-// @f4 0x14203fb50
+// @f4 0x14203fb50  Scaleform/kernel/SF_ThreadsWinAPI.cpp:852
 namespace ns_Scaleform_Thread_IsSuspended {
 // src: PC_PDB_2019 0x14203fb50
 
@@ -1851,7 +1851,7 @@ bool Thread::IsSuspended() const
 }
 }   // namespace ns_Scaleform_Thread_IsSuspended
 
-// @f4 0x14203fb60
+// @f4 0x14203fb60  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1038
 namespace ns_Scaleform_Thread_MSleep {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1872,7 +1872,7 @@ bool Scaleform_Thread_MSleep(unsigned int msecs)
 }
 }   // namespace ns_Scaleform_Thread_MSleep
 
-// @f4 0x14203fb80
+// @f4 0x14203fb80  Scaleform/kernel/SF_ThreadsWinAPI.cpp:588
 namespace ns_Scaleform_WaitCondition_Notify {
 // The Windows SDK headers are not available here, so the kernel32 entry points
 // used by the Scaleform thread primitives are declared by hand.
@@ -1998,7 +1998,7 @@ void WaitCondition::Notify()
 }
 }   // namespace ns_Scaleform_WaitCondition_Notify
 
-// @f4 0x14203fbe0
+// @f4 0x14203fbe0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:544
 namespace ns_Scaleform_WaitConditionImpl_Notify {
 struct WaitConditionImpl;
 struct EventPoolEntry;
@@ -2058,7 +2058,7 @@ void WaitConditionImpl::Scaleform_WaitConditionImpl_Notify()
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_Notify
 
-// @f4 0x14203fc30
+// @f4 0x14203fc30  Scaleform/kernel/SF_ThreadsWinAPI.cpp:592
 namespace ns_Scaleform_WaitCondition_NotifyAll {
 struct WaitCondition;
 
@@ -2076,7 +2076,7 @@ void WaitCondition::NotifyAll()
 }
 }   // namespace ns_Scaleform_WaitCondition_NotifyAll
 
-// @f4 0x14203fc40
+// @f4 0x14203fc40  Scaleform/kernel/SF_ThreadsWinAPI.cpp:555
 namespace ns_Scaleform_WaitConditionImpl_NotifyAll {
 namespace Scaleform
 {
@@ -2244,12 +2244,12 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_NotifyAll
 
-// @f4 0x14203fcd0
+// @f4 0x14203fcd0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:676
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Thread_OnExit() {
 }
 
-// @f4 0x14203fce0
+// @f4 0x14203fce0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:797
 namespace ns_Scaleform_Thread_PRun {
 extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* hThread);
 
@@ -2313,12 +2313,12 @@ int Thread::PRun()
 }
 }   // namespace ns_Scaleform_Thread_PRun
 
-// @f4 0x14203fe10
+// @f4 0x14203fe10  Scaleform/kernel/SF_ThreadsWinAPI.cpp:59
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Mutex_AreadyLockedAcquireInterface_Release() {
 }
 
-// @f4 0x14203fe20
+// @f4 0x14203fe20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:372
 namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 
@@ -2335,7 +2335,7 @@ void Scaleform_WaitConditionImpl_ReleaseEvent(int64_t self,uint64_t *pevent)
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent
 
-// @f4 0x14203fe70
+// @f4 0x14203fe70  Scaleform/kernel/SF_ThreadsWinAPI.cpp:972
 namespace ns_Scaleform_Thread_Resume {
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* hThread);
 
@@ -2407,7 +2407,7 @@ bool Thread::Resume() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Thread_Resume
 
-// @f4 0x14203feb0
+// @f4 0x14203feb0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:671
 struct CallbackHolder
 {
     uint8_t unk00[0x20];
@@ -2423,7 +2423,7 @@ void Scaleform_Thread_Run(CallbackHolder* holder)
     callback(holder, holder->context);
 }
 
-// @f4 0x14203fed0
+// @f4 0x14203fed0  Scaleform/kernel/sf_hash.h:163
 namespace ns_Scaleform_HashsetCachedEntry_SetCachedHash {
 // src: PC_PDB_2019 0x14203fed0
 
@@ -2453,7 +2453,7 @@ public:
 template class Scaleform::HashsetCachedEntry<Scaleform::Thread*, Scaleform::ThreadList::ThreadHashOp>;
 }   // namespace ns_Scaleform_HashsetCachedEntry_SetCachedHash
 
-// @f4 0x14203fee0
+// @f4 0x14203fee0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:836
 namespace ns_Scaleform_Thread_SetExitFlag {
 namespace Scaleform {
 
@@ -2567,12 +2567,12 @@ void Thread::SetExitFlag(bool exitFlag)
 }
 }   // namespace ns_Scaleform_Thread_SetExitFlag
 
-// @f4 0x14203ff20
+// @f4 0x14203ff20  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1048
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Thread_SetThreadName() {
 }
 
-// @f4 0x14203ff30
+// @f4 0x14203ff30  Scaleform/kernel/SF_ThreadsWinAPI.cpp:1032
 namespace ns_Scaleform_Thread_Sleep {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
@@ -2583,7 +2583,7 @@ uint8_t Scaleform_Thread_Sleep(unsigned int secs)
 }
 }   // namespace ns_Scaleform_Thread_Sleep
 
-// @f4 0x14203ff50
+// @f4 0x14203ff50  Scaleform/kernel/SF_ThreadsWinAPI.cpp:919
 namespace ns_Scaleform_Thread_Start {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" uintptr_t __cdecl _beginthreadex(void* security, unsigned stackSize, unsigned (__stdcall* start)(void*), void* arg, unsigned flags, unsigned* threadId);
@@ -2693,7 +2693,7 @@ bool Thread::Start(ThreadState initialState)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Thread_Start
 
-// @f4 0x142040090
+// @f4 0x142040090  Scaleform/kernel/SF_ThreadsWinAPI.cpp:955
 namespace ns_Scaleform_Thread_Suspend {
 extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* hThread);
 
@@ -2759,7 +2759,7 @@ bool Thread::Suspend() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Thread_Suspend
 
-// @f4 0x142040200
+// @f4 0x142040200  Scaleform/kernel/SF_ThreadsWinAPI.cpp:251
 namespace ns_Scaleform_Mutex_TryAcquire {
 struct LockObject
 {
@@ -2784,7 +2784,7 @@ bool Scaleform_Mutex_TryAcquire(Mutex* holder)
 }
 }   // namespace ns_Scaleform_Mutex_TryAcquire
 
-// @f4 0x142040230
+// @f4 0x142040230  Scaleform/kernel/SF_ThreadsWinAPI.cpp:65
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2824,7 +2824,7 @@ bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire(Scaleform::Mutex_Ar
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquire
 
-// @f4 0x142040240
+// @f4 0x142040240  Scaleform/kernel/SF_Threads.h:872
 namespace ns_Scaleform_Thread_TryAcquire {
 // addr: 0x142040240
 // src: reasoned
@@ -2851,7 +2851,7 @@ bool Scaleform_Thread_TryAcquire(Base* self)
 }
 }   // namespace ns_Scaleform_Thread_TryAcquire
 
-// @f4 0x142040250
+// @f4 0x142040250  Scaleform/kernel/SF_ThreadsWinAPI.cpp:260
 extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
 
 uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
@@ -2860,7 +2860,7 @@ uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
   return 1;
 }
 
-// @f4 0x142040270
+// @f4 0x142040270  Scaleform/kernel/SF_ThreadsWinAPI.cpp:67
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2897,14 +2897,14 @@ bool Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel(Scaleform::Mu
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCancel
 
-// @f4 0x142040280
+// @f4 0x142040280  Scaleform/kernel/SF_ThreadsWinAPI.cpp:255
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Mutex_TryAcquireCommit()
 {
     return true;
 }
 
-// @f4 0x142040290
+// @f4 0x142040290  Scaleform/kernel/SF_ThreadsWinAPI.cpp:66
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit {
 struct VTable {
     void* pTraits;
@@ -2934,7 +2934,7 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Mutex_AreadyL
 }
 }   // namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit
 
-// @f4 0x1420402a0
+// @f4 0x1420402a0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:224
 namespace ns_Scaleform_Mutex_TryLock {
 struct MutexImpl
 {
@@ -2963,7 +2963,7 @@ bool Mutex::TryLock()
 }
 }   // namespace ns_Scaleform_Mutex_TryLock
 
-// @f4 0x1420402d0
+// @f4 0x1420402d0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:140
 namespace ns_Scaleform_MutexImpl_TryLock {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 namespace Scaleform {
@@ -2985,7 +2985,7 @@ bool Scaleform::MutexImpl::TryLock() {
 }
 }   // namespace ns_Scaleform_MutexImpl_TryLock
 
-// @f4 0x142040300
+// @f4 0x142040300  Scaleform/kernel/SF_ThreadsWinAPI.cpp:228
 namespace ns_Scaleform_Mutex_Unlock {
 struct Mutex;
 
@@ -3004,7 +3004,7 @@ void Mutex::Unlock()
 }
 }   // namespace ns_Scaleform_Mutex_Unlock
 
-// @f4 0x142040390
+// @f4 0x142040390  Scaleform/kernel/sf_alg.h:726
 namespace ns_Scaleform_Alg_UpperBit {
 // src: PC_PDB_2019 0x142040390
 extern "C" const unsigned char Scaleform_Alg_UpperBitTable[256];
@@ -3042,7 +3042,7 @@ unsigned char UpperBit(unsigned __int64 val)
 }}
 }   // namespace ns_Scaleform_Alg_UpperBit
 
-// @f4 0x142040470
+// @f4 0x142040470  Scaleform/kernel/SF_ThreadsWinAPI.cpp:583
 namespace ns_Scaleform_WaitCondition_Wait {
 struct WaitCondition;
 
@@ -3060,7 +3060,7 @@ void WaitCondition::Wait()
 }
 }   // namespace ns_Scaleform_WaitCondition_Wait
 
-// @f4 0x142040480
+// @f4 0x142040480  Scaleform/kernel/SF_ThreadsWinAPI.cpp:458
 namespace ns_Scaleform_WaitConditionImpl_Wait {
 namespace Scaleform {
 
@@ -3224,7 +3224,7 @@ bool WaitConditionImpl::Wait(Mutex* pmutex, unsigned int delay)
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_Wait
 
-// @f4 0x142040640
+// @f4 0x142040640  Scaleform/kernel/SF_ThreadsWinAPI.cpp:722
 namespace ns_Scaleform_ThreadList_addThread {
 namespace Scaleform {
 
@@ -3287,7 +3287,7 @@ void ThreadList::addThread(Thread* pthread)
 }
 }   // namespace ns_Scaleform_ThreadList_addThread
 
-// @f4 0x1420406c0
+// @f4 0x1420406c0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:736
 namespace ns_Scaleform_ThreadList_finishAllThreads {
 namespace Scaleform {
 
@@ -3390,7 +3390,7 @@ void ThreadList::finishAllThreads() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_ThreadList_finishAllThreads
 
-// @f4 0x1420407e0
+// @f4 0x1420407e0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Thread {
 class MemoryHeap {
 public:

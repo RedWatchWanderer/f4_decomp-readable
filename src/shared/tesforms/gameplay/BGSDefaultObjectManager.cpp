@@ -12,7 +12,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1404a8e20
+// @f4 0x1404a8e20  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:36
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
 struct Object;
 struct Owner;
@@ -26,7 +26,7 @@ void DefaultObjectsReadyEvent_RegisterSink(Object* apSink)
 }
 }   // namespace ns_DefaultObjectsReadyEvent_RegisterSink
 
-// @f4 0x1404a8e50
+// @f4 0x1404a8e50  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:41
 struct Object;
 struct Owner;
 Owner* DefaultObjectsReadyEvent_QEventSource(Object* object);
@@ -38,7 +38,7 @@ void DefaultObjectsReadyEvent_UnregisterSink(Object* object)
     BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(DefaultObjectsReadyEvent_QEventSource(object), object);
 }
 
-// @f4 0x1404a8e80
+// @f4 0x1404a8e80  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:508
 namespace ns_BGSDefaultObjectManager_ctor {
 extern "C" void* BGSDefaultObjectManager_vftable;
 extern "C" void TESForm_ctor(void* self);
@@ -66,7 +66,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(BGSDefaultObjec
 }
 }   // namespace ns_BGSDefaultObjectManager_ctor
 
-// @f4 0x1404a8ee0
+// @f4 0x1404a8ee0  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:522
 namespace ns_BGSDefaultObjectManager_dtor {
 extern const char BGSDefaultObjectManager_vftable[];
 void TESForm_dtor(DispatchObject* self);
@@ -78,7 +78,7 @@ void BGSDefaultObjectManager_dtor(DispatchObject* self)
 }
 }   // namespace ns_BGSDefaultObjectManager_dtor
 
-// @f4 0x1404a8f00
+// @f4 0x1404a8f00  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:542
 namespace ns_BGSDefaultObjectManager_Load {
 enum ChunkID
 {
@@ -217,7 +217,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSDefaultObjectManager_Load
 
-// @f4 0x1404a90e0
+// @f4 0x1404a90e0  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:528
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 extern "C" void BGSDefaultObjectManager_ClearAllData(void* self)
@@ -227,7 +227,7 @@ extern "C" void BGSDefaultObjectManager_ClearAllData(void* self)
     memset_2(p + 0xC70, 0, 0x18A);
 }
 
-// @f4 0x1404a9120
+// @f4 0x1404a9120  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:648
 namespace ns_BGSDefaultObjectManager_InitItemImpl {
 struct Form
 {
@@ -323,7 +323,7 @@ void BGSDefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
 }
 }   // namespace ns_BGSDefaultObjectManager_InitItemImpl
 
-// @f4 0x1404a92a0
+// @f4 0x1404a92a0  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:29
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_DefaultObjectsReadyEvent_QEventSource {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -392,7 +392,7 @@ EventSourceState* DefaultObjectsReadyEvent_QEventSource()
 }   // namespace ns_DefaultObjectsReadyEvent_QEventSource
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1404a9370
+// @f4 0x1404a9370  bscore/bstarrayalg.h:197
 namespace ns_Find_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -419,7 +419,7 @@ uint32_t Find_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefau
 }
 }   // namespace ns_Find_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor
 
-// @f4 0x1404a93c0
+// @f4 0x1404a93c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DefaultObjectsReadyEvent_Event {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -441,7 +441,7 @@ uint32_t Find_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultObj
 }
 }   // namespace ns_Find_BSTEventSink_DefaultObjectsReadyEvent_Event
 
-// @f4 0x1404a9410
+// @f4 0x1404a9410  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -468,7 +468,7 @@ bool IsInArray_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor(BSTEventSinkDefa
 }
 }   // namespace ns_IsInArray_DefaultObjectsReadyEvent_Event_ArrayEqualFunctor
 
-// @f4 0x1404a9470
+// @f4 0x1404a9470  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -490,7 +490,7 @@ bool IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultOb
 }
 }   // namespace ns_IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event
 
-// @f4 0x1404a94d0
+// @f4 0x1404a94d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_DefaultObjectsReadyEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -504,7 +504,7 @@ Obj* BSTArray_ctor_DefaultObjectsReadyEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_DefaultObjectsReadyEvent
 
-// @f4 0x1404a9510
+// @f4 0x1404a9510  bscore/bstevent.h:126
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -547,7 +547,7 @@ LockedLists1404A9510::LockedLists1404A9510() : flag(false)
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_ctor
 
-// @f4 0x1404a9590
+// @f4 0x1404a9590  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_DefaultObjectsReadyEvent {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -650,7 +650,7 @@ void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
 }
 }   // namespace ns_BGSDefaultObjectManager_scalar_deleting_dtor
 
-// @f4 0x1404a9750
+// @f4 0x1404a9750  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_DefaultObjectsReadyEvent {
 struct Item;
 
@@ -676,7 +676,7 @@ uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& aV
 }
 }   // namespace ns_BSTArray_Add_DefaultObjectsReadyEvent
 
-// @f4 0x1404a97b0
+// @f4 0x1404a97b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -694,7 +694,7 @@ uint32_t BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent
 
-// @f4 0x1404a97f0
+// @f4 0x1404a97f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -715,13 +715,13 @@ void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent
 
-// @f4 0x1404a9820
+// @f4 0x1404a9820  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DefaultObjectsReadyEvent()
 {
 }
 
-// @f4 0x1404a9830
+// @f4 0x1404a9830  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -737,7 +737,7 @@ void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent
 
-// @f4 0x1404a9860
+// @f4 0x1404a9860  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -879,7 +879,7 @@ void Unknown::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const Unknown
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify
 
-// @f4 0x1404a9b60
+// @f4 0x1404a9b60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink {
 struct TrackedObject;
 
@@ -970,7 +970,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink
 
-// @f4 0x1404a9d10
+// @f4 0x1404a9d10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent {
 struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
 
@@ -989,7 +989,7 @@ void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_RemoveFast_Def
 }
 }   // namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent
 
-// @f4 0x1404a9d70
+// @f4 0x1404a9d70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink {
 struct ListedObject;
 

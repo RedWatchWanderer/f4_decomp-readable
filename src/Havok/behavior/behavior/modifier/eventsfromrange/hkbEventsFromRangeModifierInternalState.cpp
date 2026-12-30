@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcba90
+// @f4 0x141fcba90  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.cpp:16
 namespace ns_hkbEventsFromRangeModifier_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -39,7 +39,7 @@ hkReferencedObject* hkbEventsFromRangeModifier::createInternalState() {
 }
 }   // namespace ns_hkbEventsFromRangeModifier_createInternalState
 
-// @f4 0x141fcbaf0
+// @f4 0x141fcbaf0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.cpp:21
 namespace ns_hkbEventsFromRangeModifier_getInternalState {
 class hkbEventsFromRangeModifierInternalState : public hkReferencedObject {
 public:
@@ -60,7 +60,7 @@ void hkbEventsFromRangeModifier::getInternalState(hkReferencedObject& internalSt
 }
 }   // namespace ns_hkbEventsFromRangeModifier_getInternalState
 
-// @f4 0x141fcbba0
+// @f4 0x141fcbba0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.cpp:28
 // src: PC_PDB_2019 0x141fcbba0
 struct Allocator
 {
@@ -102,7 +102,7 @@ void hkbEventsFromRangeModifier::setInternalState(const hkReferencedObject& inte
     m_wasActiveInPreviousFrame = internalState.m_wasActiveInPreviousFrame;
 }
 
-// @f4 0x141fcbc70
+// @f4 0x141fcbc70  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifierInternalState.h:24
 namespace ns_hkbEventsFromRangeModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "types/CombatAIFormulas.h"
 
-// @f4 0x14123d820
+// @f4 0x14123d820  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Magic_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -21,7 +21,7 @@ bool CombatAIFormulas_Magic_lambda_3917b636_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_3917b636_operator_call
 
-// @f4 0x14123d870
+// @f4 0x14123d870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -41,7 +41,7 @@ bool CombatAIFormulas_Magic_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_4b841932_operator_call
 
-// @f4 0x14123d8c0
+// @f4 0x14123d8c0  game/ai/combat/CombatAIFormulas_Magic.cpp:39
 namespace ns_CombatAIFormulas_CalcCastOffensiveImmediateMagicChance {
 extern float fCombatCastImmediateOffensiveMagicChanceMin_uValue_str;
 extern float fCombatCastImmediateOffensiveMagicChanceMax_uValue_str;
@@ -55,7 +55,7 @@ float CombatAIFormulas_CalcCastOffensiveImmediateMagicChance()
 }
 }   // namespace ns_CombatAIFormulas_CalcCastOffensiveImmediateMagicChance
 
-// @f4 0x14123d9a0
+// @f4 0x14123d9a0  game/ai/combat/CombatAIFormulas_Magic.cpp:65
 namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicChance {
 extern float fCombatCastConcentrationOffensiveMagicChanceMin_uValue_str;
 extern float fCombatCastConcentrationOffensiveMagicChanceMax_uValue_str;
@@ -69,7 +69,7 @@ float CombatAIFormulas_CalcCastOffensiveConcentrationMagicChance()
 }
 }   // namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicChance
 
-// @f4 0x14123d9d0
+// @f4 0x14123d9d0  game/ai/combat/CombatAIFormulas_Magic.cpp:76
 struct MagicItem;
 
 extern float fCombatCastConcentrationOffensiveMagicCastTimeMin_uValue_str;
@@ -90,7 +90,7 @@ float CombatAIFormulas::CalcCastOffensiveConcentrationMagicCastTime(Actor* apAct
     return rnd + extra;
 }
 
-// @f4 0x14123da30
+// @f4 0x14123da30  game/ai/combat/CombatAIFormulas_Magic.cpp:88
 namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime {
 extern float fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str;
 extern float fCombatCastConcentrationOffensiveMagicWaitTimeMax_uValue_str;
@@ -122,7 +122,7 @@ float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float apActor
 }
 }   // namespace ns_CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime
 
-// @f4 0x14123daa0
+// @f4 0x14123daa0  game/ai/combat/CombatAIFormulas_Magic.cpp:101
 
 // src: PC_PDB_2019 0x14123daa0
 // CombatAIFormulas::CalcRestorePercentage
@@ -155,7 +155,7 @@ float CombatAIFormulas::CalcRestorePercentage(Actor* apActor, const ActorValueIn
 }
 
 
-// @f4 0x14123db00
+// @f4 0x14123db00  game/ai/combat/CombatAIFormulas_Magic.cpp:115
 namespace ns_CombatAIFormulas_CalcRestoreRestrictTime {
 char* BSTSingletonImplicit_ActorValue_QInstance();
 extern float fCombatRestoreHealthRestrictTime_uValue_str;
@@ -173,7 +173,7 @@ float CombatAIFormulas_CalcRestoreRestrictTime(char* apActorValue)
 }
 }   // namespace ns_CombatAIFormulas_CalcRestoreRestrictTime
 
-// @f4 0x14123db50
+// @f4 0x14123db50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Magic_lambda_bfb18f1b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -186,7 +186,7 @@ bool CombatAIFormulas_Magic_lambda_bfb18f1b_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_bfb18f1b_operator_call
 
-// @f4 0x14123dbd0
+// @f4 0x14123dbd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Magic_lambda_3fd05033_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -199,7 +199,7 @@ bool CombatAIFormulas_Magic_lambda_3fd05033_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_3fd05033_operator_call
 
-// @f4 0x14123dc50
+// @f4 0x14123dc50  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -210,7 +210,7 @@ bool CombatAIFormulas_Magic_lambda_983eea82_operator_call(unsigned int* apValue,
 	return false;
 }
 
-// @f4 0x14123dce0
+// @f4 0x14123dce0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_d44312be_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -223,7 +223,7 @@ bool CombatAIFormulas_Magic_lambda_d44312be_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_d44312be_operator_call
 
-// @f4 0x14123dd00
+// @f4 0x14123dd00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_d44312be_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -235,7 +235,7 @@ bool CombatAIFormulas_Magic_lambda_d44312be_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_d44312be_helper_func_cdecl
 
-// @f4 0x14123dd50
+// @f4 0x14123dd50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_6e4da15c_operator_call {
 // State word of an animation database entry. // src: PDB 1.10.155
 struct AnimDBEntry
@@ -266,7 +266,7 @@ char CombatAIFormulas_Magic_lambda_6e4da15c_operator_call(void* aHandle, AnimDBE
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_6e4da15c_operator_call
 
-// @f4 0x14123dda0
+// @f4 0x14123dda0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_6e4da15c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -286,7 +286,7 @@ bool CombatAIFormulas_Magic_lambda_6e4da15c_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_6e4da15c_helper_func_cdecl
 
-// @f4 0x14123de00
+// @f4 0x14123de00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_7d922c54_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -313,7 +313,7 @@ bool CombatAIFormulas_Magic_lambda_7d922c54_operator_call(void* context, Entry**
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_7d922c54_operator_call
 
-// @f4 0x14123de50
+// @f4 0x14123de50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_Magic_lambda_7d922c54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -333,7 +333,7 @@ bool CombatAIFormulas_Magic_lambda_7d922c54_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_CombatAIFormulas_Magic_lambda_7d922c54_helper_func_cdecl
 
-// @f4 0x142ac1de0
+// @f4 0x142ac1de0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic();
@@ -353,7 +353,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Magic
 
-// @f4 0x142ac1e10
+// @f4 0x142ac1e10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -362,7 +362,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac1e20
+// @f4 0x142ac1e20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -374,7 +374,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Magic
 
-// @f4 0x142ac1e30
+// @f4 0x142ac1e30  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Magic();
 void atexit_atonexit(void (*cleanup)());
 
@@ -384,7 +384,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormul
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Magic);
 }
 
-// @f4 0x142ac1e40
+// @f4 0x142ac1e40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -396,7 +396,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Magic
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Magic
 
-// @f4 0x142ac1e50
+// @f4 0x142ac1e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatAIFormulas_Magic {
 extern float DEG_1_CombatAIFormulas_Magic;
 extern float real_41700000;
@@ -408,7 +408,7 @@ void init_DEG_15_CombatAIFormulas_Magic()
 }
 }   // namespace ns_init_DEG_15_CombatAIFormulas_Magic
 
-// @f4 0x142ac1e70
+// @f4 0x142ac1e70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatAIFormulas_Magic {
 extern float DEG_TO_RAD_CombatAIFormulas_Magic;
 extern float DEG_1_CombatAIFormulas_Magic;
@@ -419,7 +419,7 @@ void init_DEG_1_CombatAIFormulas_Magic()
 }
 }   // namespace ns_init_DEG_1_CombatAIFormulas_Magic
 
-// @f4 0x142ac1e90
+// @f4 0x142ac1e90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Magic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -428,7 +428,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Magic()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Magic, 0);
 }
 
-// @f4 0x142ac1ea0
+// @f4 0x142ac1ea0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Magic {
 extern float fHk2BSScaleSC_CombatAIFormulas_Magic;
 extern float fBS2HkScaleSC_CombatAIFormulas_Magic;
@@ -440,7 +440,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Magic()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Magic
 
-// @f4 0x142ac1ec0
+// @f4 0x142ac1ec0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Magic {
 extern float DEG_15_CombatAIFormulas_Magic;
 extern float fMaxAngleToConsiderForwardC_CombatAIFormulas_Magic;
@@ -451,7 +451,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Magic(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_Magic
 
-// @f4 0x142ac1ee0
+// @f4 0x142ac1ee0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Magic {
 extern float DEG_1_CombatAIFormulas_Magic;
 extern float fSmallAngleS_CombatAIFormulas_Magic;
@@ -462,7 +462,7 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Magic()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_Magic
 
-// @f4 0x142ac1f00
+// @f4 0x142ac1f00  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatAIFormulas_Magic;
 extern float fSmallAngleSpeedS_CombatAIFormulas_Magic;
 
@@ -471,7 +471,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_Magic()
     fSmallAngleSpeedS_CombatAIFormulas_Magic = DEG_1_CombatAIFormulas_Magic;
 }
 
-// @f4 0x142ac1f20
+// @f4 0x142ac1f20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Magic {
 extern float fBS2HkScaleSC_CombatAIFormulas_Magic;
 extern float vBS2HkScaleSC_CombatAIFormulas_Magic;
@@ -486,7 +486,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Magic()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_Magic
 
-// @f4 0x142ac1f50
+// @f4 0x142ac1f50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Magic {
 extern float fHk2BSScaleSC_CombatAIFormulas_Magic;
 extern float vHk2BSScaleSC_CombatAIFormulas_Magic;

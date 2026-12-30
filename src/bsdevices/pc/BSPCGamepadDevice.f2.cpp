@@ -5,7 +5,7 @@
 #include "types/BSInputEventQueue.h"
 #include "enums/DIRECTION_VAL.h"
 
-// @f4 0x141b32580
+// @f4 0x141b32580  bsdevices/pc/BSPCGamepadDevice.cpp:36
 struct __declspec(align(8)) GamepadState {
     unsigned packet;
     unsigned short buttons;

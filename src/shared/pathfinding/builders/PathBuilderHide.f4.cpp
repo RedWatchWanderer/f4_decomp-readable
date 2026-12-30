@@ -5,7 +5,7 @@
 #include "shared/Handler.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1407a4810
+// @f4 0x1407a4810  shared/pathfinding/builders/PathBuilderHide.cpp:46
 namespace ns_PathBuilderHide_BuildHidePath {
 class BSPathing;
 
@@ -280,7 +280,7 @@ bool BuildHidePath(const BSTSmartPointer<PathingRequestHide> &aspRequest,
 } // namespace PathBuilderHide
 }   // namespace ns_PathBuilderHide_BuildHidePath
 
-// @f4 0x1407a4e60
+// @f4 0x1407a4e60  bspathfinding/BSPathfind.h:563
 struct HeapManager {
     uint32_t field_00;
 };

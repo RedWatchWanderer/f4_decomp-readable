@@ -23,7 +23,7 @@
 #include "types/QueuedChildren.h"
 #include "types/hkSeekableStreamReader.h"
 
-// @f4 0x1414a5e80
+// @f4 0x1414a5e80  bsanimation/BShkbHkxDB.cpp:221
 namespace ns_BShkbHkxDB_hkxDBData_LoadImpl {
 namespace BSResource
 {
@@ -210,7 +210,7 @@ bool BShkbHkxDB::hkxDBData::LoadImpl(const char*, StreamPtr& arpStream)
 }
 }   // namespace ns_BShkbHkxDB_hkxDBData_LoadImpl
 
-// @f4 0x1414a5fd0
+// @f4 0x1414a5fd0  bsanimation/BShkbHkxDB.cpp:431
 namespace ns_BShkbHkxDB_DBTraits_Create {
 // src: PC_PDB_2019 0x1414a5fd0
 // BShkbHkxDB::DBTraits::Create — create a Havok animation database from a stream.
@@ -303,7 +303,7 @@ void BShkbHkxDB::DBTraits::Create(
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_Create
 
-// @f4 0x1414a60f0
+// @f4 0x1414a60f0  bsanimation/BShkbHkxDB.cpp:454
 namespace ns_BShkbHkxDB_DBTraits_Destroy {
 // src: PDB 1.10.155 (class BSFixedString operator==)
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
@@ -424,7 +424,7 @@ void BShkbHkxDB::DBTraits::Destroy(BSAnimationDBData*& arpData)
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_Destroy
 
-// @f4 0x1414a6340
+// @f4 0x1414a6340  bsanimation/BShkbHkxDB.cpp:285
 namespace ns_BShkbHkxDB_ProjectDBData_dtor {
 extern void BSTArrayBase_dtor(BSTArrayBase *),
     BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
@@ -530,7 +530,7 @@ BShkbHkxDB::ProjectDBData::~ProjectDBData() {
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_dtor
 
-// @f4 0x1414a6d10
+// @f4 0x1414a6d10  bsanimation/BShkbHkxDB.cpp:615
 namespace ns_BShkbHkxDB_Demand_char {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -657,7 +657,7 @@ BSResource::ErrorCode Demand(char const* apNameText, HandleType& arResult, bool 
 }
 }   // namespace ns_BShkbHkxDB_Demand_char
 
-// @f4 0x1414a6e40
+// @f4 0x1414a6e40  bsanimation/BShkbHkxDB.cpp:647
 namespace ns_BShkbHkxDB_Demand_ID {
 class BSAnimationDBData;
 namespace BShkbHkxDB
@@ -812,7 +812,7 @@ BSResource::ErrorCode BShkbHkxDB::Demand(const BSResource::ID& arID, BSResource:
 }
 }   // namespace ns_BShkbHkxDB_Demand_ID
 
-// @f4 0x1414a6fa0
+// @f4 0x1414a6fa0  bsanimation/BShkbHkxDB.cpp:676
 namespace ns_BShkbHkxDB_QueuedHandles_dtor {
 
 namespace BSResource
@@ -871,7 +871,7 @@ QueuedHandles::~QueuedHandles()
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_dtor
 
-// @f4 0x1414a73b0
+// @f4 0x1414a73b0  bsanimation/BShkbHkxDB.cpp:731
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BShkbHkxDB_QueuedHandles_AddRequest_char {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1418,7 +1418,7 @@ bool QueuedHandles::AddRequest(const char *apNameText, bool abAllowSearch,
 }   // namespace ns_BShkbHkxDB_QueuedHandles_AddRequest_char
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1414aa3b0
+// @f4 0x1414aa3b0  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_dtor {
 // Vtable of the BShkbHkxDB entry database.  src: RTTI (class key)
 extern "C" char BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable[];
@@ -1489,7 +1489,7 @@ HkxDatabase::~HkxDatabase()
 }
 }   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_dtor
 
-// @f4 0x1414ab500
+// @f4 0x1414ab500  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_Add {
 
 
@@ -1722,7 +1722,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>
 template void HkxCollection::Add(HkxCollection::HandleType&&, bool, BSFixedString&&);
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_Add
 
-// @f4 0x1414ac3b0
+// @f4 0x1414ac3b0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BShkbHkxDB {
 
 
@@ -1840,7 +1840,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BShkbHkxDB
 
-// @f4 0x1414ac9b0
+// @f4 0x1414ac9b0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BSAnimationDBData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1992,7 +1992,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BSAnimationDBData
 
-// @f4 0x1414acb90
+// @f4 0x1414acb90  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB {
 
 extern BSFixedString hkxDBDataName;
@@ -2039,7 +2039,7 @@ bool QueryOwner::BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(uint32_t aP
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB
 
-// @f4 0x1414acca0
+// @f4 0x1414acca0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2191,7 +2191,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData
 
-// @f4 0x1414ad1e0
+// @f4 0x1414ad1e0  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB {
 // src: PC_PDB_2019 0x1414ad1e0
 
@@ -2269,7 +2269,7 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB
 
-// @f4 0x1414ad9e0
+// @f4 0x1414ad9e0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BSAnimationDBData {
 namespace BSStringPool { class Entry; }
 
@@ -2404,7 +2404,7 @@ bool BSResource::Streamer<BSResource::HkxHandle, 1024>::Request(Entry<BSAnimatio
 }
 }   // namespace ns_BSResource_Streamer_Request_BSAnimationDBData
 
-// @f4 0x142adfa90
+// @f4 0x142adfa90  bsanimation/BShkbHkxDB.cpp:37
 namespace ns_init_sHkxDBNameContextPrefixS {
 // src: PC_PDB_2019 0x142adfa90: sHkxDBNameContextPrefixS. One definition, two functions: its dynamic initializer 0x142adfa90 and its atexit
 // destructor 0x142bfbf70.

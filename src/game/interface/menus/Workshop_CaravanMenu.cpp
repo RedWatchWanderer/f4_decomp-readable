@@ -33,7 +33,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "shared/MessageData.h"
 
-// @f4 0x140c00a10
+// @f4 0x140c00a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -46,7 +46,7 @@ bool Workshop_CaravanMenu_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call
 
-// @f4 0x140c00a60
+// @f4 0x140c00a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -66,7 +66,7 @@ bool Workshop_CaravanMenu_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_4b841932_operator_call
 
-// @f4 0x140c00c60
+// @f4 0x140c00c60  game/interface/menus/Workshop_CaravanMenu.cpp:324
 namespace ns_Workshop_CaravanMenu_dtor {
 extern "C" void* Workshop_CaravanMenu_vftable_SWFToCodeFunctionHandler;
 extern "C" void* Workshop_CaravanMenu_vftable_BSInputEventUser;
@@ -87,7 +87,7 @@ extern "C" void Workshop_CaravanMenu_dtor(void* self)
 }
 }   // namespace ns_Workshop_CaravanMenu_dtor
 
-// @f4 0x140c00f20
+// @f4 0x140c00f20  game/interface/menus/Workshop_CaravanMenu.cpp:374
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
@@ -97,7 +97,7 @@ void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
 }
 
-// @f4 0x140c01420
+// @f4 0x140c01420  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -115,7 +115,7 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140c01450
+// @f4 0x140c01450  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -136,7 +136,7 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140c01830
+// @f4 0x140c01830  game/interface/menus/Workshop_CaravanMenu.cpp:250
 namespace ns_Workshop_CaravanMenu_lambda_68481d89_operator_call {
 
 
@@ -229,7 +229,7 @@ bool lambda_68481d895b0608c25fd6435dd0ff3933::operator()(TESObjectREFR*, BGSLoca
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_68481d89_operator_call
 
-// @f4 0x140c019b0
+// @f4 0x140c019b0  game/interface/menus/Workshop_CaravanMenu.cpp:397
 namespace ns_Workshop_CaravanMenu_lambda_830a8caa_operator_call {
 namespace Scaleform {
 namespace GFx {
@@ -538,7 +538,7 @@ populationChecked:
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_830a8caa_operator_call
 
-// @f4 0x140c01c60
+// @f4 0x140c01c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_79b75940_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -560,7 +560,7 @@ bool Workshop_CaravanMenu_lambda_79b75940_operator_call(HandleOwner* owner, void
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_79b75940_operator_call
 
-// @f4 0x140c01ce0
+// @f4 0x140c01ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_1545978c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -573,7 +573,7 @@ bool Workshop_CaravanMenu_lambda_1545978c_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_1545978c_operator_call
 
-// @f4 0x140c01d60
+// @f4 0x140c01d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_aef0768a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -586,7 +586,7 @@ bool Workshop_CaravanMenu_lambda_aef0768a_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_aef0768a_operator_call
 
-// @f4 0x140c01dd0
+// @f4 0x140c01dd0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu {
 struct Object {
     virtual void DeleteThis(uint32_t flag);
@@ -774,7 +774,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu
 
-// @f4 0x140c02020
+// @f4 0x140c02020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -787,7 +787,7 @@ bool Workshop_CaravanMenu_lambda_378a8eb0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_operator_call
 
-// @f4 0x140c02040
+// @f4 0x140c02040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -803,7 +803,7 @@ bool Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl
 
-// @f4 0x140c02090
+// @f4 0x140c02090  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -823,7 +823,7 @@ bool Workshop_CaravanMenu_lambda_b3e6f338_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_operator_call
 
-// @f4 0x140c020e0
+// @f4 0x140c020e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -843,7 +843,7 @@ bool Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl
 
-// @f4 0x140c02140
+// @f4 0x140c02140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_60e3b341_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -870,7 +870,7 @@ bool Workshop_CaravanMenu_lambda_60e3b341_operator_call(void* context, Entry** a
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_60e3b341_operator_call
 
-// @f4 0x140c02190
+// @f4 0x140c02190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -890,7 +890,7 @@ bool Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl
 
-// @f4 0x140c02c10
+// @f4 0x140c02c10  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu {
 struct ObjectTypeInfo {
     virtual ~ObjectTypeInfo() {}
@@ -999,7 +999,7 @@ void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** ap
 }
 }   // namespace ns_BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu
 
-// @f4 0x140c02d00
+// @f4 0x140c02d00  game/interface/menus/Workshop_CaravanMenu.cpp:101
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* apForm)
 {
@@ -1017,7 +1017,7 @@ uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* ap
     return value9;
 }
 
-// @f4 0x140c02d60
+// @f4 0x140c02d60  game/interface/menus/Workshop_CaravanMenu.cpp:115
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* apForm)
 {
@@ -1035,7 +1035,7 @@ uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* ap
     return value9;
 }
 
-// @f4 0x140c02fa0
+// @f4 0x140c02fa0  game/interface/menus/Workshop_CaravanMenu.cpp:101
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* apForm)
 {
@@ -1053,7 +1053,7 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* ap
     return value9;
 }
 
-// @f4 0x140c03000
+// @f4 0x140c03000  game/interface/menus/Workshop_CaravanMenu.cpp:115
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* apForm)
 {
@@ -1071,7 +1071,7 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
     return value9;
 }
 
-// @f4 0x140c03260
+// @f4 0x140c03260  VC/Memory:1369
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* unk00;
 };
@@ -1093,7 +1093,7 @@ extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_ope
     return self;
 }
 
-// @f4 0x140c032a0
+// @f4 0x140c032a0  bsmenu/UIMessageQueue.h:69
 // UIMessageQueue::AddMessage<nsWS_Caravan::MessageData>  // src: PDB 1.10.155
 
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_vftable[];
@@ -1199,7 +1199,7 @@ void UIMessageQueue_AddMessage_nsWS_Caravan_MessageData(UIMessageQueue* this_, c
     }
 }
 
-// @f4 0x140c03390
+// @f4 0x140c03390  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData {
 struct Result1;
 struct Object;
@@ -1252,7 +1252,7 @@ Object* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(Object* apThis)
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData
 
-// @f4 0x140c03430
+// @f4 0x140c03430  bscore/BSTArray.h:688
 // Predicate applied to one array element; returns 1 on success.
 extern int Workshop_CaravanMenu_lambda_48aeedab_operator_call(void* context, int32_t* item);
 
@@ -1277,7 +1277,7 @@ int BSTArray_ForEach_lambda_48aeedab(ItemArray* items, void* context)
     return result;
 }
 
-// @f4 0x140c034a0
+// @f4 0x140c034a0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_lambda_b3fdab52 {
 int Workshop_CaravanMenu_lambda_b3fdab52_operator_call(void* visitor, uint32_t* item);
 
@@ -1307,7 +1307,7 @@ int BSTArray_ForEach_lambda_b3fdab52(ItemList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_b3fdab52
 
-// @f4 0x140c03510
+// @f4 0x140c03510  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_2a8c18b8 {
 struct Item
 {
@@ -1358,7 +1358,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_2a8c18b8
 
-// @f4 0x140c03590
+// @f4 0x140c03590  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_b032e544 {
 struct Item
 {
@@ -1409,7 +1409,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_b032e544
 
-// @f4 0x140c03610
+// @f4 0x140c03610  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e7c2bb6b {
 struct Item
 {
@@ -1460,7 +1460,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_e7c2bb6b
 
-// @f4 0x140c03690
+// @f4 0x140c03690  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e850dae1 {
 struct Item
 {
@@ -1511,7 +1511,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_e850dae1
 
-// @f4 0x140c03710
+// @f4 0x140c03710  game/interface/menus/Workshop_CaravanMenu.cpp:57
 namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89 {
 // nsWS_Caravan::ForEachValidWorkshop<<lambda_68481d895b0608c25fd6435dd0ff3933> >  // src: PC_PDB_2019 0x140c03710
 
@@ -1639,7 +1639,7 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(MessageData* manager, Lam
 }
 }   // namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89
 
-// @f4 0x140c039e0
+// @f4 0x140c039e0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1663,7 +1663,7 @@ Registration* TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_cto
 }
 }   // namespace ns_TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_ctor
 
-// @f4 0x140c03aa0
+// @f4 0x140c03aa0  game/interface/menus/Workshop_CaravanMenu.h:35
 namespace ns_nsWS_Caravan_MessageData_ctor {
 void nsWS_Caravan_MessageData_Clear(char*);
 void UIMessage_ctor(char*);
@@ -1742,7 +1742,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 }
 }   // namespace ns_nsWS_Caravan_MessageData_dtor
 
-// @f4 0x140c03c00
+// @f4 0x140c03c00  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1903,7 +1903,7 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 }
 }   // namespace ns_Workshop_CaravanMenu_scalar_deleting_dtor
 
-// @f4 0x140c03e30
+// @f4 0x140c03e30  game/interface/menus/Workshop_CaravanMenu.h:41
 namespace ns_nsWS_Caravan_MessageData_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 class IVirtualMachine {
@@ -1946,7 +1946,7 @@ uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
 }
 }   // namespace ns_nsWS_Caravan_MessageData_Clear
 
-// @f4 0x140c03ea0
+// @f4 0x140c03ea0  game/interface/menus/Workshop_CaravanMenu.h:57
 namespace ns_nsWS_Caravan_MessageData_CopyData {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 extern "C" uint8_t str_empty[];
@@ -2003,7 +2003,7 @@ extern "C" void nsWS_Caravan_MessageData_CopyData(MessageData* self, MessageData
 }
 }   // namespace ns_nsWS_Caravan_MessageData_CopyData
 
-// @f4 0x140c03fe0
+// @f4 0x140c03fe0  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_BGSLocation_CreateVarFromValue_Workshop_CaravanMenu {
 void BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(void* apThis);
 
@@ -2014,7 +2014,7 @@ void* BSScript_TypeTraits_BGSLocation_CreateVarFromValue_Workshop_CaravanMenu(vo
 }
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_CreateVarFromValue_Workshop_CaravanMenu
 
-// @f4 0x140c04000
+// @f4 0x140c04000  bsscript/BSScriptVariable.h:243
 namespace ns_BSScript_Variable_QNoneValue {
 extern uint64_t BSScript_Variable_QNoneValue_noneVar;
 extern uint64_t noneVar_uiValue;
@@ -2037,7 +2037,7 @@ uint64_t* BSScript_Variable_QNoneValue()
 }
 }   // namespace ns_BSScript_Variable_QNoneValue
 
-// @f4 0x140c04050
+// @f4 0x140c04050  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_BGSLocation_QTypeInfo_Workshop_CaravanMenu {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
@@ -2065,7 +2065,7 @@ uint64_t* BSScript_TypeTraits_BGSLocation_QTypeInfo_Workshop_CaravanMenu(uint64_
 }
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_QTypeInfo_Workshop_CaravanMenu
 
-// @f4 0x142a8e5a0
+// @f4 0x142a8e5a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu();
@@ -2085,7 +2085,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Worksh
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu
 
-// @f4 0x142a8e5d0
+// @f4 0x142a8e5d0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2094,7 +2094,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_W
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8e5e0
+// @f4 0x142a8e5e0  bscore/bstsingleton.h:138
 struct Matrix34
 {
     float entry[3][4];
@@ -2113,7 +2113,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Workshop_CaravanMenu()
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
 
-// @f4 0x142a8e630
+// @f4 0x142a8e630  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu();
@@ -2124,7 +2124,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_Cara
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Workshop_CaravanMenu
 
-// @f4 0x142a8e640
+// @f4 0x142a8e640  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Workshop_CaravanMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Workshop_CaravanMenu();
@@ -2135,7 +2135,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Worksho
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Workshop_CaravanMenu
 
-// @f4 0x142a8e650
+// @f4 0x142a8e650  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu();
@@ -2146,7 +2146,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_Carav
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Workshop_CaravanMenu
 
-// @f4 0x142a8e660
+// @f4 0x142a8e660  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu();
@@ -2157,7 +2157,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_Caravan
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Workshop_CaravanMenu
 
-// @f4 0x142a8e670
+// @f4 0x142a8e670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu();
@@ -2168,7 +2168,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Workshop_CaravanMenu
 
-// @f4 0x142a8e680
+// @f4 0x142a8e680  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Workshop_CaravanMenu {
 extern float DEG_1_Workshop_CaravanMenu;
 extern float DEG_15_Workshop_CaravanMenu;
@@ -2180,7 +2180,7 @@ void init_DEG_15_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_DEG_15_Workshop_CaravanMenu
 
-// @f4 0x142a8e6a0
+// @f4 0x142a8e6a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Workshop_CaravanMenu {
 extern float DEG_TO_RAD_Workshop_CaravanMenu;
 extern float DEG_1_Workshop_CaravanMenu;
@@ -2191,7 +2191,7 @@ void init_DEG_1_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_DEG_1_Workshop_CaravanMenu
 
-// @f4 0x142a8e6c0
+// @f4 0x142a8e6c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Workshop_CaravanMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2200,7 +2200,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Workshop_CaravanMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Workshop_CaravanMenu, 0);
 }
 
-// @f4 0x142a8e6d0
+// @f4 0x142a8e6d0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_Workshop_CaravanMenu;
 extern float fBS2HkScaleSC_Workshop_CaravanMenu;
 
@@ -2210,7 +2210,7 @@ void init_bhkConvert_fBS2HkScaleSC_Workshop_CaravanMenu()
     fBS2HkScaleSC_Workshop_CaravanMenu = 1.0f / fHk2BSScaleSC_Workshop_CaravanMenu;
 }
 
-// @f4 0x142a8e6f0
+// @f4 0x142a8e6f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop_CaravanMenu {
 extern float DEG_15_Workshop_CaravanMenu;
 extern float fMaxAngleToConsiderForwardC_Workshop_CaravanMenu;
@@ -2221,7 +2221,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop_CaravanMenu
 
-// @f4 0x142a8e710
+// @f4 0x142a8e710  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Workshop_CaravanMenu {
 extern float DEG_1_Workshop_CaravanMenu;
 extern float fSmallAngleS_Workshop_CaravanMenu;
@@ -2232,7 +2232,7 @@ void init_Movement_Constants_fSmallAngleS_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Workshop_CaravanMenu
 
-// @f4 0x142a8e730
+// @f4 0x142a8e730  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Workshop_CaravanMenu {
 extern float DEG_1_Workshop_CaravanMenu;
 extern float fSmallAngleSpeedS_Workshop_CaravanMenu;
@@ -2243,7 +2243,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Workshop_CaravanMenu
 
-// @f4 0x142a8e750
+// @f4 0x142a8e750  game/interface/menus/Workshop_CaravanMenu.cpp:35
 namespace ns_init_g_Workshop_CaravanMenuFactory {
 struct MenuRegistry;
 struct MenuRegistryStorage;
@@ -2266,7 +2266,7 @@ void init_g_Workshop_CaravanMenuFactory()
 }
 }   // namespace ns_init_g_Workshop_CaravanMenuFactory
 
-// @f4 0x142a8e790
+// @f4 0x142a8e790  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_Workshop_CaravanMenu;
@@ -2282,7 +2282,7 @@ int init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_Workshop_CaravanMenu
 
-// @f4 0x142a8e7c0
+// @f4 0x142a8e7c0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_Workshop_CaravanMenu[];
@@ -2297,7 +2297,7 @@ void init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_Workshop_CaravanMenu
 
-// @f4 0x142a8e7f0
+// @f4 0x142a8e7f0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_Workshop_CaravanMenu;
@@ -2313,7 +2313,7 @@ int init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_Workshop_CaravanMenu
 
-// @f4 0x142a8e820
+// @f4 0x142a8e820  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_Workshop_CaravanMenu;
@@ -2329,7 +2329,7 @@ int init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_Workshop_CaravanMenu
 
-// @f4 0x142a8e850
+// @f4 0x142a8e850  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_Workshop_CaravanMenu[];
@@ -2344,7 +2344,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Workshop_CaravanMenu
 
-// @f4 0x142a8e880
+// @f4 0x142a8e880  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Workshop_CaravanMenu {
 extern float fBS2HkScaleSC_Workshop_CaravanMenu;
 extern float vBS2HkScaleSC_Workshop_CaravanMenu;
@@ -2360,7 +2360,7 @@ void init_bhkConvert_vBS2HkScaleSC_Workshop_CaravanMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Workshop_CaravanMenu
 
-// @f4 0x142a8e8b0
+// @f4 0x142a8e8b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Workshop_CaravanMenu {
 extern float fHk2BSScaleSC_Workshop_CaravanMenu;
 extern float vHk2BSScaleSC_Workshop_CaravanMenu;

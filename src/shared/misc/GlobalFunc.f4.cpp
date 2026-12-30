@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "types/NiTextKey.h"
 
-// @f4 0x1401cec80
+// @f4 0x1401cec80  shared/misc/GlobalFunc.cpp:358
 namespace ns_RemoveEditorMarkers {
 class NiRTTI;
 class NiTimeController;
@@ -148,7 +148,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
 }
 }   // namespace ns_RemoveEditorMarkers
 
-// @f4 0x1401cf3f0
+// @f4 0x1401cf3f0  shared/misc/GlobalFunc.cpp:1151
 namespace ns_AddAlphaProperties {
 // src: FNV recursive scene-child traversal reference. FO4 virtual slots, property creation/flagging and node child storage recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -156,7 +156,7 @@ struct Ctor_NiAlphaProperty_ctor{void* field0;void* field8;void* field10;void* f
 void AddAlphaProperties(NiAVObject* apObject){if(!apObject)return;Geometry* geometry=apObject->AsGeometry();if(geometry){if(geometry->property)return;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiAlphaProperty_ctor),0,false);Ctor_NiAlphaProperty_ctor* property=memory?new(memory)Ctor_NiAlphaProperty_ctor:0;property->flags|=1;apObject->SetProperty(property);return;}Node* node=apObject->AsNode();if(node){for(unsigned i=0;i<node->count;++i)AddAlphaProperties(node->children[i]);}}
 }   // namespace ns_AddAlphaProperties
 
-// @f4 0x1401cf6d0
+// @f4 0x1401cf6d0  shared/misc/GlobalFunc.cpp:487
 namespace ns_FindTimeForNoteKey {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 
@@ -218,7 +218,7 @@ float FindTimeForNoteKey(NiAVObject* pObject, const char* pcSequenceName, const 
 }
 }   // namespace ns_FindTimeForNoteKey
 
-// @f4 0x1401cf850
+// @f4 0x1401cf850  shared/misc/GlobalFunc.cpp:1492
 namespace ns_ReadJSONFile {
 namespace Json
 {
@@ -407,7 +407,7 @@ bool ReadJSONFile(const char* apFilename, Json::Value& arkData)
 }
 }   // namespace ns_ReadJSONFile
 
-// @f4 0x1401d1480
+// @f4 0x1401d1480  VC/deque:1221
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_dtor {
 // src: PC_PDB_2019 0x1401d1480 (std::deque<Json::Reader::ErrorInfo>::~deque, Shared/Misc/GlobalFunc.cpp)
 // The game's STL calls msvcp110's _Container_base12 members through the DLL import, so the reduced std::deque

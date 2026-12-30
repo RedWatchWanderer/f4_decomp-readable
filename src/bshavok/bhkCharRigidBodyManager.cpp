@@ -24,7 +24,7 @@
 #include "types/hkTaskGraph.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141dd4190
+// @f4 0x141dd4190  bshavok/bhkCharRigidBodyManager.cpp:91
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
 class bhkCharRigidBodyController;
 class bhkCharRigidBodyManager;
@@ -126,7 +126,7 @@ bool bhkCharRigidBodyManager::RegisterCharRigidBodyController(bhkCharRigidBodyCo
 }
 }   // namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController
 
-// @f4 0x141dd4290
+// @f4 0x141dd4290  bshavok/bhkCharRigidBodyManager.cpp:107
 namespace ns_bhkCharRigidBodyManager_UnregisterCharRigidBodyController {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
@@ -302,7 +302,7 @@ bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *
 }
 }   // namespace ns_bhkCharRigidBodyManager_UnregisterCharRigidBodyController
 
-// @f4 0x141dd4440
+// @f4 0x141dd4440  bshavok/bhkCharRigidBodyManager.cpp:129
 namespace ns_bhkCharRigidBodyManager_IsCharRigidBodyControllerRegistered {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -358,7 +358,7 @@ bool bhkCharRigidBodyManager::IsCharRigidBodyControllerRegistered(bhkCharRigidBo
 }
 }   // namespace ns_bhkCharRigidBodyManager_IsCharRigidBodyControllerRegistered
 
-// @f4 0x141dd44d0
+// @f4 0x141dd44d0  bshavok/bhkCharRigidBodyManager.cpp:137
 namespace ns_bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers {
 struct Item
 {
@@ -414,7 +414,7 @@ void bhkCharRigidBodyManager::UnregisterAllCharRigidBodyControllers()
 }
 }   // namespace ns_bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers
 
-// @f4 0x141dd4550
+// @f4 0x141dd4550  bshavok/bhkCharRigidBodyManager.cpp:146
 namespace ns_bhkCharRigidBodyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl {
 // src: PC_PDB_2019 0x141dd4550
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -481,7 +481,7 @@ void bhkCharRigidBodyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hk
 }
 }   // namespace ns_bhkCharRigidBodyManager_BeforeWholePhysicsUpdate_GenerateGraphImpl
 
-// @f4 0x141dd4600
+// @f4 0x141dd4600  bshavok/bhkCharRigidBodyManager.cpp:163
 namespace ns_bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -636,7 +636,7 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
 }
 }   // namespace ns_bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl
 
-// @f4 0x141dd4810
+// @f4 0x141dd4810  bshavok/bhkCharRigidBodyManager.cpp:189
 namespace ns_bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_FinishImpl {
 struct MonitorEvent {
     const char* name;
@@ -719,7 +719,7 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
 }
 }   // namespace ns_bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_FinishImpl
 
-// @f4 0x141dd48f0
+// @f4 0x141dd48f0  bshavok/bhkCharRigidBodyManager.cpp:207
 namespace ns_bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -806,7 +806,7 @@ void bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl(
 }
 }   // namespace ns_bhkCharRigidBodyManager_AfterWholePhysicsUpdate_GenerateGraphImpl
 
-// @f4 0x141dd49c0
+// @f4 0x141dd49c0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_bhkCharRigidBodyController_bhkCharRigidBodyManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -821,7 +821,7 @@ uint32_t BSCRC32_CRC_bhkCharRigidBodyController_bhkCharRigidBodyManager(uint64_t
 }
 }   // namespace ns_BSCRC32_CRC_bhkCharRigidBodyController_bhkCharRigidBodyManager
 
-// @f4 0x141dd49e0
+// @f4 0x141dd49e0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -833,7 +833,7 @@ uint32_t BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType(uint64_t* aData, uin
 }
 }   // namespace ns_BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType
 
-// @f4 0x141dd4a00
+// @f4 0x141dd4a00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController {
 
 struct ScatterTable
@@ -879,7 +879,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController
 
-// @f4 0x141dd4b00
+// @f4 0x141dd4b00  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
@@ -912,7 +912,7 @@ bool BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFun
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor
 
-// @f4 0x141dd4b70
+// @f4 0x141dd4b70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -993,7 +993,7 @@ bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFun
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor
 
-// @f4 0x141dd4e50
+// @f4 0x141dd4e50  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
 
@@ -1030,7 +1030,7 @@ bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyControll
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel
 
-// @f4 0x141dd4ef0
+// @f4 0x141dd4ef0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1048,7 +1048,7 @@ void BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel
 
-// @f4 0x141dd4f80
+// @f4 0x141dd4f80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AddConstraintImmediateCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -1064,7 +1064,7 @@ void* BSTArray_ctor_AddConstraintImmediateCmd(void* array)
 }
 }   // namespace ns_BSTArray_ctor_AddConstraintImmediateCmd
 
-// @f4 0x141dd4fa0
+// @f4 0x141dd4fa0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -1080,7 +1080,7 @@ void* BSTArray_ctor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(void* array
 }
 }   // namespace ns_BSTArray_ctor_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141dd4fc0
+// @f4 0x141dd4fc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_SetCharRBLinVelCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -1151,7 +1151,7 @@ void* DeleteCharRigidBodyBetweenCollideAndSolveTask(void* object, uint32_t flags
 }
 }   // namespace ns_CharRigidBodyBetweenCollideAndSolveTask_scalar_deleting_dtor
 
-// @f4 0x141dd5150
+// @f4 0x141dd5150  bscore/BSTArray.inl:584
 namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Add {
 struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
 
@@ -1172,7 +1172,7 @@ uint32_t BhkCharRigidBodyControllerPtrArray::Add(BhkCharRigidBodyController* con
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_Add
 
-// @f4 0x141dd51b0
+// @f4 0x141dd51b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyController {
 struct BhkCharRigidBodyController;  // bhkCharRigidBodyController
 
@@ -1190,7 +1190,7 @@ uint32_t BhkCharRigidBodyControllerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyController
 
-// @f4 0x141dd51f0
+// @f4 0x141dd51f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController {
 class MemoryManager;
 class ArrayAllocator;
@@ -1211,7 +1211,7 @@ void* BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController(ArrayAllo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController
 
-// @f4 0x141dd5270
+// @f4 0x141dd5270  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager {
 extern "C" void BSTAlignedHeapArrayAllocatorBase_ctor(void* alloc);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1247,7 +1247,7 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(bst_cdi::
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager
 
-// @f4 0x141dd5310
+// @f4 0x141dd5310  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
 struct HashTable {
     uint32_t unk00;
@@ -1277,7 +1277,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BS
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator
 
-// @f4 0x141dd5380
+// @f4 0x141dd5380  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController {
 // BSTScatterTableEntry<bhkCharRigidBodyController*, uint>: one slot of the hash table.
 struct BhkCharRigidBodyControllerUintEntry {
@@ -1315,7 +1315,7 @@ BhkCharRigidBodyControllerUintEntry* BhkCharRigidBodyControllerUintEntryKernel::
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController
 
-// @f4 0x141dd53e0
+// @f4 0x141dd53e0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1327,7 +1327,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash(void* 
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash
 
-// @f4 0x141dd5470
+// @f4 0x141dd5470  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_MoveItems {
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
@@ -1335,7 +1335,7 @@ void MoveHeapArrayItemsOfSize8(uint8_t* array, uint32_t aiDestIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141dd54c0
+// @f4 0x141dd54c0  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController {
 
 struct HashTableHeader
@@ -1368,7 +1368,7 @@ bool BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController(HashTableHead
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController
 
-// @f4 0x141dd5530
+// @f4 0x141dd5530  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
@@ -1424,7 +1424,7 @@ bool ScatterTable::BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyControll
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController
 
-// @f4 0x141dd55c0
+// @f4 0x141dd55c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController {
 
 struct ScatterEntry
@@ -1498,7 +1498,7 @@ void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController
 
-// @f4 0x141dd56d0
+// @f4 0x141dd56d0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_bhkCharRigidBodyController {
 // BSTHashMapBase_RemoveAt_bhkCharRigidBodyController: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1533,7 +1533,7 @@ void Owner::BSTHashMapBase_RemoveAt_bhkCharRigidBodyController(void* const& aKey
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharRigidBodyController
 
-// @f4 0x141dd5730
+// @f4 0x141dd5730  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController {
 struct Arg;
 
@@ -1553,7 +1553,7 @@ void BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController(Arg* a, Arg* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController
 
-// @f4 0x141dd5760
+// @f4 0x141dd5760  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController {
 struct InternedName;
 struct NameEntry;
@@ -1588,7 +1588,7 @@ bool NameMap::BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController(const 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController
 
-// @f4 0x141dd57c0
+// @f4 0x141dd57c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1605,7 +1605,7 @@ void BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast(void* 
 }
 }   // namespace ns_BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141dd5830
+// @f4 0x141dd5830  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -1655,7 +1655,7 @@ bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator
 
-// @f4 0x141dd5990
+// @f4 0x141dd5990  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
@@ -1701,7 +1701,7 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyCon
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController
 
-// @f4 0x141dd5a30
+// @f4 0x141dd5a30  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(HashMap* map);
@@ -1716,7 +1716,7 @@ void BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTab
         BSTScatterTableBase_Rehash_bhkCharRigidBodyController(map);
 }
 
-// @f4 0x141dd5ac0
+// @f4 0x141dd5ac0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager {
 struct Element_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor
 {
@@ -1777,7 +1777,7 @@ bool Array::BSTArray_SetSize_bhkCharRigidBodyManager(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager
 
-// @f4 0x141dd5be0
+// @f4 0x141dd5be0  bshavok/bhkCharRigidBodyManager.cpp:61
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void CharRigidBodyBetweenCollideAndSolveTask_getName(void* apArg1, void* apArg2)
@@ -1785,7 +1785,7 @@ void CharRigidBodyBetweenCollideAndSolveTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Character Rigid Body BetweenCollideAndSolve");
 }
 
-// @f4 0x141dd5bf0
+// @f4 0x141dd5bf0  bshavok/bhkCharRigidBodyManager.cpp:38
 namespace ns_CharRigidBodyBetweenCollideAndSolveTask_process {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long hkMonitorStream_m_instance;
@@ -1892,7 +1892,7 @@ void CharRigidBodyBetweenCollideAndSolveTask::process()
 }
 }   // namespace ns_CharRigidBodyBetweenCollideAndSolveTask_process
 
-// @f4 0x142af92e0
+// @f4 0x142af92e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyManager {
 extern float fHk2BSScaleSC_bhkCharRigidBodyManager;
 extern float fBS2HkScaleSC_bhkCharRigidBodyManager;
@@ -1904,7 +1904,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyManager
 
-// @f4 0x142af9300
+// @f4 0x142af9300  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharRigidBodyManager {
 extern float fBS2HkScaleSC_bhkCharRigidBodyManager;
 extern float vBS2HkScaleSC_bhkCharRigidBodyManager;

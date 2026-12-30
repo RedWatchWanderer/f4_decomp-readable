@@ -4,7 +4,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x1419d0d90
+// @f4 0x1419d0d90  Havok/common/visualize/hkProcessFactory.cpp:15
 namespace ns_hkProcessFactory_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -52,7 +52,7 @@ hkProcessFactory::hkProcessFactory()
 }
 }   // namespace ns_hkProcessFactory_ctor
 
-// @f4 0x1419d0e20
+// @f4 0x1419d0e20  Havok/common/visualize/hkProcessFactory.cpp:20
 namespace ns_hkProcessFactory_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -91,7 +91,7 @@ hkProcessFactory::~hkProcessFactory() {
 }
 }   // namespace ns_hkProcessFactory_dtor
 
-// @f4 0x1419d0ef0
+// @f4 0x1419d0ef0  Havok/common/visualize/hkProcessFactory.cpp:25
 namespace ns_hkProcessFactory_registerProcess {
 // hkProcessFactory::registerProcess
 // src: PC_PDB_2019 0x1419d0ef0
@@ -146,7 +146,7 @@ int hkProcessFactory::registerProcess(const char* viewerName, hkProcessCreationF
 }
 }   // namespace ns_hkProcessFactory_registerProcess
 
-// @f4 0x1419d15e0
+// @f4 0x1419d15e0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_expandBy {
 
 
@@ -201,7 +201,7 @@ hkProcessFactory::ProcessIdPair* hkArrayBase<hkProcessFactory::ProcessIdPair>::_
 }
 }   // namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_expandBy
 
-// @f4 0x1419d17a0
+// @f4 0x1419d17a0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkProcessFactory_ProcessIdPair_hkContainerHeapAllocator_expandBy {
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }

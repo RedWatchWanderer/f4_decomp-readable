@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiPosData.h"
 
-// @f4 0x141c428b0
+// @f4 0x141c428b0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:230
 namespace ns_NiPoint3Interpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -154,7 +154,7 @@ NiObject* NiPoint3Interpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPoint3Interpolator_CreateClone
 
-// @f4 0x141c43170
+// @f4 0x141c43170  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:179
 namespace ns_NiPoint3Interpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c43170 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

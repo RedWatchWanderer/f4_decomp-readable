@@ -7,7 +7,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/TESTexture.h"
 
-// @f4 0x1402ef830
+// @f4 0x1402ef830  shared/tesforms/objects/BGSLensFlare.cpp:97
 namespace ns_BGSLensFlare_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -437,7 +437,7 @@ bool BGSLensFlare::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSLensFlare_Load
 
-// @f4 0x1402efb50
+// @f4 0x1402efb50  shared/tesforms/objects/BGSLensFlare.cpp:56
 namespace ns_BGSLensFlare_InitItemImpl {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
@@ -474,7 +474,7 @@ void BGSLensFlare::InitItemImpl()
 }
 }   // namespace ns_BGSLensFlare_InitItemImpl
 
-// @f4 0x1402efd10
+// @f4 0x1402efd10  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSLensFlare, 155, 123, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 155 (0x9b); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -5,14 +5,14 @@
 #include "shared/Pointer.h"
 #include "havok_base.h"
 
-// @f4 0x141884360
+// @f4 0x141884360  bsanimation/BSLoadedBehavior.cpp:19
 Pointer* LoadedBehavior_ctor_BSLoadedBehavior(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x141884380
+// @f4 0x141884380  bsanimation/BSLoadedBehavior.cpp:28
 namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
@@ -71,7 +71,7 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apLoadedBehavior) : object(apLo
 }
 }   // namespace ns_LoadedBehavior_ctor_hkbBehaviorGraph
 
-// @f4 0x1418843d0
+// @f4 0x1418843d0  bsanimation/BSLoadedBehavior.cpp:37
 namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2 {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
@@ -89,7 +89,7 @@ LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& arLoadedBehavior) : object(arL
 }
 }   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2
 
-// @f4 0x141884410
+// @f4 0x141884410  bssystem/BSTSmartPointer.h:116
 namespace ns_BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount_ctor {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)

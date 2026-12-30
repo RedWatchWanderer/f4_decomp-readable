@@ -22,7 +22,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140630aa0
+// @f4 0x140630aa0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -37,7 +37,7 @@ PairB220* FOCollisionListener_lambda_3763db3e_ctor(PairB220* self, void* first, 
     return self;
 }
 
-// @f4 0x140630ac0
+// @f4 0x140630ac0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,7 +61,7 @@ bool HolderStub::FOCollisionListener_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140630b00
+// @f4 0x140630b00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_FOCollisionListener(const __m128* values)
 {
@@ -70,7 +70,7 @@ __m128 hkMath_quadReciprocal_FOCollisionListener(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x140630b20
+// @f4 0x140630b20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -78,7 +78,7 @@ unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x140630b30
+// @f4 0x140630b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOCollisionListener_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -92,7 +92,7 @@ bool FOCollisionListener_lambda_3917b636_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_FOCollisionListener_lambda_3917b636_operator_call
 
-// @f4 0x140630b80
+// @f4 0x140630b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOCollisionListener_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -120,7 +120,7 @@ bool FOCollisionListener_lambda_4b841932_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_FOCollisionListener_lambda_4b841932_operator_call
 
-// @f4 0x140630bd0
+// @f4 0x140630bd0  shared/havok/FOCollisionListener.cpp:57
 namespace ns_FOCollisionListener_ctor {
 // src: PC_PDB_2019 0x140630bd0
 
@@ -163,7 +163,7 @@ inline SingletonStandIn::SingletonStandIn(FOCollisionListener* self) {
 }
 }   // namespace ns_FOCollisionListener_ctor
 
-// @f4 0x140630c30
+// @f4 0x140630c30  shared/havok/FOCollisionListener.cpp:61
 namespace ns_FOCollisionListener_dtor {
 struct FOCollisionListener;
 
@@ -190,7 +190,7 @@ void FOCollisionListener_dtor(FOCollisionListener* apThis)
 }
 }   // namespace ns_FOCollisionListener_dtor
 
-// @f4 0x1406311d0
+// @f4 0x1406311d0  shared/havok/FOCollisionListener.cpp:67
 namespace ns_FOCollisionListener_DealObjectDamage {
 class ActorValueInfo;
 
@@ -387,7 +387,7 @@ void FOCollisionListener::DealObjectDamage() throw()
 }
 }   // namespace ns_FOCollisionListener_DealObjectDamage
 
-// @f4 0x140631350
+// @f4 0x140631350  shared/havok/FOCollisionListener.cpp:132
 namespace ns_FOCollisionListener_ClearDamageImpacts {
 // addr: 0x140631350
 // src: reasoned; PC_PDB_2019 0x140631350 (FOCollisionListener::ClearDamageImpacts)
@@ -464,7 +464,7 @@ void FOCollisionListener::FOCollisionListener_ClearDamageImpacts()
 }
 }   // namespace ns_FOCollisionListener_ClearDamageImpacts
 
-// @f4 0x1406313c0
+// @f4 0x1406313c0  shared/havok/FOCollisionListener.cpp:259
 // src: reasoned (the actor queries used here: slots 182 and 199)
 class Actor
 {
@@ -686,7 +686,7 @@ void Owner::FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, vo
         GrenadeProjectile_ReportCollision(actor, a, b, c);
 }
 
-// @f4 0x140631430
+// @f4 0x140631430  shared/havok/FOCollisionListener.cpp:98
 // src: PC_PDB_2019 0x140631430
 // FOCollisionListener::StoreObjectDamage: a collision fast enough to do damage records it for both sides (each
 // body/reference as the one hit by the other).
@@ -715,7 +715,7 @@ void FOCollisionListener::StoreObjectDamage(float afProjectedVelocity, bhkNPColl
     }
 }
 
-// @f4 0x140631620
+// @f4 0x140631620  shared/havok/FOCollisionListener.cpp:52
 namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor {
 class NiRefObject {
 public:
@@ -754,7 +754,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
-// @f4 0x140631670
+// @f4 0x140631670  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -768,7 +768,7 @@ bool FOCollisionListener_lambda_744f803c_operator_call(const uint32_t& key, void
     return false;
 }
 
-// @f4 0x1406316f0
+// @f4 0x1406316f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOCollisionListener_lambda_295e3406_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -782,7 +782,7 @@ bool FOCollisionListener_lambda_295e3406_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_FOCollisionListener_lambda_295e3406_operator_call
 
-// @f4 0x140631780
+// @f4 0x140631780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOCollisionListener_lambda_0c4ab59e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -794,7 +794,7 @@ bool FOCollisionListener_lambda_0c4ab59e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_FOCollisionListener_lambda_0c4ab59e_operator_call
 
-// @f4 0x1406317a0
+// @f4 0x1406317a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOCollisionListener_lambda_0c4ab59e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -808,7 +808,7 @@ bool FOCollisionListener_lambda_0c4ab59e_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_FOCollisionListener_lambda_0c4ab59e_helper_func_cdecl
 
-// @f4 0x1406317f0
+// @f4 0x1406317f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOCollisionListener_lambda_c60bbe2b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -836,7 +836,7 @@ bool FOCollisionListener_lambda_c60bbe2b_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_FOCollisionListener_lambda_c60bbe2b_operator_call
 
-// @f4 0x140631840
+// @f4 0x140631840  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -854,7 +854,7 @@ bool FOCollisionListener_lambda_c60bbe2b_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x1406318c0
+// @f4 0x1406318c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_FOCollisionListener {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -868,7 +868,7 @@ Obj* BSTArray_ctor_FOCollisionListener(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_FOCollisionListener
 
-// @f4 0x1406319d0
+// @f4 0x1406319d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_FOCollisionListener {
 struct Object;
 struct Object2;
@@ -942,7 +942,7 @@ void BSTArray_dtor_FOCollisionListener(Object* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_FOCollisionListener
 
-// @f4 0x140631aa0
+// @f4 0x140631aa0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1063,7 +1063,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor
 
-// @f4 0x140631c20
+// @f4 0x140631c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_FOCollisionListener {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -1138,7 +1138,7 @@ void Array::BSTArray_Clear_FOCollisionListener(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_FOCollisionListener
 
-// @f4 0x140631cb0
+// @f4 0x140631cb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_FOCollisionListener {
 // Destroys a run of 0x18-byte array elements in place: releases each element's handle at +10, then its counted
 // reference at +0.
@@ -1187,7 +1187,7 @@ void PairedElementArray::BSTArray_DestructItems_FOCollisionListener(uint32_t aiS
 }
 }   // namespace ns_BSTArray_DestructItems_FOCollisionListener
 
-// @f4 0x140631df0
+// @f4 0x140631df0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.inl:42
 namespace ns_hknpContactSolverEvent_getShapeKeyA {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
@@ -1209,7 +1209,7 @@ uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyA
 
-// @f4 0x140631e30
+// @f4 0x140631e30  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.inl:59
 namespace ns_hknpContactSolverEvent_getShapeKeyB {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
@@ -1231,7 +1231,7 @@ uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyB
 
-// @f4 0x1429d8ff0
+// @f4 0x1429d8ff0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener();
@@ -1251,7 +1251,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOColl
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener
 
-// @f4 0x1429d9020
+// @f4 0x1429d9020  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1259,7 +1259,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9030
+// @f4 0x1429d9030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener;
 void* atexit_atonexit(void*);
@@ -1269,7 +1269,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionL
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener
 
-// @f4 0x1429d9040
+// @f4 0x1429d9040  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionListener;
 void* atexit_atonexit(void*);
@@ -1279,7 +1279,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionLi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionListener
 
-// @f4 0x1429d9050
+// @f4 0x1429d9050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener;
 void* atexit_atonexit(void*);
@@ -1289,7 +1289,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener
 
-// @f4 0x1429d9060
+// @f4 0x1429d9060  bscore/bscoremath.h:47
 extern float DEG_1_FOCollisionListener;
 extern float real_41700000;
 extern float DEG_15_FOCollisionListener;
@@ -1299,7 +1299,7 @@ void init_DEG_15_FOCollisionListener()
 	DEG_15_FOCollisionListener = real_41700000 * DEG_1_FOCollisionListener;
 }
 
-// @f4 0x1429d9080
+// @f4 0x1429d9080  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FOCollisionListener {
 extern float DEG_TO_RAD_FOCollisionListener;
 extern float DEG_1_FOCollisionListener;
@@ -1310,7 +1310,7 @@ void init_DEG_1_FOCollisionListener()
 }
 }   // namespace ns_init_DEG_1_FOCollisionListener
 
-// @f4 0x1429d90a0
+// @f4 0x1429d90a0  bsanimation/BSSubGraphDataTypes.h:71
 extern char EmptyIdentifierSC_FOCollisionListener;
 extern void SubgraphIdentifier_ctor_uint64(void*, int);
 
@@ -1319,7 +1319,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOCollisionListener()
     SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_FOCollisionListener, 0);
 }
 
-// @f4 0x1429d90b0
+// @f4 0x1429d90b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FOCollisionListener {
 extern float fHk2BSScaleSC_FOCollisionListener;
 extern float fBS2HkScaleSC_FOCollisionListener;
@@ -1331,7 +1331,7 @@ float init_bhkConvert_fBS2HkScaleSC_FOCollisionListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOCollisionListener
 
-// @f4 0x1429d90d0
+// @f4 0x1429d90d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_FOCollisionListener;
 extern float fMaxAngleToConsiderForwardC_FOCollisionListener;
 
@@ -1340,7 +1340,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOCollisionListener()
     fMaxAngleToConsiderForwardC_FOCollisionListener = DEG_15_FOCollisionListener;
 }
 
-// @f4 0x1429d9160
+// @f4 0x1429d9160  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FOCollisionListener {
 extern float DEG_1_FOCollisionListener;
 extern float fSmallAngleS_FOCollisionListener;
@@ -1351,7 +1351,7 @@ void init_Movement_Constants_fSmallAngleS_FOCollisionListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FOCollisionListener
 
-// @f4 0x1429d9180
+// @f4 0x1429d9180  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOCollisionListener {
 extern float DEG_1_FOCollisionListener;
 extern float fSmallAngleSpeedS_FOCollisionListener;
@@ -1362,7 +1362,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FOCollisionListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOCollisionListener
 
-// @f4 0x1429d91a0
+// @f4 0x1429d91a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_FOCollisionListener {
 extern float fBS2HkScaleSC_FOCollisionListener;
 extern float vBS2HkScaleSC_FOCollisionListener;
@@ -1377,7 +1377,7 @@ void init_bhkConvert_vBS2HkScaleSC_FOCollisionListener()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FOCollisionListener
 
-// @f4 0x1429d91d0
+// @f4 0x1429d91d0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_FOCollisionListener;
 extern float vHk2BSScaleSC_FOCollisionListener;
 extern float vHk2BSScaleSC_m128_f32_1_FOCollisionListener;

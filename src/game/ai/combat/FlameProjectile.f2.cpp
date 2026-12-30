@@ -9,7 +9,7 @@
 #include "shared/HandleManager.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140fb6f60
+// @f4 0x140fb6f60  game/ai/combat/FlameProjectile.cpp:335
 namespace ns_FlameProjectile_FindFlameConeAngle {
 
 extern NiRTTI BSStripParticleSystem_ms_RTTI;
@@ -133,7 +133,7 @@ float FlameProjectile::FindFlameConeAngle(NiAVObject* apObject)
 }
 }   // namespace ns_FlameProjectile_FindFlameConeAngle
 
-// @f4 0x140fb7850
+// @f4 0x140fb7850  game/ai/combat/FlameProjectile.cpp:208
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_FlameProjectile_RunTargetPick {

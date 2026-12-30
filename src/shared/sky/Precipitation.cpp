@@ -27,7 +27,7 @@
 #include "enums/BSContainer.h"
 #include "types/BSShaderManager.h"
 
-// @f4 0x140648cd0
+// @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -44,7 +44,7 @@ PairB220* Precipitation_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, vo
 }
 }   // namespace ns_Precipitation_lambda_3763db3e_ctor
 
-// @f4 0x140648cf0
+// @f4 0x140648cf0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -70,7 +70,7 @@ bool HolderStub::Precipitation_lambda_3763db3e_operator_call(void **arEntry)
 }
 }   // namespace ns_Precipitation_lambda_3763db3e_operator_call
 
-// @f4 0x140648d30
+// @f4 0x140648d30  bsmain/Setting.h:704
 namespace ns_Precipitation_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -87,7 +87,7 @@ PairB220* Precipitation_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* 
 }
 }   // namespace ns_Precipitation_lambda_b4f61d57_ctor
 
-// @f4 0x140648d50
+// @f4 0x140648d50  bsmain/Setting.h:704
 namespace ns_Precipitation_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -114,7 +114,7 @@ int Precipitation_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
 }
 }   // namespace ns_Precipitation_lambda_b4f61d57_operator_call
 
-// @f4 0x140648db0
+// @f4 0x140648db0  bsmain/Setting.h:728
 namespace ns_Precipitation_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -142,7 +142,7 @@ int Precipitation_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused,
 }
 }   // namespace ns_Precipitation_lambda_8070c6ed_operator_call
 
-// @f4 0x140648df0
+// @f4 0x140648df0  shared/sky/Precipitation.cpp:351
 namespace ns_Precipitation_RenderOcclusionMap {
 extern "C" long _InterlockedIncrement(long volatile *);
 
@@ -288,7 +288,7 @@ void Precipitation::RenderOcclusionMap() {
 }
 }   // namespace ns_Precipitation_RenderOcclusionMap
 
-// @f4 0x140648f80
+// @f4 0x140648f80  shared/sky/Precipitation.cpp:343
 namespace ns_Precipitation_ToggleRainOcclusion {
 // Flips the flag at Precipitation_bRainOcclusion and, when that leaves it clear, sets the byte at Precipitation_bClearOcclusionMap.
 // That second byte is only ever tested against zero and then written back as zero by the routine
@@ -315,7 +315,7 @@ void ToggleFlagAndArmOneShot()
 }
 }   // namespace ns_Precipitation_ToggleRainOcclusion
 
-// @f4 0x140648fb0
+// @f4 0x140648fb0  shared/sky/Precipitation.cpp:403
 extern uint8_t bRainSplash;
 extern uint8_t bRainSplash_uValue_str;
 
@@ -328,7 +328,7 @@ void Precipitation_ToggleRainSplashes()
     SettingHandlerMap_SettingUpdated(&bRainSplash);
 }
 
-// @f4 0x140648fd0
+// @f4 0x140648fd0  shared/sky/Precipitation.cpp:589
 namespace ns_Precipitation_SetWetnessEnvMap {
 struct Precipitation;
 struct Object3;
@@ -406,7 +406,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
 }
 }   // namespace ns_Precipitation_SetWetnessEnvMap
 
-// @f4 0x140649090
+// @f4 0x140649090  shared/sky/Precipitation.cpp:608
 namespace ns_Precipitation_UpdateWetnessEnvMap {
 struct NiTexture {
     virtual void unk00();
@@ -464,7 +464,7 @@ void Precipitation::UpdateWetnessEnvMap()
 }
 }   // namespace ns_Precipitation_UpdateWetnessEnvMap
 
-// @f4 0x140649110
+// @f4 0x140649110  shared/sky/Precipitation.cpp:85
 namespace ns_Precipitation_ctor {
 uint64_t Precipitation_OcclusionMapData_ctor(uint64_t);
 uint64_t BSFixedString_ctor(uint64_t);
@@ -490,7 +490,7 @@ uint64_t Precipitation_ctor(uint64_t self)
 }
 }   // namespace ns_Precipitation_ctor
 
-// @f4 0x140649290
+// @f4 0x140649290  shared/sky/Precipitation.cpp:93
 namespace ns_Precipitation_OcclusionMapData_ctor {
 struct OcclusionMapData;
 struct Object2;
@@ -632,7 +632,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 }
 }   // namespace ns_Precipitation_OcclusionMapData_ctor
 
-// @f4 0x140649400
+// @f4 0x140649400  shared/sky/Precipitation.cpp:104
 namespace ns_Precipitation_OcclusionMapData_dtor {
 struct NiRefObject {
     virtual void unk00() = 0;
@@ -713,7 +713,7 @@ void Precipitation_OcclusionMapData_dtor(OcclusionMapData* object)
 }
 }   // namespace ns_Precipitation_OcclusionMapData_dtor
 
-// @f4 0x140649a70
+// @f4 0x140649a70  shared/sky/Precipitation.cpp:619
 namespace ns_Precipitation_FlushAll {
 inline long AtomicDecrement(volatile long* value)
 {
@@ -764,7 +764,7 @@ void Precipitation::FlushAll()
 }
 }   // namespace ns_Precipitation_FlushAll
 
-// @f4 0x14064a720
+// @f4 0x14064a720  shared/sky/Precipitation.cpp:124
 
 
 
@@ -1078,7 +1078,7 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
     }
 }
 
-// @f4 0x14064a830
+// @f4 0x14064a830  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1090,7 +1090,7 @@ bool Precipitation_lambda_cd9b7838_operator_call(uint32_t* key, uint64_t* value)
     return false;
 }
 
-// @f4 0x14064a8b0
+// @f4 0x14064a8b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Precipitation_lambda_6acb26fa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1106,7 +1106,7 @@ bool Precipitation_lambda_6acb26fa_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_Precipitation_lambda_6acb26fa_operator_call
 
-// @f4 0x14064a940
+// @f4 0x14064a940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Precipitation_lambda_60883165_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1134,7 +1134,7 @@ bool Precipitation_lambda_60883165_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_Precipitation_lambda_60883165_operator_call
 
-// @f4 0x14064a990
+// @f4 0x14064a990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Precipitation_lambda_60883165_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1154,7 +1154,7 @@ bool Precipitation_lambda_60883165_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_Precipitation_lambda_60883165_helper_func_cdecl
 
-// @f4 0x14064aa10
+// @f4 0x14064aa10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Precipitation_lambda_54240f4c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1166,7 +1166,7 @@ bool Precipitation_lambda_54240f4c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Precipitation_lambda_54240f4c_operator_call
 
-// @f4 0x14064aa30
+// @f4 0x14064aa30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1178,21 +1178,21 @@ bool Precipitation_lambda_54240f4c_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14064ac40
+// @f4 0x14064ac40  WindowsKits/8.0/include/um/directxmath.h:521
 // Returns the object itself.
 void* DirectX_XMFLOAT4A_ctor(void* self) { return self; }
 
-// @f4 0x14064ac50
+// @f4 0x14064ac50  WindowsKits/8.0/include/um/directxmath.h:649
 namespace ns_DirectX_XMFLOAT4X4_ctor {
 // Returns the object itself.
 void* DirectX_XMFLOAT4X4_ctor(void* self) { return self; }
 }   // namespace ns_DirectX_XMFLOAT4X4_ctor
 
-// @f4 0x14064ac60
+// @f4 0x14064ac60  WindowsKits/8.0/include/um/directxmath.h:665
 // Returns the object itself.
 void* DirectX_XMFLOAT4X4A_ctor(void* self) { return self; }
 
-// @f4 0x14064ac70
+// @f4 0x14064ac70  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_CullingJob {
 namespace BSCullingGroup {
     // The page allocator of the culling group's arenas.  src: PC_PDB_2019 (class name)
@@ -1308,7 +1308,7 @@ BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::~BST
 }
 }   // namespace ns_BSTObjectArena_dtor_CullingJob
 
-// @f4 0x14064ad60
+// @f4 0x14064ad60  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor {
 namespace BSCullingGroup {
     // The page allocator of the culling group's arenas.  src: PC_PDB_2019 (class name)
@@ -1423,7 +1423,7 @@ BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::~BSTObjectArena()
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor
 
-// @f4 0x14064ae60
+// @f4 0x14064ae60  bsmain/BSCullingProcess.h:205
 namespace ns_BSCullingGroup_dtor {
 struct TimedPart;
 void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(TimedPart* part) throw();
@@ -1489,7 +1489,7 @@ CompositeObject::~CompositeObject() throw()
 }
 }   // namespace ns_BSCullingGroup_dtor
 
-// @f4 0x14064aeb0
+// @f4 0x14064aeb0  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation {
 class NiRefObject
 {
@@ -1603,7 +1603,7 @@ Value* NiFrustumPlanes_operator_assign(Value* destination, const Value* source)
 struct Vector4 { float x,y,z,w; Vector4(const Vector4& other); };
 Vector4::Vector4(const Vector4& other):x(other.x),y(other.y),z(other.z),w(other.w) {}
 
-// @f4 0x14064afc0
+// @f4 0x14064afc0  gamebryo/corelibs/nimain/nismartpointer.h:185
 namespace ns_NiPointer_BSGeometry_operator_ne {
 class NiObject {
 public:
@@ -1618,7 +1618,7 @@ bool NiObject::NiPointer_BSGeometry_operator_ne(const NiObject* ptr)
 }
 }   // namespace ns_NiPointer_BSGeometry_operator_ne
 
-// @f4 0x14064afd0
+// @f4 0x14064afd0  gamebryo/corelibs/nimain/nismartpointer.h:131
 namespace ns_NiPointer_NiCamera_operator_mul {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1699,7 +1699,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_CullingJob_SubGroup_scalar_deleting_dtor
 
-// @f4 0x14064b100
+// @f4 0x14064b100  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate {
 class BSCullingGroup {
 public:
@@ -1731,7 +1731,7 @@ template <> BSCuller* BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc,
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate
 
-// @f4 0x14064b160
+// @f4 0x14064b160  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_CullingJob {
 namespace BSCullingGroup {
     // The page allocator of the culling group's arenas.  src: PC_PDB_2019 (class name)
@@ -1835,7 +1835,7 @@ void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>:
 }
 }   // namespace ns_BSTObjectArena_Clear_CullingJob
 
-// @f4 0x14064b2a0
+// @f4 0x14064b2a0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear {
 namespace BSCullingGroup {
     // The page allocator of the culling group's arenas.  src: PC_PDB_2019 (class name)
@@ -1938,7 +1938,7 @@ void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Clear(bool a
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear
 
-// @f4 0x14064b3e0
+// @f4 0x14064b3e0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_CullingJob {
 extern "C" void CullingJob_SubGroup_dtor(void* self);
 extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(void* self, uint8_t flag);
@@ -1966,7 +1966,7 @@ extern "C" void BSTObjectArena_ClearFront_CullingJob(BSTObjectArena_ClearFront_C
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CullingJob
 
-// @f4 0x14064b430
+// @f4 0x14064b430  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront {
 void BSCuller_dtor(void* p) throw();
 
@@ -1989,7 +1989,7 @@ void Pool::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront(
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_ClearFront
 
-// @f4 0x14064b590
+// @f4 0x14064b590  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob {
 extern "C" void BSCullingGroup_CullerArenaAlloc_Deallocate();
 
@@ -2039,7 +2039,7 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t abF
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob
 
-// @f4 0x14064b600
+// @f4 0x14064b600  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage {
 uint64_t BSCullingGroup_CullerArenaAlloc_Deallocate(uint64_t);
 
@@ -2073,7 +2073,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage
 
-// @f4 0x14064b670
+// @f4 0x14064b670  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve {
 struct Pool;
 
@@ -2133,7 +2133,7 @@ void* PoolAlloc(Pool* pool)
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve
 
-// @f4 0x14064b710
+// @f4 0x14064b710  bsmain/BSCullingProcess.h:207
 namespace ns_BSCullingGroup_SetCamera {
 // Frustum plane: out-of-line default ctor NiPlane_ctor.
 class Plane_NiPlane_ctor {
@@ -2175,7 +2175,7 @@ void BSCullingGroup_SetCamera(Owner* owner, Camera* apCamera) throw()
 }
 }   // namespace ns_BSCullingGroup_SetCamera
 
-// @f4 0x14064b7d0
+// @f4 0x14064b7d0  gamebryo/corelibs/nimain/NiCullingProcess.h:137
 struct RecordState
 {
     uint32_t values[28];
@@ -2224,7 +2224,7 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& source)
     destination.values[27] = source.values[27];
 }
 
-// @f4 0x14064b8d0
+// @f4 0x14064b8d0  bsshader/shaders/BSParticleShaderEmitter.h:278
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
 struct XMMATRIX
 {
@@ -2253,7 +2253,7 @@ void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* aOcc
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 
-// @f4 0x14064b900
+// @f4 0x14064b900  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:47
 namespace ns_NiFrustumPlanes_SetPlane {
 // A plane: its normal and its distance.  src: modding community (Buffout 4 PDB)
 struct NiPlane {
@@ -2281,11 +2281,11 @@ void NiFrustumPlanes::SetPlane(uint32_t ePlane, const NiPlane& kPlane)
 }
 }   // namespace ns_NiFrustumPlanes_SetPlane
 
-// @f4 0x14064b930
+// @f4 0x14064b930  gamebryo/corelibs/nimain/NiCullingProcess.h:131
 
 void NiCullingProcess::SetUseCustomCullPlanes(bool v) { bCustomCullPlanes = v; }
 
-// @f4 0x14064b940
+// @f4 0x14064b940  bsshader/ShadowSceneNode.h:293
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {
 struct NiTexture
 {
@@ -2320,7 +2320,7 @@ void ShadowSceneNode::SetWetnessEnvMap(NiTexture** wetnessEnvMap)
 }
 }   // namespace ns_ShadowSceneNode_SetWetnessEnvMap
 
-// @f4 0x14064b980
+// @f4 0x14064b980  bsmain/BSCullingProcess.h:247
 namespace ns_BSCullingGroup_StartAdding {
 class NiCamera;
 // BSCullingGroup::StartAdding  // src: PDB 1.10.155
@@ -2462,7 +2462,7 @@ void BSCullingGroup::StartAdding(const NiCamera* apCamera)
 }
 }   // namespace ns_BSCullingGroup_StartAdding
 
-// @f4 0x14064bb00
+// @f4 0x14064bb00  WindowsKits/8.0/include/um/directxmathmatrix.inl:388
 struct Matrix4 {
     __m128 rows[4];
 };
@@ -2491,7 +2491,7 @@ Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& a, const Matrix4& b)
     return result;
 }
 
-// @f4 0x1429da380
+// @f4 0x1429da380  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation();
 int atexit_atonexit(void (*callback)());
@@ -2509,7 +2509,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precip
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
 }
 
-// @f4 0x1429da3b0
+// @f4 0x1429da3b0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -2519,7 +2519,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation
 
-// @f4 0x1429da3c0
+// @f4 0x1429da3c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation;
 void* atexit_atonexit(void*);
@@ -2529,7 +2529,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation
 
-// @f4 0x1429da3d0
+// @f4 0x1429da3d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation;
 void* atexit_atonexit(void*);
@@ -2539,7 +2539,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precip
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation
 
-// @f4 0x1429da3e0
+// @f4 0x1429da3e0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation;
 void* atexit_atonexit(void*);
 
@@ -2547,7 +2547,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
 }
 
-// @f4 0x1429da3f0
+// @f4 0x1429da3f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation;
 void* atexit_atonexit(void*);
@@ -2557,7 +2557,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
-// @f4 0x1429da400
+// @f4 0x1429da400  shared/sky/Precipitation.cpp:162
 struct Vector {
     float x;
     float y;
@@ -2574,7 +2574,7 @@ void init_Precipitation_kRainDirection()
     Precipitation_kRainDirection.z = -NiPoint3_UNIT_Z.z;
 }
 
-// @f4 0x1429da450
+// @f4 0x1429da450  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Precipitation {
 extern unsigned char EmptyIdentifierSC_Precipitation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -2585,7 +2585,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Precipitation()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Precipitation
 
-// @f4 0x1429da460
+// @f4 0x1429da460  shared/sky/Precipitation.cpp:79
 namespace ns_init_PrecipLoadArgs {
 extern unsigned char PrecipLoadArgs_bPrepareAfterLoad;
 void atexit_atonexit(void (*)());
@@ -2598,7 +2598,7 @@ void init_PrecipLoadArgs()
 }
 }   // namespace ns_init_PrecipLoadArgs
 
-// @f4 0x1429da480
+// @f4 0x1429da480  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_Precipitation;
 extern float fBS2HkScaleSC_Precipitation;
 
@@ -2608,7 +2608,7 @@ float init_bhkConvert_fBS2HkScaleSC_Precipitation()
     return 1.0f / fHk2BSScaleSC_Precipitation;
 }
 
-// @f4 0x1429da510
+// @f4 0x1429da510  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Precipitation {
 extern float fBS2HkScaleSC_Precipitation;
 extern float vBS2HkScaleSC_Precipitation;
@@ -2623,7 +2623,7 @@ void init_bhkConvert_vBS2HkScaleSC_Precipitation()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Precipitation
 
-// @f4 0x1429da540
+// @f4 0x1429da540  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Precipitation {
 extern float fHk2BSScaleSC_Precipitation;
 extern float vHk2BSScaleSC_Precipitation;

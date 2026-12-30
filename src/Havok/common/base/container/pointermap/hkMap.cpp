@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1416dc500
+// @f4 0x1416dc500  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1416dc510
+// @f4 0x1416dc510  Havok/common/base/container/pointermap/hkMap.h:220
 void hkMapBase_ctor_uint64(void*);
 
 void* hkMap_ctor_uint64(void* apArg1)
@@ -18,7 +18,7 @@ void* hkMap_ctor_uint64(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1416dc550
+// @f4 0x1416dc550  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_uint64 {
 void hkMapBase_init_uint64(void*);
 
@@ -29,7 +29,7 @@ void* hkMapBase_ctor_uint64(void* apArg1)
 }
 }   // namespace ns_hkMapBase_ctor_uint64
 
-// @f4 0x1416dc570
+// @f4 0x1416dc570  Havok/common/base/container/pointermap/hkMap.cxx:81
 struct U64MapBase
 {
     void hkMapBase_dtor_uint64();
@@ -39,7 +39,7 @@ void U64MapBase::hkMapBase_dtor_uint64()
 {
 }
 
-// @f4 0x1416dc580
+// @f4 0x1416dc580  Havok/common/base/container/pointermap/hkMap.h:208
 namespace ns_hkMap_operator_new_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -63,7 +63,7 @@ void* hkMap_operator_new_hkMapOperations()
 }
 }   // namespace ns_hkMap_operator_new_hkMapOperations
 
-// @f4 0x1416dc5c0
+// @f4 0x1416dc5c0  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_new_hkMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -87,7 +87,7 @@ void* hkMapBase_operator_new_hkMapOperations()
 }
 }   // namespace ns_hkMapBase_operator_new_hkMapOperations
 
-// @f4 0x1416dc610
+// @f4 0x1416dc610  Havok/common/base/container/pointermap/hkMap.h:208
 namespace ns_hkMap_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -117,7 +117,7 @@ void hkMap_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkMap_operator_delete_hkMapOperations
 
-// @f4 0x1416dc660
+// @f4 0x1416dc660  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -147,7 +147,7 @@ void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkMapBase_operator_delete_hkMapOperations
 
-// @f4 0x1416dc6e0
+// @f4 0x1416dc6e0  Havok/common/base/container/pointermap/hkMap.cxx:56
 void hkMapBase_clear_uint64(int64_t *self)
 {
   int value1;
@@ -168,7 +168,7 @@ void hkMapBase_clear_uint64(int64_t *self)
   return;
 }
 
-// @f4 0x1416dc710
+// @f4 0x1416dc710  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_uint64 {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
@@ -219,7 +219,7 @@ template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsi
     hkMemoryAllocator& alloc);
 }   // namespace ns_hkMapBase_clearAndDeallocate_uint64
 
-// @f4 0x1416dc770
+// @f4 0x1416dc770  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_uint64 {
 uint64_t hkMapBase_findKey_uint64(int64_t *self,uint64_t key)
 {
@@ -243,7 +243,7 @@ uint64_t hkMapBase_findKey_uint64(int64_t *self,uint64_t key)
 }
 }   // namespace ns_hkMapBase_findKey_uint64
 
-// @f4 0x1416dc7d0
+// @f4 0x1416dc7d0  Havok/common/base/container/pointermap/hkMap.h:248
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_findOrInsertKey(void*, void*, void*, void*);
 
@@ -252,7 +252,7 @@ void hkMap_findOrInsertKey_uint64(void* apArg1, void* apArg2, void* apArg3)
     hkMapBase_findOrInsertKey(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
 
-// @f4 0x1416dc7f0
+// @f4 0x1416dc7f0  Havok/common/base/container/pointermap/hkMap.cxx:167
 namespace ns_hkMapBase_findOrInsertKey_uint64 {
 class Dummy;
 
@@ -301,7 +301,7 @@ Dummy* hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __
 }
 }   // namespace ns_hkMapBase_findOrInsertKey_uint64
 
-// @f4 0x1416dc8b0
+// @f4 0x1416dc8b0  Havok/common/base/container/pointermap/hkMap.cxx:200
 namespace ns_hkMapBase_get_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -376,7 +376,7 @@ public:
 template hkResult hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::get(unsigned __int64 key, unsigned __int64* out) const;
 }   // namespace ns_hkMapBase_get_uint64
 
-// @f4 0x1416dc940
+// @f4 0x1416dc940  Havok/common/base/container/pointermap/hkMap.cxx:423
 namespace ns_hkMapBase_getMemSize {
 
 // Open-addressed hash map storage: m_hashMod + 1 slots of key/value pairs.
@@ -406,7 +406,7 @@ int hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int
 }
 }   // namespace ns_hkMapBase_getMemSize
 
-// @f4 0x1416dc950
+// @f4 0x1416dc950  Havok/common/base/container/pointermap/hkMap.h:149
 namespace ns_hkMapBase_getMemStart {
 // src: PC_PDB_2019 0x1416dc950  hkMapBase::operator new
 struct hkMapBase
@@ -421,7 +421,7 @@ void* hkMapBase::getPtr() const
 }
 }   // namespace ns_hkMapBase_getMemStart
 
-// @f4 0x1416dc960
+// @f4 0x1416dc960  Havok/common/base/container/pointermap/hkMap.h:140
 // Object whose flags word lives at offset 8.
 struct Unk {
     void* unk00;
@@ -433,7 +433,7 @@ uint32_t hkMapBase_getSize(Unk* obj) {
     return obj->unk08 & ~(1u << 31);
 }
 
-// @f4 0x1416dc970
+// @f4 0x1416dc970  Havok/common/base/container/pointermap/hkMap.cxx:410
 uint32_t hkMapBase_getSizeInBytesFor(int count)
 {
     int needed = count + count;
@@ -443,7 +443,7 @@ uint32_t hkMapBase_getSizeInBytesFor(int count)
     return (uint32_t)capacity << 4;
 }
 
-// @f4 0x1416dc990
+// @f4 0x1416dc990  Havok/common/base/container/pointermap/hkMap.cxx:212
 namespace ns_hkMapBase_getWithDefault_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -486,14 +486,14 @@ template unsigned __int64 hkMapBase<unsigned __int64, unsigned __int64, hkMapOpe
     unsigned __int64 key, unsigned __int64 def) const;
 }   // namespace ns_hkMapBase_getWithDefault_uint64
 
-// @f4 0x1416dc9f0
+// @f4 0x1416dc9f0  Havok/common/base/container/pointermap/hkMap.h:17
 uint32_t hkMapOperations_unsigned_int64_hash(uint64_t value, uint32_t mask)
 {
     uint32_t mixed = (uint32_t)(value >> 4) * 0x9e3779b1u;
     return mixed & mask;
 }
 
-// @f4 0x1416dca00
+// @f4 0x1416dca00  Havok/common/base/container/pointermap/hkMap.cxx:39
 namespace ns_hkMapBase_init_uint64 {
 struct FreeEntry
 {
@@ -519,7 +519,7 @@ void hkMapBase_init_uint64(IndexPool* pool, FreeEntry* ptr, uint32_t sizeInBytes
 }
 }   // namespace ns_hkMapBase_init_uint64
 
-// @f4 0x1416dca50
+// @f4 0x1416dca50  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_insert_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -605,7 +605,7 @@ public:
 template hkUint32 hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::insert(hkMemoryAllocator& alloc, unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMapBase_insert_uint64
 
-// @f4 0x1416dcb20
+// @f4 0x1416dcb20  Havok/common/base/container/pointermap/hkMap.cxx:371
 namespace ns_hkMapBase_isOk_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -686,7 +686,7 @@ public:
 template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::isOk() const;
 }   // namespace ns_hkMapBase_isOk_uint64
 
-// @f4 0x1416dcbc0
+// @f4 0x1416dcbc0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_remove_uint64_hkMapOperations {
 struct LookupTable {
     uint8_t unk00[0xc];
@@ -710,7 +710,7 @@ int* hkMapBase_remove_uint64_hkMapOperations(LookupTable* table, int* result, co
 }
 }   // namespace ns_hkMapBase_remove_uint64_hkMapOperations
 
-// @f4 0x1416dcc10
+// @f4 0x1416dcc10  Havok/common/base/container/pointermap/hkMap.cxx:236
 namespace ns_hkMapBase_remove_uint64_Dummy {
 class Dummy;
 template <class KEY, class VAL, class OPS = hkMapOperations<KEY> >
@@ -751,7 +751,7 @@ void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __in
 }
 }   // namespace ns_hkMapBase_remove_uint64_Dummy
 
-// @f4 0x1416dcd00
+// @f4 0x1416dcd00  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_reserve_uint64 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -786,7 +786,7 @@ void hkMapBase_reserve_uint64(hkMapBase<uint64_t, uint64_t, hkMapOperations<uint
 }
 }   // namespace ns_hkMapBase_reserve_uint64
 
-// @f4 0x1416dcd30
+// @f4 0x1416dcd30  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_uint64 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -869,7 +869,7 @@ public:
 template hkResult hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::resizeTable(hkMemoryAllocator& alloc, int newcap);
 }   // namespace ns_hkMapBase_resizeTable_uint64
 
-// @f4 0x1416dce90
+// @f4 0x1416dce90  Havok/common/base/container/pointermap/hkMap.h:243
 namespace ns_hkMap_tryInsert_uint64 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -881,7 +881,7 @@ void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res
 }
 }   // namespace ns_hkMap_tryInsert_uint64
 
-// @f4 0x1416dceb0
+// @f4 0x1416dceb0  Havok/common/base/container/pointermap/hkMap.cxx:124
 namespace ns_hkMapBase_tryInsert_uint64 {
 struct Map {
     uint64_t unk00;

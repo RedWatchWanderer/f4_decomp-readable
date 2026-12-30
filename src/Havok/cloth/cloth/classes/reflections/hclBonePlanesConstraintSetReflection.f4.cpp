@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141df5b30
+// @f4 0x141df5b30  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:119
 // finishLoadedObjecthclBonePlanesConstraintSet: finishes a loaded hclBonePlanesConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

@@ -11,7 +11,7 @@
 #include "shared/NiColor.h"
 #include "types/BSLight.h"
 
-// @f4 0x140ae9fb0
+// @f4 0x140ae9fb0  game/interface/Interface3DRenderer.cpp:567
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

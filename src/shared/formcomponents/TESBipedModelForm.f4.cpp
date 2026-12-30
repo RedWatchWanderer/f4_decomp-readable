@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/BGSMessageIcon.h"
 
-// @f4 0x14014d570
+// @f4 0x14014d570  shared/formcomponents/TESBipedModelForm.cpp:49
 namespace ns_TESBipedModelForm_dtor {
 class BaseFormComponent
 {

@@ -10,7 +10,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x14084aec0
+// @f4 0x14084aec0  game/ai/combat/CombatBehaviorChargingMovement.cpp:2338
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

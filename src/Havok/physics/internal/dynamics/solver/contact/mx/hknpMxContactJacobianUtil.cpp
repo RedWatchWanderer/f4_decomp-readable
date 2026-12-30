@@ -13,7 +13,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x141997c10
+// @f4 0x141997c10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -27,7 +27,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil(const __m128& r
     return _mm_mul_ps(ree, scaledE);
 }
 
-// @f4 0x141997c40
+// @f4 0x141997c40  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:139
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -39,7 +39,7 @@ void hkHalf8Util_unpackInterleaved_hknpMxContactJacobianUtil(const hkIntVector& 
     hi.m_quad = _mm_castsi128_ps(t1);
 }
 
-// @f4 0x141997c70
+// @f4 0x141997c70  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:129
 void hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil(const __m128i* src, __m128i* dst)
 {
     __m128i value = _mm_load_si128(src);
@@ -48,7 +48,7 @@ void hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil(const __m128i*
     _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
 }
 
-// @f4 0x141997c90
+// @f4 0x141997c90  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:134
 namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactJacobianUtil {
 // src: PC_PDB_2019 0x141997c90
 
@@ -64,7 +64,7 @@ void hkVector4f::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
 }
 }   // namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactJacobianUtil
 
-// @f4 0x141997cb0
+// @f4 0x141997cb0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:19
 void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 {
   int64_t value1;
@@ -78,7 +78,7 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
   return;
 }
 
-// @f4 0x141997ce0
+// @f4 0x141997ce0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:37
 struct FloatArray
 {
     uint8_t unk00[0x34];
@@ -90,7 +90,7 @@ void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray* self, int index, float 
     self->values[index] = value;
 }
 
-// @f4 0x141997cf0
+// @f4 0x141997cf0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:120
 struct Object
 {
     uint8_t unk00[0xfc];
@@ -103,7 +103,7 @@ void hknpMxContactJacobianUtil_setMaxFrictionImpulse(uint8_t* base, int index, f
     entry->value = value;
 }
 
-// @f4 0x141997d10
+// @f4 0x141997d10  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:29
 struct FogData {
     char pad[0x70];
     float row0[8];
@@ -120,7 +120,7 @@ void hknpMxContactJacobianUtil_scaleEffectiveMass(FogData* __restrict obj, int i
     obj->row3[index] *= scale[3];
 }
 
-// @f4 0x141997d80
+// @f4 0x141997d80  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:42
 namespace ns_hknpMxContactJacobianUtil_scalePenetrations {
 // src: PC_PDB_2019 0x141997d80
 
@@ -180,7 +180,7 @@ void scalePenetrations(hknpMxContactJacobianBase<1>* mxJac, int mxJacIdx, const 
 }
 }   // namespace ns_hknpMxContactJacobianUtil_scalePenetrations
 
-// @f4 0x141997e10
+// @f4 0x141997e10  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:63
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -332,7 +332,7 @@ void hknpMxContactJacobianUtil::scaleAngularPart(hknpMxContactJacobianBase<1>* m
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x141998050
+// @f4 0x141998050  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:132
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -486,7 +486,7 @@ void setSurfaceVelocity(const hknpSolverInfo& solverInfo, hknpManifoldCollisionC
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419982e0
+// @f4 0x1419982e0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:238
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -633,7 +633,7 @@ void hknpMxContactJacobianUtil::calculateContactPointsPosition(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x141998a40
+// @f4 0x141998a40  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1514
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a, const __m128* b, __m128* out)
@@ -670,7 +670,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_1(const __m128* a,
     *out = prodHi;
 }
 
-// @f4 0x141998ac0
+// @f4 0x141998ac0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1508
 // src: PC_PDB_2019 0x141998ac0
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateDirH<2>: rotate two directions by two quaternions
 // (v' = 2 * ((q.v . d) q.v + (w*w - 1/2) d + w (q.v x d))).
@@ -700,7 +700,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirH_2(const hkQuaterni
 	vOut[1].m_quad = RotateDirection(mat[1].m_vec.m_quad, vIn[1].m_quad);
 }
 
-// @f4 0x141998ed0
+// @f4 0x141998ed0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1520
 namespace ns_hkMxVectorUtil_rotateDirection_4_hkMxQuaternionf {
 // src: PC_PDB_2019 0x141998ed0
 // Havok/Physics/Internal/Dynamics/Solver/Contact/Mx/hknpMxContactJacobianUtil.cpp

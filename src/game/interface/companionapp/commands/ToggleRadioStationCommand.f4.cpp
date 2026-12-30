@@ -4,7 +4,7 @@
 #include "shared/PipboyValue.h"
 #include "MemoryManager.h"
 
-// @f4 0x1409fbb40
+// @f4 0x1409fbb40  game/interface/companionapp/commands/ToggleRadioStationCommand.cpp:56
 struct BSFixedString {
   const char *text;
 };

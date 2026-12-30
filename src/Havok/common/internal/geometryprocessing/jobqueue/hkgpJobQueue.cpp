@@ -14,7 +14,7 @@
 #include "types/hkThread.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x1419edfb0
+// @f4 0x1419edfb0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:18
 namespace ns_hkgpJobQueue_ctor {
 
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
@@ -175,7 +175,7 @@ hkgpJobQueue::hkgpJobQueue(int numThreads)
 }
 }   // namespace ns_hkgpJobQueue_ctor
 
-// @f4 0x1419ee4f0
+// @f4 0x1419ee4f0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:89
 namespace ns_hkgpJobQueue_waitForCompletion {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -263,7 +263,7 @@ void hkgpJobQueue::waitForCompletion()
 }
 }   // namespace ns_hkgpJobQueue_waitForCompletion
 
-// @f4 0x1419ee700
+// @f4 0x1419ee700  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:114
 namespace ns_hkgpJobQueue_threadMain {
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
@@ -342,7 +342,7 @@ void hkgpJobQueue::threadMain() {
 }
 }   // namespace ns_hkgpJobQueue_threadMain
 
-// @f4 0x1419ee980
+// @f4 0x1419ee980  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:178
 namespace ns_hkgpJobQueue_threadStart {
 struct hkMemorySystem;
 
@@ -379,7 +379,7 @@ int hkgpJobQueue_threadStart(void* arg)
 }
 }   // namespace ns_hkgpJobQueue_threadStart
 
-// @f4 0x1419eeb40
+// @f4 0x1419eeb40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419eeb40)
 
@@ -410,7 +410,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419eeba0
+// @f4 0x1419eeba0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkThread_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419eeba0)
 
@@ -441,7 +441,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkThread_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419eec20
+// @f4 0x1419eec20  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkThread_8_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419eec20)
 
@@ -472,7 +472,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkThread_8_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419eec90
+// @f4 0x1419eec90  Havok/common/base/thread/thread/hkThread.h:16
 namespace ns_hkThread_operator_new {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -496,7 +496,7 @@ void* hkThread_operator_new()
 }
 }   // namespace ns_hkThread_operator_new
 
-// @f4 0x1419eecc0
+// @f4 0x1419eecc0  Havok/common/base/thread/thread/hkThread.h:16
 namespace ns_hkThread_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -553,7 +553,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkThread_scalar_deleting_dtor
 
-// @f4 0x1419eed70
+// @f4 0x1419eed70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -581,7 +581,7 @@ void hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate(ValueBuffer* buffer, hkMem
 }
 }   // namespace ns_hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate
 
-// @f4 0x1419eedd0
+// @f4 0x1419eedd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkThread_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -609,7 +609,7 @@ void hkArrayBase_hkThread_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_hkThread_clearAndDeallocate
 
-// @f4 0x1419eee30
+// @f4 0x1419eee30  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpJobQueue_IJob_pushBack {
 
 class hkArrayUtil
@@ -656,7 +656,7 @@ public:
 template void hkArrayBase<hkgpJobQueue::IJob*>::_pushBack(hkMemoryAllocator& alloc, hkgpJobQueue::IJob* const& t);
 }   // namespace ns_hkArrayBase_hkgpJobQueue_IJob_pushBack
 
-// @f4 0x1419eee80
+// @f4 0x1419eee80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkThread_reserve {
 struct HashSlot;
 struct HashTable;
@@ -693,7 +693,7 @@ LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot
 }
 }   // namespace ns_hkArrayBase_hkThread_reserve
 
-// @f4 0x1419eeed0
+// @f4 0x1419eeed0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkThread_setSize {
 
 
@@ -721,7 +721,7 @@ void hkArrayBase<hkThread*>::_setSize(hkMemoryAllocator& alloc, int n, hkThread*
 }
 }   // namespace ns_hkArrayBase_hkThread_setSize
 
-// @f4 0x1419eef90
+// @f4 0x1419eef90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419eef90)
 
@@ -752,7 +752,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419eeff0
+// @f4 0x1419eeff0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkThread_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419eeff0)
 
@@ -783,7 +783,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkThread_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419ef0a0
+// @f4 0x1419ef0a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -847,7 +847,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419ef150
+// @f4 0x1419ef150  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkThread_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 

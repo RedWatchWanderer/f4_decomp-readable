@@ -8,12 +8,12 @@
 #include "havok_base.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x141e08df0
+// @f4 0x141e08df0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters() {
 }
 
-// @f4 0x141e08e00
+// @f4 0x141e08e00  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:117
 extern uint8_t hknpVehicleDefaultSuspension_vftable;
 
 void finishLoadedObjecthknpVehicleDefaultSuspension(void* p)
@@ -24,7 +24,7 @@ void finishLoadedObjecthknpVehicleDefaultSuspension(void* p)
     }
 }
 
-// @f4 0x141e08e20
+// @f4 0x141e08e20  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:123
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension {
 struct hknpVehicleDefaultSuspension;
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthknpVehicleDefaultSuspension(hknpVehicleDefaultSuspensio
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspension
 
-// @f4 0x141e08e30
+// @f4 0x141e08e30  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:127
 namespace ns_getVtablehknpVehicleDefaultSuspension {
 extern unsigned char hknpVehicleDefaultSuspension_vftable[];
 
@@ -50,17 +50,17 @@ void* getVtablehknpVehicleDefaultSuspension()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultSuspension
 
-// @f4 0x141e08e40
+// @f4 0x141e08e40  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters() {
 }
 
-// @f4 0x141e08e50
+// @f4 0x141e08e50  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleDefaultSuspension() {
 }
 
-// @f4 0x141e08e60
+// @f4 0x141e08e60  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hknpVehicleSuspension {
 struct Obj
 {
@@ -73,7 +73,7 @@ void* Obj::hkArray_ctor_hknpVehicleSuspension()
 }
 }   // namespace ns_hkArray_ctor_hknpVehicleSuspension
 
-// @f4 0x141e08e70
+// @f4 0x141e08e70  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hknpVehicleDefaultSuspension {
 struct Obj
 {
@@ -86,7 +86,7 @@ void* Obj::hkArray_ctor_hknpVehicleDefaultSuspension()
 }
 }   // namespace ns_hkArray_ctor_hknpVehicleDefaultSuspension
 
-// @f4 0x141e08e80
+// @f4 0x141e08e80  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hknpVehicleSuspension_SuspensionWheelParameters_ctor {
 struct Obj
 {
@@ -99,7 +99,7 @@ void* Obj::hkArrayBase_hknpVehicleSuspension_SuspensionWheelParameters_ctor()
 }
 }   // namespace ns_hkArrayBase_hknpVehicleSuspension_SuspensionWheelParameters_ctor
 
-// @f4 0x141e08e90
+// @f4 0x141e08e90  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_ctor {
 struct Obj
 {
@@ -112,7 +112,7 @@ void* Obj::hkArrayBase_ctor()
 }
 }   // namespace ns_hkArrayBase_ctor
 
-// @f4 0x141e08ea0
+// @f4 0x141e08ea0  Havok/physics/physics/extensions/vehicle/suspension/default/hknpVehicleDefaultSuspension.h:48
 namespace ns_hknpVehicleDefaultSuspension_ctor {
 struct hknpVehicleDefaultSuspension;
 
@@ -130,7 +130,7 @@ hknpVehicleDefaultSuspension* hknpVehicleDefaultSuspension_ctor(hknpVehicleDefau
 }
 }   // namespace ns_hknpVehicleDefaultSuspension_ctor
 
-// @f4 0x141e08eb0
+// @f4 0x141e08eb0  Havok/physics/physics/extensions/vehicle/suspension/hknpVehicleSuspension.h:53
 namespace ns_hknpVehicleSuspension_ctor {
 struct hknpVehicleSuspension;
 
@@ -148,7 +148,7 @@ hknpVehicleSuspension* hknpVehicleSuspension_ctor(hknpVehicleSuspension* apArg1)
 }
 }   // namespace ns_hknpVehicleSuspension_ctor
 
-// @f4 0x141e08ec0
+// @f4 0x141e08ec0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08ec0)
 
@@ -179,7 +179,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpVehicleSuspension
 
-// @f4 0x141e08f20
+// @f4 0x141e08f20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08f20)
 
@@ -305,7 +305,7 @@ void hknpVehicleSuspension_dtor(hknpVehicleSuspension* object)
 }
 }   // namespace ns_hknpVehicleSuspension_dtor
 
-// @f4 0x141e090b0
+// @f4 0x141e090b0  Havok/physics/physics/extensions/vehicle/suspension/default/hknpVehicleDefaultSuspension.h:41
 namespace ns_hknpVehicleDefaultSuspension_operator_delete {
 // src: PC_PDB_2019 0x141e090b0
 // Havok's memory router keeps its heap allocator in a thread-local router; the allocator hands
@@ -337,7 +337,7 @@ void hknpVehicleDefaultSuspension::operator delete(void* p, unsigned __int64 nby
 }
 }   // namespace ns_hknpVehicleDefaultSuspension_operator_delete
 
-// @f4 0x141e09100
+// @f4 0x141e09100  Havok/physics/physics/extensions/vehicle/suspension/hknpVehicleSuspension.h:46
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -395,7 +395,7 @@ hknpVehicleDefaultSuspension* hknpVehicleDefaultSuspension_scalar_deleting_dtor(
 }
 }   // namespace ns_hknpVehicleDefaultSuspension_scalar_deleting_dtor
 
-// @f4 0x141e09250
+// @f4 0x141e09250  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x141e09250
 
@@ -423,7 +423,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleSuspension
 
-// @f4 0x141e092a0
+// @f4 0x141e092a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x141e092a0
 
@@ -451,7 +451,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspension
 
-// @f4 0x141e09310
+// @f4 0x141e09310  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09310)
 
@@ -482,7 +482,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleSuspension
 
-// @f4 0x141e09370
+// @f4 0x141e09370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09370)
 
@@ -513,7 +513,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspension
 
-// @f4 0x142b128c0
+// @f4 0x142b128c0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:107
 namespace ns_init_hknpVehicleDefaultSuspensionClass {
 extern unsigned char hknpVehicleDefaultSuspensionClass_Members[];
 extern unsigned char hknpVehicleDefaultSuspensionClass[];
@@ -527,7 +527,7 @@ void init_hknpVehicleDefaultSuspensionClass()
 }
 }   // namespace ns_init_hknpVehicleDefaultSuspensionClass
 
-// @f4 0x142b12930
+// @f4 0x142b12930  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:149
 namespace ns_init_hknpVehicleDefaultSuspensionTypeInfo {
 void finishLoadedObjecthknpVehicleDefaultSuspension(void* object);
 void cleanupLoadedObjecthknpVehicleDefaultSuspension(void* object);
@@ -558,7 +558,7 @@ void init_hknpVehicleDefaultSuspensionTypeInfo()
 }
 }   // namespace ns_init_hknpVehicleDefaultSuspensionTypeInfo
 
-// @f4 0x142b12990
+// @f4 0x142b12990  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSuspensionReflection.cpp:59
 extern unsigned char hknpVehicleDefaultSuspension_WheelSpringSuspensionParametersClass_Members[];
 extern unsigned char hknpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass[];
 

@@ -8,7 +8,7 @@
 #include "shared/Resource.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x142126560
+// @f4 0x142126560  Scaleform/kernel/sf_hash.h:933
 uint64_t Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(void*, void*);
 void Scaleform_HashSetBase_add_ResourceWeakLib(void*, void*, void*, uint64_t);
 
@@ -22,7 +22,7 @@ void Scaleform_HashSet_Add_ResourceWeakLib(void* apArg1, void* apArg2)
     return Scaleform_HashSetBase_add_ResourceWeakLib(apArg1, apArg1, apArg2, result);
 }
 
-// @f4 0x1421265a0
+// @f4 0x1421265a0  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_ResourceWeakLib {
 uint64_t Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(void*, void*, void*);
 void Scaleform_HashSetBase_add_ResourceWeakLib(void*, void*, void*, uint64_t);
@@ -43,7 +43,7 @@ void HashSetBase::Add(void* pmemAddr, void* key)
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_ResourceWeakLib
 
-// @f4 0x1421265f0
+// @f4 0x1421265f0  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_Resource {
 
 struct Entry
@@ -83,7 +83,7 @@ Resource** Set::Scaleform_HashSetBase_Get_Resource(Resource* const& key)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_Resource
 
-// @f4 0x142126630
+// @f4 0x142126630  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_ResourceWeakLib {
 namespace Scaleform
 {
@@ -196,7 +196,7 @@ GFx::ResourceWeakLib::ResourceNode* ResourceNodeHashSetBase::Get<GFx::ResourceKe
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_ResourceWeakLib
 
-// @f4 0x1421266c0
+// @f4 0x1421266c0  Scaleform/kernel/sf_hash.h:291
 struct HashEntry
 {
     uint64_t next;
@@ -266,7 +266,7 @@ void Scaleform_HashSetBase_RemoveAlt_Resource(HashMap** mapPtr, uint64_t* keyPtr
     --(*mapPtr)->count;
 }
 
-// @f4 0x1421267c0
+// @f4 0x1421267c0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib {
 // src: PC_PDB_2019
 
@@ -417,7 +417,7 @@ template void Scaleform::HashSetBase<
 >::RemoveAlt<Scaleform::GFx::ResourceKey>(const Scaleform::GFx::ResourceKey&);
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib
 
-// @f4 0x1421268f0
+// @f4 0x1421268f0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Resource {
 extern void Scaleform_HashSetBase_setRawCapacity_Resource(void* self, void* pmemAddr, size_t newSize);
 
@@ -482,7 +482,7 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_Resource
 
-// @f4 0x142126a30
+// @f4 0x142126a30  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ResourceWeakLib {
 namespace Scaleform {
 
@@ -626,7 +626,7 @@ template void HashSetBase<
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_ResourceWeakLib
 
-// @f4 0x142126bd0
+// @f4 0x142126bd0  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_ResourceWeakLib {
 // src: PC_PDB_2019 0x142126bd0
 // Scaleform HashSetBase<ResourceWeakLib::ResourceNode>::findIndex<ResourceKey> (const): -1 when the table is empty;
@@ -721,7 +721,7 @@ __int64 HashSetBase<WeakNode, WeakNode::HashOp, WeakNode::HashOp, AllocatorGH<We
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_ResourceWeakLib
 
-// @f4 0x142126c30
+// @f4 0x142126c30  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_Resource {
 // src: PC_PDB_2019 0x142126c30
 // Scaleform HashSetBase<GFx::Resource*>::findIndexCore<Resource*>: walks the natural bucket chain (pointer hashes
@@ -897,7 +897,7 @@ __int64 HashSetBase<ResourcePtr, ResourceHash, ResourceHash, AllocatorGH<Resourc
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_Resource
 
-// @f4 0x142126cc0
+// @f4 0x142126cc0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_ResourceWeakLib {
 namespace Scaleform {
 namespace GFx {
@@ -1037,7 +1037,7 @@ template __int64 Table::findIndexCore<Scaleform::GFx::ResourceKey>(
     const Scaleform::GFx::ResourceKey&, unsigned __int64) const;
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_ResourceWeakLib
 
-// @f4 0x142127000
+// @f4 0x142127000  Scaleform/gfx/GFx_Resource.cpp:509
 namespace ns_Scaleform_GFx_ResourceFileInfo_ctor {
 struct ResourceFileInfo;
 struct Object2;
@@ -1076,7 +1076,7 @@ void* Scaleform_GFx_ResourceFileInfo_ctor(ResourceFileInfo* apArg1, Object2* src
 }
 }   // namespace ns_Scaleform_GFx_ResourceFileInfo_ctor
 
-// @f4 0x142127050
+// @f4 0x142127050  Scaleform/gfx/GFx_Resource.cpp:503
 namespace ns_Scaleform_GFx_ResourceFileInfo_ctor_2 {
 struct ResourceFileInfo;
 
@@ -1105,7 +1105,7 @@ void* Scaleform_GFx_ResourceFileInfo_ctor_2(ResourceFileInfo* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_ResourceFileInfo_ctor_2
 
-// @f4 0x142127090
+// @f4 0x142127090  Scaleform/gfx/GFx_Resource.cpp:535
 namespace ns_Scaleform_GFx_ResourceKey_ctor {
 struct ResourceKey;
 struct KeyInterface;
@@ -1142,7 +1142,7 @@ void* Scaleform_GFx_ResourceKey_ctor(Object3* apArg1, ResourceKey* src)
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor
 
-// @f4 0x1421270d0
+// @f4 0x1421270d0  Scaleform/gfx/GFx_Resource.cpp:527
 namespace ns_Scaleform_GFx_ResourceKey_ctor_KeyInterface {
 struct KeyInterface;
 struct ResourceKey;
@@ -1172,7 +1172,7 @@ void* Scaleform_GFx_ResourceKey_ctor_KeyInterface(ResourceKey* apArg1, KeyInterf
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor_KeyInterface
 
-// @f4 0x142127120
+// @f4 0x142127120  Scaleform/gfx/GFx_Resource.cpp:521
 namespace ns_Scaleform_GFx_ResourceKey_ctor_2 {
 struct ResourceKey;
 
@@ -1191,7 +1191,7 @@ ResourceKey* Scaleform_GFx_ResourceKey_ctor_2(ResourceKey* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor_2
 
-// @f4 0x142127130
+// @f4 0x142127130  Scaleform/gfx/GFx_Resource.cpp:77
 namespace ns_Scaleform_GFx_ResourceLib_ctor {
 // rewrite: vol (insights L0646)
 
@@ -1247,7 +1247,7 @@ uint64_t Scaleform_GFx_ResourceLib_ctor(uint8_t* self, bool debug)
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ctor
 
-// @f4 0x1421272a0
+// @f4 0x1421272a0  Scaleform/gfx/GFx_Resource.cpp:254
 namespace ns_Scaleform_GFx_ResourceWeakLib_ctor {
 // src: PC_PDB_2019 0x1421272a0 (Scaleform/GFx/GFx_Resource.cpp)
 
@@ -1412,7 +1412,7 @@ ResourceWeakLib::ResourceWeakLib(ResourceLib* pstrongLib) throw()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_ctor
 
-// @f4 0x142127380
+// @f4 0x142127380  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_Resource {
 struct Entry
 {
@@ -1468,7 +1468,7 @@ void Scaleform_HashSet_dtor_Resource(Object* object)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_Resource
 
-// @f4 0x1421273e0
+// @f4 0x1421273e0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_ResourceWeakLib {
 namespace Scaleform {
 
@@ -1578,7 +1578,7 @@ HashSet<Node, NodeHash, NodeHash, AllocatorGH<Node, 2>, HashsetCachedEntry<Node,
 }
 }   // namespace ns_Scaleform_HashSet_dtor_ResourceWeakLib
 
-// @f4 0x142127440
+// @f4 0x142127440  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_Resource {
 struct Entry
 {
@@ -1634,7 +1634,7 @@ void Scaleform_HashSetBase_dtor_Resource(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_Resource
 
-// @f4 0x1421274a0
+// @f4 0x1421274a0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_ResourceWeakLib {
 namespace Scaleform
 {
@@ -1742,7 +1742,7 @@ HashSetBase<ResourceNode, ResourceHashOp, ResourceHashOp,
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_ResourceWeakLib
 
-// @f4 0x142127500
+// @f4 0x142127500  Scaleform/kernel/sf_hash.h:1059
 namespace ns_Scaleform_HashSetUncached_dtor {
 struct Entry
 {
@@ -1842,7 +1842,7 @@ void Scaleform_GFx_ResourceFileInfo_dtor(ResourceFileInfo* owner)
 }
 }   // namespace ns_Scaleform_GFx_ResourceFileInfo_dtor
 
-// @f4 0x142127620
+// @f4 0x142127620  Scaleform/gfx/GFx_Resource.cpp:82
 namespace ns_Scaleform_GFx_ResourceLib_dtor {
 struct Object;
 
@@ -1931,7 +1931,7 @@ void Scaleform_GFx_ResourceLib_dtor(ResourceLib* object)
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_dtor
 
-// @f4 0x1421276c0
+// @f4 0x1421276c0  Scaleform/gfx/GFx_Resource.cpp:101
 namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_dtor {
 // Scaleform::GFx::ResourceLib::ResourceSlot's virtual table (it has no name in the shared symbol map)
 extern const void* const Scaleform_GFx_ResourceLib_ResourceSlot_vftable[];
@@ -2239,7 +2239,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_dtor
 
-// @f4 0x142127940
+// @f4 0x142127940  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign {
 struct MemoryHeap {
     virtual void unk00();
@@ -2267,7 +2267,7 @@ Holder* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Holder* holder, Memor
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign
 
-// @f4 0x142127980
+// @f4 0x142127980  Scaleform/gfx/GFx_Resource.cpp:544
 namespace ns_Scaleform_GFx_ResourceKey_operator_assign {
 struct Object;
 struct KeyInterface;
@@ -2316,7 +2316,7 @@ void* Scaleform_GFx_ResourceKey_operator_assign(Object3* apArg1, Object* src)
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_operator_assign
 
-// @f4 0x142127aa0
+// @f4 0x142127aa0  Scaleform/gfx/GFx_Resource.h:825
 namespace ns_Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq {
 struct Object;
 struct Object2;
@@ -2828,14 +2828,14 @@ void* Scaleform_GFx_ResourceWeakLib_scalar_deleting_dtor(void* apArg1, int apArg
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_scalar_deleting_dtor
 
-// @f4 0x1421281b0
+// @f4 0x1421281b0  Scaleform/gfx/GFx_Resource.cpp:30
 
 int Scaleform_GFx_Resource_AddRef(RefCounted* object)
 {
     return _InterlockedIncrement(&object->refCount) - 1;
 }
 
-// @f4 0x1421281c0
+// @f4 0x1421281c0  Scaleform/gfx/GFx_Resource.cpp:56
 namespace ns_Scaleform_GFx_Resource_AddRef_NotZero {
 // src: PC_PDB_2019 0x1421281c0
 
@@ -2880,7 +2880,7 @@ bool Scaleform::GFx::Resource::AddRef_NotZero()
 }
 }   // namespace ns_Scaleform_GFx_Resource_AddRef_NotZero
 
-// @f4 0x1421281f0
+// @f4 0x1421281f0  Scaleform/kernel/sf_hash.h:637
 namespace ns_Scaleform_HashSetBase_Begin_Resource {
 // src: reasoned
 struct Entry { int64_t NextInChain; int64_t data; };
@@ -2912,7 +2912,7 @@ Iterator HashSet::Scaleform_HashSetBase_Begin_Resource()
 }
 }   // namespace ns_Scaleform_HashSetBase_Begin_Resource
 
-// @f4 0x142128230
+// @f4 0x142128230  Scaleform/kernel/sf_hash.h:637
 namespace ns_Scaleform_HashSetBase_Begin_ResourceWeakLib {
 // src: reasoned
 struct Entry { int64_t NextInChain; int64_t data[3]; };
@@ -2944,7 +2944,7 @@ Iterator HashSet::Scaleform_HashSetBase_Begin_ResourceWeakLib()
 }
 }   // namespace ns_Scaleform_HashSetBase_Begin_ResourceWeakLib
 
-// @f4 0x142128270
+// @f4 0x142128270  Scaleform/gfx/GFx_Resource.cpp:313
 namespace ns_Scaleform_GFx_ResourceWeakLib_BindResourceKey {
 struct WL { CRITICAL_SECTION* p; };
 
@@ -3042,7 +3042,7 @@ finish:
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_BindResourceKey
 
-// @f4 0x1421284e0
+// @f4 0x1421284e0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_Resource {
 struct Entry
 {
@@ -3098,7 +3098,7 @@ void Scaleform_HashSetBase_Clear_Resource(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_Resource
 
-// @f4 0x142128540
+// @f4 0x142128540  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ResourceWeakLib {
 namespace Scaleform
 {
@@ -3205,7 +3205,7 @@ void HashSetBase<ResourceNode, ResourceHashOp, ResourceHashOp,
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ResourceWeakLib
 
-// @f4 0x142128600
+// @f4 0x142128600  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_GFx_Resource_Destruct {
 namespace Scaleform {
 
@@ -3267,7 +3267,7 @@ void ConstructorMov<Ptr<GFx::Resource> >::Destruct(Ptr<GFx::Resource>* p)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_GFx_Resource_Destruct
 
-// @f4 0x142128650
+// @f4 0x142128650  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_Resource {
 // src: PC_PDB_2019 0x142128650
 // Scaleform ConstructorMov<Ptr<GFx::Resource>>::DestructArray: drops count resource references, last first; a resource
@@ -3339,7 +3339,7 @@ void ConstructorMov<Ptr<GFx::Resource>>::DestructArray(Ptr<GFx::Resource>* p, un
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_Resource
 
-// @f4 0x142128860
+// @f4 0x142128860  Scaleform/gfx/GFx_Resource.cpp:141
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3356,7 +3356,7 @@ uint64_t Scaleform_GFx_ResourceLib_ResourceSlot_GetError(UnkObject* obj)
     return (obj->unk38 & ~(uint64_t)3) + 0xc;
 }
 
-// @f4 0x142128870
+// @f4 0x142128870  Scaleform/gfx/GFx_Resource.cpp:515
 extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
@@ -3369,7 +3369,7 @@ uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
   return bernsteinHashFunction ^ (int64_t)*(int *)(self + 0x10);
 }
 
-// @f4 0x142128bd0
+// @f4 0x142128bd0  Scaleform/gfx/GFx_Resource.cpp:394
 namespace ns_Scaleform_GFx_ResourceWeakLib_IsPinned {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
@@ -3483,7 +3483,7 @@ bool ResourceWeakLib::IsPinned(Resource* pres)
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_IsPinned
 
-// @f4 0x142128c60
+// @f4 0x142128c60  Scaleform/gfx/GFx_Resource.cpp:147
 namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_IsResolved {
 // src: PC_PDB_2019 0x142128c60
 namespace Scaleform
@@ -3554,7 +3554,7 @@ bool Scaleform::GFx::ResourceLib::ResourceSlot::IsResolved() const
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_IsResolved
 
-// @f4 0x142128d60
+// @f4 0x142128d60  Scaleform/kernel/sf_array.h:503
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayBase_PushBack_Resource(int64_t *self,int64_t *val)
@@ -3574,7 +3574,7 @@ _InterlockedExchangeAdd((long *)(value1), 1);
   return;
 }
 
-// @f4 0x142128dc0
+// @f4 0x142128dc0  Scaleform/kernel/sf_array.h:242
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayData_PushBack_Resource(int64_t *self,int64_t *val)
@@ -3594,7 +3594,7 @@ _InterlockedExchangeAdd((long *)(value1), 1);
   return;
 }
 
-// @f4 0x142128e20
+// @f4 0x142128e20  Scaleform/gfx/GFx_Resource.cpp:37
 namespace ns_Scaleform_GFx_Resource_Release {
 struct Resource
 {
@@ -3622,7 +3622,7 @@ void Resource::Release()
 }
 }   // namespace ns_Scaleform_GFx_Resource_Release
 
-// @f4 0x142128f80
+// @f4 0x142128f80  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Resource {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -3735,7 +3735,7 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::Resource>, AllocatorGH<Scalefo
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Resource
 
-// @f4 0x142129020
+// @f4 0x142129020  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Resource {
 namespace Scaleform {
 
@@ -3782,7 +3782,7 @@ void ArrayDataBase<Ptr<GFx::Resource>, AllocatorGH<Ptr<GFx::Resource>, 2>, Array
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Resource
 
-// @f4 0x1421293e0
+// @f4 0x1421293e0  Scaleform/gfx/GFx_Resource.cpp:207
 namespace ns_Scaleform_GFx_ResourceLib_BindHandle_WaitForResolve {
 void Scaleform_Event_Wait(void*, int);
 extern "C" void Scaleform_RefCountImpl_Release(void* slot);
@@ -3862,7 +3862,7 @@ Resource* BindHandle::WaitForResolve()
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_BindHandle_WaitForResolve
 
-// @f4 0x142129490
+// @f4 0x142129490  Scaleform/gfx/GFx_Resource.cpp:115
 namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_WaitForResolve {
 namespace Scaleform {
 class Event { public: bool Wait(unsigned delay); };
@@ -3902,7 +3902,7 @@ Resource* ResourceLib::ResourceSlot::WaitForResolve() {
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_WaitForResolve
 
-// @f4 0x1421294d0
+// @f4 0x1421294d0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Resource {
 class MemoryHeap {
 public:
@@ -4141,7 +4141,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Resource
 
-// @f4 0x142129600
+// @f4 0x142129600  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourceWeakLib {
 namespace Scaleform {
 

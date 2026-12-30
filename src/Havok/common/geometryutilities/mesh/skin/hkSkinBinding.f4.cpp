@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f62510
+// @f4 0x141f62510  Havok/common/geometryutilities/mesh/skin/hkSkinBinding.cpp:18
 namespace ns_hkSkinBinding_ctor_hkMeshShape {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 

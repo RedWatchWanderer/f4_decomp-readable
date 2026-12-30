@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141941f10
+// @f4 0x141941f10  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:231
 struct Object;
 
 struct Object
@@ -29,7 +29,7 @@ void hkXmlStreamParser_advance(Object* apArg1)
     apArg1->mb0 = hkXmlStreamParser_advance_2(apArg1);
 }
 
-// @f4 0x141941fd0
+// @f4 0x141941fd0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:250
 namespace ns_hkXmlStreamParser_getBlockName {
 
 // Havok 2014.1 hkSubString.h
@@ -153,7 +153,7 @@ hkSubString hkXmlStreamParser::getBlockName() const
 }
 }   // namespace ns_hkXmlStreamParser_getBlockName
 
-// @f4 0x141942020
+// @f4 0x141942020  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:236
 namespace ns_hkXmlStreamParser_getValue {
 class hkStreamReader;
 
@@ -285,7 +285,7 @@ hkResult hkXmlStreamParser::getValue(const char* key, hkSubString& valueOut) con
 }
 }   // namespace ns_hkXmlStreamParser_getValue
 
-// @f4 0x1419420c0
+// @f4 0x1419420c0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:438
 namespace ns_hkXmlStreamParser_getIntAttribute {
 typedef int64_t hkInt64;
 typedef uint32_t hkUint32;
@@ -339,7 +339,7 @@ hkResult hkXmlStreamParser::getIntAttribute(const char* key, int& value) const
 }
 }   // namespace ns_hkXmlStreamParser_getIntAttribute
 
-// @f4 0x141942170
+// @f4 0x141942170  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:547
 namespace ns_hkXmlStreamParser_getRealAttribute {
 struct StringSpan
 {
@@ -375,7 +375,7 @@ ParseResult* hkXmlStreamParser_getRealAttribute(void* reader, ParseResult* resul
 }
 }   // namespace ns_hkXmlStreamParser_getRealAttribute
 
-// @f4 0x141942200
+// @f4 0x141942200  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:459
 namespace ns_hkXmlStreamParser_hasAttribute {
 // src: PC_PDB_2019 0x141942200
 // The parser looks up key and reports whether the lookup succeeded.
@@ -398,7 +398,7 @@ unsigned char* hkXmlStreamParser_hasAttribute(void* parser, unsigned char* out, 
 }
 }   // namespace ns_hkXmlStreamParser_hasAttribute
 
-// @f4 0x141942230
+// @f4 0x141942230  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:263
 int64_t * hkXmlStreamParser_getLexeme(int64_t argument1,int64_t *argument2)
 {
   *argument2 = (int64_t)*(int *)(argument1 + 0x6c) + *(int64_t *)(argument1 + 0x78);
@@ -406,7 +406,7 @@ int64_t * hkXmlStreamParser_getLexeme(int64_t argument1,int64_t *argument2)
   return argument2;
 }
 
-// @f4 0x141942250
+// @f4 0x141942250  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:286
 namespace ns_hkXmlStreamParser_dumpParse {
 // Havok 2014.1 hkSubString.h
 struct hkSubString
@@ -494,7 +494,7 @@ void hkXmlStreamParser::dumpParse(hkOstream& out)
 }
 }   // namespace ns_hkXmlStreamParser_dumpParse
 
-// @f4 0x1419423a0
+// @f4 0x1419423a0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:565
 struct Range
 {
     const char* begin;
@@ -516,7 +516,7 @@ bool* hkXmlStreamParser_needsDecode(bool* result, Range* range)
     return result;
 }
 
-// @f4 0x1419423e0
+// @f4 0x1419423e0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:580
 namespace ns_hkXmlStreamParser_decodeString {
 class hkXmlStreamParser {
 public:
@@ -566,7 +566,7 @@ hkResult hkXmlStreamParser::decodeString(const hkSubString& subString, hkStringB
 }
 }   // namespace ns_hkXmlStreamParser_decodeString
 
-// @f4 0x141942650
+// @f4 0x141942650  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:378
 namespace ns_hkXmlStreamParser_parseInt_int {
 typedef struct
 {
@@ -632,7 +632,7 @@ hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, int& signOut,
 }
 }   // namespace ns_hkXmlStreamParser_parseInt_int
 
-// @f4 0x141942780
+// @f4 0x141942780  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:333
 namespace ns_hkXmlStreamParser_parseInt_int64 {
 // src: PC_PDB_2019 0x141942780
 // static hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, hkInt64& valueOut)
@@ -701,7 +701,7 @@ hkResult hkXmlStreamParser::parseInt(const hkSubString& subString, hkInt64& valu
 }
 }   // namespace ns_hkXmlStreamParser_parseInt_int64
 
-// @f4 0x141942a30
+// @f4 0x141942a30  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:144
 namespace ns_hkXmlStreamParser_pushLexeme {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -750,7 +750,7 @@ void hkXmlStreamParser::_pushLexeme()
 }
 }   // namespace ns_hkXmlStreamParser_pushLexeme
 
-// @f4 0x141942aa0
+// @f4 0x141942aa0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:20
 namespace ns_hkXmlStreamParser_parseBlock {
 // src: PC_PDB_2019 0x141942aa0
 
@@ -830,7 +830,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_parseBlock() {
 }
 }   // namespace ns_hkXmlStreamParser_parseBlock
 
-// @f4 0x141942bc0
+// @f4 0x141942bc0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:96
 namespace ns_hkXmlStreamParser_parseQBlock {
 
 // Havok 2014.1 hkSubString.h
@@ -1007,7 +1007,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_parseQBlock()
 }
 }   // namespace ns_hkXmlStreamParser_parseQBlock
 
-// @f4 0x141942c60
+// @f4 0x141942c60  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:151
 namespace ns_hkXmlStreamParser_extractAttributes {
 
 template <typename OPS, typename ALLOC>
@@ -1059,7 +1059,7 @@ void hkXmlStreamParser::hkXmlStreamParser_extractAttributes() {
 }
 }   // namespace ns_hkXmlStreamParser_extractAttributes
 
-// @f4 0x141942dc0
+// @f4 0x141942dc0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:185
 namespace ns_hkXmlStreamParser_advance_2 {
 // src: PC_PDB_2019 0x141942dc0
 // Havok XML stream parser: fetches the next token from the lexer, mapping the
@@ -1193,7 +1193,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
 }
 }   // namespace ns_hkXmlStreamParser_advance_2
 
-// @f4 0x141942ed0
+// @f4 0x141942ed0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:269
 extern uint8_t str_empty_8[];
 extern uint8_t str_empty_11[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -1231,7 +1231,7 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
   return;
 }
 
-// @f4 0x141943000
+// @f4 0x141943000  Havok/common/serialize/util/xml/hkXmlStreamParser.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1275,7 +1275,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkXmlStreamParser_scalar_deleting_dtor
 
-// @f4 0x1419430e0
+// @f4 0x1419430e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne {
 
 class hkArrayUtil
@@ -1317,7 +1317,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkXmlStreamParser::SubString>;
 }   // namespace ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne
 
-// @f4 0x141943140
+// @f4 0x141943140  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_expandOne {
 class hkMemoryAllocator {
 public:

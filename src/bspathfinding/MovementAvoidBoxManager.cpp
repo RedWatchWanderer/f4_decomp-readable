@@ -9,7 +9,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1425309f0
+// @f4 0x1425309f0  bspathfinding/MovementAvoidBoxManager.cpp:103
 namespace ns_MovementAvoidBoxManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -60,7 +60,7 @@ MovementAvoidBoxManager::MovementAvoidBoxManager()
 }
 }   // namespace ns_MovementAvoidBoxManager_ctor
 
-// @f4 0x142530a40
+// @f4 0x142530a40  bspathfinding/MovementAvoidBoxManager.cpp:110
 namespace ns_MovementAvoidBoxManager_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;  // the current instance
 
@@ -77,7 +77,7 @@ void MovementAvoidBoxManager_dtor(char* object)
 }
 }   // namespace ns_MovementAvoidBoxManager_dtor
 
-// @f4 0x142530a70
+// @f4 0x142530a70  bspathfinding/MovementAvoidBoxManager.cpp:132
 namespace ns_MovementAvoidBoxManager_AddOperation {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -151,7 +151,7 @@ bool Obj::target(uint32_t id, Arg* arg, void* p4) {
 }
 }   // namespace ns_MovementAvoidBoxManager_AddOperation
 
-// @f4 0x142530b90
+// @f4 0x142530b90  bspathfinding/MovementAvoidBoxManager.cpp:155
 namespace ns_MovementAvoidBoxManager_RemoveOperation {
 class MovementAvoidBoxOperation
 {
@@ -211,7 +211,7 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
 }
 }   // namespace ns_MovementAvoidBoxManager_RemoveOperation
 
-// @f4 0x142531670
+// @f4 0x142531670  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -225,7 +225,7 @@ uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, 
     return result;
 }
 
-// @f4 0x1425316c0
+// @f4 0x1425316c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -247,7 +247,7 @@ RecordArray* BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor(Recor
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142531710
+// @f4 0x142531710  bspathfinding/MovementAvoidBoxManager.cpp:63
 namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxManager {
 class BSPathingLocation
 {
@@ -293,7 +293,7 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(MovementAvoidBoxOperation c
 }
 }   // namespace ns_MovementAvoidBoxOperation_ctor_MovementAvoidBoxManager
 
-// @f4 0x142531780
+// @f4 0x142531780  bspathfinding/MovementAvoidBoxManager.cpp:55
 class BSPathingLocation
 {
 public:
@@ -338,7 +338,7 @@ MovementAvoidBoxOperation::MovementAvoidBoxOperation(unsigned int aiSenderID, Mo
 {
 }
 
-// @f4 0x1425317e0
+// @f4 0x1425317e0  bspathfinding/MovementAvoidBoxQuery.h:64
 namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager {
 void BSPathingLocation_ctor_2(void* object, const void* source);
 
@@ -355,7 +355,7 @@ char* MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager(char* object, const cha
 }
 }   // namespace ns_MovementAvoidBoxQuery_ctor_MovementAvoidBoxManager
 
-// @f4 0x142531840
+// @f4 0x142531840  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor {
 // src: PC_PDB_2019 0x142531840
 
@@ -408,7 +408,7 @@ BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::~BSTArray() {
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142531920
+// @f4 0x142531920  bspathfinding/MovementAvoidBoxResultSignal.h:69
 namespace ns_MovementAvoidBoxResultSignal_Result_operator_assign {
 struct RefCounted {
     void** vtable;
@@ -467,7 +467,7 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142531ae0
+// @f4 0x142531ae0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation {
 struct MovementAvoidBoxOperation;  // MovementAvoidBoxOperation
 
@@ -485,7 +485,7 @@ uint32_t MovementAvoidBoxOperationArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MovementAvoidBoxOperation
 
-// @f4 0x142531b20
+// @f4 0x142531b20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void* member);
 
@@ -521,7 +521,7 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142531b90
+// @f4 0x142531b90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_DestructItems {
 struct MovementAvoidBoxQuery;
 extern void BSPathingLocation_dtor(MovementAvoidBoxQuery* location);
@@ -554,13 +554,13 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x142531bd0
+// @f4 0x142531bd0  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize50(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x50);
 }
 
-// @f4 0x142531c30
+// @f4 0x142531c30  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Remove {
 class MovementAvoidBoxResultSignal;
 
@@ -615,7 +615,7 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Remove(unsigned
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Remove
 
-// @f4 0x142531d00
+// @f4 0x142531d00  bspathfinding/MovementAvoidBoxResultSignal.h:120
 namespace ns_MovementAvoidBoxResultSignal_Set {
 // src: PC_PDB_2019 0x142531d00
 
@@ -687,7 +687,7 @@ void MovementAvoidBoxResultSignal::Set(const MovementAvoidBoxResultSignal::Resul
 }
 }   // namespace ns_MovementAvoidBoxResultSignal_Set
 
-// @f4 0x142b3c130
+// @f4 0x142b3c130  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementAvoidBoxManager;
 extern float DEG_1_MovementAvoidBoxManager;
 
@@ -696,7 +696,7 @@ void init_DEG_1_MovementAvoidBoxManager()
     DEG_1_MovementAvoidBoxManager = DEG_TO_RAD_MovementAvoidBoxManager;
 }
 
-// @f4 0x142b3c150
+// @f4 0x142b3c150  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_MovementAvoidBoxManager {
 extern float DEG_1_MovementAvoidBoxManager;
 extern float real_42340000;
@@ -708,7 +708,7 @@ void init_DEG_45_MovementAvoidBoxManager()
 }
 }   // namespace ns_init_DEG_45_MovementAvoidBoxManager
 
-// @f4 0x142b3c170
+// @f4 0x142b3c170  bshavok/bhkconvert.h:58
 extern float real_3f800000;
 extern float fHk2BSScaleSC_MovementAvoidBoxManager;
 extern float fBS2HkScaleSC_MovementAvoidBoxManager;
@@ -718,7 +718,7 @@ void init_bhkConvert_fBS2HkScaleSC_MovementAvoidBoxManager()
 	fBS2HkScaleSC_MovementAvoidBoxManager = real_3f800000 / fHk2BSScaleSC_MovementAvoidBoxManager;
 }
 
-// @f4 0x142b3c190
+// @f4 0x142b3c190  bspathfinding/MovementAvoidBoxManager.cpp:36
 namespace ns_init_iMaxAvoidBoxCheckPerFrame {
 
 
@@ -742,7 +742,7 @@ void InitINISetting_iMaxAvoidBoxCheckPerFrame_Pathfinding()
 }
 }   // namespace ns_init_iMaxAvoidBoxCheckPerFrame
 
-// @f4 0x142b3c1f0
+// @f4 0x142b3c1f0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_MovementAvoidBoxManager;
 extern float vBS2HkScaleSC_MovementAvoidBoxManager;
 extern float vBS2HkScaleSC_m128_f32_1_MovementAvoidBoxManager;
@@ -755,7 +755,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementAvoidBoxManager()
 	vBS2HkScaleSC_m128_f32_2_MovementAvoidBoxManager = fBS2HkScaleSC_MovementAvoidBoxManager;
 }
 
-// @f4 0x142b3c220
+// @f4 0x142b3c220  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementAvoidBoxManager {
 extern float fHk2BSScaleSC_MovementAvoidBoxManager;
 extern float vHk2BSScaleSC_MovementAvoidBoxManager;

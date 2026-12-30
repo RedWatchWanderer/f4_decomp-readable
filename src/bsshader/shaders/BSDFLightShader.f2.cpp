@@ -26,7 +26,7 @@
 #include "types/ID3D11Buffer.h"
 #include "types/ImageSpaceModData.h"
 
-// @f4 0x1428c0780
+// @f4 0x1428c0780  bsshader/shaders/BSDFLightShader.cpp:272
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NDEBUG")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

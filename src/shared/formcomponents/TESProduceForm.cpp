@@ -22,7 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140161dc0
+// @f4 0x140161dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -38,7 +38,7 @@ bool TESProduceForm_lambda_3917b636_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESProduceForm_lambda_3917b636_operator_call
 
-// @f4 0x140161e10
+// @f4 0x140161e10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESProduceForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -58,7 +58,7 @@ bool TESProduceForm_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_TESProduceForm_lambda_4b841932_operator_call
 
-// @f4 0x140161e80
+// @f4 0x140161e80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -83,7 +83,7 @@ int TESProduceForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     return true;
 }
 
-// @f4 0x140161ee0
+// @f4 0x140161ee0  bsmain/Setting.h:728
 namespace ns_TESProduceForm_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -111,7 +111,7 @@ int TESProduceForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused
 }
 }   // namespace ns_TESProduceForm_lambda_8070c6ed_operator_call
 
-// @f4 0x140161f20
+// @f4 0x140161f20  shared/formcomponents/TESProduceForm.cpp:52
 namespace ns_TESHarvestEvent_RegisterSink {
 struct Object;
 struct Owner;
@@ -125,7 +125,7 @@ void TESHarvestEvent_RegisterSink(Object* apSink)
 }
 }   // namespace ns_TESHarvestEvent_RegisterSink
 
-// @f4 0x140161f50
+// @f4 0x140161f50  shared/formcomponents/TESProduceForm.cpp:57
 namespace ns_TESHarvestEvent_UnregisterSink {
 struct Object;
 struct Owner;
@@ -139,7 +139,7 @@ void TESHarvestEvent_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_TESHarvestEvent_UnregisterSink
 
-// @f4 0x140161f80
+// @f4 0x140161f80  shared/formcomponents/TESProduceForm.cpp:72
 namespace ns_TESProduceForm_ctor {
 struct TESProduceForm
 {
@@ -160,7 +160,7 @@ TESProduceForm* TESProduceForm_ctor(TESProduceForm* apThis)
 }
 }   // namespace ns_TESProduceForm_ctor
 
-// @f4 0x140161fb0
+// @f4 0x140161fb0  shared/formcomponents/TESProduceForm.cpp:80
 namespace ns_TESProduceForm_InitializeDataComponent {
 // Sets a produce-form component's data to its defaults: no produce item, no harvest sound, no chances.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -193,13 +193,13 @@ void TESProduceForm::InitializeDataComponent()
 }
 }   // namespace ns_TESProduceForm_InitializeDataComponent
 
-// @f4 0x140161fd0
+// @f4 0x140161fd0  shared/formcomponents/TESProduceForm.cpp:90
 // Does nothing (an empty override or callback).
 void TESProduceForm_ClearDataComponent()
 {
 }
 
-// @f4 0x140161fe0
+// @f4 0x140161fe0  shared/formcomponents/TESProduceForm.cpp:112
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char TESProduceForm_RTTI_Type_Descriptor[];
@@ -223,7 +223,7 @@ void TESProduceForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     return;
 }
 
-// @f4 0x140162040
+// @f4 0x140162040  shared/formcomponents/TESProduceForm.cpp:173
 namespace ns_TESProduceForm_InitComponent {
 class TESFile;
 
@@ -279,7 +279,7 @@ void TESProduceForm::InitComponent(TESForm* apOwner)
 }
 }   // namespace ns_TESProduceForm_InitComponent
 
-// @f4 0x1401626d0
+// @f4 0x1401626d0  shared/formcomponents/TESProduceForm.cpp:381
 namespace ns_TESProduceForm_UpdateProduce3D {
 class NiRTTI;
 class NiNode;
@@ -421,7 +421,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
 }
 }   // namespace ns_TESProduceForm_UpdateProduce3D
 
-// @f4 0x140162870
+// @f4 0x140162870  shared/formcomponents/TESProduceForm.cpp:318
 
 class ExtraDataList;
 void* TESForm_GetFormComponent_2(ExtraDataList* list, uint32_t type);
@@ -607,7 +607,7 @@ bool TESProduceForm::SetHarvested(TESObjectREFR* ref, bool flag) {
 }
 
 
-// @f4 0x140162970
+// @f4 0x140162970  shared/formcomponents/TESProduceForm.cpp:45
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_TESHarvestEvent_QEventSource {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -676,7 +676,7 @@ EventSourceState* TESHarvestEvent_QEventSource()
 }   // namespace ns_TESHarvestEvent_QEventSource
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140162a10
+// @f4 0x140162a10  shared/formcomponents/TESProduceForm.cpp:62
 namespace ns_TESHarvestEvent_NotifyOfHarvest {
 uint64_t TESHarvestEvent_QEventSource();
 void BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(uint64_t object, uint64_t* values);
@@ -689,7 +689,7 @@ void TESHarvestEvent_NotifyOfHarvest(uint64_t apItem, uint64_t apReference, uint
 }
 }   // namespace ns_TESHarvestEvent_NotifyOfHarvest
 
-// @f4 0x140162a40
+// @f4 0x140162a40  shared/formcomponents/TESProduceForm.cpp:414
 // src: reasoned callback enabling an object with a nonempty virtual query.
 uint32_t EnableQueriedObject(void *, void *object) {
   typedef void *(*Query)(void *);
@@ -701,7 +701,7 @@ uint32_t EnableQueriedObject(void *, void *object) {
   return 0;
 }
 
-// @f4 0x140162a80
+// @f4 0x140162a80  shared/formcomponents/TESProduceForm.cpp:419
 
 int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
 {
@@ -710,7 +710,7 @@ int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
     return 0;
 }
 
-// @f4 0x140162ad0
+// @f4 0x140162ad0  shared/formcomponents/TESProduceForm.cpp:431
 // src: reasoned callback disabling an object with a nonempty virtual query.
 uint32_t DisableQueriedObject(void *, void *object) {
   typedef void *(*Query)(void *);
@@ -722,7 +722,7 @@ uint32_t DisableQueriedObject(void *, void *object) {
   return 0;
 }
 
-// @f4 0x140162b10
+// @f4 0x140162b10  shared/formcomponents/TESProduceForm.cpp:436
 namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl {
 class NiAVObject
 {
@@ -783,7 +783,7 @@ int TESProduceForm_lambda_71105d9a_helper_func_cdecl(NiAVObject* apObj)
 }
 }   // namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl
 
-// @f4 0x140162b70
+// @f4 0x140162b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESProduceForm_lambda_e25c1e7b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -799,7 +799,7 @@ bool TESProduceForm_lambda_e25c1e7b_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESProduceForm_lambda_e25c1e7b_operator_call
 
-// @f4 0x140162bf0
+// @f4 0x140162bf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESProduceForm_lambda_5663f41e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -815,7 +815,7 @@ bool TESProduceForm_lambda_5663f41e_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESProduceForm_lambda_5663f41e_operator_call
 
-// @f4 0x140162c80
+// @f4 0x140162c80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESProduceForm_lambda_e7f54d15_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -835,7 +835,7 @@ bool TESProduceForm_lambda_e7f54d15_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_TESProduceForm_lambda_e7f54d15_operator_call
 
-// @f4 0x140162cd0
+// @f4 0x140162cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESProduceForm_lambda_e7f54d15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -855,7 +855,7 @@ bool TESProduceForm_lambda_e7f54d15_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_TESProduceForm_lambda_e7f54d15_helper_func_cdecl
 
-// @f4 0x140162d50
+// @f4 0x140162d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESProduceForm_lambda_24aa363e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -867,7 +867,7 @@ bool TESProduceForm_lambda_24aa363e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESProduceForm_lambda_24aa363e_operator_call
 
-// @f4 0x140162d70
+// @f4 0x140162d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESProduceForm_lambda_24aa363e_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -880,7 +880,7 @@ bool TESProduceForm_lambda_24aa363e_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESProduceForm_lambda_24aa363e_helper_func_cdecl
 
-// @f4 0x140162e10
+// @f4 0x140162e10  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -896,7 +896,7 @@ int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* ar
     return index;
 }
 
-// @f4 0x140162e60
+// @f4 0x140162e60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESHarvestEvent_ItemHarvested {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -918,7 +918,7 @@ uint32_t Find_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvestE
 }
 }   // namespace ns_Find_BSTEventSink_TESHarvestEvent_ItemHarvested
 
-// @f4 0x140162eb0
+// @f4 0x140162eb0  bscore/bstarrayalg.h:197
 namespace ns_Find_PickRefStateChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -945,7 +945,7 @@ uint32_t Find_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefStat
 }
 }   // namespace ns_Find_PickRefStateChangedEvent_ArrayEqualFunctor
 
-// @f4 0x140162f00
+// @f4 0x140162f00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -967,7 +967,7 @@ uint32_t Find_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateChan
 }
 }   // namespace ns_Find_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140162f70
+// @f4 0x140162f70  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESBoundObject_DEFINED")
 namespace ns_TESForm_InitItemTT_TESBoundObject {
@@ -1006,7 +1006,7 @@ bool TESForm_InitItemTT_TESBoundObject(FormReference<TESBoundObject>& apData, ui
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESBoundObject_DEFINED")
 
-// @f4 0x140162ff0
+// @f4 0x140162ff0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
@@ -1021,7 +1021,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent(void* aArg1
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PickRefStateChangedEvent
 
-// @f4 0x140163020
+// @f4 0x140163020  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
@@ -1036,7 +1036,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent(void* aArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PickRefStateChangedEvent
 
-// @f4 0x140163050
+// @f4 0x140163050  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -1063,7 +1063,7 @@ bool IsInArray_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTEventSinkTESHa
 }
 }   // namespace ns_IsInArray_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor
 
-// @f4 0x1401630b0
+// @f4 0x1401630b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_TESHarvestEvent_ItemHarvested {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -1085,7 +1085,7 @@ bool IsInArray_BSTEventSink_TESHarvestEvent_ItemHarvested(BSTEventSinkTESHarvest
 }
 }   // namespace ns_IsInArray_BSTEventSink_TESHarvestEvent_ItemHarvested
 
-// @f4 0x140163110
+// @f4 0x140163110  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PickRefStateChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -1112,7 +1112,7 @@ bool IsInArray_PickRefStateChangedEvent_ArrayEqualFunctor(BSTEventSinkPickRefSta
 }
 }   // namespace ns_IsInArray_PickRefStateChangedEvent_ArrayEqualFunctor
 
-// @f4 0x140163170
+// @f4 0x140163170  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -1134,7 +1134,7 @@ bool IsInArray_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateCha
 }
 }   // namespace ns_IsInArray_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x1401631d0
+// @f4 0x1401631d0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PickRefStateChangedEvent {
 struct Pool;
 struct Item;
@@ -1160,7 +1160,7 @@ void BSTGlobalEvent_Notify_PickRefStateChangedEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PickRefStateChangedEvent
 
-// @f4 0x140163220
+// @f4 0x140163220  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1649b116 {
 class NiNode;
 
@@ -1291,7 +1291,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1649b116
 
-// @f4 0x1401632f0
+// @f4 0x1401632f0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a {
 struct NiAVObject;
 
@@ -1380,7 +1380,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a
 
-// @f4 0x1401633c0
+// @f4 0x1401633c0  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter {
 class NiNode;
 class BSShaderProperty;
@@ -1491,7 +1491,7 @@ namespace
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<FloraAlphaTestSetter>(NiAVObject*, FloraAlphaTestSetter&);
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter
 
-// @f4 0x1401634c0
+// @f4 0x1401634c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_TESHarvestEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1505,7 +1505,7 @@ Obj* BSTArray_ctor_TESHarvestEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_TESHarvestEvent
 
-// @f4 0x1401634e0
+// @f4 0x1401634e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_PickRefStateChangedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1519,7 +1519,7 @@ Obj* BSTArray_ctor_BSTEventSink_PickRefStateChangedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140163540
+// @f4 0x140163540  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1579,7 +1579,7 @@ EventSourceState* BSTEventSource_TESHarvestEvent_ItemHarvested_ctor(EventSourceS
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1401635b0
+// @f4 0x1401635b0  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_PickRefStateChangedEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1639,7 +1639,7 @@ EventSourceState* BSTEventSource_PickRefStateChangedEvent_ctor(EventSourceState*
 }   // namespace ns_BSTEventSource_PickRefStateChangedEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x1401637d0
+// @f4 0x1401637d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_TESHarvestEvent {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1664,7 +1664,7 @@ void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::BSTArray_dtor_TESHarvest
 }
 }   // namespace ns_BSTArray_dtor_TESHarvestEvent
 
-// @f4 0x140163810
+// @f4 0x140163810  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1825,7 +1825,7 @@ void LocalEventSource::BSTGlobalEvent_EventSource_PickRefStateChangedEvent_dtor(
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_dtor
 
-// @f4 0x140163b10
+// @f4 0x140163b10  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESBoundObject_operator_call {
 // src: RTTI
 class TESBoundObject : public TESForm {
@@ -1895,7 +1895,7 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }
 }   // namespace ns_TESProduceForm_scalar_deleting_dtor
 
-// @f4 0x140163c50
+// @f4 0x140163c50  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1916,7 +1916,7 @@ uint32_t BSTArray_Add_TESHarvestEvent(PointerArray* array, void* const& item) {
     return index;
 }
 
-// @f4 0x140163cb0
+// @f4 0x140163cb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -1937,7 +1937,7 @@ uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_BSTEventSink_Pic
 }
 }   // namespace ns_BSTArray_BSTEventSink_PickRefStateChangedEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140163d10
+// @f4 0x140163d10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESHarvestEvent {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -1955,7 +1955,7 @@ uint32_t BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESHarvestEvent
 
-// @f4 0x140163d50
+// @f4 0x140163d50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -1973,7 +1973,7 @@ uint32_t BSTEventSinkPickRefStateChangedEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140163dc0
+// @f4 0x140163dc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESHarvestEvent {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -1994,7 +1994,7 @@ void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESHarvestEvent
 
-// @f4 0x140163df0
+// @f4 0x140163df0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -2015,7 +2015,7 @@ void BSTEventSinkPickRefStateChangedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140163e50
+// @f4 0x140163e50  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_TESHarvestEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_TESHarvestEvent()
@@ -2023,13 +2023,13 @@ void BSTArray_DestructItems_TESHarvestEvent()
 }
 }   // namespace ns_BSTArray_DestructItems_TESHarvestEvent
 
-// @f4 0x140163e60
+// @f4 0x140163e60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PickRefStateChangedEvent()
 {
 }
 
-// @f4 0x140163e70
+// @f4 0x140163e70  bscore/BSTOptional.h:368
 struct UnkObject {
     uint8_t unk00;
     uint8_t unk01;
@@ -2039,7 +2039,7 @@ void BSTOptional_bool_DestructValue(UnkObject* self) {
     self->unk01 = 0;
 }
 
-// @f4 0x140163f60
+// @f4 0x140163f60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PickRefStateChangedEvent {
 // BSTGlobalEvent::EventSource<PickRefStateChangedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePickRefStateChangedEvent {
@@ -2065,7 +2065,7 @@ void BSTGlobalEvent_EventSourcePickRefStateChangedEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PickRefStateChangedEvent
 
-// @f4 0x140163f90
+// @f4 0x140163f90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PickRefStateChangedEvent {
 // BSTGlobalEvent::EventSource<PickRefStateChangedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePickRefStateChangedEvent {
@@ -2091,7 +2091,7 @@ void BSTGlobalEvent_EventSourcePickRefStateChangedEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PickRefStateChangedEvent
 
-// @f4 0x140163fc0
+// @f4 0x140163fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESHarvestEvent {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -2107,7 +2107,7 @@ void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::MoveItems(uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_TESHarvestEvent
 
-// @f4 0x140163ff0
+// @f4 0x140163ff0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -2123,7 +2123,7 @@ void BSTEventSinkPickRefStateChangedEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140164020
+// @f4 0x140164020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2265,7 +2265,7 @@ void Unknown::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownE
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_Notify
 
-// @f4 0x140164320
+// @f4 0x140164320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PickRefStateChangedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2407,7 +2407,7 @@ void Unknown::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_PickRefStateChangedEvent_Notify
 
-// @f4 0x140164640
+// @f4 0x140164640  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2457,7 +2457,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PickRefStateChangedEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent
 
-// @f4 0x140164710
+// @f4 0x140164710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2537,7 +2537,7 @@ void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink
 
-// @f4 0x1401648c0
+// @f4 0x1401648c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESHarvestEvent {
 struct BSTEventSinkTESHarvestEvent_ItemHarvested;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
 
@@ -2556,7 +2556,7 @@ void BSTEventSinkTESHarvestEvent_ItemHarvestedPtrArray::BSTArray_RemoveFast_TESH
 }
 }   // namespace ns_BSTArray_RemoveFast_TESHarvestEvent
 
-// @f4 0x140164920
+// @f4 0x140164920  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent {
 struct BSTEventSinkPickRefStateChangedEvent;  // BSTEventSink<PickRefStateChangedEvent>
 
@@ -2575,7 +2575,7 @@ void BSTEventSinkPickRefStateChangedEventPtrArray::BSTArray_RemoveFast_BSTEventS
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PickRefStateChangedEvent
 
-// @f4 0x140164990
+// @f4 0x140164990  gamebryo/corelibs/nimain/NiSwitchNode.inl:25
 namespace ns_NiSwitchNode_SetIndex {
 extern "C" void NiAVObject_SetScenegraphChange(void* self);
 
@@ -2600,7 +2600,7 @@ extern "C" void NiSwitchNode_SetIndex(NiAVObject* self, int32_t aIndex)
 }
 }   // namespace ns_NiSwitchNode_SetIndex
 
-// @f4 0x1401649f0
+// @f4 0x1401649f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -2705,7 +2705,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink
 
-// @f4 0x1429aca30
+// @f4 0x1429aca30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESProduceForm {
 extern float DEG_1_TESProduceForm;
 extern float DEG_15_TESProduceForm;
@@ -2717,7 +2717,7 @@ void init_DEG_15_TESProduceForm()
 }
 }   // namespace ns_init_DEG_15_TESProduceForm
 
-// @f4 0x1429aca50
+// @f4 0x1429aca50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESProduceForm {
 extern float DEG_TO_RAD_TESProduceForm;
 extern float DEG_1_TESProduceForm;
@@ -2728,7 +2728,7 @@ void init_DEG_1_TESProduceForm()
 }
 }   // namespace ns_init_DEG_1_TESProduceForm
 
-// @f4 0x1429aca70
+// @f4 0x1429aca70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESProduceForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2737,7 +2737,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESProduceForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESProduceForm, 0);
 }
 
-// @f4 0x1429aca80
+// @f4 0x1429aca80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESProduceForm {
 extern float fHk2BSScaleSC_TESProduceForm;
 extern float fBS2HkScaleSC_TESProduceForm;
@@ -2749,7 +2749,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESProduceForm()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESProduceForm
 
-// @f4 0x1429acaa0
+// @f4 0x1429acaa0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESProduceForm {
 extern float DEG_15_TESProduceForm;
 extern float fMaxAngleToConsiderForwardC_TESProduceForm;
@@ -2760,7 +2760,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESProduceForm()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESProduceForm
 
-// @f4 0x1429acac0
+// @f4 0x1429acac0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESProduceForm {
 extern float DEG_1_TESProduceForm;
 extern float fSmallAngleS_TESProduceForm;
@@ -2771,7 +2771,7 @@ void init_Movement_Constants_fSmallAngleS_TESProduceForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESProduceForm
 
-// @f4 0x1429acae0
+// @f4 0x1429acae0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESProduceForm {
 extern float DEG_1_TESProduceForm;
 extern float fSmallAngleSpeedS_TESProduceForm;
@@ -2782,7 +2782,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESProduceForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESProduceForm
 
-// @f4 0x1429acb00
+// @f4 0x1429acb00  shared/formcomponents/TESProduceForm.cpp:38
 namespace ns_init_iFloraEmptyAlpha {
 class GameSettingCollectionForRegistration {
 public:
@@ -2808,7 +2808,7 @@ int RegisterIFloraEmptyAlpha() {
 }
 }   // namespace ns_init_iFloraEmptyAlpha
 
-// @f4 0x1429acb60
+// @f4 0x1429acb60  shared/formcomponents/TESProduceForm.cpp:39
 namespace ns_init_iFloraFullAlpha {
 class GameSettingCollectionForRegistration {
 public:
@@ -2834,7 +2834,7 @@ int RegisterIFloraFullAlpha() {
 }
 }   // namespace ns_init_iFloraFullAlpha
 
-// @f4 0x1429acbc0
+// @f4 0x1429acbc0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESProduceForm {
 extern "C" float fBS2HkScaleSC_TESProduceForm;
 extern "C" float vBS2HkScaleSC_TESProduceForm;
@@ -2851,7 +2851,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESProduceForm()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESProduceForm
 
-// @f4 0x1429acbf0
+// @f4 0x1429acbf0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESProduceForm {
 extern "C" float fHk2BSScaleSC_TESProduceForm;
 extern "C" float vHk2BSScaleSC_TESProduceForm;

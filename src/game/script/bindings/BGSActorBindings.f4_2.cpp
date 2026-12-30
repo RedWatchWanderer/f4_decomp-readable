@@ -8,7 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x14138a330
+// @f4 0x14138a330  game/script/bindings/BGSActorBindings.cpp:1976
 class BSExtraData;
 class ExtraDataList;
 class TESFaction;

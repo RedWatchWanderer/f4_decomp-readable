@@ -8,7 +8,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkbPhysicsInterface.h"
 
-// @f4 0x141ed2c10
+// @f4 0x141ed2c10  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:48
 namespace ns_hkbEvaluateHandleModifier_dtor {
 
 
@@ -61,7 +61,7 @@ hkbEvaluateHandleModifier::~hkbEvaluateHandleModifier()
 }
 }   // namespace ns_hkbEvaluateHandleModifier_dtor
 
-// @f4 0x141ed2e80
+// @f4 0x141ed2e80  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:74
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkbEvaluateHandleModifier_modify {

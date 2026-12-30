@@ -5,7 +5,7 @@
 #include <math.h>
 #include "types/BSNavmeshMath.h"
 
-// @f4 0x1424c5a50
+// @f4 0x1424c5a50  bspathfinding/BSNavmeshMath.cpp:83
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 

@@ -9,7 +9,7 @@
 #include "types/hkbNodeInfo.h"
 #include "types/hkbStateListener.h"
 
-// @f4 0x1418b1300
+// @f4 0x1418b1300  bsanimation/BSiStateTaggingUtils.cpp:35
 class hkbEventPropertyArray;
 class hkbGeneratorSyncInfo;
 

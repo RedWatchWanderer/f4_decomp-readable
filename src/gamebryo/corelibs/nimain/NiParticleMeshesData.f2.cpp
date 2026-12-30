@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141bd3f30
+// @f4 0x141bd3f30  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:70
 struct Point {float x,y,z;Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;}};
 struct Matrix{float elements[12];};
 struct Rotation{float w,x,y,z;void NiQuaternion_ToRotation(Matrix&);};
@@ -12,7 +12,7 @@ struct Node{unsigned long long unk000; unsigned long long unk008; unsigned long 
 struct NiParticleMeshesData{unsigned long long unk000; unsigned long long unk008;unsigned unk10;unsigned short active,unk16;unsigned long long unk018; unsigned long long unk020; unsigned long long unk028;Rotation* rotations;Point* positions;unsigned long long unk40;float* sizes;float* radii;unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088;Node* node;void NiParticleMeshesData_UpdateParticles();};
 void NiParticleMeshesData::NiParticleMeshesData_UpdateParticles(){for(unsigned i=0;i<active;++i){Mesh* mesh=node->children[i];if(mesh){mesh->position=positions[i];if(rotations)rotations[i].NiQuaternion_ToRotation(mesh->rotation);mesh->scale=fabsf(sizes[i]*radii[i]);}}}
 
-// @f4 0x142af0000
+// @f4 0x142af0000  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData;
@@ -28,7 +28,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData()
     ISQRT_ADDITIVE_CONSTANT_NiParticleMeshesData = result;
 }
 
-// @f4 0x142af0020
+// @f4 0x142af0020  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

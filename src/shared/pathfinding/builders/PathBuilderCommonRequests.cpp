@@ -13,7 +13,7 @@
 #include "types/PathingRequestStopMoving.h"
 #include "types/PathingRequestRotate.h"
 
-// @f4 0x140799960
+// @f4 0x140799960  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:34
 namespace ns_BuildZeroLengthPath {
 // A point (three floats) passed by value.
 struct P9960Point {
@@ -76,7 +76,7 @@ bool BuildZeroLengthPath(P9960Capture* aspRequest, BSPathingSolution** aspRetSol
 }
 }   // namespace ns_BuildZeroLengthPath
 
-// @f4 0x140799ab0
+// @f4 0x140799ab0  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest {
 extern const unsigned char AutoRegisterPathBuilderFactory_vftable_PathingRequest[];
 
@@ -134,7 +134,7 @@ AutoRegisterPathBuilderFactory::AutoRegisterPathBuilderFactory(unsigned int aIde
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest
 
-// @f4 0x140799b70
+// @f4 0x140799b70  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate {
 // The builder table the factory registers into; only the fields the factory
 // touches are modelled.  src: reasoned name
@@ -182,7 +182,7 @@ PathingFactory* AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate(Pathing
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestRotate
 
-// @f4 0x140799c30
+// @f4 0x140799c30  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestStopMoving {
 // src: PC_PDB_2019 0x140799c30
 
@@ -334,7 +334,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMovi
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving
 
-// @f4 0x140799eb0
+// @f4 0x140799eb0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest {
 extern unsigned MemoryManager_Instance_uiinitFence;  // src: PC_PDB_2019, uiinitFence
 
@@ -473,7 +473,7 @@ bool AutoRegisterPathBuilderFactory<PathingRequest, PathBuilderPathingRequest>::
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest
 
-// @f4 0x14079a1e0
+// @f4 0x14079a1e0  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:26
 // A navigation request object: vtable at +0, intrusive count at +8.
 struct NavTarget {
     virtual ~NavTarget() {}
@@ -525,7 +525,7 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
     return ok;
 }
 
-// @f4 0x14079a250
+// @f4 0x14079a250  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:67
 namespace ns_PathBuilderRotatePath_BuildPath {
 struct Object;
 struct BSPathingRequest;
@@ -566,7 +566,7 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* aspRetSo
 }
 }   // namespace ns_PathBuilderRotatePath_BuildPath
 
-// @f4 0x14079a2b0
+// @f4 0x14079a2b0  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:57
 namespace ns_PathBuilderStopMovingPath_BuildPath {
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
@@ -595,7 +595,7 @@ extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath
 }
 }   // namespace ns_PathBuilderStopMovingPath_BuildPath
 
-// @f4 0x142a66710
+// @f4 0x142a66710  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderCommonRequests {
 extern float DEG_1_PathBuilderCommonRequests;
 extern float DEG_15_PathBuilderCommonRequests;
@@ -607,7 +607,7 @@ void init_DEG_15_PathBuilderCommonRequests()
 }
 }   // namespace ns_init_DEG_15_PathBuilderCommonRequests
 
-// @f4 0x142a66730
+// @f4 0x142a66730  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathBuilderCommonRequests {
 extern float DEG_TO_RAD_PathBuilderCommonRequests;
 extern float DEG_1_PathBuilderCommonRequests;
@@ -618,7 +618,7 @@ void init_DEG_1_PathBuilderCommonRequests()
 }
 }   // namespace ns_init_DEG_1_PathBuilderCommonRequests
 
-// @f4 0x142a66750
+// @f4 0x142a66750  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:73
 // Static registration of the pathing request builder factory: it asks for the
 // class id of PathingRequest, builds the registrar object, and hands the
 // registrar's teardown to the runtime's exit table.
@@ -638,7 +638,7 @@ int RegisterPathingRequestBuilderFactory()
     return atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
 }
 
-// @f4 0x142a66780
+// @f4 0x142a66780  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:75
 namespace ns_init_autoRegisterPathBuilderRotatePath {
 extern char autoRegisterPathBuilderRotatePath;
 int PathingRequestRotate_GetClassType();
@@ -653,7 +653,7 @@ void init_autoRegisterPathBuilderRotatePath()
 }
 }   // namespace ns_init_autoRegisterPathBuilderRotatePath
 
-// @f4 0x142a667b0
+// @f4 0x142a667b0  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:74
 namespace ns_init_autoRegisterPathBuilderStopMovingPath {
 extern char autoRegisterPathBuilderStopMovingPath;
 int PathingRequestStopMoving_GetClassType();
@@ -668,7 +668,7 @@ void init_autoRegisterPathBuilderStopMovingPath()
 }
 }   // namespace ns_init_autoRegisterPathBuilderStopMovingPath
 
-// @f4 0x142a667e0
+// @f4 0x142a667e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderCommonRequests {
 extern float DEG_15_PathBuilderCommonRequests;
 extern float fMaxAngleToConsiderForwardC_PathBuilderCommonRequests;
@@ -679,7 +679,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderCommonReques
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderCommonRequests
 
-// @f4 0x142a66800
+// @f4 0x142a66800  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PathBuilderCommonRequests;
 extern float fSmallAngleS_PathBuilderCommonRequests;
 
@@ -688,7 +688,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderCommonRequests()
     fSmallAngleS_PathBuilderCommonRequests = DEG_1_PathBuilderCommonRequests;
 }
 
-// @f4 0x142a66820
+// @f4 0x142a66820  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderCommonRequests {
 extern float DEG_1_PathBuilderCommonRequests;
 extern float fSmallAngleSpeedS_PathBuilderCommonRequests;

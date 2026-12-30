@@ -5,7 +5,7 @@
 #include "TESForm.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x140390df0
+// @f4 0x140390df0  shared/tesforms/world/BGSWorldLocation.cpp:128
 namespace ns_BGSWorldLocation_GetDistance {
 // The distance returned for mismatched parents.  src: reasoned name
 extern "C" float real_7f7fffff;
@@ -33,7 +33,7 @@ float BGSWorldLocation::GetDistance(BGSWorldLocation* arWorldLocation)
 }
 }   // namespace ns_BGSWorldLocation_GetDistance
 
-// @f4 0x140390ea0
+// @f4 0x140390ea0  shared/tesforms/world/BGSWorldLocation.cpp:159
 namespace ns_BGSWorldLocation_GetModifiedDistance {
 
 extern const float real_7f7fffff;

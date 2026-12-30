@@ -13,7 +13,7 @@
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
 
-// @f4 0x141ccb550
+// @f4 0x141ccb550  bsmain/BSBehaviorGraphExtraData.cpp:39
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
 class BSBehaviorGraphExtraData;
 
@@ -23,13 +23,13 @@ BSBehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateClone(BSBehaviorGraphEx
 }
 }   // namespace ns_BSBehaviorGraphExtraData_CreateClone
 
-// @f4 0x141ccb560
+// @f4 0x141ccb560  bsmain/BSBehaviorGraphExtraData.cpp:47
 // Does nothing (an empty override or callback).
 void BSBehaviorGraphExtraData_CopyMembers()
 {
 }
 
-// @f4 0x141ccb570
+// @f4 0x141ccb570  bsmain/BSBehaviorGraphExtraData.cpp:57
 extern "C" void NiExtraData_LoadBinary(void* self);
 extern "C" void NiStream_LoadFixedString(void* self, void* out);
 
@@ -54,7 +54,7 @@ extern "C" void BSBehaviorGraphExtraData_LoadBinary(Cls* self, Cls_arg* arg)
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
 
-// @f4 0x141ccb5c0
+// @f4 0x141ccb5c0  bsmain/BSBehaviorGraphExtraData.cpp:68
 void NiExtraData_LinkObject();
 
 void BSBehaviorGraphExtraData_LinkObject(void)
@@ -63,7 +63,7 @@ void BSBehaviorGraphExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141ccb5d0
+// @f4 0x141ccb5d0  bsmain/BSBehaviorGraphExtraData.cpp:78
 namespace ns_BSBehaviorGraphExtraData_RegisterStreamables {
 // The engine's object stream; only the slot used here is named.
 class NiStream
@@ -93,7 +93,7 @@ bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& arStr
 }
 }   // namespace ns_BSBehaviorGraphExtraData_RegisterStreamables
 
-// @f4 0x141ccb620
+// @f4 0x141ccb620  bsmain/BSBehaviorGraphExtraData.cpp:90
 namespace ns_BSBehaviorGraphExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Write in slot 6, absolute position at 0x08)
 class NiBinaryStream
@@ -147,7 +147,7 @@ void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSBehaviorGraphExtraData_SaveBinary
 
-// @f4 0x141ccb670
+// @f4 0x141ccb670  bsmain/BSBehaviorGraphExtraData.cpp:101
 namespace ns_BSBehaviorGraphExtraData_IsEqual {
 // src: PC_PDB_2019 0x141ccb670
 
@@ -165,7 +165,7 @@ bool BSBehaviorGraphExtraData::IsEqual(NiObject* apObject)
 }
 }   // namespace ns_BSBehaviorGraphExtraData_IsEqual
 
-// @f4 0x141ccb680
+// @f4 0x141ccb680  bsmain/BSBehaviorGraphExtraData.cpp:111
 namespace ns_BSBehaviorGraphExtraData_CreateObject {
 struct BehaviorGraph;
 
@@ -221,7 +221,7 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 }
 }   // namespace ns_BSBehaviorGraphExtraData_CreateObject
 
-// @f4 0x141ccb730
+// @f4 0x141ccb730  bsmain/BSBehaviorGraphExtraData.cpp:31
 namespace ns_BSBehaviorGraphExtraData_dtor {
 class BSFixedString
 {
@@ -254,7 +254,7 @@ BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() throw()
 }
 }   // namespace ns_BSBehaviorGraphExtraData_dtor
 
-// @f4 0x141ccb780
+// @f4 0x141ccb780  bsmain/BSBehaviorGraphExtraData.cpp:119
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBehaviorGraphExtraData_CreateObject();
 
@@ -264,7 +264,7 @@ void CreateNS_BSBehaviorGraphExtraData_Create(void)
     return;
 }
 
-// @f4 0x141ccb790
+// @f4 0x141ccb790  bsmain/BSBehaviorGraphExtraData.h:62
 namespace ns_BSBehaviorGraphExtraData_ctor {
 
 struct BSBehaviorGraphExtraData
@@ -314,7 +314,7 @@ void* BSBehaviorGraphExtraData_scalar_deleting_dtor(void** self, uint32_t flags)
     return self;
 }
 
-// @f4 0x141ccb830
+// @f4 0x141ccb830  bsmain/BSBehaviorGraphExtraData.h:39
 namespace ns_BSBehaviorGraphExtraData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSBehaviorGraphExtraData_ms_RTTI;
@@ -331,7 +331,7 @@ const NiRTTI* BSBehaviorGraphExtraData::GetRTTI() const
 }
 }   // namespace ns_BSBehaviorGraphExtraData_GetRTTI
 
-// @f4 0x141ccb840
+// @f4 0x141ccb840  bsmain/BSBehaviorGraphExtraData.h:58
 class BSBehaviorGraphExtraData;
 
 bool BSBehaviorGraphExtraData_KeepForExport(const BSBehaviorGraphExtraData*)
@@ -339,7 +339,7 @@ bool BSBehaviorGraphExtraData_KeepForExport(const BSBehaviorGraphExtraData*)
     return true;
 }
 
-// @f4 0x142af4c10
+// @f4 0x142af4c10  bsmain/BSBehaviorGraphExtraData.cpp:27
 namespace ns_init_BSBehaviorGraphExtraData_TagS {
 class BSFixedString;
 
@@ -356,7 +356,7 @@ void InitializeBGEDFixedString()
 }
 }   // namespace ns_init_BSBehaviorGraphExtraData_TagS
 
-// @f4 0x142af4c40
+// @f4 0x142af4c40  bsmain/BSBehaviorGraphExtraData.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBehaviorGraphExtraData_ms_RTTI;

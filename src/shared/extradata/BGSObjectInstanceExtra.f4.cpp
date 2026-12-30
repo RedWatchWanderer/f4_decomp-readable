@@ -26,7 +26,7 @@
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x14003bae0
+// @f4 0x14003bae0  shared/extradata/BGSObjectInstanceExtra.cpp:299
 namespace ns_BGSObjectInstanceExtra_Attach3D {
 class NiNode;
 class NiAVObject {
@@ -143,7 +143,7 @@ unsigned BGSObjectInstanceExtra::Attach3D(QueueData &arData) const {
 }
 }   // namespace ns_BGSObjectInstanceExtra_Attach3D
 
-// @f4 0x14003bf70
+// @f4 0x14003bf70  shared/extradata/BGSObjectInstanceExtra.cpp:625
 namespace ns_BGSObjectInstanceExtra_AddMod {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -311,7 +311,7 @@ void BGSObjectInstanceExtra::AddMod(const Mod &arNewMod,
 }
 }   // namespace ns_BGSObjectInstanceExtra_AddMod
 
-// @f4 0x14003c3f0
+// @f4 0x14003c3f0  shared/extradata/BGSObjectInstanceExtra.cpp:532
 namespace ns_BGSObjectInstanceExtra_RemoveMod {
 // src: PC_PDB_2019 0x14003c3f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -460,7 +460,7 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
 }
 }   // namespace ns_BGSObjectInstanceExtra_RemoveMod
 
-// @f4 0x14003c640
+// @f4 0x14003c640  shared/extradata/BGSObjectInstanceExtra.cpp:721
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSObjectInstanceExtra_RemoveInvalidMods {
@@ -656,7 +656,7 @@ unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArra
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14003ca50
+// @f4 0x14003ca50  shared/extradata/BGSObjectInstanceExtra.cpp:477
 namespace ns_BGSObjectInstanceExtra_AttachModToReference {
 class TESBoundObject;
 class BGSAttachParentArray;
@@ -891,7 +891,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
 }
 }   // namespace ns_BGSObjectInstanceExtra_AttachModToReference
 
-// @f4 0x14003ff50
+// @f4 0x14003ff50  shared/extradata/BGSObjectInstanceExtra.cpp:1147
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ModDamageData_DataForMod_BSScrapArray_ModDamageData {
@@ -984,7 +984,7 @@ ModDamageData& ModDamageData::DataForMod<BSScrapArray<ModDamageData>>(BSScrapArr
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400436a0
+// @f4 0x1400436a0  shared/extradata/ExtraDataList.h:862
 namespace ns_ExtraDataList_GetExtraData {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -1014,7 +1014,7 @@ BSExtraData* ExtraDataList::GetByType(uint8_t acType)
 }
 }   // namespace ns_ExtraDataList_GetExtraData
 
-// @f4 0x140043ea0
+// @f4 0x140043ea0  shared/extradata/ExtraDataList.h:859
 #pragma push_macro("ENGINE_LOCKS_H")
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
 // Our own code, written to the layouts and names in the 2019 PC development build's symbols.

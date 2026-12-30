@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417bf1a0
+// @f4 0x1417bf1a0  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:112
 namespace ns_hknpMotionProperties_setSolverStabilization {
 // src: PC_PDB_2019 0x1417bf1a0 (hknpMotionProperties::setSolverStabilization,
 // Havok/Physics/Physics/Dynamics/Motion/hknpMotionProperties.cpp)
@@ -81,7 +81,7 @@ void hknpMotionProperties::setSolverStabilization(SolverStabilizationType type, 
 }
 }   // namespace ns_hknpMotionProperties_setSolverStabilization
 
-// @f4 0x1417bf270
+// @f4 0x1417bf270  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:152
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setDeactivationParameters@hknpMotionProperties@@QEAAXMMW4DeactivationStrategy@1@@Z

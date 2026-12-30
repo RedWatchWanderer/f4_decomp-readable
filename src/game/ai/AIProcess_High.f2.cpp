@@ -39,7 +39,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
 
-// @f4 0x140e3bf70
+// @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
 {
     uint8_t unknown000[0x378];
@@ -70,7 +70,7 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
     }
 }
 
-// @f4 0x140e44810
+// @f4 0x140e44810  game/ai/AIProcess_High.cpp:8293
 namespace ns_AIProcess_RespondToSmallBump {
 extern float AITimer_fTimer;
 extern float real_ff7fffff;
@@ -121,7 +121,7 @@ void AIProcess::RespondToSmallBump(Actor* apActor, Actor* apBumper)
 }
 }   // namespace ns_AIProcess_RespondToSmallBump
 
-// @f4 0x140e44b80
+// @f4 0x140e44b80  game/ai/AIProcess_High.cpp:8442
 namespace ns_AIProcess_FadeOut {
 class TESObjectREFR;
 // The object that owns the actor.  src: reasoned name
@@ -161,7 +161,7 @@ void AIProcess::FadeOut(Actor* unused, TESObjectREFR* apRef, bool abTeleport)
 }
 }   // namespace ns_AIProcess_FadeOut
 
-// @f4 0x140e44bf0
+// @f4 0x140e44bf0  game/ai/AIProcess_High.cpp:8475
 namespace ns_AIProcess_FadeAndDisable {
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
@@ -196,7 +196,7 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
 }
 }   // namespace ns_AIProcess_FadeAndDisable
 
-// @f4 0x140e44c50
+// @f4 0x140e44c50  game/ai/AIProcess_High.cpp:8459
 namespace ns_AIProcess_FadeAndDelete {
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
@@ -231,7 +231,7 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
 }
 }   // namespace ns_AIProcess_FadeAndDelete
 
-// @f4 0x140e44cd0
+// @f4 0x140e44cd0  game/ai/AIProcess_High.cpp:8492
 namespace ns_AIProcess_FadeUpdate {
 class TESBoundObject;
 class Actor;
@@ -428,7 +428,7 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
 }
 }   // namespace ns_AIProcess_FadeUpdate
 
-// @f4 0x140e47140
+// @f4 0x140e47140  game/ai/AIProcess_High.cpp:9925
 namespace ns_AIProcess_SetRegenDelay {
 class ActorValueInfo;
 
@@ -637,7 +637,7 @@ void AIProcess::SetRegenDelay(const ActorValueInfo& arInfo, float afValue)
 }
 }   // namespace ns_AIProcess_SetRegenDelay
 
-// @f4 0x140e47570
+// @f4 0x140e47570  game/ai/AIProcess_High.cpp:10109
 extern const float real_40490fdb;
 
 struct MotionStep {
@@ -752,7 +752,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
   return success;
 }
 
-// @f4 0x140e5ebc0
+// @f4 0x140e5ebc0  game/ai/AIProcess_High.cpp:15485
 namespace ns_AIProcess_ProcessCreateFollow_High {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -940,7 +940,7 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
 }
 }   // namespace ns_AIProcess_ProcessCreateFollow_High
 
-// @f4 0x140e62470
+// @f4 0x140e62470  game/ai/AIProcess_High.cpp:531
 extern "C" float BSRandom_Float0To1();
 extern "C" void NiPoint3_Unitize(void* self);
 
@@ -977,7 +977,7 @@ extern "C" Vec3* ComputeRandomPoint(Vec3* self, const Vec3* other, float a, floa
     return self;
 }
 
-// @f4 0x140e626f0
+// @f4 0x140e626f0  game/ai/AIProcess_High.cpp:609
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float TESRace_GetChatterMinValue(void* self);
 extern "C" float TESRace_GetChatterMaxValue(void* self);
@@ -1026,7 +1026,7 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
     BSRandom_Float(xmm7, xmm6);
 }
 
-// @f4 0x140e64460
+// @f4 0x140e64460  game/ai/AIProcess_High.cpp:9215
 namespace ns_CheckShouldHelp {
 // src: PC_PDB_2019 0x140e64460 (`anonymous namespace'::CheckShouldHelp, Game/AI/AIProcess_High.cpp)
 
@@ -1362,7 +1362,7 @@ namespace
 }
 }   // namespace ns_CheckShouldHelp
 
-// @f4 0x140e646c0
+// @f4 0x140e646c0  game/ai/AIProcess_High.cpp:9247
 namespace ns_CheckShouldAvoid {
 class ActorValueInfo;
 
@@ -1562,7 +1562,7 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
 }
 }   // namespace ns_CheckShouldAvoid
 
-// @f4 0x140e64e70
+// @f4 0x140e64e70  game/ai/AIProcess_High.cpp:9605
 namespace BSContainer
 {
     enum ForEachResult
@@ -1772,7 +1772,7 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
     return BSContainer::Continue;
 }
 
-// @f4 0x140e65170
+// @f4 0x140e65170  game/ai/AIProcess_High.cpp:13020
 // A projectile in flight; layout stand-in exposing only the shooter handle at +0x1A8.
 class Projectile : public TESObjectREFR
 {
@@ -1854,7 +1854,7 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
     return !*pbDetected;
 }
 
-// @f4 0x140e668d0
+// @f4 0x140e668d0  bscore/bstarrayalg.h:197
 namespace ns_Find_AnimationStateAdjustment {
 namespace AnimationSpeedInformationTypes {
     struct AnimationStateAdjustment {
@@ -1892,7 +1892,7 @@ unsigned Find<Adjustment, Equal, BSTArrayHeapAllocator, Adjustment>(
 }
 }   // namespace ns_Find_AnimationStateAdjustment
 
-// @f4 0x140e681e0
+// @f4 0x140e681e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_AnimationSpeedInformationTypes {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString

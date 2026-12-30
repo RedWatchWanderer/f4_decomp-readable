@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de9f80
+// @f4 0x141de9f80  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:75
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdShape_ctor(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkcdShape(void* apThis)
 		hkcdShape_ctor(apThis);
 }
 
-// @f4 0x141de9fa0
+// @f4 0x141de9fa0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:81
 namespace ns_cleanupLoadedObjecthkcdShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkcdShape(hkcdShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdShape
 
-// @f4 0x141de9fb0
+// @f4 0x141de9fb0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:85
 namespace ns_getVtablehkcdShape {
 // src: PC_PDB_2019 0x141de9fb0
 
@@ -62,22 +62,22 @@ void* getVtablehkcdShape()
 }
 }   // namespace ns_getVtablehkcdShape
 
-// @f4 0x141de9fd0
+// @f4 0x141de9fd0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:155
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeDispatchType() {
 }
 
-// @f4 0x141de9fe0
+// @f4 0x141de9fe0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:211
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeInfoCodecType() {
 }
 
-// @f4 0x141de9ff0
+// @f4 0x141de9ff0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:303
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdShapeType() {
 }
 
-// @f4 0x141dea000
+// @f4 0x141dea000  Havok/geometry/collide/shapes/hkcdShape.h:113
 namespace ns_hkcdShape_operator_new {
 class hkcdShape {
 public:
@@ -90,7 +90,7 @@ void * hkcdShape::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_hkcdShape_operator_new
 
-// @f4 0x142b01c90
+// @f4 0x142b01c90  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:65
 extern unsigned char hkcdShapeClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdShapeClass[];
@@ -102,7 +102,7 @@ void init_hkcdShapeClass()
     hkClass_ctor(hkcdShapeClass, "hkcdShape", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkcdShapeClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01d00
+// @f4 0x142b01d00  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:46
 extern uint64_t hkcdShapeDispatchTypeShapeDispatchTypeEnumEnum;
 extern uint64_t hkcdShapeClass_Members_1_m_enum;
 extern uint64_t hkcdShapeInfoCodecTypeShapeInfoCodecTypeEnumEnum;
@@ -114,7 +114,7 @@ void init_hkcdShapeClass_Members() {
     hkcdShapeClass_Members_3_m_enum = hkcdShapeInfoCodecTypeShapeInfoCodecTypeEnumEnum;
 }
 
-// @f4 0x142b01d20
+// @f4 0x142b01d20  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:145
 extern char hkcdShapeDispatchTypeEnums[];
 extern char hkcdShapeDispatchTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -125,7 +125,7 @@ void init_hkcdShapeDispatchTypeClass()
     hkClass_ctor(hkcdShapeDispatchTypeClass, "hkcdShapeDispatchType", 0, 1, 0, 0, hkcdShapeDispatchTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01d80
+// @f4 0x142b01d80  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:201
 extern char hkcdShapeInfoCodecTypeEnums[];
 extern char hkcdShapeInfoCodecTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -136,7 +136,7 @@ void init_hkcdShapeInfoCodecTypeClass()
     hkClass_ctor(hkcdShapeInfoCodecTypeClass, "hkcdShapeInfoCodecType", 0, 1, 0, 0, hkcdShapeInfoCodecTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01de0
+// @f4 0x142b01de0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:293
 extern char hkcdShapeTypeEnums[];
 extern char hkcdShapeTypeClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
@@ -147,7 +147,7 @@ void init_hkcdShapeTypeClass()
     hkClass_ctor(hkcdShapeTypeClass, "hkcdShapeType", 0, 1, 0, 0, hkcdShapeTypeEnums, 1, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01e40
+// @f4 0x142b01e40  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:107
 extern const char* hkcdShapeTypeInfo;
 extern const char* hkcdShapeTypeInfo_m_scopedName;
 extern void* hkcdShapeTypeInfo_m_finishLoadedObjectFunction;

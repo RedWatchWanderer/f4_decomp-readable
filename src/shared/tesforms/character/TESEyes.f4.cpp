@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1405a4010
+// @f4 0x1405a4010  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_ctor {
 // The constructor of ConcreteObjectFormFactory<TESEyes, 16, 51, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 16 (0x10); then it sets its own vtable.  src: RTTI (the vtables it stores)

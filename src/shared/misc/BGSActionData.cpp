@@ -9,7 +9,7 @@
 #include "fields/ActionInput.h"
 #include "types/BGSAction.h"
 
-// @f4 0x14016a880
+// @f4 0x14016a880  shared/misc/BGSActionData.cpp:35
 namespace ns_ActionInput_dtor {
 struct TESObjectREFR {
     char fields[0x20];
@@ -46,7 +46,7 @@ ActionInput::~ActionInput() throw()
 }
 }   // namespace ns_ActionInput_dtor
 
-// @f4 0x14016a8f0
+// @f4 0x14016a8f0  shared/misc/BGSActionData.cpp:41
 namespace ns_ActionInput_SetRef {
 struct NiRefObject
 {
@@ -87,7 +87,7 @@ void ActionInput::SetRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_ActionInput_SetRef
 
-// @f4 0x14016a940
+// @f4 0x14016a940  shared/misc/BGSActionData.cpp:48
 namespace ns_ActionInput_SetTargetRef {
 struct NiRefObject
 {
@@ -128,7 +128,7 @@ void ActionInput::SetTargetRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_ActionInput_SetTargetRef
 
-// @f4 0x14016a990
+// @f4 0x14016a990  shared/misc/BGSActionData.cpp:31
 extern uint8_t ActionInput_vftable[];
 
 uint64_t *
@@ -151,7 +151,7 @@ ActionInput_ctor(uint64_t *self,uint32_t aePriority,int64_t apRef,uint64_t apAct
   return self;
 }
 
-// @f4 0x14016a9e0
+// @f4 0x14016a9e0  shared/misc/BGSActionData.cpp:53
 namespace ns_ActionInput_CopyTo {
 struct BSHandleRefObject; // src: PDB 1.10.155
 
@@ -228,7 +228,7 @@ void ActionInput::CopyTo(ActionInput& arDest)
 }
 }   // namespace ns_ActionInput_CopyTo
 
-// @f4 0x14016aaa0
+// @f4 0x14016aaa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActionData_lambda_4a4f1d0d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -244,7 +244,7 @@ bool BGSActionData_lambda_4a4f1d0d_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSActionData_lambda_4a4f1d0d_operator_call
 
-// @f4 0x14016ab20
+// @f4 0x14016ab20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActionData_lambda_0634ee8a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -260,7 +260,7 @@ bool BGSActionData_lambda_0634ee8a_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSActionData_lambda_0634ee8a_operator_call
 
-// @f4 0x14016abb0
+// @f4 0x14016abb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActionData_lambda_4e72473c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -280,7 +280,7 @@ bool BGSActionData_lambda_4e72473c_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_BGSActionData_lambda_4e72473c_operator_call
 
-// @f4 0x14016ac00
+// @f4 0x14016ac00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActionData_lambda_4e72473c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -300,7 +300,7 @@ bool BGSActionData_lambda_4e72473c_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSActionData_lambda_4e72473c_helper_func_cdecl
 
-// @f4 0x14016ac80
+// @f4 0x14016ac80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActionData_lambda_fb49100f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -312,7 +312,7 @@ bool BGSActionData_lambda_fb49100f_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSActionData_lambda_fb49100f_operator_call
 
-// @f4 0x14016aca0
+// @f4 0x14016aca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActionData_lambda_fb49100f_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -347,7 +347,7 @@ void* ActionInput_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1429ad090
+// @f4 0x1429ad090  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData;
 void* atexit_atonexit(void*);
@@ -357,7 +357,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionDat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActionData
 
-// @f4 0x1429ad0a0
+// @f4 0x1429ad0a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData;
 void* atexit_atonexit(void*);
@@ -367,7 +367,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActionData
 
-// @f4 0x1429ad0b0
+// @f4 0x1429ad0b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSActionData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -6,7 +6,7 @@
 #include "shared/TwoPointers.h"
 #include "Setting.h"
 
-// @f4 0x14289c7e0
+// @f4 0x14289c7e0  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:70
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill {
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
@@ -59,7 +59,7 @@ void BSDFCompositeShaderEnvmapAccumulator_Kill()
 }
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill
 
-// @f4 0x14289c8e0
+// @f4 0x14289c8e0  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:100
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture {
 // src: PC_PDB_2019 0x14289c8e0 (BSShader/Shaders/BSDFCompositeShaderEnvmapAccumulator.cpp)
 // BSDFCompositeShaderEnvmapAccumulator::FindIndexForTexture: finds the envmap slot holding the texture, or claims a
@@ -120,7 +120,7 @@ unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 }
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture
 
-// @f4 0x14289c9f0
+// @f4 0x14289c9f0  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:160
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture {
 namespace BSGraphics
 {
@@ -240,7 +240,7 @@ unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
 }
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture
 
-// @f4 0x14289cb60
+// @f4 0x14289cb60  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:219
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray {
 namespace BSGraphics
 {
@@ -305,7 +305,7 @@ namespace BSDFCompositeShaderEnvmapAccumulator
 }
 }   // namespace ns_BSDFCompositeShaderEnvmapAccumulator_CopyPendingTexturesToArray
 
-// @f4 0x14289cc80
+// @f4 0x14289cc80  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:258
 extern void* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 
 void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
@@ -313,7 +313,7 @@ void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
     return BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 }
 
-// @f4 0x14289cc90
+// @f4 0x14289cc90  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:35
 TwoPointers* BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -328,7 +328,7 @@ struct Obj {
 
 void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->m_value = 0; }
 
-// @f4 0x14289ccb0
+// @f4 0x14289ccb0  bsgraphics/win32/BSGraphicsRenderer.inl:617
 struct CompareRecord {
     uint8_t unk00[0x28];
     uint16_t field28;
@@ -355,7 +355,7 @@ fail:
     return false;
 }
 
-// @f4 0x142b4f5c0
+// @f4 0x142b4f5c0  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:25
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

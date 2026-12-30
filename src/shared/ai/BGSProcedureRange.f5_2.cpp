@@ -1,7 +1,7 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1429a0e50
+// @f4 0x1429a0e50  shared/ai/BGSProcedureRange.cpp:277
 namespace ns_init_fMinDistToJogC {
 struct SettingMgr {
     virtual void v0();
@@ -29,7 +29,7 @@ int init_fMinDistToJogC() {
 }
 }   // namespace ns_init_fMinDistToJogC
 
-// @f4 0x1429a1320
+// @f4 0x1429a1320  shared/ai/BGSProcedureRange.cpp:173
 namespace ns_init_fRangingRetainCurrentWaypointTimeoutSC {
 struct SettingMgr {
     virtual void v0();

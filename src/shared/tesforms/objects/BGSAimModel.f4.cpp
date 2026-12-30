@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402e4f70
+// @f4 0x1402e4f70  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAimModel, 141, 108, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 141 (0x8d); then it sets its own vtable.  src: RTTI (the vtables it stores)

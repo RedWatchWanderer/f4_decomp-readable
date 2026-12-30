@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x142178ba0
+// @f4 0x142178ba0  Scaleform/gfx/as3/obj/as3_obj_string.cpp:466
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3replace {
 // src: PC_PDB_2019 0x142178ba0 (function name, parameter names, local names str, orig, repl, head and tail)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -688,7 +688,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3replace
 
-// @f4 0x14219b900
+// @f4 0x14219b900  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:1481
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_RemoveNamespace {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/AS3_Obj_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1978,7 +1978,7 @@ namespace Instances { namespace fl
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_RemoveNamespace
 
-// @f4 0x1421a08f0
+// @f4 0x1421a08f0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:371
 namespace ns_Scaleform_GFx_AS3_XMLParser_StartElementExpatCallback {
 // src: PC_PDB_2019 0x1421a08f0
 

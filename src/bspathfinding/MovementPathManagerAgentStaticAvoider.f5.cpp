@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b3be30
+// @f4 0x142b3be30  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:47
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,7 +21,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fAcceptableErrorRatioC);
 }
 
-// @f4 0x142b3bea0
+// @f4 0x142b3bea0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:48
 namespace ns_init_fDefaultAvoidNodeCostC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -51,7 +51,7 @@ int init_fDefaultAvoidNodeCostC()
 }
 }   // namespace ns_init_fDefaultAvoidNodeCostC
 
-// @f4 0x142b3bf10
+// @f4 0x142b3bf10  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:49
 namespace ns_init_fDefaultStaticAvoidNodeRadiusSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -81,7 +81,7 @@ int init_fDefaultStaticAvoidNodeRadiusSC()
 }
 }   // namespace ns_init_fDefaultStaticAvoidNodeRadiusSC
 
-// @f4 0x142b3bfe0
+// @f4 0x142b3bfe0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:46
 namespace ns_init_fTotalDisplacementThresholdRadiusMultC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

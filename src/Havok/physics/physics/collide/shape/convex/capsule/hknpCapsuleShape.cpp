@@ -9,7 +9,7 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1416583f0
+// @f4 0x1416583f0  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:29
 namespace ns_hknpCapsuleShape_createCapsuleShape {
 
 enum DispatchTypeEnum
@@ -125,7 +125,7 @@ hknpCapsuleShape* hknpCapsuleShape::createCapsuleShape(const hkVector4f& a, cons
 }
 }   // namespace ns_hknpCapsuleShape_createCapsuleShape
 
-// @f4 0x141658510
+// @f4 0x141658510  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:39
 namespace ns_hknpCapsuleShape_ctor_hkFinishLoadedObjectFlag {
 struct hkFinishLoadedObjectFlag
 {
@@ -156,7 +156,7 @@ hknpCapsuleShape* hknpCapsuleShape::hknpCapsuleShape_ctor(hkFinishLoadedObjectFl
 }
 }   // namespace ns_hknpCapsuleShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141658550
+// @f4 0x141658550  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:61
 extern void hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCapsuleShape_calcSize(void)
@@ -165,7 +165,7 @@ void hknpCapsuleShape_calcSize(void)
   return;
 }
 
-// @f4 0x141658570
+// @f4 0x141658570  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:66
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hknpCapsuleShape_getNumberOfSupportVertices()
@@ -173,7 +173,7 @@ int hknpCapsuleShape_getNumberOfSupportVertices()
     return 8;
 }
 
-// @f4 0x141658580
+// @f4 0x141658580  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCapsuleShape_getSupportVertices {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -215,13 +215,13 @@ const hkcdVertex* hknpCapsuleShape::getSupportVertices(hkcdVertex* __restrict ve
 }   // namespace ns_hknpCapsuleShape_getSupportVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416586a0
+// @f4 0x1416586a0  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:176
 float hknpCapsuleShape_calcMinAngleBetweenFaces()
 {
     return 1.5707964f;
 }
 
-// @f4 0x1416586b0
+// @f4 0x1416586b0  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:181
 namespace ns_hknpCapsuleShape_getSignedDistances {
 class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
@@ -330,7 +330,7 @@ void hknpCapsuleShape::getSignedDistances(const hknpShape::SdfQuery& query, hknp
 }
 }   // namespace ns_hknpCapsuleShape_getSignedDistances
 
-// @f4 0x1416588c0
+// @f4 0x1416588c0  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:204
 namespace ns_hknpCapsuleShape_getSignedDistanceContacts {
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Physics/ContactPoint/hkContactPoint.h (members and distance accessors, cut to what this function uses)
 class hkContactPoint
@@ -502,7 +502,7 @@ int hknpCapsuleShape::getSignedDistanceContacts(const hknpCdBody& queryBody, hkR
 }
 }   // namespace ns_hknpCapsuleShape_getSignedDistanceContacts
 
-// @f4 0x141658a90
+// @f4 0x141658a90  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:48
 namespace ns_hknpCapsuleShape_buildMassProperties {
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h, Common/Base/Object/hkReferencedObject.h,
 // Common/Base/Math/Vector/hkVector4f.h, Common/Base/Math/Types/Sse/hkSseMathTypes.h, Common/Base/Types/hkBaseTypes.h
@@ -589,7 +589,7 @@ void hknpCapsuleShape::buildMassProperties(const hknpShape::MassConfig& massConf
 }
 }   // namespace ns_hknpCapsuleShape_buildMassProperties
 
-// @f4 0x141659430
+// @f4 0x141659430  Havok/geometry/internal/algorithms/distance/hkcddistancepointline.inl:37
 // src: PC_PDB_2019 0x141659430
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpCapsuleShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)

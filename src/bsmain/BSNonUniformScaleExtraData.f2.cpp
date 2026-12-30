@@ -1,7 +1,7 @@
 // Functions of bsmain/BSNonUniformScaleExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141cff680
+// @f4 0x141cff680  bsmain/BSNonUniformScaleExtraData.cpp:94
 // src: modding community (Gamebryo NiRTTI)
 struct ScaleExtraDataRTTI {
     const char* name;

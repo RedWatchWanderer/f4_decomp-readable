@@ -6,7 +6,7 @@
 #include "fields/hkbManualSelectorTransitionEffect.h"
 #include "types/hkbManualSelectorTransitionEffectInternalState.h"
 
-// @f4 0x141fd2ae0
+// @f4 0x141fd2ae0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.cpp:16
 namespace ns_hkbManualSelectorTransitionEffect_createInternalState {
 // src: PC_PDB_2019 0x141fd2ae0 hkbManualSelectorTransitionEffectInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -22,7 +22,7 @@ hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffec
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_createInternalState
 
-// @f4 0x141fd2b30
+// @f4 0x141fd2b30  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.cpp:21
 // src: REASONED 0x141fd2b30
 //
 // Copies one byte of the source object's state out into the caller's record.
@@ -34,7 +34,7 @@ void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* ap
 	*(unsigned char*)((char*)apDest + 0x10) = uValue;
 }
 
-// @f4 0x141fd2b50
+// @f4 0x141fd2b50  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.cpp:28
 struct Source
 {
     uint8_t unk00[0x10];
@@ -52,7 +52,7 @@ void hkbManualSelectorTransitionEffect_setInternalState(Dest* dest, Source* sour
     dest->value = source->value;
 }
 
-// @f4 0x141fd2b60
+// @f4 0x141fd2b60  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:26
 struct Object;
 
 struct Object
@@ -70,7 +70,7 @@ Object* hkbManualSelectorTransitionEffectInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd2b80
+// @f4 0x141fd2b80  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:24
 namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

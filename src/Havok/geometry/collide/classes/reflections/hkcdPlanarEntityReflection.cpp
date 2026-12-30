@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "types/hkcdPlanarEntityDebugger.h"
 
-// @f4 0x141de9430
+// @f4 0x141de9430  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:70
 namespace ns_finishLoadedObjecthkcdPlanarEntity {
 class hkcdPlanarGeometryDebugger;
 struct DebuggerPtr
@@ -38,7 +38,7 @@ void finishLoadedObjecthkcdPlanarEntity(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkcdPlanarEntity
 
-// @f4 0x141de9450
+// @f4 0x141de9450  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkcdPlanarEntity {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -55,7 +55,7 @@ void cleanupLoadedObjecthkcdPlanarEntity(hkcdPlanarEntity* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarEntity
 
-// @f4 0x141de9460
+// @f4 0x141de9460  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:80
 namespace ns_getVtablehkcdPlanarEntity {
 extern unsigned char hkcdPlanarEntity_vftable[];
 
@@ -65,7 +65,7 @@ void* getVtablehkcdPlanarEntity()
 }
 }   // namespace ns_getVtablehkcdPlanarEntity
 
-// @f4 0x141de9470
+// @f4 0x141de9470  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkcdPlanarEntityDebugger_ctor {
 struct Object;
 
@@ -82,7 +82,7 @@ Object* hkRefPtr_hkcdPlanarEntityDebugger_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarEntityDebugger_ctor
 
-// @f4 0x141de9480
+// @f4 0x141de9480  Havok/geometry/collide/datastructures/planar/hkcdPlanarEntity.h:80
 namespace ns_hkcdPlanarEntity_ctor {
 // src: PC_PDB_2019 0x141de9480 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -117,7 +117,7 @@ hkcdPlanarEntity::hkcdPlanarEntity(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkcdPlanarEntity_ctor
 
-// @f4 0x141de94a0
+// @f4 0x141de94a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkcdPlanarEntityDebugger_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -199,7 +199,7 @@ void* hkcdPlanarEntity_dtor(hkcdPlanarEntity* apArg1)
 }
 }   // namespace ns_hkcdPlanarEntity_dtor
 
-// @f4 0x141de9570
+// @f4 0x141de9570  Havok/geometry/collide/datastructures/planar/hkcdPlanarEntity.h:49
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -285,12 +285,12 @@ void* call(Wrapper* w, uint32_t flags) {
 }
 }   // namespace ns_hkcdPlanarEntity_scalar_deleting_dtor
 
-// @f4 0x141de9670
+// @f4 0x141de9670  Havok/geometry/collide/datastructures/planar/hkcdPlanarEntity.h:83
 // Empty stub: returns immediately without touching any state.
 void hkcdPlanarEntity_extractGeometry() {
 }
 
-// @f4 0x142b014e0
+// @f4 0x142b014e0  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:60
 extern unsigned char hkcdPlanarEntity_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarEntityClass[];
@@ -302,7 +302,7 @@ void init_hkcdPlanarEntityClass()
     hkClass_ctor(hkcdPlanarEntityClass, "hkcdPlanarEntity", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkcdPlanarEntity_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01550
+// @f4 0x142b01550  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:102
 namespace ns_init_hkcdPlanarEntityTypeInfo {
 extern const char* hkcdPlanarEntityTypeInfo;
 extern const char* hkcdPlanarEntityTypeInfo_m_scopedName;

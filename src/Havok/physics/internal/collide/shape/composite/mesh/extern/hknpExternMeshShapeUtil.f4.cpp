@@ -8,7 +8,7 @@
 #include "shared/HeapAllocator.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141606470
+// @f4 0x141606470  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:433
 namespace ns_hkcdTreeQueries_closest_hknpExternMeshShapeInternals {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -207,7 +207,7 @@ hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest<
 }
 }   // namespace ns_hkcdTreeQueries_closest_hknpExternMeshShapeInternals
 
-// @f4 0x141606f30
+// @f4 0x141606f30  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -318,7 +318,7 @@ void hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWra
 }
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_ClosestFromAabbWrapper
 
-// @f4 0x141607860
+// @f4 0x141607860  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpExternMeshShapeUtil {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

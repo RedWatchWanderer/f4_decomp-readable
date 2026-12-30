@@ -112,7 +112,7 @@
 #include "enums/PackageNS.h"
 #include "types/BGSHeadPart.h"
 
-// @f4 0x140e34e60
+// @f4 0x140e34e60  game/ai/AIProcess_High.cpp:11206
 namespace ns_AIProcess_MoveToMiddleHigh {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -192,7 +192,7 @@ void AIProcess::MoveToMiddleHigh()
 }
 }   // namespace ns_AIProcess_MoveToMiddleHigh
 
-// @f4 0x140e352d0
+// @f4 0x140e352d0  game/ai/AIProcess_High.cpp:1857
 namespace ns_AIProcess_FindSpecialIdletoPlay {
 
 template <int IndexBits, int AgeBits>
@@ -397,7 +397,7 @@ bool AIProcess::FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeDefaultAc
 }
 }   // namespace ns_AIProcess_FindSpecialIdletoPlay
 
-// @f4 0x140e358c0
+// @f4 0x140e358c0  game/ai/AIProcess_High.cpp:2001
 namespace ns_AIProcess_StopCurrentIdle {
 class TESPackage;
 class MiddleLowProcessData;
@@ -902,7 +902,7 @@ bool AIProcess::StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavo
 }
 }   // namespace ns_AIProcess_StopCurrentIdle
 
-// @f4 0x140e35ff0
+// @f4 0x140e35ff0  game/ai/AIProcess_High.cpp:2276
 namespace ns_AIProcess_SetLastSeenLocationFromTarget {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1128,7 +1128,7 @@ void AIProcess::SetLastSeenLocationFromTarget()
 }
 }   // namespace ns_AIProcess_SetLastSeenLocationFromTarget
 
-// @f4 0x140e37930
+// @f4 0x140e37930  game/ai/AIProcess_High.cpp:2821
 namespace ns_AIProcess_RandomlyPlaySpecialIdles {
 class BSFixedString {
 public:
@@ -1491,7 +1491,7 @@ void AIProcess::RandomlyPlaySpecialIdles(Actor* apActor) {
 }
 }   // namespace ns_AIProcess_RandomlyPlaySpecialIdles
 
-// @f4 0x140e38380
+// @f4 0x140e38380  game/ai/AIProcess_High.cpp:3165
 namespace ns_AIProcess_SetPreloadedFurnitureSubgraph {
 
 
@@ -1724,7 +1724,7 @@ void AIProcess::SetPreloadedFurnitureSubgraph(const Actor& arActorC, ExtraAnimGr
 }
 }   // namespace ns_AIProcess_SetPreloadedFurnitureSubgraph
 
-// @f4 0x140e38540
+// @f4 0x140e38540  game/ai/AIProcess_High.cpp:3044
 namespace ns_AIProcess_LoadSubGraphsForLoadGame {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
@@ -2072,7 +2072,7 @@ bool AIProcess::LoadSubGraphsForLoadGame(Actor& arActor, const BSAnimationGraphM
 }
 }   // namespace ns_AIProcess_LoadSubGraphsForLoadGame
 
-// @f4 0x140e39650
+// @f4 0x140e39650  game/ai/AIProcess_High.cpp:3734
 namespace ns_AIProcess_CreateFollownoEscort {
 class Actor;
 class TESPackage;
@@ -2518,7 +2518,7 @@ void AIProcess::CreateFollownoEscort(Actor* apActor, bool abflag, bool abForce)
 }
 }   // namespace ns_AIProcess_CreateFollownoEscort
 
-// @f4 0x140e3a4d0
+// @f4 0x140e3a4d0  game/ai/AIProcess_High.cpp:5141
 namespace ns_AIProcess_ProcessGreet_DIALOGUE_TYPE {
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -2638,7 +2638,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBT
 }
 }   // namespace ns_AIProcess_ProcessGreet_DIALOGUE_TYPE
 
-// @f4 0x140e3a7d0
+// @f4 0x140e3a7d0  game/ai/AIProcess_High.cpp:5355
 namespace ns_AIProcess_QueueDialogueToSay {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -2737,7 +2737,7 @@ void AIProcess::QueueDialogueToSay(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGU
 }
 }   // namespace ns_AIProcess_QueueDialogueToSay
 
-// @f4 0x140e3cd00
+// @f4 0x140e3cd00  game/ai/AIProcess_High.cpp:7868
 namespace ns_AIProcess_ActivateLastDoor {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -2900,7 +2900,7 @@ bool AIProcess::ActivateLastDoor(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ActivateLastDoor
 
-// @f4 0x140e3cfb0
+// @f4 0x140e3cfb0  game/ai/AIProcess_High.cpp:7974
 namespace ns_AIProcess_IsTalking {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -2978,7 +2978,7 @@ bool AIProcess::IsTalking(Actor* apActor)
 }
 }   // namespace ns_AIProcess_IsTalking
 
-// @f4 0x140e42180
+// @f4 0x140e42180  game/ai/AIProcess_High.cpp:18279
 namespace ns_AIProcess_InitLoadGame {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
@@ -3242,7 +3242,7 @@ void AIProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_AIProcess_InitLoadGame
 
-// @f4 0x140e424b0
+// @f4 0x140e424b0  game/ai/AIProcess_High.cpp:18339
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AIProcess_FinishLoadGame {
@@ -3743,7 +3743,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e437b0
+// @f4 0x140e437b0  game/ai/AIProcess_High.cpp:18257
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_AIProcess_InitLoadGameFurniture {
 // src: PC_PDB_2019 0x140e437b0 (function name, parameter names)
@@ -4118,7 +4118,7 @@ void AIProcess::InitLoadGameFurniture(Actor* pactor, BSPointerHandleSmartPointer
 }   // namespace ns_AIProcess_InitLoadGameFurniture
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140e43b10
+// @f4 0x140e43b10  game/ai/AIProcess_High.cpp:8137
 namespace ns_AIProcess_PackageDone {
 class TESObjectREFR;
 class Actor;
@@ -4515,7 +4515,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
 }
 }   // namespace ns_AIProcess_PackageDone
 
-// @f4 0x140e44930
+// @f4 0x140e44930  game/ai/AIProcess_High.cpp:8338
 namespace ns_AIProcess_NotifyGuardAboutActivation {
 
 // src: PC_PDB_2019 (TESObjectREFR; only the parts used here)
@@ -4667,7 +4667,7 @@ void AIProcess::NotifyGuardAboutActivation(Actor* apActor, TESObjectREFR* apActi
 }
 }   // namespace ns_AIProcess_NotifyGuardAboutActivation
 
-// @f4 0x140e457c0
+// @f4 0x140e457c0  game/ai/AIProcess_High.cpp:8931
 namespace ns_AIProcess_ClearAllHeadTrackTargets {
 class Actor;
 
@@ -4914,7 +4914,7 @@ void AIProcess::ClearAllHeadTrackTargets(Actor *apForActor) {
 }
 }   // namespace ns_AIProcess_ClearAllHeadTrackTargets
 
-// @f4 0x140e461f0
+// @f4 0x140e461f0  game/ai/AIProcess_High.cpp:7534
 namespace ns_AIProcess_SetFaceGenLoadPending {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -5194,7 +5194,7 @@ void AIProcess::SetFaceGenLoadPending(void* apData)
 }
 }   // namespace ns_AIProcess_SetFaceGenLoadPending
 
-// @f4 0x140e46390
+// @f4 0x140e46390  game/ai/AIProcess_High.cpp:9541
 namespace ns_AIProcess_CreateActorKnowledge {
 
 class ActorKnowledge : public NiRefObject {
@@ -5346,7 +5346,7 @@ ActorKnowledge *AIProcess::CreateActorKnowledge(Actor *apOwner,
 }
 }   // namespace ns_AIProcess_CreateActorKnowledge
 
-// @f4 0x140e465d0
+// @f4 0x140e465d0  game/ai/AIProcess_High.cpp:9582
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AIProcess_UpdateDetection_AIProcess_High {
@@ -5624,7 +5624,7 @@ void AIProcess::UpdateDetection(Actor *apOwner) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e46aa0
+// @f4 0x140e46aa0  game/ai/AIProcess_High.cpp:9726
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AIProcess_AimAtTarget {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -5800,7 +5800,7 @@ bool AIProcess::AimAtTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHigh
 }   // namespace ns_AIProcess_AimAtTarget
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e48700
+// @f4 0x140e48700  game/ai/AIProcess_High.cpp:10632
 namespace ns_AIProcess_PlayTorchUnequip {
 class BSFixedString {
 public:
@@ -5963,7 +5963,7 @@ void AIProcess::PlayTorchUnequip(Actor& arActor, TESBoundObject* apObject)
 }
 }   // namespace ns_AIProcess_PlayTorchUnequip
 
-// @f4 0x140e494a0
+// @f4 0x140e494a0  game/ai/AIProcess_High.cpp:9059
 namespace ns_AIProcess_GetActorEyeLocation {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -6015,7 +6015,7 @@ bool AIProcess::GetActorEyeLocation(const Actor* apActor, NiPoint3& arEyeLocatio
 }
 }   // namespace ns_AIProcess_GetActorEyeLocation
 
-// @f4 0x140e4a020
+// @f4 0x140e4a020  game/ai/AIProcess_High.cpp:6544
 namespace ns_AIProcess_EvaluateOrderAcquireList_High {
 class AIProcess;
 class Actor;
@@ -6356,7 +6356,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
 }
 }   // namespace ns_AIProcess_EvaluateOrderAcquireList_High
 
-// @f4 0x140e4a620
+// @f4 0x140e4a620  game/ai/AIProcess_High.cpp:12688
 namespace ns_AIProcess_ReactToCrime {
 class AIProcess;
 class Actor;
@@ -6675,7 +6675,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
 }
 }   // namespace ns_AIProcess_ReactToCrime
 
-// @f4 0x140e55020
+// @f4 0x140e55020  game/ai/AIProcess_High.cpp:16406
 namespace ns_AIProcess_ProcessLand_High {
 class Actor;
 class AIProcess;
@@ -7223,7 +7223,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessLand_High
 
-// @f4 0x140e5a7d0
+// @f4 0x140e5a7d0  game/ai/AIProcess_High.cpp:16587
 namespace ns_AIProcess_CheckIfHasObject_High {
 class Actor;
 class AIProcess;
@@ -7450,7 +7450,7 @@ bool AIProcess::CheckIfHasObject_High(Actor* apActor, int ainumb)
 }
 }   // namespace ns_AIProcess_CheckIfHasObject_High
 
-// @f4 0x140e5aa80
+// @f4 0x140e5aa80  game/ai/AIProcess_High.cpp:13483
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ProcessSurface_High {
@@ -7659,7 +7659,7 @@ void AIProcess::ProcessSurface_High(Actor *apActor) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e5dcd0
+// @f4 0x140e5dcd0  game/ai/AIProcess_High.cpp:15085
 namespace ns_AIProcess_ProcessAccompany_High {
 class AIProcess;
 class Actor;
@@ -7894,7 +7894,7 @@ noTarget:
 }
 }   // namespace ns_AIProcess_ProcessAccompany_High
 
-// @f4 0x140e5fa00
+// @f4 0x140e5fa00  game/ai/AIProcess_High.cpp:16965
 namespace ns_AIProcess_ProcessWanderOneHour_High {
 
 template <class T, class Policy> class BSTSmartPointer {
@@ -8064,7 +8064,7 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessWanderOneHour_High
 
-// @f4 0x140e5fc50
+// @f4 0x140e5fc50  game/ai/AIProcess_High.cpp:15906
 namespace ns_AIProcess_ProcessSleep_High {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -8540,7 +8540,7 @@ void AIProcess::ProcessSleep_High(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessSleep_High
 
-// @f4 0x140e60370
+// @f4 0x140e60370  game/ai/AIProcess_High.cpp:16630
 namespace ns_AIProcess_CleanUpAfterProcessUseWeapon {
 class TBO_InstanceData {
 public:
@@ -8774,7 +8774,7 @@ void AIProcess::CleanUpAfterProcessUseWeapon(Actor *apActor) {
 }
 }   // namespace ns_AIProcess_CleanUpAfterProcessUseWeapon
 
-// @f4 0x140e611a0
+// @f4 0x140e611a0  game/ai/AIProcess_High.cpp:4017
 namespace ns_MiddleHighUtil_ClearReservation {
 class BSHandleRefObject {
 public:
@@ -8931,7 +8931,7 @@ void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessDat
 }
 }   // namespace ns_MiddleHighUtil_ClearReservation
 
-// @f4 0x140e61890
+// @f4 0x140e61890  game/ai/AIProcess_High.cpp:421
 
 
 struct LoadGame_AvoidArea_Scratch;
@@ -8978,7 +8978,7 @@ void LoadGame_AvoidArea_Object::LoadGame_AvoidArea(LoadGame_AvoidArea_Stream* st
     reference = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));
 }
 
-// @f4 0x140e619c0
+// @f4 0x140e619c0  game/ai/AIProcess_High.cpp:445
 namespace ns_SaveGame_DetectionEvent {
 // src: PDB 1.10.155 (the function's name, in the comment above it, and its parameter names)
 // src: PDB 1.10.155 (class and member names, layouts, the save helpers' layering)
@@ -9214,7 +9214,7 @@ void SaveGame_DetectionEvent(const DetectionEvent& arEvt, BGSSaveFormBuffer* apS
 }
 }   // namespace ns_SaveGame_DetectionEvent
 
-// @f4 0x140e62ae0
+// @f4 0x140e62ae0  game/ai/AIProcess_High.cpp:1263
 namespace ns_UpdateEyeTrackingTarget {
 extern uint32_t EyeTrackingService_uiInvalidEyeHandleC;
 
@@ -9266,7 +9266,7 @@ void UpdateEyeTrackingTarget(Owner* arData, void* apActor, NiRefObject* apTarget
 }
 }   // namespace ns_UpdateEyeTrackingTarget
 
-// @f4 0x140e62b60
+// @f4 0x140e62b60  game/ai/AIProcess_High.cpp:1277
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_OnNewHeadTrackTarget {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -9521,7 +9521,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
 }   // namespace ns_OnNewHeadTrackTarget
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140e63060
+// @f4 0x140e63060  game/ai/AIProcess_High.cpp:1367
 namespace ns_UpdateHeadTrackTargets {
 class NiRefObject
 {
@@ -9587,7 +9587,7 @@ void UpdateHeadTrackTargets(HighProcessData* arData, void* arMHData, void* apFor
 }
 }   // namespace ns_UpdateHeadTrackTargets
 
-// @f4 0x140e63820
+// @f4 0x140e63820  game/ai/AIProcess_High.cpp:3016
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -9935,7 +9935,7 @@ namespace
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140e657f0
+// @f4 0x140e657f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_AIProcess_High_lambda_6e130bc2_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -9984,7 +9984,7 @@ int AIProcess_High_lambda_6e130bc2_operator_call(Closure* apThis, int, const uin
 }
 }   // namespace ns_AIProcess_High_lambda_6e130bc2_operator_call
 
-// @f4 0x140e66180
+// @f4 0x140e66180  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_ActorKnowledge {
 // ForEachResult, IteratorAt and the handle check below are reasoned names (ConditionalRemove, Remove, RemoveAt,
 // RemoveFast, DestructItems, begin, end and ClearDetectionState are from the symbols).
@@ -10196,7 +10196,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<KnowledgeEntry, BSTArrayHeapAllocator>::ConditionalRemove<RemoveInvalidKnowledge>(const RemoveInvalidKnowledge& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_ActorKnowledge
 
-// @f4 0x140e679c0
+// @f4 0x140e679c0  bsanimation/AnimationClipDataSingleton.h:304
 namespace ns_ClipGeneratorData_ForEachEvent_lambda_2b9d4475 {
 
 
@@ -10308,7 +10308,7 @@ void UnkAnimEventList::ClipGeneratorData_ForEachEvent_lambda_2b9d4475(TESObjectR
 }
 }   // namespace ns_ClipGeneratorData_ForEachEvent_lambda_2b9d4475
 
-// @f4 0x140e67b40
+// @f4 0x140e67b40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6e130bc2 {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -10469,7 +10469,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6e130bc2
 
-// @f4 0x140e6ad20
+// @f4 0x140e6ad20  game/ai/AIProcess_High.cpp:6862
 namespace ns_FindActorsToRespondCrimeAlarmVisitor_operator_call {
 class Actor;
 class TESObjectCELL;
@@ -10810,7 +10810,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
 }   // namespace
 }   // namespace ns_FindActorsToRespondCrimeAlarmVisitor_operator_call
 
-// @f4 0x140e6b980
+// @f4 0x140e6b980  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AnimationStateAdjustment {
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -10874,19 +10874,19 @@ uint32_t Unknown::BSTArray_Add_AnimationStateAdjustment(const AnimationSpeedInfo
 }
 }   // namespace ns_BSTArray_Add_AnimationStateAdjustment
 
-// @f4 0x142aa8280
+// @f4 0x142aa8280  game/ai/AIProcess_High.cpp:335
 namespace ns_init_bAllowQueuedEventsSentS {
 // src: PC_PDB_2019 0x142aa8280: bAllowQueuedEventsSentS. One definition, two functions: its dynamic initializer 0x142aa8280 and its atexit
 // destructor 0x142bdf620.
 SettingT<INISettingCollection> bAllowQueuedEventsSentS("bAllowQueuedEventsSent:Animation", true);
 }   // namespace ns_init_bAllowQueuedEventsSentS
 
-// @f4 0x142aa82f0
+// @f4 0x142aa82f0  game/ai/AIProcess_High.cpp:339
 // src: PC_PDB_2019 0x142aa82f0: fActivateDoorFailedTimer. One definition, two functions: its dynamic initializer 0x142aa82f0 and its atexit
 // destructor 0x142bdf670.
 SettingT<INISettingCollection> fActivateDoorFailedTimer("fActivateDoorFailedTimer:Pathing", 5.0f);
 
-// @f4 0x142aa87a0
+// @f4 0x142aa87a0  game/ai/AIProcess_High.cpp:342
 namespace ns_init_iFlightLandingSearchMaxAttempts {
 // src: PC_PDB_2019 0x142aa87a0: iFlightLandingSearchMaxAttempts. One definition, two functions: its dynamic initializer 0x142aa87a0 and its atexit
 // destructor 0x142bdf910.

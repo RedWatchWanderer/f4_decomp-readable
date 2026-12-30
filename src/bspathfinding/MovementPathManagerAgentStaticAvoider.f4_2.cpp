@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementPathManagerAgentStaticAvoider in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b3c0c0
+// @f4 0x142b3c0c0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:44
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection

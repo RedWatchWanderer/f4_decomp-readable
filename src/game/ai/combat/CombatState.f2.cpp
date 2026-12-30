@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x14108e0e0
+// @f4 0x14108e0e0  game/ai/combat/CombatState.cpp:386
 struct Cell;
 
 struct TimedPoint

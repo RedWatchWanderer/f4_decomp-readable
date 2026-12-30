@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141777260
+// @f4 0x141777260  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:149
 namespace ns_hknpSpaceSplitter_initSortedLinks {
 struct hknpSpaceSplitter {
     struct Link {
@@ -36,7 +36,7 @@ void SplitterTarget_777260::init(int n) {
 }
 }   // namespace ns_hknpSpaceSplitter_initSortedLinks
 
-// @f4 0x1417773c0
+// @f4 0x1417773c0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:69
 namespace ns_hknpSpaceSplitter_scheduleLinks {
 extern void hkBitFieldBase_setSizeAndFill(void *self, int startBit, int numNewBits,
                           int fillValue);
@@ -97,7 +97,7 @@ void hknpSpaceSplitter::scheduleLinks(int numCells, int numLinks,
 }
 }   // namespace ns_hknpSpaceSplitter_scheduleLinks
 
-// @f4 0x141777690
+// @f4 0x141777690  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:181
 namespace ns_hknpSingleCellSpaceSplitter_ctor {
 class hknpSpaceSplitter : public hkBaseObject {
 public:
@@ -127,7 +127,7 @@ hknpSingleCellSpaceSplitter::hknpSingleCellSpaceSplitter():hknpSpaceSplitter(SIN
 }
 }   // namespace ns_hknpSingleCellSpaceSplitter_ctor
 
-// @f4 0x1417786c0
+// @f4 0x1417786c0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:59
 
 extern void* hkContainerHeapAllocator_s_alloc[];
 

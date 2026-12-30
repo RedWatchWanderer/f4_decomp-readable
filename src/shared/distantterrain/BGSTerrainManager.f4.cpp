@@ -20,7 +20,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSTerrainManager.h"
 
-// @f4 0x1407c0ec0
+// @f4 0x1407c0ec0  shared/distantterrain/BGSTerrainManager.cpp:97
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BGSTerrainManager_ctor {
@@ -360,7 +360,7 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1407c2390
+// @f4 0x1407c2390  shared/distantterrain/BGSTerrainManager.cpp:1145
 namespace ns_BGSTerrainManager_UpdateNodeFade {
 namespace BSContainer
 {
@@ -483,7 +483,7 @@ void BGSTerrainManager::UpdateNodeFade()
 }
 }   // namespace ns_BGSTerrainManager_UpdateNodeFade
 
-// @f4 0x1407c2490
+// @f4 0x1407c2490  shared/distantterrain/BGSTerrainManager.cpp:530
 namespace ns_BGSTerrainManager_UnloadAll {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -636,7 +636,7 @@ void BGSTerrainManager::UnloadAll(bool abUnloadStaticData, bool abShutdown) {
 }
 }   // namespace ns_BGSTerrainManager_UnloadAll
 
-// @f4 0x1407c27c0
+// @f4 0x1407c27c0  shared/distantterrain/BGSTerrainManager.cpp:692
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSTerrainManager_KillSDM {
@@ -748,7 +748,7 @@ void BGSTerrainManager::KillSDM()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407c3590
+// @f4 0x1407c3590  shared/distantterrain/BGSTerrainManager.cpp:1028
 namespace ns_BGSTerrainManager_UpdateLODLighting {
 class NiColor
 {
@@ -911,7 +911,7 @@ void BGSTerrainManager::UpdateLODLighting()
 }
 }   // namespace ns_BGSTerrainManager_UpdateLODLighting
 
-// @f4 0x1407c3fc0
+// @f4 0x1407c3fc0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_BGSTerrainNode {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1071,14 +1071,14 @@ template void BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::ConditionalRemov
 }   // namespace ns_BSTArray_ConditionalRemove_BGSTerrainNode
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x142a675c0
+// @f4 0x142a675c0  shared/distantterrain/BGSTerrainManager.cpp:54
 namespace ns_init_bShowLODInEditor {
 // src: PC_PDB_2019 0x142a675c0: bShowLODInEditor. One definition, two functions: its dynamic initializer 0x142a675c0 and its atexit
 // destructor 0x142bbedd0.
 SettingT<INIPrefSettingCollection> bShowLODInEditor("bShowLODInEditor:TerrainManager", false);
 }   // namespace ns_init_bShowLODInEditor
 
-// @f4 0x142a67620
+// @f4 0x142a67620  shared/distantterrain/BGSTerrainManager.cpp:53
 namespace ns_init_bUseNewTerrainSystem {
 // src: PC_PDB_2019 0x142a67620: bUseNewTerrainSystem. One definition, two functions: its dynamic initializer 0x142a67620 and its atexit
 // destructor 0x142bbee10.

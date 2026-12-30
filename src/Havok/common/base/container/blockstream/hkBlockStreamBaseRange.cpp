@@ -7,7 +7,7 @@
 #include <atomic>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14175eab0
+// @f4 0x14175eab0  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.cpp:17
 namespace hkBlockStreamBase
 {
 	struct Block

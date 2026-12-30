@@ -12,7 +12,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x142323070
+// @f4 0x142323070  Scaleform/render/render_viewport.h:137
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
 namespace Scaleform
 {
@@ -143,7 +143,7 @@ template bool Viewport::GetClippedRect<int>(Rect<int>* prect, bool orient) const
 }
 }   // namespace ns_Scaleform_Render_Viewport_GetClippedRect_int
 
-// @f4 0x142323310
+// @f4 0x142323310  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_ctor {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -165,7 +165,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_ctor(Object* pobj)
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_ctor
 
-// @f4 0x142323420
+// @f4 0x142323420  Scaleform/render/render_tessgen.h:63
 namespace ns_Scaleform_Render_MeshGenerator_ctor {
 namespace Scaleform {
 
@@ -251,7 +251,7 @@ MeshGenerator::MeshGenerator(MemoryHeap* h) throw()
 }
 }   // namespace ns_Scaleform_Render_MeshGenerator_ctor
 
-// @f4 0x142323510
+// @f4 0x142323510  Scaleform/render/Render_MeshKey.h:257
 namespace ns_Scaleform_Render_MeshKeyManager_ctor {
 struct Object
 {
@@ -293,7 +293,7 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHea
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor
 
-// @f4 0x1423239d0
+// @f4 0x1423239d0  Scaleform/render/render_tessgen.h:95
 namespace ns_Scaleform_Render_StrokeGenerator_ctor {
 struct StrokeGenerator;
 
@@ -359,7 +359,7 @@ StrokeGenerator* Scaleform_Render_StrokeGenerator_ctor(StrokeGenerator* apArg1, 
 }
 }   // namespace ns_Scaleform_Render_StrokeGenerator_ctor
 
-// @f4 0x142323b40
+// @f4 0x142323b40  Scaleform/render/Render_TreeCacheNode.h:496
 namespace ns_Scaleform_Render_TreeCacheRoot_ctor {
 struct Allocator;
 
@@ -485,7 +485,7 @@ TreeCacheRoot* Scaleform_Render_TreeCacheRoot_ctor(TreeCacheRoot* object, void* 
 }
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ctor
 
-// @f4 0x142323cc0
+// @f4 0x142323cc0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_GradientImage {
 class MemoryHeap
 {
@@ -538,7 +538,7 @@ void Scaleform_HashSet_dtor_GradientImage(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_GradientImage
 
-// @f4 0x142323d20
+// @f4 0x142323d20  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_PrimitiveFill {
 class MemoryHeap
 {
@@ -591,7 +591,7 @@ void Scaleform_HashSet_dtor_PrimitiveFill(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_PrimitiveFill
 
-// @f4 0x142323d80
+// @f4 0x142323d80  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_GradientImage {
 class MemoryHeap
 {
@@ -644,7 +644,7 @@ void Scaleform_HashSetBase_dtor_GradientImage(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_GradientImage
 
-// @f4 0x142323de0
+// @f4 0x142323de0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_PrimitiveFill {
 class MemoryHeap
 {
@@ -697,7 +697,7 @@ void Scaleform_HashSetBase_dtor_PrimitiveFill(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_PrimitiveFill
 
-// @f4 0x142323e40
+// @f4 0x142323e40  Scaleform/kernel/sf_hash.h:976
 namespace ns_Scaleform_HashSetLH_dtor_GradientImage {
 class MemoryHeap
 {
@@ -750,7 +750,7 @@ void Scaleform_HashSetLH_dtor_GradientImage(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetLH_dtor_GradientImage
 
-// @f4 0x142323ea0
+// @f4 0x142323ea0  Scaleform/kernel/sf_hash.h:976
 namespace ns_Scaleform_HashSetLH_dtor_PrimitiveFill {
 class MemoryHeap
 {
@@ -853,7 +853,7 @@ void Scaleform_Render_MeshGenerator_dtor(MeshGenerator* apThis)
 }
 }   // namespace ns_Scaleform_Render_MeshGenerator_dtor
 
-// @f4 0x142323fc0
+// @f4 0x142323fc0  Scaleform/render/Render_MeshKey.h:259
 namespace ns_Scaleform_Render_MeshKeyManager_dtor {
 // Vtable of the derived object.  src: reasoned name
 extern "C" char Scaleform_Render_MeshKeyManager_vftable[];
@@ -884,7 +884,7 @@ void Scaleform_Render_MeshKeyManager_dtor(MeshKeyManager* self)
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_dtor
 
-// @f4 0x142323ff0
+// @f4 0x142323ff0  Scaleform/render/Render_Primitive.h:726
 namespace ns_Scaleform_Render_PrimitiveFillManager_dtor {
 
 class MemoryHeap
@@ -991,7 +991,7 @@ void Scaleform_Render_StrokeGenerator_dtor(StrokeGenerator* apThis)
 }
 }   // namespace ns_Scaleform_Render_StrokeGenerator_dtor
 
-// @f4 0x142324330
+// @f4 0x142324330  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1013,7 +1013,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign(
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GlyphCache_operator_assign
 
-// @f4 0x142324370
+// @f4 0x142324370  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshKeyManager_operator_assign {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1304,7 +1304,7 @@ void** Scaleform_Render_VertexPath_scalar_deleting_dtor(void** apThis, unsigned 
 	return apThis;
 }
 
-// @f4 0x142324640
+// @f4 0x142324640  Scaleform/render/Renderer2DImpl.cpp:425
 void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, uint64_t meshNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(meshNode);
@@ -1318,7 +1318,7 @@ void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, u
     }
 }
 
-// @f4 0x142324670
+// @f4 0x142324670  Scaleform/render/Render_HAL.h:642
 uint64_t Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -1330,7 +1330,7 @@ uint64_t Scaleform_Render_HAL_AddNotify(uint64_t self, uint64_t notify)
     return value4;
 }
 
-// @f4 0x142324690
+// @f4 0x142324690  Scaleform/render/render_containers.h:235
 // Array stored in pages of 16 pointer-sized items.
 struct PagedArray
 {
@@ -1350,7 +1350,7 @@ void*& PagedArray::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16
     return pages[index >> 4][index & 15];
 }
 
-// @f4 0x1423246b0
+// @f4 0x1423246b0  Scaleform/render/Renderer2DImpl.cpp:104
 namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay {
 struct Handle
 {
@@ -1383,7 +1383,7 @@ void Renderer2DImpl::BeginDisplay(const Handle* backgroundColor, const Viewport*
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_BeginDisplay
 
-// @f4 0x142324750
+// @f4 0x142324750  Scaleform/render/Renderer2DImpl.cpp:71
 extern "C" void Scaleform_Render_MeshKeyManager_ProcessKillList(void* self);
 extern "C" void Scaleform_Render_GlyphCache_OnBeginFrame(void* self);
 
@@ -1405,7 +1405,7 @@ extern "C" void Scaleform_Render_Renderer2DImpl_BeginFrame(Cls* self)
     reinterpret_cast<void(*)(void*)>(vtbl[5])(self->unk50);
 }
 
-// @f4 0x142324b60
+// @f4 0x142324b60  Scaleform/render/Renderer2DImpl.cpp:109
 namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay {
 struct Renderer2DImpl;
 
@@ -1433,7 +1433,7 @@ void Renderer2DImpl::EndDisplay()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay
 
-// @f4 0x142324b90
+// @f4 0x142324b90  Scaleform/render/Renderer2DImpl.cpp:79
 namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame {
 struct HAL
 {
@@ -1473,7 +1473,7 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_EndFrame()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame
 
-// @f4 0x142324e90
+// @f4 0x142324e90  Scaleform/render/Renderer2DImpl.cpp:219
 class DispatchInterface_1a {
 public:
 
@@ -1491,7 +1491,7 @@ void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
     return;
 }
 
-// @f4 0x142324ec0
+// @f4 0x142324ec0  Scaleform/render/Renderer2DImpl.cpp:231
 namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush {
 namespace Scaleform {
 namespace Render {
@@ -1523,7 +1523,7 @@ void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EntryFlush
 
-// @f4 0x142324ed0
+// @f4 0x142324ed0  Scaleform/render/Render_Context.h:498
 // Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
 class RenderNotify {
@@ -1547,7 +1547,7 @@ void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Ex
     inner->Unk03();
 }
 
-// @f4 0x142324ee0
+// @f4 0x142324ee0  Scaleform/render/Renderer2DImpl.cpp:99
 namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
 // Scaleform_Render_Renderer2DImpl_FinishFrame: calls virtual function 7 of the object held at +0x50.
 // src: reasoned (name unknown)
@@ -1585,7 +1585,7 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_FinishFrame()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame
 
-// @f4 0x142324ef0
+// @f4 0x142324ef0  Scaleform/render/Renderer2DImpl.cpp:366
 namespace ns_Scaleform_Render_Renderer2DImpl_ForceUpdateImages {
 struct TreeCacheRoot;
 
@@ -1645,7 +1645,7 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* pco
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_ForceUpdateImages
 
-// @f4 0x142324f90
+// @f4 0x142324f90  Scaleform/render/render_viewport.h:193
 namespace ns_Scaleform_Render_Viewport_GetCullRectF {
 namespace Scaleform
 {
@@ -1715,7 +1715,7 @@ bool Viewport::GetCullRectF(Rect<float>* prect, bool orient) const
 }
 }   // namespace ns_Scaleform_Render_Viewport_GetCullRectF
 
-// @f4 0x142325030
+// @f4 0x142325030  Scaleform/render/render_tessdefs.h:122
 struct Scaleform_Render_VertexPath_GetLastX_Entry
 {
     float    value;
@@ -1739,7 +1739,7 @@ float Scaleform_Render_VertexPath_GetLastX_Deque::Scaleform_Render_VertexPath_Ge
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x142325060
+// @f4 0x142325060  Scaleform/render/render_tessdefs.h:123
 struct Scaleform_Render_VertexPath_GetLastY_Entry
 {
     float    first;
@@ -1763,7 +1763,7 @@ float Scaleform_Render_VertexPath_GetLastY_Deque::Scaleform_Render_VertexPath_Ge
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x142325090
+// @f4 0x142325090  Scaleform/render/Render_Primitive.h:1135
 struct UpdateNode
 {
     uint8_t unk00;
@@ -1781,13 +1781,13 @@ ComplexMesh* Scaleform_Render_ComplexMesh_UpdateNode_GetMesh(UpdateNode* member)
     return reinterpret_cast<ComplexMesh*>(reinterpret_cast<uint8_t*>(member) - 0xA0);
 }
 
-// @f4 0x1423250a0
+// @f4 0x1423250a0  Scaleform/render/render_tessdefs.h:135
 // Does nothing (an empty override or callback).
 void Scaleform_Render_VertexPath_GetMesh()
 {
 }
 
-// @f4 0x1423250b0
+// @f4 0x1423250b0  Scaleform/render/Renderer2DImpl.cpp:66
 struct Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Data
 {
     uint64_t unk00;
@@ -1876,26 +1876,26 @@ void* Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig_Object::Scaleform_Rende
     return data ? data->part : NULL;
 }
 
-// @f4 0x1423250e0
+// @f4 0x1423250e0  Scaleform/render/render_tessdefs.h:132
 // Returns zero.
 int Scaleform_Render_VertexPath_GetMeshCount() { return 0; }
 
-// @f4 0x1423250f0
+// @f4 0x1423250f0  Scaleform/render/render_tessdefs.h:134
 // Returns zero.
 int Scaleform_Render_VertexPath_GetMeshTriangleCount() { return 0; }
 
-// @f4 0x142325100
+// @f4 0x142325100  Scaleform/render/render_tessdefs.h:133
 // Returns zero.
 int Scaleform_Render_VertexPath_GetMeshVertexCount() { return 0; }
 
-// @f4 0x142325110
+// @f4 0x142325110  Scaleform/render/Render_TreeCacheNode.h:518
 // Returns its argument unchanged.
 void* Scaleform_Render_TreeCacheRoot_GetThis(void* object)
 {
     return object;
 }
 
-// @f4 0x142325120
+// @f4 0x142325120  Scaleform/render/Render_HAL.h:700
 // Stand-in for the class that owns Scaleform_Render_HAL_GetThreadCommandQueue; its layout is not yet in the
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
@@ -1926,21 +1926,21 @@ void* Unk::Scaleform_Render_HAL_GetThreadCommandQueue()
     return unk78;
 }
 
-// @f4 0x142325130
+// @f4 0x142325130  Scaleform/render/render_tessdefs.h:137
 // Does nothing (an empty override or callback).
 void Scaleform_Render_VertexPath_GetTrianglesI16()
 {
 }
 
-// @f4 0x142325140
+// @f4 0x142325140  Scaleform/render/render_tessdefs.h:131
 // Returns zero.
 int Scaleform_Render_VertexPath_GetVertexCount() { return 0; }
 
-// @f4 0x142325150
+// @f4 0x142325150  Scaleform/render/render_tessdefs.h:136
 // Returns zero.
 int Scaleform_Render_VertexPath_GetVertices() { return 0; }
 
-// @f4 0x142325160
+// @f4 0x142325160  Scaleform/render/Render_TreeNode.h:586
 struct TargetStruct
 {
     uint8_t unk00[0xa0];
@@ -1958,7 +1958,7 @@ extern "C" bool Scaleform_Render_TreeRoot_NodeData_HasViewport(TargetStruct* sel
     return false;
 }
 
-// @f4 0x142325180
+// @f4 0x142325180  Scaleform/render/render_types2d.h:754
 uint8_t Scaleform_Render_Rect_int_IntersectRect(uint64_t self, uint64_t pdest, uint64_t r)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(r + 0x4);
@@ -1996,7 +1996,7 @@ uint8_t Scaleform_Render_Rect_int_IntersectRect(uint64_t self, uint64_t pdest, u
     return 0;
 }
 
-// @f4 0x1423251f0
+// @f4 0x1423251f0  Scaleform/render/render_types2d.h:727
 namespace ns_Scaleform_Render_Rect_int_Intersects {
 struct Arg1;
 struct Object;
@@ -2037,19 +2037,19 @@ unsigned char Scaleform_Render_Rect_int_Intersects(Object* apThis, Arg1* r)
 }
 }   // namespace ns_Scaleform_Render_Rect_int_Intersects
 
-// @f4 0x142325220
+// @f4 0x142325220  Scaleform/kernel/sf_hash.h:157
 bool Scaleform_HashsetCachedEntry_IsEmpty_GradientImage(const uint64_t* self)
 {
     return *self == 0xfffffffffffffffeULL;
 }
 
-// @f4 0x142325230
+// @f4 0x142325230  Scaleform/kernel/sf_hash.h:157
 bool Scaleform_HashsetCachedEntry_IsEmpty_PrimitiveFill(const uint64_t* self)
 {
     return *self == 0xfffffffffffffffeULL;
 }
 
-// @f4 0x142325240
+// @f4 0x142325240  Scaleform/render/Render_TreeCacheNode.h:271
 // An object with packed flags at +0x4a.  src: reasoned name
 struct TreeCacheNode {
     char unknown000[0x4a];
@@ -2064,14 +2064,14 @@ uint32_t TreeCacheNode::Scaleform_Render_TreeCacheNode_IsMaskNode() const
     return (Flags >> 5) & 1;
 }
 
-// @f4 0x142325250
+// @f4 0x142325250  Scaleform/kernel/sf_list.h:154
 // Whether the two pointers are equal.
 bool Scaleform_List_IsNull_ComplexMesh(const void* a, const void* b)
 {
     return b == a;
 }
 
-// @f4 0x142325260
+// @f4 0x142325260  Scaleform/render/render_viewport.h:127
 // Reasoned: whether both words are nonzero.
 struct Scaleform_Render_Viewport_IsValid_Pair
 {
@@ -2088,7 +2088,7 @@ bool Scaleform_Render_Viewport_IsValid_Pair::Scaleform_Render_Viewport_IsValid()
     return false;
 }
 
-// @f4 0x142325280
+// @f4 0x142325280  Scaleform/render/Renderer2DImpl.cpp:401
 namespace ns_Scaleform_Render_Renderer2DImpl_OnHALEvent {
 struct Renderer2DImpl {
     char pad0[0x18];
@@ -2122,7 +2122,7 @@ void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int type) 
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_OnHALEvent
 
-// @f4 0x142325400
+// @f4 0x142325400  Scaleform/render/Renderer2DImpl.cpp:115
 namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam {
 class HAL {
 public:
@@ -2175,7 +2175,7 @@ uint64_t Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint6
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam
 
-// @f4 0x142325520
+// @f4 0x142325520  Scaleform/render/render_tessdefs.h:129
 namespace ns_Scaleform_Render_VertexPath_StretchTo {
 struct Arg1;
 
@@ -2201,13 +2201,13 @@ Arg1* Scaleform_Render_VertexPath_StretchTo(void*, Arg1* apArg1)
 }
 }   // namespace ns_Scaleform_Render_VertexPath_StretchTo
 
-// @f4 0x142325540
+// @f4 0x142325540  Scaleform/render/render_tessdefs.h:128
 // Does nothing (an empty override or callback).
 void Scaleform_Render_VertexPath_Transform()
 {
 }
 
-// @f4 0x142325550
+// @f4 0x142325550  Scaleform/render/Renderer2DImpl.cpp:433
 namespace ns_Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes {
 // Win32 critical section (40 bytes on x64).
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
@@ -2271,7 +2271,7 @@ void Renderer2DImpl::UpdateComplexMeshes()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes
 
-// @f4 0x142b24630
+// @f4 0x142b24630  Scaleform/kernel/sf_array.h:61
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

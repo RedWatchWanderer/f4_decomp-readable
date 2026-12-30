@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 
-// @f4 0x1413d61d0
+// @f4 0x1413d61d0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 
@@ -457,7 +457,7 @@ template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<floa
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings
 
-// @f4 0x1413d6260
+// @f4 0x1413d6260  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 

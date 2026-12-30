@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fd4490
+// @f4 0x141fd4490  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.cpp:16
 namespace ns_hkbTransformVectorModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd4490 hkbTransformVectorModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -28,7 +28,7 @@ hkbTransformVectorModifierInternalState* hkbTransformVectorModifier_createIntern
 }
 }   // namespace ns_hkbTransformVectorModifier_createInternalState
 
-// @f4 0x141fd44e0
+// @f4 0x141fd44e0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.cpp:21
 struct Source
 {
     uint8_t unk00[0x90];
@@ -46,7 +46,7 @@ void hkbTransformVectorModifier_getInternalState(Source* src, Dest* dst)
     dst->value = src->value;
 }
 
-// @f4 0x141fd4500
+// @f4 0x141fd4500  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.cpp:28
 struct Target
 {
     uint8_t unk00[0x90];
@@ -58,7 +58,7 @@ void hkbTransformVectorModifier_setInternalState(Target* target, const uint8_t* 
     target->value = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 
-// @f4 0x141fd4510
+// @f4 0x141fd4510  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -76,7 +76,7 @@ Object* hkbTransformVectorModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd4530
+// @f4 0x141fd4530  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:24
 namespace ns_hkbTransformVectorModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

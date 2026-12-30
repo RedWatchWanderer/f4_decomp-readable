@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea010
+// @f4 0x141dea010  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesReflection.cpp:82
 extern unsigned char hkcdPlanarGeometryPrimitivesPlaneClass[];
 
 void* hkcdPlanarGeometryPrimitives_Plane_staticClass()
@@ -12,7 +12,7 @@ void* hkcdPlanarGeometryPrimitives_Plane_staticClass()
     return hkcdPlanarGeometryPrimitivesPlaneClass;
 }
 
-// @f4 0x141dea020
+// @f4 0x141dea020  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesReflection.cpp:89
 // src: PC_PDB_2019 0x141dea020
 extern "C" void hkcdPlanarGeometryPrimitives_Plane_ctor(void* p);
 
@@ -20,12 +20,12 @@ extern "C" void finishLoadedObjecthkcdPlanarGeometryPrimitivesPlane(void* p) {
     if (p) hkcdPlanarGeometryPrimitives_Plane_ctor(p);
 }
 
-// @f4 0x141dea040
+// @f4 0x141dea040  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesReflection.cpp:95
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdPlanarGeometryPrimitivesPlane() {
 }
 
-// @f4 0x141dea050
+// @f4 0x141dea050  Havok/geometry/collide/datastructures/planar/primitives/hkcdPlanarGeometryPrimitives.h:62
 namespace hkcdPlanarGeometryPrimitives {
 class Plane {
 public:
@@ -38,7 +38,7 @@ void * hkcdPlanarGeometryPrimitives::Plane::operator new(unsigned __int64, void 
     return arg1;
 }
 
-// @f4 0x142b01ea0
+// @f4 0x142b01ea0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesReflection.cpp:79
 // src: reasoned
 extern uint8_t hkcdPlanarGeometryPrimitivesPlaneClass[];
 // src: reasoned

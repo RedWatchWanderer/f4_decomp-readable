@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x14082eca0
+// @f4 0x14082eca0  shared/camera/TESCameraState.cpp:58
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &o) {

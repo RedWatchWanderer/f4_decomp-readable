@@ -8,7 +8,7 @@ extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkgpConvexHull[16 * 4];
 }
 
-// @f4 0x14181a3d0
+// @f4 0x14181a3d0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2269
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
 

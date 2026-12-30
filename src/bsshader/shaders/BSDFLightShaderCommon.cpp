@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x1428db980
+// @f4 0x1428db980  bsshader/shaders/BSDFLightShaderCommon.cpp:31
 // 0 for 0, otherwise the bit 1 << (value + 18).
 uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t auiSetting)
 {
@@ -12,7 +12,7 @@ uint32_t BSDFLightShaderCommonFeatures_ConvertFilterSettingToFeature(uint32_t au
     return 1 << (auiSetting + 18);
 }
 
-// @f4 0x1428db9a0
+// @f4 0x1428db9a0  bsshader/shaders/BSDFLightShaderCommon.cpp:41
 // BSDFLightShaderVertexConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
@@ -27,14 +27,14 @@ const char* BSDFLightShaderVertexConstants_GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x1428db9c0
+// @f4 0x1428db9c0  bsshader/shaders/BSDFLightShaderCommon.cpp:54
 // 4 for zero, 0 otherwise.
 uint32_t BSDFLightShaderVertexConstants_GetSize(int32_t auiIndex)
 {
     return auiIndex ? 0 : 4;
 }
 
-// @f4 0x1428db9e0
+// @f4 0x1428db9e0  bsshader/shaders/BSDFLightShaderCommon.cpp:66
 namespace BSDFLightShaderPixelConstants {
     const char* GetString(uint32_t index);
 }
@@ -83,7 +83,7 @@ const char* BSDFLightShaderPixelConstants::GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x1428dbae0
+// @f4 0x1428dbae0  bsshader/shaders/BSDFLightShaderCommon.cpp:96
 // Maps a type code (with its flag byte) to a category: 9 depends on flag bit 1
 uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiIndex, uint8_t auiTechnique) {
     if (auiIndex == 9)
@@ -104,7 +104,7 @@ uint32_t BSDFLightShaderPixelConstants_GetSize(uint32_t auiIndex, uint8_t auiTec
     }
 }
 
-// @f4 0x1428dbb70
+// @f4 0x1428dbb70  bsshader/shaders/BSDFLightShaderCommon.cpp:135
 extern unsigned char str_DiffuseAlbedoSpecPowSampler[];
 extern unsigned char str_NormalSampler[];
 extern unsigned char str_AmbientMatIDSampler[];
@@ -160,7 +160,7 @@ Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
     }
 }
 
-// @f4 0x1428dbc10
+// @f4 0x1428dbc10  bsshader/shaders/BSDFLightShaderCommon.cpp:160
 // One keyword pair the light-keyword builder appends: a shader keyword and its
 // value (the value is empty for boolean flags).  src: reasoned name from the
 // keyword strings the builder emits.
@@ -271,13 +271,13 @@ LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* a
     return apMacros;
 }
 
-// @f4 0x1428dbfb0
+// @f4 0x1428dbfb0  bsshader/shaders/BSDFLightShaderCommon.cpp:289
 int BSDFLightShaderMacros_GetVertexShaderID()
 {
     return 0;
 }
 
-// @f4 0x1428dbfc0
+// @f4 0x1428dbfc0  bsshader/shaders/BSDFLightShaderCommon.cpp:298
 // name: caller BSDFLightShader::SetupTechnique
 
 // src: reasoned name (clears the bits of a form's change flags that are not allowed to persist)
@@ -290,7 +290,7 @@ uint32_t BSDFLightShader_SanitizeTechniqueFlags(uint32_t auiID)
     return auiID;
 }
 
-// @f4 0x1428dbff0
+// @f4 0x1428dbff0  bsshader/shaders/BSDFLightShaderCommon.cpp:339
 // Reports a zero result; the caller only reads the returned status.
 int BSDFLightShaderMacros_GetShaderVersion(int status)
 {

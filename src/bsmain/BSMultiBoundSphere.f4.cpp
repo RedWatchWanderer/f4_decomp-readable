@@ -6,7 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x141cc7270
+// @f4 0x141cc7270  bsmain/BSMultiBoundSphere.cpp:46
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;struct Vector {float x,y,z;};
 struct __declspec(novtable) Base_BSMultiBoundShape_ctor {

@@ -16,7 +16,7 @@
 #include "MemoryManager.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409dd170
+// @f4 0x1409dd170  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,7 +31,7 @@ PairB220* VATSEmotions_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     return self;
 }
 
-// @f4 0x1409dd190
+// @f4 0x1409dd190  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +55,7 @@ bool HolderStub::VATSEmotions_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1409dd1d0
+// @f4 0x1409dd1d0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& VATSEmotions_lambda_3917b636_ctor(const Handle32& other);
@@ -70,7 +70,7 @@ Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x1409dd1e0
+// @f4 0x1409dd1e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSEmotions_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -90,7 +90,7 @@ bool VATSEmotions_lambda_3917b636_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_VATSEmotions_lambda_3917b636_operator_call
 
-// @f4 0x1409dd230
+// @f4 0x1409dd230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATSEmotions_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -110,7 +110,7 @@ bool VATSEmotions_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_VATSEmotions_lambda_4b841932_operator_call
 
-// @f4 0x1409dd290
+// @f4 0x1409dd290  game/ai/AIProcess.h:1380
 namespace ns_VATSEmotions_lambda_f2983797_operator_call {
 class VisitedItem;
 
@@ -124,7 +124,7 @@ uint32_t VATSEmotions_lambda_f2983797_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_VATSEmotions_lambda_f2983797_operator_call
 
-// @f4 0x1409dd2c0
+// @f4 0x1409dd2c0  game/ai/AIProcess.h:1395
 namespace ns_VATSEmotions_lambda_c41512d4_operator_call {
 class VisitedItem;
 
@@ -138,7 +138,7 @@ uint32_t VATSEmotions_lambda_c41512d4_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_VATSEmotions_lambda_c41512d4_operator_call
 
-// @f4 0x1409dd2e0
+// @f4 0x1409dd2e0  game/ai/VATSEmotions.cpp:89
 namespace ns_FaceEmotionalIdles_InitVATSFaceIdles {
 void VATSEvents_RegisterForCommandEvent(void* object);
 void VATSEvents_RegisterForModeChange(void (*callback)());
@@ -153,7 +153,7 @@ void FaceEmotionalIdles_InitVATSFaceIdles() {
 }
 }   // namespace ns_FaceEmotionalIdles_InitVATSFaceIdles
 
-// @f4 0x1409dd310
+// @f4 0x1409dd310  game/ai/VATSEmotions.cpp:95
 namespace ns_FaceEmotionalIdles_KillVATSFaceIdles {
 struct RegistryEntry;
 extern RegistryEntry mgr_at_8;
@@ -169,7 +169,7 @@ void FaceEmotionalIdles_KillVATSFaceIdles()
 }
 }   // namespace ns_FaceEmotionalIdles_KillVATSFaceIdles
 
-// @f4 0x1409dd350
+// @f4 0x1409dd350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSEmotions_lambda_2959e1a8_operator_call {
 class RegistryItem;
 
@@ -189,7 +189,7 @@ bool VATSEmotions_lambda_2959e1a8_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_VATSEmotions_lambda_2959e1a8_operator_call
 
-// @f4 0x1409dd3d0
+// @f4 0x1409dd3d0  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -207,7 +207,7 @@ bool VATSEmotions_lambda_169c4059_operator_call(const RegistryKey* key, Registry
     return false;
 }
 
-// @f4 0x1409dd460
+// @f4 0x1409dd460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATSEmotions_lambda_f5da435d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -220,7 +220,7 @@ bool VATSEmotions_lambda_f5da435d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_VATSEmotions_lambda_f5da435d_operator_call
 
-// @f4 0x1409dd480
+// @f4 0x1409dd480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATSEmotions_lambda_f5da435d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -232,7 +232,7 @@ bool VATSEmotions_lambda_f5da435d_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_VATSEmotions_lambda_f5da435d_helper_func_cdecl
 
-// @f4 0x1409dd4d0
+// @f4 0x1409dd4d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATSEmotions_lambda_f4cfb301_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -252,7 +252,7 @@ bool VATSEmotions_lambda_f4cfb301_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_VATSEmotions_lambda_f4cfb301_operator_call
 
-// @f4 0x1409dd520
+// @f4 0x1409dd520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATSEmotions_lambda_f4cfb301_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -272,7 +272,7 @@ bool VATSEmotions_lambda_f4cfb301_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_VATSEmotions_lambda_f4cfb301_helper_func_cdecl
 
-// @f4 0x1409dd5c0
+// @f4 0x1409dd5c0  game/ai/AIProcess.h:1441
 namespace ns_VATSEmotions_lambda_5d33b360_operator_call {
 struct Target;
 
@@ -293,7 +293,7 @@ int VATSEmotions_lambda_5d33b360_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_VATSEmotions_lambda_5d33b360_operator_call
 
-// @f4 0x1409dd600
+// @f4 0x1409dd600  game/ai/AIProcess.h:1453
 namespace ns_VATSEmotions_lambda_40d54f6f_operator_call {
 class VisitedItem;
 
@@ -308,7 +308,7 @@ uint32_t VATSEmotions_lambda_40d54f6f_operator_call(VisitedItem* const* const& h
 }
 }   // namespace ns_VATSEmotions_lambda_40d54f6f_operator_call
 
-// @f4 0x1409dd640
+// @f4 0x1409dd640  game/ai/AIProcess.h:1441
 namespace ns_VATSEmotions_lambda_1f952b89_operator_call {
 struct Target;
 
@@ -416,7 +416,7 @@ void* VATSFaceEmotionManager_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_VATSFaceEmotionManager_scalar_deleting_dtor
 
-// @f4 0x1409dd800
+// @f4 0x1409dd800  game/ai/VATSEmotions.cpp:24
 struct Object;
 struct Object2;
 struct Object3;
@@ -483,7 +483,7 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
     return 0;
 }
 
-// @f4 0x142a748a0
+// @f4 0x142a748a0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions();
 int atexit_atonexit(void (*callback)());
@@ -501,7 +501,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEm
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions);
 }
 
-// @f4 0x142a748d0
+// @f4 0x142a748d0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -510,7 +510,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a748e0
+// @f4 0x142a748e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions;
@@ -521,7 +521,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSEmotions
 
-// @f4 0x142a748f0
+// @f4 0x142a748f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions;
@@ -532,7 +532,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSEmotions
 
-// @f4 0x142a74900
+// @f4 0x142a74900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions;
@@ -543,7 +543,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSEmotions
 
-// @f4 0x142a74910
+// @f4 0x142a74910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions;
@@ -554,7 +554,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATSEmotions
 
-// @f4 0x142a74920
+// @f4 0x142a74920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VATSEmotions {
 extern float DEG_1_VATSEmotions;
 extern float real_41700000;
@@ -566,7 +566,7 @@ void init_DEG_15_VATSEmotions()
 }
 }   // namespace ns_init_DEG_15_VATSEmotions
 
-// @f4 0x142a74940
+// @f4 0x142a74940  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_VATSEmotions {
 extern float DEG_TO_RAD_VATSEmotions;
 extern float DEG_1_VATSEmotions;
@@ -577,7 +577,7 @@ void init_DEG_1_VATSEmotions()
 }
 }   // namespace ns_init_DEG_1_VATSEmotions
 
-// @f4 0x142a74960
+// @f4 0x142a74960  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_VATSEmotions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -586,7 +586,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSEmotions()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSEmotions, 0);
 }
 
-// @f4 0x142a74970
+// @f4 0x142a74970  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSEmotions {
 extern float fHk2BSScaleSC_VATSEmotions;
 extern float fBS2HkScaleSC_VATSEmotions;
@@ -598,7 +598,7 @@ float init_bhkConvert_fBS2HkScaleSC_VATSEmotions()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSEmotions
 
-// @f4 0x142a74990
+// @f4 0x142a74990  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSEmotions {
 extern float DEG_15_VATSEmotions;
 extern float fMaxAngleToConsiderForwardC_VATSEmotions;
@@ -609,7 +609,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSEmotions()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSEmotions
 
-// @f4 0x142a749b0
+// @f4 0x142a749b0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSEmotions {
 extern float DEG_15_VATSEmotions;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSEmotions;
@@ -620,7 +620,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSEmotions
 
-// @f4 0x142a749d0
+// @f4 0x142a749d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_VATSEmotions {
 extern float DEG_1_VATSEmotions;
 extern float fSmallAngleS_VATSEmotions;
@@ -631,7 +631,7 @@ void init_Movement_Constants_fSmallAngleS_VATSEmotions()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_VATSEmotions
 
-// @f4 0x142a749f0
+// @f4 0x142a749f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSEmotions {
 extern float DEG_1_VATSEmotions;
 extern float fSmallAngleSpeedS_VATSEmotions;
@@ -642,7 +642,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATSEmotions()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSEmotions
 
-// @f4 0x142a74a10
+// @f4 0x142a74a10  game/ai/VATSEmotions.cpp:84
 namespace ns_init_mgr {
 void atexit_mgr();
 int atexit_atonexit(void (*fn)());
@@ -655,7 +655,7 @@ int RegisterExitDestructor_VATSFaceEmotionManager()
 }
 }   // namespace ns_init_mgr
 
-// @f4 0x142a74a20
+// @f4 0x142a74a20  game/ai/VATSEmotions.cpp:19
 namespace ns_init_sShooting {
 class BSFixedString;
 
@@ -671,7 +671,7 @@ void init_sShooting()
 }
 }   // namespace ns_init_sShooting
 
-// @f4 0x142a74a50
+// @f4 0x142a74a50  game/ai/VATSEmotions.cpp:18
 class BSFixedString;
 
 extern BSFixedString sSighting;
@@ -685,7 +685,7 @@ void init_sSighting()
     atexit_atonexit(atexit_sSighting);
 }
 
-// @f4 0x142a74a80
+// @f4 0x142a74a80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSEmotions {
 extern float fBS2HkScaleSC_VATSEmotions;
 extern float vBS2HkScaleSC_VATSEmotions;
@@ -700,7 +700,7 @@ void init_bhkConvert_vBS2HkScaleSC_VATSEmotions()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSEmotions
 
-// @f4 0x142a74ab0
+// @f4 0x142a74ab0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSEmotions {
 extern float fHk2BSScaleSC_VATSEmotions;
 extern float vHk2BSScaleSC_VATSEmotions;

@@ -10,7 +10,7 @@
 #include "TESForm.h"
 #include "types/BGSListForm.h"
 
-// @f4 0x1413d35c0
+// @f4 0x1413d35c0  game/script/bindings/BGSListFormBindings.cpp:22
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindListFormTypeToScript(void** owner)
@@ -20,7 +20,7 @@ void GameScript_BindListFormTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x5E, "FormList");
 }
 
-// @f4 0x1413d35e0
+// @f4 0x1413d35e0  game/script/bindings/BGSListFormBindings.cpp:34
 namespace ns_GameScript_mem_FormList_Find {
 uint32_t GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 uint32_t BGSListForm_GetItemIndex(char*, char*);
@@ -37,7 +37,7 @@ uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apS
 }
 }   // namespace ns_GameScript_mem_FormList_Find
 
-// @f4 0x1413d3630
+// @f4 0x1413d3630  game/script/bindings/BGSListFormBindings.cpp:47
 namespace ns_GameScript_mem_FormList_GetSize {
 int BGSListForm_QSizeOfArray(void* node);
 
@@ -69,7 +69,7 @@ int GameScript_mem_FormList_GetSize(Node* apVM, Node* auiStackID, Node* apSelf)
 }
 }   // namespace ns_GameScript_mem_FormList_GetSize
 
-// @f4 0x1413d3670
+// @f4 0x1413d3670  game/script/bindings/BGSListFormBindings.cpp:58
 namespace ns_GameScript_BindListFormToScript {
 class BGSListForm;
 struct NativeFunctionBase;
@@ -223,7 +223,7 @@ void GameScript_BindListFormToScript(PapyrusVM** apVM) {
 }
 }   // namespace ns_GameScript_BindListFormToScript
 
-// @f4 0x1413d3a20
+// @f4 0x1413d3a20  game/script/bindings/BGSListFormBindings.cpp:60
 #pragma push_macro("F4_BGS_LIST_FORM_DECL")
 namespace ns_GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm {
 #ifndef F4_BGS_LIST_FORM_DECL
@@ -237,7 +237,7 @@ void GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm(void*
 }   // namespace ns_GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm
 #pragma pop_macro("F4_BGS_LIST_FORM_DECL")
 
-// @f4 0x1413d3a40
+// @f4 0x1413d3a40  game/script/bindings/BGSListFormBindings.cpp:62
 #pragma push_macro("F4_BGS_LIST_FORM_DECL")
 namespace ns_GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt {
 #ifndef F4_BGS_LIST_FORM_DECL
@@ -251,7 +251,7 @@ TESForm* GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt(void*
 }   // namespace ns_GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt
 #pragma pop_macro("F4_BGS_LIST_FORM_DECL")
 
-// @f4 0x1413d3a60
+// @f4 0x1413d3a60  game/script/bindings/BGSListFormBindings.cpp:64
 namespace ns_GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm {
 class BGSListForm;
 class TESForm;
@@ -263,7 +263,7 @@ bool GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm(void*
 }
 }   // namespace ns_GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm
 
-// @f4 0x1413d3a80
+// @f4 0x1413d3a80  game/script/bindings/BGSListFormBindings.cpp:65
 #pragma push_macro("F4_BGS_LIST_FORM_DECL")
 namespace ns_GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm {
 #ifndef F4_BGS_LIST_FORM_DECL
@@ -277,7 +277,7 @@ void GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_Remov
 }   // namespace ns_GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm
 #pragma pop_macro("F4_BGS_LIST_FORM_DECL")
 
-// @f4 0x1413d3aa0
+// @f4 0x1413d3aa0  game/script/bindings/BGSListFormBindings.cpp:66
 namespace ns_GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert {
 class BGSListForm;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -290,7 +290,7 @@ void GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert(void* a
 }
 }   // namespace ns_GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert
 
-// @f4 0x1413d3ce0
+// @f4 0x1413d3ce0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSListFormBindings {
 class ObjectTypeInfo
 {
@@ -422,7 +422,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSListFormBindings(ScriptObjectPtr& 
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESForm_BGSListFormBindings
 
-// @f4 0x1413d3db0
+// @f4 0x1413d3db0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -471,7 +471,7 @@ NativeFunction* BSScript_NativeFunction0_BGSListForm_unsigned_int_ctor(NativeFun
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_ctor
 
-// @f4 0x1413d3e30
+// @f4 0x1413d3e30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BGSListForm_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -659,7 +659,7 @@ void* BSScript_NativeFunction1_BGSListForm_bool_TESForm_scalar_deleting_dtor(voi
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_scalar_deleting_dtor
 
-// @f4 0x1413d4780
+// @f4 0x1413d4780  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSListForm_0_BGSListFormBindings_2 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -700,7 +700,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSListForm_0_BGSListFormBindings_2
 
-// @f4 0x1413d4860
+// @f4 0x1413d4860  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_TESForm_0_BGSListFormBindings_2 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -741,7 +741,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_TESForm_0_BGSListFormBindings_2
 
-// @f4 0x1413d4940
+// @f4 0x1413d4940  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_bool_TESForm {
 // The object the native function is bound to.
 struct Self;
@@ -827,7 +827,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_bool_TESForm(Loca
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_bool_TESForm
 
-// @f4 0x1413d4a10
+// @f4 0x1413d4a10  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -842,7 +842,7 @@ bool BSScript_NativeFunction0_BGSListForm_unsigned_int_HasStub(Attached12ed* sel
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_HasStub
 
-// @f4 0x1413d4a20
+// @f4 0x1413d4a20  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSListForm_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -857,7 +857,7 @@ bool BSScript_NativeFunction0_BGSListForm_void_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSListForm_void_HasStub
 
-// @f4 0x1413d4a30
+// @f4 0x1413d4a30  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -872,7 +872,7 @@ bool BSScript_NativeFunction1_BGSListForm_int_TESForm_HasStub(Attached12ed* self
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_HasStub
 
-// @f4 0x1413d4a40
+// @f4 0x1413d4a40  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -887,7 +887,7 @@ bool BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_HasStub(Attached1
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_HasStub
 
-// @f4 0x1413d4a50
+// @f4 0x1413d4a50  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -902,7 +902,7 @@ bool BSScript_NativeFunction1_BGSListForm_void_TESForm_HasStub(Attached12ed* sel
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_HasStub
 
-// @f4 0x1413d4a60
+// @f4 0x1413d4a60  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -917,7 +917,7 @@ bool BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub(Attached12ed* sel
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_HasStub
 
-// @f4 0x1413d4a70
+// @f4 0x1413d4a70  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSListForm_IsValid();
@@ -930,7 +930,7 @@ bool NiObject::BSScript_SelfTraits_BGSListForm_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413d4a80
+// @f4 0x1413d4a80  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_MarshallAndDispatch {
 class BGSListForm;
 
@@ -998,7 +998,7 @@ template bool NativeFunction0<BGSListForm, uint32_t>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BGSListForm_unsigned_int_MarshallAndDispatch
 
-// @f4 0x1413d4ae0
+// @f4 0x1413d4ae0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSListForm_void_MarshallAndDispatch {
 class BGSListForm;
 
@@ -1065,7 +1065,7 @@ template bool NativeFunction0<BGSListForm, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BGSListForm_void_MarshallAndDispatch
 
-// @f4 0x1413d4b40
+// @f4 0x1413d4b40  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_MarshallAndDispatch {
 class BGSListForm;
 class TESForm;
@@ -1136,7 +1136,7 @@ template bool NativeFunction1<BGSListForm, int, TESForm*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_MarshallAndDispatch
 
-// @f4 0x1413d4be0
+// @f4 0x1413d4be0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSListForm_TESForm {
 // BSScript::Variable: the raw type word comes first, the integer payload at 0x8.
 struct Variable
@@ -1185,7 +1185,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BGSListForm(NativeFunction* pT
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSListForm_TESForm
 
-// @f4 0x1413d4c90
+// @f4 0x1413d4c90  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_MarshallAndDispatch {
 class BGSListForm;
 class TESForm;
@@ -1256,7 +1256,7 @@ template bool NativeFunction1<BGSListForm, void, TESForm*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_MarshallAndDispatch
 
-// @f4 0x1413d4d30
+// @f4 0x1413d4d30  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_MarshallAndDispatch {
 class BGSListForm;
 class TESForm;
@@ -1327,7 +1327,7 @@ template bool NativeFunction1<BGSListForm, bool, TESForm*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_MarshallAndDispatch
 
-// @f4 0x142ad9400
+// @f4 0x142ad9400  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSListFormBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSListFormBindings;
@@ -1343,7 +1343,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSListFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSListFormBindings
 
-// @f4 0x142ad9430
+// @f4 0x142ad9430  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSListFormBindings[];
@@ -1358,7 +1358,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings
 
-// @f4 0x142ad9460
+// @f4 0x142ad9460  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSListFormBindings;
 
@@ -1372,7 +1372,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSListFormBindings()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSListFormBindings);
 }
 
-// @f4 0x142ad9490
+// @f4 0x142ad9490  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSListFormBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSListFormBindings;
@@ -1388,7 +1388,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSListFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSListFormBindings
 
-// @f4 0x142ad94c0
+// @f4 0x142ad94c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSListFormBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSListFormBindings[];
@@ -1403,7 +1403,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSListFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSListFormBindings
 
-// @f4 0x142ad94f0
+// @f4 0x142ad94f0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSListFormBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSListFormBindings;

@@ -11,7 +11,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x1406e8a40
+// @f4 0x1406e8a40  shared/ai/BGSProcedureLockUnlock.cpp:295
 namespace ns_BGSProcedureLockUnlockExecState_Process {
 class Actor;
 class AIProcess;
@@ -240,7 +240,7 @@ done:
 }
 }   // namespace ns_BGSProcedureLockUnlockExecState_Process
 
-// @f4 0x1406e9810
+// @f4 0x1406e9810  shared/ai/bgsailockutils.h:45
 namespace ns_LockUtils_FindActorToWarn_operator_call {
 class PlayerCharacter;
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -389,7 +389,7 @@ BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer
 }
 }   // namespace ns_LockUtils_FindActorToWarn_operator_call
 
-// @f4 0x1406e9de0
+// @f4 0x1406e9de0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureLock_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -449,7 +449,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureLock_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureLock_IProcedure_Create
 
-// @f4 0x1406e9e80
+// @f4 0x1406e9e80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureUnlock_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

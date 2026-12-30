@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 
-// @f4 0x14292cf20
+// @f4 0x14292cf20  bssystemutilities/win32/BSSysInfoSystemUtility_Win32.cpp:16
 namespace ns_BSSysInfoSystemUtility_QInstance {
 extern int S1_BSSysInfoSystemUtility_Win32;
 extern unsigned char stsysInfoSystemUtility[];

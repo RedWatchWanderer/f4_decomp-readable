@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e04550
+// @f4 0x141e04550  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:67
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle()
 {
 }
 
-// @f4 0x141e045a0
+// @f4 0x141e045a0  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:134
 namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator(hclUpdateSomeVertexFra
 }
 }   // namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator
 
-// @f4 0x141e04610
+// @f4 0x141e04610  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperator.h:153
 // The default constructor of hclUpdateSomeVertexFramesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (13).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -63,7 +63,7 @@ hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator()
     type = 13;
 }
 
-// @f4 0x141e04650
+// @f4 0x141e04650  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -84,7 +84,7 @@ void hkArray_dtor_hclUpdateSomeVertexFramesOperator(hkArray48* self) {
 }
 }   // namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator
 
-// @f4 0x141e046c0
+// @f4 0x141e046c0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperator.h:36
 namespace ns_hclUpdateSomeVertexFramesOperator_dtor {
 // src: RTTI hclUpdateSomeVertexFramesOperator -> hclOperator -> hkBaseObject; FNV owned-array teardown reference.
 extern const unsigned char hclUpdateSomeVertexFramesOperator_vftable[];
@@ -96,7 +96,7 @@ struct Member{void* value;void hkStringPtr_dtor();};struct hclUpdateSomeVertexFr
 void hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator_dtor(){vptr=hclUpdateSomeVertexFramesOperator_vftable;arraya0.Clear(hkContainerHeapAllocator_s_alloc);array90.Clear(hkContainerHeapAllocator_s_alloc);array80.Clear(hkContainerHeapAllocator_s_alloc);array70.Clear(hkContainerHeapAllocator_s_alloc);array60.Clear(hkContainerHeapAllocator_s_alloc);array50.Clear(hkContainerHeapAllocator_s_alloc);array40.Clear(hkContainerHeapAllocator_s_alloc);array30.Clear(hkContainerHeapAllocator_s_alloc);array20.Clear(hkContainerHeapAllocator_s_alloc);vptr=hclOperator_vftable;member.hkStringPtr_dtor();vptr=hkBaseObject_vftable;}
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_dtor
 
-// @f4 0x141e04930
+// @f4 0x141e04930  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperator.h:29
 namespace ns_hclUpdateSomeVertexFramesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -124,7 +124,7 @@ void hclUpdateSomeVertexFramesOperator_operator_delete(void* p, hk_size_t nbytes
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_operator_delete
 
-// @f4 0x141e049e0
+// @f4 0x141e049e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
 
 // src: RTTI (class key)
@@ -162,7 +162,7 @@ void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDealloca
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
 
-// @f4 0x141e04a40
+// @f4 0x141e04a40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -183,7 +183,7 @@ void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray48* sel
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
 
-// @f4 0x142b0fd80
+// @f4 0x142b0fd80  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:118
 extern unsigned char hclUpdateSomeVertexFramesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclUpdateSomeVertexFramesOperatorClass[];
@@ -195,7 +195,7 @@ void init_hclUpdateSomeVertexFramesOperatorClass()
     hkClass_ctor(hclUpdateSomeVertexFramesOperatorClass, "hclUpdateSomeVertexFramesOperator", hclOperatorClass, 192, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperatorClass_Members, 14, 0, 0, 0, 3);
 }
 
-// @f4 0x142b0fdf0
+// @f4 0x142b0fdf0  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:57
 extern unsigned char hclUpdateSomeVertexFramesOperator_TriangleClass_Members[];
 extern unsigned char hclUpdateSomeVertexFramesOperatorTriangleClass[];
 
@@ -206,7 +206,7 @@ void init_hclUpdateSomeVertexFramesOperatorTriangleClass()
     hkClass_ctor(hclUpdateSomeVertexFramesOperatorTriangleClass, "hclUpdateSomeVertexFramesOperatorTriangle", 0, 6, 0, 0, 0, 0, hclUpdateSomeVertexFramesOperator_TriangleClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0fe50
+// @f4 0x142b0fe50  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:160
 extern const void* hclUpdateSomeVertexFramesOperatorTypeInfo;
 extern const void* hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName;
 extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction)();

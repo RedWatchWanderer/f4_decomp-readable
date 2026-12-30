@@ -7,7 +7,7 @@
 #include "shared/ConstructedObject.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x142326220
+// @f4 0x142326220  Scaleform/render/Render_States.cpp:108
 namespace ns_Scaleform_Render_FilterState_ctor {
 extern "C" void* Scaleform_Render_FilterState_InterfaceImpl;
 extern "C" void Scaleform_Render_FilterSet_Freeze(void* self);
@@ -30,7 +30,7 @@ extern "C" FilterState* Scaleform_Render_FilterState_ctor(FilterState* self, voi
 }
 }   // namespace ns_Scaleform_Render_FilterState_ctor
 
-// @f4 0x142326270
+// @f4 0x142326270  Scaleform/render/Render_States.h:122
 namespace ns_Scaleform_Render_MaskNodeState_Interface_ctor {
 struct Interface;
 
@@ -50,7 +50,7 @@ Interface* Scaleform_Render_MaskNodeState_Interface_ctor(Interface* apThis)
 }
 }   // namespace ns_Scaleform_Render_MaskNodeState_Interface_ctor
 
-// @f4 0x1423262a0
+// @f4 0x1423262a0  Scaleform/render/Render_States.h:204
 namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_ctor {
 struct Interface;
 
@@ -70,7 +70,7 @@ Interface* Scaleform_Render_OrigScale9ParentState_Interface_ctor(Interface* apTh
 }
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_ctor
 
-// @f4 0x1423262d0
+// @f4 0x1423262d0  Scaleform/render/Render_StateBag.h:114
 namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_ctor {
 // Base constructor of the object.
 void Scaleform_Render_StateData_Interface_ctor(ConstructedObject* object);
@@ -86,7 +86,7 @@ ConstructedObject* Scaleform_Render_StateData_Interface_RefCountImpl_ctor(Constr
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_ctor
 
-// @f4 0x142326300
+// @f4 0x142326300  Scaleform/render/Render_StateBag.h:103
 namespace ns_Scaleform_Render_StateData_Interface_Value_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_Render_StateData_Interface_Value_vftable[];
@@ -108,7 +108,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_Render_StateData_Interface_V
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_Value_ctor
 
-// @f4 0x142326330
+// @f4 0x142326330  Scaleform/render/Render_StateBag.h:206
 struct Scaleform_Render_State_ctor_Struct {
     void* unk00;
     void* unk08;
@@ -185,7 +185,7 @@ void** Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor(void** ap
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor
 
-// @f4 0x142326490
+// @f4 0x142326490  Scaleform/render/Render_States.cpp:87
 void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
     if (!(static_cast<uint32_t>(b) == 1)) {
@@ -193,7 +193,7 @@ void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t dat
     }
 }
 
-// @f4 0x1423264a0
+// @f4 0x1423264a0  Scaleform/render/Render_States.cpp:71
 void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
     if (!(static_cast<uint32_t>(b) == 1)) {
@@ -201,7 +201,7 @@ void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint
     }
 }
 
-// @f4 0x1423264b0
+// @f4 0x1423264b0  Scaleform/render/Render_StateBag.h:117
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
 void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* value)
@@ -209,13 +209,13 @@ void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* value
     Scaleform_RefCountImpl_AddRef(value);
 }
 
-// @f4 0x1423264c0
+// @f4 0x1423264c0  Scaleform/render/Render_StateBag.h:105
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_Interface_Value_AddRef()
 {
 }
 
-// @f4 0x1423264d0
+// @f4 0x1423264d0  Scaleform/render/Render_States.cpp:123
 class PinnedArrayAllocator;
 void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator);
 
@@ -234,7 +234,7 @@ void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter()
     Scaleform_Render_FilterSet_GetFilter(allocator);
 }
 
-// @f4 0x1423264e0
+// @f4 0x1423264e0  Scaleform/render/Render_States.cpp:118
 uint32_t Scaleform_Render_FilterSet_GetFilterCount(void* object);
 
 // Reasoned: Scaleform_Render_FilterSet_GetFilterCount of the object at 0x08, widened.
@@ -251,7 +251,7 @@ uint64_t Scaleform_Render_FilterState_GetFilterCount_Owner::Scaleform_Render_Fil
     return Scaleform_Render_FilterSet_GetFilterCount(object);
 }
 
-// @f4 0x142326500
+// @f4 0x142326500  Scaleform/render/Render_States.cpp:113
 // Stand-in for the object whose pointer field at offset 8 this accessor returns.
 struct Unk {
     void* unk00;
@@ -263,13 +263,13 @@ void* Scaleform_Render_FilterState_GetFilters(Unk* obj) {
     return obj->unk08;
 }
 
-// @f4 0x142326510
+// @f4 0x142326510  Scaleform/render/Render_States.cpp:27
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink()
 {
 }
 
-// @f4 0x142326520
+// @f4 0x142326520  Scaleform/render/Render_States.cpp:36
 // True for the values 2, 7, 13 and 14.  src: reasoned name
 // What the values stand for is not known yet.
 bool IsInValueSet2_7_13_14(unsigned int value)
@@ -285,7 +285,7 @@ bool IsInValueSet2_7_13_14(unsigned int value)
     }
 }
 
-// @f4 0x142326540
+// @f4 0x142326540  Scaleform/render/Render_States.cpp:92
 namespace ns_Scaleform_Render_MaskNodeState_Interface_Release {
 struct Object
 {
@@ -305,7 +305,7 @@ void Scaleform_Render_MaskNodeState_Interface_Release(void* owner, Object* data,
 }
 }   // namespace ns_Scaleform_Render_MaskNodeState_Interface_Release
 
-// @f4 0x142326560
+// @f4 0x142326560  Scaleform/render/Render_States.cpp:76
 namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_Release {
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(void *object);
 
@@ -322,7 +322,7 @@ void Scaleform_Render_OrigScale9ParentState_Interface_Release(void *, void *data
 }
 }   // namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_Release
 
-// @f4 0x142326580
+// @f4 0x142326580  Scaleform/render/Render_StateBag.h:121
 void Scaleform_RefCountImpl_Release(void* object); // releases a reference
 
 // Reasoned: releases the object unless the mode is 2 (the owner is not used).
@@ -337,13 +337,13 @@ void Scaleform_Render_StateData_Interface_RefCountImpl_Release_Owner::Scaleform_
         Scaleform_RefCountImpl_Release(object);
 }
 
-// @f4 0x142326590
+// @f4 0x142326590  Scaleform/render/Render_StateBag.h:106
 // Does nothing (an empty override or callback).
 void Scaleform_Render_StateData_Interface_Value_Release()
 {
 }
 
-// @f4 0x142b24670
+// @f4 0x142b24670  Scaleform/render/Render_States.cpp:33
 namespace ns_init_Scaleform_Render_BlendState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_Value_vftable[];
 extern void* Scaleform_Render_BlendState_InterfaceImpl;
@@ -359,7 +359,7 @@ void init_Scaleform_Render_BlendState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_BlendState_InterfaceImpl
 
-// @f4 0x142b246b0
+// @f4 0x142b246b0  Scaleform/render/Render_States.cpp:102
 namespace ns_init_Scaleform_Render_FilterState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_FilterState_InterfaceImpl;
@@ -375,7 +375,7 @@ void init_Scaleform_Render_FilterState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_FilterState_InterfaceImpl
 
-// @f4 0x142b246f0
+// @f4 0x142b246f0  Scaleform/render/Render_States.cpp:98
 extern unsigned char Scaleform_Render_StateData_Interface_Value_vftable[];
 extern void* Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl;
 void Scaleform_Render_StateData_Interface_ctor(void*, int);
@@ -389,7 +389,7 @@ void init_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl()
     atexit_atonexit(atexit_Scaleform_Render_Internal_MaskOwnerState_InterfaceImpl);
 }
 
-// @f4 0x142b24730
+// @f4 0x142b24730  Scaleform/render/Render_States.cpp:84
 namespace ns_init_Scaleform_Render_MaskNodeState_InterfaceImpl {
 extern unsigned char Scaleform_Render_MaskNodeState_Interface_vftable[];
 extern void* Scaleform_Render_MaskNodeState_InterfaceImpl;
@@ -405,7 +405,7 @@ void init_Scaleform_Render_MaskNodeState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_MaskNodeState_InterfaceImpl
 
-// @f4 0x142b24770
+// @f4 0x142b24770  Scaleform/render/Render_States.cpp:105
 namespace ns_init_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_OrigNodeBoundsState_InterfaceImpl;
@@ -421,7 +421,7 @@ void init_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_OrigNodeBoundsState_InterfaceImpl
 
-// @f4 0x142b247b0
+// @f4 0x142b247b0  Scaleform/render/Render_States.cpp:81
 namespace ns_init_Scaleform_Render_OrigScale9ParentState_InterfaceImpl {
 extern unsigned char Scaleform_Render_OrigScale9ParentState_Interface_vftable[];
 extern void* Scaleform_Render_OrigScale9ParentState_InterfaceImpl;
@@ -437,7 +437,7 @@ void init_Scaleform_Render_OrigScale9ParentState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_OrigScale9ParentState_InterfaceImpl
 
-// @f4 0x142b247f0
+// @f4 0x142b247f0  Scaleform/render/Render_States.cpp:64
 namespace ns_init_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl;
@@ -453,7 +453,7 @@ void init_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_ProjectionMatrix3DState_InterfaceImpl
 
-// @f4 0x142b24830
+// @f4 0x142b24830  Scaleform/render/Render_States.cpp:58
 namespace ns_init_Scaleform_Render_Scale9State_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_Scale9State_InterfaceImpl;
@@ -469,7 +469,7 @@ void init_Scaleform_Render_Scale9State_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_Scale9State_InterfaceImpl
 
-// @f4 0x142b24870
+// @f4 0x142b24870  Scaleform/render/Render_States.cpp:67
 namespace ns_init_Scaleform_Render_UserDataState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_UserDataState_InterfaceImpl;
@@ -485,7 +485,7 @@ void init_Scaleform_Render_UserDataState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_UserDataState_InterfaceImpl
 
-// @f4 0x142b248b0
+// @f4 0x142b248b0  Scaleform/render/Render_States.cpp:61
 namespace ns_init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl {
 extern unsigned char Scaleform_Render_StateData_Interface_RefCountImpl_vftable[];
 extern void* Scaleform_Render_ViewMatrix3DState_InterfaceImpl;
@@ -501,7 +501,7 @@ void init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl()
 }
 }   // namespace ns_init_Scaleform_Render_ViewMatrix3DState_InterfaceImpl
 
-// @f4 0x142b248f0
+// @f4 0x142b248f0  Scaleform/render/Render_States.cpp:24
 extern unsigned char Scaleform_Render_StateData_Interface_Value_vftable[];
 extern void* Scaleform_Render_StateNone_InterfaceImpl;
 void Scaleform_Render_StateData_Interface_ctor(void*, int);

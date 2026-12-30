@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f67ad0
+// @f4 0x141f67ad0  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:18
 namespace ns_BSGetTimeStepModifier_ctor {
 struct BSGetTimeStepModifier;
 
@@ -33,7 +33,7 @@ void* BSGetTimeStepModifier_ctor(BSGetTimeStepModifier* apArg1)
 }
 }   // namespace ns_BSGetTimeStepModifier_ctor
 
-// @f4 0x141f67b10
+// @f4 0x141f67b10  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:26
 namespace ns_BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSGetTimeStepModifier@@6B@ at BSGetTimeStepModifier_vftable, the vtable installed here).
 extern const void* const BSGetTimeStepModifier_vftable;
@@ -85,7 +85,7 @@ BSGetTimeStepModifier* BSGetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinis
 }
 }   // namespace ns_BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f67b50
+// @f4 0x141f67b50  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:48
 namespace ns_BSGetTimeStepModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -105,7 +105,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSGetTimeStepModifier_cloneNode
 
-// @f4 0x141f67ba0
+// @f4 0x141f67ba0  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:56
 // BSGetTimeStepModifier: 6 bytes, virtual function slot 8.
 // src: RTTI (type descriptor and vtable for this class)
 
@@ -144,7 +144,7 @@ void BSGetTimeStepModifier::update(float a, float b)
     m_timeStep = b;
 }
 
-// @f4 0x141f67bb0
+// @f4 0x141f67bb0  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:40
 namespace ns_BSGetTimeStepModifier_ctor_2 {
 struct BSGetTimeStepModifier;
 struct Arg1;
@@ -185,7 +185,7 @@ BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThi
 }
 }   // namespace ns_BSGetTimeStepModifier_ctor_2
 
-// @f4 0x141f67c10
+// @f4 0x141f67c10  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.h:25
 namespace ns_BSGetTimeStepModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -213,7 +213,7 @@ void* BSGetTimeStepModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSGetTimeStepModifier_operator_new
 
-// @f4 0x141f67c40
+// @f4 0x141f67c40  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.h:25
 namespace ns_BSGetTimeStepModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

@@ -37,7 +37,7 @@
 #include "enums/BGSCharacterTint.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402a44c0
+// @f4 0x1402a44c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool BGSCharacterTint_lambda_3917b636_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSCharacterTint_lambda_3917b636_operator_call
 
-// @f4 0x1402a4510
+// @f4 0x1402a4510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCharacterTint_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -73,21 +73,21 @@ bool BGSCharacterTint_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSCharacterTint_lambda_4b841932_operator_call
 
-// @f4 0x1402a4560
+// @f4 0x1402a4560  shared/tesforms/character/BGSCharacterTint.cpp:70
 int BGSCharacterTint_GetEntryType(int x)
 {
     if (x < 7) return 0;
     return 1 + (x >= 0x15);
 }
 
-// @f4 0x1402a4580
+// @f4 0x1402a4580  shared/tesforms/character/BGSCharacterTint.cpp:84
 // Compares two 32-bit keys for equality.
 bool BGSCharacterTint_CheckTypes(unsigned int left, unsigned int right)
 {
     return left == right;
 }
 
-// @f4 0x1402a4590
+// @f4 0x1402a4590  shared/tesforms/character/BGSCharacterTint.cpp:62
 extern const char* const BGSCharacterTint_ppSlotNamesA[26];
 
 // src: the tint category table includes Forehead mask, Lip color and Eyeliner.
@@ -96,7 +96,7 @@ const char* GetFaceTintCategoryName(int category)
     return category < 26 ? BGSCharacterTint_ppSlotNamesA[category] : 0;
 }
 
-// @f4 0x1402a45b0
+// @f4 0x1402a45b0  shared/tesforms/character/BGSCharacterTint.cpp:305
 namespace ns_BGSCharacterTint_Entries_Add {
 enum ForEachResult {
     kAbort = 0,
@@ -220,7 +220,7 @@ void BGSCharacterTint::Entries::Add(
 }
 }   // namespace ns_BGSCharacterTint_Entries_Add
 
-// @f4 0x1402a4740
+// @f4 0x1402a4740  shared/tesforms/character/BGSCharacterTint.cpp:339
 namespace ns_BGSCharacterTint_Entries_CopyFrom {
 template <class T> class BSTArray;
 
@@ -248,7 +248,7 @@ void CopyCharacterTints(TintArray* destination, TintArray* arEntries)
 }
 }   // namespace ns_BGSCharacterTint_Entries_CopyFrom
 
-// @f4 0x1402a4780
+// @f4 0x1402a4780  shared/tesforms/character/BGSCharacterTint.cpp:353
 namespace ns_BGSCharacterTint_Entries_GetEntryByID {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -308,7 +308,7 @@ Entry* Entries::GetEntryByID(unsigned short ausID) const
 }
 }   // namespace ns_BGSCharacterTint_Entries_GetEntryByID
 
-// @f4 0x1402a47d0
+// @f4 0x1402a47d0  shared/tesforms/character/BGSCharacterTint.cpp:370
 namespace ns_BGSCharacterTint_Entries_GetFirstEntryForSlot {
 // addr: 0x1402a47d0
 // src: public symbol name, PC_PDB_2019 0x1402a47d0 (BGSCharacterTint::Entries::GetFirstEntryForSlot)
@@ -397,7 +397,7 @@ Entry* Entries::BGSCharacterTint_Entries_GetFirstEntryForSlot(const TemplateGrou
 }
 }   // namespace ns_BGSCharacterTint_Entries_GetFirstEntryForSlot
 
-// @f4 0x1402a48e0
+// @f4 0x1402a48e0  shared/tesforms/character/BGSCharacterTint.cpp:387
 namespace ns_BGSCharacterTint_Entries_MakeContiguous {
 // Creates the entry collection for the owner.  src: traced callee
 extern "C" void* BGSCharacterTint_Entries_GetFirstEntryForSlot(void* self, void* container, uint32_t mode);
@@ -434,7 +434,7 @@ void BGSCharacterTint_Entries_MakeContiguous(void* self, void* container)
 }
 }   // namespace ns_BGSCharacterTint_Entries_MakeContiguous
 
-// @f4 0x1402a4950
+// @f4 0x1402a4950  shared/tesforms/character/BGSCharacterTint.cpp:414
 void BSTArray_ConditionalRemove_lambda_40579570(void*, void*, int);
 
 void BGSCharacterTint_Entries_MakeMinimal(void* apArg1, void* apArg2)
@@ -444,7 +444,7 @@ void BGSCharacterTint_Entries_MakeMinimal(void* apArg1, void* apArg2)
     BSTArray_ConditionalRemove_lambda_40579570(first, &apArg1, 0);
 }
 
-// @f4 0x1402a4d40
+// @f4 0x1402a4d40  shared/tesforms/character/BGSCharacterTint.cpp:465
 namespace ns_BGSCharacterTint_Entries_LoadGame {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -594,7 +594,7 @@ void Entries::LoadGame(const Template::Groups* apTemplate, BGSLoadFormBuffer* ap
 }
 }   // namespace ns_BGSCharacterTint_Entries_LoadGame
 
-// @f4 0x1402a4f70
+// @f4 0x1402a4f70  shared/tesforms/character/BGSCharacterTint.cpp:508
 namespace ns_BGSCharacterTint_Entries_SaveGame {
 // src: PC_PDB_2019
 class BGSSaveGameBuffer {
@@ -725,7 +725,7 @@ void BGSCharacterTint::Entries::SaveGame(const Template::Groups& arTemplate, BGS
 }
 }   // namespace ns_BGSCharacterTint_Entries_SaveGame
 
-// @f4 0x1402a5030
+// @f4 0x1402a5030  shared/tesforms/character/BGSCharacterTint.cpp:549
 namespace ns_BGSCharacterTint_Entries_SaveToBuffer {
 namespace BSContainer {
     enum ForEachResult {
@@ -828,7 +828,7 @@ void BGSCharacterTint::Entries::SaveToBuffer(const Template::Groups& arTemplate,
 }
 }   // namespace ns_BGSCharacterTint_Entries_SaveToBuffer
 
-// @f4 0x1402a50e0
+// @f4 0x1402a50e0  shared/tesforms/character/BGSCharacterTint.cpp:590
 namespace ns_BGSCharacterTint_Entries_LoadFromBuffer {
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -971,7 +971,7 @@ void BGSCharacterTint::Entries::LoadFromBuffer(const Template::Groups* apTemplat
 }
 }   // namespace ns_BGSCharacterTint_Entries_LoadFromBuffer
 
-// @f4 0x1402a54c0
+// @f4 0x1402a54c0  shared/tesforms/character/BGSCharacterTint.cpp:144
 namespace ns_BGSCharacterTint_Entry_Clone {
 // BGSCharacterTint::Entry::Clone  // src: PDB 1.10.155
 
@@ -1075,7 +1075,7 @@ Tint::Entry* CloneCharacterTintEntry(Tint::Entry* arEntryToClone)
 }
 }   // namespace ns_BGSCharacterTint_Entry_Clone
 
-// @f4 0x1402a5620
+// @f4 0x1402a5620  shared/tesforms/character/BGSCharacterTint.cpp:168
 namespace ns_BGSCharacterTint_Entry_GetIsIdentical {
 struct Entry
 {
@@ -1110,7 +1110,7 @@ bool BGSCharacterTint_Entry_GetIsIdentical(Entry* left, Entry* arCompare)
 }
 }   // namespace ns_BGSCharacterTint_Entry_GetIsIdentical
 
-// @f4 0x1402a5690
+// @f4 0x1402a5690  shared/tesforms/character/BGSCharacterTint.cpp:179
 namespace ns_BGSCharacterTint_Entry_CopyData {
 class Arg1;
 class Entry;
@@ -1152,7 +1152,7 @@ void BGSCharacterTint_Entry_CopyData(Entry* apThis, Arg1* arCopy)
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
-// @f4 0x1402a56d0
+// @f4 0x1402a56d0  shared/tesforms/character/BGSCharacterTint.cpp:187
 namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault {
 extern float real_42c80000;
 
@@ -1174,7 +1174,7 @@ void BGSCharacterTint_Entry_SetFromTemplateDefault(Entry* object, BGSCharacterTi
 }
 }   // namespace ns_BGSCharacterTint_Entry_SetFromTemplateDefault
 
-// @f4 0x1402a5750
+// @f4 0x1402a5750  shared/tesforms/character/BGSCharacterTint.cpp:118
 namespace ns_BGSCharacterTint_Entry_CreateFromHeader {
 struct TintEntryBase_1402a5750
 {
@@ -1262,7 +1262,7 @@ void* BGSCharacterTint_Entry_CreateFromHeader(uint32_t auiHeader)
 }
 }   // namespace ns_BGSCharacterTint_Entry_CreateFromHeader
 
-// @f4 0x1402a5880
+// @f4 0x1402a5880  shared/tesforms/character/BGSCharacterTint.cpp:210
 namespace ns_BGSCharacterTint_Entry_LoadFrom {
 struct Entry { char pad0[0x12]; uint8_t b; };
 struct ScrapStreamer { char pad0[0x10]; char* p; };
@@ -1275,20 +1275,20 @@ void BGSCharacterTint_Entry_LoadFrom(Entry* self, ScrapStreamer* arStreamer)
 }
 }   // namespace ns_BGSCharacterTint_Entry_LoadFrom
 
-// @f4 0x1402a58a0
+// @f4 0x1402a58a0  shared/tesforms/character/BGSCharacterTint.cpp:202
 // Does nothing (an empty override or callback).
 void BGSCharacterTint_Entry_LoadFromImpl()
 {
 }
 
-// @f4 0x1402a58b0
+// @f4 0x1402a58b0  shared/tesforms/character/BGSCharacterTint.cpp:218
 // src: RTTI - BGSCharacterTint::MaskEntry, virtual function slot 5.
 int BGSCharacterTint_MaskEntry_GetType()
 {
 	return 0;
 }
 
-// @f4 0x1402a58c0
+// @f4 0x1402a58c0  shared/tesforms/character/BGSCharacterTint.cpp:233
 namespace ns_BGSCharacterTint_PaletteEntry_GetIsIdentical {
 namespace BGSCharacterTint
 {
@@ -1356,7 +1356,7 @@ bool BGSCharacterTint::PaletteEntry::BGSCharacterTint_PaletteEntry_GetIsIdentica
 }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_GetIsIdentical
 
-// @f4 0x1402a5950
+// @f4 0x1402a5950  shared/tesforms/character/BGSCharacterTint.cpp:247
 struct Cls_1402a5950 {
     void* vtable;
     uint8_t unk08[0xa];
@@ -1383,7 +1383,7 @@ extern "C" void BGSCharacterTint_PaletteEntry_CopyData(Cls_1402a5950* self, Cls_
     }
 }
 
-// @f4 0x1402a59c0
+// @f4 0x1402a59c0  shared/tesforms/character/BGSCharacterTint.cpp:225
 namespace ns_BGSCharacterTint_PaletteEntry_GetType {
 namespace BGSCharacterTint {
 class PaletteEntry;
@@ -1397,7 +1397,7 @@ EntryType GetType(PaletteEntry*)
 }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_GetType
 
-// @f4 0x1402a59d0
+// @f4 0x1402a59d0  shared/tesforms/character/BGSCharacterTint.cpp:260
 namespace ns_BGSCharacterTint_PaletteEntry_SetFromTemplateDefault {
 // addr: 0x1402a59d0
 // src: PC_PDB_2019 0x1402a59d0
@@ -1478,7 +1478,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
 }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_SetFromTemplateDefault
 
-// @f4 0x1402a5b60
+// @f4 0x1402a5b60  shared/tesforms/character/BGSCharacterTint.cpp:290
 // addr: 0x1402a5b60
 // src: reasoned
 
@@ -1511,7 +1511,7 @@ void BGSCharacterTint_PaletteEntry_LoadFromImpl(Payload_1402a5b60* payload, Curs
     tail->second = *cursor->position++;
 }
 
-// @f4 0x1402a5bd0
+// @f4 0x1402a5bd0  shared/tesforms/character/BGSCharacterTint.cpp:297
 namespace ns_BGSCharacterTint_TextureSetEntry_GetType {
 namespace BGSCharacterTint {
 class TextureSetEntry;
@@ -1525,7 +1525,7 @@ EntryType GetType(TextureSetEntry*)
 }
 }   // namespace ns_BGSCharacterTint_TextureSetEntry_GetType
 
-// @f4 0x1402a5be0
+// @f4 0x1402a5be0  shared/tesforms/character/BGSCharacterTint.cpp:1220
 namespace ns_BGSCharacterTint_Template_Groups_dtor {
 // Tears down an array: every element is visited by BSTArray_ForEach_Template_Group with an empty functor, the heap block is freed
 // (the clear is inlined twice, once from the owner and once from the array), then the count and the allocator are
@@ -1567,7 +1567,7 @@ void Groups::BGSCharacterTint_Template_Groups_dtor()
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_dtor
 
-// @f4 0x1402a5d30
+// @f4 0x1402a5d30  shared/tesforms/character/BGSCharacterTint.cpp:1240
 namespace ns_BGSCharacterTint_Template_Groups_GetEntryByID {
 // addr: 0x1402a5d30
 // src: reasoned
@@ -1599,7 +1599,7 @@ Entry* BGSCharacterTint_Template_Groups_GetEntryByID(void* groups, uint16_t ausI
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_GetEntryByID
 
-// @f4 0x1402a5d80
+// @f4 0x1402a5d80  shared/tesforms/character/BGSCharacterTint.cpp:1254
 namespace ns_BGSCharacterTint_Template_Groups_GetFirstEntryForSlot {
 // addr: 0x1402a5d80
 // src: reasoned from callee traversal and stack layout
@@ -1628,7 +1628,7 @@ void* Groups::BGSCharacterTint_Template_Groups_GetFirstEntryForSlot(int32_t aeSl
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_GetFirstEntryForSlot
 
-// @f4 0x1402a5dd0
+// @f4 0x1402a5dd0  shared/tesforms/character/BGSCharacterTint.cpp:767
 namespace ns_BGSCharacterTint_Template_Entry_Create {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1691,11 +1691,11 @@ void* BGSCharacterTint_Template_Entry_Create(int aeSlot, unsigned short ausID)
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_Create
 
-// @f4 0x1402a5f50
+// @f4 0x1402a5f50  shared/tesforms/character/BGSCharacterTint.cpp:807
 // Returns zero as a float.
 float BGSCharacterTint_Template_Entry_GetDefaultValue() { return 0.0f; }
 
-// @f4 0x1402a5f60
+// @f4 0x1402a5f60  shared/tesforms/character/BGSCharacterTint.cpp:813
 namespace ns_BGSCharacterTint_Template_Entry_InitItem {
 struct Entry;
 
@@ -1713,7 +1713,7 @@ void BGSCharacterTint_Template_Entry_InitItem(Entry* apArg1)
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_InitItem
 
-// @f4 0x1402a5f70
+// @f4 0x1402a5f70  shared/tesforms/character/BGSCharacterTint.cpp:743
 namespace ns_BGSCharacterTint_Template_Entry_Clone {
 class TESForm;
 extern "C" void* BGSCharacterTint_Template_Entry_Create(uint32_t a, uint16_t b, void* c);
@@ -1735,7 +1735,7 @@ extern "C" void* BGSCharacterTint_Template_Entry_Clone(Entry* arEntryToClone, TE
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_Clone
 
-// @f4 0x1402a5fb0
+// @f4 0x1402a5fb0  shared/tesforms/character/BGSCharacterTint.cpp:752
 namespace ns_BGSCharacterTint_Template_Entry_CopyData {
 // Forward declarations for types not in shared headers
 struct TESCondition;
@@ -1783,7 +1783,7 @@ void __fastcall BGSCharacterTint_Template_Entry_CopyData(Entry *pThis, Entry *ar
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_CopyData
 
-// @f4 0x1402a6030
+// @f4 0x1402a6030  shared/tesforms/character/BGSCharacterTint.cpp:820
 namespace ns_BGSCharacterTint_Template_Entry_Load {
 // Stand-ins for the engine types whose layouts the shared headers do not carry yet.
 enum CHUNK_ID
@@ -1879,7 +1879,7 @@ void BGSCharacterTint::Template::Entry::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_Load
 
-// @f4 0x1402a6130
+// @f4 0x1402a6130  shared/tesforms/character/BGSCharacterTint.cpp:854
 namespace ns_BGSCharacterTint_Template_Mask_CopyData {
 extern "C" void BSFixedStringCS_operator_assign(void* a, void* b);
 extern "C" void TESCondition_Copy(void* a, void* b, uint32_t c);
@@ -1925,7 +1925,7 @@ extern "C" void BGSCharacterTint_Template_Mask_CopyData(Cls* self, Cls* arCopy)
 }
 }   // namespace ns_BGSCharacterTint_Template_Mask_CopyData
 
-// @f4 0x1402a61f0
+// @f4 0x1402a61f0  shared/tesforms/character/BGSCharacterTint.cpp:868
 namespace ns_BGSCharacterTint_Template_Mask_LoadImpl {
 class BSFixedString {
 public:
@@ -1964,7 +1964,7 @@ void Mask::BGSCharacterTint_Template_Mask_LoadImpl(TESFile* apFile) {
 }
 }   // namespace ns_BGSCharacterTint_Template_Mask_LoadImpl
 
-// @f4 0x1402a62b0
+// @f4 0x1402a62b0  shared/tesforms/character/BGSCharacterTint.cpp:904
 namespace ns_BGSCharacterTint_Template_Palette_ColorValue_LoadFrom {
 namespace BSStreamer
 {
@@ -2028,7 +2028,7 @@ void BGSCharacterTint::Template::Palette::ColorValue::LoadFrom(const BSStreamer:
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_ColorValue_LoadFrom
 
-// @f4 0x1402a63b0
+// @f4 0x1402a63b0  shared/tesforms/character/BGSCharacterTint.cpp:976
 namespace ns_BGSCharacterTint_Template_Palette_GetDefaultValue {
 struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; char* base; char pad38[8]; uint32_t count; };
 float BGSCharacterTint_Template_Palette_GetDefaultValue(Palette* self)
@@ -2043,7 +2043,7 @@ float BGSCharacterTint_Template_Palette_GetDefaultValue(Palette* self)
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_GetDefaultValue
 
-// @f4 0x1402a63e0
+// @f4 0x1402a63e0  shared/tesforms/character/BGSCharacterTint.cpp:950
 namespace ns_BGSCharacterTint_Template_Palette_GetDefaultColor {
 struct Obj { char pad0[0x30]; uint32_t id; char pad34[0xc]; uint8_t flags; };
     struct Palette { char pad0[0x28]; uint32_t idx; char pad2c[4]; Obj** base; char pad38[8]; uint32_t count;
@@ -2062,7 +2062,7 @@ uint32_t Palette::GetDefaultColor()
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_GetDefaultColor
 
-// @f4 0x1402a6420
+// @f4 0x1402a6420  shared/tesforms/character/BGSCharacterTint.cpp:964
 struct StateEntry
 {
     void* data;
@@ -2098,7 +2098,7 @@ uint16_t BGSCharacterTint_Template_Palette_GetDefaultSwatchID(const StateControl
     return id;
 }
 
-// @f4 0x1402a6530
+// @f4 0x1402a6530  shared/tesforms/character/BGSCharacterTint.cpp:1033
 namespace ns_BGSCharacterTint_Template_Palette_GetTintingSwatchIndex {
 struct Elem
 {
@@ -2134,7 +2134,7 @@ int Palette::GetTintingSwatchIndex(uint16_t usSwatchID)
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_GetTintingSwatchIndex
 
-// @f4 0x1402a66b0
+// @f4 0x1402a66b0  shared/tesforms/character/BGSCharacterTint.cpp:923
 namespace ns_BGSCharacterTint_Template_Palette_InitItem {
 struct Palette;
 struct Localm28;
@@ -2193,7 +2193,7 @@ unsigned __int64 BGSCharacterTint_Template_Palette_InitItem(Palette* apThis, uns
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_InitItem
 
-// @f4 0x1402a6720
+// @f4 0x1402a6720  shared/tesforms/character/BGSCharacterTint.cpp:887
 namespace ns_BGSCharacterTint_Template_Palette_CopyData {
 extern "C" void BSFixedStringCS_operator_assign(void* dst, void* src);
 extern "C" void TESCondition_Copy(void* dst, void* src, uint32_t a);
@@ -2252,7 +2252,7 @@ extern "C" void BGSCharacterTint_Template_Palette_CopyData(Cls* self, Cls* arCop
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_CopyData
 
-// @f4 0x1402a6800
+// @f4 0x1402a6800  shared/tesforms/character/BGSCharacterTint.cpp:1047
 namespace ns_BGSCharacterTint_Template_Palette_LoadImpl {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString::operator=)
 class BSFixedString {
@@ -2462,7 +2462,7 @@ void Palette::BGSCharacterTint_Template_Palette_LoadImpl(TESFile* apFile)
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_LoadImpl
 
-// @f4 0x1402a69f0
+// @f4 0x1402a69f0  shared/tesforms/character/BGSCharacterTint.cpp:1093
 namespace ns_BGSCharacterTint_Template_TextureSet_GetDefaultValue {
 // Owner of a float at 0x3c; the class is not identified yet.
 class TextureSet {
@@ -2487,7 +2487,7 @@ float TextureSet::BGSCharacterTint_Template_TextureSet_GetDefaultValue() const
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_GetDefaultValue
 
-// @f4 0x1402a6a00
+// @f4 0x1402a6a00  shared/tesforms/character/BGSCharacterTint.cpp:1102
 namespace ns_BGSCharacterTint_Template_TextureSet_CopyData {
 void BSFixedStringCS_operator_assign(void* dest, const void* source);              // assigns the name string
 
@@ -2563,7 +2563,7 @@ void BGSCharacterTint::TextureSet::CopyFrom(const Template& base)
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_CopyData
 
-// @f4 0x1402a6ae0
+// @f4 0x1402a6ae0  shared/tesforms/character/BGSCharacterTint.cpp:1119
 namespace ns_BGSCharacterTint_Template_TextureSet_LoadImpl {
 struct PluginReader;
 struct StringEntry;
@@ -2627,7 +2627,7 @@ void TextureSet::BGSCharacterTint_Template_TextureSet_LoadImpl(PluginReader* apF
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_LoadImpl
 
-// @f4 0x1402a6e00
+// @f4 0x1402a6e00  shared/tesforms/character/BGSCharacterTint.cpp:312
 namespace ns_BGSCharacterTint_lambda_1f408fee_operator_call {
 struct Item
 {
@@ -2688,7 +2688,7 @@ int BGSCharacterTint_lambda_1f408fee_operator_call(Ctx* ctx, List* apGroup)
 }
 }   // namespace ns_BGSCharacterTint_lambda_1f408fee_operator_call
 
-// @f4 0x1402a6ec0
+// @f4 0x1402a6ec0  shared/tesforms/character/BGSCharacterTint.cpp:343
 namespace ns_BGSCharacterTint_lambda_55a838d7_operator_call {
 // Produces the value that is appended to the collection.  src: reasoned name
 extern "C" void* BGSCharacterTint_Entry_Clone(void* description);
@@ -2724,7 +2724,7 @@ int CollectHeapPointer(void* context, void* apEntry)
 }
 }   // namespace ns_BGSCharacterTint_lambda_55a838d7_operator_call
 
-// @f4 0x1402a6f50
+// @f4 0x1402a6f50  shared/tesforms/character/BGSCharacterTint.cpp:393
 namespace ns_BGSCharacterTint_lambda_9143ac06_operator_call {
 namespace BSContainer
 {
@@ -2817,7 +2817,7 @@ BSContainer::ForEachResult AddMissingEntries::BGSCharacterTint_lambda_9143ac06_o
 }
 }   // namespace ns_BGSCharacterTint_lambda_9143ac06_operator_call
 
-// @f4 0x1402a7070
+// @f4 0x1402a7070  shared/tesforms/character/BGSCharacterTint.cpp:415
 namespace ns_BGSCharacterTint_lambda_40579570_operator_call {
 // A tint entry of a character; slot 4 asks whether the entry no longer fits a tint template.
 // src: reasoned (the code reads the template index at +0x10 and calls slot 4 with the found template)
@@ -2889,7 +2889,7 @@ int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(Entry* ap
 }
 }   // namespace ns_BGSCharacterTint_lambda_40579570_operator_call
 
-// @f4 0x1402a7120
+// @f4 0x1402a7120  shared/tesforms/character/BGSCharacterTint.cpp:513
 namespace ns_BGSCharacterTint_lambda_36ffe065_operator_call {
 
 class BGSSaveGameBuffer {
@@ -2989,7 +2989,7 @@ int BGSCharacterTint_lambda_36ffe065_operator_call(Closure *self, BGSCharacterTi
 }
 }   // namespace ns_BGSCharacterTint_lambda_36ffe065_operator_call
 
-// @f4 0x1402a7320
+// @f4 0x1402a7320  shared/tesforms/character/BGSCharacterTint.cpp:554
 namespace ns_BGSCharacterTint_lambda_859ff83c_operator_call {
 // src: PDB 1.10.155
 namespace BSContainer {
@@ -3112,7 +3112,7 @@ BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
 }
 }   // namespace ns_BGSCharacterTint_lambda_859ff83c_operator_call
 
-// @f4 0x1402a74f0
+// @f4 0x1402a74f0  shared/tesforms/character/BGSCharacterTint.cpp:707
 namespace ns_BGSCharacterTint_lambda_0fa61855_operator_call {
 // BGSCharacterTint::Entry, stand-in with the fields this code touches
 struct TintEntry
@@ -3166,7 +3166,7 @@ uint32_t BGSCharacterTint_lambda_0fa61855_operator_call(TintMatchContext* contex
 }
 }   // namespace ns_BGSCharacterTint_lambda_0fa61855_operator_call
 
-// @f4 0x1402a7590
+// @f4 0x1402a7590  shared/tesforms/character/BGSCharacterTint.cpp:723
 namespace ns_BGSCharacterTint_lambda_4ca0cd41_operator_call {
 namespace BSCRC32 {
     void __cdecl GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
@@ -3252,7 +3252,7 @@ int TintCompare::operator()(const void* key1, const void* key2) const
 }
 }   // namespace ns_BGSCharacterTint_lambda_4ca0cd41_operator_call
 
-// @f4 0x1402a7720
+// @f4 0x1402a7720  shared/tesforms/character/BGSCharacterTint.cpp:927
 namespace ns_BGSCharacterTint_lambda_7848109b_operator_call {
 // addr: 0x1402a7720
 // src: reasoned, PC_PDB_2019 0x1402a7720
@@ -3307,7 +3307,7 @@ done:
 }
 }   // namespace ns_BGSCharacterTint_lambda_7848109b_operator_call
 
-// @f4 0x1402a7890
+// @f4 0x1402a7890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_5b9aedcc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3323,7 +3323,7 @@ bool BGSCharacterTint_lambda_5b9aedcc_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSCharacterTint_lambda_5b9aedcc_operator_call
 
-// @f4 0x1402a7920
+// @f4 0x1402a7920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCharacterTint_lambda_ff872916_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3343,7 +3343,7 @@ bool BGSCharacterTint_lambda_ff872916_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSCharacterTint_lambda_ff872916_operator_call
 
-// @f4 0x1402a7970
+// @f4 0x1402a7970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCharacterTint_lambda_ff872916_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3363,7 +3363,7 @@ bool BGSCharacterTint_lambda_ff872916_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_BGSCharacterTint_lambda_ff872916_helper_func_cdecl
 
-// @f4 0x1402a7b80
+// @f4 0x1402a7b80  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_4ca0cd41 {
 class PipboyObject;
 
@@ -3418,7 +3418,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_4ca0cd41
 
-// @f4 0x1402a7c70
+// @f4 0x1402a7c70  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_4ca0cd41 {
 unsigned int ArrayPartitionRecursive_lambda_4ca0cd41(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -3437,7 +3437,7 @@ void ArrayQuickSortRecursive_lambda_4ca0cd41(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4ca0cd41
 
-// @f4 0x1402a7d00
+// @f4 0x1402a7d00  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -3450,7 +3450,7 @@ uint32_t BSCRC32_CRC_BGSCharacterTint_Entry(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1402a7d20
+// @f4 0x1402a7d20  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSCharacterTint_Entry_BSIntToType {
 struct Key;
 struct Context;
@@ -3471,7 +3471,7 @@ uint32_t BSCRC32_CRC_BGSCharacterTint_Entry_BSIntToType(Key** aData, int aInitia
 }
 }   // namespace ns_BSCRC32_CRC_BGSCharacterTint_Entry_BSIntToType
 
-// @f4 0x1402a7d40
+// @f4 0x1402a7d40  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator {
 struct OwnedEntry;
 
@@ -3524,7 +3524,7 @@ void ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator(OwnedEntryArray* ar
 }
 }   // namespace ns_ClearArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator
 
-// @f4 0x1402a7dd0
+// @f4 0x1402a7dd0  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator {
 // Clears an array of owned records: destroys every element, then frees the block when asked.
 
@@ -3553,7 +3553,7 @@ void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArra
 }
 }   // namespace ns_ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator
 
-// @f4 0x1402a8140
+// @f4 0x1402a8140  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_7848109b {
 
 class TESFile;
@@ -3677,7 +3677,7 @@ next:
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_7848109b
 
-// @f4 0x1402a8410
+// @f4 0x1402a8410  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BGSCharacterTint {
 namespace BGSCharacterTint {
 namespace Template {
@@ -3774,7 +3774,7 @@ bool BSTArray<LocalColorValue, BSTArrayHeapAllocator>::CopyTo<LocalColorValue, B
 }
 }   // namespace ns_BSTArray_CopyTo_BGSCharacterTint
 
-// @f4 0x1402a8570
+// @f4 0x1402a8570  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3790,7 +3790,7 @@ int32_t Find_Entry(BSTPointerArray* array, void* const* key, uint32_t startIndex
     return index;
 }
 
-// @f4 0x1402a85c0
+// @f4 0x1402a85c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSCharacterTint_Entry_BSTArrayHeapAllocator_BGSCharacterTint_Entry {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -3812,7 +3812,7 @@ uint32_t Find_BGSCharacterTint_Entry_BSTArrayHeapAllocator_BGSCharacterTint_Entr
 }
 }   // namespace ns_Find_BGSCharacterTint_Entry_BSTArrayHeapAllocator_BGSCharacterTint_Entry
 
-// @f4 0x1402a8610
+// @f4 0x1402a8610  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSCharacterTint_Entry {
 class Entry
 {
@@ -3845,7 +3845,7 @@ uint32_t ItemArray::BSTArray_ForEach_BGSCharacterTint_Entry()
 }
 }   // namespace ns_BSTArray_ForEach_BGSCharacterTint_Entry
 
-// @f4 0x1402a8670
+// @f4 0x1402a8670  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_Template_Group {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3921,7 +3921,7 @@ int EntryArray::BSTArray_ForEach_Template_Group()
 }
 }   // namespace ns_BSTArray_ForEach_Template_Group
 
-// @f4 0x1402a8750
+// @f4 0x1402a8750  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_0fa61855 {
 namespace BSContainer
 {
@@ -4101,7 +4101,7 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_0fa61855(cons
 }
 }   // namespace ns_BSTArray_ForEach_lambda_0fa61855
 
-// @f4 0x1402a88e0
+// @f4 0x1402a88e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_14051744 {
 namespace BSContainer {
 enum ForEachResult {
@@ -4225,7 +4225,7 @@ BSContainer::ForEachResult BSTArray<BGSCharacterTint::Template::Group*, BSTArray
 }
 }   // namespace ns_BSTArray_ForEach_lambda_14051744
 
-// @f4 0x1402a89c0
+// @f4 0x1402a89c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_1f408fee {
 struct Item;
 struct Context;
@@ -4257,7 +4257,7 @@ uint32_t BSTArray_ForEach_lambda_1f408fee(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_1f408fee
 
-// @f4 0x1402a8a30
+// @f4 0x1402a8a30  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_36ffe065 {
 struct Item;
 struct Context;
@@ -4289,7 +4289,7 @@ uint32_t BSTArray_ForEach_lambda_36ffe065(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_36ffe065
 
-// @f4 0x1402a8aa0
+// @f4 0x1402a8aa0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_55a838d7 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -4398,7 +4398,7 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_lambda_55a838d7(Unknown_Clone& fu
 }
 }   // namespace ns_BSTArray_ForEach_lambda_55a838d7
 
-// @f4 0x1402a8c50
+// @f4 0x1402a8c50  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_859ff83c {
 struct Record;
 struct RecordWriter;
@@ -4433,7 +4433,7 @@ int BSTArray_ForEach_lambda_859ff83c(const RecordCollection* collection, RecordW
 }
 }   // namespace ns_BSTArray_ForEach_lambda_859ff83c
 
-// @f4 0x1402a8cc0
+// @f4 0x1402a8cc0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_9143ac06 {
 struct Item;
 struct Context;
@@ -4465,7 +4465,7 @@ uint32_t BSTArray_ForEach_lambda_9143ac06(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9143ac06
 
-// @f4 0x1402a8d30
+// @f4 0x1402a8d30  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_c2be6e5a {
 namespace BSContainer
 {
@@ -4580,7 +4580,7 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_c2be6e5a(cons
 }
 }   // namespace ns_BSTArray_ForEach_lambda_c2be6e5a
 
-// @f4 0x1402a8e00
+// @f4 0x1402a8e00  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_e19177ee {
 namespace BSContainer
 {
@@ -4694,7 +4694,7 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_e19177ee(cons
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e19177ee
 
-// @f4 0x1402a8f50
+// @f4 0x1402a8f50  shared/tesforms/character/BGSCharacterTint.h:219
 // addr: 0x1402a9010
 // src: reasoned name
 
@@ -4707,7 +4707,7 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2(void* a, void
     BSTArray_ForEach_lambda_e19177ee(first, &value);
 }
 
-// @f4 0x1402a8fe0
+// @f4 0x1402a8fe0  shared/tesforms/character/BGSCharacterTint.h:219
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f {
 // addr: 0x1402a9010
 // src: reasoned name
@@ -4722,7 +4722,7 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f(void* a, void
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f
 
-// @f4 0x1402a9010
+// @f4 0x1402a9010  shared/tesforms/character/BGSCharacterTint.h:219
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_9143ac06 {
 // addr: 0x1402a9010
 // src: reasoned name
@@ -4737,7 +4737,7 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_9143ac06(void* a, void
 }
 }   // namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_9143ac06
 
-// @f4 0x1402a9050
+// @f4 0x1402a9050  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
 struct Node
 {
@@ -4784,7 +4784,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint
 
-// @f4 0x1402a90c0
+// @f4 0x1402a90c0  shared/fileio/TESFile.h:665
 namespace ns_TESFile_GetChunkDataStructArrayStream {
 // addr: 0x1402a90c0
 // src: reasoned
@@ -4842,7 +4842,7 @@ bool __fastcall TESFile_GetChunkDataStructArrayStream(TESFile* file, ColorValue*
 }
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream
 
-// @f4 0x1402a9170
+// @f4 0x1402a9170  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSColorForm_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSColorForm {
@@ -4880,7 +4880,7 @@ bool TESForm_InitItemTT_BGSColorForm(FormReference<BGSColorForm>& apData, uint32
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSColorForm_DEFINED")
 
-// @f4 0x1402a91f0
+// @f4 0x1402a91f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSCharacterTint_Entry {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
 struct Entry {
@@ -4923,7 +4923,7 @@ void BSTScatterTableBase_KillTable_BGSCharacterTint_Entry(Map* m, DestroyFn aFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCharacterTint_Entry
 
-// @f4 0x1402a9290
+// @f4 0x1402a9290  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAllocator {
 // src: PDB 1.10.155
 struct BGSCharacterTintEntry;
@@ -4974,7 +4974,7 @@ void __fastcall QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAll
 }
 }   // namespace ns_QuickSort_BGSCharacterTint_Entry_lambda_4ca0cd41_BSTArrayHeapAllocator
 
-// @f4 0x1402a9310
+// @f4 0x1402a9310  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
 struct HashEntry
 {
@@ -5055,7 +5055,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint
 
-// @f4 0x1402a9480
+// @f4 0x1402a9480  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Entry(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -5073,7 +5073,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint
 
-// @f4 0x1402a9540
+// @f4 0x1402a9540  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5087,7 +5087,7 @@ Obj* BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1402a9560
+// @f4 0x1402a9560  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_Palette {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5101,7 +5101,7 @@ Obj* BSTArray_ctor_Palette(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_Palette
 
-// @f4 0x1402a9640
+// @f4 0x1402a9640  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor {
 extern const char BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -5138,7 +5138,7 @@ Entry* BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor(Entr
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor
 
-// @f4 0x1402a96a0
+// @f4 0x1402a96a0  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BGSCharacterTint {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -5165,7 +5165,7 @@ InitObject* BSTHashMapBase_ctor_BGSCharacterTint(InitObject* self)
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSCharacterTint
 
-// @f4 0x1402a9700
+// @f4 0x1402a9700  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_BGSCharacterTint {
 extern const char BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -5202,7 +5202,7 @@ Entry* BSTScatterTableBase_ctor_BGSCharacterTint(Entry* entry)
 }
 }   // namespace ns_BSTScatterTableBase_ctor_BGSCharacterTint
 
-// @f4 0x1402a97c0
+// @f4 0x1402a97c0  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSCharacterTint {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -5221,7 +5221,7 @@ void* BSTScatterTableScrapAllocator_ctor_BGSCharacterTint(void* apArg1)
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSCharacterTint
 
-// @f4 0x1402a9800
+// @f4 0x1402a9800  bscore/bstscraphashmap.h:81
 namespace ns_BSTScrapHashMap_BGSCharacterTint_Entry_unsigned_int_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -5248,7 +5248,7 @@ InitObject* BSTScrapHashMap_BGSCharacterTint_Entry_unsigned_int_ctor(InitObject*
 }
 }   // namespace ns_BSTScrapHashMap_BGSCharacterTint_Entry_unsigned_int_ctor
 
-// @f4 0x1402a98a0
+// @f4 0x1402a98a0  shared/tesforms/character/BGSCharacterTint.h:280
 namespace ns_BGSCharacterTint_Template_Entry_ctor {
 // BGSLocalizedString constructor. // src: PDB 1.10.155
 extern void BGSLocalizedString_ctor(void* aName);
@@ -5283,7 +5283,7 @@ Entry* BGSCharacterTint_Template_Entry_ctor(Entry* aEntry, int aeSlot, unsigned 
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_ctor
 
-// @f4 0x1402a9900
+// @f4 0x1402a9900  shared/tesforms/character/BGSCharacterTint.h:429
 namespace ns_BGSCharacterTint_Template_Group_ctor {
 
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5324,7 +5324,7 @@ Group::Group() : index(-1), flags(0) {}
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_ctor
 
-// @f4 0x1402a9940
+// @f4 0x1402a9940  shared/tesforms/character/BGSCharacterTint.h:302
 namespace ns_BGSCharacterTint_Template_Mask_ctor {
 struct Mask;
 
@@ -5362,7 +5362,7 @@ Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, uns
 }
 }   // namespace ns_BGSCharacterTint_Template_Mask_ctor
 
-// @f4 0x1402a99d0
+// @f4 0x1402a99d0  shared/tesforms/character/BGSCharacterTint.h:342
 namespace ns_BGSCharacterTint_Template_Palette_ctor {
 namespace BGSCharacterTint {
 namespace Template {
@@ -5438,7 +5438,7 @@ BGSCharacterTint::Template::Palette::Palette(int aeSlot, uint16_t ausID)
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_ctor
 
-// @f4 0x1402a9a80
+// @f4 0x1402a9a80  shared/tesforms/character/BGSCharacterTint.h:395
 namespace ns_BGSCharacterTint_Template_TextureSet_ctor {
 struct Str { void* p; };
 void BGSLocalizedString_ctor(void*);
@@ -5485,7 +5485,7 @@ TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int a
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_ctor
 
-// @f4 0x1402a9b20
+// @f4 0x1402a9b20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_dtor {
 struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5510,7 +5510,7 @@ void BGSCharacterTint_Template_EntryPtrArray::BSTArray_BGSCharacterTint_Template
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402a9b60
+// @f4 0x1402a9b60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_dtor {
 struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5535,7 +5535,7 @@ void BGSCharacterTint_Template_GroupPtrArray::BSTArray_BGSCharacterTint_Template
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402a9ba0
+// @f4 0x1402a9ba0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_Palette {
 struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5560,7 +5560,7 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::BSTArray_dtor_Palette()
 }
 }   // namespace ns_BSTArray_dtor_Palette
 
-// @f4 0x1402a9c80
+// @f4 0x1402a9c80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSCharacterTint_Entry {
 struct Entry {
     void* field_00;
@@ -5610,7 +5610,7 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Entry(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSCharacterTint_Entry
 
-// @f4 0x1402a9d80
+// @f4 0x1402a9d80  shared/tesforms/character/BGSCharacterTint.h:235
 extern "C" {
     void TESCondition_dtor(void* param);
     void BSFixedStringCS_dtor(void* param);
@@ -5743,7 +5743,7 @@ extern "C" void BGSCharacterTint_Template_TextureSet_dtor(TextureSet* self)
 }
 }   // namespace ns_BGSCharacterTint_Template_TextureSet_dtor
 
-// @f4 0x1402aa0e0
+// @f4 0x1402aa0e0  bscore/bstarrayalg.h:114
 int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -5753,7 +5753,7 @@ int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* o
     return 1;
 }
 
-// @f4 0x1402aa1b0
+// @f4 0x1402aa1b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSColorForm_operator_call {
 
 struct Context;
@@ -6091,7 +6091,7 @@ void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* o
 }
 }   // namespace ns_BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor
 
-// @f4 0x1402aa5e0
+// @f4 0x1402aa5e0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -6112,7 +6112,7 @@ uint32_t BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add(KeywordPointe
     return index;
 }
 
-// @f4 0x1402aa640
+// @f4 0x1402aa640  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2 {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -6133,7 +6133,7 @@ uint32_t BGSCharacterTint_EntryPtrArray::BSTArray_BGSCharacterTint_Entry_BSTArra
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Add_2
 
-// @f4 0x1402aa6a0
+// @f4 0x1402aa6a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add {
 struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
 
@@ -6154,7 +6154,7 @@ uint32_t BGSCharacterTint_Template_EntryPtrArray::BSTArray_BGSCharacterTint_Temp
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402aa700
+// @f4 0x1402aa700  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add {
 struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
 
@@ -6175,7 +6175,7 @@ uint32_t BGSCharacterTint_Template_GroupPtrArray::BSTArray_BGSCharacterTint_Temp
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402aa760
+// @f4 0x1402aa760  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_Palette {
 // BGSCharacterTint::Template::Palette::ColorValue
 struct ColorValue {
@@ -6202,7 +6202,7 @@ uint32_t BGSCharacterTint_Template_Palette_ColorValueArray::Add(const ColorValue
 }
 }   // namespace ns_BSTArray_Add_Palette
 
-// @f4 0x1402aa7e0
+// @f4 0x1402aa7e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -6220,7 +6220,7 @@ uint32_t BGSCharacterTint_EntryPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402aa820
+// @f4 0x1402aa820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint {
 struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
 
@@ -6238,7 +6238,7 @@ uint32_t BGSCharacterTint_Template_EntryPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Entry_BGSCharacterTint
 
-// @f4 0x1402aa860
+// @f4 0x1402aa860  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint {
 struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
 
@@ -6256,7 +6256,7 @@ uint32_t BGSCharacterTint_Template_GroupPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSCharacterTint_Template_Group_BGSCharacterTint
 
-// @f4 0x1402aa8a0
+// @f4 0x1402aa8a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Palette {
 struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
 
@@ -6274,7 +6274,7 @@ uint32_t BGSCharacterTint_Template_Palette_ColorValueArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Palette
 
-// @f4 0x1402aa900
+// @f4 0x1402aa900  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -6295,7 +6295,7 @@ void BGSCharacterTint_EntryPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402aa930
+// @f4 0x1402aa930  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear {
 struct BGSCharacterTint_Template_Entry;  // BGSCharacterTint::Template::Entry
 
@@ -6316,7 +6316,7 @@ void BGSCharacterTint_Template_EntryPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Entry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402aa960
+// @f4 0x1402aa960  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear {
 struct BGSCharacterTint_Template_Group;  // BGSCharacterTint::Template::Group
 
@@ -6337,7 +6337,7 @@ void BGSCharacterTint_Template_GroupPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402aa990
+// @f4 0x1402aa990  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_Palette {
 struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
 
@@ -6358,7 +6358,7 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_Palette
 
-// @f4 0x1402aa9c0
+// @f4 0x1402aa9c0  shared/tesforms/character/BGSCharacterTint.h:61
 namespace ns_BGSCharacterTint_Entries_Clear {
 // An object the array owns.
 struct Entry {
@@ -6389,7 +6389,7 @@ void Entries::BGSCharacterTint_Entries_Clear()
 }
 }   // namespace ns_BGSCharacterTint_Entries_Clear
 
-// @f4 0x1402aaa40
+// @f4 0x1402aaa40  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint {
 void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t aiStartIndex,uint32_t aiCount)
 {
@@ -6413,7 +6413,7 @@ void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint
 
-// @f4 0x1402aaa80
+// @f4 0x1402aaa80  bscore/BSTScatterTable.h:209
 struct S { void* f0; uint32_t f8; char pc[4]; void* f10; };
 void BSTScatterTableKernel_ConstructEntry_BGSCharacterTint_Entry(S* self, void* b, void* c, uint32_t* d)
 {
@@ -6423,7 +6423,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSCharacterTint_Entry(S* self, void* 
     self->f10 = b;
 }
 
-// @f4 0x1402aaaa0
+// @f4 0x1402aaaa0  bscore/bstscraphashmap.h:43
 namespace ns_BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint {
 void ScrapHeap_Deallocate(void*);
 
@@ -6433,37 +6433,37 @@ void BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint(void* apArg1)
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_Deallocate_BGSCharacterTint
 
-// @f4 0x1402aaab0
+// @f4 0x1402aaab0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BGSCharacterTint(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x1402aaac0
+// @f4 0x1402aaac0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1402aaad0
+// @f4 0x1402aaad0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BGSCharacterTint_Entry()
 {
 }
 
-// @f4 0x1402aaae0
+// @f4 0x1402aaae0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_Group()
 {
 }
 
-// @f4 0x1402aaaf0
+// @f4 0x1402aaaf0  bscore/BSTArray.inl:1452
 // Empty function: no references from any vtable, purpose unknown.
 void BSTArray_DestructItems_Palette()
 {
 }
 
-// @f4 0x1402aab00
+// @f4 0x1402aab00  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSCharacterTint {
 struct Object;
 
@@ -6481,7 +6481,7 @@ void BSTHashMapBase_GetAt_BGSCharacterTint(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSCharacterTint
 
-// @f4 0x1402aab10
+// @f4 0x1402aab10  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
 struct HashTable {
     uint32_t unk00;
@@ -6511,7 +6511,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSChar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2
 
-// @f4 0x1402aab70
+// @f4 0x1402aab70  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry {
 // Hash map bucket: key, value, then the chain link.
 struct MapEntry
@@ -6573,7 +6573,7 @@ bool PointerMap::BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(void* cons
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry
 
-// @f4 0x1402aac50
+// @f4 0x1402aac50  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry {
 // BSTScatterTableEntry<BGSCharacterTint::Entry*, uint>: one slot of the hash table.
 struct BGSCharacterTint_EntryUintEntry {
@@ -6611,7 +6611,7 @@ BGSCharacterTint_EntryUintEntry* BGSCharacterTint_EntryUintEntryKernel::BSTScatt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry
 
-// @f4 0x1402aad00
+// @f4 0x1402aad00  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSCharacterTint_Entry_Hash {
 struct Key;
 struct Context;
@@ -6632,7 +6632,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSCharacterTint_Entry_Hash(Context* c
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSCharacterTint_Entry_Hash
 
-// @f4 0x1402aad90
+// @f4 0x1402aad90  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -6656,7 +6656,7 @@ bool BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert(ItemArray* arr
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1402aae00
+// @f4 0x1402aae00  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BGSCharacterTint {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -6676,7 +6676,7 @@ void Array::BSTArray_InsertUninitialized_BGSCharacterTint(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BGSCharacterTint
 
-// @f4 0x1402aae40
+// @f4 0x1402aae40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -6692,7 +6692,7 @@ void BGSCharacterTint_EntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1402aae70
+// @f4 0x1402aae70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSCharacterTint {
 struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
 
@@ -6708,14 +6708,14 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::MoveItems(uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_BGSCharacterTint
 
-// @f4 0x1402aaea0
+// @f4 0x1402aaea0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry {
 void BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry
 
-// @f4 0x1402aaeb0
+// @f4 0x1402aaeb0  bscore/BSTArray.inl:367
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
@@ -6725,7 +6725,7 @@ struct Owner {
 // Reads the value through argument 1.
 int BSTArray_QAllocSize_BGSCharacterTint(Owner* p) { return p->value; }
 
-// @f4 0x1402aaec0
+// @f4 0x1402aaec0  shared/tesforms/character/BGSCharacterTint.h:253
 struct ObjectWithField10 {
   void *unk00;
   void *unk08;
@@ -6734,7 +6734,7 @@ struct ObjectWithField10 {
 
 void *BGSCharacterTint_Template_Entry_QChargenConditions(ObjectWithField10 *object) { return &object->field10; }
 
-// @f4 0x1402aaed0
+// @f4 0x1402aaed0  shared/tesforms/gameplay/BGSColorForm.h:49
 namespace ns_BGSColorForm_QColor {
 // Reasoned: the value at 0x30, or 0 while flag 2 (at 0x40) is set.
 struct BGSColorForm
@@ -6755,7 +6755,7 @@ uint32_t BGSColorForm::BGSColorForm_QColor() const
 }
 }   // namespace ns_BGSColorForm_QColor
 
-// @f4 0x1402aaee0
+// @f4 0x1402aaee0  shared/tesforms/character/BGSCharacterTint.h:361
 namespace ns_BGSCharacterTint_Template_Palette_QColorValues {
 struct Palette {
     uint64_t unk00;
@@ -6773,11 +6773,11 @@ void* Palette::QColorValues() {
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_QColorValues
 
-// @f4 0x1402aaef0
+// @f4 0x1402aaef0  shared/tesforms/character/BGSCharacterTint.h:82
 // Returns the object itself.
 void* BGSCharacterTint_Entries_QEntries(void* self) { return self; }
 
-// @f4 0x1402aaf00
+// @f4 0x1402aaf00  shared/tesforms/character/BGSCharacterTint.h:445
 namespace ns_BGSCharacterTint_Template_Group_QEntriesA {
 struct Group {
     uint64_t Name;
@@ -6791,7 +6791,7 @@ void* Group::QEntriesA() {
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QEntriesA
 
-// @f4 0x1402aaf10
+// @f4 0x1402aaf10  shared/tesforms/character/BGSCharacterTint.h:238
 namespace ns_BGSCharacterTint_Template_Entry_QID {
 struct Entry {
     uint64_t unk00;
@@ -6807,7 +6807,7 @@ unsigned int Entry::QID() {
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QID
 
-// @f4 0x1402aaf20
+// @f4 0x1402aaf20  shared/tesforms/character/BGSCharacterTint.h:108
 namespace ns_BGSCharacterTint_Entry_QIDLink {
 struct Entry
 {
@@ -6823,15 +6823,15 @@ uint32_t Entry::QIDLink() const
 }
 }   // namespace ns_BGSCharacterTint_Entry_QIDLink
 
-// @f4 0x1402aaf30
+// @f4 0x1402aaf30  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSCharacterTint_Entry_unsigned_int_QKey(void* self) { return self; }
 
-// @f4 0x1402aaf40
+// @f4 0x1402aaf40  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCharacterTint_Entry(void* self) { return self; }
 
-// @f4 0x1402aaf50
+// @f4 0x1402aaf50  shared/tesforms/character/BGSCharacterTint.h:244
 namespace ns_BGSCharacterTint_Template_Entry_QOnOffOnly {
 struct Entry
 {
@@ -6850,7 +6850,7 @@ bool Entry::QOnOffOnly() const
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QOnOffOnly
 
-// @f4 0x1402aaf60
+// @f4 0x1402aaf60  shared/tesforms/character/BGSCharacterTint.h:64
 namespace ns_BGSCharacterTint_Entries_QSize {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Entries {
@@ -6863,7 +6863,7 @@ struct Entries {
 int Entries::QSize() { return EntriesA_iSize; }
 }   // namespace ns_BGSCharacterTint_Entries_QSize
 
-// @f4 0x1402aaf70
+// @f4 0x1402aaf70  shared/tesforms/character/BGSCharacterTint.h:241
 namespace ns_BGSCharacterTint_Template_Entry_QSlot {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Entry {
@@ -6876,7 +6876,7 @@ struct Entry {
 int Entry::QSlot() { return eSlot; }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QSlot
 
-// @f4 0x1402aaf80
+// @f4 0x1402aaf80  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCharacterTint_Entry {
 // src: reasoned name
 
@@ -6888,7 +6888,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSCharacterTint_Entry()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCharacterTint_Entry
 
-// @f4 0x1402aaf90
+// @f4 0x1402aaf90  shared/tesforms/character/BGSCharacterTint.h:159
 namespace ns_BGSCharacterTint_PaletteEntry_QTintingColor {
 // Stand-in for the pointed-to type until include/ defines it.
 struct PaletteEntry {
@@ -6901,7 +6901,7 @@ struct PaletteEntry {
 int PaletteEntry::QTintingColor() { return uiTintingColor; }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_QTintingColor
 
-// @f4 0x1402aafa0
+// @f4 0x1402aafa0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry {
 struct UnkObject {
     uint64_t unk00;
@@ -6913,7 +6913,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry(UnkObject* s
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSCharacterTint_Entry
 
-// @f4 0x1402aafb0
+// @f4 0x1402aafb0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSCharacterTint_Entry {
 struct UnkObject {
     uint64_t unk00;
@@ -6925,7 +6925,7 @@ void* BSTScatterTableEntry_QValue_BGSCharacterTint_Entry(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSCharacterTint_Entry
 
-// @f4 0x1402aafc0
+// @f4 0x1402aafc0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSCharacterTint_Entry {
 // Element of the hashed array (0x18 bytes).
 struct Node {
@@ -6988,7 +6988,7 @@ void Cls::BSTScatterTableBase_Rehash_BGSCharacterTint_Entry()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCharacterTint_Entry
 
-// @f4 0x1402ab090
+// @f4 0x1402ab090  bscore/BSTArray.inl:1040
 void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7007,7 +7007,7 @@ void BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Remove(void* storage,
     }
 }
 
-// @f4 0x1402ab0f0
+// @f4 0x1402ab0f0  bscore/BSTArray.inl:1040
 void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7026,7 +7026,7 @@ void BSTArray_Remove_BGSCharacterTint(void* storage, uint32_t first, uint32_t co
     }
 }
 
-// @f4 0x1402ab150
+// @f4 0x1402ab150  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -7074,7 +7074,7 @@ Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Rem
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1402ab1f0
+// @f4 0x1402ab1f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BGSCharacterTint {
 struct VoltIter {
     __int64 volatile ptr; // +0x0
@@ -7103,7 +7103,7 @@ Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 }
 }   // namespace ns_BSTArray_RemoveAt_BGSCharacterTint
 
-// @f4 0x1402ab2b0
+// @f4 0x1402ab2b0  shared/tesforms/character/BGSCharacterTint.h:65
 // src: REASONED from the item movement and count update.
 void EraseArrayElements(uint8_t* fields, uint32_t first) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -7117,7 +7117,7 @@ void EraseArrayElements(uint8_t* fields, uint32_t first) {
     --entries->size;
 }
 
-// @f4 0x1402ab300
+// @f4 0x1402ab300  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -7153,7 +7153,7 @@ Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Rem
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1402ab390
+// @f4 0x1402ab390  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 
@@ -7172,7 +7172,7 @@ void BGSCharacterTint_EntryPtrArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHea
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x1402ab3f0
+// @f4 0x1402ab3f0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArrayIterator {
 struct Item {
     uint8_t unk00[0x18];
@@ -7203,7 +7203,7 @@ Item** BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArray
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_BSTArrayIterator
 
-// @f4 0x1402ab4a0
+// @f4 0x1402ab4a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint {
 struct BGSCharacterTint_Template_Palette_ColorValue;  // BGSCharacterTint::Template::Palette::ColorValue
 
@@ -7222,7 +7222,7 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::BSTArray_RemoveFast_BGSC
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSCharacterTint_Template_Palette_ColorValue_uint
 
-// @f4 0x1402ab500
+// @f4 0x1402ab500  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSCharacterTint {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7241,7 +7241,7 @@ void Array::BSTArray_SetAllocSize_BGSCharacterTint(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BGSCharacterTint
 
-// @f4 0x1402ab550
+// @f4 0x1402ab550  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -7279,7 +7279,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2
 
-// @f4 0x1402ab6a0
+// @f4 0x1402ab6a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -7296,7 +7296,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2
 
-// @f4 0x1402ab750
+// @f4 0x1402ab750  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSCharacterTint {
 extern "C" bool BSTArrayHeapAllocator_Allocate(void *self, unsigned int count, unsigned int elementSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void *self, unsigned int count, unsigned int old, unsigned int a4,
@@ -7344,7 +7344,7 @@ ret:
 }
 }   // namespace ns_BSTArray_SetSize_BGSCharacterTint
 
-// @f4 0x1429bf990
+// @f4 0x1429bf990  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSCharacterTint {
 extern float DEG_1_BGSCharacterTint;
 extern float real_41700000;
@@ -7356,7 +7356,7 @@ void init_DEG_15_BGSCharacterTint()
 }
 }   // namespace ns_init_DEG_15_BGSCharacterTint
 
-// @f4 0x1429bf9b0
+// @f4 0x1429bf9b0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSCharacterTint;
 extern float DEG_1_BGSCharacterTint;
 
@@ -7365,7 +7365,7 @@ void init_DEG_1_BGSCharacterTint()
     DEG_1_BGSCharacterTint = DEG_TO_RAD_BGSCharacterTint;
 }
 
-// @f4 0x1429bf9d0
+// @f4 0x1429bf9d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSCharacterTint[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7374,7 +7374,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCharacterTint()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCharacterTint, 0);
 }
 
-// @f4 0x1429bf9e0
+// @f4 0x1429bf9e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCharacterTint {
 extern float DEG_15_BGSCharacterTint;
 extern float fMaxAngleToConsiderForwardC_BGSCharacterTint;
@@ -7385,7 +7385,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCharacterTint()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCharacterTint
 
-// @f4 0x1429bfa00
+// @f4 0x1429bfa00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSCharacterTint {
 extern float DEG_1_BGSCharacterTint;
 extern float fSmallAngleS_BGSCharacterTint;
@@ -7396,7 +7396,7 @@ void init_Movement_Constants_fSmallAngleS_BGSCharacterTint()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSCharacterTint
 
-// @f4 0x1429bfa20
+// @f4 0x1429bfa20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSCharacterTint {
 extern float DEG_1_BGSCharacterTint;
 extern float fSmallAngleSpeedS_BGSCharacterTint;

@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <new>
 
-// @f4 0x141fd2710
+// @f4 0x141fd2710  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.cpp:16
 namespace ns_hkbManualSelectorGenerator_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -71,7 +71,7 @@ hkReferencedObject* hkbManualSelectorGenerator::createInternalState()
 }
 }   // namespace ns_hkbManualSelectorGenerator_createInternalState
 
-// @f4 0x141fd2770
+// @f4 0x141fd2770  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.cpp:21
 namespace ns_hkbManualSelectorGenerator_getInternalState {
 class hkbStateMachine {
 public:
@@ -111,7 +111,7 @@ void hkbManualSelectorGenerator::getInternalState(hkbManualSelectorGeneratorInte
 }
 }   // namespace ns_hkbManualSelectorGenerator_getInternalState
 
-// @f4 0x141fd2900
+// @f4 0x141fd2900  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.cpp:30
 class hkbStateMachine {
 public:
   struct ActiveTransitionInfo {
@@ -150,7 +150,7 @@ void hkbManualSelectorGenerator::setInternalState(
   m_activeTransitions = state.m_activeTransitions;
 }
 
-// @f4 0x141fd2ab0
+// @f4 0x141fd2ab0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.h:24
 namespace ns_hkbManualSelectorGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

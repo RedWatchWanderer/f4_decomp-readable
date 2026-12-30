@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141c72980
+// @f4 0x141c72980  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

@@ -16,7 +16,7 @@
 #include "shared/HandleEntry.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f9ab30
+// @f4 0x140f9ab30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDirectAtModifierInterface_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -29,7 +29,7 @@ bool BSDirectAtModifierInterface_lambda_3917b636_operator_call(unsigned int* apV
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_3917b636_operator_call
 
-// @f4 0x140f9ab80
+// @f4 0x140f9ab80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDirectAtModifierInterface_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool BSDirectAtModifierInterface_lambda_4b841932_operator_call(void* context, Ma
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_4b841932_operator_call
 
-// @f4 0x140f9abd0
+// @f4 0x140f9abd0  game/ai/animation/BSDirectAtModifierInterface.cpp:41
 namespace ns_BSDirectAtModifierInterface_ctor {
 extern "C" void BSIDirectAtModifierSingleton_ctor(void* self);
 extern "C" void* BSDirectAtModifierInterface_vftable;
@@ -74,7 +74,7 @@ extern "C" BSDirectAtModifierInterface* BSDirectAtModifierInterface_ctor(BSDirec
 }
 }   // namespace ns_BSDirectAtModifierInterface_ctor
 
-// @f4 0x140f9b060
+// @f4 0x140f9b060  game/ai/animation/BSDirectAtModifierInterface.cpp:162
 void BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(void*, void*, void*);
 
 void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImpl(void* apArg1, void* apArg2, void* apArg3)
@@ -82,10 +82,10 @@ void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImp
     BGSAnimationSystemUtils_TransformTargetLocationToCharacterWorldSpaceHelper(apArg2, apArg3, apArg3);
 }
 
-// @f4 0x140f9b080
+// @f4 0x140f9b080  game/ai/AIProcess.h:1380
 void* BSDirectAtModifierInterface_lambda_34bd34e5_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140f9b090
+// @f4 0x140f9b090  game/ai/AIProcess.h:1380
 namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -98,7 +98,7 @@ int BSDirectAtModifierInterface_lambda_34bd34e5_operator_call(Target** slot)
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_operator_call
 
-// @f4 0x140f9b0c0
+// @f4 0x140f9b0c0  game/ai/AIProcess.h:1395
 namespace ns_BSDirectAtModifierInterface_lambda_df370d3e_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -111,7 +111,7 @@ int BSDirectAtModifierInterface_lambda_df370d3e_operator_call(Target** slot)
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_df370d3e_operator_call
 
-// @f4 0x140f9b0f0
+// @f4 0x140f9b0f0  bsmain/BSQueuedResourceCollection.h:216
 extern "C" {
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* a1, void* a2, uint32_t a3);
@@ -140,7 +140,7 @@ bool BSDirectAtModifierInterface_lambda_8db18616_operator_call(RequestKey* self,
     return false;
 }
 
-// @f4 0x140f9b170
+// @f4 0x140f9b170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDirectAtModifierInterface_lambda_8d76c7ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -153,7 +153,7 @@ bool BSDirectAtModifierInterface_lambda_8d76c7ae_operator_call(unsigned int* apV
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_8d76c7ae_operator_call
 
-// @f4 0x140f9b200
+// @f4 0x140f9b200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDirectAtModifierInterface_lambda_fd84e153_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -173,7 +173,7 @@ bool BSDirectAtModifierInterface_lambda_fd84e153_operator_call(void* context, Ma
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_fd84e153_operator_call
 
-// @f4 0x140f9b250
+// @f4 0x140f9b250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -193,7 +193,7 @@ bool BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl(ManagedObject
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl
 
-// @f4 0x140f9b2d0
+// @f4 0x140f9b2d0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -204,7 +204,7 @@ bool BSDirectAtModifierInterface_lambda_258f163d_operator_call(void*, void** han
     return true;
 }
 
-// @f4 0x140f9b2f0
+// @f4 0x140f9b2f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDirectAtModifierInterface_lambda_258f163d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -216,7 +216,7 @@ bool BSDirectAtModifierInterface_lambda_258f163d_helper_func_cdecl(void* aHandle
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_258f163d_helper_func_cdecl
 
-// @f4 0x140f9b360
+// @f4 0x140f9b360  game/ai/AIProcess.h:1441
 namespace ns_BSDirectAtModifierInterface_lambda_061922b9_operator_call {
 struct Target;
 
@@ -237,7 +237,7 @@ int BSDirectAtModifierInterface_lambda_061922b9_operator_call(TypeMatcher* match
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_061922b9_operator_call
 
-// @f4 0x140f9b3a0
+// @f4 0x140f9b3a0  game/ai/AIProcess.h:1453
 namespace ns_BSDirectAtModifierInterface_lambda_98b78308_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -249,7 +249,7 @@ int BSDirectAtModifierInterface_lambda_98b78308_operator_call(void* apArg1)
 }
 }   // namespace ns_BSDirectAtModifierInterface_lambda_98b78308_operator_call
 
-// @f4 0x140f9b3e0
+// @f4 0x140f9b3e0  game/ai/AIProcess.h:1441
 namespace ns_BSDirectAtModifierInterface_lambda_ed34933f_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -298,7 +298,7 @@ void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSDirectAtModifierInterface_scalar_deleting_dtor
 
-// @f4 0x142ab3ef0
+// @f4 0x142ab3ef0  bscore/bscoremath.h:47
 extern float DEG_1_BSDirectAtModifierInterface;
 extern float DEG_15_BSDirectAtModifierInterface;
 
@@ -308,7 +308,7 @@ void init_DEG_15_BSDirectAtModifierInterface()
     DEG_15_BSDirectAtModifierInterface = DEG_1_BSDirectAtModifierInterface * 15.0f;
 }
 
-// @f4 0x142ab3f10
+// @f4 0x142ab3f10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSDirectAtModifierInterface {
 extern float DEG_TO_RAD_BSDirectAtModifierInterface;
 extern float DEG_1_BSDirectAtModifierInterface;
@@ -319,7 +319,7 @@ void init_DEG_1_BSDirectAtModifierInterface()
 }
 }   // namespace ns_init_DEG_1_BSDirectAtModifierInterface
 
-// @f4 0x142ab3f30
+// @f4 0x142ab3f30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSDirectAtModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -328,7 +328,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDirectAtModifierInterface()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSDirectAtModifierInterface, 0);
 }
 
-// @f4 0x142ab3f40
+// @f4 0x142ab3f40  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface {
 extern float fHk2BSScaleSC_BSDirectAtModifierInterface;
 extern float fBS2HkScaleSC_BSDirectAtModifierInterface;
@@ -340,7 +340,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDirectAtModifierInterface
 
-// @f4 0x142ab3f60
+// @f4 0x142ab3f60  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSDirectAtModifierInterface;
 extern float fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface;
 
@@ -349,7 +349,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSDirectAtModifierInter
     fMaxAngleToConsiderForwardC_BSDirectAtModifierInterface = DEG_15_BSDirectAtModifierInterface;
 }
 
-// @f4 0x142ab3f80
+// @f4 0x142ab3f80  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDirectAtModifierInterface {
 extern float DEG_15_BSDirectAtModifierInterface;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDirectAtModifierInterface;
@@ -360,7 +360,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSDirectAtModifierInterface
 
-// @f4 0x142ab3fa0
+// @f4 0x142ab3fa0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BSDirectAtModifierInterface {
 extern float DEG_1_BSDirectAtModifierInterface;
 extern float fSmallAngleS_BSDirectAtModifierInterface;
@@ -371,7 +371,7 @@ void init_Movement_Constants_fSmallAngleS_BSDirectAtModifierInterface()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSDirectAtModifierInterface
 
-// @f4 0x142ab3fc0
+// @f4 0x142ab3fc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSDirectAtModifierInterface {
 extern float DEG_1_BSDirectAtModifierInterface;
 extern float fSmallAngleSpeedS_BSDirectAtModifierInterface;
@@ -382,7 +382,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSDirectAtModifierInterface()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSDirectAtModifierInterface
 
-// @f4 0x142ab3fe0
+// @f4 0x142ab3fe0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BSDirectAtModifierInterface;
 extern float vBS2HkScaleSC_BSDirectAtModifierInterface;
 extern float vBS2HkScaleSC_m128_f32_1_BSDirectAtModifierInterface;
@@ -396,7 +396,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSDirectAtModifierInterface()
     vBS2HkScaleSC_m128_f32_2_BSDirectAtModifierInterface = fBS2HkScaleSC_BSDirectAtModifierInterface;
 }
 
-// @f4 0x142ab4010
+// @f4 0x142ab4010  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDirectAtModifierInterface {
 extern float fHk2BSScaleSC_BSDirectAtModifierInterface;
 extern float vHk2BSScaleSC_BSDirectAtModifierInterface;

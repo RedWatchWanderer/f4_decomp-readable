@@ -24,7 +24,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkBlockStreamCommandWriter.h"
 
-// @f4 0x141a8ae50
+// @f4 0x141a8ae50  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:82
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterProxyInternals_validateManifold {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -850,7 +850,7 @@ void hknpCharacterProxyInternals::validateManifold() throw()
 }   // namespace ns_hknpCharacterProxyInternals_validateManifold
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a8b000
+// @f4 0x141a8b000  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:269
 namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold {
 struct hknpCharacterProxyInternals;
 struct Object2;
@@ -913,7 +913,7 @@ void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravel
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold
 
-// @f4 0x141a8b100
+// @f4 0x141a8b100  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:288
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterProxyInternals_createSurfaceConstraint {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1158,7 +1158,7 @@ void hknpCharacterProxyInternals::createSurfaceConstraint(const hknpCharacterPro
 }   // namespace ns_hknpCharacterProxyInternals_createSurfaceConstraint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a8b3d0
+// @f4 0x141a8b3d0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:386
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpCharacterProxyInternals_addMaxSlopePlane {
@@ -1214,7 +1214,7 @@ hkBool hknpCharacterProxyInternals::addMaxSlopePlane(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141a8b930
+// @f4 0x141a8b930  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpCharacterProxy_Contact {
 // src: PC_PDB_2019 0x141a8b930
 
@@ -1252,7 +1252,7 @@ Contact* hkAllocateStack_hknpCharacterProxy_Contact(int n, char const* what) {
 }
 }   // namespace ns_hkAllocateStack_hknpCharacterProxy_Contact
 
-// @f4 0x141a8b980
+// @f4 0x141a8b980  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hknpCharacterProxy_Contact {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1274,7 +1274,7 @@ void hkDeallocateStack_hknpCharacterProxy_Contact(Contact* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hknpCharacterProxy_Contact
 
-// @f4 0x141a8ba70
+// @f4 0x141a8ba70  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpCharacterProxy_Contact_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hknpCharacterProxy_Contact_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -1319,7 +1319,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkLocalArray_hknpCharacterProxy_Contact_dtor
 
-// @f4 0x141a8bbb0
+// @f4 0x141a8bbb0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCharacterProxy_Contact_reserve {
 struct hkResult {
     int m_enum;
@@ -1353,7 +1353,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_Contact_reserve
 
-// @f4 0x141a8bc00
+// @f4 0x141a8bc00  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpCharacterProxy_Contact_setSize {
 struct hkResult {
     int m_enum;
@@ -1384,7 +1384,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_Contact_setSize
 
-// @f4 0x141a8bcc0
+// @f4 0x141a8bcc0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1420,7 +1420,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_reserve
 
-// @f4 0x141a8bd60
+// @f4 0x141a8bd60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -12,7 +12,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiLinPosKey.h"
 
-// @f4 0x141c4eff0
+// @f4 0x141c4eff0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:20
 namespace ns_NiLinPosKey_RegisterLoader {
 // Forward declarations for callee functions // src: PDB 1.10.155
 __int64 NiLinPosKey_CreateFromStream(void); // NiLinPosKey::CreateFromStream
@@ -67,7 +67,7 @@ __int64 NiLinPosKey_RegisterLoader(void)
 }
 }   // namespace ns_NiLinPosKey_RegisterLoader
 
-// @f4 0x141c4f0c0
+// @f4 0x141c4f0c0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:25
 extern void* NiAnimationKey_ms_curves[];
 extern char NiLinPosKey_ComputeMaxCurvature_address[];
 extern void* NiAnimationKey_ms_interps[];
@@ -94,7 +94,7 @@ void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int a
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
 }
 
-// @f4 0x141c4f250
+// @f4 0x141c4f250  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:155
 namespace ns_NiLinPosKey_SaveToStream {
 struct NiAnimationKey
 {
@@ -119,7 +119,7 @@ void NiLinPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t uiN
 }
 }   // namespace ns_NiLinPosKey_SaveToStream
 
-// @f4 0x141c4f2b0
+// @f4 0x141c4f2b0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:43
 namespace ns_NiLinPosKey_Copy {
 // Same code as 0x141d28110 (matched). Original name unknown.
 
@@ -138,7 +138,7 @@ void NiLinPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
 }
 }   // namespace ns_NiLinPosKey_Copy
 
-// @f4 0x141c4f370
+// @f4 0x141c4f370  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:57
 
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
@@ -160,14 +160,14 @@ void NiLinPosKey::DeleteArray(NiAnimationKey* apArg1)
 }
 
 
-// @f4 0x141c4f5a0
+// @f4 0x141c4f5a0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:36
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiLinPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
-// @f4 0x141c4f5b0
+// @f4 0x141c4f5b0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:64
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -199,7 +199,7 @@ void NiLinPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const Ni
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c4f610
+// @f4 0x141c4f610  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:75
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiLinPosKey_InterpolateD1 {
@@ -226,7 +226,7 @@ void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* pKey0,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c4f650
+// @f4 0x141c4f650  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:86
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -238,7 +238,7 @@ void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*star
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c4f690
+// @f4 0x141c4f690  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:20
 namespace ns_NiLinPosKeyautoloader_ctor {
 struct NiLinPosKeyautoloader;
 extern int NiLinPosKeyautoloaderresult;
@@ -282,7 +282,7 @@ void* NiLinPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x141c4f750
+// @f4 0x141c4f750  gamebryo/corelibs/nianimation/NiLinPosKey.inl:28
 namespace ns_NiLinPosKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPosKey_Equal();
@@ -294,14 +294,14 @@ void NiLinPosKey_Equal(void)
 }
 }   // namespace ns_NiLinPosKey_Equal
 
-// @f4 0x141c4f760
+// @f4 0x141c4f760  gamebryo/corelibs/nianimation/NiLinPosKey.inl:34
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiLinPosKey_FillDerivedVals()
 {
 }
 
-// @f4 0x142af20a0
+// @f4 0x142af20a0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:20
 namespace ns_init_theNiLinPosKeyautoloader {
 extern uint32_t NiLinPosKeyautoloaderresult;
 uint32_t NiLinPosKey_RegisterLoader();

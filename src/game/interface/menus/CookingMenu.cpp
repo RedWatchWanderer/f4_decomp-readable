@@ -31,7 +31,7 @@
 #include "types/TESConditionItem.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140b10bd0
+// @f4 0x140b10bd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -45,7 +45,7 @@ bool CookingMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b10c20
+// @f4 0x140b10c20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool CookingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_CookingMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b10c70
+// @f4 0x140b10c70  game/interface/menus/CookingMenu.cpp:38
 namespace ns_CookingMenu_ctor {
 
 
@@ -112,7 +112,7 @@ CookingMenu::CookingMenu() throw() : GameMenuBase_ExamineMenu_ctor_WorkbenchMenu
 }
 }   // namespace ns_CookingMenu_ctor
 
-// @f4 0x140b10d60
+// @f4 0x140b10d60  game/interface/menus/CookingMenu.cpp:50
 namespace ns_CookingMenu_AdvanceMovie {
 class NiAVObject;
 class ExamineMenu;
@@ -158,14 +158,14 @@ void CookingMenu::AdvanceMovie(float afTimeDelta, uint64_t auiTime) {
 }
 }   // namespace ns_CookingMenu_AdvanceMovie
 
-// @f4 0x140b10db0
+// @f4 0x140b10db0  game/interface/menus/CookingMenu.cpp:69
 extern void ExamineMenu_AttachModToPreview(void* context, unsigned int value);
 void CookingMenu_AttachModToPreview(void* context)
 {
     ExamineMenu_AttachModToPreview(context, 0);
 }
 
-// @f4 0x140b11000
+// @f4 0x140b11000  game/interface/menus/CookingMenu.cpp:126
 namespace ns_CookingMenu_BuildPossibleModList {
 class CookingMenu;
 
@@ -175,7 +175,7 @@ void CookingMenu_BuildPossibleModList(CookingMenu* object)
 }
 }   // namespace ns_CookingMenu_BuildPossibleModList
 
-// @f4 0x140b11010
+// @f4 0x140b11010  game/interface/menus/CookingMenu.cpp:132
 namespace ns_CookingMenu_CreateModdedInventoryItem {
 struct CraftingEntry {
     void* item;
@@ -245,7 +245,7 @@ void CookingMenu_CreateModdedInventoryItem(CookingMenu* menu)
 }
 }   // namespace ns_CookingMenu_CreateModdedInventoryItem
 
-// @f4 0x140b11080
+// @f4 0x140b11080  game/interface/menus/CookingMenu.cpp:179
 namespace ns_CookingMenu_GetIsValidInventoryItem {
 class CookingMenu;
 
@@ -255,7 +255,7 @@ bool CookingMenu_GetIsValidInventoryItem(const CookingMenu*)
 }
 }   // namespace ns_CookingMenu_GetIsValidInventoryItem
 
-// @f4 0x140b11090
+// @f4 0x140b11090  game/interface/menus/CookingMenu.cpp:187
 namespace ns_CookingMenu_GetMenuName {
 struct Arg;
 struct Result;
@@ -269,7 +269,7 @@ void CookingMenu_GetMenuName(Arg* arg)
 }
 }   // namespace ns_CookingMenu_GetMenuName
 
-// @f4 0x140b11290
+// @f4 0x140b11290  game/interface/menus/CookingMenu.cpp:218
 namespace ns_CookingMenu_RevertToInventoryItem {
 // src: reasoned layout from this function: the menu's recipe list (a counter at +0x20, a selection at +0x18)
 struct Stack {
@@ -365,7 +365,7 @@ void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
 }
 }   // namespace ns_CookingMenu_RevertToInventoryItem
 
-// @f4 0x140b11310
+// @f4 0x140b11310  game/interface/menus/CookingMenu.cpp:229
 void ExamineMenu_SwitchMod(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -375,7 +375,7 @@ void CookingMenu_SwitchMod(char* self)
     ExamineMenu_SwitchMod(self);
 }
 
-// @f4 0x140b11a30
+// @f4 0x140b11a30  game/interface/menus/CookingMenu.cpp:139
 namespace ns_CookingMenu_FindValidRecipesAndCategories {
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
@@ -535,7 +535,7 @@ void CookingMenu::FindValidRecipesAndCategories()
 }
 }   // namespace ns_CookingMenu_FindValidRecipesAndCategories
 
-// @f4 0x140b11ba0
+// @f4 0x140b11ba0  game/interface/menus/CookingMenu.cpp:57
 namespace ns_CookingMenu_lambda_d922b752_operator_call {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -576,7 +576,7 @@ int CookingMenu_lambda_d922b752_operator_call(__int64 unused, __int64 apGeom)
 }
 }   // namespace ns_CookingMenu_lambda_d922b752_operator_call
 
-// @f4 0x140b11c90
+// @f4 0x140b11c90  game/interface/menus/CookingMenu.cpp:142
 namespace ns_CookingMenu_lambda_2dae0f16_operator_call {
 // src: PC_PDB_2019 0x140b11c90
 // CookingMenu.cpp: the predicate that collects a recipe form and its keywords.
@@ -701,7 +701,7 @@ int RecipeFormPredicate::operator()(TESForm* apForm) const
 }
 }   // namespace ns_CookingMenu_lambda_2dae0f16_operator_call
 
-// @f4 0x140b11dc0
+// @f4 0x140b11dc0  game/interface/menus/CookingMenu.cpp:164
 namespace ns_CookingMenu_lambda_49c371bf_operator_call {
 char* BGSKeyword_GetDisplayName(char*);
 extern void* imp_stricmp;
@@ -717,7 +717,7 @@ void CookingMenu_lambda_49c371bf_operator_call(char* self, char* arObj1, char* a
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_operator_call
 
-// @f4 0x140b11e00
+// @f4 0x140b11e00  game/interface/menus/CookingMenu.cpp:166
 namespace ns_CookingMenu_lambda_49c371bf_helper_func_cdecl {
 char* BGSKeyword_GetDisplayName(char*);
 extern void* imp_stricmp;
@@ -733,7 +733,7 @@ void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arObj1, char* arObj2)
 }
 }   // namespace ns_CookingMenu_lambda_49c371bf_helper_func_cdecl
 
-// @f4 0x140b11e50
+// @f4 0x140b11e50  game/interface/menus/CookingMenu.cpp:167
 struct NameSource;
 const char* TESFullName_GetFullName_TESForm(NameSource* source);
 
@@ -761,7 +761,7 @@ int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const
     return result;
 }
 
-// @f4 0x140b11ec0
+// @f4 0x140b11ec0  game/interface/menus/CookingMenu.cpp:172
 
 
 struct CookingMenuEntry
@@ -778,7 +778,7 @@ int CookingMenu_lambda_67c4a64c_helper_func_cdecl(const CookingMenuEntry* apObj1
 	return (pName1 && pName2) ? _stricmp(pName1, pName2) : 0;
 }
 
-// @f4 0x140b11f50
+// @f4 0x140b11f50  game/interface/menus/CookingMenu.cpp:154
 void AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -797,7 +797,7 @@ uint32_t CookingMenu_lambda_c5bc5cb9_operator_call(char* self, char* apKeyword)
     return 1;
 }
 
-// @f4 0x140b12070
+// @f4 0x140b12070  game/interface/menus/CookingMenu.cpp:286
 namespace ns_CookingMenu_lambda_139aa64f_operator_call {
 
 // src: PC_PDB_2019 (TESFullName::GetFullName)
@@ -879,7 +879,7 @@ int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1
 }
 }   // namespace ns_CookingMenu_lambda_139aa64f_operator_call
 
-// @f4 0x140b12780
+// @f4 0x140b12780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_b31106ee_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -893,7 +893,7 @@ bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_b31106ee_operator_call
 
-// @f4 0x140b12800
+// @f4 0x140b12800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_3b0d8ec1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -907,7 +907,7 @@ bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_3b0d8ec1_operator_call
 
-// @f4 0x140b12880
+// @f4 0x140b12880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_2e70fc3d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -921,7 +921,7 @@ bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_2e70fc3d_operator_call
 
-// @f4 0x140b12900
+// @f4 0x140b12900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CookingMenu_lambda_394636be_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -935,7 +935,7 @@ bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_394636be_operator_call
 
-// @f4 0x140b12980
+// @f4 0x140b12980  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -947,7 +947,7 @@ bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b12a10
+// @f4 0x140b12a10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_86aa905d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -974,7 +974,7 @@ bool CookingMenu_lambda_86aa905d_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_86aa905d_operator_call
 
-// @f4 0x140b12a60
+// @f4 0x140b12a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_86aa905d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -994,7 +994,7 @@ bool CookingMenu_lambda_86aa905d_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_CookingMenu_lambda_86aa905d_helper_func_cdecl
 
-// @f4 0x140b12ac0
+// @f4 0x140b12ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_2cedf3b0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1021,7 +1021,7 @@ bool CookingMenu_lambda_2cedf3b0_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_2cedf3b0_operator_call
 
-// @f4 0x140b12b10
+// @f4 0x140b12b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_2cedf3b0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1041,7 +1041,7 @@ bool CookingMenu_lambda_2cedf3b0_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_CookingMenu_lambda_2cedf3b0_helper_func_cdecl
 
-// @f4 0x140b12b70
+// @f4 0x140b12b70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_ada9743e_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1054,7 +1054,7 @@ bool CookingMenu_lambda_ada9743e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_ada9743e_operator_call
 
-// @f4 0x140b12b90
+// @f4 0x140b12b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_ada9743e_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1070,7 +1070,7 @@ bool CookingMenu_lambda_ada9743e_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_ada9743e_helper_func_cdecl
 
-// @f4 0x140b12bc0
+// @f4 0x140b12bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_88f9193e_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1083,7 +1083,7 @@ bool CookingMenu_lambda_88f9193e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_88f9193e_operator_call
 
-// @f4 0x140b12be0
+// @f4 0x140b12be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_88f9193e_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1099,7 +1099,7 @@ bool CookingMenu_lambda_88f9193e_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_88f9193e_helper_func_cdecl
 
-// @f4 0x140b12c30
+// @f4 0x140b12c30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_3ee5db9e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1112,7 +1112,7 @@ bool CookingMenu_lambda_3ee5db9e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_3ee5db9e_operator_call
 
-// @f4 0x140b12c50
+// @f4 0x140b12c50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CookingMenu_lambda_3ee5db9e_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1128,7 +1128,7 @@ bool CookingMenu_lambda_3ee5db9e_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_CookingMenu_lambda_3ee5db9e_helper_func_cdecl
 
-// @f4 0x140b12ca0
+// @f4 0x140b12ca0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x140b12ca0
 
@@ -1199,7 +1199,7 @@ template unsigned int AddUnique<KeywordPair, BSTArrayHeapAllocator>(
     KeywordPairArray& arArray, KeywordPair const& arValue);
 }   // namespace ns_AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator
 
-// @f4 0x140b12d60
+// @f4 0x140b12d60  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BGSConstructibleObject {
 // src: PC_PDB_2019 0x140b12d60
 
@@ -1264,7 +1264,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<BGSConstructibleObject*, ConstructibleNameFunctor, BSTArrayHeapAllocator>(BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>&, const ConstructibleNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_BGSConstructibleObject
 
-// @f4 0x140b12eb0
+// @f4 0x140b12eb0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_49c371bf {
 // src: PC_PDB_2019 0x140b12eb0
 
@@ -1316,7 +1316,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<BSTTuple<NiAVObject*, const BGSKeyword*>, KeywordNameFunctor, BSTArrayHeapAllocator>(BSTArray<BSTTuple<NiAVObject*, const BGSKeyword*>, BSTArrayHeapAllocator>&, const KeywordNameFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_lambda_49c371bf
 
-// @f4 0x140b12fd0
+// @f4 0x140b12fd0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_139aa64f {
 // addr: 0x140b12fd0
 // src: public PC_PDB_2019 0x140b12fd0 symbol name
@@ -1367,7 +1367,7 @@ unsigned int ArrayPartitionRecursive_lambda_139aa64f(ModChoiceArray& arArray, Mo
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_139aa64f
 
-// @f4 0x140b130c0
+// @f4 0x140b130c0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject {
 unsigned int ArrayPartitionRecursive_BGSConstructibleObject(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1386,7 +1386,7 @@ void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* arArray, void* 
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject
 
-// @f4 0x140b13150
+// @f4 0x140b13150  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_49c371bf {
 unsigned int ArrayPartitionRecursive_lambda_49c371bf(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1405,7 +1405,7 @@ void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_49c371bf
 
-// @f4 0x140b131e0
+// @f4 0x140b131e0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_139aa64f {
 unsigned int ArrayPartitionRecursive_lambda_139aa64f(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1424,7 +1424,7 @@ void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_139aa64f
 
-// @f4 0x140b13310
+// @f4 0x140b13310  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ModChoiceData {
 class TESBoundObject;
 class BGSPerk;
@@ -1468,7 +1468,7 @@ void BSTArray<ModChoice>::ConstructItems<const ModChoice&>(unsigned aiStartIndex
 }
 }   // namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ModChoiceData
 
-// @f4 0x140b13360
+// @f4 0x140b13360  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1484,7 +1484,7 @@ int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const
     return index;
 }
 
-// @f4 0x140b133b0
+// @f4 0x140b133b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TutorialEvent {
 struct PointerArray {
     void** elements;
@@ -1504,7 +1504,7 @@ int32_t Find_BSTEventSink_TutorialEvent(PointerArray* arArray, void* const& arVa
 }
 }   // namespace ns_Find_BSTEventSink_TutorialEvent
 
-// @f4 0x140b13400
+// @f4 0x140b13400  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor {
 struct PairKey
 {
@@ -1546,7 +1546,7 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor(PairArray* arArra
 }
 }   // namespace ns_Find_BSTTuple_NiAVObject_BGSKeyword_ArrayEqualFunctor
 
-// @f4 0x140b13450
+// @f4 0x140b13450  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray {
 struct PairKey {
     void* first;
@@ -1572,7 +1572,7 @@ uint32_t Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray(PairArray* arArray, const 
 }
 }   // namespace ns_Find_BSTTuple_NiAVObject_BGSKeyword_BSTArray
 
-// @f4 0x140b134a0
+// @f4 0x140b134a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_a56343be {
 struct Pair {
     uint64_t a;
@@ -1608,7 +1608,7 @@ int BSTArray_ForEach_lambda_a56343be(PairArray* arr, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_a56343be
 
-// @f4 0x140b13530
+// @f4 0x140b13530  bscore/BSTArray.h:700
 struct Element
 {
     uint8_t unknown000[0x38];
@@ -1644,7 +1644,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_df302c8a(Visitor* visitor)
     return result;
 }
 
-// @f4 0x140b135c0
+// @f4 0x140b135c0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2dae0f16 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -1670,7 +1670,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_2dae0f16
 
-// @f4 0x140b13720
+// @f4 0x140b13720  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_c5bc5cb9 {
 // The vftable of BSTArrayBase::IAllocatorFunctor.
 extern char BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1749,7 +1749,7 @@ void BGSTypedKeywordValueArray9::ForEachKeyword(const lambda_c5bc5cb9f6b409596c3
 }
 }   // namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_c5bc5cb9
 
-// @f4 0x140b13830
+// @f4 0x140b13830  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_TutorialEvent_ArrayEqualFunctor {
 struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
 
@@ -1776,7 +1776,7 @@ bool IsInArray(BSTEventSinkTutorialEventPtrArray& arArray, BSTEventSinkTutorialE
 }
 }   // namespace ns_IsInArray_TutorialEvent_ArrayEqualFunctor
 
-// @f4 0x140b13890
+// @f4 0x140b13890  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_TutorialEvent {
 struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
 
@@ -1798,7 +1798,7 @@ bool IsInArray(BSTEventSinkTutorialEventPtrArray& arArray, BSTEventSinkTutorialE
 }
 }   // namespace ns_IsInArray_BSTEventSink_TutorialEvent
 
-// @f4 0x140b13900
+// @f4 0x140b13900  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -1820,7 +1820,7 @@ void QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator(Coun
 }
 }   // namespace ns_QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator
 
-// @f4 0x140b13980
+// @f4 0x140b13980  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_49c371bf {
 uint32_t ArrayPartitionRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -1842,7 +1842,7 @@ void QuickSort_lambda_49c371bf(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_lambda_49c371bf
 
-// @f4 0x140b13a00
+// @f4 0x140b13a00  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_139aa64f {
 uint32_t ArrayPartitionRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -1864,7 +1864,7 @@ void QuickSort_lambda_139aa64f(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_lambda_139aa64f
 
-// @f4 0x140b13a80
+// @f4 0x140b13a80  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_d922b752 {
 struct Node;
 struct Leaf;
@@ -1914,7 +1914,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_d922b752
 
-// @f4 0x140b13b40
+// @f4 0x140b13b40  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -1926,7 +1926,7 @@ Obj* BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x140b13c30
+// @f4 0x140b13c30  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1950,7 +1950,7 @@ Registration* TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor(Registration* re
 }
 }   // namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_ctor
 
-// @f4 0x140b13c90
+// @f4 0x140b13c90  bsmenu/UI.h:100
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1961,7 +1961,7 @@ char* TutorialEvent_ctor(char* self, void* arName, char* apAssocMsg)
     return self;
 }
 
-// @f4 0x140b13cc0
+// @f4 0x140b13cc0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_dtor {
 struct BGSConstructibleObject;  // BGSConstructibleObject
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2030,7 +2030,7 @@ void* WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor(void* apArg1, int apA
 }
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor
 
-// @f4 0x140b13fd0
+// @f4 0x140b13fd0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2053,7 +2053,7 @@ uint32_t BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add(PointerAr
 }
 }   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b14030
+// @f4 0x140b14030  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2076,7 +2076,7 @@ uint32_t BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add(PointerArray*
 }
 }   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b14090
+// @f4 0x140b14090  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_CookingMenu {
 // BSTTuple<NiAVObject*,BGSKeyword*>
 struct BSTTupleNiAVObjectBGSKeyword {
@@ -2108,7 +2108,7 @@ uint32_t BSTTupleNiAVObjectBGSKeywordArray::Add(const BSTTupleNiAVObjectBGSKeywo
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_CookingMenu
 
-// @f4 0x140b14100
+// @f4 0x140b14100  bscore/BSTArray.inl:584
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -2143,7 +2143,7 @@ uint32_t BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add(Arra
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b14180
+// @f4 0x140b14180  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TutorialEvent {
 struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
 
@@ -2161,7 +2161,7 @@ uint32_t BSTEventSinkTutorialEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TutorialEvent
 
-// @f4 0x140b141c0
+// @f4 0x140b141c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSConstructibleObject;  // BGSConstructibleObject
 
@@ -2179,7 +2179,7 @@ uint32_t BGSConstructibleObjectPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140b14200
+// @f4 0x140b14200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiAVObject_BGSKeyword {
 struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
 
@@ -2197,7 +2197,7 @@ uint32_t BSTTupleNiAVObjectBGSKeywordArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiAVObject_BGSKeyword
 
-// @f4 0x140b14240
+// @f4 0x140b14240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WorkbenchMenuBase {
 struct WorkbenchMenuBase_ModChoiceData;  // WorkbenchMenuBase::ModChoiceData
 
@@ -2215,7 +2215,7 @@ uint32_t WorkbenchMenuBase_ModChoiceDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_WorkbenchMenuBase
 
-// @f4 0x140b14280
+// @f4 0x140b14280  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTutorialEvent;  // BSTEventSink<TutorialEvent>
 
@@ -2236,7 +2236,7 @@ void BSTEventSinkTutorialEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b142b0
+// @f4 0x140b142b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Clear {
 struct BGSConstructibleObject;  // BGSConstructibleObject
 
@@ -2257,7 +2257,7 @@ void BGSConstructibleObjectPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSConstructibleObject_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b142e0
+// @f4 0x140b142e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Clear {
 struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
 
@@ -2278,7 +2278,7 @@ void BSTTupleNiAVObjectBGSKeywordArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b14310
+// @f4 0x140b14310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear {
 extern "C" void WorkbenchMenuBase_ModChoiceData_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -2317,7 +2317,7 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear(Arr* a
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b14480
+// @f4 0x140b14480  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_WorkbenchMenuBase {
 // The same machine code as BSTArray<BSPathingStart,BSTArrayHeapAllocator>::DestructItems(uint,uint) (0x1411f5480); the declarations below are named after that copy's types.
 
@@ -2345,7 +2345,7 @@ void BSPathingStartArray::BSTArray_DestructItems_WorkbenchMenuBase(uint32_t aiSt
 }
 }   // namespace ns_BSTArray_DestructItems_WorkbenchMenuBase
 
-// @f4 0x140b144c0
+// @f4 0x140b144c0  game/interface/menus/ExamineMenu.h:128
 namespace ns_ExamineMenu_HandleEvent_MouseMoveEvent {
 struct Inventory3DManager {
     virtual void a0();
@@ -2364,7 +2364,7 @@ struct ExamineMenu {
 void ExamineMenu_HandleEvent(ExamineMenu* self) { self->m_base.target(); }
 }   // namespace ns_ExamineMenu_HandleEvent_MouseMoveEvent
 
-// @f4 0x140b144d0
+// @f4 0x140b144d0  game/interface/menus/WorkbenchMenuBase.h:105
 namespace ns_WorkbenchMenuBase_HandleEvent_MouseMoveEvent {
 struct Inventory3DManager {
     virtual void a0();
@@ -2383,7 +2383,7 @@ struct WorkbenchMenuBase {
 void WorkbenchMenuBase_HandleEvent_MouseMoveEvent(WorkbenchMenuBase* self) { self->m_base.target(); }
 }   // namespace ns_WorkbenchMenuBase_HandleEvent_MouseMoveEvent
 
-// @f4 0x140b144e0
+// @f4 0x140b144e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2396,7 +2396,7 @@ void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems(CharPtr
 }
 }   // namespace ns_BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140b14510
+// @f4 0x140b14510  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TutorialEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2538,7 +2538,7 @@ void Unknown::BSTEventSource_TutorialEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TutorialEvent_Notify
 
-// @f4 0x140b14820
+// @f4 0x140b14820  game/interface/menus/ExamineMenu.h:267
 namespace ns_ExamineMenu_QIgnoreRank {
 class CookingMenu;
 
@@ -2548,7 +2548,7 @@ bool ExamineMenu_QIgnoreRank(const CookingMenu*)
 }
 }   // namespace ns_ExamineMenu_QIgnoreRank
 
-// @f4 0x140b14830
+// @f4 0x140b14830  game/interface/menus/WorkbenchMenuBase.h:161
 namespace ns_WorkbenchMenuBase_QWorkbenchRef {
 class TESObjectREFR;
 struct WorkbenchMenuBase {
@@ -2560,13 +2560,13 @@ struct WorkbenchMenuBase {
 TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
-// @f4 0x140b14840
+// @f4 0x140b14840  game/interface/menus/ExamineMenu.h:242
 // src: REASONED sets the field to the observed constant.
 void SetByteAt558To1(uint8_t* fields) {
     fields[1368] = 0x1;
 }
 
-// @f4 0x140b14850
+// @f4 0x140b14850  bscore/BSTArray.inl:1146
 void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2581,7 +2581,7 @@ void BSTArray_BSTEventSink_TutorialEvent_BSTArrayHeapAllocator_RemoveFast(void* 
     array->elements.size -= count;
 }
 
-// @f4 0x140b148e0
+// @f4 0x140b148e0  game/interface/menus/ExamineMenu.h:269
 namespace ns_ExamineMenu_ShouldInitToFirstMod {
 class CookingMenu;
 
@@ -2591,7 +2591,7 @@ bool ExamineMenu_ShouldInitToFirstMod(const CookingMenu*)
 }
 }   // namespace ns_ExamineMenu_ShouldInitToFirstMod
 
-// @f4 0x140b148f0
+// @f4 0x140b148f0  bscore/BSTArray.inl:1300
 // name: copy of 0x1401e1040 (name_review): distinct name
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
@@ -2606,7 +2606,7 @@ void SwapPointerArraySlots(void* container, uint32_t indexA, uint32_t indexB)
     *slotB = a;
 }
 
-// @f4 0x140b14910
+// @f4 0x140b14910  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap {
 struct Record16 {
     uint8_t unknown000[0x10];
@@ -2625,7 +2625,7 @@ void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap(RecordAr
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Swap
 
-// @f4 0x140b14950
+// @f4 0x140b14950  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* temp, uint32_t size);
 
@@ -2642,7 +2642,7 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap(Contain
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap
 
-// @f4 0x140b149a0
+// @f4 0x140b149a0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap {
 struct Arg;
 
@@ -2662,7 +2662,7 @@ void BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap(Arg* apIt
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_NiAVObject_BGSKeyword_16_Swap
 
-// @f4 0x140b149c0
+// @f4 0x140b149c0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap {
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
@@ -2674,7 +2674,7 @@ void BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap(void* ap
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_WorkbenchMenuBase_ModChoiceData_56_Swap
 
-// @f4 0x142a83360
+// @f4 0x142a83360  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu();
@@ -2694,7 +2694,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cookin
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu
 
-// @f4 0x142a83390
+// @f4 0x142a83390  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2703,7 +2703,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a833a0
+// @f4 0x142a833a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2717,7 +2717,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a833f0
+// @f4 0x142a833f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu();
@@ -2728,7 +2728,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CookingMenu
 
-// @f4 0x142a83400
+// @f4 0x142a83400  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu();
@@ -2739,7 +2739,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CookingMenu
 
-// @f4 0x142a83410
+// @f4 0x142a83410  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu();
@@ -2750,7 +2750,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_CookingMenu
 
-// @f4 0x142a83420
+// @f4 0x142a83420  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu();
@@ -2761,7 +2761,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_CookingMenu
 
-// @f4 0x142a83430
+// @f4 0x142a83430  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu();
@@ -2772,7 +2772,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_CookingMenu
 
-// @f4 0x142a83440
+// @f4 0x142a83440  bscore/bscoremath.h:47
 extern float DEG_1_CookingMenu;
 extern float DEG_15_CookingMenu;
 
@@ -2782,7 +2782,7 @@ void init_DEG_15_CookingMenu()
     DEG_15_CookingMenu = DEG_1_CookingMenu * 15.0f;
 }
 
-// @f4 0x142a83460
+// @f4 0x142a83460  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CookingMenu {
 extern float DEG_TO_RAD_CookingMenu;
 extern float DEG_1_CookingMenu;
@@ -2793,7 +2793,7 @@ void init_DEG_1_CookingMenu()
 }
 }   // namespace ns_init_DEG_1_CookingMenu
 
-// @f4 0x142a83480
+// @f4 0x142a83480  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CookingMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2802,7 +2802,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CookingMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CookingMenu, 0);
 }
 
-// @f4 0x142a83490
+// @f4 0x142a83490  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CookingMenu {
 extern float fHk2BSScaleSC_CookingMenu;
 extern float fBS2HkScaleSC_CookingMenu;
@@ -2814,7 +2814,7 @@ void init_bhkConvert_fBS2HkScaleSC_CookingMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CookingMenu
 
-// @f4 0x142a834b0
+// @f4 0x142a834b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CookingMenu {
 extern float DEG_15_CookingMenu;
 extern float fMaxAngleToConsiderForwardC_CookingMenu;
@@ -2825,7 +2825,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CookingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CookingMenu
 
-// @f4 0x142a834d0
+// @f4 0x142a834d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CookingMenu {
 extern float DEG_1_CookingMenu;
 extern float fSmallAngleS_CookingMenu;
@@ -2836,7 +2836,7 @@ void init_Movement_Constants_fSmallAngleS_CookingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CookingMenu
 
-// @f4 0x142a834f0
+// @f4 0x142a834f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CookingMenu {
 extern float DEG_1_CookingMenu;
 extern float fSmallAngleSpeedS_CookingMenu;
@@ -2847,7 +2847,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CookingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CookingMenu
 
-// @f4 0x142a83510
+// @f4 0x142a83510  game/interface/menus/CookingMenu.cpp:28
 namespace ns_init_g_CookingMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2866,7 +2866,7 @@ void init_g_CookingMenuFactory()
 }
 }   // namespace ns_init_g_CookingMenuFactory
 
-// @f4 0x142a83550
+// @f4 0x142a83550  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CookingMenu {
 extern float fBS2HkScaleSC_CookingMenu;
 extern float vBS2HkScaleSC_CookingMenu;
@@ -2882,7 +2882,7 @@ void init_bhkConvert_vBS2HkScaleSC_CookingMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CookingMenu
 
-// @f4 0x142a83580
+// @f4 0x142a83580  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CookingMenu {
 extern float fHk2BSScaleSC_CookingMenu;
 extern float vHk2BSScaleSC_CookingMenu;

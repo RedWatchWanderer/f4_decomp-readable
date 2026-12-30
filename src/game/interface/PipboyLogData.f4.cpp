@@ -7,7 +7,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 
-// @f4 0x140c1d900
+// @f4 0x140c1d900  game/interface/PipboyLogData.cpp:180
 // src: PC_PDB_2019 0x140c1d900
 // PipboyLogData::PopulateStatsVisitor::Visit
 

@@ -24,7 +24,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatSearchDoor.h"
 
-// @f4 0x14102d2e0
+// @f4 0x14102d2e0  game/ai/combat/CombatGroup.cpp:3400
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_FindSearchLocation {

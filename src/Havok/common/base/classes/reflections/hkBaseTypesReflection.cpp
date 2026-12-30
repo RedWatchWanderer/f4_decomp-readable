@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7690
+// @f4 0x141de7690  Havok/common/base/classes/reflections/hkBaseTypesReflection.cpp:88
 extern unsigned char hkFloat16Class[];
 
 void* hkFloat16_staticClass()
@@ -11,12 +11,12 @@ void* hkFloat16_staticClass()
     return hkFloat16Class;
 }
 
-// @f4 0x141de76a0
+// @f4 0x141de76a0  Havok/common/base/classes/reflections/hkBaseTypesReflection.cpp:95
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkFloat16() {
 }
 
-// @f4 0x142affc80
+// @f4 0x142affc80  Havok/common/base/classes/reflections/hkBaseTypesReflection.cpp:85
 extern unsigned char hkFloat16_Members[];
 extern unsigned char hkFloat16Class[];
 

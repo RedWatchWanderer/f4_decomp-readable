@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141812ea0
+// @f4 0x141812ea0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:604
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -883,7 +883,7 @@ hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141814820
+// @f4 0x141814820  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:943
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1629,7 +1629,7 @@ hkgpConvexHull::Vertex* hkgpConvexHull::getVertex(const Triangle* triangle, int 
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 #pragma pop_macro("hkVAR_UNROLL")
 
-// @f4 0x141815ec0
+// @f4 0x141815ec0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:1202
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHull_expandByPlanarMargin {
@@ -1922,7 +1922,7 @@ hkBool hkgpConvexHull::expandByPlanarMargin(float margin)
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141816980
+// @f4 0x141816980  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:1416
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2913,7 +2913,7 @@ hkgpConvexHull::Triangle* hkgpConvexHull_getFirstTriangle(const hkgpConvexHull* 
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkVAR_UNROLL")
 
-// @f4 0x141822730
+// @f4 0x141822730  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:2297
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpConvexHullImpl_splitByPlane_hkgpConvexHullImpl_PositionAsSource {
@@ -3163,7 +3163,7 @@ hkgpConvexHull::Side hkgpConvexHullImpl::splitByPlane<hkgpConvexHullImpl::Positi
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141828550
+// @f4 0x141828550  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1572
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_decimateVertices {
 // F4Decomp nm_cc60df91a5b24dd39f02, rechecked on 2026-12-12.2.
@@ -3806,7 +3806,7 @@ bool hkgpConvexHullImpl::decimateVertices(int numVerticesToKeep, bool containmen
 }   // namespace ns_hkgpConvexHullImpl_decimateVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14182e2e0
+// @f4 0x14182e2e0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1224
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_simplify {
 #define HK_DISABLE_MATH_CONSTRUCTORS

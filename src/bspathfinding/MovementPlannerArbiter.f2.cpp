@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 
-// @f4 0x14253b780
+// @f4 0x14253b780  bspathfinding/MovementPlannerArbiter.cpp:868
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}

@@ -14,7 +14,7 @@
 #include "types/hkTask.h"
 #include "types/hknpCharacterProxyListener.h"
 
-// @f4 0x141dd2380
+// @f4 0x141dd2380  bshavok/bhkCharProxyManager.cpp:187
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -265,7 +265,7 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumTh
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141dd2d40
+// @f4 0x141dd2d40  bscore/BSTScatterTable.h:527
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;

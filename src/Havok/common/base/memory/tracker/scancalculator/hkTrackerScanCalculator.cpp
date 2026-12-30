@@ -9,7 +9,7 @@
 #include "types/hkTrackerLayoutBlock.h"
 #include "types/hkTrackerTypeTreeNode.h"
 
-// @f4 0x141ac0e80
+// @f4 0x141ac0e80  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanCalculator.cpp:16
 struct Manager
 {
     virtual void unk00() = 0;
@@ -36,7 +36,7 @@ uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot
     return result;
 }
 
-// @f4 0x141ac1490
+// @f4 0x141ac1490  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkTrackerScanCalculator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac1490)
 
@@ -105,7 +105,7 @@ hkTrackerLayoutBlock::~hkTrackerLayoutBlock()
 }
 }   // namespace ns_hkTrackerLayoutBlock_dtor
 
-// @f4 0x141ac1570
+// @f4 0x141ac1570  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:66
 namespace ns_hkTrackerLayoutBlock_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -121,7 +121,7 @@ void hkTrackerLayoutBlock_operator_new(void)
 }
 }   // namespace ns_hkTrackerLayoutBlock_operator_new
 
-// @f4 0x141ac15a0
+// @f4 0x141ac15a0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.h:66
 namespace ns_hkTrackerScanSnapshot_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -151,7 +151,7 @@ void hkTrackerScanSnapshot_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerScanSnapshot_operator_new
 
-// @f4 0x141ac15d0
+// @f4 0x141ac15d0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:66
 namespace ns_hkTrackerLayoutBlock_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -254,7 +254,7 @@ hkTrackerLayoutBlock* hkTrackerLayoutBlock_scalar_deleting_dtor(hkTrackerLayoutB
 }
 }   // namespace ns_hkTrackerLayoutBlock_scalar_deleting_dtor
 
-// @f4 0x141ac16c0
+// @f4 0x141ac16c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_void_clearAndDeallocate_hkTrackerScanCalculator {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -282,7 +282,7 @@ void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator*
 }
 }   // namespace ns_hkArrayBase_void_clearAndDeallocate_hkTrackerScanCalculator
 
-// @f4 0x141ac1720
+// @f4 0x141ac1720  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_pushBack {
 class hkMemoryAllocator {
 public:
@@ -334,7 +334,7 @@ void hkArrayBase<const hkTrackerLayoutBlock*>::_pushBack(hkMemoryAllocator& allo
 }
 }   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_pushBack
 
-// @f4 0x141ac1780
+// @f4 0x141ac1780  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_void_hkContainerHeapAllocator_clearAndDeallocate_hkTrackerScanCalculator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac1780)
 
@@ -372,7 +372,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_clearAndDeallocate_hkTrackerScanCalculator
 
-// @f4 0x141ac1830
+// @f4 0x141ac1830  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

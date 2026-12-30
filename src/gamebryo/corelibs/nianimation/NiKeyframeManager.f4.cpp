@@ -15,7 +15,7 @@
 #include "types/NiSearchPath.h"
 #include "types/NiSequence.h"
 
-// @f4 0x141c3b1f0
+// @f4 0x141c3b1f0  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:70
 namespace ns_NiKeyframeManager_LoadBinary {
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
@@ -218,7 +218,7 @@ void NiKeyframeManager::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiKeyframeManager_LoadBinary
 
-// @f4 0x141c3b450
+// @f4 0x141c3b450  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:67
 namespace ns_NiKeyframeManager_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -274,7 +274,7 @@ NiObject* NiKeyframeManager::CreateObject()
 }
 }   // namespace ns_NiKeyframeManager_CreateObject
 
-// @f4 0x141c3b5a0
+// @f4 0x141c3b5a0  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:39
 namespace ns_NiKeyframeManager_Add_char {
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
@@ -377,7 +377,7 @@ bool NiKeyframeManager::Add(const char* pcSequenceFile, const char* pcSequenceNa
 }
 }   // namespace ns_NiKeyframeManager_Add_char
 
-// @f4 0x141c3be70
+// @f4 0x141c3be70  gamebryo/corelibs/nimain/nitstringmap.inl:145
 namespace ns_NiTStringTemplateMap_SetAt_NiPointer {
 
 
@@ -445,7 +445,7 @@ template void NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequen
     const char* pcKey, NiPointer<NiSequence> val);
 }   // namespace ns_NiTStringTemplateMap_SetAt_NiPointer
 
-// @f4 0x141c3c050
+// @f4 0x141c3c050  gamebryo/corelibs/nimain/nitstringmap.inl:88
 namespace ns_NiTStringTemplateMap_SetValue_NiPointer {
 // NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence>>, NiPointer<NiSequence>>::SetValue
 // src: PC_PDB_2019 0x141c3c050

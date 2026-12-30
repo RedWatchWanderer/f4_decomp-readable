@@ -53,7 +53,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x14126f220
+// @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -66,7 +66,7 @@ bool FavoritesMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_FavoritesMenu_lambda_3917b636_operator_call
 
-// @f4 0x14126f270
+// @f4 0x14126f270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -86,7 +86,7 @@ bool FavoritesMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_FavoritesMenu_lambda_4b841932_operator_call
 
-// @f4 0x14126f2c0
+// @f4 0x14126f2c0  game/interface/menus/FavoritesMenu.cpp:61
 namespace ns_FavoritesManager_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
@@ -284,7 +284,7 @@ FavoritesManager::FavoritesManager()
 }
 }   // namespace ns_FavoritesManager_ctor
 
-// @f4 0x14126f510
+// @f4 0x14126f510  game/interface/menus/FavoritesMenu.cpp:70
 namespace ns_FavoritesManager_dtor {
 extern char FavoritesManager_vftable_BSInputEventReceiver;
 extern char FavoritesManager_vftable_BSInputEventUser;
@@ -440,7 +440,7 @@ void FavoritesManager_dtor(FavoritesManager* manager)
 }
 }   // namespace ns_FavoritesManager_dtor
 
-// @f4 0x14126f660
+// @f4 0x14126f660  game/interface/menus/FavoritesMenu.cpp:78
 namespace ns_FavoritesManager_RegisterPlayer {
 struct FavoritesManager_RegisterPlayer_Manager;
 struct FavoritesManager_RegisterPlayer_Part
@@ -464,7 +464,7 @@ void FavoritesManager::RegisterPlayer()
 }
 }   // namespace ns_FavoritesManager_RegisterPlayer
 
-// @f4 0x14126f690
+// @f4 0x14126f690  game/interface/menus/FavoritesMenu.cpp:84
 namespace ns_FavoritesManager_UnregisterPlayer {
 // src: PC_PDB_2019 0x14126f690 (declaration types; members are read and written at byte offsets)
 
@@ -503,7 +503,7 @@ void FavoritesManager::UnregisterPlayer()
 }
 }   // namespace ns_FavoritesManager_UnregisterPlayer
 
-// @f4 0x14126fa80
+// @f4 0x14126fa80  game/interface/menus/FavoritesMenu.cpp:384
 namespace ns_FavoritesManager_ProcessEvent_BGSInventoryListEvent {
 class TESBoundObject;
 class PipboyObject;
@@ -611,7 +611,7 @@ BSEventNotifyControl FavoritesManager::ProcessEvent(const BGSInventoryListEvent:
 }
 }   // namespace ns_FavoritesManager_ProcessEvent_BGSInventoryListEvent
 
-// @f4 0x14126fb70
+// @f4 0x14126fb70  game/interface/menus/FavoritesMenu.cpp:407
 namespace ns_FavoritesManager_ProcessEvent_InventoryInterface {
 struct Entry
 {
@@ -658,7 +658,7 @@ int FavoritesManager::SetFavorite(Entry** arEvent)
 }
 }   // namespace ns_FavoritesManager_ProcessEvent_InventoryInterface
 
-// @f4 0x14126fc00
+// @f4 0x14126fc00  game/interface/menus/FavoritesMenu.cpp:298
 namespace ns_FavoritesManager_CanFavorite {
 BGSKeyword* PowerArmor_GetBatteryKeyword() throw();    // PowerArmor::GetBatteryKeyword
 
@@ -731,7 +731,7 @@ bool FavoritesManager::CanFavorite(const TESBoundObject* apObj)
 }
 }   // namespace ns_FavoritesManager_CanFavorite
 
-// @f4 0x14126fec0
+// @f4 0x14126fec0  game/interface/menus/FavoritesMenu.cpp:226
 namespace ns_FavoritesManager_ClearCurrentAmmoCount {
 // The allocator of a BSTSmallArray: inline storage while bit 31 of the capacity is set.  src: modding community (BSTSmallArrayHeapAllocator)
 template <uint32_t N>
@@ -764,7 +764,7 @@ void FavoritesManager::FavoritesManager_ClearCurrentAmmoCount() {
 }
 }   // namespace ns_FavoritesManager_ClearCurrentAmmoCount
 
-// @f4 0x14126ff20
+// @f4 0x14126ff20  game/interface/menus/FavoritesMenu.cpp:238
 namespace ns_FavoritesManager_SetQuickkeyItem_FavoritesMenu {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -805,7 +805,7 @@ void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarge
 }
 }   // namespace ns_FavoritesManager_SetQuickkeyItem_FavoritesMenu
 
-// @f4 0x141270000
+// @f4 0x141270000  game/interface/menus/FavoritesMenu.cpp:249
 namespace ns_FavoritesManager_SetQuickkeyItem_BSTArray {
 namespace InventoryInterface { class Handle; }
 class FavoritesManager;
@@ -892,7 +892,7 @@ void FavoritesManager::SetQuickkeyItem(const InventoryInterface::Handle& arHandl
 }
 }   // namespace ns_FavoritesManager_SetQuickkeyItem_BSTArray
 
-// @f4 0x1412702e0
+// @f4 0x1412702e0  game/interface/menus/FavoritesMenu.cpp:453
 namespace ns_FavoritesManager_ToggleModFavorite {
 // FavoritesManager::ToggleModFavorite (0x1412702e0): adds a mod recipe to the favorites, or removes it if it is
 // already there, and plays the matching Pip-Boy sound.
@@ -1126,7 +1126,7 @@ void FavoritesManager::ToggleModFavorite(const BGSConstructibleObject* apRecipe)
 }
 }   // namespace ns_FavoritesManager_ToggleModFavorite
 
-// @f4 0x1412704b0
+// @f4 0x1412704b0  game/interface/menus/FavoritesMenu.cpp:481
 namespace ns_FavoritesManager_ToggleComponentFavorite {
 extern unsigned char imp_memcpy_s[];
 unsigned char BSTScatterTableKernel_SetAt_FavoritesMenu(__int64, __int64, int, __int64, __int64, __int64);
@@ -1301,7 +1301,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
 }
 }   // namespace ns_FavoritesManager_ToggleComponentFavorite
 
-// @f4 0x141270670
+// @f4 0x141270670  game/interface/menus/FavoritesMenu.cpp:475
 namespace ns_FavoritesManager_IsModFavorite {
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
@@ -1347,7 +1347,7 @@ bool FavoritesManager::FavoritesManager_IsModFavorite(const BGSConstructibleObje
 }
 }   // namespace ns_FavoritesManager_IsModFavorite
 
-// @f4 0x141270710
+// @f4 0x141270710  game/interface/menus/FavoritesMenu.cpp:500
 namespace ns_FavoritesManager_IsComponentFavorite {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -1404,7 +1404,7 @@ bool FavoritesManager::IsComponentFavorite(TESBoundObject const* apComponent) co
 }
 }   // namespace ns_FavoritesManager_IsComponentFavorite
 
-// @f4 0x1412707b0
+// @f4 0x1412707b0  game/interface/menus/FavoritesMenu.cpp:512
 namespace ns_FavoritesManager_DoesItemProvideComponentForFavoritedItem {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
@@ -1519,7 +1519,7 @@ bool FavoritesManager::DoesItemProvideComponentForFavoritedItem(const TESBoundOb
 }
 }   // namespace ns_FavoritesManager_DoesItemProvideComponentForFavoritedItem
 
-// @f4 0x141270960
+// @f4 0x141270960  game/interface/menus/FavoritesMenu.cpp:536
 namespace ns_FavoritesManager_SaveGame {
 // src: PC_PDB_2019
 class TESBoundObject : public TESForm
@@ -1706,7 +1706,7 @@ void FavoritesManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_FavoritesManager_SaveGame
 
-// @f4 0x141270af0
+// @f4 0x141270af0  game/interface/menus/FavoritesMenu.cpp:550
 namespace ns_FavoritesManager_LoadGame {
 
 // The lookup takes only the numeric ID and returns the form for a runtime cast.
@@ -1890,7 +1890,7 @@ void FavoritesManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_FavoritesManager_LoadGame
 
-// @f4 0x141271480
+// @f4 0x141271480  game/interface/menus/FavoritesMenu.cpp:328
 namespace ns_FavoritesManager_GetQuickkeyIndexFromString {
 class FavoritesManager;
 struct StringHandle {
@@ -1965,7 +1965,7 @@ int FavoritesManager_GetQuickkeyIndexFromString(FavoritesManager* unused, const 
 }
 }   // namespace ns_FavoritesManager_GetQuickkeyIndexFromString
 
-// @f4 0x141271670
+// @f4 0x141271670  game/interface/menus/FavoritesMenu.cpp:422
 namespace ns_FavoritesManager_GetQuickkeyInvEntry {
 class FavoritesManager;
 struct Item;
@@ -2011,7 +2011,7 @@ Result* FavoritesManager_GetQuickkeyInvEntry(FavoritesManager* unused, uint32_t 
 }
 }   // namespace ns_FavoritesManager_GetQuickkeyInvEntry
 
-// @f4 0x141271db0
+// @f4 0x141271db0  game/interface/menus/FavoritesMenu.cpp:723
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void FavoritesMenu_MapCodeObjectFunctions(void* apArg1)
@@ -2021,7 +2021,7 @@ void FavoritesMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 2);
 }
 
-// @f4 0x141271e00
+// @f4 0x141271e00  game/interface/menus/FavoritesMenu.cpp:733
 namespace ns_FavoritesMenu_Call {
 namespace Scaleform {
 namespace GFx {
@@ -2144,7 +2144,7 @@ void FavoritesMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }
 }   // namespace ns_FavoritesMenu_Call
 
-// @f4 0x141271eb0
+// @f4 0x141271eb0  game/interface/menus/FavoritesMenu.cpp:761
 namespace ns_FavoritesMenu_CanHandleWhenDisabled {
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
@@ -2169,7 +2169,7 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 }
 }   // namespace ns_FavoritesMenu_CanHandleWhenDisabled
 
-// @f4 0x141272010
+// @f4 0x141272010  game/ai/AIProcess.h:1380
 namespace ns_FavoritesMenu_lambda_7baf8f77_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2182,7 +2182,7 @@ int FavoritesMenu_lambda_7baf8f77_operator_call(Target** slot)
 }
 }   // namespace ns_FavoritesMenu_lambda_7baf8f77_operator_call
 
-// @f4 0x141272040
+// @f4 0x141272040  game/ai/AIProcess.h:1395
 namespace ns_FavoritesMenu_lambda_f009e72b_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2195,7 +2195,7 @@ int FavoritesMenu_lambda_f009e72b_operator_call(Target** slot)
 }
 }   // namespace ns_FavoritesMenu_lambda_f009e72b_operator_call
 
-// @f4 0x141272060
+// @f4 0x141272060  game/interface/menus/FavoritesMenu.cpp:157
 namespace ns_GetCurrentWeaponQuickkey {
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern void* pPlayer_2;
@@ -2239,7 +2239,7 @@ int GetCurrentWeaponQuickkey()
 }
 }   // namespace ns_GetCurrentWeaponQuickkey
 
-// @f4 0x141272120
+// @f4 0x141272120  game/interface/menus/FavoritesMenu.cpp:264
 namespace ns_FavoritesMenu_lambda_7ef4ad81_operator_call {
 extern "C" char ExtraDataList_GetQuickkeyIndex(void* self);
 extern "C" void BGSInventoryInterface_SetQuickkeyIndex(void* a, void* b, uint16_t c, uint8_t d);
@@ -2265,7 +2265,7 @@ extern "C" bool FavoritesMenu_lambda_7ef4ad81_operator_call(Cls* self, void* arS
 }
 }   // namespace ns_FavoritesMenu_lambda_7ef4ad81_operator_call
 
-// @f4 0x1412721a0
+// @f4 0x1412721a0  game/interface/menus/FavoritesMenu.cpp:280
 namespace ns_FavoritesMenu_lambda_2bdf1d2f_operator_call {
 // src: PC_PDB_2019 0x1412721a0
 // Clears the previous quickkey slot for an inventory stack and assigns a new quickkey index.
@@ -2322,7 +2322,7 @@ int QuickkeyUpdateFunctor::FavoritesMenu_lambda_2bdf1d2f_operator_call(unsigned 
 }
 }   // namespace ns_FavoritesMenu_lambda_2bdf1d2f_operator_call
 
-// @f4 0x141272250
+// @f4 0x141272250  game/interface/menus/FavoritesMenu.cpp:427
 namespace ns_FavoritesMenu_lambda_d420987b_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t data, uint32_t seed); // src: PC_PDB_2019 0x141b10830
@@ -2434,7 +2434,7 @@ bool FavoritesMenu_lambda_d420987b_operator_call(const FavoriteLookup& capture, 
 }
 }   // namespace ns_FavoritesMenu_lambda_d420987b_operator_call
 
-// @f4 0x141272320
+// @f4 0x141272320  game/interface/menus/FavoritesMenu.cpp:522
 namespace ns_FavoritesMenu_lambda_298f7e05_operator_call {
 // Game/Interface/Menus/FavoritesMenu.cpp
 // FavoritesManager::DoesItemProvideComponentForFavoritedItem, local lambda body.
@@ -2521,7 +2521,7 @@ int FavoritesMenu_lambda_298f7e05_operator_call(const DoesItemProvideComponentFu
 }
 }   // namespace ns_FavoritesMenu_lambda_298f7e05_operator_call
 
-// @f4 0x1412723f0
+// @f4 0x1412723f0  game/interface/menus/FavoritesMenu.cpp:537
 namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call {
 void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 
@@ -2535,7 +2535,7 @@ uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 }
 }   // namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call
 
-// @f4 0x141272430
+// @f4 0x141272430  game/interface/menus/FavoritesMenu.cpp:541
 namespace ns_FavoritesMenu_lambda_23b11a20_operator_call {
 // A growable byte buffer whose element cursor is a byte offset.  src: reasoned name
 struct ByteBuffer {
@@ -2575,7 +2575,7 @@ int FavoritesMenu_lambda_23b11a20_operator_call(BufferOwner** self, Chunk** pcom
 }
 }   // namespace ns_FavoritesMenu_lambda_23b11a20_operator_call
 
-// @f4 0x1412724c0
+// @f4 0x1412724c0  game/interface/menus/FavoritesMenu.cpp:589
 namespace ns_FavoritesMenu_lambda_91747953_operator_call {
 struct TableId;
 void TableId_Lookup(TableId* id);   // src: symbol map (name as bound by the checker)
@@ -2644,7 +2644,7 @@ int Equipper::FavoritesMenu_lambda_91747953_operator_call(BGSInventoryItem* arIt
 }
 }   // namespace ns_FavoritesMenu_lambda_91747953_operator_call
 
-// @f4 0x141272a80
+// @f4 0x141272a80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_f02355a9_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2666,7 +2666,7 @@ bool FavoritesMenu_lambda_f02355a9_operator_call(HandleOwner* owner, void** aHan
 }
 }   // namespace ns_FavoritesMenu_lambda_f02355a9_operator_call
 
-// @f4 0x141272b00
+// @f4 0x141272b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_d0059939_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2679,7 +2679,7 @@ bool FavoritesMenu_lambda_d0059939_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_FavoritesMenu_lambda_d0059939_operator_call
 
-// @f4 0x141272b80
+// @f4 0x141272b80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_88ae3bb1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2692,7 +2692,7 @@ bool FavoritesMenu_lambda_88ae3bb1_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_FavoritesMenu_lambda_88ae3bb1_operator_call
 
-// @f4 0x141272c10
+// @f4 0x141272c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_41840e23_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2712,7 +2712,7 @@ bool FavoritesMenu_lambda_41840e23_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_FavoritesMenu_lambda_41840e23_operator_call
 
-// @f4 0x141272c60
+// @f4 0x141272c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_41840e23_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2732,7 +2732,7 @@ bool FavoritesMenu_lambda_41840e23_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_FavoritesMenu_lambda_41840e23_helper_func_cdecl
 
-// @f4 0x141272ce0
+// @f4 0x141272ce0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_71b9b4ca_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2745,7 +2745,7 @@ bool FavoritesMenu_lambda_71b9b4ca_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FavoritesMenu_lambda_71b9b4ca_operator_call
 
-// @f4 0x141272d00
+// @f4 0x141272d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_71b9b4ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -2757,7 +2757,7 @@ bool FavoritesMenu_lambda_71b9b4ca_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_FavoritesMenu_lambda_71b9b4ca_helper_func_cdecl
 
-// @f4 0x141272d50
+// @f4 0x141272d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_af817ee8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2777,7 +2777,7 @@ bool FavoritesMenu_lambda_af817ee8_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_FavoritesMenu_lambda_af817ee8_operator_call
 
-// @f4 0x141272da0
+// @f4 0x141272da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FavoritesMenu_lambda_af817ee8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2797,7 +2797,7 @@ bool FavoritesMenu_lambda_af817ee8_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_FavoritesMenu_lambda_af817ee8_helper_func_cdecl
 
-// @f4 0x141272e20
+// @f4 0x141272e20  game/ai/AIProcess.h:1441
 namespace ns_FavoritesMenu_lambda_e07637ce_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -2813,7 +2813,7 @@ int FavoritesMenu_lambda_e07637ce_operator_call(const EntryFilter* self, const v
 }
 }   // namespace ns_FavoritesMenu_lambda_e07637ce_operator_call
 
-// @f4 0x141272e60
+// @f4 0x141272e60  game/ai/AIProcess.h:1453
 namespace ns_FavoritesMenu_lambda_4712f1c6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2825,7 +2825,7 @@ int FavoritesMenu_lambda_4712f1c6_operator_call(void* apArg1)
 }
 }   // namespace ns_FavoritesMenu_lambda_4712f1c6_operator_call
 
-// @f4 0x141272f50
+// @f4 0x141272f50  game/ai/AIProcess.h:1441
 namespace ns_FavoritesMenu_lambda_59bd0590_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2849,7 +2849,7 @@ uint32_t FavoritesMenu_lambda_59bd0590_operator_call(Functor* self, Form** arEqu
 }
 }   // namespace ns_FavoritesMenu_lambda_59bd0590_operator_call
 
-// @f4 0x141272f80
+// @f4 0x141272f80  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2862,7 +2862,7 @@ uint32_t BSCRC32_CRC_TESBoundObject_FavoritesMenu(uint64_t* value, uint32_t seed
     return hash;
 }
 
-// @f4 0x141272fa0
+// @f4 0x141272fa0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESBoundObject_BSIntToType_FavoritesMenu {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -2875,7 +2875,7 @@ uint32_t BSCRC32_CRC_TESBoundObject_BSIntToType_FavoritesMenu(uint64_t* aData, u
 }
 }   // namespace ns_BSCRC32_CRC_TESBoundObject_BSIntToType_FavoritesMenu
 
-// @f4 0x141272fc0
+// @f4 0x141272fc0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct ScatterTableEntry
 {
@@ -2925,7 +2925,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141273080
+// @f4 0x141273080  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESBoundObject_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -2977,7 +2977,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESBoundObject_AlwaysMatchFunctor
 
-// @f4 0x141273150
+// @f4 0x141273150  bscore/BSTArray.h:712
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc {
 extern "C" int FavoritesMenu_lambda_eaef85d2_operator_call(void* functorFunc, void* element);
 
@@ -3025,7 +3025,7 @@ int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc(PipboyOb
 }
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_0449f1fc
 
-// @f4 0x1412731c0
+// @f4 0x1412731c0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_BGSConstructibleObject {
 
 namespace BSCRC32
@@ -3263,7 +3263,7 @@ void BSTSetBase_ForEach_BGSConstructibleObject(const TargetSet* apSet, const Sav
 }
 }   // namespace ns_BSTSetBase_ForEach_BGSConstructibleObject
 
-// @f4 0x141273270
+// @f4 0x141273270  bscore/BSTArray.h:712
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_2bdf1d2f {
 struct IntArray
 {
@@ -3334,7 +3334,7 @@ int BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_2bdf1d2f(IntArray
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_2bdf1d2f
 
-// @f4 0x141273330
+// @f4 0x141273330  bscore/BSTArray.h:712
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_4304d6ca {
 // The callback tested for each element; returns 1 when the element passes.
 int FavoritesMenu_lambda_d420987b_operator_call(void* value, void* element);
@@ -3360,7 +3360,7 @@ int BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_4304d6ca(PointerA
 }
 }   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_4304d6ca
 
-// @f4 0x1412733a0
+// @f4 0x1412733a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -3392,7 +3392,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953
 
-// @f4 0x141273410
+// @f4 0x141273410  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_91747953 {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock); // lock
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock); // unlock
@@ -3438,7 +3438,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_91747953(Item* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_91747953
 
-// @f4 0x141273460
+// @f4 0x141273460  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_11cf885d {
 struct Stack {
     uint8_t field_00[0x20];
@@ -3497,7 +3497,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_11cf885d(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_11cf885d
 
-// @f4 0x1412734f0
+// @f4 0x1412734f0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_23b11a20 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -3633,7 +3633,7 @@ void CountTable::BSTScatterTableBase_ForEachImpl_lambda_23b11a20<SaveCounts>(Sav
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_23b11a20
 
-// @f4 0x1412735e0
+// @f4 0x1412735e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructibleObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -3750,7 +3750,7 @@ void RecipeSet::BSTScatterTableBase_ForEachImpl_BGSConstructibleObject<SetForEac
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructibleObject
 
-// @f4 0x141273710
+// @f4 0x141273710  game/interface/PipboyInventoryData.h:444
 namespace ns_PipboyInventoryData_ForEachItem_lambda_d420987b {
 class Item;
 
@@ -3784,7 +3784,7 @@ void PipboyInventoryData::PipboyInventoryData_ForEachItem_lambda_d420987b(ItemVi
 }
 }   // namespace ns_PipboyInventoryData_ForEachItem_lambda_d420987b
 
-// @f4 0x141273780
+// @f4 0x141273780  game/interface/PipboyInventoryData.h:444
 namespace ns_PipboyInventoryData_ForEachItem_lambda_eaef85d2 {
 class Item;
 
@@ -3818,7 +3818,7 @@ void PipboyInventoryData::PipboyInventoryData_ForEachItem_lambda_eaef85d2(ItemVi
 }
 }   // namespace ns_PipboyInventoryData_ForEachItem_lambda_eaef85d2
 
-// @f4 0x1412737f0
+// @f4 0x1412737f0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_298f7e05 {
 extern "C" int FavoritesMenu_lambda_298f7e05_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -3846,7 +3846,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_298f7e05(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_298f7e05
 
-// @f4 0x141273860
+// @f4 0x141273860  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_7ef4ad81 {
 struct ListedForm
 {
@@ -3898,7 +3898,7 @@ int ListedFormList::VisitForType(ListedFormIndexSearch* arFunctor)
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_7ef4ad81
 
-// @f4 0x1412738e0
+// @f4 0x1412738e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu {
 struct Entry {
     uint64_t key;
@@ -3935,7 +3935,7 @@ bool BSTScatterTableKernel_GetAt_FavoritesMenu(Table* t, Entry* apTable, uint32_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu
 
-// @f4 0x1412739b0
+// @f4 0x1412739b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct Entry {
     void* field_00;
@@ -3989,7 +3989,7 @@ void BSTScatterTableBase_KillTable_BGSConstructibleObject_BSTSetKeyValuePolicy(E
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141273a70
+// @f4 0x141273a70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_FavoritesMenu {
 struct PoolAllocator;
 
@@ -4029,7 +4029,7 @@ void BSTScatterTableBase_KillTable_FavoritesMenu(PoolOwner* owner, void (*aFunct
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_FavoritesMenu
 
-// @f4 0x141273b30
+// @f4 0x141273b30  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSComponent {
 // src: RTTI
 class BGSComponent : public TESForm {
@@ -4049,7 +4049,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSComponent(Reader* reader, BGSComponent** ou
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSComponent
 
-// @f4 0x141273b90
+// @f4 0x141273b90  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject {
 
 struct BGSLoadGameBuffer
@@ -4070,7 +4070,7 @@ bool BGSLoadGameBuffer::LoadFormID(BGSConstructibleObject** object)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject
 
-// @f4 0x141273bf0
+// @f4 0x141273bf0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint64_t key;
@@ -4138,7 +4138,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyV
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x141273d20
+// @f4 0x141273d20  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_FavoritesMenu {
 struct HashEntry
 {
@@ -4219,7 +4219,7 @@ bool BSTScatterTableKernel_SetAt_FavoritesMenu(HashTable* table, HashEntry* entr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_FavoritesMenu
 
-// @f4 0x141273e90
+// @f4 0x141273e90  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSConstructibleObject_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4237,7 +4237,7 @@ void BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy_B
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x141273f20
+// @f4 0x141273f20  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_FavoritesMenu {
 void BSTScatterTableBase_Rehash_FavoritesMenu(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4255,7 +4255,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_Fav
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_FavoritesMenu
 
-// @f4 0x141273fb0
+// @f4 0x141273fb0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor {
 void BSTArrayBase_ctor(char*);
 uint8_t BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
@@ -4285,7 +4285,7 @@ char* BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(char* self, uint32_t aiRes
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor
 
-// @f4 0x141274040
+// @f4 0x141274040  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_FavoriteMgr_Events {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -4307,7 +4307,7 @@ RecordArray* BSTArray_ctor_FavoriteMgr_Events(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_FavoriteMgr_Events
 
-// @f4 0x1412740c0
+// @f4 0x1412740c0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4350,7 +4350,7 @@ LockedLists1412740C0::LockedLists1412740C0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_ctor
 
-// @f4 0x141274360
+// @f4 0x141274360  bscore/BSTSmallArray.inl:154
 namespace ns_BSTSmallArray_int_12_ctor {
 void BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(void* apThis);
 
@@ -4361,7 +4361,7 @@ void* BSTSmallArray_int_12_ctor(void* apThis)
 }
 }   // namespace ns_BSTSmallArray_int_12_ctor
 
-// @f4 0x141274390
+// @f4 0x141274390  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -4385,7 +4385,7 @@ Registration* TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_ctor(Registration
 }
 }   // namespace ns_TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_ctor
 
-// @f4 0x141274420
+// @f4 0x141274420  bscore/BSTArray.inl:155
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_dtor {
 // BSTArray_int_BSTSmallArrayHeapAllocator_48_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -4427,7 +4427,7 @@ void SmallArray::BSTArray_int_BSTSmallArrayHeapAllocator_48_dtor()
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_dtor
 
-// @f4 0x141274460
+// @f4 0x141274460  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_FavoriteMgr_Events {
 struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4503,7 +4503,7 @@ void BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_dtor(Object* objec
 }
 }   // namespace ns_BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_dtor
 
-// @f4 0x1412745d0
+// @f4 0x1412745d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
@@ -4557,7 +4557,7 @@ void BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(Contai
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141274690
+// @f4 0x141274690  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_FavoritesMenu {
 struct Entry {
     void* value;
@@ -4652,7 +4652,7 @@ void SmallArray::BSTSmallArray_int_12_dtor()
 }
 }   // namespace ns_BSTSmallArray_int_12_dtor
 
-// @f4 0x141274980
+// @f4 0x141274980  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call {
 void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 
@@ -4757,7 +4757,7 @@ void *ObjectStub::FavoritesMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x141274b50
+// @f4 0x141274b50  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructibleObject_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
@@ -4778,7 +4778,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSConstructibleObject_BSTSetKeyValu
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141274ba0
+// @f4 0x141274ba0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_FavoritesMenu {
 class MemoryManager;
 class ArrayAllocator;
@@ -4799,7 +4799,7 @@ void* BSTScatterTableHeapAllocator_Allocate_FavoritesMenu(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_FavoritesMenu
 
-// @f4 0x141274c70
+// @f4 0x141274c70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear {
 struct InlineBufferString
 {
@@ -4826,7 +4826,7 @@ void InlineBufferString::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear
 
-// @f4 0x141274cb0
+// @f4 0x141274cb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_FavoriteMgr_Events {
 struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
 
@@ -4847,7 +4847,7 @@ void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::Clear(bool a
 }
 }   // namespace ns_BSTArray_Clear_FavoriteMgr_Events
 
-// @f4 0x141274e10
+// @f4 0x141274e10  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructibleObject_BSTSetKeyValuePolicy {
 class MemoryManager;
 
@@ -4866,7 +4866,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSConstructibleObject_BSTSetKeyVal
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141274e50
+// @f4 0x141274e50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_FavoritesMenu {
 class MemoryManager;
 
@@ -4885,7 +4885,7 @@ void BSTScatterTableHeapAllocator_Deallocate_FavoritesMenu(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_FavoritesMenu
 
-// @f4 0x141274f80
+// @f4 0x141274f80  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu_2 {
 struct HashTable {
     uint32_t unk00;
@@ -4915,7 +4915,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_FavoritesMenu_2(TableEntry* a
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu_2
 
-// @f4 0x141274fe0
+// @f4 0x141274fe0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
@@ -4963,7 +4963,7 @@ bool Table::Find(const uint64_t* aKey, uint64_t* aValue) {
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141275070
+// @f4 0x141275070  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -4994,7 +4994,7 @@ bool BSTScatterTableBase_GetAtImpl_FavoritesMenu(uint8_t* self, const uint64_t* 
     return ok;
 }
 
-// @f4 0x141275110
+// @f4 0x141275110  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_BGSConstructibleObject {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -5038,7 +5038,7 @@ bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
 }
 }   // namespace ns_BSTSetBase_GetIsElement_BGSConstructibleObject
 
-// @f4 0x1412751a0
+// @f4 0x1412751a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -5073,7 +5073,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructibleObject_BSTSetKeyVal
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x1412751f0
+// @f4 0x1412751f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_FavoritesMenu {
 // BSTScatterTableEntry<TESBoundObject*, uint>: one slot of the hash table.
 struct TESBoundObjectUintEntry {
@@ -5111,7 +5111,7 @@ TESBoundObjectUintEntry* TESBoundObjectUintEntryKernel::GetNewEntry(TESBoundObje
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_FavoritesMenu
 
-// @f4 0x141275290
+// @f4 0x141275290  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_FavoritesMenu {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
@@ -5125,7 +5125,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_FavoritesMenu(void
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_FavoritesMenu
 
-// @f4 0x141275350
+// @f4 0x141275350  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -5137,7 +5137,7 @@ bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialReserve
 
-// @f4 0x141275390
+// @f4 0x141275390  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -5154,7 +5154,7 @@ void ResetAndReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReser
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_InitialSetup
 
-// @f4 0x141275430
+// @f4 0x141275430  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePolicy()
@@ -5162,7 +5162,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePoli
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141275440
+// @f4 0x141275440  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_FavoritesMenu {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_FavoritesMenu()
@@ -5170,7 +5170,7 @@ void BSTScatterTableKernel_NoOpFunctor_FavoritesMenu()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_FavoritesMenu
 
-// @f4 0x141275450
+// @f4 0x141275450  bscore/bstevent.h:207
 namespace ns_BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5312,7 +5312,7 @@ void Unknown::BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify(co
 }
 }   // namespace ns_BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify
 
-// @f4 0x141275790
+// @f4 0x141275790  bsdevices/UserEventDefines.h:180
 namespace ns_UserEvents_QQuickkey10 {
 extern int UserEvents_QQuickkey10_local_static_guard;
 extern unsigned char UserEvents_QQuickkey10_Quickkey10Str[];
@@ -5332,7 +5332,7 @@ void* UserEvents_QQuickkey10()
 }
 }   // namespace ns_UserEvents_QQuickkey10
 
-// @f4 0x1412757f0
+// @f4 0x1412757f0  bsdevices/UserEventDefines.h:181
 namespace ns_UserEvents_QQuickkey11 {
 extern int UserEvents_QQuickkey11_local_static_guard;
 extern unsigned char UserEvents_QQuickkey11_Quickkey11Str[];
@@ -5352,7 +5352,7 @@ void* UserEvents_QQuickkey11()
 }
 }   // namespace ns_UserEvents_QQuickkey11
 
-// @f4 0x141275850
+// @f4 0x141275850  bsdevices/UserEventDefines.h:182
 namespace ns_UserEvents_QQuickkey12 {
 // The quick-key manager is held in static storage; the companion word records whether it
 // has been set up (bit 0). The name hint comes from the "Quickkey12" literal passed at init.
@@ -5380,7 +5380,7 @@ BSFixedString* UserEvents_QQuickkey12()
 }
 }   // namespace ns_UserEvents_QQuickkey12
 
-// @f4 0x1412758b0
+// @f4 0x1412758b0  bsdevices/UserEventDefines.h:171
 namespace ns_UserEvents_QQuickkey1 {
 extern int UserEvents_QQuickkey1_local_static_guard;
 extern unsigned char UserEvents_QQuickkey1_Quickkey1Str[];
@@ -5400,7 +5400,7 @@ void* UserEvents_QQuickkey1()
 }
 }   // namespace ns_UserEvents_QQuickkey1
 
-// @f4 0x141275910
+// @f4 0x141275910  bsdevices/UserEventDefines.h:172
 namespace ns_UserEvents_QQuickkey2 {
 extern int UserEvents_QQuickkey2_local_static_guard;
 extern unsigned char UserEvents_QQuickkey2_Quickkey2Str[];
@@ -5420,7 +5420,7 @@ void* UserEvents_QQuickkey2()
 }
 }   // namespace ns_UserEvents_QQuickkey2
 
-// @f4 0x141275970
+// @f4 0x141275970  bsdevices/UserEventDefines.h:173
 namespace ns_UserEvents_QQuickkey3 {
 extern int UserEvents_QQuickkey3_local_static_guard;
 extern unsigned char UserEvents_QQuickkey3_Quickkey3Str[];
@@ -5440,7 +5440,7 @@ void* UserEvents_QQuickkey3()
 }
 }   // namespace ns_UserEvents_QQuickkey3
 
-// @f4 0x1412759d0
+// @f4 0x1412759d0  bsdevices/UserEventDefines.h:174
 namespace ns_UserEvents_QQuickkey4 {
 extern int UserEvents_QQuickkey4_local_static_guard;
 extern unsigned char UserEvents_QQuickkey4_Quickkey4Str[];
@@ -5460,7 +5460,7 @@ void* UserEvents_QQuickkey4()
 }
 }   // namespace ns_UserEvents_QQuickkey4
 
-// @f4 0x141275a30
+// @f4 0x141275a30  bsdevices/UserEventDefines.h:175
 namespace ns_UserEvents_QQuickkey5 {
 extern uint32_t UserEvents_QQuickkey5_local_static_guard;
 extern FixedString UserEvents_QQuickkey5_Quickkey5Str;
@@ -5482,7 +5482,7 @@ const FixedString* UserEvents_QQuickkey5()
 }
 }   // namespace ns_UserEvents_QQuickkey5
 
-// @f4 0x141275a90
+// @f4 0x141275a90  bsdevices/UserEventDefines.h:176
 namespace ns_UserEvents_QQuickkey6 {
 extern int UserEvents_QQuickkey6_local_static_guard;
 extern unsigned char UserEvents_QQuickkey6_Quickkey6Str[];
@@ -5502,7 +5502,7 @@ void* UserEvents_QQuickkey6()
 }
 }   // namespace ns_UserEvents_QQuickkey6
 
-// @f4 0x141275af0
+// @f4 0x141275af0  bsdevices/UserEventDefines.h:177
 namespace ns_UserEvents_QQuickkey7 {
 extern int UserEvents_QQuickkey7_local_static_guard;
 extern unsigned char UserEvents_QQuickkey7_Quickkey7Str[];
@@ -5522,7 +5522,7 @@ void* UserEvents_QQuickkey7()
 }
 }   // namespace ns_UserEvents_QQuickkey7
 
-// @f4 0x141275b50
+// @f4 0x141275b50  bsdevices/UserEventDefines.h:178
 namespace ns_UserEvents_QQuickkey8 {
 extern char UserEvents_QQuickkey8_Quickkey8Str;
 extern uint32_t UserEvents_QQuickkey8_local_static_guard;
@@ -5543,7 +5543,7 @@ void* UserEvents_QQuickkey8()
 }
 }   // namespace ns_UserEvents_QQuickkey8
 
-// @f4 0x141275bb0
+// @f4 0x141275bb0  bsdevices/UserEventDefines.h:179
 namespace ns_UserEvents_QQuickkey9 {
 extern int UserEvents_QQuickkey9_local_static_guard;
 extern unsigned char UserEvents_QQuickkey9_Quickkey9Str[];
@@ -5563,7 +5563,7 @@ void* UserEvents_QQuickkey9()
 }
 }   // namespace ns_UserEvents_QQuickkey9
 
-// @f4 0x141275c10
+// @f4 0x141275c10  bsdevices/UserEventDefines.h:168
 namespace ns_UserEvents_QQuickkeyDown {
 extern int UserEvents_QQuickkeyDown_local_static_guard;
 extern unsigned char UserEvents_QQuickkeyDown_QuickkeyDownStr[];
@@ -5583,7 +5583,7 @@ void* UserEvents_QQuickkeyDown()
 }
 }   // namespace ns_UserEvents_QQuickkeyDown
 
-// @f4 0x141275c70
+// @f4 0x141275c70  bsdevices/UserEventDefines.h:169
 namespace ns_UserEvents_QQuickkeyLeft {
 extern uint32_t UserEvents_QQuickkeyLeft_local_static_guard;
 extern FixedString UserEvents_QQuickkeyLeft_QuickkeyLeftStr;
@@ -5605,7 +5605,7 @@ const FixedString* UserEvents_QQuickkeyLeft()
 }
 }   // namespace ns_UserEvents_QQuickkeyLeft
 
-// @f4 0x141275cd0
+// @f4 0x141275cd0  bsdevices/UserEventDefines.h:170
 namespace ns_UserEvents_QQuickkeyRight {
 extern int UserEvents_QQuickkeyRight_local_static_guard;
 extern unsigned char UserEvents_QQuickkeyRight_QuickkeyRightStr[];
@@ -5625,7 +5625,7 @@ void* UserEvents_QQuickkeyRight()
 }
 }   // namespace ns_UserEvents_QQuickkeyRight
 
-// @f4 0x141275d30
+// @f4 0x141275d30  bsdevices/UserEventDefines.h:167
 namespace ns_UserEvents_QQuickkeyUp {
 extern int UserEvents_QQuickkeyUp_local_static_guard;
 extern unsigned char UserEvents_QQuickkeyUp_QuickkeyUpStr[];
@@ -5645,7 +5645,7 @@ void* UserEvents_QQuickkeyUp()
 }
 }   // namespace ns_UserEvents_QQuickkeyUp
 
-// @f4 0x141275d90
+// @f4 0x141275d90  bsdevices/UserEventDefines.h:166
 namespace ns_UserEvents_QQuickkeys {
 extern int UserEvents_QQuickkeys_local_static_guard;
 extern unsigned char UserEvents_QQuickkeys_QuickkeysStr[];
@@ -5665,7 +5665,7 @@ void* UserEvents_QQuickkeys()
 }
 }   // namespace ns_UserEvents_QQuickkeys
 
-// @f4 0x141275e70
+// @f4 0x141275e70  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSConstructibleObject_BSTSetKeyValuePolicy {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -5742,7 +5742,7 @@ void BSTScatterTableBase_Rehash_BGSConstructibleObject_BSTSetKeyValuePolicy(Tabl
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141275f80
+// @f4 0x141275f80  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_FavoritesMenu {
 struct ScatterEntry
 {
@@ -5815,7 +5815,7 @@ void BSTScatterTableBase_Rehash_FavoritesMenu(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_FavoritesMenu
 
-// @f4 0x141276090
+// @f4 0x141276090  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESBoundObject_uint {
 struct UnkTable_141276090
 {
@@ -5845,7 +5845,7 @@ void BSTHashMapBase_Remove_TESBoundObject_uint(UnkOwner_141276090* owner, uint64
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESBoundObject_uint
 
-// @f4 0x1412760e0
+// @f4 0x1412760e0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -5860,7 +5860,7 @@ bool BSTScatterTableKernel_Remove_BGSConstructibleObject_BSTSetKeyValuePolicy(Sc
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x141276100
+// @f4 0x141276100  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESBoundObject_BSTScatterTableDefaultKVStorage {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -5875,7 +5875,7 @@ bool BSTScatterTableKernel_Remove_TESBoundObject_BSTScatterTableDefaultKVStorage
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESBoundObject_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141276120
+// @f4 0x141276120  bscore/bstset.h:84
 namespace ns_BSTSetBase_RemoveElement_BGSConstructibleObject {
 struct UnkTable_141276120
 {
@@ -5905,7 +5905,7 @@ void BSTSetBase_RemoveElement_BGSConstructibleObject(UnkOwner_141276120* owner, 
 }
 }   // namespace ns_BSTSetBase_RemoveElement_BGSConstructibleObject
 
-// @f4 0x141276170
+// @f4 0x141276170  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSConstructibleObject_BSTSetKeyValuePolicy {
 struct HashMap_141276170
 {
@@ -5928,7 +5928,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSConstructibleObject_BSTSetKeyValuePolicy(
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSConstructibleObject_BSTSetKeyValuePolicy
 
-// @f4 0x1412761c0
+// @f4 0x1412761c0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESBoundObject_uint {
 struct HashMap_1412761c0
 {
@@ -5951,7 +5951,7 @@ bool BSTScatterTableBase_RemoveImpl_TESBoundObject(HashMap_1412761c0* a_map, voi
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESBoundObject_uint
 
-// @f4 0x141276220
+// @f4 0x141276220  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -6020,7 +6020,7 @@ bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_BST
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x1412763c0
+// @f4 0x1412763c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_FavoritesMenu_2 {
 struct ScatterTable
 {
@@ -6070,7 +6070,7 @@ bool BSTScatterTableKernel_SetAt_FavoritesMenu_2(ScatterTable* table, ScatterEnt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_FavoritesMenu_2
 
-// @f4 0x141276510
+// @f4 0x141276510  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSConstructibleObject {
 struct HashMap_141276510
 {
@@ -6096,7 +6096,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSConstructibleObject(
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSConstructibleObject
 
-// @f4 0x1412765a0
+// @f4 0x1412765a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_FavoritesMenu_2 {
 struct HashMap_1412765a0
 {
@@ -6122,7 +6122,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_Fav
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_FavoritesMenu_2
 
-// @f4 0x141276630
+// @f4 0x141276630  bscore/BSTArray.inl:380
 namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_SetSize {
 // The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
 class BSTSmallArrayHeapAllocatorCore {
@@ -6188,7 +6188,7 @@ bool IntArraySmall48::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_SetSize
 
-// @f4 0x142ac8a90
+// @f4 0x142ac8a90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FavoritesMenu {
 extern float DEG_1_FavoritesMenu;
 extern float real_41700000;
@@ -6200,7 +6200,7 @@ void init_DEG_15_FavoritesMenu()
 }
 }   // namespace ns_init_DEG_15_FavoritesMenu
 
-// @f4 0x142ac8ab0
+// @f4 0x142ac8ab0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FavoritesMenu {
 extern float DEG_TO_RAD_FavoritesMenu;
 extern float DEG_1_FavoritesMenu;
@@ -6211,7 +6211,7 @@ void init_DEG_1_FavoritesMenu()
 }
 }   // namespace ns_init_DEG_1_FavoritesMenu
 
-// @f4 0x142ac8ad0
+// @f4 0x142ac8ad0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FavoritesMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6220,7 +6220,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FavoritesMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FavoritesMenu, 0);
 }
 
-// @f4 0x142ac8ae0
+// @f4 0x142ac8ae0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FavoritesMenu {
 extern float fHk2BSScaleSC_FavoritesMenu;
 extern float fBS2HkScaleSC_FavoritesMenu;
@@ -6232,7 +6232,7 @@ float init_bhkConvert_fBS2HkScaleSC_FavoritesMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FavoritesMenu
 
-// @f4 0x142ac8b00
+// @f4 0x142ac8b00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FavoritesMenu {
 extern float DEG_15_FavoritesMenu;
 extern float fMaxAngleToConsiderForwardC_FavoritesMenu;
@@ -6243,7 +6243,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FavoritesMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FavoritesMenu
 
-// @f4 0x142ac8b20
+// @f4 0x142ac8b20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FavoritesMenu {
 extern float DEG_15_FavoritesMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_FavoritesMenu;
@@ -6254,7 +6254,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FavoritesMenu
 
-// @f4 0x142ac8b40
+// @f4 0x142ac8b40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FavoritesMenu {
 extern float DEG_1_FavoritesMenu;
 extern float fSmallAngleS_FavoritesMenu;
@@ -6265,7 +6265,7 @@ void init_Movement_Constants_fSmallAngleS_FavoritesMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FavoritesMenu
 
-// @f4 0x142ac8b60
+// @f4 0x142ac8b60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FavoritesMenu {
 extern float DEG_1_FavoritesMenu;
 extern float fSmallAngleSpeedS_FavoritesMenu;
@@ -6276,7 +6276,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FavoritesMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FavoritesMenu
 
-// @f4 0x142ac8b80
+// @f4 0x142ac8b80  game/interface/menus/FavoritesMenu.cpp:48
 namespace ns_init_g_FavoritesMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -6295,7 +6295,7 @@ uint64_t init_g_FavoritesMenuFactory()
 }
 }   // namespace ns_init_g_FavoritesMenuFactory
 
-// @f4 0x142ac8bc0
+// @f4 0x142ac8bc0  game/interface/menus/FavoritesMenu.cpp:55
 namespace ns_init_spInputLayer_FavoritesMenu {
 void atexit_spInputLayer_FavoritesMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -6307,7 +6307,7 @@ void init_spInputLayer_FavoritesMenu()
 }
 }   // namespace ns_init_spInputLayer_FavoritesMenu
 
-// @f4 0x142ac8bd0
+// @f4 0x142ac8bd0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_FavoritesMenu;
 extern float vBS2HkScaleSC_FavoritesMenu;
 extern float vBS2HkScaleSC_m128_f32_1_FavoritesMenu;
@@ -6320,7 +6320,7 @@ void init_bhkConvert_vBS2HkScaleSC_FavoritesMenu()
 	vBS2HkScaleSC_m128_f32_2_FavoritesMenu = fBS2HkScaleSC_FavoritesMenu;
 }
 
-// @f4 0x142ac8c00
+// @f4 0x142ac8c00  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FavoritesMenu {
 extern float fHk2BSScaleSC_FavoritesMenu;
 extern float vHk2BSScaleSC_FavoritesMenu;

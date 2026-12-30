@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/BShkNonTransformController.h"
 
-// @f4 0x142a519b0
+// @f4 0x142a519b0  shared/facegen/BGShkPhonemeController.cpp:78
 // A pooled, case-insensitive string handle.  src: modding community
 class BSFixedString {
 public:

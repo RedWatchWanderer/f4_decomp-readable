@@ -23,7 +23,7 @@
 #include "shared/Condition.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14006ca00
+// @f4 0x14006ca00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectItem_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -39,7 +39,7 @@ bool EffectItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_EffectItem_lambda_3917b636_operator_call
 
-// @f4 0x14006ca50
+// @f4 0x14006ca50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -59,7 +59,7 @@ bool EffectItem_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_EffectItem_lambda_4b841932_operator_call
 
-// @f4 0x14006cac0
+// @f4 0x14006cac0  bsmain/Setting.h:704
 namespace ns_EffectItem_lambda_b4f61d57_operator_call {
 class ObjectStatusProcessor {
 public:
@@ -85,7 +85,7 @@ int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* ke
 }
 }   // namespace ns_EffectItem_lambda_b4f61d57_operator_call
 
-// @f4 0x14006cb20
+// @f4 0x14006cb20  bsmain/Setting.h:728
 namespace ns_EffectItem_lambda_8070c6ed_operator_call {
 class ObjectStatusProcessor {
 public:
@@ -111,7 +111,7 @@ int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* k
 }
 }   // namespace ns_EffectItem_lambda_8070c6ed_operator_call
 
-// @f4 0x14006cb60
+// @f4 0x14006cb60  shared/magic/EffectItem.cpp:232
 namespace ns_EffectItemData_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -156,7 +156,7 @@ extern "C" void EffectItemData_SaveGame(EffectItemData* src, BGSSaveGameBuffer* 
 }
 }   // namespace ns_EffectItemData_SaveGame
 
-// @f4 0x14006cc10
+// @f4 0x14006cc10  shared/magic/EffectItem.cpp:241
 namespace ns_EffectItemData_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* field, uint32_t size, uint32_t elementSize);
 
@@ -169,7 +169,7 @@ void SerializeThreeFields(uint32_t* fields, void* apLoadGameBuffer)
 }
 }   // namespace ns_EffectItemData_LoadGame
 
-// @f4 0x14006cc70
+// @f4 0x14006cc70  shared/magic/EffectItem.cpp:113
 namespace ns_EffectItem_ctor {
 struct BlendDefinition;
 struct BlendController;
@@ -210,7 +210,7 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 }
 }   // namespace ns_EffectItem_ctor
 
-// @f4 0x14006cce0
+// @f4 0x14006cce0  shared/magic/EffectItem.cpp:83
 namespace ns_EffectItem_ctor_EffectSetting {
 extern "C" {
 void TESCondition_ctor(void* state);
@@ -239,7 +239,7 @@ void* InitializeStateWithParameters(void* object, void* apEffectSetting, float a
 }
 }   // namespace ns_EffectItem_ctor_EffectSetting
 
-// @f4 0x14006cd60
+// @f4 0x14006cd60  shared/magic/EffectItem.cpp:123
 
 class TESCondition {
     TESConditionItem* head;
@@ -270,7 +270,7 @@ EffectItem::EffectItem()
     std::memset(&effectData, 0, sizeof(effectData));
 }
 
-// @f4 0x14006cda0
+// @f4 0x14006cda0  shared/magic/EffectItem.cpp:129
 namespace ns_EffectItem_dtor {
 struct ObjectBufferRange {
     void* data;
@@ -297,7 +297,7 @@ void DestroyDualBufferContext(DualBufferContext* context)
 }
 }   // namespace ns_EffectItem_dtor
 
-// @f4 0x14006cdd0
+// @f4 0x14006cdd0  shared/magic/EffectItem.cpp:266
 namespace ns_EffectItem_Load {
 struct TESFile
 {
@@ -371,7 +371,7 @@ bool EffectItem::Load(TESFile* apFile)
 }
 }   // namespace ns_EffectItem_Load
 
-// @f4 0x14006cfc0
+// @f4 0x14006cfc0  shared/magic/EffectItem.cpp:137
 extern "C" void TESCondition_InitItem(void* a, void* b);
 
 struct B {
@@ -390,7 +390,7 @@ void EffectItem_InitItem(char* self, B* apForm)
         TESCondition_InitItem(p, apForm);
 }
 
-// @f4 0x14006d0a0
+// @f4 0x14006d0a0  shared/magic/EffectItem.cpp:206
 namespace ns_EffectItem_SaveGame {
 struct SavedReference;
 struct BGSSaveGameBuffer;
@@ -437,7 +437,7 @@ void EffectItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_EffectItem_SaveGame
 
-// @f4 0x14006d110
+// @f4 0x14006d110  shared/magic/EffectItem.cpp:219
 namespace ns_EffectItem_LoadGame {
 
 struct Reader;
@@ -474,7 +474,7 @@ void EffectItem::LoadGame(Reader* apLoadGameBuffer)
 }
 }   // namespace ns_EffectItem_LoadGame
 
-// @f4 0x14006d1d0
+// @f4 0x14006d1d0  shared/magic/EffectItem.cpp:336
 namespace ns_EffectItem_GetMagnitude {
 struct EffectSetting {
     char pad[0x70];
@@ -498,7 +498,7 @@ float EffectItem::GetMagnitude()
 }
 }   // namespace ns_EffectItem_GetMagnitude
 
-// @f4 0x14006d1f0
+// @f4 0x14006d1f0  shared/magic/EffectItem.cpp:346
 namespace ns_EffectItem_SetMagnitude {
 class EffectSetting {
 public:
@@ -530,7 +530,7 @@ bool EffectItem::SetMagnitude(float afMagnitude)
 }
 }   // namespace ns_EffectItem_SetMagnitude
 
-// @f4 0x14006d230
+// @f4 0x14006d230  shared/magic/EffectItem.cpp:364
 namespace ns_EffectItem_GetArea {
 struct EffectSetting {
     char pad[0x70];
@@ -555,7 +555,7 @@ int EffectItem::GetArea()
 }
 }   // namespace ns_EffectItem_GetArea
 
-// @f4 0x14006d250
+// @f4 0x14006d250  shared/magic/EffectItem.cpp:375
 namespace ns_EffectItem_SetArea {
 class EffectSetting {
 public:
@@ -587,7 +587,7 @@ bool EffectItem::SetArea(int32_t aiArea)
 }
 }   // namespace ns_EffectItem_SetArea
 
-// @f4 0x14006d290
+// @f4 0x14006d290  shared/magic/EffectItem.cpp:393
 namespace ns_EffectItem_GetDuration {
 struct EffectSetting {
     char pad[0x70];
@@ -612,7 +612,7 @@ int EffectItem::GetDuration()
 }
 }   // namespace ns_EffectItem_GetDuration
 
-// @f4 0x14006d2b0
+// @f4 0x14006d2b0  shared/magic/EffectItem.cpp:403
 namespace ns_EffectItem_SetDuration {
 class EffectSetting {
 public:
@@ -644,7 +644,7 @@ bool EffectItem::SetDuration(int32_t aiDuration)
 }
 }   // namespace ns_EffectItem_SetDuration
 
-// @f4 0x14006d2f0
+// @f4 0x14006d2f0  shared/magic/EffectItem.cpp:448
 namespace ns_EffectItem_IsHostile {
 class EffectSetting;
 class Effect {
@@ -664,7 +664,7 @@ uint32_t Effect::GetHostileFlag() const
 }
 }   // namespace ns_EffectItem_IsHostile
 
-// @f4 0x14006d310
+// @f4 0x14006d310  shared/magic/EffectItem.cpp:455
 namespace ns_EffectItem_IsUsageMonitorEffect {
 class EffectSetting;
 class Effect {
@@ -686,7 +686,7 @@ bool Effect::MatchesReferenceEffectSetting() const
 }
 }   // namespace ns_EffectItem_IsUsageMonitorEffect
 
-// @f4 0x14006d340
+// @f4 0x14006d340  shared/magic/EffectItem.cpp:439
 namespace ns_EffectItem_GetEffectName {
 class EffectSetting;
 class Effect {
@@ -705,7 +705,7 @@ const void* Effect::GetBaseEffectNameStorage() const
 }
 }   // namespace ns_EffectItem_GetEffectName
 
-// @f4 0x14006d350
+// @f4 0x14006d350  shared/magic/EffectItem.cpp:422
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t type);
 
 // src: reasoned name
@@ -729,7 +729,7 @@ void* GetLightBaseForm(const void* reference)
     return 0;
 }
 
-// @f4 0x14006d3b0
+// @f4 0x14006d3b0  shared/magic/EffectItem.cpp:193
 extern "C" {
 float ActorValueOwner_GetClampedActorValue(void* values, void* source);
 float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t index);
@@ -751,7 +751,7 @@ float GetAdjustedNonnegativeAmount(const void* context, void* target)
     return amount > 0.0f ? amount : 0.0f;
 }
 
-// @f4 0x14006d420
+// @f4 0x14006d420  shared/magic/EffectItem.cpp:464
 namespace ns_EffectItem_SetConditions {
 extern "C" {
 void TESCondition_ctor(void** handle);
@@ -773,7 +773,7 @@ void SetMemberHandle(void* self, void* handle)
 }
 }   // namespace ns_EffectItem_SetConditions
 
-// @f4 0x14006d480
+// @f4 0x14006d480  shared/magic/EffectItem.cpp:555
 namespace ns_EffectItem_GetDescription {
 struct LocalizedString;
 struct FormatArgument;
@@ -871,7 +871,7 @@ void EffectItem_GetDescription(Message* message, GameString* arBuffer, const For
 }
 }   // namespace ns_EffectItem_GetDescription
 
-// @f4 0x14006d570
+// @f4 0x14006d570  shared/magic/EffectItem.cpp:156
 namespace ns_EffectItem_RecalculateRawCost {
 struct EffectSetting {
     char pad00[0x70];
@@ -913,7 +913,7 @@ void EffectItem::EffectItem_RecalculateRawCost()
 }
 }   // namespace ns_EffectItem_RecalculateRawCost
 
-// @f4 0x14006d610
+// @f4 0x14006d610  shared/magic/EffectItem.cpp:93
 namespace ns_EffectItem_Initialize {
 struct EffectSetting;
 
@@ -942,7 +942,7 @@ void EffectItem::EffectItem_Initialize(EffectSetting* apEffectSetting, float afM
 }
 }   // namespace ns_EffectItem_Initialize
 
-// @f4 0x14006d670
+// @f4 0x14006d670  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -956,7 +956,7 @@ bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& 
     return false;
 }
 
-// @f4 0x14006d6f0
+// @f4 0x14006d6f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectItem_lambda_3e75b246_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -972,7 +972,7 @@ bool EffectItem_lambda_3e75b246_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_EffectItem_lambda_3e75b246_operator_call
 
-// @f4 0x14006d770
+// @f4 0x14006d770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectItem_lambda_20116068_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -988,7 +988,7 @@ bool EffectItem_lambda_20116068_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_EffectItem_lambda_20116068_operator_call
 
-// @f4 0x14006d800
+// @f4 0x14006d800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_832ad1c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1000,7 +1000,7 @@ bool EffectItem_lambda_832ad1c3_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_EffectItem_lambda_832ad1c3_operator_call
 
-// @f4 0x14006d820
+// @f4 0x14006d820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_832ad1c3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1013,7 +1013,7 @@ bool EffectItem_lambda_832ad1c3_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_EffectItem_lambda_832ad1c3_helper_func_cdecl
 
-// @f4 0x14006d850
+// @f4 0x14006d850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_79e4706a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1033,7 +1033,7 @@ bool EffectItem_lambda_79e4706a_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_EffectItem_lambda_79e4706a_operator_call
 
-// @f4 0x14006d8a0
+// @f4 0x14006d8a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_79e4706a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1053,7 +1053,7 @@ bool EffectItem_lambda_79e4706a_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_EffectItem_lambda_79e4706a_helper_func_cdecl
 
-// @f4 0x14006d920
+// @f4 0x14006d920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectItem_lambda_04fde7f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1073,7 +1073,7 @@ bool EffectItem_lambda_04fde7f1_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_EffectItem_lambda_04fde7f1_operator_call
 
-// @f4 0x14006d970
+// @f4 0x14006d970  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1091,7 +1091,7 @@ bool EffectItem_lambda_04fde7f1_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14006d9f0
+// @f4 0x14006d9f0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
 
 struct BGSLoadGameBuffer
@@ -1111,7 +1111,7 @@ bool BGSLoadGameBuffer::LoadFormID(EffectSetting** result)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting
 
-// @f4 0x14006da50
+// @f4 0x14006da50  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc {
 // ReplaceTagsWithText<EffectItemReplaceTagsFunc> (src: PDB 1.10.155, function name): copies the text into a scrap
 // buffer, then rebuilds it with each <tag.member=label> replaced by what the functor gives for it ("Cap" in the member
@@ -1255,7 +1255,7 @@ void ReplaceTagsWithText_EffectItemReplaceTagsFunc(BSString& aInOutText, EffectI
 }
 }   // namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc
 
-// @f4 0x14006dda0
+// @f4 0x14006dda0  bsmain/Setting.h:992
 extern "C" {
     extern void* SettingT_GameSettingCollection_vftable[];
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1288,7 +1288,7 @@ Setting::Setting(void* a2, void* a3)
     etMemContextS = saved;
 }
 
-// @f4 0x14006de70
+// @f4 0x14006de70  bscore/bsstring.h:670
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_dtor {
 struct Object
 {
@@ -1346,7 +1346,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
 }
 }   // namespace ns_EffectItemReplaceTagsFunc_dtor
 
-// @f4 0x14006e150
+// @f4 0x14006e150  bscore/bsstring.h:869
 extern "C" {
 bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -1399,7 +1399,7 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     return *this;
 }
 
-// @f4 0x14006e420
+// @f4 0x14006e420  bscore/bsstring.h:514
 // A string with its length cached in 16 bits; 0xFFFF means it must be measured.
 struct CachedString {
     const char* text;
@@ -1414,7 +1414,7 @@ size_t BSStringT_char_1_DynamicMemoryManagementPol_QLength(CachedString* string)
     return string->length;
 }
 
-// @f4 0x14006e450
+// @f4 0x14006e450  shared/magic/EffectSetting.h:459
 namespace ns_EffectSetting_QMagicItemDescription {
 struct EffectSetting;
 
@@ -1433,7 +1433,7 @@ void EffectSetting::QMagicItemDescription()
 }
 }   // namespace ns_EffectSetting_QMagicItemDescription
 
-// @f4 0x14006e460
+// @f4 0x14006e460  shared/magic/EffectSetting.h:270
 namespace ns_EffectSetting_QPrimaryAV {
 class ActorValueInfo;
 struct EffectSetting {
@@ -1448,7 +1448,7 @@ const ActorValueInfo* EffectSetting::QPrimaryAV()
 }
 }   // namespace ns_EffectSetting_QPrimaryAV
 
-// @f4 0x14006e470
+// @f4 0x14006e470  shared/magic/EffectItem.h:181
 namespace ns_EffectItem_QRawCost {
 // EffectItem_QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
@@ -1463,7 +1463,7 @@ struct EffectItem {
 float EffectItem::QRawCost() { return fRawCost; }
 }   // namespace ns_EffectItem_QRawCost
 
-// @f4 0x14006e480
+// @f4 0x14006e480  shared/ai/ActorValue.h:423
 struct C {
     long long unk00;
     long long unk08;
@@ -1519,7 +1519,7 @@ unsigned int ActorValueInfo_QType(C* self)
     return self->unk170;
 }
 
-// @f4 0x14006e490
+// @f4 0x14006e490  bscore/bsstring.h:813
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_SPrintF {
 class BSString;
 int BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF(BSString* output, const char* format, va_list args);
@@ -1535,7 +1535,7 @@ int FormatBSString(BSString* output, const char* apFormat, ...)
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_SPrintF
 
-// @f4 0x14006e520
+// @f4 0x14006e520  bscore/bsstring.h:779
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* output, const char* text, bool flag);
 
@@ -1553,13 +1553,13 @@ int PrintFormattedV(void* output, char* apFormat, va_list aList)
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_VSPrintF
 
-// @f4 0x14006e5a0
+// @f4 0x14006e5a0  bscore/newoverloads.inl:44
 namespace ns_ourMemset {
 extern "C" void* memset(void*, int, size_t);
 void* ourMemset(void* apDest, int aiValue, size_t aCount) { void* q = memset(apDest, aiValue, aCount); return apDest; }
 }   // namespace ns_ourMemset
 
-// @f4 0x1429a3910
+// @f4 0x1429a3910  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_EffectItem {
 extern float DEG_1_EffectItem;
 extern float DEG_15_EffectItem;
@@ -1571,7 +1571,7 @@ void init_DEG_15_EffectItem()
 }
 }   // namespace ns_init_DEG_15_EffectItem
 
-// @f4 0x1429a3930
+// @f4 0x1429a3930  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_EffectItem {
 extern float DEG_TO_RAD_EffectItem;
 extern float DEG_1_EffectItem;
@@ -1582,7 +1582,7 @@ void init_DEG_1_EffectItem()
 }
 }   // namespace ns_init_DEG_1_EffectItem
 
-// @f4 0x1429a3950
+// @f4 0x1429a3950  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EffectItem {
 extern unsigned char EmptyIdentifierSC_EffectItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -1593,7 +1593,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EffectItem()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EffectItem
 
-// @f4 0x1429a3960
+// @f4 0x1429a3960  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_EffectItem {
 extern float fHk2BSScaleSC_EffectItem;
 extern float fBS2HkScaleSC_EffectItem;
@@ -1605,7 +1605,7 @@ void init_bhkConvert_fBS2HkScaleSC_EffectItem()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_EffectItem
 
-// @f4 0x1429a3980
+// @f4 0x1429a3980  bspathfinding/MovementDefines.h:247
 extern float DEG_15_EffectItem;
 extern float fMaxAngleToConsiderForwardC_EffectItem;
 
@@ -1614,7 +1614,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_EffectItem()
     fMaxAngleToConsiderForwardC_EffectItem = DEG_15_EffectItem;
 }
 
-// @f4 0x1429a39a0
+// @f4 0x1429a39a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_EffectItem {
 extern float DEG_1_EffectItem;
 extern float fSmallAngleS_EffectItem;
@@ -1625,7 +1625,7 @@ void init_Movement_Constants_fSmallAngleS_EffectItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_EffectItem
 
-// @f4 0x1429a39c0
+// @f4 0x1429a39c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EffectItem {
 extern float DEG_1_EffectItem;
 extern float fSmallAngleSpeedS_EffectItem;
@@ -1636,7 +1636,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_EffectItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EffectItem
 
-// @f4 0x1429a40a0
+// @f4 0x1429a40a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_EffectItem {
 extern float fBS2HkScaleSC_EffectItem;
 extern float vBS2HkScaleSC_EffectItem;
@@ -1652,7 +1652,7 @@ void init_bhkConvert_vBS2HkScaleSC_EffectItem()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_EffectItem
 
-// @f4 0x1429a40d0
+// @f4 0x1429a40d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_EffectItem {
 extern "C" float fHk2BSScaleSC_EffectItem;
 extern "C" float vHk2BSScaleSC_EffectItem;

@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcb9d0
+// @f4 0x141fcb9d0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifierInternalState.cpp:16
 namespace ns_hkbEventDrivenModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcb9d0 hkbEventDrivenModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -31,7 +31,7 @@ hkbEventDrivenModifierInternalState* hkbEventDrivenModifier_createInternalState(
 }
 }   // namespace ns_hkbEventDrivenModifier_createInternalState
 
-// @f4 0x141fcba20
+// @f4 0x141fcba20  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifierInternalState.cpp:21
 namespace ns_hkbEventDrivenModifier_getInternalState {
 // hkbEventDrivenModifier: copies the modifier's one-byte setting at 0x69 into the record's byte at +0x10.
 struct hkbEventDrivenModifierRecord
@@ -54,7 +54,7 @@ void hkbEventDrivenModifier::getInternalState(hkbEventDrivenModifierRecord* inte
 }
 }   // namespace ns_hkbEventDrivenModifier_getInternalState
 
-// @f4 0x141fcba30
+// @f4 0x141fcba30  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifierInternalState.cpp:28
 namespace ns_hkbEventDrivenModifier_setInternalState {
 // hkbEventDrivenModifier: loads the modifier's one-byte setting at 0x69 from the record's byte at +0x10.
 struct hkbEventDrivenModifierRecord
@@ -77,7 +77,7 @@ void hkbEventDrivenModifier::setInternalState(const hkbEventDrivenModifierRecord
 }
 }   // namespace ns_hkbEventDrivenModifier_setInternalState
 
-// @f4 0x141fcba40
+// @f4 0x141fcba40  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -95,7 +95,7 @@ Object* hkbEventDrivenModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcba60
+// @f4 0x141fcba60  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifierInternalState.h:24
 namespace ns_hkbEventDrivenModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

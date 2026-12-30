@@ -38,7 +38,7 @@
 #include "types/BGSSoundTagComponent.h"
 #include "types/BGSScene.h"
 
-// @f4 0x1406d5e50
+// @f4 0x1406d5e50  shared/ai/BGSProcedureFlee.cpp:711
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSProcedureFleeExecState_GetClosestAvoidedRef {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -730,7 +730,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
 }   // namespace ns_BGSProcedureFleeExecState_GetClosestAvoidedRef
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1406d6240
+// @f4 0x1406d6240  shared/ai/BGSProcedureFlee.cpp:765
 namespace ns_BGSProcedureFleeExecState_CreateAvoidNodeArray {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -850,7 +850,7 @@ BSPathingAvoidNodeArray* BGSProcedureFleeExecState::CreateAvoidNodeArray(const A
 }
 }   // namespace ns_BGSProcedureFleeExecState_CreateAvoidNodeArray
 
-// @f4 0x1406d7ae0
+// @f4 0x1406d7ae0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_a3b4bc66 {
 // ForEachResult, the iterator members and IteratorAt are reasoned names (ConditionalRemove, GetSmartPointer, Remove,
 // RemoveAt, RemoveFast, begin, end and the class names are from the symbols).
@@ -1131,7 +1131,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>::ConditionalRemove<RemoveInvalidRefs>(const RemoveInvalidRefs& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_a3b4bc66
 
-// @f4 0x1406d8430
+// @f4 0x1406d8430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFlee_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

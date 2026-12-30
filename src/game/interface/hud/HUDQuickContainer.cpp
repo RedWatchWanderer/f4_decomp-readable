@@ -32,7 +32,7 @@
 #include "types/QuickContainerStateEvent.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a89ff0
+// @f4 0x140a89ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -46,7 +46,7 @@ bool HUDQuickContainer_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDQuickContainer_lambda_3917b636_operator_call
 
-// @f4 0x140a8a040
+// @f4 0x140a8a040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDQuickContainer_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -73,7 +73,7 @@ bool HUDQuickContainer_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_HUDQuickContainer_lambda_4b841932_operator_call
 
-// @f4 0x140a8a4d0
+// @f4 0x140a8a4d0  game/interface/hud/HUDQuickContainer.cpp:59
 namespace ns_HUDQuickContainer_dtor {
 namespace Scaleform {
 namespace GFx {
@@ -277,7 +277,7 @@ HUDQuickContainer::~HUDQuickContainer() throw() {
 }
 }   // namespace ns_HUDQuickContainer_dtor
 
-// @f4 0x140a8a960
+// @f4 0x140a8a960  game/interface/hud/HUDQuickContainer.cpp:100
 namespace ns_HUDQuickContainer_PopulateItemList {
 // src: PC_PDB_2019 0x140a8a960
 // HUDQuickContainer::PopulateItemList  (667 bytes)
@@ -448,7 +448,7 @@ void HUDQuickContainer::PopulateItemList(const QuickContainerStateData& arState)
 }
 }   // namespace ns_HUDQuickContainer_PopulateItemList
 
-// @f4 0x140a8ac10
+// @f4 0x140a8ac10  game/interface/hud/HUDQuickContainer.cpp:151
 namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings {
 
 
@@ -683,7 +683,7 @@ void HUDQuickContainer::RefreshRolloverIconsFromMappings()
 }
 }   // namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings
 
-// @f4 0x140a8ad90
+// @f4 0x140a8ad90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_22cb7304_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -697,7 +697,7 @@ bool HUDQuickContainer_lambda_22cb7304_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDQuickContainer_lambda_22cb7304_operator_call
 
-// @f4 0x140a8ae10
+// @f4 0x140a8ae10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainer_lambda_145fdcd0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -711,7 +711,7 @@ bool HUDQuickContainer_lambda_145fdcd0_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDQuickContainer_lambda_145fdcd0_operator_call
 
-// @f4 0x140a8aea0
+// @f4 0x140a8aea0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDQuickContainer_lambda_70b516b2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -731,7 +731,7 @@ bool HUDQuickContainer_lambda_70b516b2_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDQuickContainer_lambda_70b516b2_operator_call
 
-// @f4 0x140a8aef0
+// @f4 0x140a8aef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDQuickContainer_lambda_70b516b2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -751,7 +751,7 @@ bool HUDQuickContainer_lambda_70b516b2_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_HUDQuickContainer_lambda_70b516b2_helper_func_cdecl
 
-// @f4 0x140a8af70
+// @f4 0x140a8af70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDQuickContainer_lambda_78d1ef32_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -764,7 +764,7 @@ bool HUDQuickContainer_lambda_78d1ef32_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDQuickContainer_lambda_78d1ef32_operator_call
 
-// @f4 0x140a8af90
+// @f4 0x140a8af90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -776,7 +776,7 @@ bool HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl
 
-// @f4 0x140a8afc0
+// @f4 0x140a8afc0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -797,7 +797,7 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar(Po
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar
 
-// @f4 0x140a8b230
+// @f4 0x140a8b230  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSGFxObject {
 // addr: 0x140a8b230
 // src: public PC_PDB_2019 0x140a8b230
@@ -824,7 +824,7 @@ void BSTArray_ConstructItems_BSGFxObject(Arr* self, unsigned int aiStartIndex, u
 }
 }   // namespace ns_BSTArray_ConstructItems_BSGFxObject
 
-// @f4 0x140a8b300
+// @f4 0x140a8b300  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -842,7 +842,7 @@ int32_t Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor(BSTPoi
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b350
+// @f4 0x140a8b350  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent {
 struct PointerArray {
     void** elements;
@@ -862,7 +862,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent(PointerArra
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8b3a0
+// @f4 0x140a8b3a0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -880,7 +880,7 @@ int32_t Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor(BST
 }
 }   // namespace ns_Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b3f0
+// @f4 0x140a8b3f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent {
 struct PointerArray {
     void** elements;
@@ -900,7 +900,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent(PointerA
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8b440
+// @f4 0x140a8b440  bscore/bstarrayalg.h:197
 namespace ns_Find_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -918,7 +918,7 @@ int32_t Find_ControlsRemappedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 }
 }   // namespace ns_Find_ControlsRemappedEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b490
+// @f4 0x140a8b490  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ControlsRemappedEvent {
 struct PointerArray {
     void** elements;
@@ -938,7 +938,7 @@ int32_t Find_BSTEventSink_ControlsRemappedEvent(PointerArray* arArray, void* con
 }
 }   // namespace ns_Find_BSTEventSink_ControlsRemappedEvent
 
-// @f4 0x140a8b4e0
+// @f4 0x140a8b4e0  bscore/bstarrayalg.h:197
 namespace ns_Find_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -956,7 +956,7 @@ int32_t Find_QuickContainerStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray
 }
 }   // namespace ns_Find_QuickContainerStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b530
+// @f4 0x140a8b530  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_QuickContainerStateEvent {
 struct PointerArray {
     void** elements;
@@ -976,7 +976,7 @@ int32_t Find_BSTEventSink_QuickContainerStateEvent(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8b580
+// @f4 0x140a8b580  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
@@ -991,7 +991,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent(void* aA
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8b5b0
+// @f4 0x140a8b5b0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
@@ -1006,7 +1006,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent(void*
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8b5e0
+// @f4 0x140a8b5e0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
@@ -1021,7 +1021,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent
 
-// @f4 0x140a8b610
+// @f4 0x140a8b610  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
@@ -1036,7 +1036,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent(void* aArg1
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent
 
-// @f4 0x140a8b640
+// @f4 0x140a8b640  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
@@ -1051,7 +1051,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent(void
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8b670
+// @f4 0x140a8b670  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
@@ -1066,7 +1066,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent(v
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8b6a0
+// @f4 0x140a8b6a0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
@@ -1081,7 +1081,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent
 
-// @f4 0x140a8b6d0
+// @f4 0x140a8b6d0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
@@ -1096,7 +1096,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent(void* aArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent
 
-// @f4 0x140a8b760
+// @f4 0x140a8b760  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
@@ -1123,7 +1123,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray& ar
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b7c0
+// @f4 0x140a8b7c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
@@ -1145,7 +1145,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray& ar
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8b820
+// @f4 0x140a8b820  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
@@ -1172,7 +1172,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray&
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b880
+// @f4 0x140a8b880  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
@@ -1194,7 +1194,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray&
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8b8e0
+// @f4 0x140a8b8e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
@@ -1221,7 +1221,7 @@ bool IsInArray(BSTEventSinkControlsRemappedEventPtrArray& arArray, BSTEventSinkC
 }
 }   // namespace ns_IsInArray_ControlsRemappedEvent_ArrayEqualFunctor
 
-// @f4 0x140a8b940
+// @f4 0x140a8b940  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
@@ -1243,7 +1243,7 @@ bool IsInArray(BSTEventSinkControlsRemappedEventPtrArray& arArray, BSTEventSinkC
 }
 }   // namespace ns_IsInArray_BSTEventSink_ControlsRemappedEvent
 
-// @f4 0x140a8b9a0
+// @f4 0x140a8b9a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
@@ -1270,7 +1270,7 @@ bool IsInArray(BSTEventSinkQuickContainerStateEventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_QuickContainerStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a8ba00
+// @f4 0x140a8ba00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
@@ -1292,7 +1292,7 @@ bool IsInArray(BSTEventSinkQuickContainerStateEventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8ba60
+// @f4 0x140a8ba60  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ControlsRemappedEvent {
 struct Manager {
     char pad00[0x10];
@@ -1324,7 +1324,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_ControlsRemappedEvent(void* arEv
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8bab0
+// @f4 0x140a8bab0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_QuickContainerStateEvent {
 struct Pool;
 struct Item;
@@ -1350,7 +1350,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_QuickContainerStateEvent(Item* a
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8bbe0
+// @f4 0x140a8bbe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ControlsRemappedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1364,7 +1364,7 @@ Obj* BSTArray_ctor_ControlsRemappedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ControlsRemappedEvent
 
-// @f4 0x140a8bc00
+// @f4 0x140a8bc00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1378,7 +1378,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8bc20
+// @f4 0x140a8bc20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1392,7 +1392,7 @@ Obj* BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a8bc40
+// @f4 0x140a8bc40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1406,7 +1406,7 @@ Obj* BSTArray_ctor_BSTEventSink_QuickContainerStateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8bc60
+// @f4 0x140a8bc60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -1438,7 +1438,7 @@ SmallArray118* BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_ctor(SmallArr
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_ctor
 
-// @f4 0x140a8bd10
+// @f4 0x140a8bd10  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1481,7 +1481,7 @@ LockedLists140A8BD10::LockedLists140A8BD10() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_ctor
 
-// @f4 0x140a8bd80
+// @f4 0x140a8bd80  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1524,7 +1524,7 @@ LockedLists140A8BD80::LockedLists140A8BD80() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_ctor
 
-// @f4 0x140a8bdf0
+// @f4 0x140a8bdf0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ControlsRemappedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1567,7 +1567,7 @@ LockedLists140A8BDF0::LockedLists140A8BDF0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_ctor
 
-// @f4 0x140a8be60
+// @f4 0x140a8be60  bscore/bstevent.h:126
 namespace ns_BSTEventSource_QuickContainerStateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1610,7 +1610,7 @@ LockedLists140A8BE60::LockedLists140A8BE60() : flag(false)
 }
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_ctor
 
-// @f4 0x140a8bed0
+// @f4 0x140a8bed0  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer {
 // src: reasoned name. An optional value with its flag at +0xb8.
 struct OptionalCopiedFb8 {
@@ -1633,7 +1633,7 @@ OptionalCopiedFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer(Op
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer
 
-// @f4 0x140a8c0d0
+// @f4 0x140a8c0d0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSGFxObject_5_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -1665,7 +1665,7 @@ SmallArray118* BSTSmallArray_BSGFxObject_5_ctor(SmallArray118* array)
 }
 }   // namespace ns_BSTSmallArray_BSGFxObject_5_ctor
 
-// @f4 0x140a8c110
+// @f4 0x140a8c110  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_ctor {
 // Value event ControlsRemappedEvent.  src: RTTI
 class ControlsRemappedEvent {
@@ -1740,7 +1740,7 @@ BSTValueEventSink<ControlsRemappedEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_ctor
 
-// @f4 0x140a8c1c0
+// @f4 0x140a8c1c0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_ctor {
 // The value a quick-container state event carries. Only the storage of the
 // event's optional wrapper is described here; the payload type itself lives in
@@ -1882,7 +1882,7 @@ extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_QuickContainerStateEven
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_QuickContainerStateEvent
 
-// @f4 0x140a8c620
+// @f4 0x140a8c620  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1907,7 +1907,7 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::BSTArray_dto
 }
 }   // namespace ns_BSTArray_dtor_ControlsRemappedEvent
 
-// @f4 0x140a8c660
+// @f4 0x140a8c660  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1932,7 +1932,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8c6a0
+// @f4 0x140a8c6a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor {
 struct BufferStorage
 {
@@ -1961,7 +1961,7 @@ void BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor(Buff
 }
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a8c6e0
+// @f4 0x140a8c6e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1986,7 +1986,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::BSTArray_dtor_BSTEventSink_Qu
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8c720
+// @f4 0x140a8c720  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_dtor {
 extern "C" void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(void* self, uint32_t index, uint32_t count);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
@@ -2019,7 +2019,7 @@ extern "C" void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_dtor(Contain
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_dtor
 
-// @f4 0x140a8c770
+// @f4 0x140a8c770  bscore/BSTArray.inl:155
 namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor {
 extern "C" {
 void BSFixedStringCS_dtor(void* elem);
@@ -2263,7 +2263,7 @@ void BSTEventSource_QuickContainerStateEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_dtor
 
-// @f4 0x140a8cae0
+// @f4 0x140a8cae0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_QuickContainerStateData_dtor {
 void BSFixedStringCS_dtor(void* string);  // BSFixedString's destructor
 void BSFixedString_dtor(void* string);  // the wide string's destructor
@@ -2346,7 +2346,7 @@ void SmallShapeArray::BSTSmallArray_BSGFxObject_5_dtor() {
 }
 }   // namespace ns_BSTSmallArray_BSGFxObject_5_dtor
 
-// @f4 0x140a8cc50
+// @f4 0x140a8cc50  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_dtor {
 // BSTValueEventSink<ControlsRemappedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_ControlsRemappedEvent {
@@ -2566,7 +2566,7 @@ void QuickContainerStateData_dtor(QuickContainerStateData* object)
 }
 }   // namespace ns_QuickContainerStateData_dtor
 
-// @f4 0x140a8cf50
+// @f4 0x140a8cf50  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_QuickContainerStateData_operator_assign {
 uint64_t BSFixedStringCS_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
@@ -2970,7 +2970,7 @@ extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStat
 }
 }   // namespace ns_QuickContainerStateData_scalar_deleting_dtor
 
-// @f4 0x140a8d690
+// @f4 0x140a8d690  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ControlsRemappedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2993,7 +2993,7 @@ uint32_t BSTArray_Add_ControlsRemappedEvent(PointerArray* array, void* const& aV
 }
 }   // namespace ns_BSTArray_Add_ControlsRemappedEvent
 
-// @f4 0x140a8d6f0
+// @f4 0x140a8d6f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_QuickContainerStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3016,7 +3016,7 @@ uint32_t BSTArray_Add_QuickContainerStateEvent(PointerArray* array, void* const&
 }
 }   // namespace ns_BSTArray_Add_QuickContainerStateEvent
 
-// @f4 0x140a8d750
+// @f4 0x140a8d750  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3039,7 +3039,7 @@ uint32_t BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Add(P
 }
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a8d7b0
+// @f4 0x140a8d7b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_QuickContainerStateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3062,7 +3062,7 @@ uint32_t BSTArray_BSTEventSink_QuickContainerStateEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_QuickContainerStateEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a8d810
+// @f4 0x140a8d810  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
@@ -3080,7 +3080,7 @@ uint32_t BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::AddUnini
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8d850
+// @f4 0x140a8d850  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
@@ -3098,7 +3098,7 @@ uint32_t BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::AddUn
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8d890
+// @f4 0x140a8d890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
@@ -3116,7 +3116,7 @@ uint32_t BSTEventSinkControlsRemappedEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ControlsRemappedEvent
 
-// @f4 0x140a8d8d0
+// @f4 0x140a8d8d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
@@ -3134,7 +3134,7 @@ uint32_t BSTEventSinkQuickContainerStateEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8d910
+// @f4 0x140a8d910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -3164,7 +3164,7 @@ uint32_t BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized(Sm
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized
 
-// @f4 0x140a8d950
+// @f4 0x140a8d950  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3175,7 +3175,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 280); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Allocate
 
-// @f4 0x140a8d960
+// @f4 0x140a8d960  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_280_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
@@ -3185,7 +3185,7 @@ void BSTSmallArrayHeapAllocator_280_Allocate(void* apArg1, void* auiMinNewSize, 
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Allocate
 
-// @f4 0x140a8d970
+// @f4 0x140a8d970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
@@ -3206,7 +3206,7 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::Clear(bool a
 }
 }   // namespace ns_BSTArray_Clear_ControlsRemappedEvent
 
-// @f4 0x140a8d9a0
+// @f4 0x140a8d9a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
@@ -3227,7 +3227,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8d9d0
+// @f4 0x140a8d9d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
@@ -3248,7 +3248,7 @@ void BSTEventSinkControlsRemappedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a8da00
+// @f4 0x140a8da00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
@@ -3269,7 +3269,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8da30
+// @f4 0x140a8da30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_Clear {
 // BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_Clear: clears a small array (inline buffer of 0x118 bytes): destroys all elements,
 // frees a heap block when asked, and sets the size to zero.
@@ -3312,7 +3312,7 @@ void SmallRecordArray::BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_Clear
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_Clear
 
-// @f4 0x140a8da90
+// @f4 0x140a8da90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Clear {
 extern "C" {
 void BSFixedStringCS_dtor(void* elem);
@@ -3365,7 +3365,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Clear
 
-// @f4 0x140a8db20
+// @f4 0x140a8db20  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_QuickContainerStateData_ClearValue {
 // src: reasoned name. An optional holding a value whose base part (0x90 bytes) is followed by three strings.
 struct OptionalStringRecord {
@@ -3395,7 +3395,7 @@ void BSTOptional_QuickContainerStateData_ClearValue(OptionalStringRecord* option
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_ClearValue
 
-// @f4 0x140a8db70
+// @f4 0x140a8db70  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
@@ -3454,7 +3454,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_CopyEventData
 
-// @f4 0x140a8dd10
+// @f4 0x140a8dd10  bscore/BSTValueEvent.h:218
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer {
 struct QuickContainerStateData
 {
@@ -3510,7 +3510,7 @@ BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer
 
-// @f4 0x140a8ddb0
+// @f4 0x140a8ddb0  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_QuickContainerStateData_Create {
 // src: reasoned name. An optional value constructed in place, with its flag at +0xb8.
 struct OptionalPlacedFb8 {
@@ -3531,7 +3531,7 @@ void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional)
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_Create
 
-// @f4 0x140a8dde0
+// @f4 0x140a8dde0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate {
 class ForwardTarget;
 
@@ -3550,7 +3550,7 @@ void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate(Forward
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Deallocate
 
-// @f4 0x140a8ddf0
+// @f4 0x140a8ddf0  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -3561,7 +3561,7 @@ void BSTSmallArrayHeapAllocator_280_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate
 
-// @f4 0x140a8de00
+// @f4 0x140a8de00  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -3572,7 +3572,7 @@ void BSTSmallArrayHeapAllocator_120_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate
 
-// @f4 0x140a8de10
+// @f4 0x140a8de10  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent {
 struct Object
 {
@@ -3588,7 +3588,7 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_Controls
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8de20
+// @f4 0x140a8de20  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent {
 // BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -3605,7 +3605,7 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickCon
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8de30
+// @f4 0x140a8de30  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent {
 // BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -3622,7 +3622,7 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemapp
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent
 
-// @f4 0x140a8de40
+// @f4 0x140a8de40  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent {
 // BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -3639,31 +3639,31 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainer
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent
 
-// @f4 0x140a8de50
+// @f4 0x140a8de50  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_ControlsRemappedEvent()
 {
 }
 
-// @f4 0x140a8de60
+// @f4 0x140a8de60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_QuickContainerStateEvent()
 {
 }
 
-// @f4 0x140a8de70
+// @f4 0x140a8de70  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_ControlsRemappedEvent()
 {
 }
 
-// @f4 0x140a8de80
+// @f4 0x140a8de80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_QuickContainerStateEvent()
 {
 }
 
-// @f4 0x140a8de90
+// @f4 0x140a8de90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems {
 struct BSGFxFunctionBase {
     virtual void Unk_00(int);
@@ -3725,7 +3725,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
 }
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems
 
-// @f4 0x140a8df80
+// @f4 0x140a8df80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_InventoryItemDisplayData {
 extern void BSFixedStringCS_dtor(BSFixedStringCS* itemName);
 
@@ -3767,7 +3767,7 @@ void BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>::Destru
 }
 }   // namespace ns_BSTArray_DestructItems_InventoryItemDisplayData
 
-// @f4 0x140a8dfd0
+// @f4 0x140a8dfd0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_QuickContainerStateData_DestructValue {
 // src: reasoned name. An optional holding a value whose base part (0x90 bytes) is followed by three strings.
 struct OptionalStringRecord {
@@ -3795,7 +3795,7 @@ void BSTOptional_QuickContainerStateData_DestructValue(OptionalStringRecord* opt
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_DestructValue
 
-// @f4 0x140a8e020
+// @f4 0x140a8e020  game/interface/hud/HUDQuickContainerDataModel.h:80
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0xa0];
@@ -3810,7 +3810,7 @@ bool QuickContainerStateData_HasPerkButton(Record* record)
     return BSFixedStringCS_QLength(&record->part) != 0;
 }
 
-// @f4 0x140a8e040
+// @f4 0x140a8e040  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent {
@@ -3836,7 +3836,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDM::Kil
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8e070
+// @f4 0x140a8e070  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent {
@@ -3862,7 +3862,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDM::
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8e0a0
+// @f4 0x140a8e0a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<ControlsRemappedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceControlsRemappedEvent {
@@ -3888,7 +3888,7 @@ void BSTGlobalEvent_EventSourceControlsRemappedEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ControlsRemappedEvent
 
-// @f4 0x140a8e0d0
+// @f4 0x140a8e0d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<QuickContainerStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQuickContainerStateEvent {
@@ -3914,7 +3914,7 @@ void BSTGlobalEvent_EventSourceQuickContainerStateEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_QuickContainerStateEvent
 
-// @f4 0x140a8e100
+// @f4 0x140a8e100  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent {
@@ -3940,7 +3940,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDMBase:
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8e130
+// @f4 0x140a8e130  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent {
@@ -3966,7 +3966,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDMBa
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8e160
+// @f4 0x140a8e160  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<ControlsRemappedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceControlsRemappedEvent {
@@ -3992,7 +3992,7 @@ void BSTGlobalEvent_EventSourceControlsRemappedEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ControlsRemappedEvent
 
-// @f4 0x140a8e190
+// @f4 0x140a8e190  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<QuickContainerStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQuickContainerStateEvent {
@@ -4018,7 +4018,7 @@ void BSTGlobalEvent_EventSourceQuickContainerStateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_QuickContainerStateEvent
 
-// @f4 0x140a8e1c0
+// @f4 0x140a8e1c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
@@ -4034,7 +4034,7 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::MoveItems(ui
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ControlsRemappedEvent
 
-// @f4 0x140a8e1f0
+// @f4 0x140a8e1f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
@@ -4050,7 +4050,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::MoveItems
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_QuickContainerStateEvent
 
-// @f4 0x140a8e220
+// @f4 0x140a8e220  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
@@ -4066,7 +4066,7 @@ void BSTEventSinkControlsRemappedEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ControlsRemappedEvent
 
-// @f4 0x140a8e250
+// @f4 0x140a8e250  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
@@ -4082,7 +4082,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8e280
+// @f4 0x140a8e280  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4224,7 +4224,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify(c
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify
 
-// @f4 0x140a8e580
+// @f4 0x140a8e580  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4366,7 +4366,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notif
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify
 
-// @f4 0x140a8e8a0
+// @f4 0x140a8e8a0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -4419,7 +4419,7 @@ void BSTValueEventSink_ControlsRemappedEvent_OnEventReceived(ValueEventSinkField
 }
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_OnEventReceived
 
-// @f4 0x140a8e9c0
+// @f4 0x140a8e9c0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_ControlsRemappedEvent_ProcessEvent {
 void BSTValueEventSink_ControlsRemappedEvent_OnEventReceived();
 
@@ -4430,7 +4430,7 @@ int BSTValueEventSink_ControlsRemappedEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_ProcessEvent
 
-// @f4 0x140a8e9d0
+// @f4 0x140a8e9d0  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_QuickContainerStateEvent_OnEventReceived();
 
 int BSTValueEventSink_QuickContainerStateEvent_ProcessEvent()
@@ -4439,7 +4439,7 @@ int BSTValueEventSink_QuickContainerStateEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140a8e9e0
+// @f4 0x140a8e9e0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent {
 class SharedObjectForShutdown {
 public:
@@ -4459,7 +4459,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent(void* source, 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent
 
-// @f4 0x140a8ea20
+// @f4 0x140a8ea20  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent {
 // src: PDB 1.10.155
 // Kill-event handler of a BSTGlobalEvent event source: it leaves the kill event
@@ -4489,7 +4489,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent(void* apThi
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent
 
-// @f4 0x140a8ea60
+// @f4 0x140a8ea60  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -4549,7 +4549,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent
 
-// @f4 0x140a8eaa0
+// @f4 0x140a8eaa0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -4609,7 +4609,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent
 
-// @f4 0x140a8eae0
+// @f4 0x140a8eae0  bsdevices/UserEventDefines.h:101
 extern int UserEvents_QActivate_local_static_guard;
 extern unsigned char UserEvents_QActivate_ActivateStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -4627,7 +4627,7 @@ void* UserEvents_QActivate()
     return UserEvents_QActivate_ActivateStr;
 }
 
-// @f4 0x140a8ed60
+// @f4 0x140a8ed60  bsdevices/UserEventDefines.h:125
 namespace ns_UserEvents_QJump {
 extern int UserEvents_QJump_local_static_guard;
 extern unsigned char UserEvents_QJump_JumpStr[];
@@ -4647,7 +4647,7 @@ void* UserEvents_QJump()
 }
 }   // namespace ns_UserEvents_QJump
 
-// @f4 0x140a8edc0
+// @f4 0x140a8edc0  bsdevices/UserEventDefines.h:188
 namespace ns_UserEvents_QReadyWeapon {
 extern int UserEvents_QReadyWeapon_local_static_guard;
 extern unsigned char UserEvents_QReadyWeapon_ReadyWeaponStr[];
@@ -4667,7 +4667,7 @@ void* UserEvents_QReadyWeapon()
 }
 }   // namespace ns_UserEvents_QReadyWeapon
 
-// @f4 0x140a8ee50
+// @f4 0x140a8ee50  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate {
 class BlockStore;
 
@@ -4688,7 +4688,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate(BlockSto
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_Reallocate
 
-// @f4 0x140a8ee80
+// @f4 0x140a8ee80  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_280_Reallocate {
 class BlockStore;
 
@@ -4703,7 +4703,7 @@ void BSTSmallArrayHeapAllocator_280_Reallocate(BlockStore* store, void* auiMinNe
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Reallocate
 
-// @f4 0x140a8eeb0
+// @f4 0x140a8eeb0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ControlsRemappedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4793,7 +4793,7 @@ void BSTEventSource_ControlsRemappedEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_RegisterSink
 
-// @f4 0x140a8f060
+// @f4 0x140a8f060  bscore/bstevent.h:131
 namespace ns_BSTEventSource_QuickContainerStateEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4873,7 +4873,7 @@ void BSTEventSource_QuickContainerStateEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_RegisterSink
 
-// @f4 0x140a8f210
+// @f4 0x140a8f210  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_ControlsRemappedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4888,7 +4888,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ControlsRemappedEvent(void* storag
     array->elements.size -= count;
 }
 
-// @f4 0x140a8f270
+// @f4 0x140a8f270  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4903,7 +4903,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateEvent(void* sto
     array->elements.size -= count;
 }
 
-// @f4 0x140a8f2d0
+// @f4 0x140a8f2d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent {
 void BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4920,7 +4920,7 @@ void BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent(void* storage, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent
 
-// @f4 0x140a8f330
+// @f4 0x140a8f330  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent {
 void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4937,7 +4937,7 @@ void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent(void* storage, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent
 
-// @f4 0x140a8f390
+// @f4 0x140a8f390  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_QuickContainerStateData_SetValue {
 // src: reasoned name. An optional value with its flag at +0xb8.
 struct OptionalAssignedFb8 {
@@ -4961,7 +4961,7 @@ void BSTOptional_QuickContainerStateData_SetValue(OptionalAssignedFb8* optional,
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_SetValue
 
-// @f4 0x140a8f3e0
+// @f4 0x140a8f3e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ControlsRemappedEvent_UnregisterSink {
 struct ListedObject;
 
@@ -5048,7 +5048,7 @@ void BSTEventSource_ControlsRemappedEvent_UnregisterSink(ObjectLists* lists, Lis
 }
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_UnregisterSink
 
-// @f4 0x140a8f580
+// @f4 0x140a8f580  bscore/bstevent.h:166
 namespace ns_BSTEventSource_QuickContainerStateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -5149,7 +5149,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_UnregisterSink
 
-// @f4 0x142a80830
+// @f4 0x142a80830  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainer {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainer();
@@ -5169,7 +5169,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQui
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainer
 
-// @f4 0x142a80860
+// @f4 0x142a80860  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -5178,7 +5178,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a80870
+// @f4 0x142a80870  bsresource/BSResourceEntryDB.h:534
 union init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainer_Row {
     float f[4];
     uint64_t q[2];
@@ -5200,7 +5200,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainer()
     Scaleform_Render_Matrix3x4_float_Identity[2].q[0] = 0;
 }
 
-// @f4 0x142a808c0
+// @f4 0x142a808c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer;
@@ -5211,7 +5211,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickConta
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer
 
-// @f4 0x142a808d0
+// @f4 0x142a808d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer;
@@ -5222,7 +5222,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContai
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer
 
-// @f4 0x142a808e0
+// @f4 0x142a808e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer;
@@ -5233,7 +5233,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer
 
-// @f4 0x142a808f0
+// @f4 0x142a808f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDQuickContainer {
 extern float DEG_1_HUDQuickContainer;
 extern float DEG_15_HUDQuickContainer;
@@ -5245,7 +5245,7 @@ void init_DEG_15_HUDQuickContainer()
 }
 }   // namespace ns_init_DEG_15_HUDQuickContainer
 
-// @f4 0x142a80910
+// @f4 0x142a80910  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDQuickContainer {
 extern float DEG_TO_RAD_HUDQuickContainer;
 extern float DEG_1_HUDQuickContainer;
@@ -5256,7 +5256,7 @@ void init_DEG_1_HUDQuickContainer()
 }
 }   // namespace ns_init_DEG_1_HUDQuickContainer
 
-// @f4 0x142a80930
+// @f4 0x142a80930  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDQuickContainer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5265,7 +5265,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDQuickContainer, 0);
 }
 
-// @f4 0x142a809a0
+// @f4 0x142a809a0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_HUDQuickContainer;
 extern float fBS2HkScaleSC_HUDQuickContainer;
 
@@ -5275,7 +5275,7 @@ void init_bhkConvert_fBS2HkScaleSC_HUDQuickContainer()
     fBS2HkScaleSC_HUDQuickContainer = 1.0f / fHk2BSScaleSC_HUDQuickContainer;
 }
 
-// @f4 0x142a809c0
+// @f4 0x142a809c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDQuickContainer {
 extern float DEG_15_HUDQuickContainer;
 extern float fMaxAngleToConsiderForwardC_HUDQuickContainer;
@@ -5286,7 +5286,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDQuickContainer()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDQuickContainer
 
-// @f4 0x142a809e0
+// @f4 0x142a809e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDQuickContainer {
 extern float DEG_1_HUDQuickContainer;
 extern float fSmallAngleS_HUDQuickContainer;
@@ -5297,7 +5297,7 @@ void init_Movement_Constants_fSmallAngleS_HUDQuickContainer()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDQuickContainer
 
-// @f4 0x142a80a00
+// @f4 0x142a80a00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDQuickContainer {
 extern float DEG_1_HUDQuickContainer;
 extern float fSmallAngleSpeedS_HUDQuickContainer;
@@ -5308,7 +5308,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDQuickContainer()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDQuickContainer
 
-// @f4 0x142a80a20
+// @f4 0x142a80a20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDQuickContainer {
 extern float fBS2HkScaleSC_HUDQuickContainer;
 extern float vBS2HkScaleSC_HUDQuickContainer;
@@ -5324,7 +5324,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDQuickContainer()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDQuickContainer
 
-// @f4 0x142a80a50
+// @f4 0x142a80a50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDQuickContainer {
 extern float fHk2BSScaleSC_HUDQuickContainer;
 extern float vHk2BSScaleSC_HUDQuickContainer;

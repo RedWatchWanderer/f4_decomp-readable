@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141c7fc70
+// @f4 0x141c7fc70  gamebryo/corelibs/niparticle/NiParticleInfo.cpp:24
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 struct Point {
@@ -35,7 +35,7 @@ Value* NiParticleInfo_ctor(Value* result)
     return result;
 }
 
-// @f4 0x141c7fcb0
+// @f4 0x141c7fcb0  gamebryo/corelibs/niparticle/NiParticleInfo.cpp:28
 extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
 struct NiParticleInfo {
@@ -93,7 +93,7 @@ extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream& kStrea
     w->unk08 += r;
 }
 
-// @f4 0x141c7fd90
+// @f4 0x141c7fd90  gamebryo/corelibs/niparticle/NiParticleInfo.cpp:48
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
 class NiBinaryStream {
 public:

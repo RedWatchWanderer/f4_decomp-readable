@@ -8,7 +8,7 @@
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
 
-// @f4 0x1413e5ea0
+// @f4 0x1413e5ea0  game/script/bindings/BGSScrollItemBindings.cpp:182
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -87,7 +87,7 @@ void BindScrollItemToScript(VMHolder* holder) {
     holder->vm->SetFunctionFlag("Scroll", "Cast", true);
 }
 
-// @f4 0x1413e6370
+// @f4 0x1413e6370  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_ScrollItem {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;

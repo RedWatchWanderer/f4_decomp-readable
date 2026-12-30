@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x14256c220
+// @f4 0x14256c220  bsplatform/BSLegalDocument.cpp:36
 namespace ns_BSPlatform_BSLegalDocument_ctor {
 // src: PC_PDB_2019 0x14256c220 (BSPlatform::BSLegalDocument::BSLegalDocument, BSPlatform/BSLegalDocument.cpp)
 // Default legal document: no id (-1), type 5 (unset), empty name/type/URL strings and no body.
@@ -65,7 +65,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor
 
-// @f4 0x14256c2b0
+// @f4 0x14256c2b0  bsplatform/BSLegalDocument.cpp:50
 namespace ns_BSPlatform_BSLegalDocument_ctor_bnet {
 namespace bnet
 {
@@ -141,7 +141,7 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const bnet::LegalDocument& arLegalD
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor_bnet
 
-// @f4 0x14256c360
+// @f4 0x14256c360  bsplatform/BSLegalDocument.cpp:65
 namespace ns_BSPlatform_BSLegalDocument_ctor_2 {
 // src: PC_PDB_2019 0x14256c360
 extern const char str_empty[];
@@ -200,7 +200,7 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const BSLegalDocument& rhs)
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor_2
 
-// @f4 0x14256c470
+// @f4 0x14256c470  bsplatform/BSLegalDocument.cpp:81
 namespace ns_BSPlatform_BSLegalDocument_operator_assign {
 // src: PC_PDB_2019 0x14256c470
 
@@ -266,7 +266,7 @@ BSLegalDocument& BSLegalDocument::operator=(const BSLegalDocument& rhs)
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSLegalDocument_operator_assign
 
-// @f4 0x14256c5a0
+// @f4 0x14256c5a0  bsplatform/BSLegalDocument.cpp:118
 uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 
 {
@@ -329,7 +329,7 @@ uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 
 }
 
-// @f4 0x14256c630
+// @f4 0x14256c630  bsplatform/BSLegalDocument.cpp:126
 namespace ns_BSPlatform_BSLegalDocument_operator_assign_2 {
 struct Object;
 struct Object2;
@@ -436,7 +436,7 @@ void* BSPlatform_BSLegalDocument_operator_assign(Object2* rhs, Object* apArg1)
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_operator_assign_2
 
-// @f4 0x14256c740
+// @f4 0x14256c740  bsplatform/BSLegalDocument.cpp:147
 namespace ns_BSPlatform_BSLegalDocument_SetDocument {
 // src: PC_PDB_2019 0x14256c740
 struct BSStringT {
@@ -527,7 +527,7 @@ void BSPlatform::BSLegalDocument::SetDocument(const bnet::LegalDocument& arLegal
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_SetDocument
 
-// @f4 0x14256c870
+// @f4 0x14256c870  bsplatform/BSLegalDocument.cpp:176
 namespace ns_BSPlatform_BSLegalDocument_Clear {
 // Two reference-counted words, the pair that forms an engine string.  src: reasoned name
 struct String16 {
@@ -563,7 +563,7 @@ void ResetTarget_Reset(ResetTarget* target)
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_Clear
 
-// @f4 0x14256c8f0
+// @f4 0x14256c8f0  bsplatform/BSLegalDocument.cpp:193
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
 extern "C" const char str_ToS[];
@@ -595,7 +595,7 @@ extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, cons
     return result;
 }
 
-// @f4 0x14256ca60
+// @f4 0x14256ca60  VC/Memory:1517
 void operator_delete_array(void* object);
 
 // Moves the object the source holder owns into the target holder: the source is cleared, and the target's old object
@@ -613,7 +613,7 @@ void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(void** ta
     return target;
 }
 
-// @f4 0x14256cbf0
+// @f4 0x14256cbf0  VC/Memory:1540
 void operator_delete_array(void* object);
 
 // Releases the object the holder points to with operator_delete_array and clears the holder.
@@ -625,7 +625,7 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t(void** hold
     }
 }
 
-// @f4 0x14256cc20
+// @f4 0x14256cc20  VC/Memory:1584
 void operator_delete_array(void* object);
 
 // Replaces the object the holder points to: releases the old one with operator_delete_array unless it is the same one.
@@ -637,7 +637,7 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(void*
     }
 }
 
-// @f4 0x142b40dc0
+// @f4 0x142b40dc0  bscore/bscoremath.h:46
 extern float DEG_1_BSLegalDocument;
 extern float DEG_10_BSLegalDocument;
 
@@ -647,7 +647,7 @@ void init_DEG_10_BSLegalDocument()
     DEG_10_BSLegalDocument = DEG_1_BSLegalDocument * 10.0f;
 }
 
-// @f4 0x142b40de0
+// @f4 0x142b40de0  bscore/bscoremath.h:53
 extern float DEG_1_BSLegalDocument;
 extern float DEG_120_BSLegalDocument;
 
@@ -657,7 +657,7 @@ void init_DEG_120_BSLegalDocument()
     DEG_120_BSLegalDocument = DEG_1_BSLegalDocument * 120.0f;
 }
 
-// @f4 0x142b40e00
+// @f4 0x142b40e00  bscore/bscoremath.h:54
 extern float DEG_1_BSLegalDocument;
 extern float DEG_135_BSLegalDocument;
 
@@ -667,7 +667,7 @@ void init_DEG_135_BSLegalDocument()
     DEG_135_BSLegalDocument = DEG_1_BSLegalDocument * 135.0f;
 }
 
-// @f4 0x142b40e20
+// @f4 0x142b40e20  bscore/bscoremath.h:55
 extern float DEG_1_BSLegalDocument;
 extern float DEG_150_BSLegalDocument;
 
@@ -677,7 +677,7 @@ void init_DEG_150_BSLegalDocument()
     DEG_150_BSLegalDocument = DEG_1_BSLegalDocument * 150.0f;
 }
 
-// @f4 0x142b40e40
+// @f4 0x142b40e40  bscore/bscoremath.h:47
 extern float DEG_1_BSLegalDocument;
 extern float DEG_15_BSLegalDocument;
 
@@ -687,7 +687,7 @@ void init_DEG_15_BSLegalDocument()
     DEG_15_BSLegalDocument = DEG_1_BSLegalDocument * 15.0f;
 }
 
-// @f4 0x142b40e60
+// @f4 0x142b40e60  bscore/bscoremath.h:56
 extern float DEG_1_BSLegalDocument;
 extern float DEG_180_BSLegalDocument;
 
@@ -697,7 +697,7 @@ void init_DEG_180_BSLegalDocument()
     DEG_180_BSLegalDocument = DEG_1_BSLegalDocument * 180.0f;
 }
 
-// @f4 0x142b40e80
+// @f4 0x142b40e80  bscore/bscoremath.h:44
 extern "C" float DEG_TO_RAD_BSLegalDocument;
 extern "C" float DEG_1_BSLegalDocument;
 
@@ -707,7 +707,7 @@ void init_DEG_1_BSLegalDocument()
     DEG_1_BSLegalDocument = val;
 }
 
-// @f4 0x142b40ea0
+// @f4 0x142b40ea0  bscore/bscoremath.h:57
 extern float DEG_1_BSLegalDocument;
 extern float DEG_270_BSLegalDocument;
 
@@ -717,7 +717,7 @@ void init_DEG_270_BSLegalDocument()
     DEG_270_BSLegalDocument = DEG_1_BSLegalDocument * 270.0f;
 }
 
-// @f4 0x142b40ec0
+// @f4 0x142b40ec0  bscore/bscoremath.h:48
 extern float DEG_1_BSLegalDocument;
 extern float DEG_30_BSLegalDocument;
 
@@ -727,7 +727,7 @@ void init_DEG_30_BSLegalDocument()
     DEG_30_BSLegalDocument = DEG_1_BSLegalDocument * 30.0f;
 }
 
-// @f4 0x142b40ee0
+// @f4 0x142b40ee0  bscore/bscoremath.h:58
 extern float DEG_1_BSLegalDocument;
 extern float DEG_360_BSLegalDocument;
 
@@ -737,7 +737,7 @@ void init_DEG_360_BSLegalDocument()
     DEG_360_BSLegalDocument = DEG_1_BSLegalDocument * 360.0f;
 }
 
-// @f4 0x142b40f00
+// @f4 0x142b40f00  bscore/bscoremath.h:49
 extern float DEG_1_BSLegalDocument;
 extern float DEG_45_BSLegalDocument;
 
@@ -747,7 +747,7 @@ void init_DEG_45_BSLegalDocument()
     DEG_45_BSLegalDocument = DEG_1_BSLegalDocument * 45.0f;
 }
 
-// @f4 0x142b40f20
+// @f4 0x142b40f20  bscore/bscoremath.h:45
 extern float DEG_1_BSLegalDocument;
 extern float DEG_5_BSLegalDocument;
 
@@ -757,7 +757,7 @@ void init_DEG_5_BSLegalDocument()
     DEG_5_BSLegalDocument = DEG_1_BSLegalDocument * 5.0f;
 }
 
-// @f4 0x142b40f40
+// @f4 0x142b40f40  bscore/bscoremath.h:50
 extern float DEG_1_BSLegalDocument;
 extern float DEG_60_BSLegalDocument;
 
@@ -767,7 +767,7 @@ void init_DEG_60_BSLegalDocument()
     DEG_60_BSLegalDocument = DEG_1_BSLegalDocument * 60.0f;
 }
 
-// @f4 0x142b40f60
+// @f4 0x142b40f60  bscore/bscoremath.h:51
 extern float DEG_1_BSLegalDocument;
 extern float DEG_75_BSLegalDocument;
 
@@ -777,7 +777,7 @@ void init_DEG_75_BSLegalDocument()
     DEG_75_BSLegalDocument = DEG_1_BSLegalDocument * 75.0f;
 }
 
-// @f4 0x142b40f80
+// @f4 0x142b40f80  bscore/bscoremath.h:52
 extern float DEG_1_BSLegalDocument;
 extern float DEG_90_BSLegalDocument;
 

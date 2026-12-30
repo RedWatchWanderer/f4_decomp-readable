@@ -17,7 +17,7 @@
 #include "shared/hkbProjectData.h"
 #include "shared/hkbSpatialQueryInterface.h"
 
-// @f4 0x141a7fb80
+// @f4 0x141a7fb80  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:174
 namespace ns_hkbBehaviorQueryUtils_getReferencedBundles {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141a7fb80; hkbClipGenerator, hkbUtils::NodeBehaviorPair); struct hkbUtils::NodeBehaviorPair per projectanarchy_2013 Source/Behavior/Behavior/Utils/hkbUtils.h:52; hkCachedHashMap ctor/dtor declared as in Havok 2014.1 Common/Base/Container/StringMap/hkCachedHashMap.h:25,28 (the generated layout header had an uncallable member-template ctor and no dtor)
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -483,7 +483,7 @@ int hkbBehaviorQueryUtils::getReferencedBundles(const hkbBehaviorGraph* behavior
 }
 }   // namespace ns_hkbBehaviorQueryUtils_getReferencedBundles
 
-// @f4 0x141a80400
+// @f4 0x141a80400  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:389
 #pragma push_macro("s_alloc")
 namespace ns_hkbBehaviorQueryUtils_getHandIkTransforms {
 #define s_alloc hkContainerHeapAllocator_s_alloc
@@ -806,7 +806,7 @@ int hkbBehaviorQueryUtils::getHandIkTransforms(const hkbCharacter *character,
 }   // namespace ns_hkbBehaviorQueryUtils_getHandIkTransforms
 #pragma pop_macro("s_alloc")
 
-// @f4 0x141a808b0
+// @f4 0x141a808b0  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:461
 namespace ns_hkbBehaviorQueryUtils_getFootIkTransforms {
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -981,7 +981,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
 }
 }   // namespace ns_hkbBehaviorQueryUtils_getFootIkTransforms
 
-// @f4 0x141a80fd0
+// @f4 0x141a80fd0  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:611
 namespace ns_hkbBehaviorQueryUtils_getNodesByName {
 enum hkbNodeType { NODE_TYPE_INVALID };
 class hkbNode {
@@ -1062,7 +1062,7 @@ int hkbBehaviorQueryUtils::getNodesByName(
 }
 }   // namespace ns_hkbBehaviorQueryUtils_getNodesByName
 
-// @f4 0x141a81280
+// @f4 0x141a81280  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkbAssetBundleStringData {
 
 namespace hkTrait
@@ -1095,7 +1095,7 @@ void hkArrayUtil::construct<hkbAssetBundleStringData>(
 }
 }   // namespace ns_hkArrayUtil_construct_hkbAssetBundleStringData
 
-// @f4 0x141a814e0
+// @f4 0x141a814e0  Havok/common/base/container/pointermap/hklocalpointermap.h:28
 namespace ns_hkLocalPointerMap_int_bool_hkContainerHeapAllocator_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -1176,7 +1176,7 @@ public:
 template class hkLocalPointerMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >;
 }   // namespace ns_hkLocalPointerMap_int_bool_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a81650
+// @f4 0x141a81650  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbAssetBundleStringData_expandOne {
 typedef unsigned short hkUint16;
 
@@ -1234,7 +1234,7 @@ struct hkbAssetBundleStringData
 template hkbAssetBundleStringData& hkArrayBase<hkbAssetBundleStringData>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbAssetBundleStringData_expandOne
 
-// @f4 0x141a819a0
+// @f4 0x141a819a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbAssetBundleStringData_setSize {
 
 
@@ -1373,7 +1373,7 @@ struct hkbAssetBundleStringData
 template void hkArrayBase<hkbAssetBundleStringData>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbAssetBundleStringData_setSize
 
-// @f4 0x141a81b90
+// @f4 0x141a81b90  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkbAssetBundleStringData_hkContainerHeapAllocator_expandOne {
 typedef unsigned short hkUint16;
 
@@ -1471,7 +1471,7 @@ struct hkbAssetBundleStringData
 template hkbAssetBundleStringData& hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_hkbAssetBundleStringData_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141a82110
+// @f4 0x141a82110  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbAssetBundleStringData_hkContainerHeapAllocator_setSize {
 
 

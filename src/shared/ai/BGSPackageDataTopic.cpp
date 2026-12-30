@@ -15,7 +15,7 @@
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/BGSPackageDataTopic.h"
 
-// @f4 0x1406b2350
+// @f4 0x1406b2350  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,7 +30,7 @@ PairB220* BGSPackageDataTopic_lambda_3763db3e_ctor(PairB220* self, void* first, 
     return self;
 }
 
-// @f4 0x1406b2370
+// @f4 0x1406b2370  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -54,7 +54,7 @@ bool HolderStub::BGSPackageDataTopic_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1406b23b0
+// @f4 0x1406b23b0  shared/ai/BGSPackageDataTopic.cpp:46
 extern "C" void* BGSPackageDataTopic_RTTI_Type_Descriptor;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
@@ -68,7 +68,7 @@ extern "C" void BGSPackageDataTopic_Copy(void* self, void* obj)
     }
 }
 
-// @f4 0x1406b2400
+// @f4 0x1406b2400  shared/ai/BGSPackageDataTopic.cpp:57
 namespace ns_BGSPackageDataTopic_Compare {
 // src: PC_PDB_2019 (BSFixedString: one pool entry pointer; equal when the entries match, the low two bits aside)
 class BSFixedString
@@ -123,7 +123,7 @@ bool BGSPackageDataTopic::Compare(const IPackageData* apCompare) const
 }
 }   // namespace ns_BGSPackageDataTopic_Compare
 
-// @f4 0x1406b24b0
+// @f4 0x1406b24b0  shared/ai/BGSPackageDataTopic.cpp:73
 namespace ns_BGSPackageDataTopic_Validate {
 // Looks up the topic's package data.  src: traced callee
 extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(void* pField);
@@ -158,7 +158,7 @@ true_:
 }
 }   // namespace ns_BGSPackageDataTopic_Validate
 
-// @f4 0x1406b24f0
+// @f4 0x1406b24f0  shared/ai/BGSPackageDataTopic.cpp:161
 namespace ns_BGSPackageDataTopic_GetTopicInfo {
 struct BGSPackageDataTopic;
 
@@ -177,7 +177,7 @@ void BGSPackageDataTopic::GetTopicInfo()
 }
 }   // namespace ns_BGSPackageDataTopic_GetTopicInfo
 
-// @f4 0x1406b2500
+// @f4 0x1406b2500  shared/ai/BGSPackageDataTopic.cpp:145
 namespace ns_BGSPackageDataTopic_InitItem {
 struct BGSPackageDataTopic;
 
@@ -195,7 +195,7 @@ void BGSPackageDataTopic_InitItem(BGSPackageDataTopic* apArg1)
 }
 }   // namespace ns_BGSPackageDataTopic_InitItem
 
-// @f4 0x1406b2510
+// @f4 0x1406b2510  shared/ai/BGSPackageDataTopic.cpp:118
 uint64_t BGSNamedPackageData_IPackageData_Load();
 uint64_t TESFile_GetTESChunk(uint64_t);
 uint64_t BGSTopicSubtypeUnion_Load(uint64_t, uint64_t);
@@ -224,7 +224,7 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
     return callResult2;
 }
 
-// @f4 0x1406b25a0
+// @f4 0x1406b25a0  shared/ai/BGSPackageDataTopic.cpp:151
 namespace ns_BGSPackageDataTopic_GetDescription {
 struct BGSPackageDataTopic;
 
@@ -242,7 +242,7 @@ void BGSPackageDataTopic_GetDescription(BGSPackageDataTopic* apArg1)
 }
 }   // namespace ns_BGSPackageDataTopic_GetDescription
 
-// @f4 0x1406b25b0
+// @f4 0x1406b25b0  shared/ai/BGSPackageDataTopic.cpp:35
 namespace ns_BGSPackageDataTopic_InitSDM {
 
 class BSFixedString // src: RTTI
@@ -340,7 +340,7 @@ void RegisterPackageDataTopicFactory() // src: RTTI
 }
 }   // namespace ns_BGSPackageDataTopic_InitSDM
 
-// @f4 0x1406b27c0
+// @f4 0x1406b27c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataTopic_lambda_56e1480b_operator_call {
 struct ItemQueueOwner {
     uint8_t unk000[0x200];
@@ -367,7 +367,7 @@ bool QueueItemVisitor::Visit(void* const* aHandle)
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_56e1480b_operator_call
 
-// @f4 0x1406b2840
+// @f4 0x1406b2840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataTopic_lambda_3697b6e7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -381,7 +381,7 @@ bool BGSPackageDataTopic_lambda_3697b6e7_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_3697b6e7_operator_call
 
-// @f4 0x1406b28d0
+// @f4 0x1406b28d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataTopic_lambda_36f35599_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -409,7 +409,7 @@ bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_36f35599_operator_call
 
-// @f4 0x1406b2920
+// @f4 0x1406b2920  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -427,7 +427,7 @@ bool BGSPackageDataTopic_lambda_36f35599_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x1406b29a0
+// @f4 0x1406b29a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -440,7 +440,7 @@ bool BGSPackageDataTopic_lambda_3193af7c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSPackageDataTopic_lambda_3193af7c_operator_call
 
-// @f4 0x1406b29c0
+// @f4 0x1406b29c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -452,7 +452,7 @@ bool BGSPackageDataTopic_lambda_3193af7c_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1406b29f0
+// @f4 0x1406b29f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTopic;
@@ -477,7 +477,7 @@ const void** AutoRegisterCreator_BGSPackageDataTopic(const void** creator, const
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic
 
-// @f4 0x1406b2a40
+// @f4 0x1406b2a40  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTopic;
 
@@ -699,7 +699,7 @@ void* BGSPackageDataTopic_scalar_deleting_dtor(BGSPackageDataTopic* self, uint32
 }
 }   // namespace ns_BGSPackageDataTopic_scalar_deleting_dtor
 
-// @f4 0x1406b2cd0
+// @f4 0x1406b2cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -757,7 +757,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IPackageData* BSTDerivedCreator<BGSPackageDataTopic, IPackageData>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Create
 
-// @f4 0x1406b2d60
+// @f4 0x1406b2d60  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -771,7 +771,7 @@ void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageD
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406b2d80
+// @f4 0x1406b2d80  shared/ai/BGSPackageDataTopic.h:78
 namespace ns_BGSPackageDataTopic_QType {
 class BSFixedString;
 extern const BSFixedString BGSPackageDataTopic_Type;
@@ -788,7 +788,7 @@ const BSFixedString& BGSPackageDataTopic::GetTypeName() const
 }
 }   // namespace ns_BGSPackageDataTopic_QType
 
-// @f4 0x1406b2d90
+// @f4 0x1406b2d90  shared/ai/BGSPackageDataTopic.h:79
 extern void* BGSPackageDataTopic_Type;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03030.
@@ -797,7 +797,7 @@ void* BGSPackageDataTopic_QTypeS()
     return &BGSPackageDataTopic_Type;
 }
 
-// @f4 0x142a56dc0
+// @f4 0x142a56dc0  shared/ai/BGSPackageDataTopic.cpp:28
 namespace ns_init_BGSPackageDataTopic_Type {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -812,7 +812,7 @@ void init_BGSPackageDataTopic_Type() {
 }
 }   // namespace ns_init_BGSPackageDataTopic_Type
 
-// @f4 0x142a56de0
+// @f4 0x142a56de0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPackageDataTopic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

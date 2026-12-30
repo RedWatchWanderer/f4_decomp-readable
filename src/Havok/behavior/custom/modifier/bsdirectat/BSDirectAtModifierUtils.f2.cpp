@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1420078c0
+// @f4 0x1420078c0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:36
 float GetClampedSourceWSCounterActAngle(float aDiff, float aMax)
 {
     if (aMax > 0.0f)
@@ -20,7 +20,7 @@ float GetClampedSourceWSCounterActAngle(float aDiff, float aMax)
     return aDiff;
 }
 
-// @f4 0x1420078f0
+// @f4 0x1420078f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 float hkMath_clamp_float_int_float(float x, int mi, float ma)
 {
     float minFloat = (float)mi;
@@ -31,7 +31,7 @@ float hkMath_clamp_float_int_float(float x, int mi, float ma)
     return x;
 }
 
-// @f4 0x142007910
+// @f4 0x142007910  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 float hkMath_clamp_float_float_int(float x, float mi, int ma)
 {
     if (x < mi)
@@ -42,7 +42,7 @@ float hkMath_clamp_float_float_int(float x, float mi, int ma)
     return x;
 }
 
-// @f4 0x142007e20
+// @f4 0x142007e20  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:152
 class BSDirectAtModifier {
 public:
     char modifierState[0xc4];

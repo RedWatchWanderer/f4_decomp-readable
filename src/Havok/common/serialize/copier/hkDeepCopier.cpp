@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x1418e1750
+// @f4 0x1418e1750  Havok/common/serialize/copier/hkDeepCopier.cpp:200
 // hkMemoryRouter::getEasyAllocSize (not bound in the symbol map)
 hk_size_t hkMemoryRouter_getEasyAllocSize(hkMemoryAllocator& b, const void* ptr);
 
@@ -49,7 +49,7 @@ hkResult hkDeepCopier::freeDeepCopy(void* data)
 	return HK_SUCCESS;
 }
 
-// @f4 0x1418e18f0
+// @f4 0x1418e18f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418e18f0)
 
@@ -80,7 +80,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_Copy_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418e1960
+// @f4 0x1418e1960  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -91,7 +91,7 @@ void hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkDeepCopier(void* apAr
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x1418e19a0
+// @f4 0x1418e19a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_Copy_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418e19a0
 
@@ -119,7 +119,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_Copy_clearAndDeallocate
 
-// @f4 0x1418e19f0
+// @f4 0x1418e19f0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_Copy_pushBack {
 struct Object;
 struct Copy;
@@ -165,7 +165,7 @@ void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
 }
 }   // namespace ns_hkArrayBase_Copy_pushBack
 
-// @f4 0x1418e1a70
+// @f4 0x1418e1a70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418e1a70)
 
@@ -196,7 +196,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_Copy_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418e1b30
+// @f4 0x1418e1b30  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_pushBack {
 struct Object;
 struct Copy;

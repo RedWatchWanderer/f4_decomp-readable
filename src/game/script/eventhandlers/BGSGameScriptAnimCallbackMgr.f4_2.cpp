@@ -12,7 +12,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1412c9fa0
+// @f4 0x1412c9fa0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:496
 namespace ns_GameScript_Internal_AnimationCallbacks_dtor {
 class TESForm;
 class BSAnimationGraphManager;
@@ -173,7 +173,7 @@ AnimationCallbacks::~AnimationCallbacks()
 } }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_dtor
 
-// @f4 0x1412caf30
+// @f4 0x1412caf30  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:700
 namespace ns_GameScript_AnimCallbackMgr_AddLatent_BGSGameScriptAnimCallbackMgr {
 // The allocation context of this thread.
 extern __declspec(thread) uint32_t etMemContextS;

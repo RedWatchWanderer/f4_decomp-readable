@@ -9,7 +9,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141fb13c0
+// @f4 0x141fb13c0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:16
 namespace ns_hclTransformSetUsageTracker_trackClothDataTransformSetUsage {
 // The container heap allocator's static instance is not in the symbol map, so the arrays reach it through its placeholder.
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
@@ -148,7 +148,7 @@ void hclTransformSetUsageTracker::trackClothDataTransformSetUsage(hclClothData* 
 }
 }   // namespace ns_hclTransformSetUsageTracker_trackClothDataTransformSetUsage
 
-// @f4 0x141fb1c20
+// @f4 0x141fb1c20  Havok/common/base/container/array/hkArrayUtil.inl:66
 struct Half_hclTransformSetUsage_TransformTracker_dtor
 {
     ~Half_hclTransformSetUsage_TransformTracker_dtor();
@@ -228,7 +228,7 @@ void hclTransformSetUsageTracker::hclTransformSetUsageTracker_dtor()
 }
 }   // namespace ns_hclTransformSetUsageTracker_dtor
 
-// @f4 0x141fb2010
+// @f4 0x141fb2010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclTransformSetUsageTracker {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -326,7 +326,7 @@ public:
 template void hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclTransformSetUsageTracker
 
-// @f4 0x141fb2270
+// @f4 0x141fb2270  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclTransformSetUsageTracker_ComponentTransformTrackers_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -424,7 +424,7 @@ public:
 template void hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::clear();
 }   // namespace ns_hkArrayBase_hclTransformSetUsageTracker_ComponentTransformTrackers_clear
 
-// @f4 0x141fb2300
+// @f4 0x141fb2300  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker {
 // src: PC_PDB_2019 0x141fb2300
 class hkContainerHeapAllocator

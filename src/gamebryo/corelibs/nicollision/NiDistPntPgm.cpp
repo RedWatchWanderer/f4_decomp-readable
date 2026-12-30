@@ -9,7 +9,7 @@
 #include "types/NiParallelogram.h"
 #include "types/NiSqrDistance.h"
 
-// @f4 0x141c077c0
+// @f4 0x141c077c0  gamebryo/corelibs/nicollision/NiDistPntPgm.cpp:24
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

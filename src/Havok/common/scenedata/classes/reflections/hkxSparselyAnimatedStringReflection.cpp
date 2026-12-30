@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141ab9150
+// @f4 0x141ab9150  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:71
 namespace ns_finishLoadedObjecthkxSparselyAnimatedString {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkxSparselyAnimatedString(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxSparselyAnimatedString
 
-// @f4 0x141ab9170
+// @f4 0x141ab9170  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedString {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkxSparselyAnimatedString(hkxSparselyAnimatedString* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedString
 
-// @f4 0x141ab9180
+// @f4 0x141ab9180  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:81
 extern unsigned char hkxSparselyAnimatedString_vftable[];
 
 void* getVtablehkxSparselyAnimatedString()
@@ -49,7 +49,7 @@ void* getVtablehkxSparselyAnimatedString()
     return hkxSparselyAnimatedString_vftable;
 }
 
-// @f4 0x141ab9190
+// @f4 0x141ab9190  Havok/common/scenedata/attributes/hkxSparselyAnimatedString.h:26
 namespace ns_hkxSparselyAnimatedString_ctor {
 struct hkxSparselyAnimatedString;
 
@@ -67,7 +67,7 @@ hkxSparselyAnimatedString* hkxSparselyAnimatedString_ctor(hkxSparselyAnimatedStr
 }
 }   // namespace ns_hkxSparselyAnimatedString_ctor
 
-// @f4 0x141ab9280
+// @f4 0x141ab9280  Havok/common/scenedata/attributes/hkxSparselyAnimatedString.h:22
 namespace ns_hkxSparselyAnimatedString_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -113,7 +113,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkxSparselyAnimatedString_scalar_deleting_dtor
 
-// @f4 0x142aeaa20
+// @f4 0x142aeaa20  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:61
 extern unsigned char hkxSparselyAnimatedStringClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxSparselyAnimatedStringClass[];
@@ -125,7 +125,7 @@ void init_hkxSparselyAnimatedStringClass()
     hkClass_ctor(hkxSparselyAnimatedStringClass, "hkxSparselyAnimatedString", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkxSparselyAnimatedStringClass_Members, 2, 0, 0, 0, 2);
 }
 
-// @f4 0x142aeaa90
+// @f4 0x142aeaa90  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:103
 namespace ns_init_hkxSparselyAnimatedStringTypeInfo {
 extern const char* hkxSparselyAnimatedStringTypeInfo;
 extern const char* hkxSparselyAnimatedStringTypeInfo_m_scopedName;

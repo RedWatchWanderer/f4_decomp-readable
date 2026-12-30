@@ -99,7 +99,7 @@
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140e99540
+// @f4 0x140e99540  game/ai/PlayerCharacter.cpp:4944
 namespace ns_PlayerCharacter_Sleep {
 struct Object3
 {
@@ -172,7 +172,7 @@ void PlayerCharacter_Sleep(PlayerCharacter* __restrict apThis, int aiHours)
 }
 }   // namespace ns_PlayerCharacter_Sleep
 
-// @f4 0x140e996f0
+// @f4 0x140e996f0  game/ai/PlayerCharacter.cpp:4997
 namespace ns_PlayerCharacter_WakeUp {
 
 
@@ -292,7 +292,7 @@ void PlayerCharacter::WakeUp()
 }
 }   // namespace ns_PlayerCharacter_WakeUp
 
-// @f4 0x140e99ac0
+// @f4 0x140e99ac0  game/ai/PlayerCharacter.cpp:14641
 namespace ns_PlayerCharacter_ShowShield {
 class MemoryManager {
 public:
@@ -456,7 +456,7 @@ void PlayerCharacter::ShowShield()
 }
 }   // namespace ns_PlayerCharacter_ShowShield
 
-// @f4 0x140e99ed0
+// @f4 0x140e99ed0  game/ai/PlayerCharacter.cpp:11345
 namespace ns_PlayerCharacter_InitiateVampireFeedPackage {
 class Actor;
 class TESPackage;
@@ -960,7 +960,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR*
 }
 }   // namespace ns_PlayerCharacter_InitiateVampireFeedPackage
 
-// @f4 0x140e9a510
+// @f4 0x140e9a510  game/ai/PlayerCharacter.cpp:10934
 namespace ns_PlayerCharacter_CheckForClosestConversation {
 
 
@@ -1067,7 +1067,7 @@ void PlayerCharacter::CheckForClosestConversation(Actor* apSpeaker, Actor* apTar
 }
 }   // namespace ns_PlayerCharacter_CheckForClosestConversation
 
-// @f4 0x140e9e7a0
+// @f4 0x140e9e7a0  game/ai/PlayerCharacter.cpp:3886
 namespace ns_PlayerCharacter_UpdateFreeCamera {
 
 extern "C" __declspec(thread) unsigned int etMemContextS;
@@ -1175,7 +1175,7 @@ void PlayerCharacter::UpdateFreeCamera(float afDelta, bool abFreezeTime)
 }
 }   // namespace ns_PlayerCharacter_UpdateFreeCamera
 
-// @f4 0x140e9f220
+// @f4 0x140e9f220  game/ai/PlayerCharacter.cpp:8149
 namespace ns_PlayerCharacter_AddPlayerAddItemEvent {
 
 enum AQUIRE_TYPE : int;
@@ -1324,7 +1324,7 @@ void PlayerCharacter::AddPlayerAddItemEvent(TESObject* pObject, TESForm* apOwner
 }
 }   // namespace ns_PlayerCharacter_AddPlayerAddItemEvent
 
-// @f4 0x140e9f440
+// @f4 0x140e9f440  game/ai/PlayerCharacter.cpp:5190
 namespace ns_PlayerCharacter_ResetHavokPhysics {
 class hknpBSWorld;
 class bhkWorld {
@@ -1465,7 +1465,7 @@ void PlayerCharacter::ResetHavokPhysics()
 }
 }   // namespace ns_PlayerCharacter_ResetHavokPhysics
 
-// @f4 0x140ea4040
+// @f4 0x140ea4040  game/ai/PlayerCharacter.cpp:7165
 namespace ns_PlayerCharacter_AddQuestStageItem {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -1595,7 +1595,7 @@ bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
 }
 }   // namespace ns_PlayerCharacter_AddQuestStageItem
 
-// @f4 0x140ea4b10
+// @f4 0x140ea4b10  game/ai/PlayerCharacter.cpp:7454
 namespace ns_PlayerCharacter_CheckForQuestTargetUpdate {
 // src: PC_PDB_2019 0x140ea4b10 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -2121,7 +2121,7 @@ void PlayerCharacter::CheckForQuestTargetUpdate(TESObjectREFR* apMovingRef)
 }
 }   // namespace ns_PlayerCharacter_CheckForQuestTargetUpdate
 
-// @f4 0x140ea53f0
+// @f4 0x140ea53f0  game/ai/PlayerCharacter.cpp:7494
 namespace ns_PlayerCharacter_RemoveQuestTargets {
 // src: PC_PDB_2019 0x140ea53f0
 
@@ -2186,7 +2186,7 @@ void Host::Remove(uint64_t apQuest) {
 }
 }   // namespace ns_PlayerCharacter_RemoveQuestTargets
 
-// @f4 0x140ea54f0
+// @f4 0x140ea54f0  game/ai/PlayerCharacter.cpp:7657
 namespace ns_PlayerCharacter_GetTotalDistanceToTarget {
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION { DLD_NONE = 0 }; }
 class BSPathingLocation;
@@ -2223,7 +2223,7 @@ float PlayerCharacter::GetTotalDistanceToTarget(TESObjectREFR* apTargetRef)
 }
 }   // namespace ns_PlayerCharacter_GetTotalDistanceToTarget
 
-// @f4 0x140ea72f0
+// @f4 0x140ea72f0  game/ai/PlayerCharacter.cpp:7602
 namespace ns_PlayerCharacter_SetLastUsedPowerArmor {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -2407,7 +2407,7 @@ void PlayerCharacter::SetLastUsedPowerArmor(const BSPointerHandle<TESObjectREFR>
 }
 }   // namespace ns_PlayerCharacter_SetLastUsedPowerArmor
 
-// @f4 0x140eab920
+// @f4 0x140eab920  game/ai/PlayerCharacter.cpp:9026
 namespace ns_PlayerCharacter_InitLoadGame {
 class ActorValueInfo;
 class Actor;
@@ -2514,7 +2514,7 @@ void PlayerCharacter::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_PlayerCharacter_InitLoadGame
 
-// @f4 0x140eabaa0
+// @f4 0x140eabaa0  game/ai/PlayerCharacter.cpp:9046
 namespace ns_PlayerCharacter_FinishLoadGame {
 class AIProcess;
 class Actor;
@@ -2919,7 +2919,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_PlayerCharacter_FinishLoadGame
 
-// @f4 0x140eacd10
+// @f4 0x140eacd10  game/ai/PlayerCharacter.cpp:17261
 namespace ns_PlayerCharacter_SaveSharedPlayerData {
 // src: PC_PDB_2019 0x140eacd10 (PlayerCharacter::SaveSharedPlayerData, Game/AI/PlayerCharacter.cpp)
 // Streams the player's NPC data and writes it to SharedPlayer.dat.
@@ -3037,7 +3037,7 @@ void PlayerCharacter::SaveSharedPlayerData() const
 }
 }   // namespace ns_PlayerCharacter_SaveSharedPlayerData
 
-// @f4 0x140eacde0
+// @f4 0x140eacde0  game/ai/PlayerCharacter.cpp:17279
 namespace ns_PlayerCharacter_LoadSharedPlayerDataOnActor {
 class NiBinaryStream {
 public:
@@ -3181,7 +3181,7 @@ void PlayerCharacter::LoadSharedPlayerDataOnActor(Actor& arActor)
 }
 }   // namespace ns_PlayerCharacter_LoadSharedPlayerDataOnActor
 
-// @f4 0x140ead060
+// @f4 0x140ead060  game/ai/PlayerCharacter.cpp:4505
 namespace ns_PlayerCharacter_DoLoopingActivate {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -3355,7 +3355,7 @@ void PlayerCharacter::DoLoopingActivate()
 }
 }   // namespace ns_PlayerCharacter_DoLoopingActivate
 
-// @f4 0x140ead140
+// @f4 0x140ead140  game/ai/PlayerCharacter.cpp:4564
 namespace ns_PlayerCharacter_ActivateReference {
 // src: PC_PDB_2019 0x140ead140
 
@@ -3830,7 +3830,7 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
 }
 }   // namespace ns_PlayerCharacter_ActivateReference
 
-// @f4 0x140ead610
+// @f4 0x140ead610  game/ai/PlayerCharacter.cpp:16495
 namespace ns_PlayerCharacter_TryUnlockObject {
 class TESBoundObject : public TESForm {};
 class ActorValueInfo;
@@ -4089,7 +4089,7 @@ bool PlayerCharacter::TryUnlockObject(TESObjectREFR *apLockedRef,
 }
 }   // namespace ns_PlayerCharacter_TryUnlockObject
 
-// @f4 0x140eb0c20
+// @f4 0x140eb0c20  game/ai/PlayerCharacter.cpp:10409
 #pragma push_macro("VSLOT")
 namespace ns_PlayerCharacter_HavokActivateDroppedReference {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -4327,7 +4327,7 @@ void PlayerCharacter::HavokActivateDroppedReference()
 }   // namespace ns_PlayerCharacter_HavokActivateDroppedReference
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140eb18d0
+// @f4 0x140eb18d0  game/ai/PlayerCharacter.cpp:10474
 namespace ns_PlayerCharacter_IsPlayerFollower {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -4437,7 +4437,7 @@ bool PlayerCharacter::IsPlayerFollower(Actor* apActor)
 }
 }   // namespace ns_PlayerCharacter_IsPlayerFollower
 
-// @f4 0x140eb1a20
+// @f4 0x140eb1a20  game/ai/PlayerCharacter.cpp:10561
 namespace ns_PlayerCharacter_HaveFollowersRecheckPackages {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -4677,7 +4677,7 @@ void PlayerCharacter::HaveFollowersRecheckPackages() {
 }
 }   // namespace ns_PlayerCharacter_HaveFollowersRecheckPackages
 
-// @f4 0x140eb2070
+// @f4 0x140eb2070  game/ai/PlayerCharacter.cpp:11047
 namespace ns_PlayerCharacter_AttemptYield {
 // src: PC_PDB_2019 0x140eb2070 (function name, parameter and locals; class layouts)
 
@@ -5265,7 +5265,7 @@ unsigned int PlayerCharacter::AttemptYield(bool abArrestYield)
 }
 }   // namespace ns_PlayerCharacter_AttemptYield
 
-// @f4 0x140eb3540
+// @f4 0x140eb3540  game/ai/PlayerCharacter.cpp:10733
 namespace ns_PlayerCharacter_RemovePlayerAction {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -5355,7 +5355,7 @@ void PlayerCharacter::RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* 
 }
 }   // namespace ns_PlayerCharacter_RemovePlayerAction
 
-// @f4 0x140eb37b0
+// @f4 0x140eb37b0  game/ai/PlayerCharacter.cpp:12024
 namespace ns_PlayerCharacter_ClearAutoAim {
 template <class T>
 struct BSTValueOptional {
@@ -5420,7 +5420,7 @@ void PlayerCharacter::ClearAutoAim()
 }
 }   // namespace ns_PlayerCharacter_ClearAutoAim
 
-// @f4 0x140eb4250
+// @f4 0x140eb4250  game/ai/PlayerCharacter.cpp:12945
 namespace ns_PlayerCharacter_GetCrimeGoldValue {
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -5548,7 +5548,7 @@ unsigned int PlayerCharacter::GetCrimeGoldValue(const TESFaction* apFaction) con
 }
 }   // namespace ns_PlayerCharacter_GetCrimeGoldValue
 
-// @f4 0x140eb44f0
+// @f4 0x140eb44f0  game/ai/PlayerCharacter.cpp:12894
 namespace ns_PlayerCharacter_GetTotalAccumulatedCrimeGold {
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -5661,7 +5661,7 @@ unsigned int PlayerCharacter::GetTotalAccumulatedCrimeGold(const TESFaction* apF
 }
 }   // namespace ns_PlayerCharacter_GetTotalAccumulatedCrimeGold
 
-// @f4 0x140eb4bd0
+// @f4 0x140eb4bd0  game/ai/PlayerCharacter.cpp:12768
 namespace ns_PlayerCharacter_ClearAllCrimeGold {
 // PlayerCharacter::ClearAllCrimeGold (0x140eb4bd0): wipes the player's current bounty with a faction and reports it.
 
@@ -6008,7 +6008,7 @@ void PlayerCharacter::ClearAllCrimeGold(TESFaction* apFaction)
 }
 }   // namespace ns_PlayerCharacter_ClearAllCrimeGold
 
-// @f4 0x140eb5240
+// @f4 0x140eb5240  game/ai/PlayerCharacter.cpp:13143
 namespace ns_PlayerCharacter_GoToInteriorPrison {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -6515,7 +6515,7 @@ void PlayerCharacter::GoToInteriorPrison() {
 }
 }   // namespace ns_PlayerCharacter_GoToInteriorPrison
 
-// @f4 0x140eb6050
+// @f4 0x140eb6050  game/ai/PlayerCharacter.cpp:4264
 namespace ns_PlayerCharacter_SayCommand {
 // src: PC_PDB_2019 0x140eb6050 (function name)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -7027,7 +7027,7 @@ void PlayerCharacter::SayCommand()
 }
 }   // namespace ns_PlayerCharacter_SayCommand
 
-// @f4 0x140eb63a0
+// @f4 0x140eb63a0  game/ai/PlayerCharacter.cpp:4341
 namespace ns_PlayerCharacter_EvaluateAndSetCommandTypeForTarget {
 // src: PC_PDB_2019 0x140eb63a0 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -7311,7 +7311,7 @@ void PlayerCharacter::EvaluateAndSetCommandTypeForTarget(TESObjectREFR* apTarget
 }
 }   // namespace ns_PlayerCharacter_EvaluateAndSetCommandTypeForTarget
 
-// @f4 0x140eb76e0
+// @f4 0x140eb76e0  game/ai/PlayerCharacter.cpp:14142
 namespace ns_PlayerCharacter_RefreshMapMarkerArray {
 class TESWorldSpace;
 class TESObjectREFR {
@@ -7390,7 +7390,7 @@ void PlayerCharacter::RefreshMapMarkerArray()
 }
 }   // namespace ns_PlayerCharacter_RefreshMapMarkerArray
 
-// @f4 0x140eb7a80
+// @f4 0x140eb7a80  game/ai/PlayerCharacter.cpp:14451
 namespace ns_PlayerCharacter_SetAssumedIdentity {
 // src: PC_PDB_2019 0x140eb7a80
 
@@ -7497,7 +7497,7 @@ void PlayerCharacter::SetAssumedIdentity(Actor* apAssumedIdentity)
 }
 }   // namespace ns_PlayerCharacter_SetAssumedIdentity
 
-// @f4 0x140eb7c50
+// @f4 0x140eb7c50  game/ai/PlayerCharacter.cpp:14498
 namespace ns_PlayerCharacter_IsInFaction {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -8357,7 +8357,7 @@ bool PlayerCharacter::IsInFaction(const TESFaction* apFaction) const
 }
 }   // namespace ns_PlayerCharacter_IsInFaction
 
-// @f4 0x140eb8c50
+// @f4 0x140eb8c50  game/ai/PlayerCharacter.cpp:15693
 namespace ns_PlayerCharacter_SetLastDialogueInput {
 class Actor;
 class MovementControllerNPC;
@@ -8562,7 +8562,7 @@ void PlayerCharacter::SetLastDialogueInput(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeI
 }
 }   // namespace ns_PlayerCharacter_SetLastDialogueInput
 
-// @f4 0x140eb9ff0
+// @f4 0x140eb9ff0  game/ai/PlayerCharacter.cpp:16377
 #pragma push_macro("SLOT")
 #pragma push_macro("SLOTS_16")
 #pragma push_macro("SLOTS_2")
@@ -8732,7 +8732,7 @@ void PlayerCharacter::StartCommandHealTarget(Actor& arActor)
 #pragma pop_macro("SLOTS_64")
 #pragma pop_macro("SLOTS_8")
 
-// @f4 0x140ebaa70
+// @f4 0x140ebaa70  game/ai/PlayerCharacter.cpp:16662
 namespace ns_PlayerCharacter_GetCanTravelToDestByFlyingMount {
 
 class TESWorldSpace;
@@ -8875,7 +8875,7 @@ bool PlayerCharacter::GetCanTravelToDestByFlyingMount(ObjectRefHandle ahDest) co
 }
 }   // namespace ns_PlayerCharacter_GetCanTravelToDestByFlyingMount
 
-// @f4 0x140ebabb0
+// @f4 0x140ebabb0  game/ai/PlayerCharacter.cpp:16690
 namespace ns_PlayerCharacter_AddPlayerLight {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -9215,7 +9215,7 @@ void PlayerCharacter::AddPlayerLight(const NiPointer<NiLight>& aspLight, bool ab
 }
 }   // namespace ns_PlayerCharacter_AddPlayerLight
 
-// @f4 0x140ebada0
+// @f4 0x140ebada0  game/ai/PlayerCharacter.cpp:4043
 namespace ns_PlayerCharacter_UpdateLastKnownGoodNavmeshPosition {
 
 
@@ -9303,7 +9303,7 @@ void PlayerCharacter::UpdateLastKnownGoodNavmeshPosition()
 }
 }   // namespace ns_PlayerCharacter_UpdateLastKnownGoodNavmeshPosition
 
-// @f4 0x140ebc170
+// @f4 0x140ebc170  game/ai/PlayerCharacter.cpp:12538
 namespace ns_PlayerCharacter_ProcessEvent_TESHitEvent {
 class ActorValueInfo;
 class TESObjectREFR : public TESForm {
@@ -9427,7 +9427,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, B
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_TESHitEvent
 
-// @f4 0x140ebc3f0
+// @f4 0x140ebc3f0  game/ai/PlayerCharacter.cpp:12691
 #pragma push_macro("REFR_SLOT")
 #pragma push_macro("REFR_SLOTS")
 namespace ns_PlayerCharacter_ProcessEvent_UserEventEnabledEvent {
@@ -9577,7 +9577,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const UserEventEnabledEvent& 
 #pragma pop_macro("REFR_SLOT")
 #pragma pop_macro("REFR_SLOTS")
 
-// @f4 0x140ebd5d0
+// @f4 0x140ebd5d0  game/ai/PlayerCharacter.cpp:12178
 #pragma push_macro("RESERVED_128")
 #pragma push_macro("RESERVED_16")
 #pragma push_macro("RESERVED_2")
@@ -10103,7 +10103,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float afDelta) {
 #pragma pop_macro("RESERVED_8")
 #pragma pop_macro("RESERVED_SLOT")
 
-// @f4 0x140ebf810
+// @f4 0x140ebf810  game/ai/PlayerCharacter.cpp:5518
 #pragma push_macro("CH")
 namespace ns_PlayerCharacter_CreateAnimationChannels {
 class PlayerCharacter;
@@ -10220,7 +10220,7 @@ bool PlayerCharacter_CreateAnimationChannels(PlayerCharacter* self, void *arChan
 }   // namespace ns_PlayerCharacter_CreateAnimationChannels
 #pragma pop_macro("CH")
 
-// @f4 0x140ec01a0
+// @f4 0x140ec01a0  game/ai/PlayerCharacter.cpp:5785
 namespace ns_PlayerCharacter_SetAnimationGraphManagerImpl {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -10374,7 +10374,7 @@ bool PlayerCharacter::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnima
 }
 }   // namespace ns_PlayerCharacter_SetAnimationGraphManagerImpl
 
-// @f4 0x140ec0c60
+// @f4 0x140ec0c60  game/ai/PlayerCharacter.cpp:10595
 namespace ns_PlayerCharacter_UpdatePlayerActions {
 class TESObjectREFR;
 class Actor;
@@ -10751,7 +10751,7 @@ static_assert(sizeof(DialogueItem)==64 && offsetof(DialogueItem,pInfo)==24,"dial
 static_assert(sizeof(BGSScene)==232 && offsetof(BGSScene,pTemplateScene)==176 && offsetof(BGSScene,uiFlags)==184,"scene layout");
 }   // namespace ns_PlayerCharacter_UpdatePlayerActions
 
-// @f4 0x140ec2230
+// @f4 0x140ec2230  game/ai/PlayerCharacter.cpp:6388
 namespace ns_PlayerCharacter_OnInventoryItemRemoved {
 extern __declspec(thread) unsigned int PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 
@@ -10890,7 +10890,7 @@ void PlayerCharacter::OnInventoryItemRemoved(TESObjectREFR::RemoveItemData& arDa
 }
 }   // namespace ns_PlayerCharacter_OnInventoryItemRemoved
 
-// @f4 0x140ec3d70
+// @f4 0x140ec3d70  game/ai/PlayerCharacter.cpp:16941
 namespace ns_PerkUtilities_UpdateHighlightedObjects {
 // PerkUtilities::UpdateHighlightedObjects (0x140ec3d70). src: PC_PDB_2019 (name, locals highlightObjectArena,
 // previousHighlightedObjectMap, spvatsTarget; the callee names and template arguments bound in the map)
@@ -11428,7 +11428,7 @@ void PerkUtilities::UpdateHighlightedObjects()
 }
 }   // namespace ns_PerkUtilities_UpdateHighlightedObjects
 
-// @f4 0x140ec4a10
+// @f4 0x140ec4a10  game/ai/PlayerCharacter.cpp:17222
 namespace ns_PerkUtilities_PreloadGrenadeTrajectory {
 // src: PC_PDB_2019 0x140ec4a10 (function name, the locals queuedModels and queuedTextures)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template
@@ -11987,7 +11987,7 @@ namespace PerkUtilities
 }
 }   // namespace ns_PerkUtilities_PreloadGrenadeTrajectory
 
-// @f4 0x140ec5230
+// @f4 0x140ec5230  game/ai/PlayerCharacter.cpp:3625
 namespace ns_PlayerCharacter_lambda_81a98a73_operator_call {
 
 // A counted pointer to a reference-counted object.
@@ -12167,7 +12167,7 @@ BSContainer::ForEachResult NearbyDoorCollector::operator()(const void* apKey, Ob
 }
 }   // namespace ns_PlayerCharacter_lambda_81a98a73_operator_call
 
-// @f4 0x140ec6ba0
+// @f4 0x140ec6ba0  game/ai/PlayerCharacter.cpp:13575
 namespace ns_PlayerCharacter_lambda_a9a889ce_operator_call {
 class TESBoundObject : public TESForm {};
 class TESObjectLIGH : public TESBoundObject {
@@ -12312,7 +12312,7 @@ int lambda_a9a889ce7eb889ac65e5fa8e614b21d9::operator()(const EquippedItem& arEq
 }
 }   // namespace ns_PlayerCharacter_lambda_a9a889ce_operator_call
 
-// @f4 0x140ec7bc0
+// @f4 0x140ec7bc0  game/ai/PlayerCharacter.cpp:17007
 namespace ns_PerkUtilities_CreateGrenadeTrajectory {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -12533,7 +12533,7 @@ void PerkUtilities::CreateGrenadeTrajectory(const BGSObjectInstanceT<TESObjectWE
 }
 }   // namespace ns_PerkUtilities_CreateGrenadeTrajectory
 
-// @f4 0x140ec8640
+// @f4 0x140ec8640  game/ai/PlayerCharacter.cpp:17445
 namespace ns_SpellExpiredFeedback_Request {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -12600,7 +12600,7 @@ void MagicItem::Request(MagicItem* apSpell)
 }
 }   // namespace ns_SpellExpiredFeedback_Request
 
-// @f4 0x140ec8ed0
+// @f4 0x140ec8ed0  game/ai/ProcessLists.h:437
 namespace ns_PlayerCharacter_lambda_5f30213e_operator_call {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -12753,7 +12753,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::PlayerCharacter_lambda_5f30213e_
 }
 }   // namespace ns_PlayerCharacter_lambda_5f30213e_operator_call
 
-// @f4 0x140ec93c0
+// @f4 0x140ec93c0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_PlayerCharacter_lambda_8e9c9783_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -12802,7 +12802,7 @@ int PlayerCharacter_lambda_8e9c9783_operator_call(Closure* apThis, int, const ui
 }
 }   // namespace ns_PlayerCharacter_lambda_8e9c9783_operator_call
 
-// @f4 0x140eca400
+// @f4 0x140eca400  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_0c7106c0 {
 struct Sub { uint64_t pad0; void* key; };
 struct Elem { Sub* sub; uint64_t pad1; };
@@ -12868,7 +12868,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_0c7106c0
 
-// @f4 0x140eca550
+// @f4 0x140eca550  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_91616393 {
 
 template <int IndexBits, int AgeBits>
@@ -13074,7 +13074,7 @@ void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::ConditionalRe
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_91616393
 
-// @f4 0x140eca990
+// @f4 0x140eca990  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BGSBehaviorRootData {
 
 extern void BSFixedString_dtor(BSFixedString*);
@@ -13165,7 +13165,7 @@ void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::ConditionalRemove(
 
 }   // namespace ns_BSTArray_ConditionalRemove_BGSBehaviorRootData
 
-// @f4 0x140ecdaa0
+// @f4 0x140ecdaa0  game/ai/ProcessLists.h:546
 namespace ns_ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -13406,7 +13406,7 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckGetMatchesPCLevelVisi
 }
 }   // namespace ns_ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor
 
-// @f4 0x140ecddd0
+// @f4 0x140ecddd0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_5f30213e {
 
 
@@ -13637,7 +13637,7 @@ BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach<lambda_5f30213e88f720f5c33
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5f30213e
 
-// @f4 0x140ecf710
+// @f4 0x140ecf710  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3ca1d188 {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -13705,7 +13705,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3ca1d188
 
-// @f4 0x140ecfb60
+// @f4 0x140ecfb60  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_dce27d52 {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -13773,7 +13773,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_dce27d52
 
-// @f4 0x140ed03f0
+// @f4 0x140ed03f0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8e9c9783 {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -13934,7 +13934,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8e9c9783
 
-// @f4 0x140ed0610
+// @f4 0x140ed0610  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e15454ee {
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
@@ -14187,7 +14187,7 @@ template void RefHandleTable::ForEachImpl<lambda_e15454ee7c98f4f52d50859e6b3f00c
     const lambda_e15454ee7c98f4f52d50859e6b3f00c4& aFunctor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e15454ee
 
-// @f4 0x140ed0870
+// @f4 0x140ed0870  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c {
 struct Manager;
 struct Inner {
@@ -14245,7 +14245,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c
 
-// @f4 0x140ed0900
+// @f4 0x140ed0900  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4 {
 struct Manager;
 struct Inner {
@@ -14303,7 +14303,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4
 
-// @f4 0x140ed0990
+// @f4 0x140ed0990  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor {
 struct Manager;
 struct Inner {
@@ -14361,7 +14361,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor
 
-// @f4 0x140ed0c90
+// @f4 0x140ed0c90  game/ai/combat/CombatGroup.h:596
 namespace ns_CombatGroup_ForEachMemberT_lambda_620b808c {
 class TESObjectCELL;
 
@@ -14691,7 +14691,7 @@ BSContainer::ForEachResult CombatGroup::ForEachMemberT<const lambda_620b808ca8d3
 }
 }   // namespace ns_CombatGroup_ForEachMemberT_lambda_620b808c
 
-// @f4 0x140ed0dd0
+// @f4 0x140ed0dd0  game/ai/AIProcess.h:1458
 namespace ns_AIProcess_ForEachMuzzleFlash_lambda_e76a39da {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -14752,7 +14752,7 @@ uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(EntryOwner* owner, void* k
 }
 }   // namespace ns_AIProcess_ForEachMuzzleFlash_lambda_e76a39da
 
-// @f4 0x140ed1310
+// @f4 0x140ed1310  shared/animation/animationsystemmanagerutils.h:81
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR {
 
 class IndexedObject : public RefObject
@@ -14843,7 +14843,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_T
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR
 
-// @f4 0x140ed1480
+// @f4 0x140ed1480  shared/animation/animationsystemmanagerutils.h:81
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR {
 
 
@@ -14935,7 +14935,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR
 
-// @f4 0x140ed42a0
+// @f4 0x140ed42a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_NoOpPreviousValueFunctor {
 struct CrimeGoldStruct { uint32_t a, b, c, d; CrimeGoldStruct(const CrimeGoldStruct& o) : a(o.a), b(o.b), c(o.c), d(o.d) {} CrimeGoldStruct& operator=(const CrimeGoldStruct& o) { a=o.a; b=o.b; c=o.c; d=o.d; return *this; } };
 
@@ -15005,7 +15005,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_NoOpPreviousValueFunctor
 
-// @f4 0x140ed4470
+// @f4 0x140ed4470  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor {
 struct FriendshipFactionsStruct
 {
@@ -15101,7 +15101,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor
 
-// @f4 0x140ed4630
+// @f4 0x140ed4630  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_NoOpPreviousValueFunctor {
 struct StolenItemValueStruct { uint32_t a; uint32_t b; StolenItemValueStruct(const StolenItemValueStruct& o) : a(o.a), b(o.b) {} };
 
@@ -15171,7 +15171,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_NoOpPreviousValueFunctor
 
-// @f4 0x140ed5240
+// @f4 0x140ed5240  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -15228,7 +15228,7 @@ void Obj::TargetFunc(void** arFunctorC) {
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor
 
-// @f4 0x140ed5610
+// @f4 0x140ed5610  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXSumChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -15289,7 +15289,7 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerXSumChannel>
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerXSumChannel
 
-// @f4 0x140ed5760
+// @f4 0x140ed5760  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYSumChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -15350,7 +15350,7 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerYSumChannel>
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerControllerYSumChannel
 
-// @f4 0x140ed57d0
+// @f4 0x140ed57d0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerDirectionSmoothedChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -15411,7 +15411,7 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerDirectionSmoothedChann
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerDirectionSmoothedChannel
 
-// @f4 0x140ede140
+// @f4 0x140ede140  game/ai/PlayerCharacter.cpp:14307
 namespace ns_FindReplacementSlotFunctor_operator_call {
 namespace BSContainer
 {
@@ -15474,7 +15474,7 @@ BSContainer::ForEachResult FindReplacementSlotFunctor::operator()(const BSPointe
 }
 }   // namespace ns_FindReplacementSlotFunctor_operator_call
 
-// @f4 0x140ee1170
+// @f4 0x140ee1170  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent {
 // BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent: under the object's spin lock, sends an event to the event source (created on first use): the value
 // and true when the object's flag is set, otherwise just false. The object, the event and the event source are
@@ -15576,7 +15576,7 @@ void Notifier::BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_BroadcastEvent
 
-// @f4 0x140eed3d0
+// @f4 0x140eed3d0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -15693,7 +15693,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerAutoAimActorEvent>::ProcessEvent(
 }
 }   // namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_ProcessEvent
 
-// @f4 0x140eed470
+// @f4 0x140eed470  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -15813,7 +15813,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerCommandTypeEvent>::ProcessEvent(c
 }
 }   // namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_ProcessEvent
 
-// @f4 0x140ef5ba0
+// @f4 0x140ef5ba0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -15892,180 +15892,180 @@ bool BSTValueEventSource<PlayerAutoAimActorEvent>::SetValueIfDifferent(const Val
 }
 }   // namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_SetValueIfDifferent
 
-// @f4 0x142aa9e20
+// @f4 0x142aa9e20  game/ai/PlayerCharacter.cpp:381
 namespace ns_init_bAllowFlyMountedLiveFastTravel {
 // src: PC_PDB_2019 0x142aa9e20: bAllowFlyMountedLiveFastTravel. One definition, two functions: its dynamic initializer 0x142aa9e20 and its atexit
 // destructor 0x142be03c0.
 SettingT<INISettingCollection> bAllowFlyMountedLiveFastTravel("bAllowFlyMountedLiveFastTravel:GamePlay", true);
 }   // namespace ns_init_bAllowFlyMountedLiveFastTravel
 
-// @f4 0x142aa9e80
+// @f4 0x142aa9e80  game/ai/PlayerCharacter.cpp:345
 namespace ns_init_bAllowHavokGrabTheLiving {
 // src: PC_PDB_2019 0x142aa9e80: bAllowHavokGrabTheLiving. One definition, two functions: its dynamic initializer 0x142aa9e80 and its atexit
 // destructor 0x142be0400.
 SettingT<INISettingCollection> bAllowHavokGrabTheLiving("bAllowHavokGrabTheLiving:GamePlay", false);
 }   // namespace ns_init_bAllowHavokGrabTheLiving
 
-// @f4 0x142aa9ee0
+// @f4 0x142aa9ee0  game/ai/PlayerCharacter.cpp:611
 namespace ns_init_bDampenFirstPlayerControlsSC {
 // src: PC_PDB_2019 0x142aa9ee0: bDampenFirstPlayerControlsSC. One definition, two functions: its dynamic initializer 0x142aa9ee0 and its atexit
 // destructor 0x142be0440.
 SettingT<INISettingCollection> bDampenFirstPlayerControlsSC("bDampenFirstPlayerControls:Controls", true);
 }   // namespace ns_init_bDampenFirstPlayerControlsSC
 
-// @f4 0x142aa9f40
+// @f4 0x142aa9f40  game/ai/PlayerCharacter.cpp:610
 namespace ns_init_bDampenThirdPlayerControlsSC {
 // src: PC_PDB_2019 0x142aa9f40: bDampenThirdPlayerControlsSC. One definition, two functions: its dynamic initializer 0x142aa9f40 and its atexit
 // destructor 0x142be0480.
 SettingT<INISettingCollection> bDampenThirdPlayerControlsSC("bDampenThirdPlayerControls:Controls", true);
 }   // namespace ns_init_bDampenThirdPlayerControlsSC
 
-// @f4 0x142aaa000
+// @f4 0x142aaa000  game/ai/PlayerCharacter.cpp:11696
 namespace ns_init_bDialogueCameraEnable {
 // src: PC_PDB_2019 0x142aaa000: bDialogueCameraEnable. One definition, two functions: its dynamic initializer 0x142aaa000 and its atexit
 // destructor 0x142be0500.
 SettingT<INIPrefSettingCollection> bDialogueCameraEnable("bDialogueCameraEnable:Interface", true);
 }   // namespace ns_init_bDialogueCameraEnable
 
-// @f4 0x142aaa060
+// @f4 0x142aaa060  game/ai/PlayerCharacter.cpp:486
 namespace ns_init_bDisablePlayerCollision {
 // src: PC_PDB_2019 0x142aaa060: bDisablePlayerCollision. One definition, two functions: its dynamic initializer 0x142aaa060 and its atexit
 // destructor 0x142be0540.
 SettingT<INISettingCollection> bDisablePlayerCollision("bDisablePlayerCollision:HAVOK", false);
 }   // namespace ns_init_bDisablePlayerCollision
 
-// @f4 0x142aaa0c0
+// @f4 0x142aaa0c0  game/ai/PlayerCharacter.cpp:379
 namespace ns_init_bDisplayAutoLockpickHackingOdds {
 // src: PC_PDB_2019 0x142aaa0c0: bDisplayAutoLockpickHackingOdds. One definition, two functions: its dynamic initializer 0x142aaa0c0 and its atexit
 // destructor 0x142be0580.
 SettingT<INISettingCollection> bDisplayAutoLockpickHackingOdds("bDisplayAutoLockpickHackingOdds:Debug", true);
 }   // namespace ns_init_bDisplayAutoLockpickHackingOdds
 
-// @f4 0x142aaa120
+// @f4 0x142aaa120  game/ai/PlayerCharacter.cpp:487
 namespace ns_init_bEnableBorderRegion {
 // src: PC_PDB_2019 0x142aaa120: bEnableBorderRegion. One definition, two functions: its dynamic initializer 0x142aaa120 and its atexit
 // destructor 0x142be05c0.
 SettingT<INISettingCollection> bEnableBorderRegion("bBorderRegionsEnabled:General", true);
 }   // namespace ns_init_bEnableBorderRegion
 
-// @f4 0x142aaa180
+// @f4 0x142aaa180  game/ai/PlayerCharacter.cpp:344
 namespace ns_init_bEssentialTakeNoDamage {
 // src: PC_PDB_2019 0x142aaa180: bEssentialTakeNoDamage. One definition, two functions: its dynamic initializer 0x142aaa180 and its atexit
 // destructor 0x142be0600.
 SettingT<INISettingCollection> bEssentialTakeNoDamage("bEssentialTakeNoDamage:GamePlay", true);
 }   // namespace ns_init_bEssentialTakeNoDamage
 
-// @f4 0x142aaa1e0
+// @f4 0x142aaa1e0  game/ai/PlayerCharacter.cpp:343
 namespace ns_init_bHealthBarShowing {
 // src: PC_PDB_2019 0x142aaa1e0: bHealthBarShowing. One definition, two functions: its dynamic initializer 0x142aaa1e0 and its atexit
 // destructor 0x142be0640.
 SettingT<INISettingCollection> bHealthBarShowing("bHealthBarShowing:GamePlay", false);
 }   // namespace ns_init_bHealthBarShowing
 
-// @f4 0x142aaa240
+// @f4 0x142aaa240  game/ai/PlayerCharacter.cpp:342
 namespace ns_init_bInstantLevelUp {
 // src: PC_PDB_2019 0x142aaa240: bInstantLevelUp. One definition, two functions: its dynamic initializer 0x142aaa240 and its atexit
 // destructor 0x142be0680.
 SettingT<INISettingCollection> bInstantLevelUp("bInstantLevelUp:GamePlay", false);
 }   // namespace ns_init_bInstantLevelUp
 
-// @f4 0x142aaa300
+// @f4 0x142aaa300  game/ai/PlayerCharacter.cpp:15930
 namespace ns_init_bPipboyEffectColorOnLight {
 // src: PC_PDB_2019 0x142aaa300: bPipboyEffectColorOnLight. One definition, two functions: its dynamic initializer 0x142aaa300 and its atexit
 // destructor 0x142be0700.
 SettingT<INISettingCollection> bPipboyEffectColorOnLight("bPipboyEffectColorOnLight:Pipboy", true);
 }   // namespace ns_init_bPipboyEffectColorOnLight
 
-// @f4 0x142aaa420
+// @f4 0x142aaa420  game/ai/PlayerCharacter.cpp:488
 namespace ns_init_bPlayerGraphFeedback {
 // src: PC_PDB_2019 0x142aaa420: bPlayerGraphFeedback. One definition, two functions: its dynamic initializer 0x142aaa420 and its atexit
 // destructor 0x142be07c0.
 SettingT<INISettingCollection> bPlayerGraphFeedback("bPlayerGraphFeedback:Controls", false);
 }   // namespace ns_init_bPlayerGraphFeedback
 
-// @f4 0x142aaa480
+// @f4 0x142aaa480  game/ai/PlayerCharacter.cpp:352
 namespace ns_init_bPreloadLinkedAreas {
 // src: PC_PDB_2019 0x142aaa480: bPreloadLinkedAreas. One definition, two functions: its dynamic initializer 0x142aaa480 and its atexit
 // destructor 0x142be0800.
 SettingT<INISettingCollection> bPreloadLinkedAreas("bPreloadLinkedAreas:General", false);
 }   // namespace ns_init_bPreloadLinkedAreas
 
-// @f4 0x142aaa4e0
+// @f4 0x142aaa4e0  game/ai/PlayerCharacter.cpp:385
 namespace ns_init_bStroud {
 // src: PC_PDB_2019 0x142aaa4e0: bStroud. One definition, two functions: its dynamic initializer 0x142aaa4e0 and its atexit
 // destructor 0x142be0840.
 SettingT<INISettingCollection> bStroud("bStroud:Gameplay", true);
 }   // namespace ns_init_bStroud
 
-// @f4 0x142aaa540
+// @f4 0x142aaa540  game/ai/PlayerCharacter.cpp:358
 // src: PC_PDB_2019 0x142aaa540: bTrackProgress. One definition, two functions: its dynamic initializer 0x142aaa540 and its atexit
 // destructor 0x142be0880.
 SettingT<INISettingCollection> bTrackProgress("bTrackProgress:GamePlay", false);
 
-// @f4 0x142aaa5a0
+// @f4 0x142aaa5a0  game/ai/PlayerCharacter.cpp:619
 namespace ns_init_bUseCyclicControlInFirstPersonSC {
 // src: PC_PDB_2019 0x142aaa5a0: bUseCyclicControlInFirstPersonSC. One definition, two functions: its dynamic initializer 0x142aaa5a0 and its atexit
 // destructor 0x142be08c0.
 SettingT<INISettingCollection> bUseCyclicControlInFirstPersonSC("bUseCyclicControlInFirstPerson:Controls", false);
 }   // namespace ns_init_bUseCyclicControlInFirstPersonSC
 
-// @f4 0x142aaa600
+// @f4 0x142aaa600  game/ai/PlayerCharacter.cpp:14890
 namespace ns_init_bValidateTravelCommand {
 // src: PC_PDB_2019 0x142aaa600: bValidateTravelCommand. One definition, two functions: its dynamic initializer 0x142aaa600 and its atexit
 // destructor 0x142be0900.
 SettingT<INISettingCollection> bValidateTravelCommand("bValidateTravelCommand:Pathing", true);
 }   // namespace ns_init_bValidateTravelCommand
 
-// @f4 0x142aaae30
+// @f4 0x142aaae30  game/ai/PlayerCharacter.cpp:15931
 namespace ns_init_fPipboyEffectColorSaturationOnLight {
 // src: PC_PDB_2019 0x142aaae30: fPipboyEffectColorSaturationOnLight. One definition, two functions: its dynamic initializer 0x142aaae30 and its atexit
 // destructor 0x142be3120.
 SettingT<INISettingCollection> fPipboyEffectColorSaturationOnLight("fPipboyEffectColorSaturationOnLight:Pipboy", 0.39f);
 }   // namespace ns_init_fPipboyEffectColorSaturationOnLight
 
-// @f4 0x142aab6f0
+// @f4 0x142aab6f0  game/ai/PlayerCharacter.cpp:365
 namespace ns_init_fPlayerVelocitySampleTime {
 // src: PC_PDB_2019 0x142aab6f0: fPlayerVelocitySampleTime. One definition, two functions: its dynamic initializer 0x142aab6f0 and its atexit
 // destructor 0x142be3620.
 SettingT<GameSettingCollection> fPlayerVelocitySampleTime("fPlayerVelocitySampleTime", 1.0f);
 }   // namespace ns_init_fPlayerVelocitySampleTime
 
-// @f4 0x142aaba50
+// @f4 0x142aaba50  game/ai/PlayerCharacter.cpp:360
 namespace ns_init_iDifficultySetting_G {
 // src: PC_PDB_2019 0x142aaba50: iDifficultySetting_G. One definition, two functions: its dynamic initializer 0x142aaba50 and its atexit
 // destructor 0x142be3840.
 SettingT<INIPrefSettingCollection> iDifficultySetting_G("iDifficulty:GamePlay", 2);
 }   // namespace ns_init_iDifficultySetting_G
 
-// @f4 0x142aabab0
+// @f4 0x142aabab0  game/ai/PlayerCharacter.cpp:506
 namespace ns_init_iMaxQuestObjectives {
 // src: PC_PDB_2019 0x142aabab0: iMaxQuestObjectives. One definition, two functions: its dynamic initializer 0x142aabab0 and its atexit
 // destructor 0x142be3880.
 SettingT<INISettingCollection> iMaxQuestObjectives("iMaxQuestObjectives", 3000);
 }   // namespace ns_init_iMaxQuestObjectives
 
-// @f4 0x142aabb10
+// @f4 0x142aabb10  game/ai/PlayerCharacter.cpp:363
 namespace ns_init_iPlayerCharacterImagespaceModifierAnimCount {
 // src: PC_PDB_2019 0x142aabb10: iPlayerCharacterImagespaceModifierAnimCount. One definition, two functions: its dynamic initializer 0x142aabb10 and its atexit
 // destructor 0x142be38c0.
 SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount("iPlayerCharacterImagespaceModifierAnimCount:Animation", 2);
 }   // namespace ns_init_iPlayerCharacterImagespaceModifierAnimCount
 
-// @f4 0x142aabb70
+// @f4 0x142aabb70  game/ai/PlayerCharacter.cpp:16617
 namespace ns_init_iTerminalLockoutTime {
 // src: PC_PDB_2019 0x142aabb70: iTerminalLockoutTime. One definition, two functions: its dynamic initializer 0x142aabb70 and its atexit
 // destructor 0x142be3900.
 SettingT<INISettingCollection> iTerminalLockoutTime("iTerminalLockoutTime:Gameplay", 10);
 }   // namespace ns_init_iTerminalLockoutTime
 
-// @f4 0x142aabbd0
+// @f4 0x142aabbd0  game/ai/PlayerCharacter.cpp:361
 namespace ns_init_sTrackProgressPath {
 // src: PC_PDB_2019 0x142aabbd0: sTrackProgressPath. One definition, two functions: its dynamic initializer 0x142aabbd0 and its atexit
 // destructor 0x142be3940.
 SettingT<INISettingCollection> sTrackProgressPath("sTrackProgressPath:GamePlay", "\\\\bgs\\Fallout\\LevelData\\");
 }   // namespace ns_init_sTrackProgressPath
 
-// @f4 0x142aabc80
+// @f4 0x142aabc80  game/ai/PlayerCharacter.cpp:369
 namespace ns_init_strPipboyScreenGlowEffect {
 // src: PC_PDB_2019 0x142aabc80: strPipboyScreenGlowEffect. One definition, two functions: its dynamic initializer 0x142aabc80 and its atexit
 // destructor 0x142be39f0.

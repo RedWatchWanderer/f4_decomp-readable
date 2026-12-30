@@ -13,7 +13,7 @@
 #include "shared/BGSNamedPackageData.h"
 #include "types/AIWorldLocationContext.h"
 
-// @f4 0x1406a9970
+// @f4 0x1406a9970  shared/ai/BGSPackageData.cpp:65
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
 extern __declspec(thread) unsigned int etMemContextS;
 extern const float fAIDistanceRadiusMinLocation_uValue_str;
@@ -93,7 +93,7 @@ const IAIWorldLocation* BGSPackageDataRefOLD::AllocateLocation(AIWorldLocationCo
 }
 }   // namespace ns_BGSPackageDataRefOLD_AllocateLocation
 
-// @f4 0x1406a9ac0
+// @f4 0x1406a9ac0  shared/ai/BGSPackageData.cpp:99
 struct HandleRefObject
 {
     virtual void v0();
@@ -149,7 +149,7 @@ bool Pkg::BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target)
     return sp.ptr == target;
 }
 
-// @f4 0x1406a9d90
+// @f4 0x1406a9d90  shared/ai/BGSPackageData.cpp:332
 namespace ns_BGSPackageDataLocation_RemapInterruptData {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -341,7 +341,7 @@ void BGSPackageDataLocation::RemapInterruptData(PACK_INTERRUPT_TARGET, PACK_INTE
 }
 }   // namespace ns_BGSPackageDataLocation_RemapInterruptData
 
-// @f4 0x1406ab230
+// @f4 0x1406ab230  shared/ai/BGSNamedPackageData.h:462
 // addr: 0x1406ab230
 // src: PC_PDB_2019 0x1406ab230
 // src: public symbol name, PC_PDB_2019 0x1406ab230
@@ -400,7 +400,7 @@ LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageD
     return self;
 }
 
-// @f4 0x1406ab760
+// @f4 0x1406ab760  shared/ai/BGSNamedPackageData.h:221
 namespace ns_BGSNamedPackageData_IPackageData_dtor {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
 class BSFixedString {
@@ -436,7 +436,7 @@ void BGSNamedPackageData_IPackageData_dtor(BGSNamedPackageData<IPackageData>* se
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_dtor
 
-// @f4 0x1406ab7f0
+// @f4 0x1406ab7f0  shared/ai/BGSNamedPackageData.h:341
 namespace ns_BGSPackageDataBasicTemplate_dtor_IAITarget {
 // An interned string handle.  src: modding community (BSFixedString)
 class BSFixedString {
@@ -479,7 +479,7 @@ BGSNamedPackageData<T>::~BGSNamedPackageData() {
 template class BGSNamedPackageData<IAITarget>;
 }   // namespace ns_BGSPackageDataBasicTemplate_dtor_IAITarget
 
-// @f4 0x1406ab840
+// @f4 0x1406ab840  shared/ai/BGSNamedPackageData.h:341
 namespace ns_BGSPackageDataBasicTemplate_dtor_int {
 // Destructor body of BGSNamedPackageData<IPackageData> (src: RTTI vtable names).
 

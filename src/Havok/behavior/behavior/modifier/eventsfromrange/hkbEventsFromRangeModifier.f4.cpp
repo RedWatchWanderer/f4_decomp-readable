@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141ed3d80
+// @f4 0x141ed3d80  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEventRangeDataArray_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -100,7 +100,7 @@ hkbEventRangeDataArray::hkbEventRangeDataArray(const hkbEventRangeDataArray& dat
 }   // namespace ns_hkbEventRangeDataArray_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed47c0
+// @f4 0x141ed47c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_operator_assign {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -345,7 +345,7 @@ struct hkbEventRangeData
 template hkArray<hkbEventRangeData, hkContainerHeapAllocator>& hkArray<hkbEventRangeData, hkContainerHeapAllocator>::operator=(const hkArray<hkbEventRangeData, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141ed4c40
+// @f4 0x141ed4c40  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbEventRangeData_copyFromArray {
 
 struct hkResult {

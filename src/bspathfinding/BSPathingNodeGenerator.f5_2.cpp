@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b40050
+// @f4 0x142b40050  bspathfinding/BSPathingNodeGenerator.cpp:27
 namespace ns_init_fMaxDistanceFromNavmeshMultSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_fMaxDistanceFromNavmeshMultSC()
 }
 }   // namespace ns_init_fMaxDistanceFromNavmeshMultSC
 
-// @f4 0x142b40100
+// @f4 0x142b40100  bspathfinding/BSPathingNodeGenerator.cpp:28
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

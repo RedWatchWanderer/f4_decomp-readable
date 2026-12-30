@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e06030
+// @f4 0x141e06030  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:72
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDummyShape_ctor(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthknpDummyShape(void* apThis)
 		hknpDummyShape_ctor(apThis);
 }
 
-// @f4 0x141e06050
+// @f4 0x141e06050  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpDummyShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthknpDummyShape(hknpDummyShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpDummyShape
 
-// @f4 0x141e06060
+// @f4 0x141e06060  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:82
 void hknpDummyShape_ctor(void* pObject, int flag);
 
 void* getVtablehknpDummyShape()
@@ -43,7 +43,7 @@ void* getVtablehknpDummyShape()
     return *(void**)object;
 }
 
-// @f4 0x142b10760
+// @f4 0x142b10760  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:62
 extern unsigned char hknpDummyShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpDummyShapeClass[];
@@ -55,7 +55,7 @@ void init_hknpDummyShapeClass()
     hkClass_ctor(hknpDummyShapeClass, "hknpDummyShape", hknpShapeClass, 96, 0, 0, 0, 0, hknpDummyShape_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b107d0
+// @f4 0x142b107d0  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:104
 namespace ns_init_hknpDummyShapeTypeInfo {
 // The class information registered for the dummy shape.  src: reasoned name
 struct ClassInfo {

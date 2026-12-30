@@ -14,7 +14,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x140265bd0
+// @f4 0x140265bd0  shared/nvflex/DebrisNode.cpp:57
 namespace ns_NVFlex_DebrisNode_ctor {
 struct DebrisNode;
 struct DebrisInstanceManager;
@@ -62,7 +62,7 @@ DebrisNode* NVFlex_DebrisNode_ctor(DebrisNode* apThis)
 }
 }   // namespace ns_NVFlex_DebrisNode_ctor
 
-// @f4 0x140265cb0
+// @f4 0x140265cb0  shared/nvflex/DebrisNode.cpp:75
 namespace ns_NVFlex_DebrisNode_dtor {
 class NiNode;
 

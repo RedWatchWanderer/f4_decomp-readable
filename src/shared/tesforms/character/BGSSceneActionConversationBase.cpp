@@ -20,7 +20,7 @@
 #include "types/TESTopic.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402c0c20
+// @f4 0x1402c0c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -36,7 +36,7 @@ bool BGSSceneActionConversationBase_lambda_3917b636_operator_call(const uint32_t
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call
 
-// @f4 0x1402c0c70
+// @f4 0x1402c0c70  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -54,7 +54,7 @@ bool BGSSceneActionConversationBase_lambda_4b841932_operator_call(void* context,
     return true;
 }
 
-// @f4 0x1402c0cc0
+// @f4 0x1402c0cc0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -75,7 +75,7 @@ int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, Clo
     return 1;
 }
 
-// @f4 0x1402c0cf0
+// @f4 0x1402c0cf0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -96,7 +96,7 @@ int BGSSceneActionConversationBase_lambda_3c1ce62d_helper_func_cdecl(Closable221
     return 1;
 }
 
-// @f4 0x1402c0d20
+// @f4 0x1402c0d20  shared/tesforms/character/BGSSceneActionConversationBase.cpp:57
 extern const unsigned char BGSSceneActionConversationBase_vftable[];
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);  // src: PDB 1.10.155
@@ -157,7 +157,7 @@ ConversationAction* BGSSceneActionConversationBase_ctor(ConversationAction* this
     return thisPtr;
 }
 
-// @f4 0x1402c0dc0
+// @f4 0x1402c0dc0  shared/tesforms/character/BGSSceneActionConversationBase.cpp:74
 namespace ns_BGSSceneActionConversationBase_LoadChunk {
 enum ChunkID
 {
@@ -286,7 +286,7 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
 }
 }   // namespace ns_BGSSceneActionConversationBase_LoadChunk
 
-// @f4 0x1402c0fd0
+// @f4 0x1402c0fd0  shared/tesforms/character/BGSSceneActionConversationBase.cpp:137
 namespace ns_BGSSceneActionConversationBase_InitItem {
 class TESFile;
 class TESQuest;
@@ -380,7 +380,7 @@ void BGSSceneActionConversationBase::InitItem(BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionConversationBase_InitItem
 
-// @f4 0x1402c1150
+// @f4 0x1402c1150  shared/tesforms/character/BGSSceneActionConversationBase.cpp:191
 namespace ns_BGSSceneActionConversationBase_OnDelete {
 // The array member: allocator at 0, base at 0x10.  src: reasoned name
 struct ArrayMember
@@ -409,7 +409,7 @@ void BGSSceneActionConversationBase_OnDelete(BGSSceneActionConversationBase* sel
 }
 }   // namespace ns_BGSSceneActionConversationBase_OnDelete
 
-// @f4 0x1402c1180
+// @f4 0x1402c1180  shared/tesforms/character/BGSSceneActionConversationBase.cpp:232
 namespace ns_BGSSceneActionConversationBase_Copy {
 class TESTopic;
 class BGSKeyword;
@@ -466,7 +466,7 @@ void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& 
 }
 }   // namespace ns_BGSSceneActionConversationBase_Copy
 
-// @f4 0x1402c1220
+// @f4 0x1402c1220  shared/tesforms/character/BGSSceneActionConversationBase.cpp:248
 namespace ns_BGSSceneActionConversationBase_CopyHeadTrackArray {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -526,7 +526,7 @@ void BGSSceneActionConversationBase::CopyHeadTrackArray(Unknown1402c1220Array& a
 }
 }   // namespace ns_BGSSceneActionConversationBase_CopyHeadTrackArray
 
-// @f4 0x1402c12d0
+// @f4 0x1402c12d0  shared/tesforms/character/BGSSceneActionConversationBase.cpp:258
 namespace ns_BGSSceneActionConversationBase_QFaceHeadTrackTarget {
 // stand-in: ObjectRefHandle (a reference handle)
 struct ObjectRefHandle {
@@ -644,7 +644,7 @@ bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionConversationBase_QFaceHeadTrackTarget
 
-// @f4 0x1402c1580
+// @f4 0x1402c1580  game/ai/AIProcess.h:1380
 namespace ns_BGSSceneActionConversationBase_lambda_87720bd8_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -657,7 +657,7 @@ int BGSSceneActionConversationBase_lambda_87720bd8_operator_call(Target** slot)
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_87720bd8_operator_call
 
-// @f4 0x1402c15b0
+// @f4 0x1402c15b0  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -668,7 +668,7 @@ int BGSSceneActionConversationBase_lambda_90a7c1c9_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x1402c15e0
+// @f4 0x1402c15e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionConversationBase_lambda_806df27a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -684,7 +684,7 @@ bool BGSSceneActionConversationBase_lambda_806df27a_operator_call(const uint32_t
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_806df27a_operator_call
 
-// @f4 0x1402c1660
+// @f4 0x1402c1660  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -698,7 +698,7 @@ bool BGSSceneActionConversationBase_lambda_0872edad_operator_call(const uint32_t
     return false;
 }
 
-// @f4 0x1402c16f0
+// @f4 0x1402c16f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionConversationBase_lambda_2b178da5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -718,7 +718,7 @@ bool BGSSceneActionConversationBase_lambda_2b178da5_operator_call(void* context,
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_2b178da5_operator_call
 
-// @f4 0x1402c1740
+// @f4 0x1402c1740  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -736,7 +736,7 @@ bool BGSSceneActionConversationBase_lambda_2b178da5_helper_func_cdecl(ManagedObj
     return true;
 }
 
-// @f4 0x1402c17c0
+// @f4 0x1402c17c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionConversationBase_lambda_89a37dc4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -748,7 +748,7 @@ bool BGSSceneActionConversationBase_lambda_89a37dc4_operator_call(void*, void* a
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_89a37dc4_operator_call
 
-// @f4 0x1402c17e0
+// @f4 0x1402c17e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -760,7 +760,7 @@ bool BGSSceneActionConversationBase_lambda_89a37dc4_helper_func_cdecl(void* cons
     return true;
 }
 
-// @f4 0x1402c1850
+// @f4 0x1402c1850  game/ai/AIProcess.h:1441
 namespace ns_BGSSceneActionConversationBase_lambda_85403fa4_operator_call {
 class TESForm;
 class FormEntryArray;
@@ -788,7 +788,7 @@ int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, con
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_85403fa4_operator_call
 
-// @f4 0x1402c1890
+// @f4 0x1402c1890  game/ai/AIProcess.h:1453
 namespace ns_BGSSceneActionConversationBase_lambda_b6757e35_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -800,7 +800,7 @@ int BGSSceneActionConversationBase_lambda_b6757e35_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_b6757e35_operator_call
 
-// @f4 0x1402c18d0
+// @f4 0x1402c18d0  game/ai/AIProcess.h:1441
 namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call {
 struct Target;
 
@@ -821,7 +821,7 @@ int BGSSceneActionConversationBase_lambda_e518e282_operator_call(TypeMatcher* ma
 }
 }   // namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call
 
-// @f4 0x1402c1900
+// @f4 0x1402c1900  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -871,7 +871,7 @@ bool ScatterTable64_Remove_1402c1900(ScatterTable64* table, ScatterTableEntry64*
     return removed;
 }
 
-// @f4 0x1402c19f0
+// @f4 0x1402c19f0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSSoundOutput_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSSoundOutput {
@@ -909,7 +909,7 @@ bool TESForm_InitItemTT_BGSSoundOutput(FormReference<BGSSoundOutput>& apData, ui
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSSoundOutput_DEFINED")
 
-// @f4 0x1402c1a70
+// @f4 0x1402c1a70  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESTopic_DEFINED")
 namespace ns_TESForm_InitItemTT_TESTopic_TESForm_DefaultFormIDResolver_TESTopic {
@@ -947,7 +947,7 @@ bool TESForm_InitItemTT_TESTopic_TESForm_DefaultFormIDResolver_TESTopic(FormRefe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESTopic_DEFINED")
 
-// @f4 0x1402c1af0
+// @f4 0x1402c1af0  bscore/BSTScatterTable.h:438
 
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(HashTable* table, HashEntry* entries);
@@ -1005,7 +1005,7 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(Hash
     return inserted;
 }
 
-// @f4 0x1402c1c70
+// @f4 0x1402c1c70  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel {
 extern bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(void* table);
@@ -1057,7 +1057,7 @@ _1402c1da0_ExtraObj::~_1402c1da0_ExtraObj() {
 }
 }   // namespace ns_BGSSceneActionConversationBase_dtor
 
-// @f4 0x1402c1e00
+// @f4 0x1402c1e00  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call {
 
 struct Context;
@@ -1070,7 +1070,7 @@ BGSSoundOutput* TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call(Conte
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSSoundOutput_operator_call
 
-// @f4 0x1402c1e30
+// @f4 0x1402c1e30  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESTopic_operator_call {
 
 struct Context;
@@ -1197,7 +1197,7 @@ BGSSceneActionConversationBase* BGSSceneActionConversationBase_scalar_deleting_d
 }
 }   // namespace ns_BGSSceneActionConversationBase_scalar_deleting_dtor
 
-// @f4 0x1402c1fa0
+// @f4 0x1402c1fa0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1239,7 +1239,7 @@ void* TESTopicBGSSceneEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TEST
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene
 
-// @f4 0x1402c2010
+// @f4 0x1402c2010  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene {
 class MemoryManager;
 
@@ -1258,7 +1258,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene
 
-// @f4 0x1402c2060
+// @f4 0x1402c2060  shared/tesforms/character/BGSSceneAction.h:164
 extern float real_bf800000;
 
 float BGSSceneAction_GetActionPercentDone()
@@ -1266,7 +1266,7 @@ float BGSSceneAction_GetActionPercentDone()
     return real_bf800000;
 }
 
-// @f4 0x1402c2070
+// @f4 0x1402c2070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene {
 // BSTScatterTableEntry<TESTopic*, BGSScene*>: one slot of the hash table.
 struct TESTopicBGSSceneEntry {
@@ -1304,13 +1304,13 @@ TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::BSTScatterTableKernel_GetNew
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene
 
-// @f4 0x1402c2130
+// @f4 0x1402c2130  shared/tesforms/character/BGSSceneAction.h:83
 // Does nothing (an empty override or callback).
 void BGSSceneAction_OnDelete()
 {
 }
 
-// @f4 0x1402c2140
+// @f4 0x1402c2140  shared/tesforms/character/BGSSceneAction.h:145
 struct Record_1402c2140
 {
     unsigned __int64 unk00;
@@ -1323,7 +1323,7 @@ unsigned char BGSSceneAction_QActionCanEnd(const Record_1402c2140* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x1402c2150
+// @f4 0x1402c2150  shared/tesforms/character/BGSScene.h:377
 struct Owner;
 
 bool BGSScene_QPlayerDialogueScene(void* object);
@@ -1352,7 +1352,7 @@ uint32_t BGSScene::QAllowDialogueCamera()
     return (uiFlags >> 11) & 1;
 }
 
-// @f4 0x1402c21f0
+// @f4 0x1402c21f0  shared/tesforms/character/BGSScene.h:369
 namespace ns_BGSScene_QPlayerDialogueScene {
 class Parent_1402c21f0;
 bool BGSScene_QPlayerDialogueScene(Parent_1402c21f0* p);
@@ -1376,7 +1376,7 @@ bool BGSScene::BGSScene_QPlayerDialogueScene()
 }
 }   // namespace ns_BGSScene_QPlayerDialogueScene
 
-// @f4 0x1402c2210
+// @f4 0x1402c2210  shared/tesforms/character/BGSSceneActionConversationBase.h:93
 struct Object_1402c2210
 {
     void* BGSSceneActionConversationBase_QResponseSubtypeKeyword(int32_t index) const;
@@ -1391,7 +1391,7 @@ void* Object_1402c2210::BGSSceneActionConversationBase_QResponseSubtypeKeyword(i
     return items[index];
 }
 
-// @f4 0x1402c2220
+// @f4 0x1402c2220  shared/tesforms/character/BGSSceneActionConversationBase.h:83
 struct Object_1402c2220
 {
     void* BGSSceneActionConversationBase_QResponseTopic(int32_t index) const;
@@ -1406,7 +1406,7 @@ void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t in
     return items[index];
 }
 
-// @f4 0x1402c2230
+// @f4 0x1402c2230  shared/tesforms/character/BGSSceneActionConversationBase.h:31
 struct Object_1402c2230
 {
     uint8_t unk00[0x60];
@@ -1419,7 +1419,7 @@ uint64_t BGSSceneActionConversationBase_QSoundOutputModel(const Object_1402c2230
     return object->value;
 }
 
-// @f4 0x1402c2240
+// @f4 0x1402c2240  shared/tesforms/character/BGSScene.h:343
 struct Obj {
     char m_pad_0x0[0xb0];
     void* m_value;
@@ -1427,7 +1427,7 @@ struct Obj {
 
 void* BGSScene_QTemplateScene(Obj* self) { return self->m_value; }
 
-// @f4 0x1402c2250
+// @f4 0x1402c2250  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1439,7 +1439,7 @@ void* BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue(UnkObject* self) 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue
 
-// @f4 0x1402c2260
+// @f4 0x1402c2260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSScene {
 struct UnkObject {
     uint64_t unk00;
@@ -1451,7 +1451,7 @@ void* BSTScatterTableEntry_QValue_BGSScene(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSScene
 
-// @f4 0x1402c2270
+// @f4 0x1402c2270  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -1535,7 +1535,7 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(ScatterMap* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene
 
-// @f4 0x1402c2380
+// @f4 0x1402c2380  bscore/bsthashmap.h:238
 void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* apThis, void* apA, unsigned int auiB, unsigned __int64* apC, void** apOut);
 
 void BSTHashMapBase_Remove_TESTopic_BGSScene(char* apThis, unsigned __int64* apKey)
@@ -1545,7 +1545,7 @@ void BSTHashMapBase_Remove_TESTopic_BGSScene(char* apThis, unsigned __int64* apK
 	BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(pBase, *reinterpret_cast<void**>(pBase + 0x20), static_cast<unsigned int>(*apKey >> 3), apKey, &pOut);
 }
 
-// @f4 0x1402c23b0
+// @f4 0x1402c23b0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -1556,7 +1556,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BGSScene
 
-// @f4 0x1402c23d0
+// @f4 0x1402c23d0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene {
 struct Holder
 {
@@ -1574,7 +1574,7 @@ void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(Holder* object, const uint
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
-// @f4 0x1402c2410
+// @f4 0x1402c2410  bscore/BSTScatterTable.h:370
 struct Item_1402c2410 {
     uint64_t key;
     uint64_t val;
@@ -1636,7 +1636,7 @@ bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, 
     return inserted;
 }
 
-// @f4 0x1402c2560
+// @f4 0x1402c2560  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator {
 struct Table {
     char header[0x20];
@@ -1657,13 +1657,13 @@ void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocato
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator
 
-// @f4 0x1402c2600
+// @f4 0x1402c2600  shared/tesforms/character/BGSSceneAction.h:162
 // Does nothing (an empty override or callback).
 void BGSSceneAction_SetInput()
 {
 }
 
-// @f4 0x1402c2610
+// @f4 0x1402c2610  shared/tesforms/character/BGSScene.h:600
 namespace ns_BGSScene_SetLastTarget {
 typedef uint64_t code_t(...);
 
@@ -1709,7 +1709,7 @@ void BGSScene_SetLastTarget(uint64_t self,uint64_t apRef)
 }
 }   // namespace ns_BGSScene_SetLastTarget
 
-// @f4 0x1402c26e0
+// @f4 0x1402c26e0  shared/tesforms/character/TESTopic.h:403
 namespace ns_TESTopic_SetSceneforTopic {
 struct MapKey;
 struct MapValue;
@@ -1830,7 +1830,7 @@ void TESTopic_SetSceneforTopic(MapKey *key, MapValue *apScene) {
 }
 }   // namespace ns_TESTopic_SetSceneforTopic
 
-// @f4 0x1429bfea0
+// @f4 0x1429bfea0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase();
@@ -1850,7 +1850,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase
 
-// @f4 0x1429bfed0
+// @f4 0x1429bfed0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1858,7 +1858,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429bfee0
+// @f4 0x1429bfee0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
@@ -1868,7 +1868,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionConversationBase
 
-// @f4 0x1429bfef0
+// @f4 0x1429bfef0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
@@ -1876,7 +1876,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActio
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionConversationBase);
 }
 
-// @f4 0x1429bff00
+// @f4 0x1429bff00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
@@ -1886,7 +1886,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConv
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionConversationBase
 
-// @f4 0x1429bff10
+// @f4 0x1429bff10  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase;
 void* atexit_atonexit(void*);
 
@@ -1894,7 +1894,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConvers
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionConversationBase);
 }
 
-// @f4 0x1429bff20
+// @f4 0x1429bff20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionConversationBase {
 extern float DEG_1_BGSSceneActionConversationBase;
 extern float real_41700000;
@@ -1906,7 +1906,7 @@ void init_DEG_15_BGSSceneActionConversationBase()
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionConversationBase
 
-// @f4 0x1429bff40
+// @f4 0x1429bff40  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSSceneActionConversationBase;
 extern float DEG_1_BGSSceneActionConversationBase;
 
@@ -1915,7 +1915,7 @@ void init_DEG_1_BGSSceneActionConversationBase()
     DEG_1_BGSSceneActionConversationBase = DEG_TO_RAD_BGSSceneActionConversationBase;
 }
 
-// @f4 0x1429bff60
+// @f4 0x1429bff60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSceneActionConversationBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1924,7 +1924,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionConversationBase()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionConversationBase, 0);
 }
 
-// @f4 0x1429bff70
+// @f4 0x1429bff70  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSSceneActionConversationBase;
 extern float fBS2HkScaleSC_BGSSceneActionConversationBase;
 
@@ -1934,7 +1934,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionConversationBase()
     return 1.0f / fHk2BSScaleSC_BGSSceneActionConversationBase;
 }
 
-// @f4 0x1429bff90
+// @f4 0x1429bff90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionConversationBase {
 extern float DEG_15_BGSSceneActionConversationBase;
 extern float fMaxAngleToConsiderForwardC_BGSSceneActionConversationBase;
@@ -1945,7 +1945,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionConversat
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionConversationBase
 
-// @f4 0x1429bffb0
+// @f4 0x1429bffb0  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_BGSSceneActionConversationBase;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionConversationBase;
 
@@ -1954,7 +1954,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionConversationBase = DEG_15_BGSSceneActionConversationBase;
 }
 
-// @f4 0x1429bffd0
+// @f4 0x1429bffd0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionConversationBase {
 extern float DEG_1_BGSSceneActionConversationBase;
 extern float fSmallAngleS_BGSSceneActionConversationBase;
@@ -1965,7 +1965,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSceneActionConversationBase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionConversationBase
 
-// @f4 0x1429bfff0
+// @f4 0x1429bfff0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSSceneActionConversationBase;
 extern float fSmallAngleSpeedS_BGSSceneActionConversationBase;
 
@@ -1974,7 +1974,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionConversationBase()
     fSmallAngleSpeedS_BGSSceneActionConversationBase = DEG_1_BGSSceneActionConversationBase;
 }
 
-// @f4 0x1429c0010
+// @f4 0x1429c0010  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionConversationBase {
 extern "C" float fBS2HkScaleSC_BGSSceneActionConversationBase;
 extern "C" float vBS2HkScaleSC_BGSSceneActionConversationBase;
@@ -1991,7 +1991,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionConversationBase()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionConversationBase
 
-// @f4 0x1429c0040
+// @f4 0x1429c0040  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_BGSSceneActionConversationBase;
 extern "C" float vHk2BSScaleSC_BGSSceneActionConversationBase;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneActionConversationBase;

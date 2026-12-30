@@ -4,7 +4,7 @@
 #include "types/NiAllocator.h"
 #include "types/NiInitOptions.h"
 
-// @f4 0x141b3f360
+// @f4 0x141b3f360  gamebryo/corelibs/nisystem/NiMemManager.cpp:30
 class MemoryManager {
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned);

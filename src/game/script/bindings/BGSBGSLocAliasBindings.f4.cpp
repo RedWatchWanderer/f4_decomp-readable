@@ -15,7 +15,7 @@
 #include "shared/ScriptVirtualMachine.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x1413a9700
+// @f4 0x1413a9700  game/script/bindings/BGSBGSLocAliasBindings.cpp:60
 class BSFixedString {
 public:
     BSFixedString();
@@ -150,7 +150,7 @@ void (*const GameScript_mem_LocationAlias_ForceLocationTo_ref)(BSScript::IVirtua
 
 }
 
-// @f4 0x1413a9e50
+// @f4 0x1413a9e50  bsscript/bsscriptnativefunctionimpl.inl:56
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
 
@@ -201,7 +201,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocAli
 	return this;
 }
 
-// @f4 0x1413aa0a0
+// @f4 0x1413aa0a0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_BGSLocation {
 // The object the native function is bound to.
 struct Self;

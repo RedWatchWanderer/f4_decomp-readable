@@ -14,7 +14,7 @@
 #include "shared/Quad.h"
 #include "types/hkMT19937RandomGenerator.h"
 
-// @f4 0x141ef6e90
+// @f4 0x141ef6e90  Havok/common/base/types/uuid/hkUuid.cpp:111
 namespace ns_hkUuid_ctor_uint {
 // src: PC_PDB_2019 0x141ef6e90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -43,7 +43,7 @@ hkUuid::hkUuid(unsigned int d0, unsigned int d1, unsigned int d2, unsigned int d
 }
 }   // namespace ns_hkUuid_ctor_uint
 
-// @f4 0x141ef6eb0
+// @f4 0x141ef6eb0  Havok/common/base/types/uuid/hkUuid.cpp:120
 namespace ns_hkUuid_ctor_hkFinishLoadedObjectFlag {
 class hkUuid {
 public:
@@ -55,7 +55,7 @@ hkUuid::hkUuid(class hkFinishLoadedObjectFlag)
 }
 }   // namespace ns_hkUuid_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ef6ec0
+// @f4 0x141ef6ec0  Havok/common/base/types/uuid/hkUuid.cpp:63
 namespace ns_hkUuid_getNil {
 extern unsigned char s_nilUuid[];
 
@@ -65,7 +65,7 @@ void* hkUuid_getNil()
 }
 }   // namespace ns_hkUuid_getNil
 
-// @f4 0x141ef6ed0
+// @f4 0x141ef6ed0  Havok/common/base/types/uuid/hkUuid.cpp:70
 namespace ns_hkUuid_isValidUuidString {
 struct Object;
 
@@ -158,7 +158,7 @@ bool hkUuid_isValidUuidString(Object* uuidString)
 }
 }   // namespace ns_hkUuid_isValidUuidString
 
-// @f4 0x141ef6fd0
+// @f4 0x141ef6fd0  Havok/common/base/types/uuid/hkUuid.cpp:123
 namespace ns_hkUuid_setRandom {
 
 class hkUuidPseudoRandomGenerator : public hkReferencedObject, public hkSingleton<hkUuidPseudoRandomGenerator>
@@ -223,7 +223,7 @@ void hkUuid::setRandom()
 }
 }   // namespace ns_hkUuid_setRandom
 
-// @f4 0x141ef70e0
+// @f4 0x141ef70e0  Havok/common/base/types/uuid/hkUuid.cpp:157
 namespace ns_hkUuid_setFromString {
 extern "C" bool hkUuid_isValidUuidString(const char* s);
 extern "C" int hkString_atoull(const char* text, int radix);
@@ -294,7 +294,7 @@ hkResult* hkUuid::setFromString(hkResult* result, char const* uuidString)
 }
 }   // namespace ns_hkUuid_setFromString
 
-// @f4 0x141ef72c0
+// @f4 0x141ef72c0  Havok/common/base/types/uuid/hkUuid.cpp:250
 namespace ns_hkUuid_setCombination {
 // Havok 2014.1 hkUuid.h
 class hkUuid
@@ -344,7 +344,7 @@ void hkUuid::setCombination(const hkUuid& srcUuid1, const hkUuid& srcUuid2)
 }
 }   // namespace ns_hkUuid_setCombination
 
-// @f4 0x141ef7390
+// @f4 0x141ef7390  Havok/common/base/types/uuid/hkUuid.cpp:284
 // src: PC_PDB_2019 0x141ef7390
 struct hkUuid {
   unsigned long long m_lo;
@@ -364,7 +364,7 @@ void hkUuid::setCombination(const hkUuid& srcUuid, const char* combineString)
   *this = tmp;
 }
 
-// @f4 0x141ef7400
+// @f4 0x141ef7400  Havok/common/base/types/uuid/hkUuid.cpp:301
 namespace ns_hkUuid_toString {
 // src: UUID format string referenced by toString.
 extern const char str_8x_4x_4x_2x_2x_2x_2x_2x_2x_2x_2x[];
@@ -395,7 +395,7 @@ const char* hkUuid::toString(hkStringBuf& sbuf) const
 }
 }   // namespace ns_hkUuid_toString
 
-// @f4 0x141ef74d0
+// @f4 0x141ef74d0  Havok/common/base/types/uuid/hkUuid.cpp:54
 namespace ns_hkUuidPseudoRandomGeneratorcreate {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -416,7 +416,7 @@ void hkUuidPseudoRandomGeneratorcreate(void)
 }
 }   // namespace ns_hkUuidPseudoRandomGeneratorcreate
 
-// @f4 0x141ef7560
+// @f4 0x141ef7560  Havok/common/base/types/uuid/hkUuid.cpp:34
 namespace ns_hkUuidPseudoRandomGenerator_ctor {
 extern void* hkUuidPseudoRandomGenerator_vftable;
 extern __time64_t (*imp_time64)(__time64_t*);
@@ -471,7 +471,7 @@ void* hkUuidPseudoRandomGenerator_dtor(hkUuidPseudoRandomGenerator* apArg1)
 }
 }   // namespace ns_hkUuidPseudoRandomGenerator_dtor
 
-// @f4 0x141ef75f0
+// @f4 0x141ef75f0  Havok/common/base/types/uuid/hkUuid.cpp:32
 namespace ns_hkUuidPseudoRandomGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -501,7 +501,7 @@ void hkUuidPseudoRandomGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkUuidPseudoRandomGenerator_operator_new
 
-// @f4 0x141ef7620
+// @f4 0x141ef7620  Havok/common/base/types/uuid/hkUuid.cpp:32
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -516,7 +516,7 @@ void hkUuidPseudoRandomGenerator_operator_delete(GameObject* object, uint64_t in
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x142b14e00
+// @f4 0x142b14e00  Havok/common/base/types/uuid/hkUuid.cpp:54
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkUuidPseudoRandomGenerator_m_next;
@@ -529,7 +529,7 @@ void init_hkSingletonRegisterhkUuidPseudoRandomGenerator() {
     hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkUuidPseudoRandomGenerator;
 }
 
-// @f4 0x142b14e20
+// @f4 0x142b14e20  Havok/common/base/types/uuid/hkUuid.cpp:60
 
 extern "C" Quad* hkUuid_ctor_uint(Quad* self, int32_t first, int32_t second, int32_t third,
                                int32_t fourth);

@@ -24,7 +24,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140842090
+// @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -44,7 +44,7 @@ bool AimModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem
 }
 }   // namespace ns_AimModel_lambda_3917b636_operator_call
 
-// @f4 0x1408420e0
+// @f4 0x1408420e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -71,7 +71,7 @@ bool AimModel_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_AimModel_lambda_4b841932_operator_call
 
-// @f4 0x140842150
+// @f4 0x140842150  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -96,7 +96,7 @@ int AimModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
     return true;
 }
 
-// @f4 0x1408421b0
+// @f4 0x1408421b0  bsmain/Setting.h:728
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -125,7 +125,7 @@ uint32_t AimModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void*
     return 1;
 }
 
-// @f4 0x1408421f0
+// @f4 0x1408421f0  game/ai/combat/AimModel.cpp:81
 namespace ns_AimModel_Component_dtor {
 // The destructor of AimModel::Component: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -142,19 +142,19 @@ AimModel::Component::~Component()
 }
 }   // namespace ns_AimModel_Component_dtor
 
-// @f4 0x140842210
+// @f4 0x140842210  game/ai/combat/AimModel.cpp:82
 // Does nothing (an empty override or callback).
 void AimModel_Component_Update()
 {
 }
 
-// @f4 0x140842220
+// @f4 0x140842220  game/ai/combat/AimModel.cpp:83
 // Does nothing (an empty override or callback).
 void AimModel_Component_ApplyAimAdjust()
 {
 }
 
-// @f4 0x140842230
+// @f4 0x140842230  game/ai/combat/AimModel.cpp:92
 struct Object;
 
 #pragma pack(push, 1)
@@ -202,13 +202,13 @@ Object* AimModel_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64
 	return apThis;
 }
 
-// @f4 0x1408422e0
+// @f4 0x1408422e0  game/ai/combat/AimModel.cpp:97
 // Does nothing (an empty override or callback).
 void AimModel_dtor()
 {
 }
 
-// @f4 0x1408429a0
+// @f4 0x1408429a0  game/ai/combat/AimModel.cpp:206
 namespace ns_AimModel_ApplyShotRecoil {
 enum GunState { Sighted = 6, FireSighted = 8 };
 struct Actor {
@@ -293,7 +293,7 @@ void AimModel::ApplyShotRecoil() {
 }
 }   // namespace ns_AimModel_ApplyShotRecoil
 
-// @f4 0x140842c40
+// @f4 0x140842c40  game/ai/combat/AimModel.cpp:288
 namespace ns_AimModel_GetFireConeRadiusExtents {
 enum GunState { Sighted = 6, FireSighted = 8 };
 struct Actor;
@@ -417,7 +417,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
 }
 }   // namespace ns_AimModel_GetFireConeRadiusExtents
 
-// @f4 0x140842f40
+// @f4 0x140842f40  game/ai/combat/AimModel.cpp:355
 struct Blend
 {
     float AimModel_GetFireConeRadius();
@@ -436,7 +436,7 @@ float Blend::AimModel_GetFireConeRadius()
     return (to - from) * amount + from;
 }
 
-// @f4 0x140843130
+// @f4 0x140843130  game/ai/AIProcess.h:1380
 namespace ns_AimModel_lambda_6bae4bf4_operator_call {
 class VisitedItem;
 
@@ -450,7 +450,7 @@ uint32_t AimModel_lambda_6bae4bf4_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_AimModel_lambda_6bae4bf4_operator_call
 
-// @f4 0x140843160
+// @f4 0x140843160  game/ai/AIProcess.h:1395
 namespace ns_AimModel_lambda_4a983c78_operator_call {
 class VisitedItem;
 
@@ -464,7 +464,7 @@ uint32_t AimModel_lambda_4a983c78_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_AimModel_lambda_4a983c78_operator_call
 
-// @f4 0x140843180
+// @f4 0x140843180  game/ai/combat/AimModel.cpp:149
 namespace ns_AimModel_lambda_f0b5c00c_operator_call {
 // src: PC_PDB_2019 0x140843180
 
@@ -481,7 +481,7 @@ float AimModelDistanceSqFunctor::operator()(float afAngle1, float afRadius1, flo
 }
 }   // namespace ns_AimModel_lambda_f0b5c00c_operator_call
 
-// @f4 0x1408431f0
+// @f4 0x1408431f0  game/ai/combat/AimModel.cpp:149
 namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl {
 extern float BSAngleWrapAndAbs(float angle);
 
@@ -492,7 +492,7 @@ extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, floa
 }
 }   // namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl
 
-// @f4 0x140843290
+// @f4 0x140843290  game/ai/combat/AimModel.cpp:335
 namespace ns_AimModel_lambda_28bbe9e8_operator_call {
 // src: reasoned name. The actor the event is about: what it is sent to at +0x88.
 struct EventActor {
@@ -532,7 +532,7 @@ uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, Link
 }
 }   // namespace ns_AimModel_lambda_28bbe9e8_operator_call
 
-// @f4 0x1408432e0
+// @f4 0x1408432e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_44b991b4_operator_call {
 class RegistryItem;
 
@@ -552,7 +552,7 @@ bool AimModel_lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem
 }
 }   // namespace ns_AimModel_lambda_44b991b4_operator_call
 
-// @f4 0x140843360
+// @f4 0x140843360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_e7434047_operator_call {
 class RegistryItem;
 
@@ -572,7 +572,7 @@ bool AimModel_lambda_e7434047_operator_call(const RegistryKey* key, RegistryItem
 }
 }   // namespace ns_AimModel_lambda_e7434047_operator_call
 
-// @f4 0x140843410
+// @f4 0x140843410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModel_lambda_759377ae_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -584,7 +584,7 @@ bool AimModel_lambda_759377ae_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_AimModel_lambda_759377ae_operator_call
 
-// @f4 0x140843430
+// @f4 0x140843430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModel_lambda_759377ae_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -598,7 +598,7 @@ bool AimModel_lambda_759377ae_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_AimModel_lambda_759377ae_helper_func_cdecl
 
-// @f4 0x140843480
+// @f4 0x140843480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModel_lambda_7186d0a3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -618,7 +618,7 @@ bool AimModel_lambda_7186d0a3_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_AimModel_lambda_7186d0a3_operator_call
 
-// @f4 0x1408434d0
+// @f4 0x1408434d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModel_lambda_7186d0a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -638,7 +638,7 @@ bool AimModel_lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_AimModel_lambda_7186d0a3_helper_func_cdecl
 
-// @f4 0x140843550
+// @f4 0x140843550  game/ai/AIProcess.h:1441
 namespace ns_AimModel_lambda_cd81819d_operator_call {
 struct Target;
 
@@ -659,7 +659,7 @@ int AimModel_lambda_cd81819d_operator_call(TypeMatcher* matcher, Form** arEquipp
 }
 }   // namespace ns_AimModel_lambda_cd81819d_operator_call
 
-// @f4 0x140843590
+// @f4 0x140843590  game/ai/AIProcess.h:1453
 namespace ns_AimModel_lambda_b6543f91_operator_call {
 class VisitedItem;
 
@@ -674,7 +674,7 @@ uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holde
 }
 }   // namespace ns_AimModel_lambda_b6543f91_operator_call
 
-// @f4 0x1408435c0
+// @f4 0x1408435c0  game/ai/AIProcess.h:1453
 namespace ns_AimModel_lambda_2024637e_operator_call {
 // src: reasoned name. The target whose handler is at +0x88.
 struct HandledTarget {
@@ -720,7 +720,7 @@ uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, Ref
 }
 }   // namespace ns_AimModel_lambda_2024637e_operator_call
 
-// @f4 0x140843630
+// @f4 0x140843630  game/ai/AIProcess.h:1441
 namespace ns_AimModel_lambda_87045905_operator_call {
 struct Target;
 
@@ -741,7 +741,7 @@ int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** arEquipp
 }
 }   // namespace ns_AimModel_lambda_87045905_operator_call
 
-// @f4 0x140843690
+// @f4 0x140843690  game/ai/AIProcess.h:1441
 namespace ns_AimModel_lambda_40d6f3c0_operator_call {
 struct Inner { char pad[0x88]; void* field88; };
 struct Pair { Inner* first; void* second; };
@@ -767,7 +767,7 @@ int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* arEquippedItem)
 }
 }   // namespace ns_AimModel_lambda_40d6f3c0_operator_call
 
-// @f4 0x1408436f0
+// @f4 0x1408436f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float {
 struct Pair
 {
@@ -802,7 +802,7 @@ uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float(Scr
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float
 
-// @f4 0x1408437b0
+// @f4 0x1408437b0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0 {
 namespace BSContainer
 {
@@ -929,7 +929,7 @@ template BSContainer::ForEachResult BSTArray<EquippedItem>::ForEach<lambda_40d6f
     const lambda_40d6f3c05cccfaa51bba349557747f15& functor) const;
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0
 
-// @f4 0x140843870
+// @f4 0x140843870  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_2024637e {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -964,7 +964,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_2024637e
 
-// @f4 0x140843920
+// @f4 0x140843920  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8 {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -1009,7 +1009,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(AIProcess* self, void* arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8
 
-// @f4 0x1408439c0
+// @f4 0x1408439c0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_float_float_ctor {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1033,7 +1033,7 @@ ScrapArray8* BSScrapArray_BSTTuple_float_float_ctor(ScrapArray8* array, uint32_t
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_float_ctor
 
-// @f4 0x140843a30
+// @f4 0x140843a30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1081,7 +1081,7 @@ void BSTTupleFloatFloatArrayScrap::BSScrapArray_BSTTuple_float_float_dtor()
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_float_dtor
 
-// @f4 0x140843ae0
+// @f4 0x140843ae0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1135,7 +1135,7 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
     return this;
 }
 
-// @f4 0x140843b70
+// @f4 0x140843b70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1151,7 +1151,7 @@ uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized(Sc
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140843bb0
+// @f4 0x140843bb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1177,7 +1177,7 @@ void NiCamera::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool ab
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear
 
-// @f4 0x140843bf0
+// @f4 0x140843bf0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1198,7 +1198,7 @@ bool ScrapPointerArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Init
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140843c30
+// @f4 0x140843c30  shared/ai/ActorValue.h:238
 namespace ns_ActorValue_QPERCEPTION_CONDITION {
 // src: reasoned name. What the getter returns: a record whose word at +0x178 is wanted.
 struct GotRecord178 {
@@ -1215,7 +1215,7 @@ void* ActorValue_QPERCEPTION_CONDITION(void* source)
 }
 }   // namespace ns_ActorValue_QPERCEPTION_CONDITION
 
-// @f4 0x142a70310
+// @f4 0x142a70310  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel();
@@ -1235,7 +1235,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimMod
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel
 
-// @f4 0x142a70340
+// @f4 0x142a70340  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1244,7 +1244,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a70350
+// @f4 0x142a70350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel();
 void atexit_atonexit(void (*cleanup)());
@@ -1256,7 +1256,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel
 
-// @f4 0x142a70360
+// @f4 0x142a70360  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel();
 void atexit_atonexit(void (*cleanup)());
@@ -1268,7 +1268,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel
 
-// @f4 0x142a70370
+// @f4 0x142a70370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel();
 void atexit_atonexit(void (*cleanup)());
@@ -1280,7 +1280,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel
 
-// @f4 0x142a70380
+// @f4 0x142a70380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel();
 void atexit_atonexit(void (*cleanup)());
@@ -1292,7 +1292,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel
 
-// @f4 0x142a70390
+// @f4 0x142a70390  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AimModel {
 extern float DEG_1_AimModel;
 extern float real_41700000;
@@ -1304,7 +1304,7 @@ void init_DEG_15_AimModel()
 }
 }   // namespace ns_init_DEG_15_AimModel
 
-// @f4 0x142a703b0
+// @f4 0x142a703b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AimModel {
 extern float DEG_TO_RAD_AimModel;
 extern float DEG_1_AimModel;
@@ -1315,7 +1315,7 @@ void init_DEG_1_AimModel()
 }
 }   // namespace ns_init_DEG_1_AimModel
 
-// @f4 0x142a703d0
+// @f4 0x142a703d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AimModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1324,7 +1324,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AimModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModel, 0);
 }
 
-// @f4 0x142a70910
+// @f4 0x142a70910  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModel {
 extern float fHk2BSScaleSC_AimModel;
 extern float fBS2HkScaleSC_AimModel;
@@ -1336,7 +1336,7 @@ float init_bhkConvert_fBS2HkScaleSC_AimModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModel
 
-// @f4 0x142a70930
+// @f4 0x142a70930  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModel {
 extern float DEG_15_AimModel;
 extern float fMaxAngleToConsiderForwardC_AimModel;
@@ -1347,7 +1347,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModel
 
-// @f4 0x142a70950
+// @f4 0x142a70950  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModel {
 extern float DEG_15_AimModel;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModel;
@@ -1358,7 +1358,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModel
 
-// @f4 0x142a70970
+// @f4 0x142a70970  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AimModel {
 extern float DEG_1_AimModel;
 extern float fSmallAngleS_AimModel;
@@ -1369,7 +1369,7 @@ void init_Movement_Constants_fSmallAngleS_AimModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AimModel
 
-// @f4 0x142a70990
+// @f4 0x142a70990  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AimModel {
 extern float DEG_1_AimModel;
 extern float fSmallAngleSpeedS_AimModel;
@@ -1380,7 +1380,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AimModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AimModel
 
-// @f4 0x142a70a70
+// @f4 0x142a70a70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AimModel {
 extern float fBS2HkScaleSC_AimModel;
 extern float vBS2HkScaleSC_AimModel;
@@ -1395,7 +1395,7 @@ void init_bhkConvert_vBS2HkScaleSC_AimModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AimModel
 
-// @f4 0x142a70aa0
+// @f4 0x142a70aa0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AimModel {
 extern float fHk2BSScaleSC_AimModel;
 extern float vHk2BSScaleSC_AimModel;

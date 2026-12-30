@@ -12,7 +12,7 @@
 #include "types/hclBufferUsageTracker.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e36a60
+// @f4 0x141e36a60  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:24
 // src: PC_PDB_2019 0x141e36a60 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -47,7 +47,7 @@ uint64_t hclSkinOperator_ctor(uint8_t* self)
     return (uint64_t)self;
 }
 
-// @f4 0x141e36c30
+// @f4 0x141e36c30  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:38
 class hclSkinOperator;
 
 unsigned int hclSkinOperator_spuElfsSupported(const hclSkinOperator*)
@@ -55,14 +55,14 @@ unsigned int hclSkinOperator_spuElfsSupported(const hclSkinOperator*)
     return 0x1u;
 }
 
-// @f4 0x141e36c40
+// @f4 0x141e36c40  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:43
 unsigned char* hclSkinOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141e36c50
+// @f4 0x141e36c50  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:252
 namespace ns_hclSkinOperator_getBufferUsage {
 struct hclBufferUsage {
     enum Component : int { POSITION, NORMAL, TANGENT, BITANGENT };
@@ -124,7 +124,7 @@ void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
 }
 }   // namespace ns_hclSkinOperator_getBufferUsage
 
-// @f4 0x141e36d80
+// @f4 0x141e36d80  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:295
 namespace ns_hclSkinOperator_getTransformSetUsage {
 struct hclSkinOperator
 {
@@ -158,7 +158,7 @@ void hclSkinOperator_getTransformSetUsage(const hclSkinOperator* owner, void* tr
 }
 }   // namespace ns_hclSkinOperator_getTransformSetUsage
 
-// @f4 0x141e37f70
+// @f4 0x141e37f70  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:562
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_convertTransformToDualQuaternion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -195,7 +195,7 @@ void _convertTransformToDualQuaternion(
 }   // namespace ns_convertTransformToDualQuaternion
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e4eaf0
+// @f4 0x141e4eaf0  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:111
 namespace ns_hclSkinOperator_executeCpu_DualQuaternionSkinning {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
 extern char str_Et[];          // timer end command string
@@ -449,7 +449,7 @@ void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& 
 }
 }   // namespace ns_hclSkinOperator_executeCpu_DualQuaternionSkinning
 
-// @f4 0x141e4ee90
+// @f4 0x141e4ee90  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:111
 namespace ns_hclSkinOperator_executeCpu_LinearBlendSkinning {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
 extern char str_Et[];          // timer end command string
@@ -703,7 +703,7 @@ void hclSkinOperator::executeCpu<LinearBlendSkinning>(hclSkinningParameters& par
 }
 }   // namespace ns_hclSkinOperator_executeCpu_LinearBlendSkinning
 
-// @f4 0x141e4f230
+// @f4 0x141e4f230  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hclDualQuaternion {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -736,7 +736,7 @@ hclDualQuaternion* hkAllocateStack_hclDualQuaternion(int n) {
 }
 }   // namespace ns_hkAllocateStack_hclDualQuaternion
 
-// @f4 0x141e4f280
+// @f4 0x141e4f280  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hclDualQuaternion {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -768,7 +768,7 @@ void hkDeallocateStack_hclDualQuaternion(char* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hclDualQuaternion
 
-// @f4 0x141e5ed30
+// @f4 0x141e5ed30  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hclDualQuaternion_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -849,7 +849,7 @@ hkLocalArray<hclDualQuaternion>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_hclDualQuaternion_ctor
 
-// @f4 0x141e5edb0
+// @f4 0x141e5edb0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkMatrix4f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -954,7 +954,7 @@ hclSkinningParameters* hclSkinningParameters_ctor(hclSkinningParameters* apThis)
 }
 }   // namespace ns_hclSkinningParameters_ctor
 
-// @f4 0x141e5ee60
+// @f4 0x141e5ee60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -976,7 +976,7 @@ void hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor(PhysicsArrayStorage
 }
 }   // namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e5ef90
+// @f4 0x141e5ef90  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMatrix4f_dtor {
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1140,14 +1140,14 @@ extern "C" Cls* hclBuffer_operator_assign(Cls* self, const Cls* other)
 }
 }   // namespace ns_hclBuffer_operator_assign
 
-// @f4 0x141e5f170
+// @f4 0x141e5f170  Havok/common/base/container/array/hkarray.inl:20
 // Returns the address of 16-bit entry `index` of the array the object points to.
 int16_t* hkArrayBase_hclSkinOperator_BoneInfluence_operator_index(int16_t** array, int index)
 {
     return *array + index;
 }
 
-// @f4 0x141e5f180
+// @f4 0x141e5f180  Havok/common/base/math/matrix/hkMatrix4f.inl:511
 namespace ns_hkMatrix4f_add_hclSkinOperatorCpu {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix4f.h and hkMatrix4f.inl,
 // Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
@@ -1208,7 +1208,7 @@ void hkMatrix4f::_add(const hkMatrix4f& a)
 }
 }   // namespace ns_hkMatrix4f_add_hclSkinOperatorCpu
 
-// @f4 0x141e5f1b0
+// @f4 0x141e5f1b0  Havok/common/base/container/array/hkarray.inl:169
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 struct Allocator {
     virtual void slot0();
@@ -1232,7 +1232,7 @@ void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocato
     capacity = 0x80000000;
 }
 
-// @f4 0x141e5f230
+// @f4 0x141e5f230  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:588
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1378,7 +1378,7 @@ void hclSkinOperator::buildCompositeMatrices(hkArray<hkMatrix4f>& compositeMatri
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141e5f790
+// @f4 0x141e5f790  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:661
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclSkinOperator_buildDualQuaternions {
@@ -1544,7 +1544,7 @@ void hclSkinOperator::buildDualQuaternions(hkArray<hclDualQuaternion, hkContaine
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e5fad0
+// @f4 0x141e5fad0  Havok/cloth/cloth/buffer/utils/hclBufferUtils.inl:225
 namespace ns_hclBufferUtils_clampBuffer {
 struct hclBuffer;
 struct Object2;
@@ -1602,7 +1602,7 @@ void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, 
 }
 }   // namespace ns_hclBufferUtils_clampBuffer
 
-// @f4 0x141e5fb70
+// @f4 0x141e5fb70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;

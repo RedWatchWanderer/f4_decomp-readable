@@ -38,7 +38,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1427d4dd0
+// @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
 class BSShader;
 extern void* BSShaderManager_pspShader[];
@@ -49,7 +49,7 @@ void* BSShaderManager_GetShader(int32_t aiShaderIndex)
 }
 }   // namespace ns_BSShaderManager_GetShader
 
-// @f4 0x1427d4df0
+// @f4 0x1427d4df0  bsshader/BSShaderManager.cpp:559
 
 struct Object;
 struct Object2;
@@ -204,7 +204,7 @@ void BSShaderManager::Free(bool apArg1)
 }
 
 
-// @f4 0x1427d5c60
+// @f4 0x1427d5c60  bsshader/BSShaderManager.cpp:630
 namespace ns_BSShaderManager_Reinitialize {
 struct MemoryManager;
 
@@ -251,7 +251,7 @@ void BSShaderManager_Reinitialize()
 }
 }   // namespace ns_BSShaderManager_Reinitialize
 
-// @f4 0x1427d5d40
+// @f4 0x1427d5d40  bsshader/BSShaderManager.cpp:663
 
 // Reference: FO3 stream loader registration; target strings and factory addresses checked in private image.
 struct Object;
@@ -305,7 +305,7 @@ void BSShaderManager::RegisterStreamables(){
 }
 
 
-// @f4 0x1427d5ef0
+// @f4 0x1427d5ef0  bsshader/BSShaderManager.cpp:202
 namespace ns_BSShaderManager_State_ctor {
 
 
@@ -504,7 +504,7 @@ State* BSShaderManager_State_ctor(State* pState)
 }
 }   // namespace ns_BSShaderManager_State_ctor
 
-// @f4 0x1427d60b0
+// @f4 0x1427d60b0  bsshader/BSShaderManager.cpp:226
 namespace ns_BSShaderManager_State_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -542,7 +542,7 @@ void BSShaderManager_State_dtor(uint64_t self)
 }
 }   // namespace ns_BSShaderManager_State_dtor
 
-// @f4 0x1427d6100
+// @f4 0x1427d6100  bsshader/BSShaderManager.cpp:544
 
 extern uint8_t BSShaderManager_St_bInterior;
 extern float BSShadowLight_fFadeDistance;
@@ -556,7 +556,7 @@ void BSShaderManager::SetInterior(bool value)
 }
 
 
-// @f4 0x1427d6130
+// @f4 0x1427d6130  bsshader/BSShaderManager.cpp:731
 namespace ns_BSShaderManager_SetEmittanceRecurse {
 class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(void* arg1, void** arg2);
@@ -571,7 +571,7 @@ extern "C" void BSShaderManager_SetEmittanceRecurse(NiAVObject* apObject, void* 
 }
 }   // namespace ns_BSShaderManager_SetEmittanceRecurse
 
-// @f4 0x1427d6160
+// @f4 0x1427d6160  bsshader/BSShaderManager.cpp:770
 namespace ns_BSShaderManager_SetExternalEmittanceRecurse {
 class NiAVObject;
 class NiColor;
@@ -587,7 +587,7 @@ extern "C" void BSShaderManager_SetExternalEmittanceRecurse(NiAVObject* apObject
 }
 }   // namespace ns_BSShaderManager_SetExternalEmittanceRecurse
 
-// @f4 0x1427d6190
+// @f4 0x1427d6190  bsshader/BSShaderManager.cpp:784
 
 class ShadowSceneNode;
 extern void* BSShaderManager_St[];
@@ -599,7 +599,7 @@ void BSShaderManager::SetShadowSceneNode(int32_t index, ShadowSceneNode* value)
 }
 
 
-// @f4 0x1427d61b0
+// @f4 0x1427d61b0  bsshader/BSShaderManager.cpp:798
 namespace ns_BSShaderManager_SetFogProperty {
 extern void* BSShaderManager_St[];
 void ShadowSceneNode_SetFogProperty(void* entry);
@@ -611,7 +611,7 @@ void BSShaderManager_SetFogProperty(int32_t aiShadowSceneNode)
 }
 }   // namespace ns_BSShaderManager_SetFogProperty
 
-// @f4 0x1427d61d0
+// @f4 0x1427d61d0  bsshader/BSShaderManager.cpp:793
 namespace ns_BSShaderManager_GetFogProperty {
 class BSFogProperty;
 extern void* BSShaderManager_St[];
@@ -623,7 +623,7 @@ void* BSShaderManager_GetFogProperty(int32_t aiShadowSceneNode)
 }
 }   // namespace ns_BSShaderManager_GetFogProperty
 
-// @f4 0x1427d6390
+// @f4 0x1427d6390  bsshader/BSShaderManager.cpp:1072
 
 int32_t BSTextureDB_Reload(const char* text);
 
@@ -637,7 +637,7 @@ bool BSShaderManager::ReloadTexture(const char* text)
 }
 
 
-// @f4 0x1427d63c0
+// @f4 0x1427d63c0  bsshader/BSShaderManager.cpp:1097
 
 extern uint32_t BSShaderManager_usRenderMode;
 extern void* BSShaderAccumulator_pRegisterObjectFunc[];
@@ -662,7 +662,7 @@ void BSShaderManager::SetRenderMode(uint32_t index)
 }
 
 
-// @f4 0x1427d6420
+// @f4 0x1427d6420  bsshader/BSShaderManager.cpp:1398
 namespace ns_BSShaderManager_SetFlatAmbientColor {
 class NiPoint4 {
 public:
@@ -715,7 +715,7 @@ void BSShaderManager::SetFlatAmbientColor(const NiColor& arColor) {
 }
 }   // namespace ns_BSShaderManager_SetFlatAmbientColor
 
-// @f4 0x1427d64e0
+// @f4 0x1427d64e0  bsshader/BSShaderManager.cpp:1428
 namespace ns_BSShaderManager_SetDirectionalAmbientColors {
 struct NiColor {
     float x, y, z;
@@ -787,7 +787,7 @@ void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* aColorA, const 
 }
 }   // namespace ns_BSShaderManager_SetDirectionalAmbientColors
 
-// @f4 0x1427d67b0
+// @f4 0x1427d67b0  bsshader/BSShaderManager.cpp:1471
 namespace ns_BSShaderManager_GetDirectionalAmbientColors {
 struct AxisPoint {
     float x, y, z;
@@ -861,7 +861,7 @@ void BSShaderManager_GetDirectionalAmbientColors(AxisLine *aOutColorsA, bool abO
 }
 }   // namespace ns_BSShaderManager_GetDirectionalAmbientColors
 
-// @f4 0x1427d69c0
+// @f4 0x1427d69c0  bsshader/BSShaderManager.cpp:1514
 namespace ns_BSShaderManager_SetLocalDirectionalAmbientColors {
 struct AxisPoint {
     float x, y, z;
@@ -924,7 +924,7 @@ void BSShaderManager_SetLocalDirectionalAmbientColors(const AxisLine* aColorA)
 }
 }   // namespace ns_BSShaderManager_SetLocalDirectionalAmbientColors
 
-// @f4 0x1427d6c20
+// @f4 0x1427d6c20  bsshader/BSShaderManager.cpp:1551
 namespace ns_BSShaderManager_GetLocalDirectionalAmbientColors {
 struct AxisPoint {
     union {
@@ -1013,7 +1013,7 @@ void BSShaderManager_GetLocalDirectionalAmbientColors(AxisLine* aOutColorsA, boo
 }
 }   // namespace ns_BSShaderManager_GetLocalDirectionalAmbientColors
 
-// @f4 0x1427d6e30
+// @f4 0x1427d6e30  bsshader/BSShaderManager.cpp:1599
 
 // Does nothing (an empty override or callback).
 void BSShaderManager::UpdateSLIMode()
@@ -1021,7 +1021,7 @@ void BSShaderManager::UpdateSLIMode()
 }
 
 
-// @f4 0x1427d6e40
+// @f4 0x1427d6e40  bsshader/BSShaderManager.cpp:818
 namespace ns_BSShaderManager_ReloadShaders_bool {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t BSShaderManager_pspShader[];
@@ -1059,7 +1059,7 @@ void BSShaderManager_ReloadShaders_bool(bool abClear)
 }
 }   // namespace ns_BSShaderManager_ReloadShaders_bool
 
-// @f4 0x1427d6ec0
+// @f4 0x1427d6ec0  bsshader/BSShaderManager.cpp:858
 namespace ns_BSShaderManager_ReloadShaders_char {
 // Does nothing (an empty override or callback).
 void BSShaderManager_ReloadShaders_char()
@@ -1067,7 +1067,7 @@ void BSShaderManager_ReloadShaders_char()
 }
 }   // namespace ns_BSShaderManager_ReloadShaders_char
 
-// @f4 0x1427d6ed0
+// @f4 0x1427d6ed0  bsshader/BSShaderManager.cpp:883
 namespace ns_BSShaderManager_RegisterShaderLoader {
 // Does nothing (an empty override or callback).
 void BSShaderManager_RegisterShaderLoader()
@@ -1075,13 +1075,13 @@ void BSShaderManager_RegisterShaderLoader()
 }
 }   // namespace ns_BSShaderManager_RegisterShaderLoader
 
-// @f4 0x1427d6ee0
+// @f4 0x1427d6ee0  bsshader/BSShaderManager.cpp:900
 // Does nothing (an empty override or callback).
 void BSShaderManager_UnregisterShaderLoader()
 {
 }
 
-// @f4 0x1427d6ef0
+// @f4 0x1427d6ef0  bsshader/BSShaderManager.cpp:916
 // BSShaderManager::SetLoadedRange  // src: PDB 1.10.155
 // Stores the loaded rectangle's centre and half-extents into the global range.
 
@@ -1108,7 +1108,7 @@ void BSShaderManager_SetLoadedRange(tagRECT* apLoadedRect)
     BSShaderManager_St_LoadedRange_a = (float)halfHeight;
 }
 
-// @f4 0x1427d6f60
+// @f4 0x1427d6f60  bsshader/BSShaderManager.cpp:1584
 namespace ns_BSShaderManager_ClearAllRenderPasses {
 struct Node
 {
@@ -1145,7 +1145,7 @@ void BSShaderManager_ClearAllRenderPasses()
 }
 }   // namespace ns_BSShaderManager_ClearAllRenderPasses
 
-// @f4 0x1427d6ff0
+// @f4 0x1427d6ff0  bsshader/BSShaderManager.cpp:694
 namespace ns_BSShaderManager_GetCurrentAccumulator {
 class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
@@ -1156,7 +1156,7 @@ void* BSShaderManager_GetCurrentAccumulator()
 }
 }   // namespace ns_BSShaderManager_GetCurrentAccumulator
 
-// @f4 0x1427d7000
+// @f4 0x1427d7000  bsshader/BSShaderManager.cpp:702
 
 class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
@@ -1167,7 +1167,7 @@ void BSShaderManager::SetCurrentAccumulator(BSShaderAccumulator* rcx)
 }
 
 
-// @f4 0x1427d7010
+// @f4 0x1427d7010  bsshader/BSShaderManager.cpp:1139
 namespace ns_BSShaderManager_RecursiveSetForcedDarkness {
 struct FloatTarget
 {
@@ -1229,7 +1229,7 @@ void BSShaderManager_RecursiveSetForcedDarkness(Parent* apObj, float afForcedDar
 }
 }   // namespace ns_BSShaderManager_RecursiveSetForcedDarkness
 
-// @f4 0x1427d70d0
+// @f4 0x1427d70d0  bsshader/BSShaderManager.cpp:1180
 
 // Does nothing (an empty override or callback).
 void BSShaderManager::ClearAllShaderPassStages()
@@ -1237,7 +1237,7 @@ void BSShaderManager::ClearAllShaderPassStages()
 }
 
 
-// @f4 0x1427d70e0
+// @f4 0x1427d70e0  bsshader/BSShaderManager.cpp:1188
 
 extern float real_3c8efa2e;  // degrees to radians
 extern float real_3f278d36;  // reference half angle, radians
@@ -1255,7 +1255,7 @@ void BSShaderManager::SetFOV(float fieldOfView) {
 }
 
 
-// @f4 0x1427d7270
+// @f4 0x1427d7270  bsshader/BSShaderManager.cpp:1348
 namespace ns_BSShaderManager_AddToMapForInstancing {
 class NiNode;
 extern char BSShaderManager_IMap[];
@@ -1269,7 +1269,7 @@ void* BSShaderManager_AddToMapForInstancing(NiNode* apSceneRoot)
 }
 }   // namespace ns_BSShaderManager_AddToMapForInstancing
 
-// @f4 0x1427d72a0
+// @f4 0x1427d72a0  bsshader/BSShaderManager.cpp:1358
 namespace ns_BSShaderManager_FinishInstancing {
 // src: PC_PDB_2019 0x1427d72a0
 
@@ -1335,7 +1335,7 @@ void BSShaderManager::FinishInstancing()
 }
 }   // namespace ns_BSShaderManager_FinishInstancing
 
-// @f4 0x1427d7350
+// @f4 0x1427d7350  bsshader/BSShaderManager.cpp:347
 namespace ns_BSShaderManager_ctor {
 class NiTexture:public NiRefObject {};
 class BSShaderManager {
@@ -1367,7 +1367,7 @@ BSShaderManager::BSShaderManager() {
 }
 }   // namespace ns_BSShaderManager_ctor
 
-// @f4 0x1427d7460
+// @f4 0x1427d7460  bsshader/BSShaderManager.cpp:1361
 namespace ns_BSShaderManager_lambda_76939555_operator_call {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1543,7 +1543,7 @@ uint32_t Unknown_Visitor::BSShaderManager_lambda_76939555_operator_call(void* pa
 }
 }   // namespace ns_BSShaderManager_lambda_76939555_operator_call
 
-// @f4 0x1427d7680
+// @f4 0x1427d7680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderManager_lambda_c2cd3784_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1556,7 +1556,7 @@ bool BSShaderManager_lambda_c2cd3784_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_BSShaderManager_lambda_c2cd3784_operator_call
 
-// @f4 0x1427d7710
+// @f4 0x1427d7710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderManager_lambda_641810c8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1569,7 +1569,7 @@ bool BSShaderManager_lambda_641810c8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSShaderManager_lambda_641810c8_operator_call
 
-// @f4 0x1427d7730
+// @f4 0x1427d7730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderManager_lambda_641810c8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1581,7 +1581,7 @@ bool BSShaderManager_lambda_641810c8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShaderManager_lambda_641810c8_helper_func_cdecl
 
-// @f4 0x1427d77f0
+// @f4 0x1427d77f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager {
 struct Node {
     uint64_t key;
@@ -1620,7 +1620,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSSh
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager
 
-// @f4 0x1427d7860
+// @f4 0x1427d7860  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSReloadShaderI {
 struct Slot {
     void* field_00;
@@ -1677,7 +1677,7 @@ void BSTScatterTableBase_KillTable_BSReloadShaderI(Container* container, void (*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSReloadShaderI
 
-// @f4 0x1427d7920
+// @f4 0x1427d7920  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint64_BSGeometry {
 struct PoolAllocator;
 
@@ -1717,7 +1717,7 @@ void BSTScatterTableBase_KillTable_uint64_BSGeometry(PoolOwner* owner, void (*aF
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSGeometry
 
-// @f4 0x1427d79e0
+// @f4 0x1427d79e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_76939555 {
 // One chained hash-map slot.  src: reasoned name
 struct MapEntry
@@ -1782,7 +1782,7 @@ void BSTScatterTableBase_KillTable_lambda_76939555(HashMap* map, EntryOwner* aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_76939555
 
-// @f4 0x1427d7aa0
+// @f4 0x1427d7aa0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -1857,7 +1857,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoO
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor
 
-// @f4 0x1427d7c10
+// @f4 0x1427d7c10  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1875,7 +1875,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKernel
 
-// @f4 0x1427d7ca0
+// @f4 0x1427d7ca0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap {
 struct TraversalVisitor;
 
@@ -1905,7 +1905,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVOb
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap
 
-// @f4 0x1427d7d70
+// @f4 0x1427d7d70  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor {
 struct Node;
 struct Leaf;
@@ -1955,7 +1955,7 @@ int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* apAVObj
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor
 
-// @f4 0x1427d7e30
+// @f4 0x1427d7e30  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor {
 struct Node;
 struct Leaf;
@@ -2005,7 +2005,7 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject*
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor
 
-// @f4 0x1427d7f10
+// @f4 0x1427d7f10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -2021,7 +2021,7 @@ void* BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1427d7f30
+// @f4 0x1427d7f30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -2037,7 +2037,7 @@ void* BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1427d7f50
+// @f4 0x1427d7f50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -2053,7 +2053,7 @@ void* BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1427d81b0
+// @f4 0x1427d81b0  bsmain/Setting.h:992
 namespace ns_SettingT_INIPrefSettingCollection_ctor_BSShaderManager {
 extern "C" {
     extern void* SettingT_INIPrefSettingCollection_vftable[];
@@ -2088,7 +2088,7 @@ Setting::Setting(void* apID, void* apString)
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_BSShaderManager
 
-// @f4 0x1427d8260
+// @f4 0x1427d8260  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor {
 struct BSGeometry;  // BSGeometry
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2113,7 +2113,7 @@ void BSGeometryPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1427d82a0
+// @f4 0x1427d82a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor {
 struct BSShaderTextureSet;  // BSShaderTextureSet
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2138,7 +2138,7 @@ void BSShaderTextureSetPtrArray::BSTArray_BSShaderTextureSet_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1427d82e0
+// @f4 0x1427d82e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -2176,7 +2176,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1427d8380
+// @f4 0x1427d8380  bscore/bsthashmap.h:460
 namespace ns_BSTHashMap_dtor_uint64 {
 struct Object;
 
@@ -2194,7 +2194,7 @@ void BSTHashMap_dtor_uint64(Object* apArg1)
 }
 }   // namespace ns_BSTHashMap_dtor_uint64
 
-// @f4 0x1427d8390
+// @f4 0x1427d8390  bscore/bsthashmap.h:163
 namespace ns_BSTHashMapBase_dtor_BSReloadShaderI {
 struct Object;
 
@@ -2212,7 +2212,7 @@ void BSTHashMapBase_dtor_BSReloadShaderI(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_dtor_BSReloadShaderI
 
-// @f4 0x1427d83a0
+// @f4 0x1427d83a0  bscore/bsthashmap.h:163
 namespace ns_BSTHashMapBase_dtor_uint64 {
 struct Object;
 
@@ -2252,7 +2252,7 @@ void BSTScatterTable_dtor_uint64(void)
 }
 }   // namespace ns_BSTScatterTable_dtor_uint64
 
-// @f4 0x1427d83d0
+// @f4 0x1427d83d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSReloadShaderI {
 struct TableEntry
 {
@@ -2321,7 +2321,7 @@ void BSTScatterTableBase_dtor_BSReloadShaderI(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSReloadShaderI
 
-// @f4 0x1427d84a0
+// @f4 0x1427d84a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_BSGeometry {
 struct Entry {
     void* value;
@@ -2374,7 +2374,7 @@ void BSTScatterTableBase_dtor_uint64_BSGeometry(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint64_BSGeometry
 
-// @f4 0x1427d8630
+// @f4 0x1427d8630  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSInstanceGroup_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -2411,7 +2411,7 @@ RefCell42a* NiPointer_BSInstanceGroup_operator_assign(RefCell42a* self, NiRefObj
 }
 }   // namespace ns_NiPointer_BSInstanceGroup_operator_assign
 
-// @f4 0x1427d8670
+// @f4 0x1427d8670  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSShader_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -2448,7 +2448,7 @@ RefCell42a* NiPointer_BSShader_operator_assign(RefCell42a* self, NiRefObject* ap
 }
 }   // namespace ns_NiPointer_BSShader_operator_assign
 
-// @f4 0x1427d8720
+// @f4 0x1427d8720  bsshader/BSShaderManager.cpp:1233
 namespace ns_DoAddToInstanceMap_operator_call {
 void* AllocateDefaultAlignedBytes(unsigned __int64 size);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* src, uint32_t mode, uint32_t seed);
@@ -2680,7 +2680,7 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
 }
 }   // namespace ns_DoAddToInstanceMap_operator_call
 
-// @f4 0x1427d8b30
+// @f4 0x1427d8b30  bsshader/BSShaderManager.cpp:712
 namespace ns_SetEmittanceFunctor_operator_call {
 // A 12-byte integer triple.  src: reasoned name
 struct Triple
@@ -2738,7 +2738,7 @@ int32_t SetEmittanceFunctor_operator_call(Source* pSource, Arg* apGeometry)
 }
 }   // namespace ns_SetEmittanceFunctor_operator_call
 
-// @f4 0x1427d8b90
+// @f4 0x1427d8b90  bsshader/BSShaderManager.cpp:745
 namespace ns_SetExternalEmittanceFunctor_operator_call {
 namespace BSVisit
 {
@@ -2950,7 +2950,7 @@ void* ImageSpaceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ImageSpaceManager_scalar_deleting_dtor
 
-// @f4 0x1427d8e50
+// @f4 0x1427d8e50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -2973,7 +2973,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGeometry_BSTA
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Add
 
-// @f4 0x1427d8eb0
+// @f4 0x1427d8eb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Add {
 struct BSShaderTextureSet;  // BSShaderTextureSet
 
@@ -2994,7 +2994,7 @@ uint32_t BSShaderTextureSetPtrArray::Add(BSShaderTextureSet* const& aValue)
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Add
 
-// @f4 0x1427d8f10
+// @f4 0x1427d8f10  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add {
 // Append one uninitialised pair-sized element to an engine array and clear it.
 // src: reasoned name (engine array append idiom, measured at 0x141041bd0).
@@ -3016,7 +3016,7 @@ uint32_t BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add(PairArray*
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add
 
-// @f4 0x1427d8f70
+// @f4 0x1427d8f70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_AddUninitialized {
 struct BSGeometry;  // BSGeometry
 
@@ -3034,7 +3034,7 @@ uint32_t BSGeometryPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1427d8fb0
+// @f4 0x1427d8fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_AddUninitialized {
 struct BSShaderTextureSet;  // BSShaderTextureSet
 
@@ -3052,7 +3052,7 @@ uint32_t BSShaderTextureSetPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1427d8ff0
+// @f4 0x1427d8ff0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSInstanceGroup {
 struct NiPointerBSInstanceGroup;  // NiPointer<BSInstanceGroup>
 
@@ -3070,7 +3070,7 @@ uint32_t NiPointerBSInstanceGroupArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSInstanceGroup
 
-// @f4 0x1427d9030
+// @f4 0x1427d9030  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry {
 class MemoryManager;
 class ArrayAllocator;
@@ -3091,7 +3091,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry(ArrayAllocator*,
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry
 
-// @f4 0x1427d9080
+// @f4 0x1427d9080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Clear {
 struct BSGeometry;  // BSGeometry
 
@@ -3112,7 +3112,7 @@ void BSGeometryPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1427d90b0
+// @f4 0x1427d90b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Clear {
 struct BSShaderTextureSet;  // BSShaderTextureSet
 
@@ -3133,7 +3133,7 @@ void BSShaderTextureSetPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1427d90e0
+// @f4 0x1427d90e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -3174,7 +3174,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear(bo
 }
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1427d91b0
+// @f4 0x1427d91b0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI {
 class MemoryManager;
 
@@ -3193,7 +3193,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSReloadShaderI
 
-// @f4 0x1427d91f0
+// @f4 0x1427d91f0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry {
 class MemoryManager;
 
@@ -3212,7 +3212,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry(void*, void* ap
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry
 
-// @f4 0x1427d9260
+// @f4 0x1427d9260  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems()
@@ -3220,7 +3220,7 @@ void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1427d9270
+// @f4 0x1427d9270  bscore/BSTArray.inl:1452
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3239,7 +3239,7 @@ void BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_DestructItems(RefC
 	}
 }
 
-// @f4 0x1427d92e0
+// @f4 0x1427d92e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2 {
 struct HashTable {
     uint32_t unk00;
@@ -3269,7 +3269,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTArray_BSShaderManager_2
 
-// @f4 0x1427d9340
+// @f4 0x1427d9340  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3309,7 +3309,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry(HashMap* map, const uint6
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTArray_BSGeometry
 
-// @f4 0x1427d93e0
+// @f4 0x1427d93e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<unsigned___int64, BSTArray<BSGeometry*,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry {
     uint64_t key;
@@ -3345,7 +3345,7 @@ UInt64BSTArrayBSGeometryBSTArrayHeapAllocatorEntry* UInt64BSTArrayBSGeometryBSTA
     return entry;
 }
 
-// @f4 0x1427d94c0
+// @f4 0x1427d94c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSReloadShaderI {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSReloadShaderI()
@@ -3353,7 +3353,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSReloadShaderI()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSReloadShaderI
 
-// @f4 0x1427d94d0
+// @f4 0x1427d94d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSGeometry {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSGeometry()
@@ -3361,7 +3361,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSTArray_BSGeometry()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTArray_BSGeometry
 
-// @f4 0x1427d94e0
+// @f4 0x1427d94e0  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QKey {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QKey(void* object)
@@ -3370,28 +3370,28 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QKey(void* o
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QKey
 
-// @f4 0x1427d94f0
+// @f4 0x1427d94f0  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSGeometry {
 void* BSTScatterTableDefaultKVStorage_QKey_BSGeometry(void* self) {
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSGeometry
 
-// @f4 0x1427d9500
+// @f4 0x1427d9500  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSReloadShaderI {
 void* BSTScatterTableEntry_QKey_BSReloadShaderI(void* self) {
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSReloadShaderI
 
-// @f4 0x1427d9510
+// @f4 0x1427d9510  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSGeometry {
 void* BSTScatterTableEntry_QKey_BSGeometry(void* self) {
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSGeometry
 
-// @f4 0x1427d9520
+// @f4 0x1427d9520  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSReloadShaderI {
 extern char BSTScatterTableKernel_deadbeef_BSReloadShaderI;
 
@@ -3407,7 +3407,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSReloadShaderI
 
-// @f4 0x1427d9530
+// @f4 0x1427d9530  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSGeometry {
 extern char BSTScatterTableKernel_deadbeef_BSTArray_BSGeometry;
 
@@ -3423,7 +3423,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSGeometry
 
-// @f4 0x1427d9540
+// @f4 0x1427d9540  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -3435,7 +3435,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue(UnkOb
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSReloadShaderI_QValue
 
-// @f4 0x1427d9550
+// @f4 0x1427d9550  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSGeometry {
 struct UnkObject {
     uint64_t unk00;
@@ -3447,7 +3447,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSGeometry(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSGeometry
 
-// @f4 0x1427d9560
+// @f4 0x1427d9560  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSReloadShaderI {
 struct UnkObject {
     uint64_t unk00;
@@ -3459,7 +3459,7 @@ void* BSTScatterTableEntry_QValue_BSReloadShaderI(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSReloadShaderI
 
-// @f4 0x1427d9570
+// @f4 0x1427d9570  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSGeometry {
 struct UnkObject {
     uint64_t unk00;
@@ -3471,7 +3471,7 @@ void* BSTScatterTableEntry_QValue_BSGeometry(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSGeometry
 
-// @f4 0x1427d9580
+// @f4 0x1427d9580  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSGeometry {
 
 struct ScatterEntry
@@ -3545,7 +3545,7 @@ void BSTScatterTableBase_Rehash_BSTArray_BSGeometry(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSGeometry
 
-// @f4 0x1427d96f0
+// @f4 0x1427d96f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -3595,7 +3595,7 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator
 
-// @f4 0x1427d9840
+// @f4 0x1427d9840  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSGeometry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3612,7 +3612,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHeapAllocator
 
-// @f4 0x1427d98d0
+// @f4 0x1427d98d0  bsshader/shaders/BSEffectShaderProperty.h:277
 namespace ns_BSEffectShaderProperty_SetExternalEmitColor {
 uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
 
@@ -3625,7 +3625,7 @@ uint64_t BSEffectShaderProperty_SetExternalEmitColor(uint64_t self, uint64_t apC
 }
 }   // namespace ns_BSEffectShaderProperty_SetExternalEmitColor
 
-// @f4 0x142b4ad80
+// @f4 0x142b4ad80  bsshader/BSShaderManager.cpp:305
 namespace ns_init_BSShaderManager_DirectionalAmbientColorsA {
 struct NiColor {
     float r, g, b;
@@ -3639,7 +3639,7 @@ void init_BSShaderManager_DirectionalAmbientColorsA() {
 }
 }   // namespace ns_init_BSShaderManager_DirectionalAmbientColorsA
 
-// @f4 0x142b4adb0
+// @f4 0x142b4adb0  bsshader/BSShaderManager.cpp:247
 namespace ns_init_BSShaderManager_DismembermentTextureArray {
 extern unsigned char BSShaderManager_DismembermentTextureArray[];
 extern unsigned char BSShaderManager_DismembermentTextureArray_iSize[];
@@ -3656,7 +3656,7 @@ void init_BSShaderManager_DismembermentTextureArray()
 }
 }   // namespace ns_init_BSShaderManager_DismembermentTextureArray
 
-// @f4 0x142b4ade0
+// @f4 0x142b4ade0  bsshader/BSShaderManager.cpp:146
 namespace ns_init_BSShaderManager_IMap {
 void atexit_atonexit(void (*)());
 void atexit_BSShaderManager_IMap();
@@ -3667,7 +3667,7 @@ void init_BSShaderManager_IMap()
 }
 }   // namespace ns_init_BSShaderManager_IMap
 
-// @f4 0x142b4adf0
+// @f4 0x142b4adf0  bsshader/BSShaderManager.cpp:238
 extern unsigned char BSShaderManager_Instance[];
 void BSShaderManager_ctor(void*);
 
@@ -3676,7 +3676,7 @@ void init_BSShaderManager_Instance()
     BSShaderManager_ctor(BSShaderManager_Instance);
 }
 
-// @f4 0x142b4ae00
+// @f4 0x142b4ae00  bsshader/BSShaderManager.cpp:145
 namespace ns_init_BSShaderManager_InstanceGroups {
 extern unsigned char BSShaderManager_InstanceGroups[];
 extern unsigned char BSShaderManager_InstanceGroups_iSize[];
@@ -3693,7 +3693,7 @@ void init_BSShaderManager_InstanceGroups()
 }
 }   // namespace ns_init_BSShaderManager_InstanceGroups
 
-// @f4 0x142b4ae30
+// @f4 0x142b4ae30  bsshader/BSShaderManager.cpp:306
 namespace ns_init_BSShaderManager_LocalDirectionalAmbientColorsA {
 struct NiColor {
     float r, g, b;
@@ -3707,7 +3707,7 @@ void init_BSShaderManager_LocalDirectionalAmbientColorsA() {
 }
 }   // namespace ns_init_BSShaderManager_LocalDirectionalAmbientColorsA
 
-// @f4 0x142b4ae60
+// @f4 0x142b4ae60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager();
@@ -3718,7 +3718,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderManager
 
-// @f4 0x142b4ae70
+// @f4 0x142b4ae70  bsshader/BSShaderManager.cpp:340
 namespace ns_init_BSShaderManager_ShaderLoaderMap {
 void atexit_atonexit(void (*)());
 void atexit_BSShaderManager_ShaderLoaderMap();
@@ -3729,7 +3729,7 @@ void init_BSShaderManager_ShaderLoaderMap()
 }
 }   // namespace ns_init_BSShaderManager_ShaderLoaderMap
 
-// @f4 0x142b4ae80
+// @f4 0x142b4ae80  bsshader/BSShaderManager.cpp:230
 namespace ns_init_BSShaderManager_St {
 struct GlobalObject;
 extern GlobalObject BSShaderManager_St;
@@ -3745,7 +3745,7 @@ int init_BSShaderManager_St()
 }
 }   // namespace ns_init_BSShaderManager_St
 
-// @f4 0x142b4aea0
+// @f4 0x142b4aea0  bsshader/BSShaderManager.cpp:303
 namespace ns_init_BSShaderManager_fpInterfaceTint {
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
@@ -3766,7 +3766,7 @@ int init_BSShaderManager_fpInterfaceTint()
 }
 }   // namespace ns_init_BSShaderManager_fpInterfaceTint
 
-// @f4 0x142b4aee0
+// @f4 0x142b4aee0  bsshader/BSShaderManager.cpp:270
 namespace ns_init_BSShaderManager_kBackgroundColor {
 extern int NiColor_BLACK;
 extern int NiColor_BLACK_g;
@@ -3784,7 +3784,7 @@ int init_BSShaderManager_kBackgroundColor()
 }
 }   // namespace ns_init_BSShaderManager_kBackgroundColor
 
-// @f4 0x142b4af10
+// @f4 0x142b4af10  bsshader/BSShaderManager.cpp:243
 namespace ns_init_BSShaderManager_pspShader {
 struct Block
 {
@@ -3805,7 +3805,7 @@ void init_BSShaderManager_pspShader()
 }
 }   // namespace ns_init_BSShaderManager_pspShader
 
-// @f4 0x142b4af40
+// @f4 0x142b4af40  bsshader/BSShaderManager.cpp:263
 namespace ns_init_BSShaderManager_spMainCamera {
 void atexit_atonexit(void (*)());
 void atexit_BSShaderManager_spMainCamera();
@@ -3816,7 +3816,7 @@ void init_BSShaderManager_spMainCamera()
 }
 }   // namespace ns_init_BSShaderManager_spMainCamera
 
-// @f4 0x142b4b1c0
+// @f4 0x142b4b1c0  bsshader/BSShaderManager.cpp:124
 namespace ns_init_iTrilinearThreshold {
 struct IniSetting;
 struct IniSettingCollection

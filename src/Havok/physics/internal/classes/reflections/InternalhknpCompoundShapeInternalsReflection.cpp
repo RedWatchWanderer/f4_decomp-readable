@@ -27,7 +27,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x141994e40
+// @f4 0x141994e40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m128* values)
 {
@@ -36,7 +36,7 @@ __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m1
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141994e60
+// @f4 0x141994e60  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec(const Vector4* vector)
 {
@@ -46,7 +46,7 @@ __m128 hkMath_quadReciprocalSquareRoot_InternalhknpCompoundShapeInternalsReflec(
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141994e90
+// @f4 0x141994e90  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec(const __m128& v)
@@ -55,7 +55,7 @@ __m128 hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x141994eb0
+// @f4 0x141994eb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 namespace ns_notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec {
 struct Obj
 {
@@ -67,7 +67,7 @@ void Obj::notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec()
 }
 }   // namespace ns_notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141994ec0
+// @f4 0x141994ec0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 namespace ns_nopClosestPoints_InternalhknpCompoundShapeInternalsReflec {
 struct Obj
 {
@@ -79,13 +79,13 @@ void Obj::nopClosestPoints_InternalhknpCompoundShapeInternalsReflec()
 }
 }   // namespace ns_nopClosestPoints_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141994ed0
+// @f4 0x141994ed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 class NopVftTarget { public: virtual void notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec(); };
 
 // src: PC_PDB_2019 0x141994ed0
 void NopVftTarget::notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec() {}
 
-// @f4 0x141994ee0
+// @f4 0x141994ee0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // src: PC_PDB_2019 0x141994ee0
 // `anonymous namespace'::nopShapeCast — shape-cast query callback with no work to do.
 class CdEmptyVtable1741 {
@@ -95,7 +95,7 @@ public:
 
 void CdEmptyVtable1741::zqvNoopFn1741() {}
 
-// @f4 0x141994ef0
+// @f4 0x141994ef0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpCompoundShapeInternalsReflec {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -486,7 +486,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141995950
+// @f4 0x141995950  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompoundShapeInternalsReflec {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -584,7 +584,7 @@ void hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompoundShapeInternalsR
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141995b90
+// @f4 0x141995b90  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec {
 class hknpCollisionQueryCollector;
 // stand-in: QueryTransform (rotation columns, then the translation)
@@ -788,7 +788,7 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsRef
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141995ed0
+// @f4 0x141995ed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInternalsReflec(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -800,7 +800,7 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhknpCompoundShapeInternals
         hknpClosestPointFuncs_compoundVsShape_InternalhknpCompoundShapeInternalsReflec(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141995f40
+// @f4 0x141995f40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhknpCompoundShapeInternalsReflec {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1345,7 +1345,7 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpCompoundShapeInternalsReflec
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhknpCompoundShapeInternalsReflec
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141996b60
+// @f4 0x141996b60  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:85
 namespace ns_finishLoadedObjecthknpCompoundShapeInternalsKeyMask {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -1360,7 +1360,7 @@ void finishLoadedObjecthknpCompoundShapeInternalsKeyMask(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpCompoundShapeInternalsKeyMask
 
-// @f4 0x141996b80
+// @f4 0x141996b80  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:91
 namespace ns_cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1377,7 +1377,7 @@ void cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask(hknpCompoundShapeInter
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompoundShapeInternalsKeyMask
 
-// @f4 0x141996b90
+// @f4 0x141996b90  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:95
 extern unsigned char hknpCompoundShapeInternalsKeyMask_vftable[];
 
 void* getVtablehknpCompoundShapeInternalsKeyMask()
@@ -1385,7 +1385,7 @@ void* getVtablehknpCompoundShapeInternalsKeyMask()
     return hknpCompoundShapeInternalsKeyMask_vftable;
 }
 
-// @f4 0x141996ba0
+// @f4 0x141996ba0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:154
 namespace ns_finishLoadedObjecthknpDynamicCompoundShapeData {
 extern uint8_t hknpDynamicCompoundShapeData_vftable;
 
@@ -1398,7 +1398,7 @@ void finishLoadedObjecthknpDynamicCompoundShapeData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpDynamicCompoundShapeData
 
-// @f4 0x141996bc0
+// @f4 0x141996bc0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:160
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeData {
 struct hknpDynamicCompoundShapeData;
 
@@ -1414,7 +1414,7 @@ void cleanupLoadedObjecthknpDynamicCompoundShapeData(hknpDynamicCompoundShapeDat
 }
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeData
 
-// @f4 0x141996bd0
+// @f4 0x141996bd0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:164
 extern unsigned char hknpDynamicCompoundShapeData_vftable[];
 
 void* getVtablehknpDynamicCompoundShapeData()
@@ -1422,7 +1422,7 @@ void* getVtablehknpDynamicCompoundShapeData()
     return hknpDynamicCompoundShapeData_vftable;
 }
 
-// @f4 0x141996be0
+// @f4 0x141996be0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:218
 // A minimal reflection helper for the compound-shape tree. The finish hook is a virtual
 // override: it has no work to do once the object's vtable is set up.
 class hknpDynamicCompoundShapeTreeReflection {
@@ -1433,7 +1433,7 @@ public:
 // src: PC_PDB_2019 0x141996be0
 void hknpDynamicCompoundShapeTreeReflection::finishLoadedObjecthknpDynamicCompoundShapeTree() {}
 
-// @f4 0x141996bf0
+// @f4 0x141996bf0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:224
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeTree {
 // src: PC_PDB_2019 0x140060630 (twin 0x141996bf0)
 
@@ -1471,7 +1471,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeTree
 
-// @f4 0x141996c60
+// @f4 0x141996c60  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:271
 namespace ns_finishLoadedObjecthknpStaticCompoundShapeData {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -1486,7 +1486,7 @@ void finishLoadedObjecthknpStaticCompoundShapeData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpStaticCompoundShapeData
 
-// @f4 0x141996c80
+// @f4 0x141996c80  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:277
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1503,7 +1503,7 @@ void cleanupLoadedObjecthknpStaticCompoundShapeData(hknpStaticCompoundShapeData*
 }
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeData
 
-// @f4 0x141996c90
+// @f4 0x141996c90  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:281
 namespace ns_getVtablehknpStaticCompoundShapeData {
 extern unsigned char hknpStaticCompoundShapeData_vftable[];
 
@@ -1513,14 +1513,14 @@ void* getVtablehknpStaticCompoundShapeData()
 }
 }   // namespace ns_getVtablehknpStaticCompoundShapeData
 
-// @f4 0x141996ca0
+// @f4 0x141996ca0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:335
 // Nothing to finish for a static compound shape tree.
 // src: PC_PDB_2019 0x141996ca0
 void finishLoadedObjecthknpStaticCompoundShapeTree()
 {
 }
 
-// @f4 0x141996cb0
+// @f4 0x141996cb0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:341
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeTree {
 // src: PC_PDB_2019 0x141996cb0
 class hkContainerHeapAllocator
@@ -1568,7 +1568,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeTree
 
-// @f4 0x141996d10
+// @f4 0x141996d10  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInternalsReflec {
 // src: PC_PDB_2019 0x141996d10
 
@@ -1734,7 +1734,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInte
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpCompoundShapeInternalsReflec
 
-// @f4 0x141997070
+// @f4 0x141997070  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:43
 namespace ns_hknpDynamicCompoundShapeTree_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1755,7 +1755,7 @@ void hknpDynamicCompoundShapeTree_operator_delete(void* p)
 }
 }   // namespace ns_hknpDynamicCompoundShapeTree_operator_delete
 
-// @f4 0x1419970b0
+// @f4 0x1419970b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:31
 namespace ns_hknpStaticCompoundShapeTree_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -1902,7 +1902,7 @@ hknpStaticCompoundShapeTree* hknpStaticCompoundShapeTree_scalar_deleting_dtor(hk
 }
 }   // namespace ns_hknpStaticCompoundShapeTree_scalar_deleting_dtor
 
-// @f4 0x142ae4420
+// @f4 0x142ae4420  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:75
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1921,7 +1921,7 @@ void init_hknpCompoundShapeInternalsKeyMaskClass()
                   0, 0, 0, 0, hknpCompoundShapeInternalsKeyMaskClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4490
+// @f4 0x142ae4490  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:117
 namespace ns_init_hknpCompoundShapeInternalsKeyMaskTypeInfo {
 extern const char* hknpCompoundShapeInternalsKeyMaskTypeInfo;
 extern const char* hknpCompoundShapeInternalsKeyMaskTypeInfo_m_scopedName;
@@ -1945,7 +1945,7 @@ void init_hknpCompoundShapeInternalsKeyMaskTypeInfo()
 }
 }   // namespace ns_init_hknpCompoundShapeInternalsKeyMaskTypeInfo
 
-// @f4 0x142ae44f0
+// @f4 0x142ae44f0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:144
 extern unsigned char hknpDynamicCompoundShapeDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpDynamicCompoundShapeDataClass[];
@@ -1957,7 +1957,7 @@ void init_hknpDynamicCompoundShapeDataClass()
     hkClass_ctor(hknpDynamicCompoundShapeDataClass, "hknpDynamicCompoundShapeData", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hknpDynamicCompoundShapeDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4560
+// @f4 0x142ae4560  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:186
 namespace ns_init_hknpDynamicCompoundShapeDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1985,7 +1985,7 @@ void init_hknpDynamicCompoundShapeDataTypeInfo()
 }
 }   // namespace ns_init_hknpDynamicCompoundShapeDataTypeInfo
 
-// @f4 0x142ae45c0
+// @f4 0x142ae45c0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:208
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -2003,7 +2003,7 @@ void init_hknpDynamicCompoundShapeTreeClass()
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4620
+// @f4 0x142ae4620  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:261
 namespace ns_init_hknpStaticCompoundShapeDataClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2024,7 +2024,7 @@ void init_hknpStaticCompoundShapeDataClass()
 }
 }   // namespace ns_init_hknpStaticCompoundShapeDataClass
 
-// @f4 0x142ae4690
+// @f4 0x142ae4690  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:303
 namespace ns_init_hknpStaticCompoundShapeDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2051,7 +2051,7 @@ void init_hknpStaticCompoundShapeDataTypeInfo()
 }
 }   // namespace ns_init_hknpStaticCompoundShapeDataTypeInfo
 
-// @f4 0x142ae46f0
+// @f4 0x142ae46f0  Havok/physics/internal/classes/reflections/InternalhknpCompoundShapeInternalsReflection.cpp:325
 namespace ns_init_hknpStaticCompoundShapeTreeClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

@@ -15,7 +15,7 @@
 #include "types/NiShadeProperty.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404b16a0
+// @f4 0x1404b16a0  shared/tesforms/gameplay/BGSMaterialObject.cpp:33
 namespace ns_BGSMaterialObject_ctor {
 struct FormVTable;
 struct ModelVTable;
@@ -103,7 +103,7 @@ BGSMaterialObject* BGSMaterialObject::BGSMaterialObject_ctor()
 }
 }   // namespace ns_BGSMaterialObject_ctor
 
-// @f4 0x1404b1720
+// @f4 0x1404b1720  shared/tesforms/gameplay/BGSMaterialObject.cpp:43
 namespace ns_BGSMaterialObject_dtor {
 struct Membera0
 {
@@ -142,7 +142,7 @@ void BGSMaterialObject_dtor(BGSMaterialObject* apThis)
 }
 }   // namespace ns_BGSMaterialObject_dtor
 
-// @f4 0x1404b17a0
+// @f4 0x1404b17a0  shared/tesforms/gameplay/BGSMaterialObject.cpp:49
 namespace ns_BGSMaterialObject_ClearData {
 // addr: 0x1404b17a0
 // src: public symbol name, PC_PDB_2019 0x1404b17a0
@@ -251,7 +251,7 @@ void BGSMaterialObject::BGSMaterialObject_ClearData() throw()
 }
 }   // namespace ns_BGSMaterialObject_ClearData
 
-// @f4 0x1404b1d30
+// @f4 0x1404b1d30  shared/tesforms/gameplay/BGSMaterialObject.cpp:124
 struct MaterialOwner;
 
 // The part of the object this virtual function belongs to; it sits 0x50 bytes into the whole object.
@@ -284,7 +284,7 @@ void MaterialPart::BGSMaterialObject_EnsureLoaded()
     }
 }
 
-// @f4 0x1404b2040
+// @f4 0x1404b2040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMaterialObject_lambda_4c2219ac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -300,7 +300,7 @@ bool BGSMaterialObject_lambda_4c2219ac_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSMaterialObject_lambda_4c2219ac_operator_call
 
-// @f4 0x1404b20d0
+// @f4 0x1404b20d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -312,7 +312,7 @@ bool BGSMaterialObject_lambda_eb6729d1_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSMaterialObject_lambda_eb6729d1_operator_call
 
-// @f4 0x1404b20f0
+// @f4 0x1404b20f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -326,7 +326,7 @@ bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl
 
-// @f4 0x1404b2120
+// @f4 0x1404b2120  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty {
 
 struct RefPointer {
@@ -356,7 +356,7 @@ unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProp
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty
 
-// @f4 0x1404b2190
+// @f4 0x1404b2190  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty {
 
 struct RefPointer {
@@ -386,7 +386,7 @@ unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProp
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty
 
-// @f4 0x1404b22d0
+// @f4 0x1404b22d0  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_BGSMaterialObject_PropertyFreeFunc {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -412,7 +412,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_BGSMaterialObject_PropertyFreeFunc
 
-// @f4 0x1404b2350
+// @f4 0x1404b2350  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -426,7 +426,7 @@ Obj* BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1404b2370
+// @f4 0x1404b2370  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -440,7 +440,7 @@ Obj* BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1404b2390
+// @f4 0x1404b2390  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_ctor {
 class TESForm_ctor_;
 class BGSMaterialObject;
@@ -465,7 +465,7 @@ ConcreteFormFactory<BGSMaterialObject, 0x82>::ConcreteFormFactory(void* owner)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_ctor
 
-// @f4 0x1404b2440
+// @f4 0x1404b2440  bsmain/BSMaterialObject.h:28
 namespace ns_BSMaterialObject_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -515,7 +515,7 @@ BSMaterialObject::BSMaterialObject()
 }
 }   // namespace ns_BSMaterialObject_ctor
 
-// @f4 0x1404b2500
+// @f4 0x1404b2500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -577,7 +577,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(BufferArray
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1404b25a0
+// @f4 0x1404b25a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -615,7 +615,7 @@ void ScrapArr::BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1404b2610
+// @f4 0x1404b2610  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_dtor {
 class BGSMaterialObject;
 
@@ -641,7 +641,7 @@ ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_dtor
 
-// @f4 0x1404b2690
+// @f4 0x1404b2690  shared/tesforms/gameplay/BGSMaterialObject.h:71
 namespace ns_BGSMaterialObject_FILE_DATA_dtor {
 class MemoryManager;
 
@@ -662,7 +662,7 @@ void BGSMaterialObject_FILE_DATA_dtor(void* const* storage)
 }
 }   // namespace ns_BGSMaterialObject_FILE_DATA_dtor
 
-// @f4 0x1404b26e0
+// @f4 0x1404b26e0  shared/tesforms/gameplay/BGSMaterialObject.h:83
 namespace ns_BGSMaterialObject_PropertyFreeFunc_operator_call {
 // addr: 0x1404b26e0
 // src: PC_PDB_2019 0x1404b26e0
@@ -920,7 +920,7 @@ FILE_DATA* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(FILE_DATA* object, i
 }
 }   // namespace ns_BGSMaterialObject_FILE_DATA_scalar_deleting_dtor
 
-// @f4 0x1404b2a20
+// @f4 0x1404b2a20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
 struct FILE_DATA
@@ -945,7 +945,7 @@ uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntr
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
 
-// @f4 0x1404b2a90
+// @f4 0x1404b2a90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add {
 // NiProperty base class  // src: PDB 1.10.155
 struct NiProperty {
@@ -1005,7 +1005,7 @@ uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(Prop
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add
 
-// @f4 0x1404b2b00
+// @f4 0x1404b2b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSMaterialObject {
 struct BGSMaterialObject_FILE_DATA;  // BGSMaterialObject::FILE_DATA
 
@@ -1023,7 +1023,7 @@ uint32_t BGSMaterialObject_FILE_DATAArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSMaterialObject
 
-// @f4 0x1404b2b40
+// @f4 0x1404b2b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerNiProperty;  // NiPointer<NiProperty>
 
@@ -1041,7 +1041,7 @@ uint32_t NiPointerNiPropertyArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1404b2b80
+// @f4 0x1404b2b80  bscore/BSTArray.inl:1188
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
@@ -1077,7 +1077,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *s
   return;
 }
 
-// @f4 0x1404b2c20
+// @f4 0x1404b2c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {
 
 
@@ -1104,7 +1104,7 @@ void NiPointerNiPropertyArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404b2ca0
+// @f4 0x1404b2ca0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create {
 struct MemoryManager;
 struct BGSMaterialObject;
@@ -1126,7 +1126,7 @@ BGSMaterialObject* ConcreteFormFactory_BGSMaterialObject_130_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create
 
-// @f4 0x1404b2cf0
+// @f4 0x1404b2cf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1160,7 +1160,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(Sl
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1404b2d60
+// @f4 0x1404b2d60  bscore/BSTArray.inl:1452
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1179,7 +1179,7 @@ void BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_DestructItems(RefCounte
 	}
 }
 
-// @f4 0x1404b2dc0
+// @f4 0x1404b2dc0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1191,7 +1191,7 @@ ENUM_FORM_ID GetBGSMaterialObjectFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormID
 
-// @f4 0x1404b2dd0
+// @f4 0x1404b2dd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1203,7 +1203,7 @@ void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormName
 
-// @f4 0x1404b2de0
+// @f4 0x1404b2de0  gamebryo/corelibs/nimain/NiStream.inl:83
 class NiObject;
 // NiStream_GetObjectAt: returns entry a_index of the pointer array whose data is at +0x360.
 // src: reasoned (name unknown)
@@ -1326,7 +1326,7 @@ void* NiStream::NiStream_GetObjectAt(uint32_t a_index)
     return m_kTopObjects_m_pBase[a_index];
 }
 
-// @f4 0x1404b2df0
+// @f4 0x1404b2df0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1338,7 +1338,7 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialObjectFactoryObjectCategory(const IFormFactor
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectCategory
 
-// @f4 0x1404b2e00
+// @f4 0x1404b2e00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1350,7 +1350,7 @@ void* ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName(UnkObje
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName
 
-// @f4 0x1404b2e10
+// @f4 0x1404b2e10  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1362,14 +1362,14 @@ OBJECT_TYPE GetBGSMaterialObjectFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectType
 
-// @f4 0x1404b2e20
+// @f4 0x1404b2e20  gamebryo/corelibs/nimain/BSGeometry.h:116
 uintptr_t BSGeometry_QNiShadeProperty(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
 
-// @f4 0x1429cfe50
+// @f4 0x1429cfe50  shared/tesforms/gameplay/BGSMaterialObject.cpp:28
 namespace ns_init_sMaterialObjectFactory {
 extern void* sMaterialObjectFactory;
 extern void* ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_vftable[];

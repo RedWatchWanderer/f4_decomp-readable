@@ -8,7 +8,7 @@
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c61230
+// @f4 0x141c61230  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:207
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -77,7 +77,7 @@ NiObject* NiMeshParticleSystem::CreateClone(NiCloningProcess& kCloning)
     return (NiObject*)pClone;
 }
 
-// @f4 0x141c61330
+// @f4 0x141c61330  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:211
 namespace ns_NiMeshParticleSystem_CopyMembers {
 struct NiMeshParticleSystem;
 struct Arg1;
@@ -108,7 +108,7 @@ void NiMeshParticleSystem::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 
-// @f4 0x141c61370
+// @f4 0x141c61370  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:225
 void NiParticleSystem_LoadBinary();
 
 void NiMeshParticleSystem_LoadBinary(void)
@@ -117,7 +117,7 @@ void NiMeshParticleSystem_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c61380
+// @f4 0x141c61380  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:230
 void NiParticleSystem_LinkObject();
 
 void NiMeshParticleSystem_LinkObject(void)
@@ -126,7 +126,7 @@ void NiMeshParticleSystem_LinkObject(void)
     return;
 }
 
-// @f4 0x141c61390
+// @f4 0x141c61390  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:235
 void NiParticleSystem_RegisterStreamables();
 
 void NiMeshParticleSystem_RegisterStreamables(void)
@@ -135,7 +135,7 @@ void NiMeshParticleSystem_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c613a0
+// @f4 0x141c613a0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:240
 void NiParticleSystem_SaveBinary();
 
 void NiMeshParticleSystem_SaveBinary(void)
@@ -144,7 +144,7 @@ void NiMeshParticleSystem_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c613b0
+// @f4 0x141c613b0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:245
 void NiParticleSystem_IsEqual();
 
 void NiMeshParticleSystem_IsEqual(void)
@@ -153,7 +153,7 @@ void NiMeshParticleSystem_IsEqual(void)
     return;
 }
 
-// @f4 0x141c61480
+// @f4 0x141c61480  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:37
 namespace ns_NiMeshParticleSystem_ctor_ushort {
 struct NiMeshParticleSystem_ctor_ushort_Data;
 
@@ -189,7 +189,7 @@ NiMeshParticleSystem* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem* sys
 }
 }   // namespace ns_NiMeshParticleSystem_ctor_ushort
 
-// @f4 0x141c61560
+// @f4 0x141c61560  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:47
 namespace ns_NiMeshParticleSystem_UpdateDownwardPass {
 struct NiRTTI
 {
@@ -318,7 +318,7 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
 }
 }   // namespace ns_NiMeshParticleSystem_UpdateDownwardPass
 
-// @f4 0x141c616a0
+// @f4 0x141c616a0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:114
 uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t UpdateData, uint64_t uFlags)
@@ -334,7 +334,7 @@ uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, uint64_t
     return value3;
 }
 
-// @f4 0x141c616f0
+// @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
 struct ParticleOperation {
     uint32_t count;
     char base[0xc];
@@ -361,7 +361,7 @@ void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, Pa
     system->meshCount = operation->count;
 }
 
-// @f4 0x141c61740
+// @f4 0x141c61740  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:143
 namespace ns_NiMeshParticleSystem_OnVisible {
 struct NiMeshParticleSystem;
 struct Type1_160;
@@ -449,7 +449,7 @@ void NiMeshParticleSystem_OnVisible(NiMeshParticleSystem* apThis)
 }
 }   // namespace ns_NiMeshParticleSystem_OnVisible
 
-// @f4 0x141c61760
+// @f4 0x141c61760  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:153
 namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags {
 uint64_t NiParticleSystem_SetSelectiveUpdateFlags(uint64_t, uint64_t, uint8_t);
 typedef uint64_t (*MemberCallback_3a)(uint64_t, uint64_t, uint8_t, uint64_t);
@@ -468,7 +468,7 @@ uint64_t NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t self, uint64_t bS
 }
 }   // namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags
 
-// @f4 0x141c617d0
+// @f4 0x141c617d0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:43
 namespace ns_NiMeshParticleSystem_ctor {
 struct NiMeshParticleSystem
 {
@@ -490,7 +490,7 @@ NiMeshParticleSystem* NiMeshParticleSystem_ctor(NiMeshParticleSystem* apThis)
 }
 }   // namespace ns_NiMeshParticleSystem_ctor
 
-// @f4 0x141c61810
+// @f4 0x141c61810  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:169
 namespace ns_NiMeshParticleSystem_UpdateWorldData {
 class NiUpdateData;
 
@@ -629,7 +629,7 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
 }
 }   // namespace ns_NiMeshParticleSystem_UpdateWorldData
 
-// @f4 0x141c61920
+// @f4 0x141c61920  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:188
 uint64_t BSGeometry_UpdateWorldBound();
 
 float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
@@ -648,7 +648,7 @@ float NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
     return value5;
 }
 
-// @f4 0x141c61980
+// @f4 0x141c61980  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMeshParticleSystem_CreateObject();
 
@@ -761,7 +761,7 @@ void* NiMeshParticleSystem_scalar_deleting_dtor(NiMeshParticleSystem* apArg1, in
 }
 }   // namespace ns_NiMeshParticleSystem_scalar_deleting_dtor
 
-// @f4 0x141c61a40
+// @f4 0x141c61a40  gamebryo/corelibs/niparticle/NiMeshParticleSystem.h:24
 namespace ns_NiMeshParticleSystem_GetRTTI {
 extern const NiRTTI NiMeshParticleSystem_ms_RTTI;
 
@@ -777,7 +777,7 @@ const NiRTTI* NiMeshParticleSystem::GetRTTI() const
 }
 }   // namespace ns_NiMeshParticleSystem_GetRTTI
 
-// @f4 0x142af2660
+// @f4 0x142af2660  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:28
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMeshParticleSystem_ms_RTTI;

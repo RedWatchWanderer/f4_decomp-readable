@@ -60,7 +60,7 @@
 #include "types/hknpSpaceSplitter.h"
 #include "types/hknpWorldSignals.h"
 
-// @f4 0x14175eb10
+// @f4 0x14175eb10  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:29
 namespace ns_hknpMotionManager_MotionIterator_ctor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -100,7 +100,7 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
 }
 }   // namespace ns_hknpMotionManager_MotionIterator_ctor
 
-// @f4 0x14175eb70
+// @f4 0x14175eb70  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:41
 struct Bounds
 {
     uint64_t unk00;
@@ -128,7 +128,7 @@ Bounds* hknpMotionManager_ctor(Bounds* bounds)
     return bounds;
 }
 
-// @f4 0x14175ece0
+// @f4 0x14175ece0  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:48
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionManager_initialize {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -184,7 +184,7 @@ void hknpMotionManager::initialize(hknpMotion *userMotionBuffer, int capacity,
 }   // namespace ns_hknpMotionManager_initialize
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14175f280
+// @f4 0x14175f280  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:374
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionManager_initializeMotion {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -386,7 +386,7 @@ void hknpMotionManager::initializeMotion(hknpMotion * __restrict motion, hknpMot
 }   // namespace ns_hknpMotionManager_initializeMotion
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175f400
+// @f4 0x14175f400  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:289
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionManager_markMotionForDeletion {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -423,7 +423,7 @@ void hknpMotionManager::markMotionForDeletion(hknpMotionId id){
 }   // namespace ns_hknpMotionManager_markMotionForDeletion
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14175f480
+// @f4 0x14175f480  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:308
 namespace ns_hknpMotionManager_deleteMarkedMotions {
 struct MotionIdTag;typedef hkHandle<int,0x7fffffff,MotionIdTag> hknpMotionId; struct hknpMotion {hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78;};
 class hknpBodyManager;
@@ -432,7 +432,7 @@ class hknpMotionManager {public:hknpBodyManager* m_bodyManager;hkArray<hknpMotio
 int hknpMotionManager::deleteMarkedMotions(){hknpMotionId index=m_firstMarkedMotionId;unsigned count=m_numMarkedMotions;if(index.isValid()){hknpMotionId next=m_motions[index.value()].m_nextFreeId;while(next.isValid()){index=next;next=m_motions[index.value()].m_nextFreeId;}m_motions[index.value()].m_nextFreeId=m_firstFreeMotionId;m_firstFreeMotionId=m_firstMarkedMotionId;m_firstMarkedMotionId=hknpMotionId::invalid();m_numAllocatedMotions-=m_numMarkedMotions;m_numMarkedMotions=0;}return count;}
 }   // namespace ns_hknpMotionManager_deleteMarkedMotions
 
-// @f4 0x14175f500
+// @f4 0x14175f500  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:345
 namespace ns_hknpMotionManager_rebuildFreeList {
 // src: PC_PDB_2019 0x14175f500
 
@@ -509,7 +509,7 @@ void hknpMotionManager::rebuildFreeList()
 }
 }   // namespace ns_hknpMotionManager_rebuildFreeList
 
-// @f4 0x14175f640
+// @f4 0x14175f640  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:242
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionManager_getMotionCinfo {
 // src: PC_PDB_2019 0x14175f640, Havok 2014.1.0 (hkPlanarPrelude.h)
@@ -600,7 +600,7 @@ void hknpMotionManager::getMotionCinfo(hknpMotionId motionId, hknpMotionCinfo& c
 }   // namespace ns_hknpMotionManager_getMotionCinfo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175f750
+// @f4 0x14175f750  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:260
 namespace ns_hknpMotionManager_calcNumActiveMotions {
 struct hknpMotionIdDiscriminant;
 
@@ -628,7 +628,7 @@ int hknpMotionManager::calcNumActiveMotions() const
 }
 }   // namespace ns_hknpMotionManager_calcNumActiveMotions
 
-// @f4 0x14175f840
+// @f4 0x14175f840  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:469
 namespace ns_hknpMotionManager_buildSolverIdToMotionIdMap {
 // Building the solver id to motion id map: every grid cell with more than one active motion gets a range of solver
 // ids padded to a multiple of four; slot 0 of each range and the padding hold the invalid motion id (0).
@@ -726,7 +726,7 @@ void hknpMotionManager::buildSolverIdToMotionIdMap(hknpGrid<hknpIdxRange>& cellI
 }
 }   // namespace ns_hknpMotionManager_buildSolverIdToMotionIdMap
 
-// @f4 0x14175fd10
+// @f4 0x14175fd10  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:418
 namespace ns_hknpMotionManager_addActiveMotion {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
@@ -769,7 +769,7 @@ void hknpMotionManager::addActiveMotion(hknpMotion& motion, hknpMotionId motionI
 }
 }   // namespace ns_hknpMotionManager_addActiveMotion
 
-// @f4 0x14175fd80
+// @f4 0x14175fd80  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:436
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionManager_removeActiveMotion {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -844,7 +844,7 @@ void hknpMotionManager::removeActiveMotion(hknpMotion& motion, hknpMotionId moti
 }   // namespace ns_hknpMotionManager_removeActiveMotion
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175fdf0
+// @f4 0x14175fdf0  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:569
 namespace ns_hknpMotionManager_checkConsistency {
 class hknpMotionManager
 {
@@ -858,13 +858,13 @@ void hknpMotionManager::checkConsistency() const
 }
 }   // namespace ns_hknpMotionManager_checkConsistency
 
-// @f4 0x14175fe00
+// @f4 0x14175fe00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_unsigned_int_unsigned_int_hknpMotionManager(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x14175fe10
+// @f4 0x14175fe10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // Returns the larger of two unsigned values.
 unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned int a, unsigned int b)
 {
@@ -874,7 +874,7 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned in
     return b;
 }
 
-// @f4 0x14175fe20
+// @f4 0x14175fe20  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
 {
   int64_t value1;
@@ -894,7 +894,7 @@ void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
   return;
 }
 
-// @f4 0x14175fe50
+// @f4 0x14175fe50  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMotionManager_CellData {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -931,7 +931,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hknpMotionManager_CellData
 
-// @f4 0x14175fee0
+// @f4 0x14175fee0  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_hknpMotion {
 extern int hkMemoryRouter_s_memoryRouter;
 
@@ -945,7 +945,7 @@ void hkAlignedAllocate_hknpMotion(int alignment, int numberOfObjects)
 }
 }   // namespace ns_hkAlignedAllocate_hknpMotion
 
-// @f4 0x14175ff20
+// @f4 0x14175ff20  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_hknpMotion {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -961,7 +961,7 @@ void hkAlignedDeallocate_hknpMotion(uint64_t ptr)
 }
 }   // namespace ns_hkAlignedDeallocate_hknpMotion
 
-// @f4 0x14175ff50
+// @f4 0x14175ff50  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpMotionId {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x14175ff50)
 
@@ -983,7 +983,7 @@ void* hkAllocateStack_hknpMotionId(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hknpMotionId
 
-// @f4 0x14175ffa0
+// @f4 0x14175ffa0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hknpMotionId {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x14175ffa0)
 
@@ -1013,7 +1013,7 @@ void hkDeallocateStack_hknpMotionId(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hknpMotionId
 
-// @f4 0x141760030
+// @f4 0x141760030  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpMotionId_hkAlgorithm_less_hknpMotionId {
 // src: PC_PDB_2019 0x141760030
 // No name is bound to this address in the shared symbol map, so the entry keeps
@@ -1039,7 +1039,7 @@ void hkAlgorithm_quickSort_hknpMotionId_hkAlgorithm_less_hknpMotionId(hknpMotion
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpMotionId_hkAlgorithm_less_hknpMotionId
 
-// @f4 0x141760050
+// @f4 0x141760050  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpMotionId {
 
 struct hknpMotionIdBaseDiscriminant;
@@ -1110,7 +1110,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hknpMotionId
 
-// @f4 0x1417601d0
+// @f4 0x1417601d0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hknpMotionId_ctor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -1186,7 +1186,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hknpMotionId_ctor
 
-// @f4 0x141760270
+// @f4 0x141760270  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141572400 (twin 0x141760270)
 
@@ -1233,7 +1233,7 @@ hkArray::~hkArray() {
 }
 }   // namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141760330
+// @f4 0x141760330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1263,7 +1263,7 @@ void hkArray_hknpMotionId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_dtor
 
-// @f4 0x141760390
+// @f4 0x141760390  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141760390)
 
@@ -1301,7 +1301,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_dtor
 
-// @f4 0x141760410
+// @f4 0x141760410  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hknpMotionId_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1358,7 +1358,7 @@ hknpMotionManager::CellData::~CellData()
 }
 }   // namespace ns_hknpMotionManager_CellData_dtor
 
-// @f4 0x1417604e0
+// @f4 0x1417604e0  Havok/physics/physics/dynamics/motion/hknpMotionManager.h:169
 namespace ns_hknpMotionManager_CellData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1431,7 +1431,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }
 }   // namespace ns_hknpMotionManager_CellData_scalar_deleting_dtor
 
-// @f4 0x141760610
+// @f4 0x141760610  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionManager_CellData_clearAndDeallocate {
 // src: PC_PDB_2019 0x141571400 (twin 0x141760610)
 
@@ -1478,7 +1478,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hknpMotionManager_CellData_clearAndDeallocate
 
-// @f4 0x1417606e0
+// @f4 0x1417606e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotion_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1417606e0)
 
@@ -1513,7 +1513,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpMotion_clearAndDeallocate
 
-// @f4 0x141760740
+// @f4 0x141760740  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpMotionManager_CellData_reserve {
 struct hkResult {
     int m_enum;
@@ -1545,7 +1545,7 @@ hkResult* hkArrayBase_hknpMotionManager_CellData_reserve(CellDataArray* array, h
 }
 }   // namespace ns_hkArrayBase_hknpMotionManager_CellData_reserve
 
-// @f4 0x1417607b0
+// @f4 0x1417607b0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpMotionManager_CellData_setSize {
 // src: PC_PDB_2019 0x1417607b0 (twin 0x1417607b0)
 
@@ -1603,7 +1603,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpMotionManager_CellData_setSize
 
-// @f4 0x1417608c0
+// @f4 0x1417608c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpMotionManager_CellData_clear {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1638,7 +1638,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<CellLike>;
 }   // namespace ns_hkArrayBase_hknpMotionManager_CellData_clear
 
-// @f4 0x141760970
+// @f4 0x141760970  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMotionManager {
 // src: PC_PDB_2019 0x141572400 (twin 0x141760970)
 
@@ -1685,7 +1685,7 @@ hkArray::~hkArray() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMotionManager
 
-// @f4 0x141760a30
+// @f4 0x141760a30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141760a30)
 
@@ -1700,7 +1700,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141760a90
+// @f4 0x141760a90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141760a90)
 
@@ -1738,7 +1738,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141760ba0
+// @f4 0x141760ba0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -1820,7 +1820,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(const hknpMotionId& e);
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141760c00
+// @f4 0x141760c00  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -1853,7 +1853,7 @@ HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table
 }
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve
 
-// @f4 0x141760dc0
+// @f4 0x141760dc0  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1871,7 +1871,7 @@ void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *
   return;
 }
 
-// @f4 0x141760df0
+// @f4 0x141760df0  Havok/common/base/types/hkBaseTypes.h:868
 namespace ns_hkPadSpu_hknpMotionId_val {
 // src: PC_PDB_2019 0x141760df0  hkPadSpu<hknpMotionId*>::val
 struct hkPadSpu

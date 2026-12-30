@@ -12,7 +12,7 @@
 #include "types/TESWaterForm.h"
 #include "types/PlayerAmmoCountEvent.h"
 
-// @f4 0x140a19c00
+// @f4 0x140a19c00  game/interface/hud/HUDAmmoCountModel.cpp:36
 namespace ns_HUDAmmoCountModel_UpdateAmmoCount {
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class TBO_InstanceData;
@@ -219,7 +219,7 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
 }
 }   // namespace ns_HUDAmmoCountModel_UpdateAmmoCount
 
-// @f4 0x140a1a800
+// @f4 0x140a1a800  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46 {
 class TESBoundObject;
 
@@ -421,7 +421,7 @@ void TESObjectREFR::ForEachEquippedItem<EquippedAmmoCountFunctor>(const Equipped
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46
 
-// @f4 0x140a1ac80
+// @f4 0x140a1ac80  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent {
 struct AmmoCount {
     uint32_t current;
@@ -494,7 +494,7 @@ void BSTValueEventSource<PlayerAmmoCountEvent>::BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent
 
-// @f4 0x140a1b500
+// @f4 0x140a1b500  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {

@@ -13,7 +13,7 @@
 #include "types/NiProperty.h"
 #include "types/SceneGraph.h"
 
-// @f4 0x140644bd0
+// @f4 0x140644bd0  shared/sky/Atmosphere.cpp:139
 namespace ns_Atmosphere_Update {
 // 0x140644bd0 Atmosphere::Update
 // src: PC_PDB_2019 0x140644bd0 (Atmosphere, Sky, BSFogProperty, NiCamera layouts; BSGraphics::State / FogStateType

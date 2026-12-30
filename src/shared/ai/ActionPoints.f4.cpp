@@ -14,7 +14,7 @@
 #include "types/TESDeathEvent.h"
 #include "types/VATS.h"
 
-// @f4 0x140699380
+// @f4 0x140699380  shared/ai/ActionPoints.cpp:167
 class PlayerCharacter : public Actor
 {
 public:

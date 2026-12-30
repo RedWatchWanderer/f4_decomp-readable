@@ -17,7 +17,7 @@
 #include "types/BSDFLightShader.h"
 #include "types/BSDFCompositeShader.h"
 
-// @f4 0x14281b3c0
+// @f4 0x14281b3c0  bsshader/BSShaderUtil.cpp:1631
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 // Names and layouts: src: PC_PDB_2019
 #define NIPOINT4_SPECIAL_MEMBERS

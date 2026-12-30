@@ -4,7 +4,7 @@
 #include "shared/FormFactoryBase.h"
 #include "TESForm.h"
 
-// @f4 0x14056c830
+// @f4 0x14056c830  shared/tesforms/character/BGSMovementType.cpp:54
 // src: PC_PDB_2019 0x14056c830
 // BGSMovementType::~BGSMovementType (Shared/TESForms/Character/BGSMovementType.cpp): takes the type out of the
 // name -> movement type map before the form data is cleared.
@@ -83,7 +83,7 @@ BGSMovementType::~BGSMovementType()
     TESForm::ClearData();
 }
 
-// @f4 0x14056d5e0
+// @f4 0x14056d5e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMovementType, 131, 91, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 131 (0x83); then it sets its own vtable.  src: RTTI (the vtables it stores)

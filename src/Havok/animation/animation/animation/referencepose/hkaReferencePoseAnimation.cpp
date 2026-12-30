@@ -14,7 +14,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkClass.h"
 
-// @f4 0x1419ae590
+// @f4 0x1419ae590  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:42
 namespace ns_hkaReferencePoseAnimation_sampleTracks {
 class hkQsTransformf;
 class hkaReferencePoseAnimation
@@ -39,7 +39,7 @@ void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float tim
 }
 }   // namespace ns_hkaReferencePoseAnimation_sampleTracks
 
-// @f4 0x1419ae5c0
+// @f4 0x1419ae5c0  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:48
 struct SubObject_1419ae5c0 {
     void* unk00;
     void* unk08;
@@ -82,7 +82,7 @@ void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object,
     hkaReferencePoseAnimation_samplePartialWithDataChunks(maxNumTransformTracks, maxNumFloatTracks, sub->unk38, sub->unk48, &context, 1, transformTracksOut, floatTracksOut);
 }
 
-// @f4 0x1419ae620
+// @f4 0x1419ae620  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:73
 namespace ns_hkaReferencePoseAnimation_sampleIndividualTransformTracks {
 
 class hkaSkeleton
@@ -118,7 +118,7 @@ void hkaReferencePoseAnimation::sampleIndividualTransformTracks(float time, cons
 }
 }   // namespace ns_hkaReferencePoseAnimation_sampleIndividualTransformTracks
 
-// @f4 0x1419ae690
+// @f4 0x1419ae690  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:57
 namespace ns_hkaReferencePoseAnimation_sampleIndividualFloatTracks {
 // Havok: samples the float tracks of a reference-pose animation, which are the skeleton's reference floats.
 
@@ -178,14 +178,14 @@ void hkaReferencePoseAnimation::sampleIndividualFloatTracks(float time, const in
 }
 }   // namespace ns_hkaReferencePoseAnimation_sampleIndividualFloatTracks
 
-// @f4 0x1419ae7e0
+// @f4 0x1419ae7e0  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:90
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkaReferencePoseAnimation_getNumDataChunks()
 {
     return 1;
 }
 
-// @f4 0x1419ae7f0
+// @f4 0x1419ae7f0  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:102
 namespace ns_hkaReferencePoseAnimation_getDataChunks {
 struct DataChunk;
 
@@ -203,7 +203,7 @@ void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* frame, void* de
 }
 }   // namespace ns_hkaReferencePoseAnimation_getDataChunks
 
-// @f4 0x1419ae810
+// @f4 0x1419ae810  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:122
 struct Obj_1419ae810
 {
     int hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks();
@@ -214,7 +214,7 @@ int Obj_1419ae810::hkaReferencePoseAnimation_getMaxSizeOfCombinedDataChunks()
     return 0x40;
 }
 
-// @f4 0x1419ae820
+// @f4 0x1419ae820  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:140
 namespace ns_hkaReferencePoseAnimation_samplePartialWithDataChunks {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -333,7 +333,7 @@ void hkaReferencePoseAnimation::samplePartialWithDataChunks(
 }
 }   // namespace ns_hkaReferencePoseAnimation_samplePartialWithDataChunks
 
-// @f4 0x1419ae940
+// @f4 0x1419ae940  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack_Annotation {
 void hkStringPtr_dtor(void* entry);
 
@@ -355,7 +355,7 @@ void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Annotation* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack_Annotation
 
-// @f4 0x1419ae980
+// @f4 0x1419ae980  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack {
 void hkaAnnotationTrack_dtor(void* entry);
 
@@ -376,7 +376,7 @@ void hkArrayUtil_destruct_hkaAnnotationTrack(hkaAnnotationTrack* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack
 
-// @f4 0x1419aea40
+// @f4 0x1419aea40  Havok/animation/animation/animation/hkaAnimation.inl:10
 namespace ns_hkaAnimation_ctor_hkaReferencePoseAnimation {
 // src: PC_PDB_2019 0x1419aea40
 class __declspec(novtable) hkBaseObject
@@ -470,7 +470,7 @@ hkaAnimation::hkaAnimation() : m_type(HK_UNKNOWN_ANIMATION), m_duration(0.0f)
 }
 }   // namespace ns_hkaAnimation_ctor_hkaReferencePoseAnimation
 
-// @f4 0x1419aeae0
+// @f4 0x1419aeae0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -522,7 +522,7 @@ hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419aeb70
+// @f4 0x1419aeb70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1419aeb70
 class hkContainerHeapAllocator
@@ -577,7 +577,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419aec10
+// @f4 0x1419aec10  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -706,7 +706,7 @@ void hkaReferencePoseAnimation_dtor(hkaReferencePoseAnimation* apArg1)
 }
 }   // namespace ns_hkaReferencePoseAnimation_dtor
 
-// @f4 0x1419aee40
+// @f4 0x1419aee40  Havok/animation/animation/animation/hkaAnnotationTrack.h:33
 namespace ns_hkaAnnotationTrack_Annotation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -736,7 +736,7 @@ void hkaAnnotationTrack_Annotation_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkaAnnotationTrack_Annotation_operator_delete
 
-// @f4 0x1419aee80
+// @f4 0x1419aee80  Havok/animation/animation/animation/hkaAnimation.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -751,7 +751,7 @@ void hkaAnimation_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419aeed0
+// @f4 0x1419aeed0  Havok/animation/animation/animation/hkaAnnotationTrack.h:23
 namespace ns_hkaAnnotationTrack_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -770,7 +770,7 @@ void hkaAnnotationTrack_operator_delete(void* p)
 }
 }   // namespace ns_hkaAnnotationTrack_operator_delete
 
-// @f4 0x1419aef10
+// @f4 0x1419aef10  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -785,7 +785,7 @@ void hkaReferencePoseAnimation_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419aef70
+// @f4 0x1419aef70  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaReferencePoseAnimation {
 
 class Obj_1419aef70 : public hkReferencedObject {};
@@ -977,7 +977,7 @@ void* hkaReferencePoseAnimation::hkaReferencePoseAnimation_scalar_deleting_dtor(
 }
 }   // namespace ns_hkaReferencePoseAnimation_scalar_deleting_dtor
 
-// @f4 0x1419af1c0
+// @f4 0x1419af1c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clearAndDeallocate {
 // src: PC_PDB_2019 0x1419af1c0
 class hkMemoryAllocator
@@ -1030,7 +1030,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkaAnnotationTrack::Annotation>;
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clearAndDeallocate
 
-// @f4 0x1419af250
+// @f4 0x1419af250  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaAnnotationTrack_clearAndDeallocate {
 // src: PC_PDB_2019 0x1419af250
 class hkMemoryAllocator
@@ -1081,7 +1081,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkaAnnotationTrack>;
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_clearAndDeallocate
 
-// @f4 0x1419af2e0
+// @f4 0x1419af2e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clear {
 
 namespace hkArrayUtil
@@ -1122,7 +1122,7 @@ namespace hkaAnnotationTrack { struct Annotation
 template void hkArrayBase<hkaAnnotationTrack::Annotation>::clear();
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clear
 
-// @f4 0x1419af340
+// @f4 0x1419af340  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaAnnotationTrack_clear {
 
 namespace hkArrayUtil
@@ -1167,7 +1167,7 @@ public:
 template void hkArrayBase<hkaAnnotationTrack>::clear();
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_clear
 
-// @f4 0x1419af390
+// @f4 0x1419af390  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnnotationTrack {
 // src: PC_PDB_2019 0x1419af390
 class hkContainerHeapAllocator
@@ -1226,7 +1226,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnnotationTrack
 
-// @f4 0x1419af420
+// @f4 0x1419af420  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1425,7 +1425,7 @@ void hkArray<hkaAnnotationTrack, hkContainerHeapAllocator>::clearAndDeallocate()
 }
 }   // namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419af4c0
+// @f4 0x1419af4c0  Havok/animation/animation/animation/hkaAnimation.inl:83
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/hkaAnimation.h and hkaAnimation.inl,
 // Animation/Animation/Motion/hkaAnimatedReferenceFrame.h, Common/Base/Object/hkBaseObject.h,
 // Common/Base/Object/hkReferencedObject.h, Common/Base/Types/hkRefPtr.h and hkRefPtr.inl,
@@ -1461,7 +1461,7 @@ void hkaAnimation::getExtractedMotionDeltaReferenceFrame(hkReal time, hkReal nex
                                                      cropEndAmount);
 }
 
-// @f4 0x1419af4d0
+// @f4 0x1419af4d0  Havok/animation/animation/animation/hkaAnimation.inl:78
 namespace ns_hkaAnimation_getExtractedMotionReferenceFrame {
 struct hkaAnimation;
 struct hkaAnimatedReferenceFrame;
@@ -1488,14 +1488,14 @@ void hkaAnimation_getExtractedMotionReferenceFrame(hkaAnimation* apArg1)
 }
 }   // namespace ns_hkaAnimation_getExtractedMotionReferenceFrame
 
-// @f4 0x1419af4e0
+// @f4 0x1419af4e0  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.inl:25
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkaReferencePoseAnimation_getNumOriginalFrames()
 {
     return 1;
 }
 
-// @f4 0x1419af4f0
+// @f4 0x1419af4f0  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.inl:20
 namespace ns_hkaReferencePoseAnimation_getSizeInBytes {
 class hkaAnimation
 {
@@ -1516,7 +1516,7 @@ int hkaReferencePoseAnimation::getSizeInBytes() const
 }
 }   // namespace ns_hkaReferencePoseAnimation_getSizeInBytes
 
-// @f4 0x1419af500
+// @f4 0x1419af500  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.inl:36
 class hkaSkeleton;
 
 class hkaReferencePoseAnimation
@@ -1539,7 +1539,7 @@ hkaSkeleton const* hkaReferencePoseAnimation::getSkeleton() const
     return m_skeleton;
 }
 
-// @f4 0x1419af510
+// @f4 0x1419af510  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.inl:31
 struct Obj
 {
     bool hkaReferencePoseAnimation_requiresSkeleton();
@@ -1550,7 +1550,7 @@ bool Obj::hkaReferencePoseAnimation_requiresSkeleton()
     return true;
 }
 
-// @f4 0x1419af520
+// @f4 0x1419af520  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.inl:41
 namespace ns_hkaReferencePoseAnimation_setSkeleton {
 struct hkaReferencePoseAnimation;
 

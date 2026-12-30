@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "shared/SettingLifetime.h"
 
-// @f4 0x141d35700
+// @f4 0x141d35700  bsgraphics/BSGraphicsRenderer_Common.cpp:107
 // src: intrusive handle reassignment in the Fallout 4 engine.  The holder at the
 // second argument keeps a ref-counted pointer at offset 8; replacing it retains
 // the incoming pointer before releasing the old one.
@@ -37,7 +37,7 @@ void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* holder, 
     holder->ptr = ptr;
 }
 
-// @f4 0x141d35760
+// @f4 0x141d35760  bsgraphics/BSGraphicsRenderer_Common.cpp:98
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_char {
 namespace BSGraphics
 {
@@ -87,13 +87,13 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(const char* apF
 }
 }   // namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_char
 
-// @f4 0x141d357c0
+// @f4 0x141d357c0  bsgraphics/BSGraphicsRenderer_Common.cpp:28
 uint32_t BSGraphics_Renderer_GetTextureMaxDegradeLevel()
 {
     return 3;
 }
 
-// @f4 0x141d357d0
+// @f4 0x141d357d0  bsgraphics/BSGraphicsRenderer_Common.cpp:128
 namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float {
 namespace BSGraphics {
 
@@ -133,7 +133,7 @@ void BSGraphics::Renderer::RasterStateSetScissorRect(float aLeft, float aTop, fl
 }
 }   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float
 
-// @f4 0x141d358c0
+// @f4 0x141d358c0  bsgraphics/BSGraphicsRenderer_Common.cpp:39
 namespace ns_BSGraphics_Renderer_CreateTextureStreamData {
 // src: PC_PDB_2019 0x141d358c0
 
@@ -213,7 +213,7 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 }
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
-// @f4 0x141d359f0
+// @f4 0x141d359f0  bsgraphics/BSGraphicsRenderer_Common.cpp:61
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -229,7 +229,7 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
     }
 }
 
-// @f4 0x141d35a40
+// @f4 0x141d35a40  bsgraphics/BSGraphicsRenderer_Common.cpp:68
 uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
@@ -262,7 +262,7 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 }
 
-// @f4 0x142af6f30
+// @f4 0x142af6f30  bsgraphics/BSGraphicsRenderer_Common.cpp:25
 class BSFixedString;
 
 extern BSFixedString Timer_FrameDurationC;
@@ -276,7 +276,7 @@ void init_BSGraphics_Timer_FrameDurationC()
     atexit_atonexit(atexit_BSGraphics_Timer_FrameDurationC);
 }
 
-// @f4 0x142af6f60
+// @f4 0x142af6f60  bsgraphics/BSGraphicsRenderer_Common.cpp:22
 namespace ns_init_BSGraphics_iUseDXDeviceDebug {
 // src: placeholder name init_BSGraphics_iUseDXDeviceDebug (dynamic initializer for 'iUseDXDeviceDebug', PC_PDB_2019 0x142af6f60)
 

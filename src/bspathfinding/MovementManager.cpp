@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 
-// @f4 0x142518550
+// @f4 0x142518550  bspathfinding/MovementManager.cpp:51
 namespace ns_MovementManager_ctor {
 struct EngineHeap;
 extern EngineHeap MemoryManager_Instance_cbuffer;
@@ -75,7 +75,7 @@ MovementManager* MovementManager_ctor(MovementManager* defaults) {
 }
 }   // namespace ns_MovementManager_ctor
 
-// @f4 0x1425187d0
+// @f4 0x1425187d0  bspathfinding/MovementManager.cpp:65
 namespace ns_MovementManager_dtor {
 struct MovementManager;
 struct BSPathingSolution;
@@ -226,7 +226,7 @@ void MovementManager_dtor(MovementManager* apThis)
 }
 }   // namespace ns_MovementManager_dtor
 
-// @f4 0x1425188e0
+// @f4 0x1425188e0  bssystem/BSTSmartPointer.h:141
 extern "C" {
     void BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount_Callee(void* param);
 }
@@ -536,7 +536,7 @@ void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2
 }
 }   // namespace ns_NullMovementSelectIdleResult_scalar_deleting_dtor
 
-// @f4 0x142518ff0
+// @f4 0x142518ff0  bssystem/BSTSmartPointer.h:416
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
@@ -552,7 +552,7 @@ Self* BSTSmartPointerIntrusiveRefCount_NullMovementSelectIdleResult_Acquire(Self
     return object;
 }
 
-// @f4 0x142519110
+// @f4 0x142519110  bspathfinding/movementarbitrationmaxweight.h:62
 void MovementArbitrationMaxWeight_DoArbitrate(void*, void*, void*);
 
 void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* apArg2, void* apArg3)
@@ -560,7 +560,7 @@ void MovementArbitrationMaxWeight_Arbitrate(void* apArg1, void* apArg2, void* ap
     MovementArbitrationMaxWeight_DoArbitrate(apArg2, apArg3, apArg3);
 }
 
-// @f4 0x142519120
+// @f4 0x142519120  bspathfinding/movementarbitrationmaxweight.h:62
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_Arbitrate {
 void MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(void *first, void *second);
 
@@ -569,7 +569,7 @@ void MovementArbitrationMaxWeight_NiPoint3_Arbitrate(void *, void *arVisitor, vo
 }
 }   // namespace ns_MovementArbitrationMaxWeight_NiPoint3_Arbitrate
 
-// @f4 0x142519260
+// @f4 0x142519260  bspathfinding/movementarbitrationmaxweight.h:73
 namespace ns_MovementArbitrationMaxWeight_NiPoint3_DoArbitrate {
 struct Sample
 {
@@ -615,14 +615,14 @@ bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* arRetValu
 }
 }   // namespace ns_MovementArbitrationMaxWeight_NiPoint3_DoArbitrate
 
-// @f4 0x142519340
+// @f4 0x142519340  bspathfinding/MovementManager.cpp:38
 class NullMovementSelectIdleResult;
 
 void NullMovementSelectIdleResult_OnPlayIdleResult(NullMovementSelectIdleResult*)
 {
 }
 
-// @f4 0x142519350
+// @f4 0x142519350  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release {
 struct MovementArbitrationAverageFloat
 {
@@ -638,7 +638,7 @@ void BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release(Mo
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release
 
-// @f4 0x142519370
+// @f4 0x142519370  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters {
 struct MovementArbitrationMaxWeightParameters
 {
@@ -654,7 +654,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParame
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters
 
-// @f4 0x142519390
+// @f4 0x142519390  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint {
 struct MovementArbitrationMaxWeightPoint
 {
@@ -670,7 +670,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint(
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint
 
-// @f4 0x1425193b0
+// @f4 0x1425193b0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release {
 struct MovementArbitrationVectorAdd
 {
@@ -686,7 +686,7 @@ void BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release(Movem
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release
 
-// @f4 0x1425193d0
+// @f4 0x1425193d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release {
 struct MovementMessageBlocked
 {
@@ -702,7 +702,7 @@ void BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release(MovementMes
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release
 
-// @f4 0x142b3b380
+// @f4 0x142b3b380  bspathfinding/MovementManager.cpp:31
 namespace ns_init_MovementManager_CurrentMovementStateInterfaceName {
 class BSFixedString;
 
@@ -719,7 +719,7 @@ void InitializeCurrentMovementStateFixedString()
 }
 }   // namespace ns_init_MovementManager_CurrentMovementStateInterfaceName
 
-// @f4 0x142b3b3b0
+// @f4 0x142b3b3b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementManager {
 extern float DEG_1_MovementManager;
 extern float real_41700000;
@@ -731,7 +731,7 @@ void init_DEG_15_MovementManager()
 }
 }   // namespace ns_init_DEG_15_MovementManager
 
-// @f4 0x142b3b3d0
+// @f4 0x142b3b3d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementManager {
 extern float DEG_TO_RAD_MovementManager;
 extern float DEG_1_MovementManager;
@@ -742,7 +742,7 @@ void init_DEG_1_MovementManager()
 }
 }   // namespace ns_init_DEG_1_MovementManager
 
-// @f4 0x142b3b3f0
+// @f4 0x142b3b3f0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementManager;
 extern float fMaxAngleToConsiderForwardC_MovementManager;
 
@@ -751,7 +751,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementManager()
     fMaxAngleToConsiderForwardC_MovementManager = DEG_15_MovementManager;
 }
 
-// @f4 0x142b3b410
+// @f4 0x142b3b410  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementManager {
 extern float DEG_1_MovementManager;
 extern float fSmallAngleS_MovementManager;
@@ -762,7 +762,7 @@ void init_Movement_Constants_fSmallAngleS_MovementManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementManager
 
-// @f4 0x142b3b430
+// @f4 0x142b3b430  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementManager {
 extern float DEG_1_MovementManager;
 extern float fSmallAngleSpeedS_MovementManager;

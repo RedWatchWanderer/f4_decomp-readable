@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x14204cb10
+// @f4 0x14204cb10  bsmenu/UIMessageQueue.cpp:17
 namespace ns_UIMessageQueue_ctor {
 // The function installs the object as the current one, seeds its state word and
 // constructs the trailing array, then clears the lock state that follows it.
@@ -46,7 +46,7 @@ UIMessageQueue* UIMessageQueue_ctor(UIMessageQueue* self)
 }
 }   // namespace ns_UIMessageQueue_ctor
 
-// @f4 0x14204cb60
+// @f4 0x14204cb60  bsmenu/UIMessageQueue.cpp:22
 extern "C" void BSTArray_dtor_UIMessage(void* arg1);
 
 extern "C" {
@@ -60,7 +60,7 @@ extern "C" void UIMessageQueue_dtor(void* self)
     BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;
 }
 
-// @f4 0x14204cc90
+// @f4 0x14204cc90  bsmenu/UIMessageQueue.cpp:59
 namespace ns_UIMessageQueue_HasMessage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -126,7 +126,7 @@ bool UIMessageQueue::UIMessageQueue_HasMessage(void* arMenuName, uint32_t aeType
 }
 }   // namespace ns_UIMessageQueue_HasMessage
 
-// @f4 0x14204cfb0
+// @f4 0x14204cfb0  bsmenu/UIMessageQueue.cpp:77
 namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call {
 extern "C" void BSTArray_ForEach_UIMessage(void* self, void* key);
 
@@ -149,7 +149,7 @@ extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, voi
 }
 }   // namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call
 
-// @f4 0x14204d000
+// @f4 0x14204d000  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_UIMessageQueue {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -186,7 +186,7 @@ uint32_t BSTArray_Add_UIMessageQueue(EntryArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_UIMessageQueue
 
-// @f4 0x14204d0d0
+// @f4 0x14204d0d0  bscore/BSTArray.h:688
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d {
 // src: PC_PDB_2019 0x14204d0d0
 // BSTArray<BSFixedString, BSTArrayHeapAllocator>::ForEach<<lambda> >(lambda&) const
@@ -303,7 +303,7 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d
 
-// @f4 0x14204d1f0
+// @f4 0x14204d1f0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_UIMessage {
 namespace BSContainer {
 enum ForEachResult {
@@ -406,7 +406,7 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
 }
 }   // namespace ns_BSTArray_ForEach_UIMessage
 
-// @f4 0x14204d350
+// @f4 0x14204d350  bsmenu/UIMessageQueue.cpp:34
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *argument2)

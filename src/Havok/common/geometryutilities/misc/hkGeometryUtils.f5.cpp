@@ -6,7 +6,7 @@
 #include "types/sortByIndex.h"
 #include "types/sortByKey.h"
 
-// @f4 0x1418313c0
+// @f4 0x1418313c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:507
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:418 + PC_PDB_2019 0x1418313c0
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS

@@ -13,7 +13,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/TESGlobal.h"
 
-// @f4 0x1404def70
+// @f4 0x1404def70  shared/tesforms/gameplay/TESGlobal.cpp:25
 namespace ns_TESGlobal_ctor {
 extern uint8_t TESGlobal_vftable[];
 void TESForm_ctor();
@@ -31,7 +31,7 @@ uint64_t * TESGlobal_ctor(uint64_t *self)
 }
 }   // namespace ns_TESGlobal_ctor
 
-// @f4 0x1404defb0
+// @f4 0x1404defb0  shared/tesforms/gameplay/TESGlobal.cpp:31
 namespace ns_TESGlobal_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void TESForm_dtor(void* self);
@@ -65,7 +65,7 @@ extern "C" void TESGlobal_dtor(TESGlobal* self)
 }
 }   // namespace ns_TESGlobal_dtor
 
-// @f4 0x1404df030
+// @f4 0x1404df030  shared/tesforms/gameplay/TESGlobal.cpp:41
 namespace ns_TESGlobal_Load {
 enum ChunkID
 {
@@ -284,7 +284,7 @@ bool TESGlobal::Load(TESFile* apFile)
 }
 }   // namespace ns_TESGlobal_Load
 
-// @f4 0x1404df220
+// @f4 0x1404df220  shared/tesforms/gameplay/TESGlobal.cpp:84
 namespace ns_TESGlobal_GetTextForParsedSubTag {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -377,7 +377,7 @@ const char *TESGlobal::GetTextForParsedSubTag(const BSFixedString &aSubTag) cons
 }
 }   // namespace ns_TESGlobal_GetTextForParsedSubTag
 
-// @f4 0x1404df3b0
+// @f4 0x1404df3b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESGlobal_11_ctor {
 class TESGlobal;
 
@@ -402,7 +402,7 @@ ConcreteFormFactory<TESGlobal, 11>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESGlobal_11_ctor
 
-// @f4 0x1404df420
+// @f4 0x1404df420  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESGlobal_11_dtor {
 class TESGlobal;
 
@@ -505,7 +505,7 @@ void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESGlobal_scalar_deleting_dtor
 
-// @f4 0x1404df5c0
+// @f4 0x1404df5c0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESGlobal_11_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -570,7 +570,7 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 }   // namespace ns_ConcreteFormFactory_TESGlobal_11_Create
 
-// @f4 0x1404df640
+// @f4 0x1404df640  shared/tesforms/gameplay/TESGlobal.h:35
 namespace ns_TESGlobal_GetFormEditorID {
 extern const char str_empty[];
 class TESGlobal {
@@ -583,7 +583,7 @@ public:
 const char* TESGlobal_GetFormEditorID(const TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : str_empty; }
 }   // namespace ns_TESGlobal_GetFormEditorID
 
-// @f4 0x1404df660
+// @f4 0x1404df660  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -593,7 +593,7 @@ ENUM_FORM_ID GetTESGlobalFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0xb);
 }
 
-// @f4 0x1404df670
+// @f4 0x1404df670  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -603,7 +603,7 @@ void* ConcreteFormFactory_TESGlobal_11_GetFormName(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1404df680
+// @f4 0x1404df680  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -615,7 +615,7 @@ OBJECT_CATEGORY_TYPE GetTESGlobalFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectCategory
 
-// @f4 0x1404df690
+// @f4 0x1404df690  shared/formcomponents/TESForm.h:233
 struct ObjectWithPointer8 {
   void *unk00;
   void *pointer8;
@@ -623,7 +623,7 @@ struct ObjectWithPointer8 {
 
 void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointer8 *object) { return object->pointer8; }
 
-// @f4 0x1404df6a0
+// @f4 0x1404df6a0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -633,7 +633,7 @@ OBJECT_TYPE GetTESGlobalFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x3a);
 }
 
-// @f4 0x1404df6b0
+// @f4 0x1404df6b0  shared/tesforms/gameplay/TESGlobal.h:32
 namespace ns_TESGlobal_SetFormEditorID {
 // Sets a global variable's editor ID: the string takes a copy of the text (its length measured).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -669,7 +669,7 @@ bool TESGlobal::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_TESGlobal_SetFormEditorID
 
-// @f4 0x1429d1260
+// @f4 0x1429d1260  shared/tesforms/gameplay/TESGlobal.cpp:77
 namespace ns_init_ValueIntSubTag {
 class BSFixedString;
 
@@ -685,7 +685,7 @@ void init_ValueIntSubTag()
 }
 }   // namespace ns_init_ValueIntSubTag
 
-// @f4 0x1429d1290
+// @f4 0x1429d1290  shared/tesforms/gameplay/TESGlobal.cpp:76
 class BSFixedString;
 
 extern BSFixedString ValueSubTag;
@@ -699,7 +699,7 @@ void init_ValueSubTag()
     atexit_atonexit(atexit_ValueSubTag);
 }
 
-// @f4 0x1429d12c0
+// @f4 0x1429d12c0  shared/tesforms/gameplay/TESGlobal.cpp:20
 namespace ns_init_sGlobalFactory {
 extern void* sGlobalFactory;
 extern void* ConcreteObjectFormFactory_TESGlobal_11_58_4_vftable[];

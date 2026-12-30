@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 #include "fields/ImageSpaceEffectUpsampleDynamicResolution.h"
 
-// @f4 0x1428d8da0
+// @f4 0x1428d8da0  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:12
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor {
 struct ImageSpaceEffectUpsampleDynamicResolution
 {
@@ -30,7 +30,7 @@ ImageSpaceEffectUpsampleDynamicResolution* ImageSpaceEffectUpsampleDynamicResolu
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor
 
-// @f4 0x1428d8de0
+// @f4 0x1428d8de0  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:20
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -85,7 +85,7 @@ void DestroyImageSpaceEffectUpsampleDynamicResolution(ImageSpaceEffectUpsampleDy
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor
 
-// @f4 0x1428d8fa0
+// @f4 0x1428d8fa0  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:48
 // src: PC_PDB_2019 0x1428d8fa0 (declaration types; members are read and written at byte offsets)
 
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
@@ -100,7 +100,7 @@ bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8
     return true;
 }
 
-// @f4 0x1428d9030
+// @f4 0x1428d9030  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:98
 class ImageSpaceEffectUpsampleDynamicResolution;
 
 bool ImageSpaceEffectUpsampleDynamicResolution_IsActive(const ImageSpaceEffectUpsampleDynamicResolution*)

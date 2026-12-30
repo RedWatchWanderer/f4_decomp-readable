@@ -12,7 +12,7 @@
 #include "types/NiPosData.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c42b80
+// @f4 0x141c42b80  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:283
 namespace ns_NiPoint3Interpolator_IsEqual {
 
 // src: RTTI (.?AVNiPoint3Interpolator@@); fields from this function, names from the modding community (Gamebryo)
@@ -49,7 +49,7 @@ bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* pkObject)
 }
 }   // namespace ns_NiPoint3Interpolator_IsEqual
 
-// @f4 0x141c42db0
+// @f4 0x141c42db0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:194
 namespace ns_NiPoint3Interpolator_Update_NiPoint3 {
 class NiPoint3 {
 public:
@@ -150,7 +150,7 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
 }
 }   // namespace ns_NiPoint3Interpolator_Update_NiPoint3
 
-// @f4 0x141c42fd0
+// @f4 0x141c42fd0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:106
 // Posed (any channel) when there is no key data and the value differs from the invalid point in any
 // component.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -180,7 +180,7 @@ bool NiPoint3Interpolator::GetChannelPosed(uint16_t channel) const
     return false;
 }
 
-// @f4 0x141c43010
+// @f4 0x141c43010  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:116
 namespace ns_NiPoint3Interpolator_Collapse {
 
 

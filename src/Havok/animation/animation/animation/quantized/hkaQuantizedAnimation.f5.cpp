@@ -6,7 +6,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141faba60
+// @f4 0x141faba60  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:524
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaQuantizedAnimation_sampleTracks {
 // src: rebuilt from the listing and PDB layouts (no SDK .cpp for this function); QuantizedAnimationHeader field offsets from Havok 2014 SDK hkaQuantizedAnimation.h:244-254
@@ -106,7 +106,7 @@ void hkaQuantizedAnimation::sampleTracks(float time, hkQsTransformf* transformTr
 }   // namespace ns_hkaQuantizedAnimation_sampleTracks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fabf00
+// @f4 0x141fabf00  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:569
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: rebuilt from the listing and PDB layouts (no SDK .cpp for this function; params from PC_PDB_2019);
 // QuantizedAnimationHeader field offsets from Havok 2014 SDK hkaQuantizedAnimation.h:244-254;

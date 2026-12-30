@@ -11,7 +11,7 @@
 #include "shared/hkStridedVertices.h"
 #include "types/hkgpConvexHull.h"
 
-// @f4 0x141811d50
+// @f4 0x141811d50  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:171
 namespace ns_hkgpConvexHull_buildPlanar_hkStridedVertices {
 class hkgpConvexHull {
 public:
@@ -38,7 +38,7 @@ int hkgpConvexHull::buildPlanar(const hkStridedVertices& points, const hkVector4
 }
 }   // namespace ns_hkgpConvexHull_buildPlanar_hkStridedVertices
 
-// @f4 0x141811ec0
+// @f4 0x141811ec0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:375
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpConvexHull_buildFromPlanes {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -120,7 +120,7 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
 }   // namespace ns_hkgpConvexHull_buildFromPlanes
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141812380
+// @f4 0x141812380  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:310
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHull_buildFromDiscs {
@@ -278,7 +278,7 @@ int hkgpConvexHull::buildFromDiscs(const hkVector4f *planes, hkSphere *boundingS
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141812af0
+// @f4 0x141812af0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:426
 namespace ns_hkgpConvexHull_buildFromPlanes_2 {
 
 class hkgpConvexHull
@@ -344,7 +344,7 @@ int hkgpConvexHull::buildFromPlanes(const hkVector4f* planes, int numPlanes, con
 }
 }   // namespace ns_hkgpConvexHull_buildFromPlanes_2
 
-// @f4 0x141819bb0
+// @f4 0x141819bb0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2197
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHull_getSupportingVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -392,7 +392,7 @@ void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& direct
 }   // namespace ns_hkgpConvexHull_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14181a170
+// @f4 0x14181a170  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2250
 namespace ns_hkgpConvexHull_getLocalInertia {
 
 
@@ -440,7 +440,7 @@ void hkgpConvexHull::getLocalInertia(hkTransformf& inertiaSpace, hkVector4f& ine
 }
 }   // namespace ns_hkgpConvexHull_getLocalInertia
 
-// @f4 0x14181a530
+// @f4 0x14181a530  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2314
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -560,7 +560,7 @@ void hkgpConvexHull::getMajorPlanes(hkVector4f planes[]) const {
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14181b350
+// @f4 0x14181b350  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2515
 namespace ns_hkgpConvexHull_generateGeometry {
 struct hkGeometry : public hkReferencedObject
 {
@@ -706,7 +706,7 @@ void hkgpConvexHull::generateGeometry(Inputs inputs, hkGeometry& geometry, int m
 }
 }   // namespace ns_hkgpConvexHull_generateGeometry
 
-// @f4 0x14181dbd0
+// @f4 0x14181dbd0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1160
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_buildBevelPlanes {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -850,7 +850,7 @@ void hkgpConvexHullImpl::buildBevelPlanes<hkgpConvexHullImpl::PositionAsTransfor
 }   // namespace ns_hkgpConvexHullImpl_buildBevelPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14181df70
+// @f4 0x14181df70  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1036
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
@@ -1099,7 +1099,7 @@ template<> void hkgpConvexHullImpl::buildIndices<hkgpConvexHullImpl::PositionAsT
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141824240
+// @f4 0x141824240  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:233
 namespace ns_hkgpConvexHullImpl_ctor {
 // Havok's global counter of convex hull ids.
 extern volatile long hkgpConvexHullImpl_g_uidGenerator;
@@ -1169,7 +1169,7 @@ hkgpConvexHullImpl::hkgpConvexHullImpl()
 }
 }   // namespace ns_hkgpConvexHullImpl_ctor
 
-// @f4 0x141827b00
+// @f4 0x141827b00  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:952
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpConvexHullImpl_clipLine {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1288,7 +1288,7 @@ bool hkgpConvexHullImpl::clipLine(const hkVector4f &aIn, const hkVector4f &bIn,
 }   // namespace ns_hkgpConvexHullImpl_clipLine
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141827e60
+// @f4 0x141827e60  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:280
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_clone {
 // src: PC_PDB_2019 0x141827e60 (hkgpConvexHullImpl::clone, hkgpConvexHullInternals.h:280-344 per the PDB line map)
@@ -1571,7 +1571,7 @@ hkgpConvexHullImpl* hkgpConvexHullImpl::clone() const
 }   // namespace ns_hkgpConvexHullImpl_clone
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14182a170
+// @f4 0x14182a170  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:2184
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_generateVertexAdjacencyGraph {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x14182a170, hkgpConvexHullImpl::generateVertexAdjacencyGraph, hkgpConvexHullInternals.h:2184-2210);
@@ -1669,7 +1669,7 @@ void hkgpConvexHullImpl::generateVertexAdjacencyGraph(hkArray<int>& edges, hkArr
 }   // namespace ns_hkgpConvexHullImpl_generateVertexAdjacencyGraph
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14182a7b0
+// @f4 0x14182a7b0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1757
 namespace ns_hkgpConvexHullImpl_getEdgeLengths {
 class hkFourTransposedPointsf;
 
@@ -1791,7 +1791,7 @@ hkSimdFloat32 hkgpConvexHullImpl::getEdgeLengths() const {
 }
 }   // namespace ns_hkgpConvexHullImpl_getEdgeLengths
 
-// @f4 0x14182ab70
+// @f4 0x14182ab70  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:2453
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1907,7 +1907,7 @@ void hkgpConvexHullImpl::getOrientedBoundingBox(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14182b5b0
+// @f4 0x14182b5b0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:2441
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -2011,7 +2011,7 @@ hkSimdFloat32 hkgpConvexHullImpl::getSpan(const hkVector4f& axis, hkSimdFloat32&
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14182b800
+// @f4 0x14182b800  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:807
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_getSupportingVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2053,7 +2053,7 @@ void hkgpConvexHullImpl::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f
 }   // namespace ns_hkgpConvexHullImpl_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14182bb30
+// @f4 0x14182bb30  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:927
 namespace ns_hkgpConvexHullImpl_isPointInside {
 class hkFourTransposedPointsf;
 
@@ -2177,7 +2177,7 @@ bool hkgpConvexHullImpl::isPointInside(const hkVector4f &point, bool usePlanes,
 }
 }   // namespace ns_hkgpConvexHullImpl_isPointInside
 
-// @f4 0x14182c9e0
+// @f4 0x14182c9e0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:553
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpConvexHullImpl_rebuildDomainParameters {
@@ -2277,7 +2277,7 @@ void hkgpConvexHullImpl::rebuildDomainParameters(const hkVector4f *points, int n
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14182cbc0
+// @f4 0x14182cbc0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:1468
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpConvexHullImpl_refitDomainFromSources {
 // permuter: matched under flags: /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR

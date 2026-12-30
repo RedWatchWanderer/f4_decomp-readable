@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aa9fa0
+// @f4 0x141aa9fa0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:26
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplaySemiCircle_ctor_hkVector4f {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -65,7 +65,7 @@ hkDisplaySemiCircle::hkDisplaySemiCircle(const hkVector4f& center, const hkVecto
 }   // namespace ns_hkDisplaySemiCircle_ctor_hkVector4f
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aaa050
+// @f4 0x141aaa050  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:35
 namespace ns_hkDisplaySemiCircle_ctor {
 // src: PC_PDB_2019 0x141aaa050 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -123,7 +123,7 @@ hkDisplaySemiCircle::hkDisplaySemiCircle()
 }
 }   // namespace ns_hkDisplaySemiCircle_ctor
 
-// @f4 0x141aaa3b0
+// @f4 0x141aaa3b0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:127
 namespace ns_hkDisplaySemiCircle_getNormal {
 // src: PC_PDB_2019 0x141aaa3b0
 //
@@ -144,7 +144,7 @@ hkVector4f hkDisplaySemiCircle::getNormal() const
 }
 }   // namespace ns_hkDisplaySemiCircle_getNormal
 
-// @f4 0x141aaa3d0
+// @f4 0x141aaa3d0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:158
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -163,7 +163,7 @@ hkVector4f hkDisplaySemiCircle::getCenter()
     return center;
 }
 
-// @f4 0x141aaa3f0
+// @f4 0x141aaa3f0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:132
 // A 16-byte vector, 16-byte aligned like the engine's SSE values.
 struct Vec16
 {
@@ -188,7 +188,7 @@ Vec16* VecHolder::hkDisplaySemiCircle_getPerp(Vec16* out)
     return out;
 }
 
-// @f4 0x141aaa410
+// @f4 0x141aaa410  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:137
 namespace ns_hkDisplaySemiCircle_getThetaMin {
 struct hkDisplaySemiCircle;
 
@@ -206,7 +206,7 @@ float hkDisplaySemiCircle::getThetaMin()
 }
 }   // namespace ns_hkDisplaySemiCircle_getThetaMin
 
-// @f4 0x141aaa420
+// @f4 0x141aaa420  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:142
 namespace ns_hkDisplaySemiCircle_getThetaMax {
 struct hkDisplaySemiCircle;
 
@@ -224,7 +224,7 @@ float hkDisplaySemiCircle::getThetaMax()
 }
 }   // namespace ns_hkDisplaySemiCircle_getThetaMax
 
-// @f4 0x141aaa430
+// @f4 0x141aaa430  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:147
 namespace ns_hkDisplaySemiCircle_getRadius {
 struct hkDisplaySemiCircle;
 
@@ -242,7 +242,7 @@ float hkDisplaySemiCircle::getRadius()
 }
 }   // namespace ns_hkDisplaySemiCircle_getRadius
 
-// @f4 0x141aaa440
+// @f4 0x141aaa440  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:152
 struct Record
 {
     unsigned __int64 unk00;
@@ -274,7 +274,7 @@ int hkDisplaySemiCircle_getNumSegments(const Record* record)
     return record->value;
 }
 
-// @f4 0x141aaa5d0
+// @f4 0x141aaa5d0  Havok/common/visualize/shape/hkDisplaySemiCircle.h:16
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

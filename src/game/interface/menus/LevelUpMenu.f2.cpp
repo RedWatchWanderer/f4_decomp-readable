@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include "types/InputEvent.h"
 
-// @f4 0x140b38cd0
+// @f4 0x140b38cd0  game/interface/menus/LevelUpMenu.cpp:523
 // src: PDB 1.10.155 ButtonEvent
 struct ButtonEvent {
     void** vtable;
@@ -133,7 +133,7 @@ baseHandle:
         IMenu_HandleEvent(this, apEvent);
 }
 
-// @f4 0x140b3a570
+// @f4 0x140b3a570  game/interface/menus/LevelUpMenu.cpp:70
 // src: PC_PDB_2019 0x140b3a570
 // Game/Interface/Menus/LevelUpMenu.cpp
 

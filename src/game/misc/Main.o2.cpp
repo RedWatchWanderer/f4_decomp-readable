@@ -13,7 +13,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "types/TESSleepStartEvent.h"
 
-// @f4 0x142a9f310
+// @f4 0x142a9f310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -25,7 +25,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main
 
-// @f4 0x142a9f320
+// @f4 0x142a9f320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -37,7 +37,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_M
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_Main
 
-// @f4 0x142a9f330
+// @f4 0x142a9f330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -49,7 +49,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Main
 
-// @f4 0x142a9f340
+// @f4 0x142a9f340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -61,7 +61,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_Main
 
-// @f4 0x142a9f350
+// @f4 0x142a9f350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -73,7 +73,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_Main
 
-// @f4 0x142a9f360
+// @f4 0x142a9f360  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -85,7 +85,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_M
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_Main
 
-// @f4 0x142a9f370
+// @f4 0x142a9f370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -97,7 +97,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_Main
 
-// @f4 0x142a9f380
+// @f4 0x142a9f380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -109,7 +109,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_Main
 
-// @f4 0x142a9f390
+// @f4 0x142a9f390  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main();
 void atexit_atonexit(void (*cleanup)());
@@ -121,7 +121,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_Main
 
-// @f4 0x142a9f3a0
+// @f4 0x142a9f3a0  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main {
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
 void BSFixedString_ctor(void*);
@@ -135,7 +135,7 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main()
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Main
 
-// @f4 0x142a9f3c0
+// @f4 0x142a9f3c0  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main {
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes[];
 void BSFixedString_ctor(void*);
@@ -149,7 +149,7 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main()
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_Main
 
-// @f4 0x142a9f3e0
+// @f4 0x142a9f3e0  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main {
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes[];
 void BSFixedString_ctor(void*);
@@ -163,7 +163,7 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main()
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_Main
 
-// @f4 0x142a9f400
+// @f4 0x142a9f400  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
@@ -177,7 +177,7 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Main
 
-// @f4 0x142a9f420
+// @f4 0x142a9f420  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
@@ -191,7 +191,7 @@ void init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeNa
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName_Main
 
-// @f4 0x142a9f440
+// @f4 0x142a9f440  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureSandboxExecState[];
 void BSFixedString_ctor(void*);
@@ -205,7 +205,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureSandboxExecState_Main
 
-// @f4 0x142a9f460
+// @f4 0x142a9f460  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeProcedure[];
 void BSFixedString_ctor(void*);
@@ -219,7 +219,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Main
 
-// @f4 0x142a9f480
+// @f4 0x142a9f480  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName[];
 void BSFixedString_ctor(void*);
@@ -233,7 +233,7 @@ void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Ma
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Main
 
-// @f4 0x142a9f4a0
+// @f4 0x142a9f4a0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Main {
 // init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Main: runs the BSFixedString_ctor one-time setup over its singleton state at
 // BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState, then forwards to atexit_atonexit whose result is the return value;
@@ -252,7 +252,7 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Main
 
-// @f4 0x142a9f4c0
+// @f4 0x142a9f4c0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName[];
 void BSFixedString_ctor(void*);
@@ -266,7 +266,7 @@ void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Main
 
-// @f4 0x142a9f4e0
+// @f4 0x142a9f4e0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState[];
 void BSFixedString_ctor(void*);
@@ -280,7 +280,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Main
 
-// @f4 0x142a9f500
+// @f4 0x142a9f500  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous[];
 void BSFixedString_ctor(void*);
@@ -294,7 +294,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Main
 
-// @f4 0x142a9f520
+// @f4 0x142a9f520  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState[];
 void BSFixedString_ctor(void*);
@@ -308,7 +308,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Main
 
-// @f4 0x142a9f540
+// @f4 0x142a9f540  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Main {
 extern unsigned char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName[];
 void BSFixedString_ctor(void*);
@@ -322,7 +322,7 @@ void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_M
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Main
 
-// @f4 0x142a9f560
+// @f4 0x142a9f560  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main {
 extern unsigned char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState[];
 void BSFixedString_ctor(void*);
@@ -336,7 +336,7 @@ void init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main()
 }
 }   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Main
 
-// @f4 0x142a9f580
+// @f4 0x142a9f580  game/misc/Main.cpp:1402
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Main_hDebugTextReference;
 
@@ -345,7 +345,7 @@ void init_Main_hDebugTextReference()
 	Main_hDebugTextReference = BSUntypedPointerHandle_21_5_hNull;
 }
 
-// @f4 0x142a9f590
+// @f4 0x142a9f590  game/misc/Main.cpp:1394
 namespace ns_init_Main_sp3DMenuRoot {
 void atexit_Main_sp3DMenuRoot();
 void atexit_atonexit(void (*cleanup)());
@@ -357,7 +357,7 @@ void init_Main_sp3DMenuRoot()
 }
 }   // namespace ns_init_Main_sp3DMenuRoot
 
-// @f4 0x142a9f5a0
+// @f4 0x142a9f5a0  game/misc/Main.cpp:1400
 namespace ns_init_Main_spFog {
 void atexit_Main_spFog();
 void atexit_atonexit(void (*cleanup)());
@@ -369,7 +369,7 @@ void init_Main_spFog()
 }
 }   // namespace ns_init_Main_spFog
 
-// @f4 0x142a9f5b0
+// @f4 0x142a9f5b0  game/misc/Main.cpp:1393
 namespace ns_init_Main_spMenuRoot {
 void atexit_Main_spMenuRoot();
 void atexit_atonexit(void (*cleanup)());
@@ -381,7 +381,7 @@ void init_Main_spMenuRoot()
 }
 }   // namespace ns_init_Main_spMenuRoot
 
-// @f4 0x142a9f5c0
+// @f4 0x142a9f5c0  game/misc/Main.cpp:1395
 namespace ns_init_Main_spSkyRoot {
 void atexit_Main_spSkyRoot();
 void atexit_atonexit(void (*cleanup)());
@@ -393,7 +393,7 @@ void init_Main_spSkyRoot()
 }
 }   // namespace ns_init_Main_spSkyRoot
 
-// @f4 0x142a9f5d0
+// @f4 0x142a9f5d0  game/misc/Main.cpp:1396
 namespace ns_init_Main_spWeatherRoot {
 void atexit_Main_spWeatherRoot();
 void atexit_atonexit(void (*cleanup)());
@@ -405,7 +405,7 @@ void init_Main_spWeatherRoot()
 }
 }   // namespace ns_init_Main_spWeatherRoot
 
-// @f4 0x142a9f5e0
+// @f4 0x142a9f5e0  game/misc/Main.cpp:1392
 namespace ns_init_Main_spWorldRoot {
 void atexit_Main_spWorldRoot();
 void atexit_atonexit(void (*cleanup)());
@@ -417,7 +417,7 @@ void init_Main_spWorldRoot()
 }
 }   // namespace ns_init_Main_spWorldRoot
 
-// @f4 0x142a9f5f0
+// @f4 0x142a9f5f0  bsmain/BSAttachTechniques.h:86
 void atexit_BSAttachTechniques_AttachTechniqueM_Main();
 void atexit_atonexit(void (*cleanup)());
 
@@ -427,7 +427,7 @@ void init_BSAttachTechniques_AttachTechniqueM_Main()
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_Main);
 }
 
-// @f4 0x142a9f600
+// @f4 0x142a9f600  game/misc/Main.cpp:3657
 namespace ns_init_ComplexWatchRefsA {
 struct StackObj20
 {
@@ -458,7 +458,7 @@ void init_ComplexWatchRefsA()
 }
 }   // namespace ns_init_ComplexWatchRefsA
 
-// @f4 0x142a9f660
+// @f4 0x142a9f660  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Main {
 extern float DEG_1_Main;
 extern float real_41700000;
@@ -470,7 +470,7 @@ void init_DEG_15_Main()
 }
 }   // namespace ns_init_DEG_15_Main
 
-// @f4 0x142a9f680
+// @f4 0x142a9f680  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Main {
 extern float DEG_TO_RAD_Main;
 extern float DEG_1_Main;
@@ -481,7 +481,7 @@ void init_DEG_1_Main()
 }
 }   // namespace ns_init_DEG_1_Main
 
-// @f4 0x142a9f6a0
+// @f4 0x142a9f6a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Main[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -490,7 +490,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Main()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Main, 0);
 }
 
-// @f4 0x142a9f720
+// @f4 0x142a9f720  gamebryo/corelibs/niparticle/niparticle.h:25
 extern unsigned char NiParticleSDMObject_Main[];
 void NiParticleSDM_ctor(void*);
 
@@ -499,7 +499,7 @@ void init_NiParticleSDMObject_Main()
     NiParticleSDM_ctor(NiParticleSDMObject_Main);
 }
 
-// @f4 0x142aa03f0
+// @f4 0x142aa03f0  game/misc/Main.cpp:1432
 namespace ns_init_bPauseOnAltTab {
 
 
@@ -523,7 +523,7 @@ void InitINISetting_bPauseOnAltTab_General()
 }
 }   // namespace ns_init_bPauseOnAltTab
 
-// @f4 0x142aa0b10
+// @f4 0x142aa0b10  game/misc/Main.cpp:7071
 namespace ns_init_MainSinks_characterCollisionPlayerEventAdapter {
 void atexit_MainSinks_characterCollisionPlayerEventAdapter();
 int atexit_atonexit(void (*fn)());
@@ -536,7 +536,7 @@ int RegisterExitDestructor_CharacterCollisionMessagePlayerAdapter()
 }
 }   // namespace ns_init_MainSinks_characterCollisionPlayerEventAdapter
 
-// @f4 0x142aa0b20
+// @f4 0x142aa0b20  game/misc/Main.cpp:991
 namespace ns_init_dataHandlerPostBuildFileListSource {
 struct FileListEventQueue
 {
@@ -585,7 +585,7 @@ void InitDataHandlerPostBuildFileListSource()
 }
 }   // namespace ns_init_dataHandlerPostBuildFileListSource
 
-// @f4 0x142aa0bb0
+// @f4 0x142aa0bb0  game/misc/Main.cpp:7073
 namespace ns_init_MainSinks_doorObstacleAdapter {
 void atexit_MainSinks_doorObstacleAdapter();
 int atexit_atonexit(void (*fn)());
@@ -598,7 +598,7 @@ int RegisterExitDestructor_DoorObstacleAdapter()
 }
 }   // namespace ns_init_MainSinks_doorObstacleAdapter
 
-// @f4 0x142aa0c30
+// @f4 0x142aa0c30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Main {
 extern float fHk2BSScaleSC_Main;
 extern float fBS2HkScaleSC_Main;
@@ -610,7 +610,7 @@ float init_bhkConvert_fBS2HkScaleSC_Main()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Main
 
-// @f4 0x142aa1350
+// @f4 0x142aa1350  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Main {
 extern float DEG_15_Main;
 extern float fMaxAngleToConsiderForwardC_Main;
@@ -621,7 +621,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Main()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Main
 
-// @f4 0x142aa1370
+// @f4 0x142aa1370  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Main {
 extern float DEG_15_Main;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Main;
@@ -632,7 +632,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Main
 
-// @f4 0x142aa1550
+// @f4 0x142aa1550  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Main {
 extern float DEG_1_Main;
 extern float fSmallAngleS_Main;
@@ -643,7 +643,7 @@ void init_Movement_Constants_fSmallAngleS_Main()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Main
 
-// @f4 0x142aa1570
+// @f4 0x142aa1570  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Main {
 extern float DEG_1_Main;
 extern float fSmallAngleSpeedS_Main;
@@ -654,7 +654,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Main()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Main
 
-// @f4 0x142aa1930
+// @f4 0x142aa1930  game/misc/Main.cpp:1642
 namespace ns_init_iFileLogging {
 
 
@@ -678,7 +678,7 @@ void InitINISetting_iFileLogging_MESSAGES()
 }
 }   // namespace ns_init_iFileLogging
 
-// @f4 0x142aa1cf0
+// @f4 0x142aa1cf0  game/misc/Main.cpp:7069
 namespace ns_init_MainSinks_movementAvoidBoxManagerEventAdapter {
 void atexit_MainSinks_movementAvoidBoxManagerEventAdapter();
 int atexit_atonexit(void (*fn)());
@@ -691,7 +691,7 @@ int RegisterExitDestructor_MovementAvoidBoxEventAdapter()
 }
 }   // namespace ns_init_MainSinks_movementAvoidBoxManagerEventAdapter
 
-// @f4 0x142aa1ee0
+// @f4 0x142aa1ee0  game/misc/Main.cpp:1423
 namespace ns_init_pPlayer {
 void atexit_pPlayer();
 void atexit_atonexit(void (*cleanup)());
@@ -703,7 +703,7 @@ void init_pPlayer()
 }
 }   // namespace ns_init_pPlayer
 
-// @f4 0x142aa2010
+// @f4 0x142aa2010  game/misc/Main.cpp:7070
 namespace ns_init_MainSinks_pathManagerPositionPlayerEventAdapter {
 void atexit_MainSinks_pathManagerPositionPlayerEventAdapter();
 int atexit_atonexit(void (*fn)());
@@ -716,7 +716,7 @@ int RegisterExitDestructor_PathManagerPositionPlayerAdapter()
 }
 }   // namespace ns_init_MainSinks_pathManagerPositionPlayerEventAdapter
 
-// @f4 0x142aa20e0
+// @f4 0x142aa20e0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_Main {
 class BSFixedString;
 
@@ -732,7 +732,7 @@ void init_BSScript_Constants_sBaseObjectNameC_Main()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_Main
 
-// @f4 0x142aa2110
+// @f4 0x142aa2110  game/misc/Main.cpp:1713
 namespace ns_init_sBasePathS {
 
 struct SettingCollection
@@ -761,7 +761,7 @@ int init_sBasePathS()
 }
 }   // namespace ns_init_sBasePathS
 
-// @f4 0x142aa2290
+// @f4 0x142aa2290  game/misc/Main.cpp:1471
 namespace ns_init_sCellResourceIndexFileList {
 
 
@@ -785,7 +785,7 @@ void InitINISetting_sCellResourceIndexFileList_Archive()
 }
 }   // namespace ns_init_sCellResourceIndexFileList
 
-// @f4 0x142aa24d0
+// @f4 0x142aa24d0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_Main {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_Main[];
@@ -800,7 +800,7 @@ void init_BSScript_Constants_sEmptyStateNameC_Main()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_Main
 
-// @f4 0x142aa25c0
+// @f4 0x142aa25c0  game/misc/Main.cpp:1470
 namespace ns_init_sGeometryPackageList {
 
 
@@ -824,7 +824,7 @@ void InitINISetting_sGeometryPackageList_Archive()
 }
 }   // namespace ns_init_sGeometryPackageList
 
-// @f4 0x142aa2740
+// @f4 0x142aa2740  game/misc/Main.cpp:1456
 namespace ns_init_sResourceArchive2List {
 
 
@@ -848,7 +848,7 @@ void InitINISetting_sResourceArchive2List_Archive()
 }
 }   // namespace ns_init_sResourceArchive2List
 
-// @f4 0x142aa27a0
+// @f4 0x142aa27a0  game/misc/Main.cpp:1461
 namespace ns_init_sResourceArchiveList2 {
 
 
@@ -872,7 +872,7 @@ void InitINISetting_sResourceArchiveList2_Archive()
 }
 }   // namespace ns_init_sResourceArchiveList2
 
-// @f4 0x142aa2800
+// @f4 0x142aa2800  game/misc/Main.cpp:1455
 namespace ns_init_sResourceArchiveList {
 
 
@@ -896,7 +896,7 @@ void InitINISetting_sResourceArchiveList_Archive()
 }
 }   // namespace ns_init_sResourceArchiveList
 
-// @f4 0x142aa2860
+// @f4 0x142aa2860  game/misc/Main.cpp:1457
 namespace ns_init_sResourceArchiveMemoryCacheList {
 
 
@@ -920,7 +920,7 @@ void InitINISetting_sResourceArchiveMemoryCacheList_Archive()
 }
 }   // namespace ns_init_sResourceArchiveMemoryCacheList
 
-// @f4 0x142aa28c0
+// @f4 0x142aa28c0  game/misc/Main.cpp:1473
 namespace ns_init_sResourceArchiveRetainFileNameList {
 
 
@@ -944,7 +944,7 @@ void InitINISetting_sResourceArchiveRetainFileNameList_Archive()
 }
 }   // namespace ns_init_sResourceArchiveRetainFileNameList
 
-// @f4 0x142aa2920
+// @f4 0x142aa2920  game/misc/Main.cpp:1466
 namespace ns_init_sResourceDataDirsFinal {
 struct Registration;
 struct Registry
@@ -973,7 +973,7 @@ void init_sResourceDataDirsFinal()
 }
 }   // namespace ns_init_sResourceDataDirsFinal
 
-// @f4 0x142aa2980
+// @f4 0x142aa2980  game/misc/Main.cpp:1445
 namespace ns_init_sResourceIndexFileList {
 
 
@@ -997,7 +997,7 @@ void InitINISetting_sResourceIndexFileList_Archive()
 }
 }   // namespace ns_init_sResourceIndexFileList
 
-// @f4 0x142aa29e0
+// @f4 0x142aa29e0  game/misc/Main.cpp:1451
 namespace ns_init_sResourceStartUpArchiveList {
 
 
@@ -1021,7 +1021,7 @@ void InitINISetting_sResourceStartUpArchiveList_Archive()
 }
 }   // namespace ns_init_sResourceStartUpArchiveList
 
-// @f4 0x142aa2a40
+// @f4 0x142aa2a40  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_Main {
 class BSFixedString;
 
@@ -1037,7 +1037,7 @@ void init_BSScript_Constants_sSelfVarNameC_Main()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_Main
 
-// @f4 0x142aa2c50
+// @f4 0x142aa2c50  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_Main {
 class BSFixedString;
 
@@ -1053,7 +1053,7 @@ void init_BSScript_Constants_sStateVarNameC_Main()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_Main
 
-// @f4 0x142aa30a0
+// @f4 0x142aa30a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main {
 
 extern FixedString sUngroupedPropertyGroupNameC_Main;
@@ -1069,7 +1069,7 @@ int init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main
 
-// @f4 0x142aa30d0
+// @f4 0x142aa30d0  game/misc/Main.cpp:7072
 namespace ns_init_MainSinks_sleepWaitMovementAdapter {
 void atexit_MainSinks_sleepWaitMovementAdapter();
 int atexit_atonexit(void (*fn)());
@@ -1082,7 +1082,7 @@ int RegisterExitDestructor_PlayerSleepWaitMovementControllerAdapter()
 }
 }   // namespace ns_init_MainSinks_sleepWaitMovementAdapter
 
-// @f4 0x142aa30e0
+// @f4 0x142aa30e0  game/misc/Main.cpp:1609
 void atexit_spcameraPath();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1092,7 +1092,7 @@ void init_spcameraPath()
     atexit_atonexit(atexit_spcameraPath);
 }
 
-// @f4 0x142aa3330
+// @f4 0x142aa3330  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Main {
 extern float fBS2HkScaleSC_Main;
 extern float vBS2HkScaleSC_Main;
@@ -1107,7 +1107,7 @@ void init_bhkConvert_vBS2HkScaleSC_Main()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Main
 
-// @f4 0x142aa3360
+// @f4 0x142aa3360  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Main {
 extern float fHk2BSScaleSC_Main;
 extern float vHk2BSScaleSC_Main;

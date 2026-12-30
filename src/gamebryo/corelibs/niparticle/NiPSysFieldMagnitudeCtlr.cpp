@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c71ff0
+// @f4 0x141c71ff0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:61
 namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone {
 // NiPSysFieldMagnitudeCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -57,7 +57,7 @@ NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, N
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone
 
-// @f4 0x141c720d0
+// @f4 0x141c720d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
@@ -66,7 +66,7 @@ void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c720e0
+// @f4 0x141c720e0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldMagnitudeCtlr_LinkObject(void)
@@ -75,7 +75,7 @@ void NiPSysFieldMagnitudeCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c720f0
+// @f4 0x141c720f0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
@@ -84,7 +84,7 @@ void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c72100
+// @f4 0x141c72100  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
@@ -93,7 +93,7 @@ void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c72110
+// @f4 0x141c72110  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldMagnitudeCtlr_IsEqual(void)
@@ -102,7 +102,7 @@ void NiPSysFieldMagnitudeCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c721d0
+// @f4 0x141c721d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:25
 namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysFieldMagnitudeCtlr_vftable[];
@@ -124,7 +124,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char
 
-// @f4 0x141c72200
+// @f4 0x141c72200  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:29
 extern const char NiPSysFieldMagnitudeCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -135,7 +135,7 @@ DispatchObject* NiPSysFieldMagnitudeCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c72230
+// @f4 0x141c72230  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:34
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -189,7 +189,7 @@ bool NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarg
     return false;
 }
 
-// @f4 0x141c722d0
+// @f4 0x141c722d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:48
 namespace ns_NiPSysFieldMagnitudeCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -212,7 +212,7 @@ void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_GetTargetFloatValue(uint
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetTargetFloatValue
 
-// @f4 0x141c722e0
+// @f4 0x141c722e0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:53
 namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue {
 // NiPSysFieldMagnitudeCtlr_SetTargetFloatValue: sets the float at +0x38 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -250,7 +250,7 @@ void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(floa
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue
 
-// @f4 0x141c722f0
+// @f4 0x141c722f0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:73
 void NiPSysFieldMagnitudeCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldMagnitudeCtlr_Create(void)
@@ -289,7 +289,7 @@ void* NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c72380
+// @f4 0x141c72380  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.h:24
 namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI {
 extern const NiRTTI NiPSysFieldMagnitudeCtlr_ms_RTTI;
 
@@ -305,7 +305,7 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI
 
-// @f4 0x141c72390
+// @f4 0x141c72390  gamebryo/corelibs/niparticle/NiPSysFieldModifier.inl:31
 struct ObjectWithFloat38 {
   void *unk00;
   void *unk08;
@@ -321,7 +321,7 @@ void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float value) {
   object->value38 = value;
 }
 
-// @f4 0x142af3630
+// @f4 0x142af3630  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldMagnitudeCtlr_ms_RTTI;

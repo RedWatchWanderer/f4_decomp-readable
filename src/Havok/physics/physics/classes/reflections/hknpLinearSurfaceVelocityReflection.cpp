@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e063b0
+// @f4 0x141e063b0  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:81
 namespace ns_hknpLinearSurfaceVelocity_staticClass {
 extern unsigned char hknpLinearSurfaceVelocityClass[];
 
@@ -15,7 +15,7 @@ void* hknpLinearSurfaceVelocity_staticClass()
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_staticClass
 
-// @f4 0x141e063c0
+// @f4 0x141e063c0  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:88
 extern uint8_t hknpLinearSurfaceVelocity_vftable;
 
 void finishLoadedObjecthknpLinearSurfaceVelocity(void* p)
@@ -26,7 +26,7 @@ void finishLoadedObjecthknpLinearSurfaceVelocity(void* p)
     }
 }
 
-// @f4 0x141e063e0
+// @f4 0x141e063e0  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:94
 namespace ns_cleanupLoadedObjecthknpLinearSurfaceVelocity {
 struct hknpLinearSurfaceVelocity;
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthknpLinearSurfaceVelocity(hknpLinearSurfaceVelocity* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpLinearSurfaceVelocity
 
-// @f4 0x141e063f0
+// @f4 0x141e063f0  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:98
 namespace ns_getVtablehknpLinearSurfaceVelocity {
 extern unsigned char hknpLinearSurfaceVelocity_vftable[];
 
@@ -52,7 +52,7 @@ void* getVtablehknpLinearSurfaceVelocity()
 }
 }   // namespace ns_getVtablehknpLinearSurfaceVelocity
 
-// @f4 0x141e06400
+// @f4 0x141e06400  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:39
 namespace ns_hknpLinearSurfaceVelocity_ctor_hkFinishLoadedObjectFlag {
 struct hknpLinearSurfaceVelocity;
 
@@ -70,7 +70,7 @@ hknpLinearSurfaceVelocity* hknpLinearSurfaceVelocity_ctor(hknpLinearSurfaceVeloc
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e06410
+// @f4 0x141e06410  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 // src: PC_PDB_2019 0x141e06410
 class hknpLinearSurfaceVelocity {
 public:
@@ -82,7 +82,7 @@ void * hknpLinearSurfaceVelocity::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b10ed0
+// @f4 0x142b10ed0  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:78
 extern unsigned char hknpLinearSurfaceVelocityEnums[];
 extern unsigned char hknpLinearSurfaceVelocityClass_Members[];
 extern unsigned char hknpSurfaceVelocityClass[];
@@ -95,7 +95,7 @@ void init_hknpLinearSurfaceVelocityClass()
     hkClass_ctor(hknpLinearSurfaceVelocityClass, "hknpLinearSurfaceVelocity", hknpSurfaceVelocityClass, 64, 0, 0, hknpLinearSurfaceVelocityEnums, 1, hknpLinearSurfaceVelocityClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b10f40
+// @f4 0x142b10f40  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:57
 extern uint64_t hknpSurfaceVelocitySpaceEnum;
 extern uint64_t hknpLinearSurfaceVelocityClass_Members_0_m_enum;
 extern uint64_t hknpLinearSurfaceVelocityProjectMethodEnum;
@@ -107,7 +107,7 @@ void init_hknpLinearSurfaceVelocityClass_Members() {
     hknpLinearSurfaceVelocityClass_Members_1_m_enum = hknpLinearSurfaceVelocityProjectMethodEnum;
 }
 
-// @f4 0x142b10f60
+// @f4 0x142b10f60  Havok/physics/physics/classes/reflections/hknpLinearSurfaceVelocityReflection.cpp:120
 namespace ns_init_hknpLinearSurfaceVelocityTypeInfo {
 void finishLoadedObjecthknpLinearSurfaceVelocity(void* object);
 void cleanupLoadedObjecthknpLinearSurfaceVelocity(void* object);

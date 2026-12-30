@@ -21,7 +21,7 @@
 #include "enums/FLY_STATE.h"
 #include "enums/SIT_SLEEP_STATE.h"
 
-// @f4 0x1406ff250
+// @f4 0x1406ff250  shared/ai/BGSProcedureSleep.cpp:154
 #pragma push_macro("VF1")
 namespace ns_BGSProcedureSit_InitActorLocation {
 #define VF1(n) virtual void vf##n();
@@ -261,7 +261,7 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitPr
 }   // namespace ns_BGSProcedureSit_InitActorLocation
 #pragma pop_macro("VF1")
 
-// @f4 0x1407003d0
+// @f4 0x1407003d0  shared/ai/BGSProcedureSleep.cpp:813
 namespace ns_BGSProcedureSitSleepExecState_ProcessHigh {
 class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -551,7 +551,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_ProcessHigh
 
-// @f4 0x140700c00
+// @f4 0x140700c00  shared/ai/BGSProcedureSleep.cpp:701
 namespace ns_BGSProcedureSitSleepExecState_ProcessActivate {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -819,7 +819,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_ProcessActivate
 
-// @f4 0x140701d30
+// @f4 0x140701d30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -879,7 +879,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureSit_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_Create
 
-// @f4 0x140701dd0
+// @f4 0x140701dd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureSleep_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

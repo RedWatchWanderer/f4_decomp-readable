@@ -12,7 +12,7 @@
 #include "enums/EffectArchetypes.h"
 #include "Actor.h"
 
-// @f4 0x140c5b200
+// @f4 0x140c5b200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -25,7 +25,7 @@ bool DisguiseEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_DisguiseEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5b250
+// @f4 0x140c5b250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool DisguiseEffect_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_DisguiseEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5b2a0
+// @f4 0x140c5b2a0  game/magic/DisguiseEffect.cpp:110
 namespace ns_DisguiseEffect_EvaluateActiveStatus {
 // src: PC_PDB_2019 0x140c5b2a0
 
@@ -120,7 +120,7 @@ void DisguiseEffect::EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate)
 }
 }   // namespace ns_DisguiseEffect_EvaluateActiveStatus
 
-// @f4 0x140c5b330
+// @f4 0x140c5b330  game/magic/DisguiseEffect.cpp:126
 namespace ns_DisguiseEffect_SaveGame {
 // Saves the effect as any active effect, then the value at +0x98.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -160,7 +160,7 @@ void DisguiseEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_DisguiseEffect_SaveGame
 
-// @f4 0x140c5b380
+// @f4 0x140c5b380  game/magic/DisguiseEffect.cpp:134
 namespace ns_DisguiseEffect_LoadGame {
 struct DisguiseEffect;
 
@@ -185,7 +185,7 @@ void DisguiseEffect_LoadGame(DisguiseEffect* apThis, unsigned __int64 apLoadGame
 }
 }   // namespace ns_DisguiseEffect_LoadGame
 
-// @f4 0x140c5b3c0
+// @f4 0x140c5b3c0  game/magic/DisguiseEffect.cpp:142
 namespace ns_DisguiseEffect_FinishLoadGame {
 void ActiveEffect_FinishLoadGame();
 void DisguiseEffect_InitiateDetectionCheck(char*);
@@ -201,7 +201,7 @@ void DisguiseEffect_FinishLoadGame(char* self)
 }
 }   // namespace ns_DisguiseEffect_FinishLoadGame
 
-// @f4 0x140c5b3f0
+// @f4 0x140c5b3f0  game/magic/DisguiseEffect.cpp:210
 namespace ns_DisguiseEffect_InitiateDetectionCheck {
 struct DisguiseEffect;
 class Result2;
@@ -300,7 +300,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 }
 }   // namespace ns_DisguiseEffect_InitiateDetectionCheck
 
-// @f4 0x140c5b4f0
+// @f4 0x140c5b4f0  game/magic/DisguiseEffect.cpp:154
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -343,7 +343,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c5b6b0
+// @f4 0x140c5b6b0  game/magic/DisguiseEffect.cpp:248
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
 class DisguiseEffect;
 extern "C" void DetectionCollector_ctor(void* self, int a);
@@ -382,7 +382,7 @@ extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionCheck
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_ctor
 
-// @f4 0x140c5b740
+// @f4 0x140c5b740  game/magic/DisguiseEffect.cpp:256
 namespace ns_DisguiseEffect_DetectionChecker_DetectionFinished {
 struct DetectionChecker;
 struct Object2;
@@ -584,7 +584,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_DetectionFinished
 
-// @f4 0x140c5b820
+// @f4 0x140c5b820  game/magic/DisguiseEffect.cpp:298
 namespace ns_DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void Actor_AddDetectionListener(void* self, void* a, void* b, int c);
@@ -616,7 +616,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls*
 }
 }   // namespace ns_DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call
 
-// @f4 0x140c5b8b0
+// @f4 0x140c5b8b0  game/magic/DisguiseEffect.cpp:183
 namespace ns_DisguiseEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void PlayerCharacter_SetAssumedIdentity(void* a, void* b);
@@ -647,7 +647,7 @@ extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
 }
 }   // namespace ns_DisguiseEffect_Start
 
-// @f4 0x140c5b920
+// @f4 0x140c5b920  game/magic/DisguiseEffect.cpp:200
 namespace ns_DisguiseEffect_Finish {
 uint64_t MagicTarget_GetTargetAsActor(uint64_t);
 uint64_t PlayerCharacter_ClearAssumedIdentity(uint64_t, uint64_t);
@@ -665,7 +665,7 @@ void DisguiseEffect_Finish(uint64_t self)
 }
 }   // namespace ns_DisguiseEffect_Finish
 
-// @f4 0x140c5b980
+// @f4 0x140c5b980  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_fa607854_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -678,7 +678,7 @@ bool DisguiseEffect_lambda_fa607854_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_DisguiseEffect_lambda_fa607854_operator_call
 
-// @f4 0x140c5ba00
+// @f4 0x140c5ba00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -691,7 +691,7 @@ bool DisguiseEffect_lambda_ae603fb1_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_DisguiseEffect_lambda_ae603fb1_operator_call
 
-// @f4 0x140c5ba80
+// @f4 0x140c5ba80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -704,7 +704,7 @@ bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_DisguiseEffect_lambda_9ef6b578_operator_call
 
-// @f4 0x140c5bb10
+// @f4 0x140c5bb10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_0cb161a9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -724,7 +724,7 @@ bool DisguiseEffect_lambda_0cb161a9_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_DisguiseEffect_lambda_0cb161a9_operator_call
 
-// @f4 0x140c5bb60
+// @f4 0x140c5bb60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_0cb161a9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -744,7 +744,7 @@ bool DisguiseEffect_lambda_0cb161a9_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_DisguiseEffect_lambda_0cb161a9_helper_func_cdecl
 
-// @f4 0x140c5bbe0
+// @f4 0x140c5bbe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_77bbf315_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -757,7 +757,7 @@ bool DisguiseEffect_lambda_77bbf315_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DisguiseEffect_lambda_77bbf315_operator_call
 
-// @f4 0x140c5bc00
+// @f4 0x140c5bc00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_77bbf315_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -769,7 +769,7 @@ bool DisguiseEffect_lambda_77bbf315_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DisguiseEffect_lambda_77bbf315_helper_func_cdecl
 
-// @f4 0x140c5bc30
+// @f4 0x140c5bc30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_2b534564_operator_call {
 struct Asset
 {
@@ -808,7 +808,7 @@ bool DisguiseEffect_lambda_2b534564_operator_call(const void*, Asset* const& aHa
 }
 }   // namespace ns_DisguiseEffect_lambda_2b534564_operator_call
 
-// @f4 0x140c5bc80
+// @f4 0x140c5bc80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisguiseEffect_lambda_2b534564_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -828,7 +828,7 @@ bool DisguiseEffect_lambda_2b534564_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_DisguiseEffect_lambda_2b534564_helper_func_cdecl
 
-// @f4 0x140c5bdc0
+// @f4 0x140c5bdc0  game/magic/DisguiseEffect.cpp:48
 // The constructor of DisguiseEffect: builds the base part, sets its own vtable and clears the 32-bit value at +0x98.
 // src: RTTI (the vtable it stores)
 
@@ -923,7 +923,7 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 }
 }   // namespace ns_DisguiseEffect_scalar_deleting_dtor
 
-// @f4 0x140c5bf30
+// @f4 0x140c5bf30  game/ai/detection/DetectionListener.h:32
 class DetectionListener;
 
 // src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -931,7 +931,7 @@ void DetectionListener_DetectionListenerRemoved(DetectionListener* object)
 {
 }
 
-// @f4 0x140c5bf40
+// @f4 0x140c5bf40  game/magic/DisguiseEffect.cpp:68
 namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect {
 // DisguiseEffect_DetectionChecker_InvalidateStoredEffect: clears the pointer at +0x30.
 // src: reasoned (name unknown)
@@ -953,7 +953,7 @@ void DetectionChecker::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect
 
-// @f4 0x140c5bf50
+// @f4 0x140c5bf50  game/ai/detection/DetectionListener.h:55
 struct Record
 {
     unsigned int unk00;
@@ -974,7 +974,7 @@ bool DetectionCollector_QFlag(const Record* record, unsigned int mask)
     return (record->unk2c & mask) != 0;
 }
 
-// @f4 0x140c5bf60
+// @f4 0x140c5bf60  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release {
 // NiPointer_DisguiseEffect_DetectionChecker_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -1001,7 +1001,7 @@ void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker*
 }
 }   // namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release
 
-// @f4 0x142a95830
+// @f4 0x142a95830  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect();
 int atexit_atonexit(void (*callback)());
@@ -1019,7 +1019,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disgui
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect);
 }
 
-// @f4 0x142a95860
+// @f4 0x142a95860  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1028,7 +1028,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a95870
+// @f4 0x142a95870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1040,7 +1040,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect
 
-// @f4 0x142a95880
+// @f4 0x142a95880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1052,7 +1052,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect
 
-// @f4 0x142a95890
+// @f4 0x142a95890  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1064,7 +1064,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect
 
-// @f4 0x142a958a0
+// @f4 0x142a958a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DisguiseEffect {
 extern float DEG_1_DisguiseEffect;
 extern float real_41700000;
@@ -1076,7 +1076,7 @@ void init_DEG_15_DisguiseEffect()
 }
 }   // namespace ns_init_DEG_15_DisguiseEffect
 
-// @f4 0x142a958c0
+// @f4 0x142a958c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DisguiseEffect {
 extern float DEG_TO_RAD_DisguiseEffect;
 extern float DEG_1_DisguiseEffect;
@@ -1087,7 +1087,7 @@ void init_DEG_1_DisguiseEffect()
 }
 }   // namespace ns_init_DEG_1_DisguiseEffect
 
-// @f4 0x142a958e0
+// @f4 0x142a958e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DisguiseEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1096,7 +1096,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DisguiseEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DisguiseEffect, 0);
 }
 
-// @f4 0x142a958f0
+// @f4 0x142a958f0  game/magic/DisguiseEffect.cpp:99
 extern unsigned char disguiseRegistrar[];
 
 void DisguiseEffect_Instantiate();
@@ -1108,7 +1108,7 @@ void init_disguiseRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(disguiseRegistrar, EffectArchetypes::DISGUISE, DisguiseEffect_Instantiate, 0, DisguiseEffect_CheckTarget);
 }
 
-// @f4 0x142a95920
+// @f4 0x142a95920  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DisguiseEffect {
 extern float fHk2BSScaleSC_DisguiseEffect;
 extern float fBS2HkScaleSC_DisguiseEffect;
@@ -1120,7 +1120,7 @@ float init_bhkConvert_fBS2HkScaleSC_DisguiseEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DisguiseEffect
 
-// @f4 0x142a95940
+// @f4 0x142a95940  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DisguiseEffect {
 extern float DEG_15_DisguiseEffect;
 extern float fMaxAngleToConsiderForwardC_DisguiseEffect;
@@ -1131,7 +1131,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DisguiseEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DisguiseEffect
 
-// @f4 0x142a95960
+// @f4 0x142a95960  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DisguiseEffect {
 extern float DEG_1_DisguiseEffect;
 extern float fSmallAngleS_DisguiseEffect;
@@ -1142,7 +1142,7 @@ void init_Movement_Constants_fSmallAngleS_DisguiseEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DisguiseEffect
 
-// @f4 0x142a95980
+// @f4 0x142a95980  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DisguiseEffect {
 extern float DEG_1_DisguiseEffect;
 extern float fSmallAngleSpeedS_DisguiseEffect;
@@ -1153,7 +1153,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DisguiseEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DisguiseEffect
 
-// @f4 0x142a959a0
+// @f4 0x142a959a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DisguiseEffect {
 extern float fBS2HkScaleSC_DisguiseEffect;
 extern float vBS2HkScaleSC_DisguiseEffect;
@@ -1168,7 +1168,7 @@ void init_bhkConvert_vBS2HkScaleSC_DisguiseEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DisguiseEffect
 
-// @f4 0x142a959d0
+// @f4 0x142a959d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DisguiseEffect {
 extern float fHk2BSScaleSC_DisguiseEffect;
 extern float vHk2BSScaleSC_DisguiseEffect;

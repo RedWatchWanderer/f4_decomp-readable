@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x1422ae280
+// @f4 0x1422ae280  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:555
 namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_long {
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
@@ -220,7 +220,7 @@ void VectorBase<long>::Filter<CurrentVector>(SPtr<CurrentVector> &result,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_long
 
-// @f4 0x1422ae660
+// @f4 0x1422ae660  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:555
 namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_Vector_object {
 // src: PC_PDB_2019 0x1422ae660
 
@@ -876,7 +876,7 @@ template void VectorBase<Value>::Filter<Instances::fl_vec::Vector_object>(SPtr<I
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_Vector_object
 
-// @f4 0x1422aea80
+// @f4 0x1422aea80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:555
 namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_ulong {
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
@@ -1095,7 +1095,7 @@ void VectorBase<unsigned long>::Filter<CurrentVector>(
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_ulong
 
-// @f4 0x1422b06e0
+// @f4 0x1422b06e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:469
 namespace ns_Scaleform_GFx_AS3_VectorBase_Map_Ptr {
 // src: PC_PDB_2019 0x1422b06e0
 
@@ -1849,7 +1849,7 @@ template void VectorBase<Ptr<ASStringNode>>::Map<Instances::fl_vec::Vector_Strin
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Map_Ptr
 
-// @f4 0x1422b0b70
+// @f4 0x1422b0b70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:469
 namespace ns_Scaleform_GFx_AS3_VectorBase_Map_double {
 // src: PC_PDB_2019 0x1422b0b70
 

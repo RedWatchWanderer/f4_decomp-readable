@@ -6,7 +6,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141f8bc20
+// @f4 0x141f8bc20  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:52
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #define HKVOLATILE_SPECIAL_MEMBERS
 

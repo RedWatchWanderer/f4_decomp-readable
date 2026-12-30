@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ResourceHandle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1421ecd80
+// @f4 0x1421ecd80  Scaleform/kernel/sf_allocator.h:119
 namespace ns_Scaleform_DestructArray_Scaleform_GFx_ResourceBindData {
 void Scaleform_GFx_Resource_Release(void* object);
 
@@ -26,7 +26,7 @@ void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(ResourceBindData* po
 }
 }   // namespace ns_Scaleform_DestructArray_Scaleform_GFx_ResourceBindData
 
-// @f4 0x1421ecdc0
+// @f4 0x1421ecdc0  Scaleform/gfx/GFx_ResourceHandle.h:200
 namespace ns_Scaleform_GFx_ResourceBindData_ctor {
 struct ResourceBindData;
 struct Object2;
@@ -63,7 +63,7 @@ void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Object2* src
 }
 }   // namespace ns_Scaleform_GFx_ResourceBindData_ctor
 
-// @f4 0x1421ece10
+// @f4 0x1421ece10  Scaleform/gfx/GFx_ResourceHandle.cpp:27
 namespace ns_Scaleform_GFx_ResourceBinding_ctor {
 struct ResourceBinding;
 
@@ -94,7 +94,7 @@ ResourceBinding* Scaleform_GFx_ResourceBinding_ctor(ResourceBinding* apArg1, voi
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_ctor
 
-// @f4 0x1421ece40
+// @f4 0x1421ece40  Scaleform/gfx/GFx_ResourceHandle.cpp:34
 namespace ns_Scaleform_GFx_ResourceBinding_dtor {
 struct ResourceBinding;
 
@@ -140,7 +140,7 @@ void* Scaleform_GFx_ResourceBindData_scalar_deleting_dtor(ResourceBindData* apAr
 }
 }   // namespace ns_Scaleform_GFx_ResourceBindData_scalar_deleting_dtor
 
-// @f4 0x1421ecea0
+// @f4 0x1421ecea0  Scaleform/gfx/GFx_ResourceHandle.cpp:39
 namespace ns_Scaleform_GFx_ResourceBinding_Destroy {
 typedef void* volatile VolatilePtr;
 typedef volatile uint32_t* VolatileCount;

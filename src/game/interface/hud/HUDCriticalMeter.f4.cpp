@@ -10,7 +10,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a23290
+// @f4 0x140a23290  game/interface/hud/HUDCriticalMeter.cpp:34
 namespace ns_HUDCriticalMeter_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -290,7 +290,7 @@ HUDCriticalMeter::HUDCriticalMeter(const Scaleform::GFx::Value& arFlashObject, c
 }
 }   // namespace ns_HUDCriticalMeter_ctor
 
-// @f4 0x140a23750
+// @f4 0x140a23750  bsmenu/components/BSGFxObject.h:170
 namespace ns_BSGFxObject_InvokeT_unsigned_int_unsigned_int {
 namespace Scaleform {
 namespace GFx {

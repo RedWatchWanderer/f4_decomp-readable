@@ -30,7 +30,7 @@
 #include "types/BSLines.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141cbf290
+// @f4 0x141cbf290  bsmain/BSOcclusionShape.cpp:137
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d730
+// @f4 0x14292d730  bssystemutilities/BSGameStreamUtility.cpp:20
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,7 +20,7 @@ void BSGameStreamUtility_dtor(void* self)
     *(void**)self = BSGameStreamUtility_vftable;
 }
 
-// @f4 0x14292d750
+// @f4 0x14292d750  bssystemutilities/BSGameStreamUtility.cpp:60
 class BSGameStreamUtility;
 
 bool BSGameStreamUtility_IsChunkInstalled(const BSGameStreamUtility*)
@@ -28,7 +28,7 @@ bool BSGameStreamUtility_IsChunkInstalled(const BSGameStreamUtility*)
     return true;
 }
 
-// @f4 0x14292d760
+// @f4 0x14292d760  bssystemutilities/BSGameStreamUtility.cpp:27
 struct Object;
 
 struct Object
@@ -51,14 +51,14 @@ void BSGameStreamUtility_doInitialize(Object* apThis, bool auiArg1, void*, void*
 	apThis->u8 = (unsigned char)((unsigned char)auiArg7);
 }
 
-// @f4 0x14292d790
+// @f4 0x14292d790  bssystemutilities/BSGameStreamUtility.cpp:52
 class BSGameStreamUtility;
 
 void BSGameStreamUtility_doDestroy(BSGameStreamUtility*)
 {
 }
 
-// @f4 0x14292d7a0
+// @f4 0x14292d7a0  bssystemutilities/BSGameStreamUtility.cpp:95
 extern float real_3f800000;
 
 float BSGameStreamUtility_doGetInstallProgress()
@@ -66,7 +66,7 @@ float BSGameStreamUtility_doGetInstallProgress()
     return real_3f800000;
 }
 
-// @f4 0x14292d7b0
+// @f4 0x14292d7b0  bssystemutilities/BSGameStreamUtility.cpp:120
 namespace ns_BSGameStreamUtility_doGetAllGameDataAvailable {
 struct Interface
 {

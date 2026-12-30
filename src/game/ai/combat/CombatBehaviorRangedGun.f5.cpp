@@ -29,7 +29,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/ActionOutput.h"
 
-// @f4 0x14088f050
+// @f4 0x14088f050  game/ai/combat/CombatBehaviorRangedGun.cpp:235
 namespace ns_CombatBehaviorContextGun_GetDesiredGunState {
 // The states a gun can be in.  // src: PC_PDB_2019 GUN_STATE (enumerator names not in the facts)
 enum GUN_STATE
@@ -239,7 +239,7 @@ GUN_STATE CombatBehaviorContextGun::GetDesiredGunState() const
 }
 }   // namespace ns_CombatBehaviorContextGun_GetDesiredGunState
 
-// @f4 0x140892070
+// @f4 0x140892070  game/ai/combat/CombatBehaviorRangedGun.cpp:945
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

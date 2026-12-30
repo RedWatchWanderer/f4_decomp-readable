@@ -14,7 +14,7 @@
 #include "fields/hkbScriptGenerator.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ef2ab0
+// @f4 0x141ef2ab0  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:23
 namespace ns_hkbScriptGenerator_ctor {
 struct hkbScriptGenerator
 {
@@ -68,7 +68,7 @@ void* hkbScriptGenerator_ctor(hkbScriptGenerator* obj)
 }
 }   // namespace ns_hkbScriptGenerator_ctor
 
-// @f4 0x141ef2d70
+// @f4 0x141ef2d70  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:65
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -121,7 +121,7 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
     }
 }
 
-// @f4 0x141ef2e60
+// @f4 0x141ef2e60  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:81
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -133,7 +133,7 @@ uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t erro
   return 1;
 }
 
-// @f4 0x141ef2ea0
+// @f4 0x141ef2ea0  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:92
 namespace ns_hkbScriptGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -154,7 +154,7 @@ void hkbScriptGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbScriptGenerator_cloneNode
 
-// @f4 0x141ef2ef0
+// @f4 0x141ef2ef0  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:97
 namespace ns_hkbScriptGenerator_updateSync {
 struct hkbContext;
 struct hkbCharacter;
@@ -245,14 +245,14 @@ void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext&
 }
 }   // namespace ns_hkbScriptGenerator_updateSync
 
-// @f4 0x141ef2f80
+// @f4 0x141ef2f80  Havok/behavior/behavior/generator/script/hkbScriptGenerator.cpp:105
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbScriptGenerator_canRecycleOutput()
 {
     return true;
 }
 
-// @f4 0x141ef3030
+// @f4 0x141ef3030  Havok/behavior/behavior/generator/script/hkbScriptGenerator.h:19
 namespace ns_hkbScriptGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -282,7 +282,7 @@ void hkbScriptGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbScriptGenerator_operator_new
 
-// @f4 0x141ef3060
+// @f4 0x141ef3060  Havok/behavior/behavior/generator/script/hkbScriptGenerator.h:19
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

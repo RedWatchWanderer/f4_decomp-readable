@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e25ce0
+// @f4 0x141e25ce0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkGeometry

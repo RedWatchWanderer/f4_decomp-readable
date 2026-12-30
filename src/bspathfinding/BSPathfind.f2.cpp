@@ -24,7 +24,7 @@
 #include "types/BSPathingNode.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14248c560
+// @f4 0x14248c560  bspathfinding/BSPathfind.cpp:1945
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri {
 struct NavmeshTriangle {
     uint16_t vertices[3];
@@ -62,7 +62,7 @@ bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& aLocat
 }
 }   // namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri
 
-// @f4 0x14248c5f0
+// @f4 0x14248c5f0  bspathfinding/BSPathfind.cpp:2010
 namespace ns_FindTriangleForLocationTraversableFilter_IsValidTri {
 
 
@@ -123,7 +123,7 @@ bool FindTriangleForLocationTraversableFilter::IsValidTri(const NiPoint3& arLoca
 }
 }   // namespace ns_FindTriangleForLocationTraversableFilter_IsValidTri
 
-// @f4 0x14248c730
+// @f4 0x14248c730  bspathfinding/BSPathfind.cpp:1972
 namespace ns_FindTriangleForLocationWaterFilter_IsValidTri {
 struct BSNavmeshTriangle {
     uint16_t vertices[3];
@@ -173,7 +173,7 @@ bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, 
 }
 }   // namespace ns_FindTriangleForLocationWaterFilter_IsValidTri
 
-// @f4 0x14248e1a0
+// @f4 0x14248e1a0  bspathfinding/BSPathfind.cpp:1057
 namespace ns_BSPathing_CheckLineOfSightRadius_BSPathfind {
 extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
 extern float fPseudoSweptSegmentMinObstacleWidth_uValue_str;
@@ -255,7 +255,7 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
 }
 }   // namespace ns_BSPathing_CheckLineOfSightRadius_BSPathfind
 
-// @f4 0x14248f460
+// @f4 0x14248f460  bspathfinding/BSPathfind.cpp:1716
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -335,7 +335,7 @@ bool BSPathing::CheckCastSphere(BSPathingLocation &aSphereCenter, float afRadius
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142490190
+// @f4 0x142490190  bspathfinding/BSPathfind.cpp:1761
 namespace ns_BSPathing_GetNavMeshZForLocation {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -381,7 +381,7 @@ bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float
 }
 }   // namespace ns_BSPathing_GetNavMeshZForLocation
 
-// @f4 0x1424902a0
+// @f4 0x1424902a0  bspathfinding/BSPathfind.cpp:1793
 namespace ns_BSPathing_ComputeInitialTangentForActor {
 class NiPoint3 {
 public:
@@ -523,7 +523,7 @@ NiPoint3 BSPathing::ComputeInitialTangentForActor(
 }
 }   // namespace ns_BSPathing_ComputeInitialTangentForActor
 
-// @f4 0x142491570
+// @f4 0x142491570  bspathfinding/BSPathfind.cpp:2419
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -621,7 +621,7 @@ bool BSPathing::AdjustPathStartTangent(const BSPathingRequest& arRequest, BSPath
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142491840
+// @f4 0x142491840  bspathfinding/BSPathfind.cpp:2471
 namespace ns_BSPathing_AdjustPathEndTangent {
 // src: PC_PDB_2019 0x142491840
 
@@ -714,7 +714,7 @@ bool BSPathing::AdjustPathEndTangent(const BSPathingRequest& arRequest, BSPathin
 }
 }   // namespace ns_BSPathing_AdjustPathEndTangent
 
-// @f4 0x142492330
+// @f4 0x142492330  bspathfinding/BSPathfind.cpp:3085
 namespace ns_BSPathing_BuildStraightPath {
 extern const NiPoint3 NiPoint3_ZERO;
 class BSNavmesh {
@@ -927,7 +927,7 @@ bool BSPathing::BuildStraightPath(BSPathingLocation &arStart,
 }
 }   // namespace ns_BSPathing_BuildStraightPath
 
-// @f4 0x142494d50
+// @f4 0x142494d50  bspathfinding/BSPathfind.cpp:114
 // a navmesh edge near a location, sorted by BSPathing's search for the closest edges
 struct ClosestEdge
 {
@@ -954,7 +954,7 @@ int EdgeSortFunction(const void* left, const void* right)
     return a->distance > b->distance ? 1 : 0;
 }
 
-// @f4 0x14249a060
+// @f4 0x14249a060  bspathfinding/BSPathfind.cpp:325
 namespace ns_FindClosestOpenEdgeFunctor_operator_call {
 struct Vec3 {
     float x, y, z;
@@ -1003,7 +1003,7 @@ int Functor::FindClosestOpenEdgeFunctor_operator_call(void* apMesh, uint16_t aus
 }
 }   // namespace ns_FindClosestOpenEdgeFunctor_operator_call
 
-// @f4 0x14249a280
+// @f4 0x14249a280  bspathfinding/BSPathfind.cpp:405
 namespace ns_SortIntersectingEdgesFunctor_operator_call {
 class ScrapHeap;   // src: PDB 1.10.155
 class BSNavmesh;   // src: PDB 1.10.155
@@ -1118,7 +1118,7 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
 }
 }   // namespace ns_SortIntersectingEdgesFunctor_operator_call
 
-// @f4 0x14249c1c0
+// @f4 0x14249c1c0  bspathfinding/AngleSinCos.h:438
 // AngleSinCosArc::WithinRange: whether arAngle lies on the arc from Start to End (going in Dir).
 
 // src: PC_PDB_2019 (layout)

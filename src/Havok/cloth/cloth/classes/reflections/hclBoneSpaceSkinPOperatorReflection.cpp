@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df7e40
+// @f4 0x141df7e40  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void cleanupLoadedObjecthclBoneSpaceSkinPOperator(hclBoneSpaceSkinPOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPOperator
 
-// @f4 0x141df7e80
+// @f4 0x141df7e80  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperator.h:71
 // The default constructor of hclBoneSpaceSkinPOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (18).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -56,7 +56,7 @@ hclBoneSpaceSkinPOperator::hclBoneSpaceSkinPOperator()
     type = 18;
 }
 
-// @f4 0x141df7ed0
+// @f4 0x141df7ed0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperator.h:28
 namespace ns_hclBoneSpaceSkinPOperator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -131,7 +131,7 @@ void* DeletehclBoneSpaceSkinPOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBoneSpaceSkinPOperator_scalar_deleting_dtor
 
-// @f4 0x142b0b990
+// @f4 0x142b0b990  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPOperatorReflection.cpp:62
 extern unsigned char hclBoneSpaceSkinPOperatorClass_Members[];
 extern unsigned char hclBoneSpaceSkinOperatorClass[];
 extern unsigned char hclBoneSpaceSkinPOperatorClass[];
@@ -143,7 +143,7 @@ void init_hclBoneSpaceSkinPOperatorClass()
     hkClass_ctor(hclBoneSpaceSkinPOperatorClass, "hclBoneSpaceSkinPOperator", hclBoneSpaceSkinOperatorClass, 176, 0, 0, 0, 0, hclBoneSpaceSkinPOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0ba00
+// @f4 0x142b0ba00  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPOperatorReflection.cpp:104
 namespace ns_init_hclBoneSpaceSkinPOperatorTypeInfo {
 typedef void (*FinishObject)(void*, int);
 typedef void (*CleanupObject)(void*);

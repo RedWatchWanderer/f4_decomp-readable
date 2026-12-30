@@ -9,7 +9,7 @@
 #include "types/TESWeather.h"
 #include "types/TESWeatherList.h"
 
-// @f4 0x14048f3c0
+// @f4 0x14048f3c0  shared/tesforms/world/TESWeatherList.cpp:39
 extern "C" {
     void TESWeatherList_FlushList(void* param);
 }
@@ -28,7 +28,7 @@ TargetObject* TESWeatherList_ctor(TargetObject* self) {
     return self;
 }
 
-// @f4 0x14048f3f0
+// @f4 0x14048f3f0  shared/tesforms/world/TESWeatherList.cpp:49
 void BSSimpleList_WeatherEntry_dtor(void*);
 void TESWeatherList_FlushList(void*);
 
@@ -38,7 +38,7 @@ void TESWeatherList_dtor(void* apArg1)
     BSSimpleList_WeatherEntry_dtor(apArg1);
 }
 
-// @f4 0x14048f660
+// @f4 0x14048f660  shared/tesforms/world/TESWeatherList.cpp:102
 namespace ns_TESWeatherList_GetRandomWeather {
 uint32_t BSRandom_UnsignedInt_uint(uint32_t count) throw();
 
@@ -111,7 +111,7 @@ TESWeather* TESWeatherList::GetRandomWeather()
 }
 }   // namespace ns_TESWeatherList_GetRandomWeather
 
-// @f4 0x14048f730
+// @f4 0x14048f730  shared/tesforms/world/TESWeatherList.cpp:145
 namespace ns_TESWeatherList_GetWeatherOfType {
 // Weather type selection data, laid out as the game stores it.
 
@@ -168,7 +168,7 @@ TESWeather* TESWeatherList::GetWeatherOfType(unsigned int auiFlagNum)
 }
 }   // namespace ns_TESWeatherList_GetWeatherOfType
 
-// @f4 0x14048f7a0
+// @f4 0x14048f7a0  shared/tesforms/world/TESWeatherList.cpp:168
 namespace ns_TESWeatherList_UsesWeather {
 struct TESGlobal {
     uint8_t unk00[0x30];
@@ -207,7 +207,7 @@ uint32_t TESWeatherList_UsesWeather(const TESWeatherList* node, TESWeather* apWe
 }
 }   // namespace ns_TESWeatherList_UsesWeather
 
-// @f4 0x14048f7f0
+// @f4 0x14048f7f0  shared/tesforms/world/TESWeatherList.cpp:180
 namespace ns_TESWeatherList_LoadWeatherListChunk {
 class TESFile {
 public:
@@ -320,7 +320,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
 }
 }   // namespace ns_TESWeatherList_LoadWeatherListChunk
 
-// @f4 0x14048faf0
+// @f4 0x14048faf0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESWeather_DEFINED")
 namespace ns_TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather {
@@ -358,7 +358,7 @@ bool TESForm_InitItemTT_TESWeather_TESForm_DefaultFormIDResolver_TESWeather(Form
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESWeather_DEFINED")
 
-// @f4 0x14048fb90
+// @f4 0x14048fb90  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESWeather_operator_call {
 
 struct Context;
@@ -371,7 +371,7 @@ TESWeather* TESForm_DefaultFormIDResolver_TESWeather_operator_call(Context* cont
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESWeather_operator_call
 
-// @f4 0x14048fbc0
+// @f4 0x14048fbc0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_WeatherEntry_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -425,7 +425,7 @@ void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddTail
 
-// @f4 0x14048fc90
+// @f4 0x14048fc90  bscore/BSSimpleList.inl:295
 struct WeatherEntry;
 
 // Real name: BSSimpleList<WeatherEntry*>::BubbleSort(int (*)(WeatherEntry*, WeatherEntry*)), a private member
@@ -470,7 +470,7 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
     }
 }
 
-// @f4 0x14048fdc0
+// @f4 0x14048fdc0  bscore/BSSimpleList.inl:269
 // src: PC_PDB_2019 0x14048fdc0
 struct WeatherEntry;
 
@@ -493,7 +493,7 @@ void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int
     }
 }
 
-// @f4 0x14048ff30
+// @f4 0x14048ff30  bscore/BSSimpleList.inl:410
 namespace ns_BSSimpleList_WeatherEntry_Sort {
 // BSSimpleList<WeatherEntry*>::Sort(int (*)(WeatherEntry*, WeatherEntry*))
 // src: PC_PDB_2019 0x14048ff30
@@ -587,7 +587,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_Sort
 
-// @f4 0x1404900d0
+// @f4 0x1404900d0  shared/tesforms/world/TESWeatherList.h:109
 
 struct WeatherEntry { unsigned char unknown[8]; unsigned key; };
 

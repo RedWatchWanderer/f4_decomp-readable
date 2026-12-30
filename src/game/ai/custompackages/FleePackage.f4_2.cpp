@@ -10,7 +10,7 @@
 #include "types/TESPackage.h"
 #include "types/PackageTarget.h"
 
-// @f4 0x140f53e90
+// @f4 0x140f53e90  game/ai/custompackages/FleePackage.cpp:96
 namespace ns_FleePackage_dtor {
 // FleePackage_dtor: 116 bytes.
 // Real name (PC_PDB_2019): FleePackage::~FleePackage
@@ -80,7 +80,7 @@ FleePackage::~FleePackage()
 }
 }   // namespace ns_FleePackage_dtor
 
-// @f4 0x140f55350
+// @f4 0x140f55350  game/ai/custompackages/FleePackage.cpp:350
 namespace ns_FleePackage_CreateAvoidNodeArray {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

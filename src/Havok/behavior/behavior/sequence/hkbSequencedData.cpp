@@ -13,7 +13,7 @@
 #include "types/hkbSymbolIdMap.h"
 #include "types/hkbEventQueue.h"
 
-// @f4 0x141a789e0
+// @f4 0x141a789e0  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:18
 namespace ns_hkbEventSequencedData_ctor_hkbSequencedData {
 
 
@@ -47,7 +47,7 @@ hkbEventSequencedData::hkbEventSequencedData()
 }
 }   // namespace ns_hkbEventSequencedData_ctor_hkbSequencedData
 
-// @f4 0x141a78c30
+// @f4 0x141a78c30  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:28
 namespace ns_hkbEventSequencedData_update {
 class hkbNode : public hkReferencedObject {};
 class hkbSequence : public hkbNode {};
@@ -136,7 +136,7 @@ void hkbEventSequencedData::update(hkbSequence* sequence, const hkbContext&, flo
 }
 }   // namespace ns_hkbEventSequencedData_update
 
-// @f4 0x141a78e80
+// @f4 0x141a78e80  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:65
 namespace ns_hkbRealVariableSequencedData_update {
 class hkbSequence;
 class hkbEventQueue;
@@ -251,7 +251,7 @@ void hkbRealVariableSequencedData::update(hkbSequence*, const hkbContext& contex
 }
 }   // namespace ns_hkbRealVariableSequencedData_update
 
-// @f4 0x141a79110
+// @f4 0x141a79110  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:136
 namespace ns_hkbBoolVariableSequencedData_update {
 class hkbSequence;
 
@@ -388,7 +388,7 @@ void hkbBoolVariableSequencedData::update(hkbSequence*, const hkbContext& contex
 }
 }   // namespace ns_hkbBoolVariableSequencedData_update
 
-// @f4 0x141a79800
+// @f4 0x141a79800  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbBoolVariableSequencedData {
 class hkMemoryAllocator
 {
@@ -469,7 +469,7 @@ hkArray<hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator>::operato
 }
 }   // namespace ns_hkArray_operator_assign_hkbBoolVariableSequencedData
 
-// @f4 0x141a798e0
+// @f4 0x141a798e0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbIntVariableSequencedData {
 class hkMemoryAllocator
 {
@@ -550,7 +550,7 @@ hkArray<hkbIntVariableSequencedData::Sample, hkContainerHeapAllocator>::operator
 }
 }   // namespace ns_hkArray_operator_assign_hkbIntVariableSequencedData
 
-// @f4 0x141a799c0
+// @f4 0x141a799c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbRealVariableSequencedData {
 class hkMemoryAllocator
 {
@@ -631,7 +631,7 @@ hkArray<hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator>::operato
 }
 }   // namespace ns_hkArray_operator_assign_hkbRealVariableSequencedData
 
-// @f4 0x141a79aa0
+// @f4 0x141a79aa0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_operator_assign_hkbEventSequencedData {
 #define s_alloc hkContainerHeapAllocator_s_alloc
@@ -667,7 +667,7 @@ hkArray<SequencedEvent, hkContainerHeapAllocator>& hkArray_operator_assign_hkbEv
 }   // namespace ns_hkArray_operator_assign_hkbEventSequencedData
 #pragma pop_macro("s_alloc")
 
-// @f4 0x141a79ce0
+// @f4 0x141a79ce0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
@@ -704,7 +704,7 @@ LocalHashSlot* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(LocalHash
 }
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve
 
-// @f4 0x141a79d30
+// @f4 0x141a79d30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
@@ -741,7 +741,7 @@ LocalHashSlot* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(LocalHashT
 }
 }   // namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve
 
-// @f4 0x141a79d80
+// @f4 0x141a79d80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve {
 struct HashSlot;
 struct HashTable;
@@ -778,7 +778,7 @@ LocalHashSlot* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(LocalHash
 }
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve
 
-// @f4 0x141a79dd0
+// @f4 0x141a79dd0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve {
 class hkMemoryAllocator {
 public:
@@ -819,7 +819,7 @@ hkResult hkArrayBase<hkbEventSequencedData::SequencedEvent>::_reserve(hkMemoryAl
 }
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve
 
-// @f4 0x141a79ef0
+// @f4 0x141a79ef0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray {
 // hkArrayBase<hkbBoolVariableSequencedData::Sample>::copyFromArray
 // src: PDB 1.10.155
@@ -897,7 +897,7 @@ SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(Sampl
 }
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray
 
-// @f4 0x141a7a0b0
+// @f4 0x141a7a0b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray {
 
 
@@ -995,7 +995,7 @@ public:
 template hkArrayBase<hkbRealVariableSequencedData::Sample>& hkArrayBase<hkbRealVariableSequencedData::Sample>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkbRealVariableSequencedData::Sample>& a, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray
 
-// @f4 0x141a7a190
+// @f4 0x141a7a190  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray {
 
 

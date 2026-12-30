@@ -14,7 +14,7 @@
 #include "types/ShadowSceneNode.h"
 #include "types/TESWaterSystem.h"
 
-// @f4 0x140649480
+// @f4 0x140649480  shared/sky/Precipitation.cpp:411
 namespace ns_Precipitation_Update {
 
 template <class T> class NiPointer {
@@ -203,7 +203,7 @@ void Precipitation::Update(float afSecondsPassed) {
 }
 }   // namespace ns_Precipitation_Update
 
-// @f4 0x140649b20
+// @f4 0x140649b20  shared/sky/Precipitation.cpp:648
 namespace ns_Precipitation_CreatePrecip {
 struct Weather
 {
@@ -267,7 +267,7 @@ void Precipitation_CreatePrecip(Selection* arGeom, BGSShaderParticleGeometryData
 }
 }   // namespace ns_Precipitation_CreatePrecip
 
-// @f4 0x14064a610
+// @f4 0x14064a610  shared/sky/Precipitation.cpp:172
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Precipitation_UpdateRainOcclusionData {

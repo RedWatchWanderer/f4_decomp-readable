@@ -57,7 +57,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140ba9f90
+// @f4 0x140ba9f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -70,7 +70,7 @@ bool RobotModMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RobotModMenu_lambda_3917b636_operator_call
 
-// @f4 0x140ba9fe0
+// @f4 0x140ba9fe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -97,7 +97,7 @@ bool RobotModMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_4b841932_operator_call
 
-// @f4 0x140baab60
+// @f4 0x140baab60  game/interface/menus/RobotModMenu.cpp:1603
 namespace ns_RobotModMenu_ProcessEvent {
 struct Context;
 void BuildABot_HandleActorCastPermanentMagicEvent(uint32_t* value);
@@ -111,7 +111,7 @@ int RobotModMenu_ProcessEvent(Context* context, const uint32_t* value)
 }
 }   // namespace ns_RobotModMenu_ProcessEvent
 
-// @f4 0x140baab90
+// @f4 0x140baab90  game/interface/menus/RobotModMenu.cpp:1081
 namespace ns_RobotModMenu_SetCurrentModTreeNode {
 struct InventoryItem;
 struct InventoryEntry;
@@ -282,7 +282,7 @@ void UpdateSelectedInventoryEntry(InventoryMenu* menu)
 }
 }   // namespace ns_RobotModMenu_SetCurrentModTreeNode
 
-// @f4 0x140bab530
+// @f4 0x140bab530  game/interface/menus/RobotModMenu.cpp:870
 namespace ns_RobotModMenu_AdvanceMovie {
 // src: RTTI (.?AVRobotModMenu@@, a workbench menu); fields from this function; slot 62 refreshes it
 class RobotModMenu {
@@ -379,7 +379,7 @@ void RobotModMenu_AdvanceMovie(RobotModMenu* menu, float afTimeDelta)
 }
 }   // namespace ns_RobotModMenu_AdvanceMovie
 
-// @f4 0x140babba0
+// @f4 0x140babba0  game/interface/menus/RobotModMenu.cpp:623
 namespace ns_RobotModMenu_RevertToInventoryItem {
 class RobotModMenu;
 void BuildABot_RevertMod(void*);
@@ -392,7 +392,7 @@ void RobotModMenu_RevertToInventoryItem(RobotModMenu* apArg1)
 }
 }   // namespace ns_RobotModMenu_RevertToInventoryItem
 
-// @f4 0x140babdc0
+// @f4 0x140babdc0  game/interface/menus/RobotModMenu.cpp:461
 namespace ns_RobotModMenu_UpdateModChoiceList {
 // RobotModMenu control-menu handler (virtual function slot 63). src: RTTI class RobotModMenu.
 struct RobotModMenu {
@@ -483,7 +483,7 @@ void RobotModMenu_UpdateModChoiceList(RobotModMenu* menu)
 }
 }   // namespace ns_RobotModMenu_UpdateModChoiceList
 
-// @f4 0x140bac300
+// @f4 0x140bac300  game/interface/menus/RobotModMenu.cpp:1071
 namespace ns_RobotModMenu_PreviousItemPart {
 class RobotModMenu;
 void ExamineMenu_PreviousItemPart(void*);
@@ -496,7 +496,7 @@ void RobotModMenu_PreviousItemPart(RobotModMenu* apArg1)
 }
 }   // namespace ns_RobotModMenu_PreviousItemPart
 
-// @f4 0x140bac330
+// @f4 0x140bac330  game/interface/menus/RobotModMenu.cpp:1061
 namespace ns_RobotModMenu_NextItemPart {
 class RobotModMenu;
 void ExamineMenu_NextItemPart(void*);
@@ -509,7 +509,7 @@ void RobotModMenu_NextItemPart(RobotModMenu* apArg1)
 }
 }   // namespace ns_RobotModMenu_NextItemPart
 
-// @f4 0x140bac550
+// @f4 0x140bac550  game/interface/menus/RobotModMenu.cpp:608
 namespace ns_RobotModMenu_GetInitialObjectInstanceExtra {
 class RobotModMenu;
 
@@ -519,7 +519,7 @@ int RobotModMenu_GetInitialObjectInstanceExtra(const RobotModMenu*)
 }
 }   // namespace ns_RobotModMenu_GetInitialObjectInstanceExtra
 
-// @f4 0x140bac600
+// @f4 0x140bac600  game/interface/menus/RobotModMenu.cpp:451
 namespace ns_RobotModMenu_HighlightWeaponPart {
 class RobotModMenu;
 
@@ -529,7 +529,7 @@ void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
 }
 }   // namespace ns_RobotModMenu_HighlightWeaponPart
 
-// @f4 0x140bac610
+// @f4 0x140bac610  game/interface/menus/RobotModMenu.cpp:359
 void RobotModMenu_ShouldShowModSlot_uchar(void*, void*, int);
 
 void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apArg2)
@@ -537,7 +537,7 @@ void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apArg2)
     RobotModMenu_ShouldShowModSlot_uchar(apArg1, apArg2, 0);
 }
 
-// @f4 0x140bac620
+// @f4 0x140bac620  game/interface/menus/RobotModMenu.cpp:1756
 namespace ns_RobotModMenu_ShowCurrent3D {
 void UIUtils_SetText(char*, char*, uint32_t, uint32_t);
 
@@ -551,7 +551,7 @@ void RobotModMenu_ShowCurrent3D(char* self)
 }
 }   // namespace ns_RobotModMenu_ShowCurrent3D
 
-// @f4 0x140bac6e0
+// @f4 0x140bac6e0  game/interface/menus/RobotModMenu.cpp:263
 namespace ns_RobotModMenu_GetCurrentObj {
 class TESBoundObject;
 class TESObjectREFR;
@@ -603,7 +603,7 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
 }
 }   // namespace ns_RobotModMenu_GetCurrentObj
 
-// @f4 0x140bacae0
+// @f4 0x140bacae0  game/interface/menus/RobotModMenu.cpp:1588
 namespace ns_RobotModMenu_SetMouseRotation {
 class RobotModMenu;
 extern unsigned char BuildABot_inputHandler_bMouseRotation;
@@ -613,7 +613,7 @@ void RobotModMenu_SetMouseRotation(RobotModMenu* context, bool aRotation)
 }
 }   // namespace ns_RobotModMenu_SetMouseRotation
 
-// @f4 0x140bacaf0
+// @f4 0x140bacaf0  game/interface/menus/RobotModMenu.cpp:1336
 namespace ns_RobotModMenu_UpdateItemCard {
 class RobotModMenu;
 
@@ -623,7 +623,7 @@ void RobotModMenu_UpdateItemCard(RobotModMenu* object)
 }
 }   // namespace ns_RobotModMenu_UpdateItemCard
 
-// @f4 0x140bacb00
+// @f4 0x140bacb00  game/interface/menus/RobotModMenu.cpp:1580
 namespace ns_RobotModMenu_GetItemExtraDataList {
 struct RobotCustomizationData;
 
@@ -666,7 +666,7 @@ RobotCustomizationData* RobotModMenu::GetItemExtraDataList()
 }
 }   // namespace ns_RobotModMenu_GetItemExtraDataList
 
-// @f4 0x140bacb70
+// @f4 0x140bacb70  game/interface/menus/RobotModMenu.cpp:1677
 namespace ns_RobotModMenu_AddLooseModToModChoiceArray {
 
 // A list of keywords of one type.  src: PC_PDB_2019 (class name)
@@ -825,7 +825,7 @@ bool RobotModMenu::AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* pmod, un
 }
 }   // namespace ns_RobotModMenu_AddLooseModToModChoiceArray
 
-// @f4 0x140bacd40
+// @f4 0x140bacd40  game/interface/menus/RobotModMenu.cpp:1596
 class MouseMoveEvent;
 void BuildABot_InputHandler_HandleEvent(char*);
 extern char BuildABot_inputHandler_at_10[];
@@ -838,7 +838,7 @@ void RobotModMenu_HandleEvent(char* self, void* apEvent)
     (*reinterpret_cast<void (***)(char*, void*)>((self + 0x100)))[6]((self + 0x100), apEvent);
 }
 
-// @f4 0x140badac0
+// @f4 0x140badac0  game/interface/menus/RobotModMenu.cpp:616
 namespace ns_RobotModMenu_PreDisplay {
 class RobotModMenu;
 
@@ -848,7 +848,7 @@ void RobotModMenu_PreDisplay(RobotModMenu* object)
 }
 }   // namespace ns_RobotModMenu_PreDisplay
 
-// @f4 0x140badad0
+// @f4 0x140badad0  game/interface/menus/RobotModMenu.cpp:1104
 namespace ns_RobotModMenu_UpdateMenu {
 struct TESObjectREFR;
 struct Object2;
@@ -1219,7 +1219,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
 }
 }   // namespace ns_RobotModMenu_UpdateMenu
 
-// @f4 0x140badba0
+// @f4 0x140badba0  game/interface/menus/RobotModMenu.cpp:1164
 namespace ns_RobotModMenu_Call {
 struct InventoryMenu;
 void UpdateSelectedInventoryEntry(InventoryMenu* menu);
@@ -1264,7 +1264,7 @@ void RobotModMenu::Call(Message* arParams)
 }
 }   // namespace ns_RobotModMenu_Call
 
-// @f4 0x140bae2e0
+// @f4 0x140bae2e0  game/ai/AIProcess.h:1380
 namespace ns_RobotModMenu_lambda_157759e6_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1277,7 +1277,7 @@ int RobotModMenu_lambda_157759e6_operator_call(Target** slot)
 }
 }   // namespace ns_RobotModMenu_lambda_157759e6_operator_call
 
-// @f4 0x140bae310
+// @f4 0x140bae310  game/ai/AIProcess.h:1395
 namespace ns_RobotModMenu_lambda_e5e00417_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1290,7 +1290,7 @@ int RobotModMenu_lambda_e5e00417_operator_call(Target** slot)
 }
 }   // namespace ns_RobotModMenu_lambda_e5e00417_operator_call
 
-// @f4 0x140bae330
+// @f4 0x140bae330  game/interface/menus/RobotModMenu.cpp:113
 namespace ns_GetPrefixForKeywordAndIndex {
 struct LocalState
 {
@@ -1387,7 +1387,7 @@ bool GetPrefixForKeywordAndIndex(void* apKeyword, uint8_t acIndex, void* arPrefi
 }
 }   // namespace ns_GetPrefixForKeywordAndIndex
 
-// @f4 0x140bae820
+// @f4 0x140bae820  game/interface/menus/RobotModMenu.cpp:387
 namespace ns_RobotModMenu_lambda_1b9e4786_operator_call {
 namespace BSContainer {
 enum ForEachResult {
@@ -1458,7 +1458,7 @@ BSContainer::ForEachResult OuterLambda::RobotModMenu_lambda_1b9e4786_operator_ca
 }
 }   // namespace ns_RobotModMenu_lambda_1b9e4786_operator_call
 
-// @f4 0x140bae940
+// @f4 0x140bae940  game/interface/menus/RobotModMenu.cpp:392
 namespace ns_RobotModMenu_lambda_9b253986_operator_call {
 extern "C" void* BuildABot_SelectionDirectionalExcludedMods_pTable;
 extern "C" unsigned int BuildABot_SelectionDirectionalExcludedMods_uiSize;
@@ -1584,7 +1584,7 @@ ForEachResult Lambda::operator()(BGSMod::Attachment::Mod* apForm) const
 }
 }   // namespace ns_RobotModMenu_lambda_9b253986_operator_call
 
-// @f4 0x140baecd0
+// @f4 0x140baecd0  game/interface/menus/RobotModMenu.cpp:542
 namespace ns_RobotModMenu_lambda_c1e4ca27_operator_call {
 class TESBoundObject : public TESForm {};
 namespace BGSMod { namespace Attachment {
@@ -1710,7 +1710,7 @@ int lambda_c1e4ca27d5152c1e28d8761040ead055::operator()(BGSConstructibleObject* 
 }
 }   // namespace ns_RobotModMenu_lambda_c1e4ca27_operator_call
 
-// @f4 0x140baef70
+// @f4 0x140baef70  game/interface/menus/RobotModMenu.cpp:650
 int ExtraDataList_GetModRank(__int64);
 __int64 TESObjectMISC_GetDefaultMod(__int64);
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, __int64, int);
@@ -1750,7 +1750,7 @@ int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
     return (unsigned int)(unsigned char)(*(unsigned char*)*(__int64*)(obj + 8) == 0);
 }
 
-// @f4 0x140baf060
+// @f4 0x140baf060  game/interface/menus/RobotModMenu.cpp:656
 namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
@@ -1767,7 +1767,7 @@ uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(char* self, char* arExtra)
 }
 }   // namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call
 
-// @f4 0x140baf0e0
+// @f4 0x140baf0e0  game/interface/menus/RobotModMenu.cpp:763
 namespace ns_RobotModMenu_lambda_fcd8abc5_operator_call {
 // The script object whose name is looked up; only its name accessor is used here.
 class BGSKeyword
@@ -2118,7 +2118,7 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKey
 }
 }   // namespace ns_RobotModMenu_lambda_fcd8abc5_operator_call
 
-// @f4 0x140baf510
+// @f4 0x140baf510  game/interface/menus/RobotModMenu.cpp:822
 namespace ns_RobotModMenu_lambda_6230ca1a_operator_call {
 namespace BuildABot { class ModTreeNode; }
 
@@ -2191,7 +2191,7 @@ int RobotModMenu_lambda_6230ca1a_operator_call(Outer* aThis, void* apForm)
 }
 }   // namespace ns_RobotModMenu_lambda_6230ca1a_operator_call
 
-// @f4 0x140baf640
+// @f4 0x140baf640  game/interface/menus/RobotModMenu.cpp:829
 namespace ns_RobotModMenu_lambda_dc889d73_operator_call {
 struct Item
 {
@@ -2245,7 +2245,7 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, Obj* apModTreeNode)
 }
 }   // namespace ns_RobotModMenu_lambda_dc889d73_operator_call
 
-// @f4 0x140baf710
+// @f4 0x140baf710  game/interface/menus/RobotModMenu.cpp:848
 namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call {
 void RobotModMenu_lambda_fcd8abc5_operator_call(char*, char*);
 
@@ -2262,7 +2262,7 @@ uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(char* self, char* apModNode)
 }
 }   // namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call
 
-// @f4 0x140baf760
+// @f4 0x140baf760  game/interface/menus/RobotModMenu.cpp:831
 namespace ns_RobotModMenu_lambda_e93a25ee_operator_call {
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint32_t b);
 extern "C" int Find_BuildABot(void* a, void* b, void** out);
@@ -2296,7 +2296,7 @@ extern "C" int RobotModMenu_lambda_e93a25ee_operator_call(Cls* self, Cls* other)
 }
 }   // namespace ns_RobotModMenu_lambda_e93a25ee_operator_call
 
-// @f4 0x140bb0180
+// @f4 0x140bb0180  game/interface/menus/RobotModMenu.cpp:1039
 namespace ns_RobotModMenu_lambda_4b98dd3b_operator_call {
 namespace Scaleform {
 namespace GFx {
@@ -2365,7 +2365,7 @@ int RobotModFunctor::operator()(BGSKeyword* apObj)
 }
 }   // namespace ns_RobotModMenu_lambda_4b98dd3b_operator_call
 
-// @f4 0x140bb02a0
+// @f4 0x140bb02a0  game/interface/menus/RobotModMenu.cpp:1142
 namespace ns_RobotModMenu_lambda_fec4ffef_operator_call {
 uint8_t FavoritesManager_IsComponentFavorite(char*, char*);
 void FavoritesManager_ToggleComponentFavorite(char*, char*);
@@ -2386,7 +2386,7 @@ uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, char* RequiredIt
 }
 }   // namespace ns_RobotModMenu_lambda_fec4ffef_operator_call
 
-// @f4 0x140bb02e0
+// @f4 0x140bb02e0  game/interface/menus/RobotModMenu.cpp:1142
 namespace ns_RobotModMenu_lambda_fec4ffef_helper_func_cdecl {
 uint8_t FavoritesManager_IsComponentFavorite(char*, char*);
 void FavoritesManager_ToggleComponentFavorite(char*, char*);
@@ -2406,7 +2406,7 @@ uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(char* RequiredItem)
 }
 }   // namespace ns_RobotModMenu_lambda_fec4ffef_helper_func_cdecl
 
-// @f4 0x140bb0340
+// @f4 0x140bb0340  game/interface/menus/RobotModMenu.cpp:1207
 namespace ns_RobotModMenu_lambda_573cf02c_operator_call {
 char* BGSConstructibleObject_FindRecipe(char*);
 void BSTArray_Add_ExamineMenu(char*, char*, char*, uint8_t);
@@ -2421,7 +2421,7 @@ uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* self, char* arMod, uin
 }
 }   // namespace ns_RobotModMenu_lambda_573cf02c_operator_call
 
-// @f4 0x140bb03a0
+// @f4 0x140bb03a0  game/interface/menus/RobotModMenu.cpp:1227
 namespace ns_RobotModMenu_lambda_797c9c56_operator_call {
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, char*, uint32_t);
 
@@ -2436,7 +2436,7 @@ uint32_t RobotModMenu_lambda_797c9c56_operator_call(char* self, char* pObject)
 }
 }   // namespace ns_RobotModMenu_lambda_797c9c56_operator_call
 
-// @f4 0x140bb03e0
+// @f4 0x140bb03e0  game/interface/menus/RobotModMenu.cpp:1234
 namespace ns_RobotModMenu_lambda_20e1d13f_operator_call {
 struct Target;
 void WorkbenchMenuBase_QueueCraftingComponent(Target* target);
@@ -2449,7 +2449,7 @@ int RobotModMenu_lambda_20e1d13f_operator_call(Target** slot)
 }
 }   // namespace ns_RobotModMenu_lambda_20e1d13f_operator_call
 
-// @f4 0x140bb0420
+// @f4 0x140bb0420  game/interface/menus/RobotModMenu.cpp:1277
 namespace ns_RobotModMenu_lambda_ffce3b7b_operator_call {
 struct RobotModMenu {
     virtual void s0();
@@ -2688,7 +2688,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
 }
 }   // namespace ns_RobotModMenu_lambda_ffce3b7b_operator_call
 
-// @f4 0x140bb0a60
+// @f4 0x140bb0a60  game/interface/menus/RobotModMenu.cpp:1420
 namespace ns_RobotModMenu_lambda_8f600430_operator_call {
 
 class BGSObjectInstance {
@@ -2799,7 +2799,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 }
 }   // namespace ns_RobotModMenu_lambda_8f600430_operator_call
 
-// @f4 0x140bb0cd0
+// @f4 0x140bb0cd0  game/interface/menus/RobotModMenu.cpp:1444
 namespace ns_RobotModMenu_lambda_d99ea263_operator_call {
 struct ItemOwner;
 
@@ -2884,7 +2884,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(ItemEntry& entr
 }
 }   // namespace ns_RobotModMenu_lambda_d99ea263_operator_call
 
-// @f4 0x140bb0df0
+// @f4 0x140bb0df0  game/interface/menus/RobotModMenu.cpp:1620
 namespace ns_RobotModMenu_lambda_d1db0db0_operator_call {
 extern "C" void* BGSConstructibleObject_FindRecipe(void* self);
 extern "C" void BSTArray_Add_ExamineMenu(void* self, void* a, void* b, uint8_t c);
@@ -2897,7 +2897,7 @@ extern "C" int RobotModMenu_lambda_d1db0db0_operator_call(void** self, void* arM
 }
 }   // namespace ns_RobotModMenu_lambda_d1db0db0_operator_call
 
-// @f4 0x140bb0e50
+// @f4 0x140bb0e50  game/interface/menus/RobotModMenu.cpp:1638
 namespace ns_RobotModMenu_lambda_e45f1b26_operator_call {
 // src: PC_PDB_2019 0x140bb0e50
 
@@ -2943,7 +2943,7 @@ BSContainer::ForEachResult Lambda::operator()(TESForm* apForm, uint32_t auiCount
 }
 }   // namespace ns_RobotModMenu_lambda_e45f1b26_operator_call
 
-// @f4 0x140bb1030
+// @f4 0x140bb1030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_7d21b1b7_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2965,7 +2965,7 @@ bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, void** aHand
 }
 }   // namespace ns_RobotModMenu_lambda_7d21b1b7_operator_call
 
-// @f4 0x140bb10b0
+// @f4 0x140bb10b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2976,7 +2976,7 @@ bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, void** ap
 	return false;
 }
 
-// @f4 0x140bb1130
+// @f4 0x140bb1130  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_d9ecb120_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -2989,7 +2989,7 @@ bool RobotModMenu_lambda_d9ecb120_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RobotModMenu_lambda_d9ecb120_operator_call
 
-// @f4 0x140bb11b0
+// @f4 0x140bb11b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_bc704773_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -3002,7 +3002,7 @@ bool RobotModMenu_lambda_bc704773_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RobotModMenu_lambda_bc704773_operator_call
 
-// @f4 0x140bb1230
+// @f4 0x140bb1230  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RobotModMenu_lambda_719a34a9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -3015,7 +3015,7 @@ bool RobotModMenu_lambda_719a34a9_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RobotModMenu_lambda_719a34a9_operator_call
 
-// @f4 0x140bb12c0
+// @f4 0x140bb12c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_0ad667b0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3035,7 +3035,7 @@ bool RobotModMenu_lambda_0ad667b0_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_RobotModMenu_lambda_0ad667b0_operator_call
 
-// @f4 0x140bb1310
+// @f4 0x140bb1310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_0ad667b0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3055,7 +3055,7 @@ bool RobotModMenu_lambda_0ad667b0_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_RobotModMenu_lambda_0ad667b0_helper_func_cdecl
 
-// @f4 0x140bb1370
+// @f4 0x140bb1370  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_739b0492_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -3082,7 +3082,7 @@ bool RobotModMenu_lambda_739b0492_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_739b0492_operator_call
 
-// @f4 0x140bb13c0
+// @f4 0x140bb13c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_739b0492_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3102,7 +3102,7 @@ bool RobotModMenu_lambda_739b0492_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_RobotModMenu_lambda_739b0492_helper_func_cdecl
 
-// @f4 0x140bb1420
+// @f4 0x140bb1420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_6352efa1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3115,7 +3115,7 @@ bool RobotModMenu_lambda_6352efa1_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_6352efa1_operator_call
 
-// @f4 0x140bb1440
+// @f4 0x140bb1440  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -3129,7 +3129,7 @@ bool RobotModMenu_lambda_6352efa1_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140bb1470
+// @f4 0x140bb1470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_d9761a68_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -3142,7 +3142,7 @@ bool RobotModMenu_lambda_d9761a68_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_d9761a68_operator_call
 
-// @f4 0x140bb1490
+// @f4 0x140bb1490  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_d9761a68_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -3158,7 +3158,7 @@ bool RobotModMenu_lambda_d9761a68_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_d9761a68_helper_func_cdecl
 
-// @f4 0x140bb14e0
+// @f4 0x140bb14e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_b34ab00b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -3171,7 +3171,7 @@ bool RobotModMenu_lambda_b34ab00b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_b34ab00b_operator_call
 
-// @f4 0x140bb1500
+// @f4 0x140bb1500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RobotModMenu_lambda_b34ab00b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -3187,7 +3187,7 @@ bool RobotModMenu_lambda_b34ab00b_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_RobotModMenu_lambda_b34ab00b_helper_func_cdecl
 
-// @f4 0x140bb1570
+// @f4 0x140bb1570  game/ai/AIProcess.h:1441
 namespace ns_RobotModMenu_lambda_cbb9c49b_operator_call {
 struct Target;
 
@@ -3208,7 +3208,7 @@ int RobotModMenu_lambda_cbb9c49b_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_RobotModMenu_lambda_cbb9c49b_operator_call
 
-// @f4 0x140bb15b0
+// @f4 0x140bb15b0  game/ai/AIProcess.h:1453
 namespace ns_RobotModMenu_lambda_7cbc54c5_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -3220,7 +3220,7 @@ int RobotModMenu_lambda_7cbc54c5_operator_call(void* apArg1)
 }
 }   // namespace ns_RobotModMenu_lambda_7cbc54c5_operator_call
 
-// @f4 0x140bb15f0
+// @f4 0x140bb15f0  game/interface/BuildABot.h:154
 namespace ns_RobotModMenu_lambda_95a4d168_operator_call {
 extern "C" uint32_t BuildABot_ForEachModSlot_lambda_7eea1bc8(void* self, void* param);
 
@@ -3240,7 +3240,7 @@ extern "C" uint32_t RobotModMenu_lambda_95a4d168_operator_call(RobotModMenu_lamb
 }
 }   // namespace ns_RobotModMenu_lambda_95a4d168_operator_call
 
-// @f4 0x140bb1640
+// @f4 0x140bb1640  game/interface/BuildABot.h:169
 namespace ns_RobotModMenu_lambda_9291efe4_operator_call {
 // RobotModMenu_lambda_7a8aad27_operator_call is the shared helper this method delegates to.
 void RobotModMenu_lambda_7a8aad27_operator_call(void* a1, void* a2);
@@ -3262,7 +3262,7 @@ int StandIn::RobotModMenu_lambda_9291efe4_operator_call(void* apAvailableMod) {
 }
 }   // namespace ns_RobotModMenu_lambda_9291efe4_operator_call
 
-// @f4 0x140bb16f0
+// @f4 0x140bb16f0  game/interface/BuildABot.h:169
 extern "C" {
     void RobotModMenu_lambda_6541e57d_operator_call(void* param_rcx);
 }
@@ -3278,7 +3278,7 @@ int32_t RobotModMenu_lambda_39a87ef5_operator_call(void* self, void* apAvailable
     return 1;
 }
 
-// @f4 0x140bb17b0
+// @f4 0x140bb17b0  game/interface/BuildABot.h:154
 namespace ns_RobotModMenu_lambda_8eacac76_operator_call {
 extern "C" uint32_t BuildABot_ForEachModSlot_lambda_dc889d73(void* self, void* param);
 
@@ -3298,7 +3298,7 @@ extern "C" uint32_t RobotModMenu_lambda_8eacac76_operator_call(RobotModMenu_lamb
 }
 }   // namespace ns_RobotModMenu_lambda_8eacac76_operator_call
 
-// @f4 0x140bb1870
+// @f4 0x140bb1870  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_RobotModMenu_lambda_8c5fcc8b_operator_call {
 struct Obj {
     uint8_t* flag;
@@ -3335,7 +3335,7 @@ int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, Arg3* arDa
 }
 }   // namespace ns_RobotModMenu_lambda_8c5fcc8b_operator_call
 
-// @f4 0x140bb1960
+// @f4 0x140bb1960  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_RobotModMenu_lambda_19891e11_operator_call {
 struct Obj {
     uint8_t* flag;
@@ -3372,7 +3372,7 @@ int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, Arg3* arDa
 }
 }   // namespace ns_RobotModMenu_lambda_19891e11_operator_call
 
-// @f4 0x140bb1a50
+// @f4 0x140bb1a50  game/ai/AIProcess.h:1441
 namespace ns_RobotModMenu_lambda_9df4f32c_operator_call {
 struct Target;
 
@@ -3393,7 +3393,7 @@ int RobotModMenu_lambda_9df4f32c_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_RobotModMenu_lambda_9df4f32c_operator_call
 
-// @f4 0x140bb1aa0
+// @f4 0x140bb1aa0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_RobotModMenu_lambda_42dfe06b_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -3451,7 +3451,7 @@ int32_t EntryVisitor::RobotModMenu_lambda_42dfe06b_operator_call(const Entry* ar
 }
 }   // namespace ns_RobotModMenu_lambda_42dfe06b_operator_call
 
-// @f4 0x140bb1b30
+// @f4 0x140bb1b30  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_RobotModMenu_lambda_3a1663c6_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int RobotModMenu_lambda_8c5fcc8b_operator_call(void* object, void* found, uint32_t* source);
@@ -3465,7 +3465,7 @@ int RobotModMenu_lambda_3a1663c6_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_RobotModMenu_lambda_3a1663c6_operator_call
 
-// @f4 0x140bb1b90
+// @f4 0x140bb1b90  shared/extradata/BGSObjectInstanceExtra.h:164
 void* BGSObjectInstanceExtra_GetModFromID(int id);
 int RobotModMenu_lambda_19891e11_operator_call(void* a, void* b, int* c);
 
@@ -3477,7 +3477,7 @@ int RobotModMenu_lambda_c3fe7db8_operator_call(void** a, int* b) {
     return 1;
 }
 
-// @f4 0x140bb1be0
+// @f4 0x140bb1be0  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_RobotModMenu {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -3516,7 +3516,7 @@ uint32_t BSTArray_Add_RobotModMenu(Array* pThis, void* aP0, void* aP1, uint8_t a
 }
 }   // namespace ns_BSTArray_Add_RobotModMenu
 
-// @f4 0x140bb1c80
+// @f4 0x140bb1c80  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_TESObjectWEAP {
 struct Entry {
     void* field_00;
@@ -3544,7 +3544,7 @@ uint32_t BSTArray_Add_TESObjectWEAP(ArrayWrapper* array, void* aP0, uint32_t aP1
 }
 }   // namespace ns_BSTArray_Add_TESObjectWEAP
 
-// @f4 0x140bb1d40
+// @f4 0x140bb1d40  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSTTuple_RobotModMenu {
 class BSScrapArrayAllocator {
 protected:
@@ -3579,7 +3579,7 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 }
 }   // namespace ns_BSTArray_ConstructItems_BSTTuple_RobotModMenu
 
-// @f4 0x140bb1ec0
+// @f4 0x140bb1ec0  bscore/bstarrayalg.h:197
 namespace ns_Find_ActorCPMEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3597,7 +3597,7 @@ int32_t Find_ActorCPMEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* con
 }
 }   // namespace ns_Find_ActorCPMEvent_ArrayEqualFunctor
 
-// @f4 0x140bb1f10
+// @f4 0x140bb1f10  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ActorCPMEvent {
 struct PointerArray {
     void** elements;
@@ -3617,7 +3617,7 @@ int32_t Find_BSTEventSink_ActorCPMEvent(PointerArray* arArray, void* const& arVa
 }
 }   // namespace ns_Find_BSTEventSink_ActorCPMEvent
 
-// @f4 0x140bb1f60
+// @f4 0x140bb1f60  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -3681,7 +3681,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     return -1;
 }
 
-// @f4 0x140bb20d0
+// @f4 0x140bb20d0  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_e510a0a6 {
 struct Entry
 {
@@ -3719,7 +3719,7 @@ int Find_lambda_e510a0a6(Collection* arArray, Key* arValue, uint32_t aiStartInde
 }
 }   // namespace ns_Find_lambda_e510a0a6
 
-// @f4 0x140bb2130
+// @f4 0x140bb2130  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_RobotModMenu {
 // A pair of values.  src: modding community (Buffout 4 PDB)
 template <class T1, class T2>
@@ -3788,7 +3788,7 @@ uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::Firs
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_RobotModMenu
 
-// @f4 0x140bb21b0
+// @f4 0x140bb21b0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_bool {
 template <class First, class Second>
 struct BSTTuple {
@@ -3871,7 +3871,7 @@ template unsigned int FindFirstGreaterEqualSorted<KeyAndValue, TupleUtils::First
     const BSTArray<KeyAndValue, BSScrapArrayAllocator>&, const KeyAndValue&, const TupleUtils::FirstObjectSortingFunctor<unsigned int, float>&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_bool
 
-// @f4 0x140bb2250
+// @f4 0x140bb2250  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_RobotModMenu {
 // A pair of values.  src: modding community (Buffout 4 PDB)
 template <class T1, class T2>
@@ -3938,7 +3938,7 @@ uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::Firs
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_RobotModMenu
 
-// @f4 0x140bb22d0
+// @f4 0x140bb22d0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_bool {
 template <class First, class Second>
 struct BSTTuple {
@@ -4012,7 +4012,7 @@ template unsigned int FindFirstGreaterEqualSorted<KeyAndValue, TupleUtils::First
     const BSTArray<KeyAndValue, BSTArrayHeapAllocator>&, const KeyAndValue&, const TupleUtils::FirstObjectSortingFunctor<unsigned int, float>&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_bool
 
-// @f4 0x140bb2370
+// @f4 0x140bb2370  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -4044,7 +4044,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786
 
-// @f4 0x140bb23e0
+// @f4 0x140bb23e0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_1b9e4786 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -4074,7 +4074,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_1b9e4786(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_1b9e4786
 
-// @f4 0x140bb2430
+// @f4 0x140bb2430  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_39a87ef5 {
 class BGSInstanceNamingRules_MergeWithTarget;
 
@@ -4104,7 +4104,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_39a87ef5(ObjectArray* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_39a87ef5
 
-// @f4 0x140bb2490
+// @f4 0x140bb2490  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_5eb30346 {
 struct VisitedItemb2490;
 
@@ -4143,7 +4143,7 @@ int VisitedArrayb2490::BSTArray_ForEach_lambda_5eb30346(void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5eb30346
 
-// @f4 0x140bb2500
+// @f4 0x140bb2500  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_69949924 {
 struct Item;
 struct Context;
@@ -4175,7 +4175,7 @@ uint32_t BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_69949924(I
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_69949924
 
-// @f4 0x140bb2570
+// @f4 0x140bb2570  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_fec4ffef {
 struct Entry16 {
     void* item;
@@ -4219,7 +4219,7 @@ uint32_t BSTArray_ForEach_lambda_fec4ffef(EntryList* list)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_fec4ffef
 
-// @f4 0x140bb25f0
+// @f4 0x140bb25f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_797c9c56 {
 struct Entry
 {
@@ -4253,7 +4253,7 @@ uint32_t BSTArray_ForEach_lambda_797c9c56(const EntryArray* array, const uint64_
 }
 }   // namespace ns_BSTArray_ForEach_lambda_797c9c56
 
-// @f4 0x140bb2650
+// @f4 0x140bb2650  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f {
 struct Item;
 struct Context;
@@ -4285,7 +4285,7 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f(
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f
 
-// @f4 0x140bb26c0
+// @f4 0x140bb26c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_8eacac76 {
 struct Node {
     uint8_t x;
@@ -4328,7 +4328,7 @@ int Holder::Process(Ctx* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_8eacac76
 
-// @f4 0x140bb2740
+// @f4 0x140bb2740  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BuildABot {
 struct ChunkedQueue
 {
@@ -4379,7 +4379,7 @@ int BSTObjectArena_ForEach_BuildABot(ChunkedQueue* queue, Context* aFunctor)
 }
 }   // namespace ns_BSTObjectArena_ForEach_BuildABot
 
-// @f4 0x140bb27e0
+// @f4 0x140bb27e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -4411,7 +4411,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77
 
-// @f4 0x140bb2850
+// @f4 0x140bb2850  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_8feaaf77 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -4441,7 +4441,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_8feaaf77(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_8feaaf77
 
-// @f4 0x140bb28a0
+// @f4 0x140bb28a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_9291efe4 {
 class BGSInstanceNamingRules_MergeWithTarget;
 
@@ -4471,7 +4471,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_9291efe4(ObjectArray* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9291efe4
 
-// @f4 0x140bb2900
+// @f4 0x140bb2900  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_95a4d168 {
 struct Node {
     uint8_t data;
@@ -4514,7 +4514,7 @@ int Holder::Run(Ctx* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_95a4d168
 
-// @f4 0x140bb2980
+// @f4 0x140bb2980  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_b2d2a9ef {
 struct Entry
 {
@@ -4552,7 +4552,7 @@ int BSTArray_ForEach_lambda_b2d2a9ef(EntryList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_b2d2a9ef
 
-// @f4 0x140bb2a10
+// @f4 0x140bb2a10  bscore/BSTArray.h:712
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_d99ea263 {
 struct InventoryEntry;
 struct InventoryVisitor;
@@ -4590,7 +4590,7 @@ int32_t BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_d99ea263(const 
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_d99ea263
 
-// @f4 0x140bb2a80
+// @f4 0x140bb2a80  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_e93a25ee {
 struct Mod;
 struct Keyword;
@@ -4666,7 +4666,7 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e93a25ee
 
-// @f4 0x140bb2b30
+// @f4 0x140bb2b30  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_544ecaf4 {
 // addr: 0x140bb2c10
 // src: public symbol name, PC_PDB_2019 0x140bb2c10
@@ -4750,7 +4750,7 @@ void ActorValue_ForEachActorValue_lambda_544ecaf4(const Lambda& arFunctor, int a
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_544ecaf4
 
-// @f4 0x140bb2c10
+// @f4 0x140bb2c10  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_5d7d6ba5 {
 // addr: 0x140bb2c10
 // src: public symbol name, PC_PDB_2019 0x140bb2c10
@@ -4834,7 +4834,7 @@ void ActorValue_ForEachActorValue_lambda_5d7d6ba5(const Lambda& arFunctor, int a
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_5d7d6ba5
 
-// @f4 0x140bb2cf0
+// @f4 0x140bb2cf0  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_573cf02c {
 struct Holder
 {
@@ -4854,7 +4854,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_573cf02c(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_573cf02c
 
-// @f4 0x140bb2d20
+// @f4 0x140bb2d20  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_d1db0db0 {
 struct Holder
 {
@@ -4874,7 +4874,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_d1db0db0(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_d1db0db0
 
-// @f4 0x140bb2d50
+// @f4 0x140bb2d50  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3e9a314c {
 class BGSObjectInstanceExtra;
 
@@ -4903,7 +4903,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3e9a314c(BGSObj
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3e9a314c
 
-// @f4 0x140bb2d80
+// @f4 0x140bb2d80  game/interface/BuildABot.h:167
 namespace ns_BuildABot_ForEachAvailableMod_lambda_6541e57d {
 struct ModTreeNode
 {
@@ -4930,7 +4930,7 @@ void BuildABot_ForEachAvailableMod_lambda_6541e57d(ModTreeNode* apModTreeNode, v
 }
 }   // namespace ns_BuildABot_ForEachAvailableMod_lambda_6541e57d
 
-// @f4 0x140bb2de0
+// @f4 0x140bb2de0  game/interface/BuildABot.h:167
 namespace ns_BuildABot_ForEachAvailableMod_lambda_7a8aad27 {
 struct ModTreeNode
 {
@@ -4957,7 +4957,7 @@ void BuildABot_ForEachAvailableMod_lambda_7a8aad27(ModTreeNode* apModTreeNode, v
 }
 }   // namespace ns_BuildABot_ForEachAvailableMod_lambda_7a8aad27
 
-// @f4 0x140bb2e40
+// @f4 0x140bb2e40  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_95d881d9 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -5016,7 +5016,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_95d881d9(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_95d881d9
 
-// @f4 0x140bb2ed0
+// @f4 0x140bb2ed0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_dc8f9f4f {
 struct Stack {
     uint8_t field_00[0x20];
@@ -5075,7 +5075,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_dc8f9f4f(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_dc8f9f4f
 
-// @f4 0x140bb2f90
+// @f4 0x140bb2f90  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8dff298f {
 struct TBO_InstanceData {
     virtual void* slot_00();
@@ -5117,7 +5117,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8dff298f(TESForm* apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8dff298f
 
-// @f4 0x140bb3040
+// @f4 0x140bb3040  shared/misc/BGSInventoryItem.h:283
 namespace ns_BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc {
 unsigned int ExtraDataList_GetModRank(void* a_data);
 
@@ -5155,7 +5155,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc(unsigned
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc
 
-// @f4 0x140bb3100
+// @f4 0x140bb3100  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_9b253986 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -5181,7 +5181,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_9b253986
 
-// @f4 0x140bb3170
+// @f4 0x140bb3170  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_b556681e {
 struct Item {
     uint8_t field_000[0x16c];
@@ -5238,7 +5238,7 @@ void TESDataHandler_ForEachFormOfType_lambda_b556681e(TESDataHandler* owner, int
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_b556681e
 
-// @f4 0x140bb3200
+// @f4 0x140bb3200  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c1e4ca27 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -5264,7 +5264,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_c1e4ca27
 
-// @f4 0x140bb3270
+// @f4 0x140bb3270  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c283e4a1 {
 struct Item {
     uint8_t field_000[0x16c];
@@ -5321,7 +5321,7 @@ void TESDataHandler_ForEachFormOfType_lambda_c283e4a1(TESDataHandler* owner, int
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_c283e4a1
 
-// @f4 0x140bb3300
+// @f4 0x140bb3300  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_6230ca1a {
 class WalkVisitor;
 class WalkItem;
@@ -5351,7 +5351,7 @@ void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_6230ca1a
 
-// @f4 0x140bb3360
+// @f4 0x140bb3360  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_ffce3b7b {
 class WalkVisitor;
 class WalkItem;
@@ -5381,7 +5381,7 @@ void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_ffce3b7b
 
-// @f4 0x140bb33c0
+// @f4 0x140bb33c0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1b9e4786 {
 // TESObjectREFR_ForEachInventoryItem_lambda_1b9e4786: cleanup/dispatch helper for an owner object holding an optional subobject.
 // src: reasoned name from the call graph (BSTArray-related destructor helpers).
@@ -5437,7 +5437,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1b9e4786
 
-// @f4 0x140bb34e0
+// @f4 0x140bb34e0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_19891e11 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8(void* owner, void* value);
@@ -5449,7 +5449,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_19891e11(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_19891e11
 
-// @f4 0x140bb3500
+// @f4 0x140bb3500  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(void* owner, void* value);
@@ -5461,7 +5461,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8c5fcc8b
 
-// @f4 0x140bb3520
+// @f4 0x140bb3520  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(void* owner, void* value);
@@ -5473,7 +5473,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_a3a37862
 
-// @f4 0x140bb3540
+// @f4 0x140bb3540  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6 {
 // addr: 0x140bb3540
 // src: reasoned, PC_PDB_2019 0x140bb3540
@@ -5582,7 +5582,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6
 
-// @f4 0x140bb3650
+// @f4 0x140bb3650  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b {
 struct Record
 {
@@ -5692,7 +5692,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b
 
-// @f4 0x140bb3740
+// @f4 0x140bb3740  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8 {
 // addr: 0x140bb3740
 // src: PC_PDB_2019 0x140bb3740
@@ -5837,7 +5837,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_c
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_c3fe7db8
 
-// @f4 0x140bb3850
+// @f4 0x140bb3850  game/interface/BuildABot.h:147
 namespace ns_BuildABot_ForEachModSlot_lambda_7eea1bc8 {
 
 namespace BGSMod {
@@ -5974,7 +5974,7 @@ BSContainer::ForEachResult ForEachModSlot(ModTreeNode* apModTreeNode,
 }
 }   // namespace ns_BuildABot_ForEachModSlot_lambda_7eea1bc8
 
-// @f4 0x140bb3920
+// @f4 0x140bb3920  game/interface/BuildABot.h:147
 namespace ns_BuildABot_ForEachModSlot_lambda_dc889d73 {
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -6031,7 +6031,7 @@ namespace BuildABot {
 }
 }   // namespace ns_BuildABot_ForEachModSlot_lambda_dc889d73
 
-// @f4 0x140bb39d0
+// @f4 0x140bb39d0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_20e1d13f {
 struct Entry
 {
@@ -6065,7 +6065,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_20e1d13f(Container* arFunc, const 
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_20e1d13f
 
-// @f4 0x140bb3a30
+// @f4 0x140bb3a30  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_4b98dd3b {
 extern "C" int RobotModMenu_lambda_4b98dd3b_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -6093,7 +6093,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_4b98dd3b(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_4b98dd3b
 
-// @f4 0x140bb3aa0
+// @f4 0x140bb3aa0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_8f600430 {
 extern "C" int RobotModMenu_lambda_8f600430_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -6121,7 +6121,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_8f600430(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_8f600430
 
-// @f4 0x140bb3b10
+// @f4 0x140bb3b10  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26 {
 // addr: 0x140bb3b10
 // src: PC_PDB_2019 0x140bb3b10
@@ -6185,7 +6185,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26(Lambda* arFunc, Array* ap
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26
 
-// @f4 0x140bb3bf0
+// @f4 0x140bb3bf0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu {
 struct Entry {
     uint64_t key;
@@ -6222,7 +6222,7 @@ bool BSTScatterTableKernel_GetAt_RobotModMenu(Table* t, Entry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu
 
-// @f4 0x140bb3c60
+// @f4 0x140bb3c60  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -6249,7 +6249,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_Robo
     return found;
 }
 
-// @f4 0x140bb3cd0
+// @f4 0x140bb3cd0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ActorCPMEvent_ArrayEqualFunctor {
 struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
 
@@ -6276,7 +6276,7 @@ bool IsInArray(BSTEventSinkActorCPMEventPtrArray& arArray, BSTEventSinkActorCPME
 }
 }   // namespace ns_IsInArray_ActorCPMEvent_ArrayEqualFunctor
 
-// @f4 0x140bb3d30
+// @f4 0x140bb3d30  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ActorCPMEvent {
 struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
 
@@ -6298,7 +6298,7 @@ bool IsInArray(BSTEventSinkActorCPMEventPtrArray& arArray, BSTEventSinkActorCPME
 }
 }   // namespace ns_IsInArray_BSTEventSink_ActorCPMEvent
 
-// @f4 0x140bb3d90
+// @f4 0x140bb3d90  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BuildABot {
 struct PoolAllocator;
 
@@ -6338,7 +6338,7 @@ void BSTScatterTableBase_KillTable_BuildABot(PoolOwner* owner, void (*aFunctor)(
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BuildABot
 
-// @f4 0x140bb3e50
+// @f4 0x140bb3e50  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_uint {
 struct PoolAllocator;
 
@@ -6378,7 +6378,7 @@ void BSTScatterTableBase_KillTable_BGSKeyword_uint(PoolOwner* owner, void (*aFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_uint
 
-// @f4 0x140bb3f10
+// @f4 0x140bb3f10  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -6453,7 +6453,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNo
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor
 
-// @f4 0x140bb4080
+// @f4 0x140bb4080  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -6534,7 +6534,7 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(HashTable* 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor
 
-// @f4 0x140bb41f0
+// @f4 0x140bb41f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BuildABot(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -6552,7 +6552,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableKernel
 
-// @f4 0x140bb4280
+// @f4 0x140bb4280  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSKeyword_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -6570,7 +6570,7 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel(Scatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel
 
-// @f4 0x140bb4310
+// @f4 0x140bb4310  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator {
 class SortedArray;
 struct ArrayEntry;
@@ -6587,7 +6587,7 @@ int32_t SortedInsert_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BS
 }
 }   // namespace ns_SortedInsert_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator
 
-// @f4 0x140bb4350
+// @f4 0x140bb4350  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_RobotModMenu {
 class SortedArray;
 struct ArrayEntry;
@@ -6604,7 +6604,7 @@ int32_t SortedInsert_RobotModMenu(SortedArray* arArray, const ArrayEntry& arValu
 }
 }   // namespace ns_SortedInsert_RobotModMenu
 
-// @f4 0x140bb43c0
+// @f4 0x140bb43c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_ctor_RobotModMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6618,7 +6618,7 @@ Obj* BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_ctor_RobotModMen
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_ctor_RobotModMenu
 
-// @f4 0x140bb44d0
+// @f4 0x140bb44d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6632,7 +6632,7 @@ Obj* BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_ctor(Obj
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140bb44f0
+// @f4 0x140bb44f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6646,7 +6646,7 @@ Obj* BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140bb45e0
+// @f4 0x140bb45e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -6677,7 +6677,7 @@ void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor(void
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x140bb4830
+// @f4 0x140bb4830  bsmenu/tmenufactory.h:39
 struct UI;
 struct UIPool;
 struct Menu;
@@ -6699,7 +6699,7 @@ Registration* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor(Registration* 
     return registration;
 }
 
-// @f4 0x140bb4960
+// @f4 0x140bb4960  game/interface/menus/RobotModMenu.cpp:1136
 void BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu(char*, void*);
 extern char FavoriteMissingComponentsConfirmCallback_vftable[];
 
@@ -6712,7 +6712,7 @@ char* FavoriteMissingComponentsConfirmCallback_ctor(char* self, char* apThisMenu
     return self;
 }
 
-// @f4 0x140bb49e0
+// @f4 0x140bb49e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_dtor {
 struct BSTTupleTESObjectWEAPUint;  // BSTTuple<TESObjectWEAP*,uint>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6737,7 +6737,7 @@ void BSTTupleTESObjectWEAPUintArray::BSTArray_BSTTuple_TESObjectWEAP_unsigned_in
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140bb4a20
+// @f4 0x140bb4a20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor {
 extern void WorkbenchMenuBase_ModChoiceData_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -6764,7 +6764,7 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(BSTArra
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140bb4b00
+// @f4 0x140bb4b00  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -6812,7 +6812,7 @@ void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor(Objec
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x140bb4c40
+// @f4 0x140bb4c40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BuildABot {
 struct Entry {
     void* value;
@@ -6865,7 +6865,7 @@ void BSTScatterTableBase_dtor_BuildABot(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BuildABot
 
-// @f4 0x140bb4d00
+// @f4 0x140bb4d00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSKeyword_uint {
 struct Entry {
     void* value;
@@ -7160,7 +7160,7 @@ void *ObjectStub::RobotModMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x140bb51e0
+// @f4 0x140bb51e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7183,7 +7183,7 @@ uint32_t BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add(PointerAr
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140bb5240
+// @f4 0x140bb5240  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add {
 // BSTTuple<uint,float>
 struct BSTTupleUintFloat {
@@ -7214,7 +7214,7 @@ uint32_t BSTTupleUintFloatArrayScrap::Add(BSTTupleUintFloat&& amValue)
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add
 
-// @f4 0x140bb52a0
+// @f4 0x140bb52a0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_RobotModMenu {
 // The same machine code as BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::Add(TESObjectARMO::ArmorAddon&&) (0x140335240); the declarations below are named after that copy's types.
 
@@ -7246,7 +7246,7 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_BSTTuple_NiAVObject_BGSKeyword_
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Add_RobotModMenu
 
-// @f4 0x140bb5300
+// @f4 0x140bb5300  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add {
 void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
@@ -7260,7 +7260,7 @@ uint32_t BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add(Po
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add
 
-// @f4 0x140bb5330
+// @f4 0x140bb5330  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -7278,7 +7278,7 @@ uint32_t BSTArray_AddUninitialized_ActorCPMEvent(BhkNPCollisionObjectPtrArray* a
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x140bb5370
+// @f4 0x140bb5370  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_float_BSScrapArrayAllocator {
 struct BSTTupleUintFloat;  // BSTTuple<uint,float>
 class ScrapHeap;
@@ -7297,7 +7297,7 @@ uint32_t BSTTupleUintFloatArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_uint_float_BSScrapArrayAllocator
 
-// @f4 0x140bb53b0
+// @f4 0x140bb53b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESObjectWEAP {
 struct BSTTupleTESObjectWEAPUint;  // BSTTuple<TESObjectWEAP*,uint>
 
@@ -7315,7 +7315,7 @@ uint32_t BSTTupleTESObjectWEAPUintArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESObjectWEAP
 
-// @f4 0x140bb53f0
+// @f4 0x140bb53f0  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -7334,7 +7334,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BuildABot(ArrayAllocator*, uint32_t 
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x140bb5440
+// @f4 0x140bb5440  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
@@ -7355,7 +7355,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVS
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140bb5490
+// @f4 0x140bb5490  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -7386,7 +7386,7 @@ Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin(C
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin
 
-// @f4 0x140bb5500
+// @f4 0x140bb5500  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_Clear {
 struct BSTTupleTESObjectWEAPUint;  // BSTTuple<TESObjectWEAP*,uint>
 
@@ -7407,7 +7407,7 @@ void BSTTupleTESObjectWEAPUintArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectWEAP_unsigned_int_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140bb5550
+// @f4 0x140bb5550  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear {
 struct Block {
     void* items[32];
@@ -7477,7 +7477,7 @@ void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear(Bloc
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x140bb56a0
+// @f4 0x140bb56a0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BuildABot {
 // BSTObjectArena_ClearFront_BuildABot: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -7537,7 +7537,7 @@ void SlotPool::BSTObjectArena_ClearFront_BuildABot(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BuildABot
 
-// @f4 0x140bb5800
+// @f4 0x140bb5800  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BuildABot {
 class MemoryManager;
 
@@ -7556,7 +7556,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BuildABot(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BuildABot
 
-// @f4 0x140bb5840
+// @f4 0x140bb5840  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint {
 class MemoryManager;
 
@@ -7575,7 +7575,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint
 
-// @f4 0x140bb5920
+// @f4 0x140bb5920  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2 {
 struct HashTable {
     uint32_t unk00;
@@ -7605,7 +7605,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObj
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2
 
-// @f4 0x140bb5980
+// @f4 0x140bb5980  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu_2 {
 struct ArenaEntry
 {
@@ -7648,7 +7648,7 @@ ArenaEntry* BSTScatterTableKernel_GetAt_RobotModMenu_2(const ArenaTable* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu_2
 
-// @f4 0x140bb59e0
+// @f4 0x140bb59e0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BuildABot {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -7701,7 +7701,7 @@ bool BSTScatterTableBase_GetAtImpl_BuildABot(HashTable *table, const void **aKey
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BuildABot
 
-// @f4 0x140bb5a80
+// @f4 0x140bb5a80  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -7732,7 +7732,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_uint(uint8_t* self, const uint64_t
     return ok;
 }
 
-// @f4 0x140bb5b20
+// @f4 0x140bb5b20  game/interface/menus/RobotModMenu.h:58
 namespace ns_RobotModMenu_GetCurrent3DLoaded {
 class RobotModMenu;
 
@@ -7742,7 +7742,7 @@ bool RobotModMenu_GetCurrent3DLoaded(const RobotModMenu*)
 }
 }   // namespace ns_RobotModMenu_GetCurrent3DLoaded
 
-// @f4 0x140bb5b30
+// @f4 0x140bb5b30  game/ai/ActorState.h:61
 namespace ns_ActorState_GetHeadTracking {
 // ActorState_GetHeadTracking: whether the signed value at +0x08 is negative (its sign bit, as 0 or 1).
 // src: reasoned (name unknown)
@@ -7759,13 +7759,13 @@ uint32_t ActorState::ActorState_GetHeadTracking()
 }
 }   // namespace ns_ActorState_GetHeadTracking
 
-// @f4 0x140bb5b40
+// @f4 0x140bb5b40  game/interface/BuildABot.h:85
 // src: REASONED compares the selected unsigned field with zero.
 bool IsDwordAt30Positive(const uint32_t* fields) {
     return fields[12] > 0;
 }
 
-// @f4 0x140bb5b50
+// @f4 0x140bb5b50  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*>: one slot of the hash table.
 struct NiAVObjectBuildABot_ModTreeNodeEntry {
     void* key;
@@ -7801,7 +7801,7 @@ NiAVObjectBuildABot_ModTreeNodeEntry* NiAVObjectBuildABot_ModTreeNodeEntryKernel
     return entry;
 }
 
-// @f4 0x140bb5bb0
+// @f4 0x140bb5bb0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint {
 // BSTScatterTableEntry<BGSKeyword*, uint>: one slot of the hash table.
 struct BGSKeywordUintEntry {
@@ -7839,7 +7839,7 @@ BGSKeywordUintEntry* BGSKeywordUintEntryKernel::BSTScatterTableKernel_GetNewEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint
 
-// @f4 0x140bb5c10
+// @f4 0x140bb5c10  game/interface/menus/RobotModMenu.h:70
 namespace ns_RobotModMenu_GetRankSuffix {
 extern char str_empty;
 
@@ -7855,7 +7855,7 @@ const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
 }
 }   // namespace ns_RobotModMenu_GetRankSuffix
 
-// @f4 0x140bb5c20
+// @f4 0x140bb5c20  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu {
 // Hash-table bucket lookup: masks the hash with (capacity - 1), so capacity is a power of two,
 // and returns the matching 24-byte entry of the caller's entry array.
@@ -7873,7 +7873,7 @@ HashEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_Bu
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu
 
-// @f4 0x140bb5c40
+// @f4 0x140bb5c40  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -7885,7 +7885,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
     return rdx + (offset * 8);
 }
 
-// @f4 0x140bb5c60
+// @f4 0x140bb5c60  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -7897,7 +7897,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, ui
     return rdx + (offset * 8);
 }
 
-// @f4 0x140bb5c80
+// @f4 0x140bb5c80  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -7911,14 +7911,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(void* rcx, 
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2
 
-// @f4 0x140bb5ca0
+// @f4 0x140bb5ca0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BuildABot(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x140bb5cb0
+// @f4 0x140bb5cb0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator {
 class DecrementAndMask {
 public:
@@ -7934,7 +7934,7 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatt
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator
 
-// @f4 0x140bb5cc0
+// @f4 0x140bb5cc0  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -7957,7 +7957,7 @@ void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** da
     }
 }
 
-// @f4 0x140bb5ce0
+// @f4 0x140bb5ce0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeyword_uint {
 // BSTScatterTableKernel_InitializeTable_BGSKeyword_uint: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
@@ -7984,7 +7984,7 @@ void Table::BSTScatterTableKernel_InitializeTable_BGSKeyword_uint(Entry* apTable
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeyword_uint
 
-// @f4 0x140bb5d00
+// @f4 0x140bb5d00  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Insert {
 // addr: 0x1409b90d0
 // src: PC_PDB_2019 0x1409b90d0
@@ -8032,7 +8032,7 @@ bool HandleFloatScrapArray::BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAll
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Insert
 
-// @f4 0x140bb5d80
+// @f4 0x140bb5d80  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Insert {
 // addr: 0x140bb5d80
 // src: PC_PDB_2019 0x140bb5d80
@@ -8070,7 +8070,7 @@ bool UIntFloatArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140bb5e00
+// @f4 0x140bb5e00  bscore/BSTArray.inl:1024
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
@@ -8090,7 +8090,7 @@ uint32_t BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_Robot
     return result3;
 }
 
-// @f4 0x140bb5e40
+// @f4 0x140bb5e40  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_RobotModMenu {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8110,7 +8110,7 @@ void Array::BSTArray_InsertUninitialized_BSTTuple_float_RobotModMenu(uint32_t ai
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_RobotModMenu
 
-// @f4 0x140bb5e80
+// @f4 0x140bb5e80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
 
@@ -8126,7 +8126,7 @@ void BSTEventSinkActorCPMEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140bb5eb0
+// @f4 0x140bb5eb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BuildABot {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BuildABot()
@@ -8134,7 +8134,7 @@ void BSTScatterTableKernel_NoOpFunctor_BuildABot()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BuildABot
 
-// @f4 0x140bb5ec0
+// @f4 0x140bb5ec0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint()
@@ -8142,7 +8142,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint
 
-// @f4 0x140bb5ed0
+// @f4 0x140bb5ed0  game/interface/menus/RobotModMenu.cpp:1127
 namespace ns_BaseBotConfirmCallback_OnAccept {
 class PinnedArrayAllocator;
 void RobotModMenu_BaseBotBuildConfirmed(PinnedArrayAllocator* allocator);
@@ -8163,7 +8163,7 @@ void BaseBotConfirmCallback::BaseBotConfirmCallback_OnAccept()
 }
 }   // namespace ns_BaseBotConfirmCallback_OnAccept
 
-// @f4 0x140bb5ee0
+// @f4 0x140bb5ee0  game/interface/menus/RobotModMenu.cpp:1140
 namespace ns_FavoriteMissingComponentsConfirmCallback_OnAccept {
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
@@ -8204,7 +8204,7 @@ void FavoriteMissingComponentsConfirmCallback::OnAccept()
 }
 }   // namespace ns_FavoriteMissingComponentsConfirmCallback_OnAccept
 
-// @f4 0x140bb5f80
+// @f4 0x140bb5f80  game/interface/menus/RobotModMenu.h:71
 namespace ns_RobotModMenu_QIgnoreRank {
 class RobotModMenu;
 
@@ -8214,7 +8214,7 @@ bool RobotModMenu_QIgnoreRank(const RobotModMenu*)
 }
 }   // namespace ns_RobotModMenu_QIgnoreRank
 
-// @f4 0x140bb5f90
+// @f4 0x140bb5f90  bscore/BSTScatterTable.h:1615
 class StartMenuBase;
 
 // Returns the menu object it was handed unchanged.
@@ -8223,7 +8223,7 @@ StartMenuBase* BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_
     return self;
 }
 
-// @f4 0x140bb5fa0
+// @f4 0x140bb5fa0  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
@@ -8235,7 +8235,7 @@ UnkObject* BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey(UnkObjec
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey
 
-// @f4 0x140bb5fb0
+// @f4 0x140bb5fb0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BuildABot {
 struct UnkObject;
 
@@ -8246,20 +8246,20 @@ UnkObject* BSTScatterTableEntry_QKey_BuildABot(UnkObject* self)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BuildABot
 
-// @f4 0x140bb5fc0
+// @f4 0x140bb5fc0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_uint {
 // src: reasoned name: the pointer is returned unchanged.
 void *BSTScatterTableEntry_QKey_BGSKeyword_uint(void *value) { return value; }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_uint
 
-// @f4 0x140bb5fd0
+// @f4 0x140bb5fd0  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSKeyword_uint(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
 
-// @f4 0x140bb5fe0
+// @f4 0x140bb5fe0  bscore/BSTObjectArena.h:154
 struct ObjectWithValue38 {
   void *unk00;
   void *unk08;
@@ -8276,7 +8276,7 @@ uint32_t ReadValue38(const ObjectWithValue38 *object) {
   return object->value38;
 }
 
-// @f4 0x140bb5ff0
+// @f4 0x140bb5ff0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_uint {
 // BSTScatterTableBase_QSizeImpl_BGSKeyword_uint: the value at +0x04 minus the value at +0x08.
 // src: reasoned (name unknown)
@@ -8294,7 +8294,7 @@ uint32_t Object::BSTScatterTableBase_QSizeImpl_BGSKeyword_uint()
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_uint
 
-// @f4 0x140bb6000
+// @f4 0x140bb6000  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BuildABot {
 extern char BSTScatterTableKernel_deadbeef_BuildABot;
 
@@ -8310,7 +8310,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Bu
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BuildABot
 
-// @f4 0x140bb6010
+// @f4 0x140bb6010  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint {
 extern char BSTScatterTableKernel_deadbeef_BGSKeyword_uint;
 
@@ -8326,7 +8326,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BG
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint
 
-// @f4 0x140bb6020
+// @f4 0x140bb6020  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -8338,7 +8338,7 @@ void* BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue(Un
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue
 
-// @f4 0x140bb6030
+// @f4 0x140bb6030  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -8350,7 +8350,7 @@ void* BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue(UnkObject* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue
 
-// @f4 0x140bb6040
+// @f4 0x140bb6040  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BuildABot {
 struct UnkObject {
     uint64_t unk00;
@@ -8362,7 +8362,7 @@ void* BSTScatterTableEntry_QValue_BuildABot(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BuildABot
 
-// @f4 0x140bb6050
+// @f4 0x140bb6050  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSKeyword_uint {
 struct UnkObject {
     uint64_t unk00;
@@ -8374,7 +8374,7 @@ void* BSTScatterTableEntry_QValue_BGSKeyword_uint(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSKeyword_uint
 
-// @f4 0x140bb6060
+// @f4 0x140bb6060  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ActorCPMEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -8469,7 +8469,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ActorCPMEvent_RegisterSink
 
-// @f4 0x140bb6210
+// @f4 0x140bb6210  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BuildABot {
 // src: modding community
 struct MemoryManager;
@@ -8561,7 +8561,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BuildABot() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BuildABot
 
-// @f4 0x140bb6320
+// @f4 0x140bb6320  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSKeyword_uint {
 // src: modding community
 struct MemoryManager;
@@ -8653,7 +8653,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSKeyword_uint() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeyword_uint
 
-// @f4 0x140bb6430
+// @f4 0x140bb6430  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -8670,7 +8670,7 @@ void BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_RemoveFast(void* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140bb6490
+// @f4 0x140bb6490  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -8705,7 +8705,7 @@ void BSTObjectArena_RemoveHeadPage_BuildABot(NodeQueue* queue, bool abFreeMemory
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot
 
-// @f4 0x140bb6510
+// @f4 0x140bb6510  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
@@ -8736,7 +8736,7 @@ void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve
 
-// @f4 0x140bb65c0
+// @f4 0x140bb65c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -8798,7 +8798,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNo
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator
 
-// @f4 0x140bb6710
+// @f4 0x140bb6710  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -8860,7 +8860,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator
 
-// @f4 0x140bb6860
+// @f4 0x140bb6860  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -8877,7 +8877,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator
 
-// @f4 0x140bb68f0
+// @f4 0x140bb68f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -8894,7 +8894,7 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator(
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x140bb69e0
+// @f4 0x140bb69e0  game/interface/menus/RobotModMenu.h:69
 namespace ns_RobotModMenu_ShouldInitToFirstMod {
 class RobotModMenu;
 
@@ -8904,7 +8904,7 @@ bool RobotModMenu_ShouldInitToFirstMod(const RobotModMenu*)
 }
 }   // namespace ns_RobotModMenu_ShouldInitToFirstMod
 
-// @f4 0x140bb69f0
+// @f4 0x140bb69f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ActorCPMEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9006,7 +9006,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ActorCPMEvent_UnregisterSink
 
-// @f4 0x140bb6bd0
+// @f4 0x140bb6bd0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -9037,7 +9037,7 @@ Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin(C
 }
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin
 
-// @f4 0x142a8a390
+// @f4 0x142a8a390  bscore/bscoremath.h:47
 extern float DEG_1_RobotModMenu;
 extern float DEG_15_RobotModMenu;
 
@@ -9047,7 +9047,7 @@ void init_DEG_15_RobotModMenu()
     DEG_15_RobotModMenu = DEG_1_RobotModMenu * 15.0f;
 }
 
-// @f4 0x142a8a3b0
+// @f4 0x142a8a3b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_RobotModMenu {
 extern float DEG_TO_RAD_RobotModMenu;
 extern float DEG_1_RobotModMenu;
@@ -9058,7 +9058,7 @@ void init_DEG_1_RobotModMenu()
 }
 }   // namespace ns_init_DEG_1_RobotModMenu
 
-// @f4 0x142a8a3d0
+// @f4 0x142a8a3d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_RobotModMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9067,7 +9067,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RobotModMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RobotModMenu, 0);
 }
 
-// @f4 0x142a8a3e0
+// @f4 0x142a8a3e0  game/interface/menus/RobotModMenu.cpp:111
 namespace ns_init_KeywordAndIndexIntoDefaultObj {
 void atexit_atonexit(void (*)());
 void atexit_KeywordAndIndexIntoDefaultObj();
@@ -9078,7 +9078,7 @@ void init_KeywordAndIndexIntoDefaultObj()
 }
 }   // namespace ns_init_KeywordAndIndexIntoDefaultObj
 
-// @f4 0x142a8a3f0
+// @f4 0x142a8a3f0  game/interface/menus/RobotModMenu.cpp:1304
 namespace ns_init_RobotRenamed_AV {
 extern unsigned char RobotRenamed_AV[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -9092,7 +9092,7 @@ void init_RobotRenamed_AV()
 }
 }   // namespace ns_init_RobotRenamed_AV
 
-// @f4 0x142a8a430
+// @f4 0x142a8a430  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_RobotModMenu {
 extern float fHk2BSScaleSC_RobotModMenu;
 extern float fBS2HkScaleSC_RobotModMenu;
@@ -9104,7 +9104,7 @@ void init_bhkConvert_fBS2HkScaleSC_RobotModMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RobotModMenu
 
-// @f4 0x142a8a450
+// @f4 0x142a8a450  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RobotModMenu {
 extern float DEG_15_RobotModMenu;
 extern float fMaxAngleToConsiderForwardC_RobotModMenu;
@@ -9115,7 +9115,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_RobotModMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RobotModMenu
 
-// @f4 0x142a8a470
+// @f4 0x142a8a470  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RobotModMenu {
 extern float DEG_15_RobotModMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_RobotModMenu;
@@ -9126,7 +9126,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RobotModMenu
 
-// @f4 0x142a8a490
+// @f4 0x142a8a490  bspathfinding/MovementDefines.h:205
 extern float DEG_1_RobotModMenu;
 extern float fSmallAngleS_RobotModMenu;
 
@@ -9135,7 +9135,7 @@ void init_Movement_Constants_fSmallAngleS_RobotModMenu()
     fSmallAngleS_RobotModMenu = DEG_1_RobotModMenu;
 }
 
-// @f4 0x142a8a4b0
+// @f4 0x142a8a4b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu {
 extern float DEG_1_RobotModMenu;
 extern float fSmallAngleSpeedS_RobotModMenu;
@@ -9146,7 +9146,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu
 
-// @f4 0x142a8a4d0
+// @f4 0x142a8a4d0  game/interface/menus/RobotModMenu.cpp:57
 namespace ns_init_g_RobotModMenuFactory {
 // Registers the "RobotModMenu" menu and its creation function with the UI, creating the UI singleton first if needed.
 // src: reasoned name unknown; kept as the placeholder (string "RobotModMenu").
@@ -9171,7 +9171,7 @@ void init_g_RobotModMenuFactory()
 }
 }   // namespace ns_init_g_RobotModMenuFactory
 
-// @f4 0x142a8a510
+// @f4 0x142a8a510  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_RobotModMenu {
 extern float fBS2HkScaleSC_RobotModMenu;
 extern float vBS2HkScaleSC_RobotModMenu;
@@ -9187,7 +9187,7 @@ void init_bhkConvert_vBS2HkScaleSC_RobotModMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_RobotModMenu
 
-// @f4 0x142a8a540
+// @f4 0x142a8a540  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_RobotModMenu {
 extern float fHk2BSScaleSC_RobotModMenu;
 extern float vHk2BSScaleSC_RobotModMenu;

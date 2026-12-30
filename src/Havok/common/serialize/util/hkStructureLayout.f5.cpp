@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417fa4b0
+// @f4 0x1417fa4b0  Havok/common/serialize/util/hkStructureLayout.cpp:314
 struct hkStructureLayout {
     struct LayoutRules {
         hkUint8 m_bytesInPointer;

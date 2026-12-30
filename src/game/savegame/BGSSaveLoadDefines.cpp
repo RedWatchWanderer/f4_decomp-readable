@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x140cd9da0
+// @f4 0x140cd9da0  game/savegame/BGSSaveLoadDefines.cpp:25
 struct Log;
 extern Log* pSaveLoadGame;
 
@@ -27,7 +27,7 @@ void SaveGameWarning(const char* format, ...)
         BGSSaveLoadGame_SaveGameWarningFunction(pSaveLoadGame, format, args);
 }
 
-// @f4 0x140cd9e00
+// @f4 0x140cd9e00  game/savegame/BGSSaveLoadDefines.cpp:41
 namespace ns_SaveGameDataToFileFunction {
 void BGSSaveLoadFile_Write();
 
@@ -38,7 +38,7 @@ void SaveGameDataToFileFunction(void)
 }
 }   // namespace ns_SaveGameDataToFileFunction
 
-// @f4 0x140cd9e10
+// @f4 0x140cd9e10  game/savegame/BGSSaveLoadDefines.cpp:69
 namespace ns_LoadGameDataFromFileFunction {
 void BGSSaveLoadFile_Read();
 
@@ -49,7 +49,7 @@ void LoadGameDataFromFileFunction(void)
 }
 }   // namespace ns_LoadGameDataFromFileFunction
 
-// @f4 0x140cd9e20
+// @f4 0x140cd9e20  game/savegame/BGSSaveLoadDefines.cpp:87
 // Returns 0 when the value fits in 8 bits, 1 when it fits in 16 bits, and 2 otherwise.  src: reasoned name
 int GetUnsignedWidthClass(unsigned int value)
 {
@@ -59,7 +59,7 @@ int GetUnsignedWidthClass(unsigned int value)
     return value > 0xFFFF ? 2 : 1;
 }
 
-// @f4 0x140cd9e40
+// @f4 0x140cd9e40  game/savegame/BGSSaveLoadDefines.cpp:97
 extern const uint32_t iSizeTypeSize[]; // a global table
 
 // Reasoned: entry i of the global table.
@@ -68,7 +68,7 @@ uint32_t GetSizeTypeSize(int32_t index)
     return iSizeTypeSize[index];
 }
 
-// @f4 0x140cd9e60
+// @f4 0x140cd9e60  game/savegame/BGSSaveLoadDefines.cpp:102
 namespace ns_SaveGameSizeToFile {
 struct ByteWriter;
 void BGSSaveLoadFile_Write(ByteWriter* writer, const void* data, uint32_t size);
@@ -93,7 +93,7 @@ void SaveGameSizeToFile(ByteWriter* apFile, uint32_t aiSize, uint32_t sizeCode) 
 }
 }   // namespace ns_SaveGameSizeToFile
 
-// @f4 0x140cd9ed0
+// @f4 0x140cd9ed0  game/savegame/BGSSaveLoadDefines.cpp:133
 // Reasoned: writes a value of 1, 2 or 4 bytes (size code 0, 1, 2).
 void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
 {
@@ -111,7 +111,7 @@ void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
     }
 }
 
-// @f4 0x140cd9ef0
+// @f4 0x140cd9ef0  game/savegame/BGSSaveLoadDefines.cpp:164
 extern "C" void BGSSaveLoadFile_Read(void* self, void* out, uint32_t size);
 
 extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t type)
@@ -137,7 +137,7 @@ extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t typ
     }
 }
 
-// @f4 0x140cd9f80
+// @f4 0x140cd9f80  game/savegame/BGSSaveLoadDefines.cpp:200
 uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destination, uint32_t size)
 {
     switch (size)
@@ -155,7 +155,7 @@ uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destinat
     return 0;
 }
 
-// @f4 0x140cd9fc0
+// @f4 0x140cd9fc0  game/savegame/BGSSaveLoadDefines.cpp:236
 // Returns how many bytes a value takes in an encoding with a 2-bit length prefix: 1 below 2^6, 2 below 2^14,
 // 4 below 2^30, and 0 when the value does not fit.  src: reasoned name
 int GetPackedUIntSize(unsigned int value)
@@ -171,7 +171,7 @@ int GetPackedUIntSize(unsigned int value)
     return size;
 }
 
-// @f4 0x140cd9ff0
+// @f4 0x140cd9ff0  game/savegame/BGSSaveLoadDefines.cpp:253
 extern void* str_Variable_sized_value_08X_is_too_large_to;
 
 void SaveGameWarning_char(void* errorContext);
@@ -199,7 +199,7 @@ void SaveVariableSizedValueToBuffer(void* out, uint32_t value)
     SaveGameWarning_char(&str_Variable_sized_value_08X_is_too_large_to);
 }
 
-// @f4 0x140cda040
+// @f4 0x140cda040  game/savegame/BGSSaveLoadDefines.cpp:292
 // src: PC_PDB_2019 0x140cda040
 unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariVariableValue)
 {
@@ -236,7 +236,7 @@ unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariV
     return bytesRead;
 }
 
-// @f4 0x140cda090
+// @f4 0x140cda090  game/savegame/BGSSaveLoadDefines.cpp:353
 namespace ns_SaveGameStringToFile {
 class BGSSaveLoadFile;
 extern void BGSSaveLoadFile_Write(void* obj, const void* data, uint32_t len);
@@ -251,7 +251,7 @@ void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* str) {
 }
 }   // namespace ns_SaveGameStringToFile
 
-// @f4 0x140cda100
+// @f4 0x140cda100  game/savegame/BGSSaveLoadDefines.cpp:367
 // src: symbol map (??4BSFixedString@@QEAAAEAV0@PEBD@Z)
 class BSFixedString
 {
@@ -297,7 +297,7 @@ bool LoadGameStringFromFile(Reader* reader, BSFixedString* out)
     return ok;
 }
 
-// @f4 0x140cda1d0
+// @f4 0x140cda1d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -310,7 +310,7 @@ bool BGSSaveLoadDefines_lambda_25cde21e_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_BGSSaveLoadDefines_lambda_25cde21e_operator_call
 
-// @f4 0x140cda2a0
+// @f4 0x140cda2a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -323,7 +323,7 @@ bool BGSSaveLoadDefines_lambda_4888e1e8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSSaveLoadDefines_lambda_4888e1e8_operator_call
 
-// @f4 0x140cda2c0
+// @f4 0x140cda2c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -333,7 +333,7 @@ bool BGSSaveLoadDefines_lambda_4888e1e8_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x142a9c320
+// @f4 0x142a9c320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines();
 void atexit_atonexit(void (*cleanup)());
@@ -345,7 +345,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadDefines
 
-// @f4 0x142a9c330
+// @f4 0x142a9c330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines();
 void atexit_atonexit(void (*cleanup)());
@@ -357,7 +357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSave
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadDefines
 
-// @f4 0x142a9c340
+// @f4 0x142a9c340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadDefines();
 void atexit_atonexit(void (*cleanup)());

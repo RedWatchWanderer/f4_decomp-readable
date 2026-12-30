@@ -64,7 +64,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hknpConstraint.h"
 
-// @f4 0x1418f6f30
+// @f4 0x1418f6f30  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:531
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_init {
 // src: PC_PDB_2019 0x1418f6f30 (hknpConstraintAtomSolverSetup.cpp:531-628)
@@ -1245,7 +1245,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::init(const hknpWorld* worl
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418f83f0
+// @f4 0x1418f83f0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolverSetup.cpp:510
 namespace ns_hknpConstraintAtomSolverSetup_buildJacobianMt {
 class hkMemoryAllocator
 {

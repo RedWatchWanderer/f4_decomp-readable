@@ -9,7 +9,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c6e0a0
+// @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
 // NiPSysDragFieldModifier::CreateClone (vtable slot 26): makes a new
 // modifier on the game heap (memory context 0x3E), copies the base members,
@@ -69,7 +69,7 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 }
 }   // namespace ns_NiPSysDragFieldModifier_CreateClone
 
-// @f4 0x141c6e1b0
+// @f4 0x141c6e1b0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:223
 namespace ns_NiPSysDragFieldModifier_CopyMembers {
 struct NiPSysDragFieldModifier;
 struct Arg1;
@@ -108,7 +108,7 @@ void NiPSysDragFieldModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysDragFieldModifier_CopyMembers
 
-// @f4 0x141c6e1f0
+// @f4 0x141c6e1f0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:261
 namespace ns_NiPSysDragFieldModifier_LoadBinary {
 // NiPSysDragFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, the use-direction flag and the direction.
@@ -160,7 +160,7 @@ void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream&
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
-// @f4 0x141c6e260
+// @f4 0x141c6e260  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:274
 // src: PC_PDB_2019 0x141c6e260
 
 // src: PC_PDB_2019 0x141c80410
@@ -182,7 +182,7 @@ void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
     NiPSysFieldModifier::LinkObject(kStream);
 }
 
-// @f4 0x141c6e270
+// @f4 0x141c6e270  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:279
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysDragFieldModifier_RegisterStreamables(void)
@@ -191,7 +191,7 @@ void NiPSysDragFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6e280
+// @f4 0x141c6e280  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:284
 namespace ns_NiPSysDragFieldModifier_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiPSysFieldModifier_SaveBinary();
@@ -224,7 +224,7 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_NiPSysDragFieldModifier_SaveBinary
 
-// @f4 0x141c6e360
+// @f4 0x141c6e360  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:258
 namespace ns_NiPSysDragFieldModifier_CreateObject {
 struct SavedState
 {
@@ -276,7 +276,7 @@ Object* NiPSysDragFieldModifier_CreateObject()
 }
 }   // namespace ns_NiPSysDragFieldModifier_CreateObject
 
-// @f4 0x141c6e430
+// @f4 0x141c6e430  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:30
 uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
 
 extern unsigned char NiPSysDragFieldModifier_vftable[];
@@ -295,7 +295,7 @@ uint64_t NiPSysDragFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint6
     return self;
 }
 
-// @f4 0x141c6e960
+// @f4 0x141c6e960  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:231
 namespace ns_NiPSysDragFieldModifier_ProcessClone {
 // NiPSysDragFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -368,7 +368,7 @@ void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloni
 }
 }   // namespace ns_NiPSysDragFieldModifier_ProcessClone
 
-// @f4 0x141c6ea70
+// @f4 0x141c6ea70  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:35
 namespace ns_NiPSysDragFieldModifier_ctor {
 extern const void* const NiPSysDragFieldModifier_vftable[];
 extern float NiPoint3_ZERO;
@@ -411,7 +411,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::NiPSysDragFieldModifier_ctor()
 }
 }   // namespace ns_NiPSysDragFieldModifier_ctor
 
-// @f4 0x141c6ead0
+// @f4 0x141c6ead0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:141
 namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist {
 // The unit scalar used by the clamp.  src: reasoned name
 extern "C" const float real_3f800000;
@@ -496,7 +496,7 @@ void Effect_FadeParticles(Effect* self, float fTime, ParticleArray* pkData)
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
-// @f4 0x141c6eec0
+// @f4 0x141c6eec0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:258
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysDragFieldModifier_CreateObject();
 
@@ -527,7 +527,7 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c6ef40
+// @f4 0x141c6ef40  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.h:28
 namespace ns_NiPSysDragFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysDragFieldModifier_ms_RTTI;
 
@@ -543,7 +543,7 @@ const NiRTTI* NiPSysDragFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysDragFieldModifier_GetRTTI
 
-// @f4 0x142af31b0
+// @f4 0x142af31b0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysDragFieldModifier_ms_RTTI;

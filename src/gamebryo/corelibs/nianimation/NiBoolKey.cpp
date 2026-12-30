@@ -5,7 +5,7 @@
 #include <math.h>
 #include "types/NiBoolKey.h"
 
-// @f4 0x141c4cf30
+// @f4 0x141c4cf30  gamebryo/corelibs/nianimation/NiBoolKey.cpp:23
 
 struct Record;
 typedef int (*RecordComparator)(const Record* left, const Record* right);
@@ -61,7 +61,7 @@ int NiBoolKey::RegisterLoader()
 }
 
 
-// @f4 0x141c4d000
+// @f4 0x141c4d000  gamebryo/corelibs/nianimation/NiBoolKey.cpp:31
 
 typedef void (*Handler)();
 
@@ -94,7 +94,7 @@ void NiBoolKey::RegisterSupportedFunctions(int first, int second)
 }
 
 
-// @f4 0x141c4d090
+// @f4 0x141c4d090  gamebryo/corelibs/nianimation/NiBoolKey.cpp:149
 namespace ns_NiBoolKey_CreateFromStream {
 // Returns a null pointer; nothing to look up yet.
 void *NiBoolKey_CreateFromStream()
@@ -103,7 +103,7 @@ void *NiBoolKey_CreateFromStream()
 }
 }   // namespace ns_NiBoolKey_CreateFromStream
 
-// @f4 0x141c4d0a0
+// @f4 0x141c4d0a0  gamebryo/corelibs/nianimation/NiBoolKey.cpp:166
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -137,14 +137,14 @@ void NiBoolKey_LoadBinary(uint64_t self, uint64_t stream)
     return;
 }
 
-// @f4 0x141c4d120
+// @f4 0x141c4d120  gamebryo/corelibs/nianimation/NiBoolKey.cpp:157
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBoolKey_SaveToStream()
 {
 }
 
-// @f4 0x141c4d130
+// @f4 0x141c4d130  gamebryo/corelibs/nianimation/NiBoolKey.cpp:176
 class Stream
 {
 public:
@@ -183,7 +183,7 @@ void Saver::NiBoolKey_SaveBinary(Data* data)
     s->position += s->Write(&flag, 1);
 }
 
-// @f4 0x141c4d180
+// @f4 0x141c4d180  gamebryo/corelibs/nianimation/NiBoolKey.cpp:133
 namespace ns_NiBoolKey_Equal {
 // A value carrying a float key and a trailing one-byte flag.
 struct FloatKeyedValue {
@@ -201,7 +201,7 @@ bool NiBoolKey_Equal(const FloatKeyedValue* key0, const FloatKeyedValue* key1) {
 }
 }   // namespace ns_NiBoolKey_Equal
 
-// @f4 0x141c4d3b0
+// @f4 0x141c4d3b0  gamebryo/corelibs/nianimation/NiBoolKey.cpp:106
 namespace ns_NiBoolKey_GenInterpDefault {
 // NiBoolKey_GenInterpDefault: bool animation key lookup at time a_time. Uses the first key before the first
 // key time and the last key after the last key time; otherwise interpolates through the general
@@ -236,7 +236,7 @@ bool NiBoolKey_GenInterpDefault(float fTime, NiBoolKey* pkKeys, uint32_t eType, 
 }
 }   // namespace ns_NiBoolKey_GenInterpDefault
 
-// @f4 0x141c4d420
+// @f4 0x141c4d420  gamebryo/corelibs/nianimation/NiBoolKey.cpp:23
 namespace ns_NiBoolKeyautoloader_ctor {
 struct NiBoolKeyautoloader;
 extern int NiBoolKeyautoloaderresult;
@@ -249,14 +249,14 @@ void* NiBoolKeyautoloader_ctor(NiBoolKeyautoloader* apArg1)
 }
 }   // namespace ns_NiBoolKeyautoloader_ctor
 
-// @f4 0x141c4d440
+// @f4 0x141c4d440  gamebryo/corelibs/nianimation/NiBoolKey.inl:72
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiBoolKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
-// @f4 0x141c4d450
+// @f4 0x141c4d450  gamebryo/corelibs/nianimation/NiBoolKey.inl:79
 namespace ns_NiBoolKey_Copy {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -265,14 +265,14 @@ void NiBoolKey_Copy()
 }
 }   // namespace ns_NiBoolKey_Copy
 
-// @f4 0x141c4d460
+// @f4 0x141c4d460  gamebryo/corelibs/nianimation/NiBoolKey.inl:85
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiBoolKey_CreateArray()
 {
     return 0;
 }
 
-// @f4 0x141c4d470
+// @f4 0x141c4d470  gamebryo/corelibs/nianimation/NiBoolKey.inl:92
 namespace ns_NiBoolKey_DeleteArray {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -281,14 +281,14 @@ void NiBoolKey_DeleteArray()
 }
 }   // namespace ns_NiBoolKey_DeleteArray
 
-// @f4 0x141c4d480
+// @f4 0x141c4d480  gamebryo/corelibs/nianimation/NiBoolKey.inl:66
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBoolKey_FillDerivedVals()
 {
 }
 
-// @f4 0x141c4d4a0
+// @f4 0x141c4d4a0  gamebryo/corelibs/nianimation/NiBoolKey.inl:42
 namespace ns_NiBoolKey_Interpolate {
 extern unsigned char NiBoolKey_ms_bDefault;
 
@@ -298,7 +298,7 @@ void NiBoolKey_Interpolate(void*, void*, void*, unsigned char* pResult)
 }
 }   // namespace ns_NiBoolKey_Interpolate
 
-// @f4 0x141c4d4b0
+// @f4 0x141c4d4b0  gamebryo/corelibs/nianimation/NiBoolKey.inl:50
 extern unsigned char NiBoolKey_ms_bDefault;
 
 void NiBoolKey_InterpolateD1(void*, void*, void*, unsigned char* result)
@@ -306,7 +306,7 @@ void NiBoolKey_InterpolateD1(void*, void*, void*, unsigned char* result)
     *result = NiBoolKey_ms_bDefault;
 }
 
-// @f4 0x141c4d4c0
+// @f4 0x141c4d4c0  gamebryo/corelibs/nianimation/NiBoolKey.inl:58
 namespace ns_NiBoolKey_InterpolateD2 {
 extern unsigned char NiBoolKey_ms_bDefault;
 
@@ -316,7 +316,7 @@ void NiBoolKey_InterpolateD2(void*, void*, void*, unsigned char* pResult)
 }
 }   // namespace ns_NiBoolKey_InterpolateD2
 
-// @f4 0x142af1fd0
+// @f4 0x142af1fd0  gamebryo/corelibs/nianimation/NiBoolKey.cpp:23
 extern uint32_t NiBoolKeyautoloaderresult;
 uint32_t NiBoolKey_RegisterLoader();
 

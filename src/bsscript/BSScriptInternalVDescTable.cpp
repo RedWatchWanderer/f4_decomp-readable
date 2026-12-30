@@ -10,7 +10,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142793f90
+// @f4 0x142793f90  bsscript/BSScriptInternalVDescTable.cpp:38
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThis)
 {
 	apThis[0] = 0;
@@ -18,7 +18,7 @@ void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThi
 	return apThis;
 }
 
-// @f4 0x1427940a0
+// @f4 0x1427940a0  bsscript/BSScriptInternalVDescTable.cpp:54
 namespace ns_BSScript_Internal_VDescTable_dtor {
 void BSScript_Internal_VDescTable_RemoveTable();
 
@@ -29,7 +29,7 @@ void BSScript_Internal_VDescTable_dtor(void)
 }
 }   // namespace ns_BSScript_Internal_VDescTable_dtor
 
-// @f4 0x1427940b0
+// @f4 0x1427940b0  bsscript/BSScriptInternalVDescTable.cpp:69
 namespace ns_BSScript_Internal_VDescTable_Adopt {
 uint64_t BSScript_Internal_VDescTable_RemoveTable();
 
@@ -48,7 +48,7 @@ uint32_t BSScript_Internal_VDescTable_Adopt(uint64_t self, uint64_t arDescTable)
 }
 }   // namespace ns_BSScript_Internal_VDescTable_Adopt
 
-// @f4 0x142794100
+// @f4 0x142794100  bsscript/BSScriptInternalVDescTable.cpp:59
 namespace ns_BSScript_Internal_VDescTable_RemoveTable {
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -111,7 +111,7 @@ void VDescTable::RemoveTable()
 }}
 }   // namespace ns_BSScript_Internal_VDescTable_RemoveTable
 
-// @f4 0x142794390
+// @f4 0x142794390  bsscript/BSScriptInternalVDescTable.cpp:147
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -131,7 +131,7 @@ void BSScript_Internal_StackIndexMap_dtor(void** holder)
     }
 }
 
-// @f4 0x1427943f0
+// @f4 0x1427943f0  bsscript/BSScriptInternalVDescTable.cpp:163
 namespace ns_BSScript_Internal_StackIndexMap_GetIndex {
 namespace BSStringPool
 {
@@ -359,7 +359,7 @@ void* BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor(void* apArg1, un
 }
 }   // namespace ns_BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor
 
-// @f4 0x1427946e0
+// @f4 0x1427946e0  bsscript/BSScriptInternalVDescTable.cpp:98
 void* BSFixedString_QString(void* name);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, void* text, uint32_t mode, uint32_t seed);
 
@@ -371,7 +371,7 @@ uint32_t BSScript_Internal_HashToSlot(void* name, uint32_t mask)
     return hash & mask;
 }
 
-// @f4 0x142b492e0
+// @f4 0x142b492e0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable {
 class BSFixedString;
 
@@ -387,7 +387,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable
 
-// @f4 0x142b49310
+// @f4 0x142b49310  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalVDescTable[];
 void BSFixedString_ctor_char(void*, void*);
@@ -400,7 +400,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable);
 }
 
-// @f4 0x142b49340
+// @f4 0x142b49340  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable {
 class BSFixedString;
 
@@ -416,7 +416,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable
 
-// @f4 0x142b49370
+// @f4 0x142b49370  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable {
 class BSFixedString;
 
@@ -432,7 +432,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable
 
-// @f4 0x142b493a0
+// @f4 0x142b493a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable[];

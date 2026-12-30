@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141e06e70
+// @f4 0x141e06e70  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:73
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpPhysicsSceneData_ctor(void* apThis);
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpPhysicsSceneData(void* apThis)
 		hknpPhysicsSceneData_ctor(apThis);
 }
 
-// @f4 0x141e06e90
+// @f4 0x141e06e90  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:79
 namespace ns_cleanupLoadedObjecthknpPhysicsSceneData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpPhysicsSceneData(hknpPhysicsSceneData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpPhysicsSceneData
 
-// @f4 0x141e06ea0
+// @f4 0x141e06ea0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:83
 namespace ns_getVtablehknpPhysicsSceneData {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
@@ -58,7 +58,7 @@ void* getVtablehknpPhysicsSceneData()
 }
 }   // namespace ns_getVtablehknpPhysicsSceneData
 
-// @f4 0x141e06ec0
+// @f4 0x141e06ec0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:140
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -73,7 +73,7 @@ void finishLoadedObjecthknpRefWorldCinfo(uint64_t p)
     }
 }
 
-// @f4 0x141e06ef0
+// @f4 0x141e06ef0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:146
 namespace ns_cleanupLoadedObjecthknpRefWorldCinfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -90,7 +90,7 @@ void cleanupLoadedObjecthknpRefWorldCinfo(hknpRefWorldCinfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefWorldCinfo
 
-// @f4 0x141e06f00
+// @f4 0x141e06f00  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:150
 namespace ns_getVtablehknpRefWorldCinfo {
 
 struct Target
@@ -136,7 +136,7 @@ void* hknpRefWorldCinfo_dtor(hknpRefWorldCinfo* apArg1)
 }
 }   // namespace ns_hknpRefWorldCinfo_dtor
 
-// @f4 0x141e06fb0
+// @f4 0x141e06fb0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -199,7 +199,7 @@ hknpRefWorldCinfo* hknpRefWorldCinfo_scalar_deleting_dtor(hknpRefWorldCinfo* sel
 }
 }   // namespace ns_hknpRefWorldCinfo_scalar_deleting_dtor
 
-// @f4 0x142b117f0
+// @f4 0x142b117f0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:63
 extern unsigned char hknpPhysicsSceneData_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpPhysicsSceneDataClass[];
@@ -211,7 +211,7 @@ void init_hknpPhysicsSceneDataClass()
     hkClass_ctor(hknpPhysicsSceneDataClass, "hknpPhysicsSceneData", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hknpPhysicsSceneData_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b11860
+// @f4 0x142b11860  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:105
 extern uint64_t hknpPhysicsSceneDataTypeInfo_m_size;
 extern const char* hknpPhysicsSceneDataTypeInfo;
 extern void* hknpPhysicsSceneDataTypeInfo_m_vtable;
@@ -235,7 +235,7 @@ void init_hknpPhysicsSceneDataTypeInfo()
     hknpPhysicsSceneDataTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142b118c0
+// @f4 0x142b118c0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:130
 extern unsigned char hknpRefWorldCinfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpRefWorldCinfoClass[];
@@ -247,7 +247,7 @@ void init_hknpRefWorldCinfoClass()
     hkClass_ctor(hknpRefWorldCinfoClass, "hknpRefWorldCinfo", hkReferencedObjectClass_2, 272, 0, 0, 0, 0, hknpRefWorldCinfoClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11930
+// @f4 0x142b11930  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:172
 namespace ns_init_hknpRefWorldCinfoTypeInfo {
 struct HavokTypeInfo
 {

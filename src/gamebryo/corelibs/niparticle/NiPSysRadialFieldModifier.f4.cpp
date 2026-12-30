@@ -4,7 +4,7 @@
 #include <new>
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c770c0
+// @f4 0x141c770c0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:211
 namespace ns_NiPSysRadialFieldModifier_CreateClone {
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -60,7 +60,7 @@ NiObject* NiPSysRadialFieldModifier::CreateClone(NiCloningProcess& kCloning)
 
 }   // namespace ns_NiPSysRadialFieldModifier_CreateClone
 
-// @f4 0x141c77280
+// @f4 0x141c77280  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:247
 namespace ns_NiPSysRadialFieldModifier_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

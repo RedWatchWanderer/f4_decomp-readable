@@ -15,7 +15,7 @@
 #include "types/hknpContactSolverEvent.h"
 #include "types/hkSecondaryCommandDispatcher.h"
 
-// @f4 0x141772910
+// @f4 0x141772910  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:176
 namespace ns_hknpMotionWeldTOICommand_printCommand {
 class hknpWorld;
 
@@ -77,7 +77,7 @@ void hknpMotionWeldTOICommand::printCommand(hknpWorld* world, hkOstream& out) co
 }
 }   // namespace ns_hknpMotionWeldTOICommand_printCommand
 
-// @f4 0x141772a20
+// @f4 0x141772a20  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:189
 namespace ns_hknpAddContactConstraintRangeCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -94,7 +94,7 @@ void hknpAddContactConstraintRangeCommand_printCommand(int64_t self,uint64_t wor
 }
 }   // namespace ns_hknpAddContactConstraintRangeCommand_printCommand
 
-// @f4 0x141773040
+// @f4 0x141773040  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:195
 namespace ns_hknpInternalCommandProcessor_print {
 
 
@@ -331,7 +331,7 @@ void hknpInternalCommandProcessor::print(const hkCommand& command, hkOstream& st
 }
 }   // namespace ns_hknpInternalCommandProcessor_print
 
-// @f4 0x1417732b0
+// @f4 0x1417732b0  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:165
 namespace ns_hknpAtomSolverForceClippedCommand_printCommand {
 class hknpWorld;
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
@@ -352,7 +352,7 @@ void hknpAtomSolverForceClippedCommand::printCommand(hknpWorld* world, void* out
 }
 }   // namespace ns_hknpAtomSolverForceClippedCommand_printCommand
 
-// @f4 0x1417732e0
+// @f4 0x1417732e0  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:159
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -376,7 +376,7 @@ void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint6
   return;
 }
 
-// @f4 0x141773370
+// @f4 0x141773370  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:170
 class hknpWorld;
 extern char str_hknpValidateTriggerEventCommand_id_0[];
 extern char str_id_1[];

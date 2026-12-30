@@ -37,7 +37,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
 
-// @f4 0x142520750
+// @f4 0x142520750  bspathfinding/BSPathBuilder.cpp:223
 namespace ns_BSPathBuilder_BuildPath {
 struct FindTriangleForLocationFilter;
 
@@ -297,7 +297,7 @@ bool BSPathBuilder::BuildPath() {
 }
 }   // namespace ns_BSPathBuilder_BuildPath
 
-// @f4 0x142521d00
+// @f4 0x142521d00  bspathfinding/BSPathBuilder.cpp:542
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSPathBuilder_BuildNavMeshInfoPath {
@@ -678,7 +678,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(const BSNavmeshInfo* apStartMesh, const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142522350
+// @f4 0x142522350  bspathfinding/BSPathBuilder.cpp:664
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathBuilder_FindLoadedNodeIndices {
@@ -965,7 +965,7 @@ bool BSPathBuilder::FindLoadedNodeIndices(unsigned int aiFirstHighLevelNode, int
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142523780
+// @f4 0x142523780  bspathfinding/BSPathBuilder.cpp:1805
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1396,7 +1396,7 @@ BSPathBuilder::ADD_NODES_FROM_NAVMESH_RESULT BSPathBuilder::AddNodesFromNavMesh(
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142524c70
+// @f4 0x142524c70  bspathfinding/BSPathBuilder.cpp:1187
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathBuilder_BuildPathToValidNavMeshTriangle {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1688,7 +1688,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
 }   // namespace ns_BSPathBuilder_BuildPathToValidNavMeshTriangle
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142524f60
+// @f4 0x142524f60  bspathfinding/BSPathBuilder.cpp:1260
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathBuilder_BuildStraightPathUsingRayCasts {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1819,7 +1819,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
 }   // namespace ns_BSPathBuilder_BuildStraightPathUsingRayCasts
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142525640
+// @f4 0x142525640  bspathfinding/BSPathBuilder.cpp:1304
 namespace ns_BSPathBuilder_CheckClosestEdgeToGoal {
 class NiPoint3 {
 public:
@@ -1986,7 +1986,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(
 }
 }   // namespace ns_BSPathBuilder_CheckClosestEdgeToGoal
 
-// @f4 0x142527000
+// @f4 0x142527000  bspathfinding/BSPathBuilder.cpp:2161
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathBuilder_CheckStraightPath {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2044,7 +2044,7 @@ bool BSPathBuilder::CheckStraightPath(BSPathingLocation& aStartLocation, BSPathi
 }   // namespace ns_BSPathBuilder_CheckStraightPath
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142527b60
+// @f4 0x142527b60  bspathfinding/BSPathBuilder.cpp:1663
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UseAllLoadedNavmeshes {
 #define BSTARRAY_SPECIAL_MEMBERS

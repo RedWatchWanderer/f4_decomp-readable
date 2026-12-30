@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aabd00
+// @f4 0x141aabd00  Havok/common/visualize/shape/hkDisplayCylinder.cpp:17
 namespace ns_hkDisplayCylinder_ctor {
 struct hkDisplayCylinder;
 struct hkVector4f;
@@ -74,7 +74,7 @@ hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVec
 }
 }   // namespace ns_hkDisplayCylinder_ctor
 
-// @f4 0x141aabd90
+// @f4 0x141aabd90  Havok/common/visualize/shape/hkDisplayCylinder.cpp:33
 namespace ns_hkDisplayCylinder_buildGeometry {
 struct Object;
 struct hkMemoryAllocator;
@@ -153,7 +153,7 @@ void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
 }
 }   // namespace ns_hkDisplayCylinder_buildGeometry
 
-// @f4 0x141aabe30
+// @f4 0x141aabe30  Havok/common/visualize/shape/hkDisplayCylinder.cpp:39
 // Empty stub: returns immediately without touching any state.
 void hkDisplayCylinder_getWireframeGeometry() {
 }
@@ -167,7 +167,7 @@ void hkDisplayCylinder_dtor(void)
     return;
 }
 
-// @f4 0x141aabe50
+// @f4 0x141aabe50  Havok/common/visualize/shape/hkDisplayCylinder.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

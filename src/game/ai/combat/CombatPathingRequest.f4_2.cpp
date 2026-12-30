@@ -17,7 +17,7 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSNavmeshTriLocation.h"
 
-// @f4 0x1411ef6b0
+// @f4 0x1411ef6b0  game/ai/combat/CombatPathingRequest.cpp:792
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS

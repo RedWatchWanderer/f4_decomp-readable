@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/imagefiles/DDS_ImageReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142420c90
+// @f4 0x142420c90  Scaleform/render/imagefiles/DDS_ImageReader.cpp:436
 namespace ns_Scaleform_Render_DDS_FileReader_MatchFormat {
 namespace Scaleform {
 
@@ -38,7 +38,7 @@ bool FileReader::MatchFormat(File* file, unsigned char* headerArg, unsigned __in
 }
 }   // namespace ns_Scaleform_Render_DDS_FileReader_MatchFormat
 
-// @f4 0x142420e80
+// @f4 0x142420e80  Scaleform/render/imagefiles/DDS_ImageReader.cpp:399
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ReadHeader {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/DDS_ImageReader.cpp, DDSFileImageSource::ReadHeader
 

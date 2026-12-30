@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14188f920
+// @f4 0x14188f920  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:163
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -86,7 +86,7 @@ void dualGJK_init(const hkVector4f& x, const hkVector4f* __restrict planes, int 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14188fb10
+// @f4 0x14188fb10  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:103
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -239,7 +239,7 @@ bool dualGJK_iteration(const hkVector4f& x0, const hkVector4f* __restrict planes
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1418902e0
+// @f4 0x1418902e0  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.cpp:64
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -64,7 +64,7 @@
 #include "types/BSShaderData.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141289f80
+// @f4 0x141289f80  game/interface/Inventory3DManager.cpp:221
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -249,7 +249,7 @@ Inventory3DManager::Inventory3DManager()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14128bf60
+// @f4 0x14128bf60  game/interface/Inventory3DManager.cpp:1040
 namespace ns_Inventory3DManager_RotateModel {
 extern const __m128 DirectX_g_XMMask3,DirectX_g_XMMaskW;
 
@@ -496,7 +496,7 @@ static_assert(sizeof(ModelArray)==24 && offsetof(ModelArray,size)==16,"model arr
 static_assert(sizeof(Inventory3DManager)==320 && offsetof(Inventory3DManager,LoadedModelsA)==48,"manager prefix");
 }   // namespace ns_Inventory3DManager_RotateModel
 
-// @f4 0x14128d350
+// @f4 0x14128d350  game/interface/Inventory3DManager.cpp:820
 namespace ns_Inventory3DManager_UnloadModel {
 
 class TESForm
@@ -921,7 +921,7 @@ void Inventory3DManager::UnloadModel(LoadedInventoryModel& aLoadedModel)
 }
 }   // namespace ns_Inventory3DManager_UnloadModel
 
-// @f4 0x14128d460
+// @f4 0x14128d460  game/interface/Inventory3DManager.cpp:593
 namespace ns_Inventory3DManager_SetupItemForDisplay {
 class NiNode;
 class NiUpdateData;
@@ -1090,7 +1090,7 @@ void Inventory3DManager::SetupItemForDisplay(TESForm *apItemBase) {
 }
 }   // namespace ns_Inventory3DManager_SetupItemForDisplay
 
-// @f4 0x14128db30
+// @f4 0x14128db30  game/interface/Inventory3DManager.cpp:1498
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_DoRequestHandles {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1640,7 +1640,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_DoRequestHandles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14128e190
+// @f4 0x14128e190  game/interface/Inventory3DManager.cpp:1699
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_DoRequestHandles {
@@ -2104,7 +2104,7 @@ namespace nsInventory3DManager
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14128e4d0
+// @f4 0x14128e4d0  game/interface/Inventory3DManager.cpp:1656
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_DoRequestHandles {
@@ -2553,7 +2553,7 @@ namespace nsInventory3DManager
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14128e7d0
+// @f4 0x14128e7d0  game/interface/Inventory3DManager.cpp:1670
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_DoOnCollectionFinished {
@@ -3031,7 +3031,7 @@ namespace nsInventory3DManager
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14128e9b0
+// @f4 0x14128e9b0  game/interface/Inventory3DManager.cpp:133
 namespace ns_nsInventory3DManager_CalcWorldBound {
 class NiNode;
 struct NiBound {
@@ -3237,7 +3237,7 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
 }
 }   // namespace ns_nsInventory3DManager_CalcWorldBound
 
-// @f4 0x141291210
+// @f4 0x141291210  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_08ce4627 {
@@ -3342,7 +3342,7 @@ void BSTScatterTableBase<MaterialTraits>::ForEachImpl<CollectMaterial>(const Col
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412931d0
+// @f4 0x1412931d0  game/interface/Inventory3DManager.h:311
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_ctor {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
@@ -3518,7 +3518,7 @@ NewInventoryMenuItemMaterialSwapTextureLoadTask::NewInventoryMenuItemMaterialSwa
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141293780
+// @f4 0x141293780  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_1 {
 class BSShaderData;
 
@@ -3588,7 +3588,7 @@ template <>
 BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::HandleEntry::~HandleEntry() {}
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_1
 
-// @f4 0x1412937e0
+// @f4 0x1412937e0  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_1 {
 class NiTexture;
 
@@ -3658,7 +3658,7 @@ template <>
 BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::HandleEntry::~HandleEntry() {}
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_1
 
-// @f4 0x1412943a0
+// @f4 0x1412943a0  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_1 {
 
 namespace BSMaterialDB { struct DBTraits {}; }
@@ -3799,7 +3799,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_1
 
-// @f4 0x1412944a0
+// @f4 0x1412944a0  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_1_Add {
 class NiTexture;
 
@@ -3941,7 +3941,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_1_Add
 
-// @f4 0x1412946e0
+// @f4 0x1412946e0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSTextureDB_24 {
 // src: PDB 1.10.155
 
@@ -4019,7 +4019,7 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DB
 }
 }   // namespace ns_BSTArray_Add_BSTextureDB_24
 
-// @f4 0x1412947a0
+// @f4 0x1412947a0  game/interface/Inventory3DManager.h:315
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_AddTexture {
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -4110,7 +4110,7 @@ void NewInventoryMenuItemMaterialSwapTextureLoadTask::AddTexture(const char* apT
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_AddTexture
 
-// @f4 0x141294ab0
+// @f4 0x141294ab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSMaterialDB_1 {
 class BSShaderData;
 
@@ -4216,7 +4216,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSMaterialDB_1
 
-// @f4 0x141294b80
+// @f4 0x141294b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTextureDB_1 {
 class NiTexture;
 
@@ -4322,7 +4322,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSTextureDB_1
 
-// @f4 0x141294da0
+// @f4 0x141294da0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSMaterialDB_1 {
 namespace BSMaterialDB { struct DBTraits; }
 
@@ -4404,7 +4404,7 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructIte
 }
 }   // namespace ns_BSTArray_DestructItems_BSMaterialDB_1
 
-// @f4 0x141294e40
+// @f4 0x141294e40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTextureDB_1 {
 namespace BSTextureDB { struct DBTraits; }
 
@@ -4489,7 +4489,7 @@ void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructItem
 }
 }   // namespace ns_BSTArray_DestructItems_BSTextureDB_1
 
-// @f4 0x141294ee0
+// @f4 0x141294ee0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems {
 class TESFileArray;
 class TESForm {
@@ -4554,43 +4554,43 @@ void BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>::DestructItems(unsign
 }
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x142ac9f40
+// @f4 0x142ac9f40  game/interface/Inventory3DManager.cpp:61
 namespace ns_init_bShowInventory3D {
 // src: PC_PDB_2019 0x142ac9f40: bShowInventory3D. One definition, two functions: its dynamic initializer 0x142ac9f40 and its atexit
 // destructor 0x142bf2650.
 SettingT<INISettingCollection> bShowInventory3D("bShowInventory3D:Interface", true);
 }   // namespace ns_init_bShowInventory3D
 
-// @f4 0x142ac9fc0
+// @f4 0x142ac9fc0  game/interface/Inventory3DManager.cpp:892
 // src: PC_PDB_2019 0x142ac9fc0: fInventory3DBoundRadiusMult. One definition, two functions: its dynamic initializer 0x142ac9fc0 and its atexit
 // destructor 0x142bf2690.
 SettingT<INISettingCollection> fInventory3DBoundRadiusMult("fInventory3DBoundRadiusMult:Interface", 0.01f);
 
-// @f4 0x142aca030
+// @f4 0x142aca030  game/interface/Inventory3DManager.cpp:94
 namespace ns_init_fInventory3DBoundRadiusScale {
 // src: PC_PDB_2019 0x142aca030: fInventory3DBoundRadiusScale. One definition, two functions: its dynamic initializer 0x142aca030 and its atexit
 // destructor 0x142bf26d0.
 SettingT<INISettingCollection> fInventory3DBoundRadiusScale("fInventory3DBoundRadiusScale:Interface", 12.5f);
 }   // namespace ns_init_fInventory3DBoundRadiusScale
 
-// @f4 0x142aca0a0
+// @f4 0x142aca0a0  game/interface/Inventory3DManager.cpp:66
 // src: PC_PDB_2019 0x142aca0a0: fInventory3DItemPosX. One definition, two functions: its dynamic initializer 0x142aca0a0 and its atexit
 // destructor 0x142bf2710.
 SettingT<INISettingCollection> fInventory3DItemPosX("fInventory3DItemPosX:Interface", 0.0f);
 
-// @f4 0x142aca650
+// @f4 0x142aca650  game/interface/Inventory3DManager.cpp:83
 namespace ns_init_fInventory3DItemScreenPosY {
 // src: PC_PDB_2019 0x142aca650: fInventory3DItemScreenPosY. One definition, two functions: its dynamic initializer 0x142aca650 and its atexit
 // destructor 0x142bf2a50.
 SettingT<INISettingCollection> fInventory3DItemScreenPosY("fInventory3DItemScreenPosY:Interface", 0.5f);
 }   // namespace ns_init_fInventory3DItemScreenPosY
 
-// @f4 0x142aca6c0
+// @f4 0x142aca6c0  game/interface/Inventory3DManager.cpp:89
 // src: PC_PDB_2019 0x142aca6c0: fInventory3DItemZoomScale. One definition, two functions: its dynamic initializer 0x142aca6c0 and its atexit
 // destructor 0x142bf2a90.
 SettingT<INISettingCollection> fInventory3DItemZoomScale("fInventory3DItemZoomScale:Interface", 2.25f);
 
-// @f4 0x142aca730
+// @f4 0x142aca730  game/interface/Inventory3DManager.cpp:85
 namespace ns_init_fInventory3DItemZoomSpeed {
 // src: PC_PDB_2019 0x142aca730: fInventory3DItemZoomSpeed. One definition, two functions: its dynamic initializer 0x142aca730 and its atexit
 // destructor 0x142bf2ad0.

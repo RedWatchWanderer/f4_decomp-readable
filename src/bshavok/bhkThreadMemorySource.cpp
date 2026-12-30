@@ -14,7 +14,7 @@
 #include "types/HeapStats.h"
 #include "types/HeapBlock.h"
 
-// @f4 0x141e21cd0
+// @f4 0x141e21cd0  bshavok/bhkThreadMemorySource.cpp:338
 namespace ns_bhkThreadMemorySource_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* other);
 extern "C" void* MemoryManager_QExternalHavokAllocator(void* self);
@@ -58,7 +58,7 @@ extern "C" void bhkThreadMemorySource_dtor(bhkThreadMemorySource* self)
 }
 }   // namespace ns_bhkThreadMemorySource_dtor
 
-// @f4 0x141e21d90
+// @f4 0x141e21d90  bshavok/bhkThreadMemorySource.cpp:1504
 namespace ns_bhkThreadMemorySource_blockAlloc {
 class bhkThreadMemorySource;
 
@@ -72,7 +72,7 @@ void bhkThreadMemorySource_blockAlloc(bhkThreadMemorySource* object, uint32_t ai
 }
 }   // namespace ns_bhkThreadMemorySource_blockAlloc
 
-// @f4 0x141e21db0
+// @f4 0x141e21db0  bshavok/bhkThreadMemorySource.cpp:1511
 namespace ns_bhkThreadMemorySource_blockFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -100,7 +100,7 @@ extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, voi
 }
 }   // namespace ns_bhkThreadMemorySource_blockFree
 
-// @f4 0x141e21f70
+// @f4 0x141e21f70  bshavok/bhkThreadMemorySource.cpp:1552
 namespace ns_bhkThreadMemorySource_bufFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -128,7 +128,7 @@ extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void*
 }
 }   // namespace ns_bhkThreadMemorySource_bufFree
 
-// @f4 0x141e21fd0
+// @f4 0x141e21fd0  bshavok/bhkThreadMemorySource.cpp:1561
 namespace ns_bhkThreadMemorySource_bufRealloc {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t size);
@@ -165,7 +165,7 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, v
 }
 }   // namespace ns_bhkThreadMemorySource_bufRealloc
 
-// @f4 0x141e22450
+// @f4 0x141e22450  bshavok/bhkThreadMemorySource.cpp:1672
 class bhkThreadMemorySource;
 
 // src: RTTI (slot 8 of bhkThreadMemorySource's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -173,7 +173,7 @@ void bhkThreadMemorySource_getMemoryStatistics(bhkThreadMemorySource* object)
 {
 }
 
-// @f4 0x141e22460
+// @f4 0x141e22460  bshavok/bhkThreadMemorySource.cpp:1679
 namespace ns_bhkThreadMemorySource_getAllocatedSize {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -211,7 +211,7 @@ uint32_t bhkThreadMemorySource::getAllocatedSize(void* apPtr, int ainBytes)
 }
 }   // namespace ns_bhkThreadMemorySource_getAllocatedSize
 
-// @f4 0x141e224c0
+// @f4 0x141e224c0  bshavok/bhkThreadMemorySource.cpp:1735
 namespace ns_bhkThreadMemorySource_AttemptMergeAndDecommit {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -273,7 +273,7 @@ void bhkThreadMemorySource::bhkThreadMemorySource_AttemptMergeAndDecommit()
 }
 }   // namespace ns_bhkThreadMemorySource_AttemptMergeAndDecommit
 
-// @f4 0x141e22580
+// @f4 0x141e22580  bshavok/bhkThreadMemorySource.cpp:1881
 extern void* pname_bhkThreadMemorySource_3;
 
 void* bhkThreadMemorySource_GetName()
@@ -281,7 +281,7 @@ void* bhkThreadMemorySource_GetName()
     return pname_bhkThreadMemorySource_3;
 }
 
-// @f4 0x141e22590
+// @f4 0x141e22590  bshavok/bhkThreadMemorySource.cpp:1886
 class bhkThreadMemorySource;
 
 unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
@@ -289,14 +289,14 @@ unsigned int bhkThreadMemorySource_GetPageSize(const bhkThreadMemorySource*)
     return 0x40000u;
 }
 
-// @f4 0x141e225a0
+// @f4 0x141e225a0  bshavok/bhkThreadMemorySource.cpp:1762
 uint64_t bhkThreadMemorySource_Size(void *, const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint64_t *>(bytes - 0x20) &
          0x1fffffffffffffffULL;
 }
 
-// @f4 0x141e225c0
+// @f4 0x141e225c0  bshavok/bhkThreadMemorySource.cpp:1871
 namespace ns_bhkThreadMemorySource_GetMemoryStats {
 extern uint64_t pname_bhkThreadMemorySource_2;
 
@@ -342,7 +342,7 @@ void bhkThreadMemorySource_GetMemoryStats(bhkThreadMemorySource* src, MemoryStat
 }
 }   // namespace ns_bhkThreadMemorySource_GetMemoryStats
 
-// @f4 0x141e22640
+// @f4 0x141e22640  bshavok/bhkThreadMemorySource.cpp:1767
 namespace ns_bhkThreadMemorySource_Allocate {
 struct BSCriticalSection { uint8_t pad[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection* lpCriticalSection);
@@ -399,7 +399,7 @@ void* bhkThreadMemorySource::Allocate(uint64_t aiSize, uint32_t)
 }
 }   // namespace ns_bhkThreadMemorySource_Allocate
 
-// @f4 0x141e22700
+// @f4 0x141e22700  bshavok/bhkThreadMemorySource.cpp:1777
 namespace ns_bhkThreadMemorySource_Deallocate {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section) throw();
@@ -446,7 +446,7 @@ void IMemoryHeap::bhkThreadMemorySource_Deallocate(void* apMem)
 }
 }   // namespace ns_bhkThreadMemorySource_Deallocate
 
-// @f4 0x141e22760
+// @f4 0x141e22760  bshavok/bhkThreadMemorySource.cpp:1782
 namespace ns_bhkThreadMemorySource_PointerInHeap {
 class bhkThreadMemorySource
 {
@@ -475,7 +475,7 @@ bool bhkThreadMemorySource::Owns(void* apPointer)
 }
 }   // namespace ns_bhkThreadMemorySource_PointerInHeap
 
-// @f4 0x141e22780
+// @f4 0x141e22780  bshavok/bhkThreadMemorySource.cpp:1786
 extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 {
     uint64_t value = unk_rdx_minus_0x20[-4];
@@ -484,7 +484,7 @@ extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk
     return value & mask;
 }
 
-// @f4 0x141e227a0
+// @f4 0x141e227a0  bshavok/bhkThreadMemorySource.cpp:1791
 namespace ns_bhkThreadMemorySource_GetHeapStats {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
@@ -603,7 +603,7 @@ void bhkThreadMemorySource::GetHeapStats(HeapStats* apStats, bool abFullBlockInf
 }
 }   // namespace ns_bhkThreadMemorySource_GetHeapStats
 
-// @f4 0x141e22990
+// @f4 0x141e22990  bshavok/bhkThreadMemorySource.cpp:1863
 namespace ns_bhkThreadMemorySource_ShouldTrySmallBlockPools {
 class bhkThreadMemorySource;
 
@@ -615,7 +615,7 @@ bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* objec
 }
 }   // namespace ns_bhkThreadMemorySource_ShouldTrySmallBlockPools
 
-// @f4 0x141e229b0
+// @f4 0x141e229b0  bshavok/bhkThreadMemorySource.cpp:122
 uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -625,7 +625,7 @@ uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
     return value1;
 }
 
-// @f4 0x141e229d0
+// @f4 0x141e229d0  bshavok/bhkThreadMemorySource.cpp:132
 struct FreeList {
     char unused0[0x10];
     void* head;
@@ -641,7 +641,7 @@ void bhkThreadMemorySource_BlockPage_PushBlock(FreeList* list, void** block)
     list->head = block;
 }
 
-// @f4 0x141e229f0
+// @f4 0x141e229f0  bshavok/bhkThreadMemorySource.cpp:171
 struct Node {
     Node* next;
     Node* prev;
@@ -688,7 +688,7 @@ extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
     self->unk18 += 0xFFFFE000U;
 }
 
-// @f4 0x141e22a40
+// @f4 0x141e22a40  bshavok/bhkThreadMemorySource.cpp:230
 struct bhkThreadMemorySource_Row_AddPage_Item {
     bhkThreadMemorySource_Row_AddPage_Item* next;
 };
@@ -740,7 +740,7 @@ void bhkThreadMemorySource_Row_AddPage(bhkThreadMemorySource_Row_AddPage_Pool* p
     pool->head = block;
 }
 
-// @f4 0x141e22bf0
+// @f4 0x141e22bf0  bshavok/bhkThreadMemorySource.cpp:387
 namespace ns_bhkThreadMemorySource_ConstructTables {
 struct HeapBlock;
 struct HeapBlockFreeHead;
@@ -870,7 +870,7 @@ void bhkThreadMemorySource::ConstructTables()
 }
 }   // namespace ns_bhkThreadMemorySource_ConstructTables
 
-// @f4 0x141e22e20
+// @f4 0x141e22e20  bshavok/bhkThreadMemorySource.cpp:916
 namespace ns_bhkThreadMemorySource_RequestHeapBlock {
 struct HeapBlock;          // src: PDB 1.10.155
 struct HeapBlockFreeHead;  // src: PDB 1.10.155
@@ -982,7 +982,7 @@ Done:
 }
 }   // namespace ns_bhkThreadMemorySource_RequestHeapBlock
 
-// @f4 0x141e22f10
+// @f4 0x141e22f10  bshavok/bhkThreadMemorySource.cpp:761
 namespace ns_bhkThreadMemorySource_TryUseBlockForAllocation {
 extern "C" __declspec(dllimport) void *__stdcall VirtualAlloc(void *lpAddress, unsigned __int64 dwSize,
                                                              unsigned long flAllocationType, unsigned long flProtect);
@@ -1082,7 +1082,7 @@ bool bhkThreadMemorySource::TryUseBlockForAllocation(HeapBlock *apBlock, unsigne
 }
 }   // namespace ns_bhkThreadMemorySource_TryUseBlockForAllocation
 
-// @f4 0x141e23290
+// @f4 0x141e23290  bshavok/bhkThreadMemorySource.cpp:990
 namespace ns_bhkThreadMemorySource_BaseNonRowBlockAllocate {
 // The header of a block of memory; the payload starts 0x20 bytes in.
 struct Block {
@@ -1149,7 +1149,7 @@ void* bhkThreadMemorySource::bhkThreadMemorySource_BaseNonRowBlockAllocate(size_
 }
 }   // namespace ns_bhkThreadMemorySource_BaseNonRowBlockAllocate
 
-// @f4 0x141e23330
+// @f4 0x141e23330  bshavok/bhkThreadMemorySource.cpp:1014
 namespace ns_bhkThreadMemorySource_BaseRowBlockAllocate {
 class bhkThreadMemorySource
 {
@@ -1298,7 +1298,7 @@ void* bhkThreadMemorySource::BaseRowBlockAllocate(Row& arRow, int& arOutBytes, b
 }
 }   // namespace ns_bhkThreadMemorySource_BaseRowBlockAllocate
 
-// @f4 0x141e23540
+// @f4 0x141e23540  bshavok/bhkThreadMemorySource.cpp:1087
 namespace ns_bhkThreadMemorySource_BaseBlockAllocate {
 struct Row
 {
@@ -1375,7 +1375,7 @@ void*bhkThreadMemorySource::BaseBlockAllocate(uint64_t ainBytes, int& arOutBytes
 }
 }   // namespace ns_bhkThreadMemorySource_BaseBlockAllocate
 
-// @f4 0x141e236b0
+// @f4 0x141e236b0  bshavok/bhkThreadMemorySource.cpp:1159
 namespace ns_bhkThreadMemorySource_BaseAllocate {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
@@ -1413,7 +1413,7 @@ HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* 
 }
 }   // namespace ns_bhkThreadMemorySource_BaseAllocate
 
-// @f4 0x141e23720
+// @f4 0x141e23720  bshavok/bhkThreadMemorySource.cpp:1407
 namespace ns_bhkThreadMemorySource_BaseNonRowBlockFree {
 extern "C" void bhkThreadMemorySource_AddFreeBlock(void* self, void* block, int64_t size);
 extern "C" void* bhkThreadMemorySource_MergeBlocksAdjacentTo(void* self, void* block);
@@ -1455,7 +1455,7 @@ extern "C" void bhkThreadMemorySource_BaseNonRowBlockFree(bhkThreadMemorySource*
 }
 }   // namespace ns_bhkThreadMemorySource_BaseNonRowBlockFree
 
-// @f4 0x141e237e0
+// @f4 0x141e237e0  bshavok/bhkThreadMemorySource.cpp:1434
 namespace ns_bhkThreadMemorySource_BaseRowBlockFree {
 class bhkThreadMemorySource;
 class bhkThreadMemorySource {
@@ -1547,7 +1547,7 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
 }
 }   // namespace ns_bhkThreadMemorySource_BaseRowBlockFree
 
-// @f4 0x141e23920
+// @f4 0x141e23920  bshavok/bhkThreadMemorySource.cpp:1469
 namespace ns_bhkThreadMemorySource_BaseBlockFree {
 struct bhkThreadMemorySource {
     uint8_t unk00[0x38];
@@ -1574,7 +1574,7 @@ void* free_block(bhkThreadMemorySource* mgr, uint64_t apPtr, uint64_t ainBytes) 
 }
 }   // namespace ns_bhkThreadMemorySource_BaseBlockFree
 
-// @f4 0x141e23b00
+// @f4 0x141e23b00  bshavok/bhkThreadMemorySource.cpp:532
 namespace ns_bhkThreadMemorySource_RemoveFreeBlock {
 struct HeapBlock
 {
@@ -1621,7 +1621,7 @@ void bhkThreadMemorySource::bhkThreadMemorySource_RemoveFreeBlock(HeapBlock* apB
 }
 }   // namespace ns_bhkThreadMemorySource_RemoveFreeBlock
 
-// @f4 0x141e23b80
+// @f4 0x141e23b80  bshavok/bhkThreadMemorySource.cpp:680
 namespace ns_bhkThreadMemorySource_MergeBlocksAdjacentTo {
 static const uint64_t kBlockSizeMask = 0x1FFFFFFFFFFFFFFFull;
 static const uint64_t kBlockSizeFlag = 0x2000000000000000ull;
@@ -1744,7 +1744,7 @@ HeapBlock*bhkThreadMemorySource::MergeBlocksAdjacentTo(HeapBlock* apBlock)
 }
 }   // namespace ns_bhkThreadMemorySource_MergeBlocksAdjacentTo
 
-// @f4 0x141e23e30
+// @f4 0x141e23e30  bshavok/bhkThreadMemorySource.cpp:636
 namespace ns_bhkThreadMemorySource_MergeBlocksAdjacentToUpwards {
 class HeapBlock  // src: PC_PDB_2019 0x141e23e30
 {
@@ -1849,7 +1849,7 @@ void bhkThreadMemorySource::MergeBlocksAdjacentToUpwards(HeapBlock* apBlock)
 }
 }   // namespace ns_bhkThreadMemorySource_MergeBlocksAdjacentToUpwards
 
-// @f4 0x141e23fc0
+// @f4 0x141e23fc0  bshavok/bhkThreadMemorySource.cpp:551
 namespace ns_bhkThreadMemorySource_CleanEndBlocks {
 // src: PC_PDB_2019 0x141e23fc0 — bhkThreadMemorySource::CleanEndBlocks
 typedef int BOOL;
@@ -1946,7 +1946,7 @@ void bhkThreadMemorySource::CleanEndBlocks()
 }
 }   // namespace ns_bhkThreadMemorySource_CleanEndBlocks
 
-// @f4 0x141e240e0
+// @f4 0x141e240e0  bshavok/bhkThreadMemorySource.cpp:593
 extern "C" {
 __declspec(dllimport) int VirtualFree(void* lpAddress, size_t dwSize, unsigned long dwFreeType);
 }
@@ -1964,7 +1964,7 @@ void DecommitRegionTail(int /* managerState */, uint64_t* state) {
     }
 }
 
-// @f4 0x141e24150
+// @f4 0x141e24150  bshavok/bhkThreadMemorySource.cpp:615
 namespace ns_bhkThreadMemorySource_TryCommitPages {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, size_t size, uint32_t type, uint32_t protect);
 
@@ -2004,7 +2004,7 @@ bool bhkThreadMemorySource::TryCommitPages(HeapBlock* apBlock)
 }
 }   // namespace ns_bhkThreadMemorySource_TryCommitPages
 
-// @f4 0x141e24230
+// @f4 0x141e24230  bshavok/bhkThreadMemorySource.cpp:1174
 namespace ns_bhkThreadMemorySource_AllocBlockPage {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, size_t size, unsigned long allocationType,
                                                           unsigned long protect);
@@ -2147,7 +2147,7 @@ BlockPage* bhkThreadMemorySource::bhkThreadMemorySource_AllocBlockPage(void** ar
 }
 }   // namespace ns_bhkThreadMemorySource_AllocBlockPage
 
-// @f4 0x141e24550
+// @f4 0x141e24550  bshavok/bhkThreadMemorySource.cpp:1320
 namespace ns_bhkThreadMemorySource_FreeBlockPage {
 struct PageFreeBlock {
     void* unk00;
@@ -2218,7 +2218,7 @@ void BlockPageAllocator_FreeBlock(BlockPageAllocator* allocator, PageFreeBlock* 
 }
 }   // namespace ns_bhkThreadMemorySource_FreeBlockPage
 
-// @f4 0x141e246f0
+// @f4 0x141e246f0  bshavok/bhkThreadMemorySource.cpp:1695
 namespace ns_bhkThreadMemorySource_ClearFullPages {
 struct BlockPage;
 
@@ -2292,7 +2292,7 @@ void bhkThreadMemorySource::ClearFullPages(Row* apRow)
 }
 }   // namespace ns_bhkThreadMemorySource_ClearFullPages
 
-// @f4 0x141e247e0
+// @f4 0x141e247e0  bshavok/bhkThreadMemorySource.cpp:79
 namespace ns_bhkThreadMemorySourceRunPMP {
 struct Local20;
 
@@ -2319,7 +2319,7 @@ void bhkThreadMemorySourceRunPMP(unsigned __int64 apHeap, unsigned int auiMemory
 }
 }   // namespace ns_bhkThreadMemorySourceRunPMP
 
-// @f4 0x141e24850
+// @f4 0x141e24850  bshavok/bhkThreadMemorySource.cpp:98
 // True for 1024, 2048, 4096 and 8192.  src: reasoned name
 // What the sizes are used for is not known yet.
 bool IsSize1KTo8K(int size)
@@ -2335,7 +2335,7 @@ bool IsSize1KTo8K(int size)
     }
 }
 
-// @f4 0x141e24880
+// @f4 0x141e24880  bscore/MemoryManager.h:405
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -2360,7 +2360,7 @@ void* bhkThreadMemorySource_scalar_deleting_dtor(void* apThis)
 }
 }   // namespace ns_bhkThreadMemorySource_scalar_deleting_dtor
 
-// @f4 0x142b14dd0
+// @f4 0x142b14dd0  bshavok/bhkThreadMemorySource.cpp:56
 class BSFixedString;
 
 extern BSFixedString AllocNameC_bhkThreadMemorySource;

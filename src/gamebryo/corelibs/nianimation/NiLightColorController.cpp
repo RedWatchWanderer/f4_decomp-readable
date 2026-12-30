@@ -12,7 +12,7 @@
 #include "types/NiLightColorController.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c3c200
+// @f4 0x141c3c200  gamebryo/corelibs/nianimation/NiLightColorController.cpp:136
 namespace ns_NiLightColorController_CopyMembers {
 struct NiLightColorController;
 struct Arg1;
@@ -40,7 +40,7 @@ void NiLightColorController::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 
-// @f4 0x141c3c230
+// @f4 0x141c3c230  gamebryo/corelibs/nianimation/NiLightColorController.cpp:148
 namespace ns_NiLightColorController_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -78,7 +78,7 @@ void NiLightColorController::NiLightColorController_LoadBinary(NiStream& kStream
 }
 }   // namespace ns_NiLightColorController_LoadBinary
 
-// @f4 0x141c3c280
+// @f4 0x141c3c280  gamebryo/corelibs/nianimation/NiLightColorController.cpp:155
 void NiPoint3InterpController_LinkObject();
 
 void NiLightColorController_LinkObject(void)
@@ -87,7 +87,7 @@ void NiLightColorController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c3c290
+// @f4 0x141c3c290  gamebryo/corelibs/nianimation/NiLightColorController.cpp:160
 unsigned char NiPoint3InterpController_RegisterStreamables();
 
 bool NiLightColorController_RegisterStreamables()
@@ -96,7 +96,7 @@ bool NiLightColorController_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c3c2b0
+// @f4 0x141c3c2b0  gamebryo/corelibs/nianimation/NiLightColorController.cpp:168
 namespace ns_NiLightColorController_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -135,7 +135,7 @@ void NiLightColorController::NiLightColorController_SaveBinary(NiStream& kStream
 }
 }   // namespace ns_NiLightColorController_SaveBinary
 
-// @f4 0x141c3c300
+// @f4 0x141c3c300  gamebryo/corelibs/nianimation/NiLightColorController.cpp:175
 namespace ns_NiLightColorController_IsEqual {
 class NiLightColorController;
 bool NiPoint3InterpController_IsEqual(NiLightColorController* self, NiLightColorController* other);
@@ -192,7 +192,7 @@ bool NiLightColorController::IsEqual(NiLightColorController* pkObject)
 }
 }   // namespace ns_NiLightColorController_IsEqual
 
-// @f4 0x141c3c340
+// @f4 0x141c3c340  gamebryo/corelibs/nianimation/NiLightColorController.cpp:145
 namespace ns_NiLightColorController_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -282,7 +282,7 @@ NiObject* NiLightColorController::CreateObject()
 }
 }   // namespace ns_NiLightColorController_CreateObject
 
-// @f4 0x141c3c400
+// @f4 0x141c3c400  gamebryo/corelibs/nianimation/NiLightColorController.cpp:26
 namespace ns_NiLightColorController_ctor {
 struct NiLightColorController
 {
@@ -302,7 +302,7 @@ NiLightColorController* NiLightColorController_ctor(NiLightColorController* apTh
 }
 }   // namespace ns_NiLightColorController_ctor
 
-// @f4 0x141c3c430
+// @f4 0x141c3c430  gamebryo/corelibs/nianimation/NiLightColorController.cpp:33
 namespace ns_NiLightColorController_dtor {
 class NiRefObject
 {
@@ -332,7 +332,7 @@ void NiLightColorController_dtor(NiLightColorController* apThis)
 }
 }   // namespace ns_NiLightColorController_dtor
 
-// @f4 0x141c3c610
+// @f4 0x141c3c610  gamebryo/corelibs/nianimation/NiLightColorController.cpp:120
 extern unsigned char str_Ambient[];
 extern unsigned char str_Diffuse[];
 
@@ -345,7 +345,7 @@ uint64_t NiLightColorController_GetCtlrID(uint64_t self)
     return reinterpret_cast<uintptr_t>(str_Diffuse);
 }
 
-// @f4 0x141c3c630
+// @f4 0x141c3c630  gamebryo/corelibs/nianimation/NiLightColorController.cpp:38
 namespace ns_NiLightColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
@@ -361,7 +361,7 @@ bool NiLightColorController::NiLightColorController_InterpTargetIsCorrectType(Ni
 }
 }   // namespace ns_NiLightColorController_InterpTargetIsCorrectType
 
-// @f4 0x141c3c680
+// @f4 0x141c3c680  gamebryo/corelibs/nianimation/NiLightColorController.cpp:99
 namespace ns_NiLightColorController_GetTargetPoint3Value {
 class NiLightColorData
 {
@@ -409,7 +409,7 @@ void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 }
 }   // namespace ns_NiLightColorController_GetTargetPoint3Value
 
-// @f4 0x141c3c6f0
+// @f4 0x141c3c6f0  gamebryo/corelibs/nianimation/NiLightColorController.cpp:145
 void NiLightColorController_CreateObject();
 
 void CreateNS_NiLightColorController_Create(void)
@@ -418,7 +418,7 @@ void CreateNS_NiLightColorController_Create(void)
     return;
 }
 
-// @f4 0x141c3c700
+// @f4 0x141c3c700  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController {
 struct NiBinaryStream
 {
@@ -437,7 +437,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(NiBinaryS
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController
 
-// @f4 0x141c3c720
+// @f4 0x141c3c720  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
 // src: RTTI (class key)
 
@@ -488,7 +488,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiLightColorController>>(NiBinaryStre
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x141c3c740
+// @f4 0x141c3c740  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -517,7 +517,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(v
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController
 
-// @f4 0x141c3c770
+// @f4 0x141c3c770  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -639,7 +639,7 @@ NiLightColorController* NiLightColorController_scalar_deleting_dtor(NiLightColor
 }
 }   // namespace ns_NiLightColorController_scalar_deleting_dtor
 
-// @f4 0x141c3c8b0
+// @f4 0x141c3c8b0  gamebryo/corelibs/nianimation/NiLightColorController.h:27
 namespace ns_NiLightColorController_GetRTTI {
 extern const NiRTTI NiLightColorController_ms_RTTI;
 
@@ -655,7 +655,7 @@ const NiRTTI* NiLightColorController::GetRTTI() const
 }
 }   // namespace ns_NiLightColorController_GetRTTI
 
-// @f4 0x141c3c8c0
+// @f4 0x141c3c8c0  gamebryo/corelibs/nianimation/NiLightColorController.inl:17
 // An object with 16-bit flags at +0x50.  src: reasoned name
 struct Flags {
     char unknown000[0x50];
@@ -673,7 +673,7 @@ void Flags::NiLightColorController_SetAmbient(bool on)
         bits &= ~0x1;
 }
 
-// @f4 0x141c3c8e0
+// @f4 0x141c3c8e0  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -683,7 +683,7 @@ void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     }
 }
 
-// @f4 0x141c3c900
+// @f4 0x141c3c900  gamebryo/corelibs/nianimation/NiLightColorController.h:31
 // An object carrying a word of option bits.  src: reasoned name
 struct FlaggedObject {
     unsigned char unknown00[0x50];
@@ -699,7 +699,7 @@ void FlaggedObject_SetBits(FlaggedObject* self, bool aSet, uint16_t aBits)
         self->flags &= ~aBits;
 }
 
-// @f4 0x142af1880
+// @f4 0x142af1880  gamebryo/corelibs/nianimation/NiLightColorController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLightColorController_ms_RTTI;

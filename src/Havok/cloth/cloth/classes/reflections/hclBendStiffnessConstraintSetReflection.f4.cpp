@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141df4d20
+// @f4 0x141df4d20  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:125
 // finishLoadedObjecthclBendStiffnessConstraintSet: finishes a loaded hclBendStiffnessConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

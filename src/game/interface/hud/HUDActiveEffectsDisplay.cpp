@@ -26,7 +26,7 @@
 #include "types/PlayerActiveEffectIconsEvent.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a06b60
+// @f4 0x140a06b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -46,7 +46,7 @@ bool HUDActiveEffectsDisplay_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call
 
-// @f4 0x140a06bb0
+// @f4 0x140a06bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsDisplay_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -66,7 +66,7 @@ bool HUDActiveEffectsDisplay_lambda_4b841932_operator_call(void* context, Manage
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_4b841932_operator_call
 
-// @f4 0x140a06fb0
+// @f4 0x140a06fb0  game/interface/hud/HUDActiveEffectsDisplay.cpp:114
 namespace ns_HUDActiveEffectsDisplay_UpdateDisplayObject {
 class BSScrapArrayAllocator {
 public:
@@ -217,13 +217,13 @@ void HUDActiveEffectsDisplay::UpdateDisplayObject()
 }
 }   // namespace ns_HUDActiveEffectsDisplay_UpdateDisplayObject
 
-// @f4 0x140a07190
+// @f4 0x140a07190  game/interface/hud/HUDActiveEffectsDisplay.cpp:71
 // Does nothing (an empty override or callback).
 void HUDActiveEffectsDisplay_SetColor()
 {
 }
 
-// @f4 0x140a071a0
+// @f4 0x140a071a0  game/interface/hud/HUDActiveEffectsDisplay.cpp:80
 namespace ns_HUDActiveEffectsDisplay_SetIconColor {
 enum EffectIconColor
 {
@@ -282,7 +282,7 @@ void HUDActiveEffectsDisplay::SetIconColor(BSGFxShaderFXTarget& arClip, EffectIc
 }
 }   // namespace ns_HUDActiveEffectsDisplay_SetIconColor
 
-// @f4 0x140a07260
+// @f4 0x140a07260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsDisplay_lambda_1c79e480_operator_call {
 class RegistryItem;
 
@@ -302,7 +302,7 @@ bool HUDActiveEffectsDisplay_lambda_1c79e480_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_1c79e480_operator_call
 
-// @f4 0x140a072e0
+// @f4 0x140a072e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsDisplay_lambda_72808d3d_operator_call {
 class RegistryItem;
 
@@ -322,7 +322,7 @@ bool HUDActiveEffectsDisplay_lambda_72808d3d_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_72808d3d_operator_call
 
-// @f4 0x140a07370
+// @f4 0x140a07370  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsDisplay_lambda_245eefe2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -342,7 +342,7 @@ bool HUDActiveEffectsDisplay_lambda_245eefe2_operator_call(void* context, Manage
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_245eefe2_operator_call
 
-// @f4 0x140a073c0
+// @f4 0x140a073c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsDisplay_lambda_245eefe2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -362,7 +362,7 @@ bool HUDActiveEffectsDisplay_lambda_245eefe2_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_245eefe2_helper_func_cdecl
 
-// @f4 0x140a07440
+// @f4 0x140a07440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsDisplay_lambda_da5c692c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -375,7 +375,7 @@ bool HUDActiveEffectsDisplay_lambda_da5c692c_operator_call(void*, void** aHandle
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_da5c692c_operator_call
 
-// @f4 0x140a07460
+// @f4 0x140a07460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsDisplay_lambda_da5c692c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -387,7 +387,7 @@ bool HUDActiveEffectsDisplay_lambda_da5c692c_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDActiveEffectsDisplay_lambda_da5c692c_helper_func_cdecl
 
-// @f4 0x140a07490
+// @f4 0x140a07490  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_BSGFxShaderFXTarget {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -408,7 +408,7 @@ uint32_t BSTArray_Add_unique_ptr_BSGFxShaderFXTarget(PointerArray* array, void* 
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_BSGFxShaderFXTarget
 
-// @f4 0x140a07660
+// @f4 0x140a07660  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerActiveEffectIconsEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -428,7 +428,7 @@ int32_t Find_PlayerActiveEffectIconsEvent_ArrayEqualFunctor(const PointerArray* 
 }
 }   // namespace ns_Find_PlayerActiveEffectIconsEvent_ArrayEqualFunctor
 
-// @f4 0x140a076b0
+// @f4 0x140a076b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -448,7 +448,7 @@ int32_t Find_BSTEventSink_PlayerActiveEffectIconsEvent(const PointerArray* arArr
 }
 }   // namespace ns_Find_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07700
+// @f4 0x140a07700  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -468,7 +468,7 @@ int32_t Find_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunctor
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunctor
 
-// @f4 0x140a07750
+// @f4 0x140a07750  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -488,7 +488,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(cons
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a077a0
+// @f4 0x140a077a0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -509,7 +509,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent(LazyArg
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a077d0
+// @f4 0x140a077d0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -530,7 +530,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(L
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07800
+// @f4 0x140a07800  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -551,7 +551,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent(LazyAr
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07830
+// @f4 0x140a07830  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -572,7 +572,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEve
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07860
+// @f4 0x140a07860  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerActiveEffectIconsEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -591,7 +591,7 @@ bool IsInArray_PlayerActiveEffectIconsEvent_ArrayEqualFunctor(const PointerArray
 }
 }   // namespace ns_IsInArray_PlayerActiveEffectIconsEvent_ArrayEqualFunctor
 
-// @f4 0x140a078c0
+// @f4 0x140a078c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -610,7 +610,7 @@ bool IsInArray_BSTEventSink_PlayerActiveEffectIconsEvent(const PointerArray* arA
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07920
+// @f4 0x140a07920  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -629,7 +629,7 @@ bool IsInArray_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunct
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ArrayEqualFunctor
 
-// @f4 0x140a07980
+// @f4 0x140a07980  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -648,7 +648,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(co
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a079e0
+// @f4 0x140a079e0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // 0x140a079e0: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
@@ -667,7 +667,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(voi
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07a30
+// @f4 0x140a07a30  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_PlayerActiveEffectIconsEvent {
 struct RegistryData
 {
@@ -708,7 +708,7 @@ void BSTGlobalEvent_RegisterSink_PlayerActiveEffectIconsEvent(RegistryListener* 
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07aa0
+// @f4 0x140a07aa0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_ActiveEffectIcon_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -734,7 +734,7 @@ Cls* Cls::BSScrapArray_ActiveEffectIcon_ctor()
 }
 }   // namespace ns_BSScrapArray_ActiveEffectIcon_ctor
 
-// @f4 0x140a07ad0
+// @f4 0x140a07ad0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_PlayerActiveEffectIconsEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -748,7 +748,7 @@ Obj* BSTArray_ctor_BSTEventSink_PlayerActiveEffectIconsEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07af0
+// @f4 0x140a07af0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -762,7 +762,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a07b10
+// @f4 0x140a07b10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -788,7 +788,7 @@ Cls* Cls::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_ctor
 
-// @f4 0x140a07b40
+// @f4 0x140a07b40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_unique_ptr_BSGFxShaderFXTarget {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -802,7 +802,7 @@ Obj* BSTArray_ctor_unique_ptr_BSGFxShaderFXTarget(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_unique_ptr_BSGFxShaderFXTarget
 
-// @f4 0x140a07b90
+// @f4 0x140a07b90  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -845,7 +845,7 @@ LockedLists140A07B90::LockedLists140A07B90() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_ctor
 
-// @f4 0x140a07c00
+// @f4 0x140a07c00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -888,7 +888,7 @@ LockedLists140A07C00::LockedLists140A07C00() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_ctor
 
-// @f4 0x140a07c70
+// @f4 0x140a07c70  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsDisplay {
 // src: reasoned name. An optional value with its flag at +0x20.
 struct OptionalCopiedF20 {
@@ -911,7 +911,7 @@ OptionalCopiedF20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsDisp
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsDisplay
 
-// @f4 0x140a07d90
+// @f4 0x140a07d90  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_ctor {
 // vtable of BSTValueEventSink<PlayerActiveEffectIconsEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_PlayerActiveEffectIconsEvent_vftable[];
@@ -1109,7 +1109,7 @@ void Scaleform_ArrayData_dtor_MemberValue(ScaleformArrayData* array)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MemberValue
 
-// @f4 0x140a080f0
+// @f4 0x140a080f0  Scaleform/src/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_MemberValue {
 // src: reasoned name (Scaleform::MemoryHeap, seen through the global heap pointer). Free is vtable slot 12; the
 // slots before it are not modelled.
@@ -1175,7 +1175,7 @@ void ActiveEffectIconArrayScrap::BSScrapArray_ActiveEffectIcon_dtor()
 }
 }   // namespace ns_BSScrapArray_ActiveEffectIcon_dtor
 
-// @f4 0x140a08160
+// @f4 0x140a08160  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_PlayerActiveEffectIconsEvent {
 struct BSTEventSinkPlayerActiveEffectIconsEvent;  // BSTEventSink<PlayerActiveEffectIconsEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1200,7 +1200,7 @@ void BSTEventSinkPlayerActiveEffectIconsEventPtrArray::BSTArray_dtor_BSTEventSin
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a081a0
+// @f4 0x140a081a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerActiveEffectIconsEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1225,7 +1225,7 @@ void BSTEventSinkBSTValueRequestEventPlayerActiveEffectIconsEventPtrArray::BSTAr
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a081e0
+// @f4 0x140a081e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1251,7 +1251,7 @@ void AllocatorArray::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_dtor
 
-// @f4 0x140a08210
+// @f4 0x140a08210  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_unique_ptr_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
 class BSGFxShaderFXTarget {
@@ -1901,7 +1901,7 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
 }
 }   // namespace ns_Scaleform_GFx_MemberValue_scalar_deleting_dtor
 
-// @f4 0x140a08b00
+// @f4 0x140a08b00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_PlayerActiveEffectIconsEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1924,7 +1924,7 @@ uint32_t BSTArray_Add_BSTEventSink_PlayerActiveEffectIconsEvent(PointerArray* ar
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08b60
+// @f4 0x140a08b60  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1947,7 +1947,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(PointerA
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08bc0
+// @f4 0x140a08bc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1963,7 +1963,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerActiveEffectIconsEvent(Poi
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08c00
+// @f4 0x140a08c00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1979,7 +1979,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerActiveEffectIconsE
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08c40
+// @f4 0x140a08c40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_unique_ptr_BSGFxShaderFXTarget {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1995,7 +1995,7 @@ uint32_t BSTArray_AddUninitialized_unique_ptr_BSGFxShaderFXTarget(PointerArray* 
 }
 }   // namespace ns_BSTArray_AddUninitialized_unique_ptr_BSGFxShaderFXTarget
 
-// @f4 0x140a08c80
+// @f4 0x140a08c80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_PlayerActiveEffectIconsEvent {
 struct BSTEventSinkPlayerActiveEffectIconsEvent;  // BSTEventSink<PlayerActiveEffectIconsEvent>
 
@@ -2016,7 +2016,7 @@ void BSTEventSinkPlayerActiveEffectIconsEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08cb0
+// @f4 0x140a08cb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerActiveEffectIconsEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>
 
@@ -2037,7 +2037,7 @@ void BSTEventSinkBSTValueRequestEventPlayerActiveEffectIconsEventPtrArray::Clear
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a08ce0
+// @f4 0x140a08ce0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2063,7 +2063,7 @@ void NiCamera::BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Clear(bool abFree
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Clear
 
-// @f4 0x140a08d10
+// @f4 0x140a08d10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_unique_ptr_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned by the array and deleted through its virtual destructor.
 class BSGFxShaderFXTarget {
@@ -2095,7 +2095,7 @@ void BSTArray_Clear_BSGFxShaderFXTarget(OwnedItemArray* array, bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_unique_ptr_BSGFxShaderFXTarget
 
-// @f4 0x140a08e60
+// @f4 0x140a08e60  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_PlayerActiveEffectIcons_Create {
 // An object that carries its prepared state in a flag at 0x20.
 struct PreparedObject
@@ -2116,7 +2116,7 @@ void BSTOptional_PlayerActiveEffectIcons_Create(PreparedObject* object)
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_Create
 
-// @f4 0x140a08eb0
+// @f4 0x140a08eb0  Scaleform/src/kernel/sf_allocator.h:438
 namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray {
 // addr: 0x140a08eb0
 // src: reasoned; PC_PDB_2019 0x140a08eb0 (Scaleform::ConstructorCPP<Scaleform::GFx::MemberValue>::DestructArray, params p, count)
@@ -2176,7 +2176,7 @@ void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(MemberValu
 }
 }   // namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray
 
-// @f4 0x140a08f70
+// @f4 0x140a08f70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget {
 struct BSGFxShaderFXTarget
 {
@@ -2201,7 +2201,7 @@ void BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_DestructItems_unique_ptr_BSGFxShaderFXTarget
 
-// @f4 0x140a09050
+// @f4 0x140a09050  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent {
 // BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActiveEffectIconsEvent {
@@ -2227,7 +2227,7 @@ void BSTGlobalEvent_EventSourcePlayerActiveEffectIconsEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a09080
+// @f4 0x140a09080  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActiveEffectIconsEvent {
@@ -2253,7 +2253,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActiveEffectIconsEventS
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a090b0
+// @f4 0x140a090b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActiveEffectIconsEvent {
 // BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerActiveEffectIconsEvent {
@@ -2279,7 +2279,7 @@ void BSTGlobalEvent_EventSourcePlayerActiveEffectIconsEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a090e0
+// @f4 0x140a090e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActiveEffectIconsEvent {
@@ -2305,7 +2305,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerActiveEffectIconsEventS
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a09110
+// @f4 0x140a09110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2319,7 +2319,7 @@ void BSTArray_MoveItems_BSTEventSink_PlayerActiveEffectIconsEvent(PointerArray* 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a09140
+// @f4 0x140a09140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2333,7 +2333,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(Pointe
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a09170
+// @f4 0x140a09170  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2475,7 +2475,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_N
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_Notify
 
-// @f4 0x140a09530
+// @f4 0x140a09530  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived();
 
 int BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent()
@@ -2484,7 +2484,7 @@ int BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140a09540
+// @f4 0x140a09540  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -2504,7 +2504,7 @@ int BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent(void* s
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ProcessEvent
 
-// @f4 0x140a09580
+// @f4 0x140a09580  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActiveEffectIconsEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2555,7 +2555,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a095c0
+// @f4 0x140a095c0  game/interface/hud/HUDComponentBase.h:44
 namespace ns_HUDComponentBase_ProcessHUDMessage {
 class HUDActiveEffectsDisplay;
 
@@ -2565,7 +2565,7 @@ bool HUDComponentBase_ProcessHUDMessage(const HUDActiveEffectsDisplay*)
 }
 }   // namespace ns_HUDComponentBase_ProcessHUDMessage
 
-// @f4 0x140a095d0
+// @f4 0x140a095d0  bscore/BSTOptional.h:378
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay(void* object)
@@ -2573,7 +2573,7 @@ void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay(void* 
     return object;
 }
 
-// @f4 0x140a095e0
+// @f4 0x140a095e0  bscore/BSTOptional.h:387
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay_2(void* object)
@@ -2581,7 +2581,7 @@ void* BSTOptional_PlayerActiveEffectIcons_QBuffer_HUDActiveEffectsDisplay_2(void
     return object;
 }
 
-// @f4 0x140a095f0
+// @f4 0x140a095f0  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource {
 struct StaticObject;
 
@@ -2594,7 +2594,7 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_BSTGlobalEvent_EventSource
 
-// @f4 0x140a09600
+// @f4 0x140a09600  bscore/bstsingleton.h:212
 struct StaticObject;
 
 extern StaticObject BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;  // a static object
@@ -2605,7 +2605,7 @@ StaticObject* BSTSingletonSDMOpStaticBuffer_QBuffer_BSTValueRequestEvent()
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
 }
 
-// @f4 0x140a09610
+// @f4 0x140a09610  bscore/BSTValueEvent.h:179
 // src: reasoned name. An object with a uint8_t field at +0x28.
 struct FieldHolder_u8_28 {
     char unk00[0x28];
@@ -2618,7 +2618,7 @@ uint8_t BSTValueEventSink_BSTEventValueData_QEventReceived(const FieldHolder_u8_
     return holder->field;
 }
 
-// @f4 0x140a09620
+// @f4 0x140a09620  bscore/BSTValueEvent.h:136
 // Returns the object itself: an accessor that hands back its own address.
 // src: reasoned name from what the bytes do
 void* BSTValueEvent_PlayerActiveEffectIcons_QEventValue(void* object)
@@ -2626,7 +2626,7 @@ void* BSTValueEvent_PlayerActiveEffectIcons_QEventValue(void* object)
     return object;
 }
 
-// @f4 0x140a09630
+// @f4 0x140a09630  bscore/BSTOptional.h:337
 namespace ns_BSTOptional_PlayerActiveEffectIcons_QHasValue {
 // src: reasoned name. An object with a uint8_t field at +0x20.
 struct FieldHolder_u8_20 {
@@ -2641,7 +2641,7 @@ uint8_t BSTOptional_PlayerActiveEffectIcons_QHasValue(const FieldHolder_u8_20* h
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_QHasValue
 
-// @f4 0x140a09640
+// @f4 0x140a09640  bscore/BSTValueEvent.h:174
 namespace ns_BSTValueEventSink_BSTEventValueData_QHasValue {
 // src: reasoned name. An object with a uint8_t field at +0x20.
 struct FieldHolder_u8_20 {
@@ -2656,7 +2656,7 @@ uint8_t BSTValueEventSink_BSTEventValueData_QHasValue(const FieldHolder_u8_20* h
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_QHasValue
 
-// @f4 0x140a09650
+// @f4 0x140a09650  bscore/bstsingleton.h:98
 namespace ns_BSTSingletonSDMBase_QInitialized_BSTGlobalEvent_EventSource {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 
@@ -2666,7 +2666,7 @@ bool BSTSingletonSDMBase_QInitialized_BSTGlobalEvent_EventSource()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInitialized_BSTGlobalEvent_EventSource
 
-// @f4 0x140a09660
+// @f4 0x140a09660  bscore/bstsingleton.h:98
 namespace ns_BSTSingletonSDMBase_QInitialized_BSTValueRequestEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
 
@@ -2676,7 +2676,7 @@ bool BSTSingletonSDMBase_QInitialized_BSTValueRequestEvent()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInitialized_BSTValueRequestEvent
 
-// @f4 0x140a09670
+// @f4 0x140a09670  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_BSTGlobalEvent_EventSource {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 
@@ -2686,7 +2686,7 @@ void* BSTSingletonSDM_QInstance_BSTGlobalEvent_EventSource()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_BSTGlobalEvent_EventSource
 
-// @f4 0x140a09680
+// @f4 0x140a09680  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_BSTValueRequestEvent {
 // A global singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
@@ -2698,7 +2698,7 @@ void* BSTSingletonSDM_QInstance_BSTValueRequestEvent()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_BSTValueRequestEvent
 
-// @f4 0x140a09690
+// @f4 0x140a09690  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_BSTGlobalEvent_EventSource {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 
@@ -2708,7 +2708,7 @@ void* BSTSingletonSDMBase_QInstance_BSTGlobalEvent_EventSource()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_BSTGlobalEvent_EventSource
 
-// @f4 0x140a096a0
+// @f4 0x140a096a0  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_BSTValueRequestEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
 
@@ -2718,7 +2718,7 @@ void* BSTSingletonSDMBase_QInstance_BSTValueRequestEvent()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_BSTValueRequestEvent
 
-// @f4 0x140a096b0
+// @f4 0x140a096b0  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BSTGlobalEvent_EventSource {
 struct StaticObject;
 
@@ -2731,7 +2731,7 @@ StaticObject* BSTSingletonSDMBase_QInstancePtr_BSTGlobalEvent_EventSource()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BSTGlobalEvent_EventSource
 
-// @f4 0x140a096c0
+// @f4 0x140a096c0  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BSTValueRequestEvent {
 struct StaticObject;
 
@@ -2744,28 +2744,28 @@ StaticObject* BSTSingletonSDMBase_QInstancePtr_BSTValueRequestEvent()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BSTValueRequestEvent
 
-// @f4 0x140a096d0
+// @f4 0x140a096d0  bscore/BSTOptional.h:327
 // Returns the object it was handed unchanged.
 void* BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay(void* object)
 {
     return object;
 }
 
-// @f4 0x140a096e0
+// @f4 0x140a096e0  bscore/BSTOptional.h:316
 // Returns the object it was called on unchanged.
 void* BSTOptional_PlayerActiveEffectIcons_QValue_HUDActiveEffectsDisplay_2(void* self)
 {
     return self;
 }
 
-// @f4 0x140a096f0
+// @f4 0x140a096f0  bscore/BSTValueEvent.h:167
 // Returns the object pointer it is given.
 void* BSTValueEventSink_BSTEventValueData_QValue(void* object)
 {
     return object;
 }
 
-// @f4 0x140a09700
+// @f4 0x140a09700  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2845,7 +2845,7 @@ void BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_RegisterSink
 
-// @f4 0x140a098d0
+// @f4 0x140a098d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2862,7 +2862,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent(void* storage
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a09930
+// @f4 0x140a09930  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2877,7 +2877,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(void*
     array->elements.size -= count;
 }
 
-// @f4 0x140a099b0
+// @f4 0x140a099b0  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_PlayerActiveEffectIcons_SetValue {
 // src: reasoned name. An optional value with its flag at +0x20.
 struct OptionalAssignedF20 {
@@ -2901,7 +2901,7 @@ void BSTOptional_PlayerActiveEffectIcons_SetValue(OptionalAssignedF20* optional,
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_SetValue
 
-// @f4 0x140a09a10
+// @f4 0x140a09a10  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3002,7 +3002,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink
 
-// @f4 0x142a77e70
+// @f4 0x142a77e70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay();
@@ -3022,7 +3022,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsDisplay
 
-// @f4 0x142a77ea0
+// @f4 0x142a77ea0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3031,7 +3031,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a77eb0
+// @f4 0x142a77eb0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3045,7 +3045,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a77f00
+// @f4 0x142a77f00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay;
@@ -3056,7 +3056,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsDisplay
 
-// @f4 0x142a77f10
+// @f4 0x142a77f10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay;
@@ -3067,7 +3067,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsDisplay
 
-// @f4 0x142a77f20
+// @f4 0x142a77f20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsDisplay {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsDisplay;
@@ -3078,7 +3078,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsDispla
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsDisplay
 
-// @f4 0x142a77f30
+// @f4 0x142a77f30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDActiveEffectsDisplay {
 extern float DEG_1_HUDActiveEffectsDisplay;
 extern float real_41700000;
@@ -3090,7 +3090,7 @@ void init_DEG_15_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_DEG_15_HUDActiveEffectsDisplay
 
-// @f4 0x142a77f50
+// @f4 0x142a77f50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDActiveEffectsDisplay {
 extern float DEG_TO_RAD_HUDActiveEffectsDisplay;
 extern float DEG_1_HUDActiveEffectsDisplay;
@@ -3101,7 +3101,7 @@ void init_DEG_1_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_DEG_1_HUDActiveEffectsDisplay
 
-// @f4 0x142a77f70
+// @f4 0x142a77f70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDActiveEffectsDisplay[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3110,7 +3110,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsDisplay()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActiveEffectsDisplay, 0);
 }
 
-// @f4 0x142a77f80
+// @f4 0x142a77f80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsDisplay {
 extern float fHk2BSScaleSC_HUDActiveEffectsDisplay;
 extern float fBS2HkScaleSC_HUDActiveEffectsDisplay;
@@ -3122,7 +3122,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsDisplay
 
-// @f4 0x142a77fa0
+// @f4 0x142a77fa0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsDisplay {
 extern float DEG_15_HUDActiveEffectsDisplay;
 extern float fMaxAngleToConsiderForwardC_HUDActiveEffectsDisplay;
@@ -3133,7 +3133,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsDisplay
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsDisplay
 
-// @f4 0x142a77fc0
+// @f4 0x142a77fc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDActiveEffectsDisplay {
 extern float DEG_1_HUDActiveEffectsDisplay;
 extern float fSmallAngleS_HUDActiveEffectsDisplay;
@@ -3144,7 +3144,7 @@ void init_Movement_Constants_fSmallAngleS_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDActiveEffectsDisplay
 
-// @f4 0x142a77fe0
+// @f4 0x142a77fe0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsDisplay {
 extern float DEG_1_HUDActiveEffectsDisplay;
 extern float fSmallAngleSpeedS_HUDActiveEffectsDisplay;
@@ -3155,7 +3155,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsDisplay
 
-// @f4 0x142a78000
+// @f4 0x142a78000  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsDisplay {
 extern float fBS2HkScaleSC_HUDActiveEffectsDisplay;
 extern float vBS2HkScaleSC_HUDActiveEffectsDisplay;
@@ -3170,7 +3170,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsDisplay()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsDisplay
 
-// @f4 0x142a78030
+// @f4 0x142a78030  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActiveEffectsDisplay {
 extern float fHk2BSScaleSC_HUDActiveEffectsDisplay;
 extern float vHk2BSScaleSC_HUDActiveEffectsDisplay;

@@ -14,7 +14,7 @@
 #include "shared/CombatBlackboardKey.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
 
-// @f4 0x141164e50
+// @f4 0x141164e50  game/ai/combat/CombatBehaviorMelee.cpp:324
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextMelee_StartAttack {
@@ -327,7 +327,7 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1411656b0
+// @f4 0x1411656b0  game/ai/combat/CombatBehaviorMelee.cpp:218
 namespace ns_CombatBehaviorContextMelee_CheckAttack {
 class NiPoint3 {
 public:

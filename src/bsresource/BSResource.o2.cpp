@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x141b80c00
+// @f4 0x141b80c00  bsresource/BSResource.cpp:720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

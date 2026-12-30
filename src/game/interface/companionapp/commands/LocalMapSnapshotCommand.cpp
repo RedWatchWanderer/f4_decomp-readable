@@ -11,7 +11,7 @@
 #include "shared/RegistryKey.h"
 #include "types/LocalMapSnapshotCommand.h"
 
-// @f4 0x1409f9010
+// @f4 0x1409f9010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMapSnapshotCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -31,7 +31,7 @@ bool LocalMapSnapshotCommand_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409f9060
+// @f4 0x1409f9060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMapSnapshotCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -58,7 +58,7 @@ bool LocalMapSnapshotCommand_lambda_4b841932_operator_call(void* context, Entry*
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409f90b0
+// @f4 0x1409f90b0  game/interface/companionapp/commands/LocalMapSnapshotCommand.cpp:36
 namespace ns_LocalMapSnapshotCommand_ctor {
 struct LocalMapSnapshotCommand
 {
@@ -78,7 +78,7 @@ LocalMapSnapshotCommand* LocalMapSnapshotCommand_ctor(LocalMapSnapshotCommand* a
 }
 }   // namespace ns_LocalMapSnapshotCommand_ctor
 
-// @f4 0x1409f90e0
+// @f4 0x1409f90e0  game/interface/companionapp/commands/LocalMapSnapshotCommand.cpp:42
 namespace ns_LocalMapSnapshotCommand_DoExecute {
 
 
@@ -104,7 +104,7 @@ void LocalMapSnapshotCommand_DoExecute(LocalMapSnapshotCommand* apThis)
 }
 }   // namespace ns_LocalMapSnapshotCommand_DoExecute
 
-// @f4 0x1409f9160
+// @f4 0x1409f9160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMapSnapshotCommand_lambda_a84921cc_operator_call {
 class RegistryItem;
 
@@ -124,7 +124,7 @@ bool LocalMapSnapshotCommand_lambda_a84921cc_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_a84921cc_operator_call
 
-// @f4 0x1409f91e0
+// @f4 0x1409f91e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMapSnapshotCommand_lambda_f86ccded_operator_call {
 class RegistryItem;
 
@@ -144,7 +144,7 @@ bool LocalMapSnapshotCommand_lambda_f86ccded_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_f86ccded_operator_call
 
-// @f4 0x1409f9270
+// @f4 0x1409f9270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMapSnapshotCommand_lambda_2e3619c7_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -157,7 +157,7 @@ bool LocalMapSnapshotCommand_lambda_2e3619c7_operator_call(void*, void** aHandle
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_2e3619c7_operator_call
 
-// @f4 0x1409f9290
+// @f4 0x1409f9290  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMapSnapshotCommand_lambda_2e3619c7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -169,7 +169,7 @@ bool LocalMapSnapshotCommand_lambda_2e3619c7_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_2e3619c7_helper_func_cdecl
 
-// @f4 0x1409f92e0
+// @f4 0x1409f92e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMapSnapshotCommand_lambda_8363fd31_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -189,7 +189,7 @@ bool LocalMapSnapshotCommand_lambda_8363fd31_operator_call(void* context, Manage
 }
 }   // namespace ns_LocalMapSnapshotCommand_lambda_8363fd31_operator_call
 
-// @f4 0x1409f9330
+// @f4 0x1409f9330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMapSnapshotCommand_lambda_8363fd31_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -232,7 +232,7 @@ void* LocalMapSnapshotCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_LocalMapSnapshotCommand_scalar_deleting_dtor
 
-// @f4 0x142a761f0
+// @f4 0x142a761f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LocalMapSnapshotCommand {
 extern float DEG_1_LocalMapSnapshotCommand;
 extern float real_41700000;
@@ -244,7 +244,7 @@ void init_DEG_15_LocalMapSnapshotCommand()
 }
 }   // namespace ns_init_DEG_15_LocalMapSnapshotCommand
 
-// @f4 0x142a76210
+// @f4 0x142a76210  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_LocalMapSnapshotCommand;
 extern float DEG_1_LocalMapSnapshotCommand;
 
@@ -253,7 +253,7 @@ void init_DEG_1_LocalMapSnapshotCommand()
     DEG_1_LocalMapSnapshotCommand = DEG_TO_RAD_LocalMapSnapshotCommand;
 }
 
-// @f4 0x142a76230
+// @f4 0x142a76230  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LocalMapSnapshotCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -262,7 +262,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LocalMapSnapshotCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LocalMapSnapshotCommand, 0);
 }
 
-// @f4 0x142a76240
+// @f4 0x142a76240  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand {
 extern float fHk2BSScaleSC_LocalMapSnapshotCommand;
 extern float fBS2HkScaleSC_LocalMapSnapshotCommand;
@@ -274,7 +274,7 @@ float init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMapSnapshotCommand
 
-// @f4 0x142a76260
+// @f4 0x142a76260  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand {
 extern float DEG_15_LocalMapSnapshotCommand;
 extern float fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand;
@@ -285,7 +285,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMapSnapshotCommand
 
-// @f4 0x142a76280
+// @f4 0x142a76280  bspathfinding/MovementDefines.h:205
 extern float DEG_1_LocalMapSnapshotCommand;
 extern float fSmallAngleS_LocalMapSnapshotCommand;
 
@@ -294,7 +294,7 @@ void init_Movement_Constants_fSmallAngleS_LocalMapSnapshotCommand()
     fSmallAngleS_LocalMapSnapshotCommand = DEG_1_LocalMapSnapshotCommand;
 }
 
-// @f4 0x142a762a0
+// @f4 0x142a762a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LocalMapSnapshotCommand {
 extern float DEG_1_LocalMapSnapshotCommand;
 extern float fSmallAngleSpeedS_LocalMapSnapshotCommand;
@@ -305,7 +305,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LocalMapSnapshotCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LocalMapSnapshotCommand
 
-// @f4 0x142a762c0
+// @f4 0x142a762c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_LocalMapSnapshotCommand {
 extern float fBS2HkScaleSC_LocalMapSnapshotCommand;
 extern float vBS2HkScaleSC_LocalMapSnapshotCommand;
@@ -320,7 +320,7 @@ void init_bhkConvert_vBS2HkScaleSC_LocalMapSnapshotCommand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LocalMapSnapshotCommand
 
-// @f4 0x142a762f0
+// @f4 0x142a762f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LocalMapSnapshotCommand {
 extern float fHk2BSScaleSC_LocalMapSnapshotCommand;
 extern float vHk2BSScaleSC_LocalMapSnapshotCommand;

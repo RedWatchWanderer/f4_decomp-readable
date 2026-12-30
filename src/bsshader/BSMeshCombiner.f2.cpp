@@ -11,7 +11,7 @@
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
 
-// @f4 0x14283b090
+// @f4 0x14283b090  bsshader/BSMeshCombiner.cpp:60
 namespace ns_BSMeshCombiner_AddTriShape {
 
 template <class T>

@@ -4,12 +4,12 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141e13960
+// @f4 0x141e13960  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:121
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkaPredictiveCompressedAnimationTrackCompressionParams() {
 }
 
-// @f4 0x141e13990
+// @f4 0x141e13990  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:185
 namespace ns_cleanupLoadedObjecthkaPredictiveCompressedAnimation {
 struct hkaPredictiveCompressedAnimation;
 
@@ -25,7 +25,7 @@ void cleanupLoadedObjecthkaPredictiveCompressedAnimation(hkaPredictiveCompressed
 }
 }   // namespace ns_cleanupLoadedObjecthkaPredictiveCompressedAnimation
 
-// @f4 0x141e139a0
+// @f4 0x141e139a0  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:189
 void hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag(void* out, int value);
 
 void* getVtablehkaPredictiveCompressedAnimation()
@@ -35,7 +35,7 @@ void* getVtablehkaPredictiveCompressedAnimation()
     return *(void**)buffer;
 }
 
-// @f4 0x142b14390
+// @f4 0x142b14390  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:169
 extern unsigned char hkaPredictiveCompressedAnimation_Members[];
 extern unsigned char hkaPredictiveCompressedAnimationEnums[];
 extern unsigned char hkaAnimationClass[];
@@ -48,7 +48,7 @@ void init_hkaPredictiveCompressedAnimationClass()
     hkClass_ctor(hkaPredictiveCompressedAnimationClass, "hkaPredictiveCompressedAnimation", hkaAnimationClass, 192, 0, 0, hkaPredictiveCompressedAnimationEnums, 3, hkaPredictiveCompressedAnimation_Members, 11, 0, 0, 0, 1);
 }
 
-// @f4 0x142b14410
+// @f4 0x142b14410  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:111
 extern unsigned char hkaPredictiveCompressedAnimation_TrackCompressionParamsClass_Members[];
 extern unsigned char hkaPredictiveCompressedAnimationTrackCompressionParamsClass[];
 
@@ -59,7 +59,7 @@ void init_hkaPredictiveCompressedAnimationTrackCompressionParamsClass()
     hkClass_ctor(hkaPredictiveCompressedAnimationTrackCompressionParamsClass, "hkaPredictiveCompressedAnimationTrackCompressionParams", 0, 32, 0, 0, 0, 0, hkaPredictiveCompressedAnimation_TrackCompressionParamsClass_Members, 8, 0, 0, 0, 0);
 }
 
-// @f4 0x142b14470
+// @f4 0x142b14470  Havok/animation/animation/classes/reflections/hkaPredictiveCompressedAnimationReflection.cpp:211
 namespace ns_init_hkaPredictiveCompressedAnimationTypeInfo {
 struct HavokTypeInfo
 {

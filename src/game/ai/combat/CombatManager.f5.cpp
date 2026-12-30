@@ -23,7 +23,7 @@
 #include "types/BSIMusicType.h"
 #include "types/BGSMusicType.h"
 
-// @f4 0x1410866a0
+// @f4 0x1410866a0  game/ai/combat/CombatManager.cpp:1341
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

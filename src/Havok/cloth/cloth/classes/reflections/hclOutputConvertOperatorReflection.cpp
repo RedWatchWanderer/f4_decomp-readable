@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dff2b0
+// @f4 0x141dff2b0  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclOutputConvertOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthclOutputConvertOperator(hclOutputConvertOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclOutputConvertOperator
 
-// @f4 0x141dff2f0
+// @f4 0x141dff2f0  Havok/cloth/cloth/operator/convert/hclOutputConvertOperator.h:78
 // The default constructor of hclOutputConvertOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (15).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -60,7 +60,7 @@ hclOutputConvertOperator::hclOutputConvertOperator()
     type = 15;
 }
 
-// @f4 0x141dff340
+// @f4 0x141dff340  Havok/cloth/cloth/operator/convert/hclOutputConvertOperator.h:28
 namespace ns_hclOutputConvertOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -110,7 +110,7 @@ void* DeletehclOutputConvertOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclOutputConvertOperator_scalar_deleting_dtor
 
-// @f4 0x142b0d670
+// @f4 0x142b0d670  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:62
 extern unsigned char hclOutputConvertOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclOutputConvertOperatorClass[];
@@ -122,7 +122,7 @@ void init_hclOutputConvertOperatorClass()
     hkClass_ctor(hclOutputConvertOperatorClass, "hclOutputConvertOperator", hclOperatorClass, 88, 0, 0, 0, 0, hclOutputConvertOperatorClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0d6e0
+// @f4 0x142b0d6e0  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:104
 extern const void* hclOutputConvertOperatorTypeInfo;
 extern const void* hclOutputConvertOperatorTypeInfo_m_scopedName;
 extern void (*hclOutputConvertOperatorTypeInfo_m_finishLoadedObjectFunction)();

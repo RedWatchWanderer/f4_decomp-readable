@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x141b0eb00
+// @f4 0x141b0eb00  bscore/MemoryManager.cpp:1994
 class IMemoryHeap;
 
 namespace MemoryManagement

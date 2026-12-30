@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0ef0
+// @f4 0x141df0ef0  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:74
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkSkinnedRefMeshShape(void* apThis)
 		hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0f10
+// @f4 0x141df0f10  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:80
 namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkSkinnedRefMeshShape(hkSkinnedRefMeshShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinnedRefMeshShape
 
-// @f4 0x141df0f20
+// @f4 0x141df0f20  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:84
 namespace ns_getVtablehkSkinnedRefMeshShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtablehkSkinnedRefMeshShape()
 }
 }   // namespace ns_getVtablehkSkinnedRefMeshShape
 
-// @f4 0x142b068f0
+// @f4 0x142b068f0  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:64
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -69,7 +69,7 @@ void init_hkSkinnedRefMeshShapeClass()
                   0, 0, 0, 0, hkSkinnedRefMeshShape_Members, 4, 0, 0, 0, 1);
 }
 
-// @f4 0x142b06960
+// @f4 0x142b06960  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:106
 extern const char* hkSkinnedRefMeshShapeTypeInfo;
 extern const char* hkSkinnedRefMeshShapeTypeInfo_m_scopedName;
 extern void* hkSkinnedRefMeshShapeTypeInfo_m_finishLoadedObjectFunction;

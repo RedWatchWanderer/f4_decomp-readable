@@ -9,7 +9,7 @@
 #include <type_traits>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1418eb9f0
+// @f4 0x1418eb9f0  Havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpSignedDistanceCollisionCache.cpp:18
 // hknpSignedDistanceFieldCollisionCache::construct: takes one 0x50-byte cache from the collision-cache block stream,
 // clears it with five 16-byte zero stores, stores the body ids and the cache header, and advances the stream writer.
 

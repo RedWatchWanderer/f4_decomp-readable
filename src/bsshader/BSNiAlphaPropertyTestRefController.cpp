@@ -7,7 +7,7 @@
 #include "types/NiFloatInterpController.h"
 #include "types/BSNiAlphaPropertyTestRefController.h"
 
-// @f4 0x1428c6710
+// @f4 0x1428c6710  bsshader/BSNiAlphaPropertyTestRefController.cpp:21
 namespace ns_BSNiAlphaPropertyTestRefController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -53,7 +53,7 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_CreateClone
 
-// @f4 0x1428c67f0
+// @f4 0x1428c67f0  bsshader/BSNiAlphaPropertyTestRefController.cpp:35
 void NiFloatInterpController_LoadBinary();
 
 void BSNiAlphaPropertyTestRefController_LoadBinary(void)
@@ -62,7 +62,7 @@ void BSNiAlphaPropertyTestRefController_LoadBinary(void)
     return;
 }
 
-// @f4 0x1428c6800
+// @f4 0x1428c6800  bsshader/BSNiAlphaPropertyTestRefController.cpp:42
 // src: PC_PDB_2019 0x1428c6800
 
 
@@ -73,7 +73,7 @@ void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
     NiFloatInterpController::LinkObject(arStream);
 }
 
-// @f4 0x1428c6810
+// @f4 0x1428c6810  bsshader/BSNiAlphaPropertyTestRefController.cpp:50
 void NiFloatInterpController_RegisterStreamables();
 
 void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
@@ -82,7 +82,7 @@ void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c6820
+// @f4 0x1428c6820  bsshader/BSNiAlphaPropertyTestRefController.cpp:57
 void NiFloatInterpController_SaveBinary();
 
 void BSNiAlphaPropertyTestRefController_SaveBinary(void)
@@ -91,7 +91,7 @@ void BSNiAlphaPropertyTestRefController_SaveBinary(void)
     return;
 }
 
-// @f4 0x1428c6830
+// @f4 0x1428c6830  bsshader/BSNiAlphaPropertyTestRefController.cpp:65
 void NiFloatInterpController_IsEqual();
 
 void BSNiAlphaPropertyTestRefController_IsEqual(void)
@@ -100,7 +100,7 @@ void BSNiAlphaPropertyTestRefController_IsEqual(void)
     return;
 }
 
-// @f4 0x1428c6840
+// @f4 0x1428c6840  bsshader/BSNiAlphaPropertyTestRefController.cpp:22
 namespace ns_BSNiAlphaPropertyTestRefController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -147,12 +147,12 @@ void* Create_BSNiAlphaPropertyTestRefController()
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_CreateObject
 
-// @f4 0x1428c68f0
+// @f4 0x1428c68f0  bsshader/BSNiAlphaPropertyTestRefController.cpp:82
 namespace ns_BSNiAlphaPropertyTestRefController_Update {
 extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short field28;unsigned char value;};struct NiInterpolator{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual void v4();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual void IsTriShape();virtual void IsDynamicTriShape();virtual void IsSegmentedTriShape();virtual void IsSubIndexTriShape();virtual void IsNiGeometry();virtual void IsNiTriBasedGeom();virtual void IsNiTriShape();virtual void IsParticlesGeom();virtual void IsParticleSystem();virtual void IsLinesGeom();virtual void IsLight();virtual void IsBhkNiCollisionObject();virtual void IsBhkBlendCollisionObject();virtual void IsBhkRigidBody();virtual void IsBhkLimitedHingeConstraint();virtual void IsbhkNPCollisionObject();virtual void CreateClone();virtual void LoadBinary();virtual void LinkObject();virtual void RegisterStreamables();virtual void SaveBinary();virtual void IsEqual();virtual void ProcessClone();virtual void PostLinkObject();virtual void StreamCanSkip();virtual void GetStreamableRTTI();virtual void GetBlockAllocationSize();virtual void GetGroup();virtual void SetGroup();virtual void IsNiControllerManager();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void IsBoolValueSupported();virtual void IsFloatValueSupported();virtual void IsQuaternionValueSupported();virtual void IsPoint3ValueSupported();virtual void IsColorAValueSupported();virtual void IsTransformValueSupported();virtual void Collapse();virtual void GuaranteeTimeRange();virtual void GetSequenceInterpolator();virtual void ResolveDependencies();virtual void SetUpDependencies();virtual bool AlwaysUpdate();};struct BSNiAlphaPropertyTestRefController{void* vtable;void* field08;unsigned short flags;unsigned short field12;unsigned field14;void* field18;void* field20;void* field28;float time;unsigned field34;Target* target;void* field40;NiInterpolator* interpolator;bool NiTimeController_DontDoUpdate(float);void BSNiAlphaPropertyTestRefController_Update(float&);};void BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_Update(float& arUpdateData){bool b=(flags&0x20)!=0;if((unsigned char)b&1)time=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(arUpdateData)){if(!interpolator || !interpolator->AlwaysUpdate())return;}if(interpolator){float fvalue;if(interpolator->Update(time,target,fvalue)){if(target){float limit=255.0f;if(fvalue>limit)fvalue=limit;else if(!(fvalue>=0))fvalue=0;target->value=(unsigned char)fvalue;}}}}
 }   // namespace ns_BSNiAlphaPropertyTestRefController_Update
 
-// @f4 0x1428c69a0
+// @f4 0x1428c69a0  bsshader/BSNiAlphaPropertyTestRefController.cpp:113
 namespace ns_BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiAlphaProperty_ms_RTTI;
@@ -168,7 +168,7 @@ bool BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_Inte
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_InterpTargetIsCorrectType
 
-// @f4 0x1428c69f0
+// @f4 0x1428c69f0  bsshader/BSNiAlphaPropertyTestRefController.cpp:120
 namespace ns_BSNiAlphaPropertyTestRefController_GetTargetFloatValue {
 // Stand-in for the alpha property read by this controller.  src: RTTI / layout from the access at +0x2a
 struct NiAlphaPropertyStub {
@@ -194,7 +194,7 @@ void BSNiAlphaPropertyTestRefController::GetTargetFloatValue(float* arfValue) {
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_GetTargetFloatValue
 
-// @f4 0x1428c6a20
+// @f4 0x1428c6a20  bsshader/BSNiAlphaPropertyTestRefController.cpp:22
 void BSNiAlphaPropertyTestRefController_CreateObject();
 
 void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
@@ -203,7 +203,7 @@ void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
     return;
 }
 
-// @f4 0x1428c6a30
+// @f4 0x1428c6a30  bsshader/BSNiAlphaPropertyTestRefController.h:33
 // Base constructor of the object.
 void NiFloatInterpController_ctor(ConstructedObject* object);
 
@@ -292,7 +292,7 @@ void* BSNiAlphaPropertyTestRefController_scalar_deleting_dtor(void** self, uint3
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_scalar_deleting_dtor
 
-// @f4 0x1428c6b00
+// @f4 0x1428c6b00  bsshader/BSNiAlphaPropertyTestRefController.h:26
 namespace ns_BSNiAlphaPropertyTestRefController_GetRTTI {
 class NiRTTI;
 class BSNiAlphaPropertyTestRefController;
@@ -305,7 +305,7 @@ const NiRTTI* BSNiAlphaPropertyTestRefController_GetRTTI(const BSNiAlphaProperty
 }
 }   // namespace ns_BSNiAlphaPropertyTestRefController_GetRTTI
 
-// @f4 0x142b4fc20
+// @f4 0x142b4fc20  bsshader/BSNiAlphaPropertyTestRefController.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNiAlphaPropertyTestRefController_ms_RTTI;

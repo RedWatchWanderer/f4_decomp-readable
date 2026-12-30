@@ -10,7 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x14271a270
+// @f4 0x14271a270  bsscript/BSScriptStructTypeInfo.cpp:196
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

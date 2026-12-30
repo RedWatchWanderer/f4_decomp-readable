@@ -6,7 +6,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140a1e440
+// @f4 0x140a1e440  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -75,7 +75,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingLongSubtitleEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent
 
-// @f4 0x140a1e4f0
+// @f4 0x140a1e4f0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

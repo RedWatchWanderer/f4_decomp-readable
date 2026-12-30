@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x142122a00
+// @f4 0x142122a00  Scaleform/kernel/SF_String.h:169
 struct Obj
 {
     void* Scaleform_String_ctor_NoConstructor();
@@ -15,7 +15,7 @@ void* Obj::Scaleform_String_ctor_NoConstructor()
     return this;
 }
 
-// @f4 0x142122a10
+// @f4 0x142122a10  Scaleform/kernel/SF_String.cpp:70
 namespace ns_Scaleform_String_ctor_InitStruct {
 namespace Scaleform
 {
@@ -82,7 +82,7 @@ String::String(const InitStruct& src, uint64_t size)
 }
 }   // namespace ns_Scaleform_String_ctor_InitStruct
 
-// @f4 0x142122aa0
+// @f4 0x142122aa0  Scaleform/kernel/SF_String.cpp:76
 namespace ns_Scaleform_String_ctor_SF_String {
 namespace Scaleform {
 
@@ -203,7 +203,7 @@ String::String(String const& src)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_String_ctor_SF_String
 
-// @f4 0x142122b50
+// @f4 0x142122b50  Scaleform/kernel/SF_String.cpp:100
 namespace ns_Scaleform_String_ctor_StringBuffer {
 struct Object;
 
@@ -263,7 +263,7 @@ StringData** Scaleform_String_ctor_StringBuffer(StringData** out, const StringBu
 }
 }   // namespace ns_Scaleform_String_ctor_StringBuffer
 
-// @f4 0x142122bf0
+// @f4 0x142122bf0  Scaleform/kernel/SF_String.cpp:49
 namespace ns_Scaleform_String_ctor_char_SF_String {
 namespace Scaleform
 {
@@ -301,7 +301,7 @@ String::String(const char* pdata1, const char* pdata2, const char* pdata3)
 }
 }   // namespace ns_Scaleform_String_ctor_char_SF_String
 
-// @f4 0x142122cc0
+// @f4 0x142122cc0  Scaleform/kernel/SF_String.cpp:42
 namespace ns_Scaleform_String_ctor_char_SF_String_2 {
 struct Object;
 
@@ -359,7 +359,7 @@ String** Scaleform_String_ctor_char_SF_String_2(String** out, const char* pdata)
 }
 }   // namespace ns_Scaleform_String_ctor_char_SF_String_2
 
-// @f4 0x142122d60
+// @f4 0x142122d60  Scaleform/kernel/SF_String.cpp:63
 namespace ns_Scaleform_String_ctor_char_uint64 {
 struct Object;
 
@@ -410,7 +410,7 @@ StringObject** Scaleform_String_ctor_uint64(StringObject** out, const void* pdat
 }
 }   // namespace ns_Scaleform_String_ctor_char_uint64
 
-// @f4 0x142122df0
+// @f4 0x142122df0  Scaleform/kernel/SF_String.cpp:105
 namespace ns_Scaleform_String_ctor_wchar_t {
 extern void *Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
@@ -431,7 +431,7 @@ String *Scaleform_String_ctor_wchar_t(String *object, void *data)
 }
 }   // namespace ns_Scaleform_String_ctor_wchar_t
 
-// @f4 0x142122e30
+// @f4 0x142122e30  Scaleform/kernel/SF_String.cpp:95
 namespace ns_Scaleform_String_ctor_StringDataPtr {
 struct Object;
 
@@ -490,7 +490,7 @@ StringObject** Scaleform_String_ctor_StringDataPtr(StringObject** out, const Str
 }
 }   // namespace ns_Scaleform_String_ctor_StringDataPtr
 
-// @f4 0x142122ec0
+// @f4 0x142122ec0  Scaleform/kernel/SF_String.cpp:36
 namespace ns_Scaleform_String_ctor_SF_String_2 {
 namespace Scaleform {
 class String {
@@ -510,7 +510,7 @@ Scaleform::String::String() {
 }
 }   // namespace ns_Scaleform_String_ctor_SF_String_2
 
-// @f4 0x142122ee0
+// @f4 0x142122ee0  Scaleform/kernel/SF_String.cpp:864
 namespace ns_Scaleform_StringBuffer_ctor_SF_String {
 extern char str_empty;
 
@@ -553,7 +553,7 @@ Target* Scaleform_StringBuffer_ctor_SF_String(Target* target, StringBuffer* src,
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_SF_String
 
-// @f4 0x142122f40
+// @f4 0x142122f40  Scaleform/kernel/SF_String.cpp:858
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
 
 uint64_t * Scaleform_StringBuffer_ctor_String(uint64_t *self,uint64_t *src,uint64_t pheap)
@@ -568,7 +568,7 @@ uint64_t * Scaleform_StringBuffer_ctor_String(uint64_t *self,uint64_t *src,uint6
   return self;
 }
 
-// @f4 0x142122f90
+// @f4 0x142122f90  Scaleform/kernel/SF_String.cpp:835
 namespace ns_Scaleform_StringBuffer_ctor_SF_String_2 {
 // src: PC_PDB_2019 0x142122f90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -597,7 +597,7 @@ Scaleform::StringBuffer::StringBuffer(Scaleform::MemoryHeap* pheap)
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_SF_String_2
 
-// @f4 0x142122fb0
+// @f4 0x142122fb0  Scaleform/kernel/SF_String.cpp:846
 namespace ns_Scaleform_StringBuffer_ctor_char {
 namespace Scaleform
 {
@@ -634,7 +634,7 @@ StringBuffer::StringBuffer(const char* data, MemoryHeap* pheap)
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_char
 
-// @f4 0x142123030
+// @f4 0x142123030  Scaleform/kernel/SF_String.cpp:852
 namespace ns_Scaleform_StringBuffer_ctor_char_uint64 {
 struct StringBuffer;
 
@@ -664,7 +664,7 @@ void* Scaleform_StringBuffer_ctor_char(StringBuffer* apArg1, void* data, void* d
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_char_uint64
 
-// @f4 0x142123070
+// @f4 0x142123070  Scaleform/kernel/SF_String.cpp:871
 extern uint8_t str_empty_69[];
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
@@ -691,7 +691,7 @@ uint64_t * Scaleform_StringBuffer_ctor_wchar_t(uint64_t *self,uint8_t *data,uint
   return self;
 }
 
-// @f4 0x1421230e0
+// @f4 0x1421230e0  Scaleform/kernel/SF_String.cpp:840
 namespace ns_Scaleform_StringBuffer_ctor_uint64 {
 struct StringBuffer
 {
@@ -730,7 +730,7 @@ StringBuffer* Scaleform_StringBuffer_ctor_uint64(StringBuffer* table, uint64_t g
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_uint64
 
-// @f4 0x142123160
+// @f4 0x142123160  Scaleform/kernel/SF_String.cpp:744
 namespace ns_Scaleform_StringDH_ctor_MemoryHeap_SF_String {
 extern long Scaleform_String_NullData_RefCount;
 extern uint64_t Scaleform_String_NullData;
@@ -754,7 +754,7 @@ StringDH* StringDH::Scaleform_StringDH_ctor_MemoryHeap_SF_String(void* pheap)
 }
 }   // namespace ns_Scaleform_StringDH_ctor_MemoryHeap_SF_String
 
-// @f4 0x142123190
+// @f4 0x142123190  Scaleform/kernel/SF_String.cpp:785
 namespace ns_Scaleform_StringDH_ctor_InitStruct {
 namespace Scaleform
 {
@@ -840,7 +840,7 @@ StringDH::StringDH(MemoryHeap* pheap, const InitStruct& src, uint64_t size)
 }
 }   // namespace ns_Scaleform_StringDH_ctor_InitStruct
 
-// @f4 0x142123220
+// @f4 0x142123220  Scaleform/kernel/SF_String.cpp:761
 namespace ns_Scaleform_StringDH_ctor_MemoryHeap_char_SF_String {
 struct StringDH
 {
@@ -875,7 +875,7 @@ StringDH* Scaleform_StringDH_ctor_MemoryHeap_char_SF_String(StringDH* result, vo
 }
 }   // namespace ns_Scaleform_StringDH_ctor_MemoryHeap_char_SF_String
 
-// @f4 0x142123320
+// @f4 0x142123320  Scaleform/kernel/SF_String.cpp:752
 namespace ns_Scaleform_StringDH_ctor_MemoryHeap_char_SF_String_2 {
 namespace Scaleform {
 
@@ -947,7 +947,7 @@ Scaleform::Scaleform_StringDH_ctor_MemoryHeap_char_SF_String_2::Scaleform_String
 }
 }   // namespace ns_Scaleform_StringDH_ctor_MemoryHeap_char_SF_String_2
 
-// @f4 0x1421233d0
+// @f4 0x1421233d0  Scaleform/kernel/SF_String.cpp:777
 namespace ns_Scaleform_StringDH_ctor_char_uint64 {
 namespace Scaleform {
 class AllocInfo;
@@ -990,7 +990,7 @@ Scaleform::StringDH::StringDH(MemoryHeap* pheap,const char* pdata,size_t size):S
 }
 }   // namespace ns_Scaleform_StringDH_ctor_char_uint64
 
-// @f4 0x142123470
+// @f4 0x142123470  Scaleform/kernel/SF_String.cpp:817
 namespace ns_Scaleform_StringDH_ctor_wchar_t {
 extern void* Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
@@ -1015,7 +1015,7 @@ StringDH* Scaleform_StringDH_ctor_wchar_t(StringDH* object, void* pheap, void* p
 }
 }   // namespace ns_Scaleform_StringDH_ctor_wchar_t
 
-// @f4 0x1421234b0
+// @f4 0x1421234b0  Scaleform/kernel/SF_String.cpp:705
 namespace ns_Scaleform_StringLH_ctor_InitStruct {
 namespace Scaleform {
 class MemoryHeap {
@@ -1075,7 +1075,7 @@ Scaleform::StringLH::StringLH(const InitStruct& src, uint64_t size)
 }
 }   // namespace ns_Scaleform_StringLH_ctor_InitStruct
 
-// @f4 0x142123550
+// @f4 0x142123550  Scaleform/kernel/SF_String.cpp:692
 namespace ns_Scaleform_StringLH_ctor_char {
 namespace Scaleform
 {
@@ -1158,7 +1158,7 @@ StringLH::StringLH(const char* pdata) : String(NoConstructor())
 }
 }   // namespace ns_Scaleform_StringLH_ctor_char
 
-// @f4 0x142123610
+// @f4 0x142123610  Scaleform/kernel/SF_String.cpp:699
 namespace ns_Scaleform_StringLH_ctor_char_uint64 {
 namespace Scaleform {
 
@@ -1244,7 +1244,7 @@ StringLH::StringLH(const char* pdata, UPInt size) : String(NoConstructor())
 }
 }   // namespace ns_Scaleform_StringLH_ctor_char_uint64
 
-// @f4 0x1421236b0
+// @f4 0x1421236b0  Scaleform/kernel/SF_String.cpp:731
 namespace ns_Scaleform_StringLH_ctor_wchar_t {
 extern void *Scaleform_String_NullData;
 extern long Scaleform_String_NullData_RefCount;
@@ -1265,7 +1265,7 @@ StringLH *Scaleform_StringLH_ctor_wchar_t(StringLH *object, void *pdata)
 }
 }   // namespace ns_Scaleform_StringLH_ctor_wchar_t
 
-// @f4 0x1421236f0
+// @f4 0x1421236f0  Scaleform/kernel/SF_String.cpp:686
 namespace ns_Scaleform_StringLH_ctor_SF_String {
 extern long Scaleform_String_NullData_RefCount;
 extern void* Scaleform_String_NullData;
@@ -1283,7 +1283,7 @@ StringLH* Scaleform_StringLH_ctor_SF_String(StringLH* result)
 }
 }   // namespace ns_Scaleform_StringLH_ctor_SF_String
 
-// @f4 0x142123710
+// @f4 0x142123710  Scaleform/kernel/SF_String.cpp:876
 namespace ns_Scaleform_StringBuffer_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1326,7 +1326,7 @@ void Scaleform_StringBuffer_dtor(StringBuffer* const object)
 }
 }   // namespace ns_Scaleform_StringBuffer_dtor
 
-// @f4 0x142123730
+// @f4 0x142123730  Scaleform/kernel/SF_String.cpp:332
 namespace ns_Scaleform_String_operator_assign_SF_String {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_String.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1537,7 +1537,7 @@ void    String::operator = (const String& src)
 }
 }   // namespace ns_Scaleform_String_operator_assign_SF_String
 
-// @f4 0x142123870
+// @f4 0x142123870  Scaleform/kernel/SF_String.cpp:353
 namespace ns_Scaleform_String_operator_assign_StringBuffer {
 namespace Scaleform
 {
@@ -1756,7 +1756,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_operator_assign_StringBuffer
 
-// @f4 0x142123970
+// @f4 0x142123970  Scaleform/kernel/SF_String.cpp:315
 namespace ns_Scaleform_String_operator_assign_char {
 // src: PC_PDB_2019 0x142123970
 namespace Scaleform {
@@ -1780,7 +1780,7 @@ void String::operator=(const char* pstr)
 }
 }   // namespace ns_Scaleform_String_operator_assign_char
 
-// @f4 0x1421239a0
+// @f4 0x1421239a0  Scaleform/kernel/SF_String.cpp:320
 namespace ns_Scaleform_String_operator_assign_wchar_t {
 namespace Scaleform
 {
@@ -1921,7 +1921,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_operator_assign_wchar_t
 
-// @f4 0x142123ab0
+// @f4 0x142123ab0  Scaleform/kernel/SF_String.cpp:1007
 extern uint8_t str_empty[];
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
@@ -1941,7 +1941,7 @@ void Scaleform_StringBuffer_operator_assign_SF_String(uint64_t *argument1,uint64
   return;
 }
 
-// @f4 0x142123b10
+// @f4 0x142123b10  Scaleform/kernel/SF_String.cpp:1001
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t *argument2)
@@ -1951,7 +1951,7 @@ void Scaleform_StringBuffer_operator_assign_String(uint64_t *argument1,uint64_t 
   return;
 }
 
-// @f4 0x142123b70
+// @f4 0x142123b70  Scaleform/kernel/SF_String.cpp:985
 namespace ns_Scaleform_StringBuffer_operator_assign_char {
 extern char str_empty;
 
@@ -1971,7 +1971,7 @@ void Scaleform_StringBuffer_operator_assign_char(StringBuilder* self, const char
 }
 }   // namespace ns_Scaleform_StringBuffer_operator_assign_char
 
-// @f4 0x142123bd0
+// @f4 0x142123bd0  Scaleform/kernel/SF_String.cpp:993
 extern uint8_t str_empty_69[];
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
@@ -1992,7 +1992,7 @@ void Scaleform_StringBuffer_operator_assign_wchar_t(uint64_t *argument1,uint8_t 
   return;
 }
 
-// @f4 0x142123c50
+// @f4 0x142123c50  Scaleform/kernel/SF_String.cpp:381
 void Scaleform_String_ctor_SF_String(void*, void*, void*);
 void Scaleform_String_operator_add_assign(void*, void*);
 
@@ -2003,7 +2003,7 @@ void* Scaleform_String_operator_add_SF_String(void* apArg1, void* apArg2, void* 
     return apArg2;
 }
 
-// @f4 0x142123c90
+// @f4 0x142123c90  Scaleform/kernel/SF_String.cpp:374
 extern uint8_t str_empty[];
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
@@ -2021,7 +2021,7 @@ uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument
   return argument2;
 }
 
-// @f4 0x142123ce0
+// @f4 0x142123ce0  Scaleform/kernel/SF_String.cpp:360
 namespace ns_Scaleform_String_operator_add_assign {
 // Scaleform_String_operator_add_assign: 241 bytes.
 // Real name (PC_PDB_2019): Scaleform::String::operator+=
@@ -2151,7 +2151,7 @@ void String::operator+=(const String& src)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_String_operator_add_assign
 
-// @f4 0x142123df0
+// @f4 0x142123df0  Scaleform/kernel/SF_String.cpp:115
 namespace ns_Scaleform_String_AllocData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2203,7 +2203,7 @@ Scaleform::String::DataDesc* Scaleform_String_AllocData(Scaleform::String* objec
 }
 }   // namespace ns_Scaleform_String_AllocData
 
-// @f4 0x142123e60
+// @f4 0x142123e60  Scaleform/kernel/SF_String.cpp:135
 namespace ns_Scaleform_String_AllocDataCopy1 {
 namespace Scaleform
 {
@@ -2311,7 +2311,7 @@ Scaleform::String::DataDesc* Scaleform::String::AllocDataCopy1(MemoryHeap* pheap
 }
 }   // namespace ns_Scaleform_String_AllocDataCopy1
 
-// @f4 0x142123ee0
+// @f4 0x142123ee0  Scaleform/kernel/SF_String.cpp:144
 namespace ns_Scaleform_String_AllocDataCopy2 {
 namespace Scaleform
 {
@@ -2446,7 +2446,7 @@ Scaleform::String::DataDesc* Scaleform::String::AllocDataCopy2(MemoryHeap* pheap
 }
 }   // namespace ns_Scaleform_String_AllocDataCopy2
 
-// @f4 0x142124140
+// @f4 0x142124140  Scaleform/kernel/SF_String.cpp:284
 namespace ns_Scaleform_String_AppendString_char {
 namespace Scaleform
 {
@@ -2596,7 +2596,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_AppendString_char
 
-// @f4 0x142124240
+// @f4 0x142124240  Scaleform/kernel/SF_String.cpp:266
 namespace ns_Scaleform_String_AppendString_wchar_t {
 namespace Scaleform
 {
@@ -2747,7 +2747,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_AppendString_wchar_t
 
-// @f4 0x142124340
+// @f4 0x142124340  Scaleform/kernel/SF_String.cpp:970
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int64_t utf8StrSz)
@@ -2768,7 +2768,7 @@ void Scaleform_StringBuffer_AppendString_char(int64_t *self,int64_t putf8str,int
   return;
 }
 
-// @f4 0x1421243b0
+// @f4 0x1421243b0  Scaleform/kernel/SF_String.cpp:957
 extern void Scaleform_UTF8Util_EncodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetEncodeStringSize(uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
@@ -2787,7 +2787,7 @@ void Scaleform_StringBuffer_AppendString_wchar_t(int64_t *self,int64_t pstr,uint
   return;
 }
 
-// @f4 0x142124420
+// @f4 0x142124420  Scaleform/kernel/SF_String.cpp:299
 namespace ns_Scaleform_String_AssignString_InitStruct {
 namespace Scaleform
 {
@@ -2933,7 +2933,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_AssignString_InitStruct
 
-// @f4 0x142124510
+// @f4 0x142124510  Scaleform/kernel/SF_String.cpp:308
 namespace ns_Scaleform_String_AssignString_char {
 namespace Scaleform
 {
@@ -3073,7 +3073,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_AssignString_char
 
-// @f4 0x142124600
+// @f4 0x142124600  Scaleform/kernel/SF_String.cpp:566
 namespace ns_Scaleform_String_BernsteinHashFunction {
 struct String
 {
@@ -3090,7 +3090,7 @@ unsigned __int64 String::BernsteinHashFunction(const void* pdataIn, unsigned __i
 }
 }   // namespace ns_Scaleform_String_BernsteinHashFunction
 
-// @f4 0x142124630
+// @f4 0x142124630  Scaleform/kernel/SF_String.cpp:580
 namespace ns_Scaleform_String_BernsteinHashFunctionCIS {
 namespace Scaleform {
 
@@ -3122,7 +3122,7 @@ UPInt String::BernsteinHashFunctionCIS(const void* pdataIn, UPInt size, UPInt se
 } // namespace Scaleform
 }   // namespace ns_Scaleform_String_BernsteinHashFunctionCIS
 
-// @f4 0x142124670
+// @f4 0x142124670  Scaleform/kernel/SF_String.cpp:431
 namespace ns_Scaleform_String_Clear {
 namespace Scaleform {
 
@@ -3196,7 +3196,7 @@ void String::Clear()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_String_Clear
 
-// @f4 0x1421246c0
+// @f4 0x1421246c0  Scaleform/kernel/SF_String.cpp:926
 namespace ns_Scaleform_StringBuffer_Clear {
 namespace Scaleform {
 
@@ -3223,7 +3223,7 @@ void Scaleform_StringBuffer_Clear(Scaleform::StringBuffer* pThis)
 }
 }   // namespace ns_Scaleform_StringBuffer_Clear
 
-// @f4 0x1421246d0
+// @f4 0x1421246d0  Scaleform/kernel/SF_String.cpp:533
 void Scaleform_SFstricmp();
 
 void Scaleform_String_CompareNoCase_SF_String(void)
@@ -3232,7 +3232,7 @@ void Scaleform_String_CompareNoCase_SF_String(void)
     return;
 }
 
-// @f4 0x1421246e0
+// @f4 0x1421246e0  Scaleform/kernel/SF_String.cpp:538
 namespace ns_Scaleform_String_CompareNoCase_int64 {
 namespace Scaleform
 {
@@ -3287,7 +3287,7 @@ int Scaleform::String::CompareNoCase(const char* a, const char* b, SPInt len)
 }
 }   // namespace ns_Scaleform_String_CompareNoCase_int64
 
-// @f4 0x1421247a0
+// @f4 0x1421247a0  Scaleform/kernel/SF_String.cpp:793
 namespace ns_Scaleform_StringDH_CopyConstructHelper {
 // src: PC_PDB_2019 0x1421247a0
 
@@ -3426,7 +3426,7 @@ void StringDH::CopyConstructHelper(const String& src, MemoryHeap* pheap) {
 }
 }   // namespace ns_Scaleform_StringDH_CopyConstructHelper
 
-// @f4 0x142124880
+// @f4 0x142124880  Scaleform/kernel/SF_String.cpp:712
 namespace ns_Scaleform_StringLH_CopyConstructHelper {
 namespace Scaleform {
 
@@ -3503,7 +3503,7 @@ void Scaleform::StringLH::CopyConstructHelper(const String& src)
 }
 }   // namespace ns_Scaleform_StringLH_CopyConstructHelper
 
-// @f4 0x142124d40
+// @f4 0x142124d40  Scaleform/kernel/SF_String.cpp:1099
 namespace ns_Scaleform_StringDataPtr_FindLastChar {
 namespace Scaleform {
 
@@ -3536,7 +3536,7 @@ SPInt StringDataPtr::FindLastChar(char c, UPInt init_ind) const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_StringDataPtr_FindLastChar
 
-// @f4 0x142124d80
+// @f4 0x142124d80  Scaleform/kernel/SF_String.cpp:1113
 namespace ns_Scaleform_StringDataPtr_FindSubstring {
 namespace Scaleform
 {
@@ -3585,7 +3585,7 @@ Scaleform::SPInt Scaleform::StringDataPtr::FindSubstring(const StringDataPtr& s,
 }
 }   // namespace ns_Scaleform_StringDataPtr_FindSubstring
 
-// @f4 0x142124e00
+// @f4 0x142124e00  Scaleform/kernel/SF_String.cpp:198
 namespace ns_Scaleform_String_GetCharAt {
 namespace Scaleform
 {
@@ -3646,7 +3646,7 @@ Scaleform::UInt32 Scaleform::String::GetCharAt(UPInt index) const
 }
 }   // namespace ns_Scaleform_String_GetCharAt
 
-// @f4 0x142124e60
+// @f4 0x142124e60  Scaleform/kernel/SF_String.cpp:216
 namespace ns_Scaleform_String_GetFirstCharAt {
 namespace Scaleform {
 
@@ -3694,7 +3694,7 @@ unsigned long String::GetFirstCharAt(unsigned __int64 index, const char** offset
 }
 }   // namespace ns_Scaleform_String_GetFirstCharAt
 
-// @f4 0x142124f30
+// @f4 0x142124f30  Scaleform/kernel/SF_String.cpp:177
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_String_GetLength(uint64_t *self)
@@ -3715,7 +3715,7 @@ uint64_t Scaleform_String_GetLength(uint64_t *self)
   return length;
 }
 
-// @f4 0x142124fa0
+// @f4 0x142124fa0  Scaleform/kernel/SF_String.cpp:893
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 int64_t Scaleform_StringBuffer_GetLength(uint64_t *self)
@@ -3732,7 +3732,7 @@ int64_t Scaleform_StringBuffer_GetLength(uint64_t *self)
   return length;
 }
 
-// @f4 0x142125000
+// @f4 0x142125000  Scaleform/kernel/SF_String.cpp:242
 extern uint64_t Scaleform_UTF8Util_DecodeNextChar_Advance0(uint64_t);
 
 void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
@@ -3746,7 +3746,7 @@ void Scaleform_String_GetNextChar(uint64_t self,int64_t *offset)
   return;
 }
 
-// @f4 0x142125020
+// @f4 0x142125020  Scaleform/kernel/SF_String.cpp:1140
 struct ByteRange {
     const uint8_t* data;
     uint64_t length;
@@ -3774,7 +3774,7 @@ ByteRange* Scaleform_StringDataPtr_GetNextToken(const ByteRange* input, ByteRang
     return result;
 }
 
-// @f4 0x142125060
+// @f4 0x142125060  Scaleform/kernel/SF_String.cpp:1057
 namespace ns_Scaleform_StringDataPtr_GetTruncateWhitespace {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_String.cpp, StringDataPtr::GetTruncateWhitespace
 // src: PC_PDB_2019 0x142125060
@@ -3856,7 +3856,7 @@ StringDataPtr StringDataPtr::GetTruncateWhitespace() const
 }
 }   // namespace ns_Scaleform_StringDataPtr_GetTruncateWhitespace
 
-// @f4 0x1421251a0
+// @f4 0x1421251a0  Scaleform/kernel/SF_String.cpp:489
 namespace ns_Scaleform_String_Insert {
 namespace Scaleform
 {
@@ -4012,7 +4012,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_String_Insert
 
-// @f4 0x142125540
+// @f4 0x142125540  Scaleform/kernel/SF_String.cpp:388
 namespace ns_Scaleform_String_Remove {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_String.cpp, String::Remove
 // src: PC_PDB_2019 0x142125540
@@ -4192,7 +4192,7 @@ void String::Remove(UPInt posAt, SPInt removeLength)
 }
 }   // namespace ns_Scaleform_String_Remove
 
-// @f4 0x1421256b0
+// @f4 0x1421256b0  Scaleform/kernel/SF_String.cpp:906
 namespace ns_Scaleform_StringBuffer_Reserve {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4243,7 +4243,7 @@ void StringBuffer::Reserve(uint64_t _size)
 }
 }   // namespace ns_Scaleform_StringBuffer_Reserve
 
-// @f4 0x142125710
+// @f4 0x142125710  Scaleform/kernel/SF_String.cpp:917
 namespace ns_Scaleform_StringBuffer_Resize {
 namespace Scaleform
 {
@@ -4310,7 +4310,7 @@ void Scaleform::StringBuffer::Resize(UPInt _size)
 }
 }   // namespace ns_Scaleform_StringBuffer_Resize
 
-// @f4 0x1421257d0
+// @f4 0x1421257d0  Scaleform/kernel/SF_String.cpp:881
 namespace ns_Scaleform_StringBuffer_SetGrowSize {
 struct StringBuffer {
     uint64_t pData;
@@ -4338,7 +4338,7 @@ void StringBuffer::SetGrowSize(uint64_t growSize)
 }
 }   // namespace ns_Scaleform_StringBuffer_SetGrowSize
 
-// @f4 0x142125830
+// @f4 0x142125830  Scaleform/kernel/SF_String.cpp:413
 namespace ns_Scaleform_String_Substring {
 namespace Scaleform
 {

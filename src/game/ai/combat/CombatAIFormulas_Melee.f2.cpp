@@ -11,7 +11,7 @@
 #include "types/CombatAIFormulas.h"
 #include "AITimeStamp.h"
 
-// @f4 0x14123dfc0
+// @f4 0x14123dfc0  game/ai/combat/CombatAIFormulas_Melee.cpp:68
 namespace ns_CombatAIFormulas_CalcMeleeAttackChance {
 extern float AITimer_fTimer;
 extern const float real_3f800000;
@@ -130,7 +130,7 @@ float CombatAIFormulas::CalcMeleeAttackChance(Actor *apActor, Actor *apTarget) {
 }
 }   // namespace ns_CombatAIFormulas_CalcMeleeAttackChance
 
-// @f4 0x14123e370
+// @f4 0x14123e370  game/ai/combat/CombatAIFormulas_Melee.cpp:185
 namespace ns_CombatAIFormulas_CalcBlockAttackChance {
 extern float fCombatBlockAttackChanceMax_uValue_str;
 extern float fCombatBlockAttackChanceMin_uValue_str;
@@ -198,7 +198,7 @@ float CombatAIFormulas::CalcBlockAttackChance(Actor* apActor)
 }
 }   // namespace ns_CombatAIFormulas_CalcBlockAttackChance
 
-// @f4 0x14123e420
+// @f4 0x14123e420  game/ai/combat/CombatAIFormulas_Melee.cpp:211
 struct BlockChanceShield;
 struct BlockChanceCombatStyle;
 
@@ -286,7 +286,7 @@ float CombatAIFormulas::CalcBlockChance(Actor* apActor)
     return blockChance;
 }
 
-// @f4 0x14123e780
+// @f4 0x14123e780  game/ai/combat/CombatAIFormulas_Melee.cpp:327
 namespace ns_CombatAIFormulas_CalcParryChance {
 float LerpByFactor(float factor, float from, float to); // src: the import's mangled name
 

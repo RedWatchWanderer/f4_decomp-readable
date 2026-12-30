@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x14241e5d0
+// @f4 0x14241e5d0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:94
 namespace ns_Scaleform_HeapPT_Bookkeeper_Alloc {
 namespace Scaleform {
 namespace Heap {
@@ -98,7 +98,7 @@ void* Bookkeeper::Alloc(uint64_t size)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_Alloc
 
-// @f4 0x14241e6e0
+// @f4 0x14241e6e0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:133
 namespace ns_Scaleform_HeapPT_Bookkeeper_Free {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_Bookkeeper.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -296,7 +296,7 @@ void Bookkeeper::Free(void* ptr, UPInt size)
 }}
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_Free
 
-// @f4 0x14241e870
+// @f4 0x14241e870  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:149
 namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem {
 // Walks the entries of a circular list and hands each one to a visitor, then hands over the
 // trailing block, depending on the flag bits.
@@ -349,7 +349,7 @@ void Collection::Accept(MemVisitor* visitor, uint32_t flags)
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem
 
-// @f4 0x14241e910
+// @f4 0x14241e910  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:168
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -365,7 +365,7 @@ void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
   return;
 }
 
-// @f4 0x14241e9a0
+// @f4 0x14241e9a0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:50
 namespace ns_Scaleform_HeapPT_Bookkeeper_allocSegment {
 namespace Scaleform {
 namespace Heap {
@@ -462,7 +462,7 @@ Scaleform::Heap::HeapSegment* Scaleform::HeapPT::Bookkeeper::allocSegment(unsign
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_allocSegment
 
-// @f4 0x14241eab0
+// @f4 0x14241eab0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:83
 namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment {
 uint64_t Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(uint64_t);
 uint64_t Scaleform_HeapPT_PageTable_UnmapRange(uint64_t, uint64_t, uint64_t);

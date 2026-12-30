@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea450
+// @f4 0x141dea450  Havok/behavior/utilities/classes/reflections/hkbPhysicsInterfaceReflection.cpp:55
 extern unsigned char hkbPhysicsInterfaceClass[];
 
 void* hkbPhysicsInterface_staticClass()
@@ -12,7 +12,7 @@ void* hkbPhysicsInterface_staticClass()
     return hkbPhysicsInterfaceClass;
 }
 
-// @f4 0x142b023f0
+// @f4 0x142b023f0  Havok/behavior/utilities/classes/reflections/hkbPhysicsInterfaceReflection.cpp:52
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbPhysicsInterfaceClass[];
 

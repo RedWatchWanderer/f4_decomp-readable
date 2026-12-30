@@ -10,7 +10,7 @@
 #include <xmmintrin.h>
 #include "shared/SettingLifetime.h"
 
-// @f4 0x141d4fe40
+// @f4 0x141d4fe40  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:32
 namespace ns_BSGraphics_CreateAlphaBlendStateObjects {
 // Creates the renderer's blend states: for each of seven blend modes, without and with alpha-to-coverage, one state
 // per colour write mask.
@@ -236,7 +236,7 @@ void BSGraphics_CreateAlphaBlendStateObjects()
 }
 }   // namespace ns_BSGraphics_CreateAlphaBlendStateObjects
 
-// @f4 0x141d50340
+// @f4 0x141d50340  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:199
 namespace ns_BSGraphics_CreateDepthStencilStateObjects {
 // Creates the renderer's depth-stencil states: one per depth mode and stencil mode, then the fixed states of the
 // special passes.
@@ -985,7 +985,7 @@ void BSGraphics_CreateDepthStencilStateObjects()
 }
 }   // namespace ns_BSGraphics_CreateDepthStencilStateObjects
 
-// @f4 0x141d50eb0
+// @f4 0x141d50eb0  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:768
 namespace ns_BSGraphics_CreateRasterStateObjects {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 struct RasterState;
@@ -1103,7 +1103,7 @@ void BSGraphics_CreateRasterStateObjects() {
 }
 }   // namespace ns_BSGraphics_CreateRasterStateObjects
 
-// @f4 0x141d510d0
+// @f4 0x141d510d0  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:875
 namespace ns_BSGraphics_CreateSamplerStateObjects {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
@@ -1288,7 +1288,7 @@ void BSGraphics::CreateSamplerStateObjects()
 }
 }   // namespace ns_BSGraphics_CreateSamplerStateObjects
 
-// @f4 0x141d512b0
+// @f4 0x141d512b0  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:959
 namespace ns_BSGraphics_ReleaseStateObjects {
 struct Cls {
     void** vtbl;
@@ -1363,7 +1363,7 @@ extern "C" void BSGraphics_ReleaseStateObjects()
 }
 }   // namespace ns_BSGraphics_ReleaseStateObjects
 
-// @f4 0x142af7290
+// @f4 0x142af7290  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:24
 namespace ns_init_BSGraphics_iMaxAnisotropy {
 
 // src: placeholder name init_BSGraphics_iMaxAnisotropy (dynamic initializer for 'iMaxAnisotropy', PC_PDB_2019 0x142af7290)

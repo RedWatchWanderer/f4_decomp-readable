@@ -25,7 +25,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSTopicSubtypeUnion.h"
 
-// @f4 0x1406c9800
+// @f4 0x1406c9800  shared/ai/BGSProcedureDialogueActivate.cpp:184
 namespace ns_BGSProcedureDialogueActivate_Process {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -217,7 +217,7 @@ void BGSProcedureDialogueActivate::Process(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedureDialogueActivate_Process
 
-// @f4 0x1406c9b60
+// @f4 0x1406c9b60  shared/ai/BGSProcedureDialogueActivate.cpp:655
 namespace ns_BGSProcedureDialogueActivateExecState_Init {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -350,7 +350,7 @@ void BGSProcedureDialogueActivateExecState::Init(BSPointerHandle<Actor> ahActorT
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_Init
 
-// @f4 0x1406c9cb0
+// @f4 0x1406c9cb0  shared/ai/BGSProcedureDialogueActivate.cpp:787
 namespace ns_BGSProcedureDialogueActivateExecState_RecycleChildren {
 class TESPackage
 {
@@ -606,7 +606,7 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_RecycleChildren
 
-// @f4 0x1406ca0c0
+// @f4 0x1406ca0c0  shared/ai/BGSProcedureDialogueActivate.cpp:727
 namespace ns_BGSProcedureDialogueActivateExecState_LoadGame {
 class BGSProcedureDialogueExecState;
 
@@ -928,7 +928,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGa
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_LoadGame
 
-// @f4 0x1406cadd0
+// @f4 0x1406cadd0  shared/ai/BGSProcedureDialogueActivate.cpp:582
 namespace ns_BGSProcedureDialogueActivateExecState_ProcessLow {
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {
@@ -1426,7 +1426,7 @@ void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arCont
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_ProcessLow
 
-// @f4 0x1406cb840
+// @f4 0x1406cb840  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

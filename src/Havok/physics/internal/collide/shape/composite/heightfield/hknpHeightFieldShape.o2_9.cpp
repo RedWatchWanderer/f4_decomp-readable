@@ -4,7 +4,7 @@
 #include "hkcdRay.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[16 * 4];
 
-// @f4 0x1414f5d30
+// @f4 0x1414f5d30  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:230
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 

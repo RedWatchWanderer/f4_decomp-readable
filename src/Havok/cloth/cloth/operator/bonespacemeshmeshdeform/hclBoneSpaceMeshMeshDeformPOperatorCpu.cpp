@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141eb42e0
+// @f4 0x141eb42e0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:15
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -48,7 +48,7 @@ LocalOp::LocalOp() : Mid(0x1a) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (P)");
 }
 
-// @f4 0x141eb4350
+// @f4 0x141eb4350  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:20
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_dtor {
 // The engine's memory manager: releases a block of the given size.
 class hkMemoryAllocator {
@@ -103,7 +103,7 @@ void hclBoneSpaceMeshMeshDeformPOperator_dtor(hclBoneSpaceMeshMeshDeformPOperato
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_dtor
 
-// @f4 0x141eb4410
+// @f4 0x141eb4410  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:25
 class hclBoneSpaceMeshMeshDeformPOperator;
 
 unsigned int hclBoneSpaceMeshMeshDeformPOperator_spuElfsSupported(const hclBoneSpaceMeshMeshDeformPOperator*)
@@ -111,7 +111,7 @@ unsigned int hclBoneSpaceMeshMeshDeformPOperator_spuElfsSupported(const hclBoneS
     return 1u;
 }
 
-// @f4 0x141eb4420
+// @f4 0x141eb4420  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:30
 void hclBoneSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclBoneSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apArg2)
@@ -120,7 +120,7 @@ void* hclBoneSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apArg
     return apArg2;
 }
 
-// @f4 0x141eb4440
+// @f4 0x141eb4440  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:82
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_getBufferUsage {
 struct hclBufferUsageRecorder;
 // The deformer embedded in the operator.
@@ -155,7 +155,7 @@ void hclBoneSpaceMeshMeshDeformPOperator::getBufferUsage(hclBufferUsageRecorder*
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPOperator_getBufferUsage
 
-// @f4 0x141eb4490
+// @f4 0x141eb4490  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPOperatorCpu.cpp:45
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_executeCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

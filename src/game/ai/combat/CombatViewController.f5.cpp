@@ -13,7 +13,7 @@
 #include "shared/HandleManager.h"
 #include "IAnimationGraphManagerHolder.h"
 
-// @f4 0x1409bc0a0
+// @f4 0x1409bc0a0  game/ai/combat/CombatViewController.cpp:165
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

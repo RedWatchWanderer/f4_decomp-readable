@@ -23,7 +23,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x1413a83f0
+// @f4 0x1413a83f0  game/script/bindings/BGSBGSKeywordBindings.cpp:58
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -253,7 +253,7 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 } // namespace GameScript
 }   // namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait
 
-// @f4 0x1413a8580
+// @f4 0x1413a8580  game/script/bindings/BGSBGSKeywordBindings.cpp:87
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -344,7 +344,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     holder->vm->RegisterFunction(obj1);
 }
 
-// @f4 0x1413a8920
+// @f4 0x1413a8920  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR {
 // src: PC_PDB_2019 0x1413a8920
 
@@ -620,7 +620,7 @@ template NativeFunction5<BGSKeyword, void, BGSLocation*, TESObjectREFR*, TESObje
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR
 
-// @f4 0x1413a8b10
+// @f4 0x1413a8b10  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation {
 // src: PC_PDB_2019 0x1413a8b10
 
@@ -896,7 +896,7 @@ template NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObje
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation
 
-// @f4 0x1413a8fc0
+// @f4 0x1413a8fc0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation {
 // src: PC_PDB_2019 0x1413a8fc0
 

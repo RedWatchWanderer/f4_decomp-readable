@@ -4,7 +4,7 @@
 #include "shared/ProcessLists.h"
 #include "AIProcess.h"
 
-// @f4 0x140e140f0
+// @f4 0x140e140f0  game/ai/Actor_Magic.cpp:2850
 namespace ns_Actor_WouldSpellKill {
 class ActorValueInfo;
 class ActorValue {
@@ -159,7 +159,7 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
 }
 }   // namespace ns_Actor_WouldSpellKill
 
-// @f4 0x140e147e0
+// @f4 0x140e147e0  game/ai/Actor_Magic.cpp:1446
 namespace ns_Actor_UpdateMagic {
 class Actor;
 

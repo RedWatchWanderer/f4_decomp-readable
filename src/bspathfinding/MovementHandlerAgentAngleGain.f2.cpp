@@ -10,7 +10,7 @@
 #include "NiPoint4.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x142547090
+// @f4 0x142547090  bspathfinding/MovementHandlerAgentAngleGain.cpp:114
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_MovementHandlerAgentAngleGain_UpdateSmallDelta {
@@ -223,7 +223,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateD
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1425473c0
+// @f4 0x1425473c0  bspathfinding/MovementHandlerAgentAngleGain.cpp:29
 namespace ns_Interpolate {
 class NiQuaternion
 {
@@ -273,7 +273,7 @@ void Interpolate(const NiQuaternion& arQuat0, const NiQuaternion& arQuat1, float
 }
 }   // namespace ns_Interpolate
 
-// @f4 0x142547560
+// @f4 0x142547560  bspathfinding/MovementHandlerAgentAngleGain.cpp:53
 namespace ns_WrapAngles {
 extern const float DEG_90_MovementHandlerAgentAngleGain;
 extern const float DEG_360_MovementHandlerAgentAngleGain;

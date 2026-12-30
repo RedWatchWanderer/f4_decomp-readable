@@ -28,7 +28,7 @@
 #include "NiBound.h"
 #include "types/NiNode.h"
 
-// @f4 0x1403a09e0
+// @f4 0x1403a09e0  shared/tesforms/world/TESLand.cpp:1434
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_TESObjectLAND_LoadVerticesIntoArrays {
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -377,7 +377,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
 }   // namespace ns_TESObjectLAND_LoadVerticesIntoArrays
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
-// @f4 0x1403a8040
+// @f4 0x1403a8040  shared/tesforms/world/TESLand.cpp:2352
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

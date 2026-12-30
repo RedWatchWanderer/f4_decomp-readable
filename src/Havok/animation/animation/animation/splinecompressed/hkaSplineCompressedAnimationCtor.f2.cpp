@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141eca080
+// @f4 0x141eca080  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:1155
 class hkaSplineCompressedAnimation {
     static void Linspace(int m, hkArray<float>& ub, float a, float b);
 };

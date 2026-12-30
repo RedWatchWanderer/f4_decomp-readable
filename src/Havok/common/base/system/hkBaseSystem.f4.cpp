@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141893c20
+// @f4 0x141893c20  Havok/common/base/system/hkBaseSystem.cpp:181
 namespace ns_hkBaseSystem_initSingletons {
 // src: rebuilt from the listing, the PDB layouts and the PDB line map of hkBaseSystem.cpp (no SDK source ships for hkBaseSystem.cpp)
 extern hkSingletonInitNode* hkSingletonInitList_2;   // hkSingletonInitList
@@ -58,7 +58,7 @@ void hkBaseSystem::initSingletons()
 }
 }   // namespace ns_hkBaseSystem_initSingletons
 
-// @f4 0x141893db0
+// @f4 0x141893db0  Havok/common/base/system/hkBaseSystem.cpp:267
 namespace ns_hkBaseSystem_quitSingletons {
 extern hkSingletonInitNode* hkSingletonInitList_2;
 

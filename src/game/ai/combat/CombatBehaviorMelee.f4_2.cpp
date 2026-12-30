@@ -19,7 +19,7 @@
 #include "types/MemoryManager.h"
 #include "shared/IBSTCreator.h"
 
-// @f4 0x141164d70
+// @f4 0x141164d70  game/ai/combat/CombatBehaviorMelee.cpp:203
 namespace ns_CombatBehaviorContextMelee_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
@@ -150,7 +150,7 @@ CombatBehaviorContextMelee::~CombatBehaviorContextMelee()
 }
 }   // namespace ns_CombatBehaviorContextMelee_dtor
 
-// @f4 0x141169130
+// @f4 0x141169130  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_CombatAttackData_BGSAttackData {
 struct BGSAttackData
 {
@@ -210,7 +210,7 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
 }
 }   // namespace ns_BSTArray_Add_CombatAttackData_BGSAttackData
 
-// @f4 0x14116b9b0
+// @f4 0x14116b9b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

@@ -7,7 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14182ef90
+// @f4 0x14182ef90  Havok/common/base/types/geometry/geometry/hkGeometry.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkGeometry_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

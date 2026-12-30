@@ -8,7 +8,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1408100b0
+// @f4 0x1408100b0  shared/animation/BGSSynchronizedAnimationManager.cpp:907
 namespace ns_BGSSynchronizedAnimationInstance_getCharactersAtMarksImpl {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

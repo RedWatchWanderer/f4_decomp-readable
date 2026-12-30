@@ -15,7 +15,7 @@
 #include "shared/hkSignal.h"
 #include "types/hkSignal0.h"
 
-// @f4 0x14165c4a0
+// @f4 0x14165c4a0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpDynamicCompoundShape_ctor_hknpCompoundShapeCinfo {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -543,7 +543,7 @@ hknpDynamicCompoundShape::hknpDynamicCompoundShape(const hknpCompoundShapeCinfo&
 }   // namespace ns_hknpDynamicCompoundShape_ctor_hknpCompoundShapeCinfo
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14165cf30
+// @f4 0x14165cf30  Havok/common/base/container/freelistarray/hkfreelistarray.inl:106
 namespace ns_hkFreeListArray_allocate_hknpDynamicCompoundShape {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;

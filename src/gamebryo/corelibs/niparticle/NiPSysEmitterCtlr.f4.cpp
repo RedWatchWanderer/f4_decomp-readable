@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c5cf60
+// @f4 0x141c5cf60  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:875
 namespace ns_NiPSysEmitterCtlr_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -92,7 +92,7 @@ NiObject* NiPSysEmitterCtlr::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysEmitterCtlr_CreateClone
 
-// @f4 0x141c5d4c0
+// @f4 0x141c5d4c0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:44
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString {
 public:

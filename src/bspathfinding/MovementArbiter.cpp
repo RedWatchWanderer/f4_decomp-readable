@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 #include "shared/ScatterEntry.h"
 
-// @f4 0x14253a2b0
+// @f4 0x14253a2b0  bspathfinding/MovementArbiter.cpp:23
 namespace ns_MovementArbiter_ctor {
 // The state of no movement.  src: modding community (Buffout 4 PDB)
 class NullMovementState {
@@ -40,7 +40,7 @@ MovementArbiter::MovementArbiter() : state(NullMovementState::BSTSingletonImplic
 }
 }   // namespace ns_MovementArbiter_ctor
 
-// @f4 0x14253a2f0
+// @f4 0x14253a2f0  bspathfinding/MovementArbiter.cpp:29
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -52,7 +52,7 @@ void MovementArbiter_dtor(void* self)
     *(void**)self = MovementArbiter_vftable;
 }
 
-// @f4 0x14253a310
+// @f4 0x14253a310  bspathfinding/MovementArbiter.cpp:36
 namespace ns_MovementArbiter_RegisterWithController {
 class MovementArbiter;
 
@@ -61,7 +61,7 @@ void MovementArbiter_RegisterWithController(MovementArbiter*)
 }
 }   // namespace ns_MovementArbiter_RegisterWithController
 
-// @f4 0x14253a320
+// @f4 0x14253a320  bspathfinding/MovementArbiter.cpp:67
 namespace ns_MovementArbiter_GetDebugRenderingInterface {
 class MovementHandlerArbiter;
 
@@ -71,21 +71,21 @@ int MovementArbiter_GetDebugRenderingInterface(const MovementHandlerArbiter*)
 }
 }   // namespace ns_MovementArbiter_GetDebugRenderingInterface
 
-// @f4 0x14253a330
+// @f4 0x14253a330  bspathfinding/MovementArbiter.cpp:41
 class MovementPostUpdateArbiter;
 
 void MovementArbiter_Activate(MovementPostUpdateArbiter*)
 {
 }
 
-// @f4 0x14253a340
+// @f4 0x14253a340  bspathfinding/MovementArbiter.cpp:47
 class MovementPathManagerArbiter;
 
 void MovementArbiter_Init(MovementPathManagerArbiter*)
 {
 }
 
-// @f4 0x14253a350
+// @f4 0x14253a350  bspathfinding/MovementArbiter.cpp:52
 namespace ns_MovementArbiter_Kill {
 class MovementHandlerArbiter;
 
@@ -94,7 +94,7 @@ void MovementArbiter_Kill(MovementHandlerArbiter*)
 }
 }   // namespace ns_MovementArbiter_Kill
 
-// @f4 0x14253a360
+// @f4 0x14253a360  bspathfinding/MovementArbiter.cpp:57
 namespace ns_MovementArbiter_Deactivate {
 class MovementHandlerArbiter;
 
@@ -103,14 +103,14 @@ void MovementArbiter_Deactivate(MovementHandlerArbiter*)
 }
 }   // namespace ns_MovementArbiter_Deactivate
 
-// @f4 0x14253a370
+// @f4 0x14253a370  bspathfinding/MovementArbiter.cpp:62
 class MovementArbiter;
 
 void MovementArbiter_UnregisterWithController(MovementArbiter*)
 {
 }
 
-// @f4 0x14253a380
+// @f4 0x14253a380  bspathfinding/MovementArbiter.cpp:74
 namespace ns_MovementArbiter_SaveGame {
 class MovementArbiter;
 
@@ -119,7 +119,7 @@ void MovementArbiter_SaveGame(MovementArbiter*)
 }
 }   // namespace ns_MovementArbiter_SaveGame
 
-// @f4 0x14253a390
+// @f4 0x14253a390  bspathfinding/MovementArbiter.cpp:81
 namespace ns_MovementArbiter_LoadGame {
 class MovementArbiter;
 
@@ -128,7 +128,7 @@ void MovementArbiter_LoadGame(MovementArbiter*)
 }
 }   // namespace ns_MovementArbiter_LoadGame
 
-// @f4 0x14253a3a0
+// @f4 0x14253a3a0  bspathfinding/MovementArbiter.cpp:89
 namespace ns_MovementArbiter_AddAgent {
 class MovementPostUpdateArbiter;
 
@@ -138,7 +138,7 @@ bool MovementArbiter_AddAgent(const MovementPostUpdateArbiter*)
 }
 }   // namespace ns_MovementArbiter_AddAgent
 
-// @f4 0x14253a3b0
+// @f4 0x14253a3b0  bspathfinding/MovementArbiter.cpp:98
 class MovementPostUpdateArbiter;
 
 bool MovementArbiter_RemoveAgent(const MovementPostUpdateArbiter*)
@@ -146,7 +146,7 @@ bool MovementArbiter_RemoveAgent(const MovementPostUpdateArbiter*)
     return false;
 }
 
-// @f4 0x14253a3c0
+// @f4 0x14253a3c0  bspathfinding/MovementArbiter.cpp:105
 namespace ns_MovementArbiter_RemoveAllAgents {
 class MovementPostUpdateArbiter;
 
@@ -155,7 +155,7 @@ void MovementArbiter_RemoveAllAgents(MovementPostUpdateArbiter*)
 }
 }   // namespace ns_MovementArbiter_RemoveAllAgents
 
-// @f4 0x14253a3d0
+// @f4 0x14253a3d0  bspathfinding/MovementArbiter.cpp:128
 namespace ns_MovementArbiter_RegisterSaveType {
 extern int32_t kRegisteredTypes_uiLastFree_MovementArbiter;
 extern uint32_t S4_MovementArbiter;
@@ -183,7 +183,7 @@ void MovementArbiter_RegisterSaveType(unsigned char aucSaveType, void* asArbiter
 }
 }   // namespace ns_MovementArbiter_RegisterSaveType
 
-// @f4 0x14253a440
+// @f4 0x14253a440  bspathfinding/MovementArbiter.cpp:142
 namespace ns_MovementArbiter_GetTypeFromSaveType {
 extern int32_t kRegisteredTypes_uiLastFree_MovementArbiter;
 extern uint32_t S4_MovementArbiter;
@@ -211,7 +211,7 @@ void MovementArbiter_GetTypeFromSaveType(unsigned char aucSaveType, void* arsArb
 }
 }   // namespace ns_MovementArbiter_GetTypeFromSaveType
 
-// @f4 0x14253a4b0
+// @f4 0x14253a4b0  bspathfinding/MovementArbiter.cpp:117
 extern uint32_t S4_MovementArbiter;
 extern uint64_t kRegisteredTypes_uiSize_MovementArbiter;
 extern uint32_t kRegisteredTypes_uiLastFree_MovementArbiter;
@@ -237,7 +237,7 @@ void* QRegisteredArbiterTypesMap()
     return &kRegisteredTypes_MovementArbiter;
 }
 
-// @f4 0x14253a510
+// @f4 0x14253a510  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
 struct HashEntry
 {
@@ -288,7 +288,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_Movem
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
-// @f4 0x14253a580
+// @f4 0x14253a580  bscore/BSTScatterTable.h:962
 extern "C" void BSFixedString_dtor(void* self);
 
 struct Cls {
@@ -335,7 +335,7 @@ extern "C" void BSTScatterTableBase_KillTable_uchar_6(Cls* self, void (*callback
     self->unk0c = eax;
 }
 
-// @f4 0x14253a630
+// @f4 0x14253a630  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
@@ -415,7 +415,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
-// @f4 0x14253a7a0
+// @f4 0x14253a7a0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter {
 void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint32_t length, uint32_t seed);
 
@@ -443,7 +443,7 @@ void NameTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter
 
-// @f4 0x14253a950
+// @f4 0x14253a950  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uchar_6 {
 class BSFixedString {
 public:
@@ -549,7 +549,7 @@ void* MovementArbiter::MovementArbiter_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_MovementArbiter_scalar_deleting_dtor
 
-// @f4 0x14253ab20
+// @f4 0x14253ab20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
 struct Entry {
     uint8_t key;
@@ -582,7 +582,7 @@ Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_Mov
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2
 
-// @f4 0x14253ab80
+// @f4 0x14253ab80  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6 {
 struct InternedStringValue { const char* value; };
 struct ByteStringMapEntry {
@@ -630,7 +630,7 @@ bool ByteStringMap::FindString(const uint8_t& aKey, InternedStringValue& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uchar_6
 
-// @f4 0x14253ac30
+// @f4 0x14253ac30  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6 {
 // BSTScatterTableEntry<uchar, BSFixedString>: one slot of the hash table.
 struct UcharBSFixedStringEntry {
@@ -668,7 +668,7 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::BSTScatterTableKernel_Ge
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uchar_6
 
-// @f4 0x14253ad00
+// @f4 0x14253ad00  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_6 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uchar_6()
@@ -676,7 +676,7 @@ void BSTScatterTableKernel_NoOpFunctor_uchar_6()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uchar_6
 
-// @f4 0x14253ad10
+// @f4 0x14253ad10  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar {
 extern char BSTScatterTableKernel_deadbeef_uchar_6;
 
@@ -692,7 +692,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uc
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar
 
-// @f4 0x14253ad20
+// @f4 0x14253ad20  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uchar_6 {
 void BSCRC32_GenerateCRC(uint32_t* result, void* argument, uint32_t a, uint32_t b);
 
@@ -762,7 +762,7 @@ void BSTScatterTableBase_Rehash_uchar_6(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uchar_6
 
-// @f4 0x14253ade0
+// @f4 0x14253ade0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
 
 struct ScatterTable;
@@ -813,7 +813,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2
 
-// @f4 0x14253af40
+// @f4 0x14253af40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementArbiter_2 {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* argument, uint32_t a, uint32_t b);
 

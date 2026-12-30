@@ -6,7 +6,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiBlendPoint3Interpolator.h"
 
-// @f4 0x141c322f0
+// @f4 0x141c322f0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:142
 namespace ns_NiBlendPoint3Interpolator_CreateClone {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x141c322f0
@@ -14,7 +14,7 @@ class NiBlendInterpolator:public NiObject{public:void*f10;void*f18;void*f20;void
 NiObject* NiBlendPoint3Interpolator::CreateClone(NiCloningProcess&kCloning){Tag tag(0x74);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBlendPoint3Interpolator),0,false);NiBlendPoint3Interpolator*result=memory?new(memory)NiBlendPoint3Interpolator:0;CopyMembers(result,kCloning);result->m_kPoint3Value=m_kPoint3Value;result->m_bValidValue=m_bValidValue;return result;}
 }   // namespace ns_NiBlendPoint3Interpolator_CreateClone
 
-// @f4 0x141c32570
+// @f4 0x141c32570  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:157
 
 extern uint8_t NiBlendPoint3Interpolator_vftable;
 extern float NiInterpolator_INVALID_POINT3;

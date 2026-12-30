@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/FixedString.h"
 
-// @f4 0x14204a830
+// @f4 0x14204a830  bsmenu/InterfaceStrings.cpp:26
 namespace ns_InterfaceStrings_QBarterMenu {
 extern int S1_InterfaceStrings;
 extern unsigned char BarterMenuStr[];
@@ -25,7 +25,7 @@ void* InterfaceStrings_QBarterMenu()
 }
 }   // namespace ns_InterfaceStrings_QBarterMenu
 
-// @f4 0x14204a890
+// @f4 0x14204a890  bsmenu/InterfaceStrings.cpp:27
 namespace ns_InterfaceStrings_QBookMenu {
 extern int S2_InterfaceStrings;
 extern unsigned char BookMenuStr[];
@@ -45,7 +45,7 @@ void* InterfaceStrings_QBookMenu()
 }
 }   // namespace ns_InterfaceStrings_QBookMenu
 
-// @f4 0x14204a8f0
+// @f4 0x14204a8f0  bsmenu/InterfaceStrings.cpp:28
 namespace ns_InterfaceStrings_QBSOverlayMenu {
 extern int S3_InterfaceStrings;
 extern unsigned char BSOverlayMenuStr[];
@@ -65,7 +65,7 @@ void* InterfaceStrings_QBSOverlayMenu()
 }
 }   // namespace ns_InterfaceStrings_QBSOverlayMenu
 
-// @f4 0x14204a950
+// @f4 0x14204a950  bsmenu/InterfaceStrings.cpp:29
 namespace ns_InterfaceStrings_QButtonBarMenu {
 extern int S4_InterfaceStrings;
 extern unsigned char ButtonBarMenuStr[];
@@ -85,7 +85,7 @@ void* InterfaceStrings_QButtonBarMenu()
 }
 }   // namespace ns_InterfaceStrings_QButtonBarMenu
 
-// @f4 0x14204a9b0
+// @f4 0x14204a9b0  bsmenu/InterfaceStrings.cpp:30
 namespace ns_InterfaceStrings_QButtonBarWidget {
 extern int S5_InterfaceStrings;
 extern unsigned char ButtonBarWidgetStr[];
@@ -105,7 +105,7 @@ void* InterfaceStrings_QButtonBarWidget()
 }
 }   // namespace ns_InterfaceStrings_QButtonBarWidget
 
-// @f4 0x14204aa10
+// @f4 0x14204aa10  bsmenu/InterfaceStrings.cpp:31
 namespace ns_InterfaceStrings_QCloseMenu {
 extern int S6_InterfaceStrings;
 extern unsigned char CloseMenuStr[];
@@ -125,7 +125,7 @@ void* InterfaceStrings_QCloseMenu()
 }
 }   // namespace ns_InterfaceStrings_QCloseMenu
 
-// @f4 0x14204aa70
+// @f4 0x14204aa70  bsmenu/InterfaceStrings.cpp:32
 namespace ns_InterfaceStrings_QClosingAllMenus {
 extern int S7_InterfaceStrings;
 extern unsigned char ClosingAllMenusStr[];
@@ -145,7 +145,7 @@ void* InterfaceStrings_QClosingAllMenus()
 }
 }   // namespace ns_InterfaceStrings_QClosingAllMenus
 
-// @f4 0x14204aad0
+// @f4 0x14204aad0  bsmenu/InterfaceStrings.cpp:33
 namespace ns_InterfaceStrings_QConsole {
 extern int S8_InterfaceStrings;
 extern unsigned char ConsoleStr[];
@@ -165,7 +165,7 @@ void* InterfaceStrings_QConsole()
 }
 }   // namespace ns_InterfaceStrings_QConsole
 
-// @f4 0x14204ab30
+// @f4 0x14204ab30  bsmenu/InterfaceStrings.cpp:34
 namespace ns_InterfaceStrings_QConsoleNativeUIMenu {
 extern int S9_InterfaceStrings;
 extern unsigned char ConsoleNativeUIMenuStr[];
@@ -185,7 +185,7 @@ void* InterfaceStrings_QConsoleNativeUIMenu()
 }
 }   // namespace ns_InterfaceStrings_QConsoleNativeUIMenu
 
-// @f4 0x14204ab90
+// @f4 0x14204ab90  bsmenu/InterfaceStrings.cpp:35
 namespace ns_InterfaceStrings_QContainerMenu {
 extern int S10_InterfaceStrings;
 extern unsigned char ContainerMenuStr[];
@@ -205,7 +205,7 @@ void* InterfaceStrings_QContainerMenu()
 }
 }   // namespace ns_InterfaceStrings_QContainerMenu
 
-// @f4 0x14204abf0
+// @f4 0x14204abf0  bsmenu/InterfaceStrings.cpp:36
 namespace ns_InterfaceStrings_QCookingMenu {
 extern int S11_InterfaceStrings;
 extern unsigned char CookingMenuStr[];
@@ -225,7 +225,7 @@ void* InterfaceStrings_QCookingMenu()
 }
 }   // namespace ns_InterfaceStrings_QCookingMenu
 
-// @f4 0x14204ac50
+// @f4 0x14204ac50  bsmenu/InterfaceStrings.cpp:37
 namespace ns_InterfaceStrings_QCraftingMenu {
 extern int S12_InterfaceStrings;
 extern unsigned char CraftingMenuStr[];
@@ -245,7 +245,7 @@ void* InterfaceStrings_QCraftingMenu()
 }
 }   // namespace ns_InterfaceStrings_QCraftingMenu
 
-// @f4 0x14204acb0
+// @f4 0x14204acb0  bsmenu/InterfaceStrings.cpp:38
 namespace ns_InterfaceStrings_QCreationClubMenu {
 extern int S13_InterfaceStrings;
 extern unsigned char CreationClubMenuStr[];
@@ -265,7 +265,7 @@ void* InterfaceStrings_QCreationClubMenu()
 }
 }   // namespace ns_InterfaceStrings_QCreationClubMenu
 
-// @f4 0x14204ad10
+// @f4 0x14204ad10  bsmenu/InterfaceStrings.cpp:39
 namespace ns_InterfaceStrings_QCreditsMenu {
 extern int S14_InterfaceStrings;
 extern unsigned char CreditsMenuStr[];
@@ -285,7 +285,7 @@ void* InterfaceStrings_QCreditsMenu()
 }
 }   // namespace ns_InterfaceStrings_QCreditsMenu
 
-// @f4 0x14204ad70
+// @f4 0x14204ad70  bsmenu/InterfaceStrings.cpp:40
 namespace ns_InterfaceStrings_QCursorMenu {
 extern int S15_InterfaceStrings;
 extern unsigned char CursorMenuStr[];
@@ -305,7 +305,7 @@ void* InterfaceStrings_QCursorMenu()
 }
 }   // namespace ns_InterfaceStrings_QCursorMenu
 
-// @f4 0x14204add0
+// @f4 0x14204add0  bsmenu/InterfaceStrings.cpp:41
 namespace ns_InterfaceStrings_QDebugTextMenu {
 extern int S16_InterfaceStrings;
 extern unsigned char DebugTextMenuStr[];
@@ -325,7 +325,7 @@ void* InterfaceStrings_QDebugTextMenu()
 }
 }   // namespace ns_InterfaceStrings_QDebugTextMenu
 
-// @f4 0x14204ae30
+// @f4 0x14204ae30  bsmenu/InterfaceStrings.cpp:42
 namespace ns_InterfaceStrings_QDialogueHideButtons {
 extern int S17_InterfaceStrings;
 extern unsigned char DialogueHideButtonsStr[];
@@ -345,7 +345,7 @@ void* InterfaceStrings_QDialogueHideButtons()
 }
 }   // namespace ns_InterfaceStrings_QDialogueHideButtons
 
-// @f4 0x14204ae90
+// @f4 0x14204ae90  bsmenu/InterfaceStrings.cpp:43
 namespace ns_InterfaceStrings_QDialogueInDialogueCamera {
 extern uint32_t S18_InterfaceStrings;
 extern void* DialogueInDialogueCameraStr;
@@ -365,7 +365,7 @@ void** GetDialogueInDialogueCameraString()
 }
 }   // namespace ns_InterfaceStrings_QDialogueInDialogueCamera
 
-// @f4 0x14204aef0
+// @f4 0x14204aef0  bsmenu/InterfaceStrings.cpp:44
 namespace ns_InterfaceStrings_QDialogueLookingAtSpeaker {
 extern int S19_InterfaceStrings;
 extern unsigned char DialogueLookingAtSpeakerStr[];
@@ -385,7 +385,7 @@ void* InterfaceStrings_QDialogueLookingAtSpeaker()
 }
 }   // namespace ns_InterfaceStrings_QDialogueLookingAtSpeaker
 
-// @f4 0x14204af50
+// @f4 0x14204af50  bsmenu/InterfaceStrings.cpp:45
 namespace ns_InterfaceStrings_QDialogueMenu {
 extern int S20_InterfaceStrings;
 extern unsigned char DialogueMenuStr[];
@@ -405,7 +405,7 @@ void* InterfaceStrings_QDialogueMenu()
 }
 }   // namespace ns_InterfaceStrings_QDialogueMenu
 
-// @f4 0x14204afb0
+// @f4 0x14204afb0  bsmenu/InterfaceStrings.cpp:46
 namespace ns_InterfaceStrings_QDialogueSetButtonText {
 extern int S21_InterfaceStrings;
 extern unsigned char DialogueSetButtonTextStr[];
@@ -425,7 +425,7 @@ void* InterfaceStrings_QDialogueSetButtonText()
 }
 }   // namespace ns_InterfaceStrings_QDialogueSetButtonText
 
-// @f4 0x14204b010
+// @f4 0x14204b010  bsmenu/InterfaceStrings.cpp:47
 namespace ns_InterfaceStrings_QDialogueShowButtons {
 extern int S22_InterfaceStrings;
 extern unsigned char DialogueShowButtonsStr[];
@@ -445,7 +445,7 @@ void* InterfaceStrings_QDialogueShowButtons()
 }
 }   // namespace ns_InterfaceStrings_QDialogueShowButtons
 
-// @f4 0x14204b070
+// @f4 0x14204b070  bsmenu/InterfaceStrings.cpp:48
 namespace ns_InterfaceStrings_QDialogueShowSpeechChallenge {
 extern int S23_InterfaceStrings;
 extern unsigned char DialogueShowSpeechChallengeStr[];
@@ -465,7 +465,7 @@ void* InterfaceStrings_QDialogueShowSpeechChallenge()
 }
 }   // namespace ns_InterfaceStrings_QDialogueShowSpeechChallenge
 
-// @f4 0x14204b0d0
+// @f4 0x14204b0d0  bsmenu/InterfaceStrings.cpp:49
 namespace ns_InterfaceStrings_QExamineConfirmMenu {
 extern uint32_t S24_InterfaceStrings;
 extern FixedString ExamineConfirmMenuStr;
@@ -487,7 +487,7 @@ const FixedString* InterfaceStrings_QExamineConfirmMenu()
 }
 }   // namespace ns_InterfaceStrings_QExamineConfirmMenu
 
-// @f4 0x14204b130
+// @f4 0x14204b130  bsmenu/InterfaceStrings.cpp:50
 namespace ns_InterfaceStrings_QExamineMenu {
 extern int S25_InterfaceStrings;
 extern unsigned char ExamineMenuStr[];
@@ -507,7 +507,7 @@ void* InterfaceStrings_QExamineMenu()
 }
 }   // namespace ns_InterfaceStrings_QExamineMenu
 
-// @f4 0x14204b190
+// @f4 0x14204b190  bsmenu/InterfaceStrings.cpp:51
 namespace ns_InterfaceStrings_QExamineMenuItem3D {
 extern int S26_InterfaceStrings;
 extern unsigned char ExamineMenuItem3DStr[];
@@ -527,7 +527,7 @@ void* InterfaceStrings_QExamineMenuItem3D()
 }
 }   // namespace ns_InterfaceStrings_QExamineMenuItem3D
 
-// @f4 0x14204b1f0
+// @f4 0x14204b1f0  bsmenu/InterfaceStrings.cpp:52
 namespace ns_InterfaceStrings_QFaderMenu {
 extern int S27_InterfaceStrings;
 extern unsigned char FaderMenuStr[];
@@ -547,7 +547,7 @@ void* InterfaceStrings_QFaderMenu()
 }
 }   // namespace ns_InterfaceStrings_QFaderMenu
 
-// @f4 0x14204b250
+// @f4 0x14204b250  bsmenu/InterfaceStrings.cpp:53
 namespace ns_InterfaceStrings_QFavoritesMenu {
 extern uint32_t S28_InterfaceStrings;
 extern FixedString FavoritesMenuStr;
@@ -569,7 +569,7 @@ const FixedString* InterfaceStrings_QFavoritesMenu()
 }
 }   // namespace ns_InterfaceStrings_QFavoritesMenu
 
-// @f4 0x14204b2b0
+// @f4 0x14204b2b0  bsmenu/InterfaceStrings.cpp:54
 namespace ns_InterfaceStrings_QFlatScreenModel {
 extern int S29_InterfaceStrings;
 extern unsigned char FlatScreenModelStr[];
@@ -589,7 +589,7 @@ void* InterfaceStrings_QFlatScreenModel()
 }
 }   // namespace ns_InterfaceStrings_QFlatScreenModel
 
-// @f4 0x14204b310
+// @f4 0x14204b310  bsmenu/InterfaceStrings.cpp:55
 namespace ns_InterfaceStrings_QFloatingQuestMarkers {
 extern int S30_InterfaceStrings;
 extern unsigned char FloatingQuestMarkersStr[];
@@ -609,7 +609,7 @@ void* InterfaceStrings_QFloatingQuestMarkers()
 }
 }   // namespace ns_InterfaceStrings_QFloatingQuestMarkers
 
-// @f4 0x14204b370
+// @f4 0x14204b370  bsmenu/InterfaceStrings.cpp:56
 namespace ns_InterfaceStrings_QGenericMenu {
 extern int S31_InterfaceStrings;
 extern unsigned char GenericMenuStr[];
@@ -629,7 +629,7 @@ void* InterfaceStrings_QGenericMenu()
 }
 }   // namespace ns_InterfaceStrings_QGenericMenu
 
-// @f4 0x14204b3d0
+// @f4 0x14204b3d0  bsmenu/InterfaceStrings.cpp:57
 namespace ns_InterfaceStrings_QGraphWidget {
 extern int S32_InterfaceStrings;
 extern unsigned char GraphWidgetStr[];
@@ -649,7 +649,7 @@ void* InterfaceStrings_QGraphWidget()
 }
 }   // namespace ns_InterfaceStrings_QGraphWidget
 
-// @f4 0x14204b430
+// @f4 0x14204b430  bsmenu/InterfaceStrings.cpp:58
 namespace ns_InterfaceStrings_QHUDCamData {
 extern const char str_HUDCamData[];     // "HUDCamData"
 extern unsigned char HUDCamDataStr[]; // the lazily constructed HUDCamData string
@@ -675,7 +675,7 @@ extern "C" unsigned char* InterfaceStrings_QHUDCamData()
 }
 }   // namespace ns_InterfaceStrings_QHUDCamData
 
-// @f4 0x14204b490
+// @f4 0x14204b490  bsmenu/InterfaceStrings.cpp:60
 namespace ns_InterfaceStrings_QHUDScreenModel {
 extern int S35_InterfaceStrings;
 extern unsigned char HUDScreenModelStr[];
@@ -695,7 +695,7 @@ void* InterfaceStrings_QHUDScreenModel()
 }
 }   // namespace ns_InterfaceStrings_QHUDScreenModel
 
-// @f4 0x14204b4f0
+// @f4 0x14204b4f0  bsmenu/InterfaceStrings.cpp:59
 namespace ns_InterfaceStrings_QHUDMenu {
 extern int S34_InterfaceStrings;
 extern unsigned char HUDMenuStr[];
@@ -715,7 +715,7 @@ void* InterfaceStrings_QHUDMenu()
 }
 }   // namespace ns_InterfaceStrings_QHUDMenu
 
-// @f4 0x14204b550
+// @f4 0x14204b550  bsmenu/InterfaceStrings.cpp:61
 namespace ns_InterfaceStrings_QInventoryMenu {
 extern int S36_InterfaceStrings;
 extern unsigned char InventoryMenuStr[];
@@ -735,7 +735,7 @@ void* InterfaceStrings_QInventoryMenu()
 }
 }   // namespace ns_InterfaceStrings_QInventoryMenu
 
-// @f4 0x14204b5b0
+// @f4 0x14204b5b0  bsmenu/InterfaceStrings.cpp:62
 namespace ns_InterfaceStrings_QJournalSetttingsSaved {
 
 extern FixedString JournalSetttingsSavedStr;
@@ -756,7 +756,7 @@ const FixedString* InterfaceStrings_QJournalSetttingsSaved()
 }
 }   // namespace ns_InterfaceStrings_QJournalSetttingsSaved
 
-// @f4 0x14204b610
+// @f4 0x14204b610  bsmenu/InterfaceStrings.cpp:63
 namespace ns_InterfaceStrings_QKinectMenu {
 extern int S38_InterfaceStrings;
 extern unsigned char KinectMenuStr[];
@@ -776,7 +776,7 @@ void* InterfaceStrings_QKinectMenu()
 }
 }   // namespace ns_InterfaceStrings_QKinectMenu
 
-// @f4 0x14204b670
+// @f4 0x14204b670  bsmenu/InterfaceStrings.cpp:64
 namespace ns_InterfaceStrings_QLevelUpMenu {
 extern int S39_InterfaceStrings;
 extern unsigned char LevelUpMenuStr[];
@@ -796,7 +796,7 @@ void* InterfaceStrings_QLevelUpMenu()
 }
 }   // namespace ns_InterfaceStrings_QLevelUpMenu
 
-// @f4 0x14204b6d0
+// @f4 0x14204b6d0  bsmenu/InterfaceStrings.cpp:65
 namespace ns_InterfaceStrings_QLoadingMenu {
 extern int S40_InterfaceStrings;
 extern unsigned char LoadingMenuStr[];
@@ -816,7 +816,7 @@ void* InterfaceStrings_QLoadingMenu()
 }
 }   // namespace ns_InterfaceStrings_QLoadingMenu
 
-// @f4 0x14204b730
+// @f4 0x14204b730  bsmenu/InterfaceStrings.cpp:66
 namespace ns_InterfaceStrings_QLoadingMenuFadeIn {
 extern int S41_InterfaceStrings;
 extern unsigned char LoadingMenuFadeInStr[];
@@ -836,7 +836,7 @@ void* InterfaceStrings_QLoadingMenuFadeIn()
 }
 }   // namespace ns_InterfaceStrings_QLoadingMenuFadeIn
 
-// @f4 0x14204b790
+// @f4 0x14204b790  bsmenu/InterfaceStrings.cpp:67
 namespace ns_InterfaceStrings_QLoadingMenuNewLocation {
 extern int S42_InterfaceStrings;
 extern unsigned char LoadingMenuNewLocationStr[];
@@ -856,7 +856,7 @@ void* InterfaceStrings_QLoadingMenuNewLocation()
 }
 }   // namespace ns_InterfaceStrings_QLoadingMenuNewLocation
 
-// @f4 0x14204b7f0
+// @f4 0x14204b7f0  bsmenu/InterfaceStrings.cpp:68
 namespace ns_InterfaceStrings_QLockpickingMenu {
 
 extern FixedString LockpickingMenuStr;
@@ -877,7 +877,7 @@ const FixedString* InterfaceStrings_QLockpickingMenu()
 }
 }   // namespace ns_InterfaceStrings_QLockpickingMenu
 
-// @f4 0x14204b850
+// @f4 0x14204b850  bsmenu/InterfaceStrings.cpp:69
 namespace ns_InterfaceStrings_QLockpickingMenu3D {
 extern int S44_InterfaceStrings;
 extern unsigned char LockpickingMenu3DStr[];
@@ -897,7 +897,7 @@ void* InterfaceStrings_QLockpickingMenu3D()
 }
 }   // namespace ns_InterfaceStrings_QLockpickingMenu3D
 
-// @f4 0x14204b8b0
+// @f4 0x14204b8b0  bsmenu/InterfaceStrings.cpp:70
 namespace ns_InterfaceStrings_QLooksMenu {
 extern int S45_InterfaceStrings;
 extern unsigned char LooksMenuStr[];
@@ -917,7 +917,7 @@ void* InterfaceStrings_QLooksMenu()
 }
 }   // namespace ns_InterfaceStrings_QLooksMenu
 
-// @f4 0x14204b910
+// @f4 0x14204b910  bsmenu/InterfaceStrings.cpp:71
 namespace ns_InterfaceStrings_QMagicMenu {
 extern int S46_InterfaceStrings;
 extern unsigned char MagicMenuStr[];
@@ -937,7 +937,7 @@ void* InterfaceStrings_QMagicMenu()
 }
 }   // namespace ns_InterfaceStrings_QMagicMenu
 
-// @f4 0x14204b970
+// @f4 0x14204b970  bsmenu/InterfaceStrings.cpp:72
 namespace ns_InterfaceStrings_QMainMenu {
 extern int S47_InterfaceStrings;
 extern unsigned char MainMenuStr[];
@@ -957,7 +957,7 @@ void* InterfaceStrings_QMainMenu()
 }
 }   // namespace ns_InterfaceStrings_QMainMenu
 
-// @f4 0x14204b9d0
+// @f4 0x14204b9d0  bsmenu/InterfaceStrings.cpp:73
 namespace ns_InterfaceStrings_QMapMenu {
 extern int S48_InterfaceStrings;
 extern unsigned char MapMenuStr[];
@@ -977,7 +977,7 @@ void* InterfaceStrings_QMapMenu()
 }
 }   // namespace ns_InterfaceStrings_QMapMenu
 
-// @f4 0x14204ba30
+// @f4 0x14204ba30  bsmenu/InterfaceStrings.cpp:74
 namespace ns_InterfaceStrings_QMenuTextureDegradeEvent {
 extern int S49_InterfaceStrings;
 extern unsigned char MenuTextureDegradeEventStr[];
@@ -997,7 +997,7 @@ void* InterfaceStrings_QMenuTextureDegradeEvent()
 }
 }   // namespace ns_InterfaceStrings_QMenuTextureDegradeEvent
 
-// @f4 0x14204ba90
+// @f4 0x14204ba90  bsmenu/InterfaceStrings.cpp:75
 namespace ns_InterfaceStrings_QMessageBoxMenu {
 extern int S50_InterfaceStrings;
 extern unsigned char MessageBoxMenuStr[];
@@ -1017,7 +1017,7 @@ void* InterfaceStrings_QMessageBoxMenu()
 }
 }   // namespace ns_InterfaceStrings_QMessageBoxMenu
 
-// @f4 0x14204baf0
+// @f4 0x14204baf0  bsmenu/InterfaceStrings.cpp:76
 namespace ns_InterfaceStrings_QMultiActivateMenu {
 extern int S51_InterfaceStrings;
 extern unsigned char MultiActivateMenuStr[];
@@ -1037,7 +1037,7 @@ void* InterfaceStrings_QMultiActivateMenu()
 }
 }   // namespace ns_InterfaceStrings_QMultiActivateMenu
 
-// @f4 0x14204bb50
+// @f4 0x14204bb50  bsmenu/InterfaceStrings.cpp:77
 namespace ns_InterfaceStrings_QNoMenu {
 extern int S52_InterfaceStrings;
 extern unsigned char NoMenuStr[];
@@ -1057,7 +1057,7 @@ void* InterfaceStrings_QNoMenu()
 }
 }   // namespace ns_InterfaceStrings_QNoMenu
 
-// @f4 0x14204bbb0
+// @f4 0x14204bbb0  bsmenu/InterfaceStrings.cpp:78
 namespace ns_InterfaceStrings_QOnPipboyOpening {
 extern int S53_InterfaceStrings;
 extern unsigned char OnPipboyOpeningStr[];
@@ -1077,7 +1077,7 @@ void* InterfaceStrings_QOnPipboyOpening()
 }
 }   // namespace ns_InterfaceStrings_QOnPipboyOpening
 
-// @f4 0x14204bc10
+// @f4 0x14204bc10  bsmenu/InterfaceStrings.cpp:79
 namespace ns_InterfaceStrings_QPauseMenu {
 extern int S54_InterfaceStrings;
 extern unsigned char PauseMenuStr[];
@@ -1097,7 +1097,7 @@ void* InterfaceStrings_QPauseMenu()
 }
 }   // namespace ns_InterfaceStrings_QPauseMenu
 
-// @f4 0x14204bc70
+// @f4 0x14204bc70  bsmenu/InterfaceStrings.cpp:80
 namespace ns_InterfaceStrings_QPauseMenuBackOutFromLoadGame {
 extern int S55_InterfaceStrings;
 extern unsigned char PauseMenuBackOutFromLoadGameStr[];
@@ -1117,7 +1117,7 @@ void* InterfaceStrings_QPauseMenuBackOutFromLoadGame()
 }
 }   // namespace ns_InterfaceStrings_QPauseMenuBackOutFromLoadGame
 
-// @f4 0x14204bcd0
+// @f4 0x14204bcd0  bsmenu/InterfaceStrings.cpp:81
 namespace ns_InterfaceStrings_QPipboyHolotapeMenu {
 extern int S56_InterfaceStrings;
 extern unsigned char PipboyHolotapeMenuStr[];
@@ -1137,7 +1137,7 @@ void* InterfaceStrings_QPipboyHolotapeMenu()
 }
 }   // namespace ns_InterfaceStrings_QPipboyHolotapeMenu
 
-// @f4 0x14204bd30
+// @f4 0x14204bd30  bsmenu/InterfaceStrings.cpp:82
 namespace ns_InterfaceStrings_QPipboyMenu {
 extern int S57_InterfaceStrings;
 extern unsigned char PipboyMenuStr[];
@@ -1157,7 +1157,7 @@ void* InterfaceStrings_QPipboyMenu()
 }
 }   // namespace ns_InterfaceStrings_QPipboyMenu
 
-// @f4 0x14204bd90
+// @f4 0x14204bd90  bsmenu/InterfaceStrings.cpp:83
 namespace ns_InterfaceStrings_QPipboyOpeningSequenceMenu {
 extern int S58_InterfaceStrings;
 extern unsigned char PipboyOpeningSequenceMenuStr[];
@@ -1177,7 +1177,7 @@ void* InterfaceStrings_QPipboyOpeningSequenceMenu()
 }
 }   // namespace ns_InterfaceStrings_QPipboyOpeningSequenceMenu
 
-// @f4 0x14204bdf0
+// @f4 0x14204bdf0  bsmenu/InterfaceStrings.cpp:84
 namespace ns_InterfaceStrings_QPlayBinkMenu {
 extern int S59_InterfaceStrings;
 extern unsigned char PlayBinkMenuStr[];
@@ -1197,7 +1197,7 @@ void* InterfaceStrings_QPlayBinkMenu()
 }
 }   // namespace ns_InterfaceStrings_QPlayBinkMenu
 
-// @f4 0x14204be50
+// @f4 0x14204be50  bsmenu/InterfaceStrings.cpp:85
 namespace ns_InterfaceStrings_QPowerArmorHUDMenu {
 extern int S60_InterfaceStrings;
 extern unsigned char PowerArmorHUDMenuStr[];
@@ -1217,7 +1217,7 @@ void* InterfaceStrings_QPowerArmorHUDMenu()
 }
 }   // namespace ns_InterfaceStrings_QPowerArmorHUDMenu
 
-// @f4 0x14204beb0
+// @f4 0x14204beb0  bsmenu/InterfaceStrings.cpp:86
 namespace ns_InterfaceStrings_QPowerArmorModMenu {
 extern int S61_InterfaceStrings;
 extern unsigned char PowerArmorModMenuStr[];
@@ -1237,7 +1237,7 @@ void* InterfaceStrings_QPowerArmorModMenu()
 }
 }   // namespace ns_InterfaceStrings_QPowerArmorModMenu
 
-// @f4 0x14204bf10
+// @f4 0x14204bf10  bsmenu/InterfaceStrings.cpp:87
 namespace ns_InterfaceStrings_QPreviousMod {
 extern uint32_t S62_InterfaceStrings;
 extern void* PreviousModStr;
@@ -1257,7 +1257,7 @@ void** GetPreviousModString()
 }
 }   // namespace ns_InterfaceStrings_QPreviousMod
 
-// @f4 0x14204bf70
+// @f4 0x14204bf70  bsmenu/InterfaceStrings.cpp:88
 namespace ns_InterfaceStrings_QPreviousSelect {
 extern int S63_InterfaceStrings;
 extern unsigned char PreviousSelectStr[];
@@ -1277,7 +1277,7 @@ void* InterfaceStrings_QPreviousSelect()
 }
 }   // namespace ns_InterfaceStrings_QPreviousSelect
 
-// @f4 0x14204bfd0
+// @f4 0x14204bfd0  bsmenu/InterfaceStrings.cpp:89
 namespace ns_InterfaceStrings_QPromptMenu {
 extern int S64_InterfaceStrings;
 extern unsigned char PromptMenuStr[];
@@ -1297,7 +1297,7 @@ void* InterfaceStrings_QPromptMenu()
 }
 }   // namespace ns_InterfaceStrings_QPromptMenu
 
-// @f4 0x14204c030
+// @f4 0x14204c030  bsmenu/InterfaceStrings.cpp:90
 namespace ns_InterfaceStrings_QQuantityData {
 extern int S65_InterfaceStrings;
 extern unsigned char QuantityDataStr[];
@@ -1317,7 +1317,7 @@ void* InterfaceStrings_QQuantityData()
 }
 }   // namespace ns_InterfaceStrings_QQuantityData
 
-// @f4 0x14204c090
+// @f4 0x14204c090  bsmenu/InterfaceStrings.cpp:91
 namespace ns_InterfaceStrings_QQuantityMenu {
 extern int S66_InterfaceStrings;
 extern unsigned char QuantityMenuStr[];
@@ -1337,7 +1337,7 @@ void* InterfaceStrings_QQuantityMenu()
 }
 }   // namespace ns_InterfaceStrings_QQuantityMenu
 
-// @f4 0x14204c0f0
+// @f4 0x14204c0f0  bsmenu/InterfaceStrings.cpp:92
 namespace ns_InterfaceStrings_QRaceSexMenu {
 extern int S67_InterfaceStrings;
 extern unsigned char RaceSexMenuStr[];
@@ -1357,7 +1357,7 @@ void* InterfaceStrings_QRaceSexMenu()
 }
 }   // namespace ns_InterfaceStrings_QRaceSexMenu
 
-// @f4 0x14204c150
+// @f4 0x14204c150  bsmenu/InterfaceStrings.cpp:93
 namespace ns_InterfaceStrings_QRefreshMenu {
 extern int S68_InterfaceStrings;
 extern unsigned char RefreshMenuStr[];
@@ -1377,7 +1377,7 @@ void* InterfaceStrings_QRefreshMenu()
 }
 }   // namespace ns_InterfaceStrings_QRefreshMenu
 
-// @f4 0x14204c1b0
+// @f4 0x14204c1b0  bsmenu/InterfaceStrings.cpp:94
 namespace ns_InterfaceStrings_QScopeMenu {
 extern int S69_InterfaceStrings;
 extern unsigned char ScopeMenuStr[];
@@ -1397,7 +1397,7 @@ void* InterfaceStrings_QScopeMenu()
 }
 }   // namespace ns_InterfaceStrings_QScopeMenu
 
-// @f4 0x14204c210
+// @f4 0x14204c210  bsmenu/InterfaceStrings.cpp:95
 namespace ns_InterfaceStrings_QShowJournal {
 
 extern FixedString ShowJournalStr;
@@ -1418,7 +1418,7 @@ const FixedString* InterfaceStrings_QShowJournal()
 }
 }   // namespace ns_InterfaceStrings_QShowJournal
 
-// @f4 0x14204c270
+// @f4 0x14204c270  bsmenu/InterfaceStrings.cpp:96
 namespace ns_InterfaceStrings_QSitWaitMenu {
 extern int S71_InterfaceStrings;
 extern unsigned char SitWaitMenuStr[];
@@ -1438,7 +1438,7 @@ void* InterfaceStrings_QSitWaitMenu()
 }
 }   // namespace ns_InterfaceStrings_QSitWaitMenu
 
-// @f4 0x14204c2d0
+// @f4 0x14204c2d0  bsmenu/InterfaceStrings.cpp:97
 namespace ns_InterfaceStrings_QSleepWaitMenu {
 extern int S72_InterfaceStrings;
 extern unsigned char SleepWaitMenuStr[];
@@ -1458,7 +1458,7 @@ void* InterfaceStrings_QSleepWaitMenu()
 }
 }   // namespace ns_InterfaceStrings_QSleepWaitMenu
 
-// @f4 0x14204c330
+// @f4 0x14204c330  bsmenu/InterfaceStrings.cpp:98
 extern int S73_InterfaceStrings;
 extern unsigned char SoundMenuCancelStr[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1476,7 +1476,7 @@ void* InterfaceStrings_QSoundMenuCancel()
     return SoundMenuCancelStr;
 }
 
-// @f4 0x14204c390
+// @f4 0x14204c390  bsmenu/InterfaceStrings.cpp:99
 namespace ns_InterfaceStrings_QSoundMenuOK {
 extern int S74_InterfaceStrings;
 extern unsigned char SoundMenuOKStr[];
@@ -1496,7 +1496,7 @@ void* InterfaceStrings_QSoundMenuOK()
 }
 }   // namespace ns_InterfaceStrings_QSoundMenuOK
 
-// @f4 0x14204c3f0
+// @f4 0x14204c3f0  bsmenu/InterfaceStrings.cpp:100
 namespace ns_InterfaceStrings_QSPECIALMenu {
 extern int S75_InterfaceStrings;
 extern unsigned char SPECIALMenuStr[];
@@ -1516,7 +1516,7 @@ void* InterfaceStrings_QSPECIALMenu()
 }
 }   // namespace ns_InterfaceStrings_QSPECIALMenu
 
-// @f4 0x14204c450
+// @f4 0x14204c450  bsmenu/InterfaceStrings.cpp:101
 namespace ns_InterfaceStrings_QStatsMenu {
 extern int S76_InterfaceStrings;
 extern unsigned char StatsMenuStr[];
@@ -1536,7 +1536,7 @@ void* InterfaceStrings_QStatsMenu()
 }
 }   // namespace ns_InterfaceStrings_QStatsMenu
 
-// @f4 0x14204c4b0
+// @f4 0x14204c4b0  bsmenu/InterfaceStrings.cpp:102
 namespace ns_InterfaceStrings_QStreamingInstallMenu {
 extern int S77_InterfaceStrings;
 extern unsigned char StreamingInstallMenuStr[];
@@ -1556,7 +1556,7 @@ void* InterfaceStrings_QStreamingInstallMenu()
 }
 }   // namespace ns_InterfaceStrings_QStreamingInstallMenu
 
-// @f4 0x14204c510
+// @f4 0x14204c510  bsmenu/InterfaceStrings.cpp:103
 namespace ns_InterfaceStrings_QTerminalHolotapeMenu {
 extern int S78_InterfaceStrings;
 extern unsigned char TerminalHolotapeMenuStr[];
@@ -1576,7 +1576,7 @@ void* InterfaceStrings_QTerminalHolotapeMenu()
 }
 }   // namespace ns_InterfaceStrings_QTerminalHolotapeMenu
 
-// @f4 0x14204c570
+// @f4 0x14204c570  bsmenu/InterfaceStrings.cpp:104
 namespace ns_InterfaceStrings_QTerminalMenu {
 extern int S79_InterfaceStrings;
 extern unsigned char TerminalMenuStr[];
@@ -1596,7 +1596,7 @@ void* InterfaceStrings_QTerminalMenu()
 }
 }   // namespace ns_InterfaceStrings_QTerminalMenu
 
-// @f4 0x14204c5d0
+// @f4 0x14204c5d0  bsmenu/InterfaceStrings.cpp:105
 namespace ns_InterfaceStrings_QTerminalRenderOverride {
 extern int S80_InterfaceStrings;
 extern unsigned char TerminalRenderOverrideStr[];
@@ -1616,7 +1616,7 @@ void* InterfaceStrings_QTerminalRenderOverride()
 }
 }   // namespace ns_InterfaceStrings_QTerminalRenderOverride
 
-// @f4 0x14204c630
+// @f4 0x14204c630  bsmenu/InterfaceStrings.cpp:106
 namespace ns_InterfaceStrings_QTextureWidget {
 extern int S81_InterfaceStrings;
 extern unsigned char TextureWidgetStr[];
@@ -1636,7 +1636,7 @@ void* InterfaceStrings_QTextureWidget()
 }
 }   // namespace ns_InterfaceStrings_QTextureWidget
 
-// @f4 0x14204c690
+// @f4 0x14204c690  bsmenu/InterfaceStrings.cpp:107
 namespace ns_InterfaceStrings_QTextWidget {
 extern int S82_InterfaceStrings;
 extern unsigned char TextWidgetStr[];
@@ -1656,7 +1656,7 @@ void* InterfaceStrings_QTextWidget()
 }
 }   // namespace ns_InterfaceStrings_QTextWidget
 
-// @f4 0x14204c6f0
+// @f4 0x14204c6f0  bsmenu/InterfaceStrings.cpp:108
 namespace ns_InterfaceStrings_QTitleSequenceMenu {
 extern int S83_InterfaceStrings;
 extern unsigned char TitleSequenceMenuStr[];
@@ -1676,7 +1676,7 @@ void* InterfaceStrings_QTitleSequenceMenu()
 }
 }   // namespace ns_InterfaceStrings_QTitleSequenceMenu
 
-// @f4 0x14204c750
+// @f4 0x14204c750  bsmenu/InterfaceStrings.cpp:109
 namespace ns_InterfaceStrings_QTopMenu {
 extern int S84_InterfaceStrings;
 extern unsigned char TopMenuStr[];
@@ -1696,7 +1696,7 @@ void* InterfaceStrings_QTopMenu()
 }
 }   // namespace ns_InterfaceStrings_QTopMenu
 
-// @f4 0x14204c7b0
+// @f4 0x14204c7b0  bsmenu/InterfaceStrings.cpp:110
 namespace ns_InterfaceStrings_QTutorialMenu {
 // Lazily builds the static "TutorialMenu" name string and returns it.
 // src: string "TutorialMenu"
@@ -1717,7 +1717,7 @@ void** InterfaceStrings_QTutorialMenu()
 }
 }   // namespace ns_InterfaceStrings_QTutorialMenu
 
-// @f4 0x14204c810
+// @f4 0x14204c810  bsmenu/InterfaceStrings.cpp:111
 namespace ns_InterfaceStrings_QTweenMenu {
 extern int S86_InterfaceStrings;
 extern unsigned char TweenMenuStr[];
@@ -1737,7 +1737,7 @@ void* InterfaceStrings_QTweenMenu()
 }
 }   // namespace ns_InterfaceStrings_QTweenMenu
 
-// @f4 0x14204c870
+// @f4 0x14204c870  bsmenu/InterfaceStrings.cpp:112
 namespace ns_InterfaceStrings_QVATSMenu {
 extern int S87_InterfaceStrings;
 extern unsigned char VATSMenuStr[];
@@ -1757,7 +1757,7 @@ void* InterfaceStrings_QVATSMenu()
 }
 }   // namespace ns_InterfaceStrings_QVATSMenu
 
-// @f4 0x14204c8d0
+// @f4 0x14204c8d0  bsmenu/InterfaceStrings.cpp:113
 namespace ns_InterfaceStrings_QVertibirdMenu {
 extern int S88_InterfaceStrings;
 extern unsigned char VertibirdMenuStr[];
@@ -1777,7 +1777,7 @@ void* InterfaceStrings_QVertibirdMenu()
 }
 }   // namespace ns_InterfaceStrings_QVertibirdMenu
 
-// @f4 0x14204c930
+// @f4 0x14204c930  bsmenu/InterfaceStrings.cpp:114
 namespace ns_InterfaceStrings_QVignetteMenu {
 extern int S89_InterfaceStrings;
 extern unsigned char VignetteMenuStr[];
@@ -1797,7 +1797,7 @@ void* InterfaceStrings_QVignetteMenu()
 }
 }   // namespace ns_InterfaceStrings_QVignetteMenu
 
-// @f4 0x14204c990
+// @f4 0x14204c990  bsmenu/InterfaceStrings.cpp:115
 namespace ns_InterfaceStrings_QVoiceHolotape {
 
 extern FixedString VoiceHolotapeStr;
@@ -1818,7 +1818,7 @@ FixedString* InterfaceStrings_QVoiceHolotape()
 }
 }   // namespace ns_InterfaceStrings_QVoiceHolotape
 
-// @f4 0x14204c9f0
+// @f4 0x14204c9f0  bsmenu/InterfaceStrings.cpp:116
 namespace ns_InterfaceStrings_QWorkshop_CaravanMenu {
 extern int S91_InterfaceStrings;
 extern unsigned char Workshop_CaravanMenuStr[];
@@ -1838,7 +1838,7 @@ void* InterfaceStrings_QWorkshop_CaravanMenu()
 }
 }   // namespace ns_InterfaceStrings_QWorkshop_CaravanMenu
 
-// @f4 0x14204ca50
+// @f4 0x14204ca50  bsmenu/InterfaceStrings.cpp:117
 namespace ns_InterfaceStrings_QWorkshopMenu {
 extern int S92_InterfaceStrings;
 extern unsigned char WorkshopMenuStr[];
@@ -1858,7 +1858,7 @@ void* InterfaceStrings_QWorkshopMenu()
 }
 }   // namespace ns_InterfaceStrings_QWorkshopMenu
 
-// @f4 0x14204cab0
+// @f4 0x14204cab0  bsmenu/InterfaceStrings.cpp:118
 namespace ns_InterfaceStrings_QBackgroundScreenModel {
 extern int S93_InterfaceStrings;
 extern unsigned char BackgroundScreenModelStr[];

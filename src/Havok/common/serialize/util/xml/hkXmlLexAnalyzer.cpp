@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "fields/hkParserBuffer.h"
 
-// @f4 0x1419eb9e0
+// @f4 0x1419eb9e0  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:33
 namespace ns_hkXmlLexAnalyzer_ctor {
 struct hkXmlLexAnalyzer;
 
@@ -34,7 +34,7 @@ void* hkXmlLexAnalyzer_ctor(hkXmlLexAnalyzer* apArg1)
 }
 }   // namespace ns_hkXmlLexAnalyzer_ctor
 
-// @f4 0x1419eba20
+// @f4 0x1419eba20  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:278
 struct hkXmlLexAnalyzer
 {
     uint64_t unk00;
@@ -64,7 +64,7 @@ void hkXmlLexAnalyzer::advance()
         hkXmlLexAnalyzer_matchOutsideBrackets(this);
 }
 
-// @f4 0x1419eba60
+// @f4 0x1419eba60  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:37
 namespace ns_hkXmlLexAnalyzer_lexComment {
 // Havok 2014.1 hkParserBuffer.h
 class hkParserBuffer : public hkReferencedObject
@@ -158,7 +158,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexComment()
 }
 }   // namespace ns_hkXmlLexAnalyzer_lexComment
 
-// @f4 0x1419ebb10
+// @f4 0x1419ebb10  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:159
 namespace ns_hkXmlLexAnalyzer_matchInBrackets {
 class hkStreamReader;
 class hkParserBuffer : public hkReferencedObject {
@@ -244,7 +244,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchInBrackets() {
 }
 }   // namespace ns_hkXmlLexAnalyzer_matchInBrackets
 
-// @f4 0x1419ebd80
+// @f4 0x1419ebd80  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:128
 namespace ns_hkXmlLexAnalyzer_lexText {
 // Havok 2014.1 hkParserBuffer.h
 class hkParserBuffer : public hkReferencedObject
@@ -339,7 +339,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexText()
 }
 }   // namespace ns_hkXmlLexAnalyzer_lexText
 
-// @f4 0x1419ebe30
+// @f4 0x1419ebe30  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:231
 namespace ns_hkXmlLexAnalyzer_matchOutsideBrackets {
 class hkStreamReader;
 
@@ -473,7 +473,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchOutsideBrackets()
 }
 }   // namespace ns_hkXmlLexAnalyzer_matchOutsideBrackets
 
-// @f4 0x1419ebf90
+// @f4 0x1419ebf90  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:64
 namespace ns_hkXmlLexAnalyzer_lexQuotedString {
 // Havok 2014.1 hkParserBuffer.h
 class hkParserBuffer : public hkReferencedObject
@@ -566,13 +566,13 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexQuotedString()
 }
 }   // namespace ns_hkXmlLexAnalyzer_lexQuotedString
 
-// @f4 0x1419ec040
+// @f4 0x1419ec040  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:272
 // _handleError reports a lexical error token to the caller.
 int hkXmlLexAnalyzer_handleError(char const* desc) {
     return 12;
 }
 
-// @f4 0x1419ec050
+// @f4 0x1419ec050  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:96
 namespace ns_hkXmlLexAnalyzer_lexIdentifier {
 // Havok 2014.1 hkParserBuffer.h
 class hkParserBuffer : public hkReferencedObject
@@ -672,7 +672,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexIdentifier()
 }
 }   // namespace ns_hkXmlLexAnalyzer_lexIdentifier
 
-// @f4 0x1419ec0e0
+// @f4 0x1419ec0e0  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:112
 namespace ns_hkXmlLexAnalyzer_lexWhiteSpace {
 // Havok 2014.1 hkParserBuffer.h
 class hkParserBuffer : public hkReferencedObject
@@ -772,7 +772,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexWhiteSpace()
 }
 }   // namespace ns_hkXmlLexAnalyzer_lexWhiteSpace
 
-// @f4 0x1419ec170
+// @f4 0x1419ec170  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.h:16
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -831,7 +831,7 @@ hkXmlLexAnalyzer* hkXmlLexAnalyzer_scalar_deleting_dtor(hkXmlLexAnalyzer* self, 
 }
 }   // namespace ns_hkXmlLexAnalyzer_scalar_deleting_dtor
 
-// @f4 0x1419ec240
+// @f4 0x1419ec240  Havok/common/serialize/util/xml/hkParserBuffer.inl:11
 extern void hkParserBuffer_read(uint64_t, uint64_t);
 
 char hkParserBuffer_getChar(int64_t self)
@@ -846,7 +846,7 @@ char hkParserBuffer_getChar(int64_t self)
   return pos;
 }
 
-// @f4 0x1419ec2c0
+// @f4 0x1419ec2c0  Havok/common/serialize/util/xml/hkParserBuffer.inl:60
 struct hkParserBuffer {
     uint8_t unk00[0x18];
     const uint8_t* m_pos;

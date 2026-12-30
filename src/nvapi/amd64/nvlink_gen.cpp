@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <atomic>
 
-// @f4 0x142938060
+// @f4 0x142938060  nvapi/sdk/_out/windows/nda-developer/amd64/nvlink_gen.cpp:851
 extern unsigned char criticalSectionInitialized;
 extern unsigned char g_Lock;
 
@@ -17,7 +17,7 @@ void InitCriticalSection()
     }
 }
 
-// @f4 0x142938090
+// @f4 0x142938090  nvapi/sdk/_out/windows/nda-developer/amd64/nvlink_gen.cpp:860
 namespace ns_DeInitCriticalSection {
 struct Tag {};
 

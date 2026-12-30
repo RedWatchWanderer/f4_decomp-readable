@@ -20,7 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412b0aa0
+// @f4 0x1412b0aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -33,7 +33,7 @@ bool SleepWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_SleepWaitMenu_lambda_3917b636_operator_call
 
-// @f4 0x1412b0af0
+// @f4 0x1412b0af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SleepWaitMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool SleepWaitMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_SleepWaitMenu_lambda_4b841932_operator_call
 
-// @f4 0x1412b0b40
+// @f4 0x1412b0b40  game/interface/menus/SleepWaitMenu.cpp:57
 namespace ns_HoursPassed_RegisterSink {
 struct Object;
 struct Owner;
@@ -67,7 +67,7 @@ void HoursPassed_RegisterSink(Object* apSink)
 }
 }   // namespace ns_HoursPassed_RegisterSink
 
-// @f4 0x1412b0b70
+// @f4 0x1412b0b70  game/interface/menus/SleepWaitMenu.cpp:62
 extern void* HoursPassed_QEventSource();
 extern void BSTEventSource_HoursPassed_Event_UnregisterSink(void* manager, void* object);
 // src: reasoned name; forwards an object to a lazily initialized singleton manager.
@@ -76,7 +76,7 @@ void DispatchObjectToSingletonManager(void* object)
     BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), object);
 }
 
-// @f4 0x1412b1380
+// @f4 0x1412b1380  game/interface/menus/SleepWaitMenu.cpp:259
 namespace ns_SleepWaitMenu_OnButtonEventRelease {
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
@@ -134,7 +134,7 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 }
 }   // namespace ns_SleepWaitMenu_OnButtonEventRelease
 
-// @f4 0x1412b1470
+// @f4 0x1412b1470  game/interface/menus/SleepWaitMenu.cpp:233
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void SleepWaitMenu_MapCodeObjectFunctions(void* apArg1)
@@ -143,7 +143,7 @@ void SleepWaitMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "Cancel", 1);
 }
 
-// @f4 0x1412b14b0
+// @f4 0x1412b14b0  game/interface/menus/SleepWaitMenu.cpp:241
 namespace ns_SleepWaitMenu_Call {
 class BSFixedString;
 
@@ -189,7 +189,7 @@ void SleepWaitMenu::Call(const Params& params)
 }
 }   // namespace ns_SleepWaitMenu_Call
 
-// @f4 0x1412b1650
+// @f4 0x1412b1650  game/interface/menus/SleepWaitMenu.cpp:339
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18;
@@ -205,7 +205,7 @@ int CopyRecordByte(Record* record, const unsigned char* value)
     return 0;
 }
 
-// @f4 0x1412b1660
+// @f4 0x1412b1660  game/interface/menus/SleepWaitMenu.cpp:328
 namespace ns_SleepWaitMenu_UpdateCurrentTime {
 struct SleepWaitMenu
 {
@@ -261,7 +261,7 @@ void SleepWaitMenu::UpdateCurrentTime()
 }
 }   // namespace ns_SleepWaitMenu_UpdateCurrentTime
 
-// @f4 0x1412b18d0
+// @f4 0x1412b18d0  game/ai/AIProcess.h:1380
 namespace ns_SleepWaitMenu_lambda_ce429ba9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -274,7 +274,7 @@ int SleepWaitMenu_lambda_ce429ba9_operator_call(Target** slot)
 }
 }   // namespace ns_SleepWaitMenu_lambda_ce429ba9_operator_call
 
-// @f4 0x1412b1900
+// @f4 0x1412b1900  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -285,7 +285,7 @@ int SleepWaitMenu_lambda_8575f60f_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x1412b1920
+// @f4 0x1412b1920  game/interface/menus/SleepWaitMenu.cpp:50
 namespace ns_HoursPassed_QEventSource {
 struct Array
 {
@@ -331,7 +331,7 @@ EventSource* HoursPassed_QEventSource()
 }
 }   // namespace ns_HoursPassed_QEventSource
 
-// @f4 0x1412b19c0
+// @f4 0x1412b19c0  game/interface/menus/SleepWaitMenu.cpp:67
 namespace ns_HoursPassed_NotifyOfHoursPassed {
 char* HoursPassed_QEventSource();
 void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
@@ -346,7 +346,7 @@ void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 }
 }   // namespace ns_HoursPassed_NotifyOfHoursPassed
 
-// @f4 0x1412b1a00
+// @f4 0x1412b1a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SleepWaitMenu_lambda_47ef62d3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -359,7 +359,7 @@ bool SleepWaitMenu_lambda_47ef62d3_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_SleepWaitMenu_lambda_47ef62d3_operator_call
 
-// @f4 0x1412b1a80
+// @f4 0x1412b1a80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SleepWaitMenu_lambda_740dba3e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -372,7 +372,7 @@ bool SleepWaitMenu_lambda_740dba3e_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_SleepWaitMenu_lambda_740dba3e_operator_call
 
-// @f4 0x1412b1b10
+// @f4 0x1412b1b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SleepWaitMenu_lambda_b5c52bef_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -399,7 +399,7 @@ bool SleepWaitMenu_lambda_b5c52bef_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_SleepWaitMenu_lambda_b5c52bef_operator_call
 
-// @f4 0x1412b1b60
+// @f4 0x1412b1b60  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -417,7 +417,7 @@ bool SleepWaitMenu_lambda_b5c52bef_helper_func_cdecl(ManagedObject* const& objec
     return true;
 }
 
-// @f4 0x1412b1be0
+// @f4 0x1412b1be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SleepWaitMenu_lambda_9bbf6825_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -430,7 +430,7 @@ bool SleepWaitMenu_lambda_9bbf6825_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SleepWaitMenu_lambda_9bbf6825_operator_call
 
-// @f4 0x1412b1c00
+// @f4 0x1412b1c00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -442,7 +442,7 @@ bool SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SleepWaitMenu_lambda_9bbf6825_helper_func_cdecl
 
-// @f4 0x1412b1c70
+// @f4 0x1412b1c70  game/ai/AIProcess.h:1441
 namespace ns_SleepWaitMenu_lambda_5e040b70_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -458,7 +458,7 @@ int SleepWaitMenu_lambda_5e040b70_operator_call(const EntryFilter* self, const v
 }
 }   // namespace ns_SleepWaitMenu_lambda_5e040b70_operator_call
 
-// @f4 0x1412b1cb0
+// @f4 0x1412b1cb0  game/ai/AIProcess.h:1453
 namespace ns_SleepWaitMenu_lambda_5dc8ed87_operator_call {
 // One weapon equipped on an actor.  src: PDB 1.10.155
 struct EquippedWeapon;
@@ -489,7 +489,7 @@ __int64 SleepWaitMenu_lambda_5dc8ed87_operator_call(const EquippedWeaponCollecto
 }
 }   // namespace ns_SleepWaitMenu_lambda_5dc8ed87_operator_call
 
-// @f4 0x1412b1cf0
+// @f4 0x1412b1cf0  game/ai/AIProcess.h:1441
 namespace ns_SleepWaitMenu_lambda_351f9c8f_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -513,7 +513,7 @@ uint32_t SleepWaitMenu_lambda_351f9c8f_operator_call(Functor* self, Form** arEqu
 }
 }   // namespace ns_SleepWaitMenu_lambda_351f9c8f_operator_call
 
-// @f4 0x1412b1d50
+// @f4 0x1412b1d50  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -529,7 +529,7 @@ int32_t Find_HoursPassed_Event_ArrayEqualFunctor(BSTPointerArray* array, void* c
     return index;
 }
 
-// @f4 0x1412b1da0
+// @f4 0x1412b1da0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HoursPassed_Event {
 struct PointerArray {
     void** elements;
@@ -549,7 +549,7 @@ int32_t Find_BSTEventSink_HoursPassed_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_HoursPassed_Event
 
-// @f4 0x1412b1df0
+// @f4 0x1412b1df0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HoursPassed_Event_ArrayEqualFunctor {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -576,7 +576,7 @@ bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& arArray, BSTEventSinkHours
 }
 }   // namespace ns_IsInArray_HoursPassed_Event_ArrayEqualFunctor
 
-// @f4 0x1412b1e50
+// @f4 0x1412b1e50  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HoursPassed_Event {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -598,7 +598,7 @@ bool IsInArray(BSTEventSinkHoursPassed_EventPtrArray& arArray, BSTEventSinkHours
 }
 }   // namespace ns_IsInArray_BSTEventSink_HoursPassed_Event
 
-// @f4 0x1412b1eb0
+// @f4 0x1412b1eb0  bscore/BSTGlobalEvent.h:58
 struct RegistryEntry;
 struct RegistryStorage;
 struct RegistryKey;
@@ -629,7 +629,7 @@ RegistryEntry* BSTGlobalEvent_RegisterSink_BGSAppPausedEvent(const RegistryKey* 
     return BSTEventSource_BGSAppPausedEvent_RegisterSink(&registry->entries, key);
 }
 
-// @f4 0x1412b1f20
+// @f4 0x1412b1f20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -651,7 +651,7 @@ RecordArray* BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_ctor(
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1412b1f70
+// @f4 0x1412b1f70  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HoursPassed_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -694,7 +694,7 @@ LockedLists1412B1F70::LockedLists1412B1F70() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HoursPassed_Event_ctor
 
-// @f4 0x1412b1fe0
+// @f4 0x1412b1fe0  bsmenu/tmenufactory.h:39
 struct UI;
 struct UIPool;
 struct Menu;
@@ -716,7 +716,7 @@ Registration* TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor(Registration
     return registration;
 }
 
-// @f4 0x1412b2060
+// @f4 0x1412b2060  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -866,7 +866,7 @@ void *ObjectStub::SleepWaitMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x1412b2270
+// @f4 0x1412b2270  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -887,7 +887,7 @@ uint32_t BSTEventSinkHoursPassed_EventPtrArray::Add(BSTEventSinkHoursPassed_Even
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x1412b22d0
+// @f4 0x1412b22d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HoursPassed {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -905,7 +905,7 @@ uint32_t BSTEventSinkHoursPassed_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_HoursPassed
 
-// @f4 0x1412b2310
+// @f4 0x1412b2310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -926,7 +926,7 @@ void BSTEventSinkHoursPassed_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412b23c0
+// @f4 0x1412b23c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_HoursPassed {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_HoursPassed()
@@ -934,7 +934,7 @@ void BSTArray_DestructItems_HoursPassed()
 }
 }   // namespace ns_BSTArray_DestructItems_HoursPassed
 
-// @f4 0x1412b23d0
+// @f4 0x1412b23d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkHoursPassed_Event;  // BSTEventSink<HoursPassed::Event>
 
@@ -950,7 +950,7 @@ void BSTEventSinkHoursPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1412b2400
+// @f4 0x1412b2400  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HoursPassed_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1092,7 +1092,7 @@ void Unknown::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_HoursPassed_Event_Notify
 
-// @f4 0x1412b2710
+// @f4 0x1412b2710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSAppPausedEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1187,7 +1187,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BGSAppPausedEvent_RegisterSink
 
-// @f4 0x1412b28c0
+// @f4 0x1412b28c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HoursPassed_Event_RegisterSink {
 struct PointerArray
 {
@@ -1257,7 +1257,7 @@ void BSTEventSource_HoursPassed_Event_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_HoursPassed_Event_RegisterSink
 
-// @f4 0x1412b2a70
+// @f4 0x1412b2a70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArrayBase_MoveItems(uint32_t* count, void* data, uint32_t index, uint32_t endIndex, uint32_t moveCount,
                    uint32_t elementSize);
@@ -1281,7 +1281,7 @@ void PointerArray::BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSTEventSink_HoursPassed_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x1412b2ad0
+// @f4 0x1412b2ad0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BGSAppPausedEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1355,7 +1355,7 @@ void BSTEventSource_BGSAppPausedEvent_UnregisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_BGSAppPausedEvent_UnregisterSink
 
-// @f4 0x1412b2c70
+// @f4 0x1412b2c70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HoursPassed_Event_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1429,7 +1429,7 @@ void BSTEventSource_HoursPassed_Event_UnregisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_HoursPassed_Event_UnregisterSink
 
-// @f4 0x142acec70
+// @f4 0x142acec70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu();
@@ -1449,7 +1449,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepW
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SleepWaitMenu
 
-// @f4 0x142aceca0
+// @f4 0x142aceca0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1458,7 +1458,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142acecb0
+// @f4 0x142acecb0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1472,7 +1472,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142aced00
+// @f4 0x142aced00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu();
@@ -1483,7 +1483,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu
 
-// @f4 0x142aced10
+// @f4 0x142aced10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu();
@@ -1494,7 +1494,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu
 
-// @f4 0x142aced20
+// @f4 0x142aced20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu();
@@ -1505,7 +1505,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu
 
-// @f4 0x142aced30
+// @f4 0x142aced30  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu();
 
@@ -1514,7 +1514,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu);
 }
 
-// @f4 0x142aced40
+// @f4 0x142aced40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SleepWaitMenu {
 extern float DEG_1_SleepWaitMenu;
 extern float real_41700000;
@@ -1526,7 +1526,7 @@ void init_DEG_15_SleepWaitMenu()
 }
 }   // namespace ns_init_DEG_15_SleepWaitMenu
 
-// @f4 0x142aced60
+// @f4 0x142aced60  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SleepWaitMenu {
 extern float DEG_TO_RAD_SleepWaitMenu;
 extern float DEG_1_SleepWaitMenu;
@@ -1537,7 +1537,7 @@ void init_DEG_1_SleepWaitMenu()
 }
 }   // namespace ns_init_DEG_1_SleepWaitMenu
 
-// @f4 0x142aced80
+// @f4 0x142aced80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SleepWaitMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1546,7 +1546,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SleepWaitMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SleepWaitMenu, 0);
 }
 
-// @f4 0x142aced90
+// @f4 0x142aced90  bshavok/bhkconvert.h:58
 extern const float real_3f800000;
 extern float fHk2BSScaleSC_SleepWaitMenu;
 extern float fBS2HkScaleSC_SleepWaitMenu;
@@ -1557,7 +1557,7 @@ void init_bhkConvert_fBS2HkScaleSC_SleepWaitMenu()
     fBS2HkScaleSC_SleepWaitMenu = real_3f800000 / fHk2BSScaleSC_SleepWaitMenu;
 }
 
-// @f4 0x142acedb0
+// @f4 0x142acedb0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SleepWaitMenu {
 extern float DEG_15_SleepWaitMenu;
 extern float fMaxAngleToConsiderForwardC_SleepWaitMenu;
@@ -1568,7 +1568,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SleepWaitMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SleepWaitMenu
 
-// @f4 0x142acedd0
+// @f4 0x142acedd0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_SleepWaitMenu {
 extern float DEG_15_SleepWaitMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_SleepWaitMenu;
@@ -1579,7 +1579,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_SleepWaitMenu
 
-// @f4 0x142acedf0
+// @f4 0x142acedf0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SleepWaitMenu {
 extern float DEG_1_SleepWaitMenu;
 extern float fSmallAngleS_SleepWaitMenu;
@@ -1590,7 +1590,7 @@ void init_Movement_Constants_fSmallAngleS_SleepWaitMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SleepWaitMenu
 
-// @f4 0x142acee10
+// @f4 0x142acee10  bspathfinding/MovementDefines.h:208
 extern float DEG_1_SleepWaitMenu;
 extern float fSmallAngleSpeedS_SleepWaitMenu;
 
@@ -1599,7 +1599,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SleepWaitMenu()
     fSmallAngleSpeedS_SleepWaitMenu = DEG_1_SleepWaitMenu;
 }
 
-// @f4 0x142acee30
+// @f4 0x142acee30  game/interface/menus/SleepWaitMenu.cpp:33
 namespace ns_init_g_SleepWaitMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -1618,7 +1618,7 @@ uint64_t init_g_SleepWaitMenuFactory()
 }
 }   // namespace ns_init_g_SleepWaitMenuFactory
 
-// @f4 0x142aceed0
+// @f4 0x142aceed0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SleepWaitMenu {
 extern float fBS2HkScaleSC_SleepWaitMenu;
 extern float vBS2HkScaleSC_SleepWaitMenu;
@@ -1633,7 +1633,7 @@ void init_bhkConvert_vBS2HkScaleSC_SleepWaitMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SleepWaitMenu
 
-// @f4 0x142acef00
+// @f4 0x142acef00  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SleepWaitMenu {
 extern float fHk2BSScaleSC_SleepWaitMenu;
 extern float vHk2BSScaleSC_SleepWaitMenu;

@@ -11,7 +11,7 @@
 #include <new>
 #include "shared/NiColorA.h"
 
-// @f4 0x141d06f40
+// @f4 0x141d06f40  bsmain/BSShapeConstructor.cpp:594
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

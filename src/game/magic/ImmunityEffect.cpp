@@ -14,7 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5f790
+// @f4 0x140c5f790  bsmain/BSModelDB.h:365
 namespace ns_ImmunityEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -31,7 +31,7 @@ PairB220* ImmunityEffect_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, v
 }
 }   // namespace ns_ImmunityEffect_lambda_3763db3e_ctor
 
-// @f4 0x140c5f7b0
+// @f4 0x140c5f7b0  bsmain/BSModelDB.h:365
 namespace ns_ImmunityEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -57,7 +57,7 @@ bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **arEntry)
 }
 }   // namespace ns_ImmunityEffect_lambda_3763db3e_operator_call
 
-// @f4 0x140c5f7f0
+// @f4 0x140c5f7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -67,7 +67,7 @@ unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsi
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_ctor
 
-// @f4 0x140c5f800
+// @f4 0x140c5f800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -80,7 +80,7 @@ bool ImmunityEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_ImmunityEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5f850
+// @f4 0x140c5f850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
@@ -111,7 +111,7 @@ char ImmunityEffect_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** 
 }
 }   // namespace ns_ImmunityEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5f8b0
+// @f4 0x140c5f8b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_6063a572_operator_call {
 struct Manager {
     char pad000[0x200];
@@ -138,7 +138,7 @@ bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(void* const* aHa
 }
 }   // namespace ns_ImmunityEffect_lambda_6063a572_operator_call
 
-// @f4 0x140c5f930
+// @f4 0x140c5f930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -151,7 +151,7 @@ bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call
 
-// @f4 0x140c5f9b0
+// @f4 0x140c5f9b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -162,7 +162,7 @@ bool ImmunityEffect_lambda_a18914ab_operator_call(unsigned int* apValue, void** 
 	return false;
 }
 
-// @f4 0x140c5fa40
+// @f4 0x140c5fa40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -175,7 +175,7 @@ bool ImmunityEffect_lambda_baaff5bf_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call
 
-// @f4 0x140c5fa60
+// @f4 0x140c5fa60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -187,7 +187,7 @@ bool ImmunityEffect_lambda_baaff5bf_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl
 
-// @f4 0x140c5fab0
+// @f4 0x140c5fab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_5a00c5f8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -207,7 +207,7 @@ bool ImmunityEffect_lambda_5a00c5f8_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_ImmunityEffect_lambda_5a00c5f8_operator_call
 
-// @f4 0x140c5fb00
+// @f4 0x140c5fb00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -225,7 +225,7 @@ bool ImmunityEffect_lambda_5a00c5f8_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x140c5fb60
+// @f4 0x140c5fb60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_aeed3b54_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -245,7 +245,7 @@ bool ImmunityEffect_lambda_aeed3b54_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_ImmunityEffect_lambda_aeed3b54_operator_call
 
-// @f4 0x140c5fbb0
+// @f4 0x140c5fbb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_aeed3b54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -265,7 +265,7 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_ImmunityEffect_lambda_aeed3b54_helper_func_cdecl
 
-// @f4 0x140c5fc10
+// @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
 void ValueModifierEffect_ctor();
 char* ActiveEffect_QEffectSetting(char*);
@@ -313,7 +313,7 @@ void* ScalarDeletingDestructor(ImmunityEffect* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x140c5fcd0
+// @f4 0x140c5fcd0  game/magic/ImmunityEffect.cpp:50
 namespace ns_ImmunityEffect_Instantiate {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -371,7 +371,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_ImmunityEffect_Instantiate
 
-// @f4 0x142a96140
+// @f4 0x142a96140  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect();
@@ -391,7 +391,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Immuni
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect
 
-// @f4 0x142a96170
+// @f4 0x142a96170  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ImmunityEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -402,7 +402,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ImmunityEffect
 
-// @f4 0x142a96180
+// @f4 0x142a96180  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -414,7 +414,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect
 
-// @f4 0x142a96190
+// @f4 0x142a96190  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -424,7 +424,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect);
 }
 
-// @f4 0x142a961a0
+// @f4 0x142a961a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -436,7 +436,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect
 
-// @f4 0x142a961b0
+// @f4 0x142a961b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ImmunityEffect {
 extern float DEG_1_ImmunityEffect;
 extern float real_41700000;
@@ -448,7 +448,7 @@ void init_DEG_15_ImmunityEffect()
 }
 }   // namespace ns_init_DEG_15_ImmunityEffect
 
-// @f4 0x142a961d0
+// @f4 0x142a961d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ImmunityEffect {
 extern float DEG_TO_RAD_ImmunityEffect;
 extern float DEG_1_ImmunityEffect;
@@ -459,7 +459,7 @@ void init_DEG_1_ImmunityEffect()
 }
 }   // namespace ns_init_DEG_1_ImmunityEffect
 
-// @f4 0x142a961f0
+// @f4 0x142a961f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ImmunityEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -468,7 +468,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ImmunityEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ImmunityEffect, 0);
 }
 
-// @f4 0x142a96200
+// @f4 0x142a96200  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ImmunityEffect {
 extern float fHk2BSScaleSC_ImmunityEffect;
 extern float fBS2HkScaleSC_ImmunityEffect;
@@ -480,7 +480,7 @@ float init_bhkConvert_fBS2HkScaleSC_ImmunityEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ImmunityEffect
 
-// @f4 0x142a96220
+// @f4 0x142a96220  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ImmunityEffect {
 extern float DEG_15_ImmunityEffect;
 extern float fMaxAngleToConsiderForwardC_ImmunityEffect;
@@ -491,7 +491,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ImmunityEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ImmunityEffect
 
-// @f4 0x142a96240
+// @f4 0x142a96240  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ImmunityEffect {
 extern float DEG_1_ImmunityEffect;
 extern float fSmallAngleS_ImmunityEffect;
@@ -502,7 +502,7 @@ void init_Movement_Constants_fSmallAngleS_ImmunityEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ImmunityEffect
 
-// @f4 0x142a96260
+// @f4 0x142a96260  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ImmunityEffect;
 extern float fSmallAngleSpeedS_ImmunityEffect;
 
@@ -511,7 +511,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ImmunityEffect()
     fSmallAngleSpeedS_ImmunityEffect = DEG_1_ImmunityEffect;
 }
 
-// @f4 0x142a96280
+// @f4 0x142a96280  game/magic/ImmunityEffect.cpp:59
 namespace ns_init_immunityRegistrar {
 extern unsigned char immunityRegistrar[];
 
@@ -525,7 +525,7 @@ void init_immunityRegistrar()
 }
 }   // namespace ns_init_immunityRegistrar
 
-// @f4 0x142a962b0
+// @f4 0x142a962b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ImmunityEffect {
 extern float fBS2HkScaleSC_ImmunityEffect;
 extern float vBS2HkScaleSC_ImmunityEffect;
@@ -540,7 +540,7 @@ void init_bhkConvert_vBS2HkScaleSC_ImmunityEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ImmunityEffect
 
-// @f4 0x142a962e0
+// @f4 0x142a962e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ImmunityEffect {
 extern float fHk2BSScaleSC_ImmunityEffect;
 extern float vHk2BSScaleSC_ImmunityEffect;

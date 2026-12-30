@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419292c0
+// @f4 0x1419292c0  Havok/common/visualize/shape/hkDisplayConvex.cpp:13
 // addr: 0x1419292c0
 // src: reasoned constructor sequence
 
@@ -47,7 +47,7 @@ DisplayConvex* hkDisplayConvex_ctor(DisplayConvex* self, void* geom)
     return self;
 }
 
-// @f4 0x141929320
+// @f4 0x141929320  Havok/common/visualize/shape/hkDisplayConvex.cpp:19
 namespace ns_hkDisplayConvex_buildGeometry {
 // src: PC_PDB_2019 (hkDisplayConvex), 112 bytes
 class hkDisplayConvex {
@@ -62,7 +62,7 @@ void hkDisplayConvex::buildGeometry()
 }
 }   // namespace ns_hkDisplayConvex_buildGeometry
 
-// @f4 0x141929330
+// @f4 0x141929330  Havok/common/visualize/shape/hkDisplayConvex.cpp:25
 class hkGeometry : public hkReferencedObject {
 public:
   struct Triangle {
@@ -101,7 +101,7 @@ void hkDisplayConvex::getWireframeGeometry(hkArrayBase<hkVector4f> &lines,
   }
 }
 
-// @f4 0x141929550
+// @f4 0x141929550  Havok/common/visualize/shape/hkDisplayConvex.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

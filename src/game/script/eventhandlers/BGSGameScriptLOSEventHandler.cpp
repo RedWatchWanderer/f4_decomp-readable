@@ -27,7 +27,7 @@
 #include "types/BSStorage.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14132fd00
+// @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -40,7 +40,7 @@ bool BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call(unsigned int* ap
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call
 
-// @f4 0x14132fd50
+// @f4 0x14132fd50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptLOSEventHandler_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -60,7 +60,7 @@ bool BGSGameScriptLOSEventHandler_lambda_4b841932_operator_call(void* context, M
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_4b841932_operator_call
 
-// @f4 0x14132fda0
+// @f4 0x14132fda0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:605
 namespace ns_GameScript_LOSEventHandler_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator {
 public:
@@ -147,7 +147,7 @@ LOSEventHandler::LOSEventHandler() throw()
 }
 }   // namespace ns_GameScript_LOSEventHandler_ctor
 
-// @f4 0x14132fe50
+// @f4 0x14132fe50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:611
 namespace ns_GameScript_LOSEventHandler_dtor {
 void BSTArray_dtor_LOSEventData(char*);
 extern char GameScript_LOSEventHandler_vftable[];
@@ -170,7 +170,7 @@ void GameScript_LOSEventHandler_dtor(char* self)
 }
 }   // namespace ns_GameScript_LOSEventHandler_dtor
 
-// @f4 0x141330810
+// @f4 0x141330810  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:778
 namespace ns_GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -228,7 +228,7 @@ void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(v
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent
 
-// @f4 0x1413309d0
+// @f4 0x1413309d0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:802
 namespace ns_GameScript_LOSEventHandler_UnregisterForLOSEvents {
 extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* owner);
@@ -283,7 +283,7 @@ void LOSEventHandler::GameScript_LOSEventHandler_UnregisterForLOSEvents(Entry* c
 }
 }   // namespace ns_GameScript_LOSEventHandler_UnregisterForLOSEvents
 
-// @f4 0x1413311d0
+// @f4 0x1413311d0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:949
 namespace ns_GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl {
 namespace BSScript {
 struct Object;
@@ -406,7 +406,7 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 }  // namespace GameScript
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl
 
-// @f4 0x141331360
+// @f4 0x141331360  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:260
 namespace ns_GameScript_Internal_LOSEventData_PreSave {
 // Does nothing (an empty override or callback).
 void GameScript_Internal_LOSEventData_PreSave()
@@ -414,7 +414,7 @@ void GameScript_Internal_LOSEventData_PreSave()
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_PreSave
 
-// @f4 0x141331370
+// @f4 0x141331370  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:270
 namespace ns_GameScript_Internal_LOSEventData_Save {
 struct StreamBuffer;
 struct BSStorage;
@@ -536,7 +536,7 @@ fail:
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Save
 
-// @f4 0x141331950
+// @f4 0x141331950  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:399
 namespace ns_GameScript_Internal_LOSDetectionEventData_Update {
 
 // Only the form type byte is needed here.
@@ -614,7 +614,7 @@ bool LOSDetectionEventData::Process(void* arPerformedLOSCheck, BSScript::IObject
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_Update
 
-// @f4 0x141331bb0
+// @f4 0x141331bb0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:450
 namespace ns_GameScript_Internal_LOSDetectionEventData_DumpToLogIfMatches {
 // src: PC_PDB_2019 0x141331bb0
 // GameScript::Internal::LOSDetectionEventData::DumpToLogIfMatches (Game/Script/EventHandlers/BGSGameScriptLOSEventHandler.cpp):
@@ -753,7 +753,7 @@ void GameScript::Internal::LOSDetectionEventData::DumpToLogIfMatches(const char*
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_DumpToLogIfMatches
 
-// @f4 0x141331ca0
+// @f4 0x141331ca0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:482
 namespace ns_GameScript_Internal_LOSDirectEventData_Update {
 class TESObjectREFR;
 template<class Signature>
@@ -830,7 +830,7 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_Update
 
-// @f4 0x141331d80
+// @f4 0x141331d80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:563
 namespace ns_GameScript_Internal_LOSDirectEventData_PreSave {
 // The save string table.  src: PC_PDB_2019
 class WritableStringTable
@@ -880,7 +880,7 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_PreSave
 
-// @f4 0x141331de0
+// @f4 0x141331de0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:575
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
 
 struct WritableStringTable
@@ -941,7 +941,7 @@ bool GameScript_Internal_LOSDirectEventData_Save(LOSDirectEventData* holder, BSS
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_Save
 
-// @f4 0x141332010
+// @f4 0x141332010  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:533
 namespace ns_GameScript_Internal_LOSDirectEventData_DumpToLogIfMatches {
 // src: PC_PDB_2019 0x141331bb0
 // GameScript::Internal::LOSDirectEventData::DumpToLogIfMatches (Game/Script/EventHandlers/BGSGameScriptLOSEventHandler.cpp):
@@ -1080,7 +1080,7 @@ void GameScript::Internal::LOSDirectEventData::DumpToLogIfMatches(const char* ap
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_DumpToLogIfMatches
 
-// @f4 0x141332100
+// @f4 0x141332100  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:593
 namespace ns_GameScript_Internal_LOSDirectEventData_Load {
 // Serialization context that hands out the underlying storage interface.  src: reasoned name
 class IVMSaveLoadInterface {
@@ -1130,7 +1130,7 @@ bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, voi
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_Load
 
-// @f4 0x1413321b0
+// @f4 0x1413321b0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:297
 namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call {
 extern uint8_t str_Unknown_LOS_event_type_u[];
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1147,7 +1147,7 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,u
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call
 
-// @f4 0x141332210
+// @f4 0x141332210  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:367
 namespace ns_BGSGameScriptLOSEventHandler_lambda_89635543_operator_call {
 extern char str_Object_with_save_ID_0x_016I64X_is_missin_8[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
@@ -1163,7 +1163,7 @@ void BGSGameScriptLOSEventHandler_lambda_89635543_operator_call(void* apArg1, vo
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_89635543_operator_call
 
-// @f4 0x1413322d0
+// @f4 0x1413322d0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:457
 namespace ns_BGSGameScriptLOSEventHandler_lambda_30da130d_operator_call {
 // Formats a cached line-of-sight detection error message.  // src: PDB 1.10.155
 // <lambda_30da130d6d128b27909b9e97e0c6bf55>::operator()
@@ -1271,7 +1271,7 @@ void FormatLOSDetectionMessage(MessageArgs* args, BSFixedString* arMessage)
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_30da130d_operator_call
 
-// @f4 0x141332450
+// @f4 0x141332450  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:540
 namespace ns_BGSGameScriptLOSEventHandler_lambda_148b56cf_operator_call {
 class BSFixedString {
 public:
@@ -1364,7 +1364,7 @@ void LOSMessageLambda::operator()(BSFixedString& arMessage) const throw()
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_148b56cf_operator_call
 
-// @f4 0x141332940
+// @f4 0x141332940  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:862
 namespace ns_BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call {
 class Result;
 
@@ -1461,7 +1461,7 @@ Result* BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call(Wrapper* obje
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_5ae089e4_operator_call
 
-// @f4 0x1413329b0
+// @f4 0x1413329b0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:881
 namespace ns_BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call {
 class BSFixedString
 {
@@ -1490,7 +1490,7 @@ void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const char** a_p
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call
 
-// @f4 0x141332a40
+// @f4 0x141332a40  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:908
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, char* apCurEvent, char* arbRemove)
 {
@@ -1528,7 +1528,7 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, 
     return 1;
 }
 
-// @f4 0x141332b30
+// @f4 0x141332b30  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:954
 namespace ns_BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call {
 class LOSEventData {
 public:
@@ -1580,7 +1580,7 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t sel
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call
 
-// @f4 0x141332c10
+// @f4 0x141332c10  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1600,7 +1600,7 @@ bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* own
     return false;
 }
 
-// @f4 0x141332c90
+// @f4 0x141332c90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1613,7 +1613,7 @@ bool BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call(unsigned int* ap
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_8a37982f_operator_call
 
-// @f4 0x141332f50
+// @f4 0x141332f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptLOSEventHandler_lambda_00a70da8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1640,7 +1640,7 @@ bool BGSGameScriptLOSEventHandler_lambda_00a70da8_operator_call(void* context, E
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_00a70da8_operator_call
 
-// @f4 0x141332fa0
+// @f4 0x141332fa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptLOSEventHandler_lambda_00a70da8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1660,7 +1660,7 @@ bool BGSGameScriptLOSEventHandler_lambda_00a70da8_helper_func_cdecl(ManagedObjec
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_00a70da8_helper_func_cdecl
 
-// @f4 0x141333020
+// @f4 0x141333020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptLOSEventHandler_lambda_eabdc631_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1674,7 +1674,7 @@ bool BGSGameScriptLOSEventHandler_lambda_eabdc631_operator_call(void* context, v
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_eabdc631_operator_call
 
-// @f4 0x141333040
+// @f4 0x141333040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptLOSEventHandler_lambda_eabdc631_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1689,7 +1689,7 @@ bool BGSGameScriptLOSEventHandler_lambda_eabdc631_helper_func_cdecl(void* aHandl
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_eabdc631_helper_func_cdecl
 
-// @f4 0x141333070
+// @f4 0x141333070  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler {
 struct ObjectTypeInfo
 {
@@ -1806,7 +1806,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wr
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler
 
-// @f4 0x141333660
+// @f4 0x141333660  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_2dc86873 {
 struct BSFixedString {
   const char *pData;
@@ -1913,7 +1913,7 @@ void BSTArray_ConditionalRemove_lambda_2dc86873(EventList &list, const LOSVisito
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_2dc86873
 
-// @f4 0x141333a70
+// @f4 0x141333a70  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c89ef14c {
 struct LOSEventData {
   virtual ~LOSEventData();
@@ -2006,7 +2006,7 @@ void BSTArray_ConditionalRemove_lambda_c89ef14c(EventList &list, const LOSVisito
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_c89ef14c
 
-// @f4 0x141333f10
+// @f4 0x141333f10  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_072ca50f {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_vftable;
 
@@ -2035,7 +2035,7 @@ void BSScript_ErrorLogger_PostError_lambda_072ca50f(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_072ca50f
 
-// @f4 0x141333f90
+// @f4 0x141333f90  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_148b56cf {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_vftable;
 
@@ -2064,7 +2064,7 @@ void BSScript_ErrorLogger_PostError_lambda_148b56cf(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_148b56cf
 
-// @f4 0x141334010
+// @f4 0x141334010  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_30da130d {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_vftable;
 
@@ -2093,7 +2093,7 @@ void BSScript_ErrorLogger_PostError_lambda_30da130d(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_30da130d
 
-// @f4 0x141334090
+// @f4 0x141334090  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_19 {
 struct MessageObject {
     void* vtable;
@@ -2189,7 +2189,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_19
 
-// @f4 0x141334110
+// @f4 0x141334110  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507 {
 struct MessageObject {
     void* vtable;
@@ -2285,7 +2285,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507
 
-// @f4 0x141334190
+// @f4 0x141334190  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4 {
 struct MessageObject {
     void* vtable;
@@ -2381,7 +2381,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4
 
-// @f4 0x141334210
+// @f4 0x141334210  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543 {
 struct MessageObject {
     void* vtable;
@@ -2477,7 +2477,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543
 
-// @f4 0x1413342c0
+// @f4 0x1413342c0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_5016f41b {
 // A stored callback target keeps its callable and allocator in a heap block taken
 // from the engine's per-thread scrap memory.  src: RTTI (the block's vtable is
@@ -2556,7 +2556,7 @@ void std_Func_class_Do_alloc_lambda_5016f41b(ScrapFunctionHolder* holder, const 
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_5016f41b
 
-// @f4 0x141334390
+// @f4 0x141334390  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_5016f41b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_5016f41b;
@@ -2608,7 +2608,7 @@ void ThreadScrapFunction_5016f41b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_5016f41b
 
-// @f4 0x141334500
+// @f4 0x141334500  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_LOSEventData {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -2630,7 +2630,7 @@ RecordArray* BSTArray_ctor_LOSEventData(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_LOSEventData
 
-// @f4 0x141334640
+// @f4 0x141334640  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_vftable;
 
@@ -2653,7 +2653,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_ctor
 
-// @f4 0x141334680
+// @f4 0x141334680  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_vftable;
 
@@ -2676,7 +2676,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_ctor
 
-// @f4 0x1413346c0
+// @f4 0x1413346c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_vftable;
 
@@ -2699,7 +2699,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_ctor
 
-// @f4 0x141334700
+// @f4 0x141334700  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_vftable;
 
@@ -2722,7 +2722,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_ctor
 
-// @f4 0x141334740
+// @f4 0x141334740  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_vftable;
 
@@ -2745,7 +2745,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_ctor
 
-// @f4 0x141334780
+// @f4 0x141334780  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_vftable;
 
@@ -2768,7 +2768,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_ctor
 
-// @f4 0x141334830
+// @f4 0x141334830  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:174
 namespace ns_GameScript_Internal_LOSDetectionEventData_ctor {
 struct LOSDetectionEventData;
 struct Object2;
@@ -2810,7 +2810,7 @@ LOSDetectionEventData* GameScript_Internal_LOSDetectionEventData_ctor(LOSDetecti
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_ctor
 
-// @f4 0x1413348d0
+// @f4 0x1413348d0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:218
 namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer {
 // src: RTTI / vtable symbols in the executable
 extern void* GameScript_Internal_LOSEventData_vftable;
@@ -2851,7 +2851,7 @@ LOSDirectEventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer
 
-// @f4 0x141334960
+// @f4 0x141334960  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:204
 namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler {
 void BSFixedString_ctor(char*);
 extern char GameScript_Internal_LOSDirectEventData_vftable[];
@@ -2871,7 +2871,7 @@ char* GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler(c
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler
 
-// @f4 0x1413349e0
+// @f4 0x1413349e0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:56
 namespace ns_GameScript_Internal_LOSEventData_ctor {
 // The event-data vtable.  src: RTTI (??_7LOSEventData@Internal@GameScript@@6B@)
 extern "C" uint8_t GameScript_Internal_LOSEventData_vftable[];
@@ -2915,7 +2915,7 @@ LOSEventData* GameScript_Internal_LOSEventData_ctor(LOSEventData* self, ObjectRe
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_ctor
 
-// @f4 0x141334a40
+// @f4 0x141334a40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_LOSEventData {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -2955,7 +2955,7 @@ void BSTArray_dtor_LOSEventData(RefCountedItemArray* array)
 }
 }   // namespace ns_BSTArray_dtor_LOSEventData
 
-// @f4 0x141334b30
+// @f4 0x141334b30  bscore/bstscrapfunction.h:95
 namespace ns_BSTThreadScrapFunction_dtor_bool_TESObjectREFR {
 struct ObjectStub
 {
@@ -3054,7 +3054,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_dtor(void* object)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_dtor
 
-// @f4 0x141334c70
+// @f4 0x141334c70  VC/functional:516
 namespace ns_std_Func_class_dtor_Object_TESObjectREFR {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -3087,7 +3087,7 @@ void std_Func_class_dtor_Object_TESObjectREFR(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_Object_TESObjectREFR
 
-// @f4 0x141334cc0
+// @f4 0x141334cc0  VC/functional:637
 namespace ns_std_function_dtor_bool_TESObjectREFR {
 struct ObjectStub
 {
@@ -3129,7 +3129,7 @@ uint64_t GameScript_Internal_LOSDirectEventData_dtor(uint64_t self)
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_dtor
 
-// @f4 0x141334d50
+// @f4 0x141334d50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:62
 namespace ns_GameScript_Internal_LOSEventData_dtor {
 extern uint8_t GameScript_Internal_LOSEventData_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3161,7 +3161,7 @@ void GameScript_Internal_LOSEventData_dtor(uint64_t *self)
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_dtor
 
-// @f4 0x141334dd0
+// @f4 0x141334dd0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_LOSEventData {
 struct LOSEventData
 {
@@ -3184,7 +3184,7 @@ LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThi
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_LOSEventData
 
-// @f4 0x141334e10
+// @f4 0x141334e10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3220,7 +3220,7 @@ char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* self, c
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler
 
-// @f4 0x141334f30
+// @f4 0x141334f30  VC/functional:516
 namespace ns_std_Func_class_operator_call_Object_TESObjectREFR {
 namespace std
 {
@@ -3741,7 +3741,7 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
 }
 }   // namespace ns_GameScript_LOSEventHandler_scalar_deleting_dtor
 
-// @f4 0x141335560
+// @f4 0x141335560  bscore/BSTArray.inl:584
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -3767,7 +3767,7 @@ uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** value) {
     return index;
 }
 
-// @f4 0x1413355d0
+// @f4 0x1413355d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LOSEventData {
 struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>
 
@@ -3785,7 +3785,7 @@ uint32_t BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusive
 }
 }   // namespace ns_BSTArray_AddUninitialized_LOSEventData
 
-// @f4 0x141335620
+// @f4 0x141335620  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:225
 namespace ns_GameScript_Internal_LOSDirectEventData_ChangeNodes {
 // Assigns one fixed string to another.  src: traced callee
 extern "C" void BSFixedString_operator_assign(void* pDestination, void* pSource);
@@ -3809,7 +3809,7 @@ void LOSDirectEventData::ChangeNodes(void* asViewerNode, void* asTargetNode)
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ChangeNodes
 
-// @f4 0x141335650
+// @f4 0x141335650  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LOSEventData {
 struct LOSEventData {
     virtual void DeleteThis(uint32_t flags);
@@ -3844,7 +3844,7 @@ void BSTArray_Clear_LOSEventData(RefCountedArray* array, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_LOSEventData
 
-// @f4 0x1413356d0
+// @f4 0x1413356d0  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEventHandler(void* apThis)
@@ -3853,7 +3853,7 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptLOSEvent
 	return apThis;
 }
 
-// @f4 0x1413356f0
+// @f4 0x1413356f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_LOSEventData {
 class NiRefObject
 {
@@ -3887,7 +3887,7 @@ void BSTArray_DestructItems_LOSEventData(RefObjectPtrArray* a_array, uint32_t ai
 }
 }   // namespace ns_BSTArray_DestructItems_LOSEventData
 
-// @f4 0x141335740
+// @f4 0x141335740  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_GetErrorMsg {
 // src: PC_PDB_2019 0x141335740
 // BSScript::Internal::CachedErrorMessageImpl<lambda>::GetErrorMsg, for the line-of-sight events message
@@ -3959,7 +3959,7 @@ void CachedLineOfSightEventsMessage::GetErrorMsg(BSFixedString& arMessage) const
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_072ca50f_GetErrorMsg
 
-// @f4 0x141335810
+// @f4 0x141335810  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_GetErrorMsg {
 // BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_GetErrorMsg: CachedErrorMessageImpl<lambda>, virtual function slot 1. Builds the cached
 // message on first use (while it still equals the shared empty string, which is created once)
@@ -3999,7 +3999,7 @@ void CachedLambdaErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_1
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_148b56cf_GetErrorMsg
 
-// @f4 0x141335890
+// @f4 0x141335890  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
@@ -4026,7 +4026,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg(Messa
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg
 
-// @f4 0x141335910
+// @f4 0x141335910  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg {
 struct Object;
 struct Object2;
@@ -4079,7 +4079,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg(Object
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg
 
-// @f4 0x1413359c0
+// @f4 0x1413359c0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_GetErrorMsg {
 // src: PC_PDB_2019 0x1413359c0
 
@@ -4135,7 +4135,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_GetErrorMsg(Impl* 
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5ae089e4_GetErrorMsg
 
-// @f4 0x141335a70
+// @f4 0x141335a70  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg {
 // Stand-in for the engine's interned string.  The members below are the ctor, the
 // C-string assignment and the copy assignment (src: symbol map / RTTI).
@@ -4183,7 +4183,7 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetError
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg
 
-// @f4 0x141335b80
+// @f4 0x141335b80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:183
 namespace ns_GameScript_Internal_LOSDetectionEventData_LOSType {
 // src: RTTI (GameScript::Internal::LOSDetectionEventData)
 namespace GameScript {
@@ -4204,14 +4204,14 @@ int GameScript::Internal::LOSDetectionEventData::LOSType()
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_LOSType
 
-// @f4 0x141335b90
+// @f4 0x141335b90  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:232
 // src: reasoned - constant getter
 int GameScript_Internal_LOSDirectEventData_LOSType()
 {
     return 1;
 }
 
-// @f4 0x141335ba0
+// @f4 0x141335ba0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:68
 namespace ns_GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler {
 // A value holder: the pointer at 0x10.  src: reasoned name
 struct LOSEventData {
@@ -4231,7 +4231,7 @@ bool GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler(LOSEv
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler
 
-// @f4 0x141335bb0
+// @f4 0x141335bb0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:78
 namespace ns_GameScript_Internal_LOSEventData_Matches_uint64 {
 struct Arg1;
 struct LOSEventData;
@@ -4267,7 +4267,7 @@ unsigned char LOSEventData::Matches(Arg1* apObject, unsigned __int64 aViewer, un
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Matches_uint64
 
-// @f4 0x141335bd0
+// @f4 0x141335bd0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_LOSEventData {
 struct BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<GameScript::Internal::LOSEventData,BSTSmartPointerIntrusiveRefCount>
 
@@ -4283,7 +4283,7 @@ void BSTSmartPointerGameScript_Internal_LOSEventDataBSTSmartPointerIntrusiveRefC
 }
 }   // namespace ns_BSTArray_MoveItems_LOSEventData
 
-// @f4 0x141335c80
+// @f4 0x141335c80  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_LOSEventData {
 struct LOSEventData {
     virtual void* Destroy(uint32_t flags) = 0;
@@ -4327,7 +4327,7 @@ void BSTArray_Remove_LOSEventData(RefArray* array, uint32_t aiIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_Remove_LOSEventData
 
-// @f4 0x141335d70
+// @f4 0x141335d70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_LOSEventData {
 namespace GameScript {
 namespace Internal {
@@ -4383,7 +4383,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointerIntrusiveRefCount> >);
 }   // namespace ns_BSTArray_RemoveAt_LOSEventData
 
-// @f4 0x141335de0
+// @f4 0x141335de0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
@@ -4437,7 +4437,7 @@ Iterator Array::BSTArray_RemoveFast_GameScript_Internal_LOSEventData_BSTArrayIte
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
-// @f4 0x141335e50
+// @f4 0x141335e50  bscore/BSTArray.inl:1146
 struct Ref {
     void* vtbl;
     volatile long refCount;
@@ -4486,7 +4486,7 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     size -= count;
 }
 
-// @f4 0x141335f30
+// @f4 0x141335f30  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_5016f41b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_5016f41b;
@@ -4540,7 +4540,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5016f41b
 
-// @f4 0x141335fc0
+// @f4 0x141335fc0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ec6ecb62 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ec6ecb62;
@@ -4590,7 +4590,7 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ec6ecb62
 
-// @f4 0x141336040
+// @f4 0x141336040  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_5016f41b {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_5016f41b...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -4640,7 +4640,7 @@ void Lambda5016f41bFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_5016f41b
 
-// @f4 0x1413360a0
+// @f4 0x1413360a0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ec6ecb62 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ec6ecb62...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -4690,7 +4690,7 @@ void Lambdaec6ecb62FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ec6ecb62
 
-// @f4 0x141336100
+// @f4 0x141336100  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_5016f41b {
 struct Object;
 
@@ -4708,7 +4708,7 @@ void std_Func_impl_Do_call_lambda_5016f41b(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_5016f41b
 
-// @f4 0x141336110
+// @f4 0x141336110  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ec6ecb62 {
 void BGSGameScriptLOSEventHandler_lambda_ec6ecb62_operator_call(void*, void*, uint8_t, void*, void*);
 
@@ -4718,13 +4718,13 @@ void std_Func_impl_Do_call_lambda_ec6ecb62(void* apObj, void* _V0, uint8_t* _V1,
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ec6ecb62
 
-// @f4 0x141336130
+// @f4 0x141336130  VC/xrefwrap:326
 void* std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x141336140
+// @f4 0x141336140  VC/xrefwrap:321
 namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2 {
 void* std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2(void* value)
 {
@@ -4732,19 +4732,19 @@ void* std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2(voi
 }
 }   // namespace ns_std_Callable_base_lambda_5016f41b_0_Get_BGSGameScriptLOSEventHandler_2
 
-// @f4 0x141336150
+// @f4 0x141336150  VC/xrefwrap:326
 void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x141336160
+// @f4 0x141336160  VC/xrefwrap:321
 void* std_Callable_base_lambda_ec6ecb62_0_Get_BGSGameScriptLOSEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x141336170
+// @f4 0x141336170  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_5016f41b {
 struct UnkObject {
     uint64_t unk00;
@@ -4756,7 +4756,7 @@ void* std_Func_impl_Get_lambda_5016f41b(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_5016f41b
 
-// @f4 0x141336180
+// @f4 0x141336180  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ec6ecb62 {
 struct UnkObject {
     uint64_t unk00;
@@ -4768,7 +4768,7 @@ void* std_Func_impl_Get_lambda_ec6ecb62(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ec6ecb62
 
-// @f4 0x141336190
+// @f4 0x141336190  VC/functional:516
 namespace ns_std_Func_class_Local_Object_TESObjectREFR {
 class NiPointer {
 public:
@@ -4785,7 +4785,7 @@ bool NiPointer::std_Func_class_Local_Object_TESObjectREFR()
 }
 }   // namespace ns_std_Func_class_Local_Object_TESObjectREFR
 
-// @f4 0x1413361a0
+// @f4 0x1413361a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_5016f41b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_5016f41b;
@@ -4839,7 +4839,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5016f41b
 
-// @f4 0x141336230
+// @f4 0x141336230  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ec6ecb62 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ec6ecb62;
@@ -4889,7 +4889,7 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ec6ecb62
 
-// @f4 0x1413362c0
+// @f4 0x1413362c0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_5016f41b_RTTI_Type_Descriptor[];
@@ -4899,7 +4899,7 @@ void* std_Func_impl_Target_type_lambda_5016f41b()
     return lambda_5016f41b_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1413362d0
+// @f4 0x1413362d0  VC/functional:239
 namespace ns_std_Func_impl_Target_type_lambda_ec6ecb62 {
 // src: reasoned name
 
@@ -4911,7 +4911,7 @@ void* std_Func_impl_Target_type_lambda_ec6ecb62()
 }
 }   // namespace ns_std_Func_impl_Target_type_lambda_ec6ecb62
 
-// @f4 0x1413362e0
+// @f4 0x1413362e0  VC/functional:516
 namespace ns_std_Func_class_Tidy_Object_TESObjectREFR {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4944,7 +4944,7 @@ void std_Func_class_Tidy_Object_TESObjectREFR(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_Object_TESObjectREFR
 
-// @f4 0x141336310
+// @f4 0x141336310  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_5016f41b {
 class MemoryManager;
 
@@ -4969,7 +4969,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_5016f41b(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_5016f41b
 
-// @f4 0x141336360
+// @f4 0x141336360  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ec6ecb62 {
 class MemoryManager;
 
@@ -4994,7 +4994,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ec6ecb62(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ec6ecb62
 
-// @f4 0x1413363f0
+// @f4 0x1413363f0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_5016f41b {
 class MemoryManager;
 
@@ -5018,7 +5018,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_5016f41b(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_5016f41b
 
-// @f4 0x141336440
+// @f4 0x141336440  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ec6ecb62 {
 class MemoryManager;
 
@@ -5042,7 +5042,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ec6ecb62(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ec6ecb62
 
-// @f4 0x142ad3950
+// @f4 0x142ad3950  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler();
@@ -5062,7 +5062,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3980
+// @f4 0x142ad3980  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5071,7 +5071,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ad3990
+// @f4 0x142ad3990  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler();
@@ -5082,7 +5082,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad39a0
+// @f4 0x142ad39a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler();
@@ -5093,7 +5093,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptL
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad39b0
+// @f4 0x142ad39b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler {
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler;
 void atexit_atonexit(void *object);
@@ -5101,7 +5101,7 @@ void atexit_atonexit(void *object);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler); }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad39c0
+// @f4 0x142ad39c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSGameScriptLOSEventHandler {
 extern float DEG_1_BGSGameScriptLOSEventHandler;
 extern float DEG_15_BGSGameScriptLOSEventHandler;
@@ -5113,7 +5113,7 @@ void init_DEG_15_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_DEG_15_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad39e0
+// @f4 0x142ad39e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSGameScriptLOSEventHandler {
 extern float DEG_TO_RAD_BGSGameScriptLOSEventHandler;
 extern float DEG_1_BGSGameScriptLOSEventHandler;
@@ -5124,7 +5124,7 @@ void init_DEG_1_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_DEG_1_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3a00
+// @f4 0x142ad3a00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptLOSEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5133,7 +5133,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptLOSEventHandler()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptLOSEventHandler, 0);
 }
 
-// @f4 0x142ad3a10
+// @f4 0x142ad3a10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptLOSEventHandler;
 extern float fBS2HkScaleSC_BGSGameScriptLOSEventHandler;
@@ -5145,7 +5145,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3a30
+// @f4 0x142ad3a30  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSGameScriptLOSEventHandler;
 extern float fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler;
 
@@ -5154,7 +5154,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHa
     fMaxAngleToConsiderForwardC_BGSGameScriptLOSEventHandler = DEG_15_BGSGameScriptLOSEventHandler;
 }
 
-// @f4 0x142ad3a50
+// @f4 0x142ad3a50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptLOSEventHandler {
 extern float DEG_1_BGSGameScriptLOSEventHandler;
 extern float fSmallAngleS_BGSGameScriptLOSEventHandler;
@@ -5165,7 +5165,7 @@ void init_Movement_Constants_fSmallAngleS_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3a70
+// @f4 0x142ad3a70  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptLOSEventHandler {
 extern float DEG_1_BGSGameScriptLOSEventHandler;
 extern float fSmallAngleSpeedS_BGSGameScriptLOSEventHandler;
@@ -5176,7 +5176,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3a90
+// @f4 0x142ad3a90  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler {
 class BSFixedString;
 
@@ -5192,7 +5192,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3ac0
+// @f4 0x142ad3ac0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptLOSEventHandler[];
@@ -5207,7 +5207,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3af0
+// @f4 0x142ad3af0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:19
 namespace ns_init_sOnGainLOSEvent {
 class BSFixedString;
 extern BSFixedString sOnGainLOSEvent;
@@ -5223,7 +5223,7 @@ void init_sOnGainLOSEvent()
 }
 }   // namespace ns_init_sOnGainLOSEvent
 
-// @f4 0x142ad3b20
+// @f4 0x142ad3b20  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:20
 namespace ns_init_sOnLostLOSEvent {
 class BSFixedString;
 extern BSFixedString sOnLostLOSEvent;
@@ -5239,7 +5239,7 @@ void init_sOnLostLOSEvent()
 }
 }   // namespace ns_init_sOnLostLOSEvent
 
-// @f4 0x142ad3b50
+// @f4 0x142ad3b50  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptLOSEventHandler {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptLOSEventHandler;
@@ -5255,7 +5255,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3b80
+// @f4 0x142ad3b80  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptLOSEventHandler;
 
@@ -5269,7 +5269,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptLOSEventHandler);
 }
 
-// @f4 0x142ad3bb0
+// @f4 0x142ad3bb0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler[];
@@ -5284,7 +5284,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventH
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3be0
+// @f4 0x142ad3be0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSGameScriptLOSEventHandler;
@@ -5300,7 +5300,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3c10
+// @f4 0x142ad3c10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptLOSEventHandler {
 extern float fBS2HkScaleSC_BGSGameScriptLOSEventHandler;
 extern float vBS2HkScaleSC_BGSGameScriptLOSEventHandler;
@@ -5315,7 +5315,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptLOSEventHandler()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptLOSEventHandler
 
-// @f4 0x142ad3c40
+// @f4 0x142ad3c40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptLOSEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptLOSEventHandler;
 extern float vHk2BSScaleSC_BGSGameScriptLOSEventHandler;

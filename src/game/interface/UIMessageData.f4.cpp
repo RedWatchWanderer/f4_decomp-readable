@@ -23,7 +23,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412b9410
+// @f4 0x1412b9410  game/interface/UIMessageData.cpp:45
 namespace ns_SendUIMessage_ShowFaderMenu {
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1 };
 
@@ -151,7 +151,7 @@ void ShowFaderMenu(bool abFadeOut, bool abBlackFade, float afFadeDuration, bool 
 }
 }   // namespace ns_SendUIMessage_ShowFaderMenu
 
-// @f4 0x1412b9820
+// @f4 0x1412b9820  game/interface/UIMessageData.cpp:116
 namespace ns_SendUIMessage_SendInventoryUpdateMessage {
 // Record allocations made in this scope under the UI memory context.
 class MemoryContextScope
@@ -296,7 +296,7 @@ namespace SendUIMessage
 }
 }   // namespace ns_SendUIMessage_SendInventoryUpdateMessage
 
-// @f4 0x1412b9970
+// @f4 0x1412b9970  game/interface/UIMessageData.cpp:227
 namespace ns_SendUIRefHandleMessage {
 namespace BSStringPool { struct Entry; }
 
@@ -399,7 +399,7 @@ void SendUIRefHandleMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeT
 }
 }   // namespace ns_SendUIRefHandleMessage
 
-// @f4 0x1412b9a70
+// @f4 0x1412b9a70  game/interface/UIMessageData.cpp:240
 namespace ns_SendUITESFormMessage {
 enum UI_MESSAGE_TYPE {
     UI_MESSAGE_NONE = 0
@@ -478,7 +478,7 @@ void SendUITESFormMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeTyp
 }
 }   // namespace ns_SendUITESFormMessage
 
-// @f4 0x1412b9d30
+// @f4 0x1412b9d30  game/interface/UIMessageData.cpp:144
 namespace ns_DialogueMenuUtils_CloseMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -530,7 +530,7 @@ void CloseMenu()
 }
 }   // namespace ns_DialogueMenuUtils_CloseMenu
 
-// @f4 0x1412b9da0
+// @f4 0x1412b9da0  game/interface/UIMessageData.cpp:151
 namespace ns_DialogueMenuUtils_SetLookingAtSpeaker {
 // TLS index  // src: PDB 1.10.155
 extern unsigned tls_index;
@@ -630,7 +630,7 @@ void SetLookingAtSpeaker(bool aFlag) {
 }  // namespace DialogueMenuUtils
 }   // namespace ns_DialogueMenuUtils_SetLookingAtSpeaker
 
-// @f4 0x1412b9ec0
+// @f4 0x1412b9ec0  game/interface/UIMessageData.cpp:161
 namespace ns_DialogueMenuUtils_SetInDialogueCameraMode {
 // TLS index  // src: PDB 1.10.155
 extern unsigned tls_index;
@@ -730,7 +730,7 @@ void SetInDialogueCameraMode(bool aFlag) {
 }  // namespace DialogueMenuUtils
 }   // namespace ns_DialogueMenuUtils_SetInDialogueCameraMode
 
-// @f4 0x1412b9fe0
+// @f4 0x1412b9fe0  game/interface/UIMessageData.cpp:175
 namespace ns_DialogueMenuUtils_SetButtonText {
 class BSFixedString;
 class BSString;
@@ -788,7 +788,7 @@ void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,
 }
 }   // namespace ns_DialogueMenuUtils_SetButtonText
 
-// @f4 0x1412ba0f0
+// @f4 0x1412ba0f0  game/interface/UIMessageData.cpp:194
 namespace ns_DialogueMenuUtils_ShowButtons {
 class BSFixedString {
 public:
@@ -907,7 +907,7 @@ void DialogueMenuUtils::ShowButtons()
 }
 }   // namespace ns_DialogueMenuUtils_ShowButtons
 
-// @f4 0x1412ba200
+// @f4 0x1412ba200  game/interface/UIMessageData.cpp:204
 namespace ns_DialogueMenuUtils_HideButtons {
 class BSFixedString {
 public:
@@ -1026,7 +1026,7 @@ void DialogueMenuUtils::HideButtons()
 }
 }   // namespace ns_DialogueMenuUtils_HideButtons
 
-// @f4 0x1412ba310
+// @f4 0x1412ba310  game/interface/UIMessageData.cpp:214
 namespace ns_DialogueMenuUtils_ShowSpeechChallengeAnim {
 // The engine's interned string.  src: PC_PDB_2019
 class BSFixedString {
@@ -1104,7 +1104,7 @@ void ShowSpeechChallengeAnim()
 }
 }   // namespace ns_DialogueMenuUtils_ShowSpeechChallengeAnim
 
-// @f4 0x1412baa10
+// @f4 0x1412baa10  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_FaderData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1164,7 +1164,7 @@ void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* self, void* arMenu, int
 }
 }   // namespace ns_UIMessageQueue_AddMessage_FaderData
 
-// @f4 0x1412bab00
+// @f4 0x1412bab00  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1224,7 +1224,7 @@ void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(UIMessageQu
 }
 }   // namespace ns_UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData
 
-// @f4 0x1412babf0
+// @f4 0x1412babf0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_LoadingMenuData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1285,7 +1285,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 }
 }   // namespace ns_UIMessageQueue_AddMessage_LoadingMenuData
 
-// @f4 0x1412bace0
+// @f4 0x1412bace0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_RefHandleUIData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1346,7 +1346,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 }
 }   // namespace ns_UIMessageQueue_AddMessage_RefHandleUIData
 
-// @f4 0x1412badd0
+// @f4 0x1412badd0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_TESFormUIData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1407,7 +1407,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 }
 }   // namespace ns_UIMessageQueue_AddMessage_TESFormUIData
 
-// @f4 0x1412baf60
+// @f4 0x1412baf60  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1471,7 +1471,7 @@ DialogueMessagePtr UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessag
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData
 
-// @f4 0x1412bb4a0
+// @f4 0x1412bb4a0  game/interface/UIMessageData.h:350
 namespace ns_DialogueMenuUtils_DialogueMessageData_ctor {
 // src: PC_PDB_2019 0x1412bb4a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

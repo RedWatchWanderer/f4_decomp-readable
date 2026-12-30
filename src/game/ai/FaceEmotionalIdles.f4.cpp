@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include "types/MemoryManager.h"
 
-// @f4 0x1409c25f0
+// @f4 0x1409c25f0  game/ai/FaceEmotionalIdles.cpp:567
 namespace ns_SetupStateMachineData {
 void* operator new[](size_t);
 
@@ -77,7 +77,7 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
 }
 }   // namespace ns_SetupStateMachineData
 
-// @f4 0x1409c2bd0
+// @f4 0x1409c2bd0  game/ai/FaceEmotionalIdles.cpp:832
 // Loads the emotional idle states from a file: reads the whole file into a buffer, parses it and rebuilds the
 // phoneme and modifier tables from the states.
 

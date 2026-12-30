@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d0e0
+// @f4 0x14292d0e0  bssystemutilities/BSGameStreamUtility_Win32.cpp:18
 namespace ns_BSGameStreamUtility_QInstance {
 extern int S1_BSGameStreamUtility_Win32;
 extern unsigned char BSGameStreamUtility_vftable[];

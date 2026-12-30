@@ -33,7 +33,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x140737170
+// @f4 0x140737170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -47,7 +47,7 @@ bool BSTempEffectSPG_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call
 
-// @f4 0x1407371c0
+// @f4 0x1407371c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectSPG_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -67,7 +67,7 @@ bool BSTempEffectSPG_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BSTempEffectSPG_lambda_4b841932_operator_call
 
-// @f4 0x140737210
+// @f4 0x140737210  shared/tempeffects/BSTempEffectSPG.cpp:59
 namespace ns_BSTempEffectSPG_ctor {
 struct BSTempEffectSPG;
 
@@ -96,7 +96,7 @@ BSTempEffectSPG* BSTempEffectSPG_ctor(BSTempEffectSPG* apThis)
 }
 }   // namespace ns_BSTempEffectSPG_ctor
 
-// @f4 0x140737250
+// @f4 0x140737250  shared/tempeffects/BSTempEffectSPG.cpp:64
 namespace ns_BSTempEffectSPG_dtor {
 // A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: reasoned name
 struct BSGeometry
@@ -152,7 +152,7 @@ BSTempEffectSPG::~BSTempEffectSPG() throw()
 }
 }   // namespace ns_BSTempEffectSPG_dtor
 
-// @f4 0x1407372d0
+// @f4 0x1407372d0  shared/tempeffects/BSTempEffectSPG.cpp:70
 class BSTempEffectSPG_Detach_Handler
 {
 public:
@@ -245,7 +245,7 @@ void BSTempEffectSPG_Detach_Object::BSTempEffectSPG_Detach()
     }
 }
 
-// @f4 0x140737300
+// @f4 0x140737300  shared/tempeffects/BSTempEffectSPG.cpp:79
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTempEffectSPG_Update {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -338,7 +338,7 @@ bool BSTempEffectSPG::Update(float afTimeDelta)
 }   // namespace ns_BSTempEffectSPG_Update
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140737620
+// @f4 0x140737620  shared/tempeffects/BSTempEffectSPG.cpp:183
 namespace ns_BSTempEffectSPG_FadeOutSPG {
 struct Value0;
 
@@ -429,7 +429,7 @@ void BSTempEffectSPG_FadeOutSPG(unsigned __int64 apData, float afFadeOutTime)
 }
 }   // namespace ns_BSTempEffectSPG_FadeOutSPG
 
-// @f4 0x1407376d0
+// @f4 0x1407376d0  shared/tempeffects/BSTempEffectSPG.cpp:195
 extern "C" void BSTempEffect_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t count);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -480,7 +480,7 @@ extern "C" void BSTempEffectSPG_SaveGame(Src* self, Dst* dst)
     dst->size = idx;
 }
 
-// @f4 0x140737790
+// @f4 0x140737790  shared/tempeffects/BSTempEffectSPG.cpp:207
 namespace ns_BSTempEffectSPG_LoadGame {
 
 struct Reader;
@@ -518,7 +518,7 @@ void BSTempEffectSPG_LoadGame(BSTempEffectSPG* output, Reader* apLoadGameBuffer)
 }
 }   // namespace ns_BSTempEffectSPG_LoadGame
 
-// @f4 0x140737840
+// @f4 0x140737840  shared/tempeffects/BSTempEffectSPG.cpp:219
 namespace ns_BSTempEffectSPG_FinishLoadGame {
 namespace BSCRC32
 {
@@ -662,7 +662,7 @@ void BSTempEffectSPG::FinishLoadGame(BGSLoadGameBuffer*)
 }
 }   // namespace ns_BSTempEffectSPG_FinishLoadGame
 
-// @f4 0x140737940
+// @f4 0x140737940  shared/tempeffects/BSTempEffectSPG.cpp:144
 namespace ns_BSTempEffectSPG_CreateGeometry {
 uint64_t Sky_GetInstance();
 uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(uint64_t, float, float, uint64_t);
@@ -690,7 +690,7 @@ void BSTempEffectSPG_CreateGeometry(uint64_t self)
 }
 }   // namespace ns_BSTempEffectSPG_CreateGeometry
 
-// @f4 0x1407379b0
+// @f4 0x1407379b0  shared/tempeffects/BSTempEffectSPG.cpp:132
 namespace ns_BSTempEffectSPG_KeepVisible {
 class NiNode;
 
@@ -879,7 +879,7 @@ void BSTempEffectSPG::KeepVisible()
 }
 }   // namespace ns_BSTempEffectSPG_KeepVisible
 
-// @f4 0x140737a80
+// @f4 0x140737a80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_100d128d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -893,7 +893,7 @@ bool BSTempEffectSPG_lambda_100d128d_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTempEffectSPG_lambda_100d128d_operator_call
 
-// @f4 0x140737b00
+// @f4 0x140737b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectSPG_lambda_6084ec76_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -907,7 +907,7 @@ bool BSTempEffectSPG_lambda_6084ec76_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTempEffectSPG_lambda_6084ec76_operator_call
 
-// @f4 0x140737bd0
+// @f4 0x140737bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectSPG_lambda_3481f373_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -927,7 +927,7 @@ bool BSTempEffectSPG_lambda_3481f373_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BSTempEffectSPG_lambda_3481f373_operator_call
 
-// @f4 0x140737c20
+// @f4 0x140737c20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectSPG_lambda_3481f373_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -947,7 +947,7 @@ bool BSTempEffectSPG_lambda_3481f373_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BSTempEffectSPG_lambda_3481f373_helper_func_cdecl
 
-// @f4 0x140737ca0
+// @f4 0x140737ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectSPG_lambda_0b6d3ac0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -960,7 +960,7 @@ bool BSTempEffectSPG_lambda_0b6d3ac0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTempEffectSPG_lambda_0b6d3ac0_operator_call
 
-// @f4 0x140737cc0
+// @f4 0x140737cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectSPG_lambda_0b6d3ac0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -974,7 +974,7 @@ bool BSTempEffectSPG_lambda_0b6d3ac0_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BSTempEffectSPG_lambda_0b6d3ac0_helper_func_cdecl
 
-// @f4 0x140737cf0
+// @f4 0x140737cf0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -987,7 +987,7 @@ uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BSTempEffectSPG(uint64_t* val
     return hash;
 }
 
-// @f4 0x140737d10
+// @f4 0x140737d10  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BSIntToType {
 struct Key;
 struct Context;
@@ -1008,7 +1008,7 @@ uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BSIntToType(Key** aData, int 
 }
 }   // namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BSIntToType
 
-// @f4 0x140737d30
+// @f4 0x140737d30  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1058,7 +1058,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x140737e00
+// @f4 0x140737e00  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -1095,7 +1095,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTempEffectSPG(Node* buckets, uint32_t ha
     return ok;
 }
 
-// @f4 0x140737e70
+// @f4 0x140737e70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSShaderParticleGeometryData {
 class HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -1161,7 +1161,7 @@ void HashTable::BSTScatterTableBase_KillTable_BGSShaderParticleGeometryData(void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSShaderParticleGeometryData
 
-// @f4 0x140737f30
+// @f4 0x140737f30  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData {
 // src: RTTI
 class BGSShaderParticleGeometryData : public TESForm {
@@ -1181,7 +1181,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData(Reader* reader, 
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData
 
-// @f4 0x140737f90
+// @f4 0x140737f90  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSShaderParticleGeometryData_BSTempEffectSPG_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -1256,7 +1256,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSShaderParticleGeometryData_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSShaderParticleGeometryData_BSTempEffectSPG_NoOpPreviousValueFunctor
 
-// @f4 0x140738100
+// @f4 0x140738100  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG_BSTScatterTableKernel {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
 struct ScatterTableHeader20 {
@@ -1286,7 +1286,7 @@ void BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG_BSTScatterTableKernel
 
-// @f4 0x1407382b0
+// @f4 0x1407382b0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor {
 uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
 
@@ -1300,7 +1300,7 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor(uint64_t self)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor
 
-// @f4 0x140738320
+// @f4 0x140738320  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSShaderParticleGeometryData {
 struct Entry {
     void* value;
@@ -1353,7 +1353,7 @@ void BSTScatterTableBase_dtor_BGSShaderParticleGeometryData(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSShaderParticleGeometryData
 
-// @f4 0x140738420
+// @f4 0x140738420  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
@@ -1448,7 +1448,7 @@ void* BSTempEffectSPG_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSTempEffectSPG_scalar_deleting_dtor
 
-// @f4 0x140738590
+// @f4 0x140738590  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSShaderParticleGeometryData {
 class MemoryManager;
 class ArrayAllocator;
@@ -1469,7 +1469,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSShaderParticleGeometryData(ArrayA
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSShaderParticleGeometryData
 
-// @f4 0x140738600
+// @f4 0x140738600  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_Create {
 struct Result1;
 
@@ -1510,7 +1510,7 @@ Result1* ConcreteTempEffectFactory_BSTempEffectSPG_6_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_Create
 
-// @f4 0x140738680
+// @f4 0x140738680  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSShaderParticleGeometryData {
 class MemoryManager;
 
@@ -1529,7 +1529,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSShaderParticleGeometryData(void*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSShaderParticleGeometryData
 
-// @f4 0x1407386e0
+// @f4 0x1407386e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1573,7 +1573,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTempEffectSPG_2(ScatterTable24* ta
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG_2
 
-// @f4 0x140738740
+// @f4 0x140738740  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1626,7 +1626,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData(HashTable *tabl
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData
 
-// @f4 0x1407387e0
+// @f4 0x1407387e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1664,7 +1664,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData(
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData
 
-// @f4 0x140738840
+// @f4 0x140738840  shared/tempeffects/BSTempEffectSPG.h:47
 extern const NiRTTI BSTempEffectSPG_ms_RTTI;
 
 
@@ -1674,7 +1674,7 @@ const NiRTTI* BSTempEffectSPG::GetRTTI() const
     return &BSTempEffectSPG_ms_RTTI;
 }
 
-// @f4 0x140738850
+// @f4 0x140738850  shared/tempeffects/BSTempEffectSPG.h:53
 namespace ns_BSTempEffectSPG_GetType {
 // src: RTTI .?AVBSTempEffectSPG@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1690,7 +1690,7 @@ uint32_t BSTempEffectSPG::GetType()
 }
 }   // namespace ns_BSTempEffectSPG_GetType
 
-// @f4 0x140738860
+// @f4 0x140738860  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash {
 struct Key;
 struct Context;
@@ -1711,7 +1711,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash(Con
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash
 
-// @f4 0x1407388f0
+// @f4 0x1407388f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData()
@@ -1719,19 +1719,19 @@ void BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData
 
-// @f4 0x140738900
+// @f4 0x140738900  bscore/BSTScatterTable.h:1615
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSShaderParticleGeometryData(void* object) {
     return object;
 }
 
-// @f4 0x140738910
+// @f4 0x140738910  bscore/BSTScatterTable.h:77
 // Returns the object pointer it is given.
 void* BSTScatterTableEntry_QKey_BGSShaderParticleGeometryData(void* object) {
     return object;
 }
 
-// @f4 0x140738920
+// @f4 0x140738920  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSShaderParticleGeometryData[];
@@ -1741,7 +1741,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSShaderParticleGeometryData()
     return BSTScatterTableKernel_deadbeef_BGSShaderParticleGeometryData;
 }
 
-// @f4 0x140738930
+// @f4 0x140738930  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSShaderParticleGeometryData {
 // An object whose second word is handed out by address.
 struct Object
@@ -1757,7 +1757,7 @@ uint64_t* BSTScatterTableDefaultKVStorage_QValue_BGSShaderParticleGeometryData(O
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSShaderParticleGeometryData
 
-// @f4 0x140738940
+// @f4 0x140738940  bscore/BSTScatterTable.h:78
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -1767,7 +1767,7 @@ void* BSTScatterTableEntry_QValue_BGSShaderParticleGeometryData(UnkObject* self)
     return &self->unk08;
 }
 
-// @f4 0x140738950
+// @f4 0x140738950  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData {
 // src: modding community
 struct MemoryManager;
@@ -1859,7 +1859,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData
 
-// @f4 0x140738a60
+// @f4 0x140738a60  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSShaderParticleGeometryData {
 struct UnkTable
 {
@@ -1889,7 +1889,7 @@ void BSTHashMapBase_Remove_BGSShaderParticleGeometryData(UnkOwner* owner, uint64
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSShaderParticleGeometryData
 
-// @f4 0x140738ab0
+// @f4 0x140738ab0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSShaderParticleGeometryData {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -1900,7 +1900,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSShaderParticleGeometryData(void* self,
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSShaderParticleGeometryData
 
-// @f4 0x140738ad0
+// @f4 0x140738ad0  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1912,7 +1912,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSShaderParticleGeometryData(HashMap* a_map
 	return BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(a_map, a_map->entries, hash, a_key, &result);
 }
 
-// @f4 0x140738b30
+// @f4 0x140738b30  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometryData {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSShaderParticleGeometryData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -1950,7 +1950,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometry
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSShaderParticleGeometryData
 
-// @f4 0x140738c80
+// @f4 0x140738c80  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSShaderParticleGeometryData {
 // The key and value object types are opaque here: only their addresses are used.
 struct BGSShaderParticleGeometryData;         // src: PDB 1.10.155
@@ -1987,7 +1987,7 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSShaderParticleGeomet
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSShaderParticleGeometryData
 
-// @f4 0x142a640a0
+// @f4 0x142a640a0  shared/tempeffects/BSTempEffectSPG.cpp:40
 namespace ns_init_BSTempEffectSPG_AllEffectsMap {
 void atexit_BSTempEffectSPG_AllEffectsMap();
 void atexit_atonexit(void (*cleanup)());
@@ -1999,7 +1999,7 @@ void init_BSTempEffectSPG_AllEffectsMap()
 }
 }   // namespace ns_init_BSTempEffectSPG_AllEffectsMap
 
-// @f4 0x142a640b0
+// @f4 0x142a640b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG();
@@ -2019,7 +2019,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTemp
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG
 
-// @f4 0x142a640e0
+// @f4 0x142a640e0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2028,7 +2028,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a640f0
+// @f4 0x142a640f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG();
 void atexit_atonexit(void (*cleanup)());
@@ -2040,7 +2040,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectSPG
 
-// @f4 0x142a64100
+// @f4 0x142a64100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectSPG {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectSPG();
 void atexit_atonexit(void (*cleanup)());
@@ -2052,7 +2052,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempE
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectSPG
 
-// @f4 0x142a64110
+// @f4 0x142a64110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSPG {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSPG();
 void atexit_atonexit(void (*cleanup)());
@@ -2064,7 +2064,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSP
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectSPG
 
-// @f4 0x142a64120
+// @f4 0x142a64120  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSPG();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2074,7 +2074,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSPG(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectSPG);
 }
 
-// @f4 0x142a64130
+// @f4 0x142a64130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG();
 void atexit_atonexit(void (*cleanup)());
@@ -2086,7 +2086,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectSPG
 
-// @f4 0x142a64140
+// @f4 0x142a64140  shared/tempeffects/BSTempEffectSPG.cpp:43
 namespace ns_init_BSTempEffectSPG_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -2101,7 +2101,7 @@ void init_BSTempEffectSPG_ms_RTTI()
 }
 }   // namespace ns_init_BSTempEffectSPG_ms_RTTI
 
-// @f4 0x142a64160
+// @f4 0x142a64160  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSTempEffectSPG {
 extern float DEG_1_BSTempEffectSPG;
 extern float DEG_15_BSTempEffectSPG;
@@ -2113,7 +2113,7 @@ void init_DEG_15_BSTempEffectSPG()
 }
 }   // namespace ns_init_DEG_15_BSTempEffectSPG
 
-// @f4 0x142a64180
+// @f4 0x142a64180  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSTempEffectSPG;
 extern float DEG_1_BSTempEffectSPG;
 
@@ -2122,7 +2122,7 @@ void init_DEG_1_BSTempEffectSPG()
     DEG_1_BSTempEffectSPG = DEG_TO_RAD_BSTempEffectSPG;
 }
 
-// @f4 0x142a641a0
+// @f4 0x142a641a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSTempEffectSPG[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2131,7 +2131,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectSPG()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectSPG, 0);
 }
 
-// @f4 0x142a641b0
+// @f4 0x142a641b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG {
 extern float fHk2BSScaleSC_BSTempEffectSPG;
 extern float fBS2HkScaleSC_BSTempEffectSPG;
@@ -2143,7 +2143,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG
 
-// @f4 0x142a641d0
+// @f4 0x142a641d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG {
 extern float DEG_15_BSTempEffectSPG;
 extern float fMaxAngleToConsiderForwardC_BSTempEffectSPG;
@@ -2154,7 +2154,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG
 
-// @f4 0x142a641f0
+// @f4 0x142a641f0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSTempEffectSPG;
 extern float fSmallAngleS_BSTempEffectSPG;
 
@@ -2163,7 +2163,7 @@ void init_Movement_Constants_fSmallAngleS_BSTempEffectSPG()
     fSmallAngleS_BSTempEffectSPG = DEG_1_BSTempEffectSPG;
 }
 
-// @f4 0x142a64210
+// @f4 0x142a64210  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG {
 extern float DEG_1_BSTempEffectSPG;
 extern float fSmallAngleSpeedS_BSTempEffectSPG;
@@ -2174,7 +2174,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG
 
-// @f4 0x142a64230
+// @f4 0x142a64230  shared/tempeffects/BSTempEffectSPG.cpp:48
 namespace ns_init_sSPGTempEffectFactory {
 extern unsigned char sSPGTempEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
@@ -2188,7 +2188,7 @@ void init_sSPGTempEffectFactory()
 }
 }   // namespace ns_init_sSPGTempEffectFactory
 
-// @f4 0x142a64260
+// @f4 0x142a64260  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG {
 extern float fBS2HkScaleSC_BSTempEffectSPG;
 extern float vBS2HkScaleSC_BSTempEffectSPG;
@@ -2204,7 +2204,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG
 
-// @f4 0x142a64290
+// @f4 0x142a64290  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BSTempEffectSPG;
 extern float vHk2BSScaleSC_BSTempEffectSPG;
 extern float vHk2BSScaleSC_m128_f32_1_BSTempEffectSPG;

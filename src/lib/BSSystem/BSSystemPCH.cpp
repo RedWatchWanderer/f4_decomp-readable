@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x142aee380
+// @f4 0x142aee380  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_BSSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -18,7 +18,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_BSSystemPCH);
 }
 
-// @f4 0x142aee390
+// @f4 0x142aee390  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_BSSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -29,7 +29,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_BSSystemPCH);
 }
 
-// @f4 0x142aee3a0
+// @f4 0x142aee3a0  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_BSSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -40,7 +40,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_BSSystemPCH);
 }
 
-// @f4 0x142aee3d0
+// @f4 0x142aee3d0  bscore/bscoremath.h:46
 extern float DEG_1_BSSystemPCH;
 extern float DEG_10_BSSystemPCH;
 
@@ -50,7 +50,7 @@ void init_DEG_10_BSSystemPCH()
     DEG_10_BSSystemPCH = DEG_1_BSSystemPCH * 10.0f;
 }
 
-// @f4 0x142aee3f0
+// @f4 0x142aee3f0  bscore/bscoremath.h:53
 extern float DEG_1_BSSystemPCH;
 extern float DEG_120_BSSystemPCH;
 
@@ -60,7 +60,7 @@ void init_DEG_120_BSSystemPCH()
     DEG_120_BSSystemPCH = DEG_1_BSSystemPCH * 120.0f;
 }
 
-// @f4 0x142aee410
+// @f4 0x142aee410  bscore/bscoremath.h:54
 extern float DEG_1_BSSystemPCH;
 extern float DEG_135_BSSystemPCH;
 
@@ -70,7 +70,7 @@ void init_DEG_135_BSSystemPCH()
     DEG_135_BSSystemPCH = DEG_1_BSSystemPCH * 135.0f;
 }
 
-// @f4 0x142aee430
+// @f4 0x142aee430  bscore/bscoremath.h:55
 extern float DEG_1_BSSystemPCH;
 extern float DEG_150_BSSystemPCH;
 
@@ -80,7 +80,7 @@ void init_DEG_150_BSSystemPCH()
     DEG_150_BSSystemPCH = DEG_1_BSSystemPCH * 150.0f;
 }
 
-// @f4 0x142aee450
+// @f4 0x142aee450  bscore/bscoremath.h:47
 extern float DEG_1_BSSystemPCH;
 extern float DEG_15_BSSystemPCH;
 
@@ -90,7 +90,7 @@ void init_DEG_15_BSSystemPCH()
     DEG_15_BSSystemPCH = DEG_1_BSSystemPCH * 15.0f;
 }
 
-// @f4 0x142aee470
+// @f4 0x142aee470  bscore/bscoremath.h:56
 extern float DEG_1_BSSystemPCH;
 extern float DEG_180_BSSystemPCH;
 
@@ -100,7 +100,7 @@ void init_DEG_180_BSSystemPCH()
     DEG_180_BSSystemPCH = DEG_1_BSSystemPCH * 180.0f;
 }
 
-// @f4 0x142aee490
+// @f4 0x142aee490  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSSystemPCH;
 extern float DEG_1_BSSystemPCH;
 
@@ -109,7 +109,7 @@ void init_DEG_1_BSSystemPCH()
     DEG_1_BSSystemPCH = DEG_TO_RAD_BSSystemPCH;
 }
 
-// @f4 0x142aee4b0
+// @f4 0x142aee4b0  bscore/bscoremath.h:57
 extern float DEG_1_BSSystemPCH;
 extern float DEG_270_BSSystemPCH;
 
@@ -119,7 +119,7 @@ void init_DEG_270_BSSystemPCH()
     DEG_270_BSSystemPCH = DEG_1_BSSystemPCH * 270.0f;
 }
 
-// @f4 0x142aee4d0
+// @f4 0x142aee4d0  bscore/bscoremath.h:48
 extern float DEG_1_BSSystemPCH;
 extern float DEG_30_BSSystemPCH;
 
@@ -129,7 +129,7 @@ void init_DEG_30_BSSystemPCH()
     DEG_30_BSSystemPCH = DEG_1_BSSystemPCH * 30.0f;
 }
 
-// @f4 0x142aee4f0
+// @f4 0x142aee4f0  bscore/bscoremath.h:58
 extern float DEG_1_BSSystemPCH;
 extern float DEG_360_BSSystemPCH;
 
@@ -139,7 +139,7 @@ void init_DEG_360_BSSystemPCH()
     DEG_360_BSSystemPCH = DEG_1_BSSystemPCH * 360.0f;
 }
 
-// @f4 0x142aee510
+// @f4 0x142aee510  bscore/bscoremath.h:49
 extern float DEG_1_BSSystemPCH;
 extern float DEG_45_BSSystemPCH;
 
@@ -149,7 +149,7 @@ void init_DEG_45_BSSystemPCH()
     DEG_45_BSSystemPCH = DEG_1_BSSystemPCH * 45.0f;
 }
 
-// @f4 0x142aee530
+// @f4 0x142aee530  bscore/bscoremath.h:45
 extern float DEG_1_BSSystemPCH;
 extern float DEG_5_BSSystemPCH;
 
@@ -159,7 +159,7 @@ void init_DEG_5_BSSystemPCH()
     DEG_5_BSSystemPCH = DEG_1_BSSystemPCH * 5.0f;
 }
 
-// @f4 0x142aee550
+// @f4 0x142aee550  bscore/bscoremath.h:50
 extern float DEG_1_BSSystemPCH;
 extern float DEG_60_BSSystemPCH;
 
@@ -169,7 +169,7 @@ void init_DEG_60_BSSystemPCH()
     DEG_60_BSSystemPCH = DEG_1_BSSystemPCH * 60.0f;
 }
 
-// @f4 0x142aee570
+// @f4 0x142aee570  bscore/bscoremath.h:51
 extern float DEG_1_BSSystemPCH;
 extern float DEG_75_BSSystemPCH;
 
@@ -179,7 +179,7 @@ void init_DEG_75_BSSystemPCH()
     DEG_75_BSSystemPCH = DEG_1_BSSystemPCH * 75.0f;
 }
 
-// @f4 0x142aee590
+// @f4 0x142aee590  bscore/bscoremath.h:52
 extern float DEG_1_BSSystemPCH;
 extern float DEG_90_BSSystemPCH;
 

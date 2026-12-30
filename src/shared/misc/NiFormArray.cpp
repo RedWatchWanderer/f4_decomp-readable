@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "shared/NiTMallocInterface.h"
 
-// @f4 0x1401e1fd0
+// @f4 0x1401e1fd0  shared/misc/NiFormArray.cpp:18
 namespace ns_NiFormArray_InsertFormAt {
 
 
@@ -90,7 +90,7 @@ void NiFormArray::InsertFormAt(unsigned int aiIndex, TESForm* apForm)
 }
 }   // namespace ns_NiFormArray_InsertFormAt
 
-// @f4 0x1401e20f0
+// @f4 0x1401e20f0  shared/misc/NiFormArray.cpp:49
 namespace ns_NiFormArray_InsertArrayAt {
 // src: PC_PDB_2019 0x1401e20f0
 // NiFormArray::InsertArrayAt
@@ -133,7 +133,7 @@ void NiFormArray::InsertArrayAt(unsigned int aiIndex, NiFormArray* apArray)
 }
 }   // namespace ns_NiFormArray_InsertArrayAt
 
-// @f4 0x1401e21a0
+// @f4 0x1401e21a0  shared/misc/NiFormArray.cpp:73
 namespace ns_NiFormArray_GetIndexForForm {
 class TESForm;
 
@@ -162,7 +162,7 @@ int32_t NiFormArray::GetIndexForForm(TESForm* apForm)
 }
 }   // namespace ns_NiFormArray_GetIndexForForm
 
-// @f4 0x1401e21e0
+// @f4 0x1401e21e0  shared/misc/NiFormArray.cpp:101
 struct Array
 {
     uint8_t unknown000[8];
@@ -178,7 +178,7 @@ uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
     return 0;
 }
 
-// @f4 0x1401e2200
+// @f4 0x1401e2200  gamebryo/corelibs/nimain/NiTCollection.h:31
 extern void* NiMalloc_uint64(unsigned __int64 size);
 
 // src: reasoned - allocates storage for a count of eight-byte elements.
@@ -187,7 +187,7 @@ void* AllocateEightByteElements(unsigned int count)
     return NiMalloc_uint64(static_cast<unsigned __int64>(count) * 8);
 }
 
-// @f4 0x1401e2210
+// @f4 0x1401e2210  gamebryo/corelibs/nimain/NiTLargeArray.inl:328
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact {
 // Gamebryo large array Compact: moves the non-null pointers to the front, then reallocates the storage to exactly
 // the number of filled slots (or frees it when there are none).
@@ -238,7 +238,7 @@ void LargePtrArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact
 
-// @f4 0x1401e2380
+// @f4 0x1401e2380  gamebryo/corelibs/nimain/NiTLargeArray.inl:185
 // NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetAtGrow: NiTArray<T*>::SetAtGrow: grows the array (by the grow-by amount) when the
 // index is beyond its capacity, then stores the element, keeping the highest-used size and
 // the count of non-null elements up to date. Returns the index.
@@ -288,7 +288,7 @@ unsigned int PointerNiTArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_S
     return a_index;
 }
 
-// @f4 0x1401e2400
+// @f4 0x1401e2400  gamebryo/corelibs/nimain/NiTLargeArray.inl:75
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize {
 struct Object;
 

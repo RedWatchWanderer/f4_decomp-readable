@@ -18,7 +18,7 @@
 #include "types/hkbStateListener.h"
 #include "types/BSiStateTaggingStateListener.h"
 
-// @f4 0x14171c540
+// @f4 0x14171c540  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:45
 namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (BSiStateTaggingGenerator : hkbGenerator : hkbNode) and Havok's serialization shape: the
 // hkFinishLoadedObjectFlag constructor. Rebuilds the node part (hkbNode_ctor_hkFinishLoadedObjectFlag) and the generator part (member at
@@ -78,7 +78,7 @@ BSiStateTaggingGenerator::BSiStateTaggingGenerator(hkFinishLoadedObjectFlag aFla
 }
 }   // namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14171c590
+// @f4 0x14171c590  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:68
 namespace ns_BSiStateTaggingGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -98,7 +98,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSiStateTaggingGenerator_cloneNode
 
-// @f4 0x14171c5e0
+// @f4 0x14171c5e0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:75
 namespace ns_BSiStateTaggingGenerator_getMaxNumChildren {
 class hkbGenerator;
 struct BSiStateTaggingGenerator {
@@ -116,7 +116,7 @@ bool BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self) 
 #endif
 }   // namespace ns_BSiStateTaggingGenerator_getMaxNumChildren
 
-// @f4 0x14171c600
+// @f4 0x14171c600  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:84
 namespace ns_BSiStateTaggingGenerator_getChildren {
 
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
@@ -200,7 +200,7 @@ void BSiStateTaggingGenerator::getChildren(int, ChildrenInfo& arChildrenInfo)
 }
 }   // namespace ns_BSiStateTaggingGenerator_getChildren
 
-// @f4 0x14171c6e0
+// @f4 0x14171c6e0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:97
 namespace ns_BSiStateTaggingGenerator_isValid {
 struct BSiStateTaggingGenerator
 {
@@ -219,7 +219,7 @@ bool BSiStateTaggingGenerator_isValid(const BSiStateTaggingGenerator* object, in
 }
 }   // namespace ns_BSiStateTaggingGenerator_isValid
 
-// @f4 0x14171c720
+// @f4 0x14171c720  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:111
 namespace ns_BSiStateTaggingGenerator_generate {
 // TtBSiStateTaggingGenerator::generate
 // src: STRING "TtBSiStateTaggingGenerator::generate"
@@ -264,7 +264,7 @@ void BSiStateTaggingGenerator_generate(void*, void*, void** apActiveChildrenOutp
 }
 }   // namespace ns_BSiStateTaggingGenerator_generate
 
-// @f4 0x14171c7d0
+// @f4 0x14171c7d0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:125
 class BSiStateTaggingGenerator;
 
 bool BSiStateTaggingGenerator_canRecycleOutput(const BSiStateTaggingGenerator*)
@@ -272,7 +272,7 @@ bool BSiStateTaggingGenerator_canRecycleOutput(const BSiStateTaggingGenerator*)
     return true;
 }
 
-// @f4 0x14171c7e0
+// @f4 0x14171c7e0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:132
 namespace ns_BSiStateTaggingGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -337,7 +337,7 @@ void BSiStateTaggingGenerator_updateSync(BSiStateTaggingGenerator* self, const h
 }
 }   // namespace ns_BSiStateTaggingGenerator_updateSync
 
-// @f4 0x14171c890
+// @f4 0x14171c890  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:61
 namespace ns_BSiStateTaggingGenerator_ctor_2 {
 struct BSiStateTaggingGenerator;
 struct Arg1;
@@ -386,7 +386,7 @@ BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator
 }
 }   // namespace ns_BSiStateTaggingGenerator_ctor_2
 
-// @f4 0x14171c910
+// @f4 0x14171c910  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:142
 namespace ns_BSiStateTaggingStateListener_ctor_int {
 struct BSiStateTaggingStateListener;
 
@@ -411,7 +411,7 @@ BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTagg
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_int
 
-// @f4 0x14171c940
+// @f4 0x14171c940  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:147
 extern const char BSiStateTaggingStateListener_vftable[];
 
 DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -420,7 +420,7 @@ DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(Dispa
     return self;
 }
 
-// @f4 0x14171c960
+// @f4 0x14171c960  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:155
 namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator {
 struct BSiStateTaggingStateListener;
 struct Arg1;
@@ -453,7 +453,7 @@ BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingG
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator
 
-// @f4 0x14171c990
+// @f4 0x14171c990  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:159
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword10To10And14To14(uint32_t* dest, const uint32_t* src) {
     dest[4] = src[4];
@@ -461,7 +461,7 @@ uint32_t* CopyDword10To10And14To14(uint32_t* dest, const uint32_t* src) {
     return dest;
 }
 
-// @f4 0x14171c9b0
+// @f4 0x14171c9b0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:168
 void BSiStateTaggingStateListener_staticClass();
 
 void BSiStateTaggingStateListener_getClassType(void)
@@ -470,7 +470,7 @@ void BSiStateTaggingStateListener_getClassType(void)
     return;
 }
 
-// @f4 0x14171c9c0
+// @f4 0x14171c9c0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:174
 class BSiStateTaggingStateListener;
 
 int BSiStateTaggingStateListener_clone(const BSiStateTaggingStateListener*)
@@ -478,7 +478,7 @@ int BSiStateTaggingStateListener_clone(const BSiStateTaggingStateListener*)
     return 0;
 }
 
-// @f4 0x14171c9d0
+// @f4 0x14171c9d0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:181
 namespace ns_BSiStateTaggingStateListener_onEnterImplementation {
 class IiStateTaggingListenerSingleton {
 public:
@@ -501,7 +501,7 @@ void BSiStateTaggingStateListener_onEnterImplementation(BSiStateTaggingStateList
 }
 }   // namespace ns_BSiStateTaggingStateListener_onEnterImplementation
 
-// @f4 0x14171ca10
+// @f4 0x14171ca10  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:188
 namespace ns_BSiStateTaggingStateListener_onExitImplementation {
 class IiStateTaggingListenerSingleton {
 public:
@@ -525,7 +525,7 @@ void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListe
 }
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
 
-// @f4 0x14171ca50
+// @f4 0x14171ca50  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:26
 struct LocalC {
     char* vptr;               // 0x00
 };
@@ -538,7 +538,7 @@ void IiStateTaggingListenerSingleton_dtor(LocalC* self)
     self->vptr = &IiStateTaggingListenerSingleton_vftable;
 }
 
-// @f4 0x14171ca60
+// @f4 0x14171ca60  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:246
 namespace ns_hkbBehaviorGraph_accessSyncInfo_1 {
 // src: PC_PDB_2019 0x14171ca60
 
@@ -577,7 +577,7 @@ hkbGeneratorSyncInfo& hkbBehaviorGraph_accessSyncInfo_1(void* self, hkbGenerator
 }
 }   // namespace ns_hkbBehaviorGraph_accessSyncInfo_1
 
-// @f4 0x14171caf0
+// @f4 0x14171caf0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:290
 namespace ns_hkbBehaviorGraph_copySyncInfo_0_1 {
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* self);
 extern "C" void* hkbGeneratorSyncInfo_ctor(void* self);
@@ -614,7 +614,7 @@ extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* from, Cls* to
 }
 }   // namespace ns_hkbBehaviorGraph_copySyncInfo_0_1
 
-// @f4 0x14171cb60
+// @f4 0x14171cb60  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:262
 namespace ns_hkbBehaviorGraph_getSyncInfo_0 {
 struct Ret {
     char m_pad_0x0[0x78];
@@ -625,7 +625,7 @@ extern "C" void* hkbBehaviorGraph_getNodeClone();
 void* hkbBehaviorGraph_getSyncInfo_0() { return *(void**)((char*)hkbBehaviorGraph_getNodeClone() + 0x78); }
 }   // namespace ns_hkbBehaviorGraph_getSyncInfo_0
 
-// @f4 0x14171cb80
+// @f4 0x14171cb80  Havok/behavior/behavior/generator/hkbGenerator.h:37
 namespace ns_hkbGenerator_ctor_BSiStateTaggingGenerator {
 struct hkbGeneratorPartitionInfo
 {
@@ -653,7 +653,7 @@ hkbGenerator* hkbGenerator_ctor_BSiStateTaggingGenerator(hkbGenerator* apThis)
 }
 }   // namespace ns_hkbGenerator_ctor_BSiStateTaggingGenerator
 
-// @f4 0x14171cbc0
+// @f4 0x14171cbc0  Havok/behavior/behavior/generator/hkbGenerator.h:115
 namespace ns_hkbGenerator_ctor_hkFinishLoadedObjectFlag {
 
 struct hkbGenerator
@@ -675,7 +675,7 @@ hkbGenerator* hkbGenerator_ctor_hkFinishLoadedObjectFlag(hkbGenerator* apThis)
 }
 }   // namespace ns_hkbGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14171cbf0
+// @f4 0x14171cbf0  Havok/behavior/behavior/generator/hkbGenerator.h:32
 namespace ns_hkbGenerator_ctor_hkbNodeType {
 struct hkbGeneratorPartitionInfo
 {
@@ -703,7 +703,7 @@ hkbGenerator* hkbGenerator_ctor_hkbNodeType(hkbGenerator* apThis)
 }
 }   // namespace ns_hkbGenerator_ctor_hkbNodeType
 
-// @f4 0x14171ccb0
+// @f4 0x14171ccb0  Havok/behavior/behavior/node/hkbNode.h:207
 namespace ns_hkbNode_dtor {
 extern "C" void hkStringPtr_dtor(void* self);
 extern "C" void hkbBindable_dtor(void* self);
@@ -793,7 +793,7 @@ void hkbNodeInfo_dtor(hkbNodeInfo* self) {
 }
 }   // namespace ns_hkbNodeInfo_dtor
 
-// @f4 0x14171cde0
+// @f4 0x14171cde0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.h:33
 namespace ns_BSiStateTaggingGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -817,7 +817,7 @@ void* BSiStateTaggingGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSiStateTaggingGenerator_operator_new
 
-// @f4 0x14171ce10
+// @f4 0x14171ce10  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.h:27
 namespace ns_hkbGeneratorSyncInfo_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -841,7 +841,7 @@ void* hkbGeneratorSyncInfo_operator_new()
 }
 }   // namespace ns_hkbGeneratorSyncInfo_operator_new
 
-// @f4 0x14171ce40
+// @f4 0x14171ce40  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.h:33
 namespace ns_BSiStateTaggingGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -865,7 +865,7 @@ void BSiStateTaggingGenerator_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_BSiStateTaggingGenerator_operator_delete
 
-// @f4 0x14171ce90
+// @f4 0x14171ce90  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.h:102
 namespace ns_BSiStateTaggingStateListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -889,7 +889,7 @@ void BSiStateTaggingStateListener_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_BSiStateTaggingStateListener_operator_delete
 
-// @f4 0x14171cee0
+// @f4 0x14171cee0  Havok/behavior/behavior/generator/hkbGenerator.h:29
 namespace ns_hkbGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -913,7 +913,7 @@ void hkbGenerator_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkbGenerator_operator_delete
 
-// @f4 0x14171cf30
+// @f4 0x14171cf30  Havok/behavior/behavior/node/hkbNode.h:196
 namespace ns_hkbNode_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -937,7 +937,7 @@ void hkbNode_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkbNode_operator_delete
 
-// @f4 0x14171cf80
+// @f4 0x14171cf80  Havok/behavior/behavior/node/hkbNodeInfo.h:53
 namespace ns_hkbNodeInfo_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -964,7 +964,7 @@ void hkbNodeInfo_operator_delete(void* p)
 }
 }   // namespace ns_hkbNodeInfo_operator_delete
 
-// @f4 0x14171cfc0
+// @f4 0x14171cfc0  Havok/behavior/behavior/statemachine/hkbStateListener.h:29
 namespace ns_hkbStateListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -988,7 +988,7 @@ void hkbStateListener_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkbStateListener_operator_delete
 
-// @f4 0x14171d020
+// @f4 0x14171d020  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.inl:17
 namespace ns_hkbGeneratorSyncInfo_operator_assign {
 struct Object;
 
@@ -1209,7 +1209,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbStateListener_scalar_deleting_dtor
 
-// @f4 0x14171d2d0
+// @f4 0x14171d2d0  Havok/behavior/custom/generator/bsistatetagging/IiStateTaggingListenerSingleton.h:30
 namespace ns_IiStateTaggingListenerSingleton_OnStateListenerEnter {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1235,7 +1235,7 @@ void IiStateTaggingListenerSingleton_OnStateListenerEnter(const hkbContext& arCo
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerEnter
 
-// @f4 0x14171d300
+// @f4 0x14171d300  Havok/behavior/custom/generator/bsistatetagging/IiStateTaggingListenerSingleton.h:40
 namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit {
 struct IiStateTaggingListenerSingleton
 {
@@ -1256,7 +1256,7 @@ void IiStateTaggingListenerSingleton_OnStateListenerExit(void* arContext, void* 
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerExit
 
-// @f4 0x14171d330
+// @f4 0x14171d330  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -1284,7 +1284,7 @@ HashSlot* hkArrayBase_hkbNodeChildInfo_reserve(HashTable* table, HashSlot* slot,
     return slot;
 }
 
-// @f4 0x14171d410
+// @f4 0x14171d410  Havok/behavior/behavior/generator/hkbGenerator.inl:13
 namespace ns_hkbGenerator_accessSyncInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1322,7 +1322,7 @@ hkbGeneratorSyncInfo& hkbGenerator::accessSyncInfo()
 }
 }   // namespace ns_hkbGenerator_accessSyncInfo
 
-// @f4 0x14171d470
+// @f4 0x14171d470  Havok/behavior/behavior/node/hkbNode.h:229
 namespace ns_hkbNode_activate {
 class hkbContext;
 
@@ -1339,7 +1339,7 @@ void hkbNode::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbNode_activate
 
-// @f4 0x14171d480
+// @f4 0x14171d480  Havok/behavior/behavior/node/hkbNode.h:250
 namespace ns_hkbNode_deactivate {
 class hkbContext;
 
@@ -1355,7 +1355,7 @@ void hkbNode::deactivate(hkbContext const& context)
 }
 }   // namespace ns_hkbNode_deactivate
 
-// @f4 0x14171d490
+// @f4 0x14171d490  Havok/behavior/behavior/node/hkbNode.inl:102
 namespace ns_hkbNode_discardNodeInfo {
 struct hkbNode;
 struct hkbNodeInfo;
@@ -1427,7 +1427,7 @@ void hkbNode::discardNodeInfo()
 }
 }   // namespace ns_hkbNode_discardNodeInfo
 
-// @f4 0x14171d530
+// @f4 0x14171d530  Havok/behavior/behavior/node/hkbNode.h:367
 namespace ns_hkbNode_getActiveEvents {
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
@@ -1445,7 +1445,7 @@ void hkbNode::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>&
 }
 }   // namespace ns_hkbNode_getActiveEvents
 
-// @f4 0x14171d540
+// @f4 0x14171d540  Havok/behavior/behavior/node/hkbNode.h:374
 namespace ns_hkbNode_getActiveVariablesSpecial {
 struct hkbContext;
 class hkReferencedObject;
@@ -1469,7 +1469,7 @@ void hkbNode::getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapA
 }
 }   // namespace ns_hkbNode_getActiveVariablesSpecial
 
-// @f4 0x14171d550
+// @f4 0x14171d550  Havok/behavior/behavior/node/hkbNode.h:311
 namespace ns_hkbNode_getChildren {
 // src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
@@ -1485,7 +1485,7 @@ void hkbNode::getChildren(int flags, ChildrenInfo& childrenInfo)
 }
 }   // namespace ns_hkbNode_getChildren
 
-// @f4 0x14171d560
+// @f4 0x14171d560  Havok/behavior/behavior/node/hkbNode.h:349
 namespace ns_hkbNode_getInternalState {
 struct hkbContext;
 class hkReferencedObject;
@@ -1509,7 +1509,7 @@ void hkbNode::getInternalState(hkReferencedObject& internalState) const
 }
 }   // namespace ns_hkbNode_getInternalState
 
-// @f4 0x14171d570
+// @f4 0x14171d570  Havok/behavior/behavior/node/hkbNode.h:353
 namespace ns_hkbNode_getInternalStateUser {
 class hkbBehaviorGraph;
 class hkReferencedObject;
@@ -1527,7 +1527,7 @@ void hkbNode::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkRefer
 }
 }   // namespace ns_hkbNode_getInternalStateUser
 
-// @f4 0x14171d580
+// @f4 0x14171d580  Havok/behavior/behavior/node/hkbNode.h:291
 namespace ns_hkbNode_getMaxNumChildren {
 // src: PC_PDB_2019 (hkbNode), 80 bytes
 struct hkbNode
@@ -1543,7 +1543,7 @@ int hkbNode::hkbNode_getMaxNumChildren(int flags)
 }
 }   // namespace ns_hkbNode_getMaxNumChildren
 
-// @f4 0x14171d590
+// @f4 0x14171d590  Havok/behavior/behavior/node/hkbNode.h:245
 namespace ns_hkbNode_handleEvent {
 // src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
@@ -1558,7 +1558,7 @@ void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 }
 }   // namespace ns_hkbNode_handleEvent
 
-// @f4 0x14171d5a0
+// @f4 0x14171d5a0  Havok/behavior/behavior/node/hkbNode.inl:97
 namespace ns_hkbNode_hasNodeInfo {
 struct hkbNode;
 
@@ -1576,7 +1576,7 @@ bool hkbNode::hasNodeInfo()
 }
 }   // namespace ns_hkbNode_hasNodeInfo
 
-// @f4 0x14171d5b0
+// @f4 0x14171d5b0  Havok/behavior/behavior/statemachine/hkbStateListener.h:39
 namespace ns_hkbStateListener_onEnterImplementation {
 class hkbContext;
 class hkbStateMachine;
@@ -1594,7 +1594,7 @@ void hkbStateListener::onEnterImplementation(const hkbContext& context, hkbState
 }
 }   // namespace ns_hkbStateListener_onEnterImplementation
 
-// @f4 0x14171d5c0
+// @f4 0x14171d5c0  Havok/behavior/behavior/statemachine/hkbStateListener.h:49
 class hkbStateMachine;
 
 
@@ -1603,7 +1603,7 @@ void hkbStateListener::onExitImplementation(hkbContext const& context, hkbStateM
 {
 }
 
-// @f4 0x14171d5d0
+// @f4 0x14171d5d0  Havok/behavior/behavior/statemachine/hkbStateListener.h:44
 namespace ns_hkbStateListener_onUpdateImplementation {
 class hkbContext;
 class hkbStateMachine;
@@ -1621,7 +1621,7 @@ void hkbStateListener::onUpdateImplementation(const hkbContext& context, float t
 }
 }   // namespace ns_hkbStateListener_onUpdateImplementation
 
-// @f4 0x14171d5e0
+// @f4 0x14171d5e0  Havok/behavior/behavior/generator/hkbGenerator.h:79
 
 class hkbGenerator
 {
@@ -1634,7 +1634,7 @@ void hkbGenerator::preUpdate(hkbContext const& context, float timestep)
 {
 }
 
-// @f4 0x14171d5f0
+// @f4 0x14171d5f0  Havok/behavior/behavior/node/hkbNode.h:336
 namespace ns_hkbNode_precompute {
 class hkbContext;
 
@@ -1651,7 +1651,7 @@ void hkbNode::precompute(const hkbContext& context)
 }
 }   // namespace ns_hkbNode_precompute
 
-// @f4 0x14171d600
+// @f4 0x14171d600  Havok/behavior/behavior/node/hkbNode.h:357
 namespace ns_hkbNode_setInternalState {
 class hkReferencedObject;
 
@@ -1667,7 +1667,7 @@ void hkbNode::setInternalState(hkReferencedObject const& internalState)
 }
 }   // namespace ns_hkbNode_setInternalState
 
-// @f4 0x14171d610
+// @f4 0x14171d610  Havok/behavior/behavior/node/hkbNode.h:363
 class hkbNodeInternalStateInfo;
 
 // src: PC_PDB_2019 (hkbNode), 80 bytes
@@ -1685,7 +1685,7 @@ void hkbNode::setInternalStateUser(const hkbContext& context, const hkReferenced
 {
 }
 
-// @f4 0x14171d620
+// @f4 0x14171d620  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1749,7 +1749,7 @@ void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int size)
 }
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize
 
-// @f4 0x14171d6b0
+// @f4 0x14171d6b0  Havok/behavior/behavior/generator/hkbGenerator.h:66
 namespace ns_hkbGenerator_startEcho {
 // src: PC_PDB_2019 (hkbGenerator), 136 bytes
 class hkbGenerator
@@ -1764,7 +1764,7 @@ void hkbGenerator::startEcho(float echoDuration)
 }
 }   // namespace ns_hkbGenerator_startEcho
 
-// @f4 0x14171d6c0
+// @f4 0x14171d6c0  Havok/behavior/behavior/node/hkbNode.h:237
 namespace ns_hkbNode_update {
 class hkbContext;
 

@@ -18,7 +18,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x140f5fba0
+// @f4 0x140f5fba0  game/ai/detection/DetectionManager.cpp:101
 namespace ns_DetectionManager_RunDetection {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -211,7 +211,7 @@ void DetectionManager::RunDetection() {
 }
 }   // namespace ns_DetectionManager_RunDetection
 
-// @f4 0x140f60320
+// @f4 0x140f60320  game/ai/detection/DetectionManager.cpp:151
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_DetectionManager_RunDetection_ActorKnowledge {
@@ -597,7 +597,7 @@ void DetectionManager::RunDetection(ActorKnowledge* apActorKnowledge)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140f60dc0
+// @f4 0x140f60dc0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_DetectionState {
 // src: PC_PDB_2019 0x140f60dc0

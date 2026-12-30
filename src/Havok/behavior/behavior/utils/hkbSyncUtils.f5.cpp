@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <float.h>
 
-// @f4 0x1419bae60
+// @f4 0x1419bae60  Havok/behavior/behavior/utils/hkbSyncUtils.cpp:310
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {

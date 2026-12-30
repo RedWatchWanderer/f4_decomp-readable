@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "fields/hkxAttributeGroup.h"
 
-// @f4 0x141a99350
+// @f4 0x141a99350  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:24
 namespace ns_hkxAttributeGroup_getBoolValue {
 struct MessageBuilder;
 
@@ -71,7 +71,7 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
 }
 }   // namespace ns_hkxAttributeGroup_getBoolValue
 
-// @f4 0x141a995c0
+// @f4 0x141a995c0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:94
 namespace ns_hkxAttributeGroup_getIntValue_uint {
 struct hkResult {
   int m_enum;
@@ -96,7 +96,7 @@ hkResult hkxAttributeGroup::getIntValue(char const* name, bool warnIfNotFound, u
 }
 }   // namespace ns_hkxAttributeGroup_getIntValue_uint
 
-// @f4 0x141a99a30
+// @f4 0x141a99a30  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:183
 namespace ns_hkxAttributeGroup_getMatrixValue {
 struct hkxAnimatedMatrix
 {
@@ -162,7 +162,7 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
 }
 }   // namespace ns_hkxAttributeGroup_getMatrixValue
 
-// @f4 0x141a99b30
+// @f4 0x141a99b30  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:233
 extern unsigned char hkxSparselyAnimatedBoolClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -171,7 +171,7 @@ void hkxAttributeGroup_findBoolAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedBoolClass);
 }
 
-// @f4 0x141a99b50
+// @f4 0x141a99b50  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:239
 extern unsigned char hkxSparselyAnimatedIntClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -180,7 +180,7 @@ void hkxAttributeGroup_findIntAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedIntClass);
 }
 
-// @f4 0x141a99b70
+// @f4 0x141a99b70  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:245
 extern unsigned char hkxSparselyAnimatedEnumClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -189,7 +189,7 @@ void hkxAttributeGroup_findEnumAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedEnumClass);
 }
 
-// @f4 0x141a99b90
+// @f4 0x141a99b90  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:251
 extern unsigned char hkxSparselyAnimatedStringClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -198,7 +198,7 @@ void hkxAttributeGroup_findStringAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedStringClass);
 }
 
-// @f4 0x141a99bb0
+// @f4 0x141a99bb0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:257
 extern unsigned char hkxAnimatedFloatClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -207,7 +207,7 @@ void hkxAttributeGroup_findFloatAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedFloatClass);
 }
 
-// @f4 0x141a99bd0
+// @f4 0x141a99bd0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:263
 extern unsigned char hkxAnimatedVectorClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -216,7 +216,7 @@ void hkxAttributeGroup_findVectorAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedVectorClass);
 }
 
-// @f4 0x141a99bf0
+// @f4 0x141a99bf0  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:268
 extern unsigned char hkxAnimatedQuaternionClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -225,7 +225,7 @@ void hkxAttributeGroup_findQuaternionAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedQuaternionClass);
 }
 
-// @f4 0x141a99c10
+// @f4 0x141a99c10  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:274
 extern unsigned char hkxAnimatedMatrixClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
@@ -234,7 +234,7 @@ void hkxAttributeGroup_findMatrixAttributeByName(void* apArg1, void* apArg2)
     hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxAnimatedMatrixClass);
 }
 
-// @f4 0x141a99c30
+// @f4 0x141a99c30  Havok/common/scenedata/attributes/hkxAttributeGroup.cpp:200
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
 int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
@@ -258,7 +258,7 @@ int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
   return -1;
 }
 
-// @f4 0x141a99ef0
+// @f4 0x141a99ef0  Havok/common/base/container/array/hkArrayUtil.inl:15
 struct Item16
 {
     uint8_t unk00[0x10];
@@ -336,7 +336,7 @@ Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
     return result;
 }
 
-// @f4 0x141a9a040
+// @f4 0x141a9a040  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkxAttribute_insertAt {
 // src: PC_PDB_2019 0x141a9a040
 // hkArrayBase<hkxAttribute>::_insertAt
@@ -364,7 +364,7 @@ void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, 
 template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator& alloc, int i, hkxAttribute const* t, int count);
 }   // namespace ns_hkArrayBase_hkxAttribute_insertAt
 
-// @f4 0x141a9a060
+// @f4 0x141a9a060  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkxAttribute_reserve {
 struct hkResult {
     int m_enum;
@@ -398,7 +398,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkxAttribute_reserve
 
-// @f4 0x141a9a390
+// @f4 0x141a9a390  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_insertAt {
 // src: PC_PDB_2019 0x141a9a390
 // hkArray<hkxAttribute, hkContainerHeapAllocator>::insertAt

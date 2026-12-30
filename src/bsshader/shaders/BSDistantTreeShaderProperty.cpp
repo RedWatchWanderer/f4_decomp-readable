@@ -10,7 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x142888ef0
+// @f4 0x142888ef0  bsshader/shaders/BSDistantTreeShaderProperty.cpp:79
 namespace ns_BSDistantTreeShaderProperty_CreateClone {
 // BSDistantTreeShaderProperty::CreateClone
 // src: PC_PDB_2019 0x142888ef0
@@ -131,7 +131,7 @@ NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess& arCloneData
 }
 }   // namespace ns_BSDistantTreeShaderProperty_CreateClone
 
-// @f4 0x142888ff0
+// @f4 0x142888ff0  bsshader/shaders/BSDistantTreeShaderProperty.cpp:90
 namespace ns_BSDistantTreeShaderProperty_CopyMembers {
 // The engine's reference-counted base object.  src: modding community
 class NiRefObject {
@@ -195,7 +195,7 @@ void BSDistantTreeShaderProperty::CopyMembers(const BSDistantTreeShaderProperty*
 }
 }   // namespace ns_BSDistantTreeShaderProperty_CopyMembers
 
-// @f4 0x1428890b0
+// @f4 0x1428890b0  bsshader/shaders/BSDistantTreeShaderProperty.cpp:40
 namespace ns_BSDistantTreeShaderProperty_dtor {
 
 template <class T>
@@ -243,7 +243,7 @@ void* BSDistantTreeShaderProperty::BSDistantTreeShaderProperty_dtor()
 }
 }   // namespace ns_BSDistantTreeShaderProperty_dtor
 
-// @f4 0x142889120
+// @f4 0x142889120  bsshader/shaders/BSDistantTreeShaderProperty.cpp:50
 namespace ns_BSDistantTreeShaderProperty_QShader {
 class BSDistantTreeShaderProperty;
 
@@ -253,7 +253,7 @@ unsigned int BSDistantTreeShaderProperty_QShader(const BSDistantTreeShaderProper
 }
 }   // namespace ns_BSDistantTreeShaderProperty_QShader
 
-// @f4 0x142889130
+// @f4 0x142889130  bsshader/shaders/BSDistantTreeShaderProperty.cpp:107
 namespace ns_BSDistantTreeShaderProperty_SetupGeometry {
 class BSDistantTreeShaderProperty;
 
@@ -263,7 +263,7 @@ bool BSDistantTreeShaderProperty_SetupGeometry(const BSDistantTreeShaderProperty
 }
 }   // namespace ns_BSDistantTreeShaderProperty_SetupGeometry
 
-// @f4 0x142889140
+// @f4 0x142889140  bsshader/shaders/BSDistantTreeShaderProperty.cpp:114
 namespace ns_BSDistantTreeShaderProperty_GetRenderPasses {
 
 struct RenderPassArray {
@@ -297,7 +297,7 @@ RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* apGeom, uint
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderPasses
 
-// @f4 0x1428891c0
+// @f4 0x1428891c0  bsshader/shaders/BSDistantTreeShaderProperty.cpp:139
 namespace ns_BSDistantTreeShaderProperty_GetRenderDepthPass {
 class BSGeometry;
 extern void* BSDistantTreeShader_pInstance;
@@ -329,7 +329,7 @@ void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* apGeom)
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderDepthPass
 
-// @f4 0x142889250
+// @f4 0x142889250  bsshader/shaders/BSDistantTreeShaderProperty.cpp:154
 namespace ns_BSDistantTreeShaderProperty_ForEachTexture {
 struct TextureResource;
 
@@ -422,7 +422,7 @@ void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProper
 }
 }   // namespace ns_BSDistantTreeShaderProperty_scalar_deleting_dtor
 
-// @f4 0x142889340
+// @f4 0x142889340  bsshader/shaders/BSDistantTreeShaderProperty.h:49
 namespace ns_BSDistantTreeShaderProperty_GetBaseTexture {
 class NiTexture;
 class BSDistantTreeShaderProperty;
@@ -433,7 +433,7 @@ void *BSDistantTreeShaderProperty_GetBaseTexture(const BSDistantTreeShaderProper
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetBaseTexture
 
-// @f4 0x142889350
+// @f4 0x142889350  bsshader/shaders/BSDistantTreeShaderProperty.h:29
 class NiRTTI;
 class BSDistantTreeShaderProperty;
 extern const NiRTTI BSDistantTreeShaderProperty_ms_RTTI;
@@ -444,7 +444,7 @@ const NiRTTI* BSDistantTreeShaderProperty_GetRTTI(const BSDistantTreeShaderPrope
     return &BSDistantTreeShaderProperty_ms_RTTI;
 }
 
-// @f4 0x142889360
+// @f4 0x142889360  bsshader/shaders/BSDistantTreeShaderProperty.h:52
 struct Object
 {
     void* BSDistantTreeShaderProperty_GetTexture(uint32_t index) const;
@@ -459,14 +459,14 @@ void* Object::BSDistantTreeShaderProperty_GetTexture(uint32_t index) const
     return items[index];
 }
 
-// @f4 0x142889370
+// @f4 0x142889370  bsshader/BSShaderManager.h:644
 // True for the values 22 and 23.
 bool BSShaderManager_IsSilhouetteRenderMode(uint32_t value)
 {
     return value - 22 <= 1;
 }
 
-// @f4 0x142b4e330
+// @f4 0x142b4e330  bsshader/shaders/BSDistantTreeShaderProperty.cpp:22
 namespace ns_init_BSDistantTreeShaderProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

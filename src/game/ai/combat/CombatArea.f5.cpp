@@ -7,7 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140ffbdf0
+// @f4 0x140ffbdf0  game/ai/combat/CombatArea.cpp:317
 namespace ns_CombatAreaReference_Update {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

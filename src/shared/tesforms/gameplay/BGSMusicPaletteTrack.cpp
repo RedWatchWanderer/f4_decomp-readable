@@ -19,7 +19,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404b68f0
+// @f4 0x1404b68f0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:101
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
 extern int uiPaletteClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -34,7 +34,7 @@ int BGSMusicPaletteTrack_GetTrackTypeS()
 }
 }   // namespace ns_BGSMusicPaletteTrack_GetTrackTypeS
 
-// @f4 0x1404b6930
+// @f4 0x1404b6930  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:112
 namespace ns_BGSMusicPaletteTrack_ctor {
 struct TrackArray
 {
@@ -86,7 +86,7 @@ BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(BGSMusicPaletteTrack* object)
 }
 }   // namespace ns_BGSMusicPaletteTrack_ctor
 
-// @f4 0x1404b6ca0
+// @f4 0x1404b6ca0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:119
 namespace ns_BGSMusicPaletteTrack_DoUpdate {
 namespace BSAudioUtil {
 unsigned int SecondsToMilliseconds(float seconds);
@@ -182,7 +182,7 @@ void BGSMusicPaletteTrack::DoUpdate()
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoUpdate
 
-// @f4 0x1404b6e10
+// @f4 0x1404b6e10  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:161
 namespace ns_BGSMusicPaletteTrack_DoPlay {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
@@ -263,7 +263,7 @@ void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoPlay
 
-// @f4 0x1404b6f00
+// @f4 0x1404b6f00  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:187
 namespace ns_BGSMusicPaletteTrack_DoPause {
 // Pauses the palette track: each of its three item lists pauses its selected item (when one is selected), then the
 // pause time (GetTickCount64) is kept and the status becomes paused (2).
@@ -333,7 +333,7 @@ void BGSMusicPaletteTrack::DoPause()
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoPause
 
-// @f4 0x1404b6f80
+// @f4 0x1404b6f80  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:200
 namespace ns_BGSMusicPaletteTrack_DoFinish {
 // Finishes the palette track: each of its three item lists finishes its selected item (when one is selected) with the
 // same arguments, then the status becomes finished (3).
@@ -402,7 +402,7 @@ void BGSMusicPaletteTrack::DoFinish(bool abImmediate, float afFadeTime)
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoFinish
 
-// @f4 0x1404b7150
+// @f4 0x1404b7150  bscore/BSTArray.h:676
 class TESFile;
 
 
@@ -460,7 +460,7 @@ int BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor(FormRe
     return 1;
 }
 
-// @f4 0x1404b71f0
+// @f4 0x1404b71f0  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:85
 namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor {
 struct BSIMusicTrack
 {
@@ -509,7 +509,7 @@ void BGSMusicPaletteTrack::ForEachPlayingSubTrack(const FinishFunctor* arFunc)
 }
 }   // namespace ns_BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor
 
-// @f4 0x1404b7260
+// @f4 0x1404b7260  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:85
 struct SelectableEntry {
     virtual void Reserved0();
     virtual void Reserved1();
@@ -541,7 +541,7 @@ void EntrySelection::BGSMusicPaletteTrack_ForEachPlayingSubTrack_PauseFunctor()
     }
 }
 
-// @f4 0x1404b72c0
+// @f4 0x1404b72c0  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:85
 struct ComponentBase {
     virtual void unk00();
     virtual void unk08();
@@ -584,7 +584,7 @@ void BGSMusicPaletteTrack_ForEachPlayingSubTrack_PlayFunctor(ComponentOwner* own
     } while (remaining != 0);
 }
 
-// @f4 0x1404b7320
+// @f4 0x1404b7320  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:95
 namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor {
 struct PluginFile;
 struct InitTrackFunctor
@@ -680,7 +680,7 @@ void BGSMusicPaletteTrack::ForEachSubTrack(const InitTrackFunctor* arFunc)
 }
 }   // namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor
 
-// @f4 0x1404b73d0
+// @f4 0x1404b73d0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool resetCount)
@@ -709,7 +709,7 @@ void BSTScatterTableBase_KillTable_BSIMusicTrack(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x1404b7460
+// @f4 0x1404b7460  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack {
 struct HashEntry
 {
@@ -790,7 +790,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack
 
-// @f4 0x1404b75d0
+// @f4 0x1404b75d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack {
 // BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack: inserts a key and its value into a scatter table keyed by 32-bit values that keeps its entries in a
 // fixed block inside the table, growing the table until the insertion succeeds.
@@ -837,7 +837,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBST
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
 
-// @f4 0x1404b7680
+// @f4 0x1404b7680  bssystem/bstcreatefactory.h:124
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
 // vtable of AutoRegisterCreator<BGSMusicPaletteTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
@@ -858,7 +858,7 @@ const void** AutoRegisterCreator_BGSMusicPaletteTrack(const void** creator, cons
     return creator;
 }
 
-// @f4 0x1404b76d0
+// @f4 0x1404b76d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack {
 struct MusicPaletteFactory
 {
@@ -889,7 +889,7 @@ MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteF
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack
 
-// @f4 0x1404b7720
+// @f4 0x1404b7720  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -903,7 +903,7 @@ Obj* BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1404b7920
+// @f4 0x1404b7920  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor {
 struct BSIMusicTrack;  // BSIMusicTrack
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -928,7 +928,7 @@ void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1404b79d0
+// @f4 0x1404b79d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIMusicTrack {
 // One 0x18-byte record of the owner's table.
 struct Record {
@@ -1019,7 +1019,7 @@ void BGSMusicPaletteTrack_dtor(BGSMusicPaletteTrack* apArg1)
 }
 }   // namespace ns_BGSMusicPaletteTrack_dtor
 
-// @f4 0x1404b7b90
+// @f4 0x1404b7b90  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:77
 class FinishFunctor_operator_call_Target
 {
 public:
@@ -1045,7 +1045,7 @@ int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishF
     return 1;
 }
 
-// @f4 0x1404b7bc0
+// @f4 0x1404b7bc0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:35
 namespace ns_InitTrackFunctor_operator_call {
 // The shared two-word header of a music track form: vtable pointer and status.  src: PDB 1.10.155
 struct BSIMusicTrack {
@@ -1085,7 +1085,7 @@ int InitTrackFunctor::operator()(BSIMusicTrack **apTrack)
 }
 }   // namespace ns_InitTrackFunctor_operator_call
 
-// @f4 0x1404b7c40
+// @f4 0x1404b7c40  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:55
 namespace ns_PauseFunctor_operator_call {
 struct Arg1;
 class BSIMusicTrack;
@@ -1112,7 +1112,7 @@ unsigned int PauseFunctor_operator_call(void*, Arg1* apTrack)
 }
 }   // namespace ns_PauseFunctor_operator_call
 
-// @f4 0x1404b7c60
+// @f4 0x1404b7c60  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:65
 namespace ns_PlayFunctor_operator_call {
 struct Arg1;
 class BSIMusicTrack;
@@ -1343,7 +1343,7 @@ void* BGSMusicPaletteTrack_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSMusicPaletteTrack_scalar_deleting_dtor
 
-// @f4 0x1404b7e70
+// @f4 0x1404b7e70  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1364,7 +1364,7 @@ uint32_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add(KeywordPointerArray* a
     return index;
 }
 
-// @f4 0x1404b7ed0
+// @f4 0x1404b7ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_AddUninitialized {
 struct BSIMusicTrack;  // BSIMusicTrack
 
@@ -1382,7 +1382,7 @@ uint32_t BSIMusicTrackPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1404b7f20
+// @f4 0x1404b7f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Clear {
 struct BSIMusicTrack;  // BSIMusicTrack
 
@@ -1403,7 +1403,7 @@ void BSIMusicTrackPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404b7f70
+// @f4 0x1404b7f70  bssystem/bstcreatefactory.h:110
 class MemoryManager;
 class BGSMusicPaletteTrack;
 class BSIMusicTrack;
@@ -1440,7 +1440,7 @@ BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Cr
     return nullptr;
 }
 
-// @f4 0x1404b7fd0
+// @f4 0x1404b7fd0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1454,31 +1454,31 @@ void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
-// @f4 0x1404b7ff0
+// @f4 0x1404b7ff0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x1404b8000
+// @f4 0x1404b8000  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1404b8010
+// @f4 0x1404b8010  bsmusic/BSIMusicTrack.h:82
 // Does nothing (an empty override or callback).
 void BSIMusicTrack_DoClearDucking()
 {
 }
 
-// @f4 0x1404b8020
+// @f4 0x1404b8020  bsmusic/BSIMusicTrack.h:81
 // Does nothing (an empty override or callback).
 void BSIMusicTrack_DoSetDuckingAttenuation()
 {
 }
 
-// @f4 0x1404b8030
+// @f4 0x1404b8030  bsmusic/BSIMusicTrack.h:55
 namespace ns_BSIMusicTrack_Finish {
 struct BSIMusicTrack {
     virtual void s0();
@@ -1497,7 +1497,7 @@ void BSIMusicTrack_Finish(__int64 self)
 }
 }   // namespace ns_BSIMusicTrack_Finish
 
-// @f4 0x1404b8040
+// @f4 0x1404b8040  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:78
 namespace ns_BGSMusicPaletteTrack_GetDurationImpl {
 // Base music track.  src: RTTI
 class BGSMusicTrack {
@@ -1535,7 +1535,7 @@ float BGSMusicPaletteTrack::GetDuration()
 }
 }   // namespace ns_BGSMusicPaletteTrack_GetDurationImpl
 
-// @f4 0x1404b8050
+// @f4 0x1404b8050  bscore/BSTArray.inl:865
 int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -1543,7 +1543,7 @@ int64_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uin
     return (a - b) >> 3;
 }
 
-// @f4 0x1404b8060
+// @f4 0x1404b8060  bsmusic/BSIMusicTrack.h:78
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner_1404b8060 {
     uint8_t unknown0[8];
@@ -1553,7 +1553,7 @@ struct Owner_1404b8060 {
 // Reads the value through argument 1.
 int BSIMusicTrack_GetMusicStatus(Owner_1404b8060* p) { return p->value; }
 
-// @f4 0x1404b8070
+// @f4 0x1404b8070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSIMusicTrack {
 // BSTScatterTableEntry<uint, IBSTCreator<BSIMusicTrack>*>: one slot of the hash table.
 struct UintIBSTCreatorBSIMusicTrackEntry {
@@ -1591,7 +1591,7 @@ UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntryKernel::BSTS
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSIMusicTrack
 
-// @f4 0x1404b80e0
+// @f4 0x1404b80e0  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:75
 namespace ns_BGSMusicPaletteTrack_GetType {
 extern int uiPaletteClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1606,7 +1606,7 @@ int BGSMusicPaletteTrack_GetType()
 }
 }   // namespace ns_BGSMusicPaletteTrack_GetType
 
-// @f4 0x1404b8170
+// @f4 0x1404b8170  bsmusic/BSIMusicTrack.h:66
 // Reasoned: whether the kind (virtual 0x40) is 4.
 class BSIMusicTrack_IsFinished_Object
 {
@@ -1628,7 +1628,7 @@ bool BSIMusicTrack_IsFinished_Object::BSIMusicTrack_IsFinished()
     return GetKind() == 4;
 }
 
-// @f4 0x1404b8190
+// @f4 0x1404b8190  bsmusic/BSIMusicTrack.h:65
 // Reasoned: whether the kind (virtual 0x40) is 3.
 class BSIMusicTrack_IsFinishing_Object
 {
@@ -1650,7 +1650,7 @@ bool BSIMusicTrack_IsFinishing_Object::BSIMusicTrack_IsFinishing()
     return GetKind() == 3;
 }
 
-// @f4 0x1404b81b0
+// @f4 0x1404b81b0  bsmusic/BSIMusicTrack.h:64
 // Reasoned: whether the kind (virtual 0x40) is 2.
 class BSIMusicTrack_IsPaused_Object
 {
@@ -1672,7 +1672,7 @@ bool BSIMusicTrack_IsPaused_Object::BSIMusicTrack_IsPaused()
     return GetKind() == 2;
 }
 
-// @f4 0x1404b81d0
+// @f4 0x1404b81d0  bsmusic/BSIMusicTrack.h:63
 // Reasoned: whether the kind (virtual 0x40) is 1.
 class BSIMusicTrack_IsPlaying_Object
 {
@@ -1694,7 +1694,7 @@ bool BSIMusicTrack_IsPlaying_Object::BSIMusicTrack_IsPlaying()
     return GetKind() == 1;
 }
 
-// @f4 0x1404b81f0
+// @f4 0x1404b81f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems {
 struct BSIMusicTrack;  // BSIMusicTrack
 
@@ -1710,13 +1710,13 @@ void BSIMusicTrackPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex,
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404b8220
+// @f4 0x1404b8220  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack()
 {
 }
 
-// @f4 0x1404b8230
+// @f4 0x1404b8230  bsmusic/BSIMusicTrack.h:48
 namespace ns_BSIMusicTrack_Pause {
 struct BSIMusicTrack {
     virtual void s0();
@@ -1734,7 +1734,7 @@ void BSIMusicTrack_Pause(__int64 self)
 }
 }   // namespace ns_BSIMusicTrack_Pause
 
-// @f4 0x1404b8240
+// @f4 0x1404b8240  bsmusic/BSIMusicTrack.h:47
 namespace ns_BSIMusicTrack_Play {
 // src: PC_PDB_2019 0x1404b8240
 class BSIMusicTrack
@@ -1759,7 +1759,7 @@ void BSIMusicTrack::Play()
 }
 }   // namespace ns_BSIMusicTrack_Play
 
-// @f4 0x1404b8250
+// @f4 0x1404b8250  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x1404b8250
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIMusicTrack>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1845,7 +1845,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     return BSTSingletonImplicit_instance_BSIMusicTrack;
 }
 
-// @f4 0x1404b8380
+// @f4 0x1404b8380  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSIMusicTrack {
 struct Arg;
 
@@ -1871,7 +1871,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSIMusicTrack(Arg* arName, Arg* a
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSIMusicTrack
 
-// @f4 0x1404b83a0
+// @f4 0x1404b83a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSIMusicTrack {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -1911,7 +1911,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIMusicTrack
 
-// @f4 0x1404b8450
+// @f4 0x1404b8450  bscore/BSTArray.inl:1040
 void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1930,7 +1930,7 @@ void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
     }
 }
 
-// @f4 0x1404b84b0
+// @f4 0x1404b84b0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1978,7 +1978,7 @@ Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt(Ite
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1404b8550
+// @f4 0x1404b8550  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -2014,7 +2014,7 @@ Iterator PointerArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_B
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1404b85e0
+// @f4 0x1404b85e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint {
 struct BSIMusicTrack;  // BSIMusicTrack
 
@@ -2033,7 +2033,7 @@ void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveF
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x1404b8650
+// @f4 0x1404b8650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2 {
 
 struct ScatterTable
@@ -2084,7 +2084,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2
 
-// @f4 0x1404b87a0
+// @f4 0x1404b87a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2 {
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
@@ -2114,7 +2114,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMus
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2
 
-// @f4 0x1429cffd0
+// @f4 0x1429cffd0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:22
 namespace ns_init_registerBGSMusicPaletteTrack {
 extern uint32_t uiPaletteClassKey;
 extern void* registerBGSMusicPaletteTrack;

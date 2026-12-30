@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c56140
+// @f4 0x141c56140  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:80
 void NiSingleInterpController_CopyMembers();
 
 void NiPoint3InterpController_CopyMembers(void)
@@ -16,7 +16,7 @@ void NiPoint3InterpController_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c56150
+// @f4 0x141c56150  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:89
 void NiSingleInterpController_LoadBinary();
 
 void NiPoint3InterpController_LoadBinary(void)
@@ -25,7 +25,7 @@ void NiPoint3InterpController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c56160
+// @f4 0x141c56160  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:94
 void NiSingleInterpController_LinkObject();
 
 void NiPoint3InterpController_LinkObject(void)
@@ -34,7 +34,7 @@ void NiPoint3InterpController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c56170
+// @f4 0x141c56170  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:99
 void NiSingleInterpController_RegisterStreamables();
 
 void NiPoint3InterpController_RegisterStreamables(void)
@@ -43,7 +43,7 @@ void NiPoint3InterpController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c56180
+// @f4 0x141c56180  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:104
 void NiSingleInterpController_SaveBinary();
 
 void NiPoint3InterpController_SaveBinary(void)
@@ -52,7 +52,7 @@ void NiPoint3InterpController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c56190
+// @f4 0x141c56190  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:109
 void NiSingleInterpController_IsEqual();
 
 void NiPoint3InterpController_IsEqual(void)
@@ -61,7 +61,7 @@ void NiPoint3InterpController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c561a0
+// @f4 0x141c561a0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:32
 namespace ns_NiPoint3InterpController_CreatePoseInterpolator {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -171,7 +171,7 @@ NiInterpolator* NiPoint3InterpController::NiPoint3InterpController_CreatePoseInt
 }
 }   // namespace ns_NiPoint3InterpController_CreatePoseInterpolator
 
-// @f4 0x141c56230
+// @f4 0x141c56230  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:42
 namespace ns_NiPoint3InterpController_SynchronizePoseInterpolator {
 // src: PC_PDB_2019 0x141c56230 (function name)
 // src: PDB 1.10.155 (class, method, parameter and local names, layouts, virtual slots)
@@ -341,7 +341,7 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInt
 }
 }   // namespace ns_NiPoint3InterpController_SynchronizePoseInterpolator
 
-// @f4 0x141c562e0
+// @f4 0x141c562e0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:58
 namespace ns_NiPoint3InterpController_CreateBlendInterpolator {
 class NiPoint3InterpController;
 extern char MemoryManager_Instance_cbuffer;
@@ -371,7 +371,7 @@ NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPo
 }
 }   // namespace ns_NiPoint3InterpController_CreateBlendInterpolator
 
-// @f4 0x141c56350
+// @f4 0x141c56350  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:27
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPoint3InterpController_vftable[];
 
@@ -391,7 +391,7 @@ CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
     return this;
 }
 
-// @f4 0x141c56380
+// @f4 0x141c56380  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:68
 // NiPoint3InterpController_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -512,7 +512,7 @@ void* ScalarDeletingDestructor(NiPoint3InterpControllerDtorView* object, unsigne
 }
 }   // namespace ns_NiPoint3InterpController_scalar_deleting_dtor
 
-// @f4 0x141c56400
+// @f4 0x141c56400  gamebryo/corelibs/nianimation/NiPoint3InterpController.h:24
 namespace ns_NiPoint3InterpController_GetRTTI {
 extern const NiRTTI NiPoint3InterpController_ms_RTTI;
 
@@ -528,7 +528,7 @@ const NiRTTI* NiPoint3InterpController::GetRTTI() const
 }
 }   // namespace ns_NiPoint3InterpController_GetRTTI
 
-// @f4 0x142af2330
+// @f4 0x142af2330  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPoint3InterpController_ms_RTTI;

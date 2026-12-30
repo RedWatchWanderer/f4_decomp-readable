@@ -13,7 +13,7 @@
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
 
-// @f4 0x14252f780
+// @f4 0x14252f780  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:170
 namespace ns_MovementAgentSaveLoadCompatibility_InitSDM {
 struct FactoryDispatch;
 struct Creator { const FactoryDispatch* dispatch; };
@@ -118,7 +118,7 @@ void MovementAgentSaveLoadCompatibility_InitSDM() {
 }
 }   // namespace ns_MovementAgentSaveLoadCompatibility_InitSDM
 
-// @f4 0x14252fb10
+// @f4 0x14252fb10  bspathfinding/bspathingstream.h:142
 struct Self_14252fb10 {
     virtual void Unused0();
     virtual void Unused1();
@@ -136,7 +136,7 @@ uint32_t BSPathingStreamRead_ReadEnum_MovementHandlerAgentLargeDeltaLoadScrapper
     return result;
 }
 
-// @f4 0x14252fb30
+// @f4 0x14252fb30  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source14252fb30 {
     virtual void Slot0();
@@ -155,7 +155,7 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentTranslationControllerLoad
     return status;
 }
 
-// @f4 0x14252fb50
+// @f4 0x14252fb50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper {
 // Forward declarations of vftables // src: PDB 1.10.155
 extern const void *AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper[];
@@ -185,7 +185,7 @@ AutoRegisterCreator *__fastcall AutoRegisterCreator_ctor_MovementHandlerAgentAng
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper
 
-// @f4 0x14252fba0
+// @f4 0x14252fba0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -220,7 +220,7 @@ AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 
-// @f4 0x14252fbf0
+// @f4 0x14252fbf0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -255,7 +255,7 @@ AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper
 
-// @f4 0x14252fc40
+// @f4 0x14252fc40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper[];
@@ -287,7 +287,7 @@ AutoRegisterFactory14252fc40* AutoRegisterFactory14252fc40::AutoRegisterFactory_
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper
 
-// @f4 0x14252fc90
+// @f4 0x14252fc90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
@@ -319,7 +319,7 @@ AutoRegisterFactory14252fc90* AutoRegisterFactory14252fc90::AutoRegisterFactory_
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 
-// @f4 0x14252fce0
+// @f4 0x14252fce0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
@@ -351,7 +351,7 @@ AutoRegisterFactory14252fce0* AutoRegisterFactory14252fce0::AutoRegisterFactory_
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper
 
-// @f4 0x14252fd30
+// @f4 0x14252fd30  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
@@ -375,7 +375,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleCo
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleControllerLoadScrapper
 
-// @f4 0x14252fda0
+// @f4 0x14252fda0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
@@ -399,7 +399,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDe
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 
-// @f4 0x14252fe10
+// @f4 0x14252fe10  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
@@ -423,7 +423,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTransla
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper
 
-// @f4 0x14252feb0
+// @f4 0x14252feb0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:20
 namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_ctor {
 // Base constructor of the object.
 void MovementAgent_ctor(ConstructedObject* object);
@@ -439,7 +439,7 @@ ConstructedObject* MovementHandlerAgentAngleControllerLoadScrapper_ctor(Construc
 }
 }   // namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_ctor
 
-// @f4 0x14252fee0
+// @f4 0x14252fee0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:65
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const MovementHandlerAgentLargeDeltaLoadScrapper_vftable[];
@@ -461,7 +461,7 @@ CombatInventoryItem* CombatInventoryItem::MovementHandlerAgentLargeDeltaLoadScra
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_ctor
 
-// @f4 0x14252ff10
+// @f4 0x14252ff10  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:117
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const MovementHandlerAgentTranslationControllerLoadScrapper_vftable[];
@@ -926,7 +926,7 @@ void* DeleteMovementHandlerAgentTranslationControllerLoadScrapper(void* object, 
 }
 }   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_scalar_deleting_dtor
 
-// @f4 0x142530510
+// @f4 0x142530510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper {
 struct MovementAgent;
 
@@ -958,7 +958,7 @@ MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadS
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper
 
-// @f4 0x142530580
+// @f4 0x142530580  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper {
 struct MovementAgent;
 
@@ -990,7 +990,7 @@ MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapp
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper
 
-// @f4 0x1425305f0
+// @f4 0x1425305f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper {
 struct MovementAgent;
 
@@ -1022,7 +1022,7 @@ MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControlle
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper
 
-// @f4 0x142530660
+// @f4 0x142530660  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1036,7 +1036,7 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(v
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142530680
+// @f4 0x142530680  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1050,7 +1050,7 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*,
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1425306a0
+// @f4 0x1425306a0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1064,28 +1064,28 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScra
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1425306c0
+// @f4 0x1425306c0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:46
 // Reports the object's type tag.
 char MovementHandlerAgentAngleControllerLoadScrapper_GetAgentSaveType()
 {
     return 2;
 }
 
-// @f4 0x1425306d0
+// @f4 0x1425306d0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:91
 // Virtual slot returning the handler's delta kind: a large-delta load scrapper.
 unsigned char MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentSaveType()
 {
     return 6;
 }
 
-// @f4 0x1425306e0
+// @f4 0x1425306e0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:143
 // Virtual slot returning the handler's delta kind: a translation-controller load scrapper.
 unsigned char MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentSaveType()
 {
     return 9;
 }
 
-// @f4 0x1425306f0
+// @f4 0x1425306f0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:34
 namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_GetAgentType {
 extern int anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString[];
@@ -1105,7 +1105,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_GetAgentType
 
-// @f4 0x142530750
+// @f4 0x142530750  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:79
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentType {
 extern int anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString[];
@@ -1125,7 +1125,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentType
 
-// @f4 0x1425307b0
+// @f4 0x1425307b0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:131
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentType {
 extern int anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString[];
@@ -1145,34 +1145,34 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentType
 
-// @f4 0x142530810
+// @f4 0x142530810  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:53
 // Virtual slot 3: the angle-controller load scrapper reports no extra value.
 int MovementHandlerAgentAngleControllerLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
 
-// @f4 0x142530820
+// @f4 0x142530820  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:98
 // Virtual slot 3: the large-delta load scrapper reports no extra value.
 int MovementHandlerAgentLargeDeltaLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
 
-// @f4 0x142530830
+// @f4 0x142530830  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:150
 // Virtual slot 3: the translation-controller load scrapper reports no extra value.
 int MovementHandlerAgentTranslationControllerLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
 
-// @f4 0x142530840
+// @f4 0x142530840  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:57
 // Does nothing (an empty override or callback).
 void MovementHandlerAgentAngleControllerLoadScrapper_LoadGame()
 {
 }
 
-// @f4 0x142530850
+// @f4 0x142530850  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:102
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame {
 class MovementHandlerAgentLargeDeltaLoadScrapper;
 
@@ -1193,7 +1193,7 @@ void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLar
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame
 
-// @f4 0x142530870
+// @f4 0x142530870  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:154
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame {
 class MovementHandlerAgentTranslationControllerLoadScrapper;
 
@@ -1222,7 +1222,7 @@ void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHand
 }
 }   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame
 
-// @f4 0x1425308d0
+// @f4 0x1425308d0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:27
 extern int anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1240,7 +1240,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType()
     return anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString;
 }
 
-// @f4 0x142530930
+// @f4 0x142530930  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:72
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType {
 extern int anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString[];
@@ -1260,7 +1260,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType
 
-// @f4 0x142530990
+// @f4 0x142530990  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:124
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType {
 extern int anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString[];

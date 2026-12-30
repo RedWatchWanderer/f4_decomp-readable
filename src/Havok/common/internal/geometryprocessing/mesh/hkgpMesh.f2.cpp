@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14194d900
+// @f4 0x14194d900  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1530
 namespace ns_hkgpMesh_setPartIdAsConvexQuads {
 struct hkgpMeshBase {
     struct Vertex;
@@ -169,7 +169,7 @@ int hkgpMesh::setPartIdAsConvexQuads(float minCosAngle) {
 }
 }   // namespace ns_hkgpMesh_setPartIdAsConvexQuads
 
-// @f4 0x1419565e0
+// @f4 0x1419565e0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3281
 namespace ns_hkgpMesh_initializeQEM {
 struct hkContainerHeapAllocator;
 
@@ -268,7 +268,7 @@ void hkgpMesh::initializeQEM()
 }
 }   // namespace ns_hkgpMesh_initializeQEM
 
-// @f4 0x141960620
+// @f4 0x141960620  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h:192
 namespace ns_hkgpAbstractMesh_EdgeIterator_ctor_hkgpMeshBase {
 // src: Havok 2013.2.0 SDK, Common/Internal/GeometryProcessing/AbstractMesh/hkgpAbstractMesh.h and hkgpAbstractMesh.inl (EdgeIterator), Topology/hkgpTopology.h, Mesh/hkgpMesh.h (hkgpMeshBase)
 
@@ -476,7 +476,7 @@ IndexedMeshBase::EdgeIterator::EdgeIterator(Edge first) : m_edge(first)
 }
 }   // namespace ns_hkgpAbstractMesh_EdgeIterator_ctor_hkgpMeshBase
 
-// @f4 0x141967bb0
+// @f4 0x141967bb0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.h:48
 struct Vector
 {
     uint8_t unknown000[0x20];
@@ -495,7 +495,7 @@ int hkgpMeshBase_Vertex_compare(const Vector* object, const Vector* source)
     return 0;
 }
 
-// @f4 0x141973900
+// @f4 0x141973900  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:100
 namespace ns_hkgpAbstractMesh_EdgeIterator_next_hkgpMeshBase {
 // src: PC_PDB_2019 0x141973900
 

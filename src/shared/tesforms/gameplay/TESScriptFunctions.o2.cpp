@@ -84,7 +84,7 @@
 #include "enums/Rumble.h"
 #include "types/TESActorBaseData.h"
 
-// @f4 0x140502f30
+// @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
 class TESObjectREFR;
 extern char Actor_RTTI_Type_Descriptor,TESObjectREFR_RTTI_Type_Descriptor;extern const char str_On[],str_Off[],str_s_processing_is_s[];extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -99,7 +99,7 @@ bool Script_IsActorsAIOff(void*,const char*,TESObjectREFR* apRefObject,void*,voi
 }
 }   // namespace ns_Script_IsActorsAIOff
 
-// @f4 0x140503000
+// @f4 0x140503000  shared/tesforms/gameplay/TESScriptFunctions.cpp:1693
 namespace ns_Script_SetAllReachable {
 class TESObjectREFR;
 class Script;
@@ -126,7 +126,7 @@ bool Cmd_SetAllReachable_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_SetAllReachable
 
-// @f4 0x140503060
+// @f4 0x140503060  shared/tesforms/gameplay/TESScriptFunctions.cpp:1718
 namespace ns_Script_SetAllVisible {
 class TESObjectREFR;
 class Script;
@@ -156,7 +156,7 @@ bool Cmd_SetAllVisible_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_SetAllVisible
 
-// @f4 0x1405030d0
+// @f4 0x1405030d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1743
 namespace ns_Script_SetNoAvoidance {
 class TESObjectREFR;
 class Script;
@@ -183,7 +183,7 @@ bool Cmd_SetNoAvoidance_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_SetNoAvoidance
 
-// @f4 0x140503130
+// @f4 0x140503130  shared/tesforms/gameplay/TESScriptFunctions.cpp:12225
 namespace ns_Script_IsActorUsingATorchFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsActorUsingATorchConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -196,7 +196,7 @@ uintptr_t Script_IsActorUsingATorchFunction(void*, void*, const void* apRefObjec
 }
 }   // namespace ns_Script_IsActorUsingATorchFunction
 
-// @f4 0x140503170
+// @f4 0x140503170  shared/tesforms/gameplay/TESScriptFunctions.cpp:12107
 namespace ns_Script_SetLevelFunction {
 class Script;
 class TESObjectREFR;
@@ -325,7 +325,7 @@ bool Cmd_SetLevel_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_SetLevelFunction
 
-// @f4 0x140503340
+// @f4 0x140503340  shared/tesforms/gameplay/TESScriptFunctions.cpp:12163
 namespace ns_Script_ResetFallDamageTimerFunction {
 
 // stand-in: the actor's AI process (only the fall timer is used here)
@@ -364,7 +364,7 @@ bool Cmd_ResetFallDamageTimer_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_ResetFallDamageTimerFunction
 
-// @f4 0x1405033e0
+// @f4 0x1405033e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12190
 namespace ns_Script_IsXBoxFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsXboxConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -377,7 +377,7 @@ uintptr_t Script_IsXBoxFunction(void*, void*, const void* apRefObject, void*, vo
 }
 }   // namespace ns_Script_IsXBoxFunction
 
-// @f4 0x140503420
+// @f4 0x140503420  shared/tesforms/gameplay/TESScriptFunctions.cpp:12202
 namespace ns_Script_IsPS3Function {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsPS3ConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -390,7 +390,7 @@ uintptr_t Script_IsPS3Function(void*, void*, const void* apRefObject, void*, voi
 }
 }   // namespace ns_Script_IsPS3Function
 
-// @f4 0x140503460
+// @f4 0x140503460  shared/tesforms/gameplay/TESScriptFunctions.cpp:12214
 namespace ns_Script_IsPCFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsPCConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -403,7 +403,7 @@ uintptr_t Script_IsPCFunction(void*, void*, const void* apRefObject, void*, void
 }
 }   // namespace ns_Script_IsPCFunction
 
-// @f4 0x1405034a0
+// @f4 0x1405034a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13138
 namespace ns_Script_IsActorVictimFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsActorVictimConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -416,7 +416,7 @@ uintptr_t Script_IsActorVictimFunction(void*, void*, const void* apRefObject, vo
 }
 }   // namespace ns_Script_IsActorVictimFunction
 
-// @f4 0x1405034e0
+// @f4 0x1405034e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13154
 namespace ns_Script_GetIdleDoneOnceFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetIdleDoneOnceConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -429,7 +429,7 @@ uintptr_t Script_GetIdleDoneOnceFunction(void*, void*, const void* apRefObject, 
 }
 }   // namespace ns_Script_GetIdleDoneOnceFunction
 
-// @f4 0x140503520
+// @f4 0x140503520  shared/tesforms/gameplay/TESScriptFunctions.cpp:13170
 namespace ns_Script_GetNoRumorsFunction {
 class Script;
 
@@ -462,7 +462,7 @@ bool Cmd_GetNoRumors_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_GetNoRumorsFunction
 
-// @f4 0x1405035b0
+// @f4 0x1405035b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13191
 namespace ns_Script_SetNoRumorsFunction {
 
 // stand-in: the base object of an actor (only the flags word is used here)
@@ -529,7 +529,7 @@ bool Cmd_SetNoRumors_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_SetNoRumorsFunction
 
-// @f4 0x140503690
+// @f4 0x140503690  shared/tesforms/gameplay/TESScriptFunctions.cpp:13224
 namespace ns_Script_TriggerHitShaderFunction {
 class TESObjectREFR;
 class Script;
@@ -578,7 +578,7 @@ bool Cmd_TriggerHitShader_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_TriggerHitShaderFunction
 
-// @f4 0x140503750
+// @f4 0x140503750  shared/tesforms/gameplay/TESScriptFunctions.cpp:13344
 namespace ns_Script_Reset3DStateFunction {
 extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
@@ -600,7 +600,7 @@ extern "C" bool Script_Reset3DStateFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_Reset3DStateFunction
 
-// @f4 0x140503790
+// @f4 0x140503790  shared/tesforms/gameplay/TESScriptFunctions.cpp:13261
 namespace ns_Script_IsActorRidingMountFunction {
 class Script;
 
@@ -634,7 +634,7 @@ bool Cmd_IsRidingMount_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_IsActorRidingMountFunction
 
-// @f4 0x140503820
+// @f4 0x140503820  shared/tesforms/gameplay/TESScriptFunctions.cpp:13282
 namespace ns_Script_IsActorBeingRiddenFunction {
 class Script;
 
@@ -668,7 +668,7 @@ bool Cmd_IsBeingRidden_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_IsActorBeingRiddenFunction
 
-// @f4 0x1405038b0
+// @f4 0x1405038b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24335
 namespace ns_Script_GetRealHoursPassedFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetRealHoursPassedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -681,14 +681,14 @@ uintptr_t Script_GetRealHoursPassedFunction(void*, void*, const void* apRefObjec
 }
 }   // namespace ns_Script_GetRealHoursPassedFunction
 
-// @f4 0x1405038f0
+// @f4 0x1405038f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13372
 // Always true (a trivial override).
 bool Script_AddAchievement()
 {
     return true;
 }
 
-// @f4 0x140503900
+// @f4 0x140503900  shared/tesforms/gameplay/TESScriptFunctions.cpp:13406
 namespace ns_Script_SetRigidBodyMass {
 
 
@@ -711,7 +711,7 @@ bool Cmd_SetRigidBodyMass_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_SetRigidBodyMass
 
-// @f4 0x140503990
+// @f4 0x140503990  shared/tesforms/gameplay/TESScriptFunctions.cpp:1106
 namespace ns_Script_DuplicateAllItemsFunction {
 class Script;
 class ScriptLocals;
@@ -745,7 +745,7 @@ bool Cmd_DuplicateAllItems_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_DuplicateAllItemsFunction
 
-// @f4 0x140503a20
+// @f4 0x140503a20  shared/tesforms/gameplay/TESScriptFunctions.cpp:13323
 namespace ns_Script_IsInDangerousWaterFunction {
 class Script;
 
@@ -779,7 +779,7 @@ bool Cmd_IsInDangerousWater_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_IsInDangerousWaterFunction
 
-// @f4 0x140503ab0
+// @f4 0x140503ab0  shared/tesforms/gameplay/TESScriptFunctions.cpp:383
 namespace ns_Script_EssentailDeathReloadFunction {
 class TESObjectREFR;
 class Script;
@@ -805,14 +805,14 @@ bool Script_EssentailDeathReloadFunction(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_EssentailDeathReloadFunction
 
-// @f4 0x140503b10
+// @f4 0x140503b10  shared/tesforms/gameplay/TESScriptFunctions.cpp:13445
 // Always true (a trivial override).
 bool Script_BeginTrace()
 {
     return true;
 }
 
-// @f4 0x140503b20
+// @f4 0x140503b20  shared/tesforms/gameplay/TESScriptFunctions.cpp:5757
 namespace ns_Script_SetShowQuestItemsFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -849,7 +849,7 @@ bool Cmd_SetShowQuestItems_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_SetShowQuestItemsFunction
 
-// @f4 0x140503ba0
+// @f4 0x140503ba0  shared/tesforms/gameplay/TESScriptFunctions.cpp:5805
 namespace ns_Script_DuplicateNPCStatsFunction {
 class Script;
 
@@ -914,7 +914,7 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_DuplicateNPCStatsFunction
 
-// @f4 0x140503cd0
+// @f4 0x140503cd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:5784
 void Actor_RestoreFullHealthAndConditions(StringData* string);
 
 bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, StringData* string)
@@ -928,7 +928,7 @@ bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, Stri
     return true;
 }
 
-// @f4 0x140503da0
+// @f4 0x140503da0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13464
 namespace ns_Script_SetIgnoreFriendlyHitsFunction {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -955,7 +955,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
 }
 }   // namespace ns_Script_SetIgnoreFriendlyHitsFunction
 
-// @f4 0x140503e30
+// @f4 0x140503e30  shared/tesforms/gameplay/TESScriptFunctions.cpp:13303
 namespace ns_Script_IsPlayersLastRiddenMountFunction {
 class Script;
 
@@ -990,7 +990,7 @@ bool Cmd_IsPlayersLastRiddenMount_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_IsPlayersLastRiddenMountFunction
 
-// @f4 0x140504100
+// @f4 0x140504100  shared/tesforms/gameplay/TESScriptFunctions.cpp:13512
 namespace ns_Script_SetItemValueFunction {
 
 
@@ -1032,7 +1032,7 @@ bool Cmd_SetItemValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_SetItemValueFunction
 
-// @f4 0x1405041f0
+// @f4 0x1405041f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23929
 namespace ns_Script_ShowQuestObjectives {
 
 
@@ -1201,7 +1201,7 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_ShowQuestObjectives
 
-// @f4 0x1405044e0
+// @f4 0x1405044e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13614
 namespace ns_Script_SendCrimeAlarmFunction {
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
@@ -1236,7 +1236,7 @@ bool Cmd_SendTrespassAlarm_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_SendCrimeAlarmFunction
 
-// @f4 0x140504590
+// @f4 0x140504590  shared/tesforms/gameplay/TESScriptFunctions.cpp:13645
 namespace ns_Script_SetSceneIsComplex {
 class Script;
 class ScriptLocals;
@@ -1248,21 +1248,21 @@ extern __declspec(thread) unsigned char Script_m_bSystemOutput;extern long Main_
 bool Script_SetSceneIsComplex(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iComplex;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iComplex))return false;if(Script_m_bSystemOutput){if(iComplex)_InterlockedIncrement(&Main_iSceneIsComplex);else _InterlockedDecrement(&Main_iSceneIsComplex);ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"SceneComplex count >> %i",Main_iSceneIsComplex);}return true;}
 }   // namespace ns_Script_SetSceneIsComplex
 
-// @f4 0x140504640
+// @f4 0x140504640  shared/tesforms/gameplay/TESScriptFunctions.cpp:13685
 // Always true (a trivial override).
 bool Script_StartMasterFileSeekData()
 {
     return true;
 }
 
-// @f4 0x140504650
+// @f4 0x140504650  shared/tesforms/gameplay/TESScriptFunctions.cpp:13695
 // Always true (a trivial override).
 bool Script_DumpMasterFileSeekData()
 {
     return true;
 }
 
-// @f4 0x140504660
+// @f4 0x140504660  shared/tesforms/gameplay/TESScriptFunctions.cpp:13706
 namespace ns_Script_IsEssentialFunction {
 class Script;
 
@@ -1291,7 +1291,7 @@ bool Cmd_IsEssential_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_IsEssentialFunction
 
-// @f4 0x1405046e0
+// @f4 0x1405046e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13724
 namespace ns_Script_IsActorFunction {
 class Script;
 
@@ -1320,7 +1320,7 @@ bool Cmd_IsActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
 }
 }   // namespace ns_Script_IsActorFunction
 
-// @f4 0x140504760
+// @f4 0x140504760  shared/tesforms/gameplay/TESScriptFunctions.cpp:13744
 namespace ns_Script_IsPlayerMovingIntoNewSpaceFunction {
 class Script;
 
@@ -1349,7 +1349,7 @@ bool Cmd_IsPlayerMovingIntoNewSpace_Execute(const SCRIPT_PARAMETER* apParameters
 }
 }   // namespace ns_Script_IsPlayerMovingIntoNewSpaceFunction
 
-// @f4 0x140504800
+// @f4 0x140504800  shared/tesforms/gameplay/TESScriptFunctions.cpp:13764
 namespace ns_Script_GetTimeDeadFunction {
 class Script;
 
@@ -1377,7 +1377,7 @@ bool Cmd_GetTimeDead_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_GetTimeDeadFunction
 
-// @f4 0x140504880
+// @f4 0x140504880  shared/tesforms/gameplay/TESScriptFunctions.cpp:13783
 namespace ns_Script_DamageObjectFunction {
 class Script;
 class ScriptLocals;
@@ -1403,7 +1403,7 @@ bool Script_DamageObjectFunction(void* apParameters, void* apCompiledParams, voi
 }
 }   // namespace ns_Script_DamageObjectFunction
 
-// @f4 0x140504910
+// @f4 0x140504910  shared/tesforms/gameplay/TESScriptFunctions.cpp:13818
 namespace ns_Script_GetLastPlayerActionFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetLastPlayerActionConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -1416,7 +1416,7 @@ uintptr_t Script_GetLastPlayerActionFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetLastPlayerActionFunction
 
-// @f4 0x140504950
+// @f4 0x140504950  shared/tesforms/gameplay/TESScriptFunctions.cpp:13834
 namespace ns_Script_IsPlayerActionActiveFunction {
 class Script;
 class ScriptLocals;
@@ -1448,7 +1448,7 @@ bool Cmd_IsPlayerActionActive_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_IsPlayerActionActiveFunction
 
-// @f4 0x1405049e0
+// @f4 0x1405049e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13857
 namespace ns_Script_SetTalkingActivatorActorFunction {
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSTalkingActivator_SetTempRef(uint64_t, uint64_t);
@@ -1472,7 +1472,7 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t 
 }
 }   // namespace ns_Script_SetTalkingActivatorActorFunction
 
-// @f4 0x140504a50
+// @f4 0x140504a50  shared/tesforms/gameplay/TESScriptFunctions.cpp:13879
 namespace ns_Script_GetTalkingActivatorActorFunction {
 class Script;
 class ScriptLocals;
@@ -1505,7 +1505,7 @@ bool Cmd_IsTalkingActivatorActor_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_GetTalkingActivatorActorFunction
 
-// @f4 0x140504af0
+// @f4 0x140504af0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13902
 namespace ns_Script_AddPerkFunction {
 
 
@@ -1561,7 +1561,7 @@ bool Cmd_AddPerk_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
 }
 }   // namespace ns_Script_AddPerkFunction
 
-// @f4 0x140504c10
+// @f4 0x140504c10  shared/tesforms/gameplay/TESScriptFunctions.cpp:13931
 namespace ns_Script_RemovePerkFunction {
 class Script;
 
@@ -1598,7 +1598,7 @@ bool Cmd_RemovePerk_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_RemovePerkFunction
 
-// @f4 0x140504ca0
+// @f4 0x140504ca0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13956
 namespace ns_Script_HasPerkFunction {
 class Script;
 class ScriptLocals;
@@ -1631,7 +1631,7 @@ bool Cmd_DialogueHasPerk_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_HasPerkFunction
 
-// @f4 0x140504d40
+// @f4 0x140504d40  shared/tesforms/gameplay/TESScriptFunctions.cpp:7236
 namespace ns_Script_SetAllyFunction {
 struct Command;
 struct Script;
@@ -1675,7 +1675,7 @@ bool Script_SetAllyFunction(const Command* apParameters, const uint8_t* apCompil
 }
 }   // namespace ns_Script_SetAllyFunction
 
-// @f4 0x140504e30
+// @f4 0x140504e30  shared/tesforms/gameplay/TESScriptFunctions.cpp:7275
 namespace ns_Script_SetEnemyFunction {
 struct ScriptParameters;
 struct ScriptContext;
@@ -1727,7 +1727,7 @@ bool Script_SetEnemyFunction(const ScriptParameters* apParameters, const uint8_t
 }
 }   // namespace ns_Script_SetEnemyFunction
 
-// @f4 0x140504f20
+// @f4 0x140504f20  shared/tesforms/gameplay/TESScriptFunctions.cpp:14030
 namespace ns_Script_AddNoteFunction {
 class TESObjectREFR;
 class Script;
@@ -1768,7 +1768,7 @@ bool Cmd_AddNote_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
 }
 }   // namespace ns_Script_AddNoteFunction
 
-// @f4 0x140504fa0
+// @f4 0x140504fa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14052
 namespace ns_Script_AddFactionFunction {
 class Script;
 
@@ -1805,7 +1805,7 @@ bool Cmd_AddToFaction_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_AddFactionFunction
 
-// @f4 0x140505050
+// @f4 0x140505050  shared/tesforms/gameplay/TESScriptFunctions.cpp:14079
 namespace ns_Script_RemoveFactionFunction {
 class Script;
 
@@ -1841,7 +1841,7 @@ bool Cmd_RemoveFromFaction_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_RemoveFactionFunction
 
-// @f4 0x1405050e0
+// @f4 0x1405050e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14108
 namespace ns_Script_SetGlobalTimeMultiplierFunction {
 
 
@@ -1878,7 +1878,7 @@ bool Cmd_SetGlobalTimeMultiplier_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_SetGlobalTimeMultiplierFunction
 
-// @f4 0x1405051c0
+// @f4 0x1405051c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14140
 namespace ns_Script_GetHitLocationFunction {
 class Script;
 
@@ -1912,7 +1912,7 @@ bool Cmd_GetHitLocation_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetHitLocationFunction
 
-// @f4 0x140505240
+// @f4 0x140505240  shared/tesforms/gameplay/TESScriptFunctions.cpp:14176
 namespace ns_Script_IsPC1stPersonFunction {
 class Script;
 
@@ -1946,7 +1946,7 @@ bool Cmd_IsPC1stPerson_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_IsPC1stPersonFunction
 
-// @f4 0x1405052c0
+// @f4 0x1405052c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14194
 namespace ns_Script_IsCameraUnderWaterFunction {
 class Script;
 
@@ -1980,7 +1980,7 @@ bool Cmd_IsCameraUnderWater_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_IsCameraUnderWaterFunction
 
-// @f4 0x140505340
+// @f4 0x140505340  shared/tesforms/gameplay/TESScriptFunctions.cpp:14212
 namespace ns_Script_SetActorsAIFunction {
 class Script;
 class Actor;
@@ -2043,7 +2043,7 @@ bool Cmd_SetActorsAI_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_SetActorsAIFunction
 
-// @f4 0x140505460
+// @f4 0x140505460  shared/tesforms/gameplay/TESScriptFunctions.cpp:14291
 namespace ns_Script_ClearOwnershipFunction {
 class ExtraDataList;
 extern bool RemoveOwnershipExtraData(ExtraDataList *data);
@@ -2065,7 +2065,7 @@ bool ClearOptionalReferenceOwnership(void *apParameters, void *apCompiledParams,
 }
 }   // namespace ns_Script_ClearOwnershipFunction
 
-// @f4 0x1405054a0
+// @f4 0x1405054a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14254
 namespace ns_Script_PushActorAwayFunction {
 class Actor;
 
@@ -2116,7 +2116,7 @@ bool Cmd_PushActorAway_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_PushActorAwayFunction
 
-// @f4 0x140505570
+// @f4 0x140505570  shared/tesforms/gameplay/TESScriptFunctions.cpp:2307
 namespace ns_Script_GetCauseofDeathFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetCauseofDeathConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -2129,7 +2129,7 @@ uintptr_t Script_GetCauseofDeathFunction(void*, void*, const void* apRefObject, 
 }
 }   // namespace ns_Script_GetCauseofDeathFunction
 
-// @f4 0x1405055b0
+// @f4 0x1405055b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:2322
 namespace ns_Script_IsLimbGoneFunction {
 class Script;
 class ScriptLocals;
@@ -2169,7 +2169,7 @@ bool Script_IsLimbGoneFunction(void* apParameters, void* apCompiledParams, void*
 }
 }   // namespace ns_Script_IsLimbGoneFunction
 
-// @f4 0x140505650
+// @f4 0x140505650  shared/tesforms/gameplay/TESScriptFunctions.cpp:2346
 namespace ns_Script_GetKillingBlowLimbFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetKillingBlowLimbConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -2182,7 +2182,7 @@ uintptr_t Script_GetKillingBlowLimbFunction(void*, void*, const void* apRefObjec
 }
 }   // namespace ns_Script_GetKillingBlowLimbFunction
 
-// @f4 0x140505690
+// @f4 0x140505690  shared/tesforms/gameplay/TESScriptFunctions.cpp:1486
 namespace ns_Script_ApplyImageSpaceModifier {
 class Script;
 class TESImageSpaceModifier;
@@ -2250,7 +2250,7 @@ bool Cmd_ApplyImageSpaceModifier_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_ApplyImageSpaceModifier
 
-// @f4 0x140505740
+// @f4 0x140505740  shared/tesforms/gameplay/TESScriptFunctions.cpp:1505
 namespace ns_Script_RemoveImageSpaceModifier {
 class TESObjectREFR;
 class Script;
@@ -2283,7 +2283,7 @@ bool Cmd_RemoveImageSpaceModifier_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_RemoveImageSpaceModifier
 
-// @f4 0x1405057c0
+// @f4 0x1405057c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1524
 namespace ns_Script_ApplyImageSpaceModifierCrossFade {
 class TESObjectREFR;
 class Script;
@@ -2316,7 +2316,7 @@ bool Cmd_ApplyImageSpaceModifierCrossFade_Execute(const SCRIPT_PARAMETER* apPara
 }
 }   // namespace ns_Script_ApplyImageSpaceModifierCrossFade
 
-// @f4 0x140505840
+// @f4 0x140505840  shared/tesforms/gameplay/TESScriptFunctions.cpp:1543
 namespace ns_Script_RemoveImageSpaceModifierCrossFade {
 class TESObjectREFR;
 class Script;
@@ -2346,7 +2346,7 @@ bool Cmd_RemoveImageSpaceModifierCrossFade_Execute(const SCRIPT_PARAMETER* apPar
 }
 }   // namespace ns_Script_RemoveImageSpaceModifierCrossFade
 
-// @f4 0x1405058b0
+// @f4 0x1405058b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1560
 namespace ns_Script_SetCellImageSpace {
 
 
@@ -2374,7 +2374,7 @@ bool Cmd_SetCellImageSpace_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_SetCellImageSpace
 
-// @f4 0x140505930
+// @f4 0x140505930  shared/tesforms/gameplay/TESScriptFunctions.cpp:1580
 namespace ns_Script_SetImageSpace {
 struct Localm18;
 
@@ -2408,14 +2408,14 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 }
 }   // namespace ns_Script_SetImageSpace
 
-// @f4 0x1405059c0
+// @f4 0x1405059c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14433
 // Always true (a trivial override).
 bool Script_ShowCharGenMenu()
 {
     return true;
 }
 
-// @f4 0x1405059d0
+// @f4 0x1405059d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14458
 namespace ns_Script_ShowLockpickMenu {
 class TESObjectREFR;
 class Script;
@@ -2439,7 +2439,7 @@ bool Script_ShowLockpickMenu(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_ShowLockpickMenu
 
-// @f4 0x140505a30
+// @f4 0x140505a30  shared/tesforms/gameplay/TESScriptFunctions.cpp:14476
 namespace ns_Script_ShowLockpickMenuDebug {
 class TESObjectREFR;
 class Script;
@@ -2464,7 +2464,7 @@ bool Cmd_ShowLockpickMenuDebug_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_ShowLockpickMenuDebug
 
-// @f4 0x140505a90
+// @f4 0x140505a90  shared/tesforms/gameplay/TESScriptFunctions.cpp:14494
 namespace ns_Script_GetKillerFunction {
 class Script;
 class ScriptLocals;
@@ -2497,7 +2497,7 @@ bool Cmd_IsKiller_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_GetKillerFunction
 
-// @f4 0x140505b30
+// @f4 0x140505b30  shared/tesforms/gameplay/TESScriptFunctions.cpp:14516
 namespace ns_Script_GetKillerObjectFunction {
 class Script;
 class ScriptLocals;
@@ -2530,7 +2530,7 @@ bool Cmd_IsKillerObject_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetKillerObjectFunction
 
-// @f4 0x140505bd0
+// @f4 0x140505bd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14540
 namespace ns_Script_GetFactionCombatReactionFunction {
 class Script;
 class ScriptLocals;
@@ -2564,7 +2564,7 @@ bool Cmd_GetFactionCombatReaction_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetFactionCombatReactionFunction
 
-// @f4 0x140505c70
+// @f4 0x140505c70  shared/tesforms/gameplay/TESScriptFunctions.cpp:14567
 namespace ns_Script_GetIsMovingFunction {
 class Script;
 
@@ -2598,7 +2598,7 @@ bool Cmd_IsMoving_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_GetIsMovingFunction
 
-// @f4 0x140505cf0
+// @f4 0x140505cf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14585
 namespace ns_Script_GetIsTurningFunction {
 class Script;
 
@@ -2632,7 +2632,7 @@ bool Cmd_IsTurning_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_GetIsTurningFunction
 
-// @f4 0x140505d70
+// @f4 0x140505d70  shared/tesforms/gameplay/TESScriptFunctions.cpp:14621
 namespace ns_Script_UseWeaponFunction {
 class Script;
 
@@ -2949,7 +2949,7 @@ bool Cmd_UseWeapon_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_UseWeaponFunction
 
-// @f4 0x140505ec0
+// @f4 0x140505ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14603
 namespace ns_Script_IsOverEncumberedFunction {
 class Script;
 
@@ -2983,7 +2983,7 @@ bool Cmd_IsOverEncumbered_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_IsOverEncumberedFunction
 
-// @f4 0x140505f40
+// @f4 0x140505f40  shared/tesforms/gameplay/TESScriptFunctions.cpp:25448
 namespace ns_Script_WouldBeStealingFunction {
 // The 8-byte handle filled by the first call.  src: reasoned name
 struct Handle {
@@ -3011,7 +3011,7 @@ bool Script_WouldBeStealingFunction(void* apParameters, void* apCompiledParams, 
 }
 }   // namespace ns_Script_WouldBeStealingFunction
 
-// @f4 0x140505fe0
+// @f4 0x140505fe0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14658
 namespace ns_Script_EvaluateSpellConditionsFunction {
 class TESObjectREFR;
 
@@ -3161,14 +3161,14 @@ unsigned char Script_EvaluateSpellConditionsFunction(void*, void*, TESObjectREFR
 }
 }   // namespace ns_Script_EvaluateSpellConditionsFunction
 
-// @f4 0x140506010
+// @f4 0x140506010  shared/tesforms/gameplay/TESScriptFunctions.cpp:13978
 // Always true (a trivial override).
 bool Script_SendSherlockDebugPage()
 {
     return true;
 }
 
-// @f4 0x140506020
+// @f4 0x140506020  shared/tesforms/gameplay/TESScriptFunctions.cpp:15202
 namespace ns_Script_PlaceLocationMarkerFunction {
 
 
@@ -3225,7 +3225,7 @@ bool Cmd_PlaceLocationMarker_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_PlaceLocationMarkerFunction
 
-// @f4 0x1405061b0
+// @f4 0x1405061b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15233
 namespace ns_Script_ClearLocationMarkersFunction {
 uint64_t TESObjectCELL_ClearLocationMarkers(uint64_t);
 
@@ -3243,7 +3243,7 @@ uint8_t Script_ClearLocationMarkersFunction()
 }
 }   // namespace ns_Script_ClearLocationMarkersFunction
 
-// @f4 0x140506360
+// @f4 0x140506360  shared/tesforms/gameplay/TESScriptFunctions.cpp:14675
 namespace ns_Script_ExistsFunction {
 class Script;
 class ScriptLocals;
@@ -3275,7 +3275,7 @@ bool Cmd_Exists_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
 }
 }   // namespace ns_Script_ExistsFunction
 
-// @f4 0x140506400
+// @f4 0x140506400  shared/tesforms/gameplay/TESScriptFunctions.cpp:14700
 namespace ns_Script_DoesNotExistFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_DoesNotExistConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -3288,7 +3288,7 @@ uintptr_t Script_DoesNotExistFunction(void*, void*, const void* apRefObject, voi
 }
 }   // namespace ns_Script_DoesNotExistFunction
 
-// @f4 0x140506440
+// @f4 0x140506440  shared/tesforms/gameplay/TESScriptFunctions.cpp:14715
 namespace ns_Script_GetGroupMemberCountFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetGroupMemberCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -3301,7 +3301,7 @@ uintptr_t Script_GetGroupMemberCountFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetGroupMemberCountFunction
 
-// @f4 0x140506480
+// @f4 0x140506480  shared/tesforms/gameplay/TESScriptFunctions.cpp:14730
 namespace ns_Script_GetGroupTargetCountFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetGroupTargetCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -3314,7 +3314,7 @@ uintptr_t Script_GetGroupTargetCountFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetGroupTargetCountFunction
 
-// @f4 0x1405064c0
+// @f4 0x1405064c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14745
 namespace ns_Script_SetObjectiveCompletedFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -3373,7 +3373,7 @@ bool Cmd_SetObjectiveCompleted_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_SetObjectiveCompletedFunction
 
-// @f4 0x1405065b0
+// @f4 0x1405065b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14798
 namespace ns_Script_SetObjectiveDisplayedFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -3428,7 +3428,7 @@ bool Cmd_SetObjectiveDisplayed_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_SetObjectiveDisplayedFunction
 
-// @f4 0x140506680
+// @f4 0x140506680  shared/tesforms/gameplay/TESScriptFunctions.cpp:14856
 namespace ns_Script_SetObjectiveFailedFunction {
 enum SCRIPT_PARAM_TYPE {
     SCRIPT_PARAM_INVALID = -1
@@ -3550,7 +3550,7 @@ bool Script::SetObjectiveFailedFunction(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_SetObjectiveFailedFunction
 
-// @f4 0x140506750
+// @f4 0x140506750  shared/tesforms/gameplay/TESScriptFunctions.cpp:14914
 namespace ns_Script_GetObjectiveFailedFunction {
 class Script;
 
@@ -3596,7 +3596,7 @@ bool Cmd_GetObjectiveFailed_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_GetObjectiveFailedFunction
 
-// @f4 0x140506820
+// @f4 0x140506820  shared/tesforms/gameplay/TESScriptFunctions.cpp:14947
 namespace ns_Script_GetObjectiveCompletedFunction {
 struct Quest;
 struct Script;
@@ -3647,7 +3647,7 @@ bool Script_GetObjectiveCompletedFunction(const ScriptParameters* apParameters, 
 }
 }   // namespace ns_Script_GetObjectiveCompletedFunction
 
-// @f4 0x1405068f0
+// @f4 0x1405068f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14980
 namespace ns_Script_GetObjectiveDisplayedFunction {
 class Script;
 
@@ -3693,7 +3693,7 @@ bool Cmd_GetObjectiveDisplayed_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_GetObjectiveDisplayedFunction
 
-// @f4 0x1405069d0
+// @f4 0x1405069d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:7937
 namespace ns_Script_GetPlantedExplosiveFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlantedExplosiveConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -3706,7 +3706,7 @@ uintptr_t Script_GetPlantedExplosiveFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetPlantedExplosiveFunction
 
-// @f4 0x140506a10
+// @f4 0x140506a10  shared/tesforms/gameplay/TESScriptFunctions.cpp:7952
 namespace ns_Script_CompleteAllObjectivesFunction {
 class TESObjectREFR;
 class Script;
@@ -3741,7 +3741,7 @@ bool Cmd_CompleteAllObjectives_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_CompleteAllObjectivesFunction
 
-// @f4 0x140506a80
+// @f4 0x140506a80  shared/tesforms/gameplay/TESScriptFunctions.cpp:7974
 namespace ns_Script_FailAllObjectivesFunction {
 class Script;
 class ScriptLocals;
@@ -3779,7 +3779,7 @@ bool Script_FailAllObjectivesFunction(
 }
 }   // namespace ns_Script_FailAllObjectivesFunction
 
-// @f4 0x140506af0
+// @f4 0x140506af0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15249
 namespace ns_Script_GetIsObjectTypeFunction {
 class Script;
 class ScriptLocals;
@@ -3811,7 +3811,7 @@ bool Cmd_GetIsObjectType_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_GetIsObjectTypeFunction
 
-// @f4 0x140506b80
+// @f4 0x140506b80  shared/tesforms/gameplay/TESScriptFunctions.cpp:15288
 namespace ns_Script_TriggerScreenBlood {
 class TESObjectREFR;
 class Script;
@@ -3843,7 +3843,7 @@ bool Cmd_TriggerScreenBlood_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_TriggerScreenBlood
 
-// @f4 0x140506bf0
+// @f4 0x140506bf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15170
 namespace ns_Script_SetAudioMultiThreading {
 
 
@@ -3874,14 +3874,14 @@ bool Cmd_SetAudioMultithreading_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_SetAudioMultiThreading
 
-// @f4 0x140506c70
+// @f4 0x140506c70  shared/tesforms/gameplay/TESScriptFunctions.cpp:15325
 // Always true (a trivial override).
 bool Script_ShowWarningFunction()
 {
     return true;
 }
 
-// @f4 0x140506c80
+// @f4 0x140506c80  shared/tesforms/gameplay/TESScriptFunctions.cpp:15361
 namespace ns_Script_TriggerEnterFunction {
 struct ScriptParameter;
 struct TESObjectREFR;
@@ -3903,7 +3903,7 @@ bool Script_TriggerEnterFunction(const ScriptParameter* apParameters, const uint
 }
 }   // namespace ns_Script_TriggerEnterFunction
 
-// @f4 0x140506ce0
+// @f4 0x140506ce0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15378
 namespace ns_Script_MarkForDeleteFunction {
 class TESFile;
 
@@ -3999,7 +3999,7 @@ bool Cmd_MarkForDelete_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_MarkForDeleteFunction
 
-// @f4 0x140506dd0
+// @f4 0x140506dd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15015
 namespace ns_Script_PipboyRadio {
 class Script;
 
@@ -4049,7 +4049,7 @@ bool Cmd_PipboyRadio_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_PipboyRadio
 
-// @f4 0x140506f10
+// @f4 0x140506f10  shared/tesforms/gameplay/TESScriptFunctions.cpp:15056
 namespace ns_Script_SetNPCRadio {
 class Script;
 
@@ -4081,7 +4081,7 @@ bool Cmd_SetNPCRadio_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_SetNPCRadio
 
-// @f4 0x140506fb0
+// @f4 0x140506fb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15109
 namespace ns_Script_SetBroadcastState {
 class TESObjectREFR;
 class Script;
@@ -4108,14 +4108,14 @@ bool Cmd_SetBroadcastState_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_SetBroadcastState
 
-// @f4 0x140507010
+// @f4 0x140507010  shared/tesforms/gameplay/TESScriptFunctions.cpp:15093
 // Always true (a trivial override).
 bool Script_GetBroadcastState()
 {
     return true;
 }
 
-// @f4 0x140507020
+// @f4 0x140507020  shared/tesforms/gameplay/TESScriptFunctions.cpp:15146
 namespace ns_Script_StartRadioConversation {
 class TESObjectREFR;
 class Script;
@@ -4143,14 +4143,14 @@ bool Cmd_StartRadioConversation_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_StartRadioConversation
 
-// @f4 0x140507080
+// @f4 0x140507080  shared/tesforms/gameplay/TESScriptFunctions.cpp:15131
 // Always true (a trivial override).
 bool Script_ForceRadioStationUpdateFunction()
 {
     return true;
 }
 
-// @f4 0x140507090
+// @f4 0x140507090  shared/tesforms/gameplay/TESScriptFunctions.cpp:15309
 struct Script_ExitGame_State
 {
     uint8_t unk00[0x30];
@@ -4166,7 +4166,7 @@ bool Script_ExitGame()
     return true;
 }
 
-// @f4 0x1405070b0
+// @f4 0x1405070b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:771
 namespace ns_Script_GetInZoneFunction {
 class Script;
 class ScriptLocals;
@@ -4199,7 +4199,7 @@ bool Cmd_GetInZone_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_GetInZoneFunction
 
-// @f4 0x140507150
+// @f4 0x140507150  shared/tesforms/gameplay/TESScriptFunctions.cpp:795
 namespace ns_Script_GetVelocityFunction {
 struct ObjectReference;
 
@@ -4225,7 +4225,7 @@ bool Script_GetVelocityFunction(const ScriptParameter* apParameters, const uint8
 }
 }   // namespace ns_Script_GetVelocityFunction
 
-// @f4 0x1405071e0
+// @f4 0x1405071e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15401
 namespace ns_Script_GetFactionRelationFunction {
 struct ScriptParameter;
 struct Object;
@@ -4254,7 +4254,7 @@ bool Script_GetFactionRelationFunction(const ScriptParameter* apParameters, cons
 }
 }   // namespace ns_Script_GetFactionRelationFunction
 
-// @f4 0x140507290
+// @f4 0x140507290  shared/tesforms/gameplay/TESScriptFunctions.cpp:15428
 namespace ns_Script_IsLastPlayedIdleFunction {
 struct ScriptParameter;
 struct Object;
@@ -4283,7 +4283,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* apParameters, const 
 }
 }   // namespace ns_Script_IsLastPlayedIdleFunction
 
-// @f4 0x140507340
+// @f4 0x140507340  shared/tesforms/gameplay/TESScriptFunctions.cpp:15457
 namespace ns_Script_SetPlayerTeammateFunction {
 
 
@@ -4311,7 +4311,7 @@ bool Script_SetPlayerTeammateFunction(const ScriptParameter* apParameters, const
 }
 }   // namespace ns_Script_SetPlayerTeammateFunction
 
-// @f4 0x1405073e0
+// @f4 0x1405073e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15484
 namespace ns_Script_GetPlayerTeammateFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlayerTeammateConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -4324,7 +4324,7 @@ uintptr_t Script_GetPlayerTeammateFunction(void*, void*, const void* apRefObject
 }
 }   // namespace ns_Script_GetPlayerTeammateFunction
 
-// @f4 0x140507420
+// @f4 0x140507420  shared/tesforms/gameplay/TESScriptFunctions.cpp:15500
 namespace ns_Script_GetPlayerTeammateCountFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlayerTeammateCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -4337,7 +4337,7 @@ uintptr_t Script_GetPlayerTeammateCountFunction(void*, void*, const void* apRefO
 }
 }   // namespace ns_Script_GetPlayerTeammateCountFunction
 
-// @f4 0x140507460
+// @f4 0x140507460  shared/tesforms/gameplay/TESScriptFunctions.cpp:15517
 namespace ns_Script_OpenActorContainerFunction {
 struct Local18;
 struct Arg2;
@@ -4378,7 +4378,7 @@ unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, u
 }
 }   // namespace ns_Script_OpenActorContainerFunction
 
-// @f4 0x1405074f0
+// @f4 0x1405074f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15541
 namespace ns_Script_ClearFactionPlayerEnemyFunction {
 
 
@@ -4405,7 +4405,7 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* apParameter
 }
 }   // namespace ns_Script_ClearFactionPlayerEnemyFunction
 
-// @f4 0x140507560
+// @f4 0x140507560  shared/tesforms/gameplay/TESScriptFunctions.cpp:15564
 void Actor_RemoveEnemyFlagFromAllFactions(StringData* string);
 
 bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apCompiledParams, StringData* string)
@@ -4419,7 +4419,7 @@ bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apC
     return true;
 }
 
-// @f4 0x140507590
+// @f4 0x140507590  shared/tesforms/gameplay/TESScriptFunctions.cpp:15580
 namespace ns_Script_GetActorCrimePlayerEnemyFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetActorCrimePlayerEnemyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -4432,7 +4432,7 @@ uintptr_t Script_GetActorCrimePlayerEnemyFunction(void*, void*, const void* apRe
 }
 }   // namespace ns_Script_GetActorCrimePlayerEnemyFunction
 
-// @f4 0x1405075d0
+// @f4 0x1405075d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15596
 namespace ns_Script_GetPlayerGrabbedRefFunction {
 struct ScriptParameters;
 struct Script;
@@ -4504,7 +4504,7 @@ bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* apParameters, co
 }
 }   // namespace ns_Script_GetPlayerGrabbedRefFunction
 
-// @f4 0x1405076a0
+// @f4 0x1405076a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15623
 namespace ns_Script_IsPlayerGrabbedRefFunction {
 class Script;
 class ScriptLocals;
@@ -4536,7 +4536,7 @@ bool Cmd_IsPlayerGrabbedRef_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_IsPlayerGrabbedRefFunction
 
-// @f4 0x140507a60
+// @f4 0x140507a60  shared/tesforms/gameplay/TESScriptFunctions.cpp:16256
 namespace ns_Script_SetRumbleFunction {
 class TESObjectREFR;
 class Script;
@@ -4570,7 +4570,7 @@ bool Cmd_SetRumble_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_SetRumbleFunction
 
-// @f4 0x140507c40
+// @f4 0x140507c40  shared/tesforms/gameplay/TESScriptFunctions.cpp:15734
 namespace ns_Script_GetDestructionStageFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetDestructionStageConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -4583,7 +4583,7 @@ uintptr_t Script_GetDestructionStageFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetDestructionStageFunction
 
-// @f4 0x140507c80
+// @f4 0x140507c80  shared/tesforms/gameplay/TESScriptFunctions.cpp:15909
 extern "C" {
     void BGSDestructibleObjectForm_ClearDestruction(void* param1);
 }
@@ -4593,7 +4593,7 @@ bool Script_ClearDestructionFunction(void* apParameters, void* apCompiledParams,
     return true;
 }
 
-// @f4 0x140507ca0
+// @f4 0x140507ca0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15923
 namespace ns_Script_GetAggroRadiusViolatedFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetAggroRadiusViolatedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -4606,7 +4606,7 @@ uintptr_t Script_GetAggroRadiusViolatedFunction(void*, void*, const void* apRefO
 }
 }   // namespace ns_Script_GetAggroRadiusViolatedFunction
 
-// @f4 0x140507ce0
+// @f4 0x140507ce0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15821
 namespace ns_Script_GetIsAlignmentFunction {
 class Script;
 class ScriptLocals;
@@ -4630,7 +4630,7 @@ bool Script_GetIsAlignmentFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_GetIsAlignmentFunction
 
-// @f4 0x140507d70
+// @f4 0x140507d70  shared/tesforms/gameplay/TESScriptFunctions.cpp:15845
 namespace ns_Script_ResetQuestFunction {
 struct CheckedObject
 {
@@ -4705,7 +4705,7 @@ bool ExecuteSyncObjectStateCommand(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_ResetQuestFunction
 
-// @f4 0x140507e20
+// @f4 0x140507e20  shared/tesforms/gameplay/TESScriptFunctions.cpp:15880
 namespace ns_Script_SetQuestDelayFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -4744,7 +4744,7 @@ bool Cmd_SetQuestDelay_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_SetQuestDelayFunction
 
-// @f4 0x140507ec0
+// @f4 0x140507ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15797
 namespace ns_Script_GetThreatRatioFunction {
 class Script;
 class ScriptLocals;
@@ -4777,7 +4777,7 @@ bool Cmd_GetThreatRatio_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetThreatRatioFunction
 
-// @f4 0x140507f60
+// @f4 0x140507f60  shared/tesforms/gameplay/TESScriptFunctions.cpp:15750
 namespace ns_Script_MatchFaceGeometryFunction {
 struct Localm18;
 
@@ -4807,7 +4807,7 @@ unsigned char Script_MatchFaceGeometryFunction(unsigned __int64 apParameters, un
 }
 }   // namespace ns_Script_MatchFaceGeometryFunction
 
-// @f4 0x140507ff0
+// @f4 0x140507ff0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15773
 namespace ns_Script_GetIsUsedItemEquipTypeFunction {
 class Script;
 class ScriptLocals;
@@ -4840,14 +4840,14 @@ bool Cmd_GetIsUsedItemEquipType_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_GetIsUsedItemEquipTypeFunction
 
-// @f4 0x140508090
+// @f4 0x140508090  shared/tesforms/gameplay/TESScriptFunctions.cpp:15987
 // Always true (a trivial override).
 bool Script_GetPlayerName()
 {
     return true;
 }
 
-// @f4 0x1405080a0
+// @f4 0x1405080a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16008
 namespace ns_Script_FireWeaponFunction {
 
 
@@ -4951,7 +4951,7 @@ bool Script::FireWeaponFunction(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_FireWeaponFunction
 
-// @f4 0x140508220
+// @f4 0x140508220  shared/tesforms/gameplay/TESScriptFunctions.cpp:16045
 namespace ns_Script_MatchRaceFunction {
 class Script;
 class ScriptLocals;
@@ -5079,7 +5079,7 @@ bool Script_MatchRaceFunction(void* apParameters, void* apCompiledParams, TESObj
 }
 }   // namespace ns_Script_MatchRaceFunction
 
-// @f4 0x1405082f0
+// @f4 0x1405082f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16111
 namespace ns_Script_IsCarryableFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsCarryableConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -5092,7 +5092,7 @@ uintptr_t Script_IsCarryableFunction(void*, void*, const void* apRefObject, void
 }
 }   // namespace ns_Script_IsCarryableFunction
 
-// @f4 0x140508330
+// @f4 0x140508330  shared/tesforms/gameplay/TESScriptFunctions.cpp:16086
 namespace ns_Script_GetConcussedFunction {
 class Script;
 class ScriptLocals;
@@ -5132,7 +5132,7 @@ bool Script_GetConcussedFunction(void* apParameters, void* apCompiledParams, voi
 }
 }   // namespace ns_Script_GetConcussedFunction
 
-// @f4 0x1405083d0
+// @f4 0x1405083d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16179
 namespace ns_Script_SetZoneRespawnsFunction {
 class Script;
 class ScriptLocals;
@@ -5181,7 +5181,7 @@ bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, 
 }
 }   // namespace ns_Script_SetZoneRespawnsFunction
 
-// @f4 0x140508460
+// @f4 0x140508460  shared/tesforms/gameplay/TESScriptFunctions.cpp:16143
 namespace ns_Script_SetVATSTargetFunction {
 
 
@@ -5226,7 +5226,7 @@ bool Script_SetVATSTargetFunction(void* apParameters, void* apCompiledParams, TE
 }
 }   // namespace ns_Script_SetVATSTargetFunction
 
-// @f4 0x140508530
+// @f4 0x140508530  shared/tesforms/gameplay/TESScriptFunctions.cpp:16126
 namespace ns_Script_GetMapMarkerVisibleFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetMapMarkerVisibleConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -5239,7 +5239,7 @@ uintptr_t Script_GetMapMarkerVisibleFunction(void*, void*, const void* apRefObje
 }
 }   // namespace ns_Script_GetMapMarkerVisibleFunction
 
-// @f4 0x140508570
+// @f4 0x140508570  shared/tesforms/gameplay/TESScriptFunctions.cpp:16205
 namespace ns_Script_ResetInventoryFunction {
 extern "C" {
 bool TES_IsCellLoaded(void* a, void* b, int c);
@@ -5622,7 +5622,7 @@ bool Script_ResetInventoryFunction(void* apParameters, void* apCompiledParams, T
 }
 }   // namespace ns_Script_ResetInventoryFunction
 
-// @f4 0x1405085e0
+// @f4 0x1405085e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23483
 namespace ns_Script_PlayerKnowsFunction {
 class Script;
 class ScriptLocals;
@@ -5654,7 +5654,7 @@ bool Cmd_PlayerKnows_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_PlayerKnowsFunction
 
-// @f4 0x140508680
+// @f4 0x140508680  shared/tesforms/gameplay/TESScriptFunctions.cpp:24711
 namespace ns_Script_GetLastCrippledActorValueFunction {
 struct SCRIPT_PARAMETER;
 // Script_GetLastCrippledActorValueFunction: Script::GetLastCrippledActorValueFunction  // src: PDB 1.10.155
@@ -5689,7 +5689,7 @@ char __fastcall Script_GetLastCrippledActorValueFunction(const SCRIPT_PARAMETER*
 }
 }   // namespace ns_Script_GetLastCrippledActorValueFunction
 
-// @f4 0x140508720
+// @f4 0x140508720  shared/tesforms/gameplay/TESScriptFunctions.cpp:16224
 namespace ns_Script_CreateDetectionEventFunction {
 struct Script;  // src: PDB 1.10.155
 
@@ -5740,7 +5740,7 @@ bool __fastcall Script_CreateDetectionEventFunction(const SCRIPT_PARAMETER *apPa
 }
 }   // namespace ns_Script_CreateDetectionEventFunction
 
-// @f4 0x140508810
+// @f4 0x140508810  shared/tesforms/gameplay/TESScriptFunctions.cpp:16284
 namespace ns_Script_IsGreetingPlayerFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsGreetingPlayerConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -5753,7 +5753,7 @@ uintptr_t Script_IsGreetingPlayerFunction(void*, void*, const void* apRefObject,
 }
 }   // namespace ns_Script_IsGreetingPlayerFunction
 
-// @f4 0x140508850
+// @f4 0x140508850  shared/tesforms/gameplay/TESScriptFunctions.cpp:11548
 namespace ns_Script_StartSandmanFunction {
 class TESObjectREFR;
 class Script;
@@ -5782,7 +5782,7 @@ bool Cmd_StartMisterSandMan_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_StartSandmanFunction
 
-// @f4 0x1405088b0
+// @f4 0x1405088b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:11575
 namespace ns_Script_StartCannibalFunction {
 class Script;
 
@@ -6046,7 +6046,7 @@ bool Cmd_StartCannibal_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_StartCannibalFunction
 
-// @f4 0x140508950
+// @f4 0x140508950  shared/tesforms/gameplay/TESScriptFunctions.cpp:11506
 namespace ns_Script_HasBeenEatenFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_HasBeenEatenConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -6059,7 +6059,7 @@ uintptr_t Script_HasBeenEatenFunction(void*, void*, const void* apRefObject, voi
 }
 }   // namespace ns_Script_HasBeenEatenFunction
 
-// @f4 0x140508990
+// @f4 0x140508990  shared/tesforms/gameplay/TESScriptFunctions.cpp:11527
 namespace ns_Script_HasBeenReadFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_HasBeenReadConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -6072,14 +6072,14 @@ uintptr_t Script_HasBeenReadFunction(void*, void*, const void* apRefObject, void
 }
 }   // namespace ns_Script_HasBeenReadFunction
 
-// @f4 0x1405089d0
+// @f4 0x1405089d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16313
 // Always true (a trivial override).
 bool Script_IgnoreCrimeFunction()
 {
     return true;
 }
 
-// @f4 0x1405089e0
+// @f4 0x1405089e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16299
 namespace ns_Script_GetIgnoreCrimeFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetIgnoreCrimeConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -6092,7 +6092,7 @@ uintptr_t Script_GetIgnoreCrimeFunction(void*, void*, const void* apRefObject, v
 }
 }   // namespace ns_Script_GetIgnoreCrimeFunction
 
-// @f4 0x140508a20
+// @f4 0x140508a20  shared/tesforms/gameplay/TESScriptFunctions.cpp:14158
 namespace ns_Script_GetLastHitCriticalFunction {
 class Script;
 
@@ -6126,7 +6126,7 @@ bool Cmd_GetLastHitCritical_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_GetLastHitCriticalFunction
 
-// @f4 0x140508aa0
+// @f4 0x140508aa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16342
 namespace ns_Script_IsCombatTargetFunction {
 class Script;
 class ScriptLocals;
@@ -6159,7 +6159,7 @@ bool Cmd_IsCombatTarget_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_IsCombatTargetFunction
 
-// @f4 0x140508b40
+// @f4 0x140508b40  shared/tesforms/gameplay/TESScriptFunctions.cpp:16368
 namespace ns_Script_GetVATSRightAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6191,7 +6191,7 @@ bool Cmd_GetVATSRightAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_GetVATSRightAreaFreeFunction
 
-// @f4 0x140508be0
+// @f4 0x140508be0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16395
 namespace ns_Script_GetVATSLeftAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6223,7 +6223,7 @@ bool Cmd_GetVATSLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetVATSLeftAreaFreeFunction
 
-// @f4 0x140508c80
+// @f4 0x140508c80  shared/tesforms/gameplay/TESScriptFunctions.cpp:16501
 namespace ns_Script_GetVATSFrontAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6255,7 +6255,7 @@ bool Cmd_GetVATSFrontAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_GetVATSFrontAreaFreeFunction
 
-// @f4 0x140508d20
+// @f4 0x140508d20  shared/tesforms/gameplay/TESScriptFunctions.cpp:16422
 namespace ns_Script_GetVATSBackAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6287,7 +6287,7 @@ bool Cmd_GetVATSBackAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetVATSBackAreaFreeFunction
 
-// @f4 0x140508dc0
+// @f4 0x140508dc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16448
 namespace ns_Script_GetVATSBackRightAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6320,7 +6320,7 @@ bool Cmd_GetVATSBackRightAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetVATSBackRightAreaFreeFunction
 
-// @f4 0x140508e60
+// @f4 0x140508e60  shared/tesforms/gameplay/TESScriptFunctions.cpp:16474
 namespace ns_Script_GetVATSBackLeftAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6353,7 +6353,7 @@ bool Cmd_GetVATSBackLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_GetVATSBackLeftAreaFreeFunction
 
-// @f4 0x140508f00
+// @f4 0x140508f00  shared/tesforms/gameplay/TESScriptFunctions.cpp:16527
 namespace ns_Script_GetVATSRightMinusLeftAreaFreeFunction {
 class Script;
 class ScriptLocals;
@@ -6386,7 +6386,7 @@ bool Cmd_GetVATSRightMinusLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParamet
 }
 }   // namespace ns_Script_GetVATSRightMinusLeftAreaFreeFunction
 
-// @f4 0x140508fa0
+// @f4 0x140508fa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16551
 namespace ns_Script_GetVATSRightTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6418,7 +6418,7 @@ bool Cmd_GetVATSRightTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetVATSRightTargetVisibleFunction
 
-// @f4 0x140509040
+// @f4 0x140509040  shared/tesforms/gameplay/TESScriptFunctions.cpp:16578
 namespace ns_Script_GetVATSLeftTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6450,7 +6450,7 @@ bool Cmd_GetVATSLeftTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetVATSLeftTargetVisibleFunction
 
-// @f4 0x1405090e0
+// @f4 0x1405090e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16709
 namespace ns_Script_GetVATSFrontTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6482,7 +6482,7 @@ bool Cmd_GetVATSFrontTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetVATSFrontTargetVisibleFunction
 
-// @f4 0x140509180
+// @f4 0x140509180  shared/tesforms/gameplay/TESScriptFunctions.cpp:16605
 namespace ns_Script_GetVATSBackTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6514,7 +6514,7 @@ bool Cmd_GetVATSBackTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetVATSBackTargetVisibleFunction
 
-// @f4 0x140509220
+// @f4 0x140509220  shared/tesforms/gameplay/TESScriptFunctions.cpp:16631
 namespace ns_Script_GetVATSBackRightTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6547,7 +6547,7 @@ bool Cmd_GetVATSBackRightTargetVisible_Execute(const SCRIPT_PARAMETER* apParamet
 }
 }   // namespace ns_Script_GetVATSBackRightTargetVisibleFunction
 
-// @f4 0x1405092c0
+// @f4 0x1405092c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16657
 namespace ns_Script_GetVATSBackLeftTargetVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6580,7 +6580,7 @@ bool Cmd_GetVATSBackLeftTargetVisible_Execute(const SCRIPT_PARAMETER* apParamete
 }
 }   // namespace ns_Script_GetVATSBackLeftTargetVisibleFunction
 
-// @f4 0x140509360
+// @f4 0x140509360  shared/tesforms/gameplay/TESScriptFunctions.cpp:16683
 namespace ns_Script_GetVATSTargetLimbVisibleFunction {
 class Script;
 class ScriptLocals;
@@ -6613,7 +6613,7 @@ bool Cmd_GetVATSTargetLimbVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetVATSTargetLimbVisibleFunction
 
-// @f4 0x140509980
+// @f4 0x140509980  shared/tesforms/gameplay/TESScriptFunctions.cpp:16833
 namespace ns_Script_SetCritStageFunction {
 class Script;
 
@@ -6660,7 +6660,7 @@ bool Cmd_SetCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_SetCritStageFunction
 
-// @f4 0x140509a20
+// @f4 0x140509a20  shared/tesforms/gameplay/TESScriptFunctions.cpp:16862
 namespace ns_Script_IsInCritStageFunction {
 class Script;
 class ScriptLocals;
@@ -6693,7 +6693,7 @@ bool Cmd_IsInCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_IsInCritStageFunction
 
-// @f4 0x140509ab0
+// @f4 0x140509ab0  shared/tesforms/gameplay/TESScriptFunctions.cpp:7344
 namespace ns_Script_RemoveFromAllFactionsFunction {
 class Script;
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
@@ -6841,7 +6841,7 @@ bool Script::RemoveFromAllFactionsFunction(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_RemoveFromAllFactionsFunction
 
-// @f4 0x140509ca0
+// @f4 0x140509ca0  shared/tesforms/gameplay/TESScriptFunctions.cpp:7387
 namespace ns_Script_GetXPForNextLevelFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetXPForNextLevelConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -6854,7 +6854,7 @@ uintptr_t Script_GetXPForNextLevelFunction(void*, void*, const void* apRefObject
 }
 }   // namespace ns_Script_GetXPForNextLevelFunction
 
-// @f4 0x140509ce0
+// @f4 0x140509ce0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17142
 namespace ns_Script_SetMinimalUseFunction {
 class Script;
 class ScriptLocals;
@@ -6866,7 +6866,7 @@ extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,vo
 bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iflag=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iflag))return false;if(apRefObject){BaseFormView* form=apRefObject->base;if(form && form->formType==0x20){if(iflag)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2,pPlayer_2);}}return true;}
 }   // namespace ns_Script_SetMinimalUseFunction
 
-// @f4 0x140509d80
+// @f4 0x140509d80  shared/tesforms/gameplay/TESScriptFunctions.cpp:17169
 namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
@@ -7026,21 +7026,21 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_ShowQuestStagesFunction
 
-// @f4 0x140509f50
+// @f4 0x140509f50  shared/tesforms/gameplay/TESScriptFunctions.cpp:17419
 // Always true (a trivial override).
 bool Script_EvalActorTextures()
 {
     return true;
 }
 
-// @f4 0x140509f60
+// @f4 0x140509f60  shared/tesforms/gameplay/TESScriptFunctions.cpp:17557
 // Always true (a trivial override).
 bool Script_DisableAllMinesFunction()
 {
     return true;
 }
 
-// @f4 0x14050a180
+// @f4 0x14050a180  shared/tesforms/gameplay/TESScriptFunctions.cpp:17718
 namespace ns_Script_ReceiveAnimEvent {
 class Script;
 
@@ -7116,7 +7116,7 @@ bool Cmd_RecvAnimEvent_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_ReceiveAnimEvent
 
-// @f4 0x14050a500
+// @f4 0x14050a500  shared/tesforms/gameplay/TESScriptFunctions.cpp:18195
 namespace ns_Script_CreateEventA {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -7165,7 +7165,7 @@ bool Cmd_CreateEvent_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_CreateEventA
 
-// @f4 0x14050a600
+// @f4 0x14050a600  shared/tesforms/gameplay/TESScriptFunctions.cpp:19623
 namespace ns_Script_SetRelationshipRankFunction {
 class TESNPC;
 class Actor;
@@ -7274,7 +7274,7 @@ bool Script::SetRelationshipRankFunction(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_SetRelationshipRankFunction
 
-// @f4 0x14050a780
+// @f4 0x14050a780  shared/tesforms/gameplay/TESScriptFunctions.cpp:19674
 namespace ns_Script_GetRelationshipRankFunction {
 class Script;
 class ScriptLocals;
@@ -7307,7 +7307,7 @@ bool Cmd_GetRelationshipRank_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetRelationshipRankFunction
 
-// @f4 0x14050a820
+// @f4 0x14050a820  shared/tesforms/gameplay/TESScriptFunctions.cpp:19706
 namespace ns_Script_StartSceneFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -7363,7 +7363,7 @@ bool Cmd_StartScene_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_StartSceneFunction
 
-// @f4 0x14050a8e0
+// @f4 0x14050a8e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19750
 namespace ns_Script_StopSceneFunction {
 struct ScriptParameter;
 struct Script;
@@ -7401,7 +7401,7 @@ bool Script_StopSceneFunction(const ScriptParameter* apParameters, const uint8_t
 }
 }   // namespace ns_Script_StopSceneFunction
 
-// @f4 0x14050a950
+// @f4 0x14050a950  shared/tesforms/gameplay/TESScriptFunctions.cpp:19784
 namespace ns_Script_GetSceneActiveFunction {
 
 // stand-in: TESForm
@@ -7435,7 +7435,7 @@ bool Cmd_IsScenePlaying_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetSceneActiveFunction
 
-// @f4 0x14050aa00
+// @f4 0x14050aa00  shared/tesforms/gameplay/TESScriptFunctions.cpp:19815
 namespace ns_Script_GetSceneActionCompletedFunction {
 
 // stand-in: TESForm (only the form id is used here)
@@ -7469,7 +7469,7 @@ bool Cmd_IsSceneActionComplete_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_GetSceneActionCompletedFunction
 
-// @f4 0x14050aac0
+// @f4 0x14050aac0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19847
 namespace ns_Script_GetIsInSceneFunction {
 class Script;
 class ScriptLocals;
@@ -7499,7 +7499,7 @@ bool Script_GetIsInSceneFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_GetIsInSceneFunction
 
-// @f4 0x14050ab40
+// @f4 0x14050ab40  shared/tesforms/gameplay/TESScriptFunctions.cpp:19893
 namespace ns_Script_GetRefTypeDeadCountFunction {
 class Script;
 class ScriptLocals;
@@ -7534,7 +7534,7 @@ bool Cmd_GetRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetRefTypeDeadCountFunction
 
-// @f4 0x14050abf0
+// @f4 0x14050abf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19961
 namespace ns_Script_GetRefTypeAliveCountFunction {
 class Script;
 class ScriptLocals;
@@ -7569,7 +7569,7 @@ bool Cmd_GetRefTypeAliveCount_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_GetRefTypeAliveCountFunction
 
-// @f4 0x14050aca0
+// @f4 0x14050aca0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20030
 namespace ns_Script_GetInContainerFunction {
 class Script;
 class ScriptLocals;
@@ -7601,7 +7601,7 @@ bool Cmd_GetInContainer_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetInContainerFunction
 
-// @f4 0x14050ad40
+// @f4 0x14050ad40  shared/tesforms/gameplay/TESScriptFunctions.cpp:20064
 namespace ns_Script_IsLocationLoadedFunction {
 class Script;
 class ScriptLocals;
@@ -7634,7 +7634,7 @@ bool Cmd_IsLocationLoaded_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_IsLocationLoadedFunction
 
-// @f4 0x14050ade0
+// @f4 0x14050ade0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20098
 namespace ns_Script_IsLocAliasLoadedFunction {
 class Script;
 class ScriptLocals;
@@ -7667,7 +7667,7 @@ bool Cmd_IsLocationAliasLoaded_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_IsLocAliasLoadedFunction
 
-// @f4 0x14050ae80
+// @f4 0x14050ae80  shared/tesforms/gameplay/TESScriptFunctions.cpp:20132
 namespace ns_Script_GetLocationClearedFunction {
 class Script;
 class ScriptLocals;
@@ -7700,7 +7700,7 @@ bool Cmd_GetLocationCleared_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_GetLocationClearedFunction
 
-// @f4 0x14050af20
+// @f4 0x14050af20  shared/tesforms/gameplay/TESScriptFunctions.cpp:20199
 namespace ns_Script_SetLocationClearedFunction {
 
 
@@ -7728,7 +7728,7 @@ bool Cmd_SetLocationCleared_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_SetLocationClearedFunction
 
-// @f4 0x14050afa0
+// @f4 0x14050afa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20166
 namespace ns_Script_GetLocAliasClearedFunction {
 class Script;
 class ScriptLocals;
@@ -7761,7 +7761,7 @@ bool Cmd_GetLocationAliasCleared_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_GetLocAliasClearedFunction
 
-// @f4 0x14050b040
+// @f4 0x14050b040  shared/tesforms/gameplay/TESScriptFunctions.cpp:20233
 namespace ns_Script_SetLocAliasClearedFunction {
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t TESQuest_GetAliasedLoc(uint64_t, uint32_t);
@@ -7793,7 +7793,7 @@ uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apComp
 }
 }   // namespace ns_Script_SetLocAliasClearedFunction
 
-// @f4 0x14050b0f0
+// @f4 0x14050b0f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19927
 namespace ns_Script_GetLocAliasRefTypeDeadCountFunction {
 class Script;
 class ScriptLocals;
@@ -7828,7 +7828,7 @@ bool Cmd_GetLocationAliasRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* apPara
 }
 }   // namespace ns_Script_GetLocAliasRefTypeDeadCountFunction
 
-// @f4 0x14050b1a0
+// @f4 0x14050b1a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19995
 namespace ns_Script_GetLocAliasRefTypeAliveCountFunction {
 class Script;
 class ScriptLocals;
@@ -7863,7 +7863,7 @@ bool Script_GetLocAliasRefTypeAliveCountFunction(const SCRIPT_PARAMETER* apParam
 }
 }   // namespace ns_Script_GetLocAliasRefTypeAliveCountFunction
 
-// @f4 0x14050b250
+// @f4 0x14050b250  shared/tesforms/gameplay/TESScriptFunctions.cpp:20275
 namespace ns_Script_ForceRefIntoAliasFunction {
 class QueuedPromoteQuestTask;
 
@@ -7921,7 +7921,7 @@ bool Script::ForceRefIntoAliasFunction(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_ForceRefIntoAliasFunction
 
-// @f4 0x14050b310
+// @f4 0x14050b310  shared/tesforms/gameplay/TESScriptFunctions.cpp:20313
 namespace ns_Script_ForceLocIntoAliasFunction {
 class QueuedPromoteQuestTask;
 class BGSLocation;
@@ -7982,7 +7982,7 @@ bool Script::ForceLocIntoAliasFunction(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_ForceLocIntoAliasFunction
 
-// @f4 0x14050b3e0
+// @f4 0x14050b3e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20352
 namespace ns_Script_ClearAliasFunction {
 struct SCRIPT_PARAMETER;
 class Script;
@@ -8036,7 +8036,7 @@ bool Cmd_EmptyRefAlias_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_ClearAliasFunction
 
-// @f4 0x14050b4b0
+// @f4 0x14050b4b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20394
 namespace ns_Script_InDialogueWithPlayerFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_InDialogueWithPlayerConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
@@ -8049,7 +8049,7 @@ uintptr_t Script_InDialogueWithPlayerFunction(void*, void*, const void* apRefObj
 }
 }   // namespace ns_Script_InDialogueWithPlayerFunction
 
-// @f4 0x14050b4f0
+// @f4 0x14050b4f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20418
 namespace ns_Script_IsPlayerInConversationFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8063,7 +8063,7 @@ void Script_IsPlayerInConversationFunction(void* apParameters, void* apCompiledP
 }
 }   // namespace ns_Script_IsPlayerInConversationFunction
 
-// @f4 0x14050b530
+// @f4 0x14050b530  shared/tesforms/gameplay/TESScriptFunctions.cpp:20442
 namespace ns_Script_IsInDialogueCameraFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8077,7 +8077,7 @@ void Script_IsInDialogueCameraFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_IsInDialogueCameraFunction
 
-// @f4 0x14050b570
+// @f4 0x14050b570  shared/tesforms/gameplay/TESScriptFunctions.cpp:20466
 namespace ns_Script_UseLeftSideCameraFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8091,7 +8091,7 @@ void Script_UseLeftSideCameraFunction(void* apParameters, void* apCompiledParams
 }
 }   // namespace ns_Script_UseLeftSideCameraFunction
 
-// @f4 0x14050b5b0
+// @f4 0x14050b5b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20491
 namespace ns_Script_IsTryingEventCameraFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8105,7 +8105,7 @@ void Script_IsTryingEventCameraFunction(void* apParameters, void* apCompiledPara
 }
 }   // namespace ns_Script_IsTryingEventCameraFunction
 
-// @f4 0x14050b5f0
+// @f4 0x14050b5f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25230
 namespace ns_Script_IsMyDialogueTargetPlayerFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8119,7 +8119,7 @@ void Script_IsMyDialogueTargetPlayerFunction(void* apParameters, void* apCompile
 }
 }   // namespace ns_Script_IsMyDialogueTargetPlayerFunction
 
-// @f4 0x14050b630
+// @f4 0x14050b630  shared/tesforms/gameplay/TESScriptFunctions.cpp:25254
 namespace ns_Script_IsMyDialogueTargetActorFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8133,7 +8133,7 @@ void Script_IsMyDialogueTargetActorFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_IsMyDialogueTargetActorFunction
 
-// @f4 0x14050b670
+// @f4 0x14050b670  shared/tesforms/gameplay/TESScriptFunctions.cpp:25278
 namespace ns_Script_GetDialogueTargetDistanceFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8147,7 +8147,7 @@ void Script_GetDialogueTargetDistanceFunction(void* apParameters, void* apCompil
 }
 }   // namespace ns_Script_GetDialogueTargetDistanceFunction
 
-// @f4 0x14050b900
+// @f4 0x14050b900  shared/tesforms/gameplay/TESScriptFunctions.cpp:20572
 namespace ns_Script_FastTravelFunction {
 class Script;
 class TESObjectREFR;
@@ -8194,7 +8194,7 @@ bool Cmd_FastTravel_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_FastTravelFunction
 
-// @f4 0x14050b9a0
+// @f4 0x14050b9a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20606
 namespace ns_Script_GetIsFlying {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8208,7 +8208,7 @@ void Script_GetIsFlying(void* apParameters, void* apCompiledParams, void* apRefO
 }
 }   // namespace ns_Script_GetIsFlying
 
-// @f4 0x14050b9e0
+// @f4 0x14050b9e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20631
 namespace ns_Script_GetFlyingState {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8222,7 +8222,7 @@ void Script_GetFlyingState(void* apParameters, void* apCompiledParams, void* apR
 }
 }   // namespace ns_Script_GetFlyingState
 
-// @f4 0x14050ba20
+// @f4 0x14050ba20  shared/tesforms/gameplay/TESScriptFunctions.cpp:20656
 namespace ns_Script_GetIsInjured {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8236,7 +8236,7 @@ void Script_GetIsInjured(void* apParameters, void* apCompiledParams, void* apRef
 }
 }   // namespace ns_Script_GetIsInjured
 
-// @f4 0x14050ba60
+// @f4 0x14050ba60  shared/tesforms/gameplay/TESScriptFunctions.cpp:20681
 namespace ns_Script_GetIsCrashLandRequest {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8250,7 +8250,7 @@ void Script_GetIsCrashLandRequest(void* apParameters, void* apCompiledParams, vo
 }
 }   // namespace ns_Script_GetIsCrashLandRequest
 
-// @f4 0x14050baa0
+// @f4 0x14050baa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20706
 namespace ns_Script_GetIsHastyLandRequest {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -8264,7 +8264,7 @@ void Script_GetIsHastyLandRequest(void* apParameters, void* apCompiledParams, vo
 }
 }   // namespace ns_Script_GetIsHastyLandRequest
 
-// @f4 0x14050bae0
+// @f4 0x14050bae0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20898
 namespace ns_Script_HasAssociationTypeIdFunction {
 class Script;
 class ScriptLocals;
@@ -8299,7 +8299,7 @@ bool Cmd_HasAssociationType_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_HasAssociationTypeIdFunction
 
-// @f4 0x14050bb90
+// @f4 0x14050bb90  shared/tesforms/gameplay/TESScriptFunctions.cpp:20936
 namespace ns_Script_HasFamilyRelationshipFunction {
 class Script;
 class ScriptLocals;
@@ -8332,7 +8332,7 @@ bool Cmd_HasFamilyRelationship_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_HasFamilyRelationshipFunction
 
-// @f4 0x14050bc30
+// @f4 0x14050bc30  shared/tesforms/gameplay/TESScriptFunctions.cpp:20971
 namespace ns_Script_HasParentRelationshipFunction {
 struct ScriptParameter;
 struct TESObjectREFR;
@@ -8364,7 +8364,7 @@ bool Script_HasParentRelationshipFunction(const ScriptParameter* apParameters, c
 }
 }   // namespace ns_Script_HasParentRelationshipFunction
 
-// @f4 0x14050bcd0
+// @f4 0x14050bcd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19429
 namespace ns_Script_IsWardStateFunction {
 class Script;
 class ScriptLocals;
@@ -8397,7 +8397,7 @@ bool Cmd_IsWardState_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_IsWardStateFunction
 
-// @f4 0x14050bd70
+// @f4 0x14050bd70  shared/tesforms/gameplay/TESScriptFunctions.cpp:21006
 namespace ns_Script_GetCrimeGoldFunction {
 struct ScriptContext;
 struct ScriptTarget;
@@ -8428,7 +8428,7 @@ bool Script_GetCrimeGoldFunction(ScriptContext* apParameters, ScriptArgument* ap
 }
 }   // namespace ns_Script_GetCrimeGoldFunction
 
-// @f4 0x14050be10
+// @f4 0x14050be10  shared/tesforms/gameplay/TESScriptFunctions.cpp:21158
 namespace ns_Script_SetCrimeGoldFunction {
 class Script;
 
@@ -8733,7 +8733,7 @@ bool Cmd_SetCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_SetCrimeGoldFunction
 
-// @f4 0x14050bf60
+// @f4 0x14050bf60  shared/tesforms/gameplay/TESScriptFunctions.cpp:21105
 namespace ns_Script_ModCrimeGoldFunction {
 class Script;
 
@@ -9043,7 +9043,7 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_ModCrimeGoldFunction
 
-// @f4 0x14050c0d0
+// @f4 0x14050c0d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21207
 namespace ns_Script_PayFineFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -9147,7 +9147,7 @@ bool Cmd_PayCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_PayFineFunction
 
-// @f4 0x14050c1b0
+// @f4 0x14050c1b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21247
 namespace ns_Script_GoToJailFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -9249,7 +9249,7 @@ bool Cmd_GoToJail_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_GoToJailFunction
 
-// @f4 0x14050c290
+// @f4 0x14050c290  shared/tesforms/gameplay/TESScriptFunctions.cpp:21313
 namespace ns_Script_GetCanPayCrimeGoldFunction {
 class TESFile;
 
@@ -9301,7 +9301,7 @@ bool ExecuteActorFormCondition(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_GetCanPayCrimeGoldFunction
 
-// @f4 0x14050c340
+// @f4 0x14050c340  shared/tesforms/gameplay/TESScriptFunctions.cpp:21289
 namespace ns_Script_ServeTimeFunction {
 struct Object;
 
@@ -9330,7 +9330,7 @@ bool Script_ServeTimeFunction()
 }
 }   // namespace ns_Script_ServeTimeFunction
 
-// @f4 0x14050c370
+// @f4 0x14050c370  shared/tesforms/gameplay/TESScriptFunctions.cpp:21039
 namespace ns_Script_GetCrimeGoldViolentFunction {
 class Script;
 class ScriptLocals;
@@ -9360,7 +9360,7 @@ bool Script_GetCrimeGoldViolentFunction(void* apParameters, void* apCompiledPara
 }
 }   // namespace ns_Script_GetCrimeGoldViolentFunction
 
-// @f4 0x14050c410
+// @f4 0x14050c410  shared/tesforms/gameplay/TESScriptFunctions.cpp:21072
 namespace ns_Script_GetCrimeGoldNonViolentFunction {
 class Script;
 class ScriptLocals;
@@ -9385,7 +9385,7 @@ bool Script_GetCrimeGoldNonViolentFunction(void* apParameters, void* apCompiledP
 }
 }   // namespace ns_Script_GetCrimeGoldNonViolentFunction
 
-// @f4 0x14050c4b0
+// @f4 0x14050c4b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21474
 namespace ns_Script_GetMovementSpeedFunction {
 class Script;
 class ScriptLocals;
@@ -9415,7 +9415,7 @@ bool Cmd_GetMovementSpeed_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_GetMovementSpeedFunction
 
-// @f4 0x14050c530
+// @f4 0x14050c530  shared/tesforms/gameplay/TESScriptFunctions.cpp:21506
 namespace ns_Script_GetPathingTargetOffsetFunction {
 class Script;
 class ScriptLocals;
@@ -9447,7 +9447,7 @@ bool Cmd_GetPathingTargetOffset_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_GetPathingTargetOffsetFunction
 
-// @f4 0x14050c5c0
+// @f4 0x14050c5c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21543
 namespace ns_Script_GetPathingTargetAngleOffsetFunction {
 class Script;
 class ScriptLocals;
@@ -9479,7 +9479,7 @@ bool Cmd_GetPathingTargetAngleOffset_Execute(const SCRIPT_PARAMETER* apParameter
 }
 }   // namespace ns_Script_GetPathingTargetAngleOffsetFunction
 
-// @f4 0x14050c650
+// @f4 0x14050c650  shared/tesforms/gameplay/TESScriptFunctions.cpp:21580
 namespace ns_Script_GetPathingTargetSpeedFunction {
 class Script;
 class ScriptLocals;
@@ -9509,7 +9509,7 @@ bool Cmd_GetPathingTargetSpeed_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_GetPathingTargetSpeedFunction
 
-// @f4 0x14050c6d0
+// @f4 0x14050c6d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21614
 namespace ns_Script_GetPathingTargetSpeedAngleFunction {
 class Script;
 class ScriptLocals;
@@ -9541,7 +9541,7 @@ bool Cmd_GetPathingTargetSpeedAngle_Execute(const SCRIPT_PARAMETER* apParameters
 }
 }   // namespace ns_Script_GetPathingTargetSpeedAngleFunction
 
-// @f4 0x14050c760
+// @f4 0x14050c760  shared/tesforms/gameplay/TESScriptFunctions.cpp:21650
 namespace ns_Script_GetPathingCurrentSpeedFunction {
 class Script;
 class ScriptLocals;
@@ -9571,7 +9571,7 @@ bool Cmd_GetPathingCurrentSpeed_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_GetPathingCurrentSpeedFunction
 
-// @f4 0x14050c7e0
+// @f4 0x14050c7e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21684
 namespace ns_Script_GetPathingCurrentSpeedAngleFunction {
 class Script;
 class ScriptLocals;
@@ -9603,7 +9603,7 @@ bool Cmd_GetPathingCurrentSpeedAngle_Execute(const SCRIPT_PARAMETER* apParameter
 }
 }   // namespace ns_Script_GetPathingCurrentSpeedAngleFunction
 
-// @f4 0x14050c870
+// @f4 0x14050c870  shared/tesforms/gameplay/TESScriptFunctions.cpp:21720
 namespace ns_Script_GetPlayerActionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -9617,7 +9617,7 @@ void Script_GetPlayerActionFunction(void* apParameters, void* apCompiledParams, 
 }
 }   // namespace ns_Script_GetPlayerActionFunction
 
-// @f4 0x14050c8b0
+// @f4 0x14050c8b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:10078
 namespace ns_Script_DualCastSpellFunction {
 class Script;
 class Actor;
@@ -9668,7 +9668,7 @@ bool Cmd_DualCast_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_DualCastSpellFunction
 
-// @f4 0x14050c980
+// @f4 0x14050c980  shared/tesforms/gameplay/TESScriptFunctions.cpp:10019
 namespace ns_Script_IsDualCastingFunction {
 class Script;
 
@@ -9703,7 +9703,7 @@ bool Cmd_IsDualCasting_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_IsDualCastingFunction
 
-// @f4 0x14050ca10
+// @f4 0x14050ca10  shared/tesforms/gameplay/TESScriptFunctions.cpp:10051
 namespace ns_Script_EffectWasDualCastFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -9717,7 +9717,7 @@ void Script_EffectWasDualCastFunction(void* apParameters, void* apCompiledParams
 }
 }   // namespace ns_Script_EffectWasDualCastFunction
 
-// @f4 0x14050ca50
+// @f4 0x14050ca50  shared/tesforms/gameplay/TESScriptFunctions.cpp:21982
 namespace ns_Script_GetLastBumpDirectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -9731,7 +9731,7 @@ void Script_GetLastBumpDirectionFunction(void* apParameters, void* apCompiledPar
 }
 }   // namespace ns_Script_GetLastBumpDirectionFunction
 
-// @f4 0x14050ca90
+// @f4 0x14050ca90  shared/tesforms/gameplay/TESScriptFunctions.cpp:22010
 namespace ns_Script_CameraShakeFunction {
 class TESObjectREFR;
 
@@ -9823,7 +9823,7 @@ bool Script::CameraShakeFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_CameraShakeFunction
 
-// @f4 0x14050cbd0
+// @f4 0x14050cbd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21751
 namespace ns_Script_SetCrimeFactionFunction {
 
 
@@ -9855,7 +9855,7 @@ bool Cmd_SetCrimeFaction_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_SetCrimeFactionFunction
 
-// @f4 0x14050cc50
+// @f4 0x14050cc50  shared/tesforms/gameplay/TESScriptFunctions.cpp:21791
 namespace ns_Script_GetIsCrimeFactionFunction {
 struct Localm88;
 
@@ -9891,7 +9891,7 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 apParameters, un
 }
 }   // namespace ns_Script_GetIsCrimeFactionFunction
 
-// @f4 0x14050ccf0
+// @f4 0x14050ccf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21826
 namespace ns_Script_GetDaysInJailFunction {
 struct ConditionCheckParams
 {
@@ -9909,7 +9909,7 @@ void Script_GetDaysInJailFunction(void* apParameters, void* apCompiledParams, vo
 }
 }   // namespace ns_Script_GetDaysInJailFunction
 
-// @f4 0x14050cd30
+// @f4 0x14050cd30  shared/tesforms/gameplay/TESScriptFunctions.cpp:21908
 namespace ns_Script_SetCommandStateFunction {
 
 
@@ -9936,7 +9936,7 @@ bool Cmd_SetCommandState_Execute(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_SetCommandStateFunction
 
-// @f4 0x14050cdb0
+// @f4 0x14050cdb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21941
 namespace ns_Script_IsInFavorStateFunction {
 struct ConditionCheckParams
 {
@@ -9954,7 +9954,7 @@ void Script_IsInFavorStateFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_IsInFavorStateFunction
 
-// @f4 0x14050cdf0
+// @f4 0x14050cdf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21957
 namespace ns_Script_HasTwoHandedWeaponEquippedFunction {
 struct ConditionCheckParams
 {
@@ -9972,7 +9972,7 @@ void Script_HasTwoHandedWeaponEquippedFunction(void* apParameters, void* apCompi
 }
 }   // namespace ns_Script_HasTwoHandedWeaponEquippedFunction
 
-// @f4 0x14050ce30
+// @f4 0x14050ce30  shared/tesforms/gameplay/TESScriptFunctions.cpp:22063
 namespace ns_Script_GetInfamyFunction {
 struct Localm88;
 
@@ -10003,7 +10003,7 @@ void Script_GetInfamyFunction(unsigned __int64 apParameters, unsigned __int64 ap
 }
 }   // namespace ns_Script_GetInfamyFunction
 
-// @f4 0x14050cec0
+// @f4 0x14050cec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22093
 namespace ns_Script_GetViolentInfamyFunction {
 class Script;
 class ScriptLocals;
@@ -10033,7 +10033,7 @@ bool Cmd_GetInfamyViolent_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_GetViolentInfamyFunction
 
-// @f4 0x14050cf50
+// @f4 0x14050cf50  shared/tesforms/gameplay/TESScriptFunctions.cpp:22123
 namespace ns_Script_GetNonViolentInfamyFunction {
 class Script;
 class ScriptLocals;
@@ -10063,7 +10063,7 @@ bool Cmd_GetInfamyNonViolent_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetNonViolentInfamyFunction
 
-// @f4 0x14050cfe0
+// @f4 0x14050cfe0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22208
 namespace ns_Script_SetAllowFlyingFunction {
 class Script;
 
@@ -10156,7 +10156,7 @@ bool Cmd_SetAllowFlying_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_SetAllowFlyingFunction
 
-// @f4 0x14050d1a0
+// @f4 0x14050d1a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22275
 namespace ns_Script_GetInSharedCrimeFactionFunction {
 class Script;
 class ScriptLocals;
@@ -10185,7 +10185,7 @@ bool Cmd_GetInSharedCrimeFaction_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_GetInSharedCrimeFactionFunction
 
-// @f4 0x14050d230
+// @f4 0x14050d230  shared/tesforms/gameplay/TESScriptFunctions.cpp:22307
 namespace ns_Script_GetBribeAmountFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -10227,7 +10227,7 @@ bool Cmd_GetBribeAmount_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetBribeAmountFunction
 
-// @f4 0x14050d2e0
+// @f4 0x14050d2e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22343
 namespace ns_Script_GetBribeSuccessFunction {
 struct ConditionCheckParams
 {
@@ -10245,7 +10245,7 @@ void Script_GetBribeSuccessFunction(void* apParameters, void* apCompiledParams, 
 }
 }   // namespace ns_Script_GetBribeSuccessFunction
 
-// @f4 0x14050d320
+// @f4 0x14050d320  shared/tesforms/gameplay/TESScriptFunctions.cpp:22367
 namespace ns_Script_GetIntimidateSuccessFunction {
 struct ConditionCheckParams
 {
@@ -10263,7 +10263,7 @@ void Script_GetIntimidateSuccessFunction(void* apParameters, void* apCompiledPar
 }
 }   // namespace ns_Script_GetIntimidateSuccessFunction
 
-// @f4 0x14050d360
+// @f4 0x14050d360  shared/tesforms/gameplay/TESScriptFunctions.cpp:22392
 namespace ns_Script_GetArrestedStateFunction {
 struct ConditionCheckParams
 {
@@ -10281,7 +10281,7 @@ void Script_GetArrestedStateFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_GetArrestedStateFunction
 
-// @f4 0x14050d3a0
+// @f4 0x14050d3a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22417
 namespace ns_Script_GetArrestingActorFunction {
 struct ConditionCheckParams
 {
@@ -10299,7 +10299,7 @@ void Script_GetArrestingActorFunction(void* apParameters, void* apCompiledParams
 }
 }   // namespace ns_Script_GetArrestingActorFunction
 
-// @f4 0x14050d3e0
+// @f4 0x14050d3e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22442
 namespace ns_Script_ClearArrestStateFunction {
 // Script_ClearArrestStateFunction: when the target reference is an actor whose AI process reports ready, resets
 // that process, resets the actor and hands it to the manager. Always reports success.
@@ -10353,7 +10353,7 @@ bool Script_ClearArrestStateFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_ClearArrestStateFunction
 
-// @f4 0x14050d470
+// @f4 0x14050d470  shared/tesforms/gameplay/TESScriptFunctions.cpp:22480
 namespace ns_Script_SetActorHorseFunction {
 class Script;
 
@@ -10417,7 +10417,7 @@ bool Cmd_SetHorseActor_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_SetActorHorseFunction
 
-// @f4 0x14050d790
+// @f4 0x14050d790  shared/tesforms/gameplay/TESScriptFunctions.cpp:12891
 namespace ns_Script_StopReferenceEffect {
 class Script;
 
@@ -10550,7 +10550,7 @@ bool Cmd_StopReferenceEffect_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_StopReferenceEffect
 
-// @f4 0x14050d8e0
+// @f4 0x14050d8e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22516
 namespace ns_Script_PlayShaderParticleGeometry {
 
 
@@ -10578,7 +10578,7 @@ bool Cmd_PlayShaderParticleGeometry_Execute(const SCRIPT_PARAMETER* apParameters
 }
 }   // namespace ns_Script_PlayShaderParticleGeometry
 
-// @f4 0x14050d960
+// @f4 0x14050d960  shared/tesforms/gameplay/TESScriptFunctions.cpp:22551
 namespace ns_Script_StopShaderParticleGeometry {
 
 
@@ -10606,7 +10606,7 @@ bool Cmd_StopShaderParticleGeometry_Execute(const SCRIPT_PARAMETER* apParameters
 }
 }   // namespace ns_Script_StopShaderParticleGeometry
 
-// @f4 0x14050da80
+// @f4 0x14050da80  shared/tesforms/gameplay/TESScriptFunctions.cpp:22639
 namespace ns_Script_GetCombatStateFunction {
 class Script;
 
@@ -10640,7 +10640,7 @@ bool Cmd_GetCombatState_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_GetCombatStateFunction
 
-// @f4 0x14050db10
+// @f4 0x14050db10  shared/tesforms/gameplay/TESScriptFunctions.cpp:22666
 namespace ns_Script_IsAttackingFunction {
 class Script;
 
@@ -10673,7 +10673,7 @@ bool Cmd_IsAttacking_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_IsAttackingFunction
 
-// @f4 0x14050dba0
+// @f4 0x14050dba0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22693
 namespace ns_Script_IsPowerAttackingFunction {
 class Script;
 
@@ -10707,7 +10707,7 @@ bool Cmd_IsPowerAttacking_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_IsPowerAttackingFunction
 
-// @f4 0x14050dc30
+// @f4 0x14050dc30  shared/tesforms/gameplay/TESScriptFunctions.cpp:22720
 namespace ns_Script_IsMeleeAttackingFunction {
 class Script;
 
@@ -10741,7 +10741,7 @@ bool Cmd_IsMeleeAttacking_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_IsMeleeAttackingFunction
 
-// @f4 0x14050dcc0
+// @f4 0x14050dcc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22748
 namespace ns_Script_IsLastHostileActorFunction {
 class Script;
 
@@ -10775,7 +10775,7 @@ bool Cmd_IsLastHostileActor_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_IsLastHostileActorFunction
 
-// @f4 0x14050dd50
+// @f4 0x14050dd50  shared/tesforms/gameplay/TESScriptFunctions.cpp:22775
 namespace ns_Script_ShouldAttackKillFunction {
 
 // src: PDB 1.10.155
@@ -10844,7 +10844,7 @@ bool Script::ShouldAttackKillFunction(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_ShouldAttackKillFunction
 
-// @f4 0x14050e380
+// @f4 0x14050e380  shared/tesforms/gameplay/TESScriptFunctions.cpp:22958
 namespace ns_Script_SendStealAlarmFunction {
 
 
@@ -10918,7 +10918,7 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_SendStealAlarmFunction
 
-// @f4 0x14050e4b0
+// @f4 0x14050e4b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22992
 namespace ns_Script_GetActivationHeightFunction {
 
 
@@ -10948,7 +10948,7 @@ bool Script_GetActivationHeightFunction(void* apParameters, uint32_t apCompiledP
 }
 }   // namespace ns_Script_GetActivationHeightFunction
 
-// @f4 0x14050e570
+// @f4 0x14050e570  shared/tesforms/gameplay/TESScriptFunctions.cpp:23022
 namespace ns_Script_KnockAreaEffectFunction {
 // src: PC_PDB_2019 0x14050e570
 
@@ -11008,7 +11008,7 @@ bool Script::KnockAreaEffectFunction(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_KnockAreaEffectFunction
 
-// @f4 0x14050e660
+// @f4 0x14050e660  shared/tesforms/gameplay/TESScriptFunctions.cpp:23106
 namespace ns_Script_IsFleeingFunction {
 class Script;
 class ScriptLocals;
@@ -11032,7 +11032,7 @@ bool Script_IsFleeingFunction(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_IsFleeingFunction
 
-// @f4 0x14050e760
+// @f4 0x14050e760  shared/tesforms/gameplay/TESScriptFunctions.cpp:23355
 namespace ns_Script_GetStolenItemValueCrimeFunction {
 // Forward declarations for types used by this function
 struct Script;
@@ -11091,7 +11091,7 @@ char __fastcall Script_GetStolenItemValueCrimeFunction(
 }
 }   // namespace ns_Script_GetStolenItemValueCrimeFunction
 
-// @f4 0x14050e800
+// @f4 0x14050e800  shared/tesforms/gameplay/TESScriptFunctions.cpp:23324
 namespace ns_Script_GetStolenItemValueNoCrimeFunction {
 struct Localm88;
 
@@ -11127,7 +11127,7 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 apParame
 }
 }   // namespace ns_Script_GetStolenItemValueNoCrimeFunction
 
-// @f4 0x14050e890
+// @f4 0x14050e890  shared/tesforms/gameplay/TESScriptFunctions.cpp:23590
 namespace ns_Script_IsCloserToAThanBFunction {
 
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, void** first, void** second);
@@ -11147,7 +11147,7 @@ bool Script_IsCloserToAThanBFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_IsCloserToAThanBFunction
 
-// @f4 0x14050e930
+// @f4 0x14050e930  shared/tesforms/gameplay/TESScriptFunctions.cpp:23622
 namespace ns_Script_LevelMinusPCLevelFunction {
 class Script;
 
@@ -11176,7 +11176,7 @@ bool Cmd_LevelMinusPCLevel_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_LevelMinusPCLevelFunction
 
-// @f4 0x14050e9c0
+// @f4 0x14050e9c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23724
 namespace ns_Script_IsProtectedFunction {
 class Script;
 
@@ -11204,7 +11204,7 @@ bool Cmd_IsProtected_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_IsProtectedFunction
 
-// @f4 0x14050ea40
+// @f4 0x14050ea40  shared/tesforms/gameplay/TESScriptFunctions.cpp:24114
 namespace ns_Script_IsInFriendStateFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11218,7 +11218,7 @@ void Script_IsInFriendStateFunction(void* apParameters, void* apCompiledParams, 
 }
 }   // namespace ns_Script_IsInFriendStateFunction
 
-// @f4 0x14050ea80
+// @f4 0x14050ea80  shared/tesforms/gameplay/TESScriptFunctions.cpp:24138
 namespace ns_Script_IsBribedFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11232,7 +11232,7 @@ void Script_IsBribedFunction(void* apParameters, void* apCompiledParams, void* a
 }
 }   // namespace ns_Script_IsBribedFunction
 
-// @f4 0x14050eac0
+// @f4 0x14050eac0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24163
 namespace ns_Script_IsIntimidatedFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11246,7 +11246,7 @@ void Script_IsIntimidatedFunction(void* apParameters, void* apCompiledParams, vo
 }
 }   // namespace ns_Script_IsIntimidatedFunction
 
-// @f4 0x14050eb00
+// @f4 0x14050eb00  shared/tesforms/gameplay/TESScriptFunctions.cpp:24188
 namespace ns_Script_IsPlayerInRegion {
 struct Parameter;
 struct Reference;
@@ -11269,7 +11269,7 @@ bool Script_IsPlayerInRegion(const Parameter* apParameters, const void* apCompil
 }
 }   // namespace ns_Script_IsPlayerInRegion
 
-// @f4 0x14050eba0
+// @f4 0x14050eba0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24241
 namespace ns_Script_SetPlayerAIDrivenFuncton {
 class TESObjectREFR;
 class Script;
@@ -11313,7 +11313,7 @@ bool Cmd_SetPlayerAIDriven_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_SetPlayerAIDrivenFuncton
 
-// @f4 0x14050ec20
+// @f4 0x14050ec20  shared/tesforms/gameplay/TESScriptFunctions.cpp:24385
 namespace ns_Script_MountActorFunction {
 class Script;
 
@@ -11374,7 +11374,7 @@ bool Cmd_MountActor_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_MountActorFunction
 
-// @f4 0x14050ed70
+// @f4 0x14050ed70  shared/tesforms/gameplay/TESScriptFunctions.cpp:24442
 namespace ns_Script_DismountActorFunction {
 class Script;
 
@@ -11423,7 +11423,7 @@ bool Cmd_DismountActor_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_DismountActorFunction
 
-// @f4 0x14050eea0
+// @f4 0x14050eea0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25531
 namespace ns_Script_CanProduceForWorkshopFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11437,7 +11437,7 @@ void Script_CanProduceForWorkshopFunction(void* apParameters, void* apCompiledPa
 }
 }   // namespace ns_Script_CanProduceForWorkshopFunction
 
-// @f4 0x14050eee0
+// @f4 0x14050eee0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25556
 namespace ns_Script_GetWorkshopObjectCountFunction {
 class Script;
 class ScriptLocals;
@@ -11470,7 +11470,7 @@ bool Cmd_GetWorkshopObjectCount_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_GetWorkshopObjectCountFunction
 
-// @f4 0x14050ef80
+// @f4 0x14050ef80  shared/tesforms/gameplay/TESScriptFunctions.cpp:24575
 namespace ns_Script_GetActorStanceFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11484,7 +11484,7 @@ void Script_GetActorStanceFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_GetActorStanceFunction
 
-// @f4 0x14050efc0
+// @f4 0x14050efc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24600
 namespace ns_Script_GetActorGunStateFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11498,7 +11498,7 @@ void Script_GetActorGunStateFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_GetActorGunStateFunction
 
-// @f4 0x14050f000
+// @f4 0x14050f000  shared/tesforms/gameplay/TESScriptFunctions.cpp:24625
 namespace ns_Script_GetVoiceLineLengthFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11512,7 +11512,7 @@ void Script_GetVoiceLineLengthFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_GetVoiceLineLengthFunction
 
-// @f4 0x14050f040
+// @f4 0x14050f040  shared/tesforms/gameplay/TESScriptFunctions.cpp:24650
 namespace ns_Script_GetActorActivatedFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11526,7 +11526,7 @@ void Script_GetActorActivatedFunction(void* apParameters, void* apCompiledParams
 }
 }   // namespace ns_Script_GetActorActivatedFunction
 
-// @f4 0x14050f080
+// @f4 0x14050f080  shared/tesforms/gameplay/TESScriptFunctions.cpp:24676
 namespace ns_Script_GetMovementIdleMatchesFunction {
 struct Script;
 struct TESQuest;
@@ -11591,7 +11591,7 @@ bool __fastcall Script_GetMovementIdleMatchesFunction(
 }
 }   // namespace ns_Script_GetMovementIdleMatchesFunction
 
-// @f4 0x14050f130
+// @f4 0x14050f130  shared/tesforms/gameplay/TESScriptFunctions.cpp:24741
 namespace ns_Script_GetAngryWithPlayerFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11605,7 +11605,7 @@ void Script_GetAngryWithPlayerFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_GetAngryWithPlayerFunction
 
-// @f4 0x14050f170
+// @f4 0x14050f170  shared/tesforms/gameplay/TESScriptFunctions.cpp:24765
 namespace ns_Script_GetCommandDistanceFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11619,7 +11619,7 @@ void Script_GetCommandDistanceFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_GetCommandDistanceFunction
 
-// @f4 0x14050f1b0
+// @f4 0x14050f1b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24789
 namespace ns_Script_GetCommandLocationDistanceFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11633,7 +11633,7 @@ void Script_GetCommandLocationDistanceFunction(void* apParameters, void* apCompi
 }
 }   // namespace ns_Script_GetCommandLocationDistanceFunction
 
-// @f4 0x14050f1f0
+// @f4 0x14050f1f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24813
 namespace ns_Script_GetTypeofCommandPerformFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11647,7 +11647,7 @@ void Script_GetTypeofCommandPerformFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_GetTypeofCommandPerformFunction
 
-// @f4 0x14050f230
+// @f4 0x14050f230  shared/tesforms/gameplay/TESScriptFunctions.cpp:25655
 namespace ns_Script_IsPoweredFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11661,7 +11661,7 @@ void Script_IsPoweredFunction(void* apParameters, void* apCompiledParams, void* 
 }
 }   // namespace ns_Script_IsPoweredFunction
 
-// @f4 0x14050f270
+// @f4 0x14050f270  shared/tesforms/gameplay/TESScriptFunctions.cpp:25072
 namespace ns_Script_GetSpeechChallengeSuccessFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11675,7 +11675,7 @@ void Script_GetSpeechChallengeSuccessFunction(void* apParameters, void* apCompil
 }
 }   // namespace ns_Script_GetSpeechChallengeSuccessFunction
 
-// @f4 0x14050f2b0
+// @f4 0x14050f2b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25097
 namespace ns_Script_GetLoadedAmmoCountFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11689,7 +11689,7 @@ void Script_GetLoadedAmmoCountFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_GetLoadedAmmoCountFunction
 
-// @f4 0x14050f2f0
+// @f4 0x14050f2f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25123
 namespace ns_Script_GetInfoChallengeSuccessFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11703,7 +11703,7 @@ void Script_GetInfoChallengeSuccessFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_GetInfoChallengeSuccessFunction
 
-// @f4 0x14050f330
+// @f4 0x14050f330  shared/tesforms/gameplay/TESScriptFunctions.cpp:25148
 namespace ns_Script_HasValidRumorTopicFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11717,7 +11717,7 @@ void Script_HasValidRumorTopicFunction(void* apParameters, void* apCompiledParam
 }
 }   // namespace ns_Script_HasValidRumorTopicFunction
 
-// @f4 0x14050f370
+// @f4 0x14050f370  shared/tesforms/gameplay/TESScriptFunctions.cpp:25173
 namespace ns_Script_GetWeaponEquipIndexFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11731,7 +11731,7 @@ void Script_GetWeaponEquipIndexFunction(void* apParameters, void* apCompiledPara
 }
 }   // namespace ns_Script_GetWeaponEquipIndexFunction
 
-// @f4 0x14050f3b0
+// @f4 0x14050f3b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25198
 namespace ns_Script_GetSceneActionPercentFunction {
 
 // stand-in: TESForm (only the form id is used here)
@@ -11765,7 +11765,7 @@ bool Cmd_GetSceneActionPercent_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_GetSceneActionPercentFunction
 
-// @f4 0x14050f470
+// @f4 0x14050f470  shared/tesforms/gameplay/TESScriptFunctions.cpp:25302
 namespace ns_Script_IsSeatOccupiedFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11779,7 +11779,7 @@ void Script_IsSeatOccupiedFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_IsSeatOccupiedFunction
 
-// @f4 0x14050f4b0
+// @f4 0x14050f4b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25326
 namespace ns_Script_IsPlayerRidingFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11793,7 +11793,7 @@ void Script_IsPlayerRidingFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_IsPlayerRidingFunction
 
-// @f4 0x14050f4f0
+// @f4 0x14050f4f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25350
 namespace ns_Script_GetPlayerVisualDetectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11807,7 +11807,7 @@ void Script_GetPlayerVisualDetectionFunction(void* apParameters, void* apCompile
 }
 }   // namespace ns_Script_GetPlayerVisualDetectionFunction
 
-// @f4 0x14050f530
+// @f4 0x14050f530  shared/tesforms/gameplay/TESScriptFunctions.cpp:25374
 namespace ns_Script_GetPlayerAudioDetectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11821,7 +11821,7 @@ void Script_GetPlayerAudioDetectionFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_GetPlayerAudioDetectionFunction
 
-// @f4 0x14050f570
+// @f4 0x14050f570  shared/tesforms/gameplay/TESScriptFunctions.cpp:25424
 namespace ns_Script_GetCombatVisualDetectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11835,7 +11835,7 @@ void Script_GetCombatVisualDetectionFunction(void* apParameters, void* apCompile
 }
 }   // namespace ns_Script_GetCombatVisualDetectionFunction
 
-// @f4 0x14050f5b0
+// @f4 0x14050f5b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25399
 namespace ns_Script_GetCombatAudioDetectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11849,7 +11849,7 @@ void Script_GetCombatAudioDetectionFunction(void* apParameters, void* apCompiled
 }
 }   // namespace ns_Script_GetCombatAudioDetectionFunction
 
-// @f4 0x14050f5f0
+// @f4 0x14050f5f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25476
 namespace ns_Script_WouldRefuseCommandFunction {
 struct Localm88;
 
@@ -11885,7 +11885,7 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 apParameters, u
 }
 }   // namespace ns_Script_WouldRefuseCommandFunction
 
-// @f4 0x14050f690
+// @f4 0x14050f690  shared/tesforms/gameplay/TESScriptFunctions.cpp:25503
 namespace ns_Script_GetNoteTypeFunction {
 struct WorldReference;
 struct NoteRecord;
@@ -11912,7 +11912,7 @@ bool Script_GetNoteTypeFunction(const ScriptParameter* apParameters, const char*
 }
 }   // namespace ns_Script_GetNoteTypeFunction
 
-// @f4 0x14050f730
+// @f4 0x14050f730  shared/tesforms/gameplay/TESScriptFunctions.cpp:25582
 namespace ns_Script_IsStartingActionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11926,7 +11926,7 @@ void Script_IsStartingActionFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_IsStartingActionFunction
 
-// @f4 0x14050f770
+// @f4 0x14050f770  shared/tesforms/gameplay/TESScriptFunctions.cpp:25602
 namespace ns_Script_IsMidActionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -11940,7 +11940,7 @@ void Script_IsMidActionFunction(void* apParameters, void* apCompiledParams, void
 }
 }   // namespace ns_Script_IsMidActionFunction
 
-// @f4 0x14050f7b0
+// @f4 0x14050f7b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25623
 namespace ns_Script_GetWorkshopResourceDamageFunction {
 class Script;
 class ScriptLocals;
@@ -11973,7 +11973,7 @@ bool Cmd_GetWorkshopResourceDamage_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetWorkshopResourceDamageFunction
 
-// @f4 0x14050f950
+// @f4 0x14050f950  shared/tesforms/gameplay/TESScriptFunctions.cpp:25698
 namespace ns_Script_HasKeyFunction {
 class Script;
 class ScriptLocals;
@@ -12002,7 +12002,7 @@ bool Cmd_HasKey_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
 }
 }   // namespace ns_Script_HasKeyFunction
 
-// @f4 0x14050fba0
+// @f4 0x14050fba0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16948
 namespace ns_Script_TanFunction {
 struct SCRIPT_PARAMETER; // src: PDB 1.10.155
 struct TESObjectREFR; // src: PDB 1.10.155
@@ -12034,21 +12034,21 @@ bool __fastcall Script_TanFunction(const SCRIPT_PARAMETER *apParameters, const c
 }
 }   // namespace ns_Script_TanFunction
 
-// @f4 0x14050fe40
+// @f4 0x14050fe40  shared/tesforms/gameplay/TESScriptFunctions.cpp:11408
 // Always true (a trivial override).
 bool Script_AutoDisplayObjectives()
 {
     return true;
 }
 
-// @f4 0x14050fe50
+// @f4 0x14050fe50  shared/tesforms/gameplay/TESScriptFunctions.cpp:17609
 // Always true (a trivial override).
 bool Script_KillQuestUpdates()
 {
     return true;
 }
 
-// @f4 0x14050ffa0
+// @f4 0x14050ffa0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17899
 namespace ns_Script_HasKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12081,7 +12081,7 @@ bool Cmd_HasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_HasKeywordFunction
 
-// @f4 0x140510040
+// @f4 0x140510040  shared/tesforms/gameplay/TESScriptFunctions.cpp:17932
 namespace ns_Script_AddKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12091,7 +12091,7 @@ struct Local{void* field00;void* field08;void* field10;void* field18;void* field
 bool Script_AddKeywordFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,float* afReturnValue,void* auiOffset){void* pkeyword=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pkeyword))return false;Local kdata;kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);if(apRefObject){apRefObject->TESObjectREFR_AddKeyword(pkeyword);*afReturnValue=1.0f;}return true;}
 }   // namespace ns_Script_AddKeywordFunction
 
-// @f4 0x1405100e0
+// @f4 0x1405100e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17971
 namespace ns_Script_HasMagicEffectKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12124,7 +12124,7 @@ bool Cmd_HasMagicEffectKeyword_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_HasMagicEffectKeywordFunction
 
-// @f4 0x140510180
+// @f4 0x140510180  shared/tesforms/gameplay/TESScriptFunctions.cpp:23566
 namespace ns_Script_IsCommandedActorFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -12138,7 +12138,7 @@ void Script_IsCommandedActorFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_IsCommandedActorFunction
 
-// @f4 0x1405101c0
+// @f4 0x1405101c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18004
 namespace ns_Script_WornHasKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12171,7 +12171,7 @@ bool Cmd_WornHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_WornHasKeywordFunction
 
-// @f4 0x140510260
+// @f4 0x140510260  shared/tesforms/gameplay/TESScriptFunctions.cpp:18094
 namespace ns_Script_HasRefTypeFunction {
 class Script;
 class ScriptLocals;
@@ -12204,7 +12204,7 @@ bool Cmd_HasRefType_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_HasRefTypeFunction
 
-// @f4 0x140510300
+// @f4 0x140510300  shared/tesforms/gameplay/TESScriptFunctions.cpp:18128
 namespace ns_Script_LocationHasKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12237,7 +12237,7 @@ bool Cmd_LocationHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_LocationHasKeywordFunction
 
-// @f4 0x1405103a0
+// @f4 0x1405103a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18162
 namespace ns_Script_LocationHasRefTypeFunction {
 class Script;
 class ScriptLocals;
@@ -12270,7 +12270,7 @@ bool Cmd_LocationHasRefType_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_LocationHasRefTypeFunction
 
-// @f4 0x140510440
+// @f4 0x140510440  shared/tesforms/gameplay/TESScriptFunctions.cpp:18235
 namespace ns_Script_IsInSameSpaceFunction {
 class Script;
 class ScriptLocals;
@@ -12302,7 +12302,7 @@ bool Cmd_IsInSameSpace_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_IsInSameSpaceFunction
 
-// @f4 0x1405104e0
+// @f4 0x1405104e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18270
 namespace ns_Script_LocationAllowsResetFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -12316,7 +12316,7 @@ void Script_LocationAllowsResetFunction(void* apParameters, void* apCompiledPara
 }
 }   // namespace ns_Script_LocationAllowsResetFunction
 
-// @f4 0x140510520
+// @f4 0x140510520  shared/tesforms/gameplay/TESScriptFunctions.cpp:18296
 namespace ns_Script_GetInLocationFunction {
 class Script;
 class ScriptLocals;
@@ -12349,7 +12349,7 @@ bool Cmd_GetIsEditorLocation_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_GetInLocationFunction
 
-// @f4 0x1405105c0
+// @f4 0x1405105c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18330
 namespace ns_Script_GetInCurrentLocationFunction {
 class Script;
 class ScriptLocals;
@@ -12382,7 +12382,7 @@ bool Cmd_GetInCurrentLocation_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_GetInCurrentLocationFunction
 
-// @f4 0x140510660
+// @f4 0x140510660  shared/tesforms/gameplay/TESScriptFunctions.cpp:18364
 namespace ns_Script_GetInCurrentLocFormListFunction {
 class Script;
 class ScriptLocals;
@@ -12415,7 +12415,7 @@ bool Cmd_GetInCurrentLocationFormList_Execute(const SCRIPT_PARAMETER* apParamete
 }
 }   // namespace ns_Script_GetInCurrentLocFormListFunction
 
-// @f4 0x140510700
+// @f4 0x140510700  shared/tesforms/gameplay/TESScriptFunctions.cpp:18466
 namespace ns_Script_GetInCurrentLocAliasFunction {
 class Script;
 class ScriptLocals;
@@ -12448,7 +12448,7 @@ bool Cmd_GetInCurrentLocationAlias_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetInCurrentLocAliasFunction
 
-// @f4 0x140510790
+// @f4 0x140510790  shared/tesforms/gameplay/TESScriptFunctions.cpp:18398
 namespace ns_Script_GetIsAliasRefFunction {
 class Script;
 class ScriptLocals;
@@ -12481,7 +12481,7 @@ bool Cmd_GetIsAliasRef_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_GetIsAliasRefFunction
 
-// @f4 0x140510820
+// @f4 0x140510820  shared/tesforms/gameplay/TESScriptFunctions.cpp:18432
 namespace ns_Script_GetInAliasLocFunction {
 class Script;
 class ScriptLocals;
@@ -12514,7 +12514,7 @@ bool Cmd_GetIsEditorLocationAlias_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetInAliasLocFunction
 
-// @f4 0x1405108b0
+// @f4 0x1405108b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18500
 namespace ns_Script_IsInSameLocAsRefFunction {
 class Script;
 class ScriptLocals;
@@ -12549,7 +12549,7 @@ bool Cmd_HasSameEditorLocationAsRef_Execute(const SCRIPT_PARAMETER* apParameters
 }
 }   // namespace ns_Script_IsInSameLocAsRefFunction
 
-// @f4 0x140510950
+// @f4 0x140510950  shared/tesforms/gameplay/TESScriptFunctions.cpp:18535
 namespace ns_Script_IsInSameLocAsRefAliasFunction {
 class Script;
 class ScriptLocals;
@@ -12584,7 +12584,7 @@ bool Cmd_HasSameEditorLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* apParam
 }
 }   // namespace ns_Script_IsInSameLocAsRefAliasFunction
 
-// @f4 0x1405109f0
+// @f4 0x1405109f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18570
 namespace ns_Script_IsInSameCurrLocAsRefFunction {
 class Script;
 class ScriptLocals;
@@ -12619,7 +12619,7 @@ bool Cmd_IsInSameCurrentLocationAsRef_Execute(const SCRIPT_PARAMETER* apParamete
 }
 }   // namespace ns_Script_IsInSameCurrLocAsRefFunction
 
-// @f4 0x140510a90
+// @f4 0x140510a90  shared/tesforms/gameplay/TESScriptFunctions.cpp:18605
 namespace ns_Script_IsInSameCurrLocAsRefAliasFunction {
 class Script;
 class ScriptLocals;
@@ -12654,7 +12654,7 @@ bool Cmd_IsInSameCurrentLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* apPar
 }
 }   // namespace ns_Script_IsInSameCurrLocAsRefAliasFunction
 
-// @f4 0x140510b30
+// @f4 0x140510b30  shared/tesforms/gameplay/TESScriptFunctions.cpp:18889
 namespace ns_Script_LocAliasIsLocationFunction {
 class Script;
 class ScriptLocals;
@@ -12689,7 +12689,7 @@ bool Cmd_LocationAliasIsLocation_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_LocAliasIsLocationFunction
 
-// @f4 0x140510bd0
+// @f4 0x140510bd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18929
 namespace ns_Script_IsLinkedToFunction {
 class Script;
 class ScriptLocals;
@@ -12723,7 +12723,7 @@ bool Cmd_IsLinkedTo_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_IsLinkedToFunction
 
-// @f4 0x140510c70
+// @f4 0x140510c70  shared/tesforms/gameplay/TESScriptFunctions.cpp:18969
 namespace ns_Script_GetKeywordDataForCurrentLocationFunction {
 class Script;
 class ScriptLocals;
@@ -12756,7 +12756,7 @@ bool Cmd_GetKeywordDataForCurrentLocation_Execute(const SCRIPT_PARAMETER* apPara
 }
 }   // namespace ns_Script_GetKeywordDataForCurrentLocationFunction
 
-// @f4 0x140510d10
+// @f4 0x140510d10  shared/tesforms/gameplay/TESScriptFunctions.cpp:19008
 namespace ns_Script_GetKeywordDataForLocationFunction {
 class Script;
 class ScriptLocals;
@@ -12791,7 +12791,7 @@ bool Cmd_GetKeywordDataForLocation_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetKeywordDataForLocationFunction
 
-// @f4 0x140510db0
+// @f4 0x140510db0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19088
 namespace ns_Script_SetKeywordDataForLocationFunction {
 
 
@@ -12820,7 +12820,7 @@ bool Cmd_SetKeywordDataForLocation_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_SetKeywordDataForLocationFunction
 
-// @f4 0x140510e50
+// @f4 0x140510e50  shared/tesforms/gameplay/TESScriptFunctions.cpp:19048
 namespace ns_Script_GetKeywordDataForLocAliasFunction {
 class Script;
 class ScriptLocals;
@@ -12854,7 +12854,7 @@ bool Cmd_GetKeywordDataForAlias_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_GetKeywordDataForLocAliasFunction
 
-// @f4 0x140510ef0
+// @f4 0x140510ef0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19131
 namespace ns_Script_SetKeywordDataForLocAliasFunction {
 
 
@@ -12894,7 +12894,7 @@ bool Cmd_SetKeywordDataForAlias_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_SetKeywordDataForLocAliasFunction
 
-// @f4 0x140510fb0
+// @f4 0x140510fb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18640
 namespace ns_Script_LocAliasHasKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -12928,7 +12928,7 @@ bool Cmd_LocationAliasHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_LocAliasHasKeywordFunction
 
-// @f4 0x140511050
+// @f4 0x140511050  shared/tesforms/gameplay/TESScriptFunctions.cpp:18679
 namespace ns_Script_IsFurnitureEntryTypeFunction {
 class Script;
 
@@ -12950,7 +12950,7 @@ bool Cmd_IsFurnitureEntryType_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_IsFurnitureEntryTypeFunction
 
-// @f4 0x1405110e0
+// @f4 0x1405110e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18718
 namespace ns_Script_IsFurnitureExitTypeFunction {
 class Script;
 class ScriptLocals;
@@ -12983,7 +12983,7 @@ bool Cmd_IsFurnitureExitType_Execute(const SCRIPT_PARAMETER* apParameters, const
 }
 }   // namespace ns_Script_IsFurnitureExitTypeFunction
 
-// @f4 0x140511170
+// @f4 0x140511170  shared/tesforms/gameplay/TESScriptFunctions.cpp:18757
 namespace ns_Script_GetHighestRelationshipRankFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -12997,7 +12997,7 @@ void Script_GetHighestRelationshipRankFunction(void* apParameters, void* apCompi
 }
 }   // namespace ns_Script_GetHighestRelationshipRankFunction
 
-// @f4 0x1405111b0
+// @f4 0x1405111b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18788
 namespace ns_Script_GetLowestRelationshipRankFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13011,7 +13011,7 @@ void Script_GetLowestRelationshipRankFunction(void* apParameters, void* apCompil
 }
 }   // namespace ns_Script_GetLowestRelationshipRankFunction
 
-// @f4 0x1405111f0
+// @f4 0x1405111f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:18819
 namespace ns_Script_HasFamilyRelationshipAnyFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13025,7 +13025,7 @@ void Script_HasFamilyRelationshipAnyFunction(void* apParameters, void* apCompile
 }
 }   // namespace ns_Script_HasFamilyRelationshipAnyFunction
 
-// @f4 0x140511230
+// @f4 0x140511230  shared/tesforms/gameplay/TESScriptFunctions.cpp:18850
 namespace ns_Script_HasAssociationTypeAnyFunction {
 class Script;
 class ScriptLocals;
@@ -13058,7 +13058,7 @@ bool Cmd_HasAssociationTypeAny_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_HasAssociationTypeAnyFunction
 
-// @f4 0x140511420
+// @f4 0x140511420  shared/tesforms/gameplay/TESScriptFunctions.cpp:19462
 namespace ns_Script_GetEventDataFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13072,7 +13072,7 @@ void Script_GetEventDataFunction(void* apParameters, void* apCompiledParams, voi
 }
 }   // namespace ns_Script_GetEventDataFunction
 
-// @f4 0x140511460
+// @f4 0x140511460  shared/tesforms/gameplay/TESScriptFunctions.cpp:19868
 namespace ns_Script_GetMovementDirectionFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13086,7 +13086,7 @@ void Script_GetMovementDirectionFunction(void* apParameters, void* apCompiledPar
 }
 }   // namespace ns_Script_GetMovementDirectionFunction
 
-// @f4 0x1405114a0
+// @f4 0x1405114a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21359
 namespace ns_Script_GetIsNullPackageDataFunction {
 class Script;
 class ScriptLocals;
@@ -13119,7 +13119,7 @@ bool Cmd_IsNullPackageData_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_GetIsNullPackageDataFunction
 
-// @f4 0x140511530
+// @f4 0x140511530  shared/tesforms/gameplay/TESScriptFunctions.cpp:21397
 namespace ns_Script_GetNumericPackageDataFunction {
 struct QueryContext;
 struct QuerySource;
@@ -13149,7 +13149,7 @@ bool Script_GetNumericPackageDataFunction(QueryContext* apParameters, QuerySourc
 }
 }   // namespace ns_Script_GetNumericPackageDataFunction
 
-// @f4 0x1405115c0
+// @f4 0x1405115c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:21435
 namespace ns_Script_GetWithinPackageLocationFunction {
 class Script;
 class ScriptLocals;
@@ -13183,7 +13183,7 @@ bool Cmd_GetWithinPackageLocation_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetWithinPackageLocationFunction
 
-// @f4 0x140511650
+// @f4 0x140511650  shared/tesforms/gameplay/TESScriptFunctions.cpp:23135
 namespace ns_Script_AddFormToFormListFunction {
 class Script;
 
@@ -13298,7 +13298,7 @@ bool Cmd_AddFormToFormList_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_AddFormToFormListFunction
 
-// @f4 0x140511770
+// @f4 0x140511770  shared/tesforms/gameplay/TESScriptFunctions.cpp:23180
 namespace ns_Script_RevertFormListFunction {
 class Script;
 
@@ -13413,7 +13413,7 @@ bool Cmd_RevertFormList_Execute(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_RevertFormListFunction
 
-// @f4 0x140511880
+// @f4 0x140511880  shared/tesforms/gameplay/TESScriptFunctions.cpp:23223
 namespace ns_Script_AddFormToLeveledListFunction {
 class Script;
 
@@ -13570,7 +13570,7 @@ bool Cmd_AddFormToLeveledList_Execute(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_AddFormToLeveledListFunction
 
-// @f4 0x140511ab0
+// @f4 0x140511ab0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23281
 namespace ns_Script_RevertLeveledListFunction {
 class Script;
 
@@ -13687,7 +13687,7 @@ bool Cmd_RevertLeveledList_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_RevertLeveledListFunction
 
-// @f4 0x140511bc0
+// @f4 0x140511bc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23386
 namespace ns_Script_GetIsWarningAboutFunction {
 struct Localm88;
 
@@ -13723,7 +13723,7 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 apParameters, un
 }
 }   // namespace ns_Script_GetIsWarningAboutFunction
 
-// @f4 0x140511c50
+// @f4 0x140511c50  shared/tesforms/gameplay/TESScriptFunctions.cpp:23421
 namespace ns_Script_GetIsWeaponOutFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13737,7 +13737,7 @@ void Script_GetIsWeaponOutFunction(void* apParameters, void* apCompiledParams, v
 }
 }   // namespace ns_Script_GetIsWeaponOutFunction
 
-// @f4 0x140511c90
+// @f4 0x140511c90  shared/tesforms/gameplay/TESScriptFunctions.cpp:23448
 namespace ns_Script_HasSpellFunction {
 class Script;
 class ScriptLocals;
@@ -13770,7 +13770,7 @@ bool Cmd_HasSpell_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_HasSpellFunction
 
-// @f4 0x140511d30
+// @f4 0x140511d30  shared/tesforms/gameplay/TESScriptFunctions.cpp:23651
 namespace ns_Script_IsStaggeredFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13784,7 +13784,7 @@ void Script_IsStaggeredFunction(void* apParameters, void* apCompiledParams, void
 }
 }   // namespace ns_Script_IsStaggeredFunction
 
-// @f4 0x140511d70
+// @f4 0x140511d70  shared/tesforms/gameplay/TESScriptFunctions.cpp:23676
 namespace ns_Script_IsRecoilingFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13798,7 +13798,7 @@ void Script_IsRecoilingFunction(void* apParameters, void* apCompiledParams, void
 }
 }   // namespace ns_Script_IsRecoilingFunction
 
-// @f4 0x140511db0
+// @f4 0x140511db0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23700
 namespace ns_Script_IsPathingFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13812,7 +13812,7 @@ void Script_IsPathingFunction(void* apParameters, void* apCompiledParams, void* 
 }
 }   // namespace ns_Script_IsPathingFunction
 
-// @f4 0x140511df0
+// @f4 0x140511df0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23982
 namespace ns_Script_HasBoundWeaponEquippedFunction {
 class Script;
 class ScriptLocals;
@@ -13845,7 +13845,7 @@ bool Cmd_HasBoundWeaponEquipped_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_HasBoundWeaponEquippedFunction
 
-// @f4 0x140511e90
+// @f4 0x140511e90  shared/tesforms/gameplay/TESScriptFunctions.cpp:24009
 namespace ns_Script_HasScopeWeaponEquippedFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13859,7 +13859,7 @@ void Script_HasScopeWeaponEquippedFunction(void* apParameters, void* apCompiledP
 }
 }   // namespace ns_Script_HasScopeWeaponEquippedFunction
 
-// @f4 0x140511ed0
+// @f4 0x140511ed0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24027
 namespace ns_Script_GetAllowWorldInteractions {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13873,7 +13873,7 @@ void Script_GetAllowWorldInteractions(void* apParameters, void* apCompiledParams
 }
 }   // namespace ns_Script_GetAllowWorldInteractions
 
-// @f4 0x140511f10
+// @f4 0x140511f10  shared/tesforms/gameplay/TESScriptFunctions.cpp:24058
 namespace ns_Script_GetCombatTargetHasKeywordFunction {
 class Script;
 class ScriptLocals;
@@ -13906,7 +13906,7 @@ bool Cmd_GetCombatTargetHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetCombatTargetHasKeywordFunction
 
-// @f4 0x140511fb0
+// @f4 0x140511fb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24089
 namespace ns_Script_GetCombatGroupMemberCountFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13920,7 +13920,7 @@ void Script_GetCombatGroupMemberCountFunction(void* apParameters, void* apCompil
 }
 }   // namespace ns_Script_GetCombatGroupMemberCountFunction
 
-// @f4 0x140511ff0
+// @f4 0x140511ff0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24218
 namespace ns_Script_IsIgnoringCombatFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13934,7 +13934,7 @@ void Script_IsIgnoringCombatFunction(void* apParameters, void* apCompiledParams,
 }
 }   // namespace ns_Script_IsIgnoringCombatFunction
 
-// @f4 0x140512030
+// @f4 0x140512030  shared/tesforms/gameplay/TESScriptFunctions.cpp:24274
 namespace ns_Script_GetLightLevelFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13948,7 +13948,7 @@ void Script_GetLightLevelFunction(void* apParameters, void* apCompiledParams, vo
 }
 }   // namespace ns_Script_GetLightLevelFunction
 
-// @f4 0x140512070
+// @f4 0x140512070  shared/tesforms/gameplay/TESScriptFunctions.cpp:24298
 namespace ns_Script_SavePCFaceFunction {
 class TESObjectREFR;
 class Script;
@@ -13974,7 +13974,7 @@ bool Script_SavePCFaceFunction(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_SavePCFaceFunction
 
-// @f4 0x1405120d0
+// @f4 0x1405120d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25721
 namespace ns_Script_GetReanimatingFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
@@ -13988,7 +13988,7 @@ void Script_GetReanimatingFunction(void* owner, void* parent, void* apRefObject,
 }
 }   // namespace ns_Script_GetReanimatingFunction
 
-// @f4 0x140512150
+// @f4 0x140512150  game/ai/AIProcess.h:1380
 namespace ns_TESScriptFunctions_lambda_6dff213f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -14001,7 +14001,7 @@ int TESScriptFunctions_lambda_6dff213f_operator_call(Target** slot)
 }
 }   // namespace ns_TESScriptFunctions_lambda_6dff213f_operator_call
 
-// @f4 0x140512180
+// @f4 0x140512180  game/ai/AIProcess.h:1395
 namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -14014,7 +14014,7 @@ int TESScriptFunctions_lambda_3dd84184_operator_call(Target** slot)
 }
 }   // namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call
 
-// @f4 0x140512f10
+// @f4 0x140512f10  shared/tesforms/gameplay/TESScriptFunctions.cpp:919
 bool ActorUtils_ShouldRedressForObject(void*, void*);
 
 int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg2)
@@ -14023,7 +14023,7 @@ int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg
     return !equal;
 }
 
-// @f4 0x140512fc0
+// @f4 0x140512fc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13396
 namespace ns_SetRBMass {
 class bhkNPCollisionObject;
 extern "C" void* bhkNPCollisionObject_GetBodyId(void* self, void* out);
@@ -14046,7 +14046,7 @@ extern "C" void SetRBMass(bhkNPCollisionObject* self, void* arData)
 }
 }   // namespace ns_SetRBMass
 
-// @f4 0x140513040
+// @f4 0x140513040  shared/tesforms/gameplay/TESScriptFunctions.cpp:14347
 extern "C" void BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(void* a, void* b);
 
 struct Arg {
@@ -14075,7 +14075,7 @@ extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg*
     return 1;
 }
 
-// @f4 0x1405130b0
+// @f4 0x1405130b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14350
 namespace ns_TESScriptFunctions_lambda_37e87303_operator_call {
 struct TBO_InstanceData {
     virtual void Release(uint32_t flag);
@@ -14200,7 +14200,7 @@ int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param aSlotIn
 }
 }   // namespace ns_TESScriptFunctions_lambda_37e87303_operator_call
 
-// @f4 0x140513190
+// @f4 0x140513190  shared/tesforms/gameplay/TESScriptFunctions.cpp:17196
 namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call {
 struct TESQuest;
 
@@ -14283,7 +14283,7 @@ int Lambda::TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apSt
 }
 }   // namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call
 
-// @f4 0x1405132c0
+// @f4 0x1405132c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20541
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESScriptFunctions_lambda_059e7a10_operator_call {
@@ -14424,7 +14424,7 @@ BSContainer::ForEachResult TESScriptFunctions_lambda_059e7a10_operator_call(Appl
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140513400
+// @f4 0x140513400  shared/tesforms/gameplay/TESScriptFunctions.cpp:23943
 namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call {
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -14463,7 +14463,7 @@ uint32_t PrintObjectiveVisitor::TESScriptFunctions_lambda_93f22c74_operator_call
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call
 
-// @f4 0x140513480
+// @f4 0x140513480  shared/tesforms/gameplay/TESScriptFunctions.cpp:23946
 namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl {
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
@@ -14497,7 +14497,7 @@ uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective*
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl
 
-// @f4 0x140513520
+// @f4 0x140513520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -14511,7 +14511,7 @@ bool TESScriptFunctions_lambda_1293eaea_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call
 
-// @f4 0x1405135a0
+// @f4 0x1405135a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_091a4ce6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -14527,7 +14527,7 @@ bool TESScriptFunctions_lambda_091a4ce6_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESScriptFunctions_lambda_091a4ce6_operator_call
 
-// @f4 0x140513620
+// @f4 0x140513620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -14541,7 +14541,7 @@ bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call
 
-// @f4 0x1405136a0
+// @f4 0x1405136a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -14555,7 +14555,7 @@ bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call
 
-// @f4 0x140513720
+// @f4 0x140513720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -14569,7 +14569,7 @@ bool TESScriptFunctions_lambda_ff7d348b_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call
 
-// @f4 0x1405137b0
+// @f4 0x1405137b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_cf48acf0_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -14597,7 +14597,7 @@ bool TESScriptFunctions_lambda_cf48acf0_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_TESScriptFunctions_lambda_cf48acf0_operator_call
 
-// @f4 0x140513800
+// @f4 0x140513800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -14617,7 +14617,7 @@ bool TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl
 
-// @f4 0x1405138a0
+// @f4 0x1405138a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_64db8fd7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -14629,7 +14629,7 @@ bool TESScriptFunctions_lambda_64db8fd7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESScriptFunctions_lambda_64db8fd7_operator_call
 
-// @f4 0x1405138c0
+// @f4 0x1405138c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -14643,7 +14643,7 @@ bool TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl
 
-// @f4 0x1405138f0
+// @f4 0x1405138f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_8926eb78_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -14671,7 +14671,7 @@ bool TESScriptFunctions_lambda_8926eb78_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_TESScriptFunctions_lambda_8926eb78_operator_call
 
-// @f4 0x140513940
+// @f4 0x140513940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_8926eb78_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -14691,7 +14691,7 @@ bool TESScriptFunctions_lambda_8926eb78_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TESScriptFunctions_lambda_8926eb78_helper_func_cdecl
 
-// @f4 0x1405139e0
+// @f4 0x1405139e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_bcdfbcdc_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -14704,7 +14704,7 @@ bool TESScriptFunctions_lambda_bcdfbcdc_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESScriptFunctions_lambda_bcdfbcdc_operator_call
 
-// @f4 0x140513a00
+// @f4 0x140513a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
@@ -14716,7 +14716,7 @@ bool TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl
 
-// @f4 0x140513a30
+// @f4 0x140513a30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_045bb913_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -14729,7 +14729,7 @@ bool TESScriptFunctions_lambda_045bb913_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESScriptFunctions_lambda_045bb913_operator_call
 
-// @f4 0x140513a50
+// @f4 0x140513a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptFunctions_lambda_045bb913_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
@@ -14741,7 +14741,7 @@ bool TESScriptFunctions_lambda_045bb913_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_TESScriptFunctions_lambda_045bb913_helper_func_cdecl
 
-// @f4 0x140513af0
+// @f4 0x140513af0  game/ai/AIProcess.h:1441
 namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -14757,7 +14757,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call
 
-// @f4 0x140513b30
+// @f4 0x140513b30  game/ai/AIProcess.h:1453
 namespace ns_TESScriptFunctions_lambda_3682948c_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 

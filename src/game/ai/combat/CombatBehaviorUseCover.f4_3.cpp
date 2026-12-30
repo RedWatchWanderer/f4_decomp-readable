@@ -22,7 +22,7 @@
 #include "NiPointer.h"
 #include "shared/CombatBehaviorAction.h"
 
-// @f4 0x1411bc330
+// @f4 0x1411bc330  game/ai/combat/CombatBehaviorUseCover.cpp:813
 namespace ns_CombatBehaviorContextCover_CalculateSuppressiveFireScore {
 class HandleManager;
 
@@ -501,7 +501,7 @@ float CombatBehaviorContextCover::CalculateSuppressiveFireScore(const CombatSupp
 }
 }   // namespace ns_CombatBehaviorContextCover_CalculateSuppressiveFireScore
 
-// @f4 0x1411bc520
+// @f4 0x1411bc520  game/ai/combat/CombatBehaviorUseCover.cpp:846
 namespace ns_CombatBehaviorContextCover_StartSuppressiveFireBehavior {
 class HandleManager;
 
@@ -910,7 +910,7 @@ bool CombatBehaviorContextCover::StartSuppressiveFireBehavior(CombatSuppressiveF
 }
 }   // namespace ns_CombatBehaviorContextCover_StartSuppressiveFireBehavior
 
-// @f4 0x1411bd670
+// @f4 0x1411bd670  game/ai/combat/CombatBehaviorUseCover.cpp:1069
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFindCover_QueuePath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1327,7 +1327,7 @@ void CombatBehaviorFindCover::QueuePath()
 }   // namespace ns_CombatBehaviorFindCover_QueuePath
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1411bd800
+// @f4 0x1411bd800  game/ai/combat/CombatBehaviorUseCover.cpp:1082
 namespace ns_CombatBehaviorFindCover_StartPath {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1611,7 +1611,7 @@ void CombatBehaviorFindCover::StartPath() {
 }
 }   // namespace ns_CombatBehaviorFindCover_StartPath
 
-// @f4 0x1411bf350
+// @f4 0x1411bf350  game/ai/combat/CombatBehaviorUseCover.cpp:1496
 namespace ns_CombatBehaviorCoverPairedRush_Enter {
 class BSHandleRefObject {
 public:
@@ -1813,7 +1813,7 @@ void CombatBehaviorCoverPairedRush::Enter() {
 }
 }   // namespace ns_CombatBehaviorCoverPairedRush_Enter
 
-// @f4 0x1411c0540
+// @f4 0x1411c0540  game/ai/combat/CombatBehaviorUseCover.cpp:1714
 namespace ns_CombatBehaviorChangeCoverPosition_Update {
 class HandleManager;
 class TESObjectWEAP;
@@ -2326,7 +2326,7 @@ void CombatBehaviorChangeCoverPosition::Update()
 }
 }   // namespace ns_CombatBehaviorChangeCoverPosition_Update
 
-// @f4 0x1411c1780
+// @f4 0x1411c1780  game/ai/combat/CombatBehaviorUseCover.cpp:2024
 namespace ns_CombatBehaviorBlindFireFromCover_Update {
 class HandleManager;
 class TESObjectWEAP;
@@ -2647,7 +2647,7 @@ void CombatBehaviorBlindFireFromCover::Update()
 }
 }   // namespace ns_CombatBehaviorBlindFireFromCover_Update
 
-// @f4 0x1411c2150
+// @f4 0x1411c2150  game/ai/combat/CombatBehaviorUseCover.cpp:2200
 namespace ns_CombatBehaviorChangeCoverStance_Enter {
 class HandleManager;
 class TESObjectWEAP;
@@ -3049,7 +3049,7 @@ void CombatBehaviorChangeCoverStance::Enter()
 }
 }   // namespace ns_CombatBehaviorChangeCoverStance_Enter
 
-// @f4 0x1411c24d0
+// @f4 0x1411c24d0  game/ai/combat/CombatBehaviorUseCover.cpp:2248
 namespace ns_CombatBehaviorChangeCoverStance_Update {
 
 
@@ -3304,7 +3304,7 @@ void CombatBehaviorChangeCoverStance::Update()
 }
 }   // namespace ns_CombatBehaviorChangeCoverStance_Update
 
-// @f4 0x1411c25b0
+// @f4 0x1411c25b0  game/ai/combat/CombatBehaviorUseCover.cpp:2258
 namespace ns_CombatBehaviorChangeCoverDirection_Enter {
 class BSHandleRefObject {
 public:
@@ -3597,7 +3597,7 @@ void CombatBehaviorChangeCoverDirection::Enter() {
 }
 }   // namespace ns_CombatBehaviorChangeCoverDirection_Enter
 
-// @f4 0x1411c2860
+// @f4 0x1411c2860  game/ai/combat/CombatBehaviorUseCover.cpp:2291
 namespace ns_CombatBehaviorChangeCoverDirection_Update {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -3946,7 +3946,7 @@ void CombatBehaviorChangeCoverDirection::Update()
 }
 }   // namespace ns_CombatBehaviorChangeCoverDirection_Update
 
-// @f4 0x1411c2b60
+// @f4 0x1411c2b60  game/ai/combat/CombatBehaviorUseCover.cpp:160
 namespace ns_CombatBehaviorTreeUseCover_Initialize {
 // Builds the cover behavior tree (find cover, wait, attack from cover).
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -4218,7 +4218,7 @@ void CombatBehaviorTreeUseCover_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeUseCover_Initialize
 
-// @f4 0x1411c56b0
+// @f4 0x1411c56b0  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_float {
 // CombatBehaviorTree_AddConditionalSequenceNode_float: creates a node with CombatBehaviorTree_CreateConditionalNode_OpLessThan, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -4264,7 +4264,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_float(Result* result, cons
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_float
 
-// @f4 0x1411c5760
+// @f4 0x1411c5760  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -4310,7 +4310,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc_C
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc_CombatBehaviorContextCover
 
-// @f4 0x1411c5810
+// @f4 0x1411c5810  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorUnaryExpression {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorUnaryExpression: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUnaryExpression_CombatBehaviorContextCover, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -4356,7 +4356,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorUnaryExpress
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorUnaryExpression
 
-// @f4 0x1411c6750
+// @f4 0x1411c6750  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4397,7 +4397,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindFlankCover,
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover
 
-// @f4 0x1411c6840
+// @f4 0x1411c6840  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4438,7 +4438,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover_2
 
-// @f4 0x1411c6d70
+// @f4 0x1411c6d70  game/ai/combat/CombatPathUtilities.h:56
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCover_CombatBehaviorUseCover {
 struct Flags {
     int64_t val;
@@ -4513,7 +4513,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCove
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCover_CombatBehaviorUseCover
 
-// @f4 0x1411c81c0
+// @f4 0x1411c81c0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f78da28 {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -4625,7 +4625,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f78da28
 
-// @f4 0x1411c8920
+// @f4 0x1411c8920  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatMovementEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -4709,7 +4709,7 @@ bool CombatEventSource_IsRegistered_CombatMovementEvent(CombatEventSource* table
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMovementEvent
 
-// @f4 0x1411c8a20
+// @f4 0x1411c8a20  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatMovementEvent {
 struct Callback;
 struct CombatEventSource;
@@ -4935,7 +4935,7 @@ CombatBehaviorAttackFromCover::~CombatBehaviorAttackFromCover() {}
 
 }   // namespace ns_CombatBehaviorAttackFromCover_dtor
 
-// @f4 0x1411cef00
+// @f4 0x1411cef00  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -5034,7 +5034,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(Source* sourc
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411cf070
+// @f4 0x1411cf070  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCover {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -5121,7 +5121,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCo
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411cf3d0
+// @f4 0x1411cf3d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5230,7 +5230,7 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover
 
-// @f4 0x1411cf660
+// @f4 0x1411cf660  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
 class MemoryManager;
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
@@ -5297,7 +5297,7 @@ BSPathingRequest* BSTDerivedCreator<FlankRequest, BSPathingRequest>::Create() co
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411d0580
+// @f4 0x1411d0580  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover {
 // Serialized behavior-tree node stream: grows by the node size, then the new record is built in place.
 struct CombatBehaviorThread
@@ -5367,7 +5367,7 @@ void Node_1411d0580::CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover
 
-// @f4 0x1411d0c10
+// @f4 0x1411d0c10  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -5466,7 +5466,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::Enter(CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_Enter
 
-// @f4 0x1411d1190
+// @f4 0x1411d1190  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Exit {
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
@@ -5533,7 +5533,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::Exit(CombatBehav
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Exit
 
-// @f4 0x1411d3ef0
+// @f4 0x1411d3ef0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_LoadGame {
 class BGSLoadGameBuffer {
 public:
@@ -5692,7 +5692,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::LoadGame(
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_LoadGame
 
-// @f4 0x1411d4430
+// @f4 0x1411d4430  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_LoadGame {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -5872,7 +5872,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::LoadGame(C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_LoadGame
 
-// @f4 0x1411d4650
+// @f4 0x1411d4650  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_LoadGame {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -5977,7 +5977,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::LoadGame(C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_LoadGame
 
-// @f4 0x1411d46d0
+// @f4 0x1411d46d0  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover {
 struct CombatPathingRequest;
 
@@ -6058,7 +6058,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover(RefPtr* de
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411d57d0
+// @f4 0x1411d57d0  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover {
 // src: PDB 1.10.155
 
@@ -6162,7 +6162,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathi
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411d6720
+// @f4 0x1411d6720  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindFlankCover {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -6364,7 +6364,7 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFl
 }
 }   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411d6d80
+// @f4 0x1411d6d80  game/ai/combat/CombatBehaviorUseCover.cpp:931
 namespace ns_CombatFindCoverPathSpeedController_Update {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>

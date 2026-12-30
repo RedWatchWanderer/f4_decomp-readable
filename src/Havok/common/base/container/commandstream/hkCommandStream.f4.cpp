@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hkSecondaryCommandDispatcher.h"
 
-// @f4 0x141769800
+// @f4 0x141769800  Havok/common/base/container/commandstream/hkCommandStream.cpp:58
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkPrimaryCommandDispatcher_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -151,7 +151,7 @@ hkPrimaryCommandDispatcher::hkPrimaryCommandDispatcher()
 }   // namespace ns_hkPrimaryCommandDispatcher_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417698d0
+// @f4 0x1417698d0  Havok/common/base/container/commandstream/hkCommandStream.cpp:66
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
 struct LocalHkRefPtr {

@@ -22,7 +22,7 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpActionManager.h"
 
-// @f4 0x141d88e60
+// @f4 0x141d88e60  bshavok/bhkCollisionFilter.cpp:876
 namespace ns_bhkCollisionFilter_IsCollisionEnabled {
 class CFilter
 {
@@ -95,7 +95,7 @@ bool bhkCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) cons
 }
 }   // namespace ns_bhkCollisionFilter_IsCollisionEnabled
 
-// @f4 0x141d88fd0
+// @f4 0x141d88fd0  bshavok/bhkCollisionFilter.cpp:947
 extern const float real_3b808081;
 
 struct Palette
@@ -115,7 +115,7 @@ void Palette::bhkCollisionFilter_GetDebugColor(uint32_t index, float* out)
     out[2] = (float)((c >> 16) & 0xff) * scale;
 }
 
-// @f4 0x141d89040
+// @f4 0x141d89040  bshavok/bhkCollisionFilter.cpp:986
 namespace ns_bhkCollisionFilter_FindLayerByName {
 class BSFixedString {
 public:
@@ -150,7 +150,7 @@ bool bhkCollisionFilter::FindLayerByName(const BSFixedString& arName, COL_LAYER&
 }
 }   // namespace ns_bhkCollisionFilter_FindLayerByName
 
-// @f4 0x141d890b0
+// @f4 0x141d890b0  bshavok/bhkCollisionFilter.cpp:997
 namespace ns_bhkCollisionFilter_filterBodyPairs {
 
 // src: PC_PDB_2019 0x141d890b0
@@ -328,7 +328,7 @@ int bhkCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBodyIdPair* 
 }
 }   // namespace ns_bhkCollisionFilter_filterBodyPairs
 
-// @f4 0x141d891a0
+// @f4 0x141d891a0  bshavok/bhkCollisionFilter.cpp:1021
 namespace ns_bhkCollisionFilter_isCollisionEnabled_uchar {
 class bhkCollisionFilter;
 
@@ -338,7 +338,7 @@ bool bhkCollisionFilter_isCollisionEnabled_uchar(const bhkCollisionFilter*)
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_uchar
 
-// @f4 0x141d891b0
+// @f4 0x141d891b0  bshavok/bhkCollisionFilter.cpp:1027
 namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpBodyId {
 class bhkCollisionFilter;
 
@@ -349,7 +349,7 @@ bool bhkCollisionFilter_isCollisionEnabled_hknpBodyId(bhkCollisionFilter* object
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpBodyId
 
-// @f4 0x141d891c0
+// @f4 0x141d891c0  bshavok/bhkCollisionFilter.cpp:1033
 namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
 struct Arg2;
 struct Arg3;
@@ -375,7 +375,7 @@ void bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData(void*, void*, Arg
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
-// @f4 0x141d891e0
+// @f4 0x141d891e0  bshavok/bhkCollisionFilter.cpp:1041
 namespace ns_bhkCollisionFilter_isCollisionEnabled_bool {
 struct Arg3;
 struct Arg4;
@@ -401,7 +401,7 @@ void bhkCollisionFilter_isCollisionEnabled_bool(void*, void*, void*, Arg3* shape
 }
 }   // namespace ns_bhkCollisionFilter_isCollisionEnabled_bool
 
-// @f4 0x141d89200
+// @f4 0x141d89200  bshavok/bhkCollisionFilter.cpp:132
 namespace ns_bhkCollisionFilter_InitFlags {
 enum BodyPart {
     Other = 0,
@@ -1046,7 +1046,7 @@ void bhkCollisionFilter::InitFlags()
 }
 }   // namespace ns_bhkCollisionFilter_InitFlags
 
-// @f4 0x141d8b5b0
+// @f4 0x141d8b5b0  bshavok/bhkCollisionFilter.cpp:799
 namespace ns_bhkCollisionFilter_SetPartCollision {
 // Field subset of bhkCollisionFilter used here. // src: PDB 1.10.155
 struct bhkCollisionFilter
@@ -1072,7 +1072,7 @@ void bhkCollisionFilter::SetPartCollision(int aeA, int aeB, bool abSet)
 }
 }   // namespace ns_bhkCollisionFilter_SetPartCollision
 
-// @f4 0x141d8b620
+// @f4 0x141d8b620  bshavok/bhkCollisionFilter.cpp:820
 namespace ns_bhkCollisionFilter_SetLayerCollision {
 struct bhkCollisionFilter {
     char pad[0x1a0]; unsigned __int64 rows[64];
@@ -1089,7 +1089,7 @@ void bhkCollisionFilter::bhkCollisionFilter_SetLayerCollision(int aeA, int aeB, 
 }
 }   // namespace ns_bhkCollisionFilter_SetLayerCollision
 
-// @f4 0x141d8b6a0
+// @f4 0x141d8b6a0  bshavok/bhkCollisionFilter.cpp:840
 namespace ns_bhkCollisionFilter_SetMultiLayerCollision {
 struct bhkCollisionFilter
 {
@@ -1118,7 +1118,7 @@ void bhkCollisionFilter::SetMultiLayerCollision(int aeA, uint64_t auiLayerBits)
 }
 }   // namespace ns_bhkCollisionFilter_SetMultiLayerCollision
 
-// @f4 0x141d8b6f0
+// @f4 0x141d8b6f0  bshavok/bhkCollisionFilter.cpp:1085
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBSCustomCollisionFilter_filterBodyPairs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1225,21 +1225,21 @@ int hknpBSCustomCollisionFilter::filterBodyPairs(const hknpWorld& world, hknpBod
 }   // namespace ns_hknpBSCustomCollisionFilter_filterBodyPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d8b840
+// @f4 0x141d8b840  bshavok/bhkCollisionFilter.cpp:1111
 // Constant affirmative answer for the interior-cell world location query.
 bool hknpBSCustomCollisionFilter_isCollisionEnabled_uchar()
 {
     return true;
 }
 
-// @f4 0x141d8b850
+// @f4 0x141d8b850  bshavok/bhkCollisionFilter.cpp:1119
 // Constant affirmative answer for the interior-cell world location query.
 bool hknpBSCustomCollisionFilter_isCollisionEnabled_hknpBodyId()
 {
     return true;
 }
 
-// @f4 0x141d8b860
+// @f4 0x141d8b860  bshavok/bhkCollisionFilter.cpp:1127
 namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
 namespace hknpCollisionQueryType {
 enum Enum : int;
@@ -1299,7 +1299,7 @@ bool hknpBSCustomCollisionFilter::isCollisionEnabled(
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
-// @f4 0x141d8b8d0
+// @f4 0x141d8b8d0  bshavok/bhkCollisionFilter.cpp:1135
 namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_bool {
 
 namespace hknpCollisionQueryType
@@ -1377,7 +1377,7 @@ bool hknpBSCustomCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enu
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_bool
 
-// @f4 0x141d8b950
+// @f4 0x141d8b950  bshavok/bhkCollisionFilter.cpp:1057
 namespace ns_hknpBSCustomCollisionFilter_IsCollisionEnabled {
 namespace hknpCollisionQueryType {
 enum Enum : int;
@@ -1432,7 +1432,7 @@ bool hknpBSCustomCollisionFilter::IsCollisionEnabled(CFilter aInfoA, CFilter aIn
 }
 }   // namespace ns_hknpBSCustomCollisionFilter_IsCollisionEnabled
 
-// @f4 0x141d8b9c0
+// @f4 0x141d8b9c0  bscore/bstsingleton.h:173
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_ctor {
 struct Head {
     char bytes[0x18];
@@ -1456,7 +1456,7 @@ Interface* BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_ctor
 }
 }   // namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_ctor
 
-// @f4 0x141d8b9f0
+// @f4 0x141d8b9f0  bscore/bstsingleton.h:85
 namespace ns_BSTSingletonSDMBase_ctor_bhkCollisionFilter {
 // The live instance pointer this registrar updates.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -1470,14 +1470,14 @@ void* BSTSingletonSDMBase_ctor_bhkCollisionFilter(void* object)
 }
 }   // namespace ns_BSTSingletonSDMBase_ctor_bhkCollisionFilter
 
-// @f4 0x141d8ba20
+// @f4 0x141d8ba20  bscore/bstsingleton.h:209
 // Returns its argument unchanged.
 void* BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_ctor(void* object)
 {
     return object;
 }
 
-// @f4 0x141d8ba30
+// @f4 0x141d8ba30  bscore/bstsingleton.h:179
 namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
@@ -1487,7 +1487,7 @@ void BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor()
 }
 }   // namespace ns_BSTSingletonSDM_bhkCollisionFilter_BSTSingletonSDMOpStaticBuffer_dtor
 
-// @f4 0x141d8ba40
+// @f4 0x141d8ba40  bscore/bstsingleton.h:92
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
 void BSTSingletonSDMBase_dtor_bhkCollisionFilter()
@@ -1495,7 +1495,7 @@ void BSTSingletonSDMBase_dtor_bhkCollisionFilter()
     BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter = 0;
 }
 
-// @f4 0x141d8ba50
+// @f4 0x141d8ba50  bscore/bstsingleton.h:210
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_bhkCollisionFilter_dtor()
 {

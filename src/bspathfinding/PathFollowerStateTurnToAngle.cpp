@@ -21,7 +21,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementTweenerAgentOutputData.h"
 
-// @f4 0x142569f40
+// @f4 0x142569f40  bspathfinding/PathFollowerStateTurnToAngle.cpp:32
 namespace ns_PathFollowerStateTurnToAngle_ctor {
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
@@ -67,7 +67,7 @@ PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle() throw()
 }
 }   // namespace ns_PathFollowerStateTurnToAngle_ctor
 
-// @f4 0x142569fb0
+// @f4 0x142569fb0  bspathfinding/PathFollowerStateTurnToAngle.cpp:38
 extern const char PathFollowerStateTurnToAngle_vftable[];
 void IPathFollowerState_dtor(DispatchObject* self);
 
@@ -77,7 +77,7 @@ void PathFollowerStateTurnToAngle_dtor(DispatchObject* self)
     IPathFollowerState_dtor(self);
 }
 
-// @f4 0x142569fd0
+// @f4 0x142569fd0  bspathfinding/PathFollowerStateTurnToAngle.cpp:45
 // Copies the seven 32-bit values of the source record into the target from offset 0x8 on.
 void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* source)
 {
@@ -91,7 +91,7 @@ void PathFollowerStateTurnToAngle_Init(char* target, const uint32_t* source)
     fields[6] = source[6];
 }
 
-// @f4 0x14256a000
+// @f4 0x14256a000  bspathfinding/PathFollowerStateTurnToAngle.cpp:57
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -249,7 +249,7 @@ PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14256a1e0
+// @f4 0x14256a1e0  bspathfinding/PathFollowerStateTurnToAngle.cpp:105
 namespace ns_PathFollowerStateTurnToAngle_SaveGame {
 struct PathFollowerStateTurnToAngle;
 
@@ -267,7 +267,7 @@ void PathFollowerStateTurnToAngle_SaveGame(PathFollowerStateTurnToAngle* apArg1)
 }
 }   // namespace ns_PathFollowerStateTurnToAngle_SaveGame
 
-// @f4 0x14256a1f0
+// @f4 0x14256a1f0  bspathfinding/PathFollowerStateTurnToAngle.cpp:115
 namespace ns_PathFollowerStateTurnToAngle_LoadGame {
 struct PathFollowerStateTurnToAngle;
 
@@ -285,7 +285,7 @@ void PathFollowerStateTurnToAngle_LoadGame(PathFollowerStateTurnToAngle* apArg1)
 }
 }   // namespace ns_PathFollowerStateTurnToAngle_LoadGame
 
-// @f4 0x14256a200
+// @f4 0x14256a200  bspathfinding/bspathingstream.h:122
 // src: reasoned name
 
 void BSPathingFaceTarget_Read(void*, void*);
@@ -296,7 +296,7 @@ bool BSPathingStreamRead_Read_BSPathingFaceTarget(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x14256a220
+// @f4 0x14256a220  bspathfinding/bspathingstream.h:215
 // src: reasoned name
 
 void BSPathingFaceTarget_Write(void*, void*);
@@ -340,7 +340,7 @@ void* PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle_scalar_deleting
 }
 }   // namespace ns_PathFollowerStateTurnToAngle_scalar_deleting_dtor
 
-// @f4 0x14256a2a0
+// @f4 0x14256a2a0  bspathfinding/bspathingstream.h:69
 // src: reasoned name
 
 void BSPathingFaceTarget_Read(void*, void*);
@@ -351,7 +351,7 @@ bool BSPathingStream_Trait_BSPathingFaceTarget_Read(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x14256a2c0
+// @f4 0x14256a2c0  bspathfinding/bspathingstream.h:64
 // src: reasoned name
 
 void BSPathingFaceTarget_Write(void*, void*);
@@ -362,7 +362,7 @@ bool BSPathingStream_Trait_BSPathingFaceTarget_Write(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x142b40aa0
+// @f4 0x142b40aa0  bscore/bscoremath.h:47
 extern float DEG_1_PathFollowerStateTurnToAngle;
 extern float DEG_15_PathFollowerStateTurnToAngle;
 
@@ -372,7 +372,7 @@ void init_DEG_15_PathFollowerStateTurnToAngle()
     DEG_15_PathFollowerStateTurnToAngle = DEG_1_PathFollowerStateTurnToAngle * 15.0f;
 }
 
-// @f4 0x142b40ac0
+// @f4 0x142b40ac0  bscore/bscoremath.h:44
 extern "C" float DEG_TO_RAD_PathFollowerStateTurnToAngle;
 extern "C" float DEG_1_PathFollowerStateTurnToAngle;
 
@@ -382,7 +382,7 @@ void init_DEG_1_PathFollowerStateTurnToAngle()
     DEG_1_PathFollowerStateTurnToAngle = val;
 }
 
-// @f4 0x142b40ae0
+// @f4 0x142b40ae0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathFollowerStateTurnToAngle;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle;
 
@@ -391,7 +391,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateTurnTo
     fMaxAngleToConsiderForwardC_PathFollowerStateTurnToAngle = DEG_15_PathFollowerStateTurnToAngle;
 }
 
-// @f4 0x142b40b00
+// @f4 0x142b40b00  bspathfinding/MovementDefines.h:205
 extern "C" float DEG_1_PathFollowerStateTurnToAngle;
 extern "C" float fSmallAngleS_PathFollowerStateTurnToAngle;
 
@@ -401,7 +401,7 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateTurnToAngle()
     fSmallAngleS_PathFollowerStateTurnToAngle = val;
 }
 
-// @f4 0x142b40b20
+// @f4 0x142b40b20  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathFollowerStateTurnToAngle;
 extern float fSmallAngleSpeedS_PathFollowerStateTurnToAngle;
 

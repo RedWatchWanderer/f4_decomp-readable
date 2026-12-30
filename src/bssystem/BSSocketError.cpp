@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b676e0
+// @f4 0x141b676e0  bssystem/BSSocketError.cpp:46
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 extern int BSSocketError_NONE;

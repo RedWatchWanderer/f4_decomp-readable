@@ -9,7 +9,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 
-// @f4 0x1413f0b00
+// @f4 0x1413f0b00  game/script/bindings/BGSTESGlobalBindings.cpp:43
 namespace ns_GameScript_BindTESGlobalToScript {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
@@ -269,7 +269,7 @@ void BindTESGlobalToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& apV
 } // namespace GameScript
 }   // namespace ns_GameScript_BindTESGlobalToScript
 
-// @f4 0x1413f0f00
+// @f4 0x1413f0f00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal {
 // src: PC_PDB_2019 0x1413f0f00
 

@@ -9,7 +9,7 @@
 #include "types/BGSMusicType.h"
 #include "types/BGSEncounterZone.h"
 
-// @f4 0x14037d8e0
+// @f4 0x14037d8e0  shared/tesforms/world/BGSLocation.cpp:170
 namespace ns_BGSLocation_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -198,7 +198,7 @@ BGSLocation::~BGSLocation()
 }
 }   // namespace ns_BGSLocation_dtor
 
-// @f4 0x140387ae0
+// @f4 0x140387ae0  shared/tesforms/world/BGSLocation.cpp:1029
 namespace ns_QueuedPromoteLocationReferencesTask_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

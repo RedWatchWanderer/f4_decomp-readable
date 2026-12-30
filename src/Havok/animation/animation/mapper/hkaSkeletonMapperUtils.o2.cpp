@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaSkeletonMapperUtils.h"
 
-// @f4 0x1419a88a0
+// @f4 0x1419a88a0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:1091
 class hkaSkeleton;
 
 class hkaSkeletonMapperData

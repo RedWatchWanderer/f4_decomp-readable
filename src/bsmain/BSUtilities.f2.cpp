@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141c94140
+// @f4 0x141c94140  bsmain/BSUtilities.cpp:344
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -127,7 +127,7 @@ void BSUtilities_ReflectCameraAboutArbitraryPlane(const NiCamera &source, const 
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c946d0
+// @f4 0x141c946d0  bsmain/BSUtilities.cpp:829
 namespace ns_BSUtilities_GenerateConvexHull2D {
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {
@@ -304,7 +304,7 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap *apScrapHeap,
 }
 }   // namespace ns_BSUtilities_GenerateConvexHull2D
 
-// @f4 0x141c953e0
+// @f4 0x141c953e0  bsmain/BSUtilities.cpp:731
 namespace ns_QuickHull2D {
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {

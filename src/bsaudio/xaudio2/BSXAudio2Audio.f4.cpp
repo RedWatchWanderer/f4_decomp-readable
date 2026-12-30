@@ -17,7 +17,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x141af1160
+// @f4 0x141af1160  bsaudio/xaudio2/BSXAudio2Audio.cpp:894
 namespace ns_BSXAudio2Audio_GetGameSound {
 extern "C" {
 extern char MemoryManager_Instance_cbuffer[];
@@ -93,7 +93,7 @@ BSGameSound* BSXAudio2Audio::GetGameSound(const BSResource::ID& arFile) {
 }
 }   // namespace ns_BSXAudio2Audio_GetGameSound
 
-// @f4 0x141af1210
+// @f4 0x141af1210  bsaudio/xaudio2/BSXAudio2Audio.cpp:902
 namespace ns_BSXAudio2Audio_ReleaseGameSound {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -128,7 +128,7 @@ void BSXAudio2Audio::BSXAudio2Audio_ReleaseGameSound(BSGameSound* apSound)
 }
 }   // namespace ns_BSXAudio2Audio_ReleaseGameSound
 
-// @f4 0x141af13c0
+// @f4 0x141af13c0  bsaudio/xaudio2/BSXAudio2Audio.cpp:983
 namespace ns_BSXAudio2Audio_ReleaseSourceVoice {
 enum MEM_CONTEXT { kAudioContext = 47 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -161,7 +161,7 @@ void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice* apVoice)
 }
 }   // namespace ns_BSXAudio2Audio_ReleaseSourceVoice
 
-// @f4 0x141af14d0
+// @f4 0x141af14d0  bsaudio/xaudio2/BSXAudio2Audio.cpp:825
 namespace ns_BSXAudio2Audio_Init {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -264,7 +264,7 @@ bool BSXAudio2Audio::Init()
 }
 }   // namespace ns_BSXAudio2Audio_Init
 
-// @f4 0x141af1600
+// @f4 0x141af1600  bsaudio/xaudio2/BSXAudio2Audio.cpp:861
 namespace ns_BSXAudio2Audio_Shutdown {
 extern "C" {
     __declspec(dllimport) int __stdcall FreeLibrary(void* hLibModule);
@@ -433,7 +433,7 @@ void BSXAudio2Audio::Shutdown() {
 }
 }   // namespace ns_BSXAudio2Audio_Shutdown
 
-// @f4 0x141af1c20
+// @f4 0x141af1c20  bsaudio/xaudio2/BSXAudio2Audio.cpp:1050
 namespace {
 class XAudio2Monitor {
 public:
@@ -479,7 +479,7 @@ void BSXAudio2Audio::ReleaseMonitor(uint32_t auiMonitorID)
     }
 }
 
-// @f4 0x141af1e60
+// @f4 0x141af1e60  bsaudio/xaudio2/BSXAudio2Audio.cpp:781
 namespace ns_BSXAudio2Audio_InitSDM {
 extern __declspec(align(8)) char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -642,7 +642,7 @@ void BSXAudio2Audio::InitSDM()
 }
 }   // namespace ns_BSXAudio2Audio_InitSDM
 
-// @f4 0x141af3170
+// @f4 0x141af3170  bsaudio/xaudio2/BSXAudio2Audio.cpp:429
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSXAudio2Graph_BuildSendList {
 // src: PC_PDB_2019 0x141af3170 (function name, parameter and local names, array types)
@@ -827,7 +827,7 @@ void BSXAudio2Graph::BuildSendList(AudioArrays::BSScrapArray<XAUDIO2_SEND_DESCRI
 }   // namespace ns_BSXAudio2Graph_BuildSendList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141af35f0
+// @f4 0x141af35f0  bsaudio/xaudio2/BSXAudio2Audio.cpp:521
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSXAudio2Graph_GetCompatableSourceVoice {

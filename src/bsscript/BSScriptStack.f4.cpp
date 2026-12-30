@@ -16,7 +16,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x142701ff0
+// @f4 0x142701ff0  bsscript/BSScriptStack.cpp:311
 namespace ns_BSScript_StackFrame_PreSave {
 
 namespace BSScript {
@@ -193,7 +193,7 @@ void StackFrame::PreSave(IVMSaveLoadInterface &akSaveLoadInterface,
 } // namespace BSScript
 }   // namespace ns_BSScript_StackFrame_PreSave
 
-// @f4 0x142704120
+// @f4 0x142704120  bsscript/BSScriptStack.cpp:884
 namespace ns_BSScript_Stack_ConvertToStackTrace {
 
 template <class T, class Alloc, unsigned N>
@@ -310,7 +310,7 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
 } // namespace BSScript
 }   // namespace ns_BSScript_Stack_ConvertToStackTrace
 
-// @f4 0x142704440
+// @f4 0x142704440  bsscript/BSScriptStack.cpp:935
 struct RefObj
 {
     virtual ~RefObj() {}
@@ -388,7 +388,7 @@ void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
         BSScript_StackFrame_PreSave(n, v, c);
 }
 
-// @f4 0x142704a50
+// @f4 0x142704a50  bsscript/BSScriptStack.cpp:1032
 namespace ns_BSScript_Stack_SaveEmptyStack {
 struct BSStorage {
   virtual ~BSStorage();
@@ -497,7 +497,7 @@ bool BSScript_Stack_SaveEmptyStack(BSStorage &arkStorage, BSScript::IVMSaveLoadI
 }
 }   // namespace ns_BSScript_Stack_SaveEmptyStack
 
-// @f4 0x1427053e0
+// @f4 0x1427053e0  bsscript/BSScriptStack.cpp:1185
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Stack_DumpDebugInfo_BSTSmartPointer {
@@ -860,7 +860,7 @@ void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<BSScript::Internal::IF
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142705790
+// @f4 0x142705790  bsscript/BSScriptStack.cpp:1240
 namespace ns_BSScript_Stack_DumpDebugInfo_uint {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 extern const char str_empty[];
@@ -973,7 +973,7 @@ void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogg
 }
 }   // namespace ns_BSScript_Stack_DumpDebugInfo_uint
 
-// @f4 0x142705d40
+// @f4 0x142705d40  bsscript/BSScriptStack.cpp:1552
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Stack_PushBlankFrame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1401,7 +1401,7 @@ BSScript::Stack::PushResult BSScript::Stack::PushBlankFrame(unsigned int auiFram
 }   // namespace ns_BSScript_Stack_PushBlankFrame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427062f0
+// @f4 0x1427062f0  bsscript/BSScriptStack.cpp:1324
 namespace ns_BSScript_Stack_DumpBaseDebugInfo {
 struct Scratch;
 // src: symbol map
@@ -1534,7 +1534,7 @@ void Stack::DumpBaseDebugInfo(void* arkErrorLogger) const
 }
 }   // namespace ns_BSScript_Stack_DumpBaseDebugInfo
 
-// @f4 0x142706700
+// @f4 0x142706700  bsscript/BSScriptStack.cpp:1364
 namespace ns_BSScript_Stack_DumpFrameDebugInfo {
 // Papyrus stack: writes one stack frame (function, line and every local variable
 // with its value) to a script error log.
@@ -1810,7 +1810,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 }
 }   // namespace ns_BSScript_Stack_DumpFrameDebugInfo
 
-// @f4 0x142707180
+// @f4 0x142707180  bsscript/BSScriptStack.cpp:161
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScript_AreFunctionsIdenticalForStack {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2001,7 +2001,7 @@ bool AreFunctionsIdenticalForStack(
 }   // namespace ns_BSScript_AreFunctionsIdenticalForStack
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1427076c0
+// @f4 0x1427076c0  bsscript/BSScriptStack.cpp:1280
 namespace ns_BSScriptStack_lambda_299489c7_operator_call {
 namespace BSStringPool
 {
@@ -2210,7 +2210,7 @@ void lambda_299489c7fc39f925edd3aa5540d66d13::operator()(BSFixedString& arPrefix
 }
 }   // namespace ns_BSScriptStack_lambda_299489c7_operator_call
 
-// @f4 0x142709140
+// @f4 0x142709140  bsscript/BSScriptStack.cpp:268
 namespace ns_BSScript_StackFrame_Clear {
 extern __declspec(thread) int etMemContextS;   // current memory context
 

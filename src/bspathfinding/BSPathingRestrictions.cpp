@@ -9,7 +9,7 @@
 #include "types/BSPathingSearchAreaRestrictions.h"
 #include "types/BSPathingAvoidNode.h"
 
-// @f4 0x142562240
+// @f4 0x142562240  bspathfinding/BSPathingRestrictions.cpp:24
 
 
 // src: PDB 1.10.155
@@ -63,7 +63,7 @@ void BSPathingRestrictions::Write(BSPathingStreamWrite& arStream)
     BSPathingSearchAreaRestrictions_Write(&AreaRestrictions, &arStream);
 }
 
-// @f4 0x1425623e0
+// @f4 0x1425623e0  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct Counted {
     char unused0[0x18];
     volatile long refCount;

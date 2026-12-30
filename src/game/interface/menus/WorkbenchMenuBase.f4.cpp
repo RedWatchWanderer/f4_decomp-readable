@@ -26,7 +26,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESContainer.h"
 
-// @f4 0x140bea5a0
+// @f4 0x140bea5a0  game/interface/menus/WorkbenchMenuBase.cpp:423
 #pragma push_macro("SF_INLINE")
 namespace ns_WorkbenchMenuBase_Call {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -310,7 +310,7 @@ void WorkbenchMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& para
 }   // namespace ns_WorkbenchMenuBase_Call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140beab10
+// @f4 0x140beab10  game/interface/menus/WorkbenchMenuBase.cpp:223
 namespace ns_WorkbenchMenuBase_ProcessMessage {
 // WorkbenchMenuBase::ProcessMessage: the workbench menu's message handler. While the menu is closing it only passes
 // its hide message on; otherwise a show finds the workbench, sends the entered tutorial event for the workbench's kind,
@@ -904,7 +904,7 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_WorkbenchMenuBase_ProcessMessage
 
-// @f4 0x140beb170
+// @f4 0x140beb170  game/interface/menus/WorkbenchMenuBase.cpp:597
 namespace ns_WorkbenchMenuBase_GenerateBestRecipe {
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1106,7 +1106,7 @@ bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA
 }
 }   // namespace ns_WorkbenchMenuBase_GenerateBestRecipe
 
-// @f4 0x140beb310
+// @f4 0x140beb310  game/interface/menus/WorkbenchMenuBase.cpp:199
 namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent {
 // src: PC_PDB_2019 0x140beb310
 
@@ -1201,7 +1201,7 @@ void WorkbenchMenuBase::SendAlchemyTutorialEvent(bool abEntering)
 }
 }   // namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent
 
-// @f4 0x140beb980
+// @f4 0x140beb980  game/interface/menus/WorkbenchMenuBase.cpp:848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
@@ -1290,7 +1290,7 @@ WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject* apRecipe
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bebb30
+// @f4 0x140bebb30  game/interface/menus/WorkbenchMenuBase.cpp:872
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_uchar_2 {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
@@ -1373,7 +1373,7 @@ WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject* apRecipe
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_uchar_2
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bebd00
+// @f4 0x140bebd00  game/interface/menus/WorkbenchMenuBase.cpp:908
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo {
@@ -1538,7 +1538,7 @@ void WorkbenchMenuBase::ModChoiceData::FillPerkRankInfo()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140beccf0
+// @f4 0x140beccf0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_TESObjectREFR {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1602,7 +1602,7 @@ template bool BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::AppendT
 }   // namespace ns_BSTArray_AppendTo_TESObjectREFR
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142a8dad0
+// @f4 0x142a8dad0  game/interface/menus/WorkbenchMenuBase.cpp:59
 namespace ns_init_uModConsumptionSoundTime {
 // src: PC_PDB_2019 0x142a8dad0: uModConsumptionSoundTime. One definition, two functions: its dynamic initializer 0x142a8dad0 and its atexit
 // destructor 0x142bd1d50.

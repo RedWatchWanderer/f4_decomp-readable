@@ -8,7 +8,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1400e1260
+// @f4 0x1400e1260  shared/fileio/ModelLoader.cpp:561
 namespace ns_QueuedReference_AttachDistant3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class NiPoint4 {

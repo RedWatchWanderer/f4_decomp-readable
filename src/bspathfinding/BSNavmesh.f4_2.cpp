@@ -8,7 +8,7 @@
 #include "types/BSNavmeshGrid.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1424aca20
+// @f4 0x1424aca20  bspathfinding/BSNavmesh.cpp:97
 extern __declspec(thread) unsigned etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

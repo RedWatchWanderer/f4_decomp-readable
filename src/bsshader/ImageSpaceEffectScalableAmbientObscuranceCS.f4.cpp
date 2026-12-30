@@ -13,7 +13,7 @@
 #include "types/ID3D11ShaderResourceView.h"
 #include "types/NV_GET_CURRENT_SLI_STATE.h"
 
-// @f4 0x14286c600
+// @f4 0x14286c600  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:648
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Render {
 
 template <class T> struct NiTPrimitiveArray {
@@ -170,7 +170,7 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Render
 
-// @f4 0x142b4d190
+// @f4 0x142b4d190  bsshader/ImageSpaceEffectScalableAmbientObscuranceCS.cpp:46
 namespace ns_init_bUseAsyncComputeAO {
 // src: PC_PDB_2019 0x142b4d190: bUseAsyncComputeAO. One definition, two functions: its dynamic initializer 0x142b4d190 and its atexit
 // destructor 0x142c0a3e0.

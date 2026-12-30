@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141f35170
+// @f4 0x141f35170  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:51
 namespace ns_hkcdDynamicAabbTree_insert {
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
@@ -142,7 +142,7 @@ hkUint32 hkcdDynamicAabbTree::insert(const hkAabb& aabb, hkUint32 id)
 }
 }   // namespace ns_hkcdDynamicAabbTree_insert
 
-// @f4 0x141f354b0
+// @f4 0x141f354b0  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:63
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
   struct MetricData {

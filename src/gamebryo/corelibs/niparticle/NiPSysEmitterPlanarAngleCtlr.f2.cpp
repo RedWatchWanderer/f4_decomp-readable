@@ -3,7 +3,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x142af3490
+// @f4 0x142af3490  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleCtlr {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
@@ -21,7 +21,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleCtlr()
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitterPlanarAngleCtlr
 
-// @f4 0x142af34b0
+// @f4 0x142af34b0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;

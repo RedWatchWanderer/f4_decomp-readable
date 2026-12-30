@@ -7,12 +7,12 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ddfcf0
+// @f4 0x141ddfcf0  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:95
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAttributeModifierAssignment() {
 }
 
-// @f4 0x141ddfd00
+// @f4 0x141ddfd00  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:143
 void hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbAttributeModifier(void* object)
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbAttributeModifier(void* object)
         hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141ddfd20
+// @f4 0x141ddfd20  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:149
 namespace ns_cleanupLoadedObjecthkbAttributeModifier {
 struct hkbAttributeModifier;
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthkbAttributeModifier(hkbAttributeModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttributeModifier
 
-// @f4 0x141ddfd30
+// @f4 0x141ddfd30  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:153
 namespace ns_getVtablehkbAttributeModifier {
 
 // A behavior graph attribute modifier: the first member is its table pointer.
@@ -58,7 +58,7 @@ void* getVtablehkbAttributeModifier()
 }
 }   // namespace ns_getVtablehkbAttributeModifier
 
-// @f4 0x142af9ab0
+// @f4 0x142af9ab0  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:85
 extern unsigned char hkbAttributeModifierAssignment_Default[];
 extern unsigned char hkbAttributeModifier_AssignmentClass_Members[];
 extern unsigned char hkbAttributeModifierAssignmentClass[];
@@ -70,7 +70,7 @@ void init_hkbAttributeModifierAssignmentClass()
     hkClass_ctor(hkbAttributeModifierAssignmentClass, "hkbAttributeModifierAssignment", 0, 8, 0, 0, 0, 0, hkbAttributeModifier_AssignmentClass_Members, 2, hkbAttributeModifierAssignment_Default, 0, 0, 0);
 }
 
-// @f4 0x142af9b20
+// @f4 0x142af9b20  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:133
 extern unsigned char hkbAttributeModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbAttributeModifierClass[];
@@ -82,7 +82,7 @@ void init_hkbAttributeModifierClass()
     hkClass_ctor(hkbAttributeModifierClass, "hkbAttributeModifier", hkbModifierClass, 104, 0, 0, 0, 0, hkbAttributeModifierClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142af9b90
+// @f4 0x142af9b90  Havok/behavior/behavior/classes/reflections/hkbAttributeModifierReflection.cpp:175
 extern const char* hkbAttributeModifierTypeInfo;
 extern const char* hkbAttributeModifierTypeInfo_m_scopedName;
 extern void* hkbAttributeModifierTypeInfo_m_finishLoadedObjectFunction;

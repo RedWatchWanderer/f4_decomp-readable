@@ -10,7 +10,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x1407ed030
+// @f4 0x1407ed030  shared/events/BGSStoryEventManager.cpp:86
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -69,7 +69,7 @@ void BGSStoryEventManager_dtor(CellBuffer* buffer) {
     buffer->~CellBuffer();
 }
 
-// @f4 0x1407ed370
+// @f4 0x1407ed370  shared/events/BGSStoryEventManager.cpp:236
 namespace ns_BGSStoryEventManager_BuildDisplayStringsForEvent {
 class TESObjectREFR;
 template <int I, int J>
@@ -280,7 +280,7 @@ void BGSStoryEventManager::BuildDisplayStringsForEvent(
 }
 }   // namespace ns_BGSStoryEventManager_BuildDisplayStringsForEvent
 
-// @f4 0x1407edb30
+// @f4 0x1407edb30  bscore/BSTArray.inl:641
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -332,7 +332,7 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, const
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add_unsigned_int_void
 
-// @f4 0x1407edef0
+// @f4 0x1407edef0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Add {
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* apString, unsigned __int64 auiMaxLen);
 

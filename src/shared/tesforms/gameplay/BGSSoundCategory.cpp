@@ -18,7 +18,7 @@
 #include "types/TESFullName.h"
 #include "enums/BSISoundCategoryUtils.h"
 
-// @f4 0x1404bd050
+// @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
 // Four vtable/data addresses via the DAT form (claim 155/178 rule).
 extern char BGSSoundCategory_vftable_TESForm;      // ??_7BGSSoundCategory@@6B@
@@ -49,7 +49,7 @@ void BGSSoundCategory_dtor(BGSSoundCategory* self)
 }
 }   // namespace ns_BGSSoundCategory_dtor
 
-// @f4 0x1404bd0b0
+// @f4 0x1404bd0b0  shared/tesforms/gameplay/BGSSoundCategory.cpp:105
 namespace ns_BGSSoundCategory_Load {
 enum ChunkID
 {
@@ -328,7 +328,7 @@ bool BGSSoundCategory::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSSoundCategory_Load
 
-// @f4 0x1404bd420
+// @f4 0x1404bd420  shared/tesforms/gameplay/BGSSoundCategory.cpp:191
 namespace ns_BGSSoundCategory_InitItemImpl {
 class TESFile;
 
@@ -390,7 +390,7 @@ void BGSSoundCategory::InitItemImpl() {
 }
 }   // namespace ns_BGSSoundCategory_InitItemImpl
 
-// @f4 0x1404bd4f0
+// @f4 0x1404bd4f0  shared/tesforms/gameplay/BGSSoundCategory.cpp:179
 namespace ns_BGSSoundCategory_InitializeData {
 // Sets a sound category form's data to its defaults: no parent or slider category, full compression multiplier 1,
 // minimum frequency multiplier 0.1, no app flags, static multiplier and default menu value 0xFFFF.
@@ -432,7 +432,7 @@ void BGSSoundCategory::InitializeData()
 }
 }   // namespace ns_BGSSoundCategory_InitializeData
 
-// @f4 0x1404bd520
+// @f4 0x1404bd520  shared/tesforms/gameplay/BGSSoundCategory.cpp:220
 namespace ns_BGSSoundCategory_Matches {
 
 
@@ -458,7 +458,7 @@ bool BGSSoundCategory::Matches(const BSISoundCategory* apToCheck, bool abExclusi
 }
 }   // namespace ns_BGSSoundCategory_Matches
 
-// @f4 0x1404bd570
+// @f4 0x1404bd570  shared/tesforms/gameplay/BGSSoundCategory.cpp:228
 // addr: 0x1404bd570
 // src: reasoned from field usage (volume product over a parent chain)
 
@@ -506,7 +506,7 @@ float SoundCategory::BGSSoundCategory_GetCategoryVolume() const
     return base * fFinalMultiplier * volume;
 }
 
-// @f4 0x1404bd5f0
+// @f4 0x1404bd5f0  shared/tesforms/gameplay/BGSSoundCategory.cpp:244
 namespace ns_BGSSoundCategory_SetCategoryVolume {
 uint64_t BSTEventSource_Notify_BGSSoundCategoryUtils(uint64_t, uint64_t);
 
@@ -531,7 +531,7 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
 }
 }   // namespace ns_BGSSoundCategory_SetCategoryVolume
 
-// @f4 0x1404bd630
+// @f4 0x1404bd630  shared/tesforms/gameplay/BGSSoundCategory.cpp:257
 struct BGSSoundCategory_GetCategoryFrequency_Node
 {
     uint8_t             unk00[0x38];
@@ -559,7 +559,7 @@ float BGSSoundCategory_GetCategoryFrequency_Object::BGSSoundCategory_GetCategory
     return result;
 }
 
-// @f4 0x1404bd660
+// @f4 0x1404bd660  shared/tesforms/gameplay/BGSSoundCategory.cpp:270
 // src: RTTI - BGSSoundCategory. This is the sixth virtual slot, so the five before it are
 // declared to keep the field offsets.
 class BGSSoundCategory
@@ -585,7 +585,7 @@ void BGSSoundCategory::SetCategoryFrequency(float value)
     unk28 = value;
 }
 
-// @f4 0x1404bd670
+// @f4 0x1404bd670  shared/tesforms/gameplay/BGSSoundCategory.cpp:306
 namespace ns_BGSSoundCategory_GetCategoryAttenuation {
 
 
@@ -685,7 +685,7 @@ unsigned short BGSSoundCategory::GetCategoryAttenuation(FadeType aeType) const
 }
 }   // namespace ns_BGSSoundCategory_GetCategoryAttenuation
 
-// @f4 0x1404bd750
+// @f4 0x1404bd750  shared/tesforms/gameplay/BGSSoundCategory.cpp:353
 // Reasoned: six 16-bit slots at 0x34; sets one when the index is in range.
 struct BGSSoundCategory_SetCategoryAttenuation_Object
 {
@@ -701,7 +701,7 @@ void BGSSoundCategory_SetCategoryAttenuation_Object::BGSSoundCategory_SetCategor
         slots[(uint32_t)index] = value;
 }
 
-// @f4 0x1404bd770
+// @f4 0x1404bd770  shared/tesforms/gameplay/BGSSoundCategory.cpp:362
 struct ChainNode {
     char pad38[0x38];
     ChainNode* next;
@@ -733,7 +733,7 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
     return result;
 }
 
-// @f4 0x1404bd7b0
+// @f4 0x1404bd7b0  shared/tesforms/gameplay/BGSSoundCategory.cpp:376
 namespace ns_BGSSoundCategory_CategoryMute {
 class BSISoundCategory {
 public:
@@ -767,7 +767,7 @@ bool BGSSoundCategory::CategoryMute() const
 }
 }   // namespace ns_BGSSoundCategory_CategoryMute
 
-// @f4 0x1404bd7f0
+// @f4 0x1404bd7f0  shared/tesforms/gameplay/BGSSoundCategory.cpp:391
 namespace ns_BGSSoundCategory_SetCategoryPaused {
 
 
@@ -802,11 +802,11 @@ void BGSSoundCategory::SetCategoryPaused(bool abPaused, bool abExclusive)
 }
 }   // namespace ns_BGSSoundCategory_SetCategoryPaused
 
-// @f4 0x1404bd830
+// @f4 0x1404bd830  shared/tesforms/gameplay/BGSSoundCategory.cpp:401
 struct C { unsigned char pad[0x40]; unsigned short flags; };
 void SetCategoryMute(C* self, bool set, bool high) { unsigned short bit = high ? 2 : 1; C* q=self; q->flags = (unsigned short)(set ? (q->flags | bit) : (q->flags & ~bit)); }
 
-// @f4 0x1404bd860
+// @f4 0x1404bd860  shared/tesforms/gameplay/BGSSoundCategory.cpp:275
 // src: RTTI for BGSSoundCategory, reasoned maximum along the category chain.
 float GetMaximumSoundCategoryValue(const void *category) {
   const uint8_t *object = static_cast<const uint8_t *>(category);
@@ -821,7 +821,7 @@ float GetMaximumSoundCategoryValue(const void *category) {
   return value;
 }
 
-// @f4 0x1404bd890
+// @f4 0x1404bd890  shared/tesforms/gameplay/BGSSoundCategory.cpp:295
 namespace ns_BGSSoundCategory_GetBlockSpeedChange {
 struct BGSSoundCategory
 {
@@ -839,7 +839,7 @@ uint32_t BGSSoundCategory::BGSSoundCategory_GetBlockSpeedChange() const
 }
 }   // namespace ns_BGSSoundCategory_GetBlockSpeedChange
 
-// @f4 0x1404bd8a0
+// @f4 0x1404bd8a0  shared/tesforms/gameplay/BGSSoundCategory.cpp:299
 namespace ns_BGSSoundCategory_GetSkipOPMOverrides {
 struct BGSSoundCategory
 {
@@ -857,7 +857,7 @@ uint32_t BGSSoundCategory::BGSSoundCategory_GetSkipOPMOverrides() const
 }
 }   // namespace ns_BGSSoundCategory_GetSkipOPMOverrides
 
-// @f4 0x1404bd8b0
+// @f4 0x1404bd8b0  shared/tesforms/gameplay/BGSSoundCategory.cpp:409
 // The record that holds this part at 0x30 (virtual 0x1d0).
 class BGSSoundCategory_GetDebugID_Outer
 {
@@ -932,7 +932,7 @@ void BGSSoundCategory_GetDebugID_Inner::BGSSoundCategory_GetDebugID()
     reinterpret_cast<BGSSoundCategory_GetDebugID_Outer*>(reinterpret_cast<char*>(this) - 0x30)->Run();
 }
 
-// @f4 0x1404bd8d0
+// @f4 0x1404bd8d0  shared/tesforms/gameplay/BGSSoundCategory.cpp:211
 // src: reasoned name - the state block whose volume field this sets.
 class AudioState
 {
@@ -954,7 +954,7 @@ void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float value)
     state->unk48 = value;
 }
 
-// @f4 0x1404bd910
+// @f4 0x1404bd910  shared/tesforms/gameplay/BGSSoundCategory.cpp:65
 namespace ns_BGSSoundCategoryUtils_AddRemoveVolumeChangedSink {
 struct RegistrationLists;
 struct RegistrationEntry;
@@ -974,7 +974,7 @@ void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(RegistrationEntry* apSink,
 }
 }   // namespace ns_BGSSoundCategoryUtils_AddRemoveVolumeChangedSink
 
-// @f4 0x1404bd930
+// @f4 0x1404bd930  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -991,7 +991,7 @@ void BSTArray_ConstructItems_BGSSoundCategoryUtils(BSTArrayHeapAllocator* block,
     }
 }
 
-// @f4 0x1404bd960
+// @f4 0x1404bd960  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1018,7 +1018,7 @@ uint32_t Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFun
 }
 }   // namespace ns_Find_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor
 
-// @f4 0x1404bd9b0
+// @f4 0x1404bd9b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1040,7 +1040,7 @@ uint32_t Find_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent(
 }
 }   // namespace ns_Find_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent
 
-// @f4 0x1404bda20
+// @f4 0x1404bda20  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1067,7 +1067,7 @@ bool IsInArray_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFu
 }
 }   // namespace ns_IsInArray_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ArrayEqualFunctor
 
-// @f4 0x1404bda80
+// @f4 0x1404bda80  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1089,7 +1089,7 @@ bool IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent
 }
 }   // namespace ns_IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent
 
-// @f4 0x1404bdae0
+// @f4 0x1404bdae0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSSoundCategoryUtils {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1103,7 +1103,7 @@ Obj* BSTArray_ctor_BGSSoundCategoryUtils(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BGSSoundCategoryUtils
 
-// @f4 0x1404bdb20
+// @f4 0x1404bdb20  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1146,7 +1146,7 @@ LockedLists1404BDB20::LockedLists1404BDB20() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ctor
 
-// @f4 0x1404bdb90
+// @f4 0x1404bdb90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_ctor {
 class BGSSoundCategory;
 
@@ -1171,7 +1171,7 @@ ConcreteFormFactory<BGSSoundCategory, 134>::ConcreteFormFactory(const char* name
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_ctor
 
-// @f4 0x1404bdc20
+// @f4 0x1404bdc20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSSoundCategoryUtils {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1251,7 +1251,7 @@ void BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource::BSTEventSource_
 }
 }   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor
 
-// @f4 0x1404bdd20
+// @f4 0x1404bdd20  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_dtor {
 class BGSSoundCategory;
 
@@ -1416,7 +1416,7 @@ void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 }
 }   // namespace ns_BSISoundCategory_scalar_deleting_dtor
 
-// @f4 0x1404bdfc0
+// @f4 0x1404bdfc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BGSSoundCategoryUtils {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1439,7 +1439,7 @@ uint32_t BSTArray_Add_BGSSoundCategoryUtils(PointerArray* array, void* const& aV
 }
 }   // namespace ns_BSTArray_Add_BGSSoundCategoryUtils
 
-// @f4 0x1404be020
+// @f4 0x1404be020  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSSoundCategoryUtils {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1457,7 +1457,7 @@ uint32_t BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArra
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSSoundCategoryUtils
 
-// @f4 0x1404be080
+// @f4 0x1404be080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSSoundCategoryUtils {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1478,7 +1478,7 @@ void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::C
 }
 }   // namespace ns_BSTArray_Clear_BGSSoundCategoryUtils
 
-// @f4 0x1404be0b0
+// @f4 0x1404be0b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_Create {
 class MemoryManager;
 class BGSSoundCategory;
@@ -1517,7 +1517,7 @@ BGSSoundCategory* ConcreteFormFactory<BGSSoundCategory, static_cast<ENUM_FORM_ID
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_Create
 
-// @f4 0x1404be110
+// @f4 0x1404be110  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1529,7 +1529,7 @@ ENUM_FORM_ID GetBGSSoundCategoryFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormID
 
-// @f4 0x1404be120
+// @f4 0x1404be120  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1541,7 +1541,7 @@ void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName
 
-// @f4 0x1404be130
+// @f4 0x1404be130  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1551,7 +1551,7 @@ OBJECT_CATEGORY_TYPE GetBGSSoundCategoryFactoryObjectCategory(const IFormFactory
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x1404be140
+// @f4 0x1404be140  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1563,7 +1563,7 @@ void* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName(UnkObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName
 
-// @f4 0x1404be150
+// @f4 0x1404be150  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1575,13 +1575,13 @@ OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectType
 
-// @f4 0x1404be160
+// @f4 0x1404be160  bsaudio/BSISoundCategory.h:34
 bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int value)
 {
     return value <= 0x2u;
 }
 
-// @f4 0x1404be170
+// @f4 0x1404be170  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1597,7 +1597,7 @@ void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::M
 }
 }   // namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils
 
-// @f4 0x1404be1a0
+// @f4 0x1404be1a0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Notify_BGSSoundCategoryUtils {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1739,7 +1739,7 @@ void Unknown::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_Notify_BGSSoundCategoryUtils
 
-// @f4 0x1404be550
+// @f4 0x1404be550  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_BGSSoundCategoryUtils {
 struct PointerArray
 {
@@ -1809,7 +1809,7 @@ void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(RegistrationLists* lists,
 }
 }   // namespace ns_BSTEventSource_RegisterSink_BGSSoundCategoryUtils
 
-// @f4 0x1404be700
+// @f4 0x1404be700  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSSoundCategoryUtils {
 struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 
@@ -1828,7 +1828,7 @@ void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::B
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSSoundCategoryUtils
 
-// @f4 0x1404be780
+// @f4 0x1404be780  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_BGSSoundCategoryUtils {
 struct ListedObject;
 
@@ -1915,7 +1915,7 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_BGSSoundCategoryUtils
 
-// @f4 0x1429d0780
+// @f4 0x1429d0780  shared/tesforms/gameplay/BGSSoundCategory.cpp:59
 namespace ns_init_BGSSoundCategoryUtils_MenuVolChangedSrc {
 // src: PC_PDB_2019 0x1429d0780
 // BGSSoundCategoryUtils::`dynamic initializer for 'MenuVolChangedSrc''
@@ -1954,7 +1954,7 @@ void dynamic_initializer_for_MenuVolChangedSrc() {
 }
 }   // namespace ns_init_BGSSoundCategoryUtils_MenuVolChangedSrc
 
-// @f4 0x1429d0800
+// @f4 0x1429d0800  shared/tesforms/gameplay/BGSSoundCategory.cpp:29
 extern void* sSoundCategoryFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

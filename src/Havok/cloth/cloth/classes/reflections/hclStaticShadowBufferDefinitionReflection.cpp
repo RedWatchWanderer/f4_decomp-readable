@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e02b30
+// @f4 0x141e02b30  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:74
 namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition {
 extern "C" void* hclBufferDefinition_vftable;
 extern "C" void* hclStaticShadowBufferDefinition_vftable;
@@ -26,7 +26,7 @@ extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShado
 }
 }   // namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition
 
-// @f4 0x141e02b70
+// @f4 0x141e02b70  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:80
 namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDef
 }
 }   // namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition
 
-// @f4 0x141e02b80
+// @f4 0x141e02b80  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:84
 namespace ns_getVtablehclStaticShadowBufferDefinition {
 // Constructs the buffer member in place and returns its address.  src: reasoned name
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* member, int value);
@@ -76,7 +76,7 @@ void* getVtablehclStaticShadowBufferDefinition()
 }
 }   // namespace ns_getVtablehclStaticShadowBufferDefinition
 
-// @f4 0x141e02bb0
+// @f4 0x141e02bb0  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.h:68
 namespace ns_hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -107,7 +107,7 @@ namespace ns_hclStaticShadowBufferDefinition_dtor {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Part{void* data;void hkStringPtr_dtor();};struct hclStaticShadowBufferDefinition{void* vtable;void* field8;Part part;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Array a,b,c,d,e;void hclStaticShadowBufferDefinition_dtor();};void hclStaticShadowBufferDefinition::hclStaticShadowBufferDefinition_dtor(){e.Clear(2);d.Clear(16);c.Clear(16);b.Clear(16);a.Clear(16);part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclStaticShadowBufferDefinition_dtor
 
-// @f4 0x141e02d50
+// @f4 0x141e02d50  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.h:22
 namespace ns_hclStaticShadowBufferDefinition_operator_delete {
 
 // src: PDB 1.10.155 hkMemoryAllocator
@@ -164,7 +164,7 @@ void* DeletehclStaticShadowBufferDefinition(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclStaticShadowBufferDefinition_scalar_deleting_dtor
 
-// @f4 0x142b0f070
+// @f4 0x142b0f070  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:64
 extern unsigned char hclStaticShadowBufferDefinitionClass_Members[];
 extern unsigned char hclBufferDefinitionClass[];
 extern unsigned char hclStaticShadowBufferDefinitionClass[];
@@ -176,7 +176,7 @@ void init_hclStaticShadowBufferDefinitionClass()
     hkClass_ctor(hclStaticShadowBufferDefinitionClass, "hclStaticShadowBufferDefinition", hclBufferDefinitionClass, 152, 0, 0, 0, 0, hclStaticShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f0e0
+// @f4 0x142b0f0e0  Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection.cpp:106
 extern const void* hclStaticShadowBufferDefinitionTypeInfo;
 extern const void* hclStaticShadowBufferDefinitionTypeInfo_m_scopedName;
 extern void (*hclStaticShadowBufferDefinitionTypeInfo_m_finishLoadedObjectFunction)();

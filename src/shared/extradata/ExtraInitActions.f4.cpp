@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "shared/TableEntry.h"
 
-// @f4 0x140044970
+// @f4 0x140044970  shared/extradata/ExtraInitActions.cpp:45
 namespace ns_InitActionI_Append {
 class InitActionI
 {
@@ -64,7 +64,7 @@ void InitActionI::Append(std::unique_ptr<InitActionI>& arHead, std::unique_ptr<I
 }
 }   // namespace ns_InitActionI_Append
 
-// @f4 0x140044d90
+// @f4 0x140044d90  shared/extradata/ExtraInitActions.cpp:240
 namespace ns_ExtraInitActions_GetOrCreate {
 extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
 extern uint32_t MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
@@ -198,7 +198,7 @@ ExtraInitActions* ExtraInitActions::GetOrCreate(TESObjectREFR& arReference) {
 }
 }   // namespace ns_ExtraInitActions_GetOrCreate
 
-// @f4 0x140045550
+// @f4 0x140045550  shared/extradata/ExtraInitActions.h:77
 namespace ns_InitActionI_ForEach_lambda_0d0705f6 {
 class InitActionI
 {
@@ -246,7 +246,7 @@ void InitActionI::ForEach<lambda_0d0705f6f07f702c9b3c9fc8c11bbfa0>(
 }
 }   // namespace ns_InitActionI_ForEach_lambda_0d0705f6
 
-// @f4 0x140045630
+// @f4 0x140045630  shared/extradata/ExtraInitActions.h:77
 namespace ns_InitActionI_ForEach_lambda_660a9935 {
 // src: PC_PDB_2019 (InitActionI, Shared/ExtraData/ExtraInitActions.cpp): one queued init action; the actions form a
 // singly linked chain owned through upNext.
@@ -291,7 +291,7 @@ private:
 template void InitActionI::ForEach<UnlinkInitActionFunc>(const UnlinkInitActionFunc& arFunc);
 }   // namespace ns_InitActionI_ForEach_lambda_660a9935
 
-// @f4 0x140045ee0
+// @f4 0x140045ee0  shared/tesforms/world/TESObjectREFR.h:676
 namespace ns_TESObjectREFR_GetExtraData {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -331,7 +331,7 @@ TableEntry* TESObjectREFR::TESObjectREFR_GetExtraData(bool aType) {
 }
 }   // namespace ns_TESObjectREFR_GetExtraData
 
-// @f4 0x1400461b0
+// @f4 0x1400461b0  shared/extradata/ExtraInitActions.h:105
 class Controller {
 public:
     virtual ~Controller();

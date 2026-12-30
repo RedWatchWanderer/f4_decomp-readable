@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141df5630
+// @f4 0x141df5630  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:135
 // finishLoadedObjecthclBlendSomeVerticesOperator: finishes a loaded hclBlendSomeVerticesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

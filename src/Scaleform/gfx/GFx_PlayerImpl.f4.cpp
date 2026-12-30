@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "stddef.h"
 
-// @f4 0x1420f7330
+// @f4 0x1420f7330  Scaleform/gfx/GFx_PlayerImpl.h:293
 namespace ns_Scaleform_GFx_FocusGroupDescr_ctor {
 namespace Scaleform
 {
@@ -124,7 +124,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FocusGroupDescr_ctor
 
-// @f4 0x1420f8090
+// @f4 0x1420f8090  Scaleform/gfx/GFx_LoaderImpl.h:266
 namespace ns_Scaleform_GFx_StateBagImpl_ctor {
 extern const void* const Scaleform_GFx_StateBagImpl_vftable_RefCountBase[];   // Scaleform::GFx::StateBagImpl vtable
 extern const void* const Scaleform_GFx_StateBagImpl_vftable_StateBag[];   // Scaleform::GFx::StateBagImpl vtable for StateBag
@@ -240,7 +240,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_StateBagImpl_ctor
 
-// @f4 0x1420f94e0
+// @f4 0x1420f94e0  Scaleform/gfx/GFx_PlayerImpl.cpp:544
 namespace ns_Scaleform_GFx_MovieImpl_dtor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2043,7 +2043,7 @@ void MovieImpl::ClearDrawingContextList()
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_dtor
 
-// @f4 0x1420fbca0
+// @f4 0x1420fbca0  Scaleform/gfx/GFx_PlayerImpl.cpp:5482
 namespace ns_Scaleform_GFx_MovieImpl_AddMovieDefToKillList {
 namespace Scaleform {
 struct ArrayDefaultPolicy { size_t Capacity; };
@@ -2134,7 +2134,7 @@ void MovieImpl::AddMovieDefToKillList(MovieDefImpl* md)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddMovieDefToKillList
 
-// @f4 0x1420fd480
+// @f4 0x1420fd480  Scaleform/gfx/GFx_PlayerImpl.cpp:2451
 namespace ns_Scaleform_GFx_MovieImpl_AdvanceFrame {
 // src: PC_PDB_2019 0x1420fd480 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, virtual slots, template
@@ -2794,7 +2794,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AdvanceFrame
 
-// @f4 0x142100960
+// @f4 0x142100960  Scaleform/gfx/GFx_PlayerImpl.cpp:5051
 namespace ns_Scaleform_GFx_MovieImpl_GetImageResourceByLinkageId {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3703,7 +3703,7 @@ bool MovieImpl::FindExportedResource(MovieDefImpl* localDef, ResourceBindData *p
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetImageResourceByLinkageId
 
-// @f4 0x142101290
+// @f4 0x142101290  Scaleform/gfx/GFx_PlayerImpl.cpp:5599
 namespace ns_Scaleform_GFx_MovieImpl_GetMaxTouchPoints {
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -3756,7 +3756,7 @@ unsigned int Scaleform::GFx::MovieImpl::GetMaxTouchPoints() const
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetMaxTouchPoints
 
-// @f4 0x1421017d0
+// @f4 0x1421017d0  Scaleform/gfx/GFx_LoaderImpl.h:326
 namespace ns_Scaleform_GFx_StateBagImpl_GetStatesAddRef {
 namespace Scaleform {
 
@@ -3893,7 +3893,7 @@ void StateBagImpl::GetStatesAddRef(State** pstateList, const State::StateType* p
 } }
 }   // namespace ns_Scaleform_GFx_StateBagImpl_GetStatesAddRef
 
-// @f4 0x142102110
+// @f4 0x142102110  Scaleform/gfx/GFx_PlayerImpl.cpp:2798
 namespace ns_Scaleform_GFx_MovieImpl_HandleEvent {
 // src: PC_PDB_2019 0x142102110 (function name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -4745,7 +4745,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_HandleEvent
 
-// @f4 0x142102e30
+// @f4 0x142102e30  Scaleform/gfx/GFx_PlayerImpl.cpp:3915
 namespace ns_Scaleform_GFx_MovieImpl_InitFocusKeyInfo {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::InitFocusKeyInfo
 // src: PC_PDB_2019 0x142102e30
@@ -4974,7 +4974,7 @@ void MovieImpl::InitFocusKeyInfo(ProcessFocusKeyInfo* pfocusInfo, const InputEve
 } }
 }   // namespace ns_Scaleform_GFx_MovieImpl_InitFocusKeyInfo
 
-// @f4 0x142103360
+// @f4 0x142103360  Scaleform/gfx/GFx_PlayerImpl.cpp:5649
 namespace ns_Scaleform_GFx_MovieImpl_IsAccelerometerSupported {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5271,7 +5271,7 @@ bool MovieImpl::IsAccelerometerSupported() const
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsAccelerometerSupported
 
-// @f4 0x142103700
+// @f4 0x142103700  Scaleform/gfx/GFx_PlayerImpl.cpp:5688
 namespace ns_Scaleform_GFx_MovieImpl_IsGeolocationMuted {
 class GeolocationInterface
 {
@@ -5315,7 +5315,7 @@ bool MovieImpl::Scaleform_GFx_MovieImpl_IsGeolocationMuted()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsGeolocationMuted
 
-// @f4 0x142104720
+// @f4 0x142104720  Scaleform/gfx/GFx_PlayerImpl.cpp:3806
 namespace ns_Scaleform_GFx_MovieImpl_OnMovieFocus {
 namespace Scaleform
 {
@@ -5502,7 +5502,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_OnMovieFocus
 
-// @f4 0x142105f20
+// @f4 0x142105f20  Scaleform/gfx/GFx_PlayerImpl.cpp:2040
 namespace ns_Scaleform_GFx_MovieImpl_ProcessKeyboard {
 // src: PC_PDB_2019 0x142105f20 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, base classes, virtual slots, enum values, helpers)
@@ -6054,7 +6054,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ProcessKeyboard
 
-// @f4 0x1421060e0
+// @f4 0x1421060e0  Scaleform/gfx/GFx_PlayerImpl.cpp:863
 namespace ns_Scaleform_GFx_MovieImpl_ProcessLoadQueue {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::ProcessLoadQueue
 // src: PC_PDB_2019 0x1421060e0
@@ -6268,7 +6268,7 @@ void MovieImpl::ProcessLoadQueue()
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_ProcessLoadQueue
 
-// @f4 0x142106250
+// @f4 0x142106250  Scaleform/gfx/GFx_PlayerImpl.cpp:2102
 namespace ns_Scaleform_GFx_MovieImpl_ProcessMouse {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::ProcessMouse
 // src: PC_PDB_2019 0x142106250
@@ -6719,7 +6719,7 @@ void MovieImpl::ProcessMouse(const InputEventsQueueEntry* qe, unsigned long* mic
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_ProcessMouse
 
-// @f4 0x142106bd0
+// @f4 0x142106bd0  Scaleform/gfx/GFx_PlayerImpl.cpp:4546
 namespace ns_Scaleform_GFx_MovieImpl_QueueSetFocusTo {
 // src: PC_PDB_2019 0x142106bd0 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots, enum values, helpers)
@@ -7250,7 +7250,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_QueueSetFocusTo
 
-// @f4 0x142106e10
+// @f4 0x142106e10  Scaleform/gfx/GFx_PlayerImpl.cpp:5101
 namespace ns_Scaleform_GFx_MovieImpl_ReadTextData {
 // src: PC_PDB_2019 0x142106e10 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, virtual slots, enum values, helper names)
@@ -7429,7 +7429,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ReadTextData
 
-// @f4 0x142106fe0
+// @f4 0x142106fe0  Scaleform/gfx/GFx_PlayerImpl.cpp:5619
 namespace ns_Scaleform_GFx_MovieImpl_RegisterAccelerometer {
 // RefCountImpl::Release.  src: traced callee 0x14210ec90
 extern "C" void Scaleform_RefCountImpl_Release(void* apObject);
@@ -7506,7 +7506,7 @@ bool Scaleform::MovieImpl::RegisterAccelerometer(int accelerometerId)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_RegisterAccelerometer
 
-// @f4 0x142107040
+// @f4 0x142107040  Scaleform/gfx/GFx_PlayerImpl.cpp:5786
 namespace ns_Scaleform_GFx_MovieImpl_RegisterFont {
 // src: PC_PDB_2019 0x142107040 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -7732,7 +7732,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_RegisterFont
 
-// @f4 0x142107150
+// @f4 0x142107150  Scaleform/gfx/GFx_PlayerImpl.cpp:5668
 namespace ns_Scaleform_GFx_MovieImpl_RegisterGeolocation {
 // RefCountImpl::Release.  src: traced callee 0x14210ec90
 extern "C" void Scaleform_RefCountImpl_Release(void* apObject);
@@ -7806,7 +7806,7 @@ bool Scaleform::MovieImpl::RegisterGeolocation(int geolocationId)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_RegisterGeolocation
 
-// @f4 0x1421077e0
+// @f4 0x1421077e0  Scaleform/gfx/GFx_PlayerImpl.cpp:5747
 namespace ns_Scaleform_GFx_MovieImpl_RemoveIndirectTransformPair {
 // src: PC_PDB_2019 0x1421077e0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -7975,7 +7975,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_RemoveIndirectTransformPair
 
-// @f4 0x142108af0
+// @f4 0x142108af0  Scaleform/gfx/GFx_PlayerImpl.cpp:3489
 namespace ns_Scaleform_GFx_MovieImpl_Restart {
 // src: PC_PDB_2019 0x142108af0 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -8816,7 +8816,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_Restart
 
-// @f4 0x142108fa0
+// @f4 0x142108fa0  Scaleform/gfx/GFx_PlayerImpl.cpp:5659
 namespace ns_Scaleform_GFx_MovieImpl_SetAccelerometerInterval {
 // Releases an interface obtained from the input service.
 void Scaleform_RefCountImpl_Release(void* pInterface);
@@ -8877,7 +8877,7 @@ void Scaleform::GFx::MovieImpl::SetAccelerometerInterval(int accelerometerId, in
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetAccelerometerInterval
 
-// @f4 0x142109300
+// @f4 0x142109300  Scaleform/gfx/GFx_PlayerImpl.cpp:4499
 namespace ns_Scaleform_GFx_MovieImpl_SetFocusTo {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::SetFocusTo
 // src: PC_PDB_2019 0x142109300
@@ -9048,7 +9048,7 @@ bool MovieImpl::SetFocusTo(InteractiveObject* ch, unsigned controllerIdx, FocusM
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetFocusTo
 
-// @f4 0x142109590
+// @f4 0x142109590  Scaleform/gfx/GFx_PlayerImpl.cpp:4650
 namespace ns_Scaleform_GFx_MovieImpl_SetKeyboardFocusTo {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -10495,7 +10495,7 @@ void MovieImpl::SetKeyboardFocusTo(InteractiveObject* ch, unsigned controllerIdx
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetKeyboardFocusTo
 
-// @f4 0x14210b7a0
+// @f4 0x14210b7a0  Scaleform/gfx/GFx_PlayerImpl.cpp:5629
 namespace ns_Scaleform_GFx_MovieImpl_UnregisterAccelerometer {
 // RefCountImpl::Release.  src: traced callee 0x14210ec90
 extern "C" void Scaleform_RefCountImpl_Release(void* apObject);
@@ -10569,7 +10569,7 @@ bool Scaleform::MovieImpl::UnregisterAccelerometer(int accelerometerId)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UnregisterAccelerometer
 
-// @f4 0x14210cc50
+// @f4 0x14210cc50  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StateBagImpl {
 // src: PC_PDB_2019 0x14210cc50
 // Scaleform::HashSetBase<StatePtr,...>::setRawCapacity (Scaleform/GFx/GFx_PlayerImpl.cpp, Scaleform Hash.h): resizes
@@ -10783,7 +10783,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_StateBagImpl
 
-// @f4 0x14210cda0
+// @f4 0x14210cda0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Font {
 // src: PC_PDB_2019 0x14210cda0
 // Scaleform::HashSetBase<Ptr<Render::Font>,...>::setRawCapacity (Scaleform/GFx/GFx_PlayerImpl.cpp, Scaleform Hash.h): resizes

@@ -20,7 +20,7 @@
 #include "NiObject.h"
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141db9c60
+// @f4 0x141db9c60  bshavok/bhkStream.cpp:238
 namespace ns_bhkStream_LoadBinary_uint {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -71,7 +71,7 @@ int bhkStream::LoadBinary(NiStream& arStream, hkArray<unsigned int, hkContainerH
 }
 }   // namespace ns_bhkStream_LoadBinary_uint
 
-// @f4 0x141db9fb0
+// @f4 0x141db9fb0  bshavok/bhkStream.cpp:175
 namespace ns_bhkStream_LoadBinary_hknpShape {
 class NiStream {
 public:
@@ -123,7 +123,7 @@ unsigned int bhkStream::LoadBinary(NiStream& arStream, hknpShape*& apShape)
 }
 }   // namespace ns_bhkStream_LoadBinary_hknpShape
 
-// @f4 0x141dba420
+// @f4 0x141dba420  bshavok/bhkStream.cpp:346
 namespace ns_bhkStream_SaveBinary_hkClass {
 class hkStructureLayout {
 public:
@@ -219,7 +219,7 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const void* apData, const
 }
 }   // namespace ns_bhkStream_SaveBinary_hkClass
 
-// @f4 0x141dba610
+// @f4 0x141dba610  bshavok/bhkStream.cpp:395
 namespace ns_bhkStream_LoadBinary_hkClass {
 // src: PC_PDB_2019 0x141dba610
 
@@ -568,7 +568,7 @@ namespace bhkStream
 }
 }   // namespace ns_bhkStream_LoadBinary_hkClass
 
-// @f4 0x141dba830
+// @f4 0x141dba830  bshavok/bhkStream.cpp:429
 namespace ns_bhkStream_SaveBinary_hkRootLevelContainer {
 class hkStructureLayout {
 public:

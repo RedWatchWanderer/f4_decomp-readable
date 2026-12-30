@@ -14,7 +14,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14026c370
+// @f4 0x14026c370  shared/nvflex/simulation.cpp:514
 namespace ns_NVFlex_Simulation_step {
 extern const float real_3c23d70a;
 extern "C" void flexSetFence();
@@ -166,7 +166,7 @@ void Simulation::step(float dt, bool smoothReset) {
 } // namespace NVFlex
 }   // namespace ns_NVFlex_Simulation_step
 
-// @f4 0x14026ca90
+// @f4 0x14026ca90  shared/nvflex/simulation.cpp:371
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -647,7 +647,7 @@ void Simulation::updateInstances(float dt)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14026fea0
+// @f4 0x14026fea0  gamebryo/corelibs/nimain/NiMatrix3.h:127
 // Single-precision absolute value.  Going through fabsf would take the double
 // path on this compiler, while the engine clears the sign bit in place.
 // src: reasoned name
@@ -674,7 +674,7 @@ bool WithinTolerance(const float* first, const float* second, float tolerance)
         && Abs(first[11] - second[11]) < tolerance;
 }
 
-// @f4 0x14026ffa0
+// @f4 0x14026ffa0  gamebryo/corelibs/nimain/NiPoint4.h:62
 namespace ns_NiPoint4_CloseEnough {
 // The four-component point.  src: PC_PDB_2019
 class NiPoint4

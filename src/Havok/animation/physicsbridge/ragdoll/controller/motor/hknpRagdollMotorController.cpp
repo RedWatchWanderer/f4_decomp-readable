@@ -24,7 +24,7 @@
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141a745f0
+// @f4 0x141a745f0  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.cpp:24
 namespace ns_hknpRagdollMotorController_ctor {
 struct hknpRagdollMotorController
 {
@@ -44,7 +44,7 @@ hknpRagdollMotorController* hknpRagdollMotorController_ctor(hknpRagdollMotorCont
 }
 }   // namespace ns_hknpRagdollMotorController_ctor
 
-// @f4 0x141a74620
+// @f4 0x141a74620  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.cpp:28
 namespace ns_hknpRagdollMotorController_dtor {
 struct hknpRagdollMotorController
 {
@@ -68,7 +68,7 @@ void hknpRagdollMotorController_dtor(hknpRagdollMotorController* apThis)
 }
 }   // namespace ns_hknpRagdollMotorController_dtor
 
-// @f4 0x141a74660
+// @f4 0x141a74660  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.cpp:163
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpRagdollMotorController_driveToPose {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -216,7 +216,7 @@ void hknpRagdollMotorController::driveToPose() {
 }   // namespace ns_hknpRagdollMotorController_driveToPose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a748f0
+// @f4 0x141a748f0  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.cpp:37
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpRagdollMotorController_updateMotors {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1020,7 +1020,7 @@ int hknpRagdollMotorController::updateMotors()
 }   // namespace ns_hknpRagdollMotorController_updateMotors
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a74ab0
+// @f4 0x141a74ab0  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

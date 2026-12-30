@@ -20,7 +20,7 @@
 #include "IMovementInterface.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-// @f4 0x1424ff5d0
+// @f4 0x1424ff5d0  bspathfinding/MovementPathManagerArbiter.cpp:462
 namespace ns_MovementPathManagerArbiter_SetGoal {
 class BSPathingRequest {
 public:
@@ -155,7 +155,7 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
 }
 }   // namespace ns_MovementPathManagerArbiter_SetGoal
 
-// @f4 0x1424ff830
+// @f4 0x1424ff830  bspathfinding/MovementPathManagerArbiter.cpp:556
 namespace ns_MovementPathManagerArbiter_ClearGoal {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -399,7 +399,7 @@ void MovementPathManagerArbiter::ClearGoal()
 }
 }   // namespace ns_MovementPathManagerArbiter_ClearGoal
 
-// @f4 0x1424ff960
+// @f4 0x1424ff960  bspathfinding/MovementPathManagerArbiter.cpp:581
 namespace ns_MovementPathManagerArbiter_ForceRepath {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -581,7 +581,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
 }
 }   // namespace ns_MovementPathManagerArbiter_ForceRepath
 
-// @f4 0x1424ffb50
+// @f4 0x1424ffb50  bspathfinding/MovementPathManagerArbiter.cpp:658
 namespace ns_MovementPathManagerArbiter_SetPath {
 extern char MemoryManager_Instance_cbuffer;        // MemoryManager cbuffer (the singleton's storage)
 extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager uiInitFence (2 = ready)
@@ -757,7 +757,7 @@ void MovementPathManagerArbiter::SetPath(const BSTSmartPointer<BSPathingSolution
 }
 }   // namespace ns_MovementPathManagerArbiter_SetPath
 
-// @f4 0x1424ffd50
+// @f4 0x1424ffd50  bspathfinding/MovementPathManagerArbiter.cpp:791
 struct LockedSlot {
     uint8_t unk00[0x38];
     void* value;
@@ -782,7 +782,7 @@ bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* source)
     return table->value != 0;
 }
 
-// @f4 0x142500330
+// @f4 0x142500330  bspathfinding/MovementPathManagerArbiter.cpp:274
 namespace ns_MovementPathManagerArbiter_Update {
 
 class BSAutoWriteLock {
@@ -876,7 +876,7 @@ void MovementPathManagerArbiter::Update(const MovementPathManagerUpdateData& arU
 }
 }   // namespace ns_MovementPathManagerArbiter_Update
 
-// @f4 0x142500700
+// @f4 0x142500700  bspathfinding/MovementPathManagerArbiter.cpp:426
 namespace ns_MovementPathManagerArbiter_SetCurrentPath {
 class MemoryManager {
 protected:
@@ -1039,7 +1039,7 @@ void MovementPathManagerArbiter::SetCurrentPath(const BSTSmartPointer<BSPathingS
 }
 }   // namespace ns_MovementPathManagerArbiter_SetCurrentPath
 
-// @f4 0x142500bb0
+// @f4 0x142500bb0  bspathfinding/MovementPathManagerArbiter.cpp:1069
 namespace ns_MovementPathManagerArbiter_CompletePath {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -1189,7 +1189,7 @@ void MovementPathManagerArbiter::CompletePath()
 }
 }   // namespace ns_MovementPathManagerArbiter_CompletePath
 
-// @f4 0x142500ce0
+// @f4 0x142500ce0  bspathfinding/MovementPathManagerArbiter.cpp:1021
 namespace ns_MovementPathManagerArbiter_ClearPath {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1395,7 +1395,7 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
 }
 }   // namespace ns_MovementPathManagerArbiter_ClearPath
 
-// @f4 0x142502030
+// @f4 0x142502030  bscore/BSTArray.inl:1313
 struct ElementBody
 {
 	unsigned long long m_unk00;
@@ -1465,7 +1465,7 @@ void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturn
 		new (element) Element();
 }
 
-// @f4 0x142b3a8f0
+// @f4 0x142b3a8f0  bspathfinding/MovementPathManagerArbiter.cpp:129
 namespace ns_init_autoRegisterPathManagerArbiter {
 class BSFixedString {
 public:

@@ -7,7 +7,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/Pointer.h"
 
-// @f4 0x14243e420
+// @f4 0x14243e420  Scaleform/kernel/sf_list.h:133
 struct Object
 {
     Object* Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor();
@@ -24,14 +24,14 @@ Object* Object::Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_c
     return this;
 }
 
-// @f4 0x14243e430
+// @f4 0x14243e430  Scaleform/kernel/sf_radixtree.h:66
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14243e440
+// @f4 0x14243e440  Scaleform/kernel/sf_radixtree.h:66
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -45,7 +45,7 @@ Pointer* Scaleform_RadixTreeMulti_ctor_AllocAddrNode(Pointer* ptr)
     return ptr;
 }
 
-// @f4 0x14243e460
+// @f4 0x14243e460  Scaleform/kernel/SF_AllocAddr.cpp:30
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -54,7 +54,7 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t valu
     return fields;
 }
 
-// @f4 0x14243e480
+// @f4 0x14243e480  Scaleform/kernel/SF_AllocAddr.cpp:35
 namespace ns_Scaleform_AllocAddr_ctor_uint64 {
 namespace Scaleform {
 
@@ -96,7 +96,7 @@ AllocAddr::AllocAddr(MemoryHeap* nodeHeap, uint64_t start, uint64_t size)
 }
 }   // namespace ns_Scaleform_AllocAddr_ctor_uint64
 
-// @f4 0x14243e4e0
+// @f4 0x14243e4e0  Scaleform/kernel/SF_AllocAddr.cpp:42
 void Scaleform_AllocAddr_destroyAll();
 
 void Scaleform_AllocAddr_dtor(void)
@@ -105,7 +105,7 @@ void Scaleform_AllocAddr_dtor(void)
     return;
 }
 
-// @f4 0x14243e4f0
+// @f4 0x14243e4f0  Scaleform/kernel/SF_AllocAddr.cpp:265
 void Scaleform_AllocAddr_Free();
 
 void Scaleform_AllocAddr_AddSegment(void)
@@ -114,7 +114,7 @@ void Scaleform_AllocAddr_AddSegment(void)
     return;
 }
 
-// @f4 0x14243e500
+// @f4 0x14243e500  Scaleform/kernel/SF_AllocAddr.cpp:191
 namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr {
 namespace Scaleform
 {
@@ -236,7 +236,7 @@ UPInt AllocAddr::Alloc(UPInt size, UPInt align)
 }
 }   // namespace ns_Scaleform_AllocAddr_Alloc_SF_AllocAddr
 
-// @f4 0x14243e670
+// @f4 0x14243e670  Scaleform/kernel/SF_AllocAddr.cpp:176
 uint64_t Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr(uint64_t);
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t, uint64_t);
 void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(uint64_t, uint64_t);
@@ -262,7 +262,7 @@ uint64_t Scaleform_AllocAddr_Alloc(int64_t self,uint64_t size)
   return 0xffffffffffffffff;
 }
 
-// @f4 0x14243e740
+// @f4 0x14243e740  Scaleform/kernel/sf_radixtree.h:203
 namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_AddrAccessor {
 // Node of a radix tree keyed by block size.
 struct AllocAddrNode
@@ -320,7 +320,7 @@ const AllocAddrNode* SizeTree::Scaleform_RadixTree_FindGrEq_AddrAccessor(size_t 
 }
 }   // namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_AddrAccessor
 
-// @f4 0x14243e7f0
+// @f4 0x14243e7f0  Scaleform/kernel/sf_radixtree.h:203
 namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_SizeAccessor {
 namespace Scaleform
 {
@@ -466,7 +466,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_SizeAccessor
 
-// @f4 0x14243e8a0
+// @f4 0x14243e8a0  Scaleform/kernel/sf_radixtree.h:266
 namespace ns_Scaleform_RadixTree_FindLeEq_AllocAddrNode {
 namespace Scaleform
 {
@@ -612,7 +612,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindLeEq_AllocAddrNode
 
-// @f4 0x14243e950
+// @f4 0x14243e950  Scaleform/kernel/SF_AllocAddr.cpp:235
 namespace ns_Scaleform_AllocAddr_Free {
 // src: PC_PDB_2019 0x14243e950
 namespace Scaleform {
@@ -662,7 +662,7 @@ unsigned __int64 AllocAddr::Free(unsigned __int64 addr, unsigned __int64 size)
 }
 }   // namespace ns_Scaleform_AllocAddr_Free
 
-// @f4 0x14243ea60
+// @f4 0x14243ea60  Scaleform/kernel/SF_AllocAddr.cpp:292
 namespace ns_Scaleform_AllocAddr_GetFreeSize {
 namespace Scaleform {
 struct FreeNode {
@@ -694,7 +694,7 @@ size_t Scaleform::AllocAddr::GetFreeSize() const {
 }
 }   // namespace ns_Scaleform_AllocAddr_GetFreeSize
 
-// @f4 0x14243ebe0
+// @f4 0x14243ebe0  Scaleform/kernel/sf_radixtree.h:334
 namespace ns_Scaleform_RadixTreeMulti_Insert_AllocAddrNode {
 namespace Scaleform
 {
@@ -770,7 +770,7 @@ template void RadixTreeMulti<AllocAddrNode, AllocAddr::SizeAccessor>::Insert(All
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_RadixTreeMulti_Insert_AllocAddrNode
 
-// @f4 0x14243ec60
+// @f4 0x14243ec60  Scaleform/kernel/sf_list.h:151
 // A node whose back link at +0x08 may point at the node itself.
 struct SelfLinkedNode {
     void* unk00;
@@ -782,7 +782,7 @@ bool Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_IsEmpty(Self
     return node->unk08 == node;
 }
 
-// @f4 0x14243ec70
+// @f4 0x14243ec70  Scaleform/kernel/sf_radixtree.h:386
 namespace ns_Scaleform_RadixTreeMulti_PullBestGrEq_AllocAddrNode {
 struct Result0;
 
@@ -810,7 +810,7 @@ unsigned __int64 Scaleform_RadixTreeMulti_PullBestGrEq_AllocAddrNode(unsigned __
 }
 }   // namespace ns_Scaleform_RadixTreeMulti_PullBestGrEq_AllocAddrNode
 
-// @f4 0x14243ed50
+// @f4 0x14243ed50  Scaleform/kernel/sf_radixtree.h:157
 namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor {
 struct AllocAddrNode
 {
@@ -883,7 +883,7 @@ void Tree::Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(Alloc
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor
 
-// @f4 0x14243ee70
+// @f4 0x14243ee70  Scaleform/kernel/sf_radixtree.h:157
 namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor {
 struct AllocAddrNode
 {
@@ -960,7 +960,7 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(BoundsTree*
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor
 
-// @f4 0x14243ef30
+// @f4 0x14243ef30  Scaleform/kernel/sf_radixtree.h:353
 uint64_t Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
@@ -999,7 +999,7 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
     }
 }
 
-// @f4 0x14243efa0
+// @f4 0x14243efa0  Scaleform/kernel/SF_AllocAddr.cpp:271
 namespace ns_Scaleform_AllocAddr_RemoveSegment {
 struct AllocAddr;
 
@@ -1026,7 +1026,7 @@ void AllocAddr::RemoveSegment(unsigned __int64 addr, unsigned __int64 size)
 }
 }   // namespace ns_Scaleform_AllocAddr_RemoveSegment
 
-// @f4 0x14243f060
+// @f4 0x14243f060  Scaleform/kernel/SF_AllocAddr.cpp:281
 namespace ns_Scaleform_calcTreeSize {
 extern "C" void Scaleform_calcTreeSize(void* self, uint64_t* out);
 
@@ -1057,7 +1057,7 @@ extern "C" void Scaleform_calcTreeSize(void* self, uint64_t* size)
 }
 }   // namespace ns_Scaleform_calcTreeSize
 
-// @f4 0x14243f0b0
+// @f4 0x14243f0b0  Scaleform/kernel/SF_AllocAddr.cpp:59
 namespace ns_Scaleform_AllocAddr_destroyAll {
 namespace Scaleform
 {
@@ -1204,7 +1204,7 @@ void AllocAddr::destroyAll()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_AllocAddr_destroyAll
 
-// @f4 0x14243f170
+// @f4 0x14243f170  Scaleform/kernel/SF_AllocAddr.cpp:48
 namespace ns_Scaleform_linearizeTree {
 // One node of the tree: the forward link, the back link, the first child and
 // the next sibling.  src: reasoned name
@@ -1241,7 +1241,7 @@ extern "C" void Scaleform_linearizeTree(AllocAddrNode* root, NodeList* nodes)
 }
 }   // namespace ns_Scaleform_linearizeTree
 
-// @f4 0x14243f1d0
+// @f4 0x14243f1d0  Scaleform/kernel/SF_AllocAddr.cpp:131
 namespace ns_Scaleform_AllocAddr_mergeNodes {
 // src: PC_PDB_2019 0x14243f1d0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, template arguments, virtual slots, helper names)
@@ -1359,7 +1359,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_AllocAddr_mergeNodes
 
-// @f4 0x14243f320
+// @f4 0x14243f320  Scaleform/kernel/SF_AllocAddr.cpp:93
 namespace ns_Scaleform_AllocAddr_pullBest {
 struct AllocAddr;
 struct Result0;
@@ -1401,7 +1401,7 @@ unsigned __int64 AllocAddr::pullBest()
 }
 }   // namespace ns_Scaleform_AllocAddr_pullBest
 
-// @f4 0x14243f380
+// @f4 0x14243f380  Scaleform/kernel/SF_AllocAddr.cpp:85
 namespace ns_Scaleform_AllocAddr_pullNode {
 struct AllocAddr;
 
@@ -1423,7 +1423,7 @@ void AllocAddr::pullNode(unsigned __int64 node)
 }
 }   // namespace ns_Scaleform_AllocAddr_pullNode
 
-// @f4 0x14243f3b0
+// @f4 0x14243f3b0  Scaleform/kernel/SF_AllocAddr.cpp:75
 namespace ns_Scaleform_AllocAddr_pushNode {
 // src: PC_PDB_2019 0x14243f3b0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and template names, layouts and template arguments of the stand-in types)
@@ -1544,7 +1544,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_AllocAddr_pushNode
 
-// @f4 0x14243f450
+// @f4 0x14243f450  Scaleform/kernel/SF_AllocAddr.cpp:105
 namespace ns_Scaleform_AllocAddr_splitNode {
 namespace Scaleform {
 

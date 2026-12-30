@@ -17,7 +17,7 @@
 #include "BSFixedString.h"
 #include "shared/StringHandle.h"
 
-// @f4 0x1426eee40
+// @f4 0x1426eee40  bsscript/BSScriptVariable.cpp:47
 namespace ns_BSScript_Variable_SetToNone {
 // src: PC_PDB_2019 0x1426eee40 (BSScript::Variable::SetToNone, BSScript/BSScriptVariable.cpp)
 
@@ -181,7 +181,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Variable_SetToNone
 
-// @f4 0x1426ef000
+// @f4 0x1426ef000  bsscript/BSScriptVariable.cpp:92
 namespace ns_BSScript_Variable_AsStringPointer {
 class BSFixedString;
 int32_t BSScript_TypeInfo_GetRawType(void* value);
@@ -196,7 +196,7 @@ void* BSScript_Variable_AsStringPointer(char* value)
 }
 }   // namespace ns_BSScript_Variable_AsStringPointer
 
-// @f4 0x1426ef030
+// @f4 0x1426ef030  bsscript/BSScriptVariable.cpp:103
 namespace ns_BSScript_Variable_AsStringReference {
 extern char sInvalidStringValueC[];
 int32_t BSScript_TypeInfo_GetRawType(void* value);
@@ -211,7 +211,7 @@ void* BSScript_Variable_AsStringReference(char* value)
 }
 }   // namespace ns_BSScript_Variable_AsStringReference
 
-// @f4 0x1426ef0f0
+// @f4 0x1426ef0f0  bsscript/BSScriptVariable.cpp:127
 namespace ns_BSScript_Variable_AsObjectReference {
 uint64_t BSScript_TypeInfo_GetRawType();
 
@@ -227,7 +227,7 @@ uint64_t BSScript_Variable_AsObjectReference(uint64_t self)
 }
 }   // namespace ns_BSScript_Variable_AsObjectReference
 
-// @f4 0x1426ef120
+// @f4 0x1426ef120  bsscript/BSScriptVariable.cpp:138
 namespace ns_BSScript_Variable_FromObject_BSScriptVariable {
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
@@ -276,7 +276,7 @@ void Variable::BSScript_Variable_FromObject_BSScriptVariable(Object* const& apVa
 }
 }   // namespace ns_BSScript_Variable_FromObject_BSScriptVariable
 
-// @f4 0x1426ef250
+// @f4 0x1426ef250  bsscript/BSScriptVariable.cpp:163
 namespace ns_BSScript_Variable_AsStructReference {
 uint64_t BSScript_TypeInfo_GetRawType();
 
@@ -292,7 +292,7 @@ uint64_t BSScript_Variable_AsStructReference(uint64_t self)
 }
 }   // namespace ns_BSScript_Variable_AsStructReference
 
-// @f4 0x1426ef280
+// @f4 0x1426ef280  bsscript/BSScriptVariable.cpp:174
 namespace ns_BSScript_Variable_FromStruct {
 // src: PC_PDB_2019 0x1426ef280
 // BSScript::Variable::FromStruct
@@ -340,7 +340,7 @@ void Variable::FromStruct(const StructPtr* apValue)
 }
 }   // namespace ns_BSScript_Variable_FromStruct
 
-// @f4 0x1426ef310
+// @f4 0x1426ef310  bsscript/BSScriptVariable.cpp:187
 namespace ns_BSScript_Variable_AsVar {
 int BSScript_TypeInfo_GetRawType(void* arg, void* result);
 void BSScript_Variable_Assign(void* result, const char* text);
@@ -375,7 +375,7 @@ ResultInfo* BSScript_Variable_AsVar(SourceInfo* source, ResultInfo* result) {
 }
 }   // namespace ns_BSScript_Variable_AsVar
 
-// @f4 0x1426ef470
+// @f4 0x1426ef470  bsscript/BSScriptVariable.cpp:217
 namespace ns_BSScript_Variable_AsArrayReference {
 extern unsigned char pInvalidArrayValueC[];
 
@@ -395,7 +395,7 @@ uint64_t BSScript_Variable_AsArrayReference(uint64_t self)
 }
 }   // namespace ns_BSScript_Variable_AsArrayReference
 
-// @f4 0x1426ef4a0
+// @f4 0x1426ef4a0  bsscript/BSScriptVariable.cpp:228
 namespace ns_BSScript_Variable_FromArray {
 // Sets the thread's memory context for as long as it lives.
 class ScopedMemoryContext
@@ -497,7 +497,7 @@ void BSScript::Variable::FromArray(const BSTSmartPointer<Array>& apValue)
 }
 }   // namespace ns_BSScript_Variable_FromArray
 
-// @f4 0x1426f0740
+// @f4 0x1426f0740  bsscript/BSScriptVariable.cpp:684
 namespace ns_BSScript_Variable_DumpToLogIfObjIs {
 namespace BSScript {
 class Object;
@@ -589,7 +589,7 @@ void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, Obje
 }
 }   // namespace ns_BSScript_Variable_DumpToLogIfObjIs
 
-// @f4 0x1426f08c0
+// @f4 0x1426f08c0  bsscript/BSScriptVariable.cpp:723
 namespace ns_BSScript_Variable_ClearRefVariables {
 // The type code the first check runs against.  src: reasoned name
 struct Variable {
@@ -660,7 +660,7 @@ cleanup:
 }
 }   // namespace ns_BSScript_Variable_ClearRefVariables
 
-// @f4 0x1426f0cc0
+// @f4 0x1426f0cc0  bsscript/BSScriptVariable.cpp:787
 namespace ns_BSScript_Variable_CountRefsToRef {
 struct IComplexType {
   virtual ~IComplexType();
@@ -788,7 +788,7 @@ unsigned Variable::CountRefsToRef(const void *auiRef,
 }
 }   // namespace ns_BSScript_Variable_CountRefsToRef
 
-// @f4 0x1426f1290
+// @f4 0x1426f1290  bsscript/BSScriptVariable.cpp:407
 namespace ns_BSScriptVariable_lambda_e0c11438_operator_call {
 struct NamedHandle {
     void* name;
@@ -811,7 +811,7 @@ void BSScriptVariable_lambda_e0c11438_operator_call(NamedHandle* handle, FixedNa
 }
 }   // namespace ns_BSScriptVariable_lambda_e0c11438_operator_call
 
-// @f4 0x1426f12f0
+// @f4 0x1426f12f0  bsscript/BSScriptVariable.cpp:428
 namespace ns_BSScriptVariable_lambda_4db643e3_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void* BSFixedString_QString(void* self);
@@ -832,7 +832,7 @@ extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable
 }
 }   // namespace ns_BSScriptVariable_lambda_4db643e3_operator_call
 
-// @f4 0x1426f1350
+// @f4 0x1426f1350  bsscript/BSScriptVariable.cpp:458
 namespace ns_BSScriptVariable_lambda_312354d4_operator_call {
 extern char str_Array_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
@@ -848,7 +848,7 @@ void BSScriptVariable_lambda_312354d4_operator_call(void* apArg1, void* arsError
 }
 }   // namespace ns_BSScriptVariable_lambda_312354d4_operator_call
 
-// @f4 0x1426f13b0
+// @f4 0x1426f13b0  bsscript/BSScriptVariable.cpp:499
 namespace ns_BSScriptVariable_lambda_37f85511_operator_call {
 extern char str_Object_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
@@ -864,7 +864,7 @@ void BSScriptVariable_lambda_37f85511_operator_call(void* apArg1, void* arsError
 }
 }   // namespace ns_BSScriptVariable_lambda_37f85511_operator_call
 
-// @f4 0x1426f1410
+// @f4 0x1426f1410  bsscript/BSScriptVariable.cpp:529
 namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call {
 extern char str_Struct_handle_0x_016I64X_is_missing_from[];
 int __stdcall FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
@@ -880,7 +880,7 @@ void BSScriptVariable_lambda_659ba9f0_operator_call(void* apArg1, void* arsError
 }
 }   // namespace ns_BSScriptVariable_lambda_659ba9f0_operator_call
 
-// @f4 0x1426f1450
+// @f4 0x1426f1450  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet {
 extern void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -900,7 +900,7 @@ void BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet(void* self, void* arFunctor
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_uint64_BSTScrapSet
 
-// @f4 0x1426f14b0
+// @f4 0x1426f14b0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_uint64_BSTScrapSet {
 struct TreeNode;
 
@@ -947,7 +947,7 @@ void BSTBTreePolicy_ClearNode_uint64_BSTScrapSet(TreeOwner* owner, TreeNode** ap
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_uint64_BSTScrapSet
 
-// @f4 0x1426f1590
+// @f4 0x1426f1590  bscore/bstbtree.h:531
 struct BSTObjectArenaScrapAlloc;
 template <class Key> struct BSTScrapSet {
   struct Entry {
@@ -1077,7 +1077,7 @@ bool UInt64ScrapTree::InsertEntry(
   return true;
 }
 
-// @f4 0x1426f1870
+// @f4 0x1426f1870  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
@@ -1139,7 +1139,7 @@ bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** arpNode, vo
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet
 
-// @f4 0x1426f1950
+// @f4 0x1426f1950  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet {
 struct Node {
     char field_00[0x30];
@@ -1177,7 +1177,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Pool* pool, void* arKey
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet
 
-// @f4 0x1426f19f0
+// @f4 0x1426f19f0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString {
 extern char BSScript_Internal_CachedErrorMessageImpl_vftable;
 
@@ -1206,7 +1206,7 @@ void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(void* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString
 
-// @f4 0x1426f1a70
+// @f4 0x1426f1a70  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_312354d4 {
 struct MessageObject {
     void* vtable;
@@ -1302,7 +1302,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_312354d4
 
-// @f4 0x1426f1af0
+// @f4 0x1426f1af0  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_37f85511 {
 struct MessageObject {
     void* vtable;
@@ -1398,7 +1398,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_37f85511
 
-// @f4 0x1426f1b70
+// @f4 0x1426f1b70  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4db643e3 {
 struct MessageObject {
     void* vtable;
@@ -1494,7 +1494,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4db643e3
 
-// @f4 0x1426f1bf0
+// @f4 0x1426f1bf0  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_659ba9f0 {
 struct MessageObject {
     void* vtable;
@@ -1590,7 +1590,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_659ba9f0
 
-// @f4 0x1426f1c70
+// @f4 0x1426f1c70  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438 {
 struct MessageObject {
     void* vtable;
@@ -1686,7 +1686,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438
 
-// @f4 0x1426f1cf0
+// @f4 0x1426f1cf0  bscore/bstbtree.h:966
 // addr: 0x140063c60
 // src: reasoned from disassembly
 class TESObjectREFR;
@@ -1738,7 +1738,7 @@ bool BSTBTreePolicy_Search_uint64(BTreeSearchNode const * apNode, TESObjectREFR 
     return bResult;
 }
 
-// @f4 0x1426f1d70
+// @f4 0x1426f1d70  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_uint64_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
@@ -1750,7 +1750,7 @@ void BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor(Arg* a, Arg* arKey, Arg* arValu
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor
 
-// @f4 0x1426f1d90
+// @f4 0x1426f1d90  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_uint64_BSTScrapSet {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1771,7 +1771,7 @@ BlockTree* BSTBTree_ctor_uint64_BSTScrapSet(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_uint64_BSTScrapSet
 
-// @f4 0x1426f1de0
+// @f4 0x1426f1de0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_uint64_BSTScrapSet {
 // One block handed out by the allocator.
 struct PooledBlock {
@@ -1809,7 +1809,7 @@ BlockAllocator* BSTBTreePolicy_ctor_uint64_BSTScrapSet(BlockAllocator* allocator
 }
 }   // namespace ns_BSTBTreePolicy_ctor_uint64_BSTScrapSet
 
-// @f4 0x1426f1e30
+// @f4 0x1426f1e30  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_uint64_BSTScrapSet {
 struct BTreeNode;
 
@@ -1851,7 +1851,7 @@ BTree* BSTHashMapBase_ctor_uint64_BSTScrapSet(BTree* self)
 }
 }   // namespace ns_BSTHashMapBase_ctor_uint64_BSTScrapSet
 
-// @f4 0x1426f1e80
+// @f4 0x1426f1e80  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_unsigned_int64_ctor {
 struct ScratchHeap;
 struct WorkBlock
@@ -1896,7 +1896,7 @@ WorkPool* BSTScrapSet_unsigned_int64_ctor(WorkPool* pool)
 }
 }   // namespace ns_BSTScrapSet_unsigned_int64_ctor
 
-// @f4 0x1426f1f10
+// @f4 0x1426f1f10  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_vftable;
 
@@ -1919,7 +1919,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_ctor
 
-// @f4 0x1426f1f50
+// @f4 0x1426f1f50  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_vftable;
 
@@ -1942,7 +1942,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_ctor
 
-// @f4 0x1426f1f90
+// @f4 0x1426f1f90  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_ctor {
 // vftable of BSScript::Internal::CachedErrorMessageImpl<lambda>.  src: RTTI
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable[];
@@ -1972,7 +1972,7 @@ ErrorMessage* ErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_4db6
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_ctor
 
-// @f4 0x1426f1fd0
+// @f4 0x1426f1fd0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -1988,7 +1988,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_ctor
 
-// @f4 0x1426f2010
+// @f4 0x1426f2010  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -2004,7 +2004,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_ctor
 
-// @f4 0x1426f2050
+// @f4 0x1426f2050  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -2020,7 +2020,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_ctor(void** apThis, void* aFunct
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_ctor
 
-// @f4 0x1426f20e0
+// @f4 0x1426f20e0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_uint64_BSTScrapSet {
 struct Node {
     uint8_t unk00[0x30];
@@ -2200,7 +2200,7 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_dtor()
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_dtor
 
-// @f4 0x1426f2350
+// @f4 0x1426f2350  VC/functional:515
 namespace ns_std_Func_class_operator_call_bool_Object {
 namespace std
 {
@@ -2545,7 +2545,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_uint64(void* apArg1, unsigned char 
 }
 }   // namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_uint64
 
-// @f4 0x1426f27e0
+// @f4 0x1426f27e0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -2568,7 +2568,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet(Output* output,
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_uint64_BSTScrapSet
 
-// @f4 0x1426f2830
+// @f4 0x1426f2830  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_uint64_BSTScrapSet {
 struct PooledTreeNode {
     uint64_t keys[6];
@@ -2606,7 +2606,7 @@ void PooledSearchTree::Clear(bool releaseCachedNodes) {
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_uint64_BSTScrapSet
 
-// @f4 0x1426f2890
+// @f4 0x1426f2890  bscore/bstbtree.h:1122
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
 void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, uint8_t apArg3)
@@ -2626,7 +2626,7 @@ void BSTBTreePolicy_DeleteNode_uint64_BSTScrapSet(void* apArg1, void* apArg2, ui
     }
 }
 
-// @f4 0x1426f28d0
+// @f4 0x1426f28d0  bsscript/BSScriptTypeInfo.h:137
 namespace ns_BSScript_TypeInfo_GetArrayRawType {
 namespace BSScript
 {
@@ -2708,7 +2708,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_TypeInfo_GetArrayRawType
 
-// @f4 0x1426f2960
+// @f4 0x1426f2960  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -2756,7 +2756,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_312354d4_GetErrorMsg
 
-// @f4 0x1426f2a10
+// @f4 0x1426f2a10  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -2804,7 +2804,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f85511_GetErrorMsg
 
-// @f4 0x1426f2b70
+// @f4 0x1426f2b70  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -2852,7 +2852,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_659ba9f0_GetErrorMsg
 
-// @f4 0x1426f2cd0
+// @f4 0x1426f2cd0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_GetErrorMsg {
 struct BSFixedString {
     const char* data;
@@ -2912,7 +2912,7 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_GetErrorMsg
 
-// @f4 0x1426f2d90
+// @f4 0x1426f2d90  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
@@ -2927,7 +2927,7 @@ void BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(uint64_t* apDestNode, uint32_t
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet
 
-// @f4 0x1426f2e10
+// @f4 0x1426f2e10  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_uint64_BSTScrapSet {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
@@ -2947,7 +2947,7 @@ void* BSTBTreePolicy_NewNode_uint64_BSTScrapSet(void* pool)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_uint64_BSTScrapSet
 
-// @f4 0x1426f2e70
+// @f4 0x1426f2e70  bscore/bstbtree.h:347
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_uint64 {
 struct BTreeNode
 {
@@ -2994,7 +2994,7 @@ bool BSTBTreePolicy_QContainsKeyImpl_uint64(BTreeSet* set, const uint64_t& arKey
 }
 }   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_uint64
 
-// @f4 0x1426f2f60
+// @f4 0x1426f2f60  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet {
 struct BTreeNode {
     uint64_t keys[6];
@@ -3064,7 +3064,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet(BTree* tree, const uint64_t* ar
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_BSTScrapSet
 
-// @f4 0x1426f30d0
+// @f4 0x1426f30d0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
@@ -3078,7 +3078,7 @@ void BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(uint64_t* apNode, uint32_t aui
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet
 
-// @f4 0x142b47680
+// @f4 0x142b47680  bsscript/BSScriptVariable.cpp:33
 namespace ns_init_BSScript_InvalidVarValueC {
 void atexit_atonexit(void (*)());
 void atexit_BSScript_InvalidVarValueC();
@@ -3089,7 +3089,7 @@ void init_BSScript_InvalidVarValueC()
 }
 }   // namespace ns_init_BSScript_InvalidVarValueC
 
-// @f4 0x142b47690
+// @f4 0x142b47690  bsscript/BSScriptVariable.cpp:32
 namespace ns_init_BSScript_pInvalidArrayValueC {
 void atexit_atonexit(void (*)());
 void atexit_BSScript_pInvalidArrayValueC();
@@ -3100,7 +3100,7 @@ void init_BSScript_pInvalidArrayValueC()
 }
 }   // namespace ns_init_BSScript_pInvalidArrayValueC
 
-// @f4 0x142b476a0
+// @f4 0x142b476a0  bsscript/BSScriptVariable.cpp:30
 namespace ns_init_BSScript_pInvalidObjValueC {
 void atexit_atonexit(void (*)());
 void atexit_BSScript_pInvalidObjValueC();
@@ -3111,7 +3111,7 @@ void init_BSScript_pInvalidObjValueC()
 }
 }   // namespace ns_init_BSScript_pInvalidObjValueC
 
-// @f4 0x142b476b0
+// @f4 0x142b476b0  bsscript/BSScriptVariable.cpp:31
 namespace ns_init_BSScript_pInvalidStructValueC {
 void atexit_atonexit(void (*)());
 void atexit_BSScript_pInvalidStructValueC();
@@ -3122,7 +3122,7 @@ void init_BSScript_pInvalidStructValueC()
 }
 }   // namespace ns_init_BSScript_pInvalidStructValueC
 
-// @f4 0x142b476c0
+// @f4 0x142b476c0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptVariable {
 class BSFixedString;
 
@@ -3138,7 +3138,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptVariable()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptVariable
 
-// @f4 0x142b476f0
+// @f4 0x142b476f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptVariable[];
@@ -3153,7 +3153,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptVariable
 
-// @f4 0x142b47720
+// @f4 0x142b47720  bsscript/BSScriptVariable.cpp:29
 namespace ns_init_BSScript_sInvalidStringValueC {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
@@ -3178,7 +3178,7 @@ void init_BSScript_sInvalidStringValueC()
 }
 }   // namespace ns_init_BSScript_sInvalidStringValueC
 
-// @f4 0x142b47780
+// @f4 0x142b47780  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptVariable {
 class BSFixedString;
 
@@ -3194,7 +3194,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptVariable()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptVariable
 
-// @f4 0x142b477b0
+// @f4 0x142b477b0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptVariable {
 class BSFixedString;
 
@@ -3210,7 +3210,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptVariable()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptVariable
 
-// @f4 0x142b477e0
+// @f4 0x142b477e0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptVariable[];

@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f62a40
+// @f4 0x141f62a40  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.cpp:31
 namespace ns_BSComputeAddBoneAnimModifier_ctor {
 struct BSComputeAddBoneAnimModifier;
 
@@ -46,7 +46,7 @@ void* BSComputeAddBoneAnimModifier_ctor(BSComputeAddBoneAnimModifier* __restrict
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_ctor
 
-// @f4 0x141f62ab0
+// @f4 0x141f62ab0  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.cpp:39
 namespace ns_BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSComputeAddBoneAnimModifier@@6B@ at BSComputeAddBoneAnimModifier_vftable, the vtable installed here).
 extern const void* const BSComputeAddBoneAnimModifier_vftable;
@@ -98,7 +98,7 @@ BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::BSComputeAddBoneAnim
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f62af0
+// @f4 0x141f62af0  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.cpp:106
 class BSComputeAddBoneAnimModifier;
 
 void hkStringPtr_printf(void* report, const char* message);
@@ -114,7 +114,7 @@ bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, 
     return true;
 }
 
-// @f4 0x141f62b20
+// @f4 0x141f62b20  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.cpp:65
 namespace ns_BSComputeAddBoneAnimModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -134,7 +134,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_cloneNode
 
-// @f4 0x141f631c0
+// @f4 0x141f631c0  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.cpp:57
 namespace ns_BSComputeAddBoneAnimModifier_ctor_2 {
 // Copy constructor of the behaviour-graph modifier that stores a bone index and
 // copies the local-space pose outputs.  // src: PDB 1.10.155
@@ -216,7 +216,7 @@ BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier(const BSComputeAddBon
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_ctor_2
 
-// @f4 0x141f63250
+// @f4 0x141f63250  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.h:26
 namespace ns_BSComputeAddBoneAnimModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -244,7 +244,7 @@ void* BSComputeAddBoneAnimModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_operator_new
 
-// @f4 0x141f63280
+// @f4 0x141f63280  Havok/behavior/custom/modifier/bscomputeaddboneanim/BSComputeAddBoneAnimModifier.h:26
 namespace ns_BSComputeAddBoneAnimModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

@@ -51,7 +51,7 @@
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/BGSSaveGameBuffer.h"
 
-// @f4 0x1410840e0
+// @f4 0x1410840e0  game/ai/combat/CombatManager.cpp:82
 namespace ns_CombatManager_ctor {
 // src: PC_PDB_2019 0x1410840e0
 
@@ -140,7 +140,7 @@ CombatManager::CombatManager()
 }
 }   // namespace ns_CombatManager_ctor
 
-// @f4 0x141084610
+// @f4 0x141084610  game/ai/combat/CombatManager.cpp:148
 namespace ns_CombatManager_Update {
 struct Child;
 
@@ -216,7 +216,7 @@ void CombatManager::Update(bool abTimeStopped)
 }
 }   // namespace ns_CombatManager_Update
 
-// @f4 0x141084ca0
+// @f4 0x141084ca0  game/ai/combat/CombatManager.cpp:406
 namespace ns_CombatManager_AddGroupMember {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -285,7 +285,7 @@ bool CombatManager::AddGroupMember(Actor* apActor, CombatGroup* apGroup)
 }
 }   // namespace ns_CombatManager_AddGroupMember
 
-// @f4 0x141084e20
+// @f4 0x141084e20  game/ai/combat/CombatManager.cpp:476
 namespace ns_CombatManager_AddMemberToGroup {
 
 struct BSAutoWriteLock
@@ -337,7 +337,7 @@ bool CombatManager::AddMemberToGroup(Actor& arActor, CombatGroup* apGroup)
 }
 }   // namespace ns_CombatManager_AddMemberToGroup
 
-// @f4 0x141085af0
+// @f4 0x141085af0  game/ai/combat/CombatManager.cpp:976
 namespace ns_CombatManager_AddLocalActor {
 
 class BSHandleRefObject {
@@ -465,7 +465,7 @@ void CombatManager::AddLocalActor(Actor *apActor) {
 }
 }   // namespace ns_CombatManager_AddLocalActor
 
-// @f4 0x141085c30
+// @f4 0x141085c30  game/ai/combat/CombatManager.cpp:988
 namespace ns_CombatManager_RemoveLocalActor {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -819,7 +819,7 @@ void CombatManager::RemoveLocalActor(Actor* apActor)
 }
 }   // namespace ns_CombatManager_RemoveLocalActor
 
-// @f4 0x141085d30
+// @f4 0x141085d30  game/ai/combat/CombatManager.cpp:999
 namespace ns_CombatManager_TargetLocalActor {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1032,7 +1032,7 @@ void CombatManager::TargetLocalActor(Actor* apActor, CombatGroup* apGroup)
 }
 }   // namespace ns_CombatManager_TargetLocalActor
 
-// @f4 0x141085eb0
+// @f4 0x141085eb0  game/ai/combat/CombatManager.cpp:1020
 namespace ns_CombatManager_UntargetLocalActor {
 
 class CombatGroup
@@ -1179,7 +1179,7 @@ void CombatManager::UntargetLocalActor(Actor *apActor, CombatGroup *apGroup) {
 }
 }   // namespace ns_CombatManager_UntargetLocalActor
 
-// @f4 0x141086030
+// @f4 0x141086030  game/ai/combat/CombatManager.cpp:1047
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatManager_FindLocalActorsInRadius {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1621,7 +1621,7 @@ unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float af
 }   // namespace ns_CombatManager_FindLocalActorsInRadius
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141086350
+// @f4 0x141086350  game/ai/combat/CombatManager.cpp:1283
 namespace ns_CombatManager_SaveGame {
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
@@ -1896,7 +1896,7 @@ void CombatManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatManager_SaveGame
 
-// @f4 0x141086c80
+// @f4 0x141086c80  game/ai/combat/CombatManager.cpp:1402
 namespace ns_CombatManager_FinishLoadGame {
 
 class CombatGroup;
@@ -1980,7 +1980,7 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatManager_FinishLoadGame
 
-// @f4 0x141086e90
+// @f4 0x141086e90  game/ai/combat/CombatManager.cpp:282
 
 template<class T>
 struct BSAutoReadLockPolicy {
@@ -2026,7 +2026,7 @@ CombatGroup* CombatManager::GetCombatGroup(unsigned int auiGroupID) {
     return 0;
 }
 
-// @f4 0x141086ff0
+// @f4 0x141086ff0  game/ai/combat/CombatManager.cpp:316
 namespace ns_CombatManager_SplitPlayerCombatGroup {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -2377,7 +2377,7 @@ CombatGroup* CombatManager::SplitPlayerCombatGroup(Actor* apMember)
 }
 }   // namespace ns_CombatManager_SplitPlayerCombatGroup
 
-// @f4 0x141087360
+// @f4 0x141087360  game/ai/combat/CombatManager.cpp:253
 namespace ns_CombatUpdateJob {
 // src: PC_PDB_2019 0x141087360
 // CombatUpdateJob
@@ -2431,7 +2431,7 @@ void CombatUpdateJob(void* apData)
 }
 }   // namespace ns_CombatUpdateJob
 
-// @f4 0x141087600
+// @f4 0x141087600  game/ai/combat/CombatManager.cpp:1328
 namespace ns_CombatManager_lambda_a850e8a2_operator_call {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -2583,7 +2583,7 @@ BSContainer::ForEachResult Unknown_Lambda::CombatManager_lambda_a850e8a2_operato
 }
 }   // namespace ns_CombatManager_lambda_a850e8a2_operator_call
 
-// @f4 0x141087a10
+// @f4 0x141087a10  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_1024_CombatHandlePtr {
 // src: PC_PDB_2019 0x141087a10
 
@@ -2656,7 +2656,7 @@ unsigned int BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024> >::Add<
 }
 }   // namespace ns_BSTArray_Add_1024_CombatHandlePtr
 
-// @f4 0x141087e30
+// @f4 0x141087e30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_int64 {
 template <class T>
 class NiPointer
@@ -2771,14 +2771,14 @@ void ActorHandleTable::BSTScatterTableBase_ForEachImpl_int64(const SaveActorForm
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_int64
 
-// @f4 0x142aba580
+// @f4 0x142aba580  game/ai/combat/CombatManager.cpp:78
 namespace ns_init_bDebugCombat {
 // src: PC_PDB_2019 0x142aba580: bDebugCombat. One definition, two functions: its dynamic initializer 0x142aba580 and its atexit
 // destructor 0x142beab90.
 SettingT<INISettingCollection> bDebugCombat("bDebugCombat:Combat", false);
 }   // namespace ns_init_bDebugCombat
 
-// @f4 0x142aba5e0
+// @f4 0x142aba5e0  game/ai/combat/CombatManager.cpp:79
 namespace ns_init_bDebugCombatThreading {
 // src: PC_PDB_2019 0x142aba5e0: bDebugCombatThreading. One definition, two functions: its dynamic initializer 0x142aba5e0 and its atexit
 // destructor 0x142beabd0.

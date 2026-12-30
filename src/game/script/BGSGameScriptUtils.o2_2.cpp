@@ -5,7 +5,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/FixedString.h"
 
-// @f4 0x142ad5010
+// @f4 0x142ad5010  game/script/BGSGameScriptUtils.cpp:599
 namespace ns_init_GameScript_sOnStoryPickLockEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryPickLockEventNameC;
@@ -21,7 +21,7 @@ void init_GameScript_sOnStoryPickLockEventNameC()
 }
 }   // namespace ns_init_GameScript_sOnStoryPickLockEventNameC
 
-// @f4 0x142ad5040
+// @f4 0x142ad5040  game/script/BGSGameScriptUtils.cpp:624
 namespace ns_init_GameScript_sOnStoryPickPocketEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryPickPocketEventNameC;
@@ -37,7 +37,7 @@ void init_GameScript_sOnStoryPickPocketEventNameC()
 }
 }   // namespace ns_init_GameScript_sOnStoryPickPocketEventNameC
 
-// @f4 0x142ad5070
+// @f4 0x142ad5070  game/script/BGSGameScriptUtils.cpp:609
 class BSFixedString;
 extern BSFixedString sOnStoryPlayerGetsFavorEventNameC;
 
@@ -51,7 +51,7 @@ void init_GameScript_sOnStoryPlayerGetsFavorEventNameC()
     atexit_atonexit(atexit_GameScript_sOnStoryPlayerGetsFavorEventNameC);
 }
 
-// @f4 0x142ad50a0
+// @f4 0x142ad50a0  game/script/BGSGameScriptUtils.cpp:605
 namespace ns_init_GameScript_sOnStoryRelationshipChangeEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryRelationshipChangeEventNameC;
@@ -67,7 +67,7 @@ void init_GameScript_sOnStoryRelationshipChangeEventNameC()
 }
 }   // namespace ns_init_GameScript_sOnStoryRelationshipChangeEventNameC
 
-// @f4 0x142ad50d0
+// @f4 0x142ad50d0  game/script/BGSGameScriptUtils.cpp:597
 class BSFixedString;
 extern BSFixedString sOnStoryRemoveFromPlayerEventNameC;
 
@@ -81,7 +81,7 @@ void init_GameScript_sOnStoryRemoveFromPlayerEventNameC()
     atexit_atonexit(atexit_GameScript_sOnStoryRemoveFromPlayerEventNameC);
 }
 
-// @f4 0x142ad5100
+// @f4 0x142ad5100  game/script/BGSGameScriptUtils.cpp:592
 namespace ns_init_GameScript_sOnStoryScriptEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryScriptEventNameC;
@@ -97,7 +97,7 @@ void init_GameScript_sOnStoryScriptEventNameC()
 }
 }   // namespace ns_init_GameScript_sOnStoryScriptEventNameC
 
-// @f4 0x142ad5130
+// @f4 0x142ad5130  game/script/BGSGameScriptUtils.cpp:612
 
 extern FixedString sOnStoryServedTimeEventNameC;
 FixedString* BSFixedString_ctor_char(FixedString* target, const char* text);
@@ -110,7 +110,7 @@ void init_GameScript_sOnStoryServedTimeEventNameC()
     atexit_atonexit(atexit_GameScript_sOnStoryServedTimeEventNameC);
 }
 
-// @f4 0x142ad5160
+// @f4 0x142ad5160  game/script/BGSGameScriptUtils.cpp:614
 namespace ns_init_GameScript_sOnStoryTrespassEventNameC {
 class BSFixedString;
 extern BSFixedString sOnStoryTrespassEventNameC;
@@ -126,7 +126,7 @@ void init_GameScript_sOnStoryTrespassEventNameC()
 }
 }   // namespace ns_init_GameScript_sOnStoryTrespassEventNameC
 
-// @f4 0x142ad5190
+// @f4 0x142ad5190  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptUtils;
 
@@ -140,7 +140,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptUtils);
 }
 
-// @f4 0x142ad51c0
+// @f4 0x142ad51c0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptUtils;
@@ -156,7 +156,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptUtils
 
-// @f4 0x142ad51f0
+// @f4 0x142ad51f0  game/script/BGSGameScriptUtils.cpp:600
 class BSFixedString;
 extern BSFixedString sStoryInfectionEventNameC;
 
@@ -170,7 +170,7 @@ void init_GameScript_sStoryInfectionEventNameC()
     atexit_atonexit(atexit_GameScript_sStoryInfectionEventNameC);
 }
 
-// @f4 0x142ad5220
+// @f4 0x142ad5220  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptUtils[];
@@ -185,7 +185,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptUtils
 
-// @f4 0x142ad5250
+// @f4 0x142ad5250  game/script/BGSGameScriptUtils.h:49
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSGameScriptUtils;
 
@@ -199,7 +199,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptUtils()
     atexit_atonexit(atexit_ScriptShared_sUserFlagConditional_BGSGameScriptUtils);
 }
 
-// @f4 0x142ad52e0
+// @f4 0x142ad52e0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BGSGameScriptUtils;
 extern float vBS2HkScaleSC_BGSGameScriptUtils;
 extern float vBS2HkScaleSC_m128_f32_1_BGSGameScriptUtils;
@@ -212,7 +212,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptUtils()
 	vBS2HkScaleSC_m128_f32_2_BGSGameScriptUtils = fBS2HkScaleSC_BGSGameScriptUtils;
 }
 
-// @f4 0x142ad5310
+// @f4 0x142ad5310  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSGameScriptUtils;
 extern float vHk2BSScaleSC_BGSGameScriptUtils;
 extern float vHk2BSScaleSC_m128_f32_1_BGSGameScriptUtils;

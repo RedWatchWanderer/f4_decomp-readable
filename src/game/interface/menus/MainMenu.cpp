@@ -37,7 +37,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x14129fe90
+// @f4 0x14129fe90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -50,7 +50,7 @@ bool MainMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_MainMenu_lambda_3917b636_operator_call
 
-// @f4 0x14129fee0
+// @f4 0x14129fee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -70,7 +70,7 @@ bool MainMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_MainMenu_lambda_4b841932_operator_call
 
-// @f4 0x1412a05c0
+// @f4 0x1412a05c0  game/interface/menus/MainMenu.cpp:1338
 namespace ns_MainMenu_dtor {
 struct MenuResource;
 struct MenuResourceBinding
@@ -155,7 +155,7 @@ void MainMenu::MainMenu_dtor()
 }
 }   // namespace ns_MainMenu_dtor
 
-// @f4 0x1412a06c0
+// @f4 0x1412a06c0  game/interface/menus/MainMenu.cpp:1845
 void StartMenuBase_MapCodeObjectFunctions();
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
@@ -177,7 +177,7 @@ void MainMenu_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ModsBlockedByBnet", 0x41);
 }
 
-// @f4 0x1412a0e20
+// @f4 0x1412a0e20  game/interface/menus/MainMenu.cpp:1400
 namespace ns_MainMenu_AdvanceMovie {
 // A Bink movie.  src: PC_PDB_2019 (class name)
 class Movie {
@@ -387,7 +387,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_MainMenu_AdvanceMovie
 
-// @f4 0x1412a1cb0
+// @f4 0x1412a1cb0  game/interface/menus/MainMenu.cpp:2368
 namespace ns_MainMenu_OpenMainMenu {
 extern "C" uint8_t nsMainMenu_bInitialLoad;
 extern "C" uint8_t LoadingMenu_bLoadingToMainMenu_S;
@@ -408,7 +408,7 @@ extern "C" void MainMenu_OpenMainMenu(bool abInitialMainMenu)
 }
 }   // namespace ns_MainMenu_OpenMainMenu
 
-// @f4 0x1412a1d00
+// @f4 0x1412a1d00  game/interface/menus/MainMenu.cpp:2381
 
 extern bool nsMainMenu_bInitialLoad;
 extern uint8_t MainMenu_bShowIntroBink;
@@ -431,7 +431,7 @@ void MainMenu::OpenMainMenuAfterInstallScreen()
 }
 
 
-// @f4 0x1412a1d60
+// @f4 0x1412a1d60  game/interface/menus/MainMenu.cpp:2541
 namespace ns_MainMenu_ProcessEvent {
 class BSSystemUtility;
 class MainMenu;
@@ -530,7 +530,7 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 }
 }   // namespace ns_MainMenu_ProcessEvent
 
-// @f4 0x1412a1ea0
+// @f4 0x1412a1ea0  game/interface/menus/MainMenu.cpp:2571
 namespace ns_MainMenu_UpdateDLCList {
 struct MovieValue {
     void* data;
@@ -572,7 +572,7 @@ void MainMenu::UpdateDLCList(bool aSelectedOnly)
 }
 }   // namespace ns_MainMenu_UpdateDLCList
 
-// @f4 0x1412a2280
+// @f4 0x1412a2280  game/interface/menus/MainMenu.cpp:2343
 
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -589,7 +589,7 @@ void MainMenu::DoLoadGame(int auiArg1)
 }
 
 
-// @f4 0x1412a22d0
+// @f4 0x1412a22d0  game/interface/menus/MainMenu.cpp:2455
 namespace ns_MainMenu_GetIsMenuReady {
 extern uint8_t nsMainMenu_MenuReadyForInput;
 
@@ -599,7 +599,7 @@ uint32_t MainMenu_GetIsMenuReady()
 }
 }   // namespace ns_MainMenu_GetIsMenuReady
 
-// @f4 0x1412a22e0
+// @f4 0x1412a22e0  game/interface/menus/MainMenu.cpp:2313
 namespace ns_MainMenu_CreateContinueConfirmation {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* StartMenuBase_pMenu_S;
@@ -617,7 +617,7 @@ void MainMenu_CreateContinueConfirmation()
 }
 }   // namespace ns_MainMenu_CreateContinueConfirmation
 
-// @f4 0x1412a2330
+// @f4 0x1412a2330  game/interface/menus/MainMenu.cpp:2320
 namespace ns_MainMenu_ContinueLastSavedGame {
 struct MainMenu;
 
@@ -661,7 +661,7 @@ void MainMenu::ContinueLastSavedGame()
 }
 }   // namespace ns_MainMenu_ContinueLastSavedGame
 
-// @f4 0x1412a23e0
+// @f4 0x1412a23e0  game/interface/menus/MainMenu.cpp:2265
 struct Form {
     uint8_t unk00[0x1a];
     uint8_t type;                   // 0x1a
@@ -712,7 +712,7 @@ void MainMenu::StartNewGame()
     EyeTrackingService_bLookAtCamera = 1;
 }
 
-// @f4 0x1412a24d0
+// @f4 0x1412a24d0  game/interface/menus/MainMenu.cpp:1820
 namespace ns_MainMenu_ShowGamerTagAndIcon {
 void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* pInterface, void* pValue, void* pData);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pInterface, void* pValue, void* pData);
@@ -863,7 +863,7 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
 }
 }   // namespace ns_MainMenu_ShowGamerTagAndIcon
 
-// @f4 0x1412a26f0
+// @f4 0x1412a26f0  game/interface/menus/MainMenu.cpp:1491
 namespace ns_MainMenu_UserValidatedCB {
 char* InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
@@ -877,7 +877,7 @@ void MainMenu_UserValidatedCB(bool abOperationResult)
 }
 }   // namespace ns_MainMenu_UserValidatedCB
 
-// @f4 0x1412a2730
+// @f4 0x1412a2730  game/interface/menus/MainMenu.cpp:1498
 namespace ns_MainMenu_LoadSavesCB {
 char* InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
@@ -891,7 +891,7 @@ void MainMenu_LoadSavesCB(bool abOperationResult)
 }
 }   // namespace ns_MainMenu_LoadSavesCB
 
-// @f4 0x1412a2770
+// @f4 0x1412a2770  game/interface/menus/MainMenu.cpp:2527
 namespace ns_MainMenu_SaveSettings_Derived {
 void PlayerCharacter_SetDifficultyLevel(char*, uint32_t, uint32_t, uint32_t);
 extern char* pPlayer_2;
@@ -912,7 +912,7 @@ void MainMenu_SaveSettings_Derived(char* self)
 }
 }   // namespace ns_MainMenu_SaveSettings_Derived
 
-// @f4 0x1412a27c0
+// @f4 0x1412a27c0  game/interface/menus/MainMenu.cpp:2578
 namespace ns_MainMenu_EnableModManagerMusic {
 
 struct BSString
@@ -1022,7 +1022,7 @@ void MainMenu::EnableModManagerMusic(bool abEnable)
 }
 }   // namespace ns_MainMenu_EnableModManagerMusic
 
-// @f4 0x1412a2940
+// @f4 0x1412a2940  game/interface/menus/MainMenu.cpp:2181
 namespace ns_MainMenu_CheckSaveDevice {
 // src: PC_PDB_2019 0x1412a2940 (declaration types; members are read and written at byte offsets)
 
@@ -1071,7 +1071,7 @@ bool MainMenu_CheckSaveDevice()
 }
 }   // namespace ns_MainMenu_CheckSaveDevice
 
-// @f4 0x1412a2a20
+// @f4 0x1412a2a20  game/interface/menus/MainMenu.cpp:2463
 namespace ns_MainMenu_RefreshUser {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
@@ -1089,7 +1089,7 @@ void MainMenu_RefreshUser()
 }
 }   // namespace ns_MainMenu_RefreshUser
 
-// @f4 0x1412a2a70
+// @f4 0x1412a2a70  game/interface/menus/MainMenu.cpp:2481
 namespace ns_MainMenu_ShowEngagementPrompt {
 // src: PC_PDB_2019 0x1412a2a70
 extern __declspec(thread) unsigned int etMemContextS; // the calling thread's current memory context
@@ -1161,7 +1161,7 @@ void MainMenu::ShowEngagementPrompt()
 }
 }   // namespace ns_MainMenu_ShowEngagementPrompt
 
-// @f4 0x1412a2d30
+// @f4 0x1412a2d30  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1182,7 +1182,7 @@ int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x1412a2d60
+// @f4 0x1412a2d60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1203,7 +1203,7 @@ int MainMenu_lambda_27ab0f2e_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1412a2d90
+// @f4 0x1412a2d90  game/interface/menus/MainMenu.cpp:275
 namespace ns_nsMainMenu_ApplyMainMenuMusicCategory {
 extern "C" void* BGSAudio_QMasterSoundCategory();
 extern "C" void BSSoundHandle_SetSoundCategory(void* a, void* b, uint32_t c);
@@ -1219,7 +1219,7 @@ extern "C" void nsMainMenu_ApplyMainMenuMusicCategory()
 }
 }   // namespace ns_nsMainMenu_ApplyMainMenuMusicCategory
 
-// @f4 0x1412a2dd0
+// @f4 0x1412a2dd0  game/interface/menus/MainMenu.cpp:438
 namespace ns_LoginFunctions_BeginLogin {
 namespace Scaleform
 {
@@ -1302,7 +1302,7 @@ void LoginFunctions_BeginLogin()
 }
 }   // namespace ns_LoginFunctions_BeginLogin
 
-// @f4 0x1412a2eb0
+// @f4 0x1412a2eb0  game/interface/menus/MainMenu.cpp:455
 namespace ns_LoginFunctions_PopulateEmailCallback {
 void LoginFunctions_PopulateEmail(void*, void*, void*);
 void LoginFunctions_RequestEulaDocs();
@@ -1317,7 +1317,7 @@ void LoginFunctions_PopulateEmailCallback(int aeResult, void* auiRequestId, void
 }
 }   // namespace ns_LoginFunctions_PopulateEmailCallback
 
-// @f4 0x1412a2ed0
+// @f4 0x1412a2ed0  game/interface/menus/MainMenu.cpp:466
 namespace ns_LoginFunctions_PopulateEmail {
 // src: PC_PDB_2019 0x1412a2ed0
 // LoginFunctions::PopulateEmail(char const* apEmail)
@@ -1409,7 +1409,7 @@ void PopulateEmail(char const* apEmail)
 }
 }   // namespace ns_LoginFunctions_PopulateEmail
 
-// @f4 0x1412a2ff0
+// @f4 0x1412a2ff0  game/interface/menus/MainMenu.cpp:496
 namespace ns_LoginFunctions_OnLoginFinished {
 extern void* LoginFunctions_ManagerObj;
 extern uint32_t LoginFunctions_ManagerObj_Type;
@@ -1423,7 +1423,7 @@ void LoginFunctions_OnLoginFinished()
 }
 }   // namespace ns_LoginFunctions_OnLoginFinished
 
-// @f4 0x1412a3040
+// @f4 0x1412a3040  game/interface/menus/MainMenu.cpp:475
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
 extern "C" void LoginFunctions_ShowSpinnerText(const char* text);
@@ -1441,7 +1441,7 @@ extern "C" void LoginFunctions_DoLinkedLogin()
     BSSystemUtility_AuthenticateUser(obj2);
 }
 
-// @f4 0x1412a3090
+// @f4 0x1412a3090  game/interface/menus/MainMenu.cpp:502
 namespace ns_LoginFunctions_LinkedLoginCallback {
 extern int LoginFunctions_ManagerObj_Type;
 extern void* LoginFunctions_ManagerObj_mValue_IValue;
@@ -1492,7 +1492,7 @@ void LoginFunctions_LinkedLoginCallback(int aeResult)
 }
 }   // namespace ns_LoginFunctions_LinkedLoginCallback
 
-// @f4 0x1412a32e0
+// @f4 0x1412a32e0  game/interface/menus/MainMenu.cpp:588
 namespace ns_LoginFunctions_SteamAuthLinkCallback {
 extern "C" void* BSSystemUtility_QInstance();
 extern "C" void BSPlatform_BSBethesdaPlatform_LinkSteamAsync(void* owner, void* result, uint64_t value, void* callback);
@@ -1604,7 +1604,7 @@ void LoginFunctions::SteamAuthLinkCallback(int)
 }
 }   // namespace ns_LoginFunctions_SteamAuthLinkCallback
 
-// @f4 0x1412a3450
+// @f4 0x1412a3450  game/interface/menus/MainMenu.cpp:701
 namespace ns_LoginFunctions_MessageOfTheDayCallback {
 struct MovieContext;
 
@@ -1643,7 +1643,7 @@ void LoginFunctions_MessageOfTheDayCallback(int32_t aeResult)
 }
 }   // namespace ns_LoginFunctions_MessageOfTheDayCallback
 
-// @f4 0x1412a3510
+// @f4 0x1412a3510  game/interface/menus/MainMenu.cpp:715
 namespace ns_LoginFunctions_GetMessageOfTheDay {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void* std_Func_impl_vftable_Callable_fun_char;
@@ -1668,7 +1668,7 @@ extern "C" void LoginFunctions_GetMessageOfTheDay()
 }
 }   // namespace ns_LoginFunctions_GetMessageOfTheDay
 
-// @f4 0x1412a3560
+// @f4 0x1412a3560  game/interface/menus/MainMenu.cpp:740
 namespace ns_LoginFunctions_GetBnetServerStatus {
 void BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(char*, void*);
 extern char LoginFunctions_BnetServerStatusCallback[];
@@ -1693,7 +1693,7 @@ void LoginFunctions_GetBnetServerStatus()
 }
 }   // namespace ns_LoginFunctions_GetBnetServerStatus
 
-// @f4 0x1412a35b0
+// @f4 0x1412a35b0  game/interface/menus/MainMenu.cpp:679
 namespace ns_LoginFunctions_BasicAuthCallback {
 void BSPlatform_BSBethesdaPlatform_GetMOTDAsync(char*, void*);
 void BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(char*, void*);
@@ -1728,7 +1728,7 @@ void LoginFunctions_BasicAuthCallback(int aResult)
 }
 }   // namespace ns_LoginFunctions_BasicAuthCallback
 
-// @f4 0x1412a3650
+// @f4 0x1412a3650  game/interface/menus/MainMenu.cpp:794
 namespace ns_LoginFunctions_FirstPartyLinkCallback {
 namespace BSPlatform {
 enum BNetResult : int;
@@ -1755,7 +1755,7 @@ void LoginFunctions_FirstPartyLinkCallback(BSPlatform::BNetResult aeResult)
 }
 }   // namespace ns_LoginFunctions_FirstPartyLinkCallback
 
-// @f4 0x1412a3680
+// @f4 0x1412a3680  game/interface/menus/MainMenu.cpp:810
 namespace ns_LoginFunctions_RequestEulaDocs {
 extern const void* std_Func_impl_vftable_lambda_c917cf2a[];
 
@@ -1794,7 +1794,7 @@ void LoginFunctions_RequestEulaDocs()
 }
 }   // namespace ns_LoginFunctions_RequestEulaDocs
 
-// @f4 0x1412a39c0
+// @f4 0x1412a39c0  game/interface/menus/MainMenu.cpp:863
 #pragma push_macro("LocalEulaArray")
 #pragma push_macro("LocalObjectInterface")
 #pragma push_macro("LocalValue")
@@ -1867,7 +1867,7 @@ void ModManager::LoginFunctions_EnterEulaScreen()
 #pragma pop_macro("LocalObjectInterface")
 #pragma pop_macro("LocalValue")
 
-// @f4 0x1412a3ac0
+// @f4 0x1412a3ac0  game/interface/menus/MainMenu.cpp:870
 namespace ns_LoginFunctions_AcceptLegalDocument {
 void BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(char*, uint32_t, void*);
 extern char std_Func_impl_vftable_lambda_a83b60c3[];
@@ -1892,7 +1892,7 @@ void LoginFunctions_AcceptLegalDocument(int aiLegalDocIndex)
 }
 }   // namespace ns_LoginFunctions_AcceptLegalDocument
 
-// @f4 0x1412a3b00
+// @f4 0x1412a3b00  game/interface/menus/MainMenu.cpp:926
 namespace ns_LoginFunctions_LinkAccount {
 void* BSSystemUtility_QInstance();
 void LoginFunctions_SteamAuthLinkCallback();
@@ -1913,7 +1913,7 @@ void LoginFunctions_LinkAccount()
 }
 }   // namespace ns_LoginFunctions_LinkAccount
 
-// @f4 0x1412a3b30
+// @f4 0x1412a3b30  game/interface/menus/MainMenu.cpp:941
 namespace ns_LoginFunctions_DoStandardLogin {
 namespace Scaleform { namespace GFx {
 class Value
@@ -1966,7 +1966,7 @@ namespace LoginFunctions
 }
 }   // namespace ns_LoginFunctions_DoStandardLogin
 
-// @f4 0x1412a4060
+// @f4 0x1412a4060  game/interface/menus/MainMenu.cpp:1050
 namespace ns_LoginFunctions_LoginCallback {
 extern "C" void* BSSystemUtility_QInstance();
 extern "C" void BSSystemUtility_AuthenticateUser(void* self);
@@ -2014,7 +2014,7 @@ extern "C" void LoginFunctions_LoginCallback(int aeResult)
 }
 }   // namespace ns_LoginFunctions_LoginCallback
 
-// @f4 0x1412a4130
+// @f4 0x1412a4130  game/interface/menus/MainMenu.cpp:1075
 namespace ns_LoginFunctions_LinkFirstPartyToBnet {
 struct Manager
 {
@@ -2049,7 +2049,7 @@ void LoginFunctions_LinkFirstPartyToBnet(int aeResult)
 }
 }   // namespace ns_LoginFunctions_LinkFirstPartyToBnet
 
-// @f4 0x1412a4320
+// @f4 0x1412a4320  game/interface/menus/MainMenu.cpp:1105
 namespace ns_LoginFunctions_ReturnToLoginAfterFailure {
 struct MenuValueInterface
 {
@@ -2092,7 +2092,7 @@ void LoginFunctions_ReturnToLoginAfterFailure(int aResult)
 }
 }   // namespace ns_LoginFunctions_ReturnToLoginAfterFailure
 
-// @f4 0x1412a4420
+// @f4 0x1412a4420  game/interface/menus/MainMenu.cpp:1139
 namespace ns_LoginFunctions_VirtualKeyboardDone {
 extern unsigned char LoginFunctions_bUsingVirtualKeyboard;
 extern unsigned char LoginFunctions_strEnteredText[];
@@ -2105,7 +2105,7 @@ void LoginFunctions_VirtualKeyboardDone(void* apArg1, void* apEnteredText)
 }
 }   // namespace ns_LoginFunctions_VirtualKeyboardDone
 
-// @f4 0x1412a4450
+// @f4 0x1412a4450  game/interface/menus/MainMenu.cpp:1146
 namespace ns_LoginFunctions_Update {
 struct MovieObjectInterface;
 
@@ -2177,7 +2177,7 @@ void LoginFunctions_Update()
 }
 }   // namespace ns_LoginFunctions_Update
 
-// @f4 0x1412a4700
+// @f4 0x1412a4700  game/interface/menus/MainMenu.cpp:813
 namespace ns_MainMenu_lambda_c917cf2a_operator_call {
 extern unsigned char LoginFunctions_LegalDocsA[];
 
@@ -2193,7 +2193,7 @@ void MainMenu_lambda_c917cf2a_operator_call(void*, uint32_t aeResult, void*, voi
 }
 }   // namespace ns_MainMenu_lambda_c917cf2a_operator_call
 
-// @f4 0x1412a4740
+// @f4 0x1412a4740  game/interface/menus/MainMenu.cpp:818
 namespace ns_MainMenu_lambda_c917cf2a_helper_func_cdecl {
 extern unsigned char LoginFunctions_LegalDocsA[];
 
@@ -2209,7 +2209,7 @@ void MainMenu_lambda_c917cf2a_helper_func_cdecl(uint32_t aeResult, void*, void* 
 }
 }   // namespace ns_MainMenu_lambda_c917cf2a_helper_func_cdecl
 
-// @f4 0x1412a49b0
+// @f4 0x1412a49b0  game/interface/menus/MainMenu.cpp:1006
 namespace ns_MainMenu_lambda_6d435926_ctor {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -2245,7 +2245,7 @@ Obj::Obj(const Obj& _AstrEmailAddress) {
 }
 }   // namespace ns_MainMenu_lambda_6d435926_ctor
 
-// @f4 0x1412a4cf0
+// @f4 0x1412a4cf0  game/interface/menus/MainMenu.cpp:1165
 namespace ns_LoginFunctions_Cleanup {
 extern unsigned int LoginFunctions_ManagerObj_Type;
 extern unsigned __int64 LoginFunctions_ManagerObj_mValue_IValue;
@@ -2273,7 +2273,7 @@ void LoginFunctions_Cleanup()
 }
 }   // namespace ns_LoginFunctions_Cleanup
 
-// @f4 0x1412a4d80
+// @f4 0x1412a4d80  game/interface/menus/MainMenu.cpp:1601
 namespace ns_MainMenu_lambda_c9ce6a58_operator_call {
 char* InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
@@ -2287,7 +2287,7 @@ void MainMenu_lambda_c9ce6a58_operator_call(char* self, uint8_t aResult)
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_operator_call
 
-// @f4 0x1412a4dc0
+// @f4 0x1412a4dc0  game/interface/menus/MainMenu.cpp:1603
 namespace ns_MainMenu_lambda_c9ce6a58_helper_func_cdecl {
 // The menu object the call returns.  src: reasoned name
 extern "C" void* InterfaceStrings_QMainMenu();
@@ -2305,7 +2305,7 @@ void MainMenu_lambda_c9ce6a58_helper_func_cdecl(uint8_t aResult)
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_helper_func_cdecl
 
-// @f4 0x1412a4e10
+// @f4 0x1412a4e10  game/interface/menus/MainMenu.cpp:1641
 namespace ns_MainMenu_lambda_c4414c9f_operator_call {
 struct Result1;
 
@@ -2340,7 +2340,7 @@ void MainMenu_lambda_c4414c9f_operator_call()
 }
 }   // namespace ns_MainMenu_lambda_c4414c9f_operator_call
 
-// @f4 0x1412a4ec0
+// @f4 0x1412a4ec0  game/interface/menus/MainMenu.cpp:2469
 namespace ns_MainMenu_lambda_2018f1bf_operator_call {
 extern unsigned char MainMenu_ValidateUserFinishedFS[];
 
@@ -2355,7 +2355,7 @@ void MainMenu_lambda_2018f1bf_operator_call(void*, uint8_t aChanged)
 }
 }   // namespace ns_MainMenu_lambda_2018f1bf_operator_call
 
-// @f4 0x1412a4f00
+// @f4 0x1412a4f00  game/interface/menus/MainMenu.cpp:2475
 namespace ns_MainMenu_lambda_2018f1bf_helper_func_cdecl {
 extern unsigned char MainMenu_ValidateUserFinishedFS[];
 
@@ -2370,7 +2370,7 @@ void MainMenu_lambda_2018f1bf_helper_func_cdecl(uint8_t aChanged)
 }
 }   // namespace ns_MainMenu_lambda_2018f1bf_helper_func_cdecl
 
-// @f4 0x1412a4f60
+// @f4 0x1412a4f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_lambda_f8de4c7a_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2392,7 +2392,7 @@ bool MainMenu_lambda_f8de4c7a_operator_call(HandleOwner* owner, void** aHandle)
 }
 }   // namespace ns_MainMenu_lambda_f8de4c7a_operator_call
 
-// @f4 0x1412a4fe0
+// @f4 0x1412a4fe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_lambda_d0b6555d_operator_call {
 struct Resource;
 struct ResourceRegistry;
@@ -2423,7 +2423,7 @@ bool MainMenu_lambda_d0b6555d_operator_call(const ResourceVisitor* visitor, Reso
 }
 }   // namespace ns_MainMenu_lambda_d0b6555d_operator_call
 
-// @f4 0x1412a5070
+// @f4 0x1412a5070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_lambda_66327069_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2436,7 +2436,7 @@ bool MainMenu_lambda_66327069_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MainMenu_lambda_66327069_operator_call
 
-// @f4 0x1412a5090
+// @f4 0x1412a5090  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -2446,7 +2446,7 @@ bool MainMenu_lambda_66327069_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x1412a50e0
+// @f4 0x1412a50e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_lambda_5e6c7bce_operator_call {
 struct Object
 {
@@ -2477,7 +2477,7 @@ uint32_t s = obj->flags & 0x70000000; if (s == 0x10000000 || s == 0x20000000)
 }
 }   // namespace ns_MainMenu_lambda_5e6c7bce_operator_call
 
-// @f4 0x1412a5130
+// @f4 0x1412a5130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_lambda_5e6c7bce_helper_func_cdecl {
 struct QueuedEntryState
 {
@@ -2508,7 +2508,7 @@ bool MainMenu_lambda_5e6c7bce_helper_func_cdecl(QueuedEntryState** aHandle)
 }
 }   // namespace ns_MainMenu_lambda_5e6c7bce_helper_func_cdecl
 
-// @f4 0x1412a51e0
+// @f4 0x1412a51e0  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu {
 // The callable as the source holds it: the flags and two pointers.  src: reasoned name
 struct SourceCallable {
@@ -2561,7 +2561,7 @@ ImplObject* MakeImplObject(ImplObject* self, const SourceBundle* _Val)
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu
 
-// @f4 0x1412a5280
+// @f4 0x1412a5280  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -2597,7 +2597,7 @@ Obj::Obj(const Obj& _Val) {
 }
 }   // namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu
 
-// @f4 0x1412a5350
+// @f4 0x1412a5350  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_2 {
 extern "C" uint8_t std_Func_impl_vftable_lambda_6d435926;
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* boundObject, void* closure, void* extra);
@@ -2647,7 +2647,7 @@ FunctionObject* std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu(F
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_2
 
-// @f4 0x1412a53f0
+// @f4 0x1412a53f0  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu_2 {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -2683,7 +2683,7 @@ Obj::Obj(const Obj& _Val) {
 }
 }   // namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu_2
 
-// @f4 0x1412a5440
+// @f4 0x1412a5440  VC/xrefwrap:415
 namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -2719,7 +2719,7 @@ Obj::Obj(const Obj& _Val) {
 }
 }   // namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_MainMenu
 
-// @f4 0x1412a5490
+// @f4 0x1412a5490  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6d435926 {
 void std_Func_class_Do_alloc_lambda_6d435926(char*, char*, uint64_t*);
 
@@ -2732,7 +2732,7 @@ char* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6d435926
 
-// @f4 0x1412a5a70
+// @f4 0x1412a5a70  VC/xmemory0:22
 namespace ns_std_Allocate_Callable_fun_BSExternalServerStatusInfo {
 // std_Allocate_Callable_fun_BSExternalServerStatusInfo: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2769,7 +2769,7 @@ Item* std_Allocate_Callable_fun_BSExternalServerStatusInfo(size_t _Count)
 }
 }   // namespace ns_std_Allocate_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a5ae0
+// @f4 0x1412a5ae0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_6d435926 {
 // std_Allocate_lambda_6d435926: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2809,7 +2809,7 @@ Item* std_Allocate_lambda_6d435926(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_6d435926
 
-// @f4 0x1412a5b50
+// @f4 0x1412a5b50  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_a83b60c3 {
 // std_Allocate_lambda_a83b60c3: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2845,7 +2845,7 @@ Item* std_Allocate_lambda_a83b60c3(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_a83b60c3
 
-// @f4 0x1412a5bc0
+// @f4 0x1412a5bc0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_c4414c9f {
 extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager instance  // src: PDB 1.10.155
 extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager init fence  // src: PDB 1.10.155
@@ -2878,7 +2878,7 @@ void* std_Allocate_lambda_c4414c9f(unsigned __int64 _Count, void*)
 }
 }   // namespace ns_std_Allocate_lambda_c4414c9f
 
-// @f4 0x1412a5c30
+// @f4 0x1412a5c30  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_c917cf2a {
 // std_Allocate_lambda_c917cf2a: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2914,7 +2914,7 @@ Item* std_Allocate_lambda_c917cf2a(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_c917cf2a
 
-// @f4 0x1412a5cf0
+// @f4 0x1412a5cf0  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_lambda_c917cf2a {
 float BSTArray_CopyTo_BSLegalDocument(char*, char*);
 float LoginFunctions_PopulateEULA(float);
@@ -2932,7 +2932,7 @@ float std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, 
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_c917cf2a
 
-// @f4 0x1412a5d50
+// @f4 0x1412a5d50  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_6d435926 {
 // src: PC_PDB_2019 0x1412a5d50
 extern "C" {
@@ -3000,7 +3000,7 @@ Obj::Obj(const Obj& o) {
 }
 }   // namespace ns_MainMenu_lambda_6d435926_ctor_2
 
-// @f4 0x1412a6200
+// @f4 0x1412a6200  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_MainMenu_g_pMainMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -3024,7 +3024,7 @@ Registration* TMenuFactory_MainMenu_g_pMainMenuNameA_ctor(Registration* registra
 }
 }   // namespace ns_TMenuFactory_MainMenu_g_pMainMenuNameA_ctor
 
-// @f4 0x1412a6280
+// @f4 0x1412a6280  VC/xrefwrap:409
 namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -3060,7 +3060,7 @@ Obj::Obj(const Obj& _Right) {
 }
 }   // namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu
 
-// @f4 0x1412a62d0
+// @f4 0x1412a62d0  VC/xrefwrap:404
 namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu_2 {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
@@ -3096,7 +3096,7 @@ Obj::Obj(const Obj& _Right) {
 }
 }   // namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu_2
 
-// @f4 0x1412a6390
+// @f4 0x1412a6390  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_3 {
 extern "C" uint8_t std_Func_impl_vftable_lambda_6d435926;
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* boundObject, void* closure, void* extra);
@@ -3227,7 +3227,7 @@ extern "C" void std_Callable_obj_lambda_6d435926_0_dtor(Scaleform_GFx_Value_SetU
 }
 }   // namespace ns_std_Callable_obj_lambda_6d435926_0_dtor
 
-// @f4 0x1412a6640
+// @f4 0x1412a6640  VC/functional:516
 namespace ns_std_Func_class_dtor_MainMenu {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -3260,7 +3260,7 @@ void std_Func_class_dtor_MainMenu(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_MainMenu
 
-// @f4 0x1412a6710
+// @f4 0x1412a6710  VC/functional:637
 struct ObjectStub
 {
     void *unk00;
@@ -3287,7 +3287,7 @@ void ObjectStub::std_function_dtor_BSExternalServerStatusInfo()
     }
 }
 
-// @f4 0x1412a6800
+// @f4 0x1412a6800  game/interface/menus/MainMenu.cpp:350
 struct nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Settings
 {
     uint8_t unk00[0x25];
@@ -3319,13 +3319,13 @@ void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object::nsMainMenu
     }
 }
 
-// @f4 0x1412a6830
+// @f4 0x1412a6830  game/interface/menus/MainMenu.cpp:287
 // Does nothing (an empty override or callback).
 void nsMainMenu_DeviceSelectCallback_operator_call()
 {
 }
 
-// @f4 0x1412a6840
+// @f4 0x1412a6840  game/interface/menus/MainMenu.cpp:308
 // Does nothing (an empty override or callback).
 void nsMainMenu_NoDurangoUserSignedInCallback_operator_call()
 {
@@ -3663,7 +3663,7 @@ void* IMessageBoxCallback::nsMainMenu_NoDurangoUserSignedInCallback_scalar_delet
 }
 }   // namespace ns_nsMainMenu_NoDurangoUserSignedInCallback_scalar_deleting_dtor
 
-// @f4 0x1412a6c80
+// @f4 0x1412a6c80  bssystemutilities/BSSystemUtility.h:236
 void std_function_void_cdecl_void_operator_assign(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -3686,7 +3686,7 @@ void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
     }
 }
 
-// @f4 0x1412a6ce0
+// @f4 0x1412a6ce0  game/interface/menus/MainMenu.cpp:264
 namespace ns_nsMainMenu_TriggerMainMenuMusic {
 extern const char str_empty[];
 extern char* nsMainMenu_strMainMenuMusicFilename_pString;
@@ -3727,7 +3727,7 @@ void nsMainMenu_TriggerMainMenuMusic() {
 }
 }   // namespace ns_nsMainMenu_TriggerMainMenuMusic
 
-// @f4 0x1412a6da0
+// @f4 0x1412a6da0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_fun_BSExternalServerStatusInfo {
 extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
 extern char MemoryManager_Instance_cbuffer;
@@ -3757,7 +3757,7 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSExternalServerStatusInfo(Copyab
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a6e10
+// @f4 0x1412a6e10  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_6d435926 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3840,7 +3840,7 @@ FuncImpl* CopyFunc(FuncImpl* src, FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_6d435926
 
-// @f4 0x1412a6ec0
+// @f4 0x1412a6ec0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a83b60c3 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3875,7 +3875,7 @@ Object* std_Func_impl_Copy_lambda_a83b60c3(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a83b60c3
 
-// @f4 0x1412a6f30
+// @f4 0x1412a6f30  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_c4414c9f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3908,7 +3908,7 @@ Object* std_Func_impl_Copy_lambda_c4414c9f(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c4414c9f
 
-// @f4 0x1412a6f90
+// @f4 0x1412a6f90  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_c917cf2a {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3941,7 +3941,7 @@ Object* std_Func_impl_Copy_lambda_c917cf2a(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c917cf2a
 
-// @f4 0x1412a6ff0
+// @f4 0x1412a6ff0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_Callable_fun_BSExternalServerStatusInfo {
 // src: RTTI. std::_Func_impl<std::_Callable_fun<void (*)(BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSExternalServerStatusInfo&)>, std::allocator<std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSExternalServerStatusInfo&)>>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
@@ -3985,7 +3985,7 @@ void BNetServerStatusCallbackFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a7050
+// @f4 0x1412a7050  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_6d435926 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_6d435926...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -4029,7 +4029,7 @@ void Lambda6d435926FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_6d435926
 
-// @f4 0x1412a70b0
+// @f4 0x1412a70b0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_a83b60c3 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a83b60c3...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -4073,7 +4073,7 @@ void Lambdaa83b60c3FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a83b60c3
 
-// @f4 0x1412a7110
+// @f4 0x1412a7110  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_c4414c9f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c4414c9f...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -4117,7 +4117,7 @@ void Lambdac4414c9fFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c4414c9f
 
-// @f4 0x1412a7170
+// @f4 0x1412a7170  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_c917cf2a {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c917cf2a...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -4161,13 +4161,13 @@ void Lambdac917cf2aFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c917cf2a
 
-// @f4 0x1412a71d0
+// @f4 0x1412a71d0  VC/functional:239
 void std_Func_impl_Do_call_Callable_fun_BSExternalServerStatusInfo(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
 
-// @f4 0x1412a71f0
+// @f4 0x1412a71f0  VC/functional:239
 void MainMenu_lambda_6d435926_operator_call(void* self, int value, void* ptr);
 
 void std_Func_impl_Do_call_lambda_6d435926(void* self, int* _V0, void** _V1)
@@ -4175,7 +4175,7 @@ void std_Func_impl_Do_call_lambda_6d435926(void* self, int* _V0, void** _V1)
     MainMenu_lambda_6d435926_operator_call((char*)self + 8, *_V0, *_V1);
 }
 
-// @f4 0x1412a7200
+// @f4 0x1412a7200  VC/functional:239
 void MainMenu_lambda_a83b60c3_operator_call(void* self, int value, void* ptr);
 
 void std_Func_impl_Do_call_lambda_a83b60c3(void* self, int* _V0, void** _V1)
@@ -4183,7 +4183,7 @@ void std_Func_impl_Do_call_lambda_a83b60c3(void* self, int* _V0, void** _V1)
     MainMenu_lambda_a83b60c3_operator_call((char*)self + 8, *_V0, *_V1);
 }
 
-// @f4 0x1412a7210
+// @f4 0x1412a7210  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_c4414c9f {
 struct Object;
 
@@ -4201,7 +4201,7 @@ void std_Func_impl_Do_call_lambda_c4414c9f(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_c4414c9f
 
-// @f4 0x1412a7220
+// @f4 0x1412a7220  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_c917cf2a {
 float BSTArray_CopyTo_BSLegalDocument(char*, char*);
 float LoginFunctions_PopulateEULA(float);
@@ -4219,7 +4219,7 @@ float std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, ch
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_c917cf2a
 
-// @f4 0x1412a72e0
+// @f4 0x1412a72e0  VC/functional:239
 namespace ns_std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo {
 struct UnkObject {
     uint64_t unk00;
@@ -4231,7 +4231,7 @@ void* std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo(UnkObject* self)
 }
 }   // namespace ns_std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a72f0
+// @f4 0x1412a72f0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_6d435926 {
 struct UnkObject {
     uint64_t unk00;
@@ -4243,7 +4243,7 @@ void* std_Func_impl_Get_lambda_6d435926(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_6d435926
 
-// @f4 0x1412a7300
+// @f4 0x1412a7300  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_a83b60c3 {
 struct UnkObject {
     uint64_t unk00;
@@ -4255,7 +4255,7 @@ void* std_Func_impl_Get_lambda_a83b60c3(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_a83b60c3
 
-// @f4 0x1412a7310
+// @f4 0x1412a7310  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_c4414c9f {
 struct UnkObject {
     uint64_t unk00;
@@ -4267,7 +4267,7 @@ void* std_Func_impl_Get_lambda_c4414c9f(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_c4414c9f
 
-// @f4 0x1412a7320
+// @f4 0x1412a7320  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_c917cf2a {
 struct UnkObject {
     uint64_t unk00;
@@ -4279,7 +4279,7 @@ void* std_Func_impl_Get_lambda_c917cf2a(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_c917cf2a
 
-// @f4 0x1412a7330
+// @f4 0x1412a7330  VC/functional:516
 struct ObjectWithPointer18 {
   void *unk00;
   void *unk08;
@@ -4291,7 +4291,7 @@ bool std_Func_class_Local_BSExternalServerStatusInfo(ObjectWithPointer18 *object
   return object->pointer18 == object;
 }
 
-// @f4 0x1412a7340
+// @f4 0x1412a7340  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_fun_BSExternalServerStatusInfo {
 extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
 extern char MemoryManager_Instance_cbuffer;
@@ -4321,7 +4321,7 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSExternalServerStatusInfo(Copyab
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a73b0
+// @f4 0x1412a73b0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_6d435926 {
 // The lambda wrapper's vtable.  src: RTTI (??_7?$_Func_impl@U?$_Callable_obj@V<lambda_...)
 extern "C" unsigned char std_Func_impl_vftable_lambda_6d435926[];
@@ -4402,7 +4402,7 @@ FuncImpl* CopyFunc(FuncImpl* src, FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_6d435926
 
-// @f4 0x1412a7460
+// @f4 0x1412a7460  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a83b60c3 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4437,7 +4437,7 @@ Object* std_Func_impl_Move_lambda_a83b60c3(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a83b60c3
 
-// @f4 0x1412a74d0
+// @f4 0x1412a74d0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_c4414c9f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4470,7 +4470,7 @@ Object* std_Func_impl_Move_lambda_c4414c9f(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c4414c9f
 
-// @f4 0x1412a7530
+// @f4 0x1412a7530  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_c917cf2a {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4503,7 +4503,7 @@ Object* std_Func_impl_Move_lambda_c917cf2a(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c917cf2a
 
-// @f4 0x1412a7590
+// @f4 0x1412a7590  VC/functional:514
 namespace ns_std_Func_class_Reset_Func_class {
 // An object whose first virtual entry produces the replacement value.  src: reasoned name
 class Object {
@@ -4535,7 +4535,7 @@ void std_Func_class_Reset_Func_class(Holder* self, Holder* _Right)
 }
 }   // namespace ns_std_Func_class_Reset_Func_class
 
-// @f4 0x1412a75f0
+// @f4 0x1412a75f0  VC/functional:239
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 
 class BGSProcedureRangeExecState
@@ -4549,7 +4549,7 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 }
 
-// @f4 0x1412a7600
+// @f4 0x1412a7600  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_6d435926_RTTI_Type_Descriptor[];
@@ -4559,7 +4559,7 @@ void* std_Func_impl_Target_type_lambda_6d435926()
     return lambda_6d435926_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1412a7610
+// @f4 0x1412a7610  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_a83b60c3_RTTI_Type_Descriptor[];
@@ -4569,7 +4569,7 @@ void* std_Func_impl_Target_type_lambda_a83b60c3()
     return lambda_a83b60c3_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1412a7620
+// @f4 0x1412a7620  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_c4414c9f_RTTI_Type_Descriptor[];
@@ -4579,7 +4579,7 @@ void* std_Func_impl_Target_type_lambda_c4414c9f()
     return lambda_c4414c9f_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1412a7630
+// @f4 0x1412a7630  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_c917cf2a_RTTI_Type_Descriptor[];
@@ -4589,7 +4589,7 @@ void* std_Func_impl_Target_type_lambda_c917cf2a()
     return lambda_c917cf2a_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1412a7640
+// @f4 0x1412a7640  VC/functional:516
 namespace ns_std_Func_class_Tidy_MainMenu {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4622,7 +4622,7 @@ void std_Func_class_Tidy_MainMenu(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_MainMenu
 
-// @f4 0x1412a7670
+// @f4 0x1412a7670  VC/xmemory0:590
 namespace ns_std_allocator_allocate_Callable_fun_BSExternalServerStatusInfo {
 class MemoryManager;
 class GameAllocator;
@@ -4653,7 +4653,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a76e0
+// @f4 0x1412a76e0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_6d435926 {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4679,7 +4679,7 @@ void* std_allocator_allocate_lambda_6d435926(void* self, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_6d435926
 
-// @f4 0x1412a7750
+// @f4 0x1412a7750  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_a83b60c3 {
 // Allocator for a standard container of 16-byte elements on the game heap: allocates room for a count of elements,
 // reporting bad_alloc on overflow or failure (zero elements give null).
@@ -4723,7 +4723,7 @@ Element16* HeapAllocator::std_allocator_allocate_lambda_a83b60c3(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_a83b60c3
 
-// @f4 0x1412a77c0
+// @f4 0x1412a77c0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_c4414c9f {
 // std_allocator_allocate_lambda_c4414c9f: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4764,7 +4764,7 @@ Item* Allocator::std_allocator_allocate_lambda_c4414c9f(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_c4414c9f
 
-// @f4 0x1412a7830
+// @f4 0x1412a7830  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_c917cf2a {
 // std_allocator_allocate_lambda_c917cf2a: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4805,7 +4805,7 @@ Item* Allocator::std_allocator_allocate_lambda_c917cf2a(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_c917cf2a
 
-// @f4 0x1412a78a0
+// @f4 0x1412a78a0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo {
 class MemoryManager;
 
@@ -4824,7 +4824,7 @@ void std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo(void*, voi
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo
 
-// @f4 0x1412a78e0
+// @f4 0x1412a78e0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_6d435926 {
 class MemoryManager;
 
@@ -4843,7 +4843,7 @@ void std_allocator_deallocate_lambda_6d435926(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_6d435926
 
-// @f4 0x1412a7920
+// @f4 0x1412a7920  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_a83b60c3 {
 class MemoryManager;
 
@@ -4862,7 +4862,7 @@ void std_allocator_deallocate_lambda_a83b60c3(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a83b60c3
 
-// @f4 0x1412a7960
+// @f4 0x1412a7960  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_c4414c9f {
 class MemoryManager;
 
@@ -4881,7 +4881,7 @@ void std_allocator_deallocate_lambda_c4414c9f(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c4414c9f
 
-// @f4 0x1412a79a0
+// @f4 0x1412a79a0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_c917cf2a {
 class MemoryManager;
 
@@ -4900,7 +4900,7 @@ void std_allocator_deallocate_lambda_c917cf2a(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c917cf2a
 
-// @f4 0x142acdae0
+// @f4 0x142acdae0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu {
 struct HandleObject;
 
@@ -4929,7 +4929,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu
 
-// @f4 0x142acdb10
+// @f4 0x142acdb10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4938,7 +4938,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142acdb20
+// @f4 0x142acdb20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4952,7 +4952,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142acdb70
+// @f4 0x142acdb70  game/interface/menus/MainMenu.cpp:94
 namespace ns_init_MainMenu_LaunchDurangoUserSignIn {
 class BSFixedString;
 
@@ -4968,7 +4968,7 @@ void init_MainMenu_LaunchDurangoUserSignIn()
 }
 }   // namespace ns_init_MainMenu_LaunchDurangoUserSignIn
 
-// @f4 0x142acdba0
+// @f4 0x142acdba0  game/interface/menus/MainMenu.cpp:96
 namespace ns_init_MainMenu_LoadSaveListFinishedFS {
 // init_MainMenu_LoadSaveListFinishedFS: static initialiser for the "LoadSaveListFinishedFS" node name string; schedules its
 // release at exit.
@@ -4986,7 +4986,7 @@ int init_MainMenu_LoadSaveListFinishedFS()
 }
 }   // namespace ns_init_MainMenu_LoadSaveListFinishedFS
 
-// @f4 0x142acdc00
+// @f4 0x142acdc00  game/interface/menus/MainMenu.cpp:93
 namespace ns_init_MainMenu_RefreshUserNameAndIconFS {
 class BSFixedString;
 
@@ -5002,7 +5002,7 @@ void init_MainMenu_RefreshUserNameAndIconFS()
 }
 }   // namespace ns_init_MainMenu_RefreshUserNameAndIconFS
 
-// @f4 0x142acdc30
+// @f4 0x142acdc30  game/interface/menus/MainMenu.cpp:92
 namespace ns_init_MainMenu_UserSignEventFS {
 class BSFixedString;
 
@@ -5018,7 +5018,7 @@ void init_MainMenu_UserSignEventFS()
 }
 }   // namespace ns_init_MainMenu_UserSignEventFS
 
-// @f4 0x142acdc60
+// @f4 0x142acdc60  game/interface/menus/MainMenu.cpp:95
 namespace ns_init_MainMenu_ValidateUserFinishedFS {
 class BSFixedString;
 
@@ -5034,7 +5034,7 @@ void init_MainMenu_ValidateUserFinishedFS()
 }
 }   // namespace ns_init_MainMenu_ValidateUserFinishedFS
 
-// @f4 0x142acdc90
+// @f4 0x142acdc90  bscore/bscoremath.h:47
 extern float DEG_1_MainMenu;
 extern float real_41700000;
 extern float DEG_15_MainMenu;
@@ -5044,7 +5044,7 @@ void init_DEG_15_MainMenu()
 	DEG_15_MainMenu = real_41700000 * DEG_1_MainMenu;
 }
 
-// @f4 0x142acdcb0
+// @f4 0x142acdcb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MainMenu {
 extern float DEG_TO_RAD_MainMenu;
 extern float DEG_1_MainMenu;
@@ -5055,7 +5055,7 @@ void init_DEG_1_MainMenu()
 }
 }   // namespace ns_init_DEG_1_MainMenu
 
-// @f4 0x142acdcd0
+// @f4 0x142acdcd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MainMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5064,7 +5064,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MainMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MainMenu, 0);
 }
 
-// @f4 0x142acdce0
+// @f4 0x142acdce0  game/interface/menus/MainMenu.cpp:368
 namespace ns_init_LoginFunctions_LoginObj {
 void atexit_LoginFunctions_LoginObj();
 void atexit_atonexit(void (*cleanup)());
@@ -5076,7 +5076,7 @@ void init_LoginFunctions_LoginObj()
 }
 }   // namespace ns_init_LoginFunctions_LoginObj
 
-// @f4 0x142acdcf0
+// @f4 0x142acdcf0  game/interface/menus/MainMenu.cpp:367
 namespace ns_init_LoginFunctions_ManagerObj {
 void atexit_LoginFunctions_ManagerObj();
 void atexit_atonexit(void (*cleanup)());
@@ -5088,7 +5088,7 @@ void init_LoginFunctions_ManagerObj()
 }
 }   // namespace ns_init_LoginFunctions_ManagerObj
 
-// @f4 0x142acdd00
+// @f4 0x142acdd00  game/interface/menus/MainMenu.cpp:376
 namespace ns_init_LoginFunctions_DocsAcceptedA {
 extern unsigned char LoginFunctions_DocsAcceptedA[];
 extern unsigned char LoginFunctions_DocsAcceptedA_iSize[];
@@ -5105,7 +5105,7 @@ void init_LoginFunctions_DocsAcceptedA()
 }
 }   // namespace ns_init_LoginFunctions_DocsAcceptedA
 
-// @f4 0x142acdd30
+// @f4 0x142acdd30  game/interface/menus/MainMenu.cpp:375
 namespace ns_init_LoginFunctions_LegalDocsA {
 extern unsigned char LoginFunctions_LegalDocsA[];
 extern unsigned char LoginFunctions_LegalDocsA_iSize[];
@@ -5122,7 +5122,7 @@ void init_LoginFunctions_LegalDocsA()
 }
 }   // namespace ns_init_LoginFunctions_LegalDocsA
 
-// @f4 0x142acdee0
+// @f4 0x142acdee0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu {
 extern float fHk2BSScaleSC_MainMenu;
 extern float fBS2HkScaleSC_MainMenu;
@@ -5134,7 +5134,7 @@ float init_bhkConvert_fBS2HkScaleSC_MainMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MainMenu
 
-// @f4 0x142acdf00
+// @f4 0x142acdf00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MainMenu {
 extern float DEG_15_MainMenu;
 extern float fMaxAngleToConsiderForwardC_MainMenu;
@@ -5145,7 +5145,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MainMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MainMenu
 
-// @f4 0x142acdf20
+// @f4 0x142acdf20  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MainMenu {
 extern float DEG_1_MainMenu;
 extern float fSmallAngleS_MainMenu;
@@ -5156,7 +5156,7 @@ void init_Movement_Constants_fSmallAngleS_MainMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MainMenu
 
-// @f4 0x142acdf40
+// @f4 0x142acdf40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MainMenu {
 extern float DEG_1_MainMenu;
 extern float fSmallAngleSpeedS_MainMenu;
@@ -5167,7 +5167,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MainMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MainMenu
 
-// @f4 0x142acdf60
+// @f4 0x142acdf60  game/interface/menus/MainMenu.cpp:85
 namespace ns_init_g_MainMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -5186,7 +5186,7 @@ uint64_t init_g_MainMenuFactory()
 }
 }   // namespace ns_init_g_MainMenuFactory
 
-// @f4 0x142ace1e0
+// @f4 0x142ace1e0  game/interface/menus/MainMenu.cpp:389
 namespace ns_init_LoginFunctions_strDefaultEmail {
 void atexit_LoginFunctions_strDefaultEmail();
 void atexit_atonexit(void (*cleanup)());
@@ -5198,7 +5198,7 @@ void init_LoginFunctions_strDefaultEmail()
 }
 }   // namespace ns_init_LoginFunctions_strDefaultEmail
 
-// @f4 0x142ace1f0
+// @f4 0x142ace1f0  game/interface/menus/MainMenu.cpp:378
 namespace ns_init_LoginFunctions_strEnteredText {
 void atexit_LoginFunctions_strEnteredText();
 void atexit_atonexit(void (*cleanup)());
@@ -5210,7 +5210,7 @@ void init_LoginFunctions_strEnteredText()
 }
 }   // namespace ns_init_LoginFunctions_strEnteredText
 
-// @f4 0x142ace200
+// @f4 0x142ace200  game/interface/menus/MainMenu.cpp:392
 namespace ns_init_LoginFunctions_strLastPassword {
 void atexit_LoginFunctions_strLastPassword();
 void atexit_atonexit(void (*cleanup)());
@@ -5222,7 +5222,7 @@ void init_LoginFunctions_strLastPassword()
 }
 }   // namespace ns_init_LoginFunctions_strLastPassword
 
-// @f4 0x142ace210
+// @f4 0x142ace210  game/interface/menus/MainMenu.cpp:391
 namespace ns_init_LoginFunctions_strLastUsername {
 void atexit_LoginFunctions_strLastUsername();
 void atexit_atonexit(void (*cleanup)());
@@ -5234,7 +5234,7 @@ void init_LoginFunctions_strLastUsername()
 }
 }   // namespace ns_init_LoginFunctions_strLastUsername
 
-// @f4 0x142ace220
+// @f4 0x142ace220  game/interface/menus/MainMenu.cpp:255
 void atexit_nsMainMenu_strMainMenuMusicFilename();
 void atexit_atonexit(void (*cleanup)());
 
@@ -5244,7 +5244,7 @@ void init_nsMainMenu_strMainMenuMusicFilename()
     atexit_atonexit(atexit_nsMainMenu_strMainMenuMusicFilename);
 }
 
-// @f4 0x142ace3b0
+// @f4 0x142ace3b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MainMenu {
 extern float fBS2HkScaleSC_MainMenu;
 extern float vBS2HkScaleSC_MainMenu;
@@ -5259,7 +5259,7 @@ void init_bhkConvert_vBS2HkScaleSC_MainMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MainMenu
 
-// @f4 0x142ace3e0
+// @f4 0x142ace3e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MainMenu {
 extern float fHk2BSScaleSC_MainMenu;
 extern float vHk2BSScaleSC_MainMenu;

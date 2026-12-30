@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ab0a60
+// @f4 0x141ab0a60  Havok/common/base/math/matrix/hkMatrix3d.cpp:140
 namespace ns_hkMatrix3d_isApproximatelyEqual {
 // src: PC_PDB_2019 0x141ab0a60
 
@@ -47,7 +47,7 @@ bool hkMatrix3d::isApproximatelyEqual(const hkMatrix3d& m, double zero) const
 }
 }   // namespace ns_hkMatrix3d_isApproximatelyEqual
 
-// @f4 0x141ab0b70
+// @f4 0x141ab0b70  Havok/common/base/math/matrix/hkMatrix3d.cpp:151
 namespace ns_hkMatrix3d_isApproximatelyEqualSimd {
 // src: PC_PDB_2019 0x141ab0b70
 // Havok/Common/Base/Math/Matrix/hkMatrix3d.cpp
@@ -90,7 +90,7 @@ bool hkMatrix3d::isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDoubl
 }
 }   // namespace ns_hkMatrix3d_isApproximatelyEqualSimd
 
-// @f4 0x141ab0c40
+// @f4 0x141ab0c40  Havok/common/base/math/matrix/hkMatrix3d.cpp:165
 // src: PC_PDB_2019 0x141ab0c40
 bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
 {
@@ -99,7 +99,7 @@ bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
     return matrix.isApproximatelyEqual(transposed, tolerance);
 }
 
-// @f4 0x141ab1590
+// @f4 0x141ab1590  Havok/common/base/math/matrix/hkMatrix3d.cpp:303
 namespace ns_hkMatrix3d_frobeniusNormSqr {
 // src: PC_PDB_2019 0x141ab1590
 class hkSimdDouble64
@@ -141,7 +141,7 @@ hkSimdDouble64 hkMatrix3d::frobeniusNormSqr() const
 }
 }   // namespace ns_hkMatrix3d_frobeniusNormSqr
 
-// @f4 0x141ab1640
+// @f4 0x141ab1640  Havok/common/base/math/matrix/hkMatrix3d.cpp:37
 // src: PC_PDB_2019 0x141ab1640
 void transpose(hkMatrix3d* self)
 {
@@ -159,7 +159,7 @@ void transpose(hkMatrix3d* self)
     self->getColumn<2>().m_quad.xy = _mm_unpacklo_pd(firstPair, secondPair);
 }
 
-// @f4 0x141ab1730
+// @f4 0x141ab1730  Havok/common/base/math/matrix/hkMatrix3d.cpp:68
 namespace ns_hkMatrix3d_setMul {
 
 
@@ -202,7 +202,7 @@ void hkMatrix3d::setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc)
 }
 }   // namespace ns_hkMatrix3d_setMul
 
-// @f4 0x141ab1e00
+// @f4 0x141ab1e00  Havok/common/base/math/matrix/hkMatrix3d.cpp:74
 namespace ns_hkMatrix3d_changeBasis {
 class hkMatrix3d;
 struct __declspec(align(32)) hkMatrix3d
@@ -233,7 +233,7 @@ void hkMatrix3d::changeBasis(void* r)
 }
 }   // namespace ns_hkMatrix3d_changeBasis
 
-// @f4 0x141ab1f20
+// @f4 0x141ab1f20  Havok/common/base/math/matrix/hkMatrix3d.cpp:235
 namespace ns_hkMatrix3d_mul {
 
 
@@ -257,7 +257,7 @@ void hkMatrix3d::mul(const hkMatrix3d& a)
 }
 }   // namespace ns_hkMatrix3d_mul
 
-// @f4 0x141ab1ff0
+// @f4 0x141ab1ff0  Havok/common/base/math/matrix/hkMatrix3d.cpp:14
 namespace ns_hkMatrix3d_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -297,7 +297,7 @@ bool hkMatrix3d::isOk() const
 }
 }   // namespace ns_hkMatrix3d_isOk
 
-// @f4 0x141ab20a0
+// @f4 0x141ab20a0  Havok/common/base/math/matrix/hkMatrix3d.cpp:243
 // src: PC_PDB_2019 0x141ab20a0
 hkSimdDouble64& hkMatrix3dGetDeterminant(const hkMatrix3d& matrix, hkSimdDouble64& result)
 {
@@ -309,7 +309,7 @@ hkSimdDouble64& hkMatrix3dGetDeterminant(const hkMatrix3d& matrix, hkSimdDouble6
     return result;
 }
 
-// @f4 0x141ab3470
+// @f4 0x141ab3470  Havok/common/base/math/matrix/hkMatrix3d.cpp:42
 namespace ns_hkMatrix3d_setMulMat3Mat3 {
 
 
@@ -352,7 +352,7 @@ void hkMatrix3d::hkMatrix3d_setMulMat3Mat3_2(const hkMatrix3d& aTb, const hkMatr
 }
 }   // namespace ns_hkMatrix3d_setMulMat3Mat3
 
-// @f4 0x141ab36e0
+// @f4 0x141ab36e0  Havok/common/base/math/matrix/hkMatrix3d.cpp:285
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -388,7 +388,7 @@ void constructSchurMatrixUnchecked_hkMatrix3d(const hkMatrix3d& M, int p, int q,
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ab3800
+// @f4 0x141ab3800  Havok/common/base/math/matrix/hkMatrix3d.cpp:298
 namespace ns_frobeniusNormSqr_hkMatrix3d {
 // src: PC_PDB_2019 0x141ab3800
 class hkSimdDouble64
@@ -429,7 +429,7 @@ hkSimdDouble64 frobeniusNormSqr_hkMatrix3d(const hkMatrix3d& M)
 }
 }   // namespace ns_frobeniusNormSqr_hkMatrix3d
 
-// @f4 0x141ab3df0
+// @f4 0x141ab3df0  Havok/common/base/math/matrix/hkmatrix3util.inl:414
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -449,7 +449,7 @@ void hkMatrix3UtilImpl_double_computeMulInverse(const hkMatrix3d& mtxA, const hk
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ab3f90
+// @f4 0x141ab3f90  Havok/common/base/math/matrix/hkmatrix3util.inl:220
 template<class T> class hkMatrix3UtilImpl {
 public:
     typedef typename hkRealTypes<T>::Matrix3 Matrix;
@@ -465,7 +465,7 @@ template<> void hkMatrix3UtilImpl<double>::_computeTransposeMul(const hkMatrix3d
     aTb.setCols(c0,c1,c2);
 }
 
-// @f4 0x141ab4370
+// @f4 0x141ab4370  Havok/common/base/math/matrix/hkMatrix3d.inl:103
 namespace ns_hkMatrix3d_getRows {
 
 
@@ -502,7 +502,7 @@ void hkMatrix3d::getRows(hkVector4d& r0, hkVector4d& r1, hkVector4d& r2) const
 }
 }   // namespace ns_hkMatrix3d_getRows
 
-// @f4 0x141ab4520
+// @f4 0x141ab4520  Havok/common/base/math/vector/hkvector4util.inl:869
 namespace ns_hkVector4UtilImpl_double_rotatePoints {
 struct __declspec(align(32)) hkVector4d {
     __m128d xy;

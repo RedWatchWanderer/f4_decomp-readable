@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141ddfba0
+// @f4 0x141ddfba0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:214
 namespace ns_finishLoadedObjecthkbAttachmentSetup {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbAttachmentSetup(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbAttachmentSetup
 
-// @f4 0x141ddfbc0
+// @f4 0x141ddfbc0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:220
 namespace ns_cleanupLoadedObjecthkbAttachmentSetup {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbAttachmentSetup(hkbAttachmentSetup* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentSetup
 
-// @f4 0x141ddfbd0
+// @f4 0x141ddfbd0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:224
 extern unsigned char hkbAttachmentSetup_vftable[];
 
 void* getVtablehkbAttachmentSetup()
@@ -50,7 +50,7 @@ void* getVtablehkbAttachmentSetup()
     return hkbAttachmentSetup_vftable;
 }
 
-// @f4 0x141ddfbe0
+// @f4 0x141ddfbe0  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ddfbe0
 struct hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor
 {
@@ -61,7 +61,7 @@ hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor::hkEnum_hkbAttachmentS
 {
 }
 
-// @f4 0x141ddfbf0
+// @f4 0x141ddfbf0  Havok/behavior/behavior/attachment/hkbAttachmentSetup.h:105
 namespace ns_hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag {
 struct hkbAttachmentSetup;
 
@@ -97,14 +97,14 @@ void* hkbAttachmentSetup_dtor(hkbAttachmentSetup* apArg1)
 }
 }   // namespace ns_hkbAttachmentSetup_dtor
 
-// @f4 0x141ddfc10
+// @f4 0x141ddfc10  Havok/behavior/behavior/attachment/hkbAttachmentSetup.h:22
 // src: PC_PDB_2019 0x141ddfc10  static void* hkbAttachmentSetup::operator new(unsigned __int64, void* p)
 void* hkbAttachmentSetup_operator_new_hkbAttachmentSetupReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141ddfc20
+// @f4 0x141ddfc20  Havok/behavior/behavior/attachment/hkbAttachmentSetup.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -148,7 +148,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbAttachmentSetup_scalar_deleting_dtor
 
-// @f4 0x142af99c0
+// @f4 0x142af99c0  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:204
 extern unsigned char hkbAttachmentSetup_Default[];
 extern unsigned char hkbAttachmentSetupEnums[];
 extern unsigned char hkbAttachmentSetupClass_Members[];
@@ -162,7 +162,7 @@ void init_hkbAttachmentSetupClass()
     hkClass_ctor(hkbAttachmentSetupClass, "hkbAttachmentSetup", hkReferencedObjectClass_2, 48, 0, 0, hkbAttachmentSetupEnums, 1, hkbAttachmentSetupClass_Members, 8, hkbAttachmentSetup_Default, 0, 0, 2);
 }
 
-// @f4 0x142af9a40
+// @f4 0x142af9a40  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:163
 extern uint64_t hkbAttachmentSetupAttachmentTypeEnum;
 extern uint64_t hkbAttachmentSetupClass_Members_7_m_enum;
 
@@ -171,7 +171,7 @@ void init_hkbAttachmentSetupClass_Members()
     hkbAttachmentSetupClass_Members_7_m_enum = hkbAttachmentSetupAttachmentTypeEnum;
 }
 
-// @f4 0x142af9a50
+// @f4 0x142af9a50  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:246
 namespace ns_init_hkbAttachmentSetupTypeInfo {
 extern const char* hkbAttachmentSetupTypeInfo;
 extern const char* hkbAttachmentSetupTypeInfo_m_scopedName;

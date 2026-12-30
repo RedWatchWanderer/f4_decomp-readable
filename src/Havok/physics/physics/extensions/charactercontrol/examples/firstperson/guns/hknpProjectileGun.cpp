@@ -90,7 +90,7 @@
 #include "types/hknpActivationMode.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x141f8c690
+// @f4 0x141f8c690  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:28
 namespace ns_hknpGunProjectile_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -104,7 +104,7 @@ void hknpGunProjectile_dtor(void* self)
 }
 }   // namespace ns_hknpGunProjectile_dtor
 
-// @f4 0x141f8c6b0
+// @f4 0x141f8c6b0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:34
 namespace ns_hknpGunProjectile_destroy {
 struct hknpGunProjectile {
     virtual void Unused0();
@@ -126,7 +126,7 @@ void hknpGunProjectile::destroy()
 }
 }   // namespace ns_hknpGunProjectile_destroy
 
-// @f4 0x141f8c6e0
+// @f4 0x141f8c6e0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:85
 namespace ns_hknpGunProjectile_setHitListening {
 class hknpWorld;
 void hknpWorld_enableBodyFlags(void* context, uint32_t id, uint32_t mask, uint32_t extra);
@@ -162,7 +162,7 @@ void hknpGunProjectile::hknpGunProjectile_setHitListening(hknpWorld* npWorld, bo
 }
 }   // namespace ns_hknpGunProjectile_setHitListening
 
-// @f4 0x141f8c740
+// @f4 0x141f8c740  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:43
 void* hknpWorld_enableBodyFlags(void* block, uint32_t size, uint32_t alignment, uint32_t flags);
 
 // When bit 2 of the flags at +0x10 is set, runs hknpWorld_enableBodyFlags on the block (the object's size at +0x14, alignment
@@ -175,7 +175,7 @@ void* hknpGunProjectile_addToWorld(const char* object, void* block)
     return block;
 }
 
-// @f4 0x141f8c770
+// @f4 0x141f8c770  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:53
 namespace ns_hknpGunProjectile_removeFromWorld {
 class hknpWorld;
 void hknpWorld_removeBodies(void* registry, uint32_t* handle, int first, int second);
@@ -191,7 +191,7 @@ void hknpGunProjectile_removeFromWorld(char* object, hknpWorld* npWorld)
 }
 }   // namespace ns_hknpGunProjectile_removeFromWorld
 
-// @f4 0x141f8c7b0
+// @f4 0x141f8c7b0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:76
 namespace ns_hknpGunProjectile_update {
 class hknpWorld;
 struct hknpGunProjectile {
@@ -217,7 +217,7 @@ void hknpGunProjectile::update(hknpWorld* npWorld, float timeStep)
 }
 }   // namespace ns_hknpGunProjectile_update
 
-// @f4 0x141f8c7e0
+// @f4 0x141f8c7e0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:104
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -282,7 +282,7 @@ void hknpGunProjectile::flyTrue(hknpWorld *npWorld, hknpBodyId bodyId,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f8ca90
+// @f4 0x141f8ca90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:62
 namespace ns_hknpGunProjectile_onDestroy {
 class hknpWorld;
 
@@ -303,7 +303,7 @@ void hknpGunProjectile::onDestroy(hknpWorld* npWorld)
 }
 }   // namespace ns_hknpGunProjectile_onDestroy
 
-// @f4 0x141f8caa0
+// @f4 0x141f8caa0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:67
 namespace ns_hknpGunProjectile_destroyBody {
 struct hknpGunProjectile;
 
@@ -325,7 +325,7 @@ void hknpGunProjectile_destroyBody(hknpGunProjectile* apArg1)
 }
 }   // namespace ns_hknpGunProjectile_destroyBody
 
-// @f4 0x141f8cad0
+// @f4 0x141f8cad0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:141
 namespace ns_hknpProjectileGun_ctor_hknpWorld {
 extern const void* const hknpProjectileGun_vftable[];
 extern const char str_ProjectileGun[];
@@ -379,7 +379,7 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
 }
 }   // namespace ns_hknpProjectileGun_ctor_hknpWorld
 
-// @f4 0x141f8cb50
+// @f4 0x141f8cb50  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:150
 namespace ns_hknpProjectileGun_ctor_hkFinishLoadedObjectFlag {
 struct hknpProjectileGun;
 
@@ -406,7 +406,7 @@ void* hknpProjectileGun_ctor(hknpProjectileGun* apArg1)
 }
 }   // namespace ns_hknpProjectileGun_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f8cb90
+// @f4 0x141f8cb90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:156
 namespace ns_hknpProjectileGun_dtor {
 class hkMemoryAllocator {
 public:
@@ -466,7 +466,7 @@ void hknpProjectileGun_dtor(hknpProjectileGun* self)
 }
 }   // namespace ns_hknpProjectileGun_dtor
 
-// @f4 0x141f8cc20
+// @f4 0x141f8cc20  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:252
 namespace ns_hknpProjectileGun_stepGun {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -505,7 +505,7 @@ void hknpProjectileGun_stepGun(hknpProjectileGun* object, float timeStep, hknpWo
 }
 }   // namespace ns_hknpProjectileGun_stepGun
 
-// @f4 0x141f8cc70
+// @f4 0x141f8cc70  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:237
 typedef void (*Callback0V)(void);
 
 void hknpProjectileGun_fireGun(int64_t *self)
@@ -518,7 +518,7 @@ void hknpProjectileGun_fireGun(int64_t *self)
   return;
 }
 
-// @f4 0x141f8cc90
+// @f4 0x141f8cc90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:283
 void hknpProjectileGun_clearProjectiles();
 
 void hknpProjectileGun_reset(void)
@@ -527,7 +527,7 @@ void hknpProjectileGun_reset(void)
     return;
 }
 
-// @f4 0x141f8cca0
+// @f4 0x141f8cca0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:262
 namespace ns_hknpProjectileGun_onUpdate {
 // src: PC_PDB_2019 0x141f8cca0
 // hknpProjectileGun::onUpdate - Havok FirstPerson example gun update hook.
@@ -559,7 +559,7 @@ void hknpProjectileGun::onUpdate(float timeStep, hknpWorld*, hknpBodyId,
 }
 }   // namespace ns_hknpProjectileGun_onUpdate
 
-// @f4 0x141f8ccd0
+// @f4 0x141f8ccd0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:291
 namespace ns_hknpProjectileGun_onContactImpulseEvent {
 struct hknpBodyId { unsigned int m_serialAndIndex; };
 
@@ -611,7 +611,7 @@ void hknpProjectileGun::onContactImpulseEvent(const hknpEventHandlerInput&, cons
 }
 }   // namespace ns_hknpProjectileGun_onContactImpulseEvent
 
-// @f4 0x141f8cd60
+// @f4 0x141f8cd60  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:165
 namespace ns_hknpProjectileGun_clearProjectiles {
 
 class hknpWorld;
@@ -658,7 +658,7 @@ void hknpProjectileGun::clearProjectiles()
 }
 }   // namespace ns_hknpProjectileGun_clearProjectiles
 
-// @f4 0x141f8ce10
+// @f4 0x141f8ce10  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:177
 namespace ns_hknpProjectileGun_destroyAgedProjectiles {
 class hkMemoryAllocator {
 public:
@@ -707,7 +707,7 @@ void hknpProjectileGun::destroyAgedProjectiles(float time) {
 }
 }   // namespace ns_hknpProjectileGun_destroyAgedProjectiles
 
-// @f4 0x141f8ce80
+// @f4 0x141f8ce80  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:209
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpProjectileGun_removeDestroyedProjectiles {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -824,7 +824,7 @@ void hknpProjectileGun::removeDestroyedProjectiles()
 }   // namespace ns_hknpProjectileGun_removeDestroyedProjectiles
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f8cf30
+// @f4 0x141f8cf30  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:190
 namespace ns_hknpProjectileGun_updateProjectiles {
 struct StepItem;
 struct StepContext;
@@ -852,7 +852,7 @@ void hknpProjectileGun::hknpProjectileGun_updateProjectiles(float timeStep)
 }
 }   // namespace ns_hknpProjectileGun_updateProjectiles
 
-// @f4 0x141f8cfa0
+// @f4 0x141f8cfa0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:200
 // Clears bit 1 of the flags (+0x10) of every operator in the object's list (+0x50, count at +0x58).
 void hknpProjectileGun_clearHitProjectiles(const char* object)
 {
@@ -863,7 +863,7 @@ void hknpProjectileGun_clearHitProjectiles(const char* object)
     }
 }
 
-// @f4 0x141f8cfd0
+// @f4 0x141f8cfd0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:269
 // Returns the first operator in the object's list (+0x50, count at +0x58) that is not disabled (bit 0 of +0x10), or null.
 char* hknpProjectileGun_getFirstActiveProjectile(const char* object)
 {
@@ -877,7 +877,7 @@ char* hknpProjectileGun_getFirstActiveProjectile(const char* object)
     return 0;
 }
 
-// @f4 0x141f8d010
+// @f4 0x141f8d010  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:226
 namespace ns_hknpProjectileGun_addProjectile {
 typedef volatile long hkAtomicCount;
 
@@ -922,7 +922,7 @@ void hknpProjectileGun::hknpProjectileGun_addProjectile(hkpWorld* npWorld, hkRef
 }
 }   // namespace ns_hknpProjectileGun_addProjectile
 
-// @f4 0x141f8d120
+// @f4 0x141f8d120  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpProjectileGun {
 // hkSignal2_subscribe_hknpProjectileGun: subscribes a member function of a hknpProjectileGun to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -1039,7 +1039,7 @@ typedef void (hknpProjectileGun::*SlotMethod)(const hknpEventHandlerInput&, cons
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpProjectileGun<hknpProjectileGun, SlotMethod>(hknpProjectileGun* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpProjectileGun
 
-// @f4 0x141f8d250
+// @f4 0x141f8d250  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1061,7 +1061,7 @@ void hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor(PhysicsArrayStorage
 }
 }   // namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f8d2c0
+// @f4 0x141f8d2c0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpProjectileGun {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1085,7 +1085,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpProjectileGun()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpProjectileGun
 
-// @f4 0x141f8d2f0
+// @f4 0x141f8d2f0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpProjectileGun {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1112,7 +1112,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpProjectileGun(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpProjectileGun
 
-// @f4 0x141f8d330
+// @f4 0x141f8d330  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:22
 namespace ns_hknpGunProjectile_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1136,7 +1136,7 @@ void hknpGunProjectile_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hknpGunProjectile_operator_delete
 
-// @f4 0x141f8d380
+// @f4 0x141f8d380  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:118
 namespace ns_hknpProjectileGun_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1256,7 +1256,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpProjectileGun_scalar_deleting_dtor
 
-// @f4 0x141f8d4f0
+// @f4 0x141f8d4f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpGunProjectile_clearAndDeallocate {
 typedef void* Element;
 
@@ -1286,7 +1286,7 @@ void Array::hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& 
 }
 }   // namespace ns_hkArrayBase_hknpGunProjectile_clearAndDeallocate
 
-// @f4 0x141f8d550
+// @f4 0x141f8d550  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpGunProjectile_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1306,7 +1306,7 @@ void Array::hkArrayBase_hknpGunProjectile_pushBack(Allocator& alloc, const Eleme
 }
 }   // namespace ns_hkArrayBase_hknpGunProjectile_pushBack
 
-// @f4 0x141f8d5b0
+// @f4 0x141f8d5b0  Havok/common/base/types/hkSignalSlots.hxx:58
 struct Object
 {
     void hkSignal2_MemberSlot_call_hknpProjectileGun();
@@ -1322,13 +1322,13 @@ void Object::hkSignal2_MemberSlot_call_hknpProjectileGun()
     callback(context);
 }
 
-// @f4 0x141f8d5c0
+// @f4 0x141f8d5c0  Havok/common/base/container/array/hkarray.inl:90
 // src: REASONED sets the field to the observed constant.
 void hkArrayBase_hknpGunProjectile_clear(uint32_t* fields) {
     fields[2] = 0x0;
 }
 
-// @f4 0x141f8d5d0
+// @f4 0x141f8d5d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -1350,7 +1350,7 @@ void hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate(Physi
 }
 }   // namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141f8d6b0
+// @f4 0x141f8d6b0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1364,28 +1364,28 @@ int hkSignal2_MemberSlot_matchMethod_hknpProjectileGun(void* a, void* b, int c)
     return 0;
 }
 
-// @f4 0x141f8d6d0
+// @f4 0x141f8d6d0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:142
 // Empty stub: returns immediately without touching any state.
 void hknpProjectileGun_onGunFired() {
 }
 
-// @f4 0x141f8d6e0
+// @f4 0x141f8d6e0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:87
 struct Obj { char pad[16]; unsigned char f; void hknpGunProjectile_onHit(void*, const void*); };
 void Obj::hknpGunProjectile_onHit(void*, const void*) { f |= 2; }
 
-// @f4 0x141f8d6f0
+// @f4 0x141f8d6f0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.h:90
 // Empty stub: returns immediately without touching any state.
 void hknpGunProjectile_onUpdate() {
 }
 
-// @f4 0x141f8d700
+// @f4 0x141f8d700  Havok/common/base/types/hkBaseTypes.h:799
 // Sets the given bits in a flags byte.
 void hkFlags_hknpGunProjectile_Flags_unsigned_char_orWith(unsigned char *flags, unsigned char bits)
 {
     *flags |= bits;
 }
 
-// @f4 0x141f8d710
+// @f4 0x141f8d710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpGunProjectile_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

@@ -16,7 +16,7 @@
 #include "IMovementState.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x140f3eee0
+// @f4 0x140f3eee0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:41
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -103,7 +103,7 @@ MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower()
     : followerFlags(0), targetHandle(), targetNode(), lock(BSReadWriteLock()) {}
 }   // namespace ns_MovementTweenerAgentNodeFollower_ctor
 
-// @f4 0x140f3f1a0
+// @f4 0x140f3f1a0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:144
 namespace ns_MovementTweenerAgentNodeFollower_Update {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -351,7 +351,7 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_Update
 
-// @f4 0x140f3f2f0
+// @f4 0x140f3f2f0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:133
 namespace ns_MovementTweenerAgentNodeFollower_SetFollowNode {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();     // LockForWrite
@@ -405,7 +405,7 @@ void MovementTweenerAgentNodeFollower::SetFollowNode(NiRefObject** aspNodeToFoll
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_SetFollowNode
 
-// @f4 0x142aafee0
+// @f4 0x142aafee0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:32
 class BSFixedString {
 public:
     const char* data;

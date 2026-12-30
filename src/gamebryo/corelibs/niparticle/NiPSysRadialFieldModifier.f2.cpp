@@ -9,7 +9,7 @@
 #include <cmath>
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c77330
+// @f4 0x141c77330  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:29
 
 // Stand-in for NiPSysFieldModifier (src: RTTI); its constructor is NiPSysFieldModifier_ctor_char.
 class NiPSysFieldModifier_ctor_char_
@@ -40,7 +40,7 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier(const char* pcName, NiAVObj
     m_fRadialType = (m_fRadialType > 1.0f) ? 1.0f : m_fRadialType;
 }
 
-// @f4 0x141c778a0
+// @f4 0x141c778a0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:160
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_NiPSysRadialFieldModifier_UpdateNoAttenuationNoDirNoDist {
@@ -199,7 +199,7 @@ void NiPSysRadialFieldModifier::UpdateNoAttenuationNoDirNoDist(float fTime, NiPS
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x142af3b90
+// @f4 0x142af3b90  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier;
@@ -215,7 +215,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysRadialFieldModifier = result;
 }
 
-// @f4 0x142af3bb0
+// @f4 0x142af3bb0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

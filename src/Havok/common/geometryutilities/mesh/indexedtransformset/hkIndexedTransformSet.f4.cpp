@@ -5,7 +5,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141ab6980
+// @f4 0x141ab6980  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:36
 namespace ns_hkIndexedTransformSet_ctor_hkIndexedTransformSetCinfo {
 
 struct hkAllocatorStorage;

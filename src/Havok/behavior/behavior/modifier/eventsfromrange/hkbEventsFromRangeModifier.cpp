@@ -18,7 +18,7 @@
 #include "types/hkbEventPayload.h"
 #include "hkbContext.h"
 
-// @f4 0x141ed3f10
+// @f4 0x141ed3f10  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:25
 extern uint8_t hkbEventsFromRangeModifier_vftable[];
 extern void hkbNode_ctor_hkbNodeType(uint64_t, uint64_t);
 
@@ -35,7 +35,7 @@ uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141ed3f60
+// @f4 0x141ed3f60  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:33
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEventsFromRangeModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -123,7 +123,7 @@ hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(const hkbEventsFromRangeM
 }   // namespace ns_hkbEventsFromRangeModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed4000
+// @f4 0x141ed4000  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:48
 namespace ns_hkbEventsFromRangeModifier_dtor {
 struct hkbEventsFromRangeModifier;
 struct hkMemoryAllocator;
@@ -190,7 +190,7 @@ void hkbEventsFromRangeModifier_dtor(hkbEventsFromRangeModifier* apArg1)
 }
 }   // namespace ns_hkbEventsFromRangeModifier_dtor
 
-// @f4 0x141ed40c0
+// @f4 0x141ed40c0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:52
 namespace ns_hkbEventsFromRangeModifier_activate {
 // Behavior graph: sizes the per-range activity flags when the modifier is activated.
 
@@ -338,7 +338,7 @@ void hkbEventsFromRangeModifier::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbEventsFromRangeModifier_activate
 
-// @f4 0x141ed41c0
+// @f4 0x141ed41c0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:64
 namespace ns_hkbEventsFromRangeModifier_update {
 class hkbNode {
 public:
@@ -453,7 +453,7 @@ void hkbEventsFromRangeModifier::update(const hkbContext &context, float timeste
 }
 }   // namespace ns_hkbEventsFromRangeModifier_update
 
-// @f4 0x141ed4350
+// @f4 0x141ed4350  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:126
 namespace ns_hkbEventsFromRangeModifier_isValid {
 extern const char str_The_first_range_s_upper_bound_must_be_la[];   // error: first upper bound below lower bound
 extern const char str_Each_range_s_upper_bound_must_be_larger[];   // error: upper bounds not increasing
@@ -503,7 +503,7 @@ bool hkbEventsFromRangeModifier::isValid(const hkbCharacter* character, hkString
 }
 }   // namespace ns_hkbEventsFromRangeModifier_isValid
 
-// @f4 0x141ed43f0
+// @f4 0x141ed43f0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:154
 namespace ns_hkbEventsFromRangeModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -524,7 +524,7 @@ void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode
 
-// @f4 0x141ed4440
+// @f4 0x141ed4440  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:39
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -558,7 +558,7 @@ hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag 
   if (f.m_finishing) m_flagByte = 0x4a;
 }
 
-// @f4 0x141ed4490
+// @f4 0x141ed4490  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkbEventRangeData {
 
 
@@ -691,7 +691,7 @@ hkbEventRangeData::hkbEventRangeData(const hkbEventRangeData& __that)
 }   // namespace ns_hkbEventRangeData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed46e0
+// @f4 0x141ed46e0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbEventRangeDataArray_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -729,7 +729,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbEventRangeDataArray_dtor
 
-// @f4 0x141ed4740
+// @f4 0x141ed4740  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.h:85
 namespace ns_hkbEventsFromRangeModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -759,7 +759,7 @@ void hkbEventsFromRangeModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbEventsFromRangeModifier_operator_new
 
-// @f4 0x141ed4770
+// @f4 0x141ed4770  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.h:85
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -883,7 +883,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbEventsFromRangeModifier_scalar_deleting_dtor
 
-// @f4 0x141ed4a60
+// @f4 0x141ed4a60  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -918,7 +918,7 @@ LocalHashSlot* hkArrayBase_hkbEventRangeData_reserve(LocalHashTable* table, Loca
     return slot;
 }
 
-// @f4 0x141ed4ab0
+// @f4 0x141ed4ab0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkBool_reserveExactly {
 // src: placeholder name hkArrayBase_hkBool_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -935,7 +935,7 @@ hkResult hkArrayStub::hkArrayBase_hkBool_reserveExactly(hkMemoryAllocator &alloc
 }
 }   // namespace ns_hkArrayBase_hkBool_reserveExactly
 
-// @f4 0x141ed4b00
+// @f4 0x141ed4b00  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkBool_setSize_hkbEventsFromRangeModifier {
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
@@ -965,7 +965,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkBool_setSize_hkbEventsFromRangeModifier
 
-// @f4 0x141ed4da0
+// @f4 0x141ed4da0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator {
 public:
@@ -1017,7 +1017,7 @@ hkResult hkArray<hkBool, hkContainerHeapAllocator>::reserveExactly(int size) {
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x141ed4df0
+// @f4 0x141ed4df0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkbEventsFromRangeModifier {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

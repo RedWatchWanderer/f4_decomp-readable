@@ -14,7 +14,7 @@
 #include "types/BSFixedStringCS.h"
 #include "BSTSingletonSDM.h"
 
-// @f4 0x140bbf8e0
+// @f4 0x140bbf8e0  game/interface/menus/StartMenu_InputMapping.cpp:215
 namespace ns_StartMenuBase_SaveControls {
 // Saves the remapped controls from the start menu's settings page and tells the menu movie about it.
 
@@ -186,7 +186,7 @@ void StartMenuBase::SaveControls()
 }
 }   // namespace ns_StartMenuBase_SaveControls
 
-// @f4 0x140bbfa30
+// @f4 0x140bbfa30  game/interface/menus/StartMenu_InputMapping.cpp:81
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsStartMenu_InputMapping_DoSendInputMappings {
@@ -772,7 +772,7 @@ RemapHandler::~RemapHandler()
 }
 }   // namespace ns_nsStartMenu_InputMapping_RemapHandler_dtor
 
-// @f4 0x140bc0480
+// @f4 0x140bc0480  game/interface/menus/StartMenu_InputMapping.cpp:39
 #pragma push_macro("SF_INLINE")
 namespace ns_nsStartMenu_InputMapping_InputMappingCollector_operator_call {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1060,7 +1060,7 @@ void nsStartMenu_InputMapping::InputMappingCollector::operator()(const BSFixedSt
 }   // namespace ns_nsStartMenu_InputMapping_InputMappingCollector_operator_call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140bc0830
+// @f4 0x140bc0830  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_BSFixedString {
 namespace BSStringPool
 {

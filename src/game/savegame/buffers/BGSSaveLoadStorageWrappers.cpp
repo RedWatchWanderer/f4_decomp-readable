@@ -6,7 +6,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSStorageDefs.h"
 
-// @f4 0x140d0a4a0
+// @f4 0x140d0a4a0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:33
 namespace ns_SaveStorageWrapper_dtor {
 extern "C" void BSStorage_dtor(void* storage);
 
@@ -71,7 +71,7 @@ SaveStorageWrapper::~SaveStorageWrapper()
 }
 }   // namespace ns_SaveStorageWrapper_dtor
 
-// @f4 0x140d0a500
+// @f4 0x140d0a500  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:47
 namespace ns_SaveStorageWrapper_GetSize {
 // SaveStorageWrapper virtual slot 1: reports failure by returning -1.
 // src: RTTI
@@ -89,7 +89,7 @@ long long SaveStorageWrapper::Cancel()
 }
 }   // namespace ns_SaveStorageWrapper_GetSize
 
-// @f4 0x140d0a510
+// @f4 0x140d0a510  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:54
 namespace ns_SaveStorageWrapper_GetPosition {
 extern "C" uint32_t BGSSaveLoadFile_GetFilePosition(void* self);
 
@@ -123,7 +123,7 @@ extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* sel
 }
 }   // namespace ns_SaveStorageWrapper_GetPosition
 
-// @f4 0x140d0a560
+// @f4 0x140d0a560  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:69
 namespace ns_SaveStorageWrapper_Seek {
 class SaveStorageWrapper;
 
@@ -133,7 +133,7 @@ unsigned int SaveStorageWrapper_Seek(const SaveStorageWrapper*)
 }
 }   // namespace ns_SaveStorageWrapper_Seek
 
-// @f4 0x140d0a570
+// @f4 0x140d0a570  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:78
 class SaveStorageWrapper;
 
 unsigned int SaveStorageWrapper_Read(const SaveStorageWrapper*)
@@ -141,7 +141,7 @@ unsigned int SaveStorageWrapper_Read(const SaveStorageWrapper*)
     return 0x2u;
 }
 
-// @f4 0x140d0a580
+// @f4 0x140d0a580  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:87
 namespace ns_SaveStorageWrapper_Write {
 namespace BSStorageDefs
 {
@@ -191,7 +191,7 @@ BSStorageDefs::ErrorCode SaveStorageWrapper::Write(unsigned __int64 auiNumBytes,
 }
 }   // namespace ns_SaveStorageWrapper_Write
 
-// @f4 0x140d0a620
+// @f4 0x140d0a620  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:127
 namespace ns_LoadStorageWrapper_ctor {
 
 extern uint8_t LoadStorageWrapper_vftable[];
@@ -227,7 +227,7 @@ LoadStorageWrapper* LoadStorageWrapper_ctor(LoadStorageWrapper* thisObj, BGSSave
 }
 }   // namespace ns_LoadStorageWrapper_ctor
 
-// @f4 0x140d0a660
+// @f4 0x140d0a660  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:137
 namespace ns_LoadStorageWrapper_GetSize {
 // LoadStorageWrapper virtual slot 1: reports failure by returning -1.
 // src: RTTI
@@ -245,7 +245,7 @@ long long LoadStorageWrapper::Cancel()
 }
 }   // namespace ns_LoadStorageWrapper_GetSize
 
-// @f4 0x140d0a670
+// @f4 0x140d0a670  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:144
 namespace ns_LoadStorageWrapper_GetPosition {
 struct LoadStorageWrapper;
 
@@ -265,7 +265,7 @@ unsigned int LoadStorageWrapper_GetPosition(const LoadStorageWrapper* apThis)
 }
 }   // namespace ns_LoadStorageWrapper_GetPosition
 
-// @f4 0x140d0a6a0
+// @f4 0x140d0a6a0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:153
 namespace ns_LoadStorageWrapper_Seek {
 class LoadStorageWrapper;
 
@@ -275,7 +275,7 @@ unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
 }
 }   // namespace ns_LoadStorageWrapper_Seek
 
-// @f4 0x140d0a6b0
+// @f4 0x140d0a6b0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:162
 char* BGSSaveLoadFile_Read(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -287,7 +287,7 @@ uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
     return value3;
 }
 
-// @f4 0x140d0a6f0
+// @f4 0x140d0a6f0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:187
 namespace ns_LoadStorageWrapper_Write {
 class LoadStorageWrapper;
 
@@ -297,22 +297,22 @@ unsigned int LoadStorageWrapper_Write(const LoadStorageWrapper*)
 }
 }   // namespace ns_LoadStorageWrapper_Write
 
-// @f4 0x140d0a700
+// @f4 0x140d0a700  VC/type_traits:1775
 void* std_forward_std_default_delete_BSStorageDefs_StreamBuffer(void* value)
 {
     return value;
 }
 
-// @f4 0x140d0a710
+// @f4 0x140d0a710  VC/type_traits:1790
 void* std_move_unique_ptr(void* value)
 {
     return value;
 }
 
-// @f4 0x140d0a720
+// @f4 0x140d0a720  VC/Memory:1317
 void* std_unique_ptr_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140d0a730
+// @f4 0x140d0a730  bssystem/BSStorage.h:68
 void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -326,7 +326,7 @@ char* BSStorageDefs_StreamBuffer_ctor(char* self, char* aCapacity)
     return self;
 }
 
-// @f4 0x140d0a770
+// @f4 0x140d0a770  VC/Memory:1381
 void std_unique_ptr_reset_BSStorageDefs(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -421,7 +421,7 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(uint8_t* a0, uint32_t a1)
 }
 }   // namespace ns_SaveStorageWrapper_scalar_deleting_dtor
 
-// @f4 0x140d0a8c0
+// @f4 0x140d0a8c0  VC/Memory:1432
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton

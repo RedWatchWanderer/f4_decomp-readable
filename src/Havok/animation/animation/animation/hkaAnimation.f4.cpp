@@ -8,7 +8,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141a61130
+// @f4 0x141a61130  Havok/animation/animation/animation/hkaAnimation.cpp:125
 // Havok hkLocalBuffer (Common/Base/Container/LocalArray/hkLocalBuffer.h): a stack (LIFO) allocated scratch buffer.
 template <typename T>
 class hkLocalBuffer
@@ -46,7 +46,7 @@ void hkaAnimation::samplePartialTracks(hkReal time, hkUint32 maxNumTransformTrac
     hkString::memCpy4(floatTracksOut, allFloats.begin(), maxNumFloatTracks);
 }
 
-// @f4 0x141a61680
+// @f4 0x141a61680  Havok/animation/animation/animation/hkaAnimation.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaAnimation_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -145,7 +145,7 @@ hkaAnimation::hkaAnimation(const hkaAnimation& that) : hkReferencedObject(that)
 }   // namespace ns_hkaAnimation_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a61860
+// @f4 0x141a61860  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkaAnnotationTrack_Annotation {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -192,7 +192,7 @@ public:
 template void hkArrayUtil::constructWithArray<hkaAnnotationTrack::Annotation>(hkaAnnotationTrack::Annotation* t, int n, const hkaAnnotationTrack::Annotation* tcopy, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaAnnotationTrack_Annotation
 
-// @f4 0x141a61950
+// @f4 0x141a61950  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkaAnnotationTrack {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -379,7 +379,7 @@ public:
 template hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>& hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::operator=(const hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_operator_assign_hkaAnnotationTrack
 
-// @f4 0x141a61a90
+// @f4 0x141a61a90  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_operator_assign {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -604,7 +604,7 @@ hkaAnnotationTrack& hkaAnnotationTrack::operator=(const hkaAnnotationTrack& othe
 }
 }   // namespace ns_hkaAnnotationTrack_operator_assign
 
-// @f4 0x141a61eb0
+// @f4 0x141a61eb0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkaAnnotationTrack_copy {
 typedef float hkReal;
 
@@ -700,7 +700,7 @@ public:
 template void hkArrayBase<hkaAnnotationTrack>::copy(hkaAnnotationTrack* dst, const hkaAnnotationTrack* src, int n);
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_copy
 
-// @f4 0x141a62080
+// @f4 0x141a62080  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copyFromArray {
 
 struct hkResult {
@@ -794,7 +794,7 @@ hkArrayBase<hkaAnnotationTrack::Annotation>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copyFromArray
 
-// @f4 0x141a621c0
+// @f4 0x141a621c0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaAnnotationTrack_copyFromArray {
 
 struct hkResult {

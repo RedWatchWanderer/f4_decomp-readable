@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142458570
+// @f4 0x142458570  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.cpp:25
 void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
@@ -20,7 +20,7 @@ Object* Scaleform_HeapPT_AllocBitSet1_ctor(Object* object, uint64_t count)
     return object;
 }
 
-// @f4 0x1424585a0
+// @f4 0x1424585a0  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.cpp:44
 namespace ns_Scaleform_HeapPT_AllocBitSet1_Alloc {
 struct HeapSegment {
     void* unk00;
@@ -122,7 +122,7 @@ void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t bytes, HeapSegmen
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_Alloc
 
-// @f4 0x142458710
+// @f4 0x142458710  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.cpp:80
 namespace ns_Scaleform_HeapPT_AllocBitSet1_Free {
 // src: PC_PDB_2019 0x142458710 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes)
@@ -259,7 +259,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_Free
 
-// @f4 0x142458880
+// @f4 0x142458880  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.cpp:30
 namespace ns_Scaleform_HeapPT_AllocBitSet1_InitSegment {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocBitSet1.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -385,7 +385,7 @@ void AllocBitSet1::InitSegment(HeapSegment* seg)
 }}
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet1_InitSegment
 
-// @f4 0x142458920
+// @f4 0x142458920  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.cpp:38
 // One allocated block descriptor.  src: reasoned name
 struct Block
 {
@@ -415,7 +415,7 @@ void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
     Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->m_pMemory);
 }
 
-// @f4 0x142458930
+// @f4 0x142458930  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:76
 // name: solver name, address-suffixed
 
 // src: reasoned name (clears one bit of a bit array indexed by a bit number)
@@ -424,7 +424,7 @@ void ClearBit(uint32_t* bits, uint64_t bit)
     bits[bit >> 5] &= ~(1u << (bit & 0x1f));
 }
 
-// @f4 0x142458950
+// @f4 0x142458950  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:98
 bool Scaleform_HeapPT_AllocBitSet1_isZero(uint32_t* __restrict bits, uint64_t index)
 {
     uint8_t low = (unsigned int)index;
@@ -432,7 +432,7 @@ bool Scaleform_HeapPT_AllocBitSet1_isZero(uint32_t* __restrict bits, uint64_t in
     return ((bits[index >> 5]) & (1u << bit)) == 0;
 }
 
-// @f4 0x142458970
+// @f4 0x142458970  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:86
 // Scaleform::HeapPT::AllocBitSet1::markBusy  // src: PDB 1.10.155
 // Marks bits [start, start + size) busy in the allocation bit set.
 void Scaleform_HeapPT_AllocBitSet1_markBusy(unsigned int* bitSet, unsigned __int64 start, unsigned __int64 size)
@@ -442,7 +442,7 @@ void Scaleform_HeapPT_AllocBitSet1_markBusy(unsigned int* bitSet, unsigned __int
     bitSet[last >> 5] |= 1u << (last & 0x1F);
 }
 
-// @f4 0x1424589b0
+// @f4 0x1424589b0  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:92
 struct BitSet {
     uint32_t* bits;
     void Clear(uint64_t i) { bits[i >> 5] &= ~(1u << (i & 31)); }

@@ -35,7 +35,7 @@
 #include "types/CastPowerItem.h"
 #include "types/CombatBehaviorTrackTarget.h"
 
-// @f4 0x1411846b0
+// @f4 0x1411846b0  game/ai/combat/CombatBehaviorMovementTree.cpp:37
 namespace ns_CheckShouldSearch {
 class TESObjectCELL;
 
@@ -483,7 +483,7 @@ bool CheckShouldSearch(Actor* apActor)
 }
 }   // namespace ns_CheckShouldSearch
 
-// @f4 0x141184b80
+// @f4 0x141184b80  game/ai/combat/CombatBehaviorMovementTree.cpp:110
 namespace ns_CombatBehaviorTreeMovement_Initialize {
 // Movement combat behavior tree, virtual function slot 0: builds the movement behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -809,7 +809,7 @@ void CombatBehaviorTreeMovement_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeMovement_Initialize
 
-// @f4 0x1411864c0
+// @f4 0x1411864c0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_OpNotEquals {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text and the destructor are bound
 // by name; the move assignment is called by its address.
@@ -930,7 +930,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_OpNotEquals(const char* apName, 
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_OpNotEquals
 
-// @f4 0x1411865d0
+// @f4 0x1411865d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatInventory {
 struct BSFixedString
 {
@@ -990,7 +990,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatInventory(void* result, const char*
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatInventory
 
-// @f4 0x1411866d0
+// @f4 0x1411866d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatState_OpOr {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text and the destructor are bound
 // by name; the move assignment is called by its address.
@@ -1105,7 +1105,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatState_OpOr(const char* apN
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatState_OpOr
 
-// @f4 0x1411867d0
+// @f4 0x1411867d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc1_Actor_CombatBehaviorAttacker {
 struct BSFixedString
 {
@@ -1165,7 +1165,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc1_Actor_CombatBehaviorA
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc1_Actor_CombatBehaviorAttacker
 
-// @f4 0x1411868d0
+// @f4 0x1411868d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorUnaryExpression {
 struct BSFixedString
 {
@@ -1225,7 +1225,7 @@ void* CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorUnaryExpression(void* 
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorUnaryExpression
 
-// @f4 0x1411869d0
+// @f4 0x1411869d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_OpNot {
 struct BSFixedString
 {

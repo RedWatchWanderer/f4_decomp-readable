@@ -9,7 +9,7 @@
 #include "types/BSAnimNote.h"
 #include "types/BSGrabIKNote.h"
 
-// @f4 0x141c485a0
+// @f4 0x141c485a0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
 namespace ns_BSGrabIKNote_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
@@ -58,7 +58,7 @@ NiObject* BSGrabIKNote::CreateObject()
 }
 }   // namespace ns_BSGrabIKNote_CreateObject
 
-// @f4 0x141c48850
+// @f4 0x141c48850  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:196
 
 // src: PC_PDB_2019 NiString, size 0x8: m_kHandle at 0x0
 class NiString

@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x1419ab660
+// @f4 0x1419ab660  Havok/animation/animation/animation/hkaAnimationBinding.cpp:24
 // src: PC_PDB_2019 0x1419ab660 (hkaAnimationBinding::findTrackIndexFromBoneIndex)
 // The track that drives boneIndex: the bone itself without a mapping, the same index when it maps to itself,
 // otherwise the first track mapped to it, or -1.
@@ -27,7 +27,7 @@ short hkaAnimationBinding_findTrackIndexFromBoneIndex(short boneIndex, int numTr
     return -1;
 }
 
-// @f4 0x1419ab6c0
+// @f4 0x1419ab6c0  Havok/animation/animation/animation/hkaAnimationBinding.cpp:54
 typedef uint32_t hkUint32;
 
 
@@ -70,7 +70,7 @@ bool hkaAnimationBinding::isMonotonic() const
     return true;
 }
 
-// @f4 0x1419ab740
+// @f4 0x1419ab740  Havok/animation/animation/animation/hkaAnimationBinding.cpp:88
 struct Object;
 
 struct Object

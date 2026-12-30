@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <float.h>
 
-// @f4 0x141ba6330
+// @f4 0x141ba6330  gamebryo/corelibs/nimain/NiPoint2.cpp:24
 class NiBinaryStream {
 public:
     virtual void ReservedSlot0() = 0;
@@ -36,7 +36,7 @@ uint64_t NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
     return callResult2;
 }
 
-// @f4 0x141ba63a0
+// @f4 0x141ba63a0  gamebryo/corelibs/nimain/NiPoint2.cpp:30
 struct SaveStream
 {
     virtual void Close();

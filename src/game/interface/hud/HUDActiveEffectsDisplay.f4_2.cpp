@@ -7,7 +7,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 
-// @f4 0x140a07e50
+// @f4 0x140a07e50  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -77,7 +77,7 @@ BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>::EventSource(void* man
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor
 
-// @f4 0x140a07f00
+// @f4 0x140a07f00  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

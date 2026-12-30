@@ -29,7 +29,7 @@
 #include "BSFixedString.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a764d0
+// @f4 0x140a764d0  game/interface/hud/HUDPerkVaultBoy.cpp:30
 namespace ns_HUDPerkVaultBoy_ctor {
 struct MenuContext;
 struct MovieView;
@@ -217,7 +217,7 @@ HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* arFlas
 }
 }   // namespace ns_HUDPerkVaultBoy_ctor
 
-// @f4 0x140a76a20
+// @f4 0x140a76a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPerkVaultBoy_lambda_bf099880_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -231,7 +231,7 @@ bool HUDPerkVaultBoy_lambda_bf099880_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_bf099880_operator_call
 
-// @f4 0x140a76aa0
+// @f4 0x140a76aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPerkVaultBoy_lambda_6f57ac2b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -245,7 +245,7 @@ bool HUDPerkVaultBoy_lambda_6f57ac2b_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_6f57ac2b_operator_call
 
-// @f4 0x140a76b30
+// @f4 0x140a76b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPerkVaultBoy_lambda_70e9ece3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -265,7 +265,7 @@ bool HUDPerkVaultBoy_lambda_70e9ece3_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_70e9ece3_operator_call
 
-// @f4 0x140a76b80
+// @f4 0x140a76b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPerkVaultBoy_lambda_70e9ece3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -285,7 +285,7 @@ bool HUDPerkVaultBoy_lambda_70e9ece3_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_70e9ece3_helper_func_cdecl
 
-// @f4 0x140a76c00
+// @f4 0x140a76c00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -298,7 +298,7 @@ bool HUDPerkVaultBoy_lambda_bb76c8ec_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_operator_call
 
-// @f4 0x140a76c20
+// @f4 0x140a76c20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -310,7 +310,7 @@ bool HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDPerkVaultBoy_lambda_bb76c8ec_helper_func_cdecl
 
-// @f4 0x140a76c50
+// @f4 0x140a76c50  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_HUDPerkVaultBoy {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -331,7 +331,7 @@ uint32_t BSTArray_Add_HUDPerkVaultBoy(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_HUDPerkVaultBoy
 
-// @f4 0x140a76ee0
+// @f4 0x140a76ee0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -349,7 +349,7 @@ int32_t Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunct
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a76f30
+// @f4 0x140a76f30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct PointerArray {
     void** elements;
@@ -369,7 +369,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(Po
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a76f80
+// @f4 0x140a76f80  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -387,7 +387,7 @@ int32_t Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor(BST
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor
 
-// @f4 0x140a76fd0
+// @f4 0x140a76fd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct PointerArray {
     void** elements;
@@ -407,7 +407,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(PointerA
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a77020
+// @f4 0x140a77020  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -425,7 +425,7 @@ int32_t Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* a
 }
 }   // namespace ns_Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a77070
+// @f4 0x140a77070  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 struct PointerArray {
     void** elements;
@@ -445,7 +445,7 @@ int32_t Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, 
 }
 }   // namespace ns_Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a770c0
+// @f4 0x140a770c0  bscore/bstarrayalg.h:197
 namespace ns_Find_ShowingPerkVaultBoyState_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -463,7 +463,7 @@ int32_t Find_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* arArray
 }
 }   // namespace ns_Find_ShowingPerkVaultBoyState_ArrayEqualFunctor
 
-// @f4 0x140a77110
+// @f4 0x140a77110  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingPerkVaultBoyState {
 struct PointerArray {
     void** elements;
@@ -483,7 +483,7 @@ int32_t Find_BSTEventSink_ShowingPerkVaultBoyState(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a77160
+// @f4 0x140a77160  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
@@ -498,7 +498,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77190
+// @f4 0x140a77190  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 void* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void*, void*);
@@ -511,7 +511,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState(void*
     }
 }
 
-// @f4 0x140a771c0
+// @f4 0x140a771c0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
@@ -526,7 +526,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent(void*
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a771f0
+// @f4 0x140a771f0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
@@ -541,7 +541,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState(void* aArg1
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a77220
+// @f4 0x140a77220  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
@@ -556,7 +556,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayE
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77250
+// @f4 0x140a77250  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
@@ -571,7 +571,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState(v
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a77280
+// @f4 0x140a77280  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
@@ -586,7 +586,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent(void
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a772b0
+// @f4 0x140a772b0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
@@ -601,7 +601,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState(void* aArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingPerkVaultBoyState
 
-// @f4 0x140a772e0
+// @f4 0x140a772e0  bsmenu/components/BSGFxObject.h:163
 namespace ns_BSGFxObject_InvokeT_char {
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
@@ -629,7 +629,7 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
 
-// @f4 0x140a77340
+// @f4 0x140a77340  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 
@@ -656,7 +656,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtr
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a773a0
+// @f4 0x140a773a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 
@@ -678,7 +678,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtr
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77400
+// @f4 0x140a77400  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 
@@ -705,7 +705,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray&
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor
 
-// @f4 0x140a77460
+// @f4 0x140a77460  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 
@@ -727,7 +727,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray&
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a774c0
+// @f4 0x140a774c0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor {
 struct BSTEventSinkHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>
 
@@ -754,7 +754,7 @@ bool IsInArray(BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray& arArray, BSTE
 }
 }   // namespace ns_IsInArray_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a77520
+// @f4 0x140a77520  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 // Private type for IsInArray_HUDPerkVaultBoySwfDisplayEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -782,7 +782,7 @@ bool IsInArray_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77580
+// @f4 0x140a77580  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ShowingPerkVaultBoyState_ArrayEqualFunctor {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 
@@ -809,7 +809,7 @@ bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_ShowingPerkVaultBoyState_ArrayEqualFunctor
 
-// @f4 0x140a775e0
+// @f4 0x140a775e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ShowingPerkVaultBoyState {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 
@@ -831,7 +831,7 @@ bool IsInArray(BSTEventSinkShowingPerkVaultBoyStatePtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a77640
+// @f4 0x140a77640  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoy {
 struct Pool;
 struct Item;
@@ -857,7 +857,7 @@ void BSTGlobalEvent_Notify_HUDPerkVaultBoy(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoy
 
-// @f4 0x140a77690
+// @f4 0x140a77690  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ShowingPerkVaultBoyState {
 struct Manager {
     char pad00[0x10];
@@ -889,7 +889,7 @@ void BSTGlobalEvent_Notify_ShowingPerkVaultBoyState(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowingPerkVaultBoyState
 
-// @f4 0x140a777c0
+// @f4 0x140a777c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -907,7 +907,7 @@ HeapArrayStorage* InitializeHeapArrayStorage(HeapArrayStorage* array)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a777e0
+// @f4 0x140a777e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -921,7 +921,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_ShowingPerkVaultBoyState(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a77800
+// @f4 0x140a77800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -935,7 +935,7 @@ Obj* BSTArray_ctor_HUDPerkVaultBoySwfDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77820
+// @f4 0x140a77820  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_ShowingPerkVaultBoyState {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -949,7 +949,7 @@ Obj* BSTArray_ctor_BSTEventSink_ShowingPerkVaultBoyState(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a778a0
+// @f4 0x140a778a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -992,7 +992,7 @@ LockedLists140A778A0::LockedLists140A778A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ctor
 
-// @f4 0x140a77910
+// @f4 0x140a77910  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1035,7 +1035,7 @@ LockedLists140A77910::LockedLists140A77910() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_ctor
 
-// @f4 0x140a77980
+// @f4 0x140a77980  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1078,7 +1078,7 @@ LockedLists140A77980::LockedLists140A77980() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor
 
-// @f4 0x140a779f0
+// @f4 0x140a779f0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ShowingPerkVaultBoyState_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1121,7 +1121,7 @@ LockedLists140A779F0::LockedLists140A779F0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_ctor
 
-// @f4 0x140a77a60
+// @f4 0x140a77a60  bsmenu/components/BSGFxFunctionHandler.h:88
 extern uint8_t BSTFunction_HUDPerkVaultBoy_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1144,7 +1144,7 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
   return self;
 }
 
-// @f4 0x140a77ad0
+// @f4 0x140a77ad0  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor {
 extern "C" void BSFixedString_ctor_2(void* self);
 
@@ -1174,7 +1174,7 @@ extern "C" Cls* BSTOptional_HUDPerkVaultBoyData_ctor(Cls* self, Cls* arRHS)
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor
 
-// @f4 0x140a77cf0
+// @f4 0x140a77cf0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ctor {
 // vtable of BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_vftable[];
@@ -1249,7 +1249,7 @@ HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor(HUDPerkVaultBoyData* record, const
 }
 }   // namespace ns_HUDPerkVaultBoyData_ctor
 
-// @f4 0x140a781c0
+// @f4 0x140a781c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1274,7 +1274,7 @@ void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::BST
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a78200
+// @f4 0x140a78200  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1299,7 +1299,7 @@ void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a78240
+// @f4 0x140a78240  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1324,7 +1324,7 @@ void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::BSTArray_dtor_BSTEventS
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a78280
+// @f4 0x140a78280  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_ShowingPerkVaultBoyState {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1543,7 +1543,7 @@ void BSTEventSource_ShowingPerkVaultBoyState_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_dtor
 
-// @f4 0x140a785b0
+// @f4 0x140a785b0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDPerkVaultBoyData_dtor {
 class NiAVObject {
 public:
@@ -1562,7 +1562,7 @@ void BSTOptional_HUDPerkVaultBoyData_dtor(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_dtor
 
-// @f4 0x140a78690
+// @f4 0x140a78690  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_dtor {
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
@@ -1627,7 +1627,7 @@ void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_dtor(BSTValueEventSink<HUD
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_dtor
 
-// @f4 0x140a786f0
+// @f4 0x140a786f0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -1800,7 +1800,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDPerkVaultBoySwfDisplayEvent(NiA
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a78880
+// @f4 0x140a78880  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_HUDPerkVaultBoyData_operator_assign {
 // src: reasoned name. An optional value (0x18 bytes) with its flag at +0x18.
 struct AssignedOptional18 {
@@ -2129,7 +2129,7 @@ void* HUDPerkVaultBoyData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDPerkVaultBoyData_scalar_deleting_dtor
 
-// @f4 0x140a78e70
+// @f4 0x140a78e70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2152,7 +2152,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(Pointe
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a78ed0
+// @f4 0x140a78ed0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ShowingPerkVaultBoyState {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2175,7 +2175,7 @@ uint32_t BSTArray_Add_ShowingPerkVaultBoyState(PointerArray* array, void* const&
 }
 }   // namespace ns_BSTArray_Add_ShowingPerkVaultBoyState
 
-// @f4 0x140a78f30
+// @f4 0x140a78f30  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2198,7 +2198,7 @@ uint32_t BSTArray_Add_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* 
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a78f90
+// @f4 0x140a78f90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ShowingPerkVaultBoyState_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2221,7 +2221,7 @@ uint32_t BSTArray_BSTEventSink_ShowingPerkVaultBoyState_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingPerkVaultBoyState_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a78ff0
+// @f4 0x140a78ff0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 
@@ -2239,7 +2239,7 @@ uint32_t BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray:
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79030
+// @f4 0x140a79030  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 
@@ -2257,7 +2257,7 @@ uint32_t BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::AddUn
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a79070
+// @f4 0x140a79070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>
 
@@ -2275,7 +2275,7 @@ uint32_t BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a790b0
+// @f4 0x140a790b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingPerkVaultBoyState {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 
@@ -2293,7 +2293,7 @@ uint32_t BSTEventSinkShowingPerkVaultBoyStatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a790f0
+// @f4 0x140a790f0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent {
 struct Request {
     uint8_t value;
@@ -2362,7 +2362,7 @@ void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(LockedObject* o
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent
 
-// @f4 0x140a791c0
+// @f4 0x140a791c0  bsmenu/components/BSGFxFunctionHandler.h:98
 namespace ns_BSTFunction_HUDPerkVaultBoy_CallFlashFunction {
 struct VirtualTable
 {
@@ -2383,7 +2383,7 @@ void BSTFunction_HUDPerkVaultBoy_CallFlashFunction(void* self)
 }
 }   // namespace ns_BSTFunction_HUDPerkVaultBoy_CallFlashFunction
 
-// @f4 0x140a791d0
+// @f4 0x140a791d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 
@@ -2404,7 +2404,7 @@ void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::Cle
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79200
+// @f4 0x140a79200  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 
@@ -2425,7 +2425,7 @@ void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a79230
+// @f4 0x140a79230  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>
 
@@ -2446,7 +2446,7 @@ void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79260
+// @f4 0x140a79260  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_ShowingPerkVaultBoyState {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 
@@ -2467,7 +2467,7 @@ void BSTEventSinkShowingPerkVaultBoyStatePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a79290
+// @f4 0x140a79290  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDPerkVaultBoyData_ClearValue {
 class NiAVObject {
 public:
@@ -2486,7 +2486,7 @@ void BSTOptional_HUDPerkVaultBoyData_ClearValue(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_ClearValue
 
-// @f4 0x140a792b0
+// @f4 0x140a792b0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2536,7 +2536,7 @@ void BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue(ValueSourceFieldsF9
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue
 
-// @f4 0x140a79580
+// @f4 0x140a79580  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDPerkVaultBoyData_DestructValue {
 // An object with a byte flag at +0x18.  src: reasoned name
 struct Object {
@@ -2556,7 +2556,7 @@ void Object::BSTOptional_HUDPerkVaultBoyData_DestructValue()
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_DestructValue
 
-// @f4 0x140a795c0
+// @f4 0x140a795c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent {
@@ -2582,7 +2582,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDPerkVaultBoySwfDisplayEven
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a795f0
+// @f4 0x140a795f0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingPerkVaultBoyState {
@@ -2608,7 +2608,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingPerkVaultBoyStateSingl
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a79620
+// @f4 0x140a79620  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDPerkVaultBoySwfDisplayEvent {
@@ -2634,7 +2634,7 @@ void BSTGlobalEvent_EventSourceHUDPerkVaultBoySwfDisplayEventSingleton::KillSDM(
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79650
+// @f4 0x140a79650  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingPerkVaultBoyState {
 // BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingPerkVaultBoyState {
@@ -2660,7 +2660,7 @@ void BSTGlobalEvent_EventSourceShowingPerkVaultBoyStateSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a79680
+// @f4 0x140a79680  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent {
@@ -2686,7 +2686,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDPerkVaultBoySwfDisplayEven
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a796b0
+// @f4 0x140a796b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingPerkVaultBoyState {
@@ -2712,7 +2712,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingPerkVaultBoyStateSDMBa
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a796e0
+// @f4 0x140a796e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDPerkVaultBoySwfDisplayEvent {
@@ -2738,7 +2738,7 @@ void BSTGlobalEvent_EventSourceHUDPerkVaultBoySwfDisplayEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79710
+// @f4 0x140a79710  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingPerkVaultBoyState {
 // BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingPerkVaultBoyState {
@@ -2764,7 +2764,7 @@ void BSTGlobalEvent_EventSourceShowingPerkVaultBoyStateSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingPerkVaultBoyState
 
-// @f4 0x140a79740
+// @f4 0x140a79740  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>
 
@@ -2780,7 +2780,7 @@ void BSTEventSinkBSTValueRequestEventHUDPerkVaultBoySwfDisplayEventPtrArray::Mov
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79770
+// @f4 0x140a79770  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 struct BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyState;  // BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>
 
@@ -2796,7 +2796,7 @@ void BSTEventSinkBSTValueRequestEventShowingPerkVaultBoyStatePtrArray::MoveItems
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a797a0
+// @f4 0x140a797a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 struct BSTEventSinkHUDPerkVaultBoySwfDisplayEvent;  // BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>
 
@@ -2812,7 +2812,7 @@ void BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a797d0
+// @f4 0x140a797d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingPerkVaultBoyState {
 struct BSTEventSinkShowingPerkVaultBoyState;  // BSTEventSink<ShowingPerkVaultBoyState>
 
@@ -2828,7 +2828,7 @@ void BSTEventSinkShowingPerkVaultBoyStatePtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a79800
+// @f4 0x140a79800  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2970,7 +2970,7 @@ void Unknown::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const Unknown
 }
 }   // namespace ns_BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79b00
+// @f4 0x140a79b00  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ShowingPerkVaultBoyState_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3112,7 +3112,7 @@ void Unknown::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_Notify
 
-// @f4 0x140a79e20
+// @f4 0x140a79e20  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3176,7 +3176,7 @@ void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(StringValu
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived
 
-// @f4 0x140a79eb0
+// @f4 0x140a79eb0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent {
 void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived();
 
@@ -3187,7 +3187,7 @@ int BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent
 
-// @f4 0x140a79ec0
+// @f4 0x140a79ec0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -3259,7 +3259,7 @@ uint32_t BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent(BSTValueEvent
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ProcessEvent
 
-// @f4 0x140a79f60
+// @f4 0x140a79f60  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoySwfDisplayEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3321,7 +3321,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVau
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a79fa0
+// @f4 0x140a79fa0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingPerkVaultBoyState {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3380,7 +3380,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPer
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a79fe0
+// @f4 0x140a79fe0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3440,7 +3440,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent
 
-// @f4 0x140a7a020
+// @f4 0x140a7a020  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3500,7 +3500,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ProcessEvent
 
-// @f4 0x140a7a240
+// @f4 0x140a7a240  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_ShowingPerkVaultBoyState {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -3590,7 +3590,7 @@ void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a7a3f0
+// @f4 0x140a7a3f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -3680,7 +3680,7 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* 
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink
 
-// @f4 0x140a7a5a0
+// @f4 0x140a7a5a0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3695,7 +3695,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(voi
     array->elements.size -= count;
 }
 
-// @f4 0x140a7a600
+// @f4 0x140a7a600  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3712,7 +3712,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* sto
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState
 
-// @f4 0x140a7a660
+// @f4 0x140a7a660  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 void BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3729,7 +3729,7 @@ void BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(void* stora
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a7a6c0
+// @f4 0x140a7a6c0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3744,7 +3744,7 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, ui
     array->elements.size -= count;
 }
 
-// @f4 0x140a7a720
+// @f4 0x140a7a720  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue {
 
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
@@ -3784,7 +3784,7 @@ void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_11
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue
 
-// @f4 0x140a7a7a0
+// @f4 0x140a7a7a0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3837,7 +3837,7 @@ void BSTValueEventSource_ShowingPerkVaultBoyState_SetValue(ValueSourceFields1* s
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_SetValue
 
-// @f4 0x140a7a840
+// @f4 0x140a7a840  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_ShowingPerkVaultBoyState {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3945,7 +3945,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingPerkVaultBoyState
 
-// @f4 0x140a7a9e0
+// @f4 0x140a7a9e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4053,7 +4053,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_UnregisterSink
 
-// @f4 0x142a804b0
+// @f4 0x142a804b0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoy {
 extern unsigned char EmptyIdentifierSC_HUDPerkVaultBoy[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);

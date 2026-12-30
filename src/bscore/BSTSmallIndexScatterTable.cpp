@@ -8,7 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x141b16950
+// @f4 0x141b16950  bscore/BSTSmallIndexScatterTable.cpp:79
 // Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
 unsigned int RoundUpToPowerOfTwo(unsigned int value)
 {
@@ -21,7 +21,7 @@ unsigned int RoundUpToPowerOfTwo(unsigned int value)
     return value + 1;
 }
 
-// @f4 0x141b16980
+// @f4 0x141b16980  bscore/BSTSmallIndexScatterTable.cpp:25
 // Reasoned: fills a run of 32-bit values with -1.
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* values, uint32_t count)
 {
@@ -29,7 +29,7 @@ void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(uint32_t* values, uint
         values[i] = 0xFFFFFFFF;
 }
 
-// @f4 0x141b169b0
+// @f4 0x141b169b0  bscore/BSTSmallIndexScatterTable.cpp:51
 namespace ns_BSTSmallIndexScatterTableUtil_ResizeTable {
 // src: PC_PDB_2019 0x141b169b0
 // BSTSmallIndexScatterTableUtil::ResizeTable: grow the index table to the next power of two (at least 2), or clear
@@ -99,7 +99,7 @@ unsigned int BSTSmallIndexScatterTableUtil::ResizeTable(unsigned int*& arpTableA
 }
 }   // namespace ns_BSTSmallIndexScatterTableUtil_ResizeTable
 
-// @f4 0x141b16ab0
+// @f4 0x141b16ab0  bscore/BSTSmallIndexScatterTable.cpp:38
 namespace ns_BSTSmallIndexScatterTableUtil_NewTable {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -116,7 +116,7 @@ uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t auiSize)
 }
 }   // namespace ns_BSTSmallIndexScatterTableUtil_NewTable
 
-// @f4 0x141b16b20
+// @f4 0x141b16b20  bscore/BSTSmallIndexScatterTable.cpp:44
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;

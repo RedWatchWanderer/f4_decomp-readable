@@ -9,7 +9,7 @@
 #include "types/hkxIndexBuffer.h"
 #include "types/hkxVertexAnimation.h"
 
-// @f4 0x141a9a4c0
+// @f4 0x141a9a4c0  Havok/common/scenedata/mesh/hkxMeshSection.cpp:15
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkxMeshSection_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -149,7 +149,7 @@ hkxMeshSection::hkxMeshSection(const hkxMeshSection& other) : hkReferencedObject
 }   // namespace ns_hkxMeshSection_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a9ab20
+// @f4 0x141a9ab20  Havok/common/scenedata/mesh/hkxMeshSection.cpp:96
 namespace ns_hkxMeshSection_appendGeometry {
 struct hkGeometry : hkReferencedObject {
   struct Triangle {

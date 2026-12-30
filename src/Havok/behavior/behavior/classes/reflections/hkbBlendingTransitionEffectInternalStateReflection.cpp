@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "types/hkQsTransformf.h"
 
-// @f4 0x141de05d0
+// @f4 0x141de05d0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:82
 namespace ns_finishLoadedObjecthkbBlendingTransitionEffectInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbBlendingTransitionEffectInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBlendingTransitionEffectInternalState
 
-// @f4 0x141de05f0
+// @f4 0x141de05f0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:88
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbBlendingTransitionEffectInternalState(hkbBlendingTran
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffectInternalState
 
-// @f4 0x141de0600
+// @f4 0x141de0600  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:92
 namespace ns_getVtablehkbBlendingTransitionEffectInternalState {
 extern unsigned char hkbBlendingTransitionEffectInternalState_vftable[];
 
@@ -52,7 +52,7 @@ void* getVtablehkbBlendingTransitionEffectInternalState()
 }
 }   // namespace ns_getVtablehkbBlendingTransitionEffectInternalState
 
-// @f4 0x141de0610
+// @f4 0x141de0610  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.h:30
 namespace ns_hkbBlendingTransitionEffectInternalState_ctor {
 struct hkbBlendingTransitionEffectInternalState;
 
@@ -110,7 +110,7 @@ void hkbBlendingTransitionEffectInternalState_dtor(hkbBlendingTransitionEffectIn
 }
 }   // namespace ns_hkbBlendingTransitionEffectInternalState_dtor
 
-// @f4 0x141de0690
+// @f4 0x141de0690  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -125,7 +125,7 @@ void hkbBlendingTransitionEffectInternalState_operator_delete(GameObject* object
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x142af9f70
+// @f4 0x142af9f70  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:72
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbBlendingTransitionEffectInternalStateClass[];
@@ -137,7 +137,7 @@ void init_hkbBlendingTransitionEffectInternalStateClass()
     hkClass_ctor(hkbBlendingTransitionEffectInternalStateClass, "hkbBlendingTransitionEffectInternalState", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hkbBlendingTransitionEffectInternalStateClass_Members, 13, 0, 0, 0, 2);
 }
 
-// @f4 0x142af9fe0
+// @f4 0x142af9fe0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:52
 extern uint64_t hkbTransitionEffectSelfTransitionModeEnum;
 extern uint64_t hkbBlendingTransitionEffectInternalStateClass_Members_9_m_enum;
 
@@ -146,7 +146,7 @@ void init_hkbBlendingTransitionEffectInternalStateClass_Members()
     hkbBlendingTransitionEffectInternalStateClass_Members_9_m_enum = hkbTransitionEffectSelfTransitionModeEnum;
 }
 
-// @f4 0x142af9ff0
+// @f4 0x142af9ff0  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection.cpp:114
 namespace ns_init_hkbBlendingTransitionEffectInternalStateTypeInfo {
 extern const char* hkbBlendingTransitionEffectInternalStateTypeInfo;
 extern const char* hkbBlendingTransitionEffectInternalStateTypeInfo_m_scopedName;

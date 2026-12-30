@@ -24,7 +24,7 @@
 #include "types/NiStream.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c36cb0
+// @f4 0x141c36cb0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:176
 // Compares a compressed color B-spline interpolator with another: equal when their base data are equal and both
 // compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -68,7 +68,7 @@ bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiOb
     return true;
 }
 
-// @f4 0x141c36e50
+// @f4 0x141c36e50  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:46
 struct NiBSplineData {
     void NiBSplineData_GetCompactedValueDegree3(float time,NiColorA* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };

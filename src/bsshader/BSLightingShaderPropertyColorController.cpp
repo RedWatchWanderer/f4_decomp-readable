@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 
-// @f4 0x1428c54b0
+// @f4 0x1428c54b0  bsshader/BSLightingShaderPropertyColorController.cpp:23
 namespace ns_BSLightingShaderPropertyColorController_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -68,7 +68,7 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CreateClone
 
-// @f4 0x1428c5590
+// @f4 0x1428c5590  bsshader/BSLightingShaderPropertyColorController.cpp:31
 namespace ns_BSLightingShaderPropertyColorController_CopyMembers {
 struct BSLightingShaderPropertyColorController
 {
@@ -86,7 +86,7 @@ void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderProper
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CopyMembers
 
-// @f4 0x1428c55c0
+// @f4 0x1428c55c0  bsshader/BSLightingShaderPropertyColorController.cpp:44
 namespace ns_BSLightingShaderPropertyColorController_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -124,7 +124,7 @@ void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_LoadBinary
 
-// @f4 0x1428c5610
+// @f4 0x1428c5610  bsshader/BSLightingShaderPropertyColorController.cpp:57
 void NiPoint3InterpController_LinkObject();
 
 void BSLightingShaderPropertyColorController_LinkObject(void)
@@ -133,7 +133,7 @@ void BSLightingShaderPropertyColorController_LinkObject(void)
     return;
 }
 
-// @f4 0x1428c5620
+// @f4 0x1428c5620  bsshader/BSLightingShaderPropertyColorController.cpp:67
 void NiPoint3InterpController_RegisterStreamables();
 
 void BSLightingShaderPropertyColorController_RegisterStreamables(void)
@@ -142,7 +142,7 @@ void BSLightingShaderPropertyColorController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c5630
+// @f4 0x1428c5630  bsshader/BSLightingShaderPropertyColorController.cpp:78
 namespace ns_BSLightingShaderPropertyColorController_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -181,7 +181,7 @@ void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SaveBinary
 
-// @f4 0x1428c5680
+// @f4 0x1428c5680  bsshader/BSLightingShaderPropertyColorController.cpp:90
 namespace ns_BSLightingShaderPropertyColorController_IsEqual {
 // src: PC_PDB_2019 0x1428c5680
 class NiObject;
@@ -203,7 +203,7 @@ bool BSLightingShaderPropertyColorController::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_IsEqual
 
-// @f4 0x1428c5690
+// @f4 0x1428c5690  bsshader/BSLightingShaderPropertyColorController.cpp:24
 namespace ns_BSLightingShaderPropertyColorController_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -257,7 +257,7 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CreateObject
 
-// @f4 0x1428c5750
+// @f4 0x1428c5750  bsshader/BSLightingShaderPropertyColorController.cpp:112
 // The constructor of BSLightingShaderPropertyColorController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
 
@@ -294,7 +294,7 @@ BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController
 {
 }
 
-// @f4 0x1428c5780
+// @f4 0x1428c5780  bsshader/BSLightingShaderPropertyColorController.cpp:141
 namespace ns_BSLightingShaderPropertyColorController_Update {
 // src: RTTI (BSLightingShaderPropertyColorController, virtual slot 42 = Update).
 // Samples the color interpolator and writes the color either to the property's
@@ -391,7 +391,7 @@ void BSLightingShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_Update
 
-// @f4 0x1428c5880
+// @f4 0x1428c5880  bsshader/BSLightingShaderPropertyColorController.cpp:177
 namespace ns_BSLightingShaderPropertyColorController_InitSDM {
 extern int BSLightingShaderPropertyColorController_uiOffsetTableA;
 extern unsigned int BSLightingShaderPropertyColorController_uiOffsetTableA_1;
@@ -403,7 +403,7 @@ void BSLightingShaderPropertyColorController_InitSDM()
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_InitSDM
 
-// @f4 0x1428c58a0
+// @f4 0x1428c58a0  bsshader/BSLightingShaderPropertyColorController.cpp:122
 namespace ns_BSLightingShaderPropertyColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
@@ -436,7 +436,7 @@ bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorContr
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_InterpTargetIsCorrectType
 
-// @f4 0x1428c58f0
+// @f4 0x1428c58f0  bsshader/BSLightingShaderPropertyColorController.cpp:132
 namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value {
 
 extern const uint32_t BSLightingShaderPropertyColorController_uiOffsetTableA[];
@@ -465,7 +465,7 @@ void BSLightingShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kVa
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value
 
-// @f4 0x1428c5920
+// @f4 0x1428c5920  bsshader/BSLightingShaderPropertyColorController.cpp:24
 void BSLightingShaderPropertyColorController_CreateObject();
 
 void CreateNS_BSLightingShaderPropertyColorController_Create(void)
@@ -474,7 +474,7 @@ void CreateNS_BSLightingShaderPropertyColorController_Create(void)
     return;
 }
 
-// @f4 0x1428c5930
+// @f4 0x1428c5930  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -482,7 +482,7 @@ unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsig
     return self;
 }
 
-// @f4 0x1428c5940
+// @f4 0x1428c5940  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -495,7 +495,7 @@ bool BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call(unsig
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_lambda_147a0f58_operator_call
 
-// @f4 0x1428c59d0
+// @f4 0x1428c59d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -508,7 +508,7 @@ bool BSLightingShaderPropertyColorController_lambda_8a775754_operator_call(void*
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_lambda_8a775754_operator_call
 
-// @f4 0x1428c59f0
+// @f4 0x1428c59f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -591,7 +591,7 @@ void* BSLightingShaderPropertyColorController_scalar_deleting_dtor(void** self, 
     return self;
 }
 
-// @f4 0x1428c5ac0
+// @f4 0x1428c5ac0  bsshader/BSLightingShaderPropertyColorController.h:63
 namespace ns_BSLightingShaderPropertyColorController_GetCtlrID {
 extern void* BSLightingShaderPropertyColorController_GetCtlrID_pID2Str[];
 struct BSLightingShaderPropertyColorController {
@@ -606,7 +606,7 @@ void* BSLightingShaderPropertyColorController_GetCtlrID(BSLightingShaderProperty
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetCtlrID
 
-// @f4 0x1428c5ad0
+// @f4 0x1428c5ad0  bsshader/BSLightingShaderPropertyColorController.h:31
 namespace ns_BSLightingShaderPropertyColorController_GetRTTI {
 class NiRTTI;
 class BSLightingShaderPropertyColorController;
@@ -619,7 +619,7 @@ const NiRTTI* BSLightingShaderPropertyColorController_GetRTTI(const BSLightingSh
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetRTTI
 
-// @f4 0x1428c5ae0
+// @f4 0x1428c5ae0  bsshader/BSLightingShaderPropertyColorController.h:106
 namespace ns_BSLightingShaderPropertyColorController_QTarget {
 extern uint32_t BSLightingShaderPropertyColorController_uiOffsetTableA[];
 struct Inner {
@@ -641,7 +641,7 @@ char* BSLightingShaderPropertyColorController::QTarget()
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QTarget
 
-// @f4 0x1428c5b00
+// @f4 0x1428c5b00  bsshader/BSLightingShaderPropertyColorController.h:94
 namespace ns_BSLightingShaderPropertyColorController_QType {
 struct BSLightingShaderPropertyColorController {
     uint64_t unk00;
@@ -663,7 +663,7 @@ int BSLightingShaderPropertyColorController::QType() {
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QType
 
-// @f4 0x1428c5b10
+// @f4 0x1428c5b10  bsshader/BSLightingShaderPropertyColorController.h:100
 namespace ns_BSLightingShaderPropertyColorController_SetType {
 struct BSLightingShaderPropertyColorController {
     uint64_t unk00;
@@ -685,7 +685,7 @@ void BSLightingShaderPropertyColorController::SetType(unsigned int auiType) {
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SetType
 
-// @f4 0x142b4fbb0
+// @f4 0x142b4fbb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController;
@@ -696,7 +696,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorCon
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController
 
-// @f4 0x142b4fbc0
+// @f4 0x142b4fbc0  bsshader/BSLightingShaderPropertyColorController.cpp:22
 namespace ns_init_BSLightingShaderPropertyColorController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

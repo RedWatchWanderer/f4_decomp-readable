@@ -40,7 +40,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x141457220
+// @f4 0x141457220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -55,7 +55,7 @@ PairB220* BGSGameScriptBasicEventHandler_lambda_3763db3e_ctor(PairB220* self, vo
     return self;
 }
 
-// @f4 0x141457240
+// @f4 0x141457240  bsmain/BSModelDB.h:365
 namespace ns_BGSGameScriptBasicEventHandler_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy;
 
@@ -88,7 +88,7 @@ bool Holder::BGSGameScriptBasicEventHandler_lambda_3763db3e_operator_call(Ptr* a
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_3763db3e_operator_call
 
-// @f4 0x141457280
+// @f4 0x141457280  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSGameScriptBasicEventHandler_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -96,7 +96,7 @@ unsigned int* BGSGameScriptBasicEventHandler_lambda_3917b636_ctor(unsigned int* 
     return self;
 }
 
-// @f4 0x141457290
+// @f4 0x141457290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptBasicEventHandler_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -109,7 +109,7 @@ bool BGSGameScriptBasicEventHandler_lambda_3917b636_operator_call(unsigned int* 
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_3917b636_operator_call
 
-// @f4 0x1414572e0
+// @f4 0x1414572e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -129,7 +129,7 @@ bool BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call(void* context,
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call
 
-// @f4 0x141457330
+// @f4 0x141457330  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -150,7 +150,7 @@ int BGSGameScriptBasicEventHandler_lambda_80556829_operator_call(void* self, Clo
     return 1;
 }
 
-// @f4 0x141457360
+// @f4 0x141457360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -171,7 +171,7 @@ int BGSGameScriptBasicEventHandler_lambda_80556829_helper_func_cdecl(Closable221
     return 1;
 }
 
-// @f4 0x1414573c0
+// @f4 0x1414573c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:122
 namespace ns_GameScript_BasicEventHandler_ctor {
 // src: GameScript::BasicEventHandler base classes from RTTI.
 // GameVM and handler member names follow the public CommonLibF4 GameScript layout.
@@ -432,7 +432,7 @@ BasicEventHandler::BasicEventHandler(GameVM& apGameVM) :
 }
 }   // namespace ns_GameScript_BasicEventHandler_ctor
 
-// @f4 0x141457780
+// @f4 0x141457780  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:128
 namespace ns_GameScript_BasicEventHandler_dtor {
 class IVirtualMachine {
 public:
@@ -701,7 +701,7 @@ void DestroyBasicEventHandler(void* object) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_dtor
 
-// @f4 0x141457e30
+// @f4 0x141457e30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:134
 namespace ns_GameScript_BasicEventHandler_RegisterForAllGameEvents {
 struct BGSLocationLoadedEvent;
 struct BGSOnPlayerCompanionDismiss;
@@ -966,7 +966,7 @@ void GameScript_BasicEventHandler_RegisterForAllGameEvents(GameScript::BasicEven
 }
 }   // namespace ns_GameScript_BasicEventHandler_RegisterForAllGameEvents
 
-// @f4 0x1414582f0
+// @f4 0x1414582f0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:201
 namespace ns_GameScript_BasicEventHandler_UnregisterForAllGameEvents {
 struct BGSLocationLoadedEvent;
 struct BGSOnPlayerCompanionDismiss;
@@ -1231,7 +1231,7 @@ void GameScript_BasicEventHandler_UnregisterForAllGameEvents(GameScript::BasicEv
 }
 }   // namespace ns_GameScript_BasicEventHandler_UnregisterForAllGameEvents
 
-// @f4 0x14145a540
+// @f4 0x14145a540  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:637
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1306,7 +1306,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoa
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent
 
-// @f4 0x14145ab70
+// @f4 0x14145ab70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:740
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent {
 class HeapManager;
 class ScrapHeap;
@@ -1507,7 +1507,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommand
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent
 
-// @f4 0x14145acf0
+// @f4 0x14145acf0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:761
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeathEvent {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1637,7 +1637,7 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESDeathEvent(Dea
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeathEvent
 
-// @f4 0x14145c2f0
+// @f4 0x14145c2f0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:989
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent {
 class BSFixedString;
 class ArgumentArray;
@@ -1780,7 +1780,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoaded
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent
 
-// @f4 0x14145c4c0
+// @f4 0x14145c4c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1009
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent {
 class TESFileArray;
 struct TESForm {
@@ -1931,7 +1931,7 @@ GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent(Translat
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent
 
-// @f4 0x14145cb30
+// @f4 0x14145cb30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1073
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESQuestInitEvent {
 class TESFileArray;
 struct TESForm {
@@ -2153,7 +2153,7 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESQuestInitEvent
 
-// @f4 0x14145ea50
+// @f4 0x14145ea50  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:299
 namespace ns_BGSGameScriptBasicEventHandler_lambda_2f5dbdab_operator_call {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -2347,7 +2347,7 @@ bool EventCallback::BGSGameScriptBasicEventHandler_lambda_2f5dbdab_operator_call
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_2f5dbdab_operator_call
 
-// @f4 0x14145ec90
+// @f4 0x14145ec90  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:359
 namespace ns_BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call {
 struct TypeInfo
 {
@@ -2425,7 +2425,7 @@ bool Object::BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call(Object
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call
 
-// @f4 0x14145ed70
+// @f4 0x14145ed70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:391
 namespace ns_BGSGameScriptBasicEventHandler_lambda_1a447c76_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2500,7 +2500,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_1a447c76_operator_call
 
-// @f4 0x14145f480
+// @f4 0x14145f480  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:664
 namespace ns_BGSGameScriptBasicEventHandler_lambda_1e19f6a5_operator_call {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -2626,7 +2626,7 @@ bool BGSGameScriptBasicEventHandler_lambda_1e19f6a5_operator_call(Context* conte
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_1e19f6a5_operator_call
 
-// @f4 0x14145f660
+// @f4 0x14145f660  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:699
 namespace ns_BGSGameScriptBasicEventHandler_lambda_c442c15a_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2705,7 +2705,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_c442c15a_operator_call
 
-// @f4 0x14145f7a0
+// @f4 0x14145f7a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:744
 namespace ns_BGSGameScriptBasicEventHandler_lambda_ebeec7fc_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2784,7 +2784,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ebeec7fc_operator_call
 
-// @f4 0x14145f8e0
+// @f4 0x14145f8e0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:808
 namespace ns_BGSGameScriptBasicEventHandler_lambda_eccc8916_operator_call {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -2898,7 +2898,7 @@ bool LambdaCapture::BGSGameScriptBasicEventHandler_lambda_eccc8916_operator_call
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_eccc8916_operator_call
 
-// @f4 0x14145fa30
+// @f4 0x14145fa30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:908
 namespace ns_BGSGameScriptBasicEventHandler_lambda_92df1e71_operator_call {
 namespace BSScript
 {
@@ -3001,7 +3001,7 @@ bool Lambda::BGSGameScriptBasicEventHandler_lambda_92df1e71_operator_call(BSTArr
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_92df1e71_operator_call
 
-// @f4 0x14145fb30
+// @f4 0x14145fb30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:928
 namespace ns_BGSGameScriptBasicEventHandler_lambda_00842126_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3080,7 +3080,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_00842126_operator_call
 
-// @f4 0x14145fc70
+// @f4 0x14145fc70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1088
 namespace ns_BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call {
 struct HandlePolicy
 {
@@ -3155,7 +3155,7 @@ int BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call(Object* object,
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call
 
-// @f4 0x14145fce0
+// @f4 0x14145fce0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1102
 namespace ns_BGSGameScriptBasicEventHandler_lambda_2311f1ee_operator_call {
 class BSFixedString;
 
@@ -3388,7 +3388,7 @@ BSContainer::ForEachResult AliasInitLambda::BGSGameScriptBasicEventHandler_lambd
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_2311f1ee_operator_call
 
-// @f4 0x14145ffd0
+// @f4 0x14145ffd0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1212
 namespace ns_BGSGameScriptBasicEventHandler_lambda_184a234d_operator_call {
 union TypeInfo {
     unsigned long long encoding;
@@ -3519,7 +3519,7 @@ bool BGSGameScriptBasicEventHandler_lambda_184a234d_operator_call(Event* event, 
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_184a234d_operator_call
 
-// @f4 0x141460590
+// @f4 0x141460590  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1458
 namespace ns_BGSGameScriptBasicEventHandler_lambda_de53ae05_operator_call {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3594,7 +3594,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_de53ae05_operator_call
 
-// @f4 0x1414606d0
+// @f4 0x1414606d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptBasicEventHandler_lambda_5e0556e4_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -3616,7 +3616,7 @@ bool BGSGameScriptBasicEventHandler_lambda_5e0556e4_operator_call(HandleOwner* o
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_5e0556e4_operator_call
 
-// @f4 0x141460750
+// @f4 0x141460750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptBasicEventHandler_lambda_5afbf860_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -3629,7 +3629,7 @@ bool BGSGameScriptBasicEventHandler_lambda_5afbf860_operator_call(unsigned int* 
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_5afbf860_operator_call
 
-// @f4 0x1414607d0
+// @f4 0x1414607d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptBasicEventHandler_lambda_97933dc8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -3642,7 +3642,7 @@ bool BGSGameScriptBasicEventHandler_lambda_97933dc8_operator_call(unsigned int* 
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_97933dc8_operator_call
 
-// @f4 0x141460840
+// @f4 0x141460840  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler {
 
 // Returns the handle's text.
@@ -3879,7 +3879,7 @@ Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandl
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler
 
-// @f4 0x141460ca0
+// @f4 0x141460ca0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod {
 
 // Returns the handle's text.
@@ -4116,7 +4116,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(const void* 
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod
 
-// @f4 0x141460ed0
+// @f4 0x141460ed0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flag);
@@ -4304,7 +4304,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEven
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler
 
-// @f4 0x1414617b0
+// @f4 0x1414617b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_49f26e00_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4317,7 +4317,7 @@ bool BGSGameScriptBasicEventHandler_lambda_49f26e00_operator_call(void*, void** 
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_49f26e00_operator_call
 
-// @f4 0x1414617d0
+// @f4 0x1414617d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_49f26e00_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -4329,7 +4329,7 @@ bool BGSGameScriptBasicEventHandler_lambda_49f26e00_helper_func_cdecl(void* aHan
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_49f26e00_helper_func_cdecl
 
-// @f4 0x141461800
+// @f4 0x141461800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4349,7 +4349,7 @@ bool BGSGameScriptBasicEventHandler_lambda_680ea244_operator_call(void* context,
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_operator_call
 
-// @f4 0x141461850
+// @f4 0x141461850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4369,7 +4369,7 @@ bool BGSGameScriptBasicEventHandler_lambda_680ea244_helper_func_cdecl(ManagedObj
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_helper_func_cdecl
 
-// @f4 0x141461910
+// @f4 0x141461910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4389,7 +4389,7 @@ bool BGSGameScriptBasicEventHandler_lambda_d6da2aba_operator_call(void* context,
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_operator_call
 
-// @f4 0x141461960
+// @f4 0x141461960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4409,7 +4409,7 @@ bool BGSGameScriptBasicEventHandler_lambda_d6da2aba_helper_func_cdecl(ManagedObj
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_helper_func_cdecl
 
-// @f4 0x1414619c0
+// @f4 0x1414619c0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo;
 struct SharedCountedVTable {
@@ -4532,7 +4532,7 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler(Holder* 
 }
 }   // namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461a90
+// @f4 0x141461a90  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler {
 
 struct NiRefObject {
@@ -4618,7 +4618,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(Owner*
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461b60
+// @f4 0x141461b60  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_BGSMod_Attachment_Mod {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -4734,7 +4734,7 @@ void BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(PayloadLink** self, voi
 }
 }   // namespace ns_BSScript_Internal_BindCObject_BGSMod_Attachment_Mod
 
-// @f4 0x141461c30
+// @f4 0x141461c30  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler {
 namespace BSScript {
 
@@ -4850,7 +4850,7 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* akCObj, BSS
 }
 }   // namespace ns_BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461d00
+// @f4 0x141461d00  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo
 {
@@ -4967,7 +4967,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461dd0
+// @f4 0x141461dd0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -5083,7 +5083,7 @@ void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler
 }
 }   // namespace ns_BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461ea0
+// @f4 0x141461ea0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -5199,7 +5199,7 @@ void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(Pay
 }
 }   // namespace ns_BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler
 
-// @f4 0x141463d10
+// @f4 0x141463d10  bscore/bstscrapfunction.h:74
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_ebb41638 {
 // The stored callable (std::_Func_impl for the captured lambda) lives on the
 // thread's scrap heap.  src: RTTI (the lambda's _Func_impl vtable).
@@ -5256,7 +5256,7 @@ BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_ebb
 }
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_ebb41638
 
-// @f4 0x141464100
+// @f4 0x141464100  bscore/bstscrapfunction.h:74
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptBasicEventHandler {
 // src: RTTI vtable std::_Func_impl<_Callable_obj<SingleSimpleArgument<...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_GameScript_SingleSimpleArgument[];
@@ -5309,7 +5309,7 @@ ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(
 }
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptBasicEventHandler
 
-// @f4 0x141464d20
+// @f4 0x141464d20  bscore/bstscrapfunction.h:51
 namespace ns_BSCore_CreateThreadScrapFunction_GameScript_SingleSimpleArgument {
 // src: RTTI vtable std::_Func_impl<_Callable_obj<SingleSimpleArgument<...>>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>
 extern const void* const std_Func_impl_vftable_GameScript_SingleSimpleArgument[];
@@ -5362,7 +5362,7 @@ ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(
 }
 }   // namespace ns_BSCore_CreateThreadScrapFunction_GameScript_SingleSimpleArgument
 
-// @f4 0x141464dd0
+// @f4 0x141464dd0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_2311f1ee {
 struct Item;
 struct Visitor;
@@ -5408,7 +5408,7 @@ uint32_t ItemArray::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_2
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_2311f1ee
 
-// @f4 0x141464e40
+// @f4 0x141464e40  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3 {
 struct Item;
 struct Record;
@@ -5476,7 +5476,7 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3(con
 }
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3
 
-// @f4 0x141465ef0
+// @f4 0x141465ef0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_20bd48cc {
 // Installs a cached callback by allocating a _Func_impl-style wrapper for a
 // lambda closure.  src: RTTI (vtable of std::_Func_impl over
@@ -5532,7 +5532,7 @@ void std_Func_class_Reset_alloc_lambda_20bd48cc(CallbackHolder* self, CallableOb
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_20bd48cc
 
-// @f4 0x141466030
+// @f4 0x141466030  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_2f5dbdab {
 // The stored callback target for a std::function<bool(BSScrapArray<BSScript::Variable>&)>
 // keeps its callable and allocator in a heap block taken from the engine's per-thread
@@ -7710,7 +7710,7 @@ void* GameScript_BasicEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2
 }
 }   // namespace ns_GameScript_BasicEventHandler_scalar_deleting_dtor
 
-// @f4 0x1414694b0
+// @f4 0x1414694b0  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_BGSMod_Attachment_Mod_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(void* apThis);
 
@@ -7721,7 +7721,7 @@ void* BSScript_TypeTraits_BGSMod_Attachment_Mod_CreateVarFromValue(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_BGSMod_Attachment_Mod_CreateVarFromValue
 
-// @f4 0x1414694d0
+// @f4 0x1414694d0  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_BGSMod_Attachment_Mod_QTypeInfo_BGSGameScriptBasicEventHandler {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
@@ -7749,7 +7749,7 @@ uint64_t* BSScript_TypeTraits_BGSMod_Attachment_Mod_QTypeInfo_BGSGameScriptBasic
 }
 }   // namespace ns_BSScript_TypeTraits_BGSMod_Attachment_Mod_QTypeInfo_BGSGameScriptBasicEventHandler
 
-// @f4 0x141469550
+// @f4 0x141469550  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_00842126 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_00842126;
@@ -7801,7 +7801,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_00842126_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_00842126
 
-// @f4 0x1414695d0
+// @f4 0x1414695d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0bc91e0e {
 class ScrapHeap;
 class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
@@ -7842,7 +7842,7 @@ void* std_Func_impl_Copy_lambda_0bc91e0e(FuncImpl* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0bc91e0e
 
-// @f4 0x141469650
+// @f4 0x141469650  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_184a234d {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_184a234d;
@@ -7894,7 +7894,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_184a234d_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_184a234d
 
-// @f4 0x1414696d0
+// @f4 0x1414696d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_1a447c76 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_1a447c76;
@@ -7946,7 +7946,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1a447c76_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_1a447c76
 
-// @f4 0x141469750
+// @f4 0x141469750  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_1e19f6a5 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_1e19f6a5;
@@ -7998,7 +7998,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1e19f6a5_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_1e19f6a5
 
-// @f4 0x1414697d0
+// @f4 0x1414697d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_20bd48cc {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_20bd48cc;
@@ -8050,7 +8050,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_20bd48cc_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_20bd48cc
 
-// @f4 0x141469850
+// @f4 0x141469850  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_2111e863 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_2111e863;
@@ -8102,7 +8102,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2111e863_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2111e863
 
-// @f4 0x1414698d0
+// @f4 0x1414698d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_2f5dbdab {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_2f5dbdab;
@@ -8154,7 +8154,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5dbdab_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2f5dbdab
 
-// @f4 0x141469950
+// @f4 0x141469950  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_88f19725 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_88f19725;
@@ -8206,7 +8206,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_88f19725_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_88f19725
 
-// @f4 0x1414699d0
+// @f4 0x1414699d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_92df1e71 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_92df1e71;
@@ -8258,7 +8258,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_92df1e71_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_92df1e71
 
-// @f4 0x141469a50
+// @f4 0x141469a50  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a7f34831 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_a7f34831;
@@ -8310,7 +8310,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_a7f34831_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a7f34831
 
-// @f4 0x141469ad0
+// @f4 0x141469ad0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ba86ef1f {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ba86ef1f;
@@ -8362,7 +8362,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ba86ef1f_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ba86ef1f
 
-// @f4 0x141469b50
+// @f4 0x141469b50  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_c442c15a {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_c442c15a;
@@ -8414,7 +8414,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_c442c15a_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_c442c15a
 
-// @f4 0x141469bd0
+// @f4 0x141469bd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_de53ae05 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_de53ae05;
@@ -8466,7 +8466,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_de53ae05_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_de53ae05
 
-// @f4 0x141469c50
+// @f4 0x141469c50  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ebb41638 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ebb41638;
@@ -8518,7 +8518,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebb41638_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ebb41638
 
-// @f4 0x141469cd0
+// @f4 0x141469cd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ebeec7fc {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ebeec7fc;
@@ -8570,7 +8570,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebeec7fc_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ebeec7fc
 
-// @f4 0x141469d50
+// @f4 0x141469d50  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_eccc8916 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_eccc8916;
@@ -8622,7 +8622,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eccc8916_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_eccc8916
 
-// @f4 0x141469dd0
+// @f4 0x141469dd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_GameScript_SingleSimpleArgument {
 class ScrapHeap;
 class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
@@ -8664,7 +8664,7 @@ void* std_Func_impl_Copy_GameScript_SingleSimpleArgument(FuncImpl* apThis, void*
 }
 }   // namespace ns_std_Func_impl_Copy_GameScript_SingleSimpleArgument
 
-// @f4 0x141469e50
+// @f4 0x141469e50  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_00842126 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_00842126...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -8714,7 +8714,7 @@ void Lambda00842126FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_00842126
 
-// @f4 0x141469eb0
+// @f4 0x141469eb0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0bc91e0e {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0bc91e0e...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -8764,7 +8764,7 @@ void Lambda0bc91e0eFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0bc91e0e
 
-// @f4 0x141469f10
+// @f4 0x141469f10  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_184a234d {
 extern int MemoryManager_Instance_uiinitFence;
 extern int MemoryManager_Instance_cbuffer;
@@ -8799,7 +8799,7 @@ void FuncImpl::std_Func_impl_Delete_this_lambda_184a234d(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_184a234d
 
-// @f4 0x141469f70
+// @f4 0x141469f70  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_1a447c76 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_1a447c76...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -8849,7 +8849,7 @@ void Lambda1a447c76FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_1a447c76
 
-// @f4 0x141469fd0
+// @f4 0x141469fd0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_1e19f6a5 {
 struct MemoryManager;
 struct ThreadScrapHeap;
@@ -8888,7 +8888,7 @@ void ScriptCallable::std_Func_impl_Delete_this_lambda_1e19f6a5(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_1e19f6a5
 
-// @f4 0x14146a030
+// @f4 0x14146a030  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_20bd48cc {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_20bd48cc...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -8938,7 +8938,7 @@ void Lambda20bd48ccFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_20bd48cc
 
-// @f4 0x14146a090
+// @f4 0x14146a090  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_2111e863 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2111e863...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -8988,7 +8988,7 @@ void Lambda2111e863FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_2111e863
 
-// @f4 0x14146a0f0
+// @f4 0x14146a0f0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_2f5dbdab {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2f5dbdab...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9038,7 +9038,7 @@ void Lambda2f5dbdabFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_2f5dbdab
 
-// @f4 0x14146a150
+// @f4 0x14146a150  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_88f19725 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_88f19725...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9088,7 +9088,7 @@ void Lambda88f19725FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_88f19725
 
-// @f4 0x14146a1b0
+// @f4 0x14146a1b0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_92df1e71 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_92df1e71...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9138,7 +9138,7 @@ void Lambda92df1e71FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_92df1e71
 
-// @f4 0x14146a210
+// @f4 0x14146a210  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_a7f34831 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a7f34831...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9188,7 +9188,7 @@ void Lambdaa7f34831FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a7f34831
 
-// @f4 0x14146a270
+// @f4 0x14146a270  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ba86ef1f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ba86ef1f...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9238,7 +9238,7 @@ void Lambdaba86ef1fFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ba86ef1f
 
-// @f4 0x14146a2d0
+// @f4 0x14146a2d0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_c442c15a {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c442c15a...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9288,7 +9288,7 @@ void Lambdac442c15aFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_c442c15a
 
-// @f4 0x14146a330
+// @f4 0x14146a330  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_de53ae05 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_de53ae05...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9338,7 +9338,7 @@ void Lambdade53ae05FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_de53ae05
 
-// @f4 0x14146a390
+// @f4 0x14146a390  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ebb41638 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ebb41638...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9388,7 +9388,7 @@ void Lambdaebb41638FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ebb41638
 
-// @f4 0x14146a3f0
+// @f4 0x14146a3f0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ebeec7fc {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ebeec7fc...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9438,7 +9438,7 @@ void Lambdaebeec7fcFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ebeec7fc
 
-// @f4 0x14146a450
+// @f4 0x14146a450  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_eccc8916 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_eccc8916...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -9488,7 +9488,7 @@ void Lambdaeccc8916FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_eccc8916
 
-// @f4 0x14146a4b0
+// @f4 0x14146a4b0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_GameScript_SingleSimpleArgument {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<GameScript::SingleSimpleArgument<bool>, 0>,
 // BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<BSScript::Variable>&>, virtual slot 4: _Delete_this
@@ -9538,7 +9538,7 @@ void SingleSimpleArgumentBoolFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_GameScript_SingleSimpleArgument
 
-// @f4 0x14146a510
+// @f4 0x14146a510  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_00842126 {
 struct Object;
 
@@ -9556,7 +9556,7 @@ void std_Func_impl_Do_call_lambda_00842126(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_00842126
 
-// @f4 0x14146a520
+// @f4 0x14146a520  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_0bc91e0e {
 struct Object;
 
@@ -9574,7 +9574,7 @@ void std_Func_impl_Do_call_lambda_0bc91e0e(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0bc91e0e
 
-// @f4 0x14146a530
+// @f4 0x14146a530  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_184a234d {
 struct Object;
 
@@ -9592,7 +9592,7 @@ void std_Func_impl_Do_call_lambda_184a234d(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_184a234d
 
-// @f4 0x14146a540
+// @f4 0x14146a540  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_1a447c76 {
 struct Object;
 
@@ -9610,7 +9610,7 @@ void std_Func_impl_Do_call_lambda_1a447c76(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_1a447c76
 
-// @f4 0x14146a550
+// @f4 0x14146a550  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_1e19f6a5 {
 struct Object;
 
@@ -9628,7 +9628,7 @@ void std_Func_impl_Do_call_lambda_1e19f6a5(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_1e19f6a5
 
-// @f4 0x14146a560
+// @f4 0x14146a560  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_20bd48cc {
 struct Object;
 
@@ -9646,7 +9646,7 @@ void std_Func_impl_Do_call_lambda_20bd48cc(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_20bd48cc
 
-// @f4 0x14146a570
+// @f4 0x14146a570  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_2111e863 {
 struct Object;
 
@@ -9664,7 +9664,7 @@ void std_Func_impl_Do_call_lambda_2111e863(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_2111e863
 
-// @f4 0x14146a580
+// @f4 0x14146a580  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_2f5dbdab {
 struct Object;
 
@@ -9682,7 +9682,7 @@ void std_Func_impl_Do_call_lambda_2f5dbdab(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_2f5dbdab
 
-// @f4 0x14146a590
+// @f4 0x14146a590  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_88f19725 {
 struct Object;
 
@@ -9700,7 +9700,7 @@ void std_Func_impl_Do_call_lambda_88f19725(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_88f19725
 
-// @f4 0x14146a5a0
+// @f4 0x14146a5a0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_92df1e71 {
 struct Object;
 
@@ -9718,7 +9718,7 @@ void std_Func_impl_Do_call_lambda_92df1e71(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_92df1e71
 
-// @f4 0x14146a5b0
+// @f4 0x14146a5b0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_a7f34831 {
 struct Object;
 
@@ -9736,7 +9736,7 @@ void std_Func_impl_Do_call_lambda_a7f34831(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a7f34831
 
-// @f4 0x14146a5c0
+// @f4 0x14146a5c0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ba86ef1f {
 struct Object;
 
@@ -9754,7 +9754,7 @@ void std_Func_impl_Do_call_lambda_ba86ef1f(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ba86ef1f
 
-// @f4 0x14146a5d0
+// @f4 0x14146a5d0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_c442c15a {
 struct Object;
 
@@ -9772,7 +9772,7 @@ void std_Func_impl_Do_call_lambda_c442c15a(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_c442c15a
 
-// @f4 0x14146a5e0
+// @f4 0x14146a5e0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_de53ae05 {
 struct Object;
 
@@ -9790,7 +9790,7 @@ void std_Func_impl_Do_call_lambda_de53ae05(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_de53ae05
 
-// @f4 0x14146a5f0
+// @f4 0x14146a5f0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ebb41638 {
 struct Object;
 
@@ -9808,7 +9808,7 @@ void std_Func_impl_Do_call_lambda_ebb41638(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ebb41638
 
-// @f4 0x14146a600
+// @f4 0x14146a600  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ebeec7fc {
 struct Object;
 
@@ -9826,7 +9826,7 @@ void std_Func_impl_Do_call_lambda_ebeec7fc(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ebeec7fc
 
-// @f4 0x14146a610
+// @f4 0x14146a610  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_eccc8916 {
 struct Object;
 
@@ -9844,7 +9844,7 @@ void std_Func_impl_Do_call_lambda_eccc8916(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_eccc8916
 
-// @f4 0x14146a620
+// @f4 0x14146a620  VC/functional:239
 namespace ns_std_Func_impl_Do_call_GameScript_SingleSimpleArgument {
 struct Object;
 
@@ -9862,226 +9862,226 @@ void std_Func_impl_Do_call_GameScript_SingleSimpleArgument(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_GameScript_SingleSimpleArgument
 
-// @f4 0x14146a630
+// @f4 0x14146a630  VC/xrefwrap:326
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler(void* self)
 {
     return self;
 }
 
-// @f4 0x14146a640
+// @f4 0x14146a640  VC/xrefwrap:321
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* std_Callable_base_lambda_00842126_0_Get_BGSGameScriptBasicEventHandler_2(void* self)
 {
     return self;
 }
 
-// @f4 0x14146a650
+// @f4 0x14146a650  VC/xrefwrap:326
 // Returns the object it is given. src: reasoned name (identity accessor)
 void* std_Callable_base_lambda_0bc91e0e_0_Get_BGSGameScriptBasicEventHandler(void* self)
 {
     return self;
 }
 
-// @f4 0x14146a660
+// @f4 0x14146a660  VC/xrefwrap:321
 void* std_Callable_base_lambda_0bc91e0e_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a670
+// @f4 0x14146a670  VC/xrefwrap:326
 void* std_Callable_base_lambda_184a234d_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a680
+// @f4 0x14146a680  VC/xrefwrap:321
 void* std_Callable_base_lambda_184a234d_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a690
+// @f4 0x14146a690  VC/xrefwrap:326
 void* std_Callable_base_lambda_1a447c76_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6a0
+// @f4 0x14146a6a0  VC/xrefwrap:321
 void* std_Callable_base_lambda_1a447c76_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6b0
+// @f4 0x14146a6b0  VC/xrefwrap:326
 void* std_Callable_base_lambda_1e19f6a5_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6c0
+// @f4 0x14146a6c0  VC/xrefwrap:321
 void* std_Callable_base_lambda_1e19f6a5_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6d0
+// @f4 0x14146a6d0  VC/xrefwrap:326
 void* std_Callable_base_lambda_20bd48cc_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6e0
+// @f4 0x14146a6e0  VC/xrefwrap:321
 void* std_Callable_base_lambda_20bd48cc_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a6f0
+// @f4 0x14146a6f0  VC/xrefwrap:326
 void* std_Callable_base_lambda_2111e863_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a700
+// @f4 0x14146a700  VC/xrefwrap:321
 void* std_Callable_base_lambda_2111e863_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a710
+// @f4 0x14146a710  VC/xrefwrap:326
 void* std_Callable_base_lambda_2f5dbdab_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a720
+// @f4 0x14146a720  VC/xrefwrap:321
 void* std_Callable_base_lambda_2f5dbdab_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a730
+// @f4 0x14146a730  VC/xrefwrap:326
 void* std_Callable_base_lambda_88f19725_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a740
+// @f4 0x14146a740  VC/xrefwrap:321
 void* std_Callable_base_lambda_88f19725_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a750
+// @f4 0x14146a750  VC/xrefwrap:326
 void* std_Callable_base_lambda_92df1e71_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a760
+// @f4 0x14146a760  VC/xrefwrap:321
 void* std_Callable_base_lambda_92df1e71_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a770
+// @f4 0x14146a770  VC/xrefwrap:326
 void* std_Callable_base_lambda_a7f34831_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a780
+// @f4 0x14146a780  VC/xrefwrap:321
 void* std_Callable_base_lambda_a7f34831_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a790
+// @f4 0x14146a790  VC/xrefwrap:326
 void* std_Callable_base_lambda_ba86ef1f_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7a0
+// @f4 0x14146a7a0  VC/xrefwrap:321
 void* std_Callable_base_lambda_ba86ef1f_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7b0
+// @f4 0x14146a7b0  VC/xrefwrap:326
 void* std_Callable_base_lambda_c442c15a_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7c0
+// @f4 0x14146a7c0  VC/xrefwrap:321
 void* std_Callable_base_lambda_c442c15a_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7d0
+// @f4 0x14146a7d0  VC/xrefwrap:326
 void* std_Callable_base_lambda_de53ae05_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7e0
+// @f4 0x14146a7e0  VC/xrefwrap:321
 void* std_Callable_base_lambda_de53ae05_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a7f0
+// @f4 0x14146a7f0  VC/xrefwrap:326
 void* std_Callable_base_lambda_ebb41638_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a800
+// @f4 0x14146a800  VC/xrefwrap:321
 void* std_Callable_base_lambda_ebb41638_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a810
+// @f4 0x14146a810  VC/xrefwrap:326
 void* std_Callable_base_lambda_ebeec7fc_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a820
+// @f4 0x14146a820  VC/xrefwrap:321
 void* std_Callable_base_lambda_ebeec7fc_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a830
+// @f4 0x14146a830  VC/xrefwrap:326
 void* std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a840
+// @f4 0x14146a840  VC/xrefwrap:321
 void* std_Callable_base_lambda_eccc8916_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a850
+// @f4 0x14146a850  VC/xrefwrap:326
 void* std_Callable_base_GameScript_SingleSimpleArgument_bool_0_Get_BGSGameScriptBasicEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a860
+// @f4 0x14146a860  VC/xrefwrap:321
 void* std_Callable_base_GameScript_SingleSimpleArgument_bool_0_Get_BGSGameScriptBasicEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14146a870
+// @f4 0x14146a870  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_00842126 {
 struct UnkObject {
     uint64_t unk00;
@@ -10093,7 +10093,7 @@ void* std_Func_impl_Get_lambda_00842126(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_00842126
 
-// @f4 0x14146a880
+// @f4 0x14146a880  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0bc91e0e {
 struct UnkObject {
     uint64_t unk00;
@@ -10105,7 +10105,7 @@ void* std_Func_impl_Get_lambda_0bc91e0e(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0bc91e0e
 
-// @f4 0x14146a890
+// @f4 0x14146a890  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_184a234d {
 struct UnkObject {
     uint64_t unk00;
@@ -10117,7 +10117,7 @@ void* std_Func_impl_Get_lambda_184a234d(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_184a234d
 
-// @f4 0x14146a8a0
+// @f4 0x14146a8a0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_1a447c76 {
 struct UnkObject {
     uint64_t unk00;
@@ -10129,7 +10129,7 @@ void* std_Func_impl_Get_lambda_1a447c76(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_1a447c76
 
-// @f4 0x14146a8b0
+// @f4 0x14146a8b0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_1e19f6a5 {
 struct UnkObject {
     uint64_t unk00;
@@ -10141,7 +10141,7 @@ void* std_Func_impl_Get_lambda_1e19f6a5(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_1e19f6a5
 
-// @f4 0x14146a8c0
+// @f4 0x14146a8c0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_20bd48cc {
 struct UnkObject {
     uint64_t unk00;
@@ -10153,7 +10153,7 @@ void* std_Func_impl_Get_lambda_20bd48cc(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_20bd48cc
 
-// @f4 0x14146a8d0
+// @f4 0x14146a8d0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_2111e863 {
 struct UnkObject {
     uint64_t unk00;
@@ -10165,7 +10165,7 @@ void* std_Func_impl_Get_lambda_2111e863(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_2111e863
 
-// @f4 0x14146a8e0
+// @f4 0x14146a8e0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_2f5dbdab {
 struct UnkObject {
     uint64_t unk00;
@@ -10177,7 +10177,7 @@ void* std_Func_impl_Get_lambda_2f5dbdab(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_2f5dbdab
 
-// @f4 0x14146a8f0
+// @f4 0x14146a8f0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_88f19725 {
 struct UnkObject {
     uint64_t unk00;
@@ -10189,7 +10189,7 @@ void* std_Func_impl_Get_lambda_88f19725(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_88f19725
 
-// @f4 0x14146a900
+// @f4 0x14146a900  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_92df1e71 {
 struct UnkObject {
     uint64_t unk00;
@@ -10201,7 +10201,7 @@ void* std_Func_impl_Get_lambda_92df1e71(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_92df1e71
 
-// @f4 0x14146a910
+// @f4 0x14146a910  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_a7f34831 {
 struct UnkObject {
     uint64_t unk00;
@@ -10213,7 +10213,7 @@ void* std_Func_impl_Get_lambda_a7f34831(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_a7f34831
 
-// @f4 0x14146a920
+// @f4 0x14146a920  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ba86ef1f {
 struct UnkObject {
     uint64_t unk00;
@@ -10225,7 +10225,7 @@ void* std_Func_impl_Get_lambda_ba86ef1f(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ba86ef1f
 
-// @f4 0x14146a930
+// @f4 0x14146a930  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_c442c15a {
 struct UnkObject {
     uint64_t unk00;
@@ -10237,7 +10237,7 @@ void* std_Func_impl_Get_lambda_c442c15a(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_c442c15a
 
-// @f4 0x14146a940
+// @f4 0x14146a940  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_de53ae05 {
 struct UnkObject {
     uint64_t unk00;
@@ -10249,7 +10249,7 @@ void* std_Func_impl_Get_lambda_de53ae05(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_de53ae05
 
-// @f4 0x14146a950
+// @f4 0x14146a950  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ebb41638 {
 struct UnkObject {
     uint64_t unk00;
@@ -10261,7 +10261,7 @@ void* std_Func_impl_Get_lambda_ebb41638(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ebb41638
 
-// @f4 0x14146a960
+// @f4 0x14146a960  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ebeec7fc {
 struct UnkObject {
     uint64_t unk00;
@@ -10273,7 +10273,7 @@ void* std_Func_impl_Get_lambda_ebeec7fc(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ebeec7fc
 
-// @f4 0x14146a970
+// @f4 0x14146a970  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_eccc8916 {
 struct UnkObject {
     uint64_t unk00;
@@ -10285,7 +10285,7 @@ void* std_Func_impl_Get_lambda_eccc8916(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_eccc8916
 
-// @f4 0x14146a980
+// @f4 0x14146a980  VC/functional:239
 namespace ns_std_Func_impl_Get_GameScript_SingleSimpleArgument {
 struct UnkObject {
     uint64_t unk00;
@@ -10297,7 +10297,7 @@ void* std_Func_impl_Get_GameScript_SingleSimpleArgument(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_GameScript_SingleSimpleArgument
 
-// @f4 0x14146a990
+// @f4 0x14146a990  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_00842126 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_00842126;
@@ -10349,7 +10349,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_00842126_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_00842126
 
-// @f4 0x14146aa10
+// @f4 0x14146aa10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0bc91e0e {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_0bc91e0e;
@@ -10401,7 +10401,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_0bc91e0e_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0bc91e0e
 
-// @f4 0x14146aa90
+// @f4 0x14146aa90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_184a234d {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_184a234d;
@@ -10453,7 +10453,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_184a234d_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_184a234d
 
-// @f4 0x14146ab10
+// @f4 0x14146ab10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_1a447c76 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_1a447c76;
@@ -10505,7 +10505,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1a447c76_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_1a447c76
 
-// @f4 0x14146ab90
+// @f4 0x14146ab90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_1e19f6a5 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_1e19f6a5;
@@ -10557,7 +10557,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1e19f6a5_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_1e19f6a5
 
-// @f4 0x14146ac10
+// @f4 0x14146ac10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_20bd48cc {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_20bd48cc;
@@ -10609,7 +10609,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_20bd48cc_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_20bd48cc
 
-// @f4 0x14146ac90
+// @f4 0x14146ac90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_2111e863 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_2111e863;
@@ -10661,7 +10661,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2111e863_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2111e863
 
-// @f4 0x14146ad10
+// @f4 0x14146ad10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_2f5dbdab {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_2f5dbdab;
@@ -10713,7 +10713,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5dbdab_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2f5dbdab
 
-// @f4 0x14146ad90
+// @f4 0x14146ad90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_88f19725 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_88f19725;
@@ -10765,7 +10765,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_88f19725_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_88f19725
 
-// @f4 0x14146ae10
+// @f4 0x14146ae10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_92df1e71 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_92df1e71;
@@ -10817,7 +10817,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_92df1e71_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_92df1e71
 
-// @f4 0x14146ae90
+// @f4 0x14146ae90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a7f34831 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_a7f34831;
@@ -10869,7 +10869,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_a7f34831_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a7f34831
 
-// @f4 0x14146af10
+// @f4 0x14146af10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ba86ef1f {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ba86ef1f;
@@ -10921,7 +10921,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ba86ef1f_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ba86ef1f
 
-// @f4 0x14146af90
+// @f4 0x14146af90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_c442c15a {
 // FuncImpl_Copy: copy thunk (virtual slot 1) of the std::_Func_impl holding the
 // lambda that walks a BSScript::BSScrapArray<Variable>.  src: RTTI (the owner type
@@ -10964,7 +10964,7 @@ FuncImplStorage* FuncImpl_Copy(FuncImplStorage* self, void* where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_c442c15a
 
-// @f4 0x14146b010
+// @f4 0x14146b010  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_de53ae05 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_de53ae05;
@@ -11016,7 +11016,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_de53ae05_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_de53ae05
 
-// @f4 0x14146b090
+// @f4 0x14146b090  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ebb41638 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ebb41638;
@@ -11068,7 +11068,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebb41638_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ebb41638
 
-// @f4 0x14146b110
+// @f4 0x14146b110  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ebeec7fc {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ebeec7fc;
@@ -11120,7 +11120,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebeec7fc_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ebeec7fc
 
-// @f4 0x14146b190
+// @f4 0x14146b190  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_eccc8916 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_eccc8916;
@@ -11172,7 +11172,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eccc8916_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_eccc8916
 
-// @f4 0x14146b290
+// @f4 0x14146b290  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_00842126_RTTI_Type_Descriptor[];
@@ -11182,7 +11182,7 @@ void* std_Func_impl_Target_type_lambda_00842126()
     return lambda_00842126_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2a0
+// @f4 0x14146b2a0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0bc91e0e_RTTI_Type_Descriptor[];
@@ -11192,7 +11192,7 @@ void* std_Func_impl_Target_type_lambda_0bc91e0e()
     return lambda_0bc91e0e_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2b0
+// @f4 0x14146b2b0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_184a234d_RTTI_Type_Descriptor[];
@@ -11202,7 +11202,7 @@ void* std_Func_impl_Target_type_lambda_184a234d()
     return lambda_184a234d_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2c0
+// @f4 0x14146b2c0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_1a447c76_RTTI_Type_Descriptor[];
@@ -11212,7 +11212,7 @@ void* std_Func_impl_Target_type_lambda_1a447c76()
     return lambda_1a447c76_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2d0
+// @f4 0x14146b2d0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_1e19f6a5_RTTI_Type_Descriptor[];
@@ -11222,7 +11222,7 @@ void* std_Func_impl_Target_type_lambda_1e19f6a5()
     return lambda_1e19f6a5_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2e0
+// @f4 0x14146b2e0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_20bd48cc_RTTI_Type_Descriptor[];
@@ -11232,7 +11232,7 @@ void* std_Func_impl_Target_type_lambda_20bd48cc()
     return lambda_20bd48cc_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b2f0
+// @f4 0x14146b2f0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_2111e863_RTTI_Type_Descriptor[];
@@ -11242,7 +11242,7 @@ void* std_Func_impl_Target_type_lambda_2111e863()
     return lambda_2111e863_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b300
+// @f4 0x14146b300  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_2f5dbdab_RTTI_Type_Descriptor[];
@@ -11252,7 +11252,7 @@ void* std_Func_impl_Target_type_lambda_2f5dbdab()
     return lambda_2f5dbdab_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b310
+// @f4 0x14146b310  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_88f19725_RTTI_Type_Descriptor[];
@@ -11262,7 +11262,7 @@ void* std_Func_impl_Target_type_lambda_88f19725()
     return lambda_88f19725_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b320
+// @f4 0x14146b320  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_92df1e71_RTTI_Type_Descriptor[];
@@ -11272,7 +11272,7 @@ void* std_Func_impl_Target_type_lambda_92df1e71()
     return lambda_92df1e71_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b330
+// @f4 0x14146b330  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_a7f34831_RTTI_Type_Descriptor[];
@@ -11282,7 +11282,7 @@ void* std_Func_impl_Target_type_lambda_a7f34831()
     return lambda_a7f34831_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b340
+// @f4 0x14146b340  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ba86ef1f_RTTI_Type_Descriptor[];
@@ -11292,7 +11292,7 @@ void* std_Func_impl_Target_type_lambda_ba86ef1f()
     return lambda_ba86ef1f_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b350
+// @f4 0x14146b350  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_c442c15a_RTTI_Type_Descriptor[];
@@ -11302,7 +11302,7 @@ void* std_Func_impl_Target_type_lambda_c442c15a()
     return lambda_c442c15a_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b360
+// @f4 0x14146b360  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_de53ae05_RTTI_Type_Descriptor[];
@@ -11312,7 +11312,7 @@ void* std_Func_impl_Target_type_lambda_de53ae05()
     return lambda_de53ae05_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b370
+// @f4 0x14146b370  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ebb41638_RTTI_Type_Descriptor[];
@@ -11322,7 +11322,7 @@ void* std_Func_impl_Target_type_lambda_ebb41638()
     return lambda_ebb41638_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b380
+// @f4 0x14146b380  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ebeec7fc_RTTI_Type_Descriptor[];
@@ -11332,7 +11332,7 @@ void* std_Func_impl_Target_type_lambda_ebeec7fc()
     return lambda_ebeec7fc_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b390
+// @f4 0x14146b390  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_eccc8916_RTTI_Type_Descriptor[];
@@ -11342,7 +11342,7 @@ void* std_Func_impl_Target_type_lambda_eccc8916()
     return lambda_eccc8916_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b3a0
+// @f4 0x14146b3a0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char GameScript_SingleSimpleArgument_bool_RTTI_Type_Descriptor[];
@@ -11352,7 +11352,7 @@ void* std_Func_impl_Target_type_GameScript_SingleSimpleArgument()
     return GameScript_SingleSimpleArgument_bool_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14146b3b0
+// @f4 0x14146b3b0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_00842126 {
 class MemoryManager;
 
@@ -11377,7 +11377,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_00842126(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_00842126
 
-// @f4 0x14146b400
+// @f4 0x14146b400  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_0bc91e0e {
 class MemoryManager;
 
@@ -11402,7 +11402,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_0bc91e0e(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_0bc91e0e
 
-// @f4 0x14146b450
+// @f4 0x14146b450  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_184a234d {
 class MemoryManager;
 
@@ -11427,7 +11427,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_184a234d(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_184a234d
 
-// @f4 0x14146b4a0
+// @f4 0x14146b4a0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_1a447c76 {
 class MemoryManager;
 
@@ -11452,7 +11452,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_1a447c76(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_1a447c76
 
-// @f4 0x14146b4f0
+// @f4 0x14146b4f0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_1e19f6a5 {
 class MemoryManager;
 
@@ -11477,7 +11477,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_1e19f6a5(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_1e19f6a5
 
-// @f4 0x14146b540
+// @f4 0x14146b540  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_20bd48cc {
 class MemoryManager;
 
@@ -11502,7 +11502,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_20bd48cc(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_20bd48cc
 
-// @f4 0x14146b590
+// @f4 0x14146b590  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2111e863 {
 class MemoryManager;
 
@@ -11527,7 +11527,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_2111e863(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2111e863
 
-// @f4 0x14146b5e0
+// @f4 0x14146b5e0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5dbdab {
 class MemoryManager;
 
@@ -11552,7 +11552,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_2f5dbdab(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_2f5dbdab
 
-// @f4 0x14146b630
+// @f4 0x14146b630  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_88f19725 {
 class MemoryManager;
 
@@ -11577,7 +11577,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_88f19725(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_88f19725
 
-// @f4 0x14146b680
+// @f4 0x14146b680  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_92df1e71 {
 class MemoryManager;
 
@@ -11602,7 +11602,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_92df1e71(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_92df1e71
 
-// @f4 0x14146b6d0
+// @f4 0x14146b6d0  bscore/bstscrapstlallocator.h:105
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11625,7 +11625,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_a7f34831(ScrapAllocator*, size_
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
 
-// @f4 0x14146b720
+// @f4 0x14146b720  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba86ef1f {
 class MemoryManager;
 
@@ -11650,7 +11650,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ba86ef1f(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba86ef1f
 
-// @f4 0x14146b770
+// @f4 0x14146b770  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c442c15a {
 class MemoryManager;
 
@@ -11675,7 +11675,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_c442c15a(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c442c15a
 
-// @f4 0x14146b7c0
+// @f4 0x14146b7c0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_de53ae05 {
 class MemoryManager;
 
@@ -11700,7 +11700,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_de53ae05(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_de53ae05
 
-// @f4 0x14146b810
+// @f4 0x14146b810  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ebb41638 {
 class MemoryManager;
 
@@ -11725,7 +11725,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ebb41638(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ebb41638
 
-// @f4 0x14146b860
+// @f4 0x14146b860  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ebeec7fc {
 class MemoryManager;
 
@@ -11750,7 +11750,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ebeec7fc(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ebeec7fc
 
-// @f4 0x14146b8b0
+// @f4 0x14146b8b0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_eccc8916 {
 class MemoryManager;
 
@@ -11775,7 +11775,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_eccc8916(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_eccc8916
 
-// @f4 0x14146b900
+// @f4 0x14146b900  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_GameScript_SingleSimpleArgument {
 class MemoryManager;
 
@@ -11800,7 +11800,7 @@ void* BSTThreadScrapSTLAllocator_allocate_GameScript_SingleSimpleArgument(ScrapA
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_GameScript_SingleSimpleArgument
 
-// @f4 0x14146b950
+// @f4 0x14146b950  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_00842126 {
 class MemoryManager;
 
@@ -11824,7 +11824,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_00842126(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_00842126
 
-// @f4 0x14146b9a0
+// @f4 0x14146b9a0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_0bc91e0e {
 class MemoryManager;
 
@@ -11848,7 +11848,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_0bc91e0e(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_0bc91e0e
 
-// @f4 0x14146b9f0
+// @f4 0x14146b9f0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_184a234d {
 class MemoryManager;
 
@@ -11872,7 +11872,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_184a234d(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_184a234d
 
-// @f4 0x14146ba40
+// @f4 0x14146ba40  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_1a447c76 {
 class MemoryManager;
 
@@ -11896,7 +11896,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_1a447c76(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_1a447c76
 
-// @f4 0x14146ba90
+// @f4 0x14146ba90  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_1e19f6a5 {
 class MemoryManager;
 
@@ -11920,7 +11920,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_1e19f6a5(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_1e19f6a5
 
-// @f4 0x14146bae0
+// @f4 0x14146bae0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_20bd48cc {
 class MemoryManager;
 
@@ -11944,7 +11944,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_20bd48cc(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_20bd48cc
 
-// @f4 0x14146bb30
+// @f4 0x14146bb30  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2111e863 {
 class MemoryManager;
 
@@ -11968,7 +11968,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_2111e863(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2111e863
 
-// @f4 0x14146bb80
+// @f4 0x14146bb80  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2f5dbdab {
 class MemoryManager;
 
@@ -11992,7 +11992,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_2f5dbdab(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_2f5dbdab
 
-// @f4 0x14146bbd0
+// @f4 0x14146bbd0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_88f19725 {
 class MemoryManager;
 
@@ -12016,7 +12016,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_88f19725(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_88f19725
 
-// @f4 0x14146bc20
+// @f4 0x14146bc20  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_92df1e71 {
 class MemoryManager;
 
@@ -12040,7 +12040,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_92df1e71(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_92df1e71
 
-// @f4 0x14146bc70
+// @f4 0x14146bc70  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_a7f34831 {
 class MemoryManager;
 
@@ -12064,7 +12064,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_a7f34831(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_a7f34831
 
-// @f4 0x14146bcc0
+// @f4 0x14146bcc0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba86ef1f {
 class MemoryManager;
 
@@ -12088,7 +12088,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ba86ef1f(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba86ef1f
 
-// @f4 0x14146bd10
+// @f4 0x14146bd10  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c442c15a {
 class MemoryManager;
 
@@ -12112,7 +12112,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_c442c15a(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c442c15a
 
-// @f4 0x14146bd60
+// @f4 0x14146bd60  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_de53ae05 {
 class MemoryManager;
 
@@ -12136,7 +12136,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_de53ae05(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_de53ae05
 
-// @f4 0x14146bdb0
+// @f4 0x14146bdb0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ebb41638 {
 class MemoryManager;
 
@@ -12160,7 +12160,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ebb41638(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ebb41638
 
-// @f4 0x14146be00
+// @f4 0x14146be00  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ebeec7fc {
 class MemoryManager;
 
@@ -12184,7 +12184,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ebeec7fc(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ebeec7fc
 
-// @f4 0x14146be50
+// @f4 0x14146be50  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_eccc8916 {
 class MemoryManager;
 
@@ -12208,7 +12208,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_eccc8916(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_eccc8916
 
-// @f4 0x14146bea0
+// @f4 0x14146bea0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_GameScript_SingleSimpleArgument {
 class MemoryManager;
 
@@ -12232,7 +12232,7 @@ void BSTThreadScrapSTLAllocator_deallocate_GameScript_SingleSimpleArgument(Scrap
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_GameScript_SingleSimpleArgument
 
-// @f4 0x142add8d0
+// @f4 0x142add8d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSGameScriptBasicEventHandler {
 extern float DEG_1_BGSGameScriptBasicEventHandler;
 extern float DEG_15_BGSGameScriptBasicEventHandler;
@@ -12244,7 +12244,7 @@ void init_DEG_15_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_DEG_15_BGSGameScriptBasicEventHandler
 
-// @f4 0x142add8f0
+// @f4 0x142add8f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSGameScriptBasicEventHandler {
 extern float DEG_TO_RAD_BGSGameScriptBasicEventHandler;
 extern float DEG_1_BGSGameScriptBasicEventHandler;
@@ -12255,7 +12255,7 @@ void init_DEG_1_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_DEG_1_BGSGameScriptBasicEventHandler
 
-// @f4 0x142add910
+// @f4 0x142add910  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptBasicEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -12264,7 +12264,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptBasicEventHandler()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptBasicEventHandler, 0);
 }
 
-// @f4 0x142add920
+// @f4 0x142add920  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:71
 namespace ns_init_PickPocketFailedEventC {
 class BSFixedString;
 extern BSFixedString PickPocketFailedEventC;
@@ -12281,7 +12281,7 @@ void InitializeOnPickpocketFailedFixedString()
 }
 }   // namespace ns_init_PickPocketFailedEventC
 
-// @f4 0x142add950
+// @f4 0x142add950  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptBasicEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptBasicEventHandler;
 extern float fBS2HkScaleSC_BGSGameScriptBasicEventHandler;
@@ -12293,7 +12293,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142add970
+// @f4 0x142add970  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptBasicEventHandler {
 extern float DEG_15_BGSGameScriptBasicEventHandler;
 extern float fMaxAngleToConsiderForwardC_BGSGameScriptBasicEventHandler;
@@ -12304,7 +12304,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptBasicEvent
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142add990
+// @f4 0x142add990  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BGSGameScriptBasicEventHandler;
 extern float fSmallAngleS_BGSGameScriptBasicEventHandler;
 
@@ -12313,7 +12313,7 @@ void init_Movement_Constants_fSmallAngleS_BGSGameScriptBasicEventHandler()
     fSmallAngleS_BGSGameScriptBasicEventHandler = DEG_1_BGSGameScriptBasicEventHandler;
 }
 
-// @f4 0x142add9b0
+// @f4 0x142add9b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptBasicEventHandler {
 extern float DEG_1_BGSGameScriptBasicEventHandler;
 extern float fSmallAngleSpeedS_BGSGameScriptBasicEventHandler;
@@ -12324,7 +12324,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptBasicEventHandler
 
-// @f4 0x142add9d0
+// @f4 0x142add9d0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler {
 struct Obj { uint8_t unknown0[8]; };
 extern Obj sBaseObjectNameC_BGSGameScriptBasicEventHandler;
@@ -12339,7 +12339,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142adda00
+// @f4 0x142adda00  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptBasicEventHandler[];
@@ -12354,7 +12354,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142adda30
+// @f4 0x142adda30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:35
 namespace ns_init_sOnActivateEventC {
 class BSFixedString;
 extern BSFixedString sOnActivateEventC;
@@ -12371,7 +12371,7 @@ void InitializeOnActivateFixedString()
 }
 }   // namespace ns_init_sOnActivateEventC
 
-// @f4 0x142adda60
+// @f4 0x142adda60  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:36
 namespace ns_init_sOnAliasInitEventC {
 class BSFixedString;
 extern BSFixedString sOnAliasInitEventC;
@@ -12388,7 +12388,7 @@ void InitializeOnAliasInitFixedString()
 }
 }   // namespace ns_init_sOnAliasInitEventC
 
-// @f4 0x142adda90
+// @f4 0x142adda90  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:37
 namespace ns_init_sOnAliasResetEventC {
 class BSFixedString;
 extern BSFixedString sOnAliasResetEventC;
@@ -12405,7 +12405,7 @@ void InitializeOnAliasResetFixedString()
 }
 }   // namespace ns_init_sOnAliasResetEventC
 
-// @f4 0x142addac0
+// @f4 0x142addac0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:38
 namespace ns_init_sOnCellAttachEventC {
 class BSFixedString;
 extern BSFixedString sOnCellAttachEventC;
@@ -12422,7 +12422,7 @@ void InitializeOnCellAttachFixedString()
 }
 }   // namespace ns_init_sOnCellAttachEventC
 
-// @f4 0x142addaf0
+// @f4 0x142addaf0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:39
 namespace ns_init_sOnCellDetachEventC {
 class BSFixedString;
 extern BSFixedString sOnCellDetachEventC;
@@ -12439,7 +12439,7 @@ void InitializeOnCellDetachFixedString()
 }
 }   // namespace ns_init_sOnCellDetachEventC
 
-// @f4 0x142addb20
+// @f4 0x142addb20  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:40
 namespace ns_init_sOnCellLoadEventC {
 class BSFixedString;
 extern BSFixedString sOnCellLoadEventC;
@@ -12456,7 +12456,7 @@ void InitializeOnCellLoadFixedString()
 }
 }   // namespace ns_init_sOnCellLoadEventC
 
-// @f4 0x142addb50
+// @f4 0x142addb50  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:41
 namespace ns_init_sOnCloseEventC {
 class BSFixedString;
 extern BSFixedString sOnCloseEventC;
@@ -12473,7 +12473,7 @@ void InitializeOnCloseFixedString()
 }
 }   // namespace ns_init_sOnCloseEventC
 
-// @f4 0x142addb80
+// @f4 0x142addb80  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:42
 namespace ns_init_sOnCombatStateChangedEventC {
 class BSFixedString;
 extern BSFixedString sOnCombatStateChangedEventC;
@@ -12490,7 +12490,7 @@ void InitializeOnCombatStateChangedFixedString()
 }
 }   // namespace ns_init_sOnCombatStateChangedEventC
 
-// @f4 0x142addbb0
+// @f4 0x142addbb0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:43
 namespace ns_init_sOnCommandModeCompleteCommandEventC {
 class BSFixedString;
 extern BSFixedString sOnCommandModeCompleteCommandEventC;
@@ -12507,7 +12507,7 @@ void InitializeOnCommandModeCompleteCommandFixedString()
 }
 }   // namespace ns_init_sOnCommandModeCompleteCommandEventC
 
-// @f4 0x142addbe0
+// @f4 0x142addbe0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:44
 namespace ns_init_sOnCommandModeEnterEventC {
 class BSFixedString;
 extern BSFixedString sOnCommandModeEnterEventC;
@@ -12524,7 +12524,7 @@ void InitializeOnCommandModeEnterFixedString()
 }
 }   // namespace ns_init_sOnCommandModeEnterEventC
 
-// @f4 0x142addc10
+// @f4 0x142addc10  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:45
 namespace ns_init_sOnCommandModeExitEventC {
 class BSFixedString;
 extern BSFixedString sOnCommandModeExitEventC;
@@ -12541,7 +12541,7 @@ void InitializeOnCommandModeExitFixedString()
 }
 }   // namespace ns_init_sOnCommandModeExitEventC
 
-// @f4 0x142addc40
+// @f4 0x142addc40  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:46
 namespace ns_init_sOnCommandModeGiveCommandEventC {
 class BSFixedString;
 extern BSFixedString sOnCommandModeGiveCommandEventC;
@@ -12558,7 +12558,7 @@ void InitializeOnCommandModeGiveCommandFixedString()
 }
 }   // namespace ns_init_sOnCommandModeGiveCommandEventC
 
-// @f4 0x142addc70
+// @f4 0x142addc70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:75
 namespace ns_init_sOnCompanionDismissEventC {
 class BSFixedString;
 extern BSFixedString sOnCompanionDismissEventC;
@@ -12575,7 +12575,7 @@ void InitializeOnCompanionDismissFixedString()
 }
 }   // namespace ns_init_sOnCompanionDismissEventC
 
-// @f4 0x142addca0
+// @f4 0x142addca0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:47
 namespace ns_init_sOnConsciousnessStateChangedC {
 class BSFixedString;
 extern BSFixedString sOnConsciousnessStateChangedC;
@@ -12592,7 +12592,7 @@ void InitializeOnConsciousnessStateChangedFixedString()
 }
 }   // namespace ns_init_sOnConsciousnessStateChangedC
 
-// @f4 0x142addcd0
+// @f4 0x142addcd0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:48
 namespace ns_init_sOnCrippleEventC {
 class BSFixedString;
 extern BSFixedString sOnCrippleEventC;
@@ -12609,7 +12609,7 @@ void InitializeOnCrippleFixedString()
 }
 }   // namespace ns_init_sOnCrippleEventC
 
-// @f4 0x142addd00
+// @f4 0x142addd00  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:49
 namespace ns_init_sOnDeathEventC {
 class BSFixedString;
 extern BSFixedString sOnDeathEventC;
@@ -12626,7 +12626,7 @@ void InitializeOnDeathFixedString()
 }
 }   // namespace ns_init_sOnDeathEventC
 
-// @f4 0x142addd30
+// @f4 0x142addd30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:50
 namespace ns_init_sOnDeferredKill {
 class BSFixedString;
 extern BSFixedString sOnDeferredKill;
@@ -12643,7 +12643,7 @@ void InitializeOnDeferredKillFixedString()
 }
 }   // namespace ns_init_sOnDeferredKill
 
-// @f4 0x142addd60
+// @f4 0x142addd60  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:51
 namespace ns_init_sOnDestructionStageChangedEventC {
 class BSFixedString;
 extern BSFixedString sOnDestructionStageChangedEventC;
@@ -12660,7 +12660,7 @@ void InitializeOnDestructionStageChangedFixedString()
 }
 }   // namespace ns_init_sOnDestructionStageChangedEventC
 
-// @f4 0x142addd90
+// @f4 0x142addd90  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:52
 namespace ns_init_sOnDifficultyChangedEventC {
 class BSFixedString;
 extern BSFixedString sOnDifficultyChangedEventC;
@@ -12677,7 +12677,7 @@ void InitializeOnDifficultyChangedFixedString()
 }
 }   // namespace ns_init_sOnDifficultyChangedEventC
 
-// @f4 0x142adddc0
+// @f4 0x142adddc0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:53
 namespace ns_init_sOnDyingEventC {
 class BSFixedString;
 extern BSFixedString sOnDyingEventC;
@@ -12694,7 +12694,7 @@ void InitializeOnDyingFixedString()
 }
 }   // namespace ns_init_sOnDyingEventC
 
-// @f4 0x142adddf0
+// @f4 0x142adddf0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:55
 namespace ns_init_sOnEffectFinishEventNameC {
 class BSFixedString;
 extern BSFixedString sOnEffectFinishEventNameC;
@@ -12711,7 +12711,7 @@ void InitializeOnEffectFinishFixedString()
 }
 }   // namespace ns_init_sOnEffectFinishEventNameC
 
-// @f4 0x142adde20
+// @f4 0x142adde20  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:54
 namespace ns_init_sOnEffectStartEventNameC {
 class BSFixedString;
 extern BSFixedString sOnEffectStartEventNameC;
@@ -12728,7 +12728,7 @@ void InitializeOnEffectStartFixedString()
 }
 }   // namespace ns_init_sOnEffectStartEventNameC
 
-// @f4 0x142adde50
+// @f4 0x142adde50  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:56
 namespace ns_init_sOnEnterBleedoutEventC {
 class BSFixedString;
 extern BSFixedString sOnEnterBleedoutEventC;
@@ -12745,7 +12745,7 @@ void InitializeOnEnterBleedoutFixedString()
 }
 }   // namespace ns_init_sOnEnterBleedoutEventC
 
-// @f4 0x142adde80
+// @f4 0x142adde80  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:57
 namespace ns_init_sOnEnterSneakingEventC {
 class BSFixedString;
 extern BSFixedString sOnEnterSneakingEventC;
@@ -12762,7 +12762,7 @@ void InitializeOnEnterSneakingFixedString()
 }
 }   // namespace ns_init_sOnEnterSneakingEventC
 
-// @f4 0x142addeb0
+// @f4 0x142addeb0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:58
 namespace ns_init_sOnEscortWaitStartEventC {
 class BSFixedString;
 extern BSFixedString sOnEscortWaitStartEventC;
@@ -12779,7 +12779,7 @@ void InitializeOnEscortWaitStartFixedString()
 }
 }   // namespace ns_init_sOnEscortWaitStartEventC
 
-// @f4 0x142addee0
+// @f4 0x142addee0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:59
 namespace ns_init_sOnEscortWaitStopEventC {
 class BSFixedString;
 extern BSFixedString sOnEscortWaitStopEventC;
@@ -12796,7 +12796,7 @@ void InitializeOnEscortWaitStopFixedString()
 }
 }   // namespace ns_init_sOnEscortWaitStopEventC
 
-// @f4 0x142addf10
+// @f4 0x142addf10  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:60
 namespace ns_init_sOnExitFurnitureEventC {
 class BSFixedString;
 extern BSFixedString sOnExitFurnitureEventC;
@@ -12813,7 +12813,7 @@ void InitializeOnExitFurnitureFixedString()
 }
 }   // namespace ns_init_sOnExitFurnitureEventC
 
-// @f4 0x142addf40
+// @f4 0x142addf40  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:61
 namespace ns_init_sOnGetUpEventC {
 class BSFixedString;
 extern BSFixedString sOnGetUpEventC;
@@ -12830,7 +12830,7 @@ void InitializeOnGetUpFixedString()
 }
 }   // namespace ns_init_sOnGetUpEventC
 
-// @f4 0x142addf70
+// @f4 0x142addf70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:62
 namespace ns_init_sOnGrabEventC {
 class BSFixedString;
 extern BSFixedString sOnGrabEventC;
@@ -12847,7 +12847,7 @@ void InitializeOnGrabFixedString()
 }
 }   // namespace ns_init_sOnGrabEventC
 
-// @f4 0x142addfa0
+// @f4 0x142addfa0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:63
 class BSFixedString;
 extern BSFixedString sOnKillEventC;
 
@@ -12862,7 +12862,7 @@ void InitializeOnKillFixedString()
     atexit_atonexit(atexit_sOnKillEventC);
 }
 
-// @f4 0x142addfd0
+// @f4 0x142addfd0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:64
 namespace ns_init_sOnLoadEventC {
 class BSFixedString;
 extern BSFixedString sOnLoadEventC;
@@ -12879,7 +12879,7 @@ void InitializeOnLoadFixedString()
 }
 }   // namespace ns_init_sOnLoadEventC
 
-// @f4 0x142ade000
+// @f4 0x142ade000  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:65
 namespace ns_init_sOnLocationChangeEventC {
 class BSFixedString;
 extern BSFixedString sOnLocationChangeEventC;
@@ -12896,7 +12896,7 @@ void InitializeOnLocationChangeFixedString()
 }
 }   // namespace ns_init_sOnLocationChangeEventC
 
-// @f4 0x142ade030
+// @f4 0x142ade030  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:66
 namespace ns_init_sOnLocationClearedEventC {
 class BSFixedString;
 extern BSFixedString sOnLocationClearedEventC;
@@ -12913,7 +12913,7 @@ void InitializeOnLocationClearedFixedString()
 }
 }   // namespace ns_init_sOnLocationClearedEventC
 
-// @f4 0x142ade060
+// @f4 0x142ade060  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:67
 namespace ns_init_sOnLocationLoadedEventC {
 class BSFixedString;
 extern BSFixedString sOnLocationLoadedEventC;
@@ -12930,7 +12930,7 @@ void InitializeOnLocationLoadedFixedString()
 }
 }   // namespace ns_init_sOnLocationLoadedEventC
 
-// @f4 0x142ade090
+// @f4 0x142ade090  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:68
 namespace ns_init_sOnLockStateChangedEventC {
 class BSFixedString;
 extern BSFixedString sOnLockStateChangedEventC;
@@ -12947,7 +12947,7 @@ void InitializeOnLockStateChangedFixedString()
 }
 }   // namespace ns_init_sOnLockStateChangedEventC
 
-// @f4 0x142ade0c0
+// @f4 0x142ade0c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:69
 namespace ns_init_sOnOpenEventC {
 class BSFixedString;
 extern BSFixedString sOnOpenEventC;
@@ -12964,7 +12964,7 @@ void InitializeOnOpenFixedString()
 }
 }   // namespace ns_init_sOnOpenEventC
 
-// @f4 0x142ade0f0
+// @f4 0x142ade0f0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:70
 namespace ns_init_sOnPartialCrippleEventC {
 class BSFixedString;
 extern BSFixedString sOnPartialCrippleEventC;
@@ -12981,7 +12981,7 @@ void InitializeOnPartialCrippleFixedString()
 }
 }   // namespace ns_init_sOnPartialCrippleEventC
 
-// @f4 0x142ade120
+// @f4 0x142ade120  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:72
 namespace ns_init_sOnPipboyRadioDetectionEventC {
 class BSFixedString;
 extern BSFixedString sOnPipboyRadioDetectionEventC;
@@ -12998,7 +12998,7 @@ void InitializeOnPipboyRadioDetectionFixedString()
 }
 }   // namespace ns_init_sOnPipboyRadioDetectionEventC
 
-// @f4 0x142ade150
+// @f4 0x142ade150  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:73
 namespace ns_init_sOnPlayerCreateRobotEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerCreateRobotEventC;
@@ -13015,7 +13015,7 @@ void InitializeOnPlayerCreateRobotFixedString()
 }
 }   // namespace ns_init_sOnPlayerCreateRobotEventC
 
-// @f4 0x142ade180
+// @f4 0x142ade180  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:74
 namespace ns_init_sOnPlayerDialogueTargetEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerDialogueTargetEventC;
@@ -13032,7 +13032,7 @@ void InitializeOnPlayerDialogueTargetFixedString()
 }
 }   // namespace ns_init_sOnPlayerDialogueTargetEventC
 
-// @f4 0x142ade1b0
+// @f4 0x142ade1b0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:76
 namespace ns_init_sOnPlayerEnterVertibirdEventC {
 extern void* sOnPlayerEnterVertibirdEventC;
 extern void atexit_sOnPlayerEnterVertibirdEventC();
@@ -13047,7 +13047,7 @@ int InitOnPlayerEnterVertibirdString()
 }
 }   // namespace ns_init_sOnPlayerEnterVertibirdEventC
 
-// @f4 0x142ade1e0
+// @f4 0x142ade1e0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:77
 namespace ns_init_sOnPlayerFallLongDistanceEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerFallLongDistanceEventC;
@@ -13064,7 +13064,7 @@ void InitializeOnPlayerFallLongDistanceFixedString()
 }
 }   // namespace ns_init_sOnPlayerFallLongDistanceEventC
 
-// @f4 0x142ade210
+// @f4 0x142ade210  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:78
 namespace ns_init_sOnPlayerFireWeaponEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerFireWeaponEventC;
@@ -13081,7 +13081,7 @@ void InitializeOnPlayerFireWeaponFixedString()
 }
 }   // namespace ns_init_sOnPlayerFireWeaponEventC
 
-// @f4 0x142ade240
+// @f4 0x142ade240  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:79
 namespace ns_init_sOnPlayerHealTeammateEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerHealTeammateEventC;
@@ -13098,7 +13098,7 @@ void InitializeOnPlayerHealTeammateFixedString()
 }
 }   // namespace ns_init_sOnPlayerHealTeammateEventC
 
-// @f4 0x142ade270
+// @f4 0x142ade270  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:80
 namespace ns_init_sOnPlayerLoadGameEventC {
 struct FixedString;
 extern FixedString sOnPlayerLoadGameEventC;
@@ -13113,7 +13113,7 @@ int init_sOnPlayerLoadGameEventC()
 }
 }   // namespace ns_init_sOnPlayerLoadGameEventC
 
-// @f4 0x142ade2a0
+// @f4 0x142ade2a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:81
 namespace ns_init_sOnPlayerModArmorWeaponEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerModArmorWeaponEventC;
@@ -13130,7 +13130,7 @@ void InitializeOnPlayerModArmorWeaponFixedString()
 }
 }   // namespace ns_init_sOnPlayerModArmorWeaponEventC
 
-// @f4 0x142ade2d0
+// @f4 0x142ade2d0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:82
 namespace ns_init_sOnPlayerModRobotEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerModRobotEventC;
@@ -13147,7 +13147,7 @@ void InitializeOnPlayerModRobotFixedString()
 }
 }   // namespace ns_init_sOnPlayerModRobotEventC
 
-// @f4 0x142ade300
+// @f4 0x142ade300  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:83
 namespace ns_init_sOnPlayerSwimmingEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerSwimmingEventC;
@@ -13164,7 +13164,7 @@ void InitializeOnPlayerSwimmingFixedString()
 }
 }   // namespace ns_init_sOnPlayerSwimmingEventC
 
-// @f4 0x142ade330
+// @f4 0x142ade330  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:84
 namespace ns_init_sOnPlayerUseWorkBenchEventC {
 class BSFixedString;
 extern BSFixedString sOnPlayerUseWorkBenchEventC;
@@ -13181,7 +13181,7 @@ void InitializeOnPlayerUseWorkBenchFixedString()
 }
 }   // namespace ns_init_sOnPlayerUseWorkBenchEventC
 
-// @f4 0x142ade360
+// @f4 0x142ade360  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:85
 namespace ns_init_sOnPowerOffEventC {
 class BSFixedString;
 extern BSFixedString sOnPowerOffEventC;
@@ -13198,7 +13198,7 @@ void InitializeOnPowerOffFixedString()
 }
 }   // namespace ns_init_sOnPowerOffEventC
 
-// @f4 0x142ade390
+// @f4 0x142ade390  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:86
 namespace ns_init_sOnPowerOnEventC {
 class BSFixedString;
 extern BSFixedString sOnPowerOnEventC;
@@ -13215,7 +13215,7 @@ void InitializeOnPowerOnFixedString()
 }
 }   // namespace ns_init_sOnPowerOnEventC
 
-// @f4 0x142ade3c0
+// @f4 0x142ade3c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:87
 namespace ns_init_sOnQuestInitEventC {
 class BSFixedString;
 extern BSFixedString sOnQuestInitEventC;
@@ -13232,7 +13232,7 @@ void InitializeOnQuestInitFixedString()
 }
 }   // namespace ns_init_sOnQuestInitEventC
 
-// @f4 0x142ade3f0
+// @f4 0x142ade3f0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:88
 namespace ns_init_sOnRaceSwitchCompleteEventC {
 class BSFixedString;
 extern BSFixedString sOnRaceSwitchCompleteEventC;
@@ -13249,7 +13249,7 @@ void InitializeOnRaceSwitchCompleteFixedString()
 }
 }   // namespace ns_init_sOnRaceSwitchCompleteEventC
 
-// @f4 0x142ade420
+// @f4 0x142ade420  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:89
 namespace ns_init_sOnReadEventC {
 class BSFixedString;
 extern BSFixedString sOnReadEventC;
@@ -13266,7 +13266,7 @@ void InitializeOnReadFixedString()
 }
 }   // namespace ns_init_sOnReadEventC
 
-// @f4 0x142ade450
+// @f4 0x142ade450  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:90
 namespace ns_init_sOnReleaseEventC {
 class BSFixedString;
 extern BSFixedString sOnReleaseEventC;
@@ -13283,7 +13283,7 @@ void InitializeOnReleaseFixedString()
 }
 }   // namespace ns_init_sOnReleaseEventC
 
-// @f4 0x142ade480
+// @f4 0x142ade480  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:91
 namespace ns_init_sOnResetEventC {
 class BSFixedString;
 extern BSFixedString sOnResetEventC;
@@ -13300,7 +13300,7 @@ void InitializeOnResetFixedString()
 }
 }   // namespace ns_init_sOnResetEventC
 
-// @f4 0x142ade4b0
+// @f4 0x142ade4b0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:92
 namespace ns_init_sOnSellEventC {
 class BSFixedString;
 extern BSFixedString sOnSellEventC;
@@ -13317,7 +13317,7 @@ void InitializeOnSellFixedString()
 }
 }   // namespace ns_init_sOnSellEventC
 
-// @f4 0x142ade4e0
+// @f4 0x142ade4e0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:93
 namespace ns_init_sOnSitEventC {
 class BSFixedString;
 extern BSFixedString sOnSitEventC;
@@ -13334,7 +13334,7 @@ void InitializeOnSitFixedString()
 }
 }   // namespace ns_init_sOnSitEventC
 
-// @f4 0x142ade510
+// @f4 0x142ade510  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:94
 namespace ns_init_sOnSpeechChallengeAvailableC {
 class BSFixedString;
 extern BSFixedString sOnSpeechChallengeAvailableC;
@@ -13351,7 +13351,7 @@ void InitializeOnSpeechChallengeAvailableFixedString()
 }
 }   // namespace ns_init_sOnSpeechChallengeAvailableC
 
-// @f4 0x142ade540
+// @f4 0x142ade540  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:95
 namespace ns_init_sOnSpellCastEventC {
 class BSFixedString;
 extern BSFixedString sOnSpellCastEventC;
@@ -13368,7 +13368,7 @@ void InitializeOnSpellCastFixedString()
 }
 }   // namespace ns_init_sOnSpellCastEventC
 
-// @f4 0x142ade570
+// @f4 0x142ade570  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:96
 namespace ns_init_sOnTranslationAlmostCompleteEventC {
 class BSFixedString;
 extern BSFixedString sOnTranslationAlmostCompleteEventC;
@@ -13385,7 +13385,7 @@ void InitializeOnTranslationAlmostCompleteFixedString()
 }
 }   // namespace ns_init_sOnTranslationAlmostCompleteEventC
 
-// @f4 0x142ade5a0
+// @f4 0x142ade5a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:97
 class BSFixedString;
 extern BSFixedString sOnTranslationCompleteEventC;
 
@@ -13400,7 +13400,7 @@ void InitializeOnTranslationCompleteFixedString()
     atexit_atonexit(atexit_sOnTranslationCompleteEventC);
 }
 
-// @f4 0x142ade5d0
+// @f4 0x142ade5d0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:98
 namespace ns_init_sOnTranslationFailedEventC {
 class BSFixedString;
 extern BSFixedString sOnTranslationFailedEventC;
@@ -13417,7 +13417,7 @@ void InitializeOnTranslationFailedFixedString()
 }
 }   // namespace ns_init_sOnTranslationFailedEventC
 
-// @f4 0x142ade600
+// @f4 0x142ade600  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:99
 namespace ns_init_sOnTrapHitStartEventC {
 class BSFixedString;
 extern BSFixedString sOnTrapHitStartEventC;
@@ -13434,7 +13434,7 @@ void InitializeOnTrapHitStartFixedString()
 }
 }   // namespace ns_init_sOnTrapHitStartEventC
 
-// @f4 0x142ade630
+// @f4 0x142ade630  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:100
 namespace ns_init_sOnTrapHitStopEventC {
 class BSFixedString;
 extern BSFixedString sOnTrapHitStopEventC;
@@ -13451,7 +13451,7 @@ void InitializeOnTrapHitStopFixedString()
 }
 }   // namespace ns_init_sOnTrapHitStopEventC
 
-// @f4 0x142ade660
+// @f4 0x142ade660  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:101
 namespace ns_init_sOnTriggerEnterEventC {
 class BSFixedString;
 extern BSFixedString sOnTriggerEnterEventC;
@@ -13468,7 +13468,7 @@ void InitializeOnTriggerEnterFixedString()
 }
 }   // namespace ns_init_sOnTriggerEnterEventC
 
-// @f4 0x142ade690
+// @f4 0x142ade690  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:102
 namespace ns_init_sOnTriggerLeaveEventC {
 class BSFixedString;
 extern BSFixedString sOnTriggerLeaveEventC;
@@ -13485,7 +13485,7 @@ void InitializeOnTriggerLeaveFixedString()
 }
 }   // namespace ns_init_sOnTriggerLeaveEventC
 
-// @f4 0x142ade6c0
+// @f4 0x142ade6c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:103
 namespace ns_init_sOnUnloadEventC {
 class BSFixedString;
 extern BSFixedString sOnUnloadEventC;
@@ -13502,7 +13502,7 @@ void InitializeOnUnloadFixedString()
 }
 }   // namespace ns_init_sOnUnloadEventC
 
-// @f4 0x142ade6f0
+// @f4 0x142ade6f0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:110
 namespace ns_init_sOnWorkshopModeEvent {
 class BSFixedString;
 extern BSFixedString sOnWorkshopModeEvent;
@@ -13519,7 +13519,7 @@ void InitializeOnWorkshopModeFixedString()
 }
 }   // namespace ns_init_sOnWorkshopModeEvent
 
-// @f4 0x142ade720
+// @f4 0x142ade720  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:109
 namespace ns_init_sOnWorkshopNPCTransferC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopNPCTransferC;
@@ -13536,7 +13536,7 @@ void InitializeOnWorkshopNPCTransferFixedString()
 }
 }   // namespace ns_init_sOnWorkshopNPCTransferC
 
-// @f4 0x142ade750
+// @f4 0x142ade750  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:104
 namespace ns_init_sOnWorkshopObjectDestroyedEventC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopObjectDestroyedEventC;
@@ -13553,7 +13553,7 @@ void InitializeOnWorkshopObjectDestroyedFixedString()
 }
 }   // namespace ns_init_sOnWorkshopObjectDestroyedEventC
 
-// @f4 0x142ade780
+// @f4 0x142ade780  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:108
 namespace ns_init_sOnWorkshopObjectGrabbedEventC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopObjectGrabbedEventC;
@@ -13570,7 +13570,7 @@ void InitializeOnWorkshopObjectGrabbedFixedString()
 }
 }   // namespace ns_init_sOnWorkshopObjectGrabbedEventC
 
-// @f4 0x142ade7b0
+// @f4 0x142ade7b0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:105
 namespace ns_init_sOnWorkshopObjectMovedEventC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopObjectMovedEventC;
@@ -13587,7 +13587,7 @@ void InitializeOnWorkshopObjectMovedFixedString()
 }
 }   // namespace ns_init_sOnWorkshopObjectMovedEventC
 
-// @f4 0x142ade7e0
+// @f4 0x142ade7e0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:106
 namespace ns_init_sOnWorkshopObjectPlacedEventC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopObjectPlacedEventC;
@@ -13604,7 +13604,7 @@ void InitializeOnWorkshopObjectPlacedFixedString()
 }
 }   // namespace ns_init_sOnWorkshopObjectPlacedEventC
 
-// @f4 0x142ade810
+// @f4 0x142ade810  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:107
 namespace ns_init_sOnWorkshopObjectRepairedEventC {
 class BSFixedString;
 extern BSFixedString sOnWorkshopObjectRepairedEventC;
@@ -13621,7 +13621,7 @@ void InitializeOnWorkshopObjectRepairedFixedString()
 }
 }   // namespace ns_init_sOnWorkshopObjectRepairedEventC
 
-// @f4 0x142ade840
+// @f4 0x142ade840  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptBasicEventHandler {
 class BSFixedString;
 
@@ -13637,7 +13637,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142ade870
+// @f4 0x142ade870  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptBasicEventHandler {
 class BSFixedString;
 
@@ -13653,7 +13653,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142ade8a0
+// @f4 0x142ade8a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBasicEventHandler {
 // A string handle held by a global: one pointer into the string pool.
 struct PooledString
@@ -13675,7 +13675,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBasicEven
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142ade8d0
+// @f4 0x142ade8d0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptBasicEventHandler {
 class BSFixedString;
 
@@ -13691,7 +13691,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptBasicEventHandler
 
-// @f4 0x142ade900
+// @f4 0x142ade900  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptBasicEventHandler {
 extern float fBS2HkScaleSC_BGSGameScriptBasicEventHandler;
 extern float vBS2HkScaleSC_BGSGameScriptBasicEventHandler;
@@ -13706,7 +13706,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptBasicEventHandler()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptBasicEventHandler
 
-// @f4 0x142ade930
+// @f4 0x142ade930  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptBasicEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptBasicEventHandler;
 extern float vHk2BSScaleSC_BGSGameScriptBasicEventHandler;

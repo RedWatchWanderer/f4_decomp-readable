@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x141d56290
+// @f4 0x141d56290  bsgraphics/win32/directxtex/BC.cpp:934
 namespace ns_DirectX_D3DXEncodeBC3 {
 
 // src: PC_PDB_2019 0x141d56290
@@ -233,7 +233,7 @@ void D3DXEncodeBC3(unsigned char *pBC, const __m128 *pColor, unsigned long flags
 }
 }   // namespace ns_DirectX_D3DXEncodeBC3
 
-// @f4 0x141d56db0
+// @f4 0x141d56db0  bsgraphics/win32/directxtex/BC.cpp:71
 namespace ns_DirectX_OptimizeRGB_BC {
 // src: DirectXTex BC.cpp, OptimizeRGB (Microsoft).
 /*
@@ -489,7 +489,7 @@ void DirectX_OptimizeRGB_BC(HDRColorA *pX, HDRColorA *pY,
 }
 }   // namespace ns_DirectX_OptimizeRGB_BC
 
-// @f4 0x141d58040
+// @f4 0x141d58040  bsgraphics/win32/directxtex/BC.cpp:377
 #pragma push_macro("NDEBUG")
 namespace ns_DirectX_EncodeBC1 {
 #define NDEBUG

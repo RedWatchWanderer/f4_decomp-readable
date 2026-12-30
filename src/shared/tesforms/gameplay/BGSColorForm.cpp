@@ -13,7 +13,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x1404a87b0
+// @f4 0x1404a87b0  shared/tesforms/gameplay/BGSColorForm.cpp:22
 namespace ns_BGSColorForm_ctor {
 
 
@@ -52,14 +52,14 @@ BGSColorForm* BGSColorForm_ctor(BGSColorForm* apThis)
 }
 }   // namespace ns_BGSColorForm_ctor
 
-// @f4 0x1404a8810
+// @f4 0x1404a8810  shared/tesforms/gameplay/BGSColorForm.cpp:32
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And40(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
     *reinterpret_cast<uint32_t*>(fields + 64) = 0;
 }
 
-// @f4 0x1404a8820
+// @f4 0x1404a8820  shared/tesforms/gameplay/BGSColorForm.cpp:39
 namespace ns_BGSColorForm_ClearData {
 struct BGSColorForm;
 
@@ -82,7 +82,7 @@ void BGSColorForm_ClearData(BGSColorForm* apThis)
 }
 }   // namespace ns_BGSColorForm_ClearData
 
-// @f4 0x1404a8840
+// @f4 0x1404a8840  shared/tesforms/gameplay/BGSColorForm.cpp:87
 extern "C" void TESCondition_InitItem(void* self, void* arg);
 extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
@@ -98,7 +98,7 @@ extern "C" void BGSColorForm_InitItemImpl(void* self)
     TESForm_SetInitialized(self, 1);
 }
 
-// @f4 0x1404a8880
+// @f4 0x1404a8880  shared/tesforms/gameplay/BGSColorForm.cpp:47
 namespace ns_BGSColorForm_Load {
 enum ChunkID
 {
@@ -351,7 +351,7 @@ bool BGSColorForm::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSColorForm_Load
 
-// @f4 0x1404a8ac0
+// @f4 0x1404a8ac0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSColorForm_137_ctor {
 class BGSColorForm;
 
@@ -376,7 +376,7 @@ ConcreteFormFactory<BGSColorForm, 137>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_ctor
 
-// @f4 0x1404a8b30
+// @f4 0x1404a8b30  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSColorForm_137_dtor {
 class BGSColorForm;
 
@@ -546,7 +546,7 @@ BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned i
 }
 }   // namespace ns_BGSColorForm_scalar_deleting_dtor
 
-// @f4 0x1404a8d30
+// @f4 0x1404a8d30  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSColorForm_137_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -618,7 +618,7 @@ TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create
 
-// @f4 0x1404a8dd0
+// @f4 0x1404a8dd0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -628,7 +628,7 @@ ENUM_FORM_ID GetBGSColorFormFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x89);
 }
 
-// @f4 0x1404a8de0
+// @f4 0x1404a8de0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -640,7 +640,7 @@ void* ConcreteFormFactory_BGSColorForm_137_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName
 
-// @f4 0x1404a8df0
+// @f4 0x1404a8df0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -650,7 +650,7 @@ OBJECT_CATEGORY_TYPE GetBGSColorFormFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
 
-// @f4 0x1404a8e00
+// @f4 0x1404a8e00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -662,7 +662,7 @@ void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName(UnkObject* 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectName
 
-// @f4 0x1404a8e10
+// @f4 0x1404a8e10  shared/formcomponents/TESForm.h:234
 struct Obj
 {
     int ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType();
@@ -673,7 +673,7 @@ int Obj::ConcreteObjectFormFactory_BGSColorForm_137_101_4_GetObjectType()
     return 0x65;
 }
 
-// @f4 0x1429cfc10
+// @f4 0x1429cfc10  shared/tesforms/gameplay/BGSColorForm.cpp:17
 extern void* sColorFormFactory;
 extern void* ConcreteObjectFormFactory_BGSColorForm_137_101_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

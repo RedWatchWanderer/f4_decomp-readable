@@ -21,7 +21,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402d25a0
+// @f4 0x1402d25a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -37,7 +37,7 @@ bool BGSInstanceNamingRules_lambda_3917b636_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call
 
-// @f4 0x1402d25f0
+// @f4 0x1402d25f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInstanceNamingRules_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool BGSInstanceNamingRules_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_4b841932_operator_call
 
-// @f4 0x1402d2640
+// @f4 0x1402d2640  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:44
 namespace ns_BGSInstanceNamingRules_ctor {
 uint64_t TESForm_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
@@ -88,7 +88,7 @@ uint64_t BGSInstanceNamingRules_ctor(uint64_t self, uint64_t arg2, uint64_t arg3
 }
 }   // namespace ns_BGSInstanceNamingRules_ctor
 
-// @f4 0x1402d26c0
+// @f4 0x1402d26c0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:50
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -109,7 +109,7 @@ void BGSInstanceNamingRules_InitializeData(__int64 self)
     return;
 }
 
-// @f4 0x1402d26d0
+// @f4 0x1402d26d0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:56
 namespace ns_BGSInstanceNamingRules_InitItemImpl {
 namespace BSContainer
 {
@@ -228,7 +228,7 @@ void BGSInstanceNamingRules::InitItemImpl()
 }
 }   // namespace ns_BGSInstanceNamingRules_InitItemImpl
 
-// @f4 0x1402d2770
+// @f4 0x1402d2770  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:74
 namespace ns_BGSInstanceNamingRules_ClearData {
 class ElemBase_BSFixedStringCS_dtor
 {
@@ -306,7 +306,7 @@ void BGSInstanceNamingRules::ClearData()
 }
 }   // namespace ns_BGSInstanceNamingRules_ClearData
 
-// @f4 0x1402d2bd0
+// @f4 0x1402d2bd0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:175
 namespace ns_BGSInstanceNamingRules_Copy {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -485,7 +485,7 @@ void BGSInstanceNamingRules::Copy(TESForm* apCopy)
 }
 }   // namespace ns_BGSInstanceNamingRules_Copy
 
-// @f4 0x1402d2fc0
+// @f4 0x1402d2fc0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:199
 namespace ns_BGSInstanceNamingRules_RuleData_ctor {
 struct RuleData
 {
@@ -510,7 +510,7 @@ RuleData* BGSInstanceNamingRules_RuleData_ctor(RuleData* self)
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor
 
-// @f4 0x1402d3000
+// @f4 0x1402d3000  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:211
 namespace ns_BGSInstanceNamingRules_RuleData_ctor_TESFile {
 struct RuleData;
 
@@ -540,7 +540,7 @@ RuleData* BGSInstanceNamingRules_RuleData_ctor_TESFile(RuleData* apThis, unsigne
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor_TESFile
 
-// @f4 0x1402d3050
+// @f4 0x1402d3050  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:228
 namespace ns_BGSInstanceNamingRules_RuleData_ctor_2 {
 uint64_t BSFixedStringCS_ctor_2();
 uint64_t BGSKeywordForm_ctor(uint64_t);
@@ -566,7 +566,7 @@ uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor_2
 
-// @f4 0x1402d30c0
+// @f4 0x1402d30c0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:233
 namespace ns_BGSInstanceNamingRules_RuleData_operator_assign {
 void BSFixedStringCS_operator_assign(void* dest, const void* source); // assigns the name string
 
@@ -613,7 +613,7 @@ Record& Record::operator=(const Record& other)
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_operator_assign
 
-// @f4 0x1402d3120
+// @f4 0x1402d3120  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:273
 namespace ns_BGSInstanceNamingRules_GenerateName {
 struct TESBoundObject;
 struct BGSInstanceNamingRules;
@@ -699,7 +699,7 @@ bool BGSInstanceNamingRules::GenerateName(const TESBoundObject& arObj, TBO_Insta
 }
 }   // namespace ns_BGSInstanceNamingRules_GenerateName
 
-// @f4 0x1402d32a0
+// @f4 0x1402d32a0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:251
 namespace ns_BGSInstanceNamingRules_RuleSet_InsertNewData {
 // One record of the sorted table. Only the 16-bit sort key is read here; the
 // record is 0x38 bytes and the key sits at offset 0x2e.
@@ -736,7 +736,7 @@ uint32_t RuleSet::InsertNewData(uint16_t ausNewDataIndex)
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleSet_InsertNewData
 
-// @f4 0x1402d3310
+// @f4 0x1402d3310  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:384
 namespace ns_BGSInstanceNamingRules_MergeWith {
 // addr: 0x1402d3310
 
@@ -862,7 +862,7 @@ void BGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(BGSInstanceNamingR
 }
 }   // namespace ns_BGSInstanceNamingRules_MergeWith
 
-// @f4 0x1402d3420
+// @f4 0x1402d3420  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:410
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* stream, void* elem, int flag);
 void BGSSaveGameBuffer_SaveVariableSizedValue(void* stream, uint32_t count);
 
@@ -901,7 +901,7 @@ void BGSInstanceNamingRules::SaveGame(void* stream)
         BGSSaveGameBuffer_SaveFormID_TESForm(stream, *reinterpret_cast<void**>(static_cast<char*>(storage.data) + offset), 0);
 }
 
-// @f4 0x1402d34a0
+// @f4 0x1402d34a0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:417
 #pragma push_macro("LocalBGSInstanceNamingRules")
 #pragma push_macro("LocalBGSLoadFormBuffer")
 #pragma push_macro("LocalBGSLoadFormData")
@@ -997,7 +997,7 @@ void BGSInstanceNamingRules::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 #pragma pop_macro("LocalBSTArray")
 #pragma pop_macro("LocalTESForm")
 
-// @f4 0x1402d3550
+// @f4 0x1402d3550  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:424
 namespace ns_BGSInstanceNamingRules_InitLoadGame {
 // A BSTArray of pointers, walked from the first item to the last.  src: modding community (CommonLibF4); layout src:
 // shared header
@@ -1034,7 +1034,7 @@ void BGSInstanceNamingRules::InitLoadGame(BGSLoadFormBuffer*)
 }
 }   // namespace ns_BGSInstanceNamingRules_InitLoadGame
 
-// @f4 0x1402d35c0
+// @f4 0x1402d35c0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:438
 namespace ns_BGSInstanceNamingRules_Revert {
 // Releases the array's entries.  src: traced callee
 extern "C" void BGSInstanceNamingRules_ForEachRuleSet_lambda_915ea2a9(void* self, void* pOut);
@@ -1060,7 +1060,7 @@ void BGSInstanceNamingRules_Revert(BGSInstanceNamingRules* self)
 }
 }   // namespace ns_BGSInstanceNamingRules_Revert
 
-// @f4 0x1402d3610
+// @f4 0x1402d3610  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:60
 namespace ns_BGSInstanceNamingRules_lambda_bc039cda_operator_call {
 class BGSKeywordForm
 {
@@ -1105,7 +1105,7 @@ uint32_t Processor::BGSInstanceNamingRules_lambda_bc039cda_operator_call(ItemArr
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_bc039cda_operator_call
 
-// @f4 0x1402d3690
+// @f4 0x1402d3690  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:62
 namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call {
 // The handler interface whose fourth slot is invoked.
 struct BGSKeywordForm
@@ -1143,7 +1143,7 @@ extern "C" int32_t BGSInstanceNamingRules_lambda_76c3c6ee_operator_call(Source* 
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_76c3c6ee_operator_call
 
-// @f4 0x1402d36c0
+// @f4 0x1402d36c0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:78
 namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_operator_call {
 void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -1173,7 +1173,7 @@ uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,int6
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_operator_call
 
-// @f4 0x1402d3730
+// @f4 0x1402d3730  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:78
 namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl {
 // Payload of an entry; torn down by BGSKeywordForm_dtor.
 struct EntryData
@@ -1225,7 +1225,7 @@ int RuleSet::BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl()
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl
 
-// @f4 0x1402d3a70
+// @f4 0x1402d3a70  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:298
 namespace ns_BGSInstanceNamingRules_lambda_ce548e73_operator_call {
 struct BGSKeywordForm
 {
@@ -1261,7 +1261,7 @@ bool BGSInstanceNamingRules_lambda_ce548e73_operator_call(Object* object, void* 
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_ce548e73_operator_call
 
-// @f4 0x1402d3ad0
+// @f4 0x1402d3ad0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:388
 namespace ns_BGSInstanceNamingRules_lambda_586ec1f8_operator_call {
 struct BGSKeywordForm {
     virtual void unk00();
@@ -1335,7 +1335,7 @@ int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(Owner* owner, Entry* ar
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_586ec1f8_operator_call
 
-// @f4 0x1402d3bf0
+// @f4 0x1402d3bf0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:427
 namespace ns_BGSInstanceNamingRules_lambda_aa119120_operator_call {
 class BGSInstanceNamingRules; // src: PDB 1.10.155
 
@@ -1359,7 +1359,7 @@ __int64 lambda_aa119120cd2552c89cbe341dd0beed52::operator()(const BGSInstanceNam
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_aa119120_operator_call
 
-// @f4 0x1402d3c20
+// @f4 0x1402d3c20  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:440
 namespace ns_BGSInstanceNamingRules_lambda_915ea2a9_operator_call {
 // addr: 0x1402d3c20
 
@@ -1443,7 +1443,7 @@ BSContainer::LocalForEachResult Lambda::BGSInstanceNamingRules_lambda_915ea2a9_o
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_915ea2a9_operator_call
 
-// @f4 0x1402d3d60
+// @f4 0x1402d3d60  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:463
 namespace ns_BGSInstanceNamingRulesUtils_WriteToBuffer {
 // Current write position inside the shared instance-naming buffer.
 extern char* BGSInstanceNamingRulesUtils_pCurrentTarget;
@@ -1471,7 +1471,7 @@ void BGSInstanceNamingRulesUtils_WriteToBuffer(const char* apSource, rsize_t aui
 }
 }   // namespace ns_BGSInstanceNamingRulesUtils_WriteToBuffer
 
-// @f4 0x1402d3de0
+// @f4 0x1402d3de0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:496
 namespace ns_BGSInstanceNamingRules_lambda_24a47a5a_operator_call {
 // <lambda_24a47a5a9de3211060debabf5c36fa47>::operator()  // src: PDB 1.10.155
 // Walks every rule of the ten instance-naming rule sets and stops as soon as
@@ -1547,7 +1547,7 @@ int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(TESForm* apForm, BGSIns
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_24a47a5a_operator_call
 
-// @f4 0x1402d3ef0
+// @f4 0x1402d3ef0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:505
 namespace ns_BGSInstanceNamingRules_lambda_eec7ad35_operator_call {
 // Writes one tab-separated text line for a record (form name, editor text,
 // id, number, localized text, list entry, kind name, value) into a scratch
@@ -1772,7 +1772,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, R
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_eec7ad35_operator_call
 
-// @f4 0x1402d43f0
+// @f4 0x1402d43f0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:555
 namespace ns_BGSInstanceNamingRules_lambda_58078e5e_operator_call {
 struct SerializedValue;
 struct StringValue;
@@ -1810,7 +1810,7 @@ int BGSInstanceNamingRules_lambda_58078e5e_operator_call(SerializedValue*, Strin
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_58078e5e_operator_call
 
-// @f4 0x1402d44b0
+// @f4 0x1402d44b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInstanceNamingRules_lambda_6ff90282_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1826,7 +1826,7 @@ bool BGSInstanceNamingRules_lambda_6ff90282_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_6ff90282_operator_call
 
-// @f4 0x1402d4540
+// @f4 0x1402d4540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInstanceNamingRules_lambda_18902e5b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1838,7 +1838,7 @@ bool BGSInstanceNamingRules_lambda_18902e5b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSInstanceNamingRules_lambda_18902e5b_operator_call
 
-// @f4 0x1402d4560
+// @f4 0x1402d4560  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1849,7 +1849,7 @@ bool BGSInstanceNamingRules_lambda_18902e5b_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x1402d4590
+// @f4 0x1402d4590  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSInstanceNamingRules {
 // `vftable' of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1925,7 +1925,7 @@ uint32_t BSTArray_Add_BGSInstanceNamingRules(RuleSet* rules, TESFile& aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSInstanceNamingRules
 
-// @f4 0x1402d4900
+// @f4 0x1402d4900  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BGSInstanceNamingRules {
 
 // A string handle that is copied through the string pool.  // src: PDB 1.10.155
@@ -2061,7 +2061,7 @@ bool BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::CopyTo<B
 }
 }   // namespace ns_BSTArray_CopyTo_BGSInstanceNamingRules
 
-// @f4 0x1402d4ab0
+// @f4 0x1402d4ab0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_586ec1f8 {
 struct ClipEntry
 {
@@ -2110,7 +2110,7 @@ int BSTArray_ForEach_lambda_586ec1f8(const ClipArray& clips, ClipCollector* func
 }
 }   // namespace ns_BSTArray_ForEach_lambda_586ec1f8
 
-// @f4 0x1402d4b20
+// @f4 0x1402d4b20  bscore/BSTArray.h:700
 struct Event;
 struct EventHandle
 {
@@ -2170,7 +2170,7 @@ uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event)
     return 1;
 }
 
-// @f4 0x1402d4ba0
+// @f4 0x1402d4ba0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_95f940ff {
 struct Element
 {
@@ -2208,7 +2208,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_95f940ff(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_95f940ff
 
-// @f4 0x1402d4c10
+// @f4 0x1402d4c10  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_aa119120 {
 class BGSInstanceNamingRules_MergeWithTarget;
 
@@ -2238,7 +2238,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_aa119120(ObjectArray* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_aa119120
 
-// @f4 0x1402d4c70
+// @f4 0x1402d4c70  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_eec7ad35 {
 struct Element
 {
@@ -2276,7 +2276,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_eec7ad35(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_eec7ad35
 
-// @f4 0x1402d4ce0
+// @f4 0x1402d4ce0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_24a47a5a {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -2302,7 +2302,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_24a47a5a
 
-// @f4 0x1402d4d50
+// @f4 0x1402d4d50  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_58078e5e {
 // The game's shared instance-name buffer cursor.  src: PC_PDB_2019 0x1402d4d50
 extern char* BGSInstanceNamingRulesUtils_pCurrentTarget;
@@ -2425,7 +2425,7 @@ template <> void BGSKeywordForm::ForEachKeyword<lambda_58078e5e59719004ea5cd80b3
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_58078e5e
 
-// @f4 0x1402d4e60
+// @f4 0x1402d4e60  shared/formcomponents/BGSKeywordForm.h:81
 struct Context {
     virtual void* unk00();
     virtual void* unk08();
@@ -2471,7 +2471,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_ce548e73(Context* context, CallbackSta
         *state->flag = (*state->matcher)->iface.unk08(remaining, *state->arg);
 }
 
-// @f4 0x1402d5090
+// @f4 0x1402d5090  shared/tesforms/gameplay/BGSInstanceNamingRules.h:133
 namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52 {
 struct InternedName
 {
@@ -2562,7 +2562,7 @@ void BGSInstanceNamingRules::ForEachRuleSet()
 }
 }   // namespace ns_BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52
 
-// @f4 0x1402d5140
+// @f4 0x1402d5140  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules {
 // src: RTTI
 class BGSInstanceNamingRules : public TESForm {
@@ -2582,7 +2582,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules(Reader* reader, BGSInst
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSInstanceNamingRules
 
-// @f4 0x1402d51b0
+// @f4 0x1402d51b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2596,7 +2596,7 @@ Obj* BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1402d51d0
+// @f4 0x1402d51d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2610,7 +2610,7 @@ Obj* BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1402d5250
+// @f4 0x1402d5250  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_ctor {
 class BGSInstanceNamingRules;
 
@@ -2649,7 +2649,7 @@ RuleSet* BGSInstanceNamingRules_RuleSet_ctor(RuleSet* self)
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleSet_ctor
 
-// @f4 0x1402d52e0
+// @f4 0x1402d52e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -2666,7 +2666,7 @@ void BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402d5320
+// @f4 0x1402d5320  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor {
 void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -2700,7 +2700,7 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402d53d0
+// @f4 0x1402d53d0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_dtor {
 class BGSInstanceNamingRules;
 
@@ -2978,7 +2978,7 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_scalar_deleting_dtor
 
-// @f4 0x1402d57a0
+// @f4 0x1402d57a0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -2999,7 +2999,7 @@ uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Add(KeywordPointe
     return index;
 }
 
-// @f4 0x1402d58d0
+// @f4 0x1402d58d0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -3017,7 +3017,7 @@ uint32_t BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_AddUninitialized(
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x1402d5910
+// @f4 0x1402d5910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSInstanceNamingRules {
 struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
 
@@ -3035,7 +3035,7 @@ uint32_t BGSInstanceNamingRules_RuleDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSInstanceNamingRules
 
-// @f4 0x1402d5950
+// @f4 0x1402d5950  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Clear {
 struct BGSInstanceNamingRules;  // BGSInstanceNamingRules
 
@@ -3056,7 +3056,7 @@ void BGSInstanceNamingRulesPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402d5980
+// @f4 0x1402d5980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Clear {
 
 // One 0x38-byte array element: a fixed-string name followed by a keyword form.
@@ -3091,7 +3091,7 @@ void KeywordEntryArray::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402d5a20
+// @f4 0x1402d5a20  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSInstanceNamingRules {
 class BGSLocalizedString;
 class BGSKeywordForm;
@@ -3144,7 +3144,7 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSInstanceNamingRules
 
-// @f4 0x1402d5a90
+// @f4 0x1402d5a90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_Create {
 class MemoryManager;
 class BGSInstanceNamingRules;
@@ -3182,7 +3182,7 @@ BGSInstanceNamingRules* ConcreteFormFactory<BGSInstanceNamingRules, static_cast<
 }
 }   // namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_Create
 
-// @f4 0x1402d5af0
+// @f4 0x1402d5af0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BGSInstanceNamingRules {
 void BGSKeywordForm_dtor(void* member);
 void BSFixedStringCS_dtor(void* element);
@@ -3210,7 +3210,7 @@ void BSTArray_DestructItems_BGSInstanceNamingRules(ElementOwner* owner, uint32_t
 }
 }   // namespace ns_BSTArray_DestructItems_BGSInstanceNamingRules
 
-// @f4 0x1402d5b50
+// @f4 0x1402d5b50  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -3222,7 +3222,7 @@ ENUM_FORM_ID GetBGSInstanceNamingRulesFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormID
 
-// @f4 0x1402d5b60
+// @f4 0x1402d5b60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName {
 struct Object
 {
@@ -3237,7 +3237,7 @@ uint64_t ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName(const Object
 }
 }   // namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormName
 
-// @f4 0x1402d5b70
+// @f4 0x1402d5b70  bscore/BSTArray.inl:865
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_GetIndex {
 typedef uint8_t Entry[56];
 
@@ -3247,7 +3247,7 @@ ptrdiff_t Count38ByteEntriesFrom0To0(const Entry* const* start, const Entry* con
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_GetIndex
 
-// @f4 0x1402d5ba0
+// @f4 0x1402d5ba0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSInstanceNamingRules {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -3259,7 +3259,7 @@ OBJECT_CATEGORY_TYPE GetBGSInstanceNamingRulesFactoryObjectCategory(const IFormF
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSInstanceNamingRules
 
-// @f4 0x1402d5bb0
+// @f4 0x1402d5bb0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3269,7 +3269,7 @@ void* ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectName(U
     return self->unk08;
 }
 
-// @f4 0x1402d5bc0
+// @f4 0x1402d5bc0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -3281,7 +3281,7 @@ OBJECT_TYPE GetBGSInstanceNamingRulesFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectType
 
-// @f4 0x1402d5bd0
+// @f4 0x1402d5bd0  shared/tesforms/objects/TESObject.h:231
 extern "C" {
     void* IFormFactory_GetFormFactory();
 }
@@ -3305,7 +3305,7 @@ extern "C" void TESBoundObject_GetPropertyBridge_uchar()
     }
 }
 
-// @f4 0x1402d5c00
+// @f4 0x1402d5c00  bscore/BSTArray.inl:779
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert {
 struct Element {
     uint64_t unk00;
@@ -3369,7 +3369,7 @@ bool BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(Conta
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1402d5ca0
+// @f4 0x1402d5ca0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BGSInstanceNamingRules {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3389,7 +3389,7 @@ void Array::BSTArray_InsertUninitialized_BGSInstanceNamingRules(uint32_t aiIndex
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BGSInstanceNamingRules
 
-// @f4 0x1402d5cf0
+// @f4 0x1402d5cf0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_MoveItems {
 struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
 
@@ -3405,7 +3405,7 @@ void BGSInstanceNamingRules_RuleDataArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1402d5d50
+// @f4 0x1402d5d50  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove {
 class Name_BSFixedStringCS_dtor
 {
@@ -3475,7 +3475,7 @@ void ElementArray::BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1402d5e30
+// @f4 0x1402d5e30  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_RemoveAt {
 // An array element (opaque here).
 struct Element
@@ -3506,7 +3506,7 @@ extern "C" Element** BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAlloca
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1402d5ec0
+// @f4 0x1402d5ec0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_BSTArrayIterator {
 struct Elem
 {
@@ -3535,7 +3535,7 @@ Elem** Array::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_BSTArrayIterat
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_BSTArrayIterator
 
-// @f4 0x1402d5f50
+// @f4 0x1402d5f50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint {
 class Name_BSFixedStringCS_dtor
 {
@@ -3590,7 +3590,7 @@ void ElementArray::BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint(uint
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSInstanceNamingRules_RuleData_uint
 
-// @f4 0x1402d6030
+// @f4 0x1402d6030  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSInstanceNamingRules {
 struct BGSInstanceNamingRules_RuleData;  // BGSInstanceNamingRules::RuleData
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -3610,7 +3610,7 @@ void BGSInstanceNamingRules_RuleDataArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BGSInstanceNamingRules
 
-// @f4 0x1402d6070
+// @f4 0x1402d6070  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -3645,7 +3645,7 @@ bool BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize(PointerArray*
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429c0cd0
+// @f4 0x1429c0cd0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:36
 extern void* sInstNRFactory;
 extern void* ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

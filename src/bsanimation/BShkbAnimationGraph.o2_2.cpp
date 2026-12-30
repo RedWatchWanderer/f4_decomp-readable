@@ -32,7 +32,7 @@
 #include "types/hkbEventPayload.h"
 #include "enums/BSAnimGraphVisit.h"
 
-// @f4 0x141643b90
+// @f4 0x141643b90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
 struct HashEntry
 {
@@ -93,7 +93,7 @@ void HashTable::BSTScatterTableBase_Rehash_ClipGeneratorSaveData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData
 
-// @f4 0x141643c60
+// @f4 0x141643c60  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedDirectAtModifierData {
 // Grows a scrap-heap scatter table to twice its size and moves every used entry into the new block.
 
@@ -239,7 +239,7 @@ template void BSTScatterTableBase<SavedDirectAtTraits>::Rehash();
 
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedDirectAtModifierData
 
-// @f4 0x141643d40
+// @f4 0x141643d40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedLayerGeneratorData {
 // Element of the hashed array (0x18 bytes).
 struct Node {
@@ -302,7 +302,7 @@ void Cls::BSTScatterTableBase_Rehash_SavedLayerGeneratorData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedLayerGeneratorData
 
-// @f4 0x141643e10
+// @f4 0x141643e10  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedLookAtModifierData {
 struct Entry {
     uint64_t key;
@@ -367,7 +367,7 @@ void ScatterTable::Rehash()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedLookAtModifierData
 
-// @f4 0x141643ee0
+// @f4 0x141643ee0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData {
 struct HashEntry
 {
@@ -428,7 +428,7 @@ void HashTable::BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData
 
-// @f4 0x141643fb0
+// @f4 0x141643fb0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedPoseMatchingGenData {
 struct Entry {
     uint64_t key;
@@ -493,7 +493,7 @@ void ScatterTable::Rehash()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedPoseMatchingGenData
 
-// @f4 0x141644080
+// @f4 0x141644080  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedStateMachineData {
 struct Entry {
     uint64_t key;
@@ -558,7 +558,7 @@ void ScatterTable::Rehash()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedStateMachineData
 
-// @f4 0x141644150
+// @f4 0x141644150  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedSyncClipGenData {
 struct ScrapHeap;
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t size, uint64_t alignment) throw();
@@ -622,7 +622,7 @@ void BSTScatterTableBase_Rehash_SavedSyncClipGenData(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedSyncClipGenData
 
-// @f4 0x141644230
+// @f4 0x141644230  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SavedTweenerModifierData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);  // CRC32 of the key
 
@@ -684,7 +684,7 @@ void GrowableTable::BSTScatterTableBase_Rehash_SavedTweenerModifierData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SavedTweenerModifierData
 
-// @f4 0x141644300
+// @f4 0x141644300  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator {
 // Element of the hashed array (0x18 bytes).
 struct Node {
@@ -747,7 +747,7 @@ void Cls::BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllo
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator
 
-// @f4 0x1416443d0
+// @f4 0x1416443d0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_PushediStateInfo {
 // src: RTTI (class key)
 template <uint32_t N>
@@ -796,7 +796,7 @@ void BSTArray<BSTTuple_int_PushediStateInfo, BSTSmallArrayHeapAllocator<24> >::R
 }
 }   // namespace ns_BSTArray_Remove_PushediStateInfo
 
-// @f4 0x141644450
+// @f4 0x141644450  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSFixedString_BSScrapArrayAllocator {
 class BSFixedString {
 public:
@@ -858,7 +858,7 @@ void PairArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_Remove_BSFixedString_BSScrapArrayAllocator
 
-// @f4 0x141644530
+// @f4 0x141644530  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_PushedSpeedContourInfo {
 // A fixed string is one pointer, with an out-of-line destructor.  src: PC_PDB_2019
 class BSFixedString {
@@ -936,7 +936,7 @@ void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo,
 }
 }   // namespace ns_BSTArray_Remove_PushedSpeedContourInfo
 
-// @f4 0x141644640
+// @f4 0x141644640  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BShkbAnimationGraph {
 // One stored element; 0x18 bytes each.  src: reasoned name
 struct Element {
@@ -984,7 +984,7 @@ extern "C" Element** BSTArray_RemoveAt_BShkbAnimationGraph(SmallArray* self, Ele
 }
 }   // namespace ns_BSTArray_RemoveAt_BShkbAnimationGraph
 
-// @f4 0x1416446e0
+// @f4 0x1416446e0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_BSTArrayIterator {
 // One stored element; 0x18 bytes each.  src: reasoned name
 struct Element {
@@ -1032,7 +1032,7 @@ extern "C" Element** BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourI
 }
 }   // namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_BSTArrayIterator
 
-// @f4 0x141644780
+// @f4 0x141644780  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_uint {
 class BSFixedString {
 public:
@@ -1088,7 +1088,7 @@ void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArray_RemoveFast_BShkbAnimationGraph_PushedSpeedContourInfo_BSTSmallArrayHeapAllocator_24_uint
 
-// @f4 0x141644850
+// @f4 0x141644850  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -1123,7 +1123,7 @@ void BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue
 }
 }   // namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
-// @f4 0x1416448d0
+// @f4 0x1416448d0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_short {
 struct Node
 {
@@ -1174,7 +1174,7 @@ void BSTObjectArena_RemoveHeadPage_short(Object* object, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_short
 
-// @f4 0x141644950
+// @f4 0x141644950  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData {
 struct Node
 {
@@ -1225,7 +1225,7 @@ void BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData(Object* object, bool ab
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ClipGeneratorSaveData
 
-// @f4 0x1416449d0
+// @f4 0x1416449d0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedDirectAtModifierData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
@@ -1267,7 +1267,7 @@ void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedDirectAtModifierData
 
-// @f4 0x141644a50
+// @f4 0x141644a50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData {
 struct Node
 {
@@ -1318,7 +1318,7 @@ void BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData(Object* object, bool 
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedLayerGeneratorData
 
-// @f4 0x141644ad0
+// @f4 0x141644ad0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData {
 // Released when the current link is dropped: src: shared symbol map (callee of the target).
 void BSTObjectArenaScrapAlloc_Deallocate(void* obj);
@@ -1370,7 +1370,7 @@ void BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData(ListHeader* self, boo
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedLookAtModifierData
 
-// @f4 0x141644b50
+// @f4 0x141644b50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData {
 // Queue node; the link to the next node is at 0x300.
 struct QueueNode
@@ -1425,7 +1425,7 @@ void NodeQueue::BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData(b
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedManualSelectorGeneratorData
 
-// @f4 0x141644bd0
+// @f4 0x141644bd0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedPoseMatchingGenData {
 struct Entry
 {
@@ -1478,7 +1478,7 @@ void BSTObjectArena_RemoveHeadPage_SavedPoseMatchingGenData(List* list, bool abF
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedPoseMatchingGenData
 
-// @f4 0x141644c50
+// @f4 0x141644c50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedStateMachineData {
 struct Node
 {
@@ -1528,7 +1528,7 @@ void BSTObjectArena_RemoveHeadPage_SavedStateMachineData(Object* object, bool ab
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedStateMachineData
 
-// @f4 0x141644cd0
+// @f4 0x141644cd0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedSyncClipGenData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
@@ -1570,7 +1570,7 @@ void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedSyncClipGenData
 
-// @f4 0x141644d50
+// @f4 0x141644d50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedTweenerModifierData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
@@ -1612,7 +1612,7 @@ void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedTweenerModifierData
 
-// @f4 0x141644dd0
+// @f4 0x141644dd0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph {
 struct Node
 {
@@ -1663,7 +1663,7 @@ void BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAll
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph
 
-// @f4 0x141644e50
+// @f4 0x141644e50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2 {
 struct Node
 {
@@ -1714,7 +1714,7 @@ void BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAll
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph_2
 
-// @f4 0x141644ed0
+// @f4 0x141644ed0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -1749,7 +1749,7 @@ void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(No
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
-// @f4 0x141644f50
+// @f4 0x141644f50  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo {
 // A 0x900-byte block of pooled items followed by the link to the next block.
 struct PoolBlock
@@ -1805,7 +1805,7 @@ void BlockPool::BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(bool abF
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo
 
-// @f4 0x141644fd0
+// @f4 0x141644fd0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo {
 struct Node
 {
@@ -1856,7 +1856,7 @@ void BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo(Object* object, b
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedIntervalTransitionInfo
 
-// @f4 0x141645050
+// @f4 0x141645050  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SavedLayerData {
 struct Node
 {
@@ -1907,7 +1907,7 @@ void BSTObjectArena_RemoveHeadPage_SavedLayerData(Object* object, bool abFreeMem
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SavedLayerData
 
-// @f4 0x1416450d0
+// @f4 0x1416450d0  bscore/BSTObjectArena.h:72
 struct Chunk
 {
     char items[0x200];
@@ -1956,7 +1956,7 @@ char* Queue::BSTObjectArena_Reserve_BSTTuple_BSFixedString()
     return item;
 }
 
-// @f4 0x1416453a0
+// @f4 0x1416453a0  bsanimation/BShkbAnimationGraph.cpp:3451
 struct Localm3d8;
 
 struct Localm3d8
@@ -1976,7 +1976,7 @@ void BShkbAnimationGraphLoadScrapper_ScrapLoadDataImpl(void*, unsigned __int64 a
 	BShkbAnimationGraph_dtor(&kLocalm3d8);
 }
 
-// @f4 0x1416453e0
+// @f4 0x1416453e0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_SetAllocSize {
 struct BShkNonTransformController;  // BShkNonTransformController
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -1996,7 +1996,7 @@ void BShkNonTransformControllerPtrArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BShkNonTransformController_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141645420
+// @f4 0x141645420  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_DeferredMove {
 struct BShkbAnimationGraph_DeferredMove;  // BShkbAnimationGraph::DeferredMove
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -2016,7 +2016,7 @@ void BShkbAnimationGraph_DeferredMoveArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_DeferredMove
 
-// @f4 0x141645460
+// @f4 0x141645460  bscore/BSTArray.inl:451
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_SetAllocSize {
 struct LoadedBehavior;  // LoadedBehavior
 
@@ -2050,7 +2050,7 @@ void LoadedBehaviorArraySmall8::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_SetAllocSize
 
-// @f4 0x1416454a0
+// @f4 0x1416454a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_SavedLookAtModifierBoneData {
 struct BShkbUtils_SavedLookAtModifierBoneData;  // BShkbUtils::SavedLookAtModifierBoneData
 class ScrapHeap;
@@ -2072,7 +2072,7 @@ void BShkbUtils_SavedLookAtModifierBoneDataArrayScrap::SetAllocSize(uint32_t aiA
 }
 }   // namespace ns_BSTArray_SetAllocSize_SavedLookAtModifierBoneData
 
-// @f4 0x1416455e0
+// @f4 0x1416455e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 struct SetEntry
 {
@@ -2141,7 +2141,7 @@ bool BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatte
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
-// @f4 0x141645780
+// @f4 0x141645780  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_short_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2179,7 +2179,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkb
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2
 
-// @f4 0x1416458d0
+// @f4 0x1416458d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_float_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2217,7 +2217,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkb
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2
 
-// @f4 0x141645a20
+// @f4 0x141645a20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BShkbAnimationGraph_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSAnimationGraphLoadScrapper(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2255,7 +2255,7 @@ bool BSTScatterTableKernel_SetAt_BShkbAnimationGraph_2(HashTable* table, HashEnt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BShkbAnimationGraph_2
 
-// @f4 0x141645b70
+// @f4 0x141645b70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10 {
 struct SetEntry
 {
@@ -2325,7 +2325,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10
 
-// @f4 0x141645d10
+// @f4 0x141645d10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11 {
 struct ScatterEntry {
     uint64_t key;
@@ -2397,7 +2397,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11
 
-// @f4 0x141645ed0
+// @f4 0x141645ed0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2435,7 +2435,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12
 
-// @f4 0x141646020
+// @f4 0x141646020  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13 {
 extern "C" uint32_t __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* hashOut, uint64_t key, uint32_t seed);
 
@@ -2504,7 +2504,7 @@ bool Table::InsertEntry(Entry* entries, uint32_t auiHashValue, const Entry* apEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13
 
-// @f4 0x1416461c0
+// @f4 0x1416461c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14 {
 struct SetEntry
 {
@@ -2574,7 +2574,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14
 
-// @f4 0x141646360
+// @f4 0x141646360  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15 {
 struct HashEntry
 {
@@ -2631,7 +2631,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15
 
-// @f4 0x1416464b0
+// @f4 0x1416464b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16 {
 extern "C" uint32_t __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* hashOut, uint64_t key, uint32_t seed);
 
@@ -2700,7 +2700,7 @@ bool Table::InsertEntry(Entry* entries, uint32_t auiHashValue, const Entry* apEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16
 
-// @f4 0x141646650
+// @f4 0x141646650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_17 {
 struct ScatterEntry {
     uint64_t key;
@@ -2772,7 +2772,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_17
 
-// @f4 0x141646810
+// @f4 0x141646810  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_18 {
 struct ScatterEntry {
     uint64_t key;
@@ -2844,7 +2844,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_18
 
-// @f4 0x1416469b0
+// @f4 0x1416469b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_bool_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2882,7 +2882,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2
 
-// @f4 0x141646b00
+// @f4 0x141646b00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 struct Object;
 struct Object2;
@@ -2918,7 +2918,7 @@ void BSTScatterTableBase_SetAtImpl_short_BSTScatterTableDefaultKVStorage_BSTScat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
-// @f4 0x141646b90
+// @f4 0x141646b90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2 {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds.
@@ -2966,7 +2966,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedSt
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph_2
 
-// @f4 0x141646c20
+// @f4 0x141646c20  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2983,7 +2983,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_float_BSh
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph_2
 
-// @f4 0x141646cb0
+// @f4 0x141646cb0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2 {
 struct Result {
     unsigned char flag;
@@ -3018,7 +3018,7 @@ bool BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(Container* self, void**
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2
 
-// @f4 0x141646d40
+// @f4 0x141646d40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3035,7 +3035,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_10
 
-// @f4 0x141646dd0
+// @f4 0x141646dd0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SavedDirectAtModifierData(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3052,7 +3052,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_11
 
-// @f4 0x141646e60
+// @f4 0x141646e60  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3069,7 +3069,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_12
 
-// @f4 0x141646ef0
+// @f4 0x141646ef0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_3(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3086,7 +3086,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_13
 
-// @f4 0x141646f80
+// @f4 0x141646f80  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_4(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3103,7 +3103,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_14
 
-// @f4 0x141647010
+// @f4 0x141647010  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3120,7 +3120,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_15
 
-// @f4 0x1416470a0
+// @f4 0x1416470a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3137,7 +3137,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_16
 
-// @f4 0x141647130
+// @f4 0x141647130  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SavedSyncClipGenData(HashMap* map);
@@ -3152,7 +3152,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
         BSTScatterTableBase_Rehash_SavedSyncClipGenData(map);
 }
 
-// @f4 0x1416471c0
+// @f4 0x1416471c0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_18 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_8(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3169,7 +3169,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_18
 
-// @f4 0x141647250
+// @f4 0x141647250  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_bool {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3186,7 +3186,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_bool(Hash
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_bool
 
-// @f4 0x141647310
+// @f4 0x141647310  bscore/BSTArray.inl:380
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_SetSize {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -3305,7 +3305,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_SetSize
 
-// @f4 0x141647460
+// @f4 0x141647460  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BShkbUtils {
 // src: reasoned name. BSTArray<T, BSScrapArrayAllocator>::resize for a 0xfc-byte element type (the allocator layout
 // {scrap heap, data, capacity} and its functor come from RTTI): grows the block when needed (first allocation or
@@ -3347,7 +3347,7 @@ bool Item0FCScrapArray::resize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_BShkbUtils
 
-// @f4 0x141647640
+// @f4 0x141647640  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData {
 struct ClipGeneratorSaveData
 {
@@ -3371,7 +3371,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData(Object* obje
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData
 
-// @f4 0x141647700
+// @f4 0x141647700  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData {
 struct SettingsRecord;
 
@@ -3416,7 +3416,7 @@ void SettingsObject::BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifie
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData
 
-// @f4 0x141647760
+// @f4 0x141647760  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData {
 // Copies the shared base part of the record.  src: reasoned name
 extern "C" void BSFixedString_operator_assign(void* aDestination, const void* aSource);
@@ -3451,7 +3451,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData(R
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData
 
-// @f4 0x1416477c0
+// @f4 0x1416477c0  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData {
 struct SavedStateMachineData
 {
@@ -3485,7 +3485,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData(Container* c
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData
 
-// @f4 0x141647990
+// @f4 0x141647990  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_ClipGeneratorSaveData {
 struct ClipGeneratorSaveData
 {
@@ -3509,7 +3509,7 @@ void BSTScatterTableEntry_SetValue_ClipGeneratorSaveData(Object* object, const C
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_ClipGeneratorSaveData
 
-// @f4 0x141647a50
+// @f4 0x141647a50  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_SavedLookAtModifierData {
 struct SavedLookAtModifierData;
 struct Object;
@@ -3570,7 +3570,7 @@ void BSTScatterTableEntry_SetValue_SavedLookAtModifierData(Object* apThis, Saved
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedLookAtModifierData
 
-// @f4 0x141647ab0
+// @f4 0x141647ab0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData {
 
 struct SavedManualSelectorGeneratorData {
@@ -3597,7 +3597,7 @@ void BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData(Owner* self,
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData
 
-// @f4 0x141647b10
+// @f4 0x141647b10  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_SavedStateMachineData {
 struct SavedStateMachineData
 {
@@ -3631,7 +3631,7 @@ void BSTScatterTableEntry_SetValue_SavedStateMachineData(Container* container, c
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedStateMachineData
 
-// @f4 0x141647ce0
+// @f4 0x141647ce0  bsanimation/BShkbAnimationGraph.cpp:443
 namespace ns_SynchronizedClipNameVisitor_Visit {
 class hkbNode;
 namespace BShkbUtils {
@@ -3703,7 +3703,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
 }
 }   // namespace ns_SynchronizedClipNameVisitor_Visit
 
-// @f4 0x141647e40
+// @f4 0x141647e40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph {
 class hkDataAllocator
 {
@@ -3736,7 +3736,7 @@ struct hkArray
 template struct hkArray<int>;
 }   // namespace ns_hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph
 
-// @f4 0x141647ea0
+// @f4 0x141647ea0  Havok/common/base/container/array/hkarray.inl:169
 // The allocator that owns the array's block; slot 4 frees a block of a given byte size.
 struct ArrayBlockAllocator
 {
@@ -3770,7 +3770,7 @@ void ExternalPointerArray::hkArrayBase_hkbAnimationBindingWithTriggers_clearAndD
     capacity = 0x80000000;
 }
 
-// @f4 0x141647f00
+// @f4 0x141647f00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clearAndDeallocate {
 // _clearAndDeallocate: empties an array of 16-byte entries that each hold a reference-counted object pointer, releasing each
 // reference from the last entry to the first, and gives the buffer back to the given allocator unless the array does
@@ -3845,7 +3845,7 @@ struct Entry
 template void hkArrayBase<Entry>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clearAndDeallocate
 
-// @f4 0x141647fd0
+// @f4 0x141647fd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeleton_Partition_clearAndDeallocate {
 
 namespace hkaSkeleton
@@ -3894,7 +3894,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkaSkeleton::Partition>;
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_clearAndDeallocate
 
-// @f4 0x141648060
+// @f4 0x141648060  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clearAndDeallocate {
 
 
@@ -3944,7 +3944,7 @@ void hkArrayBase<hkRefPtr<hkbAssetBundle>>::_clearAndDeallocate(hkMemoryAllocato
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clearAndDeallocate
 
-// @f4 0x141648130
+// @f4 0x141648130  Havok/common/base/container/array/hkarray.inl:169
 // The allocator-like interface whose release slot frees a block.
 struct BlockReleaseTarget {
     virtual void reserved0() = 0;
@@ -3972,7 +3972,7 @@ void hkArrayBase_hkQsTransformf_clearAndDeallocate(OwnedBlock* block, BlockRelea
     block->count = (int)0x80000000;
 }
 
-// @f4 0x141648180
+// @f4 0x141648180  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkStringPtr_clearAndDeallocate {
 extern "C" void hkStringPtr_dtor(void* element);
 
@@ -4023,7 +4023,7 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(Container* self, hkMemoryAllocat
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_clearAndDeallocate
 
-// @f4 0x141648210
+// @f4 0x141648210  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaBone_clearAndDeallocate {
 
 
@@ -4062,7 +4062,7 @@ void hkArrayBase<hkaBone>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkaBone_clearAndDeallocate
 
-// @f4 0x1416482a0
+// @f4 0x1416482a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_reserve {
 // src: reasoned (a growth result: the new block, or empty)
 struct Block
@@ -4098,7 +4098,7 @@ Block Array::hkArrayBase_hkaSkeleton_LocalFrameOnBone_reserve(void* alloc, int32
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_reserve
 
-// @f4 0x1416482f0
+// @f4 0x1416482f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaSkeleton_Partition_reserve {
 class hkMemoryAllocator;
 
@@ -4132,7 +4132,7 @@ hkResult hkArray16::reserve(hkMemoryAllocator& alloc, int n)
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_reserve
 
-// @f4 0x141648340
+// @f4 0x141648340  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkStringPtr_reserve {
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -4148,7 +4148,7 @@ uint64_t hkArrayBase_hkStringPtr_reserve(uint64_t arg1, uint64_t arg2, uint64_t 
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_reserve
 
-// @f4 0x141648390
+// @f4 0x141648390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaBone_reserve {
 class hkMemoryAllocator;
 
@@ -4182,7 +4182,7 @@ hkResult hkArray16::reserve(hkMemoryAllocator& alloc, int n)
 }
 }   // namespace ns_hkArrayBase_hkaBone_reserve
 
-// @f4 0x1416486a0
+// @f4 0x1416486a0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_short {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
@@ -4229,7 +4229,7 @@ CursorPair CursorRange::BSTObjectArena_begin_short() {
 }
 }   // namespace ns_BSTObjectArena_begin_short
 
-// @f4 0x141648710
+// @f4 0x141648710  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_SavedDirectAtModifierData {
 struct Page
 {
@@ -4266,7 +4266,7 @@ Position* PagedBuffer::BSTObjectArena_begin_SavedDirectAtModifierData(Position* 
 }
 }   // namespace ns_BSTObjectArena_begin_SavedDirectAtModifierData
 
-// @f4 0x141648780
+// @f4 0x141648780  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_SavedLayerGeneratorData {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
@@ -4313,7 +4313,7 @@ CursorPair CursorRange::BSTObjectArena_begin_SavedLayerGeneratorData() {
 }
 }   // namespace ns_BSTObjectArena_begin_SavedLayerGeneratorData
 
-// @f4 0x1416487f0
+// @f4 0x1416487f0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_SavedManualSelectorGeneratorData {
 struct Page {
     uint64_t items[0x60];
@@ -4355,7 +4355,7 @@ Iter ChunkQ::Begin() const {
 }
 }   // namespace ns_BSTObjectArena_begin_SavedManualSelectorGeneratorData
 
-// @f4 0x141648860
+// @f4 0x141648860  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4384,7 +4384,7 @@ Cursor* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_begin(Containe
     return result;
 }
 
-// @f4 0x1416488d0
+// @f4 0x1416488d0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_SavedLayerData {
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
@@ -4431,7 +4431,7 @@ CursorPair CursorRange::BSTObjectArena_begin_SavedLayerData() {
 }
 }   // namespace ns_BSTObjectArena_begin_SavedLayerData
 
-// @f4 0x141648ae0
+// @f4 0x141648ae0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clear {
 
 
@@ -4483,7 +4483,7 @@ void hkArrayBase<hkaSkeleton::LocalFrameOnBone>::clear()
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clear
 
-// @f4 0x141648b90
+// @f4 0x141648b90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaSkeleton_Partition_clear {
 struct hkStringPtr {
     unsigned char m_storage[16];
@@ -4505,7 +4505,7 @@ void hkArrayBase_hkaSkeleton_Partition_clear(hkArrayBasePartition* self) {
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_clear
 
-// @f4 0x141648be0
+// @f4 0x141648be0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clear {
 
 
@@ -4550,7 +4550,7 @@ void hkArrayBase<hkRefPtr<hkbAssetBundle>>::clear()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clear
 
-// @f4 0x141648ca0
+// @f4 0x141648ca0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkStringPtr_clear {
 void hkStringPtr_dtor(void* p) throw();
 
@@ -4569,7 +4569,7 @@ void PtrArr::hkArrayBase_hkStringPtr_clear() throw()
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_clear
 
-// @f4 0x141648cf0
+// @f4 0x141648cf0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaBone_clear {
 
 namespace hkArrayUtil
@@ -4611,7 +4611,7 @@ public:
 template void hkArrayBase<hkaBone>::clear();
 }   // namespace ns_hkArrayBase_hkaBone_clear
 
-// @f4 0x141648d60
+// @f4 0x141648d60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -4650,7 +4650,7 @@ void hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkArrayBase* arra
 }
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141648dc0
+// @f4 0x141648dc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_float_hkContainerHeapAllocator_clearAndDeallocate_BShkbAnimationGraph {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -4680,7 +4680,7 @@ void hkArray_float_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buff
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_clearAndDeallocate_BShkbAnimationGraph
 
-// @f4 0x141648e20
+// @f4 0x141648e20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator {
 struct hkMemoryAllocator
 {
@@ -4721,7 +4721,7 @@ void BufferStub::hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAnimationBindingWithTriggers_hkContainerHeapAllocator
 
-// @f4 0x141648e80
+// @f4 0x141648e80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LocalFrameOnBone {
 class hkMemoryAllocator
 {
@@ -4776,7 +4776,7 @@ void hkArray_clearAndDeallocate_hkaSkeleton(EntryArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_LocalFrameOnBone
 
-// @f4 0x141648fd0
+// @f4 0x141648fd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAssetBundle {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {
@@ -4837,7 +4837,7 @@ void hkArray_clearAndDeallocate_hkbAssetBundle(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAssetBundle
 
-// @f4 0x1416490a0
+// @f4 0x1416490a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -4887,7 +4887,7 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array)
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141649100
+// @f4 0x141649100  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -4936,7 +4936,7 @@ void hkArray::hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate()
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141649290
+// @f4 0x141649290  Havok/common/base/container/array/hkarray.inl:99
 // Copies count floats from source to destination.
 void hkArrayBase_float_copy(float* destination, const float* source, int count)
 {
@@ -4944,7 +4944,7 @@ void hkArrayBase_float_copy(float* destination, const float* source, int count)
         destination[i] = source[i];
 }
 
-// @f4 0x141649330
+// @f4 0x141649330  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy {
 class hkLocalFrame
 {
@@ -5019,7 +5019,7 @@ void hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy(LocalFrameOnBone* dst, LocalF
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy
 
-// @f4 0x141649400
+// @f4 0x141649400  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkaSkeleton_Partition_copy {
 // Copy the reference member.
 void hkStringPtr_operator_assign(void** destination, void* const* source);
@@ -5050,7 +5050,7 @@ void hkArrayBase_hkaSkeleton_Partition_copy(Partition* dst, const Partition* src
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_copy
 
-// @f4 0x1416494b0
+// @f4 0x1416494b0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkStringPtr_copy {
 struct hkStringPtr
 {
@@ -5066,7 +5066,7 @@ void hkArrayBase_hkStringPtr_copy(hkStringPtr* dst, const hkStringPtr* src, int 
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_copy
 
-// @f4 0x141649500
+// @f4 0x141649500  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkaBone_copy {
 struct hkStringPtr
 {
@@ -5099,7 +5099,7 @@ void hkArrayBase_hkaBone_copy(hkaBone* dst, const hkaBone* src, int n)
 }
 }   // namespace ns_hkArrayBase_hkaBone_copy
 
-// @f4 0x141649570
+// @f4 0x141649570  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_short_copyFromArray {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -5294,7 +5294,7 @@ hkArrayBase<short>& hkArrayBase<short>::copyFromArray(hkMemoryAllocator& alloc, 
 }
 }   // namespace ns_hkArrayBase_short_copyFromArray
 
-// @f4 0x141649620
+// @f4 0x141649620  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_float_copyFromArray {
 class hkMemoryAllocator {
 public:
@@ -5331,7 +5331,7 @@ IntArray* hkArrayBase_float_copyFromArray(IntArray* self, hkMemoryAllocator* all
 }
 }   // namespace ns_hkArrayBase_float_copyFromArray
 
-// @f4 0x141649720
+// @f4 0x141649720  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copyFromArray {
 
 
@@ -5410,7 +5410,7 @@ hkArrayBase<hkaSkeleton::LocalFrameOnBone>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copyFromArray
 
-// @f4 0x141649a10
+// @f4 0x141649a10  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkQsTransformf_copyFromArray {
 // src: PDB 1.10.155
 
@@ -5454,7 +5454,7 @@ hkArrayBase<hkQsTransformf>& hkArrayBase<hkQsTransformf>::copyFromArray(hkMemory
 }
 }   // namespace ns_hkArrayBase_hkQsTransformf_copyFromArray
 
-// @f4 0x14164a090
+// @f4 0x14164a090  Havok/common/base/container/queue/hkqueue.inl:154
 namespace ns_hkQueue_hkbEvent_enqueue {
 // src: PC_PDB_2019 0x14164a090
 
@@ -5492,7 +5492,7 @@ void hkQueue_hkbEvent_enqueue(hkQueue<hkbEvent>* queue, hkbEvent const& element)
 }
 }   // namespace ns_hkQueue_hkbEvent_enqueue
 
-// @f4 0x14164a260
+// @f4 0x14164a260  bsanimation/BShkbAnimationGraph.cpp:279
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* apArg2)
@@ -5500,7 +5500,7 @@ void hkBSFinishGraphPhysicsUpdateTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Graph Finish Physics Step");
 }
 
-// @f4 0x14164a270
+// @f4 0x14164a270  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:340
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Tracks
@@ -5530,7 +5530,7 @@ int hkbGeneratorOutput_getNumBoneWeights(const hkbGeneratorOutput* object)
     return 0;
 }
 
-// @f4 0x14164a290
+// @f4 0x14164a290  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.inl:10
 namespace ns_hkbRagdollInterface_getNumBones {
 struct hkbRagdollInterface;
 struct Object2;
@@ -5564,7 +5564,7 @@ int hkbRagdollInterface::getNumBones()
 }
 }   // namespace ns_hkbRagdollInterface_getNumBones
 
-// @f4 0x14164a500
+// @f4 0x14164a500  bsanimation/BShkbAnimationGraph.cpp:270
 extern uint32_t hkMonitorStream_m_instance;
 extern char str_Et[];
 
@@ -5618,7 +5618,7 @@ void hkBSFinishGraphPhysicsUpdateTask_process(Context* context)
     PushEvent(data, str_Et);
 }
 
-// @f4 0x14164a5c0
+// @f4 0x14164a5c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.h:613
 uint64_t hkbBehaviorGraph_updateActiveNodes(uint64_t, uint64_t, uint32_t);
 uint64_t hkbBehaviorGraph_updateSyncOnActiveNodes(uint64_t, uint64_t);
 
@@ -5633,7 +5633,7 @@ void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t self, uint64_t arContext)
     return;
 }
 
-// @f4 0x14164a600
+// @f4 0x14164a600  Havok/common/base/container/queue/hkqueue.inl:84
 namespace ns_hkQueue_hkbEvent_releaseMemory {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -5666,7 +5666,7 @@ void hkQueue_hkbEvent_releaseMemory(Array* self) {
 }
 }   // namespace ns_hkQueue_hkbEvent_releaseMemory
 
-// @f4 0x14164a650
+// @f4 0x14164a650  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -5708,7 +5708,7 @@ void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(hkaSkeleton** slot, hkaSke
 }
 }   // namespace ns_hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount
 
-// @f4 0x14164a6c0
+// @f4 0x14164a6c0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkaSkeletonMapper
@@ -5748,7 +5748,7 @@ void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(hkaSkeletonMapper** 
     *slot = object;
 }
 
-// @f4 0x14164a730
+// @f4 0x14164a730  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbCharacterSetup
@@ -5788,7 +5788,7 @@ void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(hkbCharacterSetup** 
     *slot = object;
 }
 
-// @f4 0x14164a7a0
+// @f4 0x14164a7a0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkTask
@@ -5828,7 +5828,7 @@ void hkRefPtr_hkTask_setAndDontIncrementRefCount(hkTask** slot, hkTask* object)
     *slot = object;
 }
 
-// @f4 0x14164a810
+// @f4 0x14164a810  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbAnimationBindingSet
@@ -5868,7 +5868,7 @@ void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(hkbAnimationBin
     *slot = object;
 }
 
-// @f4 0x14164a880
+// @f4 0x14164a880  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbBehaviorGraph
@@ -5908,7 +5908,7 @@ void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(hkbBehaviorGraph** sl
     *slot = object;
 }
 
-// @f4 0x14164a8f0
+// @f4 0x14164a8f0  Havok/common/base/types/hkrefptr.inl:139
 struct ReferencedResource
 {
     virtual void Destroy();
@@ -5962,7 +5962,7 @@ void hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount(ResourceReference* ref
     reference->resource = replacement;
 }
 
-// @f4 0x14164a960
+// @f4 0x14164a960  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbSymbolIdMap
@@ -6002,7 +6002,7 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
     *slot = object;
 }
 
-// @f4 0x14164a9d0
+// @f4 0x14164a9d0  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hkbEvent_setCapacity {
 class hkbNode;
 
@@ -6082,7 +6082,7 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int n)
 }
 }   // namespace ns_hkQueue_hkbEvent_setCapacity
 
-// @f4 0x14164aca0
+// @f4 0x14164aca0  Havok/behavior/behavior/character/hkbCharacter.inl:106
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -6113,7 +6113,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
     object = pointer;
 }
 
-// @f4 0x142ae00c0
+// @f4 0x142ae00c0  bsanimation/BShkbAnimationGraph.cpp:598
 namespace ns_init_BShkbAnimationGraph_GraphTypeName {
 class BSFixedString;
 extern BSFixedString BShkbAnimationGraph_GraphTypeName;
@@ -6130,7 +6130,7 @@ void InitializeBShkbAnimationGraphFixedString()
 }
 }   // namespace ns_init_BShkbAnimationGraph_GraphTypeName
 
-// @f4 0x142ae0100
+// @f4 0x142ae0100  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BShkbAnimationGraph[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6139,7 +6139,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbAnimationGraph()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbAnimationGraph, 0);
 }
 
-// @f4 0x142ae0110
+// @f4 0x142ae0110  bsanimation/BShkbAnimationGraph.cpp:112
 namespace ns_init_NoMoreVariablesNameSC {
 class BSFixedString;
 
@@ -6155,7 +6155,7 @@ void init_NoMoreVariablesNameSC()
 }
 }   // namespace ns_init_NoMoreVariablesNameSC
 
-// @f4 0x142ae0140
+// @f4 0x142ae0140  bsanimation/BShkbAnimationGraph.cpp:111
 namespace ns_init_StateIDVariableNameSC {
 class BSFixedString;
 extern BSFixedString StateIDVariableNameSC;
@@ -6172,7 +6172,7 @@ void InitializeIStateFixedString()
 }
 }   // namespace ns_init_StateIDVariableNameSC
 
-// @f4 0x142ae0170
+// @f4 0x142ae0170  bsanimation/BShkbAnimationGraph.cpp:93
 namespace ns_init_bAlwaysSaveAllInfoS {
 
 
@@ -6196,7 +6196,7 @@ void InitINISetting_bAlwaysSaveAllInfo_Animation()
 }
 }   // namespace ns_init_bAlwaysSaveAllInfoS
 
-// @f4 0x142ae01d0
+// @f4 0x142ae01d0  bsanimation/BShkbAnimationGraph.cpp:182
 namespace ns_init_bDrawAnimPoseInVDB {
 
 
@@ -6220,7 +6220,7 @@ void InitINISetting_bDrawAnimPoseInVDB_Animation()
 }
 }   // namespace ns_init_bDrawAnimPoseInVDB
 
-// @f4 0x142ae0230
+// @f4 0x142ae0230  bsanimation/BShkbAnimationGraph.cpp:185
 namespace ns_init_bDrawRagdollPoseInVDB {
 
 
@@ -6244,7 +6244,7 @@ void InitINISetting_bDrawRagdollPoseInVDB_Animation()
 }
 }   // namespace ns_init_bDrawRagdollPoseInVDB
 
-// @f4 0x142ae0290
+// @f4 0x142ae0290  bsanimation/BShkbAnimationGraph.cpp:179
 namespace ns_init_bDriveRagdollWithGraphS {
 
 
@@ -6268,7 +6268,7 @@ void InitINISetting_bDriveRagdollWithGraph_Animation()
 }
 }   // namespace ns_init_bDriveRagdollWithGraphS
 
-// @f4 0x142ae02f0
+// @f4 0x142ae02f0  bsanimation/BShkbAnimationGraph.cpp:173
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6290,7 +6290,7 @@ void InitINISetting_bFootIK_Animation()
     atexit_atonexit(atexit_bFootIKS);
 }
 
-// @f4 0x142ae0350
+// @f4 0x142ae0350  bsanimation/BShkbAnimationGraph.cpp:176
 namespace ns_init_bHandIKS {
 
 
@@ -6314,7 +6314,7 @@ void InitINISetting_bHandIK_Animation()
 }
 }   // namespace ns_init_bHandIKS
 
-// @f4 0x142ae05e0
+// @f4 0x142ae05e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BShkbAnimationGraph {
 extern float fHk2BSScaleSC_BShkbAnimationGraph;
 extern float fBS2HkScaleSC_BShkbAnimationGraph;
@@ -6325,7 +6325,7 @@ void init_bhkConvert_fBS2HkScaleSC_BShkbAnimationGraph()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BShkbAnimationGraph
 
-// @f4 0x142ae0670
+// @f4 0x142ae0670  bsanimation/BShkbAnimationGraph.cpp:3836
 namespace ns_init_fminDynamicMotionLinVelSqrSC {
 extern __m128 minDynamicMotionLinVelSC;
 extern float fminDynamicMotionLinVelSqrSC;
@@ -6341,7 +6341,7 @@ void init_fminDynamicMotionLinVelSqrSC()
 }
 }   // namespace ns_init_fminDynamicMotionLinVelSqrSC
 
-// @f4 0x142ae06a0
+// @f4 0x142ae06a0  bsanimation/BShkbAnimationGraph.cpp:3835
 namespace ns_init_minDynamicMotionLinVelSC {
 extern __m128 xmm_000000003f0000000000000000000000;
 extern __m128 minDynamicMotionLinVelSC;
@@ -6352,7 +6352,7 @@ void init_minDynamicMotionLinVelSC() {
 }
 }   // namespace ns_init_minDynamicMotionLinVelSC
 
-// @f4 0x142ae06b0
+// @f4 0x142ae06b0  bsanimation/BShkbAnimationGraph.cpp:3458
 namespace ns_init_registerBShkbAnimationGraphLoadScrapper {
 extern unsigned char atexit_registerBShkbAnimationGraphLoadScrapper[];
 extern unsigned char registerBShkbAnimationGraphLoadScrapper[];
@@ -6426,7 +6426,7 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
 }
 }   // namespace ns_init_registerBShkbAnimationGraphLoadScrapper
 
-// @f4 0x142ae0770
+// @f4 0x142ae0770  bsanimation/BShkbAnimationGraph.cpp:395
 namespace ns_init_s_stepListener {
 struct GlobalObject;
 extern GlobalObject s_stepListener;
@@ -6442,7 +6442,7 @@ int init_s_stepListener()
 }
 }   // namespace ns_init_s_stepListener
 
-// @f4 0x142ae0790
+// @f4 0x142ae0790  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BShkbAnimationGraph {
 extern float fBS2HkScaleSC_BShkbAnimationGraph;
 extern float vBS2HkScaleSC_BShkbAnimationGraph;

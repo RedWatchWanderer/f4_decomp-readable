@@ -7,7 +7,7 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
 
-// @f4 0x14179f0b0
+// @f4 0x14179f0b0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -43,7 +43,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve
 
-// @f4 0x14179f110
+// @f4 0x14179f110  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -84,7 +84,7 @@ HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy*
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_reserve
 
-// @f4 0x14179f280
+// @f4 0x14179f280  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_int_hkContainerTempAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -116,7 +116,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_int_hkContainerTempAllocator_setSize
 
-// @f4 0x14179f2e0
+// @f4 0x14179f2e0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -148,7 +148,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator
 
-// @f4 0x14179f340
+// @f4 0x14179f340  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_TraverseHelper {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -180,7 +180,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_TraverseHelper
 
-// @f4 0x14179f3a0
+// @f4 0x14179f3a0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -212,7 +212,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize
 
-// @f4 0x14179f9d0
+// @f4 0x14179f9d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2110
 namespace ns_ClosestPointVisitor_visit {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[], str_TtGetClosestPoints[];
@@ -461,7 +461,7 @@ void ClosestPointVisitor::visit(const BroadPhaseTree::LeafData& leafData) {
 }
 }   // namespace ns_ClosestPointVisitor_visit
 
-// @f4 0x14179fe60
+// @f4 0x14179fe60  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1994
 #pragma push_macro("g_vectorfConstants")
 namespace ns_PointQueryVisitor_visit {
 #define g_vectorfConstants g_vectorfConstants_2

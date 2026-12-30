@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "shared/NiColor.h"
 
-// @f4 0x141bb57d0
+// @f4 0x141bb57d0  gamebryo/corelibs/nimain/NiLight.cpp:65
 namespace ns_NiLight_CopyMembers {
 struct NiLight;
 struct Object2;
@@ -80,7 +80,7 @@ void NiLight::CopyMembers(Object2* pDest)
 }
 }   // namespace ns_NiLight_CopyMembers
 
-// @f4 0x141bb58b0
+// @f4 0x141bb58b0  gamebryo/corelibs/nimain/NiLight.cpp:80
 namespace ns_NiLight_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -143,7 +143,7 @@ void LoadBinary(NiLight* light, NiStream& stream)
 }
 }   // namespace ns_NiLight_LoadBinary
 
-// @f4 0x141bb5930
+// @f4 0x141bb5930  gamebryo/corelibs/nimain/NiLight.cpp:91
 void NiAVObject_LinkObject();
 
 void NiLight_LinkObject(void)
@@ -152,7 +152,7 @@ void NiLight_LinkObject(void)
     return;
 }
 
-// @f4 0x141bb5940
+// @f4 0x141bb5940  gamebryo/corelibs/nimain/NiLight.cpp:99
 void NiAVObject_RegisterStreamables();
 
 void NiLight_RegisterStreamables(void)
@@ -161,7 +161,7 @@ void NiLight_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bb5950
+// @f4 0x141bb5950  gamebryo/corelibs/nimain/NiLight.cpp:107
 namespace ns_NiLight_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -224,7 +224,7 @@ void SaveBinary(NiLight* light, NiStream& stream)
 }
 }   // namespace ns_NiLight_SaveBinary
 
-// @f4 0x141bb5ae0
+// @f4 0x141bb5ae0  gamebryo/corelibs/nimain/NiLight.cpp:30
 namespace ns_NiLight_ctor {
 class NiAVObject {
 protected:
@@ -285,7 +285,7 @@ NiLight::NiLight()
 }
 }   // namespace ns_NiLight_ctor
 
-// @f4 0x141bb5c10
+// @f4 0x141bb5c10  gamebryo/corelibs/nimain/NiLight.cpp:55
 namespace ns_NiLight_dtor {
 struct NiLight {
     void* m_value;
@@ -296,7 +296,7 @@ extern "C" void NiAVObject_dtor(NiLight*);
 void NiLight_dtor(NiLight* self) { self->m_value = &NiLight_vftable; NiAVObject_dtor(self); }
 }   // namespace ns_NiLight_dtor
 
-// @f4 0x141bb5e30
+// @f4 0x141bb5e30  gamebryo/corelibs/nimain/NiLight.cpp:165
 class NiPointLight;
 
 NiPointLight* NiLight_IsLight(NiPointLight* self)
@@ -304,7 +304,7 @@ NiPointLight* NiLight_IsLight(NiPointLight* self)
     return self;
 }
 
-// @f4 0x141bb5e40
+// @f4 0x141bb5e40  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -312,7 +312,7 @@ unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned in
     return self;
 }
 
-// @f4 0x141bb5e50
+// @f4 0x141bb5e50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NiLight_lambda_fde51393_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
@@ -327,7 +327,7 @@ bool NiLight_lambda_fde51393_operator_call(uint32_t* key, void** aHandle) {
 }
 }   // namespace ns_NiLight_lambda_fde51393_operator_call
 
-// @f4 0x141bb5ee0
+// @f4 0x141bb5ee0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -338,7 +338,7 @@ bool NiLight_lambda_515eba8c_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141bb5f00
+// @f4 0x141bb5f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NiLight_lambda_515eba8c_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -385,7 +385,7 @@ void* NiLight_scalar_deleting_dtor(NiLight* apArg1, int apArg2)
 }
 }   // namespace ns_NiLight_scalar_deleting_dtor
 
-// @f4 0x141bb5f90
+// @f4 0x141bb5f90  gamebryo/corelibs/nimain/NiLight.h:27
 namespace ns_NiLight_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiLight_ms_RTTI;
@@ -402,7 +402,7 @@ const NiRTTI* NiLight::GetRTTI() const
 }
 }   // namespace ns_NiLight_GetRTTI
 
-// @f4 0x142aef240
+// @f4 0x142aef240  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight();
 void atexit_atonexit(void (*cleanup)());
 
@@ -412,7 +412,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiLight()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight);
 }
 
-// @f4 0x142aef250
+// @f4 0x142aef250  gamebryo/corelibs/nimain/NiLight.cpp:26
 namespace ns_init_NiLight_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

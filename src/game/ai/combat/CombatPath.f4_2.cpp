@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1411e0460
+// @f4 0x1411e0460  game/ai/combat/CombatEvent.inl:157
 struct Callback;
 struct CombatEventSource;
 

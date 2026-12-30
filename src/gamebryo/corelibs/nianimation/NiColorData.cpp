@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "shared/OwnedRef.h"
 
-// @f4 0x141c1e530
+// @f4 0x141c1e530  gamebryo/corelibs/nianimation/NiColorData.cpp:108
 namespace ns_NiColorData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
@@ -61,7 +61,7 @@ void LoadBinary(NiColorData* data, NiStream& stream)
 }
 }   // namespace ns_NiColorData_LoadBinary
 
-// @f4 0x141c1e5e0
+// @f4 0x141c1e5e0  gamebryo/corelibs/nianimation/NiColorData.cpp:132
 void NiObject_LinkObject();
 
 void NiColorData_LinkObject(void)
@@ -70,7 +70,7 @@ void NiColorData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1e5f0
+// @f4 0x141c1e5f0  gamebryo/corelibs/nianimation/NiColorData.cpp:137
 void NiObject_RegisterStreamables();
 
 void NiColorData_RegisterStreamables(void)
@@ -79,7 +79,7 @@ void NiColorData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c1e600
+// @f4 0x141c1e600  gamebryo/corelibs/nianimation/NiColorData.cpp:142
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -146,7 +146,7 @@ void SaveBinary(NiColorDataSaveView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141c1e6b0
+// @f4 0x141c1e6b0  gamebryo/corelibs/nianimation/NiColorData.cpp:160
 namespace ns_NiColorData_IsEqual {
 typedef bool (*KeyEqual_141c1e6b0)(const void* left, const void* right);
 
@@ -191,7 +191,7 @@ bool NiColorData::NiColorData_IsEqual(NiColorData* pkObject)
 }
 }   // namespace ns_NiColorData_IsEqual
 
-// @f4 0x141c1e860
+// @f4 0x141c1e860  gamebryo/corelibs/nianimation/NiColorData.cpp:36
 class NiColorData;
 class NiColorKey;
 namespace NiAnimationKey {
@@ -232,7 +232,7 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
     return;
 }
 
-// @f4 0x141c1e930
+// @f4 0x141c1e930  gamebryo/corelibs/nianimation/NiColorData.cpp:69
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -251,7 +251,7 @@ void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, flo
     return;
 }
 
-// @f4 0x141c1e980
+// @f4 0x141c1e980  gamebryo/corelibs/nianimation/NiColorData.cpp:80
 namespace ns_NiColorData_GetSequenceData {
 struct Object;
 struct NiColorData;
@@ -359,7 +359,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, Object3* apA
 }
 }   // namespace ns_NiColorData_GetSequenceData
 
-// @f4 0x141c1eab0
+// @f4 0x141c1eab0  gamebryo/corelibs/nianimation/NiColorData.cpp:104
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorData_CreateObject();
 
@@ -369,7 +369,7 @@ void CreateNS_NiColorData_Create(void)
     return;
 }
 
-// @f4 0x141c1eb00
+// @f4 0x141c1eb00  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -386,7 +386,7 @@ OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRe
     return destination;
 }
 
-// @f4 0x142af0a60
+// @f4 0x142af0a60  gamebryo/corelibs/nianimation/NiColorData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorData_ms_RTTI;

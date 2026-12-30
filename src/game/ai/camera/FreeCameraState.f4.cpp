@@ -10,7 +10,7 @@
 #include "NiExtraData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x1412453d0
+// @f4 0x1412453d0  game/ai/camera/FreeCameraState.cpp:84
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

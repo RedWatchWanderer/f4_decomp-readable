@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x14243ac40
+// @f4 0x14243ac40  Scaleform/kernel/sf_hash.h:392
 namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem {
 struct Object;
 struct MeshContent;
@@ -57,7 +57,7 @@ unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, MeshCon
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem
 
-// @f4 0x14243acc0
+// @f4 0x14243acc0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem {
 // Strided view of a list of pointers used as the lookup key.
 struct MeshContent
@@ -134,7 +134,7 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const MeshCon
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem
 
-// @f4 0x14243ae20
+// @f4 0x14243ae20  Scaleform/render/Render_MeshCache.h:189
 namespace ns_Scaleform_Render_MeshCacheItem_MeshContent_ctor {
 struct Block
 {
@@ -198,7 +198,7 @@ Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* pbatch)
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MeshContent_ctor
 
-// @f4 0x14243af60
+// @f4 0x14243af60  Scaleform/render/Render_PrimitiveProcessor.cpp:35
 extern "C" {
 void* Scaleform_Render_Primitive_emitToHAL(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
 }
@@ -221,7 +221,7 @@ extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* context
                          (char*)node + 0x108, node->vtable);
 }
 
-// @f4 0x14243afe0
+// @f4 0x14243afe0  Scaleform/render/Render_MeshCache.h:553
 namespace ns_Scaleform_Render_MeshCache_GetHashPrimitive {
 namespace Scaleform {
 class MemoryHeap;
@@ -370,7 +370,7 @@ bool MeshCache::GetHashPrimitive(PrimitiveBatch* pbatch, MeshCacheItem::MeshCont
 }}
 }   // namespace ns_Scaleform_Render_MeshCache_GetHashPrimitive
 
-// @f4 0x14243b050
+// @f4 0x14243b050  Scaleform/render/Render_Primitive.h:1078
 namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshes_InstanceAdjusted {
 namespace Scaleform { namespace Render {
 class MeshBase;
@@ -429,7 +429,7 @@ StrideArray<MeshBase*> PrimitiveBatch::GetMeshes_InstanceAdjusted() const {
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshes_InstanceAdjusted
 
-// @f4 0x14243b0d0
+// @f4 0x14243b0d0  Scaleform/render/Render_MeshCache.h:548
 namespace ns_Scaleform_Render_MeshCache_MoveToCacheListFront {
 // src: PC_PDB_2019 0x14243b0d0 (Scaleform::Render::MeshCache::MoveToCacheListFront, Render_PrimitiveProcessor.cpp)
 
@@ -548,7 +548,7 @@ void MeshCache::MoveToCacheListFront(MeshCacheListType list, MeshCacheItem* p)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshCache_MoveToCacheListFront
 
-// @f4 0x14243b150
+// @f4 0x14243b150  Scaleform/render/Render_PrimitiveProcessor.cpp:26
 extern uint64_t Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -566,7 +566,7 @@ uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *
   return processPrimitive;
 }
 
-// @f4 0x14243b1c0
+// @f4 0x14243b1c0  Scaleform/render/Render_PrimitiveProcessor.cpp:151
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_PrimitiveProcessor.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1293,7 +1293,7 @@ bool PrimitivePrepareBuffer::batchConvertBegin()
 }}
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive
 
-// @f4 0x14243b430
+// @f4 0x14243b430  Scaleform/render/Render_PrimitiveProcessor.cpp:98
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive {
 struct PrimitiveFill
 {
@@ -1434,7 +1434,7 @@ void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimit
 }
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive
 
-// @f4 0x14243b500
+// @f4 0x14243b500  Scaleform/render/Render_PrimitiveProcessor.cpp:552
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_attemptMergeBatches {
 // src: PC_PDB_2019 0x14243b500 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots, enum values, helpers)
@@ -1614,7 +1614,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_attemptMergeBatches
 
-// @f4 0x14243b640
+// @f4 0x14243b640  Scaleform/render/Render_PrimitiveProcessor.cpp:229
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin {
 extern "C" void Scaleform_Render_Primitive_updateMeshIndicies_Impl(void* self);
 
@@ -1651,7 +1651,7 @@ extern "C" bool Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin(Primit
 }
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin
 
-// @f4 0x14243b680
+// @f4 0x14243b680  Scaleform/render/Render_PrimitiveProcessor.cpp:263
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertStep {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_PrimitiveProcessor.cpp, PrimitivePrepareBuffer::batchConvertStep
 // src: PC_PDB_2019 0x14243b680
@@ -2008,7 +2008,7 @@ void PrimitivePrepareBuffer::batchConvertStep()
 }}
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertStep
 
-// @f4 0x14243bb10
+// @f4 0x14243bb10  Scaleform/render/Render_PrimitiveProcessor.cpp:61
 namespace ns_Scaleform_Render_Primitive_emitToHAL {
 struct PrimitiveEmitBuffer;
 struct Primitive;
@@ -2123,7 +2123,7 @@ void Primitive::emitToHAL(unsigned __int64 item, PrimitivePrepareBuffer* prepare
 }
 }   // namespace ns_Scaleform_Render_Primitive_emitToHAL
 
-// @f4 0x14243bbc0
+// @f4 0x14243bbc0  Scaleform/render/Render_PrimitiveProcessor.cpp:51
 void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t* out, uint64_t a2, void* a1, uint64_t a4, uint64_t a5, uint64_t a6);
 int Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t* node, bool flag);
 
@@ -2135,7 +2135,7 @@ int Scaleform_Render_Primitive_prepare(void* self, uint64_t item, uint64_t* prep
     return Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(prepareBuffer, waitForCache);
 }
 
-// @f4 0x142b37ee0
+// @f4 0x142b37ee0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

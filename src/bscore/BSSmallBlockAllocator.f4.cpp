@@ -1,7 +1,7 @@
 // Functions of bscore/BSSmallBlockAllocator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b1c3a0
+// @f4 0x141b1c3a0  bscore/BSSmallBlockAllocator.cpp:962
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
 

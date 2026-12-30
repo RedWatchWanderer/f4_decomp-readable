@@ -20,7 +20,7 @@
 #include "types/UIMessage.h"
 #include "types/FaderMenuDisplayState.h"
 
-// @f4 0x14126d330
+// @f4 0x14126d330  game/interface/menus/FaderMenu.cpp:66
 namespace ns_FaderMenu_ctor {
 
 inline float NiAbs(float fValue)
@@ -200,7 +200,7 @@ FaderMenu::FaderMenu(const UIMessage&)
 }
 }   // namespace ns_FaderMenu_ctor
 
-// @f4 0x14126d9d0
+// @f4 0x14126d9d0  game/interface/menus/FaderMenu.cpp:96
 namespace ns_FaderMenu_Call {
 namespace Scaleform {
 namespace GFx {
@@ -345,7 +345,7 @@ void FaderMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }
 }   // namespace ns_FaderMenu_Call
 
-// @f4 0x14126dbb0
+// @f4 0x14126dbb0  game/interface/menus/FaderMenu.cpp:216
 namespace ns_FaderMenu_InitFade {
 namespace Scaleform {
 namespace GFx {
@@ -603,7 +603,7 @@ void FaderMenu::InitFade(const FaderData& arFaderData, bool abOnCreate)
 }
 }   // namespace ns_FaderMenu_InitFade
 
-// @f4 0x14126e680
+// @f4 0x14126e680  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent {
 template <class T> class BSTOptional {
 public:
@@ -678,7 +678,7 @@ template <> void BSTValueEventSource<FaderMenuDisplayState>::BroadcastEvent() //
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent
 
-// @f4 0x14126e7e0
+// @f4 0x14126e7e0  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_ClearValueIfHasValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -772,7 +772,7 @@ void BSTValueEventSource<FaderMenuDisplayState>::ClearValueIfHasValue()
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ClearValueIfHasValue
 
-// @f4 0x14126e840
+// @f4 0x14126e840  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -847,7 +847,7 @@ IMenu* TMenuFactory<FaderMenu, &g_pFaderMenuName>::CreateMenu(UIMessage& arMessa
 }
 }   // namespace ns_TMenuFactory_FaderMenu_g_pFaderMenuNameA_CreateMenu
 
-// @f4 0x14126ec00
+// @f4 0x14126ec00  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -969,7 +969,7 @@ BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(co
 }
 }   // namespace ns_BSTValueEventSource_FaderMenuDisplayState_ProcessEvent
 
-// @f4 0x142ac8920
+// @f4 0x142ac8920  game/interface/menus/FaderMenu.cpp:124
 namespace ns_init_bCloseMenu {
 // src: PC_PDB_2019 0x142ac8920: bCloseMenu. One definition, two functions: its dynamic initializer 0x142ac8920 and its atexit
 // destructor 0x142bf1810.

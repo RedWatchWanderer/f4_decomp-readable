@@ -19,7 +19,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14211a5d0
+// @f4 0x14211a5d0  bsmenu/DebugText.cpp:121
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DebugText_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -185,7 +185,7 @@ DebugText::DebugText()
 }   // namespace ns_DebugText_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14211a760
+// @f4 0x14211a760  bsmenu/DebugText.cpp:145
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DebugText_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -444,7 +444,7 @@ DebugText::~DebugText()
 }   // namespace ns_DebugText_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14211b100
+// @f4 0x14211b100  bsmenu/DebugText.cpp:572
 namespace ns_DebugText_Print {
 struct DrawText {
   virtual void Destroy();
@@ -536,7 +536,7 @@ int DebugText::Print(const char *apText, int aiIndex) {
 }
 }   // namespace ns_DebugText_Print
 
-// @f4 0x14211b620
+// @f4 0x14211b620  bsmenu/DebugText.cpp:288
 namespace ns_DebugText_DeleteAllDebugText {
 class MemoryManager;
 MemoryManager& GetMemoryManager();
@@ -643,7 +643,7 @@ void DebugText::DeleteAllDebugText() {
 }
 }   // namespace ns_DebugText_DeleteAllDebugText
 
-// @f4 0x14211b9b0
+// @f4 0x14211b9b0  bsmenu/DebugText.cpp:306
 namespace ns_DebugText_ScaleformDisplayDebugText {
 namespace Scaleform
 {
@@ -808,7 +808,7 @@ void DebugText::ScaleformDisplayDebugText()
 }
 }   // namespace ns_DebugText_ScaleformDisplayDebugText
 
-// @f4 0x14211bee0
+// @f4 0x14211bee0  bsmenu/DebugText.cpp:211
 namespace ns_ResizeDrawText {
 namespace Scaleform
 {
@@ -1043,7 +1043,7 @@ void ResizeDrawText(Scaleform::GFx::DrawText& arText, float afX, float afY, int 
 }
 }   // namespace ns_ResizeDrawText
 
-// @f4 0x14211c040
+// @f4 0x14211c040  bsmenu/DebugText.cpp:251
 namespace ns_CreateDrawText {
 namespace Scaleform {
 class MemoryHeap {
@@ -1176,7 +1176,7 @@ Scaleform::GFx::DrawText* CreateDrawText(const char* apText, float afX, float af
 }
 }   // namespace ns_CreateDrawText
 
-// @f4 0x14211c350
+// @f4 0x14211c350  bsmenu/DebugText.cpp:64
 namespace ns_DebugTextData_ctor {
 extern unsigned __int64 DynamicMemoryManagementPol_char_1_Allocate(void *, unsigned __int64, char *&);
 extern __declspec(thread) unsigned etMemContextS;
@@ -1250,7 +1250,7 @@ DebugTextData::DebugTextData() {
 }
 }   // namespace ns_DebugTextData_ctor
 
-// @f4 0x14211c590
+// @f4 0x14211c590  bsmenu/DebugText.cpp:65
 namespace ns_DebugTextData_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1365,19 +1365,19 @@ DebugTextData::~DebugTextData()
 }
 }   // namespace ns_DebugTextData_dtor
 
-// @f4 0x142b15c60
+// @f4 0x142b15c60  bsmenu/DebugText.cpp:48
 namespace ns_init_iDebugTextLeftRightOffset {
 // src: PC_PDB_2019 0x142b15c60: iDebugTextLeftRightOffset. One definition, two functions: its dynamic initializer 0x142b15c60 and its atexit
 // destructor 0x142c01580.
 SettingT<INISettingCollection> iDebugTextLeftRightOffset("iDebugTextLeftRightOffset:Display", 10);
 }   // namespace ns_init_iDebugTextLeftRightOffset
 
-// @f4 0x142b15cc0
+// @f4 0x142b15cc0  bsmenu/DebugText.cpp:47
 // src: PC_PDB_2019 0x142b15cc0: iDebugTextTopBottomOffset. One definition, two functions: its dynamic initializer 0x142b15cc0 and its atexit
 // destructor 0x142c015c0.
 SettingT<INISettingCollection> iDebugTextTopBottomOffset("iDebugTextTopBottomOffset:Display", 20);
 
-// @f4 0x142b15d60
+// @f4 0x142b15d60  bsmenu/DebugText.cpp:51
 namespace ns_init_xDebugTextColor {
 // src: PC_PDB_2019 0x142b15d60: xDebugTextColor. One definition, two functions: its dynamic initializer 0x142b15d60 and its atexit
 // destructor 0x142c01640.

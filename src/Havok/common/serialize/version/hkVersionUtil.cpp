@@ -7,13 +7,13 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x1417f9e30
+// @f4 0x1417f9e30  Havok/common/serialize/version/hkVersionUtil.cpp:19
 const char* hkVersionUtil_getCurrentVersion()
 {
     return "hk_2014.1.0-r1";
 }
 
-// @f4 0x1417f9e40
+// @f4 0x1417f9e40  Havok/common/serialize/version/hkVersionUtil.cpp:25
 struct Range {
     uint8_t data[0x10];
 };
@@ -45,7 +45,7 @@ void hkVersionUtil_renameMember(uint64_t oldObj, uint64_t oldName, uint64_t newO
     hkString_memCpy(second, first, mode);
 }
 
-// @f4 0x1417fa070
+// @f4 0x1417fa070  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);

@@ -46,7 +46,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/TESFullName.h"
 
-// @f4 0x14125a720
+// @f4 0x14125a720  game/interface/menus/Console.cpp:729
 #pragma push_macro("SF_INLINE")
 namespace ns_Console_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -389,7 +389,7 @@ Console::Console(const UIMessage&) : pRumbleLock(0), bMinimized(false)
 }   // namespace ns_Console_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x14125b230
+// @f4 0x14125b230  game/interface/menus/Console.cpp:1198
 namespace ns_Console_OnButtonEventRelease {
 namespace BSStringPool
 {
@@ -584,7 +584,7 @@ bool Console::OnButtonEventRelease(const BSFixedString& arEventName)
 }
 }   // namespace ns_Console_OnButtonEventRelease
 
-// @f4 0x14125b3b0
+// @f4 0x14125b3b0  game/interface/menus/Console.cpp:752
 namespace ns_Console_Call {
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
@@ -707,7 +707,7 @@ void Console::Call(const Params& params)
 }
 }   // namespace ns_Console_Call
 
-// @f4 0x14125b4a0
+// @f4 0x14125b4a0  game/interface/menus/Console.cpp:774
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -892,7 +892,7 @@ void Console::ExecuteCommand(const char* apCommand) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14125bd40
+// @f4 0x14125bd40  game/interface/menus/Console.cpp:1740
 namespace ns_Console_ToggleOpenConsole {
 
 enum UI_MESSAGE_TYPE {
@@ -940,7 +940,7 @@ void Console::ToggleOpenConsole() {
 }
 }   // namespace ns_Console_ToggleOpenConsole
 
-// @f4 0x14125c670
+// @f4 0x14125c670  game/interface/menus/Console.cpp:1410
 namespace ns_Console_DisplayRef {
 class PlayerCharacter;
 class TESKey;
@@ -1315,7 +1315,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
 }
 }   // namespace ns_Console_DisplayRef
 
-// @f4 0x14125d2b0
+// @f4 0x14125d2b0  game/interface/menus/Console.cpp:1651
 namespace ns_Console_SetCurrentPickREFR {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1629,7 +1629,7 @@ void Console::SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointer
 
 }   // namespace ns_Console_SetCurrentPickREFR
 
-// @f4 0x14125dba0
+// @f4 0x14125dba0  game/interface/menus/Console.cpp:306
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ReadConsoleFile {
@@ -1850,7 +1850,7 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14125eb80
+// @f4 0x14125eb80  game/interface/menus/Console.cpp:526
 namespace ns_ProcessCommand {
 namespace BSStringUtilities
 {
@@ -2247,7 +2247,7 @@ namespace
 }
 }   // namespace ns_ProcessCommand
 
-// @f4 0x141260c10
+// @f4 0x141260c10  bscore/bstarrayalg.h:428
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_RemoveAllEqual_TESObjectREFR {
@@ -2421,7 +2421,7 @@ unsigned int RemoveAllEqual_TESObjectREFR(BSTArray<BSPointerHandle<TESObjectREFR
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x141260f60
+// @f4 0x141260f60  bscore/BSStringUtilities.h:77
 namespace ns_BSStringUtilities_SplitString_BSScrapArrayAllocator {
 class NiAVObject;
 
@@ -2585,7 +2585,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 }
 }   // namespace ns_BSStringUtilities_SplitString_BSScrapArrayAllocator
 
-// @f4 0x1412613d0
+// @f4 0x1412613d0  game/interface/menus/Console.cpp:177
 namespace ns_ConsoleHotkey_ctor {
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>: the string and its lengths)
 template <class T, int N, class MemoryPolicy>
@@ -2676,7 +2676,7 @@ namespace
 }
 }   // namespace ns_ConsoleHotkey_ctor
 
-// @f4 0x141261e70
+// @f4 0x141261e70  bscore/BSTArray.inl:616
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2756,7 +2756,7 @@ uint32_t Unknown_Array::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Add()
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Add
 
-// @f4 0x1412620c0
+// @f4 0x1412620c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear {
 struct Half_Script_dtor
 {
@@ -2794,7 +2794,7 @@ void ElementArray::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear(bool abFr
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141262220
+// @f4 0x141262220  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ConstructDefaultItems {
 class TESForm {
 public:
@@ -2838,7 +2838,7 @@ void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x141262380
+// @f4 0x141262380  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_Console_g_pConsoleNameA_CreateMenu {
 namespace Scaleform {
 

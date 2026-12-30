@@ -7,7 +7,7 @@
 #include "BaseFormComponent.h"
 #include "types/TESAttackDamageForm.h"
 
-// @f4 0x14014d290
+// @f4 0x14014d290  shared/formcomponents/TESAttackDamageForm.cpp:35
 struct Self14014d290 {
     void* f000;
     unsigned short value;
@@ -19,13 +19,13 @@ void TESAttackDamageForm_InitializeDataComponent(Self14014d290* self)
     self->value = 0;
 }
 
-// @f4 0x14014d2a0
+// @f4 0x14014d2a0  shared/formcomponents/TESAttackDamageForm.cpp:43
 // Does nothing (an empty override or callback).
 void TESAttackDamageForm_ClearDataComponent()
 {
 }
 
-// @f4 0x14014d2b0
+// @f4 0x14014d2b0  shared/formcomponents/TESAttackDamageForm.cpp:50
 // Copies the attack damage value of another attack damage component.
 // Written from the game's code with CommonLibF4's names.
 

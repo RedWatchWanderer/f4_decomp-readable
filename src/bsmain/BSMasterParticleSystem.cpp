@@ -25,7 +25,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141cf9d80
+// @f4 0x141cf9d80  bsmain/BSMasterParticleSystem.cpp:437
 namespace ns_BSMasterParticleSystem_CopyMembers {
 struct BSMasterParticleSystem;
 struct Arg1;
@@ -53,7 +53,7 @@ void BSMasterParticleSystem::CopyMembers(Arg1* apDest)
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
-// @f4 0x141cf9dc0
+// @f4 0x141cf9dc0  bsmain/BSMasterParticleSystem.cpp:454
 // Node: vptr at 0, accumulator at +0x08; Slot5 at vtable+0x28.
 class Node118 {
 public:
@@ -94,7 +94,7 @@ void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* self)
     NiStream_ReadMultipleLinkIDs(self);
 }
 
-// @f4 0x141cf9e20
+// @f4 0x141cf9e20  bsmain/BSMasterParticleSystem.cpp:464
 namespace ns_BSMasterParticleSystem_LinkObject {
 class NiStream;
 
@@ -138,7 +138,7 @@ void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& kStream
 }
 }   // namespace ns_BSMasterParticleSystem_LinkObject
 
-// @f4 0x141cf9ea0
+// @f4 0x141cf9ea0  bsmain/BSMasterParticleSystem.cpp:489
 namespace ns_BSMasterParticleSystem_RegisterStreamables {
 
 
@@ -212,12 +212,12 @@ bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& kStream)
 }
 }   // namespace ns_BSMasterParticleSystem_RegisterStreamables
 
-// @f4 0x141cf9f20
+// @f4 0x141cf9f20  bsmain/BSMasterParticleSystem.cpp:507
 namespace ns_BSMasterParticleSystem_SaveBinary {
 struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLink(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;NiBinaryStream* writer;};struct BSMasterParticleSystem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->writer;writer->written+=writer->Write(&value,2);unsigned uichildCount=count;writer=kStream->writer;writer->written+=writer->Write(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLink(objects[i]);}
 }   // namespace ns_BSMasterParticleSystem_SaveBinary
 
-// @f4 0x141cf9fd0
+// @f4 0x141cf9fd0  bsmain/BSMasterParticleSystem.cpp:524
 class BSMasterParticleSystem;
 
 bool BSMasterParticleSystem_IsEqual(const BSMasterParticleSystem*)
@@ -225,7 +225,7 @@ bool BSMasterParticleSystem_IsEqual(const BSMasterParticleSystem*)
     return false;
 }
 
-// @f4 0x141cfa100
+// @f4 0x141cfa100  bsmain/BSMasterParticleSystem.cpp:47
 namespace ns_BSMasterParticleSystem_dtor {
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -280,7 +280,7 @@ BSMasterParticleSystem::~BSMasterParticleSystem() throw()
 }
 }   // namespace ns_BSMasterParticleSystem_dtor
 
-// @f4 0x141cfa270
+// @f4 0x141cfa270  bsmain/BSMasterParticleSystem.cpp:385
 namespace ns_BSMasterParticleSystem_UpdateSelectedDownwardPass {
 bool BSMasterParticleSystem_ChildHasActiveParticles(void* a1);
 void BSTArray_ConditionalRemove_NiAVObject(void* a1, void* a2, bool a3);
@@ -320,7 +320,7 @@ void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* d
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateSelectedDownwardPass
 
-// @f4 0x141cfa320
+// @f4 0x141cfa320  bsmain/BSMasterParticleSystem.cpp:409
 namespace ns_BSMasterParticleSystem_UpdateRigidDownwardPass {
 
 
@@ -368,7 +368,7 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateRigidDownwardPass
 
-// @f4 0x141cfa3d0
+// @f4 0x141cfa3d0  bsmain/BSMasterParticleSystem.cpp:484
 void NiObjectNET_PostLinkObject();
 
 void BSMasterParticleSystem_PostLinkObject(void)
@@ -377,13 +377,13 @@ void BSMasterParticleSystem_PostLinkObject(void)
     return;
 }
 
-// @f4 0x141cfa3e0
+// @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
 void BSMasterParticleSystem_SetMaxEmitterObj(void* self, uint16_t value)
 {
     *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x17a) = value;
 }
 
-// @f4 0x141cfa3f0
+// @f4 0x141cfa3f0  bsmain/BSMasterParticleSystem.cpp:76
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
 
@@ -436,7 +436,7 @@ void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
     }
 }
 
-// @f4 0x141cfa4a0
+// @f4 0x141cfa4a0  bsmain/BSMasterParticleSystem.cpp:94
 namespace ns_BSMasterParticleSystem_ClearAllEmitterObj {
 struct BSMasterParticleSystem;
 struct Object2;
@@ -511,7 +511,7 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
 }
 }   // namespace ns_BSMasterParticleSystem_ClearAllEmitterObj
 
-// @f4 0x141cfa520
+// @f4 0x141cfa520  bsmain/BSMasterParticleSystem.cpp:232
 namespace ns_BSMasterParticleSystem_ClearAllParticles {
 struct FlagHolder
 {
@@ -540,7 +540,7 @@ void BSMasterParticleSystem::ClearAllParticles()
 }
 }   // namespace ns_BSMasterParticleSystem_ClearAllParticles
 
-// @f4 0x141cfa560
+// @f4 0x141cfa560  bsmain/BSMasterParticleSystem.cpp:137
 namespace ns_BSMasterParticleSystem_UpdateParticleSystemList {
 struct Slot
 {
@@ -568,7 +568,7 @@ void BSMasterParticleSystem::UpdateParticleSystemList()
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateParticleSystemList
 
-// @f4 0x141cfa5a0
+// @f4 0x141cfa5a0  bsmain/BSMasterParticleSystem.cpp:187
 namespace ns_BSMasterParticleSystem_EmitParticles {
 struct NiPoint3 {
   float x, y, z;
@@ -668,7 +668,7 @@ void BSMasterParticleSystem::BSMasterParticleSystem_EmitParticles(SceneObject *a
 }
 }   // namespace ns_BSMasterParticleSystem_EmitParticles
 
-// @f4 0x141cfa810
+// @f4 0x141cfa810  bsmain/BSMasterParticleSystem.cpp:252
 namespace ns_BSMasterParticleSystem_GetDebugInfo {
 extern char BSPSysMultiTargetEmitterCtlr_ms_RTTI;
 
@@ -855,7 +855,7 @@ void BSMasterParticleSystem_GetDebugInfo(const BSMasterParticleSystem* owner, De
 }
 }   // namespace ns_BSMasterParticleSystem_GetDebugInfo
 
-// @f4 0x141cfa970
+// @f4 0x141cfa970  bsmain/BSMasterParticleSystem.cpp:299
 namespace ns_BSMasterParticleSystem_IsMasterParticleSystem {
 // src: PC_PDB_2019 0x141cfa970 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and method names, layouts)
@@ -939,7 +939,7 @@ bool BSMasterParticleSystem::IsMasterParticleSystem(NiParticles* apSystem)
 }
 }   // namespace ns_BSMasterParticleSystem_IsMasterParticleSystem
 
-// @f4 0x141cfa9d0
+// @f4 0x141cfa9d0  bsmain/BSMasterParticleSystem.cpp:323
 namespace ns_BSMasterParticleSystem_ClearUnreferencedEmitters {
 extern "C" void BSTArray_ConditionalRemove_NiAVObject(void* self, void* out, bool flag);
 
@@ -964,7 +964,7 @@ extern "C" void BSMasterParticleSystem_ClearUnreferencedEmitters(BSMasterParticl
 }
 }   // namespace ns_BSMasterParticleSystem_ClearUnreferencedEmitters
 
-// @f4 0x141cfaa20
+// @f4 0x141cfaa20  bsmain/BSMasterParticleSystem.cpp:346
 namespace ns_BSMasterParticleSystem_ChildHasActiveParticles {
 class NiParticlesData
 {
@@ -1048,7 +1048,7 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 }
 }   // namespace ns_BSMasterParticleSystem_ChildHasActiveParticles
 
-// @f4 0x141cfab10
+// @f4 0x141cfab10  bsmain/BSMasterParticleSystem.cpp:451
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSMasterParticleSystem_CreateObject();
 
@@ -1058,7 +1058,7 @@ void CreateNS_BSMasterParticleSystem_Create(void)
     return;
 }
 
-// @f4 0x141cfab20
+// @f4 0x141cfab20  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_NiPointer_SortFunctor {
 
 namespace {
@@ -1118,7 +1118,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }
 }   // namespace ns_ArrayPartitionRecursive_NiPointer_SortFunctor
 
-// @f4 0x141cfac30
+// @f4 0x141cfac30  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1135,7 +1135,7 @@ void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* ite
     }
 }
 
-// @f4 0x141cfacc0
+// @f4 0x141cfacc0  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_NiAVObject {
 // BSTArray_ConditionalRemove_NiAVObject: removes NiAVObject pointers that nothing else holds or that are hidden, from a BSTArray of them.
 
@@ -1259,7 +1259,7 @@ void BSTArray_ConditionalRemove_NiAVObject(NiAVObjectArray* apArray, const Unuse
 }
 }   // namespace ns_BSTArray_ConditionalRemove_NiAVObject
 
-// @f4 0x141cfae20
+// @f4 0x141cfae20  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1279,7 +1279,7 @@ void QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator(CountedLis
     }
 }
 
-// @f4 0x141cfaea0
+// @f4 0x141cfaea0  bsmain/bsnodevisitation.h:394
 struct TraversalVisitor;
 
 int FindNiParticlesFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1307,7 +1307,7 @@ int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* no
     return result;
 }
 
-// @f4 0x141cfaf80
+// @f4 0x141cfaf80  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1321,7 +1321,7 @@ void* BSTArray_NiParticles_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141cfb010
+// @f4 0x141cfb010  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_dtor {
 struct NiParticles;  // NiParticles
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1346,7 +1346,7 @@ void NiParticlesPtrArray::BSTArray_NiParticles_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141cfb0a0
+// @f4 0x141cfb0a0  bsmain/BSMasterParticleSystem.cpp:108
 namespace ns_FindNiParticlesFunctor_operator_call {
 // src: PC_PDB_2019 0x141cfb0a0
 
@@ -1426,7 +1426,7 @@ void* BSMasterParticleSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cfb260
+// @f4 0x141cfb260  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1447,7 +1447,7 @@ uint32_t BSTArray_NiParticles_BSTArrayHeapAllocator_Add(KeywordPointerArray* arr
     return index;
 }
 
-// @f4 0x141cfb2c0
+// @f4 0x141cfb2c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_AddUninitialized {
 struct NiParticles;  // NiParticles
 
@@ -1465,7 +1465,7 @@ uint32_t NiParticlesPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141cfb300
+// @f4 0x141cfb300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Clear {
 struct NiParticles;  // NiParticles
 
@@ -1486,7 +1486,7 @@ void NiParticlesPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cfb370
+// @f4 0x141cfb370  bsmain/BSMasterParticleSystem.h:34
 namespace ns_BSMasterParticleSystem_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMasterParticleSystem_ms_RTTI;
@@ -1503,7 +1503,7 @@ const NiRTTI* BSMasterParticleSystem::GetRTTI() const
 }
 }   // namespace ns_BSMasterParticleSystem_GetRTTI
 
-// @f4 0x141cfb380
+// @f4 0x141cfb380  bsmain/BSValueNode.h:65
 // An object with packed flags at +0x140.  src: reasoned name
 struct Flags {
     char unknown000[0x140];
@@ -1518,7 +1518,7 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
     return (bits >> 1) & 1;
 }
 
-// @f4 0x141cfb390
+// @f4 0x141cfb390  bsmain/BSPSysMultiTargetEmitterCtlr.h:52
 // BSPSysMultiTargetEmitterCtlr_QMaxEmitters: returns the 16-bit value at +0x88.
 // src: reasoned (name unknown)
 struct BSPSysMultiTargetEmitterCtlr {
@@ -1549,7 +1549,7 @@ uint16_t BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_QMaxEmitters
     return usMaxFullEmitters;
 }
 
-// @f4 0x141cfb3a0
+// @f4 0x141cfb3a0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Remove {
 
 
@@ -1583,7 +1583,7 @@ void NiPointerNiAVObjectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141cfb480
+// @f4 0x141cfb480  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveAt {
 
 
@@ -1625,7 +1625,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<NiPointer<NiAVObject> > BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<NiPointer<NiAVObject> >);
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x141cfb4f0
+// @f4 0x141cfb4f0  bscore/BSTArray.inl:1121
 struct RefCounted;
 
 struct ReferenceDispatch
@@ -1690,7 +1690,7 @@ EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocato
     return EntryIterator(entries + index);
 }
 
-// @f4 0x141cfb5c0
+// @f4 0x141cfb5c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1725,7 +1725,7 @@ bool BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize(PointerArray* array, uin
 }
 }   // namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142af5840
+// @f4 0x142af5840  bsmain/BSMasterParticleSystem.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMasterParticleSystem_ms_RTTI;

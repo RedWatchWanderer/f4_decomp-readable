@@ -6,7 +6,7 @@
 #include "shared/NiColorA.h"
 #include "NiPoint2.h"
 
-// @f4 0x14029b800
+// @f4 0x14029b800  shared/tempeffects/BSDismemberUtils.cpp:388
 typedef unsigned short VertexIndex;
 typedef unsigned __int64 FaceKey;
 struct NiPoint3 {

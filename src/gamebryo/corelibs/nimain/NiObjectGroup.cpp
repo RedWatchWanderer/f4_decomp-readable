@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "types/NiObjectGroup.h"
 
-// @f4 0x141bc9a10
+// @f4 0x141bc9a10  gamebryo/corelibs/nimain/NiObjectGroup.cpp:22
 extern "C" void* NiMalloc_uint64(uint32_t size);
 
 
@@ -22,7 +22,7 @@ extern "C" NiObjectGroup* NiObjectGroup_ctor(NiObjectGroup* self, uint32_t uiByt
     return self;
 }
 
-// @f4 0x141bc9a60
+// @f4 0x141bc9a60  gamebryo/corelibs/nimain/NiObjectGroup.cpp:35
 class PinnedArrayAllocator;
 void NiFree_NiMemoryDefines(PinnedArrayAllocator* allocator);
 

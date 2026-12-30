@@ -4,7 +4,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1423284b0
+// @f4 0x1423284b0  Scaleform/render/Render_Filters.cpp:31
 namespace ns_Scaleform_Render_BlurFilter_Clone {
 // Scaleform::RefCountImplCore vftable
 extern const void* const Scaleform_RefCountImplCore_vftable[];
@@ -234,7 +234,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_BlurFilter_Clone
 
-// @f4 0x142328710
+// @f4 0x142328710  Scaleform/render/Render_Filters.cpp:164
 namespace ns_Scaleform_Render_DisplacementMapFilter_Clone {
 namespace Scaleform {
 
@@ -366,7 +366,7 @@ Scaleform::Render::Filter* Scaleform::Render::DisplacementMapFilter::Clone(Scale
 }
 }   // namespace ns_Scaleform_Render_DisplacementMapFilter_Clone
 
-// @f4 0x1423287c0
+// @f4 0x1423287c0  Scaleform/render/Render_Filters.cpp:286
 namespace ns_Scaleform_Render_FilterSet_Clone {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Filters.cpp, FilterSet::Clone
 // src: PC_PDB_2019 0x1423287c0
@@ -489,7 +489,7 @@ FilterSet* FilterSet::Clone(bool deepCopy, MemoryHeap* heap) const
 }}
 }   // namespace ns_Scaleform_Render_FilterSet_Clone
 
-// @f4 0x1423288d0
+// @f4 0x1423288d0  Scaleform/render/Render_Filters.cpp:65
 namespace ns_Scaleform_Render_GlowFilter_Clone {
 // Scaleform::RefCountImplCore vftable
 extern const void* const Scaleform_RefCountImplCore_vftable[];
@@ -719,7 +719,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_GlowFilter_Clone
 
-// @f4 0x142328ba0
+// @f4 0x142328ba0  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_Filter {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -1077,7 +1077,7 @@ template void ArrayBase<ArrayData<Ptr<Render::Filter>, AllocatorGH<Ptr<Render::F
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_Filter
 
-// @f4 0x142328fa0
+// @f4 0x142328fa0  Scaleform/render/Render_Filters.cpp:246
 namespace ns_Scaleform_Render_FilterSet_RemoveFilter {
 // memmove (the game calls it through this unnamed CRT thunk)
 extern "C" void* memmove_2(void* dest, const void* src, unsigned __int64 count);
@@ -1285,7 +1285,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_FilterSet_RemoveFilter
 
-// @f4 0x142329110
+// @f4 0x142329110  Scaleform/render/Render_Filters.cpp:234
 namespace ns_Scaleform_Render_FilterSet_RemoveFilterAt {
 // memmove (the game calls it through this unnamed CRT thunk)
 extern "C" void* memmove_2(void* dest, const void* src, unsigned __int64 count);

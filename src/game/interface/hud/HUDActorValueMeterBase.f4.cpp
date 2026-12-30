@@ -5,7 +5,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a0db00
+// @f4 0x140a0db00  game/interface/hud/HUDActorValueMeterBase.cpp:50
 #pragma push_macro("SF_INLINE")
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline

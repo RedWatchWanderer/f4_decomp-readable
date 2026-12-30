@@ -17,7 +17,7 @@
 #include <stdint.h>
 #include "types/BSNavmeshWaypoint.h"
 
-// @f4 0x140018810
+// @f4 0x140018810  shared/ai/BGSProcedureRange.cpp:1895
 namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint {
 // src: PC_PDB_2019 0x140018810
 
@@ -118,7 +118,7 @@ void BGSProcedureRangeExecState::AddInvalidWaypoint(const BSNavmeshWaypoint& arW
 }
 }   // namespace ns_BGSProcedureRangeExecState_AddInvalidWaypoint
 
-// @f4 0x14001cd50
+// @f4 0x14001cd50  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BGSProcedureRangeExecState {
 struct WaypointRecordPoint
 {
@@ -268,7 +268,7 @@ BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
 
 template BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::BGSProcedureTyped();
 
-// @f4 0x140020f40
+// @f4 0x140020f40  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo {
 // The deleter a hash map of actor handles to range-leader records is visited with: each record is destroyed (its
 // follower array gives its block back) and its memory returned to the main heap; the visit goes on.
@@ -362,7 +362,7 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo
 
-// @f4 0x140021c40
+// @f4 0x140021c40  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -383,7 +383,7 @@ uint32_t BSTArray_Add_MovementMessageUpdateRequestImmediate(PointerArray* array,
     return index;
 }
 
-// @f4 0x140021ca0
+// @f4 0x140021ca0  bscore/BSTArray.inl:584
 struct Outer {
     uint64_t* data;
     uint32_t count;
@@ -418,7 +418,7 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
     return idx;
 }
 
-// @f4 0x140021d30
+// @f4 0x140021d30  bscore/BSTArray.inl:584
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -440,7 +440,7 @@ uint32_t BSTArray_Add_BGSProcedureRange(UInt32Array* array, const uint32_t* valu
 	return array->PushBack(*value);
 }
 
-// @f4 0x1400241b0
+// @f4 0x1400241b0  bscore/BSTArray.inl:1486
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
 void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t count)
@@ -449,7 +449,7 @@ void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t cou
     BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
 }
 
-// @f4 0x140024230
+// @f4 0x140024230  bscore/BSTArray.inl:745
 struct Arr {
     void* data;
     uint32_t capacity;
@@ -472,7 +472,7 @@ bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t ind
     return ok;
 }
 
-// @f4 0x140025040
+// @f4 0x140025040  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -552,7 +552,7 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink(EventSink
 }
 }   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_RegisterSink
 
-// @f4 0x140025e50
+// @f4 0x140025e50  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSProcedureRangeExecState {
 struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)

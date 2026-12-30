@@ -15,7 +15,7 @@
 #include "types/MenuTopicManager.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x14058d1b0
+// @f4 0x14058d1b0  shared/tesforms/character/BGSScene.cpp:1313
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSScene_RunScene {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -421,7 +421,7 @@ void BGSScene::RunScene() throw() {
 }   // namespace ns_BGSScene_RunScene
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14058e050
+// @f4 0x14058e050  shared/tesforms/character/BGSScene.cpp:2170
 namespace ns_BGSScene_SetSceneRandomDialoguePack {
 class Actor;
 class TESObjectREFR;
@@ -602,7 +602,7 @@ void BGSScene::SetSceneRandomDialoguePack() {
 }
 }   // namespace ns_BGSScene_SetSceneRandomDialoguePack
 
-// @f4 0x14058f2f0
+// @f4 0x14058f2f0  shared/tesforms/character/BGSScene.cpp:2893
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BGSScene_FindSceneCenterPoint {
 #define NIPOINT3_SPECIAL_MEMBERS

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1424764d0
+// @f4 0x1424764d0  Scaleform/render/Render_GlyphFitter.cpp:34
 namespace ns_Scaleform_Render_GlyphFitter_ctor {
 struct GlyphFitter;
 struct Object2;
@@ -96,7 +96,7 @@ GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* heap, 
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_ctor
 
-// @f4 0x1424765a0
+// @f4 0x1424765a0  Scaleform/render/render_containers.h:230
 // Eight-byte queue element.
 struct QueueSlot
 {
@@ -116,7 +116,7 @@ QueueSlot* Scaleform_Render_ArrayPaged_operator_index_ContourType(BlockedQueue* 
     return &queue->blocks[index >> 2][index & 3];
 }
 
-// @f4 0x1424765c0
+// @f4 0x1424765c0  Scaleform/render/render_containers.h:230
 uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint64_t self, uint64_t i)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
@@ -124,7 +124,7 @@ uint64_t Scaleform_Render_ArrayPaged_operator_index_GlyphFitter_VertexType(uint6
     return value2 + (static_cast<uint64_t>((static_cast<uint32_t>(i) & 15)) * 4);
 }
 
-// @f4 0x1424765e0
+// @f4 0x1424765e0  Scaleform/render/render_containers.h:536
 // A small record whose third field holds a base value callers offset into.
 struct UnkRecord {
     void* unk00;
@@ -153,7 +153,7 @@ uint64_t * Scaleform_Render_GlyphFitter_scalar_deleting_dtor(uint64_t *argument1
   return argument1;
 }
 
-// @f4 0x142476630
+// @f4 0x142476630  Scaleform/render/Render_GlyphFitter.h:65
 void Scaleform_Render_GlyphFitter_LineTo();
 
 void Scaleform_Render_GlyphFitter_AddVertex(void)
@@ -162,7 +162,7 @@ void Scaleform_Render_GlyphFitter_AddVertex(void)
     return;
 }
 
-// @f4 0x142476640
+// @f4 0x142476640  Scaleform/render/render_containers.h:240
 namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType {
 struct Object
 {
@@ -181,7 +181,7 @@ uint64_t* Scaleform_Render_ArrayPaged_Back_ContourType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Back_ContourType
 
-// @f4 0x142476660
+// @f4 0x142476660  Scaleform/render/render_containers.h:240
 struct SegmentedStack
 {
     void* allocator;
@@ -197,13 +197,13 @@ uint32_t* Scaleform_Render_ArrayPaged_Back_VertexType(SegmentedStack* stack)
     return &stack->blocks[index / 16][index % 16];
 }
 
-// @f4 0x142476680
+// @f4 0x142476680  Scaleform/render/render_containers.h:194
 void Scaleform_Render_ArrayPaged_Clear(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x142476690
+// @f4 0x142476690  Scaleform/render/Render_GlyphFitter.cpp:39
 namespace ns_Scaleform_Render_GlyphFitter_Clear {
 struct Block
 {
@@ -249,7 +249,7 @@ void Scaleform_Render_GlyphFitter_Clear(GlyphFitter* self)
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_Clear
 
-// @f4 0x142476710
+// @f4 0x142476710  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType {
 class StandInClass {
 public:
@@ -265,7 +265,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_ContourType
 
-// @f4 0x142476730
+// @f4 0x142476730  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType {
 class StandInClass {
 public:
@@ -281,7 +281,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_Verte
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_GlyphFitter_VertexType
 
-// @f4 0x142476750
+// @f4 0x142476750  Scaleform/render/render_containers.h:503
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease {
 struct Object
 {
@@ -298,7 +298,7 @@ void Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease(Object* apThis)
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_ClearAndRelease
 
-// @f4 0x142476760
+// @f4 0x142476760  Scaleform/render/render_containers.h:503
 // Scaleform_Render_ArrayUnsafe_short_ClearAndRelease: clears the two pointers at +8 and +0x10.
 
 struct PointerPairHolder
@@ -316,7 +316,7 @@ void PointerPairHolder::Scaleform_Render_ArrayUnsafe_short_ClearAndRelease()
     second = 0;
 }
 
-// @f4 0x142476770
+// @f4 0x142476770  Scaleform/render/Render_GlyphFitter.cpp:84
 struct Sizer {
     char pad[0x110]; float x, y, lastX, lastY;
     void Scaleform_Render_GlyphFitter_LineTo(float, float);
@@ -326,13 +326,13 @@ void Sizer::Scaleform_Render_GlyphFitter_ClosePath() {
     if (lastX != x || lastY != y) Scaleform_Render_GlyphFitter_LineTo(x, y);
 }
 
-// @f4 0x1424767b0
+// @f4 0x1424767b0  Scaleform/render/Render_GlyphFitter.h:72
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_FinalizePath()
 {
 }
 
-// @f4 0x142476920
+// @f4 0x142476920  Scaleform/render/Render_GlyphFitter.h:66
 namespace ns_Scaleform_Render_GlyphFitter_GetLastX {
 // Scaleform::Render::GlyphFitter // src: PDB 1.10.155
 struct GlyphFitter {
@@ -346,7 +346,7 @@ float Scaleform_Render_GlyphFitter_GetLastX(GlyphFitter* pGlyphFitter) // src: P
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetLastX
 
-// @f4 0x142476930
+// @f4 0x142476930  Scaleform/render/Render_GlyphFitter.h:67
 namespace ns_Scaleform_Render_GlyphFitter_GetLastY {
 // Scaleform_Render_GlyphFitter_GetLastY: returns the float at +0x11C.
 // src: reasoned (name unknown)
@@ -398,33 +398,33 @@ float GlyphFitter::Scaleform_Render_GlyphFitter_GetLastY()
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_GetLastY
 
-// @f4 0x142476940
+// @f4 0x142476940  Scaleform/render/Render_GlyphFitter.h:79
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_GetMesh()
 {
 }
 
-// @f4 0x142476950
+// @f4 0x142476950  Scaleform/render/Render_GlyphFitter.h:76
 // Returns a null value for this interface slot.
 int Scaleform_Render_GlyphFitter_GetMeshCount()
 {
     return 0;
 }
 
-// @f4 0x142476960
+// @f4 0x142476960  Scaleform/render/Render_GlyphFitter.h:78
 // Scaleform_Render_GlyphFitter_GetMeshTriangleCount: returns zero; no arguments, no calls.
 int Scaleform_Render_GlyphFitter_GetMeshTriangleCount()
 {
     return 0;
 }
 
-// @f4 0x142476970
+// @f4 0x142476970  Scaleform/render/Render_GlyphFitter.h:77
 int Scaleform_Render_GlyphFitter_GetMeshVertexCount()
 {
     return 0;
 }
 
-// @f4 0x142476980
+// @f4 0x142476980  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType {
 struct UnkObject {
     uint64_t unk00;
@@ -436,7 +436,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType(UnkObject* self
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_GlyphFitter_VertexType
 
-// @f4 0x142476990
+// @f4 0x142476990  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -448,21 +448,21 @@ void* Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_GetSize
 
-// @f4 0x1424769a0
+// @f4 0x1424769a0  Scaleform/render/Render_GlyphFitter.h:81
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_GetTrianglesI16()
 {
 }
 
-// @f4 0x1424769b0
+// @f4 0x1424769b0  Scaleform/render/Render_GlyphFitter.h:75
 // Name unknown: trivial zero-returning leaf.
 int Scaleform_Render_GlyphFitter_GetVertexCount() { return 0; }
 
-// @f4 0x1424769c0
+// @f4 0x1424769c0  Scaleform/render/Render_GlyphFitter.h:80
 // Returns zero.
 int Scaleform_Render_GlyphFitter_GetVertices() { return 0; }
 
-// @f4 0x1424769d0
+// @f4 0x1424769d0  Scaleform/render/Render_GlyphFitter.cpp:68
 namespace ns_Scaleform_Render_GlyphFitter_LineTo {
 namespace Scaleform {
 namespace Render {
@@ -544,7 +544,7 @@ void GlyphFitter::LineTo(float x, float y)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GlyphFitter_LineTo
 
-// @f4 0x142476ab0
+// @f4 0x142476ab0  Scaleform/render/Render_GlyphFitter.cpp:51
 namespace ns_Scaleform_Render_GlyphFitter_MoveTo {
 struct ContourType
 {
@@ -633,7 +633,7 @@ void GlyphFitter::Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y)
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_MoveTo
 
-// @f4 0x142476bc0
+// @f4 0x142476bc0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType {
 struct Object
 {
@@ -657,7 +657,7 @@ void Scaleform_Render_ArrayPaged_PushBack_ContourType(Object* object, uint64_t* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ContourType
 
-// @f4 0x142476c20
+// @f4 0x142476c20  Scaleform/render/render_containers.h:204
 uint64_t Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(uint64_t, uint64_t);
 
 uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t self, uint64_t val)
@@ -676,7 +676,7 @@ uint32_t Scaleform_Render_ArrayPaged_PushBack_GlyphFitter_VertexType(uint64_t se
     return value501;
 }
 
-// @f4 0x142476c80
+// @f4 0x142476c80  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Resize {
 struct Heap;
 void* Scaleform_Render_LinearHeap_Alloc(Heap* heap, size_t size);
@@ -707,7 +707,7 @@ void GrowBuffer::Scaleform_Render_ArrayUnsafe_unsigned_char_Resize(size_t newSiz
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Resize
 
-// @f4 0x142476d00
+// @f4 0x142476d00  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_short_Resize {
 // Scaleform::Render::LinearHeap::Alloc  // src: PDB 1.10.155
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* pHeap, __int64 size);
@@ -746,7 +746,7 @@ void Scaleform_Render_ArrayUnsafe_short_Resize(ArrayUnsafe_short* thisPtr, unsig
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_short_Resize
 
-// @f4 0x142476d90
+// @f4 0x142476d90  Scaleform/render/Render_GlyphFitter.h:74
 struct Arg1;
 
 #pragma pack(push, 1)
@@ -770,13 +770,13 @@ Arg1* Scaleform_Render_GlyphFitter_StretchTo(void*, Arg1* apArg1)
 	return apArg1;
 }
 
-// @f4 0x142476db0
+// @f4 0x142476db0  Scaleform/render/Render_GlyphFitter.h:73
 // Does nothing (an empty override or callback).
 void Scaleform_Render_GlyphFitter_Transform()
 {
 }
 
-// @f4 0x142476dc0
+// @f4 0x142476dc0  Scaleform/render/render_containers.h:526
 // A byte buffer with its length.  src: reasoned name
 struct ByteBuffer
 {
@@ -791,7 +791,7 @@ void Scaleform_Render_ArrayUnsafe_unsigned_char_Zero(ByteBuffer* self)
     memset(self->m_pData, 0, self->m_uLength);
 }
 
-// @f4 0x142476dd0
+// @f4 0x142476dd0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -826,7 +826,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType
 
-// @f4 0x142476e70
+// @f4 0x142476e70  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct LocalHashTbl {
@@ -861,7 +861,7 @@ void* LocalReserveSlot(LocalHashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType
 
-// @f4 0x142476f10
+// @f4 0x142476f10  Scaleform/render/Render_GlyphFitter.cpp:111
 namespace ns_Scaleform_Render_GlyphFitter_computeBounds {
 // src: PC_PDB_2019 0x142476f10
 // Scaleform/Render/Render_GlyphFitter.cpp
@@ -1008,7 +1008,7 @@ void GlyphFitter::computeBounds()
 }
 }   // namespace ns_Scaleform_Render_GlyphFitter_computeBounds
 
-// @f4 0x1424770c0
+// @f4 0x1424770c0  Scaleform/render/Render_GlyphFitter.cpp:230
 namespace ns_Scaleform_Render_GlyphFitter_computeLerpRamp {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphFitter.cpp, GlyphFitter::computeLerpRamp
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Containers.h (ArrayUnsafe), Src/Kernel/SF_ArrayPaged.h
@@ -1221,7 +1221,7 @@ void GlyphFitter::computeLerpRamp(FitDir dir, int unitsPerPixel, int middle,
 }}
 }   // namespace ns_Scaleform_Render_GlyphFitter_computeLerpRamp
 
-// @f4 0x142477540
+// @f4 0x142477540  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType {
 struct ContourType
 {
@@ -1252,7 +1252,7 @@ ContourType* Scaleform_Render_ArrayPaged_dataPtr_ContourType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType
 
-// @f4 0x142477580
+// @f4 0x142477580  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType {
 struct VertexType
 {
@@ -1283,7 +1283,7 @@ VertexType* Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType(Object* o
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType
 
-// @f4 0x1424775c0
+// @f4 0x1424775c0  Scaleform/render/Render_GlyphFitter.cpp:156
 namespace ns_Scaleform_Render_GlyphFitter_detectEvents {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphFitter.cpp, GlyphFitter::detectEvents
 // src: PC_PDB_2019 0x1424775c0
@@ -1467,7 +1467,7 @@ void GlyphFitter::detectEvents(FitDir dir)
 }}
 }   // namespace ns_Scaleform_Render_GlyphFitter_detectEvents
 
-// @f4 0x142477830
+// @f4 0x142477830  Scaleform/render/Render_GlyphFitter.cpp:92
 namespace ns_Scaleform_Render_GlyphFitter_removeDuplicateClosures {
 // src: PC_PDB_2019 0x142477830
 // Drops the closing vertex of a contour whose first and last vertex coincide.

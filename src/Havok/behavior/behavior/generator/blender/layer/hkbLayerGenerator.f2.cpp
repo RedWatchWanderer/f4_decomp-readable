@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141eea3d0
+// @f4 0x141eea3d0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:90
 namespace ns_hkbLayerGenerator_activate {
 class hkbContext;
 class hkbBoneWeightArray;
@@ -55,7 +55,7 @@ void hkbLayerGenerator::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbLayerGenerator_activate
 
-// @f4 0x141eea7c0
+// @f4 0x141eea7c0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:115
 namespace ns_hkbLayerGenerator_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
@@ -172,7 +172,7 @@ void hkbLayerGenerator::update(const hkbContext& context,float timestep)
 }
 }   // namespace ns_hkbLayerGenerator_update
 
-// @f4 0x141eeadd0
+// @f4 0x141eeadd0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:379
 namespace ns_hkbLayerGenerator_isValid {
 class hkbCharacter;
 
@@ -244,7 +244,7 @@ bool hkbLayerGenerator::isValid(hkbCharacter const* character, hkStringPtr& erro
 }
 }   // namespace ns_hkbLayerGenerator_isValid
 
-// @f4 0x141eebc10
+// @f4 0x141eebc10  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:577
 class hkbVariableBindingSet : public hkReferencedObject
 {
 };

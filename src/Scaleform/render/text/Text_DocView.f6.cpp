@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1422861a0
+// @f4 0x1422861a0  Scaleform/render/text/Text_DocView.cpp:2217
 #pragma push_macro("GFX_EDIT_HSCROLL_DELTA")
 #pragma push_macro("GFX_MIN_LINE_HEIGHT_FOR_AUTOSIZE")
 #pragma push_macro("GFX_TEXT_GUTTER")
@@ -1236,7 +1236,7 @@ inline unsigned DocView::GetMaxHScroll()
 #pragma pop_macro("GFX_TEXT_GUTTER")
 #pragma pop_macro("SF_MAX_FLOAT")
 
-// @f4 0x1422872d0
+// @f4 0x1422872d0  Scaleform/render/text/Text_DocView.cpp:1813
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_Format {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp, ParagraphFormatter::Format
 // src: PC_PDB_2019 0x1422872d0
@@ -2398,7 +2398,7 @@ void ParagraphFormatter::Format(const Paragraph& paragraph)
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_Format
 
-// @f4 0x14228a8e0
+// @f4 0x14228a8e0  Scaleform/render/text/Text_DocView.cpp:1567
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_HandleCustomWordWrap {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp, ParagraphFormatter::HandleCustomWordWrap

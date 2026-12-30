@@ -15,7 +15,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 
-// @f4 0x142502540
+// @f4 0x142502540  bspathfinding/MovementAgentActorState.cpp:55
 namespace ns_MovementAgentActorState_ctor {
 struct MovementAgentActorState;
 struct Object2;
@@ -136,7 +136,7 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
 }
 }   // namespace ns_MovementAgentActorState_ctor
 
-// @f4 0x142502680
+// @f4 0x142502680  bspathfinding/MovementAgentActorState.cpp:60
 namespace ns_MovementAgentActorState_dtor {
 extern "C" void IMovementInterface_dtor(void* self);
 extern "C" void MovementPlannerAgent_dtor(void* self);
@@ -196,7 +196,7 @@ extern "C" void MovementAgentActorState_dtor(MovementAgentActorState* self)
 }
 }   // namespace ns_MovementAgentActorState_dtor
 
-// @f4 0x142502750
+// @f4 0x142502750  bspathfinding/MovementAgentActorState.cpp:70
 namespace ns_MovementAgentActorState_RegisterWithController {
 class MovementAgentActorState;
 
@@ -219,7 +219,7 @@ void MovementAgentActorState_RegisterWithController(MovementAgentActorState* obj
 }
 }   // namespace ns_MovementAgentActorState_RegisterWithController
 
-// @f4 0x1425027a0
+// @f4 0x1425027a0  bspathfinding/MovementAgentActorState.cpp:86
 namespace ns_MovementAgentActorState_UnregisterWithController {
 class MovementAgentActorState;
 
@@ -247,7 +247,7 @@ void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* o
 }
 }   // namespace ns_MovementAgentActorState_UnregisterWithController
 
-// @f4 0x1425027f0
+// @f4 0x1425027f0  bspathfinding/MovementAgentActorState.cpp:99
 namespace ns_MovementAgentActorState_Activate {
 class MovementAgentActorState;
 
@@ -265,7 +265,7 @@ void MovementAgentActorState_Activate(MovementAgentActorState* object)
 }
 }   // namespace ns_MovementAgentActorState_Activate
 
-// @f4 0x142502820
+// @f4 0x142502820  bspathfinding/MovementAgentActorState.cpp:107
 namespace ns_MovementAgentActorState_Init {
 struct MovementAgentActorState
 {
@@ -301,7 +301,7 @@ void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStre
 }
 }   // namespace ns_MovementAgentActorState_Init
 
-// @f4 0x142502880
+// @f4 0x142502880  bspathfinding/MovementAgentActorState.cpp:121
 namespace ns_MovementAgentActorState_GetAgentType {
 struct FixedString;
 
@@ -325,7 +325,7 @@ FixedString* MovementAgentActorState_GetAgentType()
 }
 }   // namespace ns_MovementAgentActorState_GetAgentType
 
-// @f4 0x1425028e0
+// @f4 0x1425028e0  bspathfinding/MovementAgentActorState.cpp:128
 namespace ns_MovementAgentActorState_QClassAgentType {
 extern int S4_MovementAgentActorState;
 extern unsigned char typeString_MovementAgentActorState[];
@@ -345,21 +345,21 @@ void* MovementAgentActorState_QClassAgentType()
 }
 }   // namespace ns_MovementAgentActorState_QClassAgentType
 
-// @f4 0x142502940
+// @f4 0x142502940  bspathfinding/MovementAgentActorState.cpp:136
 // Reports the object's type tag.
 char MovementAgentActorState_GetAgentSaveType()
 {
     return 0x0A;
 }
 
-// @f4 0x142502950
+// @f4 0x142502950  bspathfinding/MovementAgentActorState.cpp:143
 // Returns a small constant tag.
 unsigned char MovementAgentActorState_QClassAgentSaveType()
 {
     return 0x0A;
 }
 
-// @f4 0x142502b60
+// @f4 0x142502b60  bspathfinding/MovementAgentActorState.cpp:189
 namespace ns_MovementAgentActorState_UpdateLargeDelta {
 class MovementAgentActorState;
 
@@ -368,7 +368,7 @@ void MovementAgentActorState_UpdateLargeDelta(MovementAgentActorState*)
 }
 }   // namespace ns_MovementAgentActorState_UpdateLargeDelta
 
-// @f4 0x142502b70
+// @f4 0x142502b70  bspathfinding/MovementAgentActorState.cpp:195
 namespace ns_MovementAgentActorState_SetFaceTarget {
 extern const float real_3f800000;  // a float constant
 extern const float DefaultRotationSpeedMultS_z_MovementAgentActorState;  // a float setting
@@ -386,7 +386,7 @@ void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void
 }
 }   // namespace ns_MovementAgentActorState_SetFaceTarget
 
-// @f4 0x142502c60
+// @f4 0x142502c60  bspathfinding/MovementAgentActorState.cpp:228
 namespace ns_MovementAgentActorState_QFaceTarget {
 class MovementAgentActorState;
 
@@ -419,7 +419,7 @@ char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 }
 }   // namespace ns_MovementAgentActorState_QFaceTarget
 
-// @f4 0x142502e00
+// @f4 0x142502e00  bspathfinding/MovementAgentActorState.cpp:285
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class MovementSaveStream {
 public:
@@ -467,7 +467,7 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, Moveme
     stream->WriteUInt32(state->unk70);
 }
 
-// @f4 0x142503110
+// @f4 0x142503110  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -489,7 +489,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState
 
-// @f4 0x142503130
+// @f4 0x142503130  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -511,7 +511,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE
 
-// @f4 0x142503160
+// @f4 0x142503160  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementAgentActorState {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -580,7 +580,7 @@ AutoRegisterCreator<MovementAgentActorState, BSTCreateFactoryManager<BSFixedStri
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementAgentActorState
 
-// @f4 0x1425031b0
+// @f4 0x1425031b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementAgentActorState {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -632,7 +632,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent >, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementAgentActorState
 
-// @f4 0x142503200
+// @f4 0x142503200  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementAgentActorState;
@@ -656,7 +656,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor(Cre
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor
 
-// @f4 0x142503300
+// @f4 0x142503300  bspathfinding/movementmodifiers.h:76
 namespace ns_WeightedModifier_operator_assign {
 struct RefCounted {
     void** vtable;
@@ -879,7 +879,7 @@ void* MovementAgentActorState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementAgentActorState_scalar_deleting_dtor
 
-// @f4 0x142503570
+// @f4 0x142503570  bssystem/bstcreatefactory.h:110
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -907,7 +907,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>*
     return 0;
 }
 
-// @f4 0x1425035c0
+// @f4 0x1425035c0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -921,7 +921,7 @@ void BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy(void*, Move
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3aa70
+// @f4 0x142b3aa70  bspathfinding/MovementAgentActorState.cpp:40
 namespace ns_init_IMovementQueryState_TypeString {
 class BSFixedString;
 
@@ -938,7 +938,7 @@ void InitializeIMovementQueryStateFixedString()
 }
 }   // namespace ns_init_IMovementQueryState_TypeString
 
-// @f4 0x142b3aaa0
+// @f4 0x142b3aaa0  bspathfinding/MovementAgentActorState.cpp:39
 namespace ns_init_IMovementSetState_TypeString {
 class BSFixedString;
 
@@ -955,7 +955,7 @@ void InitializeIMovementSetStateFixedString()
 }
 }   // namespace ns_init_IMovementSetState_TypeString
 
-// @f4 0x142b3aad0
+// @f4 0x142b3aad0  bscore/bscoremath.h:47
 extern float DEG_1_MovementAgentActorState;
 extern float real_41700000;
 extern float DEG_15_MovementAgentActorState;
@@ -965,7 +965,7 @@ void init_DEG_15_MovementAgentActorState()
 	DEG_15_MovementAgentActorState = real_41700000 * DEG_1_MovementAgentActorState;
 }
 
-// @f4 0x142b3aaf0
+// @f4 0x142b3aaf0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementAgentActorState {
 extern float DEG_TO_RAD_MovementAgentActorState;
 extern float DEG_1_MovementAgentActorState;
@@ -976,7 +976,7 @@ void init_DEG_1_MovementAgentActorState()
 }
 }   // namespace ns_init_DEG_1_MovementAgentActorState
 
-// @f4 0x142b3aca0
+// @f4 0x142b3aca0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentActorState {
 extern float DEG_15_MovementAgentActorState;
 extern float fMaxAngleToConsiderForwardC_MovementAgentActorState;
@@ -987,7 +987,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentActorState
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentActorState
 
-// @f4 0x142b3acc0
+// @f4 0x142b3acc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentActorState {
 extern float DEG_1_MovementAgentActorState;
 extern float fSmallAngleS_MovementAgentActorState;
@@ -998,7 +998,7 @@ void init_Movement_Constants_fSmallAngleS_MovementAgentActorState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentActorState
 
-// @f4 0x142b3ace0
+// @f4 0x142b3ace0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementAgentActorState;
 extern float fSmallAngleSpeedS_MovementAgentActorState;
 

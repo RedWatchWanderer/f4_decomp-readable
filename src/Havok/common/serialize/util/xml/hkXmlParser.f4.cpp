@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141943d50
+// @f4 0x141943d50  Havok/common/serialize/util/xml/hkXmlParser.cpp:27
 namespace ns_hkXmlParser_Characters_canonicalize {
 // hkXmlParser::Characters::canonicalize
 // src: PC_PDB_2019 0x141943d50
@@ -47,7 +47,7 @@ hkResult hkXmlParser::Characters::canonicalize(const char* spaceChars)
 }
 }   // namespace ns_hkXmlParser_Characters_canonicalize
 
-// @f4 0x141943e90
+// @f4 0x141943e90  Havok/common/serialize/util/xml/hkXmlParser.cpp:250
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkXmlParser_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -122,7 +122,7 @@ hkXmlParser::~hkXmlParser()
 }   // namespace ns_hkXmlParser_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141944610
+// @f4 0x141944610  Havok/common/serialize/util/xml/hkXmlParser.cpp:505
 namespace ns_hkXmlParser_expandNode {
 class hkStreamReader;
 class hkIstream : public hkReferencedObject {
@@ -244,7 +244,7 @@ hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
 }
 }   // namespace ns_hkXmlParser_expandNode
 
-// @f4 0x141944d80
+// @f4 0x141944d80  Havok/common/serialize/util/xml/hkXmlParser.cpp:198
 const char* eatWhite(const char* s);
 
 struct AttrPair {
@@ -287,7 +287,7 @@ hkResult parseAttributes(const char* s, hkArray<AttrPair>& attrs) {
     return HK_SUCCESS;
 }
 
-// @f4 0x141945570
+// @f4 0x141945570  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141945570
 class hkContainerHeapAllocator
@@ -364,7 +364,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_dtor
 
-// @f4 0x141945e80
+// @f4 0x141945e80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkXmlParser_Attribute_clearAndDeallocate {
 // src: PC_PDB_2019 0x141945e80
 class hkMemoryAllocator
@@ -417,7 +417,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkXmlParser::Attribute>;
 }   // namespace ns_hkArrayBase_hkXmlParser_Attribute_clearAndDeallocate
 
-// @f4 0x141946120
+// @f4 0x141946120  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkXmlParser_Attribute_clear {
 
 namespace hkArrayUtil
@@ -458,7 +458,7 @@ namespace hkXmlParser { struct Attribute
 template void hkArrayBase<hkXmlParser::Attribute>::clear();
 }   // namespace ns_hkArrayBase_hkXmlParser_Attribute_clear
 
-// @f4 0x141946210
+// @f4 0x141946210  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkXmlParser {
 // src: PC_PDB_2019 0x141946210
 class hkContainerHeapAllocator
@@ -535,7 +535,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkXmlParser
 
-// @f4 0x141946390
+// @f4 0x141946390  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

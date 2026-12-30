@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/BSSteamSystemUtility.h"
 
-// @f4 0x1414813f0
+// @f4 0x1414813f0  bssteam/BSSystemUtility_Steam.cpp:16
 extern int S1_BSSystemUtility_Steam;
 extern unsigned char stutility[];
 void BSSteamSystemUtility_ctor(void*);
@@ -24,7 +24,7 @@ void* BSSystemUtility_QInstance()
     return stutility;
 }
 
-// @f4 0x141481440
+// @f4 0x141481440  sdk/steamworks/public/steam/steam_api.h:231
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_dtor {
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallResult(void* callback, uint64_t handle);
 
@@ -143,7 +143,7 @@ BSSteamSystemUtility::~BSSteamSystemUtility() throw()
 }
 }   // namespace ns_BSSteamSystemUtility_dtor
 
-// @f4 0x141481540
+// @f4 0x141481540  sdk/steamworks/public/steam/steam_api.h:221
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel {
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallResult(void* callback, uint64_t call);
 
@@ -164,28 +164,28 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel(CallRe
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel
 
-// @f4 0x141481570
+// @f4 0x141481570  sdk/steamworks/public/steam/steam_api.h:251
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CCallResult_GetCallbackSizeBytes()
 {
     return 0x4;
 }
 
-// @f4 0x141481580
+// @f4 0x141481580  sdk/steamworks/public/steam/steam_api.h:327
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CCallback_BSSteamSystemUtility_DlcInstalled_t_0_GetCallbackSizeBytes()
 {
     return 0x4;
 }
 
-// @f4 0x141481590
+// @f4 0x141481590  sdk/steamworks/public/steam/steam_api.h:327
 // Returns the fixed value 0x1; what the value means is not known yet.
 int CCallback_GetCallbackSizeBytes()
 {
     return 0x1;
 }
 
-// @f4 0x1414815a0
+// @f4 0x1414815a0  sdk/steamworks/public/steam/steam_api.h:238
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam {
 
 typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
@@ -207,7 +207,7 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemU
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam
 
-// @f4 0x1414815c0
+// @f4 0x1414815c0  sdk/steamworks/public/steam/steam_api.h:243
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool {
 
 typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
@@ -231,7 +231,7 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool(CCal
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool
 
-// @f4 0x1414815e0
+// @f4 0x1414815e0  sdk/steamworks/public/steam/steam_api.h:319
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam {
 struct Object
 {
@@ -249,7 +249,7 @@ void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_BSSystemUtility_Steam
 
-// @f4 0x1414815f0
+// @f4 0x1414815f0  sdk/steamworks/public/steam/steam_api.h:323
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool {
 struct Object
 {
@@ -267,7 +267,7 @@ void Object::CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool()
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Run_bool
 
-// @f4 0x141481600
+// @f4 0x141481600  sdk/steamworks/public/steam/steam_api.h:319
 namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam {
 struct Object
 {
@@ -285,7 +285,7 @@ void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSyste
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_BSSystemUtility_Steam
 
-// @f4 0x141481610
+// @f4 0x141481610  sdk/steamworks/public/steam/steam_api.h:323
 namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool {
 struct Object
 {
@@ -303,7 +303,7 @@ void Object::CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool()
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Run_bool
 
-// @f4 0x141481620
+// @f4 0x141481620  sdk/steamworks/public/steam/steam_api.h:311
 extern void (*imp_SteamAPI_UnregisterCallback)(void);
 
 void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister(void)
@@ -312,7 +312,7 @@ void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister(void)
     return;
 }
 
-// @f4 0x141481630
+// @f4 0x141481630  sdk/steamworks/public/steam/steam_api.h:311
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void* callback); // src: steam_api import
 
 // Reasoned: the Steam callback's unregister call.

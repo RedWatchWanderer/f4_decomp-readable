@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/HUDFlashObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140b349b0
+// @f4 0x140b349b0  game/interface/menus/HUDFlashObjects.cpp:99
 typedef uint64_t (*Callback0R)(void);
 extern uint8_t str_empty_11[];
 extern float appTimer_fRealTimeDelta;

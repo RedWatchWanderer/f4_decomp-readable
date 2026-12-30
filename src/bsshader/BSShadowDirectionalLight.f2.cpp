@@ -3,7 +3,7 @@
 #include <immintrin.h>
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
-// @f4 0x1428ccda0
+// @f4 0x1428ccda0  bsshader/BSShadowDirectionalLight.cpp:892
 struct __declspec(align(16)) ClipVector {
   float x, y, z, w;
   ClipVector(__m128 value) { _mm_store_ps(&x, value); }

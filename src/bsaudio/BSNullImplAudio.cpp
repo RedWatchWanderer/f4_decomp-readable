@@ -12,7 +12,7 @@
 #include "shared/BSAudio.h"
 #include "types/BSGameSound.h"
 
-// @f4 0x141af0f20
+// @f4 0x141af0f20  bsaudio/BSNullImplAudio.cpp:44
 namespace ns_BSNullImplAudio_Init {
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
@@ -66,7 +66,7 @@ bool BSNullImplAudio::Init()
 }
 }   // namespace ns_BSNullImplAudio_Init
 
-// @f4 0x141af0fc0
+// @f4 0x141af0fc0  bsaudio/BSNullImplAudio.cpp:54
 namespace ns_BSNullImplAudio_Shutdown {
 typedef uint64_t vfunc_t(...);
 
@@ -101,7 +101,7 @@ void BSNullImplAudio::Shutdown()
 }
 }   // namespace ns_BSNullImplAudio_Shutdown
 
-// @f4 0x141af1030
+// @f4 0x141af1030  bsaudio/BSNullImplAudio.cpp:64
 namespace ns_BSNullImplAudio_GetGameSound {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -167,7 +167,7 @@ BSGameSound* BSNullImplAudio::GetGameSound(const BSResource::ID& arFile)
 }
 }   // namespace ns_BSNullImplAudio_GetGameSound
 
-// @f4 0x141af10e0
+// @f4 0x141af10e0  bsaudio/BSNullImplAudio.cpp:73
 namespace ns_BSNullImplAudio_ReleaseGameSound {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;

@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
-// @f4 0x1416adec0
+// @f4 0x1416adec0  bsanimation/AnimationStanceData.cpp:41
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AnimationStanceData

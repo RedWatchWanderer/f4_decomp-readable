@@ -10,7 +10,7 @@
 #include "shared/BSStorage.h"
 #include "BSTSingletonSDM.h"
 
-// @f4 0x141356070
+// @f4 0x141356070  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:184
 namespace ns_GameScript_SoundCallbackMgr_LoadGame {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -214,7 +214,7 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
 }
 }   // namespace ns_GameScript_SoundCallbackMgr_LoadGame
 
-// @f4 0x141356380
+// @f4 0x141356380  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:137
 namespace ns_GameScript_SoundCallbackMgr_HandleSoundCompletion {
 class MemoryManager {
 public:

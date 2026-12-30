@@ -10,7 +10,7 @@
 #include "types/MovementAvoidancePriority.h"
 #include "types/AvoidActorInfo.h"
 
-// @f4 0x1425451f0
+// @f4 0x1425451f0  bspathfinding/MovementAgentActorAvoider.cpp:751
 extern NiPoint3 NiPoint3_ZERO;
 
 struct __declspec(align(16)) NiPoint3A {

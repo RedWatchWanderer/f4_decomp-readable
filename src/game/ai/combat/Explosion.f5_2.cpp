@@ -1,7 +1,7 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142ab4da0
+// @f4 0x142ab4da0  game/ai/combat/Explosion.cpp:132
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -20,7 +20,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fDebrisDecalTimer);
 }
 
-// @f4 0x142ab4e50
+// @f4 0x142ab4e50  game/ai/combat/Explosion.cpp:1699
 namespace ns_init_fMaxLinearSpeedAfterExplosion {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

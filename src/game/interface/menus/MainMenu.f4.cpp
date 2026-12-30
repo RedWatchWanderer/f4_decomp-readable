@@ -22,7 +22,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x1412a07e0
+// @f4 0x1412a07e0  game/interface/menus/MainMenu.cpp:1506
 namespace ns_MainMenu_ProcessMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -481,7 +481,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_MainMenu_ProcessMessage
 
-// @f4 0x1412a1020
+// @f4 0x1412a1020  game/interface/menus/MainMenu.cpp:1863
 namespace ns_MainMenu_Call {
 struct ObjectInterface { void* methods; void* movie; };
 struct Value;
@@ -823,7 +823,7 @@ void MainMenu_Call(MainMenu* menu, Params* params) {
 }
 }   // namespace ns_MainMenu_Call
 
-// @f4 0x1412a1f20
+// @f4 0x1412a1f20  game/interface/menus/MainMenu.cpp:2495
 namespace ns_MainMenu_ShowLoading {
 namespace Scaleform {
 namespace GFx {
@@ -992,7 +992,7 @@ void MainMenu::ShowLoading(bool aShowBlack)
 }
 }   // namespace ns_MainMenu_ShowLoading
 
-// @f4 0x1412a1fe0
+// @f4 0x1412a1fe0  game/interface/menus/MainMenu.cpp:2244
 namespace ns_MainMenu_NotifyMenuOfNewGame {
 namespace Scaleform {
     namespace GFx {
@@ -1115,7 +1115,7 @@ void MainMenu::NotifyMenuOfNewGame()
 }
 }   // namespace ns_MainMenu_NotifyMenuOfNewGame
 
-// @f4 0x1412a2150
+// @f4 0x1412a2150  game/interface/menus/MainMenu.cpp:1365
 namespace ns_MainMenu_InitMainList {
 namespace Scaleform {
 namespace GFx {
@@ -1223,7 +1223,7 @@ void MainMenu::InitMainList()
 }
 }   // namespace ns_MainMenu_InitMainList
 
-// @f4 0x1412a2b20
+// @f4 0x1412a2b20  game/interface/menus/MainMenu.cpp:2503
 namespace ns_MainMenu_ShowMenu {
 namespace BSPlatform
 {
@@ -1270,7 +1270,7 @@ void MainMenu::MainMenu_ShowMenu()
 }
 }   // namespace ns_MainMenu_ShowMenu
 
-// @f4 0x1412a2c10
+// @f4 0x1412a2c10  game/interface/menus/MainMenu.cpp:2516
 namespace ns_MainMenu_InvokeSetAllowSkip {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -1404,7 +1404,7 @@ void MainMenu::InvokeSetAllowSkip(bool aSkip, bool aSplash)
 }
 }   // namespace ns_MainMenu_InvokeSetAllowSkip
 
-// @f4 0x1412a3140
+// @f4 0x1412a3140  game/interface/menus/MainMenu.cpp:561
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_SteamAuthLoginCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1609,7 +1609,7 @@ void LoginFunctions::SteamAuthLoginCallback(int result)
 }   // namespace ns_LoginFunctions_SteamAuthLoginCallback
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1412a3700
+// @f4 0x1412a3700  game/interface/menus/MainMenu.cpp:828
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_PopulateEULA {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1886,7 +1886,7 @@ void LoginFunctions::PopulateEULA()
 }   // namespace ns_LoginFunctions_PopulateEULA
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1412a4190
+// @f4 0x1412a4190  game/interface/menus/MainMenu.cpp:1122
 #pragma push_macro("SF_INLINE")
 namespace ns_LoginFunctions_InitLoginObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -2039,7 +2039,7 @@ void LoginFunctions::InitLoginObject(Scaleform::GFx::Value& armanagerObj, Scalef
 }   // namespace ns_LoginFunctions_InitLoginObject
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1412a4290
+// @f4 0x1412a4290  game/interface/menus/MainMenu.cpp:1130
 namespace ns_LoginFunctions_ShowSpinnerText {
 // LoginFunctions_ShowSpinnerText: calls ShowSpinner on the interface object held in LoginFunctions_LoginObj with the given text, when that value
 // is neither undefined nor null. Scaleform::GFx::Value after CommonLibF4 (GFx_Player.h: layout, types, the inline
@@ -2127,7 +2127,7 @@ void LoginFunctions_ShowSpinnerText(const char* astrText)
 }
 }   // namespace ns_LoginFunctions_ShowSpinnerText
 
-// @f4 0x1412a45e0
+// @f4 0x1412a45e0  game/interface/menus/MainMenu.cpp:724
 namespace ns_LoginFunctions_BnetServerStatusCallback {
 // src: PC_PDB_2019 0x1412a45e0
 
@@ -2255,7 +2255,7 @@ void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 
 }  // namespace LoginFunctions
 }   // namespace ns_LoginFunctions_BnetServerStatusCallback
 
-// @f4 0x1412a47a0
+// @f4 0x1412a47a0  game/interface/menus/MainMenu.cpp:872
 namespace ns_MainMenu_lambda_a83b60c3_operator_call {
 namespace BSPlatform {
     enum BNetResult {
@@ -2427,7 +2427,7 @@ void LoginCallbackLambda::operator()(BSPlatform::BNetResult aeResult, void* apFo
 }
 }   // namespace ns_MainMenu_lambda_a83b60c3_operator_call
 
-// @f4 0x1412a4a10
+// @f4 0x1412a4a10  game/interface/menus/MainMenu.cpp:977
 // src: PDB 1.10.155 0x1412a4a10 (function name, parameters and locals; class, struct, enumeration, enumerator, member,
 // method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -2610,7 +2610,7 @@ void lambda_6d4359260f667c5c02878b9918893e31::operator()(BSPlatform::BNetResult 
     }
 }
 
-// @f4 0x1412a5600
+// @f4 0x1412a5600  bscore/BSStringUtilities.h:33
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSStringUtilities_Split_MainMenu {
@@ -2787,7 +2787,7 @@ void Split<BSString, BSTArrayHeapAllocator>(const char* apString, const char* ap
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412a6680
+// @f4 0x1412a6680  VC/functional:239
 namespace ns_std_Func_impl_dtor_lambda_6d435926 {
 extern uint8_t std_Func_impl_vftable_lambda_6d435926[];
 extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_3[];
@@ -2861,7 +2861,7 @@ MainMenuBNetCallbackFuncImpl::~MainMenuBNetCallbackFuncImpl()
 }
 }   // namespace ns_std_Func_impl_dtor_lambda_6d435926
 
-// @f4 0x1412a6bc0
+// @f4 0x1412a6bc0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -2936,92 +2936,92 @@ IMenu* TMenuFactory<MainMenu, &g_pMainMenuName>::CreateMenu(UIMessage& arMessage
 }
 }   // namespace ns_TMenuFactory_MainMenu_g_pMainMenuNameA_CreateMenu
 
-// @f4 0x142acdd60
+// @f4 0x142acdd60  game/interface/menus/MainMenu.cpp:116
 namespace ns_init_bAutoSkipMainMenuLogin {
 // src: PC_PDB_2019 0x142acdd60: bAutoSkipMainMenuLogin. One definition, two functions: its dynamic initializer 0x142acdd60 and its atexit
 // destructor 0x142bf4a10.
 SettingT<INISettingCollection> bAutoSkipMainMenuLogin("bAutoSkipMainMenuLogin:Bethesda.net", true);
 }   // namespace ns_init_bAutoSkipMainMenuLogin
 
-// @f4 0x142acddc0
+// @f4 0x142acddc0  game/interface/menus/MainMenu.cpp:104
 namespace ns_init_bPlayMainMenuMusic {
 // src: PC_PDB_2019 0x142acddc0: bPlayMainMenuMusic. One definition, two functions: its dynamic initializer 0x142acddc0 and its atexit
 // destructor 0x142bf4a50.
 SettingT<INISettingCollection> bPlayMainMenuMusic("bPlayMainMenuMusic:General", true);
 }   // namespace ns_init_bPlayMainMenuMusic
 
-// @f4 0x142acde20
+// @f4 0x142acde20  game/interface/menus/MainMenu.cpp:111
 namespace ns_init_bShowCrewOnMainMenu {
 // src: PC_PDB_2019 0x142acde20: bShowCrewOnMainMenu. One definition, two functions: its dynamic initializer 0x142acde20 and its atexit
 // destructor 0x142bf4a90.
 SettingT<INISettingCollection> bShowCrewOnMainMenu("bShowCrewOnMainMenu", true);
 }   // namespace ns_init_bShowCrewOnMainMenu
 
-// @f4 0x142acde80
+// @f4 0x142acde80  game/interface/menus/MainMenu.cpp:110
 // src: PC_PDB_2019 0x142acde80: bTEMPEnableMainMenuBink. One definition, two functions: its dynamic initializer 0x142acde80 and its atexit
 // destructor 0x142bf4ad0.
 SettingT<INISettingCollection> bTEMPEnableMainMenuBink("bEnableMainMenuBink:General", true);
 
-// @f4 0x142acdfa0
+// @f4 0x142acdfa0  game/interface/menus/MainMenu.cpp:115
 namespace ns_init_sBNetDeveloperEmail {
 // src: PC_PDB_2019 0x142acdfa0: sBNetDeveloperEmail. One definition, two functions: its dynamic initializer 0x142acdfa0 and its atexit
 // destructor 0x142bf4b10.
 SettingT<INISettingCollection> sBNetDeveloperEmail("sDeveloperEmail:Bethesda.net", "");
 }   // namespace ns_init_sBNetDeveloperEmail
 
-// @f4 0x142ace000
+// @f4 0x142ace000  game/interface/menus/MainMenu.cpp:103
 namespace ns_init_sCharGenQuest_G {
 // src: PC_PDB_2019 0x142ace000: sCharGenQuest_G. One definition, two functions: its dynamic initializer 0x142ace000 and its atexit
 // destructor 0x142bf4b50.
 SettingT<INISettingCollection> sCharGenQuest_G("sCharGenQuest:General", "0001ED86");
 }   // namespace ns_init_sCharGenQuest_G
 
-// @f4 0x142ace060
+// @f4 0x142ace060  game/interface/menus/MainMenu.cpp:112
 namespace ns_init_sGamerIconTextureName {
 // src: PC_PDB_2019 0x142ace060: sGamerIconTextureName. One definition, two functions: its dynamic initializer 0x142ace060 and its atexit
 // destructor 0x142bf4b90.
 SettingT<INISettingCollection> sGamerIconTextureName("sGamerIconTextureName:General", "BGSUserIcon");
 }   // namespace ns_init_sGamerIconTextureName
 
-// @f4 0x142ace0c0
+// @f4 0x142ace0c0  game/interface/menus/MainMenu.cpp:105
 // src: PC_PDB_2019 0x142ace0c0: sMainMenuMusic. One definition, two functions: its dynamic initializer 0x142ace0c0 and its atexit
 // destructor 0x142bf4bd0.
 SettingT<INISettingCollection> sMainMenuMusic("sMainMenuMusic:General", "\\Data\\Music\\Special\\MUS_MainTheme.xwm");
 
-// @f4 0x142ace120
+// @f4 0x142ace120  game/interface/menus/MainMenu.cpp:114
 namespace ns_init_sMenuNewGameSoundFile {
 // src: PC_PDB_2019 0x142ace120: sMenuNewGameSoundFile. One definition, two functions: its dynamic initializer 0x142ace120 and its atexit
 // destructor 0x142bf4c10.
 SettingT<INISettingCollection> sMenuNewGameSoundFile("sMenuNewGameSoundFile:General", "Sound\\FX\\UI\\UI_Start_NewGame_01.wav");
 }   // namespace ns_init_sMenuNewGameSoundFile
 
-// @f4 0x142ace180
+// @f4 0x142ace180  game/interface/menus/MainMenu.cpp:113
 namespace ns_init_sMenuStartSoundFile {
 // src: PC_PDB_2019 0x142ace180: sMenuStartSoundFile. One definition, two functions: its dynamic initializer 0x142ace180 and its atexit
 // destructor 0x142bf4c50.
 SettingT<INISettingCollection> sMenuStartSoundFile("sMenuNewGameSoundFile:General", "Sound\\FX\\UI\\UI_Start_01.wav");
 }   // namespace ns_init_sMenuStartSoundFile
 
-// @f4 0x142ace230
+// @f4 0x142ace230  game/interface/menus/MainMenu.cpp:109
 namespace ns_init_uMainMenuDelayBeforeAllowSkip {
 // src: PC_PDB_2019 0x142ace230: uMainMenuDelayBeforeAllowSkip. One definition, two functions: its dynamic initializer 0x142ace230 and its atexit
 // destructor 0x142bf4e20.
 SettingT<INISettingCollection> uMainMenuDelayBeforeAllowSkip("uMainMenuDelayBeforeAllowSkip:General", 5000u);
 }   // namespace ns_init_uMainMenuDelayBeforeAllowSkip
 
-// @f4 0x142ace290
+// @f4 0x142ace290  game/interface/menus/MainMenu.cpp:107
 // src: PC_PDB_2019 0x142ace290: uMainMenuMusicAttnmB. One definition, two functions: its dynamic initializer 0x142ace290 and its atexit
 // destructor 0x142bf4e60.
 SettingT<INISettingCollection> uMainMenuMusicAttnmB("uMainMenuMusicAttnmB:General", 300u);
 
-// @f4 0x142ace2f0
+// @f4 0x142ace2f0  game/interface/menus/MainMenu.cpp:106
 namespace ns_init_uMainMenuMusicFadeTimeMS {
 // src: PC_PDB_2019 0x142ace2f0: uMainMenuMusicFadeTimeMS. One definition, two functions: its dynamic initializer 0x142ace2f0 and its atexit
 // destructor 0x142bf4ea0.
 SettingT<INISettingCollection> uMainMenuMusicFadeTimeMS("uMainMenuMusicFadeTimeMS:General", 1500u);
 }   // namespace ns_init_uMainMenuMusicFadeTimeMS
 
-// @f4 0x142ace350
+// @f4 0x142ace350  game/interface/menus/MainMenu.cpp:108
 namespace ns_init_uModMenuMusicAttnmB {
 // src: PC_PDB_2019 0x142ace350: uModMenuMusicAttnmB. One definition, two functions: its dynamic initializer 0x142ace350 and its atexit
 // destructor 0x142bf4ee0.

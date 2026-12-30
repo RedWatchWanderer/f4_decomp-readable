@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x14249c580
+// @f4 0x14249c580  bspathfinding/BSPathingSolution.cpp:1225
 namespace ns_BSPathingSolution_Read {
 // The current allocation context of this thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -161,7 +161,7 @@ void BSPathingSolution::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_BSPathingSolution_Read
 
-// @f4 0x14249c8e0
+// @f4 0x14249c8e0  bspathfinding/BSPathingSolution.cpp:85
 namespace ns_BSPathingSolution_Clear {
 struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
@@ -258,7 +258,7 @@ void BSPathingSolution::Clear()
 }
 }   // namespace ns_BSPathingSolution_Clear
 
-// @f4 0x1424a3370
+// @f4 0x1424a3370  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Add {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -322,7 +322,7 @@ uint32_t BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112 >>::Add(c
 }
 }   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Add
 
-// @f4 0x142b38ce0
+// @f4 0x142b38ce0  bspathfinding/BSPathingSolution.cpp:39
 namespace ns_init_iFindMaxSpeedMinIterationCountSC {
 // src: PC_PDB_2019 0x142b38ce0: iFindMaxSpeedMinIterationCountSC. One definition, two functions: its dynamic initializer 0x142b38ce0 and its atexit
 // destructor 0x142c02060.

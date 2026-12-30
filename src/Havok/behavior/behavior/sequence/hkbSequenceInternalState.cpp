@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141a7a3c0
+// @f4 0x141a7a3c0  Havok/behavior/behavior/sequence/hkbSequenceInternalState.cpp:16
 namespace ns_hkbSequence_createInternalState {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -49,7 +49,7 @@ hkReferencedObject* hkbSequence::createInternalState()
 }
 }   // namespace ns_hkbSequence_createInternalState
 
-// @f4 0x141a7a450
+// @f4 0x141a7a450  Havok/behavior/behavior/sequence/hkbSequenceInternalState.cpp:21
 class hkbSequenceInternalState : public hkReferencedObject
 {
 public:
@@ -87,7 +87,7 @@ void hkbSequence::getInternalState(hkReferencedObject& internalStateOut) const
     internalState.m_isEnabled = m_isEnabled;
 }
 
-// @f4 0x141a7a710
+// @f4 0x141a7a710  Havok/behavior/behavior/sequence/hkbSequenceInternalState.cpp:33
 namespace ns_hkbSequence_setInternalState {
 // The container allocator is reached through its placeholder address; its vtable slots hold bufAlloc and bufFree.
 extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
@@ -223,7 +223,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
 }
 }   // namespace ns_hkbSequence_setInternalState
 
-// @f4 0x141a7ab50
+// @f4 0x141a7ab50  Havok/behavior/behavior/sequence/hkbSequenceInternalState.h:24
 namespace ns_hkbSequenceInternalState_operator_new {
 // src: PC_PDB_2019 0x141a7ab50
 
@@ -248,7 +248,7 @@ void* hkbSequenceInternalState::operator new(unsigned __int64 nbytes) {
 }
 }   // namespace ns_hkbSequenceInternalState_operator_new
 
-// @f4 0x141a7ab80
+// @f4 0x141a7ab80  Havok/behavior/behavior/sequence/hkbSequenceInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

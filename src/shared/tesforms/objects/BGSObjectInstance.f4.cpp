@@ -8,7 +8,7 @@
 #include "shared/HandleManager.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1402f7c70
+// @f4 0x1402f7c70  shared/tesforms/objects/BGSObjectInstance.cpp:55
 namespace ns_BGSObjectInstance_SaveGame_BSPointerHandle {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

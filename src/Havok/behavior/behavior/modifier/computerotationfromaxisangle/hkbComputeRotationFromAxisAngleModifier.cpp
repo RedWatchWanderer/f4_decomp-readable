@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ece440
+// @f4 0x141ece440  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:15
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor {
 struct hkbComputeRotationFromAxisAngleModifier;
 
@@ -44,7 +44,7 @@ void* hkbComputeRotationFromAxisAngleModifier_ctor(hkbComputeRotationFromAxisAng
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor
 
-// @f4 0x141ece490
+// @f4 0x141ece490  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:25
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2 {
 struct hkbComputeRotationFromAxisAngleModifier;
 
@@ -77,7 +77,7 @@ hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2
 
-// @f4 0x141ece4f0
+// @f4 0x141ece4f0  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:37
 namespace ns_hkbComputeRotationFromAxisAngleModifier_activate {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
@@ -93,7 +93,7 @@ void hkbComputeRotationFromAxisAngleModifier_activate(hkbComputeRotationFromAxis
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_activate
 
-// @f4 0x141ece510
+// @f4 0x141ece510  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:43
 namespace ns_hkbComputeRotationFromAxisAngleModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -114,7 +114,7 @@ void hkbComputeRotationFromAxisAngleModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_cloneNode
 
-// @f4 0x141ece560
+// @f4 0x141ece560  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:48
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -141,7 +141,7 @@ void AxisAngleModifier::modify_impl()
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ece5e0
+// @f4 0x141ece5e0  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.cpp:29
 
 struct hkbNode {
   void* __ptr64 __pvtbl;
@@ -173,7 +173,7 @@ __fastcall hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAn
   }
 }
 
-// @f4 0x141ece620
+// @f4 0x141ece620  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.h:23
 namespace ns_hkbComputeRotationFromAxisAngleModifier_operator_new {
 // src: PC_PDB_2019 0x141ece620
 // Havok's memory router keeps its heap allocator in a thread-local router; allocating an
@@ -206,7 +206,7 @@ void* hkbComputeRotationFromAxisAngleModifier::operator new(unsigned __int64 nby
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_operator_new
 
-// @f4 0x141ece650
+// @f4 0x141ece650  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifier.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

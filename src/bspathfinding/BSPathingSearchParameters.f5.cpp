@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b40410
+// @f4 0x142b40410  bspathfinding/BSPathingSearchParameters.cpp:24
 namespace ns_init_fDefaultPreferredFactorC {
 // InitINISetting_fDefaultPreferredFactor_Pathfinding: start-up: registers the INI setting fDefaultPreferredFactor_Pathfinding with its collection and queues its exit handler.
 // src: reasoned (its exit handler is the registry's DestroyINISetting_fDefaultPreferredFactor_Pathfinding; the registry names its siblings InitINISetting_*)
@@ -34,7 +34,7 @@ void InitINISetting_fDefaultPreferredFactor_Pathfinding()
 }
 }   // namespace ns_init_fDefaultPreferredFactorC
 
-// @f4 0x142b40480
+// @f4 0x142b40480  bspathfinding/BSPathingSearchParameters.cpp:28
 // src: PC_PDB_2019 0x142b40480: fDefaultTangentSmoothingFactorC. One definition, two functions: its dynamic initializer 0x142b40480 and its atexit
 // destructor 0x142c04040.
 SettingT<INISettingCollection> fDefaultTangentSmoothingFactorC("fDefaultTangentSmoothingFactor:Pathfinding", 1.0f);

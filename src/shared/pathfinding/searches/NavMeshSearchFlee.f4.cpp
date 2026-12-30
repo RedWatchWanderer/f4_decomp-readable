@@ -6,7 +6,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/AStarSearchBase.h"
 
-// @f4 0x140789ce0
+// @f4 0x140789ce0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:276
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_NavMeshSearchFlee_IsGoalNode {
 // src: PC_PDB_2019 0x140789ce0 (the function name and its locals)

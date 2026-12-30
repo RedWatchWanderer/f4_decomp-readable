@@ -9,7 +9,7 @@
 #include "types/BGSListForm.h"
 #include "Actor.h"
 
-// @f4 0x140b969b0
+// @f4 0x140b969b0  game/interface/menus/PipboyMenu.cpp:208
 namespace ns_nsPipboyMenu_CheckHardcoreFastTravel {
 
 class TESGlobal : public TESForm {

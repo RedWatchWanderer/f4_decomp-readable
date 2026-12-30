@@ -6,7 +6,7 @@
 #include "shared/MemberValue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b9dbc0
+// @f4 0x140b9dbc0  game/interface/menus/PipboySpecialMenu.cpp:35
 namespace ns_PipboySpecialMenu_UpdateData {
 namespace Scaleform {
 namespace GFx {
@@ -132,7 +132,7 @@ void PipboySpecialMenu::UpdateData()
 }
 }   // namespace ns_PipboySpecialMenu_UpdateData
 
-// @f4 0x140b9dd50
+// @f4 0x140b9dd50  game/interface/menus/PipboySpecialMenu.cpp:49
 namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call {
 // Fills the next element of a Scaleform array from one Pipboy entry
 // (text, value, modifier, description) and advances the element index.

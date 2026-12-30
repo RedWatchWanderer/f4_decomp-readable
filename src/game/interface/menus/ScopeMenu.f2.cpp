@@ -22,7 +22,7 @@
 #include "enums/HUDColorTypes.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 
-// @f4 0x140bb6df0
+// @f4 0x140bb6df0  game/interface/menus/ScopeMenu.cpp:202
 namespace ns_ScopeMenu_ctor {
 class UIMessage;
 namespace ScopeMenuUtil {
@@ -247,7 +247,7 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
 }
 }   // namespace ns_ScopeMenu_ctor
 
-// @f4 0x140bb76f0
+// @f4 0x140bb76f0  game/interface/menus/ScopeMenu.cpp:395
 namespace ns_ScopeMenu_AdvanceMovie {
 // src: PC_PDB_2019 0x140bb76f0 (function name, parameters and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the

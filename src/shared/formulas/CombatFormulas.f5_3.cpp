@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x140660e70
+// @f4 0x140660e70  shared/formulas/CombatFormulas.cpp:2183
 extern SettingT<GameSettingCollection> fVATSChanceArmConditionBase;
 extern SettingT<GameSettingCollection> fVATSChanceArmConditionMult;
 extern SettingT<GameSettingCollection> fVATSChanceBodyPartMultiplier;

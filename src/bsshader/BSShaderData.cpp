@@ -37,7 +37,7 @@
 #include "enums/Json.h"
 #include "types/BSShaderManager.h"
 
-// @f4 0x1427bd630
+// @f4 0x1427bd630  bsshader/BSShaderData.cpp:265
 namespace ns_BSShaderData_ctor {
 extern "C" void BSTArrayBase_ctor(void* self) throw();
 extern "C" void BSTArrayHeapAllocator_ctor(void* self) throw();
@@ -339,7 +339,7 @@ BSShaderData::BSShaderData()
 }
 }   // namespace ns_BSShaderData_ctor
 
-// @f4 0x1427be080
+// @f4 0x1427be080  bsshader/BSShaderData.cpp:399
 namespace ns_BSShaderData_SetupShaderFlags {
 struct NiTriShape;
 struct BSTriShape;
@@ -435,7 +435,7 @@ void BSShaderData_SetupShaderFlags(BSShaderData &options, BSShaderProperty *apSh
 }
 }   // namespace ns_BSShaderData_SetupShaderFlags
 
-// @f4 0x1427be450
+// @f4 0x1427be450  bsshader/BSShaderData.cpp:526
 
 
 void BSShaderData::SetupWaterShaderFlags(BSWaterShaderProperty* target)
@@ -467,7 +467,7 @@ void BSShaderData::SetupWaterShaderFlags(BSWaterShaderProperty* target)
 }
 
 
-// @f4 0x1427be690
+// @f4 0x1427be690  bsshader/BSShaderData.cpp:478
 // src: PC_PDB_2019 BSShaderData::SetupTexturesLightingShader (bsshaderdata.cpp:478)
 namespace ns_BSShaderData_SetupTexturesLightingShader {
 // src: BSShaderData::ApplyMaterialData calls this method by name in ns_BSShaderData_ApplyMaterialData.
@@ -506,7 +506,7 @@ uint32_t SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 }
 }   // namespace ns_BSShaderData_SetupTexturesLightingShader
 
-// @f4 0x1427bef50
+// @f4 0x1427bef50  bsshader/BSShaderData.cpp:543
 namespace ns_BSShaderData_SetupTexturesTallGrassShader {
 struct BSShaderTextureSet {
     virtual void Unknown00();
@@ -583,7 +583,7 @@ void BSShaderData_SetupTexturesTallGrassShader(BSShaderData* owner, BSGrassShade
 }
 }   // namespace ns_BSShaderData_SetupTexturesTallGrassShader
 
-// @f4 0x1427befb0
+// @f4 0x1427befb0  bsshader/BSShaderData.cpp:556
 namespace ns_BSShaderData_SetupTexturesSkyShader {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
@@ -605,7 +605,7 @@ extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t*
 }
 }   // namespace ns_BSShaderData_SetupTexturesSkyShader
 
-// @f4 0x1427bf030
+// @f4 0x1427bf030  bsshader/BSShaderData.cpp:2194
 namespace ns_BSShaderData_LoadBinary {
 
 
@@ -1144,7 +1144,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
 }
 }   // namespace ns_BSShaderData_LoadBinary
 
-// @f4 0x1427c0720
+// @f4 0x1427c0720  bsshader/BSShaderData.cpp:2309
 namespace ns_BSShaderData_SaveBinary {
 
 
@@ -1500,7 +1500,7 @@ void BSShaderData_SaveBinary(const BSShaderData* material, ScrapStreamer* arStre
 }
 }   // namespace ns_BSShaderData_SaveBinary
 
-// @f4 0x1427c1fc0
+// @f4 0x1427c1fc0  bsshader/BSShaderData.cpp:2416
 namespace ns_BSShaderData_LoadFromJSONStream {
 class BSShaderData;
 struct TempA
@@ -1541,7 +1541,7 @@ bool BSShaderData_LoadFromJSONStream(BSShaderData* self, const char* apJSONStrea
 }
 }   // namespace ns_BSShaderData_LoadFromJSONStream
 
-// @f4 0x1427c2080
+// @f4 0x1427c2080  bsshader/BSShaderData.cpp:1792
 namespace ns_BSShaderData_LoadFromJSON {
 struct Value {
     Value() {}
@@ -2079,7 +2079,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
 }
 }   // namespace ns_BSShaderData_LoadFromJSON
 
-// @f4 0x1427c43c0
+// @f4 0x1427c43c0  bsshader/BSShaderData.cpp:2439
 namespace ns_BSShaderData_SetupAlphaProperty {
 struct BSShaderData
 {
@@ -2125,7 +2125,7 @@ void BSShaderData_SetupAlphaProperty(const BSShaderData* pSource, NiAlphaPropert
 }
 }   // namespace ns_BSShaderData_SetupAlphaProperty
 
-// @f4 0x1427c4470
+// @f4 0x1427c4470  bsshader/BSShaderData.cpp:2609
 // src: PC_PDB_2019 BSShaderData::ApplyMaterials (bsshaderdata.cpp:2609)
 namespace ns_BSShaderData_ApplyMaterials {
 class NiAVObject;
@@ -2144,7 +2144,7 @@ int BSShaderData_ApplyMaterials(NiAVObject* apRoot)
 }
 }   // namespace ns_BSShaderData_ApplyMaterials
 
-// @f4 0x1427c4490
+// @f4 0x1427c4490  bsshader/BSShaderData.cpp:2454
 // src: PC_PDB_2019 BSShaderData::LoadAndApplyMaterialData (bsshaderdata.cpp:2454)
 namespace ns_BSShaderData_LoadAndApplyMaterialData {
 // src: Looks up the shader property name and applies the resulting BSShaderData to the geometry.
@@ -2195,7 +2195,7 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
 }
 }   // namespace ns_BSShaderData_LoadAndApplyMaterialData
 
-// @f4 0x1427c4550
+// @f4 0x1427c4550  bsshader/BSShaderData.cpp:2480
 void * AllocateDefaultAlignedBytes(unsigned __int64);
 
 uint64_t NiAlphaProperty_ctor(uint8_t *);
@@ -2277,7 +2277,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     return;
 }
 
-// @f4 0x1427c4800
+// @f4 0x1427c4800  bsshader/BSShaderData.cpp:57
 namespace ns_BSShaderData_CopyTemplateData {
 // src: PC_PDB_2019 0x1427c4800
 
@@ -2554,7 +2554,7 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 }
 }   // namespace ns_BSShaderData_CopyTemplateData
 
-// @f4 0x1427c4da0
+// @f4 0x1427c4da0  bsshader/BSShaderData.cpp:777
 namespace ns_ParseColorHelper {
 extern float real_3b808081;
 
@@ -2581,7 +2581,7 @@ float ParseColorHelper(const uint8_t* apColorDef)
 }
 }   // namespace ns_ParseColorHelper
 
-// @f4 0x1427c4e00
+// @f4 0x1427c4e00  bsshader/BSShaderData.cpp:788
 namespace ns_ParseColor {
 extern NiColor NiColor_WHITE; // white
 extern NiColor NiColor_BLACK; // black
@@ -2612,7 +2612,7 @@ void ParseColor(const char* apColorDef, NiColor* arColor)
 }
 }   // namespace ns_ParseColor
 
-// @f4 0x1427c4fc0
+// @f4 0x1427c4fc0  bsshader/BSShaderData.cpp:1017
 namespace ns_BSShader_Util_BSShader_MetaData {
 struct Value {
     uint64_t value_;
@@ -2787,7 +2787,7 @@ void BSShader_Util_BSShader_MetaData(Value* arRoot)
 }
 }   // namespace ns_BSShader_Util_BSShader_MetaData
 
-// @f4 0x1427c5990
+// @f4 0x1427c5990  bsshader/BSShaderData.cpp:1104
 namespace ns_BSShader_Util_BSEffectShader_MetaData {
 struct Value {
     uint64_t value_;
@@ -2939,7 +2939,7 @@ void BSShader_Util_BSEffectShader_MetaData(Value* arRoot)
 }
 }   // namespace ns_BSShader_Util_BSEffectShader_MetaData
 
-// @f4 0x1427c62b0
+// @f4 0x1427c62b0  bsshader/BSShaderData.cpp:1209
 namespace ns_BSShader_Util_BSLightingShader_MetaData {
 struct Value {
     uint64_t payload;
@@ -3415,7 +3415,7 @@ void BSShader_Util_BSLightingShader_MetaData(Value* arRoot)
 }
 }   // namespace ns_BSShader_Util_BSLightingShader_MetaData
 
-// @f4 0x1427c7da0
+// @f4 0x1427c7da0  bsshader/BSShaderData.cpp:1469
 namespace ns_BSShader_Util_SetJSONTextureName {
 struct StringToken {
     StringToken* InitFromString(const char* str);
@@ -3492,7 +3492,7 @@ void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* ap
 }
 }   // namespace ns_BSShader_Util_SetJSONTextureName
 
-// @f4 0x1427c7e70
+// @f4 0x1427c7e70  bsshader/BSShaderData.cpp:1492
 namespace ns_BSShader_Util_BSShader_CollectValues {
 struct Value {
     uint64_t value_;
@@ -3631,7 +3631,7 @@ void BSShader_Util_BSShader_CollectValues(Value* arRoot, const BSShaderData& arD
 }
 }   // namespace ns_BSShader_Util_BSShader_CollectValues
 
-// @f4 0x1427c8390
+// @f4 0x1427c8390  bsshader/BSShaderData.cpp:1560
 namespace ns_BSShader_Util_BSEffectShader_CollectValues {
 extern float RAD_TO_DEG_BSShaderData;
 
@@ -3765,7 +3765,7 @@ void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderDat
 }
 }   // namespace ns_BSShader_Util_BSEffectShader_CollectValues
 
-// @f4 0x1427c88e0
+// @f4 0x1427c88e0  bsshader/BSShaderData.cpp:1598
 namespace ns_BSShader_Util_BSLightingShader_CollectValues {
 struct Value
 {
@@ -4035,7 +4035,7 @@ void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderD
 }
 }   // namespace ns_BSShader_Util_BSLightingShader_CollectValues
 
-// @f4 0x1427c9620
+// @f4 0x1427c9620  bsshader/BSShaderData.cpp:1726
 namespace ns_LoadJSONTexture {
 namespace Json {
 class Value {
@@ -4133,7 +4133,7 @@ void LoadJSONTexture(
 }
 }   // namespace ns_LoadJSONTexture
 
-// @f4 0x1427c9700
+// @f4 0x1427c9700  bsshader/BSShaderData.cpp:2327
 namespace ns_BSShaderData_lambda_5c5aac7f_operator_call {
 // Heap string: text pointer and lengths.
 struct PathString
@@ -4167,7 +4167,7 @@ PathString PathUtility::BSShaderData_lambda_5c5aac7f_operator_call(const PathStr
 }
 }   // namespace ns_BSShaderData_lambda_5c5aac7f_operator_call
 
-// @f4 0x1427c9780
+// @f4 0x1427c9780  bsshader/BSShaderData.cpp:2338
 namespace ns_BSShaderData_lambda_5c5aac7f_helper_func_cdecl {
 void BSShaderData_lambda_5c5aac7f_operator_call(int, void*, void*);
 
@@ -4178,7 +4178,7 @@ void* BSShaderData_lambda_5c5aac7f_helper_func_cdecl(void* apArg1, void* arTexNa
 }
 }   // namespace ns_BSShaderData_lambda_5c5aac7f_helper_func_cdecl
 
-// @f4 0x1427c97c0
+// @f4 0x1427c97c0  bsshader/BSShaderData.cpp:2610
 // src: PC_PDB_2019 <lambda_7c49c534e887e60561c30b4c17d33e30>::operator() (bsshaderdata.cpp:2610)
 namespace ns_BSShaderData_lambda_7c49c534_operator_call {
 void BSShaderData_LoadAndApplyMaterialData(void*, void*);
@@ -4190,7 +4190,7 @@ int BSShaderData_lambda_7c49c534_operator_call(void* apArg1, void* apGeom)
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_operator_call
 
-// @f4 0x1427c97e0
+// @f4 0x1427c97e0  bsshader/BSShaderData.cpp:2613
 // src: PC_PDB_2019 <lambda_7c49c534e887e60561c30b4c17d33e30>::<helper_func_cdecl> (bsshaderdata.cpp:2610)
 namespace ns_BSShaderData_lambda_7c49c534_helper_func_cdecl {
 void BSShaderData_LoadAndApplyMaterialData();
@@ -4202,7 +4202,7 @@ int BSShaderData_lambda_7c49c534_helper_func_cdecl()
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_helper_func_cdecl
 
-// @f4 0x1427c9820
+// @f4 0x1427c9820  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderData_lambda_dd84045e_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -4224,7 +4224,7 @@ bool BSShaderData_lambda_dd84045e_operator_call(HandleOwner* owner, void** aHand
 }
 }   // namespace ns_BSShaderData_lambda_dd84045e_operator_call
 
-// @f4 0x1427c98a0
+// @f4 0x1427c98a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderData_lambda_46d5e3f6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -4237,7 +4237,7 @@ bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_BSShaderData_lambda_46d5e3f6_operator_call
 
-// @f4 0x1427c9930
+// @f4 0x1427c9930  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -4248,7 +4248,7 @@ bool BSShaderData_lambda_c5905188_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1427c9950
+// @f4 0x1427c9950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderData_lambda_c5905188_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -4260,7 +4260,7 @@ bool BSShaderData_lambda_c5905188_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShaderData_lambda_c5905188_helper_func_cdecl
 
-// @f4 0x1427c99a0
+// @f4 0x1427c99a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderData_lambda_45173be8_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -4273,7 +4273,7 @@ bool BSShaderData_lambda_45173be8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSShaderData_lambda_45173be8_operator_call
 
-// @f4 0x1427c99c0
+// @f4 0x1427c99c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderData_lambda_45173be8_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -4288,7 +4288,7 @@ bool BSShaderData_lambda_45173be8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShaderData_lambda_45173be8_helper_func_cdecl
 
-// @f4 0x1427c99f0
+// @f4 0x1427c99f0  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiColor {
 struct MaterialReader {
   const uint8_t *begin;
@@ -4313,7 +4313,7 @@ MaterialReader &ReadMaterialColor(MaterialReader &reader,
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiColor
 
-// @f4 0x1427c9a70
+// @f4 0x1427c9a70  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty {
 struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty_Struct {
     uint64_t unk00;
@@ -4335,7 +4335,7 @@ extern "C" void* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlpha
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiAlphaProperty
 
-// @f4 0x1427c9ac0
+// @f4 0x1427c9ac0  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSGraphics {
 // Stand-in for the byte-stream reader object. The read cursor lives at offset 0x10.
 struct ByteStreamReader {
@@ -4360,7 +4360,7 @@ ByteStreamReader* ReadStreamBytes4(ByteStreamReader* self, uint8_t* arValue)
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSGraphics
 
-// @f4 0x1427c9b10
+// @f4 0x1427c9b10  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char {
 // Reasoned: a byte writer (write position at 0x10); appends one byte and returns itself.
 struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer
@@ -4379,7 +4379,7 @@ BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char_Writer& BSStreamer
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_char
 
-// @f4 0x1427c9b20
+// @f4 0x1427c9b20  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor {
 struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct
 {
@@ -4413,7 +4413,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Str
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiColor
 
-// @f4 0x1427c9ba0
+// @f4 0x1427c9ba0  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction {
 struct ByteWriter
 {
@@ -4433,7 +4433,7 @@ ByteWriter* BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction(By
 }
 }   // namespace ns_BSStreamer_BaseT_operator_cast_enum_NiAlphaProperty_AlphaFunction
 
-// @f4 0x1427c9be0
+// @f4 0x1427c9be0  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode {
 struct ByteWriter
 {
@@ -4453,7 +4453,7 @@ ByteWriter* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(By
 }
 }   // namespace ns_BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode
 
-// @f4 0x1427c9c20
+// @f4 0x1427c9c20  bsmain/bsnodevisitation.h:165
 // src: PC_PDB_2019 BSVisit::TraverseScenegraphGeometries<<lambda_7c49c534e887e60561c30b4c17d33e30> > (bsshaderdata.cpp)
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7c49c534 {
 // src: Applies the named material at geometry leaves and visits each child of a node.
@@ -4502,7 +4502,7 @@ int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7c49c534
 
-// @f4 0x1427c9ce0
+// @f4 0x1427c9ce0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSEffectShaderPropertyColorController {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -4524,7 +4524,7 @@ RecordArray* BSTArray_ctor_BSEffectShaderPropertyColorController(RecordArray* se
 }
 }   // namespace ns_BSTArray_ctor_BSEffectShaderPropertyColorController
 
-// @f4 0x1427c9d00
+// @f4 0x1427c9d00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSEffectShaderPropertyFloatController {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -4540,7 +4540,7 @@ void* BSTArray_ctor_BSEffectShaderPropertyFloatController(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSEffectShaderPropertyFloatController
 
-// @f4 0x1427c9d20
+// @f4 0x1427c9d20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSLightingShaderPropertyColorController {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -4556,7 +4556,7 @@ void* BSTArray_ctor_BSLightingShaderPropertyColorController(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSLightingShaderPropertyColorController
 
-// @f4 0x1427c9d40
+// @f4 0x1427c9d40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSLightingShaderPropertyFloatController {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -4572,7 +4572,7 @@ void* BSTArray_ctor_BSLightingShaderPropertyFloatController(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSLightingShaderPropertyFloatController
 
-// @f4 0x1427c9d60
+// @f4 0x1427c9d60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSLightingShaderPropertyUShortController {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -4602,7 +4602,7 @@ ConstructedObject* BSLightingShaderMaterial_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x1427c9dd0
+// @f4 0x1427c9dd0  bssystem/BSBasicStreamer.h:195
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSFixedString {
 struct StringPoolEntry;
 struct MaterialPath {
@@ -4640,7 +4640,7 @@ MaterialReader &ReadMaterialPath(MaterialReader &reader, MaterialPath &arValue) 
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_BSFixedString
 
-// @f4 0x1427c9e60
+// @f4 0x1427c9e60  bssystem/BSBasicStreamer.h:176
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedString {
 // src: PC_PDB_2019 0x1427c9e60
 // Writes a fixed string to the stream as a 32-bit length (including the terminator)
@@ -4708,7 +4708,7 @@ void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSLightingShaderMaterial_scalar_deleting_dtor
 
-// @f4 0x1427c9ff0
+// @f4 0x1427c9ff0  bsshader/shaders/BSLightingShaderMaterial.h:67
 namespace ns_BSLightingShaderMaterialBase_IsLightingShaderMaterialEnvmap {
 class BSLightingShaderMaterial;
 
@@ -4718,7 +4718,7 @@ int BSLightingShaderMaterialBase_IsLightingShaderMaterialEnvmap(const BSLighting
 }
 }   // namespace ns_BSLightingShaderMaterialBase_IsLightingShaderMaterialEnvmap
 
-// @f4 0x1427ca000
+// @f4 0x1427ca000  bsshader/shaders/BSLightingShaderProperty.h:554
 namespace ns_BSLightingShaderProperty_SetBackLightPower {
 // BSLightingShaderProperty_SetBackLightPower: sets the float at +0xB4 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -4772,7 +4772,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 }
 }   // namespace ns_BSLightingShaderProperty_SetBackLightPower
 
-// @f4 0x1427ca010
+// @f4 0x1427ca010  bsshader/shaders/BSEffectShaderProperty.h:201
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
 uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
@@ -4789,7 +4789,7 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* se
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 
-// @f4 0x1427ca030
+// @f4 0x1427ca030  bsshader/shaders/BSEffectShaderProperty.h:221
 namespace ns_BSEffectShaderProperty_SetBaseColorScale {
 // BSEffectShaderProperty_SetBaseColorScale: sets the float at +0x84 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -4837,7 +4837,7 @@ void BSEffectShaderProperty::BSEffectShaderProperty_SetBaseColorScale(float afSc
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColorScale
 
-// @f4 0x1427ca040
+// @f4 0x1427ca040  bsshader/shaders/BSEffectShaderProperty.h:120
 namespace ns_BSEffectShaderProperty_SetBaseTextureFilename {
 struct BSShaderMaterial {
     char m_arr[0x89];
@@ -4852,7 +4852,7 @@ extern "C" void BSFixedString_operator_assign(void*);
 void BSEffectShaderProperty::SetBaseTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x88]); }
 }   // namespace ns_BSEffectShaderProperty_SetBaseTextureFilename
 
-// @f4 0x1427ca050
+// @f4 0x1427ca050  bsshader/shaders/BSLightingShaderProperty.h:357
 namespace ns_BSLightingShaderProperty_SetClampNI {
 // src: REASONED writes the provided value through the stored pointer.
 void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
@@ -4860,7 +4860,7 @@ void SetNestedDwordAt58Offset70(uint32_t* const* fields, uint32_t aeClampMode) {
 }
 }   // namespace ns_BSLightingShaderProperty_SetClampNI
 
-// @f4 0x1427ca060
+// @f4 0x1427ca060  gamebryo/corelibs/nimain/NiAlphaProperty.inl:115
 namespace ns_NiAlphaProperty_SetEnableEditorAlphaRef {
 // NiAlphaProperty_SetEnableEditorAlphaRef: sets or clears flag 0x8000 of the 16-bit flags at +0x28.
 // src: reasoned (name unknown)
@@ -4885,7 +4885,7 @@ void NiAlphaProperty::NiAlphaProperty_SetEnableEditorAlphaRef(bool abEditorAlpha
 }
 }   // namespace ns_NiAlphaProperty_SetEnableEditorAlphaRef
 
-// @f4 0x1427ca080
+// @f4 0x1427ca080  bsshader/shaders/BSEffectShaderProperty.h:191
 namespace ns_BSEffectShaderProperty_SetEnvMapScale {
 // BSEffectShaderProperty_SetEnvMapScale: sets the float at +0xB0 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -4938,7 +4938,7 @@ void BSEffectShaderProperty::BSEffectShaderProperty_SetEnvMapScale(float afScale
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvMapScale
 
-// @f4 0x1427ca090
+// @f4 0x1427ca090  bsshader/shaders/BSEffectShaderProperty.h:100
 namespace ns_BSEffectShaderProperty_SetEnvmapMaskTextureFilename {
 struct BSShaderMaterial {
     char m_arr[0xa1];
@@ -4953,7 +4953,7 @@ extern "C" void BSFixedString_operator_assign(void*);
 void BSEffectShaderProperty::SetEnvmapMaskTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0xa0]); }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapMaskTextureFilename
 
-// @f4 0x1427ca0a0
+// @f4 0x1427ca0a0  bsshader/shaders/BSEffectShaderProperty.h:256
 namespace ns_BSEffectShaderProperty_SetEnvmapMinLOD {
 // src: REASONED writes the provided value through the stored pointer.
 void SetNestedByteAt58OffsetB6(uint8_t* const* fields, uint8_t auiEnvmapMinLOD) {
@@ -4961,7 +4961,7 @@ void SetNestedByteAt58OffsetB6(uint8_t* const* fields, uint8_t auiEnvmapMinLOD) 
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapMinLOD
 
-// @f4 0x1427ca0b0
+// @f4 0x1427ca0b0  bsshader/shaders/BSEffectShaderProperty.h:95
 namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename {
 struct BSShaderMaterial {
     char m_arr[0x99];
@@ -4976,7 +4976,7 @@ extern "C" void BSFixedString_operator_assign(void*);
 void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x98]); }
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
-// @f4 0x1427ca0c0
+// @f4 0x1427ca0c0  bsshader/shaders/BSEffectShaderProperty.h:159
 uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
@@ -4991,7 +4991,7 @@ uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffD
     return value8;
 }
 
-// @f4 0x1427ca0e0
+// @f4 0x1427ca0e0  bsshader/shaders/BSLightingShaderProperty.h:437
 namespace ns_BSLightingShaderProperty_SetFresnelPower {
 // BSLightingShaderProperty_SetFresnelPower: sets the float at +0x90 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -5040,7 +5040,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetFresnelPower(float af
 }
 }   // namespace ns_BSLightingShaderProperty_SetFresnelPower
 
-// @f4 0x1427ca0f0
+// @f4 0x1427ca0f0  bsshader/shaders/BSEffectShaderProperty.h:137
 namespace ns_BSEffectShaderProperty_SetGrayscaleTextureFilename {
 struct BSShaderMaterial {
     char m_arr[0x91];
@@ -5055,7 +5055,7 @@ extern "C" void BSFixedString_operator_assign(void*);
 void BSEffectShaderProperty::SetGrayscaleTextureFilename() { BSFixedString_operator_assign(&pMaterial->m_arr[0x90]); }
 }   // namespace ns_BSEffectShaderProperty_SetGrayscaleTextureFilename
 
-// @f4 0x1427ca100
+// @f4 0x1427ca100  bsshader/shaders/BSEffectShaderProperty.h:251
 namespace ns_BSEffectShaderProperty_SetLightingInfluence {
 struct BSEffectShaderProperty;
 struct Type1_58;
@@ -5080,7 +5080,7 @@ void BSEffectShaderProperty::SetLightingInfluence(float afLightingInf)
 }
 }   // namespace ns_BSEffectShaderProperty_SetLightingInfluence
 
-// @f4 0x1427ca120
+// @f4 0x1427ca120  gamebryo/corelibs/nimain/NiAVObject.h:260
 
 // Sets or clears bit 48 of the flags at +0x108.
 void NiAVObject::SetNoOcclusion(bool set)
@@ -5092,7 +5092,7 @@ void NiAVObject::SetNoOcclusion(bool set)
     }
 }
 
-// @f4 0x1427ca150
+// @f4 0x1427ca150  bsshader/shaders/BSEffectShaderProperty.h:105
 namespace ns_BSEffectShaderProperty_SetNormalTextureFilename {
 void BSFixedString_operator_assign(void *adjusted);
 
@@ -5103,7 +5103,7 @@ void BSEffectShaderProperty_SetNormalTextureFilename(void *object) {
 }
 }   // namespace ns_BSEffectShaderProperty_SetNormalTextureFilename
 
-// @f4 0x1427ca1a0
+// @f4 0x1427ca1a0  bsshader/shaders/BSLightingShaderProperty.h:548
 namespace ns_BSLightingShaderProperty_SetRimLightPower {
 // BSLightingShaderProperty_SetRimLightPower: sets the float at +0xB0 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -5156,7 +5156,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetRimLightPower(float a
 }
 }   // namespace ns_BSLightingShaderProperty_SetRimLightPower
 
-// @f4 0x1427ca1b0
+// @f4 0x1427ca1b0  bsshader/shaders/BSLightingShaderProperty.h:529
 namespace ns_BSLightingShaderProperty_SetRootName {
 struct BSLightingShaderProperty;
 
@@ -5175,7 +5175,7 @@ void BSLightingShaderProperty::SetRootName()
 }
 }   // namespace ns_BSLightingShaderProperty_SetRootName
 
-// @f4 0x1427ca1c0
+// @f4 0x1427ca1c0  bsshader/shaders/BSLightingShaderProperty.h:430
 namespace ns_BSLightingShaderProperty_SetSmoothness {
 // BSLightingShaderProperty_SetSmoothness: sets the float at +0x88 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -5223,7 +5223,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSmoothness(float afSm
 }
 }   // namespace ns_BSLightingShaderProperty_SetSmoothness
 
-// @f4 0x1427ca1d0
+// @f4 0x1427ca1d0  bsshader/shaders/BSEffectShaderProperty.h:245
 namespace ns_BSEffectShaderProperty_SetSoftFalloffDepth {
 // BSEffectShaderProperty_SetSoftFalloffDepth: sets the float at +0x80 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -5270,7 +5270,7 @@ void BSEffectShaderProperty::BSEffectShaderProperty_SetSoftFalloffDepth(float af
 }
 }   // namespace ns_BSEffectShaderProperty_SetSoftFalloffDepth
 
-// @f4 0x1427ca1e0
+// @f4 0x1427ca1e0  bsshader/shaders/BSLightingShaderProperty.h:508
 namespace ns_BSLightingShaderProperty_SetSpecularColor {
 struct NiColor
 {
@@ -5298,7 +5298,7 @@ extern "C" void BSLightingShaderProperty_SetSpecularColor(BSLightingShaderProper
 }
 }   // namespace ns_BSLightingShaderProperty_SetSpecularColor
 
-// @f4 0x1427ca200
+// @f4 0x1427ca200  bsshader/shaders/BSLightingShaderProperty.h:514
 namespace ns_BSLightingShaderProperty_SetSpecularColorScale {
 struct Settings {
     uint64_t unk00;
@@ -5346,7 +5346,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSpecularColorScale(fl
 }
 }   // namespace ns_BSLightingShaderProperty_SetSpecularColorScale
 
-// @f4 0x1427ca210
+// @f4 0x1427ca210  bsshader/shaders/BSLightingShaderProperty.h:542
 namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff {
 // BSLightingShaderProperty_SetSubSurfaceLightRolloff: sets the float at +0xAC of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -5399,7 +5399,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetSubSurfaceLightRollof
 }
 }   // namespace ns_BSLightingShaderProperty_SetSubSurfaceLightRolloff
 
-// @f4 0x1427ca220
+// @f4 0x1427ca220  bsshader/shaders/BSGrassShaderProperty.h:70
 struct BSGrassShaderProperty;
 
 struct BSGrassShaderProperty
@@ -5416,7 +5416,7 @@ void BSGrassShaderProperty::SetTextureFile()
     BSFixedString_operator_assign(&me8);
 }
 
-// @f4 0x1427ca230
+// @f4 0x1427ca230  bsshader/shaders/BSLightingShaderProperty.h:330
 namespace ns_BSLightingShaderProperty_SetTextureSet {
 class BSTextureSet {
 public:
@@ -5451,7 +5451,7 @@ void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
 }
 }   // namespace ns_BSLightingShaderProperty_SetTextureSet
 
-// @f4 0x1427ca260
+// @f4 0x1427ca260  gamebryo/corelibs/nimain/NiAlphaProperty.h:102
 namespace ns_NiAlphaProperty_SetUnique {
 // An object with 16-bit flags at +0x28.
 class NiTimeController;
@@ -5475,7 +5475,7 @@ void NiAlphaProperty::NiAlphaProperty_SetUnique()
 }
 }   // namespace ns_NiAlphaProperty_SetUnique
 
-// @f4 0x1427ca2d0
+// @f4 0x1427ca2d0  bsshader/shaders/BSLightingShaderProperty.h:496
 namespace ns_BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection {
 struct Target
 {
@@ -5498,7 +5498,7 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetWetnessControl_Screen
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflection
 
-// @f4 0x142b49bf0
+// @f4 0x142b49bf0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData();
 
@@ -5507,7 +5507,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSShaderData);
 }
 
-// @f4 0x142b49c00
+// @f4 0x142b49c00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData();
@@ -5518,7 +5518,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSShaderData
 
-// @f4 0x142b49c10
+// @f4 0x142b49c10  bsshader/BSShaderData.cpp:997
 namespace ns_init_ALPHA_MODE_BLEND_NAMES {
 extern void* BLEND_MODE_NONE;
 extern void* BLEND_MODE_STANDARD;

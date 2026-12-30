@@ -35,7 +35,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140b7a790
+// @f4 0x140b7a790  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,7 +50,7 @@ PairB220* MultiActivateMenu_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     return self;
 }
 
-// @f4 0x140b7a7b0
+// @f4 0x140b7a7b0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -74,7 +74,7 @@ bool HolderStub::MultiActivateMenu_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140b7a7f0
+// @f4 0x140b7a7f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MultiActivateMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -82,7 +82,7 @@ unsigned int* MultiActivateMenu_lambda_3917b636_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x140b7a800
+// @f4 0x140b7a800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MultiActivateMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -95,7 +95,7 @@ bool MultiActivateMenu_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_MultiActivateMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b7a850
+// @f4 0x140b7a850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MultiActivateMenu_lambda_4b841932_operator_call {
 struct Asset
 {
@@ -135,7 +135,7 @@ bool MultiActivateMenu_lambda_4b841932_operator_call(const void*, Asset* const& 
 }
 }   // namespace ns_MultiActivateMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b7abf0
+// @f4 0x140b7abf0  game/interface/menus/MultiActivateMenu.cpp:119
 namespace ns_MultiActivateManager_ProcessEvent_MenuOpenCloseEvent {
 
 
@@ -170,7 +170,7 @@ uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const 
 }
 }   // namespace ns_MultiActivateManager_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140b7b560
+// @f4 0x140b7b560  game/interface/menus/MultiActivateMenu.cpp:52
 namespace ns_MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu {
 struct BSStringT
 {
@@ -204,7 +204,7 @@ ButtonInfo* ButtonInfo::MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu()
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu
 
-// @f4 0x140b7b5b0
+// @f4 0x140b7b5b0  game/interface/menus/MultiActivateMenu.cpp:61
 namespace ns_MultiActivateManager_ButtonInfo_ctor_BUTTON_INDEX {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -252,7 +252,7 @@ ButtonInfo::ButtonInfo(BUTTON_INDEX index) : activation(0), index(index), enable
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_ctor_BUTTON_INDEX
 
-// @f4 0x140b7b600
+// @f4 0x140b7b600  game/interface/menus/MultiActivateMenu.cpp:66
 namespace ns_MultiActivateManager_ButtonInfo_operator_eq {
 extern const char str_empty[];
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
@@ -306,7 +306,7 @@ bool MultiActivateManager::ButtonInfo::operator==(ButtonInfo const& aOther) cons
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_operator_eq
 
-// @f4 0x140b7b690
+// @f4 0x140b7b690  game/interface/menus/MultiActivateMenu.cpp:252
 namespace ns_MultiActivateManager_CopyOutButtonDataArray {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -337,7 +337,7 @@ void MultiActivateManager::MultiActivateManager_CopyOutButtonDataArray(void* arO
 }
 }   // namespace ns_MultiActivateManager_CopyOutButtonDataArray
 
-// @f4 0x140b7b950
+// @f4 0x140b7b950  game/interface/menus/MultiActivateMenu.cpp:290
 namespace ns_MultiActivateMenu_dtor {
 extern uint8_t MultiActivateMenu_vftable_SWFToCodeFunctionHandler;
 extern uint8_t MultiActivateMenu_vftable_BSInputEventUser;
@@ -378,7 +378,7 @@ void MultiActivateMenu_dtor(MultiActivateMenu* self)
 }
 }   // namespace ns_MultiActivateMenu_dtor
 
-// @f4 0x140b7b9c0
+// @f4 0x140b7b9c0  game/interface/menus/MultiActivateMenu.cpp:305
 namespace ns_MultiActivateMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -482,7 +482,7 @@ UI_MESSAGE_RESULTS MultiActivateMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_MultiActivateMenu_ProcessMessage
 
-// @f4 0x140b7ba10
+// @f4 0x140b7ba10  game/interface/menus/MultiActivateMenu.cpp:326
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
@@ -491,7 +491,7 @@ void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onButtonRelease", 1);
 }
 
-// @f4 0x140b7ba50
+// @f4 0x140b7ba50  game/interface/menus/MultiActivateMenu.cpp:335
 namespace ns_MultiActivateMenu_Call {
 struct Value {
     char unknown0[8];
@@ -528,7 +528,7 @@ void MultiActivateMenu::Call(const Params& params)
 }
 }   // namespace ns_MultiActivateMenu_Call
 
-// @f4 0x140b7ba90
+// @f4 0x140b7ba90  game/interface/menus/MultiActivateMenu.cpp:368
 namespace ns_MultiActivateMenu_ShouldHandleEvent {
 struct InputEvent {
     char pad[0x10];
@@ -550,7 +550,7 @@ bool MultiActivateMenu_ShouldHandleEvent(Owner* self, InputEvent* apEvent) {
 }
 }   // namespace ns_MultiActivateMenu_ShouldHandleEvent
 
-// @f4 0x140b7baf0
+// @f4 0x140b7baf0  game/interface/menus/MultiActivateMenu.cpp:377
 class CursorMoveEvent
 {
 public:
@@ -607,7 +607,7 @@ void MultiActivateMenu::HandleEvent(const CursorMoveEvent* event)
     event->handled = 1;
 }
 
-// @f4 0x140b7bc80
+// @f4 0x140b7bc80  game/interface/menus/MultiActivateMenu.cpp:82
 namespace ns_nsMultiActivateMenu_CanShowMenu {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* InterfaceStrings_QDialogueMenu();
@@ -635,7 +635,7 @@ extern "C" bool nsMultiActivateMenu_CanShowMenu()
 }
 }   // namespace ns_nsMultiActivateMenu_CanShowMenu
 
-// @f4 0x140b7bd00
+// @f4 0x140b7bd00  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -646,7 +646,7 @@ bool MultiActivateMenu_lambda_23f757a2_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x140b7bd80
+// @f4 0x140b7bd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MultiActivateMenu_lambda_27d1fb0e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -659,7 +659,7 @@ bool MultiActivateMenu_lambda_27d1fb0e_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_MultiActivateMenu_lambda_27d1fb0e_operator_call
 
-// @f4 0x140b7be10
+// @f4 0x140b7be10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MultiActivateMenu_lambda_cd6cdcbe_operator_call {
 struct Item
 {
@@ -697,7 +697,7 @@ bool Visitor::MultiActivateMenu_lambda_cd6cdcbe_operator_call(Item* const& aHand
 }
 }   // namespace ns_MultiActivateMenu_lambda_cd6cdcbe_operator_call
 
-// @f4 0x140b7be60
+// @f4 0x140b7be60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MultiActivateMenu_lambda_cd6cdcbe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -717,7 +717,7 @@ bool MultiActivateMenu_lambda_cd6cdcbe_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_MultiActivateMenu_lambda_cd6cdcbe_helper_func_cdecl
 
-// @f4 0x140b7bee0
+// @f4 0x140b7bee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MultiActivateMenu_lambda_a3ddd793_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -730,7 +730,7 @@ bool MultiActivateMenu_lambda_a3ddd793_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MultiActivateMenu_lambda_a3ddd793_operator_call
 
-// @f4 0x140b7bf00
+// @f4 0x140b7bf00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MultiActivateMenu_lambda_a3ddd793_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -746,7 +746,7 @@ bool MultiActivateMenu_lambda_a3ddd793_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_MultiActivateMenu_lambda_a3ddd793_helper_func_cdecl
 
-// @f4 0x140b7bf80
+// @f4 0x140b7bf80  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_ActivateChoiceListener {
 struct ActivateChoiceListener {
     void* field_00;
@@ -780,7 +780,7 @@ unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, ActivateChoice
 }
 }   // namespace ns_BSTArray_Add_ActivateChoiceListener
 
-// @f4 0x140b7bff0
+// @f4 0x140b7bff0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_CompanionListener {
 
 struct RefPointer {
@@ -810,7 +810,7 @@ unsigned int BSTArray_Add_CompanionListener(RefArray* array, CompanionListener* 
 }
 }   // namespace ns_BSTArray_Add_CompanionListener
 
-// @f4 0x140b7c060
+// @f4 0x140b7c060  game/interface/UIUtils.h:86
 namespace ns_UIUtils_ArraysEqual_MultiActivateManager {
 extern "C" int (*imp_stricmp)(const char*, const char*);
 
@@ -889,7 +889,7 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const ButtonArray* arLHS, const Bu
 }
 }   // namespace ns_UIUtils_ArraysEqual_MultiActivateManager
 
-// @f4 0x140b7c270
+// @f4 0x140b7c270  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_MultiActivateManager {
 // src: PC_PDB_2019 0x140b7c270
 
@@ -996,7 +996,7 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<T2, A2>& arDestArray) const {
 template bool BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >::CopyTo<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >(BSTArray<MultiActivateManager::ButtonInfo, BSTSmallArrayHeapAllocator<128> >& arDestArray) const;
 }   // namespace ns_BSTArray_CopyTo_MultiActivateManager
 
-// @f4 0x140b7c480
+// @f4 0x140b7c480  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_MultiActivateUseRolloverEvent {
 struct Manager {
     char pad00[0x10];
@@ -1028,7 +1028,7 @@ void BSTGlobalEvent_Notify_MultiActivateUseRolloverEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_MultiActivateUseRolloverEvent
 
-// @f4 0x140b7c5b0
+// @f4 0x140b7c5b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice {
 void BSTArrayBase_ctor(void*);
 
@@ -1040,7 +1040,7 @@ void* BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice(void* apArg1)
 }
 }   // namespace ns_BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice
 
-// @f4 0x140b7c5e0
+// @f4 0x140b7c5e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_IMultiActivateUser {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1054,7 +1054,7 @@ Obj* BSTArray_ctor_IMultiActivateUser(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_IMultiActivateUser
 
-// @f4 0x140b7c710
+// @f4 0x140b7c710  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -1066,7 +1066,7 @@ void* BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_ctor
 
-// @f4 0x140b7c780
+// @f4 0x140b7c780  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_ctor {
 // The event type the source holds.  src: RTTI
 class CompanionMenuEnabled {
@@ -1133,7 +1133,7 @@ BSTValueEventSource<CompanionMenuEnabled>::BSTValueEventSource(const CompanionMe
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_ctor
 
-// @f4 0x140b7c800
+// @f4 0x140b7c800  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ctor {
 // src: PC_PDB_2019 0x140b7c800
 // BSTValueEventSource<MultiActivateUseRolloverEvent>::BSTValueEventSource (Game/Interface/Menus/MultiActivateMenu.cpp):
@@ -1242,7 +1242,7 @@ BSTValueEventSource<T>::BSTValueEventSource()
 template BSTValueEventSource<MultiActivateUseRolloverEvent>::BSTValueEventSource();
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ctor
 
-// @f4 0x140b7c870
+// @f4 0x140b7c870  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1266,7 +1266,7 @@ Registration* TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_ctor(Regi
 }
 }   // namespace ns_TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_ctor
 
-// @f4 0x140b7c8d0
+// @f4 0x140b7c8d0  game/ai/ActivateChoiceListener.h:26
 namespace ns_ActivateChoiceListener_ctor {
 struct Member38
 {
@@ -1297,7 +1297,7 @@ ActivateChoiceListener* ActivateChoiceListener_ctor(ActivateChoiceListener* apTh
 }
 }   // namespace ns_ActivateChoiceListener_ctor
 
-// @f4 0x140b7c9e0
+// @f4 0x140b7c9e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSEntryPointFunctionDataActivateChoice {
 struct Object
 {
@@ -1323,7 +1323,7 @@ void BSTArray_dtor_BGSEntryPointFunctionDataActivateChoice(Object* object)
 }
 }   // namespace ns_BSTArray_dtor_BGSEntryPointFunctionDataActivateChoice
 
-// @f4 0x140b7ca20
+// @f4 0x140b7ca20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_IMultiActivateUser {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -1403,7 +1403,7 @@ void SmallArray::BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_dtor()
 }
 }   // namespace ns_BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_dtor
 
-// @f4 0x140b7cbb0
+// @f4 0x140b7cbb0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_dtor {
 extern "C" void* BSTValueEventSource_CompanionMenuEnabled_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled_vftable[];
@@ -1471,7 +1471,7 @@ EventSource::~EventSource()
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_dtor
 
-// @f4 0x140b7cc40
+// @f4 0x140b7cc40  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_dtor {
 extern "C" void* BSTValueEventSource_MultiActivateUseRolloverEvent_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent_vftable[];
@@ -1539,7 +1539,7 @@ EventSource::~EventSource()
 }
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_dtor
 
-// @f4 0x140b7cd30
+// @f4 0x140b7cd30  game/interface/CompanionListener.h:24
 namespace ns_CompanionListener_dtor {
 struct Member18
 {
@@ -1877,7 +1877,7 @@ void *MultiActivateMenu::MultiActivateMenu_scalar_deleting_dtor(unsigned int fla
 }
 }   // namespace ns_MultiActivateMenu_scalar_deleting_dtor
 
-// @f4 0x140b7d2e0
+// @f4 0x140b7d2e0  bscore/BSTArray.inl:584
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
 extern void BSTArray_ConstructItems_MultiActivateManager(void* arr, uint32_t idx, uint32_t count, void* src);
@@ -1899,7 +1899,7 @@ uint32_t BSTArray_Add_MultiActivateManager(void* rcx, void* rdx) {
     return idx;
 }
 
-// @f4 0x140b7d360
+// @f4 0x140b7d360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MultiActivateManager {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1926,7 +1926,7 @@ uint32_t Array::BSTArray_AddUninitialized_MultiActivateManager()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MultiActivateManager
 
-// @f4 0x140b7d3a0
+// @f4 0x140b7d3a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMultiActivateUser {
 struct BSTSmartPointerIMultiActivateUserBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<IMultiActivateUser,BSTSmartPointerIntrusiveRefCount>
 
@@ -1944,7 +1944,7 @@ uint32_t BSTSmartPointerIMultiActivateUserBSTSmartPointerIntrusiveRefCountArray:
 }
 }   // namespace ns_BSTArray_AddUninitialized_IMultiActivateUser
 
-// @f4 0x140b7d4b0
+// @f4 0x140b7d4b0  bscore/BSTArray.inl:1188
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -1977,7 +1977,7 @@ void BSTArray_Clear_IMultiActivateUser(RefCountedArray* array, bool freeMemory)
     }
 }
 
-// @f4 0x140b7d590
+// @f4 0x140b7d590  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ClearValue {
 extern "C" {
     void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
@@ -2022,7 +2022,7 @@ void Obj::LockedReset() {
 }
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ClearValue
 
-// @f4 0x140b7d5f0
+// @f4 0x140b7d5f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_MultiActivateManager {
 // src: reasoned name (BSTSmallArray construct-range shape): default-constructs count 32-byte records starting at
 // index: an empty string (data/size cleared, then set to ""), no pointer, value 4, flag set.
@@ -2073,7 +2073,7 @@ void RecordSmallArray::ConstructItems(uint32_t aiStartIndex, uint32_t aiCount)
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MultiActivateManager
 
-// @f4 0x140b7d6f0
+// @f4 0x140b7d6f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_IMultiActivateUser {
 class NiRefObject
 {
@@ -2107,7 +2107,7 @@ void BSTArray_DestructItems_IMultiActivateUser(RefObjectPtrArray* a_array, uint3
 }
 }   // namespace ns_BSTArray_DestructItems_IMultiActivateUser
 
-// @f4 0x140b7d740
+// @f4 0x140b7d740  bscore/bstevent.h:207
 namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2249,7 +2249,7 @@ void Unknown::BSTEventSource_MultiActivateUseRolloverEvent_Notify(const UnknownE
 }
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_Notify
 
-// @f4 0x140b7dbc0
+// @f4 0x140b7dbc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2351,7 +2351,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_RegisterSink
 
-// @f4 0x140b7dd70
+// @f4 0x140b7dd70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_MultiActivateUseRolloverEvent {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2453,7 +2453,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RegisterSink_MultiActivateUseRolloverEvent
 
-// @f4 0x140b7df20
+// @f4 0x140b7df20  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_MultiActivateManager {
 struct MultiActivateManager_ButtonInfo;  // MultiActivateManager::ButtonInfo
 
@@ -2487,7 +2487,7 @@ void MultiActivateManager_ButtonInfoArraySmall128::SetAllocSize(uint32_t aiAlloc
 }
 }   // namespace ns_BSTArray_SetAllocSize_MultiActivateManager
 
-// @f4 0x140b7df60
+// @f4 0x140b7df60  bscore/BSTArray.inl:380
 namespace bst_ss {
 
 struct SmallAlloc {
@@ -2550,7 +2550,7 @@ extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_
     return ok;
 }
 
-// @f4 0x140b7e050
+// @f4 0x140b7e050  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2603,7 +2603,7 @@ void BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue(LockedWordSource
 }
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue
 
-// @f4 0x140b7e0d0
+// @f4 0x140b7e0d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2712,7 +2712,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_UnregisterSink
 
-// @f4 0x140b7e270
+// @f4 0x140b7e270  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_MultiActivateUseRolloverEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2821,7 +2821,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_MultiActivateUseRolloverEvent
 
-// @f4 0x140b7e410
+// @f4 0x140b7e410  game/interface/menus/MultiActivateMenu.h:92
 namespace ns_IMultiActivateUser_UpdatePickRef {
 class IMultiActivateUser;
 
@@ -2831,7 +2831,7 @@ void IMultiActivateUser_UpdatePickRef(IMultiActivateUser* object)
 }
 }   // namespace ns_IMultiActivateUser_UpdatePickRef
 
-// @f4 0x140b7e420
+// @f4 0x140b7e420  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -2851,7 +2851,7 @@ void* BSTArray_begin_MultiActivateUseRolloverEvent(Owner* self, void** dst)
 }
 }   // namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent
 
-// @f4 0x140b7e440
+// @f4 0x140b7e440  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MultiActivateMenu {
 struct TaggedPointer
 {
@@ -2877,7 +2877,7 @@ uint64_t* BSTArray_begin_MultiActivateMenu(TaggedPointer* object, uint64_t* resu
 }
 }   // namespace ns_BSTArray_begin_MultiActivateMenu
 
-// @f4 0x140b7e470
+// @f4 0x140b7e470  bscore/BSTArray.inl:276
 namespace ns_BSTArray_begin_MultiActivateMenu_2 {
 struct TaggedPointer
 {
@@ -2903,7 +2903,7 @@ uint64_t* BSTArray_begin_MultiActivateMenu_2(TaggedPointer* object, uint64_t* re
 }
 }   // namespace ns_BSTArray_begin_MultiActivateMenu_2
 
-// @f4 0x140b7e4a0
+// @f4 0x140b7e4a0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BSTSmartPointer {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -2923,7 +2923,7 @@ void* BSTArray_begin_BSTSmartPointer(Owner* self, void** dst)
 }
 }   // namespace ns_BSTArray_begin_BSTSmartPointer
 
-// @f4 0x140b7e4c0
+// @f4 0x140b7e4c0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -2938,7 +2938,7 @@ extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* se
     return dest;
 }
 
-// @f4 0x140b7e4f0
+// @f4 0x140b7e4f0  bscore/BSTArray.inl:308
 // Resolves an element pointer from a small-array handle: writes the address
 // of the indexed 32-byte element to the output slot and returns that slot.
 // src: reasoned name from the small-array layout and stride
@@ -2980,7 +2980,7 @@ Element** BSTArray_end_MultiActivateMenu(ElementArray* array, Element** out)
     return out;
 }
 
-// @f4 0x140b7e540
+// @f4 0x140b7e540  bscore/BSTArray.inl:297
 namespace ns_BSTArray_end_MultiActivateMenu_2 {
 struct Cls {
     uint32_t flags;
@@ -3008,7 +3008,7 @@ extern "C" void** BSTArray_end_MultiActivateMenu_2(Cls* self, void** result)
 }
 }   // namespace ns_BSTArray_end_MultiActivateMenu_2
 
-// @f4 0x140b7e590
+// @f4 0x140b7e590  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_IMultiActivateUser(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3023,7 +3023,7 @@ extern "C" uint64_t* BSTArray_end_IMultiActivateUser(SourceStruct* self, uint64_
     return dest;
 }
 
-// @f4 0x142a86750
+// @f4 0x142a86750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MultiActivateMenu {
 extern float DEG_1_MultiActivateMenu;
 extern float DEG_15_MultiActivateMenu;
@@ -3035,7 +3035,7 @@ void init_DEG_15_MultiActivateMenu()
 }
 }   // namespace ns_init_DEG_15_MultiActivateMenu
 
-// @f4 0x142a86770
+// @f4 0x142a86770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MultiActivateMenu {
 extern float DEG_TO_RAD_MultiActivateMenu;
 extern float DEG_1_MultiActivateMenu;
@@ -3046,7 +3046,7 @@ void init_DEG_1_MultiActivateMenu()
 }
 }   // namespace ns_init_DEG_1_MultiActivateMenu
 
-// @f4 0x142a86790
+// @f4 0x142a86790  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MultiActivateMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3055,7 +3055,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MultiActivateMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MultiActivateMenu, 0);
 }
 
-// @f4 0x142a867a0
+// @f4 0x142a867a0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_MultiActivateMenu;
 extern float fBS2HkScaleSC_MultiActivateMenu;
 
@@ -3065,7 +3065,7 @@ void init_bhkConvert_fBS2HkScaleSC_MultiActivateMenu()
     fBS2HkScaleSC_MultiActivateMenu = 1.0f / fHk2BSScaleSC_MultiActivateMenu;
 }
 
-// @f4 0x142a867c0
+// @f4 0x142a867c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MultiActivateMenu {
 extern float DEG_15_MultiActivateMenu;
 extern float fMaxAngleToConsiderForwardC_MultiActivateMenu;
@@ -3076,7 +3076,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MultiActivateMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MultiActivateMenu
 
-// @f4 0x142a867e0
+// @f4 0x142a867e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MultiActivateMenu {
 extern float DEG_1_MultiActivateMenu;
 extern float fSmallAngleS_MultiActivateMenu;
@@ -3087,7 +3087,7 @@ void init_Movement_Constants_fSmallAngleS_MultiActivateMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MultiActivateMenu
 
-// @f4 0x142a86800
+// @f4 0x142a86800  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MultiActivateMenu {
 extern float DEG_1_MultiActivateMenu;
 extern float fSmallAngleSpeedS_MultiActivateMenu;
@@ -3098,7 +3098,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MultiActivateMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MultiActivateMenu
 
-// @f4 0x142a86820
+// @f4 0x142a86820  game/interface/menus/MultiActivateMenu.cpp:39
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
@@ -3115,7 +3115,7 @@ void init_g_MultiActivateMenuFactory()
     UI_RegisterMenu(p, "MultiActivateMenu", TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_CreateMenu, 0);
 }
 
-// @f4 0x142a86860
+// @f4 0x142a86860  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MultiActivateMenu {
 extern float fBS2HkScaleSC_MultiActivateMenu;
 extern float vBS2HkScaleSC_MultiActivateMenu;
@@ -3131,7 +3131,7 @@ void init_bhkConvert_vBS2HkScaleSC_MultiActivateMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MultiActivateMenu
 
-// @f4 0x142a86890
+// @f4 0x142a86890  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MultiActivateMenu {
 extern float fHk2BSScaleSC_MultiActivateMenu;
 extern float vHk2BSScaleSC_MultiActivateMenu;

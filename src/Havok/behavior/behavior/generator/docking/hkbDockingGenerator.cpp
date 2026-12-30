@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141ecfa20
+// @f4 0x141ecfa20  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:76
 namespace ns_hkbDockingGenerator_activate {
 extern float HK_INTERVAL_UNINITALIZED;     // HK_INTERVAL_UNINITALIZED
 
@@ -54,14 +54,14 @@ void hkbDockingGenerator::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbDockingGenerator_activate
 
-// @f4 0x141ecfac0
+// @f4 0x141ecfac0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:97
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkbDockingGenerator_getMaxNumChildren()
 {
     return 1;
 }
 
-// @f4 0x141ecfad0
+// @f4 0x141ecfad0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:102
 namespace ns_hkbDockingGenerator_getChildren {
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -117,7 +117,7 @@ void hkbDockingGenerator::getChildren(int flags, ChildrenInfo& childrenInfo) {
 }
 }   // namespace ns_hkbDockingGenerator_getChildren
 
-// @f4 0x141ecfbc0
+// @f4 0x141ecfbc0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:118
 extern float real_3a83126f;
 extern const char str_The_model_space_offset_position_is_inval[];
 extern const char str_The_model_space_offset_rotation_is_inval[];
@@ -174,7 +174,7 @@ bool hkbDockingGenerator_isValid(GeneratorData* data, void* unused, void* contex
     return true;
 }
 
-// @f4 0x141ecfc70
+// @f4 0x141ecfc70  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:141
 namespace ns_hkbDockingGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -195,7 +195,7 @@ void hkbDockingGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbDockingGenerator_cloneNode
 
-// @f4 0x141ed00b0
+// @f4 0x141ed00b0  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:146
 namespace ns_hkbDockingGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -284,14 +284,14 @@ void hkbDockingGenerator::updateSync(const hkbContext& context)
 }
 }   // namespace ns_hkbDockingGenerator_updateSync
 
-// @f4 0x141ed0140
+// @f4 0x141ed0140  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:154
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbDockingGenerator_canRecycleOutput()
 {
     return true;
 }
 
-// @f4 0x141ed0540
+// @f4 0x141ed0540  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:68
 namespace ns_hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
@@ -372,7 +372,7 @@ void hkbDockingGenerator_dtor(Object* apArg1)
     hkbGenerator_dtor(apArg1);
 }
 
-// @f4 0x141ed0660
+// @f4 0x141ed0660  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.h:21
 namespace ns_hkbDockingGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -402,7 +402,7 @@ void hkbDockingGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbDockingGenerator_operator_new
 
-// @f4 0x141ed0690
+// @f4 0x141ed0690  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

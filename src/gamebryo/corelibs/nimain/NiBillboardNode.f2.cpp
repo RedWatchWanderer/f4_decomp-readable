@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "shared/NiTFlags.h"
 
-// @f4 0x141bb7ba0
+// @f4 0x141bb7ba0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:227
 namespace ns_NiBillboardNode_UpdateWorldBound {
 // src: PC_PDB_2019 0x141bb7ba0
 class NiPoint3
@@ -92,7 +92,7 @@ void NiBillboardNode::UpdateWorldBound()
 }
 }   // namespace ns_NiBillboardNode_UpdateWorldBound
 
-// @f4 0x141bb8ae0
+// @f4 0x141bb8ae0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:27
 namespace ns_NiBillboardNode_RotateToCenter {
 struct NiPoint3 {
   float x, y, z;
@@ -181,7 +181,7 @@ bool NiBillboardNode::RotateToCenter(const NiCamera &pkCamera,
 }
 }   // namespace ns_NiBillboardNode_RotateToCenter
 
-// @f4 0x142aef3d0
+// @f4 0x142aef3d0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBillboardNode;
@@ -197,7 +197,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBillboardNode()
     ISQRT_ADDITIVE_CONSTANT_NiBillboardNode = result;
 }
 
-// @f4 0x142aef3f0
+// @f4 0x142aef3f0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

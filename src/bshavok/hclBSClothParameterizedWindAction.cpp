@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141dd6e70
+// @f4 0x141dd6e70  bshavok/hclBSClothParameterizedWindAction.cpp:41
 namespace ns_hclBSClothParameterizedWindAction_ctor {
 struct hclBSClothParameterizedWindAction;
 
@@ -35,7 +35,7 @@ hclBSClothParameterizedWindAction* hclBSClothParameterizedWindAction_ctor(hclBSC
 }
 }   // namespace ns_hclBSClothParameterizedWindAction_ctor
 
-// @f4 0x141dd6eb0
+// @f4 0x141dd6eb0  bshavok/hclBSClothParameterizedWindAction.cpp:46
 struct LocalHclBSClothParameterizedWindAction;
 
 void hclBSClothParameterizedWindAction_updateAirVelocity(LocalHclBSClothParameterizedWindAction* action, float time);
@@ -53,7 +53,7 @@ void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindActi
     }
 }
 
-// @f4 0x141dd6ed0
+// @f4 0x141dd6ed0  bshavok/hclBSClothParameterizedWindAction.cpp:56
 extern "C" float real_3f800000;
 extern "C" float real_3f000000;
 
@@ -79,7 +79,7 @@ void hclBSClothParameterizedWindAction::_updateAirVelocity() {
     _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(vec), _mm_set1_ps(r)));
 }
 
-// @f4 0x141dd6f60
+// @f4 0x141dd6f60  bshavok/hclBSClothParameterizedWindAction.cpp:26
 extern float real_40490fdb;
 extern float real_40400000;
 extern float real_40000000;
@@ -92,7 +92,7 @@ float goodNoiseFunction(float angle)
     return thirdHarmonic - fundamental;
 }
 
-// @f4 0x141dd6fd0
+// @f4 0x141dd6fd0  bshavok/hclBSClothParameterizedWindAction.cpp:32
 extern "C" float sinf(float value);
 extern "C" float cosf(float value);
 
@@ -103,7 +103,7 @@ float fastNoiseFunction(float x)
          + 1.0f;
 }
 
-// @f4 0x141dd7070
+// @f4 0x141dd7070  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.h:24
 namespace ns_hclSimpleWindAction_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -153,7 +153,7 @@ void* DeletehclBSClothParameterizedWindAction(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBSClothParameterizedWindAction_scalar_deleting_dtor
 
-// @f4 0x141dd7120
+// @f4 0x141dd7120  bshavok/hclBSClothParameterizedWindAction.h:39
 struct Object;
 struct Arg1;
 

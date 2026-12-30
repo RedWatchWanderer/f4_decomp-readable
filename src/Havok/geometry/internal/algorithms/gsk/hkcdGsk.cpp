@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkcdGsk_Vector4Shape.h"
 
-// @f4 0x14150e5d0
+// @f4 0x14150e5d0  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:99
 namespace ns_hkcdGsk_linearCast {
 // src: RTTI hkcdGsk_Vector4ShapeInterface
 extern void* hkcdGsk_Vector4ShapeInterface_vftable[];
@@ -54,7 +54,7 @@ void hkcdGsk_linearCast(const hkcdVertex* vertsShape, int32_t numVertsShape, con
 }
 }   // namespace ns_hkcdGsk_linearCast
 
-// @f4 0x14150e650
+// @f4 0x14150e650  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:110
 namespace ns_hkcdGsk_rayCast_hkcdVertex {
 class hkcdVertex;
 struct StackObj20
@@ -82,7 +82,7 @@ void hkcdGsk_rayCast(void* verts, int numVerts, void* input, RayCastOutput* outp
 }
 }   // namespace ns_hkcdGsk_rayCast_hkcdVertex
 
-// @f4 0x14150e7d0
+// @f4 0x14150e7d0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:79
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdGskBase_checkTriangleBoundaries_1 {
 // hkcdGskBase::_checkTriangleBoundaries<1>  // src: PC_PDB_2019 0x14150e7d0
@@ -157,7 +157,7 @@ template int hkcdGskBase::_checkTriangleBoundaries<1>( const hkVector4& a, hkVec
 }   // namespace ns_hkcdGskBase_checkTriangleBoundaries_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14150eb00
+// @f4 0x14150eb00  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:1164
 namespace ns_hkcdGskBase_castRay_hkcdGsk_Vector4Shape {
 
 struct hkPadSpuInt { int m_value; unsigned char m_pad[12]; };
@@ -216,7 +216,7 @@ bool hkcdGskBase::castRay(const SHAPE* shape, const hkcdGsk::RayCastInput& input
 template bool hkcdGskBase::castRay<hkcdGsk_Vector4Shape>(const hkcdGsk_Vector4Shape*, const hkcdGsk::RayCastInput&, hkSimdFloat32&, hkVector4f&);
 }   // namespace ns_hkcdGskBase_castRay_hkcdGsk_Vector4Shape
 
-// @f4 0x1415161a0
+// @f4 0x1415161a0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkcdVertex_ctor {
 // src: PC_PDB_2019 0x1415161a0
 // hkLocalArray<hkcdVertex>::hkLocalArray(int)
@@ -283,7 +283,7 @@ hkLocalArray<T>::hkLocalArray(int capacity)
 template hkLocalArray<hkcdVertex>::hkLocalArray(int);
 }   // namespace ns_hkLocalArray_hkcdVertex_ctor
 
-// @f4 0x141516280
+// @f4 0x141516280  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator
@@ -324,7 +324,7 @@ void hkArray_hkcdVertex_hkContainerHeapAllocator_dtor(Object2* array)
 }
 }   // namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_dtor
 
-// @f4 0x1415162f0
+// @f4 0x1415162f0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkcdVertex_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hkcdVertex_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -369,7 +369,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkLocalArray_hkcdVertex_dtor
 
-// @f4 0x1415163d0
+// @f4 0x1415163d0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.h:94
 namespace ns_hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -399,7 +399,7 @@ void hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete(void
 }
 }   // namespace ns_hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete
 
-// @f4 0x141516410
+// @f4 0x141516410  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.h:84
 namespace ns_hkcdGskBase_ShapeInterface_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -477,7 +477,7 @@ uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument
 }
 }   // namespace ns_hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor
 
-// @f4 0x141516550
+// @f4 0x141516550  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdVertex_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141516550)
 
@@ -505,7 +505,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdVertex_clearAndDeallocate
 
-// @f4 0x1415170e0
+// @f4 0x1415170e0  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:58
 namespace ns_hkcdGsk_Vector4ShapeInterface_unpackCache {
 
 
@@ -576,7 +576,7 @@ void hkcdGsk_Vector4ShapeInterface::_unpackCache(const void* gskCache, const voi
 }
 }   // namespace ns_hkcdGsk_Vector4ShapeInterface_unpackCache
 
-// @f4 0x141517240
+// @f4 0x141517240  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141517240)
 
@@ -591,7 +591,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1415178b0
+// @f4 0x1415178b0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:31
 namespace ns_hkcdGskBase_findClosestTriangleBackup {
 extern const unsigned char hkVector4Comparison_maskToFirstIndex_2[];
 
@@ -658,7 +658,7 @@ int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& a0, const hkVector4
 }
 }   // namespace ns_hkcdGskBase_findClosestTriangleBackup
 
-// @f4 0x14151a8f0
+// @f4 0x14151a8f0  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:25
 static inline void Help_1(__m128& v1019, __m128& v1018, __m128& v1020, __m128& v1021)
 {
     v1019 = (__m128)(v1018);
@@ -747,7 +747,7 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction
     return (__int64)(v1027);
 }
 
-// @f4 0x14151a980
+// @f4 0x14151a980  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:1130
 // src: PC_PDB_2019 0x14151a980
 
 
@@ -771,7 +771,7 @@ void RayCastTarget::hkcdGskBase_RayCastShapeInterface_getSupportingVertices(void
 	static_cast<const hkcdGsk_Vector4Shape*>(shapeA)->getSupportingVertex(directionA, *vertexAinAOut);
 }
 
-// @f4 0x14151b7d0
+// @f4 0x14151b7d0  Havok/geometry/internal/algorithms/closestpoint/hkcdClosestPointSegmentSegment.inl:11
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -832,7 +832,7 @@ void hkcdClosestPointSegmentSegment(hkVector4Parameter A, hkVector4Parameter dA,
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14151b9e0
+// @f4 0x14151b9e0  Havok/geometry/internal/algorithms/intersect/hkcdIntersectPointTriangle.inl:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -869,7 +869,7 @@ unsigned int hkcdIntersectPointTriangle(
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14151bc20
+// @f4 0x14151bc20  Havok/geometry/internal/algorithms/supportingvertex/hkcdsupportingvertex.inl:320
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdSupportingVertexPoints2 {
@@ -1009,7 +1009,7 @@ void hkcdSupportingVertexPoints2(
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14151c870
+// @f4 0x14151c870  Havok/geometry/internal/algorithms/gsk/hkcdgskdata.inl:33
 void hkcdGsk_Cache_pack(uint8_t *self,int dimA,uint8_t dimB,uint8_t status,int64_t verticesOfAinA, int64_t verticesOfBinA)
 {
   self[dimA - 2U & 3] = *(uint8_t *)(verticesOfBinA + 0x2c);

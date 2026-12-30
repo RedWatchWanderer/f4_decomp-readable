@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141e06d50
+// @f4 0x141e06d50  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:77
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpMotionPropertiesLibrary_ctor(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
 		hknpMotionPropertiesLibrary_ctor(apThis);
 }
 
-// @f4 0x141e06d70
+// @f4 0x141e06d70  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthknpMotionPropertiesLibrary(hknpMotionPropertiesLibrary*
 }
 }   // namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary
 
-// @f4 0x141e06d80
+// @f4 0x141e06d80  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:87
 namespace ns_getVtablehknpMotionPropertiesLibrary {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -63,7 +63,7 @@ void* getVtablehknpMotionPropertiesLibrary()
 }
 }   // namespace ns_getVtablehknpMotionPropertiesLibrary
 
-// @f4 0x142b11570
+// @f4 0x142b11570  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:67
 extern unsigned char hknpMotionPropertiesLibrary_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpMotionPropertiesLibraryClass[];
@@ -75,7 +75,7 @@ void init_hknpMotionPropertiesLibraryClass()
     hkClass_ctor(hknpMotionPropertiesLibraryClass, "hknpMotionPropertiesLibrary", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hknpMotionPropertiesLibrary_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b115e0
+// @f4 0x142b115e0  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:109
 extern const char* hknpMotionPropertiesLibraryTypeInfo;
 extern const char* hknpMotionPropertiesLibraryTypeInfo_m_scopedName;
 extern void* hknpMotionPropertiesLibraryTypeInfo_m_finishLoadedObjectFunction;

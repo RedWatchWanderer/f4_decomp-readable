@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142aede60
+// @f4 0x142aede60  VC/xlocmon:232
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
 {

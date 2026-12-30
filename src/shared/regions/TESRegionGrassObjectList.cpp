@@ -11,12 +11,12 @@
 #include "shared/ListNode.h"
 #include "types/TESRegionGrassObject.h"
 
-// @f4 0x140291550
+// @f4 0x140291550  shared/regions/TESRegionGrassObjectList.cpp:23
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
 class TESRegionGrassObjectList : public SimpleListHead { public: TESRegionGrassObjectList(bool owns); virtual ~TESRegionGrassObjectList(); bool ownsObjects; uint32_t count; };
 TESRegionGrassObjectList::TESRegionGrassObjectList(bool owns) : ownsObjects(owns), count(0) {}
 
-// @f4 0x140291580
+// @f4 0x140291580  shared/regions/TESRegionGrassObjectList.cpp:31
 namespace ns_TESRegionGrassObjectList_dtor {
 // Fallout4.exe 1.10.163 x64: TESRegionGrassObjectList::~TESRegionGrassObjectList (src: PDB 1.10.155)
 // Located at 0x140291580, 38 bytes.
@@ -36,7 +36,7 @@ void TESRegionGrassObjectList_dtor(void* this_) {
 }
 }   // namespace ns_TESRegionGrassObjectList_dtor
 
-// @f4 0x1402915b0
+// @f4 0x1402915b0  shared/regions/TESRegionGrassObjectList.cpp:43
 void TESRegionGrassObjectList_AddTailSimple();
 
 uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
@@ -71,7 +71,7 @@ uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
 
 }
 
-// @f4 0x1402915f0
+// @f4 0x1402915f0  shared/regions/TESRegionGrassObjectList.cpp:59
 namespace ns_TESRegionGrassObjectList_AddTailSimple {
 class TESRegionGrassObject;
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
@@ -80,7 +80,7 @@ struct TESRegionGrassObjectList {void* field0;Node head;int field18;unsigned int
 void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* apObject){if(apObject){Node* tail=&head;while(tail->next)tail=tail->next;if(tail->object){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(Node),0,false);Node* node=storage?new(storage)Node(apObject):0;tail->next=node;}else tail->object=apObject;}++count;}
 }   // namespace ns_TESRegionGrassObjectList_AddTailSimple
 
-// @f4 0x1402916c0
+// @f4 0x1402916c0  shared/regions/TESRegionGrassObjectList.cpp:70
 namespace ns_TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -179,7 +179,7 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
 }
 }   // namespace ns_TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject
 
-// @f4 0x140291870
+// @f4 0x140291870  shared/regions/TESRegionGrassObjectList.cpp:96
 namespace ns_TESRegionGrassObjectList_RemoveTOL_uint {
 extern "C" void* TESRegionGrassObjectList_Find(void* param);
 extern "C" void TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(void* param, void* param2);
@@ -191,7 +191,7 @@ void TESRegionGrassObjectList_RemoveTOL_uint(void* param)
 }
 }   // namespace ns_TESRegionGrassObjectList_RemoveTOL_uint
 
-// @f4 0x1402918a0
+// @f4 0x1402918a0  shared/regions/TESRegionGrassObjectList.cpp:103
 namespace ns_TESRegionGrassObjectList_Clear {
 // TESRegionGrassObjectList_Clear: empties a queue: pops each item in turn (the next node's item becomes the front, the node is handed
 // to BSSimpleList_TESRegionGrassObject_RemoveAll and given back to the heap) and deletes the popped item when the queue owns its items; the count
@@ -262,7 +262,7 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 }
 }   // namespace ns_TESRegionGrassObjectList_Clear
 
-// @f4 0x140291990
+// @f4 0x140291990  shared/regions/TESRegionGrassObjectList.cpp:132
 namespace ns_TESRegionGrassObjectList_Find {
 // Reference: saved FNV tesregiongrassobjectlist.cpp required/optional ID lookup. Target node/object class identities unknown; x64 layouts inferred from saved assembly.
 struct Identified {void* field0;void* field8;unsigned field10;int id;};
@@ -272,7 +272,7 @@ struct TESRegionGrassObjectList {void* field0;Node head;TESRegionGrassObject* TE
 TESRegionGrassObject* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int aiFind,int aiParentFind){Node* it=this!=0?&head:0;TESRegionGrassObject* result=0;while(it!=0 && it->Get()!=0){TESRegionGrassObject* object=it->Get();if(object->First()->id==aiFind && ((aiParentFind>=0 && object->Second()!=0 && object->Second()->id==aiParentFind)||(aiParentFind<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
 }   // namespace ns_TESRegionGrassObjectList_Find
 
-// @f4 0x140291a40
+// @f4 0x140291a40  shared/regions/TESRegionGrassObjectList.cpp:161
 namespace ns_TESRegionGrassObjectList_Copy {
 
 // src: Reasoned name for the list's node type.
@@ -349,7 +349,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
 }
 }   // namespace ns_TESRegionGrassObjectList_Copy
 
-// @f4 0x140291b70
+// @f4 0x140291b70  shared/regions/TESRegionGrassObjectList.cpp:189
 namespace ns_TESRegionGrassObjectList_MergeLists {
 struct Sample;
 struct SampleData;
@@ -426,7 +426,7 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_MergeLists(float afPrior
 }
 }   // namespace ns_TESRegionGrassObjectList_MergeLists
 
-// @f4 0x140291c50
+// @f4 0x140291c50  bscore/BSSimpleList.inl:40
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -514,7 +514,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList_scalar_deleting_dtor(TESRegio
 }
 }   // namespace ns_TESRegionGrassObjectList_scalar_deleting_dtor
 
-// @f4 0x140291dc0
+// @f4 0x140291dc0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESRegionGrassObject_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -568,7 +568,7 @@ void ListNode::BSSimpleList_TESRegionGrassObject_AddTail(void* const& value, Lis
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_AddTail
 
-// @f4 0x140291ef0
+// @f4 0x140291ef0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESRegionGrassObject_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -639,7 +639,7 @@ void BSSimpleList_TESRegionGrassObject_Remove(ListNode* list, void* const* item,
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_Remove
 
-// @f4 0x140292020
+// @f4 0x140292020  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESRegionGrassObject_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -678,7 +678,7 @@ void BSSimpleList_TESRegionGrassObject_RemoveAll(void** self, void (*apDeallocat
 }
 }   // namespace ns_BSSimpleList_TESRegionGrassObject_RemoveAll
 
-// @f4 0x1402920f0
+// @f4 0x1402920f0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionGrassObject_RemoveHead {
 struct Node { void* f0; Node* f8; };
 struct List { void* f0; Node* f8; };

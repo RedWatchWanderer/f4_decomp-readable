@@ -49,7 +49,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "enums/IO_TASK_PRIORITY.h"
 
-// @f4 0x140cdc280
+// @f4 0x140cdc280  game/savegame/BGSSaveLoadGame.cpp:869
 namespace ns_BGSSaveLoadGame_InitForms {
 class BGSLoadFormBuffer;
 class TESForm;
@@ -280,7 +280,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
 }
 }   // namespace ns_BGSSaveLoadGame_InitForms
 
-// @f4 0x140cdc9d0
+// @f4 0x140cdc9d0  game/savegame/BGSSaveLoadGame.cpp:1080
 namespace ns_BGSSaveLoadGame_UnloadForm {
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -693,7 +693,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 }
 }   // namespace ns_BGSSaveLoadGame_UnloadForm
 
-// @f4 0x140cdd070
+// @f4 0x140cdd070  game/savegame/BGSSaveLoadGame.cpp:1710
 namespace ns_BGSSaveLoadGame_RemoveChanges {
 
 
@@ -898,7 +898,7 @@ void BGSSaveLoadGame::RemoveChanges(TESForm* apForm)
 }
 }   // namespace ns_BGSSaveLoadGame_RemoveChanges
 
-// @f4 0x140cdf570
+// @f4 0x140cdf570  game/savegame/BGSSaveLoadGame.cpp:93
 namespace ns_BGSSaveLoadGame_SavePluginList {
 
 class BGSSaveGameBuffer
@@ -1052,7 +1052,7 @@ void BGSSaveLoadGame::SavePluginList(BGSSaveLoadFile* apFile)
 }
 }   // namespace ns_BGSSaveLoadGame_SavePluginList
 
-// @f4 0x140cdf6d0
+// @f4 0x140cdf6d0  game/savegame/BGSSaveLoadGame.cpp:129
 namespace ns_BGSSaveLoadGame_LoadPluginList {
 class BGSLoadGameBuffer;
 extern void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer *);
@@ -1151,7 +1151,7 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
 }
 }   // namespace ns_BGSSaveLoadGame_LoadPluginList
 
-// @f4 0x140ce0480
+// @f4 0x140ce0480  game/savegame/BGSSaveLoadGame.cpp:1598
 namespace ns_BGSSaveLoadGame_PerformQueuedMoveToEditorLocations {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1334,7 +1334,7 @@ void BGSSaveLoadGame::PerformQueuedMoveToEditorLocations()
 }
 }   // namespace ns_BGSSaveLoadGame_PerformQueuedMoveToEditorLocations
 
-// @f4 0x140ce0ed0
+// @f4 0x140ce0ed0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_SaveForm {
 class TESForm;
 struct TESFormVTable {
@@ -1399,7 +1399,7 @@ void BSTArray<SaveForm, BSScrapArrayAllocator>::ConstructItems<unsigned, BGSForm
 }
 }   // namespace ns_BSTArray_ConstructItems_SaveForm
 
-// @f4 0x140ce10f0
+// @f4 0x140ce10f0  bscore/BSTScatterTable.h:1520
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_GatherChangedFormsFunctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1557,7 +1557,7 @@ void BSTScatterTableBase<FormChangesTraits>::ForEachImpl<GatherChangedFormsFunct
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_GatherChangedFormsFunctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140ce1980
+// @f4 0x140ce1980  game/savegame/BGSSaveLoadChangesMap.h:181
 namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor {
 struct Object;
 
@@ -1588,7 +1588,7 @@ bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Objec
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor
 
-// @f4 0x140ce1aa0
+// @f4 0x140ce1aa0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame {
 struct HandleVal {
     uint32_t raw;
@@ -1665,7 +1665,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame
 
-// @f4 0x140ce2ca0
+// @f4 0x140ce2ca0  game/savegame/BGSSaveLoadReferencesMap.h:49
 namespace ns_BGSSaveLoadReferencesMap_AddMovedReference {
 struct Key {
     uint32_t value;
@@ -1710,7 +1710,7 @@ void BGSSaveLoadReferencesMap::AddMovedReference(uint32_t aiFormID)
 
 }   // namespace ns_BGSSaveLoadReferencesMap_AddMovedReference
 
-// @f4 0x140ce2d70
+// @f4 0x140ce2d70  game/savegame/BGSSaveLoadReferencesMap.h:53
 namespace ns_BGSSaveLoadReferencesMap_AddReference_BGSSaveLoadGame {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1758,7 +1758,7 @@ void DetectionManager::BGSSaveLoadReferencesMap_AddReference(uint32_t aiCellID, 
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_AddReference_BGSSaveLoadGame
 
-// @f4 0x140ce3500
+// @f4 0x140ce3500  game/savegame/BGSSaveLoadReferencesMap.h:50
 namespace ns_BGSSaveLoadReferencesMap_GetMovedReference {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -1811,7 +1811,7 @@ bool BGSSaveLoadReferencesMap::GetMovedReference(uint32_t aiFormID) {
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_GetMovedReference
 
-// @f4 0x140ce3bc0
+// @f4 0x140ce3bc0  game/savegame/BGSSaveLoadReferencesMap.h:51
 namespace ns_BGSSaveLoadReferencesMap_RemoveMovedReference {
 // src: PC_PDB_2019 0x140ce3bc0
 

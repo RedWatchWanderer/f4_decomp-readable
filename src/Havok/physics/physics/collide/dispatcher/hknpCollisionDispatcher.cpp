@@ -10,7 +10,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpBodyIdPair.h"
 
-// @f4 0x14176a090
+// @f4 0x14176a090  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.cpp:64
 namespace ns_hknpCollisionDispatcher_ctor {
 struct hknpCollisionDispatcher;
 struct Object2;
@@ -93,7 +93,7 @@ hknpCollisionDispatcher* hknpCollisionDispatcher_ctor(hknpCollisionDispatcher* a
 }
 }   // namespace ns_hknpCollisionDispatcher_ctor
 
-// @f4 0x14176a150
+// @f4 0x14176a150  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.cpp:108
 namespace ns_hknpCollisionDispatcher_dispatchBodyPairs {
 class hknpThreadSafetyCheck {
 public:
@@ -292,7 +292,7 @@ void hknpCollisionDispatcher::dispatchBodyPairs(
 }
 }   // namespace ns_hknpCollisionDispatcher_dispatchBodyPairs
 
-// @f4 0x14176a480
+// @f4 0x14176a480  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.cpp:26
 void hkErrStream_ctor(void* buffer, void* message, int size);
 void hkOstream_operator_shl_char_2(void* message, const char* text);
 int hkError_messageError(uint32_t id, void* message, const char* file, int line);
@@ -315,14 +315,14 @@ void unregisteredCacheCreator()
     hkErrStream_dtor(message);
 }
 
-// @f4 0x14176a4f0
+// @f4 0x14176a4f0  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.cpp:34
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void nullCacheCreator()
 {
 }
 
-// @f4 0x14176a560
+// @f4 0x14176a560  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserveExactly {
 struct HashSlot;
 struct HashTable;
@@ -352,7 +352,7 @@ LocalHashSlot* hkArrayBase_hknpCollisionCacheRange_reserveExactly(LocalHashTable
 }
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_reserveExactly
 
-// @f4 0x14176a5c0
+// @f4 0x14176a5c0  Havok/physics/physics/collide/dispatcher/hknpCollisionDispatcher.inl:32
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typeB,uint64_t world,uint64_t bodyA, uint64_t bodyB,uint64_t cacheWriter)
@@ -361,7 +361,7 @@ void hknpCollisionDispatcher_createCollisionCache(int64_t self,int typeA,int typ
   return;
 }
 
-// @f4 0x14176a670
+// @f4 0x14176a670  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly {
 // src: PDB 1.10.155
 struct hkResult {

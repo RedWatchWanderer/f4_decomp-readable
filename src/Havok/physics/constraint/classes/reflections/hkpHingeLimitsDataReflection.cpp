@@ -2,17 +2,17 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df21b0
+// @f4 0x141df21b0  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:87
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpHingeLimitsDataAtoms() {
 }
 
-// @f4 0x141df21c0
+// @f4 0x141df21c0  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:93
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpHingeLimitsDataAtoms() {
 }
 
-// @f4 0x141df2200
+// @f4 0x141df2200  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkpHingeLimitsData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthkpHingeLimitsData(hkpHingeLimitsData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpHingeLimitsData
 
-// @f4 0x141df2210
+// @f4 0x141df2210  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:151
 namespace ns_getVtablehkpHingeLimitsData {
 // src: PC_PDB_2019 0x141df2210
 
@@ -63,7 +63,7 @@ const void* getVtablehkpHingeLimitsData()
 }
 }   // namespace ns_getVtablehkpHingeLimitsData
 
-// @f4 0x141df2250
+// @f4 0x141df2250  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.h:81
 namespace ns_hkpHingeLimitsData_ctor_hkFinishLoadedObjectFlag {
 struct hkpHingeLimitsData;
 
@@ -83,7 +83,7 @@ void* hkpHingeLimitsData_ctor(hkpHingeLimitsData* apArg1)
 }
 }   // namespace ns_hkpHingeLimitsData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142b084d0
+// @f4 0x142b084d0  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:77
 extern unsigned char hkpHingeLimitsDataAtomsEnums[];
 extern unsigned char hkpHingeLimitsData_AtomsClass_Members[];
 extern unsigned char hkpHingeLimitsDataAtomsClass[];
@@ -95,7 +95,7 @@ void init_hkpHingeLimitsDataAtomsClass()
     hkClass_ctor(hkpHingeLimitsDataAtomsClass, "hkpHingeLimitsDataAtoms", 0, 144, 0, 0, hkpHingeLimitsDataAtomsEnums, 1, hkpHingeLimitsData_AtomsClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08540
+// @f4 0x142b08540  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:131
 extern unsigned char hkpHingeLimitsDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpHingeLimitsDataClass[];
@@ -107,7 +107,7 @@ void init_hkpHingeLimitsDataClass()
     hkClass_ctor(hkpHingeLimitsDataClass, "hkpHingeLimitsData", hkpConstraintDataClass, 176, 0, 0, 0, 0, hkpHingeLimitsDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b085b0
+// @f4 0x142b085b0  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:173
 extern const void* hkpHingeLimitsDataTypeInfo;
 extern const void* hkpHingeLimitsDataTypeInfo_m_scopedName;
 extern void (*hkpHingeLimitsDataTypeInfo_m_finishLoadedObjectFunction)();

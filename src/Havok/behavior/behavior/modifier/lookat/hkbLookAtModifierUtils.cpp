@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fd1c90
+// @f4 0x141fd1c90  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierUtils.cpp:23
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

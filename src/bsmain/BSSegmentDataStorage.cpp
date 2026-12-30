@@ -9,7 +9,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cf9be0
+// @f4 0x141cf9be0  bsmain/BSSegmentDataStorage.cpp:77
 class BSSegmentDataStorage;
 
 BSSegmentDataStorage* BSSegmentDataStorage_CreateClone(BSSegmentDataStorage* self)
@@ -17,13 +17,13 @@ BSSegmentDataStorage* BSSegmentDataStorage_CreateClone(BSSegmentDataStorage* sel
     return self;
 }
 
-// @f4 0x141cf9bf0
+// @f4 0x141cf9bf0  bsmain/BSSegmentDataStorage.cpp:87
 // Does nothing (an empty override or callback).
 void BSSegmentDataStorage_CopyMembers()
 {
 }
 
-// @f4 0x141cf9c00
+// @f4 0x141cf9c00  bsmain/BSSegmentDataStorage.cpp:32
 class Target_141cf9c00 {
 public:
     virtual void Slot00();
@@ -100,7 +100,7 @@ void* BSSegmentDataStorage_ApplyTo(const Object_141cf9c00* object, Target_141cf9
     return target->Slot60(object->value);
 }
 
-// @f4 0x141cf9c20
+// @f4 0x141cf9c20  bsmain/BSSegmentDataStorage.cpp:42
 namespace ns_BSSegmentDataStorage_Restore {
 class BSSubIndexTriShape;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* type);
@@ -120,7 +120,7 @@ extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* apObject)
 }
 }   // namespace ns_BSSegmentDataStorage_Restore
 
-// @f4 0x141cf9c60
+// @f4 0x141cf9c60  bsmain/BSSegmentDataStorage.cpp:57
 extern char BSSegmentDataStorage_TagS;
 
 void* NiObjectNET_GetExtraData(void* object, void* table);
@@ -131,7 +131,7 @@ bool BSSegmentDataStorage_HasExtra(void* object)
     return NiObjectNET_GetExtraData(object, &BSSegmentDataStorage_TagS) != 0;
 }
 
-// @f4 0x142af57f0
+// @f4 0x142af57f0  bsmain/BSSegmentDataStorage.cpp:25
 namespace ns_init_BSSegmentDataStorage_TagS {
 class BSFixedString;
 
@@ -148,7 +148,7 @@ void InitializeSEGDATAFixedString()
 }
 }   // namespace ns_init_BSSegmentDataStorage_TagS
 
-// @f4 0x142af5820
+// @f4 0x142af5820  bsmain/BSSegmentDataStorage.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSegmentDataStorage_ms_RTTI;

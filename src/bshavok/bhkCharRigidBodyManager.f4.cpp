@@ -4,7 +4,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x141dd40c0
+// @f4 0x141dd40c0  bshavok/bhkCharRigidBodyManager.cpp:83
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -125,7 +125,7 @@ bhkCharRigidBodyManager::~bhkCharRigidBodyManager()
 {
 }
 
-// @f4 0x141dd4ce0
+// @f4 0x141dd4ce0  bscore/BSTScatterTable.h:527
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;

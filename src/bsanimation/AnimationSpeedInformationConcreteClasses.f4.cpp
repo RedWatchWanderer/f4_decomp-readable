@@ -8,7 +8,7 @@
 #include "shared/AnimationSpeedContour.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x1416eecb0
+// @f4 0x1416eecb0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:42
 namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM {
 // src: PC_PDB_2019 0x1416eecb0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method and namespace names, the statics' names, layouts, virtual slots;
@@ -275,7 +275,7 @@ void AnimationSpeedInformationConcreteClasses::InitSDM()
 }
 }   // namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM
 
-// @f4 0x1416f0dd0
+// @f4 0x1416f0dd0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

@@ -7,7 +7,7 @@
 #include "Actor.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1406650e0
+// @f4 0x1406650e0  shared/formulas/GamePlayFormulas.cpp:1626
 extern "C" void* ExtraHealth_HealthPrefixData;
 extern "C" void* ExtraHealth_HealthPrefixData_5_pHealthGS;
 extern "C" float real_3f800000;
@@ -39,7 +39,7 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
     return xmm3;
 }
 
-// @f4 0x140665150
+// @f4 0x140665150  shared/formulas/GamePlayFormulas.cpp:1640
 namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus {
 struct TESGlobal
 {
@@ -95,7 +95,7 @@ float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, Actor* 
 }
 }   // namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus
 
-// @f4 0x140665370
+// @f4 0x140665370  shared/formulas/GamePlayFormulas.cpp:1753
 namespace ns_GamePlayFormulas_GetAdjustedScrapCount {
 class PlayerCharacter;
 

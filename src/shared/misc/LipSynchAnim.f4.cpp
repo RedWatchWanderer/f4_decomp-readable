@@ -7,7 +7,7 @@
 #include "types/LipSynchAnim.h"
 #include "types/BSIOStreamTraits.h"
 
-// @f4 0x1401d6300
+// @f4 0x1401d6300  shared/misc/LipSynchAnim.cpp:1360
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
 
 struct BSOStream {
@@ -117,7 +117,7 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
 }
 }   // namespace ns_LipSynchAnim_SaveToFile_BSOStream
 
-// @f4 0x1401d6af0
+// @f4 0x1401d6af0  shared/misc/LipSynchAnim.cpp:1916
 namespace ns_LipSynchAnimDB_InitSDM {
 // LipSynchAnimDB::InitSDM, ported from the InitSDM twins 0x1427b6750 and 0x1407cbd30 (registers two extensions)
 
@@ -161,7 +161,7 @@ void LipSynchAnimDB_InitSDM()
 }
 }   // namespace ns_LipSynchAnimDB_InitSDM
 
-// @f4 0x1401d7010
+// @f4 0x1401d7010  shared/misc/LipSynchAnim.cpp:1998
 namespace ns_LipSynchAnimDB_Demand_ID {
 // LipSynchAnimDB::Demand
 // src: PC_PDB_2019 0x1401d7010
@@ -390,7 +390,7 @@ BSResource::ErrorCode Demand(const BSResource::ID& arID, HandleType& arHandle) {
 } // namespace LipSynchAnimDB
 }   // namespace ns_LipSynchAnimDB_Demand_ID
 
-// @f4 0x1401d7270
+// @f4 0x1401d7270  shared/misc/LipSynchAnim.cpp:2048
 namespace ns_LipSynchAnimDB_LipAudioInterface_Request {
 class LipSynchAnim;
 
@@ -655,7 +655,7 @@ BSResource::ErrorCode LipSynchAnimDB::LipAudioInterface::Request(
 }
 }   // namespace ns_LipSynchAnimDB_LipAudioInterface_Request
 
-// @f4 0x1401d9d10
+// @f4 0x1401d9d10  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_LipSynchAnim {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -772,7 +772,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_LipSynchAnim
 
-// @f4 0x1401da1e0
+// @f4 0x1401da1e0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB {
 // src: PDB 1.10.155
 
@@ -860,7 +860,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB
 
-// @f4 0x1401da780
+// @f4 0x1401da780  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB {
 class BSFixedString {
 public:
@@ -1080,7 +1080,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB
 
-// @f4 0x1401daaa0
+// @f4 0x1401daaa0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_LipSynchAnim {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1231,7 +1231,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_LipSynchAnim
 
-// @f4 0x1401dad30
+// @f4 0x1401dad30  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1382,7 +1382,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim
 
-// @f4 0x1401db230
+// @f4 0x1401db230  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB {
 // A string whose storage is shared and lifetime-managed by the BSFixedString routines.
 class BSFixedString
@@ -1475,7 +1475,7 @@ int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(AnimDBBase* self, cons
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB
 
-// @f4 0x1401db330
+// @f4 0x1401db330  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_LipSynchAnim {
 class BSFixedString {
 public:
@@ -1585,7 +1585,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_LipSynchAnim
 
-// @f4 0x1401db3e0
+// @f4 0x1401db3e0  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_LipSynchAnim {
 class BSFixedString {
 public:

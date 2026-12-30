@@ -12,7 +12,7 @@
 #include "types/hknpEvent.h"
 #include "types/GrenadeProjectile.h"
 
-// @f4 0x140630c70
+// @f4 0x140630c70  shared/havok/FOCollisionListener.cpp:141
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_FOCollisionListener_OnContactImpulseEvent {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -321,7 +321,7 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
 }   // namespace ns_FOCollisionListener_OnContactImpulseEvent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1406314d0
+// @f4 0x1406314d0  shared/havok/FOCollisionListener.cpp:108
 namespace ns_FOCollisionListener_StoreObjectDamageHelper {
 class NiRefObject
 {

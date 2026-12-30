@@ -10,7 +10,7 @@
 #include "NiExtraData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141241c90
+// @f4 0x141241c90  game/ai/camera/AutoVanityState.cpp:80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

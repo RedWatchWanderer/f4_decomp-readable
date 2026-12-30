@@ -11,7 +11,7 @@
 #include "shared/ValueChainNode.h"
 #include "types/TESRegionData.h"
 
-// @f4 0x14028d4e0
+// @f4 0x14028d4e0  shared/regions/TESRegionDataList.cpp:23
 // Initializes an object by storing a byte then zeroing two pointers. // src: reasoned name
 
 struct Holder {
@@ -28,7 +28,7 @@ Holder* InitHolder(Holder* self, char marker)
     return self;
 }
 
-// @f4 0x14028d500
+// @f4 0x14028d500  shared/regions/TESRegionDataList.cpp:31
 namespace ns_TESRegionDataList_dtor {
 void TESRegionDataList_Clear(void*);
 void BSSimpleList_TESRegionData_dtor(void*);
@@ -40,7 +40,7 @@ void TESRegionDataList_dtor(void* apArg1)
 }
 }   // namespace ns_TESRegionDataList_dtor
 
-// @f4 0x14028d530
+// @f4 0x14028d530  shared/regions/TESRegionDataList.cpp:43
 namespace ns_TESRegionDataList_Add {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -98,7 +98,7 @@ bool TESRegionDataList::Add(TESRegionData* apData)
 }
 }   // namespace ns_TESRegionDataList_Add
 
-// @f4 0x14028d5f0
+// @f4 0x14028d5f0  shared/regions/TESRegionDataList.cpp:58
 namespace ns_TESRegionDataList_RemoveRDL_TESRegionData {
 struct TESRegionData
 {
@@ -199,7 +199,7 @@ found:
 }
 }   // namespace ns_TESRegionDataList_RemoveRDL_TESRegionData
 
-// @f4 0x14028d760
+// @f4 0x14028d760  shared/regions/TESRegionDataList.cpp:84
 namespace ns_TESRegionDataList_RemoveRDL_REGION_DATA_ID {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -285,7 +285,7 @@ bool TESRegionDataList::RemoveRDL(REGION_DATA_ID aRemove)
 }
 }   // namespace ns_TESRegionDataList_RemoveRDL_REGION_DATA_ID
 
-// @f4 0x14028d8c0
+// @f4 0x14028d8c0  shared/regions/TESRegionDataList.cpp:101
 namespace ns_TESRegionDataList_Clear {
 extern "C" int BSSimpleList_TESRegionData_ItemsInList(void* self);
 extern "C" void BSSimpleList_TESRegionData_RemoveAll(void* self, void* a, void* b);
@@ -332,7 +332,7 @@ extern "C" void TESRegionDataList_Clear(TESRegionDataList* self)
 }
 }   // namespace ns_TESRegionDataList_Clear
 
-// @f4 0x14028d9a0
+// @f4 0x14028d9a0  shared/regions/TESRegionDataList.cpp:120
 namespace ns_TESRegionDataList_Copy {
 struct TESRegionDataList;
 struct Object2;
@@ -442,7 +442,7 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
 }
 }   // namespace ns_TESRegionDataList_Copy
 
-// @f4 0x14028da80
+// @f4 0x14028da80  shared/regions/TESRegionDataList.cpp:147
 namespace ns_TESRegionDataList_Find {
 
 struct TESRegionDataList
@@ -469,7 +469,7 @@ TESRegionData*TESRegionDataList::Find(uint32_t aFind)
 }
 }   // namespace ns_TESRegionDataList_Find
 
-// @f4 0x14028daf0
+// @f4 0x14028daf0  shared/regions/TESRegionDataList.cpp:169
 
 struct TESRegionDataList
 {
@@ -493,7 +493,7 @@ bool TESRegionDataList::Validate()
     return false;
 }
 
-// @f4 0x14028db30
+// @f4 0x14028db30  shared/regions/TESRegionDataList.cpp:183
 struct Context;
 
 // A member of the list; its third virtual function detaches it, which makes the next member the first.
@@ -521,7 +521,7 @@ void TESRegionDataList_Initialize(MemberList* list, Context* context)
     }
 }
 
-// @f4 0x14028dba0
+// @f4 0x14028dba0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionData_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -576,7 +576,7 @@ Cls* Cls::BSSimpleList_TESRegionData_scalar_deleting_dtor(int flags)
 }
 }   // namespace ns_BSSimpleList_TESRegionData_scalar_deleting_dtor
 
-// @f4 0x14028dca0
+// @f4 0x14028dca0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESRegionData_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -612,7 +612,7 @@ void BSSimpleList_TESRegionData_AddHead(ValueChainNode* head, void** item, Value
 }
 }   // namespace ns_BSSimpleList_TESRegionData_AddHead
 
-// @f4 0x14028dd80
+// @f4 0x14028dd80  bscore/BSSimpleList.inl:218
 namespace ns_BSSimpleList_TESRegionData_ItemsInList {
 struct Node {
     uint64_t key;
@@ -631,7 +631,7 @@ uint32_t BSSimpleList_TESRegionData_ItemsInList(Node* node)
 }
 }   // namespace ns_BSSimpleList_TESRegionData_ItemsInList
 
-// @f4 0x14028dda0
+// @f4 0x14028dda0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESRegionData_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -702,7 +702,7 @@ void BSSimpleList_TESRegionData_Remove(ListNode* list, void* const* item, NodeDe
 }
 }   // namespace ns_BSSimpleList_TESRegionData_Remove
 
-// @f4 0x14028ded0
+// @f4 0x14028ded0  bscore/BSSimpleList.inl:19
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -739,7 +739,7 @@ void BSSimpleList_TESRegionData_RemoveAll(void** self, void (*fn)(void*, void*),
     self[0] = nullptr;
 }
 
-// @f4 0x14028dfa0
+// @f4 0x14028dfa0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionData_RemoveHead {
 struct ListNode
 {

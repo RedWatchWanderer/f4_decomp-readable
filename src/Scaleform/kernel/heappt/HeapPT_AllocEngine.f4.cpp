@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1422f5810
+// @f4 0x1422f5810  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:177
 namespace ns_Scaleform_HeapPT_AllocEngine_allocSegment {
 // src: PC_PDB_2019 0x1422f5810 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, virtual slots)
@@ -228,7 +228,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSegment
 
-// @f4 0x1422f5bf0
+// @f4 0x1422f5bf0  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:241
 namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentNoGranulator {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -748,7 +748,7 @@ HeapSegment* AllocEngine::allocSegmentNoGranulator(UPInt dataSize,
 }}
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentNoGranulator
 
-// @f4 0x1422f6410
+// @f4 0x1422f6410  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:583
 namespace ns_Scaleform_HeapPT_AllocEngine_freeSegmentTiny {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1155,7 +1155,7 @@ UPInt AllocEngine::GetUsedSpace() const
 }}
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_freeSegmentTiny
 
-// @f4 0x1422f65b0
+// @f4 0x1422f65b0  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:657
 namespace ns_Scaleform_HeapPT_AllocEngine_reallocSysDirect {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocEngine.cpp, AllocEngine::reallocSysDirect
 // src: PC_PDB_2019 0x1422f65b0

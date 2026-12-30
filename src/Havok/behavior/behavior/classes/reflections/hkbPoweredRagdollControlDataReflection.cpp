@@ -6,17 +6,17 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9ab0
+// @f4 0x141de9ab0  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlDataReflection.cpp:158
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbPoweredRagdollControlData() {
 }
 
-// @f4 0x141de9ac0
+// @f4 0x141de9ac0  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlDataReflection.cpp:164
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbPoweredRagdollControlData() {
 }
 
-// @f4 0x141de9ad0
+// @f4 0x141de9ad0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlData.h:47
 struct Obj
 {
     void* hkbPoweredRagdollControlData_ctor();
@@ -27,7 +27,7 @@ void* Obj::hkbPoweredRagdollControlData_ctor()
     return this;
 }
 
-// @f4 0x141de9ae0
+// @f4 0x141de9ae0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlData.h:20
 // src: PC_PDB_2019 0x141de9ae0
 class hkbPoweredRagdollControlData {
 public:
@@ -39,7 +39,7 @@ void * hkbPoweredRagdollControlData::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b01a20
+// @f4 0x142b01a20  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlDataReflection.cpp:148
 extern unsigned char hkbPoweredRagdollControlData_Default[];
 extern unsigned char hkbPoweredRagdollControlDataClass_Members[];
 extern unsigned char hkbPoweredRagdollControlDataClass[];

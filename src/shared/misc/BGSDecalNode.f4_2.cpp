@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x14018a600
+// @f4 0x14018a600  shared/misc/BGSDecalNode.cpp:34
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

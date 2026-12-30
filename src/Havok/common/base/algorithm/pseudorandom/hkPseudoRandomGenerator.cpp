@@ -11,7 +11,7 @@
 #include "fields/hkPseudoRandomGenerator.h"
 #include "shared/hkPseudoRandomGenerator.h"
 
-// @f4 0x141891cc0
+// @f4 0x141891cc0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:16
 extern float real_2f800000;
 
 float hkPseudoRandomGenerator_getRandReal01(int64_t self)
@@ -23,7 +23,7 @@ float hkPseudoRandomGenerator_getRandReal01(int64_t self)
   return (float)value1 * real_2f800000;
 }
 
-// @f4 0x141891cf0
+// @f4 0x141891cf0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:22
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -93,7 +93,7 @@ void hkPseudoRandomGenerator::getRandomRotation(hkRotationf& rotOut)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141891df0
+// @f4 0x141891df0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:35
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkPseudoRandomGenerator_getRandomRotation_hkQuaternionf {
@@ -124,7 +124,7 @@ void hkPseudoRandomGenerator::getRandomRotation(hkQuaternionf& rotOut)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141891ee0
+// @f4 0x141891ee0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:47
 namespace ns_hkPseudoRandomGenerator_getRandomVector11 {
 class hkPseudoRandomGenerator;
 
@@ -165,7 +165,7 @@ void hkPseudoRandomGenerator::getRandomVector11(hkVector4f& vecOut)
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVector11
 
-// @f4 0x141891f80
+// @f4 0x141891f80  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:56
 namespace ns_hkPseudoRandomGenerator_getRandomVectorRange_float {
 class hkPseudoRandomGenerator;
 
@@ -206,7 +206,7 @@ void hkPseudoRandomGenerator::getRandomVectorRange(float maxValue, hkVector4f& v
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange_float
 
-// @f4 0x141892040
+// @f4 0x141892040  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:66
 namespace ns_hkPseudoRandomGenerator_getRandomVector01 {
 float hkPseudoRandomGenerator_getRandReal01(void* generator);
 
@@ -227,7 +227,7 @@ void hkPseudoRandomGenerator_getRandomVector01(hkPseudoRandomGenerator* generato
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVector01
 
-// @f4 0x1418920a0
+// @f4 0x1418920a0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:74
 namespace ns_hkPseudoRandomGenerator_getRandomVectorRange {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -252,7 +252,7 @@ void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &min, const 
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange
 
-// @f4 0x1418920f0
+// @f4 0x1418920f0  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.cpp:81
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
 
@@ -275,7 +275,7 @@ void hkPseudoRandomGenerator::getRandomPointInTriangle(hkVector4f const& A, hkVe
     vecOut.m_quad = result;
 }
 
-// @f4 0x141892240
+// @f4 0x141892240  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:87
 extern const float real_40000000;   // 2.0f
 extern const float real_3f800000;   // 1.0f
 

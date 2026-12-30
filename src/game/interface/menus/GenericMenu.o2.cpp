@@ -13,7 +13,7 @@
 #include "types/UIMessage.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b34030
+// @f4 0x140b34030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -26,7 +26,7 @@ bool GenericMenu_lambda_f831fef2_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_f831fef2_operator_call
 
-// @f4 0x140b34050
+// @f4 0x140b34050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_f831fef2_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -42,7 +42,7 @@ bool GenericMenu_lambda_f831fef2_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_f831fef2_helper_func_cdecl
 
-// @f4 0x140b34080
+// @f4 0x140b34080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_afc4d249_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -55,7 +55,7 @@ bool GenericMenu_lambda_afc4d249_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_afc4d249_operator_call
 
-// @f4 0x140b340a0
+// @f4 0x140b340a0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -69,7 +69,7 @@ bool GenericMenu_lambda_afc4d249_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140b340f0
+// @f4 0x140b340f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_ab8470f8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -89,7 +89,7 @@ bool GenericMenu_lambda_ab8470f8_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_GenericMenu_lambda_ab8470f8_operator_call
 
-// @f4 0x140b34140
+// @f4 0x140b34140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_ab8470f8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -109,7 +109,7 @@ bool GenericMenu_lambda_ab8470f8_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_GenericMenu_lambda_ab8470f8_helper_func_cdecl
 
-// @f4 0x140b341c0
+// @f4 0x140b341c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_1f5b64dd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -122,7 +122,7 @@ bool GenericMenu_lambda_1f5b64dd_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_1f5b64dd_operator_call
 
-// @f4 0x140b341e0
+// @f4 0x140b341e0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -136,7 +136,7 @@ bool GenericMenu_lambda_1f5b64dd_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140b34210
+// @f4 0x140b34210  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_GenericMenu_g_pGenericMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -160,7 +160,7 @@ Registration* TMenuFactory_GenericMenu_g_pGenericMenuNameA_ctor(Registration* re
 }
 }   // namespace ns_TMenuFactory_GenericMenu_g_pGenericMenuNameA_ctor
 
-// @f4 0x140b34270
+// @f4 0x140b34270  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ctor {
 struct UI;
 struct UIPool;
@@ -184,7 +184,7 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* apfStaticU
 }
 }   // namespace ns_TMenuFactory_ctor
 
-// @f4 0x140b342d0
+// @f4 0x140b342d0  game/interface/menus/GenericMenu.h:75
 namespace ns_PipboyOpeningSequenceMenu_ctor {
 struct PipboyOpeningSequenceMenu
 {
@@ -293,7 +293,7 @@ void* ScriptCompiler_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140b34500
+// @f4 0x140b34500  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu {
 extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
@@ -346,7 +346,7 @@ PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_Create(UIMessage* arMessage
 }
 }   // namespace ns_TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu
 
-// @f4 0x142a83f80
+// @f4 0x142a83f80  game/interface/menus/GenericMenu.cpp:40
 void atexit_atonexit(void (*)());
 void atexit_GenericMenu_spPickRef();
 
@@ -355,7 +355,7 @@ void init_GenericMenu_spPickRef()
     atexit_atonexit(atexit_GenericMenu_spPickRef);
 }
 
-// @f4 0x142a83f90
+// @f4 0x142a83f90  game/interface/menus/GenericMenu.cpp:43
 namespace ns_init_GenericMenu_strAnim {
 struct GlobalObject;
 extern GlobalObject GenericMenu_strAnim;
@@ -371,7 +371,7 @@ int init_GenericMenu_strAnim()
 }
 }   // namespace ns_init_GenericMenu_strAnim
 
-// @f4 0x142a83fb0
+// @f4 0x142a83fb0  game/interface/menus/GenericMenu.cpp:44
 namespace ns_init_GenericMenu_strAnimClose {
 struct GlobalObject;
 extern GlobalObject GenericMenu_strAnimClose;
@@ -387,7 +387,7 @@ int init_GenericMenu_strAnimClose()
 }
 }   // namespace ns_init_GenericMenu_strAnimClose
 
-// @f4 0x142a83fd0
+// @f4 0x142a83fd0  game/interface/menus/GenericMenu.cpp:42
 namespace ns_init_GenericMenu_strPath {
 struct GlobalObject;
 extern GlobalObject GenericMenu_strPath;
@@ -403,7 +403,7 @@ int init_GenericMenu_strPath()
 }
 }   // namespace ns_init_GenericMenu_strPath
 
-// @f4 0x142a83ff0
+// @f4 0x142a83ff0  bscore/bscoremath.h:47
 extern float DEG_1_GenericMenu;
 extern float DEG_15_GenericMenu;
 
@@ -413,7 +413,7 @@ void init_DEG_15_GenericMenu()
     DEG_15_GenericMenu = DEG_1_GenericMenu * 15.0f;
 }
 
-// @f4 0x142a84010
+// @f4 0x142a84010  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_GenericMenu {
 extern float DEG_TO_RAD_GenericMenu;
 extern float DEG_1_GenericMenu;
@@ -424,7 +424,7 @@ void init_DEG_1_GenericMenu()
 }
 }   // namespace ns_init_DEG_1_GenericMenu
 
-// @f4 0x142a84030
+// @f4 0x142a84030  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_GenericMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -433,7 +433,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GenericMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GenericMenu, 0);
 }
 
-// @f4 0x142a84040
+// @f4 0x142a84040  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GenericMenu {
 extern float fHk2BSScaleSC_GenericMenu;
 extern float fBS2HkScaleSC_GenericMenu;
@@ -445,7 +445,7 @@ void init_bhkConvert_fBS2HkScaleSC_GenericMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GenericMenu
 
-// @f4 0x142a84060
+// @f4 0x142a84060  bspathfinding/MovementDefines.h:247
 extern float DEG_15_GenericMenu;
 extern float fMaxAngleToConsiderForwardC_GenericMenu;
 
@@ -454,7 +454,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_GenericMenu()
     fMaxAngleToConsiderForwardC_GenericMenu = DEG_15_GenericMenu;
 }
 
-// @f4 0x142a84080
+// @f4 0x142a84080  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_GenericMenu {
 extern float DEG_1_GenericMenu;
 extern float fSmallAngleS_GenericMenu;
@@ -465,7 +465,7 @@ void init_Movement_Constants_fSmallAngleS_GenericMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GenericMenu
 
-// @f4 0x142a840a0
+// @f4 0x142a840a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GenericMenu {
 extern float DEG_1_GenericMenu;
 extern float fSmallAngleSpeedS_GenericMenu;
@@ -476,7 +476,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_GenericMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GenericMenu
 
-// @f4 0x142a840c0
+// @f4 0x142a840c0  game/interface/menus/GenericMenu.cpp:37
 namespace ns_init_g_GenericMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -495,7 +495,7 @@ void init_g_GenericMenuFactory()
 }
 }   // namespace ns_init_g_GenericMenuFactory
 
-// @f4 0x142a84100
+// @f4 0x142a84100  game/interface/menus/GenericMenu.cpp:38
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
@@ -512,7 +512,7 @@ void init_g_PipboyOpeningSequenceMenuFactory()
     UI_RegisterMenu(p, "PipboyOpeningSequenceMenu", TMenuFactory_CreateMenu_PipboyOpeningSequenceMenu, 0);
 }
 
-// @f4 0x142a84140
+// @f4 0x142a84140  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GenericMenu {
 extern float fBS2HkScaleSC_GenericMenu;
 extern float vBS2HkScaleSC_GenericMenu;
@@ -528,7 +528,7 @@ void init_bhkConvert_vBS2HkScaleSC_GenericMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GenericMenu
 
-// @f4 0x142a84170
+// @f4 0x142a84170  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GenericMenu {
 extern float fHk2BSScaleSC_GenericMenu;
 extern float vHk2BSScaleSC_GenericMenu;

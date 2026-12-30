@@ -38,7 +38,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 
-// @f4 0x141cf5110
+// @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -89,7 +89,7 @@ NiObject* BSProceduralLightningController::CreateClone(NiCloningProcess& kClonin
 }
 }   // namespace ns_BSProceduralLightningController_CreateClone
 
-// @f4 0x141cf51d0
+// @f4 0x141cf51d0  bsmain/BSProceduralLightningController.cpp:504
 namespace ns_BSProceduralLightningController_CopyMembers {
 
 class NiObject  // src: RTTI
@@ -200,7 +200,7 @@ void BSProceduralLightningController::BSProceduralLightningController_CopyMember
 }
 }   // namespace ns_BSProceduralLightningController_CopyMembers
 
-// @f4 0x141cf52d0
+// @f4 0x141cf52d0  bsmain/BSProceduralLightningController.cpp:565
 namespace ns_BSProceduralLightningController_LoadBinary {
 // Loads a procedural lightning controller: its base controller's data, nine links, the two parts at +0x170 and
 // +0x178, then one more link.
@@ -264,7 +264,7 @@ void BSProceduralLightningController::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSProceduralLightningController_LoadBinary
 
-// @f4 0x141cf5340
+// @f4 0x141cf5340  bsmain/BSProceduralLightningController.cpp:600
 namespace ns_BSProceduralLightningController_LinkObject {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -373,7 +373,7 @@ void BSProceduralLightningController::LinkObject(NiStream& arStream)
 }
 }   // namespace ns_BSProceduralLightningController_LinkObject
 
-// @f4 0x141cf53e0
+// @f4 0x141cf53e0  bsmain/BSProceduralLightningController.cpp:636
 namespace ns_BSProceduralLightningController_RegisterStreamables {
 // Registers the lightning controller with the stream: its base class's objects, then each of its nine
 // interpolators and the object at +0x120 when present.
@@ -424,7 +424,7 @@ bool BSProceduralLightningController::BSProceduralLightningController_RegisterSt
 }
 }   // namespace ns_BSProceduralLightningController_RegisterStreamables
 
-// @f4 0x141cf5480
+// @f4 0x141cf5480  bsmain/BSProceduralLightningController.cpp:549
 namespace ns_BSProceduralLightningController_SaveBinary {
 // Types not in shared headers (flagged: Q5)
 
@@ -490,7 +490,7 @@ void BSProceduralLightningController_SaveBinary(BSProceduralLightningController*
 }
 }   // namespace ns_BSProceduralLightningController_SaveBinary
 
-// @f4 0x141cf5510
+// @f4 0x141cf5510  bsmain/BSProceduralLightningController.cpp:658
 namespace ns_BSProceduralLightningController_IsEqual {
 // Compares a lightning controller with another one of the same type.
 
@@ -597,7 +597,7 @@ bool BSProceduralLightningController::IsEqual(NiObject* apObject)
 }
 }   // namespace ns_BSProceduralLightningController_IsEqual
 
-// @f4 0x141cf5670
+// @f4 0x141cf5670  bsmain/BSProceduralLightningController.cpp:544
 namespace ns_BSProceduralLightningController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -642,7 +642,7 @@ void* AllocWithTag_141cf5670()
 }
 }   // namespace ns_BSProceduralLightningController_CreateObject
 
-// @f4 0x141cf5dc0
+// @f4 0x141cf5dc0  bsmain/BSProceduralLightningController.cpp:210
 namespace ns_BSProceduralLightningController_GetCtlrID {
 // Returns the string "ProcLightningController".  src: STRING "ProcLightningController"
 const char* GetProcLightningControllerName()
@@ -651,7 +651,7 @@ const char* GetProcLightningControllerName()
 }
 }   // namespace ns_BSProceduralLightningController_GetCtlrID
 
-// @f4 0x141cf5dd0
+// @f4 0x141cf5dd0  bsmain/BSProceduralLightningController.cpp:398
 namespace ns_BSProceduralLightningController_TargetIsRequiredType {
 struct BSProceduralLightningController;
 class NiObjectNET;
@@ -689,7 +689,7 @@ unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProce
 }
 }   // namespace ns_BSProceduralLightningController_TargetIsRequiredType
 
-// @f4 0x141cf5e00
+// @f4 0x141cf5e00  bsmain/BSProceduralLightningController.cpp:215
 namespace ns_BSProceduralLightningController_GetInterpolatorCount {
 class BSProceduralLightningController;
 
@@ -699,7 +699,7 @@ unsigned int BSProceduralLightningController_GetInterpolatorCount(const BSProced
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorCount
 
-// @f4 0x141cf5e10
+// @f4 0x141cf5e10  bsmain/BSProceduralLightningController.cpp:677
 namespace ns_BSProceduralLightningController_GetInterpolatorID {
 extern void *BSProceduralLightningController_InterpolatorTypesA[];
 
@@ -708,7 +708,7 @@ void *BSProceduralLightningController_GetInterpolatorID(void *, uint16_t ausInde
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorID
 
-// @f4 0x141cf5e30
+// @f4 0x141cf5e30  bsmain/BSProceduralLightningController.cpp:690
 namespace ns_BSProceduralLightningController_GetInterpolatorIndex {
 extern unsigned short NiInterpController_INVALID_INDEX;
 extern const char* BSProceduralLightningController_InterpolatorTypesA[9];
@@ -724,7 +724,7 @@ unsigned short __fastcall fn_141cf5e30(void* a1, const char* apID) {
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorIndex
 
-// @f4 0x141cf5ea0
+// @f4 0x141cf5ea0  bsmain/BSProceduralLightningController.cpp:706
 namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx {
 struct BSProceduralLightningController {
     virtual void unk000();
@@ -792,7 +792,7 @@ void BSProceduralLightningController_GetInterpolatorIndexFx(BSProceduralLightnin
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx
 
-// @f4 0x141cf5ed0
+// @f4 0x141cf5ed0  bsmain/BSProceduralLightningController.cpp:220
 namespace ns_BSProceduralLightningController_GetInterpolator {
 // The controller's interpolator at an index.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -817,7 +817,7 @@ NiInterpolator* BSProceduralLightningController::BSProceduralLightningController
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolator
 
-// @f4 0x141cf5ef0
+// @f4 0x141cf5ef0  bsmain/BSProceduralLightningController.cpp:223
 namespace ns_BSProceduralLightningController_SetInterpolator {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
@@ -853,7 +853,7 @@ void BSProceduralLightningController_SetInterpolator(BSProceduralLightningContro
 }
 }   // namespace ns_BSProceduralLightningController_SetInterpolator
 
-// @f4 0x141cf5f30
+// @f4 0x141cf5f30  bsmain/BSProceduralLightningController.cpp:226
 namespace ns_BSProceduralLightningController_CreatePoseInterpolator {
 class BSProceduralLightningController;
 
@@ -863,7 +863,7 @@ int BSProceduralLightningController_CreatePoseInterpolator(const BSProceduralLig
 }
 }   // namespace ns_BSProceduralLightningController_CreatePoseInterpolator
 
-// @f4 0x141cf5f40
+// @f4 0x141cf5f40  bsmain/BSProceduralLightningController.cpp:229
 namespace ns_BSProceduralLightningController_SynchronizePoseInterpolator {
 class BSProceduralLightningController;
 
@@ -872,7 +872,7 @@ void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLig
 }
 }   // namespace ns_BSProceduralLightningController_SynchronizePoseInterpolator
 
-// @f4 0x141cf5f50
+// @f4 0x141cf5f50  bsmain/BSProceduralLightningController.cpp:744
 namespace ns_BSProceduralLightningController_CreateBlendInterpolator {
 class BSProceduralLightningController;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -907,7 +907,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
 }
 }   // namespace ns_BSProceduralLightningController_CreateBlendInterpolator
 
-// @f4 0x141cf6000
+// @f4 0x141cf6000  bsmain/BSProceduralLightningController.cpp:232
 namespace ns_BSProceduralLightningController_GuaranteeTimeRange {
 class BSProceduralLightningController;
 
@@ -916,7 +916,7 @@ void BSProceduralLightningController_GuaranteeTimeRange(BSProceduralLightningCon
 }
 }   // namespace ns_BSProceduralLightningController_GuaranteeTimeRange
 
-// @f4 0x141cf6010
+// @f4 0x141cf6010  bsmain/BSProceduralLightningController.cpp:520
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1117,7 +1117,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     return;
 }
 
-// @f4 0x141cf6180
+// @f4 0x141cf6180  bsmain/BSProceduralLightningController.cpp:617
 namespace ns_BSProceduralLightningController_PostLinkObject {
 void NiObject_PostLinkObject();
 
@@ -1128,7 +1128,7 @@ void BSProceduralLightningController_PostLinkObject(void)
 }
 }   // namespace ns_BSProceduralLightningController_PostLinkObject
 
-// @f4 0x141cf6190
+// @f4 0x141cf6190  bsmain/BSProceduralLightningController.cpp:171
 namespace ns_BSProceduralLightningController_InitSDM {
 
 // The thread's current memory context id (a field of the thread-local block).
@@ -1208,7 +1208,7 @@ void BSProceduralLightningController::InitSDM(void (*aRemoveFunc)(NiAVObject*), 
 }
 }   // namespace ns_BSProceduralLightningController_InitSDM
 
-// @f4 0x141cf6280
+// @f4 0x141cf6280  bsmain/BSProceduralLightningController.cpp:181
 namespace ns_BSProceduralLightningController_KillSDM {
 extern "C" void BSTaskJobber_Shutdown(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Jobber;
@@ -1227,7 +1227,7 @@ extern "C" void BSProceduralLightningController_KillSDM()
 }
 }   // namespace ns_BSProceduralLightningController_KillSDM
 
-// @f4 0x141cf62c0
+// @f4 0x141cf62c0  bsmain/BSProceduralLightningController.cpp:187
 namespace ns_BSProceduralLightningController_Flush {
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
 void BSTaskJobber_Flush(void*);
@@ -1238,7 +1238,7 @@ void BSProceduralLightningController_Flush()
 }
 }   // namespace ns_BSProceduralLightningController_Flush
 
-// @f4 0x141cf62e0
+// @f4 0x141cf62e0  bsmain/BSProceduralLightningController.cpp:363
 namespace ns_BSProceduralLightningController_UpdateGenerationParams {
 struct NiInterpolator
 {
@@ -1317,7 +1317,7 @@ void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 }
 }   // namespace ns_BSProceduralLightningController_UpdateGenerationParams
 
-// @f4 0x141cf63a0
+// @f4 0x141cf63a0  bsmain/BSProceduralLightningController.cpp:379
 namespace ns_BSProceduralLightningController_UpdateProcessParams {
 class NiInterpolator
 {
@@ -1399,7 +1399,7 @@ void BSProceduralLightningController::UpdateProcessParams(float afScaledTime)
 }
 }   // namespace ns_BSProceduralLightningController_UpdateProcessParams
 
-// @f4 0x141cf6490
+// @f4 0x141cf6490  bsmain/BSProceduralLightningController.cpp:421
 namespace ns_BSProceduralLightningController_SendGeomEvent {
 uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
@@ -1413,7 +1413,7 @@ uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t self)
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
 
-// @f4 0x141cf64c0
+// @f4 0x141cf64c0  bsmain/BSProceduralLightningController.cpp:430
 namespace ns_BSProceduralLightningController_GetPropertyHolder {
 struct NiObject
 {
@@ -1469,7 +1469,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 }
 }   // namespace ns_BSProceduralLightningController_GetPropertyHolder
 
-// @f4 0x141cf6510
+// @f4 0x141cf6510  bsmain/BSProceduralLightningController.cpp:447
 namespace ns_BSProceduralLightningController_AddTasklet {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1544,7 +1544,7 @@ void BSProceduralLightningController::AddTasklet()
 }
 }   // namespace ns_BSProceduralLightningController_AddTasklet
 
-// @f4 0x141cf65f0
+// @f4 0x141cf65f0  bsmain/BSProceduralLightningController.cpp:474
 namespace ns_BSProceduralLightningController_SetTasklet {
 class BSTasklet
 {
@@ -1580,7 +1580,7 @@ void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
 }
 }   // namespace ns_BSProceduralLightningController_SetTasklet
 
-// @f4 0x141cf6660
+// @f4 0x141cf6660  bsmain/BSProceduralLightningController.cpp:544
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSProceduralLightningController_CreateObject();
 
@@ -1590,7 +1590,7 @@ void CreateNS_BSProceduralLightningController_Create(void)
     return;
 }
 
-// @f4 0x141cf6680
+// @f4 0x141cf6680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1612,7 +1612,7 @@ bool BSProceduralLightningController_lambda_97a38d9a_operator_call(HandleOwner* 
 }
 }   // namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call
 
-// @f4 0x141cf6710
+// @f4 0x141cf6710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1625,7 +1625,7 @@ bool BSProceduralLightningController_lambda_c31ab85c_operator_call(void*, void**
 }
 }   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_operator_call
 
-// @f4 0x141cf6730
+// @f4 0x141cf6730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1637,7 +1637,7 @@ bool BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl(void* aHa
 }
 }   // namespace ns_BSProceduralLightningController_lambda_c31ab85c_helper_func_cdecl
 
-// @f4 0x141cf6760
+// @f4 0x141cf6760  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1653,7 +1653,7 @@ void* BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141cf6780
+// @f4 0x141cf6780  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSProceduralGeometry {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1669,7 +1669,7 @@ void* BSTArray_ctor_BSProceduralGeometry(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSProceduralGeometry
 
-// @f4 0x141cf67c0
+// @f4 0x141cf67c0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1712,7 +1712,7 @@ LockedLists141CF67C0::LockedLists141CF67C0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor
 
-// @f4 0x141cf68e0
+// @f4 0x141cf68e0  bsmain/BSProceduralLightningController.cpp:70
 namespace ns_BSProceduralLightningTasklet_ctor {
 uint64_t BSTaskJobber_Task_ctor();
 uint64_t BSProceduralGeometry_Lightning_Instance_ctor(uint64_t);
@@ -1805,7 +1805,7 @@ Instance::Instance() : seed(0), start(0), end(0), geometry(0), shader(0), effect
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_ctor
 
-// @f4 0x141cf6a20
+// @f4 0x141cf6a20  bsmain/BSProceduralLightningController.cpp:162
 namespace ns_Jobber_ctor {
 extern "C" void BSTaskJobber_ctor(void* self, uint32_t first, uint32_t second);
 extern "C" uint8_t Jobber_vftable[];
@@ -1835,7 +1835,7 @@ Jobber* Jobber_ctor(Jobber* self)
 }
 }   // namespace ns_Jobber_ctor
 
-// @f4 0x141cf6ab0
+// @f4 0x141cf6ab0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBSProceduralGeomEvent;  // BSTEventSink<BSProceduralGeomEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1860,7 +1860,7 @@ void BSTEventSinkBSProceduralGeomEventPtrArray::BSTArray_BSTEventSink_BSProcedur
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141cf6af0
+// @f4 0x141cf6af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSProceduralGeometry {
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1977,7 +1977,7 @@ void Instance::BSProceduralGeometry_Lightning_Instance_dtor()
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_dtor
 
-// @f4 0x141cf6d20
+// @f4 0x141cf6d20  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1994,7 +1994,7 @@ OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCont
     return destination;
 }
 
-// @f4 0x141cf6d60
+// @f4 0x141cf6d60  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -2031,7 +2031,7 @@ RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCon
 }
 }   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2
 
-// @f4 0x141cf6da0
+// @f4 0x141cf6da0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2119,7 +2119,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Jobber_scalar_deleting_dtor
 
-// @f4 0x141cf6f90
+// @f4 0x141cf6f90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBSProceduralGeomEvent;  // BSTEventSink<BSProceduralGeomEvent>
 
@@ -2140,7 +2140,7 @@ void BSTEventSinkBSProceduralGeomEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSProceduralGeomEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cf6fc0
+// @f4 0x141cf6fc0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Jobber_Create {
 extern "C" void BSTaskJobber_ctor(void* self, uint32_t arg, uint32_t size);
 
@@ -2159,7 +2159,7 @@ void* Jobber_Init()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Jobber_Create
 
-// @f4 0x141cf7030
+// @f4 0x141cf7030  bsmain/BSProceduralLightningController.h:60
 namespace ns_BSProceduralLightningController_GetRTTI {
 class NiRTTI;
 class BSProceduralLightningController;
@@ -2172,7 +2172,7 @@ const NiRTTI* BSProceduralLightningController_GetRTTI(const BSProceduralLightnin
 }
 }   // namespace ns_BSProceduralLightningController_GetRTTI
 
-// @f4 0x141cf7040
+// @f4 0x141cf7040  bsmain/BSProceduralLightningController.cpp:137
 namespace ns_BSProceduralLightningTasklet_GetShape {
 struct BSDynamicTriShape
 {
@@ -2206,7 +2206,7 @@ void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** aspShape)
 }
 }   // namespace ns_BSProceduralLightningTasklet_GetShape
 
-// @f4 0x141cf7080
+// @f4 0x141cf7080  bsmain/BSProceduralLightningController.cpp:76
 namespace ns_BSProceduralLightningTasklet_IncRef {
 struct BSProceduralLightningTasklet {
     char unk00[0xbc];
@@ -2221,7 +2221,7 @@ long BSProceduralLightningTasklet::IncRef()
 }
 }   // namespace ns_BSProceduralLightningTasklet_IncRef
 
-// @f4 0x141cf7090
+// @f4 0x141cf7090  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct JobberDispatch;
 struct JobberStorage {
@@ -2245,7 +2245,7 @@ void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x141cf70e0
+// @f4 0x141cf70e0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_Jobber {
 extern "C" void BSTaskJobber_ctor(void* self, uint32_t a, uint32_t b);
 extern "C" void* Jobber_vftable;
@@ -2263,7 +2263,7 @@ extern "C" void BSTSingletonSDMBase_InitSDM_Jobber()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_Jobber
 
-// @f4 0x141cf7130
+// @f4 0x141cf7130  bsmain/BSProceduralLightningController.cpp:715
 namespace ns_BSProceduralLightningController_InterpolatorIsCorrectType {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct LightningRTTI {
@@ -2330,7 +2330,7 @@ bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller
 }
 }   // namespace ns_BSProceduralLightningController_InterpolatorIsCorrectType
 
-// @f4 0x141cf71a0
+// @f4 0x141cf71a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM {
 class Jobber
 {
@@ -2350,7 +2350,7 @@ void BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_Jobber_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x141cf71d0
+// @f4 0x141cf71d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_Jobber {
 // `anonymous_namespace'::Jobber: the singleton object (destroyed through its virtual destructor).
 class Jobber {
@@ -2376,7 +2376,7 @@ void Anonymous_namespace_JobberSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_Jobber
 
-// @f4 0x141cf7200
+// @f4 0x141cf7200  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2518,7 +2518,7 @@ void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify
 
-// @f4 0x142af54d0
+// @f4 0x142af54d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController();
 void atexit_atonexit(void (*cleanup)());
@@ -2530,7 +2530,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralLightningController
 
-// @f4 0x142af54e0
+// @f4 0x142af54e0  bsmain/BSProceduralLightningController.cpp:152
 namespace ns_init_BSProceduralLightningController_ms_RTTI {
 struct Obj { uint8_t unknown0[8]; };
 extern Obj BSProceduralLightningController_ms_RTTI;

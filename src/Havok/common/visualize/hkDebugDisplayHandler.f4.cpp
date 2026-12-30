@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419cf5d0
+// @f4 0x1419cf5d0  Havok/common/visualize/hkDebugDisplayHandler.cpp:19
 namespace ns_hkDebugDisplayHandler_addGeometry {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -86,7 +86,7 @@ hkResult hkDebugDisplayHandler::addGeometry(hkDisplayGeometry* geometry, hkUlong
 }
 }   // namespace ns_hkDebugDisplayHandler_addGeometry
 
-// @f4 0x1419d05c0
+// @f4 0x1419d05c0  Havok/common/visualize/hkDebugDisplayHandler.cpp:218
 namespace ns_hkDebugDisplayHandler_addGeometryLazily {
 // Havok 2014.1 hkGeometry.h
 struct hkGeometry

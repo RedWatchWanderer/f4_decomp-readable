@@ -8,7 +8,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/BSBound.h"
 
-// @f4 0x141d9c8d0
+// @f4 0x141d9c8d0  bshavok/bhkCharacterController.cpp:1419
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

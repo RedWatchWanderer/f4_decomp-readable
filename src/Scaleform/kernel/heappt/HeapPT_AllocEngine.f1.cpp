@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_AllocEngine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f4710
+// @f4 0x1422f4710  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:65
 namespace ns_Scaleform_HeapPT_AllocEngine_ctor {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

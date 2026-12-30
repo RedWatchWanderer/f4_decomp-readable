@@ -3,13 +3,13 @@
 #include "shared/CriticalSection.h"
 #include "types/BSCriticalSection.h"
 
-// @f4 0x141b15970
+// @f4 0x141b15970  bscore/win32/BSThread_Win32.cpp:56
 // Does nothing (an empty override or callback).
 void SetThreadName_ulong_char()
 {
 }
 
-// @f4 0x141b15980
+// @f4 0x141b15980  bscore/win32/BSThread_Win32.cpp:60
 namespace ns_BSThread_ctor {
 extern "C" void* BSThread_vftable;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
@@ -40,7 +40,7 @@ extern "C" BSThread* BSThread_ctor(BSThread* self)
 }
 }   // namespace ns_BSThread_ctor
 
-// @f4 0x141b159c0
+// @f4 0x141b159c0  bscore/win32/BSThread_Win32.cpp:69
 namespace ns_BSThread_dtor {
 extern "C" void* BSThread_vftable;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
@@ -70,7 +70,7 @@ extern "C" void BSThread_dtor(BSThread* self)
 }
 }   // namespace ns_BSThread_dtor
 
-// @f4 0x141b15a30
+// @f4 0x141b15a30  bscore/win32/BSThread_Win32.cpp:92
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentThread(void);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attrs, unsigned long long stackSize, unsigned long (__stdcall* start)(void*), void* param, unsigned long flags, unsigned long* threadId);
@@ -129,7 +129,7 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
     return result;
 }
 
-// @f4 0x141b15b20
+// @f4 0x141b15b20  bscore/win32/BSThread_Win32.cpp:124
 namespace ns_BSThread_Close {
 
 // Takes the critical section.  src: Win32
@@ -165,7 +165,7 @@ void LockedHandle_Close(BSThread* self)
 }
 }   // namespace ns_BSThread_Close
 
-// @f4 0x141b15b70
+// @f4 0x141b15b70  bscore/win32/BSThread_Win32.cpp:166
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
 
 // src: Windows import (ExitThread); ends the calling thread with the code. Name unknown.
@@ -174,13 +174,13 @@ void BSThread_Exit(void* unused, unsigned long exitCode)
     ExitThread(exitCode);
 }
 
-// @f4 0x141b15b90
+// @f4 0x141b15b90  bscore/win32/BSThread_Win32.cpp:149
 // Does nothing (an empty override or callback).
 void BSThread_SetThreadProcessor()
 {
 }
 
-// @f4 0x141b15ba0
+// @f4 0x141b15ba0  bscore/win32/BSThread_Win32.cpp:159
 namespace ns_BSThread_SetThreadPriority {
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int priority);
 
@@ -200,13 +200,13 @@ void BSThread_SetThreadPriority(BSThread* thread, int aiPriority)
 }
 }   // namespace ns_BSThread_SetThreadPriority
 
-// @f4 0x141b15bc0
+// @f4 0x141b15bc0  bscore/win32/BSThread_Win32.cpp:141
 // Does nothing (an empty override or callback).
 void BSThread_SetName()
 {
 }
 
-// @f4 0x141b15bd0
+// @f4 0x141b15bd0  bscore/win32/BSThread_Win32.cpp:80
 void BSThread_CallThreadProc();
 
 void cThreadProc(void)

@@ -39,7 +39,7 @@
 #include "types/BGSBaseAlias.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a64d70
+// @f4 0x140a64d70  game/interface/hud/HUDNotificationsModel.cpp:84
 namespace ns_HUDNotificationsModel_ctor {
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
@@ -372,7 +372,7 @@ HUDNotificationsModel::HUDNotificationsModel()
 }
 }   // namespace ns_HUDNotificationsModel_ctor
 
-// @f4 0x140a658d0
+// @f4 0x140a658d0  game/interface/hud/HUDNotificationsModel.cpp:697
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDExperienceUpdateEvent {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -408,7 +408,7 @@ uint32_t Obj::target(const float* v) {
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDExperienceUpdateEvent
 
-// @f4 0x140a65970
+// @f4 0x140a65970  game/interface/hud/HUDNotificationsModel.cpp:102
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDModeEvent {
 extern "C" void HUDModes_OnHUDModesChanged(void* self, void* arg);
 
@@ -433,7 +433,7 @@ extern "C" uint32_t HUDNotificationsModel_ProcessEvent(HUDNotificationsModel* se
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDModeEvent
 
-// @f4 0x140a659d0
+// @f4 0x140a659d0  game/interface/hud/HUDNotificationsModel.cpp:217
 namespace ns_HUDNotificationsModel_UpdateNotificationVignette {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSFixedString_dtor(void* self);
@@ -485,7 +485,7 @@ extern "C" void HUDNotificationsModel_UpdateNotificationVignette(HUDNotification
 }
 }   // namespace ns_HUDNotificationsModel_UpdateNotificationVignette
 
-// @f4 0x140a65a80
+// @f4 0x140a65a80  game/interface/hud/HUDNotificationsModel.cpp:248
 namespace ns_HUDNotificationsModel_UpdateObjectivesVignette {
 namespace nsHUDTypes {
 struct ObjectiveData;
@@ -630,7 +630,7 @@ void HUDNotificationsModel::UpdateObjectivesVignette()
 }
 }   // namespace ns_HUDNotificationsModel_UpdateObjectivesVignette
 
-// @f4 0x140a65b90
+// @f4 0x140a65b90  game/interface/hud/HUDNotificationsModel.cpp:315
 namespace ns_HUDNotificationsModel_UpdateQuestVignette {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
@@ -671,7 +671,7 @@ uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 }
 }   // namespace ns_HUDNotificationsModel_UpdateQuestVignette
 
-// @f4 0x140a66a70
+// @f4 0x140a66a70  game/interface/hud/HUDNotificationsModel.cpp:704
 namespace ns_HUDNotificationsModel_CanDisplayXPChange {
 // src: reasoned name. What is matched: a required flag at +0xc.
 struct ExperienceModelData {
@@ -696,7 +696,7 @@ bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData
 }
 }   // namespace ns_HUDNotificationsModel_CanDisplayXPChange
 
-// @f4 0x140a66ab0
+// @f4 0x140a66ab0  game/interface/hud/HUDNotificationsModel.cpp:600
 namespace ns_HUDNotificationsModel_OnExperienceRollupComplete {
 struct XPChangeData {
     XPChangeData(unsigned level, float previousExperience, float experienceDelta, bool syncWithNotification);
@@ -841,7 +841,7 @@ void HUDNotificationsModel::OnExperienceRollupComplete()
 }
 }   // namespace ns_HUDNotificationsModel_OnExperienceRollupComplete
 
-// @f4 0x140a66c90
+// @f4 0x140a66c90  game/interface/hud/HUDNotificationsModel.cpp:635
 namespace ns_HUDNotificationsModel_OnNextExperienceDisplayed {
 struct HUDNotificationsModel {
     uint8_t unk000[0x250];
@@ -882,7 +882,7 @@ void HUDNotificationsModel::OnNextExperienceDisplayed(bool aExperienceMeterCurre
 }
 }   // namespace ns_HUDNotificationsModel_OnNextExperienceDisplayed
 
-// @f4 0x140a66d00
+// @f4 0x140a66d00  game/interface/hud/HUDNotificationsModel.cpp:648
 namespace ns_HUDNotificationsModel_SetSyncedXPUpdate {
 extern float real_3a83126f;
 
@@ -918,7 +918,7 @@ void HUDNotificationsModel::SetSyncedXPUpdate(const float* arXPChange, unsigned 
 }
 }   // namespace ns_HUDNotificationsModel_SetSyncedXPUpdate
 
-// @f4 0x140a66ec0
+// @f4 0x140a66ec0  game/interface/hud/HUDNotificationsModel.cpp:676
 namespace ns_HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t a);
 extern "C" bool HUDNotificationsModel_IsShowingXP(void* self);
@@ -962,7 +962,7 @@ extern "C" bool HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP(Cls* 
 }
 }   // namespace ns_HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP
 
-// @f4 0x140a66f60
+// @f4 0x140a66f60  game/interface/hud/HUDNotificationsModel.cpp:682
 // src: reasoned name. The handle checked for validity.
 class CheckedHandle {
 public:
@@ -985,7 +985,7 @@ bool HandleOwner::HUDNotificationsModel_IsFrontXPChange() const
     return count && handle->XPChangeData_operator_eq();
 }
 
-// @f4 0x140a67050
+// @f4 0x140a67050  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1012,7 +1012,7 @@ uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(Slo
     return 1;
 }
 
-// @f4 0x140a67080
+// @f4 0x140a67080  shared/tesforms/character/BGSBaseAlias.h:166
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -1024,7 +1024,7 @@ uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(BGSBaseAlias* o
     return 1;
 }
 
-// @f4 0x140a67130
+// @f4 0x140a67130  game/interface/hud/HUDNotificationsModel.cpp:140
 namespace ns_HUDNotificationsModel_lambda_f313a7d9_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -1072,7 +1072,7 @@ bool HUDNotificationsModel_lambda_f313a7d9_operator_call(LockedFlagReader_118_11
 }
 }   // namespace ns_HUDNotificationsModel_lambda_f313a7d9_operator_call
 
-// @f4 0x140a671b0
+// @f4 0x140a671b0  game/interface/hud/HUDNotificationsModel.cpp:143
 namespace ns_HUDNotificationsModel_lambda_0cb0d514_operator_call {
 
 // Tests whether one HUD notification is a quest notification.  src: PDB 1.10.155
@@ -1121,7 +1121,7 @@ char QuestNotificationPredicate::operator()() const
 }
 }   // namespace ns_HUDNotificationsModel_lambda_0cb0d514_operator_call
 
-// @f4 0x140a67230
+// @f4 0x140a67230  game/interface/hud/HUDNotificationsModel.cpp:149
 namespace ns_HUDNotificationsModel_lambda_7adbdffe_operator_call {
 // addr: 0x140a67230
 // src: public symbol name, PC_PDB_2019 0x140a67230
@@ -1143,7 +1143,7 @@ bool Arr::AnyMatch() const {
 bool HUDNotificationsModel_lambda_7adbdffe_operator_call(Ref** self) { return (*self)->p->AnyMatch(); }
 }   // namespace ns_HUDNotificationsModel_lambda_7adbdffe_operator_call
 
-// @f4 0x140a67320
+// @f4 0x140a67320  game/interface/hud/HUDNotificationsModel.cpp:153
 namespace ns_HUDNotificationsModel_lambda_a798ac73_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -1197,7 +1197,7 @@ bool HUDNotificationsModel_lambda_a798ac73_operator_call(LockedStateReader_184_1
 }
 }   // namespace ns_HUDNotificationsModel_lambda_a798ac73_operator_call
 
-// @f4 0x140a673b0
+// @f4 0x140a673b0  game/interface/hud/HUDNotificationsModel.cpp:154
 namespace ns_HUDNotificationsModel_lambda_1beeb77a_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -1251,7 +1251,7 @@ bool HUDNotificationsModel_lambda_1beeb77a_operator_call(LockedStateReader_19c_1
 }
 }   // namespace ns_HUDNotificationsModel_lambda_1beeb77a_operator_call
 
-// @f4 0x140a67460
+// @f4 0x140a67460  game/interface/hud/HUDNotificationsModel.cpp:160
 namespace ns_HUDNotificationsModel_lambda_00dd95b4_operator_call {
 struct Object;
 struct Object2;
@@ -1432,7 +1432,7 @@ bool HUDNotificationsModel_lambda_00dd95b4_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDNotificationsModel_lambda_00dd95b4_operator_call
 
-// @f4 0x140a67590
+// @f4 0x140a67590  game/interface/hud/HUDNotificationsModel.cpp:171
 namespace ns_HUDNotificationsModel_lambda_ac7b54ec_operator_call {
 // src: reasoned name. An object whose first field is its name text.
 struct NamedText {
@@ -1454,7 +1454,7 @@ PooledName* HUDNotificationsModel_lambda_ac7b54ec_operator_call(const NamedText*
 }
 }   // namespace ns_HUDNotificationsModel_lambda_ac7b54ec_operator_call
 
-// @f4 0x140a675f0
+// @f4 0x140a675f0  game/interface/hud/HUDNotificationsModel.cpp:182
 namespace ns_HUDNotificationsModel_lambda_f9bdea5a_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -1502,7 +1502,7 @@ bool HUDNotificationsModel_lambda_f9bdea5a_operator_call(LockedFlagReader_d0_c8*
 }
 }   // namespace ns_HUDNotificationsModel_lambda_f9bdea5a_operator_call
 
-// @f4 0x140a676c0
+// @f4 0x140a676c0  game/interface/hud/HUDNotificationsModel.cpp:184
 namespace ns_HUDNotificationsModel_lambda_e1192457_operator_call {
 // HUDNotificationsModel_lambda_e1192457_operator_call: a closure's test: true when its cached flag is set and nsHUDNotifications_IsQuestNotification accepts the target's part at
 // +0x30 of the object at +0x98. The flag is worked out once, as "the cached count is above 0", and the count is read
@@ -1593,7 +1593,7 @@ bool FlagTest::HUDNotificationsModel_lambda_e1192457_operator_call()
 }
 }   // namespace ns_HUDNotificationsModel_lambda_e1192457_operator_call
 
-// @f4 0x140a67760
+// @f4 0x140a67760  game/interface/hud/HUDNotificationsModel.cpp:185
 namespace ns_HUDNotificationsModel_lambda_5a4d9b69_operator_call {
 // HUDNotificationsModel data used by the cached notification count.  // src: PDB 1.10.155
 struct NotificationModel
@@ -1667,7 +1667,7 @@ bool HUDNotificationsModel_lambda_5a4d9b69_operator_call(NotificationLambda* ctx
 }
 }   // namespace ns_HUDNotificationsModel_lambda_5a4d9b69_operator_call
 
-// @f4 0x140a67800
+// @f4 0x140a67800  game/interface/hud/HUDNotificationsModel.cpp:186
 namespace ns_HUDNotificationsModel_lambda_b38698cc_operator_call {
 // HUDNotificationsModel_lambda_b38698cc_operator_call: a closure's test: true when its cached flag is set and nsHUDNotifications_IsLocationDiscoveredNotification accepts the target's part at
 // +0x30 of the object at +0x98. The flag is worked out once, as "the cached count is above 0", and the count is read
@@ -1758,7 +1758,7 @@ bool FlagTest::HUDNotificationsModel_lambda_b38698cc_operator_call()
 }
 }   // namespace ns_HUDNotificationsModel_lambda_b38698cc_operator_call
 
-// @f4 0x140a678a0
+// @f4 0x140a678a0  game/interface/hud/HUDNotificationsModel.cpp:188
 namespace ns_HUDNotificationsModel_lambda_8228188a_operator_call {
 struct Object;
 struct Type1_0;
@@ -1832,7 +1832,7 @@ unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis
 }
 }   // namespace ns_HUDNotificationsModel_lambda_8228188a_operator_call
 
-// @f4 0x140a67940
+// @f4 0x140a67940  game/interface/hud/HUDNotificationsModel.cpp:194
 namespace ns_HUDNotificationsModel_lambda_3d999aff_operator_call {
 struct Object;
 struct Object2;
@@ -1967,7 +1967,7 @@ bool HUDNotificationsModel_lambda_3d999aff_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDNotificationsModel_lambda_3d999aff_operator_call
 
-// @f4 0x140a67a20
+// @f4 0x140a67a20  game/interface/hud/HUDNotificationsModel.cpp:206
 namespace ns_HUDNotificationsModel_lambda_7e4df549_operator_call {
 struct Object;
 struct Object2;
@@ -2078,7 +2078,7 @@ bool HUDNotificationsModel_lambda_7e4df549_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDNotificationsModel_lambda_7e4df549_operator_call
 
-// @f4 0x140a67b00
+// @f4 0x140a67b00  game/interface/hud/HUDNotificationsModel.cpp:509
 namespace ns_HUDNotificationsModel_lambda_f971ccf4_operator_call {
 struct TESQuest;
 
@@ -2139,7 +2139,7 @@ bool HUDNotificationsModel_lambda_f971ccf4_operator_call(NotificationCapture* se
 }
 }   // namespace ns_HUDNotificationsModel_lambda_f971ccf4_operator_call
 
-// @f4 0x140a67b70
+// @f4 0x140a67b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDNotificationsModel_lambda_e17b9097_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2153,7 +2153,7 @@ bool HUDNotificationsModel_lambda_e17b9097_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_HUDNotificationsModel_lambda_e17b9097_operator_call
 
-// @f4 0x140a67bf0
+// @f4 0x140a67bf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDNotificationsModel_lambda_3f1edebe_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2167,7 +2167,7 @@ bool HUDNotificationsModel_lambda_3f1edebe_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_HUDNotificationsModel_lambda_3f1edebe_operator_call
 
-// @f4 0x140a67c80
+// @f4 0x140a67c80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationsModel_lambda_308d7cf7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2187,7 +2187,7 @@ bool HUDNotificationsModel_lambda_308d7cf7_operator_call(void* context, ManagedO
 }
 }   // namespace ns_HUDNotificationsModel_lambda_308d7cf7_operator_call
 
-// @f4 0x140a67cd0
+// @f4 0x140a67cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationsModel_lambda_308d7cf7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2207,7 +2207,7 @@ bool HUDNotificationsModel_lambda_308d7cf7_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_HUDNotificationsModel_lambda_308d7cf7_helper_func_cdecl
 
-// @f4 0x140a67d50
+// @f4 0x140a67d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationsModel_lambda_58f7649e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2220,7 +2220,7 @@ bool HUDNotificationsModel_lambda_58f7649e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDNotificationsModel_lambda_58f7649e_operator_call
 
-// @f4 0x140a67d70
+// @f4 0x140a67d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationsModel_lambda_58f7649e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -2232,7 +2232,7 @@ bool HUDNotificationsModel_lambda_58f7649e_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDNotificationsModel_lambda_58f7649e_helper_func_cdecl
 
-// @f4 0x140a67f60
+// @f4 0x140a67f60  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_ExperienceModelData {
 // Arena-backed entry list.  src: reasoned from BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve (bump allocator,
 // count at +0x30) and ExperienceModelData_ctor (fills a 0x28-byte entry).
@@ -2260,7 +2260,7 @@ int BSTObjectArena_Add_ExperienceModelData(EntryArena* arena, const EntryData* a
 }
 }   // namespace ns_BSTObjectArena_Add_ExperienceModelData
 
-// @f4 0x140a67fa0
+// @f4 0x140a67fa0  bscore/BSTOptional.h:106
 namespace ns_ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -2318,7 +2318,7 @@ bool Obj::ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent(uint32_
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent
 
-// @f4 0x140a684c0
+// @f4 0x140a684c0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ObjectiveData {
 class BSFixedString;
 class BSFixedStringCS;
@@ -2376,7 +2376,7 @@ void BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator>::ConstructItems<
 }
 }   // namespace ns_BSTArray_ConstructItems_ObjectiveData
 
-// @f4 0x140a685f0
+// @f4 0x140a685f0  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDNotificationEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2394,7 +2394,7 @@ int32_t Find_HUDNotificationEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 }
 }   // namespace ns_Find_HUDNotificationEvent_ArrayEqualFunctor
 
-// @f4 0x140a68640
+// @f4 0x140a68640  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDNotificationEvent {
 struct PointerArray {
     void** elements;
@@ -2414,7 +2414,7 @@ int32_t Find_BSTEventSink_HUDNotificationEvent(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_HUDNotificationEvent
 
-// @f4 0x140a68690
+// @f4 0x140a68690  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2432,7 +2432,7 @@ int32_t Find_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor(B
 }
 }   // namespace ns_Find_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor
 
-// @f4 0x140a686e0
+// @f4 0x140a686e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct PointerArray {
     void** elements;
@@ -2452,7 +2452,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective(Pointe
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a68730
+// @f4 0x140a68730  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2470,7 +2470,7 @@ int32_t Find_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor(
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a68780
+// @f4 0x140a68780  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 struct PointerArray {
     void** elements;
@@ -2490,7 +2490,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent(Point
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a687d0
+// @f4 0x140a687d0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2508,7 +2508,7 @@ int32_t Find_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor(BST
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a68820
+// @f4 0x140a68820  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct PointerArray {
     void** elements;
@@ -2528,7 +2528,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent(PointerA
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a68870
+// @f4 0x140a68870  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2546,7 +2546,7 @@ int32_t Find_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor(BSTPoin
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor
 
-// @f4 0x140a688c0
+// @f4 0x140a688c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent {
 struct PointerArray {
     void** elements;
@@ -2566,7 +2566,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent(PointerArray
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a68910
+// @f4 0x140a68910  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2584,7 +2584,7 @@ int32_t Find_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor(BSTPo
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor
 
-// @f4 0x140a68960
+// @f4 0x140a68960  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent {
 struct PointerArray {
     void** elements;
@@ -2604,7 +2604,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent(PointerArr
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a689b0
+// @f4 0x140a689b0  bscore/bstarrayalg.h:197
 namespace ns_Find_CanDisplayNextHUDObjective_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2622,7 +2622,7 @@ int32_t Find_CanDisplayNextHUDObjective_ArrayEqualFunctor(BSTPointerArray* arArr
 }
 }   // namespace ns_Find_CanDisplayNextHUDObjective_ArrayEqualFunctor
 
-// @f4 0x140a68a00
+// @f4 0x140a68a00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CanDisplayNextHUDObjective {
 struct PointerArray {
     void** elements;
@@ -2642,7 +2642,7 @@ int32_t Find_BSTEventSink_CanDisplayNextHUDObjective(PointerArray* arArray, void
 }
 }   // namespace ns_Find_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a68a50
+// @f4 0x140a68a50  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDExperienceUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2660,7 +2660,7 @@ int32_t Find_HUDExperienceUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray
 }
 }   // namespace ns_Find_HUDExperienceUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140a68aa0
+// @f4 0x140a68aa0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDExperienceUpdateEvent {
 struct PointerArray {
     void** elements;
@@ -2680,7 +2680,7 @@ int32_t Find_BSTEventSink_HUDExperienceUpdateEvent(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_HUDExperienceUpdateEvent
 
-// @f4 0x140a68af0
+// @f4 0x140a68af0  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDNotificationDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2698,7 +2698,7 @@ int32_t Find_HUDNotificationDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arAr
 }
 }   // namespace ns_Find_HUDNotificationDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a68b40
+// @f4 0x140a68b40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDNotificationDisplayEvent {
 struct PointerArray {
     void** elements;
@@ -2718,7 +2718,7 @@ int32_t Find_BSTEventSink_HUDNotificationDisplayEvent(PointerArray* arArray, voi
 }
 }   // namespace ns_Find_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a68b90
+// @f4 0x140a68b90  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDObjectiveDisplayEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2736,7 +2736,7 @@ int32_t Find_HUDObjectiveDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arArray
 }
 }   // namespace ns_Find_HUDObjectiveDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a68be0
+// @f4 0x140a68be0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDObjectiveDisplayEvent {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2755,7 +2755,7 @@ int PointerArray_Find(PointerArray* arArray, void* const& arValue)
 }
 }   // namespace ns_Find_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a68c30
+// @f4 0x140a68c30  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDTutorialTextEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2773,7 +2773,7 @@ int32_t Find_HUDTutorialTextEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 }
 }   // namespace ns_Find_HUDTutorialTextEvent_ArrayEqualFunctor
 
-// @f4 0x140a68c80
+// @f4 0x140a68c80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDTutorialTextEvent {
 struct PointerArray {
     void** elements;
@@ -2793,7 +2793,7 @@ int32_t Find_BSTEventSink_HUDTutorialTextEvent(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_HUDTutorialTextEvent
 
-// @f4 0x140a68cd0
+// @f4 0x140a68cd0  bscore/bstarrayalg.h:197
 namespace ns_Find_ShowingExperienceEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2811,7 +2811,7 @@ int32_t Find_ShowingExperienceEvent_ArrayEqualFunctor(BSTPointerArray* arArray, 
 }
 }   // namespace ns_Find_ShowingExperienceEvent_ArrayEqualFunctor
 
-// @f4 0x140a68d20
+// @f4 0x140a68d20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingExperienceEvent {
 struct PointerArray {
     void** elements;
@@ -2831,7 +2831,7 @@ int32_t Find_BSTEventSink_ShowingExperienceEvent(PointerArray* arArray, void* co
 }
 }   // namespace ns_Find_BSTEventSink_ShowingExperienceEvent
 
-// @f4 0x140a68d70
+// @f4 0x140a68d70  bscore/BSTArray.h:724
 namespace ns_BSTArray_ForEachReverse_nsHUDTypes {
 // addr: 0x140a68d70
 // src: public symbol name, PC_PDB_2019 0x140a68d70
@@ -2896,7 +2896,7 @@ int BSTArray_ForEachReverse_nsHUDTypes(Array* apThis, Functor& arFunctor)
 }
 }   // namespace ns_BSTArray_ForEachReverse_nsHUDTypes
 
-// @f4 0x140a68e10
+// @f4 0x140a68e10  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_HUDNotificationEvent {
 // Creates the shared instance on first use from the given argument.
 // src: reasoned name unknown; kept as the placeholder.
@@ -2913,7 +2913,7 @@ void BSTSingletonSDM_InitSDM_HUDNotificationEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HUDNotificationEvent
 
-// @f4 0x140a68e40
+// @f4 0x140a68e40  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDObjective[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;
@@ -2928,7 +2928,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective(voi
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a68e70
+// @f4 0x140a68e70  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDNotificationDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
@@ -2943,7 +2943,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent(vo
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a68ea0
+// @f4 0x140a68ea0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDObjectiveDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
@@ -2958,7 +2958,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent(void*
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a68ed0
+// @f4 0x140a68ed0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
@@ -2973,7 +2973,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent(void* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a68f00
+// @f4 0x140a68f00  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingExperienceEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
@@ -2988,7 +2988,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent(void* a
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a68f30
+// @f4 0x140a68f30  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDObjective {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDObjective[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
@@ -3003,7 +3003,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDObjective(void* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a68f60
+// @f4 0x140a68f60  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExperienceUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent;
@@ -3018,7 +3018,7 @@ void BSTSingletonSDM_InitSDM_HUDExperienceUpdateEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HUDExperienceUpdateEvent
 
-// @f4 0x140a68f90
+// @f4 0x140a68f90  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDNotificationDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
@@ -3033,7 +3033,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDNotificationDisplayEvent(void* aA
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a68fc0
+// @f4 0x140a68fc0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDObjectiveDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDObjectiveDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
@@ -3048,7 +3048,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDObjectiveDisplayEvent(void* aArg1
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a68ff0
+// @f4 0x140a68ff0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDTutorialTextEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
@@ -3063,7 +3063,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDTutorialTextEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDTutorialTextEvent
 
-// @f4 0x140a69020
+// @f4 0x140a69020  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingExperienceEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingExperienceEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
@@ -3078,7 +3078,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingExperienceEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingExperienceEvent
 
-// @f4 0x140a69050
+// @f4 0x140a69050  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDNotificationEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
@@ -3093,7 +3093,7 @@ void BSTSingletonSDMBase_InitSDM_HUDNotificationEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDNotificationEvent
 
-// @f4 0x140a69080
+// @f4 0x140a69080  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDObjective;
@@ -3108,7 +3108,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a690b0
+// @f4 0x140a690b0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDNotificationDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
@@ -3123,7 +3123,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEven
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a690e0
+// @f4 0x140a690e0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDObjectiveDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
@@ -3138,7 +3138,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent(v
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a69110
+// @f4 0x140a69110  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDTutorialTextEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
@@ -3153,7 +3153,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent(void*
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a69140
+// @f4 0x140a69140  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingExperienceEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
@@ -3168,7 +3168,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent(voi
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a69170
+// @f4 0x140a69170  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDObjective {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDObjective[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
@@ -3183,7 +3183,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDObjective(void* aA
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDObjective
 
-// @f4 0x140a691a0
+// @f4 0x140a691a0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExperienceUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent;
@@ -3198,7 +3198,7 @@ void BSTSingletonSDMBase_InitSDM_HUDExperienceUpdateEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDExperienceUpdateEvent
 
-// @f4 0x140a691d0
+// @f4 0x140a691d0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDNotificationDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
@@ -3213,7 +3213,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDNotificationDisplayEvent(void* a
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDNotificationDisplayEvent
 
-// @f4 0x140a69200
+// @f4 0x140a69200  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDObjectiveDisplayEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDObjectiveDisplayEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
@@ -3228,7 +3228,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDObjectiveDisplayEvent(void* aArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDObjectiveDisplayEvent
 
-// @f4 0x140a69230
+// @f4 0x140a69230  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDTutorialTextEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
@@ -3243,7 +3243,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDTutorialTextEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDTutorialTextEvent
 
-// @f4 0x140a69260
+// @f4 0x140a69260  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingExperienceEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingExperienceEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
@@ -3258,7 +3258,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ShowingExperienceEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingExperienceEvent
 
-// @f4 0x140a69290
+// @f4 0x140a69290  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDNotificationEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3278,7 +3278,7 @@ bool IsInArray_HUDNotificationEvent_ArrayEqualFunctor(PointerArray* arArray, voi
 }
 }   // namespace ns_IsInArray_HUDNotificationEvent_ArrayEqualFunctor
 
-// @f4 0x140a692f0
+// @f4 0x140a692f0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDNotificationEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3298,7 +3298,7 @@ bool IsInArray_BSTEventSink_HUDNotificationEvent(PointerArray* arArray, void** a
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDNotificationEvent
 
-// @f4 0x140a69350
+// @f4 0x140a69350  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3318,7 +3318,7 @@ bool IsInArray_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor
 
-// @f4 0x140a693b0
+// @f4 0x140a693b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3338,7 +3338,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective(Poin
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a69410
+// @f4 0x140a69410  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3358,7 +3358,7 @@ bool IsInArray_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFuncto
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a69470
+// @f4 0x140a69470  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3378,7 +3378,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent(Poi
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a694d0
+// @f4 0x140a694d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3398,7 +3398,7 @@ bool IsInArray_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor(P
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a69530
+// @f4 0x140a69530  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3418,7 +3418,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent(Pointe
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a69590
+// @f4 0x140a69590  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3438,7 +3438,7 @@ bool IsInArray_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor(Point
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor
 
-// @f4 0x140a695f0
+// @f4 0x140a695f0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3458,7 +3458,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent(PointerArr
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a69650
+// @f4 0x140a69650  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3478,7 +3478,7 @@ bool IsInArray_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor(Poi
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor
 
-// @f4 0x140a696b0
+// @f4 0x140a696b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3498,7 +3498,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent(PointerA
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a69710
+// @f4 0x140a69710  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CanDisplayNextHUDObjective_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3518,7 +3518,7 @@ bool IsInArray_CanDisplayNextHUDObjective_ArrayEqualFunctor(PointerArray* arArra
 }
 }   // namespace ns_IsInArray_CanDisplayNextHUDObjective_ArrayEqualFunctor
 
-// @f4 0x140a69770
+// @f4 0x140a69770  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CanDisplayNextHUDObjective {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3538,7 +3538,7 @@ bool IsInArray_BSTEventSink_CanDisplayNextHUDObjective(PointerArray* arArray, vo
 }
 }   // namespace ns_IsInArray_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a697d0
+// @f4 0x140a697d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDExperienceUpdateEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3558,7 +3558,7 @@ bool IsInArray_HUDExperienceUpdateEvent_ArrayEqualFunctor(PointerArray* arArray,
 }
 }   // namespace ns_IsInArray_HUDExperienceUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140a69830
+// @f4 0x140a69830  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDExperienceUpdateEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3578,7 +3578,7 @@ bool IsInArray_BSTEventSink_HUDExperienceUpdateEvent(PointerArray* arArray, void
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDExperienceUpdateEvent
 
-// @f4 0x140a69890
+// @f4 0x140a69890  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDNotificationDisplayEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3598,7 +3598,7 @@ bool IsInArray_HUDNotificationDisplayEvent_ArrayEqualFunctor(PointerArray* arArr
 }
 }   // namespace ns_IsInArray_HUDNotificationDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a698f0
+// @f4 0x140a698f0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDNotificationDisplayEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3618,7 +3618,7 @@ bool IsInArray_BSTEventSink_HUDNotificationDisplayEvent(PointerArray* arArray, v
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a69950
+// @f4 0x140a69950  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3638,7 +3638,7 @@ bool IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor(PointerArray* arArray,
 }
 }   // namespace ns_IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a699b0
+// @f4 0x140a699b0  bscore/bstarrayalg.h:310
 struct SearchArray
 {
     void** entries;
@@ -3658,7 +3658,7 @@ bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* array, SearchV
     return found != -1;
 }
 
-// @f4 0x140a69a10
+// @f4 0x140a69a10  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDTutorialTextEvent_ArrayEqualFunctor {
 struct BSTEventSinkHUDTutorialTextEvent;  // BSTEventSink<HUDTutorialTextEvent>
 
@@ -3685,7 +3685,7 @@ bool IsInArray(BSTEventSinkHUDTutorialTextEventPtrArray& arArray, BSTEventSinkHU
 }
 }   // namespace ns_IsInArray_HUDTutorialTextEvent_ArrayEqualFunctor
 
-// @f4 0x140a69a70
+// @f4 0x140a69a70  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDTutorialTextEvent {
 // A BSTArray of pointers: the heap block, then the element count.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3705,7 +3705,7 @@ bool IsInArray_BSTEventSink_HUDTutorialTextEvent(PointerArray* arArray, void* co
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDTutorialTextEvent
 
-// @f4 0x140a69ad0
+// @f4 0x140a69ad0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ShowingExperienceEvent_ArrayEqualFunctor {
 struct BSTEventSinkShowingExperienceEvent;  // BSTEventSink<ShowingExperienceEvent>
 
@@ -3732,7 +3732,7 @@ bool IsInArray(BSTEventSinkShowingExperienceEventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_ShowingExperienceEvent_ArrayEqualFunctor
 
-// @f4 0x140a69b30
+// @f4 0x140a69b30  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ShowingExperienceEvent {
 struct BSTEventSinkShowingExperienceEvent;  // BSTEventSink<ShowingExperienceEvent>
 
@@ -3754,7 +3754,7 @@ bool IsInArray(BSTEventSinkShowingExperienceEventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_BSTEventSink_ShowingExperienceEvent
 
-// @f4 0x140a69b90
+// @f4 0x140a69b90  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct Manager {
     char pad00[0x10];
@@ -3786,7 +3786,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CanDisplayNextHUDObjective(void*
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a69be0
+// @f4 0x140a69be0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ExperienceMeterDisplayEvent {
 struct Event;
 
@@ -3823,7 +3823,7 @@ void BSTGlobalEvent_Notify_ExperienceMeterDisplayEvent(Event* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ExperienceMeterDisplayEvent
 
-// @f4 0x140a69c30
+// @f4 0x140a69c30  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDNotificationDisplayEvent {
 struct Manager {
     char pad00[0x10];
@@ -3855,7 +3855,7 @@ void BSTGlobalEvent_Notify_HUDNotificationDisplayEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDNotificationDisplayEvent
 
-// @f4 0x140a69c80
+// @f4 0x140a69c80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDObjectiveDisplayEvent {
 struct Manager {
     char pad00[0x10];
@@ -3887,7 +3887,7 @@ void BSTGlobalEvent_Notify_HUDObjectiveDisplayEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDObjectiveDisplayEvent
 
-// @f4 0x140a69cd0
+// @f4 0x140a69cd0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDQuestVaultBoySwfName {
 struct Pool;
 struct Item;
@@ -3913,7 +3913,7 @@ void BSTGlobalEvent_Notify_HUDQuestVaultBoySwfName(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDQuestVaultBoySwfName
 
-// @f4 0x140a69d20
+// @f4 0x140a69d20  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDTutorialTextEvent {
 struct Pool;
 struct Item;
@@ -3939,7 +3939,7 @@ void BSTGlobalEvent_Notify_HUDTutorialTextEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDTutorialTextEvent
 
-// @f4 0x140a69d70
+// @f4 0x140a69d70  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ShowingExperienceEvent {
 struct Manager {
     char pad00[0x10];
@@ -3971,7 +3971,7 @@ void BSTGlobalEvent_Notify_ShowingExperienceEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowingExperienceEvent
 
-// @f4 0x140a69f00
+// @f4 0x140a69f00  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
 // The engine's global event source and the sinks registered with it. The
 // shared headers do not model the event classes yet, so they stay opaque here.
@@ -3997,7 +3997,7 @@ void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName(BS
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName
 
-// @f4 0x140a69fa0
+// @f4 0x140a69fa0  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ShowingExperienceEvent {
 struct Manager {
     char pad00[0x10];
@@ -4029,7 +4029,7 @@ void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ShowingExperienceEvent(voi
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a6a1b0
+// @f4 0x140a6a1b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4043,7 +4043,7 @@ Obj* BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a6a1d0
+// @f4 0x140a6a1d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4057,7 +4057,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_CanDisplayNextHUDObjective(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a6a1f0
+// @f4 0x140a6a1f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4071,7 +4071,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_HUDNotificationDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a6a210
+// @f4 0x140a6a210  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4085,7 +4085,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_HUDObjectiveDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6a230
+// @f4 0x140a6a230  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDTutorialTextEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4099,7 +4099,7 @@ Obj* BSTArray_ctor_HUDTutorialTextEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDTutorialTextEvent
 
-// @f4 0x140a6a250
+// @f4 0x140a6a250  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ShowingExperienceEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4113,7 +4113,7 @@ Obj* BSTArray_ctor_ShowingExperienceEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ShowingExperienceEvent
 
-// @f4 0x140a6a270
+// @f4 0x140a6a270  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_CanDisplayNextHUDObjective {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4127,7 +4127,7 @@ Obj* BSTArray_ctor_BSTEventSink_CanDisplayNextHUDObjective(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a6a290
+// @f4 0x140a6a290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDExperienceUpdateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4141,7 +4141,7 @@ Obj* BSTArray_ctor_HUDExperienceUpdateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDExperienceUpdateEvent
 
-// @f4 0x140a6a2b0
+// @f4 0x140a6a2b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_HUDNotificationDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4155,7 +4155,7 @@ Obj* BSTArray_ctor_BSTEventSink_HUDNotificationDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a6a2d0
+// @f4 0x140a6a2d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_HUDObjectiveDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4169,7 +4169,7 @@ Obj* BSTArray_ctor_BSTEventSink_HUDObjectiveDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6a2f0
+// @f4 0x140a6a2f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4183,7 +4183,7 @@ Obj* BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a6a310
+// @f4 0x140a6a310  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4197,7 +4197,7 @@ Obj* BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_ctor(Obj
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a6a330
+// @f4 0x140a6a330  bscore/BSTArray.inl:43
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4211,7 +4211,7 @@ Obj* BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a6a490
+// @f4 0x140a6a490  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_09310c68_ctor {
 class StandIn {
 public:
@@ -4230,7 +4230,7 @@ void* BSTCachedCalculation_lambda_09310c68_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_09310c68_ctor
 
-// @f4 0x140a6a4a0
+// @f4 0x140a6a4a0  bscore/bstcachedcalculation.h:48
 // src: reasoned name. A value with a cleared byte at +0x4 and a pointer at +0x8.
 struct FlaggedPointer_4_8 {
     char unk00[0x4];
@@ -4248,7 +4248,7 @@ FlaggedPointer_4_8* BSTCachedCalculation_lambda_13219fb9_ctor(FlaggedPointer_4_8
     return value;
 }
 
-// @f4 0x140a6a4b0
+// @f4 0x140a6a4b0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_139ac0ba_ctor {
 class StandIn {
 public:
@@ -4267,7 +4267,7 @@ void* BSTCachedCalculation_lambda_139ac0ba_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_139ac0ba_ctor
 
-// @f4 0x140a6a4c0
+// @f4 0x140a6a4c0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_1beeb77a_ctor {
 class StandIn {
 public:
@@ -4286,7 +4286,7 @@ void* BSTCachedCalculation_lambda_1beeb77a_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1beeb77a_ctor
 
-// @f4 0x140a6a4d0
+// @f4 0x140a6a4d0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_3d999aff_ctor {
 // src: reasoned name. A 32-byte value of four pointer-sized fields.
 struct FourWordValue {
@@ -4317,7 +4317,7 @@ FlaggedFourWords* BSTCachedCalculation_lambda_3d999aff_ctor(FlaggedFourWords* va
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3d999aff_ctor
 
-// @f4 0x140a6a500
+// @f4 0x140a6a500  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_41098087_ctor {
 class StandIn {
 public:
@@ -4336,7 +4336,7 @@ void* BSTCachedCalculation_lambda_41098087_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_41098087_ctor
 
-// @f4 0x140a6a510
+// @f4 0x140a6a510  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_5a4d9b69_ctor {
 struct TargetStruct
 {
@@ -4368,7 +4368,7 @@ extern "C" TargetStruct* BSTCachedCalculation_lambda_5a4d9b69_ctor(TargetStruct*
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5a4d9b69_ctor
 
-// @f4 0x140a6a530
+// @f4 0x140a6a530  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_7adbdffe_ctor {
 class StandIn {
 public:
@@ -4387,7 +4387,7 @@ void* BSTCachedCalculation_lambda_7adbdffe_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_7adbdffe_ctor
 
-// @f4 0x140a6a540
+// @f4 0x140a6a540  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_7e4df549_ctor {
 // src: reasoned name. A 32-byte value of four pointer-sized fields.
 struct FourWordValue {
@@ -4418,7 +4418,7 @@ FlaggedFourWords* BSTCachedCalculation_lambda_7e4df549_ctor(FlaggedFourWords* va
 }
 }   // namespace ns_BSTCachedCalculation_lambda_7e4df549_ctor
 
-// @f4 0x140a6a570
+// @f4 0x140a6a570  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_8228188a_ctor {
 struct TargetStruct
 {
@@ -4450,7 +4450,7 @@ extern "C" TargetStruct* BSTCachedCalculation_lambda_8228188a_ctor(TargetStruct*
 }
 }   // namespace ns_BSTCachedCalculation_lambda_8228188a_ctor
 
-// @f4 0x140a6a590
+// @f4 0x140a6a590  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_9191157d_ctor {
 class StandIn {
 public:
@@ -4469,7 +4469,7 @@ void* BSTCachedCalculation_lambda_9191157d_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_9191157d_ctor
 
-// @f4 0x140a6a5a0
+// @f4 0x140a6a5a0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_a798ac73_ctor {
 class StandIn {
 public:
@@ -4488,7 +4488,7 @@ void* BSTCachedCalculation_lambda_a798ac73_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_a798ac73_ctor
 
-// @f4 0x140a6a5b0
+// @f4 0x140a6a5b0  bscore/bstcachedcalculation.h:48
 // src: reasoned name. A value with a cleared byte at +0x8 and a pointer at +0x10.
 struct FlaggedPointer_8_10 {
     char unk00[0x8];
@@ -4506,7 +4506,7 @@ FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_
     return value;
 }
 
-// @f4 0x140a6a5c0
+// @f4 0x140a6a5c0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_b38698cc_ctor {
 struct TargetStruct
 {
@@ -4538,7 +4538,7 @@ extern "C" TargetStruct* BSTCachedCalculation_lambda_b38698cc_ctor(TargetStruct*
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b38698cc_ctor
 
-// @f4 0x140a6a5e0
+// @f4 0x140a6a5e0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_b9739edb_ctor {
 class StandIn {
 public:
@@ -4557,7 +4557,7 @@ void* BSTCachedCalculation_lambda_b9739edb_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b9739edb_ctor
 
-// @f4 0x140a6a5f0
+// @f4 0x140a6a5f0  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_bd77612a_ctor {
 class StandIn {
 public:
@@ -4576,7 +4576,7 @@ void* BSTCachedCalculation_lambda_bd77612a_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_bd77612a_ctor
 
-// @f4 0x140a6a600
+// @f4 0x140a6a600  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_dcc96a88_ctor {
 class StandIn {
 public:
@@ -4595,7 +4595,7 @@ void* BSTCachedCalculation_lambda_dcc96a88_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_dcc96a88_ctor
 
-// @f4 0x140a6a610
+// @f4 0x140a6a610  bscore/bstcachedcalculation.h:48
 struct Binding;
 struct BindingContext;
 
@@ -4622,7 +4622,7 @@ PendingBinding* PendingBinding::BSTCachedCalculation_lambda_e1192457_ctor(const 
     return this;
 }
 
-// @f4 0x140a6a630
+// @f4 0x140a6a630  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_f313a7d9_ctor {
 class StandIn {
 public:
@@ -4641,7 +4641,7 @@ void* BSTCachedCalculation_lambda_f313a7d9_ctor(void* rcx, void* aFunctor)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_f313a7d9_ctor
 
-// @f4 0x140a6a640
+// @f4 0x140a6a640  bscore/bstcachedcalculation.h:48
 namespace ns_BSTCachedCalculation_lambda_f9bdea5a_ctor {
 class StandIn {
 public:
@@ -4753,7 +4753,7 @@ DispatchObject* BSTEventSink_HUDExperienceUpdateEvent_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x140a6a6e0
+// @f4 0x140a6a6e0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDNotificationEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4796,7 +4796,7 @@ LockedLists140A6A6E0::LockedLists140A6A6E0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_ctor
 
-// @f4 0x140a6a750
+// @f4 0x140a6a750  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4839,7 +4839,7 @@ LockedLists140A6A750::LockedLists140A6A750() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_ctor
 
-// @f4 0x140a6a7c0
+// @f4 0x140a6a7c0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4882,7 +4882,7 @@ LockedLists140A6A7C0::LockedLists140A6A7C0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor
 
-// @f4 0x140a6a830
+// @f4 0x140a6a830  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4925,7 +4925,7 @@ LockedLists140A6A830::LockedLists140A6A830() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor
 
-// @f4 0x140a6a8a0
+// @f4 0x140a6a8a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor {
 // BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
 // src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
@@ -4980,7 +4980,7 @@ Object* Object::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor()
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor
 
-// @f4 0x140a6a910
+// @f4 0x140a6a910  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5023,7 +5023,7 @@ LockedLists140A6A910::LockedLists140A6A910() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_ctor
 
-// @f4 0x140a6a980
+// @f4 0x140a6a980  bscore/bstevent.h:126
 namespace ns_BSTEventSource_CanDisplayNextHUDObjective_ctor {
 struct BSSpinLock
 {
@@ -5086,7 +5086,7 @@ EventSource* BSTEventSource_CanDisplayNextHUDObjective_ctor(EventSource* source)
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDObjective_ctor
 
-// @f4 0x140a6a9f0
+// @f4 0x140a6a9f0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDExperienceUpdateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5129,7 +5129,7 @@ LockedLists140A6A9F0::LockedLists140A6A9F0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDExperienceUpdateEvent_ctor
 
-// @f4 0x140a6aa60
+// @f4 0x140a6aa60  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDNotificationDisplayEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5172,7 +5172,7 @@ LockedLists140A6AA60::LockedLists140A6AA60() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDNotificationDisplayEvent_ctor
 
-// @f4 0x140a6aad0
+// @f4 0x140a6aad0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDObjectiveDisplayEvent_ctor {
 // One sink list of an event source.  src: PDB 1.10.155
 struct ObjectiveSinkArray {
@@ -5216,7 +5216,7 @@ BSTEventSource_HUDObjectiveDisplayEvent* BSTEventSource_HUDObjectiveDisplayEvent
 }
 }   // namespace ns_BSTEventSource_HUDObjectiveDisplayEvent_ctor
 
-// @f4 0x140a6ab40
+// @f4 0x140a6ab40  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDTutorialTextEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5259,7 +5259,7 @@ LockedLists140A6AB40::LockedLists140A6AB40() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_ctor
 
-// @f4 0x140a6abb0
+// @f4 0x140a6abb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ShowingExperienceEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -5302,7 +5302,7 @@ LockedLists140A6ABB0::LockedLists140A6ABB0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_ctor
 
-// @f4 0x140a6ac60
+// @f4 0x140a6ac60  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_HUDNotificationDisplayData_ctor_HUDNotificationsModel {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 
@@ -5322,7 +5322,7 @@ extern "C" BSTOptional_HUDNotificationDisplayData_ctor_HUDNotificationsModel_Str
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_ctor_HUDNotificationsModel
 
-// @f4 0x140a6ace0
+// @f4 0x140a6ace0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_BSFixedString_ctor_HUDNotificationsModel {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct OptionalInPlaceF8 {
@@ -5342,7 +5342,7 @@ OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(Optional
 }
 }   // namespace ns_BSTOptional_BSFixedString_ctor_HUDNotificationsModel
 
-// @f4 0x140a6ad00
+// @f4 0x140a6ad00  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel {
 extern "C" void BSFixedStringCS_ctor_2(void* self);
 
@@ -5370,7 +5370,7 @@ extern "C" BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel_Struc
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel
 
-// @f4 0x140a6b2c0
+// @f4 0x140a6b2c0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_HUDNotificationDisplayData_ctor {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 
@@ -5390,7 +5390,7 @@ extern "C" BSTOptional_HUDNotificationDisplayData_ctor_HUDNotificationsModel_Str
 }
 }   // namespace ns_BSTValueEvent_HUDNotificationDisplayData_ctor
 
-// @f4 0x140a6b310
+// @f4 0x140a6b310  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_BSFixedString_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct OptionalInPlaceF8 {
@@ -5410,7 +5410,7 @@ OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional)
 }
 }   // namespace ns_BSTValueEvent_BSFixedString_ctor
 
-// @f4 0x140a6b340
+// @f4 0x140a6b340  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_nsHUDTypes_ObjectiveData_ctor {
 extern "C" void BSFixedStringCS_ctor_2(void* self);
 
@@ -5438,7 +5438,7 @@ extern "C" BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel_Struc
 }
 }   // namespace ns_BSTValueEvent_nsHUDTypes_ObjectiveData_ctor
 
-// @f4 0x140a6b390
+// @f4 0x140a6b390  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_ctor {
 // Value event CanDisplayNextHUDObjective.  src: RTTI
 class CanDisplayNextHUDObjective {
@@ -5513,7 +5513,7 @@ BSTValueEventSink<CanDisplayNextHUDObjective>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_ctor
 
-// @f4 0x140a6b440
+// @f4 0x140a6b440  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ctor {
 // Payload of the experience meter display event: three 32-bit fields.
 // src: RTTI (?$BSTValueEventSource@VExperienceMeterDisplayEvent@@)
@@ -5587,7 +5587,7 @@ BSTValueEventSource<T>::BSTValueEventSource() : lock()
 template BSTValueEventSource<ExperienceMeterDisplayEvent>::BSTValueEventSource();
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ctor
 
-// @f4 0x140a6b4b0
+// @f4 0x140a6b4b0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDNotificationDisplayEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
@@ -5626,7 +5626,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ctor
 
-// @f4 0x140a6b520
+// @f4 0x140a6b520  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDObjectiveDisplayEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
@@ -5665,7 +5665,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ctor
 
-// @f4 0x140a6b590
+// @f4 0x140a6b590  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ctor {
 // The event source vtable.  src: RTTI
 // (??_7?$BSTValueEventSource@VHUDQuestVaultBoySwfName@@@@6B@)
@@ -5721,7 +5721,7 @@ HUDQuestVaultBoySwfNameSource* BSTValueEventSource_HUDQuestVaultBoySwfName_ctor(
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ctor
 
-// @f4 0x140a6b600
+// @f4 0x140a6b600  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDTutorialTextEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
@@ -5760,7 +5760,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ctor
 
-// @f4 0x140a6b670
+// @f4 0x140a6b670  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_ctor {
 extern "C" void* BSTValueEventSource_ShowingExperienceEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
@@ -5838,7 +5838,7 @@ HUDNotificationDisplayData* HUDNotificationDisplayData::HUDNotificationDisplayDa
 }
 }   // namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel_2
 
-// @f4 0x140a6bfc0
+// @f4 0x140a6bfc0  game/interface/hud/HUDEvents.h:154
 namespace ns_HUDNotificationDisplayEvent_ctor {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 
@@ -5911,7 +5911,7 @@ HUDNotificationEvent* HUDNotificationEvent_ctor_HUDNotificationsModel(HUDNotific
 }
 }   // namespace ns_HUDNotificationEvent_ctor_HUDNotificationsModel
 
-// @f4 0x140a6c090
+// @f4 0x140a6c090  game/interface/hud/HUDEvents.h:147
 namespace ns_HUDObjectiveDisplayEvent_ctor {
 extern "C" void BSFixedStringCS_ctor_2(void* self);
 
@@ -5939,7 +5939,7 @@ extern "C" BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel_Struc
 }
 }   // namespace ns_HUDObjectiveDisplayEvent_ctor
 
-// @f4 0x140a6c0e0
+// @f4 0x140a6c0e0  game/interface/hud/HUDEvents.h:220
 namespace ns_HUDQuestVaultBoySwfName_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct HUDQuestVaultBoySwfName {
@@ -5959,7 +5959,7 @@ HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* o
 }
 }   // namespace ns_HUDQuestVaultBoySwfName_ctor
 
-// @f4 0x140a6c110
+// @f4 0x140a6c110  game/interface/hud/HUDEvents.h:406
 namespace ns_HUDTutorialTextEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct HUDTutorialTextEvent {
@@ -6001,7 +6001,7 @@ ObjectiveData* nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel(ObjectiveData
 }
 }   // namespace ns_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel
 
-// @f4 0x140a6c1d0
+// @f4 0x140a6c1d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHUDNotificationEvent;  // BSTEventSink<HUDNotificationEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6026,7 +6026,7 @@ void BSTEventSinkHUDNotificationEventPtrArray::BSTArray_BSTEventSink_HUDNotifica
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a6c210
+// @f4 0x140a6c210  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjective;  // BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6051,7 +6051,7 @@ void BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjectivePtrArray::BSTArra
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a6c250
+// @f4 0x140a6c250  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6076,7 +6076,7 @@ void BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEventPtrArray::BSTArr
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a6c290
+// @f4 0x140a6c290  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6101,7 +6101,7 @@ void BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEventPtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6c2d0
+// @f4 0x140a6c2d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDTutorialTextEvent {
 struct BSTEventSinkBSTValueRequestEventHUDTutorialTextEvent;  // BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6126,7 +6126,7 @@ void BSTEventSinkBSTValueRequestEventHUDTutorialTextEventPtrArray::BSTArray_dtor
 }
 }   // namespace ns_BSTArray_dtor_HUDTutorialTextEvent
 
-// @f4 0x140a6c310
+// @f4 0x140a6c310  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ShowingExperienceEvent {
 struct BSTEventSinkBSTValueRequestEventShowingExperienceEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6151,7 +6151,7 @@ void BSTEventSinkBSTValueRequestEventShowingExperienceEventPtrArray::BSTArray_dt
 }
 }   // namespace ns_BSTArray_dtor_ShowingExperienceEvent
 
-// @f4 0x140a6c350
+// @f4 0x140a6c350  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_CanDisplayNextHUDObjective {
 struct BSTEventSinkCanDisplayNextHUDObjective;  // BSTEventSink<CanDisplayNextHUDObjective>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6176,7 +6176,7 @@ void BSTEventSinkCanDisplayNextHUDObjectivePtrArray::BSTArray_dtor_BSTEventSink_
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a6c390
+// @f4 0x140a6c390  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDExperienceUpdateEvent {
 struct BSTEventSinkHUDExperienceUpdateEvent;  // BSTEventSink<HUDExperienceUpdateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6201,7 +6201,7 @@ void BSTEventSinkHUDExperienceUpdateEventPtrArray::BSTArray_dtor_HUDExperienceUp
 }
 }   // namespace ns_BSTArray_dtor_HUDExperienceUpdateEvent
 
-// @f4 0x140a6c3d0
+// @f4 0x140a6c3d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_HUDNotificationDisplayEvent {
 struct BSTEventSinkHUDNotificationDisplayEvent;  // BSTEventSink<HUDNotificationDisplayEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6226,7 +6226,7 @@ void BSTEventSinkHUDNotificationDisplayEventPtrArray::BSTArray_dtor_BSTEventSink
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a6c410
+// @f4 0x140a6c410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_HUDObjectiveDisplayEvent {
 struct BSTEventSinkHUDObjectiveDisplayEvent;  // BSTEventSink<HUDObjectiveDisplayEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6251,7 +6251,7 @@ void BSTEventSinkHUDObjectiveDisplayEventPtrArray::BSTArray_dtor_BSTEventSink_HU
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6c450
+// @f4 0x140a6c450  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHUDTutorialTextEvent;  // BSTEventSink<HUDTutorialTextEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6276,7 +6276,7 @@ void BSTEventSinkHUDTutorialTextEventPtrArray::BSTArray_BSTEventSink_HUDTutorial
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a6c490
+// @f4 0x140a6c490  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkShowingExperienceEvent;  // BSTEventSink<ShowingExperienceEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6301,7 +6301,7 @@ void BSTEventSinkShowingExperienceEventPtrArray::BSTArray_BSTEventSink_ShowingEx
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a6c4d0
+// @f4 0x140a6c4d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_dtor {
 extern void nsHUDTypes_NotificationInfo_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -6328,7 +6328,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_dtor(BSTArrayHea
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a6c540
+// @f4 0x140a6c540  bscore/BSTArray.inl:155
 namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_dtor {
 extern void BSFixedStringCS_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -6866,7 +6866,7 @@ void ObjectStub::BSTEventSource_ShowingExperienceEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_dtor
 
-// @f4 0x140a6d020
+// @f4 0x140a6d020  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor {
 // Block allocator release (MemoryManager free of one block).
 void BSTObjectArenaHeapAlloc_Deallocate(void* allocator, void* block);
@@ -6947,7 +6947,7 @@ void BlockQueue::Clear()
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor
 
-// @f4 0x140a6d120
+// @f4 0x140a6d120  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDNotificationDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
@@ -6963,7 +6963,7 @@ void BSTOptional_HUDNotificationDisplayData_dtor(char* self)
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_dtor
 
-// @f4 0x140a6d150
+// @f4 0x140a6d150  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_dtor {
 extern "C" void BSFixedStringCS_dtor(void* param);
 
@@ -7034,7 +7034,7 @@ void BSTValueEvent_nsHUDTypes_ObjectiveData_dtor(TargetObject* self) {
 }
 }   // namespace ns_BSTValueEvent_nsHUDTypes_ObjectiveData_dtor
 
-// @f4 0x140a6d430
+// @f4 0x140a6d430  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_dtor {
 // BSTValueEventSink<CanDisplayNextHUDObjective>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CanDisplayNextHUDObjective {
@@ -7066,7 +7066,7 @@ void DestroyBSTValueEventSink_CanDisplayNextHUDObjective(BSTValueEventSink_CanDi
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_dtor
 
-// @f4 0x140a6d480
+// @f4 0x140a6d480  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -7146,7 +7146,7 @@ void BSTValueEventSource_ExperienceMeterDisplayEvent_dtor(BSTValueEventSource<Ex
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_dtor
 
-// @f4 0x140a6d5e0
+// @f4 0x140a6d5e0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_dtor {
 // The global event source holder; its sink array starts at +0x10.
 // src: reasoned name
@@ -7198,7 +7198,7 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_dtor(ValueEventSource* self)
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_dtor
 
-// @f4 0x140a6d640
+// @f4 0x140a6d640  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_dtor {
 // src: RTTI (BSTValueEventSource<HUDTutorialTextEvent>, BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>)
 // Destructor: stops listening to the global request source (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent, sink list at +0x10, BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_UnregisterSink),
@@ -7262,7 +7262,7 @@ public:
 template BSTValueEventSource<HUDTutorialTextEvent>::~BSTValueEventSource();
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_dtor
 
-// @f4 0x140a6d6a0
+// @f4 0x140a6d6a0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -7733,7 +7733,7 @@ StringWithTwoBytes* nsHUDTypes_ObjectiveData_operator_assign(StringWithTwoBytes*
 }
 }   // namespace ns_nsHUDTypes_ObjectiveData_operator_assign
 
-// @f4 0x140a6ded0
+// @f4 0x140a6ded0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_00dd95b4_operator_call {
 uint8_t HUDNotificationsModel_lambda_00dd95b4_operator_call(uint8_t* context);
 
@@ -7759,7 +7759,7 @@ CachedValue* BSTCachedCalculation_lambda_00dd95b4_operator_call(CachedValue* obj
 }
 }   // namespace ns_BSTCachedCalculation_lambda_00dd95b4_operator_call
 
-// @f4 0x140a6df50
+// @f4 0x140a6df50  bscore/bstcachedcalculation.h:54
 // _lambda_1beeb77a8f08ad88852ac5bdc70d1e9a_: computes the value (its type has no name in C++).
 struct Calculation1beeb77a8f08ad88852ac5bdc70d1e9a {
     void* owner;  // the captured object
@@ -7790,7 +7790,7 @@ bool& CachedCalculation1beeb77a8f08ad88852ac5bdc70d1e9a::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6df90
+// @f4 0x140a6df90  bscore/bstcachedcalculation.h:54
 // _lambda_3d999affbd9235e74a929e678753b667_: computes the value (its type has no name in C++).
 struct Calculation3d999affbd9235e74a929e678753b667 {
     void* owner;  // the captured object
@@ -7821,7 +7821,7 @@ bool& CachedCalculation3d999affbd9235e74a929e678753b667::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6dff0
+// @f4 0x140a6dff0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_7e4df549_operator_call {
 unsigned char HUDNotificationsModel_lambda_7e4df549_operator_call(void* object);
 
@@ -7845,7 +7845,7 @@ FlaggedValue* BSTCachedCalculation_lambda_7e4df549_operator_call(FlaggedValue* o
 }
 }   // namespace ns_BSTCachedCalculation_lambda_7e4df549_operator_call
 
-// @f4 0x140a6e030
+// @f4 0x140a6e030  bscore/bstcachedcalculation.h:54
 // _lambda_8228188a208cfa56238c454f2b1538a0_: computes the value (its type has no name in C++).
 struct Calculation8228188a208cfa56238c454f2b1538a0 {
     void* owner;  // the captured object
@@ -7876,7 +7876,7 @@ bool& CachedCalculation8228188a208cfa56238c454f2b1538a0::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6e0b0
+// @f4 0x140a6e0b0  bscore/bstcachedcalculation.h:54
 // _lambda_a798ac73dd199e8f73b89c7c69881aa7_: computes the value (its type has no name in C++).
 struct Calculationa798ac73dd199e8f73b89c7c69881aa7 {
     void* owner;  // the captured object
@@ -7907,7 +7907,7 @@ bool& CachedCalculationa798ac73dd199e8f73b89c7c69881aa7::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6e0f0
+// @f4 0x140a6e0f0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ac7b54ec_operator_call {
 struct Object;
 
@@ -7944,7 +7944,7 @@ Object* BSTCachedCalculation_lambda_ac7b54ec_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ac7b54ec_operator_call
 
-// @f4 0x140a6e1b0
+// @f4 0x140a6e1b0  bscore/bstcachedcalculation.h:54
 // _lambda_e1192457b1dfb72cbbede24aeed85ccc_: computes the value (its type has no name in C++).
 struct Calculatione1192457b1dfb72cbbede24aeed85ccc {
     void* owner;  // the captured object
@@ -7975,7 +7975,7 @@ bool& CachedCalculatione1192457b1dfb72cbbede24aeed85ccc::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6e1f0
+// @f4 0x140a6e1f0  bscore/bstcachedcalculation.h:54
 // _lambda_f313a7d94a8e69c7603a027283ca3c4a_: computes the value (its type has no name in C++).
 struct Calculationf313a7d94a8e69c7603a027283ca3c4a {
     void* owner;  // the captured object
@@ -8006,7 +8006,7 @@ bool& CachedCalculationf313a7d94a8e69c7603a027283ca3c4a::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140a6e230
+// @f4 0x140a6e230  bscore/bstcachedcalculation.h:54
 // _lambda_f9bdea5afe0439879a1da2862c6abb1f_: computes the value (its type has no name in C++).
 struct Calculationf9bdea5afe0439879a1da2862c6abb1f {
     void* owner;  // the captured object
@@ -8878,7 +8878,7 @@ void* nsHUDTypes_ObjectiveData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_nsHUDTypes_ObjectiveData_scalar_deleting_dtor
 
-// @f4 0x140a6efe0
+// @f4 0x140a6efe0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8901,7 +8901,7 @@ uint32_t BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_Add(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a6f040
+// @f4 0x140a6f040  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8924,7 +8924,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_CanDisplayNextHUDObjective(PointerArr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a6f0a0
+// @f4 0x140a6f0a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8947,7 +8947,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_HUDNotificationDisplayEvent(PointerAr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a6f100
+// @f4 0x140a6f100  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_HUDObjectiveDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8970,7 +8970,7 @@ uint32_t BSTArray_Add_HUDObjectiveDisplayEvent(PointerArray* array, void* const&
 }
 }   // namespace ns_BSTArray_Add_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6f160
+// @f4 0x140a6f160  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_HUDTutorialTextEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8993,7 +8993,7 @@ uint32_t BSTArray_Add_HUDTutorialTextEvent(PointerArray* array, void* const& aVa
 }
 }   // namespace ns_BSTArray_Add_HUDTutorialTextEvent
 
-// @f4 0x140a6f1c0
+// @f4 0x140a6f1c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ShowingExperienceEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9016,7 +9016,7 @@ uint32_t BSTArray_Add_ShowingExperienceEvent(PointerArray* array, void* const& a
 }
 }   // namespace ns_BSTArray_Add_ShowingExperienceEvent
 
-// @f4 0x140a6f220
+// @f4 0x140a6f220  bscore/BSTArray.inl:584
 struct ArrayEntry;
 
 struct EntryArray {
@@ -9045,7 +9045,7 @@ uint32_t BSTArray_Add_BSTEventSink_CanDisplayNextHUDObjective(EntryArray* array,
     return index;
 }
 
-// @f4 0x140a6f280
+// @f4 0x140a6f280  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9068,7 +9068,7 @@ uint32_t BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a6f2e0
+// @f4 0x140a6f2e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_HUDNotificationDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9091,7 +9091,7 @@ uint32_t BSTArray_Add_BSTEventSink_HUDNotificationDisplayEvent(PointerArray* arr
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a6f340
+// @f4 0x140a6f340  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDObjectiveDisplayEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9114,7 +9114,7 @@ uint32_t BSTArray_BSTEventSink_HUDObjectiveDisplayEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDObjectiveDisplayEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a6f3a0
+// @f4 0x140a6f3a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9137,7 +9137,7 @@ uint32_t BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Add(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a6f400
+// @f4 0x140a6f400  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9160,7 +9160,7 @@ uint32_t BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_Add(
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingExperienceEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a6f460
+// @f4 0x140a6f460  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDNotificationEvent {
 struct BSTEventSinkHUDNotificationEvent;  // BSTEventSink<HUDNotificationEvent>
 
@@ -9178,7 +9178,7 @@ uint32_t BSTEventSinkHUDNotificationEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDNotificationEvent
 
-// @f4 0x140a6f4a0
+// @f4 0x140a6f4a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjective;  // BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>
 
@@ -9196,7 +9196,7 @@ uint32_t BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjectivePtrArray::Add
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a6f4e0
+// @f4 0x140a6f4e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>
 
@@ -9214,7 +9214,7 @@ uint32_t BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEventPtrArray::Ad
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a6f520
+// @f4 0x140a6f520  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>
 
@@ -9232,7 +9232,7 @@ uint32_t BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEventPtrArray::AddUn
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6f560
+// @f4 0x140a6f560  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDTutorialTextEvent {
 struct BSTEventSinkBSTValueRequestEventHUDTutorialTextEvent;  // BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>
 
@@ -9250,7 +9250,7 @@ uint32_t BSTEventSinkBSTValueRequestEventHUDTutorialTextEventPtrArray::AddUninit
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a6f5a0
+// @f4 0x140a6f5a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingExperienceEvent {
 struct BSTEventSinkBSTValueRequestEventShowingExperienceEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>
 
@@ -9268,7 +9268,7 @@ uint32_t BSTEventSinkBSTValueRequestEventShowingExperienceEventPtrArray::AddUnin
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a6f5e0
+// @f4 0x140a6f5e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_CanDisplayNextHUDObjective {
 struct BSTEventSinkCanDisplayNextHUDObjective;  // BSTEventSink<CanDisplayNextHUDObjective>
 
@@ -9286,7 +9286,7 @@ uint32_t BSTEventSinkCanDisplayNextHUDObjectivePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a6f620
+// @f4 0x140a6f620  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDExperienceUpdateEvent {
 struct BSTEventSinkHUDExperienceUpdateEvent;  // BSTEventSink<HUDExperienceUpdateEvent>
 
@@ -9304,7 +9304,7 @@ uint32_t BSTEventSinkHUDExperienceUpdateEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDExperienceUpdateEvent
 
-// @f4 0x140a6f660
+// @f4 0x140a6f660  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDNotificationDisplayEvent {
 struct BSTEventSinkHUDNotificationDisplayEvent;  // BSTEventSink<HUDNotificationDisplayEvent>
 
@@ -9322,7 +9322,7 @@ uint32_t BSTEventSinkHUDNotificationDisplayEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a6f6a0
+// @f4 0x140a6f6a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDObjectiveDisplayEvent {
 struct BSTEventSinkHUDObjectiveDisplayEvent;  // BSTEventSink<HUDObjectiveDisplayEvent>
 
@@ -9340,7 +9340,7 @@ uint32_t BSTEventSinkHUDObjectiveDisplayEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6f6e0
+// @f4 0x140a6f6e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDTutorialTextEvent {
 struct BSTEventSinkHUDTutorialTextEvent;  // BSTEventSink<HUDTutorialTextEvent>
 
@@ -9358,7 +9358,7 @@ uint32_t BSTEventSinkHUDTutorialTextEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDTutorialTextEvent
 
-// @f4 0x140a6f720
+// @f4 0x140a6f720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingExperienceEvent {
 struct BSTEventSinkShowingExperienceEvent;  // BSTEventSink<ShowingExperienceEvent>
 
@@ -9376,7 +9376,7 @@ uint32_t BSTEventSinkShowingExperienceEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingExperienceEvent
 
-// @f4 0x140a6f760
+// @f4 0x140a6f760  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_nsHUDTypes {
 // A BSTArray of 0x70-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray70 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9392,7 +9392,7 @@ uint32_t BSTArray_AddUninitialized_nsHUDTypes(HeapArray70* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_nsHUDTypes
 
-// @f4 0x140a6f7a0
+// @f4 0x140a6f7a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9408,7 +9408,7 @@ uint32_t BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_AddUninitialize
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140a6f8c0
+// @f4 0x140a6f8c0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_BroadcastEvent {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -9481,7 +9481,7 @@ void __fastcall LocalTarget(Obj_a6f8c0* self) {
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_BroadcastEvent
 
-// @f4 0x140a6f9f0
+// @f4 0x140a6f9f0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -9557,7 +9557,7 @@ void __fastcall LocalTarget(Obj_a6f9f0* self) {
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent
 
-// @f4 0x140a6fb00
+// @f4 0x140a6fb00  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent {
 // Two-word key taken from the owner and handed to a work entry.
 struct Key {
@@ -9653,7 +9653,7 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(Owner* self)
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent
 
-// @f4 0x140a6fc00
+// @f4 0x140a6fc00  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent {
 // The unit already defines Blocker, Entry and Key for an earlier match in this file, so they stay
 // incomplete here; this function only forwards pointers to them and converts at the call boundary.
@@ -9766,7 +9766,7 @@ void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(Publisher* self)
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent
 
-// @f4 0x140a6fd00
+// @f4 0x140a6fd00  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent {
 struct Request {
     uint8_t value;
@@ -9828,7 +9828,7 @@ void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(LockedObject* obj
 }
 }   // namespace ns_BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent
 
-// @f4 0x140a6fdd0
+// @f4 0x140a6fdd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHUDNotificationEvent;  // BSTEventSink<HUDNotificationEvent>
 
@@ -9849,7 +9849,7 @@ void BSTEventSinkHUDNotificationEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDNotificationEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a6fe00
+// @f4 0x140a6fe00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjective;  // BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>
 
@@ -9870,7 +9870,7 @@ void BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjectivePtrArray::Clear(b
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a6fe30
+// @f4 0x140a6fe30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>
 
@@ -9891,7 +9891,7 @@ void BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEventPtrArray::Clear(
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a6fe60
+// @f4 0x140a6fe60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>
 
@@ -9912,7 +9912,7 @@ void BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEventPtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6fe90
+// @f4 0x140a6fe90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDTutorialTextEvent {
 struct BSTEventSinkBSTValueRequestEventHUDTutorialTextEvent;  // BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>
 
@@ -9933,7 +9933,7 @@ void BSTEventSinkBSTValueRequestEventHUDTutorialTextEventPtrArray::Clear(bool ab
 }
 }   // namespace ns_BSTArray_Clear_HUDTutorialTextEvent
 
-// @f4 0x140a6fec0
+// @f4 0x140a6fec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ShowingExperienceEvent {
 struct BSTEventSinkBSTValueRequestEventShowingExperienceEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>
 
@@ -9954,7 +9954,7 @@ void BSTEventSinkBSTValueRequestEventShowingExperienceEventPtrArray::Clear(bool 
 }
 }   // namespace ns_BSTArray_Clear_ShowingExperienceEvent
 
-// @f4 0x140a6fef0
+// @f4 0x140a6fef0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_CanDisplayNextHUDObjective {
 struct BSTEventSinkCanDisplayNextHUDObjective;  // BSTEventSink<CanDisplayNextHUDObjective>
 
@@ -9975,7 +9975,7 @@ void BSTEventSinkCanDisplayNextHUDObjectivePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a6ff20
+// @f4 0x140a6ff20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDExperienceUpdateEvent {
 struct BSTEventSinkHUDExperienceUpdateEvent;  // BSTEventSink<HUDExperienceUpdateEvent>
 
@@ -9996,7 +9996,7 @@ void BSTEventSinkHUDExperienceUpdateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_HUDExperienceUpdateEvent
 
-// @f4 0x140a6ff50
+// @f4 0x140a6ff50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_HUDNotificationDisplayEvent {
 struct BSTEventSinkHUDNotificationDisplayEvent;  // BSTEventSink<HUDNotificationDisplayEvent>
 
@@ -10017,7 +10017,7 @@ void BSTEventSinkHUDNotificationDisplayEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a6ff80
+// @f4 0x140a6ff80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_HUDObjectiveDisplayEvent {
 struct BSTEventSinkHUDObjectiveDisplayEvent;  // BSTEventSink<HUDObjectiveDisplayEvent>
 
@@ -10038,7 +10038,7 @@ void BSTEventSinkHUDObjectiveDisplayEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6ffb0
+// @f4 0x140a6ffb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHUDTutorialTextEvent;  // BSTEventSink<HUDTutorialTextEvent>
 
@@ -10059,7 +10059,7 @@ void BSTEventSinkHUDTutorialTextEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDTutorialTextEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a6ffe0
+// @f4 0x140a6ffe0  bscore/BSTArray.inl:1188
 // A BSTArray with the heap allocator: the allocator's block followed by the element count.
 struct BSTHeapArray {
     BSTArrayHeapAllocator allocator;
@@ -10077,7 +10077,7 @@ void BSTHeapArray_Clear(BSTHeapArray* array, bool freeMemory)
     }
 }
 
-// @f4 0x140a70010
+// @f4 0x140a70010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear {
 extern "C" void nsHUDTypes_NotificationInfo_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -10123,7 +10123,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear(Arr* arr, 
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a70080
+// @f4 0x140a70080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear {
 extern "C" void BSFixedStringCS_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -10157,7 +10157,7 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(Arr* arr, boo
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a700f0
+// @f4 0x140a700f0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear {
 struct QueueElem {
     uint64_t payload[5];
@@ -10227,7 +10227,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear
 
-// @f4 0x140a70220
+// @f4 0x140a70220  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_ClearFront {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
@@ -10283,7 +10283,7 @@ void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_ClearFront
 
-// @f4 0x140a702b0
+// @f4 0x140a702b0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue {
 void BSFixedStringCS_dtor(char*);
 
@@ -10299,7 +10299,7 @@ void BSTOptional_HUDNotificationDisplayData_ClearValue(char* self)
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue
 
-// @f4 0x140a702e0
+// @f4 0x140a702e0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_ClearValue {
 extern "C" void BSFixedStringCS_dtor(void* param);
 
@@ -10317,7 +10317,7 @@ void BSTOptional_nsHUDTypes_ObjectiveData_ClearValue(TargetObject* self) {
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_ClearValue
 
-// @f4 0x140a70300
+// @f4 0x140a70300  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -10367,7 +10367,7 @@ void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValue(ValueSourceField
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValue
 
-// @f4 0x140a703f0
+// @f4 0x140a703f0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10436,7 +10436,7 @@ void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValue(LockedValueSource_2
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValue
 
-// @f4 0x140a70470
+// @f4 0x140a70470  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10505,7 +10505,7 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue(LockedValueSource_18
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue
 
-// @f4 0x140a704f0
+// @f4 0x140a704f0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10574,7 +10574,7 @@ void BSTValueEventSource_HUDTutorialTextEvent_ClearValue(LockedValueSource_18_10
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ClearValue
 
-// @f4 0x140a70570
+// @f4 0x140a70570  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -10624,7 +10624,7 @@ void BSTValueEventSource_ShowingExperienceEvent_ClearValue(ValueSourceFieldsF9LC
 }
 }   // namespace ns_BSTValueEventSource_ShowingExperienceEvent_ClearValue
 
-// @f4 0x140a705d0
+// @f4 0x140a705d0  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10672,7 +10672,7 @@ void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue(Locked
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue
 
-// @f4 0x140a706b0
+// @f4 0x140a706b0  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValueIfHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10743,7 +10743,7 @@ void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValueIfHasValue(LockedVal
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValueIfHasValue
 
-// @f4 0x140a70720
+// @f4 0x140a70720  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -10814,7 +10814,7 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue(LockedValu
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue
 
-// @f4 0x140a707a0
+// @f4 0x140a707a0  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_HUDNotificationDisplayData_Create {
 // BSFixedString copy constructor.
 void BSFixedStringCS_ctor_2(FixedString* string, const FixedString* source);
@@ -10838,7 +10838,7 @@ void BSTOptional_HUDNotificationDisplayData_Create(NamePair* pair, const NamePai
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_Create
 
-// @f4 0x140a707f0
+// @f4 0x140a707f0  bscore/BSTOptional.h:358
 namespace ns_BSTOptional_BSFixedString_Create_HUDNotificationsModel {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct OptionalPlacedF8 {
@@ -10859,7 +10859,7 @@ void BSTOptional_BSFixedString_Create_HUDNotificationsModel(OptionalPlacedF8* op
 }
 }   // namespace ns_BSTOptional_BSFixedString_Create_HUDNotificationsModel
 
-// @f4 0x140a70820
+// @f4 0x140a70820  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_Create {
 struct Optional;
 void BSFixedStringCS_ctor_2(Optional* target, const Optional* source); // copies the value's first member
@@ -10896,7 +10896,7 @@ void BSTOptional_nsHUDTypes_ObjectiveData_Create(Optional* target, const Optiona
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_Create
 
-// @f4 0x140a70a00
+// @f4 0x140a70a00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems {
 void nsHUDTypes_NotificationInfo_dtor(void* element);  // the element's destructor
 
@@ -10924,7 +10924,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems(El
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140a70a40
+// @f4 0x140a70a40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems {
 void BSFixedStringCS_dtor(void* entry);
 
@@ -10950,7 +10950,7 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems(Owner
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140a70a80
+// @f4 0x140a70a80  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDNotificationDisplayData_DestructValue {
 // src: modding community (BSFixedString: one pooled string handle).
 struct PooledStringValue {
@@ -10976,7 +10976,7 @@ void BSTOptional_HUDNotificationDisplayData_DestructValue(OptionalPooledStringPa
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_DestructValue
 
-// @f4 0x140a70ab0
+// @f4 0x140a70ab0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_DestructValue {
 // An object with a byte flag at +0x10.  src: reasoned name
 struct Object {
@@ -10996,7 +10996,7 @@ void Object::BSTOptional_nsHUDTypes_ObjectiveData_DestructValue()
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_DestructValue
 
-// @f4 0x140a70b00
+// @f4 0x140a70b00  bscore/BSTValueEvent.h:224
 namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -11047,7 +11047,7 @@ bool BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs(ValueEventS
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs
 
-// @f4 0x140a70b80
+// @f4 0x140a70b80  bscore/BSTOptional.h:306
 // src: reasoned name. An object with an enabled flag at +0xc.
 struct EnabledAtc {
     char unk00[0xc];
@@ -11065,7 +11065,7 @@ bool BSTOptional_ExperienceMeterDisplayData_IsEqualValue(EnabledAtc* object)
     return false;
 }
 
-// @f4 0x140a70bd0
+// @f4 0x140a70bd0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HUDNotificationEvent {
 // BSTGlobalEvent::EventSource<HUDNotificationEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDNotificationEvent {
@@ -11091,7 +11091,7 @@ void BSTGlobalEvent_EventSourceHUDNotificationEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HUDNotificationEvent
 
-// @f4 0x140a70c00
+// @f4 0x140a70c00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCanDisplayNextHUDObjective {
@@ -11117,7 +11117,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCanDisplayNextHUDObjectiveSin
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a70c30
+// @f4 0x140a70c30  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDNotificationDisplayEvent {
@@ -11143,7 +11143,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDNotificationDisplayEventSi
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a70c60
+// @f4 0x140a70c60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDObjectiveDisplayEvent {
@@ -11169,7 +11169,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDObjectiveDisplayEventSingl
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a70c90
+// @f4 0x140a70c90  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDTutorialTextEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDTutorialTextEvent {
@@ -11195,7 +11195,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDTutorialTextEventSingleton
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a70cc0
+// @f4 0x140a70cc0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingExperienceEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingExperienceEvent {
@@ -11221,7 +11221,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingExperienceEventSinglet
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a70cf0
+// @f4 0x140a70cf0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CanDisplayNextHUDObjective {
 // BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCanDisplayNextHUDObjective {
@@ -11247,7 +11247,7 @@ void BSTGlobalEvent_EventSourceCanDisplayNextHUDObjectiveSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a70d20
+// @f4 0x140a70d20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceUpdateEvent {
 // BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDExperienceUpdateEvent {
@@ -11273,7 +11273,7 @@ void BSTGlobalEvent_EventSourceHUDExperienceUpdateEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HUDExperienceUpdateEvent
 
-// @f4 0x140a70d50
+// @f4 0x140a70d50  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDNotificationDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDNotificationDisplayEvent {
@@ -11299,7 +11299,7 @@ void BSTGlobalEvent_EventSourceHUDNotificationDisplayEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a70d80
+// @f4 0x140a70d80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDObjectiveDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDObjectiveDisplayEvent {
@@ -11325,7 +11325,7 @@ void BSTGlobalEvent_EventSourceHUDObjectiveDisplayEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a70db0
+// @f4 0x140a70db0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDTutorialTextEvent {
 // BSTGlobalEvent::EventSource<HUDTutorialTextEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDTutorialTextEvent {
@@ -11351,7 +11351,7 @@ void BSTGlobalEvent_EventSourceHUDTutorialTextEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDTutorialTextEvent
 
-// @f4 0x140a70de0
+// @f4 0x140a70de0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingExperienceEvent {
 // BSTGlobalEvent::EventSource<ShowingExperienceEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingExperienceEvent {
@@ -11377,7 +11377,7 @@ void BSTGlobalEvent_EventSourceShowingExperienceEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingExperienceEvent
 
-// @f4 0x140a70e10
+// @f4 0x140a70e10  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDNotificationEvent {
 // BSTGlobalEvent::EventSource<HUDNotificationEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDNotificationEvent {
@@ -11403,7 +11403,7 @@ void BSTGlobalEvent_EventSourceHUDNotificationEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDNotificationEvent
 
-// @f4 0x140a70e40
+// @f4 0x140a70e40  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCanDisplayNextHUDObjective {
@@ -11429,7 +11429,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCanDisplayNextHUDObjectiveSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a70e70
+// @f4 0x140a70e70  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDNotificationDisplayEvent {
@@ -11455,7 +11455,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDNotificationDisplayEventSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a70ea0
+// @f4 0x140a70ea0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDObjectiveDisplayEvent {
@@ -11481,7 +11481,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDObjectiveDisplayEventSDMBa
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a70ed0
+// @f4 0x140a70ed0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDTutorialTextEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDTutorialTextEvent {
@@ -11507,7 +11507,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDTutorialTextEventSDMBase::
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a70f00
+// @f4 0x140a70f00  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingExperienceEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingExperienceEvent {
@@ -11533,7 +11533,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingExperienceEventSDMBase
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a70f30
+// @f4 0x140a70f30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CanDisplayNextHUDObjective {
 // BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCanDisplayNextHUDObjective {
@@ -11559,7 +11559,7 @@ void BSTGlobalEvent_EventSourceCanDisplayNextHUDObjectiveSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CanDisplayNextHUDObjective
 
-// @f4 0x140a70f60
+// @f4 0x140a70f60  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceUpdateEvent {
 // BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDExperienceUpdateEvent {
@@ -11585,7 +11585,7 @@ void BSTGlobalEvent_EventSourceHUDExperienceUpdateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDExperienceUpdateEvent
 
-// @f4 0x140a70f90
+// @f4 0x140a70f90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDNotificationDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDNotificationDisplayEvent {
@@ -11611,7 +11611,7 @@ void BSTGlobalEvent_EventSourceHUDNotificationDisplayEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDNotificationDisplayEvent
 
-// @f4 0x140a70fc0
+// @f4 0x140a70fc0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDObjectiveDisplayEvent {
 // BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDObjectiveDisplayEvent {
@@ -11637,7 +11637,7 @@ void BSTGlobalEvent_EventSourceHUDObjectiveDisplayEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDObjectiveDisplayEvent
 
-// @f4 0x140a70ff0
+// @f4 0x140a70ff0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDTutorialTextEvent {
 // BSTGlobalEvent::EventSource<HUDTutorialTextEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDTutorialTextEvent {
@@ -11663,7 +11663,7 @@ void BSTGlobalEvent_EventSourceHUDTutorialTextEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDTutorialTextEvent
 
-// @f4 0x140a71020
+// @f4 0x140a71020  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingExperienceEvent {
 // BSTGlobalEvent::EventSource<ShowingExperienceEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingExperienceEvent {
@@ -11689,7 +11689,7 @@ void BSTGlobalEvent_EventSourceShowingExperienceEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingExperienceEvent
 
-// @f4 0x140a71050
+// @f4 0x140a71050  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_HUDNotificationEvent {
 struct BSTEventSinkHUDNotificationEvent;  // BSTEventSink<HUDNotificationEvent>
 
@@ -11705,7 +11705,7 @@ void BSTEventSinkHUDNotificationEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_HUDNotificationEvent
 
-// @f4 0x140a71080
+// @f4 0x140a71080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 struct BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjective;  // BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>
 
@@ -11721,7 +11721,7 @@ void BSTEventSinkBSTValueRequestEventCanDisplayNextHUDObjectivePtrArray::MoveIte
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a710b0
+// @f4 0x140a710b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>
 
@@ -11737,7 +11737,7 @@ void BSTEventSinkBSTValueRequestEventHUDNotificationDisplayEventPtrArray::MoveIt
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a710e0
+// @f4 0x140a710e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>
 
@@ -11753,7 +11753,7 @@ void BSTEventSinkBSTValueRequestEventHUDObjectiveDisplayEventPtrArray::MoveItems
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a71110
+// @f4 0x140a71110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDTutorialTextEvent {
 struct BSTEventSinkBSTValueRequestEventHUDTutorialTextEvent;  // BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>
 
@@ -11769,7 +11769,7 @@ void BSTEventSinkBSTValueRequestEventHUDTutorialTextEventPtrArray::MoveItems(uin
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a71140
+// @f4 0x140a71140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingExperienceEvent {
 struct BSTEventSinkBSTValueRequestEventShowingExperienceEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>
 
@@ -11785,7 +11785,7 @@ void BSTEventSinkBSTValueRequestEventShowingExperienceEventPtrArray::MoveItems(u
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a71170
+// @f4 0x140a71170  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_CanDisplayNextHUDObjective {
 struct BSTEventSinkCanDisplayNextHUDObjective;  // BSTEventSink<CanDisplayNextHUDObjective>
 
@@ -11801,7 +11801,7 @@ void BSTEventSinkCanDisplayNextHUDObjectivePtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a711a0
+// @f4 0x140a711a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_HUDExperienceUpdateEvent {
 struct BSTEventSinkHUDExperienceUpdateEvent;  // BSTEventSink<HUDExperienceUpdateEvent>
 
@@ -11817,7 +11817,7 @@ void BSTEventSinkHUDExperienceUpdateEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_HUDExperienceUpdateEvent
 
-// @f4 0x140a711d0
+// @f4 0x140a711d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_HUDNotificationDisplayEvent {
 struct BSTEventSinkHUDNotificationDisplayEvent;  // BSTEventSink<HUDNotificationDisplayEvent>
 
@@ -11833,7 +11833,7 @@ void BSTEventSinkHUDNotificationDisplayEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a71200
+// @f4 0x140a71200  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_HUDObjectiveDisplayEvent {
 struct BSTEventSinkHUDObjectiveDisplayEvent;  // BSTEventSink<HUDObjectiveDisplayEvent>
 
@@ -11849,7 +11849,7 @@ void BSTEventSinkHUDObjectiveDisplayEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a71230
+// @f4 0x140a71230  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_HUDTutorialTextEvent {
 struct BSTEventSinkHUDTutorialTextEvent;  // BSTEventSink<HUDTutorialTextEvent>
 
@@ -11865,7 +11865,7 @@ void BSTEventSinkHUDTutorialTextEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_HUDTutorialTextEvent
 
-// @f4 0x140a71260
+// @f4 0x140a71260  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingExperienceEvent {
 struct BSTEventSinkShowingExperienceEvent;  // BSTEventSink<ShowingExperienceEvent>
 
@@ -11881,7 +11881,7 @@ void BSTEventSinkShowingExperienceEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingExperienceEvent
 
-// @f4 0x140a71290
+// @f4 0x140a71290  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of 0x70-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray70 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -11895,7 +11895,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_MoveItems(HeapAr
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a712c0
+// @f4 0x140a712c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_MoveItems {
 struct NsHUDTypes_ObjectiveData;  // nsHUDTypes::ObjectiveData
 
@@ -11911,7 +11911,7 @@ void NsHUDTypes_ObjectiveDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a712f0
+// @f4 0x140a712f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12053,7 +12053,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Not
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify
 
-// @f4 0x140a715f0
+// @f4 0x140a715f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12195,7 +12195,7 @@ void Unknown::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_Notify
 
-// @f4 0x140a718f0
+// @f4 0x140a718f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDNotificationDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12337,7 +12337,7 @@ void Unknown::BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_HUDNotificationDisplayEvent_Notify
 
-// @f4 0x140a71bf0
+// @f4 0x140a71bf0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDObjectiveDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkMeshMaterial.h"
 
-// @f4 0x141f59fe0
+// @f4 0x141f59fe0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:81
 // src: PC_PDB_2019 0x141f59fe0
 // Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshMaterial.cpp
 

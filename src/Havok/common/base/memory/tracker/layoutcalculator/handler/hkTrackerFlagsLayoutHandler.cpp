@@ -1,12 +1,12 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141ac6250
+// @f4 0x141ac6250  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.cpp:17
 // Empty stub: returns immediately without touching any state.
 void hkTrackerFlagsLayoutHandler_getReferences() {
 }
 
-// @f4 0x141ac6260
+// @f4 0x141ac6260  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.cpp:22
 // Havok's tracker layout types; the shared headers do not carry them yet.
 
 class hkTrackerTypeTreeNode;

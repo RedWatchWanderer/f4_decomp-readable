@@ -9,7 +9,7 @@
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141fd3b10
+// @f4 0x141fd3b10  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:37
 namespace ns_hkbScriptGenerator_activate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -109,7 +109,7 @@ void hkbScriptGenerator::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbScriptGenerator_activate
 
-// @f4 0x141fd3c70
+// @f4 0x141fd3c70  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:49
 namespace ns_hkbScriptGenerator_deactivate {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
@@ -213,7 +213,7 @@ void hkbScriptGenerator::deactivate(const hkbContext &context) {
 }
 }   // namespace ns_hkbScriptGenerator_deactivate
 
-// @f4 0x141fd3ec0
+// @f4 0x141fd3ec0  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:103
 namespace ns_hkbScriptGenerator_handleEvent {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
@@ -300,7 +300,7 @@ void hkbScriptGenerator::handleEvent(const hkbContext &context, hkbEvent e) {
 }
 }   // namespace ns_hkbScriptGenerator_handleEvent
 
-// @f4 0x141fd4030
+// @f4 0x141fd4030  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:118
 namespace ns_hkbScriptGenerator_generate {
 class hkMonitorStream;
 // hkMonitorStream::m_instance
@@ -440,7 +440,7 @@ void hkbScriptGenerator::generate(const hkbContext& context, const hkbGeneratorO
 }
 }   // namespace ns_hkbScriptGenerator_generate
 
-// @f4 0x141fd41d0
+// @f4 0x141fd41d0  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:89
 namespace ns_hkbScriptGenerator_preUpdate {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
@@ -528,7 +528,7 @@ void hkbScriptGenerator::preUpdate(const hkbContext &context, float timestep) {
 }
 }   // namespace ns_hkbScriptGenerator_preUpdate
 
-// @f4 0x141fd4340
+// @f4 0x141fd4340  Havok/behavior/internal/hkbScriptGeneratorInternal.cpp:21
 namespace ns_callLua {
 class hkbContext;
 // src: PC_PDB_2019 0x141fd4340

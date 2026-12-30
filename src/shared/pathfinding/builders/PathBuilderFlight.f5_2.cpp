@@ -15,7 +15,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 
-// @f4 0x14079fe60
+// @f4 0x14079fe60  shared/pathfinding/builders/PathBuilderFlight.cpp:1268
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PathBuilderFlight_CollectActionInfo {

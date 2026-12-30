@@ -7,14 +7,14 @@
 #include "types/NiFloatKey.h"
 #include "types/NiPosKey.h"
 
-// @f4 0x141c30190
+// @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiOldAnimationConverter_Convert()
 {
 }
 
-// @f4 0x141c301a0
+// @f4 0x141c301a0  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:39
 struct Type { const char* name; Type* parent; };
 extern Type NiAVObject_ms_RTTI, NiRollController_ms_RTTI, NiLookAtController_ms_RTTI, NiPathController_ms_RTTI;
 struct Object;
@@ -37,7 +37,7 @@ void NiStream::NiOldAnimationConverter_RecurseScene(Object* object) {
  }
 }
 
-// @f4 0x141c30b60
+// @f4 0x141c30b60  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:265
 class Ctl424
 {
   public:
@@ -129,7 +129,7 @@ void __cdecl NiOldAnimationConverter_SynchronizeTimeControllers(Ctl424* pkSrc, C
     pkDest->SetActive(pkSrc->GetActive());
 }
 
-// @f4 0x141c30c00
+// @f4 0x141c30c00  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObject
 {
     void* m_vtable;
@@ -144,7 +144,7 @@ RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* ob
     return slot;
 }
 
-// @f4 0x141c30c20
+// @f4 0x141c30c20  gamebryo/corelibs/nimain/nismartpointer.h:119
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -159,7 +159,7 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 		pObject->DeleteThis();
 }
 
-// @f4 0x141c30c40
+// @f4 0x141c30c40  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -194,7 +194,7 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConver
     return self;
 }
 
-// @f4 0x141c30f30
+// @f4 0x141c30f30  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:61
 namespace ns_NiFloatInterpolator_SetKeys {
 struct NiFloatInterpolator;
 struct Object2;
@@ -293,7 +293,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
 }
 }   // namespace ns_NiFloatInterpolator_SetKeys
 
-// @f4 0x141c31050
+// @f4 0x141c31050  gamebryo/corelibs/nianimation/NiPoint3Interpolator.inl:61
 namespace ns_NiPoint3Interpolator_SetKeys {
 struct NiPoint3Interpolator;
 struct Object2;
@@ -392,7 +392,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
 }
 }   // namespace ns_NiPoint3Interpolator_SetKeys
 
-// @f4 0x141c31170
+// @f4 0x141c31170  gamebryo/corelibs/nianimation/NiLookAtInterpolator.inl:22
 extern "C" void BSFixedString_ctor_char(void* a, void* b);
 extern "C" void atexit_atonexit(void* a);
 extern "C" void NiLookAtInterpolator_SetLookAtName(void* self, void* b);

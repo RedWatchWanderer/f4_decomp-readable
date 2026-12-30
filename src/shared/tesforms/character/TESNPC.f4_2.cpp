@@ -10,7 +10,7 @@
 #include "SEX.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1405aef10
+// @f4 0x1405aef10  shared/tesforms/character/TESNPC.cpp:662
 namespace ns_TESNPC_ClearData {
 // TESNPC_ClearData: TESNPC, virtual function slot 8 (src: pack). Frees the NPC's owned arrays and blocks and
 // removes its entries from two global hash tables (one keyed by form ID, one keyed by the form pointer).
@@ -218,7 +218,7 @@ void TESNPC_ClearData(TESNPC* npc)
 }
 }   // namespace ns_TESNPC_ClearData
 
-// @f4 0x1405b12f0
+// @f4 0x1405b12f0  shared/tesforms/character/TESNPC.cpp:2059
 namespace ns_TESNPC_CopyHeadData {
 // TESNPC_CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
 // Copies or frees each owned block to follow the source NPC, then optionally records the source.
@@ -474,7 +474,7 @@ void TESNPC::CopyHeadData(TESNPC* apNPC, bool abSetFaceNPC)
 }
 }   // namespace ns_TESNPC_CopyHeadData
 
-// @f4 0x1405b52e0
+// @f4 0x1405b52e0  shared/tesforms/character/TESNPC.cpp:6154
 namespace ns_TESNPC_AddHeadPart {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -750,7 +750,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* apPart, bool abEnsureUnique, bool abIgnore
 }
 }   // namespace ns_TESNPC_AddHeadPart
 
-// @f4 0x1405b5560
+// @f4 0x1405b5560  shared/tesforms/character/TESNPC.cpp:6011
 namespace ns_TESNPC_RemoveHeadPart {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -996,7 +996,7 @@ void TESNPC::RemoveHeadPart(BGSHeadPart* apHeadPart, bool abRemoveExtraParts)
 }
 }   // namespace ns_TESNPC_RemoveHeadPart
 
-// @f4 0x1405b9b30
+// @f4 0x1405b9b30  shared/tesforms/character/TESNPC.cpp:6041
 namespace ns_TESNPC_AddUniqueHeadType {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1343,7 +1343,7 @@ void TESNPC::AddUniqueHeadType(BGSHeadPart* apHeadPart)
 }
 }   // namespace ns_TESNPC_AddUniqueHeadType
 
-// @f4 0x1405c0390
+// @f4 0x1405c0390  shared/tesforms/character/TESNPC.cpp:6258
 namespace ns_TESNPC_SetAlternateHeadPartList {
 class BGSHeadPart;
 class TESNPC {
@@ -1493,7 +1493,7 @@ void TESNPC::SetAlternateHeadPartList(const TESNPC *apNPC, BGSHeadPart **apList,
 }
 }   // namespace ns_TESNPC_SetAlternateHeadPartList
 
-// @f4 0x1405c0fc0
+// @f4 0x1405c0fc0  shared/tesforms/character/TESNPC.cpp:5185
 namespace ns_TESNPC_GetOrCreateCreatureSounds {
 // src: PC_PDB_2019 0x1405c0fc0
 // Returns the NPC's creature sounds, creating an empty set (and marking the NPC as having its own) when needed.

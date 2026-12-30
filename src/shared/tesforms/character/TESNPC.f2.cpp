@@ -25,7 +25,7 @@
 #include "types/BGSAttackDataMap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405b4500
+// @f4 0x1405b4500  shared/tesforms/character/TESNPC.cpp:5991
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -190,7 +190,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     return;
 }
 
-// @f4 0x1405b46f0
+// @f4 0x1405b46f0  shared/tesforms/character/TESNPC.cpp:5875
 namespace ns_TESNPC_GetMorphNameForSlider {
 // TESNPC::GetMorphNameForSlider
 // src: PDB 1.10.155
@@ -241,7 +241,7 @@ const char* TESNPC::GetMorphNameForSlider(unsigned int auiSliderID, float afVal)
 }
 }   // namespace ns_TESNPC_GetMorphNameForSlider
 
-// @f4 0x1405b4c30
+// @f4 0x1405b4c30  shared/tesforms/character/TESNPC.cpp:6797
 namespace ns_TESNPC_SetFacialBoneMorphIntensity {
 namespace BSCRC32
 {
@@ -443,7 +443,7 @@ void TESNPC::SetFacialBoneMorphIntensity(float aIntensity)
 }
 }   // namespace ns_TESNPC_SetFacialBoneMorphIntensity
 
-// @f4 0x1405ba6f0
+// @f4 0x1405ba6f0  shared/tesforms/character/TESNPC.cpp:2616
 namespace ns_TESNPC_GetHeight {
 
 class TESForm
@@ -507,7 +507,7 @@ float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRac
 }
 }   // namespace ns_TESNPC_GetHeight
 
-// @f4 0x1405ba7a0
+// @f4 0x1405ba7a0  shared/tesforms/character/TESNPC.cpp:6864
 namespace ns_TESNPC_GetWeight {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders. Here nine statics share one guard word, and none needs
@@ -717,7 +717,7 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
 }
 }   // namespace ns_TESNPC_GetWeight
 
-// @f4 0x1405bc9f0
+// @f4 0x1405bc9f0  shared/tesforms/character/TESNPC.cpp:4766
 namespace ns_TESNPC_Revert {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -823,7 +823,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_TESNPC_Revert
 
-// @f4 0x1405bfec0
+// @f4 0x1405bfec0  shared/tesforms/character/TESNPC.cpp:7090
 namespace ns_TESNPC_SetBodyMorphRegionValue {
 // src: PC_PDB_2019 0x1405bfec0
 
@@ -942,7 +942,7 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 }
 }   // namespace ns_TESNPC_SetBodyMorphRegionValue
 
-// @f4 0x1405c1880
+// @f4 0x1405c1880  shared/tesforms/character/TESNPC.cpp:2347
 namespace ns_NPCAutoCalc_DistributePoints {
 // src: PC_PDB_2019 0x1405c1880 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -1047,7 +1047,7 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
 }
 }   // namespace ns_NPCAutoCalc_DistributePoints
 
-// @f4 0x1405c1fa0
+// @f4 0x1405c1fa0  shared/tesforms/character/TESNPC.cpp:5030
 namespace ns_TESNPC_lambda_7372973e_operator_call {
 class TESNPC;
 namespace BGSCharacterMorph {
@@ -1092,7 +1092,7 @@ uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,floa
 }
 }   // namespace ns_TESNPC_lambda_7372973e_operator_call
 
-// @f4 0x1405c24f0
+// @f4 0x1405c24f0  shared/tesforms/character/TESNPC.cpp:6341
 namespace ns_TESNPC_lambda_ded00be0_operator_call {
 struct Point3 {
     float x, y, z;
@@ -1144,7 +1144,7 @@ void TESNPC_lambda_ded00be0_operator_call(VertexBlend& blend, Shape* arBoneName,
 }
 }   // namespace ns_TESNPC_lambda_ded00be0_operator_call
 
-// @f4 0x1405c2740
+// @f4 0x1405c2740  shared/tesforms/character/TESNPC.cpp:6414
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_TESNPC_lambda_7ea81543_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1263,7 +1263,7 @@ unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) 
 }   // namespace ns_TESNPC_lambda_7ea81543_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1405cfe90
+// @f4 0x1405cfe90  shared/tesforms/character/BGSCharacterMorph.h:135
 namespace ns_BGSCharacterMorph_Transform_GetIsIdentity {
 
 extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO

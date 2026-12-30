@@ -20,7 +20,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "shared/CombatRange.h"
 
-// @f4 0x1408aa9b0
+// @f4 0x1408aa9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDefs_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -40,7 +40,7 @@ bool CombatDefs_lambda_3917b636_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_CombatDefs_lambda_3917b636_operator_call
 
-// @f4 0x1408aaa00
+// @f4 0x1408aaa00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDefs_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -67,7 +67,7 @@ bool CombatDefs_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_CombatDefs_lambda_4b841932_operator_call
 
-// @f4 0x1408aaa50
+// @f4 0x1408aaa50  game/ai/combat/CombatDefs.cpp:52
 namespace ns_CombatRange_SaveGame {
 struct BGSSaveGameBuffer {
     void* vtable;
@@ -102,7 +102,7 @@ void CombatRange::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatRange_SaveGame
 
-// @f4 0x1408aaae0
+// @f4 0x1408aaae0  game/ai/combat/CombatDefs.cpp:60
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
@@ -113,7 +113,7 @@ void CombatRange::LoadGame(BGSLoadGameBuffer* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, &fMaxRange, 4, 4);
 }
 
-// @f4 0x1408aacc0
+// @f4 0x1408aacc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDefs_lambda_acce4c98_operator_call {
 class RegistryItem;
 
@@ -133,7 +133,7 @@ bool CombatDefs_lambda_acce4c98_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_CombatDefs_lambda_acce4c98_operator_call
 
-// @f4 0x1408aad40
+// @f4 0x1408aad40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDefs_lambda_14119b38_operator_call {
 class RegistryItem;
 
@@ -153,7 +153,7 @@ bool CombatDefs_lambda_14119b38_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_CombatDefs_lambda_14119b38_operator_call
 
-// @f4 0x1408aadd0
+// @f4 0x1408aadd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDefs_lambda_28eb6bba_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -165,7 +165,7 @@ bool CombatDefs_lambda_28eb6bba_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatDefs_lambda_28eb6bba_operator_call
 
-// @f4 0x1408aadf0
+// @f4 0x1408aadf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDefs_lambda_28eb6bba_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -177,7 +177,7 @@ bool CombatDefs_lambda_28eb6bba_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CombatDefs_lambda_28eb6bba_helper_func_cdecl
 
-// @f4 0x1408aae40
+// @f4 0x1408aae40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDefs_lambda_1b5d0ce5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -197,7 +197,7 @@ bool CombatDefs_lambda_1b5d0ce5_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_CombatDefs_lambda_1b5d0ce5_operator_call
 
-// @f4 0x1408aae90
+// @f4 0x1408aae90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatDefs_lambda_1b5d0ce5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -217,7 +217,7 @@ bool CombatDefs_lambda_1b5d0ce5_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_CombatDefs_lambda_1b5d0ce5_helper_func_cdecl
 
-// @f4 0x1408aafe0
+// @f4 0x1408aafe0  game/ai/combat/CombatDefs.cpp:35
 namespace ns_CombatFlagsT_char_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
@@ -227,7 +227,7 @@ void CombatFlagsT_char_LoadGame(void* apArg1, void* apLoadGameBuffer)
 }
 }   // namespace ns_CombatFlagsT_char_LoadGame
 
-// @f4 0x1408ab000
+// @f4 0x1408ab000  game/ai/combat/CombatDefs.cpp:35
 namespace ns_CombatFlagsT_short_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
@@ -237,7 +237,7 @@ void CombatFlagsT_short_LoadGame(void* apArg1, void* apLoadGameBuffer)
 }
 }   // namespace ns_CombatFlagsT_short_LoadGame
 
-// @f4 0x1408ab020
+// @f4 0x1408ab020  game/ai/combat/CombatDefs.cpp:35
 class DataStream;
 
 // Reads size bytes with the given alignment from the stream into the buffer.
@@ -249,7 +249,7 @@ void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, value, 4, 4);
 }
 
-// @f4 0x1408ab040
+// @f4 0x1408ab040  game/ai/combat/CombatDefs.h:43
 // src: reasoned name. An object with a uint16_t field at +0x0.
 struct FieldHolder_u16_0 {
     uint16_t field;  // 0
@@ -261,7 +261,7 @@ uint16_t CombatFlagsT_short_QFlags(const FieldHolder_u16_0* holder)
     return holder->field;
 }
 
-// @f4 0x1408ab050
+// @f4 0x1408ab050  game/ai/combat/CombatDefs.h:43
 // src: reasoned name. An object with a uint32_t field at +0x0.
 struct FieldHolder_u32_0 {
     uint32_t field;  // 0
@@ -273,7 +273,7 @@ uint32_t CombatFlagsT_int_QFlags(const FieldHolder_u32_0* holder)
     return holder->field;
 }
 
-// @f4 0x1408ab060
+// @f4 0x1408ab060  game/ai/combat/CombatDefs.cpp:27
 namespace ns_CombatFlagsT_char_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -297,7 +297,7 @@ extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, BGSSaveGameBuffer* ap
 }
 }   // namespace ns_CombatFlagsT_char_SaveGame
 
-// @f4 0x1408ab0b0
+// @f4 0x1408ab0b0  game/ai/combat/CombatDefs.cpp:27
 namespace ns_CombatFlagsT_short_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
@@ -322,7 +322,7 @@ extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, BGSSaveGameBuffer* 
 }
 }   // namespace ns_CombatFlagsT_short_SaveGame
 
-// @f4 0x1408ab100
+// @f4 0x1408ab100  game/ai/combat/CombatDefs.cpp:27
 namespace ns_CombatFlagsT_int_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
@@ -347,7 +347,7 @@ extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, BGSSaveGameBuffer* ap
 }
 }   // namespace ns_CombatFlagsT_int_SaveGame
 
-// @f4 0x142a72190
+// @f4 0x142a72190  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs();
@@ -367,7 +367,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDefs
 
-// @f4 0x142a721c0
+// @f4 0x142a721c0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -376,7 +376,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a721d0
+// @f4 0x142a721d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs;
@@ -387,7 +387,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatDefs
 
-// @f4 0x142a721e0
+// @f4 0x142a721e0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs;
 
@@ -396,7 +396,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatDefs);
 }
 
-// @f4 0x142a721f0
+// @f4 0x142a721f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs;
@@ -407,7 +407,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDefs
 
-// @f4 0x142a72200
+// @f4 0x142a72200  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatDefs {
 extern float DEG_1_CombatDefs;
 extern float real_41700000;
@@ -419,7 +419,7 @@ void init_DEG_15_CombatDefs()
 }
 }   // namespace ns_init_DEG_15_CombatDefs
 
-// @f4 0x142a72220
+// @f4 0x142a72220  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatDefs {
 extern float DEG_TO_RAD_CombatDefs;
 extern float DEG_1_CombatDefs;
@@ -430,7 +430,7 @@ void init_DEG_1_CombatDefs()
 }
 }   // namespace ns_init_DEG_1_CombatDefs
 
-// @f4 0x142a72240
+// @f4 0x142a72240  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatDefs[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -439,7 +439,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatDefs()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatDefs, 0);
 }
 
-// @f4 0x142a72250
+// @f4 0x142a72250  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDefs {
 extern float fHk2BSScaleSC_CombatDefs;
 extern float fBS2HkScaleSC_CombatDefs;
@@ -451,7 +451,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatDefs()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatDefs
 
-// @f4 0x142a72270
+// @f4 0x142a72270  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDefs {
 extern float DEG_15_CombatDefs;
 extern float fMaxAngleToConsiderForwardC_CombatDefs;
@@ -462,7 +462,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDefs()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatDefs
 
-// @f4 0x142a72290
+// @f4 0x142a72290  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatDefs {
 extern float DEG_1_CombatDefs;
 extern float fSmallAngleS_CombatDefs;
@@ -473,7 +473,7 @@ void init_Movement_Constants_fSmallAngleS_CombatDefs()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatDefs
 
-// @f4 0x142a722b0
+// @f4 0x142a722b0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatDefs;
 extern float fSmallAngleSpeedS_CombatDefs;
 
@@ -482,7 +482,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatDefs()
     fSmallAngleSpeedS_CombatDefs = DEG_1_CombatDefs;
 }
 
-// @f4 0x142a722d0
+// @f4 0x142a722d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDefs {
 extern float fBS2HkScaleSC_CombatDefs;
 extern float vBS2HkScaleSC_CombatDefs;
@@ -497,7 +497,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatDefs()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatDefs
 
-// @f4 0x142a72300
+// @f4 0x142a72300  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatDefs {
 extern float fHk2BSScaleSC_CombatDefs;
 extern float vHk2BSScaleSC_CombatDefs;

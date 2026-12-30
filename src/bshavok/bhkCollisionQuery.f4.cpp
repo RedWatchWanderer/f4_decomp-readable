@@ -9,7 +9,7 @@
 #include "types/hknpRayCastQuery.h"
 #include "types/hknpShapeCastQuery.h"
 
-// @f4 0x141dbf230
+// @f4 0x141dbf230  bshavok/bhkCollisionQuery.cpp:143
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkCollisionQueryRequest_InitializeCommand_hknpClosestPointsQuery {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -202,7 +202,7 @@ bool bhkCollisionQueryRequest::InitializeCommand(hknpClosestPointsQuery& arQuery
 }   // namespace ns_bhkCollisionQueryRequest_InitializeCommand_hknpClosestPointsQuery
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dc0910
+// @f4 0x141dc0910  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpClosestPointsQuery_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -312,7 +312,7 @@ hkLocalArray<hknpClosestPointsQuery>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hknpClosestPointsQuery_dtor
 
-// @f4 0x141dc09d0
+// @f4 0x141dc09d0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpRayCastQuery_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -422,7 +422,7 @@ hkLocalArray<hknpRayCastQuery>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hknpRayCastQuery_dtor
 
-// @f4 0x141dc0a90
+// @f4 0x141dc0a90  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpShapeCastQuery_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -532,7 +532,7 @@ hkLocalArray<hknpShapeCastQuery>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hknpShapeCastQuery_dtor
 
-// @f4 0x141dc0b50
+// @f4 0x141dc0b50  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkRotationf_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -642,7 +642,7 @@ hkLocalArray<hkRotationf>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkRotationf_dtor
 
-// @f4 0x141dc0c10
+// @f4 0x141dc0c10  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkTransformf_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

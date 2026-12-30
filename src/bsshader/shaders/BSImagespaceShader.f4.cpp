@@ -12,7 +12,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceEffectParam.h"
 
-// @f4 0x1428c8150
+// @f4 0x1428c8150  bsshader/shaders/BSImagespaceShader.cpp:73
 namespace ns_BSImagespaceShader_ctor {
 // src: PDB 1.10.155
 
@@ -87,7 +87,7 @@ BSImagespaceShader::BSImagespaceShader(const char* apFXPFilename)
 }
 }   // namespace ns_BSImagespaceShader_ctor
 
-// @f4 0x1428c8b30
+// @f4 0x1428c8b30  bsshader/shaders/BSImagespaceShader.cpp:402
 namespace ns_BSImagespaceShader_Render {
 class ImageSpaceEffect;
 

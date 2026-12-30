@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <wchar.h>
 
-// @f4 0x14210fc30
+// @f4 0x14210fc30  Scaleform/kernel/sf_alg.h:515
 extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
@@ -29,7 +29,7 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641(void* bas
     return pos;
 }
 
-// @f4 0x14210fcd0
+// @f4 0x14210fcd0  Scaleform/kernel/sf_alg.h:515
 extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
@@ -54,7 +54,7 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* bas
     return pos;
 }
 
-// @f4 0x14210fd80
+// @f4 0x14210fd80  Scaleform/kernel/SF_Std.h:145
 void strcpy_s_2(void* object);
 
 void* Scaleform_SFstrcpy(void* object)
@@ -63,7 +63,7 @@ void* Scaleform_SFstrcpy(void* object)
     return object;
 }
 
-// @f4 0x14210fda0
+// @f4 0x14210fda0  Scaleform/kernel/SF_Std.cpp:29
 void stricmp();
 
 void Scaleform_SFstricmp(void)
@@ -72,7 +72,7 @@ void Scaleform_SFstricmp(void)
     return;
 }
 
-// @f4 0x14210fdb0
+// @f4 0x14210fdb0  Scaleform/kernel/SF_Std.cpp:63
 namespace ns_Scaleform_SFstrnicmp {
 // src: PC_PDB_2019 0x14210fdb0
 extern "C" int __cdecl _strnicmp(const char* a, const char* b, unsigned __int64 count);
@@ -87,7 +87,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_SFstrnicmp
 
-// @f4 0x14210fe70
+// @f4 0x14210fe70  Scaleform/kernel/SF_Std.cpp:1042
 namespace ns_Scaleform_SFtowlower {
 namespace Scaleform {
 
@@ -163,7 +163,7 @@ int SFtowlower(wchar_t charCode)
 }
 }   // namespace ns_Scaleform_SFtowlower
 
-// @f4 0x14210ff10
+// @f4 0x14210ff10  Scaleform/kernel/SF_Std.cpp:1024
 namespace ns_Scaleform_SFtowupper {
 extern "C" const unsigned short UnicodeToUpperBits[1];
 extern "C" const unsigned short UnicodeToUpperTable[1280];
@@ -208,7 +208,7 @@ int SFtowupper(wchar_t charCode)
 }
 }   // namespace ns_Scaleform_SFtowupper
 
-// @f4 0x14210ffb0
+// @f4 0x14210ffb0  Scaleform/kernel/SF_Std.cpp:128
 void wcscat_s_2(void* object);
 
 void* Scaleform_SFwcscat(void* object)
@@ -217,7 +217,7 @@ void* Scaleform_SFwcscat(void* object)
     return object;
 }
 
-// @f4 0x14210ffd0
+// @f4 0x14210ffd0  Scaleform/kernel/SF_Std.cpp:158
 namespace ns_Scaleform_SFwcscmp {
 // Scaleform::SFwcscmp - 0x14210ffd0, 30 bytes.
 // The engine's own wide-string compare, declared in the Scaleform kernel header
@@ -237,7 +237,7 @@ int SFwcscmp(const wchar_t* a, const wchar_t* b)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_SFwcscmp
 
-// @f4 0x14210fff0
+// @f4 0x14210fff0  Scaleform/kernel/SF_Std.cpp:89
 void wcscpy_s_2(void* object);
 
 void* Scaleform_SFwcscpy(void* object)
@@ -246,7 +246,7 @@ void* Scaleform_SFwcscpy(void* object)
     return object;
 }
 
-// @f4 0x142110020
+// @f4 0x142110020  Scaleform/kernel/SF_Std.cpp:146
 // Reasoned: the length of a 16-bit string.
 uint64_t Scaleform_SFwcslen(const uint16_t* text)
 {
@@ -257,7 +257,7 @@ uint64_t Scaleform_SFwcslen(const uint16_t* text)
     return length;
 }
 
-// @f4 0x142110030
+// @f4 0x142110030  Scaleform/kernel/SF_Std.cpp:106
 void wcsncpy_s_2(void* object);
 
 void* Scaleform_SFwcsncpy(void* object)

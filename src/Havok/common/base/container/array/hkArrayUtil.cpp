@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x1414d7140
+// @f4 0x1414d7140  Havok/common/base/container/array/hkArrayUtil.cpp:17
 namespace ns_hkArrayUtil_reserve {
 
 
@@ -44,7 +44,7 @@ hkResult hkArrayUtil::_reserve(hkMemoryAllocator& mem, void* array, int numElem,
 }
 }   // namespace ns_hkArrayUtil_reserve
 
-// @f4 0x1414d7200
+// @f4 0x1414d7200  Havok/common/base/container/array/hkArrayUtil.cpp:55
 namespace ns_hkArrayUtil_reserveMore {
 
 template <typename T>
@@ -96,7 +96,7 @@ void hkArrayUtil::_reserveMore(hkMemoryAllocator& mem, void* array, int sizeElem
 }
 }   // namespace ns_hkArrayUtil_reserveMore
 
-// @f4 0x1414d72a0
+// @f4 0x1414d72a0  Havok/common/base/container/array/hkArrayUtil.cpp:84
 namespace ns_hkArrayUtil_reduce {
 struct hkMemoryAllocator
 {

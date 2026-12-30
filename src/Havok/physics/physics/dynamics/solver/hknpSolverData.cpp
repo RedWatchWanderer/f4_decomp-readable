@@ -18,7 +18,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkTaskGraph.h"
 
-// @f4 0x1418f42f0
+// @f4 0x1418f42f0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:74
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
 void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempAllocator)
@@ -45,7 +45,7 @@ void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempA
   return;
 }
 
-// @f4 0x1418f43c0
+// @f4 0x1418f43c0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:95
 namespace ns_hknpSolverData_addImmediateContactConstraint {
 extern const hkUint8 hknpSpaceSplitter_s_cellPairToLinkIdlookup[][17];   // grid cell pair to link index
 
@@ -620,7 +620,7 @@ void hknpSolverData::addImmediateContactConstraint(hknpBodyId bodyIdA, hknpBodyI
 }
 }   // namespace ns_hknpSolverData_addImmediateContactConstraint
 
-// @f4 0x1418f4990
+// @f4 0x1418f4990  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:225
 namespace ns_hknpSolverData_addImmediateContactConstraintUsingJacobian {
 extern const hkUint8 hknpSpaceSplitter_s_cellPairToLinkIdlookup[][17];   // grid cell pair to link index
 
@@ -1204,7 +1204,7 @@ void hknpSolverData::addImmediateContactConstraintUsingJacobian(const hknpContac
 }
 }   // namespace ns_hknpSolverData_addImmediateContactConstraintUsingJacobian
 
-// @f4 0x1418f5130
+// @f4 0x1418f5130  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:68
 struct SolverData
 {
     const void* vtable;
@@ -1221,7 +1221,7 @@ SolverData* hknpSingleThreadedSolverData_ctor(SolverData* self, void* tl, void* 
     return self;
 }
 
-// @f4 0x1418f52b0
+// @f4 0x1418f52b0  Havok/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.inl:195
 namespace ns_hknpMxContactJacobianBase_1_copyFrom_1 {
 void hkString_memCpy(void* destination, const void* source, int byteCount);
 
@@ -1356,7 +1356,7 @@ void hknpMxContactJacobianBase<1>::copyFrom<1>(const hknpMxContactJacobianBase<1
 }
 }   // namespace ns_hknpMxContactJacobianBase_1_copyFrom_1
 
-// @f4 0x1418f54e0
+// @f4 0x1418f54e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpSolverData_ThreadData {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1405,7 +1405,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hknpSolverData_ThreadData
 
-// @f4 0x1418f5820
+// @f4 0x1418f5820  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpSolverData_ThreadData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1418f5820
 class hkContainerHeapAllocator
@@ -1461,7 +1461,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_hknpSolverData_ThreadData_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418f58b0
+// @f4 0x1418f58b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f58b0)
 
@@ -1492,7 +1492,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418f5910
+// @f4 0x1418f5910  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_dtor_hknpSolverData {
 // src: PC_PDB_2019 0x1418f5910
 // Destructor of the contact jacobian range array used by the solver data: it empties the array and
@@ -1733,7 +1733,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hknpCsContactJacGrid_dtor
 
-// @f4 0x1418f5f40
+// @f4 0x1418f5f40  Havok/physics/physics/dynamics/solver/hknpSolverData.h:27
 namespace ns_hknpSolverData_ThreadData_operator_delete {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1761,7 +1761,7 @@ void hknpSolverData_ThreadData_operator_delete(void* p)
 }
 }   // namespace ns_hknpSolverData_ThreadData_operator_delete
 
-// @f4 0x1418f5f80
+// @f4 0x1418f5f80  Havok/physics/physics/dynamics/solver/hknpSolverData.h:130
 namespace ns_hknpSingleThreadedSolverData_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1779,7 +1779,7 @@ void hknpSingleThreadedSolverData_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpSingleThreadedSolverData_operator_delete
 
-// @f4 0x1418f5fc0
+// @f4 0x1418f5fc0  Havok/physics/physics/dynamics/solver/hknpSolverData.h:55
 namespace ns_hknpSolverData_operator_delete {
 // src: PC_PDB_2019 0x1418f5fc0
 // Returns a solver data block to the heap allocator owned by the thread's memory router.
@@ -1884,7 +1884,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hknpSolverData_scalar_deleting_dtor
 
-// @f4 0x1418f6180
+// @f4 0x1418f6180  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418f6180
 class hkMemoryAllocator
@@ -1935,7 +1935,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hknpSolverData::ThreadData>;
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate
 
-// @f4 0x1418f6210
+// @f4 0x1418f6210  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate {
 class hknpCsAtomJacRange;
 
@@ -1977,7 +1977,7 @@ void hkArrayBase<hknpCsAtomJacRange>::_clearAndDeallocate(hkMemoryAllocator& all
 }
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate
 
-// @f4 0x1418f6270
+// @f4 0x1418f6270  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData {
 // src: PC_PDB_2019 0x1418f6270
 
@@ -2005,7 +2005,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData
 
-// @f4 0x1418f62c0
+// @f4 0x1418f62c0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData {
 struct ListNode;
 
@@ -2049,7 +2049,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData
 
-// @f4 0x1418f6390
+// @f4 0x1418f6390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve {
 struct HashTable
 {
@@ -2079,7 +2079,7 @@ HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(HashTable* table, HashSl
 }
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve
 
-// @f4 0x1418f63e0
+// @f4 0x1418f63e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCsAtomJacRange_reserve {
 struct hkResult {
     int m_enum;
@@ -2113,7 +2113,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_reserve
 
-// @f4 0x1418f6430
+// @f4 0x1418f6430  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCsContactJacRange_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2150,7 +2150,7 @@ LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, 
 }
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_reserve
 
-// @f4 0x1418f65f0
+// @f4 0x1418f65f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpCsAtomJacRange_setSize {
 
 
@@ -2311,7 +2311,7 @@ class hknpCsAtomJacRange : public hknpConstraintSolverJacobianRange2
 template void hkArrayBase<hknpCsAtomJacRange>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_setSize
 
-// @f4 0x1418f6680
+// @f4 0x1418f6680  Havok/common/base/container/array/hkarray.inl:310
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkArrayBase_hknpCsContactJacRange_setSize {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -2377,7 +2377,7 @@ void hkArrayBase_hknpCsContactJacRange_setSize(hkArrayBase<hknpCsContactJacRange
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_setSize
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418f6720
+// @f4 0x1418f6720  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_clear {
 
 namespace hkArrayUtil
@@ -2578,7 +2578,7 @@ namespace hknpSolverData { struct ThreadData
 template void hkArrayBase<hknpSolverData::ThreadData>::clear();
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_clear
 
-// @f4 0x1418f67a0
+// @f4 0x1418f67a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSolverData {
 // src: PC_PDB_2019 0x1418f67a0
 class hkContainerHeapAllocator
@@ -2634,7 +2634,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSolverData
 
-// @f4 0x1418f6830
+// @f4 0x1418f6830  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f6830)
 
@@ -2649,7 +2649,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418f6890
+// @f4 0x1418f6890  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpSolverData {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f6890)
 
@@ -2664,7 +2664,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpSolverData
 
-// @f4 0x1418f6970
+// @f4 0x1418f6970  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2 {
 struct ListNode;
 
@@ -2708,7 +2708,7 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(uint64_t* head, vo
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2
 
-// @f4 0x1418f6be0
+// @f4 0x1418f6be0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2768,7 +2768,7 @@ void hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::setSize(int size)
 }
 }   // namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418f6c70
+// @f4 0x1418f6c70  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2842,7 +2842,7 @@ void hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::setSize(int size)
 }
 }   // namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418f6d10
+// @f4 0x1418f6d10  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:29
 namespace ns_hknpGrid_hknpCsAtomJacRange_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2913,7 +2913,7 @@ void hknpGridRanges::hknpGrid_hknpCsAtomJacRange_setSize(int32_t size) {
 }
 }   // namespace ns_hknpGrid_hknpCsAtomJacRange_setSize
 
-// @f4 0x1418f6dd0
+// @f4 0x1418f6dd0  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:29
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpGrid_hknpCsContactJacRange_setSize {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

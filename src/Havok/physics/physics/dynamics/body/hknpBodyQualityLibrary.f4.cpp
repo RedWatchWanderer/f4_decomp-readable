@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14176f4c0
+// @f4 0x14176f4c0  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.cpp:27
 namespace ns_hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag {
 
 class hkReferencedObject

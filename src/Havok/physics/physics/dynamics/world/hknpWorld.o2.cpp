@@ -9,7 +9,7 @@
 #include <type_traits>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1414d4640
+// @f4 0x1414d4640  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant {
 class hkMemoryAllocator;
 struct hkArrayUtil
@@ -36,7 +36,7 @@ void hkArray_pushBack_hkHandle_2(ArrayStorage& array, const Element& e)
 }
 }   // namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant
 
-// @f4 0x1414d4690
+// @f4 0x1414d4690  Havok/common/base/container/array/hkarray.h:345
 struct HavokAllocator;
 
 struct BodyId
@@ -67,7 +67,7 @@ void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, co
     ++array->size;
 }
 
-// @f4 0x1414d4740
+// @f4 0x1414d4740  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:152
 // src: PC_PDB_2019 0x1414d4740  hknpBodyManager::removeSingleBodyFromPendingAddLists (Havok 2014.1, hknpBodyManager.cpp)
 
 
@@ -125,7 +125,7 @@ hkBool32 hknpBodyManager::removeSingleBodyFromPendingAddLists(hknpBodyId bodyId)
     return 1;
 }
 
-// @f4 0x1414d4800
+// @f4 0x1414d4800  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -142,7 +142,7 @@ int32_t* hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve(hkArray3
 }
 }   // namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_reserve
 
-// @f4 0x1414d4860
+// @f4 0x1414d4860  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -159,7 +159,7 @@ int32_t* hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve(hkArray32* 
 }
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_reserve
 
-// @f4 0x1414d48e0
+// @f4 0x1414d48e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.inl:52
 namespace ns_hknpDeactivationManager_reserveNumMotions {
 struct ArrayStorage {
     void* data;
@@ -191,7 +191,7 @@ void hknpDeactivationManager::reserveNumMotions(int count) {
 }
 }   // namespace ns_hknpDeactivationManager_reserveNumMotions
 
-// @f4 0x1414d4960
+// @f4 0x1414d4960  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount {
 extern "C" long _InterlockedCompareExchange(long volatile* destination, long exchange, long comparand);
 
@@ -238,7 +238,7 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
 }
 }   // namespace ns_hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount
 
-// @f4 0x1414d49d0
+// @f4 0x1414d49d0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpMaterialLibrary
@@ -278,7 +278,7 @@ void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(hknpMaterialLibrar
     *slot = object;
 }
 
-// @f4 0x1414d4a40
+// @f4 0x1414d4a40  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpMotionPropertiesLibrary
@@ -318,7 +318,7 @@ void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotion
     *slot = object;
 }
 
-// @f4 0x1414d4ae0
+// @f4 0x1414d4ae0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -334,7 +334,7 @@ void hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize(hkArray16* s
 }
 }   // namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_setSize
 
-// @f4 0x1414d4b40
+// @f4 0x1414d4b40  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkBlockStreamBase_LinkedRange_hkContainerHeapAllocator_setSize {
 namespace hkBlockStreamBase {
 class LinkedRange { public:
@@ -346,7 +346,7 @@ class LinkedRange { public:
 void hkArray_hkBlockStreamBase_LinkedRange_hkContainerHeapAllocator_setSize(hkArray<hkBlockStreamBase::LinkedRange,hkContainerHeapAllocator>* self,int size){ self->setSize(size); }
 }   // namespace ns_hkArray_hkBlockStreamBase_LinkedRange_hkContainerHeapAllocator_setSize
 
-// @f4 0x1414d4bd0
+// @f4 0x1414d4bd0  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:29
 namespace ns_hknpGrid_hkBlockStreamBase_LinkedRange_setSize {
 class hkBlockStreamBase
 {

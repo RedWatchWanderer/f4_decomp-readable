@@ -12,7 +12,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x14228e6b0
+// @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
@@ -24,7 +24,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(Object
     return destination;
 }
 
-// @f4 0x14228e6f0
+// @f4 0x14228e6f0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
@@ -36,7 +36,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField(ObjectSlot* 
     return destination;
 }
 
-// @f4 0x14228e860
+// @f4 0x14228e860  Scaleform/kernel/sf_hash.h:283
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_ImageDesc(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -49,7 +49,7 @@ void Scaleform_HashSetBase_Add_Ptr(uint64_t self,uint64_t pmemAddr,uint64_t *key
   return;
 }
 
-// @f4 0x14228e900
+// @f4 0x14228e900  Scaleform/render/Render_Context.h:744
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeText {
 struct Context;
 struct MemoryHeap;
@@ -89,7 +89,7 @@ void Context::CreateEntry()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeText
 
-// @f4 0x14228e950
+// @f4 0x14228e950  Scaleform/gfx/GFx_InteractiveObject.h:340
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_TextField {
 namespace Scaleform { namespace GFx {
 
@@ -141,7 +141,7 @@ void InteractiveObject::ModifyOptimizedPlayListLocal<TextField>()
 }}
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_TextField
 
-// @f4 0x14228eb00
+// @f4 0x14228eb00  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_ImageDesc {
 // src: PC_PDB_2019 0x14228eb00 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; names of the library's hash table templates)
@@ -437,7 +437,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_ImageDesc
 
-// @f4 0x14228ef40
+// @f4 0x14228ef40  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_GFx_TextField {
 namespace Scaleform {
 class String {
@@ -512,7 +512,7 @@ intptr_t ImageSet::findIndexCore<ImageNode::NodeRef>(const ImageNode::NodeRef& k
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_GFx_TextField
 
-// @f4 0x14228f110
+// @f4 0x14228f110  Scaleform/kernel/sf_hash.h:1234
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_Ptr_Render_Text_ImageDesc_String_NoCaseHashFunctor_int64 {
 // src: PC_PDB_2019 0x14228f110
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> image-descriptor pointer node: stores the chain
@@ -613,7 +613,7 @@ HashsetCachedNodeEntry<StringLHImageNode, StringLHImageNode::NodeHashF>::Hashset
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_Ptr_Render_Text_ImageDesc_String_NoCaseHashFunctor_int64
 
-// @f4 0x14228f160
+// @f4 0x14228f160  Scaleform/kernel/sf_hash.h:1236
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_Ptr_Render_Text_ImageDesc_String_NoCaseHashFunctor_NodeRef {
 // src: PC_PDB_2019 0x14228f160
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> image-descriptor pointer node, built from a node reference:
@@ -714,7 +714,7 @@ HashsetCachedNodeEntry<StringLHImageNode, StringLHImageNode::NodeHashF>::Hashset
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_Ptr_Render_Text_ImageDesc_String_NoCaseHashFunctor_NodeRef
 
-// @f4 0x14228f1b0
+// @f4 0x14228f1b0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField {
 // src: PC_PDB_2019 0x14228f1b0
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> image-descriptor pointer node: copy constructor (chain
@@ -815,7 +815,7 @@ HashsetCachedNodeEntry<StringLHImageNode, StringLHImageNode::NodeHashF>::Hashset
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField
 
-// @f4 0x14228f220
+// @f4 0x14228f220  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void* replacement)
@@ -826,7 +826,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void
     return slot;
 }
 
-// @f4 0x14228f260
+// @f4 0x14228f260  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextField(ObjectSlot* slot, void* replacement)
@@ -837,7 +837,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextFiel
     return slot;
 }
 
-// @f4 0x14228f2b0
+// @f4 0x14228f2b0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2 {
 struct Object;
 
@@ -859,7 +859,7 @@ void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2(Object* ap
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField_2
 
-// @f4 0x14228f440
+// @f4 0x14228f440  Scaleform/kernel/sf_stringhash.h:137
 extern void Scaleform_StringLH_CopyConstructHelper(void);
 
 int64_t Scaleform_StringLH_HashNode_ctor_GFx_TextField(int64_t self,int64_t src)
@@ -875,7 +875,7 @@ int64_t Scaleform_StringLH_HashNode_ctor_GFx_TextField(int64_t self,int64_t src)
   return self;
 }
 
-// @f4 0x14228f480
+// @f4 0x14228f480  Scaleform/kernel/sf_stringhash.h:138
 extern void Scaleform_StringLH_CopyConstructHelper(uint64_t, uint64_t);
 
 int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(int64_t self,uint64_t *src)
@@ -895,7 +895,7 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(int64
   return self;
 }
 
-// @f4 0x14228f610
+// @f4 0x14228f610  Scaleform/render/Render_TreeText.h:269
 namespace ns_Scaleform_Render_TreeText_Filter_ctor {
 struct Filter;
 
@@ -914,7 +914,7 @@ void* Scaleform_Render_TreeText_Filter_ctor(Filter* apArg1)
 }
 }   // namespace ns_Scaleform_Render_TreeText_Filter_ctor
 
-// @f4 0x14228f630
+// @f4 0x14228f630  Scaleform/render/Render_Filters.h:206
 namespace ns_Scaleform_Render_GlowFilter_ctor {
 // Scaleform::RefCountImplCore vftable
 extern const void* const Scaleform_RefCountImplCore_vftable[];
@@ -1125,7 +1125,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_GlowFilter_ctor
 
-// @f4 0x14228f6d0
+// @f4 0x14228f6d0  Scaleform/kernel/sf_range.h:203
 namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField {
 struct Object;
 
@@ -1144,7 +1144,7 @@ Object* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField(Object* apArg1, voi
 }
 }   // namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField
 
-// @f4 0x14228f6e0
+// @f4 0x14228f6e0  Scaleform/kernel/sf_range.h:213
 namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2 {
 struct Object;
 struct Object2;
@@ -1170,7 +1170,7 @@ Object2* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2(Object2* apArg1,
 }
 }   // namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_2
 
-// @f4 0x14228f700
+// @f4 0x14228f700  Scaleform/kernel/sf_range.h:214
 namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_3 {
 struct Object;
 
@@ -1189,7 +1189,7 @@ Object* Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_3(Object* apArg1)
 }
 }   // namespace ns_Scaleform_RangeDataArray_Iterator_ctor_GFx_TextField_3
 
-// @f4 0x14228f720
+// @f4 0x14228f720  Scaleform/kernel/sf_stringhash.h:127
 namespace ns_Scaleform_StringLH_HashNode_NodeRef_ctor {
 struct Object;
 
@@ -1208,7 +1208,7 @@ Object* Scaleform_StringLH_HashNode_NodeRef_ctor(Object* apArg1, void* f, void* 
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_ctor
 
-// @f4 0x14228f730
+// @f4 0x14228f730  Scaleform/kernel/SF_WString.h:44
 namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField {
 struct ReserveHeader;
 struct Object2;
@@ -1234,7 +1234,7 @@ Object2* Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField(Object2* apArg
 }
 }   // namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_GFx_TextField
 
-// @f4 0x14228f750
+// @f4 0x14228f750  Scaleform/kernel/SF_WString.h:43
 namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t {
 struct ReserveHeader;
 
@@ -1253,7 +1253,7 @@ ReserveHeader* Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t(ReserveHeader*
 }
 }   // namespace ns_Scaleform_WStringBuffer_ReserveHeader_ctor_wchar_t
 
-// @f4 0x14228f760
+// @f4 0x14228f760  Scaleform/render/Render_Filters.h:174
 namespace ns_Scaleform_Render_ShadowFilter_ctor_uint {
 // Scaleform::RefCountImplCore vftable
 extern const void* const Scaleform_RefCountImplCore_vftable[];
@@ -1539,7 +1539,7 @@ void Scaleform_ArrayDH_dtor_Text(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayDH_dtor_Text
 
-// @f4 0x14228ff50
+// @f4 0x14228ff50  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_HTMLImageTagInfo {
 struct Object;
 struct MemoryHeap;
@@ -1615,7 +1615,7 @@ void Scaleform_ArrayDataDH_dtor_Text(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayDataDH_dtor_Text
 
-// @f4 0x14228fff0
+// @f4 0x14228fff0  Scaleform/kernel/sf_autoptr.h:43
 namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_dtor {
 struct Object;
 struct CSSHolderBase;
@@ -1648,7 +1648,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_dtor(Object* apArg1
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_dtor
 
-// @f4 0x142290040
+// @f4 0x142290040  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_ImageDesc {
 struct Heap {
     void (**vtbl)(...);
@@ -1841,7 +1841,7 @@ void Scaleform_GFx_TextField_ShadowParams_dtor(ShadowParams* state)
 }
 }   // namespace ns_Scaleform_GFx_TextField_ShadowParams_dtor
 
-// @f4 0x1422902f0
+// @f4 0x1422902f0  Scaleform/gfx/GFx_TextField.cpp:125
 namespace ns_Scaleform_GFx_TextField_dtor {
 struct TextField;
 struct MemoryHeap;
@@ -2006,7 +2006,7 @@ void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor(TranslateInfo* apAr
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor
 
-// @f4 0x142290480
+// @f4 0x142290480  Scaleform/kernel/sf_memory.h:238
 namespace ns_Scaleform_NewOverrideBase_323_operator_new {
 struct MemoryHeap;
 
@@ -2039,7 +2039,7 @@ void Scaleform_NewOverrideBase_323_operator_new(void* sz, void* adr)
 }
 }   // namespace ns_Scaleform_NewOverrideBase_323_operator_new
 
-// @f4 0x1422904d0
+// @f4 0x1422904d0  Scaleform/kernel/SF_RefCount.h:223
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new {
 struct MemoryHeap;
 
@@ -2072,7 +2072,7 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new(void*
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_74_operator_new
 
-// @f4 0x142290500
+// @f4 0x142290500  Scaleform/kernel/sf_stringhash.h:176
 namespace ns_Scaleform_StringHashLH_operator_new {
 struct MemoryHeap;
 
@@ -2105,7 +2105,7 @@ void Scaleform_StringHashLH_operator_new(void* sz, void* adr)
 }
 }   // namespace ns_Scaleform_StringHashLH_operator_new
 
-// @f4 0x142290550
+// @f4 0x142290550  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign {
 struct Object;
 struct CSSHolderBase;
@@ -2142,7 +2142,7 @@ void* Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign(Ob
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_operator_assign
 
-// @f4 0x1422905a0
+// @f4 0x1422905a0  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextField {
 
 struct Holder
@@ -2167,7 +2167,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextFi
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_GFx_TextField
 
-// @f4 0x1422905e0
+// @f4 0x1422905e0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign {
 struct Object;
 
@@ -2194,7 +2194,7 @@ void* Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign(Object* apArg1, void
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Clipboard_operator_assign
 
-// @f4 0x142290620
+// @f4 0x142290620  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_GFx_TextField {
 // src: PC_PDB_2019 0x142290620
 namespace Scaleform
@@ -2224,7 +2224,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_GFx_TextField
 
-// @f4 0x142290660
+// @f4 0x142290660  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField {
 class ScaleformEditorKit;
 
@@ -2246,7 +2246,7 @@ ScaleformPtr* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_Tex
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField
 
-// @f4 0x1422906a0
+// @f4 0x1422906a0  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2 {
 struct Object;
 struct Object2;
@@ -2279,7 +2279,7 @@ void* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField_2
 
-// @f4 0x1422906e0
+// @f4 0x1422906e0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField {
 // src: PC_PDB_2019 0x1422906e0
 namespace Scaleform
@@ -2312,7 +2312,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField
 
-// @f4 0x142290720
+// @f4 0x142290720  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField_2 {
 struct Object;
 
@@ -2339,7 +2339,7 @@ void* Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField(Obj
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_operator_assign_GFx_TextField_2
 
-// @f4 0x142290760
+// @f4 0x142290760  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign_GFx_TextField {
 // src: PC_PDB_2019 0x142290760
 namespace Scaleform
@@ -2375,7 +2375,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign_GFx_TextField
 
-// @f4 0x1422907a0
+// @f4 0x1422907a0  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign_GFx_TextField_2 {
 
 struct Holder
@@ -2400,7 +2400,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign(Holder* d
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_StyledText_operator_assign_GFx_TextField_2
 
-// @f4 0x1422907e0
+// @f4 0x1422907e0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextKeyMap_operator_assign {
 struct Object;
 
@@ -2495,7 +2495,7 @@ HandleSlot* Scaleform_StringLH_HashNode_operator_assign_Ptr(HandleSlot* self, co
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_TextField
 
-// @f4 0x1422908f0
+// @f4 0x1422908f0  Scaleform/kernel/sf_stringhash.h:139
 namespace ns_Scaleform_StringLH_HashNode_operator_assign_Ptr_Render_Text_ImageDesc_NodeRef {
 namespace Scaleform {
 
@@ -2589,7 +2589,7 @@ SmartPtr* Scaleform_GFx_TextField_CSSHolderBase_UrlZone_operator_assign(SmartPtr
 }
 }   // namespace ns_Scaleform_GFx_TextField_CSSHolderBase_UrlZone_operator_assign
 
-// @f4 0x142290ac0
+// @f4 0x142290ac0  Scaleform/render/text/Text_FilterDesc.h:65
 namespace ns_Scaleform_Render_Text_TextFilter_operator_eq {
 extern "C" bool Scaleform_Render_BlurFilterParams_EqualsAll(const void*, const void*);
 struct Params { char pad[0x10]; float a, b, c; char pad2[0x24]; int d; float f, g; unsigned char e; };
@@ -3336,7 +3336,7 @@ void* Scaleform_GFx_TextField_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_TextField_scalar_deleting_dtor
 
-// @f4 0x142291210
+// @f4 0x142291210  Scaleform/gfx/GFx_TextField.cpp:1642
 namespace ns_Scaleform_GFx_TextField_AddIdImageDescAssoc {
 struct TextField;
 struct MemoryHeap;
@@ -3437,7 +3437,7 @@ void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
 }
 }   // namespace ns_Scaleform_GFx_TextField_AddIdImageDescAssoc
 
-// @f4 0x1422912e0
+// @f4 0x1422912e0  Scaleform/gfx/GFx_TextField.cpp:477
 namespace ns_Scaleform_GFx_TextField_AdvanceFrame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::AdvanceFrame
 // src: PC_PDB_2019 0x1422912e0
@@ -3754,7 +3754,7 @@ void TextField::AdvanceFrame(bool nextFrame, float framePos)
 }}
 }   // namespace ns_Scaleform_GFx_TextField_AdvanceFrame
 
-// @f4 0x142291560
+// @f4 0x142291560  Scaleform/gfx/text/Text_EditorKit.h:302
 namespace ns_Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectOnScreen {
 namespace Scaleform { namespace Render {
 template <class T> struct Rect;
@@ -3780,7 +3780,7 @@ bool Scaleform::GFx::Text::EditorKit::CalcAbsCursorRectOnScreen(unsigned __int64
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectOnScreen
 
-// @f4 0x142291590
+// @f4 0x142291590  Scaleform/render/render_filterparams.h:145
 namespace ns_Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance {
 struct Object
 {
@@ -3798,7 +3798,7 @@ Object* Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance(Object* poin
 }
 }   // namespace ns_Scaleform_Render_BlurFilterParams_CalcOffsetByAngleDistance
 
-// @f4 0x1422915e0
+// @f4 0x1422915e0  Scaleform/gfx/GFx_Loader.h:286
 namespace ns_Scaleform_GFx_Translator_CanReceiveHtml {
 typedef uint64_t (*Callback0R)(void);
 
@@ -3811,7 +3811,7 @@ uint32_t Scaleform_GFx_Translator_CanReceiveHtml(int64_t *self)
 }
 }   // namespace ns_Scaleform_GFx_Translator_CanReceiveHtml
 
-// @f4 0x142291bd0
+// @f4 0x142291bd0  Scaleform/gfx/GFx_TextField.cpp:402
 namespace ns_Scaleform_GFx_TextField_CheckAdvanceStatus {
 namespace Scaleform {
 namespace GFx {
@@ -3989,7 +3989,7 @@ int TextField::CheckAdvanceStatus(bool playingNow)
 }
 }   // namespace ns_Scaleform_GFx_TextField_CheckAdvanceStatus
 
-// @f4 0x142291d10
+// @f4 0x142291d10  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_ImageDesc {
 struct Data
 {
@@ -4020,12 +4020,12 @@ void Scaleform_HashSetBase_CheckExpand_ImageDesc(Container* object, void* pmemAd
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_ImageDesc
 
-// @f4 0x142291d60
+// @f4 0x142291d60  Scaleform/kernel/sf_range.h:426
 // Empty stub: returns immediately without touching any state.
 void Scaleform_RangeDataArray_CheckIntegrity() {
 }
 
-// @f4 0x142291d70
+// @f4 0x142291d70  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_Point {
 struct MemoryHeap
 {
@@ -4070,7 +4070,7 @@ void Scaleform_ArrayBase_Clear_Point(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_Point
 
-// @f4 0x142291de0
+// @f4 0x142291de0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ImageDesc {
 struct Manager;
 
@@ -4138,7 +4138,7 @@ void Scaleform_HashSetBase_Clear_ImageDesc(Table** self)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ImageDesc
 
-// @f4 0x142291e90
+// @f4 0x142291e90  Scaleform/kernel/sf_hash.h:1244
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Text {
 struct Manager;
 struct Object;
@@ -4199,7 +4199,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_Text(Handle* handle)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Text
 
-// @f4 0x142291ed0
+// @f4 0x142291ed0  Scaleform/gfx/GFx_TextField.cpp:1910
 namespace ns_Scaleform_GFx_TextField_ClearCompositionString {
 struct TextField;
 struct DocView;
@@ -4257,7 +4257,7 @@ void TextField::ClearCompositionString()
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearCompositionString
 
-// @f4 0x142291f70
+// @f4 0x142291f70  Scaleform/gfx/GFx_TextField.cpp:1655
 namespace ns_Scaleform_GFx_TextField_ClearIdImageDescAssoc {
 struct Manager;
 
@@ -4336,7 +4336,7 @@ void TextField::ClearIdImageDescAssoc()
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearIdImageDescAssoc
 
-// @f4 0x142292010
+// @f4 0x142292010  Scaleform/gfx/GFx_TextField.cpp:2602
 namespace ns_Scaleform_GFx_TextField_ClearRestrict {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -4368,7 +4368,7 @@ void* TextField::ClearRestrict()
 }
 }   // namespace ns_Scaleform_GFx_TextField_ClearRestrict
 
-// @f4 0x142292450
+// @f4 0x142292450  Scaleform/gfx/GFx_TextField.cpp:1931
 namespace ns_Scaleform_GFx_TextField_CommitCompositionString {
 namespace Scaleform {
 size_t SFwcslen(const wchar_t* text);
@@ -4535,7 +4535,7 @@ void TextField::CommitCompositionString(const wchar_t* pstr, size_t len)
 }
 }   // namespace ns_Scaleform_GFx_TextField_CommitCompositionString
 
-// @f4 0x142292710
+// @f4 0x142292710  Scaleform/gfx/GFx_TextField.cpp:1890
 namespace ns_Scaleform_GFx_TextField_CreateCompositionString {
 struct TextField;
 struct DocView;
@@ -4585,7 +4585,7 @@ void TextField::CreateCompositionString()
 }
 }   // namespace ns_Scaleform_GFx_TextField_CreateCompositionString
 
-// @f4 0x142292960
+// @f4 0x142292960  Scaleform/gfx/GFx_TextField.cpp:2608
 namespace ns_Scaleform_GFx_TextField_CreateRenderNode {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_createEntryHelper(uint64_t, uint64_t);
@@ -4619,7 +4619,7 @@ int64_t * Scaleform_GFx_TextField_CreateRenderNode(int64_t argument1,int64_t *ar
 }
 }   // namespace ns_Scaleform_GFx_TextField_CreateRenderNode
 
-// @f4 0x142292ab0
+// @f4 0x142292ab0  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_TextField {
 namespace Scaleform
 {
@@ -4692,12 +4692,12 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_TextField
 
-// @f4 0x142292b60
+// @f4 0x142292b60  Scaleform/render/text/Text_DocView.h:249
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_Editor_OnChanged() {
 }
 
-// @f4 0x142292b70
+// @f4 0x142292b70  Scaleform/gfx/GFx_TextField.cpp:2750
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnChanged {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp line 2754 (TextDocumentListener::Editor_OnChanged)
 // src: PC_PDB_2019 0x142292b70
@@ -4847,7 +4847,7 @@ void TextField::TextDocumentListener::Editor_OnChanged(Render::Text::EditorKitBa
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnChanged
 
-// @f4 0x142292c00
+// @f4 0x142292c00  Scaleform/render/text/Text_DocView.h:248
 namespace ns_Scaleform_Render_Text_DocView_DocumentListener_Editor_OnCharacter {
 namespace Scaleform { namespace Render { namespace Text {
 class EditorKitBase;
@@ -4857,12 +4857,12 @@ wchar_t DocView::DocumentListener::Editor_OnCharacter(EditorKitBase&, wchar_t sr
 } } }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentListener_Editor_OnCharacter
 
-// @f4 0x142292c10
+// @f4 0x142292c10  Scaleform/render/text/Text_DocView.h:251
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_Editor_OnCursorBlink() {
 }
 
-// @f4 0x142292c20
+// @f4 0x142292c20  Scaleform/gfx/GFx_TextField.cpp:2767
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink {
 struct Slots
 {
@@ -4884,12 +4884,12 @@ void Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink(__int64 s
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorBlink
 
-// @f4 0x142292c50
+// @f4 0x142292c50  Scaleform/render/text/Text_DocView.h:250
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_Editor_OnCursorMoved() {
 }
 
-// @f4 0x142292c60
+// @f4 0x142292c60  Scaleform/gfx/GFx_TextField.cpp:2760
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorMoved {
 struct Slots
 {
@@ -4911,14 +4911,14 @@ void Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorMoved(__int64 s
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnCursorMoved
 
-// @f4 0x142292c90
+// @f4 0x142292c90  Scaleform/render/text/Text_DocView.h:253
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_Text_DocView_DocumentListener_Editor_OnInsertingText()
 {
     return true;
 }
 
-// @f4 0x142292ca0
+// @f4 0x142292ca0  Scaleform/gfx/GFx_TextField.cpp:2775
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnInsertingText {
 namespace Scaleform {
 namespace Render {
@@ -5001,7 +5001,7 @@ bool TextField::TextDocumentListener::Editor_OnInsertingText(Render::Text::Edito
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnInsertingText
 
-// @f4 0x142292d10
+// @f4 0x142292d10  Scaleform/render/text/Text_DocView.h:247
 namespace ns_Scaleform_Render_Text_DocView_DocumentListener_Editor_OnKey {
 // src: PC_PDB_2019 0x142292d10
 namespace Scaleform { namespace Render { namespace Text { class EditorKitBase; } } }
@@ -5024,14 +5024,14 @@ unsigned int Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(cl
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_DocumentListener_Editor_OnKey
 
-// @f4 0x142292d20
+// @f4 0x142292d20  Scaleform/render/text/Text_DocView.h:254
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_Text_DocView_DocumentListener_Editor_OnRemovingText()
 {
     return true;
 }
 
-// @f4 0x142292d30
+// @f4 0x142292d30  Scaleform/gfx/GFx_TextField.cpp:2782
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnRemovingText {
 namespace Scaleform {
 typedef unsigned char UByte;
@@ -5112,7 +5112,7 @@ bool TextField::TextDocumentListener::Editor_OnRemovingText(Render::Text::Editor
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_Editor_OnRemovingText
 
-// @f4 0x142292da0
+// @f4 0x142292da0  Scaleform/render/render_filterparams.h:127
 namespace ns_Scaleform_Render_BlurFilterParams_EqualsAll {
 struct BlurFilterParams {
     uint32_t Mode;
@@ -5141,7 +5141,7 @@ bool BlurFilterParams::EqualsAll(BlurFilterParams* b)
 }
 }   // namespace ns_Scaleform_Render_BlurFilterParams_EqualsAll
 
-// @f4 0x142292e10
+// @f4 0x142292e10  Scaleform/kernel/sf_range.h:737
 namespace ns_Scaleform_RangeDataArray_ExpandRange_GFx {
 namespace Scaleform
 {
@@ -5269,7 +5269,7 @@ void Scaleform::RangeDataArray<T, ArrayType>::ExpandRange(SPInt startPos, UPInt 
 template void Scaleform::RangeDataArray<Scaleform::GFx::TextField::CSSHolderBase::UrlZone, Scaleform::Array<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, 2, Scaleform::ArrayDefaultPolicy> >::ExpandRange(SPInt startPos, UPInt length);
 }   // namespace ns_Scaleform_RangeDataArray_ExpandRange_GFx
 
-// @f4 0x142292ee0
+// @f4 0x142292ee0  Scaleform/kernel/sf_range.h:501
 namespace ns_Scaleform_RangeDataArray_FindNearestRangeIndex_GFx {
 namespace Scaleform {
 namespace Render {
@@ -5377,7 +5377,7 @@ template size_t RangeDataArray<UrlZone, Array<RangeData<UrlZone>>>::FindNearestR
 }
 }   // namespace ns_Scaleform_RangeDataArray_FindNearestRangeIndex_GFx
 
-// @f4 0x142293040
+// @f4 0x142293040  Scaleform/kernel/sf_hash.h:1250
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Text {
 // src: PC_PDB_2019 0x142293040
 void Scaleform_RefCountNTSImpl_Release(void* self);
@@ -5429,7 +5429,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_Text(Entry* self)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Text
 
-// @f4 0x142293100
+// @f4 0x142293100  Scaleform/gfx/GFx_TextField.cpp:1411
 namespace ns_Scaleform_GFx_TextField_GetBeginIndex {
 namespace Scaleform
 {
@@ -5572,7 +5572,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetBeginIndex
 
-// @f4 0x142293130
+// @f4 0x142293130  Scaleform/render/text/Text_DocView.h:736
 namespace ns_Scaleform_Render_Text_DocView_GetBeginSelection {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -5601,7 +5601,7 @@ uint64_t Scaleform_Render_Text_DocView_GetBeginSelection(const Scaleform::Render
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetBeginSelection
 
-// @f4 0x142293140
+// @f4 0x142293140  Scaleform/gfx/text/Text_EditorKit.h:309
 namespace ns_Scaleform_GFx_Text_EditorKit_GetBeginSelection {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -5629,7 +5629,7 @@ uint64_t EditorKit::GetBeginSelection() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetBeginSelection
 
-// @f4 0x142293160
+// @f4 0x142293160  Scaleform/gfx/GFx_TextField.h:406
 namespace ns_Scaleform_GFx_TextField_GetBorderColor32 {
 struct TextField;
 struct DocView;
@@ -5654,7 +5654,7 @@ int TextField::GetBorderColor32()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetBorderColor32
 
-// @f4 0x142293170
+// @f4 0x142293170  Scaleform/render/text/Text_DocView.h:505
 namespace ns_Scaleform_Render_Text_DocView_GetBorderColor {
 namespace Scaleform {
 namespace Render {
@@ -5683,7 +5683,7 @@ unsigned long Scaleform::Render::Text::DocView::GetBorderColor() const
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetBorderColor
 
-// @f4 0x142293180
+// @f4 0x142293180  Scaleform/gfx/GFx_TextField.h:404
 namespace ns_Scaleform_GFx_TextField_GetBorderColor {
 struct Object;
 struct Object2;
@@ -5714,7 +5714,7 @@ void* Scaleform_GFx_TextField_GetBorderColor(Object* apArg1, Object3* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetBorderColor
 
-// @f4 0x1422931e0
+// @f4 0x1422931e0  Scaleform/gfx/GFx_TextField.cpp:188
 namespace ns_Scaleform_GFx_TextField_GetCSSData {
 struct TextField;
 
@@ -5732,7 +5732,7 @@ void* TextField::GetCSSData()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCSSData
 
-// @f4 0x1422931f0
+// @f4 0x1422931f0  Scaleform/kernel/sf_hash.h:1240
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -5753,19 +5753,19 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
     return form;
 }
 
-// @f4 0x142293200
+// @f4 0x142293200  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Point(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x142293210
+// @f4 0x142293210  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextField(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x142293220
+// @f4 0x142293220  Scaleform/gfx/GFx_TextField.cpp:1397
 namespace ns_Scaleform_GFx_TextField_GetCaretIndex {
 namespace Scaleform
 {
@@ -5964,7 +5964,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCaretIndex
 
-// @f4 0x1422932c0
+// @f4 0x1422932c0  Scaleform/gfx/GFx_TextField.h:294
 namespace ns_Scaleform_GFx_TextField_GetCharacterDef {
 struct TextField;
 
@@ -5981,7 +5981,7 @@ void* Scaleform_GFx_TextField_GetCharacterDef(TextField* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCharacterDef
 
-// @f4 0x1422932d0
+// @f4 0x1422932d0  Scaleform/render/text/Text_DocView.h:256
 void Scaleform_String_ctor_SF_String_2(void*, void*);
 
 void* Scaleform_Render_Text_DocView_DocumentListener_GetCharacterPath(void* apArg1, void* apArg2)
@@ -5990,7 +5990,7 @@ void* Scaleform_Render_Text_DocView_DocumentListener_GetCharacterPath(void* apAr
     return apArg2;
 }
 
-// @f4 0x1422932f0
+// @f4 0x1422932f0  Scaleform/gfx/GFx_TextField.cpp:2790
 extern void Scaleform_String_ctor_SF_String_2(uint64_t);
 extern void Scaleform_GFx_DisplayObject_GetAbsolutePath(uint64_t, uint64_t);
 
@@ -6001,7 +6001,7 @@ uint64_t Scaleform_GFx_TextField_TextDocumentListener_GetCharacterPath(int64_t a
   return argument2;
 }
 
-// @f4 0x142293330
+// @f4 0x142293330  Scaleform/gfx/GFx_Loader.h:1405
 namespace ns_Scaleform_GFx_StateBag_GetClipboard {
 struct StateBag;
 struct Object2;
@@ -6027,7 +6027,7 @@ void* Scaleform_GFx_StateBag_GetClipboard(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetClipboard
 
-// @f4 0x142293350
+// @f4 0x142293350  Scaleform/gfx/GFx_TextField.cpp:1970
 namespace ns_Scaleform_GFx_TextField_GetCompositionString {
 struct CompositionString
 {
@@ -6132,7 +6132,7 @@ void* TextField::GetCompositionString()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCompositionString
 
-// @f4 0x1422933b0
+// @f4 0x1422933b0  Scaleform/gfx/GFx_TextField.cpp:2019
 namespace ns_Scaleform_GFx_TextField_GetCompositionStringLength {
 struct TextField;
 struct DocView;
@@ -6191,7 +6191,7 @@ void* TextField::GetCompositionStringLength()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCompositionStringLength
 
-// @f4 0x142293410
+// @f4 0x142293410  Scaleform/gfx/GFx_TextField.cpp:2006
 namespace ns_Scaleform_GFx_TextField_GetCompositionStringPosition {
 struct Result;
 
@@ -6298,7 +6298,7 @@ int64_t TextField::GetCompositionStringPosition()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCompositionStringPosition
 
-// @f4 0x1422935a0
+// @f4 0x1422935a0  Scaleform/gfx/GFx_TextField.cpp:948
 namespace ns_Scaleform_GFx_TextField_GetCursorType {
 struct TextFieldDef
 {
@@ -6350,7 +6350,7 @@ int Scaleform_GFx_TextField_GetCursorType(TextField* object)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCursorType
 
-// @f4 0x142293600
+// @f4 0x142293600  Scaleform/kernel/sf_range.h:156
 namespace ns_Scaleform_RangeData_GetData {
 struct Obj
 {
@@ -6364,7 +6364,7 @@ void* Scaleform_RangeData_GetData(Obj* p)
 }
 }   // namespace ns_Scaleform_RangeData_GetData
 
-// @f4 0x142293610
+// @f4 0x142293610  Scaleform/gfx/GFx_FontManager.h:250
 namespace ns_Scaleform_GFx_FontManager_GetDefImpl {
 struct FontManager
 {
@@ -6379,7 +6379,7 @@ void* FontManager::Scaleform_GFx_FontManager_GetDefImpl()
 }
 }   // namespace ns_Scaleform_GFx_FontManager_GetDefImpl
 
-// @f4 0x142293620
+// @f4 0x142293620  Scaleform/render/text/Text_DocView.h:450
 namespace ns_Scaleform_Render_Text_DocView_GetDefaultParagraphFormat {
 struct DocView;
 struct DocumentText;
@@ -6404,7 +6404,7 @@ void* DocView::GetDefaultParagraphFormat()
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetDefaultParagraphFormat
 
-// @f4 0x142293630
+// @f4 0x142293630  Scaleform/gfx/GFx_TextField.h:417
 namespace ns_Scaleform_GFx_TextField_GetDefaultParagraphFormat {
 struct TextField;
 struct DocView;
@@ -6436,7 +6436,7 @@ void* TextField::GetDefaultParagraphFormat()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetDefaultParagraphFormat
 
-// @f4 0x142293640
+// @f4 0x142293640  Scaleform/render/text/Text_DocView.h:449
 namespace ns_Scaleform_Render_Text_DocView_GetDefaultTextFormat {
 struct DocView;
 struct DocumentText;
@@ -6461,7 +6461,7 @@ void* DocView::GetDefaultTextFormat()
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetDefaultTextFormat
 
-// @f4 0x142293650
+// @f4 0x142293650  Scaleform/gfx/GFx_TextField.h:416
 namespace ns_Scaleform_GFx_TextField_GetDefaultTextFormat {
 struct TextField;
 struct DocView;
@@ -6493,7 +6493,7 @@ void* TextField::GetDefaultTextFormat()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetDefaultTextFormat
 
-// @f4 0x142293660
+// @f4 0x142293660  Scaleform/gfx/GFx_TextField.h:418
 namespace ns_Scaleform_GFx_TextField_GetEditorKit {
 struct TextField;
 struct DocView;
@@ -6518,7 +6518,7 @@ void* TextField::GetEditorKit()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetEditorKit
 
-// @f4 0x142293670
+// @f4 0x142293670  Scaleform/gfx/GFx_TextField.cpp:1423
 namespace ns_Scaleform_GFx_TextField_GetEndIndex {
 namespace Scaleform
 {
@@ -6661,7 +6661,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetEndIndex
 
-// @f4 0x1422936a0
+// @f4 0x1422936a0  Scaleform/render/text/Text_DocView.h:737
 namespace ns_Scaleform_Render_Text_DocView_GetEndSelection {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -6682,7 +6682,7 @@ uint64_t DocView::GetEndSelection() const
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetEndSelection
 
-// @f4 0x1422936b0
+// @f4 0x1422936b0  Scaleform/gfx/text/Text_EditorKit.h:310
 namespace ns_Scaleform_GFx_Text_EditorKit_GetEndSelection {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -6724,7 +6724,7 @@ uint64_t Scaleform_GFx_Text_EditorKit_GetEndSelection(const Scaleform::GFx::Text
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetEndSelection
 
-// @f4 0x142293cd0
+// @f4 0x142293cd0  Scaleform/gfx/GFx_TextField.cpp:847
 namespace ns_Scaleform_GFx_TextField_GetHtml {
 struct Manager;
 
@@ -6788,7 +6788,7 @@ void* Scaleform_GFx_TextField_GetHtml(Holder* self, void** out)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetHtml
 
-// @f4 0x142294320
+// @f4 0x142294320  Scaleform/kernel/sf_range.h:537
 namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_GFx {
 namespace Scaleform {
 struct ArrayDefaultPolicy {};
@@ -6831,7 +6831,7 @@ UZArray::Iterator UZArray::GetIteratorByNearestIndex(intptr_t index) {
 }
 }   // namespace ns_Scaleform_RangeDataArray_GetIteratorByNearestIndex_GFx
 
-// @f4 0x142294560
+// @f4 0x142294560  Scaleform/gfx/GFx_TextField.h:293
 namespace ns_Scaleform_GFx_TextField_GetRectBounds {
 struct TextField;
 
@@ -6909,7 +6909,7 @@ void* Scaleform_GFx_TextField_GetRectBounds(TextField* apArg1, void* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetRectBounds
 
-// @f4 0x142294580
+// @f4 0x142294580  Scaleform/gfx/GFx_ResourceHandle.h:299
 namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle {
 void Scaleform_GFx_Resource_AddRef(void* payload);
 void Scaleform_GFx_Resource_Release(void* ptr);
@@ -6958,7 +6958,7 @@ ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(v
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle
 
-// @f4 0x1422945f0
+// @f4 0x1422945f0  Scaleform/gfx/GFx_TextField.cpp:2595
 namespace ns_Scaleform_GFx_TextField_GetRestrict {
 struct DocView
 {
@@ -6984,7 +6984,7 @@ void* TextField::GetRestrict()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetRestrict
 
-// @f4 0x142294610
+// @f4 0x142294610  Scaleform/gfx/GFx_TextField.cpp:2068
 namespace ns_Scaleform_GFx_TextField_GetSelectedBackgroundColor {
 struct TextField;
 struct DocView;
@@ -7020,7 +7020,7 @@ int TextField::GetSelectedBackgroundColor()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetSelectedBackgroundColor
 
-// @f4 0x142294630
+// @f4 0x142294630  Scaleform/gfx/GFx_TextField.cpp:2059
 namespace ns_Scaleform_GFx_TextField_GetSelectedTextColor {
 struct TextField;
 struct DocView;
@@ -7056,7 +7056,7 @@ int TextField::GetSelectedTextColor()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetSelectedTextColor
 
-// @f4 0x142294650
+// @f4 0x142294650  Scaleform/render/text/Text_DocView.h:598
 namespace ns_Scaleform_Render_Text_DocView_GetShadowColor {
 struct DocView {
     uint8_t unk000[0x118];
@@ -7070,7 +7070,7 @@ uint32_t DocView::GetShadowColor()
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetShadowColor
 
-// @f4 0x142294720
+// @f4 0x142294720  Scaleform/gfx/GFx_TextField.cpp:565
 namespace ns_Scaleform_GFx_TextField_GetStyleSheet {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -7148,7 +7148,7 @@ int TextField::GetStyleSheet() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetStyleSheet
 
-// @f4 0x142294760
+// @f4 0x142294760  Scaleform/gfx/GFx_TextField.cpp:822
 namespace ns_Scaleform_GFx_TextField_GetText {
 namespace Scaleform {
 
@@ -7309,7 +7309,7 @@ Scaleform::GFx::ASString Scaleform::GFx::TextField::GetText(bool reqHtml) const 
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetText
 
-// @f4 0x1422948e0
+// @f4 0x1422948e0  Scaleform/gfx/GFx_TextField.cpp:2486
 namespace ns_Scaleform_GFx_TextField_GetTextColor32 {
 // addr: 0x1422948e0
 // src: reasoned
@@ -7353,7 +7353,7 @@ uint32_t TextField::GetTextColor32() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetTextColor32
 
-// @f4 0x142294920
+// @f4 0x142294920  Scaleform/gfx/GFx_TextField.cpp:2479
 namespace ns_Scaleform_GFx_TextField_GetTextColor {
 struct Object;
 struct Object2;
@@ -7398,7 +7398,7 @@ void* Scaleform_GFx_TextField_GetTextColor(Object* apArg1, Object5* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetTextColor
 
-// @f4 0x142294940
+// @f4 0x142294940  Scaleform/gfx/GFx_TextField.cpp:2632
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_GetTextField {
 namespace Scaleform { namespace GFx {
 
@@ -7429,7 +7429,7 @@ TextField* TextField::TextDocumentListener::GetTextField() const
 } }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_GetTextField
 
-// @f4 0x142294950
+// @f4 0x142294950  Scaleform/gfx/GFx_TextField.cpp:183
 namespace ns_Scaleform_GFx_TextField_GetTextHeight {
 extern const float real_3d4ccccd;   // 1/20 (twips -> pixels)
 namespace Scaleform {
@@ -7477,7 +7477,7 @@ double Scaleform::GFx::TextField::GetTextHeight() const {
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetTextHeight
 
-// @f4 0x142294980
+// @f4 0x142294980  Scaleform/gfx/GFx_Loader.h:1408
 namespace ns_Scaleform_GFx_StateBag_GetTextKeyMap {
 struct StateBag;
 struct Object2;
@@ -7503,7 +7503,7 @@ void* Scaleform_GFx_StateBag_GetTextKeyMap(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetTextKeyMap
 
-// @f4 0x1422949a0
+// @f4 0x1422949a0  Scaleform/gfx/GFx_TextField.cpp:178
 namespace ns_Scaleform_GFx_TextField_GetTextWidth {
 // src: PC_PDB_2019 0x1422949a0
 // Scaleform::GFx::TextField::GetTextWidth
@@ -7530,7 +7530,7 @@ double TextField::GetTextWidth() const
 } } // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_TextField_GetTextWidth
 
-// @f4 0x142295050
+// @f4 0x142295050  Scaleform/gfx/GFx_Loader.h:1300
 namespace ns_Scaleform_GFx_StateBag_GetTranslator {
 struct StateBag;
 struct Object2;
@@ -7556,14 +7556,14 @@ void* Scaleform_GFx_StateBag_GetTranslator(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetTranslator
 
-// @f4 0x142295070
+// @f4 0x142295070  Scaleform/gfx/GFx_TextField.h:296
 // Fixed result: always reports four.
 int Scaleform_GFx_TextField_GetType()
 {
     return 4;
 }
 
-// @f4 0x142295080
+// @f4 0x142295080  Scaleform/gfx/gfx_player.h:1554
 namespace ns_Scaleform_GFx_StateBag_GetVirtualKeyboardInterface {
 struct StateBag;
 struct Object2;
@@ -7589,7 +7589,7 @@ void* Scaleform_GFx_StateBag_GetVirtualKeyboardInterface(StateBag* apArg1, Objec
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetVirtualKeyboardInterface
 
-// @f4 0x1422951f0
+// @f4 0x1422951f0  Scaleform/gfx/GFx_Loader.h:289
 namespace ns_Scaleform_GFx_Translator_HandlesBidirectionalText {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -7612,7 +7612,7 @@ bool Scaleform_GFx_Translator_HandlesBidirectionalText(const Scaleform::GFx::Tra
 }
 }   // namespace ns_Scaleform_GFx_Translator_HandlesBidirectionalText
 
-// @f4 0x142295220
+// @f4 0x142295220  Scaleform/gfx/text/Text_EditorKit.h:263
 namespace ns_Scaleform_GFx_Text_EditorKit_HasCursor {
 class EditorKit
 {
@@ -7630,7 +7630,7 @@ bool EditorKit::HasCursor()
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_HasCursor
 
-// @f4 0x142295270
+// @f4 0x142295270  Scaleform/gfx/GFx_TextField.cpp:558
 namespace ns_Scaleform_GFx_TextField_HasStyleSheet {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -7700,7 +7700,7 @@ bool Scaleform_GFx_TextField_HasStyleSheet(const Scaleform::GFx::TextField* obje
 }
 }   // namespace ns_Scaleform_GFx_TextField_HasStyleSheet
 
-// @f4 0x1422952b0
+// @f4 0x1422952b0  Scaleform/gfx/GFx_TextField.cpp:2045
 namespace ns_Scaleform_GFx_TextField_HighlightCompositionStringText {
 struct TextField;
 struct DocView;
@@ -7754,7 +7754,7 @@ void TextField::HighlightCompositionStringText(void* posInCompStr, void* len, in
 }
 }   // namespace ns_Scaleform_GFx_TextField_HighlightCompositionStringText
 
-// @f4 0x142295370
+// @f4 0x142295370  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_TextField {
 extern "C" void* memmove_2(void* dst, const void* src, size_t n);
 
@@ -7828,7 +7828,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_TextField(sf_ia::ArrayBase* self, s
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_TextField
 
-// @f4 0x142295420
+// @f4 0x142295420  Scaleform/kernel/sf_range.h:729
 namespace ns_Scaleform_RangeDataArray_InsertRange {
 struct StackObj20
 {
@@ -7881,7 +7881,7 @@ void Scaleform_RangeDataArray_InsertRange(void* apArg1, void* startPos, void* le
 }
 }   // namespace ns_Scaleform_RangeDataArray_InsertRange
 
-// @f4 0x1422955a0
+// @f4 0x1422955a0  Scaleform/kernel/sf_range.h:261
 // src: PC_PDB_2019 0x1422955a0
 
 // A range array keeps its element count in the second member; its iterator holds
@@ -7904,7 +7904,7 @@ bool Scaleform_RangeDataArray_Iterator_IsFinished_GFx(const RangeIterator* itera
     return iterator->m_index < 0 || (unsigned long long)iterator->m_index >= iterator->m_array->m_size;
 }
 
-// @f4 0x1422955c0
+// @f4 0x1422955c0  Scaleform/gfx/GFx_TextField.cpp:1251
 namespace ns_Scaleform_GFx_TextField_IsFocusAllowed {
 // Scaleform::GFx::TextField::IsFocusAllowed: a text field that cannot take focus refuses it; otherwise it must belong
 // to the asking controller (or to all of them) and pass the interactive-object test.
@@ -7952,7 +7952,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsFocusAllowed
 
-// @f4 0x142295610
+// @f4 0x142295610  Scaleform/gfx/GFx_TextField.cpp:1243
 namespace ns_Scaleform_GFx_TextField_IsFocusAllowed_2 {
 // virtual bool Scaleform::GFx::TextField::IsFocusAllowed(Scaleform::GFx::MovieImpl* proot, unsigned int controllerIdx) const
 // src: PC_PDB_2019 0x142295610
@@ -7996,7 +7996,7 @@ bool TextField::IsFocusAllowed(MovieImpl* proot, unsigned int controllerIdx) con
 }}
 }   // namespace ns_Scaleform_GFx_TextField_IsFocusAllowed_2
 
-// @f4 0x142295660
+// @f4 0x142295660  Scaleform/gfx/GFx_TextField.cpp:2622
 namespace ns_Scaleform_GFx_TextField_IsFocusEnabled {
 namespace Scaleform { namespace GFx {
 enum FocusMovedType { GFx_FocusMovedByMouse = 1 };
@@ -8066,14 +8066,14 @@ bool TextField::IsFocusEnabled(FocusMovedType fmt) const {
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsFocusEnabled
 
-// @f4 0x1422956a0
+// @f4 0x1422956a0  Scaleform/gfx/GFx_TextField.h:331
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_TextField_IsFocusRectEnabled()
 {
     return false;
 }
 
-// @f4 0x1422956b0
+// @f4 0x1422956b0  Scaleform/gfx/GFx_TextField.h:260
 namespace ns_Scaleform_GFx_TextField_IsForceAdvance {
 // src: PC_PDB_2019 0x1422956b0
 // Scaleform::GFx::TextField::IsHandCursor
@@ -8112,7 +8112,7 @@ bool TextField::IsHandCursor() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_IsForceAdvance
 
-// @f4 0x1422956c0
+// @f4 0x1422956c0  Scaleform/gfx/GFx_TextField.h:256
 namespace ns_Scaleform_GFx_TextField_IsForceOneTimeAdvance {
 namespace Scaleform {
 namespace GFx {
@@ -8137,7 +8137,7 @@ bool Scaleform::GFx::TextField::IsForceOneTimeAdvance() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsForceOneTimeAdvance
 
-// @f4 0x1422956d0
+// @f4 0x1422956d0  Scaleform/gfx/GFx_TextField.h:216
 namespace ns_Scaleform_GFx_TextField_IsHandCursor {
 struct TextField {
     uint8_t unk00[0xfc];
@@ -8151,7 +8151,7 @@ uint32_t TextField::IsHandCursor()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsHandCursor
 
-// @f4 0x1422956e0
+// @f4 0x1422956e0  Scaleform/gfx/GFx_TextFieldDef.h:117
 namespace ns_Scaleform_GFx_TextFieldDef_IsHtml {
 struct TextFieldDef
 {
@@ -8166,7 +8166,7 @@ uint32_t TextFieldDef::IsHtml() const
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsHtml
 
-// @f4 0x1422956f0
+// @f4 0x1422956f0  Scaleform/render/Render_Font.h:304
 namespace ns_Scaleform_Render_Font_IsItalic {
 // src: PC_PDB_2019 0x1422956f0
 
@@ -8194,7 +8194,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Font_IsItalic
 
-// @f4 0x142295700
+// @f4 0x142295700  Scaleform/gfx/text/Text_StyleSheet.h:160
 namespace ns_Scaleform_GFx_Text_StyleManager_IsLoading {
 struct StyleManager;
 
@@ -8212,7 +8212,7 @@ bool StyleManager::IsLoading()
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_IsLoading
 
-// @f4 0x142295710
+// @f4 0x142295710  Scaleform/gfx/text/Text_StyleSheet.h:161
 namespace ns_Scaleform_GFx_Text_StyleManager_IsLoadingFinished {
 struct StyleManager;
 
@@ -8230,7 +8230,7 @@ bool StyleManager::IsLoadingFinished()
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_IsLoadingFinished
 
-// @f4 0x142295720
+// @f4 0x142295720  Scaleform/gfx/text/Text_EditorKit.h:255
 namespace ns_Scaleform_GFx_Text_EditorKit_IsMouseCaptured {
 struct EditorKit {
     uint8_t unk00[0xa0];
@@ -8244,7 +8244,7 @@ uint32_t EditorKit::IsMouseCaptured() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsMouseCaptured
 
-// @f4 0x142295730
+// @f4 0x142295730  Scaleform/gfx/GFx_TextField.h:220
 namespace ns_Scaleform_GFx_TextField_IsMouseWheelEnabled {
 struct TextField {
     uint8_t unk000[0xfc];
@@ -8258,27 +8258,27 @@ uint32_t TextField::IsMouseWheelEnabled()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsMouseWheelEnabled
 
-// @f4 0x142295740
+// @f4 0x142295740  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_Point_float_IsMovable()
 {
     return true;
 }
 
-// @f4 0x142295750
+// @f4 0x142295750  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_RangeData()
 {
     return true;
 }
 
-// @f4 0x142295760
+// @f4 0x142295760  Scaleform/gfx/GFx_TextField.h:523
 uint8_t Scaleform_GFx_TextField_IsMultiline(int64_t self)
 {
   return (*(uint8_t *)(*(int64_t *)(self + 0xe0) + 0x148) >> 2) & 1;
 }
 
-// @f4 0x142295780
+// @f4 0x142295780  Scaleform/gfx/GFx_TextFieldDef.h:93
 namespace ns_Scaleform_GFx_TextFieldDef_IsMultiline {
 struct TextFieldDef {
     uint8_t unk00[0x80];
@@ -8292,7 +8292,7 @@ uint32_t TextFieldDef::IsMultiline() const
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsMultiline
 
-// @f4 0x142295790
+// @f4 0x142295790  Scaleform/gfx/GFx_TextField.h:264
 namespace ns_Scaleform_GFx_TextField_IsNeedUpdateLayoutFlag {
 struct TextField;
 
@@ -8310,7 +8310,7 @@ int TextField::IsNeedUpdateLayoutFlag()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsNeedUpdateLayoutFlag
 
-// @f4 0x1422957a0
+// @f4 0x1422957a0  Scaleform/gfx/GFx_TextField.h:248
 namespace ns_Scaleform_GFx_TextField_IsNoAutoSelection {
 struct TextField {
     uint8_t unk000[0xfc];
@@ -8324,7 +8324,7 @@ uint32_t TextField::IsNoAutoSelection()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsNoAutoSelection
 
-// @f4 0x1422957b0
+// @f4 0x1422957b0  Scaleform/gfx/GFx_TextField.h:228
 namespace ns_Scaleform_GFx_TextField_IsNoTranslate {
 struct TextField {
     uint8_t unk00[0xfc];
@@ -8338,7 +8338,7 @@ bool TextField::IsNoTranslate()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsNoTranslate
 
-// @f4 0x1422957c0
+// @f4 0x1422957c0  Scaleform/gfx/GFx_TextField.h:204
 namespace ns_Scaleform_GFx_TextField_IsOriginalHtml {
 struct TextField {
     uint8_t unk00[0xfc];
@@ -8352,7 +8352,7 @@ uint32_t TextField::IsOriginalHtml()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsOriginalHtml
 
-// @f4 0x1422957d0
+// @f4 0x1422957d0  Scaleform/gfx/text/Text_EditorKit.h:245
 namespace ns_Scaleform_GFx_Text_EditorKit_IsOverwriteMode {
 struct EditorKit {
     uint8_t unk00[0xa0];
@@ -8366,7 +8366,7 @@ uint32_t EditorKit::IsOverwriteMode() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsOverwriteMode
 
-// @f4 0x1422957e0
+// @f4 0x1422957e0  Scaleform/gfx/GFx_TextField.cpp:1596
 namespace ns_Scaleform_GFx_TextField_IsOverwriteMode {
 struct Inner {
     uint8_t unk00[0xa0];
@@ -8393,7 +8393,7 @@ bool TextField::IsOverwriteMode()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsOverwriteMode
 
-// @f4 0x142295810
+// @f4 0x142295810  Scaleform/gfx/GFx_TextField.h:208
 namespace ns_Scaleform_GFx_TextField_IsPassword {
 struct TextField {
     uint8_t unk000[0xfc];
@@ -8407,7 +8407,7 @@ bool TextField::IsPassword()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsPassword
 
-// @f4 0x142295820
+// @f4 0x142295820  Scaleform/gfx/GFx_TextFieldDef.h:97
 namespace ns_Scaleform_GFx_TextFieldDef_IsPassword {
 struct TextFieldDef {
     uint8_t unk00[0x80];
@@ -8421,7 +8421,7 @@ uint32_t TextFieldDef::IsPassword() const
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsPassword
 
-// @f4 0x142295830
+// @f4 0x142295830  Scaleform/gfx/GFx_TextField.cpp:146
 namespace ns_Scaleform_GFx_TextField_IsReadOnly {
 namespace Scaleform {
 namespace Render {
@@ -8491,7 +8491,7 @@ bool TextField::IsReadOnly() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsReadOnly
 
-// @f4 0x142295870
+// @f4 0x142295870  Scaleform/gfx/GFx_TextFieldDef.h:101
 namespace ns_Scaleform_GFx_TextFieldDef_IsReadOnly {
 struct TextFieldDef {
     uint8_t unk00[0x80];
@@ -8505,7 +8505,7 @@ uint32_t TextFieldDef::IsReadOnly() const
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsReadOnly
 
-// @f4 0x142295880
+// @f4 0x142295880  Scaleform/gfx/GFx_TextField.cpp:646
 // src: PC_PDB_2019 0x142295880
 
 // The translation record the text field fills in; only the flags byte this accessor reads is
@@ -8525,7 +8525,7 @@ bool TranslateInfo::IsResultHtml() const
     return (m_flags >> 1) & 1;
 }
 
-// @f4 0x142295890
+// @f4 0x142295890  Scaleform/gfx/text/Text_EditorKit.h:237
 namespace ns_Scaleform_GFx_Text_EditorKit_IsSelectable {
 struct EditorKit {
     uint8_t unk00[0xa0];
@@ -8539,7 +8539,7 @@ uint32_t EditorKit::IsSelectable() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsSelectable
 
-// @f4 0x1422958a0
+// @f4 0x1422958a0  Scaleform/gfx/GFx_TextField.cpp:140
 namespace ns_Scaleform_GFx_TextField_IsSelectable {
 struct TextFieldData
 {
@@ -8582,7 +8582,7 @@ bool TextField::Scaleform_GFx_TextField_IsSelectable() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsSelectable
 
-// @f4 0x1422958e0
+// @f4 0x1422958e0  Scaleform/gfx/GFx_TextFieldDef.h:109
 namespace ns_Scaleform_GFx_TextFieldDef_IsSelectable {
 struct TextFieldDef {
     uint8_t unk00[0x80];
@@ -8596,7 +8596,7 @@ uint32_t TextFieldDef::IsSelectable() const
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_IsSelectable
 
-// @f4 0x1422958f0
+// @f4 0x1422958f0  Scaleform/gfx/GFx_InteractiveObject.h:156
 namespace ns_Scaleform_GFx_InteractiveObject_IsTabEnabledFlagFalse {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -8622,7 +8622,7 @@ bool InteractiveObject::IsTabEnabledFlagFalse() const
 } }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsTabEnabledFlagFalse
 
-// @f4 0x142295910
+// @f4 0x142295910  Scaleform/gfx/GFx_TextField.cpp:572
 namespace ns_Scaleform_GFx_TextField_IsTabable {
 // src: PDB 1.10.155
 struct TextFieldDef
@@ -8700,7 +8700,7 @@ bool Scaleform_GFx_TextField_IsTabable(const TextField* self)
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsTabable
 
-// @f4 0x142295a00
+// @f4 0x142295a00  Scaleform/gfx/GFx_TextField.cpp:975
 namespace ns_Scaleform_GFx_TextField_IsUrlTheSame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::IsUrlTheSame
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Range.h, Range / RangeData / RangeDataArray
@@ -8803,7 +8803,7 @@ bool TextField::IsUrlTheSame(unsigned mouseIndex, const Scaleform::Range& urlRan
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_IsUrlTheSame
 
-// @f4 0x142295c60
+// @f4 0x142295c60  Scaleform/gfx/GFx_Loader.h:287
 namespace ns_Scaleform_GFx_Translator_NeedStripNewLines {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -8827,7 +8827,7 @@ bool Translator::NeedStripNewLines() const
 }
 }   // namespace ns_Scaleform_GFx_Translator_NeedStripNewLines
 
-// @f4 0x142295c80
+// @f4 0x142295c80  Scaleform/gfx/GFx_TextField.cpp:2615
 namespace ns_Scaleform_GFx_TextField_NotifyChanged {
 struct Outer;
 
@@ -8892,7 +8892,7 @@ void* TextField::NotifyChanged()
 }
 }   // namespace ns_Scaleform_GFx_TextField_NotifyChanged
 
-// @f4 0x142295cc0
+// @f4 0x142295cc0  Scaleform/gfx/GFx_TextField.cpp:1569
 namespace ns_Scaleform_GFx_TextField_OnCharEvent {
 // src: PC_PDB_2019 0x142295cc0
 //
@@ -9095,7 +9095,7 @@ bool TextField::OnCharEvent(unsigned long wcharCode, unsigned int controllerIdx)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_OnCharEvent
 
-// @f4 0x142295e90
+// @f4 0x142295e90  Scaleform/gfx/GFx_TextField.cpp:1471
 namespace ns_Scaleform_GFx_TextField_OnEventUnload {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern void Scaleform_RefCountImpl_Release(uint64_t);
@@ -9123,7 +9123,7 @@ void Scaleform_GFx_TextField_OnEventUnload(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnEventUnload
 
-// @f4 0x142296280
+// @f4 0x142296280  Scaleform/gfx/GFx_TextField.cpp:1515
 namespace ns_Scaleform_GFx_TextField_OnKeyEvent {
 // src: PC_PDB_2019 0x142296280 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -9392,14 +9392,14 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnKeyEvent
 
-// @f4 0x142296450
+// @f4 0x142296450  Scaleform/gfx/GFx_TextField.cpp:1333
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_TextField_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x142296460
+// @f4 0x142296460  Scaleform/gfx/GFx_TextField.cpp:1233
 namespace ns_Scaleform_GFx_TextField_OnMouseEvent {
 struct EventId;
 
@@ -9495,7 +9495,7 @@ bool TextField::OnMouseEvent(const EventId& event)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_OnMouseEvent
 
-// @f4 0x1422964d0
+// @f4 0x1422964d0  Scaleform/gfx/GFx_TextField.cpp:1621
 namespace ns_Scaleform_GFx_TextField_OnMouseWheelEvent {
 struct Outer;
 
@@ -9535,7 +9535,7 @@ bool Scaleform_GFx_TextField_OnMouseWheelEvent(TextField* object, int mwDelta)
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnMouseWheelEvent
 
-// @f4 0x142296570
+// @f4 0x142296570  Scaleform/gfx/GFx_TextField.cpp:2669
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_OnScroll {
 struct AvmTextFieldBase
 {
@@ -9593,7 +9593,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_OnScroll(uint8_t* base)
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_OnScroll
 
-// @f4 0x1422965b0
+// @f4 0x1422965b0  Scaleform/gfx/GFx_TextField.cpp:1352
 namespace ns_Scaleform_GFx_TextField_PointTestLocal {
 // src: PC_PDB_2019 0x1422965b0
 namespace Scaleform {
@@ -9649,7 +9649,7 @@ bool TextField::PointTestLocal(const Render::Point<float>& pt, unsigned char hit
 }
 }   // namespace ns_Scaleform_GFx_TextField_PointTestLocal
 
-// @f4 0x142297410
+// @f4 0x142297410  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Point_float {
 namespace Scaleform
 {
@@ -9715,7 +9715,7 @@ void Scaleform::ArrayData<Scaleform::Render::Point<float>, Scaleform::AllocatorL
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Point_float
 
-// @f4 0x1422974a0
+// @f4 0x1422974a0  Scaleform/gfx/GFx_TextField.cpp:1922
 namespace ns_Scaleform_GFx_TextField_ReleaseCompositionString {
 struct LocalOuter;
 
@@ -9801,7 +9801,7 @@ void TextField::ReleaseCompositionString()
 }
 }   // namespace ns_Scaleform_GFx_TextField_ReleaseCompositionString
 
-// @f4 0x142297520
+// @f4 0x142297520  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_TextField {
 // src: PC_PDB_2019 0x142297520
 //
@@ -9872,7 +9872,7 @@ void Scaleform::ArrayBase<T>::RemoveAt(size_t index)
 template class Scaleform::ArrayBase<Scaleform::UrlZone>;
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_TextField
 
-// @f4 0x1422975a0
+// @f4 0x1422975a0  Scaleform/gfx/GFx_TextField.cpp:1648
 namespace ns_Scaleform_GFx_TextField_RemoveIdImageDescAssoc {
 struct TextField;
 struct Object2;
@@ -9929,7 +9929,7 @@ void TextField::RemoveIdImageDescAssoc()
 }
 }   // namespace ns_Scaleform_GFx_TextField_RemoveIdImageDescAssoc
 
-// @f4 0x1422976d0
+// @f4 0x1422976d0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Point_float {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -10038,7 +10038,7 @@ void ArrayDataBase<Scaleform::Render::Point<float>, AllocatorLH<Scaleform::Rende
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Point_float
 
-// @f4 0x142297770
+// @f4 0x142297770  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextField {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -10138,7 +10138,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextField
 
-// @f4 0x142297810
+// @f4 0x142297810  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset {
 struct Object;
 struct CSSHolderBase;
@@ -10182,7 +10182,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset(Object* apArg
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_TextField_CSSHolderBase_Reset
 
-// @f4 0x142297880
+// @f4 0x142297880  Scaleform/gfx/GFx_TextField.cpp:1362
 namespace ns_Scaleform_GFx_TextField_ResetBlink {
 struct LocalOuter;
 
@@ -10218,7 +10218,7 @@ void TextField::ResetBlink(bool state, bool blocked)
 }
 }   // namespace ns_Scaleform_GFx_TextField_ResetBlink
 
-// @f4 0x142297910
+// @f4 0x142297910  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Point_float {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -10370,7 +10370,7 @@ void ArrayData<Scaleform::Render::Point<float>, AllocatorLH<Scaleform::Render::P
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Point_float
 
-// @f4 0x142297990
+// @f4 0x142297990  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_TextField {
 // src: PC_PDB_2019 0x142297990
 // Scaleform ArrayData<RangeData<TextField::CSSHolderBase::UrlZone>>::Resize: resizes the storage without
@@ -10457,7 +10457,7 @@ void ArrayData<UrlZoneRange, AllocatorGH<UrlZoneRange, 2>, ArrayDefaultPolicy>::
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_TextField
 
-// @f4 0x142297a10
+// @f4 0x142297a10  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_float(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -10471,7 +10471,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x142297a70
+// @f4 0x142297a70  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextField {
 namespace Scaleform
 {
@@ -10566,7 +10566,7 @@ void ArrayDataBase<UrlZoneRange, AllocatorGH<UrlZoneRange, 2>, ArrayDefaultPolic
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextField
 
-// @f4 0x142297b30
+// @f4 0x142297b30  Scaleform/kernel/sf_stringhash.h:207
 namespace ns_Scaleform_StringHashLH_Set_Ptr {
 struct StackObj20
 {
@@ -10585,7 +10585,7 @@ void Scaleform_StringHashLH_Set_Ptr(void* apArg1, void* key, void* value)
 }
 }   // namespace ns_Scaleform_StringHashLH_Set_Ptr
 
-// @f4 0x142297b60
+// @f4 0x142297b60  Scaleform/render/Render_Filters.h:124
 namespace ns_Scaleform_Render_BlurFilterImpl_SetAngleDistance {
 extern "C" float cosf_2(float value);
 extern "C" float sinf_2(float value);
@@ -10631,7 +10631,7 @@ void Scaleform::Render::BlurFilterImpl::SetAngleDistance(float angle, float dist
 }
 }   // namespace ns_Scaleform_Render_BlurFilterImpl_SetAngleDistance
 
-// @f4 0x142297bd0
+// @f4 0x142297bd0  Scaleform/gfx/GFx_TextField.cpp:2397
 namespace ns_Scaleform_GFx_TextField_SetBackground {
 namespace Scaleform {
 namespace Render {
@@ -10702,7 +10702,7 @@ void TextField::SetBackground(bool enabled)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBackground
 
-// @f4 0x142297c30
+// @f4 0x142297c30  Scaleform/gfx/GFx_TextField.cpp:2414
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 extern void Scaleform_Render_TreeText_NotifyLayoutChanged(uint64_t);
 
@@ -10716,7 +10716,7 @@ void Scaleform_GFx_TextField_SetBackgroundColor_Render(int64_t self,uint32_t *c)
   return;
 }
 
-// @f4 0x142297c60
+// @f4 0x142297c60  Scaleform/gfx/GFx_TextField.cpp:2408
 namespace ns_Scaleform_GFx_TextField_SetBackgroundColor_ulong {
 struct DocView {
     uint8_t unk00[0x13c];
@@ -10739,7 +10739,7 @@ void* TextField::SetBackgroundColor(unsigned long rgb)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBackgroundColor_ulong
 
-// @f4 0x142297ca0
+// @f4 0x142297ca0  Scaleform/gfx/GFx_TextField.cpp:2420
 namespace ns_Scaleform_GFx_TextField_SetBorder {
 struct LocalOuter;
 
@@ -10779,7 +10779,7 @@ void* TextField::SetBorder(bool enable)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetBorder
 
-// @f4 0x142297d00
+// @f4 0x142297d00  Scaleform/gfx/GFx_TextField.cpp:2431
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 extern void Scaleform_Render_TreeText_NotifyLayoutChanged(uint64_t);
 
@@ -10793,7 +10793,7 @@ void Scaleform_GFx_TextField_SetBorderColor_Render(int64_t self,uint32_t *c)
   return;
 }
 
-// @f4 0x142297d30
+// @f4 0x142297d30  Scaleform/gfx/GFx_TextField.cpp:2437
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(void);
 extern void Scaleform_Render_TreeText_NotifyLayoutChanged(uint64_t);
 
@@ -10809,7 +10809,7 @@ void Scaleform_GFx_TextField_SetBorderColor_ulong(int64_t self,uint32_t rgb)
   return;
 }
 
-// @f4 0x142297d70
+// @f4 0x142297d70  Scaleform/gfx/GFx_TextField.cpp:197
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_TextField_SetCSSData(int64_t self,uint64_t *css)
@@ -10828,7 +10828,7 @@ void Scaleform_GFx_TextField_SetCSSData(int64_t self,uint64_t *css)
   return;
 }
 
-// @f4 0x142297de0
+// @f4 0x142297de0  Scaleform/gfx/GFx_TextField.cpp:1829
 namespace ns_Scaleform_GFx_TextField_SetCandidateListFont {
 namespace Scaleform
 {
@@ -11239,7 +11239,7 @@ void TextField::SetCandidateListFont(Sprite* psprite) throw()
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetCandidateListFont
 
-// @f4 0x142298060
+// @f4 0x142298060  Scaleform/gfx/text/Text_EditorKit.h:288
 namespace ns_Scaleform_GFx_Text_EditorKit_SetClipboard {
 struct EditorKit;
 
@@ -11267,7 +11267,7 @@ void EditorKit::SetClipboard(void* pclipbrd)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetClipboard
 
-// @f4 0x1422980a0
+// @f4 0x1422980a0  Scaleform/gfx/GFx_TextField.cpp:1993
 namespace ns_Scaleform_GFx_TextField_SetCompositionStringPosition {
 struct TextField;
 struct DocView;
@@ -11321,7 +11321,7 @@ void TextField::SetCompositionStringPosition(void* pos)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetCompositionStringPosition
 
-// @f4 0x142298120
+// @f4 0x142298120  Scaleform/gfx/GFx_TextField.cpp:1980
 namespace ns_Scaleform_GFx_TextField_SetCompositionStringText {
 struct TextField;
 struct DocView;
@@ -11375,7 +11375,7 @@ void TextField::SetCompositionStringText(void* pstr, void* len)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetCompositionStringText
 
-// @f4 0x1422981b0
+// @f4 0x1422981b0  Scaleform/gfx/GFx_TextField.cpp:2032
 namespace ns_Scaleform_GFx_TextField_SetCursorInCompositionString {
 struct TextField;
 struct DocView;
@@ -11429,7 +11429,7 @@ void TextField::SetCursorInCompositionString(void* pos)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetCursorInCompositionString
 
-// @f4 0x142298240
+// @f4 0x142298240  Scaleform/gfx/GFx_TextField.h:559
 extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t);
 
 void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self)
@@ -11439,7 +11439,7 @@ void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self)
   return;
 }
 
-// @f4 0x142298280
+// @f4 0x142298280  Scaleform/gfx/GFx_TextField.h:564
 extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t);
 
 void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self)
@@ -11449,7 +11449,7 @@ void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self)
   return;
 }
 
-// @f4 0x1422982b0
+// @f4 0x1422982b0  Scaleform/gfx/GFx_TextField.cpp:206
 namespace ns_Scaleform_GFx_TextField_SetDirtyFlag {
 namespace Scaleform {
 namespace Render {
@@ -11474,7 +11474,7 @@ void Scaleform::GFx::TextField::SetDirtyFlag() {
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetDirtyFlag
 
-// @f4 0x1422982d0
+// @f4 0x1422982d0  Scaleform/render/text/Text_DocView.h:549
 namespace ns_Scaleform_Render_Text_DocView_SetFilters {
 struct DocView;
 struct TextFilter;
@@ -11559,7 +11559,7 @@ bool DocView::SetFilters(TextFilter* f)
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetFilters
 
-// @f4 0x142298920
+// @f4 0x142298920  Scaleform/gfx/GFx_TextField.cpp:638
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -11575,7 +11575,7 @@ void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_SetKey(uint64_t *self,ui
   return;
 }
 
-// @f4 0x1422989a0
+// @f4 0x1422989a0  Scaleform/gfx/text/Text_EditorKit.h:289
 namespace ns_Scaleform_GFx_Text_EditorKit_SetKeyMap {
 struct EditorKit;
 
@@ -11603,7 +11603,7 @@ void EditorKit::SetKeyMap(void* pkeymap)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetKeyMap
 
-// @f4 0x142298a80
+// @f4 0x142298a80  Scaleform/gfx/GFx_TextField.cpp:1586
 namespace ns_Scaleform_GFx_TextField_SetOverwriteMode {
 struct Inner
 {
@@ -11637,7 +11637,7 @@ void TextField::SetOverwriteMode(bool overwMode)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetOverwriteMode
 
-// @f4 0x142298ac0
+// @f4 0x142298ac0  Scaleform/gfx/GFx_TextField.h:206
 namespace ns_Scaleform_GFx_TextField_SetPassword {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -11662,7 +11662,7 @@ void Scaleform_GFx_TextField_SetPassword(Scaleform::GFx::TextField* object, bool
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetPassword
 
-// @f4 0x142298ae0
+// @f4 0x142298ae0  Scaleform/render/text/Text_DocView.h:525
 namespace ns_Scaleform_Render_Text_DocView_SetPasswordMode {
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -11693,7 +11693,7 @@ void DocView::SetPasswordMode()
 } } }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetPasswordMode
 
-// @f4 0x142298ff0
+// @f4 0x142298ff0  Scaleform/kernel/sf_range.h:183
 void Scaleform_RefCountNTSImpl_Release(__int64);
 void Scaleform_RangeDataArray_SetRange_GFx_TextField(__int64, __int64);
 
@@ -11728,7 +11728,7 @@ void Scaleform_RangeDataArray_SetRange_GFx_TextField_CSSHolderBase_UrlZone_Array
     }
 }
 
-// @f4 0x142299130
+// @f4 0x142299130  Scaleform/gfx/GFx_TextField.cpp:2391
 namespace ns_Scaleform_GFx_TextField_SetRotation {
 struct TextField;
 
@@ -11751,7 +11751,7 @@ void Scaleform_GFx_TextField_SetRotation(TextField* apArg1, double rotation)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetRotation
 
-// @f4 0x142299180
+// @f4 0x142299180  Scaleform/gfx/GFx_TextField.cpp:214
 namespace ns_Scaleform_GFx_TextField_SetSelectable {
 namespace Scaleform {
 class RefCountVImpl;
@@ -11812,7 +11812,7 @@ void Scaleform::GFx::TextField::SetSelectable(bool v)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetSelectable
 
-// @f4 0x142299230
+// @f4 0x142299230  Scaleform/gfx/GFx_TextField.cpp:1374
 namespace ns_Scaleform_GFx_TextField_SetSelection {
 struct EditorKitPtr {
     void* ptr;
@@ -11867,7 +11867,7 @@ void TextField::SetSelection(int64_t beginIndex, int64_t endIndex)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetSelection
 
-// @f4 0x142299310
+// @f4 0x142299310  Scaleform/gfx/GFx_TextField.cpp:2563
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetRenderNode(uint64_t);
 extern void Scaleform_Render_TreeText_NotifyLayoutChanged(uint64_t);
 
@@ -11889,7 +11889,7 @@ void Scaleform_GFx_TextField_SetShadowColor(int64_t self,uint32_t rgb)
   return;
 }
 
-// @f4 0x1422997a0
+// @f4 0x1422997a0  Scaleform/gfx/GFx_TextField.cpp:445
 namespace ns_Scaleform_GFx_TextField_SetStateChangeFlags {
 namespace Scaleform { namespace GFx {
 
@@ -11941,7 +11941,7 @@ void TextField::SetStateChangeFlags(unsigned char flags)
 } }
 }   // namespace ns_Scaleform_GFx_TextField_SetStateChangeFlags
 
-// @f4 0x142299a10
+// @f4 0x142299a10  Scaleform/gfx/GFx_TextField.cpp:169
 namespace ns_Scaleform_GFx_TextField_SetTextFilters {
 struct Outer;
 
@@ -11991,7 +11991,7 @@ void TextField::SetTextFilters()
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextFilters
 
-// @f4 0x14229a310
+// @f4 0x14229a310  Scaleform/gfx/GFx_TextField.cpp:1603
 namespace ns_Scaleform_GFx_TextField_SetWideCursor {
 struct Outer;
 
@@ -12033,7 +12033,7 @@ void TextField::SetWideCursor(bool wideCursor)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetWideCursor
 
-// @f4 0x14229a410
+// @f4 0x14229a410  Scaleform/gfx/GFx_TextField.cpp:2296
 namespace ns_Scaleform_GFx_TextField_SetX {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -12663,7 +12663,7 @@ void TextField::SetX(Double x)
 }}
 }   // namespace ns_Scaleform_GFx_TextField_SetX
 
-// @f4 0x14229a660
+// @f4 0x14229a660  Scaleform/gfx/GFx_TextField.cpp:2379
 namespace ns_Scaleform_GFx_TextField_SetXScale {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -12690,7 +12690,7 @@ void TextField::SetXScale(float xscale)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetXScale
 
-// @f4 0x14229a6a0
+// @f4 0x14229a6a0  Scaleform/gfx/GFx_TextField.cpp:2322
 namespace ns_Scaleform_GFx_TextField_SetY {
 namespace Scaleform {
 namespace Render {
@@ -12777,7 +12777,7 @@ void TextField::SetY(double y) {
 }}
 }   // namespace ns_Scaleform_GFx_TextField_SetY
 
-// @f4 0x14229a8f0
+// @f4 0x14229a8f0  Scaleform/gfx/GFx_TextField.cpp:2385
 namespace ns_Scaleform_GFx_TextField_SetYScale {
 struct TextField;
 
@@ -12800,7 +12800,7 @@ void Scaleform_GFx_TextField_SetYScale(TextField* apArg1, float yscale)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetYScale
 
-// @f4 0x14229a980
+// @f4 0x14229a980  Scaleform/gfx/GFx_TextField.cpp:787
 namespace ns_Scaleform_GFx_TextField_TransformToTextRectSpace {
 namespace Scaleform {
 namespace Render {
@@ -12931,7 +12931,7 @@ Render::Point<float> TextField::TransformToTextRectSpace(const Value::DisplayInf
 }
 }   // namespace ns_Scaleform_GFx_TextField_TransformToTextRectSpace
 
-// @f4 0x14229ab40
+// @f4 0x14229ab40  Scaleform/gfx/GFx_TextField.cpp:1491
 namespace ns_Scaleform_GFx_TextField_UpdateAndGetGeomData {
 namespace Scaleform {
 namespace Render {
@@ -13007,12 +13007,12 @@ DisplayObjectBase::GeomDataType& TextField::UpdateAndGetGeomData(GeomDataType* p
 }
 }   // namespace ns_Scaleform_GFx_TextField_UpdateAndGetGeomData
 
-// @f4 0x14229b4a0
+// @f4 0x14229b4a0  Scaleform/render/text/Text_DocView.h:244
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_View_OnChanged() {
 }
 
-// @f4 0x14229b4b0
+// @f4 0x14229b4b0  Scaleform/gfx/GFx_TextField.cpp:2743
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnChanged {
 // src: PC_PDB_2019 0x14229b4b0
 
@@ -13079,12 +13079,12 @@ void Scaleform::GFx::TextField::TextDocumentListener::View_OnChanged(Scaleform::
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnChanged
 
-// @f4 0x14229b4d0
+// @f4 0x14229b4d0  Scaleform/render/text/Text_DocView.h:239
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_View_OnHScroll() {
 }
 
-// @f4 0x14229b4e0
+// @f4 0x14229b4e0  Scaleform/gfx/GFx_TextField.cpp:2677
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll {
 struct AvmTextFieldBase
 {
@@ -13142,19 +13142,19 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll(uint8_t* base)
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll
 
-// @f4 0x14229b520
+// @f4 0x14229b520  Scaleform/render/text/Text_DocView.h:220
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_OnLineFormat()
 {
     return false;
 }
 
-// @f4 0x14229b670
+// @f4 0x14229b670  Scaleform/render/text/Text_DocView.h:241
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_View_OnMaxScrollChanged() {
 }
 
-// @f4 0x14229b680
+// @f4 0x14229b680  Scaleform/gfx/GFx_TextField.cpp:2687
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnMaxScrollChanged {
 struct AvmTextFieldBase
 {
@@ -13212,12 +13212,12 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnMaxScrollChanged(uint8_
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnMaxScrollChanged
 
-// @f4 0x14229b6c0
+// @f4 0x14229b6c0  Scaleform/render/text/Text_DocView.h:240
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_Text_DocView_DocumentListener_View_OnVScroll() {
 }
 
-// @f4 0x14229b6d0
+// @f4 0x14229b6d0  Scaleform/gfx/GFx_TextField.cpp:2682
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll {
 struct AvmTextFieldBase
 {
@@ -13275,14 +13275,14 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll(uint8_t* base)
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll
 
-// @f4 0x14229b710
+// @f4 0x14229b710  Scaleform/render/text/Text_DocView.h:233
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_PrepareBidiText()
 {
     return false;
 }
 
-// @f4 0x142b21350
+// @f4 0x142b21350  Scaleform/kernel/SF_RefCount.h:402
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

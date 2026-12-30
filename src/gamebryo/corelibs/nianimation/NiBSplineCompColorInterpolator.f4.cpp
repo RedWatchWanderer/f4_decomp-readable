@@ -7,7 +7,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c36ab0
+// @f4 0x141c36ab0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:128
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {

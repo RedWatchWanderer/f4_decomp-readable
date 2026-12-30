@@ -20,7 +20,7 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 
-// @f4 0x141b037f0
+// @f4 0x141b037f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:469
 namespace ns_BSXAudio2AudioEffects_GetEffect {
 // src: PC_PDB_2019 0x141b037f0
 // BSAudio/XAudio2/BSXAudio2AudioEffect.cpp
@@ -178,7 +178,7 @@ BSCXAPOWrapper* BSXAudio2AudioEffects::GetEffect(unsigned int auiID)
 }
 }   // namespace ns_BSXAudio2AudioEffects_GetEffect
 
-// @f4 0x141b03880
+// @f4 0x141b03880  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:460
 namespace ns_GetBSOverdrive_XAPOInstance {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
@@ -188,7 +188,7 @@ void BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(void *object);
 void GetBSOverdrive_XAPOInstance() { BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject(&BSOverdrive_XAPOCache); }
 }   // namespace ns_GetBSOverdrive_XAPOInstance
 
-// @f4 0x141b038a0
+// @f4 0x141b038a0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:461
 namespace ns_GetBSStateVariableFilter_XAPOInstance {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
@@ -198,7 +198,7 @@ void BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(void *object);
 void GetBSStateVariableFilter_XAPOInstance() { BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(&BSStateVariableFilter_XAPOCache); }
 }   // namespace ns_GetBSStateVariableFilter_XAPOInstance
 
-// @f4 0x141b038c0
+// @f4 0x141b038c0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:462
 namespace ns_GetBSDelayEffect_XAPOInstance {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
@@ -208,7 +208,7 @@ void BSCXAPOCache_BSDelayEffect_XAPO_8_QFreeObject(void *object);
 void GetBSDelayEffect_XAPOInstance() { BSCXAPOCache_BSDelayEffect_XAPO_8_QFreeObject(&BSDelayEffect_XAPOCache); }
 }   // namespace ns_GetBSDelayEffect_XAPOInstance
 
-// @f4 0x141b038d0
+// @f4 0x141b038d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect {
 struct TableEntry
 {
@@ -252,7 +252,7 @@ bool BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect(TableHeader* table, TableE
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect
 
-// @f4 0x141b03940
+// @f4 0x141b03940  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -290,7 +290,7 @@ void BSTScatterTableBase_KillTable_BSCXAPOWrapper(PoolOwner* owner, void (*relea
     owner->field_0C = owner->count;
 }
 
-// @f4 0x141b03a00
+// @f4 0x141b03a00  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect {
 struct ScatterEntry {
     uint32_t key;
@@ -365,7 +365,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect
 
-// @f4 0x141b03b80
+// @f4 0x141b03b80  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper {
 struct Key {
     uint32_t value;
@@ -391,7 +391,7 @@ void BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper(Object* object, uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCXAPOWrapper
 
-// @f4 0x141b03c10
+// @f4 0x141b03c10  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:386
 namespace ns_BSCXAPOCache_BSDelayEffect_XAPO_8_ctor {
 struct XAPO_REGISTRATION_PROPERTIES;
 struct XAPOVirtualTable; // src: reasoned name for the effect's virtual interface
@@ -460,7 +460,7 @@ namespace
 }
 }   // namespace ns_BSCXAPOCache_BSDelayEffect_XAPO_8_ctor
 
-// @f4 0x141b03cb0
+// @f4 0x141b03cb0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:386
 namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_ctor {
 extern "C" void CXAPOBase_ctor(void* element, void* arg);
 extern "C" uint8_t BSOverdrive_XAPO_RegPropC[];
@@ -509,7 +509,7 @@ Self* BSCXAPOCache_BSOverdrive_XAPO_16_ctor(Self* self)
 }
 }   // namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_ctor
 
-// @f4 0x141b03f40
+// @f4 0x141b03f40  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:442
 namespace ns_AutoRegisterBSCXAPOCreator_ctor {
 extern unsigned char BSCXAPOFactory_at_8[];
 extern void* BSCXAPOFactory_pTable;
@@ -534,7 +534,7 @@ void* AutoRegisterBSCXAPOCreator_ctor(void* apArg1, int auiID, void* apCreatorFc
 }
 }   // namespace ns_AutoRegisterBSCXAPOCreator_ctor
 
-// @f4 0x141b03ff0
+// @f4 0x141b03ff0  bsaudio/xaudio2/BSXAudio2AudioEffect.h:26
 namespace ns_BSCXAPOWrapper_ctor {
 // Base constructor of the object.
 void CXAPOBase_ctor(ConstructedObject* object);
@@ -550,7 +550,7 @@ ConstructedObject* BSCXAPOWrapper_ctor(ConstructedObject* object)
 }
 }   // namespace ns_BSCXAPOWrapper_ctor
 
-// @f4 0x141b04020
+// @f4 0x141b04020  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:279
 namespace ns_BSDelayEffect_XAPO_ctor {
 extern "C" void CXAPOBase_ctor(void* self, void* param);
 extern "C" void* memset_2(void* dest, int value, size_t size);
@@ -583,7 +583,7 @@ extern "C" BSDelayEffect_XAPO* BSDelayEffect_XAPO_ctor(BSDelayEffect_XAPO* self)
 }
 }   // namespace ns_BSDelayEffect_XAPO_ctor
 
-// @f4 0x141b04080
+// @f4 0x141b04080  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:55
 namespace ns_BSOverdrive_XAPO_ctor {
 // BSOverdrive_XAPO (anonymous namespace): the effect parameters are stored
 // directly behind the base object.  src: RTTI (??_7BSOverdrive_XAPO@?A0xd3ae6fc7@@6B@)
@@ -623,7 +623,7 @@ void* BSOverdrive_XAPO_ctor(BSOverdrive_XAPO* self)
 }
 }   // namespace ns_BSOverdrive_XAPO_ctor
 
-// @f4 0x141b040e0
+// @f4 0x141b040e0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:159
 namespace ns_BSStateVariableFilter_XAPO_ctor {
 struct BSStateVariableFilter_XAPO;
 
@@ -727,7 +727,7 @@ extern "C" void BSCXAPOCache_BSStateVariableFilter_XAPO_16_dtor(void* self)
     } while (edi >= 0);
 }
 
-// @f4 0x141b042b0
+// @f4 0x141b042b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSCXAPOWrapper {
 struct Entry {
     void* value;
@@ -936,7 +936,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_scalar_deleting_dtor
 
-// @f4 0x141b045b0
+// @f4 0x141b045b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper {
 class MemoryManager;
 class ArrayAllocator;
@@ -957,7 +957,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper(ArrayAllocator*, uint
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCXAPOWrapper
 
-// @f4 0x141b04620
+// @f4 0x141b04620  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper {
 class MemoryManager;
 
@@ -976,7 +976,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCXAPOWrapper
 
-// @f4 0x141b04670
+// @f4 0x141b04670  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:363
 struct BSDelayEffect_XAPO_DoApplyParams_Parameters {
     uint8_t base[8];
     uint32_t delay;
@@ -999,7 +999,7 @@ void BSDelayEffect_XAPO_DoApplyParams(BSDelayEffect_XAPO_DoApplyParams_Effect* e
     effect->mix = parameters->mix;
 }
 
-// @f4 0x141b04690
+// @f4 0x141b04690  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:126
 struct RangeSource
 {
     uint32_t unk00;
@@ -1033,7 +1033,7 @@ void BSOverdrive_XAPO_DoApplyParams(RangeTarget* target, const RangeSource* sour
     target->ratio = *(const float*)&source->high / *(const float*)&source->low;
 }
 
-// @f4 0x141b046e0
+// @f4 0x141b046e0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:233
 namespace ns_BSStateVariableFilter_XAPO_DoApplyParams {
 struct Arg1;
 struct BSStateVariableFilter_XAPO;
@@ -1067,7 +1067,7 @@ void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* arParams)
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_DoApplyParams
 
-// @f4 0x141b04710
+// @f4 0x141b04710  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSCXAPOWrapper {
 struct Object;
 
@@ -1085,7 +1085,7 @@ void BSTHashMapBase_GetAt_BSCXAPOWrapper(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSCXAPOWrapper
 
-// @f4 0x141b04720
+// @f4 0x141b04720  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2 {
 struct TableEntry {
     uint32_t key;
@@ -1122,7 +1122,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2(TableE
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSXAudio2AudioEffect_2
 
-// @f4 0x141b04780
+// @f4 0x141b04780  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -1178,7 +1178,7 @@ bool BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper(HashTable* table, const uint32
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSCXAPOWrapper
 
-// @f4 0x141b04810
+// @f4 0x141b04810  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:288
 void BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
 void BSDelayEffect_XAPO_GetKey(void)
@@ -1187,7 +1187,7 @@ void BSDelayEffect_XAPO_GetKey(void)
     return;
 }
 
-// @f4 0x141b04820
+// @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
 namespace ns_BSOverdrive_XAPO_GetKey {
 void BSAudioEffects_BSOverdriveParams_GetKeyS();
 
@@ -1198,7 +1198,7 @@ void BSOverdrive_XAPO_GetKey(void)
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
-// @f4 0x141b04830
+// @f4 0x141b04830  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:167
 namespace ns_BSStateVariableFilter_XAPO_GetKey {
 void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 
@@ -1209,7 +1209,7 @@ void BSStateVariableFilter_XAPO_GetKey(void)
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 
-// @f4 0x141b04840
+// @f4 0x141b04840  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:292
 namespace ns_BSDelayEffect_XAPO_GetName {
 void BSAudioEffects_BSDelayEffectParams_GetNameS();
 
@@ -1220,7 +1220,7 @@ void BSDelayEffect_XAPO_GetName(void)
 }
 }   // namespace ns_BSDelayEffect_XAPO_GetName
 
-// @f4 0x141b04850
+// @f4 0x141b04850  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:60
 void BSAudioEffects_BSOverdriveParams_GetNameS();
 
 void BSOverdrive_XAPO_GetName(void)
@@ -1229,7 +1229,7 @@ void BSOverdrive_XAPO_GetName(void)
     return;
 }
 
-// @f4 0x141b04860
+// @f4 0x141b04860  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:168
 namespace ns_BSStateVariableFilter_XAPO_GetName {
 void BSAudioEffects_BSStateVariableFilterParams_GetNameS();
 
@@ -1240,7 +1240,7 @@ void BSStateVariableFilter_XAPO_GetName(void)
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetName
 
-// @f4 0x141b04870
+// @f4 0x141b04870  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper {
 struct BSCXAPOWrapper;   // src: PDB 1.10.155
 
@@ -1294,7 +1294,7 @@ BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSC
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSCXAPOWrapper
 
-// @f4 0x141b04940
+// @f4 0x141b04940  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:343
 namespace ns_BSDelayEffect_XAPO_LockForProcess {
 struct BSDelayEffect_XAPO
 {
@@ -1335,7 +1335,7 @@ void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiI
 }
 }   // namespace ns_BSDelayEffect_XAPO_LockForProcess
 
-// @f4 0x141b049f0
+// @f4 0x141b049f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:112
 namespace ns_BSOverdrive_XAPO_LockForProcess {
 uint64_t CXAPOBase_LockForProcess(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1356,7 +1356,7 @@ uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCo
 }
 }   // namespace ns_BSOverdrive_XAPO_LockForProcess
 
-// @f4 0x141b04a20
+// @f4 0x141b04a20  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:216
 namespace ns_BSStateVariableFilter_XAPO_LockForProcess {
 // The audio format block of the Windows SDK (the leading fields used here).
 struct tWAVEFORMATEX
@@ -1425,7 +1425,7 @@ namespace
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_LockForProcess
 
-// @f4 0x141b04ae0
+// @f4 0x141b04ae0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper()
@@ -1433,7 +1433,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCXAPOWrapper
 
-// @f4 0x141b04af0
+// @f4 0x141b04af0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:306
 struct AudioProcessBuffer {
     float* samples;
     unsigned flags;
@@ -1473,7 +1473,7 @@ void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned inputCount, const A
     }
 }
 
-// @f4 0x141b05090
+// @f4 0x141b05090  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:179
 namespace ns_BSStateVariableFilter_XAPO_Process {
 namespace
 {
@@ -1536,7 +1536,7 @@ void BSStateVariableFilter_XAPO::Process(unsigned int auiInputParamCount,
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_Process
 
-// @f4 0x141b052a0
+// @f4 0x141b052a0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:390
 namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject {
 // src: PC_PDB_2019 0x141b052a0
 namespace
@@ -1645,7 +1645,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
 }
 }   // namespace ns_BSCXAPOCache_BSOverdrive_XAPO_16_QFreeObject
 
-// @f4 0x141b053b0
+// @f4 0x141b053b0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:390
 namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject {
 struct BSStateVariableFilter_XAPO
 {
@@ -1723,7 +1723,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
 }
 }   // namespace ns_BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject
 
-// @f4 0x141b054e0
+// @f4 0x141b054e0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSCXAPOWrapper {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1802,7 +1802,7 @@ void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Table_BSTScatterTableBase_Rehash_
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSCXAPOWrapper
 
-// @f4 0x141b055f0
+// @f4 0x141b055f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:296
 namespace ns_BSDelayEffect_XAPO_ResetState {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
@@ -1825,13 +1825,13 @@ void BSDelayEffect_XAPO::ResetState()
 }
 }   // namespace ns_BSDelayEffect_XAPO_ResetState
 
-// @f4 0x141b05630
+// @f4 0x141b05630  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:62
 // Does nothing (an empty override or callback).
 void BSOverdrive_XAPO_ResetState()
 {
 }
 
-// @f4 0x141b05640
+// @f4 0x141b05640  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:171
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And38And40And48And50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 48) = 0;
@@ -1844,7 +1844,7 @@ void InitializeFields30And38And40And48And50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 104) = 0;
 }
 
-// @f4 0x141b05670
+// @f4 0x141b05670  bscore/bsthashmap.h:190
 namespace ns_BSTHashMapBase_SetAt_BSCXAPOWrapper {
 struct Object;
 
@@ -1862,7 +1862,7 @@ void BSTHashMapBase_SetAt_BSCXAPOWrapper(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_BSCXAPOWrapper
 
-// @f4 0x141b05680
+// @f4 0x141b05680  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2 {
 
 struct ScatterTable
@@ -1913,7 +1913,7 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2(ScatterTable* table, Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2
 
-// @f4 0x141b057d0
+// @f4 0x141b057d0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:243
 namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl {
 // The sine function.  src: reasoned name
 extern "C" float sinf(float aValue);
@@ -1934,7 +1934,7 @@ void BSStateVariableFilter_XAPO::SetFrequencyControl(float afCenterFreq, float a
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl
 
-// @f4 0x142aec220
+// @f4 0x142aec220  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:437
 namespace ns_init_BSCXAPOFactory {
 void atexit_BSCXAPOFactory();
 void atexit_atonexit(void (*cleanup)());
@@ -1946,7 +1946,7 @@ void init_BSCXAPOFactory()
 }
 }   // namespace ns_init_BSCXAPOFactory
 
-// @f4 0x142aec230
+// @f4 0x142aec230  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:462
 namespace ns_init_BSDelayEffect_XAPOCache {
 struct GlobalObject;
 extern GlobalObject BSDelayEffect_XAPOCache;
@@ -1962,7 +1962,7 @@ int init_BSDelayEffect_XAPOCache()
 }
 }   // namespace ns_init_BSDelayEffect_XAPOCache
 
-// @f4 0x142aec250
+// @f4 0x142aec250  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:462
 namespace ns_init_BSDelayEffect_XAPOCreator {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the checker
 // binds only placeholders.
@@ -2020,7 +2020,7 @@ void init_BSDelayEffect_XAPOCreator()
 }
 }   // namespace ns_init_BSDelayEffect_XAPOCreator
 
-// @f4 0x142aec310
+// @f4 0x142aec310  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:252
 // src: PC_PDB_2019 0x142aec310 (declaration types; members are read and written at byte offsets)
 
 extern __m128 str_Copyright_c_2013_ZeniMax_Media;
@@ -2081,7 +2081,7 @@ void init_BSDelayEffect_XAPO_RegPropC()
     BSDelayEffect_XAPO_RegPropC_MaxOutputBufferCount = 1;
 }
 
-// @f4 0x142aec3f0
+// @f4 0x142aec3f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:460
 namespace ns_init_BSOverdrive_XAPOCache {
 // Dynamic initializer: constructs a global object in place, then schedules its destructor at exit.
 // src: reasoned name unknown; kept as the placeholder.
@@ -2099,7 +2099,7 @@ int init_BSOverdrive_XAPOCache()
 }
 }   // namespace ns_init_BSOverdrive_XAPOCache
 
-// @f4 0x142aec410
+// @f4 0x142aec410  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:460
 namespace ns_init_BSOverdrive_XAPOCreator {
 // `anonymous namespace'::`dynamic initializer for 'BSOverdrive_XAPOCreator''  // src: PDB 1.10.155
 
@@ -2141,7 +2141,7 @@ bool init_BSOverdrive_XAPOCreator()
 }
 }   // namespace ns_init_BSOverdrive_XAPOCreator
 
-// @f4 0x142aec4d0
+// @f4 0x142aec4d0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:39
 namespace ns_init_BSOverdrive_XAPO_RegPropC {
 extern char BSOverdrive_XAPO_RegPropC_FriendlyName_12[0x1e8];
 extern __declspec(align(16)) char BSOverdrive_XAPO_RegPropC_CopyrightInfo_0[0x5e];
@@ -2168,7 +2168,7 @@ void init_BSOverdrive_XAPO_RegPropC()
 }
 }   // namespace ns_init_BSOverdrive_XAPO_RegPropC
 
-// @f4 0x142aec5b0
+// @f4 0x142aec5b0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:461
 namespace ns_init_BSStateVariableFilter_XAPOCache {
 struct GlobalObject;
 extern GlobalObject BSStateVariableFilter_XAPOCache;
@@ -2184,7 +2184,7 @@ int init_BSStateVariableFilter_XAPOCache()
 }
 }   // namespace ns_init_BSStateVariableFilter_XAPOCache
 
-// @f4 0x142aec5d0
+// @f4 0x142aec5d0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:461
 namespace ns_init_BSStateVariableFilter_XAPOCreator {
 struct Map { char data[0x20]; void* entries; };
 extern Map BSCXAPOFactory_at_8;
@@ -2208,7 +2208,7 @@ void init_BSStateVariableFilter_XAPOCreator() {
 }
 }   // namespace ns_init_BSStateVariableFilter_XAPOCreator
 
-// @f4 0x142aec690
+// @f4 0x142aec690  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:143
 namespace ns_init_BSStateVariableFilter_XAPO_RegPropC {
 // XAPO registration properties of the state variable filter effect: class id,
 // friendly name, copyright text, then the version and buffer-count limits.

@@ -9,7 +9,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x14198e890
+// @f4 0x14198e890  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:74
 #pragma push_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 // src: PC_PDB_2019 0x14198e890

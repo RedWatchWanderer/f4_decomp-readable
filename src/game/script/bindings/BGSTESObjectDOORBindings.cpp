@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413fab70
+// @f4 0x1413fab70  game/script/bindings/BGSTESObjectDOORBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESObjectDOORTypeToScript(Holder* holder)
     holder->sink->Report(32, "Door");
 }
 
-// @f4 0x142adb910
+// @f4 0x142adb910  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings
 
-// @f4 0x142adb940
+// @f4 0x142adb940  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectDOORBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings
 
-// @f4 0x142adb970
+// @f4 0x142adb970  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectDOORBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectDOORBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectDOORBindings
 
-// @f4 0x142adb9a0
+// @f4 0x142adb9a0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectDOORBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectDOORBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectDOORBindings);
 }
 
-// @f4 0x142adb9d0
+// @f4 0x142adb9d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectDOORBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectDOORBindings[];

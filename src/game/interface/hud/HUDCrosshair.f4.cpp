@@ -15,7 +15,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a23d00
+// @f4 0x140a23d00  game/interface/hud/HUDCrosshair.cpp:116
 namespace ns_HUDCrosshair_UpdateCrosshairColor {
 // src: PC_PDB_2019 0x140a23d00
 
@@ -102,7 +102,7 @@ void HUDCrosshair::UpdateCrosshairColor() {
 }
 }   // namespace ns_HUDCrosshair_UpdateCrosshairColor
 
-// @f4 0x140a25080
+// @f4 0x140a25080  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -172,7 +172,7 @@ BSTGlobalEvent::EventSource<HUDRolloverIsCrime>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ctor
 
-// @f4 0x140a25130
+// @f4 0x140a25130  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -241,7 +241,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime> >::EventSou
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor
 
-// @f4 0x140a25210
+// @f4 0x140a25210  game/interface/hud/HUDCrosshair.h:58
 namespace ns_HUDCrosshair_FXCrosshairBase_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -469,7 +469,7 @@ HUDCrosshair::FXCrosshairBase::FXCrosshairBase(const Scaleform::GFx::Value& arVa
 }
 }   // namespace ns_HUDCrosshair_FXCrosshairBase_ctor
 
-// @f4 0x140a25370
+// @f4 0x140a25370  game/interface/hud/HUDCrosshair.h:73
 namespace ns_HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_ctor {
 class GFxObjectInterface;
 
@@ -599,7 +599,7 @@ HUDCrosshair::FXCrosshairBase::~FXCrosshairBase()
 }
 }   // namespace ns_HUDCrosshair_FXCrosshairBase_dtor
 
-// @f4 0x140a25980
+// @f4 0x140a25980  game/interface/hud/HUDCrosshair.h:36
 namespace ns_HUDCrosshair_dtor {
 class BSFixedStringCS {const char* data;public:~BSFixedStringCS();};
 template<class T>class BSTOptional {
@@ -651,7 +651,7 @@ public:virtual ~HUDCrosshair();
 HUDCrosshair::~HUDCrosshair() {}
 }   // namespace ns_HUDCrosshair_dtor
 
-// @f4 0x142a79750
+// @f4 0x142a79750  game/interface/hud/HUDCrosshair.cpp:35
 namespace ns_init_fCrosshairAlphaPercent {
 // src: PC_PDB_2019 0x142a79750: fCrosshairAlphaPercent. One definition, two functions: its dynamic initializer 0x142a79750 and its atexit
 // destructor 0x142bc8750.

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "fields/FastTravelCommandResult.h"
 
-// @f4 0x1409f8da0
+// @f4 0x1409f8da0  game/interface/companionapp/commands/FastTravelCommandResult.cpp:39
 namespace ns_FastTravelCommandResult_Serialize {
 extern uint8_t str_empty[];
 extern uint8_t FastTravelCommandResult_FastTravelAllowedKeySC[];
@@ -132,7 +132,7 @@ void* PipboyCommandResult::PipboyCommandResult_scalar_deleting_dtor(unsigned int
 }
 }   // namespace ns_PipboyCommandResult_scalar_deleting_dtor
 
-// @f4 0x142a76120
+// @f4 0x142a76120  game/interface/companionapp/commands/FastTravelCommandResult.cpp:25
 namespace ns_init_FastTravelCommandResult_FailureMessageKeySC {
 class BSFixedString;
 
@@ -148,7 +148,7 @@ void init_FastTravelCommandResult_FailureMessageKeySC()
 }
 }   // namespace ns_init_FastTravelCommandResult_FailureMessageKeySC
 
-// @f4 0x142a76150
+// @f4 0x142a76150  game/interface/companionapp/commands/FastTravelCommandResult.cpp:24
 class BSFixedString;
 
 extern BSFixedString FastTravelCommandResult_FastTravelAllowedKeySC;

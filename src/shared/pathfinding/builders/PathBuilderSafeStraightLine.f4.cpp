@@ -4,7 +4,7 @@
 #include "shared/Handler.h"
 #include "types/BSPathingSolution.h"
 
-// @f4 0x1407a6c60
+// @f4 0x1407a6c60  bspathfinding/BSPathfind.h:563
 
 struct HeapManager {
     uint32_t field_00;

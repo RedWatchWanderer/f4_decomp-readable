@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager[16*4]; }
 
-// @f4 0x14081a1c0
+// @f4 0x14081a1c0  bshavok/bhkCharacterController.inl:147
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_DISABLE_MATH_CONSTRUCTORS

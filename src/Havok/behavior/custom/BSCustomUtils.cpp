@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Vector4.h"
 
-// @f4 0x142008aa0
+// @f4 0x142008aa0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSCustomUtils(const Vector4* vector)
 {
@@ -17,14 +17,14 @@ __m128 hkMath_quadReciprocalSquareRoot_BSCustomUtils(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x142008ad0
+// @f4 0x142008ad0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:220
 float hkMath_sqrt_BSCustomUtils(const float r)
 {
     __m128 value = _mm_load_ss(&r);
     return _mm_cvtss_f32(_mm_sqrt_ss(value));
 }
 
-// @f4 0x142008af0
+// @f4 0x142008af0  Havok/common/base/math/functions/hkmathfuncs.h:280
 void atan2f_2();
 
 void hkMath_atan2(void)
@@ -33,7 +33,7 @@ void hkMath_atan2(void)
     return;
 }
 
-// @f4 0x142008bc0
+// @f4 0x142008bc0  Havok/behavior/custom/BSCustomUtils.cpp:52
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -63,7 +63,7 @@ void BSCustomUtils::GetVectorRotation(const hkQuaternionf &arQuat, const hkVecto
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x142008d50
+// @f4 0x142008d50  Havok/behavior/custom/BSCustomUtils.cpp:98
 namespace ns_BSCustomUtils_Lerp {
 // src: PC_PDB_2019 0x142008d50
 
@@ -78,7 +78,7 @@ namespace BSCustomUtils
 }
 }   // namespace ns_BSCustomUtils_Lerp
 
-// @f4 0x142008d70
+// @f4 0x142008d70  Havok/behavior/custom/BSCustomUtils.cpp:108
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -112,7 +112,7 @@ void BSCustomUtils::Slerp(const hkQuaternionf &aQuat1C, const hkQuaternionf &aQu
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x142008e50
+// @f4 0x142008e50  Havok/behavior/custom/BSCustomUtils.cpp:124
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -155,7 +155,7 @@ void BSCustomUtils::DrawDebugVector(const hkVector4f &arVectorC, const hkVector4
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x142008ef0
+// @f4 0x142008ef0  Havok/behavior/custom/BSCustomUtils.cpp:146
 namespace ns_BSCustomUtils_DrawDebugTripod {
 
 

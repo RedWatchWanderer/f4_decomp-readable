@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include "MemoryManager.h"
 
-// @f4 0x14025e360
+// @f4 0x14025e360  shared/nvflex/Debris.cpp:502
 namespace ns_NVFlex_InitDebris {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -90,7 +90,7 @@ void InitDebris()
 }
 }   // namespace ns_NVFlex_InitDebris
 
-// @f4 0x14025f660
+// @f4 0x14025f660  shared/nvflex/Debris.cpp:266
 namespace ns_NVFlex_LoadDebris {
 struct NiPoint4 {
   float x, y, z, w;
@@ -236,7 +236,7 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
 } // namespace NVFlex
 }   // namespace ns_NVFlex_LoadDebris
 
-// @f4 0x140260a70
+// @f4 0x140260a70  VC/fstream:950
 extern "C" int std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
 
 namespace std {

@@ -8,7 +8,7 @@
 #include "hkbContext.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141f42ed0
+// @f4 0x141f42ed0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:22
 namespace ns_hkbAnimatedSkeletonGenerator_ctor {
 // src: PC_PDB_2019 0x141f42ed0
 // hkbAnimatedSkeletonGenerator default constructor: the node part with node type 0xe, the generator part (partition
@@ -82,7 +82,7 @@ hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator() : hkbGenerator(HKB_
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_ctor
 
-// @f4 0x141f430b0
+// @f4 0x141f430b0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:59
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbAnimatedSkeletonGenerator_generate {
 #define g_vectorfConstants g_vectorfConstants_2

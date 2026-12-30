@@ -7,7 +7,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
 
-// @f4 0x14171d710
+// @f4 0x14171d710  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:52
 namespace ns_BGSGamebryoSequenceTrigger_ctor_char {
 // src: PC_PDB_2019 0x14171d710
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
@@ -19,7 +19,7 @@ class BGSGamebryoSequenceTrigger{public:float m_fTime;hkbEventProperty m_Event;B
 BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime,int aiEventID,const char*apPayload):m_fTime(afTime),m_Event(aiEventID){hkbStringEventPayload*payload=new hkbStringEventPayload;payload->m_data=apPayload;if(payload)payload->Add();if(m_Event.m_payload)m_Event.m_payload->Drop();m_Event.m_payload=payload;payload->Drop();}
 }   // namespace ns_BGSGamebryoSequenceTrigger_ctor_char
 
-// @f4 0x14171d980
+// @f4 0x14171d980  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -33,7 +33,7 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(hkFinishLoadedObjectF
 }   // namespace ns_BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14171da00
+// @f4 0x14171da00  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:114
 struct BGSGamebryoSequenceTrigger {
     uint64_t m_unk00;
     uint64_t m_unk08;

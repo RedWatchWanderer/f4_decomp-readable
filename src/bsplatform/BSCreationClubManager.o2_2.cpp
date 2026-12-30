@@ -12,7 +12,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
 
-// @f4 0x1425c4010
+// @f4 0x1425c4010  bsplatform/BSCreationClubManager.cpp:111
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
 extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* self, uint8_t flag);
 
@@ -34,7 +34,7 @@ extern "C" bool BSPlatform_BSCreationClubManager_IsLoggedIn(BSCreationClubManage
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn
 
-// @f4 0x1425c4160
+// @f4 0x1425c4160  bsplatform/BSCreationClubManager.cpp:164
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetCreationAsync {
 #define _VARIADIC_MAX 10
@@ -181,7 +181,7 @@ uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t a
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c43d0
+// @f4 0x1425c43d0  bsplatform/BSCreationClubManager.cpp:235
 extern unsigned char std_Func_impl_vftable_lambda_a48f425a[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -231,7 +231,7 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
     }
 }
 
-// @f4 0x1425c4480
+// @f4 0x1425c4480  bsplatform/BSCreationClubManager.cpp:270
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_PurchaseCreationAsync {
 // src: PC_PDB_2019 0x1425c4480
@@ -476,7 +476,7 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
 }   // namespace ns_BSPlatform_BSCreationClubManager_PurchaseCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c4820
+// @f4 0x1425c4820  bsplatform/BSCreationClubManager.cpp:373
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync {
 // src: PC_PDB_2019 0x1425c4820
@@ -694,7 +694,7 @@ uint64_t BSCreationClubManager::GetWalletBalanceAsync(BalanceCallback aCallback)
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c4a80
+// @f4 0x1425c4a80  bsplatform/BSCreationClubManager.cpp:433
 namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements {
 // src: PC_PDB_2019 0x1425c4a80
 
@@ -757,7 +757,7 @@ BNetResult BSCreationClubManager::RefreshBNetEntitlements() throw(...)
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlements
 
-// @f4 0x1425c4b20
+// @f4 0x1425c4b20  bsplatform/BSCreationClubManager.cpp:467
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync {
 // src: PC_PDB_2019 0x1425c4b20
@@ -987,7 +987,7 @@ uint64_t BSCreationClubManager::RefreshBNetEntitlementsAsync(RefreshCallback aCa
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c4d70
+// @f4 0x1425c4d70  bsplatform/BSCreationClubManager.cpp:525
 namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements {
 // src: PC_PDB_2019 0x1425c4d70
 
@@ -1050,7 +1050,7 @@ BNetResult BSCreationClubManager::RefreshSteamEntitlements() throw(...)
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements
 
-// @f4 0x1425c4e10
+// @f4 0x1425c4e10  bsplatform/BSCreationClubManager.cpp:559
 namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync {
 // src: reasoned name for the platform utility's ticket query
 class BSSystemUtility
@@ -1130,7 +1130,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync
 
-// @f4 0x1425c4f40
+// @f4 0x1425c4f40  bsplatform/BSCreationClubManager.cpp:591
 namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements_uchar {
 extern void* std_Func_impl_vftable_lambda_95f5adb3;
 
@@ -1236,7 +1236,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::RefreshSteamEntitlemen
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshSteamEntitlements_uchar
 
-// @f4 0x1425c52e0
+// @f4 0x1425c52e0  bsplatform/BSCreationClubManager.cpp:660
 namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4Entitlements {
 extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshPS4Entitlements_data(void*, int);
 extern uint8_t std_Func_impl_vftable_lambda_7f629fda[];
@@ -1279,7 +1279,7 @@ int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManage
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4Entitlements
 
-// @f4 0x1425c5360
+// @f4 0x1425c5360  bsplatform/BSCreationClubManager.cpp:694
 namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync {
 struct VirtualObject
 {
@@ -1314,7 +1314,7 @@ int64_t BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync(void* conte
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshPS4EntitlementsAsync
 
-// @f4 0x1425c53c0
+// @f4 0x1425c53c0  bsplatform/BSCreationClubManager.cpp:725
 namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements {
 extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements_data(void*, int);
 extern uint8_t std_Func_impl_vftable_lambda_07bd1a2a[];
@@ -1357,7 +1357,7 @@ int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubMa
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements
 
-// @f4 0x1425c5440
+// @f4 0x1425c5440  bsplatform/BSCreationClubManager.cpp:759
 namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync {
 struct VirtualObject
 {
@@ -1392,7 +1392,7 @@ int64_t BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync(void* c
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlementsAsync
 
-// @f4 0x1425c5b10
+// @f4 0x1425c5b10  bsplatform/BSCreationClubManager.cpp:986
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync {
 #define _VARIADIC_MAX 10
@@ -1539,7 +1539,7 @@ uint64_t BSCreationClubManager::GetFeaturedCreationsListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c6430
+// @f4 0x1425c6430  bsplatform/BSCreationClubManager.cpp:1181
 namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesList {
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1754,7 +1754,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetCategoriesList(
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesList
 
-// @f4 0x1425c65c0
+// @f4 0x1425c65c0  bsplatform/BSCreationClubManager.cpp:1230
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListAsync {
 #define _VARIADIC_MAX 10
@@ -1907,7 +1907,7 @@ uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c6800
+// @f4 0x1425c6800  bsplatform/BSCreationClubManager.cpp:1312
 namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListCached {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -2030,7 +2030,7 @@ BNetResult BSCreationClubManager::GetCategoriesListCached(BSTArray<BSStringT<cha
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListCached
 
-// @f4 0x1425c7040
+// @f4 0x1425c7040  bsplatform/BSCreationClubManager.cpp:1502
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync {
 // src: PC_PDB_2019 0x1425c7040
@@ -2252,7 +2252,7 @@ uint64_t BSCreationClubManager::GetVccsCatalogItemEntitlementListAsync(const cha
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c7290
+// @f4 0x1425c7290  bsplatform/BSCreationClubManager.cpp:1578
 namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations {
 namespace BSPlatform {
 enum BNetResult { BNET_RESULT_SUCCESS = 0, BNET_RESULT_INVALID_PARAMETER = 4 };
@@ -2381,7 +2381,7 @@ BSPlatform::BNetResult BSCreationClubManager::GetBundleChildCreations(const char
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetBundleChildCreations
 
-// @f4 0x1425c7b20
+// @f4 0x1425c7b20  bsplatform/BSCreationClubManager.cpp:1791
 extern unsigned char std_Func_impl_vftable_lambda_a4dff8ae[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -2431,7 +2431,7 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
     }
 }
 
-// @f4 0x1425c8070
+// @f4 0x1425c8070  bsplatform/BSCreationClubManager.cpp:1897
 extern unsigned char std_Func_impl_vftable_lambda_a9ebd384[];
 
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
@@ -2481,7 +2481,7 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
     }
 }
 
-// @f4 0x1425c8120
+// @f4 0x1425c8120  bsplatform/BSCreationClubManager.cpp:1932
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_DeleteCreationAsync {
 #define _VARIADIC_MAX 10
@@ -2703,7 +2703,7 @@ uint64_t BSCreationClubManager::DeleteCreationAsync(const char* apContentId, Del
 }   // namespace ns_BSPlatform_BSCreationClubManager_DeleteCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c8350
+// @f4 0x1425c8350  bsplatform/BSCreationClubManager.cpp:1992
 namespace ns_BSPlatform_BSCreationClubManager_GetAuthoredCreationsList {
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2895,7 +2895,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetAuthoredCreationsLi
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_GetAuthoredCreationsList
 
-// @f4 0x1425c8860
+// @f4 0x1425c8860  bsplatform/BSCreationClubManager.cpp:193
 namespace ns_BSPlatform_BSCreationClubManager_OnGetCreation {
 namespace bnet
 {
@@ -3041,7 +3041,7 @@ void BSCreationClubManager::OnGetCreation(unsigned __int64 aOperationId, bnet::U
 }   // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetCreation
 
-// @f4 0x1425c89c0
+// @f4 0x1425c89c0  bsplatform/BSCreationClubManager.cpp:301
 namespace ns_BSPlatform_BSCreationClubManager_OnPurchaseCreation {
 namespace BSPlatform
 {
@@ -3103,7 +3103,7 @@ void BSCreationClubManager::OnPurchaseCreation(unsigned long long aOperationId, 
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnPurchaseCreation
 
-// @f4 0x1425c8a90
+// @f4 0x1425c8a90  bsplatform/BSCreationClubManager.cpp:399
 namespace ns_BSPlatform_BSCreationClubManager_OnGetWalletBalance {
 namespace BSPlatform {
 enum BNetResult { BNET_OK = 0 };
@@ -3178,7 +3178,7 @@ void BSCreationClubManager::OnGetWalletBalance(uint64_t aOperationId, Pending** 
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetWalletBalance
 
-// @f4 0x1425c8b80
+// @f4 0x1425c8b80  bsplatform/BSCreationClubManager.cpp:495
 namespace ns_BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements {
 namespace BSPlatform
 {
@@ -3240,7 +3240,7 @@ void BSCreationClubManager::OnRefreshBNetEntitlements(unsigned long long aOperat
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements
 
-// @f4 0x1425c8c50
+// @f4 0x1425c8c50  bsplatform/BSCreationClubManager.cpp:798
 namespace ns_BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements {
 namespace BSPlatform
 {
@@ -3302,7 +3302,7 @@ void BSCreationClubManager::OnRefreshFirstPartyEntitlements(unsigned long long a
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements
 
-// @f4 0x1425d1020
+// @f4 0x1425d1020  bsplatform/BSAsyncRequest.h:167
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSCreation {
 #define _VARIADIC_MAX 10
@@ -3365,7 +3365,7 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSCreation
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425d10c0
+// @f4 0x1425d10c0  bsplatform/BSAsyncRequest.h:167
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSCreation_bnet {
 #define _VARIADIC_MAX 10
@@ -3428,7 +3428,7 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_BSCreation_bnet
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425d1160
+// @f4 0x1425d1160  bsplatform/BSAsyncRequest.h:167
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_int {
 #define _VARIADIC_MAX 10
@@ -3491,7 +3491,7 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_int
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425d1200
+// @f4 0x1425d1200  bscore/BSTArray.inl:56
 namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_ctor {
 namespace bnet { namespace VCCS { namespace Fulfillment {
 enum EntitlementId : unsigned long long
@@ -3556,7 +3556,7 @@ BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::BSTArra
 }
 }   // namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1425d12d0
+// @f4 0x1425d12d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_Balance {
 extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
@@ -3626,7 +3626,7 @@ Callback<UniquePtr<VCCS::Wallet::Balance>, HttpResponseInfo>::Callback(const Cal
 }
 }   // namespace ns_bnet_Callback_ctor_Balance
 
-// @f4 0x1425d1420
+// @f4 0x1425d1420  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_Catalog {
 extern const char str_In_Callback_copy_constructor_Copy_constr[];
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4[];
@@ -3696,7 +3696,7 @@ Callback<UniquePtr<VCCS::Catalog::Item>, HttpResponseInfo>::Callback(const Callb
 }
 }   // namespace ns_bnet_Callback_ctor_Catalog
 
-// @f4 0x1425d1570
+// @f4 0x1425d1570  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_PurchaseResult {
 // src: PC_PDB_2019 0x1425d1570
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the
@@ -3762,7 +3762,7 @@ CallbackStub::CallbackStub(const CallbackStub &other)
 }
 }   // namespace ns_bnet_Callback_ctor_PurchaseResult
 
-// @f4 0x1425d1720
+// @f4 0x1425d1720  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager {
 struct Object
 {
@@ -3792,7 +3792,7 @@ Object* bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager(Object* apT
 }
 }   // namespace ns_bnet_CallbackBind_ctor_bnet_std_void_t_BSCreationClubManager
 
-// @f4 0x1425d1860
+// @f4 0x1425d1860  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 extern "C" extern const void* bnet_CallbackBind_vftable_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager[];
 
@@ -3814,7 +3814,7 @@ Obj* bnet_CallbackBind_ctor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseIn
 }
 }   // namespace ns_bnet_CallbackBind_ctor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d19a0
+// @f4 0x1425d19a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_Balance {
 extern "C" extern const void* bnet_CallbackBind_vftable_Balance[];
 
@@ -3836,7 +3836,7 @@ Obj* bnet_CallbackBind_ctor_Balance(Obj* self, Obj* other) {
 }
 }   // namespace ns_bnet_CallbackBind_ctor_Balance
 
-// @f4 0x1425d1ae0
+// @f4 0x1425d1ae0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 struct CatalogCallback
 {
     const void* dispatch;
@@ -3878,7 +3878,7 @@ CatalogCallbackBinding* CatalogCallbackBinding::bnet_CallbackBind_ctor_Catalog(c
     return this;
 }
 
-// @f4 0x1425d1c20
+// @f4 0x1425d1c20  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_PurchaseResult {
 extern "C" extern const void* bnet_CallbackBind_vftable_Wallet_PurchaseResult[];
 
@@ -3900,7 +3900,7 @@ Obj* bnet_CallbackBind_ctor_PurchaseResult(Obj* self, Obj* other) {
 }
 }   // namespace ns_bnet_CallbackBind_ctor_PurchaseResult
 
-// @f4 0x1425d1d60
+// @f4 0x1425d1d60  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_UgcContent_BSCreationClubManager {
 extern "C" extern const void* bnet_CallbackBind_vftable_UgcContent_BSCreationClubManager[];
 
@@ -3922,7 +3922,7 @@ Obj* bnet_CallbackBind_ctor_UgcContent_BSCreationClubManager(Obj* self, Obj* oth
 }
 }   // namespace ns_bnet_CallbackBind_ctor_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d1ea0
+// @f4 0x1425d1ea0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_UgcCreationResult_BSCreationClubManager {
 extern "C" extern const void* bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager[];
 
@@ -3944,7 +3944,7 @@ Obj* bnet_CallbackBind_ctor_UgcCreationResult_BSCreationClubManager(Obj* self, O
 }
 }   // namespace ns_bnet_CallbackBind_ctor_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d1fe0
+// @f4 0x1425d1fe0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_UgcListCategoriesResult_BSCreationClubManager {
 extern "C" extern const void* bnet_CallbackBind_vftable_UgcListCategoriesResult_BSCreationClubManager[];
 

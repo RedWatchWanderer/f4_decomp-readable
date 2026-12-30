@@ -7,7 +7,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hkSignal2.h"
 
-// @f4 0x141761710
+// @f4 0x141761710  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:19
 namespace ns_hknpConstraintManager_Iterator_ctor {
 typedef uint32_t hkUint32;
 
@@ -86,7 +86,7 @@ hknpConstraintManager::Iterator::Iterator(const hknpConstraintManager& manager)
 }
 }   // namespace ns_hknpConstraintManager_Iterator_ctor
 
-// @f4 0x141761790
+// @f4 0x141761790  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:42
 struct Object;
 
 struct Object
@@ -115,7 +115,7 @@ Object* hknpConstraintManager_ctor(Object* apArg1, void* apArg2)
     return apArg1;
 }
 
-// @f4 0x1417617e0
+// @f4 0x1417617e0  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:52
 namespace ns_hknpConstraintManager_dtor {
 struct hknpWorld;
 struct hknpConstraintIdDiscriminant;
@@ -202,7 +202,7 @@ hknpConstraintManager::~hknpConstraintManager()
 }
 }   // namespace ns_hknpConstraintManager_dtor
 
-// @f4 0x1417618b0
+// @f4 0x1417618b0  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:73
 namespace ns_hknpConstraintManager_relocateConstraintBuffer {
 class hknpWorld;
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -401,7 +401,7 @@ hkBool hknpConstraintManager::relocateConstraintBuffer(hknpConstraint* buffer, u
 }
 }   // namespace ns_hknpConstraintManager_relocateConstraintBuffer
 
-// @f4 0x141761c10
+// @f4 0x141761c10  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:236
 struct Node {
     uint32_t unk00;
     uint32_t next;
@@ -453,7 +453,7 @@ uint32_t hknpConstraintManager_freeDestroyedConstraintIds(List* list)
     return result;
 }
 
-// @f4 0x141761c80
+// @f4 0x141761c80  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:277
 // src: PC_PDB_2019 0x141761c80
 static const unsigned int INVALID_ID = 0x7fffffff;
 struct hknpConstraint { unsigned int m_id; unsigned int m_nextFreeId; char m_pad[0x30]; };
@@ -486,7 +486,7 @@ void hknpConstraintManager::rebuildFreeList()
     if (lastFree != 0) { self->m_constraintBuffer[lastFree].m_nextFreeId = INVALID_ID; }
 }
 
-// @f4 0x141761d00
+// @f4 0x141761d00  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.cpp:311
 namespace ns_hknpConstraintManager_checkConsistency {
 class hknpConstraintManager
 {
@@ -500,13 +500,13 @@ void hknpConstraintManager::checkConsistency() const
 }
 }   // namespace ns_hknpConstraintManager_checkConsistency
 
-// @f4 0x141761d10
+// @f4 0x141761d10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141761d20
+// @f4 0x141761d20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 namespace ns_hkMath_min2 {
 
 template <typename TYPE, unsigned int INVALID_VALUE, typename DISCRIMINANT>
@@ -536,7 +536,7 @@ max2<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, unsigned 
 } // namespace hkMath
 }   // namespace ns_hkMath_min2
 
-// @f4 0x141761d50
+// @f4 0x141761d50  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 struct Handle {
     uint32_t value;
     Handle(uint32_t v) : value(v) {}
@@ -547,7 +547,7 @@ Handle hkMath_max2(Handle x, uint32_t y)
     return x.value > y ? x : Handle(y);
 }
 
-// @f4 0x141761d70
+// @f4 0x141761d70  Havok/common/base/memory/router/hkMemoryRouter.h:304
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* threadData, int offset, int index);
@@ -560,7 +560,7 @@ void hkAlignedAllocate_hknpConstraint(int index, int tableIndex)
     return hkMemoryRouter_alignedAlloc(threadData, offset, index);
 }
 
-// @f4 0x141761db0
+// @f4 0x141761db0  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_hknpConstraint {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);

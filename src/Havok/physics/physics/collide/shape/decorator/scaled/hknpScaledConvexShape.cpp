@@ -21,7 +21,7 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x1416df480
+// @f4 0x1416df480  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:124
 // Base constructor of the object.
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -35,7 +35,7 @@ ConstructedObject* hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(Const
     return object;
 }
 
-// @f4 0x1416df4b0
+// @f4 0x1416df4b0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:130
 namespace ns_hknpScaledConvexShapeBase_calcSize {
 struct hknpScaledConvexShapeBase
 {
@@ -48,7 +48,7 @@ int hknpScaledConvexShapeBase::hknpScaledConvexShapeBase_calcSize()
 }
 }   // namespace ns_hknpScaledConvexShapeBase_calcSize
 
-// @f4 0x1416df4c0
+// @f4 0x1416df4c0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:135
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeBase_calcAabb {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -132,7 +132,7 @@ void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &
 }   // namespace ns_hknpScaledConvexShapeBase_calcAabb
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416df630
+// @f4 0x1416df630  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:248
 namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices {
 struct hknpScaledConvexShapeBase;
 
@@ -150,7 +150,7 @@ void hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvex
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
-// @f4 0x1416df6c0
+// @f4 0x1416df6c0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:175
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeBase_getSupportingVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -235,7 +235,7 @@ void hknpScaledConvexShapeBase::getSupportingVertex(const hkVector4f &direction,
 }   // namespace ns_hknpScaledConvexShapeBase_getSupportingVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416dfa20
+// @f4 0x1416dfa20  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:274
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeBase_convertVertexIdsToVertices {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -288,7 +288,7 @@ void hknpScaledConvexShapeBase::convertVertexIdsToVertices(unsigned char const *
 }   // namespace ns_hknpScaledConvexShapeBase_convertVertexIdsToVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416dfad0
+// @f4 0x1416dfad0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:585
 namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces {
 struct hknpScaledConvexShapeBase;
 
@@ -306,7 +306,7 @@ void hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase*
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 
-// @f4 0x1416dfc20
+// @f4 0x1416dfc20  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:221
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -370,7 +370,7 @@ void hknpScaledConvexShapeBase::getFaceInfo(int faceId, hkVector4f& planeOut, in
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416dfe50
+// @f4 0x1416dfe50  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:541
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -480,7 +480,7 @@ int hknpScaledConvexShapeBase::getSupportingFace(const hkVector4f& direction,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416e0050
+// @f4 0x1416e0050  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:243
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpScaledConvexShapeBase_calcMinAngleBetweenFaces {
@@ -545,7 +545,7 @@ hkReal hknpScaledConvexShapeBase::calcMinAngleBetweenFaces() const
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416e0100
+// @f4 0x1416e0100  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:162
 namespace ns_hknpScaledConvexShapeBase_getLeafShapes {
 // src: PC_PDB_2019 0x1416e0100
 
@@ -574,7 +574,7 @@ int hknpScaledConvexShapeBase::getLeafShapes(const int* keys, int numKeys,
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getLeafShapes
 
-// @f4 0x1416e24c0
+// @f4 0x1416e24c0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:533
 namespace ns_hknpScaledConvexShapeBase_queryPointImpl {
 // src: PC_PDB_2019 0x1416e24c0
 
@@ -619,7 +619,7 @@ void hknpScaledConvexShapeBase::queryPointImpl(hknpCollisionQueryContext* queryC
 }
 }   // namespace ns_hknpScaledConvexShapeBase_queryPointImpl
 
-// @f4 0x1416e24e0
+// @f4 0x1416e24e0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:292
 namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hkArray {
 struct hknpCollisionQuery { unsigned char pad[0x20]; };
 struct hknpAabbQuery : hknpCollisionQuery { hkAabb m_aabb; };
@@ -718,7 +718,7 @@ appendHit:
 }
 }   // namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hkArray
 
-// @f4 0x1416e26a0
+// @f4 0x1416e26a0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:341
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hknpCollisionQueryCollector {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -896,7 +896,7 @@ void hknpScaledConvexShapeBase_queryAabbImpl(hknpShape* apThis, hknpCollisionQue
 }   // namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hknpCollisionQueryCollector
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e28a0
+// @f4 0x1416e28a0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:593
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpScaledConvexShapeBase_buildMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -980,7 +980,7 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig
 }   // namespace ns_hknpScaledConvexShapeBase_buildMassProperties
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416e2a40
+// @f4 0x1416e2a40  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:625
 struct BuildConfig {
     unsigned int flags;
 };
@@ -1004,7 +1004,7 @@ BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(SurfaceShape* self, 
     return (BuildConfig*)config;
 }
 
-// @f4 0x1416e2a70
+// @f4 0x1416e2a70  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:633
 namespace ns_hknpScaledConvexShape_ctor_hknpConvexShape {
 
 class hknpShape
@@ -1054,7 +1054,7 @@ hknpScaledConvexShape::hknpScaledConvexShape(const hknpConvexShape* childShape, 
 }
 }   // namespace ns_hknpScaledConvexShape_ctor_hknpConvexShape
 
-// @f4 0x1416e2ad0
+// @f4 0x1416e2ad0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:639
 namespace ns_hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag {
 struct hknpScaledConvexShape;
 
@@ -1079,7 +1079,7 @@ void* hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(hknpScaledConvexShape*
 }
 }   // namespace ns_hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1416e2b10
+// @f4 0x1416e2b10  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:643
 namespace ns_hknpScaledConvexShape_getMutationSignals {
 // src: PC_PDB_2019 0x1416e2b10
 class hknpShapeSignals;
@@ -1094,7 +1094,7 @@ class hknpShapeSignals * hknpScaledConvexShape::getMutationSignals()
 }
 }   // namespace ns_hknpScaledConvexShape_getMutationSignals
 
-// @f4 0x1416e2ba0
+// @f4 0x1416e2ba0  Havok/geometry/internal/algorithms/distance/hkcddistancepointline.inl:37
 // Same point-segment projection as the verified Havok twin.
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpScaledConvexShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1120,7 +1120,7 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpScaledConvexShape(hkVector4fPa
     return distSq;
 }
 
-// @f4 0x1416e2c90
+// @f4 0x1416e2c90  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:103
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_boundMinAngle {
@@ -1141,7 +1141,7 @@ float _boundMinAngle(const hkVector4f& scale, float minAngle)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416e2d90
+// @f4 0x1416e2d90  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkcdVertex_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -1216,7 +1216,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template hkLocalBuffer<hkcdVertex>::hkLocalBuffer(int capacity, const char* what);
 }   // namespace ns_hkLocalBuffer_hkcdVertex_ctor
 
-// @f4 0x1416e2e70
+// @f4 0x1416e2e70  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkVector4f_64_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -1257,7 +1257,7 @@ hkInplaceArray<hkVector4f, 64, hkContainerHeapAllocator>::~hkInplaceArray() {
 }
 }   // namespace ns_hkInplaceArray_hkVector4f_64_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416e2ed0
+// @f4 0x1416e2ed0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkcdVertex_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1306,7 +1306,7 @@ hkLocalBuffer<hkcdVertex>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkcdVertex_dtor
 
-// @f4 0x1416e2f50
+// @f4 0x1416e2f50  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:147
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1321,7 +1321,7 @@ void hknpScaledConvexShape_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1416e2fa0
+// @f4 0x1416e2fa0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:35
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1336,7 +1336,7 @@ void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1416e2ff0
+// @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1432,7 +1432,7 @@ uint64_t * hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_dtor(
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_dtor
 
-// @f4 0x1416e3160
+// @f4 0x1416e3160  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_addHit {
 // the unit was built with HK_DISABLE_MATH_CONSTRUCTORS (the shared prelude's documented switch)
@@ -1505,7 +1505,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector::addHit(const hknpCollision
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_addHit
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e3290
+// @f4 0x1416e3290  Havok/common/base/types/geometry/aabb/hkAabbUtil.inl:67
 namespace ns_hkAabbUtil_calcAabb_hkTransformf_hkVector4f {
 
 
@@ -1559,7 +1559,7 @@ void hkAabbUtil::calcAabb(const hkTransformf& localToWorld, const hkVector4f& ha
 }
 }   // namespace ns_hkAabbUtil_calcAabb_hkTransformf_hkVector4f
 
-// @f4 0x1416e33b0
+// @f4 0x1416e33b0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:87
 namespace ns_hknpScaledConvexShapeBase_createShapeKeyMask {
 struct hknpShapeKeyMask;
 
@@ -1576,7 +1576,7 @@ hknpShapeKeyMask* hknpScaledConvexShapeBase::createShapeKeyMask() const
 }
 }   // namespace ns_hknpScaledConvexShapeBase_createShapeKeyMask
 
-// @f4 0x1416e33c0
+// @f4 0x1416e33c0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:68
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits {
 struct hknpScaledConvexShapeScaleAndTransformCollector;
 struct hknpCollisionQueryCollector;
@@ -1606,7 +1606,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector::getHits()
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits
 
-// @f4 0x1416e33d0
+// @f4 0x1416e33d0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:63
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits {
 struct hknpScaledConvexShapeScaleAndTransformCollector;
 struct hknpCollisionQueryCollector;
@@ -1635,7 +1635,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector::getNumHits()
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits
 
-// @f4 0x1416e33e0
+// @f4 0x1416e33e0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:69
 namespace ns_hknpScaledConvexShapeBase_getType {
 struct hknpScaledConvexShapeBase
 {
@@ -1648,7 +1648,7 @@ int hknpScaledConvexShapeBase::hknpScaledConvexShapeBase_getType()
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getType
 
-// @f4 0x1416e33f0
+// @f4 0x1416e33f0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:58
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit {
 struct hknpScaledConvexShapeScaleAndTransformCollector;
 struct hknpCollisionQueryCollector;
@@ -1676,7 +1676,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector::hasHit()
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit
 
-// @f4 0x1416e3400
+// @f4 0x1416e3400  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.inl:14
 namespace ns_hknpScaledConvexShapeBase_init {
 
 
@@ -1784,7 +1784,7 @@ void hknpScaledConvexShapeBase::init(hknpConvexShape const* childShape, hkVector
 }
 }   // namespace ns_hknpScaledConvexShapeBase_init
 
-// @f4 0x1416e3510
+// @f4 0x1416e3510  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:53
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset {
 struct hknpScaledConvexShapeScaleAndTransformCollector;
 struct hknpCollisionQueryCollector;
@@ -1810,7 +1810,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector::reset()
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset
 
-// @f4 0x1416e35a0
+// @f4 0x1416e35a0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.inl:29
 struct ItemHeader
 {
     uint16_t count;

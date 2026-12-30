@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "shared/hkStridedVertices.h"
 
-// @f4 0x14164de40
+// @f4 0x14164de40  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:400
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")

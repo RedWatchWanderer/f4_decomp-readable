@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f89e30
+// @f4 0x141f89e30  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -36,7 +36,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStandardLinkConstraintSet(__m128 input
     return result;
 }
 
-// @f4 0x141f89e60
+// @f4 0x141f89e60  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:27
 namespace ns_hclStandardLinkConstraintSet_ctor {
 struct hkArray { void* data; int size; int capacityAndFlags; void Init() { data = 0; size = 0; capacityAndFlags = 0x80000000; } };
 void* hclConstraintSet_ctor_hclConstraintSetType(void*, int);
@@ -54,14 +54,14 @@ hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConst
 }
 }   // namespace ns_hclStandardLinkConstraintSet_ctor
 
-// @f4 0x141f89ea0
+// @f4 0x141f89ea0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:31
 unsigned char* hclStandardLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f89eb0
+// @f4 0x141f89eb0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:36
 class hclStandardLinkConstraintSet;
 
 unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLinkConstraintSet*)
@@ -69,7 +69,7 @@ unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLink
     return 1u;
 }
 
-// @f4 0x141f89ec0
+// @f4 0x141f89ec0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:82
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance; // hkMonitorStream thread-local index
@@ -127,7 +127,7 @@ void TtLinkSolver_SolveLinks(TtLinkSolver* solver, TtLinkSolverInput* input, voi
     }
 }
 
-// @f4 0x141f89fb0
+// @f4 0x141f89fb0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:44
 class hclSimClothData
 {
 public:

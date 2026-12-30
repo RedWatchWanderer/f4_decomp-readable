@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "fields/hkbBlenderGenerator.h"
 
-// @f4 0x1418cba00
+// @f4 0x1418cba00  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:318
 namespace ns_hkbBlenderGenerator_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
@@ -87,7 +87,7 @@ void hkbBlenderGenerator::update(const hkbContext& context, float timestep)
 }
 }   // namespace ns_hkbBlenderGenerator_update
 
-// @f4 0x1418cbdc0
+// @f4 0x1418cbdc0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:408
 namespace ns_hkbBlenderGenerator_isValid {
 extern const char str_Non_parametric_blend_children_should_hav[];      // non-parametric blend weight message
 
@@ -164,7 +164,7 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 }
 }   // namespace ns_hkbBlenderGenerator_isValid
 
-// @f4 0x1418cbf40
+// @f4 0x1418cbf40  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:447
 uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t self)
 {
   if ((((fields::hkbBlenderGenerator *)self)->m_numActiveChildren == 1) && (((fields::hkbBlenderGenerator *)self)->m_referencePoseWeightThreshold == 0.0)) {
@@ -173,7 +173,7 @@ uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t self)
   return 0;
 }
 
-// @f4 0x1418cce60
+// @f4 0x1418cce60  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:495
 namespace ns_hkbBlenderGenerator_setBoneWeight {
 class hkbVariableBindingSet : public hkReferencedObject
 {
@@ -245,7 +245,7 @@ void hkbBlenderGenerator::setBoneWeight(int generatorIndex, int boneIndex, hkRea
 }
 }   // namespace ns_hkbBlenderGenerator_setBoneWeight
 
-// @f4 0x1418cd0d0
+// @f4 0x1418cd0d0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:535
 namespace ns_hkbBlenderGenerator_updateChildrenActiveFlags {
 // hkbBlenderGenerator::updateChildrenActiveFlags  // src: PDB 1.10.155
 // Recomputes each child's active flag from its generator weight and counts the active ones.
@@ -326,7 +326,7 @@ bool hkbBlenderGenerator::updateChildrenActiveFlags()
 }
 }   // namespace ns_hkbBlenderGenerator_updateChildrenActiveFlags
 
-// @f4 0x1418cd1e0
+// @f4 0x1418cd1e0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:597
 namespace ns_hkbBlenderGenerator_computeEndInterval {
 class hkbBlenderGeneratorChild {
     char m_bindable[48];

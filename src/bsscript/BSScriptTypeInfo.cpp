@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "MemoryManager.h"
 
-// @f4 0x1426fcb40
+// @f4 0x1426fcb40  bsscript/BSScriptTypeInfo.cpp:22
 namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo {
 // src: PC_PDB_2019 0x1426fcb40
 // BSScript::TypeInfo::TypeInfo(const BSTSmartPointer<ObjectTypeInfo>&, bool): stores the object type
@@ -68,7 +68,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo
 
-// @f4 0x1426fcb80
+// @f4 0x1426fcb80  bsscript/BSScriptTypeInfo.cpp:31
 namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo {
 uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjTypeInfo, uint64_t abIsArray)
 {
@@ -85,7 +85,7 @@ uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjType
 }
 }   // namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo
 
-// @f4 0x1426fcbc0
+// @f4 0x1426fcbc0  bsscript/BSScriptTypeInfo.cpp:48
 // Sets a tag/handle: bit 0 of an existing non-zero handle is set when asked,
 // otherwise a small default code is stored. Returns the destination.
 uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* handle, bool setBit)
@@ -107,7 +107,7 @@ uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, u
     return out;
 }
 
-// @f4 0x1426fcc00
+// @f4 0x1426fcc00  bsscript/BSScriptTypeInfo.cpp:57
 uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t self, uint64_t apStructTypeInfo, uint64_t abIsArray)
 {
     if (!(apStructTypeInfo == 0)) {
@@ -122,7 +122,7 @@ uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t self, uint64_t apStructT
     return self;
 }
 
-// @f4 0x1426fcc40
+// @f4 0x1426fcc40  bsscript/BSScriptTypeInfo.cpp:73
 namespace ns_BSScript_TypeInfo_GetObjectTypeInfo {
 namespace BSScript
 {
@@ -198,7 +198,7 @@ ObjectTypeInfo* TypeInfo::GetObjectTypeInfo() const
 } // namespace BSScript
 }   // namespace ns_BSScript_TypeInfo_GetObjectTypeInfo
 
-// @f4 0x1426fcca0
+// @f4 0x1426fcca0  bsscript/BSScriptTypeInfo.cpp:80
 namespace ns_BSScript_TypeInfo_GetStructTypeInfo {
 class IComplexType
 {
@@ -247,7 +247,7 @@ StructTypeInfo* TypeInfo::GetStructTypeInfo() const
 }
 }   // namespace ns_BSScript_TypeInfo_GetStructTypeInfo
 
-// @f4 0x1426fcd00
+// @f4 0x1426fcd00  bsscript/BSScriptTypeInfo.cpp:87
 struct Castable
 {
     virtual void unk00();
@@ -283,7 +283,7 @@ Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
     return 0;
 }
 
-// @f4 0x1426fcd60
+// @f4 0x1426fcd60  bsscript/BSScriptTypeInfo.cpp:94
 namespace ns_BSScript_TypeInfo_GetArrayStructTypeInfo {
 typedef int64_t code_t(...);
 
@@ -309,7 +309,7 @@ int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
 }
 }   // namespace ns_BSScript_TypeInfo_GetArrayStructTypeInfo
 
-// @f4 0x1426fcdc0
+// @f4 0x1426fcdc0  bsscript/BSScriptTypeInfo.cpp:99
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -321,7 +321,7 @@ void BSScript_IComplexType_dtor(void* self)
     *(void**)self = BSScript_IComplexType_vftable;
 }
 
-// @f4 0x1426fcdd0
+// @f4 0x1426fcdd0  bscore/BSCoreUtils.h:112
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
@@ -330,7 +330,7 @@ void ExchangeQwordFieldsAt0And0(uint64_t* a, uint64_t* b) {
     a[0] = second;
 }
 
-// @f4 0x1426fcde0
+// @f4 0x1426fcde0  VC/type_traits:1790
 // Returns the object it is handed unchanged.
 void* std_move_BSScript_IComplexType(void* object)
 {
@@ -363,7 +363,7 @@ void* BSScript_IComplexType_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_BSScript_IComplexType_scalar_deleting_dtor
 
-// @f4 0x1426fce40
+// @f4 0x1426fce40  bsscript/BSScriptObjectTypeInfo.h:78
 namespace ns_BSScript_ObjectTypeInfo_AsThisType {
 class IComplexType {
 public:
@@ -381,7 +381,7 @@ IComplexType* BSScript_ObjectTypeInfo_AsThisType(IComplexType* apComplexType)
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_AsThisType
 
-// @f4 0x1426fce70
+// @f4 0x1426fce70  bsscript/BSScriptStructTypeInfo.h:61
 namespace ns_BSScript_StructTypeInfo_AsThisType {
 class IComplexType {
 public:
@@ -399,7 +399,7 @@ IComplexType* BSScript_StructTypeInfo_AsThisType(IComplexType* apComplexType)
 }
 }   // namespace ns_BSScript_StructTypeInfo_AsThisType
 
-// @f4 0x142b47900
+// @f4 0x142b47900  bsscript/bsscriptconstants.h:46
 class BSFixedString;
 
 extern BSFixedString sBaseObjectNameC_BSScriptTypeInfo;
@@ -413,7 +413,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo()
     atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo);
 }
 
-// @f4 0x142b47930
+// @f4 0x142b47930  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptTypeInfo[];
@@ -428,7 +428,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo
 
-// @f4 0x142b47960
+// @f4 0x142b47960  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptTypeInfo {
 class BSFixedString;
 
@@ -444,7 +444,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptTypeInfo
 
-// @f4 0x142b47990
+// @f4 0x142b47990  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo {
 class BSFixedString;
 
@@ -460,7 +460,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo
 
-// @f4 0x142b479c0
+// @f4 0x142b479c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptTypeInfo[];

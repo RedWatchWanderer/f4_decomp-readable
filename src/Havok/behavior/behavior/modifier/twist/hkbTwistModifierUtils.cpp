@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fd4690
+// @f4 0x141fd4690  Havok/behavior/behavior/modifier/twist/hkbTwistModifierUtils.cpp:21
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

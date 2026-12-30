@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkpParametricCurve.h"
 
-// @f4 0x141f751a0
+// @f4 0x141f751a0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:348
 // Havok's four-float vector.
 class hkVector4f {
 public:

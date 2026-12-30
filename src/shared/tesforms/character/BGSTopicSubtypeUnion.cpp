@@ -16,7 +16,7 @@
 #include "types/DialogueItem.h"
 #include "types/BGSTopicSubtypeUnion.h"
 
-// @f4 0x1405a0e50
+// @f4 0x1405a0e50  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:40
 struct Record
 {
     unsigned int first;
@@ -31,7 +31,7 @@ Record* ClearRecordFields(Record* record)
     return record;
 }
 
-// @f4 0x1405a0e60
+// @f4 0x1405a0e60  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:45
 // The object whose leading two 32-bit fields this function clears.
 struct UnkPairHolder
 {
@@ -45,7 +45,7 @@ void BGSTopicSubtypeUnion_dtor(UnkPairHolder* self)
     self->unk04 = 0;
 }
 
-// @f4 0x1405a0e70
+// @f4 0x1405a0e70  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:196
 namespace ns_BGSTopicSubtypeUnion_GetTopicInfo {
 // addr: 0x1405a0e70
 // src: Fallout 4 0x1405a0e70
@@ -109,7 +109,7 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
 }
 }   // namespace ns_BGSTopicSubtypeUnion_GetTopicInfo
 
-// @f4 0x1405a0f30
+// @f4 0x1405a0f30  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:185
 namespace ns_BGSTopicSubtypeUnion_QTopicSpecific {
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t val);
@@ -124,7 +124,7 @@ extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(const BGSTopicSubtypeUnion*
 }
 }   // namespace ns_BGSTopicSubtypeUnion_QTopicSpecific
 
-// @f4 0x1405a0f50
+// @f4 0x1405a0f50  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:56
 uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
 {
     *reinterpret_cast<uint32_t*>(self) = 0;
@@ -137,7 +137,7 @@ uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
     return value2;
 }
 
-// @f4 0x1405a0f70
+// @f4 0x1405a0f70  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:67
 // A 32-bit kind at +0x0 and a 32-bit value at +0x4.
 struct KindAndValue
 {
@@ -154,7 +154,7 @@ void KindAndValue::BGSTopicSubtypeUnion_SetTopicSubtype(int a_value)
 	m_value = a_value;
 }
 
-// @f4 0x1405a0f80
+// @f4 0x1405a0f80  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:170
 namespace ns_BGSTopicSubtypeUnion_GetDescription {
 class BSString;
 int FormatBSString(BSString* out, const char* format, ...);
@@ -252,13 +252,13 @@ int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 }
 }   // namespace ns_BGSTopicSubtypeUnion_GetDescription
 
-// @f4 0x1405a1010
+// @f4 0x1405a1010  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:74
 // Does nothing (an empty override or callback).
 void BGSTopicSubtypeUnion_InitItem()
 {
 }
 
-// @f4 0x1405a1020
+// @f4 0x1405a1020  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:134
 struct LoadBuffer;
 
 struct SerializedReference
@@ -302,7 +302,7 @@ void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
     }
 }
 
-// @f4 0x1405a10a0
+// @f4 0x1405a10a0  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:104
 namespace ns_BGSTopicSubtypeUnion_Copy {
 
 struct OutputData
@@ -342,7 +342,7 @@ void BGSTopicSubtypeUnion_Copy(OutputData* output, const BGSTopicSubtypeUnion* a
 }
 }   // namespace ns_BGSTopicSubtypeUnion_Copy
 
-// @f4 0x1405a1100
+// @f4 0x1405a1100  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:114
 struct Referenced;
 
 
@@ -364,7 +364,7 @@ bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* b) const
     return result;
 }
 
-// @f4 0x1405a1170
+// @f4 0x1405a1170  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:228
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 
@@ -380,7 +380,7 @@ uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     return callResult2;
 }
 
-// @f4 0x1405a11f0
+// @f4 0x1405a11f0  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:239
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 

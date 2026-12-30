@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/_FILETIME.h"
 
-// @f4 0x1416dd080
+// @f4 0x1416dd080  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:133
 namespace ns_hkWin32FileSystem_openWriter {
 class hkMemoryAllocator
 {
@@ -87,7 +87,7 @@ hkRefNew<hkStreamWriter> hkWin32FileSystem::openWriter(const char* name, OpenFla
 }
 }   // namespace ns_hkWin32FileSystem_openWriter
 
-// @f4 0x1416dd2c0
+// @f4 0x1416dd2c0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:156
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkWin32FileSystem_stat {
 // src: hkWin32FileSystem::stat, rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1416dd2c0); statement shape per Havok 2014.1 SDK hkWin32FileSystem.h (class) -- the .cpp is not in the SDK folder
@@ -208,7 +208,7 @@ int hkWin32FileSystem_stat(hkWin32FileSystem* self, const char* path, hkFileSyst
 }   // namespace ns_hkWin32FileSystem_stat
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ddbf0
+// @f4 0x1416ddbf0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:212
 #pragma push_macro("INVALID_HANDLE_VALUE")
 namespace ns_Win32Impl_advance {
 typedef unsigned long DWORD;

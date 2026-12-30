@@ -9,7 +9,7 @@
 #include "shared/ScrapBuffer.h"
 #include "types/BSIReverbType.h"
 
-// @f4 0x1404bc6f0
+// @f4 0x1404bc6f0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -34,7 +34,7 @@ int BGSReverbParameters_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void
     return true;
 }
 
-// @f4 0x1404bc750
+// @f4 0x1404bc750  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -60,7 +60,7 @@ int BGSReverbParameters_lambda_8070c6ed_operator_call(CheckAll* state, Unused* u
     return 1;
 }
 
-// @f4 0x1404bc790
+// @f4 0x1404bc790  shared/tesforms/gameplay/BGSReverbParameters.cpp:100
 namespace ns_BGSReverbParameters_ctor {
 struct Base { void* vtable; uint64_t id; uint64_t flags; uint16_t extra; uint8_t formType; };
 struct BGSReverbParameters : Base { void* data; uint32_t first; uint32_t second; uint32_t third; uint8_t fourth; uint32_t fifth; };
@@ -81,7 +81,7 @@ BGSReverbParameters* BGSReverbParameters_ctor(BGSReverbParameters* reverb) {
 }
 }   // namespace ns_BGSReverbParameters_ctor
 
-// @f4 0x1404bc810
+// @f4 0x1404bc810  shared/tesforms/gameplay/BGSReverbParameters.cpp:112
 namespace ns_BGSReverbParameters_InitializeData {
 // Sets a reverb parameters form's data to its defaults.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -132,7 +132,7 @@ void BGSReverbParameters::InitializeData()
 }
 }   // namespace ns_BGSReverbParameters_InitializeData
 
-// @f4 0x1404bc840
+// @f4 0x1404bc840  shared/tesforms/gameplay/BGSReverbParameters.cpp:132
 namespace ns_BGSReverbParameters_Load {
 enum ChunkID
 {
@@ -347,7 +347,7 @@ bool BGSReverbParameters::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSReverbParameters_Load
 
-// @f4 0x1404bcab0
+// @f4 0x1404bcab0  shared/tesforms/gameplay/BGSReverbParameters.cpp:173
 namespace ns_BGSReverbParameters_InitItemImpl {
 struct BGSReverbParameters {
     uint8_t unk00[0x10];
@@ -374,7 +374,7 @@ void BGSReverbParameters_InitItemImpl(BGSReverbParameters* object)
 }
 }   // namespace ns_BGSReverbParameters_InitItemImpl
 
-// @f4 0x1404bcae0
+// @f4 0x1404bcae0  shared/tesforms/gameplay/BGSReverbParameters.cpp:84
 struct Arg1;
 struct Object;
 
@@ -449,7 +449,7 @@ unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1*
 	return 0;
 }
 
-// @f4 0x1404bcb60
+// @f4 0x1404bcb60  shared/tesforms/gameplay/BGSReverbParameters.cpp:39
 // mov eax, dword ptr [rip -> uiReverbClassCount_uValue_str]. // src: reasoned name
 
 extern "C" { extern int uiReverbClassCount_uValue_str; }
@@ -459,7 +459,7 @@ int BGSReverbParameters_QReverbClassCount(void)
     return uiReverbClassCount_uValue_str;
 }
 
-// @f4 0x1404bcb70
+// @f4 0x1404bcb70  shared/tesforms/gameplay/BGSReverbParameters.cpp:187
 namespace ns_BGSReverbParameters_DoGetRoomLevel {
 struct BGSReverbParameters
 {
@@ -474,7 +474,7 @@ int BGSReverbParameters_DoGetRoomLevel(const BGSReverbParameters* record)
 }
 }   // namespace ns_BGSReverbParameters_DoGetRoomLevel
 
-// @f4 0x1404bcb80
+// @f4 0x1404bcb80  shared/tesforms/gameplay/BGSReverbParameters.cpp:188
 namespace ns_BGSReverbParameters_DoGetRoomHFLevel {
 struct BGSReverbParameters
 {
@@ -489,7 +489,7 @@ int BGSReverbParameters_DoGetRoomHFLevel(const BGSReverbParameters* record)
 }
 }   // namespace ns_BGSReverbParameters_DoGetRoomHFLevel
 
-// @f4 0x1404bcb90
+// @f4 0x1404bcb90  shared/tesforms/gameplay/BGSReverbParameters.cpp:189
 namespace ns_BGSReverbParameters_DoGetDecayTime {
 // The decay time in seconds (stored in milliseconds).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -519,7 +519,7 @@ float BGSReverbParameters::DoGetDecayTime() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetDecayTime
 
-// @f4 0x1404bcbb0
+// @f4 0x1404bcbb0  shared/tesforms/gameplay/BGSReverbParameters.cpp:190
 namespace ns_BGSReverbParameters_DoGetDecayHFRatio {
 // The decay high-frequency ratio (stored in hundredths).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -549,7 +549,7 @@ float BGSReverbParameters::DoGetDecayHFRatio() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetDecayHFRatio
 
-// @f4 0x1404bcbd0
+// @f4 0x1404bcbd0  shared/tesforms/gameplay/BGSReverbParameters.cpp:191
 namespace ns_BGSReverbParameters_DoGetReflectionLevel {
 struct BGSReverbParameters
 {
@@ -564,7 +564,7 @@ int BGSReverbParameters_DoGetReflectionLevel(const BGSReverbParameters* record)
 }
 }   // namespace ns_BGSReverbParameters_DoGetReflectionLevel
 
-// @f4 0x1404bcbe0
+// @f4 0x1404bcbe0  shared/tesforms/gameplay/BGSReverbParameters.cpp:192
 namespace ns_BGSReverbParameters_DoGetReflectionDelay {
 // The reflection delay in seconds (stored in steps of 1.2 milliseconds).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -594,7 +594,7 @@ float BGSReverbParameters::DoGetReflectionDelay() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetReflectionDelay
 
-// @f4 0x1404bcc00
+// @f4 0x1404bcc00  shared/tesforms/gameplay/BGSReverbParameters.cpp:193
 namespace ns_BGSReverbParameters_DoGetReverbLevel {
 struct BGSReverbParameters
 {
@@ -610,7 +610,7 @@ int BGSReverbParameters_DoGetReverbLevel(const BGSReverbParameters* record)
 }
 }   // namespace ns_BGSReverbParameters_DoGetReverbLevel
 
-// @f4 0x1404bcc10
+// @f4 0x1404bcc10  shared/tesforms/gameplay/BGSReverbParameters.cpp:194
 namespace ns_BGSReverbParameters_DoGetReverbDelay {
 // The reverb delay in seconds (stored in milliseconds).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -640,7 +640,7 @@ float BGSReverbParameters::DoGetReverbDelay() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetReverbDelay
 
-// @f4 0x1404bcc30
+// @f4 0x1404bcc30  shared/tesforms/gameplay/BGSReverbParameters.cpp:195
 namespace ns_BGSReverbParameters_DoGetDiffusion {
 // The diffusion, as stored.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -670,7 +670,7 @@ float BGSReverbParameters::DoGetDiffusion() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetDiffusion
 
-// @f4 0x1404bcc50
+// @f4 0x1404bcc50  shared/tesforms/gameplay/BGSReverbParameters.cpp:196
 namespace ns_BGSReverbParameters_DoGetDensity {
 // The density, as stored.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -700,7 +700,7 @@ float BGSReverbParameters::DoGetDensity() const
 }
 }   // namespace ns_BGSReverbParameters_DoGetDensity
 
-// @f4 0x1404bcc70
+// @f4 0x1404bcc70  shared/tesforms/gameplay/BGSReverbParameters.cpp:197
 // The high-frequency reference, as stored.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -728,7 +728,7 @@ float BGSReverbParameters::DoGetHFReference() const
     return static_cast<float>(hfReference);
 }
 
-// @f4 0x1404bcc80
+// @f4 0x1404bcc80  shared/fileio/TESFile.h:628
 namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
@@ -738,7 +738,7 @@ void TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams(void* apArg1, v
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams
 
-// @f4 0x1404bcc90
+// @f4 0x1404bcc90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_ctor {
 class BGSReverbParameters;
 
@@ -763,7 +763,7 @@ ConcreteFormFactory<BGSReverbParameters, 138>::ConcreteFormFactory(const char* n
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_ctor
 
-// @f4 0x1404bcd10
+// @f4 0x1404bcd10  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_dtor {
 class BGSReverbParameters;
 
@@ -879,7 +879,7 @@ BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParam
 }
 }   // namespace ns_BGSReverbParameters_scalar_deleting_dtor
 
-// @f4 0x1404bcec0
+// @f4 0x1404bcec0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_Create {
 // MemoryManager globals (src: PDB 1.10.155)
 extern int MemoryManager_Instance_uiinitFence;
@@ -947,7 +947,7 @@ BGSReverbParameters* ConcreteFormFactory_BGSReverbParameters_138_Create(void* ap
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_Create
 
-// @f4 0x1404bcf50
+// @f4 0x1404bcf50  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -959,7 +959,7 @@ ENUM_FORM_ID GetBGSReverbParametersFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormID
 
-// @f4 0x1404bcf60
+// @f4 0x1404bcf60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -971,7 +971,7 @@ void* ConcreteFormFactory_BGSReverbParameters_138_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormName
 
-// @f4 0x1404bcf70
+// @f4 0x1404bcf70  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSReverbParameters {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -983,7 +983,7 @@ OBJECT_CATEGORY_TYPE GetBGSReverbParametersFactoryObjectCategory(const IFormFact
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSReverbParameters
 
-// @f4 0x1404bcf80
+// @f4 0x1404bcf80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -995,7 +995,7 @@ void* ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName(UnkO
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectName
 
-// @f4 0x1404bcf90
+// @f4 0x1404bcf90  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1007,7 +1007,7 @@ OBJECT_TYPE GetBGSReverbParametersFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectType
 
-// @f4 0x1429d0690
+// @f4 0x1429d0690  shared/tesforms/gameplay/BGSReverbParameters.cpp:28
 namespace ns_init_sReverbClassNames {
 class GameSettingCollectionForRegistration {
 public:
@@ -1033,7 +1033,7 @@ int RegisterSReverbClassNames() {
 }
 }   // namespace ns_init_sReverbClassNames
 
-// @f4 0x1429d06f0
+// @f4 0x1429d06f0  shared/tesforms/gameplay/BGSReverbParameters.cpp:25
 namespace ns_init_sReverbFactory {
 extern void* sReverbFactory;
 extern void* ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_vftable[];
@@ -1049,7 +1049,7 @@ void init_sReverbFactory()
 }
 }   // namespace ns_init_sReverbFactory
 
-// @f4 0x1429d0720
+// @f4 0x1429d0720  shared/tesforms/gameplay/BGSReverbParameters.cpp:27
 namespace ns_init_uiReverbClassCount {
 class GameSettingCollectionForRegistration {
 public:

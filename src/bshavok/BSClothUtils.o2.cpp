@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "types/ScrapHeap.h"
 
-// @f4 0x141db2c60
+// @f4 0x141db2c60  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -38,7 +38,7 @@ uint32_t BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add(ScrapPointerArray*
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Add
 
-// @f4 0x141db2cc0
+// @f4 0x141db2cc0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSClothUtils {
 namespace BSClothUtils
 {
@@ -71,7 +71,7 @@ unsigned int BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHea
 }
 }   // namespace ns_BSTArray_Add_BSClothUtils
 
-// @f4 0x141db2d30
+// @f4 0x141db2d30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_AddUninitialized {
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -85,7 +85,7 @@ uint32_t BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_AddUninitialized(Array
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141db2d70
+// @f4 0x141db2d70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSClothUtils {
 struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
 
@@ -103,7 +103,7 @@ uint32_t BSClothUtils_BSTransformSet_DeformationBoneArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSClothUtils
 
-// @f4 0x141db2db0
+// @f4 0x141db2db0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPoint3A;  // NiPoint3A
 
@@ -121,7 +121,7 @@ uint32_t NiPoint3AArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141db2ee0
+// @f4 0x141db2ee0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSClothUtils {
 // BSTArray_InitialReserve_BSClothUtils: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 64-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.

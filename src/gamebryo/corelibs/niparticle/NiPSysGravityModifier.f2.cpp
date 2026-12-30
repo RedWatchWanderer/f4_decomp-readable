@@ -25,7 +25,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c5f270
+// @f4 0x141c5f270  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:400
 namespace ns_NiPSysGravityModifier_IsEqual {
 // NiPSysGravityModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the gravity object, axis, decay, strength, force type, turbulence and world-aligned flag are the same.
@@ -65,7 +65,7 @@ bool NiPSysGravityModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityMod
 }
 }   // namespace ns_NiPSysGravityModifier_IsEqual
 
-// @f4 0x141c5f490
+// @f4 0x141c5f490  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:51
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -490,7 +490,7 @@ bool NiPSysGravityModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *ap
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af2570
+// @f4 0x142af2570  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysGravityModifier;
@@ -506,7 +506,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGravityModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysGravityModifier = result;
 }
 
-// @f4 0x142af2590
+// @f4 0x142af2590  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e02140
+// @f4 0x141e02140  Havok/physics/physics/classes/reflections/hknpVehicleSuspensionReflection.cpp:69
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthknpVehicleSuspensionSuspensionWheelParameters()
 {
 }
 
-// @f4 0x142b0eae0
+// @f4 0x142b0eae0  Havok/physics/physics/classes/reflections/hknpVehicleSuspensionReflection.cpp:107
 extern unsigned char hknpVehicleSuspensionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpVehicleSuspensionClass[];
@@ -20,7 +20,7 @@ void init_hknpVehicleSuspensionClass()
     hkClass_ctor(hknpVehicleSuspensionClass, "hknpVehicleSuspension", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hknpVehicleSuspensionClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0eb50
+// @f4 0x142b0eb50  Havok/physics/physics/classes/reflections/hknpVehicleSuspensionReflection.cpp:59
 extern unsigned char hknpVehicleSuspension_SuspensionWheelParametersClass_Members[];
 extern unsigned char hknpVehicleSuspensionSuspensionWheelParametersClass[];
 

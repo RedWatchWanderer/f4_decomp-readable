@@ -31,7 +31,7 @@
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140fba9c0
+// @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -44,7 +44,7 @@ bool Hazard_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_Hazard_lambda_3917b636_operator_call
 
-// @f4 0x140fbaa10
+// @f4 0x140fbaa10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -64,7 +64,7 @@ bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& a
 }
 }   // namespace ns_Hazard_lambda_4b841932_operator_call
 
-// @f4 0x140fbaa60
+// @f4 0x140fbaa60  game/ai/combat/Hazard.cpp:60
 
 class MagicItem;
 struct Info {
@@ -107,7 +107,7 @@ void SpawnData::InheritAndScale(MagicItem* arg, EffectSetting* mod, bool flag, f
 }
 
 
-// @f4 0x140fbab40
+// @f4 0x140fbab40  game/ai/combat/Hazard.cpp:91
 namespace ns_Hazard_Manager_Add {
 // addr: 0x140fbab40
 // src: PC_PDB_2019 0x140fbab40 (Hazard::Manager::Add)
@@ -209,7 +209,7 @@ void Manager::Hazard_Manager_Add(Hazard* apHazard)
 }
 }   // namespace ns_Hazard_Manager_Add
 
-// @f4 0x140fbac50
+// @f4 0x140fbac50  game/ai/combat/Hazard.cpp:116
 namespace ns_Hazard_Manager_Remove {
 // src: RTTI and modding community
 class BSHandleRefObject : public NiRefObject
@@ -367,7 +367,7 @@ void Hazard::Manager::Remove(Hazard* apHazard)
 }
 }   // namespace ns_Hazard_Manager_Remove
 
-// @f4 0x140fbadc0
+// @f4 0x140fbadc0  game/ai/combat/Hazard.cpp:157
 extern float appTimer_fDelta;
 void Hazard_Manager_Update_float(void*, float);
 
@@ -376,7 +376,7 @@ void Hazard_Manager_Update(void* apArg1)
     Hazard_Manager_Update_float(apArg1, appTimer_fDelta);
 }
 
-// @f4 0x140fbb120
+// @f4 0x140fbb120  game/ai/combat/Hazard.cpp:146
 namespace ns_Hazard_Manager_RemoveAtChecked {
 // The thread-local allocation tag at .tls offset 0x9c0.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
@@ -428,7 +428,7 @@ void Manager::RemoveAtChecked(uint32_t auiIndex)
 }
 }   // namespace ns_Hazard_Manager_RemoveAtChecked
 
-// @f4 0x140fbb1d0
+// @f4 0x140fbb1d0  game/ai/combat/Hazard.cpp:301
 namespace ns_operator_eq_Hazard {
 
 // Null bit pattern shared by untyped pointer handles.
@@ -461,7 +461,7 @@ equal:
 }
 }   // namespace ns_operator_eq_Hazard
 
-// @f4 0x140fbb230
+// @f4 0x140fbb230  game/ai/combat/Hazard.cpp:310
 namespace ns_Hazard_ctor {
 // src: RTTI (??_7Hazard@@6B... secondary vftables at 0x142d56e50..0x142d56fb8) —
 // default constructor of the Hazard reference object.
@@ -540,7 +540,7 @@ Hazard::Hazard()
 }
 }   // namespace ns_Hazard_ctor
 
-// @f4 0x140fbb430
+// @f4 0x140fbb430  game/ai/combat/Hazard.cpp:352
 namespace ns_Hazard_dtor {
 // addr: 0x140fbb430
 // src: PC_PDB_2019 0x140fbb430
@@ -681,7 +681,7 @@ void Hazard::Hazard_dtor()
 }
 }   // namespace ns_Hazard_dtor
 
-// @f4 0x140fbb810
+// @f4 0x140fbb810  game/ai/combat/Hazard.cpp:387
 uint64_t TaskQueueInterface_QueueKillHazard(uint64_t, uint64_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
@@ -698,7 +698,7 @@ void Hazard_Kill(uint64_t self)
     return;
 }
 
-// @f4 0x140fbb8d0
+// @f4 0x140fbb8d0  game/ai/combat/Hazard.cpp:669
 namespace ns_Hazard_Release3DRelatedData {
 class ProcessLists;
 class HazardCell;
@@ -895,7 +895,7 @@ void Hazard_Release3DRelatedData(Hazard* hazard)
 }
 }   // namespace ns_Hazard_Release3DRelatedData
 
-// @f4 0x140fbb980
+// @f4 0x140fbb980  game/ai/combat/Hazard.cpp:702
 namespace ns_Hazard_Update {
 extern "C" bool Hazard_CheckInit3D(void* self);
 extern "C" void TaskQueueInterface_QueueUpdateHazardLight(void* queue, void* hazard, float delta);
@@ -981,7 +981,7 @@ void Hazard::Update(float afDelta)
 }
 }   // namespace ns_Hazard_Update
 
-// @f4 0x140fbbab0
+// @f4 0x140fbbab0  game/ai/combat/Hazard.cpp:755
 namespace ns_Hazard_GetAllowPromoteToPersistent {
 class Hazard;
 
@@ -991,7 +991,7 @@ bool Hazard_GetAllowPromoteToPersistent(const Hazard*)
 }
 }   // namespace ns_Hazard_GetAllowPromoteToPersistent
 
-// @f4 0x140fbbac0
+// @f4 0x140fbbac0  game/ai/combat/Hazard.cpp:317
 namespace ns_Hazard_InitItemImpl {
 uint64_t TESObjectREFR_InitItemImpl();
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
@@ -1015,7 +1015,7 @@ uint64_t Hazard_InitItemImpl(uint64_t self)
 }
 }   // namespace ns_Hazard_InitItemImpl
 
-// @f4 0x140fbbb30
+// @f4 0x140fbbb30  game/ai/combat/Hazard.cpp:939
 namespace ns_Hazard_SaveGame {
 extern "C" unsigned char DAT_f4d_fold[];
 
@@ -1139,7 +1139,7 @@ void Hazard::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) // src: PC_PDB_2019 0
 }
 }   // namespace ns_Hazard_SaveGame
 
-// @f4 0x140fbbcc0
+// @f4 0x140fbbcc0  game/ai/combat/Hazard.cpp:955
 namespace ns_Hazard_LoadGame {
 class BGSHazard : public TESForm
 {
@@ -1201,7 +1201,7 @@ void Hazard::Hazard_LoadGame(LoadSource* apLoadGameBuffer)
 }
 }   // namespace ns_Hazard_LoadGame
 
-// @f4 0x140fbbdd0
+// @f4 0x140fbbdd0  game/ai/combat/Hazard.cpp:971
 namespace ns_Hazard_FinishLoadGame {
 class Hazard;
 
@@ -1372,7 +1372,7 @@ void Hazard_FinishLoadGame(Hazard* apThis)
 }
 }   // namespace ns_Hazard_FinishLoadGame
 
-// @f4 0x140fbbe30
+// @f4 0x140fbbe30  game/ai/combat/Hazard.cpp:991
 namespace ns_Hazard_Revert {
 extern int BSUntypedPointerHandle_21_5_hNull;  // a global value each hazard starts from (read once per reset)
 
@@ -1438,7 +1438,7 @@ void Hazard_Revert(Hazard* hazard)
 }
 }   // namespace ns_Hazard_Revert
 
-// @f4 0x140fbbea0
+// @f4 0x140fbbea0  game/ai/combat/Hazard.cpp:1011
 extern void* FixedStrings_strEndAnim; // the watched object
 
 struct Hazard_ProcessEvent_Event
@@ -1463,7 +1463,7 @@ int32_t Hazard_ProcessEvent_Sink::Hazard_ProcessEvent(const Hazard_ProcessEvent_
     return 0;
 }
 
-// @f4 0x140fbbec0
+// @f4 0x140fbbec0  game/ai/combat/Hazard.cpp:358
 namespace ns_Hazard_SetActorCause {
 // Sets the hazard's actor cause: its owner becomes the cause's actor (the null handle without a cause), then the cause is set as on any reference.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1531,7 +1531,7 @@ void Hazard::SetActorCause(ActorCause* apActorCause)
 }
 }   // namespace ns_Hazard_SetActorCause
 
-// @f4 0x140fbbef0
+// @f4 0x140fbbef0  game/ai/combat/Hazard.cpp:884
 namespace ns_Hazard_AttachLight {
 // src: PC_PDB_2019 0x140fbbef0
 
@@ -1715,7 +1715,7 @@ void Hazard::AttachLight()
 }
 }   // namespace ns_Hazard_AttachLight
 
-// @f4 0x140fbbf90
+// @f4 0x140fbbf90  game/ai/combat/Hazard.cpp:908
 namespace ns_Hazard_UpdateLight {
 struct ControllerOwner;
 struct TimedTarget;
@@ -1767,7 +1767,7 @@ void Hazard::Hazard_UpdateLight(float afDelta)
 }
 }   // namespace ns_Hazard_UpdateLight
 
-// @f4 0x140fbc000
+// @f4 0x140fbc000  game/ai/combat/Hazard.cpp:896
 extern "C" void* BSShaderManager_St;
 extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
 
@@ -1801,7 +1801,7 @@ extern "C" void Hazard_DetachLight(Cls* self)
     }
 }
 
-// @f4 0x140fbc060
+// @f4 0x140fbc060  game/ai/combat/Hazard.cpp:1035
 
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1814,7 +1814,7 @@ bool Hazard::IsEditorCreated()
 }
 
 
-// @f4 0x140fbc090
+// @f4 0x140fbc090  game/ai/combat/Hazard.cpp:370
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
@@ -1824,7 +1824,7 @@ bool Hazard_IsPermanent(void* object)
     return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
 }
 
-// @f4 0x140fbc120
+// @f4 0x140fbc120  game/ai/combat/Hazard.cpp:603
 namespace ns_Hazard_HandleInitializeHazard3D {
 
 struct Hazard;
@@ -1999,7 +1999,7 @@ void Hazard::HandleInitializeHazard3D()
 }
 }   // namespace ns_Hazard_HandleInitializeHazard3D
 
-// @f4 0x140fbc430
+// @f4 0x140fbc430  game/ai/combat/Hazard.cpp:1023
 namespace ns_Hazard_OnAddCellPerformQueueReference {
 class Hazard;
 
@@ -2009,7 +2009,7 @@ bool Hazard_OnAddCellPerformQueueReference(const Hazard*)
 }
 }   // namespace ns_Hazard_OnAddCellPerformQueueReference
 
-// @f4 0x140fbc440
+// @f4 0x140fbc440  game/ai/combat/Hazard.cpp:843
 namespace ns_Hazard_StartSounds {
 
 struct BGSSoundDescriptorForm {
@@ -2072,7 +2072,7 @@ void Hazard::StartSounds()
 }
 }   // namespace ns_Hazard_StartSounds
 
-// @f4 0x140fbc540
+// @f4 0x140fbc540  game/ai/combat/Hazard.cpp:828
 namespace ns_Hazard_FindTargets {
 struct NiRefObject
 {
@@ -2167,7 +2167,7 @@ void Hazard::FindTargets()
 }
 }   // namespace ns_Hazard_FindTargets
 
-// @f4 0x140fbc610
+// @f4 0x140fbc610  game/ai/combat/Hazard.cpp:556
 namespace ns_Hazard_GetHazardArtReady {
 // addr: 0x140fbc610
 // src: public PC_PDB_2019 0x140fbc610
@@ -2247,7 +2247,7 @@ bool Hazard::GetHazardArtReady()
 extern "C" bool Hazard_GetHazardArtReady(Hazard* self) { return self->GetHazardArtReady(); }
 }   // namespace ns_Hazard_GetHazardArtReady
 
-// @f4 0x140fbc680
+// @f4 0x140fbc680  game/ai/combat/Hazard.cpp:399
 namespace ns_Hazard_KillNow {
 extern char FixedStrings_strStopEffect;
 extern float fHazardMaxWaitTime_uValue_str;
@@ -2293,7 +2293,7 @@ void Hazard::Hazard_KillNow()
 }
 }   // namespace ns_Hazard_KillNow
 
-// @f4 0x140fbc700
+// @f4 0x140fbc700  game/ai/combat/Hazard.cpp:579
 namespace ns_Hazard_CheckInit3D {
 // src: PC_PDB_2019 0x140fbc700 (Hazard::CheckInit3D, Game/AI/Combat/Hazard.cpp)
 
@@ -2514,7 +2514,7 @@ bool Hazard::CheckInit3D()
 }
 }   // namespace ns_Hazard_CheckInit3D
 
-// @f4 0x140fbc7e0
+// @f4 0x140fbc7e0  game/ai/combat/Hazard.cpp:433
 namespace ns_GetTimeSinceLastSpawn {
 extern "C" {
     float ProcessLists_GetSystemTimeClock(void* param);
@@ -2531,7 +2531,7 @@ float GetTimeSinceLastSpawn()
 }
 }   // namespace ns_GetTimeSinceLastSpawn
 
-// @f4 0x140fbc810
+// @f4 0x140fbc810  game/ai/combat/Hazard.cpp:440
 namespace ns_SetLastSpawnTime {
 float ProcessLists_GetSystemTimeClock(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2547,7 +2547,7 @@ float SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 }
 }   // namespace ns_SetLastSpawnTime
 
-// @f4 0x140fbc840
+// @f4 0x140fbc840  game/ai/combat/Hazard.cpp:449
 namespace ns_PerformRadiusCheck {
 namespace BSContainer
 {
@@ -2660,7 +2660,7 @@ namespace
 }
 }   // namespace ns_PerformRadiusCheck
 
-// @f4 0x140fbc8f0
+// @f4 0x140fbc8f0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2671,7 +2671,7 @@ bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, void** appObjec
 	return false;
 }
 
-// @f4 0x140fbc970
+// @f4 0x140fbc970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_d5b7ebda_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2684,7 +2684,7 @@ bool Hazard_lambda_d5b7ebda_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_Hazard_lambda_d5b7ebda_operator_call
 
-// @f4 0x140fbc9f0
+// @f4 0x140fbc9f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_eaf2eac6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2697,7 +2697,7 @@ bool Hazard_lambda_eaf2eac6_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_Hazard_lambda_eaf2eac6_operator_call
 
-// @f4 0x140fbca80
+// @f4 0x140fbca80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_cf73f06b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2724,7 +2724,7 @@ bool Hazard_lambda_cf73f06b_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Hazard_lambda_cf73f06b_operator_call
 
-// @f4 0x140fbcad0
+// @f4 0x140fbcad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_cf73f06b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2744,7 +2744,7 @@ bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Hazard_lambda_cf73f06b_helper_func_cdecl
 
-// @f4 0x140fbcb50
+// @f4 0x140fbcb50  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2755,7 +2755,7 @@ bool Hazard_lambda_c159825e_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140fbcb70
+// @f4 0x140fbcb70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_c159825e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -2767,7 +2767,7 @@ bool Hazard_lambda_c159825e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_Hazard_lambda_c159825e_helper_func_cdecl
 
-// @f4 0x140fbcbc0
+// @f4 0x140fbcbc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_f83d6735_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2787,7 +2787,7 @@ bool Hazard_lambda_f83d6735_operator_call(void* context, ManagedObject* const& a
 }
 }   // namespace ns_Hazard_lambda_f83d6735_operator_call
 
-// @f4 0x140fbcc10
+// @f4 0x140fbcc10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Hazard_lambda_f83d6735_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2807,7 +2807,7 @@ bool Hazard_lambda_f83d6735_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Hazard_lambda_f83d6735_helper_func_cdecl
 
-// @f4 0x140fbcce0
+// @f4 0x140fbcce0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard {
 class Hazard : public TESObjectREFR {};
 template<unsigned IndexBits, unsigned AgeBits>
@@ -2852,7 +2852,7 @@ unsigned Find<HazardHandle, HazardEqual, BSTArrayHeapAllocator, Hazard*>(
 }
 }   // namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard
 
-// @f4 0x140fbcda0
+// @f4 0x140fbcda0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2 {
 // Linear search of a dynamic array for a 32-bit key, returning its index or -1.
 // src: reasoned name (shape found on 530 template instantiations)
@@ -2870,7 +2870,7 @@ int Find_Hazard(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartInd
 }
 }   // namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard_2
 
-// @f4 0x140fbce00
+// @f4 0x140fbce00  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CheckHazardLimitVisitor {
 class CheckHazardLimitVisitor
 {
@@ -2904,7 +2904,7 @@ uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVi
 }
 }   // namespace ns_BSTArray_ForEach_CheckHazardLimitVisitor
 
-// @f4 0x140fbce90
+// @f4 0x140fbce90  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_RadiusCheckVisitor {
 class RadiusCheckVisitor
 {
@@ -2938,7 +2938,7 @@ uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* fun
 }
 }   // namespace ns_BSTArray_ForEach_RadiusCheckVisitor
 
-// @f4 0x140fbd1c0
+// @f4 0x140fbd1c0  bscore/bstarrayalg.h:305
 // IsInArray_Hazard: reports whether an array of 32-bit values contains a_item.
 
 struct UIntArray
@@ -2963,7 +2963,7 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item) const
     return found != -1;
 }
 
-// @f4 0x140fbd220
+// @f4 0x140fbd220  bscore/bstarrayalg.h:310
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -2977,7 +2977,7 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
     return result != UINT32_MAX;
 }
 
-// @f4 0x140fbd280
+// @f4 0x140fbd280  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard {
 // src: RTTI
 class BGSHazard : public TESForm {
@@ -2997,7 +2997,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSHazard(Reader* reader, BGSHazard** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHazard
 
-// @f4 0x140fbd400
+// @f4 0x140fbd400  bscore/bstarrayalg.h:184
 namespace ns_ArrayEqualFunctor_operator_call_Hazard {
 // The part of a handle-bearing object this comparison inspects.  src: reasoned
 // name (BSHandleRefObject and its handle word)
@@ -3043,7 +3043,7 @@ pass:
 }
 }   // namespace ns_ArrayEqualFunctor_operator_call_Hazard
 
-// @f4 0x140fbd460
+// @f4 0x140fbd460  game/ai/combat/Hazard.cpp:208
 namespace ns_CheckHazardLimitVisitor_operator_call {
 // src: PC_PDB_2019 0x140fbd460
 
@@ -3141,7 +3141,7 @@ int CheckHazardLimitVisitor_operator_call(CheckHazardLimitVisitor* self,
 }
 }   // namespace ns_CheckHazardLimitVisitor_operator_call
 
-// @f4 0x140fbd760
+// @f4 0x140fbd760  game/ai/combat/Hazard.cpp:244
 namespace ns_RadiusCheckVisitor_operator_call {
 struct NiRefObject
 {
@@ -3275,7 +3275,7 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }
 }   // namespace ns_Hazard_scalar_deleting_dtor
 
-// @f4 0x140fbd900
+// @f4 0x140fbd900  bscore/BSTArray.inl:584
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -3297,7 +3297,7 @@ uint32_t BSTArray_Add_Hazard(UInt32Array* array, const uint32_t* value)
 	return array->PushBack(*value);
 }
 
-// @f4 0x140fbd960
+// @f4 0x140fbd960  bsmain/bspointerhandlemanager.h:383
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
@@ -3364,7 +3364,7 @@ void Handle::Release() {
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy
 
-// @f4 0x140fbda60
+// @f4 0x140fbda60  shared/tesforms/objects/BGSHazard.h:179
 struct BGSHazard_IsFlagSet_Data
 {
     uint8_t  unk00[0x14];
@@ -3383,7 +3383,7 @@ bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t mask)
     return (BGSHazard_GetData()->flags & mask) != 0;
 }
 
-// @f4 0x140fbda90
+// @f4 0x140fbda90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 
@@ -3399,7 +3399,7 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t aiD
 }
 }   // namespace ns_BSTArray_MoveItems_Hazard
 
-// @f4 0x140fbdc00
+// @f4 0x140fbdc00  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3414,7 +3414,7 @@ void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
     array->elements.size -= count;
 }
 
-// @f4 0x142ab5380
+// @f4 0x142ab5380  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard();
@@ -3434,7 +3434,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard
 
-// @f4 0x142ab53b0
+// @f4 0x142ab53b0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3443,7 +3443,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab53c0
+// @f4 0x142ab53c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard();
@@ -3454,7 +3454,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard
 
-// @f4 0x142ab53d0
+// @f4 0x142ab53d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard();
@@ -3465,7 +3465,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard
 
-// @f4 0x142ab53e0
+// @f4 0x142ab53e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard();
@@ -3476,7 +3476,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
-// @f4 0x142ab53f0
+// @f4 0x142ab53f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard();
 
@@ -3485,7 +3485,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard);
 }
 
-// @f4 0x142ab5400
+// @f4 0x142ab5400  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard();
@@ -3496,7 +3496,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard
 
-// @f4 0x142ab5410
+// @f4 0x142ab5410  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard();
@@ -3507,7 +3507,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard
 
-// @f4 0x142ab5420
+// @f4 0x142ab5420  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Hazard {
 extern float DEG_1_Hazard;
 extern float DEG_15_Hazard;
@@ -3519,7 +3519,7 @@ void init_DEG_15_Hazard()
 }
 }   // namespace ns_init_DEG_15_Hazard
 
-// @f4 0x142ab5440
+// @f4 0x142ab5440  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_Hazard;
 extern float DEG_1_Hazard;
 
@@ -3528,7 +3528,7 @@ void init_DEG_1_Hazard()
     DEG_1_Hazard = DEG_TO_RAD_Hazard;
 }
 
-// @f4 0x142ab5460
+// @f4 0x142ab5460  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Hazard[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3537,7 +3537,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Hazard()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Hazard, 0);
 }
 
-// @f4 0x142ab54d0
+// @f4 0x142ab54d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Hazard {
 extern float fHk2BSScaleSC_Hazard;
 extern float fBS2HkScaleSC_Hazard;
@@ -3549,7 +3549,7 @@ void init_bhkConvert_fBS2HkScaleSC_Hazard()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Hazard
 
-// @f4 0x142ab54f0
+// @f4 0x142ab54f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Hazard {
 extern float DEG_15_Hazard;
 extern float fMaxAngleToConsiderForwardC_Hazard;
@@ -3560,7 +3560,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Hazard()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Hazard
 
-// @f4 0x142ab5510
+// @f4 0x142ab5510  bspathfinding/MovementDefines.h:205
 extern float DEG_1_Hazard;
 extern float fSmallAngleS_Hazard;
 
@@ -3569,7 +3569,7 @@ void init_Movement_Constants_fSmallAngleS_Hazard()
     fSmallAngleS_Hazard = DEG_1_Hazard;
 }
 
-// @f4 0x142ab5530
+// @f4 0x142ab5530  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Hazard {
 extern float DEG_1_Hazard;
 extern float fSmallAngleSpeedS_Hazard;
@@ -3580,7 +3580,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Hazard()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Hazard
 
-// @f4 0x142ab5550
+// @f4 0x142ab5550  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Hazard {
 extern float fBS2HkScaleSC_Hazard;
 extern float vBS2HkScaleSC_Hazard;
@@ -3596,7 +3596,7 @@ void init_bhkConvert_vBS2HkScaleSC_Hazard()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Hazard
 
-// @f4 0x142ab5580
+// @f4 0x142ab5580  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Hazard {
 extern float fHk2BSScaleSC_Hazard;
 extern float vHk2BSScaleSC_Hazard;

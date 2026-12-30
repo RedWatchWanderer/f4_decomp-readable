@@ -5,11 +5,11 @@
 #include "types/hkTrackerLayoutCalculator.h"
 #include "types/hkTrackerStringMapLayoutHandler.h"
 
-// @f4 0x141ac5340
+// @f4 0x141ac5340  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.cpp:68
 // src: PC_PDB_2019 0x141ac5340
 unsigned __int64 hkTrackerStringMapLayoutHandler::getSize(const hkTrackerTypeTreeNode*, hkTrackerLayoutCalculator*) { return 24; }
 
-// @f4 0x141ac5350
+// @f4 0x141ac5350  Havok/common/base/container/stringmap/hkstringmap.h:191
 void hkCachedHashMap_getCapacity();
 
 void hkStringMap_void_hkContainerHeapAllocator_getCapacity(void)
@@ -18,7 +18,7 @@ void hkStringMap_void_hkContainerHeapAllocator_getCapacity(void)
     return;
 }
 
-// @f4 0x141ac5360
+// @f4 0x141ac5360  Havok/common/base/container/stringmap/hkstringmap.h:130
 void hkCachedHashMap_getIterator_hkContainerHeapAllocator();
 
 void hkStringMap_void_hkContainerHeapAllocator_getIterator(void)
@@ -27,7 +27,7 @@ void hkStringMap_void_hkContainerHeapAllocator_getIterator(void)
     return;
 }
 
-// @f4 0x141ac5370
+// @f4 0x141ac5370  Havok/common/base/container/stringmap/hkstringmap.h:137
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey();
 
 void hkStringMap_void_hkContainerHeapAllocator_getKey(void)
@@ -36,7 +36,7 @@ void hkStringMap_void_hkContainerHeapAllocator_getKey(void)
     return;
 }
 
-// @f4 0x141ac5380
+// @f4 0x141ac5380  Havok/common/base/container/stringmap/hkstringmap.h:155
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_void_hkContainerHeapAllocator_getNext(void)
@@ -45,7 +45,7 @@ void hkStringMap_void_hkContainerHeapAllocator_getNext(void)
     return;
 }
 
-// @f4 0x141ac5390
+// @f4 0x141ac5390  Havok/common/base/container/stringmap/hkstringmap.h:143
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_void_hkContainerHeapAllocator_getValue(void)
@@ -54,7 +54,7 @@ void hkStringMap_void_hkContainerHeapAllocator_getValue(void)
     return;
 }
 
-// @f4 0x141ac53a0
+// @f4 0x141ac53a0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_void_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)

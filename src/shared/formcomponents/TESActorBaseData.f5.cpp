@@ -1,7 +1,7 @@
 // Functions of shared/formcomponents/TESActorBaseData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1429ab350
+// @f4 0x1429ab350  shared/formcomponents/TESActorBaseData.cpp:91
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);

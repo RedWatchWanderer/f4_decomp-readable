@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/TitleSequenceMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142acf290
+// @f4 0x142acf290  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -15,7 +15,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142acf2e0
+// @f4 0x142acf2e0  game/interface/menus/TitleSequenceMenu.cpp:16
 // dynamic initializer for 'g_TitleSequenceMenuFactory'  // src: PDB 1.10.155
 
 extern const char g_pTitleSequenceMenuNameA[];     // g_pTitleSequenceMenuNameA  // src: STRING "TitleSequenceMenu"

@@ -15,7 +15,7 @@
 #include "types/hknpCompositeShape.h"
 #include "shared/hknpCollisionQueryContext.h"
 
-// @f4 0x14165d860
+// @f4 0x14165d860  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape.cpp:75
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpExternMeshShape_rebuild {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -286,7 +286,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
 }   // namespace ns_hknpExternMeshShape_rebuild
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14165e0a0
+// @f4 0x14165e0a0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape.cpp:192
 namespace ns_hknpExternMeshShape_queryAabbImpl_hkArray {
 // src: RTTI
 struct hkcdSimdTree {
@@ -378,7 +378,7 @@ void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape,
 }
 }   // namespace ns_hknpExternMeshShape_queryAabbImpl_hkArray
 
-// @f4 0x14165e2c0
+// @f4 0x14165e2c0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape.cpp:232
 namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
 class hknpCollisionQueryCollector;
 struct hkcdSimdTree {
@@ -467,7 +467,7 @@ void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExt
 }
 }   // namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector
 
-// @f4 0x1416730d0
+// @f4 0x1416730d0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:746
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector {
 struct hknpCpuFeatures {
     unsigned int m_words[5];
@@ -923,7 +923,7 @@ namespace hkcdSimdTreeUtils {
 }
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector
 
-// @f4 0x14167be80
+// @f4 0x14167be80  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:761
 namespace hkcdDynamicTree
 {
 struct AnisotropicMetric;
@@ -1048,7 +1048,7 @@ void Tree<Storage>::copyTo(Destination& destination) const
 template void Tree<DynamicStorage32>::copyTo(Tree<DynamicStorage32>&) const;
 }
 
-// @f4 0x141684ff0
+// @f4 0x141684ff0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3 {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -1151,7 +1151,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3
 
-// @f4 0x14168d660
+// @f4 0x14168d660  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeInternals.h:48
 // Havok's g_vectorfConstants[HK_QUADREAL_MAX] (the table itself is not in the shared symbol map).
 extern const hkQuadFloat32 g_vectorfConstants_33_m128_f32_0;
 

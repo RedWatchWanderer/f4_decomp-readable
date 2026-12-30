@@ -7,7 +7,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 
-// @f4 0x1409b4050
+// @f4 0x1409b4050  game/ai/combat/CombatSharedPath.cpp:38
 namespace ns_CombatSharedPath_SendMovementRequest {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -76,7 +76,7 @@ bool CombatSharedPath::SendMovementRequest(Actor& arPartner, CombatMovementReque
 }
 }   // namespace ns_CombatSharedPath_SendMovementRequest
 
-// @f4 0x1409b4250
+// @f4 0x1409b4250  game/ai/combat/CombatSharedPath.cpp:69
 namespace ns_CombatSharedPath_CreatePartnerFollowPath {
 class BSPathingLocation {
 public:
@@ -143,7 +143,7 @@ CombatPath* CombatSharedPath::CreatePartnerFollowPath(Actor& arActor, Actor& arP
 }
 }   // namespace ns_CombatSharedPath_CreatePartnerFollowPath
 
-// @f4 0x1409b49c0
+// @f4 0x1409b49c0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatMovementRequestEvent {
 // CombatEventSource_IsRegistered_CombatMovementRequestEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatMovementRequestEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -266,7 +266,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatMovementRequestEven
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMovementRequestEvent
 
-// @f4 0x1409b4ac0
+// @f4 0x1409b4ac0  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatMovementRequestEvent {
 struct Callback;
 struct CombatEventSource;

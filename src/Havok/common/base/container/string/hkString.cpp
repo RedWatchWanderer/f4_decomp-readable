@@ -12,7 +12,7 @@
 #include <ctype.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141654760
+// @f4 0x141654760  Havok/common/base/container/string/hkString.cpp:52
 namespace ns_hkString_toUpper {
 // The engine's string type.
 class hkString
@@ -30,7 +30,7 @@ char hkString::toLower(char c)
 }
 }   // namespace ns_hkString_toUpper
 
-// @f4 0x141654780
+// @f4 0x141654780  Havok/common/base/container/string/hkString.cpp:58
 namespace ns_hkString_toLower {
 // addr: 0x141654780
 // src: REASONED: ASCII upper-to-lower fold on one byte; the address is unnamed in the symbol map.
@@ -43,7 +43,7 @@ unsigned char hkString_toLower(char c)
 }
 }   // namespace ns_hkString_toLower
 
-// @f4 0x1416547a0
+// @f4 0x1416547a0  Havok/common/base/container/string/hkString.cpp:91
 namespace ns_hkString_snprintf {
 extern _locale_t cLocale;
 
@@ -57,7 +57,7 @@ int hkString_snprintf(char* buf, int len, const char* fmt, ...)
 }
 }   // namespace ns_hkString_snprintf
 
-// @f4 0x1416547e0
+// @f4 0x1416547e0  Havok/common/base/container/string/hkString.cpp:66
 namespace ns_hkString_vsnprintf {
 extern void* cLocale;
 
@@ -67,7 +67,7 @@ int hkString_vsnprintf(char* buf, int len, const char* fmt, void* hkargs)
 }
 }   // namespace ns_hkString_vsnprintf
 
-// @f4 0x141654810
+// @f4 0x141654810  Havok/common/base/container/string/hkString.cpp:100
 extern _locale_t cLocale;
 
 int hkString_sprintf(char* buffer, const char* format, ...)
@@ -79,7 +79,7 @@ int hkString_sprintf(char* buffer, const char* format, ...)
     return result;
 }
 
-// @f4 0x141654840
+// @f4 0x141654840  Havok/common/base/container/string/hkString.cpp:109
 // addr: 0x141654840
 // src: reasoned name
 
@@ -88,13 +88,13 @@ int hkString_strCmp(const char* a, const char* b)
     return strcmp(a, b);
 }
 
-// @f4 0x141654870
+// @f4 0x141654870  Havok/common/base/container/string/hkString.cpp:116
 int hkString_strNcmp(const char* a, const char* b, uint32_t count)
 {
     return strncmp(a, b, count);
 }
 
-// @f4 0x141654880
+// @f4 0x141654880  Havok/common/base/container/string/hkString.cpp:123
 namespace ns_hkString_strCasecmp {
 uint8_t hkString_toLower(uint8_t);
 
@@ -118,7 +118,7 @@ int hkString_strCasecmp(const char* a, const char* b)
 }
 }   // namespace ns_hkString_strCasecmp
 
-// @f4 0x141654900
+// @f4 0x141654900  Havok/common/base/container/string/hkString.cpp:144
 namespace ns_hkString_strNcasecmp {
 char hkString_toLower(char ch);
 
@@ -144,7 +144,7 @@ int hkString::strNcasecmp(const char* a, const char* b, int n)
 }
 }   // namespace ns_hkString_strNcasecmp
 
-// @f4 0x141654990
+// @f4 0x141654990  Havok/common/base/container/string/hkString.cpp:167
 void hkString_strCpy(int64_t dst,char *src)
 {
   char value1;
@@ -158,7 +158,7 @@ void hkString_strCpy(int64_t dst,char *src)
   return;
 }
 
-// @f4 0x1416549c0
+// @f4 0x1416549c0  Havok/common/base/container/string/hkString.cpp:174
 namespace ns_hkString_strNcpy {
 // src: PC_PDB_2019 0x1416549c0
 
@@ -174,7 +174,7 @@ namespace hkString
 }
 }   // namespace ns_hkString_strNcpy
 
-// @f4 0x1416549e0
+// @f4 0x1416549e0  Havok/common/base/container/string/hkString.cpp:184
 namespace ns_hkString_strLen {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/String/hkString.h
 
@@ -192,7 +192,7 @@ int hkString::strLen(const char* src)
 }
 }   // namespace ns_hkString_strLen
 
-// @f4 0x141654a00
+// @f4 0x141654a00  Havok/common/base/container/string/hkString.cpp:190
 namespace ns_hkString_strCat {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/String/hkString.h
 
@@ -210,7 +210,7 @@ void hkString::strCat(char* dst, const char* src)
 }
 }   // namespace ns_hkString_strCat
 
-// @f4 0x141654a40
+// @f4 0x141654a40  Havok/common/base/container/string/hkString.cpp:197
 namespace ns_hkString_strNcat {
 // src: PC_PDB_2019 0x141654a40
 
@@ -228,7 +228,7 @@ void hkString::strNcat(char* dst, const char* src, int n)
 }
 }   // namespace ns_hkString_strNcat
 
-// @f4 0x141654a60
+// @f4 0x141654a60  Havok/common/base/container/string/hkString.cpp:207
 namespace ns_hkString_atoi {
 // src: PC_PDB_2019 0x141654a60
 //
@@ -244,7 +244,7 @@ int hkString::atoi(char const* in, int base)
 }
 }   // namespace ns_hkString_atoi
 
-// @f4 0x141654a80
+// @f4 0x141654a80  Havok/common/base/container/string/hkString.cpp:212
 namespace ns_hkString_atoll {
 extern _locale_t cLocale;
 
@@ -254,7 +254,7 @@ int64_t hkString_atoll(const char* in, int base)
 }
 }   // namespace ns_hkString_atoll
 
-// @f4 0x141654aa0
+// @f4 0x141654aa0  Havok/common/base/container/string/hkString.cpp:217
 namespace ns_hkString_atoull {
 // src: PC_PDB_2019 0x141654aa0
 // hkString::atoull
@@ -272,7 +272,7 @@ namespace hkString
 }
 }   // namespace ns_hkString_atoull
 
-// @f4 0x141654ac0
+// @f4 0x141654ac0  Havok/common/base/container/string/hkString.cpp:222
 namespace ns_hkString_atof {
 extern _locale_t cLocale;
 
@@ -282,7 +282,7 @@ float hkString_atof(const char* in)
 }
 }   // namespace ns_hkString_atof
 
-// @f4 0x141654af0
+// @f4 0x141654af0  Havok/common/base/container/string/hkString.cpp:227
 extern void (*imp_strstr)(void);
 
 void hkString_strStr(void)
@@ -291,7 +291,7 @@ void hkString_strStr(void)
     return;
 }
 
-// @f4 0x141654b00
+// @f4 0x141654b00  Havok/common/base/container/string/hkString.cpp:354
 namespace ns_hkString_findAllOccurrences {
 
 class hkMemoryAllocator
@@ -388,7 +388,7 @@ namespace hkString
 }
 }   // namespace ns_hkString_findAllOccurrences
 
-// @f4 0x141654bf0
+// @f4 0x141654bf0  Havok/common/base/container/string/hkString.cpp:232
 extern void (*imp_strchr)(void);
 
 void hkString_strChr(void)
@@ -397,7 +397,7 @@ void hkString_strChr(void)
     return;
 }
 
-// @f4 0x141654c00
+// @f4 0x141654c00  Havok/common/base/container/string/hkString.cpp:237
 namespace ns_hkString_strRchr {
 extern void (*imp_strrchr)(void);
 
@@ -408,7 +408,7 @@ void hkString_strRchr(void)
 }
 }   // namespace ns_hkString_strRchr
 
-// @f4 0x141654c10
+// @f4 0x141654c10  Havok/common/base/container/string/hkString.cpp:370
 bool* hkString_beginsWith(bool* result, const char* a, const char* b)
 {
     const char* end = b;
@@ -428,7 +428,7 @@ bool* hkString_beginsWith(bool* result, const char* a, const char* b)
     return result;
 }
 
-// @f4 0x141654c50
+// @f4 0x141654c50  Havok/common/base/container/string/hkString.cpp:382
 namespace ns_hkString_beginsWithCase {
 extern int (*imp_tolower)(int);
 
@@ -462,7 +462,7 @@ CompareResult* hkString_beginsWithCase(CompareResult* result, const char* a, con
 }
 }   // namespace ns_hkString_beginsWithCase
 
-// @f4 0x141654cc0
+// @f4 0x141654cc0  Havok/common/base/container/string/hkString.cpp:394
 namespace ns_hkString_endsWith {
 
 namespace hkString
@@ -492,7 +492,7 @@ namespace hkString
 }
 }   // namespace ns_hkString_endsWith
 
-// @f4 0x141654d50
+// @f4 0x141654d50  Havok/common/base/container/string/hkString.cpp:414
 namespace ns_hkString_endsWithCase {
 
 namespace hkString
@@ -522,7 +522,7 @@ namespace hkString
 }
 }   // namespace ns_hkString_endsWithCase
 
-// @f4 0x141654e10
+// @f4 0x141654e10  Havok/common/base/container/string/hkString.cpp:434
 namespace ns_hkString_lastIndexOf {
 extern "C" char* hkString_strRchr(const char* str, int c);
 
@@ -539,7 +539,7 @@ int hkString::lastIndexOf(const char* str, char c)
 }
 }   // namespace ns_hkString_lastIndexOf
 
-// @f4 0x141654ea0
+// @f4 0x141654ea0  Havok/common/base/container/string/hkString.cpp:243
 namespace ns_hkString_strDup_hkMemoryAllocator {
 uint32_t hkString_strLen();
 void* hkMemoryRouter_easyAlloc(void* array, uint32_t index);
@@ -554,7 +554,7 @@ void* hkString_strDup_hkMemoryAllocator(void* src, void* alloc)
 }
 }   // namespace ns_hkString_strDup_hkMemoryAllocator
 
-// @f4 0x141654ef0
+// @f4 0x141654ef0  Havok/common/base/container/string/hkString.cpp:260
 // src: PC_PDB_2019 0x141654ef0 (declaration types; members are read and written at byte offsets)
 
 int32_t hkString_strLen(uint8_t*);
@@ -572,7 +572,7 @@ uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* src, int32_t maxlen, uint8_
     return easyAlloc;
 }
 
-// @f4 0x141654f60
+// @f4 0x141654f60  Havok/common/base/container/string/hkString.cpp:251
 namespace ns_hkString_strFree_hkMemoryAllocator {
 void hkMemoryRouter_easyFree(void*, void*);
 
@@ -582,7 +582,7 @@ void hkString_strFree_hkMemoryAllocator(void* s, void* alloc)
 }
 }   // namespace ns_hkString_strFree_hkMemoryAllocator
 
-// @f4 0x141654f80
+// @f4 0x141654f80  Havok/common/base/container/string/hkString.cpp:255
 namespace ns_hkString_strFree {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -598,7 +598,7 @@ void hkString_strFree(uint64_t s)
 }
 }   // namespace ns_hkString_strFree
 
-// @f4 0x141654fb0
+// @f4 0x141654fb0  Havok/common/base/container/string/hkString.cpp:274
 namespace ns_hkString_strDup {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -614,7 +614,7 @@ void hkString_strDup(uint64_t src)
 }
 }   // namespace ns_hkString_strDup
 
-// @f4 0x141654fe0
+// @f4 0x141654fe0  Havok/common/base/container/string/hkString.cpp:279
 namespace ns_hkString_strNdup {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -644,7 +644,7 @@ void hkString_strNdup(void* src, uint32_t maxlen, void* value)
 }
 }   // namespace ns_hkString_strNdup
 
-// @f4 0x141655020
+// @f4 0x141655020  Havok/common/base/container/string/hkString.cpp:286
 uint8_t hkString_toLower(uint8_t character);
 
 char* hkString_strLwr(char* text)
@@ -661,7 +661,7 @@ char* hkString_strLwr(char* text)
     return original;
 }
 
-// @f4 0x141655060
+// @f4 0x141655060  Havok/common/base/container/string/hkString.cpp:298
 uint8_t hkString_toUpper(uint8_t character);
 
 char* hkString_strUpr(char* text)
@@ -678,7 +678,7 @@ char* hkString_strUpr(char* text)
     return original;
 }
 
-// @f4 0x1416550a0
+// @f4 0x1416550a0  Havok/common/base/container/string/hkString.cpp:333
 namespace ns_hkString_memCpy {
 void memcpy_2(void*, void*, uint64_t) throw();
 void hkString_memCpy(void* dst, void* __restrict src, uint32_t n)
@@ -687,7 +687,7 @@ void hkString_memCpy(void* dst, void* __restrict src, uint32_t n)
 }
 }   // namespace ns_hkString_memCpy
 
-// @f4 0x1416550b0
+// @f4 0x1416550b0  Havok/common/base/container/string/hkString.cpp:338
 namespace ns_hkString_memMove {
 // src: PC_PDB_2019 0x1416550b0
 
@@ -700,7 +700,7 @@ void memMove(void* dst, void const* src, int n)
 }
 }   // namespace ns_hkString_memMove
 
-// @f4 0x1416550c0
+// @f4 0x1416550c0  Havok/common/base/container/string/hkString.cpp:343
 namespace ns_hkString_memSet {
 void memset_2(void*, void*, uint64_t) throw();
 void hkString_memSet(void* dst, void* c, uint32_t n)
@@ -709,7 +709,7 @@ void hkString_memSet(void* dst, void* c, uint32_t n)
 }
 }   // namespace ns_hkString_memSet
 
-// @f4 0x1416550d0
+// @f4 0x1416550d0  Havok/common/base/container/string/hkString.cpp:463
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void hkString_memClear128(uint8_t* dest, int byteCount)
@@ -728,7 +728,7 @@ void hkString_memClear128(uint8_t* dest, int byteCount)
     }
 }
 
-// @f4 0x141655100
+// @f4 0x141655100  Havok/common/base/container/string/hkString.cpp:349
 namespace ns_hkString_memCmp {
 // src: PC_PDB_2019 (hkString, Havok string helpers)
 class hkString {
@@ -744,7 +744,7 @@ int hkString::memCmp(const void* buf1, const void* buf2, int n)
 }
 }   // namespace ns_hkString_memCmp
 
-// @f4 0x142ae0940
+// @f4 0x142ae0940  Havok/common/base/container/string/hkString.cpp:28
 namespace ns_init_cLocale {
 extern const char str_C[];
 extern _locale_t cLocale;

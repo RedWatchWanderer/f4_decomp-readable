@@ -20,7 +20,7 @@
 #include "types/LoadedInventoryModel.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14128ba20
+// @f4 0x14128ba20  game/interface/Inventory3DManager.cpp:1088
 namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent {
 class NiPoint2 {
 public:
@@ -101,7 +101,7 @@ void Inventory3DManager::HandleEvent(const MouseMoveEvent* apEvent)
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent
 
-// @f4 0x14128bf20
+// @f4 0x14128bf20  game/interface/Inventory3DManager.cpp:1242
 extern "C" void Inventory3DManager_RotateModel(void* self, void* value);
 
 struct Inventory3DManager_RotateStoredAmount_Struct {
@@ -120,7 +120,7 @@ extern "C" void Inventory3DManager_RotateStoredAmount(Inventory3DManager_RotateS
     }
 }
 
-// @f4 0x14128c410
+// @f4 0x14128c410  game/interface/Inventory3DManager.cpp:1295
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -457,7 +457,7 @@ void Inventory3DManager::CenterOnBoundCenter() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14128cf00
+// @f4 0x14128cf00  game/interface/Inventory3DManager.cpp:894
 namespace ns_Inventory3DManager_UpdateModelTransform {
 class NiPoint3 {
 public:
@@ -624,7 +624,7 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
 }
 }   // namespace ns_Inventory3DManager_UpdateModelTransform
 
-// @f4 0x14128d950
+// @f4 0x14128d950  game/interface/Inventory3DManager.cpp:1279
 namespace ns_Inventory3DManager_StartItemInterpolation {
 class NiQuaternion {
 public:
@@ -679,7 +679,7 @@ void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, R
 }
 }   // namespace ns_Inventory3DManager_StartItemInterpolation
 
-// @f4 0x14128f200
+// @f4 0x14128f200  game/interface/Inventory3DManager.cpp:629
 namespace ns_Inventory3DManager_lambda_cf545824_operator_call {
 class MemoryManager {
 public:
@@ -860,7 +860,7 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 }
 }   // namespace ns_Inventory3DManager_lambda_cf545824_operator_call
 
-// @f4 0x141290790
+// @f4 0x141290790  shared/misc/GlobalFunc.h:138
 namespace ns_BinarySearch_lambda_21a0c683 {
 extern float fInventory3DMinScreenThreshold_uValue_str;
 struct InventoryScreenX {
@@ -890,7 +890,7 @@ template<> float BinarySearch(float aMin, float aMax, float aGranularity, const 
 }
 }   // namespace ns_BinarySearch_lambda_21a0c683
 
-// @f4 0x141290a50
+// @f4 0x141290a50  shared/misc/GlobalFunc.h:138
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BinarySearch_lambda_a2d81d79 {
@@ -948,7 +948,7 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const ScreenHeigh
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141290bb0
+// @f4 0x141290bb0  shared/misc/GlobalFunc.h:138
 namespace ns_BinarySearch_lambda_ef5de1e7 {
 struct LoadedInventoryModel {
     unsigned char boundsState[0x34];

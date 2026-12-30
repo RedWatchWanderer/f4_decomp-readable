@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14292a150
+// @f4 0x14292a150  bssystemmonitor/BSSystemMonitorMessage.cpp:251
 // A small record whose string field is copied in from a caller-supplied source.
 struct NameRecord {
     int count;        // +0x00
@@ -28,7 +28,7 @@ NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* source
     return this;
 }
 
-// @f4 0x14292a210
+// @f4 0x14292a210  bssystemmonitor/BSSystemMonitorMessage.cpp:271
 struct Version {
     uint32_t major;  // 00
     uint32_t minor;  // 04
@@ -44,7 +44,7 @@ Version* BSSystemMonitorMessageNewSession_ctor(Version* version)
     return version;
 }
 
-// @f4 0x14292a230
+// @f4 0x14292a230  bssystemmonitor/BSSystemMonitorMessage.cpp:278
 namespace ns_BSSystemMonitorMessageNewSession_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
@@ -57,7 +57,7 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageNewSession_DoEndianConvert
 
-// @f4 0x14292a2a0
+// @f4 0x14292a2a0  bssystemmonitor/BSSystemMonitorMessage.cpp:286
 namespace ns_BSSystemMonitorMessageRequest_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
@@ -72,7 +72,7 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageRequest_DoEndianConvert
 
-// @f4 0x14292a330
+// @f4 0x14292a330  bssystemmonitor/BSSystemMonitorMessage.cpp:296
 namespace ns_BSSystemMonitorMessageRequestScreenShot_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
@@ -85,7 +85,7 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageRequestScreenShot_DoEndianConvert
 
-// @f4 0x14292a3a0
+// @f4 0x14292a3a0  bssystemmonitor/BSSystemMonitorMessage.cpp:305
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -98,7 +98,7 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[13], bytes[14]);
 }
 
-// @f4 0x14292a430
+// @f4 0x14292a430  bssystemmonitor/BSSystemMonitorMessage.cpp:315
 namespace ns_BSSystemMonitorMessageReplyMemoryStats_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
@@ -115,7 +115,7 @@ void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageReplyMemoryStats_DoEndianConvert
 
-// @f4 0x14292a4f0
+// @f4 0x14292a4f0  bssystemmonitor/BSSystemMonitorMessage.cpp:326
 namespace ns_BSSystemMonitorMessageVRAMHeapStats_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
@@ -132,7 +132,7 @@ void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageVRAMHeapStats_DoEndianConvert
 
-// @f4 0x14292a5b0
+// @f4 0x14292a5b0  bssystemmonitor/BSSystemMonitorMessage.cpp:337
 namespace ns_BSSystemMonitorMessageVRAMAllocation_DoEndianConvert {
 // src: PC_PDB_2019 0x14292a5b0
 
@@ -182,7 +182,7 @@ void BSSystemMonitorMessageVRAMAllocation::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageVRAMAllocation_DoEndianConvert
 
-// @f4 0x14292a6d0
+// @f4 0x14292a6d0  bssystemmonitor/BSSystemMonitorMessage.cpp:351
 namespace ns_BSSystemMonitorMessageVRAMFree_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
@@ -197,7 +197,7 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageVRAMFree_DoEndianConvert
 
-// @f4 0x14292a760
+// @f4 0x14292a760  bssystemmonitor/BSSystemMonitorMessage.cpp:361
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -212,7 +212,7 @@ void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
     std::swap(bytes[17], bytes[18]);
 }
 
-// @f4 0x14292a820
+// @f4 0x14292a820  bssystemmonitor/BSSystemMonitorMessage.cpp:372
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf6Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -229,7 +229,7 @@ void ReverseByteOrderOf6Dwords(uint8_t* bytes) {
     std::swap(bytes[21], bytes[22]);
 }
 
-// @f4 0x14292a900
+// @f4 0x14292a900  bssystemmonitor/BSSystemMonitorMessage.cpp:384
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf7Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -248,7 +248,7 @@ void ReverseByteOrderOf7Dwords(uint8_t* bytes) {
     std::swap(bytes[25], bytes[26]);
 }
 
-// @f4 0x14292aa00
+// @f4 0x14292aa00  bssystemmonitor/BSSystemMonitorMessage.cpp:397
 namespace endian_record {
 struct Record {
     uint32_t prefix[3];
@@ -279,7 +279,7 @@ void SwapRecordEndianness(endian_record::Record* record) {
     ReverseBytes(record->trailingValues[3]);
 }
 
-// @f4 0x14292ac90
+// @f4 0x14292ac90  bssystemmonitor/BSSystemMonitorMessage.cpp:410
 namespace ns_BSSystemMonitorMessageRequestMemoryCapture_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
@@ -292,7 +292,7 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageRequestMemoryCapture_DoEndianConvert
 
-// @f4 0x14292ad00
+// @f4 0x14292ad00  bssystemmonitor/BSSystemMonitorMessage.cpp:418
 static inline void SwapBytes(uint8_t* a, uint8_t* b)
 {
     uint8_t temp = *a;
@@ -316,7 +316,7 @@ void BSSystemMonitorMessageMemoryCaptureBegin_DoEndianConvert(uint8_t* data)
     SwapBytes(&data[33], &data[34]);
 }
 
-// @f4 0x14292ade0
+// @f4 0x14292ade0  bssystemmonitor/BSSystemMonitorMessage.cpp:429
 namespace ns_BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert {
 struct BSSystemMonitorMessageMemoryCaptureContainer
 {
@@ -429,7 +429,7 @@ void BSSystemMonitorMessageMemoryCaptureContainer::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert
 
-// @f4 0x14292aea0
+// @f4 0x14292aea0  bssystemmonitor/BSSystemMonitorMessage.cpp:439
 namespace ns_BSSystemMonitorMessageMemoryCaptureModule_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
 struct SwappedHeader {
@@ -463,7 +463,7 @@ void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureModule_DoEndianConvert
 
-// @f4 0x14292af50
+// @f4 0x14292af50  bssystemmonitor/BSSystemMonitorMessage.cpp:448
 namespace ns_BSSystemMonitorMessageMemoryCaptureMisc_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
 struct SwappedHeader {
@@ -497,7 +497,7 @@ void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureMisc_DoEndianConvert
 
-// @f4 0x14292b000
+// @f4 0x14292b000  bssystemmonitor/BSSystemMonitorMessage.cpp:457
 namespace ns_BSSystemMonitorMessageMemoryCaptureAddressSpace_DoEndianConvert {
 // src: PC_PDB_2019 0x14292b000
 
@@ -565,7 +565,7 @@ void BSSystemMonitorMessageMemoryCaptureAddressSpace::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureAddressSpace_DoEndianConvert
 
-// @f4 0x14292b130
+// @f4 0x14292b130  bssystemmonitor/BSSystemMonitorMessage.cpp:468
 namespace ns_BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert {
 struct BSSystemMonitorMessageMemoryCaptureReserve {
     uint8_t unk00;
@@ -624,7 +624,7 @@ void BSSystemMonitorMessageMemoryCaptureReserve::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert
 
-// @f4 0x14292b210
+// @f4 0x14292b210  bssystemmonitor/BSSystemMonitorMessage.cpp:478
 namespace ns_BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert {
 struct BSSystemMonitorMessageMemoryCapturePool {
     uint8_t data[0xa4];
@@ -659,7 +659,7 @@ void BSSystemMonitorMessageMemoryCapturePool::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert
 
-// @f4 0x14292b330
+// @f4 0x14292b330  bssystemmonitor/BSSystemMonitorMessage.cpp:489
 namespace ns_BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert {
 __forceinline void SwapBytes(uint8_t& left, uint8_t& right) {
     uint8_t temp = left;
@@ -694,7 +694,7 @@ void BSSystemMonitorMessageMemoryCaptureWalkingBlocks::BSSystemMonitorMessageMem
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert
 
-// @f4 0x14292b3f0
+// @f4 0x14292b3f0  bssystemmonitor/BSSystemMonitorMessage.cpp:499
 namespace ns_BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert {
 struct Block
 {
@@ -739,7 +739,7 @@ void Block::EndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert
 
-// @f4 0x14292b460
+// @f4 0x14292b460  bssystemmonitor/BSSystemMonitorMessage.cpp:509
 // Exchanges two bytes.
 inline void SwapByte(uint8_t& a, uint8_t& b)
 {
@@ -789,7 +789,7 @@ void BSSystemMonitorMessageMemoryCaptureOverlayBlocks_DoEndianConvert(SwapTable*
     }
 }
 
-// @f4 0x14292b570
+// @f4 0x14292b570  bssystemmonitor/BSSystemMonitorMessage.cpp:520
 namespace ns_BSSystemMonitorMessageMemoryCaptureEnd_DoEndianConvert {
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
@@ -802,7 +802,7 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureEnd_DoEndianConvert
 
-// @f4 0x14292b5e0
+// @f4 0x14292b5e0  bssystemmonitor/BSSystemMonitorMessage.cpp:535
 struct Request {
     uint32_t kind;   // 00
     uint32_t a;      // 04
@@ -827,7 +827,7 @@ Request* BSSystemMonitorMessagePageFault_ctor(Request* request, void* x, void* y
     return request;
 }
 
-// @f4 0x14292b620
+// @f4 0x14292b620  bssystemmonitor/BSSystemMonitorMessage.cpp:543
 namespace ns_BSSystemMonitorMessagePageFault_DoEndianConvert {
 // src: PC_PDB_2019 0x14292b620
 
@@ -901,7 +901,7 @@ void BSSystemMonitorMessagePageFault::DoEndianConvert()
 }
 }   // namespace ns_BSSystemMonitorMessagePageFault_DoEndianConvert
 
-// @f4 0x14292b7d0
+// @f4 0x14292b7d0  bssystemmonitor/BSSystemMonitorMessage.cpp:21
 namespace ns_Swap {
 // Swaps two bytes.
 void Swap(uint8_t* apcA, uint8_t* apcB)
@@ -912,10 +912,10 @@ void Swap(uint8_t* apcA, uint8_t* apcB)
 }
 }   // namespace ns_Swap
 
-// @f4 0x14292b7f0
+// @f4 0x14292b7f0  bssystemmonitor/BSSystemMonitorMessage.cpp:32
 inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap32(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
 
-// @f4 0x14292b820
+// @f4 0x14292b820  bssystemmonitor/BSSystemMonitorMessage.cpp:42
 // Reverses the eight bytes of the buffer in place.
 void Swap64(uint8_t* a)
 {

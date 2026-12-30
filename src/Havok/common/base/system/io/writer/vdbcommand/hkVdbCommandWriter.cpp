@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141a9e000
+// @f4 0x141a9e000  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:29
 namespace ns_hkVdbCommandWriter_flush {
 struct hkVdbCommandWriter
 {
@@ -24,7 +24,7 @@ void hkVdbCommandWriter_flush(hkVdbCommandWriter* self)
 }
 }   // namespace ns_hkVdbCommandWriter_flush
 
-// @f4 0x141a9e020
+// @f4 0x141a9e020  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:24
 namespace ns_hkVdbCommandWriter_dtor {
 struct Object;
 
@@ -69,7 +69,7 @@ void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
 }
 }   // namespace ns_hkVdbCommandWriter_dtor
 
-// @f4 0x141a9e090
+// @f4 0x141a9e090  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:37
 namespace ns_hkVdbCommandWriter_isOk {
 struct Object;
 struct hkStreamWriter;
@@ -97,7 +97,7 @@ void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkVdbCommandWriter_isOk
 
-// @f4 0x141a9e0c0
+// @f4 0x141a9e0c0  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:45
 
 template <class T> static inline T min2(T a, T b) { return a < b ? a : b; }
 
@@ -136,7 +136,7 @@ int hkVdbCommandWriter::write(const void* buf, int nbytes)
     return written;
 }
 
-// @f4 0x141a9e270
+// @f4 0x141a9e270  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerDebugAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -167,7 +167,7 @@ void hkArray_char_hkContainerDebugAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkArray_char_hkContainerDebugAllocator_dtor
 
-// @f4 0x141a9e2d0
+// @f4 0x141a9e2d0  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -211,7 +211,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkVdbCommandWriter_scalar_deleting_dtor
 
-// @f4 0x141a9e390
+// @f4 0x141a9e390  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerDebugAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly

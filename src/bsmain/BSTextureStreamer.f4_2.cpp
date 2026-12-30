@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "types/BSThread.h"
 
-// @f4 0x141cb30c0
+// @f4 0x141cb30c0  bsmain/BSTextureStreamer.cpp:1470
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern void BSResource_UnregisterClearArchiveRegistryEventSink(void *);

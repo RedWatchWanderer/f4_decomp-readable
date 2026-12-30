@@ -18,7 +18,7 @@
 #include "types/AnimationFileManagerSingleton.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140ea1400
+// @f4 0x140ea1400  game/ai/PlayerCharacter.cpp:7770
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_InitiateSitSleepPackage {
@@ -647,7 +647,7 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140ebb890
+// @f4 0x140ebb890  game/ai/PlayerCharacter.cpp:12415
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_SwitchBehaviorGraph {

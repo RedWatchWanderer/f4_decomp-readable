@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <utility>
 
-// @f4 0x1413b6270
+// @f4 0x1413b6270  bsscript/bsscripttypetraitsobject.inl:44
 struct _1413b6270_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -147,7 +147,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
     return out;
 }
 
-// @f4 0x1413b6ac0
+// @f4 0x1413b6ac0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest {
 // The object the native function is bound to.
 struct Self_1413b6ac0;
@@ -215,7 +215,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(Variable_14
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest
 
-// @f4 0x1413b6de0
+// @f4 0x1413b6de0  bsscript/bsscriptnativefunctionimpl.inl:83
 class BGSScene;
 
 namespace BSScript {

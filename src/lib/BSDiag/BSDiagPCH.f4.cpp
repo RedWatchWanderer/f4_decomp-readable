@@ -3,7 +3,7 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x142b51200
+// @f4 0x142b51200  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_BSDiagPCH {
 // The runtime's locale identifier, whose constructor is imported from the C++ runtime DLL.
 namespace std
@@ -36,7 +36,7 @@ void init_std_num_put_id_wchar_t_BSDiagPCH()
 }
 }   // namespace ns_init_std_num_put_id_char_BSDiagPCH
 
-// @f4 0x142b51210
+// @f4 0x142b51210  VC/xlocmon:232
 namespace ns_init_std_num_put_id_wchar_t_BSDiagPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std

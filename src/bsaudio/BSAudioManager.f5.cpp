@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "types/BSAudio.h"
 
-// @f4 0x141ae0280
+// @f4 0x141ae0280  bsaudio/BSAudioManager.cpp:958
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

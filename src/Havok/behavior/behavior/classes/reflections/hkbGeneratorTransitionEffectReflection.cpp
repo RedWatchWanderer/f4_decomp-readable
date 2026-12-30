@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de40d0
+// @f4 0x141de40d0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:196
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbGeneratorTransitionEffect(void* apThis)
 		hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de40f0
+// @f4 0x141de40f0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:202
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbGeneratorTransitionEffect(hkbGeneratorTransitionEffec
 }
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffect
 
-// @f4 0x141de4100
+// @f4 0x141de4100  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:206
 namespace ns_getVtablehkbGeneratorTransitionEffect {
 // src: REASONED - constructs an hkbGeneratorTransitionEffect on the stack (zeroed finish flag) and
 // returns the pointer-sized field at its start.
@@ -58,7 +58,7 @@ void *getVtablehkbGeneratorTransitionEffect()
 }
 }   // namespace ns_getVtablehkbGeneratorTransitionEffect
 
-// @f4 0x142afc820
+// @f4 0x142afc820  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:186
 extern unsigned char hkbGeneratorTransitionEffect_Members[];
 extern unsigned char hkbGeneratorTransitionEffectEnums[];
 extern unsigned char hkbGeneratorTransitionEffect_Default[];
@@ -72,7 +72,7 @@ void init_hkbGeneratorTransitionEffectClass()
     hkClass_ctor(hkbGeneratorTransitionEffectClass, "hkbGeneratorTransitionEffect", hkbTransitionEffectClass, 216, 0, 0, hkbGeneratorTransitionEffectEnums, 3, hkbGeneratorTransitionEffect_Members, 15, hkbGeneratorTransitionEffect_Default, 0, 0, 3);
 }
 
-// @f4 0x142afc8a0
+// @f4 0x142afc8a0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:228
 extern const char* hkbGeneratorTransitionEffectTypeInfo;
 extern const char* hkbGeneratorTransitionEffectTypeInfo_m_scopedName;
 extern void* hkbGeneratorTransitionEffectTypeInfo_m_finishLoadedObjectFunction;

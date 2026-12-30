@@ -38,7 +38,7 @@
 #include "types/BSInputDeviceManager.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b178e0
+// @f4 0x140b178e0  game/interface/menus/ExamineMenu.cpp:504
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -503,7 +503,7 @@ ExamineMenu::ExamineMenu(WorkbenchMenuBase::HighlightMode aeHighlightMode)
 }
 }   // namespace ns_ExamineMenu_ctor_WorkbenchMenuBase
 
-// @f4 0x140b17b00
+// @f4 0x140b17b00  game/interface/menus/ExamineMenu.cpp:584
 namespace ns_ExamineMenu_dtor {
 class UI {
 public:
@@ -759,7 +759,7 @@ ExamineMenu::~ExamineMenu() {
 }
 }   // namespace ns_ExamineMenu_dtor
 
-// @f4 0x140b19860
+// @f4 0x140b19860  game/interface/menus/ExamineMenu.cpp:3441
 namespace ns_ExamineMenu_CreateAutoBuildArray {
 class TESBoundObject;
 class ExamineMenu;
@@ -927,7 +927,7 @@ unsigned int ExamineMenu::CreateAutoBuildArray(Scaleform::GFx::Value& tmpArray)
 }
 }   // namespace ns_ExamineMenu_CreateAutoBuildArray
 
-// @f4 0x140b1ec30
+// @f4 0x140b1ec30  game/interface/menus/ExamineMenu.cpp:3402
 namespace ns_ExamineMenu_ConsumeSelectedItems {
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -1138,7 +1138,7 @@ void ExamineMenu::ConsumeSelectedItems(bool abAutobuild, const BGSSoundDescripto
 }
 }   // namespace ns_ExamineMenu_ConsumeSelectedItems
 
-// @f4 0x140b1edc0
+// @f4 0x140b1edc0  game/interface/menus/ExamineMenu.cpp:3546
 namespace ns_ExamineMenu_UpdateItemCard {
 namespace Scaleform {
 namespace GFx {
@@ -1425,7 +1425,7 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
 }
 }   // namespace ns_ExamineMenu_UpdateItemCard
 
-// @f4 0x140b213c0
+// @f4 0x140b213c0  game/interface/menus/ExamineMenu.cpp:4227
 namespace ns_ExamineMenu_ShouldShowModSlot {
 
 
@@ -1591,7 +1591,7 @@ bool ExamineMenu::ShouldShowModSlot(const BGSKeyword* apKeyword)
 }
 }   // namespace ns_ExamineMenu_ShouldShowModSlot
 
-// @f4 0x140b29550
+// @f4 0x140b29550  game/interface/InventoryUserUIInterface.h:311
 namespace ns_ExamineMenu_lambda_14f0d974_operator_call {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

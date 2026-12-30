@@ -13,7 +13,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141c57850
+// @f4 0x141c57850  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:104
 #pragma push_macro("NI_INFINITY")
 namespace ns_NiParticleSystem_Do_UpdateSystem {
 #define NI_INFINITY 3.402823466e+38F
@@ -256,7 +256,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
 }   // namespace ns_NiParticleSystem_Do_UpdateSystem
 #pragma pop_macro("NI_INFINITY")
 
-// @f4 0x141c57fa0
+// @f4 0x141c57fa0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:368
 namespace ns_NiParticleSystem_FindMinBeginKeyTimeRecursive {
 class NiNode;
 struct NiRTTI
@@ -378,7 +378,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(NiAVObject* pkObject, float&
 }
 }   // namespace ns_NiParticleSystem_FindMinBeginKeyTimeRecursive
 
-// @f4 0x142af23b0
+// @f4 0x142af23b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticleSystem;
@@ -394,7 +394,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticleSystem()
     ISQRT_ADDITIVE_CONSTANT_NiParticleSystem = result;
 }
 
-// @f4 0x142af23d0
+// @f4 0x142af23d0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

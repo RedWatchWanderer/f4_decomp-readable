@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1414d2120
+// @f4 0x1414d2120  Havok/physics/physics/dynamics/motion/hknpMotionUtil.inl:126
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionUtil_predictMotionTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -49,7 +49,7 @@ void hknpMotionUtil::_predictMotionTransform(const hkSimdFloat32& deltaTime, con
 }   // namespace ns_hknpMotionUtil_predictMotionTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414d2260
+// @f4 0x1414d2260  Havok/physics/physics/dynamics/motion/hknpMotionUtil.inl:152
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionUtil_reconstructMotionTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS

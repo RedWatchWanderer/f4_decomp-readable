@@ -29,7 +29,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c80c40
+// @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
 uint64_t NiObject_CopyMembers();
 class NiObject {
@@ -103,7 +103,7 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
 }
 }   // namespace ns_NiPSysCollider_CopyMembers
 
-// @f4 0x141c80cd0
+// @f4 0x141c80cd0  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:147
 namespace ns_NiPSysCollider_LoadBinary {
 // NiPSysCollider::LoadBinary (vtable slot 27): loads the base object data,
 // the bounce factor, the spawn/die flags and three links.
@@ -161,7 +161,7 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 }
 }   // namespace ns_NiPSysCollider_LoadBinary
 
-// @f4 0x141c80d90
+// @f4 0x141c80d90  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:164
 namespace ns_NiPSysCollider_LinkObject {
 uint64_t NiObject_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
@@ -207,7 +207,7 @@ uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 }
 }   // namespace ns_NiPSysCollider_LinkObject
 
-// @f4 0x141c80e00
+// @f4 0x141c80e00  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:174
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
 struct NiPSysCollider_RegisterStreamables_Sub {
@@ -239,7 +239,7 @@ extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStream
     return true;
 }
 
-// @f4 0x141c80e50
+// @f4 0x141c80e50  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:189
 // NiPSysCollider_SaveBinary: 189 bytes, NiPSysCollider, virtual function slot 30 (src: RTTI).
 
 // The byte sink reached through the context object. src: virtual call at +0x30 on the
@@ -312,7 +312,7 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
     ctx->WriteObject(self->p38);
 }
 
-// @f4 0x141c81020
+// @f4 0x141c81020  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:46
 namespace ns_NiPSysCollider_Resolve {
 struct NiPSysCollider
 {
@@ -378,7 +378,7 @@ void* NiPSysCollider_Resolve(Container* container, double fInitialTime, double f
 }
 }   // namespace ns_NiPSysCollider_Resolve
 
-// @f4 0x141c81060
+// @f4 0x141c81060  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:65
 namespace ns_NiPSysCollider_Update {
 
 struct Body { char pad[0x20]; void* shapeKey; };
@@ -503,7 +503,7 @@ void NiPSysCollider::Update(void* fTime, NiPSysData* pkData, uint16_t usCurParti
 }
 }   // namespace ns_NiPSysCollider_Update
 
-// @f4 0x141c81110
+// @f4 0x141c81110  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:102
 namespace ns_NiPSysCollider_ProcessClone {
 class NiCloningProcess;
 class NiObject;
@@ -631,7 +631,7 @@ void NiPSysCollider::ProcessClone(NiCloningProcess &kCloning) {
 }
 }   // namespace ns_NiPSysCollider_ProcessClone
 
-// @f4 0x141c812b0
+// @f4 0x141c812b0  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:34
 namespace ns_NiPSysCollider_ctor_float {
 // src: PC_PDB_2019 0x141c812b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -686,7 +686,7 @@ NiPSysCollider::NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnC
 }
 }   // namespace ns_NiPSysCollider_ctor_float
 
-// @f4 0x141c81350
+// @f4 0x141c81350  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:41
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -780,7 +780,7 @@ void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
 }
 }   // namespace ns_NiPSysCollider_scalar_deleting_dtor
 
-// @f4 0x141c81440
+// @f4 0x141c81440  gamebryo/corelibs/niparticle/NiPSysCollider.h:36
 namespace ns_NiPSysCollider_GetRTTI {
 extern const NiRTTI NiPSysCollider_ms_RTTI;
 
@@ -796,7 +796,7 @@ const NiRTTI* NiPSysCollider::GetRTTI() const
 }
 }   // namespace ns_NiPSysCollider_GetRTTI
 
-// @f4 0x142af41c0
+// @f4 0x142af41c0  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysCollider_ms_RTTI;

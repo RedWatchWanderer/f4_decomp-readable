@@ -3,7 +3,7 @@
 #include "MagicTarget.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140c52a00
+// @f4 0x140c52a00  game/magic/ActorMagicCaster.cpp:454
 namespace ns_ActorMagicCaster_InterruptCastImpl {
 class ActorValueInfo;
 class MagicItem;
@@ -122,7 +122,7 @@ void ActorMagicCaster::InterruptCastImpl(bool abRefund)
 }
 }   // namespace ns_ActorMagicCaster_InterruptCastImpl
 
-// @f4 0x140c53360
+// @f4 0x140c53360  game/magic/ActorMagicCaster.cpp:966
 namespace ns_ActorMagicCaster_CheckCast {
 struct ActorValueInfo;
 struct EffectItem;

@@ -15,7 +15,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hknpMaterialLibrary.h"
 
-// @f4 0x141f8aaa0
+// @f4 0x141f8aaa0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:30
 namespace ns_hknpBallGun_ctor_int {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -108,7 +108,7 @@ hknpBallGun::hknpBallGun(int numBullets, unsigned int raiseContactEvents)
 }
 }   // namespace ns_hknpBallGun_ctor_int
 
-// @f4 0x141f8ab70
+// @f4 0x141f8ab70  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:43
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpBallGun_ctor_hkFinishLoadedObjectFlag {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -255,7 +255,7 @@ hknpBallGun::hknpBallGun(hkFinishLoadedObjectFlag flag) : hknpFirstPersonGun(fla
 }   // namespace ns_hknpBallGun_ctor_hkFinishLoadedObjectFlag
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f8abf0
+// @f4 0x141f8abf0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:56
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpBallGun_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -510,7 +510,7 @@ hknpBallGun::~hknpBallGun()
 }   // namespace ns_hknpBallGun_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f8ad10
+// @f4 0x141f8ad10  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:84
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpBallGun_fireGun {

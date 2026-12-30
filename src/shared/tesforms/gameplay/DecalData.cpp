@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-// @f4 0x1404c48c0
+// @f4 0x1404c48c0  shared/tesforms/gameplay/DecalData.cpp:31
 // src: reasoned name - init of a bounds/limits record, returns the object
 
 struct DecalData {
@@ -39,13 +39,13 @@ DecalData* DecalData_ctor(DecalData* self)
     return self;
 }
 
-// @f4 0x1404c4910
+// @f4 0x1404c4910  shared/tesforms/gameplay/DecalData.cpp:46
 // Does nothing (an empty override or callback).
 void DecalData_dtor()
 {
 }
 
-// @f4 0x1404c4920
+// @f4 0x1404c4920  shared/tesforms/gameplay/DecalData.cpp:63
 void DecalData_Copy(uint64_t self, uint64_t apCopy)
 {
     if (!(apCopy == 0)) {
@@ -62,7 +62,7 @@ void DecalData_Copy(uint64_t self, uint64_t apCopy)
     }
 }
 
-// @f4 0x1404c4960
+// @f4 0x1404c4960  shared/tesforms/gameplay/DecalData.cpp:51
 class DecalData;
 class TESFile;
 bool TESFile_GetChunkData_uint(TESFile* file, void* destination, uint32_t maxSize);
@@ -74,7 +74,7 @@ bool LoadDecalData(DecalData& decal, TESFile* apFile)
     return TESFile_GetChunkData_uint(apFile, &decal, decalDataSize);
 }
 
-// @f4 0x1429d0be0
+// @f4 0x1429d0be0  shared/tesforms/gameplay/DecalData.cpp:26
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

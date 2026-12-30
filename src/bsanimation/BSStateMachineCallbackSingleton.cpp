@@ -12,7 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "types/BSStateMachineCallbackSingleton.h"
 
-// @f4 0x141710380
+// @f4 0x141710380  bsanimation/BSStateMachineCallbackSingleton.cpp:16
 namespace ns_BSStateMachineCallbackSingleton_ctor {
 extern void* IStateMachineCallbackSingleton_vftable[]; // ??_7IStateMachineCallbackSingleton@@6B@
 extern void* BSStateMachineCallbackSingleton_vftable[]; // ??_7BSStateMachineCallbackSingleton@@6B@
@@ -48,7 +48,7 @@ BSStateMachineCallbackSingleton* BSStateMachineCallbackSingleton::BSStateMachine
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_ctor
 
-// @f4 0x1417103d0
+// @f4 0x1417103d0  bsanimation/BSStateMachineCallbackSingleton.cpp:20
 namespace ns_BSStateMachineCallbackSingleton_dtor {
 struct BSStateMachineCallbackSingleton;
 
@@ -67,7 +67,7 @@ void BSStateMachineCallbackSingleton_dtor(BSStateMachineCallbackSingleton* apThi
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_dtor
 
-// @f4 0x1417103f0
+// @f4 0x1417103f0  bsanimation/BSStateMachineCallbackSingleton.cpp:24
 namespace ns_BSStateMachineCallbackSingleton_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern "C" uint64_t IStateMachineCallbackSingleton_pInstance;
@@ -86,7 +86,7 @@ extern "C" void BSStateMachineCallbackSingleton_KillSDM()
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_KillSDM
 
-// @f4 0x141710430
+// @f4 0x141710430  bsanimation/BSStateMachineCallbackSingleton.cpp:32
 namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl {
 void* BShkbAnimationGraphHelpers_GetGraphFromContext(void* object);
 void BShkbAnimationGraph_PushSpeedContour(void* destination, void* source, void* object);
@@ -108,7 +108,7 @@ void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingle
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl
 
-// @f4 0x141710480
+// @f4 0x141710480  bsanimation/BSStateMachineCallbackSingleton.cpp:42
 namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl {
 struct StateMachine;
 struct StateHandler;
@@ -143,7 +143,7 @@ void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactiva
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl
 
-// @f4 0x1417104e0
+// @f4 0x1417104e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSStateMachineCallbackSingleton_lambda_872be271_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -165,7 +165,7 @@ bool BSStateMachineCallbackSingleton_lambda_872be271_operator_call(HandleOwner* 
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_lambda_872be271_operator_call
 
-// @f4 0x141710570
+// @f4 0x141710570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -185,7 +185,7 @@ bool BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call(void* context
 }
 }   // namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call
 
-// @f4 0x1417105c0
+// @f4 0x1417105c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -265,7 +265,7 @@ void* ScalarDeletingDestructor(IStateMachineCallbackSingleton* object, unsigned 
 }
 }   // namespace ns_IStateMachineCallbackSingleton_scalar_deleting_dtor
 
-// @f4 0x1417107a0
+// @f4 0x1417107a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSStateMachineCallbackSingleton {
 
 extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
@@ -286,7 +286,7 @@ void BSStateMachineCallbackSingletonSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSStateMachineCallbackSingleton
 
-// @f4 0x1417107d0
+// @f4 0x1417107d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSStateMachineCallbackSingleton {
 
 extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton_global;  // the singleton, constructed in a static buffer
@@ -307,7 +307,7 @@ void BSStateMachineCallbackSingletonSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSStateMachineCallbackSingleton
 
-// @f4 0x142ae11e0
+// @f4 0x142ae11e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSStateMachineCallbackSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

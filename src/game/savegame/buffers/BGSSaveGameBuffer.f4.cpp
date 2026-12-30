@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "shared/BGSSaveLoadBuffer.h"
 
-// @f4 0x140d0a110
+// @f4 0x140d0a110  game/savegame/buffers/BGSSaveGameBuffer.cpp:302
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int etMemContextS;
 

@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f93440
+// @f4 0x141f93440  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:38
 namespace ns_hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f93440
 

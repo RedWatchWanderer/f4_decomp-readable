@@ -21,7 +21,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
-// @f4 0x14254d690
+// @f4 0x14254d690  bspathfinding/MovementStateTweener.cpp:33
 namespace ns_MovementStateTweener_ctor {
 // MovementStateTweener: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
 struct MovementStateTweener {
@@ -48,7 +48,7 @@ MovementStateTweener* ConstructMovementStateTweener(MovementStateTweener* object
 }
 }   // namespace ns_MovementStateTweener_ctor
 
-// @f4 0x14254d6d0
+// @f4 0x14254d6d0  bspathfinding/MovementStateTweener.cpp:38
 namespace ns_MovementStateTweener_dtor {
 struct MovementStateTweener;
 struct IMovementControllerRegisterInterface;
@@ -102,7 +102,7 @@ void MovementStateTweener_dtor(MovementStateTweener* apArg1)
 }
 }   // namespace ns_MovementStateTweener_dtor
 
-// @f4 0x14254d770
+// @f4 0x14254d770  bspathfinding/MovementStateTweener.cpp:45
 namespace ns_MovementStateTweener_GetAgentType {
 extern int S4_MovementStateTweener;
 extern unsigned char typeString_MovementStateTweener[];
@@ -122,7 +122,7 @@ void* MovementStateTweener_GetAgentType()
 }
 }   // namespace ns_MovementStateTweener_GetAgentType
 
-// @f4 0x14254d7d0
+// @f4 0x14254d7d0  bspathfinding/MovementStateTweener.cpp:52
 namespace ns_MovementStateTweener_QClassAgentType {
 extern int S4_MovementStateTweener;
 extern unsigned char typeString_MovementStateTweener[];
@@ -142,7 +142,7 @@ void* MovementStateTweener_QClassAgentType()
 }
 }   // namespace ns_MovementStateTweener_QClassAgentType
 
-// @f4 0x14254d830
+// @f4 0x14254d830  bspathfinding/MovementStateTweener.cpp:60
 namespace ns_MovementStateTweener_GetAgentSaveType {
 class MovementStateTweener;
 
@@ -152,14 +152,14 @@ bool MovementStateTweener_GetAgentSaveType(const MovementStateTweener*)
 }
 }   // namespace ns_MovementStateTweener_GetAgentSaveType
 
-// @f4 0x14254d840
+// @f4 0x14254d840  bspathfinding/MovementStateTweener.cpp:67
 // Always true (a trivial override).
 bool MovementStateTweener_QClassAgentSaveType()
 {
     return true;
 }
 
-// @f4 0x14254d850
+// @f4 0x14254d850  bspathfinding/MovementStateTweener.cpp:75
 namespace ns_MovementStateTweener_GetPipelineStageInterface {
 class MovementStateTweener;
 
@@ -169,7 +169,7 @@ int MovementStateTweener_GetPipelineStageInterface(const MovementStateTweener*)
 }
 }   // namespace ns_MovementStateTweener_GetPipelineStageInterface
 
-// @f4 0x14254d860
+// @f4 0x14254d860  bspathfinding/MovementStateTweener.cpp:82
 namespace ns_MovementStateTweener_RegisterWithController {
 struct Object
 {
@@ -214,7 +214,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __rest
 }
 }   // namespace ns_MovementStateTweener_RegisterWithController
 
-// @f4 0x14254d8d0
+// @f4 0x14254d8d0  bspathfinding/MovementStateTweener.cpp:90
 namespace ns_MovementStateTweener_UnregisterWithController {
 struct MovementStateTweener;
 struct IMovementControllerRegisterInterface;
@@ -256,12 +256,12 @@ void MovementStateTweener_UnregisterWithController(MovementStateTweener* apArg1)
 }
 }   // namespace ns_MovementStateTweener_UnregisterWithController
 
-// @f4 0x14254d940
+// @f4 0x14254d940  bspathfinding/MovementStateTweener.cpp:101
 void* MovementStateTweener_GetBaseMovementState(void* self) {
     return *(void**)((char*)self - 8);
 }
 
-// @f4 0x14254d950
+// @f4 0x14254d950  bspathfinding/MovementStateTweener.cpp:118
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementStateTweener_DoGetLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -428,7 +428,7 @@ void MovementStateTweener::DoGetLocation(NiPoint3 &arRetLocation) const {
 }   // namespace ns_MovementStateTweener_DoGetLocation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14254dc00
+// @f4 0x14254dc00  bspathfinding/MovementStateTweener.cpp:146
 namespace ns_MovementStateTweener_DoGetEulerAngles {
 
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
@@ -537,7 +537,7 @@ void MovementStateTweener::DoGetEulerAngles(NiPoint3& arRetEulerAngles) const
 }
 }   // namespace ns_MovementStateTweener_DoGetEulerAngles
 
-// @f4 0x14254df90
+// @f4 0x14254df90  bspathfinding/MovementStateTweener.cpp:206
 struct ContainerAllocatorFunctor {
     virtual void unk00();
     virtual void unk08();
@@ -556,7 +556,7 @@ void MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
     functor->unk30();
 }
 
-// @f4 0x14254dfb0
+// @f4 0x14254dfb0  bspathfinding/MovementStateTweener.cpp:214
 // An object with at least eight virtual functions.
 struct VirtualOwner {
     virtual void unk00();
@@ -576,7 +576,7 @@ void MovementStateTweener_DoGetCurrentSpeed(char* self)
     owner->unk38();
 }
 
-// @f4 0x14254dfd0
+// @f4 0x14254dfd0  bspathfinding/MovementStateTweener.cpp:221
 namespace ns_MovementStateTweener_DoGetRotationSpeed {
 
 class IMovementQueryTweener
@@ -645,7 +645,7 @@ void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPo
 }
 }   // namespace ns_MovementStateTweener_DoGetRotationSpeed
 
-// @f4 0x14254e0c0
+// @f4 0x14254e0c0  bspathfinding/MovementStateTweener.cpp:244
 namespace ns_MovementStateTweener_DoGetMovementRotation {
 extern const float real_3f800000;
 
@@ -755,7 +755,7 @@ void MovementStateTweener::DoGetMovementRotation(NiPoint3 &arRetMovementRotation
 }
 }   // namespace ns_MovementStateTweener_DoGetMovementRotation
 
-// @f4 0x14254e250
+// @f4 0x14254e250  bspathfinding/MovementStateTweener.cpp:108
 namespace ns_MovementStateTweener_MakeActorCCXform {
 struct IMovementState {
     virtual void Unused0();
@@ -776,7 +776,7 @@ void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* arRetXForm
 }
 }   // namespace ns_MovementStateTweener_MakeActorCCXform
 
-// @f4 0x14254e290
+// @f4 0x14254e290  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementStateTweener {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -845,7 +845,7 @@ AutoRegisterCreator<MovementStateTweener, BSTCreateFactoryManager<BSFixedString,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementStateTweener
 
-// @f4 0x14254e2e0
+// @f4 0x14254e2e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementStateTweener {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementStateTweener[];
@@ -877,7 +877,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Mov
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementStateTweener
 
-// @f4 0x14254e330
+// @f4 0x14254e330  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementStateTweener_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementStateTweener;
@@ -1082,7 +1082,7 @@ void* MovementStateTweener_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14254e620
+// @f4 0x14254e620  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -1123,7 +1123,7 @@ MovementStateTweener* CreateMovementStateTweener()
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create
 
-// @f4 0x14254e6a0
+// @f4 0x14254e6a0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1137,7 +1137,7 @@ void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, Movemen
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3eec0
+// @f4 0x142b3eec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateTweener {
 extern float DEG_1_MovementStateTweener;
 extern float real_41700000;
@@ -1149,7 +1149,7 @@ void init_DEG_15_MovementStateTweener()
 }
 }   // namespace ns_init_DEG_15_MovementStateTweener
 
-// @f4 0x142b3eee0
+// @f4 0x142b3eee0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementStateTweener {
 extern float DEG_TO_RAD_MovementStateTweener;
 extern float DEG_1_MovementStateTweener;
@@ -1160,7 +1160,7 @@ void init_DEG_1_MovementStateTweener()
 }
 }   // namespace ns_init_DEG_1_MovementStateTweener
 
-// @f4 0x142b3f020
+// @f4 0x142b3f020  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementStateTweener;
 extern float fMaxAngleToConsiderForwardC_MovementStateTweener;
 
@@ -1169,7 +1169,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementStateTweener()
     fMaxAngleToConsiderForwardC_MovementStateTweener = DEG_15_MovementStateTweener;
 }
 
-// @f4 0x142b3f040
+// @f4 0x142b3f040  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementStateTweener {
 extern float DEG_1_MovementStateTweener;
 extern float fSmallAngleS_MovementStateTweener;
@@ -1180,7 +1180,7 @@ void init_Movement_Constants_fSmallAngleS_MovementStateTweener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementStateTweener
 
-// @f4 0x142b3f060
+// @f4 0x142b3f060  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementStateTweener {
 extern float DEG_1_MovementStateTweener;
 extern float fSmallAngleSpeedS_MovementStateTweener;

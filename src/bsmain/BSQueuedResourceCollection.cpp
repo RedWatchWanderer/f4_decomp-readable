@@ -10,7 +10,7 @@
 #include "enums/BS_TASK_STATE.h"
 #include "enums/IO_TASK_PRIORITY.h"
 
-// @f4 0x141ca8810
+// @f4 0x141ca8810  bsmain/BSQueuedResourceCollection.cpp:22
 namespace ns_BSQueuedResourceCollectionBase_ctor {
 extern "C" void QueuedFile_ctor(void* self, int a, int b, bool c);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_ctor(void* self);
@@ -40,7 +40,7 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor(B
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_ctor
 
-// @f4 0x141ca8880
+// @f4 0x141ca8880  bsmain/BSQueuedResourceCollection.cpp:29
 namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY {
 extern "C" void QueuedFile_ctor(void* self);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_ctor(void* self);
@@ -72,7 +72,7 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_I
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY
 
-// @f4 0x141ca88f0
+// @f4 0x141ca88f0  bsmain/BSQueuedResourceCollection.cpp:39
 extern "C" bool BSResource_IEntryDB_PostFlushNotify_TryAbort(void* self);
 extern "C" void QueuedFile_Cancel(void* self, uint32_t a, void* b);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_Aborted(void* self);
@@ -94,7 +94,7 @@ extern "C" void BSQueuedResourceCollectionBase_Cancel(Cls* self, uint32_t a, voi
     }
 }
 
-// @f4 0x141ca8960
+// @f4 0x141ca8960  bsmain/BSQueuedResourceCollection.cpp:51
 void QueuedFile_Requeue();
 
 void BSQueuedResourceCollectionBase_Requeue(void)
@@ -103,7 +103,7 @@ void BSQueuedResourceCollectionBase_Requeue(void)
     return;
 }
 
-// @f4 0x141ca8970
+// @f4 0x141ca8970  bsmain/BSQueuedResourceCollection.cpp:31
 extern int (__cdecl* imp_strncpy_s)(char* destination, unsigned long long size, const char* source, unsigned long long count);  // the strncpy_s import slot
 
 extern const char str_Queued_resource_collection[];  // "Queued resource collection"
@@ -115,7 +115,7 @@ bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* buffer, u
     return false;
 }
 
-// @f4 0x141ca89a0
+// @f4 0x141ca89a0  bsmain/BSQueuedResourceCollection.cpp:99
 namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe {
 extern "C" void IOManager_AddTask(void* manager, void* obj);
 extern "C" void* pIOManager_2;
@@ -169,14 +169,14 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceColle
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe
 
-// @f4 0x141ca89f0
+// @f4 0x141ca89f0  bsmain/BSQueuedResourceCollection.cpp:118
 class BGSArtObjectCloneTask;
 
 void BSQueuedResourceCollectionBase_DoOnCanceled(BGSArtObjectCloneTask*)
 {
 }
 
-// @f4 0x141ca8a00
+// @f4 0x141ca8a00  bsmain/BSQueuedResourceCollection.cpp:124
 uint64_t IOManager_RemoveTask(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t pIOManager_2;
@@ -207,7 +207,7 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
     return;
 }
 
-// @f4 0x141ca8a50
+// @f4 0x141ca8a50  bsmain/BSQueuedResourceCollection.cpp:148
 namespace ns_BSQueuedResourceCollectionBase_DoOnNotify {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -360,7 +360,7 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnNotify
 
-// @f4 0x141ca8b50
+// @f4 0x141ca8b50  bsmain/BSQueuedResourceCollection.cpp:185
 struct RefCounted {
     void** vtable;
     uint8_t unk08[0x28];
@@ -384,7 +384,7 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnFinalize(void* rcx)
     }
 }
 
-// @f4 0x141ca8b80
+// @f4 0x141ca8b80  bsmain/BSQueuedResourceCollection.cpp:190
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -411,21 +411,21 @@ void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
     return;
 }
 
-// @f4 0x141ca8b90
+// @f4 0x141ca8b90  bsmain/BSQueuedResourceCollection.cpp:197
 class BGSQueuedGrassModelHandles;
 
 void BSQueuedResourceCollectionBase_DoOnCollectionFinished(BGSQueuedGrassModelHandles*)
 {
 }
 
-// @f4 0x141ca8ba0
+// @f4 0x141ca8ba0  bsmain/BSQueuedResourceCollection.cpp:194
 class BGSQueuedGrassModelHandles;
 
 void BSQueuedResourceCollectionBase_DoRequestHandles(BGSQueuedGrassModelHandles*)
 {
 }
 
-// @f4 0x141ca8bb0
+// @f4 0x141ca8bb0  bsmain/BSQueuedResourceCollection.cpp:57
 class LODController {
 public:
     virtual void v00();
@@ -471,7 +471,7 @@ bool LODController::BSQueuedResourceCollectionBase_RunRequeueOrPoll() {
     return result == 0;
 }
 
-// @f4 0x141ca8c00
+// @f4 0x141ca8c00  bsmain/BSQueuedResourceCollection.cpp:75
 namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrForce {
 struct BSQueuedResourceCollectionBaseVtbl
 {
@@ -513,7 +513,7 @@ bool BSQueuedResourceCollectionBase::RunRequeueOrForce()
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrForce
 
-// @f4 0x141ca8c60
+// @f4 0x141ca8c60  bsmain/BSQueuedResourceCollection.cpp:93
 namespace ns_BSQueuedResourceCollectionBase_TryCompleteTask {
 // src: PC_PDB_2019 (IO_TASK_PRIORITY)
 enum IO_TASK_PRIORITY
@@ -580,7 +580,7 @@ bool BSQueuedResourceCollectionBase::TryCompleteTask()
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_TryCompleteTask
 
-// @f4 0x141ca8cd0
+// @f4 0x141ca8cd0  bsmain/BSQueuedResourceCollection.cpp:152
 namespace ns_BSQueuedResourceCollection_lambda_4ac561ea_operator_call {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 

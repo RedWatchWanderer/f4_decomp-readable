@@ -14,7 +14,7 @@
 #include "types/NiShadeProperty.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141cf5700
+// @f4 0x141cf5700  bsmain/BSProceduralLightningController.cpp:194
 namespace ns_BSProceduralLightningController_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -139,7 +139,7 @@ BSProceduralLightningController::BSProceduralLightningController()
 }
 }   // namespace ns_BSProceduralLightningController_ctor
 
-// @f4 0x141cf5830
+// @f4 0x141cf5830  bsmain/BSProceduralLightningController.cpp:198
 namespace ns_BSProceduralLightningController_dtor {
 // BSTArray base destructors, not yet declared in the shared header.
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -382,7 +382,7 @@ BSProceduralLightningTasklet::~BSProceduralLightningTasklet()
 }
 }   // namespace ns_BSProceduralLightningTasklet_dtor
 
-// @f4 0x141cf7500
+// @f4 0x141cf7500  bsmain/BSProceduralLightningController.cpp:89
 namespace ns_BSProceduralLightningTasklet_Process {
 typedef uint64_t vfunc_t(...);
 

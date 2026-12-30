@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/TableType.h"
 
-// @f4 0x142430f20
+// @f4 0x142430f20  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache {
 struct MeshProvider_RCImpl {
     virtual void v0();
@@ -118,7 +118,7 @@ void HashSetBase::add(void* pmemAddr, VectorGlyphShape* const& key, uintptr_t ha
 }
 }   // namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache
 
-// @f4 0x142431120
+// @f4 0x142431120  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache_2 {
 struct MeshProvider_RCImpl {
     virtual void v0();
@@ -228,7 +228,7 @@ void HashSetBase::add(void* pmemAddr, const Ptr& key, uintptr_t hashValue) {
 }
 }   // namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache_2
 
-// @f4 0x142431830
+// @f4 0x142431830  Scaleform/render/Render_FontCacheHandle.h:43
 namespace ns_Scaleform_Render_FontCacheHandleManager_ctor {
 // Scaleform::Render::FontCacheHandleManager vftable
 extern const void* const Scaleform_Render_FontCacheHandleManager_vftable[];
@@ -317,7 +317,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_ctor
 
-// @f4 0x1424318a0
+// @f4 0x1424318a0  Scaleform/render/Render_GlyphCache.cpp:248
 namespace ns_Scaleform_Render_GlyphCache_ctor {
 // Q14: the virtual tables of GlyphCache, of its notifier and of its vertex paths have no names in the shared symbol
 // map yet, so the constructors below are given them by address. GlyphCache's primary table is stored over
@@ -700,7 +700,7 @@ GlyphCache::GlyphCache(MemoryHeap* heap)
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_ctor
 
-// @f4 0x14243a1f0
+// @f4 0x14243a1f0  Scaleform/render/Render_GlyphCache.cpp:518
 namespace ns_Scaleform_Render_GlyphCache_partialUpdateTextures {
 namespace Scaleform
 {
@@ -1185,7 +1185,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_partialUpdateTextures
 
-// @f4 0x14243a950
+// @f4 0x14243a950  Scaleform/render/Render_GlyphCache.cpp:577
 namespace ns_Scaleform_Render_GlyphCache_updateTextureGlyph {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp, GlyphCache::updateTextureGlyph
 // src: PC_PDB_2019 0x14243a950

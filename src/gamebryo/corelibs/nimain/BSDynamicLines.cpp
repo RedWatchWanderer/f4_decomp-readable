@@ -19,7 +19,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
 
-// @f4 0x142976910
+// @f4 0x142976910  gamebryo/corelibs/nimain/BSDynamicLines.cpp:143
 namespace ns_BSDynamicLines_CopyMembers {
 class BSDynamicLines;
 void * NiMalloc(unsigned __int64);
@@ -65,7 +65,7 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
 }
 }   // namespace ns_BSDynamicLines_CopyMembers
 
-// @f4 0x1429769f0
+// @f4 0x1429769f0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:166
 namespace ns_BSDynamicLines_LoadBinary {
 class NiStream;
 
@@ -155,7 +155,7 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSDynamicLines_LoadBinary
 
-// @f4 0x142976af0
+// @f4 0x142976af0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:180
 void BSGeometry_LinkObject();
 
 void BSDynamicLines_LinkObject(void)
@@ -164,7 +164,7 @@ void BSDynamicLines_LinkObject(void)
     return;
 }
 
-// @f4 0x142976b00
+// @f4 0x142976b00  gamebryo/corelibs/nimain/BSDynamicLines.cpp:185
 void BSGeometry_RegisterStreamables();
 
 void BSDynamicLines_RegisterStreamables(void)
@@ -173,7 +173,7 @@ void BSDynamicLines_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x142976b10
+// @f4 0x142976b10  gamebryo/corelibs/nimain/BSDynamicLines.cpp:190
 namespace ns_BSDynamicLines_SaveBinary {
 
 
@@ -196,7 +196,7 @@ void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_BSDynamicLines_SaveBinary
 
-// @f4 0x142976b60
+// @f4 0x142976b60  gamebryo/corelibs/nimain/BSDynamicLines.cpp:202
 namespace ns_BSDynamicLines_IsEqual {
 class BSDynamicLines;
 
@@ -206,7 +206,7 @@ bool BSDynamicLines_IsEqual(const BSDynamicLines*)
 }
 }   // namespace ns_BSDynamicLines_IsEqual
 
-// @f4 0x142976c50
+// @f4 0x142976c50  gamebryo/corelibs/nimain/BSDynamicLines.cpp:27
 namespace ns_BSDynamicLines_ctor_uint64 {
 // src: PC_PDB_2019 0x142976c50
 // BSDynamicLines::BSDynamicLines (Gamebryo/CoreLibs/NiMain/BSDynamicLines.cpp): line geometry whose vertex data is
@@ -254,7 +254,7 @@ BSDynamicLines::BSDynamicLines(unsigned __int64 auiVertexDesc, unsigned int auiV
 }
 }   // namespace ns_BSDynamicLines_ctor_uint64
 
-// @f4 0x142976d00
+// @f4 0x142976d00  gamebryo/corelibs/nimain/BSDynamicLines.cpp:47
 namespace ns_BSDynamicLines_ctor {
 // Stand-in for the BSLines base; only the fields this constructor touches are modelled.
 struct BSLines {
@@ -289,7 +289,7 @@ BSDynamicLines::BSDynamicLines()
 }
 }   // namespace ns_BSDynamicLines_ctor
 
-// @f4 0x142976db0
+// @f4 0x142976db0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:68
 struct Object_142976db0 {
     char pad00[0x174];
     char lock[0xc];   // 174
@@ -304,7 +304,7 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
     return object->value;
 }
 
-// @f4 0x142976de0
+// @f4 0x142976de0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:81
 // The object whose spin lock is released.  src: reasoned name
 struct LockOwner
 {
@@ -328,7 +328,7 @@ void BSDynamicLines_UnlockDynamicData(LockOwner* self)
     }
 }
 
-// @f4 0x142976e10
+// @f4 0x142976e10  gamebryo/corelibs/nimain/BSDynamicLines.cpp:86
 namespace ns_BSDynamicLines_SetDynamicDataSize {
 struct BSDynamicLines;
 
@@ -362,7 +362,7 @@ void BSDynamicLines::SetDynamicDataSize(uint32_t auiDynamicDataSize)
 }
 }   // namespace ns_BSDynamicLines_SetDynamicDataSize
 
-// @f4 0x142976e70
+// @f4 0x142976e70  gamebryo/corelibs/nimain/BSDynamicLines.cpp:102
 namespace ns_BSDynamicLines_UpdateDynamicPositions {
 namespace DirectX
 {
@@ -409,7 +409,7 @@ void BSDynamicLines::UpdateDynamicPositions(NiPoint3* apPositions, bool abComput
 }
 }   // namespace ns_BSDynamicLines_UpdateDynamicPositions
 
-// @f4 0x142976f50
+// @f4 0x142976f50  gamebryo/corelibs/nimain/BSDynamicLines.cpp:118
 namespace ns_BSDynamicLines_UpdateDynamicColors {
 
 struct BSDynamicLines {
@@ -525,7 +525,7 @@ void* buffer;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynami
 BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(buffer)NiFree(buffer);if(resource){IRendererResourceManager_pInstance->Release(resource);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
-// @f4 0x142977140
+// @f4 0x142977140  gamebryo/corelibs/nimain/BSDynamicLines.h:30
 class NiRTTI;
 class BSDynamicLines;
 extern const NiRTTI BSDynamicLines_ms_RTTI;
@@ -536,7 +536,7 @@ const NiRTTI* BSDynamicLines_GetRTTI(const BSDynamicLines*)
     return &BSDynamicLines_ms_RTTI;
 }
 
-// @f4 0x142b514e0
+// @f4 0x142b514e0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:24
 namespace ns_init_BSDynamicLines_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -551,7 +551,7 @@ void init_BSDynamicLines_ms_RTTI()
 }
 }   // namespace ns_init_BSDynamicLines_ms_RTTI
 
-// @f4 0x142976d50
+// @f4 0x142976d50  gamebryo/corelibs/nimain/BSDynamicLines.cpp:52
 namespace ns_BSDynamicLines_dtor {
 extern "C" void* BSDynamicLines_vftable;
 extern "C" void* IRendererResourceManager_pInstance;

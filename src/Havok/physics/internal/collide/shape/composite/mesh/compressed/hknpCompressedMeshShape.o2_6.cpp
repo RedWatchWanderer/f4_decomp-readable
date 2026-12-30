@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1415e8300
+// @f4 0x1415e8300  Havok/geometry/internal/algorithms/raycast/hkcdraycastsphere.inl:63
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_ACC_RAYCAST")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")

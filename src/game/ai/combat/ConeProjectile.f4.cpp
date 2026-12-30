@@ -15,7 +15,7 @@
 #include "types/TESObjectCELL.h"
 #include "Actor.h"
 
-// @f4 0x140fa7a20
+// @f4 0x140fa7a20  game/ai/combat/ConeProjectile.cpp:135
 namespace ns_ConeProjectile_UpdateImpl {
 class Actor;
 class Explosion;
@@ -418,7 +418,7 @@ void ConeProjectile::UpdateImpl(float afDelta)
 }
 }   // namespace ns_ConeProjectile_UpdateImpl
 
-// @f4 0x140fa8b20
+// @f4 0x140fa8b20  game/ai/combat/ConeProjectile.cpp:276
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_ConeProjectile_CheckLOS {
 #define NIPOINT3OPS_SPECIAL_MEMBERS

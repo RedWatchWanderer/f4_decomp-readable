@@ -10,7 +10,7 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/CombatCoverEdge.h"
 
-// @f4 0x14100e6e0
+// @f4 0x14100e6e0  game/ai/combat/CombatCoverUtilities.cpp:1413
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

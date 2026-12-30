@@ -49,7 +49,7 @@
 #include "types/NiNode.h"
 #include "types/BGSHeadPart.h"
 
-// @f4 0x1406788d0
+// @f4 0x1406788d0  shared/facegen/BSFaceGenManager.cpp:307
 namespace ns_BSFaceGenManager_GetFaceGenModel {
 enum MEM_CONTEXT
 {
@@ -158,7 +158,7 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 }
 }   // namespace ns_BSFaceGenManager_GetFaceGenModel
 
-// @f4 0x140678e40
+// @f4 0x140678e40  shared/facegen/BSFaceGenManager.cpp:364
 namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData {
 
 class MemoryManager
@@ -268,7 +268,7 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
 }
 }   // namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData
 
-// @f4 0x1406792d0
+// @f4 0x1406792d0  shared/facegen/BSFaceGenManager.cpp:499
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenManager_OverrideHeadPartTextures {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -474,7 +474,7 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
 }   // namespace ns_BSFaceGenManager_OverrideHeadPartTextures
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1406795c0
+// @f4 0x1406795c0  shared/facegen/BSFaceGenManager.cpp:597
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -764,7 +764,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14067adc0
+// @f4 0x14067adc0  shared/facegen/BSFaceGenManager.cpp:1354
 namespace ns_BSFaceGenPendingHeadData_Attach_TESObjectREFR {
 class TESObjectREFR; class TESNPC; class TESRace; class TESBoundObject; class Actor;
 class NiNode; class BSFaceGenNiNode; class NiCamera; class NiTimeController;
@@ -1350,7 +1350,7 @@ void BSFaceGenPendingHeadData::Attach(TESObjectREFR *apRef)
 }
 }   // namespace ns_BSFaceGenPendingHeadData_Attach_TESObjectREFR
 
-// @f4 0x14067b260
+// @f4 0x14067b260  shared/facegen/BSFaceGenManager.cpp:1469
 namespace ns_BSFaceGenPendingHeadData_PostProcess {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -1498,7 +1498,7 @@ void BSFaceGenPendingHeadData::PostProcess()
 }
 }   // namespace ns_BSFaceGenPendingHeadData_PostProcess
 
-// @f4 0x14067b2d0
+// @f4 0x14067b2d0  shared/facegen/BSFaceGenManager.cpp:1333
 namespace ns_BSFaceGenPendingHeadData_UpdateLoadState {
 struct Inner {
     void** vtbl;
@@ -1576,7 +1576,7 @@ bool BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_UpdateLoadState()
 }
 }   // namespace ns_BSFaceGenPendingHeadData_UpdateLoadState
 
-// @f4 0x14067b3a0
+// @f4 0x14067b3a0  shared/facegen/BSFaceGenManager.cpp:1241
 namespace ns_BSFaceGenPendingHeadData_DoOnQueueMe {
 class NiRefObject
 {
@@ -1789,7 +1789,7 @@ void BSFaceGenPendingHeadData::DoOnQueueMe()
 }
 }   // namespace ns_BSFaceGenPendingHeadData_DoOnQueueMe
 
-// @f4 0x14067c090
+// @f4 0x14067c090  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_TESNPC {
 // src: PC_PDB_2019 0x14067c090
@@ -1963,7 +1963,7 @@ namespace BSFaceGenUtils
 }
 }   // namespace ns_BSFaceGenUtils_FaceGenData_dtor
 
-// @f4 0x14067dbc0
+// @f4 0x14067dbc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -2070,7 +2070,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSFaceGenDB
 
-// @f4 0x14067de70
+// @f4 0x14067de70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSFaceGenDB {
 namespace BSFaceGenDB { namespace TRI { struct DBTraits; }}
 
@@ -2155,19 +2155,19 @@ void BSTArray<FaceGenTRIHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructI
 }
 }   // namespace ns_BSTArray_DestructItems_BSFaceGenDB
 
-// @f4 0x142a53840
+// @f4 0x142a53840  shared/facegen/BSFaceGenManager.cpp:89
 namespace ns_init_bDebugFaceGenCriticalSection {
 // src: PC_PDB_2019 0x142a53840: bDebugFaceGenCriticalSection. One definition, two functions: its dynamic initializer 0x142a53840 and its atexit
 // destructor 0x142bb7330.
 SettingT<INISettingCollection> bDebugFaceGenCriticalSection("bDebugFaceGenCriticalSection:Debug", false);
 }   // namespace ns_init_bDebugFaceGenCriticalSection
 
-// @f4 0x142a538a0
+// @f4 0x142a538a0  shared/facegen/BSFaceGenManager.cpp:88
 // src: PC_PDB_2019 0x142a538a0: bDebugFaceGenMultithreading. One definition, two functions: its dynamic initializer 0x142a538a0 and its atexit
 // destructor 0x142bb7370.
 SettingT<INISettingCollection> bDebugFaceGenMultithreading("bDebugFaceGenMultithreading:Debug", false);
 
-// @f4 0x142a53900
+// @f4 0x142a53900  shared/facegen/BSFaceGenManager.cpp:90
 namespace ns_init_bFaceGenWarnings {
 // src: PC_PDB_2019 0x142a53900: bFaceGenWarnings. One definition, two functions: its dynamic initializer 0x142a53900 and its atexit
 // destructor 0x142bb73b0.

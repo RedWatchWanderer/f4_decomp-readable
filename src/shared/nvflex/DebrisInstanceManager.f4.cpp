@@ -13,7 +13,7 @@
 #include "types/NiNode.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x140263d10
+// @f4 0x140263d10  shared/nvflex/DebrisInstanceManager.cpp:62
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NVFlex_DebrisInstanceManager_AddDebrisInstance {

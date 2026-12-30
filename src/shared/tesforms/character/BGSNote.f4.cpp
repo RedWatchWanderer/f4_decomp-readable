@@ -18,7 +18,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x14056e330
+// @f4 0x14056e330  shared/tesforms/character/BGSNote.cpp:68
 namespace ns_BGSNote_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -136,7 +136,7 @@ BGSNote::BGSNote()
 }
 }   // namespace ns_BGSNote_ctor
 
-// @f4 0x14056e560
+// @f4 0x14056e560  shared/tesforms/character/BGSNote.cpp:95
 namespace ns_BGSNote_Load {
 // Loads a note record from the plugin file chunk by chunk.
 
@@ -440,7 +440,7 @@ bool BGSNote::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSNote_Load
 
-// @f4 0x14056ef00
+// @f4 0x14056ef00  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSNote, 50, 54, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 50 (0x32); then it sets its own vtable.  src: RTTI (the vtables it stores)

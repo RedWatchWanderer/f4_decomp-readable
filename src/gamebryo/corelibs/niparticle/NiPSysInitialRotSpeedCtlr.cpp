@@ -6,7 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c746a0
+// @f4 0x141c746a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:61
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
 class NiCloningProcess;
 // NiPSysInitialRotSpeedCtlr::CreateClone (vtable slot 26): makes a new controller on the game
@@ -56,7 +56,7 @@ NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self,
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone
 
-// @f4 0x141c74780
+// @f4 0x141c74780  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysInitialRotSpeedCtlr_LoadBinary(void)
@@ -65,7 +65,7 @@ void NiPSysInitialRotSpeedCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c74790
+// @f4 0x141c74790  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysInitialRotSpeedCtlr_LinkObject(void)
@@ -74,7 +74,7 @@ void NiPSysInitialRotSpeedCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c747a0
+// @f4 0x141c747a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysInitialRotSpeedCtlr_RegisterStreamables(void)
@@ -83,7 +83,7 @@ void NiPSysInitialRotSpeedCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c747b0
+// @f4 0x141c747b0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
@@ -92,7 +92,7 @@ void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c747c0
+// @f4 0x141c747c0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:96
 // src: PC_PDB_2019 0x141c747c0
 
 class NiPSysInitialRotSpeedCtlr
@@ -110,7 +110,7 @@ bool NiPSysInitialRotSpeedCtlr::IsEqual(NiObject* pkObject)
     return NiPSysModifierFloatCtlr_IsEqual(this, pkObject);
 }
 
-// @f4 0x141c747d0
+// @f4 0x141c747d0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:73
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateObject {
 struct MemoryManager
 {
@@ -172,7 +172,7 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr_CreateObject()
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_CreateObject
 
-// @f4 0x141c74880
+// @f4 0x141c74880  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:25
 namespace ns_NiPSysInitialRotSpeedCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysInitialRotSpeedCtlr_vftable[];
@@ -194,7 +194,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedCtlr_ctor_char()
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_ctor_char
 
-// @f4 0x141c748b0
+// @f4 0x141c748b0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:29
 extern const char NiPSysInitialRotSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -205,7 +205,7 @@ DispatchObject* NiPSysInitialRotSpeedCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c748e0
+// @f4 0x141c748e0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:34
 extern "C" extern const void* NiPSysRotationModifier_ms_RTTI[];
 
 struct RTTI {
@@ -259,7 +259,7 @@ bool NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     return false;
 }
 
-// @f4 0x141c74980
+// @f4 0x141c74980  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:48
 namespace ns_NiPSysInitialRotSpeedCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -282,7 +282,7 @@ void NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr_GetTargetFloatValue(ui
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_GetTargetFloatValue
 
-// @f4 0x141c74990
+// @f4 0x141c74990  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:53
 namespace ns_NiPSysInitialRotSpeedCtlr_SetTargetFloatValue {
 // NiPSysInitialRotSpeedCtlr_SetTargetFloatValue: sets the float at +0x30 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -319,7 +319,7 @@ void NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr_SetTargetFloatValue(fl
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_SetTargetFloatValue
 
-// @f4 0x141c749a0
+// @f4 0x141c749a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:73
 void NiPSysInitialRotSpeedCtlr_CreateObject();
 
 void CreateNS_NiPSysInitialRotSpeedCtlr_Create(void)
@@ -358,7 +358,7 @@ void* NiPSysInitialRotSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c74a30
+// @f4 0x141c74a30  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.h:24
 namespace ns_NiPSysInitialRotSpeedCtlr_GetRTTI {
 extern const NiRTTI NiPSysInitialRotSpeedCtlr_ms_RTTI;
 
@@ -374,7 +374,7 @@ const NiRTTI* NiPSysInitialRotSpeedCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_GetRTTI
 
-// @f4 0x141c74a40
+// @f4 0x141c74a40  gamebryo/corelibs/niparticle/NiPSysRotationModifier.inl:21
 // movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
 
 void NiPSysRotationModifier_SetInitialRotSpeed(void* self, float fInitialRotSpeed)
@@ -382,7 +382,7 @@ void NiPSysRotationModifier_SetInitialRotSpeed(void* self, float fInitialRotSpee
     ((fields::NiPSysRotationModifier *)self)->m_fInitialRotSpeed = fInitialRotSpeed;
 }
 
-// @f4 0x142af3940
+// @f4 0x142af3940  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysInitialRotSpeedCtlr_ms_RTTI;

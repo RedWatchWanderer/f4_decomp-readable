@@ -20,7 +20,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSCameraShot.h"
 
-// @f4 0x1406d1c60
+// @f4 0x1406d1c60  shared/ai/BGSProcedureFind.cpp:278
 namespace ns_BGSProcedureFind_Process {
 class Actor;
 class TESWorldSpace;
@@ -501,7 +501,7 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedureFind_Process
 
-// @f4 0x1406d2bb0
+// @f4 0x1406d2bb0  shared/ai/BGSProcedureFind.cpp:493
 namespace ns_ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList {
 // src: PC_PDB_2019 0x1406d2bb0
 
@@ -967,7 +967,7 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
 }
 }   // namespace ns_ValidateAndAddToObjectListFunctor_ValidateAndAddToObjectList
 
-// @f4 0x1406d34c0
+// @f4 0x1406d34c0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_ValidateAndAddToObjectListFunctor {
 struct Manager;
 struct Inner {
@@ -1025,7 +1025,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_ValidateAndAddToObjectListFunctor
 
-// @f4 0x1406d39f0
+// @f4 0x1406d39f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFind_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

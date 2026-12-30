@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141f73b70
+// @f4 0x141f73b70  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.cpp:52
 namespace ns_BSReverseSpineTwistModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_REVERSE_SPINE = 0x78 };
 
@@ -81,7 +81,7 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier()
 }
 }   // namespace ns_BSReverseSpineTwistModifier_ctor
 
-// @f4 0x141f73cd0
+// @f4 0x141f73cd0  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.cpp:76
 namespace ns_BSReverseSpineTwistModifier_activate {
 // src: PC_PDB_2019 0x141f741a0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
@@ -97,7 +97,7 @@ class BSReverseSpineTwistModifier{public:virtual void activate(const hkbContext&
 void BSReverseSpineTwistModifier::activate(const hkbContext&context){unsigned result;hkaSkeleton*skeleton=(context.m_character&&context.m_character->m_setup?context.m_character->m_setup->m_skeleton:hkRefPtr<hkaSkeleton>()).p;if(skeleton){int count=skeleton->parentCount;if(m_COMIndex>=0&&m_Bone0Index>=0&&m_Bone1Index>=0&&m_Bone2Index>=0&&m_COMIndex<count&&m_Bone0Index<count&&m_Bone1Index<count&&m_Bone2Index<count){int parent=skeleton->parents[m_Bone0Index];ShortArray&array=m_parentOfBone0ToCOMIndices;int cap=array.capacity&0x3fffffff;if(cap<count)hkArrayUtil_reserve(&result,&hkContainerHeapAllocator_s_alloc,&array,count<cap*2?cap*2:count,2);while(parent!=m_COMIndex&&parent>-1){if(array.size==(array.capacity&0x3fffffff))hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc,&array,2);array.data[array.size++]=(short)parent;parent=skeleton->parents[parent];}}}}
 }   // namespace ns_BSReverseSpineTwistModifier_activate
 
-// @f4 0x141f741a0
+// @f4 0x141f741a0  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.cpp:169
 namespace ns_BSReverseSpineTwistModifier_modify {
 // src: PC_PDB_2019 0x141f741a0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};

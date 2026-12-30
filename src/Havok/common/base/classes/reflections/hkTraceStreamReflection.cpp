@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d60
+// @f4 0x141de8d60  Havok/common/base/classes/reflections/hkTraceStreamReflection.cpp:61
 extern unsigned char hkTraceStreamTitleClass[];
 
 void* hkTraceStream_Title_staticClass()
@@ -10,12 +10,12 @@ void* hkTraceStream_Title_staticClass()
     return hkTraceStreamTitleClass;
 }
 
-// @f4 0x141de8d70
+// @f4 0x141de8d70  Havok/common/base/classes/reflections/hkTraceStreamReflection.cpp:68
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkTraceStreamTitle() {
 }
 
-// @f4 0x142b00ca0
+// @f4 0x142b00ca0  Havok/common/base/classes/reflections/hkTraceStreamReflection.cpp:58
 extern unsigned char hkTraceStream_TitleClass_Members[];
 extern unsigned char hkTraceStreamTitleClass[];
 

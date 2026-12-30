@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <float.h>
 
-// @f4 0x141ba6400
+// @f4 0x141ba6400  gamebryo/corelibs/nimain/NiRTTI.cpp:23
 // Private stand-in (Q5 debt): a two-pointer record.
 struct NiRTTI {
     void* m_pcName;

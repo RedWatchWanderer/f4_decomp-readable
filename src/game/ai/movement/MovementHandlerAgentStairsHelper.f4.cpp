@@ -7,7 +7,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142aaf3f0
+// @f4 0x142aaf3f0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:31
 class BSFixedString {
 public:
     const char* data;

@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hclTransformSetUsageTracker.h"
 
-// @f4 0x141ebc6b0
+// @f4 0x141ebc6b0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:24
 namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu {
 // src: PC_PDB_2019 0x141ebc6b0
 
@@ -50,7 +50,7 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator(int)
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu
 
-// @f4 0x141ebc730
+// @f4 0x141ebc730  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:29
 class hclSimpleMeshBoneDeformOperator;
 
 unsigned int hclSimpleMeshBoneDeformOperator_spuElfsSupported(const hclSimpleMeshBoneDeformOperator*)
@@ -58,7 +58,7 @@ unsigned int hclSimpleMeshBoneDeformOperator_spuElfsSupported(const hclSimpleMes
     return 0x1u;
 }
 
-// @f4 0x141ebc740
+// @f4 0x141ebc740  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:34
 // hclSimpleMeshBoneDeformOperator_spuSupported - hclSimpleMeshBoneDeformOperator, virtual function slot 4 (RTTI).
 // Checks the bone index stored on the deformer against the per-bone limits.
 
@@ -113,7 +113,7 @@ uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperat
     return out;
 }
 
-// @f4 0x141ebc780
+// @f4 0x141ebc780  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:137
 struct Object;
 
 struct Object
@@ -131,7 +131,7 @@ void hclSimpleMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __i
 	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
 }
 
-// @f4 0x141ebc7c0
+// @f4 0x141ebc7c0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:144
 namespace ns_hclSimpleMeshBoneDeformOperator_getTransformSetUsage {
 struct hclTransformSetUsage
 {

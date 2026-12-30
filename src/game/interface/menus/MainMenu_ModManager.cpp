@@ -45,7 +45,7 @@
 #include "enums/ModManager.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x140b5f400
+// @f4 0x140b5f400  bsmain/BSModelDB.h:365
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -62,7 +62,7 @@ PairB220* MainMenu_ModManager_lambda_3763db3e_ctor(PairB220* self, void* _ArHand
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor
 
-// @f4 0x140b5f420
+// @f4 0x140b5f420  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -86,7 +86,7 @@ bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140b5f460
+// @f4 0x140b5f460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_ModManager_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -96,7 +96,7 @@ unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3917b636_ctor
 
-// @f4 0x140b5f470
+// @f4 0x140b5f470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_ModManager_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -118,7 +118,7 @@ bool MainMenu_ModManager_lambda_3917b636_operator_call(HandleOwner* owner, void*
 }
 }   // namespace ns_MainMenu_ModManager_lambda_3917b636_operator_call
 
-// @f4 0x140b5f4c0
+// @f4 0x140b5f4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_ModManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -145,7 +145,7 @@ bool MainMenu_ModManager_lambda_4b841932_operator_call(void* context, Entry** aH
 }
 }   // namespace ns_MainMenu_ModManager_lambda_4b841932_operator_call
 
-// @f4 0x140b5fae0
+// @f4 0x140b5fae0  game/interface/menus/MainMenu_ModManager.cpp:4444
 
 void StartMenuBase_ModManager_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
 {
@@ -179,7 +179,7 @@ void StartMenuBase_ModManager_MapCodeObjectFunctions(SWFToCodeFunctionHandler* h
     handler->MapCodeMethodToASFunction("onLibraryReorderComplete", 95);
 }
 
-// @f4 0x140b5fd40
+// @f4 0x140b5fd40  game/interface/menus/MainMenu_ModManager.cpp:4480
 namespace ns_StartMenuBase_ModManager_Call {
 namespace Scaleform {
 namespace GFx {
@@ -482,7 +482,7 @@ void StartMenuBase::ModManager_Call(
 }
 }   // namespace ns_StartMenuBase_ModManager_Call
 
-// @f4 0x140b60360
+// @f4 0x140b60360  game/interface/menus/MainMenu_ModManager.cpp:4685
 namespace ns_StartMenuBase_UpdateModManager {
 struct Value;
 void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* interface, Value* value, void* data) throw();
@@ -540,7 +540,7 @@ void StartMenuBase::StartMenuBase_UpdateModManager()
 }
 }   // namespace ns_StartMenuBase_UpdateModManager
 
-// @f4 0x140b60440
+// @f4 0x140b60440  game/interface/menus/MainMenu_ModManager.cpp:4714
 namespace ns_StartMenuBase_UpdateModManager_RenderLock {
 // src: reasoned name
 
@@ -554,7 +554,7 @@ void* StartMenuBase_UpdateModManager_RenderLock()
 }
 }   // namespace ns_StartMenuBase_UpdateModManager_RenderLock
 
-// @f4 0x140b60460
+// @f4 0x140b60460  game/interface/menus/MainMenu_ModManager.cpp:4721
 namespace ns_StartMenuBase_ShouldUpdateModManager {
 extern uint32_t ModManager_ManagerObj_Type;
 
@@ -564,7 +564,7 @@ bool StartMenuBase_ShouldUpdateModManager()
 }
 }   // namespace ns_StartMenuBase_ShouldUpdateModManager
 
-// @f4 0x140b60480
+// @f4 0x140b60480  game/interface/menus/MainMenu_ModManager.cpp:4726
 namespace ns_StartMenuBase_AttemptCloseModManager {
 void ModManager_AttemptToCloseManager(char*);
 
@@ -579,14 +579,14 @@ void StartMenuBase_AttemptCloseModManager(char* self)
 }
 }   // namespace ns_StartMenuBase_AttemptCloseModManager
 
-// @f4 0x140b604a0
+// @f4 0x140b604a0  game/interface/menus/MainMenu_ModManager.cpp:4732
 namespace ns_StartMenuBase_HasModPluginOrderChanged {
 extern uint8_t ModManager_ChangedPluginOrder;
 
 int StartMenuBase_HasModPluginOrderChanged() { return ModManager_ChangedPluginOrder; }
 }   // namespace ns_StartMenuBase_HasModPluginOrderChanged
 
-// @f4 0x140b604b0
+// @f4 0x140b604b0  sdk/stb/stb_image.h:1054
 namespace ns_stbi_load_from_memory_MainMenu_ModManager {
 uint8_t* stbi_load_flip_MainMenu_ModManager(stbi__context* s, int* x, int* y, int* comp, int req_comp);  // stbi__load_flip
 
@@ -608,7 +608,7 @@ uint8_t* stbi_load_from_memory_MainMenu_ModManager(const uint8_t* buffer, int le
 }
 }   // namespace ns_stbi_load_from_memory_MainMenu_ModManager
 
-// @f4 0x140b60520
+// @f4 0x140b60520  sdk/stb/stb_image.h:908
 namespace ns_stbi_image_free_MainMenu_ModManager {
 struct MemoryManager;
 
@@ -628,7 +628,7 @@ void stbi_image_free_MainMenu_ModManager(void* retval_from_stbi_load)
 }
 }   // namespace ns_stbi_image_free_MainMenu_ModManager
 
-// @f4 0x140b60570
+// @f4 0x140b60570  sdk/stb/stb_image.h:3832
 namespace ns_stbi_zlib_decode_malloc_guesssize_headerflag_MainMenu_ModManager {
 // src: PC_PDB_2019 0x140b60570
 
@@ -689,7 +689,7 @@ char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, 
 }
 }   // namespace ns_stbi_zlib_decode_malloc_guesssize_headerflag_MainMenu_ModManager
 
-// @f4 0x140b60680
+// @f4 0x140b60680  sdk/stb/stb_image.h:1200
 namespace ns_stbi_refill_buffer_MainMenu_ModManager {
 // stbi__refill_buffer: reads the next block from the callbacks; at end of input, supplies a single zero byte.
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s)
@@ -710,7 +710,7 @@ void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_refill_buffer_MainMenu_ModManager
 
-// @f4 0x140b60740
+// @f4 0x140b60740  sdk/stb/stb_image.h:4488
 namespace ns_stbi_png_test_MainMenu_ModManager {
 int stbi_check_png_header_MainMenu_ModManager(stbi__context* s);  // stbi__check_png_header
 
@@ -729,7 +729,7 @@ int stbi_png_test_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_png_test_MainMenu_ModManager
 
-// @f4 0x140b60770
+// @f4 0x140b60770  sdk/stb/stb_image.h:4481
 namespace ns_stbi_png_load_MainMenu_ModManager {
 uint8_t* stbi_do_png_MainMenu_ModManager(stbi__png* p, int* x, int* y, int* comp, int req_comp);  // stbi__do_png
 
@@ -742,7 +742,7 @@ uint8_t* stbi_png_load_MainMenu_ModManager(stbi__context* s, int* x, int* y, int
 }
 }   // namespace ns_stbi_png_load_MainMenu_ModManager
 
-// @f4 0x140b607b0
+// @f4 0x140b607b0  sdk/stb/stb_image.h:888
 namespace ns_stbi_malloc_MainMenu_ModManager {
 struct MemoryManager;
 
@@ -762,7 +762,7 @@ void* stbi_malloc_MainMenu_ModManager(size_t size)
 }
 }   // namespace ns_stbi_malloc_MainMenu_ModManager
 
-// @f4 0x140b60800
+// @f4 0x140b60800  sdk/stb/stb_image.h:928
 namespace ns_stbi_load_main_MainMenu_ModManager {
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
@@ -801,7 +801,7 @@ uint8_t* stbi_load_main_MainMenu_ModManager(stbi__context* s, int* x, int* y, in
 }
 }   // namespace ns_stbi_load_main_MainMenu_ModManager
 
-// @f4 0x140b60890
+// @f4 0x140b60890  sdk/stb/stb_image.h:968
 namespace ns_stbi_load_flip_MainMenu_ModManager {
 extern int stbi_vertically_flip_on_load_MainMenu_ModManager;  // stbi__vertically_flip_on_load
 
@@ -836,7 +836,7 @@ uint8_t* stbi_load_flip_MainMenu_ModManager(stbi__context* s, int* x, int* y, in
 }
 }   // namespace ns_stbi_load_flip_MainMenu_ModManager
 
-// @f4 0x140b60980
+// @f4 0x140b60980  sdk/stb/stb_image.h:1216
 namespace ns_stbi_get8_MainMenu_ModManager {
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s);  // stbi__refill_buffer
 
@@ -854,7 +854,7 @@ uint8_t stbi_get8_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_get8_MainMenu_ModManager
 
-// @f4 0x140b609e0
+// @f4 0x140b609e0  sdk/stb/stb_image.h:1239
 namespace ns_stbi_skip_MainMenu_ModManager {
 // stbi__skip: skips n input bytes (to the end when n is negative).
 void stbi_skip_MainMenu_ModManager(stbi__context* s, int n)
@@ -878,7 +878,7 @@ void stbi_skip_MainMenu_ModManager(stbi__context* s, int n)
 }
 }   // namespace ns_stbi_skip_MainMenu_ModManager
 
-// @f4 0x140b60a40
+// @f4 0x140b60a40  sdk/stb/stb_image.h:1256
 namespace ns_stbi_getn_MainMenu_ModManager {
 // stbi__getn: reads n bytes into buffer; returns whether all of them were available.
 int stbi_getn_MainMenu_ModManager(stbi__context* s, uint8_t* buffer, int n)
@@ -907,7 +907,7 @@ int stbi_getn_MainMenu_ModManager(stbi__context* s, uint8_t* buffer, int n)
 }
 }   // namespace ns_stbi_getn_MainMenu_ModManager
 
-// @f4 0x140b60b10
+// @f4 0x140b60b10  sdk/stb/stb_image.h:1280
 namespace ns_stbi_get16be_MainMenu_ModManager {
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s);  // stbi__refill_buffer
 
@@ -932,7 +932,7 @@ int stbi_get16be_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_get16be_MainMenu_ModManager
 
-// @f4 0x140b60bd0
+// @f4 0x140b60bd0  sdk/stb/stb_image.h:1286
 namespace ns_stbi_get32be_MainMenu_ModManager {
 struct stbi__context;
 
@@ -946,7 +946,7 @@ uint32_t stbi_get32be_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_get32be_MainMenu_ModManager
 
-// @f4 0x140b60c30
+// @f4 0x140b60c30  sdk/stb/stb_image.h:1323
 namespace ns_stbi_convert_format_MainMenu_ModManager {
 // src: stb_image (public domain / MIT, Sean Barrett), convert_format: converts
 // an 8-bit image between 1-4 channels, using the game's memory manager.
@@ -1041,7 +1041,7 @@ uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, 
 }
 }   // namespace ns_stbi_convert_format_MainMenu_ModManager
 
-// @f4 0x140b611a0
+// @f4 0x140b611a0  sdk/stb/stb_image.h:3473
 namespace ns_stbi_zbuild_huffman_MainMenu_ModManager {
 
 // stb_image zlib decoder state.  src: stb_image
@@ -1127,7 +1127,7 @@ int stbi_zbuild_huffman_MainMenu_ModManager(stbi__zhuffman* z, uint8_t* sizelist
 }
 }   // namespace ns_stbi_zbuild_huffman_MainMenu_ModManager
 
-// @f4 0x140b61500
+// @f4 0x140b61500  sdk/stb/stb_image.h:3565
 namespace ns_stbi_zhuffman_decode_slowpath_MainMenu_ModManager {
 
 
@@ -1164,7 +1164,7 @@ int stbi_zhuffman_decode_slowpath_MainMenu_ModManager(stbi__zbuf* a, stbi__zhuff
 }
 }   // namespace ns_stbi_zhuffman_decode_slowpath_MainMenu_ModManager
 
-// @f4 0x140b61670
+// @f4 0x140b61670  sdk/stb/stb_image.h:3597
 namespace ns_stbi_zexpand_MainMenu_ModManager {
 struct MemoryManager;
 
@@ -1212,7 +1212,7 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 }
 }   // namespace ns_stbi_zexpand_MainMenu_ModManager
 
-// @f4 0x140b61770
+// @f4 0x140b61770  sdk/stb/stb_image.h:3629
 namespace ns_stbi_parse_huffman_block_MainMenu_ModManager {
 
 
@@ -1350,7 +1350,7 @@ int stbi_parse_huffman_block_MainMenu_ModManager(stbi__zbuf* a)
 }
 }   // namespace ns_stbi_parse_huffman_block_MainMenu_ModManager
 
-// @f4 0x140b61a90
+// @f4 0x140b61a90  sdk/stb/stb_image.h:3671
 #pragma push_macro("STBI__ZFAST_BITS")
 #pragma push_macro("STBI__ZFAST_MASK")
 #pragma push_macro("stbi__err")
@@ -1467,7 +1467,7 @@ int stbi_compute_huffman_codes_MainMenu_ModManager(stbi__zbuf* a)
 #pragma pop_macro("STBI__ZFAST_MASK")
 #pragma pop_macro("stbi__err")
 
-// @f4 0x140b61ec0
+// @f4 0x140b61ec0  sdk/stb/stb_image.h:3717
 namespace ns_stbi_parse_uncomperssed_block_MainMenu_ModManager {
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
@@ -1543,7 +1543,7 @@ int stbi_parse_uncomperssed_block_MainMenu_ModManager(stbi__zbuf* a)
 }
 }   // namespace ns_stbi_parse_uncomperssed_block_MainMenu_ModManager
 
-// @f4 0x140b62040
+// @f4 0x140b62040  sdk/stb/stb_image.h:3746
 namespace ns_stbi_parse_zlib_header_MainMenu_ModManager {
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
@@ -1579,7 +1579,7 @@ int stbi_parse_zlib_header_MainMenu_ModManager(stbi__zbuf* a)
 }
 }   // namespace ns_stbi_parse_zlib_header_MainMenu_ModManager
 
-// @f4 0x140b620f0
+// @f4 0x140b620f0  sdk/stb/stb_image.h:3761
 namespace ns_stbi_init_zdefaults_MainMenu_ModManager {
 extern uint8_t stbi_zdefault_length_MainMenu_ModManager[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_MainMenu_ModManager[32];   // stbi__zdefault_distance
@@ -1597,7 +1597,7 @@ void stbi_init_zdefaults_MainMenu_ModManager()
 }
 }   // namespace ns_stbi_init_zdefaults_MainMenu_ModManager
 
-// @f4 0x140b621b0
+// @f4 0x140b621b0  sdk/stb/stb_image.h:3772
 namespace ns_stbi_parse_zlib_MainMenu_ModManager {
 
 
@@ -1687,7 +1687,7 @@ int stbi_parse_zlib_MainMenu_ModManager(stbi__zbuf* a, int parse_header)
 }
 }   // namespace ns_stbi_parse_zlib_MainMenu_ModManager
 
-// @f4 0x140b62340
+// @f4 0x140b62340  sdk/stb/stb_image.h:3904
 namespace ns_stbi_get_chunk_header_MainMenu_ModManager {
 
 
@@ -1710,7 +1710,7 @@ stbi__pngchunk stbi_get_chunk_header_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_get_chunk_header_MainMenu_ModManager
 
-// @f4 0x140b623a0
+// @f4 0x140b623a0  sdk/stb/stb_image.h:3912
 namespace ns_stbi_check_png_header_MainMenu_ModManager {
 
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;          // stbi__g_failure_reason
@@ -1762,7 +1762,7 @@ int stbi_check_png_header_MainMenu_ModManager(stbi__context* s)
 }
 }   // namespace ns_stbi_check_png_header_MainMenu_ModManager
 
-// @f4 0x140b624a0
+// @f4 0x140b624a0  sdk/stb/stb_image.h:3948
 namespace ns_stbi_paeth_MainMenu_ModManager {
 // stbi__paeth: the PNG Paeth predictor.  src: stb_image (public domain library)
 int stbi_paeth_MainMenu_ModManager(int a, int b, int c)
@@ -1779,7 +1779,7 @@ int stbi_paeth_MainMenu_ModManager(int a, int b, int c)
 }
 }   // namespace ns_stbi_paeth_MainMenu_ModManager
 
-// @f4 0x140b62510
+// @f4 0x140b62510  sdk/stb/stb_image.h:3962
 namespace ns_stbi_create_png_image_raw_MainMenu_ModManager {
 // src: PC_PDB_2019 0x140b62510 (stb_image, included by Game/Interface/Menus/MainMenu_ModManager.cpp)
 typedef unsigned char stbi_uc;
@@ -2020,7 +2020,7 @@ int stbi_create_png_image_raw_MainMenu_ModManager(stbi__png* a, stbi_uc* raw, st
 }
 }   // namespace ns_stbi_create_png_image_raw_MainMenu_ModManager
 
-// @f4 0x140b63250
+// @f4 0x140b63250  sdk/stb/stb_image.h:4140
 namespace ns_stbi_create_png_image_MainMenu_ModManager {
 struct ImageHeader {
     unsigned int width;
@@ -2101,7 +2101,7 @@ int stbi_create_png_image_MainMenu_ModManager(Image* a, uint8_t* image_data, int
 }
 }   // namespace ns_stbi_create_png_image_MainMenu_ModManager
 
-// @f4 0x140b63600
+// @f4 0x140b63600  sdk/stb/stb_image.h:4182
 namespace ns_stbi_compute_transparency_MainMenu_ModManager {
 // stbi__compute_transparency: clears alpha where the pixel equals the tRNS colour tc.
 int stbi_compute_transparency_MainMenu_ModManager(stbi__png* z, uint8_t tc[3], int out_n)
@@ -2131,7 +2131,7 @@ int stbi_compute_transparency_MainMenu_ModManager(stbi__png* z, uint8_t tc[3], i
 }
 }   // namespace ns_stbi_compute_transparency_MainMenu_ModManager
 
-// @f4 0x140b63680
+// @f4 0x140b63680  sdk/stb/stb_image.h:4207
 namespace ns_stbi_expand_png_palette_MainMenu_ModManager {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2207,7 +2207,7 @@ int stbi_expand_png_palette_MainMenu_ModManager(stbi__png* a, uint8_t* palette, 
 }
 }   // namespace ns_stbi_expand_png_palette_MainMenu_ModManager
 
-// @f4 0x140b637f0
+// @f4 0x140b637f0  sdk/stb/stb_image.h:4257
 namespace ns_stbi_de_iphone_MainMenu_ModManager {
 extern int stbi_unpremultiply_on_load_MainMenu_ModManager;  // stbi__unpremultiply_on_load
 
@@ -2264,7 +2264,7 @@ void stbi_de_iphone_MainMenu_ModManager(stbi__png* z)
 }
 }   // namespace ns_stbi_de_iphone_MainMenu_ModManager
 
-// @f4 0x140b638c0
+// @f4 0x140b638c0  sdk/stb/stb_image.h:4301
 namespace ns_stbi_parse_png_file_MainMenu_ModManager {
 // PNG header and chunk parser from the image loader.
 // src: stb_image (public domain), stbi__parse_png_file
@@ -2599,7 +2599,7 @@ int stbi_parse_png_file_MainMenu_ModManager(stbi__png *z, int scan, int req_comp
 }
 }   // namespace ns_stbi_parse_png_file_MainMenu_ModManager
 
-// @f4 0x140b642d0
+// @f4 0x140b642d0  sdk/stb/stb_image.h:4458
 namespace ns_stbi_do_png_MainMenu_ModManager {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2663,7 +2663,7 @@ uint8_t* stbi_do_png_MainMenu_ModManager(stbi__png* p, int* x, int* y, int* n, i
 }
 }   // namespace ns_stbi_do_png_MainMenu_ModManager
 
-// @f4 0x140b64460
+// @f4 0x140b64460  game/interface/menus/MainMenu_ModManager.cpp:96
 namespace ns_ModManagerPluginUtility_GetManifestFilepath {
 struct Value;
 
@@ -2940,7 +2940,7 @@ void ModManagerPluginUtility_GetManifestFilepath(const Value* arModDataObj, BSFi
 }
 }   // namespace ns_ModManagerPluginUtility_GetManifestFilepath
 
-// @f4 0x140b64c80
+// @f4 0x140b64c80  game/interface/menus/MainMenu_ModManager.cpp:230
 namespace ns_ModManagerPluginUtility_GetNumberOfModsInDataFolder {
 // src: PC_PDB_2019 0x140b64c80
 // unsigned int ModManagerPluginUtility::GetNumberOfModsInDataFolder() (Game/Interface/Menus/MainMenu_ModManager.cpp):
@@ -2993,7 +2993,7 @@ unsigned int ModManagerPluginUtility::GetNumberOfModsInDataFolder()
 }
 }   // namespace ns_ModManagerPluginUtility_GetNumberOfModsInDataFolder
 
-// @f4 0x140b64cf0
+// @f4 0x140b64cf0  game/interface/menus/MainMenu_ModManager.cpp:516
 namespace ns_ModManager_CanInstallPlugin {
 // src: modding community
 class BSFixedString {
@@ -3051,7 +3051,7 @@ bool CanInstallPlugin(TESFile* apPluginFile) {
 }
 }   // namespace ns_ModManager_CanInstallPlugin
 
-// @f4 0x140b64dc0
+// @f4 0x140b64dc0  game/interface/menus/MainMenu_ModManager.cpp:1103
 namespace ns_ModManager_StartInitModManager {
 class Value;
 
@@ -3128,7 +3128,7 @@ void ModManager_StartInitModManager(const Value& arManagerObj, const Value& arLo
 }
 }   // namespace ns_ModManager_StartInitModManager
 
-// @f4 0x140b65730
+// @f4 0x140b65730  game/interface/menus/MainMenu_ModManager.cpp:1281
 namespace ns_ModManager_onLoginSuccess {
 
 extern uint32_t ModManager_QueuedActions;
@@ -3142,7 +3142,7 @@ void ModManager_onLoginSuccess()
 }
 }   // namespace ns_ModManager_onLoginSuccess
 
-// @f4 0x140b65b40
+// @f4 0x140b65b40  game/interface/menus/MainMenu_ModManager.cpp:1330
 namespace ns_ModManager_onInitEULAAccepted {
 
 extern uint32_t ModManager_QueuedActions;
@@ -3156,7 +3156,7 @@ void ModManager_onInitEULAAccepted()
 }
 }   // namespace ns_ModManager_onInitEULAAccepted
 
-// @f4 0x140b67a20
+// @f4 0x140b67a20  game/interface/menus/MainMenu_ModManager.cpp:1083
 namespace ns_ModManager_InitModsStagingFolders {
 class BSString;
 
@@ -3199,7 +3199,7 @@ void ModManager_InitModsStagingFolders()
 }
 }   // namespace ns_ModManager_InitModsStagingFolders
 
-// @f4 0x140b67af0
+// @f4 0x140b67af0  game/interface/menus/MainMenu_ModManager.cpp:819
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_StringStringBnetCallbackFn {
 
@@ -3416,7 +3416,7 @@ void ModManager::StringStringBnetCallbackFn(BSPlatform::BNetResult aeResult, uin
 }   // namespace ns_ModManager_StringStringBnetCallbackFn
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b67bc0
+// @f4 0x140b67bc0  game/interface/menus/MainMenu_ModManager.cpp:1799
 namespace ns_ModManager_AddDataEntries {
 namespace Scaleform { namespace GFx {
 struct Value {
@@ -3480,7 +3480,7 @@ void ModManager_AddDataEntries(EntryList* arSearchResults, Value* arEntryArray)
 }
 }   // namespace ns_ModManager_AddDataEntries
 
-// @f4 0x140b687d0
+// @f4 0x140b687d0  game/interface/menus/MainMenu_ModManager.cpp:1897
 namespace ns_ModManager_AddModDataToPluginArray {
 // Generic value record: object handle, type word with flags, and a data word.
 struct Value {
@@ -3548,7 +3548,7 @@ void ModManager_AddModDataToPluginArray(const char* astrPluginName, Value* arMod
 
 }   // namespace ns_ModManager_AddModDataToPluginArray
 
-// @f4 0x140b69ed0
+// @f4 0x140b69ed0  game/interface/menus/MainMenu_ModManager.cpp:3589
 namespace ns_ModManager_InstallMod {
 
 extern void* ModManager_ManagerObj;
@@ -3568,7 +3568,7 @@ void ModManager_InstallMod(void* arModEntry)
 }
 }   // namespace ns_ModManager_InstallMod
 
-// @f4 0x140b6a380
+// @f4 0x140b6a380  game/interface/menus/MainMenu_ModManager.cpp:3631
 namespace ns_ModManager_UninstallMod {
 extern void* ModManager_ManagerObj;
 extern uint32_t ModManager_ManagerObj_Type;
@@ -3586,7 +3586,7 @@ void ModManager_UninstallMod(void* arModEntry)
 }
 }   // namespace ns_ModManager_UninstallMod
 
-// @f4 0x140b6a680
+// @f4 0x140b6a680  game/interface/menus/MainMenu_ModManager.cpp:3655
 namespace ns_ModManager_UninstallMod_NonBNet {
 // A loaded value: the tag word at +8 carries the pointer/reference bit 0x40,
 // the payload is at +0x10.  src: reasoned name
@@ -3652,7 +3652,7 @@ extern "C" void ModManager_UninstallMod_NonBNet(Value* arModEntry)
 }
 }   // namespace ns_ModManager_UninstallMod_NonBNet
 
-// @f4 0x140b6a720
+// @f4 0x140b6a720  game/interface/menus/MainMenu_ModManager.cpp:2191
 namespace ns_ModManager_SearchForMods {
 struct TextStorage
 {
@@ -3839,7 +3839,7 @@ void ModManager_SearchForMods(const char* astrSearchText)
 }
 }   // namespace ns_ModManager_SearchForMods
 
-// @f4 0x140b6af60
+// @f4 0x140b6af60  game/interface/menus/MainMenu_ModManager.cpp:3792
 namespace ns_ModManager_DoDeleteModFromLibrary {
 // Handles the "uninstall" request for a downloaded creation: when the creation is
 // still listed it is handed to the mod service, otherwise its archive folder is
@@ -4037,7 +4037,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
 }
 }   // namespace ns_ModManager_DoDeleteModFromLibrary
 
-// @f4 0x140b6be60
+// @f4 0x140b6be60  game/interface/menus/MainMenu_ModManager.cpp:2266
 #pragma push_macro("LocalEulaArray")
 #pragma push_macro("LocalObjectInterface")
 #pragma push_macro("LocalValue")
@@ -4110,7 +4110,7 @@ void ModManager::EnterEulaScreen()
 #pragma pop_macro("LocalObjectInterface")
 #pragma pop_macro("LocalValue")
 
-// @f4 0x140b6cfa0
+// @f4 0x140b6cfa0  game/interface/menus/MainMenu_ModManager.cpp:1768
 namespace ns_ModManager_IsPluginBlacklisted {
 const char* BSFixedString_QString(void* name);
 
@@ -4140,7 +4140,7 @@ bool ModManager_IsPluginBlacklisted(const char* aPluginFileName)
 }
 }   // namespace ns_ModManager_IsPluginBlacklisted
 
-// @f4 0x140b6d900
+// @f4 0x140b6d900  game/interface/menus/MainMenu_ModManager.cpp:4141
 namespace ns_ModManager_OnDisplayImage {
 struct MovieValue {
     void* objectInterface;
@@ -4200,7 +4200,7 @@ void ModManager_OnDisplayImage(Value* arDataObj)
 }
 }   // namespace ns_ModManager_OnDisplayImage
 
-// @f4 0x140b6d9b0
+// @f4 0x140b6d9b0  game/interface/menus/MainMenu_ModManager.cpp:4157
 namespace ns_ModManager_GetFreeDownloadedTexture {
 struct DownloadedTextureData
 {
@@ -4237,7 +4237,7 @@ DownloadedTextureData* ModManager_GetFreeDownloadedTexture()
 }
 }   // namespace ns_ModManager_GetFreeDownloadedTexture
 
-// @f4 0x140b6da70
+// @f4 0x140b6da70  game/interface/menus/MainMenu_ModManager.cpp:4193
 namespace ns_ModManager_GetDownloadedTexture {
 struct DownloadedTextureData {
     uint8_t data[0x28];
@@ -4267,7 +4267,7 @@ DownloadedTextureData* ModManager_GetDownloadedTexture(const char* astrTextureNa
 }
 }   // namespace ns_ModManager_GetDownloadedTexture
 
-// @f4 0x140b6db30
+// @f4 0x140b6db30  game/interface/menus/MainMenu_ModManager.cpp:4204
 namespace ns_ModManager_ProcessPendingImageLoads {
 struct ImageReceiver;
 struct ImageDownloadRequest { char unk00[0x3c]; int state; };
@@ -4315,7 +4315,7 @@ void ProcessPendingImageLoads()
 }
 }   // namespace ns_ModManager_ProcessPendingImageLoads
 
-// @f4 0x140b6dc10
+// @f4 0x140b6dc10  game/interface/menus/MainMenu_ModManager.cpp:4335
 namespace ns_ModManager_CleanUpTextureData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4375,7 +4375,7 @@ void ModManager_CleanUpTextureData() {
 }
 }   // namespace ns_ModManager_CleanUpTextureData
 
-// @f4 0x140b6dd10
+// @f4 0x140b6dd10  game/interface/menus/MainMenu_ModManager.cpp:4268
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_AttemptToCloseManager {
 
@@ -4542,7 +4542,7 @@ bool ModManager::AttemptToCloseManager(Scaleform::GFx::Value& arMenuObj)
 }   // namespace ns_ModManager_AttemptToCloseManager
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6e190
+// @f4 0x140b6e190  game/interface/menus/MainMenu_ModManager.cpp:3980
 namespace ns_ModManager_DeleteAllMods {
 struct Result1;
 
@@ -4577,7 +4577,7 @@ void ModManager_DeleteAllMods()
 }
 }   // namespace ns_ModManager_DeleteAllMods
 
-// @f4 0x140b6e470
+// @f4 0x140b6e470  game/interface/menus/MainMenu_ModManager.cpp:4012
 namespace ns_ModManager_LoadPNGIntoScaleformTexture {
 // src: reasoned name from the downloaded image name and encoded payload.
 struct ImageDownloadRequest {
@@ -4781,7 +4781,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* apDe
 }
 }   // namespace ns_ModManager_LoadPNGIntoScaleformTexture
 
-// @f4 0x140b6e8c0
+// @f4 0x140b6e8c0  game/interface/menus/MainMenu_ModManager.cpp:741
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_AddAsyncRequest_NoCreate {
 
@@ -4973,7 +4973,7 @@ void ModManager::AddAsyncRequest_NoCreate(AsyncModRequest* apAddRequest)
 }   // namespace ns_ModManager_AddAsyncRequest_NoCreate
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6e9c0
+// @f4 0x140b6e9c0  game/interface/menus/MainMenu_ModManager.cpp:755
 namespace ns_ModManager_AddAsyncRequest {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -5091,7 +5091,7 @@ Request* ModManager_AddAsyncRequest(int aType, uint64_t aID, void* aAffectedCont
 }
 }   // namespace ns_ModManager_AddAsyncRequest
 
-// @f4 0x140b6ed40
+// @f4 0x140b6ed40  game/interface/menus/MainMenu_ModManager.cpp:810
 namespace ns_ModManager_StandardBnetCallbackFn {
 struct Entry
 {
@@ -5138,7 +5138,7 @@ void ModManager_StandardBnetCallbackFn(uint32_t aeResult, void* aRequestID)
 }
 }   // namespace ns_ModManager_StandardBnetCallbackFn
 
-// @f4 0x140b6ee70
+// @f4 0x140b6ee70  game/interface/menus/MainMenu_ModManager.cpp:845
 namespace ns_ModManager_SearchContentCallbackFn {
 
 template <class T, class Allocator>
@@ -5207,7 +5207,7 @@ void ModManager::SearchContentCallbackFn(BSPlatform::BNetResult aeResult, unsign
 }
 }   // namespace ns_ModManager_SearchContentCallbackFn
 
-// @f4 0x140b6ef20
+// @f4 0x140b6ef20  game/interface/menus/MainMenu_ModManager.cpp:857
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_GetUGCCallbackFn {
 
@@ -5419,7 +5419,7 @@ void ModManager::GetUGCCallbackFn(BSPlatform::BNetResult aeResult, uint64_t aReq
 }   // namespace ns_ModManager_GetUGCCallbackFn
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6efd0
+// @f4 0x140b6efd0  game/interface/menus/MainMenu_ModManager.cpp:869
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_GetLegalDocsCallbackFn {
 
@@ -5638,7 +5638,7 @@ void ModManager::GetLegalDocsCallbackFn(BSPlatform::BNetResult aeResult, uint64_
 }   // namespace ns_ModManager_GetLegalDocsCallbackFn
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6f670
+// @f4 0x140b6f670  game/interface/menus/MainMenu_ModManager.cpp:4046
 namespace ns_ModManager_ShowDetailsPageError {
 struct CCManager
 {
@@ -5704,7 +5704,7 @@ void ModManager_ShowDetailsPageError(const char* astrErrorText, int aErrorType, 
 }
 }   // namespace ns_ModManager_ShowDetailsPageError
 
-// @f4 0x140b6f770
+// @f4 0x140b6f770  game/interface/menus/MainMenu_ModManager.cpp:1126
 namespace ns_ModManager_DoLinkedLogin {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void BSPlatform_BSBethesdaPlatform_Logout(void* self);
@@ -5724,7 +5724,7 @@ extern "C" void ModManager_DoLinkedLogin()
 }
 }   // namespace ns_ModManager_DoLinkedLogin
 
-// @f4 0x140b6f7e0
+// @f4 0x140b6f7e0  game/interface/menus/MainMenu_ModManager.cpp:1530
 namespace ns_MainMenu_ModManager_lambda_a4f87ba9_operator_call {
 namespace Scaleform { namespace GFx {
 class Value
@@ -5868,7 +5868,7 @@ extern "C" int MainMenu_ModManager_lambda_a4f87ba9_operator_call(const ManifestV
 }
 }   // namespace ns_MainMenu_ModManager_lambda_a4f87ba9_operator_call
 
-// @f4 0x140b6fa20
+// @f4 0x140b6fa20  game/interface/menus/MainMenu_ModManager.cpp:1564
 namespace ns_MainMenu_ModManager_lambda_9e1d48c8_operator_call {
 // Deletes a Creation Kit module file when the given path ends in ".ckm".
 void BSSystemFile_DeleteFileA(const char* path);
@@ -5882,7 +5882,7 @@ int MainMenu_ModManager_lambda_9e1d48c8_operator_call(void* owner, const char* a
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9e1d48c8_operator_call
 
-// @f4 0x140b6fa70
+// @f4 0x140b6fa70  game/interface/menus/MainMenu_ModManager.cpp:1571
 namespace ns_MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl {
 void BSSystemFile_DeleteFileA(char*);
 extern void* imp_strrchr;
@@ -5902,7 +5902,7 @@ uint32_t MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl(char* apFilePath)
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl
 
-// @f4 0x140b70360
+// @f4 0x140b70360  game/interface/menus/MainMenu_ModManager.cpp:2516
 namespace ns_ModManager_LinkAccount {
 void* BSSystemUtility_QInstance();
 void ModManager_SteamAuthLinkCallback();
@@ -5923,7 +5923,7 @@ void ModManager_LinkAccount()
 }
 }   // namespace ns_ModManager_LinkAccount
 
-// @f4 0x140b75000
+// @f4 0x140b75000  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator {
 // ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
@@ -5958,7 +5958,7 @@ void ItemArray::ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator(bool
 }
 }   // namespace ns_ClearArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator
 
-// @f4 0x140b75530
+// @f4 0x140b75530  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_MainMenu_ModManager {
 template<class Char, int MaxLength, class Policy>
 class BSStringT {
@@ -5991,7 +5991,7 @@ void BSTArray<String, BSScrapArrayAllocator>::ConstructItems<const char*>(
 }
 }   // namespace ns_BSTArray_ConstructItems_MainMenu_ModManager
 
-// @f4 0x140b75720
+// @f4 0x140b75720  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_e175790a {
 struct Entry
 {
@@ -6022,7 +6022,7 @@ int Find_lambda_e175790a(SearchArray* arArray, SearchValue* arValue, uint32_t ai
 }
 }   // namespace ns_Find_lambda_e175790a
 
-// @f4 0x140b75770
+// @f4 0x140b75770  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6038,7 +6038,7 @@ int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* 
     return index;
 }
 
-// @f4 0x140b757c0
+// @f4 0x140b757c0  bscore/bstarrayalg.h:220
 namespace ns_Find_ModManager_DownloadImageRequest_BSTArray {
 struct PointerArray {
     void** elements;
@@ -6058,7 +6058,7 @@ int32_t Find_ModManager_DownloadImageRequest_BSTArray(PointerArray* arArray, voi
 }
 }   // namespace ns_Find_ModManager_DownloadImageRequest_BSTArray
 
-// @f4 0x140b75810
+// @f4 0x140b75810  bscore/bstarrayalg.h:197
 namespace ns_Find_BSStringT_char_1_DynamicMemoryManagementPol_ArrayEqualFunctor {
 template<class Char, int Max> class DynamicMemoryManagementPol {};
 template<class Char, int Max, template<class, int> class Policy>
@@ -6111,7 +6111,7 @@ template unsigned Find<BSString, StringEqual, BSTArrayHeapAllocator, BSString>(
     const BSTArray<BSString, BSTArrayHeapAllocator>&, const BSString&, unsigned, const StringEqual&);
 }   // namespace ns_Find_BSStringT_char_1_DynamicMemoryManagementPol_ArrayEqualFunctor
 
-// @f4 0x140b758b0
+// @f4 0x140b758b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSStringT_char_1_DynamicMemoryManagementPol_BSTArray {
 template<class Char, int Max> class DynamicMemoryManagementPol {};
 template<class Char, int Max, template<class, int> class Policy>
@@ -6161,7 +6161,7 @@ unsigned Find<BSString, BSTArrayHeapAllocator, BSString>(const BSTArray<BSString
 }
 }   // namespace ns_Find_BSStringT_char_1_DynamicMemoryManagementPol_BSTArray
 
-// @f4 0x140b75950
+// @f4 0x140b75950  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_ModManager {
 class AsyncModRequest
 {
@@ -6193,7 +6193,7 @@ int BSTArray_ForEach_ModManager(PointerArray* array)
 }
 }   // namespace ns_BSTArray_ForEach_ModManager
 
-// @f4 0x140b759b0
+// @f4 0x140b759b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_62b8d407 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -6218,7 +6218,7 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_62b8d407(Element
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_62b8d407
 
-// @f4 0x140b75a20
+// @f4 0x140b75a20  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_9a1c741b {
 struct DirEntryIter {
     uint64_t stateStorage[34];
@@ -6279,7 +6279,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9a1c741b
 
-// @f4 0x140b75bd0
+// @f4 0x140b75bd0  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_9caea990 {
 struct DirEntryIter {
     uint64_t stateStorage[34];
@@ -6340,7 +6340,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9caea990
 
-// @f4 0x140b75d80
+// @f4 0x140b75d80  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_9e1d48c8 {
 extern "C" char str_empty;
 extern "C" char str_empty_2;
@@ -6427,7 +6427,7 @@ int BSSystemDir_ForEachFile_lambda_9e1d48c8(const char* apPath, Functor arFuncto
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_9e1d48c8
 
-// @f4 0x140b75f30
+// @f4 0x140b75f30  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_a4f87ba9 {
 struct DirEntryIter {
     uint64_t stateStorage[34];
@@ -6488,7 +6488,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_a4f87ba9
 
-// @f4 0x140b760e0
+// @f4 0x140b760e0  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_aab07fd1 {
 struct DirEntryIter {
     uint64_t stateStorage[34];
@@ -6549,7 +6549,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_aab07fd1
 
-// @f4 0x140b76290
+// @f4 0x140b76290  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_e7ce949c {
 struct DirEntryIter {
     uint64_t stateStorage[34];
@@ -6610,7 +6610,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_e7ce949c
 
-// @f4 0x140b76440
+// @f4 0x140b76440  VC/xmemory0:22
 namespace ns_std_Allocate_Callable_fun_BSTArray_BSUserContent {
 // std_Allocate_Callable_fun_BSTArray_BSUserContent: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6647,7 +6647,7 @@ Item* std_Allocate_Callable_fun_BSTArray_BSUserContent(size_t _Count)
 }
 }   // namespace ns_std_Allocate_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b764b0
+// @f4 0x140b764b0  VC/xmemory0:22
 namespace ns_std_Allocate_Callable_fun_BNetResult_BSUserContent {
 // std_Allocate_Callable_fun_BNetResult_BSUserContent: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6684,7 +6684,7 @@ Item* std_Allocate_Callable_fun_BNetResult_BSUserContent(size_t _Count)
 }
 }   // namespace ns_std_Allocate_Callable_fun_BNetResult_BSUserContent
 
-// @f4 0x140b76760
+// @f4 0x140b76760  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6698,7 +6698,7 @@ Obj* BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b76780
+// @f4 0x140b76780  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6712,7 +6712,7 @@ Obj* BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b767a0
+// @f4 0x140b767a0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSStringT_char_1_DynamicMemoryManagementPol_uint {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -6730,7 +6730,7 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_ctor_BSStringT_char_1_DynamicMemoryManagementPol_uint
 
-// @f4 0x140b76800
+// @f4 0x140b76800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6744,7 +6744,7 @@ Obj* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b76820
+// @f4 0x140b76820  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_ctor_MainMenu_ModManager {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -6854,7 +6854,7 @@ Unknown* Unknown::BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_ctor_MainMenu_ModManager
 
-// @f4 0x140b76910
+// @f4 0x140b76910  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_ctor_MainMenu_ModManager {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -6950,7 +6950,7 @@ Unknown::Unknown(const Unknown& aCopy)
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_ctor_MainMenu_ModManager
 
-// @f4 0x140b76a00
+// @f4 0x140b76a00  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_MainMenu_ModManager {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -7046,7 +7046,7 @@ Unknown::Unknown(const Unknown& aCopy)
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_MainMenu_ModManager
 
-// @f4 0x140b76af0
+// @f4 0x140b76af0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor_uint {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -7186,7 +7186,7 @@ CreationEntry::CreationEntry(const CreationEntry &other)
       attachments(other.attachments), versions(other.versions) {}
 }   // namespace ns_BSPlatform_BSUserContent_ctor_MainMenu_ModManager
 
-// @f4 0x140b76f90
+// @f4 0x140b76f90  game/interface/menus/MainMenu_ModManager.cpp:649
 namespace ns_ModManager_CategorySearchRequest_ctor {
 struct ArrayHeap;
 struct ArrayCount;
@@ -7246,7 +7246,7 @@ CategorySearchRequest::CategorySearchRequest(int aType, Query* aID, Callback* aA
 }
 }   // namespace ns_ModManager_CategorySearchRequest_ctor
 
-// @f4 0x140b77080
+// @f4 0x140b77080  game/interface/menus/MainMenu_ModManager.cpp:3749
 namespace ns_ModManager_DeleteMod_ConfirmCallback_ctor {
 extern void* ModManager_DeleteMod_ConfirmCallback_vftable[];
 
@@ -7288,7 +7288,7 @@ DeleteMod_ConfirmCallback* ModManager_DeleteMod_ConfirmCallback_ctor(DeleteMod_C
 }
 }   // namespace ns_ModManager_DeleteMod_ConfirmCallback_ctor
 
-// @f4 0x140b77150
+// @f4 0x140b77150  game/interface/menus/MainMenu_ModManager.cpp:394
 namespace ns_ModManager_DownloadedTextureData_ctor {
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -7317,7 +7317,7 @@ ModManager::DownloadedTextureData::DownloadedTextureData() : _Usage(kFreed), _Us
 }
 }   // namespace ns_ModManager_DownloadedTextureData_ctor
 
-// @f4 0x140b77180
+// @f4 0x140b77180  game/interface/menus/MainMenu_ModManager.cpp:668
 namespace ns_ModManager_GetDependencyRequest_ctor {
 struct GetDependencyRequest;
 
@@ -7363,7 +7363,7 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 }
 }   // namespace ns_ModManager_GetDependencyRequest_ctor
 
-// @f4 0x140b771f0
+// @f4 0x140b771f0  game/interface/menus/MainMenu_ModManager.cpp:659
 namespace ns_ModManager_GetDetailsRequest_ctor {
 void BSPlatform_BSUserContent_ctor(char*);
 extern char ModManager_GetDetailsRequest_vftable[];
@@ -7434,7 +7434,7 @@ extern "C" ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_ctor(ReleaseNote* s
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_ctor_MainMenu_ModManager
 
-// @f4 0x140b77350
+// @f4 0x140b77350  game/interface/menus/MainMenu_ModManager.cpp:2018
 namespace ns_ModManager_ReportMod_CategoryCallback_ctor {
 namespace Scaleform { namespace GFx {
 class Value
@@ -7489,7 +7489,7 @@ ReportMod_CategoryCallback::ReportMod_CategoryCallback(const Scaleform::GFx::Val
 }
 }   // namespace ns_ModManager_ReportMod_CategoryCallback_ctor
 
-// @f4 0x140b773b0
+// @f4 0x140b773b0  game/interface/menus/MainMenu_ModManager.cpp:2039
 namespace ns_ModManager_ReportMod_ConfirmCallback_ctor {
 // ModManager::ReportMod_ConfirmCallback's constructor: the intrusive reference count is zeroed,
 // then the derived vtable is installed and the Scaleform value argument is copied, taking a managed
@@ -7556,7 +7556,7 @@ ReportMod_ConfirmCallback::ReportMod_ConfirmCallback(const Value& aReportMod) : 
 }
 }   // namespace ns_ModManager_ReportMod_ConfirmCallback_ctor
 
-// @f4 0x140b774f0
+// @f4 0x140b774f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -7573,7 +7573,7 @@ void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b77530
+// @f4 0x140b77530  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_dtor {
 struct ModManager_DownloadImageRequest;  // ModManager::DownloadImageRequest
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -7598,7 +7598,7 @@ void ModManager_DownloadImageRequestPtrArray::BSTArray_ModManager_DownloadImageR
 }
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b77570
+// @f4 0x140b77570  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor {
 extern void BSPlatform_BSUserContent_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -7625,7 +7625,7 @@ void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor(BSTArrayHeapAl
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b775e0
+// @f4 0x140b775e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_dtor {
 extern void BSPlatform_BSUserContent_ReleaseNote_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -7652,7 +7652,7 @@ void BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_dtor(BS
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b77650
+// @f4 0x140b77650  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_dtor {
 struct BSPlatform_BNetPlatform;  // BSPlatform::BNetPlatform
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -7677,7 +7677,7 @@ void BSPlatform_BNetPlatformArray::BSTArray_BSPlatform_BNetPlatform_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b77690
+// @f4 0x140b77690  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_dtor {
 struct BSPlatform_BSUserContent_DLC;  // BSPlatform::BSUserContent::DLC
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -7702,7 +7702,7 @@ void BSPlatform_BSUserContent_DLCArray::BSTArray_BSPlatform_BSUserContent_DLC_BS
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b777a0
+// @f4 0x140b777a0  VC/functional:516
 struct Callable
 {
     virtual void Copy();
@@ -7728,7 +7728,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManag
     }
 }
 
-// @f4 0x140b777d0
+// @f4 0x140b777d0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -7761,7 +7761,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_Mod
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager
 
-// @f4 0x140b77820
+// @f4 0x140b77820  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_BSUserContent {
 struct ObjectStub
 {
@@ -7790,7 +7790,7 @@ void ObjectStub::std_function_dtor_BSTArray_BSUserContent()
 }
 }   // namespace ns_std_function_dtor_BSTArray_BSUserContent
 
-// @f4 0x140b77870
+// @f4 0x140b77870  VC/functional:637
 namespace ns_std_function_dtor_BSPlatform_BSUserContent {
 struct ObjectStub
 {
@@ -8025,7 +8025,7 @@ BSUserContent::~BSUserContent()
 }
 }   // namespace ns_BSPlatform_BSUserContent_dtor
 
-// @f4 0x140b77b80
+// @f4 0x140b77b80  game/interface/menus/MainMenu_ModManager.cpp:650
 namespace ns_ModManager_CategorySearchRequest_dtor {
 void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor(void* member);
 extern char ModManager_CategorySearchRequest_vftable[];
@@ -8145,7 +8145,7 @@ void DeleteMod_ConfirmCallback::ModManager_DeleteMod_ConfirmCallback_dtor()
 }
 }   // namespace ns_ModManager_DeleteMod_ConfirmCallback_dtor
 
-// @f4 0x140b77c70
+// @f4 0x140b77c70  game/interface/menus/MainMenu_ModManager.cpp:690
 namespace ns_ModManager_DownloadImageRequest_dtor {
 extern uint8_t ModManager_AsyncModRequest_vftable[];
 extern uint8_t ModManager_DownloadImageRequest_vftable[];
@@ -8175,7 +8175,7 @@ void ModManager_DownloadImageRequest_dtor(uint64_t *self)
 }
 }   // namespace ns_ModManager_DownloadImageRequest_dtor
 
-// @f4 0x140b77cf0
+// @f4 0x140b77cf0  game/interface/menus/MainMenu_ModManager.cpp:640
 namespace ns_ModManager_DownloadModRequest_dtor {
 extern uint8_t ModManager_AsyncModRequest_vftable[];
 extern uint8_t ModManager_DownloadModRequest_vftable[];
@@ -8205,7 +8205,7 @@ void ModManager_DownloadModRequest_dtor(uint64_t *self)
 }
 }   // namespace ns_ModManager_DownloadModRequest_dtor
 
-// @f4 0x140b77d80
+// @f4 0x140b77d80  game/interface/menus/MainMenu_ModManager.cpp:669
 namespace ns_ModManager_GetDependencyRequest_dtor {
 uint64_t BSPlatform_BSUserContent_dtor(uint64_t);
 
@@ -8224,7 +8224,7 @@ uint64_t ModManager_GetDependencyRequest_dtor(uint64_t self)
 }
 }   // namespace ns_ModManager_GetDependencyRequest_dtor
 
-// @f4 0x140b77dd0
+// @f4 0x140b77dd0  game/interface/menus/MainMenu_ModManager.cpp:660
 namespace ns_ModManager_GetDetailsRequest_dtor {
 void BSPlatform_BSUserContent_dtor(void* member);
 extern char ModManager_GetDetailsRequest_vftable[];
@@ -8402,7 +8402,7 @@ void ReportMod_ConfirmCallback::ModManager_ReportMod_ConfirmCallback_dtor()
 }
 }   // namespace ns_ModManager_ReportMod_ConfirmCallback_dtor
 
-// @f4 0x140b78070
+// @f4 0x140b78070  game/interface/menus/MainMenu_ModManager.cpp:717
 namespace ns_ModManager_StringStringRequest_dtor {
 extern uint8_t ModManager_AsyncModRequest_vftable[];
 extern uint8_t ModManager_StringStringRequest_vftable[];
@@ -8438,7 +8438,7 @@ void ModManager_StringStringRequest_dtor(uint64_t *self)
 }
 }   // namespace ns_ModManager_StringStringRequest_dtor
 
-// @f4 0x140b78320
+// @f4 0x140b78320  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call {
 int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(void* owner, Interface* apThing)
 {
@@ -8450,7 +8450,7 @@ int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(voi
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call
 
-// @f4 0x140b78360
+// @f4 0x140b78360  bscore/bstarrayalg.h:184
 namespace ns_ArrayEqualFunctor_operator_call_BSStringT {
 extern const char str_empty[];
 template<class T,int Limit>class DynamicMemoryManagementPol {};
@@ -8472,7 +8472,7 @@ bool ArrayEqualFunctor<BSStringT<char,-1,DynamicMemoryManagementPol>,BSStringT<c
 }
 }   // namespace ns_ArrayEqualFunctor_operator_call_BSStringT
 
-// @f4 0x140b783c0
+// @f4 0x140b783c0  game/interface/menus/MainMenu_ModManager.cpp:4245
 namespace ns_ModManager_CloseModManager_ConfirmCallback_operator_call {
 struct MovieObjectInterface;
 
@@ -8502,7 +8502,7 @@ void CloseModManagerConfirmCallback::ModManager_CloseModManager_ConfirmCallback_
 }
 }   // namespace ns_ModManager_CloseModManager_ConfirmCallback_operator_call
 
-// @f4 0x140b78410
+// @f4 0x140b78410  game/interface/menus/MainMenu_ModManager.cpp:3973
 void ModManager_DoDeleteAllMods(void* a_object);
 
 // Runs ModManager_DoDeleteAllMods on the object only when the event code is 1.
@@ -8512,7 +8512,7 @@ void ModManager_DeleteAllMods_ConfirmCallback_operator_call(void* a_object, char
 		ModManager_DoDeleteAllMods(a_object);
 }
 
-// @f4 0x140b78420
+// @f4 0x140b78420  game/interface/menus/MainMenu_ModManager.cpp:3775
 namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_operator_call {
 extern "C" {
     extern void ModManager_DoDeleteModFromLibrary(void* rcx);
@@ -8528,7 +8528,7 @@ extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_operator_call(void* 
 }
 }   // namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_operator_call
 
-// @f4 0x140b78430
+// @f4 0x140b78430  game/interface/menus/MainMenu_ModManager.cpp:3754
 extern "C" {
     extern void ModManager_DoDeleteMod(void* rcx);
 }
@@ -8542,7 +8542,7 @@ extern "C" void ModManager_DeleteMod_ConfirmCallback_operator_call(void* rcx, ui
     }
 }
 
-// @f4 0x140b78440
+// @f4 0x140b78440  game/interface/menus/MainMenu_ModManager.cpp:1069
 namespace ns_ModManager_ModsChanged_ConfirmResetCallback_operator_call {
 struct ModManager_ModsChanged_ConfirmResetCallback_operator_call_Settings
 {
@@ -8572,7 +8572,7 @@ void ModManager_ModsChanged_ConfirmResetCallback_operator_call_Object::ModManage
 }
 }   // namespace ns_ModManager_ModsChanged_ConfirmResetCallback_operator_call
 
-// @f4 0x140b78460
+// @f4 0x140b78460  game/interface/menus/MainMenu_ModManager.cpp:2023
 uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 
 void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t arg2)
@@ -9576,7 +9576,7 @@ void* ScalarDeletingDestructor(ModManager::StringStringRequest* object, unsigned
 }
 }   // namespace ns_ModManager_StringStringRequest_scalar_deleting_dtor
 
-// @f4 0x140b79140
+// @f4 0x140b79140  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9599,7 +9599,7 @@ uint32_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add(PointerAr
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b791a0
+// @f4 0x140b791a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9622,7 +9622,7 @@ uint32_t BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add(Poin
 }
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b79200
+// @f4 0x140b79200  bscore/BSTArray.inl:584
 extern void BSTArray_ConstructItems_BSPlatform_BSUserContent(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -9637,7 +9637,7 @@ uint32_t InsertHeapArrayValueOfSize158(uint8_t* fields, const void* value) {
     return index;
 }
 
-// @f4 0x140b79270
+// @f4 0x140b79270  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_Add {
 extern void BSTArray_ConstructItems_ReleaseNote(uint8_t*, uint32_t, uint32_t, const void*);
 
@@ -9654,7 +9654,7 @@ uint32_t InsertHeapArrayValueOfSize58(uint8_t* fields, const void* aValue) {
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b792e0
+// @f4 0x140b792e0  bscore/BSTArray.inl:584
 // A growable array of 32-bit values: the heap block plus the element count.
 struct UInt32ArrayFirst
 {
@@ -9677,7 +9677,7 @@ uint32_t BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add(UInt32ArrayF
     return array->PushBack(*value);
 }
 
-// @f4 0x140b79340
+// @f4 0x140b79340  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add {
 // A growable array of 32-bit values: the heap block plus the element count.
 struct UInt32ArraySecond
@@ -9702,7 +9702,7 @@ uint32_t BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add(UInt32A
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b793a0
+// @f4 0x140b793a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ModManager_AsyncModRequest {
 struct ModManager_AsyncModRequest;  // ModManager::AsyncModRequest
 
@@ -9720,7 +9720,7 @@ uint32_t ModManager_AsyncModRequestPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ModManager_AsyncModRequest
 
-// @f4 0x140b793e0
+// @f4 0x140b793e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ModManager_DownloadImageRequest {
 struct ModManager_DownloadImageRequest;  // ModManager::DownloadImageRequest
 
@@ -9738,7 +9738,7 @@ uint32_t ModManager_DownloadImageRequestPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ModManager_DownloadImageRequest
 
-// @f4 0x140b79420
+// @f4 0x140b79420  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
 struct BSStringTChar1DynamicMemoryManagementPol;  // BSStringT<char,-1,DynamicMemoryManagementPol>
 class ScrapHeap;
@@ -9757,7 +9757,7 @@ uint32_t BSStringTChar1DynamicMemoryManagementPolArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
-// @f4 0x140b79460
+// @f4 0x140b79460  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPlatform_BSUserContent;  // BSPlatform::BSUserContent
 
@@ -9775,7 +9775,7 @@ uint32_t BSPlatform_BSUserContentArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140b794a0
+// @f4 0x140b794a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ReleaseNote {
 struct BSPlatform_BSUserContent_ReleaseNote;  // BSPlatform::BSUserContent::ReleaseNote
 
@@ -9793,7 +9793,7 @@ uint32_t BSPlatform_BSUserContent_ReleaseNoteArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ReleaseNote
 
-// @f4 0x140b794e0
+// @f4 0x140b794e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPlatform_BNetPlatform;  // BSPlatform::BNetPlatform
 
@@ -9811,7 +9811,7 @@ uint32_t BSPlatform_BNetPlatformArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140b79520
+// @f4 0x140b79520  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DLC {
 struct BSPlatform_BSUserContent_DLC;  // BSPlatform::BSUserContent::DLC
 
@@ -9829,7 +9829,7 @@ uint32_t BSPlatform_BSUserContent_DLCArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DLC
 
-// @f4 0x140b79560
+// @f4 0x140b79560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Clear {
 struct ModManager_AsyncModRequest;  // ModManager::AsyncModRequest
 
@@ -9850,7 +9850,7 @@ void ModManager_AsyncModRequestPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b79590
+// @f4 0x140b79590  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Clear {
 struct ModManager_DownloadImageRequest;  // ModManager::DownloadImageRequest
 
@@ -9871,7 +9871,7 @@ void ModManager_DownloadImageRequestPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ModManager_DownloadImageRequest_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b795c0
+// @f4 0x140b795c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Clear {
 // BSPlatform::BSUserContent (344 bytes)
 struct BSPlatform_BSUserContent {
@@ -9903,7 +9903,7 @@ void BSPlatform_BSUserContentArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b79630
+// @f4 0x140b79630  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPlatform {
 extern "C" void BSPlatform_BSUserContent_ReleaseNote_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -9946,7 +9946,7 @@ void BSTArray_Clear_BSPlatform(Arr* arr, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_BSPlatform
 
-// @f4 0x140b796a0
+// @f4 0x140b796a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Clear {
 struct BSPlatform_BNetPlatform;  // BSPlatform::BNetPlatform
 
@@ -9967,7 +9967,7 @@ void BSPlatform_BNetPlatformArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b796d0
+// @f4 0x140b796d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Clear {
 struct BSPlatform_BSUserContent_DLC;  // BSPlatform::BSUserContent::DLC
 
@@ -9988,7 +9988,7 @@ void BSPlatform_BSUserContent_DLCArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b79710
+// @f4 0x140b79710  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSPlatform_BSUserContent {
 // BSPlatform::BSUserContent (344 bytes)
 struct BSPlatform_BSUserContent {
@@ -10016,7 +10016,7 @@ void BSPlatform_BSUserContentArray::ConstructDefaultItems(uint32_t aiStartIndex,
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSPlatform_BSUserContent
 
-// @f4 0x140b79760
+// @f4 0x140b79760  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_DestructItems()
@@ -10024,7 +10024,7 @@ void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140b79770
+// @f4 0x140b79770  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ModManager {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ModManager()
@@ -10032,7 +10032,7 @@ void BSTArray_DestructItems_ModManager()
 }
 }   // namespace ns_BSTArray_DestructItems_ModManager
 
-// @f4 0x140b79780
+// @f4 0x140b79780  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems {
 void BSPlatform_BSUserContent_dtor(void* element);
 
@@ -10057,7 +10057,7 @@ void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems(Eleme
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140b797c0
+// @f4 0x140b797c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPlatform {
 // BSPlatform::BSUserContent::ReleaseNote (88 bytes)
 struct BSPlatform_BSUserContent_ReleaseNote {
@@ -10083,7 +10083,7 @@ void BSPlatform_BSUserContent_ReleaseNoteArray::DestructItems(uint32_t aiStartIn
 }
 }   // namespace ns_BSTArray_DestructItems_BSPlatform
 
-// @f4 0x140b79950
+// @f4 0x140b79950  game/interface/menus/MainMenu_ModManager.cpp:451
 namespace ns_ModManager_DownloadedTextureData_GetBestDataToUse {
 class ModManager {
 public:
@@ -10156,7 +10156,7 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }
 }   // namespace ns_ModManager_DownloadedTextureData_GetBestDataToUse
 
-// @f4 0x140b79a00
+// @f4 0x140b79a00  bscore/BSTArray.inl:865
 int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -10164,7 +10164,7 @@ int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintp
     return (a - b) >> 3;
 }
 
-// @f4 0x140b79a10
+// @f4 0x140b79a10  game/interface/menus/MainMenu_ModManager.cpp:432
 namespace ns_ModManager_DownloadedTextureData_GetUsage {
 // The 32-bit value the object keeps at +0x18.
 struct DownloadedTextureData {
@@ -10184,7 +10184,7 @@ int32_t DownloadedTextureData::GetUsage()
 }
 }   // namespace ns_ModManager_DownloadedTextureData_GetUsage
 
-// @f4 0x140b79a20
+// @f4 0x140b79a20  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_ReleaseNote {
 struct ArrayBaseInit_BSTArrayBase_InitialReserve : public BSTArrayBase
 {
@@ -10204,7 +10204,7 @@ void BSTArray_InitialReserve_ReleaseNote(Array* array, uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_ReleaseNote
 
-// @f4 0x140b79a60
+// @f4 0x140b79a60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -10224,7 +10224,7 @@ void Array::BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserv
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140b79aa0
+// @f4 0x140b79aa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_DLC {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -10244,7 +10244,7 @@ void Array::BSTArray_InitialReserve_DLC(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_DLC
 
-// @f4 0x140b79af0
+// @f4 0x140b79af0  game/interface/menus/MainMenu_ModManager.cpp:489
 namespace ns_ModManager_DownloadedTextureData_IsTextureNameMatch {
 extern "C" char* BSScaleformExternalTexture_GetTextureName(void* self);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
@@ -10268,7 +10268,7 @@ extern "C" bool ModManager_DownloadedTextureData_IsTextureNameMatch(void* self, 
 }
 }   // namespace ns_ModManager_DownloadedTextureData_IsTextureNameMatch
 
-// @f4 0x140b79b70
+// @f4 0x140b79b70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_MoveItems {
 struct ModManager_AsyncModRequest;  // ModManager::AsyncModRequest
 
@@ -10284,7 +10284,7 @@ void ModManager_AsyncModRequestPtrArray::MoveItems(uint32_t aiDestIndex, uint32_
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140b79d30
+// @f4 0x140b79d30  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove {
 void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10305,7 +10305,7 @@ void BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove(void* stor
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140b79d90
+// @f4 0x140b79d90  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -10353,7 +10353,7 @@ Iterator PointerArray::BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140b79e30
+// @f4 0x140b79e30  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -10372,7 +10372,7 @@ void Array::BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140b79e90
+// @f4 0x140b79e90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x140b79e90 (Game/Interface/Menus/MainMenu_ModManager.cpp)
 // BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSize: size 0 destroys every element; growing past
@@ -10466,7 +10466,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize);
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140b79f80
+// @f4 0x140b79f80  game/interface/menus/MainMenu_ModManager.cpp:442
 namespace ns_ModManager_DownloadedTextureData_SetTexture {
 void BSScaleformExternalTexture_SetTexture(void*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
@@ -10478,7 +10478,7 @@ void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
 }
 }   // namespace ns_ModManager_DownloadedTextureData_SetTexture
 
-// @f4 0x140b79fc0
+// @f4 0x140b79fc0  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent {
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
@@ -10508,7 +10508,7 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent(CopyableBl
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a030
+// @f4 0x140b7a030  VC/functional:239
 namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent {
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
@@ -10538,7 +10538,7 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent(Copyable
 }
 }   // namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a0a0
+// @f4 0x140b7a0a0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_Callable_fun_BSTArray_BSUserContent {
 // src: RTTI. std::_Func_impl<std::_Callable_fun<void (*)(BSPlatform::BNetResult, unsigned __int64, const BSTArray<BSPlatform::BSUserContent>&)>, std::allocator<std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSTArray<BSPlatform::BSUserContent>&)>>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
@@ -10582,7 +10582,7 @@ void BNetUserContentArrayCallbackFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a100
+// @f4 0x140b7a100  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform_BSUserContent {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -10613,13 +10613,13 @@ void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a160
+// @f4 0x140b7a160  VC/functional:239
 void std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
 }
 
-// @f4 0x140b7a180
+// @f4 0x140b7a180  VC/functional:239
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent {
 void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent(Thunk* apThis, int* _V0, void** _V1, void* _V2)
 {
@@ -10627,7 +10627,7 @@ void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent(Thunk* apThis, 
 }
 }   // namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a1a0
+// @f4 0x140b7a1a0  VC/xrefwrap:321
 namespace ns_std_Callable_base_Get_BSTArray_BSUserContent {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
@@ -10639,7 +10639,7 @@ UnkObject* std_Callable_base_Get_BSTArray_BSUserContent(UnkObject* self)
 }
 }   // namespace ns_std_Callable_base_Get_BSTArray_BSUserContent
 
-// @f4 0x140b7a1b0
+// @f4 0x140b7a1b0  VC/xrefwrap:321
 namespace ns_std_Callable_base_Get_BSPlatform_BSUserContent {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
@@ -10651,7 +10651,7 @@ UnkObject* std_Callable_base_Get_BSPlatform_BSUserContent(UnkObject* self)
 }
 }   // namespace ns_std_Callable_base_Get_BSPlatform_BSUserContent
 
-// @f4 0x140b7a1c0
+// @f4 0x140b7a1c0  VC/functional:239
 namespace ns_std_Func_impl_Get_Callable_fun_BSTArray_BSUserContent {
 struct UnkObject {
     uint64_t unk00;
@@ -10663,7 +10663,7 @@ void* std_Func_impl_Get_Callable_fun_BSTArray_BSUserContent(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a1d0
+// @f4 0x140b7a1d0  VC/functional:239
 namespace ns_std_Func_impl_Get_Callable_fun_BSPlatform_BSUserContent {
 struct UnkObject {
     uint64_t unk00;
@@ -10675,7 +10675,7 @@ void* std_Func_impl_Get_Callable_fun_BSPlatform_BSUserContent(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a1e0
+// @f4 0x140b7a1e0  VC/functional:516
 // std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64,
 //     BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator> const &>::_Local
 // The stored callable pointer (_Impl, at offset 0x18) still points at the
@@ -10693,7 +10693,7 @@ bool std_Func_class_Local_BSTArray_BSUserContent(const FuncClassImpl* wrapper)
     return wrapper->impl == wrapper;
 }
 
-// @f4 0x140b7a1f0
+// @f4 0x140b7a1f0  VC/functional:516
 namespace ns_std_Func_class_Local_BSPlatform_BSUserContent {
 class NiPointer {
 public:
@@ -10710,7 +10710,7 @@ bool NiPointer::std_Func_class_Local_BSPlatform_BSUserContent()
 }
 }   // namespace ns_std_Func_class_Local_BSPlatform_BSUserContent
 
-// @f4 0x140b7a200
+// @f4 0x140b7a200  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent {
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
@@ -10740,7 +10740,7 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent(CopyableBl
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a270
+// @f4 0x140b7a270  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent {
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
@@ -10770,7 +10770,7 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(Copyable
 }
 }   // namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a300
+// @f4 0x140b7a300  VC/functional:239
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSUserContent;
 
@@ -10786,7 +10786,7 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 }
 }   // namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a310
+// @f4 0x140b7a310  VC/functional:239
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_RTTI_Type_Descriptor;
 
@@ -10802,7 +10802,7 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 }
 }   // namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent
 
-// @f4 0x140b7a320
+// @f4 0x140b7a320  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManager {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -10835,7 +10835,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManag
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManager
 
-// @f4 0x140b7a350
+// @f4 0x140b7a350  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -10868,7 +10868,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_Mod
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager
 
-// @f4 0x140b7a380
+// @f4 0x140b7a380  VC/xmemory0:590
 namespace ns_std_allocator_allocate_Callable_fun_BSTArray_BSUserContent {
 class MemoryManager;
 class GameAllocator;
@@ -10899,7 +10899,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a3f0
+// @f4 0x140b7a3f0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_Callable_fun_BNetResult_BSUserContent {
 class MemoryManager;
 class GameAllocator;
@@ -10930,7 +10930,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_Callable_fun_BNetResult_BSUserContent
 
-// @f4 0x140b7a4a0
+// @f4 0x140b7a4a0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MainMenu_ModManager {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -10950,7 +10950,7 @@ void* BSTArray_begin_MainMenu_ModManager(Owner* self, void** dst)
 }
 }   // namespace ns_BSTArray_begin_MainMenu_ModManager
 
-// @f4 0x140b7a4c0
+// @f4 0x140b7a4c0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_ModManager {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -10970,7 +10970,7 @@ void* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_Mod
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_ModManager
 
-// @f4 0x140b7a4e0
+// @f4 0x140b7a4e0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_ModManager_2 {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -10990,7 +10990,7 @@ void* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_Mod
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_begin_MainMenu_ModManager_2
 
-// @f4 0x140b7a500
+// @f4 0x140b7a500  bscore/BSTArray.inl:276
 namespace ns_BSTArray_begin_BSPlatform {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -11010,7 +11010,7 @@ void* BSTArray_begin_BSPlatform(Owner* self, void** dst)
 }
 }   // namespace ns_BSTArray_begin_BSPlatform
 
-// @f4 0x140b7a520
+// @f4 0x140b7a520  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_MainMenu_ModManager {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -11030,7 +11030,7 @@ void* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_MainMenu_ModM
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_MainMenu_ModManager
 
-// @f4 0x140b7a540
+// @f4 0x140b7a540  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -11050,7 +11050,7 @@ void* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager
 
-// @f4 0x140b7a560
+// @f4 0x140b7a560  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager_2 {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -11070,7 +11070,7 @@ void* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu_ModManager_2
 
-// @f4 0x140b7a580
+// @f4 0x140b7a580  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent {
 class MemoryManager;
 
@@ -11089,7 +11089,7 @@ void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent
 
-// @f4 0x140b7a5c0
+// @f4 0x140b7a5c0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent {
 class MemoryManager;
 
@@ -11108,7 +11108,7 @@ void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void*
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent
 
-// @f4 0x140b7a660
+// @f4 0x140b7a660  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_MainMenu_ModManager(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -11122,7 +11122,7 @@ extern "C" uint64_t* BSTArray_end_MainMenu_ModManager(SourceStruct* self, uint64
     return dest;
 }
 
-// @f4 0x140b7a680
+// @f4 0x140b7a680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end_MainMenu_ModManager {
 struct SourceContainer
 {
@@ -11145,7 +11145,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end_MainMenu_ModManager
 
-// @f4 0x140b7a6b0
+// @f4 0x140b7a6b0  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end_MainMenu_ModManager_2 {
 struct SourceContainer
 {
@@ -11168,7 +11168,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_end_MainMenu_ModManager_2
 
-// @f4 0x140b7a6e0
+// @f4 0x140b7a6e0  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end {
 uint64_t BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
 {
@@ -11183,7 +11183,7 @@ uint64_t BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_end
 
-// @f4 0x140b7a700
+// @f4 0x140b7a700  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_MainMenu_ModManager {
 struct SourceStruct {
     uint64_t unk00;
@@ -11208,7 +11208,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_MainMenu_ModManager
 
-// @f4 0x140b7a730
+// @f4 0x140b7a730  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager {
 struct SourceStruct {
     uint64_t unk00;
@@ -11233,7 +11233,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager
 
-// @f4 0x140b7a760
+// @f4 0x140b7a760  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager_2 {
 struct SourceStruct {
     uint64_t unk00;
@@ -11258,7 +11258,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager_2
 
-// @f4 0x142a86020
+// @f4 0x142a86020  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager();
@@ -11278,7 +11278,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMe
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu_ModManager
 
-// @f4 0x142a86050
+// @f4 0x142a86050  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MainMenu_ModManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -11289,7 +11289,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MainMenu_ModManager
 
-// @f4 0x142a86060
+// @f4 0x142a86060  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11303,7 +11303,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a860b0
+// @f4 0x142a860b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager();
@@ -11314,7 +11314,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModM
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager
 
-// @f4 0x142a860c0
+// @f4 0x142a860c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager();
@@ -11325,7 +11325,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager
 
-// @f4 0x142a860d0
+// @f4 0x142a860d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager();
@@ -11336,7 +11336,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager
 
-// @f4 0x142a860e0
+// @f4 0x142a860e0  game/interface/menus/MainMenu_ModManager.cpp:728
 namespace ns_init_ModManager_AsyncLogLock {
 extern unsigned char ModManager_AsyncLogLock[];
 void BSReadWriteLock_ctor(void*);
@@ -11347,7 +11347,7 @@ void init_ModManager_AsyncLogLock()
 }
 }   // namespace ns_init_ModManager_AsyncLogLock
 
-// @f4 0x142a860f0
+// @f4 0x142a860f0  game/interface/menus/MainMenu_ModManager.cpp:726
 namespace ns_init_ModManager_AsyncRequestLog {
 extern unsigned char ModManager_AsyncRequestLog[];
 extern unsigned char ModManager_AsyncRequestLog_iSize[];
@@ -11364,7 +11364,7 @@ void init_ModManager_AsyncRequestLog()
 }
 }   // namespace ns_init_ModManager_AsyncRequestLog
 
-// @f4 0x142a86120
+// @f4 0x142a86120  game/interface/menus/MainMenu_ModManager.cpp:265
 namespace ns_init_ModManager_BlacklistedMods {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_BlacklistedMods();
@@ -11375,7 +11375,7 @@ void init_ModManager_BlacklistedMods()
 }
 }   // namespace ns_init_ModManager_BlacklistedMods
 
-// @f4 0x142a86130
+// @f4 0x142a86130  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MainMenu_ModManager {
 extern unsigned char EmptyIdentifierSC_MainMenu_ModManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -11386,7 +11386,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MainMenu_ModManager()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MainMenu_ModManager
 
-// @f4 0x142a86140
+// @f4 0x142a86140  game/interface/menus/MainMenu_ModManager.cpp:261
 namespace ns_init_ModManager_LibraryPluginArray {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_LibraryPluginArray();
@@ -11397,7 +11397,7 @@ void init_ModManager_LibraryPluginArray()
 }
 }   // namespace ns_init_ModManager_LibraryPluginArray
 
-// @f4 0x142a86150
+// @f4 0x142a86150  game/interface/menus/MainMenu_ModManager.cpp:720
 namespace ns_init_ModManager_LoadImageLock {
 extern unsigned char ModManager_LoadImageLock[];
 void BSReadWriteLock_ctor(void*);
@@ -11408,7 +11408,7 @@ void init_ModManager_LoadImageLock()
 }
 }   // namespace ns_init_ModManager_LoadImageLock
 
-// @f4 0x142a86160
+// @f4 0x142a86160  game/interface/menus/MainMenu_ModManager.cpp:260
 namespace ns_init_ModManager_LoginObj {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_LoginObj();
@@ -11419,7 +11419,7 @@ void init_ModManager_LoginObj()
 }
 }   // namespace ns_init_ModManager_LoginObj
 
-// @f4 0x142a86170
+// @f4 0x142a86170  game/interface/menus/MainMenu_ModManager.cpp:259
 namespace ns_init_ModManager_ManagerObj {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_ManagerObj();
@@ -11430,7 +11430,7 @@ void init_ModManager_ManagerObj()
 }
 }   // namespace ns_init_ModManager_ManagerObj
 
-// @f4 0x142a86180
+// @f4 0x142a86180  game/interface/menus/MainMenu_ModManager.cpp:262
 namespace ns_init_ModManager_ModsCategoryArray {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_ModsCategoryArray();
@@ -11441,7 +11441,7 @@ void init_ModManager_ModsCategoryArray()
 }
 }   // namespace ns_init_ModManager_ModsCategoryArray
 
-// @f4 0x142a86190
+// @f4 0x142a86190  game/interface/menus/MainMenu_ModManager.cpp:263
 namespace ns_init_ModManager_ModsDataMap {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_ModsDataMap();
@@ -11452,7 +11452,7 @@ void init_ModManager_ModsDataMap()
 }
 }   // namespace ns_init_ModManager_ModsDataMap
 
-// @f4 0x142a861a0
+// @f4 0x142a861a0  game/interface/menus/MainMenu_ModManager.cpp:721
 namespace ns_init_ModManager_PendingImageLoads {
 extern unsigned char ModManager_PendingImageLoads[];
 extern unsigned char ModManager_PendingImageLoads_iSize[];
@@ -11469,7 +11469,7 @@ void init_ModManager_PendingImageLoads()
 }
 }   // namespace ns_init_ModManager_PendingImageLoads
 
-// @f4 0x142a861d0
+// @f4 0x142a861d0  game/interface/menus/MainMenu_ModManager.cpp:727
 namespace ns_init_ModManager_PendingRequests {
 extern unsigned char ModManager_PendingRequests[];
 extern unsigned char ModManager_PendingRequests_iSize[];
@@ -11486,7 +11486,7 @@ void init_ModManager_PendingRequests()
 }
 }   // namespace ns_init_ModManager_PendingRequests
 
-// @f4 0x142a86200
+// @f4 0x142a86200  game/interface/menus/MainMenu_ModManager.cpp:512
 namespace ns_init_ModManager_BlacklistedModsA {
 extern unsigned char ModManager_BlacklistedModsA[];
 extern unsigned char ModManager_BlacklistedModsA_iSize[];
@@ -11503,7 +11503,7 @@ void init_ModManager_BlacklistedModsA()
 }
 }   // namespace ns_init_ModManager_BlacklistedModsA
 
-// @f4 0x142a86230
+// @f4 0x142a86230  game/interface/menus/MainMenu_ModManager.cpp:513
 namespace ns_init_ModManager_BlacklistedPluginFiles {
 extern unsigned char ModManager_BlacklistedPluginFiles[];
 extern unsigned char ModManager_BlacklistedPluginFiles_iSize[];
@@ -11520,7 +11520,7 @@ void init_ModManager_BlacklistedPluginFiles()
 }
 }   // namespace ns_init_ModManager_BlacklistedPluginFiles
 
-// @f4 0x142a86260
+// @f4 0x142a86260  game/interface/menus/MainMenu_ModManager.cpp:268
 namespace ns_init_ModManager_DocsAcceptedA {
 extern unsigned char ModManager_DocsAcceptedA[];
 extern unsigned char ModManager_DocsAcceptedA_iSize[];
@@ -11537,7 +11537,7 @@ void init_ModManager_DocsAcceptedA()
 }
 }   // namespace ns_init_ModManager_DocsAcceptedA
 
-// @f4 0x142a86290
+// @f4 0x142a86290  game/interface/menus/MainMenu_ModManager.cpp:267
 namespace ns_init_ModManager_LegalDocsA {
 extern unsigned char ModManager_LegalDocsA[];
 extern unsigned char ModManager_LegalDocsA_iSize[];
@@ -11554,7 +11554,7 @@ void init_ModManager_LegalDocsA()
 }
 }   // namespace ns_init_ModManager_LegalDocsA
 
-// @f4 0x142a86580
+// @f4 0x142a86580  game/interface/menus/MainMenu_ModManager.cpp:270
 namespace ns_init_ModManager_strCKMDownloadFolder {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_strCKMDownloadFolder();
@@ -11565,7 +11565,7 @@ void init_ModManager_strCKMDownloadFolder()
 }
 }   // namespace ns_init_ModManager_strCKMDownloadFolder
 
-// @f4 0x142a86590
+// @f4 0x142a86590  game/interface/menus/MainMenu_ModManager.cpp:291
 namespace ns_init_ModManager_strDefaultEmail {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_strDefaultEmail();
@@ -11576,7 +11576,7 @@ void init_ModManager_strDefaultEmail()
 }
 }   // namespace ns_init_ModManager_strDefaultEmail
 
-// @f4 0x142a865a0
+// @f4 0x142a865a0  game/interface/menus/MainMenu_ModManager.cpp:269
 namespace ns_init_ModManager_strEnteredText {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_strEnteredText();
@@ -11587,7 +11587,7 @@ void init_ModManager_strEnteredText()
 }
 }   // namespace ns_init_ModManager_strEnteredText
 
-// @f4 0x142a865b0
+// @f4 0x142a865b0  game/interface/menus/MainMenu_ModManager.cpp:281
 namespace ns_init_ModManager_strLastPassword {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_strLastPassword();
@@ -11598,7 +11598,7 @@ void init_ModManager_strLastPassword()
 }
 }   // namespace ns_init_ModManager_strLastPassword
 
-// @f4 0x142a865c0
+// @f4 0x142a865c0  game/interface/menus/MainMenu_ModManager.cpp:280
 namespace ns_init_ModManager_strLastUsername {
 void atexit_atonexit(void (*)());
 void atexit_ModManager_strLastUsername();

@@ -2815,7 +2815,7 @@ void ZLIB_INTERNAL inflate_fast(z_streamp strm, unsigned start)
 #pragma pop_macro("zmemcpy")
 #pragma pop_macro("zmemzero")
 
-// @f4 0x141b69580
+// @f4 0x141b69580  bssystem/BSArchive.cpp:92
 namespace ns_BSHash_ctor {
 class BSHash
 {
@@ -2878,7 +2878,7 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 }
 }   // namespace ns_BSHash_ctor
 
-// @f4 0x141b696a0
+// @f4 0x141b696a0  bssystem/BSArchive.cpp:161
 namespace ns_BSHash_Create {
 struct BSHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
 extern "C" __declspec(dllimport) int __cdecl tolower(int);
@@ -2962,7 +2962,7 @@ void __cdecl BSHash_Create(const unsigned char* apString, const unsigned char* a
 }
 }   // namespace ns_BSHash_Create
 
-// @f4 0x141b69800
+// @f4 0x141b69800  bssystem/BSArchive.cpp:53
 
 // src: PC_PDB_2019 0x141b69800
 void BSHash::MakeDirAndFile(char const* apString, BSHash& arDirHash, BSHash& arFileHash)
@@ -3051,7 +3051,7 @@ common:
     arDirHash.cLast = last;
 }
 
-// @f4 0x141b699d0
+// @f4 0x141b699d0  bssystem/BSArchive.cpp:297
 uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char str_c_02X_c_c_08X[];
@@ -3068,7 +3068,7 @@ void BSHash_MakeHashString(uint64_t self, uint64_t apString)
     }
 }
 
-// @f4 0x141b69a30
+// @f4 0x141b69a30  bssystem/BSArchive.cpp:313
 struct Object
 {
 	unsigned int u0;
@@ -3091,7 +3091,7 @@ Object* BSArchiveHeader_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141b69a60
+// @f4 0x141b69a60  bssystem/BSArchive.cpp:378
 // src: reasoned; a 16-byte entry
 struct Entry {
     void* unk[2];
@@ -3110,7 +3110,7 @@ bool BSDirectoryEntry_IsFileEntryInDirectory(const Table* table, const Entry* en
     return entry >= table->entries && entry < table->entries + table->count;
 }
 
-// @f4 0x141b69a90
+// @f4 0x141b69a90  bssystem/BSArchive.cpp:390
 struct BSDirectoryEntry { uint64_t hash; unsigned fileCount; BSFileEntry* files; };
 class BSArchive {
 public:
@@ -3132,7 +3132,7 @@ bool BSArchive::IsFileEntryInArchive(BSFileEntry* file) const {
     return false;
 }
 
-// @f4 0x141b69ad0
+// @f4 0x141b69ad0  bssystem/BSArchive.h:269
 struct Integer {
     int value;
 };

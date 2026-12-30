@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402e7210
+// @f4 0x1402e7210  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSBendableSpline, 53, 105, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 53 (0x35); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -79,31 +79,31 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSBendableSpl
 template void ConcreteFormFactory<BGSBendableSpline, 53>::ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_dtor
 
-// @f4 0x1429c0f80
+// @f4 0x1429c0f80  shared/tesforms/objects/BGSBendableSpline.cpp:19
 namespace ns_init_fDefaultSplineColorB {
 // src: PC_PDB_2019 0x1429c0f80: fDefaultSplineColorB. One definition, two functions: its dynamic initializer 0x1429c0f80 and its atexit
 // destructor 0x142b62830.
 SettingT<INISettingCollection> fDefaultSplineColorB("fDefaultSplineColorB:General", 0.1f);
 }   // namespace ns_init_fDefaultSplineColorB
 
-// @f4 0x1429c0ff0
+// @f4 0x1429c0ff0  shared/tesforms/objects/BGSBendableSpline.cpp:18
 // src: PC_PDB_2019 0x1429c0ff0: fDefaultSplineColorG. One definition, two functions: its dynamic initializer 0x1429c0ff0 and its atexit
 // destructor 0x142b62870.
 SettingT<INISettingCollection> fDefaultSplineColorG("fDefaultSplineColorG:General", 0.1f);
 
-// @f4 0x1429c1060
+// @f4 0x1429c1060  shared/tesforms/objects/BGSBendableSpline.cpp:17
 namespace ns_init_fDefaultSplineColorR {
 // src: PC_PDB_2019 0x1429c1060: fDefaultSplineColorR. One definition, two functions: its dynamic initializer 0x1429c1060 and its atexit
 // destructor 0x142b628b0.
 SettingT<INISettingCollection> fDefaultSplineColorR("fDefaultSplineColorR:General", 0.1f);
 }   // namespace ns_init_fDefaultSplineColorR
 
-// @f4 0x1429c10d0
+// @f4 0x1429c10d0  shared/tesforms/objects/BGSBendableSpline.cpp:21
 // src: PC_PDB_2019 0x1429c10d0: fDefaultSplineFlexibility. One definition, two functions: its dynamic initializer 0x1429c10d0 and its atexit
 // destructor 0x142b628f0.
 SettingT<INISettingCollection> fDefaultSplineFlexibility("fDefaultSplineFlexibility:General", 0.0f);
 
-// @f4 0x1429c1140
+// @f4 0x1429c1140  shared/tesforms/objects/BGSBendableSpline.cpp:20
 namespace ns_init_fDefaultSplineWindSensibility {
 // src: PC_PDB_2019 0x1429c1140: fDefaultSplineWindSensibility. One definition, two functions: its dynamic initializer 0x1429c1140 and its atexit
 // destructor 0x142b62930.

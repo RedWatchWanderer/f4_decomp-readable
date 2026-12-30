@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141e1cda0
+// @f4 0x141e1cda0  bshavok/bhkCharacterProxy.cpp:41
 namespace ns_hknpBSCharacterProxy_dtor {
 struct hknpBSCharacterProxy;
 
@@ -69,7 +69,7 @@ void hknpBSCharacterProxy_dtor(hknpBSCharacterProxy* apArg1)
 }
 }   // namespace ns_hknpBSCharacterProxy_dtor
 
-// @f4 0x141e1ce60
+// @f4 0x141e1ce60  bshavok/bhkCharacterProxy.cpp:58
 namespace ns_bhkCharacterProxy_dtor {
 // Base of the engine's reference-counted objects; the destructor keeps the
 // live-object count.  src: shared symbol map (??_7NiRefObject@@6B@)
@@ -168,7 +168,7 @@ bhkCharacterProxy::~bhkCharacterProxy()
 }
 }   // namespace ns_bhkCharacterProxy_dtor
 
-// @f4 0x141e1d040
+// @f4 0x141e1d040  bshavok/bhkCharacterProxy.cpp:122
 // The physics world a proxy runs in; this code only reads the previous AABB data.
 struct PhysicsWorld
 {
@@ -199,7 +199,7 @@ const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
     return world;
 }
 
-// @f4 0x141e1d060
+// @f4 0x141e1d060  bshavok/bhkCharacterProxy.cpp:135
 struct Obj {
     char m_pad_0x0[0x10];
     char* m_value;
@@ -207,7 +207,7 @@ struct Obj {
 
 void* bhkCharacterProxy_GethknpBSWorldRw(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x38) : 0; }
 
-// @f4 0x141e1d080
+// @f4 0x141e1d080  bshavok/bhkCharacterProxy.cpp:141
 extern __declspec(thread) volatile int etMemContextS[1];
 
 struct ProxyBase
@@ -231,7 +231,7 @@ void bhkCharacterProxy_CleanUp(Proxy* self)
     self->base.v02();
 }
 
-// @f4 0x141e1d0c0
+// @f4 0x141e1d0c0  bshavok/bhkCharacterProxy.cpp:147
 namespace ns_bhkCharacterProxy_SyncCharCollectorBodyId {
 struct hknpBodyIdBaseDiscriminant;
 
@@ -267,7 +267,7 @@ void bhkCharacterProxy::SyncCharCollectorBodyId()
 }
 }   // namespace ns_bhkCharacterProxy_SyncCharCollectorBodyId
 
-// @f4 0x141e1d100
+// @f4 0x141e1d100  bshavok/bhkCharacterProxy.cpp:153
 namespace ns_bhkCharacterProxy_GatherCollectorCollisionObjects {
 struct bhkCharacterProxy;
 
@@ -286,7 +286,7 @@ void bhkCharacterProxy::GatherCollectorCollisionObjects()
 }
 }   // namespace ns_bhkCharacterProxy_GatherCollectorCollisionObjects
 
-// @f4 0x141e1d110
+// @f4 0x141e1d110  bshavok/bhkCharacterProxy.cpp:161
 namespace ns_bhkCharacterProxy_ClearCollectorCollisionData {
 struct bhkCharacterProxy;
 
@@ -305,7 +305,7 @@ void bhkCharacterProxy::ClearCollectorCollisionData()
 }
 }   // namespace ns_bhkCharacterProxy_ClearCollectorCollisionData
 
-// @f4 0x141e1d120
+// @f4 0x141e1d120  bshavok/bhkCharacterProxy.h:62
 namespace ns_hknpBSCharacterProxy_ctor {
 // Fields set by the hknpBSCharacterProxy constructor.
 struct hknpBSCharacterProxy
@@ -335,7 +335,7 @@ hknpBSCharacterProxy* hknpBSCharacterProxy_Construct(hknpBSCharacterProxy* proxy
 }
 }   // namespace ns_hknpBSCharacterProxy_ctor
 
-// @f4 0x141e1d170
+// @f4 0x141e1d170  bshavok/bhkCharacterProxy.h:58
 namespace ns_hknpBSCharacterProxy_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -363,7 +363,7 @@ void* hknpBSCharacterProxy_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpBSCharacterProxy_operator_new
 
-// @f4 0x141e1d1a0
+// @f4 0x141e1d1a0  bshavok/bhkCharacterProxy.h:58
 namespace ns_hknpBSCharacterProxy_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -420,7 +420,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpBSCharacterProxy_scalar_deleting_dtor
 
-// @f4 0x142b14ce0
+// @f4 0x142b14ce0  bshavok/bhkCharacterProxy.cpp:15
 
 extern NiRTTI bhkCharacterProxy_ms_RTTI;
 extern NiRTTI NiObject_ms_RTTI;
@@ -433,7 +433,7 @@ void init_bhkCharacterProxy_ms_RTTI()
     NiRTTI_ctor(&bhkCharacterProxy_ms_RTTI, "bhkCharacterProxy", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142b14d00
+// @f4 0x142b14d00  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterProxy;
 extern float fBS2HkScaleSC_bhkCharacterProxy;
 
@@ -443,7 +443,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterProxy()
     fBS2HkScaleSC_bhkCharacterProxy = 1.0f / fHk2BSScaleSC_bhkCharacterProxy;
 }
 
-// @f4 0x142b14d20
+// @f4 0x142b14d20  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterProxy;
 extern float vBS2HkScaleSC_bhkCharacterProxy;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterProxy;

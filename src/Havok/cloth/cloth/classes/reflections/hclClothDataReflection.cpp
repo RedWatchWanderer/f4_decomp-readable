@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141df8eb0
+// @f4 0x141df8eb0  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:104
 namespace ns_hclClothData_staticClass {
 extern char hclClothDataClass;
 
@@ -23,7 +23,7 @@ const void* BGSProcedureRangeExecState::hclClothData_staticClass() const
 }
 }   // namespace ns_hclClothData_staticClass
 
-// @f4 0x141df8ec0
+// @f4 0x141df8ec0  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:111
 namespace ns_finishLoadedObjecthclClothData {
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -38,7 +38,7 @@ void finishLoadedObjecthclClothData(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthclClothData
 
-// @f4 0x141df8ef0
+// @f4 0x141df8ef0  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:117
 namespace ns_cleanupLoadedObjecthclClothData {
 struct hclClothData
 {
@@ -54,7 +54,7 @@ void hclClothData::cleanupLoadedObjecthclClothData()
 }
 }   // namespace ns_cleanupLoadedObjecthclClothData
 
-// @f4 0x141df8f00
+// @f4 0x141df8f00  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:121
 namespace ns_getVtablehclClothData {
 // src: PC_PDB_2019 0x141df8f00
 extern uint8_t hclClothData_vftable[];
@@ -76,7 +76,7 @@ uint64_t getVtablehclClothData()
 }
 }   // namespace ns_getVtablehclClothData
 
-// @f4 0x141df9050
+// @f4 0x141df9050  Havok/cloth/cloth/cloth/hclClothData.h:224
 extern void* hclClothData_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -87,7 +87,7 @@ void** hclClothData_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x141df9080
+// @f4 0x141df9080  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -109,7 +109,7 @@ void hkArray_hclBufferDefinition_hkContainerHeapAllocator_dtor(PhysicsArrayStora
 }
 }   // namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df90e0
+// @f4 0x141df90e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -131,7 +131,7 @@ void hkArray_hclClothState_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* ar
 }
 }   // namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df9140
+// @f4 0x141df9140  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -153,7 +153,7 @@ void hkArray_hclOperator_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* arra
 }
 }   // namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df91a0
+// @f4 0x141df91a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -175,7 +175,7 @@ void hkArray_hclSimClothData_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* 
 }
 }   // namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df9200
+// @f4 0x141df9200  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor {
 // hkContainerHeapAllocator::s_alloc — first field is the vtable pointer // src: reasoned
 struct hkContainerHeapAllocator_s {
@@ -208,7 +208,7 @@ void hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor(void* _this
 }
 }   // namespace ns_hkArray_hclTransformSetDefinition_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df92c0
+// @f4 0x141df92c0  Havok/cloth/cloth/cloth/hclClothData.h:36
 namespace ns_hclClothData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -258,7 +258,7 @@ void* DeletehclClothData(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclClothData_scalar_deleting_dtor
 
-// @f4 0x141df9370
+// @f4 0x141df9370  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBufferDefinition_clearAndDeallocate {
 typedef void* Element;
 
@@ -288,7 +288,7 @@ void Array::hkArrayBase_hclBufferDefinition_clearAndDeallocate(hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hclBufferDefinition_clearAndDeallocate
 
-// @f4 0x141df93d0
+// @f4 0x141df93d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothState_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -314,7 +314,7 @@ void Array::hkArrayBase_hclClothState_clearAndDeallocate(hkMemoryAllocator& allo
 }
 }   // namespace ns_hkArrayBase_hclClothState_clearAndDeallocate
 
-// @f4 0x141df9430
+// @f4 0x141df9430  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclOperator_clearAndDeallocate {
 typedef void* Element;
 
@@ -344,7 +344,7 @@ void Array::hkArrayBase_hclOperator_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hclOperator_clearAndDeallocate
 
-// @f4 0x141df9490
+// @f4 0x141df9490  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -370,7 +370,7 @@ void Array::hkArrayBase_hclSimClothData_clearAndDeallocate(hkMemoryAllocator& al
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate
 
-// @f4 0x141df94f0
+// @f4 0x141df94f0  Havok/common/base/container/array/hkarray.inl:169
 // The heap interface the array frees its block through.
 struct MemoryHeap
 {
@@ -403,7 +403,7 @@ void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(
     capacity = static_cast<int32_t>(0x80000000);
 }
 
-// @f4 0x141df95a0
+// @f4 0x141df95a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -425,7 +425,7 @@ void hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate(Phy
 }
 }   // namespace ns_hkArray_hclBufferDefinition_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141df9600
+// @f4 0x141df9600  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate {
 // hkArray of 8-byte elements: clears the size and, when the storage is heap-allocated (capacity flag clear), frees
 // it through the container heap allocator; leaves the array empty with the "don't free" flag set.
@@ -466,7 +466,7 @@ void hkArray8::hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate
 }
 }   // namespace ns_hkArray_hclClothState_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141df9660
+// @f4 0x141df9660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -488,7 +488,7 @@ void hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArra
 }
 }   // namespace ns_hkArray_hclOperator_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141df96c0
+// @f4 0x141df96c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -510,7 +510,7 @@ void hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate(Physics
 }
 }   // namespace ns_hkArray_hclSimClothData_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141df9720
+// @f4 0x141df9720  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransformSetDefinition {
 struct PhysicsArrayStorage {
     void* data;
@@ -532,7 +532,7 @@ void hkArray_clearAndDeallocate_hclTransformSetDefinition(PhysicsArrayStorage* a
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetDefinition
 
-// @f4 0x142b0bcd0
+// @f4 0x142b0bcd0  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:101
 namespace ns_init_hclClothDataClass {
 extern unsigned char hclClothDataEnums[];
 extern unsigned char hclClothDataClass_Members[];
@@ -547,7 +547,7 @@ void init_hclClothDataClass()
 }
 }   // namespace ns_init_hclClothDataClass
 
-// @f4 0x142b0bd50
+// @f4 0x142b0bd50  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:84
 extern uint64_t hclClothDataPlatformEnum;
 extern uint64_t hclClothDataClass_Members_7_m_enum;
 
@@ -556,7 +556,7 @@ void init_hclClothDataClass_Members() {
     hclClothDataClass_Members_7_m_enum = hclClothDataPlatformEnum;
 }
 
-// @f4 0x142b0bd60
+// @f4 0x142b0bd60  Havok/cloth/cloth/classes/reflections/hclClothDataReflection.cpp:143
 namespace ns_init_hclClothDataTypeInfo {
 extern const void* hclClothDataTypeInfo;
 extern const void* hclClothDataTypeInfo_m_scopedName;

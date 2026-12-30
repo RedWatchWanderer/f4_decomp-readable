@@ -11,7 +11,7 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x141ecbe30
+// @f4 0x141ecbe30  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:32
 namespace ns_hkbAttributeModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -32,7 +32,7 @@ void hkbAttributeModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbAttributeModifier_cloneNode
 
-// @f4 0x141ecbe80
+// @f4 0x141ecbe80  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:37
 struct IndexList {
     uint8_t unk00[0x58];
     int64_t* indices;
@@ -59,7 +59,7 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
     return true;
 }
 
-// @f4 0x141ecbed0
+// @f4 0x141ecbed0  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:55
 struct hkbContext;
 struct hkbBehaviorGraph;
 
@@ -82,7 +82,7 @@ void hkbAttributeModifier_modify(void* apArg1, hkbContext* apArg2)
     hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m_behavior->m_internalToRootAttributeIdMap_m_data);
 }
 
-// @f4 0x141ecbef0
+// @f4 0x141ecbef0  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:24
 namespace ns_hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ecbef0
 
@@ -134,7 +134,7 @@ hkbAttributeModifier::hkbAttributeModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ecbfc0
+// @f4 0x141ecbfc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbAttributeModifier_Assignment_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -212,7 +212,7 @@ void hkbAttributeModifier_dtor(hkbAttributeModifier* self)
 }
 }   // namespace ns_hkbAttributeModifier_dtor
 
-// @f4 0x141ecc090
+// @f4 0x141ecc090  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.h:25
 namespace ns_hkbAttributeModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -242,7 +242,7 @@ void hkbAttributeModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbAttributeModifier_operator_new
 
-// @f4 0x141ecc0c0
+// @f4 0x141ecc0c0  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -257,7 +257,7 @@ void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ecc110
+// @f4 0x141ecc110  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbAttributeModifier {
 
 class hkMemoryAllocator;
@@ -334,7 +334,7 @@ hkArray<hkbAttributeModifier::Assignment, hkContainerHeapAllocator>::operator=(c
 }
 }   // namespace ns_hkArray_operator_assign_hkbAttributeModifier
 
-// @f4 0x141ecc2a0
+// @f4 0x141ecc2a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -362,7 +362,7 @@ void hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate(ValueBuffer*
 }
 }   // namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate
 
-// @f4 0x141ecc300
+// @f4 0x141ecc300  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -390,7 +390,7 @@ HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, 
     return slot;
 }
 
-// @f4 0x141ecc360
+// @f4 0x141ecc360  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -427,7 +427,7 @@ void hkArray_clearAndDeallocate_hkbAttributeModifier(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier
 
-// @f4 0x141ecc3f0
+// @f4 0x141ecc3f0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray {
 class hkbAttributeModifier {
 public:

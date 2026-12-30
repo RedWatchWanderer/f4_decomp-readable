@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <new>
 
-// @f4 0x140046f80
+// @f4 0x140046f80  shared/formcomponents/BGSAttachParentArray.cpp:124
 class BGSKeyword;
 class BGSAttachParentArray {
 public:

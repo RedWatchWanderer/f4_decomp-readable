@@ -6,12 +6,12 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de3dd0
+// @f4 0x141de3dd0  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:70
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpConvexPolytopeShapeFace() {
 }
 
-// @f4 0x141de3de0
+// @f4 0x141de3de0  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:120
 void hknpConvexPolytopeShape_ctor(void* object);
 
 void finishLoadedObjecthknpConvexPolytopeShape(void* object)
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpConvexPolytopeShape(void* object)
         hknpConvexPolytopeShape_ctor(object);
 }
 
-// @f4 0x141de3e00
+// @f4 0x141de3e00  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:126
 namespace ns_cleanupLoadedObjecthknpConvexPolytopeShape {
 struct hknpConvexPolytopeShape;
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthknpConvexPolytopeShape(hknpConvexPolytopeShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpConvexPolytopeShape
 
-// @f4 0x141de3e10
+// @f4 0x141de3e10  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:130
 namespace ns_getVtablehknpConvexPolytopeShape {
 class hkFinishLoadedObjectFlag
 {
@@ -68,7 +68,7 @@ void* getVtablehknpConvexPolytopeShape()
 }
 }   // namespace ns_getVtablehknpConvexPolytopeShape
 
-// @f4 0x142afc520
+// @f4 0x142afc520  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:110
 extern unsigned char hknpConvexPolytopeShape_Members[];
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpConvexShapeClass[];
@@ -80,7 +80,7 @@ void init_hknpConvexPolytopeShapeClass()
     hkClass_ctor(hknpConvexPolytopeShapeClass, "hknpConvexPolytopeShape", hknpConvexShapeClass, 80, 0, 0, 0, 0, hknpConvexPolytopeShape_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142afc590
+// @f4 0x142afc590  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:60
 extern unsigned char hknpConvexPolytopeShape_FaceClass_Members[];
 extern unsigned char hknpConvexPolytopeShapeFaceClass[];
 
@@ -91,7 +91,7 @@ void init_hknpConvexPolytopeShapeFaceClass()
     hkClass_ctor(hknpConvexPolytopeShapeFaceClass, "hknpConvexPolytopeShapeFace", 0, 4, 0, 0, 0, 0, hknpConvexPolytopeShape_FaceClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142afc5f0
+// @f4 0x142afc5f0  Havok/physics/physics/classes/reflections/hknpConvexPolytopeShapeReflection.cpp:152
 extern const void* hknpConvexPolytopeShapeTypeInfo;
 extern const void* hknpConvexPolytopeShapeTypeInfo_m_scopedName;
 extern void (*hknpConvexPolytopeShapeTypeInfo_m_finishLoadedObjectFunction)();

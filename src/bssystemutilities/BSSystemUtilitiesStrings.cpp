@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d4c0
+// @f4 0x14292d4c0  bssystemutilities/BSSystemUtilitiesStrings.cpp:33
 namespace ns_BSSystemUtilitiesStrings_QInstance {
 // src: PC_PDB_2019 0x14292d4c0
 // Original source file: BSSystemUtilities/BSSystemUtilitiesStrings.cpp
@@ -46,7 +46,7 @@ BSSystemUtilitiesStrings& BSSystemUtilitiesStrings::QInstance()
 }
 }   // namespace ns_BSSystemUtilitiesStrings_QInstance
 
-// @f4 0x14292d540
+// @f4 0x14292d540  bssystemutilities/BSSystemUtilitiesStrings.cpp:42
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -61,7 +61,7 @@ void BSSystemUtilitiesStrings_Initialize(__int64 self)
     return;
 }
 
-// @f4 0x14292d550
+// @f4 0x14292d550  bssystemutilities/BSSystemUtilitiesStrings.cpp:51
 namespace ns_BSSystemUtilitiesStrings_Destroy {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -91,7 +91,7 @@ void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
 }
 }   // namespace ns_BSSystemUtilitiesStrings_Destroy
 
-// @f4 0x14292d5d0
+// @f4 0x14292d5d0  bssystemutilities/BSSystemUtilitiesStrings.cpp:69
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -126,7 +126,7 @@ void BSSystemUtilitiesStrings::SetString(int index, const char* text)
     }
 }
 
-// @f4 0x14292d6b0
+// @f4 0x14292d6b0  bssystemutilities/BSSystemUtilitiesStrings.cpp:16
 namespace ns_BSSystemUtilitiesStrings_ctor {
 extern unsigned char BSSystemUtilitiesStrings_vftable[];
 

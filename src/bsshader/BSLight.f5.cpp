@@ -8,7 +8,7 @@
 #include "NiTransform.h"
 #include "shared/NiFrustum.h"
 
-// @f4 0x14285da50
+// @f4 0x14285da50  bsshader/BSLight.cpp:1042
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

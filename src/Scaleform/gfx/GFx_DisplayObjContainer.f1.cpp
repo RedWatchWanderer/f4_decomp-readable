@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_DisplayObjContainer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14220a4d0
+// @f4 0x14220a4d0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:869
 // src: PC_PDB_2019 0x14220a4d0
 // Scaleform::GFx::DisplayObjContainer::PropagateScale9GridExists
 
@@ -60,7 +60,7 @@ void DisplayObjContainer::PropagateScale9GridExists() {
 } // namespace GFx
 } // namespace Scaleform
 
-// @f4 0x14220a9d0
+// @f4 0x14220a9d0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:860
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);

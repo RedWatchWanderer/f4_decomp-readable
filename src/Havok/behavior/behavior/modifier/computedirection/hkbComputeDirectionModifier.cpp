@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ece160
+// @f4 0x141ece160  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:29
 namespace ns_hkbComputeDirectionModifier_ctor {
 struct hkbComputeDirectionModifier;
 
@@ -48,7 +48,7 @@ void* hkbComputeDirectionModifier_ctor(hkbComputeDirectionModifier* apArg1)
 }
 }   // namespace ns_hkbComputeDirectionModifier_ctor
 
-// @f4 0x141ece1c0
+// @f4 0x141ece1c0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:39
 namespace ns_hkbComputeDirectionModifier_ctor_2 {
 class hkbComputeDirectionModifier;
 // Stand-in for the Havok object layout (src: PC_PDB_2019 0x141ece1c0).
@@ -96,7 +96,7 @@ extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_2(hkbCo
 }
 }   // namespace ns_hkbComputeDirectionModifier_ctor_2
 
-// @f4 0x141ece240
+// @f4 0x141ece240  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:53
 namespace ns_hkbComputeDirectionModifier_activate {
 
 struct hkVector4f
@@ -148,7 +148,7 @@ void hkbComputeDirectionModifier::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbComputeDirectionModifier_activate
 
-// @f4 0x141ece260
+// @f4 0x141ece260  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:61
 namespace ns_hkbComputeDirectionModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -169,7 +169,7 @@ void hkbComputeDirectionModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbComputeDirectionModifier_cloneNode
 
-// @f4 0x141ece2b0
+// @f4 0x141ece2b0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:66
 struct Core
 {
     uint64_t unk00;
@@ -227,7 +227,7 @@ void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* th
     hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, thirdArg, firstArg);
 }
 
-// @f4 0x141ece2f0
+// @f4 0x141ece2f0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:45
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -253,7 +253,7 @@ hkbComputeDirectionModifier::hkbComputeDirectionModifier(hkFinishLoadedObjectFla
   if (f.m_finishing) m_flagByte = 0x44;
 }
 
-// @f4 0x141ece330
+// @f4 0x141ece330  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.h:26
 namespace ns_hkbComputeDirectionModifier_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -271,7 +271,7 @@ void* hkbComputeDirectionModifier::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkbComputeDirectionModifier_operator_new
 
-// @f4 0x141ece360
+// @f4 0x141ece360  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

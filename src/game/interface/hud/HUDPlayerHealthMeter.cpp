@@ -23,7 +23,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a816a0
+// @f4 0x140a816a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -37,7 +37,7 @@ bool HUDPlayerHealthMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call
 
-// @f4 0x140a816f0
+// @f4 0x140a816f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPlayerHealthMeter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool HUDPlayerHealthMeter_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_4b841932_operator_call
 
-// @f4 0x140a81770
+// @f4 0x140a81770  game/interface/hud/HUDPlayerHealthMeter.cpp:41
 namespace ns_HUDPlayerHealthMeter_ctor {
 // Scaleform::GFx::Value  // src: PDB 1.10.155
 struct GFxValue
@@ -184,7 +184,7 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
 }
 }   // namespace ns_HUDPlayerHealthMeter_ctor
 
-// @f4 0x140a818c0
+// @f4 0x140a818c0  game/interface/hud/HUDPlayerHealthMeter.cpp:54
 void HUDMeter_UpdateDisplayObject(void*);
 void HUDPlayerHealthMeter_UpdateRadsBar(void*);
 
@@ -194,7 +194,7 @@ void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
     HUDMeter_UpdateDisplayObject(apArg1);
 }
 
-// @f4 0x140a818f0
+// @f4 0x140a818f0  game/interface/hud/HUDPlayerHealthMeter.cpp:61
 namespace ns_HUDPlayerHealthMeter_SetColor {
 namespace Scaleform {
 namespace GFx {
@@ -387,7 +387,7 @@ void HUDPlayerHealthMeter::SetColor()
 }
 }   // namespace ns_HUDPlayerHealthMeter_SetColor
 
-// @f4 0x140a81980
+// @f4 0x140a81980  game/interface/hud/HUDPlayerHealthMeter.cpp:93
 namespace ns_HUDPlayerHealthMeter_CanBeVisible {
 // addr: 0x140a81980
 // src: public symbol name, PC_PDB_2019 0x140a81980
@@ -425,7 +425,7 @@ bool HUDPlayerHealthMeter::HUDPlayerHealthMeter_CanBeVisible()
 }
 }   // namespace ns_HUDPlayerHealthMeter_CanBeVisible
 
-// @f4 0x140a81a10
+// @f4 0x140a81a10  game/interface/hud/HUDPlayerHealthMeter.cpp:102
 namespace ns_HUDPlayerHealthMeter_SetPercent {
 struct HealthMeterValues {
     char unknown[0xd8];
@@ -471,7 +471,7 @@ void HUDPlayerHealthMeter::SetPercent(bool abForce)
 }
 }   // namespace ns_HUDPlayerHealthMeter_SetPercent
 
-// @f4 0x140a81ba0
+// @f4 0x140a81ba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPlayerHealthMeter_lambda_1e107457_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -485,7 +485,7 @@ bool HUDPlayerHealthMeter_lambda_1e107457_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_1e107457_operator_call
 
-// @f4 0x140a81c20
+// @f4 0x140a81c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPlayerHealthMeter_lambda_cca7edef_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -499,7 +499,7 @@ bool HUDPlayerHealthMeter_lambda_cca7edef_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_cca7edef_operator_call
 
-// @f4 0x140a81cb0
+// @f4 0x140a81cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -526,7 +526,7 @@ bool HUDPlayerHealthMeter_lambda_498d1d91_operator_call(void* context, Entry** a
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_operator_call
 
-// @f4 0x140a81d00
+// @f4 0x140a81d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl {
 // HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl: visitor body. Queues the visited object with the manager when its state bits
 // (28-30) say state 1 or 2. Returns true to keep visiting.
@@ -566,7 +566,7 @@ bool HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl(StatefulObject** aHa
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl
 
-// @f4 0x140a81d80
+// @f4 0x140a81d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPlayerHealthMeter_lambda_952509a8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -579,7 +579,7 @@ bool HUDPlayerHealthMeter_lambda_952509a8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_952509a8_operator_call
 
-// @f4 0x140a81da0
+// @f4 0x140a81da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -591,7 +591,7 @@ bool HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDPlayerHealthMeter_lambda_952509a8_helper_func_cdecl
 
-// @f4 0x140a81e50
+// @f4 0x140a81e50  bscore/bstarrayalg.h:197
 namespace ns_Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -609,7 +609,7 @@ int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArr
 }
 }   // namespace ns_Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor
 
-// @f4 0x140a81ea0
+// @f4 0x140a81ea0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadsPercentOfLethal {
 struct PointerArray {
     void** elements;
@@ -629,7 +629,7 @@ int32_t Find_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* arArray, void
 }
 }   // namespace ns_Find_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a81ef0
+// @f4 0x140a81ef0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -647,7 +647,7 @@ int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(B
 }
 }   // namespace ns_Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor
 
-// @f4 0x140a81f40
+// @f4 0x140a81f40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct PointerArray {
     void** elements;
@@ -667,7 +667,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Pointe
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a81f90
+// @f4 0x140a81f90  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(void*, void*);
@@ -680,7 +680,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal(void* apA
     }
 }
 
-// @f4 0x140a81fc0
+// @f4 0x140a81fc0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
@@ -695,7 +695,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal(voi
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a81ff0
+// @f4 0x140a81ff0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
@@ -710,7 +710,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal(void* aA
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82020
+// @f4 0x140a82020  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
@@ -725,7 +725,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82050
+// @f4 0x140a82050  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CurrentRadsPercentOfLethal_ArrayEqualFunctor {
 struct BSTEventSinkCurrentRadsPercentOfLethal;  // BSTEventSink<CurrentRadsPercentOfLethal>
 
@@ -752,7 +752,7 @@ bool IsInArray(BSTEventSinkCurrentRadsPercentOfLethalPtrArray& arArray, BSTEvent
 }
 }   // namespace ns_IsInArray_CurrentRadsPercentOfLethal_ArrayEqualFunctor
 
-// @f4 0x140a820b0
+// @f4 0x140a820b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CurrentRadsPercentOfLethal {
 // Private type for IsInArray_CurrentRadsPercentOfLethal (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -780,7 +780,7 @@ bool IsInArray_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const* ar
 }
 }   // namespace ns_IsInArray_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82110
+// @f4 0x140a82110  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 
@@ -807,7 +807,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArra
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor
 
-// @f4 0x140a82170
+// @f4 0x140a82170  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 
@@ -829,7 +829,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArra
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a821d0
+// @f4 0x140a821d0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct Pool;
 struct Item;
@@ -855,7 +855,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Item*
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82290
+// @f4 0x140a82290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadsPercentOfLethal {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -869,7 +869,7 @@ Obj* BSTArray_ctor_BSTEventSink_CurrentRadsPercentOfLethal(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a822b0
+// @f4 0x140a822b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -883,7 +883,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_CurrentRadsPercentOfLethal(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82300
+// @f4 0x140a82300  bscore/bstevent.h:126
 namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -926,7 +926,7 @@ LockedLists140A82300::LockedLists140A82300() : flag(false)
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_ctor
 
-// @f4 0x140a82370
+// @f4 0x140a82370  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -969,7 +969,7 @@ LockedLists140A82370::LockedLists140A82370() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ctor
 
-// @f4 0x140a824e0
+// @f4 0x140a824e0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_ctor {
 // Value event CurrentRadsPercentOfLethal.  src: RTTI
 struct CurrentRadsPercentOfLethal {
@@ -1053,7 +1053,7 @@ BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTValueEventSink() : requested(f
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_ctor
 
-// @f4 0x140a82730
+// @f4 0x140a82730  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadsPercentOfLethal {
 struct BSTEventSinkCurrentRadsPercentOfLethal;  // BSTEventSink<CurrentRadsPercentOfLethal>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1078,7 +1078,7 @@ void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::BSTArray_dtor_BSTEventSink_
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82770
+// @f4 0x140a82770  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1205,7 +1205,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(Object*
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor
 
-// @f4 0x140a82980
+// @f4 0x140a82980  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_dtor {
 // BSTValueEventSink<CurrentRadsPercentOfLethal>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CurrentRadsPercentOfLethal {
@@ -1545,7 +1545,7 @@ void* HUDPlayerHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDPlayerHealthMeter_scalar_deleting_dtor
 
-// @f4 0x140a82dd0
+// @f4 0x140a82dd0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_CurrentRadsPercentOfLethal {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1568,7 +1568,7 @@ uint32_t BSTArray_Add_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* arra
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82e30
+// @f4 0x140a82e30  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1591,7 +1591,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82e90
+// @f4 0x140a82e90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadsPercentOfLethal {
 struct BSTEventSinkCurrentRadsPercentOfLethal;  // BSTEventSink<CurrentRadsPercentOfLethal>
 
@@ -1609,7 +1609,7 @@ uint32_t BSTEventSinkCurrentRadsPercentOfLethalPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82ed0
+// @f4 0x140a82ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 
@@ -1627,7 +1627,7 @@ uint32_t BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::Add
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82f10
+// @f4 0x140a82f10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadsPercentOfLethal {
 struct BSTEventSinkCurrentRadsPercentOfLethal;  // BSTEventSink<CurrentRadsPercentOfLethal>
 
@@ -1648,7 +1648,7 @@ void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a82f40
+// @f4 0x140a82f40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 
@@ -1669,7 +1669,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::Clear(b
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83050
+// @f4 0x140a83050  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal {
 // BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCurrentRadsPercentOfLethal {
@@ -1695,7 +1695,7 @@ void BSTGlobalEvent_EventSourceCurrentRadsPercentOfLethalSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83080
+// @f4 0x140a83080  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsPercentOfLethal {
@@ -1721,7 +1721,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsPercentOfLethalSDM
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a830b0
+// @f4 0x140a830b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadsPercentOfLethal {
 // BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCurrentRadsPercentOfLethal {
@@ -1747,7 +1747,7 @@ void BSTGlobalEvent_EventSourceCurrentRadsPercentOfLethalSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadsPercentOfLethal
 
-// @f4 0x140a830e0
+// @f4 0x140a830e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsPercentOfLethal {
@@ -1773,7 +1773,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsPercentOfLethalSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83110
+// @f4 0x140a83110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsPercentOfLethal {
 struct BSTEventSinkCurrentRadsPercentOfLethal;  // BSTEventSink<CurrentRadsPercentOfLethal>
 
@@ -1789,7 +1789,7 @@ void BSTEventSinkCurrentRadsPercentOfLethalPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83140
+// @f4 0x140a83140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethal;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>
 
@@ -1805,7 +1805,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadsPercentOfLethalPtrArray::MoveIte
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83170
+// @f4 0x140a83170  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1947,7 +1947,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Not
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify
 
-// @f4 0x140a83470
+// @f4 0x140a83470  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1999,7 +1999,7 @@ void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived(ValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived
 
-// @f4 0x140a83510
+// @f4 0x140a83510  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_ProcessEvent {
 void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived();
 
@@ -2010,7 +2010,7 @@ int BSTValueEventSink_CurrentRadsPercentOfLethal_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_ProcessEvent
 
-// @f4 0x140a83520
+// @f4 0x140a83520  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -2030,7 +2030,7 @@ int BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent(void* sou
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ProcessEvent
 
-// @f4 0x140a83560
+// @f4 0x140a83560  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsPercentOfLethal {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2081,7 +2081,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83670
+// @f4 0x140a83670  bscore/bstevent.h:131
 namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2171,7 +2171,7 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink
 
-// @f4 0x140a83820
+// @f4 0x140a83820  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal {
 void BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2188,7 +2188,7 @@ void BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(void* storage, 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140a83880
+// @f4 0x140a83880  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2203,7 +2203,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x140a838e0
+// @f4 0x140a838e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2311,7 +2311,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink
 
-// @f4 0x142a80580
+// @f4 0x142a80580  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter();
@@ -2331,7 +2331,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPla
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter
 
-// @f4 0x142a805b0
+// @f4 0x142a805b0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2340,7 +2340,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a805c0
+// @f4 0x142a805c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2354,7 +2354,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a80610
+// @f4 0x142a80610  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHealthMeter {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHealthMeter;
@@ -2365,7 +2365,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHeal
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPlayerHealthMeter
 
-// @f4 0x142a80620
+// @f4 0x142a80620  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPlayerHealthMeter {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPlayerHealthMeter;
@@ -2376,7 +2376,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPlayerHealt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPlayerHealthMeter
 
-// @f4 0x142a80630
+// @f4 0x142a80630  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter;
@@ -2387,7 +2387,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDPlayerHealthMeter
 
-// @f4 0x142a80640
+// @f4 0x142a80640  bscore/bscoremath.h:47
 extern float DEG_1_HUDPlayerHealthMeter;
 extern float DEG_15_HUDPlayerHealthMeter;
 
@@ -2397,7 +2397,7 @@ void init_DEG_15_HUDPlayerHealthMeter()
     DEG_15_HUDPlayerHealthMeter = DEG_1_HUDPlayerHealthMeter * 15.0f;
 }
 
-// @f4 0x142a80660
+// @f4 0x142a80660  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDPlayerHealthMeter {
 extern float DEG_TO_RAD_HUDPlayerHealthMeter;
 extern float DEG_1_HUDPlayerHealthMeter;
@@ -2408,7 +2408,7 @@ void init_DEG_1_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_DEG_1_HUDPlayerHealthMeter
 
-// @f4 0x142a80680
+// @f4 0x142a80680  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDPlayerHealthMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2417,7 +2417,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPlayerHealthMeter()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDPlayerHealthMeter, 0);
 }
 
-// @f4 0x142a80690
+// @f4 0x142a80690  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDPlayerHealthMeter {
 extern float fHk2BSScaleSC_HUDPlayerHealthMeter;
 extern float fBS2HkScaleSC_HUDPlayerHealthMeter;
@@ -2429,7 +2429,7 @@ void init_bhkConvert_fBS2HkScaleSC_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDPlayerHealthMeter
 
-// @f4 0x142a806b0
+// @f4 0x142a806b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDPlayerHealthMeter {
 extern float DEG_15_HUDPlayerHealthMeter;
 extern float fMaxAngleToConsiderForwardC_HUDPlayerHealthMeter;
@@ -2440,7 +2440,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDPlayerHealthMeter
 
-// @f4 0x142a806d0
+// @f4 0x142a806d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDPlayerHealthMeter {
 extern float DEG_1_HUDPlayerHealthMeter;
 extern float fSmallAngleS_HUDPlayerHealthMeter;
@@ -2451,7 +2451,7 @@ void init_Movement_Constants_fSmallAngleS_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDPlayerHealthMeter
 
-// @f4 0x142a806f0
+// @f4 0x142a806f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDPlayerHealthMeter {
 extern float DEG_1_HUDPlayerHealthMeter;
 extern float fSmallAngleSpeedS_HUDPlayerHealthMeter;
@@ -2462,7 +2462,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDPlayerHealthMeter
 
-// @f4 0x142a80710
+// @f4 0x142a80710  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDPlayerHealthMeter {
 extern float fBS2HkScaleSC_HUDPlayerHealthMeter;
 extern float vBS2HkScaleSC_HUDPlayerHealthMeter;
@@ -2478,7 +2478,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDPlayerHealthMeter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDPlayerHealthMeter
 
-// @f4 0x142a80740
+// @f4 0x142a80740  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_HUDPlayerHealthMeter;
 extern float vHk2BSScaleSC_HUDPlayerHealthMeter;
 extern float vHk2BSScaleSC_m128_f32_1_HUDPlayerHealthMeter;

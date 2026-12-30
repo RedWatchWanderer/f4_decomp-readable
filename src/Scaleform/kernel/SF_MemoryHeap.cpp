@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x14210e7e0
+// @f4 0x14210e7e0  Scaleform/kernel/SF_MemoryHeap.cpp:68
 // Scaleform::MemoryHeap's virtual function table.
 extern const void* const Scaleform_MemoryHeap_vftable[];
 
@@ -104,7 +104,7 @@ MemoryHeap::MemoryHeap()
 
 } // namespace Scaleform
 
-// @f4 0x14210e890
+// @f4 0x14210e890  Scaleform/kernel/SF_MemoryHeap.cpp:86
 void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
@@ -112,7 +112,7 @@ void Scaleform_MemoryHeap_AssignToCurrentThread(uint64_t self)
     return;
 }
 
-// @f4 0x14210ea00
+// @f4 0x14210ea00  Scaleform/kernel/SF_MemoryHeap.cpp:80
 // mov qword ptr [rcx + 0x30], rdx. // src: reasoned name
 
 void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a4)
@@ -120,7 +120,7 @@ void Scaleform_MemoryHeap_ReleaseOnFree(void* self, void* ptr, void* a3, void* a
     *(void**)((char*)self + 0x30) = ptr;
 }
 
-// @f4 0x14210ea10
+// @f4 0x14210ea10  Scaleform/kernel/SF_MemoryHeap.cpp:127
 class MemoryHeap;
 
 class MemoryHeap

@@ -11,7 +11,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x141150d00
+// @f4 0x141150d00  game/ai/combat/CombatBehaviorFlight.cpp:862
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);

@@ -15,7 +15,7 @@
 #include "types/NiCamera.h"
 #include "enums/PROCESS_TYPE.h"
 
-// @f4 0x140e92af0
+// @f4 0x140e92af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -28,7 +28,7 @@ bool HighActorCuller_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_HighActorCuller_lambda_3917b636_operator_call
 
-// @f4 0x140e92b40
+// @f4 0x140e92b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HighActorCuller_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -55,7 +55,7 @@ bool HighActorCuller_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_HighActorCuller_lambda_4b841932_operator_call
 
-// @f4 0x140e92b90
+// @f4 0x140e92b90  game/ai/HighActorCuller.cpp:32
 namespace ns_HighActorCuller_ctor {
 extern "C" void* HighActorCuller_vftable;
 extern "C" void* BSFadeNodeCuller_vftable;
@@ -85,7 +85,7 @@ extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)
 }
 }   // namespace ns_HighActorCuller_ctor
 
-// @f4 0x140e92f70
+// @f4 0x140e92f70  game/ai/HighActorCuller.cpp:73
 namespace ns_HighActorCuller_Operate {
 class NiPoint3 {
 public:
@@ -194,7 +194,7 @@ void HighActorCuller::Operate(Actor *apMob) {
 }
 }   // namespace ns_HighActorCuller_Operate
 
-// @f4 0x140e93100
+// @f4 0x140e93100  game/ai/HighActorCuller.cpp:137
 namespace ns_HighActorCuller_Run {
 extern "C" void HighActorCuller_Init(void* self);
 extern "C" void NiCullingProcess_SetFrustum(void* self, void* other);
@@ -233,7 +233,7 @@ extern "C" void HighActorCuller_Run(HighActorCuller* self, uint8_t* apCamera)
 }
 }   // namespace ns_HighActorCuller_Run
 
-// @f4 0x140e931a0
+// @f4 0x140e931a0  game/ai/HighActorCuller.cpp:158
 extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 
 struct Cls {
@@ -254,7 +254,7 @@ extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, void* ob
     return 1;
 }
 
-// @f4 0x140e93200
+// @f4 0x140e93200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HighActorCuller_lambda_0cd467fd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -267,7 +267,7 @@ bool HighActorCuller_lambda_0cd467fd_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_HighActorCuller_lambda_0cd467fd_operator_call
 
-// @f4 0x140e93280
+// @f4 0x140e93280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HighActorCuller_lambda_c3833a5c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -280,7 +280,7 @@ bool HighActorCuller_lambda_c3833a5c_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_HighActorCuller_lambda_c3833a5c_operator_call
 
-// @f4 0x140e93310
+// @f4 0x140e93310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HighActorCuller_lambda_70cb4b05_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -292,7 +292,7 @@ bool HighActorCuller_lambda_70cb4b05_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_HighActorCuller_lambda_70cb4b05_operator_call
 
-// @f4 0x140e93330
+// @f4 0x140e93330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HighActorCuller_lambda_70cb4b05_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -304,7 +304,7 @@ bool HighActorCuller_lambda_70cb4b05_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_HighActorCuller_lambda_70cb4b05_helper_func_cdecl
 
-// @f4 0x140e93380
+// @f4 0x140e93380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HighActorCuller_lambda_c8332158_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -324,7 +324,7 @@ bool HighActorCuller_lambda_c8332158_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_HighActorCuller_lambda_c8332158_operator_call
 
-// @f4 0x140e933d0
+// @f4 0x140e933d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HighActorCuller_lambda_c8332158_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -344,7 +344,7 @@ bool HighActorCuller_lambda_c8332158_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_HighActorCuller_lambda_c8332158_helper_func_cdecl
 
-// @f4 0x140e93630
+// @f4 0x140e93630  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9 {
 class LockedKeyCollection;
 class KeyTable;
@@ -369,7 +369,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 }
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9
 
-// @f4 0x140e936a0
+// @f4 0x140e936a0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -430,7 +430,7 @@ void* ScalarDeletingDestructor(HighActorCuller* object, unsigned int flags)
 }
 }   // namespace ns_HighActorCuller_scalar_deleting_dtor
 
-// @f4 0x142aa9680
+// @f4 0x142aa9680  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller();
@@ -450,7 +450,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighAc
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
 
-// @f4 0x142aa96b0
+// @f4 0x142aa96b0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -459,7 +459,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa96c0
+// @f4 0x142aa96c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
@@ -471,7 +471,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCull
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller
 
-// @f4 0x142aa96d0
+// @f4 0x142aa96d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
@@ -483,7 +483,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighAct
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller
 
-// @f4 0x142aa96e0
+// @f4 0x142aa96e0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
@@ -493,7 +493,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCulle
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller);
 }
 
-// @f4 0x142aa96f0
+// @f4 0x142aa96f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
@@ -505,7 +505,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller
 
-// @f4 0x142aa9700
+// @f4 0x142aa9700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
@@ -517,7 +517,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller
 
-// @f4 0x142aa9710
+// @f4 0x142aa9710  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HighActorCuller {
 extern float DEG_1_HighActorCuller;
 extern float real_41700000;
@@ -529,7 +529,7 @@ void init_DEG_15_HighActorCuller()
 }
 }   // namespace ns_init_DEG_15_HighActorCuller
 
-// @f4 0x142aa9730
+// @f4 0x142aa9730  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HighActorCuller {
 extern float DEG_TO_RAD_HighActorCuller;
 extern float DEG_1_HighActorCuller;
@@ -540,7 +540,7 @@ void init_DEG_1_HighActorCuller()
 }
 }   // namespace ns_init_DEG_1_HighActorCuller
 
-// @f4 0x142aa9750
+// @f4 0x142aa9750  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HighActorCuller[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -549,7 +549,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HighActorCuller, 0);
 }
 
-// @f4 0x142aa9760
+// @f4 0x142aa9760  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller {
 extern float fHk2BSScaleSC_HighActorCuller;
 extern float fBS2HkScaleSC_HighActorCuller;
@@ -561,7 +561,7 @@ float init_bhkConvert_fBS2HkScaleSC_HighActorCuller()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller
 
-// @f4 0x142aa9780
+// @f4 0x142aa9780  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller {
 extern float DEG_15_HighActorCuller;
 extern float fMaxAngleToConsiderForwardC_HighActorCuller;
@@ -572,7 +572,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller
 
-// @f4 0x142aa97a0
+// @f4 0x142aa97a0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_HighActorCuller;
 extern float fSmallAngleS_HighActorCuller;
 
@@ -581,7 +581,7 @@ void init_Movement_Constants_fSmallAngleS_HighActorCuller()
     fSmallAngleS_HighActorCuller = DEG_1_HighActorCuller;
 }
 
-// @f4 0x142aa97c0
+// @f4 0x142aa97c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller {
 extern float DEG_1_HighActorCuller;
 extern float fSmallAngleSpeedS_HighActorCuller;
@@ -592,7 +592,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller
 
-// @f4 0x142aa97e0
+// @f4 0x142aa97e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HighActorCuller {
 extern float fBS2HkScaleSC_HighActorCuller;
 extern float vBS2HkScaleSC_HighActorCuller;
@@ -607,7 +607,7 @@ void init_bhkConvert_vBS2HkScaleSC_HighActorCuller()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HighActorCuller
 
-// @f4 0x142aa9810
+// @f4 0x142aa9810  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HighActorCuller {
 extern float fHk2BSScaleSC_HighActorCuller;
 extern float vHk2BSScaleSC_HighActorCuller;

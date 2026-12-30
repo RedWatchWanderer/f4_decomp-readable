@@ -26,7 +26,7 @@
 #include "types/VatsEffectControl.h"
 #include "types/BSImagespaceShaderLensFlare.h"
 
-// @f4 0x140d3a9c0
+// @f4 0x140d3a9c0  game/misc/Main.cpp:6090
 namespace ns_Main_OnIdle_UpdateHighActorsArraySorted {
 class Actor;
 
@@ -388,7 +388,7 @@ void Main::OnIdle_UpdateHighActorsArraySorted(float fMaxDistance) {
 }
 }   // namespace ns_Main_OnIdle_UpdateHighActorsArraySorted
 
-// @f4 0x140d3d590
+// @f4 0x140d3d590  game/misc/Main.cpp:6201
 namespace ns_Main_DrawWorld_PreRender {
 class BSShaderAccumulator;
 class TESWorldSpace;
@@ -982,7 +982,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
 }
 }   // namespace ns_Main_DrawWorld_PreRender
 
-// @f4 0x140d41ab0
+// @f4 0x140d41ab0  game/misc/Main.cpp:6100
 namespace ns_Main_lambda_774c3124_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

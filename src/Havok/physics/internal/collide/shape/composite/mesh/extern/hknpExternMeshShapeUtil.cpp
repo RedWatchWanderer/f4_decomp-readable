@@ -27,7 +27,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpClosestPointsQuery.h"
 
-// @f4 0x1416031b0
+// @f4 0x1416031b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpExternMeshShapeUtil {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -417,7 +417,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpExternMeshShapeUtil
 
-// @f4 0x141603c10
+// @f4 0x141603c10  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShapeUtil {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -515,7 +515,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShapeUtil(Walker* que
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShapeUtil
 
-// @f4 0x141603e50
+// @f4 0x141603e50  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -724,7 +724,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(hknpCollision
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil
 
-// @f4 0x141604190
+// @f4 0x141604190  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -736,7 +736,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpExternMeshShapeUtil(void* obje
         hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShapeUtil(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141605d70
+// @f4 0x141605d70  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeUtil.cpp:97
 namespace ns_hknpExternMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processLeaf {
 namespace hknpExternMeshShapeInternals
 {
@@ -785,7 +785,7 @@ unsigned int hknpExternMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled
 }
 }   // namespace ns_hknpExternMeshShapeInternals_GetClosestPointsToConvexQueryUnscaled_processLeaf
 
-// @f4 0x141605ef0
+// @f4 0x141605ef0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpExternMeshShapeInternals {
 class hkVector4f {
 public:
@@ -915,7 +915,7 @@ DynamicTreeQueries::IfProcessChildrenResult DynamicTreeQueries::IfProcessChildre
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpExternMeshShapeInternals
 
-// @f4 0x1416060d0
+// @f4 0x1416060d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:132
 namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpExternMeshShapeInternals {
 // src: PC_PDB_2019 0x1416060d0
 
@@ -983,7 +983,7 @@ uint32_t GetClosestPointsToConvexQueryScaled::call(const SectionNodeContext* chi
 }
 }   // namespace ns_hkcdTreeQueries_IfProcessChildren_Default_call_hknpExternMeshShapeInternals
 
-// @f4 0x141606b10
+// @f4 0x141606b10  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil {
 struct hkVector4
 {
@@ -1076,7 +1076,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil(Colli
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpExternMeshShapeUtil
 
-// @f4 0x141606e70
+// @f4 0x141606e70  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeUtil.cpp:144
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpExternMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1140,7 +1140,7 @@ template<> unsigned int hknpExternMeshShapeInternals::GetClosestPointsToConvexQu
 }   // namespace ns_hknpExternMeshShapeInternals_GetClosestPointsToConvexQueryScaled_processNode
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141607060
+// @f4 0x141607060  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_DynamicStorage6_Slot_ClosestFromAabbWrapper {
@@ -1479,7 +1479,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416073e0
+// @f4 0x1416073e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticTree_DefaultTreeStorage6_Tree_hknpExternMeshShapeUtil {
 // src: PC_PDB_2019 0x1416073e0

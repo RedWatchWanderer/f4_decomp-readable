@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/objects/BGSMod_Bridge in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1402f08e0
+// @f4 0x1402f08e0  shared/tesforms/objects/BGSMod_Bridge.cpp:33
 namespace ns_BGSMod_Property_CompareEQ_float {
 struct Value
 {
@@ -16,7 +16,7 @@ bool BGSMod_Property_CompareEQ_float(Value* aValue, Value* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareEQ_float
 
-// @f4 0x1402f0900
+// @f4 0x1402f0900  shared/tesforms/objects/BGSMod_Bridge.cpp:40
 namespace ns_BGSMod_Property_CompareNE_float {
 struct Value
 {
@@ -31,7 +31,7 @@ bool BGSMod_Property_CompareNE_float(Value* aValue, Value* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareNE_float
 
-// @f4 0x1402f0960
+// @f4 0x1402f0960  shared/tesforms/objects/BGSMod_Bridge.cpp:75
 // src: reasoned — tests the point's third coordinate against an inclusive
 // interval.
 bool IsPointHeightInRange(const float *point, const void *bounds) {

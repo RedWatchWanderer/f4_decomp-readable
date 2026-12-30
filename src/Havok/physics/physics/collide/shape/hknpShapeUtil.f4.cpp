@@ -5,7 +5,7 @@
 #include "shared/hkStridedVertices.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x1417baa50
+// @f4 0x1417baa50  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:427
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpShapeUtil_buildHullMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -169,7 +169,7 @@ hkResult hknpShapeUtil::buildHullMassProperties(const hknpShape::MassConfig& mas
 }   // namespace ns_hknpShapeUtil_buildHullMassProperties
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417bb1e0
+// @f4 0x1417bb1e0  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:598
 namespace ns_hknpShapeUtil_createConvexHullGeometry_hkVector4f {
 
 class hkgpConvexHullImpl;
@@ -276,7 +276,7 @@ hkResult hknpShapeUtil::createConvexHullGeometry(const hkVector4f* vertices, int
 }
 }   // namespace ns_hknpShapeUtil_createConvexHullGeometry_hkVector4f
 
-// @f4 0x1417bdd30
+// @f4 0x1417bdd30  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:49
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_buildShapeDisplayGeometriesRecursive {
 #define HK_DISABLE_MATH_CONSTRUCTORS

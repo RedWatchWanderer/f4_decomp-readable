@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 
-// @f4 0x1419381b0
+// @f4 0x1419381b0  Havok/common/serialize/data/hkDataObjectImpl.cpp:70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataArrayImpl_set {
 // src: PC_PDB_2019 0x1419381b0
@@ -220,7 +220,7 @@ void hkDataArrayImpl::set(int index, const hkDataObject_Value& val)
 }   // namespace ns_hkDataArrayImpl_set
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141938370
+// @f4 0x141938370  Havok/common/serialize/data/hkDataObjectImpl.cpp:18
 namespace ns_hkDataObjectImpl_assignValueImpl {
 class hkDataArrayImpl;
 class hkDataClassImpl;

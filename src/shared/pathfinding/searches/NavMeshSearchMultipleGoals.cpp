@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14078cd80
+// @f4 0x14078cd80  shared/pathfinding/searches/NavMeshSearchMultipleGoals.cpp:21
 // Stand-in for the search base class; its constructor is BSNavmeshSearch_ctor.
 class NavMeshSearchBase_BSNavmeshSearch_ctor
 {
@@ -45,7 +45,7 @@ NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals() throw()
     iFirstGoalNodeFound = -1;
 }
 
-// @f4 0x14078d2d0
+// @f4 0x14078d2d0  shared/pathfinding/searches/NavMeshSearchMultipleGoals.cpp:97
 // The lookup key.  src: reasoned name
 struct Key {
     uint8_t m_pad000[0x40];

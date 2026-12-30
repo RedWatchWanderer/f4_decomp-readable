@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c74070
+// @f4 0x141c74070  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:73
 
 struct NiObject {
     void* vtable;

@@ -13,7 +13,7 @@
 #include "BSPathingLocation.h"
 #include "types/BSPathingDoor.h"
 
-// @f4 0x1424cac60
+// @f4 0x1424cac60  bspathfinding/BSPathingNode.cpp:33
 namespace ns_BSPathingNode_ctor {
 extern void BSPathingLocation_ctor(void*);
 
@@ -37,7 +37,7 @@ BSPathingNode* BSPathingNode::BSPathingNode_ctor()
 }
 }   // namespace ns_BSPathingNode_ctor
 
-// @f4 0x1424cac90
+// @f4 0x1424cac90  bspathfinding/BSPathingNode.cpp:43
 namespace ns_BSPathingNode_ctor_2 {
 extern "C" void BSPathingLocation_ctor_2(void* self, void* other);
 
@@ -64,7 +64,7 @@ extern "C" BSPathingNode* BSPathingNode_ctor_2(BSPathingNode* self, BSPathingNod
 }
 }   // namespace ns_BSPathingNode_ctor_2
 
-// @f4 0x1424cace0
+// @f4 0x1424cace0  bspathfinding/BSPathingNode.cpp:53
 namespace ns_BSPathingNode_ctor_BSPathingLocation_NiPoint3 {
 extern "C" void BSPathingLocation_ctor_2(void* self);
 
@@ -99,7 +99,7 @@ extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathin
 }
 }   // namespace ns_BSPathingNode_ctor_BSPathingLocation_NiPoint3
 
-// @f4 0x1424cad30
+// @f4 0x1424cad30  bspathfinding/BSPathingNode.cpp:66
 namespace ns_BSPathingNode_ctor_BSPathingDoor {
 
 
@@ -156,7 +156,7 @@ Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation
 }
 }   // namespace ns_BSPathingNode_ctor_BSPathingDoor
 
-// @f4 0x1424cadd0
+// @f4 0x1424cadd0  bspathfinding/BSPathingNode.cpp:79
 namespace ns_BSPathingNode_ctor_MovementMessage {
 class NiRefObject
 {
@@ -210,7 +210,7 @@ BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathing
 }
 }   // namespace ns_BSPathingNode_ctor_MovementMessage
 
-// @f4 0x1424cae30
+// @f4 0x1424cae30  bspathfinding/BSPathingNode.cpp:87
 namespace ns_BSPathingNode_dtor {
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct BSPathingNode {
@@ -233,7 +233,7 @@ void BSPathingNode::BSPathingNode_dtor()
 }
 }   // namespace ns_BSPathingNode_dtor
 
-// @f4 0x1424cae70
+// @f4 0x1424cae70  bspathfinding/BSPathingNode.cpp:93
 namespace ns_BSPathingNode_Read {
 struct BSPathingStreamRead
 {
@@ -276,7 +276,7 @@ void BSPathingNode::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_BSPathingNode_Read
 
-// @f4 0x1424caee0
+// @f4 0x1424caee0  bspathfinding/BSPathingNode.cpp:107
 class SaveStream {
 public:
     virtual void Unk00();
@@ -321,7 +321,7 @@ void SavedVector::BSPathingNode_Write(SaveStream* stream) {
     }
 }
 
-// @f4 0x1424caf70
+// @f4 0x1424caf70  bspathfinding/BSPathingNode.cpp:122
 namespace ns_BSPathingNode_Copy {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -378,7 +378,7 @@ BSPathingNode* BSPathingNode::Copy() const
 }
 }   // namespace ns_BSPathingNode_Copy
 
-// @f4 0x1424cb020
+// @f4 0x1424cb020  bspathfinding/BSPathingNode.cpp:211
 struct Counted {
     virtual void DeletingDestructor(uint32_t flags);
     volatile long refCount;
@@ -401,7 +401,7 @@ void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
     }
 }
 
-// @f4 0x1424cb060
+// @f4 0x1424cb060  bspathfinding/BSPathingNode.cpp:203
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -423,7 +423,7 @@ bool BSPathingNode_IsTeleportDoorNode(char* object)
     return false;
 }
 
-// @f4 0x1424cb0a0
+// @f4 0x1424cb0a0  bspathfinding/BSPathingNode.cpp:131
 namespace ns_BSPathingNode_SetTeleportDoor {
 struct Object;
 struct BSPathingDoor;
@@ -525,7 +525,7 @@ void BSPathingNode::SetTeleportDoor(Object* aspDoor)
 }
 }   // namespace ns_BSPathingNode_SetTeleportDoor
 
-// @f4 0x1424cb170
+// @f4 0x1424cb170  bspathfinding/BSPathingNode.cpp:166
 namespace ns_BSPathingNode_GetActionAtNode {
 struct MovementMessage
 {
@@ -560,7 +560,7 @@ bool BSPathingNode::BSPathingNode_GetActionAtNode(MovementMessage** aspRetAction
 }
 }   // namespace ns_BSPathingNode_GetActionAtNode
 
-// @f4 0x142b39120
+// @f4 0x142b39120  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingNode;
 extern float real_41700000;
 extern float DEG_15_BSPathingNode;
@@ -570,7 +570,7 @@ void init_DEG_15_BSPathingNode()
 	DEG_15_BSPathingNode = real_41700000 * DEG_1_BSPathingNode;
 }
 
-// @f4 0x142b39140
+// @f4 0x142b39140  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPathingNode;
 extern float DEG_1_BSPathingNode;
 
@@ -579,7 +579,7 @@ void init_DEG_1_BSPathingNode()
     DEG_1_BSPathingNode = DEG_TO_RAD_BSPathingNode;
 }
 
-// @f4 0x142b39160
+// @f4 0x142b39160  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSPathingNode;
 extern float fMaxAngleToConsiderForwardC_BSPathingNode;
 
@@ -588,7 +588,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNode()
     fMaxAngleToConsiderForwardC_BSPathingNode = DEG_15_BSPathingNode;
 }
 
-// @f4 0x142b39180
+// @f4 0x142b39180  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSPathingNode;
 extern float fSmallAngleS_BSPathingNode;
 
@@ -597,7 +597,7 @@ void init_Movement_Constants_fSmallAngleS_BSPathingNode()
     fSmallAngleS_BSPathingNode = DEG_1_BSPathingNode;
 }
 
-// @f4 0x142b391a0
+// @f4 0x142b391a0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSPathingNode;
 extern float fSmallAngleSpeedS_BSPathingNode;
 

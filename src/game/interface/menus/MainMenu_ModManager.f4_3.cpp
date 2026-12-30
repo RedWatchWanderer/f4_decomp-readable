@@ -7,7 +7,7 @@
 #include "NiAVObject.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x140b67cc0
+// @f4 0x140b67cc0  game/interface/menus/MainMenu_ModManager.cpp:1812
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 

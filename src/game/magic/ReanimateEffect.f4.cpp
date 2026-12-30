@@ -28,7 +28,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140c7b5e0
+// @f4 0x140c7b5e0  game/magic/ReanimateEffect.cpp:143
 namespace ns_ReanimateEffect_Start {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -689,7 +689,7 @@ void ReanimateEffect::Start()
 }
 }   // namespace ns_ReanimateEffect_Start
 
-// @f4 0x140c7b840
+// @f4 0x140c7b840  game/magic/ReanimateEffect.cpp:67
 namespace ns_ReanimateEffect_Update {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;

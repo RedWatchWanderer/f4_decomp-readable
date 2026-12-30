@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141f96c10
+// @f4 0x141f96c10  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:90
 // src: Havok Content Tools 2012.1.0
 
 struct hknpVehicleData

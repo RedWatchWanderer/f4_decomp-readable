@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141808dc0
+// @f4 0x141808dc0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:1079
 struct hkGeometryTriangle {
     int m_a;
     int m_b;

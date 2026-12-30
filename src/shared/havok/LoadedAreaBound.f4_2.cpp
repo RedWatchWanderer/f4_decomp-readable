@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/GridCellArray.h"
 
-// @f4 0x1406366a0
+// @f4 0x1406366a0  shared/havok/LoadedAreaBound.cpp:151
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

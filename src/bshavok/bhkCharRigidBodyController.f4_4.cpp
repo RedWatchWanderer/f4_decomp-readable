@@ -18,7 +18,7 @@
 #include "types/hknpCharacterRigidBodyListener.h"
 #include "types/hknpCharacterProxyListener.h"
 
-// @f4 0x141dcb6a0
+// @f4 0x141dcb6a0  bshavok/bhkCharRigidBodyController.cpp:415
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -8,7 +8,7 @@
 #include "types/HighProcessData.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
-// @f4 0x140d81990
+// @f4 0x140d81990  game/ai/Actor.cpp:12922
 class TESCustomPackageData;
 
 enum PTYPE { PTYPE_KEEP_AN_EYE_ON = 0x12 };

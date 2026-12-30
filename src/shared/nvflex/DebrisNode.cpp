@@ -19,7 +19,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140265b30
+// @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -49,7 +49,7 @@ unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigne
 }
 }   // namespace ns_NVFlex_DebrisNode_CreateClone
 
-// @f4 0x140265c40
+// @f4 0x140265c40  shared/nvflex/DebrisNode.cpp:67
 namespace ns_NVFlex_DebrisNode_ctor_NiNode {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
 class BSFixedString
@@ -100,7 +100,7 @@ namespace NVFlex
 }
 }   // namespace ns_NVFlex_DebrisNode_ctor_NiNode
 
-// @f4 0x140265d30
+// @f4 0x140265d30  shared/nvflex/DebrisNode.cpp:87
 namespace ns_NVFlex_DebrisNode_AttachRigidBody {
 
 
@@ -142,7 +142,7 @@ namespace NVFlex
 }
 }   // namespace ns_NVFlex_DebrisNode_AttachRigidBody
 
-// @f4 0x140265d90
+// @f4 0x140265d90  shared/nvflex/DebrisNode.cpp:114
 uint64_t NVFlex_DebrisInstanceManager_RemoveDebrisInstance(uint64_t);
 uint64_t TaskQueueInterface_QueueNodeDetach(uint64_t, uint64_t);
 
@@ -158,7 +158,7 @@ void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
     }
 }
 
-// @f4 0x140265de0
+// @f4 0x140265de0  shared/nvflex/DebrisNode.cpp:77
 namespace ns_DebrisNode_lambda_e306b361_operator_call {
 struct Object;
 struct Type1_0;
@@ -183,7 +183,7 @@ unsigned int DebrisNode_lambda_e306b361_operator_call(Object* apThis)
 }
 }   // namespace ns_DebrisNode_lambda_e306b361_operator_call
 
-// @f4 0x140265e10
+// @f4 0x140265e10  shared/nvflex/DebrisNode.cpp:95
 namespace ns_DebrisNode_lambda_16cc9d12_operator_call {
 // The RTTI descriptor the object's kind must match.  src: RTTI
 extern "C" char BSLightingShaderProperty_ms_RTTI;
@@ -223,7 +223,7 @@ int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
 }
 }   // namespace ns_DebrisNode_lambda_16cc9d12_operator_call
 
-// @f4 0x140265e60
+// @f4 0x140265e60  shared/nvflex/DebrisNode.cpp:103
 namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl {
 class NiObject {
 public:
@@ -249,7 +249,7 @@ uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
 }
 }   // namespace ns_DebrisNode_lambda_16cc9d12_helper_func_cdecl
 
-// @f4 0x140265f00
+// @f4 0x140265f00  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e306b361 {
 void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(__int64, __int64);
 
@@ -279,7 +279,7 @@ int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_e306b361
 
-// @f4 0x140265f70
+// @f4 0x140265f70  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_16cc9d12 {
 class NiRTTI;
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
@@ -417,7 +417,7 @@ void* NVFlex_DebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140266110
+// @f4 0x140266110  shared/nvflex/DebrisNode.h:30
 namespace ns_NVFlex_DebrisNode_GetRTTI {
 class NiObject;
 class NiRTTI;
@@ -431,7 +431,7 @@ extern "C" const NiRTTI* NVFlex_DebrisNode_GetRTTI(const NiObject*)
 }
 }   // namespace ns_NVFlex_DebrisNode_GetRTTI
 
-// @f4 0x140266120
+// @f4 0x140266120  bscore/bstsingleton.h:200
 extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
 void* BSTSingletonSDM_QInstance_NVFlex()
@@ -439,7 +439,7 @@ void* BSTSingletonSDM_QInstance_NVFlex()
     return BSTSingletonSDMBase_pinstanceS_NVFlex;
 }
 
-// @f4 0x140266130
+// @f4 0x140266130  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_NVFlex {
 // A global singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_NVFlex;
@@ -451,7 +451,7 @@ void* BSTSingletonSDMBase_QInstance_NVFlex()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_NVFlex
 
-// @f4 0x140266140
+// @f4 0x140266140  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release {
 // NiPointer_NVFlex_DebrisInstanceManager_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -478,7 +478,7 @@ void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManage
 }
 }   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_Release
 
-// @f4 0x1429bd590
+// @f4 0x1429bd590  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode;
 void* atexit_atonexit(void*);
 
@@ -486,7 +486,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debris
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode);
 }
 
-// @f4 0x1429bd5a0
+// @f4 0x1429bd5a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode;
 void* atexit_atonexit(void*);
@@ -496,7 +496,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode
 
-// @f4 0x1429bd5b0
+// @f4 0x1429bd5b0  shared/nvflex/DebrisNode.cpp:31
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t NVFlex_DebrisNode_ms_RTTI;

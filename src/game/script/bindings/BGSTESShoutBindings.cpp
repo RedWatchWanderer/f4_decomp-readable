@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x14144d3e0
+// @f4 0x14144d3e0  game/script/bindings/BGSTESShoutBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESShoutTypeToScript(Holder* holder)
     holder->sink->Report(123, "Shout");
 }
 
-// @f4 0x142adcdb0
+// @f4 0x142adcdb0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings
 
-// @f4 0x142adcde0
+// @f4 0x142adcde0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESShoutBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings
 
-// @f4 0x142adce10
+// @f4 0x142adce10  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings
 
-// @f4 0x142adce40
+// @f4 0x142adce40  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESShoutBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings);
 }
 
-// @f4 0x142adce70
+// @f4 0x142adce70  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESShoutBindings[];

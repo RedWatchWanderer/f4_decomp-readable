@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x1413bf410
+// @f4 0x1413bf410  game/script/bindings/BGSEnchantmentItemBindings.cpp:27
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
 extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)

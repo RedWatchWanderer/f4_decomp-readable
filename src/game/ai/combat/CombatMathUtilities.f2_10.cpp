@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x1408cbe90
+// @f4 0x1408cbe90  game/ai/combat/CombatMathUtilities.cpp:1577
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

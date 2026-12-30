@@ -10,7 +10,7 @@
 #include "types/hkTask.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x141761e10
+// @f4 0x141761e10  Havok/common/base/thread/task/hkTaskQueue.cpp:490
 namespace ns_hkTaskQueue_ctor {
 // hkTaskQueue::hkTaskQueue(int spinCount)
 // src: PC_PDB_2019 0x141761e10
@@ -115,7 +115,7 @@ hkTaskQueue::hkTaskQueue(int spinCount)
 }
 }   // namespace ns_hkTaskQueue_ctor
 
-// @f4 0x141761f40
+// @f4 0x141761f40  Havok/common/base/thread/task/hkTaskQueue.cpp:497
 namespace ns_hkTaskQueue_addGraph {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -339,7 +339,7 @@ hkTaskQueue::GraphId hkTaskQueue::addGraph(const hkTaskGraph* taskGraph, hkUint8
 }
 }   // namespace ns_hkTaskQueue_addGraph
 
-// @f4 0x1417626f0
+// @f4 0x1417626f0  Havok/common/base/thread/task/hkTaskQueue.cpp:150
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkTaskQueueEx_finishTaskAndGetNextImpl_1 {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; layout copy additions cite the Havok 2014 SDK file:line next to each member

@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x141b40120
+// @f4 0x141b40120  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:24
 namespace ns_NiSystemDesc_InitSystemDesc {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -45,7 +45,7 @@ void NiSystemDesc_InitSystemDesc()
 }
 }   // namespace ns_NiSystemDesc_InitSystemDesc
 
-// @f4 0x141b401b0
+// @f4 0x141b401b0  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:30
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* NiSystemDesc_ms_pkSystemDesc;
@@ -62,7 +62,7 @@ void NiSystemDesc_ShutdownSystemDesc()
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
 }
 
-// @f4 0x141b40200
+// @f4 0x141b40200  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:35
 namespace ns_NiSystemDesc_ctor {
 extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(void* info);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* frequency);

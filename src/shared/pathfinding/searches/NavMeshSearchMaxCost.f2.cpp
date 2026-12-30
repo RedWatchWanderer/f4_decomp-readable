@@ -11,7 +11,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/NavmeshSearchBadNodeFilter.h"
 
-// @f4 0x14078c5b0
+// @f4 0x14078c5b0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:169
 namespace ns_NavMeshSearchMaxCost_FindClosestPoint {
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
@@ -266,7 +266,7 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
 }
 }   // namespace ns_NavMeshSearchMaxCost_FindClosestPoint
 
-// @f4 0x14078cba0
+// @f4 0x14078cba0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:77
 struct Arg1;
 struct Arg2;
 struct Object;

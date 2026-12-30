@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0fd0
+// @f4 0x141df0fd0  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:154
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSDecomposeVectorModifier(void* apThis)
 		BSDecomposeVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0ff0
+// @f4 0x141df0ff0  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:160
 namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSDecomposeVectorModifier(BSDecomposeVectorModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSDecomposeVectorModifier
 
-// @f4 0x141df1000
+// @f4 0x141df1000  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:164
 namespace ns_getVtableBSDecomposeVectorModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSDecomposeVectorModifier()
 }
 }   // namespace ns_getVtableBSDecomposeVectorModifier
 
-// @f4 0x142b06ab0
+// @f4 0x142b06ab0  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:144
 extern unsigned char BSDecomposeVectorModifierClass_Members[];
 extern unsigned char BSDecomposeVectorModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -63,7 +63,7 @@ void init_BSDecomposeVectorModifierClass()
     hkClass_ctor(BSDecomposeVectorModifierClass, "BSDecomposeVectorModifier", hkbModifierClass, 128, 0, 0, 0, 0, BSDecomposeVectorModifierClass_Members, 5, BSDecomposeVectorModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b06b20
+// @f4 0x142b06b20  Havok/behavior/custom/classes/reflections/BSDecomposeVectorModifierReflection.cpp:186
 extern const void* BSDecomposeVectorModifierTypeInfo;
 extern const void* BSDecomposeVectorModifierTypeInfo_m_scopedName;
 extern void (*BSDecomposeVectorModifierTypeInfo_m_finishLoadedObjectFunction)();

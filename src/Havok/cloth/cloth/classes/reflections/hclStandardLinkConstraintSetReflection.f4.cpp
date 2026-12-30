@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141e02180
+// @f4 0x141e02180  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:118
 namespace ns_finishLoadedObjecthclStandardLinkConstraintSet {
 // finishLoadedObjecthclStandardLinkConstraintSet: finishes a loaded hclStandardLinkConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclStandardLinkConstraintSet(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclStandardLinkConstraintSet
 
-// @f4 0x141e021d0
+// @f4 0x141e021d0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:128
 namespace ns_getVtablehclStandardLinkConstraintSet {
 // getVtablehclStandardLinkConstraintSet: returns the vtable of hclStandardLinkConstraintSet (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

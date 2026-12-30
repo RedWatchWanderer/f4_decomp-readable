@@ -25,7 +25,7 @@
 #include "types/NiPlane.h"
 #include "types/NiFrustumPlanes.h"
 
-// @f4 0x1428d9280
+// @f4 0x1428d9280  bsshader/BSShadowFrustumLight.cpp:30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSShadowFrustumLight_ctor {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -366,7 +366,7 @@ BSShadowFrustumLight::BSShadowFrustumLight(float afXFOV, float afYFOV, float afF
 }   // namespace ns_BSShadowFrustumLight_ctor
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1428d9e40
+// @f4 0x1428d9e40  bsshader/BSShadowFrustumLight.cpp:76
 namespace ns_BSShadowFrustumLight_UpdateCamerasI {
 extern "C" float powf(float, float);
 

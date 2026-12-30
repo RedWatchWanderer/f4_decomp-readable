@@ -6,7 +6,7 @@
 #include "shared/hkTypeInfo.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141dea060
+// @f4 0x141dea060  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:61
 extern unsigned char hknpCapsuleShapeClass[];
 
 void* hknpCapsuleShape_staticClass()
@@ -14,7 +14,7 @@ void* hknpCapsuleShape_staticClass()
     return hknpCapsuleShapeClass;
 }
 
-// @f4 0x141dea070
+// @f4 0x141dea070  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:68
 void hknpCapsuleShape_ctor(void* object);
 
 void finishLoadedObjecthknpCapsuleShape(void* object)
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpCapsuleShape(void* object)
         hknpCapsuleShape_ctor(object);
 }
 
-// @f4 0x141dea090
+// @f4 0x141dea090  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:74
 namespace ns_cleanupLoadedObjecthknpCapsuleShape {
 struct hknpCapsuleShape;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpCapsuleShape(hknpCapsuleShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpCapsuleShape
 
-// @f4 0x141dea0a0
+// @f4 0x141dea0a0  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:78
 namespace ns_getVtablehknpCapsuleShape {
 // src: PC_PDB_2019 0x141dea0a0
 
@@ -61,7 +61,7 @@ void* getVtablehknpCapsuleShape()
 }
 }   // namespace ns_getVtablehknpCapsuleShape
 
-// @f4 0x142b01f00
+// @f4 0x142b01f00  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:58
 extern unsigned char hknpCapsuleShapeClass_Members[];
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpCapsuleShapeClass[];
@@ -73,7 +73,7 @@ void init_hknpCapsuleShapeClass()
     hkClass_ctor(hknpCapsuleShapeClass, "hknpCapsuleShape", hknpConvexPolytopeShapeClass, 112, 0, 0, 0, 0, hknpCapsuleShapeClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01f70
+// @f4 0x142b01f70  Havok/physics/physics/classes/reflections/hknpCapsuleShapeReflection.cpp:100
 extern hkTypeInfo hknpCapsuleShapeTypeInfo;
 const void* getVtablehknpCapsuleShape();
 void finishLoadedObjecthknpCapsuleShape(void* object, int finishing);

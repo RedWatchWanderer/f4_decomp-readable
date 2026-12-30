@@ -29,7 +29,7 @@
 #include "types/BSPathingLOSGridMap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14251b2f0
+// @f4 0x14251b2f0  bspathfinding/BSPathingLOSGridMap.cpp:415
 namespace ns_BSPathingLOSGridMap_ctor {
 extern const unsigned int BSTScatterTableKernel_deadbeef_BSPathingLOSGrid;
 
@@ -89,7 +89,7 @@ BSPathingLOSGridMap::BSPathingLOSGridMap()
 }
 }   // namespace ns_BSPathingLOSGridMap_ctor
 
-// @f4 0x14251b360
+// @f4 0x14251b360  bspathfinding/BSPathingLOSGridMap.cpp:421
 namespace ns_BSPathingLOSGridMap_dtor {
 struct BSPathingLOSGridMap;
 
@@ -120,7 +120,7 @@ void BSPathingLOSGridMap_dtor(BSPathingLOSGridMap* apThis)
 }
 }   // namespace ns_BSPathingLOSGridMap_dtor
 
-// @f4 0x14251b3a0
+// @f4 0x14251b3a0  bspathfinding/BSPathingLOSGridMap.cpp:429
 namespace ns_BSPathingLOSGridMap_Initialize {
 extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSPathingLocation_operator_assign(void* self, void* arg);
@@ -179,7 +179,7 @@ extern "C" void BSPathingLOSGridMap_Initialize(BSPathingLOSGridMap* self, void* 
 }
 }   // namespace ns_BSPathingLOSGridMap_Initialize
 
-// @f4 0x14251b480
+// @f4 0x14251b480  bspathfinding/BSPathingLOSGridMap.cpp:452
 namespace ns_BSPathingLOSGridMap_Clear {
 
 
@@ -313,7 +313,7 @@ void BSPathingLOSGridMap::Clear() {
 }
 }   // namespace ns_BSPathingLOSGridMap_Clear
 
-// @f4 0x14251b590
+// @f4 0x14251b590  bspathfinding/BSPathingLOSGridMap.cpp:472
 namespace ns_BSPathingLOSGridMap_ClearSeen {
 void BSPathingLOSGridMap_Clear(void* object);
 void BSPathingLOSGridMap_Initialize(void* object, void* member, float value);
@@ -327,7 +327,7 @@ void BSPathingLOSGridMap_ClearSeen(char* object)
 }
 }   // namespace ns_BSPathingLOSGridMap_ClearSeen
 
-// @f4 0x14251b5d0
+// @f4 0x14251b5d0  bspathfinding/BSPathingLOSGridMap.cpp:509
 namespace ns_BSPathingLOSGridMap_CopyTo {
 struct Entry
 {
@@ -424,7 +424,7 @@ void BSPathingLOSGridMap::BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap& arCopy
 }
 }   // namespace ns_BSPathingLOSGridMap_CopyTo
 
-// @f4 0x14251bc20
+// @f4 0x14251bc20  bspathfinding/BSPathingLOSGridMap.cpp:614
 namespace ns_BSPathingLOSGridMap_IsLocationSeen {
 struct BSPathingLocation
 {
@@ -504,7 +504,7 @@ bool BSPathingLOSGridMap::BSPathingLOSGridMap_IsLocationSeen(BSPathingLocation* 
 }
 }   // namespace ns_BSPathingLOSGridMap_IsLocationSeen
 
-// @f4 0x14251bcf0
+// @f4 0x14251bcf0  bspathfinding/BSPathingLOSGridMap.cpp:631
 namespace ns_BSPathingLOSGridMap_SetLocationSeen {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);
@@ -592,7 +592,7 @@ bool BSPathingLOSGridMap::SetLocationSeen(const BSPathingLocation& arLocation, b
 }
 }   // namespace ns_BSPathingLOSGridMap_SetLocationSeen
 
-// @f4 0x14251bdd0
+// @f4 0x14251bdd0  bspathfinding/BSPathingLOSGridMap.cpp:666
 namespace ns_BSPathingLOSGridMap_Read {
 extern "C" void BSPathingStream_Trait_Read_BSPathingLOSGrid(void* self, void* ptr);
 extern "C" void BSPathingLocation_Read(void* self, void* ptr);
@@ -617,7 +617,7 @@ extern "C" void BSPathingLOSGridMap_Read(BSPathingLOSGridMap* self, void* aStrea
 }
 }   // namespace ns_BSPathingLOSGridMap_Read
 
-// @f4 0x14251be30
+// @f4 0x14251be30  bspathfinding/BSPathingLOSGridMap.cpp:677
 namespace ns_BSPathingLOSGridMap_Write {
 extern "C" void BSPathingStream_Trait_Write_BSPathingLOSGrid(void* self, void* ptr);
 extern "C" void BSPathingLocation_Write(void* self, void* ptr);
@@ -641,7 +641,7 @@ extern "C" void BSPathingLOSGridMap_Write(BSPathingLOSGridMap* self, void* aStre
 }
 }   // namespace ns_BSPathingLOSGridMap_Write
 
-// @f4 0x14251c150
+// @f4 0x14251c150  bspathfinding/BSPathingLOSGridMap.cpp:250
 namespace ns_BSPathingLOSGrid_Setup_BSNavmeshInfo {
 uint64_t BSNavmeshInfo_GetNavMesh_BSTSmartPointer(uint64_t, uint64_t);
 uint64_t BSPathingLOSGrid_Setup_BSTSmartPointer(uint64_t, uint64_t);
@@ -693,7 +693,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t self, uint64_t apNavMeshI
 }
 }   // namespace ns_BSPathingLOSGrid_Setup_BSNavmeshInfo
 
-// @f4 0x14251c370
+// @f4 0x14251c370  bspathfinding/BSPathingLOSGridMap.cpp:289
 namespace ns_BSPathingLOSGrid_CopyTo {
 // src: reasoned name. Copies this collection into another: every item goes through the add-to-target functor
 // (BSPathingLOSGridMap_lambda_cf1976af_operator_call) until it asks to stop, then the field at +0x20 is copied over.
@@ -742,7 +742,7 @@ void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid& arCopy)
 }
 }   // namespace ns_BSPathingLOSGrid_CopyTo
 
-// @f4 0x14251c6e0
+// @f4 0x14251c6e0  bspathfinding/BSPathingLOSGridMap.cpp:328
 namespace ns_BSPathingLOSGrid_IsLocationSeen {
 extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(void* self, void** out);
 extern "C" uint32_t BSNavmesh_GetGridIndex(void* a, void* b);
@@ -783,7 +783,7 @@ extern "C" bool BSPathingLOSGrid_IsLocationSeen(const BSPathingLOSGrid* self, vo
 }
 }   // namespace ns_BSPathingLOSGrid_IsLocationSeen
 
-// @f4 0x14251c8c0
+// @f4 0x14251c8c0  bspathfinding/BSPathingLOSGridMap.cpp:392
 namespace ns_BSPathingLOSGrid_Read {
 // One converted entry: a single pointer-sized value.
 struct Entry {
@@ -843,7 +843,7 @@ void BSPathingLOSGrid_Read(BSPathingLOSGrid* list, BSPathingStreamRead& aStream)
 }
 }   // namespace ns_BSPathingLOSGrid_Read
 
-// @f4 0x14251c970
+// @f4 0x14251c970  bspathfinding/BSPathingLOSGridMap.cpp:401
 namespace ns_BSPathingLOSGrid_Write {
 // src: reasoned. The pathing save stream; vtable slot 4 writes a count and slot 11 writes an id.
 class BSPathingStreamWrite {
@@ -896,7 +896,7 @@ void Save(BSPathingLOSGrid* grid, BSPathingStreamWrite& aStream)
 }
 }   // namespace ns_BSPathingLOSGrid_Write
 
-// @f4 0x14251ca30
+// @f4 0x14251ca30  bspathfinding/BSPathingLOSGridMap.cpp:42
 namespace ns_BSPathingLOSGridCell_CopyTo {
 void BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(const void* source, void* target);
 
@@ -911,7 +911,7 @@ void BSPathingLOSGridCell_CopyTo(const char* object, char* arCopy)
 }
 }   // namespace ns_BSPathingLOSGridCell_CopyTo
 
-// @f4 0x14251ccf0
+// @f4 0x14251ccf0  bspathfinding/BSPathingLOSGridMap.cpp:147
 namespace ns_BSPathingLOSGridCell_IsLocationSeen {
 class BSNavmesh {
 public:
@@ -977,7 +977,7 @@ bool BSPathingLOSGridCell::IsLocationSeen(BSPathingLocation* arLocation)
 }
 }   // namespace ns_BSPathingLOSGridCell_IsLocationSeen
 
-// @f4 0x14251cee0
+// @f4 0x14251cee0  bspathfinding/BSPathingLOSGridMap.cpp:225
 namespace ns_BSPathingLOSGridCell_Read {
 class BSNavmeshInfo;
 
@@ -1048,7 +1048,7 @@ void BSPathingLOSGridCell::Read(BSPathingStreamRead& aStream)
 }
 }   // namespace ns_BSPathingLOSGridCell_Read
 
-// @f4 0x14251cfb0
+// @f4 0x14251cfb0  bspathfinding/BSPathingLOSGridMap.cpp:236
 namespace ns_BSPathingLOSGridCell_Write {
 struct BSPathingStreamWrite
 {
@@ -1098,7 +1098,7 @@ void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStr
 }
 }   // namespace ns_BSPathingLOSGridCell_Write
 
-// @f4 0x14251d1a0
+// @f4 0x14251d1a0  bspathfinding/BSPathingLOSGridMap.cpp:513
 namespace ns_BSPathingLOSGridMap_lambda_21c00a25_operator_call {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1185,7 +1185,7 @@ int GridOwner::BSPathingLOSGridMap_lambda_21c00a25_operator_call(uint32_t auiNav
 }
 }   // namespace ns_BSPathingLOSGridMap_lambda_21c00a25_operator_call
 
-// @f4 0x14251d320
+// @f4 0x14251d320  bscore/BSTArray.inl:166
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
@@ -1278,7 +1278,7 @@ bool BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(const
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator
 
-// @f4 0x14251d4a0
+// @f4 0x14251d4a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_BSPathingLOSGridCell {
 struct Item;
 struct Context;
@@ -1310,7 +1310,7 @@ uint32_t BSTArray_ForEach_BSPathingLOSGridCell(ItemArray* items, Context* functo
 }
 }   // namespace ns_BSTArray_ForEach_BSPathingLOSGridCell
 
-// @f4 0x14251d510
+// @f4 0x14251d510  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSPathingLOSGrid {
 struct Entry {
     int key;
@@ -1370,7 +1370,7 @@ int BSTScatterTableBase_ForEachImpl_BSPathingLOSGrid(EntryTable* table, Visitor*
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSPathingLOSGrid
 
-// @f4 0x14251d5b0
+// @f4 0x14251d5b0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSPathingLOSGridMap {
 struct TableEntry
 {
@@ -1414,7 +1414,7 @@ bool BSTScatterTableKernel_GetAt_BSPathingLOSGridMap(TableHeader* table, TableEn
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingLOSGridMap
 
-// @f4 0x14251d620
+// @f4 0x14251d620  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPathingLOSGrid {
 struct PoolAllocator;
 
@@ -1454,7 +1454,7 @@ void BSTScatterTableBase_KillTable_BSPathingLOSGrid(PoolOwner* owner, void (*aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingLOSGrid
 
-// @f4 0x14251d6e0
+// @f4 0x14251d6e0  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_BSTArray_char_BSTArrayHeapAllocator {
 extern "C" void BSTArray_char_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
@@ -1485,7 +1485,7 @@ extern "C" bool BSPathingStreamRead_Read_BSTArray_char_BSTArrayHeapAllocator(BSP
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSTArray_char_BSTArrayHeapAllocator
 
-// @f4 0x14251d750
+// @f4 0x14251d750  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_BSPathingLOSGridCell {
 extern "C" void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSPathingStream_Trait_BSPathingLOSGridCell_Read(void* self, void* item);
@@ -1516,7 +1516,7 @@ extern "C" bool BSPathingStreamRead_Read_BSPathingLOSGridCell(BSPathingStreamRea
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSPathingLOSGridCell
 
-// @f4 0x14251d7d0
+// @f4 0x14251d7d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1597,7 +1597,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor(HashT
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor
 
-// @f4 0x14251d940
+// @f4 0x14251d940  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1623,7 +1623,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableKernel(O
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableKernel
 
-// @f4 0x14251d9d0
+// @f4 0x14251d9d0  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_char_BSTArrayHeapAllocator {
 // Stream used to serialize pathing data.  src: PDB 1.10.155
 struct BSPathingStreamWrite;
@@ -1670,7 +1670,7 @@ bool BSPathingStreamWrite_Write_BSTArray_char_BSTArrayHeapAllocator(BSPathingStr
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_char_BSTArrayHeapAllocator
 
-// @f4 0x14251da40
+// @f4 0x14251da40  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSPathingLOSGridCell {
 // The engine's dynamic array (only what this unit uses).
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1716,7 +1716,7 @@ bool BSPathingStreamWrite::Write<BSTArray<BSPathingLOSGridCell*> >(const BSTArra
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSPathingLOSGridCell
 
-// @f4 0x14251dad0
+// @f4 0x14251dad0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_BSPathingLOSGridMap {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1732,7 +1732,7 @@ void* BSTArray_char_BSTArrayHeapAllocator_ctor_BSPathingLOSGridMap(void* array)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_BSPathingLOSGridMap
 
-// @f4 0x14251daf0
+// @f4 0x14251daf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1748,7 +1748,7 @@ void* BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14251dc30
+// @f4 0x14251dc30  bspathfinding/BSPathingLOSGridMap.h:258
 namespace ns_BSPathingLOSGrid_ctor_BSTSmartPointer {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1788,7 +1788,7 @@ BSPathingLOSGrid::BSPathingLOSGrid(BSTSmartPointer& navmesh) : navmesh(0)
 }
 }   // namespace ns_BSPathingLOSGrid_ctor_BSTSmartPointer
 
-// @f4 0x14251dd20
+// @f4 0x14251dd20  bspathfinding/BSPathingLOSGridMap.h:243
 namespace ns_BSPathingLOSGrid_ctor_BSPathingLOSGridMap {
 extern "C" uint8_t BSPathingLOSGrid_vftable[];  // src: RTTI - BSPathingLOSGrid vtable
 extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator);
@@ -1828,7 +1828,7 @@ BSPathingLOSGrid::BSPathingLOSGrid()
 }
 }   // namespace ns_BSPathingLOSGrid_ctor_BSPathingLOSGridMap
 
-// @f4 0x14251dd60
+// @f4 0x14251dd60  bspathfinding/BSPathingLOSGridMap.h:219
 namespace ns_BSPathingLOSGridCell_ctor_BSNavmeshInfo {
 // The navmesh-info type is only used as a pointer: declare it by name.
 class BSNavmeshInfo;
@@ -1877,7 +1877,7 @@ LocalBSPathingLOSGridCell::LocalBSPathingLOSGridCell(BSNavmeshInfo* apNavMeshInf
 }
 }   // namespace ns_BSPathingLOSGridCell_ctor_BSNavmeshInfo
 
-// @f4 0x14251ddc0
+// @f4 0x14251ddc0  bspathfinding/BSPathingLOSGridMap.h:210
 namespace ns_BSPathingLOSGridCell_ctor_BSPathingLOSGridMap {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1914,7 +1914,7 @@ BSPathingLOSGridCell::BSPathingLOSGridCell()
 }
 }   // namespace ns_BSPathingLOSGridCell_ctor_BSPathingLOSGridMap
 
-// @f4 0x14251de30
+// @f4 0x14251de30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BSPathingLOSGridMap {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1938,7 +1938,7 @@ void CharArray::BSTArray_char_BSTArrayHeapAllocator_dtor_BSPathingLOSGridMap()
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BSPathingLOSGridMap
 
-// @f4 0x14251de70
+// @f4 0x14251de70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_dtor {
 struct BSPathingLOSGridCell;  // BSPathingLOSGridCell
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1963,7 +1963,7 @@ void BSPathingLOSGridCellPtrArray::BSTArray_BSPathingLOSGridCell_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14251df10
+// @f4 0x14251df10  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSPathingLOSGrid {
 struct Entry {
     void* value;
@@ -2016,7 +2016,7 @@ void BSTScatterTableBase_dtor_BSPathingLOSGrid(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSPathingLOSGrid
 
-// @f4 0x14251e080
+// @f4 0x14251e080  bspathfinding/BSPathingLOSGridMap.h:226
 namespace ns_BSPathingLOSGridCell_dtor {
 // The array halves' destructors.  src: BSTArray.h note
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -2231,7 +2231,7 @@ BSPathingLOSGridMap* BSPathingLOSGridMap_scalar_deleting_dtor(BSPathingLOSGridMa
 }
 }   // namespace ns_BSPathingLOSGridMap_scalar_deleting_dtor
 
-// @f4 0x14251e3c0
+// @f4 0x14251e3c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap {
 // BSTArray<char, BSTArrayHeapAllocator>
 struct CharArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2251,7 +2251,7 @@ uint32_t CharArray::Add(const char& aValue)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap
 
-// @f4 0x14251e420
+// @f4 0x14251e420  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -2272,7 +2272,7 @@ uint32_t BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add(KeywordPointerA
     return index;
 }
 
-// @f4 0x14251e480
+// @f4 0x14251e480  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap_2 {
 struct BSPathingLOSGridCell;  // BSPathingLOSGridCell
 
@@ -2293,7 +2293,7 @@ uint32_t BSPathingLOSGridCellPtrArray::Add(BSPathingLOSGridCell* const& aValue)
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Add_BSPathingLOSGridMap_2
 
-// @f4 0x14251e4e0
+// @f4 0x14251e4e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BSPathingLOSGridMap {
 // BSTArray<char, BSTArrayHeapAllocator>
 struct CharArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2309,7 +2309,7 @@ uint32_t CharArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BSPathingLOSGridMap
 
-// @f4 0x14251e520
+// @f4 0x14251e520  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPathingLOSGridCell;  // BSPathingLOSGridCell
 
@@ -2327,7 +2327,7 @@ uint32_t BSPathingLOSGridCellPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14251e560
+// @f4 0x14251e560  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathingLOSGrid {
 class MemoryManager;
 class ArrayAllocator;
@@ -2348,7 +2348,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPathingLOSGrid(ArrayAllocator*, ui
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPathingLOSGrid
 
-// @f4 0x14251e6b0
+// @f4 0x14251e6b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BSPathingLOSGridMap {
 // BSTArray<char, BSTArrayHeapAllocator>
 struct CharArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2367,7 +2367,7 @@ void CharArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BSPathingLOSGridMap
 
-// @f4 0x14251e6e0
+// @f4 0x14251e6e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Clear {
 struct BSPathingLOSGridCell;  // BSPathingLOSGridCell
 
@@ -2388,7 +2388,7 @@ void BSPathingLOSGridCellPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14251e780
+// @f4 0x14251e780  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathingLOSGrid {
 class MemoryManager;
 
@@ -2407,7 +2407,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPathingLOSGrid(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathingLOSGrid
 
-// @f4 0x14251e8e0
+// @f4 0x14251e8e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSPathingLOSGridMap_2 {
 struct TableEntry {
     uint32_t key;
@@ -2444,7 +2444,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathingLOSGridMap_2(TableEn
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingLOSGridMap_2
 
-// @f4 0x14251e960
+// @f4 0x14251e960  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLOSGrid {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -2500,7 +2500,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingLOSGrid(HashTable* table, const uint
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLOSGrid
 
-// @f4 0x14251ea20
+// @f4 0x14251ea20  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, BSPathingLOSGrid*>: one slot of the hash table.
 struct UintBSPathingLOSGridEntry {
     uint32_t key;
@@ -2536,7 +2536,7 @@ UintBSPathingLOSGridEntry* UintBSPathingLOSGridEntryKernel::GetNewEntry(UintBSPa
     return entry;
 }
 
-// @f4 0x14251eb40
+// @f4 0x14251eb40  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid()
@@ -2544,7 +2544,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLOSGrid
 
-// @f4 0x14251eb50
+// @f4 0x14251eb50  bscore/BSTArray.inl:367
 struct Record
 {
     int unk00;
@@ -2556,20 +2556,20 @@ int BSTArray_char_BSTArrayHeapAllocator_QAllocSize_BSPathingLOSGridMap(const Rec
     return record->unk08;
 }
 
-// @f4 0x14251eb60
+// @f4 0x14251eb60  bscore/BSTScatterTable.h:1615
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QKey(void* object)
 {
     return object;
 }
 
-// @f4 0x14251eb70
+// @f4 0x14251eb70  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_BSPathingLOSGrid(void* value)
 {
     return value;
 }
 
-// @f4 0x14251eb80
+// @f4 0x14251eb80  bscore/bsthashmap.h:309
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
@@ -2577,13 +2577,13 @@ struct Obj {
 };
 int BSTHashMapBase_QSize_BSPathingLOSGrid(Obj* self) { return self->m_a - self->m_b; }
 
-// @f4 0x14251eb90
+// @f4 0x14251eb90  bscore/BSTScatterTable.h:1243
 // src: REASONED combines the two unsigned fields with the observed arithmetic operation.
 uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
 
-// @f4 0x14251eba0
+// @f4 0x14251eba0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPathingLOSGrid {
 extern char BSTScatterTableKernel_deadbeef_BSPathingLOSGrid;
 
@@ -2599,7 +2599,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPathingLOSGrid
 
-// @f4 0x14251ebb0
+// @f4 0x14251ebb0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -2611,7 +2611,7 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QValue(UnkOb
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSPathingLOSGrid_QValue
 
-// @f4 0x14251ebc0
+// @f4 0x14251ebc0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSPathingLOSGrid {
 struct UnkObject {
     uint64_t unk00;
@@ -2623,7 +2623,7 @@ void* BSTScatterTableEntry_QValue_BSPathingLOSGrid(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSPathingLOSGrid
 
-// @f4 0x14251ebd0
+// @f4 0x14251ebd0  bspathfinding/bspathingstream.h:266
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2645,7 +2645,7 @@ void BSPathingStream_Trait_char_Read(__int64 arStream)
     return;
 }
 
-// @f4 0x14251ed40
+// @f4 0x14251ed40  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read {
 extern "C" void BSTArray_char_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
@@ -2676,7 +2676,7 @@ extern "C" bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read(B
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Read
 
-// @f4 0x14251edb0
+// @f4 0x14251edb0  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_BSPathingLOSGridCell {
 extern "C" void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSPathingStream_Trait_BSPathingLOSGridCell_Read(void* self, void* item);
@@ -2707,7 +2707,7 @@ extern "C" bool BSPathingStream_Trait_Read_BSPathingLOSGridCell(BSPathingStreamR
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingLOSGridCell
 
-// @f4 0x14251efe0
+// @f4 0x14251efe0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPathingLOSGrid {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -2786,7 +2786,7 @@ void BSTScatterTableBase_Rehash_BSPathingLOSGrid(Table_BSTScatterTableBase_Rehas
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingLOSGrid
 
-// @f4 0x14251f0f0
+// @f4 0x14251f0f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BSPathingLOSGridMap {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2805,7 +2805,7 @@ void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BSPathingLOSGridMap
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BSPathingLOSGridMap
 
-// @f4 0x14251f130
+// @f4 0x14251f130  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2824,7 +2824,7 @@ void Array::BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetAllocSize(uin
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14251f180
+// @f4 0x14251f180  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingLOSGrid_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -2875,7 +2875,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingLOSGrid_BSTScatterTableHeapAllocator(S
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathingLOSGrid_BSTScatterTableHeapAllocator
 
-// @f4 0x14251f2d0
+// @f4 0x14251f2d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2899,7 +2899,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableHeapAllo
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableHeapAllocator
 
-// @f4 0x14251f360
+// @f4 0x14251f360  bscore/BSTArray.inl:380
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetSize {
 struct ByteArray;
 bool BSTArrayHeapAllocator_Allocate(ByteArray* array, uint32_t capacity, uint32_t elementSize);
@@ -2944,7 +2944,7 @@ bool ByteArray::BSTArray_char_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x14251f3f0
+// @f4 0x14251f3f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -2979,7 +2979,7 @@ bool BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(PointerArray* a
 }
 }   // namespace ns_BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x14251f4c0
+// @f4 0x14251f4c0  bspathfinding/BSPathingLOSGridMap.cpp:649
 namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Write {
 struct BSPathingLOSGrid {
     virtual void Unused0();
@@ -2995,7 +2995,7 @@ bool BSPathingStream_Trait_BSPathingLOSGrid_Write(void* arStream, BSPathingLOSGr
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Write
 
-// @f4 0x14251f4e0
+// @f4 0x14251f4e0  bspathfinding/BSPathingLOSGridMap.cpp:376
 namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Write {
 struct BSPathingLOSGridCell {
     virtual void Unused0();
@@ -3011,7 +3011,7 @@ bool BSPathingStream_Trait_BSPathingLOSGridCell_Write(void* arStream, BSPathingL
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Write
 
-// @f4 0x14251f500
+// @f4 0x14251f500  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Write {
 class BSPathingStreamWrite {
 public:
@@ -3044,7 +3044,7 @@ bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Write(BSPathingSt
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Write
 
-// @f4 0x14251f570
+// @f4 0x14251f570  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingLOSGridCell {
 class BSPathingStreamWrite;
 
@@ -3083,7 +3083,7 @@ bool BSPathingStreamWrite::VisitItems(const VisitableItemArray& arVal)
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingLOSGridCell
 
-// @f4 0x14251f5e0
+// @f4 0x14251f5e0  bspathfinding/bspathingstreamhelper.h:272
 namespace ns_BSPathingStream_Trait_Write_BSPathingLOSGrid {
 struct BSPathingStreamWrite {
     virtual void v0() = 0;

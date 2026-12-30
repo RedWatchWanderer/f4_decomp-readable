@@ -40,7 +40,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 
-// @f4 0x141b94990
+// @f4 0x141b94990  gamebryo/corelibs/nimain/NiObject.cpp:150
 namespace ns_NiObject_CreateClone {
 class BGSRetargetOnDeleteExtraData;
 
@@ -50,7 +50,7 @@ BGSRetargetOnDeleteExtraData* NiObject_CreateClone(BGSRetargetOnDeleteExtraData*
 }
 }   // namespace ns_NiObject_CreateClone
 
-// @f4 0x141b949a0
+// @f4 0x141b949a0  gamebryo/corelibs/nimain/NiObject.cpp:174
 namespace ns_NiObject_CopyMembers {
 struct NiCloningProcess;
 struct Object2;
@@ -90,7 +90,7 @@ void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& a
 }
 }   // namespace ns_NiObject_CopyMembers
 
-// @f4 0x141b94a40
+// @f4 0x141b94a40  gamebryo/corelibs/nimain/NiObject.cpp:251
 namespace ns_NiObject_LoadBinary {
 class BSPortal;
 
@@ -100,7 +100,7 @@ void NiObject_LoadBinary(BSPortal* object)
 }
 }   // namespace ns_NiObject_LoadBinary
 
-// @f4 0x141b94a50
+// @f4 0x141b94a50  gamebryo/corelibs/nimain/NiObject.cpp:255
 namespace ns_NiObject_LinkObject {
 class BSPortal;
 
@@ -110,7 +110,7 @@ void NiObject_LinkObject(BSPortal* object)
 }
 }   // namespace ns_NiObject_LinkObject
 
-// @f4 0x141b94a60
+// @f4 0x141b94a60  gamebryo/corelibs/nimain/NiObject.cpp:263
 namespace ns_NiObject_RegisterStreamables {
 // Registers an object with a stream for saving.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -157,7 +157,7 @@ bool NiObject::NiObject_RegisterStreamables(NiStream& stream)
 }
 }   // namespace ns_NiObject_RegisterStreamables
 
-// @f4 0x141b94a80
+// @f4 0x141b94a80  gamebryo/corelibs/nimain/NiObject.cpp:271
 namespace ns_NiObject_SaveBinary {
 class BSPortal;
 
@@ -167,7 +167,7 @@ void NiObject_SaveBinary(BSPortal* object)
 }
 }   // namespace ns_NiObject_SaveBinary
 
-// @f4 0x141b94a90
+// @f4 0x141b94a90  gamebryo/corelibs/nimain/NiObject.cpp:285
 namespace ns_NiObject_IsEqual {
 // Two objects are equal at this level when the other exists and both have the same runtime type name.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -241,7 +241,7 @@ bool NiObject::NiObject_IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiObject_IsEqual
 
-// @f4 0x141b94be0
+// @f4 0x141b94be0  gamebryo/corelibs/nimain/NiObject.cpp:140
 struct NiObject_Clone_NiCloningProcess_Object;
 
 typedef void* (NiObject_Clone_NiCloningProcess_Method)(NiObject_Clone_NiCloningProcess_Object*, void*);
@@ -266,7 +266,7 @@ extern "C" void* NiObject_Clone_NiCloningProcess(NiObject_Clone_NiCloningProcess
     return result;
 }
 
-// @f4 0x141b94c30
+// @f4 0x141b94c30  gamebryo/corelibs/nimain/NiObject.cpp:156
 namespace ns_NiObject_CreateSharedClone {
 namespace BSCRC32
 {
@@ -367,7 +367,7 @@ NiObject* NiObject::CreateSharedClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiObject_CreateSharedClone
 
-// @f4 0x141b94ce0
+// @f4 0x141b94ce0  gamebryo/corelibs/nimain/NiObject.cpp:165
 namespace ns_NiObject_ProcessClone {
 namespace BSCRC32
 {
@@ -420,7 +420,7 @@ void NiObject::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiObject_ProcessClone
 
-// @f4 0x141b94d80
+// @f4 0x141b94d80  gamebryo/corelibs/nimain/NiObject.cpp:208
 namespace ns_NiObject_CreateDeepCopy {
 extern const unsigned char DeepCopyStream_vftable[];
 
@@ -499,7 +499,7 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 }
 }   // namespace ns_NiObject_CreateDeepCopy
 
-// @f4 0x141b94e70
+// @f4 0x141b94e70  gamebryo/corelibs/nimain/NiObject.cpp:259
 namespace ns_NiObject_PostLinkObject {
 class BGSRetargetOnDeleteExtraData;
 
@@ -508,7 +508,7 @@ void NiObject_PostLinkObject(BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_PostLinkObject
 
-// @f4 0x141b94e80
+// @f4 0x141b94e80  gamebryo/corelibs/nimain/NiObject.cpp:275
 namespace ns_NiObject_StreamCanSkip {
 class BGSRetargetOnDeleteExtraData;
 
@@ -518,7 +518,7 @@ bool NiObject_StreamCanSkip(const BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_StreamCanSkip
 
-// @f4 0x141b94e90
+// @f4 0x141b94e90  gamebryo/corelibs/nimain/NiObject.cpp:280
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -533,7 +533,7 @@ void NiObject_GetStreamableRTTI(__int64 self)
     return;
 }
 
-// @f4 0x141b94ea0
+// @f4 0x141b94ea0  gamebryo/corelibs/nimain/NiObject.cpp:107
 namespace ns_NiObject_GetBlockAllocationSize {
 class BGSRetargetOnDeleteExtraData;
 
@@ -543,7 +543,7 @@ int NiObject_GetBlockAllocationSize(const BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_GetBlockAllocationSize
 
-// @f4 0x141b94eb0
+// @f4 0x141b94eb0  gamebryo/corelibs/nimain/NiObject.cpp:112
 namespace ns_NiObject_GetGroup {
 class BGSRetargetOnDeleteExtraData;
 
@@ -553,7 +553,7 @@ int NiObject_GetGroup(const BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_GetGroup
 
-// @f4 0x141b94ec0
+// @f4 0x141b94ec0  gamebryo/corelibs/nimain/NiObject.cpp:117
 namespace ns_NiObject_SetGroup {
 class BGSRetargetOnDeleteExtraData;
 
@@ -562,7 +562,7 @@ void NiObject_SetGroup(BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_SetGroup
 
-// @f4 0x141b94ed0
+// @f4 0x141b94ed0  gamebryo/corelibs/nimain/NiObject.cpp:123
 namespace ns_NiObject_IsNiControllerManager {
 class BGSRetargetOnDeleteExtraData;
 
@@ -572,7 +572,7 @@ int NiObject_IsNiControllerManager(const BGSRetargetOnDeleteExtraData*)
 }
 }   // namespace ns_NiObject_IsNiControllerManager
 
-// @f4 0x141b94ee0
+// @f4 0x141b94ee0  gamebryo/corelibs/nimain/NiObject.cpp:97
 namespace ns_NiObject_ctor {
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
@@ -588,7 +588,7 @@ uint64_t NiObject_ctor(uint64_t self)
 }
 }   // namespace ns_NiObject_ctor
 
-// @f4 0x141b94f10
+// @f4 0x141b94f10  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -601,7 +601,7 @@ uint32_t BSCRC32_CRC_NiObject(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x141b94f30
+// @f4 0x141b94f30  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_NiObject_BSIntToType {
 struct Key;
 struct Context;
@@ -622,7 +622,7 @@ uint32_t BSCRC32_CRC_NiObject_BSIntToType(Key** aData, int aInitialValue, Contex
 }
 }   // namespace ns_BSCRC32_CRC_NiObject_BSIntToType
 
-// @f4 0x141b94f50
+// @f4 0x141b94f50  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -659,7 +659,7 @@ bool Map::BSTScatterTableKernel_GetAt_NiObject(Node* buckets, uint32_t hash, con
     return ok;
 }
 
-// @f4 0x141b94fc0
+// @f4 0x141b94fc0  gamebryo/corelibs/nimain/NiStream.inl:22
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -686,7 +686,7 @@ void Reader::NiStreamLoadBinary_unsigned_int_NiStream(void* buffer)
     s->position += s->Read(buffer, 4);
 }
 
-// @f4 0x141b94ff0
+// @f4 0x141b94ff0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -761,7 +761,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValue
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor
 
-// @f4 0x141b95160
+// @f4 0x141b95160  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -842,7 +842,7 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(Hash
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor
 
-// @f4 0x141b952d0
+// @f4 0x141b952d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_256_BSTScatterTableKernel {
 struct TableEntry;
 struct EntryValue;
@@ -876,7 +876,7 @@ void BucketTable::BSTScatterTableBase_SetAtImpl_NiObject_256_BSTScatterTableKern
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_256_BSTScatterTableKernel
 
-// @f4 0x141b95360
+// @f4 0x141b95360  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_256_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_NiObject_bool_256(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -910,7 +910,7 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 }
 }   // namespace ns_DeepCopyStream_ctor
 
-// @f4 0x141b954b0
+// @f4 0x141b954b0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1051,7 +1051,7 @@ NiObject* NiObject::NiObject_scalar_deleting_dtor(int flags)
 }
 }   // namespace ns_NiObject_scalar_deleting_dtor
 
-// @f4 0x141b956d0
+// @f4 0x141b956d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage {
 struct EntryAllocator
 {
@@ -1073,7 +1073,7 @@ void* EntryAllocator::BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141b95720
+// @f4 0x141b95720  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_bool {
 class MemoryManager;
 class ArrayAllocator;
@@ -1094,7 +1094,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiObject_bool(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_bool
 
-// @f4 0x141b95850
+// @f4 0x141b95850  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -1134,7 +1134,7 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate
 
-// @f4 0x141b95900
+// @f4 0x141b95900  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_NiObject_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1164,7 +1164,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_NiObject_2(TableEntry* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_NiObject_2
 
-// @f4 0x141b95960
+// @f4 0x141b95960  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1217,7 +1217,7 @@ bool BSTScatterTableBase_GetAtImpl_NiObject(HashTable *table, const void **aKey,
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiObject
 
-// @f4 0x141b95a00
+// @f4 0x141b95a00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256 {
 // BSTScatterTableEntry<NiObject*, NiObject*>: one slot of the hash table.
 struct NiObjectNiObjectEntry {
@@ -1255,7 +1255,7 @@ NiObjectNiObjectEntry* NiObjectNiObjectEntryKernel::GetNewEntry(NiObjectNiObject
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b95a60
+// @f4 0x141b95a60  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_bool_256 {
 // BSTScatterTableEntry<NiObject*, bool>: one slot of the hash table.
 struct NiObjectBoolEntry {
@@ -1293,7 +1293,7 @@ NiObjectBoolEntry* NiObjectBoolEntryKernel::GetNewEntry(NiObjectBoolEntry* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_bool_256
 
-// @f4 0x141b95ac0
+// @f4 0x141b95ac0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_NiObject_Hash {
 struct Key;
 struct Context;
@@ -1314,7 +1314,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiObject_Hash(Context* context, Key** 
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiObject_Hash
 
-// @f4 0x141b95ba0
+// @f4 0x141b95ba0  gamebryo/corelibs/nimain/NiObject.cpp:194
 namespace ns_DeepCopyStream_LoadHeader {
 extern "C" void NiTLargeArray_SetSize(void* self, uint32_t value);
 
@@ -1336,7 +1336,7 @@ extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 }
 }   // namespace ns_DeepCopyStream_LoadHeader
 
-// @f4 0x141b95bf0
+// @f4 0x141b95bf0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256 {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
@@ -1487,7 +1487,7 @@ typedef BSTScatterTableTraits<NiObject*, NiObject*, BSTScatterTableDefaultKVStor
 template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b95d00
+// @f4 0x141b95d00  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256 {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1568,7 +1568,7 @@ void HashTable::Grow()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256
 
-// @f4 0x141b95e10
+// @f4 0x141b95e10  gamebryo/corelibs/nimain/NiObject.cpp:189
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1591,7 +1591,7 @@ uint64_t DeepCopyStream_SaveHeader(uint64_t self)
     return callResult1;
 }
 
-// @f4 0x141b95e70
+// @f4 0x141b95e70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256 {
 struct ScatterTable
 {
@@ -1641,7 +1641,7 @@ bool BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256(Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b95fc0
+// @f4 0x141b95fc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256 {
 struct ScatterTable
 {
@@ -1691,7 +1691,7 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b96110
+// @f4 0x141b96110  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256 {
 struct HashMap_141b96110
 {
@@ -1717,7 +1717,7 @@ void BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256(Has
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b961a0
+// @f4 0x141b961a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_256 {
 struct HashMap_141b961a0
 {
@@ -1743,7 +1743,7 @@ void BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_25
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_256
 
-// @f4 0x141b96230
+// @f4 0x141b96230  gamebryo/corelibs/nimain/NiTLargeArray.inl:75
 namespace ns_NiTLargeArray_SetSize {
 struct NiObject {
     virtual void unk00() = 0;
@@ -1832,7 +1832,7 @@ void NiTLargeArray_SetSize(Object2_141b96230* array, uint32_t uiMaxSize)
 }
 }   // namespace ns_NiTLargeArray_SetSize
 
-// @f4 0x142aee9a0
+// @f4 0x142aee9a0  gamebryo/corelibs/nimain/NiObject.cpp:93
 extern unsigned char NiObject_ms_RTTI[];
 void NiRTTI_ctor(void*, const char*, int);
 
@@ -1841,7 +1841,7 @@ void init_NiObject_ms_RTTI()
     NiRTTI_ctor(NiObject_ms_RTTI, "NiObject", 0);
 }
 
-// @f4 0x142aee9c0
+// @f4 0x142aee9c0  gamebryo/corelibs/nimain/NiObject.cpp:26
 extern unsigned char NiMainSDMObject[];
 void NiMainSDM_ctor(void*);
 

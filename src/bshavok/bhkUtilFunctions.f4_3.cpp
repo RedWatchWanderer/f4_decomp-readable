@@ -6,7 +6,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x141d91480
+// @f4 0x141d91480  bshavok/bhkUtilFunctions.cpp:1566
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_TGenerateCombinedShape {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -559,7 +559,7 @@ hknpCompressedMeshShape* TGenerateCombinedShape(const BSTObjectArena<hknpBodyCin
 }   // namespace ns_TGenerateCombinedShape
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x141d91a30
+// @f4 0x141d91a30  bshavok/bhkUtilFunctions.cpp:1566
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo {
 #define HKVOLATILE_SPECIAL_MEMBERS

@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclRegularContactHandler.h"
 
-// @f4 0x1420216e0
+// @f4 0x1420216e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetask.cxx:59
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_iterateCollidables {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1225,7 +1225,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 }   // namespace ns_iterateCollidables
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142031890
+// @f4 0x142031890  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collectParticles_hclTaperedCapsuleShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS

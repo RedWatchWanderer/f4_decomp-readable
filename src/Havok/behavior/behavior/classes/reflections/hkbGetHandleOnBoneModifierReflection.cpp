@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141de41a0
+// @f4 0x141de41a0  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:141
 extern unsigned char hkbGetHandleOnBoneModifierClass[];
 
 void* hkbGetHandleOnBoneModifier_staticClass()
@@ -15,7 +15,7 @@ void* hkbGetHandleOnBoneModifier_staticClass()
     return hkbGetHandleOnBoneModifierClass;
 }
 
-// @f4 0x141de41b0
+// @f4 0x141de41b0  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:148
 void hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object)
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object)
         hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de41d0
+// @f4 0x141de41d0  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:154
 namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier {
 struct hkbGetHandleOnBoneModifier;
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbGetHandleOnBoneModifier(hkbGetHandleOnBoneModifier* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetHandleOnBoneModifier
 
-// @f4 0x142afca00
+// @f4 0x142afca00  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:138
 extern unsigned char hkbGetHandleOnBoneModifierClass_Members[];
 extern unsigned char hkbGetHandleOnBoneModifier_Default[];
 extern unsigned char hkbGetHandleOnBoneModifierClass[];
@@ -53,7 +53,7 @@ void init_hkbGetHandleOnBoneModifierClass()
     hkClass_ctor(hkbGetHandleOnBoneModifierClass, "hkbGetHandleOnBoneModifier", hkbModifierClass, 112, 0, 0, 0, 0, hkbGetHandleOnBoneModifierClass_Members, 4, hkbGetHandleOnBoneModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afca70
+// @f4 0x142afca70  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:180
 extern hkTypeInfo hkbGetHandleOnBoneModifierTypeInfo;
 const void* getVtablehkbGetHandleOnBoneModifier();
 void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object, int finishing);

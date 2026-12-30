@@ -31,7 +31,7 @@
 #include "types/NiBinaryExtraData.h"
 #include "types/NiPSysEmitter.h"
 
-// @f4 0x141c588d0
+// @f4 0x141c588d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:591
 namespace ns_NiPSysMeshEmitter_CreateClone {
 // NiPSysMeshEmitter::CreateClone (vtable slot 26): makes a new mesh emitter on
 // the game heap (memory context 0x3E, 16-byte aligned), copies the base emitter
@@ -104,7 +104,7 @@ NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProces
 }
 }   // namespace ns_NiPSysMeshEmitter_CreateClone
 
-// @f4 0x141c589e0
+// @f4 0x141c589e0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:595
 namespace ns_NiPSysMeshEmitter_CopyMembers {
 uint64_t NiPSysEmitter_CopyMembers();
 uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
@@ -125,7 +125,7 @@ uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers
 
-// @f4 0x141c58a50
+// @f4 0x141c58a50  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:640
 namespace ns_NiPSysMeshEmitter_LoadBinary {
 // NiPSysMeshEmitter::LoadBinary (vtable slot 27): loads the base emitter
 // data, the mesh link array, the initial velocity and emission types and the
@@ -180,7 +180,7 @@ void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysMeshEmitter_LoadBinary
 
-// @f4 0x141c58bd0
+// @f4 0x141c58bd0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:679
 namespace ns_NiPSysMeshEmitter_RegisterStreamables {
 // src: PC_PDB_2019 0x141c58bd0
 class NiStream;
@@ -200,7 +200,7 @@ bool NiPSysMeshEmitter::RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiPSysMeshEmitter_RegisterStreamables
 
-// @f4 0x141c58be0
+// @f4 0x141c58be0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:684
 namespace ns_NiPSysMeshEmitter_SaveBinary {
 class NiBinaryStream {
 public:
@@ -273,7 +273,7 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream& kStream) {
 }
 }   // namespace ns_NiPSysMeshEmitter_SaveBinary
 
-// @f4 0x141c590b0
+// @f4 0x141c590b0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:565
 namespace ns_NiPSysMeshEmitter_AddGeometryEmitter {
 // src: PC_PDB_2019 0x141c590b0
 
@@ -333,7 +333,7 @@ void NiPSysMeshEmitter::AddGeometryEmitter(BSTriShape* pkGeomEmitter) {
 }
 }   // namespace ns_NiPSysMeshEmitter_AddGeometryEmitter
 
-// @f4 0x141c59110
+// @f4 0x141c59110  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:577
 namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter {
 struct NiGeometry
 {
@@ -365,7 +365,7 @@ void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
 }
 }   // namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter
 
-// @f4 0x141c593e0
+// @f4 0x141c593e0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:198
 namespace ns_NiPSysMeshEmitter_QEmitRateMultiplier {
 struct NiPSysMeshEmitter {
     char pad[0xa0];
@@ -389,7 +389,7 @@ float NiPSysMeshEmitter_QEmitRateMultiplier(NiPSysMeshEmitter* self)
 }
 }   // namespace ns_NiPSysMeshEmitter_QEmitRateMultiplier
 
-// @f4 0x141c59440
+// @f4 0x141c59440  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:212
 namespace ns_NiPSysMeshEmitter_QRadiusMultiplier {
 extern "C" float powf(float, float);
 
@@ -422,7 +422,7 @@ float NiPSysMeshEmitter::QRadiusMultiplier()
 }
 }   // namespace ns_NiPSysMeshEmitter_QRadiusMultiplier
 
-// @f4 0x141c594a0
+// @f4 0x141c594a0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:227
 namespace ns_NiPSysMeshEmitter_ComputeInitialPositionAndVelocity {
 struct Mesh
 {
@@ -503,7 +503,7 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_ComputeInitialPositionAndVelocity(void
 }
 }   // namespace ns_NiPSysMeshEmitter_ComputeInitialPositionAndVelocity
 
-// @f4 0x141c595a0
+// @f4 0x141c595a0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:304
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiPSysMeshEmitter_EmitFromFace {
@@ -674,7 +674,7 @@ bool NiPSysMeshEmitter::EmitFromFace(
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c5ab70
+// @f4 0x141c5ab70  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:82
 namespace ns_WeightedRandom_BinarySearch {
 extern "C" float BSRandom_Float0To1();
 
@@ -711,7 +711,7 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
 }
 }   // namespace ns_WeightedRandom_BinarySearch
 
-// @f4 0x141c5aeb0
+// @f4 0x141c5aeb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:637
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysMeshEmitter_CreateObject();
 
@@ -721,7 +721,7 @@ void CreateNS_NiPSysMeshEmitter_Create(void)
     return;
 }
 
-// @f4 0x141c5aec0
+// @f4 0x141c5aec0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
 struct NiBinaryStream
 {
@@ -741,7 +741,7 @@ void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
-// @f4 0x141c5aee0
+// @f4 0x141c5aee0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 // Data stream with a running position; reads go through its sixth virtual function.
 class DataStream
 {
@@ -764,7 +764,7 @@ void DataStream::NiBinaryStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(uint3
     position += ReadBytes(value, sizeof(*value));
 }
 
-// @f4 0x141c5af00
+// @f4 0x141c5af00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -781,7 +781,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType
 
-// @f4 0x141c5af20
+// @f4 0x141c5af20  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -798,7 +798,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
 
-// @f4 0x141c5af40
+// @f4 0x141c5af40  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
 struct NiBinaryStream
 {
@@ -819,7 +819,7 @@ void NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(char* kStream, void*
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
-// @f4 0x141c5af70
+// @f4 0x141c5af70  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType {
 struct NiBinaryStream
 {
@@ -840,7 +840,7 @@ void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* kStream, void* va
 }
 }   // namespace ns_NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType
 
-// @f4 0x141c5afa0
+// @f4 0x141c5afa0  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType {
 struct NiStream
 {
@@ -856,7 +856,7 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* kStream, v
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType
 
-// @f4 0x141c5afd0
+// @f4 0x141c5afd0  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType {
 struct NiStream
 {
@@ -872,7 +872,7 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
 
-// @f4 0x141c5b000
+// @f4 0x141c5b000  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor {
 // Constructor helper calls.  src: PDB 1.10.155
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -892,7 +892,7 @@ FloatArrayArray* BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141c5b050
+// @f4 0x141c5b050  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_ctor {
 // NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiPointer_BSTriShape {
@@ -926,7 +926,7 @@ NiTArray_NiPointer_BSTriShape* ConstructNiTArray_NiPointer_BSTriShape(NiTArray_N
 }
 }   // namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_ctor
 
-// @f4 0x141c5b0a0
+// @f4 0x141c5b0a0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_ctor {
 // NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiPointer_NiGeometry {
@@ -960,7 +960,7 @@ NiTArray_NiPointer_NiGeometry* ConstructNiTArray_NiPointer_NiGeometry(NiTArray_N
 }
 }   // namespace ns_NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_ctor
 
-// @f4 0x141c5b0f0
+// @f4 0x141c5b0f0  gamebryo/corelibs/nimain/NiTArray.inl:464
 
 // Allocates and zero-fills the element block for the requested capacity.
 void* NiTNewInterface_NiPointer_BSTriShape_Allocate(uint32_t count);
@@ -1001,7 +1001,7 @@ NiTArray<T, Alloc>::NiTArray(uint16_t count, uint16_t growBy)
 
 template class NiTObjectArray<NiPointer<BSTriShape> >;
 
-// @f4 0x141c5b150
+// @f4 0x141c5b150  gamebryo/corelibs/nimain/NiTArray.inl:464
 namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor {
 struct NiTArray_NiGeometry { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_vftable_NiGeometry[]; extern const void* const NiTObjectArray_NiPointer_NiGeometry_vftable[];
@@ -1009,7 +1009,7 @@ void* NiTNewInterface_NiPointer_NiGeometry_Allocate(size_t count);
 NiTArray_NiGeometry* ConstructNiTObjectArray_NiPointer_NiGeometry(NiTArray_NiGeometry* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_vftable_NiGeometry; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiGeometry_Allocate(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiGeometry_vftable; return a; }
 }   // namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor
 
-// @f4 0x141c5b1b0
+// @f4 0x141c5b1b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor {
 // One BSTArray as laid out in memory: the heap block, then the element count.
 struct ArrayStorage {
@@ -1131,7 +1131,7 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_dtor() {
 }
 }   // namespace ns_NiPSysMeshEmitter_dtor
 
-// @f4 0x141c5b380
+// @f4 0x141c5b380  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:38
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1148,7 +1148,7 @@ void* NiPSysMeshEmitter_operator_new(size_t bytes)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
 }
 
-// @f4 0x141c5b3d0
+// @f4 0x141c5b3d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:38
 namespace ns_NiPSysMeshEmitter_operator_delete {
 class MemoryManager;
 
@@ -1167,7 +1167,7 @@ void NiPSysMeshEmitter_operator_delete(void* ptr)
 }
 }   // namespace ns_NiPSysMeshEmitter_operator_delete
 
-// @f4 0x141c5b410
+// @f4 0x141c5b410  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1492,7 +1492,7 @@ void* NiPSysMeshEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_NiPSysMeshEmitter_scalar_deleting_dtor
 
-// @f4 0x141c5b8b0
+// @f4 0x141c5b8b0  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add {
 struct Object
 {
@@ -1517,7 +1517,7 @@ uint32_t NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add(
 }
 }   // namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add
 
-// @f4 0x141c5b900
+// @f4 0x141c5b900  gamebryo/corelibs/nimain/NiTArray.inl:209
 namespace ns_NiTArray_AddFirstEmpty_BSTriShape {
 
 // src: RTTI (class key)
@@ -1632,7 +1632,7 @@ unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShap
 }
 }   // namespace ns_NiTArray_AddFirstEmpty_BSTriShape
 
-// @f4 0x141c5b9e0
+// @f4 0x141c5b9e0  gamebryo/corelibs/nimain/NiTArray.inl:209
 namespace ns_NiTArray_AddFirstEmpty_NiGeometry {
 
 // src: RTTI (class key)
@@ -1747,7 +1747,7 @@ unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometr
 }
 }   // namespace ns_NiTArray_AddFirstEmpty_NiGeometry
 
-// @f4 0x141c5bca0
+// @f4 0x141c5bca0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_float {
 // A BSTArray laid out as its heap block followed by the array base.
 struct Array {
@@ -1780,7 +1780,7 @@ void BSTArray_Clear_float(Array* array, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_float
 
-// @f4 0x141c5bd30
+// @f4 0x141c5bd30  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_float {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
@@ -1788,7 +1788,7 @@ struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, u
 void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_float
 
-// @f4 0x141c5bd80
+// @f4 0x141c5bd80  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:73
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
@@ -1805,7 +1805,7 @@ float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
     return callResult3;
 }
 
-// @f4 0x141c5bdd0
+// @f4 0x141c5bdd0  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_BSTriShape_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -1845,7 +1845,7 @@ void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
 }
 }   // namespace ns_NiTNewInterface_NiPointer_BSTriShape_Deallocate
 
-// @f4 0x141c5be70
+// @f4 0x141c5be70  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiGeometry_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -1885,7 +1885,7 @@ void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiGeometry_Deallocate
 
-// @f4 0x141c5bf10
+// @f4 0x141c5bf10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_float {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -1924,7 +1924,7 @@ void InnerArrayArray::BSTArray_DestructItems_float(uint32_t aiStartIndex, uint32
 }
 }   // namespace ns_BSTArray_DestructItems_float
 
-// @f4 0x141c5bfb0
+// @f4 0x141c5bfb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:32
 namespace ns_NiPSysMeshEmitter_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysMeshEmitter_ms_RTTI;
@@ -1941,7 +1941,7 @@ const NiRTTI* NiPSysMeshEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysMeshEmitter_GetRTTI
 
-// @f4 0x141c5bfc0
+// @f4 0x141c5bfc0  gamebryo/corelibs/nimain/NiTArray.inl:53
 // The owner class of this getter is not in the shared headers yet; declare the
 // fields the function touches, by name, at their offsets.
 class Struct
@@ -1962,7 +1962,7 @@ uint16_t Struct::NiTArray_GetSize_BSTriShape()
     return unk12;
 }
 
-// @f4 0x141c5bfd0
+// @f4 0x141c5bfd0  gamebryo/corelibs/nimain/win32/NiMath.inl:200
 void BSRandom_Float(float, float);
 
 void NiSymmetricRandom()
@@ -1970,7 +1970,7 @@ void NiSymmetricRandom()
     BSRandom_Float(-1.0f, 1.0f);
 }
 
-// @f4 0x141c5bff0
+// @f4 0x141c5bff0  gamebryo/corelibs/nimain/win32/NiMath.inl:195
 namespace ns_NiUnitRandom {
 void BSRandom_Float0To1();
 
@@ -1981,7 +1981,7 @@ void NiUnitRandom(void)
 }
 }   // namespace ns_NiUnitRandom
 
-// @f4 0x141c5c000
+// @f4 0x141c5c000  gamebryo/corelibs/nimain/BSPositionData.h:68
 struct Self {
     long long unk00, unk08, unk10;
     long long value;
@@ -1993,7 +1993,7 @@ long long BSPositionData_QData(Self* self)
     return self->value;
 }
 
-// @f4 0x141c5c010
+// @f4 0x141c5c010  gamebryo/corelibs/nimain/BSPositionData.h:72
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -2042,7 +2042,7 @@ void * Object20::BSPositionData_QSkinningData()
     return this->unk20;
 }
 
-// @f4 0x141c5c020
+// @f4 0x141c5c020  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiGeometry_Release {
 // NiPointer_NiGeometry_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2069,7 +2069,7 @@ void Object::NiPointer_NiGeometry_Release(NiGeometry* apObject)
 }
 }   // namespace ns_NiPointer_NiGeometry_Release
 
-// @f4 0x141c5c040
+// @f4 0x141c5c040  gamebryo/corelibs/niparticle/NiPSysModifier.inl:47
 namespace ns_NiPSysModifier_SetActive {
 struct NiPSysModifier
 {
@@ -2084,7 +2084,7 @@ void NiPSysModifier_SetActive(NiPSysModifier* object, bool bActive)
 }
 }   // namespace ns_NiPSysModifier_SetActive
 
-// @f4 0x141c5c050
+// @f4 0x141c5c050  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt {
 class NiRefObject
 {
@@ -2167,7 +2167,7 @@ void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::
 }
 }   // namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_SetAt
 
-// @f4 0x141c5c120
+// @f4 0x141c5c120  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_SetAt {
 class NiRefObject
 {
@@ -2250,7 +2250,7 @@ void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry> > >::
 }
 }   // namespace ns_NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_SetAt
 
-// @f4 0x141c5c1f0
+// @f4 0x141c5c1f0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_BSTriShape {
 struct Object
 {
@@ -2274,7 +2274,7 @@ uint32_t NiTArray_SetAtGrow_BSTriShape(Object* object, uint32_t uiIndex, void* e
 }
 }   // namespace ns_NiTArray_SetAtGrow_BSTriShape
 
-// @f4 0x141c5c240
+// @f4 0x141c5c240  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiGeometry {
 struct Object
 {
@@ -2298,7 +2298,7 @@ uint32_t NiTArray_SetAtGrow_NiGeometry(Object* object, uint32_t uiIndex, void* e
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiGeometry
 
-// @f4 0x141c5c290
+// @f4 0x141c5c290  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_float {
 // src: PC_PDB_2019 0x141c5c290 (Gamebryo/CoreLibs/NiParticle/NiPSysMeshEmitter.cpp)
 // BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::SetSize: size 0 destroys every element;
@@ -2386,7 +2386,7 @@ bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_float
 
-// @f4 0x142af2400
+// @f4 0x142af2400  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:33
 namespace ns_init_NiPSysMeshEmitter_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

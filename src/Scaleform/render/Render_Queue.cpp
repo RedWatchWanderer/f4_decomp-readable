@@ -4,7 +4,7 @@
 #include <type_traits>
 #include <string.h>
 
-// @f4 0x14232f770
+// @f4 0x14232f770  Scaleform/render/Render_Queue.h:96
 namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor {
 struct Iterator
 {
@@ -23,7 +23,7 @@ Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pq, uint32_
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor
 
-// @f4 0x14232f780
+// @f4 0x14232f780  Scaleform/render/Render_Primitive.h:793
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields10And0And8(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 16) = 0;
@@ -32,7 +32,7 @@ uint8_t* InitializeFields10And0And8(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x14232f790
+// @f4 0x14232f790  Scaleform/render/Render_Queue.cpp:30
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -42,7 +42,7 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x14232f7b0
+// @f4 0x14232f7b0  Scaleform/render/Render_Queue.cpp:108
 // src: PC_PDB_2019 0x14232f7b0
 struct Processor
 {
@@ -77,7 +77,7 @@ Processor::Processor(void* queue, void* hal)
     f108 = 0;
 }
 
-// @f4 0x14232f7f0
+// @f4 0x14232f7f0  Scaleform/render/Render_Queue.cpp:34
 namespace ns_Scaleform_Render_RenderQueue_dtor {
 struct MemoryHeap
 {
@@ -115,13 +115,13 @@ void Scaleform_Render_RenderQueue_dtor(RenderQueue* holder)
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_dtor
 
-// @f4 0x14232f820
+// @f4 0x14232f820  Scaleform/render/Render_Queue.cpp:113
 // Does nothing (an empty override or callback).
 void Scaleform_Render_RenderQueueProcessor_dtor()
 {
 }
 
-// @f4 0x14232f830
+// @f4 0x14232f830  Scaleform/render/Render_Queue.h:100
 // A 12-byte record: a pointer and a 32-bit value.
 struct PointerAndValue
 {
@@ -138,7 +138,7 @@ void PointerAndValue::Scaleform_Render_RenderQueue_Iterator_operator_assign(cons
 	m_value = a_other.m_value;
 }
 
-// @f4 0x14232f840
+// @f4 0x14232f840  Scaleform/render/Render_Queue.h:111
 // An object with a 32-bit value at +0x8.
 struct Keyed
 {
@@ -154,7 +154,7 @@ bool Keyed::Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_oth
 	return m_key != a_other.m_key;
 }
 
-// @f4 0x14232f850
+// @f4 0x14232f850  Scaleform/render/Render_Queue.h:117
 namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc {
 struct Container {
     uint32_t count;
@@ -174,7 +174,7 @@ void Scaleform_Render_RenderQueue_Iterator_operator_inc(Iterator* it)
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc
 
-// @f4 0x14232f870
+// @f4 0x14232f870  Scaleform/render/Render_Queue.cpp:93
 struct Entry
 {
     uint64_t unknown000;
@@ -200,7 +200,7 @@ void Scaleform_Render_RenderQueue_AdvanceTail(BufferList* object)
         object->index = 0;
 }
 
-// @f4 0x14232f8a0
+// @f4 0x14232f8a0  Scaleform/render/Render_Primitive.h:802
 namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked {
 struct RQCacheInterface
 {
@@ -217,7 +217,7 @@ bool RQCacheInterface::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
 }
 }   // namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked
 
-// @f4 0x14232f8b0
+// @f4 0x14232f8b0  Scaleform/render/Render_Queue.cpp:117
 struct Inner {
     virtual void v0();
     virtual void v1();
@@ -318,7 +318,7 @@ void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
     self->cachedValue = v;
 }
 
-// @f4 0x14232f950
+// @f4 0x14232f950  Scaleform/render/Render_Queue.cpp:126
 namespace ns_Scaleform_Render_RenderQueueProcessor_Flush {
 struct RenderQueueProcessor;
 
@@ -341,7 +341,7 @@ void RenderQueueProcessor::Flush()
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_Flush
 
-// @f4 0x14232f9c0
+// @f4 0x14232f9c0  Scaleform/render/Render_Queue.cpp:39
 namespace ns_Scaleform_Render_RenderQueue_Initialize {
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -397,7 +397,7 @@ bool Scaleform::Render::RenderQueue::Initialize(uint64_t itemCount)
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Initialize
 
-// @f4 0x14232fa60
+// @f4 0x14232fa60  Scaleform/render/Render_Queue.cpp:170
 namespace ns_Scaleform_Render_RenderQueueProcessor_ProcessQueue {
 // src: PC_PDB_2019 0x14232fa60 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, enums, virtual slots)
@@ -574,7 +574,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_ProcessQueue
 
-// @f4 0x14232fb80
+// @f4 0x14232fb80  Scaleform/render/Render_Queue.cpp:72
 struct Scaleform_Render_RenderQueue_ReserveHead_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -601,7 +601,7 @@ extern "C" void* Scaleform_Render_RenderQueue_ReserveHead(Scaleform_Render_Rende
     return reinterpret_cast<uint8_t*>(self->unk08) + (static_cast<uint64_t>(r9d) << 4);
 }
 
-// @f4 0x14232fbc0
+// @f4 0x14232fbc0  Scaleform/render/Render_Queue.cpp:61
 namespace ns_Scaleform_Render_RenderQueue_Shutdown {
 struct MemoryHeap
 {
@@ -640,7 +640,7 @@ void RenderQueue::Shutdown()
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Shutdown
 
-// @f4 0x14232fbf0
+// @f4 0x14232fbf0  Scaleform/render/Render_Primitive.h:804
 struct Cls {
     void* ptr00;
     void* ptr08;
@@ -668,7 +668,7 @@ extern "C" void Scaleform_Render_RQCacheInterface_UnlockCaches(Cls* self)
     } while (count != 0);
 }
 
-// @f4 0x14232fc50
+// @f4 0x14232fc50  Scaleform/render/Render_Queue.cpp:134
 namespace ns_Scaleform_Render_RenderQueueProcessor_drawProcessedPrimitives {
 namespace Scaleform {
 namespace Render {
@@ -817,7 +817,7 @@ void RenderQueueProcessor::drawProcessedPrimitives()
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_drawProcessedPrimitives
 
-// @f4 0x142b24960
+// @f4 0x142b24960  Scaleform/kernel/sf_array.h:61
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

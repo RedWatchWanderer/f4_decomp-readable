@@ -8,7 +8,7 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 
-// @f4 0x141ecbd30
+// @f4 0x141ecbd30  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbAttributeModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

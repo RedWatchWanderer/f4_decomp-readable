@@ -46,7 +46,7 @@
 #include "NiPoint3A.h"
 #include "enums/PackageNS.h"
 
-// @f4 0x140e4ac30
+// @f4 0x140e4ac30  game/ai/AIProcess_High.cpp:12851
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
 // Private stand-ins (Q5). Handle, smart pointer and GetSmartPointer body follow library claim L0582.
 
@@ -428,7 +428,7 @@ void AIProcess::CheckForGreetingIdleChatter(Actor* apActor)
 }
 }   // namespace ns_AIProcess_CheckForGreetingIdleChatter
 
-// @f4 0x140e4b750
+// @f4 0x140e4b750  game/ai/AIProcess_High.cpp:12998
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ComputeIsAggroRadiusViolated {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -561,7 +561,7 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
 }   // namespace ns_AIProcess_ComputeIsAggroRadiusViolated
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140e5a200
+// @f4 0x140e5a200  game/ai/AIProcess_High.cpp:13359
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -1683,7 +1683,7 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140e5e190
+// @f4 0x140e5e190  game/ai/AIProcess_High.cpp:15320
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ProcessTakeBackItem_High {

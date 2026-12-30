@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x140092690
+// @f4 0x140092690  shared/extradata/ExtraDataList.cpp:15586
 namespace ns_ExtraDataList_SetLightEndDistanceCap {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -115,7 +115,7 @@ void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
 }
 }   // namespace ns_ExtraDataList_SetLightEndDistanceCap
 
-// @f4 0x140092d20
+// @f4 0x140092d20  shared/extradata/ExtraDataList.cpp:15683
 namespace ns_ExtraDataList_SetLightVolumetricIntensity {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -231,7 +231,7 @@ void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
 }
 }   // namespace ns_ExtraDataList_SetLightVolumetricIntensity
 
-// @f4 0x140094520
+// @f4 0x140094520  shared/extradata/ExtraDataList.cpp:10972
 namespace ns_ExtraDataList_SetNorthRotation {
 // The thread's current memory context.
 extern __declspec(thread) int etMemContextS;
@@ -317,7 +317,7 @@ void ExtraDataList::SetNorthRotation(float afVal)
 }
 }   // namespace ns_ExtraDataList_SetNorthRotation
 
-// @f4 0x1400979b0
+// @f4 0x1400979b0  shared/extradata/ExtraDataList.cpp:15738
 extern __declspec(thread) uint32_t etMemContextS;
 extern const float real_3f800000;
 

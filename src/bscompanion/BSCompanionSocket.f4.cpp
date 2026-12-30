@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x141b0cf80
+// @f4 0x141b0cf80  bscompanion/BSCompanionSocket.cpp:20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

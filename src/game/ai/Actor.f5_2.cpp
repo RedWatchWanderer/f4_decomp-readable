@@ -74,7 +74,7 @@
 #include "types/NiIntegerExtraData.h"
 #include "enums/BGSBodyPartDefs.h"
 
-// @f4 0x140d72380
+// @f4 0x140d72380  game/ai/Actor.cpp:4824
 namespace ns_Actor_CanRun {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
@@ -171,7 +171,7 @@ bool Actor::CanRun() const
 }
 }   // namespace ns_Actor_CanRun
 
-// @f4 0x140d73770
+// @f4 0x140d73770  game/ai/Actor.cpp:4932
 namespace ns_Actor_Jump {
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
@@ -349,7 +349,7 @@ void Actor::Jump(float afRequestedJumpHeightC) {
 }
 }   // namespace ns_Actor_Jump
 
-// @f4 0x140d87600
+// @f4 0x140d87600  game/ai/Actor.cpp:20005
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -416,7 +416,7 @@ void Actor_CalculateMountPointClear(Actor *self) { // Actor::CalculateMountPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140d906e0
+// @f4 0x140d906e0  game/ai/Actor.cpp:20377
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_Actor_GetShouldAttackActor {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -681,7 +681,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
 }   // namespace ns_Actor_GetShouldAttackActor
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 
-// @f4 0x140d91410
+// @f4 0x140d91410  game/ai/Actor.cpp:16099
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Actor_UpdateInDialogue {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1516,7 +1516,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
 }   // namespace ns_Actor_UpdateInDialogue
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140d92c60
+// @f4 0x140d92c60  game/ai/Actor.cpp:28678
 #pragma push_macro("F4_SLOTS10")
 namespace ns_Actor_UpdateSoundCallBack {
 class BGSNote;
@@ -2159,7 +2159,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
 }   // namespace ns_Actor_UpdateSoundCallBack
 #pragma pop_macro("F4_SLOTS10")
 
-// @f4 0x140d97520
+// @f4 0x140d97520  game/ai/Actor.cpp:4619
 namespace ns_Actor_IsEscorterBehind {
 class TESObjectCELL {
 public:
@@ -2238,7 +2238,7 @@ bool Actor::IsEscorterBehind() {
 }
 }   // namespace ns_Actor_IsEscorterBehind
 
-// @f4 0x140d9a170
+// @f4 0x140d9a170  game/ai/Actor.cpp:3817
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_Actor_MovetoHigh {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -3044,7 +3044,7 @@ bool Actor::MovetoHigh() {
 }   // namespace ns_Actor_MovetoHigh
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140daabe0
+// @f4 0x140daabe0  game/ai/Actor.cpp:29365
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Actor_CalculateLOS {
@@ -3589,7 +3589,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140db1730
+// @f4 0x140db1730  game/ai/Actor.cpp:32496
 namespace ns_Actor_OnActorCollision {
 // src: PC_PDB_2019 0x140db1730 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
@@ -4229,7 +4229,7 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
 }
 }   // namespace ns_Actor_OnActorCollision
 
-// @f4 0x140db2480
+// @f4 0x140db2480  game/ai/Actor.cpp:32950
 namespace ns_Actor_SetPathfindingGoalWithEvent {
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -4372,7 +4372,7 @@ unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, floa
 }
 }   // namespace ns_Actor_SetPathfindingGoalWithEvent
 
-// @f4 0x140db49c0
+// @f4 0x140db49c0  game/ai/Actor.cpp:14703
 namespace ns_Actor_DoApplyCriticalStage {
 class Actor;
 class ActorValueInfo;
@@ -4643,7 +4643,7 @@ void Actor::DoApplyCriticalStage() {
 }
 }   // namespace ns_Actor_DoApplyCriticalStage
 
-// @f4 0x140dc9b40
+// @f4 0x140dc9b40  game/ai/Actor.cpp:22230
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_Actor_lambda_7773402c_operator_call {

@@ -7,7 +7,7 @@
 #include "NiBound.h"
 #include "NiAVObject.h"
 
-// @f4 0x142977b10
+// @f4 0x142977b10  bsmain/BSGeometryListCullingProcess.cpp:32
 namespace ns_BSGeometryListCullingProcess_dtor {
 struct BSGeometryListCullingProcess;
 
@@ -80,7 +80,7 @@ void BSGeometryListCullingProcess_dtor(BSGeometryListCullingProcess* apThis)
 }
 }   // namespace ns_BSGeometryListCullingProcess_dtor
 
-// @f4 0x142977c50
+// @f4 0x142977c50  bsmain/BSGeometryListCullingProcess.cpp:40
 namespace ns_BSGeometryListCullingProcess_AppendVirtual {
 class BSGeometry;
 
@@ -163,7 +163,7 @@ void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& arVisible)
 }
 }   // namespace ns_BSGeometryListCullingProcess_AppendVirtual
 
-// @f4 0x142977df0
+// @f4 0x142977df0  bsmain/BSGeometryListCullingProcess.cpp:74
 // src: modding community (Gamebryo NiAVObject); slot 8 hands back the object as a node-like type, or null
 class CulledObject {
 public:
@@ -241,7 +241,7 @@ void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(Culled
     geometry.PushBack(object);
 }
 
-// @f4 0x142977e80
+// @f4 0x142977e80  bsmain/BSGeometryListCullingProcess.cpp:97
 namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry {
 struct Array {
     void* data;      // 00
@@ -276,7 +276,7 @@ void BSGeometryListCullingProcess::ClearCollectedGeometry()
 }
 }   // namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry
 
-// @f4 0x142977ee0
+// @f4 0x142977ee0  bsmain/BSGeometryListCullingProcess.cpp:112
 class GroupedItemVisitor
 {
 public:
@@ -358,7 +358,7 @@ void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* lis
     }
 }
 
-// @f4 0x142977fb0
+// @f4 0x142977fb0  bsmain/BSGeometryListCullingProcess.cpp:147
 namespace ns_BSGeometryListCullingProcess_CullCollectedGeometry {
 struct BSCullingProcess;
 struct NiAVObject;
@@ -412,7 +412,7 @@ void BSGeometryListCullingProcess::CullCollectedGeometry(BSCullingProcess* apCul
 }
 }   // namespace ns_BSGeometryListCullingProcess_CullCollectedGeometry
 
-// @f4 0x142978040
+// @f4 0x142978040  bsmain/BSGeometryListCullingProcess.cpp:177
 namespace ns_BSGeometryListCullingProcess_ResetCollectedGeometryArray {
 // BSGeometryListCullingProcess_ResetCollectedGeometryArray: 100 bytes.
 // Real name (PC_PDB_2019): BSGeometryListCullingProcess::ResetCollectedGeometryArray
@@ -461,7 +461,7 @@ void BSGeometryListCullingProcess::ResetCollectedGeometryArray()
 }
 }   // namespace ns_BSGeometryListCullingProcess_ResetCollectedGeometryArray
 
-// @f4 0x1429780b0
+// @f4 0x1429780b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -482,7 +482,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* 
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
 
-// @f4 0x1429781a0
+// @f4 0x1429781a0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -503,7 +503,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometryListCullingProc
     return index;
 }
 
-// @f4 0x142978200
+// @f4 0x142978200  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add {
 struct NiBound;  // NiBound
 
@@ -524,7 +524,7 @@ uint32_t NiBoundPtrArray::Add(NiBound* const& aValue)
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Add
 
-// @f4 0x142978260
+// @f4 0x142978260  bscore/BSTArray.inl:584
 struct BSTArray_bool_BSTArrayHeapAllocator_Add_Array {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -544,7 +544,7 @@ uint32_t BSTArray_bool_BSTArrayHeapAllocator_Add(BSTArray_bool_BSTArrayHeapAlloc
     return index;
 }
 
-// @f4 0x1429782c0
+// @f4 0x1429782c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_AddUninitialized {
 struct NiBound;  // NiBound
 
@@ -562,7 +562,7 @@ uint32_t NiBoundPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142978300
+// @f4 0x142978300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_bool_BSTArrayHeapAllocator_AddUninitialized {
 // BSTArray<bool, BSTArrayHeapAllocator>
 struct BoolArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -578,7 +578,7 @@ uint32_t BoolArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_bool_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142b51570
+// @f4 0x142b51570  bsmain/BSGeometryListCullingProcess.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGeometryListCullingProcess_ms_RTTI;

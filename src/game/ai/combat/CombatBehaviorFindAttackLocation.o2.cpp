@@ -7,7 +7,7 @@
 #include "shared/NiRefObj.h"
 #include "AITimeStamp.h"
 
-// @f4 0x142abd3b0
+// @f4 0x142abd3b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFindAttackLocation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -16,7 +16,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFindAttackLocation, 0);
 }
 
-// @f4 0x142abd3c0
+// @f4 0x142abd3c0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:48
 namespace ns_init_FindAttackLocationFailedTimeStampKey {
 
 // Named key into a combat blackboard holding a value of type T.
@@ -51,7 +51,7 @@ int InitFindAttackLocationFailedTimeStampKey()
 }
 }   // namespace ns_init_FindAttackLocationFailedTimeStampKey
 
-// @f4 0x142abd440
+// @f4 0x142abd440  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:74
 namespace ns_init_FindAttackLocationTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeFindAttackLocation {
@@ -78,7 +78,7 @@ void InitCombatBehaviorTreeFindAttackLocation()
 }
 }   // namespace ns_init_FindAttackLocationTree
 
-// @f4 0x142abd480
+// @f4 0x142abd480  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:226
 namespace ns_init_autoRegisterCombatPathingRequestFindAttackLocation {
 
 struct StaticSlot {
@@ -120,7 +120,7 @@ void init_autoRegisterCombatPathingRequestFindAttackLocation() {
 }
 }   // namespace ns_init_autoRegisterCombatPathingRequestFindAttackLocation
 
-// @f4 0x142abd520
+// @f4 0x142abd520  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 
@@ -130,7 +130,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFindAttackLocation()
     fBS2HkScaleSC_CombatBehaviorFindAttackLocation = 1.0f / fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 }
 
-// @f4 0x142abd540
+// @f4 0x142abd540  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatBehaviorFindAttackLocation;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation;
 
@@ -139,7 +139,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFindAttac
     fMaxAngleToConsiderForwardC_CombatBehaviorFindAttackLocation = DEG_15_CombatBehaviorFindAttackLocation;
 }
 
-// @f4 0x142abd560
+// @f4 0x142abd560  bspathfinding/MovementDefines.h:205
 extern float DEG_1_CombatBehaviorFindAttackLocation;
 extern float fSmallAngleS_CombatBehaviorFindAttackLocation;
 
@@ -148,7 +148,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFindAttackLocation()
     fSmallAngleS_CombatBehaviorFindAttackLocation = DEG_1_CombatBehaviorFindAttackLocation;
 }
 
-// @f4 0x142abd580
+// @f4 0x142abd580  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatBehaviorFindAttackLocation;
 extern float fSmallAngleSpeedS_CombatBehaviorFindAttackLocation;
 
@@ -157,7 +157,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFindAttackLocation(
     fSmallAngleSpeedS_CombatBehaviorFindAttackLocation = DEG_1_CombatBehaviorFindAttackLocation;
 }
 
-// @f4 0x142abd5a0
+// @f4 0x142abd5a0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 extern float vBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation;
@@ -170,7 +170,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFindAttackLocation()
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorFindAttackLocation = fBS2HkScaleSC_CombatBehaviorFindAttackLocation;
 }
 
-// @f4 0x142abd5d0
+// @f4 0x142abd5d0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float vHk2BSScaleSC_CombatBehaviorFindAttackLocation;
 extern float vHk2BSScaleSC_m128_f32_1_CombatBehaviorFindAttackLocation;

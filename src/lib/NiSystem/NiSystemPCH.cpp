@@ -36,7 +36,7 @@ void init_std_num_put_id()
     std_num_put_id_wchar_t = 0;
 }
 
-// @f4 0x142aede20
+// @f4 0x142aede20  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_NiSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -47,7 +47,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_NiSystemPCH);
 }
 
-// @f4 0x142aede30
+// @f4 0x142aede30  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_NiSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -58,7 +58,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_NiSystemPCH);
 }
 
-// @f4 0x142aede40
+// @f4 0x142aede40  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_NiSystemPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -69,7 +69,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_NiSystemPCH);
 }
 
-// @f4 0x142aede50
+// @f4 0x142aede50  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_NiSystemPCH {
 namespace std
 {
@@ -93,7 +93,7 @@ void init_std_num_put_id_char_NiSystemPCH()
 }
 }   // namespace ns_init_std_num_put_id_char_NiSystemPCH
 
-// @f4 0x142aede70
+// @f4 0x142aede70  bscore/bscoremath.h:46
 extern float DEG_1_NiSystemPCH;
 extern float DEG_10_NiSystemPCH;
 
@@ -103,7 +103,7 @@ void init_DEG_10_NiSystemPCH()
     DEG_10_NiSystemPCH = DEG_1_NiSystemPCH * 10.0f;
 }
 
-// @f4 0x142aede90
+// @f4 0x142aede90  bscore/bscoremath.h:53
 extern float DEG_1_NiSystemPCH;
 extern float DEG_120_NiSystemPCH;
 
@@ -113,7 +113,7 @@ void init_DEG_120_NiSystemPCH()
     DEG_120_NiSystemPCH = DEG_1_NiSystemPCH * 120.0f;
 }
 
-// @f4 0x142aedeb0
+// @f4 0x142aedeb0  bscore/bscoremath.h:54
 extern float DEG_1_NiSystemPCH;
 extern float DEG_135_NiSystemPCH;
 
@@ -123,7 +123,7 @@ void init_DEG_135_NiSystemPCH()
     DEG_135_NiSystemPCH = DEG_1_NiSystemPCH * 135.0f;
 }
 
-// @f4 0x142aeded0
+// @f4 0x142aeded0  bscore/bscoremath.h:55
 extern float DEG_1_NiSystemPCH;
 extern float DEG_150_NiSystemPCH;
 
@@ -133,7 +133,7 @@ void init_DEG_150_NiSystemPCH()
     DEG_150_NiSystemPCH = DEG_1_NiSystemPCH * 150.0f;
 }
 
-// @f4 0x142aedef0
+// @f4 0x142aedef0  bscore/bscoremath.h:47
 // Engine globals: a cached scale is recomputed from a live value and a fixed factor.
 extern float DEG_1_NiSystemPCH;   // live scale input
 extern float real_41700000;   // fixed multiplier
@@ -145,7 +145,7 @@ void RecomputeCachedScale() {
     DEG_15_NiSystemPCH = real_41700000 * DEG_1_NiSystemPCH;
 }
 
-// @f4 0x142aedf10
+// @f4 0x142aedf10  bscore/bscoremath.h:56
 extern float DEG_1_NiSystemPCH;
 extern float DEG_180_NiSystemPCH;
 
@@ -155,7 +155,7 @@ void init_DEG_180_NiSystemPCH()
     DEG_180_NiSystemPCH = DEG_1_NiSystemPCH * 180.0f;
 }
 
-// @f4 0x142aedf30
+// @f4 0x142aedf30  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NiSystemPCH;
 extern float DEG_1_NiSystemPCH;
 
@@ -164,7 +164,7 @@ void init_DEG_1_NiSystemPCH()
     DEG_1_NiSystemPCH = DEG_TO_RAD_NiSystemPCH;
 }
 
-// @f4 0x142aedf50
+// @f4 0x142aedf50  bscore/bscoremath.h:57
 extern float DEG_1_NiSystemPCH;
 extern float DEG_270_NiSystemPCH;
 
@@ -174,7 +174,7 @@ void init_DEG_270_NiSystemPCH()
     DEG_270_NiSystemPCH = DEG_1_NiSystemPCH * 270.0f;
 }
 
-// @f4 0x142aedf70
+// @f4 0x142aedf70  bscore/bscoremath.h:48
 extern float DEG_1_NiSystemPCH;
 extern float DEG_30_NiSystemPCH;
 
@@ -184,7 +184,7 @@ void init_DEG_30_NiSystemPCH()
     DEG_30_NiSystemPCH = DEG_1_NiSystemPCH * 30.0f;
 }
 
-// @f4 0x142aedf90
+// @f4 0x142aedf90  bscore/bscoremath.h:58
 extern float DEG_1_NiSystemPCH;
 extern float DEG_360_NiSystemPCH;
 
@@ -194,7 +194,7 @@ void init_DEG_360_NiSystemPCH()
     DEG_360_NiSystemPCH = DEG_1_NiSystemPCH * 360.0f;
 }
 
-// @f4 0x142aedfb0
+// @f4 0x142aedfb0  bscore/bscoremath.h:49
 extern float DEG_1_NiSystemPCH;
 extern float DEG_45_NiSystemPCH;
 
@@ -204,7 +204,7 @@ void init_DEG_45_NiSystemPCH()
     DEG_45_NiSystemPCH = DEG_1_NiSystemPCH * 45.0f;
 }
 
-// @f4 0x142aedfd0
+// @f4 0x142aedfd0  bscore/bscoremath.h:45
 extern float DEG_1_NiSystemPCH;
 extern float DEG_5_NiSystemPCH;
 
@@ -214,7 +214,7 @@ void init_DEG_5_NiSystemPCH()
     DEG_5_NiSystemPCH = DEG_1_NiSystemPCH * 5.0f;
 }
 
-// @f4 0x142aedff0
+// @f4 0x142aedff0  bscore/bscoremath.h:50
 extern float DEG_1_NiSystemPCH;
 extern float DEG_60_NiSystemPCH;
 
@@ -224,7 +224,7 @@ void init_DEG_60_NiSystemPCH()
     DEG_60_NiSystemPCH = DEG_1_NiSystemPCH * 60.0f;
 }
 
-// @f4 0x142aee010
+// @f4 0x142aee010  bscore/bscoremath.h:51
 extern float DEG_1_NiSystemPCH;
 extern float DEG_75_NiSystemPCH;
 
@@ -234,7 +234,7 @@ void init_DEG_75_NiSystemPCH()
     DEG_75_NiSystemPCH = DEG_1_NiSystemPCH * 75.0f;
 }
 
-// @f4 0x142aee030
+// @f4 0x142aee030  bscore/bscoremath.h:52
 extern float DEG_1_NiSystemPCH;
 extern float DEG_90_NiSystemPCH;
 

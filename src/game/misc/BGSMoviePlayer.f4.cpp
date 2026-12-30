@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x140d1d310
+// @f4 0x140d1d310  game/misc/BGSMoviePlayer.cpp:31
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
@@ -160,7 +160,7 @@ void BGSMoviePlayer::Create()
     pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
 }
 
-// @f4 0x142a9e930
+// @f4 0x142a9e930  game/misc/BGSMoviePlayer.cpp:28
 namespace ns_init_uMovieFadeGameAudioMS {
 // src: PC_PDB_2019 0x142a9e930: uMovieFadeGameAudioMS. One definition, two functions: its dynamic initializer 0x142a9e930 and its atexit
 // destructor 0x142bd9140.

@@ -1,7 +1,7 @@
 // Functions of shared/facegen/BSFaceGenMorphData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1406849c0
+// @f4 0x1406849c0  shared/facegen/BSFaceGenMorphData.cpp:275
 class BSGeometry;
 class BSTriShape;
 

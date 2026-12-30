@@ -29,7 +29,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x1412ad0b0
+// @f4 0x1412ad0b0  game/interface/menus/MessageBoxMenu.cpp:59
 namespace ns_MessageMenuManager_dtor {
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
@@ -86,7 +86,7 @@ MessageMenuManager::~MessageMenuManager()
 }
 }   // namespace ns_MessageMenuManager_dtor
 
-// @f4 0x1412ad190
+// @f4 0x1412ad190  game/interface/menus/MessageBoxMenu.cpp:95
 namespace ns_MessageMenuManager_Create {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -333,7 +333,7 @@ void MessageMenuManager::Create(const char* apHeaderText, const char* apBodyText
 }
 }   // namespace ns_MessageMenuManager_Create
 
-// @f4 0x1412ad4e0
+// @f4 0x1412ad4e0  game/interface/menus/MessageBoxMenu.cpp:134
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_MessageMenuManager_Create_VariableButtons {
@@ -613,7 +613,7 @@ void MessageMenuManager::Create_VariableButtons(const char *apHeaderText, const 
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1412adcb0
+// @f4 0x1412adcb0  game/interface/menus/MessageBoxMenu.cpp:272
 namespace ns_MessageBoxMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -802,7 +802,7 @@ MessageBoxMenu::MessageBoxMenu(const UIMessage&)
 }
 }   // namespace ns_MessageBoxMenu_ctor
 
-// @f4 0x1412ae500
+// @f4 0x1412ae500  game/interface/menus/MessageBoxMenu.cpp:366
 namespace ns_MessageBoxMenu_OnButtonPress {
 // UI sound played when a message box button is pressed, and its flags.
 extern const char* sMenuOKSoundFile_uValue_str;
@@ -902,7 +902,7 @@ void MessageBoxMenu::OnButtonPress(unsigned int auiButtonIndex)
 }
 }   // namespace ns_MessageBoxMenu_OnButtonPress
 
-// @f4 0x1412ae5b0
+// @f4 0x1412ae5b0  game/interface/menus/MessageBoxMenu.cpp:264
 namespace ns_MessageBoxMenu_FXMessageBoxMenu_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -1129,7 +1129,7 @@ MessageBoxMenu::FXMessageBoxMenu::FXMessageBoxMenu(const Scaleform::GFx::Value& 
 }
 }   // namespace ns_MessageBoxMenu_FXMessageBoxMenu_ctor
 
-// @f4 0x1412aed80
+// @f4 0x1412aed80  bscore/BSTArray.inl:121
 namespace ns_BSTArray_ctor_MessageBoxMenu {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1279,7 +1279,7 @@ BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_ctor_MessageBoxMenu(con
 template class BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_ctor_MessageBoxMenu
 
-// @f4 0x1412af7f0
+// @f4 0x1412af7f0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_CreateMenu {
 namespace Scaleform {
 

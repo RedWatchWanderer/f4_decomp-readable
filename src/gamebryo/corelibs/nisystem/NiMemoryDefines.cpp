@@ -2320,7 +2320,7 @@ int gbeUpdate(GyroBiasEstimatePrm* apPrm, short asX, short asY, short asZ, GyroV
 }
 }   // namespace ns_gbeUpdate
 
-// @f4 0x141b3d6c0
+// @f4 0x141b3d6c0  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:27
 namespace ns_NiMalloc {
 // What an allocation or release is for (Gamebryo).  src: Gamebryo NiMemManager
 enum NiMemEventType {
@@ -2361,7 +2361,7 @@ void* NiMalloc(size_t size)
 }
 }   // namespace ns_NiMalloc
 
-// @f4 0x141b3d720
+// @f4 0x141b3d720  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:61
 namespace ns_NiAlignedMalloc {
 class NiAllocator {
 public:
@@ -2384,7 +2384,7 @@ uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace ns_NiAlignedMalloc
 
-// @f4 0x141b3d780
+// @f4 0x141b3d780  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:89
 namespace ns_NiRealloc {
 enum NiMemEventType
 {
@@ -2427,7 +2427,7 @@ void* _NiRealloc(void* pvMem, size_t a_size)
 }
 }   // namespace ns_NiRealloc
 
-// @f4 0x141b3d830
+// @f4 0x141b3d830  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:138
 namespace ns_NiAlignedRealloc {
 
 extern NiAllocator** __restrict NiMemManager_ms_pkMemManager;
@@ -2456,7 +2456,7 @@ void* NiAlignedRealloc(void* pvMem, uint64_t stSizeInBytes, uint64_t stAlignment
 }
 }   // namespace ns_NiAlignedRealloc
 
-// @f4 0x141b3d920
+// @f4 0x141b3d920  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:192
 namespace ns_NiFree {
 // What an allocation or release is for (Gamebryo).  src: Gamebryo NiMemManager
 enum NiMemEventType {
@@ -2499,7 +2499,7 @@ void NiFree(void* pvMem)
 }
 }   // namespace ns_NiFree
 
-// @f4 0x141b3d950
+// @f4 0x141b3d950  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:205
 namespace ns_NiAlignedFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
 class NiAllocator {
@@ -2523,7 +2523,7 @@ void _NiAlignedFree(void* pvMem)
 }
 }   // namespace ns_NiAlignedFree
 
-// @f4 0x141b3d980
+// @f4 0x141b3d980  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:220
 namespace ns_NiExternalMalloc {
 struct NiAllocator {
     virtual ~NiAllocator();
@@ -2556,7 +2556,7 @@ void* NiExternalMalloc(uint64_t stSizeInBytes)
 }
 }   // namespace ns_NiExternalMalloc
 
-// @f4 0x141b3d9e0
+// @f4 0x141b3d9e0  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:241
 namespace ns_NiExternalAlignedMalloc {
 class NiAllocator {
 public:
@@ -2582,7 +2582,7 @@ uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace ns_NiExternalAlignedMalloc
 
-// @f4 0x141b3da40
+// @f4 0x141b3da40  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:256
 #pragma push_macro("NI_MEM_ALIGNMENT_DEFAULT")
 #pragma push_macro("NI_MEM_DEALLOC_SIZE_DEFAULT")
 #pragma push_macro("NI_MEM_FILE_DEFAULT")
@@ -2670,7 +2670,7 @@ void* _NiExternalRealloc(void* pvMem, size_t stSizeInBytes) {
 #pragma pop_macro("NI_MEM_FUNCTION_DEFAULT")
 #pragma pop_macro("NI_MEM_LINE_DEFAULT")
 
-// @f4 0x141b3daf0
+// @f4 0x141b3daf0  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:287
 namespace ns_NiExternalAlignedRealloc {
 // src: PC_PDB_2019 0x141b3daf0
 // Gamebryo realloc for aligned memory owned outside the engine: a zero size frees, a null block allocates,
@@ -2762,7 +2762,7 @@ void* _NiExternalAlignedRealloc(void* pvMem, size_t stSizeInBytes, size_t stAlig
 }
 }   // namespace ns_NiExternalAlignedRealloc
 
-// @f4 0x141b3dbe0
+// @f4 0x141b3dbe0  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:312
 namespace ns_NiExternalFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
 class NiAllocator {
@@ -2786,7 +2786,7 @@ void _NiExternalAlignedFree(void* pvMem)
 }
 }   // namespace ns_NiExternalFree
 
-// @f4 0x141b3dc10
+// @f4 0x141b3dc10  gamebryo/corelibs/nisystem/NiMemoryDefines.cpp:324
 namespace ns_NiExternalAlignedFree {
 // src: reasoned; the global allocator interface (slots 2 and 5 free memory with a tag)
 class NiAllocator {
@@ -2810,7 +2810,7 @@ void _NiExternalAlignedFree(void* pvMem)
 }
 }   // namespace ns_NiExternalAlignedFree
 
-// @f4 0x141b3dc40
+// @f4 0x141b3dc40  gamebryo/corelibs/nisystem/NiMemManager.inl:31
 namespace ns_NiMemManager_Allocate {
 struct NiMemManager;
 class NiAllocator;
@@ -2835,7 +2835,7 @@ void NiMemManager::Allocate(unsigned __int64 stSizeInBytes, unsigned __int64 stA
 }
 }   // namespace ns_NiMemManager_Allocate
 
-// @f4 0x141b3dca0
+// @f4 0x141b3dca0  gamebryo/corelibs/nisystem/NiMemManager.inl:78
 class ForwardedInterface
 {
 public:
@@ -2858,7 +2858,7 @@ void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* first, void
     wrapper->target->Forward(first, second, third, flag, fifth, sixth, seventh);
 }
 
-// @f4 0x141b3dd30
+// @f4 0x141b3dd30  gamebryo/corelibs/nisystem/NiMemManager.inl:51
 namespace ns_NiMemManager_Reallocate {
 struct NiMemManager;
 class NiAllocator;
@@ -2885,7 +2885,7 @@ void NiMemManager::Reallocate(unsigned __int64 pvMem, unsigned __int64 stSizeInB
 }
 }   // namespace ns_NiMemManager_Reallocate
 
-// @f4 0x141b3dda0
+// @f4 0x141b3dda0  gamebryo/corelibs/nisystem/NiMemManager.inl:98
 namespace ns_NiMemManager_ReallocateExternal {
 struct NiMemManager;
 class NiAllocator;

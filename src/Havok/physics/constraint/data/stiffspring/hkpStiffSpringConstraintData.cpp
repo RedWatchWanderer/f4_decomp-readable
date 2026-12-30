@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x14192d150
+// @f4 0x14192d150  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.cpp:14
 namespace ns_hkpStiffSpringConstraintData_ctor {
 // addr: 0x14192d150
 // src: RTTI hkpStiffSpringConstraintData, constructor; atom layout reasoned from the stored atom type ids
@@ -114,7 +114,7 @@ LocalHkpStiffSpringConstraintData* LocalHkpStiffSpringConstraintData::hkpStiffSp
 }
 }   // namespace ns_hkpStiffSpringConstraintData_ctor
 
-// @f4 0x14192d1f0
+// @f4 0x14192d1f0  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.cpp:50
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hkpStiffSpringConstraintData_getType()
@@ -122,7 +122,7 @@ int hkpStiffSpringConstraintData_getType()
     return 8;
 }
 
-// @f4 0x14192d200
+// @f4 0x14192d200  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.cpp:23
 namespace ns_hkpStiffSpringConstraintData_getConstraintInfo {
 struct hkpStiffSpringConstraintData;
 
@@ -140,7 +140,7 @@ void hkpStiffSpringConstraintData_getConstraintInfo(hkpStiffSpringConstraintData
 }
 }   // namespace ns_hkpStiffSpringConstraintData_getConstraintInfo
 
-// @f4 0x14192d220
+// @f4 0x14192d220  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.cpp:29
 namespace ns_hkpStiffSpringConstraintData_getRuntimeInfo {
 struct hkBool
 {
@@ -175,7 +175,7 @@ void hkpStiffSpringConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInf
 }
 }   // namespace ns_hkpStiffSpringConstraintData_getRuntimeInfo
 
-// @f4 0x14192d240
+// @f4 0x14192d240  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.h:43
 namespace ns_hkpStiffSpringConstraintData_Atoms_ctor {
 struct Atoms;
 
@@ -206,7 +206,7 @@ Atoms* hkpStiffSpringConstraintData_Atoms_ctor(Atoms* apArg1)
 }
 }   // namespace ns_hkpStiffSpringConstraintData_Atoms_ctor
 
-// @f4 0x14192d280
+// @f4 0x14192d280  Havok/physics/constraint/atom/hkpConstraintAtom.h:538
 namespace ns_hkpSetLocalTranslationsConstraintAtom_ctor {
 struct hkpSetLocalTranslationsConstraintAtom;
 
@@ -223,7 +223,7 @@ hkpSetLocalTranslationsConstraintAtom* hkpSetLocalTranslationsConstraintAtom_cto
 }
 }   // namespace ns_hkpSetLocalTranslationsConstraintAtom_ctor
 
-// @f4 0x14192d290
+// @f4 0x14192d290  Havok/physics/constraint/atom/hkpConstraintAtom.h:486
 namespace ns_hkpStiffSpringConstraintAtom_ctor {
 struct hkpStiffSpringConstraintAtom;
 
@@ -258,7 +258,7 @@ void* hkpStiffSpringConstraintData_dtor(hkpStiffSpringConstraintData* apArg1)
 }
 }   // namespace ns_hkpStiffSpringConstraintData_dtor
 
-// @f4 0x14192d2b0
+// @f4 0x14192d2b0  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.h:60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

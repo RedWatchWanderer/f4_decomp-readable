@@ -7,7 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c709e0
+// @f4 0x141c709e0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:61
 namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
 // NiPSysEmitterInitialRadiusCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -56,7 +56,7 @@ NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusC
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone
 
-// @f4 0x141c70ac0
+// @f4 0x141c70ac0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
@@ -65,7 +65,7 @@ void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c70ad0
+// @f4 0x141c70ad0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
@@ -74,7 +74,7 @@ void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c70ae0
+// @f4 0x141c70ae0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
@@ -83,7 +83,7 @@ void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c70af0
+// @f4 0x141c70af0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
@@ -92,7 +92,7 @@ void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c70b00
+// @f4 0x141c70b00  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
@@ -101,7 +101,7 @@ void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c70bc0
+// @f4 0x141c70bc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:25
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -112,7 +112,7 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c70bf0
+// @f4 0x141c70bf0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:29
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -123,7 +123,7 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c70c20
+// @f4 0x141c70c20  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:34
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -177,7 +177,7 @@ bool NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType(Host* self, Arg2* 
     return false;
 }
 
-// @f4 0x141c70cc0
+// @f4 0x141c70cc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:48
 namespace ns_NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -200,7 +200,7 @@ void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_GetTargetFlo
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue
 
-// @f4 0x141c70cd0
+// @f4 0x141c70cd0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:53
 namespace ns_NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue {
 // NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue: sets the float at +0x5C of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -243,7 +243,7 @@ void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_SetTargetFlo
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue
 
-// @f4 0x141c70ce0
+// @f4 0x141c70ce0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:73
 void NiPSysEmitterInitialRadiusCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterInitialRadiusCtlr_Create(void)
@@ -282,7 +282,7 @@ void* NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor(void* apArg1, int apAr
     return apArg1;
 }
 
-// @f4 0x141c70d70
+// @f4 0x141c70d70  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.h:24
 namespace ns_NiPSysEmitterInitialRadiusCtlr_GetRTTI {
 extern const NiRTTI NiPSysEmitterInitialRadiusCtlr_ms_RTTI;
 
@@ -298,7 +298,7 @@ const NiRTTI* NiPSysEmitterInitialRadiusCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_GetRTTI
 
-// @f4 0x141c70d80
+// @f4 0x141c70d80  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:92
 // movss dword ptr [rcx + 0x5c], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetInitialRadius(void* self, float fInitialRadius)
@@ -306,7 +306,7 @@ void NiPSysEmitter_SetInitialRadius(void* self, float fInitialRadius)
     ((fields::NiPSysEmitter *)self)->m_fInitialRadius = fInitialRadius;
 }
 
-// @f4 0x142af3390
+// @f4 0x142af3390  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterInitialRadiusCtlr_ms_RTTI;

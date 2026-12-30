@@ -4,7 +4,7 @@
 #include <math.h>
 #include "ActorValueOwner.h"
 
-// @f4 0x1409cbf70
+// @f4 0x1409cbf70  game/ai/PowerArmor.cpp:1705
 extern void* TESObjectREFR_pPlayerRefr;   // the object this applies to
 extern float fPowerArmorPowerDrainPerActionPoint_uValue_str;   // the push scale
 
@@ -18,7 +18,7 @@ void PowerArmor_HandleActionPointsModified(void* arWearer, float afOriginalValue
     }
 }
 
-// @f4 0x1409d06a0
+// @f4 0x1409d06a0  game/ai/PowerArmor.cpp:216
 // addr: 0x1409d06a0
 
 class ActorValueInfo;

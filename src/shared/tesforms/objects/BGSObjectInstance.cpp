@@ -14,7 +14,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1402f7b50
+// @f4 0x1402f7b50  shared/tesforms/objects/BGSObjectInstance.cpp:24
 class RefObject
 {
 public:
@@ -118,7 +118,7 @@ Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
     return this;
 }
 
-// @f4 0x1402f7bf0
+// @f4 0x1402f7bf0  shared/tesforms/objects/BGSObjectInstance.cpp:37
 namespace ns_BGSObjectInstance_ctor {
 struct BGSObjectInstance_ctor_Object
 {
@@ -142,7 +142,7 @@ BGSObjectInstance_ctor_Ref::BGSObjectInstance_ctor_Ref(const BGSObjectInstance_c
 }
 }   // namespace ns_BGSObjectInstance_ctor
 
-// @f4 0x1402f7c20
+// @f4 0x1402f7c20  shared/tesforms/objects/BGSObjectInstance.cpp:44
 struct SharedCounted {
     virtual void unk00(int flags) = 0;
 
@@ -173,7 +173,7 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
     return dest;
 }
 
-// @f4 0x1402f7cf0
+// @f4 0x1402f7cf0  shared/tesforms/objects/BGSObjectInstance.cpp:63
 namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
 // BGSObjectInstance_LoadGame_BSPointerHandle: resolves a reference handle and passes the reference (or null) on to the
 // owner, keeping it alive for the call.
@@ -239,7 +239,7 @@ void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBu
 }
 }   // namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle
 
-// @f4 0x1402f7d70
+// @f4 0x1402f7d70  shared/tesforms/objects/BGSObjectInstance.cpp:72
 namespace ns_BGSObjectInstance_SaveGame_bool {
 // BGSObjectInstance::SaveGame (0x1402f7d70)
 // src: PDB symbol ?SaveGame@BGSObjectInstance@@QEBAXPEAVBGSSaveGameBuffer@@PEAVTESObjectREFR@@_N@Z
@@ -338,7 +338,7 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectR
 }
 }   // namespace ns_BGSObjectInstance_SaveGame_bool
 
-// @f4 0x1402f80c0
+// @f4 0x1402f80c0  shared/tesforms/objects/BGSObjectInstance.cpp:133
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -353,7 +353,7 @@ uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t self, uint64_t ap
     return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(self, apSaveGameBuffer, callResult1, 0);
 }
 
-// @f4 0x1402f8100
+// @f4 0x1402f8100  shared/tesforms/objects/BGSObjectInstance.cpp:140
 namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer {
 struct BGSLoadFormBuffer;
 
@@ -378,7 +378,7 @@ void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, BGSL
 }
 }   // namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer
 
-// @f4 0x1402f8150
+// @f4 0x1402f8150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstance_lambda_9ed78441_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -394,7 +394,7 @@ bool BGSObjectInstance_lambda_9ed78441_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSObjectInstance_lambda_9ed78441_operator_call
 
-// @f4 0x1402f81d0
+// @f4 0x1402f81d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstance_lambda_55462cb7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -410,7 +410,7 @@ bool BGSObjectInstance_lambda_55462cb7_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSObjectInstance_lambda_55462cb7_operator_call
 
-// @f4 0x1402f8260
+// @f4 0x1402f8260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectInstance_lambda_296779eb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -430,7 +430,7 @@ bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BGSObjectInstance_lambda_296779eb_operator_call
 
-// @f4 0x1402f82b0
+// @f4 0x1402f82b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -448,7 +448,7 @@ bool BGSObjectInstance_lambda_296779eb_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x1402f8330
+// @f4 0x1402f8330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectInstance_lambda_56461a60_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -460,7 +460,7 @@ bool BGSObjectInstance_lambda_56461a60_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSObjectInstance_lambda_56461a60_operator_call
 
-// @f4 0x1402f8350
+// @f4 0x1402f8350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -473,7 +473,7 @@ bool BGSObjectInstance_lambda_56461a60_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSObjectInstance_lambda_56461a60_helper_func_cdecl
 
-// @f4 0x1429c2160
+// @f4 0x1429c2160  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSObjectInstance[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -4,7 +4,7 @@
 #include "shared/MemberValue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b98930
+// @f4 0x140b98930  game/interface/menus/PipboyPerksMenu.cpp:51
 // Builds a Scaleform object for one Pipboy perk entry that is shown and has
 // a rank (clip, file, ranks, text, per-rank descriptions) and appends it to
 // a Scaleform array.

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiFloatKey.h"
 
-// @f4 0x141c1d490
+// @f4 0x141c1d490  gamebryo/corelibs/nianimation/NiFloatData.cpp:105
 namespace ns_NiFloatData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -76,7 +76,7 @@ NiObject* NiFloatData::CreateObject()
 }
 }   // namespace ns_NiFloatData_CreateObject
 
-// @f4 0x141c1d550
+// @f4 0x141c1d550  gamebryo/corelibs/nianimation/NiFloatData.cpp:24
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiFloatData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();

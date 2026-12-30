@@ -5,7 +5,7 @@
 #include <float.h>
 #include "types/NiIntersector.h"
 
-// @f4 0x141bfbc10
+// @f4 0x141bfbc10  gamebryo/corelibs/nicollision/NiIntersector.cpp:24
 namespace ns_NiIntersector_ctor {
 struct NiIntersector;
 
@@ -49,7 +49,7 @@ NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float fMaxTime, float f
 }
 }   // namespace ns_NiIntersector_ctor
 
-// @f4 0x141bfbc90
+// @f4 0x141bfbc90  gamebryo/corelibs/nicollision/NiIntersector.cpp:37
 // The destructor of NiIntersector: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -57,7 +57,7 @@ NiIntersector::~NiIntersector()
 {
 }
 
-// @f4 0x141bfbcb0
+// @f4 0x141bfbcb0  gamebryo/corelibs/nicollision/NiIntersector.cpp:43
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -72,7 +72,7 @@ void NiIntersector_Test(__int64 self)
     return;
 }
 
-// @f4 0x141bfbf10
+// @f4 0x141bfbf10  gamebryo/corelibs/nicollision/NiIntersector.cpp:160
 namespace ns_NiIntersector_GetIntersectionType {
 struct NiIntersector
 {
@@ -88,7 +88,7 @@ uint32_t NiIntersector::GetIntersectionType() const
 }
 }   // namespace ns_NiIntersector_GetIntersectionType
 
-// @f4 0x141bfbf20
+// @f4 0x141bfbf20  gamebryo/corelibs/nicollision/NiIntersector.cpp:165
 struct Self {
     void* f000; void* f008; void* f010; void* f018;
     float value;
@@ -100,7 +100,7 @@ float NiIntersector_GetContactTime(Self* self)
     return self->value;
 }
 
-// @f4 0x141bfbf30
+// @f4 0x141bfbf30  gamebryo/corelibs/nicollision/NiIntersector.cpp:170
 namespace ns_NiIntersector_GetContactPoint {
 struct NiIntersector {
     uint64_t unk00;
@@ -117,7 +117,7 @@ void* NiIntersector::GetContactPoint() {
 }
 }   // namespace ns_NiIntersector_GetContactPoint
 
-// @f4 0x141bfbf40
+// @f4 0x141bfbf40  gamebryo/corelibs/nicollision/NiIntersector.cpp:175
 namespace ns_NiIntersector_GetContactNormal {
 struct NiIntersector {
     uint64_t unk00;

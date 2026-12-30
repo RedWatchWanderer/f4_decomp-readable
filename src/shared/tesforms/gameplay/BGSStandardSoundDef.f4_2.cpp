@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "CHUNK_ID.h"
 
-// @f4 0x1404c1c10
+// @f4 0x1404c1c10  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:160
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

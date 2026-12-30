@@ -7,7 +7,7 @@ extern "C" {
 extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 }
 
-// @f4 0x1418a5d90
+// @f4 0x1418a5d90  Havok/animation/animation/rig/hkaPoseMatchingUtility.cpp:22
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")

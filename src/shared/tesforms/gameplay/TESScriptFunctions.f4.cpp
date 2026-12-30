@@ -73,7 +73,7 @@
 #include "types/Script.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404ef090
+// @f4 0x1404ef090  shared/tesforms/gameplay/TESScriptFunctions.cpp:420
 namespace ns_Script_MessageFunction {
 class TESObjectREFR : public TESForm {
 public:
@@ -221,7 +221,7 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_MessageFunction
 
-// @f4 0x1404ef7c0
+// @f4 0x1404ef7c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:839
 namespace ns_Script_AddItemFunction {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -614,7 +614,7 @@ bool Script::AddItemFunction(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_AddItemFunction
 
-// @f4 0x1404f01a0
+// @f4 0x1404f01a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1062
 namespace ns_Script_RemoveMeFunction {
 struct FORM;
 struct BSTDefaultScatterTable;
@@ -891,7 +891,7 @@ bool Script::RemoveMeFunction(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_RemoveMeFunction
 
-// @f4 0x1404f0320
+// @f4 0x1404f0320  shared/tesforms/gameplay/TESScriptFunctions.cpp:1272
 namespace ns_Script_DropMeFunction {
 void BSTArrayBase_ctor(void* object);
 void BSTArrayBase_dtor(void* object);
@@ -991,7 +991,7 @@ bool Script::DropMeFunction(SCRIPT_PARAMETER const* apParameters, char const* ap
 }
 }   // namespace ns_Script_DropMeFunction
 
-// @f4 0x1404f09f0
+// @f4 0x1404f09f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23793
 namespace ns_Script_ToggleMapMarkersFunction {
 class Script;
 extern bool Script_ParseParameters(struct SCRIPT_PARAMETER const *arg0, char const *arg1,
@@ -1102,7 +1102,7 @@ bool Script::ToggleMapMarkersFunction(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_ToggleMapMarkersFunction
 
-// @f4 0x1404f2640
+// @f4 0x1404f2640  shared/tesforms/gameplay/TESScriptFunctions.cpp:2158
 namespace ns_Script_KillAllActorsFunction {
 class Script;
 
@@ -1248,7 +1248,7 @@ bool Script::KillAllActorsFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_KillAllActorsFunction
 
-// @f4 0x1404f2730
+// @f4 0x1404f2730  shared/tesforms/gameplay/TESScriptFunctions.cpp:2187
 namespace ns_Script_KillAllHostileFunction {
 class Script;
 
@@ -1404,7 +1404,7 @@ bool Script::KillAllHostileFunction(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_KillAllHostileFunction
 
-// @f4 0x1404f6410
+// @f4 0x1404f6410  shared/tesforms/gameplay/TESScriptFunctions.cpp:4523
 namespace ns_Script_EnableFunction {
 class TESObject;
 class TESObjectREFR;
@@ -1687,7 +1687,7 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_EnableFunction
 
-// @f4 0x1404f65f0
+// @f4 0x1404f65f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4577
 #pragma push_macro("VF1")
 #pragma push_macro("VF10")
 namespace ns_Script_DisableFunction {
@@ -1979,7 +1979,7 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
 #pragma pop_macro("VF1")
 #pragma pop_macro("VF10")
 
-// @f4 0x1404fab40
+// @f4 0x1404fab40  shared/tesforms/gameplay/TESScriptFunctions.cpp:7742
 namespace ns_Script_SayToFunction {
 class Actor;
 class DialogueItem;
@@ -2365,7 +2365,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_SayToFunction
 
-// @f4 0x1404fb160
+// @f4 0x1404fb160  shared/tesforms/gameplay/TESScriptFunctions.cpp:13070
 namespace ns_Script_ModPCMiscStat {
 // src: PC_PDB_2019 0x1404fb160
 
@@ -2430,7 +2430,7 @@ bool Script_ModPCMiscStat(SCRIPT_PARAMETER const* apParameters, char const* apCo
 }
 }   // namespace ns_Script_ModPCMiscStat
 
-// @f4 0x1404fcc20
+// @f4 0x1404fcc20  shared/tesforms/gameplay/TESScriptFunctions.cpp:8946
 namespace ns_Script_PickIdleFunction {
 class BSHandleRefObject
 {
@@ -2560,7 +2560,7 @@ bool Script::PickIdleFunction(SCRIPT_PARAMETER const* apParameters, char const* 
 }
 }   // namespace ns_Script_PickIdleFunction
 
-// @f4 0x1404fea80
+// @f4 0x1404fea80  shared/tesforms/gameplay/TESScriptFunctions.cpp:10201
 namespace ns_Script_StopWaitingFunction {
 class ScriptLocals;
 class ExtraDataList;
@@ -2747,7 +2747,7 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
 }
 }   // namespace ns_Script_StopWaitingFunction
 
-// @f4 0x140502610
+// @f4 0x140502610  shared/tesforms/gameplay/TESScriptFunctions.cpp:12709
 namespace ns_Script_PlayMagicEffect {
 class BGSArtObject;
 
@@ -2867,7 +2867,7 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_PlayMagicEffect
 
-// @f4 0x1405061e0
+// @f4 0x1405061e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14413
 namespace ns_Script_ShowInventoryFunction {
 namespace BSContainer
 {
@@ -3050,7 +3050,7 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_ShowInventoryFunction
 
-// @f4 0x140507740
+// @f4 0x140507740  shared/tesforms/gameplay/TESScriptFunctions.cpp:15647
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Script_PlaceLeveledActorAtMeFunction {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -3503,7 +3503,7 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
 }   // namespace ns_Script_PlaceLeveledActorAtMeFunction
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140509f70
+// @f4 0x140509f70  shared/tesforms/gameplay/TESScriptFunctions.cpp:17673
 namespace ns_Script_SendAnimEvent {
 class BSFixedString {
 public:
@@ -3629,7 +3629,7 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_SendAnimEvent
 
-// @f4 0x14050a2c0
+// @f4 0x14050a2c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17843
 namespace ns_Script_SetAnimGraphVariable {
 class BSFixedString {
 public:
@@ -3746,7 +3746,7 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
 }
 }   // namespace ns_Script_SetAnimGraphVariable
 
-// @f4 0x14050d5d0
+// @f4 0x14050d5d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12757
 namespace ns_Script_PlayReferenceEffect {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -3969,7 +3969,7 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
 }
 }   // namespace ns_Script_PlayReferenceEffect
 
-// @f4 0x14050de40
+// @f4 0x14050de40  shared/tesforms/gameplay/TESScriptFunctions.cpp:22811
 namespace ns_Script_GetGraphVariableIntFunction {
 class TESFile;
 class TESFileArray;
@@ -4048,7 +4048,7 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
 }
 }   // namespace ns_Script_GetGraphVariableIntFunction
 
-// @f4 0x14050dfb0
+// @f4 0x14050dfb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22857
 namespace ns_Script_GetGraphVariableFloatFunction {
 
 class TESFileArray;
@@ -4190,7 +4190,7 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_GetGraphVariableFloatFunction
 
-// @f4 0x14050e6b0
+// @f4 0x14050e6b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:23067
 namespace ns_Script_InterruptCastFunction {
 
 // Holds a read lock for the scope.  src: modding community (BSAutoReadLock)
@@ -4249,7 +4249,7 @@ bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TE
 }
 }   // namespace ns_Script_InterruptCastFunction
 
-// @f4 0x1405112d0
+// @f4 0x1405112d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19186
 namespace ns_Script_GetAliasedRefFunction {
 // the per-thread switch that echoes script results to the console
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -4364,7 +4364,7 @@ bool Script::GetAliasedRefFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_GetAliasedRefFunction
 
-// @f4 0x140514700
+// @f4 0x140514700  shared/misc/BGSInventoryEquipSlots.h:80
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303 {
 namespace BSContainer {
     enum ForEachResult { kStop, kContinue };
@@ -4466,7 +4466,7 @@ BSContainer::ForEachResult BGSInventoryEquipSlots::ForEachEquipSlotIndex(
 }
 }   // namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303
 
-// @f4 0x1405147f0
+// @f4 0x1405147f0  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_DisplayInventoryFunctor {
 class BSFixedString;
 
@@ -4615,7 +4615,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_DisplayInventoryFunctor
 
-// @f4 0x140514b90
+// @f4 0x140514b90  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor {
 struct Manager;
 struct Inner {
@@ -4673,7 +4673,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor
 
-// @f4 0x140514c20
+// @f4 0x140514c20  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GatherDataFunctor {
 struct Manager;
 struct Inner {
@@ -4731,7 +4731,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GatherDataFunctor
 
-// @f4 0x140515f60
+// @f4 0x140515f60  shared/tesforms/gameplay/TESScriptFunctions.cpp:14334
 namespace ns_DisplayInventoryFunctor_operator_call_BGSInventoryItem {
 // src: modding community types for inventory stacks, forms and armor add-ons.
 struct TESForm;
@@ -4899,7 +4899,7 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
 }
 }   // namespace ns_DisplayInventoryFunctor_operator_call_BGSInventoryItem
 
-// @f4 0x140516490
+// @f4 0x140516490  shared/tesforms/gameplay/TESScriptFunctions.cpp:23751
 namespace ns_ModifyMapMarkerFunctor_operator_call {
 // src: PC_PDB_2019 0x140516490
 // `anonymous namespace'::ModifyMapMarkerFunctor::operator()(TESForm*) (TESScriptFunctions.cpp)
@@ -5033,7 +5033,7 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
 }
 }   // namespace ns_ModifyMapMarkerFunctor_operator_call
 
-// @f4 0x1405165f0
+// @f4 0x1405165f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17800
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_SetAnimationGraphVarFunctor_operator_call {
 // src: PC_PDB_2019 0x1405165f0

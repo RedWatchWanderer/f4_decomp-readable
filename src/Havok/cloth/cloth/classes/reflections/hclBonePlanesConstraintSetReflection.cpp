@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df5b20
+// @f4 0x141df5b20  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:70
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBonePlanesConstraintSetBonePlane()
 {
 }
 
-// @f4 0x141df5b70
+// @f4 0x141df5b70  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void cleanupLoadedObjecthclBonePlanesConstraintSet(hclBonePlanesConstraintSet* p
 }
 }   // namespace ns_cleanupLoadedObjecthclBonePlanesConstraintSet
 
-// @f4 0x141df5b80
+// @f4 0x141df5b80  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:129
 namespace ns_getVtablehclBonePlanesConstraintSet {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -52,7 +52,7 @@ const void* const* getVtablehclBonePlanesConstraintSet()
 }
 }   // namespace ns_getVtablehclBonePlanesConstraintSet
 
-// @f4 0x141df5be0
+// @f4 0x141df5be0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSet.h:96
 // The default constructor of hclBonePlanesConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (10).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -89,7 +89,7 @@ hclBonePlanesConstraintSet::hclBonePlanesConstraintSet()
     type = 10;
 }
 
-// @f4 0x141df5c20
+// @f4 0x141df5c20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBonePlanesConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -111,7 +111,7 @@ void hkArray_dtor_hclBonePlanesConstraintSet(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_hclBonePlanesConstraintSet
 
-// @f4 0x141df5ca0
+// @f4 0x141df5ca0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSet.h:29
 namespace ns_hclBonePlanesConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -161,7 +161,7 @@ void* DeletehclBonePlanesConstraintSet(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBonePlanesConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141df5d50
+// @f4 0x141df5d50  Havok/common/base/container/array/hkarray.inl:169
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 
 struct Allocator
@@ -189,7 +189,7 @@ void Array::hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate(
     capacity = 0x80000000;
 }
 
-// @f4 0x141df5dc0
+// @f4 0x141df5dc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -211,7 +211,7 @@ void hkArray_clearAndDeallocate_hclBonePlanesConstraintSet(PhysicsArrayStorage* 
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet
 
-// @f4 0x142b0b2b0
+// @f4 0x142b0b2b0  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:60
 extern unsigned char hclBonePlanesConstraintSet_BonePlaneClass_Members[];
 extern unsigned char hclBonePlanesConstraintSetBonePlaneClass[];
 
@@ -222,7 +222,7 @@ void init_hclBonePlanesConstraintSetBonePlaneClass()
     hkClass_ctor(hclBonePlanesConstraintSetBonePlaneClass, "hclBonePlanesConstraintSetBonePlane", 0, 32, 0, 0, 0, 0, hclBonePlanesConstraintSet_BonePlaneClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0b310
+// @f4 0x142b0b310  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:109
 extern unsigned char hclBonePlanesConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclBonePlanesConstraintSetClass[];
@@ -234,7 +234,7 @@ void init_hclBonePlanesConstraintSetClass()
     hkClass_ctor(hclBonePlanesConstraintSetClass, "hclBonePlanesConstraintSet", hclConstraintSetClass, 56, 0, 0, 0, 0, hclBonePlanesConstraintSetClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0b380
+// @f4 0x142b0b380  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:151
 extern const void* hclBonePlanesConstraintSetTypeInfo;
 extern const void* hclBonePlanesConstraintSetTypeInfo_m_scopedName;
 extern void (*hclBonePlanesConstraintSetTypeInfo_m_finishLoadedObjectFunction)();

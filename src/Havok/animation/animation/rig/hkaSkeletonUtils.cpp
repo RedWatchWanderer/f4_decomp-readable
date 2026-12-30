@@ -12,7 +12,7 @@
 #include "shared/Vector4.h"
 #include "types/hkaSkeletonUtils.h"
 
-// @f4 0x1418852c0
+// @f4 0x1418852c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkaSkeletonUtils(const __m128* values)
 {
@@ -21,7 +21,7 @@ __m128 hkMath_quadReciprocal_hkaSkeletonUtils(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1418852e0
+// @f4 0x1418852e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils(const Vector4* vector)
 {
@@ -31,7 +31,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141885310
+// @f4 0x141885310  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2300
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
 extern "C" const volatile __m128i xmm_33333333333333333333333333333333;
 extern "C" const volatile __m128i xmm_55555555555555555555555555555555;
@@ -62,13 +62,13 @@ int hkMath_countBitsSet_hkaSkeletonUtils(unsigned int value) {
     return _mm_cvtsi128_si32(x);
 }
 
-// @f4 0x141885380
+// @f4 0x141885380  Havok/common/base/math/functions/hkmathfuncs.h:1021
 bool hkMath_intInRange(int value, int low, int high)
 {
     return (low <= value) & (value < high);
 }
 
-// @f4 0x1418853a0
+// @f4 0x1418853a0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:49
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -78,7 +78,7 @@ void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint6
   return;
 }
 
-// @f4 0x1418853d0
+// @f4 0x1418853d0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -108,7 +108,7 @@ void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short 
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885550
+// @f4 0x141885550  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:67
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -118,7 +118,7 @@ void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint6
   return;
 }
 
-// @f4 0x141885580
+// @f4 0x141885580  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:72
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -144,7 +144,7 @@ void hkaSkeletonUtils::transformModelPoseToWorldPose(int numTransforms, const hk
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885710
+// @f4 0x141885710  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:81
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -170,7 +170,7 @@ void hkaSkeletonUtils::transformWorldPoseToModelPose(int numTransforms, const hk
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885920
+// @f4 0x141885920  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -200,7 +200,7 @@ void hkaSkeletonUtils::transformLocalPoseToWorldPose(int numTransforms, const sh
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885aa0
+// @f4 0x141885aa0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:55
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -230,7 +230,7 @@ void hkaSkeletonUtils::transformWorldPoseToLocalPose(int numTransforms, const sh
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885e10
+// @f4 0x141885e10  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:464
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -267,7 +267,7 @@ void hkaSkeletonUtils::blendPoses(unsigned int numBones, const hkQsTransformf *_
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141885f30
+// @f4 0x141885f30  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:475
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -306,7 +306,7 @@ void hkaSkeletonUtils::blendPosesNoAlias(unsigned int numBones, const hkQsTransf
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141886090
+// @f4 0x141886090  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:491
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -344,7 +344,7 @@ void hkaSkeletonUtils::blendPosesNoAlias(unsigned int numBones, const hkQsTransf
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418861f0
+// @f4 0x1418861f0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:505
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -384,7 +384,7 @@ void hkaSkeletonUtils::blendPartialPoses(unsigned int numBones, short *bones, co
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418863a0
+// @f4 0x1418863a0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:122
 namespace ns_hkaSkeletonUtils_enforceSkeletonConstraintsModelSpace {
 // src: PC_PDB_2019 0x1418863a0
 extern const hkQuadFloat32 g_vectorfConstants_18_m128_f32_0;
@@ -443,7 +443,7 @@ void enforceSkeletonConstraintsModelSpace(hkaSkeleton const& skeleton, hkQsTrans
 }
 }   // namespace ns_hkaSkeletonUtils_enforceSkeletonConstraintsModelSpace
 
-// @f4 0x141886510
+// @f4 0x141886510  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:149
 extern "C" {
 extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
 }
@@ -499,7 +499,7 @@ void hkaSkeletonUtils::enforcePoseConstraintsModelSpace(
     }
 }
 
-// @f4 0x141886610
+// @f4 0x141886610  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:294
 namespace ns_hkaSkeletonUtils_findBoneWithName {
 struct Table {
     uint8_t unk00[0x28];
@@ -531,7 +531,7 @@ int32_t hkaSkeletonUtils_findBoneWithName(Table* skeleton, void* name, int (*com
 }
 }   // namespace ns_hkaSkeletonUtils_findBoneWithName
 
-// @f4 0x141886f40
+// @f4 0x141886f40  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:352
 namespace ns_hkaSkeletonUtils_getAncestors {
 class hkMemoryAllocator {
 public:
@@ -595,7 +595,7 @@ void hkaSkeletonUtils::getAncestors(const hkaSkeleton& skeleton, short startBone
 }
 }   // namespace ns_hkaSkeletonUtils_getAncestors
 
-// @f4 0x141886fd0
+// @f4 0x141886fd0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:364
 namespace ns_hkaSkeletonUtils_markDescendants {
 // hkaSkeleton layout from the PC development build's symbols (m_name at 16,
 // m_parentIndices at 24, m_bones at 40; hkArray's size at offset 8).
@@ -637,7 +637,7 @@ void hkaSkeletonUtils::markDescendants(const hkaSkeleton* skeleton, int startBon
 }
 }   // namespace ns_hkaSkeletonUtils_markDescendants
 
-// @f4 0x1418872c0
+// @f4 0x1418872c0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:534
 namespace ns_hkaSkeletonUtils_getModelSpaceScale {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -678,7 +678,7 @@ void hkaSkeletonUtils_getModelSpaceScale(hkaSkeleton const& skeleton, hkQsTransf
 }
 }   // namespace ns_hkaSkeletonUtils_getModelSpaceScale
 
-// @f4 0x141887300
+// @f4 0x141887300  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:546
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -718,7 +718,7 @@ void hkaSkeletonUtils::normalizeRotations(hkQsTransformf* transformsInOut, int n
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418878e0
+// @f4 0x1418878e0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:646
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaSkeletonUtils_hasValidPartitions {
 // src: rebuilt from the listing and PDB layouts; bit-field ops ported from Havok 2014.1 Common/Base/Container/BitField/hkBitField.inl (assignAll:75, assignRange:95, orWith:274, andWith:294, bitCount:378, anyIsSet:520; all HK_FORCE_INLINE) and the hkBitField.h:58 hkBitFieldStorage(int startBit,int numBits) ctor (HK_FORCE_INLINE), added to the PDB layout class as in the SDK
@@ -997,7 +997,7 @@ hkBool hkaSkeletonUtils::hasValidPartitions(const hkaSkeleton& skeleton) throw()
 }   // namespace ns_hkaSkeletonUtils_hasValidPartitions
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141887d40
+// @f4 0x141887d40  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage {
 struct BitFieldWords {
     unsigned int* m_words;  // 00 (the word array)
@@ -1017,7 +1017,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage(BitFieldWords* ret
 }
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hkBitFieldInplaceStorage
 
-// @f4 0x141887e30
+// @f4 0x141887e30  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkBool {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -1050,7 +1050,7 @@ void* hkAllocateStack_hkBool(int n)
 }
 }   // namespace ns_hkAllocateStack_hkBool
 
-// @f4 0x141887e80
+// @f4 0x141887e80  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkBool {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -1082,7 +1082,7 @@ void hkDeallocateStack_hkBool(hkBool* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkBool
 
-// @f4 0x141888040
+// @f4 0x141888040  Havok/common/base/container/bitfield/hkBitField.h:211
 namespace ns_hkBitFieldInplaceStorage_8_ctor {
 struct Object;
 
@@ -1115,7 +1115,7 @@ Object* hkBitFieldInplaceStorage_8_ctor(Object* apArg1, void* startBit, int apAr
 }
 }   // namespace ns_hkBitFieldInplaceStorage_8_ctor
 
-// @f4 0x1418880c0
+// @f4 0x1418880c0  Havok/common/base/container/bitfield/hkBitField.h:61
 namespace ns_hkBitFieldStorage_ctor {
 class hkMemoryAllocator;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int n, int elemSize); };
@@ -1167,7 +1167,7 @@ hkBitFieldStorage::hkBitFieldStorage(int startBit, int numBits)
 }
 }   // namespace ns_hkBitFieldStorage_ctor
 
-// @f4 0x141888160
+// @f4 0x141888160  Havok/common/base/container/bitfield/hkBitField.h:552
 namespace ns_hkInplaceBitField_256_ctor {
 struct Object;
 struct Object2;
@@ -1214,7 +1214,7 @@ Object* hkInplaceBitField_256_ctor(Object* apArg1)
 }
 }   // namespace ns_hkInplaceBitField_256_ctor
 
-// @f4 0x1418881f0
+// @f4 0x1418881f0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkBool_ctor {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -1265,7 +1265,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_hkBool_ctor
 
-// @f4 0x141888270
+// @f4 0x141888270  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_dtor {
 // addr: 0x141888270
 // src: reasoned buffer release with allocator free
@@ -1296,7 +1296,7 @@ void hkArray_hkBool_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418882e0
+// @f4 0x1418882e0  Havok/common/base/container/bitfield/hkBitField.inl:69
 namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1407,7 +1407,7 @@ hkBitFieldStorage<hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator> >::~
 }
 }   // namespace ns_hkBitFieldStorage_dtor
 
-// @f4 0x141888400
+// @f4 0x141888400  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141888400)
 
@@ -1581,7 +1581,7 @@ hkBitFieldStorage<hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator> >::o
 }
 }   // namespace ns_hkBitFieldStorage_operator_assign_hkInplaceArray
 
-// @f4 0x141888670
+// @f4 0x141888670  Havok/common/base/container/array/hkarray.inl:648
 namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign {
 class Object;
 
@@ -1638,7 +1638,7 @@ void* hkInplaceBitField_256_operator_assign(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141888750
+// @f4 0x141888750  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkBool_clearAndDeallocate {
 // src: PC_PDB_2019 0x141888750
 class hkMemoryAllocator
@@ -1683,7 +1683,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<FlagByte>;
 }   // namespace ns_hkArrayBase_hkBool_clearAndDeallocate
 
-// @f4 0x1418887b0
+// @f4 0x1418887b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkBool_reserve {
 struct hkResult {
     int m_enum;
@@ -1717,7 +1717,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkBool_reserve
 
-// @f4 0x141888800
+// @f4 0x141888800  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkQsTransformf_reserve {
 struct hkResult {
     int m_enum;
@@ -1751,7 +1751,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkQsTransformf_reserve
 
-// @f4 0x141888850
+// @f4 0x141888850  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_short_setSize_hkaSkeletonUtils {
 struct hkResult {
     int m_enum;
@@ -1782,7 +1782,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_short_setSize_hkaSkeletonUtils
 
-// @f4 0x1418888b0
+// @f4 0x1418888b0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkBool_setSize_hkaSkeletonUtils {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1998,7 +1998,7 @@ void hkArrayBase<hkBool>::_setSize(hkMemoryAllocator& alloc, int n, hkBool const
 }
 }   // namespace ns_hkArrayBase_hkBool_setSize_hkaSkeletonUtils
 
-// @f4 0x141888940
+// @f4 0x141888940  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkQsTransformf_setSize_hkaSkeletonUtils {
 
 
@@ -2033,7 +2033,7 @@ void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n) {
 template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkQsTransformf_setSize_hkaSkeletonUtils
 
-// @f4 0x141888a00
+// @f4 0x141888a00  Havok/common/base/container/bitfield/hkBitField.inl:76
 struct BitField
 {
     uint32_t* words;
@@ -2050,7 +2050,7 @@ void hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll(BitField* field, int bi
             dest[i] = (uint32_t)-bitVal;
 }
 
-// @f4 0x141888a20
+// @f4 0x141888a20  Havok/common/base/container/bitfield/hkBitField.inl:96
 namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignRange {
 typedef uint32_t hkUint32;
 
@@ -2131,7 +2131,7 @@ void hkBitFieldBase<STORAGE>::assignRange(int startBit, int numBits, int bitVal)
 template void hkBitFieldBase<hkBitFieldInplaceStorage<8> >::assignRange(int startBit, int numBits, int bitVal);
 }   // namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignRange
 
-// @f4 0x141888c90
+// @f4 0x141888c90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x141888c90
 // src: reasoned from disassembly
@@ -2162,7 +2162,7 @@ void hkArray_hkBool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buff
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141888d90
+// @f4 0x141888d90  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonUtils {
 class hkMemoryAllocator {
 public:
@@ -2212,7 +2212,7 @@ void hkArray<short, hkContainerHeapAllocator>::setSize(int size) {
 }
 }   // namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonUtils
 
-// @f4 0x141888df0
+// @f4 0x141888df0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkaSkeletonUtils {
 
 
@@ -2304,7 +2304,7 @@ public:
 template void hkArray<hkBool, hkContainerHeapAllocator>::setSize(int n, hkBool const& fill);
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkaSkeletonUtils
 
-// @f4 0x141888e80
+// @f4 0x141888e80  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_hkaSkeletonUtils {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141768910
+// @f4 0x141768910  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1304
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer

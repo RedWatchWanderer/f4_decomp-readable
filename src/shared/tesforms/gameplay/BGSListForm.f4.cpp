@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1404b03b0
+// @f4 0x1404b03b0  shared/tesforms/gameplay/BGSListForm.cpp:73
 namespace ns_BGSListForm_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -354,7 +354,7 @@ bool BGSListForm::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSListForm_Load
 
-// @f4 0x1404b09d0
+// @f4 0x1404b09d0  shared/tesforms/gameplay/BGSListForm.cpp:266
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSListForm_RemoveAllScriptAddedForms {
 // BGSListForm::RemoveAllScriptAddedForms

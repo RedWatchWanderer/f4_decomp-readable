@@ -8,7 +8,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/ChildSelectorBase.h"
 
-// @f4 0x1410c3b90
+// @f4 0x1410c3b90  game/ai/combat/CombatBehaviorFlowControl.cpp:197
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WeightedRandomChildSelector_SelectChild {
 #define BSTARRAY_SPECIAL_MEMBERS

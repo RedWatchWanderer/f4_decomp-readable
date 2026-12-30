@@ -9,7 +9,7 @@
 #include "types/NiSearchPath.h"
 #include "types/NiFilename.h"
 
-// @f4 0x141b3fd70
+// @f4 0x141b3fd70  gamebryo/corelibs/nisystem/NiSearchPath.cpp:26
 namespace ns_NiSearchPath_ctor {
 struct NiSearchPath
 {
@@ -31,7 +31,7 @@ NiSearchPath* NiSearchPath_ctor(NiSearchPath* apThis)
 }
 }   // namespace ns_NiSearchPath_ctor
 
-// @f4 0x141b3fda0
+// @f4 0x141b3fda0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:33
 // The destructor of NiSearchPath: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -39,7 +39,7 @@ NiSearchPath::~NiSearchPath()
 {
 }
 
-// @f4 0x141b3fdc0
+// @f4 0x141b3fdc0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:38
 uint64_t NiPath_Standardize(uint64_t);
 
 void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
@@ -58,7 +58,7 @@ void NiSearchPath_SetFilePath(uint64_t self, uint64_t pcFilePath)
     return;
 }
 
-// @f4 0x141b3fe10
+// @f4 0x141b3fe10  gamebryo/corelibs/nisystem/NiSearchPath.cpp:51
 namespace ns_NiSearchPath_SetReferencePath {
 extern int (__cdecl *imp_strcpy_s)(char* dst, uint64_t size, const char* src);
 
@@ -91,7 +91,7 @@ void NiSearchPath::SetReferencePath(const char* pcReferencePath)
 }
 }   // namespace ns_NiSearchPath_SetReferencePath
 
-// @f4 0x141b3feb0
+// @f4 0x141b3feb0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:68
 namespace ns_NiSearchPath_Reset {
 // NiSearchPath_Reset: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
@@ -108,7 +108,7 @@ void NiSearchPath::NiSearchPath_Reset()
 }
 }   // namespace ns_NiSearchPath_Reset
 
-// @f4 0x141b3fec0
+// @f4 0x141b3fec0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:73
 
 extern const char str_empty[];
 extern char NiSearchPath_ms_acDefPath[];

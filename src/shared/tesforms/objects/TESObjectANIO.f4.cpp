@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "types/BGSModelMaterialSwap.h"
 
-// @f4 0x14032d5d0
+// @f4 0x14032d5d0  shared/tesforms/objects/TESObjectANIO.cpp:53
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -201,7 +201,7 @@ bool __fastcall Form::Load(File* file) {
     return true;
 }
 
-// @f4 0x14032d920
+// @f4 0x14032d920  shared/tesforms/objects/TESObjectANIO.cpp:99
 namespace ns_TESObjectANIO_SetFormEditorID {
 class BSFixedString
 {
@@ -262,7 +262,7 @@ bool TESObjectANIO::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_TESObjectANIO_SetFormEditorID
 
-// @f4 0x14032d9f0
+// @f4 0x14032d9f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectANIO, 86, 28, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 86 (0x56); then it sets its own vtable.  src: RTTI (the vtables it stores)

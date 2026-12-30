@@ -9,7 +9,7 @@
 #include "BaseFormComponent.h"
 #include "types/TESIcon.h"
 
-// @f4 0x140142540
+// @f4 0x140142540  shared/formcomponents/BGSMessageIcon.cpp:24
 namespace ns_BGSMessageIcon_ctor {
 extern "C" void* BGSMessageIcon_vftable;
 extern "C" void TESIcon_ctor(void* self);
@@ -30,7 +30,7 @@ extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* self)
 }
 }   // namespace ns_BGSMessageIcon_ctor
 
-// @f4 0x140142580
+// @f4 0x140142580  shared/formcomponents/BGSMessageIcon.cpp:31
 namespace ns_BGSMessageIcon_dtor {
 
 struct BGSMessageIcon {
@@ -52,7 +52,7 @@ extern "C" void BGSMessageIcon_dtor(BGSMessageIcon* component)
 }
 }   // namespace ns_BGSMessageIcon_dtor
 
-// @f4 0x1401425d0
+// @f4 0x1401425d0  shared/formcomponents/BGSMessageIcon.cpp:39
 namespace ns_BGSMessageIcon_InitializeDataComponent {
 // Sets a message icon component's data to its defaults: its icon sets its own.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -77,7 +77,7 @@ void BGSMessageIcon::BGSMessageIcon_InitializeDataComponent()
 }
 }   // namespace ns_BGSMessageIcon_InitializeDataComponent
 
-// @f4 0x1401425f0
+// @f4 0x1401425f0  shared/formcomponents/BGSMessageIcon.cpp:52
 namespace ns_BGSMessageIcon_ClearDataComponent {
 // Clears a message icon component's data: its icon clears its own.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -102,7 +102,7 @@ void BGSMessageIcon::BGSMessageIcon_ClearDataComponent()
 }
 }   // namespace ns_BGSMessageIcon_ClearDataComponent
 
-// @f4 0x140142610
+// @f4 0x140142610  shared/formcomponents/BGSMessageIcon.cpp:67
 namespace ns_BGSMessageIcon_LoadMessageIcon {
 struct BGSMessageIcon;
 
@@ -120,7 +120,7 @@ void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apIcon)
 }
 }   // namespace ns_BGSMessageIcon_LoadMessageIcon
 
-// @f4 0x140142620
+// @f4 0x140142620  shared/formcomponents/BGSMessageIcon.cpp:74
 namespace ns_BGSMessageIcon_CopyComponent {
 struct Object;
 struct BGSMessageIcon;
@@ -158,7 +158,7 @@ void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apC
 }
 }   // namespace ns_BGSMessageIcon_CopyComponent
 
-// @f4 0x140142710
+// @f4 0x140142710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMessageIcon_lambda_4e7ab1e1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -174,7 +174,7 @@ bool BGSMessageIcon_lambda_4e7ab1e1_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSMessageIcon_lambda_4e7ab1e1_operator_call
 
-// @f4 0x140142790
+// @f4 0x140142790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMessageIcon_lambda_78b26265_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -190,7 +190,7 @@ bool BGSMessageIcon_lambda_78b26265_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSMessageIcon_lambda_78b26265_operator_call
 
-// @f4 0x140142820
+// @f4 0x140142820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMessageIcon_lambda_4555c93c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -204,7 +204,7 @@ bool BGSMessageIcon_lambda_4555c93c_operator_call(void* context, void* const& aH
 }
 }   // namespace ns_BGSMessageIcon_lambda_4555c93c_operator_call
 
-// @f4 0x140142840
+// @f4 0x140142840  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -216,7 +216,7 @@ bool BGSMessageIcon_lambda_4555c93c_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140142870
+// @f4 0x140142870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMessageIcon_lambda_ae903c19_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -236,7 +236,7 @@ bool BGSMessageIcon_lambda_ae903c19_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSMessageIcon_lambda_ae903c19_operator_call
 
-// @f4 0x1401428c0
+// @f4 0x1401428c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMessageIcon_lambda_ae903c19_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -309,7 +309,7 @@ void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int fla
 }
 }   // namespace ns_BGSMessageIcon_scalar_deleting_dtor
 
-// @f4 0x1429aae10
+// @f4 0x1429aae10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon;
 void* atexit_atonexit(void*);
@@ -319,7 +319,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIc
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon
 
-// @f4 0x1429aae20
+// @f4 0x1429aae20  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon;
 void* atexit_atonexit(void*);
 

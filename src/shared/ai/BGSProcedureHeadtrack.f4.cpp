@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/BGSPackageFlagOverrides.h"
 
-// @f4 0x140010cf0
+// @f4 0x140010cf0  shared/ai/BGSProcedure.h:140
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 

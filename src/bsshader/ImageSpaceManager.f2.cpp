@@ -9,7 +9,7 @@
 #include "types/BSRenderPass.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1427dac90
+// @f4 0x1427dac90  bsshader/ImageSpaceManager.cpp:1457
 extern char PushedData[];
 
 // Copies the shared settings at 0x146722150 into the object, flagging it when the value at +0x10c is positive.
@@ -21,7 +21,7 @@ void ImageSpaceManager_RestoreEOFData(char* object)
     }
 }
 
-// @f4 0x1427dace0
+// @f4 0x1427dace0  bsshader/ImageSpaceManager.cpp:1473
 struct Settings {
     char pad00[0x34];
     float strength;  // 34
@@ -44,7 +44,7 @@ void ImageSpaceManager_ApplyModifier(Object* object, void* a, void* b, Settings*
     }
 }
 
-// @f4 0x1427daf70
+// @f4 0x1427daf70  bsshader/ImageSpaceManager.cpp:1525
 namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromPoint {
 
 struct Camera  // src: PDB 1.10.155
@@ -66,7 +66,7 @@ void ImageSpaceManager_GetDepthOfFieldParamsFromPoint(const NiPoint3* aWorldPoin
 }
 }   // namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromPoint
 
-// @f4 0x1427dafc0
+// @f4 0x1427dafc0  bsshader/ImageSpaceManager.cpp:1536
 namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound {
 struct NiBound
 {
@@ -100,7 +100,7 @@ float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const NiBound& aWorl
 }
 }   // namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound
 
-// @f4 0x142807200
+// @f4 0x142807200  bsshader/shaders/bsimagespaceshadervls.h:78
 namespace ns_BSImagespaceShaderVLSSliceCoord_SetupGeometry {
 struct ShaderVector {
   float x, y, z, w;
@@ -237,7 +237,7 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceCoord_SetupGeometry
 
-// @f4 0x1428074a0
+// @f4 0x1428074a0  bsshader/shaders/bsimagespaceshadervls.h:183
 namespace ns_BSImagespaceShaderVLSSliceInterp_SetupGeometry {
 struct ShaderVector {
   float x, y, z, w;

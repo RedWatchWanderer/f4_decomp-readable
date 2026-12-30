@@ -8,7 +8,7 @@
 #include <Windows.h>
 #include "types/hkcdPlanarEntityDebugger.h"
 
-// @f4 0x141efb750
+// @f4 0x141efb750  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:236
 namespace ns_hkcdPlanarCsgOperand_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -85,7 +85,7 @@ hkcdPlanarCsgOperand::~hkcdPlanarCsgOperand() {
 }
 }   // namespace ns_hkcdPlanarCsgOperand_dtor
 
-// @f4 0x141efb9c0
+// @f4 0x141efb9c0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:254
 namespace ns_hkcdPlanarCsgOperand_getOrCreateConvexCellTree {
 // Getting the operand's convex cell tree, building it when there is none (or when its connectivity setting does not
 // match and a rebuild was asked for): a new cell geometry on the solid's planes, a new cell tree over it, then the
@@ -198,7 +198,7 @@ hkcdConvexCellsTree3D* hkcdPlanarCsgOperand::getOrCreateConvexCellTree(bool with
 }
 }   // namespace ns_hkcdPlanarCsgOperand_getOrCreateConvexCellTree
 
-// @f4 0x141efbc40
+// @f4 0x141efbc40  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:352
 namespace ns_hkcdPlanarCsgOperand_simplifyFromBoundaries {
 extern "C" {
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -362,7 +362,7 @@ void hkcdPlanarCsgOperand::simplifyFromBoundaries()
 }
 }   // namespace ns_hkcdPlanarCsgOperand_simplifyFromBoundaries
 
-// @f4 0x141efd960
+// @f4 0x141efd960  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:661
 namespace ns_hkcdPlanarCsgOperand_buildDanglingGeometry {
 namespace hkcdPlanarGeometryPrimitives {
 template <int BlockSize> class Collection : public hkReferencedObject {
@@ -475,7 +475,7 @@ void hkcdPlanarCsgOperand::buildDanglingGeometry(bool split, bool negPart, hkcdP
 }
 }   // namespace ns_hkcdPlanarCsgOperand_buildDanglingGeometry
 
-// @f4 0x141efdbf0
+// @f4 0x141efdbf0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:691
 namespace ns_hkcdPlanarCsgOperand_buildFinalGeometry {
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarEntityDebugger;
@@ -522,7 +522,7 @@ void hkcdPlanarCsgOperand::buildFinalGeometry(
 }
 }   // namespace ns_hkcdPlanarCsgOperand_buildFinalGeometry
 
-// @f4 0x141efdfa0
+// @f4 0x141efdfa0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:948
 namespace ns_hkcdPlanarCsgOperand_removeUnusedPlanes {
 // Havok 2014.1 hkBitField.h
 template <class Storage>
@@ -662,7 +662,7 @@ void hkcdPlanarCsgOperand::removeUnusedPlanes()
 }
 }   // namespace ns_hkcdPlanarCsgOperand_removeUnusedPlanes
 
-// @f4 0x141efe840
+// @f4 0x141efe840  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:772
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarCsgOperand_copyData_hkcdPlanarGeometryPlanesCollection {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -1235,7 +1235,7 @@ void hkcdPlanarCsgOperand::copyData(const hkcdPlanarCsgOperand& operandSrc, hkcd
 }   // namespace ns_hkcdPlanarCsgOperand_copyData_hkcdPlanarGeometryPlanesCollection
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141efef70
+// @f4 0x141efef70  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:837
 namespace ns_hkcdPlanarCsgOperand_createOperandWithSharedDataAndClonedPlanes {
 
 // Havok 2014.1 hkcdPlanarEntity.h, hkcdPlanarGeometryPlanesCollection.h, hkcdPlanarGeometry.h, hkcdPlanarSolid.h,
@@ -1469,7 +1469,7 @@ void __cdecl hkcdPlanarCsgOperand::createOperandWithSharedDataAndClonedPlanes(co
 }
 }   // namespace ns_hkcdPlanarCsgOperand_createOperandWithSharedDataAndClonedPlanes
 
-// @f4 0x141eff770
+// @f4 0x141eff770  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.cpp:89
 namespace ns_hkcdOperandImpl_buildBSPsFromGeometryPlanes {
 class hkcdPlanarEntityDebugger;
 
@@ -1609,7 +1609,7 @@ void hkcdOperandImpl::buildBSPsFromGeometryPlanes(hkcdPlanarGeometry* geomIn,
 }
 }   // namespace ns_hkcdOperandImpl_buildBSPsFromGeometryPlanes
 
-// @f4 0x141f013f0
+// @f4 0x141f013f0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkFreeListArray_dtor_hkcdPlanarSolid {
 // src: Havok 2014 SDK Common/Base/Container/FreeListArray/hkFreeListArray.inl:23-26 (destructor -> clear -> _clear(CanNotCheckForEmpty), line 41-60),
@@ -1731,7 +1731,7 @@ template hkcdPlanarSolidArrayList::~hkFreeListArray();
 }   // namespace ns_hkFreeListArray_dtor_hkcdPlanarSolid
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f035c0
+// @f4 0x141f035c0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.inl:273
 namespace ns_hkcdPlanarSolid_classifyPolygons_hkcdPlanarCsgOperand {
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -1857,7 +1857,7 @@ void hkcdPlanarSolid::classifyPolygons(hkcdPlanarGeometry& polySoup,
 }
 }   // namespace ns_hkcdPlanarSolid_classifyPolygons_hkcdPlanarCsgOperand
 
-// @f4 0x141f04820
+// @f4 0x141f04820  Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollectionmanager.inl:23
 namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdConvexCellsCollection {
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -1942,7 +1942,7 @@ void CollectionManager<hkcdConvexCellsCollection>::getUnusedCollection(
 }
 }   // namespace ns_hkcdPlanarGeometryPrimitives_CollectionManager_getUnusedCollection_hkcdConvexCellsCollection
 
-// @f4 0x141f04f80
+// @f4 0x141f04f80  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.inl:362
 namespace ns_hkcdPlanarSolid_ArrayMgr_reset {
 template <typename T> class hkLocalArray : public hkArray<T> {
 public:

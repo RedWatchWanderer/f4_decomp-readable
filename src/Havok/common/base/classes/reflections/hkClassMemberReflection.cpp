@@ -7,12 +7,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141935770
+// @f4 0x141935770  Havok/common/base/classes/reflections/hkClassMemberReflection.cpp:158
 void cleanupLoadedObjecthkClassMember()
 {
 }
 
-// @f4 0x142ae31a0
+// @f4 0x142ae31a0  Havok/common/base/classes/reflections/hkClassMemberReflection.cpp:126
 extern void* hkClassMemberFlagValuesEnum;
 extern void* hkClassMemberTypeEnum;
 extern void* hkClassMember_Members_3_m_enum;
@@ -27,7 +27,7 @@ void* init_hkClassMember_Members()
     return hkClassMemberFlagValuesEnum;
 }
 
-// @f4 0x142ae31d0
+// @f4 0x142ae31d0  Havok/common/base/classes/reflections/hkClassMemberReflection.cpp:148
 extern unsigned char hkClassMemberEnums[];
 extern unsigned char hkClassMember_Members[];
 extern unsigned char hkClassMemberClass_2[];

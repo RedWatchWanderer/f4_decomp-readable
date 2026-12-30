@@ -6,7 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <string.h>
 
-// @f4 0x142789120
+// @f4 0x142789120  bsscript/BSScriptByteCode.cpp:314
 namespace ns_BSScript_ByteCode_Argument_ReadBitStream {
 typedef unsigned __int64 BitWord;
 class BSBitReader {
@@ -121,7 +121,7 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
 }
 }   // namespace ns_BSScript_ByteCode_Argument_ReadBitStream
 
-// @f4 0x142789b40
+// @f4 0x142789b40  bsscript/BSScriptByteCode.cpp:779
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScript_ByteCode_Argument_ReadFromStorage {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -318,7 +318,7 @@ bool BSScript::ByteCode::Argument::ReadFromStorage(const Internal::ReadableStrin
 }   // namespace ns_BSScript_ByteCode_Argument_ReadFromStorage
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14278a270
+// @f4 0x14278a270  bsscript/BSScriptByteCode.cpp:1111
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ForEachInstruction {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

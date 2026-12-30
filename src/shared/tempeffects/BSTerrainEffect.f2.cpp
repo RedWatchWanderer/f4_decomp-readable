@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14073aa90
+// @f4 0x14073aa90  shared/tempeffects/BSTerrainEffect.cpp:165
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleOrientation {
 struct NiPoint3 {
     float x, y, z;
@@ -71,7 +71,7 @@ void BoneAdjustment::SampleOrientation(const NiMatrix3& arWorldToSkin) {
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleOrientation
 
-// @f4 0x14073d140
+// @f4 0x14073d140  shared/tempeffects/BSTerrainEffect.cpp:53
 namespace ns_PhysicsWorldHandler_AddToWorld {
 struct NiPoint3 {
     float x;

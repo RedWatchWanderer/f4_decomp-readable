@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141ecca80
+// @f4 0x141ecca80  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:452
 namespace ns_hkbBlendingTransitionEffect_isDone {
 
 // src: PC_PDB_2019 0x141ecca80 (Havok/Behavior/Behavior/TransitionEffect/Blending/hkbBlendingTransitionEffect.cpp)
@@ -67,7 +67,7 @@ bool hkbBlendingTransitionEffect::isDone()
 }
 }   // namespace ns_hkbBlendingTransitionEffect_isDone
 
-// @f4 0x141ecd550
+// @f4 0x141ecd550  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:344
 namespace ns_hkbBlendingTransitionEffect_update_hkbGenerator {
 class hkbGeneratorSyncInfo {
 public:
@@ -149,7 +149,7 @@ void hkbBlendingTransitionEffect::update(const hkbContext &context,
 }
 }   // namespace ns_hkbBlendingTransitionEffect_update_hkbGenerator
 
-// @f4 0x141ecd6b0
+// @f4 0x141ecd6b0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:298
 class hkbGeneratorSyncInfo {
 public:
     unsigned char m_syncPoints[128];
@@ -212,7 +212,7 @@ void hkbBlendingTransitionEffect::updateTimeRemaining(float transitionDuration, 
     }
 }
 
-// @f4 0x141ecd770
+// @f4 0x141ecd770  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:269
 namespace ns_hkbBlendingTransitionEffect_isSyncable {
 // src: PC_PDB_2019 0x141ecd770
 struct hkbGeneratorSyncInfo
@@ -270,7 +270,7 @@ bool hkbBlendingTransitionEffect::isSyncable(hkbBehaviorGraph& behaviorGraph)
 }
 }   // namespace ns_hkbBlendingTransitionEffect_isSyncable
 
-// @f4 0x141ecd810
+// @f4 0x141ecd810  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:277
 namespace ns_hkbBlendingTransitionEffect_hasToGeneratorBeenActivatedInThisFrame {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 

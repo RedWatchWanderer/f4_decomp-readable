@@ -13,7 +13,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConeLimitConstraintAtom.h"
 
-// @f4 0x14192f9f0
+// @f4 0x14192f9f0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:75
 namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
 
 struct hkpRagdollMotorConstraintAtom
@@ -53,7 +53,7 @@ hkpRagdollConstraintData::Atoms::Atoms(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14192fc40
+// @f4 0x14192fc40  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:87
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpRagdollConstraintData_setInWorldSpace {
@@ -104,7 +104,7 @@ void hkpRagdollConstraintData::setInWorldSpace(const hkTransformf& bodyATransfor
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192fea0
+// @f4 0x14192fea0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:115
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -177,7 +177,7 @@ void hkpRagdollConstraintData::setInBodySpace(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141930100
+// @f4 0x141930100  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:178
 namespace ns_hkpRagdollConstraintData_setConeLimitStabilization {
 struct hkpRagdollConstraintData
 {
@@ -194,7 +194,7 @@ void hkpRagdollConstraintData::setConeLimitStabilization(bool enable)
 }
 }   // namespace ns_hkpRagdollConstraintData_setConeLimitStabilization
 
-// @f4 0x141930120
+// @f4 0x141930120  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:185
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpRagdollConstraintData_setAsymmetricConeAngle {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -343,7 +343,7 @@ void hkpRagdollConstraintData::setAsymmetricConeAngle(float cone_min, float cone
 }   // namespace ns_hkpRagdollConstraintData_setAsymmetricConeAngle
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419301f0
+// @f4 0x1419301f0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:294
 namespace ns_hkpRagdollConstraintData_setMotor {
 class hkpConstraintMotor;
 class hkpRagdollConstraintData;
@@ -404,7 +404,7 @@ void hkpRagdollConstraintData_setMotor(hkpRagdollConstraintData* apArg1, int ind
 }
 }   // namespace ns_hkpRagdollConstraintData_setMotor
 
-// @f4 0x141930290
+// @f4 0x141930290  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:310
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
@@ -412,7 +412,7 @@ void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
     hkpRagdollConstraintData_setMotor(apArg1, 0, apArg2);
 }
 
-// @f4 0x1419302a0
+// @f4 0x1419302a0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:289
 namespace ns_hkpRagdollConstraintData_getTwistMotor {
 class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
@@ -431,7 +431,7 @@ void* hkpRagdollConstraintData::getTwistMotor()
 }
 }   // namespace ns_hkpRagdollConstraintData_getTwistMotor
 
-// @f4 0x1419302b0
+// @f4 0x1419302b0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:333
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
@@ -439,7 +439,7 @@ void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
     hkpRagdollConstraintData_setMotor(apArg1, 1, apArg2);
 }
 
-// @f4 0x1419302d0
+// @f4 0x1419302d0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:328
 namespace ns_hkpRagdollConstraintData_getPlaneMotor {
 class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
@@ -458,7 +458,7 @@ void* hkpRagdollConstraintData::getPlaneMotor()
 }
 }   // namespace ns_hkpRagdollConstraintData_getPlaneMotor
 
-// @f4 0x1419302e0
+// @f4 0x1419302e0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:322
 void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
@@ -466,7 +466,7 @@ void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
     hkpRagdollConstraintData_setMotor(apArg1, 2, apArg2);
 }
 
-// @f4 0x141930300
+// @f4 0x141930300  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:316
 namespace ns_hkpRagdollConstraintData_getConeMotor {
 class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
@@ -485,7 +485,7 @@ void* hkpRagdollConstraintData::getConeMotor()
 }
 }   // namespace ns_hkpRagdollConstraintData_getConeMotor
 
-// @f4 0x141930310
+// @f4 0x141930310  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:338
 namespace ns_hkpRagdollConstraintData_setMotorsEnabled {
 struct hkpRagdollConstraintData
 {
@@ -536,7 +536,7 @@ void hkpRagdollConstraintData_setMotorsEnabled(hkpRagdollConstraintData* owner, 
 }
 }   // namespace ns_hkpRagdollConstraintData_setMotorsEnabled
 
-// @f4 0x141930370
+// @f4 0x141930370  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:257
 namespace ns_hkpRagdollConstraintData_setTarget {
 struct hkpRagdollConstraintData;
 
@@ -557,7 +557,7 @@ void hkpRagdollConstraintData::setTarget(void* target_cbRca)
 }
 }   // namespace ns_hkpRagdollConstraintData_setTarget
 
-// @f4 0x141930390
+// @f4 0x141930390  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:272
 namespace ns_hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies {
 struct hkpRagdollConstraintData;
 
@@ -578,7 +578,7 @@ void hkpRagdollConstraintData::setTargetRelativeOrientationOfBodies(void* target
 }
 }   // namespace ns_hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies
 
-// @f4 0x1419303b0
+// @f4 0x1419303b0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:283
 namespace ns_hkpRagdollConstraintData_getTarget {
 struct hkpRagdollConstraintData;
 
@@ -599,7 +599,7 @@ void hkpRagdollConstraintData::getTarget(void* target_cbRca)
 }
 }   // namespace ns_hkpRagdollConstraintData_getTarget
 
-// @f4 0x1419303d0
+// @f4 0x1419303d0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:362
 struct Obj
 {
     int hkpRagdollConstraintData_getType();
@@ -610,7 +610,7 @@ int Obj::hkpRagdollConstraintData_getType()
     return 7;
 }
 
-// @f4 0x1419304c0
+// @f4 0x1419304c0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:159
 namespace ns_hkpRagdollConstraintData_getConstraintInfo {
 struct hkpRagdollConstraintData;
 
@@ -628,7 +628,7 @@ void hkpRagdollConstraintData_getConstraintInfo(hkpRagdollConstraintData* apArg1
 }
 }   // namespace ns_hkpRagdollConstraintData_getConstraintInfo
 
-// @f4 0x1419304e0
+// @f4 0x1419304e0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:134
 namespace ns_hkpRagdollConstraintData_setBreachImpulse {
 // Ragdoll constraint data: the impulse the solver applies when the constraint
 // is breached.
@@ -646,7 +646,7 @@ void hkpRagdollConstraintData::setBreachImpulse(float breachImpulse)
 }
 }   // namespace ns_hkpRagdollConstraintData_setBreachImpulse
 
-// @f4 0x1419304f0
+// @f4 0x1419304f0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:139
 namespace ns_hkpRagdollConstraintData_getBreachImpulse {
 struct hkpRagdollConstraintData;
 
@@ -663,7 +663,7 @@ float hkpRagdollConstraintData_getBreachImpulse(const hkpRagdollConstraintData* 
 }
 }   // namespace ns_hkpRagdollConstraintData_getBreachImpulse
 
-// @f4 0x141930500
+// @f4 0x141930500  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:144
 namespace ns_hkpRagdollConstraintData_setBodyToNotify {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -733,7 +733,7 @@ void hkpRagdollConstraintData_setBodyToNotify(hkpRagdollConstraintData* object, 
 }
 }   // namespace ns_hkpRagdollConstraintData_setBodyToNotify
 
-// @f4 0x141930520
+// @f4 0x141930520  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:152
 namespace ns_hkpRagdollConstraintData_getNotifiedBodyIndex {
 struct hkpRagdollConstraintData
 {
@@ -747,7 +747,7 @@ uint32_t hkpRagdollConstraintData_getNotifiedBodyIndex(const hkpRagdollConstrain
 }
 }   // namespace ns_hkpRagdollConstraintData_getNotifiedBodyIndex
 
-// @f4 0x141930530
+// @f4 0x141930530  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:370
 namespace ns_hkpRagdollConstraintData_setSolvingMethod {
 // src: PC_PDB_2019 0x141930530
 // hkpRagdollConstraintData::setSolvingMethod
@@ -790,7 +790,7 @@ void hkpRagdollConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod
 }
 }   // namespace ns_hkpRagdollConstraintData_setSolvingMethod
 
-// @f4 0x141930560
+// @f4 0x141930560  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:399
 namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor {
 struct Object;
 struct Object2;
@@ -822,7 +822,7 @@ Object2* hkpRagdollConstraintData_getInertiaStabilizationFactor(Object* apArg1, 
 }
 }   // namespace ns_hkpRagdollConstraintData_getInertiaStabilizationFactor
 
-// @f4 0x141930580
+// @f4 0x141930580  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:408
 extern float real_3f800000;
 
 struct State
@@ -851,7 +851,7 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
     return counter;
 }
 
-// @f4 0x1419305d0
+// @f4 0x1419305d0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:164
 namespace ns_hkpRagdollConstraintData_getRuntimeInfo {
 class hkpRagdollConstraintData;
 struct RuntimeInfo;
@@ -870,7 +870,7 @@ void hkpRagdollConstraintData_getRuntimeInfo(const hkpRagdollConstraintData* apA
 }
 }   // namespace ns_hkpRagdollConstraintData_getRuntimeInfo
 
-// @f4 0x1419305e0
+// @f4 0x1419305e0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.h:85
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
@@ -1028,7 +1028,7 @@ hkpRagdollConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x141930720
+// @f4 0x141930720  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.h:115
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

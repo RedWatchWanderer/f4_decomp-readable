@@ -14,7 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x140c47e50
+// @f4 0x140c47e50  game/interface/PipboyWorkshopData.cpp:77
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 

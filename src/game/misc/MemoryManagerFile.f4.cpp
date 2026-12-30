@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x140d555c0
+// @f4 0x140d555c0  game/misc/MemoryManagerFile.cpp:170
 class MemoryManager;
 uint8_t MemoryManagerFileFactory_Create(uint64_t a1,char *a2,uint64_t *a3);
 class MemoryManager {

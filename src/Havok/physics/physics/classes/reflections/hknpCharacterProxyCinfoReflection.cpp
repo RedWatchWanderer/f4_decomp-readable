@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x1419c8170
+// @f4 0x1419c8170  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:349
 namespace ns_finishLoadedObjecthknpCharacterProxyCinfo {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthknpCharacterProxyCinfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpCharacterProxyCinfo
 
-// @f4 0x1419c8190
+// @f4 0x1419c8190  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:355
 namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthknpCharacterProxyCinfo(hknpCharacterProxyCinfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo
 
-// @f4 0x1419c81a0
+// @f4 0x1419c81a0  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:359
 extern unsigned char hknpCharacterProxyCinfo_vftable[];
 
 void* getVtablehknpCharacterProxyCinfo()
@@ -44,7 +44,7 @@ void* getVtablehknpCharacterProxyCinfo()
     return hknpCharacterProxyCinfo_vftable;
 }
 
-// @f4 0x1419c81b0
+// @f4 0x1419c81b0  Havok/common/base/reflection/attributes/hkattributes.h:62
 // src: PC_PDB_2019 0x1419c81b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -64,7 +64,7 @@ hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin
 {
 }
 
-// @f4 0x1419c81d0
+// @f4 0x1419c81d0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyCinfo.h:196
 namespace ns_hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag {
 struct hknpCharacterProxyCinfo;
 
@@ -82,14 +82,14 @@ hknpCharacterProxyCinfo* hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag(h
 }
 }   // namespace ns_hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419c81e0
+// @f4 0x1419c81e0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyCinfo.h:26
 // src: PC_PDB_2019 0x1419c81e0  static void* hknpCharacterProxyCinfo::operator new(unsigned __int64, void* p)
 void* hknpCharacterProxyCinfo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae5da0
+// @f4 0x142ae5da0  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:339
 extern unsigned char hknpCharacterProxyCinfoClass_Members[];
 extern unsigned char hknpCharacterProxyCinfo_Default[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -102,7 +102,7 @@ void init_hknpCharacterProxyCinfoClass()
     hkClass_ctor(hknpCharacterProxyCinfoClass, "hknpCharacterProxyCinfo", hkReferencedObjectClass_2, 176, 0, 0, 0, 0, hknpCharacterProxyCinfoClass_Members, 22, hknpCharacterProxyCinfo_Default, 0, 0, 1);
 }
 
-// @f4 0x142ae5e10
+// @f4 0x142ae5e10  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:381
 namespace ns_init_hknpCharacterProxyCinfoTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

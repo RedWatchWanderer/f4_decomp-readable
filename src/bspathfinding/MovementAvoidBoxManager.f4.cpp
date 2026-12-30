@@ -11,7 +11,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/MovementAvoidBoxQuery.h"
 
-// @f4 0x142530c50
+// @f4 0x142530c50  bspathfinding/MovementAvoidBoxManager.cpp:177
 namespace ns_MovementAvoidBoxManager_RemoveAllPendingOperations {
 // src: PC_PDB_2019 0x142530c50
 
@@ -98,7 +98,7 @@ void Host::LocalClear(uint32_t aeResultToSend) {
 }
 }   // namespace ns_MovementAvoidBoxManager_RemoveAllPendingOperations
 
-// @f4 0x142530d80
+// @f4 0x142530d80  bspathfinding/MovementAvoidBoxManager.cpp:199
 namespace ns_MovementAvoidBoxManager_Update {
 extern __declspec(thread) int etMemContextS;
 extern unsigned int iMaxAvoidBoxCheckPerFrame_uValue_str;
@@ -227,7 +227,7 @@ void MovementAvoidBoxManager::Update()
 }
 }   // namespace ns_MovementAvoidBoxManager_Update
 
-// @f4 0x1425315d0
+// @f4 0x1425315d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_MovementAvoidBoxOperation {
 class MovementAvoidBoxResultSignal;
 
@@ -279,7 +279,7 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::ConstructItems<
 }
 }   // namespace ns_BSTArray_ConstructItems_MovementAvoidBoxOperation
 
-// @f4 0x142531a00
+// @f4 0x142531a00  bscore/BSTArray.inl:584
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add {

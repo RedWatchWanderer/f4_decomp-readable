@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 
-// @f4 0x14283a3c0
+// @f4 0x14283a3c0  bsshader/BSShaderDismembermentData.cpp:24
 class NiExtraData
 {
     unsigned int m_uiRefCount, m_flags;

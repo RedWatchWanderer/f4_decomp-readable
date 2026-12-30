@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Rasterizer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142451cd0
+// @f4 0x142451cd0  Scaleform/kernel/sf_alg.h:171
 namespace Scaleform {
 namespace Alg {
 struct Cell;

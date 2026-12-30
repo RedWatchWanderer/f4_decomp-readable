@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include <new>
 
-// @f4 0x1421ae1e0
+// @f4 0x1421ae1e0  Scaleform/gfx/GFx_ASUtils.cpp:135
 extern unsigned char mask_GFx_ASUtils[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
@@ -14,7 +14,7 @@ void Scaleform_GFx_ASUtils_Escape(void* apArg1, void* apArg2, void* apArg3)
     Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils);
 }
 
-// @f4 0x1421ae1f0
+// @f4 0x1421ae1f0  Scaleform/gfx/GFx_ASUtils.cpp:143
 extern unsigned char mask_GFx_ASUtils_2[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
@@ -23,7 +23,7 @@ void Scaleform_GFx_ASUtils_EscapePath(void* apArg1, void* apArg2, void* apArg3)
     Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils_2);
 }
 
-// @f4 0x1421ae3c0
+// @f4 0x1421ae3c0  Scaleform/gfx/GFx_ASUtils.cpp:270
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_EscapeWithMask {
 namespace Scaleform
 {
@@ -124,7 +124,7 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::EscapeWithMask(const char* psrc, u
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_EscapeWithMask
 
-// @f4 0x1421ae600
+// @f4 0x1421ae600  Scaleform/gfx/GFx_ASUtils.cpp:715
 // src: PC_PDB_2019 0x1421ae600
 char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsigned __int64 destStrSize)
 {
@@ -150,7 +150,7 @@ char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsi
     return result;
 }
 
-// @f4 0x1421ae690
+// @f4 0x1421ae690  Scaleform/gfx/GFx_ASUtils.cpp:649
 // src: PC_PDB_2019 0x1421ae690
 
 extern char* Scaleform_GFx_NumberUtil_IntToString(unsigned int val, char* buf, unsigned long long size, int radix);
@@ -223,7 +223,7 @@ char* LocalFn(unsigned int val, char* buf, unsigned long long size, int radix) {
     }
 }
 
-// @f4 0x1421ae800
+// @f4 0x1421ae800  Scaleform/gfx/GFx_ASUtils.cpp:475
 namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO {
 // src: reasoned: same bit-exact zero test as IsPOSITIVE_ZERO, against GFxNEGATIVE_ZERO_Bytes
 
@@ -239,7 +239,7 @@ bool Scaleform::GFx::NumberUtil::IsNEGATIVE_ZERO(double v)
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO
 
-// @f4 0x1421ae820
+// @f4 0x1421ae820  Scaleform/gfx/GFx_ASUtils.cpp:470
 namespace ns_Scaleform_GFx_NumberUtil_IsPOSITIVE_ZERO {
 // src: PC_PDB_2019 0x1421ae820
 
@@ -255,7 +255,7 @@ bool Scaleform::GFx::NumberUtil::IsPOSITIVE_ZERO(double v)
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_IsPOSITIVE_ZERO
 
-// @f4 0x1421ae840
+// @f4 0x1421ae840  Scaleform/gfx/GFx_ASUtils.cpp:22
 namespace ns_Scaleform_GFx_ASUtils_IsWhiteSpace {
 namespace Scaleform { namespace GFx { namespace ASUtils
 {
@@ -276,7 +276,7 @@ namespace Scaleform { namespace GFx { namespace ASUtils
 } } }
 }   // namespace ns_Scaleform_GFx_ASUtils_IsWhiteSpace
 
-// @f4 0x1421ae880
+// @f4 0x1421ae880  Scaleform/gfx/GFx_ASUtils.cpp:467
 extern uint64_t GFxMAX_VALUE_Bytes;
 
 double Scaleform_GFx_NumberUtil_MAX_VALUE()
@@ -286,7 +286,7 @@ double Scaleform_GFx_NumberUtil_MAX_VALUE()
     return result;
 }
 
-// @f4 0x1421ae8a0
+// @f4 0x1421ae8a0  Scaleform/gfx/GFx_ASUtils.cpp:466
 namespace ns_Scaleform_GFx_NumberUtil_MIN_VALUE {
 // The 8-byte word that holds the smallest finite number.
 extern unsigned __int64 GFxMIN_VALUE_Bytes;
@@ -309,7 +309,7 @@ double Scaleform::GFx::NumberUtil::MIN_VALUE()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_MIN_VALUE
 
-// @f4 0x1421ae8c0
+// @f4 0x1421ae8c0  Scaleform/gfx/GFx_ASUtils.cpp:463
 namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY {
 namespace Scaleform
 {
@@ -340,7 +340,7 @@ double Scaleform::GFx::NumberUtil::NEGATIVE_INFINITY()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_INFINITY
 
-// @f4 0x1421ae8e0
+// @f4 0x1421ae8e0  Scaleform/gfx/GFx_ASUtils.cpp:465
 namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_ZERO {
 // src: PC_PDB_2019 0x1421ae8e0
 
@@ -370,7 +370,7 @@ double Scaleform::GFx::NumberUtil::NEGATIVE_ZERO()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_ZERO
 
-// @f4 0x1421ae900
+// @f4 0x1421ae900  Scaleform/gfx/GFx_ASUtils.cpp:461
 namespace ns_Scaleform_GFx_NumberUtil_NaN {
 // The 8-byte word that holds positive infinity.
 extern unsigned __int64 GFxNaN_Bytes;
@@ -393,7 +393,7 @@ double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NaN
 
-// @f4 0x1421ae920
+// @f4 0x1421ae920  Scaleform/gfx/GFx_ASUtils.cpp:462
 namespace ns_Scaleform_GFx_NumberUtil_POSITIVE_INFINITY {
 namespace Scaleform
 {
@@ -424,7 +424,7 @@ double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_POSITIVE_INFINITY
 
-// @f4 0x1421ae940
+// @f4 0x1421ae940  Scaleform/gfx/GFx_ASUtils.cpp:464
 namespace ns_Scaleform_GFx_NumberUtil_POSITIVE_ZERO {
 // src: PC_PDB_2019 0x1421ae940
 
@@ -454,7 +454,7 @@ double Scaleform::GFx::NumberUtil::POSITIVE_ZERO()
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_POSITIVE_ZERO
 
-// @f4 0x1421ae960
+// @f4 0x1421ae960  Scaleform/gfx/GFx_ASUtils.cpp:224
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_ReadHex {
 // src: PC_PDB_2019 0x1421ae960
 
@@ -514,7 +514,7 @@ unsigned short Scaleform::GFx::ASUtils::AS3::Formatter::ReadHex(const char*& pSt
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_ReadHex
 
-// @f4 0x1421aea50
+// @f4 0x1421aea50  Scaleform/kernel/SF_Std.h:488
 namespace ns_Scaleform_SFtoupper {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -529,7 +529,7 @@ int SFtoupper(int c)
 }
 }   // namespace ns_Scaleform_SFtoupper
 
-// @f4 0x1421aea60
+// @f4 0x1421aea60  Scaleform/gfx/GFx_ASUtils.cpp:28
 namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_String {
 namespace Scaleform {
 
@@ -575,7 +575,7 @@ unsigned long SkipWhiteSpace(String const& str)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_String
 
-// @f4 0x1421aeb00
+// @f4 0x1421aeb00  Scaleform/gfx/GFx_ASUtils.cpp:43
 namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char {
 // ?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z
 extern "C" unsigned long Scaleform_UTF8Util_DecodeNextChar_Advance0(char const** p);
@@ -609,7 +609,7 @@ char const* SkipWhiteSpace(char const* str, unsigned __int64 len)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char
 
-// @f4 0x1421af570
+// @f4 0x1421af570  Scaleform/gfx/GFx_ASUtils.cpp:323
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_Unescape {
 namespace Scaleform {
 
@@ -729,7 +729,7 @@ bool Formatter::Unescape(char const* psrc, unsigned __int64 length, Scaleform::S
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_Unescape
 
-// @f4 0x1421af810
+// @f4 0x1421af810  Scaleform/gfx/GFx_ASUtils.cpp:193
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_WriteHexWord {
 namespace Scaleform
 {
@@ -792,7 +792,7 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::WriteHexWord(unsigned short v)
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_WriteHexWord
 
-// @f4 0x1421af8c0
+// @f4 0x1421af8c0  Scaleform/gfx/GFx_ASUtils.cpp:737
 int Scaleform_GFx_NumberUtil_readDigit(char c)
 {
     if ((uint8_t)(c - 0x30) <= 9)

@@ -18,7 +18,7 @@
 #include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 #include "enums/Scaleform_Render_RBGenericImpl.h"
 
-// @f4 0x142145990
+// @f4 0x142145990  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
@@ -43,7 +43,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL(Holder* holde
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL
 
-// @f4 0x142145a60
+// @f4 0x142145a60  Scaleform/kernel/sf_alg.h:31
 namespace ns_Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget {
 struct RenderBuffer {
     virtual void unk00() = 0;
@@ -79,7 +79,7 @@ void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget(RenderBuffer
 }
 }   // namespace ns_Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_Render_RenderTarget
 
-// @f4 0x142145bf0
+// @f4 0x142145bf0  Scaleform/render/Render_Matrix2x4.h:111
 void Scaleform_Render_Matrix2x4_float_SetToAppend(void*);
 
 void* Scaleform_Render_Matrix2x4_float_ctor_D3D1x_HAL(void* apArg1)
@@ -88,7 +88,7 @@ void* Scaleform_Render_Matrix2x4_float_ctor_D3D1x_HAL(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142145c10
+// @f4 0x142145c10  Scaleform/render/Render_Matrix2x4.h:110
 void Scaleform_Render_Matrix2x4_float_SetToAppend_2(void*);
 
 void* Scaleform_Render_Matrix2x4_float_ctor_D3D1x_HAL_2(void* apArg1)
@@ -97,7 +97,7 @@ void* Scaleform_Render_Matrix2x4_float_ctor_D3D1x_HAL_2(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142145c70
+// @f4 0x142145c70  Scaleform/render/Render_Matrix3x4.h:123
 void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4(void*);
 
 void* Scaleform_Render_Matrix3x4_float_ctor_Matrix2x4(void* apArg1)
@@ -106,7 +106,7 @@ void* Scaleform_Render_Matrix3x4_float_ctor_Matrix2x4(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142145d00
+// @f4 0x142145d00  Scaleform/render/Render_Matrix4x4.h:133
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4(void*);
 
 void* Scaleform_Render_Matrix4x4_float_ctor_D3D1x_HAL(void* apArg1)
@@ -115,7 +115,7 @@ void* Scaleform_Render_Matrix4x4_float_ctor_D3D1x_HAL(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142145d20
+// @f4 0x142145d20  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_ctor {
 struct ID3D11DepthStencilView
 {
@@ -133,7 +133,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_ctor(ObjectSlot* slot, ID3D11De
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_ctor
 
-// @f4 0x142145da0
+// @f4 0x142145da0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_ctor {
 struct Object
 {
@@ -151,7 +151,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* 
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_ctor
 
-// @f4 0x142145e00
+// @f4 0x142145e00  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* source)
@@ -163,7 +163,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectS
     return destination;
 }
 
-// @f4 0x142145e40
+// @f4 0x142145e40  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* replacement)
@@ -174,7 +174,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(Objec
     return slot;
 }
 
-// @f4 0x142145e90
+// @f4 0x142145e90  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* replacement)
@@ -185,7 +185,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* s
     return slot;
 }
 
-// @f4 0x142145ee0
+// @f4 0x142145ee0  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2 {
 struct RenderBuffer {
     virtual void unk00();
@@ -210,7 +210,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2(Holder* hol
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_2
 
-// @f4 0x142145f20
+// @f4 0x142145f20  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_3 {
 namespace Scaleform {
 namespace Render {
@@ -238,7 +238,7 @@ Scaleform::Ptr<Scaleform::Render::RenderTarget>::Ptr(Scaleform::Render::RenderTa
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL_3
 
-// @f4 0x142145f70
+// @f4 0x142145f70  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -250,7 +250,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* desti
     return destination;
 }
 
-// @f4 0x1421460c0
+// @f4 0x1421460c0  Scaleform/render/render_shaderhal.h:109
 namespace ns_Scaleform_Render_ShaderHAL_ctor {
 // src: PC_PDB_2019 0x1421460c0
 // Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager,
@@ -375,7 +375,7 @@ void* Scaleform_Render_HAL_BlendStackEntry_ctor(BlendStackEntry* apArg1, Object*
 }
 }   // namespace ns_Scaleform_Render_HAL_BlendStackEntry_ctor
 
-// @f4 0x142146310
+// @f4 0x142146310  Scaleform/render/render_filtersle.h:38
 namespace ns_Scaleform_Render_BlurFilterState_ctor {
 extern "C" void* Scaleform_Render_Color_ctor(void*);
 extern "C" void vector_constructor_iterator(void*, size_t, int, void* (*)(void*));
@@ -417,7 +417,7 @@ BlurFilterState::BlurFilterState(int maxTex)
 }}
 }   // namespace ns_Scaleform_Render_BlurFilterState_ctor
 
-// @f4 0x142146590
+// @f4 0x142146590  Scaleform/render/d3d1x/D3D1x_HAL.cpp:55
 namespace ns_Scaleform_Render_D3D1x_HAL_ctor {
 struct HAL;
 
@@ -657,7 +657,7 @@ uint8_t * Scaleform_Render_MatrixState_ctor_D3D1x_HAL(uint8_t *self,uint8_t *a1)
 }
 }   // namespace ns_Scaleform_Render_MatrixState_ctor_D3D1x_HAL
 
-// @f4 0x142146f10
+// @f4 0x142146f10  Scaleform/render/Render_Sync.h:184
 namespace ns_Scaleform_Render_RenderSync_ctor {
 // Scaleform::Render::RenderSync vftable
 extern const void* const Scaleform_Render_RenderSync_vftable[];
@@ -781,7 +781,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_RenderSync_ctor
 
-// @f4 0x142146fa0
+// @f4 0x142146fa0  Scaleform/render/render_buffer.h:161
 namespace ns_Scaleform_Render_RenderTarget_ctor {
 // rewrite: vol (insights L0646)
 
@@ -961,7 +961,7 @@ void* Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL_2(RenderTargetEntry*
 }
 }   // namespace ns_Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL_2
 
-// @f4 0x142147170
+// @f4 0x142147170  Scaleform/render/render_events.h:82
 namespace ns_Scaleform_Render_ScopedRenderEvent_ctor {
 namespace Scaleform {
 class String
@@ -1117,7 +1117,7 @@ void Scaleform_ArrayData_dtor_HAL(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_HAL
 
-// @f4 0x1421474c0
+// @f4 0x1421474c0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_FilterStackEntry {
 struct Object1478a0;
 
@@ -1186,7 +1186,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Container* container)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FilterStackEntry
 
-// @f4 0x142147540
+// @f4 0x142147540  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_MaskStackEntry {
 struct Interface;
 struct Object1478a0;
@@ -1239,7 +1239,7 @@ void Scaleform_ArrayDataBase_dtor_MaskStackEntry(ItemListOwner* owner)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_MaskStackEntry
 
-// @f4 0x1421475b0
+// @f4 0x1421475b0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_RenderTargetEntry {
 struct Object;
 struct MemoryHeap;
@@ -1315,7 +1315,7 @@ void Scaleform_ArrayLH_dtor_HAL(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_HAL
 
-// @f4 0x1421476e0
+// @f4 0x1421476e0  Scaleform/kernel/sf_hash.h:1284
 namespace ns_Scaleform_Hash_dtor_SourceFormatHash {
 struct Object1478a0;
 
@@ -1365,7 +1365,7 @@ void Scaleform_Hash_dtor_SourceFormatHash(Table** self)
 }
 }   // namespace ns_Scaleform_Hash_dtor_SourceFormatHash
 
-// @f4 0x142147740
+// @f4 0x142147740  Scaleform/kernel/sf_hash.h:1414
 namespace ns_Scaleform_HashLH_dtor_SourceFormatHash {
 class MemoryHeap
 {
@@ -1453,7 +1453,7 @@ Hash::~HashLH()
 }
 }   // namespace ns_Scaleform_HashLH_dtor_SourceFormatHash
 
-// @f4 0x1421477a0
+// @f4 0x1421477a0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_SourceFormatHash {
 struct Object1478a0;
 
@@ -1503,7 +1503,7 @@ void Scaleform_HashSet_dtor_SourceFormatHash(Table** self)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_SourceFormatHash
 
-// @f4 0x142147800
+// @f4 0x142147800  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_SourceFormatHash {
 struct Object1478a0;
 
@@ -1553,7 +1553,7 @@ void Scaleform_HashSetBase_dtor_SourceFormatHash(Table** self)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_SourceFormatHash
 
-// @f4 0x142147860
+// @f4 0x142147860  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_BeginDisplayData {
 class MemoryHeap {
 public:
@@ -1601,7 +1601,7 @@ template class ListAllocBase<Render::Fence, 127, AllocatorLH<Render::Fence, 2> >
 }
 }   // namespace ns_Scaleform_ListAllocBase_dtor_BeginDisplayData
 
-// @f4 0x1421478a0
+// @f4 0x1421478a0  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_Fence {
 struct MemoryHeap {
     virtual void unk00();
@@ -1640,7 +1640,7 @@ void Scaleform_ListAllocBase_dtor_Fence(Node1478a0** handle)
 }
 }   // namespace ns_Scaleform_ListAllocBase_dtor_Fence
 
-// @f4 0x1421478e0
+// @f4 0x1421478e0  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_FenceFrame {
 class MemoryHeap {
 public:
@@ -1688,7 +1688,7 @@ template class ListAllocBase<Render::FenceImpl, 127, AllocatorLH_POD<Render::Fen
 }
 }   // namespace ns_Scaleform_ListAllocBase_dtor_FenceFrame
 
-// @f4 0x142147920
+// @f4 0x142147920  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_FenceImpl {
 struct Node
 {
@@ -1909,7 +1909,7 @@ void Scaleform_ListAllocLH_POD_Scaleform_Render_FenceImpl_127_2_dtor(Node** obje
 }
 }   // namespace ns_Scaleform_ListAllocLH_POD_Scaleform_Render_FenceImpl_127_2_dtor
 
-// @f4 0x142147a60
+// @f4 0x142147a60  Scaleform/render/render_containers.h:1531
 namespace ns_Scaleform_Render_MultiKeyCollection_dtor {
 struct Object;
 
@@ -1929,7 +1929,7 @@ void Scaleform_Render_MultiKeyCollection_dtor(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_dtor
 
-// @f4 0x142147aa0
+// @f4 0x142147aa0  Scaleform/render/render_containers.h:664
 namespace ns_Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_dtor {
 // src: PC_PDB_2019 0x142147aa0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method and template names, layouts of the stand-in types below)
@@ -2058,7 +2058,7 @@ void Scaleform_Render_ShaderHAL_dtor(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_dtor
 
-// @f4 0x142147d00
+// @f4 0x142147d00  Scaleform/render/render_shader.h:363
 namespace ns_Scaleform_Render_StaticShaderManager_dtor {
 struct FormatHashNode
 {
@@ -2174,7 +2174,7 @@ void Scaleform_Render_HAL_BlendStackEntry_dtor(BlendStackEntry* holder)
 }
 }   // namespace ns_Scaleform_Render_HAL_BlendStackEntry_dtor
 
-// @f4 0x142147dc0
+// @f4 0x142147dc0  Scaleform/render/render_buffer.h:240
 namespace ns_Scaleform_Render_DepthStencilBuffer_dtor {
 struct DepthStencilBuffer;
 struct RenderTargetData;
@@ -2306,7 +2306,7 @@ void Scaleform_Render_HAL_FilterStackEntry_dtor(FilterStackEntry *self)
 }
 }   // namespace ns_Scaleform_Render_HAL_FilterStackEntry_dtor
 
-// @f4 0x142147ed0
+// @f4 0x142147ed0  Scaleform/render/d3d1x/D3D1x_Shader.h:56
 namespace ns_Scaleform_Render_D3D1x_FragShader_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2336,7 +2336,7 @@ void Scaleform_Render_D3D1x_FragShader_dtor(FragShader* const object)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_dtor
 
-// @f4 0x142147f00
+// @f4 0x142147f00  Scaleform/render/d3d1x/D3D1x_HAL.cpp:59
 namespace ns_Scaleform_Render_D3D1x_HAL_dtor {
 
 extern uint8_t Scaleform_Render_D3D1x_HAL_vftable;
@@ -2511,7 +2511,7 @@ void Scaleform_Render_MatrixState_dtor(MatrixState* apArg1)
 }
 }   // namespace ns_Scaleform_Render_MatrixState_dtor
 
-// @f4 0x142148110
+// @f4 0x142148110  Scaleform/render/render_buffer.h:76
 namespace ns_Scaleform_Render_RenderBuffer_dtor {
 struct RenderBuffer;
 struct RenderTargetData;
@@ -2675,7 +2675,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_dtor
 
-// @f4 0x142148320
+// @f4 0x142148320  Scaleform/render/d3d1x/D3D1x_Shader.h:42
 namespace ns_Scaleform_Render_D3D1x_VertexShader_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2705,7 +2705,7 @@ void Scaleform_Render_D3D1x_VertexShader_dtor(VertexShader* const object)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShader_dtor
 
-// @f4 0x142148370
+// @f4 0x142148370  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_operator_assign {
 struct IUnknown
 {
@@ -2731,7 +2731,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_operator_assign(ObjectSlot* slo
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_operator_assign
 
-// @f4 0x1421483b0
+// @f4 0x1421483b0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11Device_operator_assign {
 struct IUnknown
 {
@@ -2757,7 +2757,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11Device_operator_assign(ObjectSlot* slot, IUnknow
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Device_operator_assign
 
-// @f4 0x1421483f0
+// @f4 0x1421483f0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11DeviceContext_operator_assign {
 struct IUnknown
 {
@@ -2783,7 +2783,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11DeviceContext_operator_assign(ObjectSlot* slot, 
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DeviceContext_operator_assign
 
-// @f4 0x142148430
+// @f4 0x142148430  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11Query_operator_assign {
 struct IUnknown
 {
@@ -2809,7 +2809,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11Query_operator_assign(ObjectSlot* slot, IUnknown
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Query_operator_assign
 
-// @f4 0x142148470
+// @f4 0x142148470  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_operator_assign {
 struct IUnknown
 {
@@ -2835,7 +2835,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_operator_assign(ObjectSlot* slo
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_operator_assign
 
-// @f4 0x1421484b0
+// @f4 0x1421484b0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
@@ -2857,7 +2857,7 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL
 
-// @f4 0x1421484f0
+// @f4 0x1421484f0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL {
 struct Fence
 {
@@ -2886,7 +2886,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL(Holder* h
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_D3D1x_HAL
 
-// @f4 0x142148540
+// @f4 0x142148540  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign_D3D1x_HAL {
 // src: PC_PDB_2019 0x142148540
 namespace Scaleform
@@ -2922,7 +2922,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign_D3D1x_HAL
 
-// @f4 0x142148580
+// @f4 0x142148580  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign_D3D1x_HAL_2 {
 struct Object;
 
@@ -2949,7 +2949,7 @@ void* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign(Object* 
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_operator_assign_D3D1x_HAL_2
 
-// @f4 0x1421485c0
+// @f4 0x1421485c0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign_D3D1x_HAL {
 // src: PC_PDB_2019 0x1421485c0
 namespace Scaleform
@@ -2982,7 +2982,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign_D3D1x_HAL
 
-// @f4 0x142148600
+// @f4 0x142148600  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign_D3D1x_HAL_2 {
 struct Object;
 struct Object2;
@@ -3015,7 +3015,7 @@ void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign_D3D1x_HAL_2
 
-// @f4 0x142148640
+// @f4 0x142148640  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
@@ -3037,7 +3037,7 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL
 
-// @f4 0x142148680
+// @f4 0x142148680  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2 {
 struct Object;
 struct RenderBuffer;
@@ -3083,7 +3083,7 @@ void* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2(Ob
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_2
 
-// @f4 0x1421486c0
+// @f4 0x1421486c0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3 {
 struct RenderBuffer
 {
@@ -3109,7 +3109,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HA
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL_3
 
-// @f4 0x142148700
+// @f4 0x142148700  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL {
 struct Object;
 struct Object2;
@@ -3142,7 +3142,7 @@ void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL(Ob
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL
 
-// @f4 0x142148740
+// @f4 0x142148740  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2 {
 struct Object;
 
@@ -3169,7 +3169,7 @@ void* Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2(
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_D3D1x_HAL_2
 
-// @f4 0x142148780
+// @f4 0x142148780  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HAL {
 struct Object;
 
@@ -3196,7 +3196,7 @@ void* Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HA
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_HAL
 
-// @f4 0x1421487c0
+// @f4 0x1421487c0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign_D3D1x_HAL {
 // src: PC_PDB_2019 0x1421487c0
 namespace Scaleform
@@ -3232,7 +3232,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign_D3D1x_HAL
 
-// @f4 0x142148800
+// @f4 0x142148800  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_operator_assign_D3D1x_HAL_2 {
 struct Object;
 
@@ -4499,14 +4499,14 @@ void* Scaleform_Render_RenderTarget_scalar_deleting_dtor(RenderTarget* apArg1, i
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_scalar_deleting_dtor
 
-// @f4 0x142149d10
+// @f4 0x142149d10  Scaleform/render/render_buffer.h:79
 
 int Scaleform_Render_RenderBuffer_AddRef(RefCounted* object)
 {
     return _InterlockedIncrement(&object->refCount) - 1;
 }
 
-// @f4 0x142149d20
+// @f4 0x142149d20  Scaleform/render/Render_Sync.h:263
 namespace ns_Scaleform_Render_FenceWrapperList_Alloc {
 // src: PC_PDB_2019 0x142149d20
 // Scaleform::Render::FenceWrapperList::Alloc: reuse a pooled fence wrapper if there is one, otherwise make a new one;
@@ -4602,7 +4602,7 @@ FenceWrapper* FenceWrapperList::Alloc()
 }
 }   // namespace ns_Scaleform_Render_FenceWrapperList_Alloc
 
-// @f4 0x142149e70
+// @f4 0x142149e70  Scaleform/render/d3d1x/d3d1x_sync.h:177
 namespace ns_Scaleform_Render_D3D1x_RenderSync_BeginFrame {
 struct RenderSync;
 
@@ -4634,7 +4634,7 @@ void Scaleform_Render_D3D1x_RenderSync_BeginFrame(RenderSync* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_BeginFrame
 
-// @f4 0x142149f20
+// @f4 0x142149f20  Scaleform/render/render_shaderhal.h:116
 extern uint64_t Scaleform_Render_HAL_BeginScene(void);
 extern void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(uint64_t);
 extern void Scaleform_Render_D3D1x_ShaderManager_BeginScene(uint64_t);
@@ -4652,7 +4652,7 @@ uint8_t Scaleform_Render_ShaderHAL_BeginScene(int64_t self)
   return 1;
 }
 
-// @f4 0x142149f60
+// @f4 0x142149f60  Scaleform/render/d3d1x/D3D1x_HAL.cpp:261
 namespace ns_Scaleform_Render_D3D1x_HAL_BeginScene {
 struct HAL;
 struct ID3D11DeviceContext;
@@ -4788,19 +4788,19 @@ bool Scaleform_Render_D3D1x_HAL_BeginScene(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_BeginScene
 
-// @f4 0x14214a000
+// @f4 0x14214a000  Scaleform/render/render_profiler.h:92
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileModifier_BeginScene() {
 }
 
-// @f4 0x14214a010
+// @f4 0x14214a010  Scaleform/render/Render_Sync.h:208
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_RenderSync_CheckWraparound()
 {
     return false;
 }
 
-// @f4 0x14214a020
+// @f4 0x14214a020  Scaleform/kernel/sf_hash.h:1244
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_SourceFormatHash {
 struct Object;
 
@@ -4816,7 +4816,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_SourceFormatHash(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_SourceFormatHash
 
-// @f4 0x14214a030
+// @f4 0x14214a030  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_Clear {
 struct Object;
 
@@ -4837,7 +4837,7 @@ void Scaleform_Ptr_Scaleform_Render_RenderBufferManager_Clear(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_Clear
 
-// @f4 0x14214a060
+// @f4 0x14214a060  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_Clear {
 struct Object;
 
@@ -4858,7 +4858,7 @@ void Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_Clear(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_Clear
 
-// @f4 0x14214a110
+// @f4 0x14214a110  Scaleform/kernel/sf_allocator.h:338
 namespace ns_Scaleform_ConstructorMov_ConstructArray_HAL {
 void Scaleform_Render_MatrixState_ctor_Render_HAL(void* object);
 
@@ -4997,7 +4997,7 @@ void Scaleform_ConstructorMov_ConstructArray_HAL(Element* p, uint64_t count)
 }
 }   // namespace ns_Scaleform_ConstructorMov_ConstructArray_HAL
 
-// @f4 0x14214a380
+// @f4 0x14214a380  Scaleform/render/d3d1x/D3D1x_HAL.cpp:723
 namespace ns_Scaleform_Render_D3D1x_HAL_CreateRenderTarget_Texture {
 struct ID3D11View;
 struct RenderBuffer;
@@ -5198,7 +5198,7 @@ RenderBuffer* Scaleform_Render_D3D1x_HAL_CreateRenderTarget(HAL* hal, Texture* t
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_CreateRenderTarget_Texture
 
-// @f4 0x14214a620
+// @f4 0x14214a620  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct {
 struct Interface;
 
@@ -5233,7 +5233,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct(Blen
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_Destruct
 
-// @f4 0x14214a770
+// @f4 0x14214a770  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_MaskStackEntry {
 namespace Scaleform
 {
@@ -5298,7 +5298,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_MaskStackEntry
 
-// @f4 0x14214b810
+// @f4 0x14214b810  Scaleform/render/render_shaderhal.h:61
 namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyChannel {
 struct Object;
 
@@ -5369,7 +5369,7 @@ void Scaleform_Render_ShaderHAL_DrawableCopyChannel(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyChannel
 
-// @f4 0x14214c440
+// @f4 0x14214c440  Scaleform/render/d3d1x/d3d1x_sync.h:189
 namespace ns_Scaleform_Render_D3D1x_RenderSync_EndFrame {
 namespace Scaleform {
 
@@ -5465,7 +5465,7 @@ bool RenderSync::EndFrame()
 } } }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_EndFrame
 
-// @f4 0x14214c4b0
+// @f4 0x14214c4b0  Scaleform/render/render_shaderhal.h:127
 extern uint64_t Scaleform_Render_HAL_EndScene(void);
 extern void Scaleform_Render_D3D1x_ShaderManager_EndScene(uint64_t);
 
@@ -5481,7 +5481,7 @@ uint8_t Scaleform_Render_ShaderHAL_EndScene(int64_t self)
   return 1;
 }
 
-// @f4 0x14214c4e0
+// @f4 0x14214c4e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:280
 namespace ns_Scaleform_Render_D3D1x_HAL_EndScene {
 struct ID3D11View {
     virtual long __stdcall QueryInterface(const void* riid, void** ppv);
@@ -5552,7 +5552,7 @@ bool HAL::EndScene()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_EndScene
 
-// @f4 0x14214c5a0
+// @f4 0x14214c5a0  Scaleform/render/Render_Sync.h:279
 namespace ns_Scaleform_Render_FenceWrapperList_Free {
 namespace Scaleform
 {
@@ -5619,14 +5619,14 @@ void Scaleform::Render::FenceWrapperList::Free(Scaleform::Render::FenceWrapper* 
 }
 }   // namespace ns_Scaleform_Render_FenceWrapperList_Free
 
-// @f4 0x14214c640
+// @f4 0x14214c640  Scaleform/render/render_profiler.h:82
 // Scaleform_Render_ProfileModifier_GetBlendMode: returns its third 32-bit argument.
 int Scaleform_Render_ProfileModifier_GetBlendMode(int a, int b, int c)
 {
     return c;
 }
 
-// @f4 0x14214c650
+// @f4 0x14214c650  Scaleform/render/render_profiler.h:254
 namespace ns_Scaleform_Render_ProfileViews_GetBlendMode {
 // src: RTTI — MonitorAPO lives in an anonymous namespace in the game's type info.
 namespace {
@@ -5645,7 +5645,7 @@ int MonitorAPO::Scaleform_Render_ProfileViews_GetBlendMode(int mode)
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetBlendMode
 
-// @f4 0x14214c660
+// @f4 0x14214c660  Scaleform/render/d3d1x/D3D1x_HAL.h:141
 namespace ns_Scaleform_Render_D3D1x_HAL_GetBlendType {
 namespace Scaleform {
 namespace Render {
@@ -5697,14 +5697,14 @@ unsigned HAL::GetBlendType(BlendMode blendMode, ColorWriteMode writeMode, bool s
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetBlendType
 
-// @f4 0x14214c680
+// @f4 0x14214c680  Scaleform/render/Render_Color.h:246
 // Scaleform_Render_Color_GetBlue: returns the byte value stored at the given address.
 unsigned char Scaleform_Render_Color_GetBlue(const unsigned char* value)
 {
     return *value;
 }
 
-// @f4 0x14214c690
+// @f4 0x14214c690  Scaleform/render/render_buffer.h:114
 namespace ns_Scaleform_Render_RenderBuffer_GetBufferSize {
 struct RenderBuffer
 {
@@ -5719,7 +5719,7 @@ void* RenderBuffer::Scaleform_Render_RenderBuffer_GetBufferSize()
 }
 }   // namespace ns_Scaleform_Render_RenderBuffer_GetBufferSize
 
-// @f4 0x14214c6a0
+// @f4 0x14214c6a0  Scaleform/render/Render_Primitive.h:1200
 namespace ns_Scaleform_Render_ComplexMesh_GetCacheItem {
 struct ComplexMesh;
 
@@ -5737,7 +5737,7 @@ void* ComplexMesh::GetCacheItem()
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetCacheItem
 
-// @f4 0x14214c6b0
+// @f4 0x14214c6b0  Scaleform/render/Render_Primitive.h:1094
 namespace ns_Scaleform_Render_PrimitiveBatch_GetCacheItem {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
@@ -5788,7 +5788,7 @@ void * PrimitiveBatch::Scaleform_Render_PrimitiveBatch_GetCacheItem()
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetCacheItem
 
-// @f4 0x14214c6c0
+// @f4 0x14214c6c0  Scaleform/render/Render_Primitive.h:1280
 namespace ns_Scaleform_Render_CacheablePrimitive_GetCacheState {
 namespace Scaleform {
 namespace Render {
@@ -5819,7 +5819,7 @@ CacheablePrimitive::CacheState CacheablePrimitive::GetCacheState() const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_GetCacheState
 
-// @f4 0x14214c6d0
+// @f4 0x14214c6d0  Scaleform/kernel/sf_array.h:68
 namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetCapacity {
 // src: PC_PDB_2019 0x14214c6d0
 struct ArrayConstPolicy
@@ -5833,19 +5833,19 @@ unsigned __int64 Scaleform_ArrayConstPolicy_0_8_1_GetCapacity(const ArrayConstPo
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetCapacity
 
-// @f4 0x14214c6e0
+// @f4 0x14214c6e0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_BlendStackEntry(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x14214c6f0
+// @f4 0x14214c6f0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_RenderTargetEntry(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x14214c700
+// @f4 0x14214c700  Scaleform/render/render_profiler.h:81
 namespace ns_Scaleform_Render_ProfileModifier_GetClearColor {
 struct Object;
 struct Object2;
@@ -5868,7 +5868,7 @@ Object2* Scaleform_Render_ProfileModifier_GetClearColor(void* apArg1, Object2* a
 }
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetClearColor
 
-// @f4 0x14214c710
+// @f4 0x14214c710  Scaleform/render/render_profiler.h:253
 namespace ns_Scaleform_Render_ProfileViews_GetClearColor {
 struct Object;
 struct Object2;
@@ -5891,7 +5891,7 @@ Object2* Scaleform_Render_ProfileViews_GetClearColor(void* apArg1, Object2* apAr
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetClearColor
 
-// @f4 0x14214c720
+// @f4 0x14214c720  Scaleform/render/render_profiler.h:84
 namespace ns_Scaleform_Render_ProfileModifier_GetColor {
 struct Object;
 struct Object2;
@@ -5914,7 +5914,7 @@ Object2* Scaleform_Render_ProfileModifier_GetColor(void* apArg1, Object2* apArg2
 }
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetColor
 
-// @f4 0x14214c730
+// @f4 0x14214c730  Scaleform/render/render_profiler.h:256
 namespace ns_Scaleform_Render_ProfileViews_GetColor {
 struct Object;
 struct Object2;
@@ -5937,7 +5937,7 @@ Object2* Scaleform_Render_ProfileViews_GetColor(void* apArg1, Object2* apArg2, O
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetColor
 
-// @f4 0x14214c740
+// @f4 0x14214c740  Scaleform/render/render_profiler.h:252
 namespace ns_Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL {
 // An object whose second word is handed out by address.
 struct ProfileViews
@@ -5953,7 +5953,7 @@ uint64_t* Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL(Prof
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL
 
-// @f4 0x14214c750
+// @f4 0x14214c750  Scaleform/render/render_profiler.h:251
 namespace ns_Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL_2 {
 // An object whose second word is handed out by address.
 struct ProfileViews
@@ -5969,7 +5969,7 @@ uint64_t* Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL_2(Pr
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetCurrentProfileModifier_D3D1x_HAL_2
 
-// @f4 0x14214c760
+// @f4 0x14214c760  Scaleform/render/d3d1x/D3D1x_Shader.h:106
 namespace ns_Scaleform_Render_D3D1x_ShaderInterface_GetCurrentShaders {
 struct ShaderInterface;
 
@@ -5987,7 +5987,7 @@ void* ShaderInterface::GetCurrentShaders()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_GetCurrentShaders
 
-// @f4 0x14214c770
+// @f4 0x14214c770  Scaleform/render/Render_MatrixPool.h:361
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetCxform {
 namespace Scaleform {
 
@@ -6056,7 +6056,7 @@ const Cxform& MatrixPoolImpl::HMatrix::GetCxform() const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetCxform
 
-// @f4 0x14214c7b0
+// @f4 0x14214c7b0  Scaleform/render/render_profiler.h:86
 namespace ns_Scaleform_Render_ProfileModifier_GetCxform {
 // src: PC_PDB_2019 0x14214c7b0
 // Scaleform::Render::ProfileViews::GetCxform
@@ -6086,7 +6086,7 @@ Scaleform::Render::Cxform Scaleform::Render::ProfileViews::GetCxform(Scaleform::
 }
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetCxform
 
-// @f4 0x14214c7d0
+// @f4 0x14214c7d0  Scaleform/render/render_profiler.h:258
 namespace ns_Scaleform_Render_ProfileViews_GetCxform {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -6111,7 +6111,7 @@ Cxform ProfileViews::GetCxform(const Cxform& cx) const
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetCxform
 
-// @f4 0x14214c7f0
+// @f4 0x14214c7f0  Scaleform/render/Render_MatrixPool.h:242
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(int64_t self)
@@ -6121,7 +6121,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(int64_t self)
          0x10 + self;
 }
 
-// @f4 0x14214c820
+// @f4 0x14214c820  Scaleform/render/Render_MatrixPool.h:271
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetCxformPtr {
 extern const uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[16][5];  // per-format element offsets, in 16-byte units
 
@@ -6158,7 +6158,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetCxformPtr
 
-// @f4 0x14214c850
+// @f4 0x14214c850  Scaleform/render/Render_MatrixPool.h:237
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t self,int index)
@@ -6169,7 +6169,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t self,int inde
               4) + 0x10 + self;
 }
 
-// @f4 0x14214c880
+// @f4 0x14214c880  Scaleform/render/Render_MatrixPool.h:235
 struct Obj
 {
     char pad[16];
@@ -6182,7 +6182,7 @@ void* Obj::Scaleform_Render_MatrixPoolImpl_DataHeader_GetDataStart()
     return &f;
 }
 
-// @f4 0x14214c890
+// @f4 0x14214c890  Scaleform/render/Render_HAL.h:401
 namespace ns_Scaleform_Render_HAL_GetDisplayPass {
 namespace Scaleform { namespace Render {
 
@@ -6205,14 +6205,14 @@ DisplayPass HAL::GetDisplayPass() const { return CurrentPass; }
 } }
 }   // namespace ns_Scaleform_Render_HAL_GetDisplayPass
 
-// @f4 0x14214c8a0
+// @f4 0x14214c8a0  Scaleform/render/render_profiler.h:246
 // Fixed result: always reports four.
 int Scaleform_Render_ProfileViews_GetDrawMode()
 {
     return 4;
 }
 
-// @f4 0x14214c8b0
+// @f4 0x14214c8b0  Scaleform/render/d3d1x/D3D1x_Shader.h:137
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -6225,7 +6225,7 @@ int BGSActionData::Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags() 
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags
 
-// @f4 0x14214c8c0
+// @f4 0x14214c8c0  Scaleform/render/Render_MatrixPool.h:247
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetElementInfo {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -6259,7 +6259,7 @@ const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo& Scalefo
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetElementInfo
 
-// @f4 0x14214c8e0
+// @f4 0x14214c8e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:1039
 namespace ns_Scaleform_Render_D3D1x_HAL_GetEvent {
 namespace Scaleform {
 namespace Render {
@@ -6283,7 +6283,7 @@ Scaleform::Render::RenderEvent& Scaleform_Render_D3D1x_HAL_GetEvent(Scaleform::R
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetEvent
 
-// @f4 0x14214c8f0
+// @f4 0x14214c8f0  Scaleform/render/Render_Primitive.h:940
 namespace ns_Scaleform_Render_Primitive_GetFill {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
@@ -6334,7 +6334,7 @@ void * Primitive::Scaleform_Render_Primitive_GetFill()
 }
 }   // namespace ns_Scaleform_Render_Primitive_GetFill
 
-// @f4 0x14214c900
+// @f4 0x14214c900  Scaleform/render/Render_Primitive.h:1199
 namespace ns_Scaleform_Render_ComplexMesh_GetFillMatrixCache {
 struct ComplexMesh;
 
@@ -6352,7 +6352,7 @@ void* ComplexMesh::GetFillMatrixCache()
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetFillMatrixCache
 
-// @f4 0x14214c910
+// @f4 0x14214c910  Scaleform/render/Render_Primitive.h:680
 namespace ns_Scaleform_Render_PrimitiveFill_GetFillMode {
 // src: PC_PDB_2019 0x14214c910
 
@@ -6418,7 +6418,7 @@ ImageFillMode PrimitiveFill::GetFillMode(unsigned int index) const
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetFillMode
 
-// @f4 0x14214c920
+// @f4 0x14214c920  Scaleform/render/Render_Primitive.h:1197
 namespace ns_Scaleform_Render_ComplexMesh_GetFillRecordCount {
 // src: PC_PDB_2019 0x14214c920
 
@@ -6454,7 +6454,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetFillRecordCount
 
-// @f4 0x14214c930
+// @f4 0x14214c930  Scaleform/render/Render_Primitive.h:1196
 namespace ns_Scaleform_Render_ComplexMesh_GetFillRecords {
 struct ComplexMesh;
 
@@ -6472,7 +6472,7 @@ void* ComplexMesh::GetFillRecords()
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetFillRecords
 
-// @f4 0x14214c940
+// @f4 0x14214c940  Scaleform/render/render_profiler.h:83
 namespace ns_Scaleform_Render_ProfileModifier_GetFillType {
 // src: PC_PDB_2019 0x14214c940
 namespace Scaleform {
@@ -6504,7 +6504,7 @@ PrimitiveFillType ProfileModifier::GetFillType(DrawModeType, PrimitiveFillType f
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ProfileModifier_GetFillType
 
-// @f4 0x14214c950
+// @f4 0x14214c950  Scaleform/render/render_profiler.h:255
 namespace ns_Scaleform_Render_ProfileViews_GetFillType {
 // src: RTTI — MonitorAPO lives in an anonymous namespace in the game's type info.
 namespace {
@@ -6523,7 +6523,7 @@ int MonitorAPO::Scaleform_Render_ProfileViews_GetFillType(int fill)
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetFillType
 
-// @f4 0x14214c960
+// @f4 0x14214c960  Scaleform/render/render_shader.h:1002
 namespace ns_Scaleform_Render_StaticShaderManager_GetFilterPasses {
 namespace Scaleform
 {
@@ -6780,7 +6780,7 @@ unsigned int StaticShaderManager<D3D1x::ShaderDesc, D3D1x::VertexShaderDesc, D3D
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetFilterPasses
 
-// @f4 0x14214cd60
+// @f4 0x14214cd60  Scaleform/render/render_shaderhal.h:137
 namespace ns_Scaleform_Render_ShaderHAL_GetMaximumBatchCount {
 extern bool Scaleform_Render_ShaderHAL_warned;
 
@@ -6908,7 +6908,7 @@ unsigned int Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManage
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_GetMaximumBatchCount
 
-// @f4 0x14214ce00
+// @f4 0x14214ce00  Scaleform/render/d3d1x/D3D1x_HAL.h:189
 namespace ns_Scaleform_Render_D3D1x_HAL_GetMeshCache {
 struct HAL;
 
@@ -6925,7 +6925,7 @@ void* Scaleform_Render_D3D1x_HAL_GetMeshCache(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetMeshCache
 
-// @f4 0x14214ce10
+// @f4 0x14214ce10  Scaleform/render/Render_Primitive.h:947
 // Object whose 32-bit value lives at offset 0x48.
 struct Scaleform_Render_Primitive_GetMeshCount_Object {
     uint8_t reserved[0x48];
@@ -6937,7 +6937,7 @@ uint32_t Scaleform_Render_Primitive_GetMeshCount(Scaleform_Render_Primitive_GetM
     return object->value;
 }
 
-// @f4 0x14214ce20
+// @f4 0x14214ce20  Scaleform/render/Render_Primitive.h:1090
 namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshCount {
 // src: PC_PDB_2019 0x14214ce20
 namespace Scaleform {
@@ -6955,7 +6955,7 @@ unsigned int Scaleform::Render::PrimitiveBatch::GetMeshCount() const
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshCount
 
-// @f4 0x14214ce30
+// @f4 0x14214ce30  Scaleform/render/Render_Primitive.h:1086
 namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshIndex {
 // src: PC_PDB_2019 0x14214ce30
 namespace Scaleform {
@@ -6973,7 +6973,7 @@ unsigned int Scaleform::Render::PrimitiveBatch::GetMeshIndex() const
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshIndex
 
-// @f4 0x14214ce40
+// @f4 0x14214ce40  Scaleform/kernel/sf_array.h:64
 namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -6986,7 +6986,7 @@ int BGSActionData::Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity() {
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity
 
-// @f4 0x14214ce50
+// @f4 0x14214ce50  Scaleform/render/Render_Primitive.h:1113
 namespace ns_Scaleform_Render_PrimitiveBatch_GetNext {
 class EnchantmentItem;
 
@@ -7009,7 +7009,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_PrimitiveBatch_
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetNext
 
-// @f4 0x14214ce60
+// @f4 0x14214ce60  Scaleform/render/render_shader.h:371
 namespace ns_Scaleform_Render_StaticShaderManager_GetNumberOfUniforms {
 namespace Scaleform { namespace Render {
 namespace D3D1x { class ShaderDesc; class VertexShaderDesc; class Uniform; class ShaderInterface; class Texture; }
@@ -7019,7 +7019,7 @@ template<> unsigned int StaticShaderManager<D3D1x::ShaderDesc,D3D1x::VertexShade
 } }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetNumberOfUniforms
 
-// @f4 0x14214ce70
+// @f4 0x14214ce70  Scaleform/render/Render_HAL.h:335
 namespace ns_Scaleform_Render_HAL_GetOrientationMatrix {
 struct Matrix4
 {
@@ -7041,7 +7041,7 @@ Matrix4* Scaleform_Render_HAL_GetOrientationMatrix(Source* source, Matrix4* out)
 }
 }   // namespace ns_Scaleform_Render_HAL_GetOrientationMatrix
 
-// @f4 0x14214cec0
+// @f4 0x14214cec0  Scaleform/render/render_shader.h:136
 namespace ns_Scaleform_Render_ShaderInterfaceBase_GetParameterStage {
 // Scaleform_Render_ShaderInterfaceBase_GetParameterStage: 141 bytes.
 // Real name (PC_PDB_2019): Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform,Scaleform::Render::D3D1x::ShaderPair>::GetParameterStage
@@ -7120,7 +7120,7 @@ unsigned int ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::GetParamete
 } }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_GetParameterStage
 
-// @f4 0x14214cf50
+// @f4 0x14214cf50  Scaleform/render/Render_Filters.h:100
 namespace ns_Scaleform_Render_BlurFilterImpl_GetParams {
 struct BlurFilterImpl
 {
@@ -7135,7 +7135,7 @@ void* BlurFilterImpl::Scaleform_Render_BlurFilterImpl_GetParams()
 }
 }   // namespace ns_Scaleform_Render_BlurFilterImpl_GetParams
 
-// @f4 0x14214cf60
+// @f4 0x14214cf60  Scaleform/render/render_profiler.h:244
 namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7148,7 +7148,7 @@ int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag() {
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag
 
-// @f4 0x14214cf70
+// @f4 0x14214cf70  Scaleform/render/render_profiler.h:241
 namespace ns_Scaleform_Render_ProfileViews_GetProfileMode {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7161,7 +7161,7 @@ int BGSActionData::Scaleform_Render_ProfileViews_GetProfileMode() {
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileMode
 
-// @f4 0x14214cf80
+// @f4 0x14214cf80  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_ID3D11Buffer_GetPtr {
 namespace Scaleform {
 namespace Render {
@@ -7192,7 +7192,7 @@ Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>::GetPtr() const
 template class Scaleform::Ptr<Scaleform::Render::D3D1x::FenceWrapper>;
 }   // namespace ns_Scaleform_Ptr_ID3D11Buffer_GetPtr
 
-// @f4 0x14214cf90
+// @f4 0x14214cf90  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_BlendPrimitive_GetPtr {
 // src: PC_PDB_2019 0x14214cf90
 
@@ -7227,7 +7227,7 @@ T* Scaleform::Ptr<T>::GetPtr() const
 template class Scaleform::Ptr<Scaleform::Render::BlendPrimitive>;
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_BlendPrimitive_GetPtr
 
-// @f4 0x14214cfa0
+// @f4 0x14214cfa0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_GetPtr {
 // src: PC_PDB_2019 0x14214cfa0
 // Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
@@ -7244,7 +7244,7 @@ TextureManager* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_GetPtr(const P
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_GetPtr
 
-// @f4 0x14214cfb0
+// @f4 0x14214cfb0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_GetPtr {
 namespace Scaleform {
 namespace Render {
@@ -7268,7 +7268,7 @@ T* Ptr<T>::GetPtr() const {
 template class Scaleform::Ptr<Scaleform::Render::FilterPrimitive>;
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_GetPtr
 
-// @f4 0x14214cfc0
+// @f4 0x14214cfc0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr {
 // src: PC_PDB_2019 0x14214cfc0
 // Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
@@ -7304,7 +7304,7 @@ void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr(const void* pTh
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr
 
-// @f4 0x14214cfd0
+// @f4 0x14214cfd0  Scaleform/render/Render_Queue.h:221
 // An object whose second word is handed out by address.
 struct RenderQueueProcessor
 {
@@ -7319,7 +7319,7 @@ uint64_t* RenderQueueProcessor::GetQueueCachesRef()
     return &unk08;
 }
 
-// @f4 0x14214cfe0
+// @f4 0x14214cfe0  Scaleform/render/Render_Color.h:511
 namespace ns_Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL {
 namespace Scaleform
 {
@@ -7401,7 +7401,7 @@ void Color::GetRGBAFloat(float* pr, float* pg, float* pb, float* pa) const
 }
 }   // namespace ns_Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL
 
-// @f4 0x14214d080
+// @f4 0x14214d080  Scaleform/render/Render_Color.h:517
 extern void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2(uint64_t self,int64_t prgba)
@@ -7410,7 +7410,7 @@ void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2(uint64_t self,int64_t prgba
   return;
 }
 
-// @f4 0x14214d110
+// @f4 0x14214d110  Scaleform/render/Render_HAL.h:617
 namespace ns_Scaleform_Render_HAL_GetRQCacheInterface {
 struct HAL;
 
@@ -7427,7 +7427,7 @@ void* Scaleform_Render_HAL_GetRQCacheInterface(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRQCacheInterface
 
-// @f4 0x14214d120
+// @f4 0x14214d120  Scaleform/render/Render_HAL.h:618
 namespace ns_Scaleform_Render_HAL_GetRQProcessor {
 struct HAL;
 
@@ -7444,7 +7444,7 @@ void* Scaleform_Render_HAL_GetRQProcessor(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRQProcessor
 
-// @f4 0x14214d130
+// @f4 0x14214d130  Scaleform/kernel/SF_RefCount.h:527
 namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_GetRawRef {
 struct ID3D11View
 {
@@ -7477,7 +7477,7 @@ template class Ptr<ID3D11RenderTargetView>;
 // src: PC_PDB_2019 0x14214d130
 }   // namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_GetRawRef
 
-// @f4 0x14214d140
+// @f4 0x14214d140  Scaleform/kernel/SF_RefCount.h:527
 namespace ns_Scaleform_Ptr_ID3D11Query_GetRawRef {
 struct ID3D11Query;
 
@@ -7499,7 +7499,7 @@ ID3D11Query*& Scaleform::Ptr<ID3D11Query>::GetRawRef()
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Query_GetRawRef
 
-// @f4 0x14214d150
+// @f4 0x14214d150  Scaleform/kernel/SF_RefCount.h:527
 namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_GetRawRef {
 struct ID3D11Resource;
 struct ID3D11Texture2D;
@@ -7523,7 +7523,7 @@ public:
 template class Scaleform::Ptr<ID3D11Texture2D>;
 }   // namespace ns_Scaleform_Ptr_ID3D11RenderTargetView_GetRawRef
 
-// @f4 0x14214d160
+// @f4 0x14214d160  Scaleform/kernel/SF_RefCount.h:527
 namespace ns_Scaleform_Ptr_ID3D11Texture2D_GetRawRef {
 // Minimal stand-ins for the Direct3D types; only the pointer's shape matters here.
 struct ID3D11Resource {};
@@ -7547,7 +7547,7 @@ public:
 template class Scaleform::Ptr<ID3D11Texture2D>;
 }   // namespace ns_Scaleform_Ptr_ID3D11Texture2D_GetRawRef
 
-// @f4 0x14214d170
+// @f4 0x14214d170  Scaleform/render/render_buffer.h:174
 namespace ns_Scaleform_Render_RenderTarget_GetRect {
 struct RenderTarget
 {
@@ -7562,7 +7562,7 @@ void* RenderTarget::GetRect()
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_GetRect
 
-// @f4 0x14214d180
+// @f4 0x14214d180  Scaleform/render/Render_Color.h:244
 namespace ns_Scaleform_Render_Color_GetRed {
 struct Color
 {
@@ -7577,7 +7577,7 @@ unsigned char Color::Scaleform_Render_Color_GetRed()
 }
 }   // namespace ns_Scaleform_Render_Color_GetRed
 
-// @f4 0x14214d190
+// @f4 0x14214d190  Scaleform/kernel/SF_RefCount.h:87
 namespace ns_Scaleform_RefCountImplCore_GetRefCount {
 // src: PC_PDB_2019 0x14214d190
 namespace Scaleform {
@@ -7593,7 +7593,7 @@ int Scaleform::RefCountImplCore::GetRefCount() const
 }
 }   // namespace ns_Scaleform_RefCountImplCore_GetRefCount
 
-// @f4 0x14214d1a0
+// @f4 0x14214d1a0  Scaleform/render/Render_HAL.h:348
 namespace ns_Scaleform_Render_HAL_GetRenderBufferManager {
 struct HAL;
 
@@ -7610,7 +7610,7 @@ void* Scaleform_Render_HAL_GetRenderBufferManager(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRenderBufferManager
 
-// @f4 0x14214d1b0
+// @f4 0x14214d1b0  Scaleform/render/d3d1x/D3D1x_HAL.h:190
 namespace ns_Scaleform_Render_D3D1x_HAL_GetRenderSync {
 struct HAL;
 
@@ -7627,7 +7627,7 @@ void* Scaleform_Render_D3D1x_HAL_GetRenderSync(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetRenderSync
 
-// @f4 0x14214d1c0
+// @f4 0x14214d1c0  Scaleform/render/Render_HAL.h:622
 namespace ns_Scaleform_Render_HAL_GetRenderSync {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7640,7 +7640,7 @@ int BGSActionData::Scaleform_Render_HAL_GetRenderSync() {
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRenderSync
 
-// @f4 0x14214d1d0
+// @f4 0x14214d1d0  Scaleform/render/render_shader.h:366
 namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7653,7 +7653,7 @@ int BGSActionData::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion
 
-// @f4 0x14214d1e0
+// @f4 0x14214d1e0  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_BlendStackEntry {
 class EnchantmentItem;
 
@@ -7676,7 +7676,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Blen
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_BlendStackEntry
 
-// @f4 0x14214d1f0
+// @f4 0x14214d1f0  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_ComplexMesh {
 class EnchantmentItem;
 
@@ -7699,7 +7699,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Comp
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_ComplexMesh
 
-// @f4 0x14214d200
+// @f4 0x14214d200  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_Primitive {
 class EnchantmentItem;
 
@@ -7722,7 +7722,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Prim
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_Primitive
 
-// @f4 0x14214d210
+// @f4 0x14214d210  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_RenderTargetEntry {
 class EnchantmentItem;
 
@@ -7745,7 +7745,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Rend
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_RenderTargetEntry
 
-// @f4 0x14214d220
+// @f4 0x14214d220  Scaleform/render/render_containers.h:1490
 namespace ns_Scaleform_Render_StrideArray_GetSize {
 class EnchantmentItem;
 
@@ -7768,7 +7768,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_StrideArray_Get
 }
 }   // namespace ns_Scaleform_Render_StrideArray_GetSize
 
-// @f4 0x14214d230
+// @f4 0x14214d230  Scaleform/render/render_buffer.h:188
 int * Scaleform_Render_RenderTarget_GetSize(int64_t argument1,int *argument2)
 {
   *argument2 = *(int *)(argument1 + 0x38) - *(int *)(argument1 + 0x30);
@@ -7776,7 +7776,7 @@ int * Scaleform_Render_RenderTarget_GetSize(int64_t argument1,int *argument2)
   return argument2;
 }
 
-// @f4 0x14214d250
+// @f4 0x14214d250  Scaleform/render/Render_Primitive.h:678
 namespace ns_Scaleform_Render_PrimitiveFill_GetSolidColor {
 struct Object;
 struct Object2;
@@ -7800,14 +7800,14 @@ Object2* Scaleform_Render_PrimitiveFill_GetSolidColor(Object* apArg1, Object2* a
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetSolidColor
 
-// @f4 0x14214d260
+// @f4 0x14214d260  Scaleform/render/render_buffer.h:196
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_RenderTarget_GetStatus()
 {
     return 3;
 }
 
-// @f4 0x14214d270
+// @f4 0x14214d270  Scaleform/render/render_buffer.h:241
 namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7820,7 +7820,7 @@ int BGSActionData::Scaleform_Render_DepthStencilBuffer_GetSurface() {
 }
 }   // namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface
 
-// @f4 0x14214d280
+// @f4 0x14214d280  Scaleform/render/Render_Primitive.h:679
 namespace ns_Scaleform_Render_PrimitiveFill_GetTexture {
 namespace Scaleform { namespace Render {
 
@@ -7857,7 +7857,7 @@ Texture* PrimitiveFill::GetTexture(unsigned int index) const
 } }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetTexture
 
-// @f4 0x14214d290
+// @f4 0x14214d290  Scaleform/render/render_buffer.h:192
 namespace ns_Scaleform_Render_RenderTarget_GetTexture {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -7870,7 +7870,7 @@ int BGSActionData::Scaleform_Render_RenderTarget_GetTexture() {
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_GetTexture
 
-// @f4 0x14214d2a0
+// @f4 0x14214d2a0  Scaleform/render/Render_Primitive.h:682
 namespace ns_Scaleform_Render_PrimitiveFill_GetTextureCount {
 // src: PC_PDB_2019 0x14214d2a0
 namespace Scaleform { namespace Render {
@@ -7899,7 +7899,7 @@ unsigned char Scaleform::Render::PrimitiveFill::GetTextureCount() const
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetTextureCount
 
-// @f4 0x14214d2c0
+// @f4 0x14214d2c0  Scaleform/render/Render_Primitive.h:558
 namespace ns_Scaleform_Render_PrimitiveFillData_GetTextureCount {
 // src: PC_PDB_2019 0x14214d2c0
 
@@ -7930,7 +7930,7 @@ unsigned char Scaleform::Render::PrimitiveFillData::GetTextureCount() const
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_GetTextureCount
 
-// @f4 0x14214d2e0
+// @f4 0x14214d2e0  Scaleform/render/d3d1x/D3D1x_HAL.h:176
 namespace ns_Scaleform_Render_D3D1x_HAL_GetTextureManager {
 struct HAL;
 
@@ -7947,7 +7947,7 @@ void* Scaleform_Render_D3D1x_HAL_GetTextureManager(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_GetTextureManager
 
-// @f4 0x14214d2f0
+// @f4 0x14214d2f0  Scaleform/render/d3d1x/D3D1x_HAL.h:58
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -7963,7 +7963,7 @@ void* Unk::Scaleform_Render_D3D1x_HALInitParams_GetTextureManager() {
     return unk18;
 }
 
-// @f4 0x14214d300
+// @f4 0x14214d300  Scaleform/render/Render_MatrixPool.h:367
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetTextureMatrix {
 extern const unsigned char Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 extern const unsigned char Scaleform_Render_Matrix2x4_float_Identity[];
@@ -7982,7 +7982,7 @@ const char* HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_GetTextureMatrix(un
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetTextureMatrix
 
-// @f4 0x14214d350
+// @f4 0x14214d350  Scaleform/render/Render_Primitive.h:683
 namespace ns_Scaleform_Render_PrimitiveFill_GetTextureMatrixCount {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -8016,7 +8016,7 @@ unsigned char Scaleform_Render_PrimitiveFill_GetTextureMatrixCount(const Scalefo
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetTextureMatrixCount
 
-// @f4 0x14214d370
+// @f4 0x14214d370  Scaleform/render/Render_Primitive.h:565
 namespace ns_Scaleform_Render_PrimitiveFillData_GetTextureMatrixCount {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -8044,7 +8044,7 @@ unsigned char Scaleform_Render_PrimitiveFillData_GetTextureMatrixCount(const Sca
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_GetTextureMatrixCount
 
-// @f4 0x14214d390
+// @f4 0x14214d390  Scaleform/render/Render_MatrixPool.h:243
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t self,int e)
@@ -8055,7 +8055,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t s
               4) + 0x10 + self;
 }
 
-// @f4 0x14214d3c0
+// @f4 0x14214d3c0  Scaleform/render/Render_MatrixPool.h:273
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr(int64_t *self,int e)
@@ -8066,7 +8066,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr(int64_t 
               4) + 0x10 + *self;
 }
 
-// @f4 0x14214d3f0
+// @f4 0x14214d3f0  Scaleform/render/Render_Image.h:880
 struct Record
 {
     unsigned __int64 unk00;
@@ -8085,7 +8085,7 @@ unsigned char Scaleform_Render_Texture_GetTextureStageCount(const Record* record
     return record->value;
 }
 
-// @f4 0x14214d400
+// @f4 0x14214d400  Scaleform/render/Render_Primitive.h:677
 namespace ns_Scaleform_Render_PrimitiveFill_GetType {
 namespace Scaleform {
 namespace Render {
@@ -8124,7 +8124,7 @@ Scaleform::Render::RenderBufferType Scaleform::Render::RenderBuffer::Scaleform_R
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_GetType
 
-// @f4 0x14214d410
+// @f4 0x14214d410  Scaleform/render/render_buffer.h:110
 namespace ns_Scaleform_Render_RenderBuffer_GetType {
 // src: PC_PDB_2019 0x14214d410
 namespace Scaleform {
@@ -8165,7 +8165,7 @@ RenderBufferType RenderBuffer::GetType() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_RenderBuffer_GetType
 
-// @f4 0x14214d420
+// @f4 0x14214d420  Scaleform/render/render_shader.h:261
 namespace ns_Scaleform_Render_ShaderInterfaceBase_GetUniformSize {
 namespace Scaleform { namespace Render {
 class Texture;
@@ -8230,7 +8230,7 @@ template<> unsigned ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::GetU
 } }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_GetUniformSize
 
-// @f4 0x14214d4b0
+// @f4 0x14214d4b0  Scaleform/render/Render_MatrixPool.h:376
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserData {
 // addr: 0x14214d4b0
 // src: reasoned
@@ -8265,7 +8265,7 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserData(Holder** holder)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserData
 
-// @f4 0x14214d4f0
+// @f4 0x14214d4f0  Scaleform/render/Render_MatrixPool.h:239
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t self)
@@ -8275,7 +8275,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t self)
          0x10 + self;
 }
 
-// @f4 0x14214d520
+// @f4 0x14214d520  Scaleform/render/Render_MatrixPool.h:268
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[];
 
 int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *self)
@@ -8285,7 +8285,7 @@ int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *self
          + 0x10 + *self;
 }
 
-// @f4 0x14214d550
+// @f4 0x14214d550  Scaleform/render/Render_Primitive.h:1202
 namespace ns_Scaleform_Render_ComplexMesh_GetVertexMatrix {
 struct ComplexMesh;
 
@@ -8303,13 +8303,13 @@ void* ComplexMesh::GetVertexMatrix()
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_GetVertexMatrix
 
-// @f4 0x14214d560
+// @f4 0x14214d560  Scaleform/render/Render_HAL.h:690
 float Scaleform_Render_HAL_GetViewportScaling()
 {
     return -1.0f;
 }
 
-// @f4 0x14214d570
+// @f4 0x14214d570  Scaleform/render/Render_MatrixPool.h:403
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_Has3D {
 // Scaleform's pooled matrix handles: an HMatrix is a thin handle that reaches the
 // pooled matrix block through an EntryHandle, and the block records its own format.
@@ -8358,7 +8358,7 @@ bool Scaleform::Render::MatrixPoolImpl::HMatrix::Has3D() const
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_Has3D
 
-// @f4 0x14214d590
+// @f4 0x14214d590  Scaleform/render/render_types2d.h:447
 namespace ns_Scaleform_Render_Rect_int_Height {
 // src: PC_PDB_2019 0x14214d590
 
@@ -8394,7 +8394,7 @@ int Rect<int>::Height() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Rect_int_Height
 
-// @f4 0x14214d5a0
+// @f4 0x14214d5a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:66
 namespace ns_Scaleform_Render_D3D1x_HAL_InitHAL {
 struct Object1478a0;
 
@@ -8605,7 +8605,7 @@ cleanup:
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_InitHAL
 
-// @f4 0x14214d8d0
+// @f4 0x14214d8d0  Scaleform/render/Render_Sync.h:242
 namespace ns_Scaleform_Render_FenceWrapperList_Initialize {
 // src: PC_PDB_2019 0x14214d8d0
 // Pre-allocates ReservePoolSize FenceWrapper nodes and appends them to WrapperList.
@@ -8659,14 +8659,14 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_FenceWrapperList_Initialize
 
-// @f4 0x14214d960
+// @f4 0x14214d960  Scaleform/render/render_profiler.h:249
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_ProfileViews_IsBlendCachingEnabled()
 {
     return true;
 }
 
-// @f4 0x14214d970
+// @f4 0x14214d970  Scaleform/render/render_shader.h:275
 extern uint8_t Scaleform_Render_D3D1x_Uniform_UniformFlags[];
 
 uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t index)
@@ -8674,21 +8674,21 @@ uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t index)
     return Scaleform_Render_D3D1x_Uniform_UniformFlags[index] & 1;
 }
 
-// @f4 0x14214d990
+// @f4 0x14214d990  Scaleform/render/render_profiler.h:85
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_ProfileModifier_IsCxformChanged()
 {
     return true;
 }
 
-// @f4 0x14214d9a0
+// @f4 0x14214d9a0  Scaleform/render/render_profiler.h:257
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ProfileViews_IsCxformChanged()
 {
     return false;
 }
 
-// @f4 0x14214d9b0
+// @f4 0x14214d9b0  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Render {
 struct Object;
 
@@ -8704,7 +8704,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Render(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Render
 
-// @f4 0x14214d9c0
+// @f4 0x14214d9c0  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_FenceFrame {
 struct Object;
 
@@ -8721,7 +8721,7 @@ bool Scaleform_List_IsEmpty_FenceFrame(Object* apArg1)
 }
 }   // namespace ns_Scaleform_List_IsEmpty_FenceFrame
 
-// @f4 0x14214d9d0
+// @f4 0x14214d9d0  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_FenceWrapper {
 namespace Scaleform {
 namespace Render {
@@ -8757,7 +8757,7 @@ bool Scaleform::List<T, S>::IsEmpty() const
 template bool Scaleform::List<Scaleform::Render::FenceWrapper, Scaleform::Render::FenceWrapper>::IsEmpty() const;
 }   // namespace ns_Scaleform_List_IsEmpty_FenceWrapper
 
-// @f4 0x14214d9f0
+// @f4 0x14214d9f0  Scaleform/render/d3d1x/d3d1x_sync.h:76
 namespace ns_Scaleform_Render_D3D1x_FenceWrapper_IsFencePending {
 namespace Scaleform
 {
@@ -8805,14 +8805,14 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_IsFencePending
 
-// @f4 0x14214da20
+// @f4 0x14214da20  Scaleform/render/render_profiler.h:248
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_ProfileViews_IsFilterCachingEnabled()
 {
     return true;
 }
 
-// @f4 0x14214da30
+// @f4 0x14214da30  Scaleform/render/Render_HAL.h:289
 namespace ns_Scaleform_Render_HAL_IsInitialized {
 // src: PC_PDB_2019 0x14214da30
 
@@ -8840,21 +8840,21 @@ bool HAL::IsInitialized() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_Render_HAL_IsInitialized
 
-// @f4 0x14214da40
+// @f4 0x14214da40  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_HAL_BlendStackEntry_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14214da50
+// @f4 0x14214da50  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_HAL()
 {
     return true;
 }
 
-// @f4 0x14214da60
+// @f4 0x14214da60  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_HALNotify {
 // src: PC_PDB_2019 0x14214da60
 
@@ -8872,7 +8872,7 @@ bool List::IsNull(MovieDefRootNode const* p) const
 }
 }   // namespace ns_Scaleform_List_IsNull_HALNotify
 
-// @f4 0x14214da80
+// @f4 0x14214da80  Scaleform/render/d3d1x/d3d1x_sync.h:229
 namespace ns_Scaleform_Render_D3D1x_RenderSync_IsPending {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -8971,14 +8971,14 @@ bool Scaleform_Render_D3D1x_RenderSync_IsPending(RenderSync* object, FenceType w
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_IsPending
 
-// @f4 0x14214dae0
+// @f4 0x14214dae0  Scaleform/render/Render_HAL.h:399
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_HAL_IsPrepassRequired()
 {
     return false;
 }
 
-// @f4 0x14214daf0
+// @f4 0x14214daf0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:444
 namespace ns_Scaleform_Render_D3D1x_HAL_IsRasterModeSupported {
 // src: PC_PDB_2019 0x14214daf0
 
@@ -9019,19 +9019,19 @@ bool HAL::IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType mode) con
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_IsRasterModeSupported
 
-// @f4 0x14214db00
+// @f4 0x14214db00  Scaleform/render/Render_HAL.h:563
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_HAL_IsRasterModeSupported()
 {
     return true;
 }
 
-// @f4 0x14214db10
+// @f4 0x14214db10  Scaleform/render/d3d1x/d3d1x_sync.h:206
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_D3D1x_RenderSync_KickOffFences() {
 }
 
-// @f4 0x14214db20
+// @f4 0x14214db20  Scaleform/render/d3d1x/D3D1x_HAL.h:195
 namespace ns_Scaleform_Render_D3D1x_HAL_MapVertexFormat {
 struct HAL;
 
@@ -9049,7 +9049,7 @@ void Scaleform_Render_D3D1x_HAL_MapVertexFormat(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_MapVertexFormat
 
-// @f4 0x14214db30
+// @f4 0x14214db30  Scaleform/render/Render_MeshCache.h:316
 namespace ns_Scaleform_Render_MeshCacheItem_MoveToCacheListFront {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MeshCache.h, MeshCacheItem::MoveToCacheListFront
 // src: PC_PDB_2019 0x14214db30
@@ -9132,14 +9132,14 @@ void MeshCacheItem::MoveToCacheListFront(MeshCacheListType list)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MoveToCacheListFront
 
-// @f4 0x14214dbb0
+// @f4 0x14214dbb0  Scaleform/kernel/sf_array.h:66
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ArrayConstPolicy_0_8_1_NeverShrinking()
 {
     return true;
 }
 
-// @f4 0x14214dbc0
+// @f4 0x14214dbc0  Scaleform/render/render_types2d.h:471
 namespace ns_Scaleform_Render_Rect_int_Offset {
 namespace Scaleform { namespace Render {
 template <class T>
@@ -9164,7 +9164,7 @@ Scaleform::Render::Rect<int>& Scaleform::Render::Rect<int>::Offset(int x, int y)
 }
 }   // namespace ns_Scaleform_Render_Rect_int_Offset
 
-// @f4 0x14214dbe0
+// @f4 0x14214dbe0  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_BlendStackEntry {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(void* self, void* arg, uint64_t count);
 
@@ -9204,7 +9204,7 @@ void Scaleform_ArrayBase_PopBack_BlendStackEntry(ArrayOwner* owner, uint64_t new
 }
 }   // namespace ns_Scaleform_ArrayBase_PopBack_BlendStackEntry
 
-// @f4 0x14214dc50
+// @f4 0x14214dc50  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_RenderTargetEntry {
 struct LocalContainer;
 
@@ -9231,7 +9231,7 @@ void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Container* container, uint64_
 }
 }   // namespace ns_Scaleform_ArrayBase_PopBack_RenderTargetEntry
 
-// @f4 0x14214e690
+// @f4 0x14214e690  Scaleform/render/d3d1x/D3D1x_HAL.cpp:192
 namespace ns_Scaleform_Render_D3D1x_HAL_PrepareForReset {
 struct HALNotify {
     virtual void unk00();
@@ -9295,7 +9295,7 @@ void HAL::PrepareForReset()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_PrepareForReset
 
-// @f4 0x14214e750
+// @f4 0x14214e750  Scaleform/kernel/sf_array.h:503
 extern void Scaleform_Render_HAL_BlendStackEntry_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, uint64_t, uint64_t);
 
@@ -9311,7 +9311,7 @@ void Scaleform_ArrayBase_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x14214e7a0
+// @f4 0x14214e7a0  Scaleform/kernel/sf_array.h:503
 extern void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t, uint64_t, uint64_t);
 
@@ -9327,7 +9327,7 @@ void Scaleform_ArrayBase_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x14214e7f0
+// @f4 0x14214e7f0  Scaleform/kernel/sf_array.h:242
 extern void Scaleform_Render_HAL_BlendStackEntry_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, uint64_t, uint64_t);
 
@@ -9343,7 +9343,7 @@ void Scaleform_ArrayData_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x14214e840
+// @f4 0x14214e840  Scaleform/kernel/sf_array.h:242
 extern void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t, uint64_t, uint64_t);
 
@@ -9359,7 +9359,7 @@ void Scaleform_ArrayData_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x14214f0c0
+// @f4 0x14214f0c0  Scaleform/render/render_buffer.h:83
 namespace ns_Scaleform_Render_RenderBuffer_Release {
 // src: PC_PDB_2019 0x14214f0c0
 
@@ -9387,7 +9387,7 @@ void RenderBuffer::Release()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_RenderBuffer_Release
 
-// @f4 0x14214f0e0
+// @f4 0x14214f0e0  Scaleform/render/d3d1x/d3d1x_sync.h:267
 namespace ns_Scaleform_Render_D3D1x_RenderSync_ReleaseFence {
 extern "C" void Scaleform_RefCountImpl_Release(void* pFence);
 
@@ -9426,12 +9426,12 @@ void RenderSync::ReleaseFence(uint64_t handle)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_ReleaseFence
 
-// @f4 0x14214f140
+// @f4 0x14214f140  Scaleform/render/Render_Sync.h:211
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_RenderSync_ReleaseFence() {
 }
 
-// @f4 0x14214f150
+// @f4 0x14214f150  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -9441,7 +9441,7 @@ void Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode(int64_t *self)
   return;
 }
 
-// @f4 0x14214f180
+// @f4 0x14214f180  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -9451,7 +9451,7 @@ void Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode(int64_t *self)
   return;
 }
 
-// @f4 0x14214f1b0
+// @f4 0x14214f1b0  Scaleform/render/Render_MeshCache.h:259
 namespace ns_Scaleform_Render_MeshCacheListSet_RemoveNode {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -9494,7 +9494,7 @@ void Scaleform_Render_MeshCacheListSet_RemoveNode(Scaleform::Render::MeshCacheLi
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_RemoveNode
 
-// @f4 0x14214f1f0
+// @f4 0x14214f1f0  Scaleform/render/Render_CxForm.h:76
 namespace ns_Scaleform_Render_Cxform_RequiresBlend {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -9520,7 +9520,7 @@ bool Scaleform_Render_Cxform_RequiresBlend(const Scaleform::Render::Cxform* obje
 }
 }   // namespace ns_Scaleform_Render_Cxform_RequiresBlend
 
-// @f4 0x14214f200
+// @f4 0x14214f200  Scaleform/render/Render_Primitive.h:685
 namespace ns_Scaleform_Render_PrimitiveFill_RequiresBlend {
 struct PrimitiveFill;
 
@@ -9539,7 +9539,7 @@ void PrimitiveFill::RequiresBlend()
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_RequiresBlend
 
-// @f4 0x14214f210
+// @f4 0x14214f210  Scaleform/render/Render_Primitive.h:579
 namespace ns_Scaleform_Render_PrimitiveFillData_RequiresBlend {
 struct Texture {
     virtual void v00();
@@ -9592,7 +9592,7 @@ bool PrimitiveFillData::RequiresBlend() const {
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_RequiresBlend
 
-// @f4 0x14214f3d0
+// @f4 0x14214f3d0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_BlendStackEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -9724,7 +9724,7 @@ void ArrayDataBase<Scaleform::Render::HAL::BlendStackEntry, AllocatorLH<Scalefor
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_BlendStackEntry
 
-// @f4 0x14214f480
+// @f4 0x14214f480  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_RenderTargetEntry {
 // src: PC_PDB_2019 0x14214f480 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -9851,7 +9851,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_RenderTargetEntry
 
-// @f4 0x14214f530
+// @f4 0x14214f530  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_BlendStackEntry {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(void* array, void* self, uint64_t newSize);
 
@@ -9889,7 +9889,7 @@ void Scaleform_ArrayData_Resize_BlendStackEntry(ArrayOwner* array, uint64_t newS
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_BlendStackEntry
 
-// @f4 0x14214f5a0
+// @f4 0x14214f5a0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_RenderTargetEntry {
 struct Container {
     uint8_t* data;
@@ -9908,7 +9908,7 @@ void Scaleform_ArrayData_Resize_RenderTargetEntry(Container* container, uint64_t
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_RenderTargetEntry
 
-// @f4 0x14214f6e0
+// @f4 0x14214f6e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry {
 namespace Scaleform {
     typedef unsigned __int64 UPInt;
@@ -9959,7 +9959,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry
 
-// @f4 0x14214f790
+// @f4 0x14214f790  Scaleform/render/d3d1x/D3D1x_HAL.cpp:223
 namespace ns_Scaleform_Render_D3D1x_HAL_RestoreAfterReset {
 struct HALNotify
 {
@@ -10080,27 +10080,27 @@ bool HAL::RestoreAfterReset()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_RestoreAfterReset
 
-// @f4 0x14214f860
+// @f4 0x14214f860  Scaleform/render/render_profiler.h:89
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileModifier_SetBatch_ComplexMesh() {
 }
 
-// @f4 0x14214f870
+// @f4 0x14214f870  Scaleform/render/render_profiler.h:88
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileModifier_SetBatch_Primitive() {
 }
 
-// @f4 0x14214f880
+// @f4 0x14214f880  Scaleform/render/render_profiler.h:261
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileViews_SetBatch_ComplexMesh() {
 }
 
-// @f4 0x14214f890
+// @f4 0x14214f890  Scaleform/render/render_profiler.h:260
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileViews_SetBatch_Primitive() {
 }
 
-// @f4 0x14214f8a0
+// @f4 0x14214f8a0  Scaleform/render/render_shader.h:1265
 namespace ns_Scaleform_Render_StaticShaderManager_SetBlendFill {
 extern unsigned char Scaleform_Render_StaticShaderManager_warned;
 namespace Scaleform {
@@ -10187,7 +10187,7 @@ template class StaticShaderManager<D3D1x::ShaderDesc,D3D1x::VertexShaderDesc,D3D
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetBlendFill
 
-// @f4 0x14214fb90
+// @f4 0x14214fb90  Scaleform/render/render_shader.h:218
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetColor {
 // Scaleform::Render::ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetColor
 // src: PC_PDB_2019 0x14214fb90
@@ -10232,7 +10232,7 @@ void ShaderInterface::Scaleform_Render_ShaderInterfaceBase_SetColor(const D3D1x:
 }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetColor
 
-// @f4 0x14214fc20
+// @f4 0x14214fc20  Scaleform/render/render_shader.h:252
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetCxform {
 struct Cxform;
 
@@ -10251,7 +10251,7 @@ void Scaleform_Render_ShaderInterfaceBase_SetCxform(void* apArg1, void* sd, Cxfo
 }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetCxform
 
-// @f4 0x14214fcb0
+// @f4 0x14214fcb0  Scaleform/render/d3d1x/d3d1x_sync.h:118
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice {
 struct ID3D11Device;
 struct FenceWrapperList;
@@ -10331,7 +10331,7 @@ void FenceWrapperList::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pde
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice
 
-// @f4 0x14214fd50
+// @f4 0x14214fd50  Scaleform/render/d3d1x/d3d1x_sync.h:144
 namespace ns_Scaleform_Render_D3D1x_RenderSync_SetDevice {
 namespace Scaleform {
 namespace Render {
@@ -10403,7 +10403,7 @@ bool RenderSync::SetDevice(ID3D11Device* pdevice, ID3D11DeviceContext* pdeviceCt
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_SetDevice
 
-// @f4 0x14214fe70
+// @f4 0x14214fe70  Scaleform/render/Render_HAL.h:400
 namespace ns_Scaleform_Render_HAL_SetDisplayPass {
 struct HAL
 {
@@ -10418,12 +10418,12 @@ void HAL::Scaleform_Render_HAL_SetDisplayPass(int pass)
 }
 }   // namespace ns_Scaleform_Render_HAL_SetDisplayPass
 
-// @f4 0x14214fe80
+// @f4 0x14214fe80  Scaleform/render/render_profiler.h:247
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileViews_SetDrawMode() {
 }
 
-// @f4 0x14214fe90
+// @f4 0x14214fe90  Scaleform/render/render_shader.h:1204
 namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCompare {
 // ---------------------------------------------------------------------------
 // Scaleform render types the target touches. These stand in for the Scaleform
@@ -10646,7 +10646,7 @@ template bool StaticShaderManager<D3D1x::ShaderDesc, D3D1x::VertexShaderDesc, D3
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCompare
 
-// @f4 0x142150040
+// @f4 0x142150040  Scaleform/render/render_shader.h:1148
 struct F4Size
 {
     int Width;
@@ -10698,7 +10698,7 @@ extern "C"
     }
 }
 
-// @f4 0x142150160
+// @f4 0x142150160  Scaleform/render/render_shader.h:1189
 namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCxform {
 // src: PC_PDB_2019 0x142150160 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -11034,7 +11034,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableCxform
 
-// @f4 0x142150330
+// @f4 0x142150330  Scaleform/render/render_shader.h:1171
 namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableMergeFill {
 // src: PC_PDB_2019 0x142150330 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -11376,7 +11376,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawableMergeFill
 
-// @f4 0x142150550
+// @f4 0x142150550  Scaleform/render/render_shader.h:1217
 namespace ns_Scaleform_Render_StaticShaderManager_SetDrawablePaletteMap {
 namespace Scaleform
 {
@@ -11516,7 +11516,7 @@ bool Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetDrawablePaletteMap
 
-// @f4 0x1421506b0
+// @f4 0x1421506b0  Scaleform/render/d3d1x/d3d1x_sync.h:222
 namespace ns_Scaleform_Render_D3D1x_RenderSync_SetFence {
 struct RenderSync;
 
@@ -11538,7 +11538,7 @@ void* Scaleform_Render_D3D1x_RenderSync_SetFence(RenderSync* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_SetFence
 
-// @f4 0x1421506e0
+// @f4 0x1421506e0  Scaleform/render/render_shader.h:794
 extern uint64_t Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType(void);
 extern void Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(uint64_t, uint64_t, uint64_t);
 
@@ -11562,23 +11562,23 @@ int64_t Scaleform_Render_StaticShaderManager_SetFill(uint64_t self,uint64_t fill
   return psi + 0x1150;
 }
 
-// @f4 0x142150760
+// @f4 0x142150760  Scaleform/render/render_profiler.h:87
 namespace ns_Scaleform_Render_ProfileModifier_SetFillFlags {
 struct ProfileModifier { unsigned f; virtual void Scaleform_Render_ProfileModifier_SetFillFlags(int, unsigned flags); };
 void ProfileModifier::Scaleform_Render_ProfileModifier_SetFillFlags(int, unsigned flags) { f = flags; }
 }   // namespace ns_Scaleform_Render_ProfileModifier_SetFillFlags
 
-// @f4 0x142150770
+// @f4 0x142150770  Scaleform/render/render_profiler.h:259
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ProfileViews_SetFillFlags() {
 }
 
-// @f4 0x142151240
+// @f4 0x142151240  Scaleform/render/render_buffer.h:201
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_RenderTarget_SetInUse() {
 }
 
-// @f4 0x142151250
+// @f4 0x142151250  Scaleform/render/Render_Matrix2x4.h:454
 namespace ns_Scaleform_Render_Matrix2x4_float_SetMatrix {
 namespace Scaleform { namespace Render {
 
@@ -11615,7 +11615,7 @@ template class Matrix2x4<float>;
 }}
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetMatrix
 
-// @f4 0x1421513b0
+// @f4 0x1421513b0  Scaleform/render/render_shader.h:229
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t a, uint32_t b, uint32_t c);
 
 void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t count, uint32_t extra)
@@ -11624,7 +11624,7 @@ void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* 
     Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, extra);
 }
 
-// @f4 0x142151eb0
+// @f4 0x142151eb0  Scaleform/render/Render_HAL.h:672
 void Scaleform_Render_HAL_SetStereoDisplay(int64_t self,uint32_t sDisplay)
 {
   *(uint32_t *)(*(int64_t *)(self + 0x28) + 0x284) = sDisplay;
@@ -11632,7 +11632,7 @@ void Scaleform_Render_HAL_SetStereoDisplay(int64_t self,uint32_t sDisplay)
   return;
 }
 
-// @f4 0x142151ed0
+// @f4 0x142151ed0  Scaleform/render/Render_HAL.h:653
 namespace ns_Scaleform_Render_HAL_SetStereoImpl {
 struct HAL;
 struct MatrixState;
@@ -11669,7 +11669,7 @@ void Scaleform_Render_HAL_SetStereoImpl(HAL* apArg1, void* simpl)
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoImpl
 
-// @f4 0x142151f20
+// @f4 0x142151f20  Scaleform/render/Render_HAL.h:659
 namespace ns_Scaleform_Render_HAL_SetStereoParams {
 extern float real_3f800000;
 extern float real_40228f5c;
@@ -11713,7 +11713,7 @@ void Scaleform_Render_HAL_SetStereoParams(HAL* owner, Param* sParams)
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoParams
 
-// @f4 0x142151fa0
+// @f4 0x142151fa0  Scaleform/render/render_shader.h:176
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUniform0 {
 // src: PC_PDB_2019 0x142151fa0
 namespace Scaleform { namespace Render {
@@ -11768,7 +11768,7 @@ template void ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::SetUniform
 } }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUniform0
 
-// @f4 0x142152070
+// @f4 0x142152070  Scaleform/render/render_shader.h:200
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUniform {
 namespace Scaleform { namespace Render {
 
@@ -11812,7 +11812,7 @@ void ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::SetUniform(const D3
 }}
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUniform
 
-// @f4 0x142152150
+// @f4 0x142152150  Scaleform/render/Render_HAL.h:328
 namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL {
 struct HAL;
 struct MatrixState;
@@ -11837,7 +11837,7 @@ void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL
 
-// @f4 0x142152160
+// @f4 0x142152160  Scaleform/render/Render_HAL.h:327
 namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2 {
 struct HAL;
 struct MatrixState;
@@ -11863,7 +11863,7 @@ void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2
 
-// @f4 0x142152170
+// @f4 0x142152170  Scaleform/render/render_shader.h:280
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUserUniforms {
 namespace Scaleform
 {
@@ -12021,35 +12021,35 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUserUniforms
 
-// @f4 0x1421522e0
+// @f4 0x1421522e0  Scaleform/render/render_profiler.h:91
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
-// @f4 0x1421522f0
+// @f4 0x1421522f0  Scaleform/render/render_profiler.h:263
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ProfileViews_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
-// @f4 0x142152300
+// @f4 0x142152300  Scaleform/render/render_profiler.h:90
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawMaskVisible()
 {
     return false;
 }
 
-// @f4 0x142152310
+// @f4 0x142152310  Scaleform/render/render_profiler.h:262
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ProfileViews_ShouldDrawMaskVisible()
 {
     return false;
 }
 
-// @f4 0x142152320
+// @f4 0x142152320  Scaleform/render/d3d1x/d3d1x_sync.h:112
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_Shutdown {
 struct FenceWrapperList;
 struct ID3D11Device;
@@ -12080,7 +12080,7 @@ void Scaleform_Render_D3D1x_FenceWrapperList_Shutdown(FenceWrapperList* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_Shutdown
 
-// @f4 0x142152350
+// @f4 0x142152350  Scaleform/render/Render_Sync.h:252
 namespace ns_Scaleform_Render_FenceWrapperList_Shutdown {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -12124,7 +12124,7 @@ void Scaleform_Render_FenceWrapperList_Shutdown(FenceWrapperList* object)
 }
 }   // namespace ns_Scaleform_Render_FenceWrapperList_Shutdown
 
-// @f4 0x1421523c0
+// @f4 0x1421523c0  Scaleform/render/d3d1x/d3d1x_events.h:67
 namespace ns_Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents {
 struct IUnknown;
 
@@ -12144,7 +12144,7 @@ void Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderEvent_ShutdownEvents
 
-// @f4 0x1421523f0
+// @f4 0x1421523f0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:151
 namespace ns_Scaleform_Render_D3D1x_HAL_ShutdownHAL {
 struct HAL;
 struct IUnknown;
@@ -12335,7 +12335,7 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_ShutdownHAL
 
-// @f4 0x142152580
+// @f4 0x142152580  Scaleform/render/render_shader.h:379
 namespace ns_Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFill {
 class Texture
 {
@@ -12434,7 +12434,7 @@ fallback:
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFill
 
-// @f4 0x142152690
+// @f4 0x142152690  Scaleform/render/render_shader.h:431
 uint32_t Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType(void* context, int32_t format, uint32_t* flags, uint32_t count)
 {
     uint32_t result;
@@ -12510,7 +12510,7 @@ countAdjust:
     return result;
 }
 
-// @f4 0x142152780
+// @f4 0x142152780  Scaleform/render/d3d1x/d3d1x_sync.h:86
 namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence {
 class ID3D11DeviceContext
 {
@@ -12574,7 +12574,7 @@ void FenceWrapper::WaitFence()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence
 
-// @f4 0x1421527f0
+// @f4 0x1421527f0  Scaleform/render/d3d1x/d3d1x_sync.h:248
 typedef void (*Callback0V)(void);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(uint64_t);
@@ -12591,7 +12591,7 @@ void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType
   return;
 }
 
-// @f4 0x142152850
+// @f4 0x142152850  Scaleform/render/d3d1x/d3d1x_sync.h:131
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper {
 struct MemoryHeap
 {
@@ -12631,12 +12631,12 @@ void Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper(FenceWrapperList* s
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_allocateWrapper
 
-// @f4 0x142152890
+// @f4 0x142152890  Scaleform/render/Render_HAL.h:483
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 }
 
-// @f4 0x142152a20
+// @f4 0x142152a20  Scaleform/render/d3d1x/D3D1x_HAL.cpp:450
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
@@ -12645,7 +12645,7 @@ void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
   return;
 }
 
-// @f4 0x142152b50
+// @f4 0x142152b50  Scaleform/render/Render_HAL.h:753
 struct FlagsHolder
 {
     uint64_t unk00;
@@ -12665,7 +12665,7 @@ bool Scaleform_Render_HAL_checkState(FlagsHolder* object, uint32_t mask)
     return true;
 }
 
-// @f4 0x142153740
+// @f4 0x142153740  Scaleform/render/d3d1x/D3D1x_HAL.cpp:548
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyBlendStates {
 struct ID3D11BlendState
 {
@@ -12698,7 +12698,7 @@ void HAL::destroyBlendStates()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_destroyBlendStates
 
-// @f4 0x1421537a0
+// @f4 0x1421537a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:669
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyConstantBuffers {
 struct ID3D11Buffer {
     virtual void QueryInterface();
@@ -12737,7 +12737,7 @@ void HAL::destroyConstantBuffers()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_destroyConstantBuffers
 
-// @f4 0x142153810
+// @f4 0x142153810  Scaleform/render/d3d1x/D3D1x_HAL.cpp:612
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates {
 struct ID3D11DepthStencilState
 {
@@ -12778,7 +12778,7 @@ void HAL::destroyDepthStencilStates()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates
 
-// @f4 0x142153880
+// @f4 0x142153880  Scaleform/render/d3d1x/D3D1x_HAL.cpp:642
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyRasterStates {
 struct IUnknown
 {
@@ -12815,7 +12815,7 @@ void HAL::destroyRasterStates()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_destroyRasterStates
 
-// @f4 0x1421538e0
+// @f4 0x1421538e0  Scaleform/render/render_buffer.h:294
 namespace ns_Scaleform_Render_RenderBuffer_destroyRenderTargetData {
 struct RenderBuffer;
 struct RenderTargetData;
@@ -12843,7 +12843,7 @@ void RenderBuffer::destroyRenderTargetData()
 }
 }   // namespace ns_Scaleform_Render_RenderBuffer_destroyRenderTargetData
 
-// @f4 0x1421543e0
+// @f4 0x1421543e0  Scaleform/render/render_shaderhal.h:458
 namespace ns_Scaleform_Render_ShaderHAL_drawFilter {
 struct Object;
 
@@ -12959,7 +12959,7 @@ void Scaleform_Render_ShaderHAL_drawFilter(Object* apArg1, void* mvp, void* cx, 
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_drawFilter
 
-// @f4 0x142154470
+// @f4 0x142154470  Scaleform/render/d3d1x/D3D1x_HAL.cpp:1003
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 class ScaleformRenderD3D1xDeviceContext
@@ -13002,7 +13002,7 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
     pDeviceContext->unknown0a0(indexCount, meshCount, (unsigned int)indexPtr, (int)vertexOffset, 0);
 }
 
-// @f4 0x1421544a0
+// @f4 0x1421544a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:991
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
@@ -13011,7 +13011,7 @@ void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t index
   return;
 }
 
-// @f4 0x1421548e0
+// @f4 0x1421548e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:979
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
@@ -13020,7 +13020,7 @@ void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
   return;
 }
 
-// @f4 0x142154900
+// @f4 0x142154900  Scaleform/render/d3d1x/D3D1x_HAL.cpp:1050
 extern uint32_t stride_D3D1x_HAL_2;
 extern uint32_t offset_D3D1x_HAL_2;
 
@@ -13156,7 +13156,7 @@ void Scaleform_Render_D3D1x_HAL_drawScreenQuad(MainObject* object)
     object->unk2e8(6, 1);
 }
 
-// @f4 0x142155070
+// @f4 0x142155070  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_BeginDisplayData {
 struct Object;
 struct Object2;
@@ -13209,7 +13209,7 @@ void Scaleform_ListAllocBase_freeMem_BeginDisplayData(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_BeginDisplayData
 
-// @f4 0x1421550b0
+// @f4 0x1421550b0  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_Fence {
 struct MemoryHeap {
     virtual void unk00();
@@ -13248,7 +13248,7 @@ void Scaleform_ListAllocBase_freeMem_Fence(Node1478a0** handle)
 }
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_Fence
 
-// @f4 0x1421550f0
+// @f4 0x1421550f0  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_FenceFrame {
 struct Object;
 struct Object2;
@@ -13301,7 +13301,7 @@ void Scaleform_ListAllocBase_freeMem_FenceFrame(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_FenceFrame
 
-// @f4 0x142155130
+// @f4 0x142155130  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_FenceImpl {
 struct Node
 {
@@ -13344,7 +13344,7 @@ void Scaleform_ListAllocBase_freeMem_FenceImpl(Node** object)
 }
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_FenceImpl
 
-// @f4 0x142155170
+// @f4 0x142155170  Scaleform/render/render_containers.h:627
 namespace ns_Scaleform_Render_PagedItemBuffer_freePages_MultiKeyCollection {
 namespace Scaleform {
 
@@ -13470,7 +13470,7 @@ template class PagedItemBuffer<MultiKeyCollection<VertexElement, VertexFormat, 3
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_freePages_MultiKeyCollection
 
-// @f4 0x142155250
+// @f4 0x142155250  Scaleform/render/render_containers.h:627
 namespace ns_Scaleform_Render_PagedItemBuffer_freePages_VertexElement_32 {
 // src: PC_PDB_2019 0x142155250
 namespace Scaleform {
@@ -13534,7 +13534,7 @@ void PagedItemBuffer<VertexElement, 32>::freePages(bool keepLast)
 }}
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_freePages_VertexElement_32
 
-// @f4 0x142155300
+// @f4 0x142155300  Scaleform/render/d3d1x/D3D1x_HAL.cpp:679
 uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t self)
 {
   uint32_t value1;
@@ -13544,7 +13544,7 @@ uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t self)
   return *(uint64_t *)(self + 0x38b68 + (uint64_t)value1 * 8);
 }
 
-// @f4 0x142155320
+// @f4 0x142155320  Scaleform/render/Render_HAL.h:763
 namespace ns_Scaleform_Render_HAL_getThis {
 // src: PC_PDB_2019 0x142155320
 namespace Scaleform {
@@ -13562,7 +13562,7 @@ class Scaleform::Render::HAL * Scaleform::Render::HAL::getThis()
 }
 }   // namespace ns_Scaleform_Render_HAL_getThis
 
-// @f4 0x142155330
+// @f4 0x142155330  Scaleform/render/render_shaderhal.h:1073
 namespace ns_Scaleform_Render_ShaderHAL_initHAL {
 namespace Scaleform { namespace Render {
 
@@ -13688,7 +13688,7 @@ template class ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>;
 }}
 }   // namespace ns_Scaleform_Render_ShaderHAL_initHAL
 
-// @f4 0x1421553d0
+// @f4 0x1421553d0  Scaleform/render/Render_HAL.h:736
 namespace ns_Scaleform_Render_HAL_notifyHandlers {
 struct HALNotify
 {
@@ -13719,7 +13719,7 @@ void HAL::notifyHandlers(uint32_t type)
 }
 }   // namespace ns_Scaleform_Render_HAL_notifyHandlers
 
-// @f4 0x142155430
+// @f4 0x142155430  Scaleform/render/render_shaderhal.h:1223
 namespace ns_Scaleform_Render_ShaderHAL_profilerApplyUniform {
 struct Owner
 {
@@ -13746,7 +13746,7 @@ void Scaleform_Render_ShaderHAL_profilerApplyUniform(Owner* owner, int uniform, 
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_profilerApplyUniform
 
-// @f4 0x142155780
+// @f4 0x142155780  Scaleform/render/d3d1x/D3D1x_HAL.cpp:971
 namespace ns_Scaleform_Render_D3D1x_HAL_setBatchUnitSquareVertexStream {
 struct ID3D11Buffer;
 
@@ -13805,22 +13805,22 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_setBatchUnitSquareVertexStream
 
-// @f4 0x1421557d0
+// @f4 0x1421557d0  Scaleform/render/render_shaderhal.h:80
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ShaderHAL_setBatchUnitSquareVertexStreamPerDraw() {
 }
 
-// @f4 0x1421557e0
+// @f4 0x1421557e0  Scaleform/render/render_shaderhal.h:85
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ShaderHAL_setInstancedStreamSource() {
 }
 
-// @f4 0x1421557f0
+// @f4 0x1421557f0  Scaleform/render/render_shaderhal.h:84
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ShaderHAL_setLinearStreamSource() {
 }
 
-// @f4 0x142155800
+// @f4 0x142155800  Scaleform/render/d3d1x/D3D1x_HAL.cpp:364
 namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_ComplexMesh {
 // src: PC_PDB_2019 0x142155800
 struct ID3D11Buffer;
@@ -13886,7 +13886,7 @@ unsigned __int64 HAL::setVertexArray(const ComplexMesh::FillRecord& fr, unsigned
 } } }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_ComplexMesh
 
-// @f4 0x1421558a0
+// @f4 0x1421558a0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:353
 namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_PrimitiveBatch {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -13973,7 +13973,7 @@ unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_PrimitiveBatch
 
-// @f4 0x142155940
+// @f4 0x142155940  Scaleform/render/d3d1x/D3D1x_HAL.cpp:1015
 namespace ns_Scaleform_Render_D3D1x_HAL_shouldRenderFilters {
 struct ShaderManager {
     virtual void unk00();
@@ -14016,21 +14016,21 @@ bool Scaleform_Render_D3D1x_HAL_shouldRenderFilters(HAL* obj, FilterPrimitive* p
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_shouldRenderFilters
 
-// @f4 0x1421559c0
+// @f4 0x1421559c0  Scaleform/render/Render_HAL.h:769
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_HAL_shouldRenderFilters()
 {
     return true;
 }
 
-// @f4 0x1421559d0
+// @f4 0x1421559d0  Scaleform/render/Render_HAL.h:484
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_HAL_shouldRenderTargetBlend()
 {
     return true;
 }
 
-// @f4 0x1421559e0
+// @f4 0x1421559e0  Scaleform/render/render_shaderhal.h:1094
 namespace ns_Scaleform_Render_ShaderHAL_shutdownHAL {
 // src: PC_PDB_2019 0x1421559e0
 namespace Scaleform {
@@ -14096,7 +14096,7 @@ template class ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>;
 } }
 }   // namespace ns_Scaleform_Render_ShaderHAL_shutdownHAL
 
-// @f4 0x142b160b0
+// @f4 0x142b160b0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

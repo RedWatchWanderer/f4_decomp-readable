@@ -28,7 +28,7 @@
 #include "enums/UserEvents.h"
 #include "shared/BGSSaveLoadManager.h"
 
-// @f4 0x140b7e5c0
+// @f4 0x140b7e5c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -43,7 +43,7 @@ PairB220* PauseMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x140b7e5e0
+// @f4 0x140b7e5e0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -67,7 +67,7 @@ bool HolderStub::PauseMenu_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140b7e620
+// @f4 0x140b7e620  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -75,7 +75,7 @@ unsigned int* PauseMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x140b7e630
+// @f4 0x140b7e630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -88,7 +88,7 @@ bool PauseMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_PauseMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b7e680
+// @f4 0x140b7e680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -108,7 +108,7 @@ bool PauseMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_PauseMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b7ec60
+// @f4 0x140b7ec60  game/interface/menus/PauseMenu.cpp:268
 namespace ns_PauseMenu_dtor {
 struct PauseMenu;
 struct Object2;
@@ -294,7 +294,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
 }
 }   // namespace ns_PauseMenu_dtor
 
-// @f4 0x140b7f560
+// @f4 0x140b7f560  game/interface/menus/PauseMenu.cpp:304
 namespace ns_PauseMenu_AdvanceMovie {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -340,7 +340,7 @@ void PauseMenu_AdvanceMovie(PauseMenu* menu)
 }
 }   // namespace ns_PauseMenu_AdvanceMovie
 
-// @f4 0x140b7f630
+// @f4 0x140b7f630  game/interface/menus/PauseMenu.cpp:579
 void StartMenuBase_MapCodeObjectFunctions(void*);
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
@@ -354,7 +354,7 @@ void PauseMenu_MapCodeObjectFunctions(void* apArg1)
     StartMenuBase_MapCodeObjectFunctions(apArg1);
 }
 
-// @f4 0x140b7f6c0
+// @f4 0x140b7f6c0  game/interface/menus/PauseMenu.cpp:592
 namespace ns_PauseMenu_Call {
 
 namespace Scaleform {
@@ -582,7 +582,7 @@ void PauseMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }
 }   // namespace ns_PauseMenu_Call
 
-// @f4 0x140b7fce0
+// @f4 0x140b7fce0  game/interface/menus/PauseMenu.cpp:687
 namespace ns_PauseMenu_CheckIfSaveLoadPossible {
 extern void* pSaveLoadManager;
 extern void* pPlayer_2;
@@ -712,7 +712,7 @@ void PauseMenu::PauseMenu_CheckIfSaveLoadPossible()
 }
 }   // namespace ns_PauseMenu_CheckIfSaveLoadPossible
 
-// @f4 0x140b7fef0
+// @f4 0x140b7fef0  game/interface/menus/PauseMenu.cpp:727
 namespace ns_PauseMenu_DoLoadGame {
 void UISaveLoadManager_LoadSavedGame(char*, uint32_t);
 void IMenu_SetMenuCanBeVisible(char*, uint32_t);
@@ -728,7 +728,7 @@ void PauseMenu_DoLoadGame(char* self, int aiSaveIndex)
 }
 }   // namespace ns_PauseMenu_DoLoadGame
 
-// @f4 0x140b7ff20
+// @f4 0x140b7ff20  game/interface/menus/PauseMenu.cpp:707
 namespace ns_PauseMenu_DoSaveGame {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -754,7 +754,7 @@ void PauseMenu_DoSaveGame(void*, int aiSaveIndex)
 }
 }   // namespace ns_PauseMenu_DoSaveGame
 
-// @f4 0x140b7ff70
+// @f4 0x140b7ff70  game/interface/menus/PauseMenu.cpp:768
 namespace ns_PauseMenu_QuitToMainMenu {
 // Prints a shutdown banner.  src: STRING "SHUTDOWN CLEAN"
 extern "C" void Main_SendUptimeEvent(const char* message);
@@ -812,7 +812,7 @@ void PerformCleanShutdown(ShutdownTarget* self)
 }
 }   // namespace ns_PauseMenu_QuitToMainMenu
 
-// @f4 0x140b80290
+// @f4 0x140b80290  game/interface/menus/PauseMenu.cpp:808
 namespace ns_PauseMenu_PopulateHelpTopics {
 
 namespace BSContainer {
@@ -893,7 +893,7 @@ void PauseMenu::PopulateHelpTopics(Value* arHelpList) {
 }
 }   // namespace ns_PauseMenu_PopulateHelpTopics
 
-// @f4 0x140b80350
+// @f4 0x140b80350  game/interface/menus/PauseMenu.cpp:820
 namespace ns_PauseMenu_GetHelpTitle {
 namespace Scaleform { namespace GFx {
 class Value {
@@ -967,7 +967,7 @@ void PauseMenu::GetHelpTitle(uint32_t auiIndex, Scaleform::GFx::Value* apReturnV
 }
 }   // namespace ns_PauseMenu_GetHelpTitle
 
-// @f4 0x140b803f0
+// @f4 0x140b803f0  game/interface/menus/PauseMenu.cpp:834
 struct Movie;
 struct ListForm;
 
@@ -1014,7 +1014,7 @@ void PauseMenu::GetHelpText(unsigned int auiIndex, void* apReturnVal)
     }
 }
 
-// @f4 0x140b804a0
+// @f4 0x140b804a0  game/interface/menus/PauseMenu.cpp:861
 namespace ns_SetToSurvivalConfirm {
 struct TBO_InstanceData
 {
@@ -1109,7 +1109,7 @@ void SetToSurvivalConfirm(uint8_t acButtonPressed)
 }
 }   // namespace ns_SetToSurvivalConfirm
 
-// @f4 0x140b805a0
+// @f4 0x140b805a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_e13a1ee2_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1131,7 +1131,7 @@ bool PauseMenu_lambda_e13a1ee2_operator_call(HandleOwner* owner, void** aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_e13a1ee2_operator_call
 
-// @f4 0x140b80620
+// @f4 0x140b80620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_18b7d32f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1144,7 +1144,7 @@ bool PauseMenu_lambda_18b7d32f_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_PauseMenu_lambda_18b7d32f_operator_call
 
-// @f4 0x140b806a0
+// @f4 0x140b806a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_b2b5d316_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1157,7 +1157,7 @@ bool PauseMenu_lambda_b2b5d316_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_PauseMenu_lambda_b2b5d316_operator_call
 
-// @f4 0x140b80720
+// @f4 0x140b80720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_915b11d6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1170,7 +1170,7 @@ bool PauseMenu_lambda_915b11d6_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_PauseMenu_lambda_915b11d6_operator_call
 
-// @f4 0x140b807a0
+// @f4 0x140b807a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PauseMenu_lambda_72221f39_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1183,7 +1183,7 @@ bool PauseMenu_lambda_72221f39_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_PauseMenu_lambda_72221f39_operator_call
 
-// @f4 0x140b80830
+// @f4 0x140b80830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_2bb5805a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1196,7 +1196,7 @@ bool PauseMenu_lambda_2bb5805a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_2bb5805a_operator_call
 
-// @f4 0x140b80850
+// @f4 0x140b80850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_2bb5805a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1212,7 +1212,7 @@ bool PauseMenu_lambda_2bb5805a_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_2bb5805a_helper_func_cdecl
 
-// @f4 0x140b808a0
+// @f4 0x140b808a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_34ce40a1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1232,7 +1232,7 @@ bool PauseMenu_lambda_34ce40a1_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_PauseMenu_lambda_34ce40a1_operator_call
 
-// @f4 0x140b808f0
+// @f4 0x140b808f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_34ce40a1_helper_func_cdecl {
 // Streamed resource entry; the load state is in bits 28-30 of a word other threads update.
 struct ResourceEntry
@@ -1271,7 +1271,7 @@ bool PauseMenu_lambda_34ce40a1_helper_func_cdecl(ResourceEntry** aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_34ce40a1_helper_func_cdecl
 
-// @f4 0x140b80950
+// @f4 0x140b80950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_c2b34ffc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1291,7 +1291,7 @@ bool PauseMenu_lambda_c2b34ffc_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_PauseMenu_lambda_c2b34ffc_operator_call
 
-// @f4 0x140b809a0
+// @f4 0x140b809a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_c2b34ffc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1311,7 +1311,7 @@ bool PauseMenu_lambda_c2b34ffc_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_c2b34ffc_helper_func_cdecl
 
-// @f4 0x140b80a00
+// @f4 0x140b80a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_b5c3790d_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1324,7 +1324,7 @@ bool PauseMenu_lambda_b5c3790d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_b5c3790d_operator_call
 
-// @f4 0x140b80a20
+// @f4 0x140b80a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_b5c3790d_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1340,7 +1340,7 @@ bool PauseMenu_lambda_b5c3790d_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_b5c3790d_helper_func_cdecl
 
-// @f4 0x140b80a50
+// @f4 0x140b80a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_213a5019_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1353,7 +1353,7 @@ bool PauseMenu_lambda_213a5019_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_213a5019_operator_call
 
-// @f4 0x140b80a70
+// @f4 0x140b80a70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PauseMenu_lambda_213a5019_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1369,7 +1369,7 @@ bool PauseMenu_lambda_213a5019_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PauseMenu_lambda_213a5019_helper_func_cdecl
 
-// @f4 0x140b80c70
+// @f4 0x140b80c70  shared/tesforms/gameplay/BGSListForm.h:64
 namespace ns_BGSListForm_ForEachInList_nsPauseMenu_PopulateHelpFunctor {
 struct Entry;
 struct Visitor;
@@ -1400,7 +1400,7 @@ void BGSListForm::BGSListForm_ForEachInList_nsPauseMenu_PopulateHelpFunctor(Visi
 }
 }   // namespace ns_BGSListForm_ForEachInList_nsPauseMenu_PopulateHelpFunctor
 
-// @f4 0x140b80cf0
+// @f4 0x140b80cf0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_25 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1442,7 +1442,7 @@ void BSGFxObject_make_unique_ptr_Value_25(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
 
-// @f4 0x140b80db0
+// @f4 0x140b80db0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_33 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1484,7 +1484,7 @@ void BSGFxObject_make_unique_ptr_Value_33(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
 
-// @f4 0x140b80e70
+// @f4 0x140b80e70  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_43 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1526,7 +1526,7 @@ void BSGFxObject_make_unique_ptr_Value_43(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
 
-// @f4 0x140b80f30
+// @f4 0x140b80f30  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_45 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1568,7 +1568,7 @@ void BSGFxObject_make_unique_ptr_Value_45(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
 
-// @f4 0x140b80ff0
+// @f4 0x140b80ff0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_48 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1610,7 +1610,7 @@ void BSGFxObject_make_unique_ptr_Value_48(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
 
-// @f4 0x140b810b0
+// @f4 0x140b810b0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_55 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1652,7 +1652,7 @@ void BSGFxObject_make_unique_ptr_Value_55(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
 
-// @f4 0x140b81180
+// @f4 0x140b81180  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1676,7 +1676,7 @@ Registration* TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor(Registration* regist
 }
 }   // namespace ns_TMenuFactory_PauseMenu_g_pPauseMenuNameA_ctor
 
-// @f4 0x140b81210
+// @f4 0x140b81210  bsmenu/BSUIMessageData.h:38
 namespace ns_BSUIMessageData_ctor {
 void BSFixedString_ctor(char*);
 void UIMessage_ctor(char*);
@@ -1694,7 +1694,7 @@ char* BSUIMessageData_ctor(char* self)
 }
 }   // namespace ns_BSUIMessageData_ctor
 
-// @f4 0x140b81310
+// @f4 0x140b81310  bsmenu/BSUIMessageData.h:39
 namespace ns_BSUIMessageData_dtor {
 struct BSUIMessageData;
 struct Type1_18;
@@ -1755,7 +1755,7 @@ void BSUIMessageData_dtor(BSUIMessageData* apThis)
 }
 }   // namespace ns_BSUIMessageData_dtor
 
-// @f4 0x140b81450
+// @f4 0x140b81450  game/interface/menus/PauseMenu.cpp:881
 namespace ns_ExitSurvivalModeCallback_operator_call {
 // The game-side manager reached through a global.  src: reasoned name
 struct PlayerCharacter {
@@ -2142,7 +2142,7 @@ void ExitSurvivalModeCallback_operator_call(void* self, bool acButtonPressed)
 }
 }   // namespace ns_ExitSurvivalModeCallback_operator_call
 
-// @f4 0x140b81550
+// @f4 0x140b81550  game/interface/menus/PauseMenu.cpp:152
 namespace ns_NoExitSaveQuitConfirmCallBack_operator_call {
 uint64_t InterfaceStrings_QMainMenu();
 uint64_t InterfaceStrings_QPauseMenu();
@@ -2164,7 +2164,7 @@ void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButto
 }
 }   // namespace ns_NoExitSaveQuitConfirmCallBack_operator_call
 
-// @f4 0x140b815b0
+// @f4 0x140b815b0  game/interface/menus/PauseMenu.cpp:172
 extern int QQuitToDesktop_local_static_guard;
 extern unsigned char bQuitConfirmed;
 extern unsigned char QQuitToDesktop_QuitToDesktopStr[];
@@ -2191,7 +2191,7 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
     bQuitConfirmed = (apArg2 == 1 ? 0 : bQuitConfirmed);
 }
 
-// @f4 0x140b81630
+// @f4 0x140b81630  game/interface/menus/PauseMenu.cpp:93
 namespace ns_nsPauseMenu_PopulateHelpFunctor_operator_call {
 namespace detail {
 template <class Char, bool Flag>
@@ -2269,7 +2269,7 @@ int nsPauseMenu_PopulateHelpFunctor_operator_call(ListBuilder* builder, ListEntr
 }
 }   // namespace ns_nsPauseMenu_PopulateHelpFunctor_operator_call
 
-// @f4 0x140b81770
+// @f4 0x140b81770  game/interface/menus/PauseMenu.cpp:121
 namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call {
 struct Result0;
 
@@ -2500,7 +2500,7 @@ void* ScalarDeletingDestructor(nsPauseMenu::UserDisengagedCallback* object, unsi
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_scalar_deleting_dtor
 
-// @f4 0x140b81b10
+// @f4 0x140b81b10  game/interface/menus/PauseMenu.cpp:76
 namespace ns_QQuitToDesktop {
 extern char QQuitToDesktop_QuitToDesktopStr;
 extern uint32_t QQuitToDesktop_local_static_guard;
@@ -2521,7 +2521,7 @@ void* QQuitToDesktop()
 }
 }   // namespace ns_QQuitToDesktop
 
-// @f4 0x140b81bc0
+// @f4 0x140b81bc0  game/ai/PlayerCharacter.h:966
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
@@ -2544,7 +2544,7 @@ void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
     }
 }
 
-// @f4 0x142a868c0
+// @f4 0x142a868c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu();
@@ -2564,7 +2564,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu
 
-// @f4 0x142a868f0
+// @f4 0x142a868f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2573,7 +2573,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a86900
+// @f4 0x142a86900  bsresource/BSResourceEntryDB.h:534
 // A row-major 3x4 transform matrix: three rows of four floats, with the
 // rotation in the first three columns and the translation in the fourth.
 // src: reasoned name (48 bytes read and copied as twelve floats by its users)
@@ -2601,7 +2601,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_PauseMenu()
     Scaleform_Render_Matrix3x4_float_Identity.m[2][2] = 1.0f;
 }
 
-// @f4 0x142a86950
+// @f4 0x142a86950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu();
@@ -2612,7 +2612,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu
 
-// @f4 0x142a86960
+// @f4 0x142a86960  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu();
@@ -2623,7 +2623,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu
 
-// @f4 0x142a86970
+// @f4 0x142a86970  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu();
@@ -2634,7 +2634,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu
 
-// @f4 0x142a86980
+// @f4 0x142a86980  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu();
@@ -2645,7 +2645,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu
 
-// @f4 0x142a86990
+// @f4 0x142a86990  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu();
@@ -2656,7 +2656,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu
 
-// @f4 0x142a869a0
+// @f4 0x142a869a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PauseMenu {
 extern float DEG_1_PauseMenu;
 extern float DEG_15_PauseMenu;
@@ -2668,7 +2668,7 @@ void init_DEG_15_PauseMenu()
 }
 }   // namespace ns_init_DEG_15_PauseMenu
 
-// @f4 0x142a869c0
+// @f4 0x142a869c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PauseMenu {
 extern float DEG_TO_RAD_PauseMenu;
 extern float DEG_1_PauseMenu;
@@ -2679,7 +2679,7 @@ void init_DEG_1_PauseMenu()
 }
 }   // namespace ns_init_DEG_1_PauseMenu
 
-// @f4 0x142a869e0
+// @f4 0x142a869e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PauseMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2688,7 +2688,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PauseMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PauseMenu, 0);
 }
 
-// @f4 0x142a869f0
+// @f4 0x142a869f0  game/interface/menus/PauseMenu.cpp:84
 namespace ns_init_nsPauseMenu_TogglePauseFS {
 class BSFixedString;
 
@@ -2705,7 +2705,7 @@ void InitializeTogglePauseFSFixedString()
 }
 }   // namespace ns_init_nsPauseMenu_TogglePauseFS
 
-// @f4 0x142a86a80
+// @f4 0x142a86a80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PauseMenu {
 extern float fHk2BSScaleSC_PauseMenu;
 extern float fBS2HkScaleSC_PauseMenu;
@@ -2717,7 +2717,7 @@ void init_bhkConvert_fBS2HkScaleSC_PauseMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PauseMenu
 
-// @f4 0x142a86b10
+// @f4 0x142a86b10  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PauseMenu;
 extern float fMaxAngleToConsiderForwardC_PauseMenu;
 
@@ -2726,7 +2726,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PauseMenu()
     fMaxAngleToConsiderForwardC_PauseMenu = DEG_15_PauseMenu;
 }
 
-// @f4 0x142a86b30
+// @f4 0x142a86b30  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PauseMenu {
 extern float DEG_1_PauseMenu;
 extern float fSmallAngleS_PauseMenu;
@@ -2737,7 +2737,7 @@ void init_Movement_Constants_fSmallAngleS_PauseMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PauseMenu
 
-// @f4 0x142a86b50
+// @f4 0x142a86b50  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PauseMenu {
 extern float DEG_1_PauseMenu;
 extern float fSmallAngleSpeedS_PauseMenu;
@@ -2748,7 +2748,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PauseMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PauseMenu
 
-// @f4 0x142a86b70
+// @f4 0x142a86b70  game/interface/menus/PauseMenu.cpp:74
 namespace ns_init_g_PauseMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2767,7 +2767,7 @@ void init_g_PauseMenuFactory()
 }
 }   // namespace ns_init_g_PauseMenuFactory
 
-// @f4 0x142a86bb0
+// @f4 0x142a86bb0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PauseMenu {
 extern float fBS2HkScaleSC_PauseMenu;
 extern float vBS2HkScaleSC_PauseMenu;
@@ -2783,7 +2783,7 @@ void init_bhkConvert_vBS2HkScaleSC_PauseMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PauseMenu
 
-// @f4 0x142a86be0
+// @f4 0x142a86be0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PauseMenu {
 extern float fHk2BSScaleSC_PauseMenu;
 extern float vHk2BSScaleSC_PauseMenu;

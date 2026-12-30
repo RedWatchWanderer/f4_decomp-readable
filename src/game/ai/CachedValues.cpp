@@ -16,7 +16,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140e91cb0
+// @f4 0x140e91cb0  game/ai/CachedValues.cpp:81
 
 
 // BGSSaveFormBuffer  // src: PDB 1.10.155
@@ -47,7 +47,7 @@ void CachedValueData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 
 
-// @f4 0x140e91d30
+// @f4 0x140e91d30  game/ai/CachedValues.cpp:89
 namespace ns_CachedValueData_LoadGame {
 struct SaveStream;
 
@@ -69,7 +69,7 @@ void CachedValueData::CachedValueData_LoadGame(SaveStream* apLoadGameBuffer)
 }
 }   // namespace ns_CachedValueData_LoadGame
 
-// @f4 0x140e91da0
+// @f4 0x140e91da0  game/ai/CachedValues.cpp:43
 namespace ns_CachedValues_ctor {
 struct CachedValues;
 
@@ -132,7 +132,7 @@ CachedValues* CachedValues_ctor(CachedValues* apThis)
 }
 }   // namespace ns_CachedValues_ctor
 
-// @f4 0x140e91e50
+// @f4 0x140e91e50  game/ai/CachedValues.cpp:51
 namespace ns_CachedValues_dtor {
 struct CachedValues;
 struct Object2;
@@ -195,7 +195,7 @@ void CachedValues_dtor(CachedValues* apArg1)
 }
 }   // namespace ns_CachedValues_dtor
 
-// @f4 0x140e91f50
+// @f4 0x140e91f50  game/ai/CachedValues.cpp:193
 namespace ns_CachedValues_Revert {
 class CachedValueData;
 
@@ -244,7 +244,7 @@ void CachedValues::Revert()
 }
 }   // namespace ns_CachedValues_Revert
 
-// @f4 0x140e91ff0
+// @f4 0x140e91ff0  game/ai/CachedValues.cpp:150
 namespace ns_CachedValues_SaveGame {
 struct BGSSaveGameBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
@@ -307,13 +307,13 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 }
 }   // namespace ns_CachedValues_SaveGame
 
-// @f4 0x140e92220
+// @f4 0x140e92220  game/ai/CachedValues.cpp:172
 namespace ns_CachedValues_LoadGame {
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct CachedValues{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
 void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
-// @f4 0x140e92380
+// @f4 0x140e92380  game/ai/CachedValues.cpp:263
 struct CachedValues_SetActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -342,7 +342,7 @@ void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(cons
         slots[(uint32_t)slot].dirty = true;
 }
 
-// @f4 0x140e923a0
+// @f4 0x140e923a0  game/ai/CachedValues.cpp:297
 struct CachedValues_IsPermanentActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -372,7 +372,7 @@ bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActo
     return false;
 }
 
-// @f4 0x140e923c0
+// @f4 0x140e923c0  game/ai/CachedValues.cpp:305
 struct CachedValues_SetPermanentActorValueDirty_Slot
 {
     uint32_t unk00;
@@ -401,7 +401,7 @@ void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentAc
         slots[(uint32_t)slot].dirty = true;
 }
 
-// @f4 0x140e923e0
+// @f4 0x140e923e0  game/ai/CachedValues.cpp:219
 // The indexed argument; only the signed index is read.  src: reasoned name
 struct LookupArg {
     uint8_t m_pad00[0x17c];
@@ -433,7 +433,7 @@ float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
     return 0.0f;
 }
 
-// @f4 0x140e92400
+// @f4 0x140e92400  game/ai/CachedValues.cpp:230
 namespace ns_CachedValues_GetCachedActorValue_float {
 // An actor value.  src: modding community (Buffout 4 PDB)
 class ActorValueInfo {
@@ -466,7 +466,7 @@ bool CachedValues::GetCachedActorValue(ActorValueInfo& arInfo, float& arfValue)
 }
 }   // namespace ns_CachedValues_GetCachedActorValue_float
 
-// @f4 0x140e92430
+// @f4 0x140e92430  game/ai/CachedValues.cpp:242
 void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
     int32_t idx = *(const int32_t*)(info + 0x17C);
     if (idx >= 0) {
@@ -475,7 +475,7 @@ void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
     }
 }
 
-// @f4 0x140e92460
+// @f4 0x140e92460  game/ai/CachedValues.cpp:274
 struct CachedValues_GetCachedPermanentActorValue_Slot
 {
     float    value;
@@ -505,7 +505,7 @@ float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPer
     return 0.0f;
 }
 
-// @f4 0x140e92480
+// @f4 0x140e92480  game/ai/CachedValues.cpp:285
 namespace ns_CachedValues_GetCachedPermanentActorValue_float {
 // An actor value.  src: modding community (Buffout 4 PDB)
 class ActorValueInfo {
@@ -538,7 +538,7 @@ bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& arInfo, float& a
 }
 }   // namespace ns_CachedValues_GetCachedPermanentActorValue_float
 
-// @f4 0x140e924b0
+// @f4 0x140e924b0  game/ai/CachedValues.cpp:316
 namespace ns_CachedValues_SetCachedPermanentActorValue {
 struct CachedValue
 {
@@ -562,7 +562,7 @@ void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float
 }
 }   // namespace ns_CachedValues_SetCachedPermanentActorValue
 
-// @f4 0x140e924e0
+// @f4 0x140e924e0  game/ai/CachedValues.cpp:327
 struct CachedValues_ClearCachedActorValues_Struct {
     uint64_t unk00[6];
     uint64_t unk30;
@@ -594,7 +594,7 @@ extern "C" void CachedValues_ClearCachedActorValues(CachedValues_ClearCachedActo
     }
 }
 
-// @f4 0x140e92530
+// @f4 0x140e92530  game/ai/CachedValues.cpp:126
 namespace ns_LoadCachedActorValues {
 class TESForm {
 public:
@@ -641,7 +641,7 @@ void LoadCachedActorValues(BGSLoadFormBuffer* apLoadGameBuffer, BSTArray<CachedV
 }  // namespace
 }   // namespace ns_LoadCachedActorValues
 
-// @f4 0x140e92670
+// @f4 0x140e92670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CachedValues_lambda_0862fbf3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -654,7 +654,7 @@ bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_CachedValues_lambda_0862fbf3_operator_call
 
-// @f4 0x140e92700
+// @f4 0x140e92700  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CachedValues_lambda_4275883e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -666,7 +666,7 @@ bool CachedValues_lambda_4275883e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CachedValues_lambda_4275883e_operator_call
 
-// @f4 0x140e92720
+// @f4 0x140e92720  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -676,7 +676,7 @@ bool CachedValues_lambda_4275883e_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140e92750
+// @f4 0x140e92750  game/ai/CachedValues.cpp:110
 namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int {
 // src: PDB 1.10.155 (the function's name and template argument, in the comment above it, and its parameter and
 // local names)
@@ -781,7 +781,7 @@ void SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(BGSSaveFormBuffer* 
 }
 }   // namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int
 
-// @f4 0x140e92830
+// @f4 0x140e92830  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -795,7 +795,7 @@ Obj* BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140e92860
+// @f4 0x140e92860  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor {
 struct CachedValueData;  // CachedValueData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -820,7 +820,7 @@ void CachedValueDataArray::BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140e928c0
+// @f4 0x140e928c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_Clear {
 struct CachedValueData;  // CachedValueData
 
@@ -841,7 +841,7 @@ void CachedValueDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140e92980
+// @f4 0x140e92980  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x140e92980
 // BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize
@@ -898,7 +898,7 @@ bool BSTArray<CachedValueData, BSTArrayHeapAllocator>::SetSize(unsigned int aiNe
 }
 }   // namespace ns_BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142aa9670
+// @f4 0x142aa9670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CachedValues {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_CachedValues();
 void atexit_atonexit(void (*cleanup)());

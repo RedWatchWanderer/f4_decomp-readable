@@ -7,7 +7,7 @@
 class Actor;
 class EffectItem;
 class MagicItem;
-// @f4 0x140c5cc80
+// @f4 0x140c5cc80  game/magic/DualValueModifierEffect.cpp:71
 // DualValueModifierEffect_Instantiate: 173 bytes.
 // Allocates a 0xb8-byte object through the memory manager, constructs it with
 // the three given arguments, and returns it.  The allocation runs under the

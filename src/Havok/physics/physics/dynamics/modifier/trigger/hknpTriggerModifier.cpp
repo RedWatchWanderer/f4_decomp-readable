@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
-// @f4 0x14177e8e0
+// @f4 0x14177e8e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 namespace ns_hkMath_quadFabs_hknpTriggerModifier {
 // Quad of four floats the engine's math helpers work on.
 typedef __m128 hkQuad;
@@ -32,7 +32,7 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }
 }   // namespace ns_hkMath_quadFabs_hknpTriggerModifier
 
-// @f4 0x14177e900
+// @f4 0x14177e900  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:24
 namespace ns_hknpTriggerModifier_manifoldCreatedCallback {
 struct hknpWorld;
 struct hknpMotionProperties;
@@ -282,7 +282,7 @@ void hknpTriggerModifier::manifoldCreatedCallback(
 }
 }   // namespace ns_hknpTriggerModifier_manifoldCreatedCallback
 
-// @f4 0x14177ea10
+// @f4 0x14177ea10  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:80
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -538,7 +538,7 @@ void hknpTriggerModifier::manifoldProcessCallback(const hknpSimulationThreadCont
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14177ec00
+// @f4 0x14177ec00  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:141
 namespace ns_hknpTriggerModifier_manifoldDestroyedCallback {
 // src: PC_PDB_2019 0x14177ec00 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and enumerator names, layouts and virtual slots of the stand-in types below); the hknp classes are in source files the
@@ -691,7 +691,7 @@ void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadCo
 }
 }   // namespace ns_hknpTriggerModifier_manifoldDestroyedCallback
 
-// @f4 0x14177eca0
+// @f4 0x14177eca0  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:191
 extern uint64_t hknpContactJacobianUtil_accessPointEffectiveMass(uint32_t, uint64_t, uint32_t);
 
 void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint64_t solverInfo,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t cache,int * manifold,uint64_t jac)
@@ -710,7 +710,7 @@ void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint6
   return;
 }
 
-// @f4 0x14177ed10
+// @f4 0x14177ed10  Havok/physics/physics/dynamics/modifier/trigger/hknpTriggerModifier.cpp:208
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpTriggerModifier_postContactSolve {
 // src: PC_PDB_2019 0x14177ed10

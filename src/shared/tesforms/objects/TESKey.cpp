@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 
-// @f4 0x14031b1a0
+// @f4 0x14031b1a0  shared/tesforms/objects/TESKey.cpp:22
 namespace ns_TESKey_ctor {
 uint64_t TESObjectMISC_ctor();
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
@@ -43,7 +43,7 @@ uint64_t TESKey_ctor(uint64_t self)
 }
 }   // namespace ns_TESKey_ctor
 
-// @f4 0x14031b270
+// @f4 0x14031b270  shared/tesforms/objects/TESKey.cpp:29
 namespace ns_TESKey_dtor {
 // src: RTTI and vtables from the target identify TESKey.
 // Reference: FNV teskey.cpp lifecycle ordering. Explicit ABI storage view; complete polymorphic headers remain pending.
@@ -120,7 +120,7 @@ vtable148=TESKey_vftable_BGSFeaturedItemMessage;
 TESObjectMISC_ClearData();TESObjectMISC_dtor(this);}
 }   // namespace ns_TESKey_dtor
 
-// @f4 0x14031b330
+// @f4 0x14031b330  shared/tesforms/objects/TESKey.cpp:37
 // TESKey_GetDefaultKeyword: the pointer at +0x770 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -372,7 +372,7 @@ void* TESKey_GetDefaultKeyword()
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
 
-// @f4 0x14031b350
+// @f4 0x14031b350  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESKey_47_ctor {
 class TESKey;
 
@@ -397,7 +397,7 @@ ConcreteFormFactory<TESKey, 47>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESKey_47_ctor
 
-// @f4 0x14031b3c0
+// @f4 0x14031b3c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESKey_47_dtor {
 class TESKey;
 
@@ -520,7 +520,7 @@ void* TESKey_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x14031b5e0
+// @f4 0x14031b5e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESKey_47_Create {
 class MemoryManager;
 class TESKey;
@@ -559,7 +559,7 @@ TESKey* ConcreteFormFactory<TESKey, static_cast<ENUM_FORM_ID>(47)>::DoCreate()
 }
 }   // namespace ns_ConcreteFormFactory_TESKey_47_Create
 
-// @f4 0x14031b630
+// @f4 0x14031b630  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -569,7 +569,7 @@ ENUM_FORM_ID GetTESKeyFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x2f);
 }
 
-// @f4 0x14031b640
+// @f4 0x14031b640  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESKey_47_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -581,7 +581,7 @@ void* ConcreteFormFactory_TESKey_47_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESKey_47_GetFormName
 
-// @f4 0x14031b650
+// @f4 0x14031b650  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -593,7 +593,7 @@ OBJECT_CATEGORY_TYPE GetTESKeyFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectCategory
 
-// @f4 0x14031b660
+// @f4 0x14031b660  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -605,7 +605,7 @@ void* ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName
 
-// @f4 0x14031b670
+// @f4 0x14031b670  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -615,13 +615,13 @@ OBJECT_TYPE GetTESKeyFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x13);
 }
 
-// @f4 0x14031b680
+// @f4 0x14031b680  shared/tesforms/objects/TESObjectMISC.h:166
 // Does nothing (an empty override or callback).
 void TESObjectMISC_LoadImpl()
 {
 }
 
-// @f4 0x14031b690
+// @f4 0x14031b690  shared/tesforms/objects/TESObjectMISC.h:165
 class TESObjectMISC;
 
 // src: RTTI and CommonLibF4, TESObjectMISC::SaveImpl, slot 0x67.
@@ -629,7 +629,7 @@ extern "C" void TESObjectMISC_SaveImpl(TESObjectMISC*)
 {
 }
 
-// @f4 0x1429c3e00
+// @f4 0x1429c3e00  shared/tesforms/objects/TESKey.cpp:17
 extern void* sKeyFactory;
 extern void* ConcreteObjectFormFactory_TESKey_47_19_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

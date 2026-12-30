@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/SettingLifetime.h"
 
-// @f4 0x142af6070
+// @f4 0x142af6070  bsgraphics/win32/BSGraphicsRenderer.cpp:86
 namespace ns_init_NVHBAO_fBias {
 
 void atexit_NVHBAO_fBias();
@@ -38,7 +38,7 @@ void SettingInitializer::init_NVHBAO_fBias()
 }
 }   // namespace ns_init_NVHBAO_fBias
 
-// @f4 0x142af60f0
+// @f4 0x142af60f0  bsgraphics/win32/BSGraphicsRenderer.cpp:91
 namespace ns_init_NVHBAO_fBlurSharpness {
 
 void atexit_NVHBAO_fBlurSharpness();
@@ -73,7 +73,7 @@ void SettingInitializer::init_NVHBAO_fBlurSharpness()
 }
 }   // namespace ns_init_NVHBAO_fBlurSharpness
 
-// @f4 0x142af6170
+// @f4 0x142af6170  bsgraphics/win32/BSGraphicsRenderer.cpp:95
 namespace ns_init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth {
 
 void atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth();
@@ -108,7 +108,7 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth()
 }
 }   // namespace ns_init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth
 
-// @f4 0x142af61f0
+// @f4 0x142af61f0  bsgraphics/win32/BSGraphicsRenderer.cpp:93
 namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale {
 
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale();
@@ -143,7 +143,7 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessSca
 }
 }   // namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale
 
-// @f4 0x142af6270
+// @f4 0x142af6270  bsgraphics/win32/BSGraphicsRenderer.cpp:94
 namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth {
 
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth();
@@ -178,7 +178,7 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth()
 }
 }   // namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth
 
-// @f4 0x142af62f0
+// @f4 0x142af62f0  bsgraphics/win32/BSGraphicsRenderer.cpp:99
 namespace ns_init_NVHBAO_fCoarseAO {
 
 void atexit_NVHBAO_fCoarseAO();
@@ -213,7 +213,7 @@ void SettingInitializer::init_NVHBAO_fCoarseAO()
 }
 }   // namespace ns_init_NVHBAO_fCoarseAO
 
-// @f4 0x142af6370
+// @f4 0x142af6370  bsgraphics/win32/BSGraphicsRenderer.cpp:102
 namespace ns_init_NVHBAO_fDepthThresholdMaxViewDepth {
 
 void atexit_NVHBAO_fDepthThresholdMaxViewDepth();
@@ -248,7 +248,7 @@ void SettingInitializer::init_NVHBAO_fDepthThresholdMaxViewDepth()
 }
 }   // namespace ns_init_NVHBAO_fDepthThresholdMaxViewDepth
 
-// @f4 0x142af63f0
+// @f4 0x142af63f0  bsgraphics/win32/BSGraphicsRenderer.cpp:103
 namespace ns_init_NVHBAO_fDepthThresholdSharpness {
 
 void atexit_NVHBAO_fDepthThresholdSharpness();
@@ -283,7 +283,7 @@ void SettingInitializer::init_NVHBAO_fDepthThresholdSharpness()
 }
 }   // namespace ns_init_NVHBAO_fDepthThresholdSharpness
 
-// @f4 0x142af6470
+// @f4 0x142af6470  bsgraphics/win32/BSGraphicsRenderer.cpp:98
 namespace ns_init_NVHBAO_fDetailAO {
 
 extern Setting NVHBAO_fDetailAO;
@@ -323,7 +323,7 @@ void init_NVHBAO_fDetailAO()
 }
 }   // namespace ns_init_NVHBAO_fDetailAO
 
-// @f4 0x142af64f0
+// @f4 0x142af64f0  bsgraphics/win32/BSGraphicsRenderer.cpp:87
 namespace ns_init_NVHBAO_fPowerExponent {
 
 extern Setting NVHBAO_fPowerExponent;
@@ -363,7 +363,7 @@ void init_NVHBAO_fPowerExponent()
 }
 }   // namespace ns_init_NVHBAO_fPowerExponent
 
-// @f4 0x142af6570
+// @f4 0x142af6570  bsgraphics/win32/BSGraphicsRenderer.cpp:85
 namespace ns_init_NVHBAO_fRadius {
 
 extern Setting NVHBAO_fRadius;

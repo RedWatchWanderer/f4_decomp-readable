@@ -6,7 +6,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1401a8830
+// @f4 0x1401a8830  shared/misc/BGSInventoryItem.cpp:1102
 class TESBoundObject : public TESForm {};
 
 class MagicItem {
@@ -80,7 +80,7 @@ int GetInventoryValue(TESBoundObject* apBaseObj, const ExtraDataList& arExtra)
 }
 }
 
-// @f4 0x1401aaf60
+// @f4 0x1401aaf60  VC/math.h:509
 namespace ns_ceil {
 extern "C" float __cdecl ceilf(float value);
 

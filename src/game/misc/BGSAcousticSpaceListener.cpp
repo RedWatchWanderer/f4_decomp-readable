@@ -18,7 +18,7 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140d11f70
+// @f4 0x140d11f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool BGSAcousticSpaceListener_lambda_3917b636_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call
 
-// @f4 0x140d11fc0
+// @f4 0x140d11fc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAcousticSpaceListener_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool BGSAcousticSpaceListener_lambda_4b841932_operator_call(void* context, Manag
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_4b841932_operator_call
 
-// @f4 0x140d12010
+// @f4 0x140d12010  game/misc/BGSAcousticSpaceListener.cpp:252
 namespace ns_BGSAcousticSpaceListener_Update {
 
 class TESObjectREFR
@@ -169,7 +169,7 @@ namespace BGSAcousticSpaceListener
 }
 }   // namespace ns_BGSAcousticSpaceListener_Update
 
-// @f4 0x140d12150
+// @f4 0x140d12150  game/misc/BGSAcousticSpaceListener.cpp:288
 namespace ns_BGSAcousticSpaceListener_EnableDelayedRemoval {
 void BSSpinLock_Lock(void* lock, const char* id);
 
@@ -196,7 +196,7 @@ void BGSAcousticSpaceListener_EnableDelayedRemoval(bool abValue)
 }
 }   // namespace ns_BGSAcousticSpaceListener_EnableDelayedRemoval
 
-// @f4 0x140d121b0
+// @f4 0x140d121b0  game/misc/BGSAcousticSpaceListener.cpp:218
 namespace ns_BGSAcousticSpaceListener_ContactEvent {
 // src: PC_PDB_2019 0x140d121b0
 
@@ -262,7 +262,7 @@ void Host::Handle(const Event* arEvent) {
 }
 }   // namespace ns_BGSAcousticSpaceListener_ContactEvent
 
-// @f4 0x140d122a0
+// @f4 0x140d122a0  game/misc/BGSAcousticSpaceListener.cpp:241
 namespace ns_BGSAcousticSpaceListener_Evict {
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -370,7 +370,7 @@ namespace BGSAcousticSpaceListener
 }
 }   // namespace ns_BGSAcousticSpaceListener_Evict
 
-// @f4 0x140d12390
+// @f4 0x140d12390  game/misc/BGSAcousticSpaceListener.cpp:152
 namespace ns_BGSAcousticSpaceListener_KillSDM {
 extern "C" void BSSpinLock_Lock(void* lock, int flag);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
@@ -399,7 +399,7 @@ extern "C" void BGSAcousticSpaceListener_KillSDM()
 }
 }   // namespace ns_BGSAcousticSpaceListener_KillSDM
 
-// @f4 0x140d12950
+// @f4 0x140d12950  game/misc/BGSAcousticSpaceListener.cpp:91
 namespace ns_HandleBoundEnter {
 // src: PC_PDB_2019 0x140d12950
 
@@ -508,7 +508,7 @@ namespace
 void (*HandleBoundEnter_TESObjectREFR_ref)(TESObjectREFR&) = &HandleBoundEnter;
 }   // namespace ns_HandleBoundEnter
 
-// @f4 0x140d12a20
+// @f4 0x140d12a20  game/misc/BGSAcousticSpaceListener.cpp:111
 namespace ns_HandleBoundExit {
 // addr: 0x140d12a20
 // src: public symbol (anonymous namespace)::HandleBoundExit, PC_PDB_2019 0x140d12a20
@@ -570,7 +570,7 @@ void HandleBoundExit(TESObjectREFR& arRef)
 }
 }   // namespace ns_HandleBoundExit
 
-// @f4 0x140d12b70
+// @f4 0x140d12b70  game/misc/BGSAcousticSpaceListener.cpp:260
 namespace ns_BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call {
 struct NiRefObject
 {
@@ -633,7 +633,7 @@ int BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call(void* self, Entry* en
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_0d4d38ae_operator_call
 
-// @f4 0x140d12c40
+// @f4 0x140d12c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -646,7 +646,7 @@ bool BGSAcousticSpaceListener_lambda_88574ffe_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_88574ffe_operator_call
 
-// @f4 0x140d12cc0
+// @f4 0x140d12cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -659,7 +659,7 @@ bool BGSAcousticSpaceListener_lambda_8b71f82e_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_8b71f82e_operator_call
 
-// @f4 0x140d12d90
+// @f4 0x140d12d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -686,7 +686,7 @@ bool BGSAcousticSpaceListener_lambda_b8c850b6_operator_call(void* context, Entry
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_operator_call
 
-// @f4 0x140d12de0
+// @f4 0x140d12de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -706,7 +706,7 @@ bool BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_b8c850b6_helper_func_cdecl
 
-// @f4 0x140d12e60
+// @f4 0x140d12e60  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -717,7 +717,7 @@ bool BGSAcousticSpaceListener_lambda_8a0574a3_operator_call(void*, void** handle
     return true;
 }
 
-// @f4 0x140d12e80
+// @f4 0x140d12e80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -729,7 +729,7 @@ bool BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSAcousticSpaceListener_lambda_8a0574a3_helper_func_cdecl
 
-// @f4 0x140d12eb0
+// @f4 0x140d12eb0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_ASpaceRefData {
 // addr: 0x140d12eb0
 // src: RTTI
@@ -773,7 +773,7 @@ uint32_t BSTArray_Add_ASpaceRefData(Arr* self, const Handle* aP0)
 }
 }   // namespace ns_BSTArray_Add_ASpaceRefData
 
-// @f4 0x140d12f40
+// @f4 0x140d12f40  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_ASpaceRefData {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -892,7 +892,7 @@ void BSTArray_ConditionalRemove_ASpaceRefData(HandleList &list, const Expiration
 }
 }   // namespace ns_BSTArray_ConditionalRemove_ASpaceRefData
 
-// @f4 0x140d131d0
+// @f4 0x140d131d0  bscore/bstarrayalg.h:197
 namespace ns_Find_ASpaceRefData_TESObjectREFR_64 {
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -946,7 +946,7 @@ template unsigned Find(const BSTArray<ASpaceRefData, BSTSmallArrayHeapAllocator<
                        const RefHandle&, unsigned, const ArrayEqualFunctor<ASpaceRefData, RefHandle>&);
 }   // namespace ns_Find_ASpaceRefData_TESObjectREFR_64
 
-// @f4 0x140d13230
+// @f4 0x140d13230  bscore/bstarrayalg.h:220
 struct IdArrayOwner {
     uint32_t flags;
     uint32_t unk04;
@@ -970,7 +970,7 @@ uint32_t Find_ASpaceRefData(IdArrayOwner* owner, const uint32_t* id)
     return found;
 }
 
-// @f4 0x140d13290
+// @f4 0x140d13290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -982,7 +982,7 @@ void* BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_ctor
 
-// @f4 0x140d13300
+// @f4 0x140d13300  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ASpaceRefData_8_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -994,7 +994,7 @@ void* BSTSmallArray_ASpaceRefData_8_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_ASpaceRefData_8_ctor
 
-// @f4 0x140d13340
+// @f4 0x140d13340  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_dtor {
 // BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1082,7 +1082,7 @@ void SmallArray::BSTSmallArray_ASpaceRefData_8_dtor()
 }
 }   // namespace ns_BSTSmallArray_ASpaceRefData_8_dtor
 
-// @f4 0x140d13480
+// @f4 0x140d13480  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1109,7 +1109,7 @@ uint32_t Array::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_AddUninitia
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_AddUninitialized
 
-// @f4 0x140d134f0
+// @f4 0x140d134f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear {
 // BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1152,7 +1152,7 @@ void SmallArray::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear(bool
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_Clear
 
-// @f4 0x140d13560
+// @f4 0x140d13560  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_DestructItems()
@@ -1160,7 +1160,7 @@ void BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_DestructItems()
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_DestructItems
 
-// @f4 0x140d13570
+// @f4 0x140d13570  bscore/BSTArray.inl:865
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex {
 // An array that keeps small contents inline (high bit of the header set) and larger ones on the heap.
 struct SmallArray {
@@ -1181,7 +1181,7 @@ ptrdiff_t BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex(SmallArr
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetIndex
 
-// @f4 0x140d135a0
+// @f4 0x140d135a0  bscore/BSTArray.inl:546
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast {
 struct Entry;
 
@@ -1206,7 +1206,7 @@ Entry** List::BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast()
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_GetLast
 
-// @f4 0x140d135c0
+// @f4 0x140d135c0  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
@@ -1214,7 +1214,7 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
     reinterpret_cast<BSTArrayBase*>(array + 0x48)->MoveItems(items, dest, source, count, 0x8);
 }
 
-// @f4 0x140d13620
+// @f4 0x140d13620  bscore/BSTArray.inl:1040
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x48);
@@ -1234,7 +1234,7 @@ void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_
     entries->size -= count;
 }
 
-// @f4 0x140d136a0
+// @f4 0x140d136a0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveAt {
 struct ASpaceRefData
 {
@@ -1300,7 +1300,7 @@ Iter Array::RemoveAt(Iter aWhere)
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveAt
 
-// @f4 0x140d13720
+// @f4 0x140d13720  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveFast_BSTArrayIterator {
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -1366,7 +1366,7 @@ ASpaceRefIterator ASpaceRefArray::RemoveFast(ASpaceRefIterator aWhere)
 }
 }   // namespace ns_BSTArray_ASpaceRefData_BSTSmallArrayHeapAllocator_64_RemoveFast_BSTArrayIterator
 
-// @f4 0x140d137e0
+// @f4 0x140d137e0  bscore/BSTArray.inl:1146
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x48);
@@ -1380,7 +1380,7 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
     entries->size -= count;
 }
 
-// @f4 0x140d13840
+// @f4 0x140d13840  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 
 template <uint32_t N, uint32_t M>
@@ -1451,7 +1451,7 @@ bool BSTArray<RefHandle, BSScrapArrayAllocator>::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
-// @f4 0x142a9e270
+// @f4 0x142a9e270  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener();
 int atexit_atonexit(void (*callback)());
@@ -1469,7 +1469,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAco
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAcousticSpaceListener);
 }
 
-// @f4 0x142a9e2a0
+// @f4 0x142a9e2a0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1478,7 +1478,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a9e2b0
+// @f4 0x142a9e2b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAcousticSpaceListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAcousticSpaceListener();
 void atexit_atonexit(void (*cleanup)());
@@ -1490,7 +1490,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAcousticSp
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAcousticSpaceListener
 
-// @f4 0x142a9e2c0
+// @f4 0x142a9e2c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAcousticSpaceListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAcousticSpaceListener();
 void atexit_atonexit(void (*cleanup)());
@@ -1502,7 +1502,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAcou
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAcousticSpaceListener
 
-// @f4 0x142a9e2d0
+// @f4 0x142a9e2d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAcousticSpaceListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAcousticSpaceListener();
 void atexit_atonexit(void (*cleanup)());
@@ -1514,7 +1514,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAcousticSpa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAcousticSpaceListener
 
-// @f4 0x142a9e2e0
+// @f4 0x142a9e2e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAcousticSpaceListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAcousticSpaceListener();
 void atexit_atonexit(void (*cleanup)());
@@ -1526,7 +1526,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAcousticSpace
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAcousticSpaceListener
 
-// @f4 0x142a9e2f0
+// @f4 0x142a9e2f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListener();
 void atexit_atonexit(void (*cleanup)());
@@ -1538,7 +1538,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAcousticSpaceListener
 
-// @f4 0x142a9e300
+// @f4 0x142a9e300  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAcousticSpaceListener {
 extern float DEG_1_BGSAcousticSpaceListener;
 extern float real_41700000;
@@ -1550,7 +1550,7 @@ void init_DEG_15_BGSAcousticSpaceListener()
 }
 }   // namespace ns_init_DEG_15_BGSAcousticSpaceListener
 
-// @f4 0x142a9e320
+// @f4 0x142a9e320  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSAcousticSpaceListener;
 extern float DEG_1_BGSAcousticSpaceListener;
 
@@ -1559,7 +1559,7 @@ void init_DEG_1_BGSAcousticSpaceListener()
     DEG_1_BGSAcousticSpaceListener = DEG_TO_RAD_BGSAcousticSpaceListener;
 }
 
-// @f4 0x142a9e340
+// @f4 0x142a9e340  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAcousticSpaceListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1568,7 +1568,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAcousticSpaceListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAcousticSpaceListener, 0);
 }
 
-// @f4 0x142a9e350
+// @f4 0x142a9e350  game/misc/BGSAcousticSpaceListener.cpp:78
 namespace ns_init_SpaceDataLock {
 extern int SpaceDataLock_uiLockCount;
 
@@ -1578,7 +1578,7 @@ void init_SpaceDataLock()
 }
 }   // namespace ns_init_SpaceDataLock
 
-// @f4 0x142a9e360
+// @f4 0x142a9e360  game/misc/BGSAcousticSpaceListener.cpp:79
 namespace ns_init_SpaceStack {
 extern unsigned char SpaceStack_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -1592,7 +1592,7 @@ void init_SpaceStack()
 }
 }   // namespace ns_init_SpaceStack
 
-// @f4 0x142a9e380
+// @f4 0x142a9e380  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSAcousticSpaceListener {
 extern float fHk2BSScaleSC_BGSAcousticSpaceListener;
 extern float fBS2HkScaleSC_BGSAcousticSpaceListener;
@@ -1604,7 +1604,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSAcousticSpaceListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSAcousticSpaceListener
 
-// @f4 0x142a9e3a0
+// @f4 0x142a9e3a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAcousticSpaceListener {
 extern float DEG_15_BGSAcousticSpaceListener;
 extern float fMaxAngleToConsiderForwardC_BGSAcousticSpaceListener;
@@ -1615,7 +1615,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAcousticSpaceListene
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAcousticSpaceListener
 
-// @f4 0x142a9e3c0
+// @f4 0x142a9e3c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSAcousticSpaceListener {
 extern float DEG_1_BGSAcousticSpaceListener;
 extern float fSmallAngleS_BGSAcousticSpaceListener;
@@ -1626,7 +1626,7 @@ void init_Movement_Constants_fSmallAngleS_BGSAcousticSpaceListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAcousticSpaceListener
 
-// @f4 0x142a9e3e0
+// @f4 0x142a9e3e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAcousticSpaceListener {
 extern float DEG_1_BGSAcousticSpaceListener;
 extern float fSmallAngleSpeedS_BGSAcousticSpaceListener;
@@ -1637,7 +1637,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAcousticSpaceListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAcousticSpaceListener
 
-// @f4 0x142a9e400
+// @f4 0x142a9e400  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BGSAcousticSpaceListener;
 extern float vBS2HkScaleSC_BGSAcousticSpaceListener;
 extern float vBS2HkScaleSC_m128_f32_1_BGSAcousticSpaceListener;
@@ -1650,7 +1650,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSAcousticSpaceListener()
 	vBS2HkScaleSC_m128_f32_2_BGSAcousticSpaceListener = fBS2HkScaleSC_BGSAcousticSpaceListener;
 }
 
-// @f4 0x142a9e430
+// @f4 0x142a9e430  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAcousticSpaceListener {
 extern float fHk2BSScaleSC_BGSAcousticSpaceListener;
 extern float vHk2BSScaleSC_BGSAcousticSpaceListener;

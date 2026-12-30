@@ -28,7 +28,7 @@
 #include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
-// @f4 0x1402c4550
+// @f4 0x1402c4550  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:422
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -119,7 +119,7 @@ void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScen
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge
 
-// @f4 0x1402c4d80
+// @f4 0x1402c4d80  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:369
 namespace ns_BGSSceneActionPlayerDialogue_EndAction {
 class TESObjectREFR;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -361,7 +361,7 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_EndAction
 
-// @f4 0x1402c4f80
+// @f4 0x1402c4f80  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:440
 #pragma push_macro("VPAD")
 #pragma push_macro("VPAD10")
 namespace ns_BGSSceneActionPlayerDialogue_UpdateAction {
@@ -894,7 +894,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
 #pragma pop_macro("VPAD")
 #pragma pop_macro("VPAD10")
 
-// @f4 0x1402c5e10
+// @f4 0x1402c5e10  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:882
 namespace ns_BGSSceneActionPlayerDialogue_InitLoadGame {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1124,7 +1124,7 @@ void BGSSceneActionPlayerDialogue::InitLoadGame(BGSScene* apParentScene, BGSLoad
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_InitLoadGame
 
-// @f4 0x1402c6170
+// @f4 0x1402c6170  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:803
 namespace ns_BGSSceneActionPlayerDialogue_GetCurrentTopicInfo {
 // src: PC_PDB_2019 0x1402c6170 (function name, the parameters apParentScene, apTarget and aeType and the local spref)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method, typedef and template argument names and the layouts

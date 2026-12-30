@@ -27,7 +27,7 @@
 #include "types/TESTopic.h"
 #include "types/BGSScene.h"
 
-// @f4 0x14061fa30
+// @f4 0x14061fa30  shared/tesforms/character/TESTopicInfo.cpp:1217
 namespace ns_TESTopicInfo_Load {
 // src: record type 0x4F with TRDA / NAM1 response chunks (dialogue topic info loader).
 
@@ -473,7 +473,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
 }
 }   // namespace ns_TESTopicInfo_Load
 
-// @f4 0x140621040
+// @f4 0x140621040  shared/tesforms/character/TESTopicInfo.cpp:1720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESTopicInfo_SetChildInfoSaid {
 // TESTopicInfo::SetChildInfoSaid (0x140621040): records that one of this info's child infos was said.
@@ -822,7 +822,7 @@ void TESTopicInfo::SetChildInfoSaid(const TESTopicInfo& arInfo)
 }   // namespace ns_TESTopicInfo_SetChildInfoSaid
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140621840
+// @f4 0x140621840  shared/tesforms/character/TESTopicInfo.cpp:174
 namespace ns_TESTopicInfo_GetForcedAlias {
 // src: RTTI (class key)
 class TESTopicInfo;
@@ -906,7 +906,7 @@ uint32_t TESTopicInfo::GetForcedAlias() const
 }
 }   // namespace ns_TESTopicInfo_GetForcedAlias
 
-// @f4 0x140621a60
+// @f4 0x140621a60  shared/tesforms/character/TESTopicInfo.cpp:197
 namespace ns_TESTopicInfo_GetChallengeLevel {
 // src: RTTI (class key)
 class TESTopicInfo;
@@ -990,7 +990,7 @@ uint32_t TESTopicInfo::GetChallengeLevel() const
 }
 }   // namespace ns_TESTopicInfo_GetChallengeLevel
 
-// @f4 0x140621cb0
+// @f4 0x140621cb0  shared/tesforms/character/TESTopicInfo.cpp:237
 namespace ns_TESTopicInfo_GetSuccessLevel {
 // src: RTTI (class key)
 class TESTopicInfo;
@@ -1074,7 +1074,7 @@ uint32_t TESTopicInfo::GetSuccessLevel() const
 }
 }   // namespace ns_TESTopicInfo_GetSuccessLevel
 
-// @f4 0x140621f00
+// @f4 0x140621f00  shared/tesforms/character/TESTopicInfo.cpp:265
 namespace ns_TESTopicInfo_GetPrompt {
 
 
@@ -1168,7 +1168,7 @@ const char* TESTopicInfo::GetPrompt() const {
 }
 }   // namespace ns_TESTopicInfo_GetPrompt
 
-// @f4 0x1406221e0
+// @f4 0x1406221e0  shared/tesforms/character/TESTopicInfo.cpp:325
 namespace ns_TESTopicInfo_GetSpeaker {
 // src: RTTI (class key)
 class TESNPC;
@@ -1254,7 +1254,7 @@ TESNPC* TESTopicInfo::GetSpeaker() const
 }
 }   // namespace ns_TESTopicInfo_GetSpeaker
 
-// @f4 0x140622400
+// @f4 0x140622400  shared/tesforms/character/TESTopicInfo.cpp:354
 namespace ns_TESTopicInfo_GetGreetDistance {
 // src: RTTI (class key)
 class TESTopicInfo;
@@ -1338,7 +1338,7 @@ uint32_t TESTopicInfo::GetGreetDistance() const
 }
 }   // namespace ns_TESTopicInfo_GetGreetDistance
 
-// @f4 0x140623250
+// @f4 0x140623250  shared/tesforms/character/TESTopicInfo.cpp:1896
 namespace ns_TESTopicInfo_RunResult {
 class BGSScene;
 class TESGlobal;
@@ -1581,7 +1581,7 @@ BGSScene* TESTopicInfo::RunResult(
 }
 }   // namespace ns_TESTopicInfo_RunResult
 
-// @f4 0x1406234f0
+// @f4 0x1406234f0  shared/tesforms/character/TESTopicInfo.cpp:1943
 namespace ns_TESTopicInfo_StartSceneOnEnd {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -1777,7 +1777,7 @@ BGSScene* TESTopicInfo::StartSceneOnEnd(BSPointerHandle<TESObjectREFR, BSUntyped
 }
 }   // namespace ns_TESTopicInfo_StartSceneOnEnd
 
-// @f4 0x140623680
+// @f4 0x140623680  shared/tesforms/character/TESTopicInfo.cpp:1823
 namespace ns_TESTopicInfo_StartScene {
 class TESQuest;
 class TESObjectREFR;
@@ -2096,7 +2096,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESTopicInfo_StartScene
 
-// @f4 0x1406273e0
+// @f4 0x1406273e0  bscore/BSStringUtilities.h:33
 namespace ns_BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2188,55 +2188,55 @@ void BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator(const char* a
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedStringCS_BSScrapArrayAllocator
 
-// @f4 0x1429d8af0
+// @f4 0x1429d8af0  shared/tesforms/character/TESTopicInfo.cpp:54
 namespace ns_init_iSpeechChallengeDifficultyAverage {
 // src: PC_PDB_2019 0x1429d8af0: iSpeechChallengeDifficultyAverage. One definition, two functions: its dynamic initializer 0x1429d8af0 and its atexit
 // destructor 0x142b6fe00.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyAverage("iSpeechChallengeDifficultyAverage", 50);
 }   // namespace ns_init_iSpeechChallengeDifficultyAverage
 
-// @f4 0x1429d8b50
+// @f4 0x1429d8b50  shared/tesforms/character/TESTopicInfo.cpp:53
 // src: PC_PDB_2019 0x1429d8b50: iSpeechChallengeDifficultyEasy. One definition, two functions: its dynamic initializer 0x1429d8b50 and its atexit
 // destructor 0x142b6fe40.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyEasy("iSpeechChallengeDifficultyEasy", 25);
 
-// @f4 0x1429d8bb0
+// @f4 0x1429d8bb0  shared/tesforms/character/TESTopicInfo.cpp:55
 namespace ns_init_iSpeechChallengeDifficultyHard {
 // src: PC_PDB_2019 0x1429d8bb0: iSpeechChallengeDifficultyHard. One definition, two functions: its dynamic initializer 0x1429d8bb0 and its atexit
 // destructor 0x142b6fe80.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyHard("iSpeechChallengeDifficultyHard", 75);
 }   // namespace ns_init_iSpeechChallengeDifficultyHard
 
-// @f4 0x1429d8c10
+// @f4 0x1429d8c10  shared/tesforms/character/TESTopicInfo.cpp:52
 // src: PC_PDB_2019 0x1429d8c10: iSpeechChallengeDifficultyVeryEasy. One definition, two functions: its dynamic initializer 0x1429d8c10 and its atexit
 // destructor 0x142b6fec0.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryEasy("iSpeechChallengeDifficultyVeryEasy", 0);
 
-// @f4 0x1429d8c70
+// @f4 0x1429d8c70  shared/tesforms/character/TESTopicInfo.cpp:56
 namespace ns_init_iSpeechChallengeDifficultyVeryHard {
 // src: PC_PDB_2019 0x1429d8c70: iSpeechChallengeDifficultyVeryHard. One definition, two functions: its dynamic initializer 0x1429d8c70 and its atexit
 // destructor 0x142b6ff00.
 SettingT<GameSettingCollection> iSpeechChallengeDifficultyVeryHard("iSpeechChallengeDifficultyVeryHard", 100);
 }   // namespace ns_init_iSpeechChallengeDifficultyVeryHard
 
-// @f4 0x1429d8cd0
+// @f4 0x1429d8cd0  shared/tesforms/character/TESTopicInfo.cpp:60
 // src: PC_PDB_2019 0x1429d8cd0: sDefaultPlayerAddressDisplayFemale. One definition, two functions: its dynamic initializer 0x1429d8cd0 and its atexit
 // destructor 0x142b6ff40.
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayFemale("sDefaultPlayerAddressDisplayFemale", "Madam");
 
-// @f4 0x1429d8d30
+// @f4 0x1429d8d30  shared/tesforms/character/TESTopicInfo.cpp:58
 namespace ns_init_sDefaultPlayerAddressDisplayMale {
 // src: PC_PDB_2019 0x1429d8d30: sDefaultPlayerAddressDisplayMale. One definition, two functions: its dynamic initializer 0x1429d8d30 and its atexit
 // destructor 0x142b6ff80.
 SettingT<GameSettingCollection> sDefaultPlayerAddressDisplayMale("sDefaultPlayerAddressDisplayMale", "Sir");
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMale
 
-// @f4 0x1429d8d90
+// @f4 0x1429d8d90  shared/tesforms/character/TESTopicInfo.cpp:61
 // src: PC_PDB_2019 0x1429d8d90: sDefaultPlayerAddressFileFemale. One definition, two functions: its dynamic initializer 0x1429d8d90 and its atexit
 // destructor 0x142b6ffc0.
 SettingT<GameSettingCollection> sDefaultPlayerAddressFileFemale("sDefaultPlayerAddressFileFemale", "Madam");
 
-// @f4 0x1429d8df0
+// @f4 0x1429d8df0  shared/tesforms/character/TESTopicInfo.cpp:59
 namespace ns_init_sDefaultPlayerAddressFileMale {
 // src: PC_PDB_2019 0x1429d8df0: sDefaultPlayerAddressFileMale. One definition, two functions: its dynamic initializer 0x1429d8df0 and its atexit
 // destructor 0x142b70000.

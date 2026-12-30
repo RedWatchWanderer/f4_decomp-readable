@@ -9,7 +9,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/TESWaterDisplacement.h"
 
-// @f4 0x1407ddf30
+// @f4 0x1407ddf30  shared/water/TESWater.cpp:2317
 struct WaterPosition {
   float x, y, z;
   WaterPosition(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -117,7 +117,7 @@ void TESWaterSystem_UpdateWaterDisplacementGeometry(WaterSystem *water) {
   }
 }
 
-// @f4 0x1407dfdd0
+// @f4 0x1407dfdd0  shared/water/TESWater.cpp:872
 namespace ns_TESWaterSystem_FindWaterReflection {
 struct NiPlane {
     float x, y, z;
@@ -168,7 +168,7 @@ TESWaterReflections* TESWaterSystem::FindWaterReflection(const NiPlane& arPlane)
 }
 }   // namespace ns_TESWaterSystem_FindWaterReflection
 
-// @f4 0x1407dff90
+// @f4 0x1407dff90  shared/water/TESWater.cpp:922
 namespace ns_TESWaterSystem_FindWaterDisplacement {
 
 
@@ -206,7 +206,7 @@ TESWaterDisplacement* TESWaterSystem::FindWaterDisplacement(float afHeight, cons
 }
 }   // namespace ns_TESWaterSystem_FindWaterDisplacement
 
-// @f4 0x1407e0a20
+// @f4 0x1407e0a20  shared/water/TESWater.cpp:2486
 struct vc0 {
     virtual void s0();
     virtual void s1();

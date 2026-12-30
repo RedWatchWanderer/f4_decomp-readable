@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/RefCounted.h"
 
-// @f4 0x14210ead0
+// @f4 0x14210ead0  Scaleform/kernel/SF_RefCount.cpp:33
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,7 +20,7 @@ void Scaleform_RefCountImplCore_dtor(void* self)
     *(void**)self = Scaleform_RefCountImplCore_vftable;
 }
 
-// @f4 0x14210eae0
+// @f4 0x14210eae0  Scaleform/kernel/SF_RefCount.cpp:52
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -32,7 +32,7 @@ void Scaleform_RefCountNTSImplCore_dtor(void* self)
     *(void**)self = Scaleform_RefCountNTSImplCore_vftable;
 }
 
-// @f4 0x14210eaf0
+// @f4 0x14210eaf0  Scaleform/kernel/SF_RefCount.cpp:107
 namespace ns_Scaleform_RefCountWeakSupportImpl_dtor {
 extern uint8_t* Scaleform_RefCountNTSImplCore_vftable;
 extern uint8_t Scaleform_RefCountWeakSupportImpl_vftable;
@@ -58,7 +58,7 @@ void Scaleform_RefCountWeakSupportImpl_dtor(uint8_t *self)
 }
 }   // namespace ns_Scaleform_RefCountWeakSupportImpl_dtor
 
-// @f4 0x14210eb50
+// @f4 0x14210eb50  Scaleform/kernel/sf_memory.h:238
 namespace ns_Scaleform_NewOverrideBase_2_operator_new {
 namespace Scaleform {
 
@@ -177,7 +177,7 @@ void* RefCountWeakSupportImpl::Scaleform_RefCountWeakSupportImpl_scalar_deleting
 }
 }   // namespace ns_Scaleform_RefCountWeakSupportImpl_scalar_deleting_dtor
 
-// @f4 0x14210ebf0
+// @f4 0x14210ebf0  Scaleform/kernel/SF_RefCount.cpp:74
 // Reasoned: adds a reference; returns the previous count.
 struct Scaleform_RefCountImpl_AddRef_RefCounted
 {
@@ -192,14 +192,14 @@ uint32_t Scaleform_RefCountImpl_AddRef_RefCounted::Scaleform_RefCountImpl_AddRef
     return _InterlockedExchangeAdd(&refCount, 1);
 }
 
-// @f4 0x14210ec00
+// @f4 0x14210ec00  Scaleform/kernel/SF_RefCount.cpp:86
 
 int Scaleform_RefCountVImpl_AddRef(RefCounted* object)
 {
     return _InterlockedIncrement(&object->refCount) - 1;
 }
 
-// @f4 0x14210ec10
+// @f4 0x14210ec10  Scaleform/kernel/SF_RefCount.cpp:117
 namespace ns_Scaleform_RefCountWeakSupportImpl_CreateWeakProxy {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -270,7 +270,7 @@ WeakPtrProxy* RefCountWeakSupportImpl::CreateWeakProxy() const
 }
 }   // namespace ns_Scaleform_RefCountWeakSupportImpl_CreateWeakProxy
 
-// @f4 0x14210ec90
+// @f4 0x14210ec90  Scaleform/kernel/SF_RefCount.cpp:78
 namespace ns_Scaleform_RefCountImpl_Release {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -298,7 +298,7 @@ void Scaleform::RefCountImpl::Release()
 }
 }   // namespace ns_Scaleform_RefCountImpl_Release
 
-// @f4 0x14210ecb0
+// @f4 0x14210ecb0  Scaleform/kernel/SF_RefCount.cpp:98
 namespace ns_Scaleform_RefCountNTSImpl_Release {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -327,7 +327,7 @@ void Scaleform::RefCountNTSImpl::Release() const
 }
 }   // namespace ns_Scaleform_RefCountNTSImpl_Release
 
-// @f4 0x14210ecd0
+// @f4 0x14210ecd0  Scaleform/kernel/SF_RefCount.cpp:90
 namespace ns_Scaleform_RefCountVImpl_Release {
 namespace Scaleform {
 

@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include "enums/SHAPE_TYPES.h"
 
-// @f4 0x141dd5da0
+// @f4 0x141dd5da0  bshavok/bhkBipedOrientationController.cpp:27
 // SetSizeImpl: bhkBipedOrientationController, virtual slot 1 (src: RTTI).
 // Stand-in types: only the fields this function uses are named.
 
@@ -157,7 +157,7 @@ void bhkBipedOrientationController::SetSizeImpl(OrientationState* arCharCon, flo
     }
 }
 
-// @f4 0x141dd5f50
+// @f4 0x141dd5f50  bshavok/bhkBipedOrientationController.cpp:79
 struct RotationMatrix
 {
     __m128 columns[4];

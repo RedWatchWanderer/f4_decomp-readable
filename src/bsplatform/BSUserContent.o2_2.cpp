@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x14256cda0
+// @f4 0x14256cda0  bsplatform/BSUserContent.cpp:54
 extern const char str_empty[];
 template<class T,int N,class P> class BSStringT {
     T* data; unsigned short size,capacity;

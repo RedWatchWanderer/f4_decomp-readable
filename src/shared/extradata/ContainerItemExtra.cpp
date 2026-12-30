@@ -8,7 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x14007e920
+// @f4 0x14007e920  shared/extradata/ContainerItemExtra.cpp:38
 struct SE920 { uint64_t z0, z8; float f10; };
 
 SE920* ContainerItemExtra_ctor(SE920* s)
@@ -19,13 +19,13 @@ SE920* ContainerItemExtra_ctor(SE920* s)
     return s;
 }
 
-// @f4 0x14007e940
+// @f4 0x14007e940  shared/extradata/ContainerItemExtra.cpp:43
 // Does nothing (an empty override or callback).
 void ContainerItemExtra_dtor()
 {
 }
 
-// @f4 0x14007e950
+// @f4 0x14007e950  shared/extradata/ContainerItemExtra.cpp:85
 extern "C" uint32_t TESFile_GetTESChunk(void*);
 extern "C" void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 struct Parsed { uint32_t a; uint32_t b; float c; };
@@ -42,7 +42,7 @@ bool ContainerItemExtra_Load(Out* out, void* src)
     return true;
 }
 
-// @f4 0x14007e9c0
+// @f4 0x14007e9c0  shared/extradata/ContainerItemExtra.cpp:112
 class TESFile;
 class TESGlobal;
 
@@ -100,7 +100,7 @@ void FormPair::ContainerItemExtra_InitItem(TESForm* owner)
     second = 0;
 }
 
-// @f4 0x14007eac0
+// @f4 0x14007eac0  shared/extradata/ContainerItemExtra.cpp:174
 struct SEAC0 { void* a; void* b; float c; };
 
 void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
@@ -111,13 +111,13 @@ void ContainerItemExtra_Copy(SEAC0* dst, SEAC0* src)
     dst->c = src->c;
 }
 
-// @f4 0x14007eb30
+// @f4 0x14007eb30  shared/extradata/ContainerItemExtra.cpp:210
 void* ContainerItemExtra_GetOwnerForm(void** slot)
 {
     return *slot;
 }
 
-// @f4 0x14007eb40
+// @f4 0x14007eb40  shared/extradata/ContainerItemExtra.cpp:217
 namespace ns_ContainerItemExtra_GetOwnerNPC {
 class TESFileArray;
 struct TESNPC {
@@ -149,7 +149,7 @@ TESNPC* ContainerItemExtra::GetOwnerNPC()
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerNPC
 
-// @f4 0x14007eb60
+// @f4 0x14007eb60  shared/extradata/ContainerItemExtra.cpp:227
 namespace ns_ContainerItemExtra_SetOwnerNPC {
 class TESNPC;
 struct TESForm {
@@ -175,7 +175,7 @@ void ContainerItemExtra::SetOwnerNPC(TESNPC* apNPC)
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerNPC
 
-// @f4 0x14007eb90
+// @f4 0x14007eb90  shared/extradata/ContainerItemExtra.cpp:237
 namespace ns_ContainerItemExtra_GetOwnerGlobal {
 class TESFileArray;
 struct TESForm {
@@ -206,7 +206,7 @@ void* ContainerItemExtra::GetOwnerGlobal()
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerGlobal
 
-// @f4 0x14007ebb0
+// @f4 0x14007ebb0  shared/extradata/ContainerItemExtra.cpp:247
 namespace ns_ContainerItemExtra_SetOwnerGlobal {
 class TESFileArray;
 struct TESForm {
@@ -236,7 +236,7 @@ void ContainerItemExtra::SetOwnerGlobal(TESGlobal* apGlobal)
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerGlobal
 
-// @f4 0x14007ebd0
+// @f4 0x14007ebd0  shared/extradata/ContainerItemExtra.cpp:255
 namespace ns_ContainerItemExtra_GetOwnerFaction {
 class TESFileArray;
 struct TESFaction {
@@ -268,7 +268,7 @@ TESFaction* ContainerItemExtra::GetOwnerFaction()
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerFaction
 
-// @f4 0x14007ebf0
+// @f4 0x14007ebf0  shared/extradata/ContainerItemExtra.cpp:265
 namespace ns_ContainerItemExtra_SetOwnerFaction {
 class TESFaction;
 struct TESForm {
@@ -294,7 +294,7 @@ void ContainerItemExtra::SetOwnerFaction(TESFaction* apFaction)
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFaction
 
-// @f4 0x14007ec20
+// @f4 0x14007ec20  shared/extradata/ContainerItemExtra.cpp:275
 namespace ns_ContainerItemExtra_GetOwnerFactionRank {
 class TESFileArray;
 struct TESForm
@@ -322,7 +322,7 @@ int32_t ContainerItemExtra::GetOwnerFactionRank() const
 }
 }   // namespace ns_ContainerItemExtra_GetOwnerFactionRank
 
-// @f4 0x14007ec40
+// @f4 0x14007ec40  shared/extradata/ContainerItemExtra.cpp:285
 namespace ns_ContainerItemExtra_SetOwnerFactionRank {
 class TESFileArray;
 struct TESForm {
@@ -352,7 +352,7 @@ void ContainerItemExtra::SetOwnerFactionRank(int aiRank)
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank
 
-// @f4 0x14007ec60
+// @f4 0x14007ec60  shared/extradata/ContainerItemExtra.cpp:292
 int TESHealthForm_GetFormHealth(void* object, void* filter);
 
 // True when the object is non-null and TESHealthForm_GetFormHealth reports a non-zero count for it.
@@ -361,7 +361,7 @@ bool ContainerItemExtra_CanFormHaveHealthData(void* object)
     return object && TESHealthForm_GetFormHealth(object, 0) != 0;
 }
 
-// @f4 0x14007ee10
+// @f4 0x14007ee10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -369,7 +369,7 @@ unsigned int* ContainerItemExtra_lambda_4f3eb622_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x14007ee20
+// @f4 0x14007ee20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -385,7 +385,7 @@ bool ContainerItemExtra_lambda_4f3eb622_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_ContainerItemExtra_lambda_4f3eb622_operator_call
 
-// @f4 0x14007eeb0
+// @f4 0x14007eeb0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -395,7 +395,7 @@ bool ContainerItemExtra_lambda_67506569_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14007eed0
+// @f4 0x14007eed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -408,7 +408,7 @@ bool ContainerItemExtra_lambda_67506569_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_ContainerItemExtra_lambda_67506569_helper_func_cdecl
 
-// @f4 0x14007ef00
+// @f4 0x14007ef00  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor_ContainerItemExtra {
 extern "C" void ExtraDataList_dtor(void*);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -448,7 +448,7 @@ void* ExtraDataList_scalar_deleting_dtor(void* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x14007f020
+// @f4 0x14007f020  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerItemExtra {
 class MemoryManager;
 
@@ -476,7 +476,7 @@ void ReleaseReferencedResourceStorage(ExtraDataList* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_ContainerItemExtra
 
-// @f4 0x1429a5e30
+// @f4 0x1429a5e30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ContainerItemExtra();
 int atexit_atonexit(void (*fn)());

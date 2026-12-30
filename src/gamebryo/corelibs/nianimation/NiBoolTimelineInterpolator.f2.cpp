@@ -3,7 +3,7 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 
-// @f4 0x141c34a60
+// @f4 0x141c34a60  gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator.cpp:37
 // src: PC_PDB_2019 0x141c34a60 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 

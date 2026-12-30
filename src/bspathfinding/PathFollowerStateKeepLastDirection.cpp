@@ -12,7 +12,7 @@
 #include "shared/IPathFollowerState.h"
 #include "types/ICheckEndReachedFunctor.h"
 
-// @f4 0x142568fe0
+// @f4 0x142568fe0  bspathfinding/PathFollowerStateKeepLastDirection.cpp:32
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
 struct PathFollowerStateKeepLastDirection;
 
@@ -49,7 +49,7 @@ void* PathFollowerStateKeepLastDirection_ctor(PathFollowerStateKeepLastDirection
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_ctor
 
-// @f4 0x142569040
+// @f4 0x142569040  bspathfinding/PathFollowerStateKeepLastDirection.cpp:38
 extern const char PathFollowerStateKeepLastDirection_vftable[];
 void IPathFollowerState_dtor(DispatchObject* self);
 
@@ -59,7 +59,7 @@ void PathFollowerStateKeepLastDirection_dtor(DispatchObject* self)
     IPathFollowerState_dtor(self);
 }
 
-// @f4 0x142569060
+// @f4 0x142569060  bspathfinding/PathFollowerStateKeepLastDirection.cpp:46
 struct QueryState
 {
     void* owner;
@@ -79,14 +79,14 @@ void QueryState::PathFollowerStateKeepLastDirection_Init_float(const __m128& que
     context = queryContext;
 }
 
-// @f4 0x142569080
+// @f4 0x142569080  bspathfinding/PathFollowerStateKeepLastDirection.cpp:54
 // Stores a 16-byte vector into the object's member at offset 0x10.
 void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* value)
 {
     *reinterpret_cast<__m128*>(static_cast<char*>(object) + 0x10) = *value;
 }
 
-// @f4 0x142569210
+// @f4 0x142569210  bspathfinding/PathFollowerStateKeepLastDirection.cpp:85
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
 class KeepDirectionSaveStream {
 public:
@@ -128,7 +128,7 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     stream->WriteUInt32(id);
 }
 
-// @f4 0x142569290
+// @f4 0x142569290  bspathfinding/PathFollowerStateKeepLastDirection.cpp:98
 namespace ns_PathFollowerStateKeepLastDirection_LoadGame {
 // Checks whether a path follower reached the end of its path.  src: RTTI (ICheckEndReachedFunctor)
 
@@ -219,7 +219,7 @@ void* PathFollowerStateKeepLastDirection::PathFollowerStateKeepLastDirection_sca
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_scalar_deleting_dtor
 
-// @f4 0x142b408e0
+// @f4 0x142b408e0  bscore/bscoremath.h:47
 extern float DEG_1_PathFollowerStateKeepLastDirection;
 extern float DEG_15_PathFollowerStateKeepLastDirection;
 
@@ -229,7 +229,7 @@ void init_DEG_15_PathFollowerStateKeepLastDirection()
     DEG_15_PathFollowerStateKeepLastDirection = DEG_1_PathFollowerStateKeepLastDirection * 15.0f;
 }
 
-// @f4 0x142b40900
+// @f4 0x142b40900  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathFollowerStateKeepLastDirection;
 extern float DEG_1_PathFollowerStateKeepLastDirection;
 
@@ -238,7 +238,7 @@ void init_DEG_1_PathFollowerStateKeepLastDirection()
     DEG_1_PathFollowerStateKeepLastDirection = DEG_TO_RAD_PathFollowerStateKeepLastDirection;
 }
 
-// @f4 0x142b40920
+// @f4 0x142b40920  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathFollowerStateKeepLastDirection;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection;
 
@@ -247,7 +247,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateKeepLa
     fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection = DEG_15_PathFollowerStateKeepLastDirection;
 }
 
-// @f4 0x142b40940
+// @f4 0x142b40940  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PathFollowerStateKeepLastDirection;
 extern float fSmallAngleS_PathFollowerStateKeepLastDirection;
 
@@ -256,7 +256,7 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateKeepLastDirection()
     fSmallAngleS_PathFollowerStateKeepLastDirection = DEG_1_PathFollowerStateKeepLastDirection;
 }
 
-// @f4 0x142b40960
+// @f4 0x142b40960  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathFollowerStateKeepLastDirection;
 extern float fSmallAngleSpeedS_PathFollowerStateKeepLastDirection;
 

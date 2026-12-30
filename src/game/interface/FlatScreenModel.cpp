@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "enums/Interface3D.h"
 
-// @f4 0x140a01e60
+// @f4 0x140a01e60  game/interface/FlatScreenModel.cpp:66
 namespace ns_FlatScreenModel_dtor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -66,7 +66,7 @@ FlatScreenModel::~FlatScreenModel()
 }
 }   // namespace ns_FlatScreenModel_dtor
 
-// @f4 0x140a01f30
+// @f4 0x140a01f30  game/interface/FlatScreenModel.cpp:76
 // A named render target of the interface (enabled flag at +0x4c).
 class UIRenderTarget
 {
@@ -111,7 +111,7 @@ int FlatScreenModel::ProcessEvent(const void* event, void* source)
     return 0;
 }
 
-// @f4 0x140a01fb0
+// @f4 0x140a01fb0  game/interface/FlatScreenModel.cpp:100
 namespace ns_FlatScreenModel_InitModel {
 class NiNode;
 
@@ -229,7 +229,7 @@ void FlatScreenModel::FlatScreenModel_InitModel()
 }
 }   // namespace ns_FlatScreenModel_InitModel
 
-// @f4 0x140a020f0
+// @f4 0x140a020f0  bscore/bstarrayalg.h:197
 namespace ns_Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -249,7 +249,7 @@ int32_t Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const Pointer
 }
 }   // namespace ns_Find_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor
 
-// @f4 0x140a02140
+// @f4 0x140a02140  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -269,7 +269,7 @@ int32_t Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray
 }
 }   // namespace ns_Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02190
+// @f4 0x140a02190  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -290,7 +290,7 @@ void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* a
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a021c0
+// @f4 0x140a021c0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -311,7 +311,7 @@ void BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgumen
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a021f0
+// @f4 0x140a021f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -330,7 +330,7 @@ bool IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor(const Point
 }
 }   // namespace ns_IsInArray_UIAdvanceMenusFunctionCompleteEvent_ArrayEqualFunctor
 
-// @f4 0x140a02250
+// @f4 0x140a02250  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -349,7 +349,7 @@ bool IsInArray_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArr
 }
 }   // namespace ns_IsInArray_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a022b0
+// @f4 0x140a022b0  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent {
 // 0x140a022b0: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
@@ -368,7 +368,7 @@ void BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent(void* apSin
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02320
+// @f4 0x140a02320  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -382,7 +382,7 @@ Obj* BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02350
+// @f4 0x140a02350  bscore/bstevent.h:126
 namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -425,7 +425,7 @@ LockedLists140A02350::LockedLists140A02350() : flag(false)
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_ctor
 
-// @f4 0x140a02550
+// @f4 0x140a02550  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_UIAdvanceMenusFunctionCompleteEvent {
 struct BSTEventSinkUIAdvanceMenusFunctionCompleteEvent;  // BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -584,7 +584,7 @@ void* FlatScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_FlatScreenModel_scalar_deleting_dtor
 
-// @f4 0x140a02810
+// @f4 0x140a02810  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -607,7 +607,7 @@ uint32_t BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, v
 }
 }   // namespace ns_BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02870
+// @f4 0x140a02870  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -623,7 +623,7 @@ uint32_t BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent(PointerAr
 }
 }   // namespace ns_BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a028b0
+// @f4 0x140a028b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_UIAdvanceMenusFunctionCompleteEvent {
 struct BSTEventSinkUIAdvanceMenusFunctionCompleteEvent;  // BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>
 
@@ -644,7 +644,7 @@ void BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray::Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_Clear_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02910
+// @f4 0x140a02910  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_UIAdvanceMenusFunctionCompleteEvent {
 // BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceUIAdvanceMenusFunctionCompleteEvent {
@@ -670,7 +670,7 @@ void BSTGlobalEvent_EventSourceUIAdvanceMenusFunctionCompleteEventSingleton::Kil
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02940
+// @f4 0x140a02940  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UIAdvanceMenusFunctionCompleteEvent {
 // BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceUIAdvanceMenusFunctionCompleteEvent {
@@ -696,7 +696,7 @@ void BSTGlobalEvent_EventSourceUIAdvanceMenusFunctionCompleteEventSDMBase::KillS
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02970
+// @f4 0x140a02970  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -710,7 +710,7 @@ void BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array,
 }
 }   // namespace ns_BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a029a0
+// @f4 0x140a029a0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_UIAdvanceMenusFunctionCompleteEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -761,7 +761,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteE
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02a40
+// @f4 0x140a02a40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -856,7 +856,7 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Register
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink
 
-// @f4 0x140a02bf0
+// @f4 0x140a02bf0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent {
 void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -873,7 +873,7 @@ void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* storage, uint
 }
 }   // namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent
 
-// @f4 0x140a02c50
+// @f4 0x140a02c50  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -974,7 +974,7 @@ void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Unregist
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink
 
-// @f4 0x142a77850
+// @f4 0x142a77850  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

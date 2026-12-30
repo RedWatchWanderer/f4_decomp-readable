@@ -7,7 +7,7 @@
 #include "NiObjectNET.h"
 #include "NiObject.h"
 
-// @f4 0x141ba6840
+// @f4 0x141ba6840  gamebryo/corelibs/nimain/NiTimeController.cpp:528
 namespace ns_NiTimeController_IsEqual {
 // Engine object-model types, declared with only what this translation unit needs.
 
@@ -56,7 +56,7 @@ bool NiTimeController::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiTimeController_IsEqual
 
-// @f4 0x141ba6d40
+// @f4 0x141ba6d40  gamebryo/corelibs/nimain/NiTimeController.cpp:89
 extern __declspec(thread) unsigned seLastCycle;
 extern __declspec(thread) float sfLastHi, sfLastLo, sfLastTime,
     sfLastScaled;
@@ -132,7 +132,7 @@ float NiTimeController::ComputeScaledTime(float time) {
   return value;
 }
 
-// @f4 0x142aeed60
+// @f4 0x142aeed60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController {
 extern float real_3f758559;
 extern float real_3f800a31;
@@ -147,7 +147,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTimeController()
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiTimeController
 
-// @f4 0x142aeed80
+// @f4 0x142aeed80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;

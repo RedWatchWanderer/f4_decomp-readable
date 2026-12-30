@@ -25,7 +25,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/HUDInventoryChangeMessageEvent.h"
 
-// @f4 0x140a09c70
+// @f4 0x140a09c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -45,7 +45,7 @@ bool HUDActiveEffectsModel_lambda_3917b636_operator_call(const RegistryKey* key,
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_3917b636_operator_call
 
-// @f4 0x140a09cc0
+// @f4 0x140a09cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -72,14 +72,14 @@ bool HUDActiveEffectsModel_lambda_4b841932_operator_call(void* context, Entry** 
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_4b841932_operator_call
 
-// @f4 0x140a09d10
+// @f4 0x140a09d10  game/interface/hud/HUDActiveEffectsModel.cpp:45
 // src: reasoned — constant 2
 int nsHUDActiveEffects_GetDefaultSetting()
 {
     return 2;
 }
 
-// @f4 0x140a09d20
+// @f4 0x140a09d20  game/interface/hud/HUDActiveEffectsModel.cpp:57
 namespace ns_nsHUDActiveEffects_GetCurrentSetting {
 extern uint32_t nsHUDActiveEffects_uHUDActiveEffectWidget_uValue_str;  // the stored level
 
@@ -92,7 +92,7 @@ uint32_t nsHUDActiveEffects_GetCurrentSetting()
 }
 }   // namespace ns_nsHUDActiveEffects_GetCurrentSetting
 
-// @f4 0x140a09d40
+// @f4 0x140a09d40  game/interface/hud/HUDActiveEffectsModel.cpp:62
 namespace ns_nsHUDActiveEffects_UpdateSetting {
 extern uint32_t nsHUDActiveEffects_uHUDActiveEffectWidget_uValue_str;  // the stored level
 
@@ -104,7 +104,7 @@ void nsHUDActiveEffects_UpdateSetting(uint32_t aNewSetting)
 }
 }   // namespace ns_nsHUDActiveEffects_UpdateSetting
 
-// @f4 0x140a09d60
+// @f4 0x140a09d60  game/interface/hud/HUDActiveEffectsModel.cpp:117
 uint64_t nsPipboyStatsData_GetEffectIconID();
 uint64_t nsHUDActiveEffects_CalculateIconColor(uint64_t);
 struct InterlockedWord4At8 {
@@ -132,7 +132,7 @@ uint64_t PlayerActiveEffectData_ctor(uint64_t self, uint64_t arspEffect)
     return self;
 }
 
-// @f4 0x140a09dc0
+// @f4 0x140a09dc0  game/interface/hud/HUDActiveEffectsModel.cpp:133
 namespace ns_PlayerActiveEffectData_ShouldDisplayOnPipboy {
 struct EffectSetting
 {
@@ -186,7 +186,7 @@ bool PlayerActiveEffectData::ShouldDisplayOnPipboy() const
 }
 }   // namespace ns_PlayerActiveEffectData_ShouldDisplayOnPipboy
 
-// @f4 0x140a09ed0
+// @f4 0x140a09ed0  game/interface/hud/HUDActiveEffectsModel.cpp:191
 namespace ns_PlayerActiveEffectData_GetFullDuration {
 struct Base
 {
@@ -226,7 +226,7 @@ float PlayerActiveEffectData_GetFullDuration(Outer** self)
 }
 }   // namespace ns_PlayerActiveEffectData_GetFullDuration
 
-// @f4 0x140a09f60
+// @f4 0x140a09f60  game/interface/hud/HUDActiveEffectsModel.cpp:224
 // src: reasoned name. A 0x20-byte plain record copied as a block.
 struct Block20 {
     char bytes[0x20];
@@ -241,7 +241,7 @@ Block20* Block20::PlayerActiveEffectIcons_ctor(const Block20* other)
     return this;
 }
 
-// @f4 0x140a09f90
+// @f4 0x140a09f90  game/interface/hud/HUDActiveEffectsModel.cpp:232
 namespace ns_PlayerActiveEffectIcons_operator_assign {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source,
                                                       size_t count);
@@ -262,7 +262,7 @@ AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value,
 }
 }   // namespace ns_PlayerActiveEffectIcons_operator_assign
 
-// @f4 0x140a09fc0
+// @f4 0x140a09fc0  game/interface/hud/HUDActiveEffectsModel.cpp:244
 // src: reasoned name. A 0x20-byte value compared whole.
 struct ComparedBlock20 {
     char bytes[0x20];  // 00
@@ -274,7 +274,7 @@ bool PlayerActiveEffectIcons_operator_eq(const ComparedBlock20* first, const Com
     return memcmp(first, second, sizeof(ComparedBlock20)) == 0;
 }
 
-// @f4 0x140a0a140
+// @f4 0x140a0a140  game/interface/hud/HUDActiveEffectsModel.cpp:304
 namespace ns_PlayerActiveEffectIcons_HasIcons {
 // src: reasoned name. The fields this function touches.
 struct PlayerActiveEffectIcons {
@@ -292,7 +292,7 @@ bool PlayerActiveEffectIcons::HasIcons() const
 }
 }   // namespace ns_PlayerActiveEffectIcons_HasIcons
 
-// @f4 0x140a0a160
+// @f4 0x140a0a160  game/interface/hud/HUDActiveEffectsModel.cpp:292
 namespace ns_PlayerActiveEffectIcons_GetMergedField {
 // src: reasoned name. The fields this function touches.
 struct PlayerActiveEffectIcons {
@@ -310,7 +310,7 @@ uint64_t PlayerActiveEffectIcons::GetMergedField() const
 }
 }   // namespace ns_PlayerActiveEffectIcons_GetMergedField
 
-// @f4 0x140a0a180
+// @f4 0x140a0a180  game/interface/hud/HUDActiveEffectsModel.cpp:313
 namespace ns_HUDActiveEffectsModel_ctor {
 struct EndLoadGameEvent;
 namespace PlayerActiveEffectChanged { struct Event; }
@@ -379,7 +379,7 @@ HUDActiveEffectsModel::HUDActiveEffectsModel() throw()
 }
 }   // namespace ns_HUDActiveEffectsModel_ctor
 
-// @f4 0x140a0a240
+// @f4 0x140a0a240  game/interface/hud/HUDActiveEffectsModel.cpp:321
 namespace ns_HUDActiveEffectsModel_dtor {
 uint64_t PlayerActiveEffectChanged_UnregisterSink(uint64_t);
 uint64_t BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(uint64_t);
@@ -415,7 +415,7 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
 }
 }   // namespace ns_HUDActiveEffectsModel_dtor
 
-// @f4 0x140a0a550
+// @f4 0x140a0a550  game/interface/hud/HUDActiveEffectsModel.cpp:371
 namespace ns_HUDActiveEffectsModel_ProcessEvent_PlayerActiveEffectChanged {
 class EffectSetting {
 public:
@@ -527,7 +527,7 @@ BSEventNotifyControl HUDActiveEffectsModel::ProcessEvent(const PlayerActiveEffec
 }
 }   // namespace ns_HUDActiveEffectsModel_ProcessEvent_PlayerActiveEffectChanged
 
-// @f4 0x140a0a720
+// @f4 0x140a0a720  game/interface/hud/HUDActiveEffectsModel.cpp:416
 namespace ns_HUDActiveEffectsModel_ProcessEvent_EndLoadGameEvent {
 // HUDActiveEffectsModel_ProcessEvent: 20 bytes.
 // Adjustor forwarder on HUDActiveEffectsModel (src: RTTI): the incoming
@@ -545,7 +545,7 @@ int HUDActiveEffectsModel_ProcessEvent(HUDActiveEffectsModel* object)
 }
 }   // namespace ns_HUDActiveEffectsModel_ProcessEvent_EndLoadGameEvent
 
-// @f4 0x140a0a7e0
+// @f4 0x140a0a7e0  game/interface/hud/HUDActiveEffectsModel.cpp:447
 namespace ns_HUDActiveEffectsModel_AddActiveEffect {
 struct EntryKey;
 
@@ -655,7 +655,7 @@ void HUDActiveEffectsModel::AddActiveEffect(EntryKey* const& arEffectData)
 }
 }   // namespace ns_HUDActiveEffectsModel_AddActiveEffect
 
-// @f4 0x140a0a980
+// @f4 0x140a0a980  game/interface/hud/HUDActiveEffectsModel.cpp:67
 namespace ns_nsHUDActiveEffects_CalculateIconColor {
 extern BGSKeyword* HardcoreIconColorKeywordRed_DO_pForm;
 extern BGSKeyword* HardcoreIconColorKeywordOrange_DO_pForm;
@@ -836,7 +836,7 @@ EffectIconColor CalculateIconColor(BSTSmartPointer<ActiveEffect, BSTSmartPointer
 }
 }   // namespace ns_nsHUDActiveEffects_CalculateIconColor
 
-// @f4 0x140a0ad00
+// @f4 0x140a0ad00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsModel_lambda_26ed5e40_operator_call {
 class RegistryItem;
 
@@ -856,7 +856,7 @@ bool HUDActiveEffectsModel_lambda_26ed5e40_operator_call(const RegistryKey* key,
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_26ed5e40_operator_call
 
-// @f4 0x140a0ad80
+// @f4 0x140a0ad80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsModel_lambda_039f23f9_operator_call {
 class RegistryItem;
 
@@ -876,7 +876,7 @@ bool HUDActiveEffectsModel_lambda_039f23f9_operator_call(const RegistryKey* key,
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_039f23f9_operator_call
 
-// @f4 0x140a0ae00
+// @f4 0x140a0ae00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActiveEffectsModel_lambda_279b925a_operator_call {
 class RegistryItem;
 
@@ -896,7 +896,7 @@ bool HUDActiveEffectsModel_lambda_279b925a_operator_call(const RegistryKey* key,
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_279b925a_operator_call
 
-// @f4 0x140a0ae90
+// @f4 0x140a0ae90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_48849f2e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -916,7 +916,7 @@ bool HUDActiveEffectsModel_lambda_48849f2e_operator_call(void* context, ManagedO
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_48849f2e_operator_call
 
-// @f4 0x140a0aee0
+// @f4 0x140a0aee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_48849f2e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -936,7 +936,7 @@ bool HUDActiveEffectsModel_lambda_48849f2e_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_48849f2e_helper_func_cdecl
 
-// @f4 0x140a0af60
+// @f4 0x140a0af60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_8b639163_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -949,7 +949,7 @@ bool HUDActiveEffectsModel_lambda_8b639163_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_8b639163_operator_call
 
-// @f4 0x140a0af80
+// @f4 0x140a0af80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -961,7 +961,7 @@ bool HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_8b639163_helper_func_cdecl
 
-// @f4 0x140a0afb0
+// @f4 0x140a0afb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_a9fd39b0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -981,7 +981,7 @@ bool HUDActiveEffectsModel_lambda_a9fd39b0_operator_call(void* context, ManagedO
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_a9fd39b0_operator_call
 
-// @f4 0x140a0b000
+// @f4 0x140a0b000  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActiveEffectsModel_lambda_a9fd39b0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1001,7 +1001,7 @@ bool HUDActiveEffectsModel_lambda_a9fd39b0_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_HUDActiveEffectsModel_lambda_a9fd39b0_helper_func_cdecl
 
-// @f4 0x140a0b2c0
+// @f4 0x140a0b2c0  bscore/bstarrayalg.h:197
 namespace ns_Find_EndLoadGameEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1021,7 +1021,7 @@ int32_t Find_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* arArray, voi
 }
 }   // namespace ns_Find_EndLoadGameEvent_ArrayEqualFunctor
 
-// @f4 0x140a0b310
+// @f4 0x140a0b310  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_EndLoadGameEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1041,7 +1041,7 @@ int32_t Find_BSTEventSink_EndLoadGameEvent(const PointerArray* arArray, void* co
 }
 }   // namespace ns_Find_BSTEventSink_EndLoadGameEvent
 
-// @f4 0x140a0b360
+// @f4 0x140a0b360  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerActiveEffectData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_1024 {
 struct PlayerActiveEffectData {
     ActiveEffect* effect;
@@ -1086,7 +1086,7 @@ template unsigned Find(const BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapA
                        const PlayerActiveEffectData&, unsigned, const ArrayEqualFunctor<PlayerActiveEffectData, PlayerActiveEffectData>&);
 }   // namespace ns_Find_PlayerActiveEffectData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_1024
 
-// @f4 0x140a0b3c0
+// @f4 0x140a0b3c0  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_BSTArray {
 struct ActiveEffect;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1166,7 +1166,7 @@ unsigned int Find_PlayerActiveEffectData(const PlayerActiveEffectArray* arArray,
 }
 }   // namespace ns_Find_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_BSTArray
 
-// @f4 0x140a0b420
+// @f4 0x140a0b420  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_lambda_7136aa7d {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1191,7 +1191,7 @@ int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_7136aa7d
 
-// @f4 0x140a0b490
+// @f4 0x140a0b490  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_7136aa7d {
 class TESObjectREFR;
 
@@ -1213,7 +1213,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_7136aa7d
 
-// @f4 0x140a0b4b0
+// @f4 0x140a0b4b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1248,7 +1248,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_7136aa7d
 
-// @f4 0x140a0b510
+// @f4 0x140a0b510  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -1269,7 +1269,7 @@ void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_EndLoadGameEvent
 
-// @f4 0x140a0b540
+// @f4 0x140a0b540  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -1290,7 +1290,7 @@ void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EndLoadGameEvent
 
-// @f4 0x140a0b570
+// @f4 0x140a0b570  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_EndLoadGameEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1309,7 +1309,7 @@ bool IsInArray_EndLoadGameEvent_ArrayEqualFunctor(const PointerArray* arArray, v
 }
 }   // namespace ns_IsInArray_EndLoadGameEvent_ArrayEqualFunctor
 
-// @f4 0x140a0b5d0
+// @f4 0x140a0b5d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_EndLoadGameEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1328,7 +1328,7 @@ bool IsInArray_BSTEventSink_EndLoadGameEvent(const PointerArray* arArray, void* 
 }
 }   // namespace ns_IsInArray_BSTEventSink_EndLoadGameEvent
 
-// @f4 0x140a0b630
+// @f4 0x140a0b630  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent {
 // 0x140a0b630: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
@@ -1347,7 +1347,7 @@ void BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent(void* arEvent) {
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a0b760
+// @f4 0x140a0b760  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1361,7 +1361,7 @@ Obj* BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a0b780
+// @f4 0x140a0b780  bscore/BSTArray.inl:43
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -1373,7 +1373,7 @@ void* BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor(void*
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_ctor
 
-// @f4 0x140a0b840
+// @f4 0x140a0b840  bscore/bstevent.h:126
 namespace ns_BSTEventSource_EndLoadGameEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1416,7 +1416,7 @@ LockedLists140A0B840::LockedLists140A0B840() : flag(false)
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_ctor
 
-// @f4 0x140a0b8b0
+// @f4 0x140a0b8b0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source,
                                                       size_t count);
@@ -1443,7 +1443,7 @@ OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel
 
-// @f4 0x140a0b950
+// @f4 0x140a0b950  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_PlayerActiveEffectData_64_ctor {
 // Small-buffer allocator: 0x400 bytes stored inline while the top bit of the capacity is set.
 struct SmallArrayAllocator {
@@ -1472,7 +1472,7 @@ SmallArray* SmallArray::BSTSmallArray_PlayerActiveEffectData_64_ctor() {
 }
 }   // namespace ns_BSTSmallArray_PlayerActiveEffectData_64_ctor
 
-// @f4 0x140a0b9a0
+// @f4 0x140a0b9a0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_PlayerActiveEffectIcons_ctor {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source,
                                                       size_t count);
@@ -1499,7 +1499,7 @@ OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* opt
 }
 }   // namespace ns_BSTValueEvent_PlayerActiveEffectIcons_ctor
 
-// @f4 0x140a0b9e0
+// @f4 0x140a0b9e0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ctor {
 extern "C" void* BSTValueEventSource_PlayerActiveEffectIconsEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;
@@ -1538,7 +1538,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ctor
 
-// @f4 0x140a0bb30
+// @f4 0x140a0bb30  game/interface/hud/HUDActiveEffectsModel.h:107
 namespace ns_PlayerActiveEffectIconsEvent_ctor {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source,
                                                       size_t count);
@@ -1565,7 +1565,7 @@ PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffe
 }
 }   // namespace ns_PlayerActiveEffectIconsEvent_ctor
 
-// @f4 0x140a0bb70
+// @f4 0x140a0bb70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkEndLoadGameEvent;  // BSTEventSink<EndLoadGameEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1590,7 +1590,7 @@ void BSTEventSinkEndLoadGameEventPtrArray::BSTArray_BSTEventSink_EndLoadGameEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a0bbb0
+// @f4 0x140a0bbb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor {
 // src: PC_PDB_2019 0x140a0bbb0
 // BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::~BSTArray()
@@ -1727,7 +1727,7 @@ void ObjectStub::BSTEventSource_EndLoadGameEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_dtor
 
-// @f4 0x140a0bdc0
+// @f4 0x140a0bdc0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor {
 extern "C" void* BSTValueEventSource_PlayerActiveEffectIconsEvent_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_vftable[];
@@ -2005,7 +2005,7 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
 }
 }   // namespace ns_PlayerActiveEffectData_scalar_deleting_dtor
 
-// @f4 0x140a0c230
+// @f4 0x140a0c230  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2028,7 +2028,7 @@ uint32_t BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add(Pointe
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a0c290
+// @f4 0x140a0c290  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -2060,7 +2060,7 @@ uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add(ScrapPointerArray* 
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_Add
 
-// @f4 0x140a0c2f0
+// @f4 0x140a0c2f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add {
 template <uint32_t InlineBytes>
 class BSTSmallArrayHeapAllocator
@@ -2124,7 +2124,7 @@ uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add
 
-// @f4 0x140a0c390
+// @f4 0x140a0c390  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_EndLoadGameEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2140,7 +2140,7 @@ uint32_t BSTArray_AddUninitialized_EndLoadGameEvent(PointerArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_EndLoadGameEvent
 
-// @f4 0x140a0c3d0
+// @f4 0x140a0c3d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2156,7 +2156,7 @@ uint32_t BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized(ScrapP
 }
 }   // namespace ns_BSTArray_ActiveEffectIcon_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140a0c410
+// @f4 0x140a0c410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PlayerActiveEffectData {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2186,7 +2186,7 @@ uint32_t BSTArray_AddUninitialized_PlayerActiveEffectData(SmallArray400* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_PlayerActiveEffectData
 
-// @f4 0x140a0c450
+// @f4 0x140a0c450  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent {
 struct Payload {
     uint64_t unk00;
@@ -2272,7 +2272,7 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(Owner* self
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent
 
-// @f4 0x140a0c540
+// @f4 0x140a0c540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkEndLoadGameEvent;  // BSTEventSink<EndLoadGameEvent>
 
@@ -2293,7 +2293,7 @@ void BSTEventSinkEndLoadGameEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a0c570
+// @f4 0x140a0c570  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Clear {
 // src: PC_PDB_2019 0x140a0c570
 // void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory)
@@ -2381,7 +2381,7 @@ struct PlayerActiveEffectData
 template void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Clear
 
-// @f4 0x140a0c610
+// @f4 0x140a0c610  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2431,7 +2431,7 @@ void BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue(ValueSourceFiel
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ClearValue
 
-// @f4 0x140a0c690
+// @f4 0x140a0c690  bscore/BSTArray.inl:1452
 struct RefCounted
 {
     virtual void unk00(int flags) = 0;
@@ -2471,7 +2471,7 @@ void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint
     }
 }
 
-// @f4 0x140a0c6f0
+// @f4 0x140a0c6f0  shared/magic/EffectItem.h:134
 // src: reasoned name. The record: flags at +0x70 and a base value at +0xc8.
 struct EffectSetting {
     char unk00[0x70];
@@ -2502,7 +2502,7 @@ float EffectItem::GetFullDuration()
     return (float)EffectItem_GetDuration(this) + base;
 }
 
-// @f4 0x140a0c760
+// @f4 0x140a0c760  bscore/BSTOptional.h:306
 // src: reasoned name. A 0x20-byte value that may be absent, its flag at +0x20.
 struct OptionalCompared20 {
     char bytes[0x20];  // 00
@@ -2518,7 +2518,7 @@ bool BSTOptional_PlayerActiveEffectIcons_IsEqualValue(const OptionalCompared20* 
     return false;
 }
 
-// @f4 0x140a0c790
+// @f4 0x140a0c790  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_EndLoadGameEvent {
 // BSTGlobalEvent::EventSource<EndLoadGameEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceEndLoadGameEvent {
@@ -2544,7 +2544,7 @@ void BSTGlobalEvent_EventSourceEndLoadGameEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_EndLoadGameEvent
 
-// @f4 0x140a0c7c0
+// @f4 0x140a0c7c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EndLoadGameEvent {
 // BSTGlobalEvent::EventSource<EndLoadGameEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceEndLoadGameEvent {
@@ -2570,7 +2570,7 @@ void BSTGlobalEvent_EventSourceEndLoadGameEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EndLoadGameEvent
 
-// @f4 0x140a0c7f0
+// @f4 0x140a0c7f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2584,7 +2584,7 @@ void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems(Poin
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a0c820
+// @f4 0x140a0c820  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PlayerActiveEffectData {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2613,7 +2613,7 @@ void BSTArray_MoveItems_PlayerActiveEffectData(SmallArray400* array, uint32_t ai
 }
 }   // namespace ns_BSTArray_MoveItems_PlayerActiveEffectData
 
-// @f4 0x140a0c860
+// @f4 0x140a0c860  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2762,7 +2762,7 @@ void Unknown::BSTEventSource_PlayerActiveEffectIconsEvent_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectIconsEvent_Notify
 
-// @f4 0x140a0cc00
+// @f4 0x140a0cc00  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2813,7 +2813,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEven
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent
 
-// @f4 0x140a0ccc0
+// @f4 0x140a0ccc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_EndLoadGameEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2903,7 +2903,7 @@ void BSTEventSource_EndLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_RegisterSink
 
-// @f4 0x140a0ce70
+// @f4 0x140a0ce70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2993,7 +2993,7 @@ void BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_RegisterSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x140a0d040
+// @f4 0x140a0d040  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Remove {
 class ActiveEffect {
 public:
@@ -3060,7 +3060,7 @@ void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::Remove
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Remove
 
-// @f4 0x140a0d170
+// @f4 0x140a0d170  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_RemoveAt {
 class ActiveEffect;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3118,7 +3118,7 @@ EffectIterator EffectArray::RemoveAt(EffectIterator aWhere)
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_RemoveAt
 
-// @f4 0x140a0d200
+// @f4 0x140a0d200  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3135,7 +3135,7 @@ void BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_EndLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140a0d260
+// @f4 0x140a0d260  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_BSTArrayIterator {
 class ActiveEffect;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3193,7 +3193,7 @@ EffectIterator EffectArray::RemoveFast(EffectIterator aWhere)
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_BSTArrayIterator
 
-// @f4 0x140a0d2f0
+// @f4 0x140a0d2f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_uint {
 class ActiveEffect {
 public:
@@ -3259,7 +3259,7 @@ void EffectArray::RemoveFast(unsigned aiIndex, unsigned aiHowMany)
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_uint
 
-// @f4 0x140a0d3e0
+// @f4 0x140a0d3e0  bscore/BSTOptional.h:275
 struct PlayerActiveEffectIcons {
     PlayerActiveEffectIcons& operator=(const PlayerActiveEffectIcons& rhs) {
         if (this != &rhs)
@@ -3295,7 +3295,7 @@ bool BSTOptional<PlayerActiveEffectIcons>::SetValueIfDifferent(const PlayerActiv
     return bDifferent;
 }
 
-// @f4 0x140a0d480
+// @f4 0x140a0d480  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3344,7 +3344,7 @@ bool BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent(Locked
 }
 }   // namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_SetValueIfDifferent
 
-// @f4 0x140a0d510
+// @f4 0x140a0d510  bscore/bstevent.h:166
 namespace ns_BSTEventSource_EndLoadGameEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3452,7 +3452,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_EndLoadGameEvent_UnregisterSink
 
-// @f4 0x140a0d6b0
+// @f4 0x140a0d6b0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_PlayerActiveEffectIconsEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3560,7 +3560,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_PlayerActiveEffectIconsEvent
 
-// @f4 0x142a78060
+// @f4 0x142a78060  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsModel {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsModel();
@@ -3580,7 +3580,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAct
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActiveEffectsModel
 
-// @f4 0x142a78090
+// @f4 0x142a78090  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3589,7 +3589,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a780a0
+// @f4 0x142a780a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3603,7 +3603,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a780f0
+// @f4 0x142a780f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel;
@@ -3614,7 +3614,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel
 
-// @f4 0x142a78100
+// @f4 0x142a78100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel;
@@ -3625,7 +3625,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel
 
-// @f4 0x142a78110
+// @f4 0x142a78110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel;
@@ -3636,7 +3636,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel
 
-// @f4 0x142a78120
+// @f4 0x142a78120  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDActiveEffectsModel {
 extern float DEG_1_HUDActiveEffectsModel;
 extern float real_41700000;
@@ -3648,7 +3648,7 @@ void init_DEG_15_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_DEG_15_HUDActiveEffectsModel
 
-// @f4 0x142a78140
+// @f4 0x142a78140  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDActiveEffectsModel {
 extern float DEG_TO_RAD_HUDActiveEffectsModel;
 extern float DEG_1_HUDActiveEffectsModel;
@@ -3659,7 +3659,7 @@ void init_DEG_1_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_DEG_1_HUDActiveEffectsModel
 
-// @f4 0x142a78160
+// @f4 0x142a78160  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDActiveEffectsModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3668,7 +3668,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActiveEffectsModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActiveEffectsModel, 0);
 }
 
-// @f4 0x142a78170
+// @f4 0x142a78170  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsModel {
 extern float fHk2BSScaleSC_HUDActiveEffectsModel;
 extern float fBS2HkScaleSC_HUDActiveEffectsModel;
@@ -3680,7 +3680,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActiveEffectsModel
 
-// @f4 0x142a78190
+// @f4 0x142a78190  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsModel {
 extern float DEG_15_HUDActiveEffectsModel;
 extern float fMaxAngleToConsiderForwardC_HUDActiveEffectsModel;
@@ -3691,7 +3691,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActiveEffectsModel
 
-// @f4 0x142a781b0
+// @f4 0x142a781b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDActiveEffectsModel {
 extern float DEG_1_HUDActiveEffectsModel;
 extern float fSmallAngleS_HUDActiveEffectsModel;
@@ -3702,7 +3702,7 @@ void init_Movement_Constants_fSmallAngleS_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDActiveEffectsModel
 
-// @f4 0x142a781d0
+// @f4 0x142a781d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsModel {
 extern float DEG_1_HUDActiveEffectsModel;
 extern float fSmallAngleSpeedS_HUDActiveEffectsModel;
@@ -3713,7 +3713,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsModel
 
-// @f4 0x142a781f0
+// @f4 0x142a781f0  game/interface/hud/HUDActiveEffectsModel.cpp:49
 namespace ns_init_nsHUDActiveEffects_uHUDActiveEffectWidget {
 
 
@@ -3737,7 +3737,7 @@ void InitINIPrefSetting_uHUDActiveEffectWidget_Interface()
 }
 }   // namespace ns_init_nsHUDActiveEffects_uHUDActiveEffectWidget
 
-// @f4 0x142a78250
+// @f4 0x142a78250  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsModel {
 extern float fBS2HkScaleSC_HUDActiveEffectsModel;
 extern float vBS2HkScaleSC_HUDActiveEffectsModel;
@@ -3752,7 +3752,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActiveEffectsModel
 
-// @f4 0x142a78280
+// @f4 0x142a78280  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_HUDActiveEffectsModel;
 extern float vHk2BSScaleSC_HUDActiveEffectsModel;
 extern float vHk2BSScaleSC_m128_f32_1_HUDActiveEffectsModel;

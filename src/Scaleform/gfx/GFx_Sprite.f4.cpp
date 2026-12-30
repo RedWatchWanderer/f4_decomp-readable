@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Sprite in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14226c690
+// @f4 0x14226c690  Scaleform/gfx/GFx_Sprite.cpp:1125
 namespace ns_Scaleform_GFx_Sprite_GotoFrame {
 namespace Scaleform {
 namespace GFx {
@@ -142,7 +142,7 @@ void Sprite::GotoFrame(unsigned targetFrameNumber) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_GotoFrame
 
-// @f4 0x14226d840
+// @f4 0x14226d840  Scaleform/gfx/GFx_Sprite.cpp:163
 #pragma push_macro("GFX_CANDIDATELIST_FONTNAME")
 #pragma push_macro("GFX_CANDIDATELIST_LEVEL")
 #pragma push_macro("SF_HEAP_NEW")

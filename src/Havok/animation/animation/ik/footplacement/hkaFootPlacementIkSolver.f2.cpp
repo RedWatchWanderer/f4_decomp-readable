@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141720020
+// @f4 0x141720020  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:463
 class hkaSkeleton;
 class hkaRaycastInterface;
 

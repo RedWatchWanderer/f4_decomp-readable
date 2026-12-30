@@ -29,7 +29,7 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/ASStringNode.h"
 
-// @f4 0x1423b8cf0
+// @f4 0x1423b8cf0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
 struct VM {
     char pad[0xa8];
@@ -70,7 +70,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5(void* first, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5
 
-// @f4 0x1423b8d80
+// @f4 0x1423b8d80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_6 {
 union ScaleformValueData
 {
@@ -125,7 +125,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_6
 
-// @f4 0x1423b8df0
+// @f4 0x1423b8df0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7 {
 struct VM {
     char pad[0xa8];
@@ -166,7 +166,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7(void* first, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7
 
-// @f4 0x1423b8e80
+// @f4 0x1423b8e80  Scaleform/gfx/as3/obj/media/as3_obj_media_soundmixer.cpp:88
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -268,7 +268,7 @@ Pickable<ClassTraits::fl_media::SoundMixer> ClassTraits::fl_media::SoundMixer::M
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_MakeClassTraits
 
-// @f4 0x1423b8f70
+// @f4 0x1423b8f70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_8 {
 union ScaleformValueData
 {
@@ -323,7 +323,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_8
 
-// @f4 0x1423b8fe0
+// @f4 0x1423b8fe0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9 {
 struct VM {
     char pad[0xa8];
@@ -364,7 +364,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9(void* first, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9
 
-// @f4 0x1423b9070
+// @f4 0x1423b9070  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:255
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -467,7 +467,7 @@ Pickable<ClassTraits::fl_media::SoundTransform> ClassTraits::fl_media::SoundTran
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_MakeClassTraits
 
-// @f4 0x1423b9150
+// @f4 0x1423b9150  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_10 {
 union ScaleformValueData
 {
@@ -522,7 +522,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_10
 
-// @f4 0x1423b91c0
+// @f4 0x1423b91c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11 {
 struct VM {
     char pad[0xa8];
@@ -563,7 +563,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11(void* first, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11
 
-// @f4 0x1423b9250
+// @f4 0x1423b9250  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_ulong {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong)(long long, unsigned int*);
@@ -618,7 +618,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, VM* vm, So
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_ulong
 
-// @f4 0x1423b92c0
+// @f4 0x1423b92c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1)(long long, unsigned int*);
@@ -673,7 +673,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, VM* vm, So
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1
 
-// @f4 0x1423b9330
+// @f4 0x1423b9330  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info {
 struct RefObject
 {
@@ -759,7 +759,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, VM* ctx, Value* hol
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info
 
-// @f4 0x1423b93e0
+// @f4 0x1423b93e0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:211
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -862,7 +862,7 @@ Pickable<ClassTraits::fl_media::SoundChannel> ClassTraits::fl_media::SoundChanne
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_MakeClassTraits
 
-// @f4 0x1423b94c0
+// @f4 0x1423b94c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
@@ -889,7 +889,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* s
     }
 }
 
-// @f4 0x1423b9530
+// @f4 0x1423b9530  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4 {
 union ScaleformValueData
 {
@@ -944,7 +944,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4
 
-// @f4 0x1423b95a0
+// @f4 0x1423b95a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5_at_8;
@@ -999,7 +999,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* vm, Ani
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5
 
-// @f4 0x1423b9610
+// @f4 0x1423b9610  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6)(void*, void*);
 
@@ -1008,7 +1008,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, ch
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8, apD);
 }
 
-// @f4 0x1423b9630
+// @f4 0x1423b9630  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media {
 struct VM
 {
@@ -1053,7 +1053,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media(void* context, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media
 
-// @f4 0x1423b97f0
+// @f4 0x1423b97f0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:370
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1156,7 +1156,7 @@ Pickable<ClassTraits::fl_media::Sound> ClassTraits::fl_media::Sound::MakeClassTr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_MakeClassTraits
 
-// @f4 0x1423b98d0
+// @f4 0x1423b98d0  Scaleform/gfx/as3/obj/media/as3_obj_media_camera.cpp:123
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1258,7 +1258,7 @@ Pickable<ClassTraits::fl_media::Camera> ClassTraits::fl_media::Camera::MakeClass
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_MakeClassTraits
 
-// @f4 0x1423b99c0
+// @f4 0x1423b99c0  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.cpp:99
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1361,7 +1361,7 @@ Pickable<ClassTraits::fl_media::ID3Info> ClassTraits::fl_media::ID3Info::MakeCla
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_MakeClassTraits
 
-// @f4 0x1423b9aa0
+// @f4 0x1423b9aa0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_0 {
 union ScaleformValueData
 {
@@ -1416,7 +1416,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_0
 
-// @f4 0x1423b9b10
+// @f4 0x1423b9b10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_1 {
 union ScaleformValueData
 {
@@ -1471,7 +1471,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_1
 
-// @f4 0x1423b9b80
+// @f4 0x1423b9b80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_2 {
 union ScaleformValueData
 {
@@ -1526,7 +1526,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_2
 
-// @f4 0x1423b9bf0
+// @f4 0x1423b9bf0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SoundChannel_SoundTransform {
 struct RefObject
 {
@@ -1612,7 +1612,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, VM* ctx, Val
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SoundChannel_SoundTransform
 
-// @f4 0x1423b9ca0
+// @f4 0x1423b9ca0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:89
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
@@ -1691,7 +1691,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTrait
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits
 
-// @f4 0x1423b9e30
+// @f4 0x1423b9e30  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5)(void*, void*);
 
@@ -1700,7 +1700,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel(void* apA, void* ap
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8, apD);
 }
 
-// @f4 0x1423b9e50
+// @f4 0x1423b9e50  Scaleform/gfx/as3/obj/media/as3_obj_media_microphone.cpp:115
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1802,7 +1802,7 @@ Pickable<ClassTraits::fl_media::Microphone> ClassTraits::fl_media::Microphone::M
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_MakeClassTraits
 
-// @f4 0x1423b9f40
+// @f4 0x1423b9f40  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_0 {
 union ScaleformValueData
 {
@@ -1857,7 +1857,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_0
 
-// @f4 0x1423b9fb0
+// @f4 0x1423b9fb0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1 {
 struct VM {
     char pad[0xa8];
@@ -1898,7 +1898,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1(void* first, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1
 
-// @f4 0x1423ba040
+// @f4 0x1423ba040  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_2 {
 union ScaleformValueData
 {
@@ -1953,7 +1953,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_2
 
-// @f4 0x1423ba0b0
+// @f4 0x1423ba0b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3 {
 // Unknown purpose: computes a value, passes it through an optional list of modifiers, then hands it to a
 // handler stored as a global pointer to member unless the owner's flag at +0xa8 is set.
@@ -1996,7 +1996,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3(void* context, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3
 
-// @f4 0x1423ba140
+// @f4 0x1423ba140  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_4 {
 union ScaleformValueData
 {
@@ -2051,7 +2051,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_4
 
-// @f4 0x1423ba1b0
+// @f4 0x1423ba1b0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ID3Info {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -2062,7 +2062,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ID3Info(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ID3Info
 
-// @f4 0x1423ba1d0
+// @f4 0x1423ba1d0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Sound {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -2073,7 +2073,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Sound(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Sound
 
-// @f4 0x1423ba1f0
+// @f4 0x1423ba1f0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundChannel {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -2084,7 +2084,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_SoundChannel(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundChannel
 
-// @f4 0x1423ba210
+// @f4 0x1423ba210  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundLoaderContext {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -2095,7 +2095,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_SoundLoaderContext(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundLoaderContext
 
-// @f4 0x1423ba230
+// @f4 0x1423ba230  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundTransform {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -2106,7 +2106,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_SoundTransform(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_SoundTransform
 
-// @f4 0x1423ba260
+// @f4 0x1423ba260  Scaleform/gfx/as3/as3_marshalling.h:1209
 // Looks up a named member into a temporary value, copies its payload out and releases the temporary.
 
 extern char Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI[];
@@ -2133,7 +2133,7 @@ void Scaleform_GFx_AS3_Convert_fl_media(void* a_owner, unsigned __int64* a_out, 
     }
 }
 
-// @f4 0x1423ba2c0
+// @f4 0x1423ba2c0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ID3Info {
 // Releases a reference to an engine object.  src: reasoned name
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
@@ -2177,7 +2177,7 @@ void RefSlot_Reset(void* to, RefSlot* from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ID3Info
 
-// @f4 0x1423ba3f0
+// @f4 0x1423ba3f0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_ID3Info {
 // Scaleform_GFx_AS3_Value_Pick_ID3Info: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -2191,7 +2191,7 @@ void Scaleform_GFx_AS3_Value_Pick_ID3Info(void* a_first, void* v, Less a_pred)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_ID3Info
 
-// @f4 0x1423ba400
+// @f4 0x1423ba400  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_Sound {
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_Sound: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -2205,7 +2205,7 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_Sound(voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_Sound
 
-// @f4 0x1423ba410
+// @f4 0x1423ba410  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundChannel {
 // Scaleform_GFx_AS3_Value_Pick_SoundChannel: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -2219,7 +2219,7 @@ void Scaleform_GFx_AS3_Value_Pick_SoundChannel(void* a_first, void* v, Less a_pr
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundChannel
 
-// @f4 0x1423ba420
+// @f4 0x1423ba420  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext {
 struct ScriptValue;
 struct ScriptObject;
@@ -2235,7 +2235,7 @@ void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(ScriptValue* value, ObjectP
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext
 
-// @f4 0x1423ba430
+// @f4 0x1423ba430  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundTransform {
 // Scaleform_GFx_AS3_Value_Pick_SoundTransform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -2249,7 +2249,7 @@ void Scaleform_GFx_AS3_Value_Pick_SoundTransform(void* a_first, void* v, Less a_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundTransform
 
-// @f4 0x1423ba440
+// @f4 0x1423ba440  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_SoundLoaderContext {
 struct Result {
     uint32_t flags;    // +0x00
@@ -2286,7 +2286,7 @@ void Scaleform_GFx_AS3_ReadArg_fl_media(void* vm, uint32_t n, void** c, uint32_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_SoundLoaderContext
 
-// @f4 0x1423ba4b0
+// @f4 0x1423ba4b0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_SoundLoaderContext {
 struct Var
 {
@@ -2318,7 +2318,7 @@ void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_media(void* self, void* vm, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_SoundLoaderContext
 
-// @f4 0x1423ba530
+// @f4 0x1423ba530  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ID3Info {
 struct Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_media_Entry {
     uint8_t base[0x20];
@@ -2349,7 +2349,7 @@ void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_media(void* result, void* to,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ID3Info
 
-// @f4 0x1423ba670
+// @f4 0x1423ba670  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor_AS3_Obj_Media_All {
 namespace Scaleform {
 namespace GFx {
@@ -2532,7 +2532,7 @@ template UnboxArgV1<Value, double>::UnboxArgV1(VM& vm, Value& result, uint32_t a
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor_AS3_Obj_Media_All
 
-// @f4 0x1423ba7d0
+// @f4 0x1423ba7d0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -2723,7 +2723,7 @@ template UnboxArgV2<Value, double, long>::UnboxArgV2(VM& vm, Value& result, uint
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor
 
-// @f4 0x1423ba860
+// @f4 0x1423ba860  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media {
 // src: reasoned name
 struct Result {
@@ -2809,7 +2809,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, VM* vm, void* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media
 
-// @f4 0x1423ba930
+// @f4 0x1423ba930  Scaleform/gfx/as3/obj/media/as3_obj_media_camera.cpp:116
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_ctor {
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(ConstructedObject* object);
@@ -2825,7 +2825,7 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_ctor(Constructe
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_ctor
 
-// @f4 0x1423ba960
+// @f4 0x1423ba960  Scaleform/gfx/as3/obj/media/as3_obj_media_camera.cpp:89
 namespace ns_Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Camera_vftable[];
@@ -2847,7 +2847,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Cam
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor
 
-// @f4 0x1423ba990
+// @f4 0x1423ba990  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.cpp:92
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_vftable[];
@@ -2869,7 +2869,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_ctor
 
-// @f4 0x1423ba9c0
+// @f4 0x1423ba9c0  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.cpp:70
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_vftable[];
@@ -2891,7 +2891,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_ctor
 
-// @f4 0x1423ba9f0
+// @f4 0x1423ba9f0  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.cpp:44
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor {
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self);
 extern "C" float Scaleform_GFx_AS3_Instances_fl_media_ID3Info_vftable;
@@ -2973,7 +2973,7 @@ extern "C" ID3Info* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(ID3Info* s
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor
 
-// @f4 0x1423bab00
+// @f4 0x1423bab00  Scaleform/gfx/as3/obj/media/as3_obj_media_microphone.cpp:108
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_vftable[];
@@ -2995,7 +2995,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_ctor
 
-// @f4 0x1423bab30
+// @f4 0x1423bab30  Scaleform/gfx/as3/obj/media/as3_obj_media_microphone.cpp:84
 namespace ns_Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Microphone_vftable[];
@@ -3017,7 +3017,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Mic
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor
 
-// @f4 0x1423bab60
+// @f4 0x1423bab60  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:363
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_vftable[];
@@ -3039,7 +3039,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_ctor
 
-// @f4 0x1423bab90
+// @f4 0x1423bab90  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:341
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_vftable[];
@@ -3061,7 +3061,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_ctor
 
-// @f4 0x1423babc0
+// @f4 0x1423babc0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
@@ -3083,7 +3083,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_S
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor
 
-// @f4 0x1423babf0
+// @f4 0x1423babf0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:204
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_vftable[];
@@ -3105,7 +3105,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_ctor
 
-// @f4 0x1423bac20
+// @f4 0x1423bac20  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:182
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_vftable[];
@@ -3127,7 +3127,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_ctor
 
-// @f4 0x1423bac50
+// @f4 0x1423bac50  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable[];
@@ -3149,7 +3149,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_S
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor
 
-// @f4 0x1423bac80
+// @f4 0x1423bac80  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:82
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_vftable[];
@@ -3171,7 +3171,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_ctor
 
-// @f4 0x1423bacb0
+// @f4 0x1423bacb0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:60
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_vftable[];
@@ -3193,7 +3193,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_ctor
 
-// @f4 0x1423bace0
+// @f4 0x1423bace0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:39
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor {
 struct SoundLoaderContext
 {
@@ -3215,7 +3215,7 @@ SoundLoaderContext* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor
 
-// @f4 0x1423bad20
+// @f4 0x1423bad20  Scaleform/gfx/as3/obj/media/as3_obj_media_soundmixer.cpp:81
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_vftable[];
@@ -3237,7 +3237,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_ctor
 
-// @f4 0x1423bad50
+// @f4 0x1423bad50  Scaleform/gfx/as3/obj/media/as3_obj_media_soundmixer.cpp:53
 namespace ns_Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_vftable[];
@@ -3259,7 +3259,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Sou
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor
 
-// @f4 0x1423bad80
+// @f4 0x1423bad80  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:248
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_vftable[];
@@ -3281,7 +3281,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_media
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_ctor
 
-// @f4 0x1423badb0
+// @f4 0x1423badb0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:226
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_vftable[];
@@ -3303,7 +3303,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_ctor
 
-// @f4 0x1423bade0
+// @f4 0x1423bade0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:62
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_vftable[];
@@ -3325,7 +3325,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_S
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_ctor
 
-// @f4 0x1423bae40
+// @f4 0x1423bae40  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ID3Info {
 struct VM
 {
@@ -4569,7 +4569,7 @@ void* Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_scalar_deleting_dtor(v
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_scalar_deleting_dtor
 
-// @f4 0x1423bbad0
+// @f4 0x1423bbad0  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.h:116
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(void *parent, void *key);
@@ -4585,7 +4585,7 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeInstance(void **slo
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeInstance
 
-// @f4 0x1423bbb20
+// @f4 0x1423bbb20  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.h:240
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 
@@ -4612,7 +4612,7 @@ ObjectOutput* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeInstance(Objec
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeInstance
 
-// @f4 0x1423bbb90
+// @f4 0x1423bbb90  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.h:176
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance {
 extern void* Scaleform_GFx_AS3_Traits_Alloc(void*);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, void*);
@@ -4645,7 +4645,7 @@ SoundChannel* SoundChannel::Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChann
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance
 
-// @f4 0x1423bbc00
+// @f4 0x1423bbc00  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.h:111
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
@@ -4668,7 +4668,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstan
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstance
 
-// @f4 0x1423bbc80
+// @f4 0x1423bbc80  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.h:209
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_vftable[];
 
@@ -4695,7 +4695,7 @@ ObjectOutput* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeInsta
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeInstance
 
-// @f4 0x1423bbcf0
+// @f4 0x1423bbcf0  Scaleform/gfx/as3/obj/media/as3_obj_media_id3info.cpp:77
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(void* object, void* source);
@@ -4710,7 +4710,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object,
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject
 
-// @f4 0x1423bbd30
+// @f4 0x1423bbd30  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:348
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 
@@ -4734,7 +4734,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, v
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject
 
-// @f4 0x1423bbd90
+// @f4 0x1423bbd90  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:189
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable[];
 
@@ -4758,7 +4758,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject(void* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject
 
-// @f4 0x1423bbdf0
+// @f4 0x1423bbdf0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundloadercontext.cpp:67
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeObject {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* t);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* obj, void* t);
@@ -4791,7 +4791,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeObject(voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeObject
 
-// @f4 0x1423bbe60
+// @f4 0x1423bbe60  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:233
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_vftable[];
 
@@ -4815,7 +4815,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject(void* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject
 
-// @f4 0x1423bbef0
+// @f4 0x1423bbef0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:88
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet {
 struct FlashUI
 {
@@ -4835,7 +4835,7 @@ void Sound::bytesLoadedGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet
 
-// @f4 0x1423bbf20
+// @f4 0x1423bbf20  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:101
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet {
 struct FlashUI
 {
@@ -4855,7 +4855,7 @@ void Sound::bytesTotalGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet
 
-// @f4 0x1423bbf50
+// @f4 0x1423bbf50  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:153
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close {
 struct FlashUI
 {
@@ -4875,7 +4875,7 @@ void Sound::close() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close
 
-// @f4 0x1423bbfc0
+// @f4 0x1423bbfc0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:114
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr {
 struct FlashUI
 {
@@ -4895,7 +4895,7 @@ void Sound::id3Get() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr
 
-// @f4 0x1423bbff0
+// @f4 0x1423bbff0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:121
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet {
 struct FlashUI
 {
@@ -4915,7 +4915,7 @@ void Sound::isBufferingGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet
 
-// @f4 0x1423bc020
+// @f4 0x1423bc020  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:57
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet {
 struct FlashUI
 {
@@ -4935,7 +4935,7 @@ void SoundChannel::leftPeakGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet
 
-// @f4 0x1423bc050
+// @f4 0x1423bc050  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:72
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet {
 struct FlashUI
 {
@@ -4955,7 +4955,7 @@ void SoundTransform::leftToLeftGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet
 
-// @f4 0x1423bc080
+// @f4 0x1423bc080  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:79
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet {
 struct FlashUI
 {
@@ -4975,7 +4975,7 @@ void SoundTransform::leftToLeftSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet
 
-// @f4 0x1423bc0b0
+// @f4 0x1423bc0b0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:86
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet {
 struct FlashUI
 {
@@ -4995,7 +4995,7 @@ void SoundTransform::leftToRightGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet
 
-// @f4 0x1423bc0e0
+// @f4 0x1423bc0e0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:93
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet {
 struct FlashUI
 {
@@ -5015,7 +5015,7 @@ void SoundTransform::leftToRightSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet
 
-// @f4 0x1423bc110
+// @f4 0x1423bc110  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet {
 struct FlashUI
 {
@@ -5035,7 +5035,7 @@ void Sound::lengthGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet
 
-// @f4 0x1423bc140
+// @f4 0x1423bc140  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:170
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load {
 struct FlashUI
 {
@@ -5055,7 +5055,7 @@ void Sound::load() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load
 
-// @f4 0x1423bc170
+// @f4 0x1423bc170  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:100
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet {
 struct FlashUI
 {
@@ -5075,7 +5075,7 @@ void SoundTransform::panGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet
 
-// @f4 0x1423bc1a0
+// @f4 0x1423bc1a0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:111
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet {
 struct FlashUI
 {
@@ -5095,7 +5095,7 @@ void SoundTransform::panSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet
 
-// @f4 0x1423bc1d0
+// @f4 0x1423bc1d0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:189
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play {
 struct FlashUI
 {
@@ -5115,7 +5115,7 @@ void Sound::play() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play
 
-// @f4 0x1423bc200
+// @f4 0x1423bc200  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:64
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet {
 struct FlashUI
 {
@@ -5135,7 +5135,7 @@ void SoundChannel::positionGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet
 
-// @f4 0x1423bc230
+// @f4 0x1423bc230  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet {
 struct FlashUI
 {
@@ -5155,7 +5155,7 @@ void SoundChannel::rightPeakGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet
 
-// @f4 0x1423bc260
+// @f4 0x1423bc260  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:123
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet {
 struct FlashUI
 {
@@ -5175,7 +5175,7 @@ void SoundTransform::rightToLeftGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet
 
-// @f4 0x1423bc290
+// @f4 0x1423bc290  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet {
 struct FlashUI
 {
@@ -5195,7 +5195,7 @@ void SoundTransform::rightToLeftSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet
 
-// @f4 0x1423bc2c0
+// @f4 0x1423bc2c0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:137
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet {
 struct FlashUI
 {
@@ -5215,7 +5215,7 @@ void SoundTransform::rightToRightGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet
 
-// @f4 0x1423bc2f0
+// @f4 0x1423bc2f0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:144
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet {
 struct FlashUI
 {
@@ -5235,7 +5235,7 @@ void SoundTransform::rightToRightSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet
 
-// @f4 0x1423bc320
+// @f4 0x1423bc320  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:138
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All {
 extern const char str_The_method_SoundChannel_soundTransformGe[];
 
@@ -5283,7 +5283,7 @@ ResultHandle SoundChannel::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_sou
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All
 
-// @f4 0x1423bc360
+// @f4 0x1423bc360  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:85
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr {
 struct FlashUI
 {
@@ -5303,7 +5303,7 @@ void SoundChannel::soundTransformGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr
 
-// @f4 0x1423bc390
+// @f4 0x1423bc390  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:106
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet {
 struct FlashUI
 {
@@ -5323,7 +5323,7 @@ void SoundChannel::soundTransformSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet
 
-// @f4 0x1423bc3c0
+// @f4 0x1423bc3c0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:124
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop {
 struct FlashUI
 {
@@ -5343,7 +5343,7 @@ void SoundChannel::stop() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop
 
-// @f4 0x1423bc3f0
+// @f4 0x1423bc3f0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:142
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet {
 struct FlashUI
 {
@@ -5363,7 +5363,7 @@ void Sound::urlGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet
 
-// @f4 0x1423bc420
+// @f4 0x1423bc420  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:151
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet {
 struct FlashUI
 {
@@ -5383,7 +5383,7 @@ void SoundTransform::volumeGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet
 
-// @f4 0x1423bc450
+// @f4 0x1423bc450  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet {
 struct FlashUI
 {
@@ -5403,7 +5403,7 @@ void SoundTransform::volumeSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet
 
-// @f4 0x142b335b0
+// @f4 0x142b335b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5415,7 +5415,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
 
-// @f4 0x142b335f0
+// @f4 0x142b335f0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5430,7 +5430,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1
 
-// @f4 0x142b33620
+// @f4 0x142b33620  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5445,7 +5445,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info
 
-// @f4 0x142b33650
+// @f4 0x142b33650  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5460,7 +5460,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3
 
-// @f4 0x142b33680
+// @f4 0x142b33680  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5475,7 +5475,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4
 
-// @f4 0x142b336b0
+// @f4 0x142b336b0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5490,7 +5490,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5
 
-// @f4 0x142b336e0
+// @f4 0x142b336e0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5505,7 +5505,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6
 
-// @f4 0x142b33710
+// @f4 0x142b33710  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5520,7 +5520,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong
 
-// @f4 0x142b33740
+// @f4 0x142b33740  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5535,7 +5535,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1
 
-// @f4 0x142b33770
+// @f4 0x142b33770  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5550,7 +5550,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2
 
-// @f4 0x142b337a0
+// @f4 0x142b337a0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5565,7 +5565,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform
 
-// @f4 0x142b337d0
+// @f4 0x142b337d0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5580,7 +5580,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5
 
-// @f4 0x142b33800
+// @f4 0x142b33800  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5595,7 +5595,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0
 
-// @f4 0x142b33830
+// @f4 0x142b33830  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5610,7 +5610,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2
 
-// @f4 0x142b33860
+// @f4 0x142b33860  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5625,7 +5625,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4
 
-// @f4 0x142b33890
+// @f4 0x142b33890  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5640,7 +5640,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6
 
-// @f4 0x142b338c0
+// @f4 0x142b338c0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5655,7 +5655,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8
 
-// @f4 0x142b338f0
+// @f4 0x142b338f0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5670,7 +5670,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10
 
-// @f4 0x142b33920
+// @f4 0x142b33920  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5685,7 +5685,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0
 
-// @f4 0x142b33950
+// @f4 0x142b33950  Scaleform/gfx/as3/obj/media/as3_obj_media_soundchannel.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5700,7 +5700,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel
 
-// @f4 0x142b33980
+// @f4 0x142b33980  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5715,7 +5715,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1
 
-// @f4 0x142b339b0
+// @f4 0x142b339b0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5730,7 +5730,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3
 
-// @f4 0x142b339e0
+// @f4 0x142b339e0  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5745,7 +5745,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5
 
-// @f4 0x142b33a10
+// @f4 0x142b33a10  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5760,7 +5760,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7
 
-// @f4 0x142b33a40
+// @f4 0x142b33a40  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5775,7 +5775,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9
 
-// @f4 0x142b33a70
+// @f4 0x142b33a70  Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -5790,7 +5790,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11
 
-// @f4 0x142b33aa0
+// @f4 0x142b33aa0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -5807,7 +5807,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media
 
-// @f4 0x142b33ad0
+// @f4 0x142b33ad0  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:

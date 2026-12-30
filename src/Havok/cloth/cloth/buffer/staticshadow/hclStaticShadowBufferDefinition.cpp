@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141f8b8a0
+// @f4 0x141f8b8a0  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.cpp:14
 struct hclStaticShadowBufferDefinition
 {
 	void** pVtable;
@@ -54,7 +54,7 @@ hclStaticShadowBufferDefinition* hclStaticShadowBufferDefinition_ctor(hclStaticS
 	return apThis;
 }
 
-// @f4 0x141f8b930
+// @f4 0x141f8b930  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBufferDefinition.cpp:19
 void hclBufferDefinition_checkBufferValidity(void*, void*);
 
 void* hclStaticShadowBufferDefinition_checkBufferValidity(void* apArg1, void* apArg2)

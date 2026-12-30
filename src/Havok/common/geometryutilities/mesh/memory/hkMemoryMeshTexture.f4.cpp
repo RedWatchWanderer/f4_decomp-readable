@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f5d460
+// @f4 0x141f5d460  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:20
 namespace ns_hkMemoryMeshTexture_ctor {
 // src: PC_PDB_2019 0x141f5d460 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

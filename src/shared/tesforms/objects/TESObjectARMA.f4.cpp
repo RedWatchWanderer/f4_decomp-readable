@@ -28,7 +28,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSSoundTagComponent.h"
 
-// @f4 0x14032e1d0
+// @f4 0x14032e1d0  shared/tesforms/objects/TESObjectARMA.cpp:191
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -661,7 +661,7 @@ bool TESObjectARMA::Load(TESFile* apFile)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14032fd40
+// @f4 0x14032fd40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor {
 // Source: disassembly of 0x14032fd40; PC_PDB_2019 function facts (SetAt parameter names) and class layouts of
 // BSTScatterTableKernel (uiSize 4, uiFree 8, uiLastFree 0xc, pTerminator 0x10), BSTScatterTableEntry,
@@ -794,7 +794,7 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiPoint3, BST
 template bool FixedStringPointKernel::SetAt<FixedStringPointKernel::NoOpPreviousValueFunctor>(FixedStringPointKernel::entry_type*, unsigned int, const BSFixedString&, const NiPoint3&, FixedStringPointKernel::NoOpPreviousValueFunctor&);
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor
 
-// @f4 0x140330110
+// @f4 0x140330110  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectARMA, 105, 57, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 105 (0x69); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -870,7 +870,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESObjectARMA_
 template void ConcreteFormFactory<TESObjectARMA, 105>::ConcreteObjectFormFactory_TESObjectARMA_105_57_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_dtor
 
-// @f4 0x1403304f0
+// @f4 0x1403304f0  bscore/BSTScatterTable.h:209
 
 // Three dwords copied into the object.
 struct Values
@@ -906,14 +906,14 @@ void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* self, void* p,
     self->field18 = p;
 }
 
-// @f4 0x1429c4f50
+// @f4 0x1429c4f50  shared/tesforms/objects/TESObjectARMA.cpp:40
 namespace ns_init_bCalculateArmorMeshAndTextureFileCounts {
 // src: PC_PDB_2019 0x1429c4f50: bCalculateArmorMeshAndTextureFileCounts. One definition, two functions: its dynamic initializer 0x1429c4f50 and its atexit
 // destructor 0x142b649d0.
 SettingT<INISettingCollection> bCalculateArmorMeshAndTextureFileCounts("bCalculateArmorMeshAndTextureFileCounts:General", true);
 }   // namespace ns_init_bCalculateArmorMeshAndTextureFileCounts
 
-// @f4 0x1429c4fb0
+// @f4 0x1429c4fb0  shared/tesforms/objects/TESObjectARMA.cpp:96
 namespace ns_init_bUseLooseScalingFiles {
 // src: PC_PDB_2019 0x1429c4fb0: bUseLooseScalingFiles. One definition, two functions: its dynamic initializer 0x1429c4fb0 and its atexit
 // destructor 0x142b64a10.

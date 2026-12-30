@@ -10,7 +10,7 @@
 #include <string.h>
 #include <cstring>
 
-// @f4 0x14241cc80
+// @f4 0x14241cc80  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:26
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -21,14 +21,14 @@ char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
     return self;
 }
 
-// @f4 0x14241ccf0
+// @f4 0x14241ccf0  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:80
 // src: reasoned - rounds up using the supplied alignment mask.
 unsigned __int64 RoundUpByMask(unsigned __int64 value, unsigned __int64 mask)
 {
     return (value + mask) & ~mask;
 }
 
-// @f4 0x14241cd00
+// @f4 0x14241cd00  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:93
 struct Record
 {
     unsigned __int64 field00;
@@ -41,7 +41,7 @@ unsigned __int64 GetValueWithoutLowTags(const Record* record)
     return record->taggedValue & ~15ULL;
 }
 
-// @f4 0x14241cd10
+// @f4 0x14241cd10  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:92
 // Returns the stored pointer with its low tag bits cleared, i.e. rounded down
 // to a 16-byte boundary.
 void* Scaleform_HeapMH_BinNodeMH_GetPrev(void* const* p)
@@ -49,7 +49,7 @@ void* Scaleform_HeapMH_BinNodeMH_GetPrev(void* const* p)
     return (void*)((uintptr_t)*p & ~(uintptr_t)0xF);
 }
 
-// @f4 0x14241cd20
+// @f4 0x14241cd20  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:55
 struct Source
 {
     uint32_t unknown000;
@@ -65,7 +65,7 @@ uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBlocks(Source* source)
     return (high << 4) | low;
 }
 
-// @f4 0x14241cd40
+// @f4 0x14241cd40  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:61
 uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x8);
@@ -73,7 +73,7 @@ uint64_t Scaleform_HeapMH_BinNodeMH_GetPrevBytes(uint64_t self)
     return (((static_cast<uint64_t>((value1 & 15)) << 4) | static_cast<uint64_t>((value2 & 15))) << 4);
 }
 
-// @f4 0x14241cd60
+// @f4 0x14241cd60  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:205
 namespace ns_Scaleform_HeapMH_ListBinMH_Merge {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_FreeBin.cpp, ListBinMH::Merge (SF_64BIT_POINTERS)
 // src: PC_PDB_2019 0x14241cd60
@@ -227,7 +227,7 @@ void ListBinMH::Merge(UByte* node, UPInt bytes, bool left, bool right, PageMH* p
 }}
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_Merge
 
-// @f4 0x14241cf40
+// @f4 0x14241cf40  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:171
 namespace ns_Scaleform_HeapMH_ListBinMH_Pull {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -303,7 +303,7 @@ void ListBinMH::Pull(UByte* node)
 }}
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_Pull
 
-// @f4 0x14241d010
+// @f4 0x14241d010  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:131
 namespace ns_Scaleform_HeapMH_ListBinMH_PullBest_HeapMH_FreeBin {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -443,7 +443,7 @@ BinNodeMH* ListBinMH::PullBest(UPInt blocks, UPInt alignMask)
 }}
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_PullBest_HeapMH_FreeBin
 
-// @f4 0x14241d180
+// @f4 0x14241d180  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:112
 namespace ns_Scaleform_HeapMH_ListBinMH_PullBest_HeapMH_FreeBin_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -523,7 +523,7 @@ BinNodeMH* ListBinMH::PullBest(UPInt blocks)
 }}
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_PullBest_HeapMH_FreeBin_2
 
-// @f4 0x14241d280
+// @f4 0x14241d280  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:162
 namespace ns_Scaleform_HeapMH_ListBinMH_Push {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_FreeBin.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -590,7 +590,7 @@ void ListBinMH::Push(UByte* node)
 }}
 }   // namespace ns_Scaleform_HeapMH_ListBinMH_Push
 
-// @f4 0x14241d310
+// @f4 0x14241d310  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:31
 struct Table
 {
     void Scaleform_HeapMH_ListBinMH_Reset();
@@ -605,7 +605,7 @@ void Table::Scaleform_HeapMH_ListBinMH_Reset()
     memset(data, 0, sizeof(data));
 }
 
-// @f4 0x14241d330
+// @f4 0x14241d330  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:66
 namespace ns_Scaleform_HeapMH_BinNodeMH_SetBlocks {
 // src: PC_PDB_2019 0x14241d330 void Scaleform::HeapMH::BinNodeMH::SetBlocks(unsigned __int64 blocks)
 // (Scaleform/Kernel/HeapMH/HeapMH_FreeBin.cpp). Layout from the PDB.
@@ -640,7 +640,7 @@ void BinNodeMH::SetBlocks(unsigned __int64 blocks)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapMH_BinNodeMH_SetBlocks
 
-// @f4 0x14241d370
+// @f4 0x14241d370  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:96
 struct Object;
 
 struct Object
@@ -655,14 +655,14 @@ void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1
 	apThis->u8 = apThis->u8 | auiArg1;
 }
 
-// @f4 0x14241d380
+// @f4 0x14241d380  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:95
 // Keep the low four bits of the word and merge in the supplied bits.
 void Scaleform_HeapMH_BinNodeMH_SetPrev(uint64_t* word, uint64_t bits)
 {
     *word = (*word & 0xF) | bits;
 }
 
-// @f4 0x14241d390
+// @f4 0x14241d390  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:95
 namespace ns_Scaleform_HeapMH_ListBinMH_findAligned {
 // src: PC_PDB_2019 0x14241d390
 namespace Scaleform { namespace HeapMH {

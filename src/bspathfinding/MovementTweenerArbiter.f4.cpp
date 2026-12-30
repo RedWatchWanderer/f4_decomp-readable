@@ -5,7 +5,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementArbiter.h"
 
-// @f4 0x142b3a100
+// @f4 0x142b3a100  bspathfinding/MovementTweenerArbiter.cpp:73
 class BSFixedString {
 public:
     const char* data;

@@ -15,7 +15,7 @@
 #include "shared/CFilter.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14027bd40
+// @f4 0x14027bd40  shared/nvflex/utility.cpp:1839
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -120,7 +120,7 @@ void ValidateSpawnLocation(const hknpBSWorld* apWorld, NiPoint3 origin, NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14027c150
+// @f4 0x14027c150  shared/nvflex/utility.cpp:314
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_NVFlex_getMeshShape {

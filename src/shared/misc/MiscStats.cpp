@@ -10,7 +10,7 @@
 #include "shared/Member8_Object.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1401e10c0
+// @f4 0x1401e10c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -25,7 +25,7 @@ PairB220* MiscStats_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x1401e10e0
+// @f4 0x1401e10e0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -49,7 +49,7 @@ bool HolderStub::MiscStats_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1401e1120
+// @f4 0x1401e1120  shared/misc/MiscStats.cpp:65
 namespace ns_MiscStatManager_InitSDM {
 extern unsigned char bMiscStatsInitialized;
 
@@ -59,7 +59,7 @@ void MiscStatManager_InitSDM()
 }
 }   // namespace ns_MiscStatManager_InitSDM
 
-// @f4 0x1401e11e0
+// @f4 0x1401e11e0  shared/misc/MiscStats.cpp:98
 namespace ns_MiscStatManager_SetVal {
 extern unsigned char bMiscStatsInitialized;
 extern unsigned __int64 MiscStatsA;
@@ -99,7 +99,7 @@ int MiscStatManager__SetVal(const BSFixedString* astrID, int aiVal)
 }
 }   // namespace ns_MiscStatManager_SetVal
 
-// @f4 0x1401e1260
+// @f4 0x1401e1260  shared/misc/MiscStats.cpp:78
 namespace ns_MiscStatManager_ModVal {
 struct BSFixedString { uint64_t id; };
 
@@ -139,7 +139,7 @@ int MiscStatManager_ModVal(BSFixedString* astrID, int aiVal, bool abShouldSendSt
 }
 }   // namespace ns_MiscStatManager_ModVal
 
-// @f4 0x1401e1320
+// @f4 0x1401e1320  shared/misc/MiscStats.cpp:128
 namespace ns_MiscStatManager_Increment {
 struct Object {
     uint64_t key;
@@ -173,7 +173,7 @@ int MiscStatManager_Increment(uint64_t* astrID, bool abShouldSendStatUpdateEvent
 }
 }   // namespace ns_MiscStatManager_Increment
 
-// @f4 0x1401e13e0
+// @f4 0x1401e13e0  shared/misc/MiscStats.cpp:135
 namespace ns_MiscStatManager_SendStatUpdateEvent {
 class MiscStatManager
 {
@@ -226,7 +226,7 @@ void MiscStatManager::SendStatUpdateEvent(BSFixedString const& astrID)
 }
 }   // namespace ns_MiscStatManager_SendStatUpdateEvent
 
-// @f4 0x1401e1440
+// @f4 0x1401e1440  shared/misc/MiscStats.cpp:142
 namespace ns_MiscStatManager_QueryStat {
 // One misc stat.  src: reasoned name
 struct MiscStat
@@ -273,7 +273,7 @@ bool MiscStatManager::QueryStat(BSFixedString const& astrID, int& val)
 }
 }   // namespace ns_MiscStatManager_QueryStat
 
-// @f4 0x1401e14a0
+// @f4 0x1401e14a0  shared/misc/MiscStats.cpp:114
 namespace ns_MiscStatManager_AddStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
@@ -283,7 +283,7 @@ void MiscStatManager_AddStat(unsigned __int64 aeType, unsigned __int64 astrID, u
 }
 }   // namespace ns_MiscStatManager_AddStat
 
-// @f4 0x1401e14d0
+// @f4 0x1401e14d0  shared/misc/MiscStats.cpp:119
 namespace ns_MiscStatManager_SetStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
@@ -293,7 +293,7 @@ void MiscStatManager_SetStat(unsigned __int64 aeType, unsigned __int64 astrID, u
 }
 }   // namespace ns_MiscStatManager_SetStat
 
-// @f4 0x1401e1500
+// @f4 0x1401e1500  shared/misc/MiscStats.cpp:172
 namespace ns_MiscStatManager_VisitStats {
 // src: PC_PDB_2019 0x1401e1500
 // MiscStatManager::VisitStats -- walk the global misc-stat array and forward
@@ -340,7 +340,7 @@ void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
 }
 }   // namespace ns_MiscStatManager_VisitStats
 
-// @f4 0x1401e1590
+// @f4 0x1401e1590  shared/misc/MiscStats.cpp:178
 struct Local8;
 struct FindStatByCRC;
 
@@ -375,7 +375,7 @@ unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned
 	return 1;
 }
 
-// @f4 0x1401e1600
+// @f4 0x1401e1600  shared/misc/MiscStats.cpp:191
 namespace ns_MiscStatManager_GetValue {
 // One entry of the global table.  src: reasoned name
 struct Entry
@@ -416,7 +416,7 @@ bool MiscStatManager_GetValue(BSFixedString* astrID, int* arVal)
 }
 }   // namespace ns_MiscStatManager_GetValue
 
-// @f4 0x1401e1650
+// @f4 0x1401e1650  shared/misc/MiscStats.cpp:203
 namespace ns_MiscStatManager_GetNumberOfStats {
 extern "C" int MiscStatsA_iSize;
 
@@ -427,7 +427,7 @@ int MiscStatManager_GetNumberOfStats()
 }
 }   // namespace ns_MiscStatManager_GetNumberOfStats
 
-// @f4 0x1401e1840
+// @f4 0x1401e1840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MiscStats_lambda_0bbe06c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -443,7 +443,7 @@ bool MiscStats_lambda_0bbe06c3_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MiscStats_lambda_0bbe06c3_operator_call
 
-// @f4 0x1401e18c0
+// @f4 0x1401e18c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MiscStats_lambda_912f32ba_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -459,7 +459,7 @@ bool MiscStats_lambda_912f32ba_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MiscStats_lambda_912f32ba_operator_call
 
-// @f4 0x1401e1950
+// @f4 0x1401e1950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStats_lambda_548ada1b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -479,7 +479,7 @@ bool MiscStats_lambda_548ada1b_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_MiscStats_lambda_548ada1b_operator_call
 
-// @f4 0x1401e19a0
+// @f4 0x1401e19a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStats_lambda_548ada1b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -499,7 +499,7 @@ bool MiscStats_lambda_548ada1b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_MiscStats_lambda_548ada1b_helper_func_cdecl
 
-// @f4 0x1401e1a20
+// @f4 0x1401e1a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStats_lambda_6e3368fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -511,7 +511,7 @@ bool MiscStats_lambda_6e3368fc_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_MiscStats_lambda_6e3368fc_operator_call
 
-// @f4 0x1401e1a40
+// @f4 0x1401e1a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStats_lambda_6e3368fc_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -524,7 +524,7 @@ bool MiscStats_lambda_6e3368fc_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_MiscStats_lambda_6e3368fc_helper_func_cdecl
 
-// @f4 0x1401e1a70
+// @f4 0x1401e1a70  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ConstructItems_MiscStat {
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString& source) throw();
@@ -564,7 +564,7 @@ template void BSTArray<MiscStat, BSTArrayHeapAllocator>::ConstructItems<const Mi
     unsigned, unsigned, const MiscStat&);
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ConstructItems_MiscStat
 
-// @f4 0x1401e1ae0
+// @f4 0x1401e1ae0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_MiscStat {
 struct IMiscStatVisitor {
     virtual int Visit(void* a, void* b, uint32_t c, uint32_t d, uint8_t e);
@@ -604,7 +604,7 @@ int BSTArray_ForEach_MiscStat(EntryArray* arr, IMiscStatVisitor** functor)
 }
 }   // namespace ns_BSTArray_ForEach_MiscStat
 
-// @f4 0x1401e1b70
+// @f4 0x1401e1b70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -678,7 +678,7 @@ MiscStat* MiscStat::MiscStat_ctor_MiscStats_2()
 }
 }   // namespace ns_MiscStat_ctor_MiscStats_2
 
-// @f4 0x1401e1c30
+// @f4 0x1401e1c30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -727,7 +727,7 @@ void MiscStat_dtor(MiscStat* obj)
 }
 }   // namespace ns_MiscStat_dtor
 
-// @f4 0x1401e1d20
+// @f4 0x1401e1d20  shared/misc/MiscStats.cpp:159
 namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call {
 struct Arg1;
 struct Object;
@@ -806,7 +806,7 @@ MiscStat* MiscStat::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
 }
 }   // namespace ns_MiscStat_scalar_deleting_dtor
 
-// @f4 0x1401e1dc0
+// @f4 0x1401e1dc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Add {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable  // src: PDB 1.10.155
@@ -862,7 +862,7 @@ uint32_t BSTArray_MiscStat_BSTArrayHeapAllocator_Add(MiscStatArray* aArray, cons
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Add
 
-// @f4 0x1401e1e80
+// @f4 0x1401e1e80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_MiscStat;  // `anonymous_namespace'::MiscStat
 
@@ -880,7 +880,7 @@ uint32_t Anonymous_namespace_MiscStatArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401e1ec0
+// @f4 0x1401e1ec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -911,7 +911,7 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemo
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401e1f40
+// @f4 0x1401e1f40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems {
 class BSFixedString
 {
@@ -941,7 +941,7 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems(EntryArray* array, ui
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1429b2e00
+// @f4 0x1429b2e00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats;
 void* atexit_atonexit(void*);
@@ -951,7 +951,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats
 
-// @f4 0x1429b2e10
+// @f4 0x1429b2e10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats;
 void* atexit_atonexit(void*);
@@ -961,7 +961,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats
 
-// @f4 0x1429b2e20
+// @f4 0x1429b2e20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MiscStats[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -970,7 +970,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MiscStats, 0);
 }
 
-// @f4 0x1429b2e30
+// @f4 0x1429b2e30  shared/misc/MiscStats.cpp:27
 namespace ns_init_MiscStatsA {
 extern unsigned char MiscStatsA[];
 extern unsigned char MiscStatsA_iSize[];
@@ -987,7 +987,7 @@ void init_MiscStatsA()
 }
 }   // namespace ns_init_MiscStatsA
 
-// @f4 0x1429b2e60
+// @f4 0x1429b2e60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats {
 extern float fHk2BSScaleSC_MiscStats;
 extern float fBS2HkScaleSC_MiscStats;
@@ -999,7 +999,7 @@ float init_bhkConvert_fBS2HkScaleSC_MiscStats()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats
 
-// @f4 0x1429b2e80
+// @f4 0x1429b2e80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStats {
 extern "C" float fBS2HkScaleSC_MiscStats;
 extern "C" float vBS2HkScaleSC_MiscStats;
@@ -1016,7 +1016,7 @@ void init_bhkConvert_vBS2HkScaleSC_MiscStats()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStats
 
-// @f4 0x1429b2eb0
+// @f4 0x1429b2eb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MiscStats {
 extern "C" float fHk2BSScaleSC_MiscStats;
 extern "C" float vHk2BSScaleSC_MiscStats;

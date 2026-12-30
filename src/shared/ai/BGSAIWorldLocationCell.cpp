@@ -16,7 +16,7 @@
 #include "types/AutoMemContext.h"
 #include "types/BGSSaveFormBuffer.h"
 
-// @f4 0x140007240
+// @f4 0x140007240  bsmain/BSModelDB.h:365
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
 struct PointerPair
 {
@@ -33,7 +33,7 @@ PointerPair *BGSAIWorldLocationCell_lambda_3763db3e_ctor(PointerPair *pPair, voi
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor
 
-// @f4 0x140007260
+// @f4 0x140007260  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct SomeObj {
@@ -54,7 +54,7 @@ bool BGSAIWorldLocationCell_lambda_3763db3e_operator_call(Holder* self, SomeObj*
     return *self->slot == nullptr;
 }
 
-// @f4 0x1400072a0
+// @f4 0x1400072a0  shared/ai/BGSAIWorldLocationCell.cpp:35
 namespace ns_BGSAIWorldLocationInteriorCell_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -81,7 +81,7 @@ BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell_ctor(BGSAIWorldLo
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_ctor
 
-// @f4 0x1400072f0
+// @f4 0x1400072f0  shared/ai/BGSAIWorldLocationCell.cpp:55
 namespace ns_BGSAIWorldLocationInteriorCell_Clone {
 class TESObjectCELL;
 
@@ -130,7 +130,7 @@ BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::Clone() const {
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_Clone
 
-// @f4 0x140007380
+// @f4 0x140007380  shared/ai/BGSAIWorldLocationCell.cpp:66
 namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom {
 extern float real_7f7fffff;
 
@@ -148,7 +148,7 @@ float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocati
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom
 
-// @f4 0x1400073a0
+// @f4 0x1400073a0  shared/ai/BGSAIWorldLocationCell.cpp:79
 struct SA { char pad[8]; void* p; };
 struct SB { char pad[0xb8]; void* p; };
 bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
@@ -157,7 +157,7 @@ bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
     return r;
 }
 
-// @f4 0x1400073c0
+// @f4 0x1400073c0  shared/ai/BGSAIWorldLocationCell.cpp:95
 namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation {
 
 class NiPoint3
@@ -203,7 +203,7 @@ bool BGSAIWorldLocationInteriorCell::GetWorldLocation(BGSWorldLocation& arWorldL
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation
 
-// @f4 0x140007400
+// @f4 0x140007400  shared/ai/BGSAIWorldLocationCell.cpp:102
 // BGSAIWorldLocationInteriorCell virtual slot 17: returns false. // src: RTTI (owner in pack.json)
 
 bool AlwaysFalse()
@@ -211,14 +211,14 @@ bool AlwaysFalse()
     return false;
 }
 
-// @f4 0x140007410
+// @f4 0x140007410  shared/ai/BGSAIWorldLocationCell.cpp:108
 // Constant affirmative answer for the interior-cell world location query.
 bool BGSAIWorldLocationInteriorCell_GetPreferSoftPathing()
 {
     return true;
 }
 
-// @f4 0x140007420
+// @f4 0x140007420  shared/ai/BGSAIWorldLocationCell.cpp:116
 namespace ns_BGSAIWorldLocationInteriorCell_SaveGame {
 class BGSAIWorldLocationInteriorCell;
 extern "C" {
@@ -250,7 +250,7 @@ void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_SaveGame
 
-// @f4 0x1400074b0
+// @f4 0x1400074b0  shared/ai/BGSAIWorldLocationCell.cpp:124
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
 void BGSLoadGameBuffer_LoadFormID(void* stream, uint32_t* out);
@@ -277,13 +277,13 @@ void BGSAIWorldLocationInteriorCell::LoadGame(void* stream)
     BGSLoadGameBuffer_LoadDataEndian(stream, data, 12, 4);
 }
 
-// @f4 0x140007530
+// @f4 0x140007530  shared/ai/BGSAIWorldLocationCell.cpp:132
 // Empty function: does nothing and returns.
 void BGSAIWorldLocationInteriorCell_InitLoadGame()
 {
 }
 
-// @f4 0x140007540
+// @f4 0x140007540  shared/ai/BGSAIWorldLocationCell.cpp:40
 namespace ns_BGSAIWorldLocationInteriorCell_Allocate {
 class TESObjectCELL;
 // Node produced by the shared provider and filled in with the caller's state.
@@ -317,7 +317,7 @@ void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* apCell)
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_Allocate
 
-// @f4 0x1400075a0
+// @f4 0x1400075a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationCell_lambda_0c25a8c2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -333,7 +333,7 @@ bool BGSAIWorldLocationCell_lambda_0c25a8c2_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_0c25a8c2_operator_call
 
-// @f4 0x140007620
+// @f4 0x140007620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationCell_lambda_3d75a571_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -349,7 +349,7 @@ bool BGSAIWorldLocationCell_lambda_3d75a571_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_3d75a571_operator_call
 
-// @f4 0x1400076f0
+// @f4 0x1400076f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationCell_lambda_63166a71_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -369,7 +369,7 @@ bool BGSAIWorldLocationCell_lambda_63166a71_operator_call(void* context, Managed
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_63166a71_operator_call
 
-// @f4 0x140007740
+// @f4 0x140007740  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -387,7 +387,7 @@ bool BGSAIWorldLocationCell_lambda_63166a71_helper_func_cdecl(ManagedObject* con
     return true;
 }
 
-// @f4 0x1400077c0
+// @f4 0x1400077c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationCell_lambda_99506523_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -399,7 +399,7 @@ bool BGSAIWorldLocationCell_lambda_99506523_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_99506523_operator_call
 
-// @f4 0x1400077e0
+// @f4 0x1400077e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -412,7 +412,7 @@ bool BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSAIWorldLocationCell_lambda_99506523_helper_func_cdecl
 
-// @f4 0x140007810
+// @f4 0x140007810  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectCELL {
 // Reads a form ID, looks the form up and hands it back as a cell (null when it is not one); returns whether the
 // read succeeded.
@@ -438,7 +438,7 @@ bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectCELL
 
-// @f4 0x140007870
+// @f4 0x140007870  game/savegame/buffers/BGSSaveGameBuffer.h:147
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3 {
 struct BGSSaveGameBuffer {
     void* context;
@@ -464,7 +464,7 @@ void AppendThreeWords(BGSSaveGameBuffer* buffer, const uint32_t* aData)
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3
 
-// @f4 0x1400078e0
+// @f4 0x1400078e0  bscore/memorycontexttracker.h:56
 namespace ns_AutoMemContext_ctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -494,7 +494,7 @@ public:
 BGSAIWorldLocation::BGSAIWorldLocation() {}
 }   // namespace ns_BGSAIWorldLocation_ctor
 
-// @f4 0x140007920
+// @f4 0x140007920  shared/tesforms/world/BGSWorldLocation.h:36
 struct A04_7920_S {
     uint32_t a;
     uint32_t b;
@@ -525,7 +525,7 @@ public:
 IAIWorldLocation::IAIWorldLocation() {}
 }   // namespace ns_IAIWorldLocation_ctor
 
-// @f4 0x140007950
+// @f4 0x140007950  gamebryo/corelibs/nimain/NiPoint3.h:42
 struct ScalarTriple {
     uint32_t first;
     uint32_t second;
@@ -540,7 +540,7 @@ ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* source)
     return target;
 }
 
-// @f4 0x140007970
+// @f4 0x140007970  gamebryo/corelibs/nimain/NiPoint3.h:40
 namespace ns_NiPoint3_ctor_BGSAIWorldLocationCell_2 {
 class NiPoint3;
 void* NiPoint3_ctor(NiPoint3* value)
@@ -558,7 +558,7 @@ void BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_dtor(void* s
     BGSAIWorldLocation_dtor(self);
 }
 
-// @f4 0x140007990
+// @f4 0x140007990  bscore/memorycontexttracker.h:59
 namespace ns_AutoMemContext_dtor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -605,7 +605,7 @@ A04_79c0_S* BGSWorldLocation_operator_assign(A04_79c0_S* dst, A04_79c0_S* src)
     return dst;
 }
 
-// @f4 0x1400079e0
+// @f4 0x1400079e0  gamebryo/corelibs/nimain/NiPoint3.h:63
 struct A04_79e0_S {
     uint32_t a;
     uint32_t b;
@@ -692,7 +692,7 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t
     return object;
 }
 
-// @f4 0x140007b50
+// @f4 0x140007b50  shared/ai/BGSAIWorldLocationCell.h:56
 namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord {
 struct BGSAIWorldLocationInteriorCell
 {
@@ -707,13 +707,13 @@ uint8_t* BGSAIWorldLocationInteriorCell_GetLocationCoord(BGSAIWorldLocationInter
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord
 
-// @f4 0x140007b60
+// @f4 0x140007b60  shared/ai/BGSAIWorldLocationCell.h:55
 float BGSAIWorldLocationInteriorCell_GetOrientation()
 {
     return 1.0f;
 }
 
-// @f4 0x140007b70
+// @f4 0x140007b70  shared/ai/BGSAIWorldLocationCell.h:57
 namespace ns_BGSAIWorldLocationInteriorCell_GetParentCell {
 struct BGSAIWorldLocationInteriorCell
 {
@@ -728,7 +728,7 @@ uint64_t BGSAIWorldLocationInteriorCell_GetParentCell(const BGSAIWorldLocationIn
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetParentCell
 
-// @f4 0x140007b80
+// @f4 0x140007b80  shared/ai/BGSAIWorldLocationCell.h:62
 namespace ns_BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance {
 float BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance()
 {
@@ -736,26 +736,26 @@ float BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance()
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance
 
-// @f4 0x140007b90
+// @f4 0x140007b90  shared/ai/BGSAIWorldLocationCell.h:61
 // Always answers false.
 bool BGSAIWorldLocationInteriorCell_GetPathingShouldOrientAtEnd()
 {
     return false;
 }
 
-// @f4 0x140007ba0
+// @f4 0x140007ba0  shared/ai/BGSAIWorldLocationCell.h:59
 float BGSAIWorldLocationInteriorCell_GetRadius()
 {
     return 2.2e+09f;
 }
 
-// @f4 0x140007bb0
+// @f4 0x140007bb0  shared/ai/BGSAIWorldLocationCell.h:58
 int BGSAIWorldLocationInteriorCell_GetWorldSpace()
 {
     return 0;
 }
 
-// @f4 0x140007bc0
+// @f4 0x140007bc0  shared/ai/BGSAIWorldLocationCell.h:60
 namespace ns_BGSAIWorldLocationInteriorCell_IsMobile {
 class BGSAIWorldLocationInteriorCell {
 public:
@@ -768,7 +768,7 @@ bool BGSAIWorldLocationInteriorCell::IsMobile() const
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_IsMobile
 
-// @f4 0x140007bd0
+// @f4 0x140007bd0  bscore/memorycontexttracker.h:67
 // Thread-local slot at TLS offset 0x9c0.
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
 
@@ -779,7 +779,7 @@ void AutoMemContext::Leave()
     etMemContextS_global = iOldMemContext;
 }
 
-// @f4 0x140007bf0
+// @f4 0x140007bf0  game/savegame/buffers/BGSLoadGameBuffer.h:90
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3 {
 class BGSLoadGameBuffer;
 class NiPoint3;
@@ -791,7 +791,7 @@ void BGSLoadGameBuffer_LoadData_NiPoint3(BGSLoadGameBuffer* apArg1, NiPoint3* ap
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3
 
-// @f4 0x140007c00
+// @f4 0x140007c00  bscore/memorycontexttracker.h:45
 namespace ns_QMemContext {
 // Thread-local slot at TLS offset 0x9c0.
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
@@ -803,7 +803,7 @@ int QMemContext(void)
 }
 }   // namespace ns_QMemContext
 
-// @f4 0x140007c20
+// @f4 0x140007c20  shared/ai/BGSTypedItem.h:46
 extern unsigned char BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName[];
 
 void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType()
@@ -811,7 +811,7 @@ void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType()
     return BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName;
 }
 
-// @f4 0x140007c30
+// @f4 0x140007c30  game/savegame/buffers/BGSSaveGameBuffer.h:94
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t size,
@@ -844,7 +844,7 @@ void AppendFloatTriple(void* self, const float* source, uint32_t size,
     }
 }
 
-// @f4 0x14299fdf0
+// @f4 0x14299fdf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell();
 int atexit_atonexit(void (*fn)());
@@ -856,7 +856,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLoca
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationCell
 
-// @f4 0x14299fe00
+// @f4 0x14299fe00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationCell();
 int atexit_atonexit(void (*fn)());
@@ -868,7 +868,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationCell
 
-// @f4 0x14299fe10
+// @f4 0x14299fe10  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell();
 int atexit_atonexit(void (*fn)());
 
@@ -878,7 +878,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocat
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationCell);
 }
 
-// @f4 0x14299fe20
+// @f4 0x14299fe20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationCell();
 int atexit_atonexit(void (*fn)());
@@ -890,7 +890,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationCell
 
-// @f4 0x14299fe30
+// @f4 0x14299fe30  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSAIWorldLocationCell {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -905,7 +905,7 @@ void init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeNam
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_BGSAIWorldLocationCell
 
-// @f4 0x14299fe50
+// @f4 0x14299fe50  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIWorldLocationCell {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

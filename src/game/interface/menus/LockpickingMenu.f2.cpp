@@ -27,7 +27,7 @@
 #include "types/ExtraDataList.h"
 #include "types/NiControllerSequence.h"
 
-// @f4 0x14129c770
+// @f4 0x14129c770  game/interface/menus/LockpickingMenu.cpp:430
 namespace ns_LockpickingMenu_AdvanceMovie {
 // LockpickingMenu::AdvanceMovie  // src: PDB 1.10.155
 
@@ -130,7 +130,7 @@ void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsi
 }
 }   // namespace ns_LockpickingMenu_AdvanceMovie
 
-// @f4 0x14129dc00
+// @f4 0x14129dc00  game/interface/menus/LockpickingMenu.cpp:508
 namespace ns_LockpickingMenu_UpdateAnimations {
 
 class NiControllerSequence {
@@ -309,7 +309,7 @@ void LockpickingMenu::UpdateAnimations() {
 }
 }   // namespace ns_LockpickingMenu_UpdateAnimations
 
-// @f4 0x14129dea0
+// @f4 0x14129dea0  game/interface/menus/LockpickingMenu.cpp:896
 namespace ns_LockpickingMenu_CalculateDamagePickAngle {
 extern float fLockMaxAngle_uValue_str;     // 90.0f
 
@@ -343,7 +343,7 @@ void LockpickingMenu::CalculateDamagePickAngle()
 }
 }   // namespace ns_LockpickingMenu_CalculateDamagePickAngle
 
-// @f4 0x14129df30
+// @f4 0x14129df30  game/interface/menus/LockpickingMenu.cpp:816
 namespace ns_LockpickingMenu_DamageLockpick {
 class Actor;
 class ActorValueInfo;
@@ -719,7 +719,7 @@ void LockpickingMenu::DamageLockpick() {
 }
 }   // namespace ns_LockpickingMenu_DamageLockpick
 
-// @f4 0x14129e2c0
+// @f4 0x14129e2c0  game/interface/menus/LockpickingMenu.cpp:581
 namespace ns_LockpickingMenu_RotateLockpick {
 
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult,
@@ -841,7 +841,7 @@ void LockpickingMenu::RotateLockpick(float afAngleDelta) {
 }
 }   // namespace ns_LockpickingMenu_RotateLockpick
 
-// @f4 0x14129e490
+// @f4 0x14129e490  game/interface/menus/LockpickingMenu.cpp:618
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1004,7 +1004,7 @@ void LockpickingMenu::RotateLockpickModel(float afAngle) {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x14129eae0
+// @f4 0x14129eae0  game/interface/menus/LockpickingMenu.cpp:1030
 // src: PC_PDB_2019 0x14129eae0
 // LockpickingMenu::RotateLockInputHelper: while the turn input is held, turns the lock (playing the cylinder sound on
 // the first frame); on release, stops the pick tension sound and the rumble.

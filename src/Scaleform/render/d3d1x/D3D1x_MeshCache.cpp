@@ -4,7 +4,7 @@
 #include <d3d11.h>
 #include <string.h>
 
-// @f4 0x142336960
+// @f4 0x142336960  Scaleform/render/Render_MeshCache.h:697
 namespace ns_Scaleform_Render_MeshCache_fillMaskEraseVertexBuffer {
 namespace Scaleform { namespace Render {
 
@@ -50,7 +50,7 @@ template void MeshCache::fillMaskEraseVertexBuffer<VertexXY16fAlpha>(VertexXY16f
 }}
 }   // namespace ns_Scaleform_Render_MeshCache_fillMaskEraseVertexBuffer
 
-// @f4 0x142336b20
+// @f4 0x142336b20  Scaleform/render/d3d1x/D3D1x_MeshCache.h:243
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_IndexBuffer {
 struct AllocAddr
 {
@@ -90,7 +90,7 @@ BufferedStream* BufferedStream::Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_In
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_IndexBuffer
 
-// @f4 0x142336b80
+// @f4 0x142336b80  Scaleform/render/d3d1x/D3D1x_MeshCache.h:243
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_VertexBuffer {
 struct Object;
 
@@ -128,7 +128,7 @@ Object* Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_VertexBuffer(Object* apThi
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_VertexBuffer
 
-// @f4 0x142336cb0
+// @f4 0x142336cb0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:174
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_ctor {
 struct Object;
 
@@ -304,7 +304,7 @@ void Scaleform_Render_D3D1x_IndexBuffer_dtor(IndexBuffer* self)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_IndexBuffer_dtor
 
-// @f4 0x142337200
+// @f4 0x142337200  Scaleform/render/d3d1x/D3D1x_MeshCache.h:177
 extern "C" void Scaleform_AllocAddr_dtor(void* self);
 extern "C" void* Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 extern "C" void* Scaleform_Memory_pGlobalHeap;
@@ -320,7 +320,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSet_dtor(void* self)
     reinterpret_cast<void(*)(void*, void*)>(vtable[0xC])(obj, arg);
 }
 
-// @f4 0x142337240
+// @f4 0x142337240  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:58
 namespace ns_Scaleform_Render_D3D1x_MeshCache_dtor {
 struct MeshCache;
 class ID3D11Buffer;
@@ -816,7 +816,7 @@ extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dto
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor
 
-// @f4 0x1423376b0
+// @f4 0x1423376b0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:219
 uint64_t Scaleform_AllocAddr_Alloc(uint64_t, uint64_t);
 
 uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size, uint64_t pbuffer, uint64_t poffset)
@@ -832,7 +832,7 @@ uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size,
     return 1;
 }
 
-// @f4 0x142337730
+// @f4 0x142337730  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:646
 namespace ns_Scaleform_Render_D3D1x_MeshCache_AllocCacheItem {
 // src: PC_PDB_2019 0x142337730 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, enum and member names of the stand-in types; layouts, vtable slot order)
@@ -1312,19 +1312,19 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_AllocCacheItem
 
-// @f4 0x142337a30
+// @f4 0x142337a30  Scaleform/render/d3d1x/D3D1x_MeshCache.h:462
 // src: REASONED reads an unsigned field at a fixed offset.
 uint8_t ReadByteAt1E0(const uint8_t* fields) {
     return fields[480];
 }
 
-// @f4 0x142337a40
+// @f4 0x142337a40  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:224
 // Does nothing (an empty override or callback).
 void Scaleform_Render_D3D1x_MeshCache_BeginFrame()
 {
 }
 
-// @f4 0x142337a50
+// @f4 0x142337a50  Scaleform/kernel/sf_list.h:139
 struct Scaleform_List_Clear_Outer;
 
 // Reasoned: the link part (at 0x08 of its record) of an empty circular list: both links point at the record.
@@ -1341,7 +1341,7 @@ void Scaleform_List_Clear(Scaleform_List_Clear_Link* link)
     link->prev = record;
 }
 
-// @f4 0x142337a70
+// @f4 0x142337a70  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_ID3D11Buffer_Clear {
 // Scaleform_Ptr_ID3D11Buffer_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
@@ -1367,7 +1367,7 @@ void Object::Scaleform_Ptr_ID3D11Buffer_Clear()
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Buffer_Clear
 
-// @f4 0x142337aa0
+// @f4 0x142337aa0  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_ID3D11Device_Clear {
 // Scaleform_Ptr_ID3D11Device_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
@@ -1393,7 +1393,7 @@ void Object::Scaleform_Ptr_ID3D11Device_Clear()
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11Device_Clear
 
-// @f4 0x142337ad0
+// @f4 0x142337ad0  Scaleform/kernel/SF_RefCount.h:521
 namespace ns_Scaleform_Ptr_ID3D11DeviceContext_Clear {
 // Scaleform_Ptr_ID3D11DeviceContext_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
@@ -1419,7 +1419,7 @@ void Object::Scaleform_Ptr_ID3D11DeviceContext_Clear()
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11DeviceContext_Clear
 
-// @f4 0x142337b00
+// @f4 0x142337b00  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:106
 namespace ns_Scaleform_Render_D3D1x_MeshCache_ClearCache {
 namespace Scaleform
 {
@@ -1585,7 +1585,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_ClearCache
 
-// @f4 0x142337f70
+// @f4 0x142337f70  Scaleform/render/d3d1x/D3D1x_MeshCache.h:68
 namespace ns_Scaleform_Render_D3D1x_MeshCacheItem_Create {
 struct Context;
 struct ChildList;
@@ -1637,7 +1637,7 @@ MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Contex
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCacheItem_Create
 
-// @f4 0x142338010
+// @f4 0x142338010  Scaleform/render/d3d1x/D3D1x_MeshCache.h:246
 extern "C" void Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer(void* self, uint32_t a, uint32_t b, void* c, void* d, void* e);
 
 extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_IndexBuffer(void* self, void* rdx, uint32_t r8d, uint32_t r9d, void* stack60, void* stack68)
@@ -1645,7 +1645,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_IndexBuffe
     Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer(rdx, r8d, r9d, stack60, stack68, self);
 }
 
-// @f4 0x142338050
+// @f4 0x142338050  Scaleform/render/d3d1x/D3D1x_MeshCache.h:246
 extern "C" void Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer(void* self, uint32_t a, uint32_t b, void* c, void* d, void* e);
 
 extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_VertexBuffer(void* self, void* rdx, uint32_t r8d, uint32_t r9d, void* stack60, void* stack68)
@@ -1653,7 +1653,7 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_VertexBuff
     Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer(rdx, r8d, r9d, stack60, stack68, self);
 }
 
-// @f4 0x142338090
+// @f4 0x142338090  Scaleform/render/d3d1x/D3D1x_MeshCache.h:205
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer {
 uint64_t Scaleform_AllocAddr_RemoveSegment(uint64_t, uint64_t, uint64_t, uint64_t);
 class MeshBuffer {
@@ -1681,7 +1681,7 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer
 
-// @f4 0x142338100
+// @f4 0x142338100  Scaleform/render/d3d1x/D3D1x_MeshCache.h:191
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffers {
 namespace Scaleform {
 
@@ -1775,7 +1775,7 @@ namespace Render {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffers
 
-// @f4 0x1423381d0
+// @f4 0x1423381d0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:271
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer {
 class ID3D11DeviceContext;
 struct Object;
@@ -1828,7 +1828,7 @@ unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* a
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer
 
-// @f4 0x142338230
+// @f4 0x142338230  Scaleform/render/d3d1x/D3D1x_MeshCache.h:271
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer {
 class ID3D11DeviceContext;
 struct Object;
@@ -1881,7 +1881,7 @@ unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* 
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer
 
-// @f4 0x142338290
+// @f4 0x142338290  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:228
 namespace ns_Scaleform_Render_D3D1x_MeshCache_EndFrame {
 namespace Scaleform
 {
@@ -2110,7 +2110,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_EndFrame
 
-// @f4 0x142338460
+// @f4 0x142338460  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:417
 namespace ns_Scaleform_Render_D3D1x_MeshCache_Evict {
 struct Member;
 
@@ -2273,7 +2273,7 @@ uint64_t Scaleform_Render_D3D1x_MeshCache_Evict(MeshCache* manager, Group* pbatc
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_Evict
 
-// @f4 0x142338600
+// @f4 0x142338600  Scaleform/render/d3d1x/D3D1x_MeshCache.h:229
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_Free {
 // The descriptor read at +0x30 of the third argument.  src: reasoned name
 struct MeshBuffer {
@@ -2296,18 +2296,18 @@ uint64_t Scaleform_Render_D3D1x_MeshBufferSet_Free(void* self, uint64_t size, Me
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_Free
 
-// @f4 0x142338650
+// @f4 0x142338650  Scaleform/render/d3d1x/D3D1x_MeshCache.h:363
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_D3D1x_IndexBuffer_GetBufferType()
 {
     return 0x1;
 }
 
-// @f4 0x142338660
+// @f4 0x142338660  Scaleform/render/d3d1x/D3D1x_MeshCache.h:342
 // Returns zero.
 int Scaleform_Render_D3D1x_VertexBuffer_GetBufferType() { return 0; }
 
-// @f4 0x142338670
+// @f4 0x142338670  Scaleform/kernel/sf_array.h:100
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeB
 {
@@ -2322,7 +2322,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_D3D1x(LinkedNodeB* node)
     return node->unk10;
 }
 
-// @f4 0x142338680
+// @f4 0x142338680  Scaleform/kernel/sf_list.h:145
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeD
 {
@@ -2336,7 +2336,7 @@ void* Scaleform_List_GetFirst_MeshBuffer(LinkedNodeD* node)
     return node->unk08;
 }
 
-// @f4 0x142338690
+// @f4 0x142338690  Scaleform/kernel/sf_list.h:145
 struct DataPair {
     uintptr_t first;
     uintptr_t second;
@@ -2347,7 +2347,7 @@ uintptr_t Scaleform_List_GetFirst_MeshCacheItem(const DataPair* pair)
     return pair->second;
 }
 
-// @f4 0x1423386a0
+// @f4 0x1423386a0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:183
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity {
 struct MeshBufferSet {
     void* f00;
@@ -2366,7 +2366,7 @@ void* MeshBufferSet::GetGranularity() {
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity
 
-// @f4 0x1423386b0
+// @f4 0x1423386b0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:114
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_GetIndex {
 struct MeshBuffer {
     void* f00;
@@ -2384,13 +2384,13 @@ void* MeshBuffer::GetIndex() {
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_GetIndex
 
-// @f4 0x1423386c0
+// @f4 0x1423386c0  Scaleform/kernel/sf_list.h:146
 __int64 Scaleform_List_GetLast_MeshBuffer(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1423386d0
+// @f4 0x1423386d0  Scaleform/render/Render_MeshCache.h:178
 namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount {
 struct MeshBaseContent
 {
@@ -2405,7 +2405,7 @@ int MeshBaseContent::GetMeshCount() const
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount
 
-// @f4 0x1423386e0
+// @f4 0x1423386e0  Scaleform/kernel/sf_list.h:159
 namespace ns_Scaleform_List_GetNext_MeshCacheItem {
 struct MeshCacheItem {
     void* f00;
@@ -2417,7 +2417,7 @@ void* Scaleform_List_GetNext_MeshCacheItem(MeshCacheItem* p) {
 }
 }   // namespace ns_Scaleform_List_GetNext_MeshCacheItem
 
-// @f4 0x1423386f0
+// @f4 0x1423386f0  Scaleform/render/Render_MeshCache.h:532
 namespace ns_Scaleform_Render_MeshCache_GetParams {
 struct MeshCache {
     void* f00;
@@ -2431,7 +2431,7 @@ void* Scaleform_Render_MeshCache_GetParams(MeshCache* self) {
 }
 }   // namespace ns_Scaleform_Render_MeshCache_GetParams
 
-// @f4 0x142338700
+// @f4 0x142338700  Scaleform/render/Render_Primitive.h:1091
 namespace ns_Scaleform_Render_PrimitiveBatch_GetPrimitive {
 struct PrimitiveBatch {
     void* pPrev;
@@ -2451,20 +2451,20 @@ void* PrimitiveBatch::GetPrimitive() {
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetPrimitive
 
-// @f4 0x142338710
+// @f4 0x142338710  Scaleform/render/d3d1x/D3D1x_MeshCache.h:447
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_D3D1x_MeshCache_GetQueueMode()
 {
     return 0x1;
 }
 
-// @f4 0x142338720
+// @f4 0x142338720  Scaleform/kernel/SF_RefCount.h:527
 void* Scaleform_Ptr_ID3D11Buffer_GetRawRef(void* value)
 {
     return value;
 }
 
-// @f4 0x142338730
+// @f4 0x142338730  Scaleform/kernel/sf_array.h:451
 struct Getter {
     void* f00;
     void* value08;
@@ -2474,7 +2474,7 @@ void* Scaleform_ArrayBase_GetSize_D3D1x(Getter* self) {
     return self->value08;
 }
 
-// @f4 0x142338740
+// @f4 0x142338740  Scaleform/render/render_containers.h:1490
 // Object layout used by this accessor; only the field it reads is known.
 struct UnkObj {
     void* unk00;
@@ -2486,7 +2486,7 @@ void* Scaleform_Render_StrideArray_Scaleform_Render_MeshBase_GetSize(UnkObj* obj
     return obj->unk08;
 }
 
-// @f4 0x142338750
+// @f4 0x142338750  Scaleform/render/Render_MeshCache.h:425
 namespace ns_Scaleform_Render_MeshBuffer_GetSize {
 struct MeshBuffer {
     void* f00;
@@ -2502,7 +2502,7 @@ void* MeshBuffer::GetSize() {
 }
 }   // namespace ns_Scaleform_Render_MeshBuffer_GetSize
 
-// @f4 0x142338760
+// @f4 0x142338760  Scaleform/render/Render_MeshCache.h:278
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlot {
 // A 24-byte record whose first member is a pointer.
 struct MeshCacheListSet
@@ -2520,7 +2520,7 @@ void** MeshCacheListSet::GetSlot(int type)
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlot
 
-// @f4 0x142338770
+// @f4 0x142338770  Scaleform/render/Render_MeshCache.h:280
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlotSize {
 // A 24-byte record whose first member is a pointer.
 struct MeshCacheListSet
@@ -2538,7 +2538,7 @@ void* MeshCacheListSet::GetSlotSize(int type)
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlotSize
 
-// @f4 0x142338780
+// @f4 0x142338780  Scaleform/render/Render_MeshCache.h:279
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots {
 struct MeshCacheListSet {
     void* f00;
@@ -2551,7 +2551,7 @@ void* MeshCacheListSet::GetSlots() {
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots
 
-// @f4 0x142338910
+// @f4 0x142338910  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:65
 namespace ns_Scaleform_Render_D3D1x_MeshCache_Initialize {
 // src: PC_PDB_2019 0x142338910
 namespace Scaleform {
@@ -2664,7 +2664,7 @@ bool MeshCache::Initialize(ID3D11Device* pdevice,
 } } }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_Initialize
 
-// @f4 0x142338ac0
+// @f4 0x142338ac0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:145
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock {
 struct ID3D11DeviceContext;
 struct ChainHandler {
@@ -2698,7 +2698,7 @@ void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* locked
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock
 
-// @f4 0x142338b10
+// @f4 0x142338b10  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:353
 uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -2711,13 +2711,13 @@ uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t self)
     return 1;
 }
 
-// @f4 0x142338b40
+// @f4 0x142338b40  Scaleform/render/Render_MeshCache.h:654
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MeshCache_PostUpdateMesh()
 {
 }
 
-// @f4 0x142338dd0
+// @f4 0x142338dd0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_D3D1x {
 void Scaleform_ArrayDataBase_Reserve_D3D1x(void* obj, void* array, uint64_t newCapacity);
 
@@ -2749,7 +2749,7 @@ void Scaleform_ArrayData_PushBack_D3D1x(GrowableArray* array, void** val)
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_D3D1x
 
-// @f4 0x142338f10
+// @f4 0x142338f10  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2856,7 +2856,7 @@ void ArrayDataBase<Scaleform::Render::D3D1x::MeshBuffer*, AllocatorLH<Scaleform:
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_D3D1x
 
-// @f4 0x142338fb0
+// @f4 0x142338fb0  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:94
 namespace ns_Scaleform_Render_D3D1x_MeshCache_Reset {
 // Scaleform::Render::D3D1x::MeshCache::Reset
 // Frees every cached vertex and index buffer, drops the chunk list and releases the
@@ -3016,7 +3016,7 @@ void MeshCache::Reset()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_Reset
 
-// @f4 0x142339150
+// @f4 0x142339150  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x {
 struct Buffer
 {
@@ -3052,7 +3052,7 @@ void Buffer::Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x(void* pheapAddr, ui
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x
 
-// @f4 0x1423391f0
+// @f4 0x1423391f0  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:123
 namespace ns_Scaleform_Render_D3D1x_MeshCache_SetParams {
 // src: Scaleform GFx 4.3.28 Src/Render/D3D1x/D3D1x_MeshCache.cpp:122 (MeshCache::SetParams), :34 (calcVBGranularity),
 //      :38 (calcIBGranularity), :178 (adjustMeshCacheParams); Src/Render/Render_MeshCacheConfig.h:31 (MeshCacheParams),
@@ -3266,7 +3266,7 @@ bool MeshCache::SetParams(const MeshCacheParams& argParams)
 }}}
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_SetParams
 
-// @f4 0x1423393d0
+// @f4 0x1423393d0  Scaleform/render/d3d1x/D3D1x_MeshCache.h:282
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer {
 struct Object
 {
@@ -3303,7 +3303,7 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer(Object* object, ID
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer
 
-// @f4 0x142339400
+// @f4 0x142339400  Scaleform/render/d3d1x/D3D1x_MeshCache.h:282
 struct VirtualObject {
   virtual void U00();
   virtual void U08();
@@ -3329,7 +3329,7 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
   *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x28) = nullptr;
 }
 
-// @f4 0x142339430
+// @f4 0x142339430  Scaleform/render/d3d1x/D3D1x_MeshCache.h:133
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 
@@ -3364,7 +3364,7 @@ void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll
 
-// @f4 0x142339490
+// @f4 0x142339490  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:363
 namespace ns_Scaleform_Render_D3D1x_MeshCache_UnlockBuffers {
 struct ID3D11DeviceContext;
 
@@ -3433,7 +3433,7 @@ void MeshCache::UnlockBuffers()
 } } }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_UnlockBuffers
 
-// @f4 0x142339510
+// @f4 0x142339510  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:173
 namespace ns_Scaleform_Render_D3D1x_MeshCache_adjustMeshCacheParams {
 // Normalises a parameter block before use: fixed block size 0x40000 (+0x28), count clamped to 1..24 (+0x30), the
 // buffer size (+0x20) raised to at least 2 * (first + 2 * second) (+0x3c, +0x40), and the option at +0x34 cleared
@@ -3475,7 +3475,7 @@ void Owner::Normalise(Params* p)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_adjustMeshCacheParams
 
-// @f4 0x1423395f0
+// @f4 0x1423395f0  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:447
 namespace ns_Scaleform_Render_D3D1x_MeshCache_allocBuffer {
 // Allocating mesh buffer space: when the buffer set is full, the cache frees pending items, evicts least recently
 // used ones, grows by a new chunk while under its memory limit, evicts finished items of the previous frame and,
@@ -3792,7 +3792,7 @@ alloc_size_available:
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_allocBuffer
 
-// @f4 0x1423398c0
+// @f4 0x1423398c0  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:298
 namespace ns_Scaleform_Render_D3D1x_MeshCache_allocCacheBuffers {
 struct ID3D11Device;
 
@@ -3922,7 +3922,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_allocCacheBuffers
 
-// @f4 0x142339b70
+// @f4 0x142339b70  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:114
 namespace ns_Scaleform_Render_D3D1x_MeshCache_destroyBuffers {
 namespace Scaleform {
 
@@ -3997,7 +3997,7 @@ void MeshCache::destroyBuffers(Scaleform::Render::MeshBuffer::AllocType at)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_destroyBuffers
 
-// @f4 0x142339be0
+// @f4 0x142339be0  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:189
 namespace ns_Scaleform_Render_D3D1x_MeshCache_destroyPendingBuffers {
 // src: PC_PDB_2019 0x142339be0 (function name, class names)
 // src: PDB 1.10.155 (members, local and helper names, layouts, base classes, template arguments, enum values)
@@ -4220,7 +4220,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_destroyPendingBuffers
 
-// @f4 0x142339d40
+// @f4 0x142339d40  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:374
 namespace ns_Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer {
 struct MeshBuffer
 {
@@ -4309,7 +4309,7 @@ bool MeshCache::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(ListSlot* p
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer
 
-// @f4 0x142b24a50
+// @f4 0x142b24a50  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

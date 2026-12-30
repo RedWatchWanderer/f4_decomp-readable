@@ -8,7 +8,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1420f07f0
+// @f4 0x1420f07f0  bsmenu/components/BSGFxObject.cpp:60
 namespace ns_BSGFxObject_ctor_Movie_char {
 namespace Scaleform {
 namespace GFx {
@@ -78,7 +78,7 @@ BSGFxObject::BSGFxObject(const Scaleform::GFx::Movie& arParentMovie, const char*
     : Value(arParentMovie, apPathToObject) {}
 }   // namespace ns_BSGFxObject_ctor_Movie_char
 
-// @f4 0x1420f08d0
+// @f4 0x1420f08d0  bsmenu/components/BSGFxObject.cpp:77
 namespace ns_BSGFxObject_CreateManagedString {
 namespace Scaleform {
 namespace UTF8Util {
@@ -182,7 +182,7 @@ Scaleform::GFx::Value BSGFxObject::CreateManagedString(const char* apInputString
 }
 }   // namespace ns_BSGFxObject_CreateManagedString
 
-// @f4 0x1420f0e30
+// @f4 0x1420f0e30  bsmenu/components/BSGFxObject.cpp:144
 namespace ns_BSGFxObject_GetMemberString {
 namespace Scaleform {
 namespace GFx {
@@ -290,7 +290,7 @@ const char* BSGFxObject::GetMemberString(const char* apMemberName)
 }
 }   // namespace ns_BSGFxObject_GetMemberString
 
-// @f4 0x1420f1020
+// @f4 0x1420f1020  bsmenu/components/BSGFxObject.cpp:176
 namespace ns_BSGFxObject_GetMemberFloat {
 namespace Scaleform {
 namespace GFx {
@@ -407,7 +407,7 @@ float BSGFxObject::GetMemberFloat(const char* apMemberName)
 }
 }   // namespace ns_BSGFxObject_GetMemberFloat
 
-// @f4 0x1420f10c0
+// @f4 0x1420f10c0  bsmenu/components/BSGFxObject.cpp:187
 namespace ns_BSGFxObject_SetMemberString {
 class BSGFxObject;
 
@@ -457,7 +457,7 @@ void BSGFxObject::BSGFxObject_SetMemberString(const char* apMemberName, const ch
 }
 }   // namespace ns_BSGFxObject_SetMemberString
 
-// @f4 0x1420f1130
+// @f4 0x1420f1130  bsmenu/components/BSGFxObject.cpp:193
 namespace ns_BSGFxObject_SetMemberBool {
 namespace Scaleform {
 namespace GFx {
@@ -563,7 +563,7 @@ void BSGFxObject::SetMemberBool(const char* apMemberName, bool aValue)
 }
 }   // namespace ns_BSGFxObject_SetMemberBool
 
-// @f4 0x1420f11a0
+// @f4 0x1420f11a0  bsmenu/components/BSGFxObject.cpp:199
 namespace ns_BSGFxObject_SetMemberInt {
 namespace Scaleform {
 namespace GFx {
@@ -669,7 +669,7 @@ void BSGFxObject::SetMemberInt(const char* apMemberName, int32_t aValue)
 }
 }   // namespace ns_BSGFxObject_SetMemberInt
 
-// @f4 0x1420f1280
+// @f4 0x1420f1280  bsmenu/components/BSGFxObject.cpp:211
 namespace ns_BSGFxObject_SetMemberFloat {
 namespace Scaleform {
 namespace GFx {
@@ -775,7 +775,7 @@ void BSGFxObject::SetMemberFloat(const char* apMemberName, float aValue)
 }
 }   // namespace ns_BSGFxObject_SetMemberFloat
 
-// @f4 0x1420f1300
+// @f4 0x1420f1300  bsmenu/components/BSGFxObject.cpp:218
 namespace ns_BSGFxObject_GetElement {
 namespace Scaleform {
 namespace GFx {
@@ -938,7 +938,7 @@ Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
 }
 }   // namespace ns_BSGFxObject_GetElement
 
-// @f4 0x1420f13b0
+// @f4 0x1420f13b0  bsmenu/components/BSGFxObject.cpp:381
 namespace ns_BSGFxObject_AcquireFlashObjectByMemberName {
 int FormatTextBuffer(char* a_buffer, unsigned __int64 a_size, const char* a_format, ...);
 

@@ -22,7 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x1404c6dc0
+// @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
 class Actor;
 
@@ -82,7 +82,7 @@ bool Cmd_IsInCriticalStage_Eval(ConditionCheckParams& arData, int32_t apParam1, 
 }
 }   // namespace ns_Script_IsInCritStageConditionFunction
 
-// @f4 0x1404c76c0
+// @f4 0x1404c76c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:377
 namespace ns_Script_GetWithinDistanceConditionFunction {
 struct Reference;
 
@@ -116,7 +116,7 @@ bool Script_GetWithinDistanceConditionFunction(const ConditionCheckParams& arDat
 }
 }   // namespace ns_Script_GetWithinDistanceConditionFunction
 
-// @f4 0x1404c7770
+// @f4 0x1404c7770  shared/tesforms/gameplay/TESConditionFunctions.cpp:408
 namespace ns_Script_GetWithinActivateDistanceConditionFunction {
 
 float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* from, TESObjectREFR* to, bool arg3, bool arg4, bool arg5);  // the squared distance between two references
@@ -148,7 +148,7 @@ bool Cmd_GetWithinActivateDistance_Eval(ConditionCheckParams& arData, void* apPa
 }
 }   // namespace ns_Script_GetWithinActivateDistanceConditionFunction
 
-// @f4 0x1404c7a10
+// @f4 0x1404c7a10  shared/tesforms/gameplay/TESConditionFunctions.cpp:589
 namespace ns_Script_GetRelativeAngleConditionFunction {
 // stand-in: NiPoint3
 struct NiPoint3 {
@@ -212,7 +212,7 @@ bool Cmd_GetRelativeAngle_Eval(ConditionCheckParams& arData, TESObjectREFR* apPa
 }
 }   // namespace ns_Script_GetRelativeAngleConditionFunction
 
-// @f4 0x1404c82a0
+// @f4 0x1404c82a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:964
 namespace ns_Script_GetLOSConditionFunction {
 class Actor;
 
@@ -282,7 +282,7 @@ bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* apParam1, void*
 }
 }   // namespace ns_Script_GetLOSConditionFunction
 
-// @f4 0x1404ca0b0
+// @f4 0x1404ca0b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:8805
 namespace ns_Script_IsBleedingOutConditionFunction {
 class Actor;
 
@@ -344,7 +344,7 @@ bool Cmd_IsBleedingOut_Eval(ConditionCheckParams& arData, void* apParam1, void* 
 }
 }   // namespace ns_Script_IsBleedingOutConditionFunction
 
-// @f4 0x1404ca240
+// @f4 0x1404ca240  shared/tesforms/gameplay/TESConditionFunctions.cpp:11696
 namespace ns_Script_GetAllowFlyingConditionFunction {
 class Actor;
 
@@ -398,7 +398,7 @@ bool Cmd_IsAllowedToFly_Eval(ConditionCheckParams& arData, void* apParam1, void*
 }
 }   // namespace ns_Script_GetAllowFlyingConditionFunction
 
-// @f4 0x1404ca300
+// @f4 0x1404ca300  shared/tesforms/gameplay/TESConditionFunctions.cpp:12319
 namespace ns_Script_GetCanFlyHereConditionFunction {
 
 // stand-in: TESObjectREFR (only the form type and the display name are used here)
@@ -448,7 +448,7 @@ bool Cmd_CanFlyHere_Eval(ConditionCheckParams& arData, void* apParam1, void* apP
 }
 }   // namespace ns_Script_GetCanFlyHereConditionFunction
 
-// @f4 0x1404cb940
+// @f4 0x1404cb940  shared/tesforms/gameplay/TESConditionFunctions.cpp:3459
 namespace ns_Script_GetHeadingAngleConditionFunction {
 class Actor;
 
@@ -569,7 +569,7 @@ bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& arData, void* apParam1, void
 }
 }   // namespace ns_Script_GetHeadingAngleConditionFunction
 
-// @f4 0x1404cd880
+// @f4 0x1404cd880  shared/tesforms/gameplay/TESConditionFunctions.cpp:4648
 namespace ns_Script_GetPCExpelledConditionFunction {
 class TESObjectREFR;
 
@@ -608,7 +608,7 @@ bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1
 }
 }   // namespace ns_Script_GetPCExpelledConditionFunction
 
-// @f4 0x1404cd8f0
+// @f4 0x1404cd8f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:4671
 class TESObjectREFR;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -647,7 +647,7 @@ bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void
     return true;
 }
 
-// @f4 0x1404cd960
+// @f4 0x1404cd960  shared/tesforms/gameplay/TESConditionFunctions.cpp:4693
 namespace ns_Script_GetPlayerEnemyofFactionConditionFunction {
 class TESObjectREFR;
 
@@ -679,7 +679,7 @@ bool GetPCIsEnemyOfFaction(TESObjectREFR* arData, void* apParam1, void* apParam2
 }
 }   // namespace ns_Script_GetPlayerEnemyofFactionConditionFunction
 
-// @f4 0x1404cd9e0
+// @f4 0x1404cd9e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:4715
 namespace ns_Script_GetPCFactionAttackConditionFunction {
 struct FactionCrimeState
 {
@@ -716,7 +716,7 @@ bool Script_GetPCFactionAttackConditionFunction(const void* arData, const Factio
 }
 }   // namespace ns_Script_GetPCFactionAttackConditionFunction
 
-// @f4 0x1404ce4e0
+// @f4 0x1404ce4e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:3230
 namespace ns_Script_GetUnconsciousConditionFunction {
 class Actor;
 
@@ -776,7 +776,7 @@ bool Cmd_GetUnconscious_Eval(ConditionCheckParams& arData, void* apParam1, void*
 }
 }   // namespace ns_Script_GetUnconsciousConditionFunction
 
-// @f4 0x1404ce590
+// @f4 0x1404ce590  shared/tesforms/gameplay/TESConditionFunctions.cpp:3259
 namespace ns_Script_GetRestrainedConditionFunction {
 // Thread-local flag tested before the result is printed to the console.
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -824,7 +824,7 @@ bool GetRestrained(TESObjectREFR** arData, void* apParam1, void* apParam2, Condi
 }
 }   // namespace ns_Script_GetRestrainedConditionFunction
 
-// @f4 0x1404ce640
+// @f4 0x1404ce640  shared/tesforms/gameplay/TESConditionFunctions.cpp:5169
 namespace ns_Script_GetOffersServiceConditionFunction {
 class Actor;
 
@@ -896,7 +896,7 @@ bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, voi
 }
 }   // namespace ns_Script_GetOffersServiceConditionFunction
 
-// @f4 0x1404ce6f0
+// @f4 0x1404ce6f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5222
 class TESObjectREFR;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -926,7 +926,7 @@ bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apP
     return true;
 }
 
-// @f4 0x1404ce760
+// @f4 0x1404ce760  shared/tesforms/gameplay/TESConditionFunctions.cpp:5246
 namespace ns_Script_GetOwnershipConditionFunction {
 class ExtraDataList;
 
@@ -980,7 +980,7 @@ bool Cmd_IsOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 }
 }   // namespace ns_Script_GetOwnershipConditionFunction
 
-// @f4 0x1404ce840
+// @f4 0x1404ce840  shared/tesforms/gameplay/TESConditionFunctions.cpp:5278
 namespace ns_Script_GetCellOwnershipConditionFunction {
 class TESObjectREFR;
 class TESForm;
@@ -1018,7 +1018,7 @@ bool IsCellOwner(TESObjectREFR** arData, TESObjectCELL* apParam1, TESForm* apPar
 }
 }   // namespace ns_Script_GetCellOwnershipConditionFunction
 
-// @f4 0x1404ce8d0
+// @f4 0x1404ce8d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5305
 namespace ns_Script_GetActorRefOwnerConditionFunction {
 
 
@@ -1064,7 +1064,7 @@ bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void
 }
 }   // namespace ns_Script_GetActorRefOwnerConditionFunction
 
-// @f4 0x1404ce980
+// @f4 0x1404ce980  shared/tesforms/gameplay/TESConditionFunctions.cpp:5334
 namespace ns_Script_HasActorRefOwnerConditionFunction {
 
 
@@ -1110,7 +1110,7 @@ bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, voi
 }
 }   // namespace ns_Script_HasActorRefOwnerConditionFunction
 
-// @f4 0x1404ceec0
+// @f4 0x1404ceec0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5374
 namespace ns_Script_IsSneakingConditionFunction {
 class Actor;
 
@@ -1173,7 +1173,7 @@ bool Cmd_IsSneaking_Eval(ConditionCheckParams& arData, void* apParam1, void* apP
 }
 }   // namespace ns_Script_IsSneakingConditionFunction
 
-// @f4 0x1404cefa0
+// @f4 0x1404cefa0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5401
 namespace ns_Script_IsRunningConditionFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -1219,7 +1219,7 @@ bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 }
 }   // namespace ns_Script_IsRunningConditionFunction
 
-// @f4 0x1404cf050
+// @f4 0x1404cf050  shared/tesforms/gameplay/TESConditionFunctions.cpp:5428
 namespace ns_Script_IsSprintingConditionFunction {
 // stand-in: ActorState (the movement state of an actor)
 class ActorState {
@@ -1314,7 +1314,7 @@ bool Cmd_IsSprinting_Eval(ConditionCheckParams& arData, void* apParam1, void* ap
 }
 }   // namespace ns_Script_IsSprintingConditionFunction
 
-// @f4 0x1404cf100
+// @f4 0x1404cf100  shared/tesforms/gameplay/TESConditionFunctions.cpp:5455
 namespace ns_Script_GetWantBlockingConditionFunction {
 class Actor;
 
@@ -1372,7 +1372,7 @@ bool Cmd_GetWantBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void
 }
 }   // namespace ns_Script_GetWantBlockingConditionFunction
 
-// @f4 0x1404cf1f0
+// @f4 0x1404cf1f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5473
 namespace ns_Script_IsBlockingConditionFunction {
 class Actor;
 
@@ -1430,7 +1430,7 @@ bool Cmd_IsBlocking_Eval(ConditionCheckParams& arData, void* apParam1, void* apP
 }
 }   // namespace ns_Script_IsBlockingConditionFunction
 
-// @f4 0x1404cf3b0
+// @f4 0x1404cf3b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5511
 namespace ns_Script_IsInCombatConditionFunction {
 class Actor;
 
@@ -1552,7 +1552,7 @@ bool Cmd_IsInCombat_Eval(ConditionCheckParams& arData, void* apParam1, void* apP
 }
 }   // namespace ns_Script_IsInCombatConditionFunction
 
-// @f4 0x1404cf480
+// @f4 0x1404cf480  shared/tesforms/gameplay/TESConditionFunctions.cpp:5537
 namespace ns_Script_IsInInteriorConditionFunction {
 // stand-in: TESObjectCELL (only the cell flags are used here)
 class TESObjectCELL {
@@ -1605,7 +1605,7 @@ bool Cmd_IsInInterior_Eval(ConditionCheckParams& arData, void* apParam1, void* a
 }
 }   // namespace ns_Script_IsInInteriorConditionFunction
 
-// @f4 0x1404cf6f0
+// @f4 0x1404cf6f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5602
 namespace ns_Script_IsActorVictimConditionFunction {
 class Actor;
 
@@ -1661,7 +1661,7 @@ bool Cmd_IsActorAVictim_Eval(ConditionCheckParams& arData, void* apParam1, void*
 }
 }   // namespace ns_Script_IsActorVictimConditionFunction
 
-// @f4 0x1404d03d0
+// @f4 0x1404d03d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:6248
 namespace ns_Script_GetIsTurningConditionFunction {
 // src: RTTI for the class names. These declarations describe the layout used by this condition.
 enum FormType : uint8_t {
@@ -1773,7 +1773,7 @@ bool EvaluateIsTurning(const ConditionCheckParams& arData, const void*, const vo
 }
 }   // namespace ns_Script_GetIsTurningConditionFunction
 
-// @f4 0x1404d0900
+// @f4 0x1404d0900  shared/tesforms/gameplay/TESConditionFunctions.cpp:6509
 namespace ns_Script_GetActorCrimePlayerEnemyConditionFunction {
 // stand-in: the crime enemy data an actor's extra data keeps
 struct CrimeEnemyData {
@@ -1839,7 +1839,7 @@ bool Cmd_GetActorCrimePlayerEnemy_Eval(ConditionCheckParams& arData, void* apPar
 }
 }   // namespace ns_Script_GetActorCrimePlayerEnemyConditionFunction
 
-// @f4 0x1404d09a0
+// @f4 0x1404d09a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:6649
 namespace ns_Script_GetAggroRadiusViolatedConditionFunction {
 class Actor;
 
@@ -1907,7 +1907,7 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* ap
 }
 }   // namespace ns_Script_GetAggroRadiusViolatedConditionFunction
 
-// @f4 0x1404d0a90
+// @f4 0x1404d0a90  shared/tesforms/gameplay/TESConditionFunctions.cpp:6677
 namespace ns_Script_IsCarryableConditionFunction {
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -1962,7 +1962,7 @@ bool Cmd_IsCarryable_Eval(ConditionCheckParams& arData, void* apParam1, void* ap
 }
 }   // namespace ns_Script_IsCarryableConditionFunction
 
-// @f4 0x1404d3210
+// @f4 0x1404d3210  shared/tesforms/gameplay/TESConditionFunctions.cpp:8893
 namespace ns_Script_GetSceneActiveConditionFunction {
 
 // stand-in: TESForm
@@ -2024,7 +2024,7 @@ bool Cmd_IsScenePlaying_Eval(ConditionCheckParams& arData, void* apParam1, void*
 }
 }   // namespace ns_Script_GetSceneActiveConditionFunction
 
-// @f4 0x1404d32e0
+// @f4 0x1404d32e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:8921
 namespace ns_Script_GetSceneActionCompletedConditionFunction {
 
 // stand-in: TESForm
@@ -2081,7 +2081,7 @@ bool Cmd_IsSceneActionComplete_Eval(ConditionCheckParams& arData, void* apParam1
 }
 }   // namespace ns_Script_GetSceneActionCompletedConditionFunction
 
-// @f4 0x1404d3fd0
+// @f4 0x1404d3fd0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9436
 namespace ns_Script_GetIsFlyingConditionFunction {
 
 struct ConditionCheckParams
@@ -2134,7 +2134,7 @@ bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& arData, const voi
 }
 }   // namespace ns_Script_GetIsFlyingConditionFunction
 
-// @f4 0x1404d41c0
+// @f4 0x1404d41c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9512
 namespace ns_Script_GetIsInjuredConditionFunction {
 class Actor;
 
@@ -2187,7 +2187,7 @@ bool Cmd_GetIsInjured_Eval(ConditionCheckParams& arData, void* param1, void* par
 }
 }   // namespace ns_Script_GetIsInjuredConditionFunction
 
-// @f4 0x1404d4270
+// @f4 0x1404d4270  shared/tesforms/gameplay/TESConditionFunctions.cpp:9545
 namespace ns_Script_GetIsCrashLandRequestConditionFunction {
 class Actor;
 
@@ -2240,7 +2240,7 @@ bool Cmd_GetIsCrashLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
 }
 }   // namespace ns_Script_GetIsCrashLandRequestConditionFunction
 
-// @f4 0x1404d4320
+// @f4 0x1404d4320  shared/tesforms/gameplay/TESConditionFunctions.cpp:9579
 namespace ns_Script_GetIsHastyLandRequestConditionFunction {
 class Actor;
 
@@ -2293,7 +2293,7 @@ bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
 }
 }   // namespace ns_Script_GetIsHastyLandRequestConditionFunction
 
-// @f4 0x1404d43d0
+// @f4 0x1404d43d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9641
 namespace ns_Script_HasAssociationTypeIdConditionFunction {
 class Actor;
 class BGSAssociationType;
@@ -2361,7 +2361,7 @@ bool Cmd_HasAssociationType_Eval(ConditionCheckParams& arData, void* apParam1, v
 }
 }   // namespace ns_Script_HasAssociationTypeIdConditionFunction
 
-// @f4 0x1404d44d0
+// @f4 0x1404d44d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9680
 namespace ns_Script_HasFamilyRelationshipConditionFunction {
 class Actor;
 
@@ -2426,7 +2426,7 @@ bool Cmd_HasFamilyRelationship_Eval(ConditionCheckParams& arData, void* apParam1
 }
 }   // namespace ns_Script_HasFamilyRelationshipConditionFunction
 
-// @f4 0x1404d45d0
+// @f4 0x1404d45d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9718
 namespace ns_Script_HasParentRelationshipConditionFunction {
 struct RelationshipParticipant;
 struct DiagnosticOutput;
@@ -2489,7 +2489,7 @@ bool Script_HasParentRelationshipConditionFunction(ConditionContext* arData, Rel
 }
 }   // namespace ns_Script_HasParentRelationshipConditionFunction
 
-// @f4 0x1404d4ea0
+// @f4 0x1404d4ea0  shared/tesforms/gameplay/TESConditionFunctions.cpp:10074
 namespace ns_Script_GetPlayerRadioFrequencyConditionFunction {
 // stand-in: what a condition function is evaluated on
 
@@ -2518,7 +2518,7 @@ bool Cmd_GetPlayerRadioFrequency_Eval(ConditionCheckParams& arData, void* apPara
 }
 }   // namespace ns_Script_GetPlayerRadioFrequencyConditionFunction
 
-// @f4 0x1404d52d0
+// @f4 0x1404d52d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:10271
 namespace ns_Script_GetPathingTargetSpeedConditionFunction {
 // src: PC_PDB_2019 0x1404d52d0
 
@@ -2595,7 +2595,7 @@ bool Script::GetPathingTargetSpeedConditionFunction(ConditionCheckParams& arData
 }
 }   // namespace ns_Script_GetPathingTargetSpeedConditionFunction
 
-// @f4 0x1404d53e0
+// @f4 0x1404d53e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:10318
 namespace ns_Script_GetPathingTargetSpeedAngleConditionFunction {
 // src: strings in the executable ("GetPathingTargetSpeedAngle: ...")
 
@@ -2713,7 +2713,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 }
 }   // namespace ns_Script_GetPathingTargetSpeedAngleConditionFunction
 
-// @f4 0x1404d5600
+// @f4 0x1404d5600  shared/tesforms/gameplay/TESConditionFunctions.cpp:10397
 namespace ns_Script_GetPathingCurrentSpeedConditionFunction {
 struct ConsoleLog;
 
@@ -2784,7 +2784,7 @@ bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& arData
 }
 }   // namespace ns_Script_GetPathingCurrentSpeedConditionFunction
 
-// @f4 0x1404d5700
+// @f4 0x1404d5700  shared/tesforms/gameplay/TESConditionFunctions.cpp:10444
 namespace ns_Script_GetPathingCurrentSpeedAngleConditionFunction {
 struct Velocity {
   float x, y, z;
@@ -2868,7 +2868,7 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *arData,
 }
 }   // namespace ns_Script_GetPathingCurrentSpeedAngleConditionFunction
 
-// @f4 0x1404d5d90
+// @f4 0x1404d5d90  shared/tesforms/gameplay/TESConditionFunctions.cpp:10694
 namespace ns_Script_GetLastBumpDirectionConditionFunction {
 class Actor;
 
@@ -2929,7 +2929,7 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1,
 }
 }   // namespace ns_Script_GetLastBumpDirectionConditionFunction
 
-// @f4 0x1404d6180
+// @f4 0x1404d6180  shared/tesforms/gameplay/TESConditionFunctions.cpp:10877
 namespace ns_Script_GetBribeSuccessConditionFunction {
 struct Form
 {
@@ -2976,7 +2976,7 @@ bool Script_GetBribeSuccessConditionFunction(Form* const* arData, const void*, c
 }
 }   // namespace ns_Script_GetBribeSuccessConditionFunction
 
-// @f4 0x1404d6240
+// @f4 0x1404d6240  shared/tesforms/gameplay/TESConditionFunctions.cpp:10902
 namespace ns_Script_GetIntimidateSuccessConditionFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -3018,7 +3018,7 @@ bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& arData, void* apParam1,
 }
 }   // namespace ns_Script_GetIntimidateSuccessConditionFunction
 
-// @f4 0x1404d6300
+// @f4 0x1404d6300  shared/tesforms/gameplay/TESConditionFunctions.cpp:10927
 namespace ns_Script_GetArrestedStateConditionFunction {
 class Actor;
 
@@ -3068,7 +3068,7 @@ bool Cmd_GetArrestedState_Eval(ConditionCheckParams& arData, void* apParam1, voi
 }
 }   // namespace ns_Script_GetArrestedStateConditionFunction
 
-// @f4 0x1404d63c0
+// @f4 0x1404d63c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:10952
 namespace ns_Script_GetArrestingActorConditionFunction {
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -3110,7 +3110,7 @@ bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& arData, void* apParam1, vo
 }
 }   // namespace ns_Script_GetArrestingActorConditionFunction
 
-// @f4 0x1404d6b80
+// @f4 0x1404d6b80  shared/tesforms/gameplay/TESConditionFunctions.cpp:11390
 namespace ns_Script_EPIsDamageTypeConditionFunction {
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -3147,7 +3147,7 @@ bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& arData, void* apParam1, void*
 }
 }   // namespace ns_Script_EPIsDamageTypeConditionFunction
 
-// @f4 0x1404d7140
+// @f4 0x1404d7140  shared/tesforms/gameplay/TESConditionFunctions.cpp:11672
 namespace ns_Script_PlayerKnowsConditionFunction {
 
 
@@ -3178,7 +3178,7 @@ bool Cmd_PlayerKnows_Eval(ConditionCheckParams& arData, void* apParam1, void* ap
 }
 }   // namespace ns_Script_PlayerKnowsConditionFunction
 
-// @f4 0x1404d7200
+// @f4 0x1404d7200  shared/tesforms/gameplay/TESConditionFunctions.cpp:11728
 namespace ns_Script_IsScenePackageRunningConditionFunction {
 class Actor;
 
@@ -3233,7 +3233,7 @@ bool Cmd_IsScenePackageRunning_Eval(ConditionCheckParams& arData, void* apParam1
 }
 }   // namespace ns_Script_IsScenePackageRunningConditionFunction
 
-// @f4 0x1404d72b0
+// @f4 0x1404d72b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11786
 namespace ns_Script_IsCloserToAThanBConditionFunction {
 // stand-in: TESObjectREFR (only the distance query is used here)
 class TESObjectREFR {
@@ -3272,7 +3272,7 @@ bool Cmd_IsCloserToAThanB_Eval(ConditionCheckParams& arData, void* apParam1, voi
 }
 }   // namespace ns_Script_IsCloserToAThanBConditionFunction
 
-// @f4 0x1404d75c0
+// @f4 0x1404d75c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11938
 namespace ns_Script_HasBoundWeaponEquippedConditionFunction {
 class Actor;
 
@@ -3378,7 +3378,7 @@ bool Cmd_HasBoundWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam
 }
 }   // namespace ns_Script_HasBoundWeaponEquippedConditionFunction
 
-// @f4 0x1404d76d0
+// @f4 0x1404d76d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11969
 namespace ns_Script_HasScopeWeaponEquippedConditionFunction {
 // stand-in: TESObjectWEAP::InstanceData (the weapon data an instance can override)
 class WeaponInstanceData {
@@ -3461,7 +3461,7 @@ bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& arData, void* apParam
 }
 }   // namespace ns_Script_HasScopeWeaponEquippedConditionFunction
 
-// @f4 0x1404d7c20
+// @f4 0x1404d7c20  shared/tesforms/gameplay/TESConditionFunctions.cpp:12176
 namespace ns_Script_IsPlayerInRegionConditionFunction {
 class TESRegion;
 
@@ -3542,7 +3542,7 @@ bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& arData, TESForm* apParam1, 
 }
 }   // namespace ns_Script_IsPlayerInRegionConditionFunction
 
-// @f4 0x1404d86c0
+// @f4 0x1404d86c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:12741
 namespace ns_Script_GetLastCrippledActorValueConditionFunction {
 class Actor;
 
@@ -3607,7 +3607,7 @@ bool Cmd_LastCrippledCondition_Eval(ConditionCheckParams& arData, void* apParam1
 }
 }   // namespace ns_Script_GetLastCrippledActorValueConditionFunction
 
-// @f4 0x1404d8f10
+// @f4 0x1404d8f10  shared/tesforms/gameplay/TESConditionFunctions.cpp:13210
 namespace ns_Script_GetSceneActionPercentConditionFunction {
 
 // stand-in: TESForm
@@ -3665,7 +3665,7 @@ bool Cmd_GetSceneActionPercent_Eval(ConditionCheckParams& arData, void* apParam1
 }
 }   // namespace ns_Script_GetSceneActionPercentConditionFunction
 
-// @f4 0x1404d8fe0
+// @f4 0x1404d8fe0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13237
 namespace ns_Script_HasSharedPowerGridConditionFunction {
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -3699,7 +3699,7 @@ bool Cmd_HasSharedPowerGrid_Eval(ConditionCheckParams& arData, void* apParam1, v
 }
 }   // namespace ns_Script_HasSharedPowerGridConditionFunction
 
-// @f4 0x1404da1a0
+// @f4 0x1404da1a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13911
 namespace ns_Script_HasKeyConditionFunction {
 class Actor;
 class TESForm;
@@ -3776,7 +3776,7 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* apParam1, void* param2,
 }
 }   // namespace ns_Script_HasKeyConditionFunction
 
-// @f4 0x1404da2a0
+// @f4 0x1404da2a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13953
 namespace ns_Script_IsPlayerListeningConditionFunction {
 
 bool RadioManager_IsPlayerListening(float radius);       // whether the player is listening within a radius
@@ -3804,7 +3804,7 @@ bool Cmd_IsPlayerListening_Eval(ConditionCheckParams& params, void* param1, void
 }
 }   // namespace ns_Script_IsPlayerListeningConditionFunction
 
-// @f4 0x1404daf60
+// @f4 0x1404daf60  shared/tesforms/gameplay/TESConditionFunctions.cpp:7301
 namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern float real_3f800000;
@@ -3828,7 +3828,7 @@ uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int6
 }
 }   // namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call
 
-// @f4 0x1404dafe0
+// @f4 0x1404dafe0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7432
 namespace ns_TESConditionFunctions_lambda_9c3f4dc8_operator_call {
 struct Item
 {
@@ -3858,7 +3858,7 @@ int Functor::TESConditionFunctions_lambda_9c3f4dc8_operator_call(Item* apForm)
 }
 }   // namespace ns_TESConditionFunctions_lambda_9c3f4dc8_operator_call
 
-// @f4 0x1404db9b0
+// @f4 0x1404db9b0  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_TESConditionFunctions_lambda_d6a1dcb5_operator_call {
 struct BGSBipedObjectForm
 {
@@ -3913,7 +3913,7 @@ int Cond::TESConditionFunctions_lambda_d6a1dcb5_operator_call(Ref* arItem)
 }
 }   // namespace ns_TESConditionFunctions_lambda_d6a1dcb5_operator_call
 
-// @f4 0x1404dbb50
+// @f4 0x1404dbb50  game/ai/AIProcess.h:1441
 namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call {
 // src: PC_PDB_2019 0x1404dbb50 (declaration types; members are read and written at byte offsets)
 
@@ -3949,7 +3949,7 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint
 }
 }   // namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call
 
-// @f4 0x1404dc0c0
+// @f4 0x1404dc0c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a {
 class TESForm
 {
@@ -4024,7 +4024,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(const It
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a
 
-// @f4 0x1404dc1b0
+// @f4 0x1404dc1b0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5 {
 namespace BSContainer
 {
@@ -4146,7 +4146,7 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5
 
-// @f4 0x1404dca80
+// @f4 0x1404dca80  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_9c3f4dc8 {
 class BGSKeyword;
 
@@ -4208,7 +4208,7 @@ void BGSListForm::ForEachInList(const WornKeywordVisitor& arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_9c3f4dc8
 
-// @f4 0x1404de550
+// @f4 0x1404de550  shared/sky/Sky.h:681
 namespace ns_Sky_IsRaining {
 extern const float real_3b808081;
 extern const float real_3f7fbe77;
@@ -4250,7 +4250,7 @@ yes:
 }
 }   // namespace ns_Sky_IsRaining
 
-// @f4 0x1404de670
+// @f4 0x1404de670  shared/sky/Sky.h:693
 extern const float real_3b808081;
 extern const float real_3f7fbe77;
 extern const float real_3a83126f;
@@ -4285,7 +4285,7 @@ bool Sky::IsSnowing()
             pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > fCurrentWeatherPct);
 }
 
-// @f4 0x1404de750
+// @f4 0x1404de750  gamebryo/corelibs/nimain/win32/NiMath.inl:25
 extern const float real_bf800000;
 extern const float real_3f800000;
 extern const float real_40490fdb;

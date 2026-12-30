@@ -54,7 +54,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatBehaviorTree.h"
 
-// @f4 0x14114ea40
+// @f4 0x14114ea40  game/ai/combat/CombatBehaviorFlight.cpp:119
 namespace ns_CombatBehaviorTakeoff_Enter {
 
 class BSHandleRefObject : public NiRefObject
@@ -216,7 +216,7 @@ void CombatBehaviorTakeoff::Enter()
 }
 }   // namespace ns_CombatBehaviorTakeoff_Enter
 
-// @f4 0x14114eb10
+// @f4 0x14114eb10  game/ai/combat/CombatBehaviorFlight.cpp:126
 namespace ns_CombatBehaviorTakeoff_Update {
 
 class BSHandleRefObject : public NiRefObject
@@ -396,7 +396,7 @@ void CombatBehaviorTakeoff::Update()
 }
 }   // namespace ns_CombatBehaviorTakeoff_Update
 
-// @f4 0x141150030
+// @f4 0x141150030  game/ai/combat/CombatBehaviorFlight.cpp:464
 namespace ns_CombatBehaviorOrbit_Enter {
 class HandleManager;
 
@@ -822,7 +822,7 @@ void CombatBehaviorOrbit::Enter()
 }
 }   // namespace ns_CombatBehaviorOrbit_Enter
 
-// @f4 0x1411501e0
+// @f4 0x1411501e0  game/ai/combat/CombatBehaviorFlight.cpp:477
 namespace ns_CombatBehaviorOrbit_Update {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1074,7 +1074,7 @@ void CombatBehaviorOrbit::Update()
 }
 }   // namespace ns_CombatBehaviorOrbit_Update
 
-// @f4 0x1411510a0
+// @f4 0x1411510a0  game/ai/combat/CombatBehaviorFlight.cpp:909
 namespace ns_CombatBehaviorLand_Update {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1414,7 +1414,7 @@ void CombatBehaviorLand::Update()
 }
 }   // namespace ns_CombatBehaviorLand_Update
 
-// @f4 0x141151370
+// @f4 0x141151370  game/ai/combat/CombatBehaviorFlight.cpp:974
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorLandNearby_Enter {
 // src: PC_PDB_2019 0x141151370
@@ -2094,7 +2094,7 @@ void CombatBehaviorLandNearby::Enter()
 }   // namespace ns_CombatBehaviorLandNearby_Enter
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141151da0
+// @f4 0x141151da0  game/ai/combat/CombatBehaviorFlight.cpp:809
 namespace ns_CombatBehaviorPerchAttack_Exit {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2383,7 +2383,7 @@ void CombatBehaviorPerchAttack::Exit()
 }
 }   // namespace ns_CombatBehaviorPerchAttack_Exit
 
-// @f4 0x141152000
+// @f4 0x141152000  game/ai/combat/CombatBehaviorFlight.cpp:1012
 namespace ns_CombatBehaviorFlyingAttack_Enter {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -2764,7 +2764,7 @@ void CombatBehaviorFlyingAttack::Enter()
 }
 }   // namespace ns_CombatBehaviorFlyingAttack_Enter
 
-// @f4 0x1411526f0
+// @f4 0x1411526f0  game/ai/combat/CombatBehaviorFlight.cpp:1107
 namespace ns_CombatBehaviorOrbitDistant_Enter {
 // src: PC_PDB_2019 0x1411526f0
 // CombatBehaviorOrbitDistant::Enter
@@ -3260,7 +3260,7 @@ void CombatBehaviorOrbitDistant::Enter()
 }
 }   // namespace ns_CombatBehaviorOrbitDistant_Enter
 
-// @f4 0x141154f90
+// @f4 0x141154f90  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE {
 struct BSFixedString {
     const char* data;
@@ -3292,7 +3292,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE(void* result, void
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_FLY_STATE
 
-// @f4 0x141155040
+// @f4 0x141155040  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc2 {
 struct BSFixedString {
     const char* data;
@@ -3324,7 +3324,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc2(void* re
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc2
 
-// @f4 0x1411550f0
+// @f4 0x1411550f0  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1 {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1: creates a node with CombatBehaviorTree_CreateConditionalNode_Actor_CombatBehaviorAttacker, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -3370,7 +3370,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1(Result
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorFunc1
 
-// @f4 0x141155200
+// @f4 0x141155200  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals {
 struct BSFixedString
 {
@@ -3430,7 +3430,7 @@ void* CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals(void* result, const ch
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_FLY_STATE_OpEquals
 
-// @f4 0x141155300
+// @f4 0x141155300  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_Actor_bool {
 struct BSFixedString
 {
@@ -3490,7 +3490,7 @@ void* CombatBehaviorTree_AddValueNodeT_Actor_bool(void* result, const char* apNa
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_Actor_bool
 
-// @f4 0x141156460
+// @f4 0x141156460  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack {
 
 
@@ -3524,7 +3524,7 @@ void BehaviorStack::Pop() {
 template void BehaviorStack::Pop<CombatBehaviorFlyingAttack>();
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack
 
-// @f4 0x141156890
+// @f4 0x141156890  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_FindLandingAvoidActorsFunctor {
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -3718,7 +3718,7 @@ void ProcessLists::ForHighProcessArray<FindLandingAvoidActorsFunctor>(FindLandin
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_FindLandingAvoidActorsFunctor
 
-// @f4 0x141158070
+// @f4 0x141158070  game/ai/combat/CombatBehaviorFlight.cpp:527
 namespace ns_FindLandingAvoidActorsFunctor_operator_call {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -3848,7 +3848,7 @@ bool FindLandingAvoidActorsFunctor::operator()(BSPointerHandle<Actor> ahActor)
 }
 }   // namespace ns_FindLandingAvoidActorsFunctor_operator_call
 
-// @f4 0x141159590
+// @f4 0x141159590  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -3926,7 +3926,7 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add(const B
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_Add
 
-// @f4 0x14115b060
+// @f4 0x14115b060  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_LoadGame {
 
 
@@ -4070,7 +4070,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::LoadGame(CombatBehav
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_LoadGame
 
-// @f4 0x14115b260
+// @f4 0x14115b260  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_LoadGame {
 
 

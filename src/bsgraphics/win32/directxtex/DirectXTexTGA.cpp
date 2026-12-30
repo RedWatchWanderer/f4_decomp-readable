@@ -8,7 +8,7 @@
 #include "types/TGA_HEADER.h"
 #include "enums/DirectX.h"
 
-// @f4 0x141d3b340
+// @f4 0x141d3b340  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:853
 namespace ns_DirectX_GetMetadataFromTGAFile {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), GetMetadataFromTGAFile
 // in DirectXTexTGA.cpp: reads the TGA header from a file and decodes its metadata.
@@ -264,7 +264,7 @@ HRESULT DirectX_GetMetadataFromTGAFile(const wchar_t* szFile, TexMetadata& metad
 }
 }   // namespace ns_DirectX_GetMetadataFromTGAFile
 
-// @f4 0x141d3b580
+// @f4 0x141d3b580  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:914
 namespace ns_DirectX_LoadFromTGAMemory {
 // src: PC_PDB_2019 0x141d3b580
 // src: DirectXTex (MIT, Microsoft) DirectXTexTGA.cpp, 2012 release: LoadFromTGAMemory
@@ -356,7 +356,7 @@ HRESULT LoadFromTGAMemory(const void* pSource, size_t size, TexMetadata* metadat
 }
 }   // namespace ns_DirectX_LoadFromTGAMemory
 
-// @f4 0x141d3c140
+// @f4 0x141d3c140  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:125
 namespace ns_DirectX_DecodeTGAHeader {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _DecodeTGAHeader
 // in DirectXTexTGA.cpp: checks a TGA header and fills in the texture metadata.
@@ -521,7 +521,7 @@ HRESULT DirectX_DecodeTGAHeader(const void* pSource, size_t size, TexMetadata& m
 }
 }   // namespace ns_DirectX_DecodeTGAHeader
 
-// @f4 0x141d3c2d0
+// @f4 0x141d3c2d0  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:240
 // Clears each element of a typed array in place, using the element-type
 // descriptor to choose the fill pattern.  src: reasoned name (in-place reset).
 struct TypedArrayStorage {
@@ -552,7 +552,7 @@ extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* array)
     return 0;
 }
 
-// @f4 0x141d3c360
+// @f4 0x141d3c360  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:261
 namespace ns_DirectX_UncompressPixels {
 // src: PC_PDB_2019 0x141d3c360 DirectX::_UncompressPixels (BSGraphics/Win32/DirectXTex/DirectXTexTGA.cpp), body from open-source DirectXTex (2012-13)
 
@@ -769,7 +769,7 @@ long DirectX_UncompressPixels(const void* pSource, size_t size, const DirectX::I
 }
 }   // namespace ns_DirectX_UncompressPixels
 
-// @f4 0x141d3c910
+// @f4 0x141d3c910  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:581
 namespace ns_DirectX_CopyPixels {
 // src: PC_PDB_2019 0x141d3c910 DirectX::_CopyPixels (BSGraphics/Win32/DirectXTex/DirectXTexTGA.cpp), body from open-source DirectXTex (2012-13)
 
@@ -890,7 +890,7 @@ long DirectX_CopyPixels(const void* pSource, size_t size, const DirectX::Image* 
 }
 }   // namespace ns_DirectX_CopyPixels
 
-// @f4 0x141d3cc70
+// @f4 0x141d3cc70  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:745
 namespace ns_DirectX_EncodeTGAHeader {
 // src: PC_PDB_2019 0x141d3cc70
 // src: DirectXTex jan2013 DirectXTexTGA.cpp
@@ -988,7 +988,7 @@ int32_t _EncodeTGAHeader(const Image& image, TGA_HEADER& header, uint32_t& convF
 }
 }   // namespace ns_DirectX_EncodeTGAHeader
 
-// @f4 0x141d3cd90
+// @f4 0x141d3cd90  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:811
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _Copy24bppScanline
 // in DirectXTexTGA.cpp: packs 32-bit BGRX pixels into a 24-bit scanline.
 
@@ -1012,7 +1012,7 @@ void DirectX_Copy24bppScanline(void* pDestination, size_t outSize, const void* p
     }
 }
 
-// @f4 0x141d3ce00
+// @f4 0x141d3ce00  bsgraphics/win32/directxtex/directxtex.h:222
 void DirectX_Blob_Release();
 
 void DirectX_Blob_dtor(void)

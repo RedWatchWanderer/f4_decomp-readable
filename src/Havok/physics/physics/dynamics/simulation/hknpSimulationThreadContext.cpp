@@ -10,7 +10,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkBlockStreamCommandWriter.h"
 
-// @f4 0x14176b090
+// @f4 0x14176b090  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:165
 namespace ns_hknpCommandGrid_dispatchCommands {
 
 
@@ -116,7 +116,7 @@ void hknpCommandGrid::dispatchCommands(hkPrimaryCommandDispatcher* dispatcher)
 }
 }   // namespace ns_hknpCommandGrid_dispatchCommands
 
-// @f4 0x14176b170
+// @f4 0x14176b170  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:21
 struct Object;
 
 struct Member50_Object
@@ -162,7 +162,7 @@ Object* hknpSimulationThreadContext_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x14176b490
+// @f4 0x14176b490  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:134
 namespace ns_hknpSimulationThreadContext_appendCommands {
 struct hkBlockStreamCommandWriter
 {
@@ -195,7 +195,7 @@ void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(voi
 }
 }   // namespace ns_hknpSimulationThreadContext_appendCommands
 
-// @f4 0x14176b4f0
+// @f4 0x14176b4f0  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:147
 namespace ns_hknpSimulationThreadContext_dispatchCommands {
 extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
 extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
@@ -218,7 +218,7 @@ extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThrea
 }
 }   // namespace ns_hknpSimulationThreadContext_dispatchCommands
 
-// @f4 0x14176b550
+// @f4 0x14176b550  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:112
 namespace ns_hknpSimulationThreadContext_shutdownThreadContext {
 // The TLS slot holding the per-thread heap, and the Win32 accessor for it.
 extern "C" {
@@ -315,7 +315,7 @@ void hknpSimulationThreadContext::shutdownThreadContext(hkThreadLocalBlockStream
 }
 }   // namespace ns_hknpSimulationThreadContext_shutdownThreadContext
 
-// @f4 0x14176b650
+// @f4 0x14176b650  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.cpp:100
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSimulationThreadContext_resetCommandStreamAndWriter {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -411,7 +411,7 @@ void hknpSimulationThreadContext::resetCommandStreamAndWriter(hkThreadLocalBlock
 }   // namespace ns_hknpSimulationThreadContext_resetCommandStreamAndWriter
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14176b800
+// @f4 0x14176b800  Havok/common/base/container/commandstream/hkCommandStream.h:86
 namespace ns_hkBlockStreamCommandWriter_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -439,7 +439,7 @@ void* hkBlockStreamCommandWriter_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkBlockStreamCommandWriter_operator_new
 
-// @f4 0x14176b830
+// @f4 0x14176b830  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.h:28
 namespace ns_hkThreadLocalBlockStreamAllocator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -467,7 +467,7 @@ void* hkThreadLocalBlockStreamAllocator_operator_new()
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_operator_new
 
-// @f4 0x14176b860
+// @f4 0x14176b860  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.h:28
 namespace ns_hkThreadLocalBlockStreamAllocator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -519,7 +519,7 @@ void* hkThreadLocalBlockStreamAllocator_scalar_deleting_dtor(void* p, uint32_t f
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_scalar_deleting_dtor
 
-// @f4 0x14176ba60
+// @f4 0x14176ba60  Havok/physics/physics/dynamics/world/hknpWorld.inl:170
 
 class hknpThreadSafetyCheck
 {

@@ -13,7 +13,7 @@
 #include "shared/PipboyValue.h"
 #include "enums/Json.h"
 
-// @f4 0x140c04260
+// @f4 0x140c04260  game/interface/PipboyArray.cpp:35
 struct ObjectWithValue28 {
   void *unk00;
   void *unk08;
@@ -28,7 +28,7 @@ uint32_t ReadValue28(const ObjectWithValue28 *object) {
   return object->value28;
 }
 
-// @f4 0x140c04270
+// @f4 0x140c04270  game/interface/PipboyArray.cpp:73
 namespace ns_PipboyArray_RemoveElement {
 extern "C" uint32_t PipboyValue_GetId(void* self);
 extern "C" void PipboyArray_RecordRemovedElement(void* self, uint32_t index);
@@ -62,7 +62,7 @@ extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t aiIndex)
 }
 }   // namespace ns_PipboyArray_RemoveElement
 
-// @f4 0x140c04300
+// @f4 0x140c04300  game/interface/PipboyArray.cpp:86
 namespace ns_PipboyArray_Clear {
 extern "C" int PipboyValue_GetId(void* self);
 extern "C" void PipboyArray_RecordRemovedElement(void* self, int value);
@@ -95,7 +95,7 @@ extern "C" void PipboyArray_Clear(PipboyArray* self)
 }
 }   // namespace ns_PipboyArray_Clear
 
-// @f4 0x140c04380
+// @f4 0x140c04380  game/interface/PipboyArray.cpp:119
 struct Task {
     virtual void unk00();
     virtual void unk08();
@@ -125,7 +125,7 @@ void PipboyArray_ClearDirtyToGame(TaskQueue* queue)
     }
 }
 
-// @f4 0x140c043d0
+// @f4 0x140c043d0  game/interface/PipboyArray.cpp:134
 struct Source {
     uint8_t unk00[0x18];
     void** items;
@@ -163,7 +163,7 @@ void PipboyArray_Serialize(Source* source, void* output)
     }
 }
 
-// @f4 0x140c04470
+// @f4 0x140c04470  game/interface/PipboyArray.cpp:147
 namespace ns_PipboyArray_SerializeChanges {
 
 class BSBinarySerializer {
@@ -296,7 +296,7 @@ void PipboyArray::SerializeChanges(BSBinarySerializer& arSerializer, bool abFull
 }
 }   // namespace ns_PipboyArray_SerializeChanges
 
-// @f4 0x140c045c0
+// @f4 0x140c045c0  game/interface/PipboyArray.cpp:42
 namespace ns_PipboyArray_AddElement {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
@@ -457,7 +457,7 @@ void PipboyArray::AddElement(PipboyValue* apElement) {
 }
 }   // namespace ns_PipboyArray_AddElement
 
-// @f4 0x140c04780
+// @f4 0x140c04780  game/interface/PipboyArray.cpp:52
 namespace ns_PipboyArray_InsertElement {
 // PipboyArray::InsertElement (0x140c04780): inserts a value into the array at an index, records its id as added,
 // and marks the array dirty.
@@ -609,7 +609,7 @@ void PipboyArray::InsertElement(PipboyValue* apElement, int aiIndex)
 }
 }   // namespace ns_PipboyArray_InsertElement
 
-// @f4 0x140c04950
+// @f4 0x140c04950  game/interface/PipboyArray.cpp:62
 namespace ns_PipboyArray_SetElement {
 // PipboyArray::SetElement (0x140c04950): replaces the value at an index: the old value is recorded as removed and
 // deleted, the new one is stored and recorded as added, and the array is marked dirty.
@@ -798,7 +798,7 @@ void PipboyArray::SetElement(unsigned int aiIndex, PipboyValue* apElement)
 }
 }   // namespace ns_PipboyArray_SetElement
 
-// @f4 0x140c04b40
+// @f4 0x140c04b40  game/interface/PipboyArray.cpp:104
 namespace ns_PipboyArray_RecordRemovedElement {
 namespace BSCRC32 {
 void GenerateCRC(unsigned& crc, unsigned value, unsigned seed);
@@ -909,7 +909,7 @@ void PipboyArray::RecordRemovedElement(unsigned auiRemovedElementId)
 }
 }   // namespace ns_PipboyArray_RecordRemovedElement
 
-// @f4 0x140c04cb0
+// @f4 0x140c04cb0  bscompanion/BSBinarySerializer.h:46
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 2, then answers 2).
@@ -919,7 +919,7 @@ uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* argume
     return 2;
 }
 
-// @f4 0x140c04cd0
+// @f4 0x140c04cd0  bscompanion/BSBinarySerializer.h:46
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
@@ -929,7 +929,7 @@ uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* argument
     return 4;
 }
 
-// @f4 0x140c04cf0
+// @f4 0x140c04cf0  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -941,7 +941,7 @@ Obj* BSTArray_PipboyValue_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x140c04d10
+// @f4 0x140c04d10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -982,7 +982,7 @@ void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x140c04db0
+// @f4 0x140c04db0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1003,7 +1003,7 @@ uint32_t BSTArray_PipboyValue_BSTArrayHeapAllocator_Add(PointerArray* array, voi
     return index;
 }
 
-// @f4 0x140c04e10
+// @f4 0x140c04e10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_AddUninitialized {
 struct PipboyValue;  // PipboyValue
 
@@ -1021,7 +1021,7 @@ uint32_t PipboyValuePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140c04e50
+// @f4 0x140c04e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Clear {
 struct PipboyValue;  // PipboyValue
 
@@ -1042,7 +1042,7 @@ void PipboyValuePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140c04e90
+// @f4 0x140c04e90  game/interface/PipboyValue.h:50
 struct UnkObject {
     uint64_t unk00;
     uint32_t unk08;
@@ -1053,20 +1053,20 @@ void PipboyValue_ClearDirtyToGame(UnkObject* self) {
     self->unk0C = 0;
 }
 
-// @f4 0x140c04ea0
+// @f4 0x140c04ea0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_PipboyValue_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140c04eb0
+// @f4 0x140c04eb0  game/interface/PipboyArray.h:81
 // Returns the constant byte value.
 uint8_t PipboyArray_GetType()
 {
     return 7;
 }
 
-// @f4 0x140c04ec0
+// @f4 0x140c04ec0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -1090,7 +1090,7 @@ bool BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140c04f30
+// @f4 0x140c04f30  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1110,7 +1110,7 @@ void Array::BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized(uint3
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x140c04f70
+// @f4 0x140c04f70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_MoveItems {
 struct PipboyValue;  // PipboyValue
 
@@ -1126,7 +1126,7 @@ void PipboyValuePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, u
 }
 }   // namespace ns_BSTArray_PipboyValue_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140c04fb0
+// @f4 0x140c04fb0  bscore/BSTArray.inl:1040
 void BSTArray_PipboyValue_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {

@@ -9,7 +9,7 @@
 #include "TESObjectREFR.h"
 #include "types/SCRIPT_HEADER.h"
 
-// @f4 0x1404e29b0
+// @f4 0x1404e29b0  shared/tesforms/gameplay/TESScript.cpp:1812
 namespace ns_Script_CompileAndRun {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
@@ -48,7 +48,7 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
 }
 }   // namespace ns_Script_CompileAndRun
 
-// @f4 0x1404e2a60
+// @f4 0x1404e2a60  shared/tesforms/gameplay/TESScript.cpp:1825
 namespace ns_Script_CompilePartialScript {
 
 class TESFileArray;
@@ -88,7 +88,7 @@ bool Script::CompilePartialScript(ScriptCompiler* apCompiler, COMPILER_NAME aeCo
 }
 }   // namespace ns_Script_CompilePartialScript
 
-// @f4 0x1404e4420
+// @f4 0x1404e4420  shared/tesforms/gameplay/TESScript.cpp:799
 namespace ns_Script_AddPendingDisabledReference {
 class MemoryManager {
 public:
@@ -206,7 +206,7 @@ void Script::AddPendingDisabledReference(TESObjectREFR* apRef, bool abFade)
 }
 }   // namespace ns_Script_AddPendingDisabledReference
 
-// @f4 0x1404e5ae0
+// @f4 0x1404e5ae0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_ctor {
 // The constructor of ConcreteObjectFormFactory<Script, 22, 66, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 22 (0x16); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -282,7 +282,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_Script_22_66_9
 template void ConcreteFormFactory<Script, 22>::ConcreteObjectFormFactory_Script_22_66_9_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_dtor
 
-// @f4 0x1429d16a0
+// @f4 0x1429d16a0  shared/tesforms/gameplay/TESScript.cpp:112
 namespace ns_init_fQuestScriptDelayTime {
 // src: PC_PDB_2019 0x1429d16a0: fQuestScriptDelayTime. One definition, two functions: its dynamic initializer 0x1429d16a0 and its atexit
 // destructor 0x142b6c580.

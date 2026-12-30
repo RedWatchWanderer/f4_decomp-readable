@@ -6,13 +6,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df4d10
+// @f4 0x141df4d10  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:76
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendStiffnessConstraintSetLink()
 {
 }
 
-// @f4 0x141df4d60
+// @f4 0x141df4d60  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:131
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthclBendStiffnessConstraintSet(hclBendStiffnessConstraint
 }
 }   // namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSet
 
-// @f4 0x141df4d70
+// @f4 0x141df4d70  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:135
 namespace ns_getVtablehclBendStiffnessConstraintSet {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -55,7 +55,7 @@ const void* const* getVtablehclBendStiffnessConstraintSet()
 }
 }   // namespace ns_getVtablehclBendStiffnessConstraintSet
 
-// @f4 0x141df4dd0
+// @f4 0x141df4dd0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.h:103
 // The default constructor of hclBendStiffnessConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (4).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -92,7 +92,7 @@ hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet()
     type = 4;
 }
 
-// @f4 0x141df4e10
+// @f4 0x141df4e10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBendStiffnessConstraintSet_Link_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -174,7 +174,7 @@ void ReleaseArray(ArrayOwner* self)
 }
 }   // namespace ns_hclBendStiffnessConstraintSet_dtor
 
-// @f4 0x141df4ef0
+// @f4 0x141df4ef0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.h:31
 namespace ns_hclBendStiffnessConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -213,7 +213,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) v
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclBendStiffnessConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void* field30;void hclConstraintSet_dtor();hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned);};hclBendStiffnessConstraintSet* hclBendStiffnessConstraintSet::hclBendStiffnessConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(32);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x38:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclBendStiffnessConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141df4fe0
+// @f4 0x141df4fe0  Havok/common/base/container/array/hkarray.inl:169
 struct Element { const char* name; int type; const char* valueClass; int flags; };
 
 struct Allocator
@@ -241,7 +241,7 @@ void Array::hkArrayBase_hclBendStiffnessConstraintSet_Link_clearAndDeallocate(Al
     capacity = 0x80000000;
 }
 
-// @f4 0x141df5050
+// @f4 0x141df5050  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -263,7 +263,7 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet(PhysicsArrayStorag
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSet
 
-// @f4 0x142b0aeb0
+// @f4 0x142b0aeb0  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:115
 extern unsigned char hclBendStiffnessConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclBendStiffnessConstraintSetClass[];
@@ -275,7 +275,7 @@ void init_hclBendStiffnessConstraintSetClass()
     hkClass_ctor(hclBendStiffnessConstraintSetClass, "hclBendStiffnessConstraintSet", hclConstraintSetClass, 56, 0, 0, 0, 0, hclBendStiffnessConstraintSetClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0af20
+// @f4 0x142b0af20  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:66
 struct HavokClass;
 struct HavokMember;
 
@@ -293,7 +293,7 @@ void init_hclBendStiffnessConstraintSetLinkClass()
         0, 32, 0, 0, 0, 0, hclBendStiffnessConstraintSet_LinkClass_Members, 10, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0af90
+// @f4 0x142b0af90  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetReflection.cpp:157
 extern const void* hclBendStiffnessConstraintSetTypeInfo;
 extern const void* hclBendStiffnessConstraintSetTypeInfo_m_scopedName;
 extern void (*hclBendStiffnessConstraintSetTypeInfo_m_finishLoadedObjectFunction)();

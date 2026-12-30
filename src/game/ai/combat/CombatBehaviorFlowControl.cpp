@@ -25,7 +25,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CombatBehaviorSpawnParallel.h"
 
-// @f4 0x1410c35e0
+// @f4 0x1410c35e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -38,7 +38,7 @@ bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(unsigned int* apVal
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call
 
-// @f4 0x1410c3630
+// @f4 0x1410c3630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorFlowControl_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -65,7 +65,7 @@ bool CombatBehaviorFlowControl_lambda_4b841932_operator_call(void* context, Entr
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_4b841932_operator_call
 
-// @f4 0x1410c3680
+// @f4 0x1410c3680  game/ai/combat/CombatBehaviorFlowControl.cpp:22
 namespace ns_CombatBehaviorSequence_Enter {
 // src: PDB 1.10.155 (CombatBehaviorSequence : CombatBehaviorNode)
 struct CombatBehaviorSequence
@@ -88,7 +88,7 @@ void __fastcall CombatBehaviorSequence::Enter() // src: PDB 1.10.155
 }
 }   // namespace ns_CombatBehaviorSequence_Enter
 
-// @f4 0x1410c36b0
+// @f4 0x1410c36b0  game/ai/combat/CombatBehaviorFlowControl.cpp:28
 
 // src: PC_PDB_2019 0x1410c7be0
 struct CombatBehaviorThread {
@@ -126,7 +126,7 @@ void CombatBehaviorSequence::Update()
     }
 }
 
-// @f4 0x1410c37b0
+// @f4 0x1410c37b0  game/ai/combat/CombatBehaviorFlowControl.cpp:54
 namespace ns_CombatBehaviorSequence_LoadGame {
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
@@ -152,7 +152,7 @@ void CombatBehaviorSequence_LoadGame(uint32_t *self,uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorSequence_LoadGame
 
-// @f4 0x1410c3830
+// @f4 0x1410c3830  game/ai/combat/CombatBehaviorFlowControl.cpp:69
 namespace ns_ChildSelectorBase_ValidateChildren {
 class CombatBehaviorTreeNode
 {
@@ -192,7 +192,7 @@ bool Owner::ChildSelectorBase_ValidateChildren(const uint64_t* arChildType)
 }
 }   // namespace ns_ChildSelectorBase_ValidateChildren
 
-// @f4 0x1410c38b0
+// @f4 0x1410c38b0  game/ai/combat/CombatBehaviorFlowControl.cpp:89
 struct NextChildSelector_SelectChild_Array
 {
     uint8_t  unk00[0x20];
@@ -211,7 +211,7 @@ uint32_t NextChildSelector_SelectChild_Iterator::NextChildSelector_SelectChild(c
     return next >= array->size ? 0xFFFFFFFF : next;
 }
 
-// @f4 0x1410c38d0
+// @f4 0x1410c38d0  game/ai/combat/CombatBehaviorFlowControl.cpp:102
 // src: RTTI
 class Candidate
 {
@@ -255,7 +255,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
     return bestIndex;
 }
 
-// @f4 0x1410c3940
+// @f4 0x1410c3940  game/ai/combat/CombatBehaviorFlowControl.cpp:131
 namespace ns_PriorityChildSelector_Validate {
 class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* param);
@@ -268,7 +268,7 @@ void PriorityChildSelector_Validate(void* apNode)
 }
 }   // namespace ns_PriorityChildSelector_Validate
 
-// @f4 0x1410c3af0
+// @f4 0x1410c3af0  game/ai/combat/CombatBehaviorFlowControl.cpp:172
 namespace ns_RandomChanceChildSelector_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
@@ -293,7 +293,7 @@ extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, BGSSaveFormB
 }
 }   // namespace ns_RandomChanceChildSelector_SaveGame
 
-// @f4 0x1410c3b40
+// @f4 0x1410c3b40  game/ai/combat/CombatBehaviorFlowControl.cpp:179
 namespace ns_RandomChanceChildSelector_LoadGame {
 class BGSLoadFormBuffer;
 class RandomChanceChildSelector;
@@ -305,7 +305,7 @@ void RandomChanceChildSelector_LoadGame(RandomChanceChildSelector* apArg1, BGSLo
 }
 }   // namespace ns_RandomChanceChildSelector_LoadGame
 
-// @f4 0x1410c3b60
+// @f4 0x1410c3b60  game/ai/combat/CombatBehaviorFlowControl.cpp:187
 namespace ns_RandomChanceChildSelector_Validate {
 class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
@@ -318,7 +318,7 @@ void RandomChanceChildSelector_Validate(void* apNode)
 }
 }   // namespace ns_RandomChanceChildSelector_Validate
 
-// @f4 0x1410c3d70
+// @f4 0x1410c3d70  game/ai/combat/CombatBehaviorFlowControl.cpp:242
 namespace ns_WeightedRandomChildSelector_SaveGame {
 class BGSSaveFormBuffer
 {
@@ -343,7 +343,7 @@ void WeightedRandomChildSelector_SaveGame(const uint32_t* value, BGSSaveFormBuff
 }
 }   // namespace ns_WeightedRandomChildSelector_SaveGame
 
-// @f4 0x1410c3dc0
+// @f4 0x1410c3dc0  game/ai/combat/CombatBehaviorFlowControl.cpp:249
 namespace ns_WeightedRandomChildSelector_LoadGame {
 class BGSLoadFormBuffer;
 class WeightedRandomChildSelector;
@@ -355,7 +355,7 @@ void WeightedRandomChildSelector_LoadGame(WeightedRandomChildSelector* apArg1, B
 }
 }   // namespace ns_WeightedRandomChildSelector_LoadGame
 
-// @f4 0x1410c3de0
+// @f4 0x1410c3de0  game/ai/combat/CombatBehaviorFlowControl.cpp:257
 namespace ns_WeightedRandomChildSelector_Validate {
 class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
@@ -368,7 +368,7 @@ void WeightedRandomChildSelector_Validate(void* apNode)
 }
 }   // namespace ns_WeightedRandomChildSelector_Validate
 
-// @f4 0x1410c3e10
+// @f4 0x1410c3e10  game/ai/combat/CombatBehaviorFlowControl.cpp:267
 // An indexed entry whose compared value is exposed through its virtual table.
 struct SearchEntry {
     virtual void slot0() {}
@@ -413,7 +413,7 @@ int ValueChildSelector_SelectChild(void*, SearchList* list, uint32_t start) {
     return -1;
 }
 
-// @f4 0x1410c3e90
+// @f4 0x1410c3e90  game/ai/combat/CombatBehaviorFlowControl.cpp:292
 namespace ns_ValueChildSelector_Validate {
 extern "C" BSFixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 
@@ -467,7 +467,7 @@ bool ValueChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_ValueChildSelector_Validate
 
-// @f4 0x1410c3f50
+// @f4 0x1410c3f50  game/ai/combat/CombatBehaviorFlowControl.cpp:314
 namespace ns_ConditionalChildSelector_SelectChild {
 // src: PC_PDB_2019 0x1410c3f50
 class CombatBehaviorTreeNode {
@@ -508,7 +508,7 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }
 }   // namespace ns_ConditionalChildSelector_SelectChild
 
-// @f4 0x1410c3fb0
+// @f4 0x1410c3fb0  game/ai/combat/CombatBehaviorFlowControl.cpp:336
 struct BehaviorNodeGroup;
 struct FixedString;
 
@@ -520,7 +520,7 @@ bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* group)
     return ChildSelectorBase_ValidateChildren(group, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
 
-// @f4 0x1410c3fe0
+// @f4 0x1410c3fe0  game/ai/combat/CombatBehaviorFlowControl.cpp:345
 namespace ns_IndexChildSelector_SelectChild {
 // IndexChildSelector_SelectChild: calls virtual function 10 of the given object (this object is not used).
 // src: reasoned (name unknown)
@@ -551,7 +551,7 @@ void IndexChildSelector::IndexChildSelector_SelectChild(CombatBehaviorTreeNode* 
 }
 }   // namespace ns_IndexChildSelector_SelectChild
 
-// @f4 0x1410c3ff0
+// @f4 0x1410c3ff0  game/ai/combat/CombatBehaviorFlowControl.cpp:355
 namespace ns_IndexChildSelector_Validate {
 struct Value
 {
@@ -585,7 +585,7 @@ bool IndexChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_IndexChildSelector_Validate
 
-// @f4 0x1410c4040
+// @f4 0x1410c4040  game/ai/combat/CombatBehaviorFlowControl.cpp:373
 namespace ns_RandomChoiceChildSelector_SelectChild {
 extern "C" float BSRandom_Float0To1();
 
@@ -614,7 +614,7 @@ int RandomChoiceChildSelector::SelectChild(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_RandomChoiceChildSelector_SelectChild
 
-// @f4 0x1410c4080
+// @f4 0x1410c4080  game/ai/combat/CombatBehaviorFlowControl.cpp:384
 namespace ns_RandomChoiceChildSelector_Validate {
 struct Match
 {
@@ -656,7 +656,7 @@ bool RandomChoiceChildSelector_Validate(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_RandomChoiceChildSelector_Validate
 
-// @f4 0x1410c40e0
+// @f4 0x1410c40e0  game/ai/combat/CombatBehaviorFlowControl.cpp:407
 namespace ns_CombatBehaviorLoop_Update {
 // src: PC_PDB_2019 0x1410c40e0 (declaration types; members are read and written at byte offsets)
 
@@ -704,7 +704,7 @@ void CombatBehaviorLoop::Update()
 }
 }   // namespace ns_CombatBehaviorLoop_Update
 
-// @f4 0x1410c4150
+// @f4 0x1410c4150  game/ai/combat/CombatBehaviorFlowControl.cpp:421
 namespace ns_CombatBehaviorParallel_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -749,7 +749,7 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
 }
 }   // namespace ns_CombatBehaviorParallel_dtor
 
-// @f4 0x1410c4200
+// @f4 0x1410c4200  game/ai/combat/CombatBehaviorFlowControl.cpp:429
 namespace ns_CombatBehaviorParallel_Enter {
 class CombatBehavior;
 class CombatBehaviorThread;
@@ -805,7 +805,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
 }
 }   // namespace ns_CombatBehaviorParallel_Enter
 
-// @f4 0x1410c4330
+// @f4 0x1410c4330  game/ai/combat/CombatBehaviorFlowControl.cpp:447
 namespace ns_CombatBehaviorParallel_Update {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -897,7 +897,7 @@ void CombatBehaviorParallel::Update() {
 }
 }   // namespace ns_CombatBehaviorParallel_Update
 
-// @f4 0x1410c4520
+// @f4 0x1410c4520  game/ai/combat/CombatBehaviorFlowControl.cpp:490
 namespace ns_CombatBehaviorParallel_Abort {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -983,7 +983,7 @@ void CombatBehaviorParallel::Abort() {
 }
 }   // namespace ns_CombatBehaviorParallel_Abort
 
-// @f4 0x1410c46d0
+// @f4 0x1410c46d0  game/ai/combat/CombatBehaviorFlowControl.cpp:533
 namespace ns_CombatBehaviorParallel_SaveGame {
 // CombatBehaviorParallel::SaveGame — reconstructed from the target's layout.
 
@@ -1027,7 +1027,7 @@ void CombatBehaviorParallel::CombatBehaviorParallel_SaveGame(BGSSaveGameBuffer* 
 }
 }   // namespace ns_CombatBehaviorParallel_SaveGame
 
-// @f4 0x1410c4750
+// @f4 0x1410c4750  game/ai/combat/CombatBehaviorFlowControl.cpp:546
 namespace ns_CombatBehaviorParallel_LoadGame {
 
 
@@ -1107,7 +1107,7 @@ void CombatBehaviorParallel::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorParallel_LoadGame
 
-// @f4 0x1410c4850
+// @f4 0x1410c4850  game/ai/combat/CombatBehaviorFlowControl.cpp:562
 namespace ns_CombatBehaviorSpawnParallel_Enter {
 class CombatBehavior;
 class CombatBehaviorSpawnParallel;
@@ -1165,7 +1165,7 @@ void CombatBehaviorSpawnParallel::Enter()
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_Enter
 
-// @f4 0x1410c4960
+// @f4 0x1410c4960  game/ai/combat/CombatBehaviorFlowControl.cpp:583
 namespace ns_CombatBehaviorSpawnParallel_SaveGame {
 extern "C" void CombatBehaviorParallel_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
@@ -1191,7 +1191,7 @@ extern "C" void CombatBehaviorSpawnParallel_SaveGame(CombatBehaviorSpawnParallel
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_SaveGame
 
-// @f4 0x1410c49c0
+// @f4 0x1410c49c0  game/ai/combat/CombatBehaviorFlowControl.cpp:592
 namespace ns_CombatBehaviorSpawnParallel_LoadGame {
 struct CombatBehaviorSpawnParallel;
 
@@ -1212,7 +1212,7 @@ void CombatBehaviorSpawnParallel::LoadGame(unsigned __int64 apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_LoadGame
 
-// @f4 0x1410c4a00
+// @f4 0x1410c4a00  game/ai/combat/CombatBehaviorFlowControl.cpp:602
 namespace ns_CombatBehaviorDynamicConditionalNode_ctor {
 struct CombatBehaviorDynamicConditionalNode;
 
@@ -1235,7 +1235,7 @@ CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_ctor
 
-// @f4 0x1410c4a30
+// @f4 0x1410c4a30  game/ai/combat/CombatBehaviorFlowControl.cpp:607
 namespace ns_CombatBehaviorDynamicConditionalNode_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1259,7 +1259,7 @@ void CombatBehaviorDynamicConditionalNode_dtor(void* apArg1)
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_dtor
 
-// @f4 0x1410c4a90
+// @f4 0x1410c4a90  game/ai/combat/CombatBehaviorFlowControl.cpp:613
 namespace ns_CombatBehaviorDynamicConditionalNode_Enter {
 // src: PDB 1.10.155
 struct CombatBehaviorTreeNode;
@@ -1311,7 +1311,7 @@ void __fastcall CombatBehaviorDynamicConditionalNode_Enter(CombatBehaviorDynamic
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Enter
 
-// @f4 0x1410c4b10
+// @f4 0x1410c4b10  game/ai/combat/CombatBehaviorFlowControl.cpp:624
 namespace ns_CombatBehaviorDynamicConditionalNode_Update {
 class CombatBehaviorTreeNode
 {
@@ -1400,7 +1400,7 @@ void CombatBehaviorDynamicConditionalNode::Update()
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Update
 
-// @f4 0x1410c4c10
+// @f4 0x1410c4c10  game/ai/combat/CombatBehaviorFlowControl.cpp:649
 namespace ns_CombatBehaviorDynamicConditionalNode_Abort {
 // src: reasoned (stand-in layouts)
 class CombatBehaviorTreeNode;
@@ -1432,7 +1432,7 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Abort
 
-// @f4 0x1410c4c80
+// @f4 0x1410c4c80  game/ai/combat/CombatBehaviorFlowControl.cpp:672
 extern "C" {
     void AITimer_SaveGame(void* param);
     void CombatBehaviorThread_Save(void* param1, void* param2);
@@ -1448,7 +1448,7 @@ void CombatBehaviorDynamicConditionalNode_SaveGame(void* self, void* apSaveGameB
     CombatBehaviorThread_Save(param_rdi, arg_rdx);
 }
 
-// @f4 0x1410c4cc0
+// @f4 0x1410c4cc0  game/ai/combat/CombatBehaviorFlowControl.cpp:683
 namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame {
 struct CombatBehaviorDynamicConditionalNode;
 struct Type;
@@ -1499,7 +1499,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame
 
-// @f4 0x1410c4d80
+// @f4 0x1410c4d80  game/ai/combat/CombatBehaviorFlowControl.cpp:698
 namespace ns_CombatBehaviorDynamicConditionalNode_Validate {
 struct CombatBehaviorTreeNode {
     virtual void v0(); virtual void GetName(); virtual void Enter(); virtual void Exit();
@@ -1523,7 +1523,7 @@ bool check_v48(CombatBehaviorTreeNode* apNode) {
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 
-// @f4 0x1410c4f10
+// @f4 0x1410c4f10  game/ai/combat/CombatBehaviorFlowControl.cpp:745
 struct SaveBuffer
 {
     void* unk00;
@@ -1571,7 +1571,7 @@ void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* buffer)
     unk08.AITimer_SaveGame(buffer);
 }
 
-// @f4 0x1410c4f80
+// @f4 0x1410c4f80  game/ai/combat/CombatBehaviorFlowControl.cpp:756
 namespace ns_CombatBehaviorRepeat_LoadGame {
 struct Stream;
 
@@ -1596,7 +1596,7 @@ void CombatBehaviorRepeat::CombatBehaviorRepeat_LoadGame(Stream* apLoadGameBuffe
 }
 }   // namespace ns_CombatBehaviorRepeat_LoadGame
 
-// @f4 0x1410c4fd0
+// @f4 0x1410c4fd0  game/ai/combat/CombatBehaviorFlowControl.cpp:777
 namespace ns_CombatBehaviorWaitForCondition_Update {
 // The thread-local holder slot at .tls offset 0x8f0.  src: data in the executable
 extern "C" { extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread[]; }
@@ -1631,7 +1631,7 @@ void CombatBehaviorWaitForCondition_Update()
 }
 }   // namespace ns_CombatBehaviorWaitForCondition_Update
 
-// @f4 0x1410c5020
+// @f4 0x1410c5020  game/ai/combat/CombatBehaviorFlowControl.cpp:787
 namespace ns_CombatBehaviorWaitForCondition_Validate {
 extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* self);
 
@@ -1657,7 +1657,7 @@ bool CombatBehaviorWaitForCondition_Validate(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_CombatBehaviorWaitForCondition_Validate
 
-// @f4 0x1410c5060
+// @f4 0x1410c5060  game/ai/combat/CombatBehaviorFlowControl.cpp:795
 namespace ns_CombatBehaviorIdle_ctor {
 extern float AITimer_fTimer;
 
@@ -1683,7 +1683,7 @@ Range* Range::CombatBehaviorIdle_ctor(float afTime)
 }
 }   // namespace ns_CombatBehaviorIdle_ctor
 
-// @f4 0x1410c5090
+// @f4 0x1410c5090  game/ai/combat/CombatBehaviorFlowControl.cpp:801
 namespace ns_CombatBehaviorIdle_Update {
 struct CombatBehaviorThread;
 
@@ -1707,7 +1707,7 @@ void CombatBehaviorIdle::Update()
 }
 }   // namespace ns_CombatBehaviorIdle_Update
 
-// @f4 0x1410c50d0
+// @f4 0x1410c50d0  game/ai/combat/CombatBehaviorFlowControl.cpp:809
 namespace ns_CombatBehaviorIdle_SaveGame {
 void AITimer_SaveGame();
 
@@ -1718,7 +1718,7 @@ void CombatBehaviorIdle_SaveGame(void)
 }
 }   // namespace ns_CombatBehaviorIdle_SaveGame
 
-// @f4 0x1410c50e0
+// @f4 0x1410c50e0  game/ai/combat/CombatBehaviorFlowControl.cpp:818
 namespace ns_CombatBehaviorIdle_LoadGame {
 void AITimer_LoadGame();
 
@@ -1729,7 +1729,7 @@ void CombatBehaviorIdle_LoadGame(void)
 }
 }   // namespace ns_CombatBehaviorIdle_LoadGame
 
-// @f4 0x1410c50f0
+// @f4 0x1410c50f0  game/ai/combat/CombatBehaviorFlowControl.cpp:837
 namespace ns_CombatBehaviorPause_Enter {
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 
@@ -1744,7 +1744,7 @@ void CombatBehaviorPause_Enter(void)
 }
 }   // namespace ns_CombatBehaviorPause_Enter
 
-// @f4 0x1410c5120
+// @f4 0x1410c5120  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1752,7 +1752,7 @@ unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self,
     return self;
 }
 
-// @f4 0x1410c5130
+// @f4 0x1410c5130  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1765,7 +1765,7 @@ bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apVal
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call
 
-// @f4 0x1410c51b0
+// @f4 0x1410c51b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1776,7 +1776,7 @@ bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apVal
 	return false;
 }
 
-// @f4 0x1410c5240
+// @f4 0x1410c5240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1789,7 +1789,7 @@ bool CombatBehaviorFlowControl_lambda_1833a05d_operator_call(void*, void** aHand
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call
 
-// @f4 0x1410c5260
+// @f4 0x1410c5260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1801,7 +1801,7 @@ bool CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl
 
-// @f4 0x1410c52b0
+// @f4 0x1410c52b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1821,7 +1821,7 @@ bool CombatBehaviorFlowControl_lambda_502f50f1_operator_call(void* context, Mana
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_operator_call
 
-// @f4 0x1410c5300
+// @f4 0x1410c5300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1841,7 +1841,7 @@ bool CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl(ManagedObject* 
 }
 }   // namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl
 
-// @f4 0x1410c5360
+// @f4 0x1410c5360  bscore/BSTArray.inl:641
 struct Object;
 struct Elem1_8;
 
@@ -1874,7 +1874,7 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 	return r0;
 }
 
-// @f4 0x1410c5400
+// @f4 0x1410c5400  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class ScrapHeap;
@@ -1906,7 +1906,7 @@ ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowCont
 }
 }   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl
 
-// @f4 0x1410c5470
+// @f4 0x1410c5470  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl {
 class ScrapHeap;
 
@@ -1935,7 +1935,7 @@ BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl
 
-// @f4 0x1410c5590
+// @f4 0x1410c5590  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1956,7 +1956,7 @@ bool ScrapPointerArray::BSTArray_InitialReserve_CombatBehaviorFlowControl(uint32
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl
 
-// @f4 0x1410c5600
+// @f4 0x1410c5600  bscore/BSTArray.inl:1076
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
     Iterator(const Iterator& other) : ptr(other.ptr) {}
@@ -2002,7 +2002,7 @@ Iterator PointerArray::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remov
     return Iterator(Data() + index);
 }
 
-// @f4 0x142abbb50
+// @f4 0x142abbb50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl();
@@ -2022,7 +2022,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl
 
-// @f4 0x142abbb80
+// @f4 0x142abbb80  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2031,7 +2031,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abbb90
+// @f4 0x142abbb90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl();
@@ -2042,7 +2042,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl
 
-// @f4 0x142abbba0
+// @f4 0x142abbba0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl();
 
@@ -2051,7 +2051,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl);
 }
 
-// @f4 0x142abbbb0
+// @f4 0x142abbbb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl();
@@ -2062,7 +2062,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowCont
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl
 
-// @f4 0x142abbbc0
+// @f4 0x142abbbc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorFlowControl {
 extern float DEG_1_CombatBehaviorFlowControl;
 extern float DEG_15_CombatBehaviorFlowControl;
@@ -2074,7 +2074,7 @@ void init_DEG_15_CombatBehaviorFlowControl()
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorFlowControl
 
-// @f4 0x142abbbe0
+// @f4 0x142abbbe0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorFlowControl {
 extern float DEG_TO_RAD_CombatBehaviorFlowControl;
 extern float DEG_1_CombatBehaviorFlowControl;
@@ -2085,7 +2085,7 @@ void init_DEG_1_CombatBehaviorFlowControl()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorFlowControl
 
-// @f4 0x142abbc00
+// @f4 0x142abbc00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlowControl[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2094,7 +2094,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlowControl, 0);
 }
 
-// @f4 0x142abbc10
+// @f4 0x142abbc10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlowControl {
 extern float fHk2BSScaleSC_CombatBehaviorFlowControl;
 extern float fBS2HkScaleSC_CombatBehaviorFlowControl;
@@ -2106,7 +2106,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlowControl()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorFlowControl
 
-// @f4 0x142abbc30
+// @f4 0x142abbc30  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlowControl {
 extern float DEG_15_CombatBehaviorFlowControl;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorFlowControl;
@@ -2117,7 +2117,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlowContr
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorFlowControl
 
-// @f4 0x142abbc50
+// @f4 0x142abbc50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlowControl {
 extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleS_CombatBehaviorFlowControl;
@@ -2128,7 +2128,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorFlowControl()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorFlowControl
 
-// @f4 0x142abbc70
+// @f4 0x142abbc70  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleSpeedS_CombatBehaviorFlowControl;
 
@@ -2139,7 +2139,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl()
     fSmallAngleSpeedS_CombatBehaviorFlowControl = DEG_1_CombatBehaviorFlowControl;
 }
 
-// @f4 0x142abbc90
+// @f4 0x142abbc90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlowControl {
 extern float fBS2HkScaleSC_CombatBehaviorFlowControl;
 extern float vBS2HkScaleSC_CombatBehaviorFlowControl;
@@ -2154,7 +2154,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlowControl()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorFlowControl
 
-// @f4 0x142abbcc0
+// @f4 0x142abbcc0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorFlowControl {
 extern float fHk2BSScaleSC_CombatBehaviorFlowControl;
 extern float vHk2BSScaleSC_CombatBehaviorFlowControl;

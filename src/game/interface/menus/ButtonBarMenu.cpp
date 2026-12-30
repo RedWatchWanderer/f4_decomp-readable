@@ -19,7 +19,7 @@
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b04c70
+// @f4 0x140b04c70  game/interface/menus/ButtonBarMenu.cpp:33
 namespace ns_nsButtonBarMenu_ShowMenu {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -33,7 +33,7 @@ void nsButtonBarMenu_ShowMenu()
 }
 }   // namespace ns_nsButtonBarMenu_ShowMenu
 
-// @f4 0x140b04ca0
+// @f4 0x140b04ca0  game/interface/menus/ButtonBarMenu.cpp:38
 namespace ns_nsButtonBarMenu_HideMenu {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -47,7 +47,7 @@ void nsButtonBarMenu_HideMenu()
 }
 }   // namespace ns_nsButtonBarMenu_HideMenu
 
-// @f4 0x140b04cd0
+// @f4 0x140b04cd0  game/interface/menus/ButtonBarMenu.cpp:43
 namespace ns_nsButtonBarMenu_SetButtonHintData {
 extern void* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent;
@@ -79,7 +79,7 @@ void nsButtonBarMenu_SetButtonHintData(void* arSourceButtonBar)
 }
 }   // namespace ns_nsButtonBarMenu_SetButtonHintData
 
-// @f4 0x140b04d30
+// @f4 0x140b04d30  game/interface/menus/ButtonBarMenu.cpp:48
 namespace ns_nsButtonBarMenu_HideButtons {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -106,7 +106,7 @@ extern "C" void nsButtonBarMenu_HideButtons(void* arSourceButtonBar)
 }
 }   // namespace ns_nsButtonBarMenu_HideButtons
 
-// @f4 0x140b04d90
+// @f4 0x140b04d90  game/interface/menus/ButtonBarMenu.cpp:274
 namespace ns_ButtonHintData_ReadValues {
 struct ButtonHintData;
 
@@ -155,7 +155,7 @@ void ButtonHintData::ReadValues()
 }
 }   // namespace ns_ButtonHintData_ReadValues
 
-// @f4 0x140b04e20
+// @f4 0x140b04e20  game/interface/menus/ButtonBarMenu.cpp:225
 namespace ns_ButtonHintData_ctor {
 void BSGFxObject_ctor_Scaleform_Value();
 char* BSGFxObject_GetMemberString(char*, const char*);
@@ -202,7 +202,7 @@ char* ButtonHintData_ctor(char* self)
 }
 }   // namespace ns_ButtonHintData_ctor
 
-// @f4 0x140b04fb0
+// @f4 0x140b04fb0  game/interface/menus/ButtonBarMenu.cpp:283
 namespace ns_ButtonHintData_ImportValues {
 struct ButtonHintData {
     uint64_t pObjectInterface;
@@ -251,7 +251,7 @@ void ButtonHintData::ImportValues(ButtonHintData* arRHS)
 }
 }   // namespace ns_ButtonHintData_ImportValues
 
-// @f4 0x140b05080
+// @f4 0x140b05080  game/interface/menus/ButtonBarMenu.cpp:292
 namespace ns_ButtonHintData_SetButtonText {
 struct ButtonHintData;
 
@@ -276,7 +276,7 @@ void ButtonHintData::SetButtonText()
 }
 }   // namespace ns_ButtonHintData_SetButtonText
 
-// @f4 0x140b050d0
+// @f4 0x140b050d0  game/interface/menus/ButtonBarMenu.cpp:298
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -286,7 +286,7 @@ void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
     BSGFxObject_SetMemberBool(self, "ButtonDisabled", abDisabled);
 }
 
-// @f4 0x140b050f0
+// @f4 0x140b050f0  game/interface/menus/ButtonBarMenu.cpp:304
 namespace ns_ButtonHintData_SetSecondaryButtonDisabled {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
@@ -298,7 +298,7 @@ void ButtonHintData_SetSecondaryButtonDisabled(char* self, bool abDisabled)
 }
 }   // namespace ns_ButtonHintData_SetSecondaryButtonDisabled
 
-// @f4 0x140b05110
+// @f4 0x140b05110  game/interface/menus/ButtonBarMenu.cpp:310
 namespace ns_ButtonHintData_SetButtonVisible {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
@@ -310,7 +310,7 @@ void ButtonHintData_SetButtonVisible(char* self, bool abVisible)
 }
 }   // namespace ns_ButtonHintData_SetButtonVisible
 
-// @f4 0x140b05130
+// @f4 0x140b05130  game/interface/menus/ButtonBarMenu.cpp:316
 // ButtonHintData_SetButtonFlashing: sets the button-flashing state and forwards it to the movie's
 // "ButtonFlashing" property.
 
@@ -329,7 +329,7 @@ void FlashingWidget::ButtonHintData_SetButtonFlashing(bool a_flashing)
     BSGFxObject_SetMemberBool("ButtonFlashing", a_flashing);
 }
 
-// @f4 0x140b05390
+// @f4 0x140b05390  game/interface/menus/ButtonBarMenu.cpp:332
 void ButtonHintData_ReadValues(char*);
 void ButtonHintData_ImportValues(char*, char*);
 
@@ -340,7 +340,7 @@ void ButtonHintDataWithClone_onAnnounceDataChange(char* self)
     ButtonHintData_ImportValues((self + 0x98), self);
 }
 
-// @f4 0x140b053c0
+// @f4 0x140b053c0  game/interface/menus/ButtonBarMenu.cpp:338
 namespace ns_ButtonHintDataWithClone_onTextClick {
 namespace Scaleform { namespace GFx {
 class Value;
@@ -370,7 +370,7 @@ void ButtonHintDataWithClone::onTextClick(const Scaleform::GFx::FunctionHandler:
 }
 }   // namespace ns_ButtonHintDataWithClone_onTextClick
 
-// @f4 0x140b056d0
+// @f4 0x140b056d0  game/interface/menus/ButtonBarMenu.cpp:346
 namespace ns_ButtonHintDataVector_ctor {
 struct Localm28;
 struct ButtonHintDataVector;
@@ -421,7 +421,7 @@ ButtonHintDataVector* ButtonHintDataVector_ctor(ButtonHintDataVector* apThis, un
 }
 }   // namespace ns_ButtonHintDataVector_ctor
 
-// @f4 0x140b05a20
+// @f4 0x140b05a20  game/interface/menus/ButtonBarMenu.cpp:366
 namespace ns_ButtonHintDataVector_ClearSourceButtons {
 namespace Scaleform {
 namespace GFx {
@@ -602,7 +602,7 @@ void ButtonHintDataVector::ClearSourceButtons()
 }
 }   // namespace ns_ButtonHintDataVector_ClearSourceButtons
 
-// @f4 0x140b05a80
+// @f4 0x140b05a80  game/interface/menus/ButtonBarMenu.cpp:57
 namespace ns_ButtonBarMenu_ctor {
 class ButtonBarMenuUpdateEvent;
 
@@ -745,7 +745,7 @@ ButtonBarMenu::ButtonBarMenu()
 }
 }   // namespace ns_ButtonBarMenu_ctor
 
-// @f4 0x140b05de0
+// @f4 0x140b05de0  game/interface/menus/ButtonBarMenu.cpp:89
 uint64_t BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(uint64_t, uint32_t, float);
 uint64_t ButtonHintDataVector_SetSourceButtons(uint64_t, uint64_t);
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
@@ -807,7 +807,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     return;
 }
 
-// @f4 0x140b05ed0
+// @f4 0x140b05ed0  game/interface/menus/ButtonBarMenu.cpp:102
 namespace ns_ButtonBarMenu_HideButtons {
 namespace Scaleform {
 namespace GFx {
@@ -907,7 +907,7 @@ void ButtonBarMenu::HideButtons(const ButtonHintBar& arSourceButtonBar) {
 }
 }   // namespace ns_ButtonBarMenu_HideButtons
 
-// @f4 0x140b05ff0
+// @f4 0x140b05ff0  game/interface/menus/ButtonBarMenu.cpp:202
 struct A2
 {
     uint8_t  m_auGap00[8];
@@ -931,7 +931,7 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
             || (apEvent->m_uField8 == 1 && apEvent->m_uField10 == 1));
 }
 
-// @f4 0x140b06030
+// @f4 0x140b06030  game/interface/menus/ButtonBarMenu.cpp:118
 namespace ns_ButtonBarMenu_ProcessMessage {
 
 struct ButtonBarMenu;
@@ -965,7 +965,7 @@ int ButtonBarMenu::ButtonBarMenu_ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_ButtonBarMenu_ProcessMessage
 
-// @f4 0x140b062c0
+// @f4 0x140b062c0  game/interface/menus/ButtonBarMenu.cpp:187
 namespace ns_ButtonBarMenu_ProcessEvent {
 struct LocalOwner;
 void ButtonBarMenu_SetButtonHintData(LocalOwner* owner, void* data); // kind 0
@@ -1002,7 +1002,7 @@ int ButtonBarMenu::ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* ar
 }
 }   // namespace ns_ButtonBarMenu_ProcessEvent
 
-// @f4 0x140b06320
+// @f4 0x140b06320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ButtonBarMenu_lambda_3224a76e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1016,7 +1016,7 @@ bool ButtonBarMenu_lambda_3224a76e_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_ButtonBarMenu_lambda_3224a76e_operator_call
 
-// @f4 0x140b063a0
+// @f4 0x140b063a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ButtonBarMenu_lambda_77af5f3f_operator_call {
 struct TrackedObject;
 struct ObjectTracker;
@@ -1049,7 +1049,7 @@ bool TrackObjectVisitor::ButtonBarMenu_lambda_77af5f3f_operator_call(TrackedObje
 }
 }   // namespace ns_ButtonBarMenu_lambda_77af5f3f_operator_call
 
-// @f4 0x140b06430
+// @f4 0x140b06430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ButtonBarMenu_lambda_73d131a8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1069,7 +1069,7 @@ bool ButtonBarMenu_lambda_73d131a8_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_ButtonBarMenu_lambda_73d131a8_operator_call
 
-// @f4 0x140b06480
+// @f4 0x140b06480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ButtonBarMenu_lambda_73d131a8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1089,7 +1089,7 @@ bool ButtonBarMenu_lambda_73d131a8_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_ButtonBarMenu_lambda_73d131a8_helper_func_cdecl
 
-// @f4 0x140b06500
+// @f4 0x140b06500  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1100,7 +1100,7 @@ bool ButtonBarMenu_lambda_9399ab74_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140b06520
+// @f4 0x140b06520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ButtonBarMenu_lambda_9399ab74_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1116,7 +1116,7 @@ bool ButtonBarMenu_lambda_9399ab74_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ButtonBarMenu_lambda_9399ab74_helper_func_cdecl
 
-// @f4 0x140b06550
+// @f4 0x140b06550  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSGFxFunctionBase_ButtonHintDataWithClone {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1137,7 +1137,7 @@ uint32_t BSTArray_Add_BSGFxFunctionBase_ButtonHintDataWithClone(PointerArray* ar
 }
 }   // namespace ns_BSTArray_Add_BSGFxFunctionBase_ButtonHintDataWithClone
 
-// @f4 0x140b065b0
+// @f4 0x140b065b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_ButtonHintDataWithClone {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1158,7 +1158,7 @@ uint32_t BSTArray_Add_unique_ptr_ButtonHintDataWithClone(PointerArray* array, vo
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_ButtonHintDataWithClone
 
-// @f4 0x140b06610
+// @f4 0x140b06610  bsmenu/components/BSGFxFunctionHandler.h:116
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_ButtonBarMenu {
 namespace Scaleform { namespace GFx {
 class Value
@@ -1262,7 +1262,7 @@ void UsesBSGFXFunctionHandler::AddFunction<ButtonHintDataWithClone>(ButtonHintDa
 }
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_ButtonBarMenu
 
-// @f4 0x140b06710
+// @f4 0x140b06710  bsmenu/components/BSGFxFunctionHandler.h:122
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1341,7 +1341,7 @@ void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDa
 }
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone_Value
 
-// @f4 0x140b068b0
+// @f4 0x140b068b0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1357,7 +1357,7 @@ int32_t Find_ButtonBarMenuUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, 
     return index;
 }
 
-// @f4 0x140b06900
+// @f4 0x140b06900  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ButtonBarMenuUpdateEvent {
 struct PointerArray {
     void** elements;
@@ -1377,7 +1377,7 @@ int32_t Find_BSTEventSink_ButtonBarMenuUpdateEvent(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06950
+// @f4 0x140b06950  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent {
 struct GlobalEventRegistry;
 struct ButtonBarMenuUpdateEventSource
@@ -1395,7 +1395,7 @@ void BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent(GlobalEventRegistry* aArg1
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06980
+// @f4 0x140b06980  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_ButtonBarMenuUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ButtonBarMenuUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_ButtonBarMenuUpdateEvent;
@@ -1410,7 +1410,7 @@ void BSTSingletonSDMBase_InitSDM_ButtonBarMenuUpdateEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b069b0
+// @f4 0x140b069b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ButtonBarMenuUpdateEvent_ArrayEqualFunctor {
 struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
 
@@ -1437,7 +1437,7 @@ bool IsInArray(BSTEventSinkButtonBarMenuUpdateEventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_ButtonBarMenuUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140b06a10
+// @f4 0x140b06a10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ButtonBarMenuUpdateEvent {
 struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
 
@@ -1459,7 +1459,7 @@ bool IsInArray(BSTEventSinkButtonBarMenuUpdateEventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_BSTEventSink_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06a70
+// @f4 0x140b06a70  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 struct Pool;
 struct Item;
@@ -1485,7 +1485,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_SaveLoadMessageStringEvent(Item*
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_SaveLoadMessageStringEvent
 
-// @f4 0x140b06ac0
+// @f4 0x140b06ac0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ButtonBarMenuUpdateEvent {
 struct Pool;
 struct Item;
@@ -1511,7 +1511,7 @@ void BSTGlobalEvent_Notify_ButtonBarMenuUpdateEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06b10
+// @f4 0x140b06b10  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_ButtonBarMenuUpdateEvent {
 struct BSTEventSink;
 
@@ -1545,7 +1545,7 @@ void BSTGlobalEvent_RegisterSink_ButtonBarMenuUpdateEvent(BSTEventSink* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06cd0
+// @f4 0x140b06cd0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_char_36 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
@@ -1584,7 +1584,7 @@ void BSGFxObject_make_unique_ptr_char_36(BSGFxShaderFXTarget** arPointer, char* 
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_char_36
 
-// @f4 0x140b06f10
+// @f4 0x140b06f10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ButtonBarMenuUpdateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1598,7 +1598,7 @@ Obj* BSTArray_ctor_ButtonBarMenuUpdateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b06f30
+// @f4 0x140b06f30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ButtonHintDataWithClone {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1612,7 +1612,7 @@ Obj* BSTArray_ctor_ButtonHintDataWithClone(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ButtonHintDataWithClone
 
-// @f4 0x140b06fb0
+// @f4 0x140b06fb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);

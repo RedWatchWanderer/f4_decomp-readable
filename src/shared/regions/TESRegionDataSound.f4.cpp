@@ -7,7 +7,7 @@
 #include "types/TESRegionSound.h"
 #include "types/TESRegionData.h"
 
-// @f4 0x14028f7d0
+// @f4 0x14028f7d0  shared/regions/TESRegionDataSound.cpp:49
 namespace ns_TESRegionDataSound_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -47,7 +47,7 @@ TESRegionDataSound::TESRegionDataSound() : music(0)
 }
 }   // namespace ns_TESRegionDataSound_ctor
 
-// @f4 0x14028f880
+// @f4 0x14028f880  shared/regions/TESRegionDataSound.cpp:59
 namespace ns_TESRegionDataSound_ctor_TESRegionData {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -107,7 +107,7 @@ TESRegionDataSound::TESRegionDataSound(const TESRegionData& arData) : TESRegionD
 }
 }   // namespace ns_TESRegionDataSound_ctor_TESRegionData
 
-// @f4 0x14028f8f0
+// @f4 0x14028f8f0  shared/regions/TESRegionDataSound.cpp:69
 namespace ns_TESRegionDataSound_dtor {
 // src: PC_PDB_2019 0x14028f8f0
 // TESRegionDataSound::~TESRegionDataSound() (Shared/Regions/TESRegionDataSound.cpp): clears the sound list, frees it,
@@ -202,7 +202,7 @@ TESRegionDataSound::~TESRegionDataSound()
 }
 }   // namespace ns_TESRegionDataSound_dtor
 
-// @f4 0x14028fdc0
+// @f4 0x14028fdc0  shared/regions/TESRegionDataSound.cpp:115
 namespace ns_LoadRegionSoundArray {
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -404,7 +404,7 @@ void LoadRegionSoundArray(Unknown_Array& arSoundsA, TESFile* apFile)
 }
 }   // namespace ns_LoadRegionSoundArray
 
-// @f4 0x140290180
+// @f4 0x140290180  shared/fileio/TESFile.h:665
 namespace ns_TESFile_GetChunkDataStructArrayStream_TESRegionSound {
 namespace BSStreamer {
 class ScrapAllocator {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14223fa60
+// @f4 0x14223fa60  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_AS3 {
 // src: PC_PDB_2019 0x14223fa60 (function name)
 // src: PDB 1.10.155 (class, struct, union, member, method, enumerator, parameter and local names, layouts, template
@@ -303,7 +303,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_AS3
 
-// @f4 0x142257bb0
+// @f4 0x142257bb0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:373
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_compare {
 namespace Scaleform
 {
@@ -684,7 +684,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_compare
 
-// @f4 0x1422583e0
+// @f4 0x1422583e0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:436
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyPixels {
 // src: PC_PDB_2019 0x1422583e0
 // Scaleform/GFx/AS3/Obj/Display/AS3_Obj_Display_All.cpp
@@ -907,7 +907,7 @@ void BitmapData::copyPixels(const Value& result, BitmapData* sourceBitmapData, f
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyPixels
 
-// @f4 0x14225e0b0
+// @f4 0x14225e0b0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:726
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_histogram {
 // src: scaleform_gfx_4328/Src/GFx/AS3/Obj/Display/AS3_Obj_Display_BitmapData.cpp:723-764
 // src: PC_PDB_2019 0x14225e0b0 (Scaleform::GFx::AS3::Instances::fl_display::BitmapData::histogram)
@@ -1500,7 +1500,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_histogram
 
-// @f4 0x14225e7d0
+// @f4 0x14225e7d0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:669
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_hitTest {
 // src: PC_PDB_2019 0x14225e7d0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)

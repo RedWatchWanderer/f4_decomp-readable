@@ -9,7 +9,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSReloadShaderI.h"
 
-// @f4 0x1428761e0
+// @f4 0x1428761e0  bsshader/shaders/BSDFCompositeShader.cpp:99
 
 
 
@@ -62,7 +62,7 @@ BSDFCompositeShader::BSDFCompositeShader() : BSShader("DFComposite")
                                                            0, 0, false);
 }
 
-// @f4 0x142b4d890
+// @f4 0x142b4d890  bsshader/shaders/BSDFCompositeShader.cpp:58
 namespace ns_init_bSSLRMipmapGeneration {
 // src: PC_PDB_2019 0x142b4d890: bSSLRMipmapGeneration. One definition, two functions: its dynamic initializer 0x142b4d890 and its atexit
 // destructor 0x142c0a880.

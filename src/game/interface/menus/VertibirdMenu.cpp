@@ -9,7 +9,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140be9460
+// @f4 0x140be9460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VertibirdMenu_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -31,7 +31,7 @@ bool VertibirdMenu_lambda_3917b636_operator_call(HandleOwner* owner, void** aHan
 }
 }   // namespace ns_VertibirdMenu_lambda_3917b636_operator_call
 
-// @f4 0x140be94b0
+// @f4 0x140be94b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VertibirdMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool VertibirdMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_VertibirdMenu_lambda_4b841932_operator_call
 
-// @f4 0x140be9740
+// @f4 0x140be9740  game/interface/menus/VertibirdMenu.cpp:58
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "Land" and 0.  src: STRING "Land"
@@ -60,7 +60,7 @@ void CallLand(void* target)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "Land", 0);
 }
 
-// @f4 0x140be9760
+// @f4 0x140be9760  game/interface/menus/VertibirdMenu.cpp:84
 namespace ns_VertibirdMenu_OnBeginFastTravel {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -79,7 +79,7 @@ void VertibirdMenu_OnBeginFastTravel()
 }
 }   // namespace ns_VertibirdMenu_OnBeginFastTravel
 
-// @f4 0x140be97b0
+// @f4 0x140be97b0  game/interface/menus/VertibirdMenu.cpp:92
 namespace ns_VertibirdMenu_OnEndFastTravel {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -93,7 +93,7 @@ void VertibirdMenu_OnEndFastTravel()
 }
 }   // namespace ns_VertibirdMenu_OnEndFastTravel
 
-// @f4 0x140be97f0
+// @f4 0x140be97f0  game/ai/AIProcess.h:1380
 namespace ns_VertibirdMenu_lambda_5766844a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -106,7 +106,7 @@ int VertibirdMenu_lambda_5766844a_operator_call(Target** slot)
 }
 }   // namespace ns_VertibirdMenu_lambda_5766844a_operator_call
 
-// @f4 0x140be9820
+// @f4 0x140be9820  game/ai/AIProcess.h:1395
 namespace ns_VertibirdMenu_lambda_7f167b6a_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -119,7 +119,7 @@ int VertibirdMenu_lambda_7f167b6a_operator_call(Target** slot)
 }
 }   // namespace ns_VertibirdMenu_lambda_7f167b6a_operator_call
 
-// @f4 0x140be9850
+// @f4 0x140be9850  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -130,7 +130,7 @@ bool VertibirdMenu_lambda_817ef81d_operator_call(unsigned int* apValue, void** a
 	return false;
 }
 
-// @f4 0x140be98d0
+// @f4 0x140be98d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VertibirdMenu_lambda_ab43bddc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -143,7 +143,7 @@ bool VertibirdMenu_lambda_ab43bddc_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_VertibirdMenu_lambda_ab43bddc_operator_call
 
-// @f4 0x140be9980
+// @f4 0x140be9980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VertibirdMenu_lambda_abbd7bd9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -156,7 +156,7 @@ bool VertibirdMenu_lambda_abbd7bd9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_VertibirdMenu_lambda_abbd7bd9_operator_call
 
-// @f4 0x140be99a0
+// @f4 0x140be99a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -168,7 +168,7 @@ bool VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl
 
-// @f4 0x140be99f0
+// @f4 0x140be99f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VertibirdMenu_lambda_a0ab6bad_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -188,7 +188,7 @@ bool VertibirdMenu_lambda_a0ab6bad_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_VertibirdMenu_lambda_a0ab6bad_operator_call
 
-// @f4 0x140be9a40
+// @f4 0x140be9a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -208,7 +208,7 @@ bool VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl
 
-// @f4 0x140be9ac0
+// @f4 0x140be9ac0  game/ai/AIProcess.h:1441
 namespace ns_VertibirdMenu_lambda_5513b457_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
@@ -239,7 +239,7 @@ uint32_t VertibirdMenu_lambda_5513b457_operator_call(const FormTypeFilter* filte
 }
 }   // namespace ns_VertibirdMenu_lambda_5513b457_operator_call
 
-// @f4 0x140be9b00
+// @f4 0x140be9b00  game/ai/AIProcess.h:1453
 namespace ns_VertibirdMenu_lambda_642c3c25_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -251,7 +251,7 @@ int VertibirdMenu_lambda_642c3c25_operator_call(void* apArg1)
 }
 }   // namespace ns_VertibirdMenu_lambda_642c3c25_operator_call
 
-// @f4 0x140be9b40
+// @f4 0x140be9b40  game/ai/AIProcess.h:1441
 namespace ns_VertibirdMenu_lambda_9f98d7c0_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -275,7 +275,7 @@ uint32_t VertibirdMenu_lambda_9f98d7c0_operator_call(Functor* self, Form** arEqu
 }
 }   // namespace ns_VertibirdMenu_lambda_9f98d7c0_operator_call
 
-// @f4 0x140be9b70
+// @f4 0x140be9b70  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_ctor {
 extern unsigned char g_pVertibirdMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

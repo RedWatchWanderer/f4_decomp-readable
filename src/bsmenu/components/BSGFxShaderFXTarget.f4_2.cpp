@@ -13,7 +13,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSGFxShaderFXTarget.h"
 
-// @f4 0x1420f1f40
+// @f4 0x1420f1f40  bsmenu/components/BSGFxShaderFXTarget.cpp:473
 
 struct GameColorData {
     float values[24];
@@ -60,7 +60,7 @@ void BSGFxShaderFXTarget::SetGameColors(const GameColorData& settings)
 }
 
 
-// @f4 0x1420f2360
+// @f4 0x1420f2360  bsmenu/components/BSGFxShaderFXTarget.cpp:253
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGFxShaderFXTarget_GetColorQuads {
 #define BSTARRAY_SPECIAL_MEMBERS

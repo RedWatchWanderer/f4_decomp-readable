@@ -8,7 +8,7 @@
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 
-// @f4 0x141312bb0
+// @f4 0x141312bb0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:500
 namespace ns_GameScript_CustomEventHandler_PreSave {
 // src: PDB 1.10.155
 extern "C" unsigned tls_index;
@@ -97,7 +97,7 @@ void GameScript::CustomEventHandler::PreSave(BSScript::IVMSaveLoadInterface& arS
 }
 }   // namespace ns_GameScript_CustomEventHandler_PreSave
 
-// @f4 0x141312cc0
+// @f4 0x141312cc0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:537
 namespace ns_GameScript_CustomEventHandler_SaveGame {
 // GameScript::CustomEventHandler::SaveGame: under CustomEventLock in the script memory context, saves the relay count
 // (capacity - free), then walks the relay map with the out-of-line SaveGame lambda (0x141315ae0) until it stops.
@@ -260,7 +260,7 @@ bool GameScript::CustomEventHandler::SaveGame(const BSScript::IVMSaveLoadInterfa
 }
 }   // namespace ns_GameScript_CustomEventHandler_SaveGame
 
-// @f4 0x1413131a0
+// @f4 0x1413131a0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:634
 namespace ns_GameScript_CustomEventHandler_CanReceiveCustomEvent {
 class BSFixedString
 {
@@ -418,7 +418,7 @@ bool CustomEventHandler::CanReceiveCustomEvent(const BSTSmartPointer<BSScript::O
 }
 }   // namespace ns_GameScript_CustomEventHandler_CanReceiveCustomEvent
 
-// @f4 0x141313570
+// @f4 0x141313570  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:677
 namespace ns_GameScript_CustomEventHandler_UnregisterForCustomEvent {
 // GameScript::CustomEventHandler::UnregisterForCustomEvent. Builds on another contributor's best_2 (2026-11-30): same
 // types, with the kit's MemoryManager.h, the combined `GetAt(..) && prelay` condition (puts the relay register's
@@ -628,7 +628,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_CustomEventHandler_UnregisterForCustomEvent
 
-// @f4 0x141313be0
+// @f4 0x141313be0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:103
 namespace ns_GameScript_Internal_CustomEventRelay_AddRelay {
 namespace BSCRC32
 {
@@ -983,7 +983,7 @@ void GameScript::Internal::CustomEventRelay::AddRelay(const BSFixedString& asEve
 }
 }   // namespace ns_GameScript_Internal_CustomEventRelay_AddRelay
 
-// @f4 0x141313dd0
+// @f4 0x141313dd0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:118
 namespace ns_GameScript_Internal_CustomEventRelay_RemoveRelay {
 // GameScript::Internal::CustomEventRelay::RemoveRelay: looks up the target set for an event name,
 // removes the destination object from it, and removes the event entry when the set becomes empty.
@@ -1219,7 +1219,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_Internal_CustomEventRelay_RemoveRelay
 
-// @f4 0x141314390
+// @f4 0x141314390  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:333
 namespace ns_GameScript_Internal_CustomEventRelay_Load {
 // Papyrus save game: reads a list of script names, each with the object type IDs
 // that were bound to it, rebuilds a name -> type-set map and hands it to the caller.
@@ -1710,7 +1710,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
 }
 }   // namespace ns_GameScript_Internal_CustomEventRelay_Load
 
-// @f4 0x141319d70
+// @f4 0x141319d70  bsscript/bsscripttypetraits.h:182
 namespace ns_BSScript_TypeTraits_BSScript_Variable_CreateVarFromValue {
 template <class T> inline void Swap_(T& a, T& b) { T t = a; a = b; b = t; }
 

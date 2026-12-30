@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x141c3a290
+// @f4 0x141c3a290  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:137
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 

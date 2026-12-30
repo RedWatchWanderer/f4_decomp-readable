@@ -18,7 +18,7 @@
 #include "types/ActorPackageData.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
-// @f4 0x140e21680
+// @f4 0x140e21680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool ActorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActorPackage_lambda_3917b636_operator_call
 
-// @f4 0x140e216d0
+// @f4 0x140e216d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool ActorPackage_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_ActorPackage_lambda_4b841932_operator_call
 
-// @f4 0x140e21720
+// @f4 0x140e21720  game/ai/ActorPackage.cpp:42
 namespace ns_ActorPackage_ctor {
 // A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSReadWriteLock {
@@ -85,7 +85,7 @@ ActorPackage::ActorPackage() : package(0), target(0), state(0), index(-1), start
 }
 }   // namespace ns_ActorPackage_ctor
 
-// @f4 0x140e217d0
+// @f4 0x140e217d0  game/ai/ActorPackage.cpp:115
 namespace ns_ActorPackage_Clear {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -153,7 +153,7 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
 }
 }   // namespace ns_ActorPackage_Clear
 
-// @f4 0x140e218b0
+// @f4 0x140e218b0  game/ai/ActorPackage.cpp:74
 namespace ns_ActorPackage_NullOut {
 // src: PC_PDB_2019 0x140e218b0 (declaration types; members are read and written at byte offsets)
 
@@ -224,7 +224,7 @@ void ActorPackage_NullOut(uint8_t* self)
 }
 }   // namespace ns_ActorPackage_NullOut
 
-// @f4 0x140e21b40
+// @f4 0x140e21b40  game/ai/ActorPackage.cpp:224
 struct VirtObj {
     virtual ~VirtObj();
 };
@@ -245,7 +245,7 @@ void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* next) {
     self->lock.Unlock();
 }
 
-// @f4 0x140e21bb0
+// @f4 0x140e21bb0  game/ai/ActorPackage.cpp:142
 struct Self {
     void* f000; void* f008;
     void* value;
@@ -257,7 +257,7 @@ void ActorPackage_StealInstanceData(Self* self)
     self->value = nullptr;
 }
 
-// @f4 0x140e21bc0
+// @f4 0x140e21bc0  game/ai/ActorPackage.cpp:147
 namespace ns_ActorPackage_GetProcedureExecState {
 class IProcedureTreeExecState;
 // Hands out a value.  src: reasoned name
@@ -282,7 +282,7 @@ void* ActorPackage::ActorPackage_GetProcedureExecState()
 }
 }   // namespace ns_ActorPackage_GetProcedureExecState
 
-// @f4 0x140e21be0
+// @f4 0x140e21be0  game/ai/ActorPackage.cpp:152
 namespace ns_ActorPackage_SetProcedureExecState {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -309,7 +309,7 @@ void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
 }
 }   // namespace ns_ActorPackage_SetProcedureExecState
 
-// @f4 0x140e21c00
+// @f4 0x140e21c00  game/ai/ActorPackage.cpp:158
 namespace ns_ActorPackage_ClearProcedureExecState {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -337,7 +337,7 @@ void ActorPackage::ActorPackage_ClearProcedureExecState(Arg* arg)
 }
 }   // namespace ns_ActorPackage_ClearProcedureExecState
 
-// @f4 0x140e21e90
+// @f4 0x140e21e90  game/ai/ActorPackage.cpp:283
 namespace ns_ActorPackage_LoadGame {
 struct BGSLoadFormBuffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
 struct TESPackage;struct LoadContext{void* a;void* b;};
@@ -371,7 +371,7 @@ void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
 }
 }   // namespace ns_ActorPackage_LoadGame
 
-// @f4 0x140e22180
+// @f4 0x140e22180  game/ai/ActorPackage.cpp:378
 namespace ns_ActorPackage_InitLoadGame {
 extern "C" {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -464,7 +464,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ActorPackage_InitLoadGame
 
-// @f4 0x140e222a0
+// @f4 0x140e222a0  game/ai/ActorPackage.cpp:420
 namespace ns_ActorPackage_FinishLoadGame {
 // addr: 0x140e222a0
 // src: public PDB 2019 name ActorPackage::FinishLoadGame at 0x140e222a0
@@ -563,7 +563,7 @@ void ActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 }
 }   // namespace ns_ActorPackage_FinishLoadGame
 
-// @f4 0x140e223b0
+// @f4 0x140e223b0  game/ai/ActorPackage.cpp:438
 namespace ns_ActorPackage_Revert {
 void ActorPackage_NullOut();
 
@@ -574,7 +574,7 @@ void ActorPackage_Revert(void)
 }
 }   // namespace ns_ActorPackage_Revert
 
-// @f4 0x140e223c0
+// @f4 0x140e223c0  game/ai/ActorPackage.cpp:194
 uint64_t TESPackage_QMaxSpeed(uint64_t);
 
 uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
@@ -589,7 +589,7 @@ uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
     return callResult1;
 }
 
-// @f4 0x140e223f0
+// @f4 0x140e223f0  game/ai/ActorPackage.cpp:204
 struct FlagSource
 {
     uint32_t flags;
@@ -622,7 +622,7 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
         target->value = source->value;
 }
 
-// @f4 0x140e22430
+// @f4 0x140e22430  game/ai/ActorPackage.cpp:447
 namespace ns_ActorPackage_SetPackage {
 extern "C" void ActorPackage_ClearPackage(void* self);
 
@@ -647,7 +647,7 @@ extern "C" void ActorPackage_SetPackage(ActorPackage* self, IProcedureTreeExecSt
 }
 }   // namespace ns_ActorPackage_SetPackage
 
-// @f4 0x140e22470
+// @f4 0x140e22470  game/ai/ActorPackage.cpp:460
 namespace ns_ActorPackage_ClearPackage {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -697,7 +697,7 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecS
 }
 }   // namespace ns_ActorPackage_ClearPackage
 
-// @f4 0x140e22530
+// @f4 0x140e22530  game/ai/ActorPackage.cpp:48
 namespace ns_ActorPackage_SetPackageData {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 
@@ -731,7 +731,7 @@ extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData
 }
 }   // namespace ns_ActorPackage_SetPackageData
 
-// @f4 0x140e225b0
+// @f4 0x140e225b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorPackage_lambda_9bfaca6e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -744,7 +744,7 @@ bool ActorPackage_lambda_9bfaca6e_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActorPackage_lambda_9bfaca6e_operator_call
 
-// @f4 0x140e22630
+// @f4 0x140e22630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorPackage_lambda_e07cc133_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -757,7 +757,7 @@ bool ActorPackage_lambda_e07cc133_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActorPackage_lambda_e07cc133_operator_call
 
-// @f4 0x140e226c0
+// @f4 0x140e226c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackage_lambda_97dfe37c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -770,7 +770,7 @@ bool ActorPackage_lambda_97dfe37c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorPackage_lambda_97dfe37c_operator_call
 
-// @f4 0x140e226e0
+// @f4 0x140e226e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackage_lambda_97dfe37c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -782,7 +782,7 @@ bool ActorPackage_lambda_97dfe37c_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActorPackage_lambda_97dfe37c_helper_func_cdecl
 
-// @f4 0x140e22730
+// @f4 0x140e22730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackage_lambda_78c3d3c0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -802,7 +802,7 @@ bool ActorPackage_lambda_78c3d3c0_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_ActorPackage_lambda_78c3d3c0_operator_call
 
-// @f4 0x140e22780
+// @f4 0x140e22780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackage_lambda_78c3d3c0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -822,7 +822,7 @@ bool ActorPackage_lambda_78c3d3c0_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_ActorPackage_lambda_78c3d3c0_helper_func_cdecl
 
-// @f4 0x142aa76b0
+// @f4 0x142aa76b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage();
@@ -842,7 +842,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
 
-// @f4 0x142aa76e0
+// @f4 0x142aa76e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -851,7 +851,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa76f0
+// @f4 0x142aa76f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage();
 void atexit_atonexit(void (*cleanup)());
@@ -863,7 +863,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackage
 
-// @f4 0x142aa7700
+// @f4 0x142aa7700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage();
 void atexit_atonexit(void (*cleanup)());
@@ -875,7 +875,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackage
 
-// @f4 0x142aa7710
+// @f4 0x142aa7710  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage();
 void atexit_atonexit(void (*cleanup)());
@@ -887,7 +887,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage
 
-// @f4 0x142aa7720
+// @f4 0x142aa7720  shared/ai/BGSProcedure.h:361
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
 extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
 void BSFixedString_ctor(void*);
@@ -901,7 +901,7 @@ void init_BGSProcedureTyped_ProcedureTypeName_ActorPackage()
 }
 }   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage
 
-// @f4 0x142aa7740
+// @f4 0x142aa7740  shared/ai/BGSTypedItem.h:57
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -913,7 +913,7 @@ void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeNam
     atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage);
 }
 
-// @f4 0x142aa7760
+// @f4 0x142aa7760  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorPackage {
 extern float DEG_1_ActorPackage;
 extern float real_41700000;
@@ -925,7 +925,7 @@ void init_DEG_15_ActorPackage()
 }
 }   // namespace ns_init_DEG_15_ActorPackage
 
-// @f4 0x142aa7780
+// @f4 0x142aa7780  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActorPackage {
 extern float DEG_TO_RAD_ActorPackage;
 extern float DEG_1_ActorPackage;
@@ -936,7 +936,7 @@ void init_DEG_1_ActorPackage()
 }
 }   // namespace ns_init_DEG_1_ActorPackage
 
-// @f4 0x142aa77a0
+// @f4 0x142aa77a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -945,7 +945,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorPackage, 0);
 }
 
-// @f4 0x142aa77b0
+// @f4 0x142aa77b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage {
 extern float fHk2BSScaleSC_ActorPackage;
 extern float fBS2HkScaleSC_ActorPackage;
@@ -957,7 +957,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActorPackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage
 
-// @f4 0x142aa77d0
+// @f4 0x142aa77d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage {
 extern float DEG_15_ActorPackage;
 extern float fMaxAngleToConsiderForwardC_ActorPackage;
@@ -968,7 +968,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage
 
-// @f4 0x142aa77f0
+// @f4 0x142aa77f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorPackage {
 extern float DEG_1_ActorPackage;
 extern float fSmallAngleS_ActorPackage;
@@ -979,7 +979,7 @@ void init_Movement_Constants_fSmallAngleS_ActorPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorPackage
 
-// @f4 0x142aa7810
+// @f4 0x142aa7810  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorPackage {
 extern float DEG_1_ActorPackage;
 extern float fSmallAngleSpeedS_ActorPackage;
@@ -990,7 +990,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorPackage
 
-// @f4 0x142aa7830
+// @f4 0x142aa7830  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_ActorPackage;
 extern float vBS2HkScaleSC_ActorPackage;
 extern float vBS2HkScaleSC_m128_f32_1_ActorPackage;
@@ -1003,7 +1003,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActorPackage()
 	vBS2HkScaleSC_m128_f32_2_ActorPackage = fBS2HkScaleSC_ActorPackage;
 }
 
-// @f4 0x142aa7860
+// @f4 0x142aa7860  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorPackage {
 extern float fHk2BSScaleSC_ActorPackage;
 extern float vHk2BSScaleSC_ActorPackage;

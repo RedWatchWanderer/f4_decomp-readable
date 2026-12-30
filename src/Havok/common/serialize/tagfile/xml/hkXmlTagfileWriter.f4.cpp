@@ -14,7 +14,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkFloatParseUtil.h"
 
-// @f4 0x1417f0bb0
+// @f4 0x1417f0bb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:732
 namespace ns_hkXmlTagfileWriter_save {
 // src: PC_PDB_2019 0x1417f0bb0
 
@@ -129,7 +129,7 @@ hkResult hkXmlTagfileWriter::save(hkDataObject const& obj, hkStreamWriter* strea
 }
 }   // namespace ns_hkXmlTagfileWriter_save
 
-// @f4 0x1417f1d00
+// @f4 0x1417f1d00  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:388
 namespace ns_Context_ctor {
 // src: PC_PDB_2019 0x1417f1d00
 // `anonymous namespace'::Context::Context (Havok/Common/Serialize/Tagfile/Xml/hkXmlTagfileWriter.cpp): the XML tagfile
@@ -180,7 +180,7 @@ namespace
 }
 }   // namespace ns_Context_ctor
 
-// @f4 0x1417f1df0
+// @f4 0x1417f1df0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:189
 namespace ns_SeenObjects_ctor {
 class hkTagfileWriter
 {
@@ -236,7 +236,7 @@ SeenObjects::SeenObjects(hkTagfileWriter::AddDataObjectListener* listener)
 }
 }   // namespace ns_SeenObjects_ctor
 
-// @f4 0x1417f2570
+// @f4 0x1417f2570  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:309
 namespace ns_SeenObjects_addClass {
 
 template <typename Ops, typename Alloc = hkContainerHeapAllocator>
@@ -312,7 +312,7 @@ void TagfileCollector::collectClass(const hkDataClass& k) {
 }
 }   // namespace ns_SeenObjects_addClass
 
-// @f4 0x1417f27a0
+// @f4 0x1417f27a0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:293
 namespace ns_SeenObjects_callListenerAndCache {
 // src: Havok SDK (hkDataObject.h): identifies a data object
 struct hkDataObject_Handle {
@@ -459,7 +459,7 @@ hkDataObject SeenObjects::callListenerAndCache(const hkDataObject& object)
 }  // namespace
 }   // namespace ns_SeenObjects_callListenerAndCache
 
-// @f4 0x1417f38b0
+// @f4 0x1417f38b0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:231
 namespace ns_SeenObjects_scanObjectMembers {
 class hkTypeManager {
 public:
@@ -630,7 +630,7 @@ void XmlCollector::collect(const hkDataObject& obj) {
 }
 }   // namespace ns_SeenObjects_scanObjectMembers
 
-// @f4 0x1417f3eb0
+// @f4 0x1417f3eb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:392
 namespace ns_Context_writeClass {
 struct Type {
   int subType;
@@ -719,7 +719,7 @@ void Context_writeClass(Context &indent, const hkDataClass &k,
 }
 }   // namespace ns_Context_writeClass
 
-// @f4 0x1417f41e0
+// @f4 0x1417f41e0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:684
 namespace ns_Context_writeFile {
 class hkDataWorld;
 
@@ -917,7 +917,7 @@ void Context::writeFile(const hkDataObject& topObj, hkStreamWriter* stream)
 }
 }   // namespace ns_Context_writeFile
 
-// @f4 0x1417f4540
+// @f4 0x1417f4540  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:457
 struct XmlWriterOptions { bool verbose,writeFloatsAsHex; };
 class Context { public: void writeFloat(hkOstream&,float); };
 // src: PC_PDB_2019 0x1417f4540
@@ -939,7 +939,7 @@ void Context::writeFloat(hkOstream& os,float r) {
     os.write(s.cString(),s.getLength());
 }
 
-// @f4 0x1417f4790
+// @f4 0x1417f4790  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:632
 namespace ns_Context_writeObjectMembers {
 class hkTypeManager {
 public:
@@ -1075,7 +1075,7 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
 }
 }   // namespace ns_Context_writeObjectMembers
 
-// @f4 0x1417f4a30
+// @f4 0x1417f4a30  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:487
 namespace ns_Context_writeReals {
 
 class hkTagfileWriter

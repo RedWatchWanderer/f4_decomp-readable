@@ -2,17 +2,17 @@
 #include "f4_common.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df2f90
+// @f4 0x141df2f90  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:88
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpRagdollLimitsDataAtoms() {
 }
 
-// @f4 0x141df2fa0
+// @f4 0x141df2fa0  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:94
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRagdollLimitsDataAtoms() {
 }
 
-// @f4 0x141df2fb0
+// @f4 0x141df2fb0  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:142
 extern uint8_t hkpRagdollLimitsData_vftable[];
 extern void hkpRagdollLimitsData_setConeLimitStabilization(uint64_t, uint8_t);
 extern void hkpConstraintData_ctor(void);
@@ -29,7 +29,7 @@ void finishLoadedObjecthkpRagdollLimitsData(uint64_t *p,int finishing)
   return;
 }
 
-// @f4 0x141df3000
+// @f4 0x141df3000  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:148
 namespace ns_cleanupLoadedObjecthkpRagdollLimitsData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkpRagdollLimitsData(hkpRagdollLimitsData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollLimitsData
 
-// @f4 0x141df3010
+// @f4 0x141df3010  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:152
 namespace ns_getVtablehkpRagdollLimitsData {
 
 class hkpConstraintData
@@ -73,7 +73,7 @@ void* getVtablehkpRagdollLimitsData()
 }
 }   // namespace ns_getVtablehkpRagdollLimitsData
 
-// @f4 0x142b09260
+// @f4 0x142b09260  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:78
 extern char hkpRagdollLimitsDataAtomsClass[];
 extern char str_hkpRagdollLimitsDataAtoms[];
 extern char hkpRagdollLimitsDataAtomsEnums[];
@@ -85,7 +85,7 @@ void init_hkpRagdollLimitsDataAtomsClass()
 	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, str_hkpRagdollLimitsDataAtoms, 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b092d0
+// @f4 0x142b092d0  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:132
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -107,7 +107,7 @@ void init_hkpRagdollLimitsDataClass()
                   0xf0, 0, 0, 0, 0, &hkpRagdollLimitsDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09340
+// @f4 0x142b09340  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:174
 namespace ns_init_hkpRagdollLimitsDataTypeInfo {
 void finishLoadedObjecthkpRagdollLimitsData(void* object);
 void cleanupLoadedObjecthkpRagdollLimitsData(void* object);

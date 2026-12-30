@@ -5,7 +5,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a78980
+// @f4 0x141a78980  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:72
 struct hkEmptyArray
 {
     hkEmptyArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
@@ -33,7 +33,7 @@ void finishLoadedObjecthkbBindable(void* p, int finishing)
     new (p) hkbBindable(flag);
 }
 
-// @f4 0x141a789b0
+// @f4 0x141a789b0  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:78
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -48,7 +48,7 @@ void cleanupLoadedObjecthkbBindable(Object* p)
     p->vf0(0);
 }
 
-// @f4 0x141a789c0
+// @f4 0x141a789c0  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:82
 extern unsigned char hkbBindable_vftable[];
 
 void* getVtablehkbBindable()
@@ -56,14 +56,14 @@ void* getVtablehkbBindable()
     return hkbBindable_vftable;
 }
 
-// @f4 0x141a789d0
+// @f4 0x141a789d0  Havok/behavior/behavior/node/hkbBindable.h:35
 // src: PC_PDB_2019 0x141a789d0  static void* hkbBindable::operator new(unsigned __int64, void* p)
 void* hkbBindable_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae8640
+// @f4 0x142ae8640  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:62
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

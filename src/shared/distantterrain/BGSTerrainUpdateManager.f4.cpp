@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/BGSTerrainNode.h"
 
-// @f4 0x1407c8ee0
+// @f4 0x1407c8ee0  shared/distantterrain/BGSTerrainUpdateManager.cpp:566
 namespace ns_BGSQueuedObjectDowngrade_ctor {
 
 struct BlockHandle { BlockHandle() : p(0) {} void* p; };
@@ -40,7 +40,7 @@ BGSQueuedObjectDowngrade::BGSQueuedObjectDowngrade(BGSTerrainNode* apNode)
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_ctor
 
-// @f4 0x1407c96b0
+// @f4 0x1407c96b0  shared/distantterrain/BGSTerrainUpdateManager.cpp:131
 namespace ns_BGSTerrainUpdateManager_RequestObjectExistence {
 class BGSTerrainNode;
 class BGSDistantObjectBlock;

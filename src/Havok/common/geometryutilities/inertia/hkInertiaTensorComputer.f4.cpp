@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417668e0
+// @f4 0x1417668e0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:712
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")
@@ -137,7 +137,7 @@ hkResult hkInertiaTensorComputer::computeCylinderVolumeMassProperties(const hkVe
 #pragma pop_macro("hkSse_signMask")
 #pragma pop_macro("s_alloc")
 
-// @f4 0x1417671b0
+// @f4 0x1417671b0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:824
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkInertiaTensorComputer_computeGeometrySurfaceMassProperties {
 // src: Havok 2013.2 Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp (computeGeometrySurfaceMassProperties)

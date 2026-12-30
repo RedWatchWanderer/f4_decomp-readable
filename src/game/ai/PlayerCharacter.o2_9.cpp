@@ -10,7 +10,7 @@
 #include "types/ExteriorCellLoader.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x140ec5440
+// @f4 0x140ec5440  game/ai/PlayerCharacter.cpp:3653
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

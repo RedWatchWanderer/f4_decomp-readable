@@ -55,7 +55,7 @@
 #include "types/NiTriShape.h"
 #include "types/NiControllerSequence.h"
 
-// @f4 0x1403ac5d0
+// @f4 0x1403ac5d0  shared/tesforms/world/TESObjectCELL.cpp:766
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CELLJobs_PostRenderUpdateJob {
@@ -384,7 +384,7 @@ void CELLJobs::PostRenderUpdateJob(void* apData) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ba3c0
+// @f4 0x1403ba3c0  shared/tesforms/world/TESObjectCELL.cpp:7274
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -569,7 +569,7 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1403c8e70
+// @f4 0x1403c8e70  shared/tesforms/world/TESObjectCELL.cpp:6583
 namespace ns_TESObjectCELL_lambda_0bbbdb01_operator_call {
 class BaseExtraList;
 class TESObjectREFR;
@@ -857,7 +857,7 @@ void lambda_0bbbdb01fe527af4f8a3021ca0316068::operator()(bool aOnlyCheckStatic) 
 }
 }   // namespace ns_TESObjectCELL_lambda_0bbbdb01_operator_call
 
-// @f4 0x1403cc5c0
+// @f4 0x1403cc5c0  shared/tesforms/world/TESObjectCELL.cpp:15473
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_lambda_0693e0c7_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

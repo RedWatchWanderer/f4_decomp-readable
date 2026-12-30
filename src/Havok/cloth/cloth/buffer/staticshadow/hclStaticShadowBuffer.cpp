@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141fae280
+// @f4 0x141fae280  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBuffer.cpp:17
 namespace ns_hclStaticShadowBuffer_ctor {
 struct hclStaticShadowBuffer;
 struct hclStaticShadowBufferDefinition;
@@ -100,7 +100,7 @@ hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis,
 }
 }   // namespace ns_hclStaticShadowBuffer_ctor
 
-// @f4 0x141fae340
+// @f4 0x141fae340  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBuffer.cpp:47
 extern const char hclStaticShadowBuffer_vftable[];
 void hclBuffer_dtor(DispatchObject* self);
 
@@ -110,7 +110,7 @@ void hclStaticShadowBuffer_dtor(DispatchObject* self)
     hclBuffer_dtor(self);
 }
 
-// @f4 0x141fae350
+// @f4 0x141fae350  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBuffer.h:22
 namespace ns_hclStaticShadowBuffer_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

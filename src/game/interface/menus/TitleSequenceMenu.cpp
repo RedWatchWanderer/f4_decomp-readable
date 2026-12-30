@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412b4c50
+// @f4 0x1412b4c50  game/interface/menus/TitleSequenceMenu.cpp:26
 class __declspec(novtable) SWFToCodeFunctionHandler {
 public:
     virtual void RegisterFunctions() = 0;
@@ -62,7 +62,7 @@ TitleSequenceMenu::TitleSequenceMenu()
     field64 = 10;
 }
 
-// @f4 0x1412b4f00
+// @f4 0x1412b4f00  game/interface/menus/TitleSequenceMenu.cpp:83
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
@@ -77,7 +77,7 @@ void TitleSequenceMenu_StartSequence(char* arSequenceName)
     etMemContextS = value1;
 }
 
-// @f4 0x1412b5040
+// @f4 0x1412b5040  game/interface/menus/TitleSequenceMenu.cpp:21
 char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
@@ -92,7 +92,7 @@ void TitleSequenceMenuUtils_StartSequence(char* arString)
     etMemContextS = value1;
 }
 
-// @f4 0x1412b50a0
+// @f4 0x1412b50a0  bsmenu/tmenufactory.h:39
 struct UI;
 struct UIPool;
 struct Menu;

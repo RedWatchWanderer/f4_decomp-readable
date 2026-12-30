@@ -6,7 +6,7 @@
 #include "types/CombatUtilities.h"
 #include "types/CombatAIFormulas.h"
 
-// @f4 0x14123d8f0
+// @f4 0x14123d8f0  game/ai/combat/CombatAIFormulas_Magic.cpp:50
 
 
 namespace BSRandom {

@@ -8,7 +8,7 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x1407ee5b0
+// @f4 0x1407ee5b0  shared/radiant story/BGSStoryManager.cpp:50
 namespace ns_BGSStoryManager_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -102,7 +102,7 @@ BGSStoryManager::BGSStoryManager() : pRoot(0), pVisitor(0), iNextQueryID(1), pLo
 }
 }   // namespace ns_BGSStoryManager_ctor
 
-// @f4 0x1407eebe0
+// @f4 0x1407eebe0  shared/radiant story/BGSStoryManager.cpp:181
 namespace ns_BGSStoryManager_AddLogEntry {
 class BGSStoryEvent { public: unsigned eventID, eventIndex; };
 class BGSRegisteredStoryEvent;
@@ -235,14 +235,14 @@ void BGSStoryManager::AddLogEntry(LOG_ENTRY_TYPE aeType, const BGSStoryEvent *ap
 }
 }   // namespace ns_BGSStoryManager_AddLogEntry
 
-// @f4 0x142a6b050
+// @f4 0x142a6b050  shared/radiant story/BGSStoryManager.cpp:28
 namespace ns_init_bEnableStoryManagerLogging {
 // src: PC_PDB_2019 0x142a6b050: bEnableStoryManagerLogging. One definition, two functions: its dynamic initializer 0x142a6b050 and its atexit
 // destructor 0x142bc1fd0.
 SettingT<INIPrefSettingCollection> bEnableStoryManagerLogging("bEnableStoryManagerLogging:General", false);
 }   // namespace ns_init_bEnableStoryManagerLogging
 
-// @f4 0x142a6b130
+// @f4 0x142a6b130  shared/radiant story/BGSStoryManager.cpp:29
 namespace ns_init_iStoryManagerLoggingEvent {
 // src: PC_PDB_2019 0x142a6b130: iStoryManagerLoggingEvent. One definition, two functions: its dynamic initializer 0x142a6b130 and its atexit
 // destructor 0x142bc2010.

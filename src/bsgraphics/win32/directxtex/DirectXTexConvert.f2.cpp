@@ -4,7 +4,7 @@
 #include <math.h>
 #include <algorithm>
 
-// @f4 0x141d44bb0
+// @f4 0x141d44bb0  bsgraphics/win32/directxtex/DirectXTexConvert.cpp:1640
 extern "C" const float g_fEncodeGamma22[257];
 
 // src: PC_PDB_2019 0x141d44bb0

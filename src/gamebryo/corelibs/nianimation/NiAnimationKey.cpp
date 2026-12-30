@@ -8,13 +8,13 @@
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c2bf80
+// @f4 0x141c2bf80  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:65
 int NiAnimationKey_CreateFromStream()
 {
     return 0;
 }
 
-// @f4 0x141c2bf90
+// @f4 0x141c2bf90  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:72
 // The object reached through the owner has a vtable; its sixth virtual method
 // accumulates a value derived from the two arguments and returns the delta.
 struct AccumTarget {
@@ -35,7 +35,7 @@ void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
     target->total += delta;
 }
 
-// @f4 0x141c2bfd0
+// @f4 0x141c2bfd0  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:84
 struct NiStream
 {
     uint8_t unknown000[0x3a0];
@@ -49,13 +49,13 @@ void NiAnimationKey_SaveBinary(NiStream& object, NiAnimationKey* context)
     vo->total += value;
 }
 
-// @f4 0x141c2c060
+// @f4 0x141c2c060  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:122
 // Does nothing (an empty override or callback).
 void NiAnimationKey_FillDerivedVals()
 {
 }
 
-// @f4 0x141c2c610
+// @f4 0x141c2c610  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:129
 namespace ns_NiAnimationKey_OkayToInsert {
 // Base of every animation keyframe: keys of one type are stored back to back,
 // each ucSize bytes long, starting with the key time.
@@ -95,7 +95,7 @@ bool NiAnimationKey::OkayToInsert(float fTime, NiAnimationKey const* pkKeys,
 }
 }   // namespace ns_NiAnimationKey_OkayToInsert
 
-// @f4 0x141c2c670
+// @f4 0x141c2c670  gamebryo/corelibs/nianimation/NiEulerRotKey.inl:17
 namespace ns_NiEulerRotKey_ctor {
 struct NiQuaternion
 {
@@ -137,7 +137,7 @@ NiEulerRotKey::NiEulerRotKey() : m_fPad(-1.0f), m_kRot(0.0f, 0.0f, 0.0f, 0.0f)
 }
 }   // namespace ns_NiEulerRotKey_ctor
 
-// @f4 0x141c2c6d0
+// @f4 0x141c2c6d0  gamebryo/corelibs/nianimation/NiRotKey.inl:21
 namespace ns_NiRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
@@ -186,7 +186,7 @@ void* NiEulerRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x141c2c840
+// @f4 0x141c2c840  gamebryo/corelibs/nianimation/NiEulerRotKey.inl:74
 namespace ns_NiEulerRotKey_Initialize {
 extern "C" unsigned char NiAnimationKey_ms_keysizes[];
 

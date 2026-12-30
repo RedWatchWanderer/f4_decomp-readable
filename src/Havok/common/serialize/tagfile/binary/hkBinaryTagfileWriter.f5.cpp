@@ -5,7 +5,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkStridedBasicArray.h"
 
-// @f4 0x1417e82c0
+// @f4 0x1417e82c0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:334
 namespace ns_Writer_worthWriting_hkDataArray_Value {
 class hkTypeManager
 {
@@ -164,7 +164,7 @@ template unsigned int Writer::worthWriting(const hkDataArray_Value&);
 }
 }   // namespace ns_Writer_worthWriting_hkDataArray_Value
 
-// @f4 0x1417e8440
+// @f4 0x1417e8440  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:334
 namespace ns_Writer_worthWriting_hkDataObject_Value {
 class hkTypeManager
 {

@@ -39,7 +39,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSInputDeviceManager.h"
 
-// @f4 0x140efb120
+// @f4 0x140efb120  game/ai/PlayerCharacter_Combat.cpp:1746
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1045,7 +1045,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140efce90
+// @f4 0x140efce90  game/ai/PlayerCharacter_Combat.cpp:687
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_UseAmmo {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1285,7 +1285,7 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
 }   // namespace ns_PlayerCharacter_UseAmmo
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140f00900
+// @f4 0x140f00900  game/ai/PlayerCharacter_Combat.cpp:1532
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor {
 
 // NiPoint3::ZERO

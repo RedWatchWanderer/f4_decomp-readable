@@ -4,7 +4,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c2c970
+// @f4 0x141c2c970  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:100
 void NiInterpolator_CopyMembers();
 
 void NiKeyBasedInterpolator_CopyMembers(void)
@@ -13,7 +13,7 @@ void NiKeyBasedInterpolator_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c2c980
+// @f4 0x141c2c980  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:109
 void NiInterpolator_LoadBinary();
 
 void NiKeyBasedInterpolator_LoadBinary(void)
@@ -22,7 +22,7 @@ void NiKeyBasedInterpolator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c2c990
+// @f4 0x141c2c990  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:114
 // src: PC_PDB_2019 0x141c2c990
 
 // src: PC_PDB_2019 0x141c2bce0
@@ -44,7 +44,7 @@ void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
     NiInterpolator::LinkObject(kStream);
 }
 
-// @f4 0x141c2c9a0
+// @f4 0x141c2c9a0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:119
 void NiInterpolator_RegisterStreamables();
 
 void NiKeyBasedInterpolator_RegisterStreamables(void)
@@ -53,7 +53,7 @@ void NiKeyBasedInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c2c9b0
+// @f4 0x141c2c9b0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:124
 void NiInterpolator_SaveBinary();
 
 void NiKeyBasedInterpolator_SaveBinary(void)
@@ -62,7 +62,7 @@ void NiKeyBasedInterpolator_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c2c9c0
+// @f4 0x141c2c9c0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:129
 void NiInterpolator_IsEqual();
 
 void NiKeyBasedInterpolator_IsEqual(void)
@@ -71,7 +71,7 @@ void NiKeyBasedInterpolator_IsEqual(void)
     return;
 }
 
-// @f4 0x141c2c9d0
+// @f4 0x141c2c9d0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:30
 namespace ns_NiKeyBasedInterpolator_dtor {
 struct NiKeyBasedInterpolator {
     void* m_value;
@@ -82,7 +82,7 @@ extern "C" void NiInterpolator_dtor(NiKeyBasedInterpolator*);
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* self) { self->m_value = &NiKeyBasedInterpolator_vftable; NiInterpolator_dtor(self); }
 }   // namespace ns_NiKeyBasedInterpolator_dtor
 
-// @f4 0x141c2c9f0
+// @f4 0x141c2c9f0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:35
 namespace ns_NiKeyBasedInterpolator_GetAllocatedSize {
 // Returns the number of bytes the keys of one channel of a key-based interpolator occupy.
 
@@ -190,7 +190,7 @@ uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t usChannel) const
 }
 }   // namespace ns_NiKeyBasedInterpolator_GetAllocatedSize
 
-// @f4 0x141c2caa0
+// @f4 0x141c2caa0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:58
 // The address of one key: the channel's key array (slot 0x40) plus the index times the channel's key size (slot
 // 0x41, read first).
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -277,7 +277,7 @@ uint8_t* KeyOwner::NiKeyBasedInterpolator_GetKeyAt(uint32_t index, uint16_t chan
     return unknown200(channel) + index * keySize;
 }
 
-// @f4 0x141c2cb00
+// @f4 0x141c2cb00  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:76
 namespace ns_NiKeyBasedInterpolator_FillDerivedValues {
 class NiKeyBasedInterpolator
 {
@@ -365,7 +365,7 @@ int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t us
 }
 }   // namespace ns_NiKeyBasedInterpolator_FillDerivedValues
 
-// @f4 0x141c2cbc0
+// @f4 0x141c2cbc0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:67
 struct Iface {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
     virtual uint32_t Get1e8(uint16_t id);
@@ -383,7 +383,7 @@ uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* a, uint32_t* b, u
     return self->Get200(id);
 }
 
-// @f4 0x141c2cc50
+// @f4 0x141c2cc50  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:26
 namespace ns_NiKeyBasedInterpolator_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiKeyBasedInterpolator_vftable[];
@@ -405,7 +405,7 @@ CombatInventoryItem* CombatInventoryItem::NiKeyBasedInterpolator_ctor()
 }
 }   // namespace ns_NiKeyBasedInterpolator_ctor
 
-// @f4 0x141c2cc80
+// @f4 0x141c2cc80  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:150
 // Vertex data provider: per-channel count, format, data and stride.
 class VertexSource
 {
@@ -550,7 +550,7 @@ NiKeyBasedInterpolator* NiKeyBasedInterpolator::NiKeyBasedInterpolator_scalar_de
 }
 }   // namespace ns_NiKeyBasedInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c2cf60
+// @f4 0x141c2cf60  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.h:36
 namespace ns_NiKeyBasedInterpolator_GetRTTI {
 extern const NiRTTI NiKeyBasedInterpolator_ms_RTTI;
 
@@ -566,7 +566,7 @@ const NiRTTI* NiKeyBasedInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiKeyBasedInterpolator_GetRTTI
 
-// @f4 0x142af11a0
+// @f4 0x142af11a0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiKeyBasedInterpolator_ms_RTTI;

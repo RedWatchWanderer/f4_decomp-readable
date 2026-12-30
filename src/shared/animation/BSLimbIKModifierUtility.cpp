@@ -10,7 +10,7 @@
 #include "shared/RegistryKey.h"
 #include "types/bhkWorld.h"
 
-// @f4 0x14081c330
+// @f4 0x14081c330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLimbIKModifierUtility_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -30,7 +30,7 @@ bool BSLimbIKModifierUtility_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_3917b636_operator_call
 
-// @f4 0x14081c380
+// @f4 0x14081c380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLimbIKModifierUtility_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool BSLimbIKModifierUtility_lambda_4b841932_operator_call(void* context, Manage
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_4b841932_operator_call
 
-// @f4 0x14081c3d0
+// @f4 0x14081c3d0  shared/animation/BSLimbIKModifierUtility.cpp:30
 namespace ns_BSLimbIKModifierUtilityCastInfo_ctor {
 struct BSLimbIKModifierUtilityCastInfo
 {
@@ -72,7 +72,7 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo_ctor(BSLimbIKMo
 }
 }   // namespace ns_BSLimbIKModifierUtilityCastInfo_ctor
 
-// @f4 0x14081c420
+// @f4 0x14081c420  shared/animation/BSLimbIKModifierUtility.cpp:44
 namespace ns_BSLimbIKModifierUtilityCastInfo_SetCastInfo {
 struct Resource;
 
@@ -163,7 +163,7 @@ bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInf
 }
 }   // namespace ns_BSLimbIKModifierUtilityCastInfo_SetCastInfo
 
-// @f4 0x14081c4f0
+// @f4 0x14081c4f0  shared/animation/BSLimbIKModifierUtility.cpp:89
 namespace ns_BSLimbIKModifierUtility_ctor {
 // The limb IK modifier utility's virtual table.
 extern const void* const BSLimbIKModifierUtility_vftable[];
@@ -200,7 +200,7 @@ BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(BSLimbIKModifierUtility* o
 }
 }   // namespace ns_BSLimbIKModifierUtility_ctor
 
-// @f4 0x14081c570
+// @f4 0x14081c570  shared/animation/BSLimbIKModifierUtility.cpp:100
 namespace ns_BSLimbIKModifierUtility_GetConversionScaleImpl {
 extern float fHk2BSScaleSC_BSLimbIKModifierUtility;  // a float setting or constant
 
@@ -211,7 +211,7 @@ float BSLimbIKModifierUtility_GetConversionScaleImpl()
 }
 }   // namespace ns_BSLimbIKModifierUtility_GetConversionScaleImpl
 
-// @f4 0x14081c580
+// @f4 0x14081c580  shared/animation/BSLimbIKModifierUtility.cpp:113
 namespace ns_BSLimbIKModifierUtility_ConstructPickCacheImpl {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -272,7 +272,7 @@ Status BSLimbIKModifierUtility::ConstructPickCacheImpl(BSLimbIKModifierUtilityCa
 }
 }   // namespace ns_BSLimbIKModifierUtility_ConstructPickCacheImpl
 
-// @f4 0x14081c8a0
+// @f4 0x14081c8a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLimbIKModifierUtility_lambda_962ca6bc_operator_call {
 class RegistryItem;
 
@@ -292,7 +292,7 @@ bool BSLimbIKModifierUtility_lambda_962ca6bc_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_962ca6bc_operator_call
 
-// @f4 0x14081c920
+// @f4 0x14081c920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLimbIKModifierUtility_lambda_fa563f56_operator_call {
 class RegistryItem;
 
@@ -312,7 +312,7 @@ bool BSLimbIKModifierUtility_lambda_fa563f56_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_fa563f56_operator_call
 
-// @f4 0x14081c9f0
+// @f4 0x14081c9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLimbIKModifierUtility_lambda_81b1d30c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -332,7 +332,7 @@ bool BSLimbIKModifierUtility_lambda_81b1d30c_operator_call(void* context, Manage
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_81b1d30c_operator_call
 
-// @f4 0x14081ca40
+// @f4 0x14081ca40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLimbIKModifierUtility_lambda_81b1d30c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -352,7 +352,7 @@ bool BSLimbIKModifierUtility_lambda_81b1d30c_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_81b1d30c_helper_func_cdecl
 
-// @f4 0x14081cac0
+// @f4 0x14081cac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLimbIKModifierUtility_lambda_654da1c9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -364,7 +364,7 @@ bool BSLimbIKModifierUtility_lambda_654da1c9_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BSLimbIKModifierUtility_lambda_654da1c9_operator_call
 
-// @f4 0x14081cae0
+// @f4 0x14081cae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLimbIKModifierUtility_lambda_654da1c9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -457,7 +457,7 @@ void* BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor(BSLimbIKModifierUtili
 }
 }   // namespace ns_BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor
 
-// @f4 0x142a6c890
+// @f4 0x142a6c890  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility();
 int atexit_atonexit(void (*callback)());
@@ -475,7 +475,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimb
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSLimbIKModifierUtility);
 }
 
-// @f4 0x142a6c8c0
+// @f4 0x142a6c8c0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -483,7 +483,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a6c8d0
+// @f4 0x142a6c8d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
@@ -493,7 +493,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility
 
-// @f4 0x142a6c8e0
+// @f4 0x142a6c8e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
@@ -503,7 +503,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimb
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility
 
-// @f4 0x142a6c8f0
+// @f4 0x142a6c8f0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
 
@@ -511,7 +511,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModif
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility);
 }
 
-// @f4 0x142a6c900
+// @f4 0x142a6c900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
@@ -521,7 +521,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifie
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility
 
-// @f4 0x142a6c910
+// @f4 0x142a6c910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility;
 void* atexit_atonexit(void*);
@@ -531,7 +531,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtili
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility
 
-// @f4 0x142a6c920
+// @f4 0x142a6c920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSLimbIKModifierUtility {
 extern float DEG_1_BSLimbIKModifierUtility;
 extern float DEG_15_BSLimbIKModifierUtility;
@@ -543,7 +543,7 @@ void init_DEG_15_BSLimbIKModifierUtility()
 }
 }   // namespace ns_init_DEG_15_BSLimbIKModifierUtility
 
-// @f4 0x142a6c940
+// @f4 0x142a6c940  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSLimbIKModifierUtility;
 extern float DEG_1_BSLimbIKModifierUtility;
 
@@ -552,7 +552,7 @@ void init_DEG_1_BSLimbIKModifierUtility()
     DEG_1_BSLimbIKModifierUtility = DEG_TO_RAD_BSLimbIKModifierUtility;
 }
 
-// @f4 0x142a6c960
+// @f4 0x142a6c960  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSLimbIKModifierUtility[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -561,7 +561,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSLimbIKModifierUtility()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSLimbIKModifierUtility, 0);
 }
 
-// @f4 0x142a6c970
+// @f4 0x142a6c970  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSLimbIKModifierUtility {
 extern float fHk2BSScaleSC_BSLimbIKModifierUtility;
 extern float fBS2HkScaleSC_BSLimbIKModifierUtility;
@@ -573,7 +573,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSLimbIKModifierUtility()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSLimbIKModifierUtility
 
-// @f4 0x142a6c990
+// @f4 0x142a6c990  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility {
 extern float DEG_15_BSLimbIKModifierUtility;
 extern float fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility;
@@ -584,7 +584,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSLimbIKModifierUtility
 
-// @f4 0x142a6c9b0
+// @f4 0x142a6c9b0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSLimbIKModifierUtility;
 extern float fSmallAngleS_BSLimbIKModifierUtility;
 
@@ -593,7 +593,7 @@ void init_Movement_Constants_fSmallAngleS_BSLimbIKModifierUtility()
     fSmallAngleS_BSLimbIKModifierUtility = DEG_1_BSLimbIKModifierUtility;
 }
 
-// @f4 0x142a6c9d0
+// @f4 0x142a6c9d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSLimbIKModifierUtility {
 extern float DEG_1_BSLimbIKModifierUtility;
 extern float fSmallAngleSpeedS_BSLimbIKModifierUtility;
@@ -604,7 +604,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSLimbIKModifierUtility()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSLimbIKModifierUtility
 
-// @f4 0x142a6c9f0
+// @f4 0x142a6c9f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSLimbIKModifierUtility {
 extern float fBS2HkScaleSC_BSLimbIKModifierUtility;
 extern float vBS2HkScaleSC_BSLimbIKModifierUtility;
@@ -620,7 +620,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSLimbIKModifierUtility()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSLimbIKModifierUtility
 
-// @f4 0x142a6ca20
+// @f4 0x142a6ca20  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility {
 extern float fHk2BSScaleSC_BSLimbIKModifierUtility;
 extern float vHk2BSScaleSC_BSLimbIKModifierUtility;

@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1425389f0
+// @f4 0x1425389f0  bspathfinding/MovementMessageJump.cpp:36
 namespace ns_MovementMessageJump_ctor {
 // src: RTTI (MovementMessage subclasses; the word at +08 is a reference count)
 struct BSIntrusiveRefCounted
@@ -47,7 +47,7 @@ MovementMessageJump::MovementMessageJump() : height(0)
 }
 }   // namespace ns_MovementMessageJump_ctor
 
-// @f4 0x142538a20
+// @f4 0x142538a20  bspathfinding/MovementMessageJump.cpp:43
 namespace ns_MovementMessageJump_ctor_float {
 // src: RTTI (MovementMessage subclasses; the word at +08 is a reference count)
 struct BSIntrusiveRefCounted
@@ -80,7 +80,7 @@ MovementMessageJump::MovementMessageJump(float height) : height(height)
 }
 }   // namespace ns_MovementMessageJump_ctor_float
 
-// @f4 0x142538a50
+// @f4 0x142538a50  bspathfinding/MovementMessageJump.cpp:49
 namespace ns_MovementMessageJump_ctor_bool {
 // src: RTTI. MovementMessageJump is a MovementMessage with an IPathFollowerAction
 // base; the constructor stores the movement message vftables and the jump's float
@@ -129,7 +129,7 @@ MovementMessageJump::MovementMessageJump(float afJumpHeight, unsigned char abCla
 }
 }   // namespace ns_MovementMessageJump_ctor_bool
 
-// @f4 0x142538a80
+// @f4 0x142538a80  bspathfinding/MovementMessageJump.cpp:55
 namespace ns_MovementMessageJump_dtor {
 struct MovementMessageJump
 {
@@ -151,7 +151,7 @@ void MovementMessageJump_dtor(MovementMessageJump* apThis)
 }
 }   // namespace ns_MovementMessageJump_dtor
 
-// @f4 0x142538ac0
+// @f4 0x142538ac0  bspathfinding/MovementMessageJump.cpp:62
 namespace ns_MovementMessageJump_GetType {
 extern uint32_t icrc_MovementMessageJump;
 extern uint32_t S4_MovementMessageJump;
@@ -171,7 +171,7 @@ uint32_t MovementMessageJump_GetType()
 }
 }   // namespace ns_MovementMessageJump_GetType
 
-// @f4 0x142538b10
+// @f4 0x142538b10  bspathfinding/MovementMessageJump.cpp:70
 namespace ns_MovementMessageJump_GetClassType {
 extern uint32_t icrc_MovementMessageJump;
 extern uint32_t S4_MovementMessageJump;
@@ -188,7 +188,7 @@ uint32_t MovementMessageJump_GetClassType()
 }
 }   // namespace ns_MovementMessageJump_GetClassType
 
-// @f4 0x142538b60
+// @f4 0x142538b60  bspathfinding/MovementMessageJump.cpp:79
 // Virtual interface so Slot1 sits at vtable+8 and Slot10 at +0x50 (Q5 flagged).
 class LocalV {
 public:
@@ -223,7 +223,7 @@ void Cls::MovementMessageJump_Write(LocalV* self)
     self->Slot10((uint32_t)f1c);
 }
 
-// @f4 0x142538ba0
+// @f4 0x142538ba0  bspathfinding/MovementMessageJump.cpp:88
 // The object whose virtual slots are driven here.  src: reasoned name
 struct Target {
     virtual void s0();
@@ -265,13 +265,13 @@ void MovementMessageJump_Read(Owner* self, Target* target)
         target->s10((char*)self + 0x1c);
 }
 
-// @f4 0x142538bf0
+// @f4 0x142538bf0  bspathfinding/MovementMessageJump.cpp:97
 struct Obj {
     char m_pad[1];
 };
 Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x10) : 0; }
 
-// @f4 0x142538c10
+// @f4 0x142538c10  bspathfinding/MovementMessageJump.cpp:107
 // The object reached through the message's path data; its second virtual
 // returns the current float value.  src: reasoned name
 struct IMovementValue {
@@ -308,7 +308,7 @@ bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float
     return true;
 }
 
-// @f4 0x142538dc0
+// @f4 0x142538dc0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageJump {
 // BSTFactoryManager<unsigned int, IBSTCreator<MovementMessage>, 64, BSTSingletonImplicit>  // src: PDB 1.10.155
 struct FactoryManager
@@ -341,7 +341,7 @@ Creator* AutoRegisterCreator_ctor_MovementMessageJump(Creator* thisObj, unsigned
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageJump
 
-// @f4 0x142538e10
+// @f4 0x142538e10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageJump {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -392,7 +392,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageJump, MovementMessage >, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageJump
 
-// @f4 0x142538e60
+// @f4 0x142538e60  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageJump {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageJump;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageJump;
@@ -600,7 +600,7 @@ MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessag
 }
 }   // namespace ns_MovementMessageJump_scalar_deleting_dtor
 
-// @f4 0x142539140
+// @f4 0x142539140  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -645,7 +645,7 @@ MovementMessage* BSTDerivedCreator<MovementMessageJump, MovementMessage>::Create
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Create
 
-// @f4 0x1425391b0
+// @f4 0x1425391b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -659,7 +659,7 @@ void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, Moveme
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c750
+// @f4 0x142b3c750  bscore/bscoremath.h:47
 extern float DEG_1_MovementMessageJump;
 extern float real_41700000;
 extern float DEG_15_MovementMessageJump;
@@ -669,7 +669,7 @@ void init_DEG_15_MovementMessageJump()
 	DEG_15_MovementMessageJump = real_41700000 * DEG_1_MovementMessageJump;
 }
 
-// @f4 0x142b3c770
+// @f4 0x142b3c770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementMessageJump {
 extern float DEG_TO_RAD_MovementMessageJump;
 extern float DEG_1_MovementMessageJump;
@@ -680,7 +680,7 @@ void init_DEG_1_MovementMessageJump()
 }
 }   // namespace ns_init_DEG_1_MovementMessageJump
 
-// @f4 0x142b3c790
+// @f4 0x142b3c790  bspathfinding/MovementMessageJump.cpp:27
 namespace ns_init_autoRegisterMovementMessageJump {
 extern unsigned char autoRegisterMovementMessageJump[];
 extern uint32_t icrc_MovementMessageJump;
@@ -702,7 +702,7 @@ void init_autoRegisterMovementMessageJump()
 }
 }   // namespace ns_init_autoRegisterMovementMessageJump
 
-// @f4 0x142b3c860
+// @f4 0x142b3c860  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageJump {
 extern float DEG_15_MovementMessageJump;
 extern float fMaxAngleToConsiderForwardC_MovementMessageJump;
@@ -713,7 +713,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageJump()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageJump
 
-// @f4 0x142b3c880
+// @f4 0x142b3c880  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementMessageJump;
 extern float fSmallAngleS_MovementMessageJump;
 
@@ -722,7 +722,7 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageJump()
     fSmallAngleS_MovementMessageJump = DEG_1_MovementMessageJump;
 }
 
-// @f4 0x142b3c8a0
+// @f4 0x142b3c8a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementMessageJump {
 extern float DEG_1_MovementMessageJump;
 extern float fSmallAngleSpeedS_MovementMessageJump;

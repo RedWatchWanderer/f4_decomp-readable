@@ -4,7 +4,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 
-// @f4 0x1401e1130
+// @f4 0x1401e1130  shared/misc/MiscStats.cpp:70
 namespace ns_MiscStatManager_KillSDM {
 // src: PC_PDB_2019 0x1401e1130
 
@@ -65,7 +65,7 @@ void MiscStatManager::KillSDM() {
 }
 }   // namespace ns_MiscStatManager_KillSDM
 
-// @f4 0x1401e1660
+// @f4 0x1401e1660  shared/misc/MiscStats.cpp:34
 namespace ns_AddStatPriv {
 // The allocation context of this thread.
 extern __declspec(thread) uint32_t etMemContextS;

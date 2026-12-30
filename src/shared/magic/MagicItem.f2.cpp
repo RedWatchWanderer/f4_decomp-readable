@@ -1,7 +1,7 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140078ef0
+// @f4 0x140078ef0  shared/magic/MagicItem.cpp:801
 struct EntryFlags {
     uint8_t unk00[0x73];
     uint8_t flags;

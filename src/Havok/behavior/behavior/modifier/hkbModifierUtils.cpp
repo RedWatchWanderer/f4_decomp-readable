@@ -6,7 +6,7 @@
 #include "shared/hkbEvent.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x1418e0c40
+// @f4 0x1418e0c40  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:120
 namespace ns_hkbModifierUtils_handleEvent {
 
 class hkbNode;
@@ -99,7 +99,7 @@ void hkbModifierUtils::handleEvent(const hkbContext& context, hkbModifier& modif
 }
 }   // namespace ns_hkbModifierUtils_handleEvent
 
-// @f4 0x1418e0d00
+// @f4 0x1418e0d00  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:142
 namespace ns_hkbModifierUtils_update {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_lt[];

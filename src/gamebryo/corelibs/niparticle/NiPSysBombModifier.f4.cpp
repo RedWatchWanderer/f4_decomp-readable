@@ -5,7 +5,7 @@
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c6a660
+// @f4 0x141c6a660  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:148
 namespace ns_NiPSysBombModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -116,7 +116,7 @@ NiObject* NiPSysBombModifier::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysBombModifier_CreateClone
 
-// @f4 0x141c6aa80
+// @f4 0x141c6aa80  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:186
 namespace ns_NiPSysBombModifier_CreateObject {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;

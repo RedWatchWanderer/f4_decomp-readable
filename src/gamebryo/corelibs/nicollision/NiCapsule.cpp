@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141bfe310
+// @f4 0x141bfe310  gamebryo/corelibs/nicollision/NiCapsule.cpp:22
 struct FloatData;
 
 bool NiSegment_operator_eq(const FloatData* self, const FloatData* other);
@@ -25,7 +25,7 @@ bool FloatData::NiCapsule_operator_eq(const FloatData* kCapsule) const
     return false;
 }
 
-// @f4 0x141bfe360
+// @f4 0x141bfe360  gamebryo/corelibs/nicollision/NiCapsule.cpp:28
 class NiSegment {
     float origin[3], direction[3];
 public:

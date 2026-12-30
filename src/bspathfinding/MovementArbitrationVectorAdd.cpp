@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14256a2e0
+// @f4 0x14256a2e0  bspathfinding/MovementArbitrationVectorAdd.cpp:24
 extern void* MovementArbitrationVectorAdd_vftable[];
 
 void** MovementArbitrationVectorAdd_ctor(void** apThis)
@@ -14,7 +14,7 @@ void** MovementArbitrationVectorAdd_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x14256a300
+// @f4 0x14256a300  bspathfinding/MovementArbitrationVectorAdd.cpp:29
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -94,7 +94,7 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationVectorAdd_sc
 }
 }   // namespace ns_MovementArbitrationVectorAdd_scalar_deleting_dtor
 
-// @f4 0x14256a5c0
+// @f4 0x14256a5c0  bspathfinding/movementarbitrationmaxweight.h:73
 namespace ns_MovementArbitrationMaxWeight_MovementVector_DoArbitrate {
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -159,7 +159,7 @@ bool MovementArbitrationMaxWeight<T>::DoArbitrate(WeightedModifierVisitor<T>& ar
 template bool MovementArbitrationMaxWeight<MovementVector>::DoArbitrate(WeightedModifierVisitor<MovementVector>&, MovementVector&);
 }   // namespace ns_MovementArbitrationMaxWeight_MovementVector_DoArbitrate
 
-// @f4 0x142b40b40
+// @f4 0x142b40b40  bscore/bscoremath.h:47
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float DEG_15_MovementArbitrationVectorAdd;
 
@@ -169,7 +169,7 @@ void init_DEG_15_MovementArbitrationVectorAdd()
     DEG_15_MovementArbitrationVectorAdd = DEG_1_MovementArbitrationVectorAdd * 15.0f;
 }
 
-// @f4 0x142b40b60
+// @f4 0x142b40b60  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementArbitrationVectorAdd;
 extern float DEG_1_MovementArbitrationVectorAdd;
 
@@ -178,7 +178,7 @@ void init_DEG_1_MovementArbitrationVectorAdd()
     DEG_1_MovementArbitrationVectorAdd = DEG_TO_RAD_MovementArbitrationVectorAdd;
 }
 
-// @f4 0x142b40b80
+// @f4 0x142b40b80  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementArbitrationVectorAdd;
 extern float fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd;
 
@@ -187,7 +187,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementArbitrationVect
     fMaxAngleToConsiderForwardC_MovementArbitrationVectorAdd = DEG_15_MovementArbitrationVectorAdd;
 }
 
-// @f4 0x142b40ba0
+// @f4 0x142b40ba0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float fSmallAngleS_MovementArbitrationVectorAdd;
 
@@ -196,7 +196,7 @@ void init_Movement_Constants_fSmallAngleS_MovementArbitrationVectorAdd()
     fSmallAngleS_MovementArbitrationVectorAdd = DEG_1_MovementArbitrationVectorAdd;
 }
 
-// @f4 0x142b40bc0
+// @f4 0x142b40bc0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementArbitrationVectorAdd;
 extern float fSmallAngleSpeedS_MovementArbitrationVectorAdd;
 

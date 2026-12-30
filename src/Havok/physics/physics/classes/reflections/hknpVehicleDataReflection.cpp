@@ -10,12 +10,12 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141e077e0
+// @f4 0x141e077e0  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:77
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleDataWheelComponentParams() {
 }
 
-// @f4 0x141e077f0
+// @f4 0x141e077f0  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:164
 extern uint8_t hkpVehicleFrictionDescription_vftable[];
 extern uint8_t hknpVehicleData_vftable[];
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthknpVehicleData(uint64_t *p)
   return;
 }
 
-// @f4 0x141e07820
+// @f4 0x141e07820  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:170
 namespace ns_cleanupLoadedObjecthknpVehicleData {
 struct hknpVehicleData;
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthknpVehicleData(hknpVehicleData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleData
 
-// @f4 0x141e07830
+// @f4 0x141e07830  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:174
 extern unsigned char hknpVehicleData_vftable[];
 
 void* getVtablehknpVehicleData()
@@ -52,17 +52,17 @@ void* getVtablehknpVehicleData()
     return hknpVehicleData_vftable;
 }
 
-// @f4 0x141e07840
+// @f4 0x141e07840  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_signed_char() {
 }
 
-// @f4 0x141e07850
+// @f4 0x141e07850  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleData_WheelComponentParams() {
 }
 
-// @f4 0x141e07860
+// @f4 0x141e07860  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_ctor {
 struct Obj
 {
@@ -75,7 +75,7 @@ void* Obj::hkArray_signed_char_hkContainerHeapAllocator_ctor()
 }
 }   // namespace ns_hkArray_signed_char_hkContainerHeapAllocator_ctor
 
-// @f4 0x141e07870
+// @f4 0x141e07870  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hknpVehicleData {
 struct Obj
 {
@@ -88,7 +88,7 @@ void* Obj::hkArray_ctor_hknpVehicleData()
 }
 }   // namespace ns_hkArray_ctor_hknpVehicleData
 
-// @f4 0x141e07880
+// @f4 0x141e07880  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_signed_char_ctor {
 struct Obj
 {
@@ -101,7 +101,7 @@ void* Obj::hkArrayBase_signed_char_ctor()
 }
 }   // namespace ns_hkArrayBase_signed_char_ctor
 
-// @f4 0x141e07890
+// @f4 0x141e07890  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_ctor {
 struct Obj
 {
@@ -114,7 +114,7 @@ void* Obj::hkArrayBase_hknpVehicleData_WheelComponentParams_ctor()
 }
 }   // namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_ctor
 
-// @f4 0x141e078a0
+// @f4 0x141e078a0  Havok/physics/physics/extensions/vehicle/hknpVehicleData.h:82
 namespace ns_hknpVehicleData_ctor {
 struct hknpVehicleData;
 
@@ -136,7 +136,7 @@ hknpVehicleData* hknpVehicleData_ctor(hknpVehicleData* apArg1)
 }
 }   // namespace ns_hknpVehicleData_ctor
 
-// @f4 0x141e078c0
+// @f4 0x141e078c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -167,7 +167,7 @@ void hkArray_signed_char_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkArray_signed_char_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e07920
+// @f4 0x141e07920  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleData {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e07920)
 
@@ -205,7 +205,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpVehicleData
 
-// @f4 0x141e07a70
+// @f4 0x141e07a70  Havok/physics/physics/extensions/vehicle/hknpVehicleData.h:75
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -249,7 +249,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleData_scalar_deleting_dtor
 
-// @f4 0x141e07b20
+// @f4 0x141e07b20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_signed_char_clearAndDeallocate {
 // src: PC_PDB_2019 0x141e07b20
 class hkMemoryAllocator
@@ -294,7 +294,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<FlagByte>;
 }   // namespace ns_hkArrayBase_signed_char_clearAndDeallocate
 
-// @f4 0x141e07b80
+// @f4 0x141e07b80  Havok/common/base/container/array/hkarray.inl:169
 
 struct Buffer {
     void* data;
@@ -317,7 +317,7 @@ void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer*
     *dataSlot = 0;
 }
 
-// @f4 0x141e07bf0
+// @f4 0x141e07bf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -348,7 +348,7 @@ void hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer*
 }
 }   // namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141e07c50
+// @f4 0x141e07c50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleData {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e07c50)
 
@@ -386,7 +386,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleData
 
-// @f4 0x142b11d60
+// @f4 0x142b11d60  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:154
 extern unsigned char hknpVehicleDataClass_Members[];
 extern unsigned char hknpVehicleData_Default[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -399,7 +399,7 @@ void init_hknpVehicleDataClass()
     hkClass_ctor(hknpVehicleDataClass, "hknpVehicleData", hkReferencedObjectClass_2, 432, 0, 0, 0, 0, hknpVehicleDataClass_Members, 19, hknpVehicleData_Default, 0, 0, 0);
 }
 
-// @f4 0x142b11dd0
+// @f4 0x142b11dd0  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:196
 namespace ns_init_hknpVehicleDataTypeInfo {
 // Havok's description of a serializable class.  src: Havok SDK naming (reasoned from the fields this code fills)
 struct hkTypeInfo {
@@ -431,7 +431,7 @@ void init_hknpVehicleDataTypeInfo()
 }
 }   // namespace ns_init_hknpVehicleDataTypeInfo
 
-// @f4 0x142b11e30
+// @f4 0x142b11e30  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:67
 extern unsigned char hknpVehicleData_WheelComponentParamsClass_Members[];
 extern unsigned char hknpVehicleDataWheelComponentParamsClass[];
 

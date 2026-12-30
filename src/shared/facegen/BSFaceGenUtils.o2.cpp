@@ -16,7 +16,7 @@
 #include <stdexcept>
 #include "enums/BSContainer.h"
 
-// @f4 0x140691190
+// @f4 0x140691190  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator {
 struct BGSHeadPart;  // BGSHeadPart
 class ScrapHeap;
@@ -40,7 +40,7 @@ void AllocateSufficient(BGSHeadPartPtrArrayScrap& arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator
 
-// @f4 0x140692f00
+// @f4 0x140692f00  shared/facegen/BSFaceGenUtils.cpp:1423
 namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor {
 
 // A dynamic array with the scrap allocator: data at 0, capacity at 0x10 and
@@ -74,7 +74,7 @@ CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, S
 }
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor
 
-// @f4 0x140693640
+// @f4 0x140693640  shared/facegen/BSFaceGenUtils.cpp:1425
 namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -118,7 +118,7 @@ uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a
 }
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
 
-// @f4 0x140694300
+// @f4 0x140694300  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)

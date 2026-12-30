@@ -5,7 +5,7 @@
 #include <Windows.h>
 #include "types/hkSemaphore.h"
 
-// @f4 0x1418eef60
+// @f4 0x1418eef60  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:120
 #pragma push_macro("CUSTOM_JOB_TYPE_MAX")
 #pragma push_macro("HK_MAX_NUM_THREADS")
 #pragma push_macro("MAX_NUM_CPU_THREADS")
@@ -345,7 +345,7 @@ hkJobQueue::hkJobQueue( const hkJobQueueCinfo& cinfo )
 #pragma pop_macro("MAX_NUM_QUEUES")
 #pragma pop_macro("MAX_NUM_THREAD_TYPES")
 
-// @f4 0x1418ef120
+// @f4 0x1418ef120  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:189
 namespace ns_hkJobQueue_dtor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -440,7 +440,7 @@ hkJobQueue::~hkJobQueue()
 }
 }   // namespace ns_hkJobQueue_dtor
 
-// @f4 0x1418ef4c0
+// @f4 0x1418ef4c0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:240
 #pragma push_macro("CUSTOM_JOB_TYPE_MAX")
 #pragma push_macro("HK_MAX_NUM_THREADS")
 #pragma push_macro("MAX_NUM_CPU_THREADS")
@@ -834,7 +834,7 @@ void hkJobQueue::updateJobQueryRules()
 #pragma pop_macro("MAX_NUM_QUEUES")
 #pragma pop_macro("MAX_NUM_THREAD_TYPES")
 
-// @f4 0x1418f0030
+// @f4 0x1418f0030  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1218
 #pragma push_macro("CUSTOM_JOB_TYPE_MAX")
 #pragma push_macro("HK_MAX_NUM_THREADS")
 #pragma push_macro("HK_MONITOR_COMMAND_BEGIN_TIMER")

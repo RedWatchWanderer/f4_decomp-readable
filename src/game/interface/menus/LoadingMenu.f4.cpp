@@ -25,7 +25,7 @@
 #include "types/ProcessObjectsCheck.h"
 #include "types/ImageSpaceLUTData.h"
 
-// @f4 0x1412989e0
+// @f4 0x1412989e0  game/interface/menus/LoadingMenu.cpp:638
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_PopulateLoadScreens {
@@ -246,7 +246,7 @@ void LoadingMenu::PopulateLoadScreens()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412999d0
+// @f4 0x1412999d0  game/interface/menus/LoadingMenu.cpp:783
 namespace ns_LoadingMenu_ToggleHoloMode {
 // src: PC_PDB_2019 0x1412999d0
 
@@ -449,7 +449,7 @@ void LoadingMenu::ToggleHoloMode() {
 }
 }   // namespace ns_LoadingMenu_ToggleHoloMode
 
-// @f4 0x14129bb90
+// @f4 0x14129bb90  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -524,80 +524,80 @@ IMenu* TMenuFactory<LoadingMenu, &g_pLoadingMenuName>::CreateMenu(UIMessage& arM
 }
 }   // namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu
 
-// @f4 0x142acb7d0
+// @f4 0x142acb7d0  game/interface/menus/LoadingMenu.cpp:126
 namespace ns_init_bDefRenderLoadingMenu {
 // src: PC_PDB_2019 0x142acb7d0: bDefRenderLoadingMenu. One definition, two functions: its dynamic initializer 0x142acb7d0 and its atexit
 // destructor 0x142bf3400.
 SettingT<INISettingCollection> bDefRenderLoadingMenu("bDefRenderLoadingMenu:Interface", true);
 }   // namespace ns_init_bDefRenderLoadingMenu
 
-// @f4 0x142acb830
+// @f4 0x142acb830  game/interface/menus/LoadingMenu.cpp:86
 namespace ns_init_bLoadingModel_PlaySoundLoopDuringAutoSpin {
 // src: PC_PDB_2019 0x142acb830: bLoadingModel_PlaySoundLoopDuringAutoSpin. One definition, two functions: its dynamic initializer 0x142acb830 and its atexit
 // destructor 0x142bf3440.
 SettingT<INISettingCollection> bLoadingModel_PlaySoundLoopDuringAutoSpin("bLoadingModel_PlaySoundLoopDuringAutoSpin:Interface", false);
 }   // namespace ns_init_bLoadingModel_PlaySoundLoopDuringAutoSpin
 
-// @f4 0x142acb890
+// @f4 0x142acb890  game/interface/menus/LoadingMenu.cpp:74
 namespace ns_init_bUseAllNonDefaultLoadScreensFirst {
 // src: PC_PDB_2019 0x142acb890: bUseAllNonDefaultLoadScreensFirst. One definition, two functions: its dynamic initializer 0x142acb890 and its atexit
 // destructor 0x142bf3480.
 SettingT<INISettingCollection> bUseAllNonDefaultLoadScreensFirst("bUseAllNonDefaultLoadScreensFirst:Interface", false);
 }   // namespace ns_init_bUseAllNonDefaultLoadScreensFirst
 
-// @f4 0x142acc320
+// @f4 0x142acc320  game/interface/menus/LoadingMenu.cpp:104
 // src: PC_PDB_2019 0x142acc320: fLoadingMenuSceneLightSpotFOV. One definition, two functions: its dynamic initializer 0x142acc320 and its atexit
 // destructor 0x142bf3a80.
 SettingT<INISettingCollection> fLoadingMenuSceneLightSpotFOV("fLoadingMenuSceneLightSpotFOV:Interface", 10.0f);
 
-// @f4 0x142acc940
+// @f4 0x142acc940  game/interface/menus/LoadingMenu.cpp:89
 namespace ns_init_fLoadingModel_ThumbstickAxisMin {
 // src: PC_PDB_2019 0x142acc940: fLoadingModel_ThumbstickAxisMin. One definition, two functions: its dynamic initializer 0x142acc940 and its atexit
 // destructor 0x142bf3e00.
 SettingT<INISettingCollection> fLoadingModel_ThumbstickAxisMin("fLoadingModel_ThumbstickAxisMin:Interface", 0.35f);
 }   // namespace ns_init_fLoadingModel_ThumbstickAxisMin
 
-// @f4 0x142acc9b0
+// @f4 0x142acc9b0  game/interface/menus/LoadingMenu.cpp:82
 namespace ns_init_fLoadingModel_ThumbstickToPanSpeed {
 // src: PC_PDB_2019 0x142acc9b0: fLoadingModel_ThumbstickToPanSpeed. One definition, two functions: its dynamic initializer 0x142acc9b0 and its atexit
 // destructor 0x142bf3e40.
 SettingT<INISettingCollection> fLoadingModel_ThumbstickToPanSpeed("fLoadingModel_ThumbstickToPanSpeed:Interface", 0.2f);
 }   // namespace ns_init_fLoadingModel_ThumbstickToPanSpeed
 
-// @f4 0x142acca90
+// @f4 0x142acca90  game/interface/menus/LoadingMenu.cpp:90
 namespace ns_init_fLoadingModel_TriggerRepeatRate {
 // src: PC_PDB_2019 0x142acca90: fLoadingModel_TriggerRepeatRate. One definition, two functions: its dynamic initializer 0x142acca90 and its atexit
 // destructor 0x142bf3ec0.
 SettingT<INISettingCollection> fLoadingModel_TriggerRepeatRate("fLoadingModel_TriggerRepeatRate:Interface", 0.016666f);
 }   // namespace ns_init_fLoadingModel_TriggerRepeatRate
 
-// @f4 0x142accb00
+// @f4 0x142accb00  game/interface/menus/LoadingMenu.cpp:81
 // src: PC_PDB_2019 0x142accb00: fLoadingModel_TriggerZoomSpeed. One definition, two functions: its dynamic initializer 0x142accb00 and its atexit
 // destructor 0x142bf3f00.
 SettingT<INISettingCollection> fLoadingModel_TriggerZoomSpeed("fLoadingModel_TriggerZoomSpeed:Interface", 0.02f);
 
-// @f4 0x142accc10
+// @f4 0x142accc10  game/interface/menus/LoadingMenu.cpp:75
 namespace ns_init_sForcedLoadScreenEditorID {
 // src: PC_PDB_2019 0x142accc10: sForcedLoadScreenEditorID. One definition, two functions: its dynamic initializer 0x142accc10 and its atexit
 // destructor 0x142bf3f40.
 SettingT<INISettingCollection> sForcedLoadScreenEditorID("sForcedLoadScreenEditorID:Interface", "");
 }   // namespace ns_init_sForcedLoadScreenEditorID
 
-// @f4 0x142accc70
+// @f4 0x142accc70  game/interface/menus/LoadingMenu.cpp:128
 namespace ns_init_sLoadScreenLUT {
 // src: PC_PDB_2019 0x142accc70: sLoadScreenLUT. One definition, two functions: its dynamic initializer 0x142accc70 and its atexit
 // destructor 0x142bf3f80.
 SettingT<INISettingCollection> sLoadScreenLUT("sLoadScreenLUT:Display", "Textures\\Effects\\LUTs\\LoadingMenuColorLUT.dds");
 }   // namespace ns_init_sLoadScreenLUT
 
-// @f4 0x142accd70
+// @f4 0x142accd70  game/interface/menus/LoadingMenu.cpp:84
 namespace ns_init_uLoadingModel_DelayBeforeAutoSpin {
 // src: PC_PDB_2019 0x142accd70: uLoadingModel_DelayBeforeAutoSpin. One definition, two functions: its dynamic initializer 0x142accd70 and its atexit
 // destructor 0x142bf4010.
 SettingT<INISettingCollection> uLoadingModel_DelayBeforeAutoSpin("uLoadingModel_DelayBeforeAutoSpin:Interface", 1000u);
 }   // namespace ns_init_uLoadingModel_DelayBeforeAutoSpin
 
-// @f4 0x142accdd0
+// @f4 0x142accdd0  game/interface/menus/LoadingMenu.cpp:85
 // src: PC_PDB_2019 0x142accdd0: uLoadingModel_DelayBeforeSoundLoopEnds. One definition, two functions: its dynamic initializer 0x142accdd0 and its atexit
 // destructor 0x142bf4050.
 SettingT<INISettingCollection> uLoadingModel_DelayBeforeSoundLoopEnds("uLoadingModel_DelayBeforeSoundLoopEnds:Interface", 100u);

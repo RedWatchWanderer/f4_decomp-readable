@@ -22,7 +22,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiControllerSequence.h"
 
-// @f4 0x141c12a70
+// @f4 0x141c12a70  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2595
 namespace ns_NiControllerSequence_IsEqual {
 // Handle to an engine string: the bytes live in the engine's string table and
 // the handle keeps the table's pointer.
@@ -186,7 +186,7 @@ bool NiControllerSequence::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiControllerSequence_IsEqual
 
-// @f4 0x141c14630
+// @f4 0x141c14630  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:481
 float NiControllerSequence_GetKeyTimeAt_BSFixedString();
 
 extern float real_ff7fffff;
@@ -203,7 +203,7 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
     }
 }
 
-// @f4 0x141c14c80
+// @f4 0x141c14c80  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:547
 namespace ns_NiControllerSequence_Update {
 
 
@@ -395,7 +395,7 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
 }
 }   // namespace ns_NiControllerSequence_Update
 
-// @f4 0x141c157b0
+// @f4 0x141c157b0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1312
 namespace ns_NiControllerSequence_Deactivate {
 // src: RTTI (.?AVNiControllerSequence@@); fields from this function, state values and the frequency, offset and partner names from the modding community (Gamebryo), the rest reasoned
 struct NiControllerSequence {
@@ -453,7 +453,7 @@ bool Deactivate(NiControllerSequence* sequence, float fEaseOutTime, bool bTransi
 }
 }   // namespace ns_NiControllerSequence_Deactivate
 
-// @f4 0x141c15900
+// @f4 0x141c15900  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1387
 namespace ns_NiControllerSequence_StartBlend {
 class NiControllerManager;
 class NiControllerSequence;
@@ -513,7 +513,7 @@ bool NiControllerSequence::StartBlend(NiControllerSequence *pkDestSequence, floa
 }
 }   // namespace ns_NiControllerSequence_StartBlend
 
-// @f4 0x141c16020
+// @f4 0x141c16020  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1534
 struct KeyString {
   const char *entry;
 };
@@ -618,7 +618,7 @@ float NiControllerSequence_FindCorrespondingMorphFrame(Sequence *target, Sequenc
   return mapped;
 }
 
-// @f4 0x141c16330
+// @f4 0x141c16330  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1756
 namespace ns_NiControllerSequence_ComputeScaledTime {
 // src: PC_PDB_2019 0x141c16330 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -734,7 +734,7 @@ float NiControllerSequence::ComputeScaledTime(float fTime, bool bStoreLastTime)
 }
 }   // namespace ns_NiControllerSequence_ComputeScaledTime
 
-// @f4 0x142af0800
+// @f4 0x142af0800  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiControllerSequence;
@@ -750,7 +750,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiControllerSequence()
     ISQRT_ADDITIVE_CONSTANT_NiControllerSequence = result;
 }
 
-// @f4 0x142af0820
+// @f4 0x142af0820  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

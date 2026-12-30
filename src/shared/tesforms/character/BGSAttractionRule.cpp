@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 
-// @f4 0x1402a25c0
+// @f4 0x1402a25c0  shared/tesforms/character/BGSAttractionRule.cpp:28
 namespace ns_BGSAttractionRule_ctor {
 extern "C" void* BGSAttractionRule_vftable;
 extern "C" void TESForm_ctor(void* self);
@@ -44,7 +44,7 @@ extern "C" BGSAttractionRule* BGSAttractionRule_ctor(BGSAttractionRule* self)
 }
 }   // namespace ns_BGSAttractionRule_ctor
 
-// @f4 0x1402a2620
+// @f4 0x1402a2620  shared/tesforms/character/BGSAttractionRule.cpp:36
 namespace ns_BGSAttractionRule_dtor {
 uint64_t TESForm_ClearData();
 uint64_t BSFixedString_dtor(uint64_t);
@@ -61,7 +61,7 @@ uint64_t BGSAttractionRule_dtor(uint64_t self)
 }
 }   // namespace ns_BGSAttractionRule_dtor
 
-// @f4 0x1402a2660
+// @f4 0x1402a2660  shared/tesforms/character/BGSAttractionRule.cpp:42
 namespace ns_BGSAttractionRule_InitializeData {
 void TESForm_InitializeData();
 
@@ -72,7 +72,7 @@ void BGSAttractionRule_InitializeData(void)
 }
 }   // namespace ns_BGSAttractionRule_InitializeData
 
-// @f4 0x1402a2670
+// @f4 0x1402a2670  shared/tesforms/character/BGSAttractionRule.cpp:56
 namespace ns_BGSAttractionRule_ClearData {
 void TESForm_ClearData();
 
@@ -83,7 +83,7 @@ void BGSAttractionRule_ClearData(void)
 }
 }   // namespace ns_BGSAttractionRule_ClearData
 
-// @f4 0x1402a2680
+// @f4 0x1402a2680  shared/tesforms/character/BGSAttractionRule.cpp:65
 namespace ns_BGSAttractionRule_Load {
 enum ChunkID
 {
@@ -305,7 +305,7 @@ bool BGSAttractionRule::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAttractionRule_Load
 
-// @f4 0x1402a28c0
+// @f4 0x1402a28c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAttractionRule_151_ctor {
 extern const unsigned char ConcreteFormFactory_BGSAttractionRule_151_vftable[];
 extern "C" void IFormFactory_RegisterFormFactory(unsigned char formType, void* factory);
@@ -327,7 +327,7 @@ ConcreteFormFactory* ConcreteFormFactory_BGSAttractionRule_151_ctor(ConcreteForm
 }
 }   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_ctor
 
-// @f4 0x1402a2950
+// @f4 0x1402a2950  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAttractionRule_151_dtor {
 class BGSAttractionRule;
 
@@ -476,7 +476,7 @@ BGSAttractionRule* BGSAttractionRule::BGSAttractionRule_scalar_deleting_dtor(uin
 }
 }   // namespace ns_BGSAttractionRule_scalar_deleting_dtor
 
-// @f4 0x1402a2b00
+// @f4 0x1402a2b00  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAttractionRule_151_Create {
 struct Result1;
 
@@ -531,7 +531,7 @@ Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_Create
 
-// @f4 0x1402a2b90
+// @f4 0x1402a2b90  shared/tesforms/character/BGSAttractionRule.h:71
 namespace ns_BGSAttractionRule_GetFormEditorID {
 struct BGSAttractionRule;
 
@@ -549,7 +549,7 @@ void BGSAttractionRule_GetFormEditorID(BGSAttractionRule* apArg1)
 }
 }   // namespace ns_BGSAttractionRule_GetFormEditorID
 
-// @f4 0x1402a2ba0
+// @f4 0x1402a2ba0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -561,7 +561,7 @@ ENUM_FORM_ID GetBGSAttractionRuleFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormID
 
-// @f4 0x1402a2bb0
+// @f4 0x1402a2bb0  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -571,7 +571,7 @@ void* ConcreteFormFactory_BGSAttractionRule_151_GetFormName(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1402a2bc0
+// @f4 0x1402a2bc0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -583,7 +583,7 @@ OBJECT_CATEGORY_TYPE GetBGSAttractionRuleFactoryObjectCategory(const IFormFactor
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectCategory
 
-// @f4 0x1402a2bd0
+// @f4 0x1402a2bd0  shared/formcomponents/TESForm.h:233
 struct Object
 {
     uint8_t unk00[0x8];
@@ -596,7 +596,7 @@ uint64_t ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectName(con
     return object->value;
 }
 
-// @f4 0x1402a2be0
+// @f4 0x1402a2be0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -608,7 +608,7 @@ OBJECT_TYPE GetBGSAttractionRuleFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectType
 
-// @f4 0x1429bf940
+// @f4 0x1429bf940  shared/tesforms/character/BGSAttractionRule.cpp:23
 namespace ns_init_sAttractionRuleFactory {
 extern void* sAttractionRuleFactory;
 extern void* ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_vftable[];

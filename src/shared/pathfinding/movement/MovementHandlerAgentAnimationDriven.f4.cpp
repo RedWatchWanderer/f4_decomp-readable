@@ -10,7 +10,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x140282210
+// @f4 0x140282210  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -70,7 +70,7 @@ MovementAgent* BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAg
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven
 
-// @f4 0x1429be800
+// @f4 0x1429be800  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:33
 class BSFixedString {
 public:
     const char* data;

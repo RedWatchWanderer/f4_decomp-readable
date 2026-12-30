@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpRagdoll.h"
 
-// @f4 0x141a74ba0
+// @f4 0x141a74ba0  Havok/animation/physicsbridge/ragdoll/controller/hknpRagdollController.cpp:38
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpRagdollController_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -80,7 +80,7 @@ hknpRagdollController::~hknpRagdollController()
 }   // namespace ns_hknpRagdollController_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a74e20
+// @f4 0x141a74e20  Havok/animation/physicsbridge/ragdoll/controller/hknpRagdollController.cpp:14
 namespace ns_hknpRagdollController_ctor {
 class hkaBone;
 

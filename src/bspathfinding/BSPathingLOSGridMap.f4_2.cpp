@@ -6,7 +6,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x14251c770
+// @f4 0x14251c770  bspathfinding/BSPathingLOSGridMap.cpp:345
 namespace ns_BSPathingLOSGrid_SetLocationSeen {
 class BSIntrusiveRefCounted {
 public:
@@ -123,7 +123,7 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool
 }
 }   // namespace ns_BSPathingLOSGrid_SetLocationSeen
 
-// @f4 0x14251ebe0
+// @f4 0x14251ebe0  bspathfinding/BSPathingLOSGridMap.cpp:654
 namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Read {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -177,7 +177,7 @@ bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* arStream, BSPathingLOSGri
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Read
 
-// @f4 0x14251ee20
+// @f4 0x14251ee20  bspathfinding/bspathingstreamhelper.h:289
 namespace ns_BSPathingStream_Trait_Read_BSPathingLOSGrid {
 class BSPathingLOSGrid;
 extern MemoryManager MemoryManager_Instance_cbuffer;

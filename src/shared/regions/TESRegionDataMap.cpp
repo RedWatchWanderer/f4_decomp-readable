@@ -9,7 +9,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "enums/REGION_DATA_ID.h"
 
-// @f4 0x14028e650
+// @f4 0x14028e650  shared/regions/TESRegionDataMap.cpp:25
 namespace ns_TESRegionDataMap_ctor {
 // TESRegionDataMap derives from TESRegionData.  Its constructor replaces the
 // base vftable with its own and builds a name-indexed map.
@@ -53,7 +53,7 @@ TESRegionDataMap::TESRegionDataMap()
 }
 }   // namespace ns_TESRegionDataMap_ctor
 
-// @f4 0x14028e690
+// @f4 0x14028e690  shared/regions/TESRegionDataMap.cpp:31
 namespace ns_TESRegionDataMap_ctor_2 {
 struct Arg1;
 struct TESRegionDataMap;
@@ -85,7 +85,7 @@ TESRegionDataMap* TESRegionDataMap_ctor_2(TESRegionDataMap* apThis, Arg1* aData)
 }
 }   // namespace ns_TESRegionDataMap_ctor_2
 
-// @f4 0x14028e6d0
+// @f4 0x14028e6d0  shared/regions/TESRegionDataMap.cpp:37
 // The base subobject lives at offset zero of the map and supplies its vtable.
 namespace TESRegionData_ctor_2 {
 struct Base {
@@ -120,7 +120,7 @@ TESRegionDataMap::TESRegionDataMap(const TESRegionDataMap& other)
         BSFixedStringCS_operator_assign(&entries, &other.entries);
 }
 
-// @f4 0x14028e740
+// @f4 0x14028e740  shared/regions/TESRegionDataMap.cpp:47
 namespace ns_TESRegionDataMap_dtor {
 // TESRegionDataMap_dtor: TESRegionDataMap destructor body: releases the map name and runs the
 // TESRegionData base teardown.
@@ -152,7 +152,7 @@ void TESRegionDataMap::TESRegionDataMap_dtor()
 }
 }   // namespace ns_TESRegionDataMap_dtor
 
-// @f4 0x14028e770
+// @f4 0x14028e770  shared/regions/TESRegionDataMap.cpp:69
 extern "C" uint32_t TESFile_GetTESChunk(void* self);
 extern "C" void BGSLocalizedString_LoadChunk(void* self, void* ptr);
 
@@ -172,7 +172,7 @@ extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* ptr)
     return false;
 }
 
-// @f4 0x14028e7c0
+// @f4 0x14028e7c0  shared/regions/TESRegionDataMap.cpp:82
 namespace ns_TESRegionDataMap_GetID {
 class TESRegionDataMap;
 
@@ -182,7 +182,7 @@ unsigned int TESRegionDataMap_GetID(const TESRegionDataMap*)
 }
 }   // namespace ns_TESRegionDataMap_GetID
 
-// @f4 0x14028e7d0
+// @f4 0x14028e7d0  shared/regions/TESRegionDataMap.cpp:90
 namespace ns_TESRegionDataMap_Copy {
 class TESRegionDataMap;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -212,7 +212,7 @@ void* TESRegionDataMap_Copy(void* source)
 }
 }   // namespace ns_TESRegionDataMap_Copy
 
-// @f4 0x14028e860
+// @f4 0x14028e860  shared/regions/TESRegionDataMap.cpp:100
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -240,7 +240,7 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataMap_Blend(TESRegionData
     return result;
 }
 
-// @f4 0x14028ea00
+// @f4 0x14028ea00  shared/regions/TESRegionDataMap.cpp:157
 namespace ns_TESRegionDataMap_Validate {
 class TESRegionDataMap;
 
@@ -278,7 +278,7 @@ void* TESRegionDataMap_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x1429bf6e0
+// @f4 0x1429bf6e0  shared/regions/TESRegionDataMap.cpp:20
 namespace ns_init_strDefaultRegionName {
 class BSFixedString;
 

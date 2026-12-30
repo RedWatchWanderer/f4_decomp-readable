@@ -37,7 +37,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/PERK_ENTRY_TYPE.h"
 
-// @f4 0x14056f1c0
+// @f4 0x14056f1c0  bsmain/BSModelDB.h:365
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -54,7 +54,7 @@ PairB220* BGSPerk_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _P
 }
 }   // namespace ns_BGSPerk_lambda_3763db3e_ctor
 
-// @f4 0x14056f1e0
+// @f4 0x14056f1e0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -78,7 +78,7 @@ bool HolderStub::BGSPerk_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14056f220
+// @f4 0x14056f220  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -86,7 +86,7 @@ unsigned int* BGSPerk_lambda_3917b636_ctor(unsigned int* self, const unsigned in
     return self;
 }
 
-// @f4 0x14056f230
+// @f4 0x14056f230  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -100,7 +100,7 @@ bool BGSPerk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_3917b636_operator_call
 
-// @f4 0x14056f280
+// @f4 0x14056f280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -128,7 +128,7 @@ bool BGSPerk_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_4b841932_operator_call
 
-// @f4 0x14056f2d0
+// @f4 0x14056f2d0  shared/tesforms/character/BGSPerk.cpp:101
 namespace ns_PerkAdded_RegisterSink {
 struct Object;
 struct Owner;
@@ -142,7 +142,7 @@ void PerkAdded_RegisterSink(Object* apSink)
 }
 }   // namespace ns_PerkAdded_RegisterSink
 
-// @f4 0x14056f300
+// @f4 0x14056f300  shared/tesforms/character/BGSPerk.cpp:106
 namespace ns_PerkAdded_UnregisterSink {
 struct Object;
 struct Owner;
@@ -156,7 +156,7 @@ void PerkAdded_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_PerkAdded_UnregisterSink
 
-// @f4 0x14056f330
+// @f4 0x14056f330  shared/tesforms/character/BGSPerk.cpp:111
 namespace ns_PerkAdded_NotifyOfAddedPerk {
 class Actor;
 class BGSPerk;
@@ -181,13 +181,13 @@ void PerkAdded_NotifyOfAddedPerk(void* apAdder, void* apPerk, uint8_t uiRank)
 }
 }   // namespace ns_PerkAdded_NotifyOfAddedPerk
 
-// @f4 0x14056f530
+// @f4 0x14056f530  shared/tesforms/character/BGSPerk.cpp:237
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_SetParent()
 {
 }
 
-// @f4 0x14056f540
+// @f4 0x14056f540  shared/tesforms/character/BGSPerk.cpp:244
 namespace ns_BGSPerkEntry_GetID {
 class BGSPerkEntry;
 
@@ -197,7 +197,7 @@ unsigned int BGSPerkEntry_GetID(const BGSPerkEntry*)
 }
 }   // namespace ns_BGSPerkEntry_GetID
 
-// @f4 0x14056f550
+// @f4 0x14056f550  shared/tesforms/character/BGSPerk.cpp:1391
 namespace ns_QuestPerkEntryData_LoadFrom {
 struct ScrapStreamer {
     uint64_t BufferA;
@@ -249,7 +249,7 @@ void QuestPerkEntryData::LoadFrom(ScrapStreamer* arStreamer)
 }
 }   // namespace ns_QuestPerkEntryData_LoadFrom
 
-// @f4 0x14056f5d0
+// @f4 0x14056f5d0  shared/tesforms/character/BGSPerk.cpp:253
 namespace ns_BGSQuestPerkEntry_ctor {
 struct TESQuest;
 
@@ -279,7 +279,7 @@ BGSQuestPerkEntry::BGSQuestPerkEntry() : quest(NULL), stage(0)
 }
 }   // namespace ns_BGSQuestPerkEntry_ctor
 
-// @f4 0x14056f600
+// @f4 0x14056f600  shared/tesforms/character/BGSPerk.cpp:263
 namespace ns_BGSQuestPerkEntry_InitItem {
 class TESFile;
 
@@ -388,7 +388,7 @@ void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* apOwner)
 }
 }   // namespace ns_BGSQuestPerkEntry_InitItem
 
-// @f4 0x14056f690
+// @f4 0x14056f690  shared/tesforms/character/BGSPerk.cpp:291
 namespace ns_BGSQuestPerkEntry_Load {
 // Scrap buffer holding one record chunk while it is parsed.
 struct ChunkBuffer
@@ -467,7 +467,7 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSQuestPerkEntry_Load
 
-// @f4 0x14056f7b0
+// @f4 0x14056f7b0  shared/tesforms/character/BGSPerk.cpp:321
 namespace ns_BGSQuestPerkEntry_ApplyPerkEntry {
 struct Quest;
 struct ObjectiveState;
@@ -513,7 +513,7 @@ void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* apAct
 }
 }   // namespace ns_BGSQuestPerkEntry_ApplyPerkEntry
 
-// @f4 0x14056f830
+// @f4 0x14056f830  shared/tesforms/character/BGSPerk.cpp:336
 namespace ns_BGSQuestPerkEntry_RemovePerkEntry {
 class Actor;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
@@ -538,7 +538,7 @@ extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor
 }
 }   // namespace ns_BGSQuestPerkEntry_RemovePerkEntry
 
-// @f4 0x14056f8b0
+// @f4 0x14056f8b0  shared/tesforms/character/BGSPerk.cpp:353
 namespace ns_BGSAbilityPerkEntry_InitItem {
 class TESFile;
 
@@ -647,7 +647,7 @@ void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* apOwner)
 }
 }   // namespace ns_BGSAbilityPerkEntry_InitItem
 
-// @f4 0x14056f940
+// @f4 0x14056f940  shared/tesforms/character/BGSPerk.cpp:383
 namespace ns_BGSAbilityPerkEntry_Load {
 // A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
 enum CHUNK_ID {
@@ -743,7 +743,7 @@ bool BGSAbilityPerkEntry::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAbilityPerkEntry_Load
 
-// @f4 0x14056f9f0
+// @f4 0x14056f9f0  shared/tesforms/character/BGSPerk.cpp:419
 namespace ns_BGSAbilityPerkEntry_ApplyPerkEntry {
 struct BGSAbilityPerkEntry;
 struct Actor;
@@ -792,7 +792,7 @@ void BGSAbilityPerkEntry_ApplyPerkEntry(BGSAbilityPerkEntry* apArg1, Actor* apAc
 }
 }   // namespace ns_BGSAbilityPerkEntry_ApplyPerkEntry
 
-// @f4 0x14056fa50
+// @f4 0x14056fa50  shared/tesforms/character/BGSPerk.cpp:430
 namespace ns_BGSAbilityPerkEntry_RemovePerkEntry {
 // src: PC_PDB_2019 0x14056fa50
 
@@ -829,7 +829,7 @@ void BGSAbilityPerkEntry::RemovePerkEntry(Actor* apActor) {
 }
 }   // namespace ns_BGSAbilityPerkEntry_RemovePerkEntry
 
-// @f4 0x14056fae0
+// @f4 0x14056fae0  shared/tesforms/character/BGSPerk.cpp:453
 namespace ns_BGSEntryPointPerkEntry_dtor {
 extern void* BGSEntryPointPerkEntry_vftable[];
 extern void* BGSPerkEntry_vftable[];
@@ -843,7 +843,7 @@ void BGSEntryPointPerkEntry_dtor(void** apThis)
 }
 }   // namespace ns_BGSEntryPointPerkEntry_dtor
 
-// @f4 0x14056fe60
+// @f4 0x14056fe60  shared/tesforms/character/BGSPerk.cpp:582
 namespace ns_BGSEntryPointPerkEntry_ClearData {
 // src: PC_PDB_2019 0x14056fe60
 // BGSEntryPointPerkEntry::ClearData  --  virtual function slot 5
@@ -911,7 +911,7 @@ void BGSEntryPointPerkEntry::ClearData()
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ClearData
 
-// @f4 0x14056ff20
+// @f4 0x14056ff20  shared/tesforms/character/BGSPerk.cpp:596
 namespace ns_BGSEntryPointPerkEntry_InitItem {
 class TESForm;
 // A perk-entry effect object.  src: reasoned name
@@ -968,7 +968,7 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* apO
 }
 }   // namespace ns_BGSEntryPointPerkEntry_InitItem
 
-// @f4 0x140570230
+// @f4 0x140570230  shared/tesforms/character/BGSPerk.cpp:726
 namespace ns_BGSEntryPointPerkEntry_SetParent {
 // Sets the entry's perk, and the perk of its function data when it has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1015,7 +1015,7 @@ void BGSEntryPointPerkEntry::SetParent(BGSPerk* apParent)
 }
 }   // namespace ns_BGSEntryPointPerkEntry_SetParent
 
-// @f4 0x140570250
+// @f4 0x140570250  shared/tesforms/character/BGSPerk.cpp:736
 namespace ns_BGSEntryPointPerkEntry_GetID {
 // The ID of the entry's function data, or 0xFFFF without function data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1062,7 +1062,7 @@ uint16_t BGSEntryPointPerkEntry::GetID() const
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetID
 
-// @f4 0x140570270
+// @f4 0x140570270  shared/tesforms/character/BGSPerk.cpp:769
 namespace ns_BGSEntryPointPerkEntry_SetConditionParams {
 struct BGSEntryPointPerkEntry
 {
@@ -1078,7 +1078,7 @@ void BGSEntryPointPerkEntry_SetConditionParams(BGSEntryPointPerkEntry* record, v
 }
 }   // namespace ns_BGSEntryPointPerkEntry_SetConditionParams
 
-// @f4 0x140570280
+// @f4 0x140570280  shared/tesforms/character/BGSPerk.cpp:745
 namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry {
 struct Actor
 {
@@ -1138,7 +1138,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor)
 }
 }   // namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry
 
-// @f4 0x140570300
+// @f4 0x140570300  shared/tesforms/character/BGSPerk.cpp:758
 namespace ns_BGSEntryPointPerkEntry_RemovePerkEntry {
 // The handle templates the actor API returns.  src: RTTI (specialisations)
 template <unsigned int A, unsigned int B>
@@ -1198,7 +1198,7 @@ void BGSEntryPointPerkEntry::RemovePerkEntry(Actor* apActor)
 }
 }   // namespace ns_BGSEntryPointPerkEntry_RemovePerkEntry
 
-// @f4 0x140570360
+// @f4 0x140570360  shared/tesforms/character/BGSPerk.cpp:1400
 struct Reader
 {
     uint64_t unk00;
@@ -1230,7 +1230,7 @@ void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
     out->packed = acc.value;
 }
 
-// @f4 0x1405703d0
+// @f4 0x1405703d0  shared/tesforms/character/BGSPerk.cpp:173
 namespace ns_PerkRankData_operator_eq {
 struct Key
 {
@@ -1247,7 +1247,7 @@ bool PerkRankData_operator_eq(const Key* left, const Key* arCompare)
 }
 }   // namespace ns_PerkRankData_operator_eq
 
-// @f4 0x1405704c0
+// @f4 0x1405704c0  shared/tesforms/character/BGSPerk.cpp:790
 namespace ns_BGSPerk_dtor {
 // Base class subobject vtable fields of BGSPerk.  src: PDB 1.10.155
 extern const unsigned char BGSPerk_vftable_TESForm[]; // BGSPerk vftable for TESForm
@@ -1337,7 +1337,7 @@ void BGSPerk_dtor(BGSPerk* perk)
 }
 }   // namespace ns_BGSPerk_dtor
 
-// @f4 0x140570580
+// @f4 0x140570580  shared/tesforms/character/BGSPerk.cpp:496
 extern uint8_t theMainStatusHandler;
 void* MainStatus_RegisterForStageEvents(void*);
 
@@ -1345,7 +1345,7 @@ void* BGSPerk_Init(void) {
     return MainStatus_RegisterForStageEvents(&theMainStatusHandler);
 }
 
-// @f4 0x1405705a0
+// @f4 0x1405705a0  shared/tesforms/character/BGSPerk.cpp:506
 namespace ns_BGSPerk_Kill {
 struct TESObjectREFR; // src: PDB 1.10.155
 
@@ -1394,7 +1394,7 @@ void __fastcall BGSPerk_Kill()
 }
 }   // namespace ns_BGSPerk_Kill
 
-// @f4 0x140570610
+// @f4 0x140570610  shared/tesforms/character/BGSPerk.cpp:1409
 namespace ns_BGSPerk_ValidatePerkChains {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -1479,7 +1479,7 @@ void BGSPerk::ValidatePerkChains()
 }
 }   // namespace ns_BGSPerk_ValidatePerkChains
 
-// @f4 0x1405706b0
+// @f4 0x1405706b0  shared/tesforms/character/BGSPerk.cpp:796
 // Sets a perk form's data to its defaults: one rank, playable, no next perk and no sound.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -1520,7 +1520,7 @@ void BGSPerk::InitializeData()
     sound = 0;
 }
 
-// @f4 0x1405706e0
+// @f4 0x1405706e0  shared/tesforms/character/BGSPerk.cpp:812
 namespace ns_BGSPerk_ClearData {
 class NiObject {
 public:
@@ -1590,7 +1590,7 @@ void BGSPerk::BGSPerk_ClearData()
 }
 }   // namespace ns_BGSPerk_ClearData
 
-// @f4 0x1405707c0
+// @f4 0x1405707c0  shared/tesforms/character/BGSPerk.cpp:920
 namespace ns_BGSPerk_InitItemImpl {
 struct BGSPerk;
 struct Object2;
@@ -1699,7 +1699,7 @@ void BGSPerk_InitItemImpl(BGSPerk* apThis)
 }
 }   // namespace ns_BGSPerk_InitItemImpl
 
-// @f4 0x140570900
+// @f4 0x140570900  shared/tesforms/character/BGSPerk.cpp:960
 namespace ns_BGSPerk_Load {
 // Loads a form record from the plugin file: reads every chunk (bounds, name,
 // description, icon, colour data, perk-style entries, conditions).
@@ -1961,7 +1961,7 @@ bool BGSPerk::BGSPerk_Load(TESFile* apFile)
 }
 }   // namespace ns_BGSPerk_Load
 
-// @f4 0x140570d60
+// @f4 0x140570d60  shared/tesforms/character/BGSPerk.cpp:1084
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSPerk_AddPerkEntry {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2102,7 +2102,7 @@ bool BGSPerk::AddPerkEntry(BGSPerkEntry* apPerkEntry)
 }   // namespace ns_BGSPerk_AddPerkEntry
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140570e60
+// @f4 0x140570e60  shared/tesforms/character/BGSPerk.cpp:1126
 namespace ns_BGSPerk_RemovePerkEntry {
 class BGSPerkEntry
 {
@@ -2175,7 +2175,7 @@ void BGSPerk::RemovePerkEntry(BGSPerkEntry* apPerkEntry)
 }
 }   // namespace ns_BGSPerk_RemovePerkEntry
 
-// @f4 0x140570ea0
+// @f4 0x140570ea0  shared/tesforms/character/BGSPerk.cpp:1181
 namespace ns_BGSPerk_GetIsPlayable {
 extern uint64_t pPlayer_2;
 uint64_t TESConditionItem_IsTrue_TESObjectREFR(uint64_t, uint64_t, uint64_t);
@@ -2214,7 +2214,7 @@ F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 #undef F4_RETURN
 }   // namespace ns_BGSPerk_GetIsPlayable
 
-// @f4 0x140570fa0
+// @f4 0x140570fa0  shared/tesforms/character/BGSPerk.cpp:1142
 struct CompareItem {
     virtual void unk00();
     virtual void unk08();
@@ -2244,7 +2244,7 @@ int BGSPerk_PerkEntryRankSortFunction(CompareItem* a, CompareItem* b)
     return va > vb ? 1 : 0;
 }
 
-// @f4 0x140571050
+// @f4 0x140571050  shared/tesforms/character/BGSPerk.cpp:1164
 namespace ns_BGSPerk_PerkEntryPrioritySortFunction {
 struct BGSPerkEntry
 {
@@ -2261,7 +2261,7 @@ int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* apPerkEntry1, BGSPerkEnt
 }
 }   // namespace ns_BGSPerk_PerkEntryPrioritySortFunction
 
-// @f4 0x140571090
+// @f4 0x140571090  shared/tesforms/character/BGSPerk.cpp:1210
 namespace ns_BGSPerk_ApplyPerk {
 
 class BGSPerk;
@@ -2366,7 +2366,7 @@ void BGSPerk::ApplyPerk(Actor* apActor, unsigned char acOldRank, unsigned char a
 }
 }   // namespace ns_BGSPerk_ApplyPerk
 
-// @f4 0x140571190
+// @f4 0x140571190  shared/tesforms/character/BGSPerk.cpp:1240
 namespace ns_BGSPerk_RemovePerk {
 class Actor;
 struct BGSPerkEntry
@@ -2435,7 +2435,7 @@ void BGSPerk::BGSPerk_RemovePerk(Actor* apActor)
 }
 }   // namespace ns_BGSPerk_RemovePerk
 
-// @f4 0x1405711f0
+// @f4 0x1405711f0  shared/tesforms/character/BGSPerk.cpp:1249
 namespace ns_BGSPerk_AddPerkEntryPoints {
 
 class BGSPerkEntry {
@@ -2501,7 +2501,7 @@ void BGSPerk::AddPerkEntryPoints(Actor* apActor, unsigned char acRank)
 }
 }   // namespace ns_BGSPerk_AddPerkEntryPoints
 
-// @f4 0x140571690
+// @f4 0x140571690  shared/tesforms/character/BGSPerk.cpp:1360
 namespace ns_BGSPerk_GetSPECIALForPerk {
 // src: PC_PDB_2019 0x140571690
 
@@ -2558,7 +2558,7 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 }
 }   // namespace ns_BGSPerk_GetSPECIALForPerk
 
-// @f4 0x140571740
+// @f4 0x140571740  shared/tesforms/character/BGSPerk.cpp:121
 uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg2 == 0)) {
@@ -2573,7 +2573,7 @@ uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t ar
     return 1;
 }
 
-// @f4 0x140571770
+// @f4 0x140571770  shared/tesforms/character/BGSPerk.cpp:139
 namespace ns_BGSPerk_AddPerkVisitor_operator_call {
 struct Manager;
 
@@ -2613,7 +2613,7 @@ uint32_t BGSPerk_AddPerkVisitor_operator_call(Source* source, Record* apPerkRank
 }
 }   // namespace ns_BGSPerk_AddPerkVisitor_operator_call
 
-// @f4 0x1405717f0
+// @f4 0x1405717f0  shared/tesforms/character/BGSPerk.cpp:161
 namespace ns_BGSPerk_ApplyPerksVisitor_operator_call {
 uint64_t TaskQueueInterface_QueueApplyPerk(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
@@ -2636,7 +2636,7 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(uint64_t arg1, uint64_t apPerkR
 }
 }   // namespace ns_BGSPerk_ApplyPerksVisitor_operator_call
 
-// @f4 0x140571830
+// @f4 0x140571830  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -2657,7 +2657,7 @@ int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x140571860
+// @f4 0x140571860  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSPerk_lambda_750c1e7b_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
@@ -2680,7 +2680,7 @@ int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* apAlias)
 }
 }   // namespace ns_BGSPerk_lambda_750c1e7b_helper_func_cdecl
 
-// @f4 0x140571890
+// @f4 0x140571890  shared/tesforms/character/BGSPerk.cpp:94
 namespace ns_PerkAdded_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2720,7 +2720,7 @@ LocalBSTEventSource* GetEventSource()
 }
 }   // namespace ns_PerkAdded_QEventSource
 
-// @f4 0x1405719c0
+// @f4 0x1405719c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_7e127bf0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2734,7 +2734,7 @@ bool BGSPerk_lambda_7e127bf0_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_7e127bf0_operator_call
 
-// @f4 0x140571a40
+// @f4 0x140571a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_1e33c37c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2750,7 +2750,7 @@ bool BGSPerk_lambda_1e33c37c_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_BGSPerk_lambda_1e33c37c_operator_call
 
-// @f4 0x140571ac0
+// @f4 0x140571ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPerk_lambda_483b3411_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -2764,7 +2764,7 @@ bool BGSPerk_lambda_483b3411_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_483b3411_operator_call
 
-// @f4 0x140571b70
+// @f4 0x140571b70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_1d3acd34_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2792,7 +2792,7 @@ bool BGSPerk_lambda_1d3acd34_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_1d3acd34_operator_call
 
-// @f4 0x140571bc0
+// @f4 0x140571bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_1d3acd34_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2812,7 +2812,7 @@ bool BGSPerk_lambda_1d3acd34_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSPerk_lambda_1d3acd34_helper_func_cdecl
 
-// @f4 0x140571c40
+// @f4 0x140571c40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -2822,7 +2822,7 @@ bool BGSPerk_lambda_41a1a380_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140571c60
+// @f4 0x140571c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_41a1a380_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2836,7 +2836,7 @@ bool BGSPerk_lambda_41a1a380_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSPerk_lambda_41a1a380_helper_func_cdecl
 
-// @f4 0x140571c90
+// @f4 0x140571c90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_c4dbb8ce_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2864,7 +2864,7 @@ bool BGSPerk_lambda_c4dbb8ce_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSPerk_lambda_c4dbb8ce_operator_call
 
-// @f4 0x140571ce0
+// @f4 0x140571ce0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerk_lambda_c4dbb8ce_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2884,7 +2884,7 @@ bool BGSPerk_lambda_c4dbb8ce_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSPerk_lambda_c4dbb8ce_helper_func_cdecl
 
-// @f4 0x140571d40
+// @f4 0x140571d40  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BGSPerkEntry_BSTArrayHeapAllocator {
 struct Object;
 struct Object2;
@@ -2957,7 +2957,7 @@ void ClearArray_BGSPerkEntry_BSTArrayHeapAllocator(Object* arArray, unsigned cha
 }
 }   // namespace ns_ClearArray_BGSPerkEntry_BSTArrayHeapAllocator
 
-// @f4 0x140571e60
+// @f4 0x140571e60  bscore/bstarrayalg.h:197
 namespace ns_Find_PerkAdded_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2975,7 +2975,7 @@ int32_t Find_PerkAdded_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* c
 }
 }   // namespace ns_Find_PerkAdded_Event_ArrayEqualFunctor
 
-// @f4 0x140571eb0
+// @f4 0x140571eb0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PerkAdded_Event {
 struct PointerArray {
     void** elements;
@@ -2995,7 +2995,7 @@ int32_t Find_BSTEventSink_PerkAdded_Event(PointerArray* arArray, void* const& ar
 }
 }   // namespace ns_Find_BSTEventSink_PerkAdded_Event
 
-// @f4 0x140571f00
+// @f4 0x140571f00  bscore/bstarrayalg.h:197
 namespace ns_Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3013,7 +3013,7 @@ int32_t Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(BSTPointerA
 }
 }   // namespace ns_Find_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor
 
-// @f4 0x140571f50
+// @f4 0x140571f50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent {
 struct PointerArray {
     void** elements;
@@ -3033,7 +3033,7 @@ int32_t Find_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(PointerArray* ar
 }
 }   // namespace ns_Find_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent
 
-// @f4 0x140571fa0
+// @f4 0x140571fa0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSPerkEntry {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3051,7 +3051,7 @@ int32_t Find_BGSPerkEntry(BSTPointerArray* arArray, void* const* arValue, uint32
 }
 }   // namespace ns_Find_BGSPerkEntry
 
-// @f4 0x140571ff0
+// @f4 0x140571ff0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry {
 struct PointerArray
 {
@@ -3084,7 +3084,7 @@ uint32_t PointerArray::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(void
 }
 }   // namespace ns_Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry
 
-// @f4 0x140572040
+// @f4 0x140572040  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry {
 // addr: 0x140cf51f0
 // src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
@@ -3130,7 +3130,7 @@ unsigned int FindFirstGreaterEqualSorted_BGSPerkEntry(const LocalBSTArray& arArr
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry
 
-// @f4 0x1405720e0
+// @f4 0x1405720e0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry_int_bool {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -3183,7 +3183,7 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry_int_bool
 
-// @f4 0x140572180
+// @f4 0x140572180  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter {
 // src: PC_PDB_2019 0x140572180
 
@@ -3239,7 +3239,7 @@ int PerkEntryArray::BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter(void* func
 }
 }   // namespace ns_BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter
 
-// @f4 0x1405721e0
+// @f4 0x1405721e0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_ApplyPerkEntryPointsVisitor {
 namespace BSContainer
 {
@@ -3349,7 +3349,7 @@ BSContainer::ForEachResult BSTArray<BGSPerkEntry*, BSTArrayHeapAllocator>::BSTAr
 }
 }   // namespace ns_BSTArray_ForEach_ApplyPerkEntryPointsVisitor
 
-// @f4 0x140572270
+// @f4 0x140572270  bscore/BSTArray.h:676
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_ApplyPerkVisitor {
 class Listener2 {
 public:
@@ -3405,7 +3405,7 @@ int Dispatcher::Dispatch(Event* functor)
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_ApplyPerkVisitor
 
-// @f4 0x1405722f0
+// @f4 0x1405722f0  bscore/BSTArray.h:676
 class Item
 {
 public:
@@ -3441,7 +3441,7 @@ uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItems
     return 1;
 }
 
-// @f4 0x140572350
+// @f4 0x140572350  bscore/BSTArray.h:676
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor {
 struct BGSPerkEntry {
     virtual ~BGSPerkEntry();
@@ -3487,7 +3487,7 @@ int BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor(Target
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_RemovePerkVisitor
 
-// @f4 0x1405723b0
+// @f4 0x1405723b0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_545ed3d3 {
 class BGSPerk : public TESForm
 {
@@ -3592,7 +3592,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const PerkCycleCheck
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_545ed3d3
 
-// @f4 0x140572450
+// @f4 0x140572450  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_QuestPerkEntryData {
 // A temporary buffer of a given size, allocated and freed by the two routines.
 struct ScratchBuffer {
@@ -3745,7 +3745,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntry
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_QuestPerkEntryData
 
-// @f4 0x140572530
+// @f4 0x140572530  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PerkAdded_Event_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3765,7 +3765,7 @@ bool IsInArray_PerkAdded_Event_ArrayEqualFunctor(PointerArray* arArray, void** a
 }
 }   // namespace ns_IsInArray_PerkAdded_Event_ArrayEqualFunctor
 
-// @f4 0x140572590
+// @f4 0x140572590  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PerkAdded_Event {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3785,7 +3785,7 @@ bool IsInArray_BSTEventSink_PerkAdded_Event(PointerArray* arArray, void** arValu
 }
 }   // namespace ns_IsInArray_BSTEventSink_PerkAdded_Event
 
-// @f4 0x1405725f0
+// @f4 0x1405725f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -3805,7 +3805,7 @@ bool IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor(PointerAr
 }
 }   // namespace ns_IsInArray_PerkValueEvents_PerkEntryUpdatedEvent_ArrayEqualFunctor
 
-// @f4 0x140572650
+// @f4 0x140572650  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent {
 struct PointerArray
 {
@@ -3839,7 +3839,7 @@ bool PointerArray::IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent(
 }
 }   // namespace ns_IsInArray_BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent
 
-// @f4 0x1405726b0
+// @f4 0x1405726b0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_BGSPerkEntry {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -3871,7 +3871,7 @@ bool RemoveFirstEqual_BGSPerkEntry(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_BGSPerkEntry
 
-// @f4 0x140572750
+// @f4 0x140572750  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -3903,7 +3903,7 @@ bool RemoveFirstEqual_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry(PointerArr
 }
 }   // namespace ns_RemoveFirstEqual_BGSPerkEntry_BSTArrayHeapAllocator_BGSPerkEntry
 
-// @f4 0x1405727f0
+// @f4 0x1405727f0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BGSPerkEntry {
 class SortedPointerArray;
 class ArrayEntry;
@@ -3921,7 +3921,7 @@ int32_t SortedInsert_BGSPerkEntry(SortedPointerArray* arArray, ArrayEntry* const
 }
 }   // namespace ns_SortedInsert_BGSPerkEntry
 
-// @f4 0x140572840
+// @f4 0x140572840  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_ExtraInstanceData_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -3947,7 +3947,7 @@ Cls* Cls::BSScrapArray_ExtraInstanceData_ctor()
 }
 }   // namespace ns_BSScrapArray_ExtraInstanceData_ctor
 
-// @f4 0x140572870
+// @f4 0x140572870  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3961,7 +3961,7 @@ Obj* BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140572890
+// @f4 0x140572890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3975,7 +3975,7 @@ Obj* BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405728b0
+// @f4 0x1405728b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -4001,7 +4001,7 @@ Cls* Cls::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ctor
 
-// @f4 0x140572940
+// @f4 0x140572940  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PerkAdded_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4044,7 +4044,7 @@ LockedLists::LockedLists() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PerkAdded_Event_ctor
 
-// @f4 0x1405729b0
+// @f4 0x1405729b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSPerk_95_ctor {
 class BGSPerk;
 
@@ -4129,7 +4129,7 @@ void BSScrapArray_ExtraInstanceData_dtor(Container* self)
 }
 }   // namespace ns_BSScrapArray_ExtraInstanceData_dtor
 
-// @f4 0x140572af0
+// @f4 0x140572af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4154,7 +4154,7 @@ void BSTEventSinkPerkAdded_EventPtrArray::BSTArray_BSTEventSink_PerkAdded_Event_
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140572b30
+// @f4 0x140572b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_dtor {
 struct BGSPerkEntry;  // BGSPerkEntry
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4179,7 +4179,7 @@ void BGSPerkEntryPtrArray::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140572b70
+// @f4 0x140572b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_dtor {
 struct ExtraInstanceData
 {
@@ -4271,7 +4271,7 @@ void BSTEventSource_PerkAdded_Event_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_PerkAdded_Event_dtor
 
-// @f4 0x140572cd0
+// @f4 0x140572cd0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSPerk_95_dtor {
 class BGSPerk;
 
@@ -4314,7 +4314,7 @@ ConcreteFormFactory<BGSPerk, 95>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_dtor
 
-// @f4 0x140572e30
+// @f4 0x140572e30  bscore/bstarrayalg.h:114
 struct Interface
 {
     virtual void unknown000() = 0;
@@ -4332,7 +4332,7 @@ int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, In
     return 1;
 }
 
-// @f4 0x140572e90
+// @f4 0x140572e90  shared/tesforms/character/BGSPerk.cpp:897
 class Node
 {
 public:
@@ -4368,7 +4368,7 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* node)
     return 1;
 }
 
-// @f4 0x140572ee0
+// @f4 0x140572ee0  shared/tesforms/character/BGSPerk.cpp:849
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
@@ -4398,7 +4398,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *argument2)
 
 }
 
-// @f4 0x140572f30
+// @f4 0x140572f30  shared/tesforms/character/BGSPerk.cpp:827
 namespace ns_InitItemsPerkVisitor_operator_call {
 struct BGSPerkEntry
 {
@@ -4426,7 +4426,7 @@ uint32_t InitItemsPerkVisitor_operator_call(Source* source, BGSPerkEntry* apPerk
 }
 }   // namespace ns_InitItemsPerkVisitor_operator_call
 
-// @f4 0x140572f60
+// @f4 0x140572f60  shared/tesforms/character/BGSPerk.cpp:877
 namespace ns_RemovePerkVisitor_operator_call {
 struct BGSPerkEntry
 {
@@ -4749,7 +4749,7 @@ void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, 
     return object;
 }
 
-// @f4 0x140573380
+// @f4 0x140573380  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -4772,7 +4772,7 @@ uint32_t BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add(Pointer
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x1405733e0
+// @f4 0x1405733e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PerkEntryUpdatedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -4795,7 +4795,7 @@ uint32_t BSTArray_Add_PerkEntryUpdatedEvent(PointerArray* array, void* const& aV
 }
 }   // namespace ns_BSTArray_Add_PerkEntryUpdatedEvent
 
-// @f4 0x140573440
+// @f4 0x140573440  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PerkAdded {
 struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
 
@@ -4813,7 +4813,7 @@ uint32_t BSTEventSinkPerkAdded_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_PerkAdded
 
-// @f4 0x140573480
+// @f4 0x140573480  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PerkEntryUpdatedEvent {
 struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
 
@@ -4831,7 +4831,7 @@ uint32_t BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::AddUninitial
 }
 }   // namespace ns_BSTArray_AddUninitialized_PerkEntryUpdatedEvent
 
-// @f4 0x1405734c0
+// @f4 0x1405734c0  shared/tesforms/character/BGSPerk.h:116
 namespace ns_BGSPerkEntry_CheckConditionFilters {
 class BGSPerkEntry;
 
@@ -4841,7 +4841,7 @@ bool BGSPerkEntry_CheckConditionFilters(const BGSPerkEntry*)
 }
 }   // namespace ns_BGSPerkEntry_CheckConditionFilters
 
-// @f4 0x1405734d0
+// @f4 0x1405734d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
 
@@ -4862,7 +4862,7 @@ void BSTEventSinkPerkAdded_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140573500
+// @f4 0x140573500  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PerkEntryUpdatedEvent {
 struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
 
@@ -4883,7 +4883,7 @@ void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::Clear(bool abFre
 }
 }   // namespace ns_BSTArray_Clear_PerkEntryUpdatedEvent
 
-// @f4 0x140573530
+// @f4 0x140573530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Clear {
 struct BGSPerkEntry;  // BGSPerkEntry
 
@@ -4904,7 +4904,7 @@ void BGSPerkEntryPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140573560
+// @f4 0x140573560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear {
 struct ExtraInstanceData
 {
@@ -4943,13 +4943,13 @@ void Container::BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear(bool abFr
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_Clear
 
-// @f4 0x1405735d0
+// @f4 0x1405735d0  shared/tesforms/character/BGSPerk.h:125
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_ClearData()
 {
 }
 
-// @f4 0x1405735e0
+// @f4 0x1405735e0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ConstructDefaultItems {
 // ExtraInstanceData (40 bytes)
 struct ExtraInstanceData {
@@ -4978,7 +4978,7 @@ void ExtraInstanceDataArrayScrap::ConstructDefaultItems(uint32_t aiStartIndex, u
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ConstructDefaultItems
 
-// @f4 0x140573630
+// @f4 0x140573630  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSPerk_95_Create {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -5026,7 +5026,7 @@ TESForm* BGSPerkFormFactory::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_Create
 
-// @f4 0x140573680
+// @f4 0x140573680  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PerkAdded {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PerkAdded()
@@ -5034,19 +5034,19 @@ void BSTArray_DestructItems_PerkAdded()
 }
 }   // namespace ns_BSTArray_DestructItems_PerkAdded
 
-// @f4 0x140573690
+// @f4 0x140573690  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_PerkValueEvents()
 {
 }
 
-// @f4 0x1405736a0
+// @f4 0x1405736a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1405736b0
+// @f4 0x1405736b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems {
 struct ExtraInstanceData
 {
@@ -5075,7 +5075,7 @@ void BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems(Owner* owner
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x140573730
+// @f4 0x140573730  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSPerk_95_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -5091,7 +5091,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSPerk, kPERK>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_GetFormID
 
-// @f4 0x140573740
+// @f4 0x140573740  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSPerk_95_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -5103,7 +5103,7 @@ void* ConcreteFormFactory_BGSPerk_95_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSPerk_95_GetFormName
 
-// @f4 0x140573750
+// @f4 0x140573750  shared/tesforms/character/BGSPerk.h:296
 namespace ns_BGSEntryPointPerkEntry_GetFunction {
 struct BGSEntryPointPerkEntry {
     uint64_t unk00;
@@ -5117,7 +5117,7 @@ unsigned int BGSEntryPointPerkEntry_GetFunction(BGSEntryPointPerkEntry* self) {
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetFunction
 
-// @f4 0x140573760
+// @f4 0x140573760  shared/tesforms/character/BGSPerk.h:117
 namespace ns_BGSPerkEntry_GetFunction {
 class BGSPerkEntry;
 
@@ -5127,7 +5127,7 @@ bool BGSPerkEntry_GetFunction(const BGSPerkEntry*)
 }
 }   // namespace ns_BGSPerkEntry_GetFunction
 
-// @f4 0x140573770
+// @f4 0x140573770  shared/tesforms/character/BGSPerk.h:297
 namespace ns_BGSEntryPointPerkEntry_GetFunctionData {
 class BGSEntryPointFunctionData;
 struct BGSEntryPointPerkEntry {
@@ -5142,7 +5142,7 @@ void* BGSEntryPointPerkEntry_GetFunctionData(BGSEntryPointPerkEntry* self) {
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetFunctionData
 
-// @f4 0x140573780
+// @f4 0x140573780  shared/tesforms/character/BGSPerk.h:118
 class BGSPerkEntry;
 
 int BGSPerkEntry_GetFunctionData(const BGSPerkEntry*)
@@ -5150,7 +5150,7 @@ int BGSPerkEntry_GetFunctionData(const BGSPerkEntry*)
     return 0;
 }
 
-// @f4 0x140573790
+// @f4 0x140573790  shared/tesforms/character/BGSPerk.h:457
 namespace ns_BGSPerk_GetLevel {
 class TESFileArray;
 struct BGSPerk {
@@ -5173,7 +5173,7 @@ struct BGSPerk {
 int BGSPerk::GetLevel() const { return Data_cLevel; }
 }   // namespace ns_BGSPerk_GetLevel
 
-// @f4 0x1405737a0
+// @f4 0x1405737a0  shared/tesforms/character/BGSPerk.h:453
 namespace ns_BGSPerk_GetNumRanks {
 struct BGSPerk {
     uint64_t unk00;
@@ -5197,13 +5197,13 @@ unsigned int BGSPerk::GetNumRanks() {
 }
 }   // namespace ns_BGSPerk_GetNumRanks
 
-// @f4 0x1405737b0
+// @f4 0x1405737b0  shared/formcomponents/TESForm.h:235
 int ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectCategory(void* self)
 {
     return 0;
 }
 
-// @f4 0x1405737c0
+// @f4 0x1405737c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -5215,7 +5215,7 @@ void* ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectName
 
-// @f4 0x1405737d0
+// @f4 0x1405737d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -5236,7 +5236,7 @@ OBJECT_TYPE GetObjectType(const BGSPerkObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectType
 
-// @f4 0x1405737e0
+// @f4 0x1405737e0  shared/tesforms/character/BGSPerk.h:143
 namespace ns_BGSPerkEntry_GetPriority {
 struct BGSPerkEntry {
     uint64_t unk00;
@@ -5250,7 +5250,7 @@ unsigned int BGSPerkEntry::GetPriority() {
 }
 }   // namespace ns_BGSPerkEntry_GetPriority
 
-// @f4 0x1405737f0
+// @f4 0x1405737f0  shared/tesforms/character/BGSPerk.h:142
 namespace ns_BGSPerkEntry_GetRank {
 struct BGSPerkEntry {
     uint64_t unk00;
@@ -5263,7 +5263,7 @@ unsigned int BGSPerkEntry::GetRank() {
 }
 }   // namespace ns_BGSPerkEntry_GetRank
 
-// @f4 0x140573800
+// @f4 0x140573800  shared/tesforms/character/BGSPerk.h:242
 // src: RTTI .?AVBGSAbilityPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSAbilityPerkEntry {
@@ -5277,7 +5277,7 @@ uint32_t BGSAbilityPerkEntry::GetType()
     return 1;
 }
 
-// @f4 0x140573810
+// @f4 0x140573810  shared/tesforms/character/BGSPerk.h:294
 // src: RTTI .?AVBGSEntryPointPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointPerkEntry {
@@ -5291,7 +5291,7 @@ uint32_t BGSEntryPointPerkEntry::GetType()
     return 2;
 }
 
-// @f4 0x140573820
+// @f4 0x140573820  shared/tesforms/character/BGSPerk.h:201
 namespace ns_BGSQuestPerkEntry_GetType {
 class BGSQuestPerkEntry;
 
@@ -5301,7 +5301,7 @@ int BGSQuestPerkEntry_GetType(const BGSQuestPerkEntry*)
 }
 }   // namespace ns_BGSQuestPerkEntry_GetType
 
-// @f4 0x140573830
+// @f4 0x140573830  shared/tesforms/character/BGSPerk.h:126
 namespace ns_BGSPerkEntry_InitItem {
 // src: RTTI .?AVBGSPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -5317,7 +5317,7 @@ void BGSPerkEntry::InitItem()
 }
 }   // namespace ns_BGSPerkEntry_InitItem
 
-// @f4 0x140573840
+// @f4 0x140573840  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -5341,7 +5341,7 @@ bool BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1405738b0
+// @f4 0x1405738b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -5363,7 +5363,7 @@ uint64_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized(uint64_
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x1405738f0
+// @f4 0x1405738f0  shared/tesforms/character/BGSPerk.h:133
 namespace ns_BGSPerkEntry_Load {
 // src: RTTI .?AVBGSPerkEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -5380,7 +5380,7 @@ bool BGSPerkEntry::Load()
 }
 }   // namespace ns_BGSPerkEntry_Load
 
-// @f4 0x140573900
+// @f4 0x140573900  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkPerkAdded_Event;  // BSTEventSink<PerkAdded::Event>
 
@@ -5396,7 +5396,7 @@ void BSTEventSinkPerkAdded_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140573930
+// @f4 0x140573930  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PerkEntryUpdatedEvent {
 struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
 
@@ -5412,7 +5412,7 @@ void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::MoveItems(uint32
 }
 }   // namespace ns_BSTArray_MoveItems_PerkEntryUpdatedEvent
 
-// @f4 0x140573960
+// @f4 0x140573960  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_MoveItems {
 struct BGSPerkEntry;  // BGSPerkEntry
 
@@ -5428,7 +5428,7 @@ void BGSPerkEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, 
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140573990
+// @f4 0x140573990  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PerkAdded_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5570,7 +5570,7 @@ void Unknown::BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_PerkAdded_Event_Notify
 
-// @f4 0x140573c90
+// @f4 0x140573c90  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5712,7 +5712,7 @@ void Unknown::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const 
 }
 }   // namespace ns_BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify
 
-// @f4 0x140573f90
+// @f4 0x140573f90  shared/tesforms/character/BGSPerk.cpp:78
 namespace ns_MainStatusHandler_ProcessEvent_BGSPerk {
 void BGSPerk_ValidatePerkChains(void* object, const uint32_t& value);
 
@@ -5724,7 +5724,7 @@ int MainStatusHandler_ProcessEvent_BGSPerk(void* object, const uint32_t& arEvt)
 }
 }   // namespace ns_MainStatusHandler_ProcessEvent_BGSPerk
 
-// @f4 0x140573fe0
+// @f4 0x140573fe0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PerkAdded_Event_RegisterSink {
 struct PointerArray
 {
@@ -5794,7 +5794,7 @@ void BSTEventSource_PerkAdded_Event_RegisterSink(RegistrationLists* lists, void*
 }
 }   // namespace ns_BSTEventSource_PerkAdded_Event_RegisterSink
 
-// @f4 0x140574190
+// @f4 0x140574190  bscore/BSTArray.inl:1040
 void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5813,7 +5813,7 @@ void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
     }
 }
 
-// @f4 0x1405741f0
+// @f4 0x1405741f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5830,7 +5830,7 @@ void BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast(void
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkAdded_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140574250
+// @f4 0x140574250  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5845,13 +5845,13 @@ void BSTArray_RemoveFast_PerkEntryUpdatedEvent(void* storage, uint32_t first, ui
     array->elements.size -= count;
 }
 
-// @f4 0x1405742b0
+// @f4 0x1405742b0  shared/tesforms/character/BGSPerk.h:134
 // Does nothing (an empty override or callback).
 void BGSPerkEntry_SetConditionParams()
 {
 }
 
-// @f4 0x1405742c0
+// @f4 0x1405742c0  shared/tesforms/character/BGSPerk.h:464
 namespace ns_BGSPerk_SetNextPerk {
 struct BGSPerk {
     char m_pad_0x0[0x80];
@@ -5862,7 +5862,7 @@ struct BGSPerk {
 void BGSPerk::SetNextPerk(BGSPerk* apPerk) { pNextPerk = apPerk; }
 }   // namespace ns_BGSPerk_SetNextPerk
 
-// @f4 0x1405742d0
+// @f4 0x1405742d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_SetSize {
 // An element of the array; 40 bytes, with a virtual destroy function at offset 0.
 struct ExtraInstanceData // src: PDB 1.10.155
@@ -5947,7 +5947,7 @@ bool BSTArray<ExtraInstanceData, BSScrapArrayAllocator>::SetSize(unsigned int ai
 }
 }   // namespace ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_SetSize
 
-// @f4 0x1405743c0
+// @f4 0x1405743c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PerkAdded_Event_UnregisterSink {
 struct ListedObject;
 
@@ -6034,7 +6034,7 @@ void BSTEventSource_PerkAdded_Event_UnregisterSink(ObjectLists* lists, ListedObj
 }
 }   // namespace ns_BSTEventSource_PerkAdded_Event_UnregisterSink
 
-// @f4 0x1429d3ff0
+// @f4 0x1429d3ff0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk();
@@ -6054,7 +6054,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPer
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPerk
 
-// @f4 0x1429d4020
+// @f4 0x1429d4020  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6063,7 +6063,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d4030
+// @f4 0x1429d4030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk();
 void atexit_atonexit(void (*cleanup)());
@@ -6075,7 +6075,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPerk
 
-// @f4 0x1429d4040
+// @f4 0x1429d4040  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk;
 void* atexit_atonexit(void*);
@@ -6085,7 +6085,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPerk
 
-// @f4 0x1429d4050
+// @f4 0x1429d4050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk;
 void* atexit_atonexit(void*);
@@ -6095,7 +6095,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPerk
 
-// @f4 0x1429d4060
+// @f4 0x1429d4060  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk;
 void* atexit_atonexit(void*);
@@ -6105,7 +6105,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPerk
 
-// @f4 0x1429d4070
+// @f4 0x1429d4070  shared/tesforms/character/BGSPerk.cpp:490
 namespace ns_init_ConditionLock {
 extern int ConditionLock_uiLockCount;
 
@@ -6115,7 +6115,7 @@ void init_ConditionLock()
 }
 }   // namespace ns_init_ConditionLock
 
-// @f4 0x1429d4080
+// @f4 0x1429d4080  bscore/bscoremath.h:47
 extern float DEG_1_BGSPerk;
 extern float real_41700000;
 extern float DEG_15_BGSPerk;
@@ -6125,7 +6125,7 @@ void init_DEG_15_BGSPerk()
 	DEG_15_BGSPerk = real_41700000 * DEG_1_BGSPerk;
 }
 
-// @f4 0x1429d40a0
+// @f4 0x1429d40a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSPerk {
 extern float DEG_TO_RAD_BGSPerk;
 extern float DEG_1_BGSPerk;
@@ -6136,7 +6136,7 @@ void init_DEG_1_BGSPerk()
 }
 }   // namespace ns_init_DEG_1_BGSPerk
 
-// @f4 0x1429d40c0
+// @f4 0x1429d40c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPerk[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6145,7 +6145,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPerk()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPerk, 0);
 }
 
-// @f4 0x1429d40d0
+// @f4 0x1429d40d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPerk {
 extern float fHk2BSScaleSC_BGSPerk;
 extern float fBS2HkScaleSC_BGSPerk;
@@ -6157,7 +6157,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSPerk()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPerk
 
-// @f4 0x1429d40f0
+// @f4 0x1429d40f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPerk {
 extern float DEG_15_BGSPerk;
 extern float fMaxAngleToConsiderForwardC_BGSPerk;
@@ -6168,7 +6168,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPerk()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPerk
 
-// @f4 0x1429d4110
+// @f4 0x1429d4110  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSPerk {
 extern float DEG_1_BGSPerk;
 extern float fSmallAngleS_BGSPerk;
@@ -6179,7 +6179,7 @@ void init_Movement_Constants_fSmallAngleS_BGSPerk()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSPerk
 
-// @f4 0x1429d4130
+// @f4 0x1429d4130  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSPerk {
 extern float DEG_1_BGSPerk;
 extern float fSmallAngleSpeedS_BGSPerk;
@@ -6190,7 +6190,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSPerk()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSPerk
 
-// @f4 0x1429d4150
+// @f4 0x1429d4150  shared/tesforms/character/BGSPerk.cpp:53
 namespace ns_init_sPerkFactory {
 extern void* sPerkFactory;
 extern void* ConcreteObjectFormFactory_BGSPerk_95_39_0_vftable[];
@@ -6206,7 +6206,7 @@ void init_sPerkFactory()
 }
 }   // namespace ns_init_sPerkFactory
 
-// @f4 0x1429d4180
+// @f4 0x1429d4180  shared/tesforms/character/BGSPerk.cpp:491
 extern uint8_t atexit_spTempConditionsRefG;
 void* atexit_atonexit(void*);
 
@@ -6214,7 +6214,7 @@ void* init_spTempConditionsRefG(void) {
     return atexit_atonexit(&atexit_spTempConditionsRefG);
 }
 
-// @f4 0x1429d4190
+// @f4 0x1429d4190  shared/tesforms/character/BGSPerk.cpp:86
 namespace ns_init_theMainStatusHandler {
 void atexit_theMainStatusHandler();
 int atexit_atonexit(void (*fn)());
@@ -6227,7 +6227,7 @@ int RegisterExitDestructor_MainStatusHandler()
 }
 }   // namespace ns_init_theMainStatusHandler
 
-// @f4 0x1429d41a0
+// @f4 0x1429d41a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSPerk {
 extern float fBS2HkScaleSC_BGSPerk;
 extern float vBS2HkScaleSC_BGSPerk;
@@ -6242,7 +6242,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSPerk()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSPerk
 
-// @f4 0x1429d41d0
+// @f4 0x1429d41d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPerk {
 extern float fHk2BSScaleSC_BGSPerk;
 extern float vHk2BSScaleSC_BGSPerk;

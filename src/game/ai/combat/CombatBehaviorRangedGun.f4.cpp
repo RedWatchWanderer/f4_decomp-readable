@@ -55,7 +55,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "types/BGSMessageIcon.h"
 
-// @f4 0x14088f6e0
+// @f4 0x14088f6e0  game/ai/combat/CombatBehaviorRangedGun.cpp:318
 namespace ns_CombatBehaviorContextGun_CheckAmmo {
 class HandleManager;
 
@@ -505,7 +505,7 @@ bool CombatBehaviorContextGun::CheckAmmo() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CheckAmmo
 
-// @f4 0x14088f9d0
+// @f4 0x14088f9d0  game/ai/combat/CombatBehaviorRangedGun.cpp:358
 namespace ns_CombatBehaviorContextGun_CheckAim {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -779,7 +779,7 @@ bool CombatBehaviorContextGun::CheckAim() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CheckAim
 
-// @f4 0x14088feb0
+// @f4 0x14088feb0  game/ai/combat/CombatBehaviorRangedGun.cpp:447
 namespace ns_CombatBehaviorContextGun_CalcBurstFireTime {
 
 class BSHandleRefObject : public NiRefObject
@@ -1000,7 +1000,7 @@ float CombatBehaviorContextGun::CalcBurstFireTime() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcBurstFireTime
 
-// @f4 0x1408900d0
+// @f4 0x1408900d0  game/ai/combat/CombatBehaviorRangedGun.cpp:457
 namespace ns_CombatBehaviorContextGun_CalcCooldownTime {
 
 class BSHandleRefObject : public NiRefObject
@@ -1173,7 +1173,7 @@ float CombatBehaviorContextGun::CalcCooldownTime() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcCooldownTime
 
-// @f4 0x1408901b0
+// @f4 0x1408901b0  game/ai/combat/CombatBehaviorRangedGun.cpp:466
 namespace ns_CombatBehaviorContextGun_CalcFireWaitTime {
 
 class BSHandleRefObject : public NiRefObject
@@ -1350,7 +1350,7 @@ float CombatBehaviorContextGun::CalcFireWaitTime() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcFireWaitTime
 
-// @f4 0x140890320
+// @f4 0x140890320  game/ai/combat/CombatBehaviorRangedGun.cpp:483
 namespace ns_CombatBehaviorContextGun_CalcSuppressiveFireTime {
 
 class BSHandleRefObject : public NiRefObject
@@ -1569,7 +1569,7 @@ float CombatBehaviorContextGun::CalcSuppressiveFireTime() const
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcSuppressiveFireTime
 
-// @f4 0x140891690
+// @f4 0x140891690  game/ai/combat/CombatBehaviorRangedGun.cpp:851
 namespace ns_CombatBehaviorGunReload_Enter {
 
 class BSHandleRefObject : public NiRefObject
@@ -1749,7 +1749,7 @@ void CombatBehaviorGunReload::Enter()
 }
 }   // namespace ns_CombatBehaviorGunReload_Enter
 
-// @f4 0x140891790
+// @f4 0x140891790  game/ai/combat/CombatBehaviorRangedGun.cpp:859
 namespace ns_CombatBehaviorGunReload_Update {
 class Actor;
 
@@ -1968,7 +1968,7 @@ void CombatBehaviorGunReload::Update()
 }
 }   // namespace ns_CombatBehaviorGunReload_Update
 
-// @f4 0x140893df0
+// @f4 0x140893df0  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun {
 struct BSFixedString {
     const char* data;
@@ -2000,7 +2000,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun(voi
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextGun
 
-// @f4 0x140893ea0
+// @f4 0x140893ea0  game/ai/combat/CombatBehaviorTree.inl:56
 namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
@@ -2112,7 +2112,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1
 
-// @f4 0x140894160
+// @f4 0x140894160  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun {
 
 // A form plus the instance data that modifies it.
@@ -2205,7 +2205,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate()
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextGun>();
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun
 
-// @f4 0x140894420
+// @f4 0x140894420  game/ai/combat/CombatBehaviorStack.inl:74
 struct QueuedCallback
 {
     uint8_t unk00;
@@ -2257,7 +2257,7 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
     return position;
 }
 
-// @f4 0x140894640
+// @f4 0x140894640  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -2323,7 +2323,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree::CreateConditionalNode<ChargingExpres
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker
 
-// @f4 0x140896060
+// @f4 0x140896060  game/ai/combat/CombatDefs.h:148
 namespace ns_CombatHandlePtrProxy_Actor_operator_arrow {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
@@ -2449,7 +2449,7 @@ T* CombatHandlePtrProxy<T>::operator->() const
 template class CombatHandlePtrProxy<Actor>;
 }   // namespace ns_CombatHandlePtrProxy_Actor_operator_arrow
 
-// @f4 0x1408960e0
+// @f4 0x1408960e0  game/ai/combat/CombatDefs.h:149
 namespace ns_CombatHandlePtrProxy_Actor_operator_mul {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
@@ -2575,7 +2575,7 @@ T& CombatHandlePtrProxy<T>::operator*() const
 template class CombatHandlePtrProxy<Actor>;
 }   // namespace ns_CombatHandlePtrProxy_Actor_operator_mul
 
-// @f4 0x1408970e0
+// @f4 0x1408970e0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Enter {
 class CombatAimController;
 class CombatBehaviorContextBase;
@@ -2748,7 +2748,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::Enter(Combat
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Enter
 
-// @f4 0x140898720
+// @f4 0x140898720  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_LoadGame {
 class TESForm;
 class TBO_InstanceData;
@@ -2950,7 +2950,7 @@ void CombatBehaviorTreeCreateContextNode<T>::LoadGame(CombatBehaviorThread* apTh
 template class CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>;
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_LoadGame
 
-// @f4 0x140898a90
+// @f4 0x140898a90  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover {
 // addr: 0x140898a90
 // src: public symbol name, PC_PDB_2019 0x140898a90

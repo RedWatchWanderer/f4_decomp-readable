@@ -6,17 +6,17 @@
 #include <stdint.h>
 #include "shared/hkRefObj.h"
 
-// @f4 0x1418e1c60
+// @f4 0x1418e1c60  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:107
 void finishLoadedObjecthkbClipGeneratorEcho()
 {
 }
 
-// @f4 0x1418e1c70
+// @f4 0x1418e1c70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:113
 void cleanupLoadedObjecthkbClipGeneratorEcho()
 {
 }
 
-// @f4 0x1418e1c80
+// @f4 0x1418e1c80  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:223
 namespace ns_finishLoadedObjecthkbClipGenerator {
 void hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbClipGenerator(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbClipGenerator
 
-// @f4 0x1418e1ca0
+// @f4 0x1418e1ca0  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:229
 namespace ns_cleanupLoadedObjecthkbClipGenerator {
 struct hkbClipGenerator;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkbClipGenerator(hkbClipGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipGenerator
 
-// @f4 0x1418e1cb0
+// @f4 0x1418e1cb0  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:233
 namespace ns_getVtablehkbClipGenerator {
 void hkbClipGenerator_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
@@ -55,7 +55,7 @@ void* getVtablehkbClipGenerator()
 }
 }   // namespace ns_getVtablehkbClipGenerator
 
-// @f4 0x1418e1ce0
+// @f4 0x1418e1ce0  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:313
 void hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbClipTrigger(void* object)
@@ -64,7 +64,7 @@ void finishLoadedObjecthkbClipTrigger(void* object)
         hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x1418e1d00
+// @f4 0x1418e1d00  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:319
 // src: PC_PDB_2019 0x1418e1d00
 
 struct hkbClipTrigger {
@@ -79,7 +79,7 @@ void target(hkbClipTrigger* self) {
     self->m_pntr = nullptr;
 }
 
-// @f4 0x1418e1d70
+// @f4 0x1418e1d70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:366
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkbClipTriggerArray_vftable;
@@ -92,7 +92,7 @@ void finishLoadedObjecthkbClipTriggerArray(void* p)
     }
 }
 
-// @f4 0x1418e1d90
+// @f4 0x1418e1d90  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:372
 namespace ns_cleanupLoadedObjecthkbClipTriggerArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -109,7 +109,7 @@ void cleanupLoadedObjecthkbClipTriggerArray(hkbClipTriggerArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbClipTriggerArray
 
-// @f4 0x1418e1da0
+// @f4 0x1418e1da0  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:376
 namespace ns_getVtablehkbClipTriggerArray {
 extern unsigned char hkbClipTriggerArray_vftable[];
 
@@ -119,7 +119,7 @@ void* getVtablehkbClipTriggerArray()
 }
 }   // namespace ns_getVtablehkbClipTriggerArray
 
-// @f4 0x1418e1db0
+// @f4 0x1418e1db0  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1418e1db0  hkbClipGenerator::Echo::Echo(hkFinishLoadedObjectFlag flag)
 struct hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor
 {
@@ -130,7 +130,7 @@ hkArray_hkbClipTrigger_hkContainerHeapAllocator_ctor::hkArray_hkbClipTrigger_hkC
 {
 }
 
-// @f4 0x1418e1dc0
+// @f4 0x1418e1dc0  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1418e1dc0  hkArrayBase<hkbClipTrigger>::hkArrayBase<hkbClipTrigger>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbClipTrigger_ctor
 {
@@ -141,7 +141,7 @@ hkArrayBase_hkbClipTrigger_ctor::hkArrayBase_hkbClipTrigger_ctor()
 {
 }
 
-// @f4 0x1418e1dd0
+// @f4 0x1418e1dd0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:182
 // src: PC_PDB_2019 0x1418e1dd0
 struct hkbClipGenerator_Echo_ctor
 {
@@ -152,7 +152,7 @@ hkbClipGenerator_Echo_ctor::hkbClipGenerator_Echo_ctor()
 {
 }
 
-// @f4 0x1418e1de0
+// @f4 0x1418e1de0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:101
 namespace ns_hkbClipTriggerArray_ctor_hkFinishLoadedObjectFlag {
 struct hkbClipTriggerArray;
 
@@ -170,35 +170,35 @@ hkbClipTriggerArray* hkbClipTriggerArray_ctor(hkbClipTriggerArray* apArg1)
 }
 }   // namespace ns_hkbClipTriggerArray_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418e1df0
+// @f4 0x1418e1df0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:177
 // src: PC_PDB_2019 0x1418e1df0  static void* hkbClipTrigger::operator new(unsigned __int64, void* p)
 void* hkbClipGenerator_Echo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1418e1e00
+// @f4 0x1418e1e00  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 // src: PC_PDB_2019 0x1418e1e00  static void* hkbClipGenerator::operator new(unsigned __int64, void* p)
 void* hkbClipGenerator_operator_new_hkbClipGeneratorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1418e1e10
+// @f4 0x1418e1e10  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
 // src: PC_PDB_2019 0x1418e1e10  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
 void* hkbClipTrigger_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1418e1e20
+// @f4 0x1418e1e20  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 // src: PC_PDB_2019 0x1418e1e20  static void* hkbClipTriggerArray::operator new(unsigned __int64, void* p)
 void* hkbClipTriggerArray_operator_new_hkbClipGeneratorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae2b40
+// @f4 0x142ae2b40  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:159
 extern uint64_t hkbClipGeneratorPlaybackModeEnum;
 extern uint64_t hkbClipGenerator_Members_11_m_enum;
 
@@ -207,7 +207,7 @@ void init_hkbClipGenerator_Members()
     hkbClipGenerator_Members_11_m_enum = hkbClipGeneratorPlaybackModeEnum;
 }
 
-// @f4 0x142ae2b50
+// @f4 0x142ae2b50  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:213
 namespace ns_init_hkbClipGeneratorClass {
 // init_hkbClipGeneratorClass: static initialiser for the reflection class record of "hkbClipGenerator".
 
@@ -233,7 +233,7 @@ void init_hkbClipGeneratorClass()
 }
 }   // namespace ns_init_hkbClipGeneratorClass
 
-// @f4 0x142ae2bd0
+// @f4 0x142ae2bd0  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:97
 namespace ns_init_hkbClipGeneratorEchoClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -253,7 +253,7 @@ void init_hkbClipGeneratorEchoClass()
 }
 }   // namespace ns_init_hkbClipGeneratorEchoClass
 
-// @f4 0x142ae2c30
+// @f4 0x142ae2c30  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:255
 namespace ns_init_hkbClipGeneratorTypeInfo {
 extern const char* hkbClipGeneratorTypeInfo;
 extern const char* hkbClipGeneratorTypeInfo_m_scopedName;
@@ -277,7 +277,7 @@ void init_hkbClipGeneratorTypeInfo()
 }
 }   // namespace ns_init_hkbClipGeneratorTypeInfo
 
-// @f4 0x142ae2c90
+// @f4 0x142ae2c90  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:356
 namespace ns_init_hkbClipTriggerArrayClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -298,7 +298,7 @@ void init_hkbClipTriggerArrayClass()
 }
 }   // namespace ns_init_hkbClipTriggerArrayClass
 
-// @f4 0x142ae2d00
+// @f4 0x142ae2d00  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:398
 extern const char* hkbClipTriggerArrayTypeInfo;
 extern const char* hkbClipTriggerArrayTypeInfo_m_scopedName;
 extern void* hkbClipTriggerArrayTypeInfo_m_finishLoadedObjectFunction;
@@ -320,7 +320,7 @@ void init_hkbClipTriggerArrayTypeInfo()
 	hkbClipTriggerArrayTypeInfo_m_size = 0x20;
 }
 
-// @f4 0x142ae2d60
+// @f4 0x142ae2d60  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:303
 namespace ns_init_hkbClipTriggerClass {
 extern unsigned char hkbClipTrigger_Default[];
 extern unsigned char hkbClipTriggerClass_Members[];

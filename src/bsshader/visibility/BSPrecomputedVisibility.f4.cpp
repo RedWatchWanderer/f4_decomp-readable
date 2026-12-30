@@ -22,7 +22,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 
-// @f4 0x1427ad130
+// @f4 0x1427ad130  bsshader/visibility/BSPrecomputedVisibility.cpp:747
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_Save {
 // src: PC_PDB_2019 0x1427ad130
 
@@ -139,7 +139,7 @@ void BSPrecomputedVisibility::CellVisibilityData::Save(const char* apFilename)
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_Save
 
-// @f4 0x1427ad400
+// @f4 0x1427ad400  bsshader/visibility/BSPrecomputedVisibility.cpp:2123
 namespace ns_BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -183,7 +183,7 @@ void TomeCollection::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityDat
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData
 
-// @f4 0x1427ae2f0
+// @f4 0x1427ae2f0  bsshader/visibility/BSPrecomputedVisibility.cpp:1120
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery {
 typedef uint64_t vfunc_t(...);
 
@@ -275,7 +275,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery(NiCamera * ap
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery
 
-// @f4 0x1427ae4b0
+// @f4 0x1427ae4b0  bsshader/visibility/BSPrecomputedVisibility.cpp:1480
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoQuery {
@@ -773,7 +773,7 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427af040
+// @f4 0x1427af040  bsshader/visibility/BSPrecomputedVisibility.cpp:1886
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TrySwapTomes {
 namespace BSPrecomputedVisibility { class TomeCollection; }
 
@@ -868,7 +868,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::TrySwapTomes()
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TrySwapTomes
 
-// @f4 0x1427af130
+// @f4 0x1427af130  bsshader/visibility/BSPrecomputedVisibility.cpp:1280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_AddCellVisibilityData {
@@ -1036,7 +1036,7 @@ namespace BSPrecomputedVisibility
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427af460
+// @f4 0x1427af460  bsshader/visibility/BSPrecomputedVisibility.cpp:2051
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -1170,7 +1170,7 @@ void MultiCellVisibilityData::RegisterDynamicObject(NiAVObject* ap3D) {
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject
 
-// @f4 0x1427af590
+// @f4 0x1427af590  bsshader/visibility/BSPrecomputedVisibility.cpp:2067
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -1304,7 +1304,7 @@ void MultiCellVisibilityData::UnregisterDynamicObject(NiAVObject* ap3D) {
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject
 
-// @f4 0x1427af6c0
+// @f4 0x1427af6c0  bsshader/visibility/BSPrecomputedVisibility.cpp:1935
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Update {
 extern "C" __declspec(dllimport) void EnterCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(_RTL_CRITICAL_SECTION *);
@@ -1611,7 +1611,7 @@ void MultiCellVisibilityData::Update(bool abImmediate) {
 } // namespace BSPrecomputedVisibility
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Update
 
-// @f4 0x1427b0050
+// @f4 0x1427b0050  bsshader/visibility/BSPrecomputedVisibility.cpp:2029
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_StageTomeBuildJobResult {
 namespace BSPrecomputedVisibility { class TomeCollection; }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1671,7 +1671,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::StageTomeBuildJobResult()
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_StageTomeBuildJobResult
 
-// @f4 0x1427b00f0
+// @f4 0x1427b00f0  bsshader/visibility/BSPrecomputedVisibility.cpp:2165
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

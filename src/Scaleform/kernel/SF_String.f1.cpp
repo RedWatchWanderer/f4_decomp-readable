@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x142123f80
+// @f4 0x142123f80  Scaleform/kernel/SF_String.cpp:249
 namespace ns_Scaleform_String_AppendChar {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_String.cpp, String::AppendChar
 // src: PC_PDB_2019 0x142123f80
@@ -164,7 +164,7 @@ void String::AppendChar(unsigned long ch)
 }
 }   // namespace ns_Scaleform_String_AppendChar
 
-// @f4 0x1421240c0
+// @f4 0x1421240c0  Scaleform/kernel/SF_String.cpp:940
 extern uint64_t security_cookie;
 extern void Scaleform_UTF8Util_EncodeChar(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
@@ -186,7 +186,7 @@ void Scaleform_StringBuffer_AppendChar(int64_t *self,uint32_t ch)
   return;
 }
 
-// @f4 0x1421253e0
+// @f4 0x1421253e0  Scaleform/kernel/SF_String.cpp:520
 namespace ns_Scaleform_String_InsertCharAt {
 namespace Scaleform
 {
@@ -228,7 +228,7 @@ Scaleform::UPInt Scaleform::String::InsertCharAt(UInt32 c, UPInt posAt)
 }
 }   // namespace ns_Scaleform_String_InsertCharAt
 
-// @f4 0x142125460
+// @f4 0x142125460  Scaleform/kernel/SF_String.cpp:1036
 namespace ns_Scaleform_StringBuffer_InsertCharAt {
 namespace Scaleform
 {
@@ -271,7 +271,7 @@ Scaleform::UPInt Scaleform::StringBuffer::InsertCharAt(UInt32 c, UPInt posAt)
 }
 }   // namespace ns_Scaleform_StringBuffer_InsertCharAt
 
-// @f4 0x142125920
+// @f4 0x142125920  Scaleform/kernel/SF_String.cpp:463
 namespace ns_Scaleform_String_ToLower {
 namespace Scaleform {
 
@@ -338,7 +338,7 @@ String String::ToLower() const {
 }
 }   // namespace ns_Scaleform_String_ToLower
 
-// @f4 0x142125a10
+// @f4 0x142125a10  Scaleform/kernel/SF_String.cpp:439
 namespace ns_Scaleform_String_ToUpper {
 namespace Scaleform {
 

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 
-// @f4 0x14008cb10
+// @f4 0x14008cb10  shared/extradata/ExtraDataList.cpp:8751
 namespace ns_ExtraDataList_SetItemDropper {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

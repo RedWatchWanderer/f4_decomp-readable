@@ -11,7 +11,7 @@
 #include "BSTArray_inst.h"
 #include "types/CellGrassData.h"
 
-// @f4 0x1400992c0
+// @f4 0x1400992c0  shared/extradata/ExtraDataList.cpp:16201
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExtraDataList_ClearGrassHandleArray {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -124,7 +124,7 @@ void ExtraDataList::ClearGrassHandleArray()
 }   // namespace ns_ExtraDataList_ClearGrassHandleArray
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140099510
+// @f4 0x140099510  shared/extradata/ExtraDataList.cpp:16236
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExtraDataList_RemoveAddGrassTask {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

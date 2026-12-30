@@ -20,7 +20,7 @@
 #include "types/CombatTarget.h"
 #include "types/CombatState.h"
 
-// @f4 0x1410a2e50
+// @f4 0x1410a2e50  game/ai/combat/CombatTargetSelector.cpp:251
 namespace ns_CombatTargetSelectorStandard_SelectTarget {
 class HandleManager;
 
@@ -381,7 +381,7 @@ BSPointerHandle<Actor> CombatTargetSelectorStandard::SelectTarget()
 }
 }   // namespace ns_CombatTargetSelectorStandard_SelectTarget
 
-// @f4 0x1410a3160
+// @f4 0x1410a3160  game/ai/combat/CombatTargetSelector.cpp:282
 namespace ns_CombatTargetSelectorStandard_FindBestTarget {
 class HandleManager;
 
@@ -823,7 +823,7 @@ BSPointerHandle<Actor> CombatTargetSelectorStandard::FindBestTarget() const
 }
 }   // namespace ns_CombatTargetSelectorStandard_FindBestTarget
 
-// @f4 0x1410a40e0
+// @f4 0x1410a40e0  game/ai/combat/CombatTargetSelector.cpp:662
 namespace ns_CombatTargetSelectorRandom_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -915,7 +915,7 @@ CombatTargetSelectorRandom::CombatTargetSelectorRandom(CombatController* apComba
 }
 }   // namespace ns_CombatTargetSelectorRandom_ctor
 
-// @f4 0x1410a4490
+// @f4 0x1410a4490  game/ai/combat/CombatTargetSelector.cpp:688
 namespace ns_CombatTargetSelectorRandom_PickRandomTarget {
 class BSHandleRefObject {
 public:
@@ -1122,7 +1122,7 @@ ActorHandle CombatTargetSelectorRandom::PickRandomTarget() const {
 }
 }   // namespace ns_CombatTargetSelectorRandom_PickRandomTarget
 
-// @f4 0x1410a5040
+// @f4 0x1410a5040  game/ai/combat/CombatTargetSelector.cpp:201
 namespace ns_CombatTargetSelectorData_ctor {
 
 class ActorValueInfo;
@@ -1343,7 +1343,7 @@ CombatTargetSelectorData::CombatTargetSelectorData(Actor* apAttacker, CombatCont
 }
 }   // namespace ns_CombatTargetSelectorData_ctor
 
-// @f4 0x142abae40
+// @f4 0x142abae40  game/ai/combat/CombatTargetSelector.cpp:88
 namespace ns_init_bEncounterZoneTargetRestrict {
 // src: PC_PDB_2019 0x142abae40: bEncounterZoneTargetRestrict. One definition, two functions: its dynamic initializer 0x142abae40 and its atexit
 // destructor 0x142beae80.

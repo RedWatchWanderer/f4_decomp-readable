@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141e03d60
+// @f4 0x141e03d60  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:124
 namespace ns_finishLoadedObjecthclTransitionConstraintSet {
 // finishLoadedObjecthclTransitionConstraintSet: finishes a loaded hclTransitionConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclTransitionConstraintSet(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclTransitionConstraintSet
 
-// @f4 0x141e03db0
+// @f4 0x141e03db0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:134
 namespace ns_getVtablehclTransitionConstraintSet {
 // getVtablehclTransitionConstraintSet: returns the vtable of hclTransitionConstraintSet (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

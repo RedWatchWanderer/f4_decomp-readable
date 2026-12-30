@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 
-// @f4 0x142795030
+// @f4 0x142795030  bsscript/BSScriptInternalEventRelay.cpp:192
 namespace ns_BSScript_Internal_EventRelay_AddRelay {
 namespace BSCRC32
 {
@@ -365,7 +365,7 @@ void BSScript::Internal::EventRelay::AddRelay(const BSFixedString& asEventName, 
 }
 }   // namespace ns_BSScript_Internal_EventRelay_AddRelay
 
-// @f4 0x142795220
+// @f4 0x142795220  bsscript/BSScriptInternalEventRelay.cpp:207
 namespace ns_BSScript_Internal_EventRelay_RemoveRelay {
 // BSScript::Internal::EventRelay::RemoveRelay: stand-in layouts of the scatter table, the object set and the
 // smart pointer it uses, then the function itself.
@@ -609,7 +609,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveRelay
 
-// @f4 0x142795800
+// @f4 0x142795800  bsscript/BSScriptInternalEventRelay.cpp:389
 namespace ns_BSScript_Internal_EventRelay_Load {
 // Papyrus save game: reads a list of script names, each with the object type IDs
 // that were bound to it, rebuilds a name -> type-set map and hands it to the caller.
@@ -1072,7 +1072,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
 }
 }   // namespace ns_BSScript_Internal_EventRelay_Load
 
-// @f4 0x1427962a0
+// @f4 0x1427962a0  bsscript/BSScriptInternalEventRelay.cpp:108
 namespace ns_BSScript_Internal_FindTypeForFunctionDefinition {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted {
@@ -1188,7 +1188,7 @@ bool FindTypeForFunctionDefinition(const BSTSmartPointer<ObjectTypeInfo>& apSour
 }  // namespace BSScript
 }   // namespace ns_BSScript_Internal_FindTypeForFunctionDefinition
 
-// @f4 0x142796b60
+// @f4 0x142796b60  bsscript/BSScriptInternalEventRelay.cpp:469
 namespace ns_BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call {
 // src: modding community (the engine's pooled string handle)
 class BSFixedString {
@@ -1342,7 +1342,7 @@ void lambda_3a5d9d4ffdb182da59eac70a88bd4d9a::operator()(BSFixedString& arMessag
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_3a5d9d4f_operator_call
 
-// @f4 0x142796f30
+// @f4 0x142796f30  bscore/BSTScatterTable.h:1200
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_TargetList {
 namespace BSContainer
 {

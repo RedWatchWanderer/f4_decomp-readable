@@ -15,7 +15,7 @@
 #include "types/Calendar.h"
 #include "types/VATS.h"
 
-// @f4 0x140f04b50
+// @f4 0x140f04b50  game/ai/ProcessLists.cpp:993
 namespace ns_ProcessLists_UpdateMiddleLowList {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float LowListIndex_Hour;
@@ -150,7 +150,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
 }
 }   // namespace ns_ProcessLists_UpdateMiddleLowList
 
-// @f4 0x140f04dc0
+// @f4 0x140f04dc0  game/ai/ProcessLists.cpp:1049
 namespace ns_ProcessLists_UpdateMiddleHighList {
 class Actor;
 struct AIProcess;
@@ -323,7 +323,7 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
 }
 }   // namespace ns_ProcessLists_UpdateMiddleHighList
 
-// @f4 0x140f093d0
+// @f4 0x140f093d0  game/ai/ProcessLists.cpp:2213
 typedef uint64_t code_t(...);
 
 
@@ -345,7 +345,7 @@ void ProcessLists_SetSystemTimeClock(uint64_t self,float afvalue)
   return;
 }
 
-// @f4 0x140f11310
+// @f4 0x140f11310  game/ai/ProcessLists.cpp:6589
 namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer {
 
 
@@ -411,7 +411,7 @@ ActorAndProcess::ActorAndProcess(const BSPointerHandleSmartPointer<BSPointerHand
 }
 }   // namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer
 
-// @f4 0x140f11650
+// @f4 0x140f11650  game/ai/ProcessLists.cpp:837
 namespace ns_ProcessLists_DoUpdateLowList {
 class Actor;
 
@@ -628,7 +628,7 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
 }
 }   // namespace ns_ProcessLists_DoUpdateLowList
 
-// @f4 0x140f12080
+// @f4 0x140f12080  game/ai/ProcessLists.cpp:534
 namespace ns_ActorRelativeToPlayer_Add {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

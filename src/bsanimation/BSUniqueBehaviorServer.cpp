@@ -34,7 +34,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/ProcessResult.h"
 
-// @f4 0x141717820
+// @f4 0x141717820  bsanimation/BSUniqueBehaviorServer.cpp:159
 namespace ns_UniqueBehaviorServer_InitSDM {
 // The engine's thread-local guard word used during initialisation.
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -71,7 +71,7 @@ void SharedObject_EnsureCreated()
 }
 }   // namespace ns_UniqueBehaviorServer_InitSDM
 
-// @f4 0x141717930
+// @f4 0x141717930  bsanimation/BSUniqueBehaviorServer.cpp:174
 namespace ns_UniqueBehaviorServer_GetUniqueBehaviors {
 // Hands the argument to the manager in BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper (UniqueBehaviorServerHelper_GetUniqueBehaviors), when it exists, inside the thread's memory
 // context 0x73, restoring the previous context afterwards. Real names unknown.
@@ -100,7 +100,7 @@ void Submit(void* arBehaviorToMakeUniqueA)
 }
 }   // namespace ns_UniqueBehaviorServer_GetUniqueBehaviors
 
-// @f4 0x141717990
+// @f4 0x141717990  bsanimation/BSUniqueBehaviorServer.cpp:182
 namespace ns_UniqueBehaviorServer_ReturnBehaviors {
 // Hands the argument to the manager in BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper (UniqueBehaviorServerHelper_ReturnBehaviors), when it exists, inside the thread's memory
 // context 0x73, restoring the previous context afterwards. Real names unknown.
@@ -129,7 +129,7 @@ void Submit(void* arBehaviorToReturnA)
 }
 }   // namespace ns_UniqueBehaviorServer_ReturnBehaviors
 
-// @f4 0x141717a00
+// @f4 0x141717a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -142,7 +142,7 @@ bool BSUniqueBehaviorServer_lambda_e8565f38_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BSUniqueBehaviorServer_lambda_e8565f38_operator_call
 
-// @f4 0x141717a90
+// @f4 0x141717a90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSUniqueBehaviorServer_lambda_8a847760_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -169,7 +169,7 @@ bool BSUniqueBehaviorServer_lambda_8a847760_operator_call(void* context, Entry**
 }
 }   // namespace ns_BSUniqueBehaviorServer_lambda_8a847760_operator_call
 
-// @f4 0x141717ae0
+// @f4 0x141717ae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -189,7 +189,7 @@ bool BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BSUniqueBehaviorServer_lambda_8a847760_helper_func_cdecl
 
-// @f4 0x141717b40
+// @f4 0x141717b40  bscore/BSScrapArray.inl:84
 void BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_LoadedBehavior_ctor(void* apThis)
@@ -198,7 +198,7 @@ void* BSScrapArray_LoadedBehavior_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141717b60
+// @f4 0x141717b60  bscore/BSTArray.inl:121
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor {
 
 // BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
@@ -321,7 +321,7 @@ ScrapLoadedBehaviorArray* BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor(Scr
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_ctor
 
-// @f4 0x141717c70
+// @f4 0x141717c70  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_LoadedBehavior {
 struct RefObj {
     void** m_o0;
@@ -379,7 +379,7 @@ uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* self, RefObj** aP0) 
 }
 }   // namespace ns_BSTArray_Add_LoadedBehavior
 
-// @f4 0x141717d60
+// @f4 0x141717d60  bssystem/IDeferredDeleter.h:479
 namespace ns_IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount {
 class IDDQueueCollection;
 struct Arg2;
@@ -423,7 +423,7 @@ void IDDQueueCollection::AddToQueue(unsigned __int64 aObject, Arg2* aQueue)
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount
 
-// @f4 0x141717df0
+// @f4 0x141717df0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -438,7 +438,7 @@ uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer(uint64_t* aData, ui
 }
 }   // namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSUniqueBehaviorServer
 
-// @f4 0x141717e10
+// @f4 0x141717e10  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSIntToType {
 struct Key;
 struct Context;
@@ -459,7 +459,7 @@ uint32_t BSCRC32_CRC_hkbBehaviorGraph_BSIntToType(Key** aData, int aInitialValue
 }
 }   // namespace ns_BSCRC32_CRC_hkbBehaviorGraph_BSIntToType
 
-// @f4 0x141717e30
+// @f4 0x141717e30  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -511,7 +511,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor
 
-// @f4 0x141717f00
+// @f4 0x141717f00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper {
 struct Bucket
 {
@@ -574,7 +574,7 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServe
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper
 
-// @f4 0x141718020
+// @f4 0x141718020  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_hkRefPtr_hkbBehaviorGraph {
 
 struct RefSlot {
@@ -611,7 +611,7 @@ void BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(SmallRefArray* array, uint3
 }
 }   // namespace ns_BSTArray_ConstructItems_hkRefPtr_hkbBehaviorGraph
 
-// @f4 0x1417180d0
+// @f4 0x1417180d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer {
 struct Node {
     uint64_t key;
@@ -650,7 +650,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer(Node* apTable, uint
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer
 
-// @f4 0x141718140
+// @f4 0x141718140  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2 {
 struct TableEntry {
     void* key;
@@ -689,7 +689,7 @@ bool BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2(Table* table, TableEnt
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_2
 
-// @f4 0x1417181b0
+// @f4 0x1417181b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
@@ -729,7 +729,7 @@ void BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x141718270
+// @f4 0x141718270  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper {
 struct PoolAllocator;
 
@@ -769,7 +769,7 @@ void BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper(PoolOwner* owner, 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_UniqueBehaviorServerHelper
 
-// @f4 0x141718330
+// @f4 0x141718330  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -844,7 +844,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousV
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor
 
-// @f4 0x1417184a0
+// @f4 0x1417184a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer {
 struct HashEntry
 {
@@ -925,7 +925,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashTable* table, HashEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer
 
-// @f4 0x141718610
+// @f4 0x141718610  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -941,7 +941,7 @@ void BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableKernel(Scatte
     }
 }
 
-// @f4 0x1417186a0
+// @f4 0x1417186a0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer {
 void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -959,7 +959,7 @@ void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer(ScatterTable* table, c
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer
 
-// @f4 0x141718a60
+// @f4 0x141718a60  bssystem/IDeferredDeleter.h:513
 namespace ns_CleanupQueue_ctor_BehaviorGraphQueuePolicy {
 // addr: 0x140d261c0
 // src: PC_PDB_2019 0x140d261c0
@@ -1056,7 +1056,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSTSmartPointerHavokRefCount(void* 
 }
 }   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSTSmartPointerHavokRefCount
 
-// @f4 0x141718b30
+// @f4 0x141718b30  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSTSmartPointerHavokRefCount {
 struct BehaviorGraphQueueItem {
     void* object;
@@ -1097,7 +1097,7 @@ BehaviorGraphObjectQueue::BehaviorGraphObjectQueue() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSTSmartPointerHavokRefCount
 
-// @f4 0x141718d40
+// @f4 0x141718d40  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
@@ -1112,7 +1112,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount(void* 
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSTSmartPointerHavokRefCount
 
-// @f4 0x141718d80
+// @f4 0x141718d80  bssystem/IDeferredDeleter.h:261
 namespace ns_QueueWithOverflow_ctor_hkbBehaviorGraph {
 extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_BSTSmartPointerHavokRefCount(void* self);
 
@@ -1163,7 +1163,7 @@ void BSScrapArray_LoadedBehavior_dtor(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
 }
 
-// @f4 0x141718eb0
+// @f4 0x141718eb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_dtor {
 void BSTArray_LoadedBehavior_BSScrapArrayAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
@@ -1175,7 +1175,7 @@ void BSTArray_LoadedBehavior_BSScrapArrayAllocator_dtor(void* apArg1)
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_dtor
 
-// @f4 0x141718f30
+// @f4 0x141718f30  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSTSmartPointerHavokRefCount {
 // src: PC_PDB_2019 0x141718f30
 
@@ -1320,7 +1320,7 @@ BSTObjectArena<BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>, 
 }
 }   // namespace ns_BSTObjectArena_dtor_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719090
+// @f4 0x141719090  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 struct Entry {
     void* value;
@@ -1373,7 +1373,7 @@ void BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(Coll
 }
 }   // namespace ns_BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x141719150
+// @f4 0x141719150  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_UniqueBehaviorServerHelper {
 struct Entry {
     void* value;
@@ -1899,7 +1899,7 @@ void Object::QueueWithOverflow_dtor_hkbBehaviorGraph()
 }
 }   // namespace ns_QueueWithOverflow_dtor_hkbBehaviorGraph
 
-// @f4 0x141719470
+// @f4 0x141719470  bsanimation/BSUniqueBehaviorServer.cpp:41
 namespace ns_UniqueBehaviorServerHelper_dtor {
 struct UniqueBehaviorServerHelper;
 
@@ -2077,7 +2077,7 @@ extern "C" void* UniqueBehaviorServerHelper_scalar_deleting_dtor(void* self, int
 }
 }   // namespace ns_UniqueBehaviorServerHelper_scalar_deleting_dtor
 
-// @f4 0x1417197c0
+// @f4 0x1417197c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSTSmartPointerHavokRefCount {
 struct Object;
 struct Object2;
@@ -2131,7 +2131,7 @@ int BSTObjectArena_Add_BSTSmartPointerHavokRefCount(Object3* apArg1, Object* arE
 }
 }   // namespace ns_BSTObjectArena_Add_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719830
+// @f4 0x141719830  bssystem/IDeferredDeleter.h:541
 namespace ns_CleanupQueue_Add_BehaviorGraphQueuePolicy {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2161,7 +2161,7 @@ void Owner::CleanupQueue_Add_BehaviorGraphQueuePolicy(void* aItem)
 }
 }   // namespace ns_CleanupQueue_Add_BehaviorGraphQueuePolicy
 
-// @f4 0x141719880
+// @f4 0x141719880  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount {
 struct LockFreeQueue {
     void* items[0x80];
@@ -2248,7 +2248,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRe
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719940
+// @f4 0x141719940  bscore/BSTArray.inl:731
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized {
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
@@ -2267,7 +2267,7 @@ uint32_t BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized(ItemArra
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141719980
+// @f4 0x141719980  bscore/bstlocklessqueue.h:358
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount {
 struct Context {
     void* field000;
@@ -2542,7 +2542,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount(
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719a00
+// @f4 0x141719a00  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
@@ -2563,7 +2563,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefa
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141719a50
+// @f4 0x141719a50  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper {
 class MemoryManager;
 class ArrayAllocator;
@@ -2584,7 +2584,7 @@ void* BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper(ArrayAllo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_UniqueBehaviorServerHelper
 
-// @f4 0x141719aa0
+// @f4 0x141719aa0  bssystem/IDeferredDeleter.h:634
 namespace ns_CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy {
 // src: PC_PDB_2019 0x141719aa0
 
@@ -2658,7 +2658,7 @@ bool CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy(CleanupQueue* self)
 }
 }   // namespace ns_CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy
 
-// @f4 0x141719b30
+// @f4 0x141719b30  bssystem/IDeferredDeleter.h:553
 namespace ns_CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -2734,7 +2734,7 @@ void Owner::CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(hkReferencedObject*
 }
 }   // namespace ns_CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy
 
-// @f4 0x141719bd0
+// @f4 0x141719bd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Clear {
 struct LoadedBehavior
 {
@@ -2798,7 +2798,7 @@ void Clear(LoadedBehaviorScrapArray* array, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Clear
 
-// @f4 0x141719c80
+// @f4 0x141719c80  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSTSmartPointerHavokRefCount {
 // src: PC_PDB_2019 0x141719c80
 
@@ -2943,7 +2943,7 @@ void BSTObjectArena<BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCou
 }
 }   // namespace ns_BSTObjectArena_Clear_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719e10
+// @f4 0x141719e10  bscore/bstlocklessqueue.h:202
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
 void BSTLocklessQueue_PtrMultiProdCons_Clear_BSTSmartPointerHavokRefCount(void* apArg1)
@@ -2955,7 +2955,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BSTSmartPointerHavokRefCount(void* 
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
 }
 
-// @f4 0x141719e50
+// @f4 0x141719e50  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount {
 struct Object;
 struct Object2;
@@ -3017,7 +3017,7 @@ void BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount(Object* apArg1, unsi
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount
 
-// @f4 0x141719fb0
+// @f4 0x141719fb0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 
@@ -3036,7 +3036,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDef
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141719ff0
+// @f4 0x141719ff0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper {
 class MemoryManager;
 
@@ -3055,7 +3055,7 @@ void BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper(void*, v
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper
 
-// @f4 0x14171a040
+// @f4 0x14171a040  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy {
 struct UniqueBehaviorServerHelper;
 
@@ -3090,7 +3090,7 @@ void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(UniqueBeha
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy
 
-// @f4 0x14171a090
+// @f4 0x14171a090  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_DestructItems {
 
 // An hkArray of hkRefPtr<T> (data pointer at +8).  src: reasoned
@@ -3110,7 +3110,7 @@ void DestructReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigne
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x14171a140
+// @f4 0x14171a140  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3 {
 struct HashTable {
     uint32_t unk00;
@@ -3140,7 +3140,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3(Tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_3
 
-// @f4 0x14171a1a0
+// @f4 0x14171a1a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4 {
 struct HashTable {
     uint32_t unk00;
@@ -3170,7 +3170,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4(Tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSUniqueBehaviorServer_4
 
-// @f4 0x14171a200
+// @f4 0x14171a200  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -3223,7 +3223,7 @@ bool BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x14171a2a0
+// @f4 0x14171a2a0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
@@ -3256,7 +3256,7 @@ bool BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper(uint8_t* self, con
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_UniqueBehaviorServerHelper
 
-// @f4 0x14171a340
+// @f4 0x14171a340  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_BehaviorGraphQueuePolicy {
 // Returns the string "DeferredDeleter:hkbBehaviorGraph".  src: STRING "DeferredDeleter:hkbBehaviorGraph"
 const char* GetDeferredDeleterHkbBehaviorGraphName()
@@ -3265,7 +3265,7 @@ const char* GetDeferredDeleterHkbBehaviorGraphName()
 }
 }   // namespace ns_CleanupQueue_GetName_BehaviorGraphQueuePolicy
 
-// @f4 0x14171a350
+// @f4 0x14171a350  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<hkbBehaviorGraph*, hkbBehaviorGraph*>: one slot of the hash table.
 struct HkbBehaviorGraphHkbBehaviorGraphEntry {
     void* key;
@@ -3301,7 +3301,7 @@ HkbBehaviorGraphHkbBehaviorGraphEntry* HkbBehaviorGraphHkbBehaviorGraphEntryKern
     return entry;
 }
 
-// @f4 0x14171a3b0
+// @f4 0x14171a3b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -3334,7 +3334,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper
 
-// @f4 0x14171a940
+// @f4 0x14171a940  bssystem/IDeferredDeleter.h:586
 // CleanupQueue<BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems
 // src: PDB 1.10.155
 struct BehaviorGraphCleanupQueue {
@@ -3367,14 +3367,14 @@ bool BehaviorGraphCleanupQueue::HasItems() {
     return true;
 }
 
-// @f4 0x14171a980
+// @f4 0x14171a980  bssystem/IDeferredDeleter.h:410
 // Always false (a trivial override).
 bool DoNothingProcessPolicy_BehaviorGraphQueuePolicy_HasItems()
 {
     return false;
 }
 
-// @f4 0x14171a990
+// @f4 0x14171a990  bssystem/IDeferredDeleter.h:326
 namespace ns_QueueWithOverflow_HasItems_BSTSmartPointerHavokRefCount {
 // src: REASONED reports whether either the ring or deferred storage has pending entries.
 bool HasRingEntries128WithPendingAtE38(const int* fields) {
@@ -3389,7 +3389,7 @@ bool HasRingEntries128WithPendingAtE38(const int* fields) {
 }
 }   // namespace ns_QueueWithOverflow_HasItems_BSTSmartPointerHavokRefCount
 
-// @f4 0x14171a9d0
+// @f4 0x14171a9d0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash {
 struct Key;
 struct Context;
@@ -3410,7 +3410,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash(Context* context
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_hkbBehaviorGraph_Hash
 
-// @f4 0x14171aa90
+// @f4 0x14171aa90  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BehaviorGraphQueuePolicy {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphQueuePolicy[];
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphQueuePolicy;
@@ -3425,7 +3425,7 @@ void BSTSingletonSDM_InitSDM_BehaviorGraphQueuePolicy()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BehaviorGraphQueuePolicy
 
-// @f4 0x14171aad0
+// @f4 0x14171aad0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BehaviorGraphQueuePolicy {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BehaviorGraphQueuePolicy[];
 extern void* BSTSingletonSDMBase_pinstanceS_BehaviorGraphQueuePolicy;
@@ -3440,7 +3440,7 @@ void BSTSingletonSDMBase_InitSDM_BehaviorGraphQueuePolicy()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BehaviorGraphQueuePolicy
 
-// @f4 0x14171ab00
+// @f4 0x14171ab00  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_UniqueBehaviorServerHelper {
 union SingletonState
 {
@@ -3492,7 +3492,7 @@ void BSTSingletonSDMBase_InitSDM_UniqueBehaviorServerHelper(void)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UniqueBehaviorServerHelper
 
-// @f4 0x14171ab80
+// @f4 0x14171ab80  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -3513,7 +3513,7 @@ bool ScrapPointerArray::BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialRes
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x14171ac00
+// @f4 0x14171ac00  bssystem/IDeferredDeleter.h:595
 namespace ns_CleanupQueue_ItemCount_BehaviorGraphQueuePolicy {
 // A ring buffer of 128 entries.  src: reasoned name
 struct Owner {
@@ -3537,14 +3537,14 @@ int Owner::CleanupQueue_ItemCount_BehaviorGraphQueuePolicy() const
 }
 }   // namespace ns_CleanupQueue_ItemCount_BehaviorGraphQueuePolicy
 
-// @f4 0x14171ac30
+// @f4 0x14171ac30  bssystem/IDeferredDeleter.h:414
 // src: reasoned; a stub that reports no value.
 int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ItemCount()
 {
     return 0;
 }
 
-// @f4 0x14171ac40
+// @f4 0x14171ac40  bssystem/IDeferredDeleter.h:338
 namespace ns_QueueWithOverflow_ItemCount_BSTSmartPointerHavokRefCount {
 // A 128-entry ring buffer.  src: reasoned name
 struct Owner {
@@ -3568,7 +3568,7 @@ int Owner::QueueWithOverflow_ItemCount_BSTSmartPointerHavokRefCount() const
 }
 }   // namespace ns_QueueWithOverflow_ItemCount_BSTSmartPointerHavokRefCount
 
-// @f4 0x14171ac70
+// @f4 0x14171ac70  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BehaviorGraphQueuePolicy {
 class SharedObjectForShutdown {
 public:
@@ -3585,7 +3585,7 @@ void BSTSingletonSDM_KillSDM_BehaviorGraphQueuePolicy() {
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BehaviorGraphQueuePolicy
 
-// @f4 0x14171aca0
+// @f4 0x14171aca0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_UniqueBehaviorServerHelper {
 // A managed array block owned by the global registry.  The two release
 // routines clear the slot count, the entry data and the backing store.
@@ -3622,7 +3622,7 @@ void BSTSingletonSDM_KillSDM_UniqueBehaviorServerHelper()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_UniqueBehaviorServerHelper
 
-// @f4 0x14171ace0
+// @f4 0x14171ace0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphQueuePolicy {
 // CleanupQueue<`anonymous_namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
 class CleanupQueueAnonymous_namespace_BehaviorGraphQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
@@ -3648,7 +3648,7 @@ void CleanupQueueAnonymous_namespace_BehaviorGraphQueuePolicyDoNothingCleanupPol
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BehaviorGraphQueuePolicy
 
-// @f4 0x14171ad10
+// @f4 0x14171ad10  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_UniqueBehaviorServerHelper {
 struct Manager {
     char unk00[0x18];
@@ -3673,7 +3673,7 @@ void BSTSingletonSDMBase_KillSDM_UniqueBehaviorServerHelper()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UniqueBehaviorServerHelper
 
-// @f4 0x14171ad50
+// @f4 0x14171ad50  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount {
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
@@ -3718,7 +3718,7 @@ void* RingQueuePop(RingQueue* q)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount
 
-// @f4 0x14171ae00
+// @f4 0x14171ae00  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hkbBehaviorGraph_BSTScatterTableHeapAllocator()
@@ -3726,7 +3726,7 @@ void BSTScatterTableKernel_NoOpFunctor_hkbBehaviorGraph_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x14171ae10
+// @f4 0x14171ae10  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper()
@@ -3734,13 +3734,13 @@ void BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper
 
-// @f4 0x14171ae20
+// @f4 0x14171ae20  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph {
 struct Obj { char m_pad[1]; };
 Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* apPage) { return (Obj*)(apPage + 0x800); }
 }   // namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph
 
-// @f4 0x14171ae30
+// @f4 0x14171ae30  bssystem/IDeferredDeleter.h:426
 namespace ns_DoNothingPostCleanupPolicy_BehaviorGraphQueuePolicy_Pop {
 // Always false (a trivial override).
 bool DoNothingPostCleanupPolicy_BehaviorGraphQueuePolicy_Pop()
@@ -3749,7 +3749,7 @@ bool DoNothingPostCleanupPolicy_BehaviorGraphQueuePolicy_Pop()
 }
 }   // namespace ns_DoNothingPostCleanupPolicy_BehaviorGraphQueuePolicy_Pop
 
-// @f4 0x14171ae40
+// @f4 0x14171ae40  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_Pop_hkbBehaviorGraph {
 class hkbBehaviorGraph : public hkReferencedObject {
 };
@@ -3874,7 +3874,7 @@ bool QueueWithOverflow<GraphPtr, 64>::Pop(GraphPtr &arItem) throw() {
 }
 }   // namespace ns_QueueWithOverflow_Pop_hkbBehaviorGraph
 
-// @f4 0x14171aff0
+// @f4 0x14171aff0  bssystem/IDeferredDeleter.h:610
 extern __declspec(thread) volatile int etMemContextS;
 
 // src: reasoned; touches the thread-local value (reads it and writes it back), a second copy. Name unknown.
@@ -3883,7 +3883,7 @@ void CleanupQueue_PostCleanup_BehaviorGraphQueuePolicy()
     etMemContextS = etMemContextS;
 }
 
-// @f4 0x14171b010
+// @f4 0x14171b010  bssystem/IDeferredDeleter.h:622
 namespace ns_CleanupQueue_ProcessNextItem_BehaviorGraphQueuePolicy {
 // Always false (a trivial override).
 bool CleanupQueue_ProcessNextItem_BehaviorGraphQueuePolicy()
@@ -3892,7 +3892,7 @@ bool CleanupQueue_ProcessNextItem_BehaviorGraphQueuePolicy()
 }
 }   // namespace ns_CleanupQueue_ProcessNextItem_BehaviorGraphQueuePolicy
 
-// @f4 0x14171b020
+// @f4 0x14171b020  bssystem/IDeferredDeleter.h:398
 namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow {
 void BSTSmartPointer_operator_assign_hkbBehaviorGraph(void*);
 
@@ -3903,7 +3903,7 @@ int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow(void*, void*, voi
 }
 }   // namespace ns_DoNothingProcessPolicy_BehaviorGraphQueuePolicy_ProcessNow
 
-// @f4 0x14171b050
+// @f4 0x14171b050  bssystem/IDeferredDeleter.h:567
 namespace ns_CleanupQueue_PumpQueue_BehaviorGraphQueuePolicy {
 extern __declspec(thread) int etMemContextS;
 unsigned char CleanupQueue_CleanNextItem_BehaviorGraphQueuePolicy(void*);
@@ -3917,7 +3917,7 @@ bool CleanupQueue_PumpQueue_BehaviorGraphQueuePolicy(void* object)
 }
 }   // namespace ns_CleanupQueue_PumpQueue_BehaviorGraphQueuePolicy
 
-// @f4 0x14171b0c0
+// @f4 0x14171b0c0  bssystem/IDeferredDeleter.h:275
 namespace ns_QueueWithOverflow_Push_hkbBehaviorGraph {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSTSmartPointerHavokRefCount(void* self);
 extern "C" void* BSTSmartPointer_operator_assign_hkbBehaviorGraph(void* self, const void* other);
@@ -3963,20 +3963,20 @@ extern "C" void QueueWithOverflow_Push_hkbBehaviorGraph(Cls* self, void* aItem)
 }
 }   // namespace ns_QueueWithOverflow_Push_hkbBehaviorGraph
 
-// @f4 0x14171b2e0
+// @f4 0x14171b2e0  bssystem/IDeferredDeleter.h:603
 // Returns the fixed value 0x40; what the value means is not known yet.
 int CleanupQueue_QueueSize_BehaviorGraphQueuePolicy()
 {
     return 0x40;
 }
 
-// @f4 0x14171b2f0
+// @f4 0x14171b2f0  bssystem/IDeferredDeleter.h:418
 int DoNothingProcessPolicy_BehaviorGraphQueuePolicy_QueueSize()
 {
     return 0;
 }
 
-// @f4 0x14171b300
+// @f4 0x14171b300  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
@@ -4049,7 +4049,7 @@ void BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator(Sc
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x14171b410
+// @f4 0x14171b410  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper {
 struct ScatterEntry
 {
@@ -4122,7 +4122,7 @@ void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper
 
-// @f4 0x14171b520
+// @f4 0x14171b520  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable {
 struct UnkTable
 {
@@ -4152,7 +4152,7 @@ void BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable(UnkOwner* own
 }
 }   // namespace ns_BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable
 
-// @f4 0x14171b570
+// @f4 0x14171b570  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_UniqueBehaviorServerHelper {
 struct UnkTable
 {
@@ -4182,7 +4182,7 @@ void BSTHashMapBase_Remove_UniqueBehaviorServerHelper(UnkOwner* owner, uint64_t*
 }
 }   // namespace ns_BSTHashMapBase_Remove_UniqueBehaviorServerHelper
 
-// @f4 0x14171b5c0
+// @f4 0x14171b5c0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -4193,7 +4193,7 @@ uintptr_t BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKV
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_hkbBehaviorGraph_BSTScatterTableDefaultKVStorage
 
-// @f4 0x14171b5e0
+// @f4 0x14171b5e0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -4204,7 +4204,7 @@ uintptr_t BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper(void* self, vo
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_UniqueBehaviorServerHelper
 
-// @f4 0x14171b600
+// @f4 0x14171b600  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTSmartPointerHavokRefCount {
 struct QueuePage2048 {
     void* entries[256];
@@ -4248,7 +4248,7 @@ void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTSmartPointerHavokRefCount
 
-// @f4 0x14171b680
+// @f4 0x14171b680  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -4260,7 +4260,7 @@ bool BSTScatterTableBase_RemoveImpl_hkbBehaviorGraph_BSTScatterTableDefaultKVSto
 	return BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
 
-// @f4 0x14171b6d0
+// @f4 0x14171b6d0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper {
 struct KeyEntry;
 
@@ -4296,7 +4296,7 @@ bool PointerTable::BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper(voi
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_UniqueBehaviorServerHelper
 
-// @f4 0x14171b720
+// @f4 0x14171b720  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -4339,7 +4339,7 @@ void* BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount(Queue* q) {
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSTSmartPointerHavokRefCount
 
-// @f4 0x14171bcc0
+// @f4 0x14171bcc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -4389,7 +4389,7 @@ bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator(S
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x14171be10
+// @f4 0x14171be10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2 {
 struct ScatterTable
 {
@@ -4439,7 +4439,7 @@ bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2(ScatterTable* table, S
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer_2
 
-// @f4 0x14171bf60
+// @f4 0x14171bf60  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -4456,7 +4456,7 @@ void BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hkbBehaviorGraph_BSTScatterTableHeapAllocator
 
-// @f4 0x14171bff0
+// @f4 0x14171bff0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSUniqueBehaviorServer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -4473,7 +4473,7 @@ void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2(HashMap* map, void**
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer_2
 
-// @f4 0x142ae1270
+// @f4 0x142ae1270  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer();
 void atexit_atonexit(void (*cleanup)());
@@ -4485,7 +4485,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSUniqueBehaviorServer
 
-// @f4 0x142ae1280
+// @f4 0x142ae1280  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSUniqueBehaviorServer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

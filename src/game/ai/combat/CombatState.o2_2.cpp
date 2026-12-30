@@ -11,7 +11,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x14108dda0
+// @f4 0x14108dda0  game/ai/combat/CombatState.cpp:814
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

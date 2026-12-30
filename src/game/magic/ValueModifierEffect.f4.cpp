@@ -21,7 +21,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140c8a960
+// @f4 0x140c8a960  game/magic/ValueModifierEffect.cpp:86
 namespace ns_ValueModifierEffect_Instantiate {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -109,7 +109,7 @@ ActiveEffect* ValueModifierEffect::Instantiate(Actor* apCaster, MagicItem* apSpe
 }
 }   // namespace ns_ValueModifierEffect_Instantiate
 
-// @f4 0x140c8b0d0
+// @f4 0x140c8b0d0  game/magic/ValueModifierEffect.cpp:292
 namespace ns_ValueModifierEffect_Finish {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;

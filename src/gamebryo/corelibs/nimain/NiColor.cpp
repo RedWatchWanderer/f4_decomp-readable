@@ -9,7 +9,7 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/Vector3.h"
 
-// @f4 0x141ba9920
+// @f4 0x141ba9920  gamebryo/corelibs/nimain/NiColor.cpp:61
 extern float real_3f800000;
 
 void NiColor_Scale(Vector3* vector)
@@ -28,7 +28,7 @@ void NiColor_Scale(Vector3* vector)
     }
 }
 
-// @f4 0x141ba9980
+// @f4 0x141ba9980  gamebryo/corelibs/nimain/NiColor.cpp:121
 struct Stream_141b8f960 {
     void** vtable;
     uint64_t unk08;
@@ -60,7 +60,7 @@ extern "C" uint64_t NiColor_LoadBinary(Writer_141b8f960* self, Context_141b8f960
     return n;
 }
 
-// @f4 0x141ba9a10
+// @f4 0x141ba9a10  gamebryo/corelibs/nimain/NiColor.cpp:128
 // A stream that reports how many bytes each write consumed.  src: reasoned name
 struct Stream
 {
@@ -94,7 +94,7 @@ void NiColor_SaveBinary(const uint32_t* values, Owner* owner)
     stream->position += stream->Write(values + 2, 4);
 }
 
-// @f4 0x141ba9aa0
+// @f4 0x141ba9aa0  gamebryo/corelibs/nimain/NiColor.cpp:148
 // NiColor_LoadBinary_uint
 struct Stream_141ba9aa0 {
     virtual void v0();
@@ -117,7 +117,7 @@ void NiColor_LoadBinary_uint(Writer_141ba9aa0* self, const void* data, uint32_t 
     s->position += s->Write(data, (uint64_t)(count * 3) << 2);
 }
 
-// @f4 0x141ba9ad0
+// @f4 0x141ba9ad0  gamebryo/corelibs/nimain/NiColor.cpp:154
 namespace ns_NiColor_SaveBinary_uint {
 class NiBinaryStream;
 
@@ -160,7 +160,7 @@ void NiColor::SaveBinary(NiStream& stream, NiColor* pkValues, unsigned int uiNum
 }
 }   // namespace ns_NiColor_SaveBinary_uint
 
-// @f4 0x141ba9bc0
+// @f4 0x141ba9bc0  gamebryo/corelibs/nimain/NiColor.cpp:161
 class Stream_141ba9bc0 {
 public:
     virtual void Unk00();
@@ -197,7 +197,7 @@ void NiColorA_LoadBinary(Values_141ba9bc0* values, Loader_141ba9bc0* loader)
     stream->position += stream->Read(&values->fourth, 4);
 }
 
-// @f4 0x141ba9c70
+// @f4 0x141ba9c70  gamebryo/corelibs/nimain/NiColor.cpp:169
 class DispatchInterface141ba9c70_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -256,7 +256,7 @@ uint64_t NiColorA_SaveBinary(uint64_t self, uint64_t stream)
     return callResult4;
 }
 
-// @f4 0x141ba9d20
+// @f4 0x141ba9d20  gamebryo/corelibs/nimain/NiColor.cpp:179
 struct SubObject
 {
     virtual void unknown000();
@@ -281,7 +281,7 @@ void NiColorA_LoadBinary_uint(Object* object, uint64_t context, uint32_t count)
     child->totalSize += child->unknown028(context, (uint64_t)(count * 4) * 4);
 }
 
-// @f4 0x141ba9d60
+// @f4 0x141ba9d60  gamebryo/corelibs/nimain/NiColor.cpp:185
 class DispatchInterface141ba9d60_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -301,7 +301,7 @@ uint64_t NiColorA_SaveBinary_uint(uint64_t stream, uint64_t pkValues, uint64_t u
     return callResult1;
 }
 
-// @f4 0x141ba9d90
+// @f4 0x141ba9d90  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_float_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -357,7 +357,7 @@ void NiStreamLoadBinary<float>(NiStream& stream, float* values, uint32_t count)
 }
 }   // namespace ns_NiStreamLoadBinary_float_uint
 
-// @f4 0x141ba9dc0
+// @f4 0x141ba9dc0  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_float_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {

@@ -25,7 +25,7 @@
 #include "types/CombatCoverEdge.h"
 #include "types/CombatCoverReservation.h"
 
-// @f4 0x141004670
+// @f4 0x141004670  game/ai/combat/CombatCoverMap.cpp:307
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation {
 class Actor;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -233,7 +233,7 @@ bool CombatCoverReservation::ReserveCover(CombatCoverLocation *apCoverLocation) 
 }
 }   // namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation
 
-// @f4 0x1410050f0
+// @f4 0x1410050f0  game/ai/combat/CombatCoverMap.cpp:668
 namespace ns_CombatCoverMap_ReserveCover_CombatCoverEdge {
 
 class BSAutoReadLock {
@@ -528,7 +528,7 @@ CombatCoverLocation* CombatCoverMap::ReserveCover(const CombatCoverEdge& arCover
 }
 }   // namespace ns_CombatCoverMap_ReserveCover_CombatCoverEdge
 
-// @f4 0x1410052a0
+// @f4 0x1410052a0  game/ai/combat/CombatCoverMap.cpp:685
 namespace ns_CombatCoverMap_UnreserveCover {
 
 
@@ -727,7 +727,7 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* apCoverLocation)
 }
 }   // namespace ns_CombatCoverMap_UnreserveCover
 
-// @f4 0x141005410
+// @f4 0x141005410  game/ai/combat/CombatCoverMap.cpp:705
 namespace ns_CombatCoverMap_ReserveCover_CombatCoverLocation {
 
 class BSAutoReadLock {
@@ -1026,7 +1026,7 @@ bool CombatCoverMap::ReserveCover(CombatCoverLocation* apCoverLocation)
 }
 }   // namespace ns_CombatCoverMap_ReserveCover_CombatCoverLocation
 
-// @f4 0x1410055a0
+// @f4 0x1410055a0  game/ai/combat/CombatCoverMap.cpp:724
 namespace ns_CombatCoverMap_FindUnreservedSegment {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& aruiCRC, uint32_t auiData, uint32_t auiSeed);
@@ -1124,7 +1124,7 @@ void CombatCoverMap::FindUnreservedSegment(CombatCoverEdge const& arCoverEdge, f
 }
 }   // namespace ns_CombatCoverMap_FindUnreservedSegment
 
-// @f4 0x141005690
+// @f4 0x141005690  game/ai/combat/CombatCoverMap.cpp:738
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatCoverMap_ValidateCoverEdges {
@@ -1301,7 +1301,7 @@ void CombatCoverMap::ValidateCoverEdges()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142ab7c70
+// @f4 0x142ab7c70  game/ai/combat/CombatCoverMap.cpp:21
 namespace ns_init_bDebugCombatCoverReservations {
 // src: PC_PDB_2019 0x142ab7c70: bDebugCombatCoverReservations. One definition, two functions: its dynamic initializer 0x142ab7c70 and its atexit
 // destructor 0x142be9ff0.

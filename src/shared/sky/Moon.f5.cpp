@@ -16,7 +16,7 @@
 #include "shared/NiColor.h"
 #include "types/NiBillboardNode.h"
 
-// @f4 0x140647ce0
+// @f4 0x140647ce0  shared/sky/Moon.cpp:304
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

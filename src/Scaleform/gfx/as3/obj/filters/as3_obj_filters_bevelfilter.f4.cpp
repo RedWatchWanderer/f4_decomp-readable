@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/Subject.h"
 
-// @f4 0x1423d78c0
+// @f4 0x1423d78c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter {
 struct Value {
     char field_00[0x10];
@@ -62,7 +62,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter(void* unused, Subject* 
 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter
 
-// @f4 0x1423d98f0
+// @f4 0x1423d98f0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23 {
 struct Parent;
 
@@ -158,7 +158,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23(void* unused, VM* vm, Targ
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23
 
-// @f4 0x1423d9f60
+// @f4 0x1423d9f60  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData {
 struct Value {
     char field_00[0x10];
@@ -214,7 +214,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData(void* un
 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData
 
-// @f4 0x1423da2a0
+// @f4 0x1423da2a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point {
 struct Value {
     char field_00[0x10];
@@ -270,7 +270,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point(void* unused,
 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point
 
-// @f4 0x1423da5e0
+// @f4 0x1423da5e0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13 {
 struct Parent;
 
@@ -366,7 +366,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13(void* unused, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13
 
-// @f4 0x1423dd4b0
+// @f4 0x1423dd4b0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_AS3Constructor {
 namespace Scaleform
 {
@@ -1258,7 +1258,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_AS3Constructor
 
-// @f4 0x1423dd940
+// @f4 0x1423dd940  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:125
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_AS3Constructor {
 namespace Scaleform
 {
@@ -1947,7 +1947,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_AS3Constructor
 
-// @f4 0x1423ddaf0
+// @f4 0x1423ddaf0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:301
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_AS3Constructor {
 namespace Scaleform
 {
@@ -2852,7 +2852,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_AS3Constructor
 
-// @f4 0x1423def40
+// @f4 0x1423def40  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:269
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr {
 namespace Scaleform {
 namespace Render {
@@ -3154,7 +3154,7 @@ void BevelFilter::clone(SPtr<BitmapFilter> &result) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr
 
-// @f4 0x1423dfab0
+// @f4 0x1423dfab0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:236
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr {
 namespace Scaleform
 {
@@ -3972,7 +3972,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr
 
-// @f4 0x1423dfdc0
+// @f4 0x1423dfdc0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:185
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr {
 namespace Scaleform
 {
@@ -4759,7 +4759,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr
 
-// @f4 0x1423e0550
+// @f4 0x1423e0550  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:52
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr {
 // src: PC_PDB_2019 0x1423e0550 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)

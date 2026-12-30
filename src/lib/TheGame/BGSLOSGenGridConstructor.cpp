@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142a6b820
+// @f4 0x142a6b820  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor;
 void* atexit_atonexit(void*);
@@ -14,7 +14,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenGridConstructor
 
-// @f4 0x142a6b830
+// @f4 0x142a6b830  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenGridConstructor {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenGridConstructor;
 void* atexit_atonexit(void*);

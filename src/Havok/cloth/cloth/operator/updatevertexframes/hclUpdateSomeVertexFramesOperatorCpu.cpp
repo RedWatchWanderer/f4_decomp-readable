@@ -9,7 +9,7 @@
 #include "types/hclClothInstance.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e2f830
+// @f4 0x141e2f830  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:35
 namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu {
 extern "C" {
 extern void* hclOperator_vftable[];
@@ -105,7 +105,7 @@ void* hclUpdateSomeVertexFramesOperator_ctor(hclUpdateSomeVertexFramesOperator* 
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu
 
-// @f4 0x141e2f940
+// @f4 0x141e2f940  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:757
 class hclUpdateSomeVertexFramesOperator;
 
 unsigned int hclUpdateSomeVertexFramesOperator_spuElfsSupported(const hclUpdateSomeVertexFramesOperator*)
@@ -113,7 +113,7 @@ unsigned int hclUpdateSomeVertexFramesOperator_spuElfsSupported(const hclUpdateS
     return 0x1u;
 }
 
-// @f4 0x141e2f950
+// @f4 0x141e2f950  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:763
 namespace ns_hclUpdateSomeVertexFramesOperator_spuSupported {
 extern const float real_3f8ccccd;
 struct hkBool { char m_bool; };
@@ -175,7 +175,7 @@ hkBool hclUpdateSomeVertexFramesOperator::spuSupported(const hclClothInstance*) 
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_spuSupported
 
-// @f4 0x141e2fa30
+// @f4 0x141e2fa30  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:41
 namespace ns_hclUpdateSomeVertexFramesOperator_getBufferUsage {
 struct hclUpdateSomeVertexFramesOperator;
 
@@ -257,7 +257,7 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_getBufferUsage
 
-// @f4 0x141e2fbc0
+// @f4 0x141e2fbc0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:81
 class hclUpdateSomeVertexFramesOperator;
 
 // src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -265,7 +265,7 @@ void hclUpdateSomeVertexFramesOperator_getTransformSetUsage(hclUpdateSomeVertexF
 {
 }
 
-// @f4 0x141e2fbd0
+// @f4 0x141e2fbd0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:88
 namespace ns_hclUpdateSomeVertexFramesOperator_executeCpu {
 struct hclBuffer
 {
@@ -380,7 +380,7 @@ void hclUpdateSomeVertexFramesOperator::executeCpu(hclBuffer& meshInOut)
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_executeCpu
 
-// @f4 0x141e2fe10
+// @f4 0x141e2fe10  Havok/cloth/cloth/operator/updatevertexframes/hclnormalsflipper.inl:215
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -425,7 +425,7 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N7.mul(f7);
 }
 
-// @f4 0x141e31d90
+// @f4 0x141e31d90  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
@@ -696,7 +696,7 @@ template void hclUpdateSomeVertexFramesOperator::_execute_T<FloatVertexFrameUpda
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e333f0
+// @f4 0x141e333f0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -895,7 +895,7 @@ hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, FloatV
                                               FloatVertexFrameUpdateOutput>(hclBuffer &) const;
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput
 
-// @f4 0x141e33b90
+// @f4 0x141e33b90  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -1121,7 +1121,7 @@ hclUpdateSomeVertexFramesOperator::_execute_TB<FloatVertexFrameUpdateInput, Floa
                                               FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer &) const;
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput
 
-// @f4 0x141e34500
+// @f4 0x141e34500  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1363,7 +1363,7 @@ void hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, 
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e356f0
+// @f4 0x141e356f0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -1575,7 +1575,7 @@ hclUpdateSomeVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, Float
                                               FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer &) const;
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput
 
-// @f4 0x141e36050
+// @f4 0x141e36050  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
 #define HK_DISABLE_MATH_CONSTRUCTORS

@@ -25,7 +25,7 @@
 #include "TESObjectREFR.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x14131bee0
+// @f4 0x14131bee0  game/script/BGSGameScriptObjectBindPolicy.cpp:639
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
 // A 16-byte item that needs destruction.
 struct Entry {
@@ -87,7 +87,7 @@ void GameScript_ObjectBindPolicy_InitScripts(Owner* owner, void* auiCObjHandle)
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_InitScripts
 
-// @f4 0x14131bfd0
+// @f4 0x14131bfd0  game/script/BGSGameScriptObjectBindPolicy.cpp:655
 namespace ns_GameScript_ObjectBindPolicy_InitInventoryItemScripts {
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
@@ -180,7 +180,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_InitInventoryItemScripts
 
-// @f4 0x14131c0c0
+// @f4 0x14131c0c0  game/script/BGSGameScriptObjectBindPolicy.cpp:668
 namespace ns_GameScript_ObjectBindPolicy_ResolveScriptProperties {
 // src: PC_PDB_2019 0x14131c0c0
 
@@ -406,7 +406,7 @@ void GameScript::ObjectBindPolicy::ResolveScriptProperties()
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveScriptProperties
 
-// @f4 0x14131c4c0
+// @f4 0x14131c4c0  game/script/BGSGameScriptObjectBindPolicy.cpp:720
 namespace ns_GameScript_ObjectBindPolicy_DropAllRunningData {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -478,7 +478,7 @@ void GameScript::ObjectBindPolicy::DropAllRunningData()
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_DropAllRunningData
 
-// @f4 0x14131c6f0
+// @f4 0x14131c6f0  game/script/BGSGameScriptObjectBindPolicy.cpp:756
 namespace ns_GameScript_ObjectBindPolicy_HandleObjectDeletion {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -543,7 +543,7 @@ void ObjectBindPolicy::HandleObjectDeletion(void* auiCObjHandle) {
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_HandleObjectDeletion
 
-// @f4 0x14131cbc0
+// @f4 0x14131cbc0  game/script/BGSGameScriptObjectBindPolicy.cpp:847
 namespace ns_GameScript_ObjectBindPolicy_ClearBoundInfoImpl {
 // src: PC_PDB_2019 0x14131cbc0
 
@@ -828,7 +828,7 @@ void ObjectBindPolicy::ClearBoundInfoImpl(unsigned __int64 auiCObjHandle)
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearBoundInfoImpl
 
-// @f4 0x14131cd70
+// @f4 0x14131cd70  game/script/BGSGameScriptObjectBindPolicy.cpp:872
 namespace ns_GameScript_ObjectBindPolicy_ClearDiskLoadedBoundInfoImpl {
 // src: PC_PDB_2019 0x14131cd70
 
@@ -1159,7 +1159,7 @@ void GameScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl(unsigned __int64
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearDiskLoadedBoundInfoImpl
 
-// @f4 0x14131cff0
+// @f4 0x14131cff0  game/script/BGSGameScriptObjectBindPolicy.cpp:916
 namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1234,7 +1234,7 @@ void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ClearAllBoundInfoImpl
 
-// @f4 0x14131d590
+// @f4 0x14131d590  game/script/BGSGameScriptObjectBindPolicy.cpp:1221
 namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer {
 extern __declspec(thread) unsigned etMemContextS;
 class BSFixedString {
@@ -1402,7 +1402,7 @@ void ObjectBindPolicy::ConvertProperties(
 } // namespace GameScript
 }   // namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer
 
-// @f4 0x14131e200
+// @f4 0x14131e200  game/script/BGSGameScriptObjectBindPolicy.cpp:1291
 namespace ns_GameScript_ObjectBindPolicy_ReadQuestFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
@@ -1536,7 +1536,7 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadQuestFragmentExtraInfo
 
-// @f4 0x14131e510
+// @f4 0x14131e510  game/script/BGSGameScriptObjectBindPolicy.cpp:1351
 namespace ns_GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1708,7 +1708,7 @@ void GameScript::ObjectBindPolicy::ReadTopicInfoFragmentExtraInfo(uint32_t auiFo
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo
 
-// @f4 0x14131e740
+// @f4 0x14131e740  game/script/BGSGameScriptObjectBindPolicy.cpp:1392
 namespace ns_GameScript_ObjectBindPolicy_ReadSceneFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
@@ -1887,7 +1887,7 @@ void GameScript::ObjectBindPolicy::ReadSceneFragmentExtraInfo(unsigned int auiFo
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadSceneFragmentExtraInfo
 
-// @f4 0x14131ea90
+// @f4 0x14131ea90  game/script/BGSGameScriptObjectBindPolicy.cpp:1460
 namespace ns_GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo (port of the verified ReadTerminalFragmentExtraInfo 0x14131ef10).
 
@@ -2037,7 +2037,7 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo
 
-// @f4 0x14131ece0
+// @f4 0x14131ece0  game/script/BGSGameScriptObjectBindPolicy.cpp:1506
 namespace ns_GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -2363,7 +2363,7 @@ void GameScript::ObjectBindPolicy::ReadPerkFragmentExtraInfo(unsigned int auiFor
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo
 
-// @f4 0x14131ef10
+// @f4 0x14131ef10  game/script/BGSGameScriptObjectBindPolicy.cpp:1545
 namespace ns_GameScript_ObjectBindPolicy_ReadTerminalFragmentExtraInfo {
 // GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo.
 // Builds on the frame and call map of an earlier contributor's best_1 (server best attempt, 2026-12-03).
@@ -2484,7 +2484,7 @@ void GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo(unsigned int au
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ReadTerminalFragmentExtraInfo
 
-// @f4 0x14131f2f0
+// @f4 0x14131f2f0  game/script/BGSGameScriptObjectBindPolicy.cpp:176
 namespace ns_GameScript_ConvertPropertyFunctor_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2890,7 +2890,7 @@ namespace
 }
 }   // namespace ns_GameScript_ConvertPropertyFunctor_operator_call
 
-// @f4 0x141320500
+// @f4 0x141320500  game/script/BGSGameScriptObjectBindPolicy.cpp:258
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call {
 
 namespace BSScript
@@ -2983,7 +2983,7 @@ int BindPropertyArrayElement(PropertyArrayBinding* binding, void* aElementValue)
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call
 
-// @f4 0x141320c20
+// @f4 0x141320c20  game/script/BGSGameScriptObjectBindPolicy.cpp:472
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call {
 class BSFixedString
 {
@@ -3114,7 +3114,7 @@ void StructBindError::BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_cal
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call
 
-// @f4 0x141320e50
+// @f4 0x141320e50  game/script/BGSGameScriptObjectBindPolicy.cpp:449
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call {
 // src: PC_PDB_2019 0x141320e50
 // <lambda_2a3a9b346400c5bd9a020d8e08352b72>::operator()
@@ -3260,7 +3260,7 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call
 
-// @f4 0x141321000
+// @f4 0x141321000  game/script/BGSGameScriptObjectBindPolicy.cpp:1109
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call {
 // Real name (PC_PDB_2019 0x141321000): <lambda_ed07b502b210e8c707dedb26a94ba3a4>::operator()
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp; the lambda body is written as a functor struct.
@@ -3338,7 +3338,7 @@ void BindErrorLambda::BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_cal
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call
 
-// @f4 0x141323f50
+// @f4 0x141323f50  bscore/bstsmallsharedarray.h:126
 namespace ns_BSTSmallSharedArray_operator_assign_GameScript {
 namespace BSScript { class Object; class BoundScript; }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3413,7 +3413,7 @@ BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>& BSTSmallSharedA
 }
 }   // namespace ns_BSTSmallSharedArray_operator_assign_GameScript
 
-// @f4 0x141324f70
+// @f4 0x141324f70  bsscript/bsscripttypetraitsstruct.inl:134
 namespace ns_BSScript_TypeTraits_CreateVarFromValue_Struct {
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -3548,7 +3548,7 @@ Variable TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >:
 }
 }   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_Struct
 
-// @f4 0x141325100
+// @f4 0x141325100  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSScript_BoundScript {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3609,7 +3609,7 @@ void BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiS
 }
 }   // namespace ns_BSTArray_DestructItems_BSScript_BoundScript
 
-// @f4 0x141326740
+// @f4 0x141326740  game/script/BGSGameScriptObjectBindPolicy.cpp:605
 namespace ns_GameScript_RemoveUniqueIDAndRefrFunctor_WriteDataImpl {
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)

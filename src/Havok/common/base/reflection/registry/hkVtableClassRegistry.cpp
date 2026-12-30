@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1417fb1e0
+// @f4 0x1417fb1e0  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:22
 struct Object;
 
 struct Object
@@ -26,7 +26,7 @@ void hkVtableClassRegistry_registerVtable(Object* apArg1, void* apArg2, void* ap
     hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
 
-// @f4 0x1417fb200
+// @f4 0x1417fb200  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:40
 struct Item {
     uint64_t unk00;
     uint64_t unk08;
@@ -59,7 +59,7 @@ void hkVtableClassRegistry_registerList(Context* context, Item** items, void** v
     }
 }
 
-// @f4 0x1417fb260
+// @f4 0x1417fb260  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:55
 namespace ns_hkVtableClassRegistry_merge {
 class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVtableClassRegistry>
 {
@@ -88,7 +88,7 @@ void hkVtableClassRegistry::merge(const hkVtableClassRegistry& mergeFrom)
 }
 }   // namespace ns_hkVtableClassRegistry_merge
 
-// @f4 0x1417fb330
+// @f4 0x1417fb330  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:68
 namespace ns_hkVtableClassRegistrycreate {
 struct hkMapInit {
     void* m_elem;
@@ -110,7 +110,7 @@ hkVtableClassRegistry* hkVtableClassRegistrycreate() {
 }
 }   // namespace ns_hkVtableClassRegistrycreate
 
-// @f4 0x142ae1eb0
+// @f4 0x142ae1eb0  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:68
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkVtableClassRegistry_m_next;

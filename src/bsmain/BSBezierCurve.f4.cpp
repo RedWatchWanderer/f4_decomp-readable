@@ -6,7 +6,7 @@
 #include "NiMatrix3.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141cf7f90
+// @f4 0x141cf7f90  bsmain/BSBezierCurve.cpp:287
 namespace ns_BSBezierCurve_GenerateDebugGeometry {
 extern const float BSBezierCurve_stFactorialTableS[];
 

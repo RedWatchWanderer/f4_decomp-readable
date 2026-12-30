@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include "enums/Rumble.h"
 
-// @f4 0x141b25df0
+// @f4 0x141b25df0  bsdevices/BSRumble.cpp:323
 namespace ns_Rumble_AutoRumblePause_ctor {
 extern "C" int32_t AutoRumblePauseObjCount;
 extern "C" void XInputSetState_2(void* a, void* b);
@@ -37,7 +37,7 @@ AutoRumblePause* Rumble_AutoRumblePause_ctor(AutoRumblePause* self)
 }
 }   // namespace ns_Rumble_AutoRumblePause_ctor
 
-// @f4 0x141b25e20
+// @f4 0x141b25e20  bsdevices/BSRumble.cpp:330
 namespace ns_Rumble_AutoRumblePause_dtor {
 extern uint32_t AutoRumblePauseObjCount;
 
@@ -49,7 +49,7 @@ void Rumble_AutoRumblePause_dtor()
 }
 }   // namespace ns_Rumble_AutoRumblePause_dtor
 
-// @f4 0x141b25e40
+// @f4 0x141b25e40  bsdevices/BSRumble.cpp:78
 extern uint32_t uiCurrentContinuous;
 
 void Rumble_InitSDM()
@@ -57,7 +57,7 @@ void Rumble_InitSDM()
     uiCurrentContinuous = 0;
 }
 
-// @f4 0x141b25e60
+// @f4 0x141b25e60  bsdevices/BSRumble.cpp:84
 namespace ns_Rumble_KillSDM {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 
@@ -116,7 +116,7 @@ extern "C" void Rumble_KillSDM()
 }
 }   // namespace ns_Rumble_KillSDM
 
-// @f4 0x141b25f50
+// @f4 0x141b25f50  bsdevices/BSRumble.cpp:100
 namespace ns_Rumble_AddContinuousRumble {
 struct Entry_1b25f50 {
     float val;
@@ -160,14 +160,14 @@ uint32_t __fastcall target(uint32_t aeType, float afIntensity) {
 }
 }   // namespace ns_Rumble_AddContinuousRumble
 
-// @f4 0x141b26490
+// @f4 0x141b26490  bsdevices/BSRumble.cpp:184
 extern unsigned char bRumble;
 void Rumble_SetRumble(unsigned char value)
 {
     bRumble = value;
 }
 
-// @f4 0x141b268c0
+// @f4 0x141b268c0  bsdevices/bsrumble_xinput.cpp:53
 namespace ns_Rumble_PauseRumble {
 // The vibration record XInput takes: two 16-bit motor speeds.
 // src: reasoned name (XINPUT_VIBRATION layout at the call site)
@@ -188,7 +188,7 @@ void XInput_StopVibration()
 }
 }   // namespace ns_Rumble_PauseRumble
 
-// @f4 0x141b268f0
+// @f4 0x141b268f0  bsdevices/bsrumble_xinput.cpp:31
 // The object reached through the lookup.
 struct Object
 {
@@ -211,7 +211,7 @@ extern "C" void PlatformRumble(float x, float y)
         ((void (*)(Object*, float, float))object->vtable[6])(object, (float)a, (float)b);
 }
 
-// @f4 0x141b26c50
+// @f4 0x141b26c50  bsdevices/BSRumble.cpp:264
 struct Pair
 {
     float value;    // 0x00
@@ -264,7 +264,7 @@ void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue,
     }
 }
 
-// @f4 0x141b26e00
+// @f4 0x141b26e00  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -278,7 +278,7 @@ void* BSTArray_Continuous_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141b26e20
+// @f4 0x141b26e20  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -292,7 +292,7 @@ void* BSTArray_Discrete_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141b26e40
+// @f4 0x141b26e40  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -306,7 +306,7 @@ void* BSTArray_Pattern_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141b26f40
+// @f4 0x141b26f40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_dtor {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -333,7 +333,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_Continuous_BSTArra
 }
 }   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b26f80
+// @f4 0x141b26f80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_dtor {
 struct Anonymous_namespace_Discrete;  // `anonymous_namespace'::Discrete
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -358,7 +358,7 @@ void Anonymous_namespace_DiscreteArray::BSTArray_Discrete_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b26fc0
+// @f4 0x141b26fc0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_dtor {
 struct Anonymous_namespace_Pattern;  // `anonymous_namespace'::Pattern
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -383,7 +383,7 @@ void Anonymous_namespace_PatternArray::BSTArray_Pattern_BSTArrayHeapAllocator_dt
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b27120
+// @f4 0x141b27120  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -406,7 +406,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Continuous_BSTA
 }
 }   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b27180
+// @f4 0x141b27180  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -429,7 +429,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Discrete_BSTArr
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b271e0
+// @f4 0x141b271e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Add {
 // `anonymous_namespace'::Pattern
 struct Pattern {
@@ -458,7 +458,7 @@ uint32_t Anonymous_namespace_PatternArray::Add(const Pattern& aValue)
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b27260
+// @f4 0x141b27260  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -476,7 +476,7 @@ uint32_t BSTArray_Continuous_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisi
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x141b272a0
+// @f4 0x141b272a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_Discrete;  // `anonymous_namespace'::Discrete
 
@@ -494,7 +494,7 @@ uint32_t Anonymous_namespace_DiscreteArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141b272e0
+// @f4 0x141b272e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_Pattern;  // `anonymous_namespace'::Pattern
 
@@ -512,7 +512,7 @@ uint32_t Anonymous_namespace_PatternArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141b27320
+// @f4 0x141b27320  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_Clear {
 struct Anonymous_namespace_Continuous;  // `anonymous_namespace'::Continuous
 
@@ -533,7 +533,7 @@ void Anonymous_namespace_ContinuousArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b27350
+// @f4 0x141b27350  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_Clear {
 struct Anonymous_namespace_Discrete;  // `anonymous_namespace'::Discrete
 
@@ -554,7 +554,7 @@ void Anonymous_namespace_DiscreteArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b27380
+// @f4 0x141b27380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Clear {
 struct Anonymous_namespace_Pattern;  // `anonymous_namespace'::Pattern
 
@@ -575,13 +575,13 @@ void Anonymous_namespace_PatternArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b273b0
+// @f4 0x141b273b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x141b273c0
+// @f4 0x141b273c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems()
@@ -589,13 +589,13 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141b273d0
+// @f4 0x141b273d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x141b273e0
+// @f4 0x141b273e0  bscore/BSTArray.inl:865
 int64_t BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -603,7 +603,7 @@ int64_t BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_
     return (a - b) >> 3;
 }
 
-// @f4 0x141b273f0
+// @f4 0x141b273f0  bscore/BSTArray.inl:865
 struct BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element
 {
     uint8_t data[20];
@@ -615,7 +615,7 @@ ptrdiff_t BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex(BSTArray_Pattern_BSTAr
     return *last - *first;
 }
 
-// @f4 0x141b27420
+// @f4 0x141b27420  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_MoveItems {
 struct Anonymous_namespace_Discrete;  // `anonymous_namespace'::Discrete
 
@@ -631,7 +631,7 @@ void Anonymous_namespace_DiscreteArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b27450
+// @f4 0x141b27450  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_MoveItems {
 struct Anonymous_namespace_Pattern;  // `anonymous_namespace'::Pattern
 
@@ -647,7 +647,7 @@ void Anonymous_namespace_PatternArray::MoveItems(uint32_t aiDestIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b27480
+// @f4 0x141b27480  bscore/BSTArray.inl:1121
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
     Iterator(const Iterator& other) : ptr(other.ptr) {}
@@ -681,7 +681,7 @@ Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArr
     return Iterator(Data() + index);
 }
 
-// @f4 0x141b27510
+// @f4 0x141b27510  bscore/BSTArray.inl:1146
 void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -696,7 +696,7 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint
     array->elements.size -= count;
 }
 
-// @f4 0x141b27570
+// @f4 0x141b27570  bscore/BSTArray.inl:1121
 struct Item {
     uint8_t unk00[0x14];
 };
@@ -725,7 +725,7 @@ Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* a
     return out;
 }
 
-// @f4 0x141b27620
+// @f4 0x141b27620  bscore/BSTArray.inl:1146
 void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -740,7 +740,7 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint3
     array->elements.size -= count;
 }
 
-// @f4 0x142aed060
+// @f4 0x142aed060  bsdevices/BSRumble.cpp:65
 extern unsigned char BigMotorContinuousA[];
 extern unsigned char BigMotorContinuousA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -755,7 +755,7 @@ void init_BigMotorContinuousA()
     atexit_atonexit(atexit_BigMotorContinuousA);
 }
 
-// @f4 0x142aed090
+// @f4 0x142aed090  bsdevices/BSRumble.cpp:63
 namespace ns_init_BigMotorDiscreteA {
 extern unsigned char BigMotorDiscreteA[];
 extern unsigned char BigMotorDiscreteA_iSize[];
@@ -772,7 +772,7 @@ void init_BigMotorDiscreteA()
 }
 }   // namespace ns_init_BigMotorDiscreteA
 
-// @f4 0x142aed0c0
+// @f4 0x142aed0c0  bsdevices/BSRumble.cpp:67
 extern unsigned char BigMotorPatternA[];
 extern unsigned char BigMotorPatternA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -787,7 +787,7 @@ void init_BigMotorPatternA()
     atexit_atonexit(atexit_BigMotorPatternA);
 }
 
-// @f4 0x142aed0f0
+// @f4 0x142aed0f0  bsdevices/BSRumble.cpp:70
 namespace ns_init_RumbleLock {
 extern uint32_t RumbleLock_uiLockCount;
 
@@ -797,7 +797,7 @@ void init_RumbleLock()
 }
 }   // namespace ns_init_RumbleLock
 
-// @f4 0x142aed100
+// @f4 0x142aed100  bsdevices/BSRumble.cpp:66
 // anonymous namespace dynamic initializer for 'SmallMotorContinuousA'  // src: PDB 1.10.155
 
 extern unsigned char SmallMotorContinuousA[];
@@ -815,7 +815,7 @@ __int64 init_SmallMotorContinuousA()
     return atexit_atonexit((__int64)atexit_SmallMotorContinuousA);
 }
 
-// @f4 0x142aed130
+// @f4 0x142aed130  bsdevices/BSRumble.cpp:64
 namespace ns_init_SmallMotorDiscreteA {
 extern unsigned char SmallMotorDiscreteA[];
 extern unsigned char SmallMotorDiscreteA_iSize[];
@@ -832,7 +832,7 @@ void init_SmallMotorDiscreteA()
 }
 }   // namespace ns_init_SmallMotorDiscreteA
 
-// @f4 0x142aed160
+// @f4 0x142aed160  bsdevices/BSRumble.cpp:68
 extern unsigned char SmallMotorPatternA[];
 extern unsigned char SmallMotorPatternA_iSize[];
 void BSTArrayBase_ctor(void*);

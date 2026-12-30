@@ -10,7 +10,7 @@
 #include "NiPointer.h"
 #include "shared/NiFrustum.h"
 
-// @f4 0x14064a050
+// @f4 0x14064a050  shared/sky/Precipitation.cpp:193
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")

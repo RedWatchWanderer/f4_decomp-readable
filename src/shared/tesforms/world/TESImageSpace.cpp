@@ -6,7 +6,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
 
-// @f4 0x1403995e0
+// @f4 0x1403995e0  shared/tesforms/world/TESImageSpace.cpp:31
 namespace ns_TESImageSpace_ctor {
 // addr: 0x1403995e0
 // src: PC_PDB_2019 0x1403995e0
@@ -108,7 +108,7 @@ TESImageSpace* TESImageSpace_ctor(TESImageSpace* self)
 }
 }   // namespace ns_TESImageSpace_ctor
 
-// @f4 0x1403996a0
+// @f4 0x1403996a0  shared/tesforms/world/TESImageSpace.cpp:43
 namespace ns_TESImageSpace_dtor {
 struct TESImageSpace;
 struct NiTexture;
@@ -162,7 +162,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
 }
 }   // namespace ns_TESImageSpace_dtor
 
-// @f4 0x140399b20
+// @f4 0x140399b20  shared/tesforms/world/TESImageSpace.cpp:51
 namespace ns_TESImageSpace_InitializeData {
 #pragma pack(push, 1)
 struct TESImageSpace
@@ -209,7 +209,7 @@ void TESImageSpace_InitializeData(TESImageSpace* apThis)
 }
 }   // namespace ns_TESImageSpace_InitializeData
 
-// @f4 0x140399b90
+// @f4 0x140399b90  shared/tesforms/world/TESImageSpace.cpp:156
 namespace ns_TESImageSpace_MakeDefaultInterior {
 #pragma pack(push, 1)
 struct TESImageSpace
@@ -257,7 +257,7 @@ void TESImageSpace::MakeDefaultInterior()
 }
 }   // namespace ns_TESImageSpace_MakeDefaultInterior
 
-// @f4 0x140399c00
+// @f4 0x140399c00  shared/tesforms/world/TESImageSpace.cpp:161
 #pragma pack(push, 1)
 struct TESImageSpace
 {
@@ -303,7 +303,7 @@ void TESImageSpace::MakeDefaultExterior()
 	u4c = 0x3f8ccccd;
 }
 
-// @f4 0x140399c70
+// @f4 0x140399c70  shared/tesforms/world/TESImageSpace.cpp:196
 namespace ns_TESImageSpace_GetImagespaceLUTTexture {
 // src: PC_PDB_2019 0x140399c70 (declaration types; members are read and written at byte offsets)
 
@@ -353,7 +353,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
 }
 }   // namespace ns_TESImageSpace_GetImagespaceLUTTexture
 
-// @f4 0x140399d40
+// @f4 0x140399d40  shared/tesforms/world/TESImageSpace.cpp:210
 namespace ns_TESImageSpace_GetImageSpaceLUTData {
 extern "C" void* TESImageSpace_GetImagespaceLUTTexture(void* self, void* out);
 extern "C" void BSFixedString_operator_assign_2(void* self, void* p);
@@ -378,7 +378,7 @@ Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
 }
 }   // namespace ns_TESImageSpace_GetImageSpaceLUTData
 
-// @f4 0x140399d90
+// @f4 0x140399d90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESImageSpace_92_ctor {
 class TESImageSpace;
 
@@ -403,7 +403,7 @@ ConcreteFormFactory<TESImageSpace, 92>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpace_92_ctor
 
-// @f4 0x140399e00
+// @f4 0x140399e00  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESImageSpace_92_dtor {
 class TESImageSpace;
 
@@ -519,7 +519,7 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x140399fa0
+// @f4 0x140399fa0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESImageSpace_92_Create {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -539,7 +539,7 @@ void ConcreteFormFactory_TESImageSpace_92_Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpace_92_Create
 
-// @f4 0x140399ff0
+// @f4 0x140399ff0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -549,7 +549,7 @@ ENUM_FORM_ID GetTESImageSpaceFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x5c);
 }
 
-// @f4 0x14039a000
+// @f4 0x14039a000  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -561,7 +561,7 @@ void* ConcreteFormFactory_TESImageSpace_92_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpace_92_GetFormName
 
-// @f4 0x14039a010
+// @f4 0x14039a010  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -573,7 +573,7 @@ OBJECT_CATEGORY_TYPE GetTESImageSpaceFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectCategory
 
-// @f4 0x14039a020
+// @f4 0x14039a020  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -585,7 +585,7 @@ void* ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpace_92_59_6_GetObjectName
 
-// @f4 0x14039a030
+// @f4 0x14039a030  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -595,7 +595,7 @@ OBJECT_TYPE GetTESImageSpaceFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x3b);
 }
 
-// @f4 0x1429cb350
+// @f4 0x1429cb350  shared/tesforms/world/TESImageSpace.cpp:26
 extern void *sImageSpaceFactory;
 extern const unsigned __int64 ConcreteObjectFormFactory_TESImageSpace_92_59_6_vftable;
 

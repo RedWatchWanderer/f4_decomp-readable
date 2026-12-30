@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/FixedLengthMemoryManagementPol.h"
 
-// @f4 0x140046610
+// @f4 0x140046610  shared/fileio/BGSPluginsFile.cpp:117
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {

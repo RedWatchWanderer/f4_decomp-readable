@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "shared/hkbEvent.h"
 
-// @f4 0x141ecf840
+// @f4 0x141ecf840  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:43
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbDockingGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -128,7 +128,7 @@ hkbDockingGenerator::hkbDockingGenerator() :
 }   // namespace ns_hkbDockingGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ecf900
+// @f4 0x141ecf900  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:62
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbDockingGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -234,7 +234,7 @@ hkbDockingGenerator::hkbDockingGenerator(const hkbDockingGenerator& dockingGen) 
 }   // namespace ns_hkbDockingGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed0330
+// @f4 0x141ed0330  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:284
 namespace ns_hkbDockingGenerator_findFirstLeafWardClip {
 // src: Havok 2014.1.0 SDK (Common/Base/Container/LocalArray/hkLocalArray.h, hkLocalArray)
 template <typename T>

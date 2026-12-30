@@ -10,7 +10,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142536860
+// @f4 0x142536860  bspathfinding/MovementMessageBlocked.cpp:29
 namespace ns_MovementMessageBlocked_ctor {
 extern void* MovementMessageBlocked_vftable[];
 
@@ -22,7 +22,7 @@ void** MovementMessageBlocked_ctor(void** apThis)
 }
 }   // namespace ns_MovementMessageBlocked_ctor
 
-// @f4 0x142536880
+// @f4 0x142536880  bspathfinding/MovementMessageBlocked.cpp:35
 namespace ns_MovementMessageBlocked_dtor {
 extern char MovementMessageBlocked_vftable;
 void MovementMessage_dtor(void *object);
@@ -33,7 +33,7 @@ void MovementMessageBlocked_dtor(void *object) {
 }
 }   // namespace ns_MovementMessageBlocked_dtor
 
-// @f4 0x1425368a0
+// @f4 0x1425368a0  bspathfinding/MovementMessageBlocked.cpp:42
 namespace ns_MovementMessageBlocked_GetType {
 extern int icrc_MovementMessageBlocked;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -48,7 +48,7 @@ int MovementMessageBlocked_GetType()
 }
 }   // namespace ns_MovementMessageBlocked_GetType
 
-// @f4 0x1425368e0
+// @f4 0x1425368e0  bspathfinding/MovementMessageBlocked.cpp:50
 extern int icrc_MovementMessageBlocked;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -61,7 +61,7 @@ int MovementMessageBlocked_GetClassType()
     return icrc_MovementMessageBlocked;
 }
 
-// @f4 0x142536920
+// @f4 0x142536920  bspathfinding/MovementMessageBlocked.cpp:61
 namespace ns_MovementMessageBlocked_Write {
 class MovementMessageBlocked;
 
@@ -70,7 +70,7 @@ void MovementMessageBlocked_Write(MovementMessageBlocked*)
 }
 }   // namespace ns_MovementMessageBlocked_Write
 
-// @f4 0x142536930
+// @f4 0x142536930  bspathfinding/MovementMessageBlocked.cpp:69
 namespace ns_MovementMessageBlocked_Read {
 class MovementMessageBlocked;
 
@@ -79,7 +79,7 @@ void MovementMessageBlocked_Read(MovementMessageBlocked*)
 }
 }   // namespace ns_MovementMessageBlocked_Read
 
-// @f4 0x142536940
+// @f4 0x142536940  bspathfinding/MovementMessageBlocked.cpp:77
 namespace ns_MovementMessageBlocked_FixupNumericID {
 class MovementMessageBlocked;
 
@@ -88,7 +88,7 @@ void MovementMessageBlocked_FixupNumericID(MovementMessageBlocked*)
 }
 }   // namespace ns_MovementMessageBlocked_FixupNumericID
 
-// @f4 0x142536950
+// @f4 0x142536950  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageBlocked {
 struct AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar {
     void** vtable;
@@ -116,7 +116,7 @@ AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* AutoRegisterCreator_c
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageBlocked
 
-// @f4 0x1425369a0
+// @f4 0x1425369a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageBlocked {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -167,7 +167,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageBlocked
 
-// @f4 0x1425369f0
+// @f4 0x1425369f0  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageBlocked {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageBlocked;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageBlocked;
@@ -367,7 +367,7 @@ void* MovementMessageBlocked::MovementMessageBlocked_scalar_deleting_dtor(unsign
 }
 }   // namespace ns_MovementMessageBlocked_scalar_deleting_dtor
 
-// @f4 0x142536ca0
+// @f4 0x142536ca0  bssystem/bstcreatefactory.h:110
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -393,7 +393,7 @@ void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {
     return nullptr;
 }
 
-// @f4 0x142536d00
+// @f4 0x142536d00  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -407,7 +407,7 @@ void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, Mov
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c550
+// @f4 0x142b3c550  bspathfinding/MovementMessageBlocked.cpp:23
 namespace ns_init_autoRegisterMovementMessageBlocked {
 extern int icrc_MovementMessageBlocked;
 extern unsigned char autoRegisterMovementMessageBlocked[];

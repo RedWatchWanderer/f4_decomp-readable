@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/hkStreamReader.h"
 
-// @f4 0x141941160
+// @f4 0x141941160  Havok/common/base/system/io/iarchive/hkIArchive.cpp:21
 namespace ns_hkIArchive_ctor_char {
 
 class hkFileSystem : public hkReferencedObject {
@@ -31,7 +31,7 @@ hkIArchive::hkIArchive(const char* filename, hkBool bs) : m_byteSwap(bs)
 }
 }   // namespace ns_hkIArchive_ctor_char
 
-// @f4 0x1419412e0
+// @f4 0x1419412e0  Havok/common/base/system/io/iarchive/hkIArchive.cpp:32
 
 
 

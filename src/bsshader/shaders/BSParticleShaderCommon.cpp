@@ -14,7 +14,7 @@
 #include <stddef.h>
 #include <algorithm>
 
-// @f4 0x14291ba80
+// @f4 0x14291ba80  bsshader/shaders/BSParticleShaderCommon.cpp:29
 extern const char str_Add_your_constant_to_BSLightingShaderTec[];
 
 const char* BSParticleShaderTechniques_GetString(uint32_t auiIndex)
@@ -31,7 +31,7 @@ const char* BSParticleShaderTechniques_GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x14291bb00
+// @f4 0x14291bb00  bsshader/shaders/BSParticleShaderCommon.cpp:47
 extern const char str_Velocity[];  // "Velocity"
 extern const char str_WorldViewProj[];  // "WorldViewProj"
 extern const char str_Add_your_constant_to_BSLightingShaderVer[];  // "Add-your-constant-to-BSLightingShaderVertexConstants::GetString()"
@@ -68,7 +68,7 @@ const char* BSLightingShaderVertexConstants_GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x14291bbd0
+// @f4 0x14291bbd0  bsshader/shaders/BSParticleShaderCommon.cpp:72
 // src: reasoned name unknown; kept as the placeholder.
 // Maps a 13-value kind to a category: kind 0 -> 4, kinds 1-12 -> 1, anything else -> 0.
 
@@ -107,7 +107,7 @@ uint32_t BSParticleShaderVertexConstants_GetSize(uint32_t auiIndex)
     }
 }
 
-// @f4 0x14291bc40
+// @f4 0x14291bc40  bsshader/shaders/BSParticleShaderCommon.cpp:97
 // BSParticleShaderPixelConstants_GetString: returns the name of a shader constant by its index; an index without a name gets the text asking
 // for the constant to be added.
 
@@ -122,14 +122,14 @@ const char* BSParticleShaderPixelConstants_GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x14291bc60
+// @f4 0x14291bc60  bsshader/shaders/BSParticleShaderCommon.cpp:109
 // Returns 1 when the given value is zero, 0 otherwise.
 int BSParticleShaderPixelConstants_GetSize(int auiIndex)
 {
     return auiIndex == 0;
 }
 
-// @f4 0x14291bc70
+// @f4 0x14291bc70  bsshader/shaders/BSParticleShaderCommon.cpp:121
 extern const char str_Add_your_constant_to_BSLightingShaderSam[];
 
 // The name of texture slot index (0 "SourceTexture", 1 "GrayscaleTexture").
@@ -144,7 +144,7 @@ const char* BSParticleShaderSamplers_GetString(uint32_t auiIndex)
     return str_Add_your_constant_to_BSLightingShaderSam;
 }
 
-// @f4 0x14291bca0
+// @f4 0x14291bca0  bsshader/shaders/BSParticleShaderCommon.cpp:140
 // A preprocessor define handed to the shader compiler (the layout of D3D_SHADER_MACRO): name and value.
 struct ShaderMacro
 {
@@ -192,7 +192,7 @@ ShaderMacro* BSParticleShaderMacros_Get(unsigned int auiTechniqueID, ShaderMacro
 	return apMacros;
 }
 
-// @f4 0x14291bdb0
+// @f4 0x14291bdb0  bsshader/shaders/BSParticleShaderCommon.cpp:180
 uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
     uint32_t result = auiID;
@@ -203,11 +203,11 @@ uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t auiID)
     return result;
 }
 
-// @f4 0x14291bdd0
+// @f4 0x14291bdd0  bsshader/shaders/BSParticleShaderCommon.cpp:194
 // Returns argument 1 unchanged.
 int BSParticleShaderMacros_GetPixelShaderID(unsigned int auiID) { return auiID; }
 
-// @f4 0x14291bde0
+// @f4 0x14291bde0  bsshader/shaders/BSParticleShaderCommon.cpp:200
 // mov eax, 7. // src: reasoned name
 
 int BSParticleShaderMacros_GetShaderVersion(void)

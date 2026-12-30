@@ -10,7 +10,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/BSPSysInheritVelocityModifier.h"
 
-// @f4 0x141c5c940
+// @f4 0x141c5c940  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:175
 namespace ns_BSPSysInheritVelocityModifier_IsEqual {
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
@@ -58,7 +58,7 @@ bool IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModif
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_IsEqual
 
-// @f4 0x141c5cbb0
+// @f4 0x141c5cbb0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:45
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -106,7 +106,7 @@ bool BSPSysInheritVelocityModifier::Update(float afTime, NiPSysData*, NiPoint3*,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x142af2490
+// @f4 0x142af2490  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier;
@@ -122,7 +122,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier()
     ISQRT_ADDITIVE_CONSTANT_BSPSysInheritVelocityModifier = result;
 }
 
-// @f4 0x142af24b0
+// @f4 0x142af24b0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

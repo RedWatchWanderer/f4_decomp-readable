@@ -7,7 +7,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 
-// @f4 0x141b13790
+// @f4 0x141b13790  bscore/BSTObjectArena.cpp:37
 
 class MemoryManager;
 
@@ -26,7 +26,7 @@ void*BSTObjectArenaHeapAlloc::Allocate(uint32_t bytes) const
 }
 
 
-// @f4 0x141b137e0
+// @f4 0x141b137e0  bscore/BSTObjectArena.cpp:41
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -43,7 +43,7 @@ void BSTObjectArenaHeapAlloc_Deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141b13830
+// @f4 0x141b13830  bscore/BSTObjectArena.cpp:17
 namespace ns_BSTObjectArenaScrapAllocBase_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -62,13 +62,13 @@ void* BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apArg1)
 }
 }   // namespace ns_BSTObjectArenaScrapAllocBase_ctor
 
-// @f4 0x141b13890
+// @f4 0x141b13890  bscore/BSTObjectArena.cpp:25
 // Does nothing (an empty override or callback).
 void BSTObjectArenaScrapAllocBase_dtor()
 {
 }
 
-// @f4 0x141b138a0
+// @f4 0x141b138a0  bscore/BSTObjectArena.cpp:28
 
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 
@@ -83,7 +83,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t count)
     return ScrapHeap_Allocate(self->heap, count, 8);
 }
 
-// @f4 0x141b138c0
+// @f4 0x141b138c0  bscore/BSTObjectArena.cpp:32
 void ScrapHeap_Deallocate(void*);
 
 void BSTObjectArenaScrapAlloc_Deallocate(void* apArg1)

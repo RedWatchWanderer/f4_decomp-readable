@@ -5,13 +5,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1417f1070
+// @f4 0x1417f1070  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkXmlTagfileWriter(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1417f1c40
+// @f4 0x1417f1c40  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -37,7 +37,7 @@ State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkX
 }
 }   // namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter
 
-// @f4 0x1417f1c80
+// @f4 0x1417f1c80  Havok/common/base/container/pointermap/hkMap.h:220
 void hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void*);
 
 void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter_2(void* apArg1)
@@ -46,7 +46,7 @@ void* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXm
     return apArg1;
 }
 
-// @f4 0x1417f1cc0
+// @f4 0x1417f1cc0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_ctor {
 void hkMapBase_hkDataObject_Handle_int_HandleOps_init(void*);
 
@@ -57,7 +57,7 @@ void* hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void* apArg1)
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_ctor
 
-// @f4 0x1417f1d90
+// @f4 0x1417f1d90  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:137
 namespace ns_Indenter_ctor_int {
 struct Indenter;
 struct Object2;
@@ -97,7 +97,7 @@ Indenter* Indenter_ctor_int(Indenter* apArg1, int step, char what)
 }
 }   // namespace ns_Indenter_ctor_int
 
-// @f4 0x1417f1ed0
+// @f4 0x1417f1ed0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417f1ed0)
 

@@ -39,7 +39,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "enums/BSPlatform.h"
 
-// @f4 0x1425c3fb0
+// @f4 0x1425c3fb0  bsplatform/BSCreationClubManager.cpp:69
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
 struct BSCreationClubManager;
 
@@ -57,24 +57,24 @@ void BSPlatform_BSCreationClubManager_dtor(BSCreationClubManager* apArg1)
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_dtor
 
-// @f4 0x1425c3fc0
+// @f4 0x1425c3fc0  bsplatform/BSCreationClubManager.cpp:77
 // Does nothing (an empty override or callback).
 void BSPlatform_BSCreationClubManager_Initialize()
 {
 }
 
-// @f4 0x1425c3fd0
+// @f4 0x1425c3fd0  bsplatform/BSCreationClubManager.cpp:85
 void BSPlatform_BSCreationClubManager_Shutdown()
 {
 }
 
-// @f4 0x1425c3fe0
+// @f4 0x1425c3fe0  bsplatform/BSCreationClubManager.cpp:93
 // Does nothing (an empty override or callback).
 void BSPlatform_BSCreationClubManager_Update()
 {
 }
 
-// @f4 0x1425c3ff0
+// @f4 0x1425c3ff0  bsplatform/BSCreationClubManager.cpp:102
 struct TargetObject
 {
     uint64_t unk00;
@@ -94,7 +94,7 @@ extern "C" bool BSPlatform_BSCreationClubManager_IsPlatformInitialized(TargetObj
     return false;
 }
 
-// @f4 0x1425c8490
+// @f4 0x1425c8490  bsplatform/BSCreationClubManager.cpp:2033
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCreationClubManager_GetAuthoredCreationsListAsync {
@@ -411,7 +411,7 @@ uint64_t BSCreationClubManager::GetAuthoredCreationsListAsync(LocalFn aCallback)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425c8d20
+// @f4 0x1425c8d20  bsplatform/BSCreationClubManager.cpp:903
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnGetPurchasedCreationsList {
 // src: PC_PDB_2019 0x1425c8d20
@@ -585,7 +585,7 @@ void BSCreationClubManager::OnGetPurchasedCreationsList(uint64_t aOperationId,
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetPurchasedCreationsList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425c8f10
+// @f4 0x1425c8f10  bsplatform/BSCreationClubManager.cpp:1012
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList {
 // src: PC_PDB_2019 0x1425c8f10
@@ -743,7 +743,7 @@ void BSCreationClubManager::OnGetFeaturedCreationsList(uint64_t aOperationId,
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425c9160
+// @f4 0x1425c9160  bsplatform/BSCreationClubManager.cpp:1142
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnSearchCreations {
 // src: PC_PDB_2019 0x1425c9160
@@ -908,7 +908,7 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnSearchCreations
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425c93c0
+// @f4 0x1425c93c0  bsplatform/BSCreationClubManager.cpp:1256
 namespace ns_BSPlatform_BSCreationClubManager_OnGetCategoriesList {
 namespace bnet {
 
@@ -1106,7 +1106,7 @@ void BSPlatform::BSCreationClubManager::OnGetCategoriesList(unsigned __int64 aOp
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetCategoriesList
 
-// @f4 0x1425c9580
+// @f4 0x1425c9580  bsplatform/BSCreationClubManager.cpp:1421
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnGetCreationsListFromVccsEntitlements {
 // src: PC_PDB_2019 0x1425c9580
@@ -1264,7 +1264,7 @@ void BSCreationClubManager::OnGetCreationsListFromVccsEntitlements(uint64_t aOpe
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetCreationsListFromVccsEntitlements
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425c97d0
+// @f4 0x1425c97d0  bsplatform/BSCreationClubManager.cpp:1531
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnGetVccsCatalogItemEntitlementList {
@@ -1398,7 +1398,7 @@ void BSPlatform::BSCreationClubManager::OnGetVccsCatalogItemEntitlementList(
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425c99f0
+// @f4 0x1425c99f0  bsplatform/BSCreationClubManager.cpp:1755
 namespace ns_BSPlatform_BSCreationClubManager_OnCreateCreation {
 // Target is a completion callback for BSPlatform async requests; the name is a
 // placeholder.  Types and RTTI come from the executable's own RTTI records.
@@ -1484,7 +1484,7 @@ done:
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnCreateCreation
 
-// @f4 0x1425c9b00
+// @f4 0x1425c9b00  bsplatform/BSCreationClubManager.cpp:1866
 namespace ns_BSPlatform_BSCreationClubManager_OnUpdateCreation {
 namespace BSPlatform
 {
@@ -1546,7 +1546,7 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long aOperationId, vo
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnUpdateCreation
 
-// @f4 0x1425c9bd0
+// @f4 0x1425c9bd0  bsplatform/BSCreationClubManager.cpp:1961
 namespace ns_BSPlatform_BSCreationClubManager_OnDeleteCreation {
 namespace BSPlatform {
     enum BNetResult { Success = 0 };
@@ -1600,7 +1600,7 @@ void BSPlatform_BSCreationClubManager_OnDeleteCreation(RequestManager* manager, 
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnDeleteCreation
 
-// @f4 0x1425c9ca0
+// @f4 0x1425c9ca0  bsplatform/BSCreationClubManager.cpp:2071
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreationClubManager_OnGetAuthoredCreationsList {
 // src: PC_PDB_2019 0x1425c9ca0
@@ -1765,7 +1765,7 @@ void BSCreationClubManager::OnGetAuthoredCreationsList(uint64_t aOperationId,
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetAuthoredCreationsList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425ca250
+// @f4 0x1425ca250  bsplatform/BSCreationClubManager.cpp:1658
 namespace ns_BSCreationClubManager_lambda_f0b55f18_ctor {
 struct Base
 {
@@ -1813,7 +1813,7 @@ Outer *BSCreationClubManager_lambda_f0b55f18_ctor(Outer *dst, void *_This, Inner
 }
 }   // namespace ns_BSCreationClubManager_lambda_f0b55f18_ctor
 
-// @f4 0x1425ca430
+// @f4 0x1425ca430  bsplatform/BSCreationClubManager.cpp:1628
 namespace ns_BSCreationClubManager_lambda_0fb5607c_ctor {
 
 struct FunctionImpl
@@ -1861,7 +1861,7 @@ Holder* BSCreationClubManager_lambda_0fb5607c_ctor(Holder* dst, Holder* _ACallba
 
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_ctor
 
-// @f4 0x1425ca490
+// @f4 0x1425ca490  bsplatform/BSCreationClubManager.cpp:1628
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSCreationClubManager_lambda_0fb5607c_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1979,7 +1979,7 @@ void LambdaCapture::BSCreationClubManager_lambda_0fb5607c_operator_call(
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425ca730
+// @f4 0x1425ca730  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager {
 
 namespace BSPlatform {
@@ -2023,7 +2023,7 @@ std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2::s
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425ca970
+// @f4 0x1425ca970  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2053,7 +2053,7 @@ Func_impl::Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& _Val, void* _Ax)
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2
 
-// @f4 0x1425caa40
+// @f4 0x1425caa40  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager {
 struct Base
 {
@@ -2092,7 +2092,7 @@ Holder::Holder(const Holder &_Val) : func(_Val.func), tail(_Val.tail)
 }
 }   // namespace ns_std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager
 
-// @f4 0x1425cac00
+// @f4 0x1425cac00  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_f0b55f18_0_ctor_BSCreationClubManager {
 struct Base
 {
@@ -2140,7 +2140,7 @@ Outer *std_Callable_base_lambda_f0b55f18_0_ctor(Outer *dst, Outer *_Val)
 }
 }   // namespace ns_std_Callable_base_lambda_f0b55f18_0_ctor_BSCreationClubManager
 
-// @f4 0x1425cace0
+// @f4 0x1425cace0  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_3 {
 
 namespace BSPlatform {
@@ -2184,7 +2184,7 @@ std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager::std
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_3
 
-// @f4 0x1425caf20
+// @f4 0x1425caf20  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_4 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -2214,7 +2214,7 @@ Func_impl::Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& _Val, void* _Ax)
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_4
 
-// @f4 0x1425caff0
+// @f4 0x1425caff0  VC/functional:673
 namespace ns_std_function_ctor_lambda_0334f482 {
 // std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSCreation&)> built from a lambda
 // of BSPlatform/BSCreationClubManager.cpp (lambda_0334f482...): the VS2012 <functional> constructor allocates the
@@ -2300,7 +2300,7 @@ CreationResultFunction::CreationResultFunction(CreationResultLambda0334f482&& _F
 }
 }   // namespace ns_std_function_ctor_lambda_0334f482
 
-// @f4 0x1425cb0a0
+// @f4 0x1425cb0a0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a {
 extern char std_Func_impl_vftable_lambda_07bd1a2a[];
 
@@ -2340,7 +2340,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_07bd1a2a
 
-// @f4 0x1425cb100
+// @f4 0x1425cb100  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f {
 extern char std_Func_impl_vftable_lambda_0bac696f[];
 
@@ -2383,7 +2383,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_0bac696f
 
-// @f4 0x1425cb140
+// @f4 0x1425cb140  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager_2 {
 
 struct FunctionImpl
@@ -2431,7 +2431,7 @@ Holder* std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager_2(Holder*
 
 }   // namespace ns_std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager_2
 
-// @f4 0x1425cb1a0
+// @f4 0x1425cb1a0  VC/xrefwrap:415
 namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_BSCreationClubManager {
 
 struct FunctionImpl
@@ -2479,7 +2479,7 @@ Holder* std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager(Holder* d
 
 }   // namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_BSCreationClubManager
 
-// @f4 0x1425cb200
+// @f4 0x1425cb200  VC/functional:673
 namespace ns_std_function_ctor_lambda_0fb5607c {
 extern void std_Func_class_Do_alloc_lambda_0fb5607c(void*, void*, void*);
 
@@ -2499,7 +2499,7 @@ std_function_ctor_BSCreation::std_function_ctor_BSCreation(void*& _Func)
 }
 }   // namespace ns_std_function_ctor_lambda_0fb5607c
 
-// @f4 0x1425cb270
+// @f4 0x1425cb270  VC/functional:673
 namespace ns_std_function_ctor_lambda_19d063ef {
 // src: PC_PDB_2019 0x1425cb270
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2527,7 +2527,7 @@ Func* Construct(Func* self, const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_19d063ef
 
-// @f4 0x1425cb340
+// @f4 0x1425cb340  VC/functional:673
 namespace ns_std_function_ctor_lambda_4af6dde3 {
 // src: PC_PDB_2019 0x1425cb340
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2550,7 +2550,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_4af6dde3
 
-// @f4 0x1425cb410
+// @f4 0x1425cb410  VC/functional:673
 namespace ns_std_function_ctor_lambda_5168267b {
 // src: PC_PDB_2019 0x1425cb410
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2573,7 +2573,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_5168267b
 
-// @f4 0x1425cb4e0
+// @f4 0x1425cb4e0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_lambda_5e1d7808 {
 // src: PC_PDB_2019 0x1425cb4e0
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2596,7 +2596,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_lambda_5e1d7808
 
-// @f4 0x1425cb590
+// @f4 0x1425cb590  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_686312c7 {
 
 extern char std_Func_impl_vftable_lambda_686312c7[]; // the table of the stored call
@@ -2635,7 +2635,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_686312c7
 
-// @f4 0x1425cb610
+// @f4 0x1425cb610  VC/functional:673
 namespace ns_std_function_ctor_lambda_72b2a867 {
 // src: PC_PDB_2019 0x1425cb610
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2658,7 +2658,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_72b2a867
 
-// @f4 0x1425cb6c0
+// @f4 0x1425cb6c0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_7f629fda {
 
 extern char std_Func_impl_vftable_lambda_7f629fda[]; // the table of the stored call
@@ -2697,7 +2697,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_7f629fda
 
-// @f4 0x1425cb720
+// @f4 0x1425cb720  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_95f5adb3 {
 
 extern char std_Func_impl_vftable_lambda_95f5adb3[]; // the table of the stored call
@@ -2736,7 +2736,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_95f5adb3
 
-// @f4 0x1425cb780
+// @f4 0x1425cb780  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a {
 extern char std_Func_impl_vftable_lambda_a48f425a[];
 
@@ -2776,7 +2776,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a48f425a
 
-// @f4 0x1425cb7e0
+// @f4 0x1425cb7e0  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae {
 extern char std_Func_impl_vftable_lambda_a4dff8ae[];
 
@@ -2819,7 +2819,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a4dff8ae
 
-// @f4 0x1425cb840
+// @f4 0x1425cb840  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384 {
 extern char std_Func_impl_vftable_lambda_a9ebd384[];
 
@@ -2859,7 +2859,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_a9ebd384
 
-// @f4 0x1425cb8c0
+// @f4 0x1425cb8c0  VC/functional:673
 namespace ns_std_function_ctor_lambda_ac270bf7 {
 // src: PC_PDB_2019 0x1425cb8c0
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2882,7 +2882,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_ac270bf7
 
-// @f4 0x1425cb990
+// @f4 0x1425cb990  VC/functional:673
 namespace ns_std_function_ctor_lambda_d0a2a575 {
 // src: PC_PDB_2019 0x1425cb990
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2905,7 +2905,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_d0a2a575
 
-// @f4 0x1425cba60
+// @f4 0x1425cba60  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_ctor_lambda_e3889e3f {
 // src: PC_PDB_2019 0x1425cba60
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -2928,7 +2928,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_ctor_lambda_e3889e3f
 
-// @f4 0x1425cbaf0
+// @f4 0x1425cbaf0  VC/xrefwrap:317
 namespace ns_std_Callable_base_lambda_f0b55f18_0_ctor_BSCreationClubManager_2 {
 struct Base
 {
@@ -2976,7 +2976,7 @@ Outer *std_Callable_base_lambda_f0b55f18_0_ctor(Outer *dst, Outer *_Val)
 }
 }   // namespace ns_std_Callable_base_lambda_f0b55f18_0_ctor_BSCreationClubManager_2
 
-// @f4 0x1425cbb50
+// @f4 0x1425cbb50  VC/xrefwrap:415
 namespace ns_std_Callable_obj_lambda_f0b55f18_0_ctor_BSCreationClubManager {
 struct Base
 {
@@ -3024,7 +3024,7 @@ Outer *std_Callable_obj_lambda_f0b55f18_0_ctor_BSCreationClubManager(Outer *dst,
 }
 }   // namespace ns_std_Callable_obj_lambda_f0b55f18_0_ctor_BSCreationClubManager
 
-// @f4 0x1425cbbb0
+// @f4 0x1425cbbb0  VC/functional:673
 namespace ns_std_function_ctor_lambda_f0b55f18 {
 extern void std_Func_class_Do_alloc_lambda_f0b55f18(void*, void*, void*);
 
@@ -3044,7 +3044,7 @@ std_function_ctor_uint::std_function_ctor_uint(void*& _Func)
 }
 }   // namespace ns_std_function_ctor_lambda_f0b55f18
 
-// @f4 0x1425cbc20
+// @f4 0x1425cbc20  VC/functional:673
 namespace ns_std_function_ctor_lambda_fe01bf3e {
 // src: PC_PDB_2019 0x1425cbc20
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
@@ -3067,7 +3067,7 @@ Func::Func(const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_fe01bf3e
 
-// @f4 0x1425cbe50
+// @f4 0x1425cbe50  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:514
 namespace ns_bnet_Optional_bool_1_operator_assign {
 extern "C" void* bnet_detail_Optional_bool_GetRefData_BSModsManager(void* self);
 
@@ -3091,7 +3091,7 @@ extern "C" bnet_Optional_bool_1_operator_assign_Struct* bnet_Optional_bool_1_ope
 }
 }   // namespace ns_bnet_Optional_bool_1_operator_assign
 
-// @f4 0x1425cbea0
+// @f4 0x1425cbea0  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:154
 // Reasoned: an optional byte (value, then an "engaged" flag).
 struct bnet_detail_Optional_bool_operator_assign_OptionalByte
 {
@@ -3115,7 +3115,7 @@ bnet_detail_Optional_bool_operator_assign_OptionalByte* bnet_detail_Optional_boo
     return this;
 }
 
-// @f4 0x1425cbf80
+// @f4 0x1425cbf80  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_4aaef91c {
 struct BSString {
     char* pString;
@@ -3171,7 +3171,7 @@ uint32_t ArrayPartitionRecursive_lambda_4aaef91c(BSTArray<BSString>& arArray, co
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_4aaef91c
 
-// @f4 0x1425cc0e0
+// @f4 0x1425cc0e0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_4aaef91c {
 unsigned int ArrayPartitionRecursive_lambda_4aaef91c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -3190,7 +3190,7 @@ void ArrayQuickSortRecursive_lambda_4aaef91c(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4aaef91c
 
-// @f4 0x1425cc2f0
+// @f4 0x1425cc2f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_bnet_std_BSCreationClubManager(void*);
@@ -3217,7 +3217,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_bnet_std_BSCreationClubManager(void*
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_bnet_std_BSCreationClubManager
 
-// @f4 0x1425cc350
+// @f4 0x1425cc350  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSCreationClubManager {
 // bnet callback helpers: copy a bound callback into bnet's heap (and wrap it in an owning pointer).
 
@@ -3308,7 +3308,7 @@ bnet::UniquePtr<Bind> bnet::CallbackFactory::Create<Bind, const Bind&>(const Bin
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSCreationClubManager
 
-// @f4 0x1425cc3f0
+// @f4 0x1425cc3f0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSCreationClubManager_2 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 
@@ -3420,7 +3420,7 @@ CallbackFactory::Create<
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_BSCreationClubManager_2
 
-// @f4 0x1425cc4b0
+// @f4 0x1425cc4b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcContent_25_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_UgcContent_25_BSCreationClubManager(void*);
@@ -3447,7 +3447,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_UgcContent_25_BSCreationClubManager(
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcContent_25_BSCreationClubManager
 
-// @f4 0x1425cc510
+// @f4 0x1425cc510  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425cc510
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3500,7 +3500,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager
 
-// @f4 0x1425cc5b0
+// @f4 0x1425cc5b0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_2 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UgcContent_25_BSCreationClubManager(void* self, void* value);
@@ -3513,7 +3513,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_2
 
-// @f4 0x1425cc5e0
+// @f4 0x1425cc5e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_Balance {
 extern "C" {
     void bnet_impl_Memory_Deleter_VCCS_Wallet_Balance_BSCreationClubManager(void*);
@@ -3540,7 +3540,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_Balance(void* ptr) {
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_Balance
 
-// @f4 0x1425cc640
+// @f4 0x1425cc640  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3 {
 // src: PC_PDB_2019 0x1425cc640
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3593,7 +3593,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3
 
-// @f4 0x1425cc6e0
+// @f4 0x1425cc6e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_Balance(void* self, void* value);
@@ -3606,7 +3606,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4
 
-// @f4 0x1425cc710
+// @f4 0x1425cc710  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_Catalog_Item {
 extern "C" {
     void bnet_impl_Memory_Deleter_VCCS_Catalog_Item_BSCreationClubManager(void*);
@@ -3633,7 +3633,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_Catalog_Item(void* ptr) {
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_Catalog_Item
 
-// @f4 0x1425cc770
+// @f4 0x1425cc770  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5 {
 // src: PC_PDB_2019 0x1425cc770
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3686,7 +3686,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5
 
-// @f4 0x1425cc810
+// @f4 0x1425cc810  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_Catalog_Item(void* self, void* value);
@@ -3699,7 +3699,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6
 
-// @f4 0x1425cc840
+// @f4 0x1425cc840  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_Wallet_PurchaseResult {
 extern "C" {
     void bnet_impl_Memory_Deleter_VCCS_Wallet_PurchaseResult_BSCreationClubManager(void*);
@@ -3726,7 +3726,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_Wallet_PurchaseResult(void* ptr) {
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_Wallet_PurchaseResult
 
-// @f4 0x1425cc8a0
+// @f4 0x1425cc8a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7 {
 // src: PC_PDB_2019 0x1425cc8a0
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3779,7 +3779,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7
 
-// @f4 0x1425cc940
+// @f4 0x1425cc940  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_Wallet_PurchaseResult(void* self, void* value);
@@ -3792,7 +3792,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8
 
-// @f4 0x1425cc970
+// @f4 0x1425cc970  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcContent_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_UgcContent_BSCreationClubManager(void*);
@@ -3819,7 +3819,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_UgcContent_BSCreationClubManager(voi
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcContent_BSCreationClubManager
 
-// @f4 0x1425cc9d0
+// @f4 0x1425cc9d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_9 {
 // src: PC_PDB_2019 0x1425cc9d0
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3872,7 +3872,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_9
 
-// @f4 0x1425cca70
+// @f4 0x1425cca70  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_10 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_10(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UgcContent_BSCreationClubManager(void* self, void* value);
@@ -3885,7 +3885,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_10
 
-// @f4 0x1425ccaa0
+// @f4 0x1425ccaa0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcCreationResult_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_UgcCreationResult_BSCreationClubManager(void*);
@@ -3912,7 +3912,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_UgcCreationResult_BSCreationClubMana
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425ccb00
+// @f4 0x1425ccb00  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_11 {
 // src: PC_PDB_2019 0x1425ccb00
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -3965,7 +3965,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_11
 
-// @f4 0x1425ccba0
+// @f4 0x1425ccba0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_12 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_12(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UgcCreationResult_BSCreationClubManager(void* self, void* value);
@@ -3978,7 +3978,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_12
 
-// @f4 0x1425ccbd0
+// @f4 0x1425ccbd0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcListCategoriesResult_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_UgcListCategoriesResult_BSCreationClubManager(void*);
@@ -4005,7 +4005,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_UgcListCategoriesResult_BSCreationCl
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425ccc30
+// @f4 0x1425ccc30  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13 {
 // src: PC_PDB_2019 0x1425ccc30
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -4058,7 +4058,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13
 
-// @f4 0x1425cccd0
+// @f4 0x1425cccd0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UgcListCategoriesResult_BSCreationClubManager(void* self, void* value);
@@ -4071,7 +4071,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14
 
-// @f4 0x1425ccd00
+// @f4 0x1425ccd00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_UgcPagedContentListResult_BSCreationClubManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_UgcPagedContentListResult_BSCreationClubManager(void*);
@@ -4098,7 +4098,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_UgcPagedContentListResult_BSCreation
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425ccd60
+// @f4 0x1425ccd60  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15 {
 // src: PC_PDB_2019 0x1425ccd60
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -4151,7 +4151,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreation
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15
 
-// @f4 0x1425cce00
+// @f4 0x1425cce00  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_UgcPagedContentListResult_BSCreationClubManager(void* self, void* value);
@@ -4164,7 +4164,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16
 
-// @f4 0x1425ccef0
+// @f4 0x1425ccef0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_Balance {
 template <class T>
 inline T Take(T &slot)
@@ -4183,7 +4183,7 @@ void bnet_Callback_DefaultData_Balance(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_DefaultData_Balance
 
-// @f4 0x1425ccf40
+// @f4 0x1425ccf40  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_Catalog {
 // src: PC_PDB_2019 0x1425ccf40
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
@@ -4231,7 +4231,7 @@ void bnet_Callback_DefaultData_Catalog(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_DefaultData_Catalog
 
-// @f4 0x1425ccf90
+// @f4 0x1425ccf90  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_PurchaseResult {
 // src: PC_PDB_2019 0x1425ccf90
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
@@ -4279,7 +4279,7 @@ void bnet_Callback_DefaultData_PurchaseResult(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_DefaultData_PurchaseResult
 
-// @f4 0x1425ccfe0
+// @f4 0x1425ccfe0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_Balance {
 class RuntimeObjectForRelease {
 public:
@@ -4296,7 +4296,7 @@ void bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_Balance(RuntimeObjectForRelea
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_Balance
 
-// @f4 0x1425cd010
+// @f4 0x1425cd010  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Catalog_Item {
 class RuntimeObjectForRelease {
 public:
@@ -4313,7 +4313,7 @@ void bnet_impl_Memory_Delete_UniquePtr_VCCS_Catalog_Item(RuntimeObjectForRelease
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Catalog_Item
 
-// @f4 0x1425cd040
+// @f4 0x1425cd040  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_PurchaseResult {
 class RuntimeObjectForRelease {
 public:
@@ -4330,7 +4330,7 @@ void bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_PurchaseResult(RuntimeObjectF
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_VCCS_Wallet_PurchaseResult
 
-// @f4 0x1425cd070
+// @f4 0x1425cd070  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_bnet_std_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4347,7 +4347,7 @@ void bnet_impl_Memory_Delete_bnet_std_BSCreationClubManager(RuntimeObjectForRele
 }
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_std_BSCreationClubManager
 
-// @f4 0x1425cd0a0
+// @f4 0x1425cd0a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UgcContent_25_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4364,7 +4364,7 @@ void bnet_impl_Memory_Delete_UgcContent_25_BSCreationClubManager(RuntimeObjectFo
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UgcContent_25_BSCreationClubManager
 
-// @f4 0x1425cd0d0
+// @f4 0x1425cd0d0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_VCCS_Wallet_Balance_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4381,7 +4381,7 @@ void bnet_impl_Memory_Delete_VCCS_Wallet_Balance_BSCreationClubManager(RuntimeOb
 }
 }   // namespace ns_bnet_impl_Memory_Delete_VCCS_Wallet_Balance_BSCreationClubManager
 
-// @f4 0x1425cd100
+// @f4 0x1425cd100  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_VCCS_Catalog_Item_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4398,7 +4398,7 @@ void bnet_impl_Memory_Delete_VCCS_Catalog_Item_BSCreationClubManager(RuntimeObje
 }
 }   // namespace ns_bnet_impl_Memory_Delete_VCCS_Catalog_Item_BSCreationClubManager
 
-// @f4 0x1425cd130
+// @f4 0x1425cd130  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_VCCS_Wallet_PurchaseResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4415,7 +4415,7 @@ void bnet_impl_Memory_Delete_VCCS_Wallet_PurchaseResult_BSCreationClubManager(Ru
 }
 }   // namespace ns_bnet_impl_Memory_Delete_VCCS_Wallet_PurchaseResult_BSCreationClubManager
 
-// @f4 0x1425cd160
+// @f4 0x1425cd160  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UgcContent_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4432,7 +4432,7 @@ void bnet_impl_Memory_Delete_UgcContent_BSCreationClubManager(RuntimeObjectForRe
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UgcContent_BSCreationClubManager
 
-// @f4 0x1425cd190
+// @f4 0x1425cd190  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UgcCreationResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4449,7 +4449,7 @@ void bnet_impl_Memory_Delete_UgcCreationResult_BSCreationClubManager(RuntimeObje
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425cd1c0
+// @f4 0x1425cd1c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UgcListCategoriesResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4466,7 +4466,7 @@ void bnet_impl_Memory_Delete_UgcListCategoriesResult_BSCreationClubManager(Runti
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425cd1f0
+// @f4 0x1425cd1f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UgcPagedContentListResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4483,7 +4483,7 @@ void bnet_impl_Memory_Delete_UgcPagedContentListResult_BSCreationClubManager(Run
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425cd220
+// @f4 0x1425cd220  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_Balance {
 class RuntimeObjectForRelease {
 public:
@@ -4500,7 +4500,7 @@ void bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_Balance(RuntimeObjectForRele
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_Balance
 
-// @f4 0x1425cd250
+// @f4 0x1425cd250  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Catalog_Item {
 class RuntimeObjectForRelease {
 public:
@@ -4517,7 +4517,7 @@ void bnet_impl_Memory_Deleter_UniquePtr_VCCS_Catalog_Item(RuntimeObjectForReleas
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Catalog_Item
 
-// @f4 0x1425cd280
+// @f4 0x1425cd280  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_PurchaseResult {
 class RuntimeObjectForRelease {
 public:
@@ -4534,7 +4534,7 @@ void bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_PurchaseResult(RuntimeObject
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_PurchaseResult
 
-// @f4 0x1425cd2b0
+// @f4 0x1425cd2b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_bnet_std_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4551,7 +4551,7 @@ void bnet_impl_Memory_Deleter_bnet_std_BSCreationClubManager(RuntimeObjectForRel
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_BSCreationClubManager
 
-// @f4 0x1425cd2e0
+// @f4 0x1425cd2e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UgcContent_25_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4568,7 +4568,7 @@ void bnet_impl_Memory_Deleter_UgcContent_25_BSCreationClubManager(RuntimeObjectF
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UgcContent_25_BSCreationClubManager
 
-// @f4 0x1425cd310
+// @f4 0x1425cd310  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_VCCS_Wallet_Balance_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4585,7 +4585,7 @@ void bnet_impl_Memory_Deleter_VCCS_Wallet_Balance_BSCreationClubManager(RuntimeO
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_VCCS_Wallet_Balance_BSCreationClubManager
 
-// @f4 0x1425cd340
+// @f4 0x1425cd340  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_VCCS_Catalog_Item_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4602,7 +4602,7 @@ void bnet_impl_Memory_Deleter_VCCS_Catalog_Item_BSCreationClubManager(RuntimeObj
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_VCCS_Catalog_Item_BSCreationClubManager
 
-// @f4 0x1425cd370
+// @f4 0x1425cd370  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_VCCS_Wallet_PurchaseResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4619,7 +4619,7 @@ void bnet_impl_Memory_Deleter_VCCS_Wallet_PurchaseResult_BSCreationClubManager(R
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_VCCS_Wallet_PurchaseResult_BSCreationClubManager
 
-// @f4 0x1425cd3a0
+// @f4 0x1425cd3a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UgcContent_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4636,7 +4636,7 @@ void bnet_impl_Memory_Deleter_UgcContent_BSCreationClubManager(RuntimeObjectForR
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UgcContent_BSCreationClubManager
 
-// @f4 0x1425cd3d0
+// @f4 0x1425cd3d0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UgcCreationResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4653,7 +4653,7 @@ void bnet_impl_Memory_Deleter_UgcCreationResult_BSCreationClubManager(RuntimeObj
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425cd400
+// @f4 0x1425cd400  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UgcListCategoriesResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4670,7 +4670,7 @@ void bnet_impl_Memory_Deleter_UgcListCategoriesResult_BSCreationClubManager(Runt
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425cd430
+// @f4 0x1425cd430  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UgcPagedContentListResult_BSCreationClubManager {
 class RuntimeObjectForRelease {
 public:
@@ -4687,7 +4687,7 @@ void bnet_impl_Memory_Deleter_UgcPagedContentListResult_BSCreationClubManager(Ru
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425cd490
+// @f4 0x1425cd490  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_BSCreationClubManager {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
@@ -4718,7 +4718,7 @@ bnet::ClubCallback* bnet_impl_Memory_New_BSPlatform_BSCreationClubManager(const 
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_BSCreationClubManager
 
-// @f4 0x1425cd510
+// @f4 0x1425cd510  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_BSCreationClubManager_2 {
 namespace BSPlatform
 {
@@ -4844,7 +4844,7 @@ BoundCreationCallback* Memory::New<BoundCreationCallback, BoundCreationCallback>
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_BSCreationClubManager_2
 
-// @f4 0x1425cd5b0
+// @f4 0x1425cd5b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager {
 // src: placeholder name bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager (the real member is a CallbackBind<...>::Clone of a large template)
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -4875,7 +4875,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager
 
-// @f4 0x1425cd630
+// @f4 0x1425cd630  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_2 {
 namespace BSPlatform
 {
@@ -5019,7 +5019,7 @@ BoundContentCallback* Memory::New<BoundContentCallback, BoundContentCallback>(Bo
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_2
 
-// @f4 0x1425cd6e0
+// @f4 0x1425cd6e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3 {
 // src: PC_PDB_2019 0x1425cd6e0
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5050,7 +5050,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3
 
-// @f4 0x1425cd760
+// @f4 0x1425cd760  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5118,7 +5118,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4
 
-// @f4 0x1425cd810
+// @f4 0x1425cd810  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5 {
 // src: PC_PDB_2019 0x1425cd810
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5149,7 +5149,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5
 
-// @f4 0x1425cd890
+// @f4 0x1425cd890  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5217,7 +5217,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6
 
-// @f4 0x1425cd940
+// @f4 0x1425cd940  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7 {
 // src: PC_PDB_2019 0x1425cd940
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5248,7 +5248,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7
 
-// @f4 0x1425cd9c0
+// @f4 0x1425cd9c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
@@ -5339,7 +5339,7 @@ bnet::BoundPurchaseCallback* bnet_impl_Memory_New_CallbackBind_Callback_UniquePt
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8
 
-// @f4 0x1425cda70
+// @f4 0x1425cda70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_9 {
 // src: PC_PDB_2019 0x1425cda70
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5370,7 +5370,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_9
 
-// @f4 0x1425cdaf0
+// @f4 0x1425cdaf0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_10 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5438,7 +5438,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_10
 
-// @f4 0x1425cdba0
+// @f4 0x1425cdba0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_11 {
 // src: PC_PDB_2019 0x1425cdba0
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5469,7 +5469,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_11
 
-// @f4 0x1425cdc20
+// @f4 0x1425cdc20  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_12 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5537,7 +5537,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_12
 
-// @f4 0x1425cdcd0
+// @f4 0x1425cdcd0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13 {
 // src: PC_PDB_2019 0x1425cdcd0
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5568,7 +5568,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13
 
-// @f4 0x1425cdd50
+// @f4 0x1425cdd50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5636,7 +5636,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14
 
-// @f4 0x1425cde00
+// @f4 0x1425cde00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15 {
 // src: PC_PDB_2019 0x1425cde00
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -5667,7 +5667,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationCl
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15
 
-// @f4 0x1425cde80
+// @f4 0x1425cde80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -5735,7 +5735,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16
 
-// @f4 0x1425cdf50
+// @f4 0x1425cdf50  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_4aaef91c {
 uint32_t ArrayPartitionRecursive_lambda_4aaef91c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_4aaef91c(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -5757,7 +5757,7 @@ void QuickSort_lambda_4aaef91c(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_lambda_4aaef91c
 
-// @f4 0x1425cdfd0
+// @f4 0x1425cdfd0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_bnet_std_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425cdfd0
 namespace bnet_std {
@@ -5845,7 +5845,7 @@ template UniquePtr<VoidHttpResponseCallback> UniquePtr<VoidHttpResponseCallbackB
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_BSCreationClubManager
 
-// @f4 0x1425ce000
+// @f4 0x1425ce000  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSCreationClubManager {
 struct Request;
 // The completion callback.
@@ -5865,7 +5865,7 @@ Request* Request::bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSCreationClubM
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSCreationClubManager
 
-// @f4 0x1425ce030
+// @f4 0x1425ce030  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_UgcContent_25_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce030
 namespace BSPlatform {
@@ -5961,7 +5961,7 @@ template UniquePtr<UgcContentCallback> UniquePtr<UgcContentCallbackBind>::Static
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcContent_25_BSCreationClubManager
 
-// @f4 0x1425ce060
+// @f4 0x1425ce060  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSCreationClubManager {
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_UgcContent[];
 void bnet_UniquePtr_StaticCast_UgcContent_25_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
@@ -5973,7 +5973,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSCreationClubManager(
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSCreationClubManager
 
-// @f4 0x1425ce090
+// @f4 0x1425ce090  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce090
 namespace BSPlatform {
@@ -6063,7 +6063,7 @@ template UniquePtr<BalanceCallback> UniquePtr<BalanceCallbackBind>::StaticCast<B
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager
 
-// @f4 0x1425ce0c0
+// @f4 0x1425ce0c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_Balance[];
 void bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
@@ -6075,7 +6075,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubMa
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager
 
-// @f4 0x1425ce0f0
+// @f4 0x1425ce0f0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce0f0
 namespace BSPlatform {
@@ -6165,7 +6165,7 @@ template UniquePtr<ItemCallback> UniquePtr<ItemCallbackBind>::StaticCast<ItemCal
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BSCreationClubManager
 
-// @f4 0x1425ce120
+// @f4 0x1425ce120  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager {
 void bnet_impl_Memory_Deleter_UniquePtr_VCCS_Catalog_Item();
 void bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BSCreationClubManager(void *object, void *argument, void (*callback)(), void *context, int flags);
@@ -6177,7 +6177,7 @@ void *bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubMana
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager
 
-// @f4 0x1425ce150
+// @f4 0x1425ce150  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce150
 namespace BSPlatform {
@@ -6267,7 +6267,7 @@ template UniquePtr<PurchaseResultCallback> UniquePtr<PurchaseResultCallbackBind>
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager
 
-// @f4 0x1425ce180
+// @f4 0x1425ce180  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_VCCS_Wallet_PurchaseResult[];
 void bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
@@ -6279,7 +6279,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreatio
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager
 
-// @f4 0x1425ce1b0
+// @f4 0x1425ce1b0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager {
 namespace BSPlatform { class BSCreationClubManager; }
 namespace bnet {
@@ -6328,7 +6328,7 @@ UniquePtr<CbT> UniquePtr<BindT>::StaticCast<CbT, BindT>(UniquePtr<BindT>&& ptr, 
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager
 
-// @f4 0x1425ce1e0
+// @f4 0x1425ce1e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcContent[];
 void bnet_UniquePtr_StaticCast_UgcContent_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -6338,7 +6338,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcContent_BSCreationClubManager(voi
     return self;
 }
 
-// @f4 0x1425ce210
+// @f4 0x1425ce210  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce210
 namespace BSPlatform {
@@ -6423,7 +6423,7 @@ template UniquePtr<UgcCreationCallback> UniquePtr<UgcCreationCallbackBind>::Stat
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425ce240
+// @f4 0x1425ce240  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcCreationResult[];
 void bnet_UniquePtr_StaticCast_UgcCreationResult_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -6433,7 +6433,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcCreationResult_BSCreationClubMana
     return self;
 }
 
-// @f4 0x1425ce270
+// @f4 0x1425ce270  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce270
 namespace BSPlatform {
@@ -6518,7 +6518,7 @@ template UniquePtr<UgcListCategoriesCallback> UniquePtr<UgcListCategoriesCallbac
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425ce2a0
+// @f4 0x1425ce2a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcListCategoriesResult[];
 void bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
@@ -6530,7 +6530,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationCl
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425ce2d0
+// @f4 0x1425ce2d0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BSCreationClubManager {
 // src: PC_PDB_2019 0x1425ce2d0
 namespace BSPlatform {
@@ -6615,7 +6615,7 @@ template UniquePtr<UgcPagedContentListCallback> UniquePtr<UgcPagedContentListCal
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425ce300
+// @f4 0x1425ce300  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager {
 extern const char bnet_impl_Memory_Deleter_UniquePtr_UgcPagedContentListResult[];
 void bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BSCreationClubManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
@@ -6627,7 +6627,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreation
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425ce330
+// @f4 0x1425ce330  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0334f482 {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6663,7 +6663,7 @@ Element* std_Allocate_lambda_0334f482(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_0334f482
 
-// @f4 0x1425ce3a0
+// @f4 0x1425ce3a0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_07bd1a2a {
 // std_Allocate_lambda_07bd1a2a: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6700,7 +6700,7 @@ Item* std_Allocate_lambda_07bd1a2a(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_07bd1a2a
 
-// @f4 0x1425ce410
+// @f4 0x1425ce410  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0bac696f {
 // std_Allocate_lambda_0bac696f: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6737,7 +6737,7 @@ Item* std_Allocate_lambda_0bac696f(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_0bac696f
 
-// @f4 0x1425ce480
+// @f4 0x1425ce480  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0fb5607c {
 struct MemoryManager;
 struct AllocatedEntry;
@@ -6771,7 +6771,7 @@ AllocatedEntry* std_Allocate_lambda_0fb5607c(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_0fb5607c
 
-// @f4 0x1425ce4f0
+// @f4 0x1425ce4f0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_19d063ef {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6793,7 +6793,7 @@ void* std_Allocate_lambda_19d063ef(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_19d063ef
 
-// @f4 0x1425ce560
+// @f4 0x1425ce560  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_4af6dde3 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6815,7 +6815,7 @@ void* std_Allocate_lambda_4af6dde3(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_4af6dde3
 
-// @f4 0x1425ce5d0
+// @f4 0x1425ce5d0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_5168267b {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6837,7 +6837,7 @@ void* std_Allocate_lambda_5168267b(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_5168267b
 
-// @f4 0x1425ce640
+// @f4 0x1425ce640  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_5e1d7808 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -6859,7 +6859,7 @@ void* std_Allocate_lambda_5e1d7808(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_5e1d7808
 
-// @f4 0x1425ce6b0
+// @f4 0x1425ce6b0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_686312c7 {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -6899,7 +6899,7 @@ bad_alloc:
 }
 }   // namespace ns_std_Allocate_lambda_686312c7
 
-// @f4 0x1425ce720
+// @f4 0x1425ce720  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_72b2a867 {
 struct MemoryManager;
 struct CallableStorage
@@ -6937,7 +6937,7 @@ CallableStorage* std_Allocate_lambda_72b2a867(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_72b2a867
 
-// @f4 0x1425ce790
+// @f4 0x1425ce790  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_7f629fda {
 // std_Allocate_lambda_7f629fda: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6974,7 +6974,7 @@ Item* std_Allocate_lambda_7f629fda(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_7f629fda
 
-// @f4 0x1425ce800
+// @f4 0x1425ce800  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_95f5adb3 {
 // std_Allocate_lambda_95f5adb3: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -7011,7 +7011,7 @@ Item* std_Allocate_lambda_95f5adb3(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_95f5adb3
 
-// @f4 0x1425ce870
+// @f4 0x1425ce870  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_a48f425a {
 // std_Allocate_lambda_a48f425a: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -7048,7 +7048,7 @@ Item* std_Allocate_lambda_a48f425a(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_a48f425a
 
-// @f4 0x1425ce8e0
+// @f4 0x1425ce8e0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_a4dff8ae {
 // std_Allocate_lambda_a4dff8ae: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -7085,7 +7085,7 @@ Item* std_Allocate_lambda_a4dff8ae(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_a4dff8ae
 
-// @f4 0x1425ce950
+// @f4 0x1425ce950  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_a9ebd384 {
 // std_Allocate_lambda_a9ebd384: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -7122,7 +7122,7 @@ Item* std_Allocate_lambda_a9ebd384(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_a9ebd384
 
-// @f4 0x1425ce9c0
+// @f4 0x1425ce9c0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_ac270bf7 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7144,7 +7144,7 @@ void* std_Allocate_lambda_ac270bf7(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_ac270bf7
 
-// @f4 0x1425cea30
+// @f4 0x1425cea30  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_d0a2a575 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7166,7 +7166,7 @@ void* std_Allocate_lambda_d0a2a575(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_d0a2a575
 
-// @f4 0x1425ceaa0
+// @f4 0x1425ceaa0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_e3889e3f {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7188,7 +7188,7 @@ void* std_Allocate_lambda_e3889e3f(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_e3889e3f
 
-// @f4 0x1425ceb10
+// @f4 0x1425ceb10  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_f0b55f18 {
 // std_Allocate_lambda_f0b55f18: allocates room for a_count 56-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -7229,7 +7229,7 @@ Item* std_Allocate_lambda_f0b55f18(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_f0b55f18
 
-// @f4 0x1425ceb80
+// @f4 0x1425ceb80  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_fe01bf3e {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7251,7 +7251,7 @@ void* std_Allocate_lambda_fe01bf3e(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_fe01bf3e
 
-// @f4 0x1425cede0
+// @f4 0x1425cede0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_0334f482 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7277,7 +7277,7 @@ void std_Func_class_Do_alloc_lambda_0334f482(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_0334f482
 
-// @f4 0x1425ceec0
+// @f4 0x1425ceec0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_0fb5607c {
 namespace BSPlatform
 {
@@ -7423,7 +7423,7 @@ void CreationListFuncClass::std_Func_class_Do_alloc_lambda_0fb5607c(CreationList
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_0fb5607c
 
-// @f4 0x1425cef90
+// @f4 0x1425cef90  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_19d063ef {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7449,7 +7449,7 @@ void std_Func_class_Do_alloc_lambda_19d063ef(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_19d063ef
 
-// @f4 0x1425cf010
+// @f4 0x1425cf010  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_4af6dde3 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7475,7 +7475,7 @@ void std_Func_class_Do_alloc_lambda_4af6dde3(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_4af6dde3
 
-// @f4 0x1425cf090
+// @f4 0x1425cf090  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_5168267b {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7501,7 +7501,7 @@ void std_Func_class_Do_alloc_lambda_5168267b(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_5168267b
 
-// @f4 0x1425cf110
+// @f4 0x1425cf110  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_5e1d7808 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -7540,7 +7540,7 @@ void std_Func_class_Do_alloc_lambda_5e1d7808(Callback* callback, const CallbackC
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_5e1d7808
 
-// @f4 0x1425cf1c0
+// @f4 0x1425cf1c0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_72b2a867 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7566,7 +7566,7 @@ void std_Func_class_Do_alloc_lambda_72b2a867(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_72b2a867
 
-// @f4 0x1425cf330
+// @f4 0x1425cf330  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_ac270bf7 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7592,7 +7592,7 @@ void std_Func_class_Do_alloc_lambda_ac270bf7(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_ac270bf7
 
-// @f4 0x1425cf3b0
+// @f4 0x1425cf3b0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_d0a2a575 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7618,7 +7618,7 @@ void std_Func_class_Do_alloc_lambda_d0a2a575(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_d0a2a575
 
-// @f4 0x1425cf430
+// @f4 0x1425cf430  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_e3889e3f {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7644,7 +7644,7 @@ void std_Func_class_Do_alloc_lambda_e3889e3f(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_e3889e3f
 
-// @f4 0x1425cf4b0
+// @f4 0x1425cf4b0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_f0b55f18 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -7735,7 +7735,7 @@ void std_Func_class_Do_alloc_lambda_f0b55f18(Callback* callback, EntitlementCapt
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_f0b55f18
 
-// @f4 0x1425cf570
+// @f4 0x1425cf570  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_fe01bf3e {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7761,7 +7761,7 @@ void std_Func_class_Do_alloc_lambda_fe01bf3e(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_fe01bf3e
 
-// @f4 0x1425cf5f0
+// @f4 0x1425cf5f0  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_0334f482 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7787,7 +7787,7 @@ void std_Func_class_Reset_lambda_0334f482(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_0334f482
 
-// @f4 0x1425cf6e0
+// @f4 0x1425cf6e0  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_19d063ef {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7813,7 +7813,7 @@ void std_Func_class_Reset_lambda_19d063ef(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_19d063ef
 
-// @f4 0x1425cf760
+// @f4 0x1425cf760  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_4af6dde3 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7839,7 +7839,7 @@ void std_Func_class_Reset_lambda_4af6dde3(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_4af6dde3
 
-// @f4 0x1425cf7e0
+// @f4 0x1425cf7e0  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_5168267b {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7865,7 +7865,7 @@ void std_Func_class_Reset_lambda_5168267b(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_5168267b
 
-// @f4 0x1425cf860
+// @f4 0x1425cf860  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_5e1d7808 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -7891,7 +7891,7 @@ void std_Func_class_Reset_lambda_5e1d7808(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_5e1d7808
 
-// @f4 0x1425cf910
+// @f4 0x1425cf910  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_72b2a867 {
 namespace std
 {
@@ -7944,7 +7944,7 @@ void CreationCallbackFunction::std_Func_class_Reset_lambda_72b2a867(const Creati
 }
 }   // namespace ns_std_Func_class_Reset_lambda_72b2a867
 
-// @f4 0x1425cfa80
+// @f4 0x1425cfa80  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_ac270bf7 {
 struct ContentRequest;
 struct ResultReceiver;
@@ -7993,7 +7993,7 @@ void std_Func_class_Reset_lambda_ac270bf7(CallbackStorage* storage, const Callba
 }
 }   // namespace ns_std_Func_class_Reset_lambda_ac270bf7
 
-// @f4 0x1425cfb00
+// @f4 0x1425cfb00  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_d0a2a575 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8019,7 +8019,7 @@ void std_Func_class_Reset_lambda_d0a2a575(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_d0a2a575
 
-// @f4 0x1425cfb80
+// @f4 0x1425cfb80  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_e3889e3f {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8045,7 +8045,7 @@ void std_Func_class_Reset_lambda_e3889e3f(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_e3889e3f
 
-// @f4 0x1425cfc10
+// @f4 0x1425cfc10  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_fe01bf3e {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8071,7 +8071,7 @@ void std_Func_class_Reset_lambda_fe01bf3e(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_fe01bf3e
 
-// @f4 0x1425cfc90
+// @f4 0x1425cfc90  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_0334f482 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8097,7 +8097,7 @@ void std_Func_class_Reset_alloc_lambda_0334f482(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_0334f482
 
-// @f4 0x1425cfd80
+// @f4 0x1425cfd80  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_19d063ef {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8123,7 +8123,7 @@ void std_Func_class_Reset_alloc_lambda_19d063ef(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_19d063ef
 
-// @f4 0x1425cfe00
+// @f4 0x1425cfe00  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_4af6dde3 {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -8167,7 +8167,7 @@ void ResetCreationListFunction(CreationListFunction* function, const CreationLis
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_4af6dde3
 
-// @f4 0x1425cfe80
+// @f4 0x1425cfe80  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_5168267b {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8193,7 +8193,7 @@ void std_Func_class_Reset_alloc_lambda_5168267b(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_5168267b
 
-// @f4 0x1425cff00
+// @f4 0x1425cff00  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_5e1d7808 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8219,7 +8219,7 @@ void std_Func_class_Reset_alloc_lambda_5e1d7808(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_5e1d7808
 
-// @f4 0x1425cffb0
+// @f4 0x1425cffb0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_72b2a867 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8245,7 +8245,7 @@ void std_Func_class_Reset_alloc_lambda_72b2a867(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_72b2a867
 
-// @f4 0x1425d0120
+// @f4 0x1425d0120  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_ac270bf7 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8271,7 +8271,7 @@ void std_Func_class_Reset_alloc_lambda_ac270bf7(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_ac270bf7
 
-// @f4 0x1425d01a0
+// @f4 0x1425d01a0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_d0a2a575 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8297,7 +8297,7 @@ void std_Func_class_Reset_alloc_lambda_d0a2a575(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_d0a2a575
 
-// @f4 0x1425d0220
+// @f4 0x1425d0220  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_e3889e3f {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -8323,7 +8323,7 @@ void std_Func_class_Reset_alloc_lambda_e3889e3f(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_e3889e3f
 
-// @f4 0x1425d02b0
+// @f4 0x1425d02b0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_fe01bf3e {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -8434,7 +8434,7 @@ CreationClubCallbackClosure::CreationClubCallbackClosure(const CreationClubCallb
 }
 }   // namespace ns_BSCreationClubManager_lambda_f0b55f18_ctor_2
 
-// @f4 0x1425d0f80
+// @f4 0x1425d0f80  bsplatform/BSAsyncRequest.h:167
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_uint {
 #define _VARIADIC_MAX 10
@@ -8520,7 +8520,7 @@ template class BSPlatform::BSAsyncRequest<std::function<void (BSPlatform::BNetRe
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_uint
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425d2120
+// @f4 0x1425d2120  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_UgcPagedContentListResult_BSCreationClubManager {
 extern "C" extern const void* bnet_CallbackBind_vftable_UgcPagedContentListResult_BSCreationClubManager[];
 
@@ -8542,7 +8542,7 @@ Obj* bnet_CallbackBind_ctor_UgcPagedContentListResult_BSCreationClubManager(Obj*
 }
 }   // namespace ns_bnet_CallbackBind_ctor_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d2200
+// @f4 0x1425d2200  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_bnet_std_void_t_BSCreationClubManager {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8566,7 +8566,7 @@ Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSCreationClubManager(Pair* self, void
 }
 }   // namespace ns_bnet_UniquePtr_ctor_bnet_std_void_t_BSCreationClubManager
 
-// @f4 0x1425d2250
+// @f4 0x1425d2250  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8590,7 +8590,7 @@ Pair* bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseI
 }
 }   // namespace ns_bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d22a0
+// @f4 0x1425d22a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_Balance {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8614,7 +8614,7 @@ Pair* bnet_UniquePtr_ctor_Balance(Pair* self, void* ptr, void* deleter) {
 }
 }   // namespace ns_bnet_UniquePtr_ctor_Balance
 
-// @f4 0x1425d22f0
+// @f4 0x1425d22f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_Catalog {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8638,7 +8638,7 @@ Pair* bnet_UniquePtr_ctor_Catalog(Pair* self, void* ptr, void* deleter) {
 }
 }   // namespace ns_bnet_UniquePtr_ctor_Catalog
 
-// @f4 0x1425d2340
+// @f4 0x1425d2340  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_PurchaseResult {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8662,7 +8662,7 @@ Pair* bnet_UniquePtr_ctor_PurchaseResult(Pair* self, void* ptr, void* deleter) {
 }
 }   // namespace ns_bnet_UniquePtr_ctor_PurchaseResult
 
-// @f4 0x1425d2390
+// @f4 0x1425d2390  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcContent_BSCreationClubManager {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8686,7 +8686,7 @@ Pair* bnet_UniquePtr_ctor_UgcContent_BSCreationClubManager(Pair* self, void* ptr
 }
 }   // namespace ns_bnet_UniquePtr_ctor_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d23e0
+// @f4 0x1425d23e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcCreationResult_BSCreationClubManager {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8710,7 +8710,7 @@ Pair* bnet_UniquePtr_ctor_UgcCreationResult_BSCreationClubManager(Pair* self, vo
 }
 }   // namespace ns_bnet_UniquePtr_ctor_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d2430
+// @f4 0x1425d2430  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcListCategoriesResult_BSCreationClubManager {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -8734,7 +8734,7 @@ Pair* bnet_UniquePtr_ctor_UgcListCategoriesResult_BSCreationClubManager(Pair* se
 }
 }   // namespace ns_bnet_UniquePtr_ctor_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d2480
+// @f4 0x1425d2480  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager {
 // bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager: initialises a unique pointer holder from a pointer and its deleter, asserting
 // (and breaking into the debugger when the assert handler asks) that a non-null pointer comes
@@ -8764,7 +8764,7 @@ UniquePtrHolder* UniquePtrHolder::bnet_UniquePtr_ctor_UgcPagedContentListResult_
 }
 }   // namespace ns_bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d25e0
+// @f4 0x1425d25e0  VC/xrefwrap:409
 namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_Callable_obj_BSCreationClubManager {
 struct Base
 {
@@ -8803,7 +8803,7 @@ Holder::Holder(const Holder &_Right) : func(_Right.func), tail(_Right.tail)
 }
 }   // namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_Callable_obj_BSCreationClubManager
 
-// @f4 0x1425d2640
+// @f4 0x1425d2640  VC/xrefwrap:404
 namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_Callable_obj_BSCreationClubManager_2 {
 
 struct FunctionImpl
@@ -8851,7 +8851,7 @@ Holder* std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager(Holder* d
 
 }   // namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_Callable_obj_BSCreationClubManager_2
 
-// @f4 0x1425d2960
+// @f4 0x1425d2960  VC/xrefwrap:409
 namespace ns_std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManager {
 struct Base
 {
@@ -8899,7 +8899,7 @@ Outer *std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManage
 }
 }   // namespace ns_std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManager
 
-// @f4 0x1425d29c0
+// @f4 0x1425d29c0  VC/xrefwrap:404
 // src: PC_PDB_2019 0x1425d29c0
 // BSPlatform/BSCreationClubManager.cpp: copy constructor of the std::function wrapper
 // (std::_Callable_obj) around a lambda that captures a pointer and a std::function.
@@ -8925,7 +8925,7 @@ std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManager_2::st
 {
 }
 
-// @f4 0x1425d2b00
+// @f4 0x1425d2b00  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_5 {
 
 namespace BSPlatform {
@@ -8969,7 +8969,7 @@ std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2::s
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_5
 
-// @f4 0x1425d2d40
+// @f4 0x1425d2d40  VC/functional:239
 namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_6 {
 // src: PC_PDB_2019 0x1425d2d40
 
@@ -8997,7 +8997,7 @@ _Func_impl::_Func_impl(Lambda_f0b55f18912cae1fd1caa24112611e2d&& _Val, void* _Ax
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_6
 
-// @f4 0x1425d31e0
+// @f4 0x1425d31e0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcCreationInfo.h:161
 namespace ns_bnet_UgcCreationInfo_ctor_BSCreationClubManager {
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void *);
 extern const char *bnet_LanguageEnumToString(int language);
@@ -9437,7 +9437,7 @@ void BSPlatform_BSAsyncRequest_dtor_int(BSPlatform::BSAsyncRequestDerived *self)
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_dtor_int
 
-// @f4 0x1425d36f0
+// @f4 0x1425d36f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_dtor {
 namespace bnet { namespace VCCS { namespace Fulfillment { enum EntitlementId { EntitlementId_dummy }; } } }
 
@@ -9472,7 +9472,7 @@ BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::~BSTArr
 template class BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1425d3730
+// @f4 0x1425d3730  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:107
 namespace ns_bnet_Callback_dtor_Balance {
 
 struct Callback : public CallbackBase {
@@ -9488,7 +9488,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_Callback_dtor_Balance
 
-// @f4 0x1425d3780
+// @f4 0x1425d3780  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:107
 namespace ns_bnet_Callback_dtor_Catalog {
 
 struct Callback : public CallbackBase {
@@ -9504,7 +9504,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_Callback_dtor_Catalog
 
-// @f4 0x1425d37d0
+// @f4 0x1425d37d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:107
 namespace ns_bnet_Callback_dtor_PurchaseResult {
 
 struct Callback : public CallbackBase {
@@ -9520,7 +9520,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_Callback_dtor_PurchaseResult
 
-// @f4 0x1425d3820
+// @f4 0x1425d3820  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9532,7 +9532,7 @@ void bnet_CallbackBind_dtor_BSCreationClubManager(void* self)
     *(void**)self = bnet_BaseCallback_vftable;
 }
 
-// @f4 0x1425d3830
+// @f4 0x1425d3830  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 
 struct Callback : public CallbackBase {
@@ -9548,7 +9548,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d3880
+// @f4 0x1425d3880  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_Balance {
 
 struct Callback : public CallbackBase {
@@ -9564,7 +9564,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_Balance
 
-// @f4 0x1425d38d0
+// @f4 0x1425d38d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_Catalog {
 
 struct Callback : public CallbackBase {
@@ -9580,7 +9580,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_Catalog
 
-// @f4 0x1425d3920
+// @f4 0x1425d3920  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_Wallet_PurchaseResult {
 
 struct Callback : public CallbackBase {
@@ -9596,7 +9596,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_Wallet_PurchaseResult
 
-// @f4 0x1425d3970
+// @f4 0x1425d3970  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_UgcContent_BSCreationClubManager {
 
 struct Callback : public CallbackBase {
@@ -9612,7 +9612,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d39c0
+// @f4 0x1425d39c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_UgcCreationResult_BSCreationClubManager {
 
 struct Callback : public CallbackBase {
@@ -9628,7 +9628,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d3a10
+// @f4 0x1425d3a10  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_UgcListCategoriesResult_BSCreationClubManager {
 
 struct Callback : public CallbackBase {
@@ -9644,7 +9644,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d3a60
+// @f4 0x1425d3a60  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:52
 namespace ns_bnet_CallbackBind_dtor_UgcPagedContentListResult_BSCreationClubManager {
 
 struct Callback : public CallbackBase {
@@ -9660,7 +9660,7 @@ Callback::~Callback() {
 }
 }   // namespace ns_bnet_CallbackBind_dtor_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d3ab0
+// @f4 0x1425d3ab0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo {
 void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
@@ -9671,7 +9671,7 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot
 }
 }   // namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo
 
-// @f4 0x1425d3af0
+// @f4 0x1425d3af0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo {
 struct CallbackResource
 {
@@ -9689,7 +9689,7 @@ void CallbackResource::bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo()
 }
 }   // namespace ns_bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo
 
-// @f4 0x1425d3b30
+// @f4 0x1425d3b30  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo {
 void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
@@ -9700,7 +9700,7 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlo
 }
 }   // namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo
 
-// @f4 0x1425d3b70
+// @f4 0x1425d3b70  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9709,7 +9709,7 @@ void bnet_UniquePtr_dtor_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x1425d3bb0
+// @f4 0x1425d3bb0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_UgcContent_25_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9718,7 +9718,7 @@ void bnet_UniquePtr_dtor_UgcContent_25_BSCreationClubManager(CallbackSlot* slot)
   slot->context = 0;
 }
 
-// @f4 0x1425d3bf0
+// @f4 0x1425d3bf0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9727,7 +9727,7 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot*
   slot->context = 0;
 }
 
-// @f4 0x1425d3c30
+// @f4 0x1425d3c30  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9736,7 +9736,7 @@ void bnet_UniquePtr_dtor_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* s
   slot->context = 0;
 }
 
-// @f4 0x1425d3c70
+// @f4 0x1425d3c70  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9745,7 +9745,7 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_BSCreationClubManager(Callba
   slot->context = 0;
 }
 
-// @f4 0x1425d3cb0
+// @f4 0x1425d3cb0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_UgcContent_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9754,7 +9754,7 @@ void bnet_UniquePtr_dtor_UgcContent_BSCreationClubManager(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x1425d3cf0
+// @f4 0x1425d3cf0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_UgcCreationResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9763,7 +9763,7 @@ void bnet_UniquePtr_dtor_UgcCreationResult_BSCreationClubManager(CallbackSlot* s
   slot->context = 0;
 }
 
-// @f4 0x1425d3d30
+// @f4 0x1425d3d30  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9772,7 +9772,7 @@ void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSCreationClubManager(CallbackS
   slot->context = 0;
 }
 
-// @f4 0x1425d3d70
+// @f4 0x1425d3d70  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9781,7 +9781,7 @@ void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSCreationClubManager(Callbac
   slot->context = 0;
 }
 
-// @f4 0x1425d3db0
+// @f4 0x1425d3db0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9790,7 +9790,7 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_dtor(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x1425d3df0
+// @f4 0x1425d3df0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_bnet_VCCS_Catalog_Item_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9799,7 +9799,7 @@ void bnet_UniquePtr_bnet_VCCS_Catalog_Item_dtor(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x1425d3e30
+// @f4 0x1425d3e30  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -9910,7 +9910,7 @@ extern "C" void std_Callable_obj_lambda_f0b55f18_0_dtor(void* self)
     }
 }
 
-// @f4 0x1425d3fb0
+// @f4 0x1425d3fb0  VC/functional:148
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9922,7 +9922,7 @@ void std_Func_base_dtor_uint(void* self)
     *(void**)self = std_Func_base_vftable_BSTArray_uint;
 }
 
-// @f4 0x1425d3fc0
+// @f4 0x1425d3fc0  VC/functional:148
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9934,7 +9934,7 @@ void std_Func_base_dtor_BSTArray_BSCreation(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
 }
 
-// @f4 0x1425d3fd0
+// @f4 0x1425d3fd0  VC/functional:148
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9946,7 +9946,7 @@ void std_Func_base_dtor_BSPlatform_BSCreation(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_18;
 }
 
-// @f4 0x1425d3fe0
+// @f4 0x1425d3fe0  VC/functional:148
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9958,7 +9958,7 @@ void std_Func_base_dtor_BSPlatform_int(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_19;
 }
 
-// @f4 0x1425d3ff0
+// @f4 0x1425d3ff0  VC/functional:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9970,7 +9970,7 @@ void std_Func_impl_dtor_lambda_0334f482(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_18;
 }
 
-// @f4 0x1425d4000
+// @f4 0x1425d4000  VC/functional:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9982,7 +9982,7 @@ void std_Func_impl_dtor_lambda_07bd1a2a(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_11;
 }
 
-// @f4 0x1425d4010
+// @f4 0x1425d4010  VC/functional:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -9994,7 +9994,7 @@ void std_Func_impl_dtor_lambda_0bac696f(void* self)
     *(void**)self = std_Func_base_vftable_BSPlatform_BNetResult_uint64_11;
 }
 
-// @f4 0x1425d4020
+// @f4 0x1425d4020  VC/functional:239
 namespace ns_std_Func_impl_dtor_lambda_0fb5607c {
 extern "C" void* std_Func_impl_vftable_lambda_0fb5607c;
 extern "C" void* std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
@@ -10027,7 +10027,7 @@ extern "C" void std_Func_impl_dtor_lambda_0fb5607c(Cls* self)
 }
 }   // namespace ns_std_Func_impl_dtor_lambda_0fb5607c
 
-// @f4 0x1425d4170
+// @f4 0x1425d4170  VC/functional:239
 namespace ns_std_Func_impl_dtor_uint {
 extern "C" void* std_Func_impl_vftable_lambda_f0b55f18;
 extern "C" void* std_Func_base_vftable_BSTArray_uint;
@@ -10062,7 +10062,7 @@ extern "C" void std_Func_impl_dtor_uint(Cls* self)
 }
 }   // namespace ns_std_Func_impl_dtor_uint
 
-// @f4 0x1425d41f0
+// @f4 0x1425d41f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:78
 namespace ns_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char_operator_assign {
 // The C++ runtime's container base, as the game's DLL runtime exports it (iterator debugging off: no state).
 namespace std
@@ -10122,7 +10122,7 @@ ByteBuffer& ByteBuffer::bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char
 }
 }   // namespace ns_bnet_impl_FixedString_96_1_1_bnet_impl_StdAllocator_char_operator_assign
 
-// @f4 0x1425d4240
+// @f4 0x1425d4240  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:146
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_96 {
 // The C++ runtime's container base, as the game's DLL runtime exports it (iterator debugging off: no state).
 namespace std
@@ -10182,7 +10182,7 @@ ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_96(con
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_96
 
-// @f4 0x1425d4290
+// @f4 0x1425d4290  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:212
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_operator_assign {
 struct CallbackOwnedPointer {
     typedef void (*Release)(void*);
@@ -10213,7 +10213,7 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_operator_assign
 
-// @f4 0x1425d4300
+// @f4 0x1425d4300  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:212
 struct Resource;
 typedef void (*ResourceRelease)(Resource*);
 
@@ -10243,7 +10243,7 @@ OwnedResource& OwnedResource::bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_ass
     return *this;
 }
 
-// @f4 0x1425d4370
+// @f4 0x1425d4370  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:212
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_operator_assign {
 struct CallbackOwnedPointer {
     typedef void (*Release)(void*);
@@ -10274,7 +10274,7 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_operator_assign
 
-// @f4 0x1425d4470
+// @f4 0x1425d4470  VC/functional:516
 namespace ns_std_Func_class_operator_call_BSTArray_uint {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call(); }
 
@@ -10296,7 +10296,7 @@ void std_Func_class_operator_call_BSTArray_uint(Holder* self, uint32_t _Vx0, voi
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_uint
 
-// @f4 0x1425d44b0
+// @f4 0x1425d44b0  VC/functional:516
 namespace ns_std_Func_class_operator_call_BSTArray_BSCreation {
 namespace std
 {
@@ -10318,7 +10318,7 @@ void std_Func_class_operator_call_BSTArray_BSCreation(char* apThis, int _Vx0, vo
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_BSCreation
 
-// @f4 0x1425d44f0
+// @f4 0x1425d44f0  VC/functional:516
 namespace ns_std_Func_class_operator_call_BSPlatform_BSCreation {
 namespace std
 {
@@ -10340,7 +10340,7 @@ void std_Func_class_operator_call_BSPlatform_BSCreation(char* apThis, int _Vx0, 
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_BSCreation
 
-// @f4 0x1425d4530
+// @f4 0x1425d4530  VC/functional:516
 namespace ns_std_Func_class_operator_call_BSPlatform_int {
 // The callable behind a std::function: slot 2 invokes it with each argument by reference.
 struct Callable
@@ -11527,7 +11527,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_fe01bf3e(void** self, uint32_t f
 }
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_fe01bf3e
 
-// @f4 0x1425d5510
+// @f4 0x1425d5510  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager {
 template <class T, int N, class Policy>
 class BSStringT {
@@ -11605,7 +11605,7 @@ unsigned int BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreation
 }
 }   // namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager
 
-// @f4 0x1425d55a0
+// @f4 0x1425d55a0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_Add {
 // src: PDB 1.10.155
 
@@ -11639,7 +11639,7 @@ uint32_t BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>
 }
 }   // namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_Add
 
-// @f4 0x1425d5610
+// @f4 0x1425d5610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bnet {
 // unsigned int BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::AddUninitialized()
 // src: PC_PDB_2019 0x1425d5610
@@ -11667,7 +11667,7 @@ uint32_t Array::BSTArray_AddUninitialized_bnet()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bnet
 
-// @f4 0x1425d5650
+// @f4 0x1425d5650  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
 namespace ns_bnet_Callback_BaseClone_Balance {
 // src: PC_PDB_2019 0x1425d5650
 
@@ -11718,7 +11718,7 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }
 }   // namespace ns_bnet_Callback_BaseClone_Balance
 
-// @f4 0x1425d56c0
+// @f4 0x1425d56c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
 namespace ns_bnet_Callback_BaseClone_Catalog {
 // src: PC_PDB_2019 0x1425d56c0
 
@@ -11769,7 +11769,7 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }
 }   // namespace ns_bnet_Callback_BaseClone_Catalog
 
-// @f4 0x1425d5730
+// @f4 0x1425d5730  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
 namespace ns_bnet_Callback_BaseClone_PurchaseResult {
 // src: PC_PDB_2019 0x1425d5730
 
@@ -11820,7 +11820,7 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }
 }   // namespace ns_bnet_Callback_BaseClone_PurchaseResult
 
-// @f4 0x1425d57a0
+// @f4 0x1425d57a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_bnet_std_BSCreationClubManager {
 // The assertion dispatcher.  src: reasoned name
 extern "C" bool bnet_impl_OnAssertFail(const char* aExpression, const char* aMessage,
@@ -11866,7 +11866,7 @@ void bnet_CallbackBind_Call_BSCreationClubManager(NetObject* self)
 }
 }   // namespace ns_bnet_CallbackBind_Call_bnet_std_BSCreationClubManager
 
-// @f4 0x1425d5800
+// @f4 0x1425d5800  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -11909,7 +11909,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d58c0
+// @f4 0x1425d58c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_Balance {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -11971,7 +11971,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_Balance
 
-// @f4 0x1425d5980
+// @f4 0x1425d5980  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_Catalog {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12033,7 +12033,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_Catalog
 
-// @f4 0x1425d5a40
+// @f4 0x1425d5a40  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_Wallet_PurchaseResult {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12095,7 +12095,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_Wallet_PurchaseResult
 
-// @f4 0x1425d5b00
+// @f4 0x1425d5b00  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_UgcContent_BSCreationClubManager {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12157,7 +12157,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d5bc0
+// @f4 0x1425d5bc0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_UgcCreationResult_BSCreationClubManager {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12219,7 +12219,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d5c80
+// @f4 0x1425d5c80  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_UgcListCategoriesResult_BSCreationClubManager {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12281,7 +12281,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d5d40
+// @f4 0x1425d5d40  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:59
 namespace ns_bnet_CallbackBind_Call_UgcPagedContentListResult_BSCreationClubManager {
 extern "C" {
     extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
@@ -12343,7 +12343,7 @@ void CallbackBind::Call() {
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d5e00
+// @f4 0x1425d5e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_Clear {
 struct Bnet_VCCS_Fulfillment_EntitlementId;  // bnet::VCCS::Fulfillment::EntitlementId
 
@@ -12364,7 +12364,7 @@ void Bnet_VCCS_Fulfillment_EntitlementIdArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_bnet_VCCS_Fulfillment_EntitlementId_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1425d5e30
+// @f4 0x1425d5e30  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_bnet_std_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -12399,7 +12399,7 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 }
 }   // namespace ns_bnet_CallbackBind_Clone_bnet_std_BSCreationClubManager
 
-// @f4 0x1425d5e90
+// @f4 0x1425d5e90  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -12444,7 +12444,7 @@ bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent LocalCallbackBind::Clone() c
 }
 }   // namespace ns_bnet_CallbackBind_Clone_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d5ef0
+// @f4 0x1425d5ef0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_Balance {
 class LocalCallbackBind;
 
@@ -12489,7 +12489,7 @@ bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo LocalCallbackBind::Clon
 }
 }   // namespace ns_bnet_CallbackBind_Clone_Balance
 
-// @f4 0x1425d5f50
+// @f4 0x1425d5f50  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_Catalog {
 class LocalCallbackBind;
 
@@ -12534,7 +12534,7 @@ bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo LocalCallbackBind::Clone(
 }
 }   // namespace ns_bnet_CallbackBind_Clone_Catalog
 
-// @f4 0x1425d5fb0
+// @f4 0x1425d5fb0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_Wallet_PurchaseResult {
 class LocalCallbackBind;
 
@@ -12579,7 +12579,7 @@ bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBin
 }
 }   // namespace ns_bnet_CallbackBind_Clone_Wallet_PurchaseResult
 
-// @f4 0x1425d6010
+// @f4 0x1425d6010  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_UgcContent_BSCreationClubManager {
 namespace BSPlatform {
 class BSCreationClubManager;
@@ -12643,7 +12643,7 @@ CallbackBind<Callback<UniquePtr<UgcContent>, HttpResponseInfo>, BSPlatform::BSCr
 }
 }   // namespace ns_bnet_CallbackBind_Clone_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d6070
+// @f4 0x1425d6070  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_UgcCreationResult_BSCreationClubManager {
 namespace BSPlatform {
 class BSCreationClubManager;
@@ -12707,7 +12707,7 @@ CallbackBind<Callback<UniquePtr<UgcCreationResult>, HttpResponseInfo>, BSPlatfor
 }
 }   // namespace ns_bnet_CallbackBind_Clone_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d60d0
+// @f4 0x1425d60d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_UgcListCategoriesResult_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -12752,7 +12752,7 @@ bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo LocalCallbackBind::
 }
 }   // namespace ns_bnet_CallbackBind_Clone_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d6130
+// @f4 0x1425d6130  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:68
 namespace ns_bnet_CallbackBind_Clone_UgcPagedContentListResult_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -12797,7 +12797,7 @@ bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo LocalCallbackBind
 }
 }   // namespace ns_bnet_CallbackBind_Clone_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d61c0
+// @f4 0x1425d61c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 // The block whose pointer field at offset 0x28 this accessor reads.
 struct OwnedBlockN {
     void* unk00;
@@ -12814,7 +12814,7 @@ void* bnet_Callback_GetError_Balance(OwnedBlockN* self)
     return self->unk28;
 }
 
-// @f4 0x1425d61d0
+// @f4 0x1425d61d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 // The block whose pointer field at offset 0x28 this accessor reads.
 struct OwnedBlockO {
     void* unk00;
@@ -12831,7 +12831,7 @@ void* bnet_Callback_GetError_Catalog(OwnedBlockO* self)
     return self->unk28;
 }
 
-// @f4 0x1425d61e0
+// @f4 0x1425d61e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 struct CallbackView
 {
     void *field00;
@@ -12847,7 +12847,7 @@ void *bnet_Callback_GetError_PurchaseResult(const CallbackView *callback)
     return callback->value;
 }
 
-// @f4 0x1425d61f0
+// @f4 0x1425d61f0  bscore/BSTArray.inl:519
 namespace ns_BSTArray_GetFirst_bnet {
 struct Holder {
     void *unk000;   // +0x00
@@ -12859,7 +12859,7 @@ void *BSTArray_GetFirst_bnet(Holder *self)
 }
 }   // namespace ns_BSTArray_GetFirst_bnet
 
-// @f4 0x1425d6200
+// @f4 0x1425d6200  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/catalog/catalogtype.h:131
 // A two-pointer cursor handed back to the caller.
 struct Cursor
 {
@@ -12885,28 +12885,28 @@ Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(CursorOwner* self, Cursor* out)
     return out;
 }
 
-// @f4 0x1425d6230
+// @f4 0x1425d6230  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:187
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_Balance(void** block)
 {
     return block[1];
 }
 
-// @f4 0x1425d6240
+// @f4 0x1425d6240  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:187
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_Catalog_Item(void** block)
 {
     return block[1];
 }
 
-// @f4 0x1425d6250
+// @f4 0x1425d6250  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:187
 // Answers the block's secondary link.
 void* bnet_Callback_GetOperationId_PurchaseResult(void** block)
 {
     return block[1];
 }
 
-// @f4 0x1425d6260
+// @f4 0x1425d6260  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:621
 namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BSCreationClubManager {
 struct Holder;
 
@@ -12916,7 +12916,7 @@ Holder *bnet_impl_FixedVector_GetRefDynamicBuffer_BSCreationClubManager(Holder *
 }
 }   // namespace ns_bnet_impl_FixedVector_GetRefDynamicBuffer_BSCreationClubManager
 
-// @f4 0x1425d6270
+// @f4 0x1425d6270  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:182
 namespace ns_bnet_Callback_GetStatus_Balance {
 struct UnkObject {
     uint64_t unk00;
@@ -12933,7 +12933,7 @@ void* bnet_Callback_GetStatus_Balance(UnkObject* self) {
 }
 }   // namespace ns_bnet_Callback_GetStatus_Balance
 
-// @f4 0x1425d6280
+// @f4 0x1425d6280  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:182
 namespace ns_bnet_Callback_GetStatus_Item {
 struct UnkObject {
     uint64_t unk00;
@@ -12950,14 +12950,14 @@ void* bnet_Callback_GetStatus_Item(UnkObject* self) {
 }
 }   // namespace ns_bnet_Callback_GetStatus_Item
 
-// @f4 0x1425d6290
+// @f4 0x1425d6290  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:182
 // Returns the address of the member block at +0x30 of an object whose type is not known yet.
 void* bnet_Callback_GetStatus_PurchaseResult(void* object)
 {
     return static_cast<uint8_t*>(object) + 0x30;
 }
 
-// @f4 0x1425d62a0
+// @f4 0x1425d62a0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/fulfillment/fulfillmenttype.h:119
 namespace ns_bnet_VCCS_Fulfillment_Details_GetType {
 struct Details {
     char m_pad_0x0[0x238];
@@ -12968,7 +12968,7 @@ struct Details {
 int Details::GetType() { return m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Details_GetType
 
-// @f4 0x1425d62b0
+// @f4 0x1425d62b0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/fulfillment/fulfillmenttype.h:180
 namespace ns_bnet_VCCS_Fulfillment_Item_GetType {
 struct Item {
     char m_pad_0x0[0x270];
@@ -12979,7 +12979,7 @@ struct Item {
 int Item::GetType() { return m_details_m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Item_GetType
 
-// @f4 0x1425d62c0
+// @f4 0x1425d62c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_bnet {
 // bool BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::InitialReserve(unsigned int aiReserveSize)
 // src: PC_PDB_2019 0x1425d62c0
@@ -13008,7 +13008,7 @@ bool Array::BSTArray_InitialReserve_bnet(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_bnet
 
-// @f4 0x1425d6320
+// @f4 0x1425d6320  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:114
 namespace ns_bnet_Callback_MakePtr_Balance {
 // bnet_Callback_MakePtr_Balance: virtual function 4 with its last argument 0, returning its result by value.
 // src: reasoned (name unknown)
@@ -13036,7 +13036,7 @@ Result Object::bnet_Callback_MakePtr_Balance(void* a_arg1, void* a_arg2)
 }
 }   // namespace ns_bnet_Callback_MakePtr_Balance
 
-// @f4 0x1425d6340
+// @f4 0x1425d6340  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:114
 namespace ns_bnet_Callback_MakePtr_Catalog {
 // bnet_Callback_MakePtr_Catalog: virtual function 4 with its last argument 0, returning its result by value.
 // src: reasoned (name unknown)
@@ -13064,7 +13064,7 @@ Result Object::bnet_Callback_MakePtr_Catalog(void* a_arg1, void* a_arg2)
 }
 }   // namespace ns_bnet_Callback_MakePtr_Catalog
 
-// @f4 0x1425d6360
+// @f4 0x1425d6360  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:114
 namespace ns_bnet_Callback_MakePtr_PurchaseResult {
 // bnet_Callback_MakePtr_PurchaseResult: virtual function 4 with its last argument 0, returning its result by value.
 // src: reasoned (name unknown)
@@ -13092,7 +13092,7 @@ Result Object::bnet_Callback_MakePtr_PurchaseResult(void* a_arg1, void* a_arg2)
 }
 }   // namespace ns_bnet_Callback_MakePtr_PurchaseResult
 
-// @f4 0x1425d6380
+// @f4 0x1425d6380  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_bnet_std_BSCreationClubManager {
 namespace BSPlatform { class BSCreationClubManager; }
 namespace bnet_std { struct void_t {}; }
@@ -13288,7 +13288,7 @@ bnet::UniquePtr<LegalCallback> LegalCallbackBind::MakePtr() {
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_bnet_std_BSCreationClubManager
 
-// @f4 0x1425d63e0
+// @f4 0x1425d63e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 namespace BSPlatform { class BSCreationClubManager; }
 namespace bnet_std { struct void_t {}; }
@@ -13485,7 +13485,7 @@ bnet::UniquePtr<LegalCallback> LegalCallbackBind::MakePtr() {
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
-// @f4 0x1425d6440
+// @f4 0x1425d6440  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_Balance {
 class LocalCallbackBind;
 
@@ -13530,7 +13530,7 @@ bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo LocalCallbackBind::Make
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_Balance
 
-// @f4 0x1425d64a0
+// @f4 0x1425d64a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_Catalog {
 class LocalCallbackBind;
 
@@ -13575,7 +13575,7 @@ bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo LocalCallbackBind::MakePt
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_Catalog
 
-// @f4 0x1425d6500
+// @f4 0x1425d6500  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_Wallet_PurchaseResult {
 class LocalCallbackBind;
 
@@ -13620,7 +13620,7 @@ bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBin
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_Wallet_PurchaseResult
 
-// @f4 0x1425d6560
+// @f4 0x1425d6560  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UgcContent_BSCreationClubManager {
 namespace BSPlatform {
 class BSCreationClubManager;
@@ -13685,7 +13685,7 @@ CallbackBind<Callback<UniquePtr<UgcContent>, HttpResponseInfo>, BSPlatform::BSCr
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d65c0
+// @f4 0x1425d65c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UgcCreationResult_BSCreationClubManager {
 namespace BSPlatform {
 class BSCreationClubManager;
@@ -13750,7 +13750,7 @@ CallbackBind<Callback<UniquePtr<UgcCreationResult>, HttpResponseInfo>, BSPlatfor
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d6620
+// @f4 0x1425d6620  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UgcListCategoriesResult_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -13795,7 +13795,7 @@ bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo LocalCallbackBind::
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d6680
+// @f4 0x1425d6680  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UgcPagedContentListResult_BSCreationClubManager {
 class LocalCallbackBind;
 
@@ -13840,7 +13840,7 @@ bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo LocalCallbackBind
 }
 }   // namespace ns_bnet_CallbackBind_MakePtr_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d66e0
+// @f4 0x1425d66e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:121
 namespace ns_bnet_Callback_MoveData_Balance {
 namespace bnet
 {
@@ -13917,7 +13917,7 @@ UniquePtr<VCCS::Wallet::Balance>&& Callback<UniquePtr<VCCS::Wallet::Balance>, Ht
 }
 }   // namespace ns_bnet_Callback_MoveData_Balance
 
-// @f4 0x1425d6740
+// @f4 0x1425d6740  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:121
 namespace ns_bnet_Callback_MoveData_Catalog {
 // src: PC_PDB_2019 0x1425d6740
 // A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
@@ -13970,7 +13970,7 @@ DeleterPtrStub *bnet_Callback_MoveData_Catalog(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_MoveData_Catalog
 
-// @f4 0x1425d67a0
+// @f4 0x1425d67a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:121
 namespace ns_bnet_Callback_MoveData_PurchaseResult {
 // src: PC_PDB_2019 0x1425d67a0
 // A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
@@ -14023,7 +14023,7 @@ DeleterPtrStub *bnet_Callback_MoveData_Wallet(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_MoveData_PurchaseResult
 
-// @f4 0x1425d6840
+// @f4 0x1425d6840  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcCreationInfo.h:117
 namespace ns_bnet_UgcCreationInfo_SetCreationClubAuthorEmail {
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void bnet_impl_detail_FixedString_Append_char_96(void* self, void* ptr);
@@ -14050,7 +14050,7 @@ extern "C" void bnet_UgcCreationInfo_SetCreationClubAuthorEmail(uint8_t* self, v
 }
 }   // namespace ns_bnet_UgcCreationInfo_SetCreationClubAuthorEmail
 
-// @f4 0x1425d6890
+// @f4 0x1425d6890  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcCreationInfo.h:114
 namespace ns_bnet_UgcCreationInfo_SetCreationClubContent {
 // bnet_UgcCreationInfo_SetCreationClubContent: 47 bytes.
 // Lazy byte slot setter: the object carries a two-byte slot (value
@@ -14085,7 +14085,7 @@ void UgcCreationInfo::SetCreationClubContent(bool value)
 }
 }   // namespace ns_bnet_UgcCreationInfo_SetCreationClubContent
 
-// @f4 0x1425d68c0
+// @f4 0x1425d68c0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/detail/UgcFilterInfo.h:97
 namespace ns_bnet_detail_UgcFilterInfo_SetCreationClubContent {
 // bnet_detail_UgcFilterInfo_SetCreationClubContent: 47 bytes.
 // Lazy byte slot setter: the object carries a two-byte slot (value
@@ -14120,7 +14120,7 @@ void UgcFilterInfo::SetCreationClubContent(bool creationClubContent)
 }
 }   // namespace ns_bnet_detail_UgcFilterInfo_SetCreationClubContent
 
-// @f4 0x1425d68f0
+// @f4 0x1425d68f0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcCreationInfo.h:120
 namespace ns_bnet_UgcCreationInfo_SetIsBundle {
 // bnet_UgcCreationInfo_SetIsBundle: 47 bytes.
 // Lazy byte slot setter: the object carries a two-byte slot (value
@@ -14155,7 +14155,7 @@ void UgcCreationInfo::SetIsBundle(bool isBundle)
 }
 }   // namespace ns_bnet_UgcCreationInfo_SetIsBundle
 
-// @f4 0x1425d6920
+// @f4 0x1425d6920  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0334f482 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14196,7 +14196,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0334f482(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0334f482
 
-// @f4 0x1425d69a0
+// @f4 0x1425d69a0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_07bd1a2a {
 extern char std_Func_impl_vftable_lambda_07bd1a2a;
 extern char MemoryManager_Instance_cbuffer;
@@ -14226,7 +14226,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_07bd1a2a(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_07bd1a2a
 
-// @f4 0x1425d6a10
+// @f4 0x1425d6a10  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0bac696f {
 extern char std_Func_impl_vftable_lambda_0bac696f;
 extern char MemoryManager_Instance_cbuffer;
@@ -14256,7 +14256,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_0bac696f(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0bac696f
 
-// @f4 0x1425d6a80
+// @f4 0x1425d6a80  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0fb5607c {
 // src: PC_PDB_2019 0x1425d6a80
 
@@ -14369,7 +14369,7 @@ void* std_Func_impl_Copy_lambda_0fb5607c(FuncImpl* self, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0fb5607c
 
-// @f4 0x1425d6b40
+// @f4 0x1425d6b40  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_19d063ef {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14410,7 +14410,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_19d063ef(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_19d063ef
 
-// @f4 0x1425d6bc0
+// @f4 0x1425d6bc0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_4af6dde3 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14451,7 +14451,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_4af6dde3(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_4af6dde3
 
-// @f4 0x1425d6c40
+// @f4 0x1425d6c40  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_5168267b {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14492,7 +14492,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5168267b(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5168267b
 
-// @f4 0x1425d6cc0
+// @f4 0x1425d6cc0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_5e1d7808 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14533,7 +14533,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5e1d7808(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5e1d7808
 
-// @f4 0x1425d6d40
+// @f4 0x1425d6d40  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_686312c7 {
 extern char std_Func_impl_vftable_lambda_686312c7;
 extern char MemoryManager_Instance_cbuffer;
@@ -14563,7 +14563,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_686312c7(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_686312c7
 
-// @f4 0x1425d6db0
+// @f4 0x1425d6db0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_72b2a867 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14604,7 +14604,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_72b2a867(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_72b2a867
 
-// @f4 0x1425d6e30
+// @f4 0x1425d6e30  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_7f629fda {
 extern char std_Func_impl_vftable_lambda_7f629fda;
 extern char MemoryManager_Instance_cbuffer;
@@ -14634,7 +14634,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_7f629fda(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_7f629fda
 
-// @f4 0x1425d6ea0
+// @f4 0x1425d6ea0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_95f5adb3 {
 extern char std_Func_impl_vftable_lambda_95f5adb3;
 extern char MemoryManager_Instance_cbuffer;
@@ -14664,7 +14664,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_95f5adb3(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_95f5adb3
 
-// @f4 0x1425d6f10
+// @f4 0x1425d6f10  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a48f425a {
 extern char std_Func_impl_vftable_lambda_a48f425a;
 extern char MemoryManager_Instance_cbuffer;
@@ -14694,7 +14694,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_a48f425a(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a48f425a
 
-// @f4 0x1425d6f80
+// @f4 0x1425d6f80  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a4dff8ae {
 extern char std_Func_impl_vftable_lambda_a4dff8ae;
 extern char MemoryManager_Instance_cbuffer;
@@ -14724,7 +14724,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_a4dff8ae(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a4dff8ae
 
-// @f4 0x1425d6ff0
+// @f4 0x1425d6ff0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a9ebd384 {
 extern char std_Func_impl_vftable_lambda_a9ebd384;
 extern char MemoryManager_Instance_cbuffer;
@@ -14754,7 +14754,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_a9ebd384(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_a9ebd384
 
-// @f4 0x1425d7060
+// @f4 0x1425d7060  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ac270bf7 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14795,7 +14795,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_ac270bf7(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ac270bf7
 
-// @f4 0x1425d70e0
+// @f4 0x1425d70e0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_d0a2a575 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14836,7 +14836,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d0a2a575(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_d0a2a575
 
-// @f4 0x1425d7160
+// @f4 0x1425d7160  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_e3889e3f {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
@@ -14877,7 +14877,7 @@ void* std_Func_impl_Copy_lambda_e3889e3f(BoundFunctor* source, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_e3889e3f
 
-// @f4 0x1425d71e0
+// @f4 0x1425d71e0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_f0b55f18 {
 // src: RTTI
 namespace BSPlatform {
@@ -14934,7 +14934,7 @@ CreationClubCallbackImpl* std_Func_impl_Copy_lambda_f0b55f18(const CreationClubC
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_f0b55f18
 
-// @f4 0x1425d72b0
+// @f4 0x1425d72b0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_fe01bf3e {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -14975,7 +14975,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_fe01bf3e(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fe01bf3e
 
-// @f4 0x1425d7330
+// @f4 0x1425d7330  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0334f482 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0334f482...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15019,7 +15019,7 @@ void Lambda0334f482FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0334f482
 
-// @f4 0x1425d7390
+// @f4 0x1425d7390  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_07bd1a2a {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_07bd1a2a...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15063,7 +15063,7 @@ void Lambda07bd1a2aFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_07bd1a2a
 
-// @f4 0x1425d73f0
+// @f4 0x1425d73f0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0bac696f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0bac696f...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15107,7 +15107,7 @@ void Lambda0bac696fFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0bac696f
 
-// @f4 0x1425d7450
+// @f4 0x1425d7450  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0fb5607c {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0fb5607c...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15151,7 +15151,7 @@ void Lambda0fb5607cFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0fb5607c
 
-// @f4 0x1425d74b0
+// @f4 0x1425d74b0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_19d063ef {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_19d063ef...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15195,7 +15195,7 @@ void Lambda19d063efFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_19d063ef
 
-// @f4 0x1425d7510
+// @f4 0x1425d7510  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_4af6dde3 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_4af6dde3...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15239,7 +15239,7 @@ void Lambda4af6dde3FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_4af6dde3
 
-// @f4 0x1425d7570
+// @f4 0x1425d7570  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_5168267b {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_5168267b...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15283,7 +15283,7 @@ void Lambda5168267bFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_5168267b
 
-// @f4 0x1425d75d0
+// @f4 0x1425d75d0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_5e1d7808 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_5e1d7808...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -15327,7 +15327,7 @@ void Lambda5e1d7808FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_5e1d7808
 
-// @f4 0x1425d7630
+// @f4 0x1425d7630  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_686312c7 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_686312c7...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through

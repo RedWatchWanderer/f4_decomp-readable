@@ -7,7 +7,7 @@
 #include "types/NiNode.h"
 #include "types/BSNiNode.h"
 
-// @f4 0x1428be740
+// @f4 0x1428be740  bsshader/BSOrderedNode.cpp:146
 namespace ns_BSOrderedNode_LoadBinary {
 // src: PC_PDB_2019 0x1428be740 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the stream helpers' layering)
@@ -126,7 +126,7 @@ void BSOrderedNode::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSOrderedNode_LoadBinary
 
-// @f4 0x1428be880
+// @f4 0x1428be880  bsshader/BSOrderedNode.cpp:190
 namespace ns_BSOrderedNode_IsEqual {
 
 
@@ -173,7 +173,7 @@ bool BSOrderedNode::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_BSOrderedNode_IsEqual
 
-// @f4 0x1428bea40
+// @f4 0x1428bea40  bsshader/BSOrderedNode.cpp:37
 namespace ns_BSOrderedNode_ctor_NiNode {
 class NiRTTI;
 class NiTimeController;

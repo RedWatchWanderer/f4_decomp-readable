@@ -20,7 +20,7 @@
 #include "types/bhkCharacterController.h"
 #include "types/BGSSaveLoadGame.h"
 
-// @f4 0x14010a5f0
+// @f4 0x14010a5f0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -40,7 +40,7 @@ void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized(uin
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x14010a660
+// @f4 0x14010a660  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 
@@ -57,7 +57,7 @@ void BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BGSAutoWater_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x14010a690
+// @f4 0x14010a690  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void ModelLoader_dtor(void*);
 
@@ -70,7 +70,7 @@ void BSTSingletonSDM_ModelLoader_BSTSingletonSDMOpStaticBuffer_KillSDM()
     }
 }
 
-// @f4 0x14010a6c0
+// @f4 0x14010a6c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_dtor(void*);
@@ -85,7 +85,7 @@ void BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_TESDataHandler_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x14010a6f0
+// @f4 0x14010a6f0  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 void TESIdleManager_dtor(void*);
 
@@ -98,7 +98,7 @@ void BSTSingletonSDM_TESIdleManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
     }
 }
 
-// @f4 0x14010a720
+// @f4 0x14010a720  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_dtor(void*);
@@ -113,7 +113,7 @@ void BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_TESWaterSystem_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x14010a750
+// @f4 0x14010a750  bscore/bstsingleton.h:128
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 void BGSAutoWater_dtor(void*);
 
@@ -126,7 +126,7 @@ void BSTSingletonSDMBase_KillSDM_BGSAutoWater()
     }
 }
 
-// @f4 0x14010a780
+// @f4 0x14010a780  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ModelLoader {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void ModelLoader_dtor(void*);
@@ -141,7 +141,7 @@ void BSTSingletonSDMBase_KillSDM_ModelLoader()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ModelLoader
 
-// @f4 0x14010a7b0
+// @f4 0x14010a7b0  bscore/bstsingleton.h:128
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_dtor(void*);
 
@@ -154,7 +154,7 @@ void BSTSingletonSDMBase_KillSDM_TESDataHandler()
     }
 }
 
-// @f4 0x14010a7e0
+// @f4 0x14010a7e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_TESIdleManager {
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 void TESIdleManager_dtor(void*);
@@ -169,7 +169,7 @@ void BSTSingletonSDMBase_KillSDM_TESIdleManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_TESIdleManager
 
-// @f4 0x14010a810
+// @f4 0x14010a810  bscore/bstsingleton.h:128
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_dtor(void*);
 
@@ -182,7 +182,7 @@ void BSTSingletonSDMBase_KillSDM_TESWaterSystem()
     }
 }
 
-// @f4 0x14010a840
+// @f4 0x14010a840  shared/tesforms/gameplay/BGSDefaultObject.h:47
 namespace ns_BGSDefaultObject_KillSDM {
 extern "C" {
 extern BSTArrayHeapAllocator* BGSDefaultObject_pAllObjectsA;
@@ -217,7 +217,7 @@ void DestroyGlobalHeapArray()
 }
 }   // namespace ns_BGSDefaultObject_KillSDM
 
-// @f4 0x14010aa40
+// @f4 0x14010aa40  shared/tesforms/world/TESObjectCELL.h:1284
 extern "C" void* TESObjectCELL_Get3D();
 
 extern "C" void* TESObjectCELL_MarkerNode()
@@ -230,7 +230,7 @@ extern "C" void* TESObjectCELL_MarkerNode()
     return nullptr;
 }
 
-// @f4 0x14010aac0
+// @f4 0x14010aac0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_CellAttachDetachEvent {
 struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
 
@@ -246,7 +246,7 @@ void BSTEventSinkCellAttachDetachEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_CellAttachDetachEvent
 
-// @f4 0x14010aaf0
+// @f4 0x14010aaf0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_LoadingStatusChanged {
 struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
 
@@ -262,7 +262,7 @@ void BSTEventSinkLoadingStatusChanged_EventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_LoadingStatusChanged
 
-// @f4 0x14010ab20
+// @f4 0x14010ab20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_MoveItems {
 struct TESObjectCELL;  // TESObjectCELL
 
@@ -278,7 +278,7 @@ void TESObjectCELLPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex,
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14010ab50
+// @f4 0x14010ab50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESActorBase {
 struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
 
@@ -294,7 +294,7 @@ void BSTTupleTESActorBaseUshortArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_MoveItems_TESActorBase
 
-// @f4 0x14010ab80
+// @f4 0x14010ab80  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData {
 struct LockFreeQueue {
     void* items[0x4000];
@@ -366,7 +366,7 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData() {
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData
 
-// @f4 0x14010ac40
+// @f4 0x14010ac40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CellAttachDetachEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -508,7 +508,7 @@ void Unknown::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_CellAttachDetachEvent_Notify
 
-// @f4 0x14010af40
+// @f4 0x14010af40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_LoadingStatusChanged_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -650,7 +650,7 @@ void Unknown::BSTEventSource_LoadingStatusChanged_Event_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_Notify
 
-// @f4 0x14010b240
+// @f4 0x14010b240  bsmain/IOManager.h:300
 uint64_t IOManager_Pause(uint64_t);
 
 uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
@@ -664,7 +664,7 @@ uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
     return 0;
 }
 
-// @f4 0x14010b270
+// @f4 0x14010b270  bsresource/bsresourcestreamer.h:653
 namespace ns_BSResource_Streamer_PopMatchingEntry_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -793,13 +793,13 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopMatchingEntry_BSShaderData
 
-// @f4 0x14010b3c0
+// @f4 0x14010b3c0  shared/fileio/TES.h:171
 // Does nothing (an empty override or callback).
 void AddCellGrassTask_PostProcess()
 {
 }
 
-// @f4 0x14010b3d0
+// @f4 0x14010b3d0  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_Push_BGSDistantObjectBlock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
@@ -841,7 +841,7 @@ void BSResource_EntryQueue_Push_BGSDistantObjectBlock(LinkQueue* queue, LinkNode
 }
 }   // namespace ns_BSResource_EntryQueue_Push_BGSDistantObjectBlock
 
-// @f4 0x14010b470
+// @f4 0x14010b470  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_Push_BGSDistantTreeBlock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
@@ -883,7 +883,7 @@ void BSResource_EntryQueue_Push_BGSDistantTreeBlock(LinkQueue* queue, LinkNode* 
 }
 }   // namespace ns_BSResource_EntryQueue_Push_BGSDistantTreeBlock
 
-// @f4 0x14010b510
+// @f4 0x14010b510  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_Push_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
@@ -925,7 +925,7 @@ void BSResource_EntryQueue_Push_BGSTerrainChunk(LinkQueue* queue, LinkNode* apEn
 }
 }   // namespace ns_BSResource_EntryQueue_Push_BGSTerrainChunk
 
-// @f4 0x14010b680
+// @f4 0x14010b680  bsmain/Setting.h:1131
 extern void* SettingT_INIPrefSettingCollection_pCollection;
 void SettingT_INIPrefSettingCollection_InitCollection();
 
@@ -935,7 +935,7 @@ void* SettingT_INIPrefSettingCollection_QCollection()
     return SettingT_INIPrefSettingCollection_pCollection;
 }
 
-// @f4 0x14010b740
+// @f4 0x14010b740  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CellAttachDetachEventSource {
 // src: PC_PDB_2019 0x14010b740
 
@@ -1031,7 +1031,7 @@ CellAttachDetachEventSourceSingleton& BSTSingletonImplicit<CellAttachDetachEvent
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CellAttachDetachEventSource
 
-// @f4 0x14010bd70
+// @f4 0x14010bd70  bssystemutilities/BSSystemUtility.h:89
 namespace ns_BSSystemUtility_QUserDisengaged {
 struct BSSystemUtility;
 
@@ -1059,7 +1059,7 @@ unsigned char BSSystemUtility::QUserDisengaged()
 }
 }   // namespace ns_BSSystemUtility_QUserDisengaged
 
-// @f4 0x14010bdf0
+// @f4 0x14010bdf0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_CellAttachDetachEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1139,7 +1139,7 @@ void BSTEventSource_CellAttachDetachEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_CellAttachDetachEvent_RegisterSink
 
-// @f4 0x14010bfa0
+// @f4 0x14010bfa0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_LoadingStatusChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1219,7 +1219,7 @@ void BSTEventSource_LoadingStatusChanged_Event_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_RegisterSink
 
-// @f4 0x14010c210
+// @f4 0x14010c210  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
@@ -1324,7 +1324,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB
 
-// @f4 0x14010c390
+// @f4 0x14010c390  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB {
 // src: reasoned
 struct MemoryManager;
@@ -1466,7 +1466,7 @@ void HashCache::BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(CacheEntry* apEntry
 }
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB
 
-// @f4 0x14010c510
+// @f4 0x14010c510  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBttDB {
 // Value handed to an interlocked operation; the member is volatile like the game's atomic values.
 struct AtomicValue {
@@ -1602,7 +1602,7 @@ void ItemManager::BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(Item* apEntry, ui
 }
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBttDB
 
-// @f4 0x14010c690
+// @f4 0x14010c690  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BSShaderData {
 // addr: 0x14010c690
 // src: PC_PDB_2019 0x14010c690
@@ -1718,7 +1718,7 @@ void Streamer::BSResource_Streamer_ReleaseRequest_BSShaderData(LocalStreamReques
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BSShaderData
 
-// @f4 0x14010c890
+// @f4 0x14010c890  bscore/BSTArray.inl:1040
 void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1737,7 +1737,7 @@ void BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
     }
 }
 
-// @f4 0x14010c8f0
+// @f4 0x14010c8f0  bscore/BSTArray.inl:1040
 void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1756,7 +1756,7 @@ void BSTArray_Remove_TESActorBase(void* storage, uint32_t first, uint32_t count)
     }
 }
 
-// @f4 0x14010c950
+// @f4 0x14010c950  bscore/bstintrusiverbtree.h:204
 struct TaggedRBNode {
     uint64_t entryField0;
     uint64_t entryField1;
@@ -1897,7 +1897,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     }
 }
 
-// @f4 0x14010caf0
+// @f4 0x14010caf0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll {
 extern char MemoryManager_Instance_cbuffer_address;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence_address;       // its initialization state (2 = ready)
@@ -1957,7 +1957,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(ModList* apList
 }
 }   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll
 
-// @f4 0x14010cbc0
+// @f4 0x14010cbc0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_TESActorBase {
 class TESActorBase;
 
@@ -2024,7 +2024,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BSTTuple<TESActorBase*, uint16_t> > BSTArray<BSTTuple<TESActorBase*, uint16_t>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTTuple<TESActorBase*, uint16_t> >);
 }   // namespace ns_BSTArray_RemoveAt_TESActorBase
 
-// @f4 0x14010cc60
+// @f4 0x14010cc60  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_CellAttachDetachEvent {
 struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
 
@@ -2043,7 +2043,7 @@ void BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_RemoveFast_CellAttachDe
 }
 }   // namespace ns_BSTArray_RemoveFast_CellAttachDetachEvent
 
-// @f4 0x14010ccc0
+// @f4 0x14010ccc0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_LoadingStatusChanged {
 struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
 
@@ -2062,7 +2062,7 @@ void BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_RemoveFast_Loading
 }
 }   // namespace ns_BSTArray_RemoveFast_LoadingStatusChanged
 
-// @f4 0x14010cd20
+// @f4 0x14010cd20  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast {
 struct TESObjectCELL;  // TESObjectCELL
 
@@ -2081,7 +2081,7 @@ void TESObjectCELLPtrArray::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveF
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14010cd80
+// @f4 0x14010cd80  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_BSTArrayIterator {
 class TESActorBase;
 template<class A, class B> struct BSTTuple { A first; B second; };
@@ -2123,7 +2123,7 @@ ActorEntryIterator ActorEntryArray::RemoveFast(ActorEntryIterator aWhere)
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_BSTArrayIterator
 
-// @f4 0x14010ce10
+// @f4 0x14010ce10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_uint {
 struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
 
@@ -2142,7 +2142,7 @@ void BSTTupleTESActorBaseUshortArray::BSTArray_RemoveFast_TESActorBase(uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESActorBase_ushort_uint
 
-// @f4 0x14010ced0
+// @f4 0x14010ced0  bsresource/bsresourcestreamer.h:540
 namespace ns_BSResource_Streamer_RescheduleEntry_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2274,7 +2274,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_RescheduleEntry_BSShaderData
 
-// @f4 0x14010d0b0
+// @f4 0x14010d0b0  bsresource/bsresourcestreamer.h:540
 namespace ns_BSResource_Streamer_RescheduleEntry_NiTexture {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2406,7 +2406,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_RescheduleEntry_NiTexture
 
-// @f4 0x14010d2d0
+// @f4 0x14010d2d0  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSShaderData {
 // addr: 0x1400f31f0
 // src: PC_PDB_2019 0x1400f31f0
@@ -2445,7 +2445,7 @@ void Streamer::BSResource_Streamer_ScheduleRequest_BSShaderData(StreamRequest* a
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BSShaderData
 
-// @f4 0x14010d530
+// @f4 0x14010d530  game/savegame/BGSSaveLoadGame.h:188
 // The per-thread flags at .tls offset 0x8bc.  src: reasoned name
 extern "C" __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
 
@@ -2464,7 +2464,7 @@ bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char abValue)
     return wasSet;
 }
 
-// @f4 0x14010d570
+// @f4 0x14010d570  bshavok/bhkWorld.h:478
 extern float bhkWorld_fMaxPickTime;
 
 void bhkWorld_SetMaxPickTimeNormal(float value)
@@ -2472,7 +2472,7 @@ void bhkWorld_SetMaxPickTimeNormal(float value)
     bhkWorld_fMaxPickTime = value;
 }
 
-// @f4 0x14010d580
+// @f4 0x14010d580  bshavok/bhkWorld.h:483
 extern float bhkWorld_fMaxPickTimeVATS;
 
 void bhkWorld_SetMaxPickTimeVATS(float value)
@@ -2480,7 +2480,7 @@ void bhkWorld_SetMaxPickTimeVATS(float value)
     bhkWorld_fMaxPickTimeVATS = value;
 }
 
-// @f4 0x14010d590
+// @f4 0x14010d590  bshavok/bhkCharacterController.h:893
 
 extern float bhkCharacterController_fMinHurtfulMass;
 
@@ -2490,7 +2490,7 @@ void bhkCharacterController::SetMinHurtfulMass(float value)
 }
 
 
-// @f4 0x14010d5a0
+// @f4 0x14010d5a0  bshavok/bhkCharacterController.h:878
 extern float bhkCharacterController_fMoveLimitMass;
 
 void bhkCharacterController_SetMoveLimitMass(float value)
@@ -2498,7 +2498,7 @@ void bhkCharacterController_SetMoveLimitMass(float value)
     bhkCharacterController_fMoveLimitMass = value;
 }
 
-// @f4 0x14010d5b0
+// @f4 0x14010d5b0  bshavok/bhkCharacterController.inl:46
 extern float bhkCharacterController_fMultipleStepSpeedSquared;
 
 void bhkCharacterController_SetMultipleStepSpeed(float value)
@@ -2506,7 +2506,7 @@ void bhkCharacterController_SetMultipleStepSpeed(float value)
     bhkCharacterController_fMultipleStepSpeedSquared = value;
 }
 
-// @f4 0x14010d5c0
+// @f4 0x14010d5c0  game/interface/menus/MainMenu.h:73
 extern "C" char MainMenu_bNewGameSelected;
 
 // src: reasoned - stores a byte into a global
@@ -2515,7 +2515,7 @@ void MainMenu_SetNewGameSelected(char value)
     MainMenu_bNewGameSelected = value;
 }
 
-// @f4 0x14010d5d0
+// @f4 0x14010d5d0  shared/fileio/TES.h:1131
 namespace ns_TES_ParticleObjectCache_SetNext {
 struct ParticleObjectCache {
     void* spModel;   // 0x00
@@ -2530,7 +2530,7 @@ void ParticleObjectCache::SetNext(void* apNext)
 }
 }   // namespace ns_TES_ParticleObjectCache_SetNext
 
-// @f4 0x14010d5e0
+// @f4 0x14010d5e0  shared/tesforms/world/TESObjectCELL.h:1328
 // TESObjectCELL_SetNodeCulled: 27 bytes. Sets or clears one bit of a global bit field.
 
 extern "C" unsigned int TESObjectCELL_iNodeCullFlags;
@@ -2544,7 +2544,7 @@ void TESObjectCELL_SetNodeCulled(unsigned int bit, bool value)
         TESObjectCELL_iNodeCullFlags &= ~mask;
 }
 
-// @f4 0x14010d600
+// @f4 0x14010d600  bscore/bstintrusiverbtree.h:30
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_BSShaderData {
 struct UnkObject {
     uint64_t unk00;
@@ -2558,7 +2558,7 @@ void BSTIntrusiveRBTree_LeftRight_SetOtherSide_BSShaderData(UnkObject* apParent,
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_BSShaderData
 
-// @f4 0x14010d610
+// @f4 0x14010d610  bscore/bstintrusiverbtree.h:38
 namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_BSShaderData {
 struct UnkObject {
     uint64_t unk00;
@@ -2571,7 +2571,7 @@ void BSTIntrusiveRBTree_RightLeft_SetOtherSide_BSShaderData(UnkObject* apParent,
 }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_BSShaderData
 
-// @f4 0x14010d620
+// @f4 0x14010d620  bsresource/bsresourcestreamer.h:137
 // An object with a 64-bit word at +0x28 whose lowest bit is kept apart from the rest.
 struct TaggedWord
 {
@@ -2592,7 +2592,7 @@ void TaggedWord::BSResource_StreamerTraits_RBTNodeAccess_SetParent_BSShaderData(
 	m_word |= a_value;
 }
 
-// @f4 0x14010d630
+// @f4 0x14010d630  bsresource/bsresourcestreamer.h:55
 extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData(uint64_t* rcx, uint32_t edx)
 {
     uint64_t* target = rcx;
@@ -2602,7 +2602,7 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_BSShaderData
     *target = (*target & 0xFFFFFFFF) | high;
 }
 
-// @f4 0x14010d650
+// @f4 0x14010d650  bsresource/bsresourcestreamer.h:55
 namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer {
 extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(uint64_t* rcx, uint32_t aPriority)
 {
@@ -2614,7 +2614,7 @@ extern "C" void BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer(ui
 }
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_NiPointer
 
-// @f4 0x14010d670
+// @f4 0x14010d670  bshavok/bhkWorld.h:432
 extern void* bhkWorld_pRecFunctionA[]; // a global table of pointers
 
 // Reasoned: sets entry i of the global table.
@@ -2623,7 +2623,7 @@ void bhkWorld_SetRecFunction(int32_t index, void* value)
     bhkWorld_pRecFunctionA[index] = value;
 }
 
-// @f4 0x14010d680
+// @f4 0x14010d680  bsresource/bsresourcestreamer.h:133
 extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void* rcx, uint8_t r8)
 {
     uint64_t* target = (uint64_t*)((uint8_t*)rcx + 0x28);
@@ -2638,7 +2638,7 @@ extern "C" void BSResource_StreamerTraits_RBTNodeAccess_SetRed_BSShaderData(void
     }
 }
 
-// @f4 0x14010d690
+// @f4 0x14010d690  bsresource/bsresourcestreamer.h:149
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData {
 struct UnkObject {
     uint64_t unk00;
@@ -2652,7 +2652,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData(UnkObjec
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_BSShaderData
 
-// @f4 0x14010d6a0
+// @f4 0x14010d6a0  bsresource/bsresourcestreamer.h:153
 struct SlotTarget {
     void* unk00;   // 0x00
     void* unk08;   // 0x08
@@ -2666,7 +2666,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_BSShaderData(SlotTarget*
     self->value = value;
 }
 
-// @f4 0x14010d6b0
+// @f4 0x14010d6b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_TESActorBase {
 struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -2704,7 +2704,7 @@ bool BSTTupleTESActorBaseUshortArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_TESActorBase
 
-// @f4 0x14010d770
+// @f4 0x14010d770  game/savegame/BGSSaveLoadGame.h:179
 
 
 extern "C" __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
@@ -2721,7 +2721,7 @@ bool BGSSaveLoadGame::SetThreadAllowChanges(bool enable)
 }
 
 
-// @f4 0x14010d7b0
+// @f4 0x14010d7b0  bshavok/bhkNPCollisionObject.h:78
 extern void* bhkNPCollisionObjectBase_pTransChangeFunc;
 
 void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
@@ -2729,7 +2729,7 @@ void bhkNPCollisionObjectBase_SetTransChangeCallback(void* rcx)
     bhkNPCollisionObjectBase_pTransChangeFunc = rcx;
 }
 
-// @f4 0x14010d7c0
+// @f4 0x14010d7c0  bsmain/IOManager.h:108
 // mov byte ptr [rip -> BSTaskThread_sDoUpdateSleep], cl. // src: reasoned name
 
 extern "C" { extern unsigned char BSTaskThread_sDoUpdateSleep; }
@@ -2739,7 +2739,7 @@ void BSTaskThread_SetUpdateSleepEnabled(char v)
     BSTaskThread_sDoUpdateSleep = v;
 }
 
-// @f4 0x14010d7d0
+// @f4 0x14010d7d0  bsmain/BSRangeNode.h:67
 extern void* BSRangeNode_pVisibilityChangedCB;
 
 void BSRangeNode_SetVisibilityChangedCB(void* rcx)
@@ -2747,7 +2747,7 @@ void BSRangeNode_SetVisibilityChangedCB(void* rcx)
     BSRangeNode_pVisibilityChangedCB = rcx;
 }
 
-// @f4 0x14010d7e0
+// @f4 0x14010d7e0  gamebryo/corelibs/nimain/NiAVObject.h:228
 namespace ns_NiAVObject_SetWorldBoundChange {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
@@ -2759,7 +2759,7 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
 }
 }   // namespace ns_NiAVObject_SetWorldBoundChange
 
-// @f4 0x14010d800
+// @f4 0x14010d800  bsmain/BSPortalGraph.h:157
 struct Obj {
     char m_pad[0x140];
     int m_value;
@@ -2767,25 +2767,25 @@ struct Obj {
 
 void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->m_value = v; }
 
-// @f4 0x14010d810
+// @f4 0x14010d810  bscore/BSPerformanceTimer.h:131
 // Does nothing (an empty override or callback).
 void BSPerformanceTimer_Start()
 {
 }
 
-// @f4 0x14010d820
+// @f4 0x14010d820  bscore/BSPerformanceTimer.h:132
 // Does nothing (an empty override or callback).
 void BSPerformanceTimer_Stop()
 {
 }
 
-// @f4 0x14010d830
+// @f4 0x14010d830  bscore/bstlocklessqueue.h:215
 // Does nothing (an empty override or callback).
 void BSTLocklessQueue_PtrMultiProdCons_Sync_BSShaderData()
 {
 }
 
-// @f4 0x14010d840
+// @f4 0x14010d840  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_BSShaderData {
 struct HashEntry {
     uint64_t unk00;
@@ -2827,7 +2827,7 @@ HashEntry* HashTable2048::BSResource_Streamer_TableFind_BSShaderData(uint64_t ap
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BSShaderData
 
-// @f4 0x14010d8c0
+// @f4 0x14010d8c0  bsresource/bsresourcestreamer.h:191
 namespace ns_BSResource_Streamer_TableInsert_BSShaderData {
 struct Entry {
     char pad00[0x30];
@@ -2872,7 +2872,7 @@ void EntryTable::BSResource_Streamer_TableInsert_BSShaderData(Entry* apReq)
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_BSShaderData
 
-// @f4 0x14010d930
+// @f4 0x14010d930  bsresource/bsresourcestreamer.h:211
 // BSResource_Streamer_TableRemove_BSShaderData: detaches a_item from its pool slot: points the slot at the pool's current free
 // list, clears the item's slot link and lowers the pool's in-use count.
 
@@ -2904,7 +2904,7 @@ void ItemPool::BSResource_Streamer_TableRemove_BSShaderData(PooledItem* a_item)
     --inUse;
 }
 
-// @f4 0x14010d950
+// @f4 0x14010d950  bsmain/Setting.h:179
 namespace ns_Setting_UIntR {
 struct Setting {
     uint64_t unk00;
@@ -2917,7 +2917,7 @@ void* Setting::UIntR() {
 }
 }   // namespace ns_Setting_UIntR
 
-// @f4 0x14010d9d0
+// @f4 0x14010d9d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CellAttachDetachEvent_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -3022,7 +3022,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CellAttachDetachEvent_UnregisterSink
 
-// @f4 0x14010db70
+// @f4 0x14010db70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LoadingStatusChanged_Event_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -3127,7 +3127,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_UnregisterSink
 
-// @f4 0x14010dd10
+// @f4 0x14010dd10  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_BSShaderData {
 struct Object;
 
@@ -3151,7 +3151,7 @@ void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BSShaderData
 
-// @f4 0x1429a7be0
+// @f4 0x1429a7be0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES();
@@ -3171,7 +3171,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES() 
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
-// @f4 0x1429a7c10
+// @f4 0x1429a7c10  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -3179,7 +3179,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429a7c20
+// @f4 0x1429a7c20  bscore/bstsingleton.h:138
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
@@ -3195,7 +3195,7 @@ void InitIdentityMatrix()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES
 
-// @f4 0x1429a7c70
+// @f4 0x1429a7c70  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES;
 void* atexit_atonexit(void*);
 
@@ -3203,7 +3203,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TES);
 }
 
-// @f4 0x1429a7c80
+// @f4 0x1429a7c80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES;
 void* atexit_atonexit(void*);
@@ -3213,7 +3213,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_TES
 
-// @f4 0x1429a7c90
+// @f4 0x1429a7c90  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES;
 void* atexit_atonexit(void*);
 
@@ -3221,7 +3221,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_TES);
 }
 
-// @f4 0x1429a7ca0
+// @f4 0x1429a7ca0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES;
 void* atexit_atonexit(void*);
@@ -3231,7 +3231,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_TES
 
-// @f4 0x1429a7cb0
+// @f4 0x1429a7cb0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES;
 void* atexit_atonexit(void*);
 
@@ -3239,7 +3239,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES(vo
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TES);
 }
 
-// @f4 0x1429a7cc0
+// @f4 0x1429a7cc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES;
 void* atexit_atonexit(void*);
@@ -3249,7 +3249,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TES
 
-// @f4 0x1429a7cd0
+// @f4 0x1429a7cd0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES;
 void* atexit_atonexit(void*);
 
@@ -3257,7 +3257,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TES);
 }
 
-// @f4 0x1429a7ce0
+// @f4 0x1429a7ce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES;
 void* atexit_atonexit(void*);
@@ -3267,7 +3267,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TES
 
-// @f4 0x1429a7cf0
+// @f4 0x1429a7cf0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES;
 void* atexit_atonexit(void*);
 
@@ -3275,7 +3275,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TES);
 }
 
-// @f4 0x1429a7d00
+// @f4 0x1429a7d00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES;
 void* atexit_atonexit(void*);
@@ -3285,7 +3285,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Model
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TES
 
-// @f4 0x1429a7d10
+// @f4 0x1429a7d10  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES;
 void* atexit_atonexit(void*);
 
@@ -3293,7 +3293,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_TES);
 }
 
-// @f4 0x1429a7d20
+// @f4 0x1429a7d20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES;
 void* atexit_atonexit(void*);
@@ -3303,7 +3303,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TES
 
-// @f4 0x1429a7d30
+// @f4 0x1429a7d30  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES;
 void* atexit_atonexit(void*);
 
@@ -3311,7 +3311,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TES);
 }
 
-// @f4 0x1429a7d40
+// @f4 0x1429a7d40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES;
 void* atexit_atonexit(void*);
@@ -3321,7 +3321,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TES
 
-// @f4 0x1429a7d50
+// @f4 0x1429a7d50  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES;
 void* atexit_atonexit(void*);
 
@@ -3329,7 +3329,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES);
 }
 
-// @f4 0x1429a7d60
+// @f4 0x1429a7d60  shared/fileio/TES.cpp:299
 namespace ns_init_TES_bSelectivePurgeUnusedOnFastTravel {
 
 
@@ -3353,7 +3353,7 @@ void InitINISetting_bSelectivePurgeUnusedOnFastTravel_BackgroundLoad()
 }
 }   // namespace ns_init_TES_bSelectivePurgeUnusedOnFastTravel
 
-// @f4 0x1429a7dc0
+// @f4 0x1429a7dc0  bscore/bscoremath.h:47
 extern float DEG_1_TES;
 extern float DEG_15_TES;
 
@@ -3363,7 +3363,7 @@ void init_DEG_15_TES()
     DEG_15_TES = DEG_1_TES * 15.0f;
 }
 
-// @f4 0x1429a7de0
+// @f4 0x1429a7de0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TES {
 extern float DEG_TO_RAD_TES;
 extern float DEG_1_TES;
@@ -3374,7 +3374,7 @@ void init_DEG_1_TES()
 }
 }   // namespace ns_init_DEG_1_TES
 
-// @f4 0x1429a7e00
+// @f4 0x1429a7e00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TES[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3383,7 +3383,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TES()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TES, 0);
 }
 
-// @f4 0x1429a7e10
+// @f4 0x1429a7e10  shared/fileio/TES.cpp:8170
 namespace ns_init_LoadedQueuedRefArray {
 extern unsigned char LoadedQueuedRefArray[];
 extern unsigned char LoadedQueuedRefArray_iSize[];
@@ -3400,7 +3400,7 @@ void init_LoadedQueuedRefArray()
 }
 }   // namespace ns_init_LoadedQueuedRefArray
 
-// @f4 0x1429a7e40
+// @f4 0x1429a7e40  shared/fileio/TES.cpp:552
 extern unsigned char PreloadedExtCellA[];
 extern unsigned char PreloadedExtCellA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3415,7 +3415,7 @@ void init_PreloadedExtCellA()
     atexit_atonexit(atexit_PreloadedExtCellA);
 }
 
-// @f4 0x1429a7e70
+// @f4 0x1429a7e70  shared/fileio/TES.cpp:551
 namespace ns_init_TransitionCellA {
 extern unsigned char TransitionCellA[];
 extern unsigned char TransitionCellA_iSize[];
@@ -3432,7 +3432,7 @@ void init_TransitionCellA()
 }
 }   // namespace ns_init_TransitionCellA
 
-// @f4 0x1429a83e0
+// @f4 0x1429a83e0  shared/fileio/TES.cpp:275
 namespace ns_init_fAlphReduce {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3469,7 +3469,7 @@ void InitINISetting_fAlphaReduce_Weather()
 }
 }   // namespace ns_init_fAlphReduce
 
-// @f4 0x1429a8450
+// @f4 0x1429a8450  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_TES;
 extern float fBS2HkScaleSC_TES;
 
@@ -3479,7 +3479,7 @@ void init_bhkConvert_fBS2HkScaleSC_TES()
     fBS2HkScaleSC_TES = 1.0f / fHk2BSScaleSC_TES;
 }
 
-// @f4 0x1429a8860
+// @f4 0x1429a8860  shared/fileio/TES.cpp:303
 namespace ns_init_fGetMaterialPickHeightOffset {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3516,7 +3516,7 @@ void InitGameSetting_fGetMaterialPickHeightOffset()
 }
 }   // namespace ns_init_fGetMaterialPickHeightOffset
 
-// @f4 0x1429a8b00
+// @f4 0x1429a8b00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TES {
 extern float DEG_15_TES;
 extern float fMaxAngleToConsiderForwardC_TES;
@@ -3527,7 +3527,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TES()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TES
 
-// @f4 0x1429a8b20
+// @f4 0x1429a8b20  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_TES;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES;
 
@@ -3536,7 +3536,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_TES = DEG_15_TES;
 }
 
-// @f4 0x1429a8d70
+// @f4 0x1429a8d70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TES {
 extern float DEG_1_TES;
 extern float fSmallAngleS_TES;
@@ -3547,7 +3547,7 @@ void init_Movement_Constants_fSmallAngleS_TES()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TES
 
-// @f4 0x1429a8d90
+// @f4 0x1429a8d90  bspathfinding/MovementDefines.h:208
 extern float DEG_1_TES;
 extern float fSmallAngleSpeedS_TES;
 
@@ -3556,7 +3556,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TES()
     fSmallAngleSpeedS_TES = DEG_1_TES;
 }
 
-// @f4 0x1429a8e10
+// @f4 0x1429a8e10  shared/fileio/TES.cpp:250
 namespace ns_init_iExteriorBufferSize {
 struct Object;
 
@@ -3587,7 +3587,7 @@ void init_iExteriorBufferSize()
 }
 }   // namespace ns_init_iExteriorBufferSize
 
-// @f4 0x1429a9850
+// @f4 0x1429a9850  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TES {
 extern "C" float fBS2HkScaleSC_TES;
 extern "C" float vBS2HkScaleSC_TES;
@@ -3604,7 +3604,7 @@ void init_bhkConvert_vBS2HkScaleSC_TES()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TES
 
-// @f4 0x1429a9880
+// @f4 0x1429a9880  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TES;

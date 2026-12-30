@@ -14,7 +14,7 @@
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c39d70
+// @f4 0x141c39d70  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:110
 namespace ns_NiColorExtraDataController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -60,7 +60,7 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
 }
 }   // namespace ns_NiColorExtraDataController_CreateClone
 
-// @f4 0x141c39e50
+// @f4 0x141c39e50  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:126
 void NiExtraDataController_LoadBinary();
 
 void NiColorExtraDataController_LoadBinary(void)
@@ -69,7 +69,7 @@ void NiColorExtraDataController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c39e60
+// @f4 0x141c39e60  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:131
 void NiExtraDataController_LinkObject();
 
 void NiColorExtraDataController_LinkObject(void)
@@ -78,7 +78,7 @@ void NiColorExtraDataController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c39e70
+// @f4 0x141c39e70  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:136
 void NiExtraDataController_RegisterStreamables();
 
 void NiColorExtraDataController_RegisterStreamables(void)
@@ -87,7 +87,7 @@ void NiColorExtraDataController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c39e80
+// @f4 0x141c39e80  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:141
 void NiExtraDataController_SaveBinary();
 
 void NiColorExtraDataController_SaveBinary(void)
@@ -96,7 +96,7 @@ void NiColorExtraDataController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c39e90
+// @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
 void NiExtraDataController_IsEqual();
 
 void NiColorExtraDataController_IsEqual(void)
@@ -105,7 +105,7 @@ void NiColorExtraDataController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c39ea0
+// @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
 namespace ns_NiColorExtraDataController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -152,7 +152,7 @@ void* Create_NiColorExtraDataController()
 }
 }   // namespace ns_NiColorExtraDataController_CreateObject
 
-// @f4 0x141c39f50
+// @f4 0x141c39f50  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:30
 // Base constructor of the object.
 void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
 
@@ -166,7 +166,7 @@ ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObje
     return object;
 }
 
-// @f4 0x141c39f80
+// @f4 0x141c39f80  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:72
 namespace ns_NiColorExtraDataController_Update {
 struct NiColorA
 {
@@ -274,14 +274,14 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const float* 
 }
 }   // namespace ns_NiColorExtraDataController_Update
 
-// @f4 0x141c3a030
+// @f4 0x141c3a030  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:39
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
 struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Retained* retained;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
 Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
-// @f4 0x141c3a0a0
+// @f4 0x141c3a0a0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:48
 namespace ns_NiColorExtraDataController_SynchronizePoseInterpolator {
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct ColorControllerRTTI {
@@ -357,7 +357,7 @@ void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataCont
 }
 }   // namespace ns_NiColorExtraDataController_SynchronizePoseInterpolator
 
-// @f4 0x141c3a120
+// @f4 0x141c3a120  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:63
 namespace ns_NiColorExtraDataController_CreateBlendInterpolator {
 struct MemoryManager;
 struct ColorInterpolator;
@@ -380,7 +380,7 @@ ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtra
 }
 }   // namespace ns_NiColorExtraDataController_CreateBlendInterpolator
 
-// @f4 0x141c3a190
+// @f4 0x141c3a190  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:34
 namespace ns_NiColorExtraDataController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiColorExtraDataController_vftable[];
@@ -402,7 +402,7 @@ CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
 }
 }   // namespace ns_NiColorExtraDataController_ctor
 
-// @f4 0x141c3a1c0
+// @f4 0x141c3a1c0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:100
 // NiColorExtraDataController_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -471,7 +471,7 @@ void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_objec
     a_object->Unk32();
 }
 
-// @f4 0x141c3a1e0
+// @f4 0x141c3a1e0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
 void NiColorExtraDataController_CreateObject();
 
 void CreateNS_NiColorExtraDataController_Create(void)
@@ -512,7 +512,7 @@ void* NiColorExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c3a260
+// @f4 0x141c3a260  gamebryo/corelibs/nianimation/NiColorExtraDataController.h:23
 namespace ns_NiColorExtraDataController_GetRTTI {
 extern const NiRTTI NiColorExtraDataController_ms_RTTI;
 
@@ -528,7 +528,7 @@ const NiRTTI* NiColorExtraDataController::GetRTTI() const
 }
 }   // namespace ns_NiColorExtraDataController_GetRTTI
 
-// @f4 0x141c3a270
+// @f4 0x141c3a270  gamebryo/corelibs/nimain/NiColorExtraData.inl:27
 namespace ns_NiColorExtraData_GetValue {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword18To0And1CTo4And20To8And24ToC(const uint32_t* src, uint32_t* dest) {
@@ -540,7 +540,7 @@ uint32_t* CopyDword18To0And1CTo4And20To8And24ToC(const uint32_t* src, uint32_t* 
 }
 }   // namespace ns_NiColorExtraData_GetValue
 
-// @f4 0x142af17b0
+// @f4 0x142af17b0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorExtraDataController_ms_RTTI;

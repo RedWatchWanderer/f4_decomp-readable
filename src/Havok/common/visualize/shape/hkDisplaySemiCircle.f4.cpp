@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141aaa230
+// @f4 0x141aaa230  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:93
 class hkDisplayGeometry
 {
 public:

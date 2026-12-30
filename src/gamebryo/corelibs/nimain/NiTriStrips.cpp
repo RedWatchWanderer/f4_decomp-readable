@@ -7,7 +7,7 @@
 #include "shared/ConstructedObject.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141bd7420
+// @f4 0x141bd7420  gamebryo/corelibs/nimain/NiTriStrips.cpp:116
 namespace ns_NiTriStrips_CreateClone {
 class MemoryManager
 {
@@ -88,7 +88,7 @@ NiTriStrips* NiTriStrips::CreateClone(void* kCloning)
 }
 }   // namespace ns_NiTriStrips_CreateClone
 
-// @f4 0x141bd7500
+// @f4 0x141bd7500  gamebryo/corelibs/nimain/NiTriStrips.cpp:133
 namespace ns_NiTriStrips_LoadBinary {
 // src: PC_PDB_2019 0x141bd7500
 class NiStream;
@@ -113,7 +113,7 @@ void NiTriStrips::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiTriStrips_LoadBinary
 
-// @f4 0x141bd7510
+// @f4 0x141bd7510  gamebryo/corelibs/nimain/NiTriStrips.cpp:138
 void NiTriBasedGeom_LinkObject();
 
 void NiTriStrips_LinkObject(void)
@@ -122,7 +122,7 @@ void NiTriStrips_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd7520
+// @f4 0x141bd7520  gamebryo/corelibs/nimain/NiTriStrips.cpp:143
 void NiTriBasedGeom_RegisterStreamables();
 
 void NiTriStrips_RegisterStreamables(void)
@@ -131,7 +131,7 @@ void NiTriStrips_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd7530
+// @f4 0x141bd7530  gamebryo/corelibs/nimain/NiTriStrips.cpp:148
 void NiTriBasedGeom_SaveBinary();
 
 void NiTriStrips_SaveBinary(void)
@@ -140,7 +140,7 @@ void NiTriStrips_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bd7540
+// @f4 0x141bd7540  gamebryo/corelibs/nimain/NiTriStrips.cpp:153
 void NiTriBasedGeom_IsEqual();
 
 void NiTriStrips_IsEqual(void)
@@ -149,7 +149,7 @@ void NiTriStrips_IsEqual(void)
     return;
 }
 
-// @f4 0x141bd7550
+// @f4 0x141bd7550  gamebryo/corelibs/nimain/NiTriStrips.cpp:129
 namespace ns_NiTriStrips_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -200,7 +200,7 @@ NiTriStrips* NiTriStrips_CreateObject()
 }
 }   // namespace ns_NiTriStrips_CreateObject
 
-// @f4 0x141bd7600
+// @f4 0x141bd7600  gamebryo/corelibs/nimain/NiTriStrips.cpp:33
 namespace ns_NiTriStrips_ctor_NiColorA_NiPoint2_DataFlags {
 class NiTriStrips;
 struct Ptr {
@@ -229,7 +229,7 @@ void* NiTriStrips_ctor_NiColorA_DataFlags(NiTriStrips* self, uint16_t usVertices
 }
 }   // namespace ns_NiTriStrips_ctor_NiColorA_NiPoint2_DataFlags
 
-// @f4 0x141bd7700
+// @f4 0x141bd7700  gamebryo/corelibs/nimain/NiTriStrips.cpp:43
 namespace ns_NiTriStrips_ctor_ushort_NiColorA_NiPoint2 {
 class NiTriStrips;
 struct Ptr {
@@ -261,7 +261,7 @@ void* NiTriStrips_ctor_NiColorA_NiPoint2(NiTriStrips* self, uint16_t usVertices,
 }
 }   // namespace ns_NiTriStrips_ctor_ushort_NiColorA_NiPoint2
 
-// @f4 0x141bd77e0
+// @f4 0x141bd77e0  gamebryo/corelibs/nimain/NiTriStrips.cpp:54
 namespace ns_NiTriStrips_ctor_NiPoint2_DataFlags {
 struct ConstructedObject;
 
@@ -302,7 +302,7 @@ NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t usV
 }
 }   // namespace ns_NiTriStrips_ctor_NiPoint2_DataFlags
 
-// @f4 0x141bd78c0
+// @f4 0x141bd78c0  gamebryo/corelibs/nimain/NiTriStrips.cpp:63
 namespace ns_NiTriStrips_ctor_ushort_NiPoint2 {
 struct NiGeometryData_TptrAllocation_NiPoint3 { // src: reasoned
     void* ptr;
@@ -377,7 +377,7 @@ NiTriStrips* NiTriStrips::NiTriStrips_ctor_ushort_NiPoint2(
 }
 }   // namespace ns_NiTriStrips_ctor_ushort_NiPoint2
 
-// @f4 0x141bd7980
+// @f4 0x141bd7980  gamebryo/corelibs/nimain/NiTriStrips.cpp:74
 namespace ns_NiTriStrips_ctor_NiColorA_DataFlags {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -426,7 +426,7 @@ NiTriStrips::NiTriStrips(uint16_t usVertices, Handle pkVertex, Handle pkNormal, 
 }
 }   // namespace ns_NiTriStrips_ctor_NiColorA_DataFlags
 
-// @f4 0x141bd7b20
+// @f4 0x141bd7b20  gamebryo/corelibs/nimain/NiTriStrips.cpp:91
 namespace ns_NiTriStrips_ctor_ushort_DataFlags {
 extern const unsigned char NiTriStrips_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -490,7 +490,7 @@ NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocati
 }
 }   // namespace ns_NiTriStrips_ctor_ushort_DataFlags
 
-// @f4 0x141bd7bf0
+// @f4 0x141bd7bf0  gamebryo/corelibs/nimain/NiTriStrips.cpp:99
 namespace ns_NiTriStrips_ctor_ushort_NiGeometryData {
 class NiTriStrips;
 struct Ptr {
@@ -522,7 +522,7 @@ void* NiTriStrips_ctor_ushort_NiGeometryData(NiTriStrips* self, uint16_t usVerti
 }
 }   // namespace ns_NiTriStrips_ctor_ushort_NiGeometryData
 
-// @f4 0x141bd7cb0
+// @f4 0x141bd7cb0  gamebryo/corelibs/nimain/NiTriStrips.cpp:104
 namespace ns_NiTriStrips_ctor_NiTriStripsData {
 // Base constructor of the object.
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject* object);
@@ -538,7 +538,7 @@ ConstructedObject* NiTriStrips_ctor_NiTriStripsData(ConstructedObject* object)
 }
 }   // namespace ns_NiTriStrips_ctor_NiTriStripsData
 
-// @f4 0x141bd7ce0
+// @f4 0x141bd7ce0  gamebryo/corelibs/nimain/NiTriStrips.cpp:108
 extern const char NiTriStrips_vftable[];
 void NiTriBasedGeom_ctor(DispatchObject* self);
 
@@ -572,7 +572,7 @@ void* NiTriStrips_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiTriStrips_scalar_deleting_dtor
 
-// @f4 0x141bd7d90
+// @f4 0x141bd7d90  gamebryo/corelibs/nimain/NiTriStrips.h:28
 namespace ns_NiTriStrips_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTriStrips_ms_RTTI;
@@ -589,7 +589,7 @@ const NiRTTI* NiTriStrips::GetRTTI() const
 }
 }   // namespace ns_NiTriStrips_GetRTTI
 
-// @f4 0x141bd7da0
+// @f4 0x141bd7da0  gamebryo/corelibs/nimain/NiTriStrips.h:82
 class NiTriStrips;
 
 NiTriStrips* NiTriStrips_IsTriStrips(NiTriStrips* self)
@@ -597,7 +597,7 @@ NiTriStrips* NiTriStrips_IsTriStrips(NiTriStrips* self)
     return self;
 }
 
-// @f4 0x142af01b0
+// @f4 0x142af01b0  gamebryo/corelibs/nimain/NiTriStrips.cpp:22
 namespace ns_init_NiTriStrips_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

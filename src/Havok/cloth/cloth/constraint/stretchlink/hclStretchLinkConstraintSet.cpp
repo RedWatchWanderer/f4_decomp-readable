@@ -8,7 +8,7 @@
 #include "shared/Vector4.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f8c380
+// @f4 0x141f8c380  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet(const Vector4* vector)
 {
@@ -18,7 +18,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclStretchLinkConstraintSet(const Vector4
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141f8c3b0
+// @f4 0x141f8c3b0  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSet.cpp:25
 namespace ns_hclStretchLinkConstraintSet_ctor {
 // The class vtable.  src: RTTI (??_7hclStretchLinkConstraintSet@@6B@)
 extern "C" void* hclStretchLinkConstraintSet_vftable[];
@@ -47,14 +47,14 @@ hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_ctor(hclStretchLinkCons
 }
 }   // namespace ns_hclStretchLinkConstraintSet_ctor
 
-// @f4 0x141f8c3f0
+// @f4 0x141f8c3f0  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSet.cpp:29
 unsigned char* hclStretchLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f8c400
+// @f4 0x141f8c400  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSet.cpp:35
 class hclStretchLinkConstraintSet;
 
 unsigned int hclStretchLinkConstraintSet_spuElfsSupported(const hclStretchLinkConstraintSet*)
@@ -62,7 +62,7 @@ unsigned int hclStretchLinkConstraintSet_spuElfsSupported(const hclStretchLinkCo
     return 0x1u;
 }
 
-// @f4 0x141f8c500
+// @f4 0x141f8c500  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSet.cpp:43
 namespace hclSimClothData {
 struct ParticleData {
 	float m_mass;

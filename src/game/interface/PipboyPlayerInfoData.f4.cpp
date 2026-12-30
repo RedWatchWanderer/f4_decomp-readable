@@ -25,7 +25,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
 
-// @f4 0x140c3af30
+// @f4 0x140c3af30  game/interface/PipboyPlayerInfoData.cpp:124
 namespace ns_PipboyPlayerInfoData_Populate {
 class TBO_InstanceData;
 
@@ -401,7 +401,7 @@ void PipboyPlayerInfoData::Populate(bool) {
 }
 }   // namespace ns_PipboyPlayerInfoData_Populate
 
-// @f4 0x140c3c740
+// @f4 0x140c3c740  game/interface/PipboyPlayerInfoData.cpp:419
 namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerActiveEffectChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -564,7 +564,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const PlayerActiveEffect
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerActiveEffectChanged
 
-// @f4 0x140c3ca20
+// @f4 0x140c3ca20  game/interface/PipboyPlayerInfoData.cpp:528
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PipboyPlayerInfoData_FillWeaponData {
@@ -1105,7 +1105,7 @@ void PipboyPlayerInfoData::FillWeaponData()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c3cda0
+// @f4 0x140c3cda0  game/interface/PipboyPlayerInfoData.cpp:455
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PipboyPlayerInfoData_FillArmorData {
@@ -1671,7 +1671,7 @@ void PipboyPlayerInfoData::FillArmorData()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c3e1d0
+// @f4 0x140c3e1d0  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f {
 // Under the lock of the object held at +0xF8, the item is handed to that object's list at +0x58.
 struct Item;

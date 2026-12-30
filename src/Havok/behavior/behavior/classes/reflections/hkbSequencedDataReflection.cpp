@@ -11,14 +11,14 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x1419cc070
+// @f4 0x1419cc070  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:117
 // Nothing to unload for a bool-variable sequenced data sample.
 // src: PC_PDB_2019 0x1419cc070
 void cleanupLoadedObjecthkbBoolVariableSequencedDataSample()
 {
 }
 
-// @f4 0x1419cc080
+// @f4 0x1419cc080  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:211
 namespace ns_finishLoadedObjecthkbBoolVariableSequencedData {
 extern uint8_t hkbBoolVariableSequencedData_vftable;
 
@@ -31,7 +31,7 @@ void finishLoadedObjecthkbBoolVariableSequencedData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBoolVariableSequencedData
 
-// @f4 0x1419cc0a0
+// @f4 0x1419cc0a0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:217
 namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedData {
 struct hkbBoolVariableSequencedData;
 
@@ -47,7 +47,7 @@ void cleanupLoadedObjecthkbBoolVariableSequencedData(hkbBoolVariableSequencedDat
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoolVariableSequencedData
 
-// @f4 0x1419cc0b0
+// @f4 0x1419cc0b0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:221
 namespace ns_getVtablehkbBoolVariableSequencedData {
 extern unsigned char hkbBoolVariableSequencedData_vftable[];
 
@@ -57,19 +57,19 @@ void* getVtablehkbBoolVariableSequencedData()
 }
 }   // namespace ns_getVtablehkbBoolVariableSequencedData
 
-// @f4 0x1419cc0c0
+// @f4 0x1419cc0c0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:324
 // Nothing to unload for a sequenced event.
 // src: PC_PDB_2019 0x1419cc0c0
 void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent()
 {
 }
 
-// @f4 0x1419cc0d0
+// @f4 0x1419cc0d0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:330
 void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent_hkbSequencedDataReflection()
 {
 }
 
-// @f4 0x1419cc0e0
+// @f4 0x1419cc0e0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:388
 namespace ns_finishLoadedObjecthkbEventSequencedData {
 extern uint8_t hkbEventSequencedData_vftable;
 
@@ -82,7 +82,7 @@ void finishLoadedObjecthkbEventSequencedData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbEventSequencedData
 
-// @f4 0x1419cc100
+// @f4 0x1419cc100  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:394
 namespace ns_cleanupLoadedObjecthkbEventSequencedData {
 struct hkbEventSequencedData;
 
@@ -98,7 +98,7 @@ void cleanupLoadedObjecthkbEventSequencedData(hkbEventSequencedData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventSequencedData
 
-// @f4 0x1419cc110
+// @f4 0x1419cc110  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:398
 namespace ns_getVtablehkbEventSequencedData {
 extern unsigned char hkbEventSequencedData_vftable[];
 
@@ -108,12 +108,12 @@ void* getVtablehkbEventSequencedData()
 }
 }   // namespace ns_getVtablehkbEventSequencedData
 
-// @f4 0x1419cc120
+// @f4 0x1419cc120  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:501
 void cleanupLoadedObjecthkbIntVariableSequencedDataSample()
 {
 }
 
-// @f4 0x1419cc130
+// @f4 0x1419cc130  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:594
 namespace ns_finishLoadedObjecthkbIntVariableSequencedData {
 extern uint8_t hkbIntVariableSequencedData_vftable;
 
@@ -126,7 +126,7 @@ void finishLoadedObjecthkbIntVariableSequencedData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbIntVariableSequencedData
 
-// @f4 0x1419cc150
+// @f4 0x1419cc150  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:600
 namespace ns_cleanupLoadedObjecthkbIntVariableSequencedData {
 struct hkbIntVariableSequencedData;
 
@@ -142,7 +142,7 @@ void cleanupLoadedObjecthkbIntVariableSequencedData(hkbIntVariableSequencedData*
 }
 }   // namespace ns_cleanupLoadedObjecthkbIntVariableSequencedData
 
-// @f4 0x1419cc160
+// @f4 0x1419cc160  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:604
 namespace ns_getVtablehkbIntVariableSequencedData {
 extern unsigned char hkbIntVariableSequencedData_vftable[];
 
@@ -152,17 +152,17 @@ void* getVtablehkbIntVariableSequencedData()
 }
 }   // namespace ns_getVtablehkbIntVariableSequencedData
 
-// @f4 0x1419cc170
+// @f4 0x1419cc170  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:707
 void finishLoadedObjecthkbRealVariableSequencedDataSample()
 {
 }
 
-// @f4 0x1419cc180
+// @f4 0x1419cc180  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:713
 void cleanupLoadedObjecthkbRealVariableSequencedDataSample()
 {
 }
 
-// @f4 0x1419cc190
+// @f4 0x1419cc190  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:806
 namespace ns_finishLoadedObjecthkbRealVariableSequencedData {
 extern uint8_t hkbRealVariableSequencedData_vftable;
 
@@ -175,7 +175,7 @@ void finishLoadedObjecthkbRealVariableSequencedData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbRealVariableSequencedData
 
-// @f4 0x1419cc1b0
+// @f4 0x1419cc1b0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:812
 namespace ns_cleanupLoadedObjecthkbRealVariableSequencedData {
 struct hkbRealVariableSequencedData;
 
@@ -191,7 +191,7 @@ void cleanupLoadedObjecthkbRealVariableSequencedData(hkbRealVariableSequencedDat
 }
 }   // namespace ns_cleanupLoadedObjecthkbRealVariableSequencedData
 
-// @f4 0x1419cc1c0
+// @f4 0x1419cc1c0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:816
 namespace ns_getVtablehkbRealVariableSequencedData {
 extern unsigned char hkbRealVariableSequencedData_vftable[];
 
@@ -201,12 +201,12 @@ void* getVtablehkbRealVariableSequencedData()
 }
 }   // namespace ns_getVtablehkbRealVariableSequencedData
 
-// @f4 0x1419cc1d0
+// @f4 0x1419cc1d0  Havok/common/base/container/array/hkArrayUtil.inl:66
 void hkArrayUtil_destruct_hkbBoolVariableSequencedData_Sample()
 {
 }
 
-// @f4 0x1419cc1e0
+// @f4 0x1419cc1e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample {
 class hkBaseObject {
 public:
@@ -217,7 +217,7 @@ public:
 void hkBaseObject::hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample() {}
 }   // namespace ns_hkArrayUtil_destruct_hkbIntVariableSequencedData_Sample
 
-// @f4 0x1419cc1f0
+// @f4 0x1419cc1f0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbRealVariableSequencedData_Sample {
 namespace hkbEventSequencedData {
 // src: PC_PDB_2019 (hkbEventSequencedData::SequencedEvent), 32 bytes
@@ -253,7 +253,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value>
 template void hkArrayUtil::destruct<hkbEventSequencedData::SequencedEvent>(hkbEventSequencedData::SequencedEvent* t, int n, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_destruct_hkbRealVariableSequencedData_Sample
 
-// @f4 0x1419cc200
+// @f4 0x1419cc200  Havok/common/base/container/array/hkArrayUtil.inl:66
 // The duplicate entry of hkArrayUtil::destruct<hkbEventSequencedData::SequencedEvent>:
 // the real decorated name belongs to 0x1419cc1f0, so this copy keeps its own name.
 // src: PC_PDB_2019 0x1419cc200
@@ -261,7 +261,7 @@ extern "C" void hkArrayUtil_destruct_hkbEventSequencedData_SequencedEvent()
 {
 }
 
-// @f4 0x1419cc210
+// @f4 0x1419cc210  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419cc210  hkArray<hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>::hkArray<hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbBoolVariableSequencedData
 {
@@ -272,7 +272,7 @@ hkArray_ctor_hkbBoolVariableSequencedData::hkArray_ctor_hkbBoolVariableSequenced
 {
 }
 
-// @f4 0x1419cc220
+// @f4 0x1419cc220  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419cc220  hkArray<hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>::hkArray<hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor
 {
@@ -283,7 +283,7 @@ hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_ctor::hkArra
 {
 }
 
-// @f4 0x1419cc230
+// @f4 0x1419cc230  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419cc230  hkArrayBase<hkbBoolVariableSequencedData::Sample>::hkArrayBase<hkbBoolVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbRealVariableSequencedData
 {
@@ -294,7 +294,7 @@ hkArray_ctor_hkbRealVariableSequencedData::hkArray_ctor_hkbRealVariableSequenced
 {
 }
 
-// @f4 0x1419cc240
+// @f4 0x1419cc240  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419cc240  hkArray<hkbEventSequencedData::SequencedEvent,hkContainerHeapAllocator>::hkArray<hkbEventSequencedData::SequencedEvent,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkbEventSequencedData
 {
@@ -305,7 +305,7 @@ hkArray_ctor_hkbEventSequencedData::hkArray_ctor_hkbEventSequencedData()
 {
 }
 
-// @f4 0x1419cc250
+// @f4 0x1419cc250  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419cc250  hkArrayBase<hkbRealVariableSequencedData::Sample>::hkArrayBase<hkbRealVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor
 {
@@ -316,7 +316,7 @@ hkArrayBase_hkbBoolVariableSequencedData_Sample_ctor::hkArrayBase_hkbBoolVariabl
 {
 }
 
-// @f4 0x1419cc260
+// @f4 0x1419cc260  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419cc260  hkArrayBase<hkbIntVariableSequencedData::Sample>::hkArrayBase<hkbIntVariableSequencedData::Sample>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbIntVariableSequencedData_Sample_ctor
 {
@@ -327,7 +327,7 @@ hkArrayBase_hkbIntVariableSequencedData_Sample_ctor::hkArrayBase_hkbIntVariableS
 {
 }
 
-// @f4 0x1419cc270
+// @f4 0x1419cc270  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419cc270  hkbRealVariableSequencedData::Sample::Sample(hkFinishLoadedObjectFlag)
 struct hkArrayBase_hkbRealVariableSequencedData_Sample_ctor
 {
@@ -338,7 +338,7 @@ hkArrayBase_hkbRealVariableSequencedData_Sample_ctor::hkArrayBase_hkbRealVariabl
 {
 }
 
-// @f4 0x1419cc280
+// @f4 0x1419cc280  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419cc280  hkArrayBase<hkbEventSequencedData::SequencedEvent>::hkArrayBase<hkbEventSequencedData::SequencedEvent>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor
 {
@@ -349,7 +349,7 @@ hkArrayBase_hkbEventSequencedData_SequencedEvent_ctor::hkArrayBase_hkbEventSeque
 {
 }
 
-// @f4 0x1419cc290
+// @f4 0x1419cc290  Havok/behavior/behavior/sequence/hkbSequencedData.h:151
 // src: PC_PDB_2019 0x1419cc290  hkbEventSequencedData::SequencedEvent::SequencedEvent(hkFinishLoadedObjectFlag f)
 struct hkbRealVariableSequencedData_Sample_ctor
 {
@@ -360,7 +360,7 @@ hkbRealVariableSequencedData_Sample_ctor::hkbRealVariableSequencedData_Sample_ct
 {
 }
 
-// @f4 0x1419cc2a0
+// @f4 0x1419cc2a0  Havok/behavior/behavior/sequence/hkbSequencedData.h:88
 // src: PC_PDB_2019 0x1419cc2a0  hkbEventSequencedData::SequencedEvent::SequencedEvent(hkFinishLoadedObjectFlag f)
 struct hkbEventSequencedData_SequencedEvent_ctor
 {
@@ -371,7 +371,7 @@ hkbEventSequencedData_SequencedEvent_ctor::hkbEventSequencedData_SequencedEvent_
 {
 }
 
-// @f4 0x1419cc2b0
+// @f4 0x1419cc2b0  Havok/behavior/behavior/sequence/hkbSequencedData.h:217
 namespace ns_hkbBoolVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
 struct hkbBoolVariableSequencedData;
 
@@ -389,7 +389,7 @@ hkbBoolVariableSequencedData* hkbBoolVariableSequencedData_ctor(hkbBoolVariableS
 }
 }   // namespace ns_hkbBoolVariableSequencedData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419cc2c0
+// @f4 0x1419cc2c0  Havok/behavior/behavior/sequence/hkbSequencedData.h:105
 namespace ns_hkbEventSequencedData_ctor_hkFinishLoadedObjectFlag {
 struct hkbEventSequencedData;
 
@@ -407,7 +407,7 @@ hkbEventSequencedData* hkbEventSequencedData_ctor(hkbEventSequencedData* apArg1)
 }
 }   // namespace ns_hkbEventSequencedData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419cc2d0
+// @f4 0x1419cc2d0  Havok/behavior/behavior/sequence/hkbSequencedData.h:272
 namespace ns_hkbIntVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
 struct hkbIntVariableSequencedData;
 
@@ -425,7 +425,7 @@ hkbIntVariableSequencedData* hkbIntVariableSequencedData_ctor(hkbIntVariableSequ
 }
 }   // namespace ns_hkbIntVariableSequencedData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419cc2e0
+// @f4 0x1419cc2e0  Havok/behavior/behavior/sequence/hkbSequencedData.h:162
 namespace ns_hkbRealVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
 struct hkbRealVariableSequencedData;
 
@@ -443,7 +443,7 @@ hkbRealVariableSequencedData* hkbRealVariableSequencedData_ctor(hkbRealVariableS
 }
 }   // namespace ns_hkbRealVariableSequencedData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419cc2f0
+// @f4 0x1419cc2f0  Havok/behavior/behavior/sequence/hkbSequencedData.h:52
 namespace ns_hkbSequencedData_ctor {
 struct hkbSequencedData;
 
@@ -461,7 +461,7 @@ hkbSequencedData* hkbSequencedData_ctor(hkbSequencedData* apArg1)
 }
 }   // namespace ns_hkbSequencedData_ctor
 
-// @f4 0x1419cc300
+// @f4 0x1419cc300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBoolVariableSequencedData {
 // The Havok memory allocator interface.  The virtual free of a buffer is the
 // fifth entry of the table.  src: PC_PDB_2019 (??_7Allocator@hkContainerHeapAllocator@@6B@)
@@ -517,7 +517,7 @@ hkArray<T, Alloc>::~hkArray()
 template class hkArray<hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_dtor_hkbBoolVariableSequencedData
 
-// @f4 0x1419cc360
+// @f4 0x1419cc360  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cc360)
 
@@ -548,7 +548,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbIntVariableSequencedData_Sample_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419cc3c0
+// @f4 0x1419cc3c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbRealVariableSequencedData {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cc3c0)
 
@@ -579,7 +579,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbRealVariableSequencedData
 
-// @f4 0x1419cc420
+// @f4 0x1419cc420  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbEventSequencedData {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cc420)
 
@@ -771,7 +771,7 @@ void* hkbRealVariableSequencedData_dtor(hkbRealVariableSequencedData* apArg1)
 }
 }   // namespace ns_hkbRealVariableSequencedData_dtor
 
-// @f4 0x1419cc6b0
+// @f4 0x1419cc6b0  Havok/behavior/behavior/sequence/hkbSequencedData.h:171
 namespace ns_hkbBoolVariableSequencedData_operator_delete {
 // src: PC_PDB_2019 0x1419cc6b0
 // hkbBoolVariableSequencedData::operator delete
@@ -810,7 +810,7 @@ void hkbBoolVariableSequencedData::operator delete(void* p, unsigned __int64 nby
 }
 }   // namespace ns_hkbBoolVariableSequencedData_operator_delete
 
-// @f4 0x1419cc700
+// @f4 0x1419cc700  Havok/behavior/behavior/sequence/hkbSequencedData.h:60
 namespace ns_hkbEventSequencedData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -827,7 +827,7 @@ void hkbEventSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbEventSequencedData_operator_delete
 
-// @f4 0x1419cc750
+// @f4 0x1419cc750  Havok/behavior/behavior/sequence/hkbSequencedData.h:226
 namespace ns_hkbIntVariableSequencedData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -844,7 +844,7 @@ void hkbIntVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbIntVariableSequencedData_operator_delete
 
-// @f4 0x1419cc7a0
+// @f4 0x1419cc7a0  Havok/behavior/behavior/sequence/hkbSequencedData.h:114
 namespace ns_hkbRealVariableSequencedData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -861,7 +861,7 @@ void hkbRealVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes
 }
 }   // namespace ns_hkbRealVariableSequencedData_operator_delete
 
-// @f4 0x1419cc7f0
+// @f4 0x1419cc7f0  Havok/behavior/behavior/sequence/hkbSequencedData.h:34
 namespace ns_hkbSequencedData_operator_delete {
 
 struct hkMemoryRouter
@@ -1072,7 +1072,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbSequencedData_scalar_deleting_dtor
 
-// @f4 0x1419ccb20
+// @f4 0x1419ccb20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1100,7 +1100,7 @@ void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
 }
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate
 
-// @f4 0x1419ccb80
+// @f4 0x1419ccb80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1128,7 +1128,7 @@ void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuff
 }
 }   // namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate
 
-// @f4 0x1419ccbe0
+// @f4 0x1419ccbe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1156,7 +1156,7 @@ void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
 }
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate
 
-// @f4 0x1419ccc40
+// @f4 0x1419ccc40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419ccc40)
 
@@ -1184,7 +1184,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate
 
-// @f4 0x1419ccce0
+// @f4 0x1419ccce0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ccce0)
 
@@ -1222,7 +1222,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample
 
-// @f4 0x1419ccd40
+// @f4 0x1419ccd40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ccd40)
 
@@ -1260,7 +1260,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample
 
-// @f4 0x1419ccda0
+// @f4 0x1419ccda0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ccda0)
 
@@ -1298,7 +1298,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample
 
-// @f4 0x1419cce00
+// @f4 0x1419cce00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SequencedEvent {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cce00)
 
@@ -1313,7 +1313,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_SequencedEvent
 
-// @f4 0x142ae61b0
+// @f4 0x142ae61b0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:201
 namespace ns_init_hkbBoolVariableSequencedDataClass {
 class hkClass;
 class hkClassEnum;
@@ -1341,7 +1341,7 @@ void hkClassInit_hkbBoolVariableSequencedData()
 }
 }   // namespace ns_init_hkbBoolVariableSequencedDataClass
 
-// @f4 0x142ae6220
+// @f4 0x142ae6220  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:107
 namespace ns_init_hkbBoolVariableSequencedDataSampleClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1362,7 +1362,7 @@ void init_hkbBoolVariableSequencedDataSampleClass()
 }
 }   // namespace ns_init_hkbBoolVariableSequencedDataSampleClass
 
-// @f4 0x142ae6290
+// @f4 0x142ae6290  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:243
 namespace ns_init_hkbBoolVariableSequencedDataTypeInfo {
 extern uint64_t hkbBoolVariableSequencedDataTypeInfo_m_size;
 extern const char* hkbBoolVariableSequencedDataTypeInfo;
@@ -1388,7 +1388,7 @@ void init_hkbBoolVariableSequencedDataTypeInfo()
 }
 }   // namespace ns_init_hkbBoolVariableSequencedDataTypeInfo
 
-// @f4 0x142ae62f0
+// @f4 0x142ae62f0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:378
 namespace ns_init_hkbEventSequencedDataClass {
 class hkClass;
 class hkClassEnum;
@@ -1415,7 +1415,7 @@ void hkClassInit_hkbEventSequencedData()
 }
 }   // namespace ns_init_hkbEventSequencedDataClass
 
-// @f4 0x142ae6360
+// @f4 0x142ae6360  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:314
 extern unsigned char hkbEventSequencedDataSequencedEvent_Default[];
 extern unsigned char hkbEventSequencedData_SequencedEventClass_Members[];
 extern unsigned char hkbEventSequencedDataSequencedEventClass[];
@@ -1427,7 +1427,7 @@ void init_hkbEventSequencedDataSequencedEventClass()
     hkClass_ctor(hkbEventSequencedDataSequencedEventClass, "hkbEventSequencedDataSequencedEvent", 0, 32, 0, 0, 0, 0, hkbEventSequencedData_SequencedEventClass_Members, 2, hkbEventSequencedDataSequencedEvent_Default, 0, 0, 0);
 }
 
-// @f4 0x142ae63d0
+// @f4 0x142ae63d0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:420
 namespace ns_init_hkbEventSequencedDataTypeInfo {
 extern const char* hkbEventSequencedDataTypeInfo;
 extern const char* hkbEventSequencedDataTypeInfo_m_scopedName;
@@ -1451,7 +1451,7 @@ void init_hkbEventSequencedDataTypeInfo()
 }
 }   // namespace ns_init_hkbEventSequencedDataTypeInfo
 
-// @f4 0x142ae6430
+// @f4 0x142ae6430  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:584
 namespace ns_init_hkbIntVariableSequencedDataClass {
 // Havok reflection types used by the hkClass constructor (forward declarations only).
 struct hkClass;
@@ -1503,7 +1503,7 @@ hkClass* init_hkbIntVariableSequencedDataClass()
 }
 }   // namespace ns_init_hkbIntVariableSequencedDataClass
 
-// @f4 0x142ae64a0
+// @f4 0x142ae64a0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:491
 namespace ns_init_hkbIntVariableSequencedDataSampleClass {
 class hkClass;
 class hkClassEnum;
@@ -1530,7 +1530,7 @@ void hkClassInit_hkbIntVariableSequencedDataSample()
 }
 }   // namespace ns_init_hkbIntVariableSequencedDataSampleClass
 
-// @f4 0x142ae6510
+// @f4 0x142ae6510  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:626
 namespace ns_init_hkbIntVariableSequencedDataTypeInfo {
 
 extern uint64_t hkbIntVariableSequencedDataTypeInfo_m_size;
@@ -1558,7 +1558,7 @@ void init_hkbIntVariableSequencedDataTypeInfo()
 
 }   // namespace ns_init_hkbIntVariableSequencedDataTypeInfo
 
-// @f4 0x142ae6570
+// @f4 0x142ae6570  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:796
 namespace ns_init_hkbRealVariableSequencedDataClass {
 class hkClass;
 class hkClassEnum;
@@ -1586,7 +1586,7 @@ void hkClassInit_hkbRealVariableSequencedData()
 }
 }   // namespace ns_init_hkbRealVariableSequencedDataClass
 
-// @f4 0x142ae65e0
+// @f4 0x142ae65e0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:697
 namespace ns_init_hkbRealVariableSequencedDataSampleClass {
 class hkClass;
 class hkClassEnum;
@@ -1613,7 +1613,7 @@ void hkClassInit_hkbRealVariableSequencedDataSample()
 }
 }   // namespace ns_init_hkbRealVariableSequencedDataSampleClass
 
-// @f4 0x142ae6650
+// @f4 0x142ae6650  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:838
 namespace ns_init_hkbRealVariableSequencedDataTypeInfo {
 
 extern uint64_t hkbRealVariableSequencedDataTypeInfo_m_size;
@@ -1641,7 +1641,7 @@ void init_hkbRealVariableSequencedDataTypeInfo()
 
 }   // namespace ns_init_hkbRealVariableSequencedDataTypeInfo
 
-// @f4 0x142ae66b0
+// @f4 0x142ae66b0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:860
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbSequencedDataClass[];
 

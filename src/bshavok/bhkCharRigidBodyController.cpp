@@ -27,7 +27,7 @@
 #include "types/NiRTTI.h"
 #include "types/bhkCharacterRigidBody.h"
 
-// @f4 0x141dc98f0
+// @f4 0x141dc98f0  bshavok/bhkCharRigidBodyController.cpp:48
 namespace ns_bhkCharRigidBodyControllerCinfo_ctor {
 // Constructors initialising the rigid-body controller's cinfo object.  src: RTTI
 extern "C" void bhkCharacterControllerCinfo_ctor(void* self, bool a, bool b);
@@ -60,7 +60,7 @@ extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(bhkCharRigidBodyController
 }
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_ctor
 
-// @f4 0x141dc9950
+// @f4 0x141dc9950  bshavok/bhkCharRigidBodyController.cpp:51
 namespace ns_bhkCharRigidBodyControllerCinfo_dtor {
 struct bhkCharRigidBodyControllerCinfo
 {
@@ -80,21 +80,21 @@ void bhkCharRigidBodyControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* apThi
 }
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_dtor
 
-// @f4 0x141dc9980
+// @f4 0x141dc9980  bshavok/bhkCharRigidBodyController.cpp:54
 // Always returns zero.
 float bhkCharRigidBodyControllerCinfo_GetKeepDistanceImpl()
 {
     return 0.0f;
 }
 
-// @f4 0x141dc9990
+// @f4 0x141dc9990  bshavok/bhkCharRigidBodyController.cpp:57
 // Always returns zero.
 float bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl()
 {
     return 0.0f;
 }
 
-// @f4 0x141dc99a0
+// @f4 0x141dc99a0  bshavok/bhkCharRigidBodyController.cpp:60
 namespace ns_bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl {
 class bhkCharRigidBodyControllerCinfo;
 
@@ -104,7 +104,7 @@ void bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl(bhkCharRigid
 }
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl
 
-// @f4 0x141dc99b0
+// @f4 0x141dc99b0  bshavok/bhkCharRigidBodyController.cpp:63
 class bhkCharRigidBodyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
@@ -114,7 +114,7 @@ void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerC
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
 }
 
-// @f4 0x141dc99d0
+// @f4 0x141dc99d0  bshavok/bhkCharRigidBodyController.cpp:66
 namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl {
 class bhkCharRigidBodyControllerCinfo;
 
@@ -126,7 +126,7 @@ void bhkCharRigidBodyControllerCinfo_SetOrientationImpl(bhkCharRigidBodyControll
 }
 }   // namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl
 
-// @f4 0x141dc99f0
+// @f4 0x141dc99f0  bshavok/bhkCharRigidBodyController.cpp:70
 extern float real_3f800000;
 
 float bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier()
@@ -134,7 +134,7 @@ float bhkCharRigidBodyControllerCinfo_GetStepHeightMultiplier()
     return real_3f800000;
 }
 
-// @f4 0x141dc9a00
+// @f4 0x141dc9a00  bshavok/bhkCharRigidBodyController.cpp:75
 namespace ns_bhkCharRigidBodyController_ctor {
 class bhkCharRigidBodyControllerCinfo;
 
@@ -207,7 +207,7 @@ bhkCharRigidBodyController::bhkCharRigidBodyController(const bhkCharRigidBodyCon
 }
 }   // namespace ns_bhkCharRigidBodyController_ctor
 
-// @f4 0x141dc9c10
+// @f4 0x141dc9c10  bshavok/bhkCharRigidBodyController.cpp:1165
 struct Arg1;
 
 struct Arg1
@@ -221,7 +221,7 @@ void bhkCharRigidBodyController_onPostSolve(void*, Arg1* apArg1)
 	apArg1->u98 = 0;
 }
 
-// @f4 0x141dc9f10
+// @f4 0x141dc9f10  bshavok/bhkCharRigidBodyController.cpp:527
 namespace ns_bhkCharRigidBodyController_OnContactImpulseEvent {
 // src: RTTI
 class hknpWorld;
@@ -344,7 +344,7 @@ void bhkCharRigidBodyController::OnContactImpulseEvent(const hknpEventHandlerInp
 }
 }   // namespace ns_bhkCharRigidBodyController_OnContactImpulseEvent
 
-// @f4 0x141dca010
+// @f4 0x141dca010  bshavok/bhkCharRigidBodyController.cpp:655
 namespace ns_bhkCharRigidBodyController_BeforeWholePhysicsUpdate {
 struct bhkCharRigidBodyController {
     virtual void Unused0();
@@ -433,7 +433,7 @@ void bhkCharRigidBodyController::BeforeWholePhysicsUpdate()
 }
 }   // namespace ns_bhkCharRigidBodyController_BeforeWholePhysicsUpdate
 
-// @f4 0x141dca050
+// @f4 0x141dca050  bshavok/bhkCharRigidBodyController.cpp:731
 namespace ns_bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve {
 struct Object;
 struct Object2;
@@ -603,7 +603,7 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
 }
 }   // namespace ns_bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve
 
-// @f4 0x141dca470
+// @f4 0x141dca470  bshavok/bhkCharRigidBodyController.cpp:1150
 namespace ns_bhkCharRigidBodyController_AddDynamicBodyContact {
 class Allocator;
 
@@ -751,7 +751,7 @@ void bhkCharRigidBodyController::AddDynamicBodyContact(ContactPointInfo* arConta
 }
 }   // namespace ns_bhkCharRigidBodyController_AddDynamicBodyContact
 
-// @f4 0x141dca560
+// @f4 0x141dca560  bshavok/bhkCharRigidBodyController.cpp:621
 namespace ns_bhkCharRigidBodyController_UpdateWorldData {
 class bhkCharRigidBodyController;
 
@@ -761,7 +761,7 @@ void bhkCharRigidBodyController_UpdateWorldData(bhkCharRigidBodyController* obje
 }
 }   // namespace ns_bhkCharRigidBodyController_UpdateWorldData
 
-// @f4 0x141dca570
+// @f4 0x141dca570  bshavok/bhkCharRigidBodyController.cpp:625
 namespace ns_bhkCharRigidBodyController_CreateInstance {
 // src: PC_PDB_2019 0x141dca570
 // bhkCharRigidBodyController::CreateInstance
@@ -935,7 +935,7 @@ void bhkCharRigidBodyController::CreateInstance(bhkWorld& arWorld)
 }
 }   // namespace ns_bhkCharRigidBodyController_CreateInstance
 
-// @f4 0x141dca640
+// @f4 0x141dca640  bshavok/bhkCharRigidBodyController.cpp:633
 namespace ns_bhkCharRigidBodyController_AddToWorld {
 // src: PC_PDB_2019 0x141dca640
 
@@ -1103,7 +1103,7 @@ void bhkCharRigidBodyController::AddToWorld(bhkWorld& arWorld)
 }
 }   // namespace ns_bhkCharRigidBodyController_AddToWorld
 
-// @f4 0x141dca720
+// @f4 0x141dca720  bshavok/bhkCharRigidBodyController.cpp:641
 namespace ns_bhkCharRigidBodyController_RemoveFromWorld {
 struct hknpBSWorld;
 class hknpBSCharacterRigidBody;
@@ -1182,7 +1182,7 @@ void bhkCharRigidBodyController::RemoveFromWorld()
 }
 }   // namespace ns_bhkCharRigidBodyController_RemoveFromWorld
 
-// @f4 0x141dca7d0
+// @f4 0x141dca7d0  bshavok/bhkCharRigidBodyController.cpp:105
 namespace ns_bhkCharRigidBodyController_Init {
 class hknpBSWorld {};
 struct hknpBodyId { unsigned int m_id; };
@@ -1373,7 +1373,7 @@ void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 }
 }   // namespace ns_bhkCharRigidBodyController_Init
 
-// @f4 0x141dca900
+// @f4 0x141dca900  bshavok/bhkCharRigidBodyController.cpp:649
 namespace ns_bhkCharRigidBodyController_SyncCharRB {
 class bhkCharRigidBodyController;
 struct Local8;
@@ -1482,7 +1482,7 @@ void bhkCharRigidBodyController::SyncCharRB()
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
-// @f4 0x141dcadd0
+// @f4 0x141dcadd0  bshavok/bhkCharRigidBodyController.cpp:325
 void bhkNPCollisionObject_GetBodyId(void*, void*);
 
 void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
@@ -1491,7 +1491,7 @@ void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141dcadf0
+// @f4 0x141dcadf0  bshavok/bhkCharRigidBodyController.cpp:331
 void bhkNPCollisionObject_GetBody();
 
 void bhkCharRigidBodyController_GetBodyImpl(void)
@@ -1500,7 +1500,7 @@ void bhkCharRigidBodyController_GetBodyImpl(void)
     return;
 }
 
-// @f4 0x141dcae00
+// @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342
 namespace ns_bhkCharRigidBodyController_SetShapeImpl {
 struct bhkCharRigidBodyController;
 struct Object2;
@@ -1632,7 +1632,7 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
 }
 }   // namespace ns_bhkCharRigidBodyController_SetShapeImpl
 
-// @f4 0x141dcaeb0
+// @f4 0x141dcaeb0  bshavok/bhkCharRigidBodyController.cpp:274
 namespace ns_bhkCharRigidBodyController_SetWorldImpl {
 class bhkWorld;
 
@@ -1777,7 +1777,7 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* apNewWorld)
 }
 }   // namespace ns_bhkCharRigidBodyController_SetWorldImpl
 
-// @f4 0x141dcaf70
+// @f4 0x141dcaf70  bshavok/bhkCharRigidBodyController.cpp:303
 namespace ns_bhkCharRigidBodyController_GetWorldImpl {
 typedef uint64_t (*MemberCallback_11)(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_27)(uint64_t);
@@ -1823,7 +1823,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
 }
 }   // namespace ns_bhkCharRigidBodyController_GetWorldImpl
 
-// @f4 0x141dcafe0
+// @f4 0x141dcafe0  bshavok/bhkCharRigidBodyController.cpp:384
 extern float real_3f400000;
 
 float bhkCharRigidBodyController_GetVDBAlpha()
@@ -1831,14 +1831,14 @@ float bhkCharRigidBodyController_GetVDBAlpha()
     return real_3f400000;
 }
 
-// @f4 0x141dcaff0
+// @f4 0x141dcaff0  bshavok/bhkCharRigidBodyController.cpp:145
 // Always returns zero.
 float bhkCharRigidBodyController_GetKeepDistanceImpl()
 {
     return 0.0f;
 }
 
-// @f4 0x141dcb000
+// @f4 0x141dcb000  bshavok/bhkCharRigidBodyController.cpp:151
 namespace ns_bhkCharRigidBodyController_SetPositionImpl {
 class bhkNPCollisionObject;
 
@@ -2048,7 +2048,7 @@ void bhkCharRigidBodyController::SetPositionImpl(const hkVector4f &arPos,
 }
 }   // namespace ns_bhkCharRigidBodyController_SetPositionImpl
 
-// @f4 0x141dcb3a0
+// @f4 0x141dcb3a0  bshavok/bhkCharRigidBodyController.cpp:223
 namespace ns_bhkCharRigidBodyController_GetPredictedPositionImpl {
 extern float bhkWorld_fPhysicsUpdateRemainderS;
 extern "C" float* hknpWorld_getBodyLinearVelocity(void*, int);
@@ -2162,7 +2162,7 @@ void bhkCharRigidBodyController::GetPredictedPositionImpl(hkVector4f* arPos) {
 }
 }   // namespace ns_bhkCharRigidBodyController_GetPredictedPositionImpl
 
-// @f4 0x141dcb440
+// @f4 0x141dcb440  bshavok/bhkCharRigidBodyController.cpp:310
 namespace ns_bhkCharRigidBodyController_GetTransformImpl {
 struct hkTransformf {
     __m128 rows[4];
@@ -2246,7 +2246,7 @@ void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* obj
 }
 }   // namespace ns_bhkCharRigidBodyController_GetTransformImpl
 
-// @f4 0x141dcb480
+// @f4 0x141dcb480  bshavok/bhkCharRigidBodyController.cpp:317
 namespace ns_bhkCharRigidBodyController_SetTransformImpl {
 struct Guarded;
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
@@ -2284,7 +2284,7 @@ void bhkCharRigidBodyController::SetTransformImpl(void* arTransformC)
 }
 }   // namespace ns_bhkCharRigidBodyController_SetTransformImpl
 
-// @f4 0x141dcb520
+// @f4 0x141dcb520  bshavok/bhkCharRigidBodyController.cpp:244
 namespace ns_bhkCharRigidBodyController_GetLinearVelocityImpl {
 struct hkVector4f
 {
@@ -2381,7 +2381,7 @@ void bhkCharRigidBodyController::GetLinearVelocityImpl(hkVector4f& arLinVel)
 }
 }   // namespace ns_bhkCharRigidBodyController_GetLinearVelocityImpl
 
-// @f4 0x141dcb580
+// @f4 0x141dcb580  bshavok/bhkCharRigidBodyController.cpp:235
 namespace ns_bhkCharRigidBodyController_SetLinearVelocityImpl {
 extern float bhkWorld_fInitialStepTimeSC;
 
@@ -2477,7 +2477,7 @@ void bhkCharRigidBodyController_SetLinearVelocityImpl(bhkCharRigidBodyController
 }
 }   // namespace ns_bhkCharRigidBodyController_SetLinearVelocityImpl
 
-// @f4 0x141dcb5e0
+// @f4 0x141dcb5e0  bshavok/bhkCharRigidBodyController.cpp:254
 namespace ns_bhkCharRigidBodyController_IntegrateStepImpl {
 struct bhkCharRigidBodyController {
     virtual void Unused0();
@@ -2550,7 +2550,7 @@ bool bhkCharRigidBodyController_IntegrateStepImpl(bhkCharRigidBodyController* ob
 }
 }   // namespace ns_bhkCharRigidBodyController_IntegrateStepImpl
 
-// @f4 0x141dcb610
+// @f4 0x141dcb610  bshavok/bhkCharRigidBodyController.cpp:266
 namespace ns_bhkCharRigidBodyController_FinishMoveImpl {
 struct bhkCharRigidBodyController {
     virtual void Unused0();
@@ -2633,7 +2633,7 @@ void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* objec
 }
 }   // namespace ns_bhkCharRigidBodyController_FinishMoveImpl
 
-// @f4 0x141dcb650
+// @f4 0x141dcb650  bshavok/bhkCharRigidBodyController.cpp:355
 namespace ns_bhkCharRigidBodyController_CheckSupportImpl {
 struct hknpCharacterRigidBody {
     virtual void Unused0();
@@ -2658,7 +2658,7 @@ void bhkCharRigidBodyController_CheckSupportImpl(bhkCharRigidBodyController* obj
 }
 }   // namespace ns_bhkCharRigidBodyController_CheckSupportImpl
 
-// @f4 0x141dcba60
+// @f4 0x141dcba60  bshavok/bhkCharRigidBodyController.cpp:364
 namespace ns_bhkCharRigidBodyController_CheckPenetrationImpl {
 struct bhkCharRigidBodyController
 {
@@ -2806,7 +2806,7 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
 }
 }   // namespace ns_bhkCharRigidBodyController_CheckPenetrationImpl
 
-// @f4 0x141dcbe20
+// @f4 0x141dcbe20  bshavok/bhkCharRigidBodyController.cpp:495
 namespace ns_bhkCharRigidBodyController_SendEventOnNonSupportContactsImpl {
 
 struct hknpCollisionFlags {
@@ -2969,7 +2969,7 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 }
 }   // namespace ns_bhkCharRigidBodyController_SendEventOnNonSupportContactsImpl
 
-// @f4 0x141dcbfe0
+// @f4 0x141dcbfe0  bshavok/bhkCharRigidBodyController.cpp:1103
 class bhkCharRigidBodyController;
 
 // src: RTTI (slot 54 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2977,7 +2977,7 @@ void bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl(bhkCharRigidBody
 {
 }
 
-// @f4 0x141dcbff0
+// @f4 0x141dcbff0  bshavok/bhkCharRigidBodyController.cpp:1109
 namespace ns_bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl {
 class bhkCharRigidBodyController;
 
@@ -2993,7 +2993,7 @@ uint8_t bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl(const bhkChar
 }
 }   // namespace ns_bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl
 
-// @f4 0x141dcc010
+// @f4 0x141dcc010  bshavok/bhkCharRigidBodyController.cpp:1118
 namespace ns_bhkCharRigidBodyController_AddPhysicsStepSubscriptionsImpl {
 struct hknpBSCharacterRigidBody { char pad[0xa8]; bool flag; };
 void hknpBSCharacterRigidBody_addWorldSubscriptions(hknpBSCharacterRigidBody* p);
@@ -3087,7 +3087,7 @@ bool bhkCharRigidBodyController::AddPhysicsStepSubscriptionsImpl()
 }
 }   // namespace ns_bhkCharRigidBodyController_AddPhysicsStepSubscriptionsImpl
 
-// @f4 0x141dcc040
+// @f4 0x141dcc040  bshavok/bhkCharRigidBodyController.cpp:1131
 class bhkCharRigidBodyController;
 
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(void* body);
@@ -3104,7 +3104,7 @@ bool bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl(bhkCharRigidB
     return false;
 }
 
-// @f4 0x141dcc070
+// @f4 0x141dcc070  bshavok/bhkCharRigidBodyController.cpp:1141
 namespace ns_bhkCharRigidBodyController_ApplyMoveImmediately {
 class bhkCharRigidBodyController;
 
@@ -3114,7 +3114,7 @@ void bhkCharRigidBodyController_ApplyMoveImmediately(bhkCharRigidBodyController*
 }
 }   // namespace ns_bhkCharRigidBodyController_ApplyMoveImmediately
 
-// @f4 0x141dcc080
+// @f4 0x141dcc080  bshavok/bhkCharRigidBodyController.cpp:1176
 namespace ns_bhkCharRigidBodyController_ClearCollectorDataImpl {
 struct bhkCharRigidBodyController;
 
@@ -3132,7 +3132,7 @@ void bhkCharRigidBodyController_ClearCollectorDataImpl(bhkCharRigidBodyControlle
 }
 }   // namespace ns_bhkCharRigidBodyController_ClearCollectorDataImpl
 
-// @f4 0x141dcc0a0
+// @f4 0x141dcc0a0  bshavok/bhkCharRigidBodyController.cpp:391
 namespace ns_bhkCharRigidBodyController_CheckStickyCollisions {
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiCount, uint32_t auiItemSize);
@@ -3304,7 +3304,7 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
 }
 }   // namespace ns_bhkCharRigidBodyController_CheckStickyCollisions
 
-// @f4 0x141dccd30
+// @f4 0x141dccd30  bscore/bstarrayalg.h:197
 int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3319,7 +3319,7 @@ int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) 
     return idx;
 }
 
-// @f4 0x141dccd80
+// @f4 0x141dccd80  bscore/bstarrayalg.h:220
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3341,7 +3341,7 @@ int Find_hknpBody_BSScrapArrayAllocator_hknpBody(PointerArray* array, LookupKey*
     return found;
 }
 
-// @f4 0x141dccdd0
+// @f4 0x141dccdd0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo {
 // hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo: allocates space for a_count 64-byte blocks (rounded up to 128 bytes) from the
 // current thread's bump allocator, falling back to the slow path when it does not fit.
@@ -3375,7 +3375,7 @@ void* hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo(int n)
 }
 }   // namespace ns_hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo
 
-// @f4 0x141dcce20
+// @f4 0x141dcce20  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hknpCharacterRigidBody_ContactPointInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3408,7 +3408,7 @@ void hkDeallocateStack_hknpCharacterRigidBody_ContactPointInfo(void* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hknpCharacterRigidBody_ContactPointInfo
 
-// @f4 0x141dcce90
+// @f4 0x141dcce90  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_bhkCharRigidBodyController {
 // hkSignal2_subscribe_bhkCharRigidBodyController: subscribes a member function of an bhkCharRigidBodyController to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -3525,7 +3525,7 @@ typedef void (bhkCharRigidBodyController::*CollisionHandler)(const hknpEventHand
 template hknpEventSignal::Slot* hknpEventSignal::hkSignal2_subscribe_bhkCharRigidBodyController<bhkCharRigidBodyController, CollisionHandler>(bhkCharRigidBodyController* object, CollisionHandler method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_bhkCharRigidBodyController
 
-// @f4 0x141dccf20
+// @f4 0x141dccf20  Havok/common/base/types/hkSignalSlots.hxx:110
 extern void hkSignal_unsubscribeInternal(void* a, void* b, void* c, void* d, int e);
 
 void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c, void* d) {
@@ -3533,7 +3533,7 @@ void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c
     return b;
 }
 
-// @f4 0x141dccf40
+// @f4 0x141dccf40  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint {
 class BSScrapArrayAllocator {
 public:
@@ -3567,7 +3567,7 @@ void* BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint(BSScrapArray* arra
 }
 }   // namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint
 
-// @f4 0x141dccfb0
+// @f4 0x141dccfb0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
@@ -3596,7 +3596,7 @@ NiPointerBhkCharProxyControllerScrapBSTArray* NiPointerBhkCharProxyControllerScr
 }
 }   // namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x141dcd070
+// @f4 0x141dcd070  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3681,7 +3681,7 @@ hkLocalArray<hknpCharacterRigidBody::ContactPointInfo>::hkLocalArray(int capacit
 }
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_ctor
 
-// @f4 0x141dcd130
+// @f4 0x141dcd130  bshavok/bhkCharacterRigidBody.h:109
 namespace ns_bhkCharacterRigidBody_ctor {
 class NiObject;
 void NiObject_ctor(NiObject* object);
@@ -3718,7 +3718,7 @@ bhkCharacterRigidBody::bhkCharacterRigidBody() : spCharRigidObject_m_pntr(0)
 }
 }   // namespace ns_bhkCharacterRigidBody_ctor
 
-// @f4 0x141dcd160
+// @f4 0x141dcd160  bshavok/bhkCharacterRigidBody.h:36
 // Base constructor of the object.
 void hknpCharacterRigidBodyCinfo_ctor(ConstructedObject* object);
 
@@ -3732,7 +3732,7 @@ ConstructedObject* bhkCharacterRigidBodyCinfo_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x141dcd1c0
+// @f4 0x141dcd1c0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor {
 struct ContactPointInfo
 {
@@ -3803,7 +3803,7 @@ void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
 }
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor
 
-// @f4 0x141dcd2a0
+// @f4 0x141dcd2a0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_bhkCharRigidBodyController {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3827,7 +3827,7 @@ void* hkSignal2_MemberSlot_operator_new_bhkCharRigidBodyController()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_bhkCharRigidBodyController
 
-// @f4 0x141dcd2d0
+// @f4 0x141dcd2d0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_bhkCharRigidBodyController {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3854,7 +3854,7 @@ void hkSignal2_MemberSlot_operator_delete_bhkCharRigidBodyController(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_bhkCharRigidBodyController
 
-// @f4 0x141dcd310
+// @f4 0x141dcd310  bshavok/bhkCharRigidBodyController.h:69
 namespace ns_bhkCharRigidBodyController_operator_delete {
 class MemoryManager;
 
@@ -3873,7 +3873,7 @@ void bhkCharRigidBodyController_operator_delete(void* ptr)
 }
 }   // namespace ns_bhkCharRigidBodyController_operator_delete
 
-// @f4 0x141dcd350
+// @f4 0x141dcd350  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBodyListener.h:24
 namespace ns_hknpCharacterRigidBodyListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -4072,7 +4072,7 @@ void* hknpCharacterRigidBodyListener::hknpCharacterRigidBodyListener_scalar_dele
 }
 }   // namespace ns_hknpCharacterRigidBodyListener_scalar_deleting_dtor
 
-// @f4 0x141dcd610
+// @f4 0x141dcd610  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 struct Object;
 struct HandleBumpedCharacterCmd;
@@ -4135,7 +4135,7 @@ uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* a
 }
 }   // namespace ns_BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141dcd690
+// @f4 0x141dcd690  bscore/BSTArray.inl:731
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -4154,7 +4154,7 @@ uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
     return result2;
 }
 
-// @f4 0x141dcd720
+// @f4 0x141dcd720  bshavok/bhkCharacterRigidBody.h:104
 extern const NiRTTI bhkCharacterRigidBody_ms_RTTI;
 
 
@@ -4164,7 +4164,7 @@ const NiRTTI* bhkCharacterRigidBody::GetRTTI() const
     return &bhkCharacterRigidBody_ms_RTTI;
 }
 
-// @f4 0x141dcd730
+// @f4 0x141dcd730  bshavok/bhkCharacterRigidBody.h:176
 namespace ns_bhkCharacterRigidBody_GetSimulatedBody {
 
 struct hknpBodyId
@@ -4239,7 +4239,7 @@ const hknpBody* bhkCharacterRigidBody::GetSimulatedBody() const
 }
 }   // namespace ns_bhkCharacterRigidBody_GetSimulatedBody
 
-// @f4 0x141dcd7b0
+// @f4 0x141dcd7b0  bshavok/bhkCharacterRigidBody.h:156
 namespace ns_bhkCharacterRigidBody_GethkLinearVelocity {
 struct bhkCharacterRigidBody;
 struct Object2;
@@ -4311,7 +4311,7 @@ void*bhkCharacterRigidBody::GethkLinearVelocity() const
 }
 }   // namespace ns_bhkCharacterRigidBody_GethkLinearVelocity
 
-// @f4 0x141dcd850
+// @f4 0x141dcd850  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_bhkCharProxyController {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -4332,7 +4332,7 @@ bool ScrapPointerArray::BSTArray_InitialReserve_bhkCharProxyController(uint32_t 
 }
 }   // namespace ns_BSTArray_InitialReserve_bhkCharProxyController
 
-// @f4 0x141dcd8e0
+// @f4 0x141dcd8e0  bshavok/bhkCharacterRigidBody.h:138
 namespace ns_bhkCharacterRigidBody_SetPosition {
 // src: RTTI (bhkWorld); its BSReadWriteLock sits at +0x6D8.
 class bhkWorld;
@@ -4415,7 +4415,7 @@ void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform&
 }
 }   // namespace ns_bhkCharacterRigidBody_SetPosition
 
-// @f4 0x141dcd9a0
+// @f4 0x141dcd9a0  Havok/common/base/types/hkSignalSlots.hxx:58
 struct Obj {
     char m_pad_0[0x10];
     unsigned __int64 m_q;
@@ -4425,7 +4425,7 @@ struct Obj {
 
 void hkSignal2_MemberSlot_call_bhkCharRigidBodyController(Obj* self) { self->m_fn(self->m_off + self->m_q); }
 
-// @f4 0x141dcd9b0
+// @f4 0x141dcd9b0  Havok/common/base/container/array/hkarray.inl:474
 struct Item {
     char bytes[0x40];
 };
@@ -4441,14 +4441,14 @@ Item* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_end(const Array* array
     return array->data + array->size;
 }
 
-// @f4 0x141dcd9c0
+// @f4 0x141dcd9c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBodyListener.h:31
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpCharacterRigidBodyListener_filterContactPoint()
 {
     return 1;
 }
 
-// @f4 0x141dcd9d0
+// @f4 0x141dcd9d0  bshavok/bhkCharacterRigidBody.h:90
 namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer {
 struct hknpBSCharacterRigidBody {
     char m_pad_0x0[0xb0];
@@ -4459,7 +4459,7 @@ struct hknpBSCharacterRigidBody {
 void* hknpBSCharacterRigidBody::getDeferredCommandsBuffer() { return pDeferredCommands; }
 }   // namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer
 
-// @f4 0x141dcd9e0
+// @f4 0x141dcd9e0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.inl:46
 namespace ns_hknpCharacterRigidBody_getSimulatedBody {
 
 
@@ -4518,7 +4518,7 @@ const hknpBody& hknpCharacterRigidBody::getSimulatedBody() const
 }
 }   // namespace ns_hknpCharacterRigidBody_getSimulatedBody
 
-// @f4 0x141dcda40
+// @f4 0x141dcda40  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController {
 // addr: 0x141dcda40
 // src: RTTI (Havok MemberSlot< bhkCharRigidBodyController, EventMethod >::matchMethod, slot 1)
@@ -4565,17 +4565,17 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 
-// @f4 0x141dcda80
+// @f4 0x141dcda80  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBodyListener.h:41
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterRigidBodyListener_onPostCollide() {
 }
 
-// @f4 0x141dcda90
+// @f4 0x141dcda90  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBodyListener.h:45
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterRigidBodyListener_onPostSolve() {
 }
 
-// @f4 0x141dcdaa0
+// @f4 0x141dcdaa0  bshavok/bhkCharacterRigidBody.h:61
 namespace ns_hknpBSCharacterRigidBody_setBodyId {
 // src: PC_PDB_2019 0x141dcdaa0  void hknpBSCharacterRigidBody::setBodyId(hknpBodyId aBodyId)
 struct hknpBSCharacterRigidBody_setBodyId
@@ -4591,7 +4591,7 @@ void hknpBSCharacterRigidBody_setBodyId::set(int aBodyId)
 }
 }   // namespace ns_hknpBSCharacterRigidBody_setBodyId
 
-// @f4 0x141dcdab0
+// @f4 0x141dcdab0  bshavok/bhkCharacterPointCollector.h:84
 namespace ns_bhkCharacterPointCollector_setCharBody {
 struct bhkCharacterPointCollector
 {
@@ -4856,7 +4856,7 @@ void bhkCharacterPointCollector::setCharBody(int aCharBodyId)
 }
 }   // namespace ns_bhkCharacterPointCollector_setCharBody
 
-// @f4 0x141dcdac0
+// @f4 0x141dcdac0  Havok/common/base/types/physics/contactpoint/hkContactPoint.inl:105
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class hkVector4f;
@@ -4877,7 +4877,7 @@ void hkContactPoint::setNormalOnly(const hkVector4f& normal)
     _mm_store_ps((float*)this + 4, value);
 }
 
-// @f4 0x141dcdae0
+// @f4 0x141dcdae0  Havok/common/base/container/localarray/hklocalarray.h:48
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated {
 struct Object;
 struct Object2;
@@ -4902,7 +4902,7 @@ Object2* hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated(Obj
 }
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated
 
-// @f4 0x142af8e60
+// @f4 0x142af8e60  bshavok/bhkCharRigidBodyController.cpp:34
 extern __m128 xmm_00000000000000003f8000003f800000;
 extern __m128 NonVertSC;
 
@@ -4911,7 +4911,7 @@ void init_NonVertSC() {
     NonVertSC = xmm_00000000000000003f8000003f800000;
 }
 
-// @f4 0x142af8e70
+// @f4 0x142af8e70  bshavok/bhkCharRigidBodyController.cpp:192
 namespace ns_init_bUseCharRBExtrapolation {
 
 
@@ -4935,7 +4935,7 @@ void InitINISetting_bUseCharRBExtrapolation_HAVOK()
 }
 }   // namespace ns_init_bUseCharRBExtrapolation
 
-// @f4 0x142af8ed0
+// @f4 0x142af8ed0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharRigidBodyController;
 extern float fBS2HkScaleSC_bhkCharRigidBodyController;
 
@@ -4945,7 +4945,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharRigidBodyController()
     fBS2HkScaleSC_bhkCharRigidBodyController = 1.0f / fHk2BSScaleSC_bhkCharRigidBodyController;
 }
 
-// @f4 0x142af8ef0
+// @f4 0x142af8ef0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharRigidBodyController {
 extern float fBS2HkScaleSC_bhkCharRigidBodyController;
 extern float vBS2HkScaleSC_bhkCharRigidBodyController;

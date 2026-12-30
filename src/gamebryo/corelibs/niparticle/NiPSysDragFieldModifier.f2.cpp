@@ -4,7 +4,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c6e2f0
+// @f4 0x141c6e2f0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:296
 namespace ns_NiPSysDragFieldModifier_IsEqual {
 // NiPSysDragFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysDragFieldModifier fields are the same.
@@ -27,7 +27,7 @@ bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFi
 }
 }   // namespace ns_NiPSysDragFieldModifier_IsEqual
 
-// @f4 0x141c6eb80
+// @f4 0x141c6eb80  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:168
 namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDir {
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
@@ -249,7 +249,7 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDir
 
-// @f4 0x142af31d0
+// @f4 0x142af31d0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier;
@@ -265,7 +265,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysDragFieldModifier = result;
 }
 
-// @f4 0x142af31f0
+// @f4 0x142af31f0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -30,7 +30,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiTriStrips.h"
 
-// @f4 0x14035c4d0
+// @f4 0x14035c4d0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:790
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
 
 namespace BSResource
@@ -92,7 +92,7 @@ QueuedHandles::~QueuedHandles()
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor
 
-// @f4 0x14035d830
+// @f4 0x14035d830  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1686
 namespace ns_BGSCombinedCellGeometryDB_RequestPreload {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern void *AllocateDefaultAlignedBytes(size_t);
@@ -491,7 +491,7 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
 } // namespace BGSCombinedCellGeometryDB
 }   // namespace ns_BGSCombinedCellGeometryDB_RequestPreload
 
-// @f4 0x14035e120
+// @f4 0x14035e120  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1354
 namespace ns_BGSCombinedCellGeometryDB_CDX_BatchRequest {
 class MemoryManager {
 public:
@@ -711,7 +711,7 @@ bool BGSCombinedCellGeometryDB::CDX::BatchRequest(const CDXInfoKey& aCellKey, IO
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_BatchRequest
 
-// @f4 0x14035e370
+// @f4 0x14035e370  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1383
 namespace ns_BGSCombinedCellGeometryDB_CDX_PreloadGrid {
 enum IO_TASK_PRIORITY {};
 class TESFile;
@@ -1289,7 +1289,7 @@ void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TE
 } // namespace BGSCombinedCellGeometryDB
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_PreloadGrid
 
-// @f4 0x140363b00
+// @f4 0x140363b00  bsresource/bsresourcestreamer.h:441
 namespace ns_BSResource_Streamer_ctor_ModelDB {
 namespace BSStringPool { class Entry; }
 
@@ -1446,7 +1446,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_Streamer_ctor_ModelDB
 
-// @f4 0x140365610
+// @f4 0x140365610  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_ModelDB {
 // addr: 0x140365610
 // src: reasoned
@@ -1508,7 +1508,7 @@ void BSResource_Streamer_dtor_ModelDB(Streamer* s)
 }
 }   // namespace ns_BSResource_Streamer_dtor_ModelDB
 
-// @f4 0x140365760
+// @f4 0x140365760  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:898
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_dtor {
 extern void BSTArrayBase_dtor(BSTArrayBase* apBase) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator) throw();
@@ -1739,7 +1739,7 @@ LoadTask::~LoadTask()
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_dtor
 
-// @f4 0x1403675f0
+// @f4 0x1403675f0  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BGSCombinedCellGeometryDB {
 class BSFixedString {
 public:
@@ -1886,7 +1886,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::M
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BGSCombinedCellGeometryDB
 
-// @f4 0x140368eb0
+// @f4 0x140368eb0  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2003,7 +2003,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_Data
 
-// @f4 0x140369150
+// @f4 0x140369150  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1072
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_CreateData {
 
 template <class T>
@@ -2315,7 +2315,7 @@ BGSCombinedCellGeometryDB::Data* BGSCombinedCellGeometryDB::LoadTask::CreateData
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_CreateData
 
-// @f4 0x14036a400
+// @f4 0x14036a400  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB {
 class BSFixedString
 {
@@ -2436,7 +2436,7 @@ void BSResource::EntryDBBase<CCGTraits>::EmptyLoadQueue() {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB
 
-// @f4 0x14036a4b0
+// @f4 0x14036a4b0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ModelDB {
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -2662,7 +2662,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ModelDB
 
-// @f4 0x14036aba0
+// @f4 0x14036aba0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:648
 namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell {
 namespace BSBTreeFile {
 template <class Key, class Entry, unsigned PageSize> struct PGFSEDL;
@@ -2713,7 +2713,7 @@ bool CDX::GetHasDataForCell(const CDXInfoKey& aCellKey) {
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell
 
-// @f4 0x14036ac00
+// @f4 0x14036ac00  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:638
 namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BSBTreeFile {
 // Source: disassembly of 0x14036ac00 + PDB class layout (CDX, CDXInfoKey, BPTree<...,3>, Cursor, PageEntry, PagePtr, PGFSEDL LeafNode, MemoryPager, CDX::Pager) + PDB function facts 0x14036ac00 (params aCellKey/aCursor) + map callee names
 
@@ -2849,7 +2849,7 @@ bool CDX::GetHasDataForCell(const CDXInfoKey& aCellKey, Tree::Cursor& aCursor)
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BSBTreeFile
 
-// @f4 0x14036b780
+// @f4 0x14036b780  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_Data {
 class BSFixedString {
 public:
@@ -3055,7 +3055,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_Data
 
-// @f4 0x14036c280
+// @f4 0x14036c280  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3206,7 +3206,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_Data
 
-// @f4 0x14036c420
+// @f4 0x14036c420  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_ModelDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3367,7 +3367,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_ModelDB
 
-// @f4 0x14036c5e0
+// @f4 0x14036c5e0  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
@@ -3529,7 +3529,7 @@ template bool BSResource::EntryDBBase<
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB
 
-// @f4 0x14036c6d0
+// @f4 0x14036c6d0  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB {
 // Layouts from PC_PDB_2019 (credit mathisto). Only what this function touches is modelled.
 
@@ -3682,7 +3682,7 @@ bool EntryDBBase<CCGEntryTraits>::PopIfSameOrBetter(unsigned int aPriority, bool
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB
 
-// @f4 0x14036c7e0
+// @f4 0x14036c7e0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3833,7 +3833,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_Data
 
-// @f4 0x14036c9b0
+// @f4 0x14036c9b0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ModelDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3994,7 +3994,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ModelDB
 
-// @f4 0x14036d950
+// @f4 0x14036d950  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:490
 namespace ns_BGSCombinedCellGeometryDB_CDX_QueueMaterials {
 enum IO_TASK_PRIORITY {};
 namespace BSResource {
@@ -4278,7 +4278,7 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_QueueMaterials
 
-// @f4 0x14036df80
+// @f4 0x14036df80  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:549
 namespace ns_BGSCombinedCellGeometryDB_CDX_Register {
 // src: PC_PDB_2019 0x14036df80
 
@@ -4497,7 +4497,7 @@ void CDX::Register(const char* apNameText, unsigned __int64 aTESFileIndex)
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_Register
 
-// @f4 0x14036e6b0
+// @f4 0x14036e6b0  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_Data {
 class BSFixedString {
 public:
@@ -4607,7 +4607,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_Data
 
-// @f4 0x14036e750
+// @f4 0x14036e750  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_Data {
 class BSFixedString {
 public:
@@ -4724,7 +4724,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_Data
 
-// @f4 0x140371380
+// @f4 0x140371380  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1829
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_ThreadProc {
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);

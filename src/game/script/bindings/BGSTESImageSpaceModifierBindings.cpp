@@ -14,7 +14,7 @@
 #include "shared/Sink.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 
-// @f4 0x1413f1320
+// @f4 0x1413f1320  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:26
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, uint32_t);
 
@@ -25,7 +25,7 @@ void GameScript_mem_ImageSpaceModifier_Apply(void* apVM, void* auiStackID, void*
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_Apply
 
-// @f4 0x1413f1340
+// @f4 0x1413f1340  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:38
 namespace ns_GameScript_mem_ImageSpaceModifier_ApplyCrossFade {
 void ImageSpaceModifierInstanceForm_TriggerCrossFade(void* a_target, float a_value);
 
@@ -36,7 +36,7 @@ void GameScript_mem_ImageSpaceModifier_ApplyCrossFade(void* apVM, void* auiStack
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_ApplyCrossFade
 
-// @f4 0x1413f1360
+// @f4 0x1413f1360  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:51
 namespace ns_GameScript_mem_ImageSpaceModifier_PopTo {
 uint64_t ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(uint64_t);
 uint64_t ImageSpaceModifierInstanceForm_Trigger(uint64_t, float, uint32_t);
@@ -48,7 +48,7 @@ uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStac
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 
-// @f4 0x1413f1390
+// @f4 0x1413f1390  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:63
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*, void*, void*);
@@ -58,7 +58,7 @@ void GameScript_mem_ImageSpaceModifier_Remove(void* apArg1, void* apArg2, void* 
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apArg3, apArg2, apArg3);
 }
 
-// @f4 0x1413f13a0
+// @f4 0x1413f13a0  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:73
 namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript {
 struct Holder {
     Sink* sink;
@@ -71,7 +71,7 @@ void GameScript_BindTESImageSpaceModifierTypeToScript(Holder* apVM)
 }
 }   // namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript
 
-// @f4 0x1413f13c0
+// @f4 0x1413f13c0  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:80
 namespace ns_GameScript_BindTESImageSpaceModifierToScript {
 class TESImageSpaceModifier;
 struct NativeFunctionBase;
@@ -247,14 +247,14 @@ void GameScript_BindTESImageSpaceModifierToScript(PapyrusVM **apVM) {
 }
 }   // namespace ns_GameScript_BindTESImageSpaceModifierToScript
 
-// @f4 0x1413f1760
+// @f4 0x1413f1760  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:86
 
 void GameScript_BindTESImageSpaceModifierToScript_st_ImageSpaceModifier_RemoveCrossFade_ImageSpaceModifie(void*, void*, void*, float duration)
 {
     ImageSpaceModifierInstanceForm::StopCrossFade(duration);
 }
 
-// @f4 0x1413f1770
+// @f4 0x1413f1770  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -303,7 +303,7 @@ NativeFunction* BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor(NativeF
 }
 }   // namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_ctor
 
-// @f4 0x1413f17f0
+// @f4 0x1413f17f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -423,7 +423,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESImageSpaceModifier(void* 
 }
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESImageSpaceModifier
 
-// @f4 0x1413f1b00
+// @f4 0x1413f1b00  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -510,7 +510,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESImageSpaceModifier
 
-// @f4 0x1413f1be0
+// @f4 0x1413f1be0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -598,7 +598,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier
 
-// @f4 0x1413f1cc0
+// @f4 0x1413f1cc0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -687,7 +687,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier
 
-// @f4 0x1413f1dc0
+// @f4 0x1413f1dc0  bsscript/bsscripttypetraitsobject.inl:318
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -721,7 +721,7 @@ void* UnpackScriptForm(const void* var) {
     return result;
 }
 
-// @f4 0x1413f1e80
+// @f4 0x1413f1e80  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
@@ -738,7 +738,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 }
 }   // namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_GetFromStackFrame
 
-// @f4 0x1413f1ec0
+// @f4 0x1413f1ec0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub {
 class BSFile;
 class TESFile {
@@ -757,7 +757,7 @@ bool TESFile::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub
 
-// @f4 0x1413f1ed0
+// @f4 0x1413f1ed0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub {
 class BSFile;
 class TESFile {
@@ -776,7 +776,7 @@ bool TESFile::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub(
 }
 }   // namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub
 
-// @f4 0x1413f1ee0
+// @f4 0x1413f1ee0  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -789,7 +789,7 @@ bool BSScript_NativeFunction2_HasStub_TESImageSpaceModifier(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413f1ef0
+// @f4 0x1413f1ef0  bsscript/bsscripttypetraits.h:94
 namespace ns_BSScript_SelfTraits_TESImageSpaceModifier_IsValid {
 class NiObject {
 public:
@@ -804,7 +804,7 @@ bool NiObject::BSScript_SelfTraits_TESImageSpaceModifier_IsValid()
 }
 }   // namespace ns_BSScript_SelfTraits_TESImageSpaceModifier_IsValid
 
-// @f4 0x1413f1f00
+// @f4 0x1413f1f00  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_MarshallAndDispatch {
 class TESImageSpaceModifier;
 
@@ -871,7 +871,7 @@ template bool NativeFunction0<TESImageSpaceModifier, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_MarshallAndDispatch
 
-// @f4 0x1413f1f60
+// @f4 0x1413f1f60  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESImageSpaceModifier {
 class TESImageSpaceModifier;
 
@@ -958,7 +958,7 @@ template bool NativeFunction1<TESImageSpaceModifier, void, float>::MarshallAndDi
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESImageSpaceModifier
 
-// @f4 0x1413f2000
+// @f4 0x1413f2000  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESImageSpaceModifier {
 class TESImageSpaceModifier;
 
@@ -1036,7 +1036,7 @@ bool BSScript::NativeFunction2<TESImageSpaceModifier, void, TESImageSpaceModifie
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESImageSpaceModifier
 
-// @f4 0x1413f20f0
+// @f4 0x1413f20f0  bsscript/bsscripttypetraitsobject.inl:287
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo(uint64_t* out, void* obj)
@@ -1062,7 +1062,7 @@ uint64_t* BSScript_TypeTraits_TESImageSpaceModifier_QTypeInfo(uint64_t* out, voi
     return out;
 }
 
-// @f4 0x1413f2170
+// @f4 0x1413f2170  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -1092,7 +1092,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_TypeMatches
 
-// @f4 0x142adac00
+// @f4 0x142adac00  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings {
 class BSFixedString;
 
@@ -1108,7 +1108,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings
 
-// @f4 0x142adac30
+// @f4 0x142adac30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESImageSpaceModifierBindings[];
@@ -1123,7 +1123,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
 
-// @f4 0x142adac60
+// @f4 0x142adac60  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BGSTESImageSpaceModifierBindings;
@@ -1137,7 +1137,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings);
 }
 
-// @f4 0x142adac90
+// @f4 0x142adac90  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings {
 class BSFixedString;
 
@@ -1153,7 +1153,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings
 
-// @f4 0x142adacc0
+// @f4 0x142adacc0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings[];

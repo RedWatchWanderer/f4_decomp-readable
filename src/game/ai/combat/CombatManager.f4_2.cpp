@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 
-// @f4 0x141084ba0
+// @f4 0x141084ba0  game/ai/combat/CombatManager.cpp:367
 namespace ns_CombatManager_AddCombatant {
 extern __declspec(thread) int32_t etMemContextS;
 

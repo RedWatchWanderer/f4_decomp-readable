@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiCullingProcess.h"
 
-// @f4 0x141bc4f90
+// @f4 0x141bc4f90  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:98
 namespace ns_BSSegmentedTriShape_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSSegmentedTriShape. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -12,7 +12,7 @@ struct Clone;struct __declspec(align(16)) Ctor_NiTriShape_ctor{virtual ~Ctor_NiT
 BSSegmentedTriShape* BSSegmentedTriShape::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSSegmentedTriShape),16,true);BSSegmentedTriShape* result=memory?new(memory)BSSegmentedTriShape:0;NiTriShape_CopyMembers(result,&kCloning);result->member.BSGeometrySegmentData_CopyMembers(&result->member,&kCloning);return result;}
 }   // namespace ns_BSSegmentedTriShape_CreateClone
 
-// @f4 0x141bc5230
+// @f4 0x141bc5230  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:38
 namespace ns_BSSegmentedTriShape_ctor_ushort {
 class NiPoint2;
 class NiPoint3;
@@ -132,7 +132,7 @@ BSSegmentedTriShape::BSSegmentedTriShape(unsigned short usVertices,
 }
 }   // namespace ns_BSSegmentedTriShape_ctor_ushort
 
-// @f4 0x141bc5320
+// @f4 0x141bc5320  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:56
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext

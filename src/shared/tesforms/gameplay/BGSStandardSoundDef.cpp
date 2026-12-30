@@ -17,7 +17,7 @@
 #include "fields/BGSStandardSoundDef.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1404c19a0
+// @f4 0x1404c19a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -33,7 +33,7 @@ bool BGSStandardSoundDef_lambda_3917b636_operator_call(const uint32_t& key, void
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call
 
-// @f4 0x1404c19f0
+// @f4 0x1404c19f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStandardSoundDef_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -61,7 +61,7 @@ bool BGSStandardSoundDef_lambda_4b841932_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_4b841932_operator_call
 
-// @f4 0x1404c1ac0
+// @f4 0x1404c1ac0  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:95
 namespace ns_BGSStandardSoundDef_dtor {
 struct BGSStandardSoundDef;
 
@@ -117,7 +117,7 @@ void BGSStandardSoundDef_dtor(BGSStandardSoundDef* apArg1)
 }
 }   // namespace ns_BGSStandardSoundDef_dtor
 
-// @f4 0x1404c1b70
+// @f4 0x1404c1b70  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:104
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t BGSSoundOutput_RTTI_Type_Descriptor[];
 extern uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -147,7 +147,7 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   return;
 }
 
-// @f4 0x1404c1f00
+// @f4 0x1404c1f00  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:75
 namespace ns_BGSStandardSoundDef_GetTypeS {
 extern int uiStandardSoundDefKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -162,7 +162,7 @@ int BGSStandardSoundDef_GetTypeS()
 }
 }   // namespace ns_BGSStandardSoundDef_GetTypeS
 
-// @f4 0x1404c1f40
+// @f4 0x1404c1f40  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:305
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift {
 struct SoundPlaybackCharacteristics {
     uint64_t unk00;
@@ -174,7 +174,7 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift(
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift
 
-// @f4 0x1404c1f50
+// @f4 0x1404c1f50  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:306
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance {
 struct SoundPlaybackCharacteristics {
     uint64_t unk00;
@@ -187,7 +187,7 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVarian
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance
 
-// @f4 0x1404c1f60
+// @f4 0x1404c1f60  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:307
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority {
 struct SoundPlaybackCharacteristics {
     uint64_t unk00;
@@ -200,7 +200,7 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority(SoundP
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority
 
-// @f4 0x1404c1f70
+// @f4 0x1404c1f70  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:308
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB {
 struct SoundPlaybackCharacteristics {
     uint64_t unk00;
@@ -214,7 +214,7 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuati
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB
 
-// @f4 0x1404c1f80
+// @f4 0x1404c1f80  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:309
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation {
 struct SoundPlaybackCharacteristics {
     uint64_t unk00;
@@ -227,7 +227,7 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuati
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation
 
-// @f4 0x1404c1f90
+// @f4 0x1404c1f90  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:318
 namespace ns_BGSStandardSoundDef_DoGetMaxAudibleDistance {
 extern float real_7f7fffff;
 
@@ -265,7 +265,7 @@ float BGSStandardSoundDef_DoGetMaxAudibleDistance(const BGSStandardSoundDef* out
 }
 }   // namespace ns_BGSStandardSoundDef_DoGetMaxAudibleDistance
 
-// @f4 0x1404c1fc0
+// @f4 0x1404c1fc0  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:327
 namespace ns_BGSStandardSoundDef_DoGetIsLoop {
 struct BGSStandardSoundDef {
     uint64_t unk00;
@@ -286,7 +286,7 @@ bool BGSStandardSoundDef_DoGetIsLoop(const BGSStandardSoundDef* state) {
 }
 }   // namespace ns_BGSStandardSoundDef_DoGetIsLoop
 
-// @f4 0x1404c1fe0
+// @f4 0x1404c1fe0  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:286
 extern int uiStandardSoundDefKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -299,7 +299,7 @@ int BGSStandardSoundDef_DoGetType()
     return uiStandardSoundDefKey;
 }
 
-// @f4 0x1404c2020
+// @f4 0x1404c2020  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:294
 namespace ns_BGSStandardSoundDef_DoAudibilityTest {
 struct BSISoundOutputModel {
     virtual void v0();
@@ -343,7 +343,7 @@ bool BGSStandardSoundDef::DoAudibilityTest()
 }
 }   // namespace ns_BGSStandardSoundDef_DoAudibilityTest
 
-// @f4 0x1404c23f0
+// @f4 0x1404c23f0  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:277
 // The argument reset.  src: traced callee
 extern "C" void BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(void* a1, int a2);
 
@@ -373,7 +373,7 @@ bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apD
     return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
 }
 
-// @f4 0x1404c2440
+// @f4 0x1404c2440  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:300
 namespace ns_BGSStandardSoundDef_DoGetMultiResolves {
 class BGSStandardSoundDef;
 
@@ -383,7 +383,7 @@ bool BGSStandardSoundDef_DoGetMultiResolves(const BGSStandardSoundDef*)
 }
 }   // namespace ns_BGSStandardSoundDef_DoGetMultiResolves
 
-// @f4 0x1404c2450
+// @f4 0x1404c2450  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:42
 extern unsigned __int64 pPlayer_2;
 unsigned char TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -400,7 +400,7 @@ unsigned char TestConditions(unsigned __int64 auiArg0)
 	return 1;
 }
 
-// @f4 0x1404c2500
+// @f4 0x1404c2500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStandardSoundDef_lambda_3489ad1b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -416,7 +416,7 @@ bool BGSStandardSoundDef_lambda_3489ad1b_operator_call(const uint32_t& key, void
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_3489ad1b_operator_call
 
-// @f4 0x1404c2580
+// @f4 0x1404c2580  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -430,7 +430,7 @@ bool BGSStandardSoundDef_lambda_a2b94432_operator_call(const uint32_t& key, void
     return false;
 }
 
-// @f4 0x1404c2610
+// @f4 0x1404c2610  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -442,7 +442,7 @@ bool BGSStandardSoundDef_lambda_1d9efc76_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_1d9efc76_operator_call
 
-// @f4 0x1404c2630
+// @f4 0x1404c2630  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -454,7 +454,7 @@ bool BGSStandardSoundDef_lambda_1d9efc76_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1404c2680
+// @f4 0x1404c2680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStandardSoundDef_lambda_38ec23ed_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -482,7 +482,7 @@ bool BGSStandardSoundDef_lambda_38ec23ed_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_38ec23ed_operator_call
 
-// @f4 0x1404c26d0
+// @f4 0x1404c26d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -502,7 +502,7 @@ bool BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl
 
-// @f4 0x1404c2760
+// @f4 0x1404c2760  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSStandardSoundDef {
 struct SoundCreatorMethods;
 struct SoundCreator
@@ -538,7 +538,7 @@ SoundCreator* AutoRegisterCreator_ctor_BGSStandardSoundDef(SoundCreator* creator
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSStandardSoundDef
 
-// @f4 0x1404c27b0
+// @f4 0x1404c27b0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>, BSTCreateFactoryManager<unsigned int, BGSSoundDescriptor, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSStandardSoundDef;
 
@@ -750,7 +750,7 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(Poly
     return object;
 }
 
-// @f4 0x1404c2ad0
+// @f4 0x1404c2ad0  bscore/BSTArray.inl:602
 // vtable of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>.  src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -799,7 +799,7 @@ uint32_t BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add(IDArray* array, BSReso
     return result;
 }
 
-// @f4 0x1404c2b40
+// @f4 0x1404c2b40  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -831,7 +831,7 @@ uint32_t FormSmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAlloca
 }
 }   // namespace ns_BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSStandardSoundDef
 
-// @f4 0x1404c2bb0
+// @f4 0x1404c2bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Create {
 class MemoryManager;
 class BGSStandardSoundDef;
@@ -870,7 +870,7 @@ BGSStandardSoundDef* BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>:
 }
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Create
 
-// @f4 0x1404c2c00
+// @f4 0x1404c2c00  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy {
 class BGSStandardSoundDef
 {
@@ -890,7 +890,7 @@ void BGSStandardSoundDefCreator::BSTDerivedCreator_BGSStandardSoundDef_BGSSoundD
 }
 }   // namespace ns_BSTDerivedCreator_BGSStandardSoundDef_BGSSoundDescriptor_Destroy
 
-// @f4 0x1404c2c20
+// @f4 0x1404c2c20  bsaudio/BSISoundOutputModel.h:66
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -910,7 +910,7 @@ void BSISoundOutputModel_GetAudibility(__int64 self)
     return;
 }
 
-// @f4 0x1404c2c30
+// @f4 0x1404c2c30  shared/tesforms/gameplay/BGSSoundOutput.h:242
 namespace ns_BGSSoundOutput_GetMaxAudibleDistance {
 struct DynamicAttenuationCharacteristics
 {
@@ -936,7 +936,7 @@ float BGSSoundOutput::GetMaxAudibleDistance()
 }
 }   // namespace ns_BGSSoundOutput_GetMaxAudibleDistance
 
-// @f4 0x1404c2c50
+// @f4 0x1404c2c50  shared/tesforms/gameplay/BGSStandardSoundDef.h:78
 namespace ns_BGSStandardSoundDef_IsLoop {
 struct BGSStandardSoundDef {
     uint64_t unk00;
@@ -958,7 +958,7 @@ bool BGSStandardSoundDef::IsLoop() const {
 }
 }   // namespace ns_BGSStandardSoundDef_IsLoop
 
-// @f4 0x1404c2c60
+// @f4 0x1404c2c60  shared/tesforms/gameplay/BGSStandardSoundDef.h:224
 namespace ns_BGSStandardSoundDef_QBigRumbleSend {
 struct BGSStandardSoundDef {
     uint8_t pad0[0x50];
@@ -973,7 +973,7 @@ uint32_t BGSStandardSoundDef::QBigRumbleSend()
 }
 }   // namespace ns_BGSStandardSoundDef_QBigRumbleSend
 
-// @f4 0x1404c2c70
+// @f4 0x1404c2c70  shared/tesforms/gameplay/BGSSoundDescriptor.h:105
 namespace ns_BGSSoundDescriptor_QCategory {
 class BGSSoundCategory;
 struct BGSSoundDescriptor {
@@ -987,7 +987,7 @@ const BGSSoundCategory* BGSSoundDescriptor::QCategory() {
 }
 }   // namespace ns_BGSSoundDescriptor_QCategory
 
-// @f4 0x1404c2c80
+// @f4 0x1404c2c80  shared/tesforms/gameplay/BGSStandardSoundDef.h:72
 namespace ns_BGSStandardSoundDef_QFlags {
 struct BGSStandardSoundDef
 {
@@ -1003,7 +1003,7 @@ uint32_t BGSStandardSoundDef::QFlags() const
 }
 }   // namespace ns_BGSStandardSoundDef_QFlags
 
-// @f4 0x1404c2c90
+// @f4 0x1404c2c90  shared/tesforms/gameplay/BGSStandardSoundDef.h:51
 namespace ns_BGSStandardSoundDef_QOutputModel {
 class BGSSoundOutput;
 struct BGSStandardSoundDef {
@@ -1025,7 +1025,7 @@ const BGSSoundOutput* BGSStandardSoundDef::QOutputModel() {
 }
 }   // namespace ns_BGSStandardSoundDef_QOutputModel
 
-// @f4 0x1404c2ca0
+// @f4 0x1404c2ca0  shared/tesforms/gameplay/BGSStandardSoundDef.h:226
 namespace ns_BGSStandardSoundDef_QSidechainSend {
 struct BGSStandardSoundDef {
     uint64_t unk00;
@@ -1048,7 +1048,7 @@ unsigned int BGSStandardSoundDef::QSidechainSend() {
 }
 }   // namespace ns_BGSStandardSoundDef_QSidechainSend
 
-// @f4 0x1404c2cb0
+// @f4 0x1404c2cb0  shared/tesforms/gameplay/BGSStandardSoundDef.h:225
 namespace ns_BGSStandardSoundDef_QSmallRumbleSend {
 struct BGSStandardSoundDef
 {
@@ -1074,7 +1074,7 @@ unsigned int BGSStandardSoundDef::QSmallRumbleSend() const
 }
 }   // namespace ns_BGSStandardSoundDef_QSmallRumbleSend
 
-// @f4 0x1429d0940
+// @f4 0x1429d0940  bscore/bscoremath.h:47
 extern float DEG_1_BGSStandardSoundDef;
 extern float real_41700000;
 extern float DEG_15_BGSStandardSoundDef;
@@ -1084,7 +1084,7 @@ void init_DEG_15_BGSStandardSoundDef()
 	DEG_15_BGSStandardSoundDef = real_41700000 * DEG_1_BGSStandardSoundDef;
 }
 
-// @f4 0x1429d0960
+// @f4 0x1429d0960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSStandardSoundDef {
 extern float DEG_TO_RAD_BGSStandardSoundDef;
 extern float DEG_1_BGSStandardSoundDef;
@@ -1095,7 +1095,7 @@ void init_DEG_1_BGSStandardSoundDef()
 }
 }   // namespace ns_init_DEG_1_BGSStandardSoundDef
 
-// @f4 0x1429d0980
+// @f4 0x1429d0980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSStandardSoundDef[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1104,7 +1104,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStandardSoundDef()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStandardSoundDef, 0);
 }
 
-// @f4 0x1429d0990
+// @f4 0x1429d0990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef {
 extern float fHk2BSScaleSC_BGSStandardSoundDef;
 extern float fBS2HkScaleSC_BGSStandardSoundDef;
@@ -1116,7 +1116,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef
 
-// @f4 0x1429d09b0
+// @f4 0x1429d09b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSStandardSoundDef;
 extern float fMaxAngleToConsiderForwardC_BGSStandardSoundDef;
 
@@ -1125,7 +1125,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStandardSoundDef()
     fMaxAngleToConsiderForwardC_BGSStandardSoundDef = DEG_15_BGSStandardSoundDef;
 }
 
-// @f4 0x1429d09d0
+// @f4 0x1429d09d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef {
 extern float DEG_1_BGSStandardSoundDef;
 extern float fSmallAngleS_BGSStandardSoundDef;
@@ -1136,7 +1136,7 @@ void init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStandardSoundDef
 
-// @f4 0x1429d09f0
+// @f4 0x1429d09f0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSStandardSoundDef;
 extern float fSmallAngleSpeedS_BGSStandardSoundDef;
 
@@ -1145,7 +1145,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStandardSoundDef()
     fSmallAngleSpeedS_BGSStandardSoundDef = DEG_1_BGSStandardSoundDef;
 }
 
-// @f4 0x1429d0a10
+// @f4 0x1429d0a10  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:35
 namespace ns_init_registerBGSSoundDescriptorStandard {
 extern uint32_t uiStandardSoundDefKey;
 extern void* registerBGSSoundDescriptorStandard;
@@ -1188,7 +1188,7 @@ int init_registerBGSSoundDescriptorStandard() {
 }
 }   // namespace ns_init_registerBGSSoundDescriptorStandard
 
-// @f4 0x1429d0b10
+// @f4 0x1429d0b10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef {
 extern "C" float fBS2HkScaleSC_BGSStandardSoundDef;
 extern "C" float vBS2HkScaleSC_BGSStandardSoundDef;
@@ -1205,7 +1205,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef
 
-// @f4 0x1429d0b40
+// @f4 0x1429d0b40  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSStandardSoundDef;

@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "types/hclTransformSetUsage.h"
 
-// @f4 0x141f89690
+// @f4 0x141f89690  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cpp:22
 namespace ns_hclObjectSpaceSkinOperator_ctor_hclOperatorType {
 // src: PC_PDB_2019 0x141f89690
 // Constructor of the cloth object-space skin operator: it names the operator
@@ -89,7 +89,7 @@ hclObjectSpaceSkinOperator::hclObjectSpaceSkinOperator(hclOperatorType type)
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_ctor_hclOperatorType
 
-// @f4 0x141f89830
+// @f4 0x141f89830  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cpp:32
 namespace ns_hclObjectSpaceSkinOperator_getTransformSetUsage {
 // src: RTTI (hclObjectSpaceSkinOperator, virtual slot 8) and Havok's operator shape: registers the operator's buffer
 // usage with the dependency collector, one entry per listed index, or the whole usage block (+0x48) when the list is

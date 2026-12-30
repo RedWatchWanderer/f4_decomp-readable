@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x1405fcb90
+// @f4 0x1405fcb90  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -27,7 +27,7 @@ uint32_t BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Add(PointerArray
     return index;
 }
 
-// @f4 0x1405fcbf0
+// @f4 0x1405fcbf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_AddUninitialized {
 struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
 

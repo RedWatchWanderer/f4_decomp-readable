@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1421ad990
+// @f4 0x1421ad990  Scaleform/render/Render_CxForm.cpp:25
 namespace ns_Scaleform_Render_Cxform_ctor {
 // src: PC_PDB_2019 0x1421ad990 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -42,7 +42,7 @@ Scaleform::Render::Cxform::Cxform()
 }
 }   // namespace ns_Scaleform_Render_Cxform_ctor
 
-// @f4 0x1421ad9c0
+// @f4 0x1421ad9c0  Scaleform/render/Render_CxForm.cpp:136
 uint8_t Scaleform_Render_Cxform_operator_eq(float *argument1,float *argument2)
 {
   if (((((*argument1 == *argument2) && (argument1[1] == argument2[1])) && (argument1[2] == argument2[2])) &&
@@ -53,7 +53,7 @@ uint8_t Scaleform_Render_Cxform_operator_eq(float *argument1,float *argument2)
   return 0;
 }
 
-// @f4 0x1421ada30
+// @f4 0x1421ada30  Scaleform/render/Render_CxForm.cpp:142
 namespace ns_Scaleform_Render_Cxform_operator_ne {
 namespace Scaleform
 {
@@ -86,7 +86,7 @@ bool Cxform::operator!=(const Cxform& c) const
 }
 }   // namespace ns_Scaleform_Render_Cxform_operator_ne
 
-// @f4 0x1421adab0
+// @f4 0x1421adab0  Scaleform/render/Render_CxForm.cpp:267
 namespace ns_Scaleform_Render_Cxform_Append {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -115,7 +115,7 @@ void Scaleform_Render_Cxform_Append(Scaleform::Render::Cxform* const object, con
 }
 }   // namespace ns_Scaleform_Render_Cxform_Append
 
-// @f4 0x1421adad0
+// @f4 0x1421adad0  Scaleform/render/Render_CxForm.cpp:46
 namespace ns_Scaleform_Render_Cxform_Append_NonOpt {
 namespace Scaleform
 {
@@ -154,7 +154,7 @@ void Cxform::Append_NonOpt(const Cxform& c)
 }
 }   // namespace ns_Scaleform_Render_Cxform_Append_NonOpt
 
-// @f4 0x1421adb60
+// @f4 0x1421adb60  Scaleform/render/Render_CxForm.cpp:104
 namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4 {
 struct Cxform;
 struct Object2;
@@ -199,7 +199,7 @@ int Cxform::GetAsFloat2x4(Object2* __restrict rows)
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4
 
-// @f4 0x1421adb90
+// @f4 0x1421adb90  Scaleform/render/Render_CxForm.cpp:306
 namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -225,7 +225,7 @@ void Scaleform::Render::Cxform::GetAsFloat2x4Aligned(float (*rows)[4]) const
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned
 
-// @f4 0x1421adba0
+// @f4 0x1421adba0  Scaleform/render/Render_CxForm.cpp:117
 namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt {
 struct Cxform;
 struct Object2;
@@ -270,7 +270,7 @@ int Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 }
 }   // namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt
 
-// @f4 0x1421adbd0
+// @f4 0x1421adbd0  Scaleform/render/Render_CxForm.cpp:130
 extern float real_3f800000;
 
 uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
@@ -283,7 +283,7 @@ uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
   return 0;
 }
 
-// @f4 0x1421adc40
+// @f4 0x1421adc40  Scaleform/render/Render_CxForm.cpp:297
 extern __m128 tffinv;
 
 void Scaleform_Render_Cxform_Normalize(uint8_t* object)
@@ -292,7 +292,7 @@ void Scaleform_Render_Cxform_Normalize(uint8_t* object)
     *field = _mm_mul_ps(*field, tffinv);
 }
 
-// @f4 0x1421adc50
+// @f4 0x1421adc50  Scaleform/render/Render_CxForm.cpp:72
 extern float real_3b808081;
 
 struct Vector4
@@ -324,7 +324,7 @@ void Scaleform_Render_Cxform_Normalize_NonOpt(Vector4* vector)
     _mm_store_ss(&vector->w, w);
 }
 
-// @f4 0x1421adca0
+// @f4 0x1421adca0  Scaleform/render/Render_CxForm.cpp:252
 namespace ns_Scaleform_Render_Cxform_Prepend {
 namespace SIMD
 {
@@ -378,7 +378,7 @@ void Cxform::Prepend(const Cxform* c)
 }
 }   // namespace ns_Scaleform_Render_Cxform_Prepend
 
-// @f4 0x1421adcc0
+// @f4 0x1421adcc0  Scaleform/render/Render_CxForm.cpp:33
 namespace ns_Scaleform_Render_Cxform_Prepend_NonOpt {
 namespace Scaleform { namespace Render {
 
@@ -407,7 +407,7 @@ void Cxform::Prepend_NonOpt(const Cxform& c)
 }}
 }   // namespace ns_Scaleform_Render_Cxform_Prepend_NonOpt
 
-// @f4 0x1421add50
+// @f4 0x1421add50  Scaleform/render/Render_CxForm.cpp:80
 namespace ns_Scaleform_Render_Cxform_SetIdentity {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -436,7 +436,7 @@ void Scaleform_Render_Cxform_SetIdentity(Scaleform::Render::Cxform* const object
 }
 }   // namespace ns_Scaleform_Render_Cxform_SetIdentity
 
-// @f4 0x1421add80
+// @f4 0x1421add80  Scaleform/render/Render_CxForm.cpp:282
 struct Matrix4
 {
     __m128 row0;
@@ -455,7 +455,7 @@ void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, cons
     result->row1 = xmm3;
 }
 
-// @f4 0x1421adda0
+// @f4 0x1421adda0  Scaleform/render/Render_CxForm.cpp:59
 void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
 {
   self[4] = c0[4] * *c1 + c1[4];
@@ -469,7 +469,7 @@ void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
   return;
 }
 
-// @f4 0x1421ade40
+// @f4 0x1421ade40  Scaleform/render/Render_CxForm.cpp:93
 namespace ns_Scaleform_Render_Cxform_Transform {
 namespace Scaleform
 {

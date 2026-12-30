@@ -3,7 +3,7 @@
 #include <string.h>
 #include <math.h>
 
-// @f4 0x14242f960
+// @f4 0x14242f960  Scaleform/render/Render_VertexPath.cpp:28
 namespace ns_Scaleform_Render_VertexPath_AddVertex {
 extern "C" void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(void* self, uint64_t count);
 
@@ -35,7 +35,7 @@ extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float x,
 }
 }   // namespace ns_Scaleform_Render_VertexPath_AddVertex
 
-// @f4 0x14242f9e0
+// @f4 0x14242f9e0  Scaleform/render/Render_VertexPath.cpp:21
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields20And18And10And28And48And40And38And50And58(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
@@ -49,7 +49,7 @@ void InitializeFields20And18And10And28And48And40And38And50And58(uint8_t* fields)
     *reinterpret_cast<uint32_t*>(fields + 88) = 0;
 }
 
-// @f4 0x14242fa10
+// @f4 0x14242fa10  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic {
 class StandInClass {
 public:
@@ -65,7 +65,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_PathBasic
 
-// @f4 0x14242fa30
+// @f4 0x14242fa30  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic {
 class StandInClass {
 public:
@@ -81,7 +81,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_VertexBasic
 
-// @f4 0x14242fa50
+// @f4 0x14242fa50  Scaleform/render/Render_VertexPath.cpp:34
 namespace ns_Scaleform_Render_VertexPath_ClosePath {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_VertexPath.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -174,7 +174,7 @@ void VertexPath::ClosePath()
 }}
 }   // namespace ns_Scaleform_Render_VertexPath_ClosePath
 
-// @f4 0x14242fb50
+// @f4 0x14242fb50  Scaleform/render/Render_VertexPath.cpp:44
 namespace ns_Scaleform_Render_VertexPath_FinalizePath {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_VertexPath.cpp (VertexPath::FinalizePath)
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TessDefs.h (VertexPath, TessBase, VertexBasic, PathBasic)
@@ -336,7 +336,7 @@ void VertexPath::FinalizePath(unsigned, unsigned, bool, bool)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_VertexPath_FinalizePath
 
-// @f4 0x14242fbe0
+// @f4 0x14242fbe0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack {
 struct Object
 {
@@ -360,7 +360,7 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack(Object*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_PushBack
 
-// @f4 0x14242fc40
+// @f4 0x14242fc40  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -388,7 +388,7 @@ void BlockList::Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_Pu
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_PushBack
 
-// @f4 0x14242fca0
+// @f4 0x14242fca0  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -409,7 +409,7 @@ void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x14242fd40
+// @f4 0x14242fd40  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -430,7 +430,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x14242fde0
+// @f4 0x14242fde0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr {
 struct PathBasic
 {
@@ -461,7 +461,7 @@ PathBasic* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Ob
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr
 
-// @f4 0x14242fe20
+// @f4 0x14242fe20  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_dataPtr {
 struct PagedStorage {
     void* heap;

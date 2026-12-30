@@ -325,7 +325,7 @@ void* PathingTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingTaskData_scalar_deleting_dtor
 
-// @f4 0x1424aa660
+// @f4 0x1424aa660  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Add {
 struct BSRayCastPath;  // BSRayCastPath
 
@@ -346,7 +346,7 @@ uint32_t BSRayCastPathPtrArray::Add(BSRayCastPath* const& aValue)
 }
 }   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Add
 
-// @f4 0x1424aa6c0
+// @f4 0x1424aa6c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Add {
 struct BSRayCastPathRequest;  // BSRayCastPathRequest
 
@@ -367,7 +367,7 @@ uint32_t BSRayCastPathRequestPtrArray::Add(BSRayCastPathRequest* const& aValue)
 }
 }   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Add
 
-// @f4 0x1424aa720
+// @f4 0x1424aa720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
@@ -409,7 +409,7 @@ uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* 
 }
 }   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add
 
-// @f4 0x1424aa7c0
+// @f4 0x1424aa7c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -450,7 +450,7 @@ uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* self, const voi
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Add
 
-// @f4 0x1424aa840
+// @f4 0x1424aa840  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add {
 struct Object;
 struct PathManagerMessage;
@@ -505,7 +505,7 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add
 
-// @f4 0x1424aa8c0
+// @f4 0x1424aa8c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_PathingTaskData {
 
 struct RefHolder
@@ -534,7 +534,7 @@ uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* arElem)
 }
 }   // namespace ns_BSTObjectArena_Add_PathingTaskData
 
-// @f4 0x1424aa900
+// @f4 0x1424aa900  bscore/bstlocklessqueue.h:218
 struct LockFreeQueue {
     void* items[0x200];
     volatile long readHead;
@@ -619,7 +619,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0
     }
 }
 
-// @f4 0x1424aa9d0
+// @f4 0x1424aa9d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_AddUninitialized {
 struct BSRayCastPath;  // BSRayCastPath
 
@@ -637,7 +637,7 @@ uint32_t BSRayCastPathPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1424aaa10
+// @f4 0x1424aaa10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_AddUninitialized {
 struct BSRayCastPathRequest;  // BSRayCastPathRequest
 
@@ -655,7 +655,7 @@ uint32_t BSRayCastPathRequestPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1424aaa50
+// @f4 0x1424aaa50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSActorPathingMessage {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -682,7 +682,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSActorPathingMessage()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSActorPathingMessage
 
-// @f4 0x1424aaa90
+// @f4 0x1424aaa90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized {
 struct BSPathingNode;  // BSPathingNode
 class ScrapHeap;
@@ -701,7 +701,7 @@ uint32_t BSPathingNodeArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424aaad0
+// @f4 0x1424aaad0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized {
 struct PathManagerMessage;  // PathManagerMessage
 
@@ -719,7 +719,7 @@ uint32_t PathManagerMessageArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1424aab20
+// @f4 0x1424aab20  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData {
 class MemoryManager;
 class ArrayAllocator;
@@ -740,7 +740,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData
 
-// @f4 0x1424aab70
+// @f4 0x1424aab70  bspathfinding/BSPathManager.cpp:364
 struct Item
 {
     long refCount;
@@ -789,7 +789,7 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
     return acquired;
 }
 
-// @f4 0x1424aac00
+// @f4 0x1424aac00  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -818,7 +818,7 @@ Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* resul
     return result;
 }
 
-// @f4 0x1424aacb0
+// @f4 0x1424aacb0  bspathfinding/BSPathManager.h:178
 struct BSPathManager;
 
 struct BSPathManager
@@ -845,7 +845,7 @@ unsigned char BSPathManager::CheckUpdateTime()
 	return 0;
 }
 
-// @f4 0x1424aace0
+// @f4 0x1424aace0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Clear {
 struct BSRayCastPath;  // BSRayCastPath
 
@@ -866,7 +866,7 @@ void BSRayCastPathPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSRayCastPath_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1424aad10
+// @f4 0x1424aad10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Clear {
 struct BSRayCastPathRequest;  // BSRayCastPathRequest
 
@@ -887,7 +887,7 @@ void BSRayCastPathRequestPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSRayCastPathRequest_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1424aad40
+// @f4 0x1424aad40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear {
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* obj);
 
@@ -923,7 +923,7 @@ extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* s
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1424aadb0
+// @f4 0x1424aadb0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 
@@ -1074,7 +1074,7 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
 }
 }   // namespace ns_BSTObjectArena_Clear_PathingTaskData
 
-// @f4 0x1424aaf40
+// @f4 0x1424aaf40  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -1096,7 +1096,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear(
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear
 
-// @f4 0x1424aaf80
+// @f4 0x1424aaf80  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_PathingTaskData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];

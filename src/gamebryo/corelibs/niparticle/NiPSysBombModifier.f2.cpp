@@ -12,7 +12,7 @@
 #include <math.h>
 #include "shared/NiColorA.h"
 
-// @f4 0x141c6a9c0
+// @f4 0x141c6a9c0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:225
 namespace ns_NiPSysBombModifier_IsEqual {
 // NiPSysBombModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the bomb object, axis, decay, strength and decay/symmetry types are the same.
@@ -45,7 +45,7 @@ bool NiPSysBombModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* pk
 }
 }   // namespace ns_NiPSysBombModifier_IsEqual
 
-// @f4 0x141c6ac00
+// @f4 0x141c6ac00  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:46
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -306,7 +306,7 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af2fa0
+// @f4 0x142af2fa0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier;
@@ -322,7 +322,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysBombModifier = result;
 }
 
-// @f4 0x142af2fc0
+// @f4 0x142af2fc0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

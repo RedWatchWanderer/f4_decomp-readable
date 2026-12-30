@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141802e10
+// @f4 0x141802e10  Havok/physics/physics/hknpGlobals.cpp:18
 namespace ns_hknpGlobalscreate {
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
@@ -88,7 +88,7 @@ void hknpGlobals_dtor(hknpGlobals* buffer)
 }
 }   // namespace ns_hknpGlobals_dtor
 
-// @f4 0x141802ed0
+// @f4 0x141802ed0  Havok/physics/physics/hknpGlobals.h:34
 namespace ns_hknpGlobals_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -118,7 +118,7 @@ void hknpGlobals_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpGlobals_operator_new
 
-// @f4 0x141802f00
+// @f4 0x141802f00  Havok/physics/physics/hknpGlobals.h:34
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -162,7 +162,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpGlobals_scalar_deleting_dtor
 
-// @f4 0x142ae1f10
+// @f4 0x142ae1f10  Havok/physics/physics/hknpGlobals.cpp:18
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhknpGlobals_m_next;

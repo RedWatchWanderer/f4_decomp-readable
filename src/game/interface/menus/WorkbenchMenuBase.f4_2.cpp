@@ -21,7 +21,7 @@
 #include "types/TESContainer.h"
 #include "types/ControlMap.h"
 
-// @f4 0x140bea0e0
+// @f4 0x140bea0e0  game/interface/menus/WorkbenchMenuBase.cpp:112
 namespace ns_WorkbenchMenuBase_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -362,7 +362,7 @@ WorkbenchMenuBase::WorkbenchMenuBase(HighlightMode aeHighlightMode)
 }
 }   // namespace ns_WorkbenchMenuBase_ctor
 
-// @f4 0x140bebaa0
+// @f4 0x140bebaa0  game/interface/menus/WorkbenchMenuBase.cpp:864
 namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment_2 {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -404,7 +404,7 @@ ModChoiceData::ModChoiceData(void* apRecipe, void* apMod, uint8_t acRank, uint8_
 }
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment_2
 
-// @f4 0x140bebc50
+// @f4 0x140bebc50  game/interface/menus/WorkbenchMenuBase.cpp:887
 namespace ns_WorkbenchMenuBase_ModChoiceData_dtor {
 // src: PC_PDB_2019 0x140bebc50
 // WorkbenchMenuBase::ModChoiceData::~ModChoiceData() (Game/Interface/Menus/WorkbenchMenuBase.cpp): releases the

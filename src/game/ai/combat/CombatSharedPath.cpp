@@ -18,7 +18,7 @@
 #include "BSPointerHandle.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409b3f60
+// @f4 0x1409b3f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -38,7 +38,7 @@ bool CombatSharedPath_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatSharedPath_lambda_3917b636_operator_call
 
-// @f4 0x1409b3fb0
+// @f4 0x1409b3fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatSharedPath_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -58,7 +58,7 @@ bool CombatSharedPath_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatSharedPath_lambda_4b841932_operator_call
 
-// @f4 0x1409b4000
+// @f4 0x1409b4000  game/ai/combat/CombatSharedPath.cpp:27
 namespace ns_CombatSharedPath_FindPartner {
 struct Actor;  // src: PDB 1.10.155
 
@@ -85,7 +85,7 @@ extern "C" bool CombatSharedPath_FindPartner(Actor& arActor, CombatRequestFlags 
 }
 }   // namespace ns_CombatSharedPath_FindPartner
 
-// @f4 0x1409b40f0
+// @f4 0x1409b40f0  game/ai/combat/CombatSharedPath.cpp:51
 namespace ns_CombatSharedPath_CreatePartnerPath {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount> class BSTSmartPointer {
@@ -224,7 +224,7 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
 }
 }   // namespace ns_CombatSharedPath_CreatePartnerPath
 
-// @f4 0x1409b4350
+// @f4 0x1409b4350  game/ai/combat/CombatSharedPath.cpp:82
 namespace ns_CombatSharedPath_GetPartner {
 template <unsigned A, unsigned B> class BSUntypedPointerHandle
 {
@@ -285,7 +285,7 @@ ActorHandle CombatSharedPath::GetPartner(const CombatPath& arPath)
 }
 }   // namespace ns_CombatSharedPath_GetPartner
 
-// @f4 0x1409b4440
+// @f4 0x1409b4440  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatSharedPath_lambda_dedc3329_operator_call {
 struct Node
 {
@@ -315,7 +315,7 @@ uint32_t CombatSharedPath_lambda_dedc3329_operator_call(NodeRef* a_this, Node* a
 }
 }   // namespace ns_CombatSharedPath_lambda_dedc3329_operator_call
 
-// @f4 0x1409b44b0
+// @f4 0x1409b44b0  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatSharedPath_lambda_39ded4a7_operator_call {
 struct CombatCondition
 {
@@ -350,7 +350,7 @@ int CombatSharedPath_lambda_39ded4a7_operator_call(const CombatConditionInput* i
 }
 }   // namespace ns_CombatSharedPath_lambda_39ded4a7_operator_call
 
-// @f4 0x1409b4520
+// @f4 0x1409b4520  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatSharedPath_lambda_b55866cf_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -388,7 +388,7 @@ uint32_t CombatSharedPath_lambda_b55866cf_operator_call(CollisionPairQuery* quer
 }
 }   // namespace ns_CombatSharedPath_lambda_b55866cf_operator_call
 
-// @f4 0x1409b4590
+// @f4 0x1409b4590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatSharedPath_lambda_64e8f245_operator_call {
 class RegistryItem;
 
@@ -408,7 +408,7 @@ bool CombatSharedPath_lambda_64e8f245_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatSharedPath_lambda_64e8f245_operator_call
 
-// @f4 0x1409b4610
+// @f4 0x1409b4610  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatSharedPath_lambda_a4bf5501_operator_call {
 class RegistryItem;
 
@@ -428,7 +428,7 @@ bool CombatSharedPath_lambda_a4bf5501_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatSharedPath_lambda_a4bf5501_operator_call
 
-// @f4 0x1409b46a0
+// @f4 0x1409b46a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -440,7 +440,7 @@ bool CombatSharedPath_lambda_16a96f1c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call
 
-// @f4 0x1409b46c0
+// @f4 0x1409b46c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatSharedPath_lambda_16a96f1c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -452,7 +452,7 @@ bool CombatSharedPath_lambda_16a96f1c_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CombatSharedPath_lambda_16a96f1c_helper_func_cdecl
 
-// @f4 0x1409b4710
+// @f4 0x1409b4710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatSharedPath_lambda_41e2b80d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -472,7 +472,7 @@ bool CombatSharedPath_lambda_41e2b80d_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatSharedPath_lambda_41e2b80d_operator_call
 
-// @f4 0x1409b4760
+// @f4 0x1409b4760  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -490,7 +490,7 @@ bool CombatSharedPath_lambda_41e2b80d_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x1409b47d0
+// @f4 0x1409b47d0  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatSharedPath_lambda_7592e58a_operator_call {
 struct NiRefObject {
     virtual void unk00();
@@ -553,7 +553,7 @@ int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const uint32_t*
 }
 }   // namespace ns_CombatSharedPath_lambda_7592e58a_operator_call
 
-// @f4 0x1409b48a0
+// @f4 0x1409b48a0  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatSharedPath_lambda_01ec114c_operator_call {
 struct LocalReference;
 struct Reference;
@@ -625,7 +625,7 @@ int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const uint32_t*
 }
 }   // namespace ns_CombatSharedPath_lambda_01ec114c_operator_call
 
-// @f4 0x142a730b0
+// @f4 0x142a730b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath();
@@ -645,7 +645,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath
 
-// @f4 0x142a730e0
+// @f4 0x142a730e0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -654,7 +654,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a730f0
+// @f4 0x142a730f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath;
@@ -665,7 +665,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedP
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath
 
-// @f4 0x142a73100
+// @f4 0x142a73100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath;
@@ -676,7 +676,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath
 
-// @f4 0x142a73110
+// @f4 0x142a73110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath;
@@ -687,7 +687,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath
 
-// @f4 0x142a73120
+// @f4 0x142a73120  game/ai/combat/CombatEvent.inl:23
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
 
@@ -698,7 +698,7 @@ void init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath()
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
 
-// @f4 0x142a73140
+// @f4 0x142a73140  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatSharedPath {
 extern float DEG_1_CombatSharedPath;
 extern float real_41700000;
@@ -710,7 +710,7 @@ void init_DEG_15_CombatSharedPath()
 }
 }   // namespace ns_init_DEG_15_CombatSharedPath
 
-// @f4 0x142a73160
+// @f4 0x142a73160  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CombatSharedPath;
 extern float DEG_1_CombatSharedPath;
 
@@ -719,7 +719,7 @@ void init_DEG_1_CombatSharedPath()
     DEG_1_CombatSharedPath = DEG_TO_RAD_CombatSharedPath;
 }
 
-// @f4 0x142a73180
+// @f4 0x142a73180  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatSharedPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -728,7 +728,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatSharedPath, 0);
 }
 
-// @f4 0x142a73190
+// @f4 0x142a73190  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatSharedPath {
 extern float fHk2BSScaleSC_CombatSharedPath;
 extern float fBS2HkScaleSC_CombatSharedPath;
@@ -740,7 +740,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatSharedPath()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatSharedPath
 
-// @f4 0x142a731b0
+// @f4 0x142a731b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatSharedPath {
 extern float DEG_15_CombatSharedPath;
 extern float fMaxAngleToConsiderForwardC_CombatSharedPath;
@@ -751,7 +751,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatSharedPath()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatSharedPath
 
-// @f4 0x142a731d0
+// @f4 0x142a731d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatSharedPath {
 extern float DEG_1_CombatSharedPath;
 extern float fSmallAngleS_CombatSharedPath;
@@ -762,7 +762,7 @@ void init_Movement_Constants_fSmallAngleS_CombatSharedPath()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatSharedPath
 
-// @f4 0x142a731f0
+// @f4 0x142a731f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatSharedPath {
 extern float DEG_1_CombatSharedPath;
 extern float fSmallAngleSpeedS_CombatSharedPath;
@@ -773,7 +773,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatSharedPath()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatSharedPath
 
-// @f4 0x142a73210
+// @f4 0x142a73210  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatSharedPath {
 extern float fBS2HkScaleSC_CombatSharedPath;
 extern float vBS2HkScaleSC_CombatSharedPath;
@@ -788,7 +788,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatSharedPath()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatSharedPath
 
-// @f4 0x142a73240
+// @f4 0x142a73240  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatSharedPath {
 extern float fHk2BSScaleSC_CombatSharedPath;
 extern float vHk2BSScaleSC_CombatSharedPath;

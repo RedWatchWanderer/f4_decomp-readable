@@ -6,14 +6,14 @@
 #include "shared/Pointer.h"
 #include "havok_base.h"
 
-// @f4 0x1414b0100
+// @f4 0x1414b0100  Havok/common/base/container/string/hkStringPtr.cpp:65
 Pointer* hkStringPtr_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x1414b0120
+// @f4 0x1414b0120  Havok/common/base/container/string/hkStringPtr.cpp:70
 namespace ns_hkStringPtr_ctor_char {
 struct hkStringPtr;
 
@@ -32,7 +32,7 @@ hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 string,
 }
 }   // namespace ns_hkStringPtr_ctor_char
 
-// @f4 0x1414b0150
+// @f4 0x1414b0150  Havok/common/base/container/string/hkStringPtr.cpp:76
 namespace ns_hkStringPtr_ctor_int {
 // src: reasoned layout: a pointer cleared before assign_hkStringPtr runs
 struct hkStringPtr {
@@ -50,7 +50,7 @@ hkStringPtr* hkStringPtr_ctor_int(hkStringPtr* object, void* s, int len)
 }
 }   // namespace ns_hkStringPtr_ctor_int
 
-// @f4 0x1414b0180
+// @f4 0x1414b0180  Havok/common/base/container/string/hkStringPtr.cpp:82
 extern "C" void* assign_hkStringPtr(uint64_t* counter, void* value, int count);
 
 // Initializes a lock-tagged pointer holder to empty and installs the
@@ -64,13 +64,13 @@ uint64_t* hkStringPtr_ctor_2(uint64_t* counter, void** src)
     return counter;
 }
 
-// @f4 0x1414b01b0
+// @f4 0x1414b01b0  Havok/common/base/container/string/hkStringPtr.cpp:87
 void* hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
 
-// @f4 0x1414b01c0
+// @f4 0x1414b01c0  Havok/common/base/container/string/hkStringPtr.cpp:91
 void assign_hkStringPtr(void* a_object, int a_start, int a_count);
 
 // Calls assign_hkStringPtr on the object with 0 and -1 (from the start, no limit).
@@ -79,7 +79,7 @@ void hkStringPtr_dtor(void* a_object)
 	assign_hkStringPtr(a_object, 0, -1);
 }
 
-// @f4 0x1414b01e0
+// @f4 0x1414b01e0  Havok/common/base/container/string/hkStringPtr.cpp:96
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; assign_hkStringPtr with count -1 (whole string), returns the object. Name unknown.
@@ -89,7 +89,7 @@ void* hkStringPtr_operator_assign_char(void* object, void* a)
     return object;
 }
 
-// @f4 0x1414b0210
+// @f4 0x1414b0210  Havok/common/base/container/string/hkStringPtr.cpp:102
 namespace ns_hkStringPtr_operator_assign {
 struct Arg1;
 
@@ -107,7 +107,7 @@ unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* str
 }
 }   // namespace ns_hkStringPtr_operator_assign
 
-// @f4 0x1414b0240
+// @f4 0x1414b0240  Havok/common/base/container/string/hkStringPtr.cpp:108
 namespace ns_hkStringPtr_getLength {
 void* hkString_strLen(void* object);
 
@@ -128,7 +128,7 @@ void* hkStringPtr::getLength() const
 }
 }   // namespace ns_hkStringPtr_getLength
 
-// @f4 0x1414b03b0
+// @f4 0x1414b03b0  Havok/common/base/container/string/hkStringPtr.cpp:146
 void assign_hkStringPtr();
 
 void hkStringPtr_set(void)
@@ -137,7 +137,7 @@ void hkStringPtr_set(void)
     return;
 }
 
-// @f4 0x1414b03c0
+// @f4 0x1414b03c0  Havok/common/base/container/string/hkStringPtr.cpp:152
 namespace ns_hkStringPtr_setPointerAligned {
 // Reference-counted pointer slot: bit 0 of the stored word marks a threaded reference.
 struct hkStringPtr {
@@ -158,7 +158,7 @@ void hkStringPtr::setPointerAligned(uintptr_t s)
 }
 }   // namespace ns_hkStringPtr_setPointerAligned
 
-// @f4 0x1414b0400
+// @f4 0x1414b0400  Havok/common/base/container/string/hkStringPtr.cpp:17
 namespace ns_strDup {
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -185,7 +185,7 @@ char* strDup(const char* src)
 }
 }   // namespace ns_strDup
 
-// @f4 0x1414b0450
+// @f4 0x1414b0450  Havok/common/base/container/string/hkStringPtr.cpp:25
 namespace ns_strNdup {
 int hkString_strLen(void* source);
 void* hkMemoryRouter_easyAlloc(void* threadContext, uint32_t size);
@@ -215,7 +215,7 @@ char* strNdup_hkStringPtr(void* src, int maxlen)
 }
 }   // namespace ns_strNdup
 
-// @f4 0x1414b04c0
+// @f4 0x1414b04c0  Havok/common/base/container/string/hkStringPtr.cpp:39
 char* strDup(const char* src);
 // This file's own strNdup, whose decorated name is not in the symbol map.
 char* strNdup_hkStringPtr(const char* src, int maxlen);
@@ -247,7 +247,7 @@ void assign(const char*& ptr, const char* src, int len)
     }
 }
 
-// @f4 0x1414b0560
+// @f4 0x1414b0560  Havok/common/base/memory/router/hkMemoryRouter.h:288
 namespace ns_hkAllocate_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -269,7 +269,7 @@ void hkAllocate_char(unsigned int numberOfObjects)
 }
 }   // namespace ns_hkAllocate_char
 
-// @f4 0x1414b05f0
+// @f4 0x1414b05f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkStringPtr {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -290,7 +290,7 @@ void hkArray_char_hkContainerHeapAllocator_dtor(hkArray48* self) {
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkStringPtr
 
-// @f4 0x1414b0660
+// @f4 0x1414b0660  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_255_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -311,7 +311,7 @@ void hkInplaceArray_char_255_hkContainerHeapAllocator_dtor(hkArray48* self) {
 }
 }   // namespace ns_hkInplaceArray_char_255_hkContainerHeapAllocator_dtor
 
-// @f4 0x1414b06c0
+// @f4 0x1414b06c0  Havok/common/base/container/array/hkarray.inl:169
 // A handle holding a heap block: a data pointer, a word at +8 cleared on release,
 // and a flags word whose sign bit marks the block as already released.
 // The allocator's fifth virtual slot frees the block given the pointer and a
@@ -348,7 +348,7 @@ void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
     }
 }
 
-// @f4 0x1414b0720
+// @f4 0x1414b0720  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_char_reserve_hkStringPtr {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -370,7 +370,7 @@ int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, voi
 }
 }   // namespace ns_hkArrayBase_char_reserve_hkStringPtr
 
-// @f4 0x1414b0790
+// @f4 0x1414b0790  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -391,7 +391,7 @@ void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr(hkArra
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr
 
-// @f4 0x1414b0800
+// @f4 0x1414b0800  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_char_hkContainerHeapAllocator_reserve {
 // A buffer whose storage is (re)allocated through the shared allocator functor.
 // The two flag bits at the top of capacityFlags are separate from the count.

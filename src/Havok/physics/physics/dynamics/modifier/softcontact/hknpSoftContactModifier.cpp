@@ -25,7 +25,7 @@
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hkCommand.h"
 
-// @f4 0x14177f5d0
+// @f4 0x14177f5d0  Havok/physics/physics/dynamics/modifier/softcontact/hknpSoftContactModifier.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSoftContactModifier_manifoldProcessCallback {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -694,7 +694,7 @@ void hknpSoftContactModifier::manifoldProcessCallback(const hknpSimulationThread
 }   // namespace ns_hknpSoftContactModifier_manifoldProcessCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14177f6b0
+// @f4 0x14177f6b0  Havok/physics/physics/dynamics/modifier/softcontact/hknpSoftContactModifier.cpp:106
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSoftContactModifier_postContactJacobianReused {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -806,7 +806,7 @@ void hknpSoftContactModifier::postContactJacobianReused(const hknpSimulationThre
 }   // namespace ns_hknpSoftContactModifier_postContactJacobianReused
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14177f810
+// @f4 0x14177f810  Havok/physics/physics/dynamics/modifier/softcontact/hknpSoftContactModifier.cpp:155
 namespace ns_hknpSoftContactModifier_postContactJacobianSetup {
 namespace hknpContactSolverType { enum Enum { }; }
 struct hknpContactJacobian;

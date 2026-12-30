@@ -30,7 +30,7 @@
 #include "types/DestructibleObjectData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14069b100
+// @f4 0x14069b100  shared/ai/ActorValue.cpp:412
 namespace ns_ActorValue_dtor {
 // src: reasoned - destructor: drops the two dynamic arrays and the shared state.
 
@@ -83,7 +83,7 @@ Obj::~Obj()
 }
 }   // namespace ns_ActorValue_dtor
 
-// @f4 0x14069f050
+// @f4 0x14069f050  shared/ai/ActorValue.cpp:442
 namespace ns_ActorValue_RegisterActorValue {
 struct ActorValueInfo;
 
@@ -193,7 +193,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
 }
 }   // namespace ns_ActorValue_RegisterActorValue
 
-// @f4 0x14069f210
+// @f4 0x14069f210  shared/ai/ActorValue.cpp:946
 namespace ns_ActorValueInfo_ctor_int {
 namespace ActorValue { enum AVType { Attribute }; }
 class TESForm {
@@ -246,7 +246,7 @@ ActorValueInfo::ActorValueInfo(int aiOldActorValue, const char *apEditorID, Acto
 }
 }   // namespace ns_ActorValueInfo_ctor_int
 
-// @f4 0x14069f380
+// @f4 0x14069f380  shared/ai/ActorValue.cpp:918
 namespace ns_ActorValueInfo_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -351,7 +351,7 @@ ActorValueInfo::ActorValueInfo()
 }
 }   // namespace ns_ActorValueInfo_ctor
 
-// @f4 0x14069fc30
+// @f4 0x14069fc30  shared/ai/ActorValue.cpp:1114
 namespace ns_ActorValueInfo_SetFormEditorID {
 class ActorValueInfo;
 
@@ -424,7 +424,7 @@ bool ActorValueInfo::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_ActorValueInfo_SetFormEditorID
 
-// @f4 0x14069ff20
+// @f4 0x14069ff20  shared/ai/ActorValue.cpp:841
 namespace ns_ActorValue_lambda_c07e0742_operator_call {
 class Actor;
 class ActorValueInfo;
@@ -456,7 +456,7 @@ int ActorValue_lambda_c07e0742_operator_call(void* unused, Obj* apInfo)
 }
 }   // namespace ns_ActorValue_lambda_c07e0742_operator_call
 
-// @f4 0x1406a0f80
+// @f4 0x1406a0f80  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_ctor {
 // The constructor of ConcreteObjectFormFactory<ActorValueInfo, 98, 119, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 98 (0x62); then it sets its own vtable.  src: RTTI (the vtables it stores)

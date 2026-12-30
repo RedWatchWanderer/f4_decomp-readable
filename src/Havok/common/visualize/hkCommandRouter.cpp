@@ -11,7 +11,7 @@
 #include "hkMultiMap.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141a91760
+// @f4 0x141a91760  Havok/common/visualize/hkCommandRouter.cpp:85
 struct Source
 {
     virtual void unk00();
@@ -47,7 +47,7 @@ void hkCommandRouter_registerProcess(Target* target, Source* source)
     }
 }
 
-// @f4 0x141a917e0
+// @f4 0x141a917e0  Havok/common/visualize/hkCommandRouter.cpp:98
 namespace ns_hkCommandRouter_unregisterProcess {
 // src: PC_PDB_2019 0x141a917e0
 // Real name: hkCommandRouter::unregisterProcess(hkProcess* handler)
@@ -90,7 +90,7 @@ void hkCommandRouter::unregisterProcess(hkProcess* handler)
 }
 }   // namespace ns_hkCommandRouter_unregisterProcess
 
-// @f4 0x141a91c60
+// @f4 0x141a91c60  Havok/common/visualize/hkCommandRouter.cpp:31
 namespace ns_hkReplayStreamReader_dtor {
 struct hkReplayStreamReader;
 struct hkMemoryAllocator;
@@ -155,7 +155,7 @@ void* hkReplayStreamReader_dtor(hkReplayStreamReader* apArg1)
 }
 }   // namespace ns_hkReplayStreamReader_dtor
 
-// @f4 0x141a91d00
+// @f4 0x141a91d00  Havok/common/visualize/hkCommandRouter.cpp:20
 namespace ns_hkReplayStreamReader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -185,7 +185,7 @@ void hkReplayStreamReader_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkReplayStreamReader_operator_new
 
-// @f4 0x141a91d30
+// @f4 0x141a91d30  Havok/common/visualize/hkCommandRouter.cpp:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -229,7 +229,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkReplayStreamReader_scalar_deleting_dtor
 
-// @f4 0x141a91e20
+// @f4 0x141a91e20  Havok/common/base/container/pointermultimap/hkpointermultimap.h:234
 namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_getNext {
 class Dummy;
 class hkProcess;
@@ -271,7 +271,7 @@ Dummy* hkPointerMultiMap<unsigned char, hkProcess*>::getNext(Dummy* i, unsigned 
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_getNext
 
-// @f4 0x141a91eb0
+// @f4 0x141a91eb0  Havok/common/base/container/pointermultimap/hkpointermultimap.h:126
 namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey {
 struct Object;
 struct Object2;
@@ -296,7 +296,7 @@ void* hkPointerMultiMap_unsigned_char_hkProcess_hasKey(Object* apArg1, Object2* 
 }
 }   // namespace ns_hkPointerMultiMap_unsigned_char_hkProcess_hasKey
 
-// @f4 0x141a91ef0
+// @f4 0x141a91ef0  Havok/common/visualize/hkCommandRouter.cpp:67
 namespace ns_hkReplayStreamReader_isOk {
 struct Object;
 struct hkStreamReader;
@@ -324,7 +324,7 @@ void* hkReplayStreamReader_isOk(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkReplayStreamReader_isOk
 
-// @f4 0x141a91f20
+// @f4 0x141a91f20  Havok/common/visualize/hkCommandRouter.cpp:36
 // hkReplayStreamReader::read
 // src: PC_PDB_2019 0x141a91f20
 
@@ -356,7 +356,7 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
     return nbytes;
 }
 
-// @f4 0x141a92030
+// @f4 0x141a92030  Havok/common/base/container/pointermultimap/hkpointermultimap.h:168
 void hkMultiMap_remove_uint64_hkMultiMapOperations(void*, void*, int);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg2, unsigned char apArg3)

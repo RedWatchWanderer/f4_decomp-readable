@@ -14,7 +14,7 @@
 #include "types/hkClass.h"
 #include "types/hkaFootstepAnalysisInfo.h"
 
-// @f4 0x141e12b70
+// @f4 0x141e12b70  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:81
 namespace ns_finishLoadedObjecthkaFootstepAnalysisInfo {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkaFootstepAnalysisInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaFootstepAnalysisInfo
 
-// @f4 0x141e12b90
+// @f4 0x141e12b90  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkaFootstepAnalysisInfo(hkaFootstepAnalysisInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfo
 
-// @f4 0x141e12ba0
+// @f4 0x141e12ba0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:91
 namespace ns_getVtablehkaFootstepAnalysisInfo {
 // src: PC_PDB_2019 0x141e12ba0
 
@@ -65,7 +65,7 @@ const void* getVtablehkaFootstepAnalysisInfo()
 }
 }   // namespace ns_getVtablehkaFootstepAnalysisInfo
 
-// @f4 0x141e12bd0
+// @f4 0x141e12bd0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:149
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkaFootstepAnalysisInfoContainer_vftable;
@@ -78,7 +78,7 @@ void finishLoadedObjecthkaFootstepAnalysisInfoContainer(void* p)
     }
 }
 
-// @f4 0x141e12bf0
+// @f4 0x141e12bf0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:155
 namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -95,7 +95,7 @@ void cleanupLoadedObjecthkaFootstepAnalysisInfoContainer(hkaFootstepAnalysisInfo
 }
 }   // namespace ns_cleanupLoadedObjecthkaFootstepAnalysisInfoContainer
 
-// @f4 0x141e12c00
+// @f4 0x141e12c00  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:159
 namespace ns_getVtablehkaFootstepAnalysisInfoContainer {
 extern unsigned char hkaFootstepAnalysisInfoContainer_vftable[];
 
@@ -105,7 +105,7 @@ void* getVtablehkaFootstepAnalysisInfoContainer()
 }
 }   // namespace ns_getVtablehkaFootstepAnalysisInfoContainer
 
-// @f4 0x141e12c10
+// @f4 0x141e12c10  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaFootstepAnalysisInfo {
 // hkArrayUtil_destruct_hkRefPtr_hkaFootstepAnalysisInfo: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -131,7 +131,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaFootstepAnalysisInfo<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaFootstepAnalysisInfo
 
-// @f4 0x141e12cc0
+// @f4 0x141e12cc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaFootstepAnalysisInfo_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -212,7 +212,7 @@ hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaFootstepAnalysisInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e12da0
+// @f4 0x141e12da0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaFootstepAnalysisInfo_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -250,7 +250,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaFootstepAnalysisInfo_dtor
 
-// @f4 0x141e12e30
+// @f4 0x141e12e30  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.h:76
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -313,7 +313,7 @@ void* hkaFootstepAnalysisInfoContainer_scalar_deleting_dtor(hkReferencedObject* 
 }
 }   // namespace ns_hkaFootstepAnalysisInfoContainer_scalar_deleting_dtor
 
-// @f4 0x141e12f50
+// @f4 0x141e12f50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -372,7 +372,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clearAndDeallocate
 
-// @f4 0x141e13020
+// @f4 0x141e13020  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -425,7 +425,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clear
 
-// @f4 0x141e130d0
+// @f4 0x141e130d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo {
 class hkMemoryAllocator {
 public:
@@ -475,7 +475,7 @@ void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::clear
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo
 
-// @f4 0x142b13f80
+// @f4 0x142b13f80  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:71
 namespace ns_init_hkaFootstepAnalysisInfoClass {
 extern unsigned char hkaFootstepAnalysisInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -489,7 +489,7 @@ void init_hkaFootstepAnalysisInfoClass()
 }
 }   // namespace ns_init_hkaFootstepAnalysisInfoClass
 
-// @f4 0x142b13ff0
+// @f4 0x142b13ff0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:139
 extern unsigned char hkaFootstepAnalysisInfoContainerClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaFootstepAnalysisInfoContainerClass[];
@@ -501,7 +501,7 @@ void init_hkaFootstepAnalysisInfoContainerClass()
     hkClass_ctor(hkaFootstepAnalysisInfoContainerClass, "hkaFootstepAnalysisInfoContainer", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkaFootstepAnalysisInfoContainerClass_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142b14060
+// @f4 0x142b14060  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:181
 namespace ns_init_hkaFootstepAnalysisInfoContainerTypeInfo {
 extern const char* hkaFootstepAnalysisInfoContainerTypeInfo;
 extern const char* hkaFootstepAnalysisInfoContainerTypeInfo_m_scopedName;
@@ -525,7 +525,7 @@ void init_hkaFootstepAnalysisInfoContainerTypeInfo()
 }
 }   // namespace ns_init_hkaFootstepAnalysisInfoContainerTypeInfo
 
-// @f4 0x142b140c0
+// @f4 0x142b140c0  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:113
 extern const void* hkaFootstepAnalysisInfoTypeInfo;
 extern const void* hkaFootstepAnalysisInfoTypeInfo_m_scopedName;
 extern void (*hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction)();

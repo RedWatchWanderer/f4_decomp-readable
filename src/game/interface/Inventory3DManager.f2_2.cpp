@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14128af80
+// @f4 0x14128af80  game/interface/Inventory3DManager.cpp:273
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Inventory3DManager_UnloadInventoryItem {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -134,7 +134,7 @@ void Inventory3DManager::UnloadInventoryItem()
 }   // namespace ns_Inventory3DManager_UnloadInventoryItem
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14128f880
+// @f4 0x14128f880  game/interface/Inventory3DManager.cpp:1329
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Inventory3DManager_lambda_971a2f08_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -174,7 +174,7 @@ int lambda::operator()(float aDelta) const
 }   // namespace ns_Inventory3DManager_lambda_971a2f08_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14128f940
+// @f4 0x14128f940  game/interface/Inventory3DManager.cpp:1337
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Inventory3DManager_lambda_21a0c683_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -226,7 +226,7 @@ int lambda::operator()(float aDelta) const
 }   // namespace ns_Inventory3DManager_lambda_21a0c683_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14128fa00
+// @f4 0x14128fa00  game/interface/Inventory3DManager.cpp:1345
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Inventory3DManager_lambda_ef5de1e7_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -265,7 +265,7 @@ int OffsetLambda::operator()(float aDelta) const
 }   // namespace ns_Inventory3DManager_lambda_ef5de1e7_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14128fac0
+// @f4 0x14128fac0  game/interface/Inventory3DManager.cpp:1353
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Inventory3DManager_lambda_a2d81d79_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -304,7 +304,7 @@ int lambda::operator()(float aDelta) const
 }   // namespace ns_Inventory3DManager_lambda_a2d81d79_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1412908f0
+// @f4 0x1412908f0  shared/misc/GlobalFunc.h:138
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BinarySearch_lambda_971a2f08 {
 #define NIPOINT3_SPECIAL_MEMBERS

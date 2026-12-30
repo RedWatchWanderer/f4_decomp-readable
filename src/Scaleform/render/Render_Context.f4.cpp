@@ -5,7 +5,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x14213e300
+// @f4 0x14213e300  Scaleform/render/Render_Context.cpp:677
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_Entry {
 // EnterCriticalSection / LeaveCriticalSection import slots
 extern "C" void(__stdcall* imp_EnterCriticalSection)(CRITICAL_SECTION*);
@@ -254,7 +254,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_Entry
 
-// @f4 0x14213e5a0
+// @f4 0x14213e5a0  Scaleform/render/Render_Context.cpp:891
 namespace ns_Scaleform_Render_ContextImpl_Context_dtor {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
@@ -507,7 +507,7 @@ Context::~Context()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_dtor
 
-// @f4 0x14213f0f0
+// @f4 0x14213f0f0  Scaleform/render/Render_Context.cpp:1040
 namespace ns_Scaleform_Render_ContextImpl_Context_Capture {
 // Note: volatile is copied from the library's own declaration: ShutdownRequested (Render/Render_Context.h:841).
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp, Context::Capture
@@ -854,7 +854,7 @@ bool Context::Capture()
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_Capture
 
-// @f4 0x14213f760
+// @f4 0x14213f760  Scaleform/render/Render_Context.cpp:359
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp, EntryTable::FreeEntryPage
 // src: PC_PDB_2019 0x14213f760
@@ -1035,7 +1035,7 @@ void EntryTable::FreeEntryPage(EntryPage* ppage)
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage
 
-// @f4 0x142140110
+// @f4 0x142140110  Scaleform/render/Render_Context.cpp:696
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_NextCapture {
 // src: PC_PDB_2019 0x142140110 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -1338,7 +1338,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_NextCapture
 
-// @f4 0x142140530
+// @f4 0x142140530  Scaleform/render/Render_Context.cpp:1536
 namespace ns_Scaleform_Render_ContextImpl_Context_PropagateChangesUp {
 namespace Scaleform {
 class MemoryHeap {
@@ -1495,7 +1495,7 @@ void Context::PropagateChangesUp() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_PropagateChangesUp
 
-// @f4 0x142140e10
+// @f4 0x142140e10  Scaleform/render/Render_Context.cpp:817
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceQueues {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
@@ -1570,7 +1570,7 @@ void RenderNotify::ServiceQueues() {
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceQueues
 
-// @f4 0x142141350
+// @f4 0x142141350  Scaleform/render/Render_Context.cpp:222
 namespace ns_Scaleform_Render_ContextImpl_Entry_destroyHelper {
 namespace Scaleform {
 namespace Render {
@@ -1675,7 +1675,7 @@ void Scaleform::Render::ContextImpl::Entry::destroyHelper()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_destroyHelper
 
-// @f4 0x142141b50
+// @f4 0x142141b50  Scaleform/render/Render_Context.cpp:1289
 namespace ns_Scaleform_Render_ContextImpl_Context_nextCapture_LockScope {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp, Context::nextCapture_LockScope
 // src: PC_PDB_2019 0x142141b50

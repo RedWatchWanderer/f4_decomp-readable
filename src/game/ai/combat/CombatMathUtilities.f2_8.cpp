@@ -4,7 +4,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x1408c9750
+// @f4 0x1408c9750  game/ai/combat/CombatMathUtilities.cpp:1469
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}

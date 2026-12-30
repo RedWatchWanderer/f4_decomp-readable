@@ -5,7 +5,7 @@
 #include "shared/hkbEvent.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x14189f7a0
+// @f4 0x14189f7a0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2226
 namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray {
 struct TransitionInfo {
     int32_t iFromEventId;
@@ -74,7 +74,7 @@ void hkbStateMachine::updateTransitionIntervalsForTime(
 }
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray
 
-// @f4 0x14189fe40
+// @f4 0x14189fe40  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2577
 namespace ns_hkbStateMachine_allowDelayedAbuttedTransition {
 class hkbGeneratorSyncInfo {
 public:
@@ -183,7 +183,7 @@ bool hkbStateMachine::allowDelayedAbuttedTransition(const hkbBehaviorGraph &root
 }
 }   // namespace ns_hkbStateMachine_allowDelayedAbuttedTransition
 
-// @f4 0x1418a0100
+// @f4 0x1418a0100  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2639
 namespace ns_hkbStateMachine_isTransitionInAbutmentRange {
 class hkbGeneratorSyncInfo
 {

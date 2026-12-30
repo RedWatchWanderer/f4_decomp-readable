@@ -6,7 +6,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x140c6a630
+// @f4 0x140c6a630  game/magic/MagicLight.cpp:66
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de71a0
+// @f4 0x141de71a0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:882
 namespace ns_hkbStateMachine_staticClass {
 extern unsigned char hkbStateMachineClass[];
 
@@ -14,7 +14,7 @@ void* hkbStateMachine_staticClass()
 }
 }   // namespace ns_hkbStateMachine_staticClass
 
-// @f4 0x141de71b0
+// @f4 0x141de71b0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:138
 extern unsigned char hkbStateMachineTimeIntervalClass[];
 
 void* hkbStateMachine_TimeInterval_staticClass()
@@ -22,7 +22,7 @@ void* hkbStateMachine_TimeInterval_staticClass()
     return hkbStateMachineTimeIntervalClass;
 }
 
-// @f4 0x141de71c0
+// @f4 0x141de71c0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:236
 namespace ns_hkbStateMachine_TransitionInfo_staticClass {
 extern unsigned char hkbStateMachineTransitionInfoClass[];
 
@@ -32,7 +32,7 @@ void* hkbStateMachine_TransitionInfo_staticClass()
 }
 }   // namespace ns_hkbStateMachine_TransitionInfo_staticClass
 
-// @f4 0x141de71d0
+// @f4 0x141de71d0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:283
 extern unsigned char hkbStateMachineTransitionInfoReferenceClass[];
 
 void* hkbStateMachine_TransitionInfoReference_staticClass()
@@ -40,7 +40,7 @@ void* hkbStateMachine_TransitionInfoReference_staticClass()
     return hkbStateMachineTransitionInfoReferenceClass;
 }
 
-// @f4 0x141de71e0
+// @f4 0x141de71e0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:340
 namespace ns_hkbStateMachine_ActiveTransitionInfo_staticClass {
 extern unsigned char hkbStateMachineActiveTransitionInfoClass[];
 
@@ -50,7 +50,7 @@ void* hkbStateMachine_ActiveTransitionInfo_staticClass()
 }
 }   // namespace ns_hkbStateMachine_ActiveTransitionInfo_staticClass
 
-// @f4 0x141de71f0
+// @f4 0x141de71f0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:393
 extern unsigned char hkbStateMachineProspectiveTransitionInfoClass[];
 
 void* hkbStateMachine_ProspectiveTransitionInfo_staticClass()
@@ -58,7 +58,7 @@ void* hkbStateMachine_ProspectiveTransitionInfo_staticClass()
     return hkbStateMachineProspectiveTransitionInfoClass;
 }
 
-// @f4 0x141de7200
+// @f4 0x141de7200  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:448
 namespace ns_hkbStateMachine_TransitionInfoArray_staticClass {
 extern unsigned char hkbStateMachineTransitionInfoArrayClass[];
 
@@ -68,7 +68,7 @@ void* hkbStateMachine_TransitionInfoArray_staticClass()
 }
 }   // namespace ns_hkbStateMachine_TransitionInfoArray_staticClass
 
-// @f4 0x141de7210
+// @f4 0x141de7210  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:515
 extern unsigned char hkbStateMachineEventPropertyArrayClass[];
 
 void* hkbStateMachine_EventPropertyArray_staticClass()
@@ -76,7 +76,7 @@ void* hkbStateMachine_EventPropertyArray_staticClass()
     return hkbStateMachineEventPropertyArrayClass;
 }
 
-// @f4 0x141de7220
+// @f4 0x141de7220  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:614
 namespace ns_hkbStateMachine_StateInfo_staticClass {
 extern unsigned char hkbStateMachineStateInfoClass[];
 
@@ -86,7 +86,7 @@ void* hkbStateMachine_StateInfo_staticClass()
 }
 }   // namespace ns_hkbStateMachine_StateInfo_staticClass
 
-// @f4 0x141de7230
+// @f4 0x141de7230  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:682
 extern unsigned char hkbStateMachineNestedStateMachineDataClass[];
 
 void* hkbStateMachine_NestedStateMachineData_staticClass()
@@ -94,7 +94,7 @@ void* hkbStateMachine_NestedStateMachineData_staticClass()
     return hkbStateMachineNestedStateMachineDataClass;
 }
 
-// @f4 0x141de7240
+// @f4 0x141de7240  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:730
 namespace ns_hkbStateMachine_DelayedTransitionInfo_staticClass {
 extern unsigned char hkbStateMachineDelayedTransitionInfoClass[];
 
@@ -104,32 +104,32 @@ void* hkbStateMachine_DelayedTransitionInfo_staticClass()
 }
 }   // namespace ns_hkbStateMachine_DelayedTransitionInfo_staticClass
 
-// @f4 0x141de7250
+// @f4 0x141de7250  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:145
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTimeInterval() {
 }
 
-// @f4 0x141de7260
+// @f4 0x141de7260  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:243
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTransitionInfo() {
 }
 
-// @f4 0x141de7270
+// @f4 0x141de7270  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:290
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineTransitionInfoReference() {
 }
 
-// @f4 0x141de7280
+// @f4 0x141de7280  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:296
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineTransitionInfoReference() {
 }
 
-// @f4 0x141de7290
+// @f4 0x141de7290  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:347
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineActiveTransitionInfo() {
 }
 
-// @f4 0x141de72a0
+// @f4 0x141de72a0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:353
 void hkbStateMachine_ActiveTransitionInfo_dtor();
 
 void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
@@ -138,17 +138,17 @@ void cleanupLoadedObjecthkbStateMachineActiveTransitionInfo(void)
     return;
 }
 
-// @f4 0x141de72b0
+// @f4 0x141de72b0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:400
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 }
 
-// @f4 0x141de72c0
+// @f4 0x141de72c0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:406
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineProspectiveTransitionInfo() {
 }
 
-// @f4 0x141de72f0
+// @f4 0x141de72f0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:461
 namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoArray {
 struct TransitionInfoArray;
 
@@ -164,7 +164,7 @@ void cleanupLoadedObjecthkbStateMachineTransitionInfoArray(TransitionInfoArray* 
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineTransitionInfoArray
 
-// @f4 0x141de7300
+// @f4 0x141de7300  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:465
 namespace ns_getVtablehkbStateMachineTransitionInfoArray {
 class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
@@ -188,7 +188,7 @@ void* getVtablehkbStateMachineTransitionInfoArray()
 }
 }   // namespace ns_getVtablehkbStateMachineTransitionInfoArray
 
-// @f4 0x141de7320
+// @f4 0x141de7320  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:522
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkbStateMachine_EventPropertyArray_vftable;
@@ -201,7 +201,7 @@ void finishLoadedObjecthkbStateMachineEventPropertyArray(void* p)
     }
 }
 
-// @f4 0x141de7340
+// @f4 0x141de7340  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:528
 namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -218,7 +218,7 @@ void cleanupLoadedObjecthkbStateMachineEventPropertyArray(EventPropertyArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineEventPropertyArray
 
-// @f4 0x141de7350
+// @f4 0x141de7350  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:532
 namespace ns_getVtablehkbStateMachineEventPropertyArray {
 extern unsigned char hkbStateMachine_EventPropertyArray_vftable[];
 
@@ -228,7 +228,7 @@ void* getVtablehkbStateMachineEventPropertyArray()
 }
 }   // namespace ns_getVtablehkbStateMachineEventPropertyArray
 
-// @f4 0x141de73a0
+// @f4 0x141de73a0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:627
 namespace ns_cleanupLoadedObjecthkbStateMachineStateInfo {
 struct StateInfo;
 
@@ -244,7 +244,7 @@ void cleanupLoadedObjecthkbStateMachineStateInfo(StateInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineStateInfo
 
-// @f4 0x141de73b0
+// @f4 0x141de73b0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:631
 namespace ns_getVtablehkbStateMachineStateInfo {
 
 class hkStringPtr
@@ -280,22 +280,22 @@ void* getVtablehkbStateMachineStateInfo()
 }
 }   // namespace ns_getVtablehkbStateMachineStateInfo
 
-// @f4 0x141de7400
+// @f4 0x141de7400  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:689
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineNestedStateMachineData() {
 }
 
-// @f4 0x141de7410
+// @f4 0x141de7410  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:737
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 }
 
-// @f4 0x141de7420
+// @f4 0x141de7420  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:743
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbStateMachineDelayedTransitionInfo() {
 }
 
-// @f4 0x141de7430
+// @f4 0x141de7430  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:889
 namespace ns_finishLoadedObjecthkbStateMachine {
 void hkbStateMachine_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -306,7 +306,7 @@ void finishLoadedObjecthkbStateMachine(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbStateMachine
 
-// @f4 0x141de7450
+// @f4 0x141de7450  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:895
 namespace ns_cleanupLoadedObjecthkbStateMachine {
 struct hkbStateMachine;
 
@@ -322,7 +322,7 @@ void cleanupLoadedObjecthkbStateMachine(hkbStateMachine* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachine
 
-// @f4 0x141de7460
+// @f4 0x141de7460  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:899
 void hkbStateMachine_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbStateMachine()
@@ -332,7 +332,7 @@ void* getVtablehkbStateMachine()
     return *(void**)object;
 }
 
-// @f4 0x141de7520
+// @f4 0x141de7520  Havok/behavior/behavior/statemachine/hkbStateMachine.h:599
 extern uint8_t hkbStateMachine_StateInfo_vftable[];
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -346,7 +346,7 @@ uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x142aff4e0
+// @f4 0x142aff4e0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:820
 extern uint64_t hkbStateMachineStartStateModeEnum;
 extern uint64_t hkbStateMachineStateMachineSelfTransitionModeEnum;
 extern uint64_t hkbStateMachine_Members_11_m_enum;
@@ -359,7 +359,7 @@ void init_hkbStateMachine_Members()
     hkbStateMachine_Members_12_m_enum = hkbStateMachineStateMachineSelfTransitionModeEnum;
 }
 
-// @f4 0x142aff500
+// @f4 0x142aff500  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:337
 namespace ns_init_hkbStateMachineActiveTransitionInfoClass {
 extern unsigned char hkbStateMachine_ActiveTransitionInfoClass_Members[];
 extern unsigned char hkbStateMachineActiveTransitionInfoClass[];
@@ -372,7 +372,7 @@ void init_hkbStateMachineActiveTransitionInfoClass()
 }
 }   // namespace ns_init_hkbStateMachineActiveTransitionInfoClass
 
-// @f4 0x142aff570
+// @f4 0x142aff570  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:879
 extern unsigned char hkbStateMachine_Default[];
 extern unsigned char hkbStateMachineEnums[];
 extern unsigned char hkbStateMachine_Members[];
@@ -386,7 +386,7 @@ void init_hkbStateMachineClass()
     hkClass_ctor(hkbStateMachineClass, "hkbStateMachine", hkbGeneratorClass, 328, 0, 0, hkbStateMachineEnums, 2, hkbStateMachine_Members, 29, hkbStateMachine_Default, 0, 0, 5);
 }
 
-// @f4 0x142aff5f0
+// @f4 0x142aff5f0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:727
 namespace ns_init_hkbStateMachineDelayedTransitionInfoClass {
 extern unsigned char hkbStateMachine_DelayedTransitionInfoClass_Members[];
 extern unsigned char hkbStateMachineDelayedTransitionInfoClass[];
@@ -399,7 +399,7 @@ void init_hkbStateMachineDelayedTransitionInfoClass()
 }
 }   // namespace ns_init_hkbStateMachineDelayedTransitionInfoClass
 
-// @f4 0x142aff660
+// @f4 0x142aff660  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:512
 extern unsigned char hkbStateMachine_EventPropertyArrayClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbStateMachineEventPropertyArrayClass[];
@@ -411,7 +411,7 @@ void init_hkbStateMachineEventPropertyArrayClass()
     hkClass_ctor(hkbStateMachineEventPropertyArrayClass, "hkbStateMachineEventPropertyArray", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbStateMachine_EventPropertyArrayClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142aff6d0
+// @f4 0x142aff6d0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:554
 namespace ns_init_hkbStateMachineEventPropertyArrayTypeInfo {
 extern const char* hkbStateMachineEventPropertyArrayTypeInfo;
 extern const char* hkbStateMachineEventPropertyArrayTypeInfo_m_scopedName;
@@ -435,7 +435,7 @@ void init_hkbStateMachineEventPropertyArrayTypeInfo()
 }
 }   // namespace ns_init_hkbStateMachineEventPropertyArrayTypeInfo
 
-// @f4 0x142aff730
+// @f4 0x142aff730  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:679
 extern unsigned char hkbStateMachine_NestedStateMachineDataClass_Members[];
 extern unsigned char hkbStateMachineNestedStateMachineDataClass[];
 
@@ -446,7 +446,7 @@ void init_hkbStateMachineNestedStateMachineDataClass()
     hkClass_ctor(hkbStateMachineNestedStateMachineDataClass, "hkbStateMachineNestedStateMachineData", 0, 16, 0, 0, 0, 0, hkbStateMachine_NestedStateMachineDataClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142aff790
+// @f4 0x142aff790  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:390
 namespace ns_init_hkbStateMachineProspectiveTransitionInfoClass {
 class hkClass;
 class hkClassEnum;
@@ -470,7 +470,7 @@ void InitHkbStateMachineProspectiveTransitionInfoClass()
 }
 }   // namespace ns_init_hkbStateMachineProspectiveTransitionInfoClass
 
-// @f4 0x142aff800
+// @f4 0x142aff800  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:611
 extern unsigned char hkbStateMachine_StateInfo_Members[];
 extern unsigned char hkbStateMachineStateInfo_Default[];
 extern unsigned char hkbBindableClass[];
@@ -483,7 +483,7 @@ void init_hkbStateMachineStateInfoClass()
     hkClass_ctor(hkbStateMachineStateInfoClass, "hkbStateMachineStateInfo", hkbBindableClass, 120, 0, 0, 0, 0, hkbStateMachine_StateInfo_Members, 10, hkbStateMachineStateInfo_Default, 0, 0, 4);
 }
 
-// @f4 0x142aff870
+// @f4 0x142aff870  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:653
 namespace ns_init_hkbStateMachineStateInfoTypeInfo {
 extern const void* hkbStateMachineStateInfoTypeInfo;
 extern const void* hkbStateMachineStateInfoTypeInfo_m_scopedName;
@@ -509,7 +509,7 @@ void init_hkbStateMachineStateInfoTypeInfo()
 }
 }   // namespace ns_init_hkbStateMachineStateInfoTypeInfo
 
-// @f4 0x142aff8d0
+// @f4 0x142aff8d0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:135
 extern unsigned char hkbStateMachine_TimeIntervalClass_Members[];
 extern unsigned char hkbStateMachineTimeIntervalClass[];
 
@@ -520,7 +520,7 @@ void init_hkbStateMachineTimeIntervalClass()
     hkClass_ctor(hkbStateMachineTimeIntervalClass, "hkbStateMachineTimeInterval", 0, 16, 0, 0, 0, 0, hkbStateMachine_TimeIntervalClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142aff930
+// @f4 0x142aff930  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:445
 namespace ns_init_hkbStateMachineTransitionInfoArrayClass {
 extern unsigned char hkbStateMachine_TransitionInfoArrayClass_Members[];
 extern unsigned char hkbStateMachineTransitionInfoArrayClass[];
@@ -534,7 +534,7 @@ void init_hkbStateMachineTransitionInfoArrayClass()
 }
 }   // namespace ns_init_hkbStateMachineTransitionInfoArrayClass
 
-// @f4 0x142aff9a0
+// @f4 0x142aff9a0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:487
 extern uint64_t hkbStateMachineTransitionInfoArrayTypeInfo_m_size;
 extern const char* hkbStateMachineTransitionInfoArrayTypeInfo;
 extern void* hkbStateMachineTransitionInfoArrayTypeInfo_m_vtable;
@@ -558,7 +558,7 @@ void init_hkbStateMachineTransitionInfoArrayTypeInfo()
     hkbStateMachineTransitionInfoArrayTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142affa00
+// @f4 0x142affa00  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:233
 namespace ns_init_hkbStateMachineTransitionInfoClass {
 extern unsigned char hkbStateMachineTransitionInfoEnums[];
 extern unsigned char hkbStateMachine_TransitionInfoClass_Members[];
@@ -572,7 +572,7 @@ void init_hkbStateMachineTransitionInfoClass()
 }
 }   // namespace ns_init_hkbStateMachineTransitionInfoClass
 
-// @f4 0x142affa70
+// @f4 0x142affa70  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:280
 extern const char hkbStateMachine_TransitionInfoReferenceClass_Members[];
 extern unsigned char hkbStateMachineTransitionInfoReferenceClass[];
 
@@ -583,7 +583,7 @@ void init_hkbStateMachineTransitionInfoReferenceClass()
     hkClass_ctor(hkbStateMachineTransitionInfoReferenceClass, "hkbStateMachineTransitionInfoReference", 0, 6, 0, 0, 0, 0, hkbStateMachine_TransitionInfoReferenceClass_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142affae0
+// @f4 0x142affae0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:921
 namespace ns_init_hkbStateMachineTypeInfo {
 extern const char* hkbStateMachineTypeInfo;
 extern const char* hkbStateMachineTypeInfo_m_scopedName;
@@ -607,7 +607,7 @@ void init_hkbStateMachineTypeInfo()
 }
 }   // namespace ns_init_hkbStateMachineTypeInfo
 
-// @f4 0x142affb40
+// @f4 0x142affb40  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:217
 extern uint64_t hkbStateMachineTransitionInfoTransitionFlagsEnum;
 extern uint64_t hkbStateMachine_TransitionInfoClass_Members_9_m_enum;
 

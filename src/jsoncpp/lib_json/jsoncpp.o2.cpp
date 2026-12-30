@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x141482280
+// @f4 0x141482280  VC/utility:138
 namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp {
 namespace Json
 {
@@ -38,7 +38,7 @@ std_pair_Json_Value_CZString_Json_Value_ctor::std_pair_Json_Value_CZString_Json_
 }
 }   // namespace ns_std_pair_Json_Value_CZString_Json_Value_ctor_jsoncpp
 
-// @f4 0x1414825f0
+// @f4 0x1414825f0  VC/iomanip:277
 struct Fn
 {
     void (*m_pfn)(void* a1, void* a2);  // 0x00
@@ -56,7 +56,7 @@ void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
     return self;
 }
 
-// @f4 0x141482850
+// @f4 0x141482850  VC/xtree:2233
 struct PathNode;
 
 struct PathHolder {
@@ -82,7 +82,7 @@ bool std_operator_eq_Tmap_traits(const PathKey* key, const PathKey* other) {
     return false;
 }
 
-// @f4 0x141482a10
+// @f4 0x141482a10  VC/utility:234
 struct Key { char pad[0x10]; char second[8]; };
 
 bool Json_Value_CZString_operator_lt(const Key* a, const Key* b);
@@ -95,7 +95,7 @@ bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* 
     return false;
 }
 
-// @f4 0x141482a70
+// @f4 0x141482a70  VC/string:228
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string returns a negative value (a less-than comparison). Name unknown.
@@ -104,7 +104,7 @@ bool std_operator_char_std_char_traits_char_std_allocator_char(void* a, void* b)
     return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
 }
 
-// @f4 0x141482b70
+// @f4 0x141482b70  VC/xmemory0:22
 namespace ns_std_Allocate_Json_Value_jsoncpp {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -129,7 +129,7 @@ Element* std_Allocate_Json_Value_jsoncpp(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_Json_Value_jsoncpp
 
-// @f4 0x141482bb0
+// @f4 0x141482bb0  VC/xmemory0:22
 namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -154,7 +154,7 @@ Element* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp(unsigned long long _Count
 }
 }   // namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp
 
-// @f4 0x141482bf0
+// @f4 0x141482bf0  VC/xmemory0:22
 namespace ns_std_Allocate_Json_Reader_ErrorInfo_jsoncpp {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -179,7 +179,7 @@ Element* std_Allocate_Json_Reader_ErrorInfo_jsoncpp(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_Json_Reader_ErrorInfo_jsoncpp
 
-// @f4 0x141482c30
+// @f4 0x141482c30  VC/xmemory0:22
 namespace ns_std_Allocate_Json_Value_jsoncpp_2 {
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -207,7 +207,7 @@ Element* std_Allocate_Json_Value_jsoncpp_2(size_t _Count)
 }
 }   // namespace ns_std_Allocate_Json_Value_jsoncpp_2
 
-// @f4 0x141482c70
+// @f4 0x141482c70  VC/xmemory0:22
 namespace ns_std_Allocate_Json_PathArgument_jsoncpp {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -232,7 +232,7 @@ Element* std_Allocate_Json_PathArgument_jsoncpp(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_Json_PathArgument_jsoncpp
 
-// @f4 0x141482cb0
+// @f4 0x141482cb0  VC/xmemory0:22
 namespace ns_std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void {
 namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc();
@@ -253,7 +253,7 @@ void* std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void(si
 }
 }   // namespace ns_std_Allocate_std_Tree_node_std_pair_Json_Value_CZString_Json_Value_void
 
-// @f4 0x141482cf0
+// @f4 0x141482cf0  VC/xmemory0:22
 namespace ns_std_Allocate_Tree_node_basic_string {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -278,7 +278,7 @@ Element* std_Allocate_Tree_node_basic_string(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_Tree_node_basic_string
 
-// @f4 0x141482d30
+// @f4 0x141482d30  VC/xmemory0:22
 namespace ns_std_Allocate_Json_OurReader_StructuredError {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -303,7 +303,7 @@ StructuredError* std_Allocate_Json_OurReader_StructuredError(unsigned long long 
 }
 }   // namespace ns_std_Allocate_Json_OurReader_StructuredError
 
-// @f4 0x141482d70
+// @f4 0x141482d70  VC/xmemory0:22
 namespace ns_std_Allocate_Json_Reader_StructuredError {
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -331,7 +331,7 @@ StructuredError* std_Allocate_Json_Reader_StructuredError(size_t _Count)
 }
 }   // namespace ns_std_Allocate_Json_Reader_StructuredError
 
-// @f4 0x141482db0
+// @f4 0x141482db0  VC/xmemory0:22
 namespace ns_std_Allocate_std_Container_proxy {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -356,7 +356,7 @@ _Container_proxy* std_Allocate_std_Container_proxy(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_std_Container_proxy
 
-// @f4 0x141482df0
+// @f4 0x141482df0  VC/xmemory0:22
 namespace ns_std_Allocate_basic_string_char_traits {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -381,7 +381,7 @@ Element* std_Allocate_basic_string_char_traits(unsigned long long _Count)
 }
 }   // namespace ns_std_Allocate_basic_string_char_traits
 
-// @f4 0x141482e30
+// @f4 0x141482e30  VC/xmemory0:22
 namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2 {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -406,7 +406,7 @@ ErrorInfo* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2(unsigned long long _C
 }
 }   // namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2
 
-// @f4 0x141482e70
+// @f4 0x141482e70  VC/xmemory0:22
 namespace ns_std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2 {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -431,7 +431,7 @@ ErrorInfo* std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2(unsigned long long _Coun
 }
 }   // namespace ns_std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2
 
-// @f4 0x141482eb0
+// @f4 0x141482eb0  VC/xmemory0:22
 namespace ns_std_Allocate_Json_PathArgument_jsoncpp_2 {
 void* operator_new(unsigned long long size);  // operator new
 
@@ -456,7 +456,7 @@ PathArgument* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long _Count
 }
 }   // namespace ns_std_Allocate_Json_PathArgument_jsoncpp_2
 
-// @f4 0x142adf680
+// @f4 0x142adf680  VC/xmemory0:590
 void atexit_std_Error_objects_int_Generic_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -467,7 +467,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_jsoncpp);
 }
 
-// @f4 0x142adf690
+// @f4 0x142adf690  VC/xmemory0:590
 void atexit_std_Error_objects_int_Iostream_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -478,7 +478,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_jsoncpp);
 }
 
-// @f4 0x142adf6a0
+// @f4 0x142adf6a0  VC/xmemory0:590
 void atexit_std_Error_objects_int_System_object_jsoncpp();
 int atexit_atonexit(void (*fn)());
 
@@ -489,7 +489,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_jsoncpp);
 }
 
-// @f4 0x142adf6b0
+// @f4 0x142adf6b0  VC/xlocmon:232
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_jsoncpp()
@@ -497,7 +497,7 @@ void init_std_num_put_id_char_jsoncpp()
     std_num_put_id_char = 0;
 }
 
-// @f4 0x142adf6c0
+// @f4 0x142adf6c0  VC/xlocmon:232
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_jsoncpp()
@@ -505,7 +505,7 @@ void init_std_num_put_id_wchar_t_jsoncpp()
     std_num_put_id_wchar_t = 0;
 }
 
-// @f4 0x142adf6d0
+// @f4 0x142adf6d0  jsoncpp/src/lib_json/jsoncpp.cpp:2414
 extern uint64_t Json_kNullRef;
 extern uint64_t Json_Value_null;
 
@@ -514,7 +514,7 @@ void init_Json_Value_null()
     Json_Value_null = Json_kNullRef;
 }
 
-// @f4 0x142adf6e0
+// @f4 0x142adf6e0  jsoncpp/src/lib_json/jsoncpp.cpp:2415
 extern uint64_t Json_Value_null;
 extern uint64_t Json_Value_nullRef;
 

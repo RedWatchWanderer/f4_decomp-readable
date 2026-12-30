@@ -36,7 +36,7 @@
 #include "types/TESFaction.h"
 #include "types/TESWeather.h"
 
-// @f4 0x1413d66c0
+// @f4 0x1413d66c0  game/script/bindings/BGSScriptObjectBindings.cpp:54
 namespace ns_GameScript_mem_ScriptObject_AddInventoryEventFilter {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -223,7 +223,7 @@ void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, 
 }
 }   // namespace ns_GameScript_mem_ScriptObject_AddInventoryEventFilter
 
-// @f4 0x1413d6df0
+// @f4 0x1413d6df0  game/script/bindings/BGSScriptObjectBindings.cpp:155
 namespace ns_GameScript_mem_ScriptObject_CastAs {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -436,7 +436,7 @@ ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(IVirtualMachine* apVM, uint32
 }
 }   // namespace ns_GameScript_mem_ScriptObject_CastAs
 
-// @f4 0x1413d7080
+// @f4 0x1413d7080  game/script/bindings/BGSScriptObjectBindings.cpp:214
 namespace ns_GameScript_mem_ScriptObject_RegisterForAnimationEvent {
 // Checks an object's type, then looks up an entry keyed by a form and a name with an object reference; reports a script error on failure.
 
@@ -644,7 +644,7 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForAnimationEvent
 
-// @f4 0x1413d7210
+// @f4 0x1413d7210  game/script/bindings/BGSScriptObjectBindings.cpp:241
 namespace ns_GameScript_mem_ScriptObject_RegisterForCustomEvent {
 // Checks an object's type, then hands it and a second object to a global handler, reporting a script error on failure.
 
@@ -859,7 +859,7 @@ void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForCustomEvent
 
-// @f4 0x1413d74a0
+// @f4 0x1413d74a0  game/script/bindings/BGSScriptObjectBindings.cpp:280
 namespace ns_GameScript_mem_ScriptObject_RegisterForDetectionLOSGain {
 struct FormObject {
     char pad_00[0x1a];
@@ -1026,7 +1026,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSGain(IVirtualMachine* ap
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDetectionLOSGain
 
-// @f4 0x1413d7640
+// @f4 0x1413d7640  game/script/bindings/BGSScriptObjectBindings.cpp:304
 namespace ns_GameScript_mem_ScriptObject_RegisterForDetectionLOSLost {
 struct FormObject {
     char pad_00[0x1a];
@@ -1193,7 +1193,7 @@ void GameScript_mem_ScriptObject_RegisterForDetectionLOSLost(IVirtualMachine* ap
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDetectionLOSLost
 
-// @f4 0x1413d77e0
+// @f4 0x1413d77e0  game/script/bindings/BGSScriptObjectBindings.cpp:330
 namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSGain {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -1415,7 +1415,7 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM,
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSGain
 
-// @f4 0x1413d79c0
+// @f4 0x1413d79c0  game/script/bindings/BGSScriptObjectBindings.cpp:367
 namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSLost {
 // Checks an object's type and hands it, with two forms, to a global handler, reporting a script error on failure.
 
@@ -1633,7 +1633,7 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM,
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDirectLOSLost
 
-// @f4 0x1413d7ba0
+// @f4 0x1413d7ba0  game/script/bindings/BGSScriptObjectBindings.cpp:403
 namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent {
 // Checks two objects and a distance, then hands them to a global handler, reporting a script error on failure.
 
@@ -1833,7 +1833,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent
 
-// @f4 0x1413d7dd0
+// @f4 0x1413d7dd0  game/script/bindings/BGSScriptObjectBindings.cpp:447
 namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent {
 // Checks two objects against a global handler and passes them with a distance, reporting a script error on failure.
 
@@ -2034,7 +2034,7 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent
 
-// @f4 0x1413d8000
+// @f4 0x1413d8000  game/script/bindings/BGSScriptObjectBindings.cpp:497
 namespace ns_GameScript_mem_ScriptObject_RegisterForHitEvent {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2314,7 +2314,7 @@ void mem_ScriptObject_RegisterForHitEvent(BSScript::IVirtualMachine* apVM, unsig
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForHitEvent
 
-// @f4 0x1413d8310
+// @f4 0x1413d8310  game/script/bindings/BGSScriptObjectBindings.cpp:546
 namespace ns_GameScript_mem_ScriptObject_RegisterForLooksMenuEvent {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -2492,7 +2492,7 @@ void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForLooksMenuEvent
 
-// @f4 0x1413d8680
+// @f4 0x1413d8680  game/script/bindings/BGSScriptObjectBindings.cpp:608
 namespace ns_GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -2698,7 +2698,7 @@ void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* 
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent
 
-// @f4 0x1413d8820
+// @f4 0x1413d8820  game/script/bindings/BGSScriptObjectBindings.cpp:634
 namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerSleep {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -2877,7 +2877,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerSleep
 
-// @f4 0x1413d8950
+// @f4 0x1413d8950  game/script/bindings/BGSScriptObjectBindings.cpp:650
 namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerTeleport {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -3057,7 +3057,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerTeleport
 
-// @f4 0x1413d8a80
+// @f4 0x1413d8a80  game/script/bindings/BGSScriptObjectBindings.cpp:666
 namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerWait {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -3236,7 +3236,7 @@ void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, ui
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForPlayerWait
 
-// @f4 0x1413d8d50
+// @f4 0x1413d8d50  game/script/bindings/BGSScriptObjectBindings.cpp:712
 namespace ns_GameScript_mem_ScriptObject_RegisterForRemoteEvent {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -3464,7 +3464,7 @@ bool mem_ScriptObject_RegisterForRemoteEvent(BSScript::IVirtualMachine* apVM, un
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForRemoteEvent
 
-// @f4 0x1413d8fa0
+// @f4 0x1413d8fa0  game/script/bindings/BGSScriptObjectBindings.cpp:750
 namespace ns_GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -3667,7 +3667,7 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* a
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent
 
-// @f4 0x1413d9340
+// @f4 0x1413d9340  game/script/bindings/BGSScriptObjectBindings.cpp:796
 namespace ns_GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -3716,7 +3716,7 @@ void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* apVM, void
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters
 
-// @f4 0x1413d9460
+// @f4 0x1413d9460  game/script/bindings/BGSScriptObjectBindings.cpp:821
 namespace ns_GameScript_mem_ScriptObject_SendCustomEvent {
 // Collects the values held by a script variable and hands them, with an object, to a global handler.
 
@@ -3816,7 +3816,7 @@ void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* apVM, uint32_t 
 }
 }   // namespace ns_GameScript_mem_ScriptObject_SendCustomEvent
 
-// @f4 0x1413d9660
+// @f4 0x1413d9660  game/script/bindings/BGSScriptObjectBindings.cpp:855
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_mem_ScriptObject_SetPropertyValueNoWait {
 // GameScript::(anonymous namespace)::mem_ScriptObject_SetPropertyValueNoWait: asks the VM to set the named property
@@ -3989,7 +3989,7 @@ void mem_ScriptObject_SetPropertyValueNoWait(BSScript::IVirtualMachine* apVM, un
 }   // namespace ns_GameScript_mem_ScriptObject_SetPropertyValueNoWait
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413d98a0
+// @f4 0x1413d98a0  game/script/bindings/BGSScriptObjectBindings.cpp:877
 namespace ns_GameScript_mem_ScriptObject_StartTimer {
 // Starts a script timer for a bound object, reporting a script error for unbound scripts.
 
@@ -4168,7 +4168,7 @@ void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiS
 }
 }   // namespace ns_GameScript_mem_ScriptObject_StartTimer
 
-// @f4 0x1413d9bd0
+// @f4 0x1413d9bd0  game/script/bindings/BGSScriptObjectBindings.cpp:922
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllCustomEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -4217,7 +4217,7 @@ void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* 
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllCustomEvents
 
-// @f4 0x1413d9de0
+// @f4 0x1413d9de0  game/script/bindings/BGSScriptObjectBindings.cpp:957
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -4266,7 +4266,7 @@ void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM,
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents
 
-// @f4 0x1413d9e70
+// @f4 0x1413d9e70  game/script/bindings/BGSScriptObjectBindings.cpp:968
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4315,7 +4315,7 @@ void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apV
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents
 
-// @f4 0x1413d9f90
+// @f4 0x1413d9f90  game/script/bindings/BGSScriptObjectBindings.cpp:989
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -4364,7 +4364,7 @@ void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, 
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents
 
-// @f4 0x1413da020
+// @f4 0x1413da020  game/script/bindings/BGSScriptObjectBindings.cpp:1002
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAnimationEvent {
 // Looks up an entry keyed by a form and a name, passing it an object reference; reports a script error when the form is missing.
 
@@ -4547,7 +4547,7 @@ void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(IVirtualMachine* ap
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAnimationEvent
 
-// @f4 0x1413da160
+// @f4 0x1413da160  game/script/bindings/BGSScriptObjectBindings.cpp:1016
 namespace ns_GameScript_mem_ScriptObject_UnregisterForCustomEvent {
 // Passes two object references and an argument to a global handler; reports a script error when the second object is missing.
 
@@ -4713,7 +4713,7 @@ void GameScript_mem_ScriptObject_UnregisterForCustomEvent(IVirtualMachine* apVM,
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForCustomEvent
 
-// @f4 0x1413da440
+// @f4 0x1413da440  game/script/bindings/BGSScriptObjectBindings.cpp:1055
 namespace ns_GameScript_mem_ScriptObject_UnregisterForHitEvent {
 // Passes an object reference, two forms and several tri-state values to a global handler; reports a script error when the first form is missing.
 
@@ -4914,7 +4914,7 @@ void GameScript_mem_ScriptObject_UnregisterForHitEvent(IVirtualMachine* apVM, ui
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForHitEvent
 
-// @f4 0x1413da870
+// @f4 0x1413da870  game/script/bindings/BGSScriptObjectBindings.cpp:1110
 namespace ns_GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent {
 // Hands an object and two types to a global handler; reports a script error when the first type source is missing.
 
@@ -5100,7 +5100,7 @@ void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMach
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent
 
-// @f4 0x1413da9e0
+// @f4 0x1413da9e0  game/script/bindings/BGSScriptObjectBindings.cpp:1126
 namespace ns_GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent {
 // Hands an object to the menu handler, reporting a script error when the menu name is unknown.
 
@@ -5269,7 +5269,7 @@ void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(IVirtualMachine
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent
 
-// @f4 0x1413dab40
+// @f4 0x1413dab40  game/script/bindings/BGSScriptObjectBindings.cpp:1143
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerSleep {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -5318,7 +5318,7 @@ void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiS
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerSleep
 
-// @f4 0x1413dabd0
+// @f4 0x1413dabd0  game/script/bindings/BGSScriptObjectBindings.cpp:1154
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerTeleport {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -5367,7 +5367,7 @@ void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* a
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerTeleport
 
-// @f4 0x1413dac60
+// @f4 0x1413dac60  game/script/bindings/BGSScriptObjectBindings.cpp:1165
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerWait {
 // A reference-counted object handed to the global owner; the class is not identified yet.
 class Unknown_Object;
@@ -5416,7 +5416,7 @@ void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* apVM, void* auiSt
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerWait
 
-// @f4 0x1413dacf0
+// @f4 0x1413dacf0  game/script/bindings/BGSScriptObjectBindings.cpp:1177
 namespace ns_GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent {
 // Checks an object's type and hands it to a global handler, reporting a script error on failure.
 
@@ -5581,7 +5581,7 @@ void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachi
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent
 
-// @f4 0x1413dae20
+// @f4 0x1413dae20  game/script/bindings/BGSScriptObjectBindings.cpp:1191
 namespace ns_GameScript_mem_ScriptObject_UnregisterForRemoteEvent {
 // Passes an object, typed by a second object, to the virtual machine; reports a script error if the second object is missing.
 
@@ -5746,7 +5746,7 @@ void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM,
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForRemoteEvent
 
-// @f4 0x1413ddff0
+// @f4 0x1413ddff0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint {
 
 class BSFixedString {
@@ -5854,7 +5854,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* ha
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint
 
-// @f4 0x1413de110
+// @f4 0x1413de110  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint {
 class BSFixedString {
 public:
@@ -5963,7 +5963,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint
 
-// @f4 0x1413de1a0
+// @f4 0x1413de1a0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_62 {
 class BSFixedString {
 public:
@@ -6072,7 +6072,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_62
 
-// @f4 0x1413de230
+// @f4 0x1413de230  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_63 {
 class BSFixedString {
 public:
@@ -6181,7 +6181,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_63
 
-// @f4 0x1413de2c0
+// @f4 0x1413de2c0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint {
 class BSFixedString {
 public:
@@ -6290,7 +6290,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint
 
-// @f4 0x1413de3e0
+// @f4 0x1413de3e0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_75 {
 class BSFixedString {
 public:
@@ -6397,7 +6397,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_75(IVirtualMachine* handler
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_75
 
-// @f4 0x1413de4f0
+// @f4 0x1413de4f0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9581e4b0 {
 class BSFixedString {
 public:
@@ -6506,7 +6506,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9581e4b0
 
-// @f4 0x1413de580
+// @f4 0x1413de580  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0 {
 class BSFixedString {
 public:
@@ -6615,7 +6615,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0
 
-// @f4 0x1413ded10
+// @f4 0x1413ded10  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_Object_BSFixedString {
 // src: PC_PDB_2019 0x1413ded10
 
@@ -6812,7 +6812,7 @@ template NativeFunction1<Object, BSTSmartPointer<Object>, const BSFixedString&>:
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_Object_BSFixedString
 
-// @f4 0x1413def60
+// @f4 0x1413def60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSScript_Object_void_BSScript_Object_ctor {
 // src: PC_PDB_2019 0x1413def60
 
@@ -7009,7 +7009,7 @@ template NativeFunction1<Object, void, Object*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BSScript_Object_void_BSScript_Object_ctor
 
-// @f4 0x1413df060
+// @f4 0x1413df060  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor {
 // src: PC_PDB_2019 0x1413df060
 
@@ -7277,7 +7277,7 @@ template NativeFunction1<Object, void, TESForm*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BSScript_Object_void_TESForm_ctor
 
-// @f4 0x1413df4d0
+// @f4 0x1413df4d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Object_BSFixedString {
 // src: PC_PDB_2019 0x1413df4d0
 
@@ -7476,7 +7476,7 @@ template NativeFunction2<Object, void, Object*, const BSFixedString&>::NativeFun
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_Object_BSFixedString
 
-// @f4 0x1413df5f0
+// @f4 0x1413df5f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413df5f0
 
@@ -7674,7 +7674,7 @@ template NativeFunction2<Object, void, Object*, Object*>::NativeFunction2(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSScriptObjectBindings
 
-// @f4 0x1413df790
+// @f4 0x1413df790  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413df790
 
@@ -7873,7 +7873,7 @@ template NativeFunction2<Object, void, Actor*, TESObjectREFR*>::NativeFunction2(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_BSScript_Object_void_Actor_TESObjectREFR_ctor
 
-// @f4 0x1413df920
+// @f4 0x1413df920  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -7927,7 +7927,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_Obje
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR_BSFixedString
 
-// @f4 0x1413dfa40
+// @f4 0x1413dfa40  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR {
 // src: PC_PDB_2019 0x1413dfa40
 
@@ -8125,7 +8125,7 @@ template NativeFunction2<Object, void, TESObjectREFR*, TESObjectREFR*>::NativeFu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_Object_TESObjectREFR
 
-// @f4 0x1413dfd60
+// @f4 0x1413dfd60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413dfd60
 
@@ -8324,7 +8324,7 @@ template NativeFunction2<Object, bool, Object*, const BSFixedString&>::NativeFun
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_Object_bool_BSFixedString
 
-// @f4 0x1413dfe90
+// @f4 0x1413dfe90  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR {
 // src: PC_PDB_2019 0x1413dfe90
 
@@ -8523,7 +8523,7 @@ template NativeFunction2<Object, bool, TESObjectREFR*, const BSFixedString&>::Na
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_Object_bool_TESObjectREFR
 
-// @f4 0x1413dffb0
+// @f4 0x1413dffb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_Object {
 // src: PC_PDB_2019 0x1413dffb0
 
@@ -8723,7 +8723,7 @@ template NativeFunction3<Object, void, Object*, Object*, float>::NativeFunction3
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_Object
 
-// @f4 0x1413e0160
+// @f4 0x1413e0160  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_Object_TESForm {
 // src: PC_PDB_2019 0x1413e0160
 
@@ -8938,7 +8938,7 @@ template NativeFunction4<Object, void, Object*, Object*, TESForm*, bool>::Native
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_ctor_Object_TESForm
 
-// @f4 0x1413e0330
+// @f4 0x1413e0330  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_BSFixedString {
 // src: PC_PDB_2019 0x1413e0330
 
@@ -9210,7 +9210,7 @@ template NativeFunction4<Object, void, TESObjectREFR*, TESObjectREFR*, const BSF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_ctor_BSFixedString
 
-// @f4 0x1413e1820
+// @f4 0x1413e1820  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer {
 // Calls a native function that returns an object, and packs the object into the script result.
 
@@ -9377,7 +9377,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(Unknown_Self*
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer
 
-// @f4 0x1413e2b40
+// @f4 0x1413e2b40  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool {
 // src: PC_PDB_2019 0x1413e2b40
 
@@ -9825,7 +9825,7 @@ template bool NativeFunction0<BSScript::Object, bool>::StubHandler<bool, false, 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool
 
-// @f4 0x1413e2c00
+// @f4 0x1413e2c00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413e2c00
 
@@ -10273,7 +10273,7 @@ template bool NativeFunction1<BSScript::Object, bool, BSFixedString const &>::St
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString
 
-// @f4 0x1413e2cd0
+// @f4 0x1413e2cd0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper {
 // src: PC_PDB_2019 0x1413e2cd0
 
@@ -10721,7 +10721,7 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper
 
-// @f4 0x1413e2df0
+// @f4 0x1413e2df0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413e2df0
 
@@ -11169,7 +11169,7 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings
 
-// @f4 0x1413e2f00
+// @f4 0x1413e2f00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2 {
 // src: PC_PDB_2019 0x1413e2f00
 
@@ -11612,7 +11612,7 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2
 
-// @f4 0x1413e2fe0
+// @f4 0x1413e2fe0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString {
 // src: PC_PDB_2019 0x1413e2fe0
 
@@ -12055,7 +12055,7 @@ template bool NativeFunction2<BSScript::Object, bool, TESObjectREFR *, BSFixedSt
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString
 
-// @f4 0x1413e33b0
+// @f4 0x1413e33b0  bsscript/bsscripttypetraitsarray.inl:47
 namespace ns_BSScript_TypeTraits_GetFromStackFrame {
 namespace BSScript
 {
@@ -12163,7 +12163,7 @@ BSScript::Variable BSScript_TypeTraits_GetFromStackFrame(const BSScript::StackFr
 }
 }   // namespace ns_BSScript_TypeTraits_GetFromStackFrame
 
-// @f4 0x1413e34f0
+// @f4 0x1413e34f0  bsscript/bsscripttypetraits.h:173
 namespace ns_BSScript_TypeTraits_BSScript_Variable_GetFromStackFrame {
 namespace BSScript {
 
@@ -12250,7 +12250,7 @@ Variable TypeTraits<Variable>::GetFromStackFrame(const StackFrame& aFrame, unsig
 }
 }   // namespace ns_BSScript_TypeTraits_BSScript_Variable_GetFromStackFrame
 
-// @f4 0x1413e3f10
+// @f4 0x1413e3f10  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings {
 class BSFixedString;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -12417,7 +12417,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings
 
-// @f4 0x1413e47c0
+// @f4 0x1413e47c0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_BSFixedString_BGSScriptObjectBindings {
 class BSFixedString;
 extern BSFixedString BSFixedString_QEmptyString_empty;

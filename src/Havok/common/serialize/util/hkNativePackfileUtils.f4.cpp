@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/hkPackfileSectionHeader.h"
 
-// @f4 0x14174b750
+// @f4 0x14174b750  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkPackfileSectionHeader_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -139,7 +139,7 @@ hkLocalArray<hkPackfileSectionHeader*>::hkLocalArray(int capacity) : m_initialCa
 }
 }   // namespace ns_hkLocalArray_hkPackfileSectionHeader_ctor
 
-// @f4 0x14174ba10
+// @f4 0x14174ba10  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkPackfileSectionHeader_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

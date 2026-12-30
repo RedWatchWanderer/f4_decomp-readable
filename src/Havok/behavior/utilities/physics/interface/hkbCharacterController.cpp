@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 class hkbCharacterController;
-// @f4 0x141a8a000
+// @f4 0x141a8a000  Havok/behavior/utilities/physics/interface/hkbCharacterController.cpp:20
 struct hkbPhysicsInterface
 {
     virtual void unk00() = 0;

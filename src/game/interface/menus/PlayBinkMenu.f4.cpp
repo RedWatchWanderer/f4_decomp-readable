@@ -19,7 +19,7 @@
 #include "types/ControlMap.h"
 #include "types/UIMessage.h"
 
-// @f4 0x140ba11a0
+// @f4 0x140ba11a0  game/interface/menus/PlayBinkMenu.cpp:86
 namespace ns_nsPlayBinkMenu_PlayBink {
 extern __declspec(thread) int32_t etMemContextS;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -102,7 +102,7 @@ void nsPlayBinkMenu::PlayBink(const nsPlayBinkMenu::InitData& arInitData)
 }
 }   // namespace ns_nsPlayBinkMenu_PlayBink
 
-// @f4 0x140ba12a0
+// @f4 0x140ba12a0  game/interface/menus/PlayBinkMenu.cpp:107
 namespace ns_PlayBinkMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -309,7 +309,7 @@ PlayBinkMenu::PlayBinkMenu(const UIMessage& arMessage)
 }
 }   // namespace ns_PlayBinkMenu_ctor
 
-// @f4 0x140ba1410
+// @f4 0x140ba1410  game/interface/menus/PlayBinkMenu.cpp:157
 namespace ns_PlayBinkMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -606,7 +606,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_PlayBinkMenu_ProcessMessage
 
-// @f4 0x140ba16b0
+// @f4 0x140ba16b0  game/interface/menus/PlayBinkMenu.cpp:140
 namespace ns_PlayBinkMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
@@ -730,7 +730,7 @@ void PlayBinkMenu::AdvanceMovie(float aTimeDelta, unsigned __int64 aTime)
 }
 }   // namespace ns_PlayBinkMenu_AdvanceMovie
 
-// @f4 0x140ba1c20
+// @f4 0x140ba1c20  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_nsPlayBinkMenu_InitDataMessage {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -788,7 +788,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 }
 }   // namespace ns_UIMessageQueue_AddMessage_nsPlayBinkMenu_InitDataMessage
 
-// @f4 0x140ba20c0
+// @f4 0x140ba20c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -858,7 +858,7 @@ BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>::EventSource(void* man
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor
 
-// @f4 0x140ba2720
+// @f4 0x140ba2720  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -933,7 +933,7 @@ IMenu* TMenuFactory<PlayBinkMenu, &g_pPlayBinkMenuName>::CreateMenu(UIMessage& a
 }
 }   // namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_CreateMenu
 
-// @f4 0x142a89e10
+// @f4 0x142a89e10  game/interface/menus/PlayBinkMenu.cpp:103
 namespace ns_init_uPlayBinkMenuSkipWindow {
 // src: PC_PDB_2019 0x142a89e10: uPlayBinkMenuSkipWindow. One definition, two functions: its dynamic initializer 0x142a89e10 and its atexit
 // destructor 0x142bcfad0.

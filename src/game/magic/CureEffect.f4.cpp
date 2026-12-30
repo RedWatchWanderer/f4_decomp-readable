@@ -7,7 +7,7 @@
 #include "Actor.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140c59080
+// @f4 0x140c59080  game/magic/CureEffect.cpp:76
 namespace ns_CureEffect_InstantiateCureDisease {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -59,7 +59,7 @@ ActiveEffect* CureEffect::InstantiateCureDisease(Actor* apCaster, MagicItem* apS
 }
 }   // namespace ns_CureEffect_InstantiateCureDisease
 
-// @f4 0x140c59160
+// @f4 0x140c59160  game/magic/CureEffect.cpp:88
 namespace ns_CureEffect_InstantiateCureParalysis {
 // Creates the active effect that cures paralysis.
 
@@ -153,7 +153,7 @@ ActiveEffect* CureEffect::InstantiateCureParalysis(Actor* apCaster, MagicItem* a
 }
 }   // namespace ns_CureEffect_InstantiateCureParalysis
 
-// @f4 0x140c59320
+// @f4 0x140c59320  game/magic/CureEffect.cpp:112
 namespace ns_CureEffect_InstantiateCurePoison {
 // Creates the active effect that cures poison.
 

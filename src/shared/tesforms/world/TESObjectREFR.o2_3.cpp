@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "shared/HandleEntry.h"
 
-// @f4 0x14042fcd0
+// @f4 0x14042fcd0  Havok/common/base/math/vector/sse/hkssevector4comparison.inl:38
 // src: Havok hkVector4
 struct hkVector4_14042fcd0
 {
@@ -27,13 +27,13 @@ void hkVector4_14042fcd0::hkVector4fComparison_setAnd(const hkVector4_14042fcd0&
     quad = _mm_and_ps(a.quad, b.quad);
 }
 
-// @f4 0x14042fce0
+// @f4 0x14042fce0  Havok/common/base/math/vector/hkVector4f.inl:868
 void hkVector4f_setMul4(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_mul_ps(*a, *b);
 }
 
-// @f4 0x14042fcf0
+// @f4 0x14042fcf0  Havok/geometry/internal/types/hkcdRay.inl:33
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -69,7 +69,7 @@ void hkcdRay::setOriginDirection(hkVector4fParameter origin, hkVector4fParameter
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1429ccdd0
+// @f4 0x1429ccdd0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR();
@@ -89,7 +89,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR
 
-// @f4 0x1429cce00
+// @f4 0x1429cce00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -98,7 +98,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429cce10
+// @f4 0x1429cce10  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -112,7 +112,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x1429cce60
+// @f4 0x1429cce60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -124,7 +124,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR
 
-// @f4 0x1429cce70
+// @f4 0x1429cce70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -136,7 +136,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObje
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectREFR
 
-// @f4 0x1429cce80
+// @f4 0x1429cce80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -148,7 +148,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR
 
-// @f4 0x1429cce90
+// @f4 0x1429cce90  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
 
@@ -158,7 +158,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESObjectREFR);
 }
 
-// @f4 0x1429ccea0
+// @f4 0x1429ccea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -170,7 +170,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectREFR
 
-// @f4 0x1429cceb0
+// @f4 0x1429cceb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -182,7 +182,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectREFR
 
-// @f4 0x1429ccec0
+// @f4 0x1429ccec0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -194,7 +194,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESObjectREFR
 
-// @f4 0x1429cced0
+// @f4 0x1429cced0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREFR {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -206,7 +206,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREF
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREFR
 
-// @f4 0x1429ccee0
+// @f4 0x1429ccee0  shared/tesforms/world/TESObjectREFR.cpp:496
 namespace ns_init_TESObjectREFR_bPrimitivesOn {
 
 
@@ -230,7 +230,7 @@ void InitINISetting_bPrimitivesOn()
 }
 }   // namespace ns_init_TESObjectREFR_bPrimitivesOn
 
-// @f4 0x1429ccf40
+// @f4 0x1429ccf40  shared/tesforms/world/TESObjectREFR.cpp:7222
 namespace ns_init_CurrentPlaneCollector_cCurrentPlaneID {
 class BSFixedString;
 
@@ -246,7 +246,7 @@ void init_CurrentPlaneCollector_cCurrentPlaneID()
 }
 }   // namespace ns_init_CurrentPlaneCollector_cCurrentPlaneID
 
-// @f4 0x1429ccf70
+// @f4 0x1429ccf70  shared/tesforms/world/TESObjectREFR.cpp:23433
 namespace ns_init_ActivationBlockedKeywordObject {
 extern unsigned char ActivationBlockedKeywordObject[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -260,7 +260,7 @@ void init_ActivationBlockedKeywordObject()
 }
 }   // namespace ns_init_ActivationBlockedKeywordObject
 
-// @f4 0x1429ccfb0
+// @f4 0x1429ccfb0  shared/tesforms/world/TESObjectREFR.cpp:323
 extern unsigned char BobbleheadKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -272,7 +272,7 @@ void init_BobbleheadKeyword_DO()
     atexit_atonexit(atexit_BobbleheadKeyword_DO);
 }
 
-// @f4 0x1429ccff0
+// @f4 0x1429ccff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
 extern float real_41700000;
@@ -284,7 +284,7 @@ void init_DEG_15_TESObjectREFR()
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR
 
-// @f4 0x1429cd010
+// @f4 0x1429cd010  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectREFR {
 extern float DEG_TO_RAD_TESObjectREFR;
 extern float DEG_1_TESObjectREFR;
@@ -295,7 +295,7 @@ void init_DEG_1_TESObjectREFR()
 }
 }   // namespace ns_init_DEG_1_TESObjectREFR
 
-// @f4 0x1429cd030
+// @f4 0x1429cd030  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
 extern float real_43b40000;
@@ -307,7 +307,7 @@ void init_DEG_360_TESObjectREFR()
 }
 }   // namespace ns_init_DEG_360_TESObjectREFR
 
-// @f4 0x1429cd050
+// @f4 0x1429cd050  shared/tesforms/world/TESObjectREFR.cpp:508
 namespace ns_init_DogmeatCanNotCarryKeyword {
 extern unsigned char DogmeatCanNotCarryKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -321,7 +321,7 @@ void init_DogmeatCanNotCarryKeyword()
 }
 }   // namespace ns_init_DogmeatCanNotCarryKeyword
 
-// @f4 0x1429cd090
+// @f4 0x1429cd090  shared/tesforms/world/TESObjectREFR.cpp:509
 namespace ns_init_DogmeatCanNotRetrieveKeyword {
 extern unsigned char DogmeatCanNotRetrieveKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -335,7 +335,7 @@ void init_DogmeatCanNotRetrieveKeyword()
 }
 }   // namespace ns_init_DogmeatCanNotRetrieveKeyword
 
-// @f4 0x1429cd0d0
+// @f4 0x1429cd0d0  shared/tesforms/world/TESObjectREFR.cpp:507
 namespace ns_init_DogmeatKeyword {
 extern unsigned char DogmeatKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -349,7 +349,7 @@ void init_DogmeatKeyword()
 }
 }   // namespace ns_init_DogmeatKeyword
 
-// @f4 0x1429cd110
+// @f4 0x1429cd110  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectREFR[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -358,7 +358,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectREFR, 0);
 }
 
-// @f4 0x1429cd120
+// @f4 0x1429cd120  shared/tesforms/world/TESObjectREFR.cpp:522
 extern unsigned char FeaturedItem_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -370,7 +370,7 @@ void init_FeaturedItem_DO()
     atexit_atonexit(atexit_FeaturedItem_DO);
 }
 
-// @f4 0x1429cd160
+// @f4 0x1429cd160  shared/tesforms/world/TESObjectREFR.cpp:324
 namespace ns_init_FlightAvoidAreaObjDO {
 extern unsigned char FlightAvoidAreaObjDO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -384,7 +384,7 @@ void init_FlightAvoidAreaObjDO()
 }
 }   // namespace ns_init_FlightAvoidAreaObjDO
 
-// @f4 0x1429cd1a0
+// @f4 0x1429cd1a0  shared/tesforms/world/TESObjectREFR.cpp:524
 namespace ns_init_IsAshPile_DO {
 extern unsigned char IsAshPile_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -398,7 +398,7 @@ void init_IsAshPile_DO()
 }
 }   // namespace ns_init_IsAshPile_DO
 
-// @f4 0x1429cd1e0
+// @f4 0x1429cd1e0  shared/tesforms/world/TESObjectREFR.cpp:322
 namespace ns_init_LODLinkDO {
 extern unsigned char LODLinkDO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -412,7 +412,7 @@ void init_LODLinkDO()
 }
 }   // namespace ns_init_LODLinkDO
 
-// @f4 0x1429cd220
+// @f4 0x1429cd220  shared/tesforms/world/TESObjectREFR.cpp:504
 namespace ns_init_LegendaryNPCKeyword {
 extern unsigned char LegendaryNPCKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -426,7 +426,7 @@ void init_LegendaryNPCKeyword()
 }
 }   // namespace ns_init_LegendaryNPCKeyword
 
-// @f4 0x1429cd260
+// @f4 0x1429cd260  shared/tesforms/world/TESObjectREFR.cpp:510
 namespace ns_init_MustPersistKeyword {
 extern unsigned char MustPersistKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -440,7 +440,7 @@ void init_MustPersistKeyword()
 }
 }   // namespace ns_init_MustPersistKeyword
 
-// @f4 0x1429cd2a0
+// @f4 0x1429cd2a0  shared/tesforms/world/TESObjectREFR.cpp:511
 namespace ns_init_NoLiveDismemberKeyword {
 extern unsigned char NoLiveDismemberKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -454,7 +454,7 @@ void init_NoLiveDismemberKeyword()
 }
 }   // namespace ns_init_NoLiveDismemberKeyword
 
-// @f4 0x1429cd2e0
+// @f4 0x1429cd2e0  shared/tesforms/world/TESObjectREFR.cpp:505
 namespace ns_init_PersistAllLocation {
 extern unsigned char PersistAllLocation[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -468,7 +468,7 @@ void init_PersistAllLocation()
 }
 }   // namespace ns_init_PersistAllLocation
 
-// @f4 0x1429cd320
+// @f4 0x1429cd320  shared/tesforms/world/TESObjectREFR.cpp:10404
 extern int RefActivateLock_uiLockCount;
 
 void init_RefActivateLock()
@@ -476,7 +476,7 @@ void init_RefActivateLock()
     RefActivateLock_uiLockCount = 0;
 }
 
-// @f4 0x1429cd330
+// @f4 0x1429cd330  shared/tesforms/world/TESObjectREFR.cpp:14767
 extern int RefrAudioUtils_RefrLoopLock_uiLockCount;
 
 void init_RefrAudioUtils_RefrLoopLock()
@@ -484,7 +484,7 @@ void init_RefrAudioUtils_RefrLoopLock()
     RefrAudioUtils_RefrLoopLock_uiLockCount = 0;
 }
 
-// @f4 0x1429cd340
+// @f4 0x1429cd340  shared/tesforms/world/TESObjectREFR.cpp:14768
 namespace ns_init_RefrAudioUtils_RefrLoopingSoundMap {
 void atexit_RefrAudioUtils_RefrLoopingSoundMap();
 void atexit_atonexit(void (*cleanup)());
@@ -496,7 +496,7 @@ void init_RefrAudioUtils_RefrLoopingSoundMap()
 }
 }   // namespace ns_init_RefrAudioUtils_RefrLoopingSoundMap
 
-// @f4 0x1429cd350
+// @f4 0x1429cd350  shared/tesforms/world/TESObjectREFR.cpp:506
 namespace ns_init_VirtualLocation {
 extern unsigned char VirtualLocation[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -510,7 +510,7 @@ void init_VirtualLocation()
 }
 }   // namespace ns_init_VirtualLocation
 
-// @f4 0x1429cd390
+// @f4 0x1429cd390  shared/tesforms/world/TESObjectREFR.cpp:515
 namespace ns_init_WNPC_Caravan_KW {
 extern unsigned char WNPC_Caravan_KW[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -524,7 +524,7 @@ void init_WNPC_Caravan_KW()
 }
 }   // namespace ns_init_WNPC_Caravan_KW
 
-// @f4 0x1429cd3d0
+// @f4 0x1429cd3d0  shared/tesforms/world/TESObjectREFR.cpp:514
 namespace ns_init_WNPC_Command_KW {
 extern unsigned char WNPC_Command_KW[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -538,7 +538,7 @@ void init_WNPC_Command_KW()
 }
 }   // namespace ns_init_WNPC_Command_KW
 
-// @f4 0x1429cd410
+// @f4 0x1429cd410  shared/tesforms/world/TESObjectREFR.cpp:516
 namespace ns_init_WNPC_Move_KW {
 extern unsigned char WNPC_Move_KW[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -552,7 +552,7 @@ void init_WNPC_Move_KW()
 }
 }   // namespace ns_init_WNPC_Move_KW
 
-// @f4 0x1429cd450
+// @f4 0x1429cd450  shared/tesforms/world/TESObjectREFR.cpp:513
 namespace ns_init_WorkShopObject_DO {
 extern unsigned char WorkShopObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -566,7 +566,7 @@ void init_WorkShopObject_DO()
 }
 }   // namespace ns_init_WorkShopObject_DO
 
-// @f4 0x1429cd490
+// @f4 0x1429cd490  shared/tesforms/world/TESObjectREFR.cpp:517
 extern unsigned char WorkshopAssignCaravan_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -578,7 +578,7 @@ void init_WorkshopAssignCaravan_DO()
     atexit_atonexit(atexit_WorkshopAssignCaravan_DO);
 }
 
-// @f4 0x1429cd4d0
+// @f4 0x1429cd4d0  shared/tesforms/world/TESObjectREFR.cpp:518
 namespace ns_init_WorkshopAssignHome_DO {
 extern unsigned char WorkshopAssignHome_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -592,7 +592,7 @@ void init_WorkshopAssignHome_DO()
 }
 }   // namespace ns_init_WorkshopAssignHome_DO
 
-// @f4 0x1429cd510
+// @f4 0x1429cd510  shared/tesforms/world/TESObjectREFR.cpp:520
 namespace ns_init_WorkshopLocalLeaderPerk_DO {
 extern unsigned char WorkshopLocalLeaderPerk_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -606,7 +606,7 @@ void init_WorkshopLocalLeaderPerk_DO()
 }
 }   // namespace ns_init_WorkshopLocalLeaderPerk_DO
 
-// @f4 0x1429cd550
+// @f4 0x1429cd550  shared/tesforms/world/TESObjectREFR.cpp:502
 namespace ns_init_bDogmeatDropNonCarryItem {
 class GameSettingCollectionForRegistration {
 public:
@@ -632,7 +632,7 @@ int RegisterBDogmeatDropNonCarryItem() {
 }
 }   // namespace ns_init_bDogmeatDropNonCarryItem
 
-// @f4 0x1429cd6d0
+// @f4 0x1429cd6d0  shared/tesforms/world/TESObjectREFR.cpp:382
 namespace ns_init_cWaterfallCollisionNodeName {
 class BSFixedString;
 
@@ -648,7 +648,7 @@ void init_cWaterfallCollisionNodeName()
 }
 }   // namespace ns_init_cWaterfallCollisionNodeName
 
-// @f4 0x1429cd700
+// @f4 0x1429cd700  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR {
 extern float fHk2BSScaleSC_TESObjectREFR;
 extern float fBS2HkScaleSC_TESObjectREFR;
@@ -660,7 +660,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR
 
-// @f4 0x1429cd720
+// @f4 0x1429cd720  shared/tesforms/world/TESObjectREFR.cpp:497
 namespace ns_init_fDefaultWaterfallCurrentVelocity {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -697,7 +697,7 @@ void InitINISetting_fDefaultWaterfallCurrentVelocity_HAVOK()
 }
 }   // namespace ns_init_fDefaultWaterfallCurrentVelocity
 
-// @f4 0x1429cd8e0
+// @f4 0x1429cd8e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR {
 extern float DEG_15_TESObjectREFR;
 extern float fMaxAngleToConsiderForwardC_TESObjectREFR;
@@ -708,7 +708,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR
 
-// @f4 0x1429cd900
+// @f4 0x1429cd900  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectREFR {
 extern float DEG_15_TESObjectREFR;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectREFR;
@@ -719,7 +719,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectREFR
 
-// @f4 0x1429cded0
+// @f4 0x1429cded0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR {
 extern float DEG_1_TESObjectREFR;
 extern float fSmallAngleS_TESObjectREFR;
@@ -730,7 +730,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectREFR()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR
 
-// @f4 0x1429cdef0
+// @f4 0x1429cdef0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_TESObjectREFR;
 extern float fSmallAngleSpeedS_TESObjectREFR;
 
@@ -739,7 +739,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR()
     fSmallAngleSpeedS_TESObjectREFR = DEG_1_TESObjectREFR;
 }
 
-// @f4 0x1429cdf10
+// @f4 0x1429cdf10  shared/tesforms/world/TESObjectREFR.cpp:380
 namespace ns_init_sReferenceFactory {
 class TESObjectREFRFactory;
 extern TESObjectREFRFactory sReferenceFactory;
@@ -757,7 +757,7 @@ void RegisterReferenceFormFactory()
 }
 }   // namespace ns_init_sReferenceFactory
 
-// @f4 0x1429cdf40
+// @f4 0x1429cdf40  shared/tesforms/world/TESObjectREFR.cpp:384
 namespace ns_init_uiDefaultReferenceSoundFadeTimeMS {
 
 
@@ -781,7 +781,7 @@ void InitINISetting_uiDefaultReferenceSoundFadeTimeMS_Audio()
 }
 }   // namespace ns_init_uiDefaultReferenceSoundFadeTimeMS
 
-// @f4 0x1429cdfa0
+// @f4 0x1429cdfa0  shared/tesforms/world/TESObjectREFR.cpp:385
 namespace ns_init_uiParentedMarkerSoundFadeTimeMS {
 
 
@@ -805,7 +805,7 @@ void InitINISetting_uiParentedMarkerSoundFadeTimeMS_Audio()
 }
 }   // namespace ns_init_uiParentedMarkerSoundFadeTimeMS
 
-// @f4 0x1429ce000
+// @f4 0x1429ce000  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectREFR {
 extern "C" float fBS2HkScaleSC_TESObjectREFR;
 extern "C" float vBS2HkScaleSC_TESObjectREFR;
@@ -822,7 +822,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectREFR
 
-// @f4 0x1429ce030
+// @f4 0x1429ce030  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR {
 extern "C" float fHk2BSScaleSC_TESObjectREFR;
 extern "C" float vHk2BSScaleSC_TESObjectREFR;

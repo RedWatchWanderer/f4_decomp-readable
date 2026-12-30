@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "Setting.h"
 
-// @f4 0x14286db50
+// @f4 0x14286db50  bsshader/BSShadowDirectionalLight_Compute.cpp:169
 namespace ns_BSShadowDirectionalLight_Compute_ReloadShaders {
 extern void* BSShadowDirectionalLight_Compute_pSDSMCS;
 void BSComputeShader_FreeComputeShaders(void*);
@@ -17,7 +17,7 @@ void BSShadowDirectionalLight_Compute_ReloadShaders()
 }
 }   // namespace ns_BSShadowDirectionalLight_Compute_ReloadShaders
 
-// @f4 0x14286db70
+// @f4 0x14286db70  bsshader/BSShadowDirectionalLight_Compute.cpp:176
 namespace ns_BSShadowDirectionalLight_Compute_Free {
 extern unsigned char BSGraphics_gRenderer[];
 extern void* BSShadowDirectionalLight_Compute_pSBPartition;
@@ -38,7 +38,7 @@ int BSShadowDirectionalLight_Compute_Free()
 }
 }   // namespace ns_BSShadowDirectionalLight_Compute_Free
 
-// @f4 0x142b4d1f0
+// @f4 0x142b4d1f0  bsshader/BSShadowDirectionalLight_Compute.cpp:28
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

@@ -32,7 +32,7 @@
 #include "types/GridCell.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140ed0030
+// @f4 0x140ed0030  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
 struct VatsEffectTarget;
 
@@ -138,7 +138,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* a
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e
 
-// @f4 0x140ed00e0
+// @f4 0x140ed00e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4ea82291 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -238,7 +238,7 @@ void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4ea82291
 
-// @f4 0x140ed0180
+// @f4 0x140ed0180  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct {
 struct BGSSaveGameBuffer {
     uint64_t unk00;
@@ -333,7 +333,7 @@ void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct
 
-// @f4 0x140ed02a0
+// @f4 0x140ed02a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_CrimeGoldStruct {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -435,7 +435,7 @@ void CrimeGoldTable::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492d
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CrimeGoldStruct
 
-// @f4 0x140ed0340
+// @f4 0x140ed0340  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73 {
 // BSTScatterTableBase_ForEachImpl_lambda_81a98a73: hands every entry of a scatter table (a 32-bit key and a reference handle) to the visitor
 // (PlayerCharacter_lambda_81a98a73_operator_call), stopping early when it answers anything but 1 (go on). The handle goes by value, so the call gets
@@ -530,7 +530,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_81a98a73(const EntryVi
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73
 
-// @f4 0x140ed04e0
+// @f4 0x140ed04e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_StolenItemValueStruct {
 int PlayerCharacter_lambda_b978f028_operator_call(void* context, void* key, void* value);
 
@@ -579,7 +579,7 @@ void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* a
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_StolenItemValueStruct
 
-// @f4 0x140ed0580
+// @f4 0x140ed0580  bscore/BSTScatterTable.h:1505
 // Opaque smart pointer to a Vats effect target; eight bytes of storage.  src: PDB 1.10.155
 struct VatsEffectTargetSmartPtr
 {
@@ -633,7 +633,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_be787e3e(EffectTargetMap* apTable) /
     }
 }
 
-// @f4 0x140ed0730
+// @f4 0x140ed0730  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor {
 class TESQuest : public TESForm {};
 
@@ -767,7 +767,7 @@ typedef BSTScatterTableTraits<TESQuest*, QuestTargetArray*, BSTScatterTableDefau
 template void BSTScatterTableBase<QuestTraits>::ForEachImpl(CheckForQuestTargetsUpdateFunctor&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor
 
-// @f4 0x140ed0a20
+// @f4 0x140ed0a20  shared/fileio/TES.h:704
 namespace ns_TES_ForEachLoadedCell_lambda_50357a28 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -901,7 +901,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
 }
 }   // namespace ns_TES_ForEachLoadedCell_lambda_50357a28
 
-// @f4 0x140ed0b50
+// @f4 0x140ed0b50  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_lambda_b3adb1ec {
 struct GridDistantArray;
 struct NiDirectionalLight;
@@ -967,7 +967,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
 }
 }   // namespace ns_TES_ForEachLoadedCell_lambda_b3adb1ec
 
-// @f4 0x140ed0bf0
+// @f4 0x140ed0bf0  game/ai/Actor.h:2283
 extern "C" void ActorMagicCaster_AdjustLight(void* obj, void* arg);
 
 extern "C" void Actor_ForEachMagicCaster_AdjustFirstPersonLightMagicCasterVisitor(void* self, void* arg)
@@ -981,7 +981,7 @@ extern "C" void Actor_ForEachMagicCaster_AdjustFirstPersonLightMagicCasterVisito
     }
 }
 
-// @f4 0x140ed0c40
+// @f4 0x140ed0c40  game/ai/Actor.h:2283
 extern "C" void ActorMagicCaster_SwitchCastingNode(void* ptr);
 
 extern "C" void Actor_ForEachMagicCaster_Show1stPersonMagicCasterVisitor(void* self)
@@ -996,7 +996,7 @@ extern "C" void Actor_ForEachMagicCaster_Show1stPersonMagicCasterVisitor(void* s
     }
 }
 
-// @f4 0x140ed0d70
+// @f4 0x140ed0d70  game/ai/AIProcess.h:1458
 // Receives a value together with its one-character kind tag.  src: reasoned name
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bb364c99(void* pReceiver, char cTag, void*** ppValue);
 
@@ -1014,7 +1014,7 @@ void ForwardValue(ValueReceiver* pReceiver, void* pValue)
     AIProcess_ForEachEquippedItem_lambda_bb364c99(pReceiver, '+', &ppLocal);
 }
 
-// @f4 0x140ed0da0
+// @f4 0x140ed0da0  game/ai/AIProcess.h:1458
 void AIProcess_ForEachEquippedItem_lambda_65b6c220(void* owner, uint8_t kind, void* argument);   // the general form
 
 // src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_65b6c220 with kind 0x2B and the address of a pointer to the second argument.
@@ -1025,7 +1025,7 @@ void AIProcess_ForEachMuzzleFlash_lambda_53935fb6(void* owner, void* value)
     AIProcess_ForEachEquippedItem_lambda_65b6c220(owner, 0x2b, &pointer);
 }
 
-// @f4 0x140ed0e80
+// @f4 0x140ed0e80  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_b9221fcd {
 class LockedKeyCollection;
 class KeyTable;
@@ -1050,7 +1050,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 }
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_b9221fcd
 
-// @f4 0x140ed0ec0
+// @f4 0x140ed0ec0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_e51f56fd {
 class LockedKeyCollection;
 class KeyTable;
@@ -1075,7 +1075,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 }
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_e51f56fd
 
-// @f4 0x140ed0f00
+// @f4 0x140ed0f00  game/ai/PlayerCharacter.h:1220
 namespace ns_PlayerCharacter_ForEachRune_FindReplacementSlotFunctor {
 namespace BSContainer
 {
@@ -1171,7 +1171,7 @@ void PlayerCharacter::ForEachRune(F& aFunctor) const
 template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindReplacementSlotFunctor&) const;
 }   // namespace ns_PlayerCharacter_ForEachRune_FindReplacementSlotFunctor
 
-// @f4 0x140ed0fb0
+// @f4 0x140ed0fb0  bscore/BSTScatterTable.h:342
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)

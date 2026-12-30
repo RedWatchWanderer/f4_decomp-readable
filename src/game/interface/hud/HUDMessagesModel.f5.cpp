@@ -5,7 +5,7 @@
 #include "shared/HUDModes.h"
 #include "types/UI.h"
 
-// @f4 0x140a48bf0
+// @f4 0x140a48bf0  game/interface/hud/HUDMessagesModel.cpp:53
 namespace ns_HUDMessagesModel_UpdateHUDModel {
 class BSFixedString {
 public:

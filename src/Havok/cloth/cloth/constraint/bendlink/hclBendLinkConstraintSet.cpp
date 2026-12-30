@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f79880
+// @f4 0x141f79880  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSet.cpp:35
 namespace ns_hclBendLinkConstraintSet_ctor {
 void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t type);
 
@@ -51,14 +51,14 @@ hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_cto
 }
 }   // namespace ns_hclBendLinkConstraintSet_ctor
 
-// @f4 0x141f798c0
+// @f4 0x141f798c0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSet.cpp:39
 unsigned char* hclBendLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f798d0
+// @f4 0x141f798d0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSet.cpp:45
 class hclBendLinkConstraintSet;
 
 unsigned int hclBendLinkConstraintSet_spuElfsSupported(const hclBendLinkConstraintSet*)
@@ -66,7 +66,7 @@ unsigned int hclBendLinkConstraintSet_spuElfsSupported(const hclBendLinkConstrai
     return 0x1u;
 }
 
-// @f4 0x141f798e0
+// @f4 0x141f798e0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSet.cpp:119
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t   hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream

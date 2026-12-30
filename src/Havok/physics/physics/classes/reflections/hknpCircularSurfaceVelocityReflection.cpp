@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e04400
+// @f4 0x141e04400  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:69
 namespace ns_finishLoadedObjecthknpCircularSurfaceVelocity {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpCircularSurfaceVelocity(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpCircularSurfaceVelocity
 
-// @f4 0x141e04420
+// @f4 0x141e04420  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpCircularSurfaceVelocity {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpCircularSurfaceVelocity(hknpCircularSurfaceVelocity*
 }
 }   // namespace ns_cleanupLoadedObjecthknpCircularSurfaceVelocity
 
-// @f4 0x141e04430
+// @f4 0x141e04430  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:79
 namespace ns_getVtablehknpCircularSurfaceVelocity {
 // src: reasoned name
 
@@ -49,7 +49,7 @@ void* getVtablehknpCircularSurfaceVelocity()
 }
 }   // namespace ns_getVtablehknpCircularSurfaceVelocity
 
-// @f4 0x141e04440
+// @f4 0x141e04440  Havok/physics/physics/dynamics/modifier/surfacevelocity/circularsurfacevelocity/hknpCircularSurfaceVelocity.h:29
 namespace ns_hknpCircularSurfaceVelocity_ctor {
 extern const char hknpCircularSurfaceVelocity_vftable[];
 
@@ -60,7 +60,7 @@ DispatchObject* hknpCircularSurfaceVelocity_ctor(DispatchObject* self)
 }
 }   // namespace ns_hknpCircularSurfaceVelocity_ctor
 
-// @f4 0x141e04450
+// @f4 0x141e04450  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocity.h:44
 extern const char hknpSurfaceVelocity_vftable[];
 
 DispatchObject* hknpSurfaceVelocity_ctor(DispatchObject* self)
@@ -81,14 +81,14 @@ void hknpCircularSurfaceVelocity_dtor(void* self)
     *(void**)self = hkBaseObject_vftable;
 }
 
-// @f4 0x141e04470
+// @f4 0x141e04470  Havok/physics/physics/dynamics/modifier/surfacevelocity/circularsurfacevelocity/hknpCircularSurfaceVelocity.h:20
 // Returns its second argument unchanged.
 void* hknpCircularSurfaceVelocity_operator_new(void* object, void* value)
 {
     return value;
 }
 
-// @f4 0x141e04480
+// @f4 0x141e04480  Havok/physics/physics/dynamics/modifier/surfacevelocity/circularsurfacevelocity/hknpCircularSurfaceVelocity.h:20
 namespace ns_hknpCircularSurfaceVelocity_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -145,7 +145,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCircularSurfaceVelocity_scalar_deleting_dtor
 
-// @f4 0x142b0fcb0
+// @f4 0x142b0fcb0  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:59
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -164,7 +164,7 @@ void init_hknpCircularSurfaceVelocityClass()
                   0, 0, 0, 0, hknpCircularSurfaceVelocityClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0fd20
+// @f4 0x142b0fd20  Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection.cpp:101
 namespace ns_init_hknpCircularSurfaceVelocityTypeInfo {
 extern const char* hknpCircularSurfaceVelocityTypeInfo;
 extern const char* hknpCircularSurfaceVelocityTypeInfo_m_scopedName;

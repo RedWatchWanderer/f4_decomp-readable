@@ -10,7 +10,7 @@
 #include "TESForm.h"
 #include "types/BGSSaveFormBuffer.h"
 
-// @f4 0x140029f00
+// @f4 0x140029f00  shared/ai/BGSSceneFiller.cpp:39
 namespace ns_BGSSceneFillerData_SaveGame {
 // src: PC_PDB_2019 0x140029f00 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -241,7 +241,7 @@ void BGSSceneFillerData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_BGSSceneFillerData_SaveGame
 
-// @f4 0x14002a090
+// @f4 0x14002a090  shared/ai/BGSSceneFiller.cpp:102
 namespace ns_BGSSceneFillerSingleton_UpdateSceneFillers {
 class NiRefObject {
 public:

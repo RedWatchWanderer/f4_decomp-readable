@@ -7,7 +7,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x1402a5c40
+// @f4 0x1402a5c40  shared/tesforms/character/BGSCharacterTint.cpp:1228
 namespace ns_BGSCharacterTint_Template_Groups_AddGroup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -179,7 +179,7 @@ BGSCharacterTint::Template::Group::~Group()
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_dtor
 
-// @f4 0x1402aa110
+// @f4 0x1402aa110  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_Group {
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);

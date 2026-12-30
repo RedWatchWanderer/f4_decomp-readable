@@ -13,7 +13,7 @@
 #include "shared/IGCQueue.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x141717890
+// @f4 0x141717890  bsanimation/BSUniqueBehaviorServer.cpp:166
 namespace ns_UniqueBehaviorServer_KillSDM {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -62,7 +62,7 @@ void UniqueBehaviorServer_KillSDM()
 }
 }   // namespace ns_UniqueBehaviorServer_KillSDM
 
-// @f4 0x141717fd0
+// @f4 0x141717fd0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_LoadedBehavior_BSScrapArrayAllocator {
 // The engine's dynamic array.  src: PC_PDB_2019
 template <class T, class Allocator>
@@ -99,7 +99,7 @@ void BSTArray<LoadedBehavior, BSScrapArrayAllocator>::ConstructItems<const Loade
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedBehavior_BSScrapArrayAllocator
 
-// @f4 0x1417192e0
+// @f4 0x1417192e0  bssystem/IDeferredDeleter.h:524
 namespace ns_CleanupQueue_dtor_BehaviorGraphQueuePolicy {
 // src: PDB 1.10.155 0x1417192e0 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
@@ -471,7 +471,7 @@ HavokReferenceTable::~HavokReferenceTable()
 {
 }
 
-// @f4 0x141719740
+// @f4 0x141719740  bscore/BSTArray.inl:584
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Add {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -521,7 +521,7 @@ uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavi
 }
 }   // namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_Add
 
-// @f4 0x14171a450
+// @f4 0x14171a450  bsanimation/BSUniqueBehaviorServer.cpp:46
 namespace ns_UniqueBehaviorServerHelper_GetUniqueBehaviors {
 class hkbBehaviorGraph : public hkReferencedObject {};
 struct LoadedBehavior {
@@ -741,7 +741,7 @@ void UniqueBehaviorServerHelper::GetUniqueBehaviors(
 }
 }   // namespace ns_UniqueBehaviorServerHelper_GetUniqueBehaviors
 
-// @f4 0x14171b7b0
+// @f4 0x14171b7b0  bsanimation/BSUniqueBehaviorServer.cpp:103
 namespace ns_UniqueBehaviorServerHelper_ReturnBehaviors {
 class hkbBehaviorGraph;
 struct LoadedBehavior {

@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x142008fe0
+// @f4 0x142008fe0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_BSLookAtModifierUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -63,7 +63,7 @@ extern "C" __m128 hkMath_quadAsin_BSLookAtModifierUtils(const __m128* apIn)
     return _mm_xor_ps(vResult, vSign);
 }
 
-// @f4 0x1420090e0
+// @f4 0x1420090e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_BSLookAtModifierUtils {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -116,7 +116,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_BSLookAtModifierUtils
 
-// @f4 0x142009200
+// @f4 0x142009200  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_BSLookAtModifierUtils {
 // src: PC_PDB_2019 0x14187a520
 
@@ -175,7 +175,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_BSLookAtModifierUtils
 
-// @f4 0x14200b020
+// @f4 0x14200b020  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1122
 extern void* hkSingleton_hkDebugDisplay_s_instance;
 extern int hkDebugDisplayProcess_m_tag;
 extern const float real_41200000;
@@ -187,7 +187,7 @@ void BSLookAtModifierUtils_DrawDebugTargetLocation(void* arg)
     hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arg, real_41200000, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
 }
 
-// @f4 0x14200b060
+// @f4 0x14200b060  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1132
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -236,7 +236,7 @@ void BSLookAtModifierUtils::DrawDebugBoneAxis(const hkQsTransformf &arCharacterW
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14200b1a0
+// @f4 0x14200b1a0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1162
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -306,7 +306,7 @@ void BSLookAtModifierUtils::DrawDebugBoneLimitCone(const hkQsTransformf& arChara
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14200b560
+// @f4 0x14200b560  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")
@@ -355,7 +355,7 @@ float GetFwdPlaneAngleToTarget(const hkVector4f& arBoneFwdMSC,
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x14200b750
+// @f4 0x14200b750  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:84
 namespace ns_GetVerticalPlaneAngleToTarget {
 extern const __m128 hkMath_hkSse_signMask; // sign mask, 0x80000000 in every lane
 extern const __m128 hkMath_hkSse_piOver2; // half pi in every lane
@@ -439,7 +439,7 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 } // namespace
 }   // namespace ns_GetVerticalPlaneAngleToTarget
 
-// @f4 0x14200b890
+// @f4 0x14200b890  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:94
 int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
 {
   int value1;
@@ -465,7 +465,7 @@ int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
   return (int64_t)(value1 + -1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
 }
 
-// @f4 0x14200be10
+// @f4 0x14200be10  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:195
 namespace ns_GetBoneLimits {
 // src: PC_PDB_2019 0x14200be10
 
@@ -520,7 +520,7 @@ void GetBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, 
 }
 }   // namespace ns_GetBoneLimits
 
-// @f4 0x14200bec0
+// @f4 0x14200bec0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:214
 namespace ns_GetTotalBoneLimits {
 // src: PC_PDB_2019 0x14200bec0
 
@@ -641,7 +641,7 @@ void GetTotalBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPo
 }
 }   // namespace ns_GetTotalBoneLimits
 
-// @f4 0x14200bff0
+// @f4 0x14200bff0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:245
 namespace ns_GetTargetAngles {
 struct Object
 {
@@ -738,7 +738,7 @@ void GetTargetAngles(Object* arModifierC, void* arSourceBoneC, void* arSourceBon
 }
 }   // namespace ns_GetTargetAngles
 
-// @f4 0x14200c5f0
+// @f4 0x14200c5f0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:360
 namespace ns_GetEyeTargetAngles {
 namespace BSLookAtModifierUtils
 {
@@ -813,7 +813,7 @@ void GetEyeTargetAngles(BSLookAtModifier const& arModifierC,
 }
 }   // namespace ns_GetEyeTargetAngles
 
-// @f4 0x14200c6b0
+// @f4 0x14200c6b0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:383
 namespace ns_ValidateBoneTargetRotationAngle {
 namespace hkMath
 {

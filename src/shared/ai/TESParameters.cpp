@@ -17,7 +17,7 @@
 #include "types/FOScriptFunctions.h"
 #include "types/TESParameters.h"
 
-// @f4 0x14072d4a0
+// @f4 0x14072d4a0  shared/ai/TESParameters.cpp:91
 namespace ns_TESParameters_InitItem {
 
 
@@ -170,7 +170,7 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
 }
 }   // namespace ns_TESParameters_InitItem
 
-// @f4 0x14072d830
+// @f4 0x14072d830  shared/ai/TESParameters.cpp:307
 namespace ns_TESParameters_Copy {
 
 
@@ -315,7 +315,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
 }
 }   // namespace ns_TESParameters_Copy
 
-// @f4 0x14072da30
+// @f4 0x14072da30  shared/ai/TESParameters.cpp:352
 // Layouts and names follow the 1.10.155 class data.  // src: PDB 1.10.155
 
 enum SCRIPT_PARAM_TYPE
@@ -367,7 +367,7 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 	return true;
 }
 
-// @f4 0x14072db20
+// @f4 0x14072db20  shared/ai/TESParameters.cpp:385
 namespace ns_TESParameters_GetParamCount {
 extern unsigned char scriptFunctions_0_sParamCount[];
 
@@ -379,7 +379,7 @@ uint32_t TESParameters_GetParamCount(const FUNCTION_DATA* arFuncData)
 }
 }   // namespace ns_TESParameters_GetParamCount
 
-// @f4 0x14072db40
+// @f4 0x14072db40  shared/ai/TESParameters.cpp:395
 namespace ns_TESParameters_GetParamDataIsRemapped {
 
 
@@ -448,7 +448,7 @@ bool TESParameters::GetParamDataIsRemapped(const FUNCTION_DATA& arFuncData, uint
 }
 }   // namespace ns_TESParameters_GetParamDataIsRemapped
 
-// @f4 0x14072dca0
+// @f4 0x14072dca0  shared/ai/TESParameters.cpp:420
 #pragma push_macro("scriptFunctions")
 namespace ns_TESParameters_GetParamIsTESForm {
 // TESParameters::GetParamIsTESForm // src: PDB 1.10.155
@@ -493,7 +493,7 @@ bool __fastcall TESParameters_GetParamIsTESForm(const FUNCTION_DATA* arFuncData,
 }   // namespace ns_TESParameters_GetParamIsTESForm
 #pragma pop_macro("scriptFunctions")
 
-// @f4 0x14072dd00
+// @f4 0x14072dd00  shared/ai/TESParameters.cpp:446
 namespace ns_TESParameters_GetParamIsReference {
 // The lookup table; entries are 0x50 bytes (ten 8-byte words).  src: reasoned name
 extern "C" char scriptFunctions_2[];
@@ -526,7 +526,7 @@ bool TESParameters_GetParamIsReference(const FUNCTION_DATA& arFuncData, unsigned
 }
 }   // namespace ns_TESParameters_GetParamIsReference
 
-// @f4 0x14072dd50
+// @f4 0x14072dd50  shared/ai/TESParameters.cpp:471
 namespace ns_TESParameters_GetParamIsScriptVariable {
 struct SubEntry
 {
@@ -555,7 +555,7 @@ bool TESParameters_GetParamIsScriptVariable(uint16_t* arFuncData, unsigned int a
 }
 }   // namespace ns_TESParameters_GetParamIsScriptVariable
 
-// @f4 0x14072dd90
+// @f4 0x14072dd90  shared/ai/TESParameters.cpp:481
 namespace ns_TESParameters_GetParamIsVMScriptVariable {
 struct Item
 {
@@ -589,7 +589,7 @@ bool TESParameters_GetParamIsVMScriptVariable(const FUNCTION_DATA& arFuncData, u
 }
 }   // namespace ns_TESParameters_GetParamIsVMScriptVariable
 
-// @f4 0x14072ddd0
+// @f4 0x14072ddd0  shared/ai/TESParameters.cpp:491
 namespace ns_TESParameters_GetParamIsVMRefOrAliasScript {
 // One 0x10-byte lookup entry; the compared kind is at +8.  src: reasoned name
 struct LookupEntry {
@@ -620,7 +620,7 @@ bool TESParameters_GetParamIsVMRefOrAliasScript(uint16_t* arFuncData, uint32_t a
 }
 }   // namespace ns_TESParameters_GetParamIsVMRefOrAliasScript
 
-// @f4 0x14072de10
+// @f4 0x14072de10  shared/ai/TESParameters.cpp:501
 namespace ns_TESParameters_GetParamIsString {
 struct Entry
 {
@@ -653,7 +653,7 @@ bool TESParameters_GetParamIsString(const uint16_t* arFuncData, uint32_t aiParam
 }
 }   // namespace ns_TESParameters_GetParamIsString
 
-// @f4 0x14072de60
+// @f4 0x14072de60  shared/ai/TESParameters.cpp:513
 namespace ns_TESParameters_GetParameter {
 // The data a script function call carries: its function index and two parameter slots.
 struct Object {
@@ -698,7 +698,7 @@ void* FUNCTION_DATA::GetParameter(const Object& arFuncData, unsigned int auiPara
 }
 }   // namespace ns_TESParameters_GetParameter
 
-// @f4 0x14072deb0
+// @f4 0x14072deb0  shared/ai/TESParameters.cpp:540
 namespace ns_TESParameters_SetParameter {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -793,7 +793,7 @@ void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, voi
 }
 }   // namespace ns_TESParameters_SetParameter
 
-// @f4 0x14072e040
+// @f4 0x14072e040  shared/ai/TESParameters.cpp:591
 struct Arg1;
 struct Arg2;
 
@@ -813,7 +813,7 @@ void TESParameters_SplitParameter(unsigned int auiArg0, Arg1* apArg1, Arg2* apAr
 	apArg2->u0 = (unsigned short)((unsigned int)auiArg0 >> 0x10);
 }
 
-// @f4 0x14072e060
+// @f4 0x14072e060  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -821,7 +821,7 @@ unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x14072e070
+// @f4 0x14072e070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESParameters_lambda_9e2c02ee_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -835,7 +835,7 @@ bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_TESParameters_lambda_9e2c02ee_operator_call
 
-// @f4 0x14072e0f0
+// @f4 0x14072e0f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESParameters_lambda_4b05d4aa_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -849,7 +849,7 @@ bool TESParameters_lambda_4b05d4aa_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_TESParameters_lambda_4b05d4aa_operator_call
 
-// @f4 0x14072e170
+// @f4 0x14072e170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESParameters_lambda_e6eae850_operator_call {
 struct Resource;
 struct ResourcePriorityQueue;
@@ -882,7 +882,7 @@ bool SetResourcePriority::TESParameters_lambda_e6eae850_operator_call(Resource* 
 }
 }   // namespace ns_TESParameters_lambda_e6eae850_operator_call
 
-// @f4 0x14072e200
+// @f4 0x14072e200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_f28db584_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -895,7 +895,7 @@ bool TESParameters_lambda_f28db584_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESParameters_lambda_f28db584_operator_call
 
-// @f4 0x14072e220
+// @f4 0x14072e220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_f28db584_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -909,7 +909,7 @@ bool TESParameters_lambda_f28db584_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESParameters_lambda_f28db584_helper_func_cdecl
 
-// @f4 0x14072e250
+// @f4 0x14072e250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_62537c59_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -936,7 +936,7 @@ bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_TESParameters_lambda_62537c59_operator_call
 
-// @f4 0x14072e2a0
+// @f4 0x14072e2a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_62537c59_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -956,7 +956,7 @@ bool TESParameters_lambda_62537c59_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESParameters_lambda_62537c59_helper_func_cdecl
 
-// @f4 0x14072e320
+// @f4 0x14072e320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_ddb6788f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -976,7 +976,7 @@ bool TESParameters_lambda_ddb6788f_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESParameters_lambda_ddb6788f_operator_call
 
-// @f4 0x14072e370
+// @f4 0x14072e370  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESParameters_lambda_ddb6788f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -996,7 +996,7 @@ bool TESParameters_lambda_ddb6788f_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESParameters_lambda_ddb6788f_helper_func_cdecl
 
-// @f4 0x142a63a20
+// @f4 0x142a63a20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters();
 void atexit_atonexit(void (*cleanup)());
@@ -1008,7 +1008,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters
 
-// @f4 0x142a63a30
+// @f4 0x142a63a30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters();
 void atexit_atonexit(void (*cleanup)());
@@ -1020,7 +1020,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESPara
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters
 
-// @f4 0x142a63a40
+// @f4 0x142a63a40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters();
 void atexit_atonexit(void (*cleanup)());
@@ -1032,7 +1032,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters
 
-// @f4 0x142a63a50
+// @f4 0x142a63a50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters();
 void atexit_atonexit(void (*cleanup)());
@@ -1044,7 +1044,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters
 
-// @f4 0x142a63a60
+// @f4 0x142a63a60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters();
 void atexit_atonexit(void (*cleanup)());
@@ -1056,7 +1056,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters
 
-// @f4 0x142a63a70
+// @f4 0x142a63a70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESParameters[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1065,7 +1065,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESParameters()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESParameters, 0);
 }
 
-// @f4 0x142a63a80
+// @f4 0x142a63a80  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESParameters {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_TESParameters;
@@ -1081,7 +1081,7 @@ int init_BSScript_Constants_sBaseObjectNameC_TESParameters()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESParameters
 
-// @f4 0x142a63ab0
+// @f4 0x142a63ab0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESParameters[];
@@ -1096,7 +1096,7 @@ void init_BSScript_Constants_sEmptyStateNameC_TESParameters()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESParameters
 
-// @f4 0x142a63ae0
+// @f4 0x142a63ae0  bsscript/bsscriptconstants.h:45
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_TESParameters;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -1110,7 +1110,7 @@ int init_BSScript_Constants_sSelfVarNameC_TESParameters()
     return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_TESParameters);
 }
 
-// @f4 0x142a63b10
+// @f4 0x142a63b10  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_TESParameters {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_TESParameters;
@@ -1126,7 +1126,7 @@ int init_BSScript_Constants_sStateVarNameC_TESParameters()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESParameters
 
-// @f4 0x142a63b40
+// @f4 0x142a63b40  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESParameters[];
@@ -1141,7 +1141,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters
 
-// @f4 0x142a63b70
+// @f4 0x142a63b70  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_TESParameters {
 struct BSFixedString;
 extern BSFixedString sUserFlagConditional_TESParameters;

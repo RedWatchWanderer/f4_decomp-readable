@@ -14,7 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSAction.h"
 
-// @f4 0x1405aa120
+// @f4 0x1405aa120  shared/tesforms/character/TESIdleManager.cpp:77
 namespace ns_TESIdleManager_ctor {
 class TESIdleManager;
 extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
@@ -79,7 +79,7 @@ public:
 TESIdleManager::TESIdleManager() {}
 }   // namespace ns_TESIdleManager_ctor
 
-// @f4 0x1405aa1b0
+// @f4 0x1405aa1b0  shared/tesforms/character/TESIdleManager.cpp:83
 namespace ns_TESIdleManager_dtor {
 // src: PC_PDB_2019 0x1405aa1b0
 // TESIdleManager::~TESIdleManager
@@ -170,7 +170,7 @@ TESIdleManager::~TESIdleManager()
 }
 }   // namespace ns_TESIdleManager_dtor
 
-// @f4 0x1405aad20
+// @f4 0x1405aad20  shared/tesforms/character/TESIdleManager.cpp:480
 namespace ns_TESIdleManager_GetIdleAnimRootOverrides {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
@@ -443,7 +443,7 @@ bool TESIdleManager::GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScr
 }
 }   // namespace ns_TESIdleManager_GetIdleAnimRootOverrides
 
-// @f4 0x1405ab380
+// @f4 0x1405ab380  shared/tesforms/character/TESIdleManager.cpp:767
 namespace ns_TESIdleManager_HasAction {
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155

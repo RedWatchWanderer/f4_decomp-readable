@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 
-// @f4 0x14274a0c0
+// @f4 0x14274a0c0  bsscript/BSScriptInternalVirtualMachine.cpp:7773
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

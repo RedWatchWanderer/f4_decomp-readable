@@ -3,7 +3,7 @@
 #include "types/hkbModifier.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141ecf050
+// @f4 0x141ecf050  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:112
 namespace ns_hkbDelayedModifier_isChildActive {
 // Stand-in layouts for the Havok behaviour classes this function reads.
 // hkbDelayedModifier is 112 bytes with hkbModifierWrapper as its base at 0; the

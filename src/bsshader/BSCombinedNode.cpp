@@ -9,7 +9,7 @@
 #include "shared/Scratch.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1428a24b0
+// @f4 0x1428a24b0  bsshader/BSCombinedNode.cpp:25
 namespace ns_BSCombinedNode_ctor {
 struct BSCombinedNode;
 
@@ -29,7 +29,7 @@ BSCombinedNode* BSCombinedNode_ctor(BSCombinedNode* apThis)
 }
 }   // namespace ns_BSCombinedNode_ctor
 
-// @f4 0x1428a2500
+// @f4 0x1428a2500  bsshader/BSCombinedNode.cpp:35
 void* BSVisit_TraverseScenegraphGeometries_lambda_92e46936(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_92e46936 with a scratch output it does not read back.
@@ -39,7 +39,7 @@ void* BSCombinedNode_UpdateDownwardPass(void* object, void* unused, void* argume
     return BSVisit_TraverseScenegraphGeometries_lambda_92e46936(object, &scratch, argument);
 }
 
-// @f4 0x1428a2520
+// @f4 0x1428a2520  bsshader/BSCombinedNode.cpp:48
 void* BSVisit_TraverseScenegraphGeometries_lambda_47e35658(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_47e35658 with a scratch output it does not read back.
@@ -49,7 +49,7 @@ void* BSCombinedNode_UpdateSelectedDownwardPass(void* object, void* unused, void
     return BSVisit_TraverseScenegraphGeometries_lambda_47e35658(object, &scratch, argument);
 }
 
-// @f4 0x1428a2540
+// @f4 0x1428a2540  bsshader/BSCombinedNode.cpp:61
 void* BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(void* object, Scratch* scratch, void* argument);
 
 // Calls BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0 with a scratch output it does not read back.
@@ -59,7 +59,7 @@ void* BSCombinedNode_UpdateRigidDownwardPass(void* object, void* unused, void* a
     return BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0(object, &scratch, argument);
 }
 
-// @f4 0x1428a2560
+// @f4 0x1428a2560  bsshader/BSCombinedNode.cpp:37
 namespace ns_BSCombinedNode_lambda_92e46936_operator_call {
 class BSGeometry {
 public:
@@ -125,7 +125,7 @@ uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, BSGeometry*
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_operator_call
 
-// @f4 0x1428a2580
+// @f4 0x1428a2580  bsshader/BSCombinedNode.cpp:41
 namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl {
 class BSGeometry {
 public:
@@ -191,7 +191,7 @@ uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* apGeometry
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl
 
-// @f4 0x1428a25b0
+// @f4 0x1428a25b0  bsshader/BSCombinedNode.cpp:50
 namespace ns_BSCombinedNode_lambda_47e35658_operator_call {
 class BSGeometry {
 public:
@@ -257,7 +257,7 @@ uint32_t BSCombinedNode_lambda_47e35658_operator_call(void* context, BSGeometry*
 }
 }   // namespace ns_BSCombinedNode_lambda_47e35658_operator_call
 
-// @f4 0x1428a25d0
+// @f4 0x1428a25d0  bsshader/BSCombinedNode.cpp:54
 // Forwards to the handler in the fifty-second virtual slot of the object's table.
 typedef void (*NotifyHandler)(void* self);
 
@@ -267,7 +267,7 @@ unsigned int BSCombinedNode_lambda_47e35658_helper_func_cdecl(void* self)
 	return 0;
 }
 
-// @f4 0x1428a2600
+// @f4 0x1428a2600  bsshader/BSCombinedNode.cpp:63
 namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call {
 class BSGeometry {
 public:
@@ -333,7 +333,7 @@ uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, BSGeometry*
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_operator_call
 
-// @f4 0x1428a2620
+// @f4 0x1428a2620  bsshader/BSCombinedNode.cpp:67
 namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl {
 class BSGeometry {
 public:
@@ -399,7 +399,7 @@ uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* apGeometry
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl
 
-// @f4 0x1428a2650
+// @f4 0x1428a2650  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_47e35658 {
 struct NiNode;
 struct BSGeometry {
@@ -504,7 +504,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_47e35658
 
-// @f4 0x1428a2710
+// @f4 0x1428a2710  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_92e46936 {
 struct NiNode;
 struct BSGeometry {
@@ -609,7 +609,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_92e46936
 
-// @f4 0x1428a27d0
+// @f4 0x1428a27d0  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_aa06b2d0 {
 struct NiNode;
 struct BSGeometry {

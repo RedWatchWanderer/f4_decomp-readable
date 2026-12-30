@@ -10,7 +10,7 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 
-// @f4 0x1414101d0
+// @f4 0x1414101d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8956
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 

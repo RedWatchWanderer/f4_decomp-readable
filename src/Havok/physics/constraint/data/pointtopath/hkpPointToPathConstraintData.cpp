@@ -13,7 +13,7 @@
 #include "shared/hkpSolverResults.h"
 #include "types/hkpBridgeAtoms.h"
 
-// @f4 0x1419310e0
+// @f4 0x1419310e0  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:222
 namespace ns_hkpPointToPathConstraintData_setInWorldSpace {
 class hkpParametricCurve : public hkReferencedObject {
 public:
@@ -69,7 +69,7 @@ void hkpPointToPathConstraintData::setInWorldSpace(const hkTransformf& ws_T_Aos,
 }
 }   // namespace ns_hkpPointToPathConstraintData_setInWorldSpace
 
-// @f4 0x141931320
+// @f4 0x141931320  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:267
 namespace ns_hkpPointToPathConstraintData_setInBodySpace {
 // src: PC_PDB_2019 0x141931320
 // src: Havok Content Tools 2012.1.0
@@ -178,7 +178,7 @@ void hkpPointToPathConstraintData::setInBodySpace(const hkVector4f& pivotA, cons
 }
 }   // namespace ns_hkpPointToPathConstraintData_setInBodySpace
 
-// @f4 0x141931440
+// @f4 0x141931440  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:40
 namespace ns_hkpPointToPathConstraintData_setPath {
 struct hkpPointToPathConstraintData;
 
@@ -238,14 +238,14 @@ void hkpPointToPathConstraintData::setPath(hkpParametricCurve* path)
 }
 }   // namespace ns_hkpPointToPathConstraintData_setPath
 
-// @f4 0x1419314f0
+// @f4 0x1419314f0  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:216
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkpPointToPathConstraintData_getType()
 {
     return 3;
 }
 
-// @f4 0x141931500
+// @f4 0x141931500  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:209
 struct Object;
 struct Object2;
 
@@ -277,7 +277,7 @@ Object2* hkpPointToPathConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x141931530
+// @f4 0x141931530  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:53
 namespace ns_hkpPointToPathConstraintData_getConstraintInfo {
 struct hkpPointToPathConstraintData;
 struct ConstraintInfo;
@@ -311,7 +311,7 @@ void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintDat
 }
 }   // namespace ns_hkpPointToPathConstraintData_getConstraintInfo
 
-// @f4 0x141931570
+// @f4 0x141931570  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:72
 namespace ns_hkpPointToPathConstraintData_getRuntimeInfo {
 class hkpPointToPathConstraintData;
 struct RuntimeInfo;
@@ -330,7 +330,7 @@ void hkpPointToPathConstraintData_getRuntimeInfo(const hkpPointToPathConstraintD
 }
 }   // namespace ns_hkpPointToPathConstraintData_getRuntimeInfo
 
-// @f4 0x141931590
+// @f4 0x141931590  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:85
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -699,7 +699,7 @@ void hkpPointToPathConstraintData::buildJacobian(const hkpConstraintQueryIn& in,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141931a90
+// @f4 0x141931a90  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.h:57
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

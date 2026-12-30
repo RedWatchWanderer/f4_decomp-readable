@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x140833c90
+// @f4 0x140833c90  game/ai/animation/BSAlignBoneModifierInterface.cpp:56
 class BSFixedString
 {
 public:

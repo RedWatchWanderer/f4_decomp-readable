@@ -6,7 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 
-// @f4 0x142489790
+// @f4 0x142489790  bspathfinding/BSPathingLocation.cpp:469
 namespace ns_BSPathingLocation_GetNavMeshInfos {
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -46,7 +46,7 @@ bool Source::Fill(ScrapArray* arRetInfos)
 }
 }   // namespace ns_BSPathingLocation_GetNavMeshInfos
 
-// @f4 0x14248c1b0
+// @f4 0x14248c1b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)

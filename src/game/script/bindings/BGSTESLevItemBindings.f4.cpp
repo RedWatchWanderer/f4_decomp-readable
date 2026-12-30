@@ -20,7 +20,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413f2d30
+// @f4 0x1413f2d30  game/script/bindings/BGSTESLevItemBindings.cpp:51
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -110,7 +110,7 @@ void BindTESLevItemToScript(VMHolder* holder) {
     holder->vm->RegisterFunction(obj1);
 }
 
-// @f4 0x1413f2f30
+// @f4 0x1413f2f30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_TESLevItem {
 // src: PC_PDB_2019 0x1413f2f30
 

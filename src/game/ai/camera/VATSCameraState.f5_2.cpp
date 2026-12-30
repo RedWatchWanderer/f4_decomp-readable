@@ -24,7 +24,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CameraCollisionRig.h"
 
-// @f4 0x1412565e0
+// @f4 0x1412565e0  game/ai/camera/VATSCameraState.cpp:57
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

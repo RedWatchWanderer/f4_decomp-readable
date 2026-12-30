@@ -1,7 +1,7 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpVehicleSteeringReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b0ea80
+// @f4 0x142b0ea80  Havok/physics/physics/classes/reflections/hknpVehicleSteeringReflection.cpp:53
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpVehicleSteeringClass[];
 

@@ -6,7 +6,7 @@
 #include "types/hknpCompositeShape.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1414fe290
+// @f4 0x1414fe290  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:19
 namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
@@ -112,7 +112,7 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape
 
-// @f4 0x1414fe5c0
+// @f4 0x1414fe5c0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:65
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort {
 
 class hknpHeightFieldShapeCinfo
@@ -163,7 +163,7 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(const hknpHeightF
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort
 
-// @f4 0x1414fe7a0
+// @f4 0x1414fe7a0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:81
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_float {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }

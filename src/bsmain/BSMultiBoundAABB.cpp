@@ -19,7 +19,7 @@
 #include "types/BSMultiBoundShape.h"
 #include "types/NiFrustumPlanes.h"
 
-// @f4 0x141cab970
+// @f4 0x141cab970  bsmain/BSMultiBoundAABB.cpp:51
 namespace ns_BSMultiBoundAABB_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;struct Transform {unsigned x,y,z,w;};
@@ -76,7 +76,7 @@ virtual void SetTransform(const Transform*);void* field8;void* field10;void* fie
 BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->field30=field30;result->field34=field34;result->field38=field38;return result;}
 }   // namespace ns_BSMultiBoundAABB_CreateClone
 
-// @f4 0x141caba20
+// @f4 0x141caba20  bsmain/BSMultiBoundAABB.cpp:63
 namespace ns_BSMultiBoundAABB_CopyMembers {
 extern "C" void BSMultiBoundShape_CopyMembers(void* self);
 
@@ -104,7 +104,7 @@ extern "C" void BSMultiBoundAABB_CopyMembers(BSMultiBoundAABB* self, void* pDest
 }
 }   // namespace ns_BSMultiBoundAABB_CopyMembers
 
-// @f4 0x141caba70
+// @f4 0x141caba70  bsmain/BSMultiBoundAABB.cpp:79
 namespace ns_BSMultiBoundAABB_LoadBinary {
 // Reads an axis-aligned multi-bound: its base shape data, then its position and its extent.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -141,7 +141,7 @@ void BSMultiBoundAABB::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSMultiBoundAABB_LoadBinary
 
-// @f4 0x141cabab0
+// @f4 0x141cabab0  bsmain/BSMultiBoundAABB.cpp:91
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundAABB_LinkObject(void)
@@ -150,7 +150,7 @@ void BSMultiBoundAABB_LinkObject(void)
     return;
 }
 
-// @f4 0x141cabac0
+// @f4 0x141cabac0  bsmain/BSMultiBoundAABB.cpp:103
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundAABB_RegisterStreamables()
@@ -159,7 +159,7 @@ bool BSMultiBoundAABB_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cabae0
+// @f4 0x141cabae0  bsmain/BSMultiBoundAABB.cpp:117
 namespace ns_BSMultiBoundAABB_SaveBinary {
 struct BSMultiBoundAABB;
 
@@ -187,7 +187,7 @@ void BSMultiBoundAABB_SaveBinary(BSMultiBoundAABB* apThis, unsigned __int64 arSt
 }
 }   // namespace ns_BSMultiBoundAABB_SaveBinary
 
-// @f4 0x141cabbb0
+// @f4 0x141cabbb0  bsmain/BSMultiBoundAABB.cpp:147
 namespace ns_BSMultiBoundAABB_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -216,7 +216,7 @@ NiObject* BSMultiBoundAABB_CreateObject()
 }
 }   // namespace ns_BSMultiBoundAABB_CreateObject
 
-// @f4 0x141cabc10
+// @f4 0x141cabc10  bsmain/BSMultiBoundAABB.cpp:37
 namespace ns_BSMultiBoundAABB_ctor {
 struct BSMultiBoundAABB;
 
@@ -254,7 +254,7 @@ BSMultiBoundAABB* BSMultiBoundAABB_ctor(BSMultiBoundAABB* apThis)
 }
 }   // namespace ns_BSMultiBoundAABB_ctor
 
-// @f4 0x141cabc90
+// @f4 0x141cabc90  bsmain/BSMultiBoundAABB.cpp:179
 class BSMultiBoundAABB;
 
 unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
@@ -262,7 +262,7 @@ unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
     return 0x1u;
 }
 
-// @f4 0x141cabca0
+// @f4 0x141cabca0  bsmain/BSMultiBoundAABB.cpp:41
 // src: REASONED copies the observed fields in order.
 void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* src) {
     dest[8] = src[0];
@@ -270,7 +270,7 @@ void CopyDword0To20And4To24And8To28(uint32_t* dest, const uint32_t* src) {
     dest[10] = src[2];
 }
 
-// @f4 0x141cabcc0
+// @f4 0x141cabcc0  bsmain/BSMultiBoundAABB.cpp:191
 namespace ns_BSMultiBoundAABB_GetVertices {
 // src: PC_PDB_2019 (BSMultiBoundShape; only its size matters here)
 class BSMultiBoundShape
@@ -329,7 +329,7 @@ void BSMultiBoundAABB::GetVertices(NiPoint3* apPoints) const
 }
 }   // namespace ns_BSMultiBoundAABB_GetVertices
 
-// @f4 0x141cabd90
+// @f4 0x141cabd90  bsmain/BSMultiBoundAABB.cpp:270
 namespace ns_BSMultiBoundAABB_CheckBound_NiBound {
 // src: PC_PDB_2019 0x141cabd90
 
@@ -381,7 +381,7 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundAABB::CheckBound(const NiBoun
 }
 }   // namespace ns_BSMultiBoundAABB_CheckBound_NiBound
 
-// @f4 0x141cac0d0
+// @f4 0x141cac0d0  bsmain/BSMultiBoundAABB.cpp:656
 namespace ns_BSMultiBoundAABB_WithinFrustum {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
@@ -462,7 +462,7 @@ bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& aPlanes) const
 }
 }   // namespace ns_BSMultiBoundAABB_WithinFrustum
 
-// @f4 0x141cac2a0
+// @f4 0x141cac2a0  bsmain/BSMultiBoundAABB.cpp:562
 namespace ns_BSMultiBoundAABB_WithinPlanes {
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4A {
@@ -549,7 +549,7 @@ bool BSMultiBoundAABB::WithinPlanes(const DirectX::XMFLOAT4A *apPlanes) const {
 }
 }   // namespace ns_BSMultiBoundAABB_WithinPlanes
 
-// @f4 0x141cac500
+// @f4 0x141cac500  bsmain/BSMultiBoundAABB.cpp:772
 namespace ns_BSMultiBoundAABB_GetNiBound {
 struct BSMultiBoundAABB
 {
@@ -589,7 +589,7 @@ void BSMultiBoundAABB_GetNiBound(const BSMultiBoundAABB* object, NiBound& aBound
 }
 }   // namespace ns_BSMultiBoundAABB_GetNiBound
 
-// @f4 0x141cac900
+// @f4 0x141cac900  bsmain/BSMultiBoundAABB.cpp:150
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -609,7 +609,7 @@ void CreateNS_BSMultiBoundAABB_Create()
 	}
 }
 
-// @f4 0x141cac980
+// @f4 0x141cac980  WindowsKits/8.0/include/um/directxmathvector.inl:1230
 __m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2, uint64_t E3)
 {
     __m128 vectorValue1;
@@ -625,7 +625,7 @@ __m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2
     return value431;
 }
 
-// @f4 0x142af4620
+// @f4 0x142af4620  bsmain/BSMultiBoundAABB.cpp:31
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundAABB_ms_RTTI;

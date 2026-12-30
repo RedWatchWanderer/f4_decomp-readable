@@ -9,7 +9,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/IUIMessageData.h"
 
-// @f4 0x141262f50
+// @f4 0x141262f50  game/interface/menus/ConsoleLog.cpp:142
 namespace ns_ConsoleLog_AddString {
 
 template <class T, int N, class Pol> class BSStringT {

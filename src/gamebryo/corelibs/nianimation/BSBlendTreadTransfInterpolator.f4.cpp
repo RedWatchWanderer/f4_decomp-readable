@@ -4,7 +4,7 @@
 #include <new>
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c2b610
+// @f4 0x141c2b610  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:40
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -67,7 +67,7 @@ NiObject* BSBlendTreadTransfInterpolator::CreateObject()
     return 0;
 }
 
-// @f4 0x141c2b6c0
+// @f4 0x141c2b6c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:93
 namespace ns_BSBlendTreadTransfInterpolator_CreateClone {
 
 extern "C" char MemoryManager_Instance_cbuffer[];

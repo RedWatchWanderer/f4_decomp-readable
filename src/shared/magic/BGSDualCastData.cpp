@@ -12,7 +12,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 
-// @f4 0x14006b480
+// @f4 0x14006b480  shared/magic/BGSDualCastData.cpp:48
 namespace ns_BGSDualCastDataDEF_LoadFrom {
 // src: PC_PDB_2019 0x14006b480
 // src: PC_PDB_2019 0x14006b480
@@ -63,7 +63,7 @@ void BGSDualCastDataDEF::LoadFrom(ScrapStreamer* arStreamer) {
 }
 }   // namespace ns_BGSDualCastDataDEF_LoadFrom
 
-// @f4 0x14006b620
+// @f4 0x14006b620  shared/magic/BGSDualCastData.cpp:64
 namespace ns_BGSDualCastData_ctor {
 struct BGSDualCastData
 {
@@ -96,7 +96,7 @@ BGSDualCastData* BGSDualCastData_ctor(BGSDualCastData* apThis)
 }
 }   // namespace ns_BGSDualCastData_ctor
 
-// @f4 0x14006b670
+// @f4 0x14006b670  shared/magic/BGSDualCastData.cpp:70
 namespace ns_BGSDualCastData_dtor {
 extern "C" {
     void TESForm_ClearData(void*);
@@ -116,7 +116,7 @@ void* BGSDualCastData_dtor(BGSDualCastData* self)
 }
 }   // namespace ns_BGSDualCastData_dtor
 
-// @f4 0x14006b6a0
+// @f4 0x14006b6a0  shared/magic/BGSDualCastData.cpp:78
 namespace ns_BGSDualCastData_Load {
 enum ChunkID
 {
@@ -328,7 +328,7 @@ bool BGSDualCastData::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSDualCastData_Load
 
-// @f4 0x14006b870
+// @f4 0x14006b870  shared/magic/BGSDualCastData.cpp:108
 namespace ns_BGSDualCastData_InitItemImpl {
 struct TESFile;
 
@@ -422,7 +422,7 @@ void BGSDualCastData_InitItemImpl(BGSDualCastData* apThis)
 }
 }   // namespace ns_BGSDualCastData_InitItemImpl
 
-// @f4 0x14006ba40
+// @f4 0x14006ba40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDualCastData_lambda_470534c6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -438,7 +438,7 @@ bool BGSDualCastData_lambda_470534c6_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSDualCastData_lambda_470534c6_operator_call
 
-// @f4 0x14006bab0
+// @f4 0x14006bab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDualCastData_lambda_9ee78ffb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -458,7 +458,7 @@ bool BGSDualCastData_lambda_9ee78ffb_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSDualCastData_lambda_9ee78ffb_operator_call
 
-// @f4 0x14006bb00
+// @f4 0x14006bb00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -478,7 +478,7 @@ bool BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl
 
-// @f4 0x14006bb60
+// @f4 0x14006bb60  shared/fileio/TESFile.h:638
 extern "C" {
     void BSStreamer_ScrapAllocator_Allocate(void*);
     uint8_t TESFile_GetChunkData_uint(void*, void*, uint32_t);
@@ -509,7 +509,7 @@ uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* ar
     return r;
 }
 
-// @f4 0x14006bcd0
+// @f4 0x14006bcd0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSArtObject_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSArtObject {
@@ -548,7 +548,7 @@ bool TESForm_InitItemTT_BGSArtObject(FormReference<BGSArtObject>& apData, uint32
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSArtObject_DEFINED")
 
-// @f4 0x14006bd50
+// @f4 0x14006bd50  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSExplosion {
@@ -587,7 +587,7 @@ bool TESForm_InitItemTT_BGSExplosion(FormReference<BGSExplosion>& apData, uint32
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
 
-// @f4 0x14006bdd0
+// @f4 0x14006bdd0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSImpactDataSet {
@@ -625,7 +625,7 @@ bool TESForm_InitItemTT_BGSImpactDataSet(FormReference<BGSImpactDataSet>& apData
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSImpactDataSet_DEFINED")
 
-// @f4 0x14006be50
+// @f4 0x14006be50  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSProjectile_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSProjectile {
@@ -664,7 +664,7 @@ bool TESForm_InitItemTT_BGSProjectile(FormReference<BGSProjectile>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSProjectile_DEFINED")
 
-// @f4 0x14006bed0
+// @f4 0x14006bed0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESEffectShader_DEFINED")
 namespace ns_TESForm_InitItemTT_TESEffectShader {
@@ -702,7 +702,7 @@ bool TESForm_InitItemTT_TESEffectShader(FormReference<TESEffectShader>& apData, 
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESEffectShader_DEFINED")
 
-// @f4 0x14006bf50
+// @f4 0x14006bf50  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_ctor {
 class BGSDualCastData;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -725,7 +725,7 @@ ConcreteFormFactory<BGSDualCastData, 133>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_ctor
 
-// @f4 0x14006bf80
+// @f4 0x14006bf80  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_ctor {
 class BGSDualCastData;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -754,7 +754,7 @@ ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::ConcreteObjectFormFactor
 {}
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_ctor
 
-// @f4 0x14006bfe0
+// @f4 0x14006bfe0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_dtor {
 class BGSDualCastData;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -808,7 +808,7 @@ ConcreteObjectFormFactory<BGSDualCastData, 133, 95, 2>::~ConcreteObjectFormFacto
 {}
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_dtor
 
-// @f4 0x14006c040
+// @f4 0x14006c040  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSArtObject_operator_call {
 class BGSArtObject : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -821,7 +821,7 @@ BGSArtObject* LookupArtObject(void* context, const uint32_t* auiID)
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSArtObject_operator_call
 
-// @f4 0x14006c070
+// @f4 0x14006c070  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSExplosion_operator_call {
 class BGSExplosion : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -834,7 +834,7 @@ BGSExplosion* LookupExplosionForm(void* context, const uint32_t* auiID)
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSExplosion_operator_call
 
-// @f4 0x14006c0a0
+// @f4 0x14006c0a0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSImpactDataSet_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -846,7 +846,7 @@ BGSImpactDataSet* LookupImpactDataSet(void* context, const uint32_t* auiID)
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSImpactDataSet_operator_call
 
-// @f4 0x14006c0d0
+// @f4 0x14006c0d0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSProjectile_operator_call {
 class BGSProjectile : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -859,7 +859,7 @@ BGSProjectile* LookupProjectileForm(void* context, const uint32_t* auiID)
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSProjectile_operator_call
 
-// @f4 0x14006c100
+// @f4 0x14006c100  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESEffectShader_operator_call {
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -965,7 +965,7 @@ BGSDualCastData* BGSDualCastData_scalar_deleting_dtor(BGSDualCastData* self, uin
 }
 }   // namespace ns_BGSDualCastData_scalar_deleting_dtor
 
-// @f4 0x14006c310
+// @f4 0x14006c310  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -977,7 +977,7 @@ ENUM_FORM_ID GetBGSDualCastDataFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormID
 
-// @f4 0x14006c320
+// @f4 0x14006c320  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName {
 struct Object
 {
@@ -992,7 +992,7 @@ uint64_t ConcreteFormFactory_BGSDualCastData_133_GetFormName(const Object* objec
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName
 
-// @f4 0x14006c330
+// @f4 0x14006c330  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1002,7 +1002,7 @@ OBJECT_CATEGORY_TYPE GetBGSDualCastDataFactoryObjectCategory(const IFormFactory*
     return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
 }
 
-// @f4 0x14006c340
+// @f4 0x14006c340  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName {
 struct Object
 {
@@ -1017,7 +1017,7 @@ uint64_t ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName(const 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName
 
-// @f4 0x14006c350
+// @f4 0x14006c350  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1029,21 +1029,21 @@ OBJECT_TYPE GetBGSDualCastDataFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectType
 
-// @f4 0x14006c360
+// @f4 0x14006c360  shared/tesforms/objects/TESObject.h:100
 // Always false (a trivial override).
 bool TESObject_IsAutoCalc()
 {
     return false;
 }
 
-// @f4 0x14006c370
+// @f4 0x14006c370  shared/formcomponents/TESForm.h:655
 // Always false (a trivial override).
 bool TESForm_IsMagicItem()
 {
     return false;
 }
 
-// @f4 0x1429a3010
+// @f4 0x1429a3010  shared/magic/BGSDualCastData.cpp:42
 extern void* sDualCastDataFactory;
 extern void* ConcreteObjectFormFactory_BGSDualCastData_133_95_2_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

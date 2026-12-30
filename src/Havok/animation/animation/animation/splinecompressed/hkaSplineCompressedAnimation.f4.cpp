@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141ec3d90
+// @f4 0x141ec3d90  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:46
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_isOk {
 extern hkBool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization(int);
 extern hkBool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization(int);
@@ -73,7 +73,7 @@ hkBool hkaSplineCompressedAnimation::TrackCompressionParams::isOk() const {
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_isOk
 
-// @f4 0x141ec5480
+// @f4 0x141ec5480  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:26
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaSplineCompressedAnimation_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

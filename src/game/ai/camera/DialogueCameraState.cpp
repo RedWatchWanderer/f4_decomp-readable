@@ -43,7 +43,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140838f30
+// @f4 0x140838f30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -63,7 +63,7 @@ bool DialogueCameraState_lambda_3917b636_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_DialogueCameraState_lambda_3917b636_operator_call
 
-// @f4 0x140838f80
+// @f4 0x140838f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueCameraState_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool DialogueCameraState_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_DialogueCameraState_lambda_4b841932_operator_call
 
-// @f4 0x140838fd0
+// @f4 0x140838fd0  game/ai/camera/DialogueCameraState.cpp:140
 namespace ns_DialogueCameraState_ctor {
 extern uint8_t DialogueCameraState_vftable;
 extern uint8_t bDialgoueCameraPlayShootCameras_uValue_str;
@@ -134,7 +134,7 @@ uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiI
 }
 }   // namespace ns_DialogueCameraState_ctor
 
-// @f4 0x140839130
+// @f4 0x140839130  game/ai/camera/DialogueCameraState.cpp:145
 namespace ns_DialogueCameraState_dtor {
 // Vftables installed at each stage of the destructor chain.  // src: PDB 1.10.155
 extern "C" const unsigned char DialogueCameraState_vftable[]; // DialogueCameraState
@@ -280,7 +280,7 @@ void DialogueCameraState_dtor(DialogueCameraState* self)
 }
 }   // namespace ns_DialogueCameraState_dtor
 
-// @f4 0x1408392e0
+// @f4 0x1408392e0  game/ai/camera/DialogueCameraState.cpp:151
 namespace ns_DialogueCameraState_Begin {
 
 
@@ -400,7 +400,7 @@ void DialogueCameraState::Begin() {
 }
 }   // namespace ns_DialogueCameraState_Begin
 
-// @f4 0x1408394d0
+// @f4 0x1408394d0  game/ai/camera/DialogueCameraState.cpp:205
 namespace ns_DialogueCameraState_End {
 void  DialogueMenuUtils_SetInDialogueCameraMode(void* unused);
 void* HUDMode_QDialogueCameraMode();
@@ -450,7 +450,7 @@ void DialogueCameraState::End()
 }
 }   // namespace ns_DialogueCameraState_End
 
-// @f4 0x14083a700
+// @f4 0x14083a700  game/ai/camera/DialogueCameraState.cpp:1187
 namespace ns_DialogueCameraState_ShouldHandleEvent {
 class DialogueCameraState;
 struct InputEvent;
@@ -572,7 +572,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
 }
 }   // namespace ns_DialogueCameraState_ShouldHandleEvent
 
-// @f4 0x14083abc0
+// @f4 0x14083abc0  game/ai/camera/DialogueCameraState.cpp:1275
 namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent {
 
 struct DialogueCameraManager;
@@ -603,7 +603,7 @@ void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
 }
 }   // namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent
 
-// @f4 0x14083b040
+// @f4 0x14083b040  game/ai/camera/DialogueCameraState.cpp:1076
 // src: reasoned name. An object with a position at +0x200.
 class PositionedObject {
 public:
@@ -619,7 +619,7 @@ void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* out) const
     *out = position;
 }
 
-// @f4 0x14083b070
+// @f4 0x14083b070  game/ai/camera/DialogueCameraState.cpp:1085
 namespace ns_DialogueCameraState_SetCameraRotation {
 // src: reasoned name. The fields this function touches.
 struct DialogueCameraState {
@@ -639,7 +639,7 @@ void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float af
 }
 }   // namespace ns_DialogueCameraState_SetCameraRotation
 
-// @f4 0x14083b090
+// @f4 0x14083b090  game/ai/camera/DialogueCameraState.cpp:1092
 // src: reasoned name. An object whose position at +0x200 is set from a point.
 class PositionedTarget {
 public:
@@ -655,7 +655,7 @@ void PositionedTarget::DialogueCameraState_SetCameraTranslation(const NiPoint3& 
     position = point;
 }
 
-// @f4 0x14083b0c0
+// @f4 0x14083b0c0  game/ai/camera/DialogueCameraState.cpp:1099
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class HandleRefObject {
 public:
@@ -697,7 +697,7 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
     }
 }
 
-// @f4 0x14083b110
+// @f4 0x14083b110  game/ai/camera/DialogueCameraState.cpp:1129
 namespace ns_DialogueCameraState_SetPlayOpening {
 // src: reasoned name. The fields this function touches.
 struct DialogueCameraState {
@@ -717,7 +717,7 @@ void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 }
 }   // namespace ns_DialogueCameraState_SetPlayOpening
 
-// @f4 0x14083b130
+// @f4 0x14083b130  game/ai/camera/DialogueCameraState.cpp:1137
 // src: reasoned name. An object with a uint8_t field at +0x21b.
 struct FieldHolder_u8_21b {
     char unk00[0x21b];
@@ -730,7 +730,7 @@ void DialogueCameraState_SetEnteredFrom1stP(FieldHolder_u8_21b* holder, uint8_t 
     holder->field = value;
 }
 
-// @f4 0x14083b140
+// @f4 0x14083b140  game/ai/camera/DialogueCameraState.cpp:1144
 // src: reasoned name. An object with a uint8_t field at +0x21c.
 struct FieldHolder_u8_21c {
     char unk00[0x21c];
@@ -743,7 +743,7 @@ void DialogueCameraState_SetAllow1stP(FieldHolder_u8_21c* holder, uint8_t value)
     holder->field = value;
 }
 
-// @f4 0x14083b150
+// @f4 0x14083b150  game/ai/camera/DialogueCameraState.cpp:1153
 namespace ns_DialogueCameraState_PlayEventCamera_BSSimpleList {
 
 class BGSCameraShot
@@ -889,7 +889,7 @@ void DialogueCameraState::PlayEventCamera(BSSimpleList<BGSCameraShot*>* apCamera
 }
 }   // namespace ns_DialogueCameraState_PlayEventCamera_BSSimpleList
 
-// @f4 0x14083b210
+// @f4 0x14083b210  game/ai/camera/DialogueCameraState.cpp:1174
 namespace ns_DialogueCameraState_PlayEventCamera {
 // src: PC_PDB_2019 0x14083b210
 // The dialogue camera state starts playing an event camera: it takes the shot,
@@ -983,7 +983,7 @@ void DialogueCameraState::PlayEventCamera(BGSCameraShot* apCamera, TESObjectREFR
 }
 }   // namespace ns_DialogueCameraState_PlayEventCamera
 
-// @f4 0x14083b310
+// @f4 0x14083b310  game/ai/camera/DialogueCameraState.cpp:964
 namespace ns_DialogueCameraState_CheckClearData {
 extern unsigned char bDelayClearData;
 void DialogueCameraState_ClearData();
@@ -998,7 +998,7 @@ void DialogueCameraState_CheckClearData()
 }
 }   // namespace ns_DialogueCameraState_CheckClearData
 
-// @f4 0x14083b340
+// @f4 0x14083b340  game/ai/camera/DialogueCameraState.cpp:1598
 namespace ns_DialogueCameraState_ForceBackToLastSpeaker {
 struct ParentedRecord;
 char* ParentedRecord_GetRootBlock(ParentedRecord* record) throw();
@@ -1149,7 +1149,7 @@ void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t aiFormID)
 }
 }   // namespace ns_DialogueCameraState_ForceBackToLastSpeaker
 
-// @f4 0x14083b3f0
+// @f4 0x14083b3f0  game/ai/camera/DialogueCameraState.cpp:1629
 namespace ns_DialogueCameraState_SaveGame {
 class DialogueCameraState;
 // Forward declarations (not in shared headers yet, flagged Q5)
@@ -1188,7 +1188,7 @@ void __fastcall DialogueCameraState_SaveGame(DialogueCameraState* pDialogueCamer
 }
 }   // namespace ns_DialogueCameraState_SaveGame
 
-// @f4 0x14083b450
+// @f4 0x14083b450  game/ai/camera/DialogueCameraState.cpp:1637
 namespace ns_DialogueCameraState_LoadGame {
 extern "C" void ThirdPersonState_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* a, uint32_t b, uint32_t c);
@@ -1209,7 +1209,7 @@ extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* apLoadGameBuffer)
 }
 }   // namespace ns_DialogueCameraState_LoadGame
 
-// @f4 0x14083b4a0
+// @f4 0x14083b4a0  game/ai/camera/DialogueCameraState.cpp:1646
 // src: reasoned name. An object torn down in two steps.
 class TwoStepObject {
 public:
@@ -1225,7 +1225,7 @@ void TwoStepObject::DialogueCameraState_Revert()
     DialogueCameraState_ClearData();
 }
 
-// @f4 0x14083b4d0
+// @f4 0x14083b4d0  game/ai/camera/DialogueCameraState.cpp:1309
 namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
 class TESObjectREFR;
 struct ReferenceMethods {
@@ -1342,7 +1342,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
 }
 }   // namespace ns_DialogueCameraState_SetCameraLocationAndTarget
 
-// @f4 0x14083b800
+// @f4 0x14083b800  game/ai/camera/DialogueCameraState.cpp:735
 namespace ns_DialogueCameraState_UseNextCamera {
 
 
@@ -1533,7 +1533,7 @@ rememberShot:
 }
 }   // namespace ns_DialogueCameraState_UseNextCamera
 
-// @f4 0x14083bb00
+// @f4 0x14083bb00  game/ai/camera/DialogueCameraState.cpp:911
 namespace ns_DialogueCameraState_FindNewCameraList {
 
 
@@ -1803,7 +1803,7 @@ bool DialogueCameraState::FindNewCameraList()
 }
 }   // namespace ns_DialogueCameraState_FindNewCameraList
 
-// @f4 0x14083be80
+// @f4 0x14083be80  game/ai/camera/DialogueCameraState.cpp:947
 namespace ns_DialogueCameraState_ClearCurrentCamera {
 class ReleasedTarget;
 
@@ -1836,7 +1836,7 @@ void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 }
 }   // namespace ns_DialogueCameraState_ClearCurrentCamera
 
-// @f4 0x14083bee0
+// @f4 0x14083bee0  game/ai/camera/DialogueCameraState.cpp:974
 namespace ns_DialogueCameraState_ClearData {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1966,7 +1966,7 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
 }
 }   // namespace ns_DialogueCameraState_ClearData
 
-// @f4 0x14083c1c0
+// @f4 0x14083c1c0  game/ai/camera/DialogueCameraState.cpp:1027
 struct Node { char pad[0x24]; uint32_t flags; };
 struct Inner { char pad[0x58]; void* handle; };
 
@@ -2000,7 +2000,7 @@ void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
     }
 }
 
-// @f4 0x14083c380
+// @f4 0x14083c380  game/ai/camera/DialogueCameraState.cpp:1290
 namespace ns_DialogueCameraState_UpdatePlayerInput {
 
 // src: reasoned name
@@ -2046,7 +2046,7 @@ void DialogueCameraState_UpdatePlayerInput(Actor* self)
 }
 }   // namespace ns_DialogueCameraState_UpdatePlayerInput
 
-// @f4 0x14083ce70
+// @f4 0x14083ce70  game/ai/AIProcess.h:1380
 namespace ns_DialogueCameraState_lambda_e5903311_operator_call {
 class VisitedItem;
 
@@ -2060,7 +2060,7 @@ uint32_t DialogueCameraState_lambda_e5903311_operator_call(VisitedItem* const& i
 }
 }   // namespace ns_DialogueCameraState_lambda_e5903311_operator_call
 
-// @f4 0x14083cea0
+// @f4 0x14083cea0  game/ai/AIProcess.h:1395
 namespace ns_DialogueCameraState_lambda_c6182fc8_operator_call {
 class VisitedItem;
 
@@ -2074,7 +2074,7 @@ uint32_t DialogueCameraState_lambda_c6182fc8_operator_call(VisitedItem* const& i
 }
 }   // namespace ns_DialogueCameraState_lambda_c6182fc8_operator_call
 
-// @f4 0x14083cec0
+// @f4 0x14083cec0  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -2101,7 +2101,7 @@ uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotS
     return 1;
 }
 
-// @f4 0x14083cef0
+// @f4 0x14083cef0  shared/tesforms/character/BGSBaseAlias.h:166
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -2113,7 +2113,7 @@ uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* obj
     return 1;
 }
 
-// @f4 0x14083cf30
+// @f4 0x14083cf30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_254be112_operator_call {
 class RegistryItem;
 
@@ -2133,7 +2133,7 @@ bool DialogueCameraState_lambda_254be112_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_DialogueCameraState_lambda_254be112_operator_call
 
-// @f4 0x14083cfb0
+// @f4 0x14083cfb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_1daed4a8_operator_call {
 class RegistryItem;
 
@@ -2153,7 +2153,7 @@ bool DialogueCameraState_lambda_1daed4a8_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_DialogueCameraState_lambda_1daed4a8_operator_call
 
-// @f4 0x14083d060
+// @f4 0x14083d060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueCameraState_lambda_18948491_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2165,7 +2165,7 @@ bool DialogueCameraState_lambda_18948491_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_DialogueCameraState_lambda_18948491_operator_call
 
-// @f4 0x14083d080
+// @f4 0x14083d080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueCameraState_lambda_18948491_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2179,7 +2179,7 @@ bool DialogueCameraState_lambda_18948491_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_DialogueCameraState_lambda_18948491_helper_func_cdecl
 
-// @f4 0x14083d0d0
+// @f4 0x14083d0d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueCameraState_lambda_6ba8fdd5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2199,7 +2199,7 @@ bool DialogueCameraState_lambda_6ba8fdd5_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_DialogueCameraState_lambda_6ba8fdd5_operator_call
 
-// @f4 0x14083d120
+// @f4 0x14083d120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl {
 // DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl: visitor body. Queues the visited object with the manager when its state bits
 // (28-30) say state 1 or 2. Returns true to keep visiting.
@@ -2239,7 +2239,7 @@ bool DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl(StatefulObject** aHan
 }
 }   // namespace ns_DialogueCameraState_lambda_6ba8fdd5_helper_func_cdecl
 
-// @f4 0x14083d1e0
+// @f4 0x14083d1e0  game/ai/AIProcess.h:1441
 namespace ns_DialogueCameraState_lambda_aa89d414_operator_call {
 struct Target;
 
@@ -2260,7 +2260,7 @@ int DialogueCameraState_lambda_aa89d414_operator_call(TypeMatcher* matcher, Form
 }
 }   // namespace ns_DialogueCameraState_lambda_aa89d414_operator_call
 
-// @f4 0x14083d220
+// @f4 0x14083d220  game/ai/AIProcess.h:1453
 namespace ns_DialogueCameraState_lambda_ff38ce62_operator_call {
 class VisitedItem;
 
@@ -2275,7 +2275,7 @@ uint32_t DialogueCameraState_lambda_ff38ce62_operator_call(VisitedItem* const* c
 }
 }   // namespace ns_DialogueCameraState_lambda_ff38ce62_operator_call
 
-// @f4 0x14083d260
+// @f4 0x14083d260  game/ai/AIProcess.h:1441
 namespace ns_DialogueCameraState_lambda_85c25bac_operator_call {
 struct Target;
 
@@ -2296,7 +2296,7 @@ int DialogueCameraState_lambda_85c25bac_operator_call(TypeMatcher* matcher, Form
 }
 }   // namespace ns_DialogueCameraState_lambda_85c25bac_operator_call
 
-// @f4 0x14083d2a0
+// @f4 0x14083d2a0  game/ai/camera/ThirdPersonState.h:28
 namespace ns_ThirdPersonState_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* ThirdPersonState_vftable;
@@ -2329,7 +2329,7 @@ extern "C" void ThirdPersonState_dtor(ThirdPersonState* self)
 }
 }   // namespace ns_ThirdPersonState_dtor
 
-// @f4 0x14083d2f0
+// @f4 0x14083d2f0  bsmain/bspointerhandlesmartpointer.h:94
 namespace ns_BSPointerHandleSmartPointer_operator_assign_TESObjectREFR_NiPointer {
 class NiRefObject
 {
@@ -2450,7 +2450,7 @@ void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2
 }
 }   // namespace ns_ThirdPersonState_scalar_deleting_dtor
 
-// @f4 0x14083d480
+// @f4 0x14083d480  bsdevices/UserEventDefines.h:105
 namespace ns_UserEvents_QBack {
 extern int UserEvents_QBack_local_static_guard;
 extern unsigned char UserEvents_QBack_BackStr[];
@@ -2470,7 +2470,7 @@ void* UserEvents_QBack()
 }
 }   // namespace ns_UserEvents_QBack
 
-// @f4 0x14083d4f0
+// @f4 0x14083d4f0  bsdevices/UserEventDefines.h:124
 namespace ns_UserEvents_QForward {
 extern int UserEvents_QForward_local_static_guard;
 extern unsigned char UserEvents_QForward_ForwardStr[];
@@ -2490,7 +2490,7 @@ void* UserEvents_QForward()
 }
 }   // namespace ns_UserEvents_QForward
 
-// @f4 0x14083d5a0
+// @f4 0x14083d5a0  bsdevices/UserEventDefines.h:130
 
 extern FixedString UserEvents_QLook_LookStr;
 extern uint32_t UserEvents_QLook_local_static_guard;
@@ -2510,7 +2510,7 @@ const FixedString* UserEvents_QLook()
     return &UserEvents_QLook_LookStr;
 }
 
-// @f4 0x14083d630
+// @f4 0x14083d630  bsdevices/UserEventDefines.h:136
 namespace ns_UserEvents_QMove {
 extern int UserEvents_QMove_local_static_guard;
 extern unsigned char UserEvents_QMove_MoveStr[];
@@ -2530,7 +2530,7 @@ void* UserEvents_QMove()
 }
 }   // namespace ns_UserEvents_QMove
 
-// @f4 0x14083d6b0
+// @f4 0x14083d6b0  bsdevices/UserEventDefines.h:207
 namespace ns_UserEvents_QStrafeLeft {
 extern int UserEvents_QStrafeLeft_local_static_guard;
 extern unsigned char UserEvents_QStrafeLeft_StrafeLeftStr[];
@@ -2550,7 +2550,7 @@ void* UserEvents_QStrafeLeft()
 }
 }   // namespace ns_UserEvents_QStrafeLeft
 
-// @f4 0x14083d710
+// @f4 0x14083d710  bsdevices/UserEventDefines.h:208
 namespace ns_UserEvents_QStrafeRight {
 extern int UserEvents_QStrafeRight_local_static_guard;
 extern unsigned char UserEvents_QStrafeRight_StrafeRightStr[];
@@ -2570,7 +2570,7 @@ void* UserEvents_QStrafeRight()
 }
 }   // namespace ns_UserEvents_QStrafeRight
 
-// @f4 0x14083d780
+// @f4 0x14083d780  bsdevices/UserEventDefines.h:210
 namespace ns_UserEvents_QTogglePOV {
 extern int UserEvents_QTogglePOV_local_static_guard;
 extern unsigned char UserEvents_QTogglePOV_TogglePOVStr[];
@@ -2590,7 +2590,7 @@ void* UserEvents_QTogglePOV()
 }
 }   // namespace ns_UserEvents_QTogglePOV
 
-// @f4 0x142a6eb40
+// @f4 0x142a6eb40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState();
@@ -2610,7 +2610,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueCameraState
 
-// @f4 0x142a6eb70
+// @f4 0x142a6eb70  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2619,7 +2619,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a6eb80
+// @f4 0x142a6eb80  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2633,7 +2633,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a6ebd0
+// @f4 0x142a6ebd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2645,7 +2645,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCamer
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState
 
-// @f4 0x142a6ebe0
+// @f4 0x142a6ebe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState;
 void* atexit_atonexit(void*);
@@ -2655,7 +2655,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Dialog
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState
 
-// @f4 0x142a6ebf0
+// @f4 0x142a6ebf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2667,7 +2667,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCamera
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCameraState
 
-// @f4 0x142a6ec00
+// @f4 0x142a6ec00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2679,7 +2679,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState
 
-// @f4 0x142a6ec10
+// @f4 0x142a6ec10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2691,7 +2691,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraSt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraState
 
-// @f4 0x142a6ec20
+// @f4 0x142a6ec20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2703,7 +2703,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState
 
-// @f4 0x142a6ec30
+// @f4 0x142a6ec30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DialogueCameraState {
 extern float DEG_1_DialogueCameraState;
 extern float DEG_15_DialogueCameraState;
@@ -2715,7 +2715,7 @@ void init_DEG_15_DialogueCameraState()
 }
 }   // namespace ns_init_DEG_15_DialogueCameraState
 
-// @f4 0x142a6ec50
+// @f4 0x142a6ec50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DialogueCameraState {
 extern float DEG_TO_RAD_DialogueCameraState;
 extern float DEG_1_DialogueCameraState;
@@ -2726,7 +2726,7 @@ void init_DEG_1_DialogueCameraState()
 }
 }   // namespace ns_init_DEG_1_DialogueCameraState
 
-// @f4 0x142a6ec70
+// @f4 0x142a6ec70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DialogueCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2735,7 +2735,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueCameraState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueCameraState, 0);
 }
 
-// @f4 0x142a6ee00
+// @f4 0x142a6ee00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueCameraState {
 extern float fHk2BSScaleSC_DialogueCameraState;
 extern float fBS2HkScaleSC_DialogueCameraState;
@@ -2747,7 +2747,7 @@ void init_bhkConvert_fBS2HkScaleSC_DialogueCameraState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueCameraState
 
-// @f4 0x142a6f590
+// @f4 0x142a6f590  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueCameraState {
 extern float DEG_15_DialogueCameraState;
 extern float fMaxAngleToConsiderForwardC_DialogueCameraState;
@@ -2758,7 +2758,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueCameraState
 
-// @f4 0x142a6f5b0
+// @f4 0x142a6f5b0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DialogueCameraState {
 extern float DEG_15_DialogueCameraState;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_DialogueCameraState;
@@ -2769,7 +2769,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DialogueCameraState
 
-// @f4 0x142a6f5d0
+// @f4 0x142a6f5d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DialogueCameraState {
 extern float DEG_1_DialogueCameraState;
 extern float fSmallAngleS_DialogueCameraState;
@@ -2780,7 +2780,7 @@ void init_Movement_Constants_fSmallAngleS_DialogueCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DialogueCameraState
 
-// @f4 0x142a6f5f0
+// @f4 0x142a6f5f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueCameraState {
 extern float DEG_1_DialogueCameraState;
 extern float fSmallAngleSpeedS_DialogueCameraState;
@@ -2791,7 +2791,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DialogueCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueCameraState
 
-// @f4 0x142a6f610
+// @f4 0x142a6f610  game/ai/camera/DialogueCameraState.cpp:89
 namespace ns_init_spInputLayer_DialogueCameraState {
 void atexit_spInputLayer_DialogueCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -2803,7 +2803,7 @@ void init_spInputLayer_DialogueCameraState()
 }
 }   // namespace ns_init_spInputLayer_DialogueCameraState
 
-// @f4 0x142a6f620
+// @f4 0x142a6f620  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DialogueCameraState {
 extern float fBS2HkScaleSC_DialogueCameraState;
 extern float vBS2HkScaleSC_DialogueCameraState;
@@ -2819,7 +2819,7 @@ void init_bhkConvert_vBS2HkScaleSC_DialogueCameraState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DialogueCameraState
 
-// @f4 0x142a6f650
+// @f4 0x142a6f650  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueCameraState {
 extern float fHk2BSScaleSC_DialogueCameraState;
 extern float vHk2BSScaleSC_DialogueCameraState;

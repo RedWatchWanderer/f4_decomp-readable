@@ -11,7 +11,7 @@
 #include "shared/TESLeveledList.h"
 #include "TESForm.h"
 
-// @f4 0x1413f3660
+// @f4 0x1413f3660  game/script/bindings/BGSTESLevSpellBindings.cpp:28
 namespace ns_GameScript_mem_LeveledSpell_AddForm {
 namespace BSScript
 {
@@ -91,7 +91,7 @@ void mem_LeveledSpell_AddForm(BSScript::IVirtualMachine* apVM, unsigned int auiS
 }
 }   // namespace ns_GameScript_mem_LeveledSpell_AddForm
 
-// @f4 0x1413f3760
+// @f4 0x1413f3760  game/script/bindings/BGSTESLevSpellBindings.cpp:44
 // Registers form type 0x55 under the name "LeveledSpell" with the captured registry.
 
 class TypeRegistry
@@ -119,7 +119,7 @@ void RegisterLeveledSpell::GameScript_BindTESLevSpellTypeToScript()
 	registry->Register(0x55, "LeveledSpell");
 }
 
-// @f4 0x1413f38f0
+// @f4 0x1413f38f0  game/script/bindings/BGSTESLevSpellBindings.cpp:54
 #pragma push_macro("F4_LEVELED_LIST_DECL")
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
@@ -132,7 +132,7 @@ void GameScript_BindTESLevSpellToScript_mem_LeveledSpell_Revert_LeveledSpell_Rev
 }
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
-// @f4 0x1413f3900
+// @f4 0x1413f3900  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESLevSpell_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -227,7 +227,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell(void* apArg1, in
 }
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell
 
-// @f4 0x1413f3b80
+// @f4 0x1413f3b80  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -314,7 +314,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(ItemSource* arSel
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell
 
-// @f4 0x1413f3c60
+// @f4 0x1413f3c60  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -402,7 +402,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(ItemSource* arSel
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell
 
-// @f4 0x1413f3d60
+// @f4 0x1413f3d60  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESLevSpell_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -438,7 +438,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevSpell_ExtractFromVariable
 
-// @f4 0x1413f3e20
+// @f4 0x1413f3e20  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -451,7 +451,7 @@ bool BSScript_NativeFunction0_TESLevSpell_void_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413f3e30
+// @f4 0x1413f3e30  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
 class TESFile {
 public:
@@ -468,7 +468,7 @@ bool TESFile::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_Has
     return handle != 0;
 }
 
-// @f4 0x1413f3e40
+// @f4 0x1413f3e40  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevSpell_IsValid();
@@ -481,7 +481,7 @@ bool NiObject::BSScript_SelfTraits_TESLevSpell_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f3e50
+// @f4 0x1413f3e50  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESLevSpell_void_MarshallAndDispatch {
 class TESLevSpell;
 
@@ -548,7 +548,7 @@ template bool NativeFunction0<TESLevSpell, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESLevSpell_void_MarshallAndDispatch
 
-// @f4 0x1413f3eb0
+// @f4 0x1413f3eb0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell {
 class TESForm;
 class TESLevSpell;
@@ -627,7 +627,7 @@ bool BSScript::NativeFunction2<TESLevSpell, void, TESForm*, unsigned int>::Marsh
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell
 
-// @f4 0x1413f3fa0
+// @f4 0x1413f3fa0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESLevSpell_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -657,7 +657,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevSpell_TypeMatches
 
-// @f4 0x142adb020
+// @f4 0x142adb020  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings {
 class BSFixedString;
 
@@ -673,7 +673,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings
 
-// @f4 0x142adb050
+// @f4 0x142adb050  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevSpellBindings[];
@@ -688,7 +688,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings
 
-// @f4 0x142adb080
+// @f4 0x142adb080  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevSpellBindings {
 class BSFixedString;
 
@@ -704,7 +704,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESLevSpellBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevSpellBindings
 
-// @f4 0x142adb0b0
+// @f4 0x142adb0b0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings {
 class BSFixedString;
 
@@ -720,7 +720,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings
 
-// @f4 0x142adb0e0
+// @f4 0x142adb0e0  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -733,7 +733,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings);
 }
 
-// @f4 0x142adb110
+// @f4 0x142adb110  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESLevSpellBindings {
 class BSFixedString;
 

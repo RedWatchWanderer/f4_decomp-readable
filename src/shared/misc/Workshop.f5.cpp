@@ -18,7 +18,7 @@
 #include "types/hkAabb.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140207eb0
+// @f4 0x140207eb0  shared/misc/Workshop.cpp:12876
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Workshop_FinishDestroyItem {
@@ -537,7 +537,7 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140227de0
+// @f4 0x140227de0  shared/tesforms/world/TESObjectCELL.h:798
 namespace ns_TESObjectCELL_ForEachReference_lambda_d1f6400f {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }

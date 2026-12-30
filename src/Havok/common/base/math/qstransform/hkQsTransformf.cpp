@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418711b0
+// @f4 0x1418711b0  Havok/common/base/math/qstransform/hkQsTransformf.cpp:113
 namespace ns_hkQsTransformf_setFromTransformNoScale {
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -36,7 +36,7 @@ void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransf
 }
 }   // namespace ns_hkQsTransformf_setFromTransformNoScale
 
-// @f4 0x1418711f0
+// @f4 0x1418711f0  Havok/common/base/math/qstransform/hkQsTransformf.cpp:120
 struct Vec4 {
     float x;
     float y;
@@ -71,7 +71,7 @@ void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
     *(__m128*)&dst->vec = v;
 }
 
-// @f4 0x141871230
+// @f4 0x141871230  Havok/common/base/math/qstransform/hkQsTransformf.cpp:125
 void hkQsTransformf_set4x4ColumnMajor();
 
 void hkQsTransformf_setFromTransform_hkTransformf(void)
@@ -80,7 +80,7 @@ void hkQsTransformf_setFromTransform_hkTransformf(void)
     return;
 }
 
-// @f4 0x141871240
+// @f4 0x141871240  Havok/common/base/math/qstransform/hkQsTransformf.cpp:133
 // src: PC_PDB_2019 0x141871240
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 // src: PC_PDB_2019 0x141871240
@@ -93,7 +93,7 @@ void hkQsTransformf_setFromTransform_hkQTransformf(void* dst, const float* src) 
     pDst[2] = g_vectorfConstants_3_m128_f32_0;
 }
 
-// @f4 0x141871260
+// @f4 0x141871260  Havok/common/base/math/qstransform/hkQsTransformf.cpp:140
 void hkQsTransformf_get4x4ColumnMajor();
 
 void hkQsTransformf_copyToTransform(void)
@@ -102,7 +102,7 @@ void hkQsTransformf_copyToTransform(void)
     return;
 }
 
-// @f4 0x141871340
+// @f4 0x141871340  Havok/common/base/math/qstransform/hkQsTransformf.cpp:93
 namespace ns_hkQsTransformf_set4x4ColumnMajor {
 struct hkQsTransformf
 {
@@ -151,7 +151,7 @@ bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* p)
 }
 }   // namespace ns_hkQsTransformf_set4x4ColumnMajor
 
-// @f4 0x1418713a0
+// @f4 0x1418713a0  Havok/common/base/math/qstransform/hkQsTransformf.cpp:103
 namespace ns_hkQsTransformf_set {
 struct hkQsTransformf
 {
@@ -200,7 +200,7 @@ bool hkQsTransformf_set(hkQsTransformf* output, void* m)
 }
 }   // namespace ns_hkQsTransformf_set
 
-// @f4 0x141871400
+// @f4 0x141871400  Havok/common/base/math/qstransform/hkQsTransformf.cpp:146
 namespace ns_hkQsTransformf_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -228,7 +228,7 @@ bool hkQsTransformf::isOk(float epsilon) const
 }
 }   // namespace ns_hkQsTransformf_isOk
 
-// @f4 0x141871470
+// @f4 0x141871470  Havok/common/base/math/qstransform/hkQsTransformf.cpp:154
 namespace ns_hkQsTransformf_isApproximatelyEqual {
 
 static __forceinline __m128 absVec(__m128 v)
@@ -265,7 +265,7 @@ bool hkQsTransformf::isApproximatelyEqual(const hkQsTransformf& other, float eps
 }
 }   // namespace ns_hkQsTransformf_isApproximatelyEqual
 
-// @f4 0x141871570
+// @f4 0x141871570  Havok/common/base/math/qstransform/hkQsTransformf.cpp:59
 namespace ns_hkQsTransformf_fastRenormalizeBatch_2 {
 // src: PC_PDB_2019 0x141871570
 
@@ -320,7 +320,7 @@ void hkQsTransformf::fastRenormalizeBatch(hkQsTransformf* poseOut, float weight,
 }
 }   // namespace ns_hkQsTransformf_fastRenormalizeBatch_2
 
-// @f4 0x1418717b0
+// @f4 0x1418717b0  Havok/common/base/math/matrix/hkmatrixdecomposition.inl:11
 extern void hkMatrixDecompositionImpl_float_decomposeMatrix(uint64_t, uint64_t);
 extern void hkMatrix4f_set4x4ColumnMajor(uint64_t, uint64_t);
 

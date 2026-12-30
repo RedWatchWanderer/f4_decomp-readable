@@ -7,7 +7,7 @@
 #include <new>
 #include <float.h>
 
-// @f4 0x14110a630
+// @f4 0x14110a630  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindAllyAttackLocation {
 // An offset into a RangeStream.
 struct RangeStreamRef {
@@ -48,7 +48,7 @@ RangeStreamRef RangeStream::AppendEntry()
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindAllyAttackLocation
 
-// @f4 0x14110a6f0
+// @f4 0x14110a6f0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindHoldPositionAttackLocation {
 // An offset into a RangeStream.
 struct RangeStreamRef {

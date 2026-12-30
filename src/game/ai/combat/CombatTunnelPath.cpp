@@ -43,7 +43,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409b94a0
+// @f4 0x1409b94a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -63,7 +63,7 @@ bool CombatTunnelPath_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatTunnelPath_lambda_3917b636_operator_call
 
-// @f4 0x1409b94f0
+// @f4 0x1409b94f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTunnelPath_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool CombatTunnelPath_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatTunnelPath_lambda_4b841932_operator_call
 
-// @f4 0x1409b9580
+// @f4 0x1409b9580  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatTunnelPath_lambda_0c1d3056_operator_call {
 struct Node
 {
@@ -113,7 +113,7 @@ uint32_t CombatTunnelPath_lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a
 }
 }   // namespace ns_CombatTunnelPath_lambda_0c1d3056_operator_call
 
-// @f4 0x1409b95f0
+// @f4 0x1409b95f0  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatTunnelPath_lambda_ef5766b2_operator_call {
 struct Node
 {
@@ -143,7 +143,7 @@ uint32_t CombatTunnelPath_lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a
 }
 }   // namespace ns_CombatTunnelPath_lambda_ef5766b2_operator_call
 
-// @f4 0x1409b9660
+// @f4 0x1409b9660  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatTunnelPath_lambda_56963371_operator_call {
 struct ConditionOperand
 {
@@ -174,7 +174,7 @@ uint32_t CombatTunnelPath_lambda_56963371_operator_call(const ConditionContext* 
 }
 }   // namespace ns_CombatTunnelPath_lambda_56963371_operator_call
 
-// @f4 0x1409b9720
+// @f4 0x1409b9720  game/ai/combat/CombatTunnelPath.cpp:61
 namespace ns_CombatTunnelPathController_ctor {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatTunnelPathController_vftable[];
@@ -201,7 +201,7 @@ uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
 }
 }   // namespace ns_CombatTunnelPathController_ctor
 
-// @f4 0x1409b9d50
+// @f4 0x1409b9d50  game/ai/combat/CombatTunnelPath.cpp:168
 namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent {
 struct RefCounted
 {
@@ -247,7 +247,7 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
 }
 }   // namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent
 
-// @f4 0x1409b9eb0
+// @f4 0x1409b9eb0  game/ai/combat/CombatTunnelPath.cpp:321
 namespace ns_CombatTunnelPathController_CalculateTunnelCost {
 extern SettingT<GameSettingCollection> fCombatPathingTunnelSearchCostMin;
 extern SettingT<GameSettingCollection> fCombatPathingTunnelSearchCostMax;
@@ -349,7 +349,7 @@ float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest
 }
 }   // namespace ns_CombatTunnelPathController_CalculateTunnelCost
 
-// @f4 0x1409b9f90
+// @f4 0x1409b9f90  game/ai/combat/CombatTunnelPath.cpp:338
 namespace ns_CombatTunnelPathController_SaveGame {
 class CombatPath;
 class Actor;
@@ -554,7 +554,7 @@ void CombatTunnelPathController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 }
 }   // namespace ns_CombatTunnelPathController_SaveGame
 
-// @f4 0x1409ba210
+// @f4 0x1409ba210  game/ai/combat/CombatTunnelPath.cpp:331
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
 extern const char str_CombatTunnelPathController[];
 extern uint32_t CombatTunnelPathController_GetClassType_uiclassType;
@@ -569,7 +569,7 @@ uint32_t CombatTunnelPathController_GetObjectType()
     return CombatTunnelPathController_GetClassType_uiclassType;
 }
 
-// @f4 0x1409bab60
+// @f4 0x1409bab60  game/ai/combat/CombatTunnelPath.cpp:243
 class LookupTable;
 extern LookupTable* tes_2;  // the table looked in
 
@@ -597,7 +597,7 @@ bool CanTunnel(void* key)
     return false;
 }
 
-// @f4 0x1409babb0
+// @f4 0x1409babb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call {
 class RegistryItem;
 
@@ -617,7 +617,7 @@ bool CombatTunnelPath_lambda_8f3d73de_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call
 
-// @f4 0x1409bac30
+// @f4 0x1409bac30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTunnelPath_lambda_a1923cab_operator_call {
 class RegistryItem;
 
@@ -637,7 +637,7 @@ bool CombatTunnelPath_lambda_a1923cab_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatTunnelPath_lambda_a1923cab_operator_call
 
-// @f4 0x1409bacc0
+// @f4 0x1409bacc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTunnelPath_lambda_1c546336_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -649,7 +649,7 @@ bool CombatTunnelPath_lambda_1c546336_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatTunnelPath_lambda_1c546336_operator_call
 
-// @f4 0x1409bace0
+// @f4 0x1409bace0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -659,7 +659,7 @@ bool CombatTunnelPath_lambda_1c546336_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x1409bad30
+// @f4 0x1409bad30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTunnelPath_lambda_e72e52a5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -679,7 +679,7 @@ bool CombatTunnelPath_lambda_e72e52a5_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatTunnelPath_lambda_e72e52a5_operator_call
 
-// @f4 0x1409bad80
+// @f4 0x1409bad80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -699,7 +699,7 @@ bool CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl
 
-// @f4 0x1409bae20
+// @f4 0x1409bae20  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPathController {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(void);
@@ -718,7 +718,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnel
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPathController
 
-// @f4 0x1409bae50
+// @f4 0x1409bae50  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTeleportEvent {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(void);
@@ -737,7 +737,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTe
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTeleportEvent
 
-// @f4 0x1409bae80
+// @f4 0x1409bae80  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController {
 void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
@@ -749,7 +749,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunne
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController
 
-// @f4 0x1409baea0
+// @f4 0x1409baea0  game/ai/combat/combatdelegate.h:88
 void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
@@ -759,7 +759,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathT
     CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(result, apArg2);
 }
 
-// @f4 0x1409baf30
+// @f4 0x1409baf30  game/ai/combat/CombatBlackboard.inl:89
 namespace ns_CombatBlackboard_GetValue_AITimer {
 namespace BSCRC32
 {
@@ -1038,7 +1038,7 @@ AITimer CombatBlackboard::GetValue<AITimer>(const CombatBlackboardKey<AITimer>& 
 }
 }   // namespace ns_CombatBlackboard_GetValue_AITimer
 
-// @f4 0x1409bb070
+// @f4 0x1409bb070  game/ai/combat/CombatBlackboard.inl:38
 namespace ns_CombatBlackboard_Set_AITimer {
 namespace BSCRC32
 {
@@ -1299,7 +1299,7 @@ void CombatBlackboard::Set<AITimer>(const CombatBlackboardKey<AITimer>& arKey, c
 }
 }   // namespace ns_CombatBlackboard_Set_AITimer
 
-// @f4 0x1409bb260
+// @f4 0x1409bb260  game/ai/combat/CombatBlackboard.h:101
 extern float AITimer_fTimer;  // the current game time, in seconds
 
 // src: reasoned name. A value stamped with the time it was taken.
@@ -1319,7 +1319,7 @@ void CombatBlackboard_Set_AITimer_float(void* owner, void* key, const float* val
     CombatBlackboard_Set_AITimer(owner, key, &entry);
 }
 
-// @f4 0x1409bb2b0
+// @f4 0x1409bb2b0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1366,7 +1366,7 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor
 
-// @f4 0x1409bb3a0
+// @f4 0x1409bb3a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController {
 class CombatTunnelPathController;
 
@@ -1424,7 +1424,7 @@ AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ct
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController
 
-// @f4 0x1409bb3f0
+// @f4 0x1409bb3f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1476,7 +1476,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController
 
-// @f4 0x1409bb450
+// @f4 0x1409bb450  game/ai/combat/CombatBlackboard.inl:513
 namespace ns_CombatBlackboardKey_AITimer_ctor {
 extern void* CombatBlackboardKey_AITimer_vftable[];  // the vtable of CombatBlackboardKey<AITimer> (src: RTTI)
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
@@ -1506,7 +1506,7 @@ CombatBlackboardKeyView_AITimer* CombatBlackboardKey_AITimer_ctor(CombatBlackboa
 }
 }   // namespace ns_CombatBlackboardKey_AITimer_ctor
 
-// @f4 0x1409bb4c0
+// @f4 0x1409bb4c0  game/ai/combat/CombatBlackboard.h:54
 namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_ctor {
 extern char CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_vftable;
 
@@ -1521,7 +1521,7 @@ VtableObject* CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_ctor(Vta
 }
 }   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_ctor
 
-// @f4 0x1409bb4f0
+// @f4 0x1409bb4f0  game/ai/combat/combatdelegate.h:87
 namespace ns_CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor {
 struct Object;
 
@@ -1793,7 +1793,7 @@ void* CombatTunnelPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_CombatTunnelPathController_scalar_deleting_dtor
 
-// @f4 0x1409bb900
+// @f4 0x1409bb900  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -1919,7 +1919,7 @@ CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase
 }
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create
 
-// @f4 0x1409bb9a0
+// @f4 0x1409bb9a0  game/ai/combat/CombatBlackboard.h:58
 // src: reasoned name. A pointer-sized item.
 struct PlacedPointerItem {
     void* value;
@@ -1932,7 +1932,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
     new (slot) PlacedPointerItem(*value);
 }
 
-// @f4 0x1409bb9b0
+// @f4 0x1409bb9b0  game/ai/combat/CombatBlackboard.h:57
 // src: reasoned name. A pair of float bounds.
 struct FloatBounds {
     float low;   // 00
@@ -1949,7 +1949,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
     }
 }
 
-// @f4 0x1409bb9d0
+// @f4 0x1409bb9d0  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -1960,25 +1960,25 @@ void ObjectDeleter::BSTDerivedCreator_CombatTunnelPathController_CombatObjectBas
     delete object;
 }
 
-// @f4 0x1409bb9f0
+// @f4 0x1409bb9f0  game/ai/combat/CombatBlackboard.h:59
 // Does nothing (an empty override or callback).
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_DestroyObject()
 {
 }
 
-// @f4 0x1409bba00
+// @f4 0x1409bba00  game/ai/combat/CombatPath.h:660
 // Does nothing (an empty override or callback).
 void CombatPathController_Fail()
 {
 }
 
-// @f4 0x1409bba10
+// @f4 0x1409bba10  game/ai/combat/CombatPath.h:659
 // Does nothing (an empty override or callback).
 void CombatPathController_Finish()
 {
 }
 
-// @f4 0x1409bba20
+// @f4 0x1409bba20  game/ai/combat/CombatEvent.h:30
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -1991,7 +1991,7 @@ uint32_t CombatEvent::GenerateClassType(const char* name)
 }
 
 
-// @f4 0x1409bba50
+// @f4 0x1409bba50  game/ai/combat/CombatPathUtilities.h:287
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType {
 extern uint32_t CombatPathMovementMessageEvent_local_static_guard;
 extern uint32_t CombatPathTeleportEvent_GetClassType_local_static_guard;
@@ -2035,7 +2035,7 @@ uint32_t CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType()
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType
 
-// @f4 0x1409bbae0
+// @f4 0x1409bbae0  game/ai/combat/CombatEvents.h:127
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 extern uint32_t CombatPathTeleportEvent_GetClassType_local_static_guard;  // initialization flags of the cached id below (bit 0 once computed)
@@ -2054,7 +2054,7 @@ uint32_t CombatPathTeleportEvent_GetClassType()
     return CombatPathTeleportEvent_GetClassType_uiType;
 }
 
-// @f4 0x1409bbb30
+// @f4 0x1409bbb30  game/ai/combat/CombatTunnelPath.h:78
 namespace ns_CombatTunnelPathController_GetClassType {
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
 extern const char str_CombatTunnelPathController[];
@@ -2071,20 +2071,20 @@ uint32_t CombatTunnelPathController_GetClassType()
 }
 }   // namespace ns_CombatTunnelPathController_GetClassType
 
-// @f4 0x1409bbb70
+// @f4 0x1409bbb70  game/ai/combat/CombatBlackboard.h:56
 // Returns the fixed value 0x8; what the value means is not known yet.
 int CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_GetObjectSize()
 {
     return 0x8;
 }
 
-// @f4 0x1409bbb80
+// @f4 0x1409bbb80  game/ai/combat/CombatPath.h:656
 // Does nothing (an empty override or callback).
 void CombatPathController_Init()
 {
 }
 
-// @f4 0x1409bbbb0
+// @f4 0x1409bbbb0  bspathfinding/BSPathingNode.h:258
 struct BSPathingNode
 {
     uint32_t BSPathingNode_IsWaypointNode() const;
@@ -2100,7 +2100,7 @@ uint32_t BSPathingNode::BSPathingNode_IsWaypointNode() const
     return flag;
 }
 
-// @f4 0x1409bbbc0
+// @f4 0x1409bbbc0  game/ai/combat/CombatBlackboard.inl:488
 void AITimer_LoadGame(void*, void*, void*);
 
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_LoadObject(void* apArg1, void* apArg2, void* apArg3)
@@ -2108,7 +2108,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_LoadObject(void* 
     AITimer_LoadGame(apArg3, apArg2, apArg3);
 }
 
-// @f4 0x1409bbbd0
+// @f4 0x1409bbbd0  game/ai/combat/CombatBlackboard.inl:470
 // src: reasoned name. Two floats compared by their sum.
 struct FloatPair {
     float first;   // 00
@@ -2123,7 +2123,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void
     *pair = *smaller;
 }
 
-// @f4 0x1409bbc00
+// @f4 0x1409bbc00  shared/tesforms/gameplay/BGSMaterialType.h:67
 struct BGSMaterialType
 {
     uint32_t BGSMaterialType_QCanTunnel() const;
@@ -2139,7 +2139,7 @@ uint32_t BGSMaterialType::BGSMaterialType_QCanTunnel() const
     return flag;
 }
 
-// @f4 0x1409bbc10
+// @f4 0x1409bbc10  game/ai/combat/CombatEvent.h:38
 namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID {
 extern uint32_t CombatEventT_CombatPathTeleportEvent_uiEventID;  // a 32-bit setting or counter
 
@@ -2150,13 +2150,13 @@ uint32_t CombatEventT_CombatPathTeleportEvent_QEventID()
 }
 }   // namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID
 
-// @f4 0x1409bbc20
+// @f4 0x1409bbc20  game/ai/combat/CombatTunnelPath.h:64
 bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t mask)
 {
     return (flags[16] & mask) != 0;
 }
 
-// @f4 0x1409bbc30
+// @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114
 // src: reasoned name. An owner with an embedded member at +0x8.
 struct MemberOwner8 {
     char unk00[0x8];
@@ -2169,7 +2169,7 @@ void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
     return owner->member;
 }
 
-// @f4 0x1409bbc40
+// @f4 0x1409bbc40  bshavok/bhkCharacterController.h:721
 // src: reasoned name. An object with a uint32_t field at +0x420.
 struct FieldHolder_u32_420 {
     char unk00[0x420];
@@ -2182,7 +2182,7 @@ uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
     return holder->field;
 }
 
-// @f4 0x1409bbc50
+// @f4 0x1409bbc50  bshavok/bhkCharacterController.h:719
 // src: reasoned name. An object with a uint32_t field at +0x41c.
 struct FieldHolder_u32_41c {
     char unk00[0x41c];
@@ -2195,7 +2195,7 @@ uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* hold
     return holder->field;
 }
 
-// @f4 0x1409bbc60
+// @f4 0x1409bbc60  game/ai/combat/CombatBlackboard.inl:479
 void AITimer_SaveGame(void*, void*, void*);
 
 void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* apArg1, void* apArg2, void* apArg3)
@@ -2203,7 +2203,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* 
     AITimer_SaveGame(apArg3, apArg2, apArg3);
 }
 
-// @f4 0x1409bbc70
+// @f4 0x1409bbc70  game/ai/combat/CombatPathingRequest.h:89
 // src: reasoned name. An object with a 32-bit flag word at +0x144.
 class FlaggedObject144 {
 public:
@@ -2223,7 +2223,7 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
     }
 }
 
-// @f4 0x1409bbc90
+// @f4 0x1409bbc90  game/ai/combat/CombatTunnelPath.h:64
 namespace ns_CombatTunnelPathController_SetFlag {
 // An object with 32-bit flags at +0x40.  src: reasoned name
 struct CombatTunnelPathController {
@@ -2243,7 +2243,7 @@ void CombatTunnelPathController::CombatTunnelPathController_SetFlag(int aFlags, 
 }
 }   // namespace ns_CombatTunnelPathController_SetFlag
 
-// @f4 0x1409bbca0
+// @f4 0x1409bbca0  game/ai/combat/CombatPathingRequest.h:113
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x144];
@@ -2257,19 +2257,19 @@ void CombatPathingRequest_SetSearchType(Record* record, uint32_t value)
     record->flags |= value << 30;
 }
 
-// @f4 0x1409bbcc0
+// @f4 0x1409bbcc0  game/ai/combat/CombatPath.h:661
 // Does nothing (an empty override or callback).
 void CombatPathController_Shutdown()
 {
 }
 
-// @f4 0x1409bbcd0
+// @f4 0x1409bbcd0  game/ai/combat/CombatPath.h:657
 // Does nothing (an empty override or callback).
 void CombatPathController_Start()
 {
 }
 
-// @f4 0x142a73530
+// @f4 0x142a73530  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath();
@@ -2289,7 +2289,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath
 
-// @f4 0x142a73560
+// @f4 0x142a73560  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2298,7 +2298,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a73570
+// @f4 0x142a73570  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath;
 
@@ -2307,7 +2307,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelP
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath);
 }
 
-// @f4 0x142a73580
+// @f4 0x142a73580  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath;
@@ -2318,7 +2318,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath
 
-// @f4 0x142a73590
+// @f4 0x142a73590  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath;
@@ -2329,7 +2329,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
-// @f4 0x142a735a0
+// @f4 0x142a735a0  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatTunnelPath {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
@@ -2342,7 +2342,7 @@ void init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatTunnelPath()
 }
 }   // namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatTunnelPath
 
-// @f4 0x142a735c0
+// @f4 0x142a735c0  game/ai/combat/CombatEvent.inl:23
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathTeleportEvent_uiEventID;
 
@@ -2353,7 +2353,7 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatTunnelPath()
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
 
-// @f4 0x142a735e0
+// @f4 0x142a735e0  game/ai/combat/CombatTunnelPath.cpp:45
 namespace ns_init_CombatTunnelPathRestrictTimerKey {
 extern char str_CombatTunnelPathRestrictTimer;
 
@@ -2380,7 +2380,7 @@ int init_CombatTunnelPathRestrictTimerKey() {
 }
 }   // namespace ns_init_CombatTunnelPathRestrictTimerKey
 
-// @f4 0x142a73660
+// @f4 0x142a73660  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatTunnelPath {
 extern float DEG_1_CombatTunnelPath;
 extern float real_41700000;
@@ -2392,7 +2392,7 @@ void init_DEG_15_CombatTunnelPath()
 }
 }   // namespace ns_init_DEG_15_CombatTunnelPath
 
-// @f4 0x142a73680
+// @f4 0x142a73680  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatTunnelPath {
 extern float DEG_TO_RAD_CombatTunnelPath;
 extern float DEG_1_CombatTunnelPath;
@@ -2403,7 +2403,7 @@ void init_DEG_1_CombatTunnelPath()
 }
 }   // namespace ns_init_DEG_1_CombatTunnelPath
 
-// @f4 0x142a736a0
+// @f4 0x142a736a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatTunnelPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2412,7 +2412,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTunnelPath()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTunnelPath, 0);
 }
 
-// @f4 0x142a736b0
+// @f4 0x142a736b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTunnelPath {
 extern float fHk2BSScaleSC_CombatTunnelPath;
 extern float fBS2HkScaleSC_CombatTunnelPath;
@@ -2424,7 +2424,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatTunnelPath()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTunnelPath
 
-// @f4 0x142a736d0
+// @f4 0x142a736d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTunnelPath {
 extern float DEG_15_CombatTunnelPath;
 extern float fMaxAngleToConsiderForwardC_CombatTunnelPath;
@@ -2435,7 +2435,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTunnelPath()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTunnelPath
 
-// @f4 0x142a736f0
+// @f4 0x142a736f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatTunnelPath {
 extern float DEG_1_CombatTunnelPath;
 extern float fSmallAngleS_CombatTunnelPath;
@@ -2446,7 +2446,7 @@ void init_Movement_Constants_fSmallAngleS_CombatTunnelPath()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatTunnelPath
 
-// @f4 0x142a73710
+// @f4 0x142a73710  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatTunnelPath;
 extern float fSmallAngleSpeedS_CombatTunnelPath;
 
@@ -2455,7 +2455,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatTunnelPath()
     fSmallAngleSpeedS_CombatTunnelPath = DEG_1_CombatTunnelPath;
 }
 
-// @f4 0x142a73730
+// @f4 0x142a73730  game/ai/combat/CombatTunnelPath.cpp:50
 namespace ns_init_registerCombatTunnelPathController {
 extern unsigned char registerCombatTunnelPathController[];
 void AutoRegisterCombatObject_CombatTunnelPathController_ctor(void*);
@@ -2469,7 +2469,7 @@ void init_registerCombatTunnelPathController()
 }
 }   // namespace ns_init_registerCombatTunnelPathController
 
-// @f4 0x142a73750
+// @f4 0x142a73750  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTunnelPath {
 extern float fBS2HkScaleSC_CombatTunnelPath;
 extern float vBS2HkScaleSC_CombatTunnelPath;
@@ -2484,7 +2484,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatTunnelPath()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTunnelPath
 
-// @f4 0x142a73780
+// @f4 0x142a73780  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath {
 extern float fHk2BSScaleSC_CombatTunnelPath;
 extern float vHk2BSScaleSC_CombatTunnelPath;

@@ -27,7 +27,7 @@
 #include "enums/BSContainer.h"
 #include "types/Sky.h"
 
-// @f4 0x140840b60
+// @f4 0x140840b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -47,7 +47,7 @@ bool WorldCameraMode_lambda_3917b636_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_WorldCameraMode_lambda_3917b636_operator_call
 
-// @f4 0x140840bb0
+// @f4 0x140840bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WorldCameraMode_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -74,7 +74,7 @@ bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_WorldCameraMode_lambda_4b841932_operator_call
 
-// @f4 0x140840c00
+// @f4 0x140840c00  game/ai/camera/WorldCameraMode.cpp:248
 namespace ns_WorldCameraMode_ReturnAllToNormal {
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
@@ -103,7 +103,7 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
 }
 }   // namespace ns_WorldCameraMode_ReturnAllToNormal
 
-// @f4 0x140840c60
+// @f4 0x140840c60  game/ai/camera/WorldCameraMode.cpp:255
 
 extern void* pPlayer_2;
 extern uint8_t WorldCameraMode_bInMapMode;
@@ -235,7 +235,7 @@ void WorldCameraMode::DoImmediateTransition()
 }
 
 
-// @f4 0x140840e00
+// @f4 0x140840e00  game/ai/camera/WorldCameraMode.cpp:351
 namespace ns_WorldCameraMode_UndoImmediateTransition {
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
@@ -265,7 +265,7 @@ extern "C" void WorldCameraMode_UndoImmediateTransition()
 }
 }   // namespace ns_WorldCameraMode_UndoImmediateTransition
 
-// @f4 0x140840e60
+// @f4 0x140840e60  game/ai/camera/WorldCameraMode.cpp:295
 namespace ns_WorldCameraMode_DoCameraMoveTransition {
 struct LocalType;
 struct Type;
@@ -485,7 +485,7 @@ void WorldCameraMode_DoCameraMoveTransition()
 }
 }   // namespace ns_WorldCameraMode_DoCameraMoveTransition
 
-// @f4 0x140840fa0
+// @f4 0x140840fa0  game/ai/camera/WorldCameraMode.cpp:369
 namespace ns_WorldCameraMode_UndoCameraMoveTransition {
 class Sky;
 class WorldCameraMode;
@@ -570,7 +570,7 @@ void WorldCameraMode::UndoCameraMoveTransition()
 }
 }   // namespace ns_WorldCameraMode_UndoCameraMoveTransition
 
-// @f4 0x1408410f0
+// @f4 0x1408410f0  game/ai/camera/WorldCameraMode.cpp:424
 namespace ns_WorldCameraMode_Update {
 // Reads the high-resolution performance counter.  src: reasoned name
 extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
@@ -624,7 +624,7 @@ void UpdateFrameTimer()
 }
 }   // namespace ns_WorldCameraMode_Update
 
-// @f4 0x1408411a0
+// @f4 0x1408411a0  game/ai/camera/WorldCameraMode.cpp:418
 
 struct RefCounted
 {
@@ -647,7 +647,7 @@ void WorldCameraMode::KillSDM()
 }
 
 
-// @f4 0x1408411d0
+// @f4 0x1408411d0  game/ai/camera/WorldCameraMode.cpp:439
 namespace ns_WorldCameraMode_QCloudsVisible {
 // src: CommonLibF4, RE/N/NiAVObject.h
 class NiAVObject
@@ -676,7 +676,7 @@ bool WorldCameraMode::QCloudsVisible()
 }
 }   // namespace ns_WorldCameraMode_QCloudsVisible
 
-// @f4 0x140841200
+// @f4 0x140841200  game/ai/camera/WorldCameraMode.cpp:440
 namespace ns_WorldCameraMode_SetCloudsVisible {
 // src: reasoned name. The settings object: virtual slot 45 switches it on or off, and its first flag bit at +0x108
 // says it is off.
@@ -744,7 +744,7 @@ void WorldCameraMode_SetCloudsVisible(bool abVisible)
 }
 }   // namespace ns_WorldCameraMode_SetCloudsVisible
 
-// @f4 0x140841230
+// @f4 0x140841230  game/ai/camera/WorldCameraMode.cpp:215
 namespace ns_WorldCameraMode_DetermineMapWorld {
 // src: PC_PDB_2019 (BGSTerrainManager: whether its map terrain is ready at 0x3d, name assumed)
 class BGSTerrainManager
@@ -808,7 +808,7 @@ TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 }
 }   // namespace ns_WorldCameraMode_DetermineMapWorld
 
-// @f4 0x1408412d0
+// @f4 0x1408412d0  game/ai/camera/WorldCameraMode.cpp:126
 namespace ns_WorldCameraMode_SwitchWorldToLOD {
 class TESWorldSpace;
 class TESObjectCELL;
@@ -1034,7 +1034,7 @@ void WorldCameraMode::SwitchWorldToLOD()
 }
 }   // namespace ns_WorldCameraMode_SwitchWorldToLOD
 
-// @f4 0x1408415c0
+// @f4 0x1408415c0  game/ai/camera/WorldCameraMode.cpp:181
 
 struct TESWorldSpace;
 struct BGSTerrainManager;
@@ -1180,7 +1180,7 @@ void WorldCameraMode::ReturnWorldToNormal()
 }
 
 
-// @f4 0x140841850
+// @f4 0x140841850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_70ccfebf_operator_call {
 class RegistryItem;
 
@@ -1200,7 +1200,7 @@ bool WorldCameraMode_lambda_70ccfebf_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_WorldCameraMode_lambda_70ccfebf_operator_call
 
-// @f4 0x1408418d0
+// @f4 0x1408418d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_9fe1b1a3_operator_call {
 class RegistryItem;
 
@@ -1220,7 +1220,7 @@ bool WorldCameraMode_lambda_9fe1b1a3_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_WorldCameraMode_lambda_9fe1b1a3_operator_call
 
-// @f4 0x140841960
+// @f4 0x140841960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WorldCameraMode_lambda_f148fc29_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1232,7 +1232,7 @@ bool WorldCameraMode_lambda_f148fc29_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_WorldCameraMode_lambda_f148fc29_operator_call
 
-// @f4 0x140841980
+// @f4 0x140841980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WorldCameraMode_lambda_f148fc29_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1246,7 +1246,7 @@ bool WorldCameraMode_lambda_f148fc29_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_WorldCameraMode_lambda_f148fc29_helper_func_cdecl
 
-// @f4 0x1408419d0
+// @f4 0x1408419d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WorldCameraMode_lambda_14fd76e7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1266,7 +1266,7 @@ bool WorldCameraMode_lambda_14fd76e7_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_WorldCameraMode_lambda_14fd76e7_operator_call
 
-// @f4 0x140841a20
+// @f4 0x140841a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WorldCameraMode_lambda_14fd76e7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1286,7 +1286,7 @@ bool WorldCameraMode_lambda_14fd76e7_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_WorldCameraMode_lambda_14fd76e7_helper_func_cdecl
 
-// @f4 0x140841b20
+// @f4 0x140841b20  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor {
 // GridCellArray_ForEachAttachedCell_CullCellNodeFunctor: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to CullCellNodeFunctor_operator_call
 // with the visitor, as long as it answers 1. When a start occupant is given, the walk begins at it (the occupants
@@ -1328,7 +1328,7 @@ uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* gr
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor
 
-// @f4 0x140841bd0
+// @f4 0x140841bd0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_CullCellNodeFunctor {
 // addr: 0x140cf5760
 
@@ -1389,7 +1389,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const 
 }
 }   // namespace ns_TES_ForEachLoadedCell_CullCellNodeFunctor
 
-// @f4 0x140841d40
+// @f4 0x140841d40  bscore/BSTimer.h:48
 namespace ns_BSTimer_ctor {
 class BSTimer;
 void BSTimer_Init(void*, int);
@@ -1401,7 +1401,7 @@ void* BSTimer_ctor(BSTimer* apArg1)
 }
 }   // namespace ns_BSTimer_ctor
 
-// @f4 0x140841d80
+// @f4 0x140841d80  game/ai/camera/WorldCameraMode.cpp:109
 namespace ns_CullCellNodeFunctor_operator_call {
 extern "C" void* TESObjectCELL_Get3D(void* handle);
 extern "C" uint32_t WorldCameraMode_CulledCellNodes;
@@ -1434,7 +1434,7 @@ extern "C" int CullCellNodeFunctor_operator_call(uint8_t* self, void* arCell)
 }
 }   // namespace ns_CullCellNodeFunctor_operator_call
 
-// @f4 0x140841e10
+// @f4 0x140841e10  game/ai/camera/WorldCameraMode.cpp:89
 namespace ns_MoveMapRefFunctor_operator_call {
 struct TESBoundObject { uint8_t pad[0x10]; uint32_t flags; bool IsSet() const { return (flags >> 28) & 1; } };
 struct Inner;
@@ -1600,7 +1600,7 @@ int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 }
 }   // namespace ns_MoveMapRefFunctor_operator_call
 
-// @f4 0x140841ea0
+// @f4 0x140841ea0  bscore/BSTimer.h:96
 namespace ns_BSTimer_GetHighPrecisionTickCount {
 extern uint64_t BSTimer_uiFrequency;  // the tick frequency
 
@@ -1620,7 +1620,7 @@ uint64_t BSTimer::BSTimer_GetHighPrecisionTickCount()
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTickCount
 
-// @f4 0x140841f50
+// @f4 0x140841f50  bscore/BSTimer.h:58
 namespace ns_BSTimer_Update_WorldCameraMode {
 extern uint64_t BSTimer_uiFrequency; // the timer frequency (ticks per second)
 
@@ -1642,7 +1642,7 @@ void BSTimer::BSTimer_Update_WorldCameraMode()
 }
 }   // namespace ns_BSTimer_Update_WorldCameraMode
 
-// @f4 0x142a6fb90
+// @f4 0x142a6fb90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode();
@@ -1662,7 +1662,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldC
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 
-// @f4 0x142a6fbc0
+// @f4 0x142a6fbc0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1671,7 +1671,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_W
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a6fbd0
+// @f4 0x142a6fbd0  game/ai/camera/WorldCameraMode.cpp:70
 namespace ns_init_WorldCameraMode_MapTimer {
 extern unsigned char WorldCameraMode_MapTimer[];
 void BSTimer_Init(void* apData, int aiValue);
@@ -1682,7 +1682,7 @@ void init_WorldCameraMode_MapTimer()
 }
 }   // namespace ns_init_WorldCameraMode_MapTimer
 
-// @f4 0x142a6fbe0
+// @f4 0x142a6fbe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1694,7 +1694,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode
 
-// @f4 0x142a6fbf0
+// @f4 0x142a6fbf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1706,7 +1706,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCamer
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode
 
-// @f4 0x142a6fc00
+// @f4 0x142a6fc00  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1716,7 +1716,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraM
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode);
 }
 
-// @f4 0x142a6fc10
+// @f4 0x142a6fc10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1728,7 +1728,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode
 
-// @f4 0x142a6fc20
+// @f4 0x142a6fc20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1740,7 +1740,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode
 
-// @f4 0x142a6fc30
+// @f4 0x142a6fc30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1752,7 +1752,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMod
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode
 
-// @f4 0x142a6fc40
+// @f4 0x142a6fc40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1764,7 +1764,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode
 
-// @f4 0x142a6fc50
+// @f4 0x142a6fc50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
@@ -1776,7 +1776,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode
 
-// @f4 0x142a6fc60
+// @f4 0x142a6fc60  game/ai/camera/WorldCameraMode.cpp:59
 namespace ns_init_WorldCameraMode_spCloudLayer {
 extern char atexit_WorldCameraMode_spCloudLayer;
 void atexit_atonexit(void *object);
@@ -1784,7 +1784,7 @@ void atexit_atonexit(void *object);
 void init_WorldCameraMode_spCloudLayer() { atexit_atonexit(&atexit_WorldCameraMode_spCloudLayer); }
 }   // namespace ns_init_WorldCameraMode_spCloudLayer
 
-// @f4 0x142a6fc70
+// @f4 0x142a6fc70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_WorldCameraMode {
 extern float DEG_1_WorldCameraMode;
 extern float DEG_15_WorldCameraMode;
@@ -1796,7 +1796,7 @@ void init_DEG_15_WorldCameraMode()
 }
 }   // namespace ns_init_DEG_15_WorldCameraMode
 
-// @f4 0x142a6fc90
+// @f4 0x142a6fc90  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_WorldCameraMode;
 extern float DEG_1_WorldCameraMode;
 
@@ -1805,13 +1805,13 @@ void init_DEG_1_WorldCameraMode()
     DEG_1_WorldCameraMode = DEG_TO_RAD_WorldCameraMode;
 }
 
-// @f4 0x142a6fcb0
+// @f4 0x142a6fcb0  bsanimation/BSSubGraphDataTypes.h:71
 extern char EmptyIdentifierSC_WorldCameraMode;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_WorldCameraMode, 0); }
 
-// @f4 0x142a6fcc0
+// @f4 0x142a6fcc0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_WorldCameraMode {
 extern float fHk2BSScaleSC_WorldCameraMode;
 extern float fBS2HkScaleSC_WorldCameraMode;
@@ -1823,7 +1823,7 @@ void init_bhkConvert_fBS2HkScaleSC_WorldCameraMode()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_WorldCameraMode
 
-// @f4 0x142a6fce0
+// @f4 0x142a6fce0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_WorldCameraMode {
 extern float DEG_15_WorldCameraMode;
 extern float fMaxAngleToConsiderForwardC_WorldCameraMode;
@@ -1834,7 +1834,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_WorldCameraMode()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_WorldCameraMode
 
-// @f4 0x142a6fec0
+// @f4 0x142a6fec0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_WorldCameraMode {
 extern float DEG_1_WorldCameraMode;
 extern float fSmallAngleS_WorldCameraMode;
@@ -1845,7 +1845,7 @@ void init_Movement_Constants_fSmallAngleS_WorldCameraMode()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_WorldCameraMode
 
-// @f4 0x142a6fee0
+// @f4 0x142a6fee0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_WorldCameraMode {
 extern float DEG_1_WorldCameraMode;
 extern float fSmallAngleSpeedS_WorldCameraMode;
@@ -1856,7 +1856,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_WorldCameraMode()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_WorldCameraMode
 
-// @f4 0x142a702b0
+// @f4 0x142a702b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_WorldCameraMode {
 // Dynamic initializer for vBS2HkScaleSC // src: PDB 1.10.155
 
@@ -1877,7 +1877,7 @@ void init_bhkConvert_vBS2HkScaleSC_WorldCameraMode(void)
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_WorldCameraMode
 
-// @f4 0x142a702e0
+// @f4 0x142a702e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_WorldCameraMode {
 extern float fHk2BSScaleSC_WorldCameraMode;
 extern float vHk2BSScaleSC_WorldCameraMode;

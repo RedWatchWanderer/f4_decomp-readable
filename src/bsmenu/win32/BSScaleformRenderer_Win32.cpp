@@ -16,7 +16,7 @@
 #include "types/ID3D11View.h"
 #include "types/SFRendererInitializedEvent.h"
 
-// @f4 0x14204d5b0
+// @f4 0x14204d5b0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:60
 namespace ns_BSScaleformRenderer_dtor {
 // Forward declarations for callees
 void BSScaleformRenderer_ClearRenderTargets(void* thisptr);  // BSScaleformRenderer::ClearRenderTargets // src: PDB 1.10.155
@@ -67,7 +67,7 @@ void __fastcall BSScaleformRenderer_dtor(BSScaleformRenderer* thisptr) {
 }
 }   // namespace ns_BSScaleformRenderer_dtor
 
-// @f4 0x14204d8e0
+// @f4 0x14204d8e0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:106
 namespace ns_BSScaleformRenderer_EndFrame {
 // Engine helpers, named by their entry-point addresses.
 extern "C" void* Scaleform_Render_Renderer2D_GetContextNotify(void* arg);
@@ -100,7 +100,7 @@ void BSScaleformRenderer::EndFrame() {
 }
 }   // namespace ns_BSScaleformRenderer_EndFrame
 
-// @f4 0x14204d910
+// @f4 0x14204d910  bsmenu/win32/BSScaleformRenderer_Win32.cpp:114
 namespace ns_BSScaleformRenderer_BeginScene {
 extern __declspec(thread) char* BSGraphics_pCurContext;
 
@@ -172,7 +172,7 @@ void BSScaleformRenderer::BeginScene()
 }
 }   // namespace ns_BSScaleformRenderer_BeginScene
 
-// @f4 0x14204d990
+// @f4 0x14204d990  bsmenu/win32/BSScaleformRenderer_Win32.cpp:123
 namespace ns_BSScaleformRenderer_EndScene {
 struct BSScaleformRenderer;
 class HAL;
@@ -213,7 +213,7 @@ void BSScaleformRenderer::EndScene()
 }
 }   // namespace ns_BSScaleformRenderer_EndScene
 
-// @f4 0x14204da70
+// @f4 0x14204da70  bsmenu/win32/BSScaleformRenderer_Win32.cpp:158
 
 namespace BSGraphics
 {
@@ -398,7 +398,7 @@ void BSScaleformRenderer::SetCurrentRenderTarget()
 	}
 }
 
-// @f4 0x14204db50
+// @f4 0x14204db50  bsmenu/win32/BSScaleformRenderer_Win32.cpp:176
 namespace ns_BSScaleformRenderer_ClearRenderTargets {
 namespace Scaleform {
 class MemoryHeap;
@@ -501,7 +501,7 @@ void BSScaleformRenderer::ClearRenderTargets()
 }
 }   // namespace ns_BSScaleformRenderer_ClearRenderTargets
 
-// @f4 0x14204dc70
+// @f4 0x14204dc70  bsmenu/win32/BSScaleformRenderer_Win32.cpp:147
 namespace ns_BSScaleformRenderer_LostDevice {
 // The polymorphic object referenced by Owner::target has a virtual table whose
 // entry at byte offset 0x308 (index 97) is the routine invoked here.
@@ -620,7 +620,7 @@ void BSScaleformRenderer::LostDevice() {
 }
 }   // namespace ns_BSScaleformRenderer_LostDevice
 
-// @f4 0x14204dce0
+// @f4 0x14204dce0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -636,7 +636,7 @@ int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key
     return index;
 }
 
-// @f4 0x14204dd30
+// @f4 0x14204dd30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
@@ -658,7 +658,7 @@ uint32_t Find(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_Find_BSTEventSink_SFRendererInitializedEvent
 
-// @f4 0x14204dd80
+// @f4 0x14204dd80  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_SFRendererInitializedEvent_ArrayEqualFunctor {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
@@ -685,7 +685,7 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEvent
 }
 }   // namespace ns_IsInArray_SFRendererInitializedEvent_ArrayEqualFunctor
 
-// @f4 0x14204dde0
+// @f4 0x14204dde0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
@@ -707,7 +707,7 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEvent
 }
 }   // namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent
 
-// @f4 0x14204de40
+// @f4 0x14204de40  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -721,7 +721,7 @@ void* BSTArray_ctor_SFRendererInitializedEvent(void* array)
     return array;
 }
 
-// @f4 0x14204de80
+// @f4 0x14204de80  bscore/bstevent.h:126
 namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -764,7 +764,7 @@ LockedLists14204DE80::LockedLists14204DE80() : flag(false)
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor
 
-// @f4 0x14204df30
+// @f4 0x14204df30  Scaleform/src/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor {
 struct DepthStencilBuffer
 {
@@ -782,7 +782,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* s
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor
 
-// @f4 0x14204df90
+// @f4 0x14204df90  Scaleform/src/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -804,7 +804,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Ob
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor
 
-// @f4 0x14204dfe0
+// @f4 0x14204dfe0  Scaleform/src/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_ctor {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -826,7 +826,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object*
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_ctor
 
-// @f4 0x14204e030
+// @f4 0x14204e030  bsmenu/win32/BSScaleformRenderer_Win32.cpp:25
 struct BSScaleformTextureManager;
 
 struct BSScaleformTextureManager
@@ -848,7 +848,7 @@ BSScaleformTextureManager* BSScaleformTextureManager_ctor(BSScaleformTextureMana
 	return apThis;
 }
 
-// @f4 0x14204e110
+// @f4 0x14204e110  Scaleform/src/render/d3d1x/D3D1x_Texture.h:143
 namespace ns_Scaleform_Render_D3D1x_MappedTexture_ctor {
 struct MappedTexture;
 struct Object2;
@@ -927,7 +927,7 @@ MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MappedTexture_ctor
 
-// @f4 0x14204e1b0
+// @f4 0x14204e1b0  Scaleform/src/render/Render_Image.h:786
 namespace ns_Scaleform_Render_MappedTextureBase_ctor {
 // Scaleform::Render::MappedTextureBase::MappedTextureBase  // src: PC_PDB_2019 0x14204e1b0
 
@@ -1001,7 +1001,7 @@ MappedTextureBase::MappedTextureBase()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MappedTextureBase_ctor
 
-// @f4 0x14204e250
+// @f4 0x14204e250  Scaleform/src/render/render_meshcacheconfig.h:93
 struct MeshCacheParams
 {
 	unsigned __int64 MemReserve;
@@ -1034,7 +1034,7 @@ MeshCacheParams* Scaleform_Render_MeshCacheParams_ctor(MeshCacheParams* apThis)
 	return apThis;
 }
 
-// @f4 0x14204e2b0
+// @f4 0x14204e2b0  Scaleform/src/render/d3d1x/D3D1x_HAL.h:274
 namespace ns_Scaleform_Render_D3D1x_RenderTargetData_ctor {
 namespace Scaleform {
 
@@ -1099,7 +1099,7 @@ RenderTargetData::RenderTargetData(RenderBuffer* buffer, RefCountImpl* prt, RefC
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderTargetData_ctor
 
-// @f4 0x14204e340
+// @f4 0x14204e340  Scaleform/src/render/render_buffer.h:303
 namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_ctor {
 namespace Scaleform
 {
@@ -1151,7 +1151,7 @@ RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthSten
 }
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_ctor
 
-// @f4 0x14204e3a0
+// @f4 0x14204e3a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1261,7 +1261,7 @@ void Scaleform_Render_HALInitParams_dtor(HALInitParams* self) {
 }
 }   // namespace ns_Scaleform_Render_HALInitParams_dtor
 
-// @f4 0x14204e590
+// @f4 0x14204e590  Scaleform/src/render/Render_Image.h:554
 namespace ns_Scaleform_Render_ImageData_dtor {
 uint64_t Scaleform_Render_ImageData_freePlanes();
 class MemoryHeap {
@@ -1360,7 +1360,7 @@ void MappedTexture::Scaleform_Render_D3D1x_MappedTexture_dtor()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MappedTexture_dtor
 
-// @f4 0x14204e620
+// @f4 0x14204e620  Scaleform/src/render/Render_Image.h:789
 namespace ns_Scaleform_Render_MappedTextureBase_dtor {
 extern void* Scaleform_Render_MappedTextureBase_vftable[]; // ??_7MappedTextureBase@Render@Scaleform@@6B@
 
@@ -1421,7 +1421,7 @@ void MappedTextureBase::Scaleform_Render_MappedTextureBase_dtor()
 }
 }   // namespace ns_Scaleform_Render_MappedTextureBase_dtor
 
-// @f4 0x14204e670
+// @f4 0x14204e670  Scaleform/src/render/d3d1x/D3D1x_HAL.h:264
 namespace ns_Scaleform_Render_D3D1x_RenderTargetData_dtor {
 extern const unsigned char Scaleform_Render_RenderBuffer_RenderTargetData_vftable[];
 extern const unsigned char Scaleform_Render_D3D1x_RenderTargetData_vftable[];
@@ -1500,7 +1500,7 @@ Scaleform::D3D1x::RenderTargetData::~RenderTargetData()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderTargetData_dtor
 
-// @f4 0x14204e7c0
+// @f4 0x14204e7c0  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32 {
 struct RenderBuffer
 {
@@ -1526,7 +1526,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BS
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32
 
-// @f4 0x14204e800
+// @f4 0x14204e800  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32 {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1548,7 +1548,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScale
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32
 
-// @f4 0x14204e840
+// @f4 0x14204e840  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1572,7 +1572,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScale
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2
 
-// @f4 0x14204e880
+// @f4 0x14204e880  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32 {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1594,7 +1594,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32
 
-// @f4 0x14204e8c0
+// @f4 0x14204e8c0  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1618,7 +1618,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2
 
-// @f4 0x14204e900
+// @f4 0x14204e900  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32 {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1640,7 +1640,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_ass
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32
 
-// @f4 0x14204e940
+// @f4 0x14204e940  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1944,7 +1944,7 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Render
 }
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor
 
-// @f4 0x14204ebf0
+// @f4 0x14204ebf0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_SFRendererInitializedEvent {
 // src: PC_PDB_2019 0x14204ebf0
 
@@ -1979,7 +1979,7 @@ unsigned int BSTArray<T, Alloc>::Add(const T& aValue)
 template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_Add_SFRendererInitializedEvent
 
-// @f4 0x14204ec50
+// @f4 0x14204ec50  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1997,7 +1997,7 @@ uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObje
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x14204ecb0
+// @f4 0x14204ecb0  Scaleform/src/render/Render_Image.h:1157
 extern uint64_t Scaleform_GetCurrentThreadId(void);
 
 uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t self)
@@ -2013,7 +2013,7 @@ uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t se
   return 1;
 }
 
-// @f4 0x14204ece0
+// @f4 0x14204ece0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SFRendererInitializedEvent {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2032,7 +2032,7 @@ void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool a
 }
 }   // namespace ns_BSTArray_Clear_SFRendererInitializedEvent
 
-// @f4 0x14204ed10
+// @f4 0x14204ed10  Scaleform/src/render/Render_Image.h:1150
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -2045,12 +2045,12 @@ int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
 }
 }   // namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer
 
-// @f4 0x14204ed20
+// @f4 0x14204ed20  bscore/BSTArray.inl:1452
 // Empty stub: returns immediately without touching any state.
 void BSTArray_DestructItems_SFRendererInitializedEvent() {
 }
 
-// @f4 0x14204ed30
+// @f4 0x14204ed30  Scaleform/src/render/Renderer2D.h:92
 namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
 extern uint64_t Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(uint64_t);
 extern void Scaleform_Render_Renderer2D_Display(uint64_t, uint64_t);
@@ -2065,12 +2065,12 @@ void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t self,uint64_t hroo
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
 
-// @f4 0x14204ed60
+// @f4 0x14204ed60  Scaleform/src/render/Render_Image.h:1170
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_TextureManager_EndScene() {
 }
 
-// @f4 0x14204ed70
+// @f4 0x14204ed70  Scaleform/src/kernel/SF_Atomic.h:831
 typedef volatile long atomic_long_t;
 
 // Scaleform::AtomicOps<int>::ExchangeAdd_NoSync
@@ -2081,7 +2081,7 @@ int Scaleform_AtomicInt_int_ExchangeAdd_NoSync(int volatile* p, int val)
     return _InterlockedExchangeAdd((atomic_long_t*)p, val);
 }
 
-// @f4 0x14204ed80
+// @f4 0x14204ed80  Scaleform/src/kernel/SF_Atomic.h:715
 // src: PC_PDB_2019 0x14204ed80
 // Scaleform::AtomicOps<int>::ExchangeAdd_NoSync(int volatile* p, int val)
 int Scaleform_AtomicOps_int_ExchangeAdd_NoSync(volatile long* p, int val)
@@ -2089,14 +2089,14 @@ int Scaleform_AtomicOps_int_ExchangeAdd_NoSync(volatile long* p, int val)
     return _InterlockedExchangeAdd(p, val);
 }
 
-// @f4 0x14204ed90
+// @f4 0x14204ed90  Scaleform/src/render/Render_Image.h:1179
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_TextureManager_GetDrawableImageFormat()
 {
     return 1;
 }
 
-// @f4 0x14204eda0
+// @f4 0x14204eda0  Scaleform/src/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_GetPtr {
 struct Obj
 {
@@ -2110,7 +2110,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_HAL_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_GetPtr
 
-// @f4 0x14204edb0
+// @f4 0x14204edb0  Scaleform/src/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr {
 struct Obj
 {
@@ -2124,7 +2124,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr
 
-// @f4 0x14204edc0
+// @f4 0x14204edc0  Scaleform/src/render/Render_Context.h:207
 namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry {
 void Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry();
 
@@ -2135,7 +2135,7 @@ void Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry(void)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry
 
-// @f4 0x14204edd0
+// @f4 0x14204edd0  Scaleform/src/render/render_buffer.h:107
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -2184,7 +2184,7 @@ void * Object20::Scaleform_Render_RenderBuffer_GetRenderTargetData()
     return this->unk20;
 }
 
-// @f4 0x14204ede0
+// @f4 0x14204ede0  Scaleform/src/render/Render_Image.h:1136
 namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -2197,7 +2197,7 @@ int BGSActionData::Scaleform_Render_TextureManager_GetTextureFormatSupport() {
 }
 }   // namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport
 
-// @f4 0x14204edf0
+// @f4 0x14204edf0  Scaleform/src/render/d3d1x/D3D1x_Texture.h:224
 namespace ns_Scaleform_Render_D3D1x_TextureManager_IsDrawableImageFormat {
 // src: PC_PDB_2019 0x14204edf0
 //
@@ -2231,14 +2231,14 @@ bool TextureManager::IsDrawableImageFormat(ImageFormat format) const
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_IsDrawableImageFormat
 
-// @f4 0x14204ee00
+// @f4 0x14204ee00  Scaleform/src/render/Render_Image.h:1140
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_TextureManager_IsNonPow2Supported()
 {
     return true;
 }
 
-// @f4 0x14204ee10
+// @f4 0x14204ee10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2251,7 +2251,7 @@ void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t
 }
 }   // namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent
 
-// @f4 0x14204ee40
+// @f4 0x14204ee40  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2393,7 +2393,7 @@ void Unknown::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify
 
-// @f4 0x14204f140
+// @f4 0x14204f140  Scaleform/src/render/Render_Matrix2x4.h:764
 namespace ns_Scaleform_Render_Matrix2x4_float_Prepend {
 namespace Scaleform
 {
@@ -2433,7 +2433,7 @@ template Matrix2x4<float>& Matrix2x4<float>::Prepend(const Matrix2x4<float>& m);
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Prepend
 
-// @f4 0x14204f220
+// @f4 0x14204f220  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent {
 struct SFRendererInitializedEvent;
 
@@ -2456,7 +2456,7 @@ void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>:
 }
 }   // namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent
 
-// @f4 0x14204f2c0
+// @f4 0x14204f2c0  Scaleform/src/render/d3d1x/D3D1x_HAL.h:57
 namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager {
 struct HALInitParams;
 
@@ -2484,7 +2484,7 @@ void HALInitParams::SetTextureManager(void* manager)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager
 
-// @f4 0x14204f490
+// @f4 0x14204f490  Scaleform/src/render/d3d1x/D3D1x_Texture.h:186
 namespace ns_Scaleform_Render_D3D1x_TextureManager_getDefaultMappedTexture {
 // src: PC_PDB_2019 0x14204f490
 
@@ -2534,14 +2534,14 @@ Scaleform::Render::MappedTextureBase& Scaleform::Render::D3D1x::TextureManager::
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_getDefaultMappedTexture
 
-// @f4 0x14204f4a0
+// @f4 0x14204f4a0  Scaleform/src/render/Render_Image.h:1220
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_TextureManager_isScanlineCompatible()
 {
     return true;
 }
 
-// @f4 0x14204f4b0
+// @f4 0x14204f4b0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:32
 extern uint8_t BSGraphics_gRenderer[];
 extern void BSGraphics_Renderer_Lock(uint64_t);
 extern void BSGraphics_Renderer_Unlock(uint64_t);
@@ -2557,7 +2557,7 @@ uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t 
   return uint;
 }
 
-// @f4 0x14204f520
+// @f4 0x14204f520  Scaleform/src/render/Render_Image.h:1223
 namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32 {
 struct TextureManager;
 struct Texture;
@@ -2601,7 +2601,7 @@ void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(Textur
 }
 }   // namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32
 
-// @f4 0x14204f540
+// @f4 0x14204f540  bsmenu/win32/BSScaleformRenderer_Win32.cpp:40
 namespace ns_BSScaleformTextureManager_unmapTexture {
 extern void* BSGraphics_gRenderer;
 
@@ -2620,7 +2620,7 @@ void BSScaleformTextureManager_unmapTexture(void* self, void* ptexture, bool app
 }
 }   // namespace ns_BSScaleformTextureManager_unmapTexture
 
-// @f4 0x142b14f60
+// @f4 0x142b14f60  Scaleform/src/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

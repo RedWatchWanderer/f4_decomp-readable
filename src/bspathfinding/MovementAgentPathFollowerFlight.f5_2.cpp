@@ -9,7 +9,7 @@
 #include "types/BSPathingCell.h"
 #include "types/MovementAgentPathFollowerFlight.h"
 
-// @f4 0x142541180
+// @f4 0x142541180  bspathfinding/MovementAgentPathFollowerFlight.cpp:912
 namespace ns_MovementAgentPathFollowerFlight_NextCurve {
 class NiPoint3 {
 public:
@@ -163,7 +163,7 @@ finishCurve:
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_NextCurve
 
-// @f4 0x1425419e0
+// @f4 0x1425419e0  bspathfinding/MovementAgentPathFollowerFlight.cpp:1138
 namespace ns_MovementAgentPathFollowerFlight_ProcessFollowingVirtualPath {
 class NiPoint3 {
 public:

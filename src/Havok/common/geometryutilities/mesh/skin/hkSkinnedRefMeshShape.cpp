@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141f63330
+// @f4 0x141f63330  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:20
 namespace ns_hkSkinnedRefMeshShape_ctor_short {
 struct hkSkinnedMeshShape { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
@@ -26,7 +26,7 @@ struct hkSkinnedRefMeshShape{void** vtable;unsigned refs,unk0c;hkSkinnedMeshShap
 hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* fullSkin,const short* boneIds,const hkQTransformf* localFromRootTransforms,int numBones){refs=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(fullSkin)fullSkin->Add();skin=fullSkin;bones.Init();transforms.Init();name.hkStringPtr_ctor_char(0);bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,numBones);int added=numBones*2;int old=transforms.size;int next=old+added;int cap=transforms.capacity&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&transforms,requested,16);}transforms.size+=added;hkQTransformf* dst=transforms.data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=localFromRootTransforms++->value;}while(--remaining);}return this;}
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_short
 
-// @f4 0x141f63480
+// @f4 0x141f63480  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:38
 namespace ns_hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape {
 struct Tag {};
 struct hkSkinnedRefMeshShape;
@@ -84,7 +84,7 @@ void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape
 
-// @f4 0x141f63510
+// @f4 0x141f63510  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:49
 namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -108,7 +108,7 @@ hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(hkSki
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f638e0
+// @f4 0x141f638e0  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:121
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -119,17 +119,17 @@ int BGSActionData::hkSkinnedRefMeshShape_getNumSections() {
     return 0;
 }
 
-// @f4 0x141f638f0
+// @f4 0x141f638f0  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:130
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedRefMeshShape_lockSection() {
 }
 
-// @f4 0x141f63900
+// @f4 0x141f63900  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:140
 // Empty stub: returns immediately without touching any state.
 void hkSkinnedRefMeshShape_unlockSection() {
 }
 
-// @f4 0x141f63910
+// @f4 0x141f63910  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:149
 // A Havok string: a pointer to the text, with the low bit telling owned text from static text.
 class hkStringPtr
 {
@@ -157,7 +157,7 @@ uintptr_t hkSkinnedRefMeshShape::getName() const
     return (uintptr_t)Name.GetText();
 }
 
-// @f4 0x141f63920
+// @f4 0x141f63920  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:157
 namespace ns_hkSkinnedRefMeshShape_setName {
 struct hkSkinnedRefMeshShape;
 
@@ -175,7 +175,7 @@ void hkSkinnedRefMeshShape_setName(hkSkinnedRefMeshShape* apArg1)
 }
 }   // namespace ns_hkSkinnedRefMeshShape_setName
 
-// @f4 0x141f63930
+// @f4 0x141f63930  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:165
 extern unsigned char hkSkinnedRefMeshShapeClass[];
 
 void* hkSkinnedRefMeshShape_getClassType()
@@ -183,7 +183,7 @@ void* hkSkinnedRefMeshShape_getClassType()
     return hkSkinnedRefMeshShapeClass;
 }
 
-// @f4 0x141f63940
+// @f4 0x141f63940  Havok/common/base/types/hkrefptr.inl:49
 struct Target
 {
     unsigned __int64 m_data;
@@ -218,7 +218,7 @@ RefPtr* hkRefPtr_hkSkinnedMeshShape_ctor_hkSkinnedRefMeshShape(RefPtr* self, Tar
     return result;
 }
 
-// @f4 0x141f63990
+// @f4 0x141f63990  Havok/common/base/types/hkrefptr.inl:15
 namespace ns_hkRefPtr_hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
@@ -231,7 +231,7 @@ void* Obj::hkRefPtr_hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag()
 }
 }   // namespace ns_hkRefPtr_hkSkinnedMeshShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f639a0
+// @f4 0x141f639a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkSkinnedMeshShape_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -269,7 +269,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkSkinnedMeshShape_dtor
 
-// @f4 0x141f63a00
+// @f4 0x141f63a00  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.h:24
 namespace ns_hkSkinnedRefMeshShape_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -299,7 +299,7 @@ void hkSkinnedRefMeshShape_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkSkinnedRefMeshShape_operator_new
 
-// @f4 0x141f63a30
+// @f4 0x141f63a30  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -314,7 +314,7 @@ void hkSkinnedRefMeshShape_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f63a80
+// @f4 0x141f63a80  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkSkinnedMeshShape_operator_assign {
 
 class Obj : public hkReferencedObject {};

@@ -17,7 +17,7 @@
 #include "types/hkpJacobianSchema.h"
 #include "types/hkpConstraintQueryOut.h"
 
-// @f4 0x141f93370
+// @f4 0x141f93370  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:17
 namespace ns_hknpBridgeConstraintAtom_ctor {
 struct hknpBridgeConstraintAtom;
 
@@ -43,7 +43,7 @@ hknpBridgeConstraintAtom* hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom
 }
 }   // namespace ns_hknpBridgeConstraintAtom_ctor
 
-// @f4 0x141f93390
+// @f4 0x141f93390  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:21
 namespace ns_hknpBridgeConstraintAtom_init {
 struct hkpConstraintData {
     virtual void unk00();
@@ -83,7 +83,7 @@ void hknpBridgeConstraintAtom::init(hkpConstraintData* ctData, bool wantsRuntime
 }
 }   // namespace ns_hknpBridgeConstraintAtom_init
 
-// @f4 0x141f933d0
+// @f4 0x141f933d0  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:33
 namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData {
 struct Holder;
 struct Target;
@@ -119,7 +119,7 @@ hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(
 }
 }   // namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData
 
-// @f4 0x141f93490
+// @f4 0x141f93490  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:46
 namespace ns_hknpMalleableConstraintData_dtor {
 struct hknpMalleableConstraintData;
 
@@ -165,7 +165,7 @@ void* hknpMalleableConstraintData_dtor(hknpMalleableConstraintData* apArg1)
 }
 }   // namespace ns_hknpMalleableConstraintData_dtor
 
-// @f4 0x141f93510
+// @f4 0x141f93510  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:73
 namespace ns_hknpMalleableConstraintData_setStrength {
     struct hknpMalleableConstraintData { unsigned int prefix[15]; float value;
     void setStrength(float value);
@@ -173,7 +173,7 @@ namespace ns_hknpMalleableConstraintData_setStrength {
 void hknpMalleableConstraintData::setStrength(float tau) { this->value = tau; }
 }   // namespace ns_hknpMalleableConstraintData_setStrength
 
-// @f4 0x141f93520
+// @f4 0x141f93520  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:78
 namespace ns_hknpMalleableConstraintData_getStrength {
 
 
@@ -193,7 +193,7 @@ float hknpMalleableConstraintData::getStrength() const {
 }
 }   // namespace ns_hknpMalleableConstraintData_getStrength
 
-// @f4 0x141f93530
+// @f4 0x141f93530  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:88
 // hknpMalleableConstraintData::getType - virtual function slot 4.
 // Returns the constraint data type identifier (hknpConstraintDataTypes enum value).
 // src: PC_PDB_2019 0x141f93530
@@ -202,7 +202,7 @@ int hknpMalleableConstraintData_getType()
     return 13;
 }
 
-// @f4 0x141f93540
+// @f4 0x141f93540  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:50
 namespace ns_hknpMalleableConstraintData_getConstraintInfo {
 struct hknpMalleableConstraintData;
 struct hkpConstraintData;
@@ -242,7 +242,7 @@ void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData*
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
 
-// @f4 0x141f93580
+// @f4 0x141f93580  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:83
 struct Object;
 struct Object2;
 
@@ -270,7 +270,7 @@ void* hknpMalleableConstraintData_isValid(Object* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141f935b0
+// @f4 0x141f935b0  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:58
 namespace ns_hknpMalleableConstraintData_getRuntimeInfo {
 // src: PC_PDB_2019 0x141f935b0
 
@@ -326,7 +326,7 @@ void hknpMalleableConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
 }
 }   // namespace ns_hknpMalleableConstraintData_getRuntimeInfo
 
-// @f4 0x141f935d0
+// @f4 0x141f935d0  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:63
 namespace ns_hknpMalleableConstraintData_buildJacobian {
 struct hkpVelocityAccumulator;
 class hkpConstraintInstance;
@@ -436,7 +436,7 @@ void hknpMalleableConstraintData::buildJacobian(const hkpConstraintQueryIn& in, 
 }
 }   // namespace ns_hknpMalleableConstraintData_buildJacobian
 
-// @f4 0x141f93680
+// @f4 0x141f93680  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:95
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -478,7 +478,7 @@ hkpWrappedConstraintData* hknpMalleableConstraintData::deepClone() const
     return clone;
 }
 
-// @f4 0x141f93740
+// @f4 0x141f93740  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.h:56
 namespace ns_hknpMalleableConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -508,7 +508,7 @@ void hknpMalleableConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpMalleableConstraintData_operator_new
 
-// @f4 0x141f93770
+// @f4 0x141f93770  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.h:56
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

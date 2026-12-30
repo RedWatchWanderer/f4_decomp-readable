@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfb0c0
+// @f4 0x141dfb0c0  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:69
 namespace ns_hclConvexHeightFieldShape_staticClass {
 extern char hclConvexHeightFieldShapeClass;
 
@@ -22,7 +22,7 @@ const void* BGSProcedureRangeExecState::hclConvexHeightFieldShape_staticClass() 
 }
 }   // namespace ns_hclConvexHeightFieldShape_staticClass
 
-// @f4 0x141dfb0d0
+// @f4 0x141dfb0d0  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:76
 namespace ns_finishLoadedObjecthclConvexHeightFieldShape {
 extern void* hclConvexHeightFieldShape_vftable[]; // ??_7hclConvexHeightFieldShape@@6B@
 
@@ -44,7 +44,7 @@ void finishLoadedObjecthclConvexHeightFieldShape(LocalHclConvexHeightFieldShape*
 }
 }   // namespace ns_finishLoadedObjecthclConvexHeightFieldShape
 
-// @f4 0x141dfb0f0
+// @f4 0x141dfb0f0  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:82
 namespace ns_cleanupLoadedObjecthclConvexHeightFieldShape {
 // Tail call through the object's vtable: the first virtual slot is invoked
 // with a single zeroed integer argument.  src: instruction bytes at 0x141dfb0f0
@@ -59,7 +59,7 @@ void hclConvexHeightFieldShape::cleanupLoadedObjecthclConvexHeightFieldShape() {
 }
 }   // namespace ns_cleanupLoadedObjecthclConvexHeightFieldShape
 
-// @f4 0x141dfb100
+// @f4 0x141dfb100  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:86
 namespace ns_getVtablehclConvexHeightFieldShape {
 // src: reasoned name
 
@@ -71,7 +71,7 @@ void* getVtablehclConvexHeightFieldShape()
 }
 }   // namespace ns_getVtablehclConvexHeightFieldShape
 
-// @f4 0x141dfb110
+// @f4 0x141dfb110  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:138
 // src: RTTI
 class hclShape
 {
@@ -96,13 +96,13 @@ hclConvexHeightFieldShape::hclConvexHeightFieldShape() : hclShape(5)
 {
 }
 
-// @f4 0x141dfb130
+// @f4 0x141dfb130  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:27
 void* hclConvexHeightFieldShape_operator_new(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141dfb140
+// @f4 0x141dfb140  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:27
 namespace ns_hclConvexHeightFieldShape_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -152,7 +152,7 @@ void* DeletehclConvexHeightFieldShape(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclConvexHeightFieldShape_scalar_deleting_dtor
 
-// @f4 0x141dfb1f0
+// @f4 0x141dfb1f0  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:85
 void hclConvexHeightFieldShape_createTransformedShape();
 
 void hclConvexHeightFieldShape_createTransformedShapeVirtual(void)
@@ -161,7 +161,7 @@ void hclConvexHeightFieldShape_createTransformedShapeVirtual(void)
     return;
 }
 
-// @f4 0x141dfb200
+// @f4 0x141dfb200  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:85
 void hclConvexHeightFieldShape_getClosestPoint4();
 
 void hclConvexHeightFieldShape_getClosestPoint4Virtual(void)
@@ -170,7 +170,7 @@ void hclConvexHeightFieldShape_getClosestPoint4Virtual(void)
     return;
 }
 
-// @f4 0x141dfb210
+// @f4 0x141dfb210  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.h:85
 void hclConvexHeightFieldShape_getClosestPoint();
 
 void hclConvexHeightFieldShape_getClosestPointVirtual(void)
@@ -179,7 +179,7 @@ void hclConvexHeightFieldShape_getClosestPointVirtual(void)
     return;
 }
 
-// @f4 0x142b0c3c0
+// @f4 0x142b0c3c0  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:66
 struct hkClass;
 struct hkClassMember;
 struct hkClassEnum;
@@ -202,7 +202,7 @@ void init_hclConvexHeightFieldShapeClass()
         hclConvexHeightFieldShape_Members, 7, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0c430
+// @f4 0x142b0c430  Havok/cloth/cloth/classes/reflections/hclConvexHeightFieldShapeReflection.cpp:108
 namespace ns_init_hclConvexHeightFieldShapeTypeInfo {
 const void* getVtablehclConvexHeightFieldShape();
 void finishLoadedObjecthclConvexHeightFieldShape(void* object, int32_t finishing);

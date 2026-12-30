@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e039d0
+// @f4 0x141e039d0  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:63
 namespace ns_hknpBodyReference_staticClass {
 extern char hknpBodyReferenceClass;
 
@@ -25,7 +25,7 @@ const void* BGSProcedureRangeExecState::hknpBodyReference_staticClass() const
 }
 }   // namespace ns_hknpBodyReference_staticClass
 
-// @f4 0x141e039e0
+// @f4 0x141e039e0  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:70
 namespace ns_finishLoadedObjecthknpBodyReference {
 extern void* hknpBodyReference_vftable[]; // ??_7hknpBodyReference@@6B@
 
@@ -42,7 +42,7 @@ void finishLoadedObjecthknpBodyReference(LocalHknpBodyReference* p)
 }
 }   // namespace ns_finishLoadedObjecthknpBodyReference
 
-// @f4 0x141e03a00
+// @f4 0x141e03a00  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpBodyReference {
 struct hknpBodyReference
 {
@@ -58,7 +58,7 @@ void hknpBodyReference::cleanupLoadedObjecthknpBodyReference()
 }
 }   // namespace ns_cleanupLoadedObjecthknpBodyReference
 
-// @f4 0x141e03a10
+// @f4 0x141e03a10  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:80
 namespace ns_getVtablehknpBodyReference {
 // src: reasoned name
 
@@ -70,13 +70,13 @@ void* getVtablehknpBodyReference()
 }
 }   // namespace ns_getVtablehknpBodyReference
 
-// @f4 0x141e03a20
+// @f4 0x141e03a20  Havok/physics/physics/dynamics/body/hknpBodyId.h:31
 void* hknpBodyId_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
 
-// @f4 0x141e03a30
+// @f4 0x141e03a30  Havok/physics/physics/dynamics/body/hknpBodyId.h:60
 namespace ns_hknpBodyReference_ctor {
 extern const char hknpBodyReference_vftable[];
 
@@ -94,13 +94,13 @@ void hknpBodyReference_dtor(void *object) {
   *reinterpret_cast<char **>(object) = &hkBaseObject_vftable;
 }
 
-// @f4 0x141e03a50
+// @f4 0x141e03a50  Havok/physics/physics/dynamics/body/hknpBodyId.h:51
 void* hknpBodyReference_operator_new(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141e03a60
+// @f4 0x141e03a60  Havok/physics/physics/dynamics/body/hknpBodyId.h:51
 namespace ns_hknpBodyReference_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -157,7 +157,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpBodyReference_scalar_deleting_dtor
 
-// @f4 0x142b0f760
+// @f4 0x142b0f760  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:60
 namespace ns_init_hknpBodyReferenceClass {
 struct hkClassMember;
 
@@ -182,7 +182,7 @@ void init_hknpBodyReferenceClass()
 }
 }   // namespace ns_init_hknpBodyReferenceClass
 
-// @f4 0x142b0f7d0
+// @f4 0x142b0f7d0  Havok/physics/physics/classes/reflections/hknpBodyIdReflection.cpp:102
 extern const char* hknpBodyReferenceTypeInfo;
 extern const char* hknpBodyReferenceTypeInfo_m_scopedName;
 extern void* hknpBodyReferenceTypeInfo_m_finishLoadedObjectFunction;

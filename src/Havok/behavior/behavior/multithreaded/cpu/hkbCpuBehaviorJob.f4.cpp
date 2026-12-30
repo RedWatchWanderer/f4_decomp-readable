@@ -4,7 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
 
-// @f4 0x141fafb60
+// @f4 0x141fafb60  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:824
 template <class T>
 class hkLocalBuffer
 {
@@ -267,7 +267,7 @@ void hkbCpuBehaviorJob::computeChildren(hkbGenerateNodesJob& job, hkbBehaviorGra
     outsideChildIndexMap.clearAndDeallocate();
 }
 
-// @f4 0x141fb0130
+// @f4 0x141fb0130  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbModifier_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

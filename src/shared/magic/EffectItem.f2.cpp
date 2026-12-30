@@ -7,7 +7,7 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x14006cfe0
+// @f4 0x14006cfe0  shared/magic/EffectItem.cpp:567
 // Effect item data: magnitude, area and duration. // src: PDB 1.10.155
 struct EffectItemDataFields
 {
@@ -80,7 +80,7 @@ different:
 	return true;
 }
 
-// @f4 0x14006df40
+// @f4 0x14006df40  shared/magic/EffectItem.cpp:488
 template<class Char, int Limit, class Policy> class BSStringT {
 public:
     Char *pString;

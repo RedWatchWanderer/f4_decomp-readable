@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include "shared/PapyrusVariable.h"
 
-// @f4 0x1413b11e0
+// @f4 0x1413b11e0  game/script/bindings/BGSBGSMusicTypeBindings.cpp:25
 namespace ns_GameScript_mem_MusicType_Add {
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 void TESAudio_ScriptedMusicState_Add(void*, void*, void*);
@@ -20,7 +20,7 @@ void GameScript_mem_MusicType_Add(void* apVM, void* auiStackID, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_MusicType_Add
 
-// @f4 0x1413b1200
+// @f4 0x1413b1200  game/script/bindings/BGSBGSMusicTypeBindings.cpp:36
 namespace ns_GameScript_mem_MusicType_Remove {
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 void TESAudio_ScriptedMusicState_Remove(void*, void*, void*);
@@ -31,7 +31,7 @@ void GameScript_mem_MusicType_Remove(void* apVM, void* auiStackID, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_MusicType_Remove
 
-// @f4 0x1413b1220
+// @f4 0x1413b1220  game/script/bindings/BGSBGSMusicTypeBindings.cpp:46
 // src: STRING "MusicType" (the script object type name it passes); reasoned name. It forwards the type id 0x71 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
@@ -41,7 +41,7 @@ void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x71, "MusicType");
 }
 
-// @f4 0x1413b13d0
+// @f4 0x1413b13d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BGSMusicType_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -111,7 +111,7 @@ void* BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor(void* apAr
     return apArg1;
 }
 
-// @f4 0x1413b14c0
+// @f4 0x1413b14c0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -152,7 +152,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType
 
-// @f4 0x1413b15a0
+// @f4 0x1413b15a0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSMusicType_ExtractFromVariable {
 class BGSMusicType;
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -237,7 +237,7 @@ namespace BSScript {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSMusicType_ExtractFromVariable
 
-// @f4 0x1413b1660
+// @f4 0x1413b1660  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -250,7 +250,7 @@ bool BSScript_NativeFunction0_BGSMusicType_void_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413b1670
+// @f4 0x1413b1670  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSMusicType_IsValid();
@@ -263,7 +263,7 @@ bool NiObject::BSScript_SelfTraits_BGSMusicType_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413b1680
+// @f4 0x1413b1680  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSMusicType_void_MarshallAndDispatch {
 class BGSMusicType;
 
@@ -330,7 +330,7 @@ template bool NativeFunction0<BGSMusicType, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BGSMusicType_void_MarshallAndDispatch
 
-// @f4 0x1413b16e0
+// @f4 0x1413b16e0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSMusicType_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -360,7 +360,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSMusicType_TypeMatches
 
-// @f4 0x142ad7500
+// @f4 0x142ad7500  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSMusicTypeBindings;
@@ -376,7 +376,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings
 
-// @f4 0x142ad7530
+// @f4 0x142ad7530  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSMusicTypeBindings[];
@@ -391,7 +391,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings
 
-// @f4 0x142ad7560
+// @f4 0x142ad7560  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSMusicTypeBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSMusicTypeBindings;
@@ -407,7 +407,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSMusicTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSMusicTypeBindings
 
-// @f4 0x142ad7590
+// @f4 0x142ad7590  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSMusicTypeBindings;
@@ -423,7 +423,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings
 
-// @f4 0x142ad75c0
+// @f4 0x142ad75c0  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings[];
 void BSFixedString_ctor_char(void*, void*);

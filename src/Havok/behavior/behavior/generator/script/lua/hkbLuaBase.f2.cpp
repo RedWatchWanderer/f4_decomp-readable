@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419ff520
+// @f4 0x1419ff520  Havok/behavior/behavior/generator/script/lua/hkbluaquaternion.cxx:255
 namespace ns_hkbLuaBase_hkQuaternion_pow {
 namespace hkbInternal
 {
@@ -38,7 +38,7 @@ int hkbLuaBase::hkQuaternion___pow(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_pow
 
-// @f4 0x141a01520
+// @f4 0x141a01520  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:247
 namespace hkbInternal
 {
     struct lua_State;

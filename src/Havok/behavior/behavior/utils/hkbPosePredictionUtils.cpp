@@ -8,7 +8,7 @@
 #include "shared/Vector4.h"
 #include "types/hkbPosePredictionUtils.h"
 
-// @f4 0x141a89560
+// @f4 0x141a89560  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbPosePredictionUtils(const __m128* values)
 {
@@ -17,7 +17,7 @@ __m128 hkMath_quadReciprocal_hkbPosePredictionUtils(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141a89580
+// @f4 0x141a89580  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPosePredictionUtils(const Vector4* vector)
 {
@@ -27,7 +27,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbPosePredictionUtils(const Vector4* vec
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141a89790
+// @f4 0x141a89790  Havok/behavior/behavior/utils/hkbPosePredictionUtils.cpp:60
 namespace ns_hkbPosePredictionUtils_predictWorldFromModel {
 // src: PC_PDB_2019 0x141a89790
 // hkbPosePredictionUtils::predictWorldFromModel
@@ -116,7 +116,7 @@ void hkbPosePredictionUtils::predictWorldFromModel(const hkbCharacter& character
 }
 }   // namespace ns_hkbPosePredictionUtils_predictWorldFromModel
 
-// @f4 0x141a89860
+// @f4 0x141a89860  Havok/behavior/behavior/utils/hkbPosePredictionUtils.cpp:75
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -144,7 +144,7 @@ void hkbPosePredictionUtils::predictWorldFromModelError(const hkbCharacter &char
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141a89e00
+// @f4 0x141a89e00  Havok/behavior/behavior/utils/hkbPosePredictionUtils.cpp:117
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

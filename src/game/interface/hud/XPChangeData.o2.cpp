@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "shared/XPChangeData.h"
 
-// @f4 0x140ae5770
+// @f4 0x140ae5770  game/interface/hud/XPChangeData.cpp:27
 
 XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t aPlayerLevel, float aIntialExperiencePoints, float aExperiencePointsAdded, bool aSyncedXP)
 {

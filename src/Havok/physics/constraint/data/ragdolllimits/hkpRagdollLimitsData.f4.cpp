@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14192c350
+// @f4 0x14192c350  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline

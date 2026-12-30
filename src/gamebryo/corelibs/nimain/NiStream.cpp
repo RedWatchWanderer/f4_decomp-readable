@@ -52,7 +52,7 @@
 #include "types/NiTriShape.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141bb94c0
+// @f4 0x141bb94c0  gamebryo/corelibs/nimain/NiStream.cpp:396
 namespace ns_NiStream_RemoveAllObjects {
 extern "C" {
 __declspec(dllimport) void EnterCriticalSection(void* cs);
@@ -92,7 +92,7 @@ void NiStream::RemoveAllObjects()
 }
 }   // namespace ns_NiStream_RemoveAllObjects
 
-// @f4 0x141bb9640
+// @f4 0x141bb9640  gamebryo/corelibs/nimain/NiStream.cpp:1434
 namespace ns_NiStream_Save_char {
 extern "C" __declspec(dllimport) int strcpy_s(char* dest, size_t size, const char* src);
 extern "C" __declspec(dllimport) int strncpy_s(char* dest, size_t size, const char* src, size_t count);
@@ -134,7 +134,7 @@ extern "C" bool NiStream_Save_char(NiStream* self, const char* pcFileName)
 }
 }   // namespace ns_NiStream_Save_char
 
-// @f4 0x141bb9730
+// @f4 0x141bb9730  gamebryo/corelibs/nimain/NiStream.cpp:1034
 // The memory stream the target fills.  src: reasoned name
 struct NiMemStream {
     char bytes[0x38];
@@ -165,7 +165,7 @@ bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
     return result;
 }
 
-// @f4 0x141bb97e0
+// @f4 0x141bb97e0  gamebryo/corelibs/nimain/NiStream.cpp:1044
 namespace ns_NiStream_Load_NiBinaryStream {
 
 // NiBinaryStream and NiStream are not in the shared headers yet; the layouts are the
@@ -241,7 +241,7 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
 }
 }   // namespace ns_NiStream_Load_NiBinaryStream
 
-// @f4 0x141bb9830
+// @f4 0x141bb9830  gamebryo/corelibs/nimain/NiStream.cpp:1471
 // Saves the stream's objects to an output stream: the output is set for the save and cleared after it; returns what the save returned.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -284,7 +284,7 @@ bool NiStream::Save(NiBinaryStream* output)
     return result;
 }
 
-// @f4 0x141bb9890
+// @f4 0x141bb9890  gamebryo/corelibs/nimain/NiStream.cpp:1612
 namespace crt {
 extern "C" __declspec(dllimport) int strcpy_s(char* dest, size_t size, const char* src);
 extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** context);
@@ -310,7 +310,7 @@ unsigned int NiStream_GetVersionFromString(const char* text)
     return result;
 }
 
-// @f4 0x141bb9910
+// @f4 0x141bb9910  gamebryo/corelibs/nimain/NiStream.cpp:361
 struct Obj {
     char m_pad[0x4e8];
     int m_value;
@@ -318,7 +318,7 @@ struct Obj {
 
 void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
 
-// @f4 0x141bb9920
+// @f4 0x141bb9920  gamebryo/corelibs/nimain/NiStream.cpp:1498
 namespace ns_NiStream_LoadCString {
 extern "C" void* NiMalloc_uint64(int64_t size);
 
@@ -351,7 +351,7 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
 }
 }   // namespace ns_NiStream_LoadCString
 
-// @f4 0x141bb99c0
+// @f4 0x141bb99c0  gamebryo/corelibs/nimain/NiStream.cpp:1530
 namespace ns_NiStream_SaveCString {
 // src: PC_PDB_2019 0x141bb99c0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
@@ -425,7 +425,7 @@ void NiStream::SaveCString(const char* pcString)
 }
 }   // namespace ns_NiStream_SaveCString
 
-// @f4 0x141bb9af0
+// @f4 0x141bb9af0  gamebryo/corelibs/nimain/NiStream.cpp:1588
 namespace ns_NiStream_SaveFixedString {
 // src: PC_PDB_2019 0x141bb9af0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
@@ -531,7 +531,7 @@ void NiStream::SaveFixedString(const BSFixedString& kString)
 }
 }   // namespace ns_NiStream_SaveFixedString
 
-// @f4 0x141bb9cd0
+// @f4 0x141bb9cd0  gamebryo/corelibs/nimain/NiStream.cpp:423
 namespace ns_NiStream_RegisterFixedString {
 // Layout of the part of BSStream this function touches: the container at +0x378 receives items that are not
 // already in the array at +0x380 (a data pointer, a capacity and a count).
@@ -566,7 +566,7 @@ bool NiStream_RegisterFixedString(BSStream* self, void** kString) {
 }
 }   // namespace ns_NiStream_RegisterFixedString
 
-// @f4 0x141bb9f50
+// @f4 0x141bb9f50  gamebryo/corelibs/nimain/NiStream.cpp:513
 namespace ns_NiStream_GetLinkIDFromObject {
 // The link ID registered for an object while saving, or 0xFFFFFFFF when it has none (or no object is given).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -631,7 +631,7 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* pkObject) const
 }
 }   // namespace ns_NiStream_GetLinkIDFromObject
 
-// @f4 0x141bb9fe0
+// @f4 0x141bb9fe0  gamebryo/corelibs/nimain/NiStream.cpp:458
 namespace ns_NiStream_ReadLinkID {
 struct NiStream;
 class NiBinaryStream;
@@ -700,7 +700,7 @@ void NiStream::ReadLinkID()
 }
 }   // namespace ns_NiStream_ReadLinkID
 
-// @f4 0x141bba070
+// @f4 0x141bba070  gamebryo/corelibs/nimain/NiStream.cpp:489
 namespace ns_NiStream_ReadMultipleLinkIDs {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern __declspec(thread) unsigned char pLinkIDBlocksAS[];
@@ -776,7 +776,7 @@ int NiStream_ReadMultipleLinkIDs(__int64 self)
 }
 }   // namespace ns_NiStream_ReadMultipleLinkIDs
 
-// @f4 0x141bba130
+// @f4 0x141bba130  gamebryo/corelibs/nimain/NiStream.cpp:465
 class DispatchInterface_25 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -802,7 +802,7 @@ uint64_t NiStream_ResolveLinkID(uint64_t self)
     return value7;
 }
 
-// @f4 0x141bba1a0
+// @f4 0x141bba1a0  gamebryo/corelibs/nimain/NiStream.cpp:476
 namespace ns_NiStream_GetObjectFromLinkID {
 // TLS index for the game's thread-local block  // src: PDB 1.10.155
 extern "C" unsigned tls_index;
@@ -851,7 +851,7 @@ void* NiStream::GetObjectFromLinkID()
 }
 }   // namespace ns_NiStream_GetObjectFromLinkID
 
-// @f4 0x141bba200
+// @f4 0x141bba200  gamebryo/corelibs/nimain/NiStream.cpp:501
 namespace ns_NiStream_GetNumberOfLinkIDs {
 class NiStream;
 extern __declspec(thread) void *pLinkIDBlocksAS;
@@ -867,7 +867,7 @@ uint32_t NiStream_GetNumberOfLinkIDs(void *object) {
 }
 }   // namespace ns_NiStream_GetNumberOfLinkIDs
 
-// @f4 0x141bba240
+// @f4 0x141bba240  gamebryo/corelibs/nimain/NiStream.cpp:508
 namespace ns_NiStream_SetNumberOfLinkIDs {
 // The allocator behind BSScrapArray: the per-thread scratch array. The block
 // lives at +0x08, the count in the shared BSTArrayBase tail.
@@ -901,7 +901,7 @@ void BSScrapArrayAllocator::Add(uint32_t uiLinks)
 }
 }   // namespace ns_NiStream_SetNumberOfLinkIDs
 
-// @f4 0x141bba2c0
+// @f4 0x141bba2c0  gamebryo/corelibs/nimain/NiStream.cpp:865
 struct Holder {
     uint8_t data[0x1d0];
     uint32_t flags;
@@ -927,7 +927,7 @@ void* NiStream_GetGroupFromID(Holder* obj, uint32_t index)
     return obj->Get(index);
 }
 
-// @f4 0x141bba2f0
+// @f4 0x141bba2f0  gamebryo/corelibs/nimain/NiStream.cpp:870
 namespace ns_NiStream_GetIDFromGroup {
 
 // The stream's small group table: up to four descriptors are kept inline, while a larger
@@ -974,7 +974,7 @@ unsigned int NiStream::GetIDFromGroup(NiObjectGroup* pkGroup) const
 }
 }   // namespace ns_NiStream_GetIDFromGroup
 
-// @f4 0x141bba340
+// @f4 0x141bba340  gamebryo/corelibs/nimain/NiStream.cpp:1650
 namespace ns_NiStream_SetTexture {
 class ITextureDB;
 
@@ -994,7 +994,7 @@ void NiStream_SetTexture()
 }
 }   // namespace ns_NiStream_SetTexture
 
-// @f4 0x141bba360
+// @f4 0x141bba360  gamebryo/corelibs/nimain/NiStream.cpp:1655
 namespace ns_NiStream_GetTexture {
 class ITextureDB;
 
@@ -1015,13 +1015,13 @@ void NiStream_GetTexture()
 }
 }   // namespace ns_NiStream_GetTexture
 
-// @f4 0x141bba380
+// @f4 0x141bba380  gamebryo/corelibs/nimain/NiStream.cpp:1660
 // Does nothing (an empty override or callback).
 void NiStream_SetSearchPath()
 {
 }
 
-// @f4 0x141bba390
+// @f4 0x141bba390  gamebryo/corelibs/nimain/NiStream.cpp:1063
 namespace ns_NiStream_RegisterLoader {
 extern void* NiStream_ms_pkLoaders;
 void NiTStringTemplateMap_SetAt_NiObject(void*, void*, void*);
@@ -1033,7 +1033,7 @@ int NiStream_RegisterLoader(void* pcName, void* pfnFunc)
 }
 }   // namespace ns_NiStream_RegisterLoader
 
-// @f4 0x141bba3c0
+// @f4 0x141bba3c0  gamebryo/corelibs/nimain/NiStream.cpp:1076
 namespace ns_NiStream_UnregisterLoader {
 extern void* NiStream_ms_pkLoaders;
 void NiTMapBase_RemoveAt_char(void*, void*);
@@ -1044,7 +1044,7 @@ void NiStream_UnregisterLoader(void* pcClassName)
 }
 }   // namespace ns_NiStream_UnregisterLoader
 
-// @f4 0x141bba3e0
+// @f4 0x141bba3e0  gamebryo/corelibs/nimain/NiStream.cpp:1081
 namespace ns_NiStream_RegisterPostProcessFunction {
 extern void* NiStream_ms_pkPostProcessFunctions;
 void NiTArray_AddFirstEmpty_NiStream(void* manager, void* const* item);
@@ -1055,7 +1055,7 @@ void NiStream_RegisterPostProcessFunction(void* pfnFunc)
 }
 }   // namespace ns_NiStream_RegisterPostProcessFunction
 
-// @f4 0x141bba410
+// @f4 0x141bba410  gamebryo/corelibs/nimain/NiStream.cpp:1096
 namespace ns_NiStream_UnregisterPostProcessFunction {
 struct StreamArr {
     uint8_t unk00[8];
@@ -1089,7 +1089,7 @@ void target(void* pfnFunc) {
 }
 }   // namespace ns_NiStream_UnregisterPostProcessFunction
 
-// @f4 0x141bba5b0
+// @f4 0x141bba5b0  gamebryo/corelibs/nimain/NiStream.cpp:270
 namespace ns_NiStream_SDMShutdown {
 class DispatchInterface_32 {
 public:
@@ -1128,7 +1128,7 @@ void NiStream_SDMShutdown()
 }
 }   // namespace ns_NiStream_SDMShutdown
 
-// @f4 0x141bba5f0
+// @f4 0x141bba5f0  gamebryo/corelibs/nimain/NiStream.cpp:722
 namespace ns_NiStream_CreateObjectByRTTI {
 typedef void* (*Callback)();
 
@@ -1165,7 +1165,7 @@ void* NiStream_CreateObjectByRTTI(void* pcRTTI)
 }
 }   // namespace ns_NiStream_CreateObjectByRTTI
 
-// @f4 0x141bba680
+// @f4 0x141bba680  gamebryo/corelibs/nimain/NiStream.cpp:1681
 namespace ns_NiStream_SetFilePath {
 struct NiStream
 {
@@ -1191,7 +1191,7 @@ void NiStream::NiStream_SetFilePath(const char* pcFilePath)
 }
 }   // namespace ns_NiStream_SetFilePath
 
-// @f4 0x141bba6e0
+// @f4 0x141bba6e0  gamebryo/corelibs/nimain/NiStream.cpp:1664
 extern uint8_t NiStream_bUseDefaultPath;
 
 uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
@@ -1205,7 +1205,7 @@ uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
     return 0;
 }
 
-// @f4 0x141bba730
+// @f4 0x141bba730  gamebryo/corelibs/nimain/NiStream.cpp:527
 namespace ns_NiStream_LoadHeader {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -1306,7 +1306,7 @@ bool NiStream_LoadHeader(NiStream* state) {
 }
 }   // namespace ns_NiStream_LoadHeader
 
-// @f4 0x141bbab10
+// @f4 0x141bbab10  gamebryo/corelibs/nimain/NiStream.cpp:1140
 namespace ns_NiStream_SaveHeader {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -1390,7 +1390,7 @@ void NiStream::SaveHeader()
 }
 }   // namespace ns_NiStream_SaveHeader
 
-// @f4 0x141bbad70
+// @f4 0x141bbad70  gamebryo/corelibs/nimain/NiStream.cpp:882
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 namespace ns_NiStream_LoadStream {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -1682,7 +1682,7 @@ bool NiStream::LoadStream()
 }   // namespace ns_NiStream_LoadStream
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141bbb0e0
+// @f4 0x141bbb0e0  gamebryo/corelibs/nimain/NiStream.cpp:1387
 namespace ns_NiStream_SaveStream {
 struct NiStream;
 
@@ -1854,7 +1854,7 @@ bool NiStream_SaveStream(NiStream* stream)
 }
 }   // namespace ns_NiStream_SaveStream
 
-// @f4 0x141bbb2a0
+// @f4 0x141bbb2a0  gamebryo/corelibs/nimain/NiStream.cpp:1377
 namespace ns_NiStream_RegisterObjects {
 // Registers each top-level object of the stream.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1956,7 +1956,7 @@ void NiStream::RegisterObjects()
 }
 }   // namespace ns_NiStream_RegisterObjects
 
-// @f4 0x141bbb430
+// @f4 0x141bbb430  gamebryo/corelibs/nimain/NiStream.cpp:1194
 namespace ns_NiStream_SaveTopLevelObjects {
 // Writes the number of top-level objects, then a link to each of them.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -2020,7 +2020,7 @@ void NiStream::SaveTopLevelObjects()
 }
 }   // namespace ns_NiStream_SaveTopLevelObjects
 
-// @f4 0x141bbb670
+// @f4 0x141bbb670  gamebryo/corelibs/nimain/NiStream.cpp:1263
 namespace ns_NiStream_PreSaveObjectSizeTable {
 // Binary stream the object stream reads from and writes to.
 class NiBinaryStream {
@@ -2059,7 +2059,7 @@ uint64_t NiStream::PreSaveObjectSizeTable()
 }
 }   // namespace ns_NiStream_PreSaveObjectSizeTable
 
-// @f4 0x141bbb700
+// @f4 0x141bbb700  gamebryo/corelibs/nimain/NiStream.cpp:1276
 struct OutStream3 {
     virtual void v0(); virtual void v1();
     virtual void v10(uint64_t delta);
@@ -2089,7 +2089,7 @@ bool write_u32_arr(WriterObj* self, uint64_t a2) {
     return true;
 }
 
-// @f4 0x141bbb7a0
+// @f4 0x141bbb7a0  gamebryo/corelibs/nimain/NiStream.cpp:788
 namespace ns_NiStream_LoadObjectSizeTable {
 // BSStream slot 22: reads one 32-bit value per entry into a counted array.
 
@@ -2159,7 +2159,7 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
 }
 }   // namespace ns_NiStream_LoadObjectSizeTable
 
-// @f4 0x141bbb870
+// @f4 0x141bbb870  gamebryo/corelibs/nimain/NiStream.cpp:1484
 namespace ns_NiStream_FreeLoadData {
 // The global lock.  src: reasoned name
 extern "C" char NiStream_ms_kCleanupCriticalSection[];
@@ -2191,13 +2191,13 @@ void NiStream::FreeLoadData()
 }
 }   // namespace ns_NiStream_FreeLoadData
 
-// @f4 0x141bbb8c0
+// @f4 0x141bbb8c0  gamebryo/corelibs/nimain/NiStream.cpp:1132
 // Does nothing (an empty override or callback).
 void NiStream_SetSelectiveUpdateFlagsForOldVersions()
 {
 }
 
-// @f4 0x141bbb8d0
+// @f4 0x141bbb8d0  gamebryo/corelibs/nimain/NiStream.cpp:1110
 namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive {
 // src: PC_PDB_2019 0x141bbb8d0
 // NiStream::SetSelectiveUpdateFlagsTTTFRecursive — clear 0x10, set 0xe, walk child array.
@@ -2250,7 +2250,7 @@ void NiStream::SetSelectiveUpdateFlagsTTTFRecursive(NiAVObject* pkAVObject)
 }
 }   // namespace ns_NiStream_SetSelectiveUpdateFlagsTTTFRecursive
 
-// @f4 0x141bbb960
+// @f4 0x141bbb960  gamebryo/corelibs/nimain/NiStream.cpp:1517
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2285,7 +2285,7 @@ uint32_t NiStream_LoadRTTIString(uint64_t self, uint64_t pcString)
     return value10;
 }
 
-// @f4 0x141bbc240
+// @f4 0x141bbc240  gamebryo/corelibs/nimain/NiStream.cpp:707
 struct ErrorReporter {
     uint8_t unk000[0x4e8];
     uint32_t errorCode;
@@ -2299,7 +2299,7 @@ void NiStream_RTTIError(ErrorReporter* reporter, const char* name)
     strcat_s(reporter->message, 0x104, ": cannot find create function.");
 }
 
-// @f4 0x141bbc290
+// @f4 0x141bbc290  gamebryo/corelibs/nimain/NiStream.cpp:434
 namespace ns_NiStream_GetStringID {
 extern uint64_t BSFixedString_QString(uint64_t);
 
@@ -2331,7 +2331,7 @@ uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
 }
 }   // namespace ns_NiStream_GetStringID
 
-// @f4 0x141bbc2f0
+// @f4 0x141bbc2f0  gamebryo/corelibs/nimain/NiStream.cpp:1292
 namespace ns_NiStream_SaveFixedStringTable {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
@@ -2432,7 +2432,7 @@ void NiStream::SaveFixedStringTable()
 }
 }   // namespace ns_NiStream_SaveFixedStringTable
 
-// @f4 0x141bbc580
+// @f4 0x141bbc580  gamebryo/corelibs/nimain/NiStream.cpp:846
 namespace ns_NiStream_LoadObjectGroups {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2552,7 +2552,7 @@ void NiStream::LoadObjectGroups()
 }
 }   // namespace ns_NiStream_LoadObjectGroups
 
-// @f4 0x141bbc760
+// @f4 0x141bbc760  gamebryo/corelibs/nimain/NiStream.cpp:1364
 namespace ns_NiStream_SaveObjectGroups {
 struct NiStream {
     uint8_t unk00[0x1d0];
@@ -2596,7 +2596,7 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
 }
 }   // namespace ns_NiStream_SaveObjectGroups
 
-// @f4 0x141bbca80
+// @f4 0x141bbca80  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 struct Stream
 {
 	virtual void F0();
@@ -2614,7 +2614,7 @@ void NiBinaryStreamSave_bool(Stream* apThis, const void* apValue, unsigned int a
 	apThis->iPos += apThis->Op(apValue, auiCount);
 }
 
-// @f4 0x141bbcaa0
+// @f4 0x141bbcaa0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_bool {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -2670,7 +2670,7 @@ void NiStreamSaveBinary<bool>(NiStream& stream, bool& value)
 }
 }   // namespace ns_NiStreamSaveBinary_bool
 
-// @f4 0x141bbcae0
+// @f4 0x141bbcae0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor {
 // The vtable of BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<64>>.
 // src: symbol (??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CA@@@@@6B@)
@@ -2713,7 +2713,7 @@ ArrayOwner* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(ArrayOwner
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor
 
-// @f4 0x141bbcb40
+// @f4 0x141bbcb40  bscore/BSTSmallArray.inl:141
 namespace ns_BSTSmallArray_NiObjectGroup_4_ctor {
 struct Object;
 struct Localm18;
@@ -2747,7 +2747,7 @@ Object* BSTSmallArray_NiObjectGroup_4_ctor(Object* apThis, unsigned int auiReser
 }
 }   // namespace ns_BSTSmallArray_NiObjectGroup_4_ctor
 
-// @f4 0x141bbcbc0
+// @f4 0x141bbcbc0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiStream {
 uint64_t NiMalloc_uint64(uint64_t);
 
@@ -2769,7 +2769,7 @@ uint64_t NiTArray_ctor_NiStream(uint64_t self, uint64_t uiMaxSize, uint64_t uiGr
 }
 }   // namespace ns_NiTArray_ctor_NiStream
 
-// @f4 0x141bbcc10
+// @f4 0x141bbcc10  gamebryo/corelibs/nimain/NiTLargeArray.inl:20
 namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor {
 uint64_t NiMalloc_uint64(uint64_t);
 
@@ -2791,7 +2791,7 @@ uint64_t NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor(uint64_
 }
 }   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor
 
-// @f4 0x141bbcc60
+// @f4 0x141bbcc60  gamebryo/corelibs/nimain/NiTLargeArray.inl:20
 namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_ctor {
 uint64_t NiTNewInterface_NiPointer_NiObject_Allocate(uint32_t);
 
@@ -2813,7 +2813,7 @@ uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_cto
 }
 }   // namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_ctor
 
-// @f4 0x141bbccb0
+// @f4 0x141bbccb0  gamebryo/corelibs/nimain/NiTLargeArray.inl:20
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_ctor {
 void* NiTNewInterface_BSFixedString_Allocate(uint32_t count); // allocates count fixed strings
 
@@ -2847,7 +2847,7 @@ NiTLargeArray<T, Alloc>::NiTLargeArray(uint32_t m, uint32_t g) : maxSize(m), gro
 template NiTLargeArray<BSFixedString, NiTNewInterface<BSFixedString> >::NiTLargeArray(uint32_t, uint32_t);
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_ctor
 
-// @f4 0x141bbcd00
+// @f4 0x141bbcd00  gamebryo/corelibs/nimain/NiTLargeArray.inl:392
 namespace ns_NiTLargeObjectArray_NiPointer_NiObject_ctor {
 extern unsigned char NiTLargeArray_vftable[];
 extern unsigned char NiTLargeObjectArray_NiPointer_NiObject_vftable[];
@@ -2880,7 +2880,7 @@ LargeArray* NiTLargeObjectArray_NiPointer_NiObject_ctor(LargeArray* object, uint
 }
 }   // namespace ns_NiTLargeObjectArray_NiPointer_NiObject_ctor
 
-// @f4 0x141bbcd60
+// @f4 0x141bbcd60  gamebryo/corelibs/nimain/NiTLargeArray.inl:392
 namespace ns_NiTLargeObjectArray_BSFixedString_ctor {
 extern unsigned char NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_vftable[];
 extern unsigned char NiTLargeObjectArray_BSFixedString_vftable[];
@@ -2913,7 +2913,7 @@ LargeArray* NiTLargeObjectArray_BSFixedString_ctor(LargeArray* object, uint32_t 
 }
 }   // namespace ns_NiTLargeObjectArray_BSFixedString_ctor
 
-// @f4 0x141bbcdc0
+// @f4 0x141bbcdc0  gamebryo/corelibs/nimain/NiTLargeArray.inl:399
 namespace ns_NiTLargePrimitiveArray_unsigned_int_ctor {
 uint64_t NiMalloc_uint64(uint64_t);
 
@@ -2937,7 +2937,7 @@ uint64_t NiTLargePrimitiveArray_unsigned_int_ctor(uint64_t self, uint64_t uiMaxS
 }
 }   // namespace ns_NiTLargePrimitiveArray_unsigned_int_ctor
 
-// @f4 0x141bbce20
+// @f4 0x141bbce20  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_ctor {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_ushort;
@@ -2969,7 +2969,7 @@ MapStub *MapStub::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_sh
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_ctor
 
-// @f4 0x141bbce70
+// @f4 0x141bbce70  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_ctor_NiObject {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_char_NiObject;
@@ -3001,7 +3001,7 @@ MapStub *MapStub::NiTMapBase_ctor_NiObject(unsigned int uiHashSize)
 }
 }   // namespace ns_NiTMapBase_ctor_NiObject
 
-// @f4 0x141bbcec0
+// @f4 0x141bbcec0  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_ctor {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_NiObject_uint;
@@ -3033,7 +3033,7 @@ MapStub *MapStub::Construct(unsigned int uiHashSize)
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_ctor
 
-// @f4 0x141bbcf10
+// @f4 0x141bbcf10  gamebryo/corelibs/nimain/nitpointermap.h:29
 namespace ns_NiTPointerMap_char_unsigned_short_ctor {
 template <class K, class V> class NiTMapItem;
 template <class T> class DFALL;
@@ -3074,7 +3074,7 @@ NiTPointerMap<const char*, unsigned short>::NiTPointerMap(unsigned int hashSize)
 }
 }   // namespace ns_NiTPointerMap_char_unsigned_short_ctor
 
-// @f4 0x141bbcf70
+// @f4 0x141bbcf70  gamebryo/corelibs/nimain/nitpointermap.h:29
 namespace ns_NiTPointerMap_char_NiObject_cdecl_void_ctor {
 class NiObject;
 template <class K, class V> class NiTMapItem;
@@ -3116,7 +3116,7 @@ NiTPointerMap<const char*, NiObject* (*)()>::NiTPointerMap(unsigned int hashSize
 }
 }   // namespace ns_NiTPointerMap_char_NiObject_cdecl_void_ctor
 
-// @f4 0x141bbcfd0
+// @f4 0x141bbcfd0  gamebryo/corelibs/nimain/nitpointermap.h:29
 namespace ns_NiTPointerMap_NiObject_unsigned_int_ctor {
 class NiObject;
 template <class K, class V> class NiTMapItem;
@@ -3158,7 +3158,7 @@ NiTPointerMap<const NiObject*, unsigned int>::NiTPointerMap(unsigned int hashSiz
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_ctor
 
-// @f4 0x141bbd030
+// @f4 0x141bbd030  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_void_cdecl_NiStream_NiObject_ctor {
 class NiStream;
 
@@ -3210,7 +3210,7 @@ NiTPrimitiveArray<NiStreamLoadFunction>::NiTPrimitiveArray(unsigned short maxSiz
 }
 }   // namespace ns_NiTPrimitiveArray_void_cdecl_NiStream_NiObject_ctor
 
-// @f4 0x141bbd090
+// @f4 0x141bbd090  gamebryo/corelibs/nimain/nitstringmap.inl:27
 namespace ns_NiTStringPointerMap_unsigned_short_ctor {
 void* NiMalloc_uint64(uint32_t size);
 
@@ -3264,7 +3264,7 @@ NiTStringPointerMap<unsigned short >::NiTStringPointerMap(uint32_t hashSize, boo
 }
 }   // namespace ns_NiTStringPointerMap_unsigned_short_ctor
 
-// @f4 0x141bbd100
+// @f4 0x141bbd100  gamebryo/corelibs/nimain/nitstringmap.inl:27
 namespace ns_NiTStringPointerMap_NiObject_cdecl_void_ctor {
 void* NiMalloc_uint64(uint32_t size);
 
@@ -3321,7 +3321,7 @@ NiTStringPointerMap<NiObject* (*)() >::NiTStringPointerMap(uint32_t hashSize, bo
 }
 }   // namespace ns_NiTStringPointerMap_NiObject_cdecl_void_ctor
 
-// @f4 0x141bbd170
+// @f4 0x141bbd170  gamebryo/corelibs/nimain/nitstringmap.inl:34
 namespace ns_NiTStringTemplateMap_ctor_ushort {
 void* NiMalloc_uint64(unsigned int size);
 
@@ -3375,7 +3375,7 @@ NiTStringTemplateMap<TPARENT, TVAL>::NiTStringTemplateMap(unsigned int hashSize,
 template NiTStringTemplateMap<NiTPointerMap<const char*, unsigned short>, unsigned short>::NiTStringTemplateMap(unsigned int hashSize, bool copy);
 }   // namespace ns_NiTStringTemplateMap_ctor_ushort
 
-// @f4 0x141bbd1e0
+// @f4 0x141bbd1e0  gamebryo/corelibs/nimain/nitstringmap.inl:34
 namespace ns_NiTStringTemplateMap_ctor_NiObject {
 extern const void* const NiTMapBase_vftable_char_NiObject[];
 extern const void* const NiTStringTemplateMap_vftable_NiObject[];
@@ -3407,7 +3407,7 @@ StringFactoryMap* NiTStringTemplateMap_ctor(StringFactoryMap* map, uint32_t uiHa
 }
 }   // namespace ns_NiTStringTemplateMap_ctor_NiObject
 
-// @f4 0x141bbd250
+// @f4 0x141bbd250  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_dtor {
 // BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3487,7 +3487,7 @@ void SmallArray::BSTSmallArray_NiObjectGroup_4_dtor()
 }
 }   // namespace ns_BSTSmallArray_NiObjectGroup_4_dtor
 
-// @f4 0x141bbd3d0
+// @f4 0x141bbd3d0  gamebryo/corelibs/nimain/nitmapbase.inl:34
 namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor {
 uint64_t NiTMapBase_RemoveAll_ushort();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
@@ -3503,7 +3503,7 @@ uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor(
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor
 
-// @f4 0x141bbd400
+// @f4 0x141bbd400  gamebryo/corelibs/nimain/nitmapbase.inl:34
 namespace ns_NiTMapBase_dtor_NiObject {
 uint64_t NiTMapBase_RemoveAll_char_NiObject();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
@@ -3519,7 +3519,7 @@ uint64_t NiTMapBase_dtor_NiObject(uint64_t self)
 }
 }   // namespace ns_NiTMapBase_dtor_NiObject
 
-// @f4 0x141bbd430
+// @f4 0x141bbd430  gamebryo/corelibs/nimain/nitmapbase.inl:34
 uint64_t NiTMapBase_RemoveAll_NiObject_uint();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
@@ -3533,7 +3533,7 @@ uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dto
     return NiFree_NiMemoryDefines(value3);
 }
 
-// @f4 0x141bbd460
+// @f4 0x141bbd460  gamebryo/corelibs/nimain/nitpointermap.inl:18
 namespace ns_NiTPointerMap_char_unsigned_short_dtor {
 // NiTPointerMap<const char*, unsigned short> (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct NiTPointerMap_char_unsignedshort {
@@ -3561,7 +3561,7 @@ void DestroyNiTPointerMap_char_unsignedshort(NiTPointerMap_char_unsignedshort* m
 }
 }   // namespace ns_NiTPointerMap_char_unsigned_short_dtor
 
-// @f4 0x141bbd4a0
+// @f4 0x141bbd4a0  gamebryo/corelibs/nimain/nitpointermap.inl:18
 namespace ns_NiTPointerMap_char_NiObject_cdecl_void_dtor {
 // ??_7?$NiTPointerMap@PEBDP6APEAVNiObject@@XZ@@6B@ (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct LocalNiTPointerMap {
@@ -3589,7 +3589,7 @@ void DestroyNiTPointerMap(LocalNiTPointerMap* map)
 }
 }   // namespace ns_NiTPointerMap_char_NiObject_cdecl_void_dtor
 
-// @f4 0x141bbd4e0
+// @f4 0x141bbd4e0  gamebryo/corelibs/nimain/nitpointermap.inl:18
 namespace ns_NiTPointerMap_NiObject_unsigned_int_dtor {
 // NiTPointerMap<const NiObject*, unsigned int> (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct NiTPointerMap_NiObject_unsignedint {
@@ -3617,7 +3617,7 @@ void DestroyNiTPointerMap_NiObject_unsignedint(NiTPointerMap_NiObject_unsignedin
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_dtor
 
-// @f4 0x141bbd560
+// @f4 0x141bbd560  gamebryo/corelibs/nimain/nitstringmap.inl:40
 namespace ns_NiTStringTemplateMap_dtor_ushort {
 struct StringMapNode
 {
@@ -3667,7 +3667,7 @@ void NiTStringTemplateMap_dtor_ushort(StringMap* map)
 }
 }   // namespace ns_NiTStringTemplateMap_dtor_ushort
 
-// @f4 0x141bbd600
+// @f4 0x141bbd600  gamebryo/corelibs/nimain/nitstringmap.inl:40
 namespace ns_NiTStringTemplateMap_dtor_NiObject {
 extern "C" void NiFree_NiMemoryDefines(void* p);
 extern "C" void NiTMapBase_RemoveAll_char_NiObject(void* self);
@@ -4379,7 +4379,7 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 }
 }   // namespace ns_NiStream_scalar_deleting_dtor
 
-// @f4 0x141bbdf50
+// @f4 0x141bbdf50  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
@@ -4413,7 +4413,7 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream(Array
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream
 
-// @f4 0x141bbdfc0
+// @f4 0x141bbdfc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2 {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -4455,7 +4455,7 @@ uint32_t BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2(Sma
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Add_NiStream_2
 
-// @f4 0x141bbe040
+// @f4 0x141bbe040  gamebryo/corelibs/nimain/NiTLargeArray.inl:197
 namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add {
 struct Object;
 
@@ -4483,7 +4483,7 @@ unsigned int NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject
 }
 }   // namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add
 
-// @f4 0x141bbe090
+// @f4 0x141bbe090  gamebryo/corelibs/nimain/NiTArray.inl:209
 namespace ns_NiTArray_AddFirstEmpty_NiStream {
 // NiTArray_AddFirstEmpty_NiStream: puts a non-null element into the first empty slot of a Gamebryo array and returns its index (or
 // 0xFFFFFFFF for a null element). With no empty slot below the used end, it is stored at the end, after the block
@@ -4551,7 +4551,7 @@ uint32_t NiTArray::NiTArray_AddFirstEmpty_NiStream(void* const& element)
 }
 }   // namespace ns_NiTArray_AddFirstEmpty_NiStream
 
-// @f4 0x141bbe180
+// @f4 0x141bbe180  gamebryo/corelibs/nimain/NiTLargeArray.inl:203
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty {
 // NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty: NiTArray<BSFixedString>::AddFirstEmpty: an empty string is rejected (-1);
 // otherwise the string goes into the first empty slot, or is appended (growing by the grow-by
@@ -4618,7 +4618,7 @@ unsigned int FixedNameArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixed
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty
 
-// @f4 0x141bbe260
+// @f4 0x141bbe260  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTSmallArrayHeapAllocator<32>>::AddUninitialized(void) (0x1401eccb0); the declarations below are named after that copy's types.
 
@@ -4652,7 +4652,7 @@ uint32_t NiPointerNiAVObjectArraySmall32::BSTArray_NiObjectGroup_BSTSmallArrayHe
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
-// @f4 0x141bbe350
+// @f4 0x141bbe350  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear {
 struct Object
 {
@@ -4679,25 +4679,25 @@ void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear(Object* object, 
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_Clear
 
-// @f4 0x141bbe390
+// @f4 0x141bbe390  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_ushort()
 {
 }
 
-// @f4 0x141bbe3a0
+// @f4 0x141bbe3a0  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_char_NiObject()
 {
 }
 
-// @f4 0x141bbe3b0
+// @f4 0x141bbe3b0  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_NiObject_uint()
 {
 }
 
-// @f4 0x141bbe3c0
+// @f4 0x141bbe3c0  gamebryo/corelibs/nimain/nitstringmap.inl:106
 namespace ns_NiTStringTemplateMap_ClearValue_ushort {
 struct Object
 {
@@ -4720,7 +4720,7 @@ void NiTStringTemplateMap_ClearValue_ushort(Object* object, Source* pkItem)
 }
 }   // namespace ns_NiTStringTemplateMap_ClearValue_ushort
 
-// @f4 0x141bbe3e0
+// @f4 0x141bbe3e0  gamebryo/corelibs/nimain/nitstringmap.inl:106
 namespace ns_NiTStringTemplateMap_ClearValue_NiObject {
 // NiStream keeps a registry that maps every NiObject class name to the factory that
 // constructs instances of it. The map is a NiTStringTemplateMap: a string-keyed hash map
@@ -4786,7 +4786,7 @@ void NiTStringTemplateMap<NiTPointerMap<const char*, NiObjectCreator>, NiObjectC
 }
 }   // namespace ns_NiTStringTemplateMap_ClearValue_NiObject
 
-// @f4 0x141bbe400
+// @f4 0x141bbe400  gamebryo/corelibs/nimain/NiTCollection.h:33
 namespace ns_NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate {
 void NiFree_NiMemoryDefines();
 
@@ -4797,7 +4797,7 @@ void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 }
 }   // namespace ns_NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate
 
-// @f4 0x141bbe410
+// @f4 0x141bbe410  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_BSFixedString_Deallocate {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -4829,7 +4829,7 @@ void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)
 }
 }   // namespace ns_NiTNewInterface_BSFixedString_Deallocate
 
-// @f4 0x141bbe4a0
+// @f4 0x141bbe4a0  gamebryo/corelibs/nimain/nitpointermap.inl:34
 namespace ns_NiTPointerMap_char_unsigned_short_DeleteItem {
 struct Arg1;
 
@@ -4848,7 +4848,7 @@ void NiTPointerMap_char_unsigned_short_DeleteItem(unsigned __int64 auiArg0, Arg1
 }
 }   // namespace ns_NiTPointerMap_char_unsigned_short_DeleteItem
 
-// @f4 0x141bbe4b0
+// @f4 0x141bbe4b0  gamebryo/corelibs/nimain/nitpointermap.inl:34
 namespace ns_NiTPointerMap_char_NiObject_cdecl_void_DeleteItem {
 struct Arg1;
 
@@ -4867,7 +4867,7 @@ void NiTPointerMap_char_NiObject_cdecl_void_DeleteItem(unsigned __int64 auiArg0,
 }
 }   // namespace ns_NiTPointerMap_char_NiObject_cdecl_void_DeleteItem
 
-// @f4 0x141bbe4d0
+// @f4 0x141bbe4d0  gamebryo/corelibs/nimain/nitpointermap.inl:34
 namespace ns_NiTPointerMap_NiObject_unsigned_int_DeleteItem {
 struct Arg1;
 
@@ -4886,13 +4886,13 @@ void NiTPointerMap_NiObject_unsigned_int_DeleteItem(unsigned __int64 auiArg0, Ar
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_DeleteItem
 
-// @f4 0x141bbe4e0
+// @f4 0x141bbe4e0  bscore/BSTArray.inl:1452
 // Empty stub.
 void BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_DestructItems()
 {
 }
 
-// @f4 0x141bbe4f0
+// @f4 0x141bbe4f0  gamebryo/corelibs/nimain/NiTLargeArray.inl:63
 struct UnknownRecord
 {
     int unk00;
@@ -4906,7 +4906,7 @@ int NiTLargeArray_GetAllocatedSize(const UnknownRecord* record)
     return record->unk10;
 }
 
-// @f4 0x141bbe500
+// @f4 0x141bbe500  bscore/BSTArray.inl:481
 // Reasoned: element i of the 32-bit array at 0x08.
 struct BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array
 {
@@ -4921,13 +4921,13 @@ uint32_t* BSTArray_unsigned_int_BSScrapArrayAllocator_GetAt_Array::BSTArray_unsi
     return &data[index];
 }
 
-// @f4 0x141bbe510
+// @f4 0x141bbe510  gamebryo/corelibs/nimain/NiTArray.inl:144
 void** NiTArray_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
 
-// @f4 0x141bbe520
+// @f4 0x141bbe520  gamebryo/corelibs/nimain/NiTLargeArray.inl:140
 // Reasoned: element i of the 32-bit array at 0x08.
 struct NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt_Array
 {
@@ -4942,13 +4942,13 @@ uint32_t* NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_GetAt_Array
     return &data[index];
 }
 
-// @f4 0x141bbe530
+// @f4 0x141bbe530  gamebryo/corelibs/nimain/NiTLargeArray.inl:140
 void** NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
 
-// @f4 0x141bbe540
+// @f4 0x141bbe540  gamebryo/corelibs/nimain/nitmapbase.inl:148
 struct Cls_141bbe540 {
     void** vtable;
     uint8_t unk08[8];
@@ -4978,7 +4978,7 @@ extern "C" bool NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_shor
     return false;
 }
 
-// @f4 0x141bbe5c0
+// @f4 0x141bbe5c0  gamebryo/corelibs/nimain/nitmapbase.inl:148
 namespace ns_NiTMapBase_GetAt_char_NiObject {
 // Gamebryo NiTMapBase (src: Gamebryo SDK virtual order and layout).
 template <class TKEY, class TVAL>
@@ -5023,7 +5023,7 @@ bool NiTMapBase<const char*, NiObject*>::GetAt(const char* key, NiObject*& val) 
 }
 }   // namespace ns_NiTMapBase_GetAt_char_NiObject
 
-// @f4 0x141bbe640
+// @f4 0x141bbe640  gamebryo/corelibs/nimain/nitmapbase.inl:148
 // One node in a hash bucket's chain.  src: reasoned name
 struct HashNode
 {
@@ -5061,7 +5061,7 @@ bool NiTMapBase_GetAt_NiObject(HashTable* self, const void* key, uint32_t* value
     return false;
 }
 
-// @f4 0x141bbe720
+// @f4 0x141bbe720  gamebryo/corelibs/nimain/nitmapbase.inl:214
 namespace ns_NiTMapBase_GetNext_ushort {
 template <class T>
 class NiTPointerAllocator
@@ -5114,7 +5114,7 @@ void NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, unsigned sho
 }
 }   // namespace ns_NiTMapBase_GetNext_ushort
 
-// @f4 0x141bbe850
+// @f4 0x141bbe850  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve {
 // The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
 template <uint32_t N>
@@ -5149,55 +5149,55 @@ bool ScrapPointerArray141bbe850::BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_InitialReserve
 
-// @f4 0x141bbe890
+// @f4 0x141bbe890  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_ushort(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
 
-// @f4 0x141bbe8a0
+// @f4 0x141bbe8a0  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_char_NiObject(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
 
-// @f4 0x141bbe8b0
+// @f4 0x141bbe8b0  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_NiObject_uint(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
 
-// @f4 0x141bbe8c0
+// @f4 0x141bbe8c0  gamebryo/corelibs/nimain/nitstringmap.inl:79
 bool NiTStringTemplateMap_IsKeysEqual_ushort(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
 
-// @f4 0x141bbe8e0
+// @f4 0x141bbe8e0  gamebryo/corelibs/nimain/nitstringmap.inl:79
 bool NiTStringTemplateMap_IsKeysEqual_NiObject(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
 
-// @f4 0x141bbe900
+// @f4 0x141bbe900  gamebryo/corelibs/nimain/nitmapbase.inl:171
 unsigned int NiTMapBase_KeyToHashIndex_ushort(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
-// @f4 0x141bbe910
+// @f4 0x141bbe910  gamebryo/corelibs/nimain/nitmapbase.inl:171
 unsigned int NiTMapBase_KeyToHashIndex_char_NiObject(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
-// @f4 0x141bbe920
+// @f4 0x141bbe920  gamebryo/corelibs/nimain/nitmapbase.inl:171
 unsigned int NiTMapBase_KeyToHashIndex_NiObject_uint(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
-// @f4 0x141bbe930
+// @f4 0x141bbe930  gamebryo/corelibs/nimain/nitstringmap.inl:59
 unsigned int NiTStringTemplateMap_KeyToHashIndex_ushort(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -5210,7 +5210,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_ushort(unsigned int* divisor, c
     return hash % divisor[2];
 }
 
-// @f4 0x141bbe960
+// @f4 0x141bbe960  gamebryo/corelibs/nimain/nitstringmap.inl:59
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiObject(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -5223,7 +5223,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiObject(unsigned int* divisor,
     return hash % divisor[2];
 }
 
-// @f4 0x141bbe990
+// @f4 0x141bbe990  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_char_unsigned_short_NewItem {
 struct Object;
 
@@ -5241,7 +5241,7 @@ void NiTPointerMap_char_unsigned_short_NewItem(Object* apArg1)
 }
 }   // namespace ns_NiTPointerMap_char_unsigned_short_NewItem
 
-// @f4 0x141bbe9a0
+// @f4 0x141bbe9a0  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_char_NiObject_cdecl_void_NewItem {
 struct Object;
 
@@ -5259,7 +5259,7 @@ void NiTPointerMap_char_NiObject_cdecl_void_NewItem(Object* apArg1)
 }
 }   // namespace ns_NiTPointerMap_char_NiObject_cdecl_void_NewItem
 
-// @f4 0x141bbe9b0
+// @f4 0x141bbe9b0  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_NiObject_unsigned_int_NewItem {
 struct Object;
 
@@ -5277,7 +5277,7 @@ void NiTPointerMap_NiObject_unsigned_int_NewItem(Object* apArg1)
 }
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_NewItem
 
-// @f4 0x141bbe9c0
+// @f4 0x141bbe9c0  gamebryo/corelibs/nimain/NiTexture.h:71
 extern void* ITextureDB_pHandler;
 
 void* ITextureDB_QInstance()
@@ -5285,7 +5285,7 @@ void* ITextureDB_QInstance()
     return ITextureDB_pHandler;
 }
 
-// @f4 0x141bbe9d0
+// @f4 0x141bbe9d0  bssystem/BSTSmartPointer.h:547
 class BSTSmartPointerAutoPtr_NiBinaryStream_Release_Object
 {
 public:
@@ -5299,7 +5299,7 @@ void BSTSmartPointerAutoPtr_NiBinaryStream_Release(BSTSmartPointerAutoPtr_NiBina
         object->DeleteThis(1);
 }
 
-// @f4 0x141bbe9f0
+// @f4 0x141bbe9f0  gamebryo/corelibs/nimain/NiTLargeArray.inl:290
 struct Container
 {
     uint8_t unknown000[0x8];
@@ -5317,7 +5317,7 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
     object->unknown018 = 0;
 }
 
-// @f4 0x141bbea20
+// @f4 0x141bbea20  gamebryo/corelibs/nimain/NiTLargeArray.inl:290
 namespace ns_NiTLargeArray_RemoveAll {
 struct NiRefObject {
     virtual void unk00();
@@ -5349,7 +5349,7 @@ void NiTLargeArray_RemoveAll(ArrayContainer_141bbea20* container)
 }
 }   // namespace ns_NiTLargeArray_RemoveAll
 
-// @f4 0x141bbeb10
+// @f4 0x141bbeb10  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_ushort {
 // NiTMapBase_RemoveAll_ushort: empties a Gamebryo hash map: unlinks every item of every bucket, letting the map clear its value
 // (clear_value) and free it (free_value), and sets the count to 0. The map is a private stand-in after CommonLibF4
@@ -5399,7 +5399,7 @@ void NiTMapBase::NiTMapBase_RemoveAll_ushort()
 }
 }   // namespace ns_NiTMapBase_RemoveAll_ushort
 
-// @f4 0x141bbebc0
+// @f4 0x141bbebc0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_char_NiObject {
 struct HashChainNode { HashChainNode* next; };
 // src: reasoned name; unlinks, destroys and frees every node in a bucket table.
@@ -5422,7 +5422,7 @@ void ClearResourceHashChains(void* table)
 }
 }   // namespace ns_NiTMapBase_RemoveAll_char_NiObject
 
-// @f4 0x141bbec70
+// @f4 0x141bbec70  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_NiObject_uint {
 struct HashChainNode { HashChainNode* next; };
 // src: reasoned name; unlinks, destroys and frees every node in a bucket table.
@@ -5445,7 +5445,7 @@ void ClearResourceBucketChains(void* table)
 }
 }   // namespace ns_NiTMapBase_RemoveAll_NiObject_uint
 
-// @f4 0x141bbed70
+// @f4 0x141bbed70  gamebryo/corelibs/nimain/NiTLargeArray.inl:226
 inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v1);
@@ -5497,7 +5497,7 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
     return a1;
 }
 
-// @f4 0x141bbee30
+// @f4 0x141bbee30  gamebryo/corelibs/nimain/nitmapbase.inl:82
 namespace ns_NiTMapBase_RemoveAt_char {
 
 // src: Gamebryo NiTMapBase::RemoveAt (hash map with virtual key policy)
@@ -5554,7 +5554,7 @@ bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 }
 }   // namespace ns_NiTMapBase_RemoveAt_char
 
-// @f4 0x141bbef40
+// @f4 0x141bbef40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_SetAllocSize {
 struct NiObjectGroup;  // NiObjectGroup
 
@@ -5588,7 +5588,7 @@ void NiObjectGroupPtrArraySmall32::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_SetAllocSize
 
-// @f4 0x141bbef80
+// @f4 0x141bbef80  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiStream {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
@@ -5619,7 +5619,7 @@ void NiTArray_SetAt_NiStream(SlotArray* array, unsigned int uiIndex, void** elem
 }
 }   // namespace ns_NiTArray_SetAt_NiStream
 
-// @f4 0x141bbeff0
+// @f4 0x141bbeff0  gamebryo/corelibs/nimain/NiTLargeArray.inl:150
 // Gamebryo NiTArray-style array with 32-bit sizes.
 class IndexArray_141bbeff0
 {
@@ -5655,7 +5655,7 @@ void IndexArray_141bbeff0::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigne
         base[index] = element;
     }
 
-// @f4 0x141bbf050
+// @f4 0x141bbf050  gamebryo/corelibs/nimain/NiTLargeArray.inl:150
 // NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::SetAt
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
@@ -5689,7 +5689,7 @@ void NiTLargeArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
 
 template void NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > >::SetAt(unsigned int, const NiPointer<NiObject>&);
 
-// @f4 0x141bbf0e0
+// @f4 0x141bbf0e0  gamebryo/corelibs/nimain/NiTLargeArray.inl:150
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt {
 class BSFixedString
 {
@@ -5742,7 +5742,7 @@ void StringArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetA
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt
 
-// @f4 0x141bbf1c0
+// @f4 0x141bbf1c0  gamebryo/corelibs/nimain/nitmapbase.inl:53
 namespace ns_NiTMapBase_SetAt_NiObject {
 struct Node {
     Node* next;
@@ -5781,7 +5781,7 @@ void NiTMapBase_SetAt_NiTPointerAllocator(Table* table, void* key, int val)
 }
 }   // namespace ns_NiTMapBase_SetAt_NiObject
 
-// @f4 0x141bbf290
+// @f4 0x141bbf290  gamebryo/corelibs/nimain/nitstringmap.inl:145
 namespace ns_NiTStringTemplateMap_SetAt_ushort {
 struct Node {
     Node* next;
@@ -5830,7 +5830,7 @@ void NiTStringTemplateMap_SetAt_ushort(Table* table, void* pcKey, uint16_t val)
 }
 }   // namespace ns_NiTStringTemplateMap_SetAt_ushort
 
-// @f4 0x141bbf360
+// @f4 0x141bbf360  gamebryo/corelibs/nimain/nitstringmap.inl:145
 namespace ns_NiTStringTemplateMap_SetAt_NiObject {
 struct LocalNode {
     LocalNode* next;
@@ -5881,7 +5881,7 @@ void NiTStringTemplateMap_SetAt_NiObject(Table* table, void* pcKey, void* val)
 }
 }   // namespace ns_NiTStringTemplateMap_SetAt_NiObject
 
-// @f4 0x141bbf420
+// @f4 0x141bbf420  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiStream {
 struct Object
 {
@@ -5905,7 +5905,7 @@ uint32_t NiTArray_SetAtGrow_NiStream(Object* object, uint32_t uiIndex, void* ele
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiStream
 
-// @f4 0x141bbf470
+// @f4 0x141bbf470  gamebryo/corelibs/nimain/NiTLargeArray.inl:185
 namespace ns_NiTLargeArray_SetAtGrow {
 // A slot of the sparse array: one reference-counted pointer.
 struct Slot
@@ -5937,7 +5937,7 @@ unsigned int NiTLargeArray_SetAtGrow(SlotArray* self, unsigned int uiIndex, cons
 }
 }   // namespace ns_NiTLargeArray_SetAtGrow
 
-// @f4 0x141bbf4c0
+// @f4 0x141bbf4c0  gamebryo/corelibs/nimain/NiTLargeArray.inl:185
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow {
 struct ArrayElement;
 
@@ -5963,7 +5963,7 @@ uint32_t NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow(Gro
 }
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAtGrow
 
-// @f4 0x141bbf510
+// @f4 0x141bbf510  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiStream {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -6019,7 +6019,7 @@ void NiTArray_SetSize_NiStream(PointerArray* array, uint16_t uiMaxSize)
 }
 }   // namespace ns_NiTArray_SetSize_NiStream
 
-// @f4 0x141bbf600
+// @f4 0x141bbf600  gamebryo/corelibs/nimain/NiTLargeArray.inl:75
 namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 void NiFree(void* p);
@@ -6073,7 +6073,7 @@ void IntArray::NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSiz
 }
 }   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize
 
-// @f4 0x141bbf880
+// @f4 0x141bbf880  gamebryo/corelibs/nimain/nitmapbase.inl:189
 namespace ns_NiTMapBase_SetValue_ushort {
 struct Arg1;
 
@@ -6091,7 +6091,7 @@ void NiTMapBase_SetValue_ushort(void*, Arg1* pkItem, unsigned __int64 key, unsig
 }
 }   // namespace ns_NiTMapBase_SetValue_ushort
 
-// @f4 0x141bbf890
+// @f4 0x141bbf890  gamebryo/corelibs/nimain/nitmapbase.inl:189
 class TESFile;
 class TESWorldSpace
 {
@@ -6118,7 +6118,7 @@ void WorldOffsetMap::NiTMapBase_SetValue_NiObject(WorldOffsetMapItem* item, TESF
     item->value = offsets;
 }
 
-// @f4 0x141bbf8a0
+// @f4 0x141bbf8a0  gamebryo/corelibs/nimain/nitmapbase.inl:189
 namespace ns_NiTMapBase_SetValue_NiObject_uint {
 struct Record
 {
@@ -6135,7 +6135,7 @@ void SetRecordPointerAndValue(const void*, Record* pkItem, void* key, unsigned i
 }
 }   // namespace ns_NiTMapBase_SetValue_NiObject_uint
 
-// @f4 0x141bbf8b0
+// @f4 0x141bbf8b0  gamebryo/corelibs/nimain/nitstringmap.inl:88
 namespace ns_NiTStringTemplateMap_SetValue_ushort {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
@@ -6170,7 +6170,7 @@ void StringMap::NiTStringTemplateMap_SetValue(Node* pkItem, const char* pcKey, u
 }
 }   // namespace ns_NiTStringTemplateMap_SetValue_ushort
 
-// @f4 0x141bbf940
+// @f4 0x141bbf940  gamebryo/corelibs/nimain/nitstringmap.inl:88
 namespace ns_NiTStringTemplateMap_SetValue_NiObject {
 // src: RTTI (NiTStringTemplateMap<NiTPointerMap<const char*, NiObject*(*)()>, NiObject*(*)()>, slot 3);
 // Gamebryo NiTStringTemplateMap::SetValue: copy the key when the map owns its strings.
@@ -6221,7 +6221,7 @@ void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, Creat
 }
 }   // namespace ns_NiTStringTemplateMap_SetValue_NiObject
 
-// @f4 0x142aef420
+// @f4 0x142aef420  gamebryo/corelibs/nimain/NiStream.cpp:70
 namespace ns_init_NiStream_ms_kCleanupCriticalSection {
 extern unsigned char NiStream_ms_kCleanupCriticalSection[];
 extern unsigned char atexit_NiStream_ms_kCleanupCriticalSection[];
@@ -6236,7 +6236,7 @@ void init_NiStream_ms_kCleanupCriticalSection()
 }
 }   // namespace ns_init_NiStream_ms_kCleanupCriticalSection
 
-// @f4 0x142aef470
+// @f4 0x142aef470  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 // init_ISQRT_FACTOR_NiStream: static initialiser: ISQRT_FACTOR_NiStream = real_bf000000 / (a * sqrt(a)) * real_3f800a31,
 // where a = real_3f758559.
 

@@ -24,7 +24,7 @@
 #include "ActorValueOwner.h"
 #include "shared/BSTOptional.h"
 
-// @f4 0x14129d520
+// @f4 0x14129d520  game/interface/menus/LockpickingMenu.cpp:926
 namespace ns_LockpickingMenu_CreateSweetSpot {
 // src: PC_PDB_2019 0x14129d520
 
@@ -337,7 +337,7 @@ void LockpickingMenu::CreateSweetSpot() {
 }
 }   // namespace ns_LockpickingMenu_CreateSweetSpot
 
-// @f4 0x14129e830
+// @f4 0x14129e830  game/interface/menus/LockpickingMenu.cpp:637
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 namespace Scaleform {

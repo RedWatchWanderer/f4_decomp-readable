@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x1418e2390
+// @f4 0x1418e2390  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:78
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbProjectStringData_ctor(void* apThis);
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbProjectStringData(void* apThis)
 		hkbProjectStringData_ctor(apThis);
 }
 
-// @f4 0x1418e23b0
+// @f4 0x1418e23b0  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkbProjectStringData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthkbProjectStringData(hkbProjectStringData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectStringData
 
-// @f4 0x1418e23c0
+// @f4 0x1418e23c0  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:88
 namespace ns_getVtablehkbProjectStringData {
 // src: REASONED 0x1418e23c0
 
@@ -65,7 +65,7 @@ void* getDefaultProjectStringDataName()
 }
 }   // namespace ns_getVtablehkbProjectStringData
 
-// @f4 0x1418e2400
+// @f4 0x1418e2400  Havok/behavior/behavior/project/hkbProjectStringData.h:75
 namespace ns_hkbProjectStringData_ctor {
 // src: PC_PDB_2019 0x1418e2400 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -107,7 +107,7 @@ hkbProjectStringData::hkbProjectStringData(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbProjectStringData_ctor
 
-// @f4 0x1418e2670
+// @f4 0x1418e2670  Havok/behavior/behavior/project/hkbProjectStringData.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -154,7 +154,7 @@ void* hkbProjectStringData_scalar_deleting_dtor(hkbProjectStringData* self, unsi
 }
 }   // namespace ns_hkbProjectStringData_scalar_deleting_dtor
 
-// @f4 0x142ae2ea0
+// @f4 0x142ae2ea0  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:68
 extern unsigned char hkbProjectStringDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbProjectStringDataClass[];
@@ -166,7 +166,7 @@ void init_hkbProjectStringDataClass()
     hkClass_ctor(hkbProjectStringDataClass, "hkbProjectStringData", hkReferencedObjectClass_2, 128, 0, 0, 0, 0, hkbProjectStringDataClass_Members, 10, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae2f10
+// @f4 0x142ae2f10  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:110
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

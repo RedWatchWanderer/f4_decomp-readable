@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "types/BSNavmeshObstacleData.h"
 
-// @f4 0x14255c4f0
+// @f4 0x14255c4f0  bspathfinding/BSNavmeshObstacleCutter.cpp:1035
 extern __declspec(thread) unsigned etMemContextS;
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 namespace BSCRC32 {

@@ -15,7 +15,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkBinaryReal.h"
 
-// @f4 0x1419c0410
+// @f4 0x1419c0410  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:16
 namespace ns_hkbnpCharacterRigidBodyController_ctor {
 struct hkbnpCharacterRigidBodyController;
 struct hknpCharacterRigidBodyCinfo;
@@ -96,7 +96,7 @@ void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* 
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_ctor
 
-// @f4 0x1419c04d0
+// @f4 0x1419c04d0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:29
 void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
     hkVector4f const&, hkBinaryReal, float, hkVector4f&);
 
@@ -107,7 +107,7 @@ void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbCon
     hkbnpCharacterController_applyVelocityModifiers(self, ctx, out, vec, br, n, result);
 }
 
-// @f4 0x1419c0510
+// @f4 0x1419c0510  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:45
 namespace ns_hkbnpCharacterRigidBodyController_integrate {
 // src: PC_PDB_2019 0x1419c0510
 
@@ -147,7 +147,7 @@ void hkbnpCharacterRigidBodyController::integrate(hkVector4f const& newVelocity,
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_integrate
 
-// @f4 0x1419c0550
+// @f4 0x1419c0550  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:56
 namespace ns_hkbnpCharacterRigidBodyController_isIntegratedWithPhysics {
 // Stand-in declaration of the owning class; only the target function is needed.
 class hkbnpCharacterRigidBodyController
@@ -163,7 +163,7 @@ bool hkbnpCharacterRigidBodyController::isIntegratedWithPhysics() const
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_isIntegratedWithPhysics
 
-// @f4 0x1419c0560
+// @f4 0x1419c0560  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:61
 namespace ns_hkbnpCharacterRigidBodyController_getPosition {
 
 
@@ -239,7 +239,7 @@ void hkbnpCharacterRigidBodyController::getPosition(hkVector4f& positionOut) con
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getPosition
 
-// @f4 0x1419c05d0
+// @f4 0x1419c05d0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:66
 namespace ns_hkbnpCharacterRigidBodyController_setPosition {
 struct hkbnpCharacterRigidBodyController;
 
@@ -258,7 +258,7 @@ void hkbnpCharacterRigidBodyController_setPosition(hkbnpCharacterRigidBodyContro
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_setPosition
 
-// @f4 0x1419c05e0
+// @f4 0x1419c05e0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:72
 namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity {
 struct hkbnpCharacterRigidBodyController;
 struct hknpCharacterRigidBody;
@@ -338,7 +338,7 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterR
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity
 
-// @f4 0x1419c0690
+// @f4 0x1419c0690  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:78
 extern float real_3f800000;
 
 struct SubObject0600
@@ -395,7 +395,7 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32
     return enabled;
 }
 
-// @f4 0x1419c06f0
+// @f4 0x1419c06f0  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:102
 namespace ns_hkbnpCharacterRigidBodyController_getWorld {
 struct hkbnpCharacterRigidBodyController;
 struct hknpCharacterRigidBody;
@@ -420,7 +420,7 @@ hknpWorld* hkbnpCharacterRigidBodyController_getWorld(const hkbnpCharacterRigidB
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getWorld
 
-// @f4 0x1419c0700
+// @f4 0x1419c0700  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.cpp:97
 namespace ns_hkbnpCharacterRigidBodyController_getBodyId {
 struct Object;
 struct Object2;
@@ -451,7 +451,7 @@ void* hkbnpCharacterRigidBodyController_getBodyId(Object* apArg1, Object3* apArg
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getBodyId
 
-// @f4 0x1419c0710
+// @f4 0x1419c0710  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hknpCharacterRigidBody_ctor {
 struct Object;
 
@@ -468,7 +468,7 @@ Object* hkRefPtr_hknpCharacterRigidBody_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hknpCharacterRigidBody_ctor
 
-// @f4 0x1419c0720
+// @f4 0x1419c0720  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpCharacterRigidBody_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -549,7 +549,7 @@ void hkbnpCharacterRigidBodyController_dtor(hkbnpCharacterRigidBodyController* a
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_dtor
 
-// @f4 0x1419c07e0
+// @f4 0x1419c07e0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.h:90
 namespace ns_hknpCharacterRigidBody_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -579,7 +579,7 @@ void hknpCharacterRigidBody_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpCharacterRigidBody_operator_new
 
-// @f4 0x1419c0810
+// @f4 0x1419c0810  Havok/behavior/physicsbridge/charactercontroller/rigidbody/hkbnpCharacterRigidBodyController.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -706,7 +706,7 @@ void* hkbnpCharacterRigidBodyController_scalar_deleting_dtor(hkbnpCharacterRigid
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_scalar_deleting_dtor
 
-// @f4 0x1419c0940
+// @f4 0x1419c0940  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.inl:20
 namespace ns_hknpCharacterRigidBody_getLinearVelocity {
 
 struct hknpBodyId
@@ -783,7 +783,7 @@ const hkVector4f& hknpCharacterRigidBody::getLinearVelocity() const
 }
 }   // namespace ns_hknpCharacterRigidBody_getLinearVelocity
 
-// @f4 0x1419c09d0
+// @f4 0x1419c09d0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.inl:31
 namespace ns_hknpCharacterRigidBody_getPosition {
 struct hknpCharacterRigidBody;
 struct hknpWorld;
@@ -827,7 +827,7 @@ void* hknpCharacterRigidBody::getPosition()
 }
 }   // namespace ns_hknpCharacterRigidBody_getPosition
 
-// @f4 0x1419c0a20
+// @f4 0x1419c0a20  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpCharacterRigidBody_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

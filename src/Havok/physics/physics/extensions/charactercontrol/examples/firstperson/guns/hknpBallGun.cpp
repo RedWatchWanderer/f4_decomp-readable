@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpActivationMode.h"
 
-// @f4 0x141f8b310
+// @f4 0x141f8b310  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.cpp:189
 extern "C" void hknpWorld_removeBodies(void*, void*, int, int);
 
 struct hknpWorld
@@ -81,7 +81,7 @@ void hknpBallGun::reset(hknpWorld* world)
     } while (queue->m14 != 0);
 }
 
-// @f4 0x141f8b3c0
+// @f4 0x141f8b3c0  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_hknpBodyId {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -107,7 +107,7 @@ int* hkAllocateChunk_hknpBodyId(int numberOfObjects, int cl)
 }
 }   // namespace ns_hkAllocateChunk_hknpBodyId
 
-// @f4 0x141f8b3f0
+// @f4 0x141f8b3f0  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hknpBodyId {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -133,7 +133,7 @@ void hkDeallocateChunk_hknpBodyId(int* ptr, int numberOfObjects, int cl)
 }
 }   // namespace ns_hkDeallocateChunk_hknpBodyId
 
-// @f4 0x141f8b430
+// @f4 0x141f8b430  Havok/common/base/container/queue/hkqueue.inl:16
 namespace ns_hkQueue_hknpBodyId_ctor {
 struct Object;
 
@@ -166,7 +166,7 @@ public:
 hknpFirstPersonGun::SweepSphereOut::SweepSphereOut() {
 }
 
-// @f4 0x141f8b460
+// @f4 0x141f8b460  Havok/common/base/container/queue/hkqueue.inl:34
 namespace ns_hkQueue_hknpBodyId_dtor {
 struct Object
 {
@@ -203,7 +203,7 @@ void hkQueue_hknpBodyId_dtor(Object* array)
 }
 }   // namespace ns_hkQueue_hknpBodyId_dtor
 
-// @f4 0x141f8b4b0
+// @f4 0x141f8b4b0  Havok/common/base/container/queue/hkqueue.h:22
 namespace ns_hkQueue_hknpBodyId_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -219,7 +219,7 @@ void hkQueue_hknpBodyId_operator_new(void)
 }
 }   // namespace ns_hkQueue_hknpBodyId_operator_new
 
-// @f4 0x141f8b4e0
+// @f4 0x141f8b4e0  Havok/common/base/container/queue/hkqueue.h:22
 namespace ns_hkQueue_hknpBodyId_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -238,7 +238,7 @@ void hkQueue_hknpBodyId_operator_delete(void* p)
 }
 }   // namespace ns_hkQueue_hknpBodyId_operator_delete
 
-// @f4 0x141f8b520
+// @f4 0x141f8b520  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpBallGun.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -309,7 +309,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpBallGun_scalar_deleting_dtor
 
-// @f4 0x141f8b670
+// @f4 0x141f8b670  Havok/common/base/container/queue/hkqueue.inl:154
 // Havok 2014.1 hknpTypes.h
 struct hknpBodyIdBaseDiscriminant;
 
@@ -362,12 +362,12 @@ void hkQueue<hknpBodyId>::enqueue(const hknpBodyId& element)
 	m_elementsInUse++;
 }
 
-// @f4 0x141f8b710
+// @f4 0x141f8b710  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:94
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_initGun() {
 }
 
-// @f4 0x141f8b720
+// @f4 0x141f8b720  Havok/common/base/container/queue/hkqueue.inl:42
 namespace ns_hkQueue_hknpBodyId_isEmpty {
 struct Object;
 struct Object2;
@@ -391,7 +391,7 @@ Object2* hkQueue_hknpBodyId_isEmpty(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkQueue_hknpBodyId_isEmpty
 
-// @f4 0x141f8b730
+// @f4 0x141f8b730  Havok/common/base/container/queue/hkqueue.inl:84
 namespace ns_hkQueue_hknpBodyId_releaseMemory {
 struct Object;
 struct Object2;
@@ -432,7 +432,7 @@ void hkQueue_hknpBodyId_releaseMemory(Object* apArg1)
 }
 }   // namespace ns_hkQueue_hknpBodyId_releaseMemory
 
-// @f4 0x141f8b780
+// @f4 0x141f8b780  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hknpBodyId_setCapacity {
 struct hkMemoryAllocator {
     virtual void Unk_00();
@@ -510,7 +510,7 @@ void hkQueue_hknpBodyId_setCapacity(__int64 obj, int n)
 }
 }   // namespace ns_hkQueue_hknpBodyId_setCapacity
 
-// @f4 0x141f8b890
+// @f4 0x141f8b890  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:100
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_stepGun() {
 }

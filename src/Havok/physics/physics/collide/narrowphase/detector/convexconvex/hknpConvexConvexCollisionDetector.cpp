@@ -5,7 +5,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417871e0
+// @f4 0x1417871e0  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionDetector.cpp:44
 namespace ns_hknpConvexConvexCollisionDetector_destructAndKillJacobian {
 struct hknpContactJacobian
 {
@@ -113,7 +113,7 @@ void hknpConvexConvexCollisionDetector::destructAndKillJacobian(
 }
 }   // namespace ns_hknpConvexConvexCollisionDetector_destructAndKillJacobian
 
-// @f4 0x1417872c0
+// @f4 0x1417872c0  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionDetector.cpp:26
 void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint8_t *tl, uint8_t *sharedData,uint8_t *cacheToDestruct, uint8_t *childCdCacheStream,uint8_t *childCdCacheStreamPpu, uint8_t *cdBodyA,uint8_t *cdBodyB,uint32_t reason)
 {
     struct { uint32_t v; } w_v1;
@@ -141,7 +141,7 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
     return;
 }
 
-// @f4 0x141787380
+// @f4 0x141787380  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:171
 namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionDetector {
 class hknpManifoldCollisionCache;
 namespace hknpCollisionCacheDestructReason {

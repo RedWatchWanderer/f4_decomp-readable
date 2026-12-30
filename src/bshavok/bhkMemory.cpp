@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include "fields/hkMemoryRouter.h"
 
-// @f4 0x141dd62b0
+// @f4 0x141dd62b0  bshavok/bhkMemory.cpp:72
 namespace ns_bhkThreadMemoryRouter_ctor {
 void hkThreadMemory_ctor(uint64_t);
 void hkMemoryRouter_ctor(uint64_t);
@@ -43,7 +43,7 @@ bhkThreadMemoryRouter_ctor(uint32_t *self,uint64_t arName,uint32_t auiStackSize,
 }
 }   // namespace ns_bhkThreadMemoryRouter_ctor
 
-// @f4 0x141dd6350
+// @f4 0x141dd6350  bshavok/bhkMemory.cpp:81
 namespace ns_bhkThreadMemoryRouter_dtor {
 extern "C" void bhkThreadMemoryRouter_Quit(void* self);
 extern "C" void BSFixedString_dtor(void* self);
@@ -70,7 +70,7 @@ extern "C" void bhkThreadMemoryRouter_dtor(hkThreadMemory* self)
 }
 }   // namespace ns_bhkThreadMemoryRouter_dtor
 
-// @f4 0x141dd63a0
+// @f4 0x141dd63a0  bshavok/bhkMemory.cpp:89
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkThreadMemoryRouter_Init {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -158,7 +158,7 @@ void bhkThreadMemoryRouter::Init()
 }   // namespace ns_bhkThreadMemoryRouter_Init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dd64c0
+// @f4 0x141dd64c0  bshavok/bhkMemory.cpp:125
 namespace ns_bhkThreadMemoryRouter_Quit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -280,7 +280,7 @@ void bhkThreadMemoryRouter::Quit()
 }
 }   // namespace ns_bhkThreadMemoryRouter_Quit
 
-// @f4 0x141dd6570
+// @f4 0x141dd6570  bshavok/bhkMemory.cpp:52
 namespace ns_bhkThreadMemoryRouter_WaitMainInit {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -295,7 +295,7 @@ void bhkThreadMemoryRouter_WaitMainInit()
 }
 }   // namespace ns_bhkThreadMemoryRouter_WaitMainInit
 
-// @f4 0x141dd65a0
+// @f4 0x141dd65a0  bshavok/bhkMemory.cpp:60
 namespace ns_bhkThreadMemoryRouter_SetMainInit {
 extern int uibhkSystemMainThreadInitCalled;
 
@@ -305,7 +305,7 @@ void bhkThreadMemoryRouter_SetMainInit()
 }
 }   // namespace ns_bhkThreadMemoryRouter_SetMainInit
 
-// @f4 0x141dd65c0
+// @f4 0x141dd65c0  bshavok/bhkMemory.cpp:194
 namespace ns_bhkMemoryAllocator_blockAlloc {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -322,7 +322,7 @@ void bhkMemoryAllocator_blockAlloc(void*, int32_t ainBytes)
 }
 }   // namespace ns_bhkMemoryAllocator_blockAlloc
 
-// @f4 0x141dd6610
+// @f4 0x141dd6610  bshavok/bhkMemory.cpp:157
 namespace ns_bhkMemoryAllocator_bufAlloc {
 struct Arg1;
 
@@ -353,7 +353,7 @@ unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* aiReqNumInOut)
 }
 }   // namespace ns_bhkMemoryAllocator_bufAlloc
 
-// @f4 0x141dd66a0
+// @f4 0x141dd66a0  bshavok/bhkMemory.cpp:175
 namespace ns_bhkMemoryAllocator_blockAllocBatch {
 class bhkMemoryAllocator;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -380,7 +380,7 @@ extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, voi
 }
 }   // namespace ns_bhkMemoryAllocator_blockAllocBatch
 
-// @f4 0x141dd6720
+// @f4 0x141dd6720  bshavok/bhkMemory.cpp:213
 namespace ns_bhkMemoryAllocator_blockFree {
 class MemoryManager;
 
@@ -399,7 +399,7 @@ void bhkMemoryAllocator_blockFree(void*, void* apPtr)
 }
 }   // namespace ns_bhkMemoryAllocator_blockFree
 
-// @f4 0x141dd6780
+// @f4 0x141dd6780  bshavok/bhkMemory.cpp:229
 namespace ns_bhkMemoryAllocator_getAllocatedSize {
 // Allocates a_size bytes from the pooled heap, initialising the pool on first use.
 
@@ -425,7 +425,7 @@ void* bhkMemoryAllocator::bhkMemoryAllocator_getAllocatedSize(size_t apPtr)
 }
 }   // namespace ns_bhkMemoryAllocator_getAllocatedSize
 
-// @f4 0x141dd67c0
+// @f4 0x141dd67c0  bshavok/bhkMemory.cpp:263
 namespace ns_bhkMemorySystem_ctor {
 struct bhkMemorySystem;
 
@@ -480,7 +480,7 @@ bhkMemorySystem* bhkMemorySystem_ctor(bhkMemorySystem* apThis)
 }
 }   // namespace ns_bhkMemorySystem_ctor
 
-// @f4 0x141dd6830
+// @f4 0x141dd6830  bshavok/bhkMemory.cpp:267
 namespace ns_bhkMemorySystem_dtor {
 struct hkMemoryRouter
 {
@@ -536,7 +536,7 @@ bhkMemorySystem::~bhkMemorySystem() throw()
 }
 }   // namespace ns_bhkMemorySystem_dtor
 
-// @f4 0x141dd68b0
+// @f4 0x141dd68b0  bshavok/bhkMemory.cpp:273
 namespace ns_bhkMemorySystem_mainInit {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     void* lpAddress,
@@ -618,7 +618,7 @@ hkMemoryRouter* bhkMemorySystem::mainInit(const FrameInfo& arInfo, hkFlags<FlagB
 }
 }   // namespace ns_bhkMemorySystem_mainInit
 
-// @f4 0x141dd69b0
+// @f4 0x141dd69b0  bshavok/bhkMemory.cpp:298
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkMemorySystem_mainQuit {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -681,7 +681,7 @@ hkResult bhkMemorySystem::mainQuit(hkFlags<hkMemorySystem::FlagBits, int> aFlags
 }   // namespace ns_bhkMemorySystem_mainQuit
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dd6a50
+// @f4 0x141dd6a50  bshavok/bhkMemory.cpp:316
 namespace ns_bhkMemorySystem_threadInit {
 extern char tempAlloc;
 void hkThreadMemory_setMemory(void* a, void* b, uint32_t n);
@@ -731,7 +731,7 @@ void bhkMemorySystem::threadInit(hkMemoryRouter& arRouter, void* unused, Opts aF
 }
 }   // namespace ns_bhkMemorySystem_threadInit
 
-// @f4 0x141dd6af0
+// @f4 0x141dd6af0  bshavok/bhkMemory.cpp:359
 namespace ns_bhkMemorySystem_threadQuit {
 
 
@@ -812,7 +812,7 @@ void bhkMemorySystem::threadQuit(hkMemoryRouter& arRouter, hkFlags<hkMemorySyste
 }
 }   // namespace ns_bhkMemorySystem_threadQuit
 
-// @f4 0x141dd6b60
+// @f4 0x141dd6b60  bshavok/bhkMemory.cpp:375
 namespace ns_bhkMemorySystem_walkMemory {
 // A four-byte result returned through memory.
 struct Result
@@ -834,7 +834,7 @@ Result bhkMemorySystem::bhkMemorySystem_walkMemory()
 }
 }   // namespace ns_bhkMemorySystem_walkMemory
 
-// @f4 0x141dd6b70
+// @f4 0x141dd6b70  bshavok/bhkMemory.cpp:380
 namespace ns_bhkMemorySystem_printStatistics {
 class bhkMemorySystem;
 
@@ -844,7 +844,7 @@ void bhkMemorySystem_printStatistics(bhkMemorySystem* object)
 }
 }   // namespace ns_bhkMemorySystem_printStatistics
 
-// @f4 0x141dd6b80
+// @f4 0x141dd6b80  bshavok/bhkMemory.cpp:384
 class bhkMemorySystem;
 
 // src: RTTI (slot 10 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -852,7 +852,7 @@ void bhkMemorySystem_getMemoryStatistics(bhkMemorySystem* object)
 {
 }
 
-// @f4 0x141dd6b90
+// @f4 0x141dd6b90  bshavok/bhkMemory.cpp:390
 namespace ns_bhkMemorySystem_getUncachedLockedHeapAllocator {
 class hkMemoryAllocator;
 class bhkMemorySystem;
@@ -864,7 +864,7 @@ void* bhkMemorySystem_getUncachedLockedHeapAllocator(bhkMemorySystem* self)
 }
 }   // namespace ns_bhkMemorySystem_getUncachedLockedHeapAllocator
 
-// @f4 0x141dd6ba0
+// @f4 0x141dd6ba0  bshavok/bhkMemory.cpp:396
 namespace ns_bhkMemorySystem_solverCanAllocSingleBlock {
 struct bhkMemorySystem;
 
@@ -882,7 +882,7 @@ void bhkMemorySystem_solverCanAllocSingleBlock(bhkMemorySystem* apArg1)
 }
 }   // namespace ns_bhkMemorySystem_solverCanAllocSingleBlock
 
-// @f4 0x141dd6bc0
+// @f4 0x141dd6bc0  bshavok/bhkMemory.cpp:402
 namespace ns_bhkMemorySystem_heapCanAllocTotal {
 class bhkMemorySystem;
 
@@ -892,7 +892,7 @@ bool bhkMemorySystem_heapCanAllocTotal(const bhkMemorySystem*)
 }
 }   // namespace ns_bhkMemorySystem_heapCanAllocTotal
 
-// @f4 0x141dd6bd0
+// @f4 0x141dd6bd0  bshavok/bhkMemory.cpp:408
 namespace ns_bhkMemorySystem_garbageCollectThread {
 class bhkMemorySystem;
 
@@ -923,7 +923,7 @@ void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* a
 }
 }   // namespace ns_bhkMemorySystem_garbageCollectThread
 
-// @f4 0x141dd6bf0
+// @f4 0x141dd6bf0  bshavok/bhkMemory.cpp:417
 namespace ns_bhkMemorySystem_garbageCollectShared {
 struct bhkMemorySystem;
 
@@ -941,7 +941,7 @@ void bhkMemorySystem_garbageCollectShared(bhkMemorySystem* apArg1)
 }
 }   // namespace ns_bhkMemorySystem_garbageCollectShared
 
-// @f4 0x141dd6c00
+// @f4 0x141dd6c00  bshavok/bhkMemory.cpp:28
 namespace ns_bhkLifoAllocator_ctor {
 extern const char bhkLifoAllocator_vftable[];
 
@@ -961,7 +961,7 @@ DispatchObject* hkMemorySystem_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141dd6c20
+// @f4 0x141dd6c20  bshavok/bhkMemory.cpp:29
 namespace ns_bhkLifoAllocator_dtor {
 extern const char bhkLifoAllocator_vftable[];
 void hkMemoryAllocator_dtor(DispatchObject* self);
@@ -973,7 +973,7 @@ void bhkLifoAllocator_dtor(DispatchObject* self)
 }
 }   // namespace ns_bhkLifoAllocator_dtor
 
-// @f4 0x141dd6c30
+// @f4 0x141dd6c30  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:83
 namespace ns_hkThreadMemory_dtor {
 extern void* hkThreadMemory_vftable[];
 void hkThreadMemory_releaseCachedMemory(void* apThis);
@@ -1031,7 +1031,7 @@ void* hkThreadMemory_scalar_deleting_dtor(hkThreadMemory* apArg1)
 }
 }   // namespace ns_hkThreadMemory_scalar_deleting_dtor
 
-// @f4 0x141dd6cf0
+// @f4 0x141dd6cf0  bshavok/bhkMemory.cpp:32
 namespace ns_bhkLifoAllocator_blockAlloc {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1049,7 +1049,7 @@ void bhkLifoAllocator_blockAlloc(void*, int32_t ainBytes)
 }
 }   // namespace ns_bhkLifoAllocator_blockAlloc
 
-// @f4 0x141dd6d40
+// @f4 0x141dd6d40  bshavok/bhkMemory.cpp:34
 namespace ns_bhkLifoAllocator_blockFree {
 class MemoryManager;
 
@@ -1077,7 +1077,7 @@ void bhkLifoAllocator::blockFree(void* p, int32_t)
 }
 }   // namespace ns_bhkLifoAllocator_blockFree
 
-// @f4 0x141dd6da0
+// @f4 0x141dd6da0  bshavok/bhkMemory.cpp:38
 namespace ns_bhkLifoAllocator_getAllocatedSize {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -1097,13 +1097,13 @@ extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* apPtr)
 }
 }   // namespace ns_bhkLifoAllocator_getAllocatedSize
 
-// @f4 0x141dd6e00
+// @f4 0x141dd6e00  bshavok/bhkMemory.cpp:36
 // Does nothing (an empty override or callback).
 void bhkLifoAllocator_getMemoryStatistics()
 {
 }
 
-// @f4 0x141dd6e10
+// @f4 0x141dd6e10  Havok/common/base/memory/router/hkMemoryRouter.h:111
 // mov rax, qword ptr [rcx + 0x70]. // src: reasoned name
 
 void* hkMemoryRouter_getUserData(void* self, void* a2)
@@ -1111,7 +1111,7 @@ void* hkMemoryRouter_getUserData(void* self, void* a2)
     return *(void* *)&((fields::hkMemoryRouter *)self)->m_userData;
 }
 
-// @f4 0x141dd6e20
+// @f4 0x141dd6e20  Havok/common/base/memory/router/hkMemoryRouter.h:103
 // mov qword ptr [rcx + 0x60], rdx. // src: reasoned name
 
 void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
@@ -1119,7 +1119,7 @@ void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
     *(void* *)&((fields::hkMemoryRouter *)self)->m_debug = a;
 }
 
-// @f4 0x141dd6e30
+// @f4 0x141dd6e30  Havok/common/base/memory/router/hkMemoryRouter.h:98
 // mov qword ptr [rcx + 0x58], rdx. // src: reasoned name
 
 void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
@@ -1127,7 +1127,7 @@ void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
     *(void* *)&((fields::hkMemoryRouter *)self)->m_heap = a;
 }
 
-// @f4 0x141dd6e40
+// @f4 0x141dd6e40  Havok/common/base/memory/router/hkMemoryRouter.h:108
 // mov qword ptr [rcx + 0x68], rdx. // src: reasoned name
 
 void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
@@ -1135,7 +1135,7 @@ void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
     *(void* *)&((fields::hkMemoryRouter *)self)->m_solver = a;
 }
 
-// @f4 0x141dd6e50
+// @f4 0x141dd6e50  Havok/common/base/memory/router/hkMemoryRouter.h:93
 struct C {
     long long unk00;
     long long unk08;
@@ -1155,7 +1155,7 @@ void hkMemoryRouter_setTemp(C* self, void* value)
     self->unk50 = value;
 }
 
-// @f4 0x141dd6e60
+// @f4 0x141dd6e60  Havok/common/base/memory/router/hkMemoryRouter.h:117
 namespace ns_hkMemoryRouter_setUserData {
 struct hkMemoryRouter {
     long long unk00;
@@ -1182,7 +1182,7 @@ void hkMemoryRouter::setUserData(void* p)
 }
 }   // namespace ns_hkMemoryRouter_setUserData
 
-// @f4 0x142af9330
+// @f4 0x142af9330  bshavok/bhkMemory.cpp:16
 extern uint32_t bhkThreadMemoryRouter_LockS_uiLockCount;
 
 // Static initialiser: clears the value.
@@ -1191,7 +1191,7 @@ void init_bhkThreadMemoryRouter_LockS()
     bhkThreadMemoryRouter_LockS_uiLockCount = 0;
 }
 
-// @f4 0x142af9340
+// @f4 0x142af9340  bshavok/bhkMemory.cpp:22
 class BSFixedString;
 
 extern BSFixedString AllocNameC_bhkMemory;
@@ -1206,7 +1206,7 @@ void InitializeBhkMemorySystemFixedString()
     atexit_atonexit(atexit_AllocNameC_bhkMemory);
 }
 
-// @f4 0x142af9370
+// @f4 0x142af9370  bshavok/bhkMemory.cpp:49
 namespace ns_init_tempAlloc {
 void atexit_tempAlloc();
 void atexit_atonexit(void (*cleanup)());

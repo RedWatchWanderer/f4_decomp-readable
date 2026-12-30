@@ -6,7 +6,7 @@
 #include "shared/DispatchObject.h"
 #include "fields/NiTriBasedGeomData.h"
 
-// @f4 0x141bdafe0
+// @f4 0x141bdafe0  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:62
 namespace ns_NiTriBasedGeomData_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -44,7 +44,7 @@ void NiTriBasedGeomData::NiTriBasedGeomData_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiTriBasedGeomData_LoadBinary
 
-// @f4 0x141bdb030
+// @f4 0x141bdb030  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:69
 void NiGeometryData_LinkObject();
 
 void NiTriBasedGeomData_LinkObject(void)
@@ -53,7 +53,7 @@ void NiTriBasedGeomData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bdb040
+// @f4 0x141bdb040  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:74
 void NiGeometryData_RegisterStreamables();
 
 void NiTriBasedGeomData_RegisterStreamables(void)
@@ -62,7 +62,7 @@ void NiTriBasedGeomData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bdb050
+// @f4 0x141bdb050  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:79
 namespace ns_NiTriBasedGeomData_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -101,7 +101,7 @@ void NiTriBasedGeomData::NiTriBasedGeomData_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiTriBasedGeomData_SaveBinary
 
-// @f4 0x141bdb0a0
+// @f4 0x141bdb0a0  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:86
 extern uint64_t NiGeometryData_IsEqual(void);
 
 uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
@@ -115,7 +115,7 @@ uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
   return (*(short *)&((fields::NiTriBasedGeomData *)self)->m_usTriangles == *(short *)(pkObject + 0x70));
 }
 
-// @f4 0x141bdb0e0
+// @f4 0x141bdb0e0  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:40
 extern const char NiTriBasedGeomData_vftable[];
 void NiGeometryData_dtor(DispatchObject* self);
 
@@ -125,21 +125,21 @@ void NiTriBasedGeomData_dtor(DispatchObject* self)
     NiGeometryData_dtor(self);
 }
 
-// @f4 0x141bdb100
+// @f4 0x141bdb100  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:46
 class NiTriBasedGeomData;
 
 void NiTriBasedGeomData_GetTriangleIndices(NiTriBasedGeomData*)
 {
 }
 
-// @f4 0x141bdb110
+// @f4 0x141bdb110  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:54
 class NiTriBasedGeomData;
 
 void NiTriBasedGeomData_GetStripData(NiTriBasedGeomData*)
 {
 }
 
-// @f4 0x141bdb120
+// @f4 0x141bdb120  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:30
 namespace ns_NiTriBasedGeomData_ctor_ushort {
 struct NiTriBasedGeomData;
 
@@ -162,7 +162,7 @@ NiTriBasedGeomData* NiTriBasedGeomData_ctor_ushort(NiTriBasedGeomData* apThis, u
 }
 }   // namespace ns_NiTriBasedGeomData_ctor_ushort
 
-// @f4 0x141bdb180
+// @f4 0x141bdb180  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:35
 namespace ns_NiTriBasedGeomData_ctor {
 struct NiTriBasedGeomData
 {
@@ -215,7 +215,7 @@ void* NiTriBasedGeomData::NiTriBasedGeomData_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_NiTriBasedGeomData_scalar_deleting_dtor
 
-// @f4 0x141bdb210
+// @f4 0x141bdb210  gamebryo/corelibs/nimain/NiTriBasedGeomData.h:29
 namespace ns_NiTriBasedGeomData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTriBasedGeomData_ms_RTTI;
@@ -232,7 +232,7 @@ const NiRTTI* NiTriBasedGeomData::GetRTTI() const
 }
 }   // namespace ns_NiTriBasedGeomData_GetRTTI
 
-// @f4 0x142af0440
+// @f4 0x142af0440  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriBasedGeomData_ms_RTTI;

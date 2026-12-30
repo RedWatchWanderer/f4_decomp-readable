@@ -29,7 +29,7 @@
 #include "types/hknpBinaryBodyEvent.h"
 #include "types/BGSDecalGroup.h"
 
-// @f4 0x140fb86c0
+// @f4 0x140fb86c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -42,7 +42,7 @@ bool GrenadeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_GrenadeProjectile_lambda_3917b636_operator_call
 
-// @f4 0x140fb8710
+// @f4 0x140fb8710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GrenadeProjectile_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -62,7 +62,7 @@ bool GrenadeProjectile_lambda_4b841932_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_GrenadeProjectile_lambda_4b841932_operator_call
 
-// @f4 0x140fb8cb0
+// @f4 0x140fb8cb0  game/ai/combat/GrenadeProjectile.cpp:175
 namespace ns_GrenadeProjectile_dtor {
 struct GrenadeProjectile;
 
@@ -126,7 +126,7 @@ void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
 }
 }   // namespace ns_GrenadeProjectile_dtor
 
-// @f4 0x140fb8fd0
+// @f4 0x140fb8fd0  game/ai/combat/GrenadeProjectile.cpp:182
 namespace ns_GrenadeProjectile_IsGrenadeProjectile {
 class GrenadeProjectile;
 
@@ -136,7 +136,7 @@ bool GrenadeProjectile_IsGrenadeProjectile(const GrenadeProjectile*)
 }
 }   // namespace ns_GrenadeProjectile_IsGrenadeProjectile
 
-// @f4 0x140fb8fe0
+// @f4 0x140fb8fe0  game/ai/combat/GrenadeProjectile.cpp:353
 // src: RTTI -- GrenadeProjectile, virtual function slot 205.
 // Broadcasts the projectile's "third person" state flag to the global event source.
 extern "C" {
@@ -157,7 +157,7 @@ void GrenadeProjectile_Process3D(void* self)
     TaskQueueInterface_QueueSetLightState(TaskQueueInterface_pInstance, self, flag);
 }
 
-// @f4 0x140fb9270
+// @f4 0x140fb9270  game/ai/combat/GrenadeProjectile.cpp:287
 namespace ns_GrenadeProjectile_OnKill {
 // The grenade is killed: its decal group (when it has one) goes through BGSDecalGroup_RemoveAllDecals, then its 3D is cleared with the
 // 3D tasks queued.
@@ -341,7 +341,7 @@ void GrenadeProjectile::OnKill()
 }
 }   // namespace ns_GrenadeProjectile_OnKill
 
-// @f4 0x140fb92b0
+// @f4 0x140fb92b0  game/ai/combat/GrenadeProjectile.cpp:414
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_ReportCollision_hknpContactImpulseEvent {
 
@@ -593,7 +593,7 @@ void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, 
 }   // namespace ns_GrenadeProjectile_ReportCollision_hknpContactImpulseEvent
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140fb94a0
+// @f4 0x140fb94a0  game/ai/combat/GrenadeProjectile.cpp:439
 namespace ns_GrenadeProjectile_ReportCollision_Actor {
 
 // 16-byte aligned point.
@@ -989,7 +989,7 @@ void GrenadeProjectile::ReportCollision(Actor* apActor, const NiPoint3A& arConta
 }
 }   // namespace ns_GrenadeProjectile_ReportCollision_Actor
 
-// @f4 0x140fb98b0
+// @f4 0x140fb98b0  game/ai/combat/GrenadeProjectile.cpp:361
 namespace ns_GrenadeProjectile_TurnOff {
 // Turns the grenade off as any projectile, then processes its 3D; returns what the turn-off returned.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1243,7 +1243,7 @@ bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* apActionActor, bool abS
 }
 }   // namespace ns_GrenadeProjectile_TurnOff
 
-// @f4 0x140fb98f0
+// @f4 0x140fb98f0  game/ai/combat/GrenadeProjectile.cpp:465
 // The zero point.
 extern const Point3 NiPoint3_ZERO;
 
@@ -1552,7 +1552,7 @@ void Reference::GrenadeProjectile_HitBackToShooter()
     }
 }
 
-// @f4 0x140fb9990
+// @f4 0x140fb9990  game/ai/combat/GrenadeProjectile.cpp:531
 namespace ns_GrenadeProjectile_IsPermanent {
 // Whether the grenade is permanent: when it is a mine, or as any projectile.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1804,7 +1804,7 @@ bool GrenadeProjectile::GrenadeProjectile_IsPermanent()
 }
 }   // namespace ns_GrenadeProjectile_IsPermanent
 
-// @f4 0x140fb99d0
+// @f4 0x140fb99d0  game/ai/combat/GrenadeProjectile.cpp:480
 namespace ns_GrenadeProjectile_SaveGame {
 // Saves a grenade projectile for a save game: the projectile's own state, then its decal group.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1845,7 +1845,7 @@ void GrenadeProjectile::GrenadeProjectile_SaveGame(BGSSaveFormBuffer* apSaveGame
 }
 }   // namespace ns_GrenadeProjectile_SaveGame
 
-// @f4 0x140fb9a10
+// @f4 0x140fb9a10  game/ai/combat/GrenadeProjectile.cpp:491
 extern "C" {
     void Projectile_LoadGame(void* param);
     void BGSDecalGroup_LoadDecalGroup(void* param1, void* param2);
@@ -1868,7 +1868,7 @@ void GrenadeProjectile_LoadGame(void* self, void* apLoadGameBuffer) {
     BGSDecalGroup_LoadDecalGroup(arg_rcx, arg_rdx);
 }
 
-// @f4 0x140fb9a50
+// @f4 0x140fb9a50  game/ai/combat/GrenadeProjectile.cpp:502
 void Projectile_InitLoadGame();
 
 void GrenadeProjectile_InitLoadGame(void)
@@ -1877,7 +1877,7 @@ void GrenadeProjectile_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140fb9a60
+// @f4 0x140fb9a60  game/ai/combat/GrenadeProjectile.cpp:509
 namespace ns_GrenadeProjectile_FinishLoadGame {
 // Finishes loading the projectile as any projectile, then runs the step at 0x140fb9db0 when bit 8 of its flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1917,7 +1917,7 @@ void GrenadeProjectile::GrenadeProjectile_FinishLoadGame(BGSLoadGameBuffer* apLo
 }
 }   // namespace ns_GrenadeProjectile_FinishLoadGame
 
-// @f4 0x140fb9aa0
+// @f4 0x140fb9aa0  game/ai/combat/GrenadeProjectile.cpp:523
 namespace ns_GrenadeProjectile_Revert {
 // Reverts a grenade projectile: the projectile's own revert, then its collision group is no longer marked reset.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1952,7 +1952,7 @@ void GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBu
 }
 }   // namespace ns_GrenadeProjectile_Revert
 
-// @f4 0x140fb9ad0
+// @f4 0x140fb9ad0  game/ai/combat/GrenadeProjectile.cpp:545
 namespace ns_GrenadeProjectile_GetCollisionGroup {
 class bhkCollisionFilter {
 public:
@@ -1988,7 +1988,7 @@ unsigned int GrenadeProjectile::GetCollisionGroup() const {
 }
 }   // namespace ns_GrenadeProjectile_GetCollisionGroup
 
-// @f4 0x140fb9b00
+// @f4 0x140fb9b00  game/ai/combat/GrenadeProjectile.cpp:642
 void TESObjectREFR_GetLinearVelocity();
 
 void GrenadeProjectile_GetLinearVelocity(void)
@@ -1997,7 +1997,7 @@ void GrenadeProjectile_GetLinearVelocity(void)
     return;
 }
 
-// @f4 0x140fb9d50
+// @f4 0x140fb9d50  game/ai/combat/GrenadeProjectile.cpp:185
 namespace ns_GrenadeProjectile_TargetsWholeBody {
 class GrenadeProjectile;
 
@@ -2007,12 +2007,12 @@ bool GrenadeProjectile_TargetsWholeBody(const GrenadeProjectile*)
 }
 }   // namespace ns_GrenadeProjectile_TargetsWholeBody
 
-// @f4 0x140fb9d60
+// @f4 0x140fb9d60  game/ai/combat/GrenadeProjectile.cpp:551
 // GrenadeProjectile_GetDecalGroup: qword field getter at far offset 0x270.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long GrenadeProjectile_GetDecalGroup(void* self) { return *(long long*)((char*)self + 0x270); }
 
-// @f4 0x140fb9d70
+// @f4 0x140fb9d70  game/ai/combat/GrenadeProjectile.cpp:297
 namespace ns_GrenadeProjectile_KillDecalGroup {
 struct GrenadeProjectile {
     char pad00[0x270];
@@ -2030,7 +2030,7 @@ void GrenadeProjectile::KillDecalGroup()
 }
 }   // namespace ns_GrenadeProjectile_KillDecalGroup
 
-// @f4 0x140fb9d90
+// @f4 0x140fb9d90  game/ai/combat/GrenadeProjectile.cpp:558
 // Marks the grenade as having entered a trigger: sets bit 0x40000000 of the projectile's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -2059,7 +2059,7 @@ void GrenadeProjectile::OnEnterTrigger()
     flags |= 0x40000000;
 }
 
-// @f4 0x140fba520
+// @f4 0x140fba520  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2070,7 +2070,7 @@ bool GrenadeProjectile_lambda_95ae4263_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x140fba5a0
+// @f4 0x140fba5a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GrenadeProjectile_lambda_e486b28e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2083,7 +2083,7 @@ bool GrenadeProjectile_lambda_e486b28e_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_GrenadeProjectile_lambda_e486b28e_operator_call
 
-// @f4 0x140fba630
+// @f4 0x140fba630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GrenadeProjectile_lambda_e536666a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2103,7 +2103,7 @@ bool GrenadeProjectile_lambda_e536666a_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_GrenadeProjectile_lambda_e536666a_operator_call
 
-// @f4 0x140fba680
+// @f4 0x140fba680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GrenadeProjectile_lambda_e536666a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2123,7 +2123,7 @@ bool GrenadeProjectile_lambda_e536666a_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_GrenadeProjectile_lambda_e536666a_helper_func_cdecl
 
-// @f4 0x140fba700
+// @f4 0x140fba700  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2134,7 +2134,7 @@ bool GrenadeProjectile_lambda_d1590af9_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140fba720
+// @f4 0x140fba720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GrenadeProjectile_lambda_d1590af9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -2358,7 +2358,7 @@ void* ScalarDeletingDestructor(GrenadeProjectile* object, unsigned int flags)
 }
 }   // namespace ns_GrenadeProjectile_scalar_deleting_dtor
 
-// @f4 0x140fba890
+// @f4 0x140fba890  bshavok/bhkCharacterController.h:546
 class Object;
 
 class Object
@@ -2439,7 +2439,7 @@ unsigned __int64 bhkCharacterController_GetBodyId(Object* apThis, unsigned __int
 	return auiArg1;
 }
 
-// @f4 0x140fba8f0
+// @f4 0x140fba8f0  game/ai/combat/Projectile.h:521
 namespace ns_Projectile_IsRune {
 class Projectile;
 
@@ -2679,7 +2679,7 @@ unsigned char Projectile::IsRune()
 }
 }   // namespace ns_Projectile_IsRune
 
-// @f4 0x142ab51c0
+// @f4 0x142ab51c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile();
@@ -2699,7 +2699,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Grenad
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile
 
-// @f4 0x142ab51f0
+// @f4 0x142ab51f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2708,7 +2708,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab5200
+// @f4 0x142ab5200  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile();
@@ -2719,7 +2719,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GrenadeProjectile
 
-// @f4 0x142ab5210
+// @f4 0x142ab5210  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GrenadeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GrenadeProjectile();
@@ -2730,7 +2730,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Grenade
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GrenadeProjectile
 
-// @f4 0x142ab5220
+// @f4 0x142ab5220  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProjectile();
@@ -2741,7 +2741,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProject
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GrenadeProjectile
 
-// @f4 0x142ab5230
+// @f4 0x142ab5230  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile();
 
@@ -2750,7 +2750,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectil
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GrenadeProjectile);
 }
 
-// @f4 0x142ab5240
+// @f4 0x142ab5240  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile();
@@ -2761,7 +2761,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GrenadeProjectile
 
-// @f4 0x142ab5250
+// @f4 0x142ab5250  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_GrenadeProjectile {
 extern float DEG_1_GrenadeProjectile;
 extern float DEG_15_GrenadeProjectile;
@@ -2773,7 +2773,7 @@ void init_DEG_15_GrenadeProjectile()
 }
 }   // namespace ns_init_DEG_15_GrenadeProjectile
 
-// @f4 0x142ab5270
+// @f4 0x142ab5270  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_GrenadeProjectile {
 extern float DEG_TO_RAD_GrenadeProjectile;
 extern float DEG_1_GrenadeProjectile;
@@ -2784,7 +2784,7 @@ void init_DEG_1_GrenadeProjectile()
 }
 }   // namespace ns_init_DEG_1_GrenadeProjectile
 
-// @f4 0x142ab5290
+// @f4 0x142ab5290  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_GrenadeProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2793,7 +2793,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GrenadeProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GrenadeProjectile, 0);
 }
 
-// @f4 0x142ab52a0
+// @f4 0x142ab52a0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GrenadeProjectile {
 extern float fHk2BSScaleSC_GrenadeProjectile;
 extern float fBS2HkScaleSC_GrenadeProjectile;
@@ -2805,7 +2805,7 @@ void init_bhkConvert_fBS2HkScaleSC_GrenadeProjectile()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GrenadeProjectile
 
-// @f4 0x142ab52c0
+// @f4 0x142ab52c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GrenadeProjectile {
 extern float DEG_15_GrenadeProjectile;
 extern float fMaxAngleToConsiderForwardC_GrenadeProjectile;
@@ -2816,7 +2816,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_GrenadeProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GrenadeProjectile
 
-// @f4 0x142ab52e0
+// @f4 0x142ab52e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_GrenadeProjectile {
 extern float DEG_1_GrenadeProjectile;
 extern float fSmallAngleS_GrenadeProjectile;
@@ -2827,7 +2827,7 @@ void init_Movement_Constants_fSmallAngleS_GrenadeProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GrenadeProjectile
 
-// @f4 0x142ab5300
+// @f4 0x142ab5300  bspathfinding/MovementDefines.h:208
 extern float DEG_1_GrenadeProjectile;
 extern float fSmallAngleSpeedS_GrenadeProjectile;
 
@@ -2836,7 +2836,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_GrenadeProjectile()
     fSmallAngleSpeedS_GrenadeProjectile = DEG_1_GrenadeProjectile;
 }
 
-// @f4 0x142ab5320
+// @f4 0x142ab5320  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GrenadeProjectile {
 extern float fBS2HkScaleSC_GrenadeProjectile;
 extern float vBS2HkScaleSC_GrenadeProjectile;
@@ -2852,7 +2852,7 @@ void init_bhkConvert_vBS2HkScaleSC_GrenadeProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GrenadeProjectile
 
-// @f4 0x142ab5350
+// @f4 0x142ab5350  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GrenadeProjectile {
 extern float fHk2BSScaleSC_GrenadeProjectile;
 extern float vHk2BSScaleSC_GrenadeProjectile;

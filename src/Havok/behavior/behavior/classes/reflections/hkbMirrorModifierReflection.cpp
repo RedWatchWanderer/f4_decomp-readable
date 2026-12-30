@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de56d0
+// @f4 0x141de56d0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:97
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbMirrorModifier(void* apThis)
 		hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de56f0
+// @f4 0x141de56f0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:103
 namespace ns_cleanupLoadedObjecthkbMirrorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbMirrorModifier(hkbMirrorModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbMirrorModifier
 
-// @f4 0x141de5700
+// @f4 0x141de5700  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:107
 namespace ns_getVtablehkbMirrorModifier {
 // src: REASONED - constructs an hkbMirrorModifier on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
@@ -56,7 +56,7 @@ void *getVtablehkbMirrorModifier()
 }
 }   // namespace ns_getVtablehkbMirrorModifier
 
-// @f4 0x142afdd40
+// @f4 0x142afdd40  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:87
 extern unsigned char hkbMirrorModifierClass_Members[];
 extern unsigned char hkbMirrorModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -69,7 +69,7 @@ void init_hkbMirrorModifierClass()
     hkClass_ctor(hkbMirrorModifierClass, "hkbMirrorModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbMirrorModifierClass_Members, 1, hkbMirrorModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afddb0
+// @f4 0x142afddb0  Havok/behavior/behavior/classes/reflections/hkbMirrorModifierReflection.cpp:129
 extern const char* hkbMirrorModifierTypeInfo;
 extern const char* hkbMirrorModifierTypeInfo_m_scopedName;
 extern void* hkbMirrorModifierTypeInfo_m_finishLoadedObjectFunction;

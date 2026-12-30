@@ -22,7 +22,7 @@
 #include "types/MiddleHighProcessData.h"
 #include "types/HighProcessData.h"
 
-// @f4 0x14059bc50
+// @f4 0x14059bc50  shared/tesforms/character/BGSSceneActionPackage.cpp:387
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSceneActionPackage_Copy {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -111,7 +111,7 @@ void BGSSceneActionPackage::Copy(BGSSceneAction* apCopy)
 }   // namespace ns_BGSSceneActionPackage_Copy
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14059bd40
+// @f4 0x14059bd40  shared/tesforms/character/BGSSceneActionPackage.cpp:115
 namespace ns_BGSSceneActionPackage_StartAction {
 class Actor;
 class BGSScene;
@@ -325,7 +325,7 @@ void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
 }
 }   // namespace ns_BGSSceneActionPackage_StartAction
 
-// @f4 0x14059bf80
+// @f4 0x14059bf80  shared/tesforms/character/BGSSceneActionPackage.cpp:339
 namespace ns_BGSSceneActionPackage_UpdateAction {
 class BGSScene;
 
@@ -763,7 +763,7 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionPackage_UpdateAction
 
-// @f4 0x14059c2d0
+// @f4 0x14059c2d0  shared/tesforms/character/BGSSceneActionPackage.cpp:211
 namespace ns_BGSSceneActionPackage_IsPackageActive {
 
 class TESFileArray;

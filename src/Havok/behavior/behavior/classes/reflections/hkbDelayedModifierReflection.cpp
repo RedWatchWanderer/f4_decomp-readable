@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de1850
+// @f4 0x141de1850  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:119
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkbDelayedModifier(void* apThis)
 		hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de1870
+// @f4 0x141de1870  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:125
 namespace ns_cleanupLoadedObjecthkbDelayedModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkbDelayedModifier(hkbDelayedModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbDelayedModifier
 
-// @f4 0x141de1880
+// @f4 0x141de1880  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:129
 namespace ns_getVtablehkbDelayedModifier {
 
 // A behavior graph modifier: the first member is its table pointer.
@@ -52,7 +52,7 @@ void* getVtablehkbDelayedModifier()
 }
 }   // namespace ns_getVtablehkbDelayedModifier
 
-// @f4 0x142afb180
+// @f4 0x142afb180  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:109
 extern unsigned char hkbDelayedModifier_Members[];
 extern unsigned char hkbDelayedModifier_Default[];
 extern unsigned char hkbDelayedModifierClass[];
@@ -65,7 +65,7 @@ void init_hkbDelayedModifierClass()
     hkClass_ctor(hkbDelayedModifierClass, "hkbDelayedModifier", hkbModifierWrapperClass, 112, 0, 0, 0, 0, hkbDelayedModifier_Members, 4, hkbDelayedModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afb1f0
+// @f4 0x142afb1f0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:151
 namespace ns_init_hkbDelayedModifierTypeInfo {
 struct HavokTypeInfo
 {

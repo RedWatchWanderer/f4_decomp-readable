@@ -14,7 +14,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 
-// @f4 0x1403eb590
+// @f4 0x1403eb590  shared/tesforms/world/TESObjectREFR.cpp:567
 namespace ns_TESObjectREFR_ctor {
 extern long NiRefObject_ms_uiObjects;
 class MemoryManager;
@@ -164,7 +164,7 @@ TESObjectREFR::TESObjectREFR()
 }
 }   // namespace ns_TESObjectREFR_ctor
 
-// @f4 0x1403eb770
+// @f4 0x1403eb770  shared/tesforms/world/TESObjectREFR.cpp:594
 namespace ns_TESObjectREFR_ctor_BSTSmartPointer {
 extern long NiRefObject_ms_uiObjects;
 class MemoryManager;
@@ -302,7 +302,7 @@ TESObjectREFR::TESObjectREFR(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntru
 }
 }   // namespace ns_TESObjectREFR_ctor_BSTSmartPointer
 
-// @f4 0x1403fe6d0
+// @f4 0x1403fe6d0  shared/tesforms/world/TESObjectREFR.cpp:17912
 namespace ns_TESObjectREFR_RemoveAllItems {
 enum ITEM_REMOVE_REASON : int {};
 struct TESObjectREFR;
@@ -427,7 +427,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
 }
 }   // namespace ns_TESObjectREFR_RemoveAllItems
 
-// @f4 0x140401b90
+// @f4 0x140401b90  shared/tesforms/world/TESObjectREFR.cpp:12188
 namespace ns_TESObjectREFR_AddObjecttoContainer {
 class TESBoundObject;
 class ExtraDataList { public: long references; };

@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141eb0e50
+// @f4 0x141eb0e50  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.inl:16
 struct hclVectorBuffer {
     void *m_bufferStart;
     unsigned m_numElements;

@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclClothInstance.h"
 
-// @f4 0x141e20360
+// @f4 0x141e20360  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJobCpu.cpp:57
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_TIMER_BEGIN")

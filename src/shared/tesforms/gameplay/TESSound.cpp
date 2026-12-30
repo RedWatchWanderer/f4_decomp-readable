@@ -26,7 +26,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/LOADED_REF_DATA.h"
 
-// @f4 0x1405597f0
+// @f4 0x1405597f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -41,7 +41,7 @@ PairB220* TESSound_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     return self;
 }
 
-// @f4 0x140559810
+// @f4 0x140559810  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -65,7 +65,7 @@ bool HolderStub::TESSound_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140559850
+// @f4 0x140559850  shared/tesforms/gameplay/TESSound.cpp:183
 namespace ns_TESSoundDefs_RepeaterData_LoadFrom {
 namespace BSStreamer
 {
@@ -125,7 +125,7 @@ namespace TESSoundDefs
 }
 }   // namespace ns_TESSoundDefs_RepeaterData_LoadFrom
 
-// @f4 0x1405598f0
+// @f4 0x1405598f0  shared/tesforms/gameplay/TESSound.cpp:37
 namespace ns_TESSound_CalcBeamData {
 // src: PC_PDB_2019 (NiPoint3A base and alignment)
 struct NiPoint3 {
@@ -314,7 +314,7 @@ bool TESSound::CalcBeamData(const TESObjectREFR& arRef, NiPoint3A& arBeamLoc, Ni
 }
 }   // namespace ns_TESSound_CalcBeamData
 
-// @f4 0x140559ae0
+// @f4 0x140559ae0  shared/tesforms/gameplay/TESSound.cpp:63
 namespace ns_TESSound_ctor {
 struct TESSound
 {
@@ -341,7 +341,7 @@ TESSound* TESSound_ctor(TESSound* apThis)
 }
 }   // namespace ns_TESSound_ctor
 
-// @f4 0x140559b40
+// @f4 0x140559b40  shared/tesforms/gameplay/TESSound.cpp:84
 namespace ns_TESSound_Load {
 enum ChunkID
 {
@@ -592,7 +592,7 @@ bool TESSound::Load(TESFile* apFile)
 }
 }   // namespace ns_TESSound_Load
 
-// @f4 0x140559d60
+// @f4 0x140559d60  shared/tesforms/gameplay/TESSound.cpp:124
 namespace ns_TESSound_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
@@ -623,7 +623,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_TESSound_InitItemImpl
 
-// @f4 0x140559de0
+// @f4 0x140559de0  shared/tesforms/gameplay/TESSound.cpp:75
 namespace ns_TESSound_InitializeData {
 // src: RTTI .?AVTESSound@@; slot 7 of its vtable resets the sound's runtime state. Its real name is not known yet.
 class BGSSoundDescriptorForm;
@@ -657,7 +657,7 @@ void TESSound::InitializeData()
 }
 }   // namespace ns_TESSound_InitializeData
 
-// @f4 0x140559e00
+// @f4 0x140559e00  shared/tesforms/gameplay/TESSound.cpp:172
 // src: reasoned name
 
 void BGSAudio_RegisterSoundForm(void*, void*);
@@ -668,7 +668,7 @@ bool TESSound_SetFormEditorID(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x140559e20
+// @f4 0x140559e20  shared/tesforms/gameplay/TESSound.cpp:141
 namespace ns_TESSound_Clone3D {
 struct NiRefObject {
     virtual void Unk_00();
@@ -755,7 +755,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
 }
 }   // namespace ns_TESSound_Clone3D
 
-// @f4 0x140559f80
+// @f4 0x140559f80  shared/tesforms/gameplay/TESSound.cpp:164
 void TESObject_ClearRequesterHandle();
 
 void TESSound_UnClone3D(void)
@@ -764,7 +764,7 @@ void TESSound_UnClone3D(void)
     return;
 }
 
-// @f4 0x140559f90
+// @f4 0x140559f90  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESSound_lambda_69ec7c03_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -772,7 +772,7 @@ unsigned int* TESSound_lambda_69ec7c03_ctor(unsigned int* self, const unsigned i
     return self;
 }
 
-// @f4 0x140559fa0
+// @f4 0x140559fa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSound_lambda_69ec7c03_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -786,7 +786,7 @@ bool TESSound_lambda_69ec7c03_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESSound_lambda_69ec7c03_operator_call
 
-// @f4 0x14055a020
+// @f4 0x14055a020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSound_lambda_f86b5dd7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -802,7 +802,7 @@ bool TESSound_lambda_f86b5dd7_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_TESSound_lambda_f86b5dd7_operator_call
 
-// @f4 0x14055a0b0
+// @f4 0x14055a0b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSound_lambda_e8e9046b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -830,7 +830,7 @@ bool TESSound_lambda_e8e9046b_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESSound_lambda_e8e9046b_operator_call
 
-// @f4 0x14055a100
+// @f4 0x14055a100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSound_lambda_e8e9046b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -850,7 +850,7 @@ bool TESSound_lambda_e8e9046b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESSound_lambda_e8e9046b_helper_func_cdecl
 
-// @f4 0x14055a180
+// @f4 0x14055a180  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -860,7 +860,7 @@ bool TESSound_lambda_133e8229_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14055a1a0
+// @f4 0x14055a1a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSound_lambda_133e8229_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -874,7 +874,7 @@ bool TESSound_lambda_133e8229_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESSound_lambda_133e8229_helper_func_cdecl
 
-// @f4 0x14055a1e0
+// @f4 0x14055a1e0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_TESSoundDefs_RepeaterData {
 namespace BSStreamer {
 class ScrapAllocator {
@@ -971,7 +971,7 @@ bool TESFile::GetChunkDataStructStream<TESSoundDefs::RepeaterData>(TESSoundDefs:
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_TESSoundDefs_RepeaterData
 
-// @f4 0x14055a2f0
+// @f4 0x14055a2f0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESSound_18_ctor {
 class TESSound;
 
@@ -996,7 +996,7 @@ ConcreteFormFactory<TESSound, 18>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESSound_18_ctor
 
-// @f4 0x14055a370
+// @f4 0x14055a370  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESSound_18_dtor {
 class TESSound;
 
@@ -1085,7 +1085,7 @@ void* TESSound::TESSound_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_TESSound_scalar_deleting_dtor
 
-// @f4 0x14055a510
+// @f4 0x14055a510  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESSound_18_Create {
 struct Result1;
 
@@ -1127,7 +1127,7 @@ Result1* ConcreteFormFactory_TESSound_18_Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESSound_18_Create
 
-// @f4 0x14055a590
+// @f4 0x14055a590  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESSound_18_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1143,7 +1143,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESSound, kSOUN>*)
 }
 }   // namespace ns_ConcreteFormFactory_TESSound_18_GetFormID
 
-// @f4 0x14055a5a0
+// @f4 0x14055a5a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESSound_18_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1155,7 +1155,7 @@ void* ConcreteFormFactory_TESSound_18_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESSound_18_GetFormName
 
-// @f4 0x14055a5b0
+// @f4 0x14055a5b0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1176,7 +1176,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESSoundObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectCategory
 
-// @f4 0x14055a5c0
+// @f4 0x14055a5c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1188,7 +1188,7 @@ void* ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName(UnkObject* self) 
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName
 
-// @f4 0x14055a5d0
+// @f4 0x14055a5d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1209,7 +1209,7 @@ OBJECT_TYPE GetObjectType(const TESSoundObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectType
 
-// @f4 0x1429d2a00
+// @f4 0x1429d2a00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESSound[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1218,7 +1218,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESSound()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESSound, 0);
 }
 
-// @f4 0x1429d2a10
+// @f4 0x1429d2a10  shared/tesforms/gameplay/TESSound.cpp:28
 extern void* sSoundFactory;
 extern void* ConcreteObjectFormFactory_TESSound_18_23_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

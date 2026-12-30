@@ -21,7 +21,7 @@
 #include "types/ID3D11InputLayout.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x142890be0
+// @f4 0x142890be0  bsshader/BSShader.cpp:386
 namespace ns_BSShader_SetupMaterial {
 class BSShaderMaterial;
 
@@ -36,7 +36,7 @@ void BSImagespaceShaderVatsTargetDebug::SetupMaterial(const BSShaderMaterial* ma
 }
 }   // namespace ns_BSShader_SetupMaterial
 
-// @f4 0x142890bf0
+// @f4 0x142890bf0  bsshader/BSShader.cpp:396
 namespace ns_BSShader_RestoreMaterial {
 class BSShaderMaterial;
 
@@ -51,7 +51,7 @@ void BSImagespaceShaderVatsTargetDebug::RestoreMaterial(const BSShaderMaterial* 
 }
 }   // namespace ns_BSShader_RestoreMaterial
 
-// @f4 0x142890c00
+// @f4 0x142890c00  bsshader/BSShader.cpp:406
 namespace ns_BSShader_SetupMaterialSecondary {
 class BSShaderMaterial;
 
@@ -66,7 +66,7 @@ void BSImagespaceShaderVatsTargetDebug::SetupMaterialSecondary(const BSShaderMat
 }
 }   // namespace ns_BSShader_SetupMaterialSecondary
 
-// @f4 0x142890c10
+// @f4 0x142890c10  bsshader/BSShader.cpp:184
 namespace ns_BSShader_ctor {
 // src: PC_PDB_2019 0x142890c10
 // BSShader::BSShader(const char*) (BSShader/BSShader.cpp): empty technique -> shader maps, and the shader registers
@@ -166,7 +166,7 @@ BSShader::BSShader(const char* apFXPFilename) :
 }
 }   // namespace ns_BSShader_ctor
 
-// @f4 0x142890d10
+// @f4 0x142890d10  bsshader/BSShader.cpp:196
 namespace ns_BSShader_dtor {
 uint64_t BSShader_DeleteShaders(uint64_t);
 uint64_t BSTScatterTableBase_dtor_ComputeShader(uint64_t);
@@ -210,7 +210,7 @@ uint64_t BSShader_dtor(uint64_t self)
 }
 }   // namespace ns_BSShader_dtor
 
-// @f4 0x142890da0
+// @f4 0x142890da0  bsshader/BSShader.cpp:209
 namespace ns_BSShader_RecreateRendererData {
 class BSImagespaceShaderVatsTargetDebug {
 public:
@@ -223,7 +223,7 @@ void BSImagespaceShaderVatsTargetDebug::RecreateRendererData()
 }
 }   // namespace ns_BSShader_RecreateRendererData
 
-// @f4 0x142890db0
+// @f4 0x142890db0  bsshader/BSShader.cpp:218
 namespace ns_BSShader_GetAlphaBlendMode {
 class NiAlphaProperty {
 public:
@@ -276,7 +276,7 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
 
 }   // namespace ns_BSShader_GetAlphaBlendMode
 
-// @f4 0x142890eb0
+// @f4 0x142890eb0  bsshader/BSShader.cpp:293
 
 namespace BSGraphics {
     enum AlphaBlendMode : int;
@@ -312,7 +312,7 @@ void BSShader::SetupGeometryAlphaBlending(const NiAlphaProperty* apAlpha, BSShad
     }
 }
 
-// @f4 0x142890f10
+// @f4 0x142890f10  bsshader/BSShader.cpp:316
 namespace ns_BSShader_SetupBoneMatrices {
 class BSShader;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -359,7 +359,7 @@ void BSShader_SetupBoneMatrices(BSShader* unused, BSGeometry* arGeometry, void* 
 }
 }   // namespace ns_BSShader_SetupBoneMatrices
 
-// @f4 0x1428911d0
+// @f4 0x1428911d0  bsshader/BSShader.cpp:303
 extern void* pCurrentSkinInstance;
 
 void BSShader_InvalidateSkinInstance()
@@ -367,7 +367,7 @@ void BSShader_InvalidateSkinInstance()
     pCurrentSkinInstance = 0;
 }
 
-// @f4 0x1428911f0
+// @f4 0x1428911f0  bsshader/BSShader.cpp:948
 namespace ns_BSShader_BuildCommandBuffer {
 namespace BSSkin {
 class Instance {
@@ -529,7 +529,7 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
 }
 }   // namespace ns_BSShader_BuildCommandBuffer
 
-// @f4 0x142891430
+// @f4 0x142891430  bsshader/BSShader.cpp:799
 namespace ns_BSShader_ReloadShaders_bool {
 void BSShader_DeleteShaders();
 
@@ -540,7 +540,7 @@ void BSShader_ReloadShaders(void)
 }
 }   // namespace ns_BSShader_ReloadShaders_bool
 
-// @f4 0x142891440
+// @f4 0x142891440  bsshader/BSShader.cpp:805
 namespace ns_BSShader_ReloadShaders_BSIStream {
 // src: PC_PDB_2019 0x142891440
 class BSIStream;
@@ -565,7 +565,7 @@ void BSShader::ReloadShaders(BSIStream* apStream)
 }
 }   // namespace ns_BSShader_ReloadShaders_BSIStream
 
-// @f4 0x142891450
+// @f4 0x142891450  bsshader/BSShader.cpp:732
 namespace ns_BSShader_Load {
 struct KeyedObject
 {
@@ -923,7 +923,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
 }
 }   // namespace ns_BSShader_Load
 
-// @f4 0x142891bf0
+// @f4 0x142891bf0  bsshader/BSShader.cpp:789
 namespace ns_BSShader_DeleteShaders {
 struct BSShader;
 struct Object2;
@@ -1135,7 +1135,7 @@ void BSShader::DeleteShaders()
 }
 }   // namespace ns_BSShader_DeleteShaders
 
-// @f4 0x142891db0
+// @f4 0x142891db0  bsshader/BSShader.cpp:811
 namespace ns_BSShader_BeginTechnique {
 extern unsigned char BSGraphics_gRenderer[];
 extern unsigned char BSShader_pCurrentVertexShader[];
@@ -1347,7 +1347,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
 }
 }   // namespace ns_BSShader_BeginTechnique
 
-// @f4 0x142891fb0
+// @f4 0x142891fb0  bsshader/BSShader.cpp:913
 namespace ns_BSShader_BeginTechniqueCS {
 struct HashEntry {
     uint32_t* key;
@@ -1388,7 +1388,7 @@ bool BSShader::BeginTechniqueCS(uint32_t auiCsID)
 }
 }   // namespace ns_BSShader_BeginTechniqueCS
 
-// @f4 0x142892020
+// @f4 0x142892020  bsshader/BSShader.cpp:938
 namespace ns_BSShader_EndTechnique {
 extern void* BSShader_pCurrentVertexShader;
 extern void* BSShader_pCurrentHullShader;
@@ -1407,7 +1407,7 @@ int BSShader_EndTechnique()
 }
 }   // namespace ns_BSShader_EndTechnique
 
-// @f4 0x142892050
+// @f4 0x142892050  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_ComputeShader {
 struct Object;
 
@@ -1425,7 +1425,7 @@ void BSTHashMapBase_ClearEach_ComputeShader(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ClearEach_ComputeShader
 
-// @f4 0x142892060
+// @f4 0x142892060  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_DomainShader {
 struct Object;
 
@@ -1443,7 +1443,7 @@ void BSTHashMapBase_ClearEach_DomainShader(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ClearEach_DomainShader
 
-// @f4 0x142892070
+// @f4 0x142892070  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_HullShader {
 struct Object;
 
@@ -1461,7 +1461,7 @@ void BSTHashMapBase_ClearEach_HullShader(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ClearEach_HullShader
 
-// @f4 0x142892080
+// @f4 0x142892080  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_PixelShader {
 struct Object;
 
@@ -1479,7 +1479,7 @@ void BSTHashMapBase_ClearEach_PixelShader(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ClearEach_PixelShader
 
-// @f4 0x142892090
+// @f4 0x142892090  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_VertexShader {
 struct Object;
 
@@ -1497,7 +1497,7 @@ void BSTHashMapBase_ClearEach_VertexShader(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ClearEach_VertexShader
 
-// @f4 0x1428920a0
+// @f4 0x1428920a0  bscore/BSTScatterTable.h:1234
 namespace ns_BSTScatterTableBase_ClearEachImpl_ComputeShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer();
 
@@ -1508,7 +1508,7 @@ void BSTScatterTableBase_ClearEachImpl_ComputeShader(void)
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_ComputeShader
 
-// @f4 0x1428920b0
+// @f4 0x1428920b0  bscore/BSTScatterTable.h:1234
 namespace ns_BSTScatterTableBase_ClearEachImpl_DomainShader {
 // src: PC_PDB_2019 0x1428920b0
 namespace BSGraphics {
@@ -1548,7 +1548,7 @@ void BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_DomainShader
 
-// @f4 0x1428920c0
+// @f4 0x1428920c0  bscore/BSTScatterTable.h:1234
 namespace ns_BSTScatterTableBase_ClearEachImpl_HullShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer();
 
@@ -1559,7 +1559,7 @@ void BSTScatterTableBase_ClearEachImpl_HullShader(void)
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_HullShader
 
-// @f4 0x1428920d0
+// @f4 0x1428920d0  bscore/BSTScatterTable.h:1234
 namespace ns_BSTScatterTableBase_ClearEachImpl_PixelShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer();
 
@@ -1570,7 +1570,7 @@ void BSTScatterTableBase_ClearEachImpl_PixelShader(void)
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_PixelShader
 
-// @f4 0x1428920e0
+// @f4 0x1428920e0  bscore/BSTScatterTable.h:1234
 namespace ns_BSTScatterTableBase_ClearEachImpl_VertexShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer();
 
@@ -1581,7 +1581,7 @@ void BSTScatterTableBase_ClearEachImpl_VertexShader(void)
 }
 }   // namespace ns_BSTScatterTableBase_ClearEachImpl_VertexShader
 
-// @f4 0x1428920f0
+// @f4 0x1428920f0  bscore/bsthashmaputils.h:49
 namespace ns_BSContainer_ClearHashMap_ComputeShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer(__int64, __int64, int);
 
@@ -1606,7 +1606,7 @@ void BSContainer_ClearHashMap_ComputeShader(__int64 aHashMap, unsigned char abFr
 }
 }   // namespace ns_BSContainer_ClearHashMap_ComputeShader
 
-// @f4 0x142892110
+// @f4 0x142892110  bscore/bsthashmaputils.h:49
 namespace ns_BSContainer_ClearHashMap_DomainShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer(__int64, __int64, int);
 
@@ -1631,7 +1631,7 @@ void BSContainer_ClearHashMap_DomainShader(__int64 aHashMap, unsigned char abFre
 }
 }   // namespace ns_BSContainer_ClearHashMap_DomainShader
 
-// @f4 0x142892130
+// @f4 0x142892130  bscore/bsthashmaputils.h:49
 namespace ns_BSContainer_ClearHashMap_HullShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer(__int64, __int64, int);
 
@@ -1656,7 +1656,7 @@ void BSContainer_ClearHashMap_HullShader(__int64 aHashMap, unsigned char abFreeM
 }
 }   // namespace ns_BSContainer_ClearHashMap_HullShader
 
-// @f4 0x142892150
+// @f4 0x142892150  bscore/bsthashmaputils.h:49
 namespace ns_BSContainer_ClearHashMap_PixelShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer(__int64, __int64, int);
 
@@ -1681,7 +1681,7 @@ void BSContainer_ClearHashMap_PixelShader(__int64 aHashMap, unsigned char abFree
 }
 }   // namespace ns_BSContainer_ClearHashMap_PixelShader
 
-// @f4 0x142892170
+// @f4 0x142892170  bscore/bsthashmaputils.h:49
 namespace ns_BSContainer_ClearHashMap_VertexShader {
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer(__int64, __int64, int);
 
@@ -1706,7 +1706,7 @@ void BSContainer_ClearHashMap_VertexShader(__int64 aHashMap, unsigned char abFre
 }
 }   // namespace ns_BSContainer_ClearHashMap_VertexShader
 
-// @f4 0x142892190
+// @f4 0x142892190  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_ComputeShader {
 struct HashEntry {
     uint32_t* key;
@@ -1744,7 +1744,7 @@ bool BSTScatterTableKernel_GetAt_ComputeShader(HashTable* table, HashEntry* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ComputeShader
 
-// @f4 0x1428921f0
+// @f4 0x1428921f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader {
 struct HashEntry {
     uint32_t key;
@@ -1791,7 +1791,7 @@ bool HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGrap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader
 
-// @f4 0x142892260
+// @f4 0x142892260  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2 {
 struct TableEntry
 {
@@ -1835,7 +1835,7 @@ bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShad
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2
 
-// @f4 0x1428922d0
+// @f4 0x1428922d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
@@ -1895,7 +1895,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader
 
-// @f4 0x142892390
+// @f4 0x142892390  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader {
 struct PoolAllocator;
 
@@ -1935,7 +1935,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader
 
-// @f4 0x142892450
+// @f4 0x142892450  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1973,7 +1973,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
     owner->field_0C = owner->count;
 }
 
-// @f4 0x142892510
+// @f4 0x142892510  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
@@ -2033,7 +2033,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader
 
-// @f4 0x1428925d0
+// @f4 0x1428925d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
@@ -2093,7 +2093,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader
 
-// @f4 0x142892690
+// @f4 0x142892690  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer {
 struct ResourceKey;
 struct KeyPool;
@@ -2169,7 +2169,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer
 
-// @f4 0x142892750
+// @f4 0x142892750  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer {
 
 // One chained hash-table slot.
@@ -2228,7 +2228,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer
 
-// @f4 0x142892810
+// @f4 0x142892810  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer {
 
 // One chained hash-table slot.
@@ -2287,7 +2287,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer
 
-// @f4 0x1428928d0
+// @f4 0x1428928d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer {
 
 // One chained hash-table slot.  src: reasoned name
@@ -2345,7 +2345,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer
 
-// @f4 0x142892990
+// @f4 0x142892990  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer {
 
 // One chained hash-table slot.  src: reasoned name
@@ -2403,7 +2403,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer
 
-// @f4 0x142892a50
+// @f4 0x142892a50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor {
 struct KeyObj {
     uint32_t key;
@@ -2476,7 +2476,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor
 
-// @f4 0x142892bc0
+// @f4 0x142892bc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint32_t key;
@@ -2547,7 +2547,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor
 
-// @f4 0x142892d30
+// @f4 0x142892d30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint32_t key;
@@ -2618,7 +2618,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor
 
-// @f4 0x142892ea0
+// @f4 0x142892ea0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor {
 struct KeyObj {
     uint32_t key;
@@ -2691,7 +2691,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor
 
-// @f4 0x142893010
+// @f4 0x142893010  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor {
 struct KeyObj {
     uint32_t key;
@@ -2764,7 +2764,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor
 
-// @f4 0x142893180
+// @f4 0x142893180  bscore/BSTScatterTable.h:1058
 // Reasoned: a hash table that grows until an insert succeeds.
 struct BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel_Table
 {
@@ -2783,7 +2783,7 @@ void BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
         BSTScatterTableBase_Rehash_ComputeShader();
 }
 
-// @f4 0x142893210
+// @f4 0x142893210  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel {
 struct Table
 {
@@ -2807,7 +2807,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel
 
-// @f4 0x1428932a0
+// @f4 0x1428932a0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel {
 struct SearchTable {
     uint8_t unk_00[0x20];
@@ -2830,7 +2830,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel
 
-// @f4 0x142893330
+// @f4 0x142893330  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel {
 struct SearchTable {
     uint8_t unk_00[0x20];
@@ -2853,7 +2853,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel
 
-// @f4 0x1428933c0
+// @f4 0x1428933c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel {
 struct SearchTable {
     uint8_t unk_00[0x20];
@@ -2876,7 +2876,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel
 
-// @f4 0x1428939d0
+// @f4 0x1428939d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ComputeShader {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_ComputeShader(void* a, void* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2930,7 +2930,7 @@ extern "C" void BSTScatterTableBase_dtor_ComputeShader(Cls* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ComputeShader
 
-// @f4 0x142893a80
+// @f4 0x142893a80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DomainShader {
 struct Entry {
     void* value;
@@ -2983,7 +2983,7 @@ void BSTScatterTableBase_dtor_DomainShader(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_DomainShader
 
-// @f4 0x142893b40
+// @f4 0x142893b40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_HullShader {
 struct Entry {
     void* value;
@@ -3036,7 +3036,7 @@ void BSTScatterTableBase_dtor_HullShader(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_HullShader
 
-// @f4 0x142893c00
+// @f4 0x142893c00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_PixelShader {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_PixelShader(void* a, void* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -3090,7 +3090,7 @@ extern "C" void BSTScatterTableBase_dtor_PixelShader(Cls* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_PixelShader
 
-// @f4 0x142893cb0
+// @f4 0x142893cb0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_VertexShader {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3164,7 +3164,7 @@ void Table::BSTScatterTableBase_dtor_VertexShader()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_VertexShader
 
-// @f4 0x142893f40
+// @f4 0x142893f40  bsshader/BSShader.cpp:724
 namespace ns_BSContainer_HashMapDeleter_operator_call_ComputeShader {
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DestroyShader_ComputeShader(void*, void*, void*);
@@ -3176,7 +3176,7 @@ int BSContainer_HashMapDeleter_operator_call_ComputeShader(void* apArg1, void* a
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_ComputeShader
 
-// @f4 0x142893f60
+// @f4 0x142893f60  bsshader/BSShader.cpp:702
 namespace ns_BSContainer_HashMapDeleter_operator_call_DomainShader {
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DestroyShader_DomainShader(void*, void*, void*);
@@ -3188,7 +3188,7 @@ int BSContainer_HashMapDeleter_operator_call_DomainShader(void* apArg1, void* ap
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_DomainShader
 
-// @f4 0x142893f80
+// @f4 0x142893f80  bsshader/BSShader.cpp:691
 namespace ns_BSContainer_HashMapDeleter_operator_call_HullShader {
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DestroyShader_HullShader(void*, void*, void*);
@@ -3200,7 +3200,7 @@ int BSContainer_HashMapDeleter_operator_call_HullShader(void* apArg1, void* apAr
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_HullShader
 
-// @f4 0x142893fa0
+// @f4 0x142893fa0  bsshader/BSShader.cpp:713
 namespace ns_BSContainer_HashMapDeleter_operator_call_PixelShader {
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DestroyShader_PixelShader(void*, void*, void*);
@@ -3212,7 +3212,7 @@ int BSContainer_HashMapDeleter_operator_call_PixelShader(void* apArg1, void* apA
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_PixelShader
 
-// @f4 0x142893fc0
+// @f4 0x142893fc0  bsshader/BSShader.cpp:680
 namespace ns_BSContainer_HashMapDeleter_operator_call_VertexShader {
 extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DestroyShader_VertexShader(void*, void*, void*);
@@ -3381,7 +3381,7 @@ void* BSShader_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSShader_scalar_deleting_dtor
 
-// @f4 0x1428941d0
+// @f4 0x1428941d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ComputeShader {
 class MemoryManager;
 class ArrayAllocator;
@@ -3402,7 +3402,7 @@ void* BSTScatterTableHeapAllocator_Allocate_ComputeShader(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ComputeShader
 
-// @f4 0x142894220
+// @f4 0x142894220  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DomainShader {
 class MemoryManager;
 class ArrayAllocator;
@@ -3423,7 +3423,7 @@ void* BSTScatterTableHeapAllocator_Allocate_DomainShader(ArrayAllocator*, uint32
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DomainShader
 
-// @f4 0x142894270
+// @f4 0x142894270  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_HullShader {
 class MemoryManager;
 class ArrayAllocator;
@@ -3444,7 +3444,7 @@ void* BSTScatterTableHeapAllocator_Allocate_HullShader(ArrayAllocator*, uint32_t
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HullShader
 
-// @f4 0x1428942c0
+// @f4 0x1428942c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PixelShader {
 class MemoryManager;
 class ArrayAllocator;
@@ -3465,7 +3465,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PixelShader(ArrayAllocator*, uint32_
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PixelShader
 
-// @f4 0x142894310
+// @f4 0x142894310  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_VertexShader {
 class MemoryManager;
 class ArrayAllocator;
@@ -3486,7 +3486,7 @@ void* BSTScatterTableHeapAllocator_Allocate_VertexShader(ArrayAllocator*, uint32
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_VertexShader
 
-// @f4 0x142894400
+// @f4 0x142894400  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ComputeShader {
 class MemoryManager;
 
@@ -3505,7 +3505,7 @@ void BSTScatterTableHeapAllocator_Deallocate_ComputeShader(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ComputeShader
 
-// @f4 0x142894440
+// @f4 0x142894440  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DomainShader {
 class MemoryManager;
 
@@ -3524,7 +3524,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DomainShader(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DomainShader
 
-// @f4 0x142894480
+// @f4 0x142894480  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_HullShader {
 class MemoryManager;
 
@@ -3543,7 +3543,7 @@ void BSTScatterTableHeapAllocator_Deallocate_HullShader(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HullShader
 
-// @f4 0x1428944c0
+// @f4 0x1428944c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PixelShader {
 class MemoryManager;
 
@@ -3562,7 +3562,7 @@ void BSTScatterTableHeapAllocator_Deallocate_PixelShader(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PixelShader
 
-// @f4 0x142894500
+// @f4 0x142894500  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VertexShader {
 class MemoryManager;
 
@@ -3581,7 +3581,7 @@ void BSTScatterTableHeapAllocator_Deallocate_VertexShader(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_VertexShader
 
-// @f4 0x142894700
+// @f4 0x142894700  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3 {
 struct TableEntry {
     uint32_t key;
@@ -3618,7 +3618,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3
 
-// @f4 0x142894760
+// @f4 0x142894760  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4 {
 struct TableEntry {
     uint32_t key;
@@ -3655,7 +3655,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4
 
-// @f4 0x1428948e0
+// @f4 0x1428948e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ComputeShader {
 struct HashEntry
 {
@@ -3690,7 +3690,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(HashTable* table, Has
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ComputeShader
 
-// @f4 0x142894930
+// @f4 0x142894930  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DomainShader {
 // BSTScatterTableEntry<uint, BSGraphics::DomainShader*>: one slot of the hash table.
 struct UintBSGraphics_DomainShaderEntry {
@@ -3728,7 +3728,7 @@ UintBSGraphics_DomainShaderEntry* UintBSGraphics_DomainShaderEntryKernel::GetNew
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DomainShader
 
-// @f4 0x142894990
+// @f4 0x142894990  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_HullShader {
 // BSTScatterTableEntry<uint, BSGraphics::HullShader*>: one slot of the hash table.
 struct UintBSGraphics_HullShaderEntry {
@@ -3766,7 +3766,7 @@ UintBSGraphics_HullShaderEntry* UintBSGraphics_HullShaderEntryKernel::GetNewEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_HullShader
 
-// @f4 0x1428949f0
+// @f4 0x1428949f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PixelShader {
 struct HashEntry
 {
@@ -3798,7 +3798,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashE
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PixelShader
 
-// @f4 0x142894a40
+// @f4 0x142894a40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_VertexShader {
 struct HashEntry
 {
@@ -3833,7 +3833,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(HashTable* table, Hash
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_VertexShader
 
-// @f4 0x142894a90
+// @f4 0x142894a90  bsgraphics/win32/BSGraphicsRenderer.inl:1491
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     int value;
@@ -3845,19 +3845,19 @@ int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* p)
     return p->value;
 }
 
-// @f4 0x142894aa0
+// @f4 0x142894aa0  bsgraphics/win32/BSGraphicsRenderer.inl:1473
 int BSGraphics_Renderer_GetShaderID_DomainShader(void* self, int* value)
 {
     return *value;
 }
 
-// @f4 0x142894ab0
+// @f4 0x142894ab0  bsgraphics/win32/BSGraphicsRenderer.inl:1464
 int BSGraphics_Renderer_GetShaderID_HullShader(void* self, int* value)
 {
     return *value;
 }
 
-// @f4 0x142894ac0
+// @f4 0x142894ac0  bsshader/BSShader.h:97
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* format, uint32_t value);
 
 // Writes "BSShader - Unspecified: <value>" into the buffer.
@@ -3866,14 +3866,14 @@ void BSShader_GetTechniqueName(void* unused, uint32_t value, void* buffer, uint3
     BSsprintf_char_uint64(buffer, size, "BSShader - Unspecified: %u", value);
 }
 
-// @f4 0x142894ae0
+// @f4 0x142894ae0  bscore/BSTScatterTable.h:217
 void *BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(const void *object, void *base, uint32_t mask) {
   const char *bytes = static_cast<const char *>(object);
   uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & mask;
   return static_cast<char *>(base) + index * 16;
 }
 
-// @f4 0x142894b00
+// @f4 0x142894b00  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3885,7 +3885,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Tra
     return result;
 }
 
-// @f4 0x142894b20
+// @f4 0x142894b20  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3897,7 +3897,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Tra
     return rdx + (offset * 8);
 }
 
-// @f4 0x142894b40
+// @f4 0x142894b40  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3909,7 +3909,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Tra
     return rdx + (offset * 8);
 }
 
-// @f4 0x142894b60
+// @f4 0x142894b60  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5 {
 // Scatter table bookkeeping (BSTScatterTable layout).
 struct ScatterTable
@@ -3927,7 +3927,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueI
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5
 
-// @f4 0x142894b80
+// @f4 0x142894b80  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_6 {
 
 struct HashTable
@@ -3946,7 +3946,7 @@ HashEntry* HashTable::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_T
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_6
 
-// @f4 0x142894ba0
+// @f4 0x142894ba0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PixelShader(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3958,7 +3958,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PixelShader(void* rcx, uin
     return result;
 }
 
-// @f4 0x142894bc0
+// @f4 0x142894bc0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_VertexShader(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -3970,28 +3970,28 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_VertexShader(void* rcx, ui
     return result;
 }
 
-// @f4 0x142894be0
+// @f4 0x142894be0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_ComputeShader(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x142894bf0
+// @f4 0x142894bf0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_DomainShader(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x142894c00
+// @f4 0x142894c00  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_HullShader(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x142894c10
+// @f4 0x142894c10  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_ComputeShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
@@ -4017,7 +4017,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ComputeShader
 
-// @f4 0x142894c30
+// @f4 0x142894c30  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -4040,7 +4040,7 @@ void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void**
     }
 }
 
-// @f4 0x142894c50
+// @f4 0x142894c50  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_HullShader {
 // BSTScatterTableKernel_InitializeTable_HullShader: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
@@ -4067,7 +4067,7 @@ void Table::BSTScatterTableKernel_InitializeTable_HullShader(Entry* apTable)
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_HullShader
 
-// @f4 0x142894c70
+// @f4 0x142894c70  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_PixelShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
@@ -4093,7 +4093,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_PixelShader
 
-// @f4 0x142894c90
+// @f4 0x142894c90  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_VertexShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
@@ -4119,7 +4119,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_VertexShader
 
-// @f4 0x142894cb0
+// @f4 0x142894cb0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ComputeShader {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ComputeShader()
@@ -4127,7 +4127,7 @@ void BSTScatterTableKernel_NoOpFunctor_ComputeShader()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ComputeShader
 
-// @f4 0x142894cc0
+// @f4 0x142894cc0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DomainShader {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_DomainShader()
@@ -4135,7 +4135,7 @@ void BSTScatterTableKernel_NoOpFunctor_DomainShader()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DomainShader
 
-// @f4 0x142894cd0
+// @f4 0x142894cd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_HullShader {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_HullShader()
@@ -4143,7 +4143,7 @@ void BSTScatterTableKernel_NoOpFunctor_HullShader()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_HullShader
 
-// @f4 0x142894ce0
+// @f4 0x142894ce0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_PixelShader {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_PixelShader()
@@ -4151,7 +4151,7 @@ void BSTScatterTableKernel_NoOpFunctor_PixelShader()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PixelShader
 
-// @f4 0x142894cf0
+// @f4 0x142894cf0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_VertexShader {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_VertexShader()
@@ -4159,19 +4159,19 @@ void BSTScatterTableKernel_NoOpFunctor_VertexShader()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_VertexShader
 
-// @f4 0x142894d00
+// @f4 0x142894d00  bscore/BSTScatterTable.h:1615
 // BSTScatterTableDefaultKVStorage_QKey_BSGraphics: hands its argument back unchanged.
 void* BSTScatterTableDefaultKVStorage_QKey_BSGraphics(void* self)
 {
     return self;
 }
 
-// @f4 0x142894d10
+// @f4 0x142894d10  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey(void* self) {
     return self;
 }
 
-// @f4 0x142894d20
+// @f4 0x142894d20  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_ComputeShader {
 struct Self {
     int* ptr;
@@ -4184,17 +4184,17 @@ int BSTScatterTableEntry_QKey_ComputeShader(Self* self)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_ComputeShader
 
-// @f4 0x142894d30
+// @f4 0x142894d30  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_DomainShader(void* self) {
     return self;
 }
 
-// @f4 0x142894d40
+// @f4 0x142894d40  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_HullShader(void* self) {
     return self;
 }
 
-// @f4 0x142894d50
+// @f4 0x142894d50  bsshader/bsshadertechniqueidmap.h:64
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QKey {
 struct Self {
     int* ptr;
@@ -4207,14 +4207,14 @@ int BSShaderTechniqueIDMap_StoragePolicy_QKey(Self* self)
 }
 }   // namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QKey
 
-// @f4 0x142894d60
+// @f4 0x142894d60  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ComputeShader {
 extern char BSTScatterTableKernel_deadbeef_ComputeShader;
 
 char *BSTScatterTableKernel_QTerminatorAddr_ComputeShader() { return &BSTScatterTableKernel_deadbeef_ComputeShader; }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_ComputeShader
 
-// @f4 0x142894d70
+// @f4 0x142894d70  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_DomainShader {
 extern char BSTScatterTableKernel_deadbeef_DomainShader;
 
@@ -4230,7 +4230,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Do
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_DomainShader
 
-// @f4 0x142894d80
+// @f4 0x142894d80  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_HullShader {
 extern char BSTScatterTableKernel_deadbeef_HullShader;
 
@@ -4246,7 +4246,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Hu
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_HullShader
 
-// @f4 0x142894d90
+// @f4 0x142894d90  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_PixelShader {
 extern char BSTScatterTableKernel_deadbeef_PixelShader;
 
@@ -4262,7 +4262,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Pi
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PixelShader
 
-// @f4 0x142894da0
+// @f4 0x142894da0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_VertexShader {
 extern char BSTScatterTableKernel_deadbeef_VertexShader;
 
@@ -4278,7 +4278,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ve
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_VertexShader
 
-// @f4 0x142894db0
+// @f4 0x142894db0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader {
 struct UnkObject {
     uint64_t unk00;
@@ -4290,7 +4290,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_DomainShader(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader
 
-// @f4 0x142894dc0
+// @f4 0x142894dc0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader {
 struct UnkObject {
     uint64_t unk00;
@@ -4302,7 +4302,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_HullShader(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader
 
-// @f4 0x142894dd0
+// @f4 0x142894dd0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_ComputeShader {
 struct UnkObject {
     void* unk00;
@@ -4313,7 +4313,7 @@ void* BSTScatterTableEntry_QValue_ComputeShader(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_ComputeShader
 
-// @f4 0x142894de0
+// @f4 0x142894de0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_DomainShader {
 struct UnkObject {
     uint64_t unk00;
@@ -4325,7 +4325,7 @@ void* BSTScatterTableEntry_QValue_DomainShader(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_DomainShader
 
-// @f4 0x142894df0
+// @f4 0x142894df0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_HullShader {
 struct UnkObject {
     uint64_t unk00;
@@ -4337,7 +4337,7 @@ void* BSTScatterTableEntry_QValue_HullShader(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_HullShader
 
-// @f4 0x142894e00
+// @f4 0x142894e00  bsshader/bsshadertechniqueidmap.h:66
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QValue {
 struct UnkObject {
     void* unk00;
@@ -4348,7 +4348,7 @@ void* BSShaderTechniqueIDMap_StoragePolicy_QValue(UnkObject* self) {
 }
 }   // namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QValue
 
-// @f4 0x142894e10
+// @f4 0x142894e10  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_ComputeShader {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -4434,7 +4434,7 @@ void BSTScatterTableBase_Rehash_ComputeShader(HashMap* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ComputeShader
 
-// @f4 0x142894f10
+// @f4 0x142894f10  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_DomainShader {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -4510,7 +4510,7 @@ void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_Do
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DomainShader
 
-// @f4 0x142895010
+// @f4 0x142895010  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_HullShader {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4588,7 +4588,7 @@ void HashMap::BSTScatterTableBase_Rehash_HullShader()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_HullShader
 
-// @f4 0x142895110
+// @f4 0x142895110  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PixelShader {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -4674,7 +4674,7 @@ void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PixelShader
 
-// @f4 0x142895210
+// @f4 0x142895210  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_VertexShader {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -4760,7 +4760,7 @@ void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_VertexShader
 
-// @f4 0x142895360
+// @f4 0x142895360  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy {
 namespace BSGraphics
 {
@@ -4862,7 +4862,7 @@ bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphi
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy
 
-// @f4 0x1428954f0
+// @f4 0x1428954f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage {
 struct HashEntry
 {
@@ -4915,7 +4915,7 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Domain
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage
 
-// @f4 0x142895640
+// @f4 0x142895640  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage {
 struct HashEntry
 {
@@ -4968,7 +4968,7 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullSh
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage
 
-// @f4 0x142895790
+// @f4 0x142895790  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy {
 struct PixelShader
 {
@@ -5044,7 +5044,7 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy
 
-// @f4 0x142895920
+// @f4 0x142895920  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy {
 struct VertexShader
 {
@@ -5120,7 +5120,7 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy
 
-// @f4 0x142895ab0
+// @f4 0x142895ab0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader {
 struct Map {
     char pad00[0x20];
@@ -5142,7 +5142,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader
 
-// @f4 0x142895b40
+// @f4 0x142895b40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader {
 struct Map {
     char pad00[0x20];
@@ -5164,7 +5164,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader
 
-// @f4 0x142895bd0
+// @f4 0x142895bd0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader {
 struct Map {
     char pad00[0x20];
@@ -5186,7 +5186,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader
 
-// @f4 0x142895c60
+// @f4 0x142895c60  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
 struct Map {
     char pad00[0x20];
@@ -5208,7 +5208,7 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader
 
-// @f4 0x142895cf0
+// @f4 0x142895cf0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader {
 struct Map {
     char pad00[0x20];

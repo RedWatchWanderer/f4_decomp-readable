@@ -20,7 +20,7 @@
 #include "shared/HashTable.h"
 #include "fields/hkOstream.h"
 
-// @f4 0x14174cb40
+// @f4 0x14174cb40  Havok/common/base/system/io/ostream/hkOstream.cpp:42
 namespace ns_hkOstream_ctor_hkStreamWriter {
 struct hkOstream;
 
@@ -63,7 +63,7 @@ void* hkOstream_ctor_hkStreamWriter(hkOstream* apThis, hkStreamWriter* sw)
 }
 }   // namespace ns_hkOstream_ctor_hkStreamWriter
 
-// @f4 0x14174cba0
+// @f4 0x14174cba0  Havok/common/base/system/io/ostream/hkOstream.cpp:46
 namespace ns_hkOstream_ctor_char {
 // src: PC_PDB_2019 0x14174cba0
 class __declspec(novtable) hkBaseObject
@@ -148,7 +148,7 @@ hkOstream::hkOstream(const char* filename)
 }
 }   // namespace ns_hkOstream_ctor_char
 
-// @f4 0x14174cd20
+// @f4 0x14174cd20  Havok/common/base/system/io/ostream/hkOstream.cpp:56
 namespace ns_hkOstream_ctor_hkArray {
 struct hkOstream;
 struct Object2;
@@ -221,7 +221,7 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
 }
 }   // namespace ns_hkOstream_ctor_hkArray
 
-// @f4 0x14174ceb0
+// @f4 0x14174ceb0  Havok/common/base/system/io/ostream/hkOstream.cpp:67
 namespace ns_hkOstream_dtor {
 struct hkOstream;
 
@@ -268,7 +268,7 @@ void* hkOstream_dtor(hkOstream* apArg1)
 }
 }   // namespace ns_hkOstream_dtor
 
-// @f4 0x14174cf30
+// @f4 0x14174cf30  Havok/common/base/system/io/ostream/hkOstream.cpp:71
 namespace ns_hkOstream_isOk {
 struct Object;
 struct hkStreamWriter;
@@ -317,7 +317,7 @@ void* hkOstream_isOk(Object* apArg1, Object4* apArg2)
 }
 }   // namespace ns_hkOstream_isOk
 
-// @f4 0x14174cf70
+// @f4 0x14174cf70  Havok/common/base/system/io/ostream/hkOstream.cpp:76
 namespace ns_hkOstream_operator_shl {
 extern const char str_p[];
 
@@ -342,7 +342,7 @@ Context* hkOstream_operator_shl(Context* context, void* p)
 }
 }   // namespace ns_hkOstream_operator_shl
 
-// @f4 0x14174cfc0
+// @f4 0x14174cfc0  Havok/common/base/system/io/ostream/hkOstream.cpp:84
 namespace ns_hkOstream_operator_shl_hkBool {
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OStream/hkOStream.h, Common/Base/System/Io/Writer/hkStreamWriter.h,
 // Common/Base/Object/hkBaseObject.h, Common/Base/Object/hkReferencedObject.h, Common/Base/Types/hkRefPtr.h and
@@ -377,7 +377,7 @@ hkOstream& hkOstream::operator<<(hkBool b)
 }
 }   // namespace ns_hkOstream_operator_shl_hkBool
 
-// @f4 0x14174d000
+// @f4 0x14174d000  Havok/common/base/system/io/ostream/hkOstream.cpp:90
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
@@ -387,7 +387,7 @@ int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
   return self;
 }
 
-// @f4 0x14174d030
+// @f4 0x14174d030  Havok/common/base/system/io/ostream/hkOstream.cpp:96
 namespace ns_hkOstream_operator_shl_char_2 {
 struct Object;
 
@@ -406,7 +406,7 @@ void* hkOstream_operator_shl_char_2(Object* apArg1)
 }
 }   // namespace ns_hkOstream_operator_shl_char_2
 
-// @f4 0x14174d060
+// @f4 0x14174d060  Havok/common/base/system/io/ostream/hkOstream.cpp:102
 namespace ns_hkOstream_operator_shl_short {
 extern uint8_t str_i;
 
@@ -432,7 +432,7 @@ Owner* hkOstream_operator_shl_short(Owner* owner, int16_t s)
 }
 }   // namespace ns_hkOstream_operator_shl_short
 
-// @f4 0x14174d0b0
+// @f4 0x14174d0b0  Havok/common/base/system/io/ostream/hkOstream.cpp:110
 namespace ns_hkOstream_operator_shl_ushort {
 struct Self {
     uint64_t unk00;
@@ -454,7 +454,7 @@ Self* hkOstream_operator_shl_ushort(Self* self, uint16_t s)
 }
 }   // namespace ns_hkOstream_operator_shl_ushort
 
-// @f4 0x14174d100
+// @f4 0x14174d100  Havok/common/base/system/io/ostream/hkOstream.cpp:118
 namespace ns_hkOstream_operator_shl_int {
 struct ParserContext
 {
@@ -476,7 +476,7 @@ ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t i)
 }
 }   // namespace ns_hkOstream_operator_shl_int
 
-// @f4 0x14174d150
+// @f4 0x14174d150  Havok/common/base/system/io/ostream/hkOstream.cpp:126
 namespace ns_hkOstream_operator_shl_uint {
 struct ParserContext
 {
@@ -498,7 +498,7 @@ ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t u)
 }
 }   // namespace ns_hkOstream_operator_shl_uint
 
-// @f4 0x14174d1a0
+// @f4 0x14174d1a0  Havok/common/base/system/io/ostream/hkOstream.cpp:151
 extern const char str_f[];
 int hkString_snprintf(char*,int,const char*,...); void writeString_hkOStream(void*,void*);
 void* FUN(void* self, float val);
@@ -507,7 +507,7 @@ void* FUN(void* self, float val)
     char buf[0x2730]; double d=val; hkString_snprintf(buf,0x2728,str_f,d); writeString_hkOStream(*(void**)((char*)self+0x10),buf); return self;
 }
 
-// @f4 0x14174d200
+// @f4 0x14174d200  Havok/common/base/system/io/ostream/hkOstream.cpp:134
 namespace ns_hkOstream_operator_shl_hkSimdFloat32 {
 extern char str_f[];
 extern int hkString_snprintf(char* buffer, int count, const char* format, ...);
@@ -536,7 +536,7 @@ hkOstream& hkOstream::operator<<(hkSimdFloat32 const& f)
 }
 }   // namespace ns_hkOstream_operator_shl_hkSimdFloat32
 
-// @f4 0x14174d260
+// @f4 0x14174d260  Havok/common/base/system/io/ostream/hkOstream.cpp:174
 namespace ns_hkOstream_operator_shl_hkVector4f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -558,7 +558,7 @@ hkOstream& hkOstream_operator_shl_hkVector4f(hkOstream* object, const hkVector4f
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4f
 
-// @f4 0x14174d2c0
+// @f4 0x14174d2c0  Havok/common/base/system/io/ostream/hkOstream.cpp:188
 namespace ns_hkOstream_operator_shl_hkQuaternionf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -580,7 +580,7 @@ hkOstream& hkOstream_operator_shl_hkQuaternionf(hkOstream* object, const hkVecto
 }
 }   // namespace ns_hkOstream_operator_shl_hkQuaternionf
 
-// @f4 0x14174d320
+// @f4 0x14174d320  Havok/common/base/system/io/ostream/hkOstream.cpp:200
 namespace ns_hkOstream_operator_shl_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -608,7 +608,7 @@ hkOstream& hkOstream_operator_shl_hkMatrix3f(hkOstream* object, const hkMatrix3f
 }
 }   // namespace ns_hkOstream_operator_shl_hkMatrix3f
 
-// @f4 0x14174d3a0
+// @f4 0x14174d3a0  Havok/common/base/system/io/ostream/hkOstream.cpp:218
 namespace ns_hkOstream_operator_shl_hkTransformf {
 // src: PC_PDB_2019 0x14174d3a0
 // hkOstream::operator<<(hkTransformf const&)
@@ -636,7 +636,7 @@ hkOstream& hkOstream::operator<<(hkTransformf const& t)
 }
 }   // namespace ns_hkOstream_operator_shl_hkTransformf
 
-// @f4 0x14174d3d0
+// @f4 0x14174d3d0  Havok/common/base/system/io/ostream/hkOstream.cpp:142
 namespace ns_hkOstream_operator_shl_hkSimdDouble64 {
 struct hkSimdDouble64
 {
@@ -673,7 +673,7 @@ hkOstream& hkOstream::operator<<(hkSimdDouble64 const& f)
 }
 }   // namespace ns_hkOstream_operator_shl_hkSimdDouble64
 
-// @f4 0x14174d420
+// @f4 0x14174d420  Havok/common/base/system/io/ostream/hkOstream.cpp:180
 namespace ns_hkOstream_operator_shl_hkVector4d {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -694,7 +694,7 @@ hkOstream& hkOstream_operator_shl_hkVector4d(hkOstream* object, hkVector4d const
 }
 }   // namespace ns_hkOstream_operator_shl_hkVector4d
 
-// @f4 0x14174d470
+// @f4 0x14174d470  Havok/common/base/system/io/ostream/hkOstream.cpp:194
 namespace ns_hkOstream_operator_shl_hkQuaterniond {
 class hkQuaterniond {
 public:
@@ -719,7 +719,7 @@ hkOstream& hkOstream::operator<<(const hkQuaterniond& q)
 }
 }   // namespace ns_hkOstream_operator_shl_hkQuaterniond
 
-// @f4 0x14174d550
+// @f4 0x14174d550  Havok/common/base/system/io/ostream/hkOstream.cpp:223
 namespace ns_hkOstream_operator_shl_hkTransformd {
 // src: PC_PDB_2019 0x14174d550
 // hkOstream::operator<<(hkTransformd const&)
@@ -747,7 +747,7 @@ hkOstream& hkOstream::operator<<(hkTransformd const& t)
 }
 }   // namespace ns_hkOstream_operator_shl_hkTransformd
 
-// @f4 0x14174d580
+// @f4 0x14174d580  Havok/common/base/system/io/ostream/hkOstream.cpp:159
 namespace ns_hkOstream_operator_shl_int64 {
 extern const char str_I64i[];
 
@@ -772,7 +772,7 @@ Context* hkOstream_operator_shl_int64(Context* context, void* i)
 }
 }   // namespace ns_hkOstream_operator_shl_int64
 
-// @f4 0x14174d5d0
+// @f4 0x14174d5d0  Havok/common/base/system/io/ostream/hkOstream.cpp:166
 namespace ns_hkOstream_operator_shl_uint64 {
 extern const char str_I64u[];
 
@@ -797,7 +797,7 @@ Context* hkOstream_operator_shl_uint64(Context* context, void* i)
 }
 }   // namespace ns_hkOstream_operator_shl_uint64
 
-// @f4 0x14174d6a0
+// @f4 0x14174d6a0  Havok/common/base/system/io/ostream/hkOstream.cpp:253
 struct PrintTarget
 {
     uint64_t unk00;
@@ -850,7 +850,7 @@ Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
     return wrapper;
 }
 
-// @f4 0x14174d6f0
+// @f4 0x14174d6f0  Havok/common/base/system/io/ostream/hkOstream.cpp:272
 namespace ns_hkOstream_write {
 struct hkOstream;
 struct hkStreamWriter;
@@ -879,7 +879,7 @@ void hkOstream::write()
 }
 }   // namespace ns_hkOstream_write
 
-// @f4 0x14174d710
+// @f4 0x14174d710  Havok/common/base/system/io/ostream/hkOstream.cpp:230
 namespace ns_hkOstream_printf {
 namespace hkString
 {
@@ -909,7 +909,7 @@ void hkOstream::printf(const char* fmt, ...)
 }
 }   // namespace ns_hkOstream_printf
 
-// @f4 0x14174d790
+// @f4 0x14174d790  Havok/common/base/system/io/ostream/hkOstream.cpp:277
 namespace ns_hkOstream_setStreamWriter {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -933,7 +933,7 @@ void hkOstream::setStreamWriter(hkStreamWriter* newWriter)
 }
 }   // namespace ns_hkOstream_setStreamWriter
 
-// @f4 0x14174d820
+// @f4 0x14174d820  Havok/common/base/system/io/ostream/hkOstream.cpp:283
 extern unsigned char hkOstreamClass[];
 
 void* hkOstream_getClassType()
@@ -941,7 +941,7 @@ void* hkOstream_getClassType()
     return hkOstreamClass;
 }
 
-// @f4 0x14174d830
+// @f4 0x14174d830  Havok/common/base/system/io/ostream/hkOstream.cpp:28
 namespace ns_writeString {
 int hkString_strLen(const char* text);
 
@@ -972,7 +972,7 @@ void writeString(hkStreamWriter* sb, const char* s)
 }
 }   // namespace ns_writeString
 
-// @f4 0x14174d900
+// @f4 0x14174d900  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:206
 namespace ns_hkArrayStreamWriter_ctor_hkArray {
 class hkMemoryAllocator
 {
@@ -1049,7 +1049,7 @@ hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>
 }
 }   // namespace ns_hkArrayStreamWriter_ctor_hkArray
 
-// @f4 0x14174d9a0
+// @f4 0x14174d9a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkStreamWriter_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1087,7 +1087,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkStreamWriter_dtor
 
-// @f4 0x14174da00
+// @f4 0x14174da00  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:218
 namespace ns_hkArrayStreamWriter_dtor {
 struct hkArrayStreamWriter;
 struct Object2;
@@ -1140,7 +1140,7 @@ void* hkArrayStreamWriter_dtor(hkArrayStreamWriter* apArg1)
 }
 }   // namespace ns_hkArrayStreamWriter_dtor
 
-// @f4 0x14174da80
+// @f4 0x14174da80  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:107
 namespace ns_hkMemoryTrackStreamWriter_dtor {
 struct hkMemoryTrackStreamWriter;
 struct Object2;
@@ -1194,7 +1194,7 @@ void* hkMemoryTrackStreamWriter_dtor(hkMemoryTrackStreamWriter* apArg1)
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_dtor
 
-// @f4 0x14174db10
+// @f4 0x14174db10  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:183
 namespace ns_hkArrayStreamWriter_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1224,7 +1224,7 @@ void hkArrayStreamWriter_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkArrayStreamWriter_operator_new
 
-// @f4 0x14174db40
+// @f4 0x14174db40  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:88
 namespace ns_hkMemoryTrackStreamWriter_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1254,7 +1254,7 @@ void hkMemoryTrackStreamWriter_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_operator_new
 
-// @f4 0x14174db70
+// @f4 0x14174db70  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_char_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1284,7 +1284,7 @@ void hkArrayBase_char_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkArrayBase_char_operator_delete
 
-// @f4 0x14174dbb0
+// @f4 0x14174dbb0  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:183
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1299,7 +1299,7 @@ void hkArrayStreamWriter_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14174dc00
+// @f4 0x14174dc00  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:24
 namespace ns_hkMemoryTrack_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1317,7 +1317,7 @@ void hkMemoryTrack_operator_delete(int64_t p)
 }
 }   // namespace ns_hkMemoryTrack_operator_delete
 
-// @f4 0x14174dc40
+// @f4 0x14174dc40  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:88
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1332,7 +1332,7 @@ void hkMemoryTrackStreamWriter_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14174dc90
+// @f4 0x14174dc90  Havok/common/base/system/io/ostream/hkOstream.h:41
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1347,7 +1347,7 @@ void hkOstream_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14174dce0
+// @f4 0x14174dce0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream {
 
 class Obj : public hkReferencedObject {};
@@ -1372,7 +1372,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream
 
-// @f4 0x14174dd70
+// @f4 0x14174dd70  Havok/common/base/types/hkrefptr.inl:97
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkStreamWriter_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -1552,7 +1552,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkOstream_scalar_deleting_dtor
 
-// @f4 0x14174dff0
+// @f4 0x14174dff0  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:247
 extern unsigned char hkArrayStreamWriterClass[];
 
 void* hkArrayStreamWriter_getClassType()
@@ -1560,13 +1560,13 @@ void* hkArrayStreamWriter_getClassType()
     return hkArrayStreamWriterClass;
 }
 
-// @f4 0x14174e000
+// @f4 0x14174e000  Havok/common/base/math/matrix/hkMatrix3d.inl:16
 uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
 {
     return base + (int64_t)index * 32;
 }
 
-// @f4 0x14174e010
+// @f4 0x14174e010  Havok/common/base/object/hkSingleton.h:28
 extern void* hkSingleton_hkFileSystem_s_instance;
 
 void* hkSingleton_hkFileSystem_getInstance()
@@ -1574,7 +1574,7 @@ void* hkSingleton_hkFileSystem_getInstance()
     return hkSingleton_hkFileSystem_s_instance;
 }
 
-// @f4 0x14174e020
+// @f4 0x14174e020  Havok/common/base/math/vector/sse/hkssesimdreal_d.inl:66
 namespace ns_hkSimdDouble64_getReal {
 struct hkSimdDouble64
 {
@@ -1588,7 +1588,7 @@ double hkSimdDouble64::getReal()
 }
 }   // namespace ns_hkSimdDouble64_getReal
 
-// @f4 0x14174e030
+// @f4 0x14174e030  Havok/common/base/math/matrix/hkTransformd.inl:42
 // src: PC_PDB_2019 0x14174e030  hkRotationd const& hkTransformd::getRotation() const
 struct hkTransformd_getRotation
 {
@@ -1599,7 +1599,7 @@ hkTransformd_getRotation::hkTransformd_getRotation()
 {
 }
 
-// @f4 0x14174e040
+// @f4 0x14174e040  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_unsigned_char_getSize {
 // src: PC_PDB_2019 0x14174e040  int hkArrayBase<unsigned char*>::getSize() const
 struct hkArrayBase
@@ -1615,7 +1615,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_unsigned_char_getSize
 
-// @f4 0x14174e050
+// @f4 0x14174e050  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:45
 namespace ns_hkMemoryTrack_getSize {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1642,7 +1642,7 @@ int hkMemoryTrack::getSize() const
 }
 }   // namespace ns_hkMemoryTrack_getSize
 
-// @f4 0x14174e060
+// @f4 0x14174e060  Havok/common/base/math/matrix/hkTransformd.inl:136
 namespace ns_hkTransformd_getTranslation {
 // src: PC_PDB_2019 0x14174e060
 class hkTransformd {
@@ -1656,21 +1656,21 @@ class hkVector4d const & hkTransformd::getTranslation() const
 }
 }   // namespace ns_hkTransformd_getTranslation
 
-// @f4 0x14174e070
+// @f4 0x14174e070  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:230
 unsigned char* hkArrayStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x14174e080
+// @f4 0x14174e080  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:119
 unsigned char* hkMemoryTrackStreamWriter_isOk(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x14174e090
+// @f4 0x14174e090  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:191
 namespace ns_hkArrayStreamWriter_nullTerminate {
 
 struct LocalHashSlot
@@ -1714,7 +1714,7 @@ void hkArrayStreamWriter::nullTerminate()
 }
 }   // namespace ns_hkArrayStreamWriter_nullTerminate
 
-// @f4 0x14174e0f0
+// @f4 0x14174e0f0  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:124
 namespace ns_hkMemoryTrackStreamWriter_seek {
 struct Object;
 
@@ -1731,21 +1731,21 @@ Object* hkMemoryTrackStreamWriter_seek(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_seek
 
-// @f4 0x14174e100
+// @f4 0x14174e100  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:235
 unsigned char* hkArrayStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x14174e110
+// @f4 0x14174e110  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:123
 unsigned char* hkMemoryTrackStreamWriter_seekTellSupported(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x14174e120
+// @f4 0x14174e120  Havok/common/base/types/hkrefptr.h:26
 namespace ns_hkRefNew_hkStreamWriter_stealOwnership {
 struct Object;
 
@@ -1763,7 +1763,7 @@ void* hkRefNew_hkStreamWriter_stealOwnership(Object* apArg1)
 }
 }   // namespace ns_hkRefNew_hkStreamWriter_stealOwnership
 
-// @f4 0x14174e130
+// @f4 0x14174e130  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:242
 // src: PC_PDB_2019 0x14174e130
 struct hkArrayStreamWriter_tell
 {
@@ -1777,7 +1777,7 @@ int hkArrayStreamWriter_tell::get() const
     return value;
 }
 
-// @f4 0x14174e140
+// @f4 0x14174e140  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:125
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct TrackData
@@ -1806,7 +1806,7 @@ int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
     return value;
 }
 
-// @f4 0x14174e160
+// @f4 0x14174e160  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkStreamWriter_val {
 // src: PC_PDB_2019 0x14174e160  hkRefPtr<hkStreamWriter>::val
 struct hkRefPtr
@@ -1821,7 +1821,7 @@ void* hkRefPtr::val() const
 }
 }   // namespace ns_hkRefPtr_hkStreamWriter_val
 
-// @f4 0x142ae19c0
+// @f4 0x142ae19c0  Havok/common/base/system/io/ostream/hkOstream.cpp:24
 extern unsigned char hkOstreamClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);

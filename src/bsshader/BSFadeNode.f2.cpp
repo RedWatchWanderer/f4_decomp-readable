@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x1427d0ba0
+// @f4 0x1427d0ba0  bsshader/BSFadeNode.cpp:584
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
 class NiCullingProcess;
 class NiBound {
@@ -224,7 +224,7 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
 }
 }   // namespace ns_BSFadeNode_OnVisible_NiCullingProcess
 
-// @f4 0x1427d1000
+// @f4 0x1427d1000  bsshader/BSFadeNode.cpp:720
 namespace ns_BSFadeNode_OnVisible_NiCamera {
 struct FadeView {
   float x, y, z, distanceScale;
@@ -331,7 +331,7 @@ void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
 }
 }   // namespace ns_BSFadeNode_OnVisible_NiCamera
 
-// @f4 0x1427d1370
+// @f4 0x1427d1370  bsshader/BSFadeNode.cpp:486
 namespace ns_BSFadeNode_UpdateFadeAmount {
 struct FadeUpdateData {
   float position[3], distanceScale;
@@ -431,7 +431,7 @@ bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData
 }
 }   // namespace ns_BSFadeNode_UpdateFadeAmount
 
-// @f4 0x1427d1660
+// @f4 0x1427d1660  bsshader/BSFadeNode.cpp:1157
 namespace ns_BSFadeNode_DetermineMeshLODLevel {
 struct ObjectFlags { unsigned __int64 value; void clear(unsigned __int64 bit) { value &= ~bit; } void set(unsigned __int64 bit) { value |= bit; } };
 struct NiAVObject {
@@ -526,7 +526,7 @@ void BSFadeNode::DetermineMeshLODLevel(float afDist)
 }
 }   // namespace ns_BSFadeNode_DetermineMeshLODLevel
 
-// @f4 0x1427d1970
+// @f4 0x1427d1970  bsshader/BSFadeNode.cpp:830
 namespace ns_BSFadeNode_UpdateSelectedDownwardPass {
 
 struct BSFadeNode
@@ -622,7 +622,7 @@ void BSFadeNode_UpdateSelectedDownwardPass(BSFadeNode* actor, NiUpdateData* arUp
 }
 }   // namespace ns_BSFadeNode_UpdateSelectedDownwardPass
 
-// @f4 0x1427d1c20
+// @f4 0x1427d1c20  bsshader/BSFadeNode.cpp:977
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSFadeNode_ShouldUpdate {
@@ -692,7 +692,7 @@ bool BSFadeNode::ShouldUpdate(NiCamera* apCamera, float afDistMult)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1427d1cf0
+// @f4 0x1427d1cf0  bsshader/BSFadeNode.cpp:802
 extern int32_t BSFadeNode_iMinNearDistance_uValue_str;
 
 struct Object
@@ -725,7 +725,7 @@ void Object::BSFadeNode_SetRange(float afNearDist, float afFarDist)
     }
 }
 
-// @f4 0x1427d1d50
+// @f4 0x1427d1d50  bsshader/BSFadeNode.cpp:1025
 namespace ns_BSFadeNode_CheckFadeRadius {
 class NiPoint3 {
 public:
@@ -842,7 +842,7 @@ fail:
 }
 }   // namespace ns_BSFadeNode_CheckFadeRadius
 
-// @f4 0x1427d2470
+// @f4 0x1427d2470  bsshader/BSFadeNode.cpp:1240
 extern float real_bf800000;
 extern float fMeshLODLevel1FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel1Fade[];
@@ -855,7 +855,7 @@ void BSFadeNode_SetMeshLODLevel1Fade(float value, int index)
     *slot = value;
 }
 
-// @f4 0x1427d24a0
+// @f4 0x1427d24a0  bsshader/BSFadeNode.cpp:1248
 extern float real_bf800000;
 extern float fMeshLODLevel2FadeDist_uValue_str;
 extern float BSFadeNode_fMeshLODLevel2Fade[];
@@ -868,7 +868,7 @@ void BSFadeNode_SetMeshLODLevel2Fade(float value, int index)
     *slot = value;
 }
 
-// @f4 0x1427d2530
+// @f4 0x1427d2530  bsshader/BSFadeNode.cpp:1257
 extern "C" float real_bf800000;
 extern "C" float fMeshLODFadeTimeDefault_uValue_str;
 extern "C" float BSFadeNode_fMeshLODFadeTime;
@@ -886,7 +886,7 @@ extern "C" void BSFadeNode_SetMeshLODFadeTime(float value)
     }
 }
 
-// @f4 0x1427d2710
+// @f4 0x1427d2710  bsshader/BSFadeNode.cpp:1295
 namespace ns_BSFadeNode_ComputeFadeAmount {
 extern float BSFadeNode_pfFadeOutMultiplierA[];   // fade distance multiplier per fade type
 extern bool BSFadeNode_bFadeEnabled;      // fading enabled
@@ -977,7 +977,7 @@ float BSFadeNode::ComputeFadeAmount(const FadeUpdateData& arData, float& afDist)
 }
 }   // namespace ns_BSFadeNode_ComputeFadeAmount
 
-// @f4 0x1427d32d0
+// @f4 0x1427d32d0  bsshader/BSFadeNode.h:296
 extern "C" {
     extern float real_3f800000;
 }

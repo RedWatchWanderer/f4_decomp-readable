@@ -22,7 +22,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ActorPackageData.h"
 
-// @f4 0x140f57660
+// @f4 0x140f57660  game/ai/custompackages/PatrolPackage.cpp:195
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
 class BSHandleRefObject {
 public:
@@ -173,7 +173,7 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abRepeatable, bool a
 }
 }   // namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol
 
-// @f4 0x140f57e80
+// @f4 0x140f57e80  game/ai/custompackages/PatrolPackage.cpp:101
 namespace ns_PatrolActorPackageData_GetInitialReferenceForSetup {
 struct BGSInventoryList;
 struct BSStringPool__Entry;
@@ -286,7 +286,7 @@ uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument
 }
 }   // namespace ns_PatrolActorPackageData_GetInitialReferenceForSetup
 
-// @f4 0x140f58110
+// @f4 0x140f58110  game/ai/custompackages/PatrolPackage.cpp:52
 namespace ns_PatrolActorPackageData_ClearReservedPatrolRef {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -505,7 +505,7 @@ void PatrolActorPackageData::ClearReservedPatrolRef()
 }
 }   // namespace ns_PatrolActorPackageData_ClearReservedPatrolRef
 
-// @f4 0x140f58190
+// @f4 0x140f58190  game/ai/custompackages/PatrolPackage.cpp:332
 namespace ns_PatrolActorPackageData_SetCurrentReference {
 class PatrolActorPackageData;
 struct BSHandleRefObject {

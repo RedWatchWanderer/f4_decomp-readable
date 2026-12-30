@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "hkMultiMap.h"
 
-// @f4 0x1419ea200
+// @f4 0x1419ea200  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:52
 namespace ns_hkMultiMap_ctor_hkMultiMapOperations_int {
 // src: PC_PDB_2019 0x1419ea200
 // hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>,
@@ -75,7 +75,7 @@ hkMultiMap<KEY, VAL, OPS, ALLOC>::hkMultiMap(int numElements)
 template class hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>;
 }   // namespace ns_hkMultiMap_ctor_hkMultiMapOperations_int
 
-// @f4 0x1419ea2b0
+// @f4 0x1419ea2b0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:33
 namespace ns_hkMultiMap_ctor_uint64_hkMultiMapOperations {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
@@ -96,7 +96,7 @@ int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(int64_t *self)
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapOperations
 
-// @f4 0x1419ea300
+// @f4 0x1419ea300  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:52
 namespace ns_hkMultiMap_ctor_hkMultiMapIntegralOperations_int {
 class hkMemoryAllocator {
 public:
@@ -131,7 +131,7 @@ hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkC
 }
 }   // namespace ns_hkMultiMap_ctor_hkMultiMapIntegralOperations_int
 
-// @f4 0x1419ea3b0
+// @f4 0x1419ea3b0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:33
 namespace ns_hkMultiMap_ctor_uint64_hkMultiMapIntegralOperations {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
@@ -152,7 +152,7 @@ int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(int64_t *self)
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea400
+// @f4 0x1419ea400  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:174
 namespace ns_hkMultiMap_dtor_hkMultiMapOperations {
 // addr: 0x1419ea430
 // src: reasoned from allocator vtable layout and array record fields
@@ -180,7 +180,7 @@ void hkMultiMap_dtor_hkMultiMapOperations(Array* self)
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapOperations
 
-// @f4 0x1419ea430
+// @f4 0x1419ea430  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:174
 namespace ns_hkMultiMap_dtor_hkMultiMapIntegralOperations {
 // addr: 0x1419ea430
 // src: reasoned from allocator vtable layout and array record fields
@@ -208,7 +208,7 @@ void hkMultiMap_dtor_hkMultiMapIntegralOperations(Array* self)
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea460
+// @f4 0x1419ea460  Havok/common/base/container/pointermultimap/hkMultiMap.h:46
 namespace ns_hkMultiMap_operator_new_hkMultiMapOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -232,7 +232,7 @@ void* hkMultiMap_operator_new_hkMultiMapOperations()
 }
 }   // namespace ns_hkMultiMap_operator_new_hkMultiMapOperations
 
-// @f4 0x1419ea4a0
+// @f4 0x1419ea4a0  Havok/common/base/container/pointermultimap/hkMultiMap.h:46
 namespace ns_hkMultiMap_operator_new_hkMultiMapIntegralOperations {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -256,7 +256,7 @@ void* hkMultiMap_operator_new_hkMultiMapIntegralOperations()
 }
 }   // namespace ns_hkMultiMap_operator_new_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea4f0
+// @f4 0x1419ea4f0  Havok/common/base/container/pointermultimap/hkMultiMap.h:46
 namespace ns_hkMultiMap_operator_delete_hkMultiMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -286,7 +286,7 @@ void hkMultiMap_operator_delete_hkMultiMapOperations(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkMultiMap_operator_delete_hkMultiMapOperations
 
-// @f4 0x1419ea540
+// @f4 0x1419ea540  Havok/common/base/container/pointermultimap/hkMultiMap.h:46
 namespace ns_hkMultiMap_operator_delete_hkMultiMapIntegralOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -316,7 +316,7 @@ void hkMultiMap_operator_delete_hkMultiMapIntegralOperations(void* p, uint64_t _
 }
 }   // namespace ns_hkMultiMap_operator_delete_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea5c0
+// @f4 0x1419ea5c0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:149
 void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
 {
   int value1;
@@ -337,7 +337,7 @@ void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
   return;
 }
 
-// @f4 0x1419ea5f0
+// @f4 0x1419ea5f0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:149
 void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
 {
   int value1;
@@ -358,7 +358,7 @@ void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
   return;
 }
 
-// @f4 0x1419ea620
+// @f4 0x1419ea620  Havok/common/base/container/pointermultimap/hkMultiMap.h:33
 namespace ns_hkMultiMapIntegralOperations_equal {
 // src: PC_PDB_2019 0x1419ea620
 //
@@ -377,7 +377,7 @@ unsigned int hkMultiMapIntegralOperations::equal(unsigned __int64 key0, unsigned
 }
 }   // namespace ns_hkMultiMapIntegralOperations_equal
 
-// @f4 0x1419ea630
+// @f4 0x1419ea630  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:246
 namespace ns_hkMultiMap_findKey_hkMultiMapOperations {
 // Dummy* hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::findKey(unsigned __int64 key) const
 // src: PC_PDB_2019 0x1419ea630
@@ -411,7 +411,7 @@ Dummy* Map::hkMultiMap_findKey_hkMultiMapOperations(unsigned __int64 key) const
 }
 }   // namespace ns_hkMultiMap_findKey_hkMultiMapOperations
 
-// @f4 0x1419ea680
+// @f4 0x1419ea680  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:246
 uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t key)
 {
   uint32_t value1;
@@ -432,7 +432,7 @@ uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t k
   return (uint64_t)value3;
 }
 
-// @f4 0x1419ea6d0
+// @f4 0x1419ea6d0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:261
 namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapOperations {
 // src: PC_PDB_2019 0x1419ea6d0
 struct Dummy { };
@@ -462,7 +462,7 @@ Dummy *findKeyWithValue(const MultiMap *self, unsigned __int64 key, unsigned __i
 }
 }   // namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapOperations
 
-// @f4 0x1419ea720
+// @f4 0x1419ea720  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:261
 namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419ea720
 // Havok open-addressed multi-map: a hash probe for the pair (key, value).
@@ -518,7 +518,7 @@ Dummy* hkMultiMapULL::findKeyWithValue(unsigned __int64 key, unsigned __int64 va
 }
 }   // namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea760
+// @f4 0x1419ea760  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:87
 namespace ns_hkMultiMap_findNumEntries_hkMultiMapOperations {
 struct MultiMapEntry
 {
@@ -549,7 +549,7 @@ int hkMultiMap_findNumEntries(const MultiMap* object, uint64_t firstKey, uint64_
 }
 }   // namespace ns_hkMultiMap_findNumEntries_hkMultiMapOperations
 
-// @f4 0x1419ea820
+// @f4 0x1419ea820  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:87
 namespace ns_hkMultiMap_findNumEntries_hkMultiMapIntegralOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -622,7 +622,7 @@ public:
 template int hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::findNumEntries(unsigned __int64 key, unsigned __int64 val) const;
 }   // namespace ns_hkMultiMap_findNumEntries_hkMultiMapIntegralOperations
 
-// @f4 0x1419ea8d0
+// @f4 0x1419ea8d0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:278
 namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -707,7 +707,7 @@ public:
 template Dummy* hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::findOrInsertKey(unsigned __int64 key, unsigned __int64 def);
 }   // namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapOperations
 
-// @f4 0x1419ea990
+// @f4 0x1419ea990  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:278
 namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapIntegralOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -793,7 +793,7 @@ public:
 template Dummy* hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::findOrInsertKey(unsigned __int64 key, unsigned __int64 def);
 }   // namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapIntegralOperations
 
-// @f4 0x1419eaa50
+// @f4 0x1419eaa50  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:310
 namespace ns_hkMultiMap_get_hkMultiMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -877,7 +877,7 @@ struct hkContainerHeapAllocator;
 template hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::get(unsigned __int64 key, unsigned __int64* out) const;
 }   // namespace ns_hkMultiMap_get_hkMultiMapOperations
 
-// @f4 0x1419eaac0
+// @f4 0x1419eaac0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:310
 namespace ns_hkMultiMap_get_hkMultiMapIntegralOperations {
 struct hkMultiMapIntegralOperations {};
 struct hkContainerHeapAllocator {};
@@ -922,7 +922,7 @@ hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperat
 }
 }   // namespace ns_hkMultiMap_get_hkMultiMapIntegralOperations
 
-// @f4 0x1419eaba0
+// @f4 0x1419eaba0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:525
 namespace ns_hkMultiMap_getMemSize_hkMultiMapOperations {
 // src: PC_PDB_2019 0x1419eaba0
 
@@ -962,7 +962,7 @@ int hkMultiMap<KEY, VALUE, OPS, ALLOC>::getMemSize() const
 template class hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>;
 }   // namespace ns_hkMultiMap_getMemSize_hkMultiMapOperations
 
-// @f4 0x1419eabb0
+// @f4 0x1419eabb0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:525
 namespace ns_hkMultiMap_getMemSize_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eabb0
 //
@@ -1004,7 +1004,7 @@ int hkMultiMap<Key, Value, Operations, Allocator>::getMemSize() const
 template class hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>;
 }   // namespace ns_hkMultiMap_getMemSize_hkMultiMapIntegralOperations
 
-// @f4 0x1419eabc0
+// @f4 0x1419eabc0  Havok/common/base/container/pointermultimap/hkMultiMap.h:145
 namespace ns_hkMultiMap_getMemStart_hkMultiMapOperations {
 // src: PC_PDB_2019 0x1419eabc0  void* hkMultiMap<unsigned __int64,unsigned __int64,hkMultiMapIntegralOperations,hkContainerHeapAllocator>::getMemStart() const
 struct hkMultiMap_getMemStart_hkMultiMapOperations
@@ -1019,7 +1019,7 @@ void* hkMultiMap_getMemStart_hkMultiMapOperations::getPtr() const
 }
 }   // namespace ns_hkMultiMap_getMemStart_hkMultiMapOperations
 
-// @f4 0x1419eabd0
+// @f4 0x1419eabd0  Havok/common/base/container/pointermultimap/hkMultiMap.h:145
 namespace ns_hkMultiMap_getMemStart_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eabd0  void* hkMultiMap<unsigned __int64,unsigned __int64,hkMultiMapIntegralOperations,hkContainerHeapAllocator>::getMemStart() const
 struct hkMultiMap_getMemStart_hkMultiMapIntegralOperations
@@ -1034,7 +1034,7 @@ void* hkMultiMap_getMemStart_hkMultiMapIntegralOperations::getPtr() const
 }
 }   // namespace ns_hkMultiMap_getMemStart_hkMultiMapIntegralOperations
 
-// @f4 0x1419eabe0
+// @f4 0x1419eabe0  Havok/common/base/container/pointermultimap/hkMultiMap.h:233
 namespace ns_hkMultiMap_getNext_uint64_hkMultiMapIntegralOperations {
 struct Entry
 {
@@ -1070,7 +1070,7 @@ int64_t hkMultiMap_getNext(Container* object, int32_t it)
 }
 }   // namespace ns_hkMultiMap_getNext_uint64_hkMultiMapIntegralOperations
 
-// @f4 0x1419eada0
+// @f4 0x1419eada0  Havok/common/base/container/pointermultimap/hkMultiMap.h:118
 namespace ns_hkMultiMap_hasKey_hkMultiMapOperations {
 struct Object;
 struct Object2;
@@ -1095,7 +1095,7 @@ void* hkMultiMap_hasKey_hkMultiMapOperations(Object* apArg1, Object2* apArg2, vo
 }
 }   // namespace ns_hkMultiMap_hasKey_hkMultiMapOperations
 
-// @f4 0x1419eadd0
+// @f4 0x1419eadd0  Havok/common/base/container/pointermultimap/hkMultiMap.h:118
 namespace ns_hkMultiMap_hasKey_hkMultiMapIntegralOperations {
 struct Object;
 struct Object2;
@@ -1120,7 +1120,7 @@ void* hkMultiMap_hasKey_hkMultiMapIntegralOperations(Object* apArg1, Object2* ap
 }
 }   // namespace ns_hkMultiMap_hasKey_hkMultiMapIntegralOperations
 
-// @f4 0x1419eae20
+// @f4 0x1419eae20  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:184
 namespace ns_hkMultiMap_insert_uint64_hkMultiMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1199,7 +1199,7 @@ public:
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::insert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_insert_uint64_hkMultiMapOperations
 
-// @f4 0x1419eaec0
+// @f4 0x1419eaec0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:184
 namespace ns_hkMultiMap_insert_hkMultiMapIntegralOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1279,7 +1279,7 @@ public:
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::insert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_insert_hkMultiMapIntegralOperations
 
-// @f4 0x1419eaf80
+// @f4 0x1419eaf80  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:486
 namespace ns_hkMultiMap_isOk_hkMultiMapOperations {
 
 template <typename KEY, typename VAL, typename OPS, typename Allocator>
@@ -1319,7 +1319,7 @@ hkBool hkMultiMap<hkUint64, hkUint64, hkMultiMapOperations<hkUint64>, hkContaine
 }
 }   // namespace ns_hkMultiMap_isOk_hkMultiMapOperations
 
-// @f4 0x1419eb010
+// @f4 0x1419eb010  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:486
 namespace ns_hkMultiMap_isOk_hkMultiMapIntegralOperations {
 
 
@@ -1363,7 +1363,7 @@ hkBool hkMultiMap<KEY, VAL, OPS, Allocator>::isOk() const
 template hkBool hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::isOk() const;
 }   // namespace ns_hkMultiMap_isOk_hkMultiMapIntegralOperations
 
-// @f4 0x1419eb0d0
+// @f4 0x1419eb0d0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:416
 namespace ns_hkMultiMap_remove_uint64_hkMultiMapOperations {
 struct Context
 {
@@ -1390,7 +1390,7 @@ int* hkMultiMap_remove_uint64_hkMultiMapOperations(Context* context, int* outFla
 }
 }   // namespace ns_hkMultiMap_remove_uint64_hkMultiMapOperations
 
-// @f4 0x1419eb130
+// @f4 0x1419eb130  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:404
 namespace ns_hkMultiMap_remove_uint64_hkMultiMapOperations_2 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1468,7 +1468,7 @@ public:
 template hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::remove(unsigned __int64 key);
 }   // namespace ns_hkMultiMap_remove_uint64_hkMultiMapOperations_2
 
-// @f4 0x1419eb180
+// @f4 0x1419eb180  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:337
 namespace ns_hkMultiMap_remove_hkMultiMapOperations_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1568,7 +1568,7 @@ public:
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::remove(Dummy* it);
 }   // namespace ns_hkMultiMap_remove_hkMultiMapOperations_Dummy
 
-// @f4 0x1419eb270
+// @f4 0x1419eb270  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:416
 namespace ns_hkMultiMap_remove_uint64_hkMultiMapIntegralOperations {
 extern "C" void* hkMultiMap_findKeyWithValue_hkMultiMapIntegralOperations(void*, unsigned __int64, unsigned __int64);
 extern "C" void hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy(void*, void*);
@@ -1598,7 +1598,7 @@ hkResult Map::remove(unsigned __int64 key, unsigned __int64 val)
 }
 }   // namespace ns_hkMultiMap_remove_uint64_hkMultiMapIntegralOperations
 
-// @f4 0x1419eb2d0
+// @f4 0x1419eb2d0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:404
 namespace ns_hkMultiMap_remove_uint64_hkMultiMapIntegralOperations_2 {
 struct LookupTable {
     uint8_t unk00[0xc];
@@ -1622,7 +1622,7 @@ int* hkMultiMap_remove_uint64_hkMultiMapIntegralOperations(LookupTable* table, i
 }
 }   // namespace ns_hkMultiMap_remove_uint64_hkMultiMapIntegralOperations_2
 
-// @f4 0x1419eb320
+// @f4 0x1419eb320  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:337
 namespace ns_hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1723,7 +1723,7 @@ public:
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::remove(Dummy* it);
 }   // namespace ns_hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy
 
-// @f4 0x1419eb410
+// @f4 0x1419eb410  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:103
 void hkMultiMap_remove_uint64_Dummy(__int64, int, __int64);
 
 int hkMultiMap_removeAll(__int64 self, __int64 key)
@@ -1782,7 +1782,7 @@ int hkMultiMap_removeAll(__int64 self, __int64 key)
     return (int)((int)(v1039));
 }
 
-// @f4 0x1419eb4a0
+// @f4 0x1419eb4a0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:103
 // src: PC_PDB_2019 0x1419eb4a0
 // hkMultiMap<hkUint64, hkUint64>::removeAll: removes every value stored under a key and returns how many went.
 // The probe restarts from the key's home slot after each removal, since remove() shifts later entries back.
@@ -1821,7 +1821,7 @@ int hkMultiMap<KEY, VAL, OPS, Allocator>::removeAll(KEY key)
 
 template int hkMultiMap<hkUint64, hkUint64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::removeAll(hkUint64);
 
-// @f4 0x1419eb530
+// @f4 0x1419eb530  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:428
 namespace ns_hkMultiMap_reserve_hkMultiMapOperations {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -1846,7 +1846,7 @@ void hkMultiMap_reserve(hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMa
 }
 }   // namespace ns_hkMultiMap_reserve_hkMultiMapOperations
 
-// @f4 0x1419eb560
+// @f4 0x1419eb560  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:428
 namespace ns_hkMultiMap_reserve_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eb560
 
@@ -1889,7 +1889,7 @@ void hkMultiMap<KEY, VALUE, OPS, ALLOC>::reserve(int numElements)
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::reserve(int numElements);
 }   // namespace ns_hkMultiMap_reserve_hkMultiMapIntegralOperations
 
-// @f4 0x1419eb590
+// @f4 0x1419eb590  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:442
 namespace ns_hkMultiMap_resizeTable_uint64_hkMultiMapOperations {
 // src: PC_PDB_2019 0x1419eb590
 
@@ -1935,7 +1935,7 @@ hkResult MM::resizeTable(int newcap)
 }
 }   // namespace ns_hkMultiMap_resizeTable_uint64_hkMultiMapOperations
 
-// @f4 0x1419eb6a0
+// @f4 0x1419eb6a0  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:442
 namespace ns_hkMultiMap_resizeTable_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eb6a0 hkMultiMap<u64,u64,...>::resizeTable
 struct hkResult { int res; };
@@ -1966,7 +1966,7 @@ hkResult* hkMultiMap_resizeTable_uint64(hkMultiMapU64* self, hkResult* ret, int 
 }
 }   // namespace ns_hkMultiMap_resizeTable_hkMultiMapIntegralOperations
 
-// @f4 0x1419eb830
+// @f4 0x1419eb830  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:212
 namespace ns_hkMultiMap_tryInsert_hkMultiMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2050,7 +2050,7 @@ public:
 template hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::tryInsert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_tryInsert_hkMultiMapOperations
 
-// @f4 0x1419eb900
+// @f4 0x1419eb900  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:212
 namespace ns_hkMultiMap_tryInsert_hkMultiMapIntegralOperations {
 
 struct hkResult

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a60830
+// @f4 0x141a60830  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:364
 namespace ns_hkBsdSocket_listen {
 extern "C" {
     __declspec(dllimport) unsigned short __stdcall htons(unsigned short hostshort);
@@ -79,7 +79,7 @@ hkResult hkBsdSocket::listenSocket(int port) {
 }
 }   // namespace ns_hkBsdSocket_listen
 
-// @f4 0x141a60a10
+// @f4 0x141a60a10  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:436
 #pragma push_macro("INVALID_SOCKET")
 typedef unsigned __int64 SOCKET;
 #define INVALID_SOCKET ((SOCKET)(~0))

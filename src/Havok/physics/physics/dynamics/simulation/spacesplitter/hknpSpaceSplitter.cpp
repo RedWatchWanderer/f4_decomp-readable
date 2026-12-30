@@ -16,7 +16,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 
-// @f4 0x141777140
+// @f4 0x141777140  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:29
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpSpaceSplitter_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -138,7 +138,7 @@ hknpSpaceSplitter::hknpSpaceSplitter(SpaceSplitterType type)
 }   // namespace ns_hknpSpaceSplitter_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141777240
+// @f4 0x141777240  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:141
 namespace ns_hknpSpaceSplitter_setNumCells {
 class hknpSpaceSplitter
 {
@@ -157,7 +157,7 @@ void hknpSpaceSplitter::setNumCells(int numCells) // src: PC_PDB_2019 0x14177724
 }
 }   // namespace ns_hknpSpaceSplitter_setNumCells
 
-// @f4 0x141777810
+// @f4 0x141777810  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:214
 namespace ns_hknpGridSpaceSplitter_getCellIdxImpl {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -216,7 +216,7 @@ void hknpGridSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOut) 
 }
 }   // namespace ns_hknpGridSpaceSplitter_getCellIdxImpl
 
-// @f4 0x141777890
+// @f4 0x141777890  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:228
 namespace ns_hknpGridSpaceSplitter_onShiftWorld {
 // src: PC_PDB_2019 0x141777890
 
@@ -296,7 +296,7 @@ void hknpGridSpaceSplitter::onShiftWorld(const hkVector4f& offset)
 }
 }   // namespace ns_hknpGridSpaceSplitter_onShiftWorld
 
-// @f4 0x141777900
+// @f4 0x141777900  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:242
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDynamicSpaceSplitter_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -359,7 +359,7 @@ hknpDynamicSpaceSplitter::hknpDynamicSpaceSplitter(int numCells)
 }   // namespace ns_hknpDynamicSpaceSplitter_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417779c0
+// @f4 0x1417779c0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:424
 // src: PC_PDB_2019 0x1417779c0 (hknpSpaceSplitter.cpp)
 class hknpSpaceSplitter : public hkReferencedObject
 {
@@ -428,7 +428,7 @@ void hknpDynamicSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOu
 	minIndex.store<1>(cellOut);
 }
 
-// @f4 0x141777b90
+// @f4 0x141777b90  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:463
 namespace ns_hknpDynamicSpaceSplitter_islandActivatedImpl {
 class hknpSpaceSplitter {
 public:
@@ -487,7 +487,7 @@ void hknpDynamicSpaceSplitter::islandActivatedImpl(int bodyCount, const hkAabb& 
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_islandActivatedImpl
 
-// @f4 0x141777ca0
+// @f4 0x141777ca0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:376
 namespace ns_hknpDynamicSpaceSplitter_applyThreadDataImpl {
 class hknpDynamicSpaceSplitter;
 void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* splitter, int cellCount);
@@ -598,7 +598,7 @@ void hknpDynamicSpaceSplitter::applyThreadDataImpl(
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_applyThreadDataImpl
 
-// @f4 0x141777e20
+// @f4 0x141777e20  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:505
 namespace ns_hknpDynamicSpaceSplitter_onShiftWorld {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -630,7 +630,7 @@ void hknpDynamicSpaceSplitter_onShiftWorld(hknpDynamicSpaceSplitter* object, con
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_onShiftWorld
 
-// @f4 0x141778230
+// @f4 0x141778230  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:257
 namespace ns_hknpDynamicSpaceSplitter_updateCenters {
 struct hknpDynamicSpaceSplitter
 {
@@ -723,7 +723,7 @@ void hknpDynamicSpaceSplitter_updateCenters(hknpDynamicSpaceSplitter* self, int3
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_updateCenters
 
-// @f4 0x141778370
+// @f4 0x141778370  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:415
 // src: PC_PDB_2019 0x141778370
 void calc4DistsSquared(const __m128& v, const __m128& a0, const __m128& a1, const __m128& a2, const __m128& a3, __m128& distOut)
 {
@@ -750,7 +750,7 @@ void calc4DistsSquared(const __m128& v, const __m128& a0, const __m128& a1, cons
     distOut = _mm_add_ps(zs, _mm_add_ps(ys, xs));
 }
 
-// @f4 0x141778500
+// @f4 0x141778500  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -922,7 +922,7 @@ void hknpSingleCellSpaceSplitter_dtor(hknpSingleCellSpaceSplitter* buffer)
 }
 }   // namespace ns_hknpSingleCellSpaceSplitter_dtor
 
-// @f4 0x141778730
+// @f4 0x141778730  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:225
 namespace ns_hknpDynamicSpaceSplitter_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -951,7 +951,7 @@ void hknpDynamicSpaceSplitter_operator_delete(void* p)
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_operator_delete
 
-// @f4 0x141778770
+// @f4 0x141778770  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:192
 namespace ns_hknpGridSpaceSplitter_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -969,7 +969,7 @@ void hknpGridSpaceSplitter_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpGridSpaceSplitter_operator_delete
 
-// @f4 0x1417787b0
+// @f4 0x1417787b0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:171
 namespace ns_hknpSingleCellSpaceSplitter_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -990,7 +990,7 @@ void hknpSingleCellSpaceSplitter_operator_delete(void* p)
 }
 }   // namespace ns_hknpSingleCellSpaceSplitter_operator_delete
 
-// @f4 0x1417787f0
+// @f4 0x1417787f0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:28
 namespace ns_hknpSpaceSplitter_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1260,7 +1260,7 @@ void* hknpSpaceSplitter::hknpSpaceSplitter_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_hknpSpaceSplitter_scalar_deleting_dtor
 
-// @f4 0x141778ac0
+// @f4 0x141778ac0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate {
 // src: PC_PDB_2019 0x141778ac0
 class hkMemoryAllocator
@@ -1306,7 +1306,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate
 
-// @f4 0x141778b20
+// @f4 0x141778b20  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_unsigned_char_pushBack_hknpSpaceSplitter {
 
 class hkArrayUtil
@@ -1352,7 +1352,7 @@ public:
 template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator& alloc, unsigned char const& t);
 }   // namespace ns_hkArrayBase_unsigned_char_pushBack_hknpSpaceSplitter
 
-// @f4 0x141778b70
+// @f4 0x141778b70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
@@ -1415,7 +1415,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionPropertiesId& t);
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack
 
-// @f4 0x141778bd0
+// @f4 0x141778bd0  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -1443,7 +1443,7 @@ HashSlot* hkArrayBase_hknpSpaceSplitter_Link_reserve(HashTable* table, HashSlot*
     return slot;
 }
 
-// @f4 0x141778c20
+// @f4 0x141778c20  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_setSize {
 struct Elem {
     uint8_t unk00[2];
@@ -1470,7 +1470,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_setSize
 
-// @f4 0x141778cd0
+// @f4 0x141778cd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSpaceSplitter {
 // src: PC_PDB_2019 0x141778cd0
 class hkContainerHeapAllocator
@@ -1534,7 +1534,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSpaceSplitter
 
-// @f4 0x141778da0
+// @f4 0x141778da0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:180
 namespace ns_hknpSingleCellSpaceSplitter_onShiftWorld {
 
 // src: PC_PDB_2019 (hknpSingleCellSpaceSplitter), 40 bytes
@@ -1550,7 +1550,7 @@ void hknpSingleCellSpaceSplitter::onShiftWorld(const hkVector4f& offset)
 }
 }   // namespace ns_hknpSingleCellSpaceSplitter_onShiftWorld
 
-// @f4 0x141778db0
+// @f4 0x141778db0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_pushBack_hknpSpaceSplitter {
 class hkMemoryAllocator
 {
@@ -1628,7 +1628,7 @@ public:
 template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigned char const& e);
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_pushBack_hknpSpaceSplitter
 
-// @f4 0x141778e00
+// @f4 0x141778e00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -1710,7 +1710,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpMotionPropertiesId, hkContainerTempAllocator>::pushBack(const hknpMotionPropertiesId& e);
 }   // namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141778e60
+// @f4 0x141778e60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

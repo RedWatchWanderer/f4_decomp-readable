@@ -19,7 +19,7 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x1413af080
+// @f4 0x1413af080  game/script/bindings/BGSBGSMessageBindings.cpp:61
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_latentMem_Message_Show {
@@ -275,7 +275,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1413b0820
+// @f4 0x1413b0820  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction9_StubHandler_CallStub_BGSMessage {
 // src: PC_PDB_2019 0x1414398b0
 

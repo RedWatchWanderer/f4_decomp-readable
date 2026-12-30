@@ -13,7 +13,7 @@
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
 
-// @f4 0x14065fa90
+// @f4 0x14065fa90  shared/formulas/CombatFormulas.cpp:1488
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
 // src: PC_PDB_2019 0x14065fa90
 
@@ -235,7 +235,7 @@ float CombatFormulas::CalcWeaponAnimationSpeed(const Actor *apActor,
 }
 }   // namespace ns_CombatFormulas_CalcWeaponAnimationSpeed
 
-// @f4 0x14065fbe0
+// @f4 0x14065fbe0  shared/formulas/CombatFormulas.cpp:1652
 namespace ns_CombatFormulas_CalcResistedPercentage {
 // CombatFormulas::CalcResistedPercentage: the share of damage that gets through a resistance. With the actor value's
 // resistance curve: a power curve of damage over resistance points, clamped to the curve's range; without one, a
@@ -300,7 +300,7 @@ float CombatFormulas::CalcResistedPercentage(const ActorValueInfo& arResistance,
 }
 }   // namespace ns_CombatFormulas_CalcResistedPercentage
 
-// @f4 0x1406606a0
+// @f4 0x1406606a0  shared/formulas/CombatFormulas.cpp:1960
 float BSRandom_Float(float, float);
 
 float CombatFormulas_GetRandomBetween(float first, float second)
@@ -313,7 +313,7 @@ float CombatFormulas_GetRandomBetween(float first, float second)
     return low;
 }
 
-// @f4 0x140660850
+// @f4 0x140660850  shared/formulas/CombatFormulas.cpp:2053
 namespace ns_CombatFormulas_GetDeathForce {
 template<class T> inline T Max(const T& a,const T& b) {return a > b ? a : b;}
 template<class T> inline T Min(const T& a,const T& b) {return a < b ? a : b;}
@@ -357,7 +357,7 @@ float CombatFormulas::GetDeathForce(float afDamage, bool abRanged)
 }
 }   // namespace ns_CombatFormulas_GetDeathForce
 
-// @f4 0x1406609c0
+// @f4 0x1406609c0  shared/formulas/CombatFormulas.cpp:2108
 // The actor whose mode can override the roll: its mode at +0x2B0.
 struct R09C0Actor {
     char unk000[0x2B0];   // 000
@@ -416,7 +416,7 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
     }
 }
 
-// @f4 0x140660b30
+// @f4 0x140660b30  shared/formulas/CombatFormulas.cpp:1114
 extern float real_3f800000;
 
 float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float third)
@@ -427,7 +427,7 @@ float CombatFormulas_CalcExplosionPowerDistance(float first, float second, float
     return sqrtf(difference) * (second - first) + first;
 }
 
-// @f4 0x140660b60
+// @f4 0x140660b60  shared/formulas/CombatFormulas.cpp:1129
 // Eases from start to end by the square root of the remaining fraction; 0 once past the end.
 float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float duration, float elapsed)
 {
@@ -444,7 +444,7 @@ float CombatFormulas_CalcExplosionDamageDistance(float start, float end, float d
     return sqrtf(remaining) * (end - start) + start;
 }
 
-// @f4 0x140660be0
+// @f4 0x140660be0  shared/formulas/CombatFormulas.cpp:2316
 namespace ns_CombatFormulas_GetVATSKillCamera {
 // src: PC_PDB_2019 0x140660be0
 
@@ -484,7 +484,7 @@ bool CombatFormulas::GetVATSKillCamera(unsigned short aiPlayerLevel, unsigned sh
 }
 }   // namespace ns_CombatFormulas_GetVATSKillCamera
 
-// @f4 0x140660cf0
+// @f4 0x140660cf0  shared/formulas/CombatFormulas.cpp:2360
 namespace ns_CombatFormulas_CalcTargetedLimbDamage {
 class ActorValueInfo;
 class BSActiveGraphIfInactiveEvent;
@@ -742,7 +742,7 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
 }
 }   // namespace ns_CombatFormulas_CalcTargetedLimbDamage
 
-// @f4 0x140661ac0
+// @f4 0x140661ac0  shared/formulas/CombatFormulas.cpp:2621
 namespace ns_CombatFormulas_CalcWeaponRangeDamageMult {
 extern "C" const float real_3f800000;
 
@@ -821,7 +821,7 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
 }
 }   // namespace ns_CombatFormulas_CalcWeaponRangeDamageMult
 
-// @f4 0x140662580
+// @f4 0x140662580  shared/formulas/CombatFormulas.cpp:2365
 namespace ns_CombatFormulas_lambda_a0c20160_operator_call {
 class ActorValueInfo;
 

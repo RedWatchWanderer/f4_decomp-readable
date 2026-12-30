@@ -7,7 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418bb5a0
+// @f4 0x1418bb5a0  Havok/behavior/behavior/node/hkbNode.cpp:31
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbNode_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

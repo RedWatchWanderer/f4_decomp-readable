@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141c4e620
+// @f4 0x141c4e620  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:46
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

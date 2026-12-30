@@ -7,7 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141de0790
+// @f4 0x141de0790  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:79
 namespace ns_finishLoadedObjecthkbBoneIndexArray {
 // Same code as 0x141de4830 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbBoneIndexArray(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkbBoneIndexArray
 
-// @f4 0x141de07c0
+// @f4 0x141de07c0  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbBoneIndexArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbBoneIndexArray(hkbBoneIndexArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoneIndexArray
 
-// @f4 0x141de07d0
+// @f4 0x141de07d0  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:89
 extern unsigned char hkbBoneIndexArray_vftable[];
 
 void* getVtablehkbBoneIndexArray()
@@ -50,7 +50,7 @@ void* getVtablehkbBoneIndexArray()
     return hkbBoneIndexArray_vftable;
 }
 
-// @f4 0x141de07e0
+// @f4 0x141de07e0  Havok/behavior/behavior/character/hkbBoneIndexArray.h:42
 namespace ns_hkbBoneIndexArray_ctor_hkFinishLoadedObjectFlag {
 struct hkbBoneIndexArray;
 
@@ -111,7 +111,7 @@ void hkbBoneIndexArray_dtor(Object2* object)
     return hkbBindable_dtor(object);
 }
 
-// @f4 0x141de0870
+// @f4 0x141de0870  Havok/behavior/behavior/character/hkbBoneIndexArray.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -126,7 +126,7 @@ void hkbBoneIndexArray_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x142afa050
+// @f4 0x142afa050  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:69
 extern unsigned char hkbBoneIndexArrayClass_Members[];
 extern unsigned char hkbBindableClass[];
 extern unsigned char hkbBoneIndexArrayClass[];
@@ -138,7 +138,7 @@ void init_hkbBoneIndexArrayClass()
     hkClass_ctor(hkbBoneIndexArrayClass, "hkbBoneIndexArray", hkbBindableClass, 64, 0, 0, 0, 0, hkbBoneIndexArrayClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afa0c0
+// @f4 0x142afa0c0  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:111
 namespace ns_init_hkbBoneIndexArrayTypeInfo {
 extern const char* hkbBoneIndexArrayTypeInfo;
 extern const char* hkbBoneIndexArrayTypeInfo_m_scopedName;

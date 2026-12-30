@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "havok_base.h"
 
-// @f4 0x1416a5670
+// @f4 0x1416a5670  bsanimation/BSAnimationGraphVisitation.cpp:51
 struct BehaviorGraph
 {
     void** dispatch;
@@ -57,7 +57,7 @@ void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor)
         graph->Release();
 }
 
-// @f4 0x1416a56c0
+// @f4 0x1416a56c0  bsanimation/BSAnimationGraphVisitation.cpp:59
 // The part's value at +0x80.  src: reasoned name
 struct Part {
     char unknown000[0x80];
@@ -78,7 +78,7 @@ void* Owner::BSAnimGraphVisit_BShkbVisitor_GetRootBehaviorGraph() const
     return part ? part->value : 0;
 }
 
-// @f4 0x1416a56e0
+// @f4 0x1416a56e0  bsanimation/BSAnimationGraphVisitation.cpp:66
 
 // An object holding a reference-counted Havok object at +8.  src: reasoned
 struct HavokReferenceOwner {
@@ -97,7 +97,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject& replacement)
     replacement.addReference();
 }
 
-// @f4 0x1416a59a0
+// @f4 0x1416a59a0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbNodeChildInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -130,7 +130,7 @@ hkbNodeChildInfo* hkAllocateStack_hkbNodeChildInfo(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkbNodeChildInfo
 
-// @f4 0x1416a59f0
+// @f4 0x1416a59f0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbNodeChildInfo {
 // A per-thread LIFO allocator.  src: modding community (hkLifoAllocator)
 struct LifoAllocator {
@@ -159,7 +159,7 @@ void hkDeallocateStack_hkbNodeChildInfo(void* ptr, int32_t n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbNodeChildInfo
 
-// @f4 0x1416a5aa0
+// @f4 0x1416a5aa0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbNodeChildInfo_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -240,7 +240,7 @@ hkLocalArray<hkbNodeChildInfo>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_hkbNodeChildInfo_ctor
 
-// @f4 0x1416a5b40
+// @f4 0x1416a5b40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -261,7 +261,7 @@ void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor(hkArray48* self) {
 }
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416a5bb0
+// @f4 0x1416a5bb0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbNodeChildInfo_dtor {
 // src: Havok (hkLocalArray<T>::~hkLocalArray): returns the local buffer to the thread's LIFO allocator (hkDeallocateStack; frees in place when it is the
 // in place when it is the last block of the slab, otherwise hkLifoAllocator::slowBlockFree, hkLifoAllocator_slowBlockFree), then
@@ -373,7 +373,7 @@ public:
 template class LocalHkLocalArray<Element>;
 }   // namespace ns_hkLocalArray_hkbNodeChildInfo_dtor
 
-// @f4 0x1416a5c90
+// @f4 0x1416a5c90  Havok/common/base/container/array/hkarray.inl:169
 
 // A 24-byte array element; its fields are not used here.
 struct hkArrayElement {
@@ -389,7 +389,7 @@ void hkArray_ClearAndDeallocate(hkArray<hkArrayElement>* array, hkMemoryAllocato
     array->_clearAndDeallocate(alloc);
 }
 
-// @f4 0x1416a5cf0
+// @f4 0x1416a5cf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_clearAndDeallocate {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 

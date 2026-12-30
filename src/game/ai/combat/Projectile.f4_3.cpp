@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/Projectile.h"
 
-// @f4 0x140fd1ee0
+// @f4 0x140fd1ee0  game/ai/combat/Projectile.cpp:5269
 // src: PC_PDB_2019 0x140fd1ee0
 extern __declspec(thread) int etMemContextS;
 struct MemoryCategory{int old;MemoryCategory():old(etMemContextS){etMemContextS=0x37;}~MemoryCategory(){etMemContextS=old;}};

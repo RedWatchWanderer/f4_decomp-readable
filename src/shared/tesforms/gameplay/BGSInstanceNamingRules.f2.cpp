@@ -11,7 +11,7 @@
 #include "types/BSFixedStringCS.h"
 #include "shared/BGSLocalizedString.h"
 
-// @f4 0x1402d37f0
+// @f4 0x1402d37f0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:286
 
 // src: PC_PDB_2019 0x1402d37f0 (function name and parameters)
 // src: PDB 1.10.155 (class, member and method names and layouts of the stand-in types below)

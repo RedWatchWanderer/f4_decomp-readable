@@ -7,7 +7,7 @@
 #include "shared/NiQuaternion.h"
 #include "MemoryManager.h"
 
-// @f4 0x141255cf0
+// @f4 0x141255cf0  game/ai/camera/TweenMenuCameraState.cpp:34
 namespace ns_TweenMenuCameraState_ctor {
 
 
@@ -61,7 +61,7 @@ TweenMenuCameraState::TweenMenuCameraState(TESCamera* arCamera, uint32_t auiID)
 }
 }   // namespace ns_TweenMenuCameraState_ctor
 
-// @f4 0x141255d60
+// @f4 0x141255d60  game/ai/camera/TweenMenuCameraState.cpp:39
 float PlayerCamera_GetDefaultFOV(char*);
 extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
@@ -83,7 +83,7 @@ float TweenMenuCameraState_Begin(char* self)
     return result2;
 }
 
-// @f4 0x141255dc0
+// @f4 0x141255dc0  game/ai/camera/TweenMenuCameraState.cpp:51
 namespace ns_TweenMenuCameraState_End {
 // Ends the tween menu camera state: the camera's world field of view returns to the value saved at +0x38.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -124,7 +124,7 @@ void TweenMenuCameraState::End()
 }
 }   // namespace ns_TweenMenuCameraState_End
 
-// @f4 0x141255f40
+// @f4 0x141255f40  game/ai/camera/TweenMenuCameraState.cpp:90
 // Four floats copied member-wise (user assignment).
 struct Quat {
     uint32_t x, y, z, w;
@@ -170,7 +170,7 @@ void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* out)
     *out = r;
 }
 
-// @f4 0x1412560f0
+// @f4 0x1412560f0  game/ai/camera/TweenMenuCameraState.cpp:182
 extern char* NiPoint2_ZERO;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -214,7 +214,7 @@ void* BSInputEventUser::TweenMenuCameraState_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_TweenMenuCameraState_scalar_deleting_dtor
 
-// @f4 0x142ac5f60
+// @f4 0x142ac5f60  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TweenMenuCameraState;
 extern float DEG_1_TweenMenuCameraState;
 
@@ -223,7 +223,7 @@ void init_DEG_1_TweenMenuCameraState()
     DEG_1_TweenMenuCameraState = DEG_TO_RAD_TweenMenuCameraState;
 }
 
-// @f4 0x142ac5f80
+// @f4 0x142ac5f80  bscore/bscoremath.h:49
 extern float DEG_1_TweenMenuCameraState;
 extern float real_42340000;
 extern float DEG_45_TweenMenuCameraState;

@@ -9,7 +9,7 @@
 #include "types/BSSceneGraph.h"
 #include "types/AimModel.h"
 
-// @f4 0x140a23a10
+// @f4 0x140a23a10  game/interface/hud/HUDCrosshair.cpp:61
 namespace ns_HUDCrosshair_ctor {
 class Value
 {
@@ -215,7 +215,7 @@ HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& arFlashObject, 
 }
 }   // namespace ns_HUDCrosshair_ctor
 
-// @f4 0x140a23dc0
+// @f4 0x140a23dc0  game/interface/hud/HUDCrosshair.cpp:126
 namespace ns_HUDCrosshair_UpdateCrosshairAlpha {
 extern "C" void BSGFxDisplayObjectScopedUpdate_ctor(void* self, void* src);
 extern "C" void BSGFxDisplayObjectScopedUpdate_SetAlpha(void* self, float value);
@@ -250,7 +250,7 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
 }
 }   // namespace ns_HUDCrosshair_UpdateCrosshairAlpha
 
-// @f4 0x140a24010
+// @f4 0x140a24010  game/interface/hud/HUDCrosshair.cpp:205
 namespace ns_HUDCrosshair_UpdateSpreadReticleRadius {
 
 
@@ -353,7 +353,7 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
 }
 }   // namespace ns_HUDCrosshair_UpdateSpreadReticleRadius
 
-// @f4 0x140a24200
+// @f4 0x140a24200  game/interface/hud/HUDCrosshair.cpp:98
 namespace ns_HUDCrosshair_SetExtents {
 
 class HUDCrosshair

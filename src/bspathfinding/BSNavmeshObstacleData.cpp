@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSNavmeshCoverEdge.h"
 
-// @f4 0x1424fae00
+// @f4 0x1424fae00  bspathfinding/BSNavmeshObstacleData.cpp:41
 // src: PC_PDB_2019 0x1424fae00
 extern "C" {
     extern long NiRefObject_ms_uiObjects;
@@ -59,7 +59,7 @@ BSNavmeshObstacleData::BSNavmeshObstacleData() {
     (void)nav;
 }
 
-// @f4 0x1424faea0
+// @f4 0x1424faea0  bspathfinding/BSNavmeshObstacleData.cpp:47
 namespace ns_BSNavmeshObstacleData_dtor {
 struct BSNavmeshObstacleData;
 struct BSDynamicTriShape;
@@ -150,7 +150,7 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
 }
 }   // namespace ns_BSNavmeshObstacleData_dtor
 
-// @f4 0x1424fb0e0
+// @f4 0x1424fb0e0  bspathfinding/BSNavmeshObstacleData.cpp:77
 namespace ns_BSNavmeshObstacleCoverData_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -200,7 +200,7 @@ BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData() : uiFlags(0)
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_ctor
 
-// @f4 0x1424fb1b0
+// @f4 0x1424fb1b0  bspathfinding/BSNavmeshObstacleData.cpp:89
 namespace ns_BSNavmeshObstacleCoverData_AddCoverEdge {
 // Records an entry of the given kind: marks the kind's bit in the mask (+0x28) and appends the 8-byte value to the
 // entry array (+0x10). Real names unknown.
@@ -233,7 +233,7 @@ void Recorder::Record(uint32_t auiEdgeIndex, void* const& arCoverEdge)
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_AddCoverEdge
 
-// @f4 0x1424fb230
+// @f4 0x1424fb230  bspathfinding/BSNavmeshObstacleData.cpp:98
 namespace ns_BSNavmeshObstacleCoverData_QCoverEdge {
 struct BSNavmeshObstacleCoverData
 {
@@ -250,7 +250,7 @@ uint64_t* BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData_QCoverEdge(uint
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_QCoverEdge
 
-// @f4 0x1424fb380
+// @f4 0x1424fb380  bspathfinding/BSNavmeshObstacleData.h:66
 namespace ns_BSNavmeshObstacleData_operator_delete {
 class MemoryManager;
 
@@ -339,7 +339,7 @@ void* BSNavmeshObstacleData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142b3a5f0
+// @f4 0x142b3a5f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSNavmeshObstacleData {
 extern float DEG_TO_RAD_BSNavmeshObstacleData;
 extern float DEG_1_BSNavmeshObstacleData;
@@ -350,7 +350,7 @@ void init_DEG_1_BSNavmeshObstacleData()
 }
 }   // namespace ns_init_DEG_1_BSNavmeshObstacleData
 
-// @f4 0x142b3a610
+// @f4 0x142b3a610  bspathfinding/BSNavmeshObstacleData.cpp:29
 extern float DEG_1_BSNavmeshObstacleData;
 extern float real_40a00000;
 extern float OBSTACLE_MIN_ANGLE_DELTA;
@@ -360,7 +360,7 @@ void init_OBSTACLE_MIN_ANGLE_DELTA()
 	OBSTACLE_MIN_ANGLE_DELTA = real_40a00000 * DEG_1_BSNavmeshObstacleData;
 }
 
-// @f4 0x142b3a630
+// @f4 0x142b3a630  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_BSNavmeshObstacleData;
@@ -372,7 +372,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleData
 
-// @f4 0x142b3a650
+// @f4 0x142b3a650  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BSNavmeshObstacleData;
 extern float vBS2HkScaleSC_BSNavmeshObstacleData;
 extern float vBS2HkScaleSC_m128_f32_1_BSNavmeshObstacleData;
@@ -385,7 +385,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleData()
 	vBS2HkScaleSC_m128_f32_2_BSNavmeshObstacleData = fBS2HkScaleSC_BSNavmeshObstacleData;
 }
 
-// @f4 0x142b3a680
+// @f4 0x142b3a680  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSNavmeshObstacleData {
 extern float fHk2BSScaleSC_BSNavmeshObstacleData;
 extern float vHk2BSScaleSC_BSNavmeshObstacleData;

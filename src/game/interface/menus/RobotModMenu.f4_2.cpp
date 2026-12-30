@@ -16,7 +16,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140baa5b0
+// @f4 0x140baa5b0  game/interface/menus/RobotModMenu.cpp:219
 namespace ns_RobotModMenu_dtor {
 class BSHandleRefObject {
 public:
@@ -240,7 +240,7 @@ RobotModMenu::~RobotModMenu()
 }
 }   // namespace ns_RobotModMenu_dtor
 
-// @f4 0x140baa7a0
+// @f4 0x140baa7a0  game/interface/menus/RobotModMenu.cpp:1200
 namespace ns_RobotModMenu_BaseBotBuildConfirmed {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
@@ -629,7 +629,7 @@ void RobotModMenu::BaseBotBuildConfirmed()
 }
 }   // namespace ns_RobotModMenu_BaseBotBuildConfirmed
 
-// @f4 0x140bb1e00
+// @f4 0x140bb1e00  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_RobotModMenu {
 class BGSConstructibleObject;
 class TESBoundObject;

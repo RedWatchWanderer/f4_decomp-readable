@@ -9,7 +9,7 @@
 #include "NiTransform.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bdc900
+// @f4 0x141bdc900  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1275
 // Reference: FNV nicollisiontraversals.cpp; target dispatch and point-picking fallback.
 struct Vector {float x,y,z;Vector(){}Vector(const Vector& a):x(a.x),y(a.y),z(a.z){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector operator-(const Vector& b)const{return Vector(x-b.x,y-b.y,z-b.z);}Vector operator+(const Vector& b)const{return Vector(x+b.x,y+b.y,z+b.z);}Vector operator*(float s)const{Vector value(*this);value.x*=s;value.y*=s;value.z*=s;return value;}float Dot(const Vector& b)const{return x*b.x+y*b.y+z*b.z;}Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}};
 struct Type {const char* name;const Type* base;};extern const Type NiParticles_ms_RTTI;extern bool NiCollisionTraversals_sbPickParticles;
@@ -97,7 +97,7 @@ bool NiCollisionTraversals_FindIntersections(const Vector* kOrigin,const Vector*
  return false;
 }
 
-// @f4 0x141bddd10
+// @f4 0x141bddd10  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1439
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS

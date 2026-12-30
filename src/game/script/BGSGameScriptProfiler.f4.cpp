@@ -18,7 +18,7 @@
 #include "types/BSLog.h"
 #include "types/BSTimer.h"
 
-// @f4 0x1413423b0
+// @f4 0x1413423b0  game/script/BGSGameScriptProfiler.cpp:162
 namespace ns_GameScript_Profiler_DropAllRunningData {
 // src: PC_PDB_2019 (class BSFixedString, 8 bytes); the destructor is bound in the shared symbol map
 class BSFixedString
@@ -197,7 +197,7 @@ void Profiler::DropAllRunningData()
 }
 }   // namespace ns_GameScript_Profiler_DropAllRunningData
 
-// @f4 0x1413427d0
+// @f4 0x1413427d0  game/script/BGSGameScriptProfiler.cpp:200
 namespace ns_GameScript_Profiler_RegisterStackForProfile {
 // src: PC_PDB_2019 0x1400431d0
 int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
@@ -422,7 +422,7 @@ void GameScript::Profiler::RegisterStackForProfile(unsigned int auiStackID)
 }
 }   // namespace ns_GameScript_Profiler_RegisterStackForProfile
 
-// @f4 0x141342cf0
+// @f4 0x141342cf0  game/script/BGSGameScriptProfiler.cpp:248
 namespace ns_GameScript_Profiler_RegisterStackRootForProfile {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -528,7 +528,7 @@ void Profiler::RegisterStackRootForProfile(const BSFixedString& aScriptName, uin
 }
 }   // namespace ns_GameScript_Profiler_RegisterStackRootForProfile
 
-// @f4 0x141342e30
+// @f4 0x141342e30  game/script/BGSGameScriptProfiler.cpp:258
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_GameScript_Profiler_UnregisterStackRootForProfile {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -663,7 +663,7 @@ void GameScript::Profiler::UnregisterStackRootForProfile(const BSFixedString& aS
 }   // namespace ns_GameScript_Profiler_UnregisterStackRootForProfile
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x141342f60
+// @f4 0x141342f60  game/script/BGSGameScriptProfiler.cpp:270
 namespace ns_GameScript_Profiler_RegisterScriptForProfile {
 extern int FormatTextBuffer(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
@@ -850,7 +850,7 @@ void Profiler::RegisterScriptForProfile(const BSFixedString& asScriptName) {
 } // namespace GameScript
 }   // namespace ns_GameScript_Profiler_RegisterScriptForProfile
 
-// @f4 0x1413431d0
+// @f4 0x1413431d0  game/script/BGSGameScriptProfiler.cpp:287
 namespace ns_GameScript_Profiler_UnregisterScriptForProfile {
 // GameScript::Profiler::UnregisterScriptForProfile (0x1413431d0): stops profiling a script and closes its log.
 
@@ -1260,7 +1260,7 @@ void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScr
 }
 }   // namespace ns_GameScript_Profiler_UnregisterScriptForProfile
 
-// @f4 0x141343830
+// @f4 0x141343830  game/script/BGSGameScriptProfiler.cpp:347
 namespace ns_GameScript_Profiler_HandleObjectMove {
 
 namespace BSCRC32 {
@@ -1459,7 +1459,7 @@ void GameScript::Profiler::HandleObjectMove(unsigned __int64 holdHandle, unsigne
 }
 }   // namespace ns_GameScript_Profiler_HandleObjectMove
 
-// @f4 0x141343c50
+// @f4 0x141343c50  game/script/BGSGameScriptProfiler.cpp:424
 namespace ns_GameScript_Profiler_StackFramePushQueued {
 struct IFuncCallQuery {
     virtual void Release(int a);
@@ -1539,7 +1539,7 @@ void LocalFn(Profiler* self, uint32_t aStackID, uint32_t aFrameNumber, IFuncCall
 }
 }   // namespace ns_GameScript_Profiler_StackFramePushQueued
 
-// @f4 0x141344010
+// @f4 0x141344010  game/script/BGSGameScriptProfiler.cpp:483
 namespace ns_GameScript_Profiler_StackFramePopped {
 namespace BSStringPool {
 class Entry;
@@ -1823,7 +1823,7 @@ void Profiler::StackFramePopped(
 }  // namespace GameScript
 }   // namespace ns_GameScript_Profiler_StackFramePopped
 
-// @f4 0x141344270
+// @f4 0x141344270  game/script/BGSGameScriptProfiler.cpp:501
 namespace ns_GameScript_Profiler_MatchesStackRoots {
 // BSFixedString construction and destruction through the engine's string pool.
 class BSFixedStringRef : public BSFixedString
@@ -2109,7 +2109,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_Profiler_MatchesStackRoots
 
-// @f4 0x141345000
+// @f4 0x141345000  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_uint64 {
 namespace BSContainer
 {

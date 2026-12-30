@@ -19,7 +19,7 @@
 #include "types/NiRTTI.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x141c938f0
+// @f4 0x141c938f0  bsmain/BSUtilities.cpp:54
 namespace ns_BSUtilities_SetAlwaysDraw {
 struct NiAVObject
 {
@@ -55,7 +55,7 @@ extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* apObject)
 }
 }   // namespace ns_BSUtilities_SetAlwaysDraw
 
-// @f4 0x141c93980
+// @f4 0x141c93980  bsmain/BSUtilities.cpp:123
 namespace ns_BSUtilities_GetObjectByName {
 // src: PC_PDB_2019 0x141c93980
 
@@ -169,7 +169,7 @@ NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& 
 }
 }   // namespace ns_BSUtilities_GetObjectByName
 
-// @f4 0x141c93ad0
+// @f4 0x141c93ad0  bsmain/BSUtilities.cpp:179
 namespace ns_BSUtilities_ProcessSelectiveUpdate {
 struct NiAVObject;
 struct NiNode;
@@ -240,7 +240,7 @@ void BSUtilities::ProcessSelectiveUpdate(NiAVObject* apObject)
 }
 }   // namespace ns_BSUtilities_ProcessSelectiveUpdate
 
-// @f4 0x141c93da0
+// @f4 0x141c93da0  bsmain/BSUtilities.cpp:241
 namespace ns_BSUtilities_GetRotationZToVectorTranspose {
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
@@ -322,7 +322,7 @@ void BSUtilities_GetRotationZToVectorTranspose(const BasisDirection &apVector, B
 }
 }   // namespace ns_BSUtilities_GetRotationZToVectorTranspose
 
-// @f4 0x141c93fd0
+// @f4 0x141c93fd0  bsmain/BSUtilities.cpp:276
 namespace ns_BSUtilities_GetTextureName {
 // Runtime type description of a NetImmerse object.  // src: CommonLibF4
 struct NiRTTI
@@ -369,7 +369,7 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 }
 }   // namespace ns_BSUtilities_GetTextureName
 
-// @f4 0x141c94030
+// @f4 0x141c94030  bsmain/BSUtilities.cpp:293
 namespace ns_BSUtilities_SetSequenceFileName {
 const char* BSFixedString_QString(void* name);
 
@@ -417,7 +417,7 @@ void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 }
 }   // namespace ns_BSUtilities_SetSequenceFileName
 
-// @f4 0x141c94100
+// @f4 0x141c94100  bsmain/BSUtilities.cpp:323
 
 
 // src: PC_PDB_2019 0x141c94100
@@ -434,14 +434,14 @@ const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
     return pResult;
 }
 
-// @f4 0x141c944d0
+// @f4 0x141c944d0  bsmain/BSUtilities.cpp:645
 // Always false (a trivial override).
 bool BSUtilities_HasMorpherController()
 {
     return false;
 }
 
-// @f4 0x141c944e0
+// @f4 0x141c944e0  bsmain/BSUtilities.cpp:663
 void BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(void* apThis, bool** appResult);
 
 bool BSUtilities_HasParticleSystem(void* apThis)
@@ -452,7 +452,7 @@ bool BSUtilities_HasParticleSystem(void* apThis)
 	return bResult;
 }
 
-// @f4 0x141c94510
+// @f4 0x141c94510  bsmain/BSUtilities.cpp:695
 void DirectX_PackedVector_XMConvertFloatToHalf();
 
 void BSUtilities_ConvertFloatToHalf(void)
@@ -461,7 +461,7 @@ void BSUtilities_ConvertFloatToHalf(void)
     return;
 }
 
-// @f4 0x141c94520
+// @f4 0x141c94520  bsmain/BSUtilities.cpp:700
 void DirectX_PackedVector_XMConvertHalfToFloat();
 
 void BSUtilities_ConvertHalfToFloat(void)
@@ -470,7 +470,7 @@ void BSUtilities_ConvertHalfToFloat(void)
     return;
 }
 
-// @f4 0x141c94530
+// @f4 0x141c94530  bsmain/BSUtilities.cpp:923
 namespace ns_BSUtilities_RotateVector {
 // One entry of the component table.  src: reasoned name
 struct ComponentPair
@@ -500,7 +500,7 @@ void BSUtilities_RotateVector(float* arVector, float afAngle, uint32_t auiAxis)
 }
 }   // namespace ns_BSUtilities_RotateVector
 
-// @f4 0x141c945f0
+// @f4 0x141c945f0  bsmain/BSUtilities.cpp:942
 namespace ns_BSUtilities_RotateVector_2 {
 extern "C" float sinf(float value);
 extern "C" float cosf(float value);
@@ -541,7 +541,7 @@ void BSUtilities_RotateVector_2(const NiPoint3& arVector, float afAngle, NiPoint
 }
 }   // namespace ns_BSUtilities_RotateVector_2
 
-// @f4 0x141c94e00
+// @f4 0x141c94e00  bsmain/BSUtilities.cpp:390
 namespace ns_BSUtilities_GetInverseWorldMatrix_DirectX {
 using namespace DirectX;
 
@@ -645,7 +645,7 @@ void BSUtilities::GetInverseWorldMatrix(const NiTransform& aWorld, bool abSkinne
 }
 }   // namespace ns_BSUtilities_GetInverseWorldMatrix_DirectX
 
-// @f4 0x141c94fb0
+// @f4 0x141c94fb0  bsmain/BSUtilities.cpp:554
 void BSVisit_TraverseScenegraphNodes_lambda_0df06984(void* object, void*** output);
 
 // src: reasoned; runs BSVisit_TraverseScenegraphNodes_lambda_0df06984 with a pointer to a null result it may fill, and returns the result. Name unknown.
@@ -657,7 +657,7 @@ void* BSUtilities_GetFlattenedBoneTree(void* object)
     return result;
 }
 
-// @f4 0x141c94ff0
+// @f4 0x141c94ff0  bsmain/BSUtilities.cpp:576
 #pragma push_macro("NDEBUG")
 namespace ns_BSUtilities_NonUniformScaleAVObject {
 #define NDEBUG
@@ -707,7 +707,7 @@ void BSUtilities::NonUniformScaleAVObject(NiMatrix3& arRot, float afXMult, float
 }   // namespace ns_BSUtilities_NonUniformScaleAVObject
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141c95150
+// @f4 0x141c95150  bsmain/BSUtilities.cpp:603
 namespace ns_BSUtilities_ApplyTransformToVerticesAndNormals {
 class BSUtilities
 {
@@ -754,7 +754,7 @@ void BSUtilities::ApplyTransformToVerticesAndNormals(const NiTransform& aTrans, 
 }
 }   // namespace ns_BSUtilities_ApplyTransformToVerticesAndNormals
 
-// @f4 0x141c952f0
+// @f4 0x141c952f0  bsmain/BSUtilities.cpp:679
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 extern char BSUtilities_pLocalAppDataPath[];
@@ -765,7 +765,7 @@ int BSUtilities_SetLocalAppDataPath(const char* text)
     return strcpy_s(BSUtilities_pLocalAppDataPath, 0x104, text);
 }
 
-// @f4 0x141c95310
+// @f4 0x141c95310  bsmain/BSUtilities.cpp:688
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* destination, unsigned long long size, const char* source);
 
 extern char BSUtilities_pPersonalPath[];
@@ -776,10 +776,10 @@ int BSUtilities_SetPersonalPath(const char* text)
     return strcpy_s(BSUtilities_pPersonalPath, 0x104, text);
 }
 
-// @f4 0x141c95330
+// @f4 0x141c95330  bsmain/BSUtilities.cpp:563
 void* BSUtilities_lambda_0df06984_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x141c95340
+// @f4 0x141c95340  bsmain/BSUtilities.cpp:558
 namespace ns_BSUtilities_lambda_0df06984_operator_call {
 class NiObject {
 public:
@@ -810,7 +810,7 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(uint64_t self, uint64_t apObj
 }
 }   // namespace ns_BSUtilities_lambda_0df06984_operator_call
 
-// @f4 0x141c953a0
+// @f4 0x141c953a0  bsmain/BSUtilities.cpp:666
 // The object queried for a pointer; the called entry is vtable slot 18.
 // src: reasoned name
 class QuerySource {
@@ -849,7 +849,7 @@ bool StoreQueryResult(FlagHolder* self, QuerySource* source)
     return *self->m_flag != 0;
 }
 
-// @f4 0x141c95860
+// @f4 0x141c95860  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2 {
 struct NiAVObject {
     virtual void* v0();
@@ -905,7 +905,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2
 
-// @f4 0x141c95920
+// @f4 0x141c95920  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_0df06984 {
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
 
@@ -966,7 +966,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_lambda_0df06984(NiAVObje
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_0df06984
 
-// @f4 0x141c95a10
+// @f4 0x141c95a10  gamebryo/corelibs/nimain/NiMatrix3.inl:45
 extern const __m128 DirectX_g_XMIdentityR3;
 
 struct MatrixRows
@@ -995,7 +995,7 @@ void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
     _mm_store_ps(rows.z.m128_f32, rowZ);
 }
 
-// @f4 0x141c95a70
+// @f4 0x141c95a70  bsgraphics/win32/BSGraphicsRenderer.inl:1401
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
 
@@ -1010,7 +1010,7 @@ uint64_t BSGraphics_Renderer_QPosAdjust()
     }
 }
 
-// @f4 0x141c95aa0
+// @f4 0x141c95aa0  WindowsKits/8.0/include/um/directxmathconvert.inl:1879
 // src: reasoned; copies a 4x4 float matrix from aligned rows into an unaligned destination. Name unknown.
 void DirectX_XMStoreFloat4x4(float* destination, const __m128* source)
 {

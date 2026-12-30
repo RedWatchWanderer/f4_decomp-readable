@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ee9c40
+// @f4 0x141ee9c40  Havok/behavior/behavior/generator/blender/layer/hkbLayer.cpp:39
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbLayer_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

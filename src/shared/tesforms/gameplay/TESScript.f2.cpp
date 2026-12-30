@@ -5,7 +5,7 @@
 #include "types/SCRIPT_LOCAL.h"
 #include "types/SCRIPT_EFFECT_DATA.h"
 
-// @f4 0x1404e10e0
+// @f4 0x1404e10e0  shared/tesforms/gameplay/TESScript.cpp:558
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

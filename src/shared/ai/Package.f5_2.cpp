@@ -11,7 +11,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSIdleCollection.h"
 
-// @f4 0x14071c510
+// @f4 0x14071c510  shared/ai/Package.cpp:7158
 namespace ns_TESPackage_IsTargetAtSecondLocation {
 class TESWorldSpace;
 
@@ -233,7 +233,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* apActor, float afRadius)
 }
 }   // namespace ns_TESPackage_IsTargetAtSecondLocation
 
-// @f4 0x14071dca0
+// @f4 0x14071dca0  shared/ai/Package.cpp:8284
 namespace ns_TESPackage_QualifyAsCurrentPackage {
 class TESObjectCELL;
 class TESPackage;

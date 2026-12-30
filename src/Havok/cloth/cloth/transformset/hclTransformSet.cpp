@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e19a50
+// @f4 0x141e19a50  Havok/cloth/cloth/transformset/hclTransformSet.cpp:29
 namespace ns_hclTransformSet_updateInverseTransposesOrthonormal {
 // Base of the Havok memory-allocator hierarchy; only its address is used here.
 class hkMemoryAllocator
@@ -89,7 +89,7 @@ void hclTransformSet::updateInverseTransposesOrthonormal()
 }
 }   // namespace ns_hclTransformSet_updateInverseTransposesOrthonormal
 
-// @f4 0x141e19b20
+// @f4 0x141e19b20  Havok/cloth/cloth/transformset/hclTransformSet.cpp:17
 namespace __hkMatrix4UtilAlgo
 {
     hkResult setInverse(const hkMatrix4f& m, hkMatrix4f& out, const hkSimdFloat32& epsilon);
@@ -118,7 +118,7 @@ void hclTransformSet::updateInverseTransposesGeneric()
     }
 }
 
-// @f4 0x141e19c00
+// @f4 0x141e19c00  Havok/cloth/cloth/transformset/hclTransformSet.cpp:57
 namespace ns_hclTransformSet_updateInverseTransposesOrthonormal_hkBitField {
 // src: PC_PDB_2019 0x141e19c00
 // void hclTransformSet::updateInverseTransposesOrthonormal(hkBitField& transformsUsed)
@@ -185,7 +185,7 @@ void hclTransformSet::updateInverseTransposesOrthonormal(hkBitField& transformsU
 }
 }   // namespace ns_hclTransformSet_updateInverseTransposesOrthonormal_hkBitField
 
-// @f4 0x141e19cf0
+// @f4 0x141e19cf0  Havok/cloth/cloth/transformset/hclTransformSet.cpp:42
 namespace ns_hclTransformSet_updateInverseTransposesGeneric_hkBitField {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -230,7 +230,7 @@ void hclTransformSet::updateInverseTransposesGeneric(hkBitField& transformsUsed)
 }
 }   // namespace ns_hclTransformSet_updateInverseTransposesGeneric_hkBitField
 
-// @f4 0x141e19df0
+// @f4 0x141e19df0  Havok/cloth/cloth/transformset/hclTransformSet.cpp:73
 // A four-byte result returned through memory.
 struct Result
 {

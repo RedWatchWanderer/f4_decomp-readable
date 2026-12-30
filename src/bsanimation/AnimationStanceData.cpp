@@ -31,7 +31,7 @@
 #include "types/IAnimationStanceData.h"
 #include "types/NiStream.h"
 
-// @f4 0x1416adcf0
+// @f4 0x1416adcf0  bsanimation/AnimationStanceData.cpp:32
 namespace ns_AnimationStanceDataUtils_InitSDM {
 extern "C" unsigned int S2_AnimationStanceData;
 extern "C" void* registerAnimationStanceData_NiPoint3;
@@ -107,7 +107,7 @@ void AnimationStanceDataUtils_InitSDM()
 }
 }   // namespace ns_AnimationStanceDataUtils_InitSDM
 
-// @f4 0x1416ae0d0
+// @f4 0x1416ae0d0  bsanimation/AnimationStanceData.cpp:56
 namespace ns_AnimationStanceDataUtils_ConvertTransformData_NiPoint3 {
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(void* self, void* out);
 
@@ -125,7 +125,7 @@ extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* arT
 }
 }   // namespace ns_AnimationStanceDataUtils_ConvertTransformData_NiPoint3
 
-// @f4 0x1416ae350
+// @f4 0x1416ae350  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -199,7 +199,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(Arr
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform
 
-// @f4 0x1416ae4a0
+// @f4 0x1416ae4a0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceFireLocationData_NiPoint3 {
 struct Object2;
 struct StackObj40;
@@ -296,7 +296,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceFireLocationData_NiPoint3
 
-// @f4 0x1416ae5c0
+// @f4 0x1416ae5c0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform {
 // src: PC_PDB_2019 0x1416ae5c0
 
@@ -365,7 +365,7 @@ unsigned int BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<Ani
 }
 }   // namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform
 
-// @f4 0x1416ae730
+// @f4 0x1416ae730  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3 {
 // src: PC_PDB_2019 0x1416ae730
 
@@ -424,7 +424,7 @@ template unsigned int AnimationStanceNodeLocationArray::Add<unsigned int, Animat
     unsigned int aP0, AnimationStanceNodeLocationData<NiPoint3> aP1);
 }   // namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3
 
-// @f4 0x1416ae830
+// @f4 0x1416ae830  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_AnimationBoneTransform {
 // src: PC_PDB_2019 0x1416ae830
 
@@ -515,7 +515,7 @@ template void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<An
     AnimationStanceFireLocationData<AnimationBoneTransform> aP1);
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_AnimationBoneTransform
 
-// @f4 0x1416aeae0
+// @f4 0x1416aeae0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3 {
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -562,7 +562,7 @@ void ConstructStanceGrids(BSTArrayHeapAllocator* storage, unsigned aiStartIndex,
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3
 
-// @f4 0x1416aed00
+// @f4 0x1416aed00  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimationStanceNodeLocationData_AnimationBoneTransform {
 struct StanceRotation {
     float w, x, y, z;
@@ -601,7 +601,7 @@ void ConstructStanceBoneTransforms(BSTArrayHeapAllocator* storage, unsigned aiSt
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceNodeLocationData_AnimationBoneTransform
 
-// @f4 0x1416af090
+// @f4 0x1416af090  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_AnimationStanceNodeLocationData_NiPoint3 {
 struct EntryValue
 {
@@ -649,7 +649,7 @@ void EntryArray::BSTArray_ConstructItems_AnimationStanceNodeLocationData(uint32_
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceNodeLocationData_NiPoint3
 
-// @f4 0x1416af290
+// @f4 0x1416af290  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_AnimationBoneTransform {
 struct Container {
     uint8_t* data;
@@ -681,7 +681,7 @@ extern "C" bool IsInArray_AnimationBoneTransform(Container* arArray, uint32_t* a
 }
 }   // namespace ns_IsInArray_AnimationBoneTransform
 
-// @f4 0x1416af2f0
+// @f4 0x1416af2f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_NiPoint3 {
 struct Cls {
     void* data;
@@ -713,7 +713,7 @@ extern "C" bool IsInArray_NiPoint3(Cls* arArray, const uint32_t* arValue)
 }
 }   // namespace ns_IsInArray_NiPoint3
 
-// @f4 0x1416af350
+// @f4 0x1416af350  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_char {
 struct NiBinaryStream
 {
@@ -732,7 +732,7 @@ void NiBinaryStreamLoad_char(NiBinaryStream* is, void* apValue, unsigned int aui
 }
 }   // namespace ns_NiBinaryStreamLoad_char
 
-// @f4 0x1416af370
+// @f4 0x1416af370  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -780,7 +780,7 @@ void NiBinaryStreamLoad<AnimationBoneTransform>(NiBinaryStream& stream, Animatio
     stream.Read(values, count * sizeof(AnimationBoneTransform));
 }
 
-// @f4 0x1416af390
+// @f4 0x1416af390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiPoint3 {
 class NiBinaryStream {
 public:
@@ -801,7 +801,7 @@ void NiBinaryStream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumE
 }
 }   // namespace ns_NiBinaryStreamLoad_NiPoint3
 
-// @f4 0x1416af3c0
+// @f4 0x1416af3c0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_char_NiBinaryStream {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -823,7 +823,7 @@ void NiBinaryStream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiBinaryStream
 
-// @f4 0x1416af3e0
+// @f4 0x1416af3e0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_AnimationBoneTransform {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -845,7 +845,7 @@ void NiBinaryStream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_AnimationBoneTransform
 
-// @f4 0x1416af400
+// @f4 0x1416af400  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_NiPoint3 {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -867,7 +867,7 @@ void NiBinaryStream::NiStreamLoadBinary_NiPoint3(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_NiPoint3
 
-// @f4 0x1416af420
+// @f4 0x1416af420  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -965,7 +965,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData
 
-// @f4 0x1416af590
+// @f4 0x1416af590  bscore/BSTScatterTable.h:1058
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -996,7 +996,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     return result;
 }
 
-// @f4 0x1416af630
+// @f4 0x1416af630  bsanimation/AnimationStanceData.cpp:335
 namespace ns_AnimationStanceData_AnimationBoneTransform_ctor {
 struct AnimationBoneTransform;
 
@@ -1053,7 +1053,7 @@ AnimationStanceData<AnimationBoneTransform>::AnimationStanceData_AnimationBoneTr
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_ctor
 
-// @f4 0x1416af680
+// @f4 0x1416af680  bsanimation/AnimationStanceData.cpp:335
 namespace ns_AnimationStanceData_NiPoint3_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase *array);
@@ -1087,7 +1087,7 @@ public:
 template <> AnimationStanceData<NiPoint3>::AnimationStanceData() {}
 }   // namespace ns_AnimationStanceData_NiPoint3_ctor
 
-// @f4 0x1416af880
+// @f4 0x1416af880  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationBoneTransform {
 class BSFixedString;
 
@@ -1108,7 +1108,7 @@ const void** ConstructAnimationBoneTransformStanceCreator(const void** creator, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimationBoneTransform
 
-// @f4 0x1416af8d0
+// @f4 0x1416af8d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_NiPoint3 {
 template <class T0>
 class AnimationStanceData;
@@ -1178,7 +1178,7 @@ AutoRegisterCreator<AnimationStanceData<NiPoint3 >, BSTCreateFactoryManager<BSFi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_NiPoint3
 
-// @f4 0x1416af920
+// @f4 0x1416af920  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimationBoneTransform {
 struct AnimationBoneTransform;
 template <class T0>
@@ -1232,7 +1232,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimationBoneTransform
 
-// @f4 0x1416af970
+// @f4 0x1416af970  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_NiPoint3 {
 template <class T0>
 class AnimationStanceData;
@@ -1286,7 +1286,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationStanceData<NiPoint3 >, IAnimation
 }
 }   // namespace ns_AutoRegisterFactory_ctor_NiPoint3
 
-// @f4 0x1416af9c0
+// @f4 0x1416af9c0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1300,7 +1300,7 @@ void* BSTArray_ctor_AnimationStanceFireLocationData_AnimationBoneTransform(void*
     return array;
 }
 
-// @f4 0x1416af9e0
+// @f4 0x1416af9e0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1314,7 +1314,7 @@ void* BSTArray_ctor_AnimationStanceNodeLocationData_AnimationBoneTransform(void*
     return array;
 }
 
-// @f4 0x1416afab0
+// @f4 0x1416afab0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAnimationStanceData {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1326,7 +1326,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IAnimationStanceData(void* apArg1, vo
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAnimationStanceData
 
-// @f4 0x1416afae0
+// @f4 0x1416afae0  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1346,7 +1346,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t a, c
     return this;
 }
 
-// @f4 0x1416afd40
+// @f4 0x1416afd40  bsanimation/AnimationStanceData.cpp:341
 namespace ns_AnimationStanceData_AnimationBoneTransform_dtor {
 struct Object;
 
@@ -1389,7 +1389,7 @@ void AnimationStanceData_AnimationBoneTransform_dtor(Object* apThis)
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_dtor
 
-// @f4 0x1416afdc0
+// @f4 0x1416afdc0  bsanimation/AnimationStanceData.cpp:341
 namespace ns_AnimationStanceData_NiPoint3_dtor {
 uint64_t BSTArray_Clear_AnimationStanceFireLocationData_NiPoint3(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
@@ -1417,7 +1417,7 @@ uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_dtor
 
-// @f4 0x1416afe40
+// @f4 0x1416afe40  bsanimation/AnimationStanceData.cpp:189
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1439,7 +1439,7 @@ extern "C" void AnimationStanceFireLocationData_AnimationBoneTransform_dtor(Cls*
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_dtor
 
-// @f4 0x1416afe80
+// @f4 0x1416afe80  bsanimation/AnimationStanceData.cpp:189
 namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
@@ -1456,7 +1456,7 @@ extern "C" void AnimationStanceFireLocationData_NiPoint3_dtor(void* self)
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_dtor
 
-// @f4 0x1416afed0
+// @f4 0x1416afed0  bsanimation/AnimationStanceData.cpp:122
 // Does nothing (an empty override or callback).
 void AnimationStanceNodeLocationData_NiPoint3_dtor()
 {
@@ -1530,7 +1530,7 @@ void ConstructIBSTCreator_IAnimationStanceData(IBSTCreator_IAnimationStanceData*
 }
 }   // namespace ns_AutoRegisterFactory_dtor_NiPoint3
 
-// @f4 0x1416aff20
+// @f4 0x1416aff20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationStanceFireLocationData_AnimationBoneTransform {
 void BSTArray_Clear_AnimationBoneTransform(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -1544,7 +1544,7 @@ void BSTArray_dtor_AnimationStanceFireLocationData_AnimationBoneTransform(void* 
 }
 }   // namespace ns_BSTArray_dtor_AnimationStanceFireLocationData_AnimationBoneTransform
 
-// @f4 0x1416aff50
+// @f4 0x1416aff50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationStanceNodeLocationData_AnimationBoneTransform {
 struct BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransform;  // BSTTuple<uint,AnimationStanceNodeLocationData<AnimationBoneTransform>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1965,7 +1965,7 @@ void* IAnimationStanceData::IAnimationStanceData_scalar_deleting_dtor(unsigned i
 }
 }   // namespace ns_IAnimationStanceData_scalar_deleting_dtor
 
-// @f4 0x1416b0590
+// @f4 0x1416b0590  bsanimation/AnimationStanceData.cpp:365
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData_float {
 struct AnimationBoneTransformData;
 
@@ -2064,7 +2064,7 @@ unsigned int AnimationStanceData<AnimationBoneTransform>::AddFireLocationData(
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData_float
 
-// @f4 0x1416b0650
+// @f4 0x1416b0650  bsanimation/AnimationStanceData.cpp:382
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData {
 struct Item
 {
@@ -2093,7 +2093,7 @@ void AnimationStanceData_AnimationBoneTransform_AddFireLocationData(Object* obje
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData
 
-// @f4 0x1416b0680
+// @f4 0x1416b0680  bsanimation/AnimationStanceData.cpp:365
 namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData_float {
 template <class First, class Second>
 struct BSTTuple {
@@ -2164,7 +2164,7 @@ uint32_t AnimationStanceData<NiPoint3>::AddFireLocationData(uint32_t auiFireLoca
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData_float
 
-// @f4 0x1416b0740
+// @f4 0x1416b0740  bsanimation/AnimationStanceData.cpp:382
 namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData {
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int64, __int64, __int64, int);
 
@@ -2207,7 +2207,7 @@ float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t au
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData
 
-// @f4 0x1416b07e0
+// @f4 0x1416b07e0  bsanimation/AnimationStanceData.cpp:222
 namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData {
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int64, __int64, __int64, int);
 
@@ -2246,7 +2246,7 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData
 
-// @f4 0x1416b0840
+// @f4 0x1416b0840  bsanimation/AnimationStanceData.cpp:349
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddNodeLocationData {
 struct AnimationBoneTransform;
 struct AnimationBoneTransformData;
@@ -2292,7 +2292,7 @@ void AnimationStanceData<T>::AddNodeLocationData(uint32_t auiStanceKey, const An
 template class AnimationStanceData<AnimationBoneTransform>;
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddNodeLocationData
 
-// @f4 0x1416b0890
+// @f4 0x1416b0890  bsanimation/AnimationStanceData.cpp:349
 extern uint32_t BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3(uint64_t, uint64_t, uint64_t);
 extern void AnimationStanceNodeLocationData_NiPoint3_Init(uint64_t, uint64_t);
 
@@ -2307,7 +2307,7 @@ void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiS
   return;
 }
 
-// @f4 0x1416b08e0
+// @f4 0x1416b08e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationStanceFireLocationData_AnimationBoneTransform {
 struct BSTTupleUintAnimationStanceFireLocationDataAnimationBoneTransform;  // BSTTuple<uint,AnimationStanceFireLocationData<AnimationBoneTransform>>
 
@@ -2325,7 +2325,7 @@ uint32_t BSTTupleUintAnimationStanceFireLocationDataAnimationBoneTransformArray:
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationStanceFireLocationData_AnimationBoneTransform
 
-// @f4 0x1416b0920
+// @f4 0x1416b0920  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationStanceFireLocationData_NiPoint3 {
 struct BSTTupleUintAnimationStanceFireLocationDataNiPoint3;  // BSTTuple<uint,AnimationStanceFireLocationData<NiPoint3>>
 
@@ -2343,7 +2343,7 @@ uint32_t BSTTupleUintAnimationStanceFireLocationDataNiPoint3Array::AddUninitiali
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationStanceFireLocationData_NiPoint3
 
-// @f4 0x1416b0960
+// @f4 0x1416b0960  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationStanceNodeLocationData_AnimationBoneTransform {
 struct BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransform;  // BSTTuple<uint,AnimationStanceNodeLocationData<AnimationBoneTransform>>
 
@@ -2361,7 +2361,7 @@ uint32_t BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransformArray:
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationStanceNodeLocationData_AnimationBoneTransform
 
-// @f4 0x1416b09a0
+// @f4 0x1416b09a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationStanceNodeLocationData_NiPoint3 {
 struct BSTTupleUintAnimationStanceNodeLocationDataNiPoint3;  // BSTTuple<uint,AnimationStanceNodeLocationData<NiPoint3>>
 
@@ -2379,7 +2379,7 @@ uint32_t BSTTupleUintAnimationStanceNodeLocationDataNiPoint3Array::AddUninitiali
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationStanceNodeLocationData_NiPoint3
 
-// @f4 0x1416b09f0
+// @f4 0x1416b09f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceFireLocationData_AnimationBoneTransform {
 struct MemoryManager;
 struct AllocationEntry {
@@ -2424,7 +2424,7 @@ void BSTArray_Clear_AnimationBoneTransform(AllocationArray* array, bool abFreeMe
 }
 }   // namespace ns_BSTArray_Clear_AnimationStanceFireLocationData_AnimationBoneTransform
 
-// @f4 0x1416b0aa0
+// @f4 0x1416b0aa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceNodeLocationData_AnimationBoneTransform {
 struct BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransform;  // BSTTuple<uint,AnimationStanceNodeLocationData<AnimationBoneTransform>>
 
@@ -2445,7 +2445,7 @@ void BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransformArray::Cle
 }
 }   // namespace ns_BSTArray_Clear_AnimationStanceNodeLocationData_AnimationBoneTransform
 
-// @f4 0x1416b0ae0
+// @f4 0x1416b0ae0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAnimationStanceData {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -2460,7 +2460,7 @@ void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(ChainTarget* apEn
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAnimationStanceData
 
-// @f4 0x1416b0bc0
+// @f4 0x1416b0bc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NiPoint3 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2521,7 +2521,7 @@ AnimationStanceData<NiPoint3>* BSTDerivedCreator<AnimationStanceData<NiPoint3>, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_NiPoint3
 
-// @f4 0x1416b0c50
+// @f4 0x1416b0c50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2535,7 +2535,7 @@ void BSTDerivedCreator_Destroy_AnimationBoneTransform(void*, IAnimationStanceDat
 }
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416b0c70
+// @f4 0x1416b0c70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2549,7 +2549,7 @@ void BSTDerivedCreator_Destroy_NiPoint3(void*, IAnimationStanceData* product)
 }
 #pragma pop_macro("IAnimationStanceData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416b0c90
+// @f4 0x1416b0c90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AnimationBoneTransform {
 
 template <class T> struct BSTPoint2 {
@@ -2598,7 +2598,7 @@ void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBo
 }
 }   // namespace ns_BSTArray_DestructItems_AnimationBoneTransform
 
-// @f4 0x1416b0d10
+// @f4 0x1416b0d10  bsanimation/AnimationStanceData.cpp:234
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_GenerateData {
 class NiPoint3;
 struct AnimationBoneTransform;
@@ -2660,7 +2660,7 @@ void AnimationStanceFireLocationData<AnimationBoneTransform>::GenerateData(
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_GenerateData
 
-// @f4 0x1416b0e30
+// @f4 0x1416b0e30  bsanimation/AnimationStanceData.cpp:234
 namespace ns_AnimationStanceFireLocationData_NiPoint3_GenerateData {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2742,7 +2742,7 @@ void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStance
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_GenerateData
 
-// @f4 0x1416b12b0
+// @f4 0x1416b12b0  bsanimation/AnimationStanceData.cpp:408
 namespace ns_AnimationStanceData_AnimationBoneTransform_GenerateFireLocationDataArray {
 void MemoryManager_Deallocate(void*,void*,bool);
 void MemoryManager_UpdateInitState(void*,int*);
@@ -2852,7 +2852,7 @@ void AnimationStanceData<AnimationBoneTransform>::GenerateFireLocationDataArray(
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_GenerateFireLocationDataArray
 
-// @f4 0x1416b1410
+// @f4 0x1416b1410  bsanimation/AnimationStanceData.cpp:408
 namespace ns_AnimationStanceData_NiPoint3_GenerateFireLocationDataArray {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -2945,7 +2945,7 @@ void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocation
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_GenerateFireLocationDataArray
 
-// @f4 0x1416b1570
+// @f4 0x1416b1570  bsanimation/AnimationStanceData.cpp:392
 namespace ns_AnimationStanceData_AnimationBoneTransform_GenerateNodeLocationDataArray {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3022,7 +3022,7 @@ void AnimationStanceData<T>::GenerateNodeLocationDataArray(const NiAVObject* apS
 template class AnimationStanceData<AnimationBoneTransform>;
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_GenerateNodeLocationDataArray
 
-// @f4 0x1416b1650
+// @f4 0x1416b1650  bsanimation/AnimationStanceData.cpp:392
 struct Rest {
     uint32_t words[9];
 };
@@ -3055,7 +3055,7 @@ void AnimationStanceData_NiPoint3_GenerateNodeLocationDataArray(SourceList* sour
     }
 }
 
-// @f4 0x1416b16e0
+// @f4 0x1416b16e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorIAnimationStanceDataEntry {
     void* key;
@@ -3091,7 +3091,7 @@ BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnim
     return entry;
 }
 
-// @f4 0x1416b1740
+// @f4 0x1416b1740  bsanimation/AnimationStanceData.cpp:428
 namespace ns_AnimationStanceData_AnimationBoneTransform_GetType {
 extern char AnimationStanceDataType_AnimationBoneTransform;
 
@@ -3107,7 +3107,7 @@ const void* BGSProcedureRangeExecState::AnimationStanceData_AnimationBoneTransfo
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_GetType
 
-// @f4 0x1416b1750
+// @f4 0x1416b1750  bsanimation/AnimationStanceData.cpp:428
 namespace ns_AnimationStanceData_NiPoint3_GetType {
 extern char AnimationStanceDataType_NiPoint3;
 
@@ -3123,7 +3123,7 @@ const void* BGSProcedureRangeExecState::AnimationStanceData_NiPoint3_GetType() c
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_GetType
 
-// @f4 0x1416b1760
+// @f4 0x1416b1760  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3135,7 +3135,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_IAnimationStanceData(void*
     return rdx + (offset * 8);
 }
 
-// @f4 0x1416b1780
+// @f4 0x1416b1780  bsanimation/AnimationStanceData.cpp:200
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_Init {
 class MemoryManager {
 public:
@@ -3201,7 +3201,7 @@ void AnimationStanceFireLocationData<AnimationBoneTransform>::Init(
 }
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_Init
 
-// @f4 0x1416b1b90
+// @f4 0x1416b1b90  bsanimation/AnimationStanceData.cpp:129
 // Fills the three points of a triangle-like record (12 bytes each) from three source entries (32 bytes each):
 // each entry is converted by AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform and the point part of the result is kept. Real names unknown.
 
@@ -3248,7 +3248,7 @@ void Triangle::SetPoints(const Source* sources)
     }
 }
 
-// @f4 0x1416b1c20
+// @f4 0x1416b1c20  bsanimation/AnimationStanceData.cpp:437
 namespace ns_AnimationStanceData_AnimationBoneTransform_LoadBinary {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3362,7 +3362,7 @@ bool AnimationStanceData<AnimationBoneTransform>::LoadBinary(NiBinaryStream& arS
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_LoadBinary
 
-// @f4 0x1416b1e30
+// @f4 0x1416b1e30  bsanimation/AnimationStanceData.cpp:437
 namespace ns_AnimationStanceData_NiPoint3_LoadBinary {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3476,7 +3476,7 @@ bool AnimationStanceData<NiPoint3>::LoadBinary(NiBinaryStream& arStream)
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_LoadBinary
 
-// @f4 0x1416b2040
+// @f4 0x1416b2040  bsanimation/AnimationStanceData.cpp:252
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_LoadBinary {
 // The MemoryManager singleton state used by array allocations.
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3546,7 +3546,7 @@ void AnimationStanceFireLocationData<T>::LoadBinary(NiBinaryStream* arStream)
 template class AnimationStanceFireLocationData<AnimationBoneTransform>;
 }   // namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_LoadBinary
 
-// @f4 0x1416b21f0
+// @f4 0x1416b21f0  bsanimation/AnimationStanceData.cpp:252
 namespace ns_AnimationStanceFireLocationData_NiPoint3_LoadBinary {
 // The MemoryManager singleton state used by array allocations.
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3617,7 +3617,7 @@ void AnimationStanceFireLocationData<T>::LoadBinary(NiBinaryStream* arStream)
 template class AnimationStanceFireLocationData<NiPoint3>;
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_LoadBinary
 
-// @f4 0x1416b23a0
+// @f4 0x1416b23a0  bsanimation/AnimationStanceData.cpp:148
 struct CountingRecordStream {
   void **vtable;
   uint64_t transferred;
@@ -3636,7 +3636,7 @@ void TransferThreeRecords(void *records, CountingRecordStream *stream) {
   } while (--remaining);
 }
 
-// @f4 0x1416b23f0
+// @f4 0x1416b23f0  bsanimation/AnimationStanceData.cpp:148
 namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary {
 // The stream's vtable, addressed by the read slot.  src: reasoned name
 struct StreamVtable {
@@ -3662,7 +3662,7 @@ void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStr
 }
 }   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary
 
-// @f4 0x1416b24f0
+// @f4 0x1416b24f0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_IAnimationStanceData {
 struct Arg;
 
@@ -3688,7 +3688,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_IAnimationStanceData(Arg* arName,
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IAnimationStanceData
 
-// @f4 0x1416b2510
+// @f4 0x1416b2510  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IAnimationStanceData_4 {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -3728,7 +3728,7 @@ void BSTScatterTableBase_Rehash_IAnimationStanceData_4(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IAnimationStanceData_4
 
-// @f4 0x1416b25d0
+// @f4 0x1416b25d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2 {
 struct ScatterTable
 {
@@ -3778,7 +3778,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2
 
-// @f4 0x1416b2720
+// @f4 0x1416b2720  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2 {
 struct Result {
     unsigned char flag;
@@ -3813,7 +3813,7 @@ bool BSTScatterTableBase_SetAtImpl_IAnimationStanceData_4(Container* self, void*
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2
 
-// @f4 0x1416b27b0
+// @f4 0x1416b27b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_AnimationStanceNodeLocationData {
 // BSTArrayHeapAllocator::Allocate (0x141b10ff0) and ::Reallocate (0x141b11070) are not declared on the allocator in
 // the shared BSTArray.h yet, so they are called through their address placeholders.
@@ -3904,7 +3904,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<BSTTuple<uint32_t, AnimationStanceNodeLocationData<NiPoint3> >, BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_SetSize_AnimationStanceNodeLocationData
 
-// @f4 0x142ae0be0
+// @f4 0x142ae0be0  bsanimation/AnimationStanceData.cpp:21
 namespace ns_init_AnimationStanceDataType_AnimationBoneTransform {
 class BSFixedString;
 extern BSFixedString AnimationStanceDataType_AnimationBoneTransform;
@@ -3921,7 +3921,7 @@ void InitializeAnimationBoneTransformFixedString()
 }
 }   // namespace ns_init_AnimationStanceDataType_AnimationBoneTransform
 
-// @f4 0x142ae0c10
+// @f4 0x142ae0c10  bsanimation/AnimationStanceData.cpp:20
 namespace ns_init_AnimationStanceDataType_NiPoint3 {
 class BSFixedString;
 extern BSFixedString AnimationStanceDataType_NiPoint3;

@@ -36,7 +36,7 @@
 #include "enums/BSVisit.h"
 #include "shared/IOTask.h"
 
-// @f4 0x140139240
+// @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 class BGSModelMaterialSwap {
@@ -56,7 +56,7 @@ uint64_t DestructibleObjectStage_dtor(uint64_t self)
 }
 }   // namespace ns_DestructibleObjectStage_dtor
 
-// @f4 0x1401392e0
+// @f4 0x1401392e0  shared/formcomponents/BGSDestructibleObjectForm.cpp:2440
 namespace ns_DestructibleObjectStage_Copy {
 // Copy-assignment of a polymorphic record with a smart pointer and an owned array.
 // src: reasoned name
@@ -130,7 +130,7 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* apCopy)
 }
 }   // namespace ns_DestructibleObjectStage_Copy
 
-// @f4 0x1401393d0
+// @f4 0x1401393d0  shared/formcomponents/BGSDestructibleObjectForm.cpp:2471
 namespace ns_DestructibleObjectStage_CheckReplacementModel {
 int BSFixedString_QLength(const void* holder);
 
@@ -168,7 +168,7 @@ void DestructibleObjectStage::CheckReplacementModel()
 }
 }   // namespace ns_DestructibleObjectStage_CheckReplacementModel
 
-// @f4 0x140139450
+// @f4 0x140139450  shared/formcomponents/BGSDestructibleObjectForm.cpp:128
 namespace ns_DestructibleObjectData_dtor {
 class BSFixedString {
 public:
@@ -235,7 +235,7 @@ void DestructibleObjectData::DestructibleObjectData_dtor()
 }
 }   // namespace ns_DestructibleObjectData_dtor
 
-// @f4 0x140139540
+// @f4 0x140139540  shared/formcomponents/BGSDestructibleObjectForm.cpp:152
 namespace ns_DestructibleObjectMapManager_KillSDM {
 class PointerMap
 {
@@ -250,7 +250,7 @@ void DestructibleObjectMapManager_KillSDM()
 }
 }   // namespace ns_DestructibleObjectMapManager_KillSDM
 
-// @f4 0x140139560
+// @f4 0x140139560  shared/formcomponents/BGSDestructibleObjectForm.cpp:174
 namespace ns_BGSDestructibleObjectForm_ctor {
 struct BGSDestructibleObjectForm
 {
@@ -270,7 +270,7 @@ BGSDestructibleObjectForm* BGSDestructibleObjectForm_ctor(BGSDestructibleObjectF
 }
 }   // namespace ns_BGSDestructibleObjectForm_ctor
 
-// @f4 0x140139580
+// @f4 0x140139580  shared/formcomponents/BGSDestructibleObjectForm.cpp:178
 namespace ns_BGSDestructibleObjectForm_dtor {
 // BGSDestructibleObjectForm destructor: 40 bytes.
 // Class and base names are the game's own (src: RTTI): the destructor
@@ -299,7 +299,7 @@ BGSDestructibleObjectForm::~BGSDestructibleObjectForm()
 }
 }   // namespace ns_BGSDestructibleObjectForm_dtor
 
-// @f4 0x1401395b0
+// @f4 0x1401395b0  shared/formcomponents/BGSDestructibleObjectForm.cpp:184
 namespace ns_BGSDestructibleObjectForm_KillSDM {
 // Does nothing (an empty override or callback).
 void BGSDestructibleObjectForm_KillSDM()
@@ -307,7 +307,7 @@ void BGSDestructibleObjectForm_KillSDM()
 }
 }   // namespace ns_BGSDestructibleObjectForm_KillSDM
 
-// @f4 0x1401395c0
+// @f4 0x1401395c0  shared/formcomponents/BGSDestructibleObjectForm.cpp:192
 namespace ns_BGSDestructibleObjectForm_InitializeDataComponent {
 struct BGSDestructibleObjectForm {
     long long unk00;
@@ -321,7 +321,7 @@ void BGSDestructibleObjectForm_InitializeDataComponent(BGSDestructibleObjectForm
 }
 }   // namespace ns_BGSDestructibleObjectForm_InitializeDataComponent
 
-// @f4 0x1401395d0
+// @f4 0x1401395d0  shared/formcomponents/BGSDestructibleObjectForm.cpp:198
 namespace ns_BGSDestructibleObjectForm_ClearDataComponent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -350,7 +350,7 @@ void BGSDestructibleObjectForm_ClearDataComponent(void** self) {
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearDataComponent
 
-// @f4 0x140139950
+// @f4 0x140139950  shared/formcomponents/BGSDestructibleObjectForm.cpp:2083
 namespace ns_BGSDestructibleObjectForm_CopyComponent {
 // MemoryManager bootstrap state and the shared allocator buffer.  src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -489,7 +489,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_BGSDestructibleObjectForm_CopyComponent
 
-// @f4 0x140139e00
+// @f4 0x140139e00  shared/formcomponents/BGSDestructibleObjectForm.cpp:2322
 namespace ns_BGSDestructibleObjectForm_InitHealthFromOwner {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -533,7 +533,7 @@ extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(BGSDestructibleObj
 }
 }   // namespace ns_BGSDestructibleObjectForm_InitHealthFromOwner
 
-// @f4 0x140139f90
+// @f4 0x140139f90  shared/formcomponents/BGSDestructibleObjectForm.cpp:2356
 namespace ns_BGSDestructibleObjectForm_SortStages {
 
 
@@ -576,7 +576,7 @@ void BGSDestructibleObjectForm::SortStages()
 }
 }   // namespace ns_BGSDestructibleObjectForm_SortStages
 
-// @f4 0x14013a090
+// @f4 0x14013a090  shared/formcomponents/BGSDestructibleObjectForm.cpp:2379
 namespace ns_BGSDestructibleObjectForm_AddStage {
 // Engine heap; the state word reaches 2 once it is set up.
 struct MemoryManager
@@ -640,7 +640,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleO
 }
 }   // namespace ns_BGSDestructibleObjectForm_AddStage
 
-// @f4 0x14013a1a0
+// @f4 0x14013a1a0  shared/formcomponents/BGSDestructibleObjectForm.cpp:2412
 namespace ns_BGSDestructibleObjectForm_RemoveStage {
 // src: PC_PDB_2019 0x14013a1a0
 
@@ -756,7 +756,7 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveStage
 
-// @f4 0x14013a2f0
+// @f4 0x14013a2f0  shared/formcomponents/BGSDestructibleObjectForm.cpp:205
 namespace ns_BGSDestructibleObjectForm_IsDestructible {
 struct Data { char pad00[4]; uint8_t count; };
 struct Entry { char pad00[8]; Data* data; };
@@ -773,7 +773,7 @@ bool BGSDestructibleObjectForm_IsDestructible()
 }
 }   // namespace ns_BGSDestructibleObjectForm_IsDestructible
 
-// @f4 0x14013a330
+// @f4 0x14013a330  shared/formcomponents/BGSDestructibleObjectForm.cpp:215
 namespace ns_BGSDestructibleObjectForm_GetObjectHealth {
 uint64_t BGSDestructibleObjectForm_GetDestructionForm();
 
@@ -792,7 +792,7 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetObjectHealth
 
-// @f4 0x14013a360
+// @f4 0x14013a360  shared/formcomponents/BGSDestructibleObjectForm.cpp:229
 
 // src: PC_PDB_2019 0x14013a360
 void* LocalFn(Form* f) {
@@ -846,7 +846,7 @@ void* LocalFn(Form* f) {
     return res;
 }
 
-// @f4 0x14013a4c0
+// @f4 0x14013a4c0  shared/formcomponents/BGSDestructibleObjectForm.cpp:348
 
 class TESForm;
 class TESModel;
@@ -905,7 +905,7 @@ int BGSDestructibleObjectForm::GetModelSwapIndex(TESForm* apForm, TESModel* apMo
 }
 
 
-// @f4 0x14013a520
+// @f4 0x14013a520  shared/formcomponents/BGSDestructibleObjectForm.cpp:369
 namespace ns_BGSDestructibleObjectForm_GetModelSwap {
 class TESForm;
 struct ItemEntry {
@@ -945,7 +945,7 @@ void* BGSDestructibleObjectForm_GetModelSwap(TESForm* apForm, int aiModelSwapInd
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetModelSwap
 
-// @f4 0x14013a590
+// @f4 0x14013a590  shared/formcomponents/BGSDestructibleObjectForm.cpp:394
 namespace ns_BGSDestructibleObjectForm_GetMaxHealth {
 struct BGSDestructibleObjectForm
 {
@@ -993,7 +993,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetMaxHealth
 
-// @f4 0x14013b870
+// @f4 0x14013b870  shared/formcomponents/BGSDestructibleObjectForm.cpp:418
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo {
 // Source: disassembly of 0x14013b870 + PDB function facts (name, parameters) and PDB class layouts of
@@ -1085,7 +1085,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, const ActorVa
 }   // namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14013b930
+// @f4 0x14013b930  shared/formcomponents/BGSDestructibleObjectForm.cpp:861
 namespace ns_BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes {
 class BGSDestructibleObjectForm;
 class BGSExplosion;
@@ -1183,7 +1183,7 @@ unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleOb
 }
 }   // namespace ns_BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes
 
-// @f4 0x14013bb60
+// @f4 0x14013bb60  shared/formcomponents/BGSDestructibleObjectForm.cpp:900
 namespace ns_BGSDestructibleObjectForm_FindBlastNodes {
 struct Type{const char* name;Type* parent;};extern Type BSBlastNode_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
@@ -1196,7 +1196,7 @@ inline Object* AsRangeObject(Object* o){Type* type=o->GetType();while(type){if(t
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindBlastNodes(Object* apRoot,unsigned aiStageIndex,Result* arNodeArray){if(apRoot){Object* ranged=AsRangeObject(apRoot);if(ranged&&aiStageIndex>=ranged->low&&aiStageIndex<=ranged->high)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(ranged);NodeView* node=(NodeView*)apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindBlastNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindBlastNodes
 
-// @f4 0x14013bc50
+// @f4 0x14013bc50  shared/formcomponents/BGSDestructibleObjectForm.cpp:927
 namespace ns_BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes {
 typedef __int64 (*Callback)(__int64);
 extern unsigned char FixedStrings_strRefAttachNode[];
@@ -1256,7 +1256,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
 }
 }   // namespace ns_BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes
 
-// @f4 0x14013bd90
+// @f4 0x14013bd90  shared/formcomponents/BGSDestructibleObjectForm.cpp:958
 namespace ns_BGSDestructibleObjectForm_FindDebrisNodes {
 // Reference: FNV bhkrigidbody.cpp recursive traversal; target RTTI and filtered callback from disassembly.
 struct Type {const char* name;const Type* base;};
@@ -1305,7 +1305,7 @@ struct BGSDestructibleObjectForm {void BGSDestructibleObjectForm_FindDebrisNodes
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDebrisNodes(Node* apRoot,unsigned int aiStageIndex,Context* arNodeArray){if(apRoot){if(apRoot->IsKindOf(&BSDebrisNode_ms_RTTI)&&aiStageIndex>=apRoot->first&&aiStageIndex<=apRoot->last)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(apRoot);Node* node=apRoot->GetNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned int i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDebrisNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindDebrisNodes
 
-// @f4 0x14013be80
+// @f4 0x14013be80  shared/formcomponents/BGSDestructibleObjectForm.cpp:981
 namespace ns_BGSDestructibleObjectForm_UpdateDamageStageNodes {
 struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;struct NiAVObject{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();void BSRangeNode_SetCurrent(unsigned char);};
@@ -1314,7 +1314,7 @@ inline NiAVObject* AsTarget(NiAVObject* object){Type* type=object->GetType();whi
 void BGSDestructibleObjectForm_UpdateDamageStageNodes(NiAVObject* apRoot,unsigned aiStageIndex){if(apRoot){NiAVObject* target=AsTarget(apRoot);if(target)target->BSRangeNode_SetCurrent((unsigned char)aiStageIndex);Node* node=apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_UpdateDamageStageNodes(node->children[i],aiStageIndex);}}}
 }   // namespace ns_BGSDestructibleObjectForm_UpdateDamageStageNodes
 
-// @f4 0x14013bf40
+// @f4 0x14013bf40  shared/formcomponents/BGSDestructibleObjectForm.cpp:1004
 namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes {
 struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
@@ -1327,7 +1327,7 @@ inline Object* AsRangeObject(Object* o){Type* type=o->GetType();while(type){if(t
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindDamageStageNodes(Object* apRoot,unsigned aiStageIndex,Result* arNodeArray){if(apRoot){Object* ranged=AsRangeObject(apRoot);if(ranged&&aiStageIndex>=ranged->low&&aiStageIndex<=ranged->high)arNodeArray->BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(ranged);NodeView* node=(NodeView*)apRoot->AsNode();if(node&&node->name!=FixedStrings_strRefAttachNode){for(unsigned i=0;i<node->count;++i)BGSDestructibleObjectForm_FindDamageStageNodes(node->children[i],aiStageIndex,arNodeArray);}}}
 }   // namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes
 
-// @f4 0x14013c2e0
+// @f4 0x14013c2e0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1135
 namespace ns_BGSDestructibleObjectForm_FindModelSwapNodes {
 struct NiNode;
 
@@ -1391,7 +1391,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindModelSwapNodes(NiA
 }
 }   // namespace ns_BGSDestructibleObjectForm_FindModelSwapNodes
 
-// @f4 0x14013c560
+// @f4 0x14013c560  shared/formcomponents/BGSDestructibleObjectForm.cpp:1178
 namespace ns_BGSDestructibleObjectForm_RemoveDestructibleObject {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
@@ -1412,7 +1412,7 @@ extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveDestructibleObject
 
-// @f4 0x14013c6d0
+// @f4 0x14013c6d0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1221
 namespace ns_BGSDestructibleObjectForm_HideSmallDebris {
 class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(void* apThis, bool** appResult);
@@ -1426,7 +1426,7 @@ bool BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* ap3D)
 }
 }   // namespace ns_BGSDestructibleObjectForm_HideSmallDebris
 
-// @f4 0x14013c950
+// @f4 0x14013c950  shared/formcomponents/BGSDestructibleObjectForm.cpp:1268
 namespace ns_BGSDestructibleObjectForm_PreloadReplacementModels {
 class TESBoundObject;
 struct BGSDestructibleObjectForm;
@@ -1538,7 +1538,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
 }
 }   // namespace ns_BGSDestructibleObjectForm_PreloadReplacementModels
 
-// @f4 0x14013ca90
+// @f4 0x14013ca90  shared/formcomponents/BGSDestructibleObjectForm.cpp:1289
 namespace ns_BGSDestructibleObjectForm_UnloadReplacementModels {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -1587,7 +1587,7 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(BGSDestructibl
 }
 }   // namespace ns_BGSDestructibleObjectForm_UnloadReplacementModels
 
-// @f4 0x14013ccc0
+// @f4 0x14013ccc0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1364
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar {
 extern const float real_7f7fffff;
 extern const float real_3c23d70a;
@@ -1646,7 +1646,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCur
 }
 }   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar
 
-// @f4 0x14013d530
+// @f4 0x14013d530  shared/formcomponents/BGSDestructibleObjectForm.cpp:1898
 namespace ns_BGSDestructibleObjectForm_ClearStages {
 // The manager's singleton storage and its initialisation state.
 // src: reasoned name (the object passed to every allocation in this unit)
@@ -1689,7 +1689,7 @@ void BGSDestructibleObjectForm::ClearStages()
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearStages
 
-// @f4 0x14013d5b0
+// @f4 0x14013d5b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDestructibleObjectForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1705,7 +1705,7 @@ bool BGSDestructibleObjectForm_lambda_3917b636_operator_call(const uint32_t& key
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_3917b636_operator_call
 
-// @f4 0x14013d600
+// @f4 0x14013d600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDestructibleObjectForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1725,7 +1725,7 @@ bool BGSDestructibleObjectForm_lambda_4b841932_operator_call(void* context, Mana
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_4b841932_operator_call
 
-// @f4 0x14013d650
+// @f4 0x14013d650  shared/formcomponents/BGSDestructibleObjectForm.cpp:142
 namespace ns_Destructible_QDestructibleObjects {
 // Lazily constructed global NiTMap of TESObjectREFR handles.  The thread-local
 // slot guards against re-entrant initialization; the global flag records that
@@ -1770,7 +1770,7 @@ void* Destructible_QDestructibleObjects()
 }
 }   // namespace ns_Destructible_QDestructibleObjects
 
-// @f4 0x14013d7a0
+// @f4 0x14013d7a0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1226
 namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call {
 struct Local18;
 struct Result0;
@@ -1873,7 +1873,7 @@ unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apT
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call
 
-// @f4 0x14013d810
+// @f4 0x14013d810  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1887,7 +1887,7 @@ bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key
     return false;
 }
 
-// @f4 0x14013d890
+// @f4 0x14013d890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDestructibleObjectForm_lambda_beba0da3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1903,7 +1903,7 @@ bool BGSDestructibleObjectForm_lambda_beba0da3_operator_call(const uint32_t& key
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_beba0da3_operator_call
 
-// @f4 0x14013d910
+// @f4 0x14013d910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDestructibleObjectForm_lambda_995df958_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1919,7 +1919,7 @@ bool BGSDestructibleObjectForm_lambda_995df958_operator_call(const uint32_t& key
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_995df958_operator_call
 
-// @f4 0x14013d9a0
+// @f4 0x14013d9a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1939,7 +1939,7 @@ bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, Mana
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call
 
-// @f4 0x14013d9f0
+// @f4 0x14013d9f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1957,7 +1957,7 @@ bool BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl(ManagedObject* 
     return true;
 }
 
-// @f4 0x14013da70
+// @f4 0x14013da70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1969,7 +1969,7 @@ bool BGSDestructibleObjectForm_lambda_36de2614_operator_call(void*, void* aHandl
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call
 
-// @f4 0x14013da90
+// @f4 0x14013da90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1982,7 +1982,7 @@ bool BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl
 
-// @f4 0x14013dac0
+// @f4 0x14013dac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2002,7 +2002,7 @@ bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, Mana
 }
 }   // namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call
 
-// @f4 0x14013db10
+// @f4 0x14013db10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2020,7 +2020,7 @@ bool BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl(ManagedObject* 
     return true;
 }
 
-// @f4 0x14013dbb0
+// @f4 0x14013dbb0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSExplosion {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -2064,7 +2064,7 @@ uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion(void* aP0, float aP1)
 }
 }   // namespace ns_BSTArray_Add_BGSExplosion
 
-// @f4 0x14013dc20
+// @f4 0x14013dc20  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -2085,7 +2085,7 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(PointerArray* arr
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode
 
-// @f4 0x14013dc80
+// @f4 0x14013dc80  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -2106,7 +2106,7 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(PointerArray* a
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage
 
-// @f4 0x14013dce0
+// @f4 0x14013dce0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -2127,7 +2127,7 @@ uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode(PointerArray* ar
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDebrisNode
 
-// @f4 0x14013de50
+// @f4 0x14013de50  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3 {
 extern float real_3f800000;
 extern const float real_3c23d70a;
@@ -2206,7 +2206,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3
 
-// @f4 0x14013def0
+// @f4 0x14013def0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm {
 bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
                    const unsigned long long* aKey, unsigned long long* aValue)
@@ -2235,7 +2235,7 @@ bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, Buck
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm
 
-// @f4 0x14013df60
+// @f4 0x14013df60  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160 {
 struct Node;
 struct Context;
@@ -2286,12 +2286,12 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160
 
-// @f4 0x14013e040
+// @f4 0x14013e040  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor {
 struct Guard{CRITICAL_SECTION* section;Guard* BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION*);};Guard* Guard::BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION* arLock){section=arLock;EnterCriticalSection(section);return this;}
 }   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor
 
-// @f4 0x14013e070
+// @f4 0x14013e070  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2305,7 +2305,7 @@ Obj* BSTArray_NiNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14013e0c0
+// @f4 0x14013e0c0  gamebryo/corelibs/nimain/nitmap.h:66
 namespace ns_NiTMap_ctor_BGSDestructibleObjectForm {
 class TESObjectREFR;
 template <uint32_t IndexBits, uint32_t AgeBits> class BSUntypedPointerHandle;
@@ -2357,7 +2357,7 @@ public:
 template class NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, uint32_t>;
 }   // namespace ns_NiTMap_ctor_BGSDestructibleObjectForm
 
-// @f4 0x14013e120
+// @f4 0x14013e120  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_ctor_BGSDestructibleObjectForm {
 struct HandleMapEntry;
 
@@ -2384,12 +2384,12 @@ HandleMap* NiTMapBase_ctor_BGSDestructibleObjectForm(HandleMap* map, uint32_t ui
 }
 }   // namespace ns_NiTMapBase_ctor_BGSDestructibleObjectForm
 
-// @f4 0x14013e190
+// @f4 0x14013e190  bscore/win32/bscriticalsection_win32.inl:23
 namespace ns_BSCriticalSection_ctor {
 struct BSCriticalSection:CRITICAL_SECTION{BSCriticalSection* BSCriticalSection_ctor();};BSCriticalSection* BSCriticalSection::BSCriticalSection_ctor(){InitializeCriticalSection(this);return this;}
 }   // namespace ns_BSCriticalSection_ctor
 
-// @f4 0x14013e1b0
+// @f4 0x14013e1b0  shared/formcomponents/BGSDestructibleObjectForm.h:69
 namespace ns_DestructibleObjectStage_ctor {
 extern void BSFixedString_ctor(BSFixedString *string);
 
@@ -2413,7 +2413,7 @@ CachedEntryState::CachedEntryState()
 }
 }   // namespace ns_DestructibleObjectStage_ctor
 
-// @f4 0x14013e220
+// @f4 0x14013e220  bscore/bsautolock.h:144
 namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor {
 struct LockOwner
 {
@@ -2428,7 +2428,7 @@ void BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor(LockOwner* owner)
 }
 }   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor
 
-// @f4 0x14013e240
+// @f4 0x14013e240  bscore/bsautolock.h:50
 namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_dtor {
 // Does nothing (an empty override or callback).
 void BSAutoLockDefaultPolicy_BSCriticalSection_dtor()
@@ -2436,7 +2436,7 @@ void BSAutoLockDefaultPolicy_BSCriticalSection_dtor()
 }
 }   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_dtor
 
-// @f4 0x14013e250
+// @f4 0x14013e250  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor {
 struct NiNode;  // NiNode
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2461,7 +2461,7 @@ void NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14013e2a0
+// @f4 0x14013e2a0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_dtor_uint {
 // NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint {
@@ -2489,7 +2489,7 @@ void DestroyNiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uns
 }
 }   // namespace ns_NiTMap_dtor_uint
 
-// @f4 0x14013e2e0
+// @f4 0x14013e2e0  gamebryo/corelibs/nimain/nitmapbase.inl:34
 namespace ns_NiTMapBase_dtor_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 extern "C" {
     void* NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
@@ -2511,7 +2511,7 @@ extern "C" void NiTMapBase_dtor_TESObjectREFR_uint(NiTMapBase* self)
 }
 }   // namespace ns_NiTMapBase_dtor_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x14013e310
+// @f4 0x14013e310  bscore/win32/bscriticalsection_win32.inl:38
 namespace ns_BSCriticalSection_dtor {
 extern void (*imp_DeleteCriticalSection)(void);
 
@@ -2531,7 +2531,7 @@ void* BGSObjectInstanceT_TESObjectWEAP_operator_assign(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14013e380
+// @f4 0x14013e380  gamebryo/corelibs/nimain/NiMatrix3.inl:633
 namespace ns_NiMatrix3_operator_mul_BGSDestructibleObjectForm {
 struct NiPoint4 {
     NiPoint4() {}
@@ -2756,7 +2756,7 @@ void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apAr
 }
 }   // namespace ns_DestructibleObjectStage_scalar_deleting_dtor
 
-// @f4 0x14013e6a0
+// @f4 0x14013e6a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add {
 struct NiNode;  // NiNode
 
@@ -2777,7 +2777,7 @@ uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x14013e700
+// @f4 0x14013e700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized {
 struct NiNode;  // NiNode
 
@@ -2795,7 +2795,7 @@ uint32_t NiNodePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14013e740
+// @f4 0x14013e740  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSExplosion {
 struct BSTTupleBGSExplosionFloat;  // BSTTuple<BGSExplosion*,float>
 class ScrapHeap;
@@ -2814,7 +2814,7 @@ uint32_t BSTTupleBGSExplosionFloatArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSExplosion
 
-// @f4 0x14013e780
+// @f4 0x14013e780  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_Allocate_uint {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t alignment, uint32_t flag);
@@ -2840,7 +2840,7 @@ extern "C" void* DFALL_Allocate(void* self)
 }
 }   // namespace ns_DFALL_Allocate_uint
 
-// @f4 0x14013e7d0
+// @f4 0x14013e7d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear {
 struct NiNode;  // NiNode
 
@@ -2861,13 +2861,13 @@ void NiNodePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14013e800
+// @f4 0x14013e800  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint()
 {
 }
 
-// @f4 0x14013e810
+// @f4 0x14013e810  shared/formcomponents/BGSDestructibleObjectForm.h:338
 namespace ns_BGSDestructibleObjectForm_CreateData {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2910,7 +2910,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_CreateData()
 }
 }   // namespace ns_BGSDestructibleObjectForm_CreateData
 
-// @f4 0x14013e890
+// @f4 0x14013e890  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_Deallocate_uint {
 class MemoryManager;
 
@@ -2930,7 +2930,7 @@ void DFALL_Deallocate_uint(void*, void* p)
 }
 }   // namespace ns_DFALL_Deallocate_uint
 
-// @f4 0x14013e8d0
+// @f4 0x14013e8d0  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_DeleteItem_uint {
 struct MemoryManager;
 struct AllocationOwner;
@@ -2957,7 +2957,7 @@ void NiTMap_DeleteItem_uint(AllocationOwner*, AllocationBlock* pkItem)
 }
 }   // namespace ns_NiTMap_DeleteItem_uint
 
-// @f4 0x14013e960
+// @f4 0x14013e960  bscore/BSTArray.inl:481
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt {
 // BSTArray_NiNode_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
@@ -2973,7 +2973,7 @@ uint64_t* Object::BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt
 
-// @f4 0x14013e970
+// @f4 0x14013e970  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence {
 struct Object;
 
@@ -2991,7 +2991,7 @@ void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence
 
-// @f4 0x14013e980
+// @f4 0x14013e980  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2 {
 struct HashTable {
     uint32_t unk00;
@@ -3021,7 +3021,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(T
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2
 
-// @f4 0x14013e9e0
+// @f4 0x14013e9e0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -3074,7 +3074,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence
 
-// @f4 0x14013eb60
+// @f4 0x14013eb60  gamebryo/corelibs/nimain/nitmapbase.inl:214
 namespace ns_NiTMapBase_GetNext_TESObjectREFR {
 // Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
 struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
@@ -3082,7 +3082,7 @@ struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned
 void Map::NiTMapBase_GetNext_TESObjectREFR(Node** pos,unsigned* key,unsigned* val){unsigned index;Node* current=*pos;*key=current->GetKey();*val=current->value;if(current->next){*pos=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*pos=current;return;}}*pos=0;}}
 }   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
 
-// @f4 0x14013ec10
+// @f4 0x14013ec10  gamebryo/corelibs/nianimation/NiControllerManager.inl:23
 namespace ns_NiControllerManager_GetSequenceByName {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -3130,7 +3130,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& kName)
 }
 }   // namespace ns_NiControllerManager_GetSequenceByName
 
-// @f4 0x14013ed10
+// @f4 0x14013ed10  gamebryo/corelibs/nimain/nitmapbase.inl:181
 namespace ns_NiTMapBase_IsKeysEqual_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 struct Self {
     int value;
@@ -3143,7 +3143,7 @@ bool NiTMapBase_IsKeysEqual_TESObjectREFR(void* self, Self* key1, Self* key2)
 }
 }   // namespace ns_NiTMapBase_IsKeysEqual_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x14013ed20
+// @f4 0x14013ed20  gamebryo/corelibs/nimain/nitmapbase.inl:171
 namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 struct HashTable {
     uint64_t m_flags;
@@ -3157,7 +3157,7 @@ uint32_t NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREF
 }
 }   // namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x14013ed30
+// @f4 0x14013ed30  bscore/bsautolock.h:44
 namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock {
 extern void (*imp_EnterCriticalSection)(void);
 
@@ -3168,7 +3168,7 @@ void BSAutoLockDefaultPolicy_BSCriticalSection_Lock(void)
 }
 }   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock
 
-// @f4 0x14013ed40
+// @f4 0x14013ed40  bscore/win32/bscriticalsection_win32.inl:47
 namespace ns_BSCriticalSection_Lock {
 extern void (*imp_EnterCriticalSection)(void);
 
@@ -3179,7 +3179,7 @@ void BSCriticalSection_Lock(void)
 }
 }   // namespace ns_BSCriticalSection_Lock
 
-// @f4 0x14013ed50
+// @f4 0x14013ed50  gamebryo/corelibs/nimain/nitmap.inl:26
 extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t alignment, uint32_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -3203,7 +3203,7 @@ extern "C" void* NiTMap_NewItem(void* self)
     return nullptr;
 }
 
-// @f4 0x14013ee70
+// @f4 0x14013ee70  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
@@ -3245,7 +3245,7 @@ void __thiscall PointerMap::RemoveAll()
 }
 }   // namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x14013ef20
+// @f4 0x14013ef20  gamebryo/corelibs/nimain/nitmapbase.inl:82
 namespace ns_NiTMapBase_RemoveAt_TESObjectREFR {
 struct MapKey{unsigned value;MapKey(const MapKey& k):value(k.value){}};
 struct RMapItem
@@ -3343,7 +3343,7 @@ bool RMapBase::NiTMapBase_RemoveAt_DFALL(const MapKey& key)
 }
 }   // namespace ns_NiTMapBase_RemoveAt_TESObjectREFR
 
-// @f4 0x14013f040
+// @f4 0x14013f040  shared/formcomponents/BGSDestructibleObjectForm.h:339
 namespace ns_BGSDestructibleObjectForm_RemoveData {
 struct MemoryManager;
 struct OwnedRecord;
@@ -3381,7 +3381,7 @@ void BGSDestructibleObjectForm::RemoveData()
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveData
 
-// @f4 0x14013f0e0
+// @f4 0x14013f0e0  gamebryo/corelibs/nimain/nitmapbase.inl:53
 namespace ns_NiTMapBase_SetAt_TESObjectREFR {
 struct Key {
     uint32_t id;
@@ -3428,7 +3428,7 @@ void HashMapBase::Insert(const Key* key, uint32_t val)
 }
 }   // namespace ns_NiTMapBase_SetAt_TESObjectREFR
 
-// @f4 0x14013f240
+// @f4 0x14013f240  gamebryo/corelibs/nimain/nitmapbase.inl:189
 namespace ns_NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
 // A 32-bit id (copied by its own constructor).
 struct NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id
@@ -3457,7 +3457,7 @@ void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHan
 }
 }   // namespace ns_NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
 
-// @f4 0x14013f250
+// @f4 0x14013f250  game/ai/combat/Explosion.h:332
 namespace ns_Explosion_SetWeaponSource {
 struct Explosion;
 
@@ -3476,7 +3476,7 @@ void Explosion::SetWeaponSource()
 }
 }   // namespace ns_Explosion_SetWeaponSource
 
-// @f4 0x14013f260
+// @f4 0x14013f260  gamebryo/corelibs/nimain/NiMatrix3.h:119
 #pragma push_macro("NDEBUG")
 namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm {
 #define NDEBUG
@@ -3518,7 +3518,7 @@ NiMatrix3 NiMatrix3::Transpose() const
 }   // namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x14013f2c0
+// @f4 0x14013f2c0  gamebryo/corelibs/nimain/NiMatrix3.inl:383
 extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
 
 
@@ -3547,7 +3547,7 @@ NiMatrix3& NiMatrix3::Transpose(NiMatrix3& arTrans) const
     return arTrans;
 }
 
-// @f4 0x1429aa960
+// @f4 0x1429aa960  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm();
@@ -3567,7 +3567,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDes
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm
 
-// @f4 0x1429aa990
+// @f4 0x1429aa990  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -3577,7 +3577,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm
 
-// @f4 0x1429aa9a0
+// @f4 0x1429aa9a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
@@ -3587,7 +3587,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm
 
-// @f4 0x1429aa9b0
+// @f4 0x1429aa9b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
@@ -3595,7 +3595,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDes
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm);
 }
 
-// @f4 0x1429aa9c0
+// @f4 0x1429aa9c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
@@ -3605,7 +3605,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructib
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm
 
-// @f4 0x1429aa9d0
+// @f4 0x1429aa9d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
@@ -3615,7 +3615,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructible
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm
 
-// @f4 0x1429aa9e0
+// @f4 0x1429aa9e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
@@ -3625,7 +3625,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObject
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm
 
-// @f4 0x1429aa9f0
+// @f4 0x1429aa9f0  bscore/bscoremath.h:47
 extern float DEG_1_BGSDestructibleObjectForm;
 extern float DEG_15_BGSDestructibleObjectForm;
 
@@ -3635,7 +3635,7 @@ void init_DEG_15_BGSDestructibleObjectForm()
     DEG_15_BGSDestructibleObjectForm = DEG_1_BGSDestructibleObjectForm * 15.0f;
 }
 
-// @f4 0x1429aaa10
+// @f4 0x1429aaa10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSDestructibleObjectForm {
 extern float DEG_TO_RAD_BGSDestructibleObjectForm;
 extern float DEG_1_BGSDestructibleObjectForm;
@@ -3646,7 +3646,7 @@ void init_DEG_1_BGSDestructibleObjectForm()
 }
 }   // namespace ns_init_DEG_1_BGSDestructibleObjectForm
 
-// @f4 0x1429aaa30
+// @f4 0x1429aaa30  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm {
 extern unsigned char EmptyIdentifierSC_BGSDestructibleObjectForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -3657,7 +3657,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm
 
-// @f4 0x1429aaa40
+// @f4 0x1429aaa40  shared/formcomponents/BGSDestructibleObjectForm.cpp:148
 namespace ns_init_Destructible_PreloadedModelLock {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -3676,7 +3676,7 @@ void init_Destructible_PreloadedModelLock()
 }
 }   // namespace ns_init_Destructible_PreloadedModelLock
 
-// @f4 0x1429aaa70
+// @f4 0x1429aaa70  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSDestructibleObjectForm;
 extern float fBS2HkScaleSC_BGSDestructibleObjectForm;
 
@@ -3686,7 +3686,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSDestructibleObjectForm()
     fBS2HkScaleSC_BGSDestructibleObjectForm = 1.0f / fHk2BSScaleSC_BGSDestructibleObjectForm;
 }
 
-// @f4 0x1429aaa90
+// @f4 0x1429aaa90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDestructibleObjectForm {
 extern float DEG_15_BGSDestructibleObjectForm;
 extern float fMaxAngleToConsiderForwardC_BGSDestructibleObjectForm;
@@ -3697,7 +3697,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDestructibleObjectFo
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDestructibleObjectForm
 
-// @f4 0x1429aaab0
+// @f4 0x1429aaab0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSDestructibleObjectForm {
 extern float DEG_1_BGSDestructibleObjectForm;
 extern float fSmallAngleS_BGSDestructibleObjectForm;
@@ -3708,7 +3708,7 @@ void init_Movement_Constants_fSmallAngleS_BGSDestructibleObjectForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSDestructibleObjectForm
 
-// @f4 0x1429aaad0
+// @f4 0x1429aaad0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDestructibleObjectForm {
 extern float DEG_1_BGSDestructibleObjectForm;
 extern float fSmallAngleSpeedS_BGSDestructibleObjectForm;
@@ -3719,7 +3719,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSDestructibleObjectForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDestructibleObjectForm
 
-// @f4 0x1429aaaf0
+// @f4 0x1429aaaf0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_BGSDestructibleObjectForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSDestructibleObjectForm;
@@ -3734,7 +3734,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSDestructibleObjectForm()
     vBS2HkScaleSC_m128_f32_2_BGSDestructibleObjectForm = v;
 }
 
-// @f4 0x1429aab20
+// @f4 0x1429aab20  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSDestructibleObjectForm {
 extern "C" float fHk2BSScaleSC_BGSDestructibleObjectForm;
 extern "C" float vHk2BSScaleSC_BGSDestructibleObjectForm;

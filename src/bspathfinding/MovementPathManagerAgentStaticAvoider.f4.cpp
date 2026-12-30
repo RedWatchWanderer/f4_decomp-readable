@@ -10,7 +10,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x14252ea00
+// @f4 0x14252ea00  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:315
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -188,7 +188,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(const BSTSm
     }
 }
 
-// @f4 0x142b3bcb0
+// @f4 0x142b3bcb0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:51
 class BSFixedString {
 public:
     const char* data;

@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/NiFrustum.h"
 
-// @f4 0x141bae200
+// @f4 0x141bae200  gamebryo/corelibs/nimain/NiFrustum.cpp:32
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t bOrtho) {
     fields[24] = bOrtho;
@@ -18,7 +18,7 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
     return fields;
 }
 
-// @f4 0x141bae220
+// @f4 0x141bae220  gamebryo/corelibs/nimain/NiFrustum.cpp:45
 
 NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float fLeft, float fRight, float fTop, float fBottom, float fNear, float fFar, bool bOrtho)
 {

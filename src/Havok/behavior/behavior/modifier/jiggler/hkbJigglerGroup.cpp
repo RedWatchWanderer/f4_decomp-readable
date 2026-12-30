@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141ee5850
+// @f4 0x141ee5850  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.cpp:46
 namespace ns_hkbJigglerGroup_dtor {
 struct hkbJigglerGroup;
 
@@ -53,7 +53,7 @@ void hkbJigglerGroup_dtor(hkbJigglerGroup* apArg1)
 }
 }   // namespace ns_hkbJigglerGroup_dtor
 
-// @f4 0x141ee58c0
+// @f4 0x141ee58c0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.cpp:50
 namespace ns_hkbJigglerGroup_collectBindables {
 struct hkbBindableCollector;
 struct hkbJigglerGroup;
@@ -90,7 +90,7 @@ void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollec
 }
 }   // namespace ns_hkbJigglerGroup_collectBindables
 
-// @f4 0x141ee5a10
+// @f4 0x141ee5a10  Havok/behavior/behavior/character/hkbBoneIndexArray.h:23
 namespace ns_hkbBoneIndexArray_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -120,7 +120,7 @@ void hkbBoneIndexArray_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBoneIndexArray_operator_new
 
-// @f4 0x141ee5a40
+// @f4 0x141ee5a40  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbBoneIndexArray_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141ee5a40)
 
@@ -178,7 +178,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkbBoneIndexArray_operator_assign
 
-// @f4 0x141ee5af0
+// @f4 0x141ee5af0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbBoneIndexArray_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

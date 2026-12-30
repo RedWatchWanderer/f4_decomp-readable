@@ -8,13 +8,13 @@
 #include "BSSpinLock.h"
 #include <atomic>
 
-// @f4 0x141dfffc0
+// @f4 0x141dfffc0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:68
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthknpBroadPhaseConfigLayer()
 {
 }
 
-// @f4 0x141dfffd0
+// @f4 0x141dfffd0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:143
 void hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(void* object);
 
 // Hands the object to hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag unless it is null.
@@ -25,7 +25,7 @@ void finishLoadedObjecthknpDefaultBroadPhaseConfig(void* object)
     }
 }
 
-// @f4 0x141dffff0
+// @f4 0x141dffff0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:149
 namespace ns_cleanupLoadedObjecthknpDefaultBroadPhaseConfig {
 struct hknpDefaultBroadPhaseConfig
 {
@@ -41,7 +41,7 @@ void hknpDefaultBroadPhaseConfig::cleanupLoadedObjecthknpDefaultBroadPhaseConfig
 }
 }   // namespace ns_cleanupLoadedObjecthknpDefaultBroadPhaseConfig
 
-// @f4 0x141e00000
+// @f4 0x141e00000  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:153
 namespace ns_getVtablehknpDefaultBroadPhaseConfig {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -60,7 +60,7 @@ void* getVtablehknpDefaultBroadPhaseConfig()
 }
 }   // namespace ns_getVtablehknpDefaultBroadPhaseConfig
 
-// @f4 0x142b0db70
+// @f4 0x142b0db70  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:102
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpBroadPhaseConfigClass[];
 
@@ -71,7 +71,7 @@ void init_hknpBroadPhaseConfigClass()
     hkClass_ctor(hknpBroadPhaseConfigClass, "hknpBroadPhaseConfig", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0dbd0
+// @f4 0x142b0dbd0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:58
 extern const char hknpBroadPhaseConfig_LayerClass_Members[];
 extern unsigned char hknpBroadPhaseConfigLayerClass[];
 
@@ -82,7 +82,7 @@ void init_hknpBroadPhaseConfigLayerClass()
     hkClass_ctor(hknpBroadPhaseConfigLayerClass, "hknpBroadPhaseConfigLayer", 0, 8, 0, 0, 0, 0, hknpBroadPhaseConfig_LayerClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0dc30
+// @f4 0x142b0dc30  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:133
 extern unsigned char hknpDefaultBroadPhaseConfig_Members[];
 extern unsigned char hknpDefaultBroadPhaseConfigClass[];
 extern unsigned char hknpBroadPhaseConfigClass[];
@@ -94,7 +94,7 @@ void init_hknpDefaultBroadPhaseConfigClass()
     hkClass_ctor(hknpDefaultBroadPhaseConfigClass, "hknpDefaultBroadPhaseConfig", hknpBroadPhaseConfigClass, 48, 0, 0, 0, 0, hknpDefaultBroadPhaseConfig_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0dca0
+// @f4 0x142b0dca0  Havok/physics/physics/classes/reflections/hknpBroadPhaseConfigReflection.cpp:175
 extern const char* hknpDefaultBroadPhaseConfigTypeInfo;
 extern const char* hknpDefaultBroadPhaseConfigTypeInfo_m_scopedName;
 extern void* hknpDefaultBroadPhaseConfigTypeInfo_m_finishLoadedObjectFunction;

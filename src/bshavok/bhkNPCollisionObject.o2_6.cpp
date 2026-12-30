@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141d807d0
+// @f4 0x141d807d0  bshavok/bhkNPCollisionObject.cpp:860
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

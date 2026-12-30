@@ -6,7 +6,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x1423c8e20
+// @f4 0x1423c8e20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:564
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_AS3Constructor {
 // src: PC_PDB_2019 0x1423c8e20 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, member, method, enumerator and parameter names, layouts, virtual slots, base
@@ -486,7 +486,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_AS3Constructor
 
-// @f4 0x1423cd540
+// @f4 0x1423cd540  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:281
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_clone {
 namespace Scaleform {
 namespace GFx {
@@ -598,7 +598,7 @@ void Matrix3D::clone(SPtr<Matrix3D>& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_clone
 
-// @f4 0x1423cd690
+// @f4 0x1423cd690  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:126
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_clone {
 // src: PC_PDB_2019 0x1423cd690 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -818,7 +818,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_clone
 
-// @f4 0x1423cd8a0
+// @f4 0x1423cd8a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:221
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_clone {
 // src: PC_PDB_2019 0x1423cd8a0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -1036,7 +1036,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_clone
 
-// @f4 0x1423cd9b0
+// @f4 0x1423cd9b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:183
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone {
 // src: PC_PDB_2019 0x1423cd9b0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -1254,7 +1254,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_clone
 
-// @f4 0x1423cdb70
+// @f4 0x1423cdb70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:76
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr {
 // src: PC_PDB_2019 0x1423cdb70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
@@ -1567,7 +1567,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr
 
-// @f4 0x1423ce2b0
+// @f4 0x1423ce2b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:110
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr {
 // src: PC_PDB_2019 0x1423ce2b0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
@@ -1905,7 +1905,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr
 
-// @f4 0x1423ce6f0
+// @f4 0x1423ce6f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:143
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr {
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void*);
@@ -2021,7 +2021,7 @@ void Transform::concatenatedMatrixGet(SPtr<Matrix>& result) {
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr
 
-// @f4 0x1423d1770
+// @f4 0x1423d1770  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:290
 #pragma push_macro("SF_DEGTORAD")
 #pragma push_macro("SF_MATH_PI")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr {
@@ -2569,7 +2569,7 @@ void Transform::perspectiveProjectionGet(SPtr<PerspectiveProjection>& result)
 #pragma pop_macro("SF_DEGTORAD")
 #pragma pop_macro("SF_MATH_PI")
 
-// @f4 0x1423d1d70
+// @f4 0x1423d1d70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:354
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr {
 // src: PC_PDB_2019 0x1423d1d70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, base classes, template arguments)
@@ -3000,7 +3000,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr
 
-// @f4 0x1423d20f0
+// @f4 0x1423d20f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:362
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt {
 // src: PC_PDB_2019 0x1423d20f0 (function name, parameter names, locals posd, upd and m)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
@@ -3536,7 +3536,7 @@ void Matrix3D::pointAt(const Value& result, Vector3D* pos, Vector3D* at, Vector3
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_pointAt
 
-// @f4 0x1423d25c0
+// @f4 0x1423d25c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr {
 namespace Scaleform {
 class StringDataPtr {
@@ -3656,7 +3656,7 @@ void Matrix3D::positionGet(SPtr<Vector3D>& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr
 
-// @f4 0x1423d28b0
+// @f4 0x1423d28b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:383
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend {
 // src: PC_PDB_2019 0x1423d28b0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and local names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -3879,7 +3879,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_prepend
 
-// @f4 0x1423d4000
+// @f4 0x1423d4000  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:144
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr {
 // src: PC_PDB_2019 0x1423d4000 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
@@ -4297,7 +4297,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr
 
-// @f4 0x1423d6f10
+// @f4 0x1423d6f10  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:444
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_union {
 // src: PC_PDB_2019 0x1423d6f10 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)

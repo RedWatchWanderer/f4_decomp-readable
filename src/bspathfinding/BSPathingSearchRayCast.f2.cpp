@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <float.h>
 
-// @f4 0x142556ae0
+// @f4 0x142556ae0  bspathfinding/BSPathingSearchRayCast.cpp:363
 // src: PC_PDB_2019 0x142556ae0
 struct NiPoint3 { float x,y,z;
     NiPoint3(float a,float b,float c):x(a),y(b),z(c) {}

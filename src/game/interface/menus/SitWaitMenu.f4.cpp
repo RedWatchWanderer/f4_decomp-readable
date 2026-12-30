@@ -17,7 +17,7 @@
 #include "types/UIMessageQueue.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412afd00
+// @f4 0x1412afd00  game/interface/menus/SitWaitMenu.cpp:44
 namespace ns_SitWaitMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -225,7 +225,7 @@ SitWaitMenu::SitWaitMenu(const UIMessage&)
 }
 }   // namespace ns_SitWaitMenu_ctor
 
-// @f4 0x1412b0130
+// @f4 0x1412b0130  game/interface/menus/SitWaitMenu.cpp:115
 namespace ns_SitWaitMenu_OnEnterFurniture {
 class BGSDefaultObjectManager;
 class PlayerCharacter;

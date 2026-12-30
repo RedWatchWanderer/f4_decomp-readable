@@ -6,7 +6,7 @@
 #include <math.h>
 #include "shared/hkbEventBase.h"
 
-// @f4 0x14171dca0
+// @f4 0x14171dca0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:180
 // src: PC_PDB_2019 0x14171dca0
 
 class hkMonitorStream;

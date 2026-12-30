@@ -37,7 +37,7 @@
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x141257720
+// @f4 0x141257720  game/interface/menus/BookMenu.cpp:201
 namespace ns_BookMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -259,7 +259,7 @@ BookMenu::BookMenu(const UIMessage&)
 }
 }   // namespace ns_BookMenu_ctor
 
-// @f4 0x1412585a0
+// @f4 0x1412585a0  game/interface/menus/BookMenu.cpp:794
 #pragma push_macro("SF_INLINE")
 namespace ns_BookMenu_SetButtonVisibility {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -439,7 +439,7 @@ void BookMenu::SetButtonVisibility(int aiPrev, int aiTake, int aiNext)
 }   // namespace ns_BookMenu_SetButtonVisibility
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x141258680
+// @f4 0x141258680  game/interface/menus/BookMenu.cpp:720
 namespace ns_BookMenu_OpenBookMenu {
 template <class T, int N, class Pol> class BSStringT {
 public:
@@ -576,7 +576,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
 }
 }   // namespace ns_BookMenu_OpenBookMenu
 
-// @f4 0x141258a60
+// @f4 0x141258a60  game/interface/menus/BookMenu.cpp:558
 #pragma push_macro("SF_INLINE")
 namespace ns_BookMenu_SetBookText {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -855,7 +855,7 @@ void BookMenu::SetBookText()
 }   // namespace ns_BookMenu_SetBookText
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x141258d00
+// @f4 0x141258d00  game/interface/menus/BookMenu.cpp:500
 #pragma push_macro("SF_INLINE")
 namespace ns_BookMenu_AnimatePageFlip {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1112,7 +1112,7 @@ void BookMenu::AnimatePageFlip(bool abNextPage)
 }   // namespace ns_BookMenu_AnimatePageFlip
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x141258e90
+// @f4 0x141258e90  game/interface/menus/BookMenu.cpp:608
 namespace ns_BookMenu_PrepareBookText {
 namespace BSStringPool { class Entry; }
 
@@ -1315,7 +1315,7 @@ void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength
 }
 }   // namespace ns_BookMenu_PrepareBookText
 
-// @f4 0x141259250
+// @f4 0x141259250  game/interface/menus/BookMenu.cpp:228
 namespace ns_BookMenu_LoadBook {
 struct NiPoint3 {
     float x, y, z;
@@ -1513,7 +1513,7 @@ void BookMenu::LoadBook() {
 }
 }   // namespace ns_BookMenu_LoadBook
 
-// @f4 0x141259ec0
+// @f4 0x141259ec0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1549,7 +1549,7 @@ uint32_t BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::Add()
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Add
 
-// @f4 0x14125a030
+// @f4 0x14125a030  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1624,14 +1624,14 @@ IMenu* TMenuFactory<BookMenu, &g_pBookMenuName>::CreateMenu(UIMessage& arMessage
 }
 }   // namespace ns_TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu
 
-// @f4 0x142ac6840
+// @f4 0x142ac6840  game/interface/menus/BookMenu.cpp:79
 namespace ns_init_fBookMenuLightDimmerVal {
 // src: PC_PDB_2019 0x142ac6840: fBookMenuLightDimmerVal. One definition, two functions: its dynamic initializer 0x142ac6840 and its atexit
 // destructor 0x142bf05f0.
 SettingT<INISettingCollection> fBookMenuLightDimmerVal("fBookMenuLightDimmerVal:Interface", 1.33f);
 }   // namespace ns_init_fBookMenuLightDimmerVal
 
-// @f4 0x142ac6c30
+// @f4 0x142ac6c30  game/interface/menus/BookMenu.cpp:64
 namespace ns_init_fBookPosWidthPercentage {
 // src: PC_PDB_2019 0x142ac6c30: fBookPosWidthPercentage. One definition, two functions: its dynamic initializer 0x142ac6c30 and its atexit
 // destructor 0x142bf0830.

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412b96c0
+// @f4 0x1412b96c0  game/interface/UIMessageData.cpp:82
 struct Object2;
 struct UIMessageQueue;
 

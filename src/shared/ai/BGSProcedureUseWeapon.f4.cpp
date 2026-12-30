@@ -17,7 +17,7 @@
 #include "types/BGSProcedureTravelExecState.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140711700
+// @f4 0x140711700  shared/ai/BGSProcedureUseWeapon.cpp:1448
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
@@ -287,7 +287,7 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_CleanUp
 
-// @f4 0x140712b20
+// @f4 0x140712b20  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -336,7 +336,7 @@ int BGSProcedureUseWeapon_lambda_4a9527d0_operator_call(Closure* apThis, int, co
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call
 
-// @f4 0x140713010
+// @f4 0x140713010  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0 {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -497,7 +497,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0
 
-// @f4 0x140713ae0
+// @f4 0x140713ae0  bssystem/bstcreatefactory.h:110
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 

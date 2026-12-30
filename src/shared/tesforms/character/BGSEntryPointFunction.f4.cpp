@@ -11,7 +11,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
 
-// @f4 0x140561be0
+// @f4 0x140561be0  shared/tesforms/character/BGSEntryPointFunction.cpp:404
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
 class ScrapHeap;
 class TESObjectREFR;
@@ -423,7 +423,7 @@ void BGSEntryPointFunction::AddLeveledListToTargetFunction(TESObjectREFR* apPerk
 }
 }   // namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction
 
-// @f4 0x140561f20
+// @f4 0x140561f20  shared/tesforms/character/BGSEntryPointFunction.cpp:452
 namespace ns_BGSEntryPointFunction_SetBooleanGraphVariableFunction {
 // src: PC_PDB_2019 0x140561f20
 // Perk entry point "set boolean graph variable": sets the variable named by the entry's text to true on the
@@ -503,7 +503,7 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
 }
 }   // namespace ns_BGSEntryPointFunction_SetBooleanGraphVariableFunction
 
-// @f4 0x140562800
+// @f4 0x140562800  shared/tesforms/character/BGSEntryPointFunction.cpp:888
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl {
 extern __declspec(thread) int etMemContextS;
 
@@ -548,7 +548,7 @@ bool BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBoo
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl
 
-// @f4 0x140563000
+// @f4 0x140563000  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor {
 extern __declspec(thread) uint32_t etMemContextS;
 

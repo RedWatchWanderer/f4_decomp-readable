@@ -13,7 +13,7 @@
 #include "types/BSUtilities.h"
 #include "types/BShkNonTransformController.h"
 
-// @f4 0x1416e6880
+// @f4 0x1416e6880  bsanimation/BShkNonTransformController.cpp:100
 namespace ns_BShkNonTransformController_ConstructionInfo_ParseName {
 class BShkNonTransformController {
 public:
@@ -71,7 +71,7 @@ void BShkNonTransformController::ConstructionInfo::ParseName()
 }
 }   // namespace ns_BShkNonTransformController_ConstructionInfo_ParseName
 
-// @f4 0x1416e6990
+// @f4 0x1416e6990  bsanimation/BShkNonTransformController.cpp:177
 bool BSStringUtilities_FindStrippedEnds(const char* text, size_t* start, size_t* end);
 
 // Copies a string into a local buffer, trims it and copies the trimmed text out when it fits.
@@ -104,7 +104,7 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
     return result;
 }
 
-// @f4 0x1416e6a60
+// @f4 0x1416e6a60  bsanimation/BShkNonTransformController.cpp:55
 namespace ns_BShkNonTransformController_Create_hkStringPtr {
 class NiAVObject;
 struct ConstructionInfo
@@ -165,7 +165,7 @@ BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* 
 }
 }   // namespace ns_BShkNonTransformController_Create_hkStringPtr
 
-// @f4 0x1416e6b30
+// @f4 0x1416e6b30  bsanimation/BShkNonTransformController.cpp:68
 namespace ns_BShkNonTransformController_Create_ConstructionInfo {
 struct ConstructionInfo
 {
@@ -219,7 +219,7 @@ BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(C
 }
 }   // namespace ns_BShkNonTransformController_Create_ConstructionInfo
 
-// @f4 0x1416e6bd0
+// @f4 0x1416e6bd0  bsanimation/BShkNonTransformController.cpp:35
 
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
@@ -263,7 +263,7 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     return *(int64_t *)(self + 0x10) != 0;
 }
 
-// @f4 0x1416e6c50
+// @f4 0x1416e6c50  bscore/BSTScatterTable.h:342
 struct Resource;
 struct ResourceKey;
 
@@ -312,7 +312,7 @@ bool ResourceTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStr
     return present;
 }
 
-// @f4 0x1416e6ce0
+// @f4 0x1416e6ce0  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -329,7 +329,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x1416e6d30
+// @f4 0x1416e6d30  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -357,7 +357,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
     return res;
 }
 
-// @f4 0x1416e6d90
+// @f4 0x1416e6d90  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -400,7 +400,7 @@ bool ScatterTableGet(Table* table, const uint64_t& aKey, void*& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BShkNonTransformController
 
-// @f4 0x1416e6e30
+// @f4 0x1416e6e30  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_BShkNonTransformController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 

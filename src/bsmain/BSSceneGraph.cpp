@@ -35,7 +35,7 @@
 #include "types/BSSceneGraph.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x141cde650
+// @f4 0x141cde650  bsmain/BSSceneGraph.cpp:100
 namespace ns_BSSceneGraph_dtor {
 struct BSSceneGraph;
 struct NiCamera;
@@ -137,7 +137,7 @@ void BSSceneGraph_dtor(BSSceneGraph* apArg1)
 }
 }   // namespace ns_BSSceneGraph_dtor
 
-// @f4 0x141cde720
+// @f4 0x141cde720  bsmain/BSSceneGraph.cpp:116
 namespace ns_BSSceneGraph_SetCameraScene {
 class NiRTTI; class NiNode; class NiSwitchNode; class NiTriStrips; class NiTriBasedGeom; class NiTriShape; class NiParticles;
 class NiParticleSystem; class NiLight; class bhkNiCollisionObject; class bhkBlendCollisionObject;
@@ -214,7 +214,7 @@ void BSSceneGraph::SetCameraScene()
 }
 }   // namespace ns_BSSceneGraph_SetCameraScene
 
-// @f4 0x141cde7b0
+// @f4 0x141cde7b0  bsmain/BSSceneGraph.cpp:137
 extern float real_46a00000;
 extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
@@ -229,7 +229,7 @@ float BSSceneGraph_GetFarDistance(BSSceneGraph* object)
     return (BSSceneGraph_fNoLODFarDistanceMax_uValue_str - BSSceneGraph_fNoLODFarDistanceMin_uValue_str) * BSSceneGraph_fNoLODFarDistancePct_uValue_str + BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 }
 
-// @f4 0x141cde7f0
+// @f4 0x141cde7f0  bsmain/BSSceneGraph.cpp:156
 extern float BSSceneGraph_fNearDistance_uValue_str;
 
 float BSSceneGraph_GetNearDistance()
@@ -285,7 +285,7 @@ NiVisibleArray* NiVisibleArray_scalar_deleting_dtor(NiVisibleArray* owner, uint3
 }
 }   // namespace ns_NiVisibleArray_scalar_deleting_dtor
 
-// @f4 0x141cdea70
+// @f4 0x141cdea70  bsmain/BSSceneGraph.h:52
 namespace ns_BSSceneGraph_GetRTTI {
 class NiRTTI;
 class BSSceneGraph;
@@ -298,7 +298,7 @@ const NiRTTI* BSSceneGraph_GetRTTI(const BSSceneGraph*)
 }
 }   // namespace ns_BSSceneGraph_GetRTTI
 
-// @f4 0x142af5260
+// @f4 0x142af5260  bsmain/BSSceneGraph.cpp:38
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSceneGraph_ms_RTTI;

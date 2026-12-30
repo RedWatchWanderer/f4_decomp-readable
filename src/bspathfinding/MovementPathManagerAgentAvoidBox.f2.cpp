@@ -6,7 +6,7 @@
 #include <DirectXMath.h>
 #include "NiAVObject.h"
 
-// @f4 0x14254d4d0
+// @f4 0x14254d4d0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:460
 namespace ns_IsClosedDoorOnPath_ValidateDoorBetweenPoints {
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

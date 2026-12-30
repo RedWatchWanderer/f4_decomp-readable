@@ -10,7 +10,7 @@
 #include "types/CombatAIFormulas.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14123f570
+// @f4 0x14123f570  game/ai/combat/CombatAIFormulas_Ranged.cpp:132
 namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult {
 // Tuning constants and bounds used by the ranged offensive multiplier.
 extern const float real_3f800000;
@@ -45,7 +45,7 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedModifiedOffensiveMult
 
-// @f4 0x14123f6b0
+// @f4 0x14123f6b0  game/ai/combat/CombatAIFormulas_Ranged.cpp:171
 
 
 namespace BSRandom {
@@ -77,7 +77,7 @@ float CombatAIFormulas::CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTar
     return BSRandom::Float(fCombatRangedBowAttackHoldTimeAbsoluteMin_uValue_str, lerped);
 }
 
-// @f4 0x141240b20
+// @f4 0x141240b20  game/ai/combat/CombatAIFormulas_Ranged.cpp:446
 namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call {
 // Stand-ins for the owner and its collaborators (Q5 flagged until include/ has them).
 struct Node {
@@ -110,7 +110,7 @@ int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* arEquipp
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call
 
-// @f4 0x141240e60
+// @f4 0x141240e60  game/ai/AIProcess.h:1453
 namespace ns_CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call {
 struct Actor;
 

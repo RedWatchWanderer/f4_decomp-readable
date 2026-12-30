@@ -16,7 +16,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSSafeSleep.h"
 
-// @f4 0x14285fa50
+// @f4 0x14285fa50  bsshader/BSMaterialManager.cpp:88
 namespace ns_BSMaterialManager_ctor {
 class BSMaterialManager;
 extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
@@ -55,7 +55,7 @@ BSMaterialManager::BSMaterialManager()
 }
 }   // namespace ns_BSMaterialManager_ctor
 
-// @f4 0x14285fae0
+// @f4 0x14285fae0  bsshader/BSMaterialManager.cpp:97
 extern unsigned char bActive;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
@@ -65,7 +65,7 @@ void BSMaterialManager_dtor()
     BSTSingletonSDMBase_pinstanceS_BSMaterialManager = 0;
 }
 
-// @f4 0x14285fb00
+// @f4 0x14285fb00  bsshader/BSMaterialManager.cpp:119
 namespace ns_BSMaterialManager_RegisterMaterial {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -279,7 +279,7 @@ BSShaderMaterial *BSMaterialManager::RegisterMaterial(BSShaderMaterial *apMateri
 }
 }   // namespace ns_BSMaterialManager_RegisterMaterial
 
-// @f4 0x14285ffa0
+// @f4 0x14285ffa0  bsshader/BSMaterialManager.cpp:289
 namespace ns_BSMaterialManager_UnregisterMaterial {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 template <class T> struct BSTAtomicValue {
@@ -366,7 +366,7 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
 }
 }   // namespace ns_BSMaterialManager_UnregisterMaterial
 
-// @f4 0x1428600e0
+// @f4 0x1428600e0  bsshader/BSMaterialManager.cpp:35
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -410,7 +410,7 @@ void AcquireRead(volatile long* lock, uint32_t* spin)
     }
 }
 
-// @f4 0x142860190
+// @f4 0x142860190  bsshader/BSMaterialManager.cpp:57
 namespace ns_AcquireWrite {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -451,7 +451,7 @@ void AcquireWrite(BSTAtomicValue<volatile long>& aCtrl, BSSafeSleep& aSleeper)
 }
 }   // namespace ns_AcquireWrite
 
-// @f4 0x142860210
+// @f4 0x142860210  bsshader/BSMaterialManager.cpp:64
 namespace ns_TryPromoteToWriteOrReleaseRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 

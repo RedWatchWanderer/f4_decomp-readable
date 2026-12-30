@@ -6,7 +6,7 @@
 #include "BSReadWriteLock.h"
 #include "types/BGSInventoryItem.h"
 
-// @f4 0x1402e8810
+// @f4 0x1402e8810  shared/tesforms/objects/BGSConstructibleObject.cpp:503
 namespace ns_ListHasItem {
 class TESBoundObject;
 class BGSInventoryList;
@@ -197,7 +197,7 @@ bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
 }
 }   // namespace ns_ListHasItem
 
-// @f4 0x1402e9a00
+// @f4 0x1402e9a00  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSConstructibleObject, 143, 63, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 143 (0x8f); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -273,7 +273,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSConstructib
 template void ConcreteFormFactory<BGSConstructibleObject, 143>::ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_dtor
 
-// @f4 0x1402ea4f0
+// @f4 0x1402ea4f0  shared/tesforms/character/BGSKeyword.h:422
 namespace ns_BGSTypedKeywordValueArray_9_LoadData {
 class TESFile {
 public:

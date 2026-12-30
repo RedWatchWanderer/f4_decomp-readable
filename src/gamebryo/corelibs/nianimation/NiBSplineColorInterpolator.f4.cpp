@@ -6,7 +6,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c36310
+// @f4 0x141c36310  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:142
 namespace ns_NiBSplineColorInterpolator_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiBSplineColorInterpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -15,7 +15,7 @@ struct NiBSplineColorInterpolator:Ctor_NiBSplineInterpolator_ctor{NiColorA color
 NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateClone(Clone& kCloning){Tag tag(0x74);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBSplineColorInterpolator),0,false);NiBSplineColorInterpolator* result=memory?new(memory)NiBSplineColorInterpolator:0;NiBSplineInterpolator_CopyMembers(result,&kCloning);result->color=color;result->handle=handle;return result;}
 }   // namespace ns_NiBSplineColorInterpolator_CreateClone
 
-// @f4 0x141c365a0
+// @f4 0x141c365a0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:158
 namespace ns_NiBSplineColorInterpolator_CreateObject {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];

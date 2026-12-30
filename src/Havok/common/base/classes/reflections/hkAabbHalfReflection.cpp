@@ -3,12 +3,12 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141ab49f0
+// @f4 0x141ab49f0  Havok/common/base/classes/reflections/hkAabbHalfReflection.cpp:65
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkAabbHalf() {
 }
 
-// @f4 0x142aea510
+// @f4 0x142aea510  Havok/common/base/classes/reflections/hkAabbHalfReflection.cpp:55
 extern unsigned char hkAabbHalfClass_Members[];
 extern unsigned char hkAabbHalfClass[];
 

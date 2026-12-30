@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcb370
+// @f4 0x141fcb370  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.cpp:16
 namespace ns_hkbDetectCloseToGroundModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcb370
 
@@ -47,7 +47,7 @@ hkReferencedObject* hkbDetectCloseToGroundModifier::createInternalState() {
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_createInternalState
 
-// @f4 0x141fcb3c0
+// @f4 0x141fcb3c0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.cpp:21
 namespace ns_hkbDetectCloseToGroundModifier_getInternalState {
 // hkbDetectCloseToGroundModifier, virtual slot 17: copies the modifier's
 // one-byte setting at +0x78 into the output record's byte at +0x10.
@@ -71,7 +71,7 @@ void hkbDetectCloseToGroundModifier::getInternalState(hkbDetectCloseToGroundModi
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_getInternalState
 
-// @f4 0x141fcb3d0
+// @f4 0x141fcb3d0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.cpp:28
 namespace ns_hkbDetectCloseToGroundModifier_setInternalState {
 // hkbDetectCloseToGroundModifier: loads the modifier's one-byte setting at 0x78 from the record's byte at +0x10.
 struct hkbDetectCloseToGroundModifierRecord
@@ -94,7 +94,7 @@ void hkbDetectCloseToGroundModifier::setInternalState(const hkbDetectCloseToGrou
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_setInternalState
 
-// @f4 0x141fcb3e0
+// @f4 0x141fcb3e0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -112,7 +112,7 @@ Object* hkbDetectCloseToGroundModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcb400
+// @f4 0x141fcb400  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.h:24
 namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

@@ -10,7 +10,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ParentSpaceNode.h"
 
-// @f4 0x140780160
+// @f4 0x140780160  shared/pathfinding/pathing/TeleportPath.cpp:62
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

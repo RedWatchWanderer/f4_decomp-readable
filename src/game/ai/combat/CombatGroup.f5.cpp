@@ -50,7 +50,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/CombatGroupDetectionListener.h"
 
-// @f4 0x141025c00
+// @f4 0x141025c00  game/ai/combat/CombatGroup.cpp:682
 namespace ns_CombatGroup_Update {
 
 
@@ -185,7 +185,7 @@ void CombatGroup::Update()
 }
 }   // namespace ns_CombatGroup_Update
 
-// @f4 0x141029750
+// @f4 0x141029750  game/ai/combat/CombatGroup.cpp:2411
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NDEBUG")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -359,7 +359,7 @@ BSPathingAvoidNodeArray* CombatGroup::CreateMovementAvoidNodeArray(Actor* apActo
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141029d90
+// @f4 0x141029d90  game/ai/combat/CombatGroup.cpp:2503
 namespace ns_CombatGroup_FindMemberNearLocation {
 
 template <int IndexBits, int AgeBits>
@@ -487,7 +487,7 @@ Actor* CombatGroup::FindMemberNearLocation(const BGSWorldLocation& arWorldLoc, f
 }
 }   // namespace ns_CombatGroup_FindMemberNearLocation
 
-// @f4 0x14102a3e0
+// @f4 0x14102a3e0  game/ai/combat/CombatGroup.cpp:2673
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -737,7 +737,7 @@ bool CombatGroup::CheckMemberTargetIntersection() const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14102adb0
+// @f4 0x14102adb0  game/ai/combat/CombatGroup.cpp:2809
 namespace ns_CombatGroup_ComputeMemberBoundingBox {
 extern "C" {
 extern const float real_7f7fffff;
@@ -870,7 +870,7 @@ void CombatGroup::ComputeMemberBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
 }
 }   // namespace ns_CombatGroup_ComputeMemberBoundingBox
 
-// @f4 0x14102c0c0
+// @f4 0x14102c0c0  game/ai/combat/CombatGroup.cpp:3162
 namespace ns_CombatGroup_StartSearch {
 class Actor;
 
@@ -1131,7 +1131,7 @@ void CombatGroup::StartSearch()
 }
 }   // namespace ns_CombatGroup_StartSearch
 
-// @f4 0x14102c540
+// @f4 0x14102c540  game/ai/combat/CombatGroup.cpp:3259
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1743,7 +1743,7 @@ void CombatGroup::ComputeSearchArea()
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x14102d5a0
+// @f4 0x14102d5a0  game/ai/combat/CombatGroup.cpp:3459
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_InvestigatedSearchLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1905,7 +1905,7 @@ void CombatGroup::InvestigatedSearchLocation(const BGSWorldLocation& arLocation)
 }   // namespace ns_CombatGroup_InvestigatedSearchLocation
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141030e60
+// @f4 0x141030e60  game/ai/combat/CombatGroup.cpp:3910
 namespace ns_CombatGroup_UpdateMembers {
 // src: PC_PDB_2019 0x141030e60   CombatGroup::UpdateMembers
 
@@ -2155,7 +2155,7 @@ void CombatGroup::UpdateMembers()
 }
 }   // namespace ns_CombatGroup_UpdateMembers
 
-// @f4 0x141034b00
+// @f4 0x141034b00  game/ai/combat/CombatMathUtilities.inl:19
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

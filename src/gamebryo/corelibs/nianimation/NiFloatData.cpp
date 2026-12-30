@@ -7,7 +7,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/VirtualObject.h"
 
-// @f4 0x141c1d250
+// @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
 class NiBinaryStream {
 public:
@@ -70,7 +70,7 @@ void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
 }
 }   // namespace ns_NiFloatData_LoadBinary
 
-// @f4 0x141c1d320
+// @f4 0x141c1d320  gamebryo/corelibs/nianimation/NiFloatData.cpp:136
 void NiObject_LinkObject();
 
 void NiFloatData_LinkObject(void)
@@ -79,7 +79,7 @@ void NiFloatData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1d330
+// @f4 0x141c1d330  gamebryo/corelibs/nianimation/NiFloatData.cpp:141
 void NiObject_RegisterStreamables();
 
 void NiFloatData_RegisterStreamables(void)
@@ -88,7 +88,7 @@ void NiFloatData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c1d340
+// @f4 0x141c1d340  gamebryo/corelibs/nianimation/NiFloatData.cpp:146
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -155,7 +155,7 @@ void SaveBinary(NiFloatDataSaveView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141c1d3f0
+// @f4 0x141c1d3f0  gamebryo/corelibs/nianimation/NiFloatData.cpp:164
 // src: modding community (Gamebryo NiAnimationKey: keys of one type compared through a per-type function)
 struct NiFloatDataKey;
 typedef bool (*NiFloatDataKeyEqual)(const NiFloatDataKey& key, const NiFloatDataKey& other);
@@ -200,7 +200,7 @@ bool IsEqual(NiFloatDataView* data, NiFloatDataView* other)
     return true;
 }
 
-// @f4 0x141c1d5a0
+// @f4 0x141c1d5a0  gamebryo/corelibs/nianimation/NiFloatData.cpp:36
 class NiFloatData;
 class NiFloatKey;
 namespace NiAnimationKey {
@@ -241,7 +241,7 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
     return;
 }
 
-// @f4 0x141c1d640
+// @f4 0x141c1d640  gamebryo/corelibs/nianimation/NiFloatData.cpp:51
 namespace ns_NiFloatData_SetAnim {
 // NiFloatData_SetAnim: conditionally initializes fields at +0x10, +0x18, +0x20, +0x24.
 // If any of rdx, r8d, r9d is zero, zero all four fields; otherwise set them from the args.
@@ -277,7 +277,7 @@ void NiFloatData::SetAnim(uint64_t pkKeys, uint32_t uiNumKeys, uint32_t eType)
 }
 }   // namespace ns_NiFloatData_SetAnim
 
-// @f4 0x141c1d690
+// @f4 0x141c1d690  gamebryo/corelibs/nianimation/NiFloatData.cpp:69
 // A released-entry queue: a count, a slot word and a flags word.
 struct ReleaseQueue
 {
@@ -305,7 +305,7 @@ void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float first, fl
     }
 }
 
-// @f4 0x141c1d6e0
+// @f4 0x141c1d6e0  gamebryo/corelibs/nianimation/NiFloatData.cpp:80
 namespace ns_NiFloatData_GetSequenceData {
 struct NiRefObject;
 struct NiFloatData;
@@ -413,7 +413,7 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, Object3* apA
 }
 }   // namespace ns_NiFloatData_GetSequenceData
 
-// @f4 0x141c1d810
+// @f4 0x141c1d810  gamebryo/corelibs/nianimation/NiFloatData.cpp:105
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatData_CreateObject();
 
@@ -423,7 +423,7 @@ void CreateNS_NiFloatData_Create(void)
     return;
 }
 
-// @f4 0x141c1d820
+// @f4 0x141c1d820  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType {
 struct NiBinaryStream
 {
@@ -443,7 +443,7 @@ void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pVa
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
-// @f4 0x141c1d840
+// @f4 0x141c1d840  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream141c1d840 {
     typedef size_t (*Transfer)(PositionTrackingStream141c1d840*, void*, size_t);
 
@@ -458,7 +458,7 @@ void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* stream, void*
     stream->position += transferred;
 }
 
-// @f4 0x141c1d860
+// @f4 0x141c1d860  gamebryo/corelibs/nimain/NiStream.inl:42
 struct Stream
 {
 	virtual void F0();
@@ -477,7 +477,7 @@ void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* apValue)
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x141c1d890
+// @f4 0x141c1d890  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType {
 struct NiStream
 {
@@ -493,7 +493,7 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 }
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
 
-// @f4 0x141c1d900
+// @f4 0x141c1d900  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -510,7 +510,7 @@ OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRe
     return destination;
 }
 
-// @f4 0x142af0a20
+// @f4 0x142af0a20  gamebryo/corelibs/nianimation/NiFloatData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatData_ms_RTTI;

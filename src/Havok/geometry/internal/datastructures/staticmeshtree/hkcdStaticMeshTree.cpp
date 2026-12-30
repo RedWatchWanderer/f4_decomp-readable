@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x14186f230
+// @f4 0x14186f230  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:155
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset {
 struct hkMemoryAllocator {
     virtual void f0() {}
@@ -53,7 +53,7 @@ void Connectivity::hkcdStaticMeshTreeBase_Connectivity_reset()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset
 
-// @f4 0x14186f310
+// @f4 0x14186f310  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:173
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_link {
 template <typename T>
 struct hkArray {
@@ -159,7 +159,7 @@ hkcdStaticMeshTreeBase::Edge hkcdStaticMeshTreeBase::Connectivity::link(const Ed
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Connectivity_link
 
-// @f4 0x14186f520
+// @f4 0x14186f520  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:68
 // src: PC_PDB_2019 0x14186f520  hkcdStaticMeshTreeBase::hkcdStaticMeshTreeBase(hkFinishLoadedObjectFlag f)
 struct hkcdStaticMeshTreeBase_ctor
 {
@@ -170,7 +170,7 @@ hkcdStaticMeshTreeBase_ctor::hkcdStaticMeshTreeBase_ctor()
 {
 }
 
-// @f4 0x14186f530
+// @f4 0x14186f530  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:72
 namespace ns_hkcdStaticMeshTreeBase_initializeFilter {
 namespace hkcdStaticTree
 {
@@ -275,7 +275,7 @@ void hkcdStaticMeshTreeBase::initializeFilter(hkArray<unsigned int, hkContainerH
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_initializeFilter
 
-// @f4 0x14186f6a0
+// @f4 0x14186f6a0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:100
 namespace ns_hkcdStaticMeshTreeBase_setKeyFilter {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and template
 // arguments of the stand-in types; template parameter names are ours)
@@ -503,7 +503,7 @@ void hkcdStaticMeshTreeBase::setKeyFilter(hkArray<unsigned int, hkContainerHeapA
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_setKeyFilter
 
-// @f4 0x14186f7e0
+// @f4 0x14186f7e0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:112
 namespace ns_hkcdStaticMeshTreeBase_getKeyFilter {
 // src: PC_PDB_2019 0x14186f7e0
 
@@ -594,7 +594,7 @@ bool hkcdStaticMeshTreeBase::getKeyFilter(const hkArray<unsigned int, hkContaine
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_getKeyFilter
 
-// @f4 0x14186f8f0
+// @f4 0x14186f8f0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:123
 namespace ns_hkcdStaticMeshTreeBase_setSectionFilter {
 template<class T, class A>
 class hkArray
@@ -636,7 +636,7 @@ void hkcdStaticMeshTreeBase::setSectionFilter(hkArray<unsigned int, hkContainerH
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_setSectionFilter
 
-// @f4 0x14186f980
+// @f4 0x14186f980  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:135
 namespace ns_hkcdStaticMeshTreeBase_getSectionFilter {
 class hkArray
 {
@@ -668,7 +668,7 @@ bool hkcdStaticMeshTreeBase::getSectionFilter(const hkArray& filter, int section
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_getSectionFilter
 
-// @f4 0x14186faa0
+// @f4 0x14186faa0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:349
 namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_Tree {
 // hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(const hkcdStaticMeshTreeBase&, const NodeContext&, unsigned int*)
 // src: PC_PDB_2019 0x14186faa0 (function and parameter names)
@@ -815,7 +815,7 @@ bool hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(const h
 }
 }   // namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_Tree
 
-// @f4 0x142ae1f30
+// @f4 0x142ae1f30  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:22
 extern __m128 hkcdStaticMeshTreeBase_s_zeroDistance;
 
 // Static initializer: all four lanes of the vector constant hold 0.0001f.

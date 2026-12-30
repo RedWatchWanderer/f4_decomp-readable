@@ -17,7 +17,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/ActorCause.h"
 
-// @f4 0x140b19080
+// @f4 0x140b19080  game/interface/menus/ExamineMenu.cpp:4164
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_ScrapCurrentItem {
 #define BSTARRAY_SPECIAL_MEMBERS

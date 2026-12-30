@@ -8,7 +8,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/CombatCoverEdgeSegment.h"
 
-// @f4 0x141004ef0
+// @f4 0x141004ef0  game/ai/combat/CombatCoverMap.cpp:645
 namespace ns_CombatCoverMap_FindCoverReservations {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();

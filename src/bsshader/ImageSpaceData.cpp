@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14284c680
+// @f4 0x14284c680  bsshader/ImageSpaceData.cpp:26
 namespace ns_ImageSpaceBaseData_ctor {
 #pragma pack(push, 1)
 struct ImageSpaceBaseData
@@ -52,7 +52,7 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 }
 }   // namespace ns_ImageSpaceBaseData_ctor
 
-// @f4 0x14284c700
+// @f4 0x14284c700  bsshader/ImageSpaceData.cpp:118
 namespace ns_ImageSpaceBaseData_WeightedAdd {
 struct Object2
 {
@@ -136,7 +136,7 @@ void ImageSpaceBaseData_WeightedAdd(Object2* aOp1AndDest, ImageSpaceBaseData* aO
 }
 }   // namespace ns_ImageSpaceBaseData_WeightedAdd
 
-// @f4 0x14284c8d0
+// @f4 0x14284c8d0  bsshader/ImageSpaceData.cpp:151
 struct ImageSpaceBaseData {
   struct HDR {
     float eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale;
@@ -200,7 +200,7 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &result, const ImageSpaceBaseDa
     result.dofData[i] = remaining * from.dofData[i] + fraction * to.dofData[i];
 }
 
-// @f4 0x14284cb20
+// @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 172) = 0;
@@ -213,7 +213,7 @@ void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
 }
 
-// @f4 0x14284cb60
+// @f4 0x14284cb60  bsshader/ImageSpaceData.cpp:170
 namespace ns_ImageSpaceData_SetBaseData {
 struct ImageSpaceBaseData {
     uint32_t values[22];
@@ -254,7 +254,7 @@ void ImageSpaceData::ImageSpaceData_SetBaseData(const ImageSpaceBaseData& apBase
 }
 }   // namespace ns_ImageSpaceData_SetBaseData
 
-// @f4 0x14284cd30
+// @f4 0x14284cd30  bsshader/ImageSpaceData.cpp:255
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct BlendParameters
@@ -292,7 +292,7 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
     etMemContextS = previousContext;
 }
 
-// @f4 0x14284cf90
+// @f4 0x14284cf90  bsshader/ImageSpaceData.cpp:292
 struct Src {
     float f00;
     float f04;

@@ -16,7 +16,7 @@
 #include "TESObjectREFR.h"
 #include "types/TESModel.h"
 
-// @f4 0x14015fd20
+// @f4 0x14015fd20  shared/formcomponents/TESModel.cpp:67
 namespace ns_TESModel_ctor {
 
 struct TESModel
@@ -37,7 +37,7 @@ TESModel* TESModel_ctor(TESModel* apThis)
 }
 }   // namespace ns_TESModel_ctor
 
-// @f4 0x14015fd60
+// @f4 0x14015fd60  shared/formcomponents/TESModel.cpp:95
 namespace ns_TESModel_dtor {
 // src: RTTI - the two addresses this stores into the object's first word are, by the
 // executable's own symbols, ??_7TESModel@@6B@ and ??_7BaseFormComponent@@6B@, and the function
@@ -90,7 +90,7 @@ void TESModel_dtor(TESModel* model)
 }
 }   // namespace ns_TESModel_dtor
 
-// @f4 0x14015fda0
+// @f4 0x14015fda0  shared/formcomponents/TESModel.cpp:72
 namespace ns_TESModel_InitializeDataComponent {
 namespace BSResource
 {
@@ -153,7 +153,7 @@ void TESModel::InitializeDataComponent()
 }
 }   // namespace ns_TESModel_InitializeDataComponent
 
-// @f4 0x14015fe50
+// @f4 0x14015fe50  shared/formcomponents/TESModel.cpp:103
 namespace ns_TESModel_ClearDataComponent {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
@@ -215,7 +215,7 @@ void TESModel::ClearDataComponent()
 }
 }   // namespace ns_TESModel_ClearDataComponent
 
-// @f4 0x14015ff70
+// @f4 0x14015ff70  shared/formcomponents/TESModel.cpp:542
 namespace ns_TESModel_CopyComponent {
 
 // Form component naming a model file.  src: RTTI
@@ -242,7 +242,7 @@ void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_TESModel_CopyComponent
 
-// @f4 0x14015ffd0
+// @f4 0x14015ffd0  shared/formcomponents/TESModel.cpp:345
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
@@ -254,7 +254,7 @@ uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
     return static_cast<uint32_t>(value2);
 }
 
-// @f4 0x140160010
+// @f4 0x140160010  shared/formcomponents/TESModel.cpp:122
 namespace ns_TESModel_SetModel {
 
 struct TESModel
@@ -292,7 +292,7 @@ void TESModel_SetModel(TESModel* model, const char* apModel)
 }
 }   // namespace ns_TESModel_SetModel
 
-// @f4 0x140160060
+// @f4 0x140160060  shared/formcomponents/TESModel.cpp:133
 namespace ns_TESModel_GetDistantModelName {
 struct TESModel;
 typedef const char* (*GetModelPath)(const TESModel* model);
@@ -318,7 +318,7 @@ void TESModel::GetDistantModelName(char* apModelName)
 }
 }   // namespace ns_TESModel_GetDistantModelName
 
-// @f4 0x1401601e0
+// @f4 0x1401601e0  shared/formcomponents/TESModel.cpp:409
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
 
 extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
@@ -330,7 +330,7 @@ extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
     TESModel_LoadModelChildDataChunkIntoArrays(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, arg);
 }
 
-// @f4 0x140160230
+// @f4 0x140160230  shared/formcomponents/TESModel.cpp:498
 namespace ns_TESModel_LoadModelChildDataChunkIntoArrays_BSTArray {
 // src: PC_PDB_2019 0x140160230
 namespace BSResource {
@@ -372,7 +372,7 @@ void TESModel::LoadModelChildDataChunkIntoArrays(
 }
 }   // namespace ns_TESModel_LoadModelChildDataChunkIntoArrays_BSTArray
 
-// @f4 0x140160560
+// @f4 0x140160560  shared/formcomponents/TESModel.cpp:586
 namespace ns_TESModel_GetModelLength {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t BSFixedString_QLength(uint64_t);
@@ -397,7 +397,7 @@ uint64_t TESModel_GetModelLength(uint64_t apObj)
 }
 }   // namespace ns_TESModel_GetModelLength
 
-// @f4 0x1401605e0
+// @f4 0x1401605e0  shared/formcomponents/TESModel.cpp:602
 namespace ns_TESModel_GetModel_TESForm {
 struct TESForm {
     virtual void v00();
@@ -445,7 +445,7 @@ const char* TESModel_GetModel_TESForm(TESForm* apObj)
 }
 }   // namespace ns_TESModel_GetModel_TESForm
 
-// @f4 0x140160680
+// @f4 0x140160680  shared/formcomponents/TESModel.cpp:146
 namespace ns_TESModel_GetDistantModelName_TESForm {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t TESModel_GetDistantModelName(uint64_t, uint64_t);
@@ -464,7 +464,7 @@ void TESModel_GetDistantModelName_TESForm(uint64_t apModelName, uint64_t apForm)
 }
 }   // namespace ns_TESModel_GetDistantModelName_TESForm
 
-// @f4 0x1401606d0
+// @f4 0x1401606d0  shared/formcomponents/TESModel.cpp:157
 namespace ns_TESModel_GetFacebonesModelAvailability {
 // src: PC_PDB_2019 0x1401606d0
 // Shared/FormComponents/TESModel.cpp
@@ -580,7 +580,7 @@ bool TESModel::GetFacebonesModelAvailability()
 }
 }   // namespace ns_TESModel_GetFacebonesModelAvailability
 
-// @f4 0x140160810
+// @f4 0x140160810  shared/formcomponents/TESModel.cpp:1436
 namespace ns_TESModel_QueueAddons {
 class ResourceBatch {
 public:
@@ -700,7 +700,7 @@ void TESModel_QueueAddons(const TESModel& list, QueuedFile* apParent, uint32_t a
 }
 }   // namespace ns_TESModel_QueueAddons
 
-// @f4 0x140160b60
+// @f4 0x140160b60  shared/formcomponents/TESModel.cpp:1492
 namespace ns_TESModel_QueueMaterials {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -777,7 +777,7 @@ void TESModel::QueueMaterials(BuildContext* arQueuedTask)
 }
 }   // namespace ns_TESModel_QueueMaterials
 
-// @f4 0x140160db0
+// @f4 0x140160db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESModel_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -793,7 +793,7 @@ bool TESModel_lambda_3917b636_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_TESModel_lambda_3917b636_operator_call
 
-// @f4 0x140160e00
+// @f4 0x140160e00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -813,7 +813,7 @@ bool TESModel_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_TESModel_lambda_4b841932_operator_call
 
-// @f4 0x140160e60
+// @f4 0x140160e60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESModel_lambda_0bac997d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -829,7 +829,7 @@ bool TESModel_lambda_0bac997d_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_TESModel_lambda_0bac997d_operator_call
 
-// @f4 0x140160ee0
+// @f4 0x140160ee0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -843,7 +843,7 @@ bool TESModel_lambda_96c63bcd_operator_call(const uint32_t& key, void* const& it
     return false;
 }
 
-// @f4 0x140160f70
+// @f4 0x140160f70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModel_lambda_dc785359_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -863,7 +863,7 @@ bool TESModel_lambda_dc785359_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_TESModel_lambda_dc785359_operator_call
 
-// @f4 0x140160fc0
+// @f4 0x140160fc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModel_lambda_dc785359_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -883,7 +883,7 @@ bool TESModel_lambda_dc785359_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESModel_lambda_dc785359_helper_func_cdecl
 
-// @f4 0x140161040
+// @f4 0x140161040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModel_lambda_cb1b9868_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -895,7 +895,7 @@ bool TESModel_lambda_cb1b9868_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESModel_lambda_cb1b9868_operator_call
 
-// @f4 0x140161060
+// @f4 0x140161060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModel_lambda_cb1b9868_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -908,7 +908,7 @@ bool TESModel_lambda_cb1b9868_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESModel_lambda_cb1b9868_helper_func_cdecl
 
-// @f4 0x140161090
+// @f4 0x140161090  bscore/bstarrayalg.h:162
 #pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
 namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator {
 #ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
@@ -942,7 +942,7 @@ void AllocateSufficient_unsigned_int_BSScrapArrayAllocator(ScrapArray* arArray, 
 }   // namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator
 #pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
 
-// @f4 0x1401610d0
+// @f4 0x1401610d0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_unsigned_int_BSTArrayHeapAllocator {
 struct WordArrayStorage {
     uint32_t* data;
@@ -969,7 +969,7 @@ extern "C" void AllocateSufficient_unsigned_int_BSTArrayHeapAllocator(WordArray*
 }
 }   // namespace ns_AllocateSufficient_unsigned_int_BSTArrayHeapAllocator
 
-// @f4 0x140161110
+// @f4 0x140161110  bscore/bstarrayalg.h:162
 #pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
 namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator {
 #ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
@@ -1003,7 +1003,7 @@ void AllocateSufficient_BSResource_ID_BSScrapArrayAllocator(ScrapArray* arArray,
 }   // namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator
 #pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
 
-// @f4 0x140161150
+// @f4 0x140161150  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator {
 struct BSTArrayBase {
     struct IAllocatorFunctor {
@@ -1038,7 +1038,7 @@ extern "C" void AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator(HeapArray
 }
 }   // namespace ns_AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator
 
-// @f4 0x140161830
+// @f4 0x140161830  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSResource_ID_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1064,7 +1064,7 @@ Cls* Cls::BSScrapArray_BSResource_ID_ctor()
 }
 }   // namespace ns_BSScrapArray_BSResource_ID_ctor
 
-// @f4 0x140161860
+// @f4 0x140161860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1114,7 +1114,7 @@ void BSResource_IDArrayScrap::BSScrapArray_BSResource_ID_dtor()
 }
 }   // namespace ns_BSScrapArray_BSResource_ID_dtor
 
-// @f4 0x1401618f0
+// @f4 0x1401618f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1170,7 +1170,7 @@ void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x1401619e0
+// @f4 0x1401619e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add {
 // BSResource::ID
 struct ID {
@@ -1205,7 +1205,7 @@ uint32_t BSResource_IDArrayScrap::Add(const ID& aValue)
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add
 
-// @f4 0x140161a60
+// @f4 0x140161a60  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel {
 // BSResource::ID
 struct ID {
@@ -1239,7 +1239,7 @@ uint32_t BSResource_IDArray::Add(const ID& aValue)
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel
 
-// @f4 0x140161ae0
+// @f4 0x140161ae0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized {
 struct BSResource_ID;  // BSResource::ID
 class ScrapHeap;
@@ -1258,7 +1258,7 @@ uint32_t BSResource_IDArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140161b20
+// @f4 0x140161b20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized {
 struct BSResource_ID;  // BSResource::ID
 
@@ -1276,7 +1276,7 @@ uint32_t BSResource_IDArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140161b60
+// @f4 0x140161b60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1302,7 +1302,7 @@ void NiCamera::BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear
 
-// @f4 0x140161c00
+// @f4 0x140161c00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -1322,7 +1322,7 @@ void Array::BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t ai
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140161c40
+// @f4 0x140161c40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -1342,7 +1342,7 @@ void Array::BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize(uint32_t a
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140161c80
+// @f4 0x140161c80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1361,7 +1361,7 @@ void Array::BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t a
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1429ac870
+// @f4 0x1429ac870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel;
 void* atexit_atonexit(void*);
@@ -1371,7 +1371,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel
 
-// @f4 0x1429ac880
+// @f4 0x1429ac880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel;
 void* atexit_atonexit(void*);
@@ -1381,7 +1381,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel
 
-// @f4 0x1429ac890
+// @f4 0x1429ac890  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel;
 void* atexit_atonexit(void*);
 
@@ -1389,7 +1389,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel);
 }
 
-// @f4 0x1429ac8a0
+// @f4 0x1429ac8a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

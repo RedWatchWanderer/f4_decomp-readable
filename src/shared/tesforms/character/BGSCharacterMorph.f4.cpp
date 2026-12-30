@@ -9,7 +9,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 
-// @f4 0x1402a3480
+// @f4 0x1402a3480  shared/tesforms/character/BGSCharacterMorph.cpp:141
 // BGSCharacterMorph::FacialBoneRegion::AddBone (0x1402a3480): gives a bone a min/max transform entry in the region
 // unless it already has one.
 

@@ -13,7 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c6f230
+// @f4 0x141c6f230  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:208
 namespace ns_NiPSysDragModifier_IsEqual {
 // NiPSysDragModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the drag object, drag axis, percentage, range and falloff are the same.
@@ -44,7 +44,7 @@ bool NiPSysDragModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* pk
 }
 }   // namespace ns_NiPSysDragModifier_IsEqual
 
-// @f4 0x141c6f420
+// @f4 0x141c6f420  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:46
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -215,7 +215,7 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af3240
+// @f4 0x142af3240  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier;
@@ -231,7 +231,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysDragModifier = result;
 }
 
-// @f4 0x142af3260
+// @f4 0x142af3260  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

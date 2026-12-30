@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142937ca0
+// @f4 0x142937ca0  VC/crt_bld/self_64_amd64/crt/src/pesect.c:86
 extern "C" void* FindPESection(void* pImageBase, uint64_t rva)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(pImageBase);
@@ -25,7 +25,7 @@ extern "C" void* FindPESection(void* pImageBase, uint64_t rva)
     return nullptr;
 }
 
-// @f4 0x142937cf0
+// @f4 0x142937cf0  VC/crt_bld/self_64_amd64/crt/src/pesect.c:143
 extern "C" uint8_t lambda_1472f570_operator_call_helper[];
 extern "C" int _ValidateImageBase(void *);
 extern "C" uint64_t _FindPESection(void *, uint64_t);
@@ -51,7 +51,7 @@ uint32_t IsNonwritableInCurrentImage(uint8_t *pTarget)
   }
 }
 
-// @f4 0x142937d40
+// @f4 0x142937d40  VC/crt_bld/self_64_amd64/crt/src/pesect.c:38
 // True when the image at base is a valid PE32+ image (MZ, PE and optional-header magic 0x20b).
 int ValidateImageBase(const char* pImageBase)
 {

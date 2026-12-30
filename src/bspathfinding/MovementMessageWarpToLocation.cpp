@@ -11,7 +11,7 @@
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142535720
+// @f4 0x142535720  bspathfinding/MovementMessageWarpToLocation.cpp:32
 namespace ns_MovementMessageWarpToLocation_ctor {
 // src: PC_PDB_2019 0x142535720
 
@@ -49,7 +49,7 @@ MovementMessageWarpToLocation::MovementMessageWarpToLocation()
 }
 }   // namespace ns_MovementMessageWarpToLocation_ctor
 
-// @f4 0x142535780
+// @f4 0x142535780  bspathfinding/MovementMessageWarpToLocation.cpp:43
 namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation {
 struct Header
 {
@@ -88,7 +88,7 @@ MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* arLocation, c
 }
 }   // namespace ns_MovementMessageWarpToLocation_ctor_BSPathingLocation
 
-// @f4 0x1425357d0
+// @f4 0x1425357d0  bspathfinding/MovementMessageWarpToLocation.cpp:49
 namespace ns_MovementMessageWarpToLocation_dtor {
 
 struct MovementMessageWarpToLocation
@@ -109,7 +109,7 @@ void MovementMessageWarpToLocation_dtor(MovementMessageWarpToLocation* apThis)
 }
 }   // namespace ns_MovementMessageWarpToLocation_dtor
 
-// @f4 0x142535800
+// @f4 0x142535800  bspathfinding/MovementMessageWarpToLocation.cpp:56
 namespace ns_MovementMessageWarpToLocation_GetType {
 extern uint32_t icrc_MovementMessageWarpToLocation;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeId, const char* name, uint32_t flags, uint32_t version);
@@ -125,7 +125,7 @@ uint32_t MovementMessageWarpToLocation_GetType()
 }
 }   // namespace ns_MovementMessageWarpToLocation_GetType
 
-// @f4 0x142535840
+// @f4 0x142535840  bspathfinding/MovementMessageWarpToLocation.cpp:64
 extern int icrc_MovementMessageWarpToLocation;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -138,7 +138,7 @@ int MovementMessageWarpToLocation_GetClassType()
     return icrc_MovementMessageWarpToLocation;
 }
 
-// @f4 0x142535880
+// @f4 0x142535880  bspathfinding/MovementMessageWarpToLocation.cpp:75
 uint64_t BSPathingLocation_Write(uint64_t);
 class DispatchInterface_24 {
 public:
@@ -167,7 +167,7 @@ uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(value9);
 }
 
-// @f4 0x1425358e0
+// @f4 0x1425358e0  bspathfinding/MovementMessageWarpToLocation.cpp:84
 uint64_t BSPathingLocation_Read(uint64_t);
 class DispatchInterface_23 {
 public:
@@ -193,7 +193,7 @@ uint64_t MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_47*>(arStream)->Invoke(self + 0x48);
 }
 
-// @f4 0x142535940
+// @f4 0x142535940  bspathfinding/MovementMessageWarpToLocation.cpp:93
 namespace ns_MovementMessageWarpToLocation_FixupNumericID {
 class MovementMessageWarpToLocation;
 
@@ -202,7 +202,7 @@ void MovementMessageWarpToLocation_FixupNumericID(MovementMessageWarpToLocation*
 }
 }   // namespace ns_MovementMessageWarpToLocation_FixupNumericID
 
-// @f4 0x142535950
+// @f4 0x142535950  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToLocation {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -271,7 +271,7 @@ AutoRegisterCreator<MovementMessageWarpToLocation, BSTSmartPointerPathingFactory
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToLocation
 
-// @f4 0x1425359a0
+// @f4 0x1425359a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToLocation {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -323,7 +323,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation, MovementMes
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToLocation
 
-// @f4 0x1425359f0
+// @f4 0x1425359f0  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToLocation {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToLocation;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToLocation;
@@ -521,7 +521,7 @@ void* MovementMessageWarpToLocation_scalar_deleting_dtor(void** self, uint32_t f
     return self;
 }
 
-// @f4 0x142535cb0
+// @f4 0x142535cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create {
 struct MsgWarp {
     void* vtable;
@@ -564,7 +564,7 @@ void* BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create()
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Create
 
-// @f4 0x142535d40
+// @f4 0x142535d40  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -578,7 +578,7 @@ void BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy(voi
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c4b0
+// @f4 0x142b3c4b0  bspathfinding/MovementMessageWarpToLocation.cpp:24
 extern int icrc_MovementMessageWarpToLocation;
 extern unsigned char autoRegisterMovementMessageWarpToLocation[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);

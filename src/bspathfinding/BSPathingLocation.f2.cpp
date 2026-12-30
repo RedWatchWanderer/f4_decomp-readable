@@ -8,7 +8,7 @@
 #include "shared/FindTriangleForLocationFilter.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x142489490
+// @f4 0x142489490  bspathfinding/BSPathingLocation.cpp:1375
 namespace ns_BSPathingLocation_GetNavMeshZRange {
 extern const float BSNavmeshTriangle_fMinHeightS;
 struct NiPoint3 {
@@ -86,7 +86,7 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float
 }
 }   // namespace ns_BSPathingLocation_GetNavMeshZRange
 
-// @f4 0x142489ab0
+// @f4 0x142489ab0  bspathfinding/BSPathingLocation.cpp:606
 namespace ns_BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter {
 class NiPoint3 {
 public:
@@ -296,7 +296,7 @@ bool BSPathingLocation::ResolveNavMeshInfo(
 }
 }   // namespace ns_BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
 
-// @f4 0x14248b3f0
+// @f4 0x14248b3f0  bspathfinding/BSPathingLocation.cpp:285
 namespace ns_BSPathingLocation_SetupData_FindTriangleForLocationFilter {
 // src: PC_PDB_2019 0x14248b3f0
 

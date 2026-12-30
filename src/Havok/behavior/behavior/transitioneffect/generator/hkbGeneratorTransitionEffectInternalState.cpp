@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "fields/hkbGeneratorTransitionEffect.h"
 
-// @f4 0x1419be8c0
+// @f4 0x1419be8c0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.cpp:16
 namespace ns_hkbGeneratorTransitionEffect_createInternalState {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* hkbGeneratorTransitionEffectInternalState_vftable;
@@ -48,7 +48,7 @@ void* hkbGeneratorTransitionEffect_createInternalState()
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_createInternalState
 
-// @f4 0x1419be910
+// @f4 0x1419be910  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.cpp:21
 void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition;
@@ -64,7 +64,7 @@ void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internal
   return;
 }
 
-// @f4 0x1419be980
+// @f4 0x1419be980  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.cpp:37
 void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition = *(uint32_t *)(internalStateIn + 0x10);
@@ -80,7 +80,7 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internal
   return;
 }
 
-// @f4 0x1419be9f0
+// @f4 0x1419be9f0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:26
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor {
 struct hkbGeneratorTransitionEffectInternalState;
 
@@ -118,7 +118,7 @@ void* hkbGeneratorTransitionEffectInternalState_dtor(hkbGeneratorTransitionEffec
 }
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_dtor
 
-// @f4 0x1419bea20
+// @f4 0x1419bea20  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:24
 namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -148,7 +148,7 @@ void hkbGeneratorTransitionEffectInternalState_operator_new(unsigned long long n
 }
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new
 
-// @f4 0x1419bea50
+// @f4 0x1419bea50  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

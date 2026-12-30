@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x141b405a0
+// @f4 0x141b405a0  gamebryo/corelibs/nisystem/NiFile.cpp:35
 namespace ns_NiFile_GetFile {
 extern void (*NiFile_ms_pfnFileCreateFunc)(void);
 
@@ -17,7 +17,7 @@ void NiFile_GetFile(void)
 }
 }   // namespace ns_NiFile_GetFile
 
-// @f4 0x141b405b0
+// @f4 0x141b405b0  gamebryo/corelibs/nisystem/NiFile.cpp:48
 namespace ns_NiFile_SetFileCreateFunc {
 void NiFile_DefaultFileCreateFunc();
 
@@ -33,7 +33,7 @@ void NiFile_SetFileCreateFunc(void (*pfnFunc)())
 }
 }   // namespace ns_NiFile_SetFileCreateFunc
 
-// @f4 0x141b405d0
+// @f4 0x141b405d0  gamebryo/corelibs/nisystem/NiFile.cpp:54
 namespace ns_NiFile_Access {
 extern void (*NiFile_ms_pfnFileAccessFunc)(void);
 
@@ -44,7 +44,7 @@ void NiFile_Access(void)
 }
 }   // namespace ns_NiFile_Access
 
-// @f4 0x141b405e0
+// @f4 0x141b405e0  gamebryo/corelibs/nisystem/NiFile.cpp:67
 void NiFile_DefaultFileAccessFunc(); // the default handler
 extern void (*NiFile_ms_pfnFileAccessFunc)(); // the installed handler
 
@@ -56,7 +56,7 @@ void NiFile_SetFileAccessFunc(void (*handler)())
     NiFile_ms_pfnFileAccessFunc = handler;
 }
 
-// @f4 0x141b40600
+// @f4 0x141b40600  gamebryo/corelibs/nisystem/NiFile.cpp:83
 namespace ns_NiFile_CreateDirectoryA {
 extern void (*NiFile_ms_pfnCreateDirFunc)(void);
 
@@ -67,7 +67,7 @@ void NiFile_CreateDirectoryA(void)
 }
 }   // namespace ns_NiFile_CreateDirectoryA
 
-// @f4 0x141b40610
+// @f4 0x141b40610  gamebryo/corelibs/nisystem/NiFile.cpp:94
 namespace ns_NiFile_DirectoryExists {
 extern void (*NiFile_ms_pfnDirExistsFunc)(void);
 
@@ -78,7 +78,7 @@ void NiFile_DirectoryExists(void)
 }
 }   // namespace ns_NiFile_DirectoryExists
 
-// @f4 0x141b40620
+// @f4 0x141b40620  gamebryo/corelibs/nisystem/NiFile.cpp:88
 namespace ns_NiFile_SetCreateDirectoryFunc {
 extern "C" {
     extern void* NiFile_ms_pfnCreateDirFunc;
@@ -98,7 +98,7 @@ void NiFile_SetCreateDirectoryFunc(void* pfnFunc)
 }
 }   // namespace ns_NiFile_SetCreateDirectoryFunc
 
-// @f4 0x141b40640
+// @f4 0x141b40640  gamebryo/corelibs/nisystem/NiFile.cpp:99
 extern "C" {
     extern void* NiFile_ms_pfnDirExistsFunc;
     extern void NiFile_DefaultDirectoryExistsFunc();
@@ -116,7 +116,7 @@ void NiFile_SetDirectoryExistsFunc(void* obj)
     NiFile_ms_pfnDirExistsFunc = result;
 }
 
-// @f4 0x141b40660
+// @f4 0x141b40660  gamebryo/corelibs/nisystem/NiFile.cpp:105
 namespace ns_NiFile_CreateDirectoryRecursive {
 extern bool (*NiFile_ms_pfnDirExistsFunc)(const char*);
 extern bool (*NiFile_ms_pfnCreateDirFunc)(const char*);
@@ -147,7 +147,7 @@ bool NiFile_CreateDirectoryRecursive(const char* pcFullPath)
 }
 }   // namespace ns_NiFile_CreateDirectoryRecursive
 
-// @f4 0x141b407b0
+// @f4 0x141b407b0  gamebryo/corelibs/nisystem/NiFile.cpp:73
 namespace ns_NiFile_operator_cast_bool {
 struct UnkObject {
     uint64_t unk00;
@@ -168,7 +168,7 @@ unsigned int NiFile_operator_cast_bool(UnkObject* self) {
 }
 }   // namespace ns_NiFile_operator_cast_bool
 
-// @f4 0x141b407c0
+// @f4 0x141b407c0  gamebryo/corelibs/nisystem/NiFile.cpp:78
 namespace ns_NiFile_Seek {
 extern unsigned int NiFile_ms_iSeekCur;
 
@@ -191,7 +191,7 @@ void* NiFile_Seek(NiFile* target, void* iNumBytes)
 }
 }   // namespace ns_NiFile_Seek
 
-// @f4 0x141b407e0
+// @f4 0x141b407e0  gamebryo/corelibs/nisystem/NiFile.cpp:202
 namespace ns_NiFile_GetBuffer {
 struct NiFile {
     uint64_t unk00;
@@ -209,7 +209,7 @@ void* NiFile::GetBuffer() {
 }
 }   // namespace ns_NiFile_GetBuffer
 
-// @f4 0x141b407f0
+// @f4 0x141b407f0  gamebryo/corelibs/nisystem/NiFile.cpp:207
 namespace ns_NiFile_GetBufferInfo {
 struct NiFile {
     void** vtable;
@@ -242,7 +242,7 @@ extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* aInfo)
 }
 }   // namespace ns_NiFile_GetBufferInfo
 
-// @f4 0x141b40850
+// @f4 0x141b40850  gamebryo/corelibs/nisystem/NiFile.cpp:42
 namespace ns_NiFile_DefaultFileCreateFunc {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -263,7 +263,7 @@ extern "C" void* NiFile_DefaultFileCreateFunc(void* pcName, uint32_t eMode, uint
 }
 }   // namespace ns_NiFile_DefaultFileCreateFunc
 
-// @f4 0x141b408e0
+// @f4 0x141b408e0  gamebryo/corelibs/nisystem/NiFile.cpp:60
 namespace ns_NiFile_DefaultFileAccessFunc {
 void NiFile_ctor_char(void* file, const char* path, unsigned int mode, void* extra);
 void NiFile_dtor(void* file);

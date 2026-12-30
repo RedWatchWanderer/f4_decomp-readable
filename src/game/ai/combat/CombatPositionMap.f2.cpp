@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "types/CombatInventory.h"
 
-// @f4 0x1408c1a50
+// @f4 0x1408c1a50  game/ai/combat/CombatPositionMap.cpp:489
 namespace ns_CombatPositionMap_CreateLOF {
 class NiPoint3 {
 public:

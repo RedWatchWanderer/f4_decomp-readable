@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x142ae1ef0
+// @f4 0x142ae1ef0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.cpp:12
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkTypeInfoRegistry_m_next;

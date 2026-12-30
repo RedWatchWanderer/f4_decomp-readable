@@ -19,12 +19,12 @@
 #include "types/hknpSpaceSplitterData.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x1418fe7b0
+// @f4 0x1418fe7b0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.cpp:291
 void hknpSolverTask_process()
 {
 }
 
-// @f4 0x1418fe7c0
+// @f4 0x1418fe7c0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.cpp:308
 struct Obj
 {
     int hknpSolverTask_getSpuElf();
@@ -35,17 +35,17 @@ int Obj::hknpSolverTask_getSpuElf()
     return 0x65;
 }
 
-// @f4 0x1418fe7d0
+// @f4 0x1418fe7d0  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hknpIdxRange()
 {
 }
 
-// @f4 0x1418fe7e0
+// @f4 0x1418fe7e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 void hkArrayUtil_destruct_hknpIdxRange()
 {
 }
 
-// @f4 0x1418fe7f0
+// @f4 0x1418fe7f0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpSolverSchedulerTask {
 
 
@@ -88,7 +88,7 @@ void hkArrayUtil::destruct<hknpSolverSchedulerTask>(
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpSolverSchedulerTask
 
-// @f4 0x1418fe850
+// @f4 0x1418fe850  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_unsigned_int {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -114,7 +114,7 @@ int* hkAllocateChunk_unsigned_int(int numberOfObjects, int cl)
 }
 }   // namespace ns_hkAllocateChunk_unsigned_int
 
-// @f4 0x1418fe880
+// @f4 0x1418fe880  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_hknpSpaceSplitterData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -129,7 +129,7 @@ T* hkAllocateChunk(int numberOfObjects, int cl) {
 template hknpSpaceSplitterData* hkAllocateChunk<hknpSpaceSplitterData>(int numberOfObjects, int cl);
 }   // namespace ns_hkAllocateChunk_hknpSpaceSplitterData
 
-// @f4 0x1418fe8b0
+// @f4 0x1418fe8b0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_ushort {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1418fe8b0)
 
@@ -151,7 +151,7 @@ void* hkAllocateStack_ushort(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_ushort
 
-// @f4 0x1418fe900
+// @f4 0x1418fe900  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_unsigned_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -177,7 +177,7 @@ void hkDeallocateChunk_unsigned_int(int* ptr, int numberOfObjects, int cl)
 }
 }   // namespace ns_hkDeallocateChunk_unsigned_int
 
-// @f4 0x1418fe940
+// @f4 0x1418fe940  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hknpSpaceSplitterData {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -213,7 +213,7 @@ void hkDeallocateChunk_hknpSpaceSplitterData(void* ptr, uint32_t numberOfObjects
 }
 }   // namespace ns_hkDeallocateChunk_hknpSpaceSplitterData
 
-// @f4 0x1418fe980
+// @f4 0x1418fe980  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_ushort {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1418fe980)
 
@@ -243,7 +243,7 @@ void hkDeallocateStack_ushort(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_ushort
 
-// @f4 0x1418fea80
+// @f4 0x1418fea80  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_ushort {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -294,7 +294,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_ctor_ushort
 
-// @f4 0x1418feb40
+// @f4 0x1418feb40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418feb40)
 
@@ -332,7 +332,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418feba0
+// @f4 0x1418feba0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1418feba0
 class hkContainerHeapAllocator
@@ -387,7 +387,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<hknpSolver::SolverTask, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418fec60
+// @f4 0x1418fec60  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_ushort {
 template <typename T> class hkLocalArray;
 
@@ -487,7 +487,7 @@ hknpGrid<hknpIdxRange>::~hknpGrid() {
 }
 }   // namespace ns_hknpGrid_hknpIdxRange_dtor
 
-// @f4 0x1418fed80
+// @f4 0x1418fed80  Havok/physics/physics/dynamics/solver/hknpSolverStepInfo.h:43
 namespace ns_hknpSolverStepInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -503,7 +503,7 @@ void hknpSolverStepInfo_operator_new(void)
 }
 }   // namespace ns_hknpSolverStepInfo_operator_new
 
-// @f4 0x1418fedb0
+// @f4 0x1418fedb0  Havok/physics/physics/dynamics/solver/hknpSolverStepInfo.h:43
 namespace ns_hknpSolverStepInfo_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -521,7 +521,7 @@ void hknpSolverStepInfo_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpSolverStepInfo_operator_delete
 
-// @f4 0x1418fedf0
+// @f4 0x1418fedf0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.h:44
 namespace ns_hknpSolverTask_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -567,7 +567,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpSolverTask_scalar_deleting_dtor
 
-// @f4 0x1418fef10
+// @f4 0x1418fef10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpIdxRange_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -595,7 +595,7 @@ void hkArrayBase_hknpIdxRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAl
 }
 }   // namespace ns_hkArrayBase_hknpIdxRange_clearAndDeallocate
 
-// @f4 0x1418fef70
+// @f4 0x1418fef70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSolverSchedulerTask_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -674,7 +674,7 @@ public:
 template void hkArrayBase<hknpSolverSchedulerTask>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpSolverSchedulerTask_clearAndDeallocate
 
-// @f4 0x1418ff020
+// @f4 0x1418ff020  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -709,7 +709,7 @@ LocalHashSlot* hkArrayBase_hknpIdxRange_reserve(LocalHashTable* table, LocalHash
     return slot;
 }
 
-// @f4 0x1418ff070
+// @f4 0x1418ff070  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSolverSchedulerTask_reserve {
 class hkMemoryAllocator {
 public:
@@ -750,7 +750,7 @@ hkResult hkArrayBase<hknpSolverSchedulerTask>::_reserve(hkMemoryAllocator& alloc
 }
 }   // namespace ns_hkArrayBase_hknpSolverSchedulerTask_reserve
 
-// @f4 0x1418ff0c0
+// @f4 0x1418ff0c0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hknpSolverTask {
 
 struct hkResult
@@ -823,7 +823,7 @@ typedef hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> TaskId;
 template void hkArrayBase<TaskId>::_setSize(hkMemoryAllocator& alloc, int n, TaskId const& fill);
 }   // namespace ns_hkArrayBase_setSize_hknpSolverTask
 
-// @f4 0x1418ff150
+// @f4 0x1418ff150  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpIdxRange_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -854,7 +854,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpIdxRange_setSize
 
-// @f4 0x1418ff1e0
+// @f4 0x1418ff1e0  Havok/common/base/container/array/hkarray.inl:90
 struct Element {
     virtual void unk00(int flags);
     uint64_t unk08;
@@ -879,7 +879,7 @@ void hkArrayBase_hknpSolverSchedulerTask_clear(ElementArray* array)
     array->size = 0;
 }
 
-// @f4 0x1418ff250
+// @f4 0x1418ff250  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_clearAndDeallocate {
 struct hknpIdxRange {
     uint32_t m_start;
@@ -932,7 +932,7 @@ void hkArray<hknpIdxRange, hkContainerHeapAllocator>::clearAndDeallocate() {
 }
 }   // namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418ff2b0
+// @f4 0x1418ff2b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSolverSchedulerTask {
 // src: PC_PDB_2019 0x1418ff2b0
 class hkContainerHeapAllocator
@@ -987,7 +987,7 @@ hkArrayOutB<T, A>::~hkArrayOutB()
 template hkArrayOutB<hknpSolver::SolverTaskB, hkContainerHeapAllocator>::~hkArrayOutB();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSolverSchedulerTask
 
-// @f4 0x1418ff3d0
+// @f4 0x1418ff3d0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1023,7 +1023,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_reserve
 
-// @f4 0x1418ff460
+// @f4 0x1418ff460  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hknpSolverTask {
 
 
@@ -1123,7 +1123,7 @@ public:
 template void hkArray<TaskId, hkContainerHeapAllocator>::setSize(int n, TaskId const& fill);
 }   // namespace ns_hkArray_setSize_hknpSolverTask
 
-// @f4 0x1418ff500
+// @f4 0x1418ff500  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern char hkContainerHeapAllocator_s_alloc[];   // hkContainerHeapAllocator::s_alloc
@@ -1159,7 +1159,7 @@ void hkArray<hknpIdxRange, hkContainerHeapAllocator>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418ff560
+// @f4 0x1418ff560  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:29
 namespace ns_hknpGrid_hknpIdxRange_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

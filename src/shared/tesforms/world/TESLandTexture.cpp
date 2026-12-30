@@ -20,7 +20,7 @@
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
 
-// @f4 0x1403aac00
+// @f4 0x1403aac00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLandTexture_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -36,7 +36,7 @@ bool TESLandTexture_lambda_3917b636_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESLandTexture_lambda_3917b636_operator_call
 
-// @f4 0x1403aac50
+// @f4 0x1403aac50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLandTexture_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -64,7 +64,7 @@ bool TESLandTexture_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESLandTexture_lambda_4b841932_operator_call
 
-// @f4 0x1403aaca0
+// @f4 0x1403aaca0  shared/tesforms/world/TESLandTexture.cpp:44
 namespace ns_TESLandTexture_ctor {
 // addr: 0x1403aaca0
 // src: RTTI (TESLandTexture constructor)
@@ -109,7 +109,7 @@ TESLandTexture* TESLandTexture_ctor(TESLandTexture* self)
 }
 }   // namespace ns_TESLandTexture_ctor
 
-// @f4 0x1403aad10
+// @f4 0x1403aad10  shared/tesforms/world/TESLandTexture.cpp:55
 namespace ns_TESLandTexture_dtor {
 struct Member40
 {
@@ -136,7 +136,7 @@ void TESLandTexture_dtor(TESLandTexture* apThis)
 }
 }   // namespace ns_TESLandTexture_dtor
 
-// @f4 0x1403aad50
+// @f4 0x1403aad50  shared/tesforms/world/TESLandTexture.cpp:62
 // Sets a land texture form's data to its defaults: no texture set or material, friction, restitution and specular
 // exponent 30, no shader texture index.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -178,7 +178,7 @@ void TESLandTexture::InitializeData()
     shaderTextureIndex = -1;
 }
 
-// @f4 0x1403aad80
+// @f4 0x1403aad80  shared/tesforms/world/TESLandTexture.cpp:80
 namespace ns_TESLandTexture_ClearData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -238,7 +238,7 @@ void TESLandTexture::ClearData()
 }
 }   // namespace ns_TESLandTexture_ClearData
 
-// @f4 0x1403aae50
+// @f4 0x1403aae50  shared/tesforms/world/TESLandTexture.cpp:203
 namespace ns_TESLandTexture_Load {
 enum ChunkID
 {
@@ -542,7 +542,7 @@ bool TESLandTexture::Load(TESFile* apFile)
 }
 }   // namespace ns_TESLandTexture_Load
 
-// @f4 0x1403ab460
+// @f4 0x1403ab460  shared/tesforms/world/TESLandTexture.cpp:265
 struct TESLandTexture_QueueTexture_Object;
 void BGSTextureSet_QueueTextureSet(TESLandTexture_QueueTexture_Object* object, void* a, void* b, bool flag);
 
@@ -561,7 +561,7 @@ void TESLandTexture_QueueTexture_Owner::TESLandTexture_QueueTexture(void* a, voi
         BGSTextureSet_QueueTextureSet(object, a, b, true);
 }
 
-// @f4 0x1403ab480
+// @f4 0x1403ab480  shared/tesforms/world/TESLandTexture.cpp:273
 namespace ns_TESLandTexture_GetGrassList {
 struct TESLandTexture {
     uint64_t unk00;
@@ -581,7 +581,7 @@ void* TESLandTexture::GetGrassList() {
 }
 }   // namespace ns_TESLandTexture_GetGrassList
 
-// @f4 0x1403ab490
+// @f4 0x1403ab490  shared/tesforms/world/TESLandTexture.cpp:280
 namespace ns_TESLandTexture_AddGrass {
 class TESGrass;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -642,7 +642,7 @@ void TESLandTexture::TESLandTexture_AddGrass(TESGrass* apGrass)
 }
 }   // namespace ns_TESLandTexture_AddGrass
 
-// @f4 0x1403ab590
+// @f4 0x1403ab590  shared/tesforms/world/TESLandTexture.cpp:290
 namespace ns_TESLandTexture_RemoveGrass {
 // Inside the thread's memory context 0x62: when a key is given, the part at +0x40 handles it (BSSimpleList_TESGrass_Remove,
 // key by reference). Real names unknown.
@@ -682,7 +682,7 @@ void Owner::Run(Key* apGrass)
 }
 }   // namespace ns_TESLandTexture_RemoveGrass
 
-// @f4 0x1403ab5f0
+// @f4 0x1403ab5f0  shared/tesforms/world/TESLandTexture.cpp:299
 namespace ns_TESLandTexture_GetBaseImage {
 typedef uint32_t code_t(...);
 
@@ -731,7 +731,7 @@ void TESLandTexture::GetBaseImage(int64_t** aspTexture)
 }
 }   // namespace ns_TESLandTexture_GetBaseImage
 
-// @f4 0x1403ab690
+// @f4 0x1403ab690  shared/tesforms/world/TESLandTexture.cpp:311
 namespace ns_TESLandTexture_GetHavokMaterialType {
 struct Data
 {
@@ -753,7 +753,7 @@ unsigned int GetOptionalDataValue(const Record* record)
 }
 }   // namespace ns_TESLandTexture_GetHavokMaterialType
 
-// @f4 0x1403ab6b0
+// @f4 0x1403ab6b0  shared/tesforms/world/TESLandTexture.cpp:322
 namespace ns_TESLandTexture_GetHavokFrictionValue {
 extern float real_3f800000;
 extern float real_3c23d70a;
@@ -776,7 +776,7 @@ float TESLandTexture::TESLandTexture_GetHavokFrictionValue() const
 }
 }   // namespace ns_TESLandTexture_GetHavokFrictionValue
 
-// @f4 0x1403ab6e0
+// @f4 0x1403ab6e0  shared/tesforms/world/TESLandTexture.cpp:336
 namespace ns_TESLandTexture_GetHavokRestitutionValue {
 struct TESLandTexture {
     uint8_t unk00[0x29];
@@ -798,7 +798,7 @@ float TESLandTexture::GetHavokRestitutionValue()
 }
 }   // namespace ns_TESLandTexture_GetHavokRestitutionValue
 
-// @f4 0x1403ab710
+// @f4 0x1403ab710  shared/tesforms/world/TESLandTexture.cpp:350
 namespace ns_TESLandTexture_GetSpecularExponent {
 struct TESLandTexture {
     uint64_t unk00;
@@ -817,7 +817,7 @@ unsigned int TESLandTexture::GetSpecularExponent() {
 }
 }   // namespace ns_TESLandTexture_GetSpecularExponent
 
-// @f4 0x1403ab720
+// @f4 0x1403ab720  shared/tesforms/world/TESLandTexture.cpp:357
 namespace ns_TESLandTexture_SetSpecularExponent {
 // Stand-in for the owner class until include/ defines it.
 struct TESLandTexture {
@@ -830,7 +830,7 @@ struct TESLandTexture {
 void TESLandTexture::SetSpecularExponent(bool acVal) { cSpecularExponent = acVal; }
 }   // namespace ns_TESLandTexture_SetSpecularExponent
 
-// @f4 0x1403ab730
+// @f4 0x1403ab730  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESLandTexture_lambda_34f346f2_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -838,7 +838,7 @@ unsigned int* TESLandTexture_lambda_34f346f2_ctor(unsigned int* self, const unsi
     return self;
 }
 
-// @f4 0x1403ab740
+// @f4 0x1403ab740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLandTexture_lambda_34f346f2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -854,7 +854,7 @@ bool TESLandTexture_lambda_34f346f2_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESLandTexture_lambda_34f346f2_operator_call
 
-// @f4 0x1403ab7d0
+// @f4 0x1403ab7d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLandTexture_lambda_f9728c43_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -882,7 +882,7 @@ bool TESLandTexture_lambda_f9728c43_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESLandTexture_lambda_f9728c43_operator_call
 
-// @f4 0x1403ab820
+// @f4 0x1403ab820  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -900,7 +900,7 @@ bool TESLandTexture_lambda_f9728c43_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x1403ab8b0
+// @f4 0x1403ab8b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESLandTexture_23_ctor {
 class TESLandTexture;
 
@@ -925,7 +925,7 @@ ConcreteFormFactory<TESLandTexture, 23>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESLandTexture_23_ctor
 
-// @f4 0x1403ab920
+// @f4 0x1403ab920  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESGrass_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -951,7 +951,7 @@ void BSSimpleList_TESGrass_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_TESGrass_dtor
 
-// @f4 0x1403ab9c0
+// @f4 0x1403ab9c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESLandTexture_23_dtor {
 class TESLandTexture;
 
@@ -1119,7 +1119,7 @@ TESLandTexture* TESLandTexture_scalar_deleting_dtor(TESLandTexture* apThis, unsi
 }
 }   // namespace ns_TESLandTexture_scalar_deleting_dtor
 
-// @f4 0x1403abbd0
+// @f4 0x1403abbd0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESGrass_AddHead {
 struct ListEntry
 {
@@ -1165,7 +1165,7 @@ void BSSimpleList_TESGrass_AddHead(ListEntry* head, void* const& item, CreateEnt
 }
 }   // namespace ns_BSSimpleList_TESGrass_AddHead
 
-// @f4 0x1403abc70
+// @f4 0x1403abc70  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESGrass_AddTail {
 struct ListItem;
 
@@ -1216,7 +1216,7 @@ void BSSimpleList_TESGrass_AddTail(ListNode* head, ListItem* const& item, Create
 }
 }   // namespace ns_BSSimpleList_TESGrass_AddTail
 
-// @f4 0x1403abd40
+// @f4 0x1403abd40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLandTexture_23_Create {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1302,7 +1302,7 @@ TESForm* ConcreteFormFactory<TESLandTexture, 23>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESLandTexture_23_Create
 
-// @f4 0x1403abde0
+// @f4 0x1403abde0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESLandTexture_23_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1314,7 +1314,7 @@ ENUM_FORM_ID GetTESLandTextureFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESLandTexture_23_GetFormID
 
-// @f4 0x1403abdf0
+// @f4 0x1403abdf0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLandTexture_23_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1326,7 +1326,7 @@ void* ConcreteFormFactory_TESLandTexture_23_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESLandTexture_23_GetFormName
 
-// @f4 0x1403abe00
+// @f4 0x1403abe00  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1338,7 +1338,7 @@ OBJECT_CATEGORY_TYPE GetTESLandTextureFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectCategory
 
-// @f4 0x1403abe10
+// @f4 0x1403abe10  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1350,7 +1350,7 @@ void* ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName(UnkObject* 
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName
 
-// @f4 0x1403abe20
+// @f4 0x1403abe20  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1360,7 +1360,7 @@ OBJECT_TYPE GetTESLandTextureFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x18);
 }
 
-// @f4 0x1403abe30
+// @f4 0x1403abe30  bscore/BSSimpleList.inl:52
 namespace ns_BSSimpleList_TESGrass_IsInList {
 struct ListNode
 {
@@ -1376,7 +1376,7 @@ bool BSSimpleList_TESGrass_IsInList(ListNode* node, const uint64_t& item)
 }
 }   // namespace ns_BSSimpleList_TESGrass_IsInList
 
-// @f4 0x1403abe50
+// @f4 0x1403abe50  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESGrass_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1447,7 +1447,7 @@ void BSSimpleList_TESGrass_Remove(ListNode* list, void* const* item, NodeDeleter
 }
 }   // namespace ns_BSSimpleList_TESGrass_Remove
 
-// @f4 0x1403abf80
+// @f4 0x1403abf80  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESGrass_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1486,7 +1486,7 @@ void BSSimpleList_TESGrass_RemoveAll(void** self, void (*apDeallocateFn)(void*, 
 }
 }   // namespace ns_BSSimpleList_TESGrass_RemoveAll
 
-// @f4 0x1403ac050
+// @f4 0x1403ac050  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESGrass_RemoveHead {
 struct ListNode
 {
@@ -1540,7 +1540,7 @@ void BSSimpleList_TESGrass_RemoveHead(ItemList* list, NodeCallback apDeallocateF
 }
 }   // namespace ns_BSSimpleList_TESGrass_RemoveHead
 
-// @f4 0x1429cbeb0
+// @f4 0x1429cbeb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLandTexture {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLandTexture();
 void atexit_atonexit(void (*cleanup)());
@@ -1552,7 +1552,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLandTexture
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLandTexture
 
-// @f4 0x1429cbec0
+// @f4 0x1429cbec0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture();
 void atexit_atonexit(void (*cleanup)());
@@ -1564,7 +1564,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLandTexture
 
-// @f4 0x1429cbed0
+// @f4 0x1429cbed0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESLandTexture[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1573,7 +1573,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLandTexture()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLandTexture, 0);
 }
 
-// @f4 0x1429cbee0
+// @f4 0x1429cbee0  shared/tesforms/world/TESLandTexture.cpp:38
 namespace ns_init_sLandTextureFactory {
 extern void* sLandTextureFactory;
 extern void* ConcreteObjectFormFactory_TESLandTexture_23_24_4_vftable[];

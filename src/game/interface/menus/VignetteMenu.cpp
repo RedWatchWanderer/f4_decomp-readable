@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140be9cb0
+// @f4 0x140be9cb0  game/interface/menus/VignetteMenu.cpp:30
 class __declspec(novtable) SWFToCodeFunctionHandler {
 public:
     virtual void RegisterFunctions() = 0;
@@ -63,7 +63,7 @@ VignetteMenu::VignetteMenu()
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
 }
 
-// @f4 0x140be9d60
+// @f4 0x140be9d60  game/interface/menus/VignetteMenu.cpp:45
 namespace ns_VignetteMenu_ProcessMessage {
 namespace Scaleform {
 
@@ -199,7 +199,7 @@ UI_MESSAGE_RESULTS VignetteMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_VignetteMenu_ProcessMessage
 
-// @f4 0x140be9de0
+// @f4 0x140be9de0  game/interface/menus/VignetteMenu.cpp:70
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "OnAnimateOutComplete" and 0.  src: STRING "OnAnimateOutComplete"
@@ -208,7 +208,7 @@ void CallOnAnimateOutComplete(void* target)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "OnAnimateOutComplete", 0);
 }
 
-// @f4 0x140be9e00
+// @f4 0x140be9e00  game/interface/menus/VignetteMenu.cpp:77
 char* InterfaceStrings_QVignetteMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -224,7 +224,7 @@ void VignetteMenu_Call(char* self, char* arParams)
     }
 }
 
-// @f4 0x140be9e40
+// @f4 0x140be9e40  bsmenu/tmenufactory.h:39
 extern unsigned char g_pVignetteMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];

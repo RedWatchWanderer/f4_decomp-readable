@@ -12,7 +12,7 @@
 #include "types/FffTriDiffMorphS.h"
 #include "types/FffTriStatMorphS.h"
 
-// @f4 0x14066b550
+// @f4 0x14066b550  shared/facegen/BSFaceGenDB.cpp:102
 namespace ns_BSFaceGenDB_TRI_DBTraits_Create {
 // src: PC_PDB_2019 0x14066b550
 
@@ -103,7 +103,7 @@ void BSFaceGenDB::TRI::DBTraits::Create(BSTSmartPointer<BSResource::Stream>& ars
 }
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_Create
 
-// @f4 0x14066f0e0
+// @f4 0x14066f0e0  facegen/matrixvt.hpp:81
 namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenDB {
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void *container);
 // src: reasoned — initializes empty vector storage and clears its iterator
@@ -148,7 +148,7 @@ FanFgFileDataS::~FanFgFileDataS(){}
 
 }   // namespace ns_FanFgFileDataS_dtor
 
-// @f4 0x140670ad0
+// @f4 0x140670ad0  facegen/TriFileIO.hpp:316
 namespace ns_FffTriFileDataS_dtor {
 // src: PC_PDB_2019 0x140670ad0
 // FffTriFileDataS::~FffTriFileDataS() (Shared/FaceGen/BSFaceGenDB.cpp): clears the morph data, then frees the extra
@@ -263,7 +263,7 @@ FffTriFileDataS::~FffTriFileDataS()
 }
 }   // namespace ns_FffTriFileDataS_dtor
 
-// @f4 0x140670b90
+// @f4 0x140670b90  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -339,7 +339,7 @@ template <>
 BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::HandleEntry::~HandleEntry() {}
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSFaceGenDB
 
-// @f4 0x140671e50
+// @f4 0x140671e50  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -488,7 +488,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BSFaceGenDB
 
-// @f4 0x1406725e0
+// @f4 0x1406725e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear {
 // A pooled, case-insensitive string handle.  src: modding community
 class BSFixedString {
@@ -539,7 +539,7 @@ void BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(NamedEntryArray* arra
 }
 }   // namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140672c80
+// @f4 0x140672c80  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -656,7 +656,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_CoordData
 
-// @f4 0x140673800
+// @f4 0x140673800  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_FG {
 // src: PDB 1.10.155
 
@@ -752,7 +752,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSFaceGenDB_FG
 
-// @f4 0x1406738b0
+// @f4 0x1406738b0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_TRI {
 class BSFixedString
 {
@@ -888,7 +888,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_TRI
 
-// @f4 0x140673ba0
+// @f4 0x140673ba0  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_CoordData {
 class BSFixedString {
 public:
@@ -991,7 +991,7 @@ void BSResource::EntryDBBase<FGTraits>::ForceLoadEntry(FGEntry* apEntry, IEntryD
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_CoordData
 
-// @f4 0x140674240
+// @f4 0x140674240  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_CoordData {
 class BSFixedString {
 public:
@@ -1198,7 +1198,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_CoordData
 
-// @f4 0x140674750
+// @f4 0x140674750  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1349,7 +1349,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_CoordData
 
-// @f4 0x140674900
+// @f4 0x140674900  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_TRI {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1488,7 +1488,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_TRI
 
-// @f4 0x140674a90
+// @f4 0x140674a90  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_FG {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
@@ -1655,7 +1655,7 @@ template bool BSResource::EntryDBBase<
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSFaceGenDB_FG
 
-// @f4 0x140674b70
+// @f4 0x140674b70  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_TRI {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
@@ -1833,7 +1833,7 @@ template bool BSResource::EntryDBBase<
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_TRI
 
-// @f4 0x140674dd0
+// @f4 0x140674dd0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_CoordData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1984,7 +1984,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_CoordData
 
-// @f4 0x140674fb0
+// @f4 0x140674fb0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_TRI {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2123,7 +2123,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_TRI
 
-// @f4 0x140675990
+// @f4 0x140675990  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_CoordData {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -2235,7 +2235,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_CoordData
 
-// @f4 0x140675a40
+// @f4 0x140675a40  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_CoordData {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -2354,7 +2354,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_CoordData
 
-// @f4 0x1406768c0
+// @f4 0x1406768c0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_TRI {
 namespace BSStringPool { class Entry; }
 

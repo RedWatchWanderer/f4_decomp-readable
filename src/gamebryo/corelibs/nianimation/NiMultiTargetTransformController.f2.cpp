@@ -11,7 +11,7 @@
 #include "types/NiBlendTransformInterpolator.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c1c5f0
+// @f4 0x141c1c5f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:45
 namespace ns_NiMultiTargetTransformController_Update {
 // src: PC_PDB_2019 (class names)
 class NiPoint3 {
@@ -195,7 +195,7 @@ void NiMultiTargetTransformController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiMultiTargetTransformController_Update
 
-// @f4 0x141c1c920
+// @f4 0x141c1c920  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:129
 namespace ns_NiMultiTargetTransformController_ResetTimeExtrema {
 
 
@@ -258,7 +258,7 @@ void NiMultiTargetTransformController::ResetTimeExtrema()
 }
 }   // namespace ns_NiMultiTargetTransformController_ResetTimeExtrema
 
-// @f4 0x142af09d0
+// @f4 0x142af09d0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController;
@@ -274,7 +274,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController()
     ISQRT_ADDITIVE_CONSTANT_NiMultiTargetTransformController = result;
 }
 
-// @f4 0x142af09f0
+// @f4 0x142af09f0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

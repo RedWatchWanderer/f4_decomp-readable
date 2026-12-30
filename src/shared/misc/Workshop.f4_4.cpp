@@ -9,7 +9,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSConstructibleObject.h"
 
-// @f4 0x140229980
+// @f4 0x140229980  bscore/bstbtree.h:1018
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTBTreePolicy_IterateNode_lambda_e509066e {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -114,7 +114,7 @@ template BSContainer::ForEachResult IterateNode<ConstShimFunctor>(const ScrapNod
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_e509066e
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14022af40
+// @f4 0x14022af40  shared/misc/Workshop.cpp:3059
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340 {
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -13,7 +13,7 @@
 #include "types/UI.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x1407c1800
+// @f4 0x1407c1800  shared/distantterrain/BGSTerrainManager.cpp:311
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BGSTerrainManager_Update {

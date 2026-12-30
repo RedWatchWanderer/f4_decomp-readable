@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include "shared/VarType.h"
 
-// @f4 0x141385390
+// @f4 0x141385390  bsscript/bsscripttypetraitsobject.inl:44
 struct _141385390_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -150,7 +150,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
     return out;
 }
 
-// @f4 0x141385760
+// @f4 0x141385760  bsscript/BSScriptIVirtualMachine.h:548
 class BSFixedString {
 public:
     const char* data;
@@ -255,7 +255,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_57(Handler* handler, const 
     handler->Report(&message, severity, flags);
 }
 
-// @f4 0x141385c20
+// @f4 0x141385c20  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting {
 // The object the native function is bound to.
 struct Self_141385c20;
@@ -323,7 +323,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(Va
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting
 
-// @f4 0x141386080
+// @f4 0x141386080  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_EffectSetting_QTypeInfo_BGSActiveEffectBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

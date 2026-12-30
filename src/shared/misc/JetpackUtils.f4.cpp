@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1401d50d0
+// @f4 0x1401d50d0  bsmain/Setting.h:1016
 namespace ns_SettingT_GameSettingCollection_ctor_bool {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -56,7 +56,7 @@ SettingT<GameSettingCollection>::SettingT(const char* settingName, bool initial)
 }
 }   // namespace ns_SettingT_GameSettingCollection_ctor_bool
 
-// @f4 0x1429b24c0
+// @f4 0x1429b24c0  shared/misc/JetpackUtils.cpp:22
 namespace ns_init_bJetpackInitialThrustOnlyOnTakeoff {
 // src: PC_PDB_2019 0x1429b24c0: bJetpackInitialThrustOnlyOnTakeoff. One definition, two functions: its dynamic initializer 0x1429b24c0 and its atexit
 // destructor 0x142b5aae0.

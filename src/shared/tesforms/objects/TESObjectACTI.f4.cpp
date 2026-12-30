@@ -12,7 +12,7 @@
 #include "shared/TESMagicTargetForm.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x140327b50
+// @f4 0x140327b50  shared/tesforms/objects/TESObjectACTI.cpp:97
 namespace ns_TESObjectACTI_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -124,7 +124,7 @@ TESObjectACTI::TESObjectACTI()
 }
 }   // namespace ns_TESObjectACTI_ctor
 
-// @f4 0x140328160
+// @f4 0x140328160  shared/tesforms/objects/TESObjectACTI.cpp:188
 namespace ns_TESObjectACTI_LoadActivatorData {
 enum CHUNK_ID {
   CHUNK_ATTX = 0x58545441,
@@ -559,7 +559,7 @@ void TESObjectACTI::LoadActivatorData(TESFile *apFile) {
 }
 }   // namespace ns_TESObjectACTI_LoadActivatorData
 
-// @f4 0x14032a270
+// @f4 0x14032a270  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -604,7 +604,7 @@ bool TESFile_GetChunkDataStructStream_TESObjectACTIDefs_RadioReceiverData(SaveSo
     return result;
 }
 
-// @f4 0x14032b300
+// @f4 0x14032b300  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectACTI, 27, 0, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 27 (0x1b); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -647,7 +647,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<TESObjectACTI, 27, 0, 3>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_ctor
 
-// @f4 0x1429c4d90
+// @f4 0x1429c4d90  shared/tesforms/objects/TESObjectACTI.cpp:48
 namespace ns_init_sWaterName {
 // src: PC_PDB_2019 0x1429c4d90: sWaterName. One definition, two functions: its dynamic initializer 0x1429c4d90 and its atexit
 // destructor 0x142b648c0.

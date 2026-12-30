@@ -12,7 +12,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141cd4b70
+// @f4 0x141cd4b70  bsmain/BSSubIndexTriShape.cpp:174
 namespace ns_BSSubIndexTriShape_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -118,7 +118,7 @@ NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSSubIndexTriShape_CreateClone
 
-// @f4 0x141cd4f20
+// @f4 0x141cd4f20  bsmain/BSSubIndexTriShape.cpp:26
 namespace ns_BSSubIndexTriShape_ctor_uint64 {
 // src: PC_PDB_2019 0x141cd4f20
 //
@@ -232,7 +232,7 @@ BSSubIndexTriShape::BSSubIndexTriShape(void* apRendererData, unsigned __int64 au
 
 }   // namespace ns_BSSubIndexTriShape_ctor_uint64
 
-// @f4 0x141cd5090
+// @f4 0x141cd5090  bsmain/BSSubIndexTriShape.cpp:50
 
 
 
@@ -271,7 +271,7 @@ BSSubIndexTriShape::~BSSubIndexTriShape()
     }
 }
 
-// @f4 0x141cd53a0
+// @f4 0x141cd53a0  bsmain/BSSubIndexTriShape.cpp:115
 namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -342,7 +342,7 @@ BSSegmentDataStorage* SegmentStorageCreator::BSSubIndexTriShape_lambda_015c1785_
 }
 }   // namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call
 
-// @f4 0x141cd5450
+// @f4 0x141cd5450  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_015c1785 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

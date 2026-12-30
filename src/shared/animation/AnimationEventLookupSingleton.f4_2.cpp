@@ -5,7 +5,7 @@
 #include <new>
 #include "BSTEventSink.h"
 
-// @f4 0x14002d460
+// @f4 0x14002d460  bscore/BSTGlobalEvent.h:112
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -73,7 +73,7 @@ BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::EventSource(void* manage
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
 
-// @f4 0x14002e8e0
+// @f4 0x14002e8e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);

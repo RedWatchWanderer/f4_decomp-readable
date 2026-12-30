@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x140161d00
+// @f4 0x140161d00  shared/formcomponents/TESModelTri.cpp:28
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 

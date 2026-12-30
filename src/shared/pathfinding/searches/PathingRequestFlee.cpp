@@ -12,7 +12,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140791ee0
+// @f4 0x140791ee0  shared/pathfinding/searches/PathingRequestFlee.cpp:26
 namespace ns_PathingRequestFlee_ctor {
 struct PathingRequestFlee
 {
@@ -32,7 +32,7 @@ PathingRequestFlee* PathingRequestFlee_ctor(PathingRequestFlee* apThis)
 }
 }   // namespace ns_PathingRequestFlee_ctor
 
-// @f4 0x140791f20
+// @f4 0x140791f20  shared/pathfinding/searches/PathingRequestFlee.cpp:34
 namespace ns_PathingRequestFlee_ctor_2 {
 struct PathingRequestFlee
 {
@@ -59,7 +59,7 @@ PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source
 }
 }   // namespace ns_PathingRequestFlee_ctor_2
 
-// @f4 0x140791f60
+// @f4 0x140791f60  shared/pathfinding/searches/PathingRequestFlee.cpp:40
 struct Virtual3
 {
 	virtual void F0();
@@ -73,7 +73,7 @@ void* PathingRequestFlee_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140791f90
+// @f4 0x140791f90  shared/pathfinding/searches/PathingRequestFlee.cpp:50
 namespace ns_PathingRequestFlee_CopyTo {
 // Copies the request's members to another request of the same kind: as any pathing request, then the value at +0x140.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -105,7 +105,7 @@ void PathingRequestFlee::CopyTo(PathingRequestFlee& apDest) const
 }
 }   // namespace ns_PathingRequestFlee_CopyTo
 
-// @f4 0x140791fd0
+// @f4 0x140791fd0  shared/pathfinding/searches/PathingRequestFlee.cpp:60
 namespace ns_PathingRequestFlee_GetType {
 extern int icrc_PathingRequestFlee;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -120,7 +120,7 @@ int PathingRequestFlee_GetType()
 }
 }   // namespace ns_PathingRequestFlee_GetType
 
-// @f4 0x140792010
+// @f4 0x140792010  shared/pathfinding/searches/PathingRequestFlee.cpp:67
 namespace ns_PathingRequestFlee_GetClassType {
 extern int icrc_PathingRequestFlee;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -135,7 +135,7 @@ int PathingRequestFlee_GetClassType()
 }
 }   // namespace ns_PathingRequestFlee_GetClassType
 
-// @f4 0x140792050
+// @f4 0x140792050  shared/pathfinding/searches/PathingRequestFlee.cpp:78
 namespace ns_PathingRequestFlee_Write {
 class BSPathingStreamWrite;
 struct PathingRequestFlee;
@@ -163,7 +163,7 @@ void PathingRequestFlee_Write(const PathingRequestFlee* apThis, BSPathingStreamW
 }
 }   // namespace ns_PathingRequestFlee_Write
 
-// @f4 0x140792090
+// @f4 0x140792090  shared/pathfinding/searches/PathingRequestFlee.cpp:90
 namespace ns_PathingRequestFlee_Read {
 class BSPathingStreamRead;
 struct PathingRequestFlee;
@@ -196,7 +196,7 @@ void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead& ar
 }
 }   // namespace ns_PathingRequestFlee_Read
 
-// @f4 0x1407920c0
+// @f4 0x1407920c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlee {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -230,7 +230,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlee
 
-// @f4 0x140792110
+// @f4 0x140792110  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlee {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -281,7 +281,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlee, BSPathingRequest >, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlee
 
-// @f4 0x140792160
+// @f4 0x140792160  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlee;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlee;
@@ -464,7 +464,7 @@ void* PathingRequestFlee_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFlee_scalar_deleting_dtor
 
-// @f4 0x140792420
+// @f4 0x140792420  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create {
 struct Result1;
 
@@ -499,7 +499,7 @@ Result1* BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Create
 
-// @f4 0x140792490
+// @f4 0x140792490  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -513,7 +513,7 @@ void BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy(void*, BSPath
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x142a660e0
+// @f4 0x142a660e0  shared/pathfinding/searches/PathingRequestFlee.cpp:19
 extern int icrc_PathingRequestFlee;
 extern unsigned char autoRegisterPathingRequestFlee[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(void*, int);

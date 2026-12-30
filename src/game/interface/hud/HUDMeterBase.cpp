@@ -12,7 +12,7 @@
 #include "shared/OwnerStandIn.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140a4e2c0
+// @f4 0x140a4e2c0  game/interface/hud/HUDMeterBase.cpp:35
 class GFxObjectInterface;
 
 class GFxValue {
@@ -130,7 +130,7 @@ HUDMeterBase::HUDMeterBase(const GFxValue& parent, void* context, void* options)
         children.Add(clip);
 }
 
-// @f4 0x140a4e4f0
+// @f4 0x140a4e4f0  game/interface/hud/HUDMeterBase.cpp:54
 namespace ns_HUDMeterBase_SetMeterPercent {
 struct HUDMeterBase;
 
@@ -155,7 +155,7 @@ void HUDMeterBase::SetMeterPercent(float afPercent)
 }
 }   // namespace ns_HUDMeterBase_SetMeterPercent
 
-// @f4 0x140a4e520
+// @f4 0x140a4e520  game/interface/hud/HUDMeterBase.cpp:64
 namespace ns_HUDMeterBase_SetBackgroundPercent {
 void BSGFxObject_SetMemberFloat(void* target, const char* name, float value);  // sets a named number on the target
 
@@ -176,7 +176,7 @@ void HUDMeterBase::SetBackgroundPercent(float afPercent)
 }
 }   // namespace ns_HUDMeterBase_SetBackgroundPercent
 
-// @f4 0x140a4e600
+// @f4 0x140a4e600  game/interface/hud/HUDMeterBase.cpp:92
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x1a8];
@@ -198,7 +198,7 @@ void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
     }
 }
 
-// @f4 0x140a4e630
+// @f4 0x140a4e630  game/interface/hud/HUDMeterBase.cpp:108
 struct HUDMeter;
 
 struct HUDMeter
@@ -230,7 +230,7 @@ HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 	return apThis;
 }
 
-// @f4 0x140a4e6f0
+// @f4 0x140a4e6f0  game/interface/hud/HUDMeterBase.cpp:130
 extern float real_42c80000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -239,7 +239,7 @@ float HUDMeter_CalculatePercent()
     return real_42c80000;
 }
 
-// @f4 0x140a4e700
+// @f4 0x140a4e700  game/interface/hud/HUDMeterBase.cpp:135
 // src: reasoned name. An object whose virtual at slot 9 (+0x48) takes its mode byte at +0x32c.
 class ModedObject {
 public:
@@ -268,7 +268,7 @@ void ModedObject::HUDMeter_UpdateDisplayObject()
     HUDComponentBase_UpdateDisplayObject();
 }
 
-// @f4 0x140a4e730
+// @f4 0x140a4e730  game/interface/hud/HUDMeterBase.cpp:141
 struct CriticalMeterEvent {
     char unknown0[0x18];
     const void* source;
@@ -308,7 +308,7 @@ bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& even
     return true;
 }
 
-// @f4 0x140a4e780
+// @f4 0x140a4e780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMeterBase_lambda_c2edd99e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -322,7 +322,7 @@ bool HUDMeterBase_lambda_c2edd99e_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_HUDMeterBase_lambda_c2edd99e_operator_call
 
-// @f4 0x140a4e800
+// @f4 0x140a4e800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMeterBase_lambda_53bcbba0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -336,7 +336,7 @@ bool HUDMeterBase_lambda_53bcbba0_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_HUDMeterBase_lambda_53bcbba0_operator_call
 
-// @f4 0x140a4e890
+// @f4 0x140a4e890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMeterBase_lambda_8cb48fd3_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -363,7 +363,7 @@ bool HUDMeterBase_lambda_8cb48fd3_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_HUDMeterBase_lambda_8cb48fd3_operator_call
 
-// @f4 0x140a4e8e0
+// @f4 0x140a4e8e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMeterBase_lambda_8cb48fd3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -383,7 +383,7 @@ bool HUDMeterBase_lambda_8cb48fd3_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_HUDMeterBase_lambda_8cb48fd3_helper_func_cdecl
 
-// @f4 0x140a4e960
+// @f4 0x140a4e960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMeterBase_lambda_9a8e58ae_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -396,7 +396,7 @@ bool HUDMeterBase_lambda_9a8e58ae_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDMeterBase_lambda_9a8e58ae_operator_call
 
-// @f4 0x140a4e980
+// @f4 0x140a4e980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -408,7 +408,7 @@ bool HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDMeterBase_lambda_9a8e58ae_helper_func_cdecl
 
-// @f4 0x140a4eb30
+// @f4 0x140a4eb30  VC/Memory:1381
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -479,7 +479,7 @@ void* HUDMeterBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140a4ec70
+// @f4 0x140a4ec70  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_BSFixedStringCS_Create_HUDMeterBase {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct OptionalPlacedF8 {
@@ -500,7 +500,7 @@ void BSTOptional_BSFixedStringCS_Create_HUDMeterBase(OptionalPlacedF8* optional)
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_Create_HUDMeterBase
 
-// @f4 0x140a4ecf0
+// @f4 0x140a4ecf0  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_BSFixedStringCS_SetValue_HUDMeterBase {
 // src: reasoned name. An optional value with its flag at +0x8.
 struct OptionalAssignedF8 {
@@ -524,7 +524,7 @@ void BSTOptional_BSFixedStringCS_SetValue_HUDMeterBase(OptionalAssignedF8* optio
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_SetValue_HUDMeterBase
 
-// @f4 0x140a4ed20
+// @f4 0x140a4ed20  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_BSFixedStringCS_SetValueIfDifferent {
 struct Object
 {
@@ -554,7 +554,7 @@ bool BSTOptional_BSFixedStringCS_SetValueIfDifferent(Object* object, Object* arV
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_SetValueIfDifferent
 
-// @f4 0x140a4eda0
+// @f4 0x140a4eda0  VC/Memory:1432
 // src: reasoned name. An object owned through the holder (virtual destructor in slot 0).
 class ResetOwnedObject {
 public:
@@ -577,7 +577,7 @@ void std_unique_ptr_reset_BSGFxShaderFXTarget(ResetOwningHolder* holder, ResetOw
     }
 }
 
-// @f4 0x142a7adf0
+// @f4 0x142a7adf0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase();
@@ -597,7 +597,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMet
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMeterBase
 
-// @f4 0x142a7ae20
+// @f4 0x142a7ae20  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -606,7 +606,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7ae30
+// @f4 0x142a7ae30  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -620,7 +620,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a7ae80
+// @f4 0x142a7ae80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase;
@@ -631,7 +631,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMeterBase
 
-// @f4 0x142a7ae90
+// @f4 0x142a7ae90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase;
@@ -642,7 +642,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMeterBase
 
-// @f4 0x142a7aea0
+// @f4 0x142a7aea0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDMeterBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

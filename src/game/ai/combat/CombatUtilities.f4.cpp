@@ -28,7 +28,7 @@
 #include "types/BSNavmesh.h"
 #include "types/EquippedItemData.h"
 
-// @f4 0x1410aeac0
+// @f4 0x1410aeac0  game/ai/combat/CombatUtilities.cpp:309
 namespace ns_CombatUtilities_GetWeaponReach {
 // src: PC_PDB_2019 0x1410aeac0
 
@@ -95,7 +95,7 @@ float CombatUtilities::GetWeaponReach(Actor* apAttacker, const BGSObjectInstance
 }
 }   // namespace ns_CombatUtilities_GetWeaponReach
 
-// @f4 0x1410af8c0
+// @f4 0x1410af8c0  game/ai/combat/CombatUtilities.cpp:907
 namespace ns_CombatUtilities_CalculateProjectileSpeed {
 class TESForm {
 public:
@@ -191,7 +191,7 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileSpeed
 
-// @f4 0x1410b1af0
+// @f4 0x1410b1af0  game/ai/combat/CombatUtilities.cpp:806
 namespace ns_CombatUtilities_CalculateExactLOS {
 class TESFile;
 
@@ -394,7 +394,7 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
 
 }   // namespace ns_CombatUtilities_CalculateExactLOS
 
-// @f4 0x1410b1da0
+// @f4 0x1410b1da0  game/ai/combat/CombatUtilities.cpp:1328
 namespace ns_CombatUtilities_IsActorUsingUnarmed {
 
 class TBO_InstanceData
@@ -481,7 +481,7 @@ bool CombatUtilities::IsActorUsingUnarmed(Actor* apActor)
 }
 }   // namespace ns_CombatUtilities_IsActorUsingUnarmed
 
-// @f4 0x1410b3290
+// @f4 0x1410b3290  game/ai/combat/CombatUtilities.cpp:2038
 namespace ns_CombatUtilities_CheckNavmeshLocation_2 {
 // src: PC_PDB_2019 0x1410b3290
 class BSPathingLocation {
@@ -507,7 +507,7 @@ bool CombatUtilities::CheckNavmeshLocation(const BSPathingLocation& arLocation, 
 }
 }   // namespace ns_CombatUtilities_CheckNavmeshLocation_2
 
-// @f4 0x1410b4720
+// @f4 0x1410b4720  game/ai/combat/CombatUtilities.cpp:2234
 namespace ns_CombatUtilities_CheckNavmeshLineOfSight {
 
 class BSPathingLocation
@@ -567,7 +567,7 @@ bool CombatUtilities::CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation
 }
 }   // namespace ns_CombatUtilities_CheckNavmeshLineOfSight
 
-// @f4 0x1410b7f70
+// @f4 0x1410b7f70  game/ai/combat/CombatUtilities.cpp:3074
 namespace ns_CombatUtilities_CalculateItemDPS {
 class TESForm {
 public:
@@ -752,7 +752,7 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
 }
 }   // namespace ns_CombatUtilities_CalculateItemDPS
 
-// @f4 0x1410b8e40
+// @f4 0x1410b8e40  game/ai/combat/CombatUtilities.cpp:694
 #pragma push_macro("g_vectorfConstants")
 namespace ns_CalculateLOSInternal {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -930,7 +930,7 @@ bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
 }   // namespace ns_CalculateLOSInternal
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1410b9200
+// @f4 0x1410b9200  game/ai/combat/CombatUtilities.cpp:1607
 namespace ns_CalculateAnticipatedPathLocation {
 // src: PDB 1.10.155 (the function's name and parameter names; class, member, method and parameter names, layouts)
 
@@ -1119,7 +1119,7 @@ bool CalculateAnticipatedPathLocation(Actor* apActor, float afTime, NiPoint3& ar
 }
 }   // namespace ns_CalculateAnticipatedPathLocation
 
-// @f4 0x1410bc5b0
+// @f4 0x1410bc5b0  game/ai/combat/CombatUtilities.cpp:1917
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities {
 // The engine's reference-counted fixed string. The shared headers do not define it yet, so this
 // stand-in carries the size the original's temporary occupies; its contents are opaque.
@@ -1169,7 +1169,7 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilte
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_CombatUtilities
 
-// @f4 0x1410bc760
+// @f4 0x1410bc760  game/ai/combat/CombatUtilities.cpp:1917
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities {
 // The engine's reference-counted fixed string. The shared headers do not define it yet, so this
 // stand-in carries the size the original's temporary occupies; its contents are opaque.
@@ -1220,7 +1220,7 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilte
 
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_CombatUtilities
 
-// @f4 0x1410bd660
+// @f4 0x1410bd660  game/ai/movement/StaticAvoidNodeManager.h:136
 namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_5d91e673 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1410bd660
@@ -1269,7 +1269,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
 template BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode<Lambda>(Lambda&);
 }   // namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_5d91e673
 
-// @f4 0x1410bd7e0
+// @f4 0x1410bd7e0  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_287b762c {
 // AIProcess_ForEachEquippedItem_lambda_287b762c: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1335,7 +1335,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_287b762c
 
-// @f4 0x1410bd870
+// @f4 0x1410bd870  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3a5c52fb {
 // AIProcess_ForEachEquippedItem_lambda_3a5c52fb: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1401,7 +1401,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3a5c52fb
 
-// @f4 0x1410bd900
+// @f4 0x1410bd900  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_584bb344 {
 // AIProcess_ForEachEquippedItem_lambda_584bb344: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1467,7 +1467,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_584bb344
 
-// @f4 0x1410bd990
+// @f4 0x1410bd990  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_7b4684cb {
 namespace BSContainer {
 enum ForEachResult {
@@ -1560,7 +1560,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_7b4684cb
 
-// @f4 0x1410bda90
+// @f4 0x1410bda90  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a25b16e5 {
 // AIProcess_ForEachEquippedItem_lambda_a25b16e5: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1626,7 +1626,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_a25b16e5
 
-// @f4 0x1410bdbb0
+// @f4 0x1410bdbb0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a35ff238 {
 namespace BSContainer {
 enum ForEachResult {
@@ -1716,7 +1716,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_a35ff238
 
-// @f4 0x1410bdcb0
+// @f4 0x1410bdcb0  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_dc037346 {
 // AIProcess_ForEachEquippedItem_lambda_dc037346: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1782,7 +1782,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_dc037346
 
-// @f4 0x1410bddd0
+// @f4 0x1410bddd0  game/ai/AIProcess.h:1416
 namespace ns_AIProcess_ForEachEquippedItem_CheckMagicFunctor {
 // AIProcess_ForEachEquippedItem_CheckMagicFunctor: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -1848,31 +1848,31 @@ uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(Owner* owner, Visitor& 
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_CheckMagicFunctor
 
-// @f4 0x142abb430
+// @f4 0x142abb430  game/ai/combat/CombatUtilities.cpp:119
 namespace ns_init_bDebugCombatLOS {
 // src: PC_PDB_2019 0x142abb430: bDebugCombatLOS. One definition, two functions: its dynamic initializer 0x142abb430 and its atexit
 // destructor 0x142beb0f0.
 SettingT<INISettingCollection> bDebugCombatLOS("bDebugCombatLOS:Combat", false);
 }   // namespace ns_init_bDebugCombatLOS
 
-// @f4 0x142abb490
+// @f4 0x142abb490  game/ai/combat/CombatUtilities.cpp:120
 // src: PC_PDB_2019 0x142abb490: bDebugCombatProjectileLOS. One definition, two functions: its dynamic initializer 0x142abb490 and its atexit
 // destructor 0x142beb130.
 SettingT<INISettingCollection> bDebugCombatProjectileLOS("bDebugCombatProjectileLOS:Combat", false);
 
-// @f4 0x142abb4f0
+// @f4 0x142abb4f0  game/ai/combat/CombatUtilities.cpp:116
 namespace ns_init_bDebugCombatTextColorDark {
 // src: PC_PDB_2019 0x142abb4f0: bDebugCombatTextColorDark. One definition, two functions: its dynamic initializer 0x142abb4f0 and its atexit
 // destructor 0x142beb170.
 SettingT<INISettingCollection> bDebugCombatTextColorDark("bDebugCombatTextColorDark:Combat", false);
 }   // namespace ns_init_bDebugCombatTextColorDark
 
-// @f4 0x142abb570
+// @f4 0x142abb570  game/ai/combat/CombatUtilities.cpp:121
 // src: PC_PDB_2019 0x142abb570: fDebugCombatProjectileLOSTime. One definition, two functions: its dynamic initializer 0x142abb570 and its atexit
 // destructor 0x142beb1b0.
 SettingT<INISettingCollection> fDebugCombatProjectileLOSTime("fDebugCombatProjectileLOSTime:Combat", 5.0f);
 
-// @f4 0x142abb700
+// @f4 0x142abb700  game/ai/combat/CombatUtilities.cpp:122
 namespace ns_init_fMountedAttackRangeMultiplier {
 // src: PC_PDB_2019 0x142abb700: fMountedAttackRangeMultiplier. One definition, two functions: its dynamic initializer 0x142abb700 and its atexit
 // destructor 0x142beb270.

@@ -3,7 +3,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x142af2610
+// @f4 0x142af2610  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier;
@@ -15,7 +15,7 @@ void UpdateLengthScale()
     ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier = real_3f800a31 / sqrtf(real_3f758559);
 }
 
-// @f4 0x142af2630
+// @f4 0x142af2630  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

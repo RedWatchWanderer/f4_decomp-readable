@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 
-// @f4 0x1419891d0
+// @f4 0x1419891d0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:104
 namespace ns_hkaPartitionedAnimationUtility_getPartitionIndices {
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -66,7 +66,7 @@ void hkaPartitionedAnimationUtility::getPartitionIndices(
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_getPartitionIndices
 
-// @f4 0x141989630
+// @f4 0x141989630  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:185
 namespace ns_hkaPartitionedAnimationUtility_getPartitionsFromIndices {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -127,7 +127,7 @@ void hkaPartitionedAnimationUtility::getPartitionsFromIndices(const hkaSkeleton*
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_getPartitionsFromIndices
 
-// @f4 0x141989c20
+// @f4 0x141989c20  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:66
 namespace ns_hkaPartitionedAnimationUtility_sortPartitionNames {
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -195,7 +195,7 @@ void hkaPartitionedAnimationUtility::sortPartitionNames(
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_sortPartitionNames
 
-// @f4 0x14198a0f0
+// @f4 0x14198a0f0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkStringPtr_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -259,7 +259,7 @@ hkLocalArray<hkStringPtr>::hkLocalArray(int capacity) : m_initialCapacity(capaci
 }
 }   // namespace ns_hkLocalArray_hkStringPtr_ctor
 
-// @f4 0x14198a180
+// @f4 0x14198a180  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkStringPtr_dtor {
 class hkMemoryAllocator
 {
@@ -381,7 +381,7 @@ public:
 template hkLocalArray<hkStringPtr>::~hkLocalArray();
 }   // namespace ns_hkLocalArray_hkStringPtr_dtor
 
-// @f4 0x14198a290
+// @f4 0x14198a290  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkStringPtr_setSize_hkaPartitionedAnimationUtility {
 
 struct hkResult
@@ -528,7 +528,7 @@ public:
 template void hkArrayBase<hkStringPtr>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkStringPtr_setSize_hkaPartitionedAnimationUtility
 
-// @f4 0x14198a3d0
+// @f4 0x14198a3d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hkaPartitionedAnimationUtility {
 
 

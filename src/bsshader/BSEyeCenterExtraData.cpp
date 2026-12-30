@@ -11,7 +11,7 @@
 #include <emmintrin.h>
 #include <immintrin.h>
 
-// @f4 0x1428a28f0
+// @f4 0x1428a28f0  bsshader/BSEyeCenterExtraData.cpp:26
 namespace ns_BSEyeCenterExtraData_CreateClone {
 class BSEyeCenterExtraData;
 
@@ -21,7 +21,7 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_CreateClone(BSEyeCenterExtraData* sel
 }
 }   // namespace ns_BSEyeCenterExtraData_CreateClone
 
-// @f4 0x1428a2900
+// @f4 0x1428a2900  bsshader/BSEyeCenterExtraData.cpp:35
 void NiFloatsExtraData_CopyMembers();
 
 void BSEyeCenterExtraData_CopyMembers(void)
@@ -30,7 +30,7 @@ void BSEyeCenterExtraData_CopyMembers(void)
     return;
 }
 
-// @f4 0x1428a2910
+// @f4 0x1428a2910  bsshader/BSEyeCenterExtraData.cpp:46
 void NiFloatsExtraData_LoadBinary();
 
 void BSEyeCenterExtraData_LoadBinary(void)
@@ -39,7 +39,7 @@ void BSEyeCenterExtraData_LoadBinary(void)
     return;
 }
 
-// @f4 0x1428a2920
+// @f4 0x1428a2920  bsshader/BSEyeCenterExtraData.cpp:51
 void NiFloatsExtraData_LinkObject();
 
 void BSEyeCenterExtraData_LinkObject(void)
@@ -48,7 +48,7 @@ void BSEyeCenterExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x1428a2930
+// @f4 0x1428a2930  bsshader/BSEyeCenterExtraData.cpp:56
 void NiFloatsExtraData_RegisterStreamables();
 
 void BSEyeCenterExtraData_RegisterStreamables(void)
@@ -57,7 +57,7 @@ void BSEyeCenterExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428a2940
+// @f4 0x1428a2940  bsshader/BSEyeCenterExtraData.cpp:61
 void NiFloatsExtraData_SaveBinary();
 
 void BSEyeCenterExtraData_SaveBinary(void)
@@ -66,7 +66,7 @@ void BSEyeCenterExtraData_SaveBinary(void)
     return;
 }
 
-// @f4 0x1428a2950
+// @f4 0x1428a2950  bsshader/BSEyeCenterExtraData.cpp:66
 namespace ns_BSEyeCenterExtraData_IsEqual {
 // src: PC_PDB_2019 0x1428a2950
 class NiObject;
@@ -90,7 +90,7 @@ bool BSEyeCenterExtraData::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_BSEyeCenterExtraData_IsEqual
 
-// @f4 0x1428a2960
+// @f4 0x1428a2960  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_BSEyeCenterExtraData_CreateObject {
 struct MemoryManager;
 struct EyeCenterExtraData;
@@ -156,7 +156,7 @@ EyeCenterExtraData* BSEyeCenterExtraData_CreateObject()
 }
 }   // namespace ns_BSEyeCenterExtraData_CreateObject
 
-// @f4 0x1428a2a20
+// @f4 0x1428a2a20  bsshader/BSEyeCenterExtraData.cpp:71
 namespace ns_BSEyeCenterExtraData_ctor_NiPoint3 {
 // src: RTTI NiFloatsExtraData
 class NiFloatsExtraData : public NiExtraData {
@@ -187,7 +187,7 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data,
 }
 }   // namespace ns_BSEyeCenterExtraData_ctor_NiPoint3
 
-// @f4 0x1428a2ac0
+// @f4 0x1428a2ac0  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_CreateNS_BSEyeCenterExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSEyeCenterExtraData_CreateObject();
@@ -199,7 +199,7 @@ void CreateNS_BSEyeCenterExtraData_Create(void)
 }
 }   // namespace ns_CreateNS_BSEyeCenterExtraData_Create
 
-// @f4 0x1428a2ad0
+// @f4 0x1428a2ad0  bsshader/BSEyeCenterExtraData.h:35
 namespace ns_BSEyeCenterExtraData_ctor {
 struct BSEyeCenterExtraData
 {
@@ -274,7 +274,7 @@ void* BSEyeCenterExtraData_scalar_deleting_dtor(BSEyeCenterExtraData* apArg1, in
 }
 }   // namespace ns_BSEyeCenterExtraData_scalar_deleting_dtor
 
-// @f4 0x1428a2bc0
+// @f4 0x1428a2bc0  bsshader/BSEyeCenterExtraData.h:31
 namespace ns_BSEyeCenterExtraData_GetRTTI {
 class NiRTTI;
 class BSEyeCenterExtraData;
@@ -287,7 +287,7 @@ const NiRTTI* BSEyeCenterExtraData_GetRTTI(const BSEyeCenterExtraData*)
 }
 }   // namespace ns_BSEyeCenterExtraData_GetRTTI
 
-// @f4 0x1428a2bd0
+// @f4 0x1428a2bd0  bsshader/BSEyeCenterExtraData.h:42
 class BSEyeCenterExtraData;
 
 bool BSEyeCenterExtraData_KeepForExport(const BSEyeCenterExtraData*)
@@ -725,7 +725,7 @@ __m128 CalcFourVectorPairExtrema(const __m128* a, const __m128* b, const __m128*
 }
 }   // namespace f4m_1428ac070
 
-// @f4 0x142b4f660
+// @f4 0x142b4f660  bsshader/BSEyeCenterExtraData.cpp:76
 namespace ns_init_BSEyeCenterExtraData_Key {
 class BSFixedString;
 
@@ -742,7 +742,7 @@ void InitializeECEDFixedString()
 }
 }   // namespace ns_init_BSEyeCenterExtraData_Key
 
-// @f4 0x142b4f690
+// @f4 0x142b4f690  bsshader/BSEyeCenterExtraData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSEyeCenterExtraData_ms_RTTI;

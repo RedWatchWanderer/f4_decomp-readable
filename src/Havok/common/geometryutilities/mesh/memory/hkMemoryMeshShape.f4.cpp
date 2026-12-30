@@ -7,7 +7,7 @@
 #include "types/hkMeshBoneIndexMapping.h"
 #include "types/hkMeshPrimitiveUtil.h"
 
-// @f4 0x141f5c0f0
+// @f4 0x141f5c0f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.cpp:90
 namespace ns_hkMemoryMeshShape_dtor {
 class hkMemoryAllocator {
 public:
@@ -55,7 +55,7 @@ hkMemoryMeshShape::~hkMemoryMeshShape() {
 }
 }   // namespace ns_hkMemoryMeshShape_dtor
 
-// @f4 0x141f5c220
+// @f4 0x141f5c220  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.cpp:98
 // src: PC_PDB_2019 0x141f5c220
 // Havok/Common/GeometryUtilities/Mesh/Memory/hkMemoryMeshShape.cpp
 

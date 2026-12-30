@@ -7,7 +7,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c37790
+// @f4 0x141c37790  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:132
 namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers {
 struct NiBSplineCompPoint3Interpolator;
 struct Arg1;
@@ -38,7 +38,7 @@ void NiBSplineCompPoint3Interpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers
 
-// @f4 0x141c377d0
+// @f4 0x141c377d0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:149
 namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -76,7 +76,7 @@ void NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_LoadBinary
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary
 
-// @f4 0x141c37820
+// @f4 0x141c37820  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:155
 void NiBSplinePoint3Interpolator_LinkObject();
 
 void NiBSplineCompPoint3Interpolator_LinkObject(void)
@@ -85,7 +85,7 @@ void NiBSplineCompPoint3Interpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c37830
+// @f4 0x141c37830  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:160
 unsigned char NiBSplinePoint3Interpolator_RegisterStreamables();
 
 bool NiBSplineCompPoint3Interpolator_RegisterStreamables()
@@ -94,7 +94,7 @@ bool NiBSplineCompPoint3Interpolator_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c37850
+// @f4 0x141c37850  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:169
 namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -133,7 +133,7 @@ void NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_SaveBinary
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary
 
-// @f4 0x141c37900
+// @f4 0x141c37900  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:145
 namespace ns_NiBSplineCompPoint3Interpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -242,7 +242,7 @@ NiObject* NiBSplineCompPoint3Interpolator::CreateObject()
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_CreateObject
 
-// @f4 0x141c379c0
+// @f4 0x141c379c0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:28
 namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiBSplineData {
 struct NiBSplineCompPoint3Interpolator
 {
@@ -262,7 +262,7 @@ NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineD
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiBSplineData
 
-// @f4 0x141c37a00
+// @f4 0x141c37a00  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:37
 namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiPoint3 {
 struct NiBSplineCompPoint3Interpolator
 {
@@ -282,7 +282,7 @@ NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(N
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiPoint3
 
-// @f4 0x141c37bb0
+// @f4 0x141c37bb0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:119
 class NiBSplineCompPoint3Interpolator;
 
 bool NiBSplineCompPoint3Interpolator_UsesCompressedControlPoints(const NiBSplineCompPoint3Interpolator*)
@@ -290,7 +290,7 @@ bool NiBSplineCompPoint3Interpolator_UsesCompressedControlPoints(const NiBSpline
     return true;
 }
 
-// @f4 0x141c37bc0
+// @f4 0x141c37bc0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:145
 void NiBSplineCompPoint3Interpolator_CreateObject();
 
 void CreateNS_NiBSplineCompPoint3Interpolator_Create(void)
@@ -338,7 +338,7 @@ void* NiBSplineCompPoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apA
     return apArg1;
 }
 
-// @f4 0x141c37c50
+// @f4 0x141c37c50  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:27
 namespace ns_NiBSplineCompPoint3Interpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBSplineCompPoint3Interpolator_ms_RTTI;
@@ -355,7 +355,7 @@ const NiRTTI* NiBSplineCompPoint3Interpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_GetRTTI
 
-// @f4 0x141c37c60
+// @f4 0x141c37c60  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:53
 void NiInterpolator_Update();
 
 void NiBSplineCompPoint3Interpolator_Update(void)
@@ -364,7 +364,7 @@ void NiBSplineCompPoint3Interpolator_Update(void)
     return;
 }
 
-// @f4 0x141c37c70
+// @f4 0x141c37c70  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:54
 void NiInterpolator_Update_NiColorA();
 
 void NiBSplineCompPoint3Interpolator_Update_NiColorA(void)
@@ -373,7 +373,7 @@ void NiBSplineCompPoint3Interpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c37c80
+// @f4 0x141c37c80  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:52
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplineCompPoint3Interpolator_Update_NiQuatTransform(void)
@@ -382,7 +382,7 @@ void NiBSplineCompPoint3Interpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c37c90
+// @f4 0x141c37c90  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:55
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineCompPoint3Interpolator_Update_NiQuaternion(void)
@@ -391,7 +391,7 @@ void NiBSplineCompPoint3Interpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c37ca0
+// @f4 0x141c37ca0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.h:51
 void NiInterpolator_Update_bool();
 
 void NiBSplineCompPoint3Interpolator_Update_bool(void)
@@ -400,7 +400,7 @@ void NiBSplineCompPoint3Interpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1670
+// @f4 0x142af1670  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineCompPoint3Interpolator_ms_RTTI;

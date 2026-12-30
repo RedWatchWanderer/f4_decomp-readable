@@ -22,7 +22,7 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/BSGeometryConstructor.h"
 
-// @f4 0x141ce1f20
+// @f4 0x141ce1f20  bsmain/BSGeometryConstructor.cpp:23
 uint64_t BSNiTriShapeConstructor_ctor();
 uint64_t BSNiLinesConstructor_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -42,7 +42,7 @@ uint64_t BSGeometryConstructor_ctor(uint64_t self, uint64_t apParent)
     return self;
 }
 
-// @f4 0x141ce1f70
+// @f4 0x141ce1f70  bsmain/BSGeometryConstructor.cpp:28
 namespace ns_BSGeometryConstructor_dtor {
 class NiRefObject
 {
@@ -73,7 +73,7 @@ void BSGeometryConstructor_dtor(BSGeometryConstructor* apThis)
 }
 }   // namespace ns_BSGeometryConstructor_dtor
 
-// @f4 0x141ce1fb0
+// @f4 0x141ce1fb0  bsmain/BSGeometryConstructor.cpp:38
 namespace ns_BSGeometryConstructor_AddSphere {
 uint64_t BSGeometryConstructor_AddShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -97,7 +97,7 @@ uint64_t BSGeometryConstructor_AddSphere(uint64_t self, float afRadius, uint64_t
 }
 }   // namespace ns_BSGeometryConstructor_AddSphere
 
-// @f4 0x141ce2000
+// @f4 0x141ce2000  bsmain/BSGeometryConstructor.cpp:50
 namespace ns_BSGeometryConstructor_AddWireSphere {
 uint64_t BSGeometryConstructor_AddWireShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -121,7 +121,7 @@ uint64_t BSGeometryConstructor_AddWireSphere(uint64_t self, float afRadius, uint
 }
 }   // namespace ns_BSGeometryConstructor_AddWireSphere
 
-// @f4 0x141ce2050
+// @f4 0x141ce2050  bsmain/BSGeometryConstructor.cpp:63
 namespace ns_BSGeometryConstructor_AddCylinder {
 extern "C" void* BSCylinderConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddShape(void* self, void* desc, void* a, void* b, void* c);
@@ -150,7 +150,7 @@ extern "C" void BSGeometryConstructor_AddCylinder(BSGeometryConstructor* self, f
 }
 }   // namespace ns_BSGeometryConstructor_AddCylinder
 
-// @f4 0x141ce20c0
+// @f4 0x141ce20c0  bsmain/BSGeometryConstructor.cpp:75
 namespace ns_BSGeometryConstructor_AddTube {
 uint64_t BSGeometryConstructor_AddShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -180,7 +180,7 @@ uint64_t BSGeometryConstructor_AddTube(uint64_t self, float afRadius, float afHe
 }
 }   // namespace ns_BSGeometryConstructor_AddTube
 
-// @f4 0x141ce2130
+// @f4 0x141ce2130  bsmain/BSGeometryConstructor.cpp:88
 namespace ns_BSGeometryConstructor_AddCone_NiMatrix3 {
 uint64_t BSGeometryConstructor_AddShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -210,7 +210,7 @@ uint64_t BSGeometryConstructor_AddCone(uint64_t self, float afTopRadius, float a
 }
 }   // namespace ns_BSGeometryConstructor_AddCone_NiMatrix3
 
-// @f4 0x141ce24c0
+// @f4 0x141ce24c0  bsmain/BSGeometryConstructor.cpp:130
 namespace ns_BSGeometryConstructor_AddRoundedCone {
 
 
@@ -245,7 +245,7 @@ void BSGeometryConstructor::AddRoundedCone(float afAngle, float afHeight,
 }
 }   // namespace ns_BSGeometryConstructor_AddRoundedCone
 
-// @f4 0x141ce2520
+// @f4 0x141ce2520  bsmain/BSGeometryConstructor.cpp:144
 namespace ns_BSGeometryConstructor_AddCapsule_NiMatrix3 {
 struct ShapeMesh;
 struct ShapeTransform;
@@ -278,7 +278,7 @@ void BSGeometryConstructor_AddCapsule(ShapeMesh* mesh, float afRadius, float afH
 }
 }   // namespace ns_BSGeometryConstructor_AddCapsule_NiMatrix3
 
-// @f4 0x141ce2700
+// @f4 0x141ce2700  bsmain/BSGeometryConstructor.cpp:170
 namespace ns_BSGeometryConstructor_AddWireCapsule_NiMatrix3 {
 extern "C" void* BSCapsuleConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* desc, void* a, void* b, void* c);
@@ -308,7 +308,7 @@ extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self,
 }
 }   // namespace ns_BSGeometryConstructor_AddWireCapsule_NiMatrix3
 
-// @f4 0x141ce28e0
+// @f4 0x141ce28e0  bsmain/BSGeometryConstructor.cpp:195
 namespace ns_BSGeometryConstructor_AddBox {
 struct Arg1;
 struct Localm28;
@@ -347,7 +347,7 @@ void BSGeometryConstructor_AddBox(void*, Arg1* arExtents, unsigned __int64 arCen
 }
 }   // namespace ns_BSGeometryConstructor_AddBox
 
-// @f4 0x141ce2940
+// @f4 0x141ce2940  bsmain/BSGeometryConstructor.cpp:206
 namespace ns_BSGeometryConstructor_AddWireBox {
 class BSGeometryConstructor;
 class BSBoxConstructor
@@ -372,7 +372,7 @@ void BSGeometryConstructor_AddWireBox(BSGeometryConstructor* self, const float* 
 }
 }   // namespace ns_BSGeometryConstructor_AddWireBox
 
-// @f4 0x141ce29a0
+// @f4 0x141ce29a0  bsmain/BSGeometryConstructor.cpp:219
 namespace ns_BSGeometryConstructor_AddOrientedBox {
 struct NiPoint3;
 struct Object2;
@@ -431,7 +431,7 @@ void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, const NiPoint
 }
 }   // namespace ns_BSGeometryConstructor_AddOrientedBox
 
-// @f4 0x141ce2b00
+// @f4 0x141ce2b00  bsmain/BSGeometryConstructor.cpp:244
 namespace ns_BSGeometryConstructor_AddArrow {
 struct NiPoint3 {
     float x;
@@ -463,7 +463,7 @@ void BSGeometryConstructor::AddArrow(const NiPoint3& arStart, const NiPoint3& ar
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow
 
-// @f4 0x141ce2b80
+// @f4 0x141ce2b80  bsmain/BSGeometryConstructor.cpp:256
 namespace ns_BSGeometryConstructor_AddArrow_2 {
 struct BSArrowConstructor
 {
@@ -485,7 +485,7 @@ void BSGeometryConstructor_AddArrow_2(uint64_t object, float afSize, const Vecto
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow_2
 
-// @f4 0x141ce2c80
+// @f4 0x141ce2c80  bsmain/BSGeometryConstructor.cpp:280
 namespace ns_BSGeometryConstructor_AddWireArrow_2 {
 struct BSArrowConstructor
 {
@@ -507,7 +507,7 @@ void BSGeometryConstructor_AddWireArrow(uint64_t object, float afSize, const Vec
 }
 }   // namespace ns_BSGeometryConstructor_AddWireArrow_2
 
-// @f4 0x141ce2d00
+// @f4 0x141ce2d00  bsmain/BSGeometryConstructor.cpp:290
 namespace ns_BSGeometryConstructor_AddCircle {
 uint64_t BSGeometryConstructor_AddWireShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -531,7 +531,7 @@ uint64_t BSGeometryConstructor_AddCircle(uint64_t self, float afRadius, uint64_t
 }
 }   // namespace ns_BSGeometryConstructor_AddCircle
 
-// @f4 0x141ce2d50
+// @f4 0x141ce2d50  bsmain/BSGeometryConstructor.cpp:302
 namespace ns_BSGeometryConstructor_AddRing {
 uint64_t BSGeometryConstructor_AddShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -557,7 +557,7 @@ uint64_t BSGeometryConstructor_AddRing(uint64_t self, float afInnerRadius, float
 }
 }   // namespace ns_BSGeometryConstructor_AddRing
 
-// @f4 0x141ce2db0
+// @f4 0x141ce2db0  bsmain/BSGeometryConstructor.cpp:337
 namespace ns_BSGeometryConstructor_AddQuad_float {
 uint64_t BSGeometryConstructor_AddShape(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSShapeConstructor_dtor(uint64_t);
@@ -581,7 +581,7 @@ uint64_t BSGeometryConstructor_AddQuad_float(uint64_t self, float afLength, floa
 }
 }   // namespace ns_BSGeometryConstructor_AddQuad_float
 
-// @f4 0x141ce2e70
+// @f4 0x141ce2e70  bsmain/BSGeometryConstructor.cpp:361
 namespace ns_BSGeometryConstructor_AddDisk_2 {
 class BSGeometryConstructor;
 // Disk-construction request built on the stack before dispatch.  src: RTTI (??_7BSDiskConstructor@@6B@)
@@ -610,7 +610,7 @@ void BSGeometryConstructor_AddDisk(BSGeometryConstructor* ctx, float afRadius, f
 }
 }   // namespace ns_BSGeometryConstructor_AddDisk_2
 
-// @f4 0x141ce31e0
+// @f4 0x141ce31e0  bsmain/BSGeometryConstructor.cpp:420
 // src: PC_PDB_2019 0x141ce31e0
 
 
@@ -637,7 +637,7 @@ void BSGeometryConstructor_AddTriangle(void* self, NiPoint3 const* apVerts, NiCo
     BSNiTriShapeConstructor_AddTriangles(self, 3, triangle, arColor);
 }
 
-// @f4 0x141ce32a0
+// @f4 0x141ce32a0  bsmain/BSGeometryConstructor.cpp:430
 
 
 
@@ -679,7 +679,7 @@ void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiCol
     BSNiLinesConstructor_AddLines(&this->LinesConstructor, 4, vertexArray, colorArray, reinterpret_cast<const bool*>(&boolArray));
 }
 
-// @f4 0x141ce3390
+// @f4 0x141ce3390  bsmain/BSGeometryConstructor.cpp:443
 namespace ns_BSGeometryConstructor_AddQuad {
 class NiColorA;
 // src: PDB 1.10.155
@@ -731,7 +731,7 @@ void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3
 }
 }   // namespace ns_BSGeometryConstructor_AddQuad
 
-// @f4 0x141ce3500
+// @f4 0x141ce3500  bsmain/BSGeometryConstructor.cpp:457
 namespace ns_BSGeometryConstructor_AddWireQuad {
 class NiPoint3
 {
@@ -778,7 +778,7 @@ void BSGeometryConstructor::AddWireQuad(const NiPoint3* apVerts, const NiColorA&
 }
 }   // namespace ns_BSGeometryConstructor_AddWireQuad
 
-// @f4 0x141ce3620
+// @f4 0x141ce3620  bsmain/BSGeometryConstructor.cpp:312
 
 
 
@@ -799,7 +799,7 @@ void BSGeometryConstructor::AddLine(const NiPoint3& arStart, const NiPoint3& arE
     LinesConstructor.AddLine(lineVertices[0], lineVertices[1], arColor, arColor);
 }
 
-// @f4 0x141ce36c0
+// @f4 0x141ce36c0  bsmain/BSGeometryConstructor.cpp:324
 namespace ns_BSGeometryConstructor_AddLine_2 {
 struct NiPoint3
 {
@@ -840,7 +840,7 @@ void BSGeometryConstructor::AddLine(const NiPoint3& arStart, const NiPoint3& arE
 }
 }   // namespace ns_BSGeometryConstructor_AddLine_2
 
-// @f4 0x141ce3de0
+// @f4 0x141ce3de0  bsmain/BSGeometryConstructor.cpp:468
 namespace ns_BSGeometryConstructor_Flush {
 struct BSGeometryConstructor;
 
@@ -861,7 +861,7 @@ void BSGeometryConstructor::Flush()
 }
 }   // namespace ns_BSGeometryConstructor_Flush
 
-// @f4 0x141ce3e30
+// @f4 0x141ce3e30  bsmain/BSGeometryConstructor.cpp:482
 struct Cls {
     RefCounted* unk00;
     uint8_t unk08[0x40];
@@ -910,7 +910,7 @@ extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* value
     }
 }
 
-// @f4 0x141ce4570
+// @f4 0x141ce4570  bsmain/BSGeometryConstructor.cpp:553
 void BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(uint64_t, uint32_t);
 
 void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uint32_t auiColorCount,uint32_t *arColor)
@@ -937,7 +937,7 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
   return;
 }
 
-// @f4 0x141ce45e0
+// @f4 0x141ce45e0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiColorA_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -951,7 +951,7 @@ InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
 }
 }   // namespace ns_BSScrapArray_NiColorA_ctor
 
-// @f4 0x141ce4630
+// @f4 0x141ce4630  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -1000,7 +1000,7 @@ void AllocatorArray::BSScrapArray_NiColorA_dtor()
 }
 }   // namespace ns_BSScrapArray_NiColorA_dtor
 
-// @f4 0x141ce4890
+// @f4 0x141ce4890  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1318,7 +1318,7 @@ BSSphereConstructor* BSSphereConstructor::BSSphereConstructor_scalar_deleting_dt
 }
 }   // namespace ns_BSSphereConstructor_scalar_deleting_dtor
 
-// @f4 0x141ce4df0
+// @f4 0x141ce4df0  bsmain/BSNiLinesConstructor.h:31
 namespace ns_BSNiLinesConstructor_AddLine_BSGeometryConstructor {
 void BSNiLinesConstructor_AddLine(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -1328,7 +1328,7 @@ void BSNiLinesConstructor_AddLine_BSGeometryConstructor(unsigned __int64 auiArg0
 }
 }   // namespace ns_BSNiLinesConstructor_AddLine_BSGeometryConstructor
 
-// @f4 0x141ce4e10
+// @f4 0x141ce4e10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1354,7 +1354,7 @@ void NiCamera::BSTArray_NiColorA_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Clear
 
-// @f4 0x141ce4e70
+// @f4 0x141ce4e70  bsmain/BSShapeConstructor.h:234
 namespace ns_BSSupportedShapeConstructor_CreateTriangleData {
 extern "C" void* BSSphereConstructor_vftable;
 extern "C" float real_3f800000;
@@ -1399,7 +1399,7 @@ extern "C" bool BSSupportedShapeConstructor_CreateTriangleData(void* self, List*
 }
 }   // namespace ns_BSSupportedShapeConstructor_CreateTriangleData
 
-// @f4 0x141ce4f00
+// @f4 0x141ce4f00  bsmain/BSShapeConstructor.h:252
 namespace ns_BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData {
 extern "C" void* BSSphereConstructor_vftable;
 extern "C" float real_3f800000;
@@ -1444,7 +1444,7 @@ extern "C" bool BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWi
 }
 }   // namespace ns_BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_CreateWireData
 
-// @f4 0x141ce5000
+// @f4 0x141ce5000  bscore/BSTArray.inl:380
 extern "C" {
 bool __fastcall BSScrapArrayAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void* alloc, uint32_t newCap, uint32_t oldSize, uint32_t a4, uint32_t a5, uint32_t elemSize);
@@ -1504,7 +1504,7 @@ bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
     return bResult;
 }
 
-// @f4 0x142af5410
+// @f4 0x142af5410  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSGeometryConstructor {
 extern float DEG_TO_RAD_BSGeometryConstructor;
 extern float DEG_1_BSGeometryConstructor;
@@ -1515,7 +1515,7 @@ void init_DEG_1_BSGeometryConstructor()
 }
 }   // namespace ns_init_DEG_1_BSGeometryConstructor
 
-// @f4 0x142af5430
+// @f4 0x142af5430  bscore/bscoremath.h:58
 extern float DEG_360_BSGeometryConstructor;
 extern float DEG_1_BSGeometryConstructor;
 

@@ -11,7 +11,7 @@
 #include "types/hknpMotionIdBaseDiscriminant.h"
 #include "types/hknpVehicleAerodynamics.h"
 
-// @f4 0x141f957f0
+// @f4 0x141f957f0  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.cpp:37
 namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamics {
 
 
@@ -165,7 +165,7 @@ void hknpVehicleDefaultAerodynamics::calcAerodynamics(const hkReal deltaTime, co
 }
 }   // namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamics
 
-// @f4 0x141f959f0
+// @f4 0x141f959f0  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.cpp:24
 class hknpVehicleInstance;
 
 
@@ -187,7 +187,7 @@ float hknpVehicleDefaultAerodynamics::calcAerodynamicDrag(float forwardSpeed) co
     return (-0.5f * m_airDensity * m_dragCoefficient * m_frontalArea) * hkMath::fabs(forwardSpeed) * forwardSpeed;
 }
 
-// @f4 0x141f95a30
+// @f4 0x141f95a30  Havok/physics/physics/extensions/vehicle/aerodynamics/default/hknpVehicleDefaultAerodynamics.cpp:31
 // src: PC_PDB_2019 0x141f95a30
 
 struct RatioSource
@@ -204,7 +204,7 @@ float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self
     return self->m_a * 0.5f * self->m_c * self->m_b * x * x;
 }
 
-// @f4 0x141f95a50
+// @f4 0x141f95a50  Havok/physics/physics/extensions/vehicle/aerodynamics/hknpVehicleAerodynamics.h:48
 struct Object;
 
 struct Object

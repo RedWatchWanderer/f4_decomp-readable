@@ -36,7 +36,7 @@
 #include "types/hkLoader.h"
 #include "types/hkbAssetLoader.h"
 
-// @f4 0x141703050
+// @f4 0x141703050  bsanimation/BShkbUtils.cpp:309
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BShkbUtils_PerformOncePerLoadBehaviorOperations {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -275,7 +275,7 @@ hkbSymbolIdMap *PerformOncePerLoadBehaviorOperations(BSTSmallArray<LoadedBehavio
 }   // namespace ns_BShkbUtils_PerformOncePerLoadBehaviorOperations
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1417036f0
+// @f4 0x1417036f0  bsanimation/BShkbUtils.cpp:474
 namespace ns_BShkbUtils_LinkSubBehaviorSymbols {
 template <class Operations, class Allocator> class hkCachedHashMap {
   void *m_elem;
@@ -342,7 +342,7 @@ void LinkSubBehaviorSymbols(hkbBehaviorGraph &arRootSubBehavior,
 }
 }   // namespace ns_BShkbUtils_LinkSubBehaviorSymbols
 
-// @f4 0x141703c80
+// @f4 0x141703c80  bsanimation/BShkbUtils.cpp:580
 namespace ns_BShkbUtils_RetrieveEventNamesAndIDsFromSymbolLinker {
 class BSFixedString {
 public:
@@ -482,7 +482,7 @@ void RetrieveEventNamesAndIDsFromSymbolLinker(
 } // namespace BShkbUtils
 }   // namespace ns_BShkbUtils_RetrieveEventNamesAndIDsFromSymbolLinker
 
-// @f4 0x141703ed0
+// @f4 0x141703ed0  bsanimation/BShkbUtils.cpp:598
 namespace ns_BShkbUtils_RetrieveVariableNamesAndIDsFromSymbolLinker {
 class BSFixedString {
 public:
@@ -598,7 +598,7 @@ void RetrieveVariableNamesAndIDsFromSymbolLinker(
 }
 }   // namespace ns_BShkbUtils_RetrieveVariableNamesAndIDsFromSymbolLinker
 
-// @f4 0x1417043f0
+// @f4 0x1417043f0  bsanimation/BShkbUtils.cpp:716
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BShkbUtils_CreateStateArrayFromVariables {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -748,7 +748,7 @@ namespace BShkbUtils {
 }   // namespace ns_BShkbUtils_CreateStateArrayFromVariables
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141704610
+// @f4 0x141704610  bsanimation/BShkbUtils.cpp:748
 namespace ns_BShkbUtils_CreateBoneMapping {
 struct hkaBone
 {
@@ -813,7 +813,7 @@ void CreateBoneMapping(const BSFixedString& arProjectName, const hkaSkeleton& ar
 }
 }   // namespace ns_BShkbUtils_CreateBoneMapping
 
-// @f4 0x141704710
+// @f4 0x141704710  bsanimation/BShkbUtils.cpp:776
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BShkbUtils_SetupBoneLODArray {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -953,7 +953,7 @@ void BShkbUtils::SetupBoneLODArray(
 }   // namespace ns_BShkbUtils_SetupBoneLODArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1417050c0
+// @f4 0x1417050c0  bsanimation/BShkbUtils.cpp:1144
 namespace ns_BShkbUtils_IsGraphInTransition {
 // src: PC_PDB_2019 0x1417050c0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -1301,7 +1301,7 @@ namespace BShkbUtils
 }
 }   // namespace ns_BShkbUtils_IsGraphInTransition
 
-// @f4 0x141705430
+// @f4 0x141705430  bsanimation/BShkbUtils.cpp:1183
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BShkbUtils_ConvertAnimationAnnotations {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1575,7 +1575,7 @@ namespace BShkbUtils
 }   // namespace ns_BShkbUtils_ConvertAnimationAnnotations
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141705d60
+// @f4 0x141705d60  bsanimation/BShkbUtils.cpp:1736
 namespace ns_BShkbUtils_GraphTraverser_Next {
 class hkbNode;
 struct ChildInfo {
@@ -1677,7 +1677,7 @@ hkbNode *BShkbUtils::GraphTraverser::Next() {
 }
 }   // namespace ns_BShkbUtils_GraphTraverser_Next
 
-// @f4 0x1417060b0
+// @f4 0x1417060b0  bsanimation/BShkbUtils.cpp:1269
 namespace ns_BShkbUtils_SetupStateMachineTemplateMap {
 // BShkbUtils::SetupStateMachineTemplateMap
 // src: PC_PDB_2019 0x1417060b0
@@ -1852,7 +1852,7 @@ namespace BShkbUtils
 }
 }   // namespace ns_BShkbUtils_SetupStateMachineTemplateMap
 
-// @f4 0x1417064b0
+// @f4 0x1417064b0  bsanimation/BShkbUtils.cpp:1852
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResourceAssetLoader_loadAsset {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2216,7 +2216,7 @@ void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFil
 }   // namespace ns_BSResourceAssetLoader_loadAsset
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1417069f0
+// @f4 0x1417069f0  bsanimation/BShkbUtils.cpp:1961
 namespace ns_LoadBehaviorHelper {
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
@@ -2392,7 +2392,7 @@ LoadBehaviorHelper(const char *apRootDir, const char *apFilename,
 }
 }   // namespace ns_LoadBehaviorHelper
 
-// @f4 0x141707140
+// @f4 0x141707140  bsanimation/BShkbUtils.cpp:2148
 namespace ns_LoadCharacterData {
 struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
@@ -2480,7 +2480,7 @@ void LoadCharacterData(const char* apRootPath, hkbProjectData& arhkbProjectData,
 }
 }   // namespace ns_LoadCharacterData
 
-// @f4 0x141707610
+// @f4 0x141707610  bsanimation/BShkbUtils.cpp:2678
 namespace ns_LoadRagdoll {
 class hkClass
 {
@@ -2622,7 +2622,7 @@ bool LoadRagdoll(hkbCharacter& arhkbCharacter, hkRootLevelContainer const& arRoo
 }  // namespace
 }   // namespace ns_LoadRagdoll
 
-// @f4 0x141708280
+// @f4 0x141708280  bsanimation/BShkbUtils.cpp:2381
 namespace ns_ConvertAnnotationsToTriggers {
 struct hkaAnnotationTrack
 {
@@ -2827,7 +2827,7 @@ void ConvertAnnotationsToTriggers(hkbClipGenerator& arClipGenerator,
 }
 }   // namespace ns_ConvertAnnotationsToTriggers
 
-// @f4 0x141708a50
+// @f4 0x141708a50  bsanimation/BShkbUtils.cpp:2661
 namespace ns_ClipAddingFunctor_operator_call {
 
 
@@ -2934,7 +2934,7 @@ bool ClipAddingFunctor::ClipAddingFunctor_operator_call(const hkbContext& arCont
 }
 }   // namespace ns_ClipAddingFunctor_operator_call
 
-// @f4 0x141709d20
+// @f4 0x141709d20  bsanimation/BShkbUtils.cpp:2120
 namespace ns_LinkBehavior_BSTSmallArray_LoadedBehavior_1 {
 
 class hkbSymbolLinker;
@@ -3092,7 +3092,7 @@ void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1
 }
 }   // namespace ns_LinkBehavior_BSTSmallArray_LoadedBehavior_1
 
-// @f4 0x14170a550
+// @f4 0x14170a550  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_BSAnimationDBData {
 class BSAnimationDBData;
 
@@ -3260,7 +3260,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Replicate_BSAnimationDBData
 
-// @f4 0x14170c100
+// @f4 0x14170c100  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 // Destroys a scatter table of BSFixedString pairs that lives in a scrap heap: releases every used entry,
 // returns the entry block to the scrap heap and empties the table.
@@ -3365,7 +3365,7 @@ BSTScatterTableBase<BSFixedStringScrapTableTraits>::~BSTScatterTableBase()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
 
-// @f4 0x14170c270
+// @f4 0x14170c270  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbStateMachine_ProspectiveTransitionInfo_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3483,7 +3483,7 @@ hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbStateMachine_ProspectiveTransitionInfo_dtor
 
-// @f4 0x14170cdb0
+// @f4 0x14170cdb0  bsanimation/BShkbUtils.cpp:676
 namespace ns_BShkbUtils_CreateStateArrayFunctor_operator_call {
 
 extern BSFixedString StateNamePrefixSC;

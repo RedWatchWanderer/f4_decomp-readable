@@ -7,7 +7,7 @@
 #include <math.h>
 #include "fields/NiPSysAirFieldAirFrictionCtlr.h"
 
-// @f4 0x141c67d30
+// @f4 0x141c67d30  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:54
 extern float real_3f800000;
 
 // src: PC_PDB_2019 0x141c67d30
@@ -25,7 +25,7 @@ void NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue(void* self, float fValue)
     *(float*)((char*)rax + 0x78) = value;
 }
 
-// @f4 0x141c67e10
+// @f4 0x141c67e10  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.inl:60
 namespace ns_NiPSysAirFieldModifier_SetAirFriction {
 extern float real_3f800000;
 
@@ -48,7 +48,7 @@ void NiPSysAirFieldModifier::NiPSysAirFieldModifier_SetAirFriction(float fAirFri
 }
 }   // namespace ns_NiPSysAirFieldModifier_SetAirFriction
 
-// @f4 0x142af2d70
+// @f4 0x142af2d70  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr;
@@ -64,7 +64,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr()
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldAirFrictionCtlr = result;
 }
 
-// @f4 0x142af2d90
+// @f4 0x142af2d90  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

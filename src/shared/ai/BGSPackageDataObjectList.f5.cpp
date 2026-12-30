@@ -13,7 +13,7 @@
 #include "TESObjectREFR.h"
 #include "types/IAITarget.h"
 
-// @f4 0x1406ae590
+// @f4 0x1406ae590  shared/ai/BGSPackageDataObjectList.cpp:141
 namespace ns_ObjectListItem_AllocateLocation {
 class TESBoundObject;
 
@@ -169,7 +169,7 @@ const IAIWorldLocation* ObjectListItem::AllocateLocation(AIWorldLocationContext&
 }
 }   // namespace ns_ObjectListItem_AllocateLocation
 
-// @f4 0x1406aea40
+// @f4 0x1406aea40  shared/ai/BGSPackageDataObjectList.cpp:105
 namespace ns_ObjectListItem_operator_eq {
 
 class TESFileArray;

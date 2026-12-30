@@ -39,7 +39,7 @@
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/ActorMover.h"
 
-// @f4 0x140d77690
+// @f4 0x140d77690  game/ai/Actor.cpp:27814
 namespace ns_Actor_SetPosition {
 class NiPoint3 {
 public:
@@ -191,7 +191,7 @@ void Actor::SetPosition(const NiPoint3& arPos, bool abUpdateCharController)
 }
 }   // namespace ns_Actor_SetPosition
 
-// @f4 0x140d778b0
+// @f4 0x140d778b0  game/ai/Actor.cpp:27921
 namespace ns_Actor_AttachWeapon {
 // src: PC_PDB_2019 0x140d778b0 (function name, parameters and local)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -621,7 +621,7 @@ void Actor::AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 }
 }   // namespace ns_Actor_AttachWeapon
 
-// @f4 0x140d8c020
+// @f4 0x140d8c020  game/ai/Actor.cpp:5683
 namespace ns_Actor_ChangeProcessLevel_bool {
 // src: PC_PDB_2019 0x140d8c020
 
@@ -1149,7 +1149,7 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
 }
 }   // namespace ns_Actor_ChangeProcessLevel_bool
 
-// @f4 0x140d8c470
+// @f4 0x140d8c470  game/ai/Actor.cpp:26553
 namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -1475,7 +1475,7 @@ bool Actor::ChangeProcessLevel(PROCESS_TYPE aeProcessLevel)
 }
 }   // namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE
 
-// @f4 0x140d8c870
+// @f4 0x140d8c870  game/ai/Actor.cpp:35479
 #pragma push_macro("VSLOT")
 namespace ns_Actor_SetProcessMe {
 namespace InterfaceStrings
@@ -1685,7 +1685,7 @@ void Actor::SetProcessMe(bool abFlags, bool abStopVoice)
 }   // namespace ns_Actor_SetProcessMe
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140debcb0
+// @f4 0x140debcb0  bshavok/bhkWorld.h:378
 namespace ns_bhkWorld_IsBodyAdded {
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;

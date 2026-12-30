@@ -12,7 +12,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bd3ac0
+// @f4 0x141bd3ac0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:107
 void NiStream_ReadLinkID(void*);
 void NiParticlesData_LoadBinary(void*, void*);
 
@@ -22,7 +22,7 @@ void NiParticleMeshesData_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
 }
 
-// @f4 0x141bd3af0
+// @f4 0x141bd3af0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:114
 uint64_t NiParticlesData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -62,7 +62,7 @@ uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
     }
 }
 
-// @f4 0x141bd3b50
+// @f4 0x141bd3b50  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:121
 namespace ns_NiParticleMeshesData_RegisterStreamables {
 struct NiParticleMeshesData;
 class NiNode;
@@ -123,7 +123,7 @@ unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apT
 }
 }   // namespace ns_NiParticleMeshesData_RegisterStreamables
 
-// @f4 0x141bd3ba0
+// @f4 0x141bd3ba0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:133
 namespace ns_NiParticleMeshesData_SaveBinary {
 class NiStream {
 public:
@@ -156,7 +156,7 @@ void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream& 
 }
 }   // namespace ns_NiParticleMeshesData_SaveBinary
 
-// @f4 0x141bd3be0
+// @f4 0x141bd3be0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:141
 namespace ns_NiParticleMeshesData_IsEqual {
 // Sub-object reached through the mesh pointer; only its vtable is needed here.
 struct NiAVObject;
@@ -193,7 +193,7 @@ bool NiParticleMeshesData_IsEqual(NiParticleMeshesData* object, const NiParticle
 }
 }   // namespace ns_NiParticleMeshesData_IsEqual
 
-// @f4 0x141bd3c40
+// @f4 0x141bd3c40  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:89
 namespace ns_NiParticleMeshesData_CreateObject {
 // src: PC_PDB_2019 0x141bd3c40
 
@@ -222,7 +222,7 @@ NiObject* NiParticleMeshesData::CreateObject()
 }
 }   // namespace ns_NiParticleMeshesData_CreateObject
 
-// @f4 0x141bd3ca0
+// @f4 0x141bd3ca0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:23
 namespace ns_NiParticleMeshesData_ctor {
 struct NiParticleMeshesData;
 struct Object2;
@@ -296,7 +296,7 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
 }
 }   // namespace ns_NiParticleMeshesData_ctor
 
-// @f4 0x141bd3d50
+// @f4 0x141bd3d50  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:28
 namespace ns_NiParticleMeshesData_dtor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -357,7 +357,7 @@ NiParticleMeshesData::~NiParticleMeshesData() throw()
 }
 }   // namespace ns_NiParticleMeshesData_dtor
 
-// @f4 0x141bd3de0
+// @f4 0x141bd3de0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:41
 namespace ns_NiParticleMeshesData_SetActiveVertexCount {
 class NiNode {
 public:
@@ -445,7 +445,7 @@ void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint1
 }
 }   // namespace ns_NiParticleMeshesData_SetActiveVertexCount
 
-// @f4 0x141bd3e50
+// @f4 0x141bd3e50  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:51
 namespace ns_NiParticleMeshesData_RemoveParticle {
 struct NiNode
 {
@@ -676,7 +676,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
 }
 }   // namespace ns_NiParticleMeshesData_scalar_deleting_dtor
 
-// @f4 0x141bd40a0
+// @f4 0x141bd40a0  gamebryo/corelibs/nimain/NiParticleMeshesData.h:30
 namespace ns_NiParticleMeshesData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiParticleMeshesData_ms_RTTI;
@@ -693,7 +693,7 @@ const NiRTTI* NiParticleMeshesData::GetRTTI() const
 }
 }   // namespace ns_NiParticleMeshesData_GetRTTI
 
-// @f4 0x142aeffe0
+// @f4 0x142aeffe0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleMeshesData_ms_RTTI;

@@ -44,7 +44,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "enums/FLY_STATE.h"
 
-// @f4 0x140703940
+// @f4 0x140703940  shared/ai/BGSProcedureTravel.cpp:709
 namespace ns_BGSProcedureTravelExecState_ProcessNonHighFlight {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -310,7 +310,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
 }
 }   // namespace ns_BGSProcedureTravelExecState_ProcessNonHighFlight
 
-// @f4 0x140703d40
+// @f4 0x140703d40  shared/ai/BGSProcedureTravel.cpp:779
 #pragma push_macro("VF1")
 namespace ns_BGSProcedureTravelExecState_ProcessMiddleHigh {
 class Actor;
@@ -633,7 +633,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
 }   // namespace ns_BGSProcedureTravelExecState_ProcessMiddleHigh
 #pragma pop_macro("VF1")
 
-// @f4 0x140704470
+// @f4 0x140704470  shared/ai/BGSProcedureTravel.cpp:967
 namespace ns_BGSProcedureTravelExecState_ProcessLow {
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -987,7 +987,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
 }
 }   // namespace ns_BGSProcedureTravelExecState_ProcessLow
 
-// @f4 0x140705540
+// @f4 0x140705540  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

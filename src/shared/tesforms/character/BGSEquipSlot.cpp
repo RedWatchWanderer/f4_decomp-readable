@@ -19,7 +19,7 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405639a0
+// @f4 0x1405639a0  shared/tesforms/character/BGSEquipSlot.cpp:28
 namespace ns_BGSEquipSlot_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
@@ -63,7 +63,7 @@ BGSEquipSlot::BGSEquipSlot() : uiFlags(0), pConditionActorValue(nullptr)
 }
 }   // namespace ns_BGSEquipSlot_ctor
 
-// @f4 0x1405639f0
+// @f4 0x1405639f0  shared/tesforms/character/BGSEquipSlot.cpp:36
 namespace ns_BGSEquipSlot_dtor {
 // The thread's memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -120,7 +120,7 @@ void BGSEquipSlot::BGSEquipSlot_dtor()
 }
 }   // namespace ns_BGSEquipSlot_dtor
 
-// @f4 0x140563aa0
+// @f4 0x140563aa0  shared/tesforms/character/BGSEquipSlot.cpp:295
 namespace ns_BGSEquipSlot_InitEquipSlots {
 // src: PC_PDB_2019 0x140563aa0
 // Initializes flag bit 2 on all BGSEquipSlot forms based on whether any base slot has bit 2 set.
@@ -215,7 +215,7 @@ void BGSEquipSlot::InitEquipSlots()
 }
 }   // namespace ns_BGSEquipSlot_InitEquipSlots
 
-// @f4 0x140563ba0
+// @f4 0x140563ba0  shared/tesforms/character/BGSEquipSlot.cpp:43
 namespace ns_BGSEquipSlot_InitializeData {
 // Gives the form its default data: no flags and no condition actor value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -244,7 +244,7 @@ void BGSEquipSlot::InitializeData()
 }
 }   // namespace ns_BGSEquipSlot_InitializeData
 
-// @f4 0x1405640f0
+// @f4 0x1405640f0  shared/tesforms/character/BGSEquipSlot.cpp:182
 namespace ns_BGSEquipSlot_CheckForSlotConflict {
 // The parent slots of an equip slot.
 template <class T>
@@ -314,7 +314,7 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 }
 }   // namespace ns_BGSEquipSlot_CheckForSlotConflict
 
-// @f4 0x1405641b0
+// @f4 0x1405641b0  shared/tesforms/character/BGSEquipSlot.cpp:209
 namespace ns_BGSEquipSlot_UsesSlot {
 class TESFileArray;
 
@@ -350,7 +350,7 @@ bool BGSEquipSlot::UsesSlot(const BGSEquipSlot* apCheckSlot, bool abIgnoreOption
 }
 }   // namespace ns_BGSEquipSlot_UsesSlot
 
-// @f4 0x140564240
+// @f4 0x140564240  shared/tesforms/character/BGSEquipSlot.cpp:234
 namespace ns_BGSEquipSlot_GetBaseSlotCount {
 namespace BSContainer
 {
@@ -447,7 +447,7 @@ unsigned int BGSEquipSlot::GetBaseSlotCount() const
 }
 }   // namespace ns_BGSEquipSlot_GetBaseSlotCount
 
-// @f4 0x1405642f0
+// @f4 0x1405642f0  shared/tesforms/character/BGSEquipSlot.cpp:244
 namespace ns_BGSEquipSlot_GetBaseSlotIndex {
 // addr: 0x1405642f0
 // src: public PC_PDB_2019 0x1405642f0 BGSEquipSlot::GetBaseSlotIndex
@@ -538,7 +538,7 @@ unsigned int BGSEquipSlot::BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot* apE
 }
 }   // namespace ns_BGSEquipSlot_GetBaseSlotIndex
 
-// @f4 0x1405643b0
+// @f4 0x1405643b0  shared/tesforms/character/BGSEquipSlot.cpp:255
 namespace ns_BGSEquipSlot_GetBaseSlot {
 // addr: 0x1405643b0
 // src: public symbol name, PC_PDB_2019 0x1405643b0
@@ -619,7 +619,7 @@ BGSEquipSlot* BGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
 }
 }   // namespace ns_BGSEquipSlot_GetBaseSlot
 
-// @f4 0x140564470
+// @f4 0x140564470  shared/tesforms/character/BGSEquipSlot.cpp:265
 namespace ns_BGSEquipSlot_GetSlotCount {
 struct BGSEquipSlot;
 
@@ -678,7 +678,7 @@ uint32_t BGSEquipSlot::BGSEquipSlot_GetSlotCount()
 }
 }   // namespace ns_BGSEquipSlot_GetSlotCount
 
-// @f4 0x140564530
+// @f4 0x140564530  shared/tesforms/character/BGSEquipSlot.cpp:275
 namespace ns_BGSEquipSlot_GetSlotIndex {
 enum ForEachResult
 {
@@ -758,7 +758,7 @@ unsigned int BGSEquipSlot::BGSEquipSlot_GetSlotIndex(const BGSEquipSlot* apEquip
 }
 }   // namespace ns_BGSEquipSlot_GetSlotIndex
 
-// @f4 0x1405645f0
+// @f4 0x1405645f0  shared/tesforms/character/BGSEquipSlot.cpp:286
 namespace ns_BGSEquipSlot_GetSlot {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class BGSEquipSlot;
@@ -800,7 +800,7 @@ const BGSEquipSlot* BGSEquipSlot::GetSlot(unsigned int auiSlotIndex)const {
 }
 }   // namespace ns_BGSEquipSlot_GetSlot
 
-// @f4 0x140564860
+// @f4 0x140564860  shared/tesforms/character/BGSEquipSlot.cpp:299
 namespace ns_BGSEquipSlot_lambda_5ff2689f_operator_call {
 namespace BSContainer
 {
@@ -902,7 +902,7 @@ BSContainer::ForEachResult Lambda::BGSEquipSlot_lambda_5ff2689f_operator_call(BG
 }
 }   // namespace ns_BGSEquipSlot_lambda_5ff2689f_operator_call
 
-// @f4 0x140564990
+// @f4 0x140564990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEquipSlot_lambda_c24f0aca_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -918,7 +918,7 @@ bool BGSEquipSlot_lambda_c24f0aca_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSEquipSlot_lambda_c24f0aca_operator_call
 
-// @f4 0x140564a20
+// @f4 0x140564a20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -928,7 +928,7 @@ bool BGSEquipSlot_lambda_b1fb2975_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140564a40
+// @f4 0x140564a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -942,7 +942,7 @@ bool BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSEquipSlot_lambda_b1fb2975_helper_func_cdecl
 
-// @f4 0x140564e10
+// @f4 0x140564e10  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(void* element, void* first, void* second);
 
@@ -957,7 +957,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_38fb61b1(PointerL
     return result;
 }
 
-// @f4 0x140564e90
+// @f4 0x140564e90  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(void* element, void* first, void* second);
@@ -974,7 +974,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3afcc274
 
-// @f4 0x140564f10
+// @f4 0x140564f10  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* element, void* first, void* second);
 
@@ -989,7 +989,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_40b8edb0(PointerL
     return result;
 }
 
-// @f4 0x140564f90
+// @f4 0x140564f90  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* element, void* first, void* second);
@@ -1006,7 +1006,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8ea59611
 
-// @f4 0x140565010
+// @f4 0x140565010  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(void* element, void* first, void* second);
 
@@ -1021,7 +1021,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9566b870(PointerL
     return result;
 }
 
-// @f4 0x140565090
+// @f4 0x140565090  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(void* element, void* first, void* second);
@@ -1038,7 +1038,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a0319d7a
 
-// @f4 0x140565110
+// @f4 0x140565110  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(void* element, void* first, void* second);
 
@@ -1053,7 +1053,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_cc6c94c6(PointerL
     return result;
 }
 
-// @f4 0x140565190
+// @f4 0x140565190  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d6132355 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(void* element, void* first, void* second);
@@ -1070,7 +1070,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d6132355(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d6132355
 
-// @f4 0x140565210
+// @f4 0x140565210  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58 {
 struct BGSEquipSlot;
 struct Key;
@@ -1113,7 +1113,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58
 
-// @f4 0x1405652e0
+// @f4 0x1405652e0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6 {
 struct BGSEquipSlot;
 
@@ -1157,7 +1157,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(v
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6
 
-// @f4 0x140565380
+// @f4 0x140565380  shared/tesforms/character/BGSEquipSlot.h:78
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_7dc701ee {
 // An empty tag object.
 struct Tag {
@@ -1170,7 +1170,7 @@ void BGSEquipSlot_ForEachBaseSlot_lambda_7dc701ee(void* a, void* arFunctor)
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_7dc701ee
 
-// @f4 0x1405653a0
+// @f4 0x1405653a0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee {
 struct BGSEquipSlot;
 struct NodeArray
@@ -1239,7 +1239,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee
 
-// @f4 0x140565460
+// @f4 0x140565460  shared/tesforms/character/BGSEquipSlot.h:78
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_916b2bc9 {
 struct BGSEquipSlot;
 enum VisitResult { Stop, Continue };
@@ -1288,7 +1288,7 @@ VisitResult BGSEquipSlot::ForEachBaseSlot(const CountSlot& arFunctor) const {
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_916b2bc9
 
-// @f4 0x140565510
+// @f4 0x140565510  shared/tesforms/character/BGSEquipSlot.h:78
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe {
 // addr: 0x140565510
 // src: reasoned PC_PDB_2019 0x140565510 BGSEquipSlot::ForEachBaseSlot
@@ -1359,7 +1359,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe
 
-// @f4 0x1405655a0
+// @f4 0x1405655a0  shared/tesforms/character/BGSEquipSlot.h:78
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6 {
 enum ForEachResult
 {
@@ -1424,7 +1424,7 @@ ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6
 
-// @f4 0x140565630
+// @f4 0x140565630  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9 {
 namespace BSContainer
 {
@@ -1516,7 +1516,7 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachBaseSlot(const CheckSlotFunctor&
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9
 
-// @f4 0x1405656e0
+// @f4 0x1405656e0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe {
 struct BGSEquipSlot;
 
@@ -1561,7 +1561,7 @@ int BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEquipSlot* n
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe
 
-// @f4 0x140565780
+// @f4 0x140565780  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_5ff2689f {
 struct GeometryEntry;
 struct GeometryVisitor;
@@ -1615,7 +1615,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t ae
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_5ff2689f
 
-// @f4 0x1405657f0
+// @f4 0x1405657f0  shared/tesforms/character/BGSEquipSlot.h:82
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_53fb3933 {
 struct BGSEquipSlot;
 
@@ -1677,7 +1677,7 @@ VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(BGSEquipSlot* element, Coun
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_53fb3933
 
-// @f4 0x140565890
+// @f4 0x140565890  shared/tesforms/character/BGSEquipSlot.h:140
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933 {
 struct BGSEquipSlot;
 
@@ -1721,7 +1721,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void*
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933
 
-// @f4 0x140565930
+// @f4 0x140565930  shared/tesforms/character/BGSEquipSlot.h:140
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475 {
 // family_gen fg1: instantiated from verified 0x1405659f0 for the PDB-family member 0x140565930; positional 0; names aligned; plain
 
@@ -1770,7 +1770,7 @@ uint32_t BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(BGSEquipSlot* 
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475
 
-// @f4 0x1405659f0
+// @f4 0x1405659f0  shared/tesforms/character/BGSEquipSlot.h:140
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641 {
 struct BGSEquipSlot;
 
@@ -1815,7 +1815,7 @@ uint32_t BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(BGSEquipSlot* 
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641
 
-// @f4 0x140565aa0
+// @f4 0x140565aa0  shared/tesforms/character/BGSEquipSlot.h:82
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_d85b8475 {
 // An empty tag object.
 struct Tag {
@@ -1828,7 +1828,7 @@ void BGSEquipSlot_ForEachSlot_lambda_d85b8475(void* a, void* arFunctor)
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_d85b8475
 
-// @f4 0x140565ac0
+// @f4 0x140565ac0  shared/tesforms/character/BGSEquipSlot.h:82
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_de18f641 {
 // An empty tag object.
 struct Tag {
@@ -1841,7 +1841,7 @@ void BGSEquipSlot_ForEachSlot_lambda_de18f641(void* a, void* arFunctor)
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_de18f641
 
-// @f4 0x140565ae0
+// @f4 0x140565ae0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1855,7 +1855,7 @@ Obj* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140565b00
+// @f4 0x140565b00  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_ctor {
 // The form factory built here.  src: RTTI (ConcreteFormFactory<BGSEquipSlot,0x3fc>)
 struct FormFactory {
@@ -1878,7 +1878,7 @@ FormFactory* ConcreteFormFactory_BGSEquipSlot_124_ctor(FormFactory* self, void* 
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_ctor
 
-// @f4 0x140565b70
+// @f4 0x140565b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_dtor {
 struct BGSEquipSlot;  // BGSEquipSlot
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1903,7 +1903,7 @@ void BGSEquipSlotPtrArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140565bb0
+// @f4 0x140565bb0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_dtor {
 class BGSEquipSlot;
 
@@ -1990,7 +1990,7 @@ BGSEquipSlot* BGSEquipSlot_scalar_deleting_dtor(BGSEquipSlot* slot, uint32_t del
     return slot;
 }
 
-// @f4 0x140565d70
+// @f4 0x140565d70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Clear {
 struct BGSEquipSlot;  // BGSEquipSlot
 
@@ -2011,7 +2011,7 @@ void BGSEquipSlotPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140565e50
+// @f4 0x140565e50  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -2027,7 +2027,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSEquipSlot, kEQUP>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormID
 
-// @f4 0x140565e60
+// @f4 0x140565e60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2039,7 +2039,7 @@ void* ConcreteFormFactory_BGSEquipSlot_124_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormName
 
-// @f4 0x140565e70
+// @f4 0x140565e70  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -2060,7 +2060,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSEquipSlotObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectCategory
 
-// @f4 0x140565e80
+// @f4 0x140565e80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2072,7 +2072,7 @@ void* ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName
 
-// @f4 0x140565e90
+// @f4 0x140565e90  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -2093,7 +2093,7 @@ OBJECT_TYPE GetObjectType(const BGSEquipSlotObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectType
 
-// @f4 0x140565ea0
+// @f4 0x140565ea0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_MoveItems {
 struct BGSEquipSlot;  // BGSEquipSlot
 
@@ -2109,7 +2109,7 @@ void BGSEquipSlotPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, 
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140565ee0
+// @f4 0x140565ee0  bscore/BSTArray.inl:1040
 void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2128,7 +2128,7 @@ void BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
     }
 }
 
-// @f4 0x140565f60
+// @f4 0x140565f60  bscore/BSTArray.inl:380
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
@@ -2161,7 +2161,7 @@ bool BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(PointerArray* array, ui
     return ok;
 }
 
-// @f4 0x1429d3aa0
+// @f4 0x1429d3aa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot();
 void atexit_atonexit(void (*cleanup)());
@@ -2173,7 +2173,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot
 
-// @f4 0x1429d3ab0
+// @f4 0x1429d3ab0  shared/tesforms/character/BGSEquipSlot.cpp:22
 extern void* sEquipSlotFactory;
 extern void* ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

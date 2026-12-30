@@ -5,7 +5,7 @@
 #include <wchar.h>
 #include <math.h>
 
-// @f4 0x1422f6960
+// @f4 0x1422f6960  Scaleform/kernel/SF_WString.cpp:24
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
 uint64_t * Scaleform_WStringBuffer_ctor(uint64_t *self,int64_t *other)
@@ -25,7 +25,7 @@ uint64_t * Scaleform_WStringBuffer_ctor(uint64_t *self,int64_t *other)
   return self;
 }
 
-// @f4 0x1422f69c0
+// @f4 0x1422f69c0  Scaleform/kernel/SF_WString.cpp:32
 namespace ns_Scaleform_WStringBuffer_dtor {
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -52,7 +52,7 @@ void Scaleform_WStringBuffer_dtor(WStringBuffer* self)
 }
 }   // namespace ns_Scaleform_WStringBuffer_dtor
 
-// @f4 0x1422f69e0
+// @f4 0x1422f69e0  Scaleform/kernel/SF_WString.cpp:66
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
@@ -74,7 +74,7 @@ uint64_t * Scaleform_WStringBuffer_operator_assign_SF_WString(uint64_t *argument
   return argument1;
 }
 
-// @f4 0x1422f6a50
+// @f4 0x1422f6a50  Scaleform/kernel/SF_WString.cpp:72
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -92,7 +92,7 @@ uint64_t * Scaleform_WStringBuffer_operator_assign_String(uint64_t *argument1,ui
   return argument1;
 }
 
-// @f4 0x1422f6ac0
+// @f4 0x1422f6ac0  Scaleform/kernel/SF_WString.cpp:80
 namespace ns_Scaleform_WStringBuffer_operator_assign_char {
 struct Object;
 
@@ -120,7 +120,7 @@ void* Scaleform_WStringBuffer_operator_assign_char(Object* apArg1, void* putf8st
 }
 }   // namespace ns_Scaleform_WStringBuffer_operator_assign_char
 
-// @f4 0x1422f6b20
+// @f4 0x1422f6b20  Scaleform/kernel/SF_WString.cpp:88
 namespace ns_Scaleform_WStringBuffer_operator_assign_wchar_t {
 uint64_t Scaleform_SFwcslen(const uint16_t* str);
 bool Scaleform_WStringBuffer_Resize(void* string, uint64_t length);
@@ -155,7 +155,7 @@ String* Scaleform_WStringBuffer_operator_assign_wchar_t(String* string, const ui
 }
 }   // namespace ns_Scaleform_WStringBuffer_operator_assign_wchar_t
 
-// @f4 0x1422f6ba0
+// @f4 0x1422f6ba0  Scaleform/kernel/SF_WString.cpp:38
 namespace ns_Scaleform_WStringBuffer_Resize {
 namespace Scaleform {
 class WStringBuffer;
@@ -201,7 +201,7 @@ bool Scaleform::WStringBuffer::Resize(unsigned __int64 size)
 }
 }   // namespace ns_Scaleform_WStringBuffer_Resize
 
-// @f4 0x1422f6c70
+// @f4 0x1422f6c70  Scaleform/kernel/SF_WString.cpp:97
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -225,7 +225,7 @@ void Scaleform_WStringBuffer_SetString_char(uint64_t *self,int64_t putf8str,int6
   return;
 }
 
-// @f4 0x1422f6ce0
+// @f4 0x1422f6ce0  Scaleform/kernel/SF_WString.cpp:106
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
@@ -243,7 +243,7 @@ void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t *self,uint64_t pstr,int6
   return;
 }
 
-// @f4 0x1422f6d40
+// @f4 0x1422f6d40  Scaleform/kernel/SF_WString.cpp:114
 namespace ns_Scaleform_WStringBuffer_StripTrailingNewLines {
 // void Scaleform::WStringBuffer::StripTrailingNewLines()
 // src: PC_PDB_2019 0x1422f6d40

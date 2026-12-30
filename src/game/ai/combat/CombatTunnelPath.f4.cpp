@@ -51,7 +51,7 @@
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingStart.h"
 
-// @f4 0x1409b97a0
+// @f4 0x1409b97a0  game/ai/combat/CombatTunnelPath.cpp:66
 namespace ns_CombatTunnelPathController_dtor {
 class CombatTargetSelector : public NiRefObject {};
 class CombatPath;
@@ -147,7 +147,7 @@ CombatTunnelPathController::~CombatTunnelPathController()
 }
 }   // namespace ns_CombatTunnelPathController_dtor
 
-// @f4 0x1409b9910
+// @f4 0x1409b9910  game/ai/combat/CombatTunnelPath.cpp:86
 namespace ns_CombatTunnelPathController_Init {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -520,7 +520,7 @@ void CombatTunnelPathController::Init(CombatPath* apPath)
 }
 }   // namespace ns_CombatTunnelPathController_Init
 
-// @f4 0x1409b99e0
+// @f4 0x1409b99e0  game/ai/combat/CombatTunnelPath.cpp:98
 namespace ns_CombatTunnelPathController_Start {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -830,7 +830,7 @@ void CombatTunnelPathController::Start(CombatPath*)
 }
 }   // namespace ns_CombatTunnelPathController_Start
 
-// @f4 0x1409b9ac0
+// @f4 0x1409b9ac0  game/ai/combat/CombatTunnelPath.cpp:112
 namespace ns_CombatTunnelPathController_Update {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -1091,7 +1091,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
 }
 }   // namespace ns_CombatTunnelPathController_Update
 
-// @f4 0x1409ba070
+// @f4 0x1409ba070  game/ai/combat/CombatTunnelPath.cpp:355
 namespace ns_CombatTunnelPathController_LoadGame {
 struct BGSLoadGameBuffer
 {
@@ -1263,7 +1263,7 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatTunnelPathController_LoadGame
 
-// @f4 0x1409ba250
+// @f4 0x1409ba250  game/ai/combat/CombatTunnelPath.cpp:214
 namespace ns_CombatTunnelPathController_EnterTunnel {
 namespace ActionInput
 {

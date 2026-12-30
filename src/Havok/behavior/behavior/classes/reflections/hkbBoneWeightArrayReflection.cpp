@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89f80
+// @f4 0x141a89f80  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:77
 namespace ns_finishLoadedObjecthkbBoneWeightArray {
 // Same code as 0x141de4830 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbBoneWeightArray(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkbBoneWeightArray
 
-// @f4 0x141a89fb0
+// @f4 0x141a89fb0  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbBoneWeightArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbBoneWeightArray(hkbBoneWeightArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBoneWeightArray
 
-// @f4 0x141a89fc0
+// @f4 0x141a89fc0  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:87
 extern unsigned char hkbBoneWeightArray_vftable[];
 
 void* getVtablehkbBoneWeightArray()
@@ -49,7 +49,7 @@ void* getVtablehkbBoneWeightArray()
     return hkbBoneWeightArray_vftable;
 }
 
-// @f4 0x141a89fd0
+// @f4 0x141a89fd0  Havok/behavior/behavior/character/hkbBoneWeightArray.h:41
 namespace ns_hkbBoneWeightArray_ctor_hkFinishLoadedObjectFlag {
 struct hkbBoneWeightArray;
 
@@ -74,14 +74,14 @@ hkbBoneWeightArray* hkbBoneWeightArray_ctor(hkbBoneWeightArray* apArg1)
 }
 }   // namespace ns_hkbBoneWeightArray_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141a89ff0
+// @f4 0x141a89ff0  Havok/behavior/behavior/character/hkbBoneWeightArray.h:23
 // src: PC_PDB_2019 0x141a89ff0  static void* hkbBoneWeightArray::operator new(unsigned __int64, void* p)
 void* hkbBoneWeightArray_operator_new_hkbBoneWeightArrayReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae92a0
+// @f4 0x142ae92a0  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:67
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -106,7 +106,7 @@ void hkClassInit_hkbBoneWeightArray()
                   0, 0, hkbBoneWeightArrayClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae9310
+// @f4 0x142ae9310  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:109
 namespace ns_init_hkbBoneWeightArrayTypeInfo {
 extern const char* hkbBoneWeightArrayTypeInfo;
 extern const char* hkbBoneWeightArrayTypeInfo_m_scopedName;

@@ -3,7 +3,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x142205f40
+// @f4 0x142205f40  Scaleform/gfx/GFx_DisplayList.cpp:208
 namespace ns_Scaleform_GFx_DisplayList_GetDisplayObjectByName {
 namespace Scaleform {
 namespace GFx {
@@ -131,7 +131,7 @@ DisplayObject* DisplayList::GetDisplayObjectByName(const ASString& name, bool ca
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayList_GetDisplayObjectByName
 
-// @f4 0x1422065a0
+// @f4 0x1422065a0  Scaleform/gfx/GFx_DisplayList.cpp:922
 #ifdef __clang__
 namespace ns_Scaleform_Render_TreeContainer_GetAt {
     void* Scaleform_Render_TreeContainer_GetAt(void*, unsigned __int64);
@@ -1000,7 +1000,7 @@ void    DisplayList::InsertIntoRenderTree(DisplayObjectBase* owner, UPInt index)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayList_InsertIntoRenderTree
 
-// @f4 0x142206aa0
+// @f4 0x142206aa0  Scaleform/gfx/GFx_DisplayList.cpp:717
 namespace ns_Scaleform_GFx_DisplayList_MarkAllEntriesForRemoval {
 // src: PC_PDB_2019 0x142206aa0
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayList.cpp line 716 (DisplayList::MarkAllEntriesForRemoval)
@@ -1095,7 +1095,7 @@ void DisplayList::MarkAllEntriesForRemoval(DisplayObjectBase* owner, unsigned ta
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayList_MarkAllEntriesForRemoval
 
-// @f4 0x142207360
+// @f4 0x142207360  Scaleform/gfx/GFx_DisplayList.cpp:433
 namespace ns_Scaleform_GFx_DisplayList_ReplaceDisplayObject {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayList.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1804,7 +1804,7 @@ void    DisplayList::ReplaceDisplayObject(DisplayObjectBase* owner, const CharPo
 }}
 }   // namespace ns_Scaleform_GFx_DisplayList_ReplaceDisplayObject
 
-// @f4 0x142207c20
+// @f4 0x142207c20  Scaleform/gfx/GFx_DisplayList.cpp:123
 namespace ns_Scaleform_GFx_DisplayList_SwapDepths {
 namespace Scaleform {
 template <class T, int Stat> struct AllocatorLH {};
@@ -1953,7 +1953,7 @@ bool DisplayList::SwapDepths(DisplayObjectBase *owner, int depth1, int depth2,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayList_SwapDepths
 
-// @f4 0x142207ed0
+// @f4 0x142207ed0  Scaleform/gfx/GFx_DisplayList.cpp:181
 namespace ns_Scaleform_GFx_DisplayList_SwapEntriesAtIndexes {
 // src: PC_PDB_2019 0x142207ed0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, helper names, layouts, base classes, enum values, template arguments)
@@ -2123,7 +2123,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_SwapEntriesAtIndexes
 
-// @f4 0x142208670
+// @f4 0x142208670  Scaleform/gfx/GFx_DisplayList.cpp:1283
 namespace ns_Scaleform_GFx_DisplayList_VisitMembers {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayList.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

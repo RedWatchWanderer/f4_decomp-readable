@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1419b4400
+// @f4 0x1419b4400  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:72
 namespace ns_finishLoadedObjecthkbVariableValueSet {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbVariableValueSet(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbVariableValueSet
 
-// @f4 0x1419b4420
+// @f4 0x1419b4420  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:78
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbVariableValueSet(Object* apArg1)
     apArg1->vf0(0);
 }
 
-// @f4 0x1419b4430
+// @f4 0x1419b4430  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:82
 extern unsigned char hkbVariableValueSet_vftable[];
 
 void* getVtablehkbVariableValueSet()
@@ -42,7 +42,7 @@ void* getVtablehkbVariableValueSet()
     return hkbVariableValueSet_vftable;
 }
 
-// @f4 0x1419b4440
+// @f4 0x1419b4440  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419b4440
 struct hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor
 {
@@ -53,7 +53,7 @@ hkArray_hkbVariableValue_hkContainerHeapAllocator_ctor::hkArray_hkbVariableValue
 {
 }
 
-// @f4 0x1419b4450
+// @f4 0x1419b4450  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419b4450  hkArray<hkbVariableValue,hkContainerHeapAllocator>::hkArray<hkbVariableValue,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbVariableValue_ctor
 {
@@ -64,7 +64,7 @@ hkArrayBase_hkbVariableValue_ctor::hkArrayBase_hkbVariableValue_ctor()
 {
 }
 
-// @f4 0x1419b4460
+// @f4 0x1419b4460  Havok/behavior/behavior/variables/hkbVariableValueSet.h:107
 namespace ns_hkbVariableValueSet_ctor {
 struct hkbVariableValueSet;
 
@@ -82,14 +82,14 @@ hkbVariableValueSet* hkbVariableValueSet_ctor(hkbVariableValueSet* apArg1)
 }
 }   // namespace ns_hkbVariableValueSet_ctor
 
-// @f4 0x1419b4470
+// @f4 0x1419b4470  Havok/behavior/behavior/variables/hkbVariableValueSet.h:23
 // src: PC_PDB_2019 0x1419b4470  static void* hkbVariableValueSet::operator new(unsigned __int64, void* p)
 void* hkbVariableValueSet_operator_new_hkbVariableValueSetReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae51c0
+// @f4 0x142ae51c0  Havok/behavior/behavior/classes/reflections/hkbVariableValueSetReflection.cpp:62
 extern unsigned char hkbVariableValueSet_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbVariableValueSetClass[];

@@ -32,7 +32,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "shared/CombatBehaviorStack.h"
 
-// @f4 0x140882b10
+// @f4 0x140882b10  game/ai/combat/CombatBehaviorMovementRequest.cpp:229
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_CombatMovementRequestFollowActor_Start {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -366,7 +366,7 @@ void CombatMovementRequestFollowActor::Start()
 }   // namespace ns_CombatMovementRequestFollowActor_Start
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140882c70
+// @f4 0x140882c70  game/ai/combat/CombatBehaviorMovementRequest.cpp:246
 namespace ns_CombatMovementRequestFollowActor_Update {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -481,7 +481,7 @@ void CombatMovementRequestFollowActor::Update()
 }
 }   // namespace ns_CombatMovementRequestFollowActor_Update
 
-// @f4 0x140883950
+// @f4 0x140883950  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1 {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBlackboard, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -527,7 +527,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1(
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1
 
-// @f4 0x1408859f0
+// @f4 0x1408859f0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextMovementRequest {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -663,7 +663,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408864f0
+// @f4 0x1408864f0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextMovementRequest {
 
 
@@ -777,7 +777,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886650
+// @f4 0x140886650  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_LoadGame {
 
 

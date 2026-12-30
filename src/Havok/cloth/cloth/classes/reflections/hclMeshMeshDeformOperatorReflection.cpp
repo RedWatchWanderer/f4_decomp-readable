@@ -7,13 +7,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dfc6e0
+// @f4 0x141dfc6e0  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:106
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair()
 {
 }
 
-// @f4 0x141dfc730
+// @f4 0x141dfc730  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:189
 namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthclMeshMeshDeformOperator(hclMeshMeshDeformOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperator
 
-// @f4 0x141dfc7b0
+// @f4 0x141dfc7b0  Havok/cloth/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperator.h:147
 // The default constructor of hclMeshMeshDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (5).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -67,7 +67,7 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator()
     type = 5;
 }
 
-// @f4 0x141dfc7f0
+// @f4 0x141dfc7f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclMeshMeshDeformOperator {
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
@@ -100,7 +100,7 @@ void Array::hkArray_dtor_hclMeshMeshDeformOperator()
 }
 }   // namespace ns_hkArray_dtor_hclMeshMeshDeformOperator
 
-// @f4 0x141dfc860
+// @f4 0x141dfc860  Havok/cloth/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperator.h:34
 namespace ns_hclMeshMeshDeformOperator_dtor {
 struct hkMemoryAllocator;
 
@@ -153,7 +153,7 @@ hclMeshMeshDeformOperator::~hclMeshMeshDeformOperator() throw()
 }
 }   // namespace ns_hclMeshMeshDeformOperator_dtor
 
-// @f4 0x141dfc960
+// @f4 0x141dfc960  Havok/cloth/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperator.h:27
 namespace ns_hclMeshMeshDeformOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -203,7 +203,7 @@ void* DeletehclMeshMeshDeformOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclMeshMeshDeformOperator_scalar_deleting_dtor
 
-// @f4 0x141dfca10
+// @f4 0x141dfca10  Havok/common/base/container/array/hkarray.inl:169
 struct HavokAllocator;
 struct HavokAllocatorDispatch
 {
@@ -236,7 +236,7 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffe
     buffer->capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x141dfca70
+// @f4 0x141dfca70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator {
 struct TriangleVertexPair
 {
@@ -279,7 +279,7 @@ void hkArray_clearAndDeallocate_hclMeshMeshDeformOperator(PhysicsBuffer* buffer)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator
 
-// @f4 0x142b0cb70
+// @f4 0x142b0cb70  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:173
 extern unsigned char hclMeshMeshDeformOperator_Default[];
 extern unsigned char hclMeshMeshDeformOperatorEnums[];
 extern unsigned char hclMeshMeshDeformOperatorClass_Members[];
@@ -293,7 +293,7 @@ void init_hclMeshMeshDeformOperatorClass()
     hkClass_ctor(hclMeshMeshDeformOperatorClass, "hclMeshMeshDeformOperator", hclOperatorClass, 104, 0, 0, hclMeshMeshDeformOperatorEnums, 1, hclMeshMeshDeformOperatorClass_Members, 10, hclMeshMeshDeformOperator_Default, 0, 0, 2);
 }
 
-// @f4 0x142b0cbf0
+// @f4 0x142b0cbf0  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:134
 extern uint64_t hclMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 extern uint64_t hclMeshMeshDeformOperatorClass_Members_7_m_enum;
 
@@ -302,7 +302,7 @@ void init_hclMeshMeshDeformOperatorClass_Members() {
     hclMeshMeshDeformOperatorClass_Members_7_m_enum = hclMeshMeshDeformOperatorScaleNormalBehaviourEnum;
 }
 
-// @f4 0x142b0cc00
+// @f4 0x142b0cc00  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:96
 namespace ns_init_hclMeshMeshDeformOperatorTriangleVertexPairClass {
 // init_hclMeshMeshDeformOperatorTriangleVertexPairClass: static initialiser for the reflection class record of
 // hclMeshMeshDeformOperatorTriangleVertexPair (object size 0x30, 4 members, with defaults).
@@ -328,7 +328,7 @@ void init_hclMeshMeshDeformOperatorTriangleVertexPairClass()
 }
 }   // namespace ns_init_hclMeshMeshDeformOperatorTriangleVertexPairClass
 
-// @f4 0x142b0cc70
+// @f4 0x142b0cc70  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:215
 extern const void* hclMeshMeshDeformOperatorTypeInfo;
 extern const void* hclMeshMeshDeformOperatorTypeInfo_m_scopedName;
 extern void (*hclMeshMeshDeformOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -4,7 +4,7 @@
 #include <string.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x142142040
+// @f4 0x142142040  Scaleform/render/Renderer2D.cpp:34
 namespace ns_Scaleform_Render_Renderer2D_dtor {
 struct Renderer2D;
 struct Renderer2DImpl;
@@ -35,7 +35,7 @@ void Scaleform_Render_Renderer2D_dtor(Renderer2D* apArg1)
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_dtor
 
-// @f4 0x142142080
+// @f4 0x142142080  Scaleform/kernel/sf_memory.h:238
 namespace ns_Scaleform_NewOverrideBase_65_operator_new {
 struct MemoryHeap;
 
@@ -193,7 +193,7 @@ void* Scaleform_Render_Renderer2D_scalar_deleting_dtor(Renderer2D* apArg1, int a
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_scalar_deleting_dtor
 
-// @f4 0x1421421e0
+// @f4 0x1421421e0  Scaleform/render/Renderer2D.cpp:88
 namespace ns_Scaleform_Render_Renderer2D_BeginDisplay {
 struct Object;
 struct Renderer2D;
@@ -221,7 +221,7 @@ void Renderer2D::BeginDisplay(Object* backgroundColor)
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_BeginDisplay
 
-// @f4 0x142142230
+// @f4 0x142142230  Scaleform/render/Renderer2D.cpp:97
 namespace ns_Scaleform_Render_Renderer2D_Display {
 struct Renderer2D;
 
@@ -240,7 +240,7 @@ void Renderer2D::Display()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display
 
-// @f4 0x142142240
+// @f4 0x142142240  Scaleform/render/Renderer2D.cpp:92
 namespace ns_Scaleform_Render_Renderer2D_EndDisplay {
 struct Renderer2D;
 
@@ -259,7 +259,7 @@ void Renderer2D::EndDisplay()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndDisplay
 
-// @f4 0x142142250
+// @f4 0x142142250  Scaleform/render/Renderer2D.cpp:72
 namespace ns_Scaleform_Render_Renderer2D_EndFrame {
 struct Renderer2D;
 
@@ -278,7 +278,7 @@ void Renderer2D::EndFrame()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndFrame
 
-// @f4 0x142142260
+// @f4 0x142142260  Scaleform/render/Renderer2D.cpp:84
 namespace ns_Scaleform_Render_Renderer2D_EndScene {
 struct Renderer2D;
 struct Renderer2DImpl;
@@ -319,7 +319,7 @@ void Renderer2D::EndScene()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_EndScene
 
-// @f4 0x142142270
+// @f4 0x142142270  Scaleform/render/Renderer2DImpl.h:104
 namespace ns_Scaleform_Render_Renderer2DImpl_EndScene {
 struct Renderer2DImpl;
 struct HAL;
@@ -353,7 +353,7 @@ void Renderer2DImpl::EndScene()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndScene
 
-// @f4 0x142142280
+// @f4 0x142142280  Scaleform/render/Renderer2D.cpp:76
 namespace ns_Scaleform_Render_Renderer2D_FinishFrame {
 struct Renderer2D;
 
@@ -372,13 +372,13 @@ void Renderer2D::FinishFrame()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_FinishFrame
 
-// @f4 0x142142290
+// @f4 0x142142290  Scaleform/render/Renderer2D.cpp:39
 uint64_t Scaleform_Render_Renderer2D_GetContextNotify(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1421422a0
+// @f4 0x1421422a0  Scaleform/render/Renderer2DImpl.h:88
 namespace ns_Scaleform_Render_Renderer2DImpl_GetGlyphCache {
 struct Renderer2DImpl;
 
@@ -396,7 +396,7 @@ void* Renderer2DImpl::GetGlyphCache()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetGlyphCache
 
-// @f4 0x1421422b0
+// @f4 0x1421422b0  Scaleform/render/Renderer2D.cpp:53
 namespace ns_Scaleform_Render_Renderer2D_GetGlyphCacheConfig {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -439,7 +439,7 @@ Scaleform::Render::GlyphCacheConfig* Scaleform::Render::Renderer2D::GetGlyphCach
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetGlyphCacheConfig
 
-// @f4 0x1421422d0
+// @f4 0x1421422d0  Scaleform/render/Renderer2D.cpp:44
 namespace ns_Scaleform_Render_Renderer2D_GetHAL {
 struct Renderer2D;
 struct Renderer2DImpl;
@@ -464,7 +464,7 @@ void* Renderer2D::GetHAL()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetHAL
 
-// @f4 0x1421422e0
+// @f4 0x1421422e0  Scaleform/render/Renderer2DImpl.h:85
 namespace ns_Scaleform_Render_Renderer2DImpl_GetHAL {
 // src: PC_PDB_2019 0x1421422e0
 namespace Scaleform {
@@ -485,7 +485,7 @@ HAL* Renderer2DImpl::GetHAL() const { return pHal; }
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetHAL
 
-// @f4 0x1421422f0
+// @f4 0x1421422f0  Scaleform/render/Renderer2D.cpp:49
 namespace ns_Scaleform_Render_Renderer2D_GetMeshCacheConfig {
 struct Renderer2D;
 
@@ -504,7 +504,7 @@ void Renderer2D::GetMeshCacheConfig()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetMeshCacheConfig
 
-// @f4 0x142142300
+// @f4 0x142142300  Scaleform/render/Renderer2D.cpp:58
 namespace ns_Scaleform_Render_Renderer2D_GetToleranceParams {
 struct Renderer2D;
 struct Renderer2DImpl;
@@ -529,7 +529,7 @@ void* Renderer2D::GetToleranceParams()
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetToleranceParams
 
-// @f4 0x142142310
+// @f4 0x142142310  Scaleform/render/Renderer2DImpl.h:91
 namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams {
 struct Renderer2DImpl;
 
@@ -547,7 +547,7 @@ void* Renderer2DImpl::GetToleranceParams()
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_GetToleranceParams
 
-// @f4 0x142142320
+// @f4 0x142142320  Scaleform/render/Renderer2D.cpp:62
 void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *params)
 {
   int64_t value1;
@@ -574,7 +574,7 @@ void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *param
   return;
 }
 
-// @f4 0x1421423e0
+// @f4 0x1421423e0  Scaleform/render/Renderer2DImpl.h:92
 void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *params)
 {
   *(uint32_t *)(self + 0xcd8) = *params;
@@ -598,7 +598,7 @@ void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *p
   return;
 }
 
-// @f4 0x142b16070
+// @f4 0x142b16070  Scaleform/kernel/sf_array.h:61
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

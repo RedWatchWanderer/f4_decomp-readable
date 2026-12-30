@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x141cff370
+// @f4 0x141cff370  bsmain/BSLagBoneController.cpp:350
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

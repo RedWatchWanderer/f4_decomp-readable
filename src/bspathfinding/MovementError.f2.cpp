@@ -10,7 +10,7 @@
 #include <emmintrin.h>
 #include "types/MovementErrorFrame.h"
 
-// @f4 0x14256a860
+// @f4 0x14256a860  bspathfinding/MovementError.cpp:83
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -85,7 +85,7 @@ void MovementErrorTracker::AddFrame(NiPoint3 const& arPredictedLocation, NiPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14256acb0
+// @f4 0x14256acb0  bspathfinding/MovementError.cpp:126
 
 class MovementErrorTracker {
 public:
@@ -155,7 +155,7 @@ void MovementErrorTracker::AddNewFrameInternal(MovementErrorFrame& aNewFrame)
     }
 }
 
-// @f4 0x14256b930
+// @f4 0x14256b930  bspathfinding/MovementError.h:180
 struct Vec3
 {
     float x, y, z;
@@ -182,7 +182,7 @@ float MovementErrorFrame_GetErrorAmount(Seg *self)
     return sqrtf(sum);
 }
 
-// @f4 0x14256b970
+// @f4 0x14256b970  bspathfinding/MovementError.h:188
 namespace ns_MovementErrorFrame_GetErrorAmountXY {
 
 struct NiPoint2

@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "fields/BGSTerrainNode.h"
 
-// @f4 0x1407c5010
+// @f4 0x1407c5010  shared/distantterrain/BGSTerrainNode.cpp:134
 namespace ns_BGSTerrainNode_dtor {
 class BGSTerrainChunk;
 class BGSDistantObjectBlock;
@@ -121,7 +121,7 @@ BGSTerrainNode::~BGSTerrainNode() {
 }
 }   // namespace ns_BGSTerrainNode_dtor
 
-// @f4 0x1407c5ad0
+// @f4 0x1407c5ad0  shared/distantterrain/BGSTerrainNode.cpp:643
 namespace ns_BGSTerrainNode_StartFade {
 class BGSDistantObjectBlock
 {
@@ -239,7 +239,7 @@ void BGSTerrainNode::StartFade(NodeState aeFadeState)
 }
 }   // namespace ns_BGSTerrainNode_StartFade
 
-// @f4 0x1407c5bc0
+// @f4 0x1407c5bc0  shared/distantterrain/BGSTerrainNode.cpp:680
 // rewrite: sign (insights R1780)
 
 // src: PC_PDB_2019 0x1407c5bc0 (declaration types; members are read and written at byte offsets)
@@ -262,7 +262,7 @@ void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
     } while (((int32_t)v0 < 4));
 }
 
-// @f4 0x1407c5c20
+// @f4 0x1407c5c20  shared/distantterrain/BGSTerrainNode.cpp:694
 namespace ns_BGSTerrainNode_UpdateFade {
 // frame time in seconds (unbound global)
 extern float BSShaderManager_St_fTimerValues_1;
@@ -389,7 +389,7 @@ void BGSTerrainNode::UpdateFade()
 }
 }   // namespace ns_BGSTerrainNode_UpdateFade
 
-// @f4 0x1407c5f20
+// @f4 0x1407c5f20  shared/distantterrain/BGSTerrainNode.cpp:209
 // rewrite: sign (insights R1780)
 
 // src: PC_PDB_2019 0x1407c5f20 (declaration types; members are read and written at byte offsets)
@@ -422,7 +422,7 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
     } while (((int32_t)v0 < 4));
 }
 
-// @f4 0x1407c5fa0
+// @f4 0x1407c5fa0  shared/distantterrain/BGSTerrainNode.cpp:997
 namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange {
 class TESWorldSpace;
 struct BGSTerrainManager {
@@ -480,7 +480,7 @@ void BGSTerrainNode::CheckIntersectsLoadedRange()
 }
 }   // namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange
 
-// @f4 0x1407c6100
+// @f4 0x1407c6100  shared/distantterrain/BGSTerrainNode.cpp:926
 namespace ns_BGSTerrainNode_GetChunkForPoint {
 class BGSTerrainChunk;
 class BGSDistantObjectBlock;
@@ -586,7 +586,7 @@ BGSTerrainChunk* BGSTerrainNode::GetChunkForPoint(const NiPoint3& aPoint, bool a
 }
 }   // namespace ns_BGSTerrainNode_GetChunkForPoint
 
-// @f4 0x1407c61e0
+// @f4 0x1407c61e0  shared/distantterrain/BGSTerrainNode.cpp:1141
 namespace ns_BGSTerrainNode_GetTreeBlockForPoint {
 class BGSTerrainChunk;
 class BGSDistantObjectBlock;
@@ -691,7 +691,7 @@ BGSDistantTreeBlock* BGSTerrainNode::GetTreeBlockForPoint(const NiPoint3& aPoint
 }
 }   // namespace ns_BGSTerrainNode_GetTreeBlockForPoint
 
-// @f4 0x1407c62c0
+// @f4 0x1407c62c0  shared/distantterrain/BGSTerrainNode.cpp:963
 struct Point2
 {
     float x;
@@ -740,7 +740,7 @@ TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, ui
     return found;
 }
 
-// @f4 0x1407c6860
+// @f4 0x1407c6860  shared/distantterrain/BGSTerrainNode.cpp:863
 
 float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPoint2 const& aPt)
 {
@@ -770,7 +770,7 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
     return dy * dy + dx * dx;
 }
 
-// @f4 0x1407c6900
+// @f4 0x1407c6900  shared/distantterrain/BGSTerrainNode.cpp:1507
 namespace ns_BGSTerrainNode_SetMapMode {
 
 namespace BSResource {
@@ -894,7 +894,7 @@ void BGSTerrainNode::SetMapMode()
 }
 }   // namespace ns_BGSTerrainNode_SetMapMode
 
-// @f4 0x1407c6ae0
+// @f4 0x1407c6ae0  shared/distantterrain/BGSTerrainNode.cpp:1571
 namespace ns_BGSTerrainNode_LeaveMapMode {
 
 class BGSTerrainChunk
@@ -1047,7 +1047,7 @@ void BGSTerrainNode::LeaveMapMode()
 }
 }   // namespace ns_BGSTerrainNode_LeaveMapMode
 
-// @f4 0x1407c6c60
+// @f4 0x1407c6c60  shared/distantterrain/BGSTerrainNode.cpp:1624
 namespace ns_BGSTerrainNode_LoadMapData {
 
 namespace BSResource {
@@ -1164,7 +1164,7 @@ void BGSTerrainNode::LoadMapData()
 }
 }   // namespace ns_BGSTerrainNode_LoadMapData
 
-// @f4 0x1407c6dd0
+// @f4 0x1407c6dd0  shared/distantterrain/BGSTerrainNode.cpp:1674
 namespace ns_BGSTerrainNode_Show {
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45; the flags word at +0x108.
 class NiAVObject {
@@ -1355,7 +1355,7 @@ void BGSTerrainNode::Show(bool abShow)
 }
 }   // namespace ns_BGSTerrainNode_Show
 
-// @f4 0x1407c6f30
+// @f4 0x1407c6f30  shared/distantterrain/BGSTerrainNode.cpp:1435
 namespace ns_BGSTerrainNode_CheckNodeIntersectsViewFrustum2D {
 class NiPoint2 {
 public:
@@ -1443,7 +1443,7 @@ bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D()
 }
 }   // namespace ns_BGSTerrainNode_CheckNodeIntersectsViewFrustum2D
 
-// @f4 0x1407c7070
+// @f4 0x1407c7070  shared/distantterrain/BGSTerrainNode.cpp:1697
 extern "C" float fBlockLevel0Distance_uValue_str;
 extern "C" float fBlockLevel1Distance_uValue_str;
 extern "C" float fBlockLevel2Distance_uValue_str;
@@ -1489,7 +1489,7 @@ void InitGlobals()
     BGSTerrainNode_Settings_fSplitDistanceMult = fSplitDistanceMult_uValue_str;
 }
 
-// @f4 0x1407c7110
+// @f4 0x1407c7110  shared/distantterrain/BGSTerrainNode.cpp:1716
 struct Cell {
     uint64_t unk00;
     uint64_t unk08;
@@ -1546,7 +1546,7 @@ void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
         BGSTerrainNode_ctor(cell + 1, self->unk00, self, lowEnd, highEnd, half);
 }
 
-// @f4 0x1407c72f0
+// @f4 0x1407c72f0  shared/distantterrain/BGSTerrainNode.cpp:790
 namespace ns_BGSTerrainNode_ShouldSplitObjects {
 // BGSTerrainNode::ShouldSplitObjects  // src: PDB 1.10.155
 
@@ -1649,7 +1649,7 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
 }
 }   // namespace ns_BGSTerrainNode_ShouldSplitObjects
 
-// @f4 0x1407c73f0
+// @f4 0x1407c73f0  shared/distantterrain/BGSTerrainNode.cpp:842
 namespace ns_BGSTerrainNode_ShouldLoadBlock {
 extern float BGSTerrainNode_Settings_fBlockMaximumDistanceSq;
 float BGSTerrainNode_GetRangeSq(void* a);
@@ -1660,7 +1660,7 @@ bool BGSTerrainNode_ShouldLoadBlock(void* a)
 }
 }   // namespace ns_BGSTerrainNode_ShouldLoadBlock
 
-// @f4 0x1407c7420
+// @f4 0x1407c7420  shared/distantterrain/BGSTerrainNode.cpp:848
 namespace ns_BGSTerrainNode_ShouldLoadTrees {
 extern float BGSTerrainNode_Settings_fTreeLoadDistanceSq;  // threshold
 
@@ -1678,7 +1678,7 @@ bool BGSTerrainNode::BGSTerrainNode_ShouldLoadTrees()
 }
 }   // namespace ns_BGSTerrainNode_ShouldLoadTrees
 
-// @f4 0x1407c7450
+// @f4 0x1407c7450  shared/distantterrain/BGSTerrainNode.cpp:1380
 namespace ns_BGSTerrainNode_CheckNodeVisible {
 class BGSTerrainNode;
 class TESWorldSpace;
@@ -1786,7 +1786,7 @@ bool BGSTerrainNode::CheckNodeVisible(TESObjectCELL* apCurrentCell, bool abStric
 }
 }   // namespace ns_BGSTerrainNode_CheckNodeVisible
 
-// @f4 0x1407c75e0
+// @f4 0x1407c75e0  shared/distantterrain/BGSTerrainNode.cpp:1461
 namespace ns_BGSTerrainNode_CheckBoxOnPositiveSideOfLine {
 class NiPoint2
 {
@@ -1842,7 +1842,7 @@ bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const N
 }
 }   // namespace ns_BGSTerrainNode_CheckBoxOnPositiveSideOfLine
 
-// @f4 0x1407c78d0
+// @f4 0x1407c78d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1856,7 +1856,7 @@ bool BGSTerrainNode_lambda_f20c04a7_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call
 
-// @f4 0x1407c79c0
+// @f4 0x1407c79c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1869,7 +1869,7 @@ bool BGSTerrainNode_lambda_0db21b38_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSTerrainNode_lambda_0db21b38_operator_call
 
-// @f4 0x1407c79e0
+// @f4 0x1407c79e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1881,7 +1881,7 @@ bool BGSTerrainNode_lambda_0db21b38_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1407c7a80
+// @f4 0x1407c7a80  bsresource/bsresourceentryqueue.h:275
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct QueueNode {
@@ -1953,7 +1953,7 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
     }
 }
 
-// @f4 0x1407c7ef0
+// @f4 0x1407c7ef0  shared/distantterrain/BGSTerrainManager.h:190
 namespace ns_BGSTerrainManager_AddFadeNode {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2029,7 +2029,7 @@ void BGSTerrainManager::AddFadeNode(BGSTerrainNode* apNode)
 }
 }   // namespace ns_BGSTerrainManager_AddFadeNode
 
-// @f4 0x1407c7f50
+// @f4 0x1407c7f50  shared/distantterrain/BGSTerrainManager.h:189
 namespace ns_BGSTerrainManager_AddUpdateNode {
 struct ListedObject;
 
@@ -2064,7 +2064,7 @@ void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* apNode)
 }
 }   // namespace ns_BGSTerrainManager_AddUpdateNode
 
-// @f4 0x1407c8040
+// @f4 0x1407c8040  shared/distantterrain/BGSTerrainNode.cpp:741
 namespace ns_BGSTerrainNode_GetInRangeSq {
 class BGSTerrainNode;
 float BGSTerrainNode_GetRangeSq(void* a, void* b);
@@ -2075,7 +2075,7 @@ bool BGSTerrainNode_GetInRangeSq(BGSTerrainNode* a, void* aViewPosition, float a
 }
 }   // namespace ns_BGSTerrainNode_GetInRangeSq
 
-// @f4 0x1407c8090
+// @f4 0x1407c8090  shared/distantterrain/BGSTerrainNode.cpp:749
 namespace ns_BGSTerrainNode_GetRangeSq {
 // src: PC_PDB_2019 0x1407c8090
 // BGSTerrainNode::GetRangeSq: squared 2D distance from the view position to the node's square footprint.
@@ -2167,7 +2167,7 @@ float BGSTerrainNode::GetRangeSq(const NiPoint3& aViewPosition)
 }
 }   // namespace ns_BGSTerrainNode_GetRangeSq
 
-// @f4 0x142a677e0
+// @f4 0x142a677e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode;
 void* atexit_atonexit(void*);
@@ -2177,7 +2177,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode
 
-// @f4 0x142a677f0
+// @f4 0x142a677f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode;
 void* atexit_atonexit(void*);
@@ -2187,7 +2187,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrai
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode
 
-// @f4 0x142a67800
+// @f4 0x142a67800  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode;
 void* atexit_atonexit(void*);
 
@@ -2195,7 +2195,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainN
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode);
 }
 
-// @f4 0x142a67810
+// @f4 0x142a67810  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode;
 void* atexit_atonexit(void*);
@@ -2205,7 +2205,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode
 
-// @f4 0x142a67820
+// @f4 0x142a67820  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode;
 void* atexit_atonexit(void*);
@@ -2215,7 +2215,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTer
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode
 
-// @f4 0x142a67830
+// @f4 0x142a67830  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode;
 void* atexit_atonexit(void*);
@@ -2225,7 +2225,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode
 
-// @f4 0x142a67840
+// @f4 0x142a67840  shared/distantterrain/BGSTerrainNode.cpp:70
 extern float BGSTerrainNode_fCellWidth;
 
 void init_BGSTerrainNode_fCellWidth()

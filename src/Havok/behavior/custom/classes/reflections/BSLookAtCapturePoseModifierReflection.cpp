@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1800
+// @f4 0x141df1800  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:113
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSLookAtCapturePoseModifier(void* apThis)
 		BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1820
+// @f4 0x141df1820  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:119
 namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSLookAtCapturePoseModifier(BSLookAtCapturePoseModifier*
 }
 }   // namespace ns_cleanupLoadedObjectBSLookAtCapturePoseModifier
 
-// @f4 0x141df1830
+// @f4 0x141df1830  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:123
 namespace ns_getVtableBSLookAtCapturePoseModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSLookAtCapturePoseModifier()
 }
 }   // namespace ns_getVtableBSLookAtCapturePoseModifier
 
-// @f4 0x142b078c0
+// @f4 0x142b078c0  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:103
 class hkClass;
 class hkClassMember;
 
@@ -70,7 +70,7 @@ void InitBSLookAtCapturePoseModifierClass()
                   BSLookAtCapturePoseModifier_Members, 3, BSLookAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
 
-// @f4 0x142b07930
+// @f4 0x142b07930  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:145
 extern const char* BSLookAtCapturePoseModifierTypeInfo;
 extern const char* BSLookAtCapturePoseModifierTypeInfo_m_scopedName;
 extern void* BSLookAtCapturePoseModifierTypeInfo_m_finishLoadedObjectFunction;

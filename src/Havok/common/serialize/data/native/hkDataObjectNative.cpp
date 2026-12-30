@@ -30,7 +30,7 @@
 #include "shared/hkDataClass.h"
 #include "shared/hkDataObject.h"
 
-// @f4 0x1417d8c20
+// @f4 0x1417d8c20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:959
 namespace ns_hkDataWorldNative_getContents {
 struct Object;
 struct hkMemoryAllocator;
@@ -106,7 +106,7 @@ void* hkDataWorldNative_getContents(Object4* apArg1, Object5* apArg2)
 }
 }   // namespace ns_hkDataWorldNative_getContents
 
-// @f4 0x1417d8cc0
+// @f4 0x1417d8cc0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:964
 namespace ns_hkDataWorldNative_newObject {
 struct hkClassNameRegistry;
 struct hkDataClassImpl;
@@ -222,7 +222,7 @@ void hkDataWorldNative_newObject(hkDataWorldNative* context, hkDataClass* klass)
 }
 }   // namespace ns_hkDataWorldNative_newObject
 
-// @f4 0x1417d8db0
+// @f4 0x1417d8db0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:983
 // The native data world has no array storage of its own.
 // src: PC_PDB_2019 0x1417d8db0
 extern "C" void* hkDataWorldNative_newClass()
@@ -230,7 +230,7 @@ extern "C" void* hkDataWorldNative_newClass()
     return NULL;
 }
 
-// @f4 0x1417d8dc0
+// @f4 0x1417d8dc0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:988
 namespace ns_hkDataWorldNative_newArray {
 struct hkDataWorldNative
 {
@@ -243,7 +243,7 @@ void* hkDataWorldNative::hkDataWorldNative_newArray()
 }
 }   // namespace ns_hkDataWorldNative_newArray
 
-// @f4 0x1417d8dd0
+// @f4 0x1417d8dd0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:954
 namespace ns_hkDataWorldNative_getType {
 struct Object;
 
@@ -260,7 +260,7 @@ Object* hkDataWorldNative_getType(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkDataWorldNative_getType
 
-// @f4 0x1417d8de0
+// @f4 0x1417d8de0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:929
 namespace ns_hkDataWorldNative_findAllClasses {
 struct LocalArray {
     void** data;
@@ -354,7 +354,7 @@ void hkDataWorldNative_findAllClasses(hkDataWorldNative* object, Output* classes
 }
 }   // namespace ns_hkDataWorldNative_findAllClasses
 
-// @f4 0x1417d8f10
+// @f4 0x1417d8f10  Havok/common/serialize/data/native/hkDataObjectNative.cpp:916
 namespace ns_hkDataWorldNative_findClass {
 struct hkDataWorldNative;
 struct hkClassNameRegistry;
@@ -445,7 +445,7 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
 }
 }   // namespace ns_hkDataWorldNative_findClass
 
-// @f4 0x1417d8fd0
+// @f4 0x1417d8fd0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:949
 namespace ns_hkDataWorldNative_findObject {
 struct Object;
 struct hkMemoryAllocator;
@@ -501,7 +501,7 @@ void* hkDataWorldNative_findObject(void* apArg1, Object3* apArg2, void* handle)
 }
 }   // namespace ns_hkDataWorldNative_findObject
 
-// @f4 0x1417d9040
+// @f4 0x1417d9040  Havok/common/serialize/data/native/hkDataObjectNative.cpp:881
 namespace ns_hkDataWorldNative_wrapObject {
 class hkDataWorldNative;
 struct StackObj20
@@ -521,7 +521,7 @@ void hkDataWorldNative_wrapObject(void* apArg1, void* object, void* klass)
 }
 }   // namespace ns_hkDataWorldNative_wrapObject
 
-// @f4 0x1417d9070
+// @f4 0x1417d9070  Havok/common/serialize/data/native/hkDataObjectNative.cpp:888
 namespace ns_hkDataWorldNative_setContents {
 class hkClass;
 class hkClassNameRegistry;
@@ -577,7 +577,7 @@ void hkDataWorldNative::setContents(void * object, hkClass const & klass)
 }
 }   // namespace ns_hkDataWorldNative_setContents
 
-// @f4 0x1417d9100
+// @f4 0x1417d9100  Havok/common/serialize/data/native/hkDataObjectNative.cpp:871
 namespace ns_hkDataWorldNative_setClassRegistry {
 struct hkDataWorldNative;
 
@@ -646,7 +646,7 @@ void hkDataWorldNative::setClassRegistry(void* r)
 }
 }   // namespace ns_hkDataWorldNative_setClassRegistry
 
-// @f4 0x1417d9190
+// @f4 0x1417d9190  Havok/common/serialize/data/native/hkDataObjectNative.cpp:876
 namespace ns_hkDataWorldNative_setVtableRegistry {
 struct hkDataWorldNative;
 
@@ -715,7 +715,7 @@ void hkDataWorldNative::setVtableRegistry(void* vt)
 }
 }   // namespace ns_hkDataWorldNative_setVtableRegistry
 
-// @f4 0x1417d9220
+// @f4 0x1417d9220  Havok/common/serialize/data/native/hkDataObjectNative.cpp:866
 namespace ns_hkDataWorldNative_getTypeFromMemberType {
 struct hkDataWorldNative;
 
@@ -733,7 +733,7 @@ void hkDataWorldNative_getTypeFromMemberType(hkDataWorldNative* apArg1)
 }
 }   // namespace ns_hkDataWorldNative_getTypeFromMemberType
 
-// @f4 0x1417d9390
+// @f4 0x1417d9390  Havok/common/serialize/data/native/hkDataObjectNative.cpp:822
 namespace ns_hkDataArrayNative_setObject {
 class hkDataObjectImpl {
 public:
@@ -769,7 +769,7 @@ void hkDataArrayNative::setObject(int index, hkDataObjectImpl* val)
 }
 }   // namespace ns_hkDataArrayNative_setObject
 
-// @f4 0x1417d93c0
+// @f4 0x1417d93c0  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkClassNameRegistry_ctor {
 struct Object;
 
@@ -786,7 +786,7 @@ Object* hkRefPtr_hkClassNameRegistry_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hkClassNameRegistry_ctor
 
-// @f4 0x1417d93d0
+// @f4 0x1417d93d0  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkTypeInfoRegistry_ctor {
 struct Object;
 
@@ -803,7 +803,7 @@ Object* hkRefPtr_hkTypeInfoRegistry_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hkTypeInfoRegistry_ctor
 
-// @f4 0x1417d93e0
+// @f4 0x1417d93e0  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkVtableClassRegistry_ctor {
 struct Object;
 
@@ -820,7 +820,7 @@ Object* hkRefPtr_hkVtableClassRegistry_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hkVtableClassRegistry_ctor
 
-// @f4 0x1417d93f0
+// @f4 0x1417d93f0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1417d93f0
 // hkStringMap<hkDataClassNative*, hkContainerHeapAllocator>::hkStringMap
@@ -846,7 +846,7 @@ hkStringMap<KEY, ALLOC>::hkStringMap()
 template class hkStringMap<hkDataClassNative*, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_ctor
 
-// @f4 0x1417d9410
+// @f4 0x1417d9410  Havok/common/serialize/data/native/hkDataObjectNative.cpp:206
 namespace ns_hkDataArrayNative_ctor {
 struct hkDataArrayNative;
 struct hkDataWorldNative;
@@ -921,7 +921,7 @@ hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorld
 }
 }   // namespace ns_hkDataArrayNative_ctor
 
-// @f4 0x1417d94d0
+// @f4 0x1417d94d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:461
 namespace ns_hkDataObjectNative_ctor_hkDataObject_Handle {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint8_t hkDataObjectNative_vftable[];
@@ -945,7 +945,7 @@ uint64_t * hkDataObjectNative_ctor(uint64_t *self,uint64_t *h,int64_t world)
 }
 }   // namespace ns_hkDataObjectNative_ctor_hkDataObject_Handle
 
-// @f4 0x1417d9540
+// @f4 0x1417d9540  Havok/common/serialize/data/native/hkDataObjectNative.cpp:445
 namespace ns_hkDataObjectNative_ctor_hkVariant {
 extern const void* const hkDataObjectNative_vftable;
 
@@ -988,7 +988,7 @@ hkDataObjectNative_7d9540::hkDataObjectNative_7d9540(hkVariant const& v, hkDataW
 }
 }   // namespace ns_hkDataObjectNative_ctor_hkVariant
 
-// @f4 0x1417d9590
+// @f4 0x1417d9590  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkTypeInfoRegistry_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1026,7 +1026,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkTypeInfoRegistry_dtor
 
-// @f4 0x1417d95f0
+// @f4 0x1417d95f0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkVtableClassRegistry_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1064,7 +1064,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkVtableClassRegistry_dtor
 
-// @f4 0x1417d9700
+// @f4 0x1417d9700  Havok/common/serialize/data/native/hkDataObjectNative.h:31
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1079,7 +1079,7 @@ void hkDataWorldNative_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1417d9750
+// @f4 0x1417d9750  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkClassNameRegistry_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -1104,7 +1104,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkClassNameRegistry_operator_assign
 
-// @f4 0x1417d97e0
+// @f4 0x1417d97e0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkTypeInfoRegistry_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -1129,7 +1129,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkTypeInfoRegistry_operator_assign
 
-// @f4 0x1417d9870
+// @f4 0x1417d9870  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkVtableClassRegistry_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -1284,7 +1284,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkDataWorldNative_scalar_deleting_dtor
 
-// @f4 0x1417d9ad0
+// @f4 0x1417d9ad0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:94
 namespace ns_hkDataClassNative_fillMemberInfo_hkDataClassImpl {
 extern void* s_hkDataObjectTupeAttributeID;
 
@@ -1430,7 +1430,7 @@ void* hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldN
 }
 }   // namespace ns_hkDataClassNative_fillMemberInfo_hkDataClassImpl
 
-// @f4 0x1417d9c00
+// @f4 0x1417d9c00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:169
 namespace ns_hkDataClassNative_getAllMemberHandles {
 struct NodeList {
     void** items;
@@ -1462,7 +1462,7 @@ void hkDataClassNative_getAllMemberHandles(const hkDataClassNative* container, N
 }
 }   // namespace ns_hkDataClassNative_getAllMemberHandles
 
-// @f4 0x1417d9cb0
+// @f4 0x1417d9cb0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDataClassImpl_pushBack {
 
 class hkArrayUtil
@@ -1509,7 +1509,7 @@ public:
 template void hkArrayBase<hkDataClassImpl*>::_pushBack(hkMemoryAllocator& alloc, hkDataClassImpl* const& t);
 }   // namespace ns_hkArrayBase_hkDataClassImpl_pushBack
 
-// @f4 0x1417d9d00
+// @f4 0x1417d9d00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:377
 namespace ns_hkDataArrayNative_setAll_hkClassMember {
 struct Info {
     int16_t unk00;
@@ -1554,7 +1554,7 @@ void hkDataArrayNative_setAll_hkClassMember(hkDataArrayNative* object, int type,
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkClassMember
 
-// @f4 0x1417d9d80
+// @f4 0x1417d9d80  Havok/common/serialize/data/native/hkDataObjectNative.cpp:493
 namespace ns_hkDataObjectNative_accessByName {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1612,7 +1612,7 @@ hkDataObject_Value hkDataObjectNative::accessByName(const char* name)
 }
 }   // namespace ns_hkDataObjectNative_accessByName
 
-// @f4 0x1417d9e00
+// @f4 0x1417d9e00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:293
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataArrayNative_asArray {
 // src: rebuilt from the listing and PDB layouts; hkDataRefCounted from Havok 2014 SDK Common/Serialize/Data/hkDataObjectImpl.h:23-71 (fields/ctor); asArray(int) virtual name from the ARRAY macro at hkDataObjectImpl.h:105; calcElementSize signature from Common/Base/Reflection/Util/hkVariantDataUtil.h:132
@@ -1721,7 +1721,7 @@ hkDataArrayImpl* hkDataArrayNative::asArray(int index) const
 }   // namespace ns_hkDataArrayNative_asArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417da270
+// @f4 0x1417da270  Havok/common/serialize/data/native/hkDataObjectNative.cpp:283
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asInt64(int64_t self,int index)
@@ -1730,7 +1730,7 @@ void hkDataArrayNative_asInt64(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417da290
+// @f4 0x1417da290  Havok/common/serialize/data/native/hkDataObjectNative.cpp:279
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asInt(int64_t self,int index)
@@ -1739,7 +1739,7 @@ void hkDataArrayNative_asInt(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417da2b0
+// @f4 0x1417da2b0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:678
 extern void hkVariantDataUtil_getInt(uint64_t, uint64_t, uint64_t);
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMemberAccessor_getAddress(uint64_t);
@@ -1759,7 +1759,7 @@ void hkDataObjectNative_asInt(int64_t self,int64_t handle)
   return;
 }
 
-// @f4 0x1417da300
+// @f4 0x1417da300  Havok/common/serialize/data/native/hkDataObjectNative.cpp:287
 namespace ns_hkDataArrayNative_asObject {
 class hkClass;
 class hkVtableClassRegistry;
@@ -1821,7 +1821,7 @@ hkDataObjectImpl* hkDataArrayNative::asObject(int index) const
 }
 }   // namespace ns_hkDataArrayNative_asObject
 
-// @f4 0x1417da380
+// @f4 0x1417da380  Havok/common/serialize/data/native/hkDataObjectNative.cpp:684
 namespace ns_hkDataObjectNative_asObject {
 // hkDataObjectNative::asObject(const _hkDataObject_MemberHandle* handle)
 // src: PC_PDB_2019 0x1417da380 (Havok/Common/Serialize/Data/Native/hkDataObjectNative.cpp)
@@ -1923,7 +1923,7 @@ hkDataObjectImpl* hkDataObjectNative::asObject(const _hkDataObject_MemberHandle*
 }
 }   // namespace ns_hkDataObjectNative_asObject
 
-// @f4 0x1417da440
+// @f4 0x1417da440  Havok/common/serialize/data/native/hkDataObjectNative.cpp:275
 extern void hkVariantDataUtil_getReal(uint64_t, uint64_t);
 
 void hkDataArrayNative_asReal(int64_t self,int index)
@@ -1932,7 +1932,7 @@ void hkDataArrayNative_asReal(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417da460
+// @f4 0x1417da460  Havok/common/serialize/data/native/hkDataObjectNative.cpp:697
 namespace ns_hkDataObjectNative_asReal {
 struct LockGuard {
     uint64_t unk00;
@@ -1960,7 +1960,7 @@ void hkDataObjectNative_asReal(hkDataObjectNative* owner, hkDataObjectNative* ha
 }
 }   // namespace ns_hkDataObjectNative_asReal
 
-// @f4 0x1417da4a0
+// @f4 0x1417da4a0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:329
 namespace ns_hkDataArrayNative_asStridedBasicArray {
 
 
@@ -2043,7 +2043,7 @@ hkResult hkDataArrayNative::asStridedBasicArray(hkStridedBasicArray& arrOut)
 }
 }   // namespace ns_hkDataArrayNative_asStridedBasicArray
 
-// @f4 0x1417da580
+// @f4 0x1417da580  Havok/common/serialize/data/native/hkDataObjectNative.cpp:271
 extern void hkVariantDataUtil_getString(uint64_t, uint64_t);
 
 void hkDataArrayNative_asString(int64_t self,int index)
@@ -2052,7 +2052,7 @@ void hkDataArrayNative_asString(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417da5a0
+// @f4 0x1417da5a0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:672
 extern void hkVariantDataUtil_getString(uint64_t, uint64_t);
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMemberAccessor_getAddress(uint64_t);
@@ -2070,7 +2070,7 @@ void hkDataObjectNative_asString(int64_t self,int64_t handle)
   return;
 }
 
-// @f4 0x1417da5e0
+// @f4 0x1417da5e0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:267
 extern void hkVariantDataUtil_getReals(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_asVec(int64_t self,int index)
@@ -2079,7 +2079,7 @@ void hkDataArrayNative_asVec(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417da610
+// @f4 0x1417da610  Havok/common/serialize/data/native/hkDataObjectNative.cpp:691
 namespace ns_hkDataObjectNative_asVec {
 struct hkDataObjectNative;
 struct Object2;
@@ -2122,7 +2122,7 @@ void hkDataObjectNative_asVec(hkDataObjectNative* apArg1, Object2* handle)
 }
 }   // namespace ns_hkDataObjectNative_asVec
 
-// @f4 0x1417da680
+// @f4 0x1417da680  Havok/common/serialize/data/native/hkDataObjectNative.cpp:703
 void hkDataObjectImpl_assignValueImpl();
 
 void hkDataObjectNative_assign_hkDataObject_Value(void)
@@ -2131,7 +2131,7 @@ void hkDataObjectNative_assign_hkDataObject_Value(void)
     return;
 }
 
-// @f4 0x1417da690
+// @f4 0x1417da690  Havok/common/serialize/data/native/hkDataObjectNative.cpp:769
 namespace ns_hkDataObjectNative_assign_int {
 struct hkDataObjectNative;
 struct Object2;
@@ -2163,7 +2163,7 @@ void hkDataObjectNative_assign_int(hkDataObjectNative* apArg1, Object2* handle, 
 }
 }   // namespace ns_hkDataObjectNative_assign_int
 
-// @f4 0x1417da700
+// @f4 0x1417da700  Havok/common/serialize/data/native/hkDataObjectNative.cpp:745
 namespace ns_hkDataObjectNative_assign_float {
 struct hkDataObjectNative {
     uint64_t unk00;
@@ -2197,7 +2197,7 @@ void hkDataObjectNative_assign_float(hkDataObjectNative* self, Arg* handle, floa
 }
 }   // namespace ns_hkDataObjectNative_assign_float
 
-// @f4 0x1417da750
+// @f4 0x1417da750  Havok/common/serialize/data/native/hkDataObjectNative.cpp:735
 namespace ns_hkDataObjectNative_assign_hkDataArrayImpl {
 struct hkDataObjectNative
 {
@@ -2209,7 +2209,7 @@ void hkDataObjectNative::hkDataObjectNative_assign_hkDataArrayImpl()
 }
 }   // namespace ns_hkDataObjectNative_assign_hkDataArrayImpl
 
-// @f4 0x1417da760
+// @f4 0x1417da760  Havok/common/serialize/data/native/hkDataObjectNative.cpp:707
 namespace ns_hkDataObjectNative_assign_hkDataObjectImpl {
 struct hkDataObjectNative
 {
@@ -2264,7 +2264,7 @@ void* hkDataObjectNative_assign_hkDataObjectImpl(hkDataObjectNative* context, It
 }
 }   // namespace ns_hkDataObjectNative_assign_hkDataObjectImpl
 
-// @f4 0x1417da810
+// @f4 0x1417da810  Havok/common/serialize/data/native/hkDataObjectNative.cpp:739
 namespace ns_hkDataObjectNative_assign_char {
 struct hkDataObjectNative
 {
@@ -2295,7 +2295,7 @@ void hkDataObjectNative_assign_char(hkDataObjectNative* holder, ByteRecord* hand
 }
 }   // namespace ns_hkDataObjectNative_assign_char
 
-// @f4 0x1417da860
+// @f4 0x1417da860  Havok/common/serialize/data/native/hkDataObjectNative.cpp:757
 namespace ns_hkDataObjectNative_assign_float_int {
 struct hkDataObjectNative;
 struct Object2;
@@ -2328,7 +2328,7 @@ void hkDataObjectNative_assign_float_int(hkDataObjectNative* apArg1, Object2* ha
 }
 }   // namespace ns_hkDataObjectNative_assign_float_int
 
-// @f4 0x1417da8e0
+// @f4 0x1417da8e0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:751
 namespace ns_hkDataObjectNative_assign_hkHalf {
 
 struct hkDataWorldNative;
@@ -2379,7 +2379,7 @@ void hkDataObjectNative_7da8e0::assign(const _hkDataObject_MemberHandle* handle,
 }
 }   // namespace ns_hkDataObjectNative_assign_hkHalf
 
-// @f4 0x1417da930
+// @f4 0x1417da930  Havok/common/serialize/data/native/hkDataObjectNative.cpp:763
 namespace ns_hkDataObjectNative_assign_int64 {
 struct hkDataObjectNative;
 struct Object2;
@@ -2413,7 +2413,7 @@ void hkDataObjectNative_assign_int64(hkDataObjectNative* apArg1, Object2* handle
 }
 }   // namespace ns_hkDataObjectNative_assign_int64
 
-// @f4 0x1417da9a0
+// @f4 0x1417da9a0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:222
 namespace ns_hkDataArrayNative_clear {
 struct hkDataArrayNative;
 struct hkDataWorldNative;
@@ -2446,14 +2446,14 @@ void hkDataArrayNative_clear(hkDataArrayNative* apArg1)
 }
 }   // namespace ns_hkDataArrayNative_clear
 
-// @f4 0x1417da9c0
+// @f4 0x1417da9c0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:781
 // src: PC_PDB_2019 0x1417da9c0
 extern "C" void* hkDataObjectNative_createdDuringPatching()
 {
     return NULL;
 }
 
-// @f4 0x1417da9d0
+// @f4 0x1417da9d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:545
 namespace ns_hkDataObjectNative_destroy {
 struct hkDataObjectNative
 {
@@ -2465,7 +2465,7 @@ void hkDataObjectNative::hkDataObjectNative_destroy()
 }
 }   // namespace ns_hkDataObjectNative_destroy
 
-// @f4 0x1417da9e0
+// @f4 0x1417da9e0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:787
 namespace ns_hkDataObjectNative_destroyMember {
 struct hkDataObjectNative
 {
@@ -2477,7 +2477,7 @@ void hkDataObjectNative::hkDataObjectNative_destroyMember()
 }
 }   // namespace ns_hkDataObjectNative_destroyMember
 
-// @f4 0x1417da9f0
+// @f4 0x1417da9f0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:130
 namespace ns_hkDataClassNative_fillMemberInfo_hkDataObjectNative {
 struct hkDataClassNative;
 
@@ -2497,7 +2497,7 @@ void hkDataClassNative::fillMemberInfo(void* mem, void* info)
 }
 }   // namespace ns_hkDataClassNative_fillMemberInfo_hkDataObjectNative
 
-// @f4 0x1417daa00
+// @f4 0x1417daa00  Havok/common/base/reflection/hkClassMemberAccessor.h:233
 namespace ns_hkClassAccessor_getAddress {
 // src: PC_PDB_2019 0x1417daa00  hkClassAccessor::getAddress
 struct hkClassAccessor
@@ -2512,7 +2512,7 @@ void* hkClassAccessor::getAddress() const
 }
 }   // namespace ns_hkClassAccessor_getAddress
 
-// @f4 0x1417daa10
+// @f4 0x1417daa10  Havok/common/serialize/data/native/hkDataObjectNative.cpp:539
 namespace ns_hkDataObjectNative_getAllMemberHandles {
 typedef uint64_t (*Callback0R)(void);
 extern void hkDataClassNative_getAllMemberHandles(uint64_t, uint64_t);
@@ -2527,7 +2527,7 @@ void hkDataObjectNative_getAllMemberHandles(int64_t *self,uint64_t handles)
 }
 }   // namespace ns_hkDataObjectNative_getAllMemberHandles
 
-// @f4 0x1417daa30
+// @f4 0x1417daa30  Havok/common/serialize/data/native/hkDataObjectNative.cpp:146
 namespace ns_hkDataClassNative_getAllMemberInfo {
 struct Worker;
 
@@ -2578,7 +2578,7 @@ void hkDataClassNative_getAllMemberInfo(hkDataClassNative* context, OutputArray*
 }
 }   // namespace ns_hkDataClassNative_getAllMemberInfo
 
-// @f4 0x1417dab00
+// @f4 0x1417dab00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:263
 namespace ns_hkDataArrayNative_getClass {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2627,7 +2627,7 @@ const hkDataClassImpl* hkDataArrayNative::getClass() const
 }
 }   // namespace ns_hkDataArrayNative_getClass
 
-// @f4 0x1417dab50
+// @f4 0x1417dab50  Havok/common/serialize/data/native/hkDataObjectNative.cpp:488
 namespace ns_hkDataObjectNative_getClass {
 struct hkDataObjectNative;
 struct hkDataWorldNative;
@@ -2665,7 +2665,7 @@ int hkDataObjectNative_getClass(const hkDataObjectNative* apArg1)
 }
 }   // namespace ns_hkDataObjectNative_getClass
 
-// @f4 0x1417daba0
+// @f4 0x1417daba0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:80
 namespace ns_hkDataClassNative_getDeclaredMemberIndexByName {
 struct hkDataClassNative;
 
@@ -2684,7 +2684,7 @@ void hkDataClassNative_getDeclaredMemberIndexByName(hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getDeclaredMemberIndexByName
 
-// @f4 0x1417dabb0
+// @f4 0x1417dabb0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:136
 extern uint64_t hkClass_getDeclaredMember(uint64_t);
 extern uint64_t hkClass_getDeclaredDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2700,7 +2700,7 @@ void hkDataClassNative_getDeclaredMemberInfo(int64_t self,uint32_t i,int64_t inf
   return;
 }
 
-// @f4 0x1417dac10
+// @f4 0x1417dac10  Havok/common/serialize/data/native/hkDataObjectNative.cpp:475
 namespace ns_hkDataObjectNative_getHandle {
 struct SourceObject
 {
@@ -2736,7 +2736,7 @@ OutputObject* hkDataObjectNative_getHandle(SourceObject* source, OutputObject* o
 }
 }   // namespace ns_hkDataObjectNative_getHandle
 
-// @f4 0x1417dac60
+// @f4 0x1417dac60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:90
 namespace ns_hkDataClassNative_getMemberIndexByName {
 struct hkDataClassNative;
 
@@ -2755,7 +2755,7 @@ void hkDataClassNative_getMemberIndexByName(hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getMemberIndexByName
 
-// @f4 0x1417dac70
+// @f4 0x1417dac70  Havok/common/serialize/data/native/hkDataObjectNative.cpp:141
 extern uint64_t hkClass_getMember(uint64_t);
 extern uint64_t hkClass_getDefault(uint64_t, uint64_t);
 extern void hkDataClassNative_fillMemberInfo_hkDataClassImpl(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -2771,7 +2771,7 @@ void hkDataClassNative_getMemberInfo(int64_t self,uint32_t i,int64_t info)
   return;
 }
 
-// @f4 0x1417dacd0
+// @f4 0x1417dacd0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:775
 namespace ns_hkDataObjectNative_getMemberInfo {
 struct hkDataObjectNative;
 
@@ -2789,7 +2789,7 @@ void hkDataObjectNative_getMemberInfo(hkDataObjectNative* apArg1, void* handle, 
 }
 }   // namespace ns_hkDataObjectNative_getMemberInfo
 
-// @f4 0x1417dacf0
+// @f4 0x1417dacf0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:517
 namespace ns_hkDataObjectNative_getMemberIterator {
 // src: PC_PDB_2019 (hkDataObjectNative), 48 bytes
 class hkDataObjectNative {
@@ -2805,7 +2805,7 @@ int hkDataObjectNative::getMemberIterator() const
 }
 }   // namespace ns_hkDataObjectNative_getMemberIterator
 
-// @f4 0x1417dad00
+// @f4 0x1417dad00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:529
 namespace ns_hkDataObjectNative_getMemberName {
 struct hkDataObjectNative;
 struct Object2;
@@ -2829,7 +2829,7 @@ void* hkDataObjectNative_getMemberName(hkDataObjectNative* apArg1)
 }
 }   // namespace ns_hkDataObjectNative_getMemberName
 
-// @f4 0x1417dad20
+// @f4 0x1417dad20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:533
 namespace ns_hkDataObjectNative_getMemberValue {
 struct SourceObject {
     void* unk00;
@@ -2854,7 +2854,7 @@ ResultPair* hkDataObjectNative_getMemberValue(SourceObject* self, ResultPair* re
 }
 }   // namespace ns_hkDataObjectNative_getMemberValue
 
-// @f4 0x1417dad60
+// @f4 0x1417dad60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:48
 namespace ns_hkDataClassNative_getName {
 struct hkDataClassNative;
 
@@ -2872,7 +2872,7 @@ void hkDataClassNative_getName(const hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getName
 
-// @f4 0x1417dad70
+// @f4 0x1417dad70  Havok/common/base/container/stringmap/hkstringmap.h:155
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
@@ -2881,7 +2881,7 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
     return;
 }
 
-// @f4 0x1417dad80
+// @f4 0x1417dad80  Havok/common/serialize/data/native/hkDataObjectNative.cpp:525
 namespace ns_hkDataObjectNative_getNextMember {
 // src: PC_PDB_2019 0x1417dad80  hkDataObjectNative::getNextMember
 struct hkDataObjectNative
@@ -2896,7 +2896,7 @@ int hkDataObjectNative::getNextMember(int it) const
 }
 }   // namespace ns_hkDataObjectNative_getNextMember
 
-// @f4 0x1417dad90
+// @f4 0x1417dad90  Havok/common/serialize/data/native/hkDataObjectNative.cpp:76
 namespace ns_hkDataClassNative_getNumDeclaredMembers {
 struct hkDataClassNative;
 
@@ -2915,7 +2915,7 @@ void hkDataClassNative_getNumDeclaredMembers(const hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getNumDeclaredMembers
 
-// @f4 0x1417dada0
+// @f4 0x1417dada0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:86
 namespace ns_hkDataClassNative_getNumMembers {
 struct hkDataClassNative;
 
@@ -2934,7 +2934,7 @@ void hkDataClassNative_getNumMembers(const hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getNumMembers
 
-// @f4 0x1417dadb0
+// @f4 0x1417dadb0  Havok/common/base/reflection/hkClassMember.inl:35
 namespace ns_hkClassMember_getOffset {
 // src: PC_PDB_2019 0x1417dadb0
 class hkClassMember {
@@ -2948,7 +2948,7 @@ int hkClassMember::getOffset() const
 }
 }   // namespace ns_hkClassMember_getOffset
 
-// @f4 0x1417dadc0
+// @f4 0x1417dadc0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:56
 namespace ns_hkDataClassNative_getParent {
 struct hkDataClassNative;
 struct hkDataWorldNative;
@@ -2989,7 +2989,7 @@ void* hkDataClassNative_getParent(const hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getParent
 
-// @f4 0x1417dae20
+// @f4 0x1417dae20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:240
 namespace ns_hkDataArrayNative_getSize {
 struct hkDataArrayNative
 {
@@ -3017,7 +3017,7 @@ uint32_t hkDataArrayNative_getSize(const hkDataArrayNative* obj)
 }
 }   // namespace ns_hkDataArrayNative_getSize
 
-// @f4 0x1417dae40
+// @f4 0x1417dae40  Havok/common/serialize/data/native/hkDataObjectNative.cpp:214
 namespace ns_hkDataArrayNative_getType {
 struct hkDataArrayNative
 {
@@ -3031,7 +3031,7 @@ __int64 hkDataArrayNative_getType(const hkDataArrayNative* p)
 }
 }   // namespace ns_hkDataArrayNative_getType
 
-// @f4 0x1417dae50
+// @f4 0x1417dae50  Havok/common/serialize/data/native/hkDataObjectNative.h:59
 namespace ns_hkDataWorldNative_getTypeManager {
 // src: PC_PDB_2019 0x1417dae50
 class hkTypeManager;
@@ -3046,7 +3046,7 @@ class hkTypeManager & hkDataWorldNative::getTypeManager()
 }
 }   // namespace ns_hkDataWorldNative_getTypeManager
 
-// @f4 0x1417dae60
+// @f4 0x1417dae60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:251
 namespace ns_hkDataArrayNative_getUnderlyingIntegerSize {
 struct hkDataArrayNative;
 
@@ -3063,7 +3063,7 @@ int hkDataArrayNative_getUnderlyingIntegerSize(const hkDataArrayNative* apArg1)
 }
 }   // namespace ns_hkDataArrayNative_getUnderlyingIntegerSize
 
-// @f4 0x1417dae80
+// @f4 0x1417dae80  Havok/common/base/container/stringmap/hkstringmap.h:143
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue(void)
@@ -3072,7 +3072,7 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getValue(void)
     return;
 }
 
-// @f4 0x1417dae90
+// @f4 0x1417dae90  Havok/common/serialize/data/native/hkDataObjectNative.cpp:52
 namespace ns_hkDataClassNative_getVersion {
 struct hkDataClassNative;
 
@@ -3091,7 +3091,7 @@ void hkDataClassNative_getVersion(const hkDataClassNative* apArg1)
 }
 }   // namespace ns_hkDataClassNative_getVersion
 
-// @f4 0x1417daea0
+// @f4 0x1417daea0  Havok/common/base/container/stringmap/hkstringmap.h:87
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault(void)
@@ -3100,13 +3100,13 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault(void)
     return;
 }
 
-// @f4 0x1417daeb0
+// @f4 0x1417daeb0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:218
 uint64_t hkDataArrayNative_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417daec0
+// @f4 0x1417daec0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:43
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -3122,7 +3122,7 @@ void* Unk::hkDataClassNative_getWorld() {
     return unk18;
 }
 
-// @f4 0x1417daed0
+// @f4 0x1417daed0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:505
 namespace ns_hkDataObjectNative_hasMember {
 struct LookupResult;
 
@@ -3153,7 +3153,7 @@ int hkDataObjectNative_hasMember(hkDataObjectNative* source, void* name)
 }
 }   // namespace ns_hkDataObjectNative_hasMember
 
-// @f4 0x1417daf20
+// @f4 0x1417daf20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:511
 namespace ns_hkDataObjectNative_isSet {
 struct hkDataObjectNative {
     uint64_t unk00;
@@ -3182,7 +3182,7 @@ uint32_t hkDataObjectNative_isSet(hkDataObjectNative* source, void* handle)
 }
 }   // namespace ns_hkDataObjectNative_isSet
 
-// @f4 0x1417daf60
+// @f4 0x1417daf60  Havok/common/serialize/data/native/hkDataObjectNative.cpp:61
 namespace ns_hkDataClassNative_isSuperClass {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
@@ -3209,7 +3209,7 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
 }
 }   // namespace ns_hkDataClassNative_isSuperClass
 
-// @f4 0x1417dafe0
+// @f4 0x1417dafe0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -3218,7 +3218,7 @@ void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg
     return apArg2;
 }
 
-// @f4 0x1417db000
+// @f4 0x1417db000  Havok/common/serialize/data/native/hkDataObjectNative.cpp:521
 // src: PC_PDB_2019 0x1417db000
 // hkDataObjectNative::isValid
 
@@ -3246,7 +3246,7 @@ unsigned int hkDataObjectNative::isValid(int it) const
     return static_cast<unsigned int>(it < m_object.m_pClass->getNumMembers());
 }
 
-// @f4 0x1417db020
+// @f4 0x1417db020  Havok/common/base/reflection/hkClassMemberAccessor.h:218
 void hkClassMemberAccessor_ctor_hkVariant(void*, void*);
 
 void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
@@ -3255,7 +3255,7 @@ void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1417db040
+// @f4 0x1417db040  Havok/common/base/reflection/hkClassMemberAccessor.h:223
 extern void hkClassMemberAccessor_ctor_hkClassMember(uint64_t, uint64_t);
 
 uint64_t hkClassAccessor_member_hkClassMember(uint64_t *self,uint64_t mem)
@@ -3264,7 +3264,7 @@ uint64_t hkClassAccessor_member_hkClassMember(uint64_t *self,uint64_t mem)
   return mem;
 }
 
-// @f4 0x1417db060
+// @f4 0x1417db060  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -3328,7 +3328,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_pushBack
 
-// @f4 0x1417db0c0
+// @f4 0x1417db0c0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:227
 namespace ns_hkDataArrayNative_reserve {
 struct hkDataArrayNative;
 
@@ -3353,7 +3353,7 @@ void hkDataArrayNative_reserve(hkDataArrayNative* apArg1, int n)
 }
 }   // namespace ns_hkDataArrayNative_reserve
 
-// @f4 0x1417db0f0
+// @f4 0x1417db0f0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:399
 namespace ns_hkDataArrayNative_setAll_signed {
 struct FormatInfo {
     int16_t unk00;
@@ -3391,7 +3391,7 @@ void hkDataArrayNative_setAll_signed(hkDataArrayNative* object, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_signed
 
-// @f4 0x1417db150
+// @f4 0x1417db150  Havok/common/serialize/data/native/hkDataObjectNative.cpp:398
 namespace ns_hkDataArrayNative_setAll_char {
 // src: PC_PDB_2019 0x1417db150
 
@@ -3441,7 +3441,7 @@ void hkDataArrayNative::setAll(char const* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_char
 
-// @f4 0x1417db1b0
+// @f4 0x1417db1b0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:400
 namespace ns_hkDataArrayNative_setAll_uchar {
 
 void hkString_memCpy(void* dst, const unsigned char* src, int n);
@@ -3531,7 +3531,7 @@ void hkDataArrayNative::setAll(const unsigned char* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_uchar
 
-// @f4 0x1417db230
+// @f4 0x1417db230  Havok/common/serialize/data/native/hkDataObjectNative.cpp:401
 namespace ns_hkDataArrayNative_setAll_short {
 class hkClass;
 struct hkDataArrayNative {
@@ -3566,7 +3566,7 @@ void hkDataArrayNative_setAll_short(hkDataArrayNative* context, const uint16_t* 
 }
 }   // namespace ns_hkDataArrayNative_setAll_short
 
-// @f4 0x1417db290
+// @f4 0x1417db290  Havok/common/serialize/data/native/hkDataObjectNative.cpp:402
 namespace ns_hkDataArrayNative_setAll_ushort {
 struct hkDataArrayNative;
 struct Object2;
@@ -3603,7 +3603,7 @@ void hkDataArrayNative_setAll_ushort(hkDataArrayNative* apArg1, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_ushort
 
-// @f4 0x1417db2f0
+// @f4 0x1417db2f0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:403
 namespace ns_hkDataArrayNative_setAll_hkDataObjectNative {
 struct FormatInfo {
     char unk00[0x10];
@@ -3642,7 +3642,7 @@ void hkDataArrayNative_setAll_hkDataObjectNative(hkDataArrayNative* object, void
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkDataObjectNative
 
-// @f4 0x1417db350
+// @f4 0x1417db350  Havok/common/serialize/data/native/hkDataObjectNative.cpp:404
 namespace ns_hkDataArrayNative_setAll_uint {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3683,7 +3683,7 @@ void hkDataArrayNative_setAll_uint(hkDataArrayNative* apArg1, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_uint
 
-// @f4 0x1417db3b0
+// @f4 0x1417db3b0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:407
 namespace ns_hkDataArrayNative_setAll_float {
 class hkDataWorldNative;
 struct hkDataArrayNative {
@@ -3723,7 +3723,7 @@ void hkDataArrayNative_setAll_float(hkDataArrayNative* source, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_float
 
-// @f4 0x1417db410
+// @f4 0x1417db410  Havok/common/serialize/data/native/hkDataObjectNative.cpp:397
 
 void hkString_memCpy(void* dst, const uint16_t* src, int32_t n);
 
@@ -3742,7 +3742,7 @@ void hkDataArrayNative::setAll(const hkBool* v, int n)
     }
 }
 
-// @f4 0x1417db470
+// @f4 0x1417db470  Havok/common/serialize/data/native/hkDataObjectNative.cpp:408
 namespace ns_hkDataArrayNative_setAll_hkHalf {
 class hkHalf;
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
@@ -3784,7 +3784,7 @@ void hkDataArrayNative_setAll_hkHalf(hkDataArrayNative* apArg1, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_hkHalf
 
-// @f4 0x1417db4d0
+// @f4 0x1417db4d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:405
 namespace ns_hkDataArrayNative_setAll_int64 {
 struct hkDataArrayNative {
     virtual void unk00();
@@ -3815,7 +3815,7 @@ void hkDataArrayNative_setAll_int64(hkDataArrayNative* obj, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_int64
 
-// @f4 0x1417db530
+// @f4 0x1417db530  Havok/common/serialize/data/native/hkDataObjectNative.cpp:406
 namespace ns_hkDataArrayNative_setAll_uint64 {
 struct hkDataArrayNative;
 struct Object2;
@@ -3852,7 +3852,7 @@ void hkDataArrayNative_setAll_uint64(hkDataArrayNative* apArg1, void* v, int n)
 }
 }   // namespace ns_hkDataArrayNative_setAll_uint64
 
-// @f4 0x1417db590
+// @f4 0x1417db590  Havok/common/serialize/data/native/hkDataObjectNative.cpp:416
 namespace ns_hkDataArrayNative_setArray {
 class hkDataArrayImpl;
 
@@ -3869,7 +3869,7 @@ void hkDataArrayNative::setArray(int index, hkDataArrayImpl* val)
 }
 }   // namespace ns_hkDataArrayNative_setArray
 
-// @f4 0x1417db5a0
+// @f4 0x1417db5a0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:413
 namespace ns_hkDataArrayNative_setHalf {
 // src: PC_PDB_2019 0x1417db5a0
 
@@ -3916,7 +3916,7 @@ void hkDataArrayNative::setHalf(int index, hkHalf val)
 }
 }   // namespace ns_hkDataArrayNative_setHalf
 
-// @f4 0x1417db5c0
+// @f4 0x1417db5c0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:415
 extern void hkVariantDataUtil_setInt(uint64_t, uint64_t);
 
 void hkDataArrayNative_setInt64(int64_t self,int index)
@@ -3925,7 +3925,7 @@ void hkDataArrayNative_setInt64(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417db5e0
+// @f4 0x1417db5e0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:414
 extern void hkVariantDataUtil_setInt(uint64_t, uint64_t, uint64_t);
 
 void hkDataArrayNative_setInt(int64_t self,int index,int val)
@@ -3934,7 +3934,7 @@ void hkDataArrayNative_setInt(int64_t self,int index,int val)
   return;
 }
 
-// @f4 0x1417db600
+// @f4 0x1417db600  Havok/common/serialize/data/native/hkDataObjectNative.cpp:412
 extern void hkVariantDataUtil_setReal(uint64_t, uint64_t);
 
 void hkDataArrayNative_setReal(int64_t self,int index)
@@ -3943,7 +3943,7 @@ void hkDataArrayNative_setReal(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417db620
+// @f4 0x1417db620  Havok/common/serialize/data/native/hkDataObjectNative.cpp:232
 namespace ns_hkDataArrayNative_setSize {
 // addr: 0x1417db620
 // src: reasoned from the variant array resize call and member layout
@@ -3995,7 +3995,7 @@ void hkDataArrayNative_setSize(hkDataArrayNative* self, int n)
 }
 }   // namespace ns_hkDataArrayNative_setSize
 
-// @f4 0x1417db670
+// @f4 0x1417db670  Havok/common/serialize/data/native/hkDataObjectNative.cpp:411
 extern void hkVariantDataUtil_setString(uint64_t, uint64_t);
 
 void hkDataArrayNative_setString(int64_t self,int index)
@@ -4004,7 +4004,7 @@ void hkDataArrayNative_setString(int64_t self,int index)
   return;
 }
 
-// @f4 0x1417db690
+// @f4 0x1417db690  Havok/common/serialize/data/native/hkDataObjectNative.cpp:410
 namespace ns_hkDataArrayNative_setVec {
 class hkClass;
 class hkDataWorldNative;

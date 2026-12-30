@@ -8,7 +8,7 @@
 #include "types/BSEffectShaderMaterial.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142884610
+// @f4 0x142884610  bsshader/shaders/BSEffectShaderMaterial.cpp:60
 namespace ns_BSEffectShaderMaterial_ctor {
 extern "C" {
 extern unsigned char BSEffectShaderMaterial_vftable[];
@@ -113,7 +113,7 @@ extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(BSEffectShaderMat
 }
 }   // namespace ns_BSEffectShaderMaterial_ctor
 
-// @f4 0x142884770
+// @f4 0x142884770  bsshader/shaders/BSEffectShaderMaterial.cpp:67
 namespace ns_BSEffectShaderMaterial_dtor {
 struct BSEffectShaderMaterial;
 struct NiTexture;
@@ -272,7 +272,7 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
 }
 }   // namespace ns_BSEffectShaderMaterial_dtor
 
-// @f4 0x1428848c0
+// @f4 0x1428848c0  bsshader/shaders/BSEffectShaderMaterial.cpp:79
 namespace ns_BSEffectShaderMaterial_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -293,7 +293,7 @@ void BSEffectShaderMaterial_Create()
 }
 }   // namespace ns_BSEffectShaderMaterial_Create
 
-// @f4 0x142884920
+// @f4 0x142884920  bsshader/shaders/BSEffectShaderMaterial.cpp:98
 // src: PC_PDB_2019 0x142884920 (declaration types; members are read and written at byte offsets)
 
 uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
@@ -428,7 +428,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fEnvmapScale = *(uint32_t*)(apSource + 0xb0);
 }
 
-// @f4 0x142884b10
+// @f4 0x142884b10  bsshader/shaders/BSEffectShaderMaterial.cpp:162
 namespace ns_BSEffectShaderMaterial_ComputeCRC32 {
 struct BSEffectShaderMaterial;
 
@@ -535,7 +535,7 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
 }
 }   // namespace ns_BSEffectShaderMaterial_ComputeCRC32
 
-// @f4 0x142884ca0
+// @f4 0x142884ca0  bsshader/shaders/BSEffectShaderMaterial.cpp:88
 namespace ns_BSEffectShaderMaterial_GetDefault {
 extern void* BSEffectShaderMaterial_pEffectDefault;
 
@@ -545,7 +545,7 @@ void* BSEffectShaderMaterial_GetDefault()
 }
 }   // namespace ns_BSEffectShaderMaterial_GetDefault
 
-// @f4 0x142884cb0
+// @f4 0x142884cb0  bsshader/shaders/BSEffectShaderMaterial.cpp:128
 class BSEffectShaderMaterial;
 
 unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
@@ -553,7 +553,7 @@ unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
     return 1u;
 }
 
-// @f4 0x142884fd0
+// @f4 0x142884fd0  bsshader/shaders/BSEffectShaderMaterial.cpp:27
 namespace ns_BSEffectShaderMaterial_CreateDefault {
 extern void* BSEffectShaderMaterial_pEffectDefault;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
@@ -576,7 +576,7 @@ void BSEffectShaderMaterial_CreateDefault()
 }
 }   // namespace ns_BSEffectShaderMaterial_CreateDefault
 
-// @f4 0x142885030
+// @f4 0x142885030  bsshader/shaders/BSEffectShaderMaterial.cpp:40
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSEffectShaderMaterial_pEffectDefault;
@@ -589,7 +589,7 @@ void BSEffectShaderMaterial::DestroyDefault()
 }
 
 
-// @f4 0x142885200
+// @f4 0x142885200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSEffectShaderMaterial_lambda_96a68235_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -597,7 +597,7 @@ unsigned int* BSEffectShaderMaterial_lambda_96a68235_ctor(unsigned int* self, co
     return self;
 }
 
-// @f4 0x142885210
+// @f4 0x142885210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -610,7 +610,7 @@ bool BSEffectShaderMaterial_lambda_96a68235_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BSEffectShaderMaterial_lambda_96a68235_operator_call
 
-// @f4 0x1428852a0
+// @f4 0x1428852a0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -621,7 +621,7 @@ bool BSEffectShaderMaterial_lambda_d86eeb18_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428852c0
+// @f4 0x1428852c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -633,7 +633,7 @@ bool BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSEffectShaderMaterial_lambda_d86eeb18_helper_func_cdecl
 
-// @f4 0x1428852f0
+// @f4 0x1428852f0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -652,7 +652,7 @@ uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* aD
 }
 }   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer
 
-// @f4 0x142885320
+// @f4 0x142885320  bscore/BSCRC32.h:71
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x30-byte object, continuing from seed.
@@ -686,7 +686,7 @@ void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor
 
-// @f4 0x142b4e230
+// @f4 0x142b4e230  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial();
 

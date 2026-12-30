@@ -13,7 +13,7 @@
 #include "shared/hclCollidable.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f78360
+// @f4 0x141f78360  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -40,7 +40,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu(__m128 input
     return result;
 }
 
-// @f4 0x141f78520
+// @f4 0x141f78520  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:37
 namespace ns_hclAntiPinchConstraintInstanceData_step {
 struct hclAntiPinchConstraintSet
 {
@@ -86,7 +86,7 @@ void hclAntiPinchConstraintInstanceData::step(float timeStep)
 }
 }   // namespace ns_hclAntiPinchConstraintInstanceData_step
 
-// @f4 0x141f78660
+// @f4 0x141f78660  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:77
 namespace ns_hclAntiPinchConstraintSet_createInstanceData {
 class hclSimClothInstance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -134,14 +134,14 @@ hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet::hclAntiPinchConstr
 }
 }   // namespace ns_hclAntiPinchConstraintSet_createInstanceData
 
-// @f4 0x141f786c0
+// @f4 0x141f786c0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:264
 unsigned char* hclAntiPinchConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f786d0
+// @f4 0x141f786d0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:270
 namespace ns_hclAntiPinchConstraintSet_spuElfsSupported {
 class hclAntiPinchConstraintSet {
 public:
@@ -154,7 +154,7 @@ int hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_spuElfsSupported() cons
 }
 }   // namespace ns_hclAntiPinchConstraintSet_spuElfsSupported
 
-// @f4 0x141f786e0
+// @f4 0x141f786e0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:276
 namespace ns_hclAntiPinchConstraintSet_getBufferUsage {
 // hclAntiPinchConstraintSet_getBufferUsage: hclAntiPinchConstraintSet, virtual function slot 7.
 struct PerParticle {
@@ -190,7 +190,7 @@ void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* t
 }
 }   // namespace ns_hclAntiPinchConstraintSet_getBufferUsage
 
-// @f4 0x141f78750
+// @f4 0x141f78750  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:84
 namespace ns_hclAntiPinchConstraintSet_apply {
 
 
@@ -268,7 +268,7 @@ void hclAntiPinchConstraintSet::apply(hclSimClothInstance* simClothInstance, con
 }
 }   // namespace ns_hclAntiPinchConstraintSet_apply
 
-// @f4 0x141f787f0
+// @f4 0x141f787f0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:103
 namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclFloatVectorAccessor {
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
@@ -673,7 +673,7 @@ void hclAntiPinchConstraintSet::applyConstraintSetGeneric<hclFloatVectorAccessor
 }
 }   // namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclFloatVectorAccessor
 
-// @f4 0x141f78d10
+// @f4 0x141f78d10  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:103
 namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor {
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
@@ -1076,7 +1076,7 @@ void hclAntiPinchConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor>
 }
 }   // namespace ns_hclAntiPinchConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor
 
-// @f4 0x141f79300
+// @f4 0x141f79300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclAntiPinchConstraintInstanceData {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -1106,7 +1106,7 @@ struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;
 void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
 }   // namespace ns_hclAntiPinchConstraintInstanceData_dtor
 
-// @f4 0x141f79440
+// @f4 0x141f79440  Havok/cloth/cloth/constraint/antipinch/hclAntiPinchConstraintSet.h:28
 namespace ns_hclAntiPinchConstraintInstanceData_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1134,7 +1134,7 @@ void* hclAntiPinchConstraintInstanceData_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclAntiPinchConstraintInstanceData_operator_new
 
-// @f4 0x141f79470
+// @f4 0x141f79470  Havok/cloth/cloth/constraint/antipinch/hclAntiPinchConstraintSet.h:28
 namespace ns_hclAntiPinchConstraintInstanceData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1184,7 +1184,7 @@ void* DeletehclAntiPinchConstraintInstanceData(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclAntiPinchConstraintInstanceData_scalar_deleting_dtor
 
-// @f4 0x141f79560
+// @f4 0x141f79560  Havok/common/base/container/array/hkarray.inl:169
 // Clears the count and returns owned storage through the allocator.
 struct MemoryInterface {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -1200,7 +1200,7 @@ void Buffer::hkArrayBase_clearAndDeallocate_hkEnum(MemoryInterface& memory) thro
  storage=0; capacityFlags=0x80000000;
 }
 
-// @f4 0x141f79600
+// @f4 0x141f79600  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkEnum {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -1222,7 +1222,7 @@ int32_t* hkArrayBase_reserve_hkEnum(hkArray16* self, int32_t* res, void* alloc, 
 }
 }   // namespace ns_hkArrayBase_reserve_hkEnum
 
-// @f4 0x141f79650
+// @f4 0x141f79650  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hkEnum {
 // Growable byte array: data pointer, element count, capacity with flag bits in the top two bits.
 struct ByteArray
@@ -1258,7 +1258,7 @@ void ByteArray::hkArrayBase_setSize_hkEnum(void* alloc, int n, const uint8_t& fi
 }
 }   // namespace ns_hkArrayBase_setSize_hkEnum
 
-// @f4 0x141f796e0
+// @f4 0x141f796e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintInstanceData {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -1279,7 +1279,7 @@ void hkArray_clearAndDeallocate_hkEnum(hkArray48* self) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintInstanceData
 
-// @f4 0x141f797b0
+// @f4 0x141f797b0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hkEnum {
 struct GrowResult {
     uint32_t status;
@@ -1314,7 +1314,7 @@ void hkArray_setSize_hkEnum(ByteArray* array, int32_t size, const uint8_t* fill)
 }
 }   // namespace ns_hkArray_setSize_hkEnum
 
-// @f4 0x141f785b0
+// @f4 0x141f785b0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:69
 namespace ns_hclAntiPinchConstraintSet_ctor_hclAntiPinchConstraintSetCpu {
 // The derived-class vtable.  src: RTTI (??_7hclAntiPinchConstraintSet@@6B@)
 extern "C" void* hclAntiPinchConstraintSet_vftable[];

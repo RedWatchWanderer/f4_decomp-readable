@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141dff270
+// @f4 0x141dff270  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:72
 namespace ns_finishLoadedObjecthclOutputConvertOperator {
 // finishLoadedObjecthclOutputConvertOperator: finishes a loaded hclOutputConvertOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclOutputConvertOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclOutputConvertOperator
 
-// @f4 0x141dff2c0
+// @f4 0x141dff2c0  Havok/cloth/cloth/classes/reflections/hclOutputConvertOperatorReflection.cpp:82
 namespace ns_getVtablehclOutputConvertOperator {
 // getVtablehclOutputConvertOperator: returns the vtable of hclOutputConvertOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

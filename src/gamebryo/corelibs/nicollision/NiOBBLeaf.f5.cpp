@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 
-// @f4 0x141c05430
+// @f4 0x141c05430  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:30
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

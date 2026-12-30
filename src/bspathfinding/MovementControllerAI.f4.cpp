@@ -29,7 +29,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSPathingStreamWrite.h"
 
-// @f4 0x1424ec480
+// @f4 0x1424ec480  bspathfinding/MovementControllerAI.cpp:178
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerAI_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -125,7 +125,7 @@ MovementControllerAI::MovementControllerAI(unsigned int aMyID)
 }   // namespace ns_MovementControllerAI_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ec5a0
+// @f4 0x1424ec5a0  bspathfinding/MovementControllerAI.cpp:281
 namespace ns_MovementControllerAI_UpdateSmallDelta {
 class NiPoint3 {
 public:
@@ -291,7 +291,7 @@ void MovementControllerAI::UpdateSmallDelta(float afDeltaTime, MovementHandlerOu
 }
 }   // namespace ns_MovementControllerAI_UpdateSmallDelta
 
-// @f4 0x1424ec860
+// @f4 0x1424ec860  bspathfinding/MovementControllerAI.cpp:200
 namespace ns_MovementControllerAI_RegisterInterface {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
@@ -326,7 +326,7 @@ bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* ar
 }
 }   // namespace ns_MovementControllerAI_RegisterInterface
 
-// @f4 0x1424eca50
+// @f4 0x1424eca50  bspathfinding/MovementControllerAI.cpp:245
 namespace ns_MovementControllerAI_UnregisterInterface {
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
@@ -386,7 +386,7 @@ void MovementControllerAI::MovementControllerAI_UnregisterInterface(const BSFixe
 }
 }   // namespace ns_MovementControllerAI_UnregisterInterface
 
-// @f4 0x1424ecb00
+// @f4 0x1424ecb00  bspathfinding/MovementControllerAI.cpp:484
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerAI_LoadSet {
@@ -916,7 +916,7 @@ bool MovementControllerAI::LoadSet(const MovementControllerLoadedSetDescription&
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ed550
+// @f4 0x1424ed550  bspathfinding/MovementControllerAI.cpp:836
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerAI_ActivateSet {
@@ -1437,7 +1437,7 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ee990
+// @f4 0x1424ee990  bspathfinding/MovementControllerAI.cpp:1003
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerAI_BuildDescriptionDeltas {
@@ -1662,7 +1662,7 @@ bool MovementControllerAI::BuildDescriptionDeltas(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ef460
+// @f4 0x1424ef460  bscore/BSTArray.inl:641
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1764,7 +1764,7 @@ uint32_t Unknown::BSTArray_Add_MovementAgent(Unknown_Ref ref, bool flag)
     return index;
 }
 
-// @f4 0x1424ef7e0
+// @f4 0x1424ef7e0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSTTuple_uint {
 // src: PC_PDB_2019 0x1424ef7e0
@@ -1838,7 +1838,7 @@ template bool BSTArray<IndexPair, BSScrapArrayAllocator>::AppendTo<IndexPair, BS
 }   // namespace ns_BSTArray_AppendTo_BSTTuple_uint
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424f0c70
+// @f4 0x1424f0c70  bspathfinding/movementupdatedata.h:101
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
 // game's code calls.
@@ -1911,7 +1911,7 @@ MovementUpdateDataLargeDelta::MovementUpdateDataLargeDelta(float afTimeDelta)
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424f1860
+// @f4 0x1424f1860  bspathfinding/MovementControllerAI.cpp:746
 namespace ns_MovementControllerAI_KillAgentFunctor_operator_call {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };

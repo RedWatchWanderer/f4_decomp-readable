@@ -8,7 +8,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x140a02df0
+// @f4 0x140a02df0  game/interface/HUDScreenModel.cpp:38
 namespace ns_HUDScreenModel_ctor {
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 class BSFixedString {

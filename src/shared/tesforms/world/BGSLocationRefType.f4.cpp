@@ -5,7 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "TESForm.h"
 
-// @f4 0x14038d3c0
+// @f4 0x14038d3c0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSLocationRefType, 5, 72, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 5 (0x5); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -81,7 +81,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSLocationRef
 template void ConcreteFormFactory<BGSLocationRefType, 5>::ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_dtor
 
-// @f4 0x14038d680
+// @f4 0x14038d680  shared/tesforms/character/BGSKeyword.h:165
 // Sets the keyword's editor ID from a text: always succeeds.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 

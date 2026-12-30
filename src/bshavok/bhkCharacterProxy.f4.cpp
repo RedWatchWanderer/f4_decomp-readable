@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 
-// @f4 0x141e1cf30
+// @f4 0x141e1cf30  bshavok/bhkCharacterProxy.cpp:67
 // src: PC_PDB_2019 0x141e1cf30
 
 // Files the allocations of a scope under one memory context.

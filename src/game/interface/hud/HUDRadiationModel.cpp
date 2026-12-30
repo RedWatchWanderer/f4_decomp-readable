@@ -40,7 +40,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/SetValueCondition.h"
 
-// @f4 0x140aa9e70
+// @f4 0x140aa9e70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -54,7 +54,7 @@ bool HUDRadiationModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationModel_lambda_3917b636_operator_call
 
-// @f4 0x140aa9ec0
+// @f4 0x140aa9ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -74,7 +74,7 @@ bool HUDRadiationModel_lambda_4b841932_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDRadiationModel_lambda_4b841932_operator_call
 
-// @f4 0x140aa9f70
+// @f4 0x140aa9f70  game/interface/hud/HUDRadiationModel.cpp:85
 namespace ns_PlayerRadiationDamageData_IsRadsEffect {
 struct PlayerRadiationDamageData;
 struct Object2;
@@ -128,7 +128,7 @@ bool PlayerRadiationDamageData::IsRadsEffect()
 }
 }   // namespace ns_PlayerRadiationDamageData_IsRadsEffect
 
-// @f4 0x140aa9ff0
+// @f4 0x140aa9ff0  game/interface/hud/HUDRadiationModel.cpp:99
 namespace ns_PlayerRadiationDamageData_IsIngestionDamage {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
@@ -148,7 +148,7 @@ extern "C" bool PlayerRadiationDamageData_IsIngestionDamage(void** self)
 }
 }   // namespace ns_PlayerRadiationDamageData_IsIngestionDamage
 
-// @f4 0x140aaa050
+// @f4 0x140aaa050  game/interface/hud/HUDRadiationModel.cpp:114
 namespace ns_PlayerRadiationDamageData_GetDamageAmount {
 // src: PC_PDB_2019 0x140aaa050
 // PlayerRadiationDamageData::GetDamageAmount (Game/Interface/HUD/HUDRadiationModel.cpp): how much radiation the
@@ -214,7 +214,7 @@ float PlayerRadiationDamageData::GetDamageAmount() const
 }
 }   // namespace ns_PlayerRadiationDamageData_GetDamageAmount
 
-// @f4 0x140aaa120
+// @f4 0x140aaa120  game/interface/hud/HUDRadiationModel.cpp:142
 namespace ns_HUDRadiationModel_ctor {
 // src: PC_PDB_2019 0x141b10d00
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -415,7 +415,7 @@ HUDRadiationModel::HUDRadiationModel() : CurrSoundTier(0) {
 }
 }   // namespace ns_HUDRadiationModel_ctor
 
-// @f4 0x140aaa7e0
+// @f4 0x140aaa7e0  game/interface/hud/HUDRadiationModel.cpp:378
 namespace ns_HUDRadiationModel_ProcessEvent_EndLoadGameEvent {
 // HUDRadiationModel_ProcessEvent: 20 bytes.
 // Adjustor forwarder on HUDRadiationModel (src: RTTI): the incoming pointer
@@ -433,7 +433,7 @@ int HUDRadiationModel_ProcessEvent(HUDRadiationModel* object)
 }
 }   // namespace ns_HUDRadiationModel_ProcessEvent_EndLoadGameEvent
 
-// @f4 0x140aaaac0
+// @f4 0x140aaaac0  game/interface/hud/HUDRadiationModel.cpp:411
 namespace ns_HUDRadiationModel_RemoveActiveEffect {
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
@@ -493,7 +493,7 @@ void ReferenceTracker::RemoveReference(TESObjectREFR* const& arDamageData)
 }
 }   // namespace ns_HUDRadiationModel_RemoveActiveEffect
 
-// @f4 0x140aaab90
+// @f4 0x140aaab90  game/interface/hud/HUDRadiationModel.cpp:475
 namespace ns_HUDRadiationModel_InitializeRadSoundTierThreshholds {
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // base IAllocatorFunctor vtable
 extern "C" const unsigned char str_empty_14[];  // ","
@@ -591,7 +591,7 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
 }
 }   // namespace ns_HUDRadiationModel_InitializeRadSoundTierThreshholds
 
-// @f4 0x140aaad50
+// @f4 0x140aaad50  game/interface/hud/HUDRadiationModel.cpp:446
 namespace ns_HUDRadiationModel_UpdateRadsSound {
 extern const char str_empty[];
 extern uint64_t appTimer_uiLastTime;
@@ -646,7 +646,7 @@ void HUDRadiationModel::UpdateRadsSound()
 }
 }   // namespace ns_HUDRadiationModel_UpdateRadsSound
 
-// @f4 0x140aaae80
+// @f4 0x140aaae80  game/interface/hud/HUDRadiationModel.cpp:424
 namespace ns_HUDRadiationModel_GetTierForRads {
 template <class T, unsigned int N> class BSTSmallArray;
 
@@ -743,7 +743,7 @@ unsigned int HUDRadiationModel::GetTierForRads() const
 }
 }   // namespace ns_HUDRadiationModel_GetTierForRads
 
-// @f4 0x140aab3d0
+// @f4 0x140aab3d0  game/interface/hud/HUDRadiationModel.cpp:187
 namespace ns_HUDRadiationModel_lambda_30cf0868_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* pPlayer_2;
@@ -764,7 +764,7 @@ bool HUDRadiationModel_lambda_30cf0868_operator_call()
 }
 }   // namespace ns_HUDRadiationModel_lambda_30cf0868_operator_call
 
-// @f4 0x140aab410
+// @f4 0x140aab410  game/interface/hud/HUDRadiationModel.cpp:187
 namespace ns_HUDRadiationModel_lambda_30cf0868_helper_func_cdecl {
 // src: reasoned name. The first system the check asks: whether it is in the needed state.
 class CheckedSystem {
@@ -788,7 +788,7 @@ bool HUDRadiationModel_lambda_30cf0868_helper_func_cdecl()
 }
 }   // namespace ns_HUDRadiationModel_lambda_30cf0868_helper_func_cdecl
 
-// @f4 0x140aab4b0
+// @f4 0x140aab4b0  game/interface/hud/HUDRadiationModel.cpp:189
 namespace ns_HUDRadiationModel_lambda_96e7210c_operator_call {
 struct Object;
 struct Object2;
@@ -867,7 +867,7 @@ bool HUDRadiationModel_lambda_96e7210c_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRadiationModel_lambda_96e7210c_operator_call
 
-// @f4 0x140aab560
+// @f4 0x140aab560  game/interface/hud/HUDRadiationModel.cpp:190
 namespace ns_HUDRadiationModel_lambda_1d8ce31a_operator_call {
 extern "C" bool HUDRadiationModel_lambda_96e7210c_operator_call(void* self);
 
@@ -896,7 +896,7 @@ extern "C" uint32_t HUDRadiationModel_lambda_1d8ce31a_operator_call(void* self)
 }
 }   // namespace ns_HUDRadiationModel_lambda_1d8ce31a_operator_call
 
-// @f4 0x140aab600
+// @f4 0x140aab600  game/interface/hud/HUDRadiationModel.cpp:200
 namespace ns_HUDRadiationModel_lambda_39c2a02e_operator_call {
 struct Object;
 struct Object2;
@@ -965,7 +965,7 @@ bool HUDRadiationModel_lambda_39c2a02e_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRadiationModel_lambda_39c2a02e_operator_call
 
-// @f4 0x140aab690
+// @f4 0x140aab690  game/interface/hud/HUDRadiationModel.cpp:204
 namespace ns_HUDRadiationModel_lambda_caf07508_operator_call {
 struct Object;
 struct Object2;
@@ -1083,7 +1083,7 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRadiationModel_lambda_caf07508_operator_call
 
-// @f4 0x140aab7c0
+// @f4 0x140aab7c0  game/interface/hud/HUDRadiationModel.cpp:263
 namespace ns_HUDRadiationModel_lambda_dccd9040_operator_call {
 extern "C" float PlayerRadiationDamageData_GetDamageAmount(void* self);
 
@@ -1122,7 +1122,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_ar
 }
 }   // namespace ns_HUDRadiationModel_lambda_dccd9040_operator_call
 
-// @f4 0x140aab840
+// @f4 0x140aab840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_780b43f6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1136,7 +1136,7 @@ bool HUDRadiationModel_lambda_780b43f6_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationModel_lambda_780b43f6_operator_call
 
-// @f4 0x140aab8c0
+// @f4 0x140aab8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_e24a9382_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1150,7 +1150,7 @@ bool HUDRadiationModel_lambda_e24a9382_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationModel_lambda_e24a9382_operator_call
 
-// @f4 0x140aab940
+// @f4 0x140aab940  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1162,7 +1162,7 @@ bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, uint64_t* va
     return false;
 }
 
-// @f4 0x140aab9c0
+// @f4 0x140aab9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_c45697cc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -1176,7 +1176,7 @@ bool HUDRadiationModel_lambda_c45697cc_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationModel_lambda_c45697cc_operator_call
 
-// @f4 0x140aaba40
+// @f4 0x140aaba40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_34350a85_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -1190,7 +1190,7 @@ bool HUDRadiationModel_lambda_34350a85_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationModel_lambda_34350a85_operator_call
 
-// @f4 0x140aabad0
+// @f4 0x140aabad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_9407f8ff_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1217,7 +1217,7 @@ bool HUDRadiationModel_lambda_9407f8ff_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_HUDRadiationModel_lambda_9407f8ff_operator_call
 
-// @f4 0x140aabb20
+// @f4 0x140aabb20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_9407f8ff_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1237,7 +1237,7 @@ bool HUDRadiationModel_lambda_9407f8ff_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_HUDRadiationModel_lambda_9407f8ff_helper_func_cdecl
 
-// @f4 0x140aabba0
+// @f4 0x140aabba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_1ebc7521_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1250,7 +1250,7 @@ bool HUDRadiationModel_lambda_1ebc7521_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRadiationModel_lambda_1ebc7521_operator_call
 
-// @f4 0x140aabbc0
+// @f4 0x140aabbc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_1ebc7521_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -1262,7 +1262,7 @@ bool HUDRadiationModel_lambda_1ebc7521_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDRadiationModel_lambda_1ebc7521_helper_func_cdecl
 
-// @f4 0x140aabbf0
+// @f4 0x140aabbf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_82d5110b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1282,7 +1282,7 @@ bool HUDRadiationModel_lambda_82d5110b_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDRadiationModel_lambda_82d5110b_operator_call
 
-// @f4 0x140aabc40
+// @f4 0x140aabc40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_82d5110b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1302,7 +1302,7 @@ bool HUDRadiationModel_lambda_82d5110b_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_HUDRadiationModel_lambda_82d5110b_helper_func_cdecl
 
-// @f4 0x140aabca0
+// @f4 0x140aabca0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1313,7 +1313,7 @@ bool HUDRadiationModel_lambda_845e3efa_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140aabcc0
+// @f4 0x140aabcc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_845e3efa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
@@ -1325,7 +1325,7 @@ bool HUDRadiationModel_lambda_845e3efa_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDRadiationModel_lambda_845e3efa_helper_func_cdecl
 
-// @f4 0x140aabcf0
+// @f4 0x140aabcf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_a2ad89c6_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1338,7 +1338,7 @@ bool HUDRadiationModel_lambda_a2ad89c6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRadiationModel_lambda_a2ad89c6_operator_call
 
-// @f4 0x140aabd10
+// @f4 0x140aabd10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationModel_lambda_a2ad89c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
@@ -1350,7 +1350,7 @@ bool HUDRadiationModel_lambda_a2ad89c6_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDRadiationModel_lambda_a2ad89c6_helper_func_cdecl
 
-// @f4 0x140aabd60
+// @f4 0x140aabd60  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104 {
 // src: PC_PDB_2019 0x140aabd60
 
@@ -1420,7 +1420,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104> >(BSTArray<float, BSTSmallArrayHeapAllocator<104> >&, const ArrayQuickSortFunctor<float>&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104
 
-// @f4 0x140aabf00
+// @f4 0x140aabf00  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104 {
 class SortCompareA;
 
@@ -1449,7 +1449,7 @@ void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* arArr
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104
 
-// @f4 0x140aabf90
+// @f4 0x140aabf90  bscore/BSTOptional.h:106
 namespace ns_ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude {
 struct RefCountedOwner {
     char pad0[0xc];
@@ -1484,7 +1484,7 @@ bool ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude(RefCo
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aac160
+// @f4 0x140aac160  bscore/BSTOptional.h:48
 namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadiationSourceCount {
 void BSTValueEventSource_CurrentRadiationSourceCount_SetValue(void* first, void* second, uint32_t mode);  // the mode-0 step
 bool BSTValueEventSource_CurrentRadiationSourceCount_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
@@ -1500,7 +1500,7 @@ bool ConditionalSetValue_BSTValueEventSource_CurrentRadiationSourceCount(void* a
 }
 }   // namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadiationSourceCount
 
-// @f4 0x140aac180
+// @f4 0x140aac180  bscore/BSTOptional.h:48
 namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadsDisplayMagnitude {
 void BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue(void* first, void* second, uint32_t mode);  // the mode-0 step
 bool BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
@@ -1516,7 +1516,7 @@ bool ConditionalSetValue_BSTValueEventSource_CurrentRadsDisplayMagnitude(void* a
 }
 }   // namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aac1a0
+// @f4 0x140aac1a0  bscore/BSTOptional.h:48
 namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadsPercentOfLethal {
 void BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue(void* first, void* second, uint32_t mode);  // the mode-0 step
 bool BSTValueEventSource_CurrentRadsPercentOfLethal_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
@@ -1532,7 +1532,7 @@ bool ConditionalSetValue_BSTValueEventSource_CurrentRadsPercentOfLethal(void* ar
 }
 }   // namespace ns_ConditionalSetValue_BSTValueEventSource_CurrentRadsPercentOfLethal
 
-// @f4 0x140aac400
+// @f4 0x140aac400  bscore/bstarrayalg.h:197
 namespace ns_Find_CurrentRadiationSourceCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1550,7 +1550,7 @@ int32_t Find_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arAr
 }
 }   // namespace ns_Find_CurrentRadiationSourceCount_ArrayEqualFunctor
 
-// @f4 0x140aac450
+// @f4 0x140aac450  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadiationSourceCount {
 struct PointerArray {
     void** elements;
@@ -1570,7 +1570,7 @@ int32_t Find_BSTEventSink_CurrentRadiationSourceCount(PointerArray* arArray, voi
 }
 }   // namespace ns_Find_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aac4a0
+// @f4 0x140aac4a0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1588,7 +1588,7 @@ int32_t Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor(
 }
 }   // namespace ns_Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor
 
-// @f4 0x140aac4f0
+// @f4 0x140aac4f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct PointerArray {
     void** elements;
@@ -1608,7 +1608,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(Point
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aac540
+// @f4 0x140aac540  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 136);
@@ -1624,7 +1624,7 @@ uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAlloc
     return idx;
 }
 
-// @f4 0x140aac5a0
+// @f4 0x140aac5a0  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray {
 struct ListenerArray {
     uint32_t unk00;
@@ -1676,7 +1676,7 @@ uint32_t Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray(
 }
 }   // namespace ns_Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray
 
-// @f4 0x140aac600
+// @f4 0x140aac600  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTSmallArrayHeapAllocator_104 {
 // The small-buffer allocator: a 31-bit capacity, a flag for the in-place buffer, then the buffer.  src: PC_PDB_2019 (names)
 class BSTSmallArrayHeapAllocatorCore {
@@ -1764,7 +1764,7 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTSmallArrayHeapAllocator_104
 
-// @f4 0x140aac720
+// @f4 0x140aac720  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_lambda_5cc831d3 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1789,7 +1789,7 @@ int BSTArray_ForEach_lambda_5cc831d3(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5cc831d3
 
-// @f4 0x140aac790
+// @f4 0x140aac790  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_5cc831d3 {
 class TESObjectREFR;
 
@@ -1811,7 +1811,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_5cc831d3()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_5cc831d3
 
-// @f4 0x140aac7b0
+// @f4 0x140aac7b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3 {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1846,7 +1846,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3
 
-// @f4 0x140aac7f0
+// @f4 0x140aac7f0  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 void* BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(void*, void*);
@@ -1859,7 +1859,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount(void* ap
     }
 }
 
-// @f4 0x140aac820
+// @f4 0x140aac820  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
@@ -1874,7 +1874,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount(vo
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aac850
+// @f4 0x140aac850  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadiationSourceCount {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
@@ -1889,7 +1889,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadiationSourceCount(void* a
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadiationSourceCount
 
-// @f4 0x140aac880
+// @f4 0x140aac880  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadiationSourceCount[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
@@ -1904,7 +1904,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCoun
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aac8b0
+// @f4 0x140aac8b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CurrentRadiationSourceCount_ArrayEqualFunctor {
 struct BSTEventSinkCurrentRadiationSourceCount;  // BSTEventSink<CurrentRadiationSourceCount>
 
@@ -1931,7 +1931,7 @@ bool IsInArray(BSTEventSinkCurrentRadiationSourceCountPtrArray& arArray, BSTEven
 }
 }   // namespace ns_IsInArray_CurrentRadiationSourceCount_ArrayEqualFunctor
 
-// @f4 0x140aac910
+// @f4 0x140aac910  bscore/bstarrayalg.h:310
 // IsInArray<BSTEventSink<CurrentRadiationSourceCount>*>  // src: PDB 1.10.155
 struct LocalA {
     void** data;
@@ -1951,7 +1951,7 @@ bool IsInArray_CurrentRadiationSourceCount(LocalA* arArray, void** arValue)
     return idx != -1;
 }
 
-// @f4 0x140aac970
+// @f4 0x140aac970  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 
@@ -1978,7 +1978,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArr
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor
 
-// @f4 0x140aac9d0
+// @f4 0x140aac9d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 
@@ -2000,7 +2000,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArr
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaca30
+// @f4 0x140aaca30  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_CurrentRadiationSourceCount {
 // Creates the shared registry on first use, then forwards the item to its +0x10 member.
 // src: reasoned name unknown; kept as the placeholder.
@@ -2028,7 +2028,7 @@ void BSTGlobalEvent_Notify_CurrentRadiationSourceCount(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CurrentRadiationSourceCount
 
-// @f4 0x140aaca80
+// @f4 0x140aaca80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_CurrentRadsDisplayMagnitude {
 struct Pool;
 struct Item;
@@ -2054,7 +2054,7 @@ void BSTGlobalEvent_Notify_CurrentRadsDisplayMagnitude(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aacad0
+// @f4 0x140aacad0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_CurrentRadsPercentOfLethal {
 struct Pool;
 struct Item;
@@ -2080,7 +2080,7 @@ void BSTGlobalEvent_Notify_CurrentRadsPercentOfLethal(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_CurrentRadsPercentOfLethal
 
-// @f4 0x140aacb20
+// @f4 0x140aacb20  bscore/bstarrayalg.inl:99
 // Sorts the whole array with a_compare: partitions it once, then sorts the parts on either side of the pivot.
 
 struct SortableArray
@@ -2120,7 +2120,7 @@ void SortableArray::QuickSort_BSTSmallArrayHeapAllocator_104(void* a_compare)
 	}
 }
 
-// @f4 0x140aacba0
+// @f4 0x140aacba0  bscore/bstarrayalg.inl:107
 namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104 {
 struct Tag {};
 struct Functor
@@ -2150,7 +2150,7 @@ void QuickSort_float_BSTSmallArrayHeapAllocator_104(int64_t arArray, Tag)
 }
 }   // namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104
 
-// @f4 0x140aacd90
+// @f4 0x140aacd90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2182,7 +2182,7 @@ SmallArray68* BSTArray_float_BSTSmallArrayHeapAllocator_104_ctor(SmallArray68* a
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_ctor
 
-// @f4 0x140aacdc0
+// @f4 0x140aacdc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadiationSourceCount {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2196,7 +2196,7 @@ Obj* BSTArray_ctor_BSTEventSink_CurrentRadiationSourceCount(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aacde0
+// @f4 0x140aacde0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadiationSourceCount {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2210,7 +2210,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_CurrentRadiationSourceCount(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aace00
+// @f4 0x140aace00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2242,7 +2242,7 @@ SmallArray80* BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_
 }
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_ctor
 
-// @f4 0x140aad010
+// @f4 0x140aad010  bscore/bstevent.h:126
 namespace ns_BSTEventSource_CurrentRadiationSourceCount_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2285,7 +2285,7 @@ LockedLists140AAD010::LockedLists140AAD010() : flag(false)
 }
 }   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_ctor
 
-// @f4 0x140aad080
+// @f4 0x140aad080  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2328,7 +2328,7 @@ LockedLists140AAD080::LockedLists140AAD080() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_ctor
 
-// @f4 0x140aad1f0
+// @f4 0x140aad1f0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_float_26_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2360,7 +2360,7 @@ SmallArray68* BSTSmallArray_float_26_ctor(SmallArray68* array)
 }
 }   // namespace ns_BSTSmallArray_float_26_ctor
 
-// @f4 0x140aad220
+// @f4 0x140aad220  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_PlayerRadiationDamageData_16_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2392,7 +2392,7 @@ SmallArray80* BSTSmallArray_PlayerRadiationDamageData_16_ctor(SmallArray80* arra
 }
 }   // namespace ns_BSTSmallArray_PlayerRadiationDamageData_16_ctor
 
-// @f4 0x140aad2a0
+// @f4 0x140aad2a0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ctor {
 extern const void* const BSTValueEventSource_CurrentRadiationSourceCount_vftable[];
 
@@ -2444,7 +2444,7 @@ RadiationSourceCountEventSource* RadiationSourceCountEventSource::BSTValueEventS
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ctor
 
-// @f4 0x140aad310
+// @f4 0x140aad310  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ctor {
 // BSTValueEventSource<CurrentRadsDisplayMagnitude> constructor: registers the new source with its event manager.
 
@@ -2512,7 +2512,7 @@ BSTValueEventSource<CurrentRadsDisplayMagnitude>::BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ctor
 
-// @f4 0x140aad620
+// @f4 0x140aad620  bscore/BSTArray.inl:155
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_dtor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -2548,7 +2548,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_104_dtor(SmallArrayNoDtor68* arra
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_dtor
 
-// @f4 0x140aad660
+// @f4 0x140aad660  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadiationSourceCount {
 struct BSTEventSinkCurrentRadiationSourceCount;  // BSTEventSink<CurrentRadiationSourceCount>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2573,7 +2573,7 @@ void BSTEventSinkCurrentRadiationSourceCountPtrArray::BSTArray_dtor_BSTEventSink
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aad6a0
+// @f4 0x140aad6a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2598,7 +2598,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArray::BSTArr
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aad6e0
+// @f4 0x140aad6e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor {
 struct ActiveEffect
 {
@@ -2785,7 +2785,7 @@ void BSTSmallArray_float_26_dtor(SmallArrayNoDtor68* array)
 }
 }   // namespace ns_BSTSmallArray_float_26_dtor
 
-// @f4 0x140aadaf0
+// @f4 0x140aadaf0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2864,7 +2864,7 @@ void BSTValueEventSource_CurrentRadiationSourceCount_dtor(BSTValueEventSource<Cu
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_dtor
 
-// @f4 0x140aadb80
+// @f4 0x140aadb80  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor {
 extern "C" void* BSTValueEventSource_CurrentRadsDisplayMagnitude_vftable[];
 extern "C" void* BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_vftable[];
@@ -2932,7 +2932,7 @@ EventSource::~EventSource()
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor
 
-// @f4 0x140aadc10
+// @f4 0x140aadc10  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -3039,7 +3039,7 @@ void BSTGlobalEvent_EventSource_dtor_CurrentRadiationSourceCount(RegisteredObjec
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_CurrentRadiationSourceCount
 
-// @f4 0x140aadef0
+// @f4 0x140aadef0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1b5d5656_operator_call {
 class LazySource;
 
@@ -3075,7 +3075,7 @@ LazyValue_f32_4_ptr8* BSTCachedCalculation_lambda_1b5d5656_operator_call(LazyVal
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1b5d5656_operator_call
 
-// @f4 0x140aadf30
+// @f4 0x140aadf30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1d8ce31a_operator_call {
 template <class T>
 class BSTOptional
@@ -3155,7 +3155,7 @@ unsigned int& LocalBSTCachedCalculation::BSTCachedCalculation_lambda_1d8ce31a_op
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1d8ce31a_operator_call
 
-// @f4 0x140aadfa0
+// @f4 0x140aadfa0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_30cf0868_operator_call {
 // src: reasoned
 struct PipboyManager { bool QPipboyActive() const; };
@@ -3183,7 +3183,7 @@ bool& BSTCachedCalculation_lambda_30cf0868_operator_call(Cached* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_30cf0868_operator_call
 
-// @f4 0x140aae000
+// @f4 0x140aae000  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_39c2a02e_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -3214,7 +3214,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_39c2a02e_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_39c2a02e_operator_call
 
-// @f4 0x140aae040
+// @f4 0x140aae040  bscore/bstcachedcalculation.h:54
 struct CachedFloat
 {
     float value;        // 0x00
@@ -3234,7 +3234,7 @@ CachedFloat* BSTCachedCalculation_lambda_521f8196_operator_call(CachedFloat* sel
     return self;
 }
 
-// @f4 0x140aae080
+// @f4 0x140aae080  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_67d953aa_operator_call {
 class LazySource;
 
@@ -3270,7 +3270,7 @@ LazyValue_f32_4_ptr8* BSTCachedCalculation_lambda_67d953aa_operator_call(LazyVal
 }
 }   // namespace ns_BSTCachedCalculation_lambda_67d953aa_operator_call
 
-// @f4 0x140aae0c0
+// @f4 0x140aae0c0  bscore/bstcachedcalculation.h:54
 // _lambda_96e7210c7f41e1c5837e7c8a343bafaa_: computes the value (its type has no name in C++).
 struct Calculation96e7210c7f41e1c5837e7c8a343bafaa {
     void* owner;  // the captured object
@@ -3301,7 +3301,7 @@ bool& CachedCalculation96e7210c7f41e1c5837e7c8a343bafaa::BSTCachedCalculation_la
     return value;
 }
 
-// @f4 0x140aae120
+// @f4 0x140aae120  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_a6bc90c3_operator_call {
 class LazySource;
 
@@ -3657,7 +3657,7 @@ PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(Player
 }
 }   // namespace ns_PlayerRadiationDamageData_scalar_deleting_dtor
 
-// @f4 0x140aae5f0
+// @f4 0x140aae5f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Add {
 // The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
 template <uint32_t N>
@@ -3694,7 +3694,7 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_104_Add(const uin
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Add
 
-// @f4 0x140aae670
+// @f4 0x140aae670  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_CurrentRadiationSourceCount {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3717,7 +3717,7 @@ uint32_t BSTArray_Add_BSTEventSink_CurrentRadiationSourceCount(PointerArray* arr
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aae6d0
+// @f4 0x140aae6d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadiationSourceCount {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3740,7 +3740,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadiationSourceCount(PointerAr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aae730
+// @f4 0x140aae730  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
@@ -3771,7 +3771,7 @@ uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(v
 }
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add
 
-// @f4 0x140aae7c0
+// @f4 0x140aae7c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_AddUninitialized {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -3801,7 +3801,7 @@ uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_104_AddUninitialized(SmallArr
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_AddUninitialized
 
-// @f4 0x140aae800
+// @f4 0x140aae800  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadiationSourceCount {
 struct BSTEventSinkCurrentRadiationSourceCount;  // BSTEventSink<CurrentRadiationSourceCount>
 
@@ -3819,7 +3819,7 @@ uint32_t BSTEventSinkCurrentRadiationSourceCountPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aae840
+// @f4 0x140aae840  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 
@@ -3837,7 +3837,7 @@ uint32_t BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArray::Ad
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aae880
+// @f4 0x140aae880  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PlayerRadiationDamageData {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -3867,7 +3867,7 @@ uint32_t BSTArray_AddUninitialized_PlayerRadiationDamageData(SmallArray80* array
 }
 }   // namespace ns_BSTArray_AddUninitialized_PlayerRadiationDamageData
 
-// @f4 0x140aae8c0
+// @f4 0x140aae8c0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3878,7 +3878,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 104); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate
 
-// @f4 0x140aae8d0
+// @f4 0x140aae8d0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3889,7 +3889,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 128); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate
 
-// @f4 0x140aae8e0
+// @f4 0x140aae8e0  bscore/BSTSmallArray.inl:36
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_104_Allocate(void* apArg1, void* apArg2, void* apArg3)
@@ -3897,7 +3897,7 @@ void BSTSmallArrayHeapAllocator_104_Allocate(void* apArg1, void* apArg2, void* a
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x68);
 }
 
-// @f4 0x140aae8f0
+// @f4 0x140aae8f0  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_128_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
@@ -3907,7 +3907,7 @@ void BSTSmallArrayHeapAllocator_128_Allocate(void* apArg1, void* auiMinNewSize, 
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_128_Allocate
 
-// @f4 0x140aae900
+// @f4 0x140aae900  bscore/bsstring.h:933
 namespace ns_FixedLengthMemoryManagementPol_char_22_Allocate {
 // src: reasoned name. Hands the value back and returns 0x16.
 uint32_t FixedLengthMemoryManagementPol_char_22_Allocate(void* value, void* unused, void** arpArray)
@@ -3917,7 +3917,7 @@ uint32_t FixedLengthMemoryManagementPol_char_22_Allocate(void* value, void* unus
 }
 }   // namespace ns_FixedLengthMemoryManagementPol_char_22_Allocate
 
-// @f4 0x140aae910
+// @f4 0x140aae910  bscore/bsstring.h:344
 namespace ns_BSstrtod {
 extern void (*imp_strtod)(void);
 
@@ -3928,7 +3928,7 @@ void BSstrtod(void)
 }
 }   // namespace ns_BSstrtod
 
-// @f4 0x140aaeac0
+// @f4 0x140aaeac0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -4009,7 +4009,7 @@ void Owner::BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent() thro
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent
 
-// @f4 0x140aaeb90
+// @f4 0x140aaeb90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Clear {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -4045,7 +4045,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_104_Clear(SmallArray68* array, bo
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Clear
 
-// @f4 0x140aaebd0
+// @f4 0x140aaebd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadiationSourceCount {
 struct BSTEventSinkCurrentRadiationSourceCount;  // BSTEventSink<CurrentRadiationSourceCount>
 
@@ -4066,7 +4066,7 @@ void BSTEventSinkCurrentRadiationSourceCountPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aaec00
+// @f4 0x140aaec00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 
@@ -4087,7 +4087,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArray::Clear(
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaec30
+// @f4 0x140aaec30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Clear {
 // src: PC_PDB_2019 0x140aaec30
 // void BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::Clear(bool abFreeMemory)
@@ -4174,7 +4174,7 @@ struct PlayerRadiationDamageData
 template void BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Clear
 
-// @f4 0x140aaecd0
+// @f4 0x140aaecd0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -4224,7 +4224,7 @@ void BSTValueEventSource_CurrentRadiationSourceCount_ClearValue(ValueSourceField
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ClearValue
 
-// @f4 0x140aaed30
+// @f4 0x140aaed30  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -4274,7 +4274,7 @@ void BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue(ValueSourceField
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue
 
-// @f4 0x140aaed90
+// @f4 0x140aaed90  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -4324,7 +4324,7 @@ void BSTValueEventSource_CurrentRadsPercentOfLethal_ClearValue(ValueSourceFields
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ClearValue
 
-// @f4 0x140aaee30
+// @f4 0x140aaee30  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate {
 class ForwardTarget;
 
@@ -4343,7 +4343,7 @@ void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate(Forward
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate
 
-// @f4 0x140aaee40
+// @f4 0x140aaee40  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate {
 class ForwardTarget;
 
@@ -4362,7 +4362,7 @@ void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate(Forward
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate
 
-// @f4 0x140aaee50
+// @f4 0x140aaee50  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -4373,7 +4373,7 @@ void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate
 
-// @f4 0x140aaee60
+// @f4 0x140aaee60  bscore/bsstring.h:939
 // mov qword ptr [rdx], 0. // src: reasoned name
 
 void FixedLengthMemoryManagementPol_char_22_Deallocate(void* self, void* arpArray, void* a3, void* a4)
@@ -4381,7 +4381,7 @@ void FixedLengthMemoryManagementPol_char_22_Deallocate(void* self, void* arpArra
     *(unsigned long long*)((char*)arpArray + 0) = 0;
 }
 
-// @f4 0x140aaee70
+// @f4 0x140aaee70  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_CurrentRadiationSourceCount {
 // BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_CurrentRadiationSourceCount: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -4398,7 +4398,7 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_CurrentRadiati
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaee80
+// @f4 0x140aaee80  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentRadiationSourceCount {
 // BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentRadiationSourceCount: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -4415,13 +4415,13 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentR
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaee90
+// @f4 0x140aaee90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_float_BSTSmallArrayHeapAllocator_104_DestructItems()
 {
 }
 
-// @f4 0x140aaeea0
+// @f4 0x140aaeea0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount()
@@ -4429,13 +4429,13 @@ void BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount()
 }
 }   // namespace ns_BSTArray_DestructItems_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aaeeb0
+// @f4 0x140aaeeb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount()
 {
 }
 
-// @f4 0x140aaeec0
+// @f4 0x140aaeec0  bscore/BSTArray.inl:1452
 
 
 struct InlineArr {
@@ -4459,7 +4459,7 @@ void BSTArray_DestructItems_PlayerRadiationDamageData(InlineArr* self, uint32_t 
     }
 }
 
-// @f4 0x140aaefb0
+// @f4 0x140aaefb0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadiationSourceCount {
 // BSTGlobalEvent::EventSource<CurrentRadiationSourceCount>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCurrentRadiationSourceCount {
@@ -4485,7 +4485,7 @@ void BSTGlobalEvent_EventSourceCurrentRadiationSourceCountSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaefe0
+// @f4 0x140aaefe0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadiationSourceCount {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadiationSourceCount {
@@ -4511,7 +4511,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadiationSourceCountSD
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaf010
+// @f4 0x140aaf010  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadiationSourceCount {
 // BSTGlobalEvent::EventSource<CurrentRadiationSourceCount>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCurrentRadiationSourceCount {
@@ -4537,7 +4537,7 @@ void BSTGlobalEvent_EventSourceCurrentRadiationSourceCountSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadiationSourceCount
 
-// @f4 0x140aaf040
+// @f4 0x140aaf040  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadiationSourceCount {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadiationSourceCount {
@@ -4563,7 +4563,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadiationSourceCountSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaf070
+// @f4 0x140aaf070  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadiationSourceCount {
 struct BSTEventSinkCurrentRadiationSourceCount;  // BSTEventSink<CurrentRadiationSourceCount>
 
@@ -4579,7 +4579,7 @@ void BSTEventSinkCurrentRadiationSourceCountPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140aaf0a0
+// @f4 0x140aaf0a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadiationSourceCount {
 struct BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCount;  // BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>
 
@@ -4595,7 +4595,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadiationSourceCountPtrArray::MoveIt
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aaf0d0
+// @f4 0x140aaf0d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PlayerRadiationDamageData {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -4624,7 +4624,7 @@ void BSTArray_MoveItems_PlayerRadiationDamageData(SmallArray80* array, uint32_t 
 }
 }   // namespace ns_BSTArray_MoveItems_PlayerRadiationDamageData
 
-// @f4 0x140aaf110
+// @f4 0x140aaf110  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CurrentRadiationSourceCount_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4766,7 +4766,7 @@ void Unknown::BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_Notify
 
-// @f4 0x140aaf410
+// @f4 0x140aaf410  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4908,7 +4908,7 @@ void Unknown::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_Notify
 
-// @f4 0x140aaf710
+// @f4 0x140aaf710  bscore/bstevent.h:207
 namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5050,7 +5050,7 @@ void Unknown::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_Notify
 
-// @f4 0x140aafab0
+// @f4 0x140aafab0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -5135,7 +5135,7 @@ uint32_t BSTValueEventSource_CurrentRadsDisplayMagnitude_ProcessEvent(PackedValu
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_ProcessEvent
 
-// @f4 0x140aafb50
+// @f4 0x140aafb50  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -5220,7 +5220,7 @@ uint32_t BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent(PackedValue
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ProcessEvent
 
-// @f4 0x140aafbf0
+// @f4 0x140aafbf0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -5280,7 +5280,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ProcessEvent
 
-// @f4 0x140aafc30
+// @f4 0x140aafc30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadiationSourceCount {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -5338,7 +5338,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadiationSourceCount
 
-// @f4 0x140aafcf0
+// @f4 0x140aafcf0  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -5380,7 +5380,7 @@ bool BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue(LockedFlagFcL10* 
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue
 
-// @f4 0x140aafe10
+// @f4 0x140aafe10  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate {
 class BlockStore;
 
@@ -5401,7 +5401,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate(BlockSto
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate
 
-// @f4 0x140aafe40
+// @f4 0x140aafe40  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate {
 class BlockStore;
 
@@ -5422,7 +5422,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate(BlockSto
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate
 
-// @f4 0x140aafe70
+// @f4 0x140aafe70  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_104_Reallocate {
 class BlockStore;
 
@@ -5437,7 +5437,7 @@ void BSTSmallArrayHeapAllocator_104_Reallocate(BlockStore* store, void* auiMinNe
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Reallocate
 
-// @f4 0x140aafea0
+// @f4 0x140aafea0  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_128_Reallocate {
 class BlockStore;
 
@@ -5452,7 +5452,7 @@ void BSTSmallArrayHeapAllocator_128_Reallocate(BlockStore* store, void* auiMinNe
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_128_Reallocate
 
-// @f4 0x140aafed0
+// @f4 0x140aafed0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_CurrentRadiationSourceCount {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -5554,7 +5554,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadiationSourceCount
 
-// @f4 0x140ab0080
+// @f4 0x140ab0080  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude {
 struct PointerArray
 {
@@ -5634,7 +5634,7 @@ void BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude(RegistrationLists* 
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140ab0230
+// @f4 0x140ab0230  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal {
 struct PointerArray
 {
@@ -5714,7 +5714,7 @@ void BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal(RegistrationLists* l
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140ab03e0
+// @f4 0x140ab03e0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove {
 struct ActiveEffect {
     virtual void Destroy(uint32_t flags);
@@ -5774,7 +5774,7 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(Ar
 }
 }   // namespace ns_BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove
 
-// @f4 0x140ab0510
+// @f4 0x140ab0510  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_PlayerRadiationDamageData {
 struct Listener;
 struct ListenerIterator
@@ -5820,7 +5820,7 @@ ListenerIterator ListenerArray::BSTArray_RemoveAt_PlayerRadiationDamageData(cons
 }
 }   // namespace ns_BSTArray_RemoveAt_PlayerRadiationDamageData
 
-// @f4 0x140ab05a0
+// @f4 0x140ab05a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount {
 void BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5837,7 +5837,7 @@ void BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(void* storage,
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount
 
-// @f4 0x140ab0600
+// @f4 0x140ab0600  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount {
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5854,7 +5854,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount(void* 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount
 
-// @f4 0x140ab0660
+// @f4 0x140ab0660  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArrayIterator {
 // Removes the element an iterator points at from a small array without keeping the order, and answers the iterator to
 // the same place (an empty iterator when the array became empty). The removal itself is the index overload.
@@ -5931,7 +5931,7 @@ BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::RemoveFas
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArrayIterator
 
-// @f4 0x140ab06f0
+// @f4 0x140ab06f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_uint {
 struct ActiveEffect {
     virtual ~ActiveEffect();
@@ -5976,7 +5976,7 @@ void BSTArray_RemoveFast_PlayerRadiationDamageData(SmallArr* arr, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_uint
 
-// @f4 0x140ab07c0
+// @f4 0x140ab07c0  bscore/bsstring.h:813
 namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list arguments);  // the va_list form
 
@@ -5990,7 +5990,7 @@ void BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }
 }   // namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF
 
-// @f4 0x140ab07f0
+// @f4 0x140ab07f0  bscore/bsstring.h:717
 struct StaticString {
     char buf[0x16];
     char* data;
@@ -6046,7 +6046,7 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     return slen != 0;
 }
 
-// @f4 0x140ab0930
+// @f4 0x140ab0930  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -6099,7 +6099,7 @@ void BSTValueEventSource_CurrentRadiationSourceCount_SetValue(LockedWordSource_1
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_SetValue
 
-// @f4 0x140ab09b0
+// @f4 0x140ab09b0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -6152,7 +6152,7 @@ void BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue(LockedWordSource_1
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue
 
-// @f4 0x140ab0a30
+// @f4 0x140ab0a30  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -6205,7 +6205,7 @@ void BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue(LockedWordSource_10
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue
 
-// @f4 0x140ab0d40
+// @f4 0x140ab0d40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_CurrentRadiationSourceCount {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -6289,7 +6289,7 @@ void BSTEventSource_UnregisterSink_CurrentRadiationSourceCount(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadiationSourceCount
 
-// @f4 0x140ab0ee0
+// @f4 0x140ab0ee0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -6373,7 +6373,7 @@ void BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140ab1080
+// @f4 0x140ab1080  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -6447,7 +6447,7 @@ void BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal
 
-// @f4 0x140ab1220
+// @f4 0x140ab1220  bscore/bsstring.h:779
 namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF {
 struct FixedString {
     uint64_t b000;
@@ -6503,7 +6503,7 @@ int FixedString::BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char*
 }
 }   // namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF
 
-// @f4 0x142a81090
+// @f4 0x142a81090  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDRadiationModel {
 extern float DEG_1_HUDRadiationModel;
 extern float DEG_15_HUDRadiationModel;
@@ -6515,7 +6515,7 @@ void init_DEG_15_HUDRadiationModel()
 }
 }   // namespace ns_init_DEG_15_HUDRadiationModel
 
-// @f4 0x142a810b0
+// @f4 0x142a810b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDRadiationModel {
 extern float DEG_TO_RAD_HUDRadiationModel;
 extern float DEG_1_HUDRadiationModel;
@@ -6526,7 +6526,7 @@ void init_DEG_1_HUDRadiationModel()
 }
 }   // namespace ns_init_DEG_1_HUDRadiationModel
 
-// @f4 0x142a810d0
+// @f4 0x142a810d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDRadiationModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6535,7 +6535,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDRadiationModel, 0);
 }
 
-// @f4 0x142a81140
+// @f4 0x142a81140  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDRadiationModel {
 extern float fHk2BSScaleSC_HUDRadiationModel;
 extern float fBS2HkScaleSC_HUDRadiationModel;
@@ -6547,7 +6547,7 @@ void init_bhkConvert_fBS2HkScaleSC_HUDRadiationModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDRadiationModel
 
-// @f4 0x142a81160
+// @f4 0x142a81160  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDRadiationModel {
 extern float DEG_15_HUDRadiationModel;
 extern float fMaxAngleToConsiderForwardC_HUDRadiationModel;
@@ -6558,7 +6558,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDRadiationModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDRadiationModel
 
-// @f4 0x142a811f0
+// @f4 0x142a811f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDRadiationModel {
 extern float DEG_1_HUDRadiationModel;
 extern float fSmallAngleS_HUDRadiationModel;
@@ -6569,7 +6569,7 @@ void init_Movement_Constants_fSmallAngleS_HUDRadiationModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDRadiationModel
 
-// @f4 0x142a81210
+// @f4 0x142a81210  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDRadiationModel {
 extern float DEG_1_HUDRadiationModel;
 extern float fSmallAngleSpeedS_HUDRadiationModel;
@@ -6580,7 +6580,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDRadiationModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDRadiationModel
 
-// @f4 0x142a813b0
+// @f4 0x142a813b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDRadiationModel {
 extern float fBS2HkScaleSC_HUDRadiationModel;
 extern float vBS2HkScaleSC_HUDRadiationModel;
@@ -6596,7 +6596,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDRadiationModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDRadiationModel
 
-// @f4 0x142a813e0
+// @f4 0x142a813e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDRadiationModel {
 extern float fHk2BSScaleSC_HUDRadiationModel;
 extern float vHk2BSScaleSC_HUDRadiationModel;

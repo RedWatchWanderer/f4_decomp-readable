@@ -8,7 +8,7 @@
 #include "types/NiTextKey.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c46890
+// @f4 0x141c46890  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:29
 namespace ns_NiTextKeyExtraData_CopyMembers {
 // src: PC_PDB_2019 0x141c46890
 
@@ -94,7 +94,7 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* pDest, NiCloningProcess
 }
 }   // namespace ns_NiTextKeyExtraData_CopyMembers
 
-// @f4 0x141c469d0
+// @f4 0x141c469d0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:56
 namespace ns_NiTextKeyExtraData_LoadBinary {
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
@@ -306,7 +306,7 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiTextKeyExtraData_LoadBinary
 
-// @f4 0x141c46c90
+// @f4 0x141c46c90  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:53
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

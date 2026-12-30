@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include "NiBound.h"
 
-// @f4 0x141d00520
+// @f4 0x141d00520  bsmain/BSCombinedTriShape.cpp:284
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

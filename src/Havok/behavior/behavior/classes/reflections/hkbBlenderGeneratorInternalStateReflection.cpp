@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141de04d0
+// @f4 0x141de04d0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:76
 namespace ns_finishLoadedObjecthkbBlenderGeneratorInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbBlenderGeneratorInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBlenderGeneratorInternalState
 
-// @f4 0x141de04f0
+// @f4 0x141de04f0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:82
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbBlenderGeneratorInternalState(hkbBlenderGeneratorInte
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlenderGeneratorInternalState
 
-// @f4 0x141de0500
+// @f4 0x141de0500  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:86
 extern unsigned char hkbBlenderGeneratorInternalState_vftable[];
 
 void* getVtablehkbBlenderGeneratorInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbBlenderGeneratorInternalState()
     return hkbBlenderGeneratorInternalState_vftable;
 }
 
-// @f4 0x141de0510
+// @f4 0x141de0510  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141de0510
 struct hkArray_ctor_hkbBlenderGenerator
 {
@@ -57,7 +57,7 @@ hkArray_ctor_hkbBlenderGenerator::hkArray_ctor_hkbBlenderGenerator()
 {
 }
 
-// @f4 0x141de0520
+// @f4 0x141de0520  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141de0520  hkArray<hkbBlenderGenerator::ChildInternalState,hkContainerHeapAllocator>::hkArray<hkbBlenderGenerator::ChildInternalState,hkContainerHeapAllocator>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbBlenderGenerator_ChildInternalState_ctor
 {
@@ -68,7 +68,7 @@ hkArrayBase_hkbBlenderGenerator_ChildInternalState_ctor::hkArrayBase_hkbBlenderG
 {
 }
 
-// @f4 0x141de0530
+// @f4 0x141de0530  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.h:31
 namespace ns_hkbBlenderGeneratorInternalState_ctor {
 struct hkbBlenderGeneratorInternalState;
 
@@ -86,14 +86,14 @@ hkbBlenderGeneratorInternalState* hkbBlenderGeneratorInternalState_ctor(hkbBlend
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_ctor
 
-// @f4 0x141de0540
+// @f4 0x141de0540  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.h:24
 // src: PC_PDB_2019 0x141de0540  static void* hkbBlenderGeneratorInternalState::operator new(unsigned __int64, void* p)
 void* hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalStateReflecti(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142af9d90
+// @f4 0x142af9d90  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:66
 extern unsigned char hkbBlenderGeneratorInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbBlenderGeneratorInternalStateClass[];
@@ -105,7 +105,7 @@ void init_hkbBlenderGeneratorInternalStateClass()
     hkClass_ctor(hkbBlenderGeneratorInternalStateClass, "hkbBlenderGeneratorInternalState", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hkbBlenderGeneratorInternalStateClass_Members, 8, 0, 0, 0, 0);
 }
 
-// @f4 0x142af9e00
+// @f4 0x142af9e00  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorInternalStateReflection.cpp:108
 namespace ns_init_hkbBlenderGeneratorInternalStateTypeInfo {
 extern const char* hkbBlenderGeneratorInternalStateTypeInfo;
 extern const char* hkbBlenderGeneratorInternalStateTypeInfo_m_scopedName;

@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141bc68c0
+// @f4 0x141bc68c0  gamebryo/corelibs/nimain/win32/NiQuaternion_Win32.cpp:23
 // src: reasoned name unknown; kept as the placeholder.
 
 // A rotation quaternion: w, then the vector part.
@@ -40,7 +40,7 @@ NiQuaternion NiQuaternion::NiQuaternion_Exp(const NiQuaternion& q)
     return NiQuaternion(fCos, fCoeff * q.m_fX, fCoeff * q.m_fY, fCoeff * q.m_fZ);
 }
 
-// @f4 0x142aef9c0
+// @f4 0x142aef9c0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiQuaternion_Win32;
@@ -56,7 +56,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion_Win32()
     ISQRT_ADDITIVE_CONSTANT_NiQuaternion_Win32 = result;
 }
 
-// @f4 0x142aef9e0
+// @f4 0x142aef9e0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

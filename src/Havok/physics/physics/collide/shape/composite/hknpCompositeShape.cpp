@@ -17,7 +17,7 @@
 #include "havok_base.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1414e2d40
+// @f4 0x1414e2d40  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.cpp:19
 namespace ns_hknpCompositeShape_ctor {
 struct hknpCompositeShape;
 
@@ -52,7 +52,7 @@ void* hknpCompositeShape_ctor(hknpCompositeShape* apArg1)
 }
 }   // namespace ns_hknpCompositeShape_ctor
 
-// @f4 0x1414e2d90
+// @f4 0x1414e2d90  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.cpp:24
 extern unsigned char hknpCompositeShapeClass[];
 
 void* hknpCompositeShape_getClassType()
@@ -60,7 +60,7 @@ void* hknpCompositeShape_getClassType()
     return hknpCompositeShapeClass;
 }
 
-// @f4 0x1414e3020
+// @f4 0x1414e3020  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.inl:18
 // hknpSparseCompactMap<unsigned short>: maps a 16-bit primary key to an index and
 // carries a secondary key alongside every value.
 // src: PC_PDB_2019 0x1414e3020
@@ -84,7 +84,7 @@ hknpSparseCompactMap<unsigned short>::hknpSparseCompactMap()
     m_sencondaryKeyBits = 0;
 }
 
-// @f4 0x1414e3050
+// @f4 0x1414e3050  Havok/common/base/container/string/hkStringBuf.inl:17
 namespace ns_hkStringBuf_ctor_hknpCompositeShape {
 // src: PC_PDB_2019 0x1414e3050
 
@@ -129,7 +129,7 @@ hkStringBuf::hkStringBuf()
 }
 }   // namespace ns_hkStringBuf_ctor_hknpCompositeShape
 
-// @f4 0x1414e3070
+// @f4 0x1414e3070  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hknpCompositeShape {
 class hkMemoryAllocator {
 public:
@@ -157,7 +157,7 @@ void hkArray_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hknpCompositeShape
 
-// @f4 0x1414e30d0
+// @f4 0x1414e30d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -194,7 +194,7 @@ void hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_dtor(Pointe
 }
 }   // namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_dtor
 
-// @f4 0x1414e3140
+// @f4 0x1414e3140  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -247,7 +247,7 @@ hkStringBuf::~hkStringBuf() {
 }
 }   // namespace ns_hkStringBuf_dtor
 
-// @f4 0x1414e3200
+// @f4 0x1414e3200  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -310,7 +310,7 @@ hknpCompositeShape* hknpCompositeShape_scalar_deleting_dtor(hknpCompositeShape* 
 }
 }   // namespace ns_hknpCompositeShape_scalar_deleting_dtor
 
-// @f4 0x1414e32e0
+// @f4 0x1414e32e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -335,7 +335,7 @@ void hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate(ValueBuffer* 
 }
 }   // namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate
 
-// @f4 0x1414e3340
+// @f4 0x1414e3340  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_expandOne {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h
@@ -384,7 +384,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template hknpSparseCompactMapUtil::Entry& hkArrayBase<hknpSparseCompactMapUtil::Entry>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_expandOne
 
-// @f4 0x1414e3390
+// @f4 0x1414e3390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_unsigned_short_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -416,7 +416,7 @@ HashSlot* hkArrayBase_unsigned_short_reserve(HashTable* table, HashSlot* slot, v
 }
 }   // namespace ns_hkArrayBase_unsigned_short_reserve
 
-// @f4 0x1414e33e0
+// @f4 0x1414e33e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -448,7 +448,7 @@ HashSlot* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable* table, H
 }
 }   // namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve
 
-// @f4 0x1414e3430
+// @f4 0x1414e3430  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_char_setSize_hknpCompositeShape {
 struct Elem {
     uint8_t unk00[1];
@@ -475,7 +475,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_char_setSize_hknpCompositeShape
 
-// @f4 0x1414e3700
+// @f4 0x1414e3700  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -506,7 +506,7 @@ void hkArray_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer
 }
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape
 
-// @f4 0x1414e3760
+// @f4 0x1414e3760  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil {
 // src: PC_PDB_2019 0x140060630 (twin 0x1414e3760)
 
@@ -521,7 +521,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil
 
-// @f4 0x1414e37c0
+// @f4 0x1414e37c0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil {
 struct QwordArray {
     uint64_t* data;
@@ -544,7 +544,7 @@ uint64_t* hkArray_expandOne_hknpSparseCompactMapUtil(QwordArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil
 
-// @f4 0x1414e3840
+// @f4 0x1414e3840  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -580,7 +580,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_reserve
 
-// @f4 0x1414e38a0
+// @f4 0x1414e38a0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -613,7 +613,7 @@ HashSlot* hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserv
 }
 }   // namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve
 
-// @f4 0x1414e3900
+// @f4 0x1414e3900  Havok/common/base/container/string/hkStringBuf.inl:10
 namespace ns_hkStringBuf_setLength {
 struct hkStringBuf;
 
@@ -644,7 +644,7 @@ void hkStringBuf::setLength(int apArg2)
 }
 }   // namespace ns_hkStringBuf_setLength
 
-// @f4 0x1414e3970
+// @f4 0x1414e3970  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_char_hkContainerTempAllocator_setSize {
 // The static member hkContainerTempAllocator::s_alloc, declared as a placeholder global because the checker binds only placeholders.
 

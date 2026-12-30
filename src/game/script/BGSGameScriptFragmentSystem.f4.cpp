@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 
-// @f4 0x1412d4b40
+// @f4 0x1412d4b40  game/script/BGSGameScriptFragmentSystem.cpp:25
 namespace ns_GameScript_FragmentSystem_SetQuestFragment {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -396,7 +396,7 @@ void GameScript::FragmentSystem::SetQuestFragment(unsigned int auiQuestFormID, u
 }
 }   // namespace ns_GameScript_FragmentSystem_SetQuestFragment
 
-// @f4 0x1412d5280
+// @f4 0x1412d5280  game/script/BGSGameScriptFragmentSystem.cpp:71
 namespace ns_GameScript_FragmentSystem_SetTopicInfoBeginFragment {
 class BSFixedString {
 public:
@@ -486,7 +486,7 @@ void FragmentSystem::SetTopicInfoBeginFragment(uint32_t auiTopicInfoFormID, cons
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetTopicInfoBeginFragment
 
-// @f4 0x1412d53f0
+// @f4 0x1412d53f0  game/script/BGSGameScriptFragmentSystem.cpp:84
 namespace ns_GameScript_FragmentSystem_SetTopicInfoEndFragment {
 class BSFixedString {
 public:
@@ -576,7 +576,7 @@ void FragmentSystem::SetTopicInfoEndFragment(uint32_t auiTopicInfoFormID, const 
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetTopicInfoEndFragment
 
-// @f4 0x1412d5560
+// @f4 0x1412d5560  game/script/BGSGameScriptFragmentSystem.cpp:98
 namespace ns_GameScript_FragmentSystem_GetTopicInfoBeginFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -823,7 +823,7 @@ bool GameScript::FragmentSystem::GetTopicInfoBeginFragment(unsigned int auiTopic
 }
 }   // namespace ns_GameScript_FragmentSystem_GetTopicInfoBeginFragment
 
-// @f4 0x1412d5730
+// @f4 0x1412d5730  game/script/BGSGameScriptFragmentSystem.cpp:115
 namespace ns_GameScript_FragmentSystem_GetTopicInfoEndFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -1071,7 +1071,7 @@ bool GameScript::FragmentSystem::GetTopicInfoEndFragment(unsigned int auiTopicIn
 }
 }   // namespace ns_GameScript_FragmentSystem_GetTopicInfoEndFragment
 
-// @f4 0x1412d5900
+// @f4 0x1412d5900  game/script/BGSGameScriptFragmentSystem.cpp:131
 namespace ns_GameScript_FragmentSystem_SetSceneBeginFragment {
 class BSFixedString {
 public:
@@ -1161,7 +1161,7 @@ void FragmentSystem::SetSceneBeginFragment(uint32_t auiSceneFormID, const BSFixe
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetSceneBeginFragment
 
-// @f4 0x1412d5a70
+// @f4 0x1412d5a70  game/script/BGSGameScriptFragmentSystem.cpp:144
 namespace ns_GameScript_FragmentSystem_SetSceneEndFragment {
 class BSFixedString {
 public:
@@ -1251,7 +1251,7 @@ void FragmentSystem::SetSceneEndFragment(uint32_t auiSceneFormID, const BSFixedS
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetSceneEndFragment
 
-// @f4 0x1412d5be0
+// @f4 0x1412d5be0  game/script/BGSGameScriptFragmentSystem.cpp:159
 namespace ns_GameScript_FragmentSystem_SetSceneActionFragment {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -1630,7 +1630,7 @@ void GameScript::FragmentSystem::SetSceneActionFragment(unsigned int auiSceneFor
 }
 }   // namespace ns_GameScript_FragmentSystem_SetSceneActionFragment
 
-// @f4 0x1412d5e40
+// @f4 0x1412d5e40  game/script/BGSGameScriptFragmentSystem.cpp:174
 namespace ns_GameScript_FragmentSystem_SetScenePhaseBeginFragment {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -2028,7 +2028,7 @@ void GameScript::FragmentSystem::SetScenePhaseBeginFragment(unsigned int auiScen
 }
 }   // namespace ns_GameScript_FragmentSystem_SetScenePhaseBeginFragment
 
-// @f4 0x1412d6160
+// @f4 0x1412d6160  game/script/BGSGameScriptFragmentSystem.cpp:195
 namespace ns_GameScript_FragmentSystem_SetScenePhaseEndFragment {
 class BSFixedString {
 public:
@@ -2268,7 +2268,7 @@ void FragmentSystem::SetScenePhaseEndFragment(
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetScenePhaseEndFragment
 
-// @f4 0x1412d6480
+// @f4 0x1412d6480  game/script/BGSGameScriptFragmentSystem.cpp:215
 namespace ns_GameScript_FragmentSystem_GetSceneBeginFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -2518,7 +2518,7 @@ bool GameScript::FragmentSystem::GetSceneBeginFragment(unsigned int auiSceneForm
 }
 }   // namespace ns_GameScript_FragmentSystem_GetSceneBeginFragment
 
-// @f4 0x1412d6650
+// @f4 0x1412d6650  game/script/BGSGameScriptFragmentSystem.cpp:232
 namespace ns_GameScript_FragmentSystem_GetSceneEndFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -2768,7 +2768,7 @@ bool GameScript::FragmentSystem::GetSceneEndFragment(unsigned int auiSceneFormID
 }
 }   // namespace ns_GameScript_FragmentSystem_GetSceneEndFragment
 
-// @f4 0x1412d6fd0
+// @f4 0x1412d6fd0  game/script/BGSGameScriptFragmentSystem.cpp:313
 namespace ns_GameScript_FragmentSystem_SetPackageBeginFragment {
 class BSFixedString {
 public:
@@ -2859,7 +2859,7 @@ void FragmentSystem::SetPackageBeginFragment(uint32_t auiPackageFormID, const BS
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetPackageBeginFragment
 
-// @f4 0x1412d7140
+// @f4 0x1412d7140  game/script/BGSGameScriptFragmentSystem.cpp:326
 namespace ns_GameScript_FragmentSystem_SetPackageEndFragment {
 class BSFixedString {
 public:
@@ -2950,7 +2950,7 @@ void FragmentSystem::SetPackageEndFragment(uint32_t auiPackageFormID, const BSFi
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetPackageEndFragment
 
-// @f4 0x1412d72b0
+// @f4 0x1412d72b0  game/script/BGSGameScriptFragmentSystem.cpp:339
 namespace ns_GameScript_FragmentSystem_SetPackageChangeFragment {
 class BSFixedString {
 public:
@@ -3041,7 +3041,7 @@ void FragmentSystem::SetPackageChangeFragment(uint32_t auiPackageFormID, const B
 }  // namespace GameScript
 }   // namespace ns_GameScript_FragmentSystem_SetPackageChangeFragment
 
-// @f4 0x1412d7420
+// @f4 0x1412d7420  game/script/BGSGameScriptFragmentSystem.cpp:353
 namespace ns_GameScript_FragmentSystem_GetPackageBeginFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -3295,7 +3295,7 @@ bool GameScript::FragmentSystem::GetPackageBeginFragment(unsigned int auiPackage
 }
 }   // namespace ns_GameScript_FragmentSystem_GetPackageBeginFragment
 
-// @f4 0x1412d7600
+// @f4 0x1412d7600  game/script/BGSGameScriptFragmentSystem.cpp:370
 namespace ns_GameScript_FragmentSystem_GetPackageEndFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -3549,7 +3549,7 @@ bool GameScript::FragmentSystem::GetPackageEndFragment(unsigned int auiPackageFo
 }
 }   // namespace ns_GameScript_FragmentSystem_GetPackageEndFragment
 
-// @f4 0x1412d77e0
+// @f4 0x1412d77e0  game/script/BGSGameScriptFragmentSystem.cpp:387
 namespace ns_GameScript_FragmentSystem_GetPackageChangeFragment {
 namespace BSStringPool { struct Entry; }
 
@@ -3803,7 +3803,7 @@ bool GameScript::FragmentSystem::GetPackageChangeFragment(unsigned int auiPackag
 }
 }   // namespace ns_GameScript_FragmentSystem_GetPackageChangeFragment
 
-// @f4 0x1412d79c0
+// @f4 0x1412d79c0  game/script/BGSGameScriptFragmentSystem.cpp:405
 namespace ns_GameScript_FragmentSystem_SetPerkEntryFragment {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -4189,7 +4189,7 @@ void GameScript::FragmentSystem::SetPerkEntryFragment(unsigned int auiPerkFormID
 }
 }   // namespace ns_GameScript_FragmentSystem_SetPerkEntryFragment
 
-// @f4 0x1412d7ec0
+// @f4 0x1412d7ec0  game/script/BGSGameScriptFragmentSystem.cpp:441
 namespace ns_GameScript_FragmentSystem_SetTerminalMenuItemFragment {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -4582,7 +4582,7 @@ void GameScript::FragmentSystem::SetTerminalMenuItemFragment(unsigned int auiTer
 }
 }   // namespace ns_GameScript_FragmentSystem_SetTerminalMenuItemFragment
 
-// @f4 0x1412d83c0
+// @f4 0x1412d83c0  game/script/BGSGameScriptFragmentSystem.cpp:474
 namespace ns_GameScript_FragmentSystem_SetFragmentBoundInfo {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -4911,7 +4911,7 @@ void GameScript::FragmentSystem::SetFragmentBoundInfo(unsigned int auiFormID, BS
 }
 }   // namespace ns_GameScript_FragmentSystem_SetFragmentBoundInfo
 
-// @f4 0x1412d8830
+// @f4 0x1412d8830  game/script/BGSGameScriptFragmentSystem.cpp:528
 namespace ns_GameScript_FragmentSystem_GetOrCreateQuestFragments {
 // src: PC_PDB_2019 0x1412d8830
 
@@ -5052,7 +5052,7 @@ void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestForm
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreateQuestFragments
 
-// @f4 0x1412d8ed0
+// @f4 0x1412d8ed0  game/script/BGSGameScriptFragmentSystem.cpp:580
 namespace ns_GameScript_FragmentSystem_GetOrCreatePerkFragments {
 // src: PC_PDB_2019 0x1412d8ed0
 
@@ -5193,7 +5193,7 @@ void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiPerkFormID
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreatePerkFragments
 
-// @f4 0x1412d9080
+// @f4 0x1412d9080  game/script/BGSGameScriptFragmentSystem.cpp:593
 namespace ns_GameScript_FragmentSystem_GetOrCreateTerminalFragments {
 // src: PC_PDB_2019 0x1412d9080
 
@@ -5334,7 +5334,7 @@ void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiTermin
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreateTerminalFragments
 
-// @f4 0x1412e0170
+// @f4 0x1412e0170  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment {
 // An interned engine string: only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)

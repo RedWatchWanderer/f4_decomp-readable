@@ -5,7 +5,7 @@
 #include "types/NiNode.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 
-// @f4 0x1409e5950
+// @f4 0x1409e5950  game/interface/BackgroundScreenModel.cpp:36
 namespace ns_BackgroundScreenModel_ctor {
 struct BackgroundScreenModel
 {
@@ -68,7 +68,7 @@ BackgroundScreenModel* BackgroundScreenModel_ctor(BackgroundScreenModel* self)
 }
 }   // namespace ns_BackgroundScreenModel_ctor
 
-// @f4 0x1409e5a10
+// @f4 0x1409e5a10  game/interface/BackgroundScreenModel.cpp:54
 namespace ns_BackgroundScreenModel_dtor {
 
 struct NiNode
@@ -157,7 +157,7 @@ BackgroundScreenModel::~BackgroundScreenModel()
 }
 }   // namespace ns_BackgroundScreenModel_dtor
 
-// @f4 0x1409e5b00
+// @f4 0x1409e5b00  game/interface/BackgroundScreenModel.cpp:29
 // BackgroundScreenModel_GetRenderer: passes its argument to InterfaceStrings_QBackgroundScreenModel and that result on to Interface3D_Renderer_GetByName.
 // src: reasoned (name unknown)
 void* InterfaceStrings_QBackgroundScreenModel(void* a_value);
@@ -168,7 +168,7 @@ void BackgroundScreenModel_GetRenderer(void* a_value)
     Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel(a_value));
 }
 
-// @f4 0x1409e5b20
+// @f4 0x1409e5b20  game/interface/BackgroundScreenModel.cpp:61
 namespace ns_BackgroundScreenModel_Show {
 struct NiNode
 {
@@ -221,7 +221,7 @@ void BackgroundScreenModel::BackgroundScreenModel_Show(bool Translucent, bool Fo
 }
 }   // namespace ns_BackgroundScreenModel_Show
 
-// @f4 0x1409e5ba0
+// @f4 0x1409e5ba0  game/interface/BackgroundScreenModel.cpp:73
 namespace ns_BackgroundScreenModel_Hide {
 void* InterfaceStrings_QBackgroundScreenModel();            // the top-level object
 void* Interface3D_Renderer_GetByName(void* top);    // its part
@@ -244,7 +244,7 @@ void BackgroundScreenModel::Hide()
 }
 }   // namespace ns_BackgroundScreenModel_Hide
 
-// @f4 0x1409e5be0
+// @f4 0x1409e5be0  game/interface/BackgroundScreenModel.cpp:118
 struct Refd {
     void** vtable;
     uint32_t refCount;
@@ -366,7 +366,7 @@ void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
     }
 }
 
-// @f4 0x142a75500
+// @f4 0x142a75500  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

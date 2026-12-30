@@ -30,7 +30,7 @@
 #include "types/hclAction.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141da5d80
+// @f4 0x141da5d80  bshavok/BSClothExtraData.cpp:60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSClothExtraData_LoadBinary {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -149,7 +149,7 @@ void BSClothExtraData::LoadBinary(NiStream& arStream) {
 }   // namespace ns_BSClothExtraData_LoadBinary
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141da6060
+// @f4 0x141da6060  bshavok/BSClothExtraData.cpp:82
 namespace ns_BSClothExtraData_SaveBinary {
 class hkRootLevelContainer {
 public:
@@ -274,7 +274,7 @@ void BSClothExtraData::SaveBinary(NiStream &arStream) {
 }
 }   // namespace ns_BSClothExtraData_SaveBinary
 
-// @f4 0x141da62d0
+// @f4 0x141da62d0  bshavok/BSClothExtraData.cpp:154
 namespace ns_BSClothExtraData_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -341,7 +341,7 @@ NiObject* BSClothExtraData::CreateClone(NiCloningProcess& arCloning)
 }
 }   // namespace ns_BSClothExtraData_CreateClone
 
-// @f4 0x141da64a0
+// @f4 0x141da64a0  bshavok/BSClothExtraData.cpp:43
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSClothExtraData_ctor_BSTObjectArena {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -619,7 +619,7 @@ BSClothExtraData::BSClothExtraData(BSTObjectArena<hkRefPtr<hclClothData>, BSTObj
 }   // namespace ns_BSClothExtraData_ctor_BSTObjectArena
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141da6720
+// @f4 0x141da6720  bshavok/BSClothExtraData.cpp:54
 namespace ns_BSClothExtraData_dtor {
 struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
@@ -636,7 +636,7 @@ struct BSClothExtraData{void** vtable;unsigned long long unk08,unk10;Array cloth
 void BSClothExtraData::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x32);if(world&&instances.base.size){world->hclBSWorld_RemoveClothInstances(&instances);if(world)world->Drop();world=0;}}if(world)world->Drop();world=0;instances.BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&instances.base);BSTArrayHeapAllocator_dtor(&instances.allocator);BSTScatterTableBase_KillTable_hkRefPtr(&skeletons.kernel00,BSTScatterTableKernel_NoOpFunctor_hkRefPtr,true);clothData.BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&clothData.base);BSTArrayHeapAllocator_dtor(&clothData.allocator);NiExtraData_dtor();}
 }   // namespace ns_BSClothExtraData_dtor
 
-// @f4 0x141da6890
+// @f4 0x141da6890  bshavok/BSClothExtraData.cpp:169
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_BSClothExtraData_CreateInstance {
@@ -815,7 +815,7 @@ bool BSClothExtraData::CreateInstance(NiAVObject &arCloth3d,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141da6c30
+// @f4 0x141da6c30  bshavok/BSClothExtraData.cpp:210
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSClothExtraData_SetWorld {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -987,7 +987,7 @@ void BSClothExtraData::SetWorld(hclBSWorld* apWorld)
 }   // namespace ns_BSClothExtraData_SetWorld
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x141da7c30
+// @f4 0x141da7c30  bshavok/BSClothExtraData.cpp:85
 namespace ns_BSClothExtraData_lambda_044ceb00_operator_call {
 extern void* hkContainerHeapAllocator_s_alloc;
 
@@ -1087,7 +1087,7 @@ int32_t BSClothExtraData_lambda_044ceb00_operator_call(Ctx* ctx, void* pclothDat
 }
 }   // namespace ns_BSClothExtraData_lambda_044ceb00_operator_call
 
-// @f4 0x141da7d80
+// @f4 0x141da7d80  bshavok/BSClothExtraData.cpp:91
 namespace ns_BSClothExtraData_lambda_aad48b3b_operator_call {
 extern void* hkContainerHeapAllocator_s_alloc;
 
@@ -1187,7 +1187,7 @@ int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* pskeleton
 }
 }   // namespace ns_BSClothExtraData_lambda_aad48b3b_operator_call
 
-// @f4 0x141daaa60
+// @f4 0x141daaa60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack {
 
 

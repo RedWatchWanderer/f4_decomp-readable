@@ -8,7 +8,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSStoryManager.h"
 
-// @f4 0x1407f2680
+// @f4 0x1407f2680  shared/radiant story/BGSStoryManagerQuestFinder.cpp:137
 namespace ns_BGSStoryManagerQuestFinder_VisitQuestNode {
 class BGSStoryManagerQuestFinder;
 class BGSStoryManagerQuestNode;

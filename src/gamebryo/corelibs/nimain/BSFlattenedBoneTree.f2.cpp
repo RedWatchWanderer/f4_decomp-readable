@@ -12,7 +12,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141ba1910
+// @f4 0x141ba1910  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:472
 namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
@@ -164,7 +164,7 @@ NiNode *BSFlattenedBoneTree::GetOrCreateBoneNode(int aiBone, bool &arDefer) {
 }
 }   // namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int
 
-// @f4 0x142aeeb70
+// @f4 0x142aeeb70  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree;
@@ -177,7 +177,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree()
     ISQRT_ADDITIVE_CONSTANT_BSFlattenedBoneTree = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aeeb90
+// @f4 0x142aeeb90  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

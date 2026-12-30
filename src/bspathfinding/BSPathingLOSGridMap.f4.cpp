@@ -22,7 +22,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14251b6d0
+// @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
 class BSNavmesh {
 public:
@@ -170,7 +170,7 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
 }
 }   // namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles
 
-// @f4 0x14251b9a0
+// @f4 0x14251b9a0  bspathfinding/BSPathingLOSGridMap.cpp:585
 namespace ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap {
 class MemoryManager {
 public:
@@ -429,7 +429,7 @@ bool BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLO
 }
 }   // namespace ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap
 
-// @f4 0x14251bea0
+// @f4 0x14251bea0  bspathfinding/BSPathingLOSGridMap.cpp:482
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathingLOSGridMap_Setup {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -604,7 +604,7 @@ bool BSPathingLOSGridMap::Setup(const MeshArena &aNavMeshes) {
 }   // namespace ns_BSPathingLOSGridMap_Setup
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14251c1c0
+// @f4 0x14251c1c0  bspathfinding/BSPathingLOSGridMap.cpp:267
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -723,7 +723,7 @@ void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
 }   // namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14251c400
+// @f4 0x14251c400  bspathfinding/BSPathingLOSGridMap.cpp:304
 namespace ns_BSPathingLOSGrid_SetLOSMapFromSeenTriangles {
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Release(T* pointer) { T::Release(pointer); }
@@ -823,7 +823,7 @@ bool BSPathingLOSGrid::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMa
 }
 }   // namespace ns_BSPathingLOSGrid_SetLOSMapFromSeenTriangles
 
-// @f4 0x14251c580
+// @f4 0x14251c580  bspathfinding/BSPathingLOSGridMap.cpp:316
 namespace ns_BSPathingLOSGrid_SetSeenTrianglesFromLOSMap {
 // Reference count of an intrusively counted object.  src: RTTI (BSIntrusiveRefCounted)
 struct BSIntrusiveRefCounted {
@@ -967,7 +967,7 @@ bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMa
 }
 }   // namespace ns_BSPathingLOSGrid_SetSeenTrianglesFromLOSMap
 
-// @f4 0x14251ca80
+// @f4 0x14251ca80  bspathfinding/BSPathingLOSGridMap.cpp:52
 namespace ns_BSPathingLOSGridCell_SetLOSMapFromSeenTriangles {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1057,7 +1057,7 @@ bool BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingL
 }
 }   // namespace ns_BSPathingLOSGridCell_SetLOSMapFromSeenTriangles
 
-// @f4 0x14251cbc0
+// @f4 0x14251cbc0  bspathfinding/BSPathingLOSGridMap.cpp:106
 namespace ns_BSPathingLOSGridCell_SetSeenTrianglesFromLOSMap {
 // Fills a grid cell's per-triangle seen values from a line-of-sight map.
 
@@ -1182,7 +1182,7 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingL
 }
 }   // namespace ns_BSPathingLOSGridCell_SetSeenTrianglesFromLOSMap
 
-// @f4 0x14251cdb0
+// @f4 0x14251cdb0  bspathfinding/BSPathingLOSGridMap.cpp:174
 namespace ns_BSPathingLOSGridCell_SetLocationSeen {
 // A reference-counted object (count at +8) deleted through its virtual destructor.
 class BSNavmesh
@@ -1280,7 +1280,7 @@ bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocatio
 }
 }   // namespace ns_BSPathingLOSGridCell_SetLocationSeen
 
-// @f4 0x14251d070
+// @f4 0x14251d070  bspathfinding/BSPathingLOSGridMap.cpp:291
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathingLOSGridMap_lambda_cf1976af_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1371,7 +1371,7 @@ int BSPathingLOSGridMap_lambda_cf1976af_operator_call(const LOSGridCellCopy* cop
 }   // namespace ns_BSPathingLOSGridMap_lambda_cf1976af_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14251dc90
+// @f4 0x14251dc90  bspathfinding/BSPathingLOSGridMap.h:250
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathingLOSGrid_ctor_BSNavmeshInfo {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
@@ -1463,7 +1463,7 @@ BSPathingLOSGrid::BSPathingLOSGrid(BSNavmeshInfo* apNavMeshInfo)
 }   // namespace ns_BSPathingLOSGrid_ctor_BSNavmeshInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14251e000
+// @f4 0x14251e000  bspathfinding/BSPathingLOSGridMap.h:266
 namespace ns_BSPathingLOSGrid_dtor {
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -1512,7 +1512,7 @@ BSPathingLOSGrid::~BSPathingLOSGrid()
 }
 }   // namespace ns_BSPathingLOSGrid_dtor
 
-// @f4 0x14251ec90
+// @f4 0x14251ec90  bspathfinding/BSPathingLOSGridMap.cpp:381
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Read {
 #define BSTARRAY_SPECIAL_MEMBERS

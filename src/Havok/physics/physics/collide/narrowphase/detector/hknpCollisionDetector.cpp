@@ -6,7 +6,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpCollisionDetector.h"
 
-// @f4 0x14176bab0
+// @f4 0x14176bab0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:26
 extern "C" {
 void hkBlockStreamBase_Consumer_setToRange(void*, void*, void*, void*, const void*);
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(void*);
@@ -124,7 +124,7 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
     task->flag15 = 0;
 }
 
-// @f4 0x14176bc40
+// @f4 0x14176bc40  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:70
 namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
 // Havok types (not in shared headers, flagged Q5)
 
@@ -221,7 +221,7 @@ void hknpCompositeCollisionDetector::destructAndKillJacobian(  // src: PC_PDB_20
 }
 }   // namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian
 
-// @f4 0x14176bd80
+// @f4 0x14176bd80  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:91
 namespace ns_hknpCompositeCollisionDetector_moveChildCachesWithoutConsuming {
 
 struct __declspec(align(16)) CacheLine
@@ -365,7 +365,7 @@ void hknpCompositeCollisionDetector::moveChildCachesWithoutConsuming(hknpSimulat
 }
 }   // namespace ns_hknpCompositeCollisionDetector_moveChildCachesWithoutConsuming
 
-// @f4 0x14176beb0
+// @f4 0x14176beb0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:109
 namespace ns_hknpCompositeCollisionDetector_destructCollisionCache {
 // src: PC_PDB_2019 0x14176beb0
 
@@ -441,7 +441,7 @@ void target(void* unused, Context_176b* tl, void* sharedData, uint8_t* cacheToDe
 }
 }   // namespace ns_hknpCompositeCollisionDetector_destructCollisionCache
 
-// @f4 0x14176c000
+// @f4 0x14176c000  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:129
 // Minimal declarations needed for the target's signature. Only the target is defined.
 class hknpCollisionCacheStream;
 
@@ -470,7 +470,7 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 {
 }
 
-// @f4 0x14176c010
+// @f4 0x14176c010  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:48
 void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
 {
   if (*(char *)(cache + 2) == '\x01') {
@@ -494,7 +494,7 @@ hkBlockStream_Consumer_ctor::hkBlockStream_Consumer_ctor()
 {
 }
 
-// @f4 0x14176c040
+// @f4 0x14176c040  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.h:328
 // src: PC_PDB_2019 0x14176c040  hkBlockStreamBase::Consumer::Consumer()
 struct hkBlockStreamBase_Consumer_ctor
 {
@@ -555,7 +555,7 @@ hknpCollisionCacheConsumer::~hknpCollisionCacheConsumer()
 {
 }
 
-// @f4 0x14176c090
+// @f4 0x14176c090  Havok/common/base/container/blockstream/hkblockstream.inl:212
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -576,7 +576,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStream_Consumer_access()
     return form;
 }
 
-// @f4 0x14176c0a0
+// @f4 0x14176c0a0  Havok/common/base/container/blockstream/hkblockstream.inl:165
 namespace ns_hkBlockStream_Reader_advanceAndAccessNext_hknpCollisionCache {
 class Reader
 {
@@ -603,7 +603,7 @@ const void* Reader::advanceAndAccessNext(const unsigned char* data)
 }
 }   // namespace ns_hkBlockStream_Reader_advanceAndAccessNext_hknpCollisionCache
 
-// @f4 0x14176c0c0
+// @f4 0x14176c0c0  Havok/common/base/container/blockstream/hkblockstream.inl:218
 namespace ns_hkBlockStream_Consumer_consumeAndAccessNext_int {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -641,7 +641,7 @@ void const* hkBlockStream_Consumer_consumeAndAccessNext_int(hkBlockStreamBase::C
 }
 }   // namespace ns_hkBlockStream_Consumer_consumeAndAccessNext_int
 
-// @f4 0x14176c0f0
+// @f4 0x14176c0f0  Havok/common/base/container/blockstream/hkblockstream.inl:224
 namespace ns_hkBlockStream_Consumer_consumeAndAccessNext_hknpCollisionDetector {
 
 class hkBlockStreamBase
@@ -680,7 +680,7 @@ hknpCollisionCache const* hkBlockStreamBase::Consumer::consumeAndAccessNext(hknp
 }
 }   // namespace ns_hkBlockStream_Consumer_consumeAndAccessNext_hknpCollisionDetector
 
-// @f4 0x14176c120
+// @f4 0x14176c120  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:250
 namespace ns_hkBlockStreamBase_Consumer_consumeAndAccessNext {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -718,7 +718,7 @@ void const* hkBlockStreamBase_Consumer_consumeAndAccessNext(hkBlockStreamBase::C
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_consumeAndAccessNext
 
-// @f4 0x14176c150
+// @f4 0x14176c150  Havok/common/base/container/blockstream/hkblockstream.inl:206
 void hkBlockStreamBase_Consumer_setToRange();
 
 void hkBlockStream_Consumer_setToRange(void)
@@ -727,7 +727,7 @@ void hkBlockStream_Consumer_setToRange(void)
     return;
 }
 
-// @f4 0x14176c160
+// @f4 0x14176c160  Havok/common/base/container/blockstream/hkblockstream.inl:69
 namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache {
 
 struct hkBlockStreamBase
@@ -788,7 +788,7 @@ hknpCollisionCache* hkBlockStream<hknpCollisionCache>::Writer::write16(const hkn
 }
 }   // namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache
 
-// @f4 0x14176c1e0
+// @f4 0x14176c1e0  Havok/common/base/container/blockstream/hkblockstream.inl:48
 namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache_int {
 
 class Writer

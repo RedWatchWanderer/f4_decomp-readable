@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df2660
+// @f4 0x141df2660  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:330
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSReverseSpineTwistModifier(void* apThis)
 		BSReverseSpineTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df2680
+// @f4 0x141df2680  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:336
 namespace ns_cleanupLoadedObjectBSReverseSpineTwistModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSReverseSpineTwistModifier(BSReverseSpineTwistModifier*
 }
 }   // namespace ns_cleanupLoadedObjectBSReverseSpineTwistModifier
 
-// @f4 0x141df2690
+// @f4 0x141df2690  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:340
 namespace ns_getVtableBSReverseSpineTwistModifier {
 // src: PC_PDB_2019 0x141df2690
 
@@ -52,7 +52,7 @@ void* getVtableBSReverseSpineTwistModifier()
 }
 }   // namespace ns_getVtableBSReverseSpineTwistModifier
 
-// @f4 0x141df26c0
+// @f4 0x141df26c0  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:447
 class BSSpringState;
 
 // The state's finish-loading entry (no name in the shared symbol map).
@@ -66,12 +66,12 @@ void finishLoadedObjectBSSpringState(BSSpringState* p, bool finishing)
         BSSpringState_ctor_hkFinishLoadedObjectFlag(p, finishing);
 }
 
-// @f4 0x141df26e0
+// @f4 0x141df26e0  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:453
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjectBSSpringState() {
 }
 
-// @f4 0x141df26f0
+// @f4 0x141df26f0  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.h:67
 namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection {
 // src: PC_PDB_2019 0x141df26f0
 class BSSpringState {
@@ -85,13 +85,13 @@ void * BSSpringState::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection
 
-// @f4 0x141df2700
+// @f4 0x141df2700  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.h:27
 void* BSSpringState_operator_new(__int64, void* p)
 {
     return p;
 }
 
-// @f4 0x142b08960
+// @f4 0x142b08960  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:320
 extern const char BSReverseSpineTwistModifier_Default[];
 extern unsigned char BSReverseSpineTwistModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -104,7 +104,7 @@ void init_BSReverseSpineTwistModifierClass()
     hkClass_ctor(BSReverseSpineTwistModifierClass, "BSReverseSpineTwistModifier", hkbModifierClass, 256, 0, 0, 0, 0, BSReverseSpineTwistModifier_Members, 18, BSReverseSpineTwistModifier_Default, 0, 0, 2);
 }
 
-// @f4 0x142b089d0
+// @f4 0x142b089d0  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:362
 extern const void* BSReverseSpineTwistModifierTypeInfo;
 extern const void* BSReverseSpineTwistModifierTypeInfo_m_scopedName;
 extern void (*BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
@@ -128,7 +128,7 @@ void init_BSReverseSpineTwistModifierTypeInfo()
 	BSReverseSpineTwistModifierTypeInfo_m_size = 0x100;
 }
 
-// @f4 0x142b08a30
+// @f4 0x142b08a30  Havok/behavior/custom/classes/reflections/BSReverseSpineTwistModifierReflection.cpp:437
 extern uint8_t       BSSpringStateClass; // src: reasoned
 extern const uint8_t BSSpringStateClass_Members; // src: reasoned
 extern const uint8_t BSSpringState_Default; // src: reasoned

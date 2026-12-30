@@ -24,7 +24,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiBlendInterpolator.h"
 
-// @f4 0x141c121f0
+// @f4 0x141c121f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2492
 namespace ns_NiControllerSequence_LoadBinary {
 class BSFixedString {
 public:
@@ -258,7 +258,7 @@ void NiControllerSequence::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiControllerSequence_LoadBinary
 
-// @f4 0x141c132b0
+// @f4 0x141c132b0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:167
 namespace ns_NiControllerSequence_CreateSequenceFromFile_NiStream {
 class NiRTTI
 {
@@ -399,7 +399,7 @@ void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream,
 }
 }   // namespace ns_NiControllerSequence_CreateSequenceFromFile_NiStream
 
-// @f4 0x141c13420
+// @f4 0x141c13420  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:194
 namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream {
 class NiSearchPath;
 
@@ -634,7 +634,7 @@ bool NiControllerSequence::CreateAllSequencesFromFile(const NiStream& kStream,
 }
 }   // namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream
 
-// @f4 0x141c13520
+// @f4 0x141c13520  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:212
 namespace ns_NiControllerSequence_ConvertOldSequence {
 class BSFixedString {
 public:
@@ -801,7 +801,7 @@ void NiControllerSequence::ConvertOldSequence(NiSequence* pkOldSequence, NiPoint
 }
 }   // namespace ns_NiControllerSequence_ConvertOldSequence
 
-// @f4 0x141c17790
+// @f4 0x141c17790  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1703
 namespace ns_NiControllerSequence_ConvertOldNameControllerPair {
 class BSFixedString {
 public:

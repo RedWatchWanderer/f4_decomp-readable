@@ -16,7 +16,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/BSEventFlag.h"
 
-// @f4 0x141b83b20
+// @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
 namespace ns_BSResource_EnableSignalOnPrefetch {
 // The per-thread "active" markers: a byte flag and a dword counter, at TLS
 // offsets 0x9D8 and 0x9DC.  src: reasoned name
@@ -46,7 +46,7 @@ uint8_t BSResource_EnableSignalOnPrefetch(bool abEnable)
 }
 }   // namespace ns_BSResource_EnableSignalOnPrefetch
 
-// @f4 0x141b84010
+// @f4 0x141b84010  bsresource/BSResourceLooseFiles.cpp:1243
 namespace ns_BSResource_LooseFileLocation_BuildCannonicalNames {
 namespace BSResource {
 
@@ -101,7 +101,7 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 } // namespace BSResource
 }   // namespace ns_BSResource_LooseFileLocation_BuildCannonicalNames
 
-// @f4 0x141b840c0
+// @f4 0x141b840c0  bsresource/BSResourceLooseFiles.cpp:1451
 
 namespace BSResource {
     enum ErrorCode {
@@ -174,7 +174,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::RenameFile(char const* apSo
     }
 }
 
-// @f4 0x141b84210
+// @f4 0x141b84210  bsresource/BSResourceLooseFiles.cpp:1467
 namespace ns_BSResource_LooseFileLocation_DeleteFileA {
 const char* BSFixedString_QString(void* p);
 char BSResource_QPathSeparator();
@@ -219,7 +219,7 @@ int LooseFileLocation::BSResource_LooseFileLocation_DeleteFileA(const char* apSo
 }
 }   // namespace ns_BSResource_LooseFileLocation_DeleteFileA
 
-// @f4 0x141b84300
+// @f4 0x141b84300  bsresource/BSResourceLooseFiles.cpp:1428
 namespace ns_BSResource_LooseFileLocation_ConvertSeparators {
 char BSResource_QPathSeparator();
 
@@ -240,7 +240,7 @@ void BSResource_LooseFileLocation_ConvertSeparators(char* apDest, const char* ap
 }
 }   // namespace ns_BSResource_LooseFileLocation_ConvertSeparators
 
-// @f4 0x141b84350
+// @f4 0x141b84350  bsresource/BSResourceLooseFiles.cpp:1379
 namespace ns_BSResource_LooseFileLocation_DoCreateStream {
 // src: PC_PDB_2019 0x141b84350
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -312,7 +312,7 @@ ErrorCode LooseFileLocation::DoCreateStream(const char* apPath, BSTSmartPointer<
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoCreateStream
 
-// @f4 0x141b84470
+// @f4 0x141b84470  bsresource/BSResourceLooseFiles.cpp:1408
 namespace ns_BSResource_LooseFileLocation_DoCreateAsyncStream {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -415,7 +415,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoCreateAsyncStream(
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoCreateAsyncStream
 
-// @f4 0x141b845a0
+// @f4 0x141b845a0  bsresource/BSResourceLooseFiles.cpp:1482
 namespace ns_BSResource_LooseFileLocation_DoTraversePrefix {
 // src: PC_PDB_2019 0x141b845a0 (BSResource::LooseFileLocation::DoTraversePrefix)
 
@@ -487,7 +487,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoTraversePrefix(const char
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoTraversePrefix
 
-// @f4 0x141b847f0
+// @f4 0x141b847f0  bsresource/BSResourceLooseFiles.cpp:1543
 int BSResource_LooseFileLocation_DoGetInfo_LocationTraverser(void* object, void* a, void* b, void* c);
 
 // src: reasoned; stores the object in *result when BSResource_LooseFileLocation_DoGetInfo_LocationTraverser succeeds (returns 0). Name unknown.
@@ -498,7 +498,7 @@ void BSResource_LooseFileLocation_DoGetInfo_Location(void* object, void* a, void
     }
 }
 
-// @f4 0x141b84820
+// @f4 0x141b84820  bsresource/BSResourceLooseFiles.cpp:1555
 namespace ns_BSResource_LooseFileLocation_DoDelete {
 // src: reasoned name unknown; kept as the placeholder.
 // Builds a path from the object's name plus an entry written by BSResource_TranslatedPath_TranslatePath, then maps the path's kind
@@ -553,7 +553,7 @@ int Folder::BSResource_LooseFileLocation_DoDelete(void* apPath)
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoDelete
 
-// @f4 0x141b84900
+// @f4 0x141b84900  bsresource/BSResourceLooseFiles.cpp:1561
 namespace ns_BSResource_LooseFileLocation_DoGetName {
 struct LooseFileLocation;
 
@@ -571,7 +571,7 @@ void BSResource_LooseFileLocation_DoGetName(LooseFileLocation* apArg1)
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoGetName
 
-// @f4 0x141b84910
+// @f4 0x141b84910  bsresource/BSResourceLooseFiles.cpp:1565
 struct UnknownRecord
 {
     int unk00;
@@ -587,13 +587,13 @@ int BSResource_LooseFileLocation_DoGetMinimumAsyncPacketSize(const UnknownRecord
     return record->unk18;
 }
 
-// @f4 0x141b84920
+// @f4 0x141b84920  bsresource/BSResourceLooseFiles.cpp:1575
 // Does nothing (an empty override or callback).
 void UnitTestBSResourceLooseFiles()
 {
 }
 
-// @f4 0x141b84930
+// @f4 0x141b84930  bsresource/BSResourceLooseFiles.cpp:157
 namespace ns_BSResource_BuildLooseFilePath {
 struct Object;
 
@@ -622,7 +622,7 @@ void BSResource_BuildLooseFilePath(Object* apDest, unsigned int auiLen, unsigned
 }
 }   // namespace ns_BSResource_BuildLooseFilePath
 
-// @f4 0x141b849a0
+// @f4 0x141b849a0  bsresource/BSResourceLooseFiles.cpp:179
 namespace ns_BSResource_PrefetchFromSystemFile {
 uint64_t BSSystemFileStreamer_RequestAt(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BSSystemFileStreamer_Signal();
@@ -644,7 +644,7 @@ void BSResource_PrefetchFromSystemFile(uint64_t arFile, uint64_t arPathID, uint6
 }
 }   // namespace ns_BSResource_PrefetchFromSystemFile
 
-// @f4 0x141b84a00
+// @f4 0x141b84a00  bsresource/BSResourceLooseFiles.cpp:678
 namespace ns_BSResource_LooseFileAsyncChild_ctor_LooseFileAsyncStream {
 // src: PC_PDB_2019 0x141b84a00
 // BSResource::`anonymous namespace'::LooseFileAsyncChild::LooseFileAsyncChild
@@ -721,7 +721,7 @@ LooseFileAsyncChild* BSResource_LooseFileAsyncChild_Ctor(LooseFileAsyncChild* pt
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_ctor_LooseFileAsyncStream
 
-// @f4 0x141b84ac0
+// @f4 0x141b84ac0  bsresource/BSResourceLooseFiles.cpp:690
 namespace ns_BSResource_LooseFileAsyncChild_DoOpen {
 extern "C" void BSSystemFileStreamer_ID_dtor(void* id);
 
@@ -771,7 +771,7 @@ int BSResource_LooseFileAsyncChild_DoOpen(LooseFileAsyncChild* self)
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoOpen
 
-// @f4 0x141b84b30
+// @f4 0x141b84b30  bsresource/BSResourceLooseFiles.cpp:746
 struct AsyncTarget {
     virtual void slot00();
     virtual void slot08();
@@ -792,7 +792,7 @@ void BSResource_LooseFileAsyncChild_DoClose(char* self)
     target->slot10();
 }
 
-// @f4 0x141b84b60
+// @f4 0x141b84b60  bsresource/BSResourceLooseFiles.cpp:702
 namespace ns_BSResource_LooseFileAsyncChild_DoClone {
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
@@ -832,7 +832,7 @@ void BSResource_LooseFileAsyncChild_DoClone(void* apArg1, void* arspResult)
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoClone
 
-// @f4 0x141b84c10
+// @f4 0x141b84c10  bsresource/BSResourceLooseFiles.cpp:712
 namespace ns_BSResource_LooseFileAsyncChild_DoStartRead {
 struct AsyncChildState
 {
@@ -865,7 +865,7 @@ uint32_t LooseFileAsyncChild::DoStartRead(void* apBuffer, uint64_t auiBytes, uin
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoStartRead
 
-// @f4 0x141b84c40
+// @f4 0x141b84c40  bsresource/BSResourceLooseFiles.cpp:718
 namespace ns_BSResource_LooseFileAsyncChild_DoStartPacketAlignedBufferedRead {
 struct Block;
 
@@ -920,7 +920,7 @@ int32_t LooseFileAsyncChild::BSResource_LooseFileAsyncChild_DoStartPacketAligned
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoStartPacketAlignedBufferedRead
 
-// @f4 0x141b84c70
+// @f4 0x141b84c70  bsresource/BSResourceLooseFiles.cpp:725
 // Completion functor whose OVERLAPPED block the file write fills in.  src: RTTI (LooseFileAsyncBase::FunctorType)
 struct AsyncFunctor {
     const void* const* vtable;   // 0x00
@@ -1007,7 +1007,7 @@ uint32_t AsyncChild::BSResource_LooseFileAsyncChild_DoStartWrite(const void* buf
     return 3;
 }
 
-// @f4 0x141b84ce0
+// @f4 0x141b84ce0  bsresource/BSResourceLooseFiles.cpp:730
 namespace ns_BSResource_LooseFileAsyncChild_DoTruncate {
 
 struct LooseFileAsyncStream
@@ -1045,7 +1045,7 @@ uint32_t LooseFileAsyncChild::BSResource_LooseFileAsyncChild_DoTruncate(unsigned
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoTruncate
 
-// @f4 0x141b84d40
+// @f4 0x141b84d40  bsresource/BSResourceLooseFiles.cpp:737
 namespace ns_BSResource_LooseFileAsyncChild_DoWait {
 struct LooseFileAsyncChild;
 
@@ -1064,7 +1064,7 @@ void LooseFileAsyncChild::DoWait()
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoWait
 
-// @f4 0x141b84d50
+// @f4 0x141b84d50  bsresource/BSResourceLooseFiles.cpp:742
 namespace ns_BSResource_LooseFileAsyncChild_DoGetInfo {
 struct LooseFileAsyncStream {
     virtual void a0();
@@ -1082,7 +1082,7 @@ struct LooseFileAsyncChild {
 void LooseFileAsyncChild::DoGetInfo() { m_obj->target(); }
 }   // namespace ns_BSResource_LooseFileAsyncChild_DoGetInfo
 
-// @f4 0x141b84d70
+// @f4 0x141b84d70  bsresource/BSResourceLooseFiles.cpp:1210
 namespace ns_BSResource_TraversePath {
 extern unsigned char str_empty_2[];
 extern unsigned char pcReplaceWith_part[];
@@ -1220,7 +1220,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
 }
 }   // namespace ns_BSResource_TraversePath
 
-// @f4 0x141b84ff0
+// @f4 0x141b84ff0  bsresource/bsresourceasyncstream.h:140
 namespace ns_BSResource_AsyncStream_ctor {
 struct AsyncStream;
 
@@ -1258,7 +1258,7 @@ AsyncStream* BSResource_AsyncStream_ctor(AsyncStream* self, uint32_t auiTotalSiz
 }
 }   // namespace ns_BSResource_AsyncStream_ctor
 
-// @f4 0x141b85140
+// @f4 0x141b85140  bsresource/BSResourceLooseFiles.cpp:523
 namespace ns_BSResource_LooseFileAsyncChild_ctor_BSResourceLooseFiles {
 // src: PC_PDB_2019 0x141b85140 (LooseFileAsyncChild copy constructor in BSResource/BSResourceLooseFiles.cpp)
 
@@ -1406,7 +1406,7 @@ LooseFileAsyncChild::LooseFileAsyncChild(const LooseFileAsyncChild& arRhs)
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_ctor_BSResourceLooseFiles
 
-// @f4 0x141b85220
+// @f4 0x141b85220  bsresource/BSResourceLooseFiles.cpp:571
 namespace ns_BSResource_LooseFileAsyncStream_ctor {
 namespace BSStringPool
 {
@@ -1600,7 +1600,7 @@ LooseFileAsyncStream::LooseFileAsyncStream(const BSFixedString& aPrefix, const B
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_ctor
 
-// @f4 0x141b85350
+// @f4 0x141b85350  bsresource/BSResourceLooseFiles.cpp:827
 namespace ns_BSResource_LooseFileStream_ctor_BSResourceLooseFiles {
 class BSFixedString
 {
@@ -1665,7 +1665,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileStream_ctor_BSResourceLooseFiles
 
-// @f4 0x141b854c0
+// @f4 0x141b854c0  bsresource/BSResourceLooseFiles.cpp:246
 namespace ns_BSResource_LooseFileStreamBase_ctor_BSResourceLooseFiles {
 extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 extern "C" void BSSystemFile_ctor_BSSystemFile_Win32(void* dst);
@@ -1688,7 +1688,7 @@ extern "C" LooseFileStreamBase* BSResource_LooseFileStreamBase_ctor_BSResourceLo
 }
 }   // namespace ns_BSResource_LooseFileStreamBase_ctor_BSResourceLooseFiles
 
-// @f4 0x141b85510
+// @f4 0x141b85510  bsresource/BSResourceLooseFiles.cpp:235
 namespace ns_BSResource_LooseFileStreamBase_ctor_BSFixedString {
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 extern "C" void BSSystemFile_ctor_BSSystemFile_Win32(void* self);
@@ -1713,7 +1713,7 @@ extern "C" LooseFileStreamBase* BSResource_LooseFileStreamBase_ctor_BSFixedStrin
 }
 }   // namespace ns_BSResource_LooseFileStreamBase_ctor_BSFixedString
 
-// @f4 0x141b85570
+// @f4 0x141b85570  bsresource/BSResourceLooseFiles.cpp:132
 namespace ns_BSResource_TranslatedPath_ctor_BSFixedString {
 struct PathString;
 
@@ -1739,7 +1739,7 @@ TranslatedPath* BSResource_TranslatedPath_ctor_BSFixedString(TranslatedPath* sel
 }
 }   // namespace ns_BSResource_TranslatedPath_ctor_BSFixedString
 
-// @f4 0x141b85600
+// @f4 0x141b85600  bsresource/BSResourceLooseFiles.cpp:125
 namespace ns_BSResource_TranslatedPath_ctor_BSResourceLooseFiles {
 uint64_t BSResource_TranslatedPath_TranslatePath(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1752,7 +1752,7 @@ uint64_t BSResource_TranslatedPath_ctor_BSResourceLooseFiles(uint64_t self, uint
 }
 }   // namespace ns_BSResource_TranslatedPath_ctor_BSResourceLooseFiles
 
-// @f4 0x141b85680
+// @f4 0x141b85680  bsresource/bsresourcestream.h:270
 void BSSystemFileStreamer_ID_dtor(void*);
 void BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush(void*);
 
@@ -1795,7 +1795,7 @@ void BSResource_LooseFileAsyncBase_dtor(LooseFileAsyncBase* apThis)
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_dtor
 
-// @f4 0x141b856f0
+// @f4 0x141b856f0  bsresource/BSResourceLooseFiles.cpp:517
 namespace ns_BSResource_LooseFileAsyncChild_dtor {
 // src: PC_PDB_2019
 class BSSystemFileAsyncFunctor
@@ -1929,7 +1929,7 @@ LooseFileAsyncChild::~LooseFileAsyncChild() throw()
 }
 }   // namespace ns_BSResource_LooseFileAsyncChild_dtor
 
-// @f4 0x141b85780
+// @f4 0x141b85780  bsresource/BSResourceLooseFiles.cpp:573
 namespace ns_BSResource_LooseFileAsyncStream_dtor {
 namespace BSStringPool
 {
@@ -2049,7 +2049,7 @@ LooseFileAsyncStream::~LooseFileAsyncStream()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_dtor
 
-// @f4 0x141b85950
+// @f4 0x141b85950  bsresource/BSResourceLooseFiles.cpp:351
 // mov qword ptr [rcx + 0x30], r8. // src: reasoned name
 
 void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a2, void* a3, void* a4)
@@ -2057,7 +2057,7 @@ void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a
     *(void**)((char*)self + 0x30) = a3;
 }
 
-// @f4 0x141b85960
+// @f4 0x141b85960  bsresource/bsresourcelocation.h:522
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2186,7 +2186,7 @@ void* BSResource_LooseFileStream_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSResource_LooseFileStream_scalar_deleting_dtor
 
-// @f4 0x141b85b80
+// @f4 0x141b85b80  bsresource/BSResourceLooseFiles.cpp:316
 namespace ns_BSResource_LooseFileStreamBase_CloseFile {
 struct Localm18;
 struct LooseFileStreamBase;
@@ -2216,7 +2216,7 @@ void LooseFileStreamBase::CloseFile()
 }
 }   // namespace ns_BSResource_LooseFileStreamBase_CloseFile
 
-// @f4 0x141b85cd0
+// @f4 0x141b85cd0  bsresource/BSResourceLooseFiles.cpp:867
 namespace ns_BSResource_LooseFileStream_DestroyBuffer {
 extern "C" {
     extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2272,7 +2272,7 @@ void BSResource_LooseFileStream_DestroyBuffer(LooseFileStream* arStream)
 }
 }   // namespace ns_BSResource_LooseFileStream_DestroyBuffer
 
-// @f4 0x141b85da0
+// @f4 0x141b85da0  bsresource/BSResourceLooseFiles.cpp:614
 namespace ns_BSResource_LooseFileAsyncStream_DoClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2307,7 +2307,7 @@ void BSResource_LooseFileAsyncStream_DoClone(void* source, void* arspResult)
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoClone
 
-// @f4 0x141b85e50
+// @f4 0x141b85e50  bsresource/BSResourceLooseFiles.cpp:888
 namespace ns_BSResource_LooseFileStream_DoClone {
 // BSResource::`anonymous namespace'::LooseFileStream::DoClone
 // src: PC_PDB_2019 0x141b85e50
@@ -2377,7 +2377,7 @@ void LooseFileStream::DoClone(BSTSmartPointer<Stream>& arspResult) const
 }
 }   // namespace ns_BSResource_LooseFileStream_DoClone
 
-// @f4 0x141b85f00
+// @f4 0x141b85f00  bsresource/BSResourceLooseFiles.cpp:664
 namespace ns_BSResource_LooseFileAsyncStream_DoClose {
 
 struct LooseFileAsyncStream
@@ -2410,7 +2410,7 @@ void LooseFileAsyncStream::BSResource_LooseFileAsyncStream_DoClose()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoClose
 
-// @f4 0x141b85f40
+// @f4 0x141b85f40  bsresource/BSResourceLooseFiles.cpp:1161
 namespace ns_BSResource_LooseFileStream_DoClose {
 extern "C" void BSResource_LooseFileStream_DestroyBuffer(void* self);
 extern "C" void* BSSystemFile_ctor_BSSystemFile_Win32(void* self);
@@ -2427,7 +2427,7 @@ extern "C" void BSResource_LooseFileStream_DoClose(void* self)
 }
 }   // namespace ns_BSResource_LooseFileStream_DoClose
 
-// @f4 0x141b85f80
+// @f4 0x141b85f80  bsresource/BSResourceLooseFiles.cpp:902
 __int64 BSFixedString_QString(__int64);
 __int64 BSResource_LooseFileLocation_CreateAsyncStreamFromNames(__int64, __int64, __int64, __int64, __int64, unsigned char);
 
@@ -2443,7 +2443,7 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
     return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(value7, string2, string, value, value5, flag);
 }
 
-// @f4 0x141b85ff0
+// @f4 0x141b85ff0  bsresource/BSResourceLooseFiles.cpp:660
 namespace ns_BSResource_LooseFileAsyncStream_DoGetInfo {
 struct LooseFileAsyncStream;
 
@@ -2462,7 +2462,7 @@ void LooseFileAsyncStream::DoGetInfo()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoGetInfo
 
-// @f4 0x141b86000
+// @f4 0x141b86000  bsresource/BSResourceLooseFiles.cpp:1183
 namespace ns_BSResource_LooseFileStream_DoGetInfo {
 struct LooseFileStream;
 
@@ -2481,7 +2481,7 @@ void LooseFileStream::DoGetInfo()
 }
 }   // namespace ns_BSResource_LooseFileStream_DoGetInfo
 
-// @f4 0x141b86010
+// @f4 0x141b86010  bsresource/BSResourceLooseFiles.cpp:1187
 namespace ns_BSResource_LooseFileStream_DoGetKey {
 namespace BSResource {
 
@@ -2513,7 +2513,7 @@ uint64_t LooseFileStream::DoGetKey()
 }
 }   // namespace ns_BSResource_LooseFileStream_DoGetKey
 
-// @f4 0x141b86020
+// @f4 0x141b86020  bsresource/BSResourceLooseFiles.cpp:1167
 namespace ns_BSResource_LooseFileStream_DoGetName {
 struct OwnerState;
 
@@ -2546,7 +2546,7 @@ bool LooseFileStream::DoGetName(BSFixedString& arResult)
 }
 }   // namespace ns_BSResource_LooseFileStream_DoGetName
 
-// @f4 0x141b86150
+// @f4 0x141b86150  bsresource/BSResourceLooseFiles.cpp:914
 namespace ns_BSResource_LooseFileStream_DoOpen {
 struct LooseFileStreamBase {
     uint8_t unk00[0x18];
@@ -2626,7 +2626,7 @@ uint32_t LooseFileStream::DoOpen()
 }
 }   // namespace ns_BSResource_LooseFileStream_DoOpen
 
-// @f4 0x141b86250
+// @f4 0x141b86250  bsresource/BSResourceLooseFiles.cpp:636
 namespace ns_BSResource_LooseFileAsyncStream_DoPrefetchAt {
 // The base object with the byte flag at .tls+0x9d8.  src: reasoned name
 struct LooseFileAsyncStream {
@@ -2666,7 +2666,7 @@ int32_t ReadAsync(LooseFileAsyncStream* self, void* auiBytes, void* auiPos,
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoPrefetchAt
 
-// @f4 0x141b862c0
+// @f4 0x141b862c0  bsresource/BSResourceLooseFiles.cpp:1112
 namespace ns_BSResource_LooseFileStream_DoPrefetchAt {
 uint64_t BSSystemFileStreamer_RequestAt(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BSSystemFileStreamer_Signal();
@@ -2689,7 +2689,7 @@ uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t self, uint64_t auiByte
 }
 }   // namespace ns_BSResource_LooseFileStream_DoPrefetchAt
 
-// @f4 0x141b86330
+// @f4 0x141b86330  bsresource/BSResourceLooseFiles.cpp:1190
 namespace ns_BSResource_LooseFileStream_DoQTaggedPrioritizedReadSupported {
 void BSSystemFileStreamer_ID_dtor(int* value);
 
@@ -2709,7 +2709,7 @@ bool LooseFileStream::DoQTaggedPrioritizedReadSupported() const
 }
 }   // namespace ns_BSResource_LooseFileStream_DoQTaggedPrioritizedReadSupported
 
-// @f4 0x141b86360
+// @f4 0x141b86360  bsresource/BSResourceLooseFiles.cpp:963
 namespace ns_BSResource_LooseFileStream_DoRead {
 namespace BSResource { namespace { class LooseFileStream; } }
 
@@ -2807,7 +2807,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
 }
 }   // namespace ns_BSResource_LooseFileStream_DoRead
 
-// @f4 0x141b864a0
+// @f4 0x141b864a0  bsresource/BSResourceLooseFiles.cpp:992
 namespace ns_BSResource_LooseFileStream_DoReadAt {
 class BSStringPool { public: class Entry; };
 namespace BSResource { namespace { class LooseFileStream; } }
@@ -2910,7 +2910,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoReadAt(void* apBuffer, uint
 }
 }   // namespace ns_BSResource_LooseFileStream_DoReadAt
 
-// @f4 0x141b865e0
+// @f4 0x141b865e0  bsresource/BSResourceLooseFiles.cpp:1026
 namespace ns_BSResource_LooseFileStream_DoSeek {
 namespace BSSystemFileStreamer {
     struct ID {
@@ -3014,7 +3014,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoSeek(int64_t aiOffset, Seek
 }
 }   // namespace ns_BSResource_LooseFileStream_DoSeek
 
-// @f4 0x141b86720
+// @f4 0x141b86720  bsresource/BSResourceLooseFiles.cpp:1150
 namespace ns_BSResource_LooseFileStream_DoSetEndOfStream {
 // src: PC_PDB_2019 0x141b86720
 
@@ -3150,7 +3150,7 @@ ErrorCode LooseFileStream::DoSetEndOfStream()
 }
 }   // namespace ns_BSResource_LooseFileStream_DoSetEndOfStream
 
-// @f4 0x141b867a0
+// @f4 0x141b867a0  bsresource/BSResourceLooseFiles.cpp:630
 namespace ns_BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead {
 struct ReadRequest;
 struct ReadCompletion
@@ -3189,7 +3189,7 @@ uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(ReadRequest* apB
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead
 
-// @f4 0x141b867d0
+// @f4 0x141b867d0  bsresource/BSResourceLooseFiles.cpp:624
 namespace ns_BSResource_LooseFileAsyncStream_DoStartRead {
 struct BSSystemFile;
 
@@ -3219,7 +3219,7 @@ uint32_t LooseFileAsyncStream::BSResource_LooseFileAsyncStream_DoStartRead(void*
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoStartRead
 
-// @f4 0x141b867f0
+// @f4 0x141b867f0  bsresource/BSResourceLooseFiles.cpp:1124
 struct Part28_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead { void* a; void* b; };
 struct Part38_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead { void* a; };
 
@@ -3247,7 +3247,7 @@ uint32_t Holder_BSResource_LooseFileStream_DoStartTaggedPrioritizedRead::BSResou
     return result;
 }
 
-// @f4 0x141b86870
+// @f4 0x141b86870  bsresource/BSResourceLooseFiles.cpp:643
 namespace ns_BSResource_LooseFileAsyncStream_DoStartWrite {
 struct Inner
 {
@@ -3290,7 +3290,7 @@ uint32_t LooseFileAsyncStream::DoStartWrite(void* apBuffer, void* auiBytes, void
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoStartWrite
 
-// @f4 0x141b868d0
+// @f4 0x141b868d0  bsresource/BSResourceLooseFiles.cpp:648
 namespace ns_BSResource_LooseFileAsyncStream_DoTruncate {
 
 // The object being re-evaluated.  src: reasoned name
@@ -3326,7 +3326,7 @@ uint32_t LooseFileAsyncStream::DoTruncate()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoTruncate
 
-// @f4 0x141b86920
+// @f4 0x141b86920  bsresource/BSResourceLooseFiles.cpp:655
 namespace ns_BSResource_LooseFileAsyncStream_DoWait {
 struct LooseFileAsyncStream;
 
@@ -3345,7 +3345,7 @@ void LooseFileAsyncStream::DoWait()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoWait
 
-// @f4 0x141b86930
+// @f4 0x141b86930  bsresource/BSResourceLooseFiles.cpp:1137
 extern "C" bool BSSystemFileStreamer_QEnabled(void* self);
 extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* self, uint32_t a, bool b, void* c);
 
@@ -3358,7 +3358,7 @@ extern "C" uint32_t BSResource_LooseFileStream_DoWaitTags(void* self, void* a, u
     return 8;
 }
 
-// @f4 0x141b86990
+// @f4 0x141b86990  bsresource/BSResourceLooseFiles.cpp:1091
 namespace ns_BSResource_LooseFileStream_DoWrite {
 struct LooseFileStream
 {
@@ -3417,7 +3417,7 @@ uint32_t LooseFileStream::DoWrite(const void* apBuffer, uint64_t auiBytes, unsig
 }
 }   // namespace ns_BSResource_LooseFileStream_DoWrite
 
-// @f4 0x141b86a30
+// @f4 0x141b86a30  bsresource/bsresourcestream.h:430
 namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Fill {
 class BSSystemFile
 {
@@ -3525,7 +3525,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResource::LooseFileSBTraits>::F
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Fill
 
-// @f4 0x141b86b10
+// @f4 0x141b86b10  bsresource/bsresourcestream.h:206
 namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush {
 // src: PC_PDB_2019 0x141b86b10
 
@@ -3668,7 +3668,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::Flush()
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush
 
-// @f4 0x141b86de0
+// @f4 0x141b86de0  bsresource/bsresourcestream.h:287
 namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtRead {
 namespace BSResource {
     namespace { struct LooseFileSBTraits; }
@@ -3767,7 +3767,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::LockAtRead(void*& apBuffer, uint64_t&
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtRead
 
-// @f4 0x141b86f80
+// @f4 0x141b86f80  bsresource/bsresourcestream.h:355
 namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite {
 typedef unsigned __int64 FilePosition;
 struct BSSystemFile {
@@ -3871,7 +3871,7 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite
 
-// @f4 0x141b87220
+// @f4 0x141b87220  bsresource/BSResourceLooseFiles.cpp:224
 namespace ns_BSResource_LooseFileSBTraits_MovePosition {
 
 uint32_t BSSystemFile_DoSeek(BSSystemFile* object, void* source, uint32_t flag, void* context);
@@ -3897,7 +3897,7 @@ uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile& arStream, void*
 }
 }   // namespace ns_BSResource_LooseFileSBTraits_MovePosition
 
-// @f4 0x141b87410
+// @f4 0x141b87410  bsresource/BSResourceLooseFiles.cpp:434
 namespace ns_BSResource_LooseFileAsyncBase_PrefetchAt {
 struct RequestQueue;
 struct RequestContext;
@@ -3938,7 +3938,7 @@ uint32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_PrefetchAt(RequestSou
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_PrefetchAt
 
-// @f4 0x141b874f0
+// @f4 0x141b874f0  bsresource/BSResourceLooseFiles.cpp:755
 namespace ns_BSResource_LooseFileStream_QUsingFileStreamer {
 struct LooseFileStream
 {
@@ -3958,7 +3958,7 @@ bool LooseFileStream::QUsingFileStreamer()
 }
 }   // namespace ns_BSResource_LooseFileStream_QUsingFileStreamer
 
-// @f4 0x141b87530
+// @f4 0x141b87530  bsresource/BSResourceLooseFiles.cpp:208
 namespace ns_BSResource_LooseFileSBTraits_Read {
 
 uint32_t BSSystemFile_DoRead();
@@ -3984,7 +3984,7 @@ uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream)
 }
 }   // namespace ns_BSResource_LooseFileSBTraits_Read
 
-// @f4 0x141b87580
+// @f4 0x141b87580  bsresource/bsresourcestream.h:462
 namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_ReadAt {
 namespace BSSystemFileStreamer {
 struct ID {
@@ -4126,7 +4126,7 @@ ErrorCode StreamBuffer<LooseFileSBTraits>::ReadAt(void* apBuffer, uint64_t auiPo
 }
 }   // namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_ReadAt
 
-// @f4 0x141b87910
+// @f4 0x141b87910  bssystem/BSSystemFile.h:135
 extern "C" {
 
     int32_t BSSystemFile_DoSetEndOfFile();
@@ -4142,7 +4142,7 @@ void BSSystemFile_SetEndOfFile(int32_t* out_val) {
     out_val[0] |= result;
 }
 
-// @f4 0x141b87930
+// @f4 0x141b87930  bsresource/BSResourceLooseFiles.cpp:401
 namespace ns_BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead {
 // src: PC_PDB_2019 0x141b87930 (LooseFileAsyncBase::StartPacketAlignedBufferedRead in BSResource/BSResourceLooseFiles.cpp)
 
@@ -4218,7 +4218,7 @@ ErrorCode LooseFileAsyncBase::StartPacketAlignedBufferedRead(AsyncStream::Packet
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead
 
-// @f4 0x141b879c0
+// @f4 0x141b879c0  bsresource/BSResourceLooseFiles.cpp:381
 namespace ns_BSResource_LooseFileAsyncBase_StartRead {
 // src: PC_PDB_2019 0x141b879c0 (BSResource/BSResourceLooseFiles.cpp)
 
@@ -4339,7 +4339,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_StartRead
 
-// @f4 0x141b87a90
+// @f4 0x141b87a90  bsresource/BSResourceLooseFiles.cpp:445
 namespace ns_BSResource_LooseFileAsyncBase_StartWrite {
 uint32_t BSSystemFile_DoWriteAsync(uint32_t* state, void* a, void* b, void* c, void* owner);
 
@@ -4374,7 +4374,7 @@ int32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_StartWrite(void* apBuf
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_StartWrite
 
-// @f4 0x141b87af0
+// @f4 0x141b87af0  bsresource/BSResourceLooseFiles.cpp:93
 extern "C" char BSResource_QPathSeparator();
 
 void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const char** outStart, const char** outEnd)
@@ -4397,7 +4397,7 @@ void BSResource_TranslatedPath_TranslatePath(const char* src, char* dst, const c
     *outEnd = cur;
 }
 
-// @f4 0x141b87b70
+// @f4 0x141b87b70  bssystem/BSSystemFile.h:148
 extern "C" {
 
     int32_t BSSystemFile_DoTruncate();
@@ -4413,7 +4413,7 @@ void BSSystemFile_Truncate(int32_t* out_val) {
     out_val[0] |= result;
 }
 
-// @f4 0x141b87b90
+// @f4 0x141b87b90  bsresource/BSResourceLooseFiles.cpp:451
 namespace ns_BSResource_LooseFileAsyncBase_Truncate {
 // BSResource_LooseFileAsyncBase_Truncate: 78 bytes.
 // src: PC_PDB_2019 0x141b87b90
@@ -4490,7 +4490,7 @@ BSResource::ErrorCode BSResource::LooseFileDetail::LooseFileAsyncBase::Truncate(
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_Truncate
 
-// @f4 0x141b87c20
+// @f4 0x141b87c20  bsresource/BSResourceLooseFiles.cpp:343
 uint64_t BSSystemFileAsyncFunctor_Wait(uint64_t, uint32_t);
 
 uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t auiTransferred, uint64_t abBlock)
@@ -4505,7 +4505,7 @@ uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t 
     return callResult1;
 }
 
-// @f4 0x141b87c70
+// @f4 0x141b87c70  bsresource/BSResourceLooseFiles.cpp:459
 namespace ns_BSResource_LooseFileAsyncBase_WaitOperation {
 // src: PC_PDB_2019 0x141b87c70 (LooseFileAsyncBase::WaitOperation in BSResource/BSResourceLooseFiles.cpp)
 
@@ -4638,7 +4638,7 @@ ErrorCode LooseFileAsyncBase::WaitOperation(unsigned __int64& auiTransferred, bo
 }
 }   // namespace ns_BSResource_LooseFileAsyncBase_WaitOperation
 
-// @f4 0x141b87d50
+// @f4 0x141b87d50  bsresource/BSResourceLooseFiles.cpp:221
 namespace ns_BSResource_LooseFileSBTraits_Write {
 uint32_t BSSystemFile_DoWrite(uint32_t* state);
 

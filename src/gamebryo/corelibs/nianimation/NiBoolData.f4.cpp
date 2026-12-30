@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 
-// @f4 0x141c33810
+// @f4 0x141c33810  gamebryo/corelibs/nianimation/NiBoolData.cpp:24
 namespace ns_NiBoolData_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

@@ -10,12 +10,12 @@
 #include "types/hkImage.h"
 #include "types/hkMeshTexture.h"
 
-// @f4 0x141f5d3f0
+// @f4 0x141f5d3f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:114
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshTexture_Sampler_sample() {
 }
 
-// @f4 0x141f5d400
+// @f4 0x141f5d400  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:123
 namespace ns_hkMemoryMeshTexture_Sampler_getImage {
 // src: PC_PDB_2019 0x141f5d400
 // hkMemoryMeshTexture::Sampler::getImage
@@ -73,7 +73,7 @@ hkImage* hkMemoryMeshTexture::Sampler::getImage(int mipLevel) const
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_getImage
 
-// @f4 0x141f5d420
+// @f4 0x141f5d420  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:108
 extern uint8_t hkMemoryMeshTexture_Sampler_vftable[];
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkMeshTexture_Sampler_ctor(void);
@@ -86,7 +86,7 @@ uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *self,uint64_t imgFilename)
   return self;
 }
 
-// @f4 0x141f5d4b0
+// @f4 0x141f5d4b0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:25
 namespace ns_hkMemoryMeshTexture_getData {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -118,7 +118,7 @@ void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* object, unsigned char*& da
 }
 }   // namespace ns_hkMemoryMeshTexture_getData
 
-// @f4 0x141f5d4d0
+// @f4 0x141f5d4d0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:32
 namespace ns_hkMemoryMeshTexture_setData {
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -175,13 +175,13 @@ void hkMemoryMeshTexture::setData(unsigned char* data, int size, Format format)
 }
 }   // namespace ns_hkMemoryMeshTexture_setData
 
-// @f4 0x141f5d570
+// @f4 0x141f5d570  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:48
 namespace ns_hkMemoryMeshTexture_getFormat {
 struct hkMemoryMeshTexture { char pad[40]; signed char f; int hkMemoryMeshTexture_getFormat(); };
 int hkMemoryMeshTexture::hkMemoryMeshTexture_getFormat() { return f; }
 }   // namespace ns_hkMemoryMeshTexture_getFormat
 
-// @f4 0x141f5d580
+// @f4 0x141f5d580  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:53
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -193,7 +193,7 @@ uint64_t hkMemoryMeshTexture_getFilename(UnkObject* obj)
     return obj->unk10 & ~(uint64_t)1;
 }
 
-// @f4 0x141f5d590
+// @f4 0x141f5d590  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:58
 namespace ns_hkMemoryMeshTexture_setFilename {
 struct hkMemoryMeshTexture;
 
@@ -211,7 +211,7 @@ void hkMemoryMeshTexture_setFilename(hkMemoryMeshTexture* apArg1)
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilename
 
-// @f4 0x141f5d5a0
+// @f4 0x141f5d5a0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:63
 namespace ns_hkMemoryMeshTexture_getHasMipMaps {
 struct hkMemoryMeshTexture;
 
@@ -228,7 +228,7 @@ bool hkMemoryMeshTexture_getHasMipMaps(const hkMemoryMeshTexture* apArg1)
 }
 }   // namespace ns_hkMemoryMeshTexture_getHasMipMaps
 
-// @f4 0x141f5d5b0
+// @f4 0x141f5d5b0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:68
 namespace ns_hkMemoryMeshTexture_setHasMipMaps {
 struct hkMemoryMeshTexture
 {
@@ -242,13 +242,13 @@ void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool hasMipMaps)
 }
 }   // namespace ns_hkMemoryMeshTexture_setHasMipMaps
 
-// @f4 0x141f5d5c0
+// @f4 0x141f5d5c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:73
 namespace ns_hkMemoryMeshTexture_getFilterMode {
 struct hkMemoryMeshTexture { char pad[42]; signed char f; int hkMemoryMeshTexture_getFilterMode(); };
 int hkMemoryMeshTexture::hkMemoryMeshTexture_getFilterMode() { return f; }
 }   // namespace ns_hkMemoryMeshTexture_getFilterMode
 
-// @f4 0x141f5d5d0
+// @f4 0x141f5d5d0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:78
 namespace ns_hkMemoryMeshTexture_setFilterMode {
 struct hkMemoryMeshTexture
 {
@@ -262,7 +262,7 @@ void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char filterMode)
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 
-// @f4 0x141f5d5e0
+// @f4 0x141f5d5e0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:83
 struct Record
 {
     unsigned __int64 unk00;
@@ -279,7 +279,7 @@ int hkMemoryMeshTexture_getUsageHint(const Record* record)
     return record->value;
 }
 
-// @f4 0x141f5d5f0
+// @f4 0x141f5d5f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:88
 namespace ns_hkMemoryMeshTexture_setUsageHint {
 struct hkMemoryMeshTexture
 {
@@ -293,7 +293,7 @@ void hkMemoryMeshTexture_setUsageHint(hkMemoryMeshTexture* p, char hint)
 }
 }   // namespace ns_hkMemoryMeshTexture_setUsageHint
 
-// @f4 0x141f5d600
+// @f4 0x141f5d600  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:93
 // src: PC_PDB_2019 0x141f5d600
 class hkMemoryMeshTexture {
 public:
@@ -305,7 +305,7 @@ int hkMemoryMeshTexture::getTextureCoordChannel() const
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x2c);
 }
 
-// @f4 0x141f5d610
+// @f4 0x141f5d610  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:98
 namespace ns_hkMemoryMeshTexture_setTextureCoordChannel {
 // src: PC_PDB_2019 0x141f5d610
 class hkMemoryMeshTexture {
@@ -319,7 +319,7 @@ void hkMemoryMeshTexture::setTextureCoordChannel(int channelIndex)
 }
 }   // namespace ns_hkMemoryMeshTexture_setTextureCoordChannel
 
-// @f4 0x141f5d620
+// @f4 0x141f5d620  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:132
 namespace ns_hkMemoryMeshTexture_createSampler {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -340,7 +340,7 @@ void hkMemoryMeshTexture_createSampler(int64_t self)
 }
 }   // namespace ns_hkMemoryMeshTexture_createSampler
 
-// @f4 0x141f5d670
+// @f4 0x141f5d670  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:140
 namespace ns_hkMemoryMeshTexture_equals {
 // src: PC_PDB_2019 0x141f5d670 (hkMemoryMeshTexture::equals)
 
@@ -414,7 +414,7 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 }
 }   // namespace ns_hkMemoryMeshTexture_equals
 
-// @f4 0x141f5d770
+// @f4 0x141f5d770  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:166
 extern unsigned char hkMemoryMeshTextureClass[];
 
 void* hkMemoryMeshTexture_getClassType()
@@ -422,7 +422,7 @@ void* hkMemoryMeshTexture_getClassType()
     return hkMemoryMeshTextureClass;
 }
 
-// @f4 0x141f5d780
+// @f4 0x141f5d780  Havok/common/base/container/array/hkArrayUtil.inl:43
 void hkArrayUtil_constructWithArray_unsigned_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
@@ -440,7 +440,7 @@ void hkArrayUtil_constructWithArray_unsigned_char(uint8_t *t,int n,int64_t tcopy
   return;
 }
 
-// @f4 0x141f5d7b0
+// @f4 0x141f5d7b0  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor {
 // src: PC_PDB_2019 0x141f5d7b0
 
@@ -454,21 +454,21 @@ namespace hkMeshTexture {
 template struct hkEnum<hkMeshTexture::TextureUsageType, signed char>;
 }   // namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor
 
-// @f4 0x141f5d7c0
+// @f4 0x141f5d7c0  Havok/common/base/types/hkBaseTypes.h:753
 unsigned char* hkEnum_hkMeshTexture_Format_signed_char_ctor(unsigned char* destination, unsigned char value)
 {
     *destination = value;
     return destination;
 }
 
-// @f4 0x141f5d7d0
+// @f4 0x141f5d7d0  Havok/common/base/types/hkBaseTypes.h:753
 unsigned char* hkEnum_hkMeshTexture_TextureUsageType_signed_char_ctor(unsigned char* destination, unsigned char value)
 {
     *destination = value;
     return destination;
 }
 
-// @f4 0x141f5d7e0
+// @f4 0x141f5d7e0  Havok/common/geometryutilities/mesh/hkMeshTexture.h:72
 namespace ns_hkMeshTexture_ctor {
 struct hkMeshTexture;
 
@@ -510,7 +510,7 @@ void* hkMemoryMeshTexture_Sampler_dtor(Sampler* apArg1)
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_dtor
 
-// @f4 0x141f5d840
+// @f4 0x141f5d840  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:27
 namespace ns_hkMemoryMeshTexture_Sampler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -540,7 +540,7 @@ void hkMemoryMeshTexture_Sampler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_operator_new
 
-// @f4 0x141f5d870
+// @f4 0x141f5d870  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -609,7 +609,7 @@ void* hkMemoryMeshTexture::Sampler::hkMemoryMeshTexture_Sampler_scalar_deleting_
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_scalar_deleting_dtor
 
-// @f4 0x141f5d9c0
+// @f4 0x141f5d9c0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_unsigned_char_append {
 
 

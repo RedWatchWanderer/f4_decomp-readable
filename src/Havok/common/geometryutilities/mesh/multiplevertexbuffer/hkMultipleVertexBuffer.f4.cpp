@@ -8,7 +8,7 @@
 #include "types/hkClass.h"
 #include "types/hkMeshVertexBuffer.h"
 
-// @f4 0x141f5f610
+// @f4 0x141f5f610  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.cpp:40
 namespace ns_hkMultipleVertexBuffer_ctor {
 struct hkContainerHeapAllocator
 {
@@ -189,7 +189,7 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(const hkMultipleVertexBuffer& rhs
 }
 }   // namespace ns_hkMultipleVertexBuffer_ctor
 
-// @f4 0x141f5fa20
+// @f4 0x141f5fa20  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.cpp:63
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -226,7 +226,7 @@ hkMeshVertexBuffer* hkMultipleVertexBuffer::clone()
     return this;
 }
 
-// @f4 0x141f60120
+// @f4 0x141f60120  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.cpp:171
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSort")
 namespace ns_hkMultipleVertexBuffer_lockElements {

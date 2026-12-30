@@ -7,7 +7,7 @@
 #include "types/hclShape.h"
 
 class hkVector4f;
-// @f4 0x141f8e660
+// @f4 0x141f8e660  Havok/cloth/cloth/collide/shape/taperedcapsule/hclTaperedCapsuleShape.cpp:192
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

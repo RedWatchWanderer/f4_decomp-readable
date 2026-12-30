@@ -22,7 +22,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x14063b220
+// @f4 0x14063b220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpecificItemCollector_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -36,7 +36,7 @@ bool SpecificItemCollector_lambda_3917b636_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_SpecificItemCollector_lambda_3917b636_operator_call
 
-// @f4 0x14063b270
+// @f4 0x14063b270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpecificItemCollector_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -64,7 +64,7 @@ bool SpecificItemCollector_lambda_4b841932_operator_call(void* unused, Record** 
 }
 }   // namespace ns_SpecificItemCollector_lambda_4b841932_operator_call
 
-// @f4 0x14063b2c0
+// @f4 0x14063b2c0  shared/havok/SpecificItemCollector.cpp:28
 namespace ns_SpecificItemCollector_ctor_Actor {
 
 struct SpecificItemCollector
@@ -151,7 +151,7 @@ void* SpecificItemCollector_ctor(SpecificItemCollector* apThis, Actor* apMob)
 }
 }   // namespace ns_SpecificItemCollector_ctor_Actor
 
-// @f4 0x14063b3e0
+// @f4 0x14063b3e0  shared/havok/SpecificItemCollector.cpp:38
 namespace ns_SpecificItemCollector_addHit {
 
 struct hknpCollisionResult {
@@ -233,7 +233,7 @@ void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
 }
 }   // namespace ns_SpecificItemCollector_addHit
 
-// @f4 0x14063b420
+// @f4 0x14063b420  shared/havok/SpecificItemCollector.cpp:62
 struct Object;
 struct Arg1;
 
@@ -256,7 +256,7 @@ void SpecificItemCollector_Init(Object* apThis, Arg1* apArg1)
 	apThis->u90 = v0;
 }
 
-// @f4 0x14063b440
+// @f4 0x14063b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpecificItemCollector_lambda_44d31f6a_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -264,7 +264,7 @@ unsigned int* SpecificItemCollector_lambda_44d31f6a_ctor(unsigned int* self, con
     return self;
 }
 
-// @f4 0x14063b450
+// @f4 0x14063b450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpecificItemCollector_lambda_44d31f6a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -280,7 +280,7 @@ bool SpecificItemCollector_lambda_44d31f6a_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_SpecificItemCollector_lambda_44d31f6a_operator_call
 
-// @f4 0x14063b4d0
+// @f4 0x14063b4d0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -292,7 +292,7 @@ bool SpecificItemCollector_lambda_8eededc2_operator_call(uint32_t* key, uint64_t
     return false;
 }
 
-// @f4 0x14063b560
+// @f4 0x14063b560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpecificItemCollector_lambda_f164c41f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -304,7 +304,7 @@ bool SpecificItemCollector_lambda_f164c41f_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_SpecificItemCollector_lambda_f164c41f_operator_call
 
-// @f4 0x14063b580
+// @f4 0x14063b580  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -316,7 +316,7 @@ bool SpecificItemCollector_lambda_f164c41f_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14063b5d0
+// @f4 0x14063b5d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpecificItemCollector_lambda_133fb9ab_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -344,7 +344,7 @@ bool SpecificItemCollector_lambda_133fb9ab_operator_call(void* unused, Record** 
 }
 }   // namespace ns_SpecificItemCollector_lambda_133fb9ab_operator_call
 
-// @f4 0x14063b620
+// @f4 0x14063b620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpecificItemCollector_lambda_133fb9ab_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -397,7 +397,7 @@ void* SpecificItemCollector_scalar_deleting_dtor(hkBaseObject* self, unsigned in
 }
 }   // namespace ns_SpecificItemCollector_scalar_deleting_dtor
 
-// @f4 0x1429d9a40
+// @f4 0x1429d9a40  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector();
 int atexit_atonexit(void (*callback)());
@@ -415,7 +415,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Specif
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpecificItemCollector);
 }
 
-// @f4 0x1429d9a70
+// @f4 0x1429d9a70  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -423,7 +423,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9a80
+// @f4 0x1429d9a80  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector;
 void* atexit_atonexit(void*);
 
@@ -431,7 +431,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItem
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpecificItemCollector);
 }
 
-// @f4 0x1429d9a90
+// @f4 0x1429d9a90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector;
 void* atexit_atonexit(void*);
@@ -441,7 +441,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpecificItemCollector
 
-// @f4 0x1429d9aa0
+// @f4 0x1429d9aa0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector;
 void* atexit_atonexit(void*);
 
@@ -449,7 +449,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpecificItemCollector);
 }
 
-// @f4 0x1429d9ab0
+// @f4 0x1429d9ab0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SpecificItemCollector {
 extern float DEG_1_SpecificItemCollector;
 extern float real_41700000;
@@ -461,7 +461,7 @@ void init_DEG_15_SpecificItemCollector()
 }
 }   // namespace ns_init_DEG_15_SpecificItemCollector
 
-// @f4 0x1429d9ad0
+// @f4 0x1429d9ad0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_SpecificItemCollector;
 extern float DEG_1_SpecificItemCollector;
 
@@ -470,7 +470,7 @@ void init_DEG_1_SpecificItemCollector()
     DEG_1_SpecificItemCollector = DEG_TO_RAD_SpecificItemCollector;
 }
 
-// @f4 0x1429d9af0
+// @f4 0x1429d9af0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SpecificItemCollector[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -479,7 +479,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpecificItemCollector()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpecificItemCollector, 0);
 }
 
-// @f4 0x1429d9b00
+// @f4 0x1429d9b00  bshavok/bhkconvert.h:58
 extern float real_3f800000;
 extern float fHk2BSScaleSC_SpecificItemCollector;
 extern float fBS2HkScaleSC_SpecificItemCollector;
@@ -490,7 +490,7 @@ void init_bhkConvert_fBS2HkScaleSC_SpecificItemCollector()
     fBS2HkScaleSC_SpecificItemCollector = real_3f800000 / fHk2BSScaleSC_SpecificItemCollector;
 }
 
-// @f4 0x1429d9b20
+// @f4 0x1429d9b20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector {
 extern float DEG_15_SpecificItemCollector;
 extern float fMaxAngleToConsiderForwardC_SpecificItemCollector;
@@ -501,7 +501,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpecificItemCollector
 
-// @f4 0x1429d9b40
+// @f4 0x1429d9b40  bspathfinding/MovementDefines.h:205
 extern float DEG_1_SpecificItemCollector;
 extern float fSmallAngleS_SpecificItemCollector;
 
@@ -510,7 +510,7 @@ void init_Movement_Constants_fSmallAngleS_SpecificItemCollector()
     fSmallAngleS_SpecificItemCollector = DEG_1_SpecificItemCollector;
 }
 
-// @f4 0x1429d9b60
+// @f4 0x1429d9b60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector {
 extern float DEG_1_SpecificItemCollector;
 extern float fSmallAngleSpeedS_SpecificItemCollector;
@@ -521,7 +521,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpecificItemCollector
 
-// @f4 0x1429d9b80
+// @f4 0x1429d9b80  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_SpecificItemCollector;
 extern float vBS2HkScaleSC_SpecificItemCollector;
 extern float vBS2HkScaleSC_m128_f32_1_SpecificItemCollector;
@@ -534,7 +534,7 @@ void init_bhkConvert_vBS2HkScaleSC_SpecificItemCollector()
 	vBS2HkScaleSC_m128_f32_2_SpecificItemCollector = fBS2HkScaleSC_SpecificItemCollector;
 }
 
-// @f4 0x1429d9bb0
+// @f4 0x1429d9bb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SpecificItemCollector {
 extern float fHk2BSScaleSC_SpecificItemCollector;
 extern float vHk2BSScaleSC_SpecificItemCollector;

@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "types/hkArrayUtil.h"
 
-// @f4 0x141a85b90
+// @f4 0x141a85b90  Havok/common/base/algorithm/sort/hkSort.inl:143
 struct CmpLess
 {
     void* m_pContext;
@@ -20,7 +20,7 @@ void hkAlgorithm_quickSort_int_hkVector2Util_IndexedLess(void* pArr, int iSize, 
         hkAlgorithm_quickSortRecursive_int_hkVector2Util_IndexedLess(pArr, 0, iSize - 1, cmpLess);
 }
 
-// @f4 0x141a85cd0
+// @f4 0x141a85cd0  Havok/common/base/math/util/hkVector2fUtil.cpp:39
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* allocator, int numBytes);
 
 struct Deque
@@ -68,7 +68,7 @@ int64_t* hkVector2Util_Deque_int_ctor(int64_t* self, int n)
     return (int64_t*)d;
 }
 
-// @f4 0x141a85d50
+// @f4 0x141a85d50  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkVector2f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -165,7 +165,7 @@ void hkVector2Util_Deque_int_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkVector2Util_Deque_int_dtor
 
-// @f4 0x141a85e40
+// @f4 0x141a85e40  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkVector2f_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -222,7 +222,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkVector2f_dtor
 
-// @f4 0x141a85f30
+// @f4 0x141a85f30  Havok/common/base/container/array/hkarray.inl:65
 // src: placeholder name hkArrayBase_hkVector2f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayStub {
@@ -236,7 +236,7 @@ hkResult hkArrayStub::hkArrayBase_hkVector2f_reserveExactly(hkMemoryAllocator &a
     return hkResult(0);
 }
 
-// @f4 0x141a86000
+// @f4 0x141a86000  Havok/common/base/math/util/hkVector2fUtil.cpp:72
 namespace ns_hkVector2Util_Deque_int_get {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -275,7 +275,7 @@ void hkVector2Util_Deque_int_get(Arr* src, Arr* out)
 }
 }   // namespace ns_hkVector2Util_Deque_int_get
 
-// @f4 0x141a86240
+// @f4 0x141a86240  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

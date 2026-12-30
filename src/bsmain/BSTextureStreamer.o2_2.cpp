@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include <Windows.h>
 
-// @f4 0x141cb3e50
+// @f4 0x141cb3e50  bscore/BSTArray.inl:584
 struct RefObject {
     char pad[0xc];
     volatile long refs;

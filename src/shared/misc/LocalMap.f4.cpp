@@ -27,7 +27,7 @@
 #include "types/BSScaleformRenderer.h"
 #include "types/NiNode.h"
 
-// @f4 0x1401dc830
+// @f4 0x1401dc830  shared/misc/LocalMap.cpp:219
 namespace ns_LocalMapCamera_ctor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -171,7 +171,7 @@ LocalMapCamera::LocalMapCamera()
 }
 }   // namespace ns_LocalMapCamera_ctor
 
-// @f4 0x1401dcab0
+// @f4 0x1401dcab0  shared/misc/LocalMap.cpp:232
 namespace ns_LocalMapCamera_dtor {
 
 
@@ -225,7 +225,7 @@ LocalMapCamera::~LocalMapCamera()
 }
 }   // namespace ns_LocalMapCamera_dtor
 
-// @f4 0x1401dcde0
+// @f4 0x1401dcde0  shared/misc/LocalMap.cpp:304
 namespace ns_LocalMapRenderer_ctor {
 class NiPlane {
 public:
@@ -377,7 +377,7 @@ LocalMapRenderer::LocalMapRenderer(bool abIsCompanionMap):Culler(0)
 }
 }   // namespace ns_LocalMapRenderer_ctor
 
-// @f4 0x1401dcf80
+// @f4 0x1401dcf80  shared/misc/LocalMap.cpp:319
 namespace ns_LocalMapRenderer_dtor {
 class NiRefObject
 {
@@ -484,7 +484,7 @@ LocalMapRenderer::~LocalMapRenderer()
 }
 }   // namespace ns_LocalMapRenderer_dtor
 
-// @f4 0x1401dd040
+// @f4 0x1401dd040  shared/misc/LocalMap.cpp:438
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1270,19 +1270,19 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 
-// @f4 0x1429b2bd0
+// @f4 0x1429b2bd0  shared/misc/LocalMap.cpp:42
 namespace ns_init_bCullLocalMap {
 // src: PC_PDB_2019 0x1429b2bd0: bCullLocalMap. One definition, two functions: its dynamic initializer 0x1429b2bd0 and its atexit
 // destructor 0x142b5aeb0.
 SettingT<INISettingCollection> bCullLocalMap("bCullLocalMap:MapMenu", true);
 }   // namespace ns_init_bCullLocalMap
 
-// @f4 0x1429b2c70
+// @f4 0x1429b2c70  shared/misc/LocalMap.cpp:41
 // src: PC_PDB_2019 0x1429b2c70: fMapLocalHeight_G. One definition, two functions: its dynamic initializer 0x1429b2c70 and its atexit
 // destructor 0x142b5aef0.
 SettingT<INISettingCollection> fMapLocalHeight_G("fMapLocalHeight:MapMenu", 15000.0f);
 
-// @f4 0x1429b2d40
+// @f4 0x1429b2d40  shared/misc/LocalMap.cpp:43
 namespace ns_init_uiCompanionLocalMapMaxCells {
 // src: PC_PDB_2019 0x1429b2d40: uiCompanionLocalMapMaxCells. One definition, two functions: its dynamic initializer 0x1429b2d40 and its atexit
 // destructor 0x142b5af30.

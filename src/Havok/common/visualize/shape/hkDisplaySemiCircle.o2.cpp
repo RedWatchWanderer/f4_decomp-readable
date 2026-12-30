@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141aaa450
+// @f4 0x141aaa450  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:42
 namespace ns_hkDisplaySemiCircle_generatePoints {
 // src: PC_PDB_2019 0x141aaa450
 

@@ -10,7 +10,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/StringData.h"
 
-// @f4 0x142453750
+// @f4 0x142453750  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet {
 extern "C" int64_t Scaleform_HashSetBase_findIndexCore_StyleKey(void* self, void* key, uint64_t mask);
 
@@ -34,7 +34,7 @@ extern "C" void* Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet(
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet
 
-// @f4 0x142453790
+// @f4 0x142453790  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet_2 {
 extern "C" int64_t Scaleform_HashSetBase_findIndexCore_StyleKey(void* self, void* key, uint64_t mask);
 
@@ -58,7 +58,7 @@ extern "C" void* Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet_
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet_2
 
-// @f4 0x1424537d0
+// @f4 0x1424537d0  Scaleform/gfx/text/Text_StyleSheet.cpp:1429
 namespace ns_Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t {
 // A vtable block; the callback, its base and the allocator all use one.
 struct VTable {
@@ -146,7 +146,7 @@ bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* owner, const uin
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t
 
-// @f4 0x1424539e0
+// @f4 0x1424539e0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Text_Text_StyleSheet {
 extern "C" {
 void __fastcall Scaleform_HashSetBase_CheckExpand_StyleKey(void* self, void* pmemAddr);
@@ -248,7 +248,7 @@ void HashSetBase::add(void* pmemAddr, const HashNode& key, size_t hashValue) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Text_Text_StyleSheet
 
-// @f4 0x142453b60
+// @f4 0x142453b60  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Text_Text_StyleSheet_2 {
 extern "C" {
 void __fastcall Scaleform_HashSetBase_setRawCapacity_StyleKey(void* self, void* pmemAddr, size_t newSize);
@@ -358,7 +358,7 @@ void HashSetBase::add(void* pmemAddr, const NodeRef& key, size_t hashValue) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Text_Text_StyleSheet_2
 
-// @f4 0x142453d40
+// @f4 0x142453d40  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_StyleKey {
 namespace Scaleform
 {
@@ -508,7 +508,7 @@ intptr_t StyleHashSet::findIndexCore<GFx::Text::StyleKey>(const GFx::Text::Style
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_StyleKey
 
-// @f4 0x142453fe0
+// @f4 0x142453fe0  Scaleform/kernel/sf_hash.h:1147
 namespace ns_Scaleform_HashNode_ctor_Text_StyleSheet {
 struct Arg1;
 struct Object;
@@ -548,7 +548,7 @@ Object* Scaleform_HashNode_ctor_StyleKey(Object* apThis, Arg1* src)
 }
 }   // namespace ns_Scaleform_HashNode_ctor_Text_StyleSheet
 
-// @f4 0x142454020
+// @f4 0x142454020  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef {
 // src: reasoned
 struct Source
@@ -591,7 +591,7 @@ Entry::Entry(const Parts& src)
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef
 
-// @f4 0x142454070
+// @f4 0x142454070  Scaleform/kernel/sf_hash.h:1199
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_int64 {
 extern "C" void Scaleform_StringLH_CopyConstructHelper(void* self, void* src);
 
@@ -623,7 +623,7 @@ extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_S
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_int64
 
-// @f4 0x1424540c0
+// @f4 0x1424540c0  Scaleform/kernel/sf_hash.h:1201
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef {
 extern "C" void Scaleform_StringLH_CopyConstructHelper(void* self, void* src);
 
@@ -650,7 +650,7 @@ extern "C" Cls* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_S
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef
 
-// @f4 0x142454120
+// @f4 0x142454120  Scaleform/kernel/sf_hash.h:1197
 namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet {
 extern "C" void Scaleform_StringLH_CopyConstructHelper(void* self, void* src);
 
@@ -683,7 +683,7 @@ extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet(Dst* self, Src* 
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet
 
-// @f4 0x1424541a0
+// @f4 0x1424541a0  Scaleform/render/text/Text_StyledText.h:49
 namespace ns_Scaleform_Render_Text_Style_ctor {
 struct Style
 {
@@ -732,7 +732,7 @@ void Scaleform_Render_Text_Style_dtor(void* self) {
     Scaleform_Render_Text_TextFormat_dtor(self);
 }
 
-// @f4 0x142454380
+// @f4 0x142454380  Scaleform/gfx/text/Text_StyleSheet.cpp:1419
 namespace ns_Scaleform_GFx_Text_StyleManager_dtor {
 extern "C" void* Scaleform_GFx_Text_StyleManager_vftable;
 extern "C" void* Scaleform_Render_Text_StyleManagerBase_vftable;
@@ -795,7 +795,7 @@ Record* Scaleform_HashNode_operator_assign_Text_StyleSheet(Record* self, const R
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_Text_StyleSheet
 
-// @f4 0x142454410
+// @f4 0x142454410  Scaleform/kernel/sf_hash.h:1149
 namespace ns_Scaleform_HashNode_operator_assign_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef {
 extern "C" void Scaleform_String_operator_assign_SF_String(void* destination, void* source);
 
@@ -912,7 +912,7 @@ extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, 
 }
 }   // namespace ns_Scaleform_Render_Text_Style_scalar_deleting_dtor
 
-// @f4 0x142454620
+// @f4 0x142454620  Scaleform/kernel/sf_hash.h:1300
 uint64_t Scaleform_HashSetBase_add_StyleKey(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
@@ -929,7 +929,7 @@ uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
     return callResult1;
 }
 
-// @f4 0x142454650
+// @f4 0x142454650  Scaleform/gfx/text/Text_StyleSheet.cpp:1495
 namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle {
 struct CallbackTable;
 struct StyleManager
@@ -963,7 +963,7 @@ void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const Styl
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle
 
-// @f4 0x142454690
+// @f4 0x142454690  Scaleform/gfx/text/Text_StyleSheet.cpp:632
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle {
 struct StyleKey
 {
@@ -1001,7 +1001,7 @@ void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_A
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle
 
-// @f4 0x1424546d0
+// @f4 0x1424546d0  Scaleform/kernel/sf_allocator.h:154
 namespace ns_Scaleform_AllocatorBaseLH_325_Alloc {
 struct MemoryHeap
 {
@@ -1032,7 +1032,7 @@ void* Scaleform_AllocatorBaseLH_325_Alloc(void* pheapAddr, void* size, void* c, 
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_325_Alloc
 
-// @f4 0x142454740
+// @f4 0x142454740  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_StyleKey {
 struct Data
 {
@@ -1063,7 +1063,7 @@ void Scaleform_HashSetBase_CheckExpand_StyleKey(Container* object, void* pmemAdd
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StyleKey
 
-// @f4 0x142454790
+// @f4 0x142454790  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_Style {
 struct MemoryHeap
 {
@@ -1108,7 +1108,7 @@ void Scaleform_ArrayBase_Clear_Style(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_Style
 
-// @f4 0x142454810
+// @f4 0x142454810  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_StyleKey {
 namespace Scaleform
 {
@@ -1309,7 +1309,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_StyleKey
 
-// @f4 0x1424548b0
+// @f4 0x1424548b0  Scaleform/gfx/text/Text_StyleSheet.cpp:1503
 namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_String {
 struct ReleaseManager;
 
@@ -1440,7 +1440,7 @@ void StyleManager::ClearStyle(int type, const String* name)
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_String
 
-// @f4 0x142454b00
+// @f4 0x142454b00  Scaleform/gfx/text/Text_StyleSheet.cpp:741
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
@@ -1468,7 +1468,7 @@ extern "C" void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelect
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_CloseCSSSelectorBlock
 
-// @f4 0x142454c50
+// @f4 0x142454c50  Scaleform/kernel/sf_hash.h:1349
 struct EntryKey {
     uint32_t type;
     const void* object;
@@ -1514,7 +1514,7 @@ EntryValue* EntryMap::Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet(const
     return 0;
 }
 
-// @f4 0x142454ca0
+// @f4 0x142454ca0  Scaleform/kernel/sf_hash.h:1354
 namespace ns_Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2 {
 // A 40-byte entry with its value at 0x18.
 struct Entry
@@ -1567,7 +1567,7 @@ void* Map::Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2(const StyleKey
 }
 }   // namespace ns_Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2
 
-// @f4 0x142454d60
+// @f4 0x142454d60  Scaleform/gfx/text/Text_StyleSheet.cpp:136
 #pragma push_macro("Scaleform_UnicodeAlnumBits")
 #pragma push_macro("Scaleform_UnicodeSpaceBits")
 namespace ns_Scaleform_GFx_Text_CSSTokenizer_wchar_t_GetNextToken {
@@ -1794,7 +1794,7 @@ template CSSToken<wchar_t> CSSTokenizer<wchar_t>::GetNextToken();
 #pragma pop_macro("Scaleform_UnicodeAlnumBits")
 #pragma pop_macro("Scaleform_UnicodeSpaceBits")
 
-// @f4 0x142455230
+// @f4 0x142455230  Scaleform/gfx/text/Text_StyleSheet.cpp:1460
 namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_String {
 // The string payload behind a tagged name pointer.  src: reasoned name
 struct NameData {
@@ -1873,7 +1873,7 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_String(StyleManager* lookup, int3
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_String
 
-// @f4 0x1424552f0
+// @f4 0x1424552f0  Scaleform/gfx/text/Text_StyleSheet.cpp:1466
 namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_char {
 struct CountedObject {
     void* unk00;
@@ -1933,7 +1933,7 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_char(StyleManager* subject, int t
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_char
 
-// @f4 0x142455380
+// @f4 0x142455380  Scaleform/gfx/text/Text_StyleSheet.cpp:1473
 namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t {
 struct StrData {
     char pad0[8];
@@ -1979,7 +1979,7 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint3
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t
 
-// @f4 0x142455420
+// @f4 0x142455420  Scaleform/gfx/text/Text_StyleSheet.cpp:626
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle {
 struct StyleKey
 {
@@ -2059,7 +2059,7 @@ void* TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle
 
-// @f4 0x142455470
+// @f4 0x142455470  Scaleform/gfx/text/Text_StyleSheet.cpp:1486
 namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles {
 struct StyleManager {
     uint64_t unk00;
@@ -2072,7 +2072,7 @@ void* StyleManager::GetStyles() {
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles
 
-// @f4 0x142455480
+// @f4 0x142455480  Scaleform/gfx/text/Text_StyleSheet.h:153
 namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey {
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* src);
 extern "C" uint64_t Scaleform_String_BernsteinHashFunction(void* data, uint64_t len, uint32_t seed);
@@ -2103,7 +2103,7 @@ extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleMa
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey
 
-// @f4 0x1424554e0
+// @f4 0x1424554e0  Scaleform/gfx/text/Text_StyleSheet.cpp:638
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_GetTempStyleKey {
 namespace Scaleform {
 
@@ -2172,7 +2172,7 @@ const StyleKey& TextStyleParserHandlerBase::GetTempStyleKey(Render::Text::StyleM
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_GetTempStyleKey
 
-// @f4 0x142455550
+// @f4 0x142455550  Scaleform/gfx/text/Text_StyleSheet.cpp:808
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleColor {
 namespace Scaleform {
 namespace Render {
@@ -2253,7 +2253,7 @@ void LocalTextStyleParserHandler::Scaleform_GFx_Text_TextStyleParserHandler_wcha
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleColor
 
-// @f4 0x1424555e0
+// @f4 0x1424555e0  Scaleform/gfx/text/Text_StyleSheet.cpp:844
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleDisplay {
 extern const char str_inline[];
 extern const char str_block[];
@@ -2361,7 +2361,7 @@ void TextStyleParserHandler<wchar_t>::HandleDisplay(const Array<Render::Text::St
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleDisplay
 
-// @f4 0x142455870
+// @f4 0x142455870  Scaleform/gfx/text/Text_StyleSheet.cpp:946
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontSize {
 struct Style {
     uint8_t pad0[0x46];
@@ -2433,7 +2433,7 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontSize(uint32_t s
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontSize
 
-// @f4 0x142455930
+// @f4 0x142455930  Scaleform/gfx/text/Text_StyleSheet.cpp:981
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontStyle {
 // src: PC_PDB_2019 0x142455930 (Scaleform/GFx/Text/Text_StyleSheet.cpp)
 // TextStyleParserHandler<wchar_t>::HandleFontStyle: CSS "font-style: normal | italic" sets every style's italic flag.
@@ -2565,7 +2565,7 @@ template class TextStyleParserHandler<wchar_t>;
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontStyle
 
-// @f4 0x142455a30
+// @f4 0x142455a30  Scaleform/gfx/text/Text_StyleSheet.cpp:1026
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight {
 namespace Scaleform {
 namespace Render {
@@ -2634,7 +2634,7 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t 
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight
 
-// @f4 0x142455b30
+// @f4 0x142455b30  Scaleform/gfx/text/Text_StyleSheet.cpp:1071
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleKerning {
 namespace Scaleform {
 struct ArrayDefaultPolicy;
@@ -2721,7 +2721,7 @@ template <> void TextStyleParserHandler<wchar_t>::HandleKerning(const Styles& st
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleKerning
 
-// @f4 0x142455c30
+// @f4 0x142455c30  Scaleform/gfx/text/Text_StyleSheet.cpp:1120
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleLeading {
 // src: PC_PDB_2019 (namespaces, class names, member names and layouts)
 namespace Scaleform {
@@ -2839,7 +2839,7 @@ namespace Text {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleLeading
 
-// @f4 0x142455cd0
+// @f4 0x142455cd0  Scaleform/gfx/text/Text_StyleSheet.cpp:1159
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleLetterSpacing {
 // src: PC_PDB_2019 (namespaces, class names, member names and layouts)
 namespace Scaleform {
@@ -2944,7 +2944,7 @@ namespace Text {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleLetterSpacing
 
-// @f4 0x142455d80
+// @f4 0x142455d80  Scaleform/gfx/text/Text_StyleSheet.cpp:1198
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginLeft {
 // src: PC_PDB_2019 (namespaces, class names, member names and layouts)
 namespace Scaleform {
@@ -3050,7 +3050,7 @@ namespace Text {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginLeft
 
-// @f4 0x142455e20
+// @f4 0x142455e20  Scaleform/gfx/text/Text_StyleSheet.cpp:1233
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight {
 struct CallbackContext;
 
@@ -3119,7 +3119,7 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(Callbac
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight
 
-// @f4 0x142455ec0
+// @f4 0x142455ec0  Scaleform/gfx/text/Text_StyleSheet.cpp:1268
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uint64_t);
 
 void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *self, uint8_t *styles,uint8_t *value)
@@ -3216,7 +3216,7 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
     return;
 }
 
-// @f4 0x142456080
+// @f4 0x142456080  Scaleform/gfx/text/Text_StyleSheet.cpp:1323
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextDecoration {
 // Scaleform::GFx::Text::TextStyleParserHandler<wchar_t>::HandleTextDecoration
 // src: PC_PDB_2019 0x142456080
@@ -3312,7 +3312,7 @@ void Scaleform::GFx::Text::TextStyleParserHandler<wchar_t>::HandleTextDecoration
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextDecoration
 
-// @f4 0x142456180
+// @f4 0x142456180  Scaleform/gfx/text/Text_StyleSheet.cpp:1368
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextIndent {
 // src: PC_PDB_2019 (namespaces, class names, member names and layouts)
 namespace Scaleform {
@@ -3418,7 +3418,7 @@ namespace Text {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextIndent
 
-// @f4 0x142456270
+// @f4 0x142456270  Scaleform/gfx/text/Text_StyleSheet.cpp:125
 extern uint16_t Scaleform_UnicodeAlphaBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha(void* object, uint16_t value)
@@ -3434,7 +3434,7 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsAlpha(void* object, uint16_t 
     return (bits & (1u << index)) != 0;
 }
 
-// @f4 0x1424562c0
+// @f4 0x1424562c0  Scaleform/gfx/text/Text_StyleSheet.cpp:119
 extern uint16_t Scaleform_UnicodeDigitBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit(void* object, uint16_t value)
@@ -3450,27 +3450,27 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsDigit(void* object, uint16_t 
     return (bits & (1u << index)) != 0;
 }
 
-// @f4 0x142456310
+// @f4 0x142456310  Scaleform/kernel/sf_hash.h:1204
 bool Scaleform_HashsetNodeEntry_IsEndOfChain_Text(const uint64_t* self)
 {
     return *self == 0xffffffffffffffffULL;
 }
 
-// @f4 0x142456320
+// @f4 0x142456320  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_Text_Style_IsMovable()
 {
     return true;
 }
 
-// @f4 0x142456330
+// @f4 0x142456330  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_GFx_Text_CSSToken_wchar_t_IsMovable()
 {
     return true;
 }
 
-// @f4 0x142456340
+// @f4 0x142456340  Scaleform/gfx/text/Text_StyleSheet.cpp:116
 // The two-level bit table.  src: reasoned name
 extern "C" uint16_t Scaleform_UnicodeSpaceBits[];
 
@@ -3490,7 +3490,7 @@ int Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsSpace(void* unused, uint16_t value
     return 0;
 }
 
-// @f4 0x142456390
+// @f4 0x142456390  Scaleform/gfx/text/Text_StyleSheet.cpp:122
 extern uint16_t Scaleform_UnicodeXDigitBits[];
 
 uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit(void* object, uint16_t value)
@@ -3506,7 +3506,7 @@ uint32_t Scaleform_GFx_Text_CSSTokenizer_wchar_t_IsXDigit(void* object, uint16_t
     return (bits & (1u << index)) != 0;
 }
 
-// @f4 0x142456600
+// @f4 0x142456600  Scaleform/gfx/text/Text_StyleSheet.cpp:380
 namespace ns_Scaleform_GFx_Text_CSSParser_wchar_t_Parse {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_StyleSheet.cpp, CSSParser<T>::Parse
 // src: PC_PDB_2019 0x142456600
@@ -3861,7 +3861,7 @@ template bool CSSParser<wchar_t>::Parse(const wchar_t*, UPInt, CSSHandler<wchar_
 }}}
 }   // namespace ns_Scaleform_GFx_Text_CSSParser_wchar_t_Parse
 
-// @f4 0x1424569b0
+// @f4 0x1424569b0  Scaleform/gfx/text/Text_StyleSheet.cpp:1439
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_UTF8Util_DecodeString(void* dst, const void* src, uint64_t count);
 extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* self, void* a, void* b);
@@ -3879,7 +3879,7 @@ extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSS(void* self, const void*
     return result;
 }
 
-// @f4 0x142456a60
+// @f4 0x142456a60  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Style {
 void Scaleform_ArrayDataBase_Reserve_Style(void* obj, void* array, uint64_t newCapacity);
 
@@ -3911,7 +3911,7 @@ void Scaleform_ArrayData_PushBack_Style(GrowableArray* array, void** val)
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Style
 
-// @f4 0x142456ae0
+// @f4 0x142456ae0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_CSSToken {
 namespace Scaleform {
 
@@ -3992,7 +3992,7 @@ template void ArrayData<GFx::Text::CSSToken<wchar_t>, AllocatorGH<GFx::Text::CSS
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_ArrayData_PushBack_CSSToken
 
-// @f4 0x142456e60
+// @f4 0x142456e60  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Style {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4101,7 +4101,7 @@ void ArrayDataBase<Scaleform::Render::Text::Style*, AllocatorGH<Scaleform::Rende
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Style
 
-// @f4 0x142456f00
+// @f4 0x142456f00  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_CSSToken {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -4240,7 +4240,7 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_CSSToken
 
-// @f4 0x142456fa0
+// @f4 0x142456fa0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Style {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Style(void* self, void* param_rdx, uint64_t param_r8);
 
@@ -4272,7 +4272,7 @@ extern "C" void Scaleform_ArrayData_Resize_Style(Scaleform_ArrayData_Resize_User
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Style
 
-// @f4 0x142457020
+// @f4 0x142457020  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_CSSToken {
 // Scaleform::ArrayData<Scaleform::GFx::Text::CSSToken<wchar_t>,
 //     Scaleform::AllocatorGH<Scaleform::GFx::Text::CSSToken<wchar_t>, 2>,
@@ -4356,7 +4356,7 @@ void Scaleform_ArrayData_Resize_CSSToken(CSSTokenArray* self, size_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_CSSToken
 
-// @f4 0x1424570b0
+// @f4 0x1424570b0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Style {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Style(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -4383,7 +4383,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Style(void* pheapAddr, size
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Style
 
-// @f4 0x142457110
+// @f4 0x142457110  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken {
 extern "C" void Scaleform_ArrayDataBase_Reserve_CSSToken(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -4410,7 +4410,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken(void* pheapAddr, s
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken
 
-// @f4 0x142457170
+// @f4 0x142457170  Scaleform/gfx/text/Text_StyleSheet.h:64
 namespace ns_Scaleform_GFx_Text_StyleKey_Set {
 #pragma pack(push, 4)
 #pragma pack(pop)
@@ -4451,7 +4451,7 @@ void StyleKey::Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& val)
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleKey_Set
 
-// @f4 0x1424571f0
+// @f4 0x1424571f0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StyleKey {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_StyleSheet.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

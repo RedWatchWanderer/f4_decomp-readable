@@ -33,7 +33,7 @@
 #include "types/TESRaceForm.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x14032dd10
+// @f4 0x14032dd10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -48,7 +48,7 @@ PairB220* TESObjectARMA_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     return self;
 }
 
-// @f4 0x14032dd30
+// @f4 0x14032dd30  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -72,7 +72,7 @@ bool HolderStub::TESObjectARMA_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14032dd70
+// @f4 0x14032dd70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectARMA_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -80,7 +80,7 @@ unsigned int* TESObjectARMA_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x14032dd80
+// @f4 0x14032dd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMA_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -96,7 +96,7 @@ bool TESObjectARMA_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectARMA_lambda_3917b636_operator_call
 
-// @f4 0x14032ddd0
+// @f4 0x14032ddd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -116,7 +116,7 @@ bool TESObjectARMA_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectARMA_lambda_4b841932_operator_call
 
-// @f4 0x14032de20
+// @f4 0x14032de20  shared/tesforms/objects/TESObjectARMA.cpp:49
 namespace ns_TESObjectARMA_ctor {
 class BGSTextureSet;
 class BGSArtObject;
@@ -222,7 +222,7 @@ TESObjectARMA::TESObjectARMA()
 }
 }   // namespace ns_TESObjectARMA_ctor
 
-// @f4 0x14032e080
+// @f4 0x14032e080  shared/tesforms/objects/TESObjectARMA.cpp:65
 namespace ns_TESObjectARMA_InitializeData {
 class BGSTextureSet;
 class BGSArtObject;
@@ -289,7 +289,7 @@ void TESObjectARMA::InitializeData()
 }
 }   // namespace ns_TESObjectARMA_InitializeData
 
-// @f4 0x14032e160
+// @f4 0x14032e160  shared/tesforms/objects/TESObjectARMA.cpp:87
 namespace ns_TESObjectARMA_ClearData {
 typedef uint64_t (*MemberCallback_11)(uint64_t);
 class BGSModelMaterialSwap {
@@ -340,7 +340,7 @@ uint64_t TESObjectARMA_ClearData(uint64_t self)
 }
 }   // namespace ns_TESObjectARMA_ClearData
 
-// @f4 0x14032eb00
+// @f4 0x14032eb00  shared/tesforms/objects/TESObjectARMA.cpp:657
 namespace ns_TESObjectARMA_UseModel {
 class TESRace {
 public:
@@ -389,7 +389,7 @@ bool TESObjectARMA::UseModel(TESRace* apRace)
 }
 }   // namespace ns_TESObjectARMA_UseModel
 
-// @f4 0x14032eb60
+// @f4 0x14032eb60  shared/tesforms/objects/TESObjectARMA.cpp:100
 namespace ns_TESObjectARMA_InitItemImpl {
 class TESFile;
 class TESFileArray;
@@ -497,7 +497,7 @@ void TESObjectARMA::InitItemImpl() {
 }
 }   // namespace ns_TESObjectARMA_InitItemImpl
 
-// @f4 0x14032ee10
+// @f4 0x14032ee10  shared/tesforms/objects/TESObjectARMA.cpp:390
 namespace ns_TESObjectARMA_AddToBiped {
 enum SEX { MALE, FEMALE };
 
@@ -896,7 +896,7 @@ void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor,
 }
 }   // namespace ns_TESObjectARMA_AddToBiped
 
-// @f4 0x14032efa0
+// @f4 0x14032efa0  shared/tesforms/objects/TESObjectARMA.cpp:458
 namespace ns_TESObjectARMA_GetBipedTESModel_TESForm {
 
 class BGSMaterialSwap;
@@ -959,7 +959,7 @@ TESModel* TESObjectARMA::GetBipedTESModel(TESForm* apObj, TESObjectREFR* apRef) 
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel_TESForm
 
-// @f4 0x14032f090
+// @f4 0x14032f090  shared/tesforms/objects/TESObjectARMA.cpp:492
 namespace ns_TESObjectARMA_GetBipedTESModel_SEX {
 int BSFixedString_QLength(void* candidate);
 
@@ -979,7 +979,7 @@ void* TESObjectARMA_GetBipedTESModel(char* self, int aSex)
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel_SEX
 
-// @f4 0x14032f0e0
+// @f4 0x14032f0e0  shared/tesforms/objects/TESObjectARMA.cpp:507
 namespace ns_TESObjectARMA_GetBipedTESModel1stPerson {
 
 struct TESModel {
@@ -1006,7 +1006,7 @@ TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
 }
 }   // namespace ns_TESObjectARMA_GetBipedTESModel1stPerson
 
-// @f4 0x14032f130
+// @f4 0x14032f130  shared/tesforms/objects/TESObjectARMA.cpp:522
 namespace ns_TESObjectARMA_GetBipedModel {
 
 extern "C" uint32_t BSFixedString_QLength(const void* str);
@@ -1056,7 +1056,7 @@ const char* TESObjectARMA::GetBipedModel(SEX aeSex)
 }
 }   // namespace ns_TESObjectARMA_GetBipedModel
 
-// @f4 0x14032f190
+// @f4 0x14032f190  shared/tesforms/objects/TESObjectARMA.cpp:532
 namespace ns_TESObjectARMA_GetFacebonesTESModel {
 int BSFixedString_QLength(void* entry);
 
@@ -1080,7 +1080,7 @@ void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int aSex)
 }
 }   // namespace ns_TESObjectARMA_GetFacebonesTESModel
 
-// @f4 0x14032f210
+// @f4 0x14032f210  shared/tesforms/objects/TESObjectARMA.cpp:553
 namespace ns_TESObjectARMA_SetBipedModel {
 // The element's vtable; slot 8 is at +0x40.  src: reasoned name
 struct ElementVtbl {
@@ -1113,7 +1113,7 @@ void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 }
 }   // namespace ns_TESObjectARMA_SetBipedModel
 
-// @f4 0x14032f260
+// @f4 0x14032f260  shared/tesforms/objects/TESObjectARMA.cpp:562
 namespace ns_TESObjectARMA_UpdateBipedFacebonesModel {
 // 260-character formatting buffer. FormatFixedString260 writes the formatted
 // text into it and leaves the resulting character pointer in "text".
@@ -1230,7 +1230,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
 }
 }   // namespace ns_TESObjectARMA_UpdateBipedFacebonesModel
 
-// @f4 0x14032f3b0
+// @f4 0x14032f3b0  shared/tesforms/objects/TESObjectARMA.cpp:610
 namespace ns_TESObjectARMA_ImportBoneScaleModifiers {
 class BSFixedString {
 public:
@@ -1393,7 +1393,7 @@ bool TESObjectARMA::ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound) {
 }
 }   // namespace ns_TESObjectARMA_ImportBoneScaleModifiers
 
-// @f4 0x14032f810
+// @f4 0x14032f810  shared/tesforms/objects/TESObjectARMA.cpp:694
 namespace ns_TESObjectARMA_UpdateRangeValues {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 bool TESModelDB_ExistsIn(const char* path);
@@ -1443,7 +1443,7 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
 }
 }   // namespace ns_TESObjectARMA_UpdateRangeValues
 
-// @f4 0x14032f910
+// @f4 0x14032f910  shared/tesforms/objects/TESObjectARMA.cpp:739
 namespace ns_TESObjectARMA_GetTextureCount {
 void* BGSListForm_QSizeOfArray(void* entry);
 
@@ -1463,7 +1463,7 @@ void* TESObjectARMA::TESObjectARMA_GetTextureCount(int aeSex)
 }
 }   // namespace ns_TESObjectARMA_GetTextureCount
 
-// @f4 0x14032f930
+// @f4 0x14032f930  shared/tesforms/objects/TESObjectARMA.cpp:582
 struct Object;
 struct Arg2;
 
@@ -1485,7 +1485,7 @@ Object* TESObjectARMA_lambda_5bbfc2ca_ctor(Object* apThis, unsigned __int64 auiA
 	return apThis;
 }
 
-// @f4 0x14032f950
+// @f4 0x14032f950  shared/tesforms/objects/TESObjectARMA.cpp:576
 // TESNPC::GetChargenModelName  // src: PDB 1.10.155
 void TESNPC_GetChargenModelName(char* nameBuffer, unsigned int bufferSize, char* modelName, bool useDefault);
 
@@ -1499,7 +1499,7 @@ char* TESObjectARMA_lambda_5bbfc2ca_operator_call(char** capture)
     return capture[0];
 }
 
-// @f4 0x14032f9a0
+// @f4 0x14032f9a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMA_lambda_23ff41c2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1515,7 +1515,7 @@ bool TESObjectARMA_lambda_23ff41c2_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectARMA_lambda_23ff41c2_operator_call
 
-// @f4 0x14032fa20
+// @f4 0x14032fa20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMA_lambda_682205f3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1531,7 +1531,7 @@ bool TESObjectARMA_lambda_682205f3_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectARMA_lambda_682205f3_operator_call
 
-// @f4 0x14032faa0
+// @f4 0x14032faa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMA_lambda_3145ecc9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1547,7 +1547,7 @@ bool TESObjectARMA_lambda_3145ecc9_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectARMA_lambda_3145ecc9_operator_call
 
-// @f4 0x14032fb30
+// @f4 0x14032fb30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1557,7 +1557,7 @@ bool TESObjectARMA_lambda_23f25ee9_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14032fb50
+// @f4 0x14032fb50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_23f25ee9_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1570,7 +1570,7 @@ bool TESObjectARMA_lambda_23f25ee9_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectARMA_lambda_23f25ee9_helper_func_cdecl
 
-// @f4 0x14032fbc0
+// @f4 0x14032fbc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_2b61371f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1590,7 +1590,7 @@ bool TESObjectARMA_lambda_2b61371f_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectARMA_lambda_2b61371f_operator_call
 
-// @f4 0x14032fc10
+// @f4 0x14032fc10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_2b61371f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1610,7 +1610,7 @@ bool TESObjectARMA_lambda_2b61371f_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectARMA_lambda_2b61371f_helper_func_cdecl
 
-// @f4 0x14032fc70
+// @f4 0x14032fc70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_1e444ad6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1630,7 +1630,7 @@ bool TESObjectARMA_lambda_1e444ad6_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESObjectARMA_lambda_1e444ad6_operator_call
 
-// @f4 0x14032fcc0
+// @f4 0x14032fcc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectARMA_lambda_1e444ad6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1650,7 +1650,7 @@ bool TESObjectARMA_lambda_1e444ad6_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectARMA_lambda_1e444ad6_helper_func_cdecl
 
-// @f4 0x14032fec0
+// @f4 0x14032fec0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1668,7 +1668,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel(
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel
 
-// @f4 0x14032ff60
+// @f4 0x14032ff60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1682,7 +1682,7 @@ Obj* BSTArray_TESRace_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140330020
+// @f4 0x140330020  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -1704,7 +1704,7 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(R
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor
 
-// @f4 0x140330060
+// @f4 0x140330060  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_NiPoint3 {
 
 // src: reasoned
@@ -1729,7 +1729,7 @@ NamedPointEntry* BSTScatterTableEntry_ctor_NiPoint3(NamedPointEntry* self,
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_NiPoint3
 
-// @f4 0x1403300e0
+// @f4 0x1403300e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_ctor {
 class TESObjectARMA;
 
@@ -1754,7 +1754,7 @@ ConcreteFormFactory<TESObjectARMA, 105>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_ctor
 
-// @f4 0x1403301b0
+// @f4 0x1403301b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_dtor {
 struct TESRace;  // TESRace
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1779,7 +1779,7 @@ void TESRacePtrArray::BSTArray_TESRace_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1403301f0
+// @f4 0x1403301f0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_dtor {
 class TESObjectARMA;
 
@@ -1904,7 +1904,7 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESObjectARMA_scalar_deleting_dtor
 
-// @f4 0x1403303d0
+// @f4 0x1403303d0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1925,7 +1925,7 @@ uint32_t BSTArray_TESRace_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, 
     return index;
 }
 
-// @f4 0x140330430
+// @f4 0x140330430  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized {
 struct TESRace;  // TESRace
 
@@ -1943,7 +1943,7 @@ uint32_t TESRacePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140330470
+// @f4 0x140330470  bscore/BSTScatterTable.h:1665
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1957,7 +1957,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
 }
 
-// @f4 0x1403304c0
+// @f4 0x1403304c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Clear {
 struct TESRace;  // TESRace
 
@@ -1978,7 +1978,7 @@ void TESRacePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140330540
+// @f4 0x140330540  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_Create {
 class MemoryManager;
 class TESObjectARMA;
@@ -2017,7 +2017,7 @@ TESObjectARMA* ConcreteFormFactory<TESObjectARMA, static_cast<ENUM_FORM_ID>(105)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_Create
 
-// @f4 0x1403305a0
+// @f4 0x1403305a0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2029,7 +2029,7 @@ ENUM_FORM_ID GetTESObjectARMAFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormID
 
-// @f4 0x1403305b0
+// @f4 0x1403305b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2041,7 +2041,7 @@ void* ConcreteFormFactory_TESObjectARMA_105_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormName
 
-// @f4 0x1403305c0
+// @f4 0x1403305c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3 {
 struct Entry {
     uint64_t u0, u8, u10;
@@ -2070,7 +2070,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(Table* t, Entry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3
 
-// @f4 0x140330610
+// @f4 0x140330610  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2082,7 +2082,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectARMAFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectCategory
 
-// @f4 0x140330620
+// @f4 0x140330620  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2094,7 +2094,7 @@ void* ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName(UnkObject* 
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectName
 
-// @f4 0x140330630
+// @f4 0x140330630  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2106,7 +2106,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType
 
-// @f4 0x140330640
+// @f4 0x140330640  bscore/BSTScatterTable.h:217
 struct TargetStruct
 {
     uint32_t unk00;
@@ -2124,14 +2124,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* sel
     return result;
 }
 
-// @f4 0x140330660
+// @f4 0x140330660  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x140330670
+// @f4 0x140330670  bscore/BSTScatterTable.h:701
 struct Entry20
 {
 	void* pA;
@@ -2148,7 +2148,7 @@ void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apEnt
 		apEntries->pD = 0;
 }
 
-// @f4 0x140330690
+// @f4 0x140330690  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2161,7 +2161,7 @@ void BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint3
 }
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1403306e0
+// @f4 0x1403306e0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiPoint3 {
@@ -2222,7 +2222,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1403307f0
+// @f4 0x1403307f0  bscore/BSTArray.inl:1146
 void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2237,7 +2237,7 @@ void BSTArray_TESRace_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
     array->elements.size -= count;
 }
 
-// @f4 0x140330860
+// @f4 0x140330860  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -2307,7 +2307,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator
 
-// @f4 0x140330a00
+// @f4 0x140330a00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2324,7 +2324,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAll
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator
 
-// @f4 0x1429c4f00
+// @f4 0x1429c4f00  bscore/bscoremath.h:47
 extern float DEG_1_TESObjectARMA;
 extern float real_41700000;
 extern float DEG_15_TESObjectARMA;
@@ -2334,7 +2334,7 @@ void init_DEG_15_TESObjectARMA()
 	DEG_15_TESObjectARMA = real_41700000 * DEG_1_TESObjectARMA;
 }
 
-// @f4 0x1429c4f20
+// @f4 0x1429c4f20  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectARMA {
 extern float DEG_TO_RAD_TESObjectARMA;
 extern float DEG_1_TESObjectARMA;
@@ -2345,7 +2345,7 @@ void init_DEG_1_TESObjectARMA()
 }
 }   // namespace ns_init_DEG_1_TESObjectARMA
 
-// @f4 0x1429c4f40
+// @f4 0x1429c4f40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectARMA[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2354,7 +2354,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectARMA()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectARMA, 0);
 }
 
-// @f4 0x1429c5010
+// @f4 0x1429c5010  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA {
 extern float fHk2BSScaleSC_TESObjectARMA;
 extern float fBS2HkScaleSC_TESObjectARMA;
@@ -2366,7 +2366,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA
 
-// @f4 0x1429c5030
+// @f4 0x1429c5030  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectARMA {
 extern float DEG_15_TESObjectARMA;
 extern float fMaxAngleToConsiderForwardC_TESObjectARMA;
@@ -2377,7 +2377,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectARMA()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectARMA
 
-// @f4 0x1429c5050
+// @f4 0x1429c5050  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectARMA {
 extern float DEG_1_TESObjectARMA;
 extern float fSmallAngleS_TESObjectARMA;
@@ -2388,7 +2388,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectARMA()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectARMA
 
-// @f4 0x1429c5070
+// @f4 0x1429c5070  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectARMA {
 extern float DEG_1_TESObjectARMA;
 extern float fSmallAngleSpeedS_TESObjectARMA;
@@ -2399,7 +2399,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectARMA()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectARMA
 
-// @f4 0x1429c5090
+// @f4 0x1429c5090  shared/tesforms/objects/TESObjectARMA.cpp:44
 extern void* sArmorAddOnFactory;
 extern void* ConcreteObjectFormFactory_TESObjectARMA_105_57_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2413,7 +2413,7 @@ void init_sArmorAddOnFactory()
 	atexit_atonexit(atexit_sArmorAddOnFactory);
 }
 
-// @f4 0x1429c50c0
+// @f4 0x1429c50c0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectARMA;
@@ -2428,7 +2428,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectARMA()
     vBS2HkScaleSC_m128_f32_2_TESObjectARMA = v;
 }
 
-// @f4 0x1429c50f0
+// @f4 0x1429c50f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectARMA {
 extern "C" float fHk2BSScaleSC_TESObjectARMA;
 extern "C" float vHk2BSScaleSC_TESObjectARMA;

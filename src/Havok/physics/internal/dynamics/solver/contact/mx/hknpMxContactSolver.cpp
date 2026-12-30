@@ -50,7 +50,7 @@
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpMxContactSolver.h"
 
-// @f4 0x1417a9120
+// @f4 0x1417a9120  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpMxContactSolver(const __m128* values)
 {
@@ -59,7 +59,7 @@ __m128 hkMath_quadReciprocal_hknpMxContactSolver(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1417a9140
+// @f4 0x1417a9140  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactSolver(const Vector4* vector)
 {
@@ -69,7 +69,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactSolver(const Vector4* vector
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1417a9170
+// @f4 0x1417a9170  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:639
 namespace ns_hkMath_prefetch128_hknpMxContactSolver {
 // src: PC_PDB_2019 0x1417a9170
 // src: Havok Content Tools 2012.1.0
@@ -84,7 +84,7 @@ namespace hkMath
 }
 }   // namespace ns_hkMath_prefetch128_hknpMxContactSolver
 
-// @f4 0x1417a9180
+// @f4 0x1417a9180  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: PC_PDB_2019 0x1417a9180
 
 __m128 hkMath_quadFabs_hknpMxContactSolver(void* self)
@@ -94,7 +94,7 @@ __m128 hkMath_quadFabs_hknpMxContactSolver(void* self)
     return _mm_castsi128_ps(v);
 }
 
-// @f4 0x1417a91a0
+// @f4 0x1417a91a0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:65
 namespace ns_hkHalf8Util_unpackSecond {
 // src: Havok (a 16-bit float)
 class hkHalf16 {
@@ -117,7 +117,7 @@ void hkHalf8Util::unpackSecond(const hkHalf16* packedHalf8, hkVector4f& v1) {
 }
 }   // namespace ns_hkHalf8Util_unpackSecond
 
-// @f4 0x1417a91c0
+// @f4 0x1417a91c0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:139
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -129,7 +129,7 @@ void hkHalf8Util_unpackInterleaved_hknpMxContactSolver(const hkIntVector& v, hkV
     hi.m_quad = _mm_castsi128_ps(t1);
 }
 
-// @f4 0x1417a91f0
+// @f4 0x1417a91f0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:129
 void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* src, __m128i* dst)
 {
     __m128i value = _mm_load_si128(src);
@@ -138,7 +138,7 @@ void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* src, 
     _mm_store_ps((float*)dst, _mm_castsi128_ps(value));
 }
 
-// @f4 0x1417a9210
+// @f4 0x1417a9210  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:134
 namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactSolver {
 // src: PC_PDB_2019 0x1417a9210
 // hkHalf8Util::unpackSecondInterleaved
@@ -154,7 +154,7 @@ namespace hkHalf8Util
 }
 }   // namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactSolver
 
-// @f4 0x1417a9230
+// @f4 0x1417a9230  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1390
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateInverseDirectionH
 // Rotates the three directions of vIn by the inverse of the rotation part
 // of the 4x3 matrix, storing the three results in vOut.
@@ -215,7 +215,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
     }
 }
 
-// @f4 0x1417aad20
+// @f4 0x1417aad20  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:130
 namespace ns_hknpMxContactSolver_createInjectors {
 struct AllocatorVtable {
     void* slot0;
@@ -242,7 +242,7 @@ void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int numInj
 }
 }   // namespace ns_hknpMxContactSolver_createInjectors
 
-// @f4 0x1417aad90
+// @f4 0x1417aad90  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:147
 namespace ns_hknpMxContactSolver_destroyInjectors {
 struct Object;
 
@@ -277,7 +277,7 @@ void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObj
 }
 }   // namespace ns_hknpMxContactSolver_destroyInjectors
 
-// @f4 0x1417aade0
+// @f4 0x1417aade0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:162
 void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t *writers,int numInjectors)
 {
   int64_t value1;
@@ -299,7 +299,7 @@ void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t 
   return;
 }
 
-// @f4 0x1417aae20
+// @f4 0x1417aae20  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:171
 namespace ns_hknpMxContactSolver_flushInjectors {
 struct hknpCsContactJacInjector
 {
@@ -345,7 +345,7 @@ void hknpMxContactSolver::flushInjectors(hknpCsContactJacInjector** injectors, i
 }
 }   // namespace ns_hknpMxContactSolver_flushInjectors
 
-// @f4 0x1417aaed0
+// @f4 0x1417aaed0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:180
 namespace ns_hknpMxContactSolver_initInjector {
 
 
@@ -421,7 +421,7 @@ void hknpMxContactSolver::initInjector(hknpCsContactJacInjector* injector, const
 }
 }   // namespace ns_hknpMxContactSolver_initInjector
 
-// @f4 0x1417ab030
+// @f4 0x1417ab030  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:187
 namespace ns_hknpMxContactSolver_setMergeFriction {
 class hknpMxContactSolver;
 struct Object;
@@ -439,7 +439,7 @@ void hknpMxContactSolver_setMergeFriction(hknpMxContactSolver* apArg1, Object* i
 }
 }   // namespace ns_hknpMxContactSolver_setMergeFriction
 
-// @f4 0x1417ac6d0
+// @f4 0x1417ac6d0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:227
 // src: PC_PDB_2019 0x1417ac6d0
 // hknpMxContactSolver, virtual function slot 14 (RTTI): forwards the two
 // solver constants to the shared setup helper.
@@ -450,7 +450,7 @@ extern "C" void hknpMxContactSolver_initConstants(void* self, float a, float b)
     hknpMxContactSolverSetup::initConstants(a, b);
 }
 
-// @f4 0x1417ac6f0
+// @f4 0x1417ac6f0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:232
 namespace ns_hknpMxContactSolver_hintUsingSameBodies {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -470,7 +470,7 @@ void hknpMxContactSolver_hintUsingSameBodies(hknpMxContactSolver* object, hknpCs
 }
 }   // namespace ns_hknpMxContactSolver_hintUsingSameBodies
 
-// @f4 0x1417ac710
+// @f4 0x1417ac710  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:238
 namespace ns_hknpMxContactSolver_resetHintUsingSameBodies {
 class hknpMxContactSolver;
 struct Object;
@@ -488,7 +488,7 @@ void hknpMxContactSolver_resetHintUsingSameBodies(hknpMxContactSolver* apArg1, O
 }
 }   // namespace ns_hknpMxContactSolver_resetHintUsingSameBodies
 
-// @f4 0x1417ac730
+// @f4 0x1417ac730  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:279
 namespace ns_hknpMxContactSolver_moveCrossGridRanges {
 extern const uint8_t hknpSpaceSplitter_s_cellPairToLinkIdlookup[];
 
@@ -613,7 +613,7 @@ void hknpMxContactSolver::moveCrossGridRanges(hknpSimulationThreadContext* tc,
 }
 }   // namespace ns_hknpMxContactSolver_moveCrossGridRanges
 
-// @f4 0x1417ac900
+// @f4 0x1417ac900  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:307
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMxContactSolver_copyCrossGridJacobians {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1417ac900); ported from Havok 2014 SDK Common/Base/Container/BlockStream/hkBlockStreamBaseRange.inl (Range::Range :31, Range::setStartPoint :44, LinkedRange::LinkedRange :103, appendPersistentRange :106), hkBlockStreamBaseIterators.inl (Reader::advanceAndAccessNext :30, Writer::advance :82, reserveBytes :112), hkBlockStream.inl (write16 :61), hkBlockStreamBaseRange.h:66 (HK_ALIGN16 on Range::m_startBlock); out-of-line callees Reader::setToRange/advanceToNewBlock, Writer::allocateAndAccessNewBlock, Range::setEndPoint declared only
@@ -1020,7 +1020,7 @@ void hknpMxContactSolver::copyCrossGridJacobians(hknpSimulationThreadContext* tc
 }   // namespace ns_hknpMxContactSolver_copyCrossGridJacobians
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417acc20
+// @f4 0x1417acc20  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:88
 namespace ns_hknpMxContactSolver_allocateTemps {
 class hkBlockStreamAllocator;
 
@@ -1122,7 +1122,7 @@ hknpCsJacRange* hknpMxContactSolver::allocateTemps(
 
 }   // namespace ns_hknpMxContactSolver_allocateTemps
 
-// @f4 0x1417b0100
+// @f4 0x1417b0100  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:92
 namespace ns_hknpMxContactSolver_allocateTemps_Impl_allocateTemps {
 // src: PC_PDB_2019 0x1417b0100
 // hknpMxContactSolver::allocateTemps'::`2'::Impl::allocateTemps(jacobianRange, writer)
@@ -1181,7 +1181,7 @@ void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(hknpCsContactJacRange*
 }
 }   // namespace ns_hknpMxContactSolver_allocateTemps_Impl_allocateTemps
 
-// @f4 0x1417b0170
+// @f4 0x1417b0170  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:291
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?
@@ -1245,7 +1245,7 @@ void hknpCalculateCorrectedDistances(const hkVector4f& velocities, const hkVecto
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417b02f0
+// @f4 0x1417b02f0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:370
 // src: PC_PDB_2019 0x1417b02f0
 
 // Q14: hknpContactSolverSetup_setRhsSubLastVelocity<4,1>; that name belongs to its twin 0x14191f8f0 (one name, one address).
@@ -1288,7 +1288,7 @@ void hknpContactSolverSetup_setRhsSubLastVelocity_4_1(
     updatedRhs.setAdd(sc, rhs);
 }
 
-// @f4 0x1417b0da0
+// @f4 0x1417b0da0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.inl:508
 namespace ns_hknpContactSolverFunctions_calcFrictionImpulse3_hknpMxContactSolver {
 struct hknpSolverStep
 {
@@ -1420,7 +1420,7 @@ namespace hknpContactSolverFunctions
 }
 }   // namespace ns_hknpContactSolverFunctions_calcFrictionImpulse3_hknpMxContactSolver
 
-// @f4 0x1417b0ed0
+// @f4 0x1417b0ed0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.inl:566
 namespace ns_hknpContactSolverFunctions_applyFrictionImpulse3_hknpMxContactSolver {
 
 // src: PDB 1.10.155 (members, the size, 0x30)
@@ -1577,7 +1577,7 @@ void hknpContactSolverFunctions::applyFrictionImpulse3<0, VelocitiesForContactPo
 }
 }   // namespace ns_hknpContactSolverFunctions_applyFrictionImpulse3_hknpMxContactSolver
 
-// @f4 0x1417b5320
+// @f4 0x1417b5320  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:65
 namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsContactJacRange {
 class hknpSimulationThreadContext;
 class hknpSolverStepInfo;
@@ -1645,7 +1645,7 @@ template const hknpCsJacRange* hknpConstraintSolver::iterateSolveJacobians<hknpC
     const hknpCsJacRange*, hknpSolverVelocity*, hknpSolverVelocity*, const hknpIdxRange&, const hknpIdxRange&);
 }   // namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsContactJacRange
 
-// @f4 0x1417b5750
+// @f4 0x1417b5750  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1497
 namespace hkMxVectorUtil
 {
 template <int M>
@@ -1669,7 +1669,7 @@ void rotateInverseDirection<3>(const hkMxVectorf<4>& rotation, const hkMxVectorf
 }
 }
 
-// @f4 0x1417b7600
+// @f4 0x1417b7600  Havok/common/base/container/blockstream/hkblockstream.inl:59
 namespace ns_hkBlockStream_Writer_write16_hknpMxContactJacobianBase_1 {
 typedef __m128 hkQuadReal;
 
@@ -1764,7 +1764,7 @@ S* hkBlockStream<T>::Writer::write16(const S* __restrict data, int numBytes)
 template hknpMxContactJacobianBase<1>* hkBlockStream<unsigned char>::Writer::write16<hknpMxContactJacobianBase<1> >(const hknpMxContactJacobianBase<1>* __restrict data, int numBytes);
 }   // namespace ns_hkBlockStream_Writer_write16_hknpMxContactJacobianBase_1
 
-// @f4 0x1417b7790
+// @f4 0x1417b7790  Havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpMxJacobianSorter.inl:184
 namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver {
 struct hknpCsContactJacWriter {
     uint64_t m_blockStream;
@@ -1800,7 +1800,7 @@ int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianS
 }
 }   // namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver
 
-// @f4 0x1417b7800
+// @f4 0x1417b7800  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:1013
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMxContactSolverSetup_BuildConfig_init {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1892,7 +1892,7 @@ void hknpMxContactSolverSetup::BuildConfig::_init(hknpMotion const * motionA, hk
 }   // namespace ns_hknpMxContactSolverSetup_BuildConfig_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417b7dc0
+// @f4 0x1417b7dc0  Havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpMxJacobianSorter.inl:157
 namespace ns_hknpMxJacobianSorter_flushElementRange {
 __declspec(align(16)) struct MxJacobianElement
 {
@@ -1937,7 +1937,7 @@ void hknpMxJacobianSorter::flushElementRange(int startIndex, int numElementsToFl
 }
 }   // namespace ns_hknpMxJacobianSorter_flushElementRange
 
-// @f4 0x1417b7e50
+// @f4 0x1417b7e50  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:50
 namespace ns_hknpModifierManager_getCombinedBodyFlagsSafe {
 // src: PC_PDB_2019 0x1417b7e50
 
@@ -1977,7 +1977,7 @@ hknpCollisionFlags hknpModifierManager::getCombinedBodyFlagsSafe(hknpCdBodyBase 
 }
 }   // namespace ns_hknpModifierManager_getCombinedBodyFlagsSafe
 
-// @f4 0x1417b7f20
+// @f4 0x1417b7f20  Havok/physics/physics/dynamics/solver/mxjacobiansorter/hknpMxJacobianSorter.inl:27
 namespace ns_hknpMxJacobianSorter_MxJacobianElement_initAndReserveEntry {
 template <int N>
 struct hknpMxContactJacobianBase;

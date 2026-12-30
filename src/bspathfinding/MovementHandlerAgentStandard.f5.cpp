@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementHandlerAgentStandard in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b3f900
+// @f4 0x142b3f900  bspathfinding/MovementHandlerAgentStandard.cpp:60
 namespace ns_init_fMaxAngleDeltaToTurnInPlaceS {
 // dynamic initializer for 'fMaxAngleDeltaToTurnInPlaceS'  // src: PDB 1.10.155
 
@@ -33,7 +33,7 @@ __int64 init_fMaxAngleDeltaToTurnInPlaceS()
 }
 }   // namespace ns_init_fMaxAngleDeltaToTurnInPlaceS
 
-// @f4 0x142b3f970
+// @f4 0x142b3f970  bspathfinding/MovementHandlerAgentStandard.cpp:61
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -52,7 +52,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fMaxAngleToConsiderFacingAndDirectionAlignedS);
 }
 
-// @f4 0x142b3fa00
+// @f4 0x142b3fa00  bspathfinding/MovementHandlerAgentStandard.cpp:62
 namespace ns_init_fMaxAngleToCrossBlendS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

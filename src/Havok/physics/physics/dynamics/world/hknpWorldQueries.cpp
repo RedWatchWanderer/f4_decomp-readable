@@ -25,7 +25,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x14151f470
+// @f4 0x14151f470  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:131
 namespace ns_hknpWorld_queryAabb_hkArray {
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
@@ -188,7 +188,7 @@ void hknpWorld::queryAabb(const hknpAabbQuery &query,
 }
 }   // namespace ns_hknpWorld_queryAabb_hkArray
 
-// @f4 0x14151fd40
+// @f4 0x14151fd40  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:43
 namespace ns_hknpWorld_castShape {
 class hknpCollisionQueryCollector;
 struct Object;
@@ -272,7 +272,7 @@ void hknpWorld::castShape(void* query, void* queryShapeOrientation, hknpCollisio
 }
 }   // namespace ns_hknpWorld_castShape
 
-// @f4 0x14151fe40
+// @f4 0x14151fe40  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:66
 namespace ns_hknpWorld_queryPoint {
 class hknpCollisionQueryCollector;
 struct Object;
@@ -357,7 +357,7 @@ void hknpWorld::queryPoint(void* query, hknpCollisionQueryCollector* collector)
 }
 }   // namespace ns_hknpWorld_queryPoint
 
-// @f4 0x14151ff30
+// @f4 0x14151ff30  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:90
 namespace ns_hknpWorld_getClosestPoints {
 class hknpCollisionQueryCollector;
 struct Object;
@@ -443,7 +443,7 @@ void hknpWorld::getClosestPoints(void* query, void* queryShapeTransform, hknpCol
 }
 }   // namespace ns_hknpWorld_getClosestPoints
 
-// @f4 0x141520060
+// @f4 0x141520060  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpWorldQueries {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -834,7 +834,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpWorldQueries
 
-// @f4 0x141520ac0
+// @f4 0x141520ac0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries {
 class hknpCollisionQueryCollector;
 struct LocalChildData;
@@ -937,7 +937,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* queryConte
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries
 
-// @f4 0x141520d00
+// @f4 0x141520d00  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries {
 // stand-in: QueryTransform (rotation columns, then the translation)
 struct hkTransformf {
@@ -1140,7 +1140,7 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries
 
-// @f4 0x141521040
+// @f4 0x141521040  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1152,7 +1152,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpWorldQueries(void* object, Dis
         hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x1415210b0
+// @f4 0x1415210b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpWorldQueries {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1697,7 +1697,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpWorldQueries(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpWorldQueries
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141521c70
+// @f4 0x141521c70  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries {
 // src: PC_PDB_2019 0x141521c70
 
@@ -1863,7 +1863,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpWorldQueries
 
-// @f4 0x141521ec0
+// @f4 0x141521ec0  Havok/common/base/container/array/hkarray.h:389
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class Allocator {
 public:
@@ -1891,7 +1891,7 @@ void hkInplaceArray_hknpBodyId_256_hkContainerHeapAllocator_dtor(ValueBuffer* bu
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x141521f30
+// @f4 0x141521f30  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:322
 namespace ns_hknpShapeQueryInterface_queryAabb {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -2035,7 +2035,7 @@ void hknpShapeQueryInterface::queryAabb(hknpCollisionQueryContext* queryContext,
 }
 }   // namespace ns_hknpShapeQueryInterface_queryAabb
 
-// @f4 0x141522060
+// @f4 0x141522060  Havok/common/base/types/geometry/aabb/hkAabbUtil.inl:92
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

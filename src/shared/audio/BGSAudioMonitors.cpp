@@ -12,7 +12,7 @@
 #include "enums/Rumble.h"
 #include "types/BSAudio.h"
 
-// @f4 0x140832260
+// @f4 0x140832260  shared/audio/BGSAudioMonitors.cpp:53
 namespace ns_BGSAudioMonitors_InitSDM {
 extern "C" void* BSAudioManager_QInstance();
 extern "C" void* BSAudioManager_QPlatformInstance();
@@ -56,7 +56,7 @@ extern "C" void BGSAudioMonitors_InitSDM()
 }
 }   // namespace ns_BGSAudioMonitors_InitSDM
 
-// @f4 0x140832340
+// @f4 0x140832340  shared/audio/BGSAudioMonitors.cpp:76
 namespace ns_BGSAudioMonitors_KillSDM {
 struct RegistrationContext;
 struct ResourceRegistry;
@@ -103,7 +103,7 @@ void BGSAudioMonitors_KillSDM()
 }
 }   // namespace ns_BGSAudioMonitors_KillSDM
 
-// @f4 0x1408323b0
+// @f4 0x1408323b0  shared/audio/BGSAudioMonitors.cpp:93
 namespace ns_BGSAudioMonitors_Update {
 extern bool bInitialized_2;
 extern bool bAudioRumbleEnabled_uValue_str;
@@ -139,7 +139,7 @@ void BGSAudioMonitors_Update(float afExponentAdjustment) {
 }
 }   // namespace ns_BGSAudioMonitors_Update
 
-// @f4 0x140832470
+// @f4 0x140832470  shared/audio/BGSAudioMonitors.cpp:111
 namespace ns_BGSAudioMonitors_QAudioRumbleEnabled {
 extern uint8_t bAudioRumbleEnabled_uValue_str;
 
@@ -149,7 +149,7 @@ uint32_t BGSAudioMonitors_QAudioRumbleEnabled()
 }
 }   // namespace ns_BGSAudioMonitors_QAudioRumbleEnabled
 
-// @f4 0x140832480
+// @f4 0x140832480  shared/audio/BGSAudioMonitors.cpp:115
 extern uint32_t uiSmallRumbleMonitorID;  // a 32-bit setting or counter
 
 // src: reasoned name (one instance of a value getter). Returns the value.
@@ -158,7 +158,7 @@ uint32_t BGSAudioMonitors_QSmallRumbleMonitor()
     return uiSmallRumbleMonitorID;
 }
 
-// @f4 0x140832490
+// @f4 0x140832490  shared/audio/BGSAudioMonitors.cpp:119
 namespace ns_BGSAudioMonitors_QBigRumbleMonitor {
 extern uint32_t uiBigRumbleMonitorID;  // a 32-bit setting or counter
 
@@ -169,7 +169,7 @@ uint32_t BGSAudioMonitors_QBigRumbleMonitor()
 }
 }   // namespace ns_BGSAudioMonitors_QBigRumbleMonitor
 
-// @f4 0x1408324a0
+// @f4 0x1408324a0  shared/audio/BGSAudioMonitors.cpp:123
 namespace ns_BGSAudioMonitors_QSidechainMonitor {
 extern uint32_t uiSidechainMonitorID;  // a 32-bit setting or counter
 
@@ -180,7 +180,7 @@ uint32_t BGSAudioMonitors_QSidechainMonitor()
 }
 }   // namespace ns_BGSAudioMonitors_QSidechainMonitor
 
-// @f4 0x1408324b0
+// @f4 0x1408324b0  shared/audio/BGSAudioMonitors.cpp:131
 namespace ns_BGSAudioMonitors_QSmallRumbleLevel {
 struct Settings
 {
@@ -196,7 +196,7 @@ float BGSAudioMonitors_QSmallRumbleLevel()
 }
 }   // namespace ns_BGSAudioMonitors_QSmallRumbleLevel
 
-// @f4 0x1408324d0
+// @f4 0x1408324d0  shared/audio/BGSAudioMonitors.cpp:135
 namespace ns_BGSAudioMonitors_QBigRumbleLevel {
 struct Settings
 {
@@ -212,7 +212,7 @@ float BGSAudioMonitors_QBigRumbleLevel()
 }
 }   // namespace ns_BGSAudioMonitors_QBigRumbleLevel
 
-// @f4 0x1408324f0
+// @f4 0x1408324f0  shared/audio/BGSAudioMonitors.cpp:127
 namespace ns_BGSAudioMonitors_QSidechainLevel {
 struct Settings
 {
@@ -228,14 +228,14 @@ float BGSAudioMonitors_QSidechainLevel()
 }
 }   // namespace ns_BGSAudioMonitors_QSidechainLevel
 
-// @f4 0x140832500
+// @f4 0x140832500  bsaudio/BSAudio.h:50
 struct PointerAtStart {
   float *pointer;
 };
 
 float BSAudioMonitor_Receiver_QAmplitude(const PointerAtStart *object) { return *object->pointer; }
 
-// @f4 0x142a6dc20
+// @f4 0x142a6dc20  shared/audio/BGSAudioMonitors.cpp:36
 namespace ns_init_SidechainMR {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -249,7 +249,7 @@ void init_SidechainMR()
 }
 }   // namespace ns_init_SidechainMR
 
-// @f4 0x142a6dc30
+// @f4 0x142a6dc30  shared/audio/BGSAudioMonitors.cpp:44
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -271,7 +271,7 @@ void InitINISetting_bAudioRumbleEnabled_Audio()
     atexit_atonexit(atexit_bAudioRumbleEnabled);
 }
 
-// @f4 0x142a6dc90
+// @f4 0x142a6dc90  shared/audio/BGSAudioMonitors.cpp:35
 namespace ns_init_bigAmp {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -285,7 +285,7 @@ void init_bigAmp()
 }
 }   // namespace ns_init_bigAmp
 
-// @f4 0x142a6ded0
+// @f4 0x142a6ded0  shared/audio/BGSAudioMonitors.cpp:34
 namespace ns_init_smallAmp {
 extern uint64_t BSAudioMonitor_Receiver_NoMonitor;
 extern uint64_t smallAmp;

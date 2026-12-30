@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 
-// @f4 0x140ce8940
+// @f4 0x140ce8940  game/savegame/BGSSaveLoadGlobalFunc.cpp:19
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(void* self, const char* str);
 extern "C" const char* BSFixedString_QString(void* self);
 extern "C" const char str_empty_33;
@@ -46,7 +46,7 @@ extern "C" Cls* ListChildren(Cls* self, void* arg)
     return self;
 }
 
-// @f4 0x140ce8a00
+// @f4 0x140ce8a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -59,7 +59,7 @@ bool BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_cedbb329_operator_call
 
-// @f4 0x140ce8a80
+// @f4 0x140ce8a80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call {
 // BSResource::Entry<BSStaticTriShapeDB::CpuBuffer*, ...> // src: PDB 1.10.155
 struct TriShapeEntry;
@@ -86,7 +86,7 @@ bool BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call(const TriShapeHandle* a
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call
 
-// @f4 0x140ce8b10
+// @f4 0x140ce8b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -106,7 +106,7 @@ bool BGSSaveLoadGlobalFunc_lambda_f68f35c6_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_operator_call
 
-// @f4 0x140ce8b60
+// @f4 0x140ce8b60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -126,7 +126,7 @@ bool BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl
 
-// @f4 0x140ce8be0
+// @f4 0x140ce8be0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -137,7 +137,7 @@ bool BGSSaveLoadGlobalFunc_lambda_f826b891_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140ce8c00
+// @f4 0x140ce8c00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -149,7 +149,7 @@ bool BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSSaveLoadGlobalFunc_lambda_f826b891_helper_func_cdecl
 
-// @f4 0x142a9c9b0
+// @f4 0x142a9c9b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc();
 void atexit_atonexit(void (*cleanup)());
 
@@ -159,7 +159,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGl
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadGlobalFunc);
 }
 
-// @f4 0x142a9c9c0
+// @f4 0x142a9c9c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc();
 void atexit_atonexit(void (*cleanup)());
@@ -171,7 +171,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadGlobalFunc
 
-// @f4 0x142a9c9d0
+// @f4 0x142a9c9d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadGlobalFunc[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

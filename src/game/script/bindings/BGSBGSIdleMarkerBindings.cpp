@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1412c7860
+// @f4 0x1412c7860  game/script/bindings/BGSBGSIdleMarkerBindings.cpp:18
 // src: STRING "IdleMarker" (the script object type name it passes); reasoned name. It forwards the type id 0x31 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSIdleMarkerTypeToScript(void** owner)
@@ -14,7 +14,7 @@ void GameScript_BindBGSIdleMarkerTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x31, "IdleMarker");
 }
 
-// @f4 0x142ad2060
+// @f4 0x142ad2060  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSIdleMarkerBindings;
@@ -30,7 +30,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSIdleMarkerBindings
 
-// @f4 0x142ad2090
+// @f4 0x142ad2090  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSIdleMarkerBindings[];
@@ -45,7 +45,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSIdleMarkerBindings
 
-// @f4 0x142ad20c0
+// @f4 0x142ad20c0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSIdleMarkerBindings;
@@ -61,7 +61,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSIdleMarkerBindings
 
-// @f4 0x142ad20f0
+// @f4 0x142ad20f0  bsscript/bsscriptconstants.h:44
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSIdleMarkerBindings;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -75,7 +75,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings()
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSIdleMarkerBindings);
 }
 
-// @f4 0x142ad2120
+// @f4 0x142ad2120  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSIdleMarkerBindings[];

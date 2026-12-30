@@ -25,7 +25,7 @@
 #include "types/TESDescription.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x141403320
+// @f4 0x141403320  game/script/bindings/BGSTESObjectREFRBindings.cpp:3806
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PC_PDB_2019 0x141403320
@@ -379,7 +379,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse
 
-// @f4 0x141403ea0
+// @f4 0x141403ea0  game/script/bindings/BGSTESObjectREFRBindings.cpp:4164
 namespace ns_GameScript_mem_ObjectReference_CalculateEncounterLevel {
 namespace BSScript
 {
@@ -411,7 +411,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_ObjectReference_CalculateEncounterLevel
 
-// @f4 0x141406a60
+// @f4 0x141406a60  game/script/bindings/BGSTESObjectREFRBindings.cpp:5216
 namespace ns_GameScript_mem_ObjectReference_GetHeadingAngle {
 // BSScript::IVirtualMachine: script VM interface.  // src: PDB 1.10.155
 struct IVirtualMachine
@@ -510,7 +510,7 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetHeadingAngle
 
-// @f4 0x141407970
+// @f4 0x141407970  game/script/bindings/BGSTESObjectREFRBindings.cpp:5609
 namespace ns_GameScript_mem_ObjectReference_GetValuePercentage {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -630,7 +630,7 @@ float GameScript_mem_ObjectReference_GetValuePercentage(IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetValuePercentage
 
-// @f4 0x141407cc0
+// @f4 0x141407cc0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5741
 namespace ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call {
 class TESObjectREFR;
 template<class I> class BSPointerHandleSmartPointer {
@@ -704,7 +704,7 @@ ok:
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call
 
-// @f4 0x14140fdb0
+// @f4 0x14140fdb0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8884
 namespace ns_GameScript_mem_ObjectReference_SetValue {
 class ActorValueInfo;
 class TESFile;
@@ -999,7 +999,7 @@ void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int 
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetValue
 
-// @f4 0x14141bc40
+// @f4 0x14141bc40  game/script/bindings/BGSTESObjectREFRBindings.cpp:5776
 namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_de9c7ddf {
 class ActorValueInfo;
 
@@ -1071,7 +1071,7 @@ bool GetWorkshopResourceObjectsLinkedRefChildVisitor::CheckItem<AddResourceObjec
 } // namespace GameScript
 }   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_de9c7ddf
 
-// @f4 0x14141bcd0
+// @f4 0x14141bcd0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5776
 namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16 {
 class ActorValueInfo;
 

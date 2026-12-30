@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x1407241c0
+// @f4 0x1407241c0  shared/ai/PackageDataUseWeapon.cpp:116
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

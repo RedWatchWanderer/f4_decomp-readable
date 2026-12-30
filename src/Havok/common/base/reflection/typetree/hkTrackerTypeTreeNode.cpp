@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include "shared/hkSubString.h"
 
-// @f4 0x141ab9c30
+// @f4 0x141ab9c30  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:24
 struct StateHolder
 {
     uint32_t state;
@@ -25,7 +25,7 @@ bool* hkTrackerTypeTreeNode_isNamedType(StateHolder* holder, bool* out)
     return out;
 }
 
-// @f4 0x141ab9c60
+// @f4 0x141ab9c60  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:29
 namespace ns_hkTrackerTypeTreeNode_isNamedType_char {
 // src: PC_PDB_2019 0x141ab9c60
 
@@ -69,7 +69,7 @@ hkBool hkTrackerTypeTreeNode::isNamedType(char const* name) const
 }
 }   // namespace ns_hkTrackerTypeTreeNode_isNamedType_char
 
-// @f4 0x141ab9cd0
+// @f4 0x141ab9cd0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:34
 hkOstream& operator<<(hkOstream&, const hkSubString&);
 class hkTrackerTypeTreeNode {
 public:
@@ -121,7 +121,7 @@ void hkTrackerTypeTreeNode::dumpType(hkOstream& stream) const
     }
 }
 
-// @f4 0x141ab9fc0
+// @f4 0x141ab9fc0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:16
 namespace ns_hkTrackerTypeTreeNode_ctor {
 struct hkTrackerTypeTreeNode;
 
@@ -150,7 +150,7 @@ hkTrackerTypeTreeNode* hkTrackerTypeTreeNode_ctor(hkTrackerTypeTreeNode* apArg1,
 }
 }   // namespace ns_hkTrackerTypeTreeNode_ctor
 
-// @f4 0x141ab9ff0
+// @f4 0x141ab9ff0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeNode.cpp:157
 extern void hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkTrackerTypeTreeNode_dumpType(void);
 
@@ -164,7 +164,7 @@ void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
   return;
 }
 
-// @f4 0x141aba010
+// @f4 0x141aba010  Havok/common/base/container/substring/hkSubString.h:50
 namespace ns_hkSubString_empty {
 struct hkSubString;
 

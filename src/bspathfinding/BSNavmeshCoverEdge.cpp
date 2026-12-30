@@ -8,7 +8,7 @@
 #include "types/BSNavmeshCoverEdge.h"
 #include "NiPoint3.h"
 
-// @f4 0x1424f9d70
+// @f4 0x1424f9d70  bspathfinding/BSNavmeshCoverEdge.cpp:52
 struct Pair
 {
     uint16_t low;
@@ -27,7 +27,7 @@ Pair* BSNavmeshCoverEdge_ctor(Pair* self, uint16_t l, uint16_t h)
     return self;
 }
 
-// @f4 0x1424f9e70
+// @f4 0x1424f9e70  bspathfinding/BSNavmeshCoverEdge.cpp:156
 extern volatile const float real_477fff00;
 
 // src: reasoned - scales input by real_477fff00 and truncates to int64
@@ -36,7 +36,7 @@ long long BSNavmeshCoverEdge_GetVertexPositionIndex(float value)
     return (long long)(value * real_477fff00);
 }
 
-// @f4 0x1424f9e90
+// @f4 0x1424f9e90  bspathfinding/BSNavmeshCoverEdge.cpp:164
 // BSNavmeshCoverEdge::Write  // src: PDB 1.10.155
 
 struct BSPathingStreamWrite;
@@ -62,7 +62,7 @@ void BSNavmeshCoverEdge_Write(BSNavmeshCoverEdge* edge, BSPathingStreamWrite* st
     stream->vtable->doWrite5(stream, edge->uiData);
 }
 
-// @f4 0x1424f9ee0
+// @f4 0x1424f9ee0  bspathfinding/BSNavmeshCoverEdge.cpp:177
 struct BSNavmeshCoverEdge_Read_VTable {
     void* unk00;
     void* unk08;
@@ -87,7 +87,7 @@ extern "C" void BSNavmeshCoverEdge_Read(void* dst, BSNavmeshCoverEdge_Read_Objec
     vt->unk20(obj, static_cast<uint8_t*>(dst) + 4);
 }
 
-// @f4 0x1424f9f30
+// @f4 0x1424f9f30  bspathfinding/BSNavmeshCoverEdge.cpp:60
 namespace ns_BSNavmeshCoverEdge_SetHeight {
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK;  // the field's mask
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiPosition;  // the field's position
@@ -100,7 +100,7 @@ void BSNavmeshCoverEdge_SetHeight(uint32_t* object, uint32_t auiHeight)
 }
 }   // namespace ns_BSNavmeshCoverEdge_SetHeight
 
-// @f4 0x1424f9f60
+// @f4 0x1424f9f60  bspathfinding/BSNavmeshCoverEdge.cpp:72
 namespace ns_BSNavmeshCoverEdge_SetConnectionData {
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_0_uiPosition;
@@ -138,7 +138,7 @@ void BSNavmeshCoverEdge::SetConnectionData(bool abContinuousLeft, bool abContinu
 }
 }   // namespace ns_BSNavmeshCoverEdge_SetConnectionData
 
-// @f4 0x1424fa040
+// @f4 0x1424fa040  bspathfinding/BSNavmeshCoverEdge.cpp:87
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_0_uiPosition;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_0_uiGranularity;
@@ -163,7 +163,7 @@ void BSNavmeshCoverEdge_SetLOSDistance(PackedRange* self, float minValue, float 
     self->packed = (merged & ~BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask) | (highPacked << BSNavmeshCoverEdgeBase_LOS_MASK_1_uiPosition);
 }
 
-// @f4 0x1424fa0c0
+// @f4 0x1424fa0c0  bspathfinding/BSNavmeshCoverEdge.cpp:100
 namespace ns_BSNavmeshCoverEdge_SetExtendEdge {
 // Layout of the packed fields in BSNavmeshCoverEdge::uiData: a mask and a shift per field.
 struct BSNavmeshCoverEdgeField {
@@ -198,7 +198,7 @@ void BSNavmeshCoverEdge::SetExtendEdge(bool abExtendLeft, bool abExtendRight)
 }
 }   // namespace ns_BSNavmeshCoverEdge_SetExtendEdge
 
-// @f4 0x1424fa110
+// @f4 0x1424fa110  bspathfinding/BSNavmeshCoverEdge.cpp:109
 // The bit-field description: which bits the caller owns and where the value goes.
 struct DataMask {
     uint32_t clearMask;
@@ -218,7 +218,7 @@ void BSNavmeshCoverEdge_SetData(MaskedData* self, uint32_t data, const DataMask*
     self->value = (self->value & ~mask->clearMask) | (data << mask->position);
 }
 
-// @f4 0x1424fa130
+// @f4 0x1424fa130  bspathfinding/BSNavmeshCoverEdge.cpp:197
 namespace ns_BSNavmeshCoverUtilities_FindConnectedCoverEdge {
 // src: PC_PDB_2019 0x1424fa130 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and layout names of the stand-in types)
@@ -350,7 +350,7 @@ unsigned short FindConnectedCoverEdge(const BSNavmesh* apNavmesh, unsigned short
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindConnectedCoverEdge
 
-// @f4 0x1424fa250
+// @f4 0x1424fa250  bspathfinding/BSNavmeshCoverEdge.cpp:251
 namespace ns_BSNavmeshCoverUtilities_FindConnectedEdges {
 
 class BSNavmesh
@@ -392,7 +392,7 @@ bool FindConnectedEdges(const BSNavmesh* apNavmesh, unsigned short ausCoverEdgeI
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindConnectedEdges
 
-// @f4 0x1424fa360
+// @f4 0x1424fa360  bspathfinding/BSNavmeshCoverEdge.cpp:284
 namespace ns_BSNavmeshCoverUtilities_GetConnectionHeight {
 // src: PC_PDB_2019 0x1424fa360
 
@@ -457,7 +457,7 @@ unsigned char BSNavmeshCoverUtilities::GetConnectionHeight(BSNavmesh const* apNa
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetConnectionHeight
 
-// @f4 0x1424fa400
+// @f4 0x1424fa400  bspathfinding/BSNavmeshCoverEdge.cpp:301
 namespace ns_BSNavmeshCoverUtilities_GetConnectedCoverHeight {
 extern const unsigned BSNavmeshCoverEdgeBase_HEIGHT_MASK;
 struct CoverHeightField {
@@ -504,7 +504,7 @@ void GetConnectedCoverHeight(const BSNavmesh* apNavmesh, unsigned short ausCover
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetConnectedCoverHeight
 
-// @f4 0x1424fa540
+// @f4 0x1424fa540  bspathfinding/BSNavmeshCoverEdge.cpp:330
 namespace ns_BSNavmeshCoverUtilities_FindContinuousEdges {
 struct NavigationMesh;
 
@@ -530,7 +530,7 @@ void BSNavmeshCoverUtilities_FindContinuousEdges(const NavigationMesh* apNavmesh
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindContinuousEdges
 
-// @f4 0x1424fa5f0
+// @f4 0x1424fa5f0  bspathfinding/BSNavmeshCoverEdge.cpp:349
 namespace ns_BSNavmeshCoverUtilities_FindContinuousEdgeExtent {
 struct Item {
 	uint32_t pad;
@@ -567,7 +567,7 @@ uint16_t BSNavmesh::BSNavmeshCoverUtilities_FindContinuousEdgeExtent(uint16_t au
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindContinuousEdgeExtent
 
-// @f4 0x1424fa6b0
+// @f4 0x1424fa6b0  bspathfinding/BSNavmeshCoverEdge.cpp:367
 namespace ns_BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent {
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK_1_uiMask;
@@ -624,7 +624,7 @@ uint16_t BSNavmesh::BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent(ui
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent
 
-// @f4 0x1424fa7b0
+// @f4 0x1424fa7b0  bspathfinding/BSNavmeshCoverEdge.cpp:395
 namespace ns_BSNavmeshCoverUtilities_FindOverlappingCoverEdges {
 struct NavPoint { float x, y, z; };
 struct EdgeRecord {
@@ -686,7 +686,7 @@ bool FindOverlappingEdgeRange(const EdgeMesh* mesh, uint16_t edge, const NavPoin
 }
 }   // namespace ns_BSNavmeshCoverUtilities_FindOverlappingCoverEdges
 
-// @f4 0x1424fa9e0
+// @f4 0x1424fa9e0  bspathfinding/BSNavmeshCoverEdge.cpp:438
 namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge {
 class BSNavmesh;
 void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(void* object, uint16_t from, uint16_t to, void* first, void* second);
@@ -698,7 +698,7 @@ void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* apNa
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge
 
-// @f4 0x1424faa00
+// @f4 0x1424faa00  bspathfinding/BSNavmeshCoverEdge.cpp:449
 namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 {
 struct NiPoint3 {
     float x, y, z;
@@ -748,7 +748,7 @@ void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const BSN
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2
 
-// @f4 0x1424fad30
+// @f4 0x1424fad30  bspathfinding/BSNavmeshCoverEdge.cpp:474
 namespace ns_BSNavmeshCoverUtilities_GetVertexPosition {
 struct BitField {
     uint32_t mask;
@@ -775,7 +775,7 @@ float BSNavmeshCoverUtilities_GetVertexPosition(const uint16_t* arCoverEdge, uin
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetVertexPosition
 
-// @f4 0x1424fad80
+// @f4 0x1424fad80  bspathfinding/BSNavmeshCoverEdge.cpp:383
 namespace ns_GetVertex {
 
 extern NiPoint3 NiPoint3_ZERO;  // the entry returned for an index out of range
@@ -790,14 +790,14 @@ NiPoint3* GetVertex(char* apNavmesh, uint16_t ausVertexIndex)
 }
 }   // namespace ns_GetVertex
 
-// @f4 0x1424fada0
+// @f4 0x1424fada0  bscore/win32/bscoremath_win32.inl:562
 // The smaller of a 32-bit unsigned value and an 8-bit one.
 unsigned int BSMIN(unsigned int a_value, unsigned char a_limit)
 {
 	return a_value < a_limit ? a_value : a_limit;
 }
 
-// @f4 0x1424fadb0
+// @f4 0x1424fadb0  bspathfinding/BSNavmeshCoverEdge.h:80
 namespace ns_BSNavmeshCoverEdge_QConnected {
 extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK[][4];
 
@@ -812,7 +812,7 @@ bool BSNavmeshCoverEdge_QConnected(const uint32_t* obj, uint32_t auiDirection)
 }
 }   // namespace ns_BSNavmeshCoverEdge_QConnected
 
-// @f4 0x1424fadd0
+// @f4 0x1424fadd0  bspathfinding/BSNavmeshCoverEdge.h:81
 namespace ns_BSNavmeshCoverEdge_QConnectedHeight {
 struct BitField
 {
@@ -841,7 +841,7 @@ uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QConnectedHeight(uint32_t auiDir
 }
 }   // namespace ns_BSNavmeshCoverEdge_QConnectedHeight
 
-// @f4 0x1424fadf0
+// @f4 0x1424fadf0  bspathfinding/BSNavmeshCoverEdge.h:82
 namespace ns_BSNavmeshCoverEdge_QConnectedStart {
 extern unsigned int BSNavmeshCoverEdgeBase_CONNECTED_START_MASK;  // a global bit mask
 
@@ -852,7 +852,7 @@ unsigned int BSNavmeshCoverEdge_QConnectedStart(const unsigned int* object)
 }
 }   // namespace ns_BSNavmeshCoverEdge_QConnectedStart
 
-// @f4 0x142b3a570
+// @f4 0x142b3a570  bspathfinding/BSNavmeshCoverEdge.cpp:44
 namespace ns_init_BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX {
 extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONNECTED_MASK_0_uiShift;
@@ -865,7 +865,7 @@ void init_BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX()
 }
 }   // namespace ns_init_BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX
 
-// @f4 0x142b3a590
+// @f4 0x142b3a590  bspathfinding/BSNavmeshCoverEdge.cpp:40
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity; // a bit index
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
 
@@ -875,7 +875,7 @@ void init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY()
     BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY = 1 << BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity;
 }
 
-// @f4 0x142b3a5b0
+// @f4 0x142b3a5b0  bspathfinding/BSNavmeshCoverEdge.cpp:41
 namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE {
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY;
 extern float real_3f800000;
@@ -888,7 +888,7 @@ void init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE()
 }
 }   // namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE
 
-// @f4 0x142b3a5e0
+// @f4 0x142b3a5e0  bspathfinding/BSNavmeshCoverEdge.cpp:38
 namespace ns_init_BSNavmeshCoverEdgeBase_HEIGHT_MAX {
 extern unsigned char BSNavmeshCoverEdgeBase_HEIGHT_MASK;
 extern unsigned char BSNavmeshCoverEdgeBase_HEIGHT_MAX;

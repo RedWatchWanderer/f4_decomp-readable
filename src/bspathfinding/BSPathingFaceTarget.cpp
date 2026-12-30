@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x1425345b0
+// @f4 0x1425345b0  bspathfinding/BSPathingFaceTarget.cpp:28
 class BSPathingStreamWrite {
 public:
     virtual void ReservedSlot0() = 0;
@@ -62,7 +62,7 @@ uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_76*>(arStream)->Invoke(value20);
 }
 
-// @f4 0x142534630
+// @f4 0x142534630  bspathfinding/BSPathingFaceTarget.cpp:40
 class BSPathingStreamRead
 {
 public:
@@ -104,7 +104,7 @@ void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
     arStream.Read(&fAngleToleranceCW);
 }
 
-// @f4 0x1425346c0
+// @f4 0x1425346c0  bspathfinding/BSPathingFaceTarget.cpp:53
 struct Object
 {
     bool BSPathingFaceTarget_HasFaceTarget() const;
@@ -118,7 +118,7 @@ bool Object::BSPathingFaceTarget_HasFaceTarget() const
     return value != 0;
 }
 
-// @f4 0x1425346d0
+// @f4 0x1425346d0  bspathfinding/BSPathingFaceTarget.cpp:62
 struct IMovementState {
     virtual void unk00() = 0;
     virtual void DoGetNumericID() = 0;
@@ -178,7 +178,7 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMoveme
     BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &sourceLoc, &sourceOrientation, &actorLoc, &actorEuler, arRetAngle, valid);
 }
 
-// @f4 0x142b3c2b0
+// @f4 0x142b3c2b0  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingFaceTarget;
 extern float real_41700000;
 extern float DEG_15_BSPathingFaceTarget;
@@ -188,7 +188,7 @@ void init_DEG_15_BSPathingFaceTarget()
 	DEG_15_BSPathingFaceTarget = real_41700000 * DEG_1_BSPathingFaceTarget;
 }
 
-// @f4 0x142b3c2d0
+// @f4 0x142b3c2d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPathingFaceTarget;
 extern float DEG_1_BSPathingFaceTarget;
 
@@ -197,7 +197,7 @@ void init_DEG_1_BSPathingFaceTarget()
     DEG_1_BSPathingFaceTarget = DEG_TO_RAD_BSPathingFaceTarget;
 }
 
-// @f4 0x142b3c2f0
+// @f4 0x142b3c2f0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSPathingFaceTarget;
 extern float fMaxAngleToConsiderForwardC_BSPathingFaceTarget;
 
@@ -206,7 +206,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingFaceTarget()
     fMaxAngleToConsiderForwardC_BSPathingFaceTarget = DEG_15_BSPathingFaceTarget;
 }
 
-// @f4 0x142b3c380
+// @f4 0x142b3c380  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSPathingFaceTarget;
 extern float fSmallAngleS_BSPathingFaceTarget;
 
@@ -215,7 +215,7 @@ void init_Movement_Constants_fSmallAngleS_BSPathingFaceTarget()
     fSmallAngleS_BSPathingFaceTarget = DEG_1_BSPathingFaceTarget;
 }
 
-// @f4 0x142b3c3a0
+// @f4 0x142b3c3a0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSPathingFaceTarget;
 extern float fSmallAngleSpeedS_BSPathingFaceTarget;
 

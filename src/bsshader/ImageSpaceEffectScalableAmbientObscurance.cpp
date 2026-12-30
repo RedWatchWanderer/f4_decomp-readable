@@ -10,7 +10,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428731b0
+// @f4 0x1428731b0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:413
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render {
 
 
@@ -96,7 +96,7 @@ void ImageSpaceEffectScalableAmbientObscurance::Render(BSTriShape* apGeometry, I
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render
 
-// @f4 0x142873300
+// @f4 0x142873300  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:101
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ActivateEditorMode {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -182,7 +182,7 @@ void ImageSpaceEffectScalableAmbientObscurance::ActivateEditorMode() {
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_ActivateEditorMode
 
-// @f4 0x142b4d440
+// @f4 0x142b4d440  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:22
 namespace ns_init_bSAOEnable {
 // src: PC_PDB_2019 0x142b4d440: bSAOEnable. One definition, two functions: its dynamic initializer 0x142b4d440 and its atexit
 // destructor 0x142c0a5f0.

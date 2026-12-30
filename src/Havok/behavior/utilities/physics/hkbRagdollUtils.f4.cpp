@@ -9,7 +9,7 @@
 #include "types/hkClass.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x1418a7320
+// @f4 0x1418a7320  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:130
 namespace ns_hkbRagdollUtils_setAnimationSkeletonClone {
 static __forceinline void *hkAllocateThread(size_t);
 

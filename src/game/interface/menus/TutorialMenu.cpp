@@ -8,7 +8,7 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x1412b5260
+// @f4 0x1412b5260  game/interface/menus/TutorialMenu.cpp:35
 namespace ns_TutorialMenu_ctor {
 struct UI;
 struct MovieView;
@@ -60,13 +60,13 @@ TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
 }
 }   // namespace ns_TutorialMenu_ctor
 
-// @f4 0x1412b5640
+// @f4 0x1412b5640  game/interface/menus/TutorialMenu.cpp:127
 // Does nothing (an empty override or callback).
 void TutorialMenu_OpenTutorialMenu()
 {
 }
 
-// @f4 0x1412b5650
+// @f4 0x1412b5650  game/interface/menus/TutorialMenu.cpp:144
 namespace ns_TutorialMenu_SaveGame {
 // src: PC_PDB_2019 0x1412b5650 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, layouts, the save helpers' layering)
@@ -149,7 +149,7 @@ void TutorialMenu::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TutorialMenu_SaveGame
 
-// @f4 0x1412b5860
+// @f4 0x1412b5860  game/interface/menus/TutorialMenu.cpp:174
 extern "C" {
     void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 }
@@ -168,7 +168,7 @@ void TutorialMenu_Revert()
     }
 }
 
-// @f4 0x1412b58a0
+// @f4 0x1412b58a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TutorialMenu_lambda_f9f26677_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -181,7 +181,7 @@ bool TutorialMenu_lambda_f9f26677_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_TutorialMenu_lambda_f9f26677_operator_call
 
-// @f4 0x1412b5920
+// @f4 0x1412b5920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TutorialMenu_lambda_6777d0fd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -194,7 +194,7 @@ bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_TutorialMenu_lambda_6777d0fd_operator_call
 
-// @f4 0x1412b59b0
+// @f4 0x1412b59b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TutorialMenu_lambda_321f06f0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -214,7 +214,7 @@ bool TutorialMenu_lambda_321f06f0_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TutorialMenu_lambda_321f06f0_operator_call
 
-// @f4 0x1412b5a00
+// @f4 0x1412b5a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TutorialMenu_lambda_321f06f0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -234,7 +234,7 @@ bool TutorialMenu_lambda_321f06f0_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TutorialMenu_lambda_321f06f0_helper_func_cdecl
 
-// @f4 0x1412b5a80
+// @f4 0x1412b5a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TutorialMenu_lambda_26d5463f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -247,7 +247,7 @@ bool TutorialMenu_lambda_26d5463f_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TutorialMenu_lambda_26d5463f_operator_call
 
-// @f4 0x1412b5aa0
+// @f4 0x1412b5aa0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -257,7 +257,7 @@ bool TutorialMenu_lambda_26d5463f_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x1412b5b00
+// @f4 0x1412b5b00  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT {
 enum DEFAULT_OBJECT
 {
@@ -316,7 +316,7 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT
 
-// @f4 0x1412b5b80
+// @f4 0x1412b5b80  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT_ArrayQuickSortFunctor_bool {
 // The game's default-object identifiers (an enum; its enumerators are not needed here).  src: PC_PDB_2019 (name)
 enum DEFAULT_OBJECT {
@@ -382,7 +382,7 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_DEFAULT_OBJECT_ArrayQuickSortFunctor_bool
 
-// @f4 0x1412b5c20
+// @f4 0x1412b5c20  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_DEFAULT_OBJECT {
 class SortedPointerArray;
 class ArrayEntry;
@@ -400,7 +400,7 @@ int32_t SortedInsert_DEFAULT_OBJECT(SortedPointerArray* arArray, ArrayEntry* con
 }
 }   // namespace ns_SortedInsert_DEFAULT_OBJECT
 
-// @f4 0x1412b5c60
+// @f4 0x1412b5c60  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator {
 struct SortedIntArray_X {
     int* data;
@@ -446,7 +446,7 @@ int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* arArray,
 }
 }   // namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator
 
-// @f4 0x1412b5d00
+// @f4 0x1412b5d00  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -460,7 +460,7 @@ void* BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1412b5d20
+// @f4 0x1412b5d20  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -484,7 +484,7 @@ Registration* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor(Registration* 
 }
 }   // namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_ctor
 
-// @f4 0x1412b5d80
+// @f4 0x1412b5d80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_dtor {
 struct DEFAULT_OBJECT;  // DEFAULT_OBJECT
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -548,7 +548,7 @@ TutorialMenu* TutorialMenu_ScalarDeletingDestructor(TutorialMenu* menu, uint32_t
 }
 }   // namespace ns_TutorialMenu_scalar_deleting_dtor
 
-// @f4 0x1412b5e60
+// @f4 0x1412b5e60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Clear {
 struct DEFAULT_OBJECT;  // DEFAULT_OBJECT
 
@@ -569,7 +569,7 @@ void DEFAULT_OBJECTArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412b5e90
+// @f4 0x1412b5e90  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu {
 // Allocates a 0xE0-byte object from the heap at Scaleform_Memory_pGlobalHeap and initializes it from a_source, with the TLS
 // allocation context set to 66 for the duration (saved and restored by an AllocContext helper).
@@ -617,13 +617,13 @@ IMenu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* arMessage
 }
 }   // namespace ns_TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu
 
-// @f4 0x1412b5f10
+// @f4 0x1412b5f10  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1412b5f20
+// @f4 0x1412b5f20  bscore/BSTArray.inl:745
 namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert {
 // Inserts one 4-byte element into a heap-allocated BSTArray at the given index.
 
@@ -650,7 +650,7 @@ bool BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, ui
 }
 }   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1412b5f90
+// @f4 0x1412b5f90  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

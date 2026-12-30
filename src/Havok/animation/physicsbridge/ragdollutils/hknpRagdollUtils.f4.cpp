@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x1419c2eb0
+// @f4 0x1419c2eb0  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:180
 namespace ns_hknpRagdollUtils_createSkeletonFromPhysicsSystem {
 class hkLocalFrame;
 class hknpShape;
@@ -100,7 +100,7 @@ hkaSkeleton* createSkeletonFromPhysicsSystem(const hknpPhysicsSystemData* system
 }
 }   // namespace ns_hknpRagdollUtils_createSkeletonFromPhysicsSystem
 
-// @f4 0x1419c3930
+// @f4 0x1419c3930  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:333
 namespace ns_hknpRagdollUtils_ConstraintTree_createConstraintTree {
 struct hknpConstraintCinfo
 {
@@ -255,7 +255,7 @@ void* g_createConstraintTree = (void*)&ConstraintTree::createConstraintTree;
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTree_createConstraintTree
 
-// @f4 0x1419c42b0
+// @f4 0x1419c42b0  Havok/animation/animation/rig/hkaSkeleton.inl:19
 namespace ns_hkaSkeleton_ctor_hknpRagdollUtils {
 // src: PC_PDB_2019 0x1419c42b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -346,7 +346,7 @@ hkaSkeleton::hkaSkeleton()
 }
 }   // namespace ns_hkaSkeleton_ctor_hknpRagdollUtils
 
-// @f4 0x1419c49d0
+// @f4 0x1419c49d0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkaBone_hkContainerHeapAllocator_expandOne {
 class hkBool
 {

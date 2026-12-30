@@ -14,7 +14,7 @@
 #include "MemoryManager.h"
 #include "fields/HorseCameraState.h"
 
-// @f4 0x141247560
+// @f4 0x141247560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -27,7 +27,7 @@ bool HorseCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_HorseCameraState_lambda_3917b636_operator_call
 
-// @f4 0x1412475b0
+// @f4 0x1412475b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HorseCameraState_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -47,7 +47,7 @@ bool HorseCameraState_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HorseCameraState_lambda_4b841932_operator_call
 
-// @f4 0x141247620
+// @f4 0x141247620  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -72,7 +72,7 @@ int HorseCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     return true;
 }
 
-// @f4 0x141247680
+// @f4 0x141247680  bsmain/Setting.h:728
 // HorseCameraState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -103,7 +103,7 @@ uint32_t Callback::HorseCameraState_lambda_8070c6ed_operator_call(void* a_key, I
     return 1;
 }
 
-// @f4 0x1412476c0
+// @f4 0x1412476c0  game/ai/camera/HorseCameraState.cpp:55
 namespace ns_HorseCameraState_ctor {
 struct TESCamera;
 
@@ -143,7 +143,7 @@ HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
 }
 }   // namespace ns_HorseCameraState_ctor
 
-// @f4 0x141247710
+// @f4 0x141247710  game/ai/camera/HorseCameraState.cpp:80
 namespace ns_HorseCameraState_Begin {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -419,7 +419,7 @@ void HorseCameraState_Begin(HorseCameraState* state)
 }
 }   // namespace ns_HorseCameraState_Begin
 
-// @f4 0x141247790
+// @f4 0x141247790  game/ai/camera/HorseCameraState.cpp:92
 // An object with a byte flag at +0x140.  src: reasoned name
 struct Object {
     char unknown000[0x140];
@@ -437,7 +437,7 @@ void Object::HorseCameraState_End()
     flag = 0;
 }
 
-// @f4 0x1412477c0
+// @f4 0x1412477c0  game/ai/camera/HorseCameraState.cpp:100
 namespace ns_HorseCameraState_GetFreeRotationMode {
 // The horse camera rotates freely when the third-person state's free rotation is on or the player controls hold the
 // toggle-POV state.
@@ -485,7 +485,7 @@ bool HorseCameraState::GetFreeRotationMode() const
 }
 }   // namespace ns_HorseCameraState_GetFreeRotationMode
 
-// @f4 0x1412477f0
+// @f4 0x1412477f0  game/ai/camera/HorseCameraState.cpp:158
 namespace ns_HorseCameraState_SetFreeRotationMode {
 class HorseCameraState;
 
@@ -494,7 +494,7 @@ void HorseCameraState_SetFreeRotationMode(HorseCameraState*)
 }
 }   // namespace ns_HorseCameraState_SetFreeRotationMode
 
-// @f4 0x141247990
+// @f4 0x141247990  game/ai/camera/HorseCameraState.cpp:214
 namespace ns_HorseCameraState_LoadGame {
 class HorseCameraStateLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(HorseCameraStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
@@ -567,7 +567,7 @@ void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuff
 }
 }   // namespace ns_HorseCameraState_LoadGame
 
-// @f4 0x141247a60
+// @f4 0x141247a60  game/ai/camera/HorseCameraState.cpp:229
 namespace ns_HorseCameraState_Revert {
 // Stand-in for the horse camera state; only the fields this function touches are named.
 // src: modding community (CommonLibF4) - BSUntypedPointerHandle: a 32-bit handle assigned from its raw value
@@ -635,7 +635,7 @@ void HorseCameraState_Revert(HorseCameraState* state) {
 }
 }   // namespace ns_HorseCameraState_Revert
 
-// @f4 0x141247aa0
+// @f4 0x141247aa0  game/ai/camera/HorseCameraState.cpp:237
 namespace ns_HorseCameraState_ProcessWeaponDrawnChange {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -747,14 +747,14 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool abDrawn)
 }
 }   // namespace ns_HorseCameraState_ProcessWeaponDrawnChange
 
-// @f4 0x141247b80
+// @f4 0x141247b80  game/ai/camera/HorseCameraState.cpp:60
 // src: reasoned - copy int from arg2 into 0x138
 void HorseCameraState_SetMount(void* self, void* other)
 {
     *(int *)&((fields::HorseCameraState *)self)->hMount_iBits = *(int*)other;
 }
 
-// @f4 0x141247b90
+// @f4 0x141247b90  game/ai/camera/HorseCameraState.cpp:68
 namespace ns_HorseCameraState_Init {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -851,7 +851,7 @@ void HorseCameraState::Init()
 }
 }   // namespace ns_HorseCameraState_Init
 
-// @f4 0x141248090
+// @f4 0x141248090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_8109cdb9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -864,7 +864,7 @@ bool HorseCameraState_lambda_8109cdb9_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_HorseCameraState_lambda_8109cdb9_operator_call
 
-// @f4 0x141248110
+// @f4 0x141248110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_00b64369_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -877,7 +877,7 @@ bool HorseCameraState_lambda_00b64369_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_HorseCameraState_lambda_00b64369_operator_call
 
-// @f4 0x1412481a0
+// @f4 0x1412481a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HorseCameraState_lambda_a1ef0ed4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -890,7 +890,7 @@ bool HorseCameraState_lambda_a1ef0ed4_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HorseCameraState_lambda_a1ef0ed4_operator_call
 
-// @f4 0x1412481c0
+// @f4 0x1412481c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -900,7 +900,7 @@ bool HorseCameraState_lambda_a1ef0ed4_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x141248210
+// @f4 0x141248210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HorseCameraState_lambda_8e34e2b4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -927,7 +927,7 @@ bool HorseCameraState_lambda_8e34e2b4_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_HorseCameraState_lambda_8e34e2b4_operator_call
 
-// @f4 0x141248260
+// @f4 0x141248260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HorseCameraState_lambda_8e34e2b4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -947,7 +947,7 @@ bool HorseCameraState_lambda_8e34e2b4_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_HorseCameraState_lambda_8e34e2b4_helper_func_cdecl
 
-// @f4 0x1412482c0
+// @f4 0x1412482c0  game/ai/camera/HorseCameraState.h:27
 namespace ns_HorseCameraState_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* ThirdPersonState_vftable;
@@ -1065,7 +1065,7 @@ HorseCameraState* HorseCameraState::HorseCameraState_scalar_deleting_dtor(uint32
 }
 }   // namespace ns_HorseCameraState_scalar_deleting_dtor
 
-// @f4 0x142ac3e20
+// @f4 0x142ac3e20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState();
@@ -1085,7 +1085,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseC
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HorseCameraState
 
-// @f4 0x142ac3e50
+// @f4 0x142ac3e50  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1094,7 +1094,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac3e60
+// @f4 0x142ac3e60  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1104,7 +1104,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraSt
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HorseCameraState);
 }
 
-// @f4 0x142ac3e70
+// @f4 0x142ac3e70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -1116,7 +1116,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraSta
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HorseCameraState
 
-// @f4 0x142ac3e80
+// @f4 0x142ac3e80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -1128,7 +1128,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HorseCameraState
 
-// @f4 0x142ac3e90
+// @f4 0x142ac3e90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HorseCameraState {
 extern float DEG_1_HorseCameraState;
 extern float real_41700000;
@@ -1140,7 +1140,7 @@ void init_DEG_15_HorseCameraState()
 }
 }   // namespace ns_init_DEG_15_HorseCameraState
 
-// @f4 0x142ac3eb0
+// @f4 0x142ac3eb0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HorseCameraState;
 extern float DEG_1_HorseCameraState;
 
@@ -1149,7 +1149,7 @@ void init_DEG_1_HorseCameraState()
     DEG_1_HorseCameraState = DEG_TO_RAD_HorseCameraState;
 }
 
-// @f4 0x142ac3ed0
+// @f4 0x142ac3ed0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HorseCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1158,7 +1158,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HorseCameraState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HorseCameraState, 0);
 }
 
-// @f4 0x142ac3ee0
+// @f4 0x142ac3ee0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HorseCameraState {
 extern float fHk2BSScaleSC_HorseCameraState;
 extern float fBS2HkScaleSC_HorseCameraState;
@@ -1170,7 +1170,7 @@ float init_bhkConvert_fBS2HkScaleSC_HorseCameraState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HorseCameraState
 
-// @f4 0x142ac3f70
+// @f4 0x142ac3f70  game/ai/camera/HorseCameraState.cpp:46
 namespace ns_init_fHorseMaxAngleRadsC {
 extern float fHorseMaxAngleBeforeTurn_G_uValue_str;
 extern float DEG_TO_RAD_HorseCameraState;
@@ -1182,7 +1182,7 @@ void init_fHorseMaxAngleRadsC() {
 }
 }   // namespace ns_init_fHorseMaxAngleRadsC
 
-// @f4 0x142ac4000
+// @f4 0x142ac4000  bspathfinding/MovementDefines.h:247
 extern float DEG_15_HorseCameraState;
 extern float fMaxAngleToConsiderForwardC_HorseCameraState;
 
@@ -1191,7 +1191,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HorseCameraState()
     fMaxAngleToConsiderForwardC_HorseCameraState = DEG_15_HorseCameraState;
 }
 
-// @f4 0x142ac42c0
+// @f4 0x142ac42c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HorseCameraState {
 extern float DEG_1_HorseCameraState;
 extern float fSmallAngleS_HorseCameraState;
@@ -1202,7 +1202,7 @@ void init_Movement_Constants_fSmallAngleS_HorseCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HorseCameraState
 
-// @f4 0x142ac42e0
+// @f4 0x142ac42e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HorseCameraState {
 extern float DEG_1_HorseCameraState;
 extern float fSmallAngleSpeedS_HorseCameraState;
@@ -1213,7 +1213,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HorseCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HorseCameraState
 
-// @f4 0x142ac4300
+// @f4 0x142ac4300  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HorseCameraState {
 // Static initializer: fills the global point at vBS2HkScaleSC_HorseCameraState with the scalar at fBS2HkScaleSC_HorseCameraState in all three components.
 
@@ -1229,7 +1229,7 @@ void init_bhkConvert_vBS2HkScaleSC_HorseCameraState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HorseCameraState
 
-// @f4 0x142ac4330
+// @f4 0x142ac4330  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_HorseCameraState;
 extern float vHk2BSScaleSC_HorseCameraState;
 extern float vHk2BSScaleSC_m128_f32_1_HorseCameraState;

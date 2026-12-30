@@ -30,7 +30,7 @@
 #include "types/BSMultiBound.h"
 #include "types/BSMultiBoundNode.h"
 
-// @f4 0x141cd84e0
+// @f4 0x141cd84e0  bsmain/BSMultiBoundNode.cpp:139
 namespace ns_BSMultiBoundNode_CopyMembers {
 uint64_t BSNiNode_CopyMembers();
 class BSMultiBound {
@@ -98,7 +98,7 @@ uint32_t BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, ui
 }
 }   // namespace ns_BSMultiBoundNode_CopyMembers
 
-// @f4 0x141cd8560
+// @f4 0x141cd8560  bsmain/BSMultiBoundNode.cpp:156
 uint64_t NiNode_LoadBinary();
 uint64_t NiStream_ReadLinkID(uint64_t);
 class DispatchInterface141cd8560_3d {
@@ -125,7 +125,7 @@ uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, uint64_t arStream)
     return callResult3;
 }
 
-// @f4 0x141cd85c0
+// @f4 0x141cd85c0  bsmain/BSMultiBoundNode.cpp:170
 namespace ns_BSMultiBoundNode_LinkObject {
 uint64_t NiNode_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
@@ -167,7 +167,7 @@ uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
 }
 }   // namespace ns_BSMultiBoundNode_LinkObject
 
-// @f4 0x141cd8620
+// @f4 0x141cd8620  bsmain/BSMultiBoundNode.cpp:184
 extern "C" bool NiNode_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141cd8620 {
@@ -188,7 +188,7 @@ extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* 
     return true;
 }
 
-// @f4 0x141cd8670
+// @f4 0x141cd8670  bsmain/BSMultiBoundNode.cpp:200
 namespace ns_BSMultiBoundNode_SaveBinary {
 // Writes a multi-bound node: its node data, a link to its multi-bound object, then its culling mode.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -255,7 +255,7 @@ void BSMultiBoundNode::BSMultiBoundNode_SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSMultiBoundNode_SaveBinary
 
-// @f4 0x141cd86d0
+// @f4 0x141cd86d0  bsmain/BSMultiBoundNode.cpp:214
 namespace ns_BSMultiBoundNode_IsEqual {
 // Compares the node with another as any node does, then answers whether both have the same multi-bound (the node comparison's own answer is not used).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -296,7 +296,7 @@ bool BSMultiBoundNode::BSMultiBoundNode_IsEqual(NiObject* apObject)
 }
 }   // namespace ns_BSMultiBoundNode_IsEqual
 
-// @f4 0x141cd8710
+// @f4 0x141cd8710  bsmain/BSMultiBoundNode.cpp:233
 namespace ns_BSMultiBoundNode_CreateObject {
 // BSMultiBoundNode_CreateObject: BSMultiBoundNode creation function: allocates a 16-byte aligned node from the
 // small-block pool, builds the NiNode base, installs the vtable and clears the multi-bound
@@ -342,7 +342,7 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
 }
 }   // namespace ns_BSMultiBoundNode_CreateObject
 
-// @f4 0x141cd8790
+// @f4 0x141cd8790  bsmain/BSMultiBoundNode.cpp:49
 namespace ns_BSMultiBoundNode_ctor {
 struct BSMultiBoundNode
 {
@@ -364,7 +364,7 @@ BSMultiBoundNode* BSMultiBoundNode_ctor(BSMultiBoundNode* apThis)
 }
 }   // namespace ns_BSMultiBoundNode_ctor
 
-// @f4 0x141cd87d0
+// @f4 0x141cd87d0  bsmain/BSMultiBoundNode.cpp:108
 namespace ns_BSMultiBoundNode_ctor_NiNode {
 class NiNode;
 extern "C" void BSNiNode_ctor_NiNode(void* self, void* param, uint8_t flag);
@@ -388,7 +388,7 @@ extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self
 }
 }   // namespace ns_BSMultiBoundNode_ctor_NiNode
 
-// @f4 0x141cd8810
+// @f4 0x141cd8810  bsmain/BSMultiBoundNode.cpp:115
 namespace ns_BSMultiBoundNode_dtor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -453,7 +453,7 @@ BSMultiBoundNode::~BSMultiBoundNode() throw()
 }
 }   // namespace ns_BSMultiBoundNode_dtor
 
-// @f4 0x141cd8880
+// @f4 0x141cd8880  bsmain/BSMultiBoundNode.cpp:54
 class BSMultiBoundRoom;
 
 BSMultiBoundRoom* BSMultiBoundNode_IsMultiBoundNode(BSMultiBoundRoom* self)
@@ -461,7 +461,7 @@ BSMultiBoundRoom* BSMultiBoundNode_IsMultiBoundNode(BSMultiBoundRoom* self)
     return self;
 }
 
-// @f4 0x141cd8a20
+// @f4 0x141cd8a20  bsmain/BSMultiBoundNode.cpp:387
 namespace ns_BSMultiBoundNode_UpdateWorldBound {
 // src: PC_PDB_2019 0x141cd8a20
 
@@ -602,7 +602,7 @@ void BSMultiBoundNode::UpdateWorldBound()
 }
 }   // namespace ns_BSMultiBoundNode_UpdateWorldBound
 
-// @f4 0x141cd8d10
+// @f4 0x141cd8d10  bsmain/BSMultiBoundNode.cpp:87
 namespace ns_BSMultiBoundNode_UpdateUpwardPass {
 // The upward update pass of a multi-bound node: the node's own pass, then the world bound is updated.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -631,7 +631,7 @@ void BSMultiBoundNode::BSMultiBoundNode_UpdateUpwardPass(NiUpdateData& arData)
 }
 }   // namespace ns_BSMultiBoundNode_UpdateUpwardPass
 
-// @f4 0x141cd8d40
+// @f4 0x141cd8d40  bsmain/BSMultiBoundNode.cpp:98
 class BSMultiBoundNode;
 
 int BSMultiBoundNode_GetMultiBoundRoom(const BSMultiBoundNode*)
@@ -639,7 +639,7 @@ int BSMultiBoundNode_GetMultiBoundRoom(const BSMultiBoundNode*)
     return 0;
 }
 
-// @f4 0x141cd8d50
+// @f4 0x141cd8d50  bsmain/BSMultiBoundNode.cpp:466
 namespace ns_BSMultiBoundNode_FindMultiboundNode {
 // src: PC_PDB_2019 0x141cd8d50
 class NiRTTI
@@ -707,7 +707,7 @@ BSMultiBoundNode* BSMultiBoundNode::FindMultiboundNode(NiAVObject* apObject)
 }
 }   // namespace ns_BSMultiBoundNode_FindMultiboundNode
 
-// @f4 0x141cd8dc0
+// @f4 0x141cd8dc0  bsmain/BSMultiBoundNode.cpp:483
 namespace ns_BSMultiBoundNode_QPointWithin {
 // A multi-bound scene node.  Only the member forwarded by this virtual is
 // modelled.  src: RTTI (BSMultiBoundNode)
@@ -727,7 +727,7 @@ bool BSMultiBoundNode_Forward(BSMultiBoundNode* self)
 }
 }   // namespace ns_BSMultiBoundNode_QPointWithin
 
-// @f4 0x141cd8de0
+// @f4 0x141cd8de0  bsmain/BSMultiBoundNode.cpp:492
 namespace ns_BSMultiBoundNode_CheckBound_NiBound {
 // Whether the node's multi-bound data passes its check against a bound.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -803,7 +803,7 @@ bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& aTarge
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_NiBound
 
-// @f4 0x141cd8e00
+// @f4 0x141cd8e00  bsmain/BSMultiBoundNode.cpp:505
 namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound {
 // Whether the node's multi-bound data passes its check against another multi-bound.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -879,7 +879,7 @@ bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBou
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound
 
-// @f4 0x141cd8e20
+// @f4 0x141cd8e20  bsmain/BSMultiBoundNode.cpp:236
 namespace ns_CreateNS_BSMultiBoundNode_Create {
 void BSMultiBoundNode_CreateObject();
 
@@ -890,7 +890,7 @@ void CreateNS_BSMultiBoundNode_Create(void)
 }
 }   // namespace ns_CreateNS_BSMultiBoundNode_Create
 
-// @f4 0x141cd8e30
+// @f4 0x141cd8e30  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 // Writes a 4-byte value from a_data through virtual 0x28 and advances the stream position by the bytes written.
 
 class Stream141cd8e30
@@ -913,7 +913,7 @@ void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(co
 	position += Write(a_data, 4);
 }
 
-// @f4 0x141cd8e50
+// @f4 0x141cd8e50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -928,7 +928,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     stream->position += transferred;
 }
 
-// @f4 0x141cd8e70
+// @f4 0x141cd8e70  gamebryo/corelibs/nimain/NiStream.inl:42
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -955,7 +955,7 @@ void Reader::NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* buffer)
     s->position += s->Read(buffer, 4);
 }
 
-// @f4 0x141cd8ea0
+// @f4 0x141cd8ea0  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_BSCullingProcess_BSCPCullingType {
 // src: PDB 1.10.155  NiStreamSaveEnum<enum BSCullingProcess::BSCPCullingType>
 // Writes one enum value to the stream's binary output, accounting for the
@@ -1084,7 +1084,7 @@ void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t f
 }
 }   // namespace ns_BSMultiBoundNode_scalar_deleting_dtor
 
-// @f4 0x141cd8fa0
+// @f4 0x141cd8fa0  bsmain/BSMultiBoundNode.h:44
 class NiRTTI;
 class BSMultiBoundNode;
 extern const NiRTTI BSMultiBoundNode_ms_RTTI;
@@ -1095,7 +1095,7 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
     return &BSMultiBoundNode_ms_RTTI;
 }
 
-// @f4 0x141cd8fb0
+// @f4 0x141cd8fb0  bsmain/BSMultiBoundNode.h:65
 struct Obj {
     char m_pad[0x148];
     int m_value;
@@ -1103,7 +1103,7 @@ struct Obj {
 
 int BSMultiBoundNode_QCullingMode(Obj* self) { return self->m_value; }
 
-// @f4 0x142af4df0
+// @f4 0x142af4df0  bsmain/BSMultiBoundNode.cpp:34
 namespace ns_init_BSMultiBoundNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

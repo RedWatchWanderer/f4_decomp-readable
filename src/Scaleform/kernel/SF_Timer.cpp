@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x142122800
+// @f4 0x142122800  Scaleform/kernel/SF_Timer.cpp:57
 extern uint64_t StartTime;
 extern uint32_t S1_SF_Timer;
 extern double real_3eb0c6f7a0b5ed8d;
@@ -22,7 +22,7 @@ double Scaleform_Timer_GetProfileSeconds()
     return (double)elapsed * real_3eb0c6f7a0b5ed8d;
 }
 
-// @f4 0x142122850
+// @f4 0x142122850  Scaleform/kernel/SF_Timer.cpp:53
 namespace ns_Scaleform_Timer_GetProfileTicks {
 struct CounterTarget;
 
@@ -71,7 +71,7 @@ uint64_t Scaleform_Timer_GetProfileTicks()
 }
 }   // namespace ns_Scaleform_Timer_GetProfileTicks
 
-// @f4 0x1421228e0
+// @f4 0x1421228e0  Scaleform/kernel/SF_Timer.cpp:175
 namespace ns_Scaleform_Timer_GetRawFrequency {
 struct LARGE_INTEGER
 {
@@ -115,7 +115,7 @@ uint64_t Scaleform::Timer::GetRawFrequency()
 }
 }   // namespace ns_Scaleform_Timer_GetRawFrequency
 
-// @f4 0x142122930
+// @f4 0x142122930  Scaleform/kernel/SF_Timer.cpp:166
 namespace ns_Scaleform_Timer_GetRawTicks {
 struct TimerOverride
 {
@@ -139,7 +139,7 @@ uint64_t Scaleform_Timer_GetRawTicks()
 }
 }   // namespace ns_Scaleform_Timer_GetRawTicks
 
-// @f4 0x142122970
+// @f4 0x142122970  Scaleform/kernel/SF_Timer.cpp:71
 namespace ns_Scaleform_Timer_GetTicks {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
@@ -161,7 +161,7 @@ unsigned __int64 Timer::GetTicks()
 }
 }   // namespace ns_Scaleform_Timer_GetTicks
 
-// @f4 0x142122990
+// @f4 0x142122990  Scaleform/kernel/SF_Timer.cpp:76
 extern void (*imp_GetTickCount64)(void);
 
 void Scaleform_Timer_GetTicksMs(void)
@@ -170,7 +170,7 @@ void Scaleform_Timer_GetTicksMs(void)
     return;
 }
 
-// @f4 0x1421229a0
+// @f4 0x1421229a0  Scaleform/kernel/SF_Timer.cpp:365
 extern void* TimerOverrideInstance;
 
 void* Scaleform_Timer_GetTimerOverride()
@@ -178,7 +178,7 @@ void* Scaleform_Timer_GetTimerOverride()
     return TimerOverrideInstance;
 }
 
-// @f4 0x1421229b0
+// @f4 0x1421229b0  Scaleform/kernel/SF_Timer.cpp:360
 extern void* TimerOverrideInstance;
 
 void Scaleform_Timer_SetTimerOverride(void* apArg1)
@@ -186,7 +186,7 @@ void Scaleform_Timer_SetTimerOverride(void* apArg1)
     TimerOverrideInstance = apArg1;
 }
 
-// @f4 0x1421229c0
+// @f4 0x1421229c0  Scaleform/kernel/SF_Timer.h:83
 namespace ns_Scaleform_Timer_TicksToSeconds {
 // src: PC_PDB_2019 0x1421229c0
 // Scaleform::Timer::TicksToSeconds
@@ -207,12 +207,12 @@ double Timer::TicksToSeconds(unsigned __int64 ticks)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Timer_TicksToSeconds
 
-// @f4 0x1421229e0
+// @f4 0x1421229e0  Scaleform/kernel/SF_Timer.cpp:81
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Timer_initializeTimerSystem() {
 }
 
-// @f4 0x1421229f0
+// @f4 0x1421229f0  Scaleform/kernel/SF_Timer.cpp:84
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Timer_shutdownTimerSystem() {
 }

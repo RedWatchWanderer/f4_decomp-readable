@@ -9,7 +9,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f51bc0
+// @f4 0x141f51bc0  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:29
 #pragma push_macro("HK_FORCE_INLINE")
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline

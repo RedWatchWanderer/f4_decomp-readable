@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "types/BGSSaveLoadFile.h"
 
-// @f4 0x140ce8d40
+// @f4 0x140ce8d40  game/savegame/BGSSaveLoadHeader.cpp:170
 class PlayerCharacter : public Actor {};
 // Only slot 58 (+0x1d0) is called; the other slots stand in so it lands at that offset.
 class TESRace {
@@ -228,14 +228,14 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
     ScreenShot::SaveScreenShot(apFile, aspScreenshot);
 }
 
-// @f4 0x142a9cb20
+// @f4 0x142a9cb20  game/savegame/BGSSaveLoadHeader.cpp:123
 namespace ns_init_sSaveGameFaceScreenshotName {
 // src: PC_PDB_2019 0x142a9cb20: sSaveGameFaceScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb20 and its atexit
 // destructor 0x142bd8260.
 SettingT<INISettingCollection> sSaveGameFaceScreenshotName("sSaveGameFaceScreenshotName", "BGSSaveLoadHeader_FaceScreenshot");
 }   // namespace ns_init_sSaveGameFaceScreenshotName
 
-// @f4 0x142a9cb80
+// @f4 0x142a9cb80  game/savegame/BGSSaveLoadHeader.cpp:122
 namespace ns_init_sSaveGameScreenshotName {
 // src: PC_PDB_2019 0x142a9cb80: sSaveGameScreenshotName. One definition, two functions: its dynamic initializer 0x142a9cb80 and its atexit
 // destructor 0x142bd82a0.

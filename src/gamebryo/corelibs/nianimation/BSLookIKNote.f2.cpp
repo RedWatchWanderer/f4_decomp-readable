@@ -5,7 +5,7 @@
 #include "types/BSAnimNote.h"
 #include "types/BSLookIKNote.h"
 
-// @f4 0x141c48d10
+// @f4 0x141c48d10  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:138
 // src: PC_PDB_2019 0x141c48d10
 
 

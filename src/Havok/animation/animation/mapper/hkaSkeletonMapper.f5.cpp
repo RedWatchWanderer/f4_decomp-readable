@@ -6,7 +6,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x1418733e0
+// @f4 0x1418733e0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaSkeletonMapper_mapPose_hkQsTransformf {
 // src: Havok 2014.1.0 SDK Animation/Animation/Mapper/hkaSkeletonMapper.h:60-64 (mapPose signature);
@@ -366,7 +366,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
 }   // namespace ns_hkaSkeletonMapper_mapPose_hkQsTransformf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141875440
+// @f4 0x141875440  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:301
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

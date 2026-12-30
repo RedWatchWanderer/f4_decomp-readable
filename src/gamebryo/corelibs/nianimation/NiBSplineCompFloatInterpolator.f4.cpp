@@ -14,7 +14,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiBSplineInterpolator.h"
 
-// @f4 0x141c370d0
+// @f4 0x141c370d0  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:125
 namespace ns_NiBSplineCompFloatInterpolator_CreateClone {
 extern __declspec(thread) int32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -91,7 +91,7 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(NiCloningProcess& kCloning
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CreateClone
 
-// @f4 0x141c37330
+// @f4 0x141c37330  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:143
 namespace ns_NiBSplineCompFloatInterpolator_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

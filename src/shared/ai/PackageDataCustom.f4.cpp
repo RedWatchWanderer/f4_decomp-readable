@@ -9,7 +9,7 @@
 #include "types/TESPackage.h"
 #include "shared/BGSPackageDataList.h"
 
-// @f4 0x14071ff90
+// @f4 0x14071ff90  shared/ai/PackageDataCustom.cpp:355
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -69,7 +69,7 @@ TESCustomPackageData::TESCustomPackageData()
 }
 }   // namespace ns_TESCustomPackageData_ctor_PackageDataCustom
 
-// @f4 0x1407201d0
+// @f4 0x1407201d0  shared/ai/PackageDataCustom.cpp:573
 namespace ns_TESCustomPackageData_Copy {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

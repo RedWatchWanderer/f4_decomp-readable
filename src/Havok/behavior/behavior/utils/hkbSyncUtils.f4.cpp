@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbSyncUtils.h"
 
-// @f4 0x1419ba6a0
+// @f4 0x1419ba6a0  Havok/behavior/behavior/utils/hkbSyncUtils.cpp:22
 namespace ns_hkbSyncUtils_computeCommonSyncPoints {
 struct SyncPoint {
   int m_id;
@@ -73,7 +73,7 @@ int hkbSyncUtils::computeCommonSyncPoints(hkbGeneratorSyncInfo **syncInfos, int 
 }
 }   // namespace ns_hkbSyncUtils_computeCommonSyncPoints
 
-// @f4 0x1419ba9e0
+// @f4 0x1419ba9e0  Havok/behavior/behavior/utils/hkbSyncUtils.cpp:272
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -267,7 +267,7 @@ void hkbSyncUtils::computePlaybackSpeeds(hkbGeneratorSyncInfo **activeSyncInfos,
   }
 }
 
-// @f4 0x1419bbc50
+// @f4 0x1419bbc50  Havok/common/base/container/pointermap/hklocalpointermap.h:28
 namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 

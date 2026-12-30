@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142468900
+// @f4 0x142468900  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry {
 namespace Scaleform {
 namespace Alg {
@@ -147,7 +147,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry
 
-// @f4 0x14246b9c0
+// @f4 0x14246b9c0  Scaleform/render/Render_TextMeshProvider.cpp:126
 namespace ns_Scaleform_Render_VectorGlyphShape_GetData {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1370,7 +1370,7 @@ bool VectorGlyphShape::GetData(MeshBase *mesh, VertexOutput* verOut, unsigned me
 }}
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_GetData
 
-// @f4 0x14246f270
+// @f4 0x14246f270  Scaleform/render/Render_TextMeshProvider.cpp:1613
 namespace ns_Scaleform_Render_TextMeshProvider_calcHeightRatio {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1853,7 +1853,7 @@ float TextMeshProvider::calcHeightRatio(const HMatrix& m, const Matrix4F& m4, co
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_calcHeightRatio
 
-// @f4 0x14246fb30
+// @f4 0x14246fb30  Scaleform/render/Render_TextMeshProvider.cpp:924
 namespace ns_Scaleform_Render_TextMeshProvider_generateImageMesh {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2630,7 +2630,7 @@ bool TextMeshProvider::generateImageMesh(VertexOutput* verOut, const TextMeshLay
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateImageMesh
 
-// @f4 0x14246fe20
+// @f4 0x14246fe20  Scaleform/render/Render_TextMeshProvider.cpp:1145
 namespace ns_Scaleform_Render_TextMeshProvider_generateMask {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3140,7 +3140,7 @@ bool TextMeshProvider::generateMask(VertexOutput* verOut, const TextMeshLayer& l
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateMask
 
-// @f4 0x14246ffc0
+// @f4 0x14246ffc0  Scaleform/render/Render_TextMeshProvider.cpp:1177
 namespace ns_Scaleform_Render_TextMeshProvider_generateNullVectorMesh {
 namespace Scaleform {
 namespace Render {
@@ -3199,7 +3199,7 @@ bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateNullVectorMesh
 
-// @f4 0x1424700a0
+// @f4 0x1424700a0  Scaleform/render/Render_TextMeshProvider.cpp:100
 namespace ns_Scaleform_Render_VectorGlyphShape_generateNullVectorMesh {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -3260,7 +3260,7 @@ bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_generateNullVectorMesh
 
-// @f4 0x142470180
+// @f4 0x142470180  Scaleform/render/Render_TextMeshProvider.cpp:844
 namespace ns_Scaleform_Render_TextMeshProvider_generatePackedMesh {
 // src: Scaleform GFx 4.3.28 Src/Render/Render_TextMeshProvider.cpp:843
 
@@ -3577,7 +3577,7 @@ bool TextMeshProvider::generatePackedMesh(VertexOutput* verOut, const TextMeshLa
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generatePackedMesh
 
-// @f4 0x142470640
+// @f4 0x142470640  Scaleform/render/Render_TextMeshProvider.cpp:770
 namespace ns_Scaleform_Render_TextMeshProvider_generateRasterMesh {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4233,7 +4233,7 @@ bool TextMeshProvider::generateRasterMesh(VertexOutput* verOut, const TextMeshLa
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateRasterMesh
 
-// @f4 0x142470a30
+// @f4 0x142470a30  Scaleform/render/Render_TextMeshProvider.cpp:650
 namespace ns_Scaleform_Render_TextMeshProvider_generateRectangle {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5399,7 +5399,7 @@ bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateRectangle
 
-// @f4 0x142471fb0
+// @f4 0x142471fb0  Scaleform/render/Render_TextMeshProvider.cpp:493
 namespace ns_Scaleform_Render_TextMeshProvider_setMeshData {
 extern const unsigned char Scaleform_Render_Factors[4];
 namespace Scaleform {

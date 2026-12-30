@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f63c80
+// @f4 0x141f63c80  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:54
 namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f63c80 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -93,7 +93,7 @@ BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(hkFinishLoade
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f647f0
+// @f4 0x141f647f0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:76
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_BSCyclicBlendTransitionGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

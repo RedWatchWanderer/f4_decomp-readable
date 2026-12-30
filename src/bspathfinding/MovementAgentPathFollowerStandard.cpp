@@ -49,7 +49,7 @@
 #include "shared/IPathFollowerState.h"
 #include "types/IMovementSelectIdle.h"
 
-// @f4 0x142503a80
+// @f4 0x142503a80  bspathfinding/MovementAgentPathFollowerStandard.cpp:249
 namespace ns_IMovementSelectIdle_dtor {
 extern const char IMovementSelectIdle_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -61,7 +61,7 @@ void IMovementSelectIdle_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementSelectIdle_dtor
 
-// @f4 0x142503aa0
+// @f4 0x142503aa0  bspathfinding/MovementAgentPathFollowerStandard.cpp:262
 namespace ns_IPathFollowerAction_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -75,7 +75,7 @@ void IPathFollowerAction_dtor(void* self)
 }
 }   // namespace ns_IPathFollowerAction_dtor
 
-// @f4 0x142503ac0
+// @f4 0x142503ac0  bspathfinding/MovementAgentPathFollowerStandard.cpp:271
 namespace ns_IPathFollowerAction_Init {
 class IPathFollowerAction;
 
@@ -85,7 +85,7 @@ bool IPathFollowerAction_Init(const IPathFollowerAction*)
 }
 }   // namespace ns_IPathFollowerAction_Init
 
-// @f4 0x142503ad0
+// @f4 0x142503ad0  bspathfinding/MovementAgentPathFollowerStandard.cpp:93
 namespace ns_IMovementQueryPathFollowing_dtor {
 extern const char IMovementQueryPathFollowing_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -97,7 +97,7 @@ void IMovementQueryPathFollowing_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementQueryPathFollowing_dtor
 
-// @f4 0x142503af0
+// @f4 0x142503af0  bspathfinding/MovementAgentPathFollowerStandard.cpp:143
 namespace ns_IMovementQueryPathFollowing_HasCurrentGoalAngle {
 class IMovementQueryPathFollowing;
 
@@ -107,7 +107,7 @@ bool IMovementQueryPathFollowing_HasCurrentGoalAngle(const IMovementQueryPathFol
 }
 }   // namespace ns_IMovementQueryPathFollowing_HasCurrentGoalAngle
 
-// @f4 0x142503b00
+// @f4 0x142503b00  bspathfinding/MovementAgentPathFollowerStandard.cpp:98
 namespace ns_IMovementQueryPathFollowing_CalculateAnticipatedLocation {
 class IMovementQueryPathFollowing;
 
@@ -117,7 +117,7 @@ bool IMovementQueryPathFollowing_CalculateAnticipatedLocation(const IMovementQue
 }
 }   // namespace ns_IMovementQueryPathFollowing_CalculateAnticipatedLocation
 
-// @f4 0x142503b10
+// @f4 0x142503b10  bspathfinding/MovementAgentPathFollowerStandard.cpp:104
 namespace ns_IMovementQueryPathFollowing_CalculateAnticipatedLocationAndDirection {
 class IMovementQueryPathFollowing;
 
@@ -127,7 +127,7 @@ bool IMovementQueryPathFollowing_CalculateAnticipatedLocationAndDirection(const 
 }
 }   // namespace ns_IMovementQueryPathFollowing_CalculateAnticipatedLocationAndDirection
 
-// @f4 0x142503b20
+// @f4 0x142503b20  bspathfinding/MovementAgentPathFollowerStandard.cpp:117
 namespace ns_IMovementQueryPathFollowing_CalculateMaximumSpeedToFollowPath {
 class IMovementQueryPathFollowing;
 
@@ -137,7 +137,7 @@ bool IMovementQueryPathFollowing_CalculateMaximumSpeedToFollowPath(const IMoveme
 }
 }   // namespace ns_IMovementQueryPathFollowing_CalculateMaximumSpeedToFollowPath
 
-// @f4 0x142503b30
+// @f4 0x142503b30  bspathfinding/MovementAgentPathFollowerStandard.cpp:124
 namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStandard {
 class IMovementQueryPathFollowing;
 
@@ -147,7 +147,7 @@ bool IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStanda
 }
 }   // namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStandard
 
-// @f4 0x142503b40
+// @f4 0x142503b40  bspathfinding/MovementAgentPathFollowerStandard.cpp:131
 namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStandard_2 {
 class IMovementQueryPathFollowing;
 
@@ -157,7 +157,7 @@ bool IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStanda
 }
 }   // namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementAgentPathFollowerStandard_2
 
-// @f4 0x142503b50
+// @f4 0x142503b50  bspathfinding/MovementAgentPathFollowerStandard.cpp:137
 namespace ns_IMovementQueryPathFollowing_FindClosestPointOnPath_float {
 class IMovementQueryPathFollowing;
 
@@ -167,7 +167,7 @@ bool IMovementQueryPathFollowing_FindClosestPointOnPath_float(const IMovementQue
 }
 }   // namespace ns_IMovementQueryPathFollowing_FindClosestPointOnPath_float
 
-// @f4 0x142503b60
+// @f4 0x142503b60  bspathfinding/MovementAgentPathFollowerStandard.cpp:150
 namespace ns_IMovementQueryPathFollowing_GetDistanceToParameter {
 class IMovementQueryPathFollowing;
 
@@ -177,7 +177,7 @@ bool IMovementQueryPathFollowing_GetDistanceToParameter(const IMovementQueryPath
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetDistanceToParameter
 
-// @f4 0x142503b70
+// @f4 0x142503b70  bspathfinding/MovementAgentPathFollowerStandard.cpp:158
 namespace ns_IMovementQueryPathFollowing_GetDistanceToStoppingPoint {
 class IMovementQueryPathFollowing;
 
@@ -187,7 +187,7 @@ bool IMovementQueryPathFollowing_GetDistanceToStoppingPoint(const IMovementQuery
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetDistanceToStoppingPoint
 
-// @f4 0x142503b80
+// @f4 0x142503b80  bspathfinding/MovementAgentPathFollowerStandard.cpp:167
 namespace ns_IMovementQueryPathFollowing_GetStoppingPoint {
 class IMovementQueryPathFollowing;
 
@@ -197,7 +197,7 @@ bool IMovementQueryPathFollowing_GetStoppingPoint(const IMovementQueryPathFollow
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetStoppingPoint
 
-// @f4 0x142503b90
+// @f4 0x142503b90  bspathfinding/MovementAgentPathFollowerStandard.cpp:177
 namespace ns_IMovementQueryPathFollowing_GetNextAction {
 class IMovementQueryPathFollowing;
 
@@ -207,13 +207,13 @@ bool IMovementQueryPathFollowing_GetNextAction(const IMovementQueryPathFollowing
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetNextAction
 
-// @f4 0x142503ba0
+// @f4 0x142503ba0  bspathfinding/MovementAgentPathFollowerStandard.cpp:202
 int IMovementQueryPathFollowing_GetNumNodesRemaining()
 {
     return -1;
 }
 
-// @f4 0x142503bb0
+// @f4 0x142503bb0  bspathfinding/MovementAgentPathFollowerStandard.cpp:209
 namespace ns_IMovementQueryPathFollowing_GetNextNode {
 class IMovementQueryPathFollowing;
 
@@ -223,7 +223,7 @@ int IMovementQueryPathFollowing_GetNextNode(const IMovementQueryPathFollowing*)
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetNextNode
 
-// @f4 0x142503bc0
+// @f4 0x142503bc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:216
 namespace ns_IMovementQueryPathFollowing_GetLastNode {
 class IMovementQueryPathFollowing;
 
@@ -233,7 +233,7 @@ int IMovementQueryPathFollowing_GetLastNode(const IMovementQueryPathFollowing*)
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetLastNode
 
-// @f4 0x142503bd0
+// @f4 0x142503bd0  bspathfinding/MovementAgentPathFollowerStandard.cpp:223
 namespace ns_IMovementQueryPathFollowing_GetLastNodeIndex {
 class IMovementQueryPathFollowing;
 
@@ -243,7 +243,7 @@ int IMovementQueryPathFollowing_GetLastNodeIndex(const IMovementQueryPathFollowi
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetLastNodeIndex
 
-// @f4 0x142503be0
+// @f4 0x142503be0  bspathfinding/MovementAgentPathFollowerStandard.cpp:238
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -255,7 +255,7 @@ void IMovementQueryPathFollowing_INodeVisitor_dtor(void* self)
     *(void**)self = IMovementQueryPathFollowing_INodeVisitor_vftable;
 }
 
-// @f4 0x142503c00
+// @f4 0x142503c00  bspathfinding/MovementAgentPathFollowerStandard.cpp:186
 namespace ns_IMovementQueryPathFollowing_IterateOverNextNodes {
 class IMovementQueryPathFollowing;
 
@@ -265,7 +265,7 @@ bool IMovementQueryPathFollowing_IterateOverNextNodes(const IMovementQueryPathFo
 }
 }   // namespace ns_IMovementQueryPathFollowing_IterateOverNextNodes
 
-// @f4 0x142503c10
+// @f4 0x142503c10  bspathfinding/MovementAgentPathFollowerStandard.cpp:195
 namespace ns_IMovementQueryPathFollowing_GetCurrentPathDirection {
 class IMovementQueryPathFollowing;
 
@@ -275,7 +275,7 @@ bool IMovementQueryPathFollowing_GetCurrentPathDirection(const IMovementQueryPat
 }
 }   // namespace ns_IMovementQueryPathFollowing_GetCurrentPathDirection
 
-// @f4 0x142503c20
+// @f4 0x142503c20  bspathfinding/MovementAgentPathFollowerStandard.cpp:229
 namespace ns_IMovementQueryPathFollowing_IsPathFollowerTurningInPlace {
 class IMovementQueryPathFollowing;
 
@@ -285,7 +285,7 @@ int IMovementQueryPathFollowing_IsPathFollowerTurningInPlace(const IMovementQuer
 }
 }   // namespace ns_IMovementQueryPathFollowing_IsPathFollowerTurningInPlace
 
-// @f4 0x142503c30
+// @f4 0x142503c30  bspathfinding/MovementAgentPathFollowerStandard.cpp:3244
 namespace ns_CheckParameterReachedFunctor_ctor {
 struct CheckParameterReachedFunctor
 {
@@ -304,7 +304,7 @@ CheckParameterReachedFunctor* CheckParameterReachedFunctor_ctor(CheckParameterRe
 }
 }   // namespace ns_CheckParameterReachedFunctor_ctor
 
-// @f4 0x142503c90
+// @f4 0x142503c90  bspathfinding/MovementAgentPathFollowerStandard.cpp:3263
 namespace ns_CheckParameterReachedFunctor_IsEndReached {
 // src: PC_PDB_2019 0x142503c90
 
@@ -399,7 +399,7 @@ bool CheckParameterReachedFunctor::IsEndReached(PathFollowerStateUpdateData cons
 }
 }   // namespace ns_CheckParameterReachedFunctor_IsEndReached
 
-// @f4 0x142503da0
+// @f4 0x142503da0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3304
 namespace ns_CheckParameterReachedFunctor_SaveGame {
 // An object that takes a float through its second virtual slot.
 struct BSPathingStreamWrite
@@ -424,7 +424,7 @@ void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathi
 }
 }   // namespace ns_CheckParameterReachedFunctor_SaveGame
 
-// @f4 0x142503dc0
+// @f4 0x142503dc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3312
 namespace ns_CheckParameterReachedFunctor_LoadGame {
 struct CheckParameterReachedFunctor;
 
@@ -441,7 +441,7 @@ void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object,
 }
 }   // namespace ns_CheckParameterReachedFunctor_LoadGame
 
-// @f4 0x142503de0
+// @f4 0x142503de0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3325
 namespace ns_CheckGoalReachedFunctor_ctor {
 struct CheckGoalReachedFunctor
 {
@@ -460,7 +460,7 @@ CheckGoalReachedFunctor* CheckGoalReachedFunctor_ctor(CheckGoalReachedFunctor* a
 }
 }   // namespace ns_CheckGoalReachedFunctor_ctor
 
-// @f4 0x142503ff0
+// @f4 0x142503ff0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3360
 namespace ns_CheckGoalReachedFunctor_SaveGame {
 // An object that takes a float through its second virtual slot.
 struct BSPathingStreamWrite
@@ -485,7 +485,7 @@ void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWr
 }
 }   // namespace ns_CheckGoalReachedFunctor_SaveGame
 
-// @f4 0x142504010
+// @f4 0x142504010  bspathfinding/MovementAgentPathFollowerStandard.cpp:3368
 namespace ns_CheckGoalReachedFunctor_LoadGame {
 struct CheckGoalReachedFunctor;
 
@@ -502,7 +502,7 @@ void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathing
 }
 }   // namespace ns_CheckGoalReachedFunctor_LoadGame
 
-// @f4 0x142504030
+// @f4 0x142504030  bspathfinding/MovementAgentPathFollowerStandard.cpp:3380
 namespace ns_CheckStoppedMovingFunctor_ctor {
 // Base constructor of the object.
 void ICheckEndReachedFunctor_ctor(ConstructedObject* object);
@@ -518,7 +518,7 @@ ConstructedObject* CheckStoppedMovingFunctor_ctor(ConstructedObject* object)
 }
 }   // namespace ns_CheckStoppedMovingFunctor_ctor
 
-// @f4 0x142504080
+// @f4 0x142504080  bspathfinding/MovementAgentPathFollowerStandard.cpp:3392
 namespace ns_CheckStoppedMovingFunctor_IsEndReached {
 struct CheckStoppedMovingFunctor;
 
@@ -541,7 +541,7 @@ bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* obj
 }
 }   // namespace ns_CheckStoppedMovingFunctor_IsEndReached
 
-// @f4 0x1425040b0
+// @f4 0x1425040b0  bspathfinding/MovementAgentPathFollowerStandard.cpp:299
 namespace ns_MovementAgentPathFollowerStandard_ctor {
 class __declspec(novtable) MovementAgent {
 public:
@@ -718,7 +718,7 @@ MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ctor
 
-// @f4 0x142504300
+// @f4 0x142504300  bspathfinding/MovementAgentPathFollowerStandard.cpp:305
 namespace ns_MovementAgentPathFollowerStandard_dtor {
 struct MovementAgentPathFollowerStandard;
 struct IMovementControllerRegisterInterface;
@@ -952,7 +952,7 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_dtor
 
-// @f4 0x142504590
+// @f4 0x142504590  bspathfinding/MovementAgentPathFollowerStandard.cpp:322
 namespace ns_MovementAgentPathFollowerStandard_GetPipelineStageInterface {
 extern uint64_t IMovementPathManagerAgent_StageString;
 extern uint64_t IMovementPlannerAgent_StageString;
@@ -997,7 +997,7 @@ void* MovementAgentPathFollowerStandard_GetPipelineStageInterface(MovementAgentP
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetPipelineStageInterface
 
-// @f4 0x1425045f0
+// @f4 0x1425045f0  bspathfinding/MovementAgentPathFollowerStandard.cpp:339
 namespace ns_MovementAgentPathFollowerStandard_Activate {
 extern const NiPoint3 NiPoint3_ZERO;
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -1125,7 +1125,7 @@ void MovementAgentPathFollowerStandard::Activate() {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_Activate
 
-// @f4 0x142504810
+// @f4 0x142504810  bspathfinding/MovementAgentPathFollowerStandard.cpp:387
 namespace ns_MovementAgentPathFollowerStandard_Init {
 // src: reasoned layout from this function: the load stream's virtual readers (slot 4 a 32-bit value)
 class BSPathingStreamRead {
@@ -1190,7 +1190,7 @@ void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* a
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_Init
 
-// @f4 0x1425048a0
+// @f4 0x1425048a0  bspathfinding/MovementAgentPathFollowerStandard.cpp:409
 namespace ns_MovementAgentPathFollowerStandard_RegisterWithController {
 class MovementAgentPathFollowerStandard;
 
@@ -1213,7 +1213,7 @@ void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathF
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_RegisterWithController
 
-// @f4 0x1425048f0
+// @f4 0x1425048f0  bspathfinding/MovementAgentPathFollowerStandard.cpp:429
 namespace ns_MovementAgentPathFollowerStandard_UnregisterWithController {
 class MovementAgentPathFollowerStandard;
 
@@ -1241,7 +1241,7 @@ void MovementAgentPathFollowerStandard_UnregisterWithController(MovementAgentPat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_UnregisterWithController
 
-// @f4 0x142504940
+// @f4 0x142504940  bspathfinding/MovementAgentPathFollowerStandard.cpp:461
 namespace ns_MovementAgentPathFollowerStandard_GetAgentType {
 extern int S7_MovementAgentPathFollowerStandard;
 extern unsigned char typeString_MovementAgentPathFollowerStandard[];
@@ -1261,7 +1261,7 @@ void* MovementAgentPathFollowerStandard_GetAgentType()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetAgentType
 
-// @f4 0x1425049a0
+// @f4 0x1425049a0  bspathfinding/MovementAgentPathFollowerStandard.cpp:471
 namespace ns_MovementAgentPathFollowerStandard_QClassAgentType {
 extern int S7_MovementAgentPathFollowerStandard;
 extern unsigned char typeString_MovementAgentPathFollowerStandard[];
@@ -1281,7 +1281,7 @@ void* MovementAgentPathFollowerStandard_QClassAgentType()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_QClassAgentType
 
-// @f4 0x142504a00
+// @f4 0x142504a00  bspathfinding/MovementAgentPathFollowerStandard.cpp:480
 namespace ns_MovementAgentPathFollowerStandard_GetAgentSaveType {
 unsigned char MovementAgentPathFollowerStandard_GetAgentSaveType()
 {
@@ -1289,14 +1289,14 @@ unsigned char MovementAgentPathFollowerStandard_GetAgentSaveType()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetAgentSaveType
 
-// @f4 0x142504a10
+// @f4 0x142504a10  bspathfinding/MovementAgentPathFollowerStandard.cpp:488
 // Returns a small constant tag.
 unsigned char MovementAgentPathFollowerStandard_QClassAgentSaveType()
 {
     return 0x0D;
 }
 
-// @f4 0x142504a20
+// @f4 0x142504a20  bspathfinding/MovementAgentPathFollowerStandard.cpp:3000
 namespace ns_MovementAgentPathFollowerStandard_GetPlannerAgentType {
 struct MovementAgentPathFollowerStandard
 {
@@ -1310,7 +1310,7 @@ void MovementAgentPathFollowerStandard_GetPlannerAgentType(char* apThis)
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetPlannerAgentType
 
-// @f4 0x142504a40
+// @f4 0x142504a40  bspathfinding/MovementAgentPathFollowerStandard.cpp:3007
 namespace ns_MovementAgentPathFollowerStandard_GetPathManagerAgentType {
 struct MovementAgentPathFollowerStandard
 {
@@ -1328,7 +1328,7 @@ void MovementAgentPathFollowerStandard_GetPathManagerAgentType(const MovementAge
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetPathManagerAgentType
 
-// @f4 0x1425051c0
+// @f4 0x1425051c0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1135
 namespace ns_MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta {
 class MovementAgentPathFollowerStandard;
 
@@ -1337,7 +1337,7 @@ void MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementPlannerUpdateDat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementPlannerUpdateDataLargeDelta
 
-// @f4 0x1425056d0
+// @f4 0x1425056d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1253
 namespace ns_MovementAgentPathFollowerStandard_PathManagerUpdate {
 extern float fMaxDistFromPathRadiusMult_uValue_str;
 
@@ -1472,7 +1472,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_PathManagerUpdate
 
-// @f4 0x142505820
+// @f4 0x142505820  bspathfinding/MovementAgentPathFollowerStandard.cpp:1320
 bool MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed(char* follower, void* point);
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable, a secondary base at +0x20); the function's name is
@@ -1487,7 +1487,7 @@ void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, char
     }
 }
 
-// @f4 0x1425059c0
+// @f4 0x1425059c0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1387
 namespace ns_MovementAgentPathFollowerStandard_GetTweenerAgentType {
 class MovementAgentPathFollowerStandard;
 // MovementAgentPathFollowerStandard_GetTweenerAgentType -- virtual slot 1 thunk of MovementAgentPathFollowerStandard.
@@ -1506,7 +1506,7 @@ void MovementAgentPathFollowerStandard_GetTweenerAgentType(const MovementAgentPa
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetTweenerAgentType
 
-// @f4 0x1425059e0
+// @f4 0x1425059e0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1394
 namespace ns_MovementAgentPathFollowerStandard_Update {
 class MovementAgentPathFollowerStandard;
 
@@ -1524,7 +1524,7 @@ void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard*
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_Update
 
-// @f4 0x142505a30
+// @f4 0x142505a30  bspathfinding/MovementAgentPathFollowerStandard.cpp:1401
 namespace ns_MovementAgentPathFollowerStandard_QLastGoalReached {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -1642,7 +1642,7 @@ bool IsFinished(MovementAgentPathFollowerStandard* follower)
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_QLastGoalReached
 
-// @f4 0x142505ab0
+// @f4 0x142505ab0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1419
 namespace ns_MovementAgentPathFollowerStandard_QLastPathInterrupted {
 class MovementAgentPathFollowerStandard;
 
@@ -1673,13 +1673,13 @@ bool MovementAgentPathFollowerStandard_QLastPathInterrupted(MovementAgentPathFol
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_QLastPathInterrupted
 
-// @f4 0x142505b00
+// @f4 0x142505b00  bspathfinding/MovementAgentPathFollowerStandard.cpp:1430
 float MovementAgentPathFollowerStandard_QCurrentPathParameter(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x168);
 }
 
-// @f4 0x142505b10
+// @f4 0x142505b10  bspathfinding/MovementAgentPathFollowerStandard.cpp:1436
 namespace ns_MovementAgentPathFollowerStandard_IsPathing {
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -1713,7 +1713,7 @@ bool LocalFn(const MovementAgentPathFollowerStandard* self) {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IsPathing
 
-// @f4 0x142505b70
+// @f4 0x142505b70  bspathfinding/MovementAgentPathFollowerStandard.cpp:1486
 namespace ns_MovementAgentPathFollowerStandard_IsMoving {
 
 // A path-following movement agent.  src: PC_PDB_2019 (MovementAgentPathFollowerStandard)
@@ -1767,7 +1767,7 @@ bool MovementAgentPathFollowerStandard::IsMoving() const
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IsMoving
 
-// @f4 0x142505bd0
+// @f4 0x142505bd0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1498
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentRequest {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -1834,7 +1834,7 @@ bool MovementAgentPathFollowerStandard_GetCurrentRequest(MovementAgentPathFollow
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentRequest
 
-// @f4 0x142505f20
+// @f4 0x142505f20  bspathfinding/MovementAgentPathFollowerStandard.cpp:1675
 namespace ns_MovementAgentPathFollowerStandard_CalculateAnticipatedLocation {
 class BSPathingSolution;
 
@@ -1906,7 +1906,7 @@ bool MovementAgentPathFollowerStandard::CalculateAnticipatedLocation(float afTim
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CalculateAnticipatedLocation
 
-// @f4 0x142506460
+// @f4 0x142506460  bspathfinding/MovementAgentPathFollowerStandard.cpp:1737
 namespace ns_MovementAgentPathFollowerStandard_FindPointOnPath {
 struct BSReadWriteLock
 {
@@ -1975,7 +1975,7 @@ bool MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_FindPo
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FindPointOnPath
 
-// @f4 0x142506780
+// @f4 0x142506780  bspathfinding/MovementAgentPathFollowerStandard.cpp:1829
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToCurrentGoal {
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
@@ -2039,7 +2039,7 @@ bool LocalFn(const PathFollowerSub* self, float* arfRetDistance) {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToCurrentGoal
 
-// @f4 0x142506830
+// @f4 0x142506830  bspathfinding/MovementAgentPathFollowerStandard.cpp:1861
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -2099,7 +2099,7 @@ bool MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint(MovementAgentP
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint
 
-// @f4 0x1425068d0
+// @f4 0x1425068d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1882
 namespace ns_MovementAgentPathFollowerStandard_GetStoppingPoint {
 
 class BSAutoReadLock
@@ -2197,7 +2197,7 @@ bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A& arRetStoppin
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetStoppingPoint
 
-// @f4 0x1425069b0
+// @f4 0x1425069b0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1847
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameter {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -2235,7 +2235,7 @@ bool MovementAgentPathFollowerStandard_GetDistanceToParameter(MovementAgentPathF
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameter
 
-// @f4 0x142506a20
+// @f4 0x142506a20  bspathfinding/MovementAgentPathFollowerStandard.cpp:2838
 namespace ns_MovementAgentPathFollowerStandard_GetNextAction {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -2346,7 +2346,7 @@ bool MovementAgentPathFollowerStandard::GetNextAction(BSTSmartPointer<MovementMe
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetNextAction
 
-// @f4 0x142506c60
+// @f4 0x142506c60  bspathfinding/MovementAgentPathFollowerStandard.cpp:3083
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentPathDirection {
 // The agent that owns the path follower; slot 3 writes its current position.
 struct MovementAgent {
@@ -2426,7 +2426,7 @@ bool MovementAgentPathFollowerStandard::GetCurrentPathDirection(void* arRetPathT
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentPathDirection
 
-// @f4 0x142506d10
+// @f4 0x142506d10  bspathfinding/MovementAgentPathFollowerStandard.cpp:3097
 struct PathPoints
 {
     uint8_t unk00[0xa0];
@@ -2455,7 +2455,7 @@ int32_t PathFollower::MovementAgentPathFollowerStandard_GetNumNodesRemaining() c
     return result;
 }
 
-// @f4 0x142506e80
+// @f4 0x142506e80  bspathfinding/MovementAgentPathFollowerStandard.cpp:3139
 namespace ns_MovementAgentPathFollowerStandard_IsPathFollowerTurningInPlace {
 extern char IMovementQueryState_TypeString;
 
@@ -2535,7 +2535,7 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IsPathFollowerTurningInPlace
 
-// @f4 0x142507150
+// @f4 0x142507150  bspathfinding/MovementAgentPathFollowerStandard.cpp:2446
 namespace ns_MovementAgentPathFollowerStandard_SaveGame {
 struct IMovementPlayIdleResult {
     virtual void Unk_00();
@@ -2649,7 +2649,7 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_SaveGame
 
-// @f4 0x142507940
+// @f4 0x142507940  bspathfinding/MovementAgentPathFollowerStandard.cpp:2578
 namespace ns_MovementAgentPathFollowerStandard_FinishLoadGame {
 extern unsigned char IMovementSelectIdle_TypeString[];
 
@@ -2739,7 +2739,7 @@ void MovementAgentPathFollowerStandard_FinishLoadGame(MovementAgentPathFollowerS
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FinishLoadGame
 
-// @f4 0x142507a20
+// @f4 0x142507a20  bspathfinding/MovementAgentPathFollowerStandard.cpp:2993
 namespace ns_MovementAgentPathFollowerStandard_GetHandlerAgentType {
 // The record that holds this part at 0x40 (virtual 0x08).
 class MovementAgentPathFollowerStandard_GetHandlerAgentType_Outer
@@ -2760,7 +2760,7 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_GetHan
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetHandlerAgentType
 
-// @f4 0x142507a40
+// @f4 0x142507a40  bspathfinding/MovementAgentPathFollowerStandard.cpp:3015
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementHandlerAgentUpdateDataSmallDelta {
 
 // src: reasoned 0x142507a40 - the update delta for the small-delta path follower tick.
@@ -2920,7 +2920,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(MovementHandlerAgentUpd
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementHandlerAgentUpdateDataSmallDelta
 
-// @f4 0x142507b20
+// @f4 0x142507b20  bspathfinding/MovementAgentPathFollowerStandard.cpp:3033
 namespace ns_MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementHandlerAgentUpdateDataLargeDelta {
 class MovementAgentPathFollowerStandard;
 
@@ -2929,7 +2929,7 @@ void MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementHandlerAgentUpda
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_UpdateLargeDelta_MovementHandlerAgentUpdateDataLargeDelta
 
-// @f4 0x142507b30
+// @f4 0x142507b30  bspathfinding/MovementAgentPathFollowerStandard.cpp:3219
 namespace ns_MovementAgentPathFollowerStandard_RecalculateNextActionNode {
 class MovementAgentPathFollowerStandard;
 
@@ -2989,7 +2989,7 @@ void MovementAgentPathFollowerStandard_RecalculateNextActionNode(MovementAgentPa
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_RecalculateNextActionNode
 
-// @f4 0x142507bc0
+// @f4 0x142507bc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:853
 namespace ns_MovementAgentPathFollowerStandard_StartRotatingTowardsGoal {
 struct Vec3 { float x, y, z; };
 extern Vec3 NiPoint3_INFINITY_POINT3;
@@ -3016,7 +3016,7 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartR
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartRotatingTowardsGoal
 
-// @f4 0x142507da0
+// @f4 0x142507da0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1036
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint {
 struct Block {
     uint8_t unk00[0x40];
@@ -3052,7 +3052,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arUpda
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint
 
-// @f4 0x142508040
+// @f4 0x142508040  bspathfinding/MovementAgentPathFollowerStandard.cpp:826
 namespace ns_MovementAgentPathFollowerStandard_StartLoadedPathCompleteState {
 struct MovementAgentPathFollowerStandard;
 struct BSPathingRequest;
@@ -3104,7 +3104,7 @@ void MovementAgentPathFollowerStandard::StartLoadedPathCompleteState()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartLoadedPathCompleteState
 
-// @f4 0x1425080a0
+// @f4 0x1425080a0  bspathfinding/MovementAgentPathFollowerStandard.cpp:839
 namespace ns_MovementAgentPathFollowerStandard_StartWaitingForFullStopState {
 struct MovementAgentPathFollowerStandard;
 
@@ -3146,7 +3146,7 @@ void MovementAgentPathFollowerStandard::StartWaitingForFullStopState()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartWaitingForFullStopState
 
-// @f4 0x1425080f0
+// @f4 0x1425080f0  bspathfinding/MovementAgentPathFollowerStandard.cpp:865
 namespace ns_MovementAgentPathFollowerStandard_StartPlayStartIdleState {
 // Reference-counted interface: slot 2 adds a reference, slot 3 drops one and returns the count left.
 struct IMovementPlayIdleResult
@@ -3210,7 +3210,7 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartP
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartPlayStartIdleState
 
-// @f4 0x142508a90
+// @f4 0x142508a90  bspathfinding/MovementAgentPathFollowerStandard.cpp:1107
 namespace ns_MovementAgentPathFollowerStandard_StartPathInterruptedState {
 struct Component;
 struct VectorParameters;
@@ -3246,7 +3246,7 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartP
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartPathInterruptedState
 
-// @f4 0x142508ae0
+// @f4 0x142508ae0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1116
 namespace ns_MovementAgentPathFollowerStandard_StartWaitForPathUpdateState {
 struct MovementAgentPathFollowerStandard;
 
@@ -3288,7 +3288,7 @@ void MovementAgentPathFollowerStandard::StartWaitForPathUpdateState()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartWaitForPathUpdateState
 
-// @f4 0x142508b70
+// @f4 0x142508b70  bspathfinding/MovementAgentPathFollowerStandard.cpp:1087
 extern "C" void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(void* self);
 
 extern "C" void MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation(void* self)
@@ -3304,7 +3304,7 @@ extern "C" void MovementAgentPathFollowerStandard_StartMovingOnPathAfterRotation
     *reinterpret_cast<void**>(p + 0x1D8) = ptr;
 }
 
-// @f4 0x14250a100
+// @f4 0x14250a100  bspathfinding/MovementAgentPathFollowerStandard.cpp:2291
 namespace ns_MovementAgentPathFollowerStandard_ShouldRotateAtGoal {
 extern uint8_t IMovementQueryState_TypeString;
 
@@ -3394,7 +3394,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ShouldRotateAtGoal
 
-// @f4 0x14250a6e0
+// @f4 0x14250a6e0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2808
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3559,7 +3559,7 @@ float MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal() const
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal
 
-// @f4 0x14250a940
+// @f4 0x14250a940  bspathfinding/MovementAgentPathFollowerStandard.cpp:2936
 namespace ns_MovementAgentPathFollowerStandard_PlayActionAtNode {
 
 // src: PDB 1.10.155
@@ -3724,7 +3724,7 @@ void MovementAgentPathFollowerStandard::PlayActionAtNode(const PathFollowerState
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_PlayActionAtNode
 
-// @f4 0x14250aad0
+// @f4 0x14250aad0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2985
 namespace ns_MovementAgentPathFollowerStandard_OnPlayIdleResult {
 struct MovementAgentPathFollowerStandard;
 
@@ -3742,7 +3742,7 @@ void MovementAgentPathFollowerStandard_OnPlayIdleResult(MovementAgentPathFollowe
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_OnPlayIdleResult
 
-// @f4 0x14250aae0
+// @f4 0x14250aae0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2595
 namespace ns_MovementAgentPathFollowerStandard_SelectIdleResultIncRef {
 // The counted object's header sits at a fixed distance before the part this sees.
 struct RefCounted {
@@ -3763,7 +3763,7 @@ void MovementAgentPathFollowerStandard_SelectIdleResultIncRef(uint8_t* ownerTail
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_SelectIdleResultIncRef
 
-// @f4 0x14250aaf0
+// @f4 0x14250aaf0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2602
 namespace ns_MovementAgentPathFollowerStandard_SelectIdleResultDecRef {
 typedef volatile long atomic_long;
 extern "C" long _InterlockedDecrement(atomic_long* target);
@@ -3779,7 +3779,7 @@ long MovementAgentPathFollowerStandard::SelectIdleResultDecRef() {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_SelectIdleResultDecRef
 
-// @f4 0x14250ab10
+// @f4 0x14250ab10  bspathfinding/MovementAgentPathFollowerStandard.cpp:1461
 namespace ns_MovementAgentPathFollowerStandard_IsUsingDetailedPath {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3812,7 +3812,7 @@ bool MovementAgentPathFollowerStandard::IsUsingDetailedPath() const
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IsUsingDetailedPath
 
-// @f4 0x14250ab50
+// @f4 0x14250ab50  bspathfinding/MovementAgentPathFollowerStandard.cpp:1572
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget {
 
 // Face target of a pathing goal.
@@ -4047,7 +4047,7 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(BSPathingFaceTa
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget
 
-// @f4 0x14250acf0
+// @f4 0x14250acf0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3040
 namespace ns_MovementAgentPathFollowerStandard_SetNextActionParameter {
 struct Entry
 {
@@ -4096,7 +4096,7 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_SetNex
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_SetNextActionParameter
 
-// @f4 0x14250ad80
+// @f4 0x14250ad80  bspathfinding/MovementAgentPathFollowerStandard.cpp:3057
 struct Node {
     char unused0[0x30];
     void* marker;
@@ -4117,7 +4117,7 @@ int MovementAgentPathFollowerStandard_GetNextNodeWithAction(const char* follower
     return found;
 }
 
-// @f4 0x14250add0
+// @f4 0x14250add0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3070
 namespace ns_MovementAgentPathFollowerStandard_FlushStoredIdle {
 extern "C" void* IMovementSelectIdle_TypeString;
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(void* self);
@@ -4151,7 +4151,7 @@ extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentP
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FlushStoredIdle
 
-// @f4 0x14250ae30
+// @f4 0x14250ae30  bspathfinding/MovementAgentPathFollowerStandard.cpp:1902
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameterImpl {
 // src: PC_PDB_2019 0x14250ae30
 
@@ -4196,7 +4196,7 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameterImpl
 
-// @f4 0x14250afe0
+// @f4 0x14250afe0  bscore/bstarrayalg.h:197
 int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -4211,7 +4211,7 @@ int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(con
     return idx;
 }
 
-// @f4 0x14250b030
+// @f4 0x14250b030  bscore/bstarrayalg.h:220
 namespace ns_Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray {
 struct PointerArray {
     void* vtbl;
@@ -4235,7 +4235,7 @@ int Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray(PointerArray* ar
 }
 }   // namespace ns_Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray
 
-// @f4 0x14250b0a0
+// @f4 0x14250b0a0  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_NiPoint3A {
 struct BSPathingStreamRead {
     virtual void Unused0();
@@ -4253,7 +4253,7 @@ bool BSPathingStreamRead::Read(uint32_t* arRetVal)
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3A
 
-// @f4 0x14250b0e0
+// @f4 0x14250b0e0  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_CANNED_TURN_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -4275,7 +4275,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_CANNED_TURN_STATE
 
-// @f4 0x14250b100
+// @f4 0x14250b100  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerStandard_PATH_FOLLOWER_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -4297,7 +4297,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerStandard_PATH_FOLLOWER_STATE
 
-// @f4 0x14250b130
+// @f4 0x14250b130  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_NiPoint3A {
 struct BSPathingStreamWrite
 {
@@ -4318,7 +4318,7 @@ extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite* self,
 }
 }   // namespace ns_BSPathingStreamWrite_Write_NiPoint3A
 
-// @f4 0x14250b190
+// @f4 0x14250b190  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerStandard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4387,7 +4387,7 @@ AutoRegisterCreator<MovementAgentPathFollowerStandard, BSTCreateFactoryManager<B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerStandard
 
-// @f4 0x14250b1e0
+// @f4 0x14250b1e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerStandard {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -4440,7 +4440,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerStandard, Movemen
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerStandard
 
-// @f4 0x14250b230
+// @f4 0x14250b230  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementAgentPathFollowerStandard;
@@ -4464,7 +4464,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandar
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_ctor
 
-// @f4 0x14250b2a0
+// @f4 0x14250b2a0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_ICheckEndReachedFunctor_ctor {
 class ICheckEndReachedFunctor;
 class ScrapHeap;
@@ -4494,7 +4494,7 @@ ICheckEndReachedFunctorPtrScrapArray* ICheckEndReachedFunctorPtrScrapArray::BSSc
 }
 }   // namespace ns_BSScrapArray_ICheckEndReachedFunctor_ctor
 
-// @f4 0x14250b310
+// @f4 0x14250b310  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_ctor {
 class ICheckEndReachedFunctor;
 class ScrapHeap;
@@ -4524,7 +4524,7 @@ ICheckEndReachedFunctorPtrScrapBSTArray* ICheckEndReachedFunctorPtrScrapBSTArray
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_ctor
 
-// @f4 0x14250b390
+// @f4 0x14250b390  bssystem/BSTSmartPointer.h:116
 extern "C" {
     void BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount_Callee(void* param);
 }
@@ -4544,7 +4544,7 @@ TargetObject* BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrus
     return self;
 }
 
-// @f4 0x14250b3d0
+// @f4 0x14250b3d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2408
 namespace ns_CheckEndReachedFunctorMapper_ctor {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, unsigned int count, unsigned int elemSize);
@@ -4636,7 +4636,7 @@ void AllocatorArray::BSScrapArray_ICheckEndReachedFunctor_dtor()
 }
 }   // namespace ns_BSScrapArray_ICheckEndReachedFunctor_dtor
 
-// @f4 0x14250b650
+// @f4 0x14250b650  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -4662,7 +4662,7 @@ void AllocatorArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_dtor
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_dtor
 
-// @f4 0x14250b690
+// @f4 0x14250b690  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_PathIdleData_BSTSmartPointerIntrusiveRefCount_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
@@ -4695,7 +4695,7 @@ extern "C" void BSTSmartPointer_PathIdleData_BSTSmartPointerIntrusiveRefCount_dt
 }
 }   // namespace ns_BSTSmartPointer_PathIdleData_BSTSmartPointerIntrusiveRefCount_dtor
 
-// @f4 0x14250b700
+// @f4 0x14250b700  bspathfinding/MovementAgentPathFollowerStandard.cpp:2416
 namespace ns_CheckEndReachedFunctorMapper_dtor {
 extern char CheckEndReachedFunctorMapper_vftable[];
 
@@ -4811,7 +4811,7 @@ void PathIdleData::PathIdleData_dtor()
 }
 }   // namespace ns_PathIdleData_dtor
 
-// @f4 0x14250b820
+// @f4 0x14250b820  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementAgentPathFollowerStandard {
 struct RefObject
 {
@@ -5347,7 +5347,7 @@ void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 }
 }   // namespace ns_PathIdleData_scalar_deleting_dtor
 
-// @f4 0x14250bf40
+// @f4 0x14250bf40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -5379,7 +5379,7 @@ uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointer
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add
 
-// @f4 0x14250bfa0
+// @f4 0x14250bfa0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -5397,7 +5397,7 @@ uint32_t Array::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninit
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14250bfe0
+// @f4 0x14250bfe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -5423,7 +5423,7 @@ void NiCamera::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear(bool
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Clear
 
-// @f4 0x14250c060
+// @f4 0x14250c060  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementAgentPathFollowerStandard_MovementAgent_Create {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5454,7 +5454,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerStandard, Movem
 }
 }   // namespace ns_BSTDerivedCreator_MovementAgentPathFollowerStandard_MovementAgent_Create
 
-// @f4 0x14250c0b0
+// @f4 0x14250c0b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5468,7 +5468,7 @@ void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, Movement
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x14250c0d0
+// @f4 0x14250c0d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems()
@@ -5476,7 +5476,7 @@ void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x14250c0e0
+// @f4 0x14250c0e0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2427
 namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex {
 struct ICheckEndReachedFunctor;
 // CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex: entry a_index of the pointer array at +0x10, or null when a_index is not below the count at +0x20.
@@ -5498,7 +5498,7 @@ void* CheckEndReachedFunctorMapper::CheckEndReachedFunctorMapper_GetCheckEndReac
 }
 }   // namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex
 
-// @f4 0x14250c100
+// @f4 0x14250c100  bspathfinding/MovementAgentPathFollowerStandard.cpp:2421
 namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex {
 struct ICheckEndReachedFunctor;
 struct CheckEndReachedFunctorMapper;
@@ -5519,13 +5519,13 @@ int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedF
 }
 }   // namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex
 
-// @f4 0x14250c140
+// @f4 0x14250c140  bspathfinding/BSPathingRequest.h:154
 float BSPathingRequest_GetGoalZDelta(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x88);
 }
 
-// @f4 0x14250c150
+// @f4 0x14250c150  bspathfinding/BSPathingNode.h:197
 namespace ns_BSPathingNode_HasActionAtNode {
 class MovementMessage;
 struct BSPathingNode
@@ -5543,7 +5543,7 @@ bool BSPathingNode::BSPathingNode_HasActionAtNode() const
 }
 }   // namespace ns_BSPathingNode_HasActionAtNode
 
-// @f4 0x14250c160
+// @f4 0x14250c160  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -5564,7 +5564,7 @@ bool ScrapPointerArray::BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_I
 }
 }   // namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x14250c220
+// @f4 0x14250c220  bspathfinding/bspathingstreamhelper.h:339
 namespace ns_BSPathingStream_Trait_NiPoint3A_Read {
 struct BSPathingStreamRead {
     virtual void Unused0();
@@ -5581,7 +5581,7 @@ bool BSPathingStream_Trait_NiPoint3A_Read(BSPathingStreamRead* arStream, uint32_
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Read
 
-// @f4 0x14250c260
+// @f4 0x14250c260  bspathfinding/IMovementQueryPathFollowing.h:167
 namespace ns_IMovementQueryPathFollowing_RecalculateNextActionNode {
 class IMovementQueryPathFollowing;
 
@@ -5590,7 +5590,7 @@ void IMovementQueryPathFollowing_RecalculateNextActionNode(IMovementQueryPathFol
 }
 }   // namespace ns_IMovementQueryPathFollowing_RecalculateNextActionNode
 
-// @f4 0x14250c270
+// @f4 0x14250c270  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathIdleData_Release {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
@@ -5621,7 +5621,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleDa
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathIdleData_Release
 
-// @f4 0x14250c2e0
+// @f4 0x14250c2e0  bspathfinding/bspathingstreamhelper.h:332
 namespace ns_BSPathingStream_Trait_NiPoint3A_Write {
 struct BSPathingStreamWrite
 {
@@ -5642,7 +5642,7 @@ extern "C" bool BSPathingStream_Trait_NiPoint3A_Write(BSPathingStreamWrite* arSt
 }
 }   // namespace ns_BSPathingStream_Trait_NiPoint3A_Write
 
-// @f4 0x142b3ad00
+// @f4 0x142b3ad00  bspathfinding/MovementAgentPathFollowerStandard.cpp:255
 namespace ns_init_IMovementQueryPathFollowing_TypeString {
 class BSFixedString;
 
@@ -5659,7 +5659,7 @@ void InitializeIMovementQueryPathFollowingFixedString()
 }
 }   // namespace ns_init_IMovementQueryPathFollowing_TypeString
 
-// @f4 0x142b3ad30
+// @f4 0x142b3ad30  bspathfinding/MovementAgentPathFollowerStandard.cpp:254
 class BSFixedString;
 
 extern BSFixedString IMovementSetPathFollowing_TypeString;
@@ -5674,7 +5674,7 @@ void InitializeIMovementSetPathFollowingFixedString()
     atexit_atonexit(atexit_IMovementSetPathFollowing_TypeString);
 }
 
-// @f4 0x142b3ad60
+// @f4 0x142b3ad60  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float real_42f00000;
@@ -5686,7 +5686,7 @@ void init_DEG_120_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_DEG_120_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3ad80
+// @f4 0x142b3ad80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float real_41700000;
@@ -5698,7 +5698,7 @@ void init_DEG_15_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_DEG_15_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3ada0
+// @f4 0x142b3ada0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementAgentPathFollowerStandard {
 extern float DEG_TO_RAD_MovementAgentPathFollowerStandard;
 extern float DEG_1_MovementAgentPathFollowerStandard;
@@ -5709,7 +5709,7 @@ void init_DEG_1_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_DEG_1_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3adc0
+// @f4 0x142b3adc0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float real_41f00000;
@@ -5721,7 +5721,7 @@ void init_DEG_30_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_DEG_30_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3ade0
+// @f4 0x142b3ade0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float real_43b40000;
@@ -5733,7 +5733,7 @@ void init_DEG_360_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_DEG_360_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3ae00
+// @f4 0x142b3ae00  bspathfinding/MovementAgentPathFollowerStandard.cpp:77
 namespace ns_init_MaxAllowableStrafingAngleErrorSC {
 extern float DEG_30_MovementAgentPathFollowerStandard;
 extern float MaxAllowableStrafingAngleErrorSC;
@@ -5744,7 +5744,7 @@ void init_MaxAllowableStrafingAngleErrorSC()
 }
 }   // namespace ns_init_MaxAllowableStrafingAngleErrorSC
 
-// @f4 0x142b3ae20
+// @f4 0x142b3ae20  bspathfinding/MovementAgentPathFollowerStandard.cpp:78
 namespace ns_init_MaxAngleToConsiderFacingPathWhileMovingSC {
 extern float DEG_120_MovementAgentPathFollowerStandard;
 extern float MaxAngleToConsiderFacingPathWhileMovingSC;
@@ -5755,7 +5755,7 @@ void init_MaxAngleToConsiderFacingPathWhileMovingSC()
 }
 }   // namespace ns_init_MaxAngleToConsiderFacingPathWhileMovingSC
 
-// @f4 0x142b3af60
+// @f4 0x142b3af60  bspathfinding/MovementAgentPathFollowerStandard.cpp:75
 namespace ns_init_bShouldTryPathEndIdlesS {
 
 
@@ -5779,7 +5779,7 @@ void InitINISetting_bShouldTryPathEndIdles_Pathfinding()
 }
 }   // namespace ns_init_bShouldTryPathEndIdlesS
 
-// @f4 0x142b3afc0
+// @f4 0x142b3afc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:74
 namespace ns_init_bShouldTurnBackToPathDuringFollowS {
 
 
@@ -5803,7 +5803,7 @@ void InitINISetting_bShouldTurnBackToPathDuringFollow_Pathfinding()
 }
 }   // namespace ns_init_bShouldTurnBackToPathDuringFollowS
 
-// @f4 0x142b3b090
+// @f4 0x142b3b090  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard {
 extern float DEG_15_MovementAgentPathFollowerStandard;
 extern float fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard;
@@ -5814,7 +5814,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollow
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3b270
+// @f4 0x142b3b270  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float fSmallAngleS_MovementAgentPathFollowerStandard;
@@ -5825,7 +5825,7 @@ void init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerStandard()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementAgentPathFollowerStandard
 
-// @f4 0x142b3b290
+// @f4 0x142b3b290  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerStandard {
 extern float DEG_1_MovementAgentPathFollowerStandard;
 extern float fSmallAngleSpeedS_MovementAgentPathFollowerStandard;

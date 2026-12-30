@@ -42,7 +42,7 @@
 #include "types/BGSSoundTagSet.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x140344340
+// @f4 0x140344340  shared/tesforms/objects/TESObjectMISC.cpp:57
 namespace ns_TESObjectMISC_ctor {
 extern void* TESFullName_vftable[];
 extern void* TESObjectMISC_vftable_TESBoundObject[];
@@ -71,7 +71,7 @@ struct TESObjectMISC{void* vtable;unsigned long long unk08,unk10;unsigned short 
 TESObjectMISC* TESObjectMISC::TESObjectMISC_ctor(){TESBoundObject_ctor();vt68=TESFullName_vftable;part70.BGSLocalizedString_ctor();part78.BGSModelMaterialSwap_ctor();partb8.TESIcon_ctor();partc8.TESValueForm_ctor();partd8.TESWeightForm_ctor();parte8.BGSDestructibleObjectForm_ctor();partf8.BGSMessageIcon_ctor();part110.BGSPickupPutdownSounds_ctor();part128.BGSKeywordForm_ctor();part148.BGSFeaturedItemMessage_ctor();vtable=TESObjectMISC_vftable_TESBoundObject;vt68=TESObjectMISC_vftable_TESFullName;part78.field00=TESObjectMISC_vftable_BGSModelMaterialSwap;partb8.field00=TESObjectMISC_vftable_TESIcon;partc8.field00=TESObjectMISC_vftable_TESValueForm;partd8.field00=TESObjectMISC_vftable_TESWeightForm;parte8.field00=TESObjectMISC_vftable_BGSDestructibleObjectForm;partf8.field00=TESObjectMISC_vftable_BGSMessageIcon;part110.field00=TESObjectMISC_vftable_BGSPickupPutdownSounds;part128.field00=TESObjectMISC_vftable_BaseFormComponent;part128.field08=TESObjectMISC_vftable_IKeywordFormBase;part148.field00=TESObjectMISC_vftable_BGSFeaturedItemMessage;type=0x23;value158=0;value160=0;TESForm_SetInitialized(true);return this;}
 }   // namespace ns_TESObjectMISC_ctor
 
-// @f4 0x140344640
+// @f4 0x140344640  shared/tesforms/objects/TESObjectMISC.cpp:70
 namespace ns_TESObjectMISC_ClearData {
 // The global spin lock and the state word consulted when releasing a key's payload.
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -150,7 +150,7 @@ void TESObjectMISC_ClearData(TESKey* self)
 }
 }   // namespace ns_TESObjectMISC_ClearData
 
-// @f4 0x1403446b0
+// @f4 0x1403446b0  shared/tesforms/objects/TESObjectMISC.cpp:102
 namespace ns_TESObjectMISC_Load {
 // src: RTTI (TESKey). Loads a key record from the plugin file chunk by chunk.
 
@@ -493,7 +493,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectMISC_Load
 
-// @f4 0x140344c00
+// @f4 0x140344c00  shared/tesforms/objects/TESObjectMISC.cpp:81
 namespace ns_TESObjectMISC_InitItemImpl {
 class TESFileArray;
 class TESKey {
@@ -534,7 +534,7 @@ void TESKey::TESObjectMISC_InitItemImpl()
 }
 }   // namespace ns_TESObjectMISC_InitItemImpl
 
-// @f4 0x140344c60
+// @f4 0x140344c60  shared/tesforms/objects/TESObjectMISC.cpp:175
 namespace ns_TESObjectMISC_IsLockpick {
 class TESFileArray;
 class TESBoundObject : public TESObject {};
@@ -578,7 +578,7 @@ bool TESObjectMISC::IsLockpick(TESForm* apForm)
 }
 }   // namespace ns_TESObjectMISC_IsLockpick
 
-// @f4 0x140344ce0
+// @f4 0x140344ce0  shared/tesforms/objects/TESObjectMISC.cpp:238
 namespace ns_TESObjectMISC_GetDisplayIndex {
 class BGSComponent;         // src: PDB 1.10.155
 struct ComponentDataArray;  // src: PDB 1.10.155: the form's component list
@@ -616,7 +616,7 @@ unsigned __int8 TESObjectMISC::GetDisplayIndex(BGSComponent* apComponent)
 }
 }   // namespace ns_TESObjectMISC_GetDisplayIndex
 
-// @f4 0x140344d30
+// @f4 0x140344d30  shared/tesforms/objects/TESObjectMISC.cpp:254
 // TESObjectMISC_GetDefaultKeyword: the pointer at +0x778 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -869,7 +869,7 @@ void* TESObjectMISC_GetDefaultKeyword()
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
 
-// @f4 0x140344d50
+// @f4 0x140344d50  shared/tesforms/objects/TESObjectMISC.cpp:199
 namespace ns_TESObjectMISC_SaveGame {
 // Saves a misc item form for a save game: the form's own state, then its value component.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -924,7 +924,7 @@ void TESObjectMISC::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESObjectMISC_SaveGame
 
-// @f4 0x140344d90
+// @f4 0x140344d90  shared/tesforms/objects/TESObjectMISC.cpp:207
 struct Arg;
 
 // src: reasoned name
@@ -950,7 +950,7 @@ void Owner::TESObjectMISC_LoadGame(Arg* arg)
     TESValueForm_LoadGame(&member, arg);
 }
 
-// @f4 0x140344dd0
+// @f4 0x140344dd0  shared/tesforms/objects/TESObjectMISC.cpp:217
 namespace ns_TESObjectMISC_GetDefaultMod {
 // src: PC_PDB_2019 0x140344dd0
 // Shared/TESForms/Objects/TESObjectMISC.cpp
@@ -1131,7 +1131,7 @@ BGSMod::Attachment::Mod* TESObjectMISC::GetDefaultMod() const
 }
 }   // namespace ns_TESObjectMISC_GetDefaultMod
 
-// @f4 0x140344e80
+// @f4 0x140344e80  shared/tesforms/objects/TESObjectMISC.cpp:227
 namespace ns_TESObjectMISC_SetDefaultMod {
 // Global lookup table and its key.  src: reasoned name
 extern "C" char DefaultModMap_at_8[];
@@ -1187,7 +1187,7 @@ void TESObjectMISC::SetDefaultMod(void* apMod)
 }
 }   // namespace ns_TESObjectMISC_SetDefaultMod
 
-// @f4 0x140344f50
+// @f4 0x140344f50  shared/tesforms/objects/TESObjectMISC.cpp:261
 namespace ns_TESObjectMISC_GetComponentsValue {
 class TESObjectMISC;
 // TESForm: base form type // src: PDB 1.10.155
@@ -1247,7 +1247,7 @@ unsigned int __fastcall TESObjectMISC_GetComponentsValue(const TESObjectMISC* th
 }
 }   // namespace ns_TESObjectMISC_GetComponentsValue
 
-// @f4 0x140344fc0
+// @f4 0x140344fc0  shared/tesforms/objects/TESObjectMISC.cpp:38
 namespace ns_GetComponentsMISC {
 class BaseFormComponent;
 class TESForm;
@@ -1264,10 +1264,10 @@ extern "C" void* GetComponentsMISC(TESForm* apForm, uint32_t auiType)
 }
 }   // namespace ns_GetComponentsMISC
 
-// @f4 0x140344fe0
+// @f4 0x140344fe0  shared/tesforms/objects/TESObjectMISC.cpp:269
 void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140344ff0
+// @f4 0x140344ff0  shared/tesforms/objects/TESObjectMISC.cpp:264
 uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apForm, uint64_t auiCount)
 {
     if (apForm == 0) {
@@ -1283,7 +1283,7 @@ uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apF
     return 1;
 }
 
-// @f4 0x140345020
+// @f4 0x140345020  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1291,7 +1291,7 @@ unsigned int* TESObjectMISC_lambda_baf34b6d_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x140345030
+// @f4 0x140345030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectMISC_lambda_baf34b6d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1307,7 +1307,7 @@ bool TESObjectMISC_lambda_baf34b6d_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectMISC_lambda_baf34b6d_operator_call
 
-// @f4 0x1403450b0
+// @f4 0x1403450b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectMISC_lambda_ad4efa00_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1323,7 +1323,7 @@ bool TESObjectMISC_lambda_ad4efa00_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectMISC_lambda_ad4efa00_operator_call
 
-// @f4 0x140345140
+// @f4 0x140345140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectMISC_lambda_7d4c0776_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1351,7 +1351,7 @@ bool TESObjectMISC_lambda_7d4c0776_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectMISC_lambda_7d4c0776_operator_call
 
-// @f4 0x140345190
+// @f4 0x140345190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectMISC_lambda_7d4c0776_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1371,7 +1371,7 @@ bool TESObjectMISC_lambda_7d4c0776_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectMISC_lambda_7d4c0776_helper_func_cdecl
 
-// @f4 0x140345210
+// @f4 0x140345210  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1381,7 +1381,7 @@ bool TESObjectMISC_lambda_d29d5df3_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140345230
+// @f4 0x140345230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectMISC_lambda_d29d5df3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1394,7 +1394,7 @@ bool TESObjectMISC_lambda_d29d5df3_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectMISC_lambda_d29d5df3_helper_func_cdecl
 
-// @f4 0x1403452c0
+// @f4 0x1403452c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC {
 struct TableEntry
 {
@@ -1438,7 +1438,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObje
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC
 
-// @f4 0x140345330
+// @f4 0x140345330  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1481,7 +1481,7 @@ void BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod(unsigned char* tab
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1403453f0
+// @f4 0x1403453f0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1562,7 +1562,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor
 
-// @f4 0x140345560
+// @f4 0x140345560  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC {
 struct Key {
     uint32_t value;
@@ -1588,7 +1588,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMI
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC
 
-// @f4 0x1403456f0
+// @f4 0x1403456f0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_ctor {
 class TESObjectMISC;
 
@@ -1613,7 +1613,7 @@ ConcreteFormFactory<TESObjectMISC, 35>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_ctor
 
-// @f4 0x1403457a0
+// @f4 0x1403457a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod {
 struct Entry {
     void* value;
@@ -1666,7 +1666,7 @@ void BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod
 
-// @f4 0x140345890
+// @f4 0x140345890  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_dtor {
 class TESObjectMISC;
 
@@ -1920,7 +1920,7 @@ TESObjectMISC* TESObjectMISC_scalar_deleting_dtor(TESObjectMISC* self, int flag)
 }
 }   // namespace ns_TESObjectMISC_scalar_deleting_dtor
 
-// @f4 0x140345b10
+// @f4 0x140345b10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1962,7 +1962,7 @@ void* UintBGSMod_Attachment_ModEntryAllocator::BSTScatterTableHeapAllocator_Allo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140345b80
+// @f4 0x140345b80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_Create {
 class MemoryManager;
 class TESObjectMISC;
@@ -2001,7 +2001,7 @@ TESObjectMISC* ConcreteFormFactory<TESObjectMISC, static_cast<ENUM_FORM_ID>(35)>
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_Create
 
-// @f4 0x140345bd0
+// @f4 0x140345bd0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2018,7 +2018,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BGSMod_Attachment_Mod(void*, v
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x140345c30
+// @f4 0x140345c30  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2 {
 struct TableEntry {
     uint32_t key;
@@ -2055,7 +2055,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2
 
-// @f4 0x140345c90
+// @f4 0x140345c90  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMod_Attachment_Mod {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -2111,7 +2111,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(HashTable* table, const uin
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMod_Attachment_Mod
 
-// @f4 0x140345d20
+// @f4 0x140345d20  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2123,7 +2123,7 @@ ENUM_FORM_ID GetTESObjectMISCFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormID
 
-// @f4 0x140345d30
+// @f4 0x140345d30  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2135,7 +2135,7 @@ void* ConcreteFormFactory_TESObjectMISC_35_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormName
 
-// @f4 0x140345d40
+// @f4 0x140345d40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod {
 // BSTScatterTableEntry<uint, BGSMod::Attachment::Mod*>: one slot of the hash table.
 struct UintBGSMod_Attachment_ModEntry {
@@ -2173,7 +2173,7 @@ UintBGSMod_Attachment_ModEntry* UintBGSMod_Attachment_ModEntryKernel::BSTScatter
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod
 
-// @f4 0x140345da0
+// @f4 0x140345da0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2185,7 +2185,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectMISCFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectCategory
 
-// @f4 0x140345db0
+// @f4 0x140345db0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2197,7 +2197,7 @@ void* ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectName
 
-// @f4 0x140345dc0
+// @f4 0x140345dc0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectType {
 class TESObjectMISC;
 
@@ -2216,7 +2216,7 @@ unsigned ConcreteObjectFormFactory<TESObjectMISC, 35, 7, 1>::GetObjectType() con
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectType
 
-// @f4 0x140345dd0
+// @f4 0x140345dd0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2228,7 +2228,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
     return rdx + (offset * 8);
 }
 
-// @f4 0x140345df0
+// @f4 0x140345df0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2240,14 +2240,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSM
     return rdx + (offset * 8);
 }
 
-// @f4 0x140345e10
+// @f4 0x140345e10  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMod(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x140345e20
+// @f4 0x140345e20  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -2270,22 +2270,22 @@ void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** data)
     }
 }
 
-// @f4 0x140345e40
+// @f4 0x140345e40  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod {
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod
 
-// @f4 0x140345e50
+// @f4 0x140345e50  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMod_Attachment_Mod_QKey(void* self) { return self; }
 
-// @f4 0x140345e60
+// @f4 0x140345e60  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMod_Attachment(void* self) { return self; }
 
-// @f4 0x140345e70
+// @f4 0x140345e70  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSMod_Attachment[];
@@ -2295,7 +2295,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMod_Attachment()
     return BSTScatterTableKernel_deadbeef_BGSMod_Attachment;
 }
 
-// @f4 0x140345e80
+// @f4 0x140345e80  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment {
 struct UnkObject {
     uint64_t unk00;
@@ -2307,7 +2307,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment(UnkObject* self) 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment
 
-// @f4 0x140345e90
+// @f4 0x140345e90  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSMod_Attachment {
 struct UnkObject {
     uint64_t unk00;
@@ -2319,7 +2319,7 @@ void* BSTScatterTableEntry_QValue_BGSMod_Attachment(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSMod_Attachment
 
-// @f4 0x140345ea0
+// @f4 0x140345ea0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod {
 struct MemoryManager;
 extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -2400,7 +2400,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod
 
-// @f4 0x140345fc0
+// @f4 0x140345fc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -2451,7 +2451,7 @@ bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAlloca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator
 
-// @f4 0x140346110
+// @f4 0x140346110  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2475,7 +2475,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMI
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2
 
-// @f4 0x1429c63f0
+// @f4 0x1429c63f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2485,7 +2485,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC);
 }
 
-// @f4 0x1429c6400
+// @f4 0x1429c6400  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC();
 void atexit_atonexit(void (*cleanup)());
@@ -2497,7 +2497,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC
 
-// @f4 0x1429c6410
+// @f4 0x1429c6410  shared/tesforms/objects/TESObjectMISC.cpp:51
 namespace ns_init_DefaultModMap {
 void atexit_DefaultModMap();
 void atexit_atonexit(void (*cleanup)());
@@ -2509,7 +2509,7 @@ void init_DefaultModMap()
 }
 }   // namespace ns_init_DefaultModMap
 
-// @f4 0x1429c6420
+// @f4 0x1429c6420  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectMISC[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2518,7 +2518,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectMISC()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectMISC, 0);
 }
 
-// @f4 0x1429c6430
+// @f4 0x1429c6430  shared/tesforms/objects/TESObjectMISC.cpp:49
 extern unsigned char MISCregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsMISC();
@@ -2528,7 +2528,7 @@ void init_MISCregister()
     RegisterComponentAccessFunction_ctor(MISCregister, 0x23, GetComponentsMISC);
 }
 
-// @f4 0x1429c6450
+// @f4 0x1429c6450  shared/tesforms/objects/TESObjectMISC.cpp:48
 namespace ns_init_sMiscItemFactory {
 extern void* sMiscItemFactory;
 extern void* ConcreteObjectFormFactory_TESObjectMISC_35_7_1_vftable[];

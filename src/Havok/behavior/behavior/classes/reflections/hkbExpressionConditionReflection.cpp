@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419b3380
+// @f4 0x1419b3380  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:81
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbExpressionCondition(uint64_t p)
     }
 }
 
-// @f4 0x1419b33b0
+// @f4 0x1419b33b0  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbExpressionCondition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbExpressionCondition(hkbExpressionCondition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbExpressionCondition
 
-// @f4 0x1419b33c0
+// @f4 0x1419b33c0  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:91
 namespace ns_getVtablehkbExpressionCondition {
 
 class hkStringPtr {
@@ -62,7 +62,7 @@ void* getVtablehkbExpressionCondition()
 }
 }   // namespace ns_getVtablehkbExpressionCondition
 
-// @f4 0x142ae4750
+// @f4 0x142ae4750  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:71
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -87,7 +87,7 @@ void hkClassInit_hkbExpressionCondition()
                   0, 0, hkbExpressionCondition_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae47c0
+// @f4 0x142ae47c0  Havok/behavior/behavior/classes/reflections/hkbExpressionConditionReflection.cpp:113
 namespace ns_init_hkbExpressionConditionTypeInfo {
 struct TypeInfo
 {

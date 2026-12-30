@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a500
+// @f4 0x141a6a500  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:65
 namespace ns_hkbBehaviorGraphStringData_staticClass {
 extern unsigned char hkbBehaviorGraphStringDataClass[];
 
@@ -15,7 +15,7 @@ void* hkbBehaviorGraphStringData_staticClass()
 }
 }   // namespace ns_hkbBehaviorGraphStringData_staticClass
 
-// @f4 0x141a6a510
+// @f4 0x141a6a510  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:72
 extern uint8_t hkbBehaviorGraphStringData_vftable;
 
 void finishLoadedObjecthkbBehaviorGraphStringData(void* p)
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbBehaviorGraphStringData(void* p)
     }
 }
 
-// @f4 0x141a6a530
+// @f4 0x141a6a530  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphStringData {
 struct hkbBehaviorGraphStringData;
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbBehaviorGraphStringData(hkbBehaviorGraphStringData* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphStringData
 
-// @f4 0x141a6a540
+// @f4 0x141a6a540  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:82
 namespace ns_getVtablehkbBehaviorGraphStringData {
 extern unsigned char hkbBehaviorGraphStringData_vftable[];
 
@@ -52,7 +52,7 @@ void* getVtablehkbBehaviorGraphStringData()
 }
 }   // namespace ns_getVtablehkbBehaviorGraphStringData
 
-// @f4 0x141a6a550
+// @f4 0x141a6a550  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphStringData.h:49
 namespace ns_hkbBehaviorGraphStringData_ctor {
 struct hkbBehaviorGraphStringData;
 
@@ -70,14 +70,14 @@ hkbBehaviorGraphStringData* hkbBehaviorGraphStringData_ctor(hkbBehaviorGraphStri
 }
 }   // namespace ns_hkbBehaviorGraphStringData_ctor
 
-// @f4 0x141a6a560
+// @f4 0x141a6a560  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphStringData.h:25
 // src: PC_PDB_2019 0x141a6a560  static void* hkbBehaviorGraphStringData::operator new(unsigned __int64, void* p)
 void* hkbBehaviorGraphStringData_operator_new_hkbBehaviorGraphStringDataReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae8240
+// @f4 0x142ae8240  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:62
 namespace ns_init_hkbBehaviorGraphStringDataClass {
 extern unsigned char hkbBehaviorGraphStringDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -91,7 +91,7 @@ void init_hkbBehaviorGraphStringDataClass()
 }
 }   // namespace ns_init_hkbBehaviorGraphStringDataClass
 
-// @f4 0x142ae82b0
+// @f4 0x142ae82b0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphStringDataReflection.cpp:104
 extern const void* hkbBehaviorGraphStringDataTypeInfo;
 extern const void* hkbBehaviorGraphStringDataTypeInfo_m_scopedName;
 extern void (*hkbBehaviorGraphStringDataTypeInfo_m_finishLoadedObjectFunction)();

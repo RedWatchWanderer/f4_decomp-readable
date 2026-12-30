@@ -5,7 +5,7 @@
 #include <utility>
 #include "BSFixedString.h"
 
-// @f4 0x1413a5da0
+// @f4 0x1413a5da0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings {
 // BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings: binds a script object to the game object it stands for: looks up the type id of the object's script
 // type, takes the object's handle from the handle policy, and binds when the handle is of that type or is the empty
@@ -144,7 +144,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings(const BSTSma
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSBGSBaseAliasBindings
 
-// @f4 0x1413a60b0
+// @f4 0x1413a60b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest {
 // The object the native function is bound to.
 struct Self;

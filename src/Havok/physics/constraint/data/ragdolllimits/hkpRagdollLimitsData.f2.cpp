@@ -1,7 +1,7 @@
 // Functions of Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14192c8b0
+// @f4 0x14192c8b0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:107
 extern unsigned char real_40490fdb[];
 extern unsigned char real_c2c80000[];
 extern unsigned char real_3727c5ac[];

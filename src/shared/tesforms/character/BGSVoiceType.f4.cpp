@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1405a1590
+// @f4 0x1405a1590  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSVoiceType, 101, 48, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 101 (0x65); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -15,7 +15,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x1412bdac0
+// @f4 0x1412bdac0  bsmain/BSQueuedResourceCollection.h:216
 extern "C" {
 void BSResource_Streamer_RescheduleEntry_NiNode(void* a, void* b, uint32_t c);
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -32,7 +32,7 @@ bool UISaveLoadStaticData_lambda_3917b636_operator_call(void* self, void** arg)
     return false;
 }
 
-// @f4 0x1412bdb10
+// @f4 0x1412bdb10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -52,7 +52,7 @@ bool UISaveLoadStaticData_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_4b841932_operator_call
 
-// @f4 0x1412bdb60
+// @f4 0x1412bdb60  game/interface/UISaveLoadStaticData.cpp:25
 namespace ns_UISaveLoadStaticData_SaveGame {
 // src: PC_PDB_2019 0x1412bdb60 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
@@ -143,7 +143,7 @@ void UISaveLoadStaticData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_UISaveLoadStaticData_SaveGame
 
-// @f4 0x1412bdbe0
+// @f4 0x1412bdbe0  game/interface/UISaveLoadStaticData.cpp:45
 namespace ns_UISaveLoadStaticData_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(char*, uint8_t*, uint32_t, uint32_t);
 void QuestMenuUtils_SetDisplayingMiscObjectives(uint8_t);
@@ -173,7 +173,7 @@ void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
 }
 }   // namespace ns_UISaveLoadStaticData_LoadGame
 
-// @f4 0x1412bdc50
+// @f4 0x1412bdc50  game/interface/UISaveLoadStaticData.cpp:65
 namespace ns_UISaveLoadStaticData_Revert {
 class BGSLoadGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -194,7 +194,7 @@ void UISaveLoadStaticData_Revert(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_UISaveLoadStaticData_Revert
 
-// @f4 0x1412bdca0
+// @f4 0x1412bdca0  game/interface/UISaveLoadStaticData.cpp:80
 namespace ns_UISaveLoadStaticData_FinishLoadGame {
 class BGSLoadGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
@@ -209,7 +209,7 @@ void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_UISaveLoadStaticData_FinishLoadGame
 
-// @f4 0x1412bdce0
+// @f4 0x1412bdce0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -230,7 +230,7 @@ int UISaveLoadStaticData_lambda_f5313769_operator_call(void* self, Closable21e* 
     return 1;
 }
 
-// @f4 0x1412bdd10
+// @f4 0x1412bdd10  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -251,7 +251,7 @@ int UISaveLoadStaticData_lambda_f5313769_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1412bdd50
+// @f4 0x1412bdd50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -264,7 +264,7 @@ bool UISaveLoadStaticData_lambda_b064fc8d_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_b064fc8d_operator_call
 
-// @f4 0x1412bddd0
+// @f4 0x1412bddd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadStaticData_lambda_b8284df8_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
@@ -287,7 +287,7 @@ bool UISaveLoadStaticData_lambda_b8284df8_operator_call(const ResHandle* aHandle
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_b8284df8_operator_call
 
-// @f4 0x1412bde50
+// @f4 0x1412bde50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadStaticData_lambda_0d2b5add_operator_call {
 struct QueuedObject;
 struct ReleaseQueue;
@@ -323,7 +323,7 @@ bool ReleaseVisitor::UISaveLoadStaticData_lambda_0d2b5add_operator_call(QueuedOb
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_0d2b5add_operator_call
 
-// @f4 0x1412bded0
+// @f4 0x1412bded0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -336,7 +336,7 @@ bool UISaveLoadStaticData_lambda_3b2bfefd_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_3b2bfefd_operator_call
 
-// @f4 0x1412bdf50
+// @f4 0x1412bdf50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -349,7 +349,7 @@ bool UISaveLoadStaticData_lambda_12964331_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_12964331_operator_call
 
-// @f4 0x1412bdfc0
+// @f4 0x1412bdfc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_a2aa8df5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -376,7 +376,7 @@ bool UISaveLoadStaticData_lambda_a2aa8df5_operator_call(void* context, Entry** a
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_a2aa8df5_operator_call
 
-// @f4 0x1412be010
+// @f4 0x1412be010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_a2aa8df5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -396,7 +396,7 @@ bool UISaveLoadStaticData_lambda_a2aa8df5_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_a2aa8df5_helper_func_cdecl
 
-// @f4 0x1412be070
+// @f4 0x1412be070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -409,7 +409,7 @@ bool UISaveLoadStaticData_lambda_e6f52dd9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_operator_call
 
-// @f4 0x1412be090
+// @f4 0x1412be090  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -421,7 +421,7 @@ bool UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_e6f52dd9_helper_func_cdecl
 
-// @f4 0x1412be0c0
+// @f4 0x1412be0c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -434,7 +434,7 @@ bool UISaveLoadStaticData_lambda_6b06fcbc_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_operator_call
 
-// @f4 0x1412be0e0
+// @f4 0x1412be0e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -446,7 +446,7 @@ bool UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_6b06fcbc_helper_func_cdecl
 
-// @f4 0x1412be130
+// @f4 0x1412be130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_806926fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -466,7 +466,7 @@ bool UISaveLoadStaticData_lambda_806926fc_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_806926fc_operator_call
 
-// @f4 0x1412be180
+// @f4 0x1412be180  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -486,7 +486,7 @@ bool UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_806926fc_helper_func_cdecl
 
-// @f4 0x1412be200
+// @f4 0x1412be200  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -498,7 +498,7 @@ bool UISaveLoadStaticData_lambda_5c80f889_operator_call(void* context, void* con
     return true;
 }
 
-// @f4 0x1412be220
+// @f4 0x1412be220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -510,7 +510,7 @@ bool UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_UISaveLoadStaticData_lambda_5c80f889_helper_func_cdecl
 
-// @f4 0x142ad1560
+// @f4 0x142ad1560  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_UISaveLoadStaticData {
 extern float DEG_1_UISaveLoadStaticData;
 extern float DEG_15_UISaveLoadStaticData;
@@ -522,7 +522,7 @@ void init_DEG_15_UISaveLoadStaticData()
 }
 }   // namespace ns_init_DEG_15_UISaveLoadStaticData
 
-// @f4 0x142ad1580
+// @f4 0x142ad1580  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_UISaveLoadStaticData {
 extern float DEG_TO_RAD_UISaveLoadStaticData;
 extern float DEG_1_UISaveLoadStaticData;
@@ -533,7 +533,7 @@ void init_DEG_1_UISaveLoadStaticData()
 }
 }   // namespace ns_init_DEG_1_UISaveLoadStaticData
 
-// @f4 0x142ad15a0
+// @f4 0x142ad15a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_UISaveLoadStaticData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -542,7 +542,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadStaticData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UISaveLoadStaticData, 0);
 }
 
-// @f4 0x142ad15b0
+// @f4 0x142ad15b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_UISaveLoadStaticData {
 extern float fHk2BSScaleSC_UISaveLoadStaticData;
 extern float fBS2HkScaleSC_UISaveLoadStaticData;
@@ -554,7 +554,7 @@ void InitializeReciprocalConfigurationValue()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_UISaveLoadStaticData
 
-// @f4 0x142ad15d0
+// @f4 0x142ad15d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UISaveLoadStaticData {
 extern float DEG_15_UISaveLoadStaticData;
 extern float fMaxAngleToConsiderForwardC_UISaveLoadStaticData;
@@ -565,7 +565,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_UISaveLoadStaticData()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UISaveLoadStaticData
 
-// @f4 0x142ad15f0
+// @f4 0x142ad15f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_UISaveLoadStaticData {
 extern float DEG_1_UISaveLoadStaticData;
 extern float fSmallAngleS_UISaveLoadStaticData;
@@ -576,7 +576,7 @@ void init_Movement_Constants_fSmallAngleS_UISaveLoadStaticData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_UISaveLoadStaticData
 
-// @f4 0x142ad1610
+// @f4 0x142ad1610  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UISaveLoadStaticData {
 extern float DEG_1_UISaveLoadStaticData;
 extern float fSmallAngleSpeedS_UISaveLoadStaticData;
@@ -587,7 +587,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_UISaveLoadStaticData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UISaveLoadStaticData
 
-// @f4 0x142ad1630
+// @f4 0x142ad1630  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_UISaveLoadStaticData {
 extern float fBS2HkScaleSC_UISaveLoadStaticData;
 extern float vBS2HkScaleSC_UISaveLoadStaticData;
@@ -602,7 +602,7 @@ void init_bhkConvert_vBS2HkScaleSC_UISaveLoadStaticData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_UISaveLoadStaticData
 
-// @f4 0x142ad1660
+// @f4 0x142ad1660  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_UISaveLoadStaticData {
 extern float fHk2BSScaleSC_UISaveLoadStaticData;
 extern float vHk2BSScaleSC_UISaveLoadStaticData;

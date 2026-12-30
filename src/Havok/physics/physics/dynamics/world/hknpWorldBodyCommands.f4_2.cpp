@@ -8,7 +8,7 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpDeactivationManager.h"
 
-// @f4 0x1414b56f0
+// @f4 0x1414b56f0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:265
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpWorld_setBodyMotion {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry

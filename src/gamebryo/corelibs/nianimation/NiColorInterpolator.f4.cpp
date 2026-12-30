@@ -9,7 +9,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiColorData.h"
 
-// @f4 0x141c1ebe0
+// @f4 0x141c1ebe0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:226
 namespace ns_NiColorInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -103,7 +103,7 @@ NiObject* NiColorInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiColorInterpolator_CreateClone
 
-// @f4 0x141c1f530
+// @f4 0x141c1f530  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:178
 namespace ns_NiColorInterpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c1f530 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

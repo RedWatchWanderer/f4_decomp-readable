@@ -18,7 +18,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/bhkNPCollisionObjectBase.h"
 
-// @f4 0x141d7e7d0
+// @f4 0x141d7e7d0  bshavok/bhkNPCollisionObject.cpp:145
 namespace ns_bhkNPCollisionObject_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -98,7 +98,7 @@ NiObject* bhkNPCollisionObject::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_bhkNPCollisionObject_CreateClone
 
-// @f4 0x141d7ebe0
+// @f4 0x141d7ebe0  bshavok/bhkNPCollisionObject.cpp:420
 namespace ns_bhkNPCollisionObject_SetMotionType {
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId>
 {
@@ -350,7 +350,7 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset aeType) 
 }
 }   // namespace ns_bhkNPCollisionObject_SetMotionType
 
-// @f4 0x141d7f060
+// @f4 0x141d7f060  bshavok/bhkNPCollisionObject.cpp:36
 namespace ns_bhkNPCollisionObject_dtor {
 
 
@@ -481,7 +481,7 @@ bhkNPCollisionObject::~bhkNPCollisionObject()
 }
 }   // namespace ns_bhkNPCollisionObject_dtor
 
-// @f4 0x141d7ffc0
+// @f4 0x141d7ffc0  bshavok/bhkNPCollisionObject.cpp:824
 #pragma push_macro("g_vectorfConstants")
 namespace ns_bhkNPCollisionObject_ApplyHardKeyframe {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -587,7 +587,7 @@ bool bhkNPCollisionObject::ApplyHardKeyframe(const hkTransformf& arTransf, float
 }   // namespace ns_bhkNPCollisionObject_ApplyHardKeyframe
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141d80260
+// @f4 0x141d80260  bshavok/bhkNPCollisionObject.cpp:762
 namespace ns_bhkNPCollisionObject_GetTransform {
 class bhkPhysicsSystem;
 class hknpBSWorld;
@@ -687,7 +687,7 @@ bool bhkNPCollisionObject::GetTransform(hkTransformf& arTransf) const
 }
 }   // namespace ns_bhkNPCollisionObject_GetTransform
 
-// @f4 0x141d81170
+// @f4 0x141d81170  bshavok/bhkNPCollisionObject.cpp:67
 namespace ns_bhkNPCollisionObject_UpdateWorldData {
 // Scene-graph side (NetImmerse). Layouts as used by this function.
 class NiUpdateData {

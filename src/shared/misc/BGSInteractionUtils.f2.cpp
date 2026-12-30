@@ -4,7 +4,7 @@
 #include <float.h>
 #include <stddef.h>
 
-// @f4 0x14019b7b0
+// @f4 0x14019b7b0  shared/misc/BGSInteractionUtils.cpp:1226
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}

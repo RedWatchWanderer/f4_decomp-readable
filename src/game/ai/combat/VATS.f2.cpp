@@ -42,7 +42,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/bhkCharacterController.h"
 
-// @f4 0x140fe3670
+// @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
 extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
@@ -138,7 +138,7 @@ void VATS::GetTargetPos(NiPoint3* arPos)
 }
 }   // namespace ns_VATS_GetTargetPos
 
-// @f4 0x140fe39f0
+// @f4 0x140fe39f0  game/ai/combat/VATS.cpp:2574
 namespace ns_VATS_SetMagicTimeSlowdown {
 
 extern BSTimer appTimer;
@@ -178,7 +178,7 @@ void VATS::SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult)
 }
 }   // namespace ns_VATS_SetMagicTimeSlowdown
 
-// @f4 0x140fe4ed0
+// @f4 0x140fe4ed0  game/ai/combat/VATS.cpp:2853
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -333,7 +333,7 @@ void VATS::UpdateVATSLight(const NiPoint3& arAttackerPos, const NiPointer<TESObj
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fe5930
+// @f4 0x140fe5930  game/ai/combat/VATS.cpp:4083
 #pragma push_macro("GetActorValues")
 #pragma push_macro("HandleEntryPoint")
 #pragma push_macro("PlayMenuSound")
@@ -641,7 +641,7 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
 #pragma pop_macro("RandomFloat0To1")
 #pragma pop_macro("ReleaseVATSCommand")
 
-// @f4 0x140fe6840
+// @f4 0x140fe6840  game/ai/combat/VATS.cpp:3019
 namespace ns_VATS_DoVATSRangedKillCamera {
 extern const __m128 DirectX_g_XMInfinity;
 struct NiPoint3A {
@@ -726,7 +726,7 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
 }
 }   // namespace ns_VATS_DoVATSRangedKillCamera
 
-// @f4 0x140fe7450
+// @f4 0x140fe7450  game/ai/combat/VATS.cpp:236
 namespace ns_GetTimesForClipFromEventOnActor {
 extern float real_7f7fffff;
 
@@ -858,7 +858,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
 }
 }   // namespace ns_GetTimesForClipFromEventOnActor
 
-// @f4 0x140fe75a0
+// @f4 0x140fe75a0  game/ai/combat/VATS.cpp:265
 namespace ns_GetTimeUntilImpactFrameSec {
 struct NiRefObject {
     virtual void s0();
@@ -950,7 +950,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATST
 }
 }   // namespace ns_GetTimeUntilImpactFrameSec
 
-// @f4 0x140fe7690
+// @f4 0x140fe7690  game/ai/combat/VATS.cpp:296
 namespace ns_IncreaseCriticalCharge_float {
 // void `anonymous namespace'::IncreaseCriticalCharge(float afCritAdjust, bool abFillBar)
 // src: PC_PDB_2019 0x140fe7690
@@ -1014,7 +1014,7 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
 }
 }   // namespace ns_IncreaseCriticalCharge_float
 
-// @f4 0x140fe7990
+// @f4 0x140fe7990  game/ai/combat/VATS.cpp:354
 namespace ns_SpendCriticalCharge {
 struct PlayerCharacter
 {
@@ -1085,7 +1085,7 @@ void SpendCriticalCharge()
 }
 }   // namespace ns_SpendCriticalCharge
 
-// @f4 0x140fe8190
+// @f4 0x140fe8190  game/ai/combat/VATS.cpp:1475
 namespace ns_VATSUtils_HandleDeferredPath {
 struct BSPathingSolution
 {
@@ -1195,7 +1195,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 }
 }   // namespace ns_VATSUtils_HandleDeferredPath
 
-// @f4 0x140fe84c0
+// @f4 0x140fe84c0  game/ai/combat/VATS.cpp:1551
 namespace ns_VATSUtils_MoveToPathPosition {
 extern "C" {
     extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -1251,7 +1251,7 @@ void VATSUtils::MoveToPathPosition(
 }
 }   // namespace ns_VATSUtils_MoveToPathPosition
 
-// @f4 0x140feb2a0
+// @f4 0x140feb2a0  game/ai/combat/VATS.cpp:3763
 namespace ns_IdentifyNearestCombatantFunctor_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1440,7 +1440,7 @@ BSContainer::ForEachResult IdentifyNearestCombatantFunctor::operator()(CombatGro
 }
 }   // namespace ns_IdentifyNearestCombatantFunctor_operator_call
 
-// @f4 0x140fee850
+// @f4 0x140fee850  game/ai/combat/VATS.cpp:542
 namespace ns_VATSCameraContext_UpdateCurrentCameraAction {
 // src: PC_PDB_2019 0x140fee850
 

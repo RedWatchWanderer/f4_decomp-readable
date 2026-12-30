@@ -11,7 +11,7 @@
 #include "shared/BSEventFlag.h"
 #include "shared/BSTAtomicValue.h"
 
-// @f4 0x141b503d0
+// @f4 0x141b503d0  bssystem/BSJobs.cpp:1970
 namespace ns_BSJobs_JobList_AddJob {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -53,7 +53,7 @@ void JobList::BSJobs_JobList_AddJob(void* aFunction, void* apData, void* apName)
 }
 }   // namespace ns_BSJobs_JobList_AddJob
 
-// @f4 0x141b50830
+// @f4 0x141b50830  bssystem/BSJobs.cpp:195
 namespace ns_BSJobs_GetCPUInfo {
 extern "C" {
 __declspec(dllimport) void *__stdcall GetModuleHandleA(const char *) throw();
@@ -188,7 +188,7 @@ bool GetCPUInfo(cpuInfo_t &cpuInfo) {
 } // namespace BSJobs
 }   // namespace ns_BSJobs_GetCPUInfo
 
-// @f4 0x141b50a90
+// @f4 0x141b50a90  bssystem/BSJobs.cpp:959
 namespace ns_BSJobs_JobListLocal_AddJob {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -223,7 +223,7 @@ void JobListLocal::BSJobs_JobListLocal_AddJob(void* aFunction, void* apData, voi
 }
 }   // namespace ns_BSJobs_JobListLocal_AddJob
 
-// @f4 0x141b50b40
+// @f4 0x141b50b40  bssystem/BSJobs.cpp:980
 namespace ns_BSJobs_JobListLocal_InsertSyncPoint {
 // Adds a sync point to a job list: a signal job closing the current group, or a wait job after a signal.
 
@@ -352,7 +352,7 @@ void BSJobs::JobListLocal::InsertSyncPoint(BSJobs::SyncType aeSyncType)
 }
 }   // namespace ns_BSJobs_JobListLocal_InsertSyncPoint
 
-// @f4 0x141b51030
+// @f4 0x141b51030  bssystem/BSJobs.cpp:1029
 namespace ns_BSJobs_JobListLocal_AddTerminator {
 // Closes a job list: records where the last signal group ends and appends the terminating job.
 
@@ -464,7 +464,7 @@ void BSJobs::JobListLocal::AddTerminator()
 }
 }   // namespace ns_BSJobs_JobListLocal_AddTerminator
 
-// @f4 0x141b51720
+// @f4 0x141b51720  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BSJobs {
 namespace BSJobs {
 class JobList;
@@ -590,7 +590,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const RemoveJobListFunctor& aFunc
 template void BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator>::ConditionalRemove(const RemoveJobListFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_BSJobs
 
-// @f4 0x141b53f00
+// @f4 0x141b53f00  bssystem/BSJobs.cpp:1741
 namespace ns_BSJobs_JobThread_ThreadProc {
 extern void (*BSJobs_pThreadEntryCallback)(); // the per-thread start callback, if any
 
@@ -659,7 +659,7 @@ namespace BSJobs
 }
 }   // namespace ns_BSJobs_JobThread_ThreadProc
 
-// @f4 0x141b54110
+// @f4 0x141b54110  bssystem/BSJobs.cpp:680
 namespace ns_BSJobs_JobListLocal_TryWait {
 extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
@@ -746,7 +746,7 @@ bool JobListLocal::TryWait()
 }
 }   // namespace ns_BSJobs_JobListLocal_TryWait
 
-// @f4 0x142aee240
+// @f4 0x142aee240  bssystem/BSJobs.cpp:1763
 namespace ns_init_BSJobs_JobThread_ThreadA {
 class BSThread
 {

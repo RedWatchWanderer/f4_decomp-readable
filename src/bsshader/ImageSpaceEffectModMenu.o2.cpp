@@ -12,7 +12,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142890090
+// @f4 0x142890090  bsshader/ImageSpaceEffectModMenu.cpp:43
 namespace ns_ImageSpaceEffectModMenu_ctor {
 struct ImageSpaceEffectModMenu
 {
@@ -34,7 +34,7 @@ ImageSpaceEffectModMenu* ImageSpaceEffectModMenu_ctor(ImageSpaceEffectModMenu* a
 }
 }   // namespace ns_ImageSpaceEffectModMenu_ctor
 
-// @f4 0x1428900d0
+// @f4 0x1428900d0  bsshader/ImageSpaceEffectModMenu.cpp:49
 namespace ns_ImageSpaceEffectModMenu_dtor {
 struct ImageSpaceEffectModMenu;
 struct Object2;
@@ -149,7 +149,7 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectModMenu_dtor
 
-// @f4 0x1428901d0
+// @f4 0x1428901d0  bsshader/ImageSpaceEffectModMenu.cpp:64
 namespace ns_ImageSpaceEffectModMenu_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -290,7 +290,7 @@ void ImageSpaceEffectModMenu_Setup(ImageSpaceEffectModMenu* effect, ImageSpaceMa
 }
 }   // namespace ns_ImageSpaceEffectModMenu_Setup
 
-// @f4 0x1428906b0
+// @f4 0x1428906b0  bsshader/ImageSpaceEffectModMenu.cpp:108
 namespace ns_ImageSpaceEffectModMenu_UpdateParams {
 struct Color {
   float r, g, b;
@@ -357,14 +357,14 @@ bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
 }
 }   // namespace ns_ImageSpaceEffectModMenu_UpdateParams
 
-// @f4 0x142890a80
+// @f4 0x142890a80  bsshader/ImageSpaceEffectModMenu.cpp:149
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectModMenu::ReturnTextures()
 {
 }
 
-// @f4 0x142890a90
+// @f4 0x142890a90  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -372,7 +372,7 @@ unsigned int* ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor(unsigned int* self, c
     return self;
 }
 
-// @f4 0x142890aa0
+// @f4 0x142890aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -394,7 +394,7 @@ bool ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call(HandleOwner* owner, v
 }
 }   // namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call
 
-// @f4 0x142890b30
+// @f4 0x142890b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -407,7 +407,7 @@ bool ImageSpaceEffectModMenu_lambda_2f188e25_operator_call(void*, void** aHandle
 }
 }   // namespace ns_ImageSpaceEffectModMenu_lambda_2f188e25_operator_call
 
-// @f4 0x142890b50
+// @f4 0x142890b50  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 

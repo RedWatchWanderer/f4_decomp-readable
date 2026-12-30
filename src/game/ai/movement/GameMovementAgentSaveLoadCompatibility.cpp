@@ -14,7 +14,7 @@
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
 
-// @f4 0x1409c3110
+// @f4 0x1409c3110  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -48,7 +48,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
-// @f4 0x1409c3160
+// @f4 0x1409c3160  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -82,7 +82,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
-// @f4 0x1409c31b0
+// @f4 0x1409c31b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The factory vtable this constructor installs; src: RTTI vtable symbol
 // ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
@@ -113,7 +113,7 @@ void *AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper(Reg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
-// @f4 0x1409c3200
+// @f4 0x1409c3200  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
@@ -145,7 +145,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Mov
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
-// @f4 0x1409c3250
+// @f4 0x1409c3250  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
@@ -169,7 +169,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseCo
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
-// @f4 0x1409c32c0
+// @f4 0x1409c32c0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
@@ -193,7 +193,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOff
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
-// @f4 0x1409c3360
+// @f4 0x1409c3360  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:23
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_ctor {
 extern char MovementPlannerAgentHorseControlsLoadScrapper_vftable;
 
@@ -208,7 +208,7 @@ VtableObject* MovementPlannerAgentHorseControlsLoadScrapper_ctor(VtableObject* o
 }
 }   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_ctor
 
-// @f4 0x1409c3390
+// @f4 0x1409c3390  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:68
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_ctor {
 extern char MovementPlannerAgentKeepOffsetLoadScrapper_vftable;
 
@@ -524,7 +524,7 @@ void* DeleteMovementPlannerAgentKeepOffsetLoadScrapper(void* object, uint32_t fl
 }
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_scalar_deleting_dtor
 
-// @f4 0x1409c37a0
+// @f4 0x1409c37a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -559,7 +559,7 @@ MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScr
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper
 
-// @f4 0x1409c3810
+// @f4 0x1409c3810  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
@@ -589,7 +589,7 @@ extern "C" MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentKeepOffse
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper
 
-// @f4 0x1409c3880
+// @f4 0x1409c3880  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -602,7 +602,7 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsL
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper
 
-// @f4 0x1409c38a0
+// @f4 0x1409c38a0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -615,14 +615,14 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoad
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper
 
-// @f4 0x1409c38c0
+// @f4 0x1409c38c0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:49
 // Returns the constant byte value.
 uint8_t MovementPlannerAgentHorseControlsLoadScrapper_GetAgentSaveType()
 {
     return 0x89;
 }
 
-// @f4 0x1409c38d0
+// @f4 0x1409c38d0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:94
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentSaveType {
 namespace {
 
@@ -641,7 +641,7 @@ unsigned char MovementPlannerAgentKeepOffsetLoadScrapper::GetAgentSaveType()
 }
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentSaveType
 
-// @f4 0x1409c38e0
+// @f4 0x1409c38e0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:37
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetAgentType {
 extern int anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString[];
@@ -661,7 +661,7 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_GetAgentType()
 }
 }   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetAgentType
 
-// @f4 0x1409c3940
+// @f4 0x1409c3940  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:82
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType {
 extern int anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString[];
@@ -681,27 +681,27 @@ void* MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType()
 }
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType
 
-// @f4 0x1409c39a0
+// @f4 0x1409c39a0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:56
 // Returns the null value.
 int32_t MovementPlannerAgentHorseControlsLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
 
-// @f4 0x1409c39b0
+// @f4 0x1409c39b0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:101
 // Returns the null value.
 int32_t MovementPlannerAgentKeepOffsetLoadScrapper_GetPipelineStageInterface()
 {
     return 0;
 }
 
-// @f4 0x1409c39c0
+// @f4 0x1409c39c0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:60
 // Does nothing (an empty override or callback).
 void MovementPlannerAgentHorseControlsLoadScrapper_LoadGame()
 {
 }
 
-// @f4 0x1409c39d0
+// @f4 0x1409c39d0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:105
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_LoadGame {
 struct BSPathingStreamRead
 {
@@ -759,7 +759,7 @@ void MovementPlannerAgentKeepOffsetLoadScrapper::LoadGame(BSPathingStreamRead& a
 }
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_LoadGame
 
-// @f4 0x1409c3a80
+// @f4 0x1409c3a80  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:30
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType {
 extern int anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard;
 extern unsigned char anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString[];
@@ -779,7 +779,7 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType()
 }
 }   // namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType
 
-// @f4 0x1409c3ae0
+// @f4 0x1409c3ae0  game/ai/movement/GameMovementAgentSaveLoadCompatibility.cpp:75
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType {
 
 extern BSFixedString anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString;

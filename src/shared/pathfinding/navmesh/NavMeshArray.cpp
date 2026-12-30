@@ -7,7 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14074b4e0
+// @f4 0x14074b4e0  shared/pathfinding/navmesh/NavMeshArray.cpp:96
 namespace ns_NavMeshArray_GetNonDeletedNavMeshCount {
 struct BSReadWriteLock
 {
@@ -47,7 +47,7 @@ int NavMeshArray::NavMeshArray_GetNonDeletedNavMeshCount()
 }
 }   // namespace ns_NavMeshArray_GetNonDeletedNavMeshCount
 
-// @f4 0x14074b570
+// @f4 0x14074b570  shared/pathfinding/navmesh/NavMeshArray.cpp:24
 namespace ns_NavMeshArray_RemoveNavMesh {
 struct Object;
 struct NavMesh;
@@ -97,7 +97,7 @@ void NavMeshArray_RemoveNavMesh(void* apArg1, Object* apArg2, void* unusedArg3)
 }
 }   // namespace ns_NavMeshArray_RemoveNavMesh
 
-// @f4 0x14074b600
+// @f4 0x14074b600  shared/pathfinding/navmesh/NavMeshArray.cpp:54
 namespace ns_NavMeshArray_RemoveNavMeshByID {
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockRead(void* lock);
@@ -154,7 +154,7 @@ void NavMeshArray::RemoveNavMeshByID(unsigned int auiNavMeshID)
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByID
 
-// @f4 0x14074b6b0
+// @f4 0x14074b6b0  shared/pathfinding/navmesh/NavMeshArray.cpp:36
 namespace ns_NavMeshArray_RemoveNavMeshByIndex {
 class NavMeshArray;
 extern unsigned char NavMeshArray_ArrayAccessLock[];
@@ -170,7 +170,7 @@ void NavMeshArray_RemoveNavMeshByIndex(NavMeshArray* apArg1, unsigned int aiNavM
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByIndex
 
-// @f4 0x14074b700
+// @f4 0x14074b700  shared/pathfinding/navmesh/NavMeshArray.cpp:230
 namespace ns_NavMeshArray_ClearAllMeshes {
 
 class BSNavmesh;
@@ -242,7 +242,7 @@ void NavMeshArray::ClearAllMeshes()
 }
 }   // namespace ns_NavMeshArray_ClearAllMeshes
 
-// @f4 0x14074b850
+// @f4 0x14074b850  shared/pathfinding/navmesh/NavMeshArray.cpp:66
 #pragma push_macro("LocalBSReadWriteLock")
 #pragma push_macro("LocalBSTArray_NavMesh")
 #pragma push_macro("LocalBSTSmartPointer_NavMesh")
@@ -339,7 +339,7 @@ void NavMeshArray::RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh)
 #pragma pop_macro("LocalNavMeshArray")
 #pragma pop_macro("LocalNavMesh")
 
-// @f4 0x14074b8f0
+// @f4 0x14074b8f0  shared/pathfinding/navmesh/NavMeshArray.cpp:117
 namespace ns_NavMeshArray_FindNavmeshForPoint {
 struct SpinLock;
 
@@ -405,7 +405,7 @@ unlock:
 }
 }   // namespace ns_NavMeshArray_FindNavmeshForPoint
 
-// @f4 0x14074b9a0
+// @f4 0x14074b9a0  shared/pathfinding/navmesh/NavMeshArray.cpp:141
 namespace ns_NavMeshArray_FindNavmeshAndTriangleForPoint {
 struct BSReadWriteLock
 {
@@ -479,7 +479,7 @@ bool NavMeshArray::FindNavmeshAndTriangleForPoint(void* aPoint, NavMesh** aRetur
 }
 }   // namespace ns_NavMeshArray_FindNavmeshAndTriangleForPoint
 
-// @f4 0x14074ba80
+// @f4 0x14074ba80  shared/pathfinding/navmesh/NavMeshArray.cpp:165
 void NavMeshArray_FindClosestNavmeshAndTriangleForPoint(void* apA, void* apB, void* apC, void* apOut);
 
 void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
@@ -488,7 +488,7 @@ void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
 	NavMeshArray_FindClosestNavmeshAndTriangleForPoint(apA, apB, apC, acBuffer);
 }
 
-// @f4 0x14074bcd0
+// @f4 0x14074bcd0  shared/pathfinding/navmesh/NavMeshArray.cpp:78
 namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal {
 struct NavMeshArray;
 struct Type1_0;
@@ -531,7 +531,7 @@ void NavMeshArray::RemoveNavMeshByIndexInternal(unsigned int auiIndex)
 }
 }   // namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal
 
-// @f4 0x14074bd60
+// @f4 0x14074bd60  shared/pathfinding/navmesh/NavMeshArray.cpp:253
 namespace ns_NavMeshArray_lambda_6350d609_operator_call {
 struct Arg1;
 
@@ -557,7 +557,7 @@ unsigned int NavMeshArray_lambda_6350d609_operator_call(void*, Arg1* arspNavmesh
 }
 }   // namespace ns_NavMeshArray_lambda_6350d609_operator_call
 
-// @f4 0x14074bd90
+// @f4 0x14074bd90  shared/pathfinding/navmesh/NavMeshArray.cpp:253
 namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl {
 struct Object;
 
@@ -583,7 +583,7 @@ unsigned int NavMeshArray_lambda_6350d609_helper_func_cdecl(Object* arspNavmesh)
 }
 }   // namespace ns_NavMeshArray_lambda_6350d609_helper_func_cdecl
 
-// @f4 0x14074bde0
+// @f4 0x14074bde0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -599,7 +599,7 @@ int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ArrayEqual
     return index;
 }
 
-// @f4 0x14074be30
+// @f4 0x14074be30  bscore/bstarrayalg.h:220
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -617,7 +617,7 @@ int32_t Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSTArray(P
     return index;
 }
 
-// @f4 0x14074be80
+// @f4 0x14074be80  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6350d609 {
 struct Item
 {
@@ -652,7 +652,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6350d609()
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6350d609
 
-// @f4 0x14074bf10
+// @f4 0x14074bf10  shared/pathfinding/navmesh/NavMeshArray.h:293
 
 struct BSAutoReadLock
 {
@@ -694,7 +694,7 @@ uint32_t NavMeshArray::GetNavMeshIndex(uint32_t apNavMeshID)
     return 0xffffffff;
 }
 
-// @f4 0x14074c030
+// @f4 0x14074c030  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_NavMesh {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -707,7 +707,7 @@ void BSTArray_MoveItems_NavMesh(CharPtrArray* array, uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_MoveItems_NavMesh
 
-// @f4 0x14074c060
+// @f4 0x14074c060  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_NavMesh {
 struct NavMesh {
     virtual ~NavMesh();
@@ -763,7 +763,7 @@ void BSTArray_Remove_NavMesh(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
 }
 }   // namespace ns_BSTArray_Remove_NavMesh
 
-// @f4 0x142a64ae0
+// @f4 0x142a64ae0  shared/pathfinding/navmesh/NavMeshArray.cpp:19
 namespace ns_init_NavMeshArray_ArrayAccessLock {
 void BSReadWriteLock_ctor(void* object);
 extern char NavMeshArray_ArrayAccessLock;

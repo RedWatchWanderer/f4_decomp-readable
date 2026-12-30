@@ -10,7 +10,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/SavedContext.h"
 
-// @f4 0x1426ef070
+// @f4 0x1426ef070  bsscript/BSScriptVariable.cpp:114
 namespace ns_BSScript_Variable_FromString {
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -44,7 +44,7 @@ void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& asValue)
 }
 }   // namespace ns_BSScript_Variable_FromString
 
-// @f4 0x1426ef370
+// @f4 0x1426ef370  bsscript/BSScriptVariable.cpp:198
 namespace ns_BSScript_Variable_FromVar {
 class MemoryManager;
 namespace BSScript {
@@ -122,7 +122,7 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
 }
 }   // namespace ns_BSScript_Variable_FromVar
 
-// @f4 0x1426ef530
+// @f4 0x1426ef530  bsscript/BSScriptVariable.cpp:241
 namespace ns_BSScript_Variable_PreSave {
 // src: PC_PDB_2019 0x1426ef530
 
@@ -311,7 +311,7 @@ void Variable::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) const
 }
 }   // namespace ns_BSScript_Variable_PreSave
 
-// @f4 0x1426ef6f0
+// @f4 0x1426ef6f0  bsscript/BSScriptVariable.cpp:283
 namespace ns_BSScript_Variable_WriteVariable {
 // src: PC_PDB_2019 0x1426ef6f0
 
@@ -631,7 +631,7 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
 }
 }   // namespace ns_BSScript_Variable_WriteVariable
 
-// @f4 0x1426efb50
+// @f4 0x1426efb50  bsscript/BSScriptVariable.cpp:379
 namespace ns_BSScript_Variable_ReadVariable {
 // src: PC_PDB_2019 0x1426efb50 BSScript::Variable::ReadVariable (BSScript/BSScriptVariable.cpp)
 
@@ -1002,7 +1002,7 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
 }
 }   // namespace ns_BSScript_Variable_ReadVariable
 
-// @f4 0x1426f03e0
+// @f4 0x1426f03e0  bsscript/BSScriptVariable.cpp:580
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScript_Variable_CastToString {
 // src: PC_PDB_2019 0x1426f03e0
@@ -1200,7 +1200,7 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
 }   // namespace ns_BSScript_Variable_CastToString
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1426f0960
+// @f4 0x1426f0960  bsscript/BSScriptVariable.cpp:733
 namespace ns_BSScript_Variable_Cleanup {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1312,7 +1312,7 @@ void BSScript::Variable::Cleanup()
 }
 }   // namespace ns_BSScript_Variable_Cleanup
 
-// @f4 0x1426f0ad0
+// @f4 0x1426f0ad0  bsscript/BSScriptVariable.cpp:752
 namespace ns_BSScript_Variable_ClearIfRefTo {
 // src: PC_PDB_2019 0x1426f0ad0
 
@@ -1503,7 +1503,7 @@ void Variable::ClearIfRefTo(unsigned __int64 auiRef)
 }
 }   // namespace ns_BSScript_Variable_ClearIfRefTo
 
-// @f4 0x1426f0fb0
+// @f4 0x1426f0fb0  bsscript/BSScriptVariable.cpp:836
 namespace ns_BSScript_Variable_Assign {
 // src: PC_PDB_2019 0x1426f0fb0
 
@@ -1743,7 +1743,7 @@ void BSScript::Variable::Assign(const Variable& arOther) {
 }
 }   // namespace ns_BSScript_Variable_Assign
 
-// @f4 0x1426f2ac0
+// @f4 0x1426f2ac0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1816,7 +1816,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_GetErrorMsg
 
-// @f4 0x1426f2c20
+// @f4 0x1426f2c20  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e0c11438_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.

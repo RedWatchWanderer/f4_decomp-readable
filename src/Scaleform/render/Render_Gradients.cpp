@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x142366790
+// @f4 0x142366790  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -28,7 +28,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gr
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients
 
-// @f4 0x142366830
+// @f4 0x142366830  Scaleform/render/Render_Gradients.cpp:39
 namespace ns_Scaleform_Render_GradientData_ctor {
 extern "C" char Scaleform_RefCountImplCore_vftable;
 extern "C" char Scaleform_Render_GradientData_vftable;
@@ -80,7 +80,7 @@ GradientData::GradientData(GradientType type, unsigned short recordCount, bool l
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GradientData_ctor
 
-// @f4 0x142366960
+// @f4 0x142366960  Scaleform/render/Render_Gradients.cpp:264
 namespace ns_Scaleform_Render_GradientRamp_ctor {
 namespace Scaleform {
 namespace Render {
@@ -222,7 +222,7 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GradientRamp_ctor
 
-// @f4 0x142366f80
+// @f4 0x142366f80  Scaleform/render/Render_Gradients.cpp:46
 namespace ns_Scaleform_Render_GradientData_dtor {
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 class MemoryHeap {
@@ -258,7 +258,7 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 }
 }   // namespace ns_Scaleform_Render_GradientData_dtor
 
-// @f4 0x142366fc0
+// @f4 0x142366fc0  Scaleform/render/Render_Gradients.cpp:430
 namespace ns_Scaleform_Render_GradientImage_dtor {
 struct GradientImage;
 
@@ -292,7 +292,7 @@ void Scaleform_Render_GradientImage_dtor(GradientImage* apThis)
 }
 }   // namespace ns_Scaleform_Render_GradientImage_dtor
 
-// @f4 0x142367030
+// @f4 0x142367030  Scaleform/render/Render_Gradients.cpp:112
 struct FilterStage
 {
     uint8_t operation;
@@ -335,7 +335,7 @@ bool Scaleform_Render_GradientData_operator_eq(const FilterDescription* filter, 
     return true;
 }
 
-// @f4 0x1423670b0
+// @f4 0x1423670b0  Scaleform/render/Render_Gradients.h:51
 namespace ns_Scaleform_Render_GradientRecord_operator_eq {
 struct Object
 {
@@ -352,7 +352,7 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Object* first, const Obje
 }
 }   // namespace ns_Scaleform_Render_GradientRecord_operator_eq
 
-// @f4 0x1423670d0
+// @f4 0x1423670d0  Scaleform/render/Render_Gradients.h:55
 struct ActionKey {
     bool operator==(const ActionKey& other) const { return type == other.type && id == other.id; }
     bool operator!=(const ActionKey& other) const;
@@ -539,7 +539,7 @@ GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage
 }
 }   // namespace ns_Scaleform_Render_GradientImage_scalar_deleting_dtor
 
-// @f4 0x142367250
+// @f4 0x142367250  Scaleform/render/Render_Gradients.cpp:140
 namespace ns_Scaleform_Render_GradientData_CalcImageSize {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Gradients.cpp, GradientData::CalcImageSize
 // src: PC_PDB_2019 0x142367250
@@ -649,7 +649,7 @@ unsigned GradientData::CalcImageSize() const
 }}
 }   // namespace ns_Scaleform_Render_GradientData_CalcImageSize
 
-// @f4 0x142367740
+// @f4 0x142367740  Scaleform/render/Render_Gradients.cpp:393
 namespace ns_Scaleform_Render_FocalRadialGradient_Calculate {
 // src: PC_PDB_2019 0x142367740
 namespace Scaleform
@@ -681,13 +681,13 @@ float FocalRadialGradient::Calculate(float x, float y) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_FocalRadialGradient_Calculate
 
-// @f4 0x142367cf0
+// @f4 0x142367cf0  Scaleform/render/Render_Gradients.h:191
 void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 {
     return value;
 }
 
-// @f4 0x142367d00
+// @f4 0x142367d00  Scaleform/render/Render_Gradients.h:89
 struct Obj {
     char m_pad[0x20];
     float m_value;
@@ -695,14 +695,14 @@ struct Obj {
 
 float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->m_value; }
 
-// @f4 0x142367d10
+// @f4 0x142367d10  Scaleform/render/Render_Gradients.h:160
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetFormat()
 {
     return 0x1;
 }
 
-// @f4 0x142367d20
+// @f4 0x142367d20  Scaleform/render/Render_Gradients.h:94
 namespace ns_Scaleform_Render_GradientData_GetGradientType {
 struct GradientData {
     void* f00;
@@ -717,7 +717,7 @@ unsigned char GradientData::GetGradientType() {
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetGradientType
 
-// @f4 0x142367d30
+// @f4 0x142367d30  Scaleform/render/Render_Gradients.cpp:94
 namespace ns_Scaleform_Render_GradientData_GetHashValue {
 // src: Scaleform GFx 4.3.28, Render/Render_Gradients.cpp, GradientData::GetHashValue
 namespace Scaleform
@@ -788,7 +788,7 @@ UPInt GradientData::GetHashValue(float morphRatio) const
 } // Scaleform
 }   // namespace ns_Scaleform_Render_GradientData_GetHashValue
 
-// @f4 0x142367d90
+// @f4 0x142367d90  Scaleform/render/Render_Gradients.h:46
 // A key of a byte and a 32-bit value.
 struct ByteAndValueKey
 {
@@ -804,27 +804,27 @@ unsigned int ByteAndValueKey::Scaleform_Render_GradientRecord_GetHashValue() con
 	return (m_value >> 16) ^ m_byte ^ m_value;
 }
 
-// @f4 0x142367da0
+// @f4 0x142367da0  Scaleform/render/Render_Gradients.h:159
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetImageType()
 {
     return 0x3;
 }
 
-// @f4 0x142367db0
+// @f4 0x142367db0  Scaleform/render/Render_Gradients.h:163
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetMipmapCount()
 {
     return 0x1;
 }
 
-// @f4 0x142367dc0
+// @f4 0x142367dc0  Scaleform/render/Render_Gradients.cpp:209
 void* Scaleform_Render_GradientRamp_GetRampBytes(void* value)
 {
     return value;
 }
 
-// @f4 0x142367dd0
+// @f4 0x142367dd0  Scaleform/render/Render_Gradients.h:86
 namespace ns_Scaleform_Render_GradientData_GetRecords {
 struct GradientData {
     void* f00;
@@ -839,7 +839,7 @@ void* GradientData::GetRecords() {
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords
 
-// @f4 0x142367de0
+// @f4 0x142367de0  Scaleform/render/Render_Gradients.h:161
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[14];
@@ -847,7 +847,7 @@ uint32_t* CopyDword38To0And3CTo4(const uint32_t* src, uint32_t* dest) {
     return dest;
 }
 
-// @f4 0x142367df0
+// @f4 0x142367df0  Scaleform/render/Render_Gradients.cpp:538
 namespace ns_Scaleform_Render_GradientImage_GetTexture {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Gradients.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1250,11 +1250,11 @@ Texture* GradientImage::GetTexture(TextureManager* pmanager)
 }}
 }   // namespace ns_Scaleform_Render_GradientImage_GetTexture
 
-// @f4 0x142367eb0
+// @f4 0x142367eb0  Scaleform/render/Render_Gradients.h:162
 // Returns zero.
 int Scaleform_Render_GradientImage_GetUse() { return 0; }
 
-// @f4 0x142367ec0
+// @f4 0x142367ec0  Scaleform/render/Render_Gradients.cpp:365
 namespace ns_Scaleform_Render_FocalRadialGradient_Init {
 namespace Scaleform {
 namespace Render {
@@ -1302,7 +1302,7 @@ void FocalRadialGradient::Init(float r, float fx, float fy) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_FocalRadialGradient_Init
 
-// @f4 0x142367f90
+// @f4 0x142367f90  Scaleform/render/Render_Gradients.h:41
 namespace ns_Scaleform_Render_GradientRecord_LerpTo {
 namespace Scaleform {
 
@@ -1346,7 +1346,7 @@ GradientRecord GradientRecord::LerpTo(const GradientRecord& r2, float ratio) con
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GradientRecord_LerpTo
 
-// @f4 0x142368000
+// @f4 0x142368000  Scaleform/render/Render_Gradients.cpp:562
 namespace ns_Scaleform_Render_LineToMatrix2D {
 namespace Scaleform {
 namespace Render {
@@ -1395,7 +1395,7 @@ Matrix2x4<float> LineToMatrix2D(float x1, float y1, float x2, float y2) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_LineToMatrix2D
 
-// @f4 0x1423680f0
+// @f4 0x1423680f0  Scaleform/render/Render_Gradients.cpp:576
 namespace ns_Scaleform_Render_ParlToMatrix2D {
 struct Localm38;
 struct Object;
@@ -1450,7 +1450,7 @@ Object* Scaleform_Render_ParlToMatrix2D(Object* apThis, float x1, float y1, floa
 }
 }   // namespace ns_Scaleform_Render_ParlToMatrix2D
 
-// @f4 0x142368190
+// @f4 0x142368190  Scaleform/render/Render_Gradients.cpp:80
 namespace ns_Scaleform_Render_GradientData_SetLerp {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Gradients.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1629,7 +1629,7 @@ void GradientData::SetLerp(const GradientData* data1, const GradientData* data2,
 }}
 }   // namespace ns_Scaleform_Render_GradientData_SetLerp
 
-// @f4 0x142368290
+// @f4 0x142368290  Scaleform/render/Render_Matrix2x4.h:1129
 uint64_t Scaleform_Render_Matrix2x4_float_SetParlToParl(float, uint64_t, uint64_t);
 
 uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t parl, float x1, float y1, float x2, float y2)
@@ -1653,7 +1653,7 @@ uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t 
     return callResult1;
 }
 
-// @f4 0x1423682d0
+// @f4 0x1423682d0  Scaleform/render/Render_Gradients.cpp:53
 namespace ns_Scaleform_Render_GradientData_SetRecordCount {
 class MemoryHeap
 {
@@ -1765,7 +1765,7 @@ bool GradientData::SetRecordCount(unsigned short count, bool tmpHeap)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GradientData_SetRecordCount
 
-// @f4 0x1423683d0
+// @f4 0x1423683d0  Scaleform/render/Render_Gradients.cpp:221
 extern "C" float powf_2(float base, float exponent);
 extern "C" float floorf_2(float value);
 
@@ -1787,7 +1787,7 @@ uint16_t* Scaleform_Render_GradientRamp_applyGammaDir_Color(uint16_t* dst, const
     return dst;
 }
 
-// @f4 0x1423684d0
+// @f4 0x1423684d0  Scaleform/render/Render_Gradients.cpp:230
 // The input scale.  src: reasoned name
 extern "C" float real_437f0000;
 
@@ -1812,7 +1812,7 @@ long long Scaleform_Render_GradientRamp_applyGammaDir_uchar(unsigned char a1, fl
     return (long long)floorf(p * real_477fff00 + real_3f000000);
 }
 
-// @f4 0x142368510
+// @f4 0x142368510  Scaleform/render/Render_Gradients.cpp:235
 // The input scale.  src: reasoned name
 extern "C" float real_437f0000;
 
@@ -1837,7 +1837,7 @@ long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float g
     return (long long)floorf(p * real_437f0000 + real_3f000000);
 }
 
-// @f4 0x142368550
+// @f4 0x142368550  Scaleform/render/Render_Gradients.cpp:250
 void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2,int ratio,uint32_t maxRatio)
 
 {
@@ -1864,7 +1864,7 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2
 
 }
 
-// @f4 0x142b317c0
+// @f4 0x142b317c0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

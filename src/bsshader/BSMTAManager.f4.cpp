@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "Setting.h"
 
-// @f4 0x142860790
+// @f4 0x142860790  bsshader/BSMTAManager.cpp:599
 namespace ns_BSMTAManager_KillSDM {
 
 // The engine heap.
@@ -110,7 +110,7 @@ void BSMTAManager::KillSDM()
 }
 }   // namespace ns_BSMTAManager_KillSDM
 
-// @f4 0x142860ca0
+// @f4 0x142860ca0  bsshader/BSMTAManager.cpp:398
 namespace ns_BSMTAManager_RegisterObjects {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

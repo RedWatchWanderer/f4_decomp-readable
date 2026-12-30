@@ -4,17 +4,17 @@
 #include "shared/ConstructedObject.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de1140
+// @f4 0x141de1140  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:87
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpHingeConstraintDataAtoms() {
 }
 
-// @f4 0x141de1150
+// @f4 0x141de1150  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:93
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpHingeConstraintDataAtoms() {
 }
 
-// @f4 0x141de1160
+// @f4 0x141de1160  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:141
 namespace ns_finishLoadedObjecthkpHingeConstraintData {
 extern uint8_t hkpHingeConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
@@ -29,7 +29,7 @@ void finishLoadedObjecthkpHingeConstraintData(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkpHingeConstraintData
 
-// @f4 0x141de1190
+// @f4 0x141de1190  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkpHingeConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkpHingeConstraintData(hkpHingeConstraintData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpHingeConstraintData
 
-// @f4 0x141de11a0
+// @f4 0x141de11a0  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:151
 namespace ns_getVtablehkpHingeConstraintData {
 // src: PC_PDB_2019 0x141de11a0
 
@@ -80,7 +80,7 @@ const void* getVtablehkpHingeConstraintData()
 }
 }   // namespace ns_getVtablehkpHingeConstraintData
 
-// @f4 0x141de11e0
+// @f4 0x141de11e0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.h:78
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -94,7 +94,7 @@ ConstructedObject* hkpHingeConstraintData_ctor_hkFinishLoadedObjectFlag(Construc
     return object;
 }
 
-// @f4 0x142afaa90
+// @f4 0x142afaa90  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:77
 namespace ns_init_hkpHingeConstraintDataAtomsClass {
 extern unsigned char hkpHingeConstraintDataAtomsEnums[];
 extern unsigned char hkpHingeConstraintData_AtomsClass_Members[];
@@ -108,7 +108,7 @@ void init_hkpHingeConstraintDataAtomsClass()
 }
 }   // namespace ns_init_hkpHingeConstraintDataAtomsClass
 
-// @f4 0x142afab00
+// @f4 0x142afab00  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:131
 extern unsigned char hkpHingeConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpHingeConstraintDataClass[];
@@ -120,7 +120,7 @@ void init_hkpHingeConstraintDataClass()
     hkClass_ctor(hkpHingeConstraintDataClass, "hkpHingeConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpHingeConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afab70
+// @f4 0x142afab70  Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection.cpp:173
 namespace ns_init_hkpHingeConstraintDataTypeInfo {
 typedef void (*FinishLoadedObject)(void* object, int finishing);
 typedef void (*CleanupLoadedObject)(void* object);

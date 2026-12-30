@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "fields/BSAssignVariablesModifier.h"
 
-// @f4 0x141f5ce30
+// @f4 0x141f5ce30  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:70
 namespace ns_BSAssignVariablesModifier_ctor {
 struct BSAssignVariablesModifier;
 
@@ -79,7 +79,7 @@ BSAssignVariablesModifier* BSAssignVariablesModifier_ctor(BSAssignVariablesModif
 }
 }   // namespace ns_BSAssignVariablesModifier_ctor
 
-// @f4 0x141f5cf00
+// @f4 0x141f5cf00  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:77
 namespace ns_BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f5cf00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -166,7 +166,7 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
 }
 }   // namespace ns_BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f5cf40
+// @f4 0x141f5cf40  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:142
 namespace ns_BSAssignVariablesModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -194,7 +194,7 @@ void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* 
 }
 }   // namespace ns_BSAssignVariablesModifier_cloneNode
 
-// @f4 0x141f5cf90
+// @f4 0x141f5cf90  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:148
 void BSAssignVariablesModifier_activate(int64_t self)
 
 {
@@ -255,7 +255,7 @@ void BSAssignVariablesModifier_activate(int64_t self)
 
 }
 
-// @f4 0x141f5d0b0
+// @f4 0x141f5d0b0  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:136
 extern uint8_t hkbModifier_vftable[];
 extern uint8_t BSAssignVariablesModifier_vftable[];
 void hkbNode_ctor();
@@ -318,7 +318,7 @@ uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *self,int64_t arCopy)
   return self;
 }
 
-// @f4 0x141f5d310
+// @f4 0x141f5d310  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.h:29
 namespace ns_BSAssignVariablesModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -346,7 +346,7 @@ void* BSAssignVariablesModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSAssignVariablesModifier_operator_new
 
-// @f4 0x141f5d340
+// @f4 0x141f5d340  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.h:29
 namespace ns_BSAssignVariablesModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x141bd5e70
+// @f4 0x141bd5e70  gamebryo/corelibs/nimain/NiTriShapeData.cpp:197
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

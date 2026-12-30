@@ -5,7 +5,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x142acf3d0
+// @f4 0x142acf3d0  game/interface/menus/TutorialMenu.cpp:30
 extern unsigned char TutorialMenu_TutorialsShownA[];
 extern unsigned char TutorialMenu_TutorialsShownA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -20,7 +20,7 @@ void init_TutorialMenu_TutorialsShownA()
     atexit_atonexit(atexit_TutorialMenu_TutorialsShownA);
 }
 
-// @f4 0x142acf400
+// @f4 0x142acf400  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TutorialMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -29,7 +29,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TutorialMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TutorialMenu, 0);
 }
 
-// @f4 0x142acf470
+// @f4 0x142acf470  game/interface/menus/TutorialMenu.cpp:26
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);

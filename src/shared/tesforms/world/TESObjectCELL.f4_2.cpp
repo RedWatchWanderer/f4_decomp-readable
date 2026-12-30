@@ -14,7 +14,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/NavMeshArray.h"
 
-// @f4 0x1403b8680
+// @f4 0x1403b8680  shared/tesforms/world/TESObjectCELL.cpp:6069
 namespace ns_TESObjectCELL_PickRandomTeleportDoorInSpace {
 
 class TESForm : public BaseFormComponent {
@@ -111,7 +111,7 @@ TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* apDoorSpace
 }
 }   // namespace ns_TESObjectCELL_PickRandomTeleportDoorInSpace
 
-// @f4 0x1403bb660
+// @f4 0x1403bb660  shared/tesforms/world/TESObjectCELL.cpp:7644
 namespace ns_TESObjectCELL_ChangeWorldSpace {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -463,7 +463,7 @@ void TESObjectCELL::ChangeWorldSpace(TESWorldSpace* apWorld)
 }
 }   // namespace ns_TESObjectCELL_ChangeWorldSpace
 
-// @f4 0x1403cd3c0
+// @f4 0x1403cd3c0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiPointer_BSFadeNode {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 

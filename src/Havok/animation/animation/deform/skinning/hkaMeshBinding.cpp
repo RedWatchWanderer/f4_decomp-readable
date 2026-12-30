@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141a69d00
+// @f4 0x141a69d00  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkaMeshBinding_Mapping {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -53,7 +53,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkaMeshBinding::Mapping>(hkaMeshBinding::Mapping* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkaMeshBinding_Mapping
 
-// @f4 0x141a69ed0
+// @f4 0x141a69ed0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaMeshBinding_Mapping_hkContainerHeapAllocator_dtor {
 class hkContainerHeapAllocator
 {
@@ -106,7 +106,7 @@ hkArray<T, A>::~hkArray()
 template class hkArray<hkaMeshBinding::Mapping, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_hkaMeshBinding_Mapping_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a69f90
+// @f4 0x141a69f90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a69f90)
 
@@ -144,7 +144,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a6a010
+// @f4 0x141a6a010  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxMesh_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -182,7 +182,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxMesh_dtor
 
-// @f4 0x141a6a070
+// @f4 0x141a6a070  Havok/animation/animation/deform/skinning/hkaMeshBinding.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -226,7 +226,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaMeshBinding_scalar_deleting_dtor
 
-// @f4 0x141a6a120
+// @f4 0x141a6a120  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -340,7 +340,7 @@ public:
 template void hkArrayBase<hkaMeshBinding::Mapping>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clearAndDeallocate
 
-// @f4 0x141a6a1f0
+// @f4 0x141a6a1f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTransformf_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141a6a1f0)
 
@@ -375,7 +375,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkTransformf_clearAndDeallocate
 
-// @f4 0x141a6a250
+// @f4 0x141a6a250  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clear {
 // src: PC_PDB_2019 0x141a6a250
 class hkMemoryAllocator
@@ -464,7 +464,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkaMeshBinding::Mapping>::clear();
 }   // namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clear
 
-// @f4 0x141a6a300
+// @f4 0x141a6a300  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Mapping {
 class hkContainerHeapAllocator
 {
@@ -538,7 +538,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkaMeshBinding::Mapping, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_Mapping
 
-// @f4 0x141a6a3c0
+// @f4 0x141a6a3c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a6a3c0)
 

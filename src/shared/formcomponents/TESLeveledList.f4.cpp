@@ -43,7 +43,7 @@
 #include "types/LEVELED_OBJECT.h"
 #include "types/BGSTransform.h"
 
-// @f4 0x14015bb10
+// @f4 0x14015bb10  shared/formcomponents/TESLeveledList.cpp:311
 namespace ns_TESLeveledList_AddLeveledObject {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryManager {
@@ -135,7 +135,7 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
 }
 }   // namespace ns_TESLeveledList_AddLeveledObject
 
-// @f4 0x14015c690
+// @f4 0x14015c690  shared/formcomponents/TESLeveledList.cpp:1263
 namespace ns_TESLeveledList_RemoveArrayIndices {
 // Removes the entries at the given indices from a leveled list, moving the kept entries into a new array.
 
@@ -270,7 +270,7 @@ void TESLeveledList::RemoveArrayIndices(const BSScrapArray<uint8_t>& arIndices)
 }
 }   // namespace ns_TESLeveledList_RemoveArrayIndices
 
-// @f4 0x14015c940
+// @f4 0x14015c940  shared/formcomponents/TESLeveledList.cpp:688
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESLeveledList_AddCalcedObject {
@@ -608,7 +608,7 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14015cc40
+// @f4 0x14015cc40  shared/formcomponents/TESLeveledList.cpp:1166
 namespace ns_TESLeveledList_CopyComponent {
 class TESGlobal;
 
@@ -756,7 +756,7 @@ void TESLeveledList::CopyComponent(BaseFormComponent* apCopyFC) {
 }
 }   // namespace ns_TESLeveledList_CopyComponent
 
-// @f4 0x14015ced0
+// @f4 0x14015ced0  shared/formcomponents/TESLeveledList.cpp:1038
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESLeveledList_InitComponent {
@@ -1104,7 +1104,7 @@ void TESLeveledList::InitComponent(TESForm* apOwner)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14015d1e0
+// @f4 0x14015d1e0  shared/formcomponents/TESLeveledList.cpp:222
 namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects {
 struct LEVELED_OBJECT;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -1182,7 +1182,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
 }
 }   // namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects
 
-// @f4 0x14015d3d0
+// @f4 0x14015d3d0  shared/formcomponents/TESLeveledList.cpp:269
 namespace ns_TESLeveledList_AddScriptAddedLeveledObject {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1220,7 +1220,7 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* apOwner, unsigned shor
 }
 }   // namespace ns_TESLeveledList_AddScriptAddedLeveledObject
 
-// @f4 0x14015d6d0
+// @f4 0x14015d6d0  shared/formcomponents/TESLeveledList.cpp:482
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESLeveledList_CalculateCurrentForm {
 // src: PC_PDB_2019 (TESLeveledList, INSTANCE_FILTER, LEVELED_OBJECT, TESGlobal, TESLevItem, TESLevCharacter, TESLevSpell layouts & signatures)
@@ -1532,67 +1532,67 @@ void TESLeveledList::CalculateCurrentForm(
 }   // namespace ns_TESLeveledList_CalculateCurrentForm
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1429ac360
+// @f4 0x1429ac360  shared/formcomponents/TESLeveledList.cpp:41
 namespace ns_init_fSpecialLootMaxPCLevelBase {
 // src: PC_PDB_2019 0x1429ac360: fSpecialLootMaxPCLevelBase. One definition, two functions: its dynamic initializer 0x1429ac360 and its atexit
 // destructor 0x142b57e80.
 SettingT<GameSettingCollection> fSpecialLootMaxPCLevelBase("fEpicLootMaxPCLevelBase", 0.0f);
 }   // namespace ns_init_fSpecialLootMaxPCLevelBase
 
-// @f4 0x1429ac3d0
+// @f4 0x1429ac3d0  shared/formcomponents/TESLeveledList.cpp:42
 // src: PC_PDB_2019 0x1429ac3d0: fSpecialLootMaxPCLevelMult. One definition, two functions: its dynamic initializer 0x1429ac3d0 and its atexit
 // destructor 0x142b57ec0.
 SettingT<GameSettingCollection> fSpecialLootMaxPCLevelMult("fEpicLootMaxPCLevelMult", 1.0f);
 
-// @f4 0x1429ac440
+// @f4 0x1429ac440  shared/formcomponents/TESLeveledList.cpp:43
 namespace ns_init_fSpecialLootMaxZoneLevelBase {
 // src: PC_PDB_2019 0x1429ac440: fSpecialLootMaxZoneLevelBase. One definition, two functions: its dynamic initializer 0x1429ac440 and its atexit
 // destructor 0x142b57f00.
 SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelBase("fEpicLootMaxZoneLevelBase", 0.0f);
 }   // namespace ns_init_fSpecialLootMaxZoneLevelBase
 
-// @f4 0x1429ac4b0
+// @f4 0x1429ac4b0  shared/formcomponents/TESLeveledList.cpp:44
 // src: PC_PDB_2019 0x1429ac4b0: fSpecialLootMaxZoneLevelMult. One definition, two functions: its dynamic initializer 0x1429ac4b0 and its atexit
 // destructor 0x142b57f40.
 SettingT<GameSettingCollection> fSpecialLootMaxZoneLevelMult("fEpicLootMaxZoneLevelMult", 1.5f);
 
-// @f4 0x1429ac520
+// @f4 0x1429ac520  shared/formcomponents/TESLeveledList.cpp:37
 namespace ns_init_fSpecialLootMinPCLevelBase {
 // src: PC_PDB_2019 0x1429ac520: fSpecialLootMinPCLevelBase. One definition, two functions: its dynamic initializer 0x1429ac520 and its atexit
 // destructor 0x142b57f80.
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelBase", 0.0f);
 }   // namespace ns_init_fSpecialLootMinPCLevelBase
 
-// @f4 0x1429ac590
+// @f4 0x1429ac590  shared/formcomponents/TESLeveledList.cpp:38
 // src: PC_PDB_2019 0x1429ac590: fSpecialLootMinPCLevelMult. One definition, two functions: its dynamic initializer 0x1429ac590 and its atexit
 // destructor 0x142b57fc0.
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelMult("fEpicLootMinPCLevelMult", 0.5f);
 
-// @f4 0x1429ac600
+// @f4 0x1429ac600  shared/formcomponents/TESLeveledList.cpp:39
 namespace ns_init_fSpecialLootMinZoneLevelBase {
 // src: PC_PDB_2019 0x1429ac600: fSpecialLootMinZoneLevelBase. One definition, two functions: its dynamic initializer 0x1429ac600 and its atexit
 // destructor 0x142b58000.
 SettingT<GameSettingCollection> fSpecialLootMinZoneLevelBase("fEpicLootMinZoneLevelBase", 0.0f);
 }   // namespace ns_init_fSpecialLootMinZoneLevelBase
 
-// @f4 0x1429ac670
+// @f4 0x1429ac670  shared/formcomponents/TESLeveledList.cpp:40
 // src: PC_PDB_2019 0x1429ac670: fSpecialLootMinZoneLevelMult. One definition, two functions: its dynamic initializer 0x1429ac670 and its atexit
 // destructor 0x142b58040.
 SettingT<GameSettingCollection> fSpecialLootMinZoneLevelMult("fEpicLootMinZoneLevelMult", 0.5f);
 
-// @f4 0x1429ac6e0
+// @f4 0x1429ac6e0  shared/formcomponents/TESLeveledList.cpp:45
 namespace ns_init_fSpecialLootWeighting {
 // src: PC_PDB_2019 0x1429ac6e0: fSpecialLootWeighting. One definition, two functions: its dynamic initializer 0x1429ac6e0 and its atexit
 // destructor 0x142b58080.
 SettingT<GameSettingCollection> fSpecialLootWeighting("fEpicLootWeighting", 4.0f);
 }   // namespace ns_init_fSpecialLootWeighting
 
-// @f4 0x1429ac750
+// @f4 0x1429ac750  shared/formcomponents/TESLeveledList.cpp:47
 // src: PC_PDB_2019 0x1429ac750: iDefaultLLKeywordChance. One definition, two functions: its dynamic initializer 0x1429ac750 and its atexit
 // destructor 0x142b580c0.
 SettingT<GameSettingCollection> iDefaultLLKeywordChance("iDefaultLLKeywordChance", 50);
 
-// @f4 0x1429ac7b0
+// @f4 0x1429ac7b0  shared/formcomponents/TESLeveledList.cpp:46
 namespace ns_init_iSpecialLootEpicKeywordChance {
 // src: PC_PDB_2019 0x1429ac7b0: iSpecialLootEpicKeywordChance. One definition, two functions: its dynamic initializer 0x1429ac7b0 and its atexit
 // destructor 0x142b58100.

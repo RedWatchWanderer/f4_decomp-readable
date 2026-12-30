@@ -25,7 +25,7 @@
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/NiAVObjectPalette.h"
 
-// @f4 0x141bbf9d0
+// @f4 0x141bbf9d0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:259
 namespace ns_RecurseAndAddObjectsToPalette {
 class NiAVObject;
 
@@ -84,7 +84,7 @@ void RecurseAndAddObjectsToPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette
 }
 }   // namespace ns_RecurseAndAddObjectsToPalette
 
-// @f4 0x141bbfa70
+// @f4 0x141bbfa70  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:275
 namespace ns_RecurseAndRemoveObjectsFromPalette {
 const char* BSFixedString_QString(NameString* name);
 
@@ -180,7 +180,7 @@ void RecurseAndRemoveObjectsFromPalette(NiAVObject* apObj3D, NiDefaultAVObjectPa
 }
 }   // namespace ns_RecurseAndRemoveObjectsFromPalette
 
-// @f4 0x141bc02c0
+// @f4 0x141bc02c0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:152
 namespace ns_NiDefaultAVObjectPalette_RegisterStreamables {
 void NiAVObjectPalette_RegisterStreamables();
 
@@ -191,7 +191,7 @@ void NiDefaultAVObjectPalette_RegisterStreamables(void)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_RegisterStreamables
 
-// @f4 0x141bc0520
+// @f4 0x141bc0520  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:81
 namespace ns_NiDefaultAVObjectPalette_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -342,7 +342,7 @@ NiObject* NiDefaultAVObjectPalette::CreateObject()
 }
 }   // namespace ns_NiDefaultAVObjectPalette_CreateObject
 
-// @f4 0x141bc08a0
+// @f4 0x141bc08a0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:291
 namespace ns_NiDefaultAVObjectPalette_ResetAndFillFromScenegraph {
 struct Entry
 {
@@ -405,7 +405,7 @@ void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalett
 }
 }   // namespace ns_NiDefaultAVObjectPalette_ResetAndFillFromScenegraph
 
-// @f4 0x141bc0930
+// @f4 0x141bc0930  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:305
 namespace ns_NiDefaultAVObjectPalette_GetObjectCount {
 struct NiDefaultAVObjectPalette {
     char m_pad_0x0[0x1c];
@@ -416,7 +416,7 @@ struct NiDefaultAVObjectPalette {
 int NiDefaultAVObjectPalette::GetObjectCount() { return m_kHash_uiSize - m_kHash_uiFree; }
 }   // namespace ns_NiDefaultAVObjectPalette_GetObjectCount
 
-// @f4 0x141bc0940
+// @f4 0x141bc0940  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:81
 namespace ns_CreateNS_NiDefaultAVObjectPalette_Create {
 void NiDefaultAVObjectPalette_CreateObject();
 
@@ -427,7 +427,7 @@ void CreateNS_NiDefaultAVObjectPalette_Create(void)
 }
 }   // namespace ns_CreateNS_NiDefaultAVObjectPalette_Create
 
-// @f4 0x141bc0950
+// @f4 0x141bc0950  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
@@ -490,7 +490,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchExtractValueFunctor
 
-// @f4 0x141bc0a60
+// @f4 0x141bc0a60  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette {
 struct Node {
     uint64_t key;
@@ -529,7 +529,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVOb
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette
 
-// @f4 0x141bc0ad0
+// @f4 0x141bc0ad0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_NiAVObject {
 struct TableEntry
 {
@@ -599,7 +599,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_NiAVObject(ScatterTable* table,
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_NiAVObject
 
-// @f4 0x141bc0b90
+// @f4 0x141bc0b90  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_char {
 struct Slot {
     void* field_00;
@@ -656,7 +656,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_char(Container* container, void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_char
 
-// @f4 0x141bc0c50
+// @f4 0x141bc0c50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -754,7 +754,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPrev
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor
 
-// @f4 0x141bc0dc0
+// @f4 0x141bc0dc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -852,7 +852,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousVa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor
 
-// @f4 0x141bc0f30
+// @f4 0x141bc0f30  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -870,7 +870,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableKerne
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableKernel
 
-// @f4 0x141bc0fc0
+// @f4 0x141bc0fc0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_char(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -888,7 +888,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableKernel(Scat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableKernel
 
-// @f4 0x141bc1050
+// @f4 0x141bc1050  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor {
 void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -899,7 +899,7 @@ void* BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
 }
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor
 
-// @f4 0x141bc1090
+// @f4 0x141bc1090  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*);
 
@@ -911,7 +911,7 @@ void* BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor(void* apAr
 }
 }   // namespace ns_BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor
 
-// @f4 0x141bc10d0
+// @f4 0x141bc10d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable {
 void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*);
 
@@ -923,7 +923,7 @@ void* BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable(void* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable
 
-// @f4 0x141bc1110
+// @f4 0x141bc1110  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_NiAVObject {
 void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -934,7 +934,7 @@ void* BSTScatterTable_ctor_BSFixedString_NiAVObject(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_NiAVObject
 
-// @f4 0x141bc1150
+// @f4 0x141bc1150  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator {
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1001,7 +1001,7 @@ Table* BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(Table* t
 }
 }   // namespace ns_BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc1250
+// @f4 0x141bc1250  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1013,7 +1013,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_ctor
 
-// @f4 0x141bc1280
+// @f4 0x141bc1280  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_char {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -1035,7 +1035,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSFixedString_char(uint64_t apNext
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_char
 
-// @f4 0x141bc13e0
+// @f4 0x141bc13e0  gamebryo/corelibs/nimain/NiAVObjectPalette.h:31
 namespace ns_NiAVObjectPalette_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiAVObjectPalette_vftable[];
@@ -1057,7 +1057,7 @@ CombatInventoryItem* CombatInventoryItem::NiAVObjectPalette_ctor()
 }
 }   // namespace ns_NiAVObjectPalette_ctor
 
-// @f4 0x141bc1410
+// @f4 0x141bc1410  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:18
 namespace ns_NiDefaultAVObjectPalette_ctor {
 struct NiDefaultAVObjectPalette;
 
@@ -1090,7 +1090,7 @@ NiDefaultAVObjectPalette* NiDefaultAVObjectPalette_ctor(NiDefaultAVObjectPalette
 }
 }   // namespace ns_NiDefaultAVObjectPalette_ctor
 
-// @f4 0x141bc14f0
+// @f4 0x141bc14f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_NiAVObject {
 struct TableEntry
 {
@@ -1159,7 +1159,7 @@ void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_NiAVObject
 
-// @f4 0x141bc15c0
+// @f4 0x141bc15c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_char {
 struct TableEntry
 {
@@ -1314,7 +1314,7 @@ void* NiDefaultAVObjectPalette_scalar_deleting_dtor(NiDefaultAVObjectPalette* ap
 }
 }   // namespace ns_NiDefaultAVObjectPalette_scalar_deleting_dtor
 
-// @f4 0x141bc1960
+// @f4 0x141bc1960  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiAVObject {
 class MemoryManager;
 class ArrayAllocator;
@@ -1335,7 +1335,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiAVObject(ArrayAlloca
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiAVObject
 
-// @f4 0x141bc19b0
+// @f4 0x141bc19b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_char {
 class MemoryManager;
 class ArrayAllocator;
@@ -1356,7 +1356,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_char(ArrayAllocator*, 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_char
 
-// @f4 0x141bc1b30
+// @f4 0x141bc1b30  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -1371,7 +1371,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(ChainTarget* 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject
 
-// @f4 0x141bc1b80
+// @f4 0x141bc1b80  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -1394,7 +1394,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(Target* 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char
 
-// @f4 0x141bc1bd0
+// @f4 0x141bc1bd0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiAVObject {
 class MemoryManager;
 
@@ -1413,7 +1413,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiAVObject(void*, voi
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiAVObject
 
-// @f4 0x141bc1c10
+// @f4 0x141bc1c10  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_char {
 class MemoryManager;
 
@@ -1432,7 +1432,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_char(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_char
 
-// @f4 0x141bc1d30
+// @f4 0x141bc1d30  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:28
 namespace ns_NiDefaultAVObjectPalette_GetAVObject {
 namespace BSStringPool { struct Entry; }
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
@@ -1497,7 +1497,7 @@ NiAVObject* NiDefaultAVObjectPalette::GetAVObject(const BSFixedString& arName)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_GetAVObject
 
-// @f4 0x141bc1dd0
+// @f4 0x141bc1dd0  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -1522,7 +1522,7 @@ void BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator(void* object, 
 }
 }   // namespace ns_BSTHashMapBase_GetAt_NiAVObject_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc1e20
+// @f4 0x141bc1e20  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -1547,7 +1547,7 @@ void BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator(void* object, Handle
 }
 }   // namespace ns_BSTHashMapBase_GetAt_char_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc1e60
+// @f4 0x141bc1e60  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1577,7 +1577,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2
 
-// @f4 0x141bc1ec0
+// @f4 0x141bc1ec0  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -1602,7 +1602,7 @@ void BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator(void* object, Handle
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_ConstIterator
 
-// @f4 0x141bc1f00
+// @f4 0x141bc1f00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1642,7 +1642,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(HashMap* map, const 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject
 
-// @f4 0x141bc1fa0
+// @f4 0x141bc1fa0  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_char_ConstIterator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -1667,7 +1667,7 @@ void BSTScatterTableBase_GetAtImpl_char_ConstIterator(void* object, HandleData* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_char_ConstIterator
 
-// @f4 0x141bc1fe0
+// @f4 0x141bc1fe0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject {
 // BSTScatterTableEntry<BSFixedString, NiAVObject*>: one slot of the hash table.
 struct BSFixedStringNiAVObjectEntry {
@@ -1705,7 +1705,7 @@ BSFixedStringNiAVObjectEntry* BSFixedStringNiAVObjectEntryKernel::GetNewEntry(BS
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiAVObject
 
-// @f4 0x141bc2040
+// @f4 0x141bc2040  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_char {
 // BSTScatterTableEntry<BSFixedString, char*>: one slot of the hash table.
 struct BSFixedStringCharEntry {
@@ -1743,7 +1743,7 @@ BSFixedStringCharEntry* BSFixedStringCharEntryKernel::GetNewEntry(BSFixedStringC
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_char
 
-// @f4 0x141bc20e0
+// @f4 0x141bc20e0  gamebryo/corelibs/nimain/NiAVObjectPalette.h:25
 namespace ns_NiAVObjectPalette_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiAVObjectPalette_ms_RTTI;
@@ -1760,7 +1760,7 @@ const NiRTTI* NiAVObjectPalette::GetRTTI() const
 }
 }   // namespace ns_NiAVObjectPalette_GetRTTI
 
-// @f4 0x141bc20f0
+// @f4 0x141bc20f0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.h:42
 namespace ns_NiDefaultAVObjectPalette_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiDefaultAVObjectPalette_ms_RTTI;
@@ -1777,7 +1777,7 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 }
 }   // namespace ns_NiDefaultAVObjectPalette_GetRTTI
 
-// @f4 0x141bc2100
+// @f4 0x141bc2100  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:56
 namespace ns_NiDefaultAVObjectPalette_GetScene {
 struct NiDefaultAVObjectPalette {
     uint64_t unk00;
@@ -1796,7 +1796,7 @@ NiAVObject* NiDefaultAVObjectPalette_GetScene(NiDefaultAVObjectPalette* self) {
 }
 }   // namespace ns_NiDefaultAVObjectPalette_GetScene
 
-// @f4 0x141bc2110
+// @f4 0x141bc2110  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -1810,7 +1810,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette
 
-// @f4 0x141bc2130
+// @f4 0x141bc2130  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2 {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -1824,7 +1824,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFi
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BSFixedString_NiAVObject_NiDefaultAVObjectPalette_2
 
-// @f4 0x141bc2150
+// @f4 0x141bc2150  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_char(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1836,14 +1836,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_char(void* r
     return rdx + (offset * 8);
 }
 
-// @f4 0x141bc2170
+// @f4 0x141bc2170  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_NiAVObject(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x141bc2180
+// @f4 0x141bc2180  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_char {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_char(unsigned int* ring, unsigned int auiHashValue)
@@ -1852,7 +1852,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_char(unsigned int* 
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_char
 
-// @f4 0x141bc2190
+// @f4 0x141bc2190  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject {
 struct ArrayObject
 {
@@ -1877,7 +1877,7 @@ void BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject(ArrayObject*
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_NiAVObject
 
-// @f4 0x141bc21b0
+// @f4 0x141bc21b0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_char {
 // BSTScatterTableKernel_InitializeTable_char: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
@@ -1904,7 +1904,7 @@ void Table::BSTScatterTableKernel_InitializeTable_char(Entry* apTable)
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_char
 
-// @f4 0x141bc21d0
+// @f4 0x141bc21d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject()
@@ -1912,7 +1912,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject
 
-// @f4 0x141bc21e0
+// @f4 0x141bc21e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_char {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_char()
@@ -1920,7 +1920,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_char()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_char
 
-// @f4 0x141bc21f0
+// @f4 0x141bc21f0  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QKey {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_char_QKey(void* object)
@@ -1929,7 +1929,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_char_QKey(void* object)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QKey
 
-// @f4 0x141bc2200
+// @f4 0x141bc2200  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSFixedString_char {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSFixedString_char(void* object)
@@ -1938,7 +1938,7 @@ void* BSTScatterTableEntry_QKey_BSFixedString_char(void* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_char
 
-// @f4 0x141bc2210
+// @f4 0x141bc2210  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_BSFixedString_NiAVObject {
 struct Obj {
     char m_pad_0x0[0xc];
@@ -1948,7 +1948,7 @@ struct Obj {
 int BSTHashMapBase_QSize_BSFixedString_NiAVObject(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace ns_BSTHashMapBase_QSize_BSFixedString_NiAVObject
 
-// @f4 0x141bc2220
+// @f4 0x141bc2220  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject {
 // A container header: a count at 0x04 and a capacity at 0x08.
 struct ContainerHeader
@@ -1965,7 +1965,7 @@ int BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject(ContainerHeader* self
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_NiAVObject
 
-// @f4 0x141bc2230
+// @f4 0x141bc2230  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_NiAVObject {
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
 
@@ -1981,7 +1981,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_NiAVObject
 
-// @f4 0x141bc2240
+// @f4 0x141bc2240  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_char {
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_char;
 
@@ -1997,7 +1997,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_char
 
-// @f4 0x141bc2250
+// @f4 0x141bc2250  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -2009,7 +2009,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue(UnkObject* self)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_QValue
 
-// @f4 0x141bc2260
+// @f4 0x141bc2260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedString_char {
 struct UnkObject {
     uint64_t unk00;
@@ -2021,7 +2021,7 @@ void* BSTScatterTableEntry_QValue_BSFixedString_char(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_char
 
-// @f4 0x141bc2270
+// @f4 0x141bc2270  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiAVObject {
 
 struct ScatterEntry
@@ -2095,7 +2095,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiAVObject
 
-// @f4 0x141bc2380
+// @f4 0x141bc2380  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_char {
 
 struct ScatterEntry
@@ -2169,7 +2169,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_char(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_char
 
-// @f4 0x141bc2490
+// @f4 0x141bc2490  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_NiAVObject {
 // BSTHashMapBase_RemoveAt_BSFixedString_NiAVObject: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2204,7 +2204,7 @@ void Owner::BSTHashMapBase_RemoveAt_BSFixedString_NiAVObject(void* const& aKey, 
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_NiAVObject
 
-// @f4 0x141bc24f0
+// @f4 0x141bc24f0  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject {
 struct Arg;
 
@@ -2224,7 +2224,7 @@ void BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject(Arg* a, Arg* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_NiAVObject
 
-// @f4 0x141bc2520
+// @f4 0x141bc2520  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject {
 // BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2253,7 +2253,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject(void* cons
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_NiAVObject
 
-// @f4 0x141bc2580
+// @f4 0x141bc2580  gamebryo/corelibs/nimain/NiAVObjectPalette.h:39
 
 
 void NiAVObjectPalette::ResetAndFillFromScenegraph()
@@ -2261,7 +2261,7 @@ void NiAVObjectPalette::ResetAndFillFromScenegraph()
 }
 
 
-// @f4 0x141bc2590
+// @f4 0x141bc2590  bscore/BSTScatterTable.h:151
 namespace ns_BSTScatterTableKernel_RoundUp_NiAVObject {
 uint32_t BSTScatterTableKernel_RoundUp_NiAVObject(uint32_t auiSize)
 {
@@ -2277,7 +2277,7 @@ uint32_t BSTScatterTableKernel_RoundUp_NiAVObject(uint32_t auiSize)
 }
 }   // namespace ns_BSTScatterTableKernel_RoundUp_NiAVObject
 
-// @f4 0x141bc25c0
+// @f4 0x141bc25c0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:39
 namespace ns_NiDefaultAVObjectPalette_SetAVObject {
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& ruiCRC, uint64_t auiValue, uint32_t auiSeed);
@@ -2371,7 +2371,7 @@ void NiDefaultAVObjectPalette::SetAVObject(BSFixedString const& arName, NiAVObje
 }
 }   // namespace ns_NiDefaultAVObjectPalette_SetAVObject
 
-// @f4 0x141bc26d0
+// @f4 0x141bc26d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -2421,7 +2421,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAll
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc2820
+// @f4 0x141bc2820  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -2471,7 +2471,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_char_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc2970
+// @f4 0x141bc2970  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator {
 struct Entry
 {
@@ -2509,7 +2509,7 @@ void PointerTable::BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTSca
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiAVObject_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc2a00
+// @f4 0x141bc2a00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2526,13 +2526,13 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc2a90
+// @f4 0x141bc2a90  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.inl:51
 
 void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, NiAVObject* value) {
     self->m_pkScene = value;
 }
 
-// @f4 0x141bc2aa0
+// @f4 0x141bc2aa0  bscore/BSTScatterTable.h:221
 namespace ns_BSTScatterTableKernel_SetTableCounters_NiAVObject {
 struct ThreeInts {
     int first;
@@ -2549,7 +2549,7 @@ void BSTScatterTableKernel_SetTableCounters_NiAVObject(ThreeInts* ptr, int auiSi
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_NiAVObject
 
-// @f4 0x141bc2ab0
+// @f4 0x141bc2ab0  bscore/BSTScatterTable.h:221
 namespace ns_BSTScatterTableKernel_SetTableCounters_char {
 struct ThreeInts {
     int first;
@@ -2566,7 +2566,7 @@ void BSTScatterTableKernel_SetTableCounters_char(ThreeInts* ptr, int auiSize)
 }
 }   // namespace ns_BSTScatterTableKernel_SetTableCounters_char
 
-// @f4 0x141bc2ac0
+// @f4 0x141bc2ac0  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue {
 struct Object {
     uint8_t pad0[0x8];
@@ -2579,7 +2579,7 @@ void BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue(Object* obj, vo
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_char_SetValue
 
-// @f4 0x141bc2ad0
+// @f4 0x141bc2ad0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_char {
 struct Object {
     uint8_t pad0[0x8];
@@ -2592,7 +2592,7 @@ void BSTScatterTableEntry_SetValue_char(Object* obj, void** aValue)
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_char
 
-// @f4 0x142aef4a0
+// @f4 0x142aef4a0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:25
 namespace ns_init_NiDefaultAVObjectPalette_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

@@ -30,7 +30,7 @@
 #include "types/TESIcon.h"
 #include "types/BGSInstanceNamingRulesForm.h"
 
-// @f4 0x140331c80
+// @f4 0x140331c80  shared/tesforms/objects/TESObjectARMO.cpp:199
 namespace ns_TESObjectARMO_Load {
 class BGSAttachParentArray;
 class BGSModelMaterialSwap;
@@ -520,7 +520,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
 }
 }   // namespace ns_TESObjectARMO_Load
 
-// @f4 0x1403343d0
+// @f4 0x1403343d0  shared/extradata/BGSObjectInstanceExtra.h:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf880af0 {
@@ -838,7 +838,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<ArmorPropertyVis
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140334b10
+// @f4 0x140334b10  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectARMO, 29, 1, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 29 (0x1d); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -947,79 +947,79 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESObjectARMO_
 template void ConcreteFormFactory<TESObjectARMO, 29>::ConcreteObjectFormFactory_TESObjectARMO_29_1_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_dtor
 
-// @f4 0x1429c5230
+// @f4 0x1429c5230  shared/tesforms/objects/tesobjectarmobridge.cxx:141
 namespace ns_init_fPropModScaleArmofColorRemappingIndex {
 // src: PC_PDB_2019 0x1429c5230: fPropModScaleArmofColorRemappingIndex. One definition, two functions: its dynamic initializer 0x1429c5230 and its atexit
 // destructor 0x142b64b20.
 SettingT<GameSettingCollection> fPropModScaleArmofColorRemappingIndex("fPropModScaleArmofColorRemappingIndex", 1.0f);
 }   // namespace ns_init_fPropModScaleArmofColorRemappingIndex
 
-// @f4 0x1429c52a0
+// @f4 0x1429c52a0  shared/tesforms/objects/tesobjectarmobridge.cxx:136
 // src: PC_PDB_2019 0x1429c52a0: fPropModScaleArmofWeight. One definition, two functions: its dynamic initializer 0x1429c52a0 and its atexit
 // destructor 0x142b64b60.
 SettingT<GameSettingCollection> fPropModScaleArmofWeight("fPropModScaleArmofWeight", 1.0f);
 
-// @f4 0x1429c5310
+// @f4 0x1429c5310  shared/tesforms/objects/tesobjectarmobridge.cxx:138
 namespace ns_init_fPropModScaleArmouiHealth {
 // src: PC_PDB_2019 0x1429c5310: fPropModScaleArmouiHealth. One definition, two functions: its dynamic initializer 0x1429c5310 and its atexit
 // destructor 0x142b64ba0.
 SettingT<GameSettingCollection> fPropModScaleArmouiHealth("fPropModScaleArmouiHealth", 1.0f);
 }   // namespace ns_init_fPropModScaleArmouiHealth
 
-// @f4 0x1429c5380
+// @f4 0x1429c5380  shared/tesforms/objects/tesobjectarmobridge.cxx:137
 // src: PC_PDB_2019 0x1429c5380: fPropModScaleArmouiValue. One definition, two functions: its dynamic initializer 0x1429c5380 and its atexit
 // destructor 0x142b64be0.
 SettingT<GameSettingCollection> fPropModScaleArmouiValue("fPropModScaleArmouiValue", 1.0f);
 
-// @f4 0x1429c53f0
+// @f4 0x1429c53f0  shared/tesforms/objects/tesobjectarmobridge.cxx:140
 namespace ns_init_fPropModScaleArmousIndex {
 // src: PC_PDB_2019 0x1429c53f0: fPropModScaleArmousIndex. One definition, two functions: its dynamic initializer 0x1429c53f0 and its atexit
 // destructor 0x142b64c20.
 SettingT<GameSettingCollection> fPropModScaleArmousIndex("fPropModScaleArmousIndex", 1.0f);
 }   // namespace ns_init_fPropModScaleArmousIndex
 
-// @f4 0x1429c5460
+// @f4 0x1429c5460  shared/tesforms/objects/tesobjectarmobridge.cxx:139
 // src: PC_PDB_2019 0x1429c5460: fPropModScaleArmousRating. One definition, two functions: its dynamic initializer 0x1429c5460 and its atexit
 // destructor 0x142b64c60.
 SettingT<GameSettingCollection> fPropModScaleArmousRating("fPropModScaleArmousRating", 1.0f);
 
-// @f4 0x1429c5550
+// @f4 0x1429c5550  shared/tesforms/objects/tesobjectarmobridge.cxx:135
 namespace ns_init_sPropModNameArmoEnchantment {
 // src: PC_PDB_2019 0x1429c5550: sPropModNameArmoEnchantment. One definition, two functions: its dynamic initializer 0x1429c5550 and its atexit
 // destructor 0x142b64cd0.
 SettingT<GameSettingCollection> sPropModNameArmoEnchantment("sPropModNameArmoEnchantment", "Enchantment");
 }   // namespace ns_init_sPropModNameArmoEnchantment
 
-// @f4 0x1429c55b0
+// @f4 0x1429c55b0  shared/tesforms/objects/tesobjectarmobridge.cxx:141
 // src: PC_PDB_2019 0x1429c55b0: sPropModNameArmofColorRemappingIndex. One definition, two functions: its dynamic initializer 0x1429c55b0 and its atexit
 // destructor 0x142b64d10.
 SettingT<GameSettingCollection> sPropModNameArmofColorRemappingIndex("sPropModNameArmofColorRemappingIndex", "fColorRemappingIndex");
 
-// @f4 0x1429c5610
+// @f4 0x1429c5610  shared/tesforms/objects/tesobjectarmobridge.cxx:136
 namespace ns_init_sPropModNameArmofWeight {
 // src: PC_PDB_2019 0x1429c5610: sPropModNameArmofWeight. One definition, two functions: its dynamic initializer 0x1429c5610 and its atexit
 // destructor 0x142b64d50.
 SettingT<GameSettingCollection> sPropModNameArmofWeight("sPropModNameArmofWeight", "fWeight");
 }   // namespace ns_init_sPropModNameArmofWeight
 
-// @f4 0x1429c5670
+// @f4 0x1429c5670  shared/tesforms/objects/tesobjectarmobridge.cxx:138
 // src: PC_PDB_2019 0x1429c5670: sPropModNameArmouiHealth. One definition, two functions: its dynamic initializer 0x1429c5670 and its atexit
 // destructor 0x142b64d90.
 SettingT<GameSettingCollection> sPropModNameArmouiHealth("sPropModNameArmouiHealth", "uiHealth");
 
-// @f4 0x1429c56d0
+// @f4 0x1429c56d0  shared/tesforms/objects/tesobjectarmobridge.cxx:137
 namespace ns_init_sPropModNameArmouiValue {
 // src: PC_PDB_2019 0x1429c56d0: sPropModNameArmouiValue. One definition, two functions: its dynamic initializer 0x1429c56d0 and its atexit
 // destructor 0x142b64dd0.
 SettingT<GameSettingCollection> sPropModNameArmouiValue("sPropModNameArmouiValue", "uiValue");
 }   // namespace ns_init_sPropModNameArmouiValue
 
-// @f4 0x1429c5730
+// @f4 0x1429c5730  shared/tesforms/objects/tesobjectarmobridge.cxx:140
 // src: PC_PDB_2019 0x1429c5730: sPropModNameArmousIndex. One definition, two functions: its dynamic initializer 0x1429c5730 and its atexit
 // destructor 0x142b64e10.
 SettingT<GameSettingCollection> sPropModNameArmousIndex("sPropModNameArmousIndex", "usIndex");
 
-// @f4 0x1429c5790
+// @f4 0x1429c5790  shared/tesforms/objects/tesobjectarmobridge.cxx:139
 namespace ns_init_sPropModNameArmousRating {
 // src: PC_PDB_2019 0x1429c5790: sPropModNameArmousRating. One definition, two functions: its dynamic initializer 0x1429c5790 and its atexit
 // destructor 0x142b64e50.

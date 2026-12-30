@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "types/NiUpdateData.h"
 
-// @f4 0x141bc2c00
+// @f4 0x141bc2c00  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:43
 extern "C" void NiLight_CopyMembers(void* self, void* other);
 
 struct Object {
@@ -27,7 +27,7 @@ extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* other)
     other->unk178 = self->unk178;
 }
 
-// @f4 0x141bc2c50
+// @f4 0x141bc2c50  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:56
 void NiLight_LoadBinary();
 
 void NiDirectionalLight_LoadBinary(void)
@@ -36,7 +36,7 @@ void NiDirectionalLight_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bc2c60
+// @f4 0x141bc2c60  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:61
 void NiLight_LinkObject();
 
 void NiDirectionalLight_LinkObject(void)
@@ -45,7 +45,7 @@ void NiDirectionalLight_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc2c70
+// @f4 0x141bc2c70  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:69
 void NiLight_RegisterStreamables();
 
 void NiDirectionalLight_RegisterStreamables(void)
@@ -54,7 +54,7 @@ void NiDirectionalLight_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bc2c80
+// @f4 0x141bc2c80  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:77
 void NiLight_SaveBinary();
 
 void NiDirectionalLight_SaveBinary(void)
@@ -63,7 +63,7 @@ void NiDirectionalLight_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bc2c90
+// @f4 0x141bc2c90  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:82
 void NiLight_IsEqual();
 
 void NiDirectionalLight_IsEqual(void)
@@ -72,7 +72,7 @@ void NiDirectionalLight_IsEqual(void)
     return;
 }
 
-// @f4 0x141bc2d70
+// @f4 0x141bc2d70  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:23
 namespace ns_NiDirectionalLight_ctor {
 // src: RTTI
 struct NiDirectionalLight;
@@ -103,7 +103,7 @@ NiDirectionalLight* NiDirectionalLight_ctor(NiDirectionalLight* light)
 }
 }   // namespace ns_NiDirectionalLight_ctor
 
-// @f4 0x141bc2dc0
+// @f4 0x141bc2dc0  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:28
 namespace ns_NiDirectionalLight_UpdateWorldData {
 // Updates the light's world data as any object does, then copies the first row of its world rotation to +0x170.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -175,7 +175,7 @@ void* NiDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bc2e80
+// @f4 0x141bc2e80  gamebryo/corelibs/nimain/NiDirectionalLight.h:26
 namespace ns_NiDirectionalLight_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiDirectionalLight_ms_RTTI;
@@ -192,7 +192,7 @@ const NiRTTI* NiDirectionalLight::GetRTTI() const
 }
 }   // namespace ns_NiDirectionalLight_GetRTTI
 
-// @f4 0x142aef510
+// @f4 0x142aef510  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiDirectionalLight_ms_RTTI;

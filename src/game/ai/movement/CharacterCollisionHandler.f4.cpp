@@ -5,7 +5,7 @@
 #include "BSPathingLocation.h"
 #include "IMovementInterface.h"
 
-// @f4 0x140f24590
+// @f4 0x140f24590  game/ai/movement/CharacterCollisionHandler.cpp:43
 void* operator new(unsigned __int64 aSize);
 
 // src: PC_PDB_2019 0x140f24590 (function name and parameters)

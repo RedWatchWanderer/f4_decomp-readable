@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e09690
+// @f4 0x141e09690  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:69
 namespace ns_finishLoadedObjecthknpVehicleDefaultVelocityDamper {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthknpVehicleDefaultVelocityDamper(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultVelocityDamper
 
-// @f4 0x141e096b0
+// @f4 0x141e096b0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultVelocityDamper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthknpVehicleDefaultVelocityDamper(hknpVehicleDefaultVeloc
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultVelocityDamper
 
-// @f4 0x141e096c0
+// @f4 0x141e096c0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:79
 namespace ns_getVtablehknpVehicleDefaultVelocityDamper {
 extern unsigned char hknpVehicleDefaultVelocityDamper_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehknpVehicleDefaultVelocityDamper()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultVelocityDamper
 
-// @f4 0x141e096d0
+// @f4 0x141e096d0  Havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpVehicleDefaultVelocityDamper.h:29
 namespace ns_hknpVehicleDefaultVelocityDamper_ctor_hkFinishLoadedObjectFlag {
 struct hknpVehicleDefaultVelocityDamper;
 
@@ -66,7 +66,7 @@ hknpVehicleDefaultVelocityDamper* hknpVehicleDefaultVelocityDamper_ctor(hknpVehi
 }
 }   // namespace ns_hknpVehicleDefaultVelocityDamper_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e096e0
+// @f4 0x141e096e0  Havok/physics/physics/extensions/vehicle/velocitydamper/hknpVehicleVelocityDamper.h:25
 namespace ns_hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag {
 struct hknpVehicleVelocityDamper;
 
@@ -120,7 +120,7 @@ void* hknpVehicleVelocityDamper_dtor(hknpVehicleVelocityDamper* apArg1)
 }
 }   // namespace ns_hknpVehicleVelocityDamper_dtor
 
-// @f4 0x141e09710
+// @f4 0x141e09710  Havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpVehicleDefaultVelocityDamper.h:22
 // src: PC_PDB_2019 0x141e09710
 class hknpVehicleDefaultVelocityDamper {
 public:
@@ -132,7 +132,7 @@ void * hknpVehicleDefaultVelocityDamper::operator new(unsigned __int64, void * a
     return arg1;
 }
 
-// @f4 0x141e09720
+// @f4 0x141e09720  Havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpVehicleDefaultVelocityDamper.h:22
 namespace ns_hknpVehicleDefaultVelocityDamper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -149,7 +149,7 @@ void hknpVehicleDefaultVelocityDamper_operator_delete(GameObject* p, uint64_t nb
 }
 }   // namespace ns_hknpVehicleDefaultVelocityDamper_operator_delete
 
-// @f4 0x141e09770
+// @f4 0x141e09770  Havok/physics/physics/extensions/vehicle/velocitydamper/hknpVehicleVelocityDamper.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -222,7 +222,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleVelocityDamper_scalar_deleting_dtor
 
-// @f4 0x142b12ac0
+// @f4 0x142b12ac0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:59
 extern unsigned char hknpVehicleDefaultVelocityDamperClass_Members[];
 extern unsigned char hknpVehicleVelocityDamperClass[];
 extern unsigned char hknpVehicleDefaultVelocityDamperClass[];
@@ -234,7 +234,7 @@ void init_hknpVehicleDefaultVelocityDamperClass()
     hkClass_ctor(hknpVehicleDefaultVelocityDamperClass, "hknpVehicleDefaultVelocityDamper", hknpVehicleVelocityDamperClass, 32, 0, 0, 0, 0, hknpVehicleDefaultVelocityDamperClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b12b30
+// @f4 0x142b12b30  Havok/physics/physics/classes/reflections/hknpVehicleDefaultVelocityDamperReflection.cpp:101
 namespace ns_init_hknpVehicleDefaultVelocityDamperTypeInfo {
 extern const char* hknpVehicleDefaultVelocityDamperTypeInfo;
 extern const char* hknpVehicleDefaultVelocityDamperTypeInfo_m_scopedName;

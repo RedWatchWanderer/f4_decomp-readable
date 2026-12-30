@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_Granulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14241d5c0
+// @f4 0x14241d5c0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:43
 namespace ns_Scaleform_HeapPT_Granulator_ctor {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_Granulator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

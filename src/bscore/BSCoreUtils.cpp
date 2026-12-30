@@ -8,7 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x141b16930
+// @f4 0x141b16930  bscore/BSCoreUtils.cpp:20
 extern unsigned int BSCoreUtils_StackTrace_uiFramesS;
 
 // src: reasoned; stores the value, capped at 64. Name unknown.

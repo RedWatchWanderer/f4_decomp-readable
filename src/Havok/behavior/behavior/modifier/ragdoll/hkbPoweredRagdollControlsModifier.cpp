@@ -13,7 +13,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141ef1920
+// @f4 0x141ef1920  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbPoweredRagdollControlsModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -153,7 +153,7 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier() :
 }   // namespace ns_hkbPoweredRagdollControlsModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef1c90
+// @f4 0x141ef1c90  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:84
 namespace ns_hkbPoweredRagdollControlsModifier_dtor {
 struct hkbPoweredRagdollControlsModifier;
 
@@ -209,7 +209,7 @@ void hkbPoweredRagdollControlsModifier_dtor(hkbPoweredRagdollControlsModifier* a
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_dtor
 
-// @f4 0x141ef1d60
+// @f4 0x141ef1d60  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:88
 namespace ns_hkbPoweredRagdollControlsModifier_collectBindables {
 struct hkbBindableCollector;
 struct hkbPoweredRagdollControlsModifier;
@@ -262,7 +262,7 @@ void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControl
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_collectBindables
 
-// @f4 0x141ef1dc0
+// @f4 0x141ef1dc0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:105
 namespace ns_hkbPoweredRagdollControlsModifier_isValid {
 class hkbCharacter;
 struct hkbPoweredRagdollControlsModifier;
@@ -420,7 +420,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_isValid
 
-// @f4 0x141ef1f90
+// @f4 0x141ef1f90  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:159
 namespace ns_hkbPoweredRagdollControlsModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -441,7 +441,7 @@ void hkbPoweredRagdollControlsModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_cloneNode
 
-// @f4 0x141ef1fe0
+// @f4 0x141ef1fe0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:164
 void hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(void*, void*, void*);
 
 void hkbPoweredRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
@@ -449,7 +449,7 @@ void hkbPoweredRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* 
     hkbRagdollModifierUtils_poweredRagdollControlsModifierModify(apArg1, apArg3, apArg3);
 }
 
-// @f4 0x141ef1ff0
+// @f4 0x141ef1ff0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:71
 namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
@@ -495,7 +495,7 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(hkFinishLoa
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ef2060
+// @f4 0x141ef2060  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.h:28
 namespace ns_hkbPoweredRagdollControlsModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -525,7 +525,7 @@ void hkbPoweredRagdollControlsModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_operator_new
 
-// @f4 0x141ef2090
+// @f4 0x141ef2090  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

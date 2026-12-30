@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <stdlib.h>
 
-// @f4 0x141b0ee10
+// @f4 0x141b0ee10  bscore/MemoryManager.cpp:398
 extern __declspec(thread) unsigned etMemContextS;
 extern char zeroReturns[];
 extern void* pZeroAddress;

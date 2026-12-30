@@ -6,7 +6,7 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x1421088e0
+// @f4 0x1421088e0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf {
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
@@ -50,7 +50,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf(PointerArray*
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ASIntervalTimerIntf
 
-// @f4 0x142108990
+// @f4 0x142108990  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject {
 extern void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
@@ -94,7 +94,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject(PointerArra
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject
 
-// @f4 0x142108a40
+// @f4 0x142108a40  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_AllocatorLH_327 {
 extern void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
@@ -138,7 +138,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_327(Pointer
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_InteractiveObject_AllocatorLH_327
 
-// @f4 0x142108ea0
+// @f4 0x142108ea0  Scaleform/gfx/GFx_PlayerImpl.cpp:1191
 namespace ns_Scaleform_GFx_MovieImpl_RestoreViewport {
 struct MovieImpl;
 
@@ -165,7 +165,7 @@ void Scaleform_GFx_MovieImpl_RestoreViewport(MovieImpl* apThis)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_RestoreViewport
 
-// @f4 0x142108f20
+// @f4 0x142108f20  Scaleform/gfx/GFx_PlayerImpl.cpp:4968
 namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC {
 // Scaleform_GFx_MovieImpl_ScheduleGC: calls virtual function 12 of the object held at +0x18.
 // src: reasoned (name unknown)
@@ -201,7 +201,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_ScheduleGC()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC
 
-// @f4 0x142108f30
+// @f4 0x142108f30  Scaleform/gfx/GFx_PlayerImpl.cpp:734
 namespace ns_Scaleform_GFx_MovieImpl_SetASMovieRoot {
 struct MovieImpl;
 
@@ -243,7 +243,7 @@ void MovieImpl::SetASMovieRoot(unsigned __int64 pasmgr)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetASMovieRoot
 
-// @f4 0x142109000
+// @f4 0x142109000  Scaleform/gfx/GFx_PlayerImpl.h:775
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask40(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -253,7 +253,7 @@ void SetDwordBitAt2F80Mask40(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x142109020
+// @f4 0x142109020  Scaleform/render/Render_Color.h:248
 namespace ns_Scaleform_Render_Color_SetAlpha {
 struct Color
 {
@@ -269,7 +269,7 @@ void Color::SetAlpha(uint8_t a)
 }
 }   // namespace ns_Scaleform_Render_Color_SetAlpha
 
-// @f4 0x142109030
+// @f4 0x142109030  Scaleform/gfx/GFx_PlayerImpl.cpp:1024
 namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundAlpha {
 void Scaleform_Render_TreeRoot_SetBackgroundColor(void* object, void* field);
 
@@ -293,7 +293,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetBackgroundAlpha(float value)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundAlpha
 
-// @f4 0x142109070
+// @f4 0x142109070  Scaleform/gfx/GFx_PlayerImpl.cpp:1018
 namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundColor {
 void Scaleform_Render_TreeRoot_SetBackgroundColor(void* target, const uint32_t* value);
 
@@ -316,7 +316,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetBackgroundColor(const uint32_t* color
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundColor
 
-// @f4 0x142109090
+// @f4 0x142109090  Scaleform/render/Render_TreeNode.h:612
 namespace ns_Scaleform_Render_TreeRoot_SetBackgroundColor {
 namespace Scaleform { namespace Render {
 
@@ -392,7 +392,7 @@ void TreeRoot::SetBackgroundColor(const Color& color)
 } }
 }   // namespace ns_Scaleform_Render_TreeRoot_SetBackgroundColor
 
-// @f4 0x142109130
+// @f4 0x142109130  Scaleform/gfx/GFx_PlayerImpl.h:795
 namespace ns_Scaleform_GFx_MovieImpl_SetCaptureThread {
 struct MovieImpl;
 
@@ -410,14 +410,14 @@ void Scaleform_GFx_MovieImpl_SetCaptureThread(MovieImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetCaptureThread
 
-// @f4 0x142109140
+// @f4 0x142109140  Scaleform/render/Render_Color.h:202
 // Copies one 32-bit value from the source word to the destination word.
 void Scaleform_Render_Color_SetColor_GFx_PlayerImpl(int* dst, const int* src)
 {
     *dst = *src;
 }
 
-// @f4 0x142109150
+// @f4 0x142109150  Scaleform/render/Render_Color.h:207
 namespace ns_Scaleform_Render_Color_SetColor_uchar {
 struct Color;
 
@@ -439,14 +439,14 @@ void Color::SetColor(unsigned char r, unsigned char g, unsigned char b, unsigned
 }
 }   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
-// @f4 0x142109170
+// @f4 0x142109170  Scaleform/render/Render_Color.h:205
 // Stores a value through the given pointer.
 void Scaleform_Render_Color_SetColor_ulong(int *target, int value)
 {
     *target = value;
 }
 
-// @f4 0x142109180
+// @f4 0x142109180  Scaleform/gfx/GFx_PlayerImpl.h:682
 // Reasoned: a mode at 0x2224 clamped to 1.
 struct Scaleform_GFx_MovieImpl_SetControllerCount_Object
 {
@@ -461,7 +461,7 @@ void Scaleform_GFx_MovieImpl_SetControllerCount_Object::Scaleform_GFx_MovieImpl_
     mode = value <= 1 ? value : 1;
 }
 
-// @f4 0x1421091a0
+// @f4 0x1421091a0  Scaleform/gfx/GFx_PlayerImpl.cpp:3844
 uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(uint64_t self, uint64_t controllerIdx, uint64_t focusGroupIndex)
 {
     if (!(static_cast<uint32_t>(controllerIdx) >= 16)) {
@@ -479,7 +479,7 @@ uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(uint64_t self, uint64_t 
     return 0;
 }
 
-// @f4 0x1421091d0
+// @f4 0x1421091d0  Scaleform/gfx/GFx_Input.h:396
 // An object with a preferred value at +0x40 (-1 when unset) and the value in use at +0x44.
 struct PreferredValue
 {
@@ -503,7 +503,7 @@ void PreferredValue::Scaleform_GFx_MouseState_SetCursorType(int a_fallback)
 	m_current = (m_preferred == -1) ? a_fallback : m_preferred;
 }
 
-// @f4 0x1421091e0
+// @f4 0x1421091e0  Scaleform/gfx/GFx_LoaderImpl.h:276
 namespace ns_Scaleform_GFx_StateBagImpl_SetDelegate {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
@@ -525,7 +525,7 @@ extern "C" void Scaleform_GFx_StateBagImpl_SetDelegate(StateBagImpl* self, void*
 }
 }   // namespace ns_Scaleform_GFx_StateBagImpl_SetDelegate
 
-// @f4 0x142109220
+// @f4 0x142109220  Scaleform/gfx/GFx_PlayerImpl.cpp:2211
 namespace ns_Scaleform_GFx_MovieImpl_SetDragState {
 namespace Scaleform {
 namespace Render {
@@ -573,7 +573,7 @@ void MovieImpl::SetDragState(const DragState& st)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetDragState
 
-// @f4 0x1421092c0
+// @f4 0x1421092c0  Scaleform/gfx/GFx_PlayerImpl.cpp:2223
 struct Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Entry
 {
     void*   object;
@@ -594,7 +594,7 @@ void Scaleform_GFx_MovieImpl_SetDragStateTopmostEntity_Table::Scaleform_GFx_Movi
     entries[index].object = object;
 }
 
-// @f4 0x1421092e0
+// @f4 0x1421092e0  Scaleform/gfx/GFx_PlayerImpl.h:762
 namespace ns_Scaleform_GFx_MovieImpl_SetEdgeAAMode {
 // Scaleform_GFx_MovieImpl_SetEdgeAAMode: passes the call on to the object held at +0x88.
 // src: reasoned (name unknown)
@@ -633,7 +633,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetEdgeAAMode()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetEdgeAAMode
 
-// @f4 0x1421092f0
+// @f4 0x1421092f0  Scaleform/gfx/GFx_PlayerImpl.cpp:305
 namespace ns_Scaleform_GFx_Movie_SetExternalInterfaceRetVal {
 struct ASMovieRootBase {
     virtual void a0();
@@ -688,7 +688,7 @@ struct Movie {
 void Movie::SetExternalInterfaceRetVal() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetExternalInterfaceRetVal
 
-// @f4 0x142109420
+// @f4 0x142109420  Scaleform/gfx/GFx_PlayerImpl.cpp:5708
 namespace ns_Scaleform_GFx_MovieImpl_SetGeolocationInterval {
 typedef uint64_t vfunc_t(...);
 
@@ -723,7 +723,7 @@ void Scaleform::GFx::MovieImpl::SetGeolocationInterval(int geolocationId, int in
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetGeolocationInterval
 
-// @f4 0x1421094a0
+// @f4 0x1421094a0  Scaleform/gfx/GFx_PlayerImpl.cpp:4831
 namespace ns_Scaleform_GFx_MovieImpl_SetIMECandidateListStyle {
 namespace Scaleform {
 struct MemoryHeap {
@@ -761,7 +761,7 @@ void MovieImpl::SetViewport(const Viewport& st) {
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetIMECandidateListStyle
 
-// @f4 0x142109790
+// @f4 0x142109790  Scaleform/gfx/GFx_PlayerImpl.cpp:3661
 namespace ns_Scaleform_GFx_MovieImpl_SetKeyboardListener {
 struct MovieImpl;
 
@@ -780,7 +780,7 @@ void MovieImpl::SetKeyboardListener()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetKeyboardListener
 
-// @f4 0x1421097a0
+// @f4 0x1421097a0  Scaleform/gfx/GFx_PlayerImpl.cpp:184
 // An object holding two pointers at +0x10 and +0x18 and a flag byte at +0x20.
 struct PairAndFlag
 {
@@ -801,7 +801,7 @@ void PairAndFlag::Scaleform_GFx_ASUserData_SetLastObjectValue(void* a_first, voi
 	m_flag = a_flag;
 }
 
-// @f4 0x142109ac0
+// @f4 0x142109ac0  Scaleform/gfx/GFx_PlayerImpl.cpp:4367
 namespace ns_Scaleform_GFx_MovieImpl_SetModalClip {
 struct MemoryManager;
 
@@ -897,7 +897,7 @@ void MovieImpl::SetModalClip(Sprite* pmovie, uint32_t controllerIdx)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetModalClip
 
-// @f4 0x142109b90
+// @f4 0x142109b90  Scaleform/gfx/GFx_PlayerImpl.h:674
 // Reasoned: a mode at 0x2220 clamped to 1.
 struct Scaleform_GFx_MovieImpl_SetMouseCursorCount_Object
 {
@@ -912,7 +912,7 @@ void Scaleform_GFx_MovieImpl_SetMouseCursorCount_Object::Scaleform_GFx_MovieImpl
     mode = value <= 1 ? value : 1;
 }
 
-// @f4 0x142109bb0
+// @f4 0x142109bb0  Scaleform/gfx/GFx_PlayerImpl.h:873
 namespace ns_Scaleform_GFx_MovieImpl_SetMovieDefImpl {
 struct MovieDefImpl {
     void Scaleform_GFx_Resource_AddRef() throw();
@@ -935,7 +935,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetMovieDefImpl(MovieDefImpl* p)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetMovieDefImpl
 
-// @f4 0x142109bf0
+// @f4 0x142109bf0  Scaleform/gfx/GFx_PlayerImpl.cpp:5588
 namespace ns_Scaleform_GFx_MovieImpl_SetMultitouchInputMode {
 // src: PC_PDB_2019 0x142109bf0
 // Scaleform::GFx::MovieImpl::SetMultitouchInputMode
@@ -997,7 +997,7 @@ void MovieImpl::SetMultitouchInputMode(MultitouchInputMode mode)
 } }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetMultitouchInputMode
 
-// @f4 0x142109d50
+// @f4 0x142109d50  Scaleform/gfx/GFx_PlayerImpl.cpp:3695
 namespace ns_Scaleform_GFx_MovieImpl_SetPause {
 // src: PC_PDB_2019 0x142109d50 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -1174,7 +1174,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetPause
 
-// @f4 0x142109e40
+// @f4 0x142109e40  Scaleform/gfx/GFx_PlayerImpl.cpp:3724
 namespace ns_Scaleform_GFx_MovieImpl_SetPlayState {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -1312,7 +1312,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetPlayState(Arg* s)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetPlayState
 
-// @f4 0x142109e60
+// @f4 0x142109e60  Scaleform/render/render_point3.h:37
 namespace ns_Scaleform_Render_Point3_float_SetPoint {
 // Three floats.
 struct Point3
@@ -1333,7 +1333,7 @@ void Point3::Scaleform_Render_Point3_float_SetPoint(float x2, float y2, float z2
 }
 }   // namespace ns_Scaleform_Render_Point3_float_SetPoint
 
-// @f4 0x142109e70
+// @f4 0x142109e70  Scaleform/render/Render_ScreenToWorld.h:44
 struct Value
 {
     float element1;
@@ -1380,7 +1380,7 @@ void Scaleform_Render_ScreenToWorld_SetProjection(Destination* destination, cons
     destination->value.element16 = source->element16;
 }
 
-// @f4 0x142109ed0
+// @f4 0x142109ed0  Scaleform/gfx/GFx_PlayerImpl.cpp:1297
 extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* arg)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
@@ -1395,7 +1395,7 @@ extern "C" void Scaleform_GFx_MovieImpl_SetProjectionMatrix3D(void* self, void* 
     }
 }
 
-// @f4 0x142109fa0
+// @f4 0x142109fa0  Scaleform/gfx/GFx_PlayerImpl.h:760
 struct Scaleform__GFx__MovieImpl
 {
     void SetSafeRect(float x, float y, float width, float height)
@@ -1416,7 +1416,7 @@ void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__Mov
     pThis->SetSafeRect(x, ((((float*)arLocation))[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
 }
 
-// @f4 0x142109fd0
+// @f4 0x142109fd0  Scaleform/gfx/GFx_PlayerImpl.h:1216
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1426,7 +1426,7 @@ void SetDwordBitAt2F80Mask4000(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14210a100
+// @f4 0x14210a100  Scaleform/gfx/GFx_Input.h:428
 namespace ns_Scaleform_GFx_MouseState_SetTopmostEntity {
 class MemoryHeap
 {
@@ -1530,7 +1530,7 @@ void MouseState::SetTopmostEntity(InteractiveObject* pch)
 }
 }   // namespace ns_Scaleform_GFx_MouseState_SetTopmostEntity
 
-// @f4 0x14210a1d0
+// @f4 0x14210a1d0  Scaleform/gfx/GFx_PlayerImpl.h:850
 namespace ns_Scaleform_GFx_MovieImpl_SetUserData {
 struct MovieImpl {
     char m_pad_0x0[0x2228];
@@ -1540,7 +1540,7 @@ struct MovieImpl {
 void Scaleform_GFx_MovieImpl_SetUserData(MovieImpl* self, void* ud) { self->m_value = ud; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetUserData
 
-// @f4 0x14210a1e0
+// @f4 0x14210a1e0  Scaleform/gfx/GFx_PlayerImpl.cpp:223
 namespace ns_Scaleform_GFx_Movie_SetVariable {
 struct ASMovieRootBase {
     virtual void a0();
@@ -1603,7 +1603,7 @@ struct Movie {
 void Movie::SetVariable() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetVariable
 
-// @f4 0x14210a1f0
+// @f4 0x14210a1f0  Scaleform/gfx/GFx_PlayerImpl.cpp:230
 class Scaleform_GFx_Movie_SetVariableArray_Target
 {
 public:
@@ -1674,7 +1674,7 @@ void* Scaleform_GFx_Movie_SetVariableArray_Forwarder::Scaleform_GFx_Movie_SetVar
     return target->Handle(a, b, c, d);
 }
 
-// @f4 0x14210a200
+// @f4 0x14210a200  Scaleform/gfx/GFx_PlayerImpl.cpp:236
 namespace ns_Scaleform_GFx_Movie_SetVariableArraySize {
 struct ASMovieRootBase {
     virtual void a0();
@@ -1740,7 +1740,7 @@ struct Movie {
 void Movie::SetVariableArraySize() { pASMovieRoot->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_SetVariableArraySize
 
-// @f4 0x14210a210
+// @f4 0x14210a210  Scaleform/gfx/GFx_PlayerImpl.h:768
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt2F80Mask4(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1750,7 +1750,7 @@ void SetDwordBitAt2F80Mask4(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14210a230
+// @f4 0x14210a230  Scaleform/render/Render_ScreenToWorld.h:43
 struct Scaleform_Render_ScreenToWorld_SetView_Src {
     uint32_t unk00;
     uint32_t unk04;
@@ -1798,7 +1798,7 @@ extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenTo
     self->unk7c = src->unk2c;
 }
 
-// @f4 0x14210a280
+// @f4 0x14210a280  Scaleform/gfx/GFx_PlayerImpl.cpp:1321
 // The state a snapshot hands to the handler.  src: reasoned name
 struct Snapshot {
     int32_t p00;
@@ -1869,7 +1869,7 @@ void SnapshotSource::update(uint32_t value)
     takeSnapshot(copy);
 }
 
-// @f4 0x14210a330
+// @f4 0x14210a330  Scaleform/gfx/GFx_PlayerImpl.cpp:1281
 extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* arg)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
@@ -1883,7 +1883,7 @@ extern "C" void Scaleform_GFx_MovieImpl_SetViewMatrix3D(void* self, void* arg)
     }
 }
 
-// @f4 0x14210a370
+// @f4 0x14210a370  Scaleform/gfx/GFx_PlayerImpl.cpp:1309
 namespace ns_Scaleform_GFx_MovieImpl_SetViewScaleMode {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::SetViewScaleMode (line 1308)
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Viewport.h (Viewport), Src/GFx/GFx_Event.h (Event, ClippingEvent)
@@ -1987,7 +1987,7 @@ void MovieImpl::SetViewScaleMode(ScaleModeType scaleMode)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetViewScaleMode
 
-// @f4 0x14210a460
+// @f4 0x14210a460  Scaleform/gfx/GFx_PlayerImpl.cpp:966
 namespace ns_Scaleform_GFx_MovieImpl_SetViewport {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::SetViewport
 // src: PC_PDB_2019 0x14210a460
@@ -2143,7 +2143,7 @@ void MovieImpl::SetViewport(const Viewport& viewDesc)
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetViewport
 
-// @f4 0x14210a6b0
+// @f4 0x14210a6b0  Scaleform/gfx/GFx_PlayerImpl.cpp:3735
 namespace ns_Scaleform_GFx_MovieImpl_SetVisible {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -2225,7 +2225,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_SetVisible(Arg* visible)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetVisible
 
-// @f4 0x14210a6d0
+// @f4 0x14210a6d0  Scaleform/render/render_types2d.h:458
 struct Object;
 
 struct Object
@@ -2240,7 +2240,7 @@ void Scaleform_Render_Rect_float_SetWidth(Object* apThis, float afArg1)
 	apThis->f8 = afArg1 + apThis->f0;
 }
 
-// @f4 0x14210a6e0
+// @f4 0x14210a6e0  Scaleform/gfx/GFx_PlayerImpl.h:798
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownRendering {
 struct MovieImpl;
 
@@ -2258,7 +2258,7 @@ void Scaleform_GFx_MovieImpl_ShutdownRendering(MovieImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownRendering
 
-// @f4 0x14210a6f0
+// @f4 0x14210a6f0  Scaleform/gfx/GFx_PlayerImpl.cpp:3359
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers {
 class ASIntervalTimerIntf
 {
@@ -2289,7 +2289,7 @@ void MovieImpl::ShutdownTimers()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimers
 
-// @f4 0x14210a750
+// @f4 0x14210a750  Scaleform/gfx/GFx_PlayerImpl.cpp:3368
 namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef {
 struct ASIntervalTimerIntf {
     virtual void v0(); virtual void Start(); virtual void Invoke(); virtual void IsActive(); virtual void Clear();
@@ -2321,7 +2321,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef(void* defimpl)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ShutdownTimersForMovieDef
 
-// @f4 0x14210a800
+// @f4 0x14210a800  Scaleform/gfx/GFx_PlayerImpl.cpp:2229
 uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 {
     *reinterpret_cast<uint64_t*>(self + ((static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(mouseIndex)) * 2)) * 8) + 0x28c8) = static_cast<uint64_t>(0);
@@ -2330,7 +2330,7 @@ uint32_t Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
     return 0;
 }
 
-// @f4 0x14210a830
+// @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t self, uint64_t ch)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28c8);
@@ -2341,7 +2341,7 @@ void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t self, uint64_t ch)
     }
 }
 
-// @f4 0x14210a860
+// @f4 0x14210a860  Scaleform/gfx/GFx_PlayerImpl.cpp:4963
 // Scaleform_GFx_MovieImpl_SuspendGC: calls virtual function 11 of the object held at +0x18.
 // src: reasoned (name unknown)
 class Inner_14210a860 {
@@ -2374,13 +2374,13 @@ void Object_14210a860::Scaleform_GFx_MovieImpl_SuspendGC()
     inner->Unk0B();
 }
 
-// @f4 0x14210a870
+// @f4 0x14210a870  Scaleform/kernel/sf_alg.h:911
 // Swap the two bytes of a 16-bit value (endian conversion).
 uint32_t Scaleform_Alg_ByteUtil_SwapOrder_ushort(uint16_t value) {
     return (uint16_t)((value << 8) | (value >> 8));
 }
 
-// @f4 0x14210ab00
+// @f4 0x14210ab00  Scaleform/gfx/GFx_PlayerImpl.cpp:5385
 namespace ns_Scaleform_GFx_Value_ToStringW {
 struct StringNode_14210ab00 {
     uint64_t header;
@@ -2434,7 +2434,7 @@ String_14210ab00* Value::ToStringW(String_14210ab00* pwstr, void* len) {
 }
 }   // namespace ns_Scaleform_GFx_Value_ToStringW
 
-// @f4 0x14210b800
+// @f4 0x14210b800  Scaleform/gfx/GFx_PlayerImpl.cpp:5807
 namespace ns_Scaleform_GFx_MovieImpl_UnregisterFonts {
 // One 0x10-byte entry of the keyed table.  src: reasoned name
 struct FontDesc {
@@ -2499,7 +2499,7 @@ void MovieImpl::UnregisterFonts(void* pdefImpl)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UnregisterFonts
 
-// @f4 0x14210b8b0
+// @f4 0x14210b8b0  Scaleform/gfx/GFx_PlayerImpl.cpp:5678
 class State
 {
 public:
@@ -2544,7 +2544,7 @@ bool StateOwner::Scaleform_GFx_MovieImpl_UnregisterGeolocation(uint32_t value)
     return false;
 }
 
-// @f4 0x14210b910
+// @f4 0x14210b910  Scaleform/gfx/GFx_PlayerImpl.cpp:5458
 namespace ns_Scaleform_GFx_MovieImpl_UpdateAllDrawingContexts {
 extern "C" void Scaleform_GFx_DrawingContext_UpdateRenderNode(void* self);
 
@@ -2578,7 +2578,7 @@ extern "C" void Scaleform_GFx_MovieImpl_UpdateAllDrawingContexts(MovieImpl* self
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UpdateAllDrawingContexts
 
-// @f4 0x14210b960
+// @f4 0x14210b960  Scaleform/gfx/GFx_PlayerImpl.cpp:5450
 namespace ns_Scaleform_GFx_MovieImpl_UpdateAllRenderNodes {
 struct ListLink {
     struct DrawingContext* prev;
@@ -2622,7 +2622,7 @@ void MovieImpl::Scaleform_GFx_MovieImpl_UpdateAllRenderNodes() {
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UpdateAllRenderNodes
 
-// @f4 0x14210c0b0
+// @f4 0x14210c0b0  Scaleform/gfx/GFx_PlayerImpl.cpp:5771
 namespace ns_Scaleform_GFx_MovieImpl_UpdateTransformParent {
 struct IndirectTransPair {
     void* TransformParent;
@@ -2676,7 +2676,7 @@ void MovieImpl::UpdateTransformParent(void* obj, void* transfParent)
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UpdateTransformParent
 
-// @f4 0x14210c140
+// @f4 0x14210c140  Scaleform/gfx/GFx_PlayerImpl.cpp:1259
 namespace ns_Scaleform_GFx_MovieImpl_UpdateViewAndPerspective {
 class DisplayObjectBase {
 public:
@@ -2724,7 +2724,7 @@ void MovieImpl::UpdateViewAndPerspective()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_UpdateViewAndPerspective
 
-// @f4 0x14210c1b0
+// @f4 0x14210c1b0  Scaleform/gfx/GFx_PlayerImpl.cpp:1030
 namespace ns_Scaleform_GFx_MovieImpl_UpdateViewport {
 // src: Scaleform GFx 4.3.28, GFx/GFx_PlayerImpl.cpp, MovieImpl::UpdateViewport
 // src: PC_PDB_2019 0x14210c1b0
@@ -2967,7 +2967,7 @@ void MovieImpl::UpdateViewport()
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_UpdateViewport
 
-// @f4 0x14210c8f0
+// @f4 0x14210c8f0  Scaleform/render/Render_Matrix3x4.h:804
 namespace ns_Scaleform_Render_Matrix3x4_float_View {
 namespace Scaleform
 {
@@ -3038,7 +3038,7 @@ template void Matrix3x4<float>::View(const Point3<float>& eyePt, const Point3<fl
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_View
 
-// @f4 0x14210cad0
+// @f4 0x14210cad0  Scaleform/render/Render_Matrix3x4.h:795
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -3064,7 +3064,7 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, uint64_t eyePt, 
     return callResult1541;
 }
 
-// @f4 0x14210cb90
+// @f4 0x14210cb90  Scaleform/render/Render_Matrix3x4.h:785
 float sqrtf_2(float, float, float);
 uint64_t Scaleform_Render_Matrix3x4_float_View(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -3090,7 +3090,7 @@ uint64_t Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, uint64_t eyePt, 
     return callResult1541;
 }
 
-// @f4 0x142b152c0
+// @f4 0x142b152c0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

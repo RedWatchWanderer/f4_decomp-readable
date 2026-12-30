@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141ef5f90
+// @f4 0x141ef5f90  Havok/behavior/behavior/condition/string/hkbStringCondition.cpp:18
 extern void* hkbStringCondition_m_evaluationFunction;
 extern uint8_t hkbStringCondition_m_defaultReturnValue;
 

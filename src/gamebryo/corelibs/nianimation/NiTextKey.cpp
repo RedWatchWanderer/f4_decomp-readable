@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include "shared/Member8_Object.h"
 
-// @f4 0x141c56aa0
+// @f4 0x141c56aa0  gamebryo/corelibs/nianimation/NiTextKey.cpp:24
 namespace ns_NiTextKey_ctor_float {
 struct NiTextKey;
 
@@ -30,7 +30,7 @@ NiTextKey* NiTextKey_ctor_float(NiTextKey* apThis, float fTime, unsigned __int64
 }
 }   // namespace ns_NiTextKey_ctor_float
 
-// @f4 0x141c56b00
+// @f4 0x141c56b00  gamebryo/corelibs/nianimation/NiTextKey.cpp:30
 namespace ns_NiTextKey_dtor {
 struct NiTextKey;
 
@@ -48,7 +48,7 @@ void NiTextKey_dtor(NiTextKey* apArg1)
 }
 }   // namespace ns_NiTextKey_dtor
 
-// @f4 0x141c56b10
+// @f4 0x141c56b10  gamebryo/corelibs/nianimation/NiTextKey.cpp:34
 struct NiTextKey;
 
 struct NiTextKey
@@ -65,7 +65,7 @@ void NiTextKey::SetText()
     BSFixedString_operator_assign(&m8);
 }
 
-// @f4 0x141c56b20
+// @f4 0x141c56b20  gamebryo/corelibs/nianimation/NiTextKey.cpp:39
 namespace ns_NiTextKey_Copy {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -107,7 +107,7 @@ NiTextKey* NiTextKey::Copy()
 }
 }   // namespace ns_NiTextKey_Copy
 
-// @f4 0x141c56ba0
+// @f4 0x141c56ba0  gamebryo/corelibs/nianimation/NiTextKey.cpp:51
 namespace ns_NiTextKey_LoadBinary {
 class Object;
 
@@ -153,7 +153,7 @@ void Object::NiTextKey_LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiTextKey_LoadBinary
 
-// @f4 0x141c56c00
+// @f4 0x141c56c00  gamebryo/corelibs/nianimation/NiTextKey.cpp:57
 namespace ns_NiTextKey_SaveBinary {
 struct NiTextKey
 {
@@ -191,7 +191,7 @@ void NiTextKey_SaveBinary(NiTextKey* result, NiStream& stream)
 }
 }   // namespace ns_NiTextKey_SaveBinary
 
-// @f4 0x141c56c60
+// @f4 0x141c56c60  gamebryo/corelibs/nianimation/NiTextKey.cpp:63
 namespace ns_NiTextKey_RegisterStreamables {
 class NiStream
 {

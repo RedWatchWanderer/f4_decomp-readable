@@ -11,7 +11,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BSTGlobalEvent.h"
 
-// @f4 0x141b1afc0
+// @f4 0x141b1afc0  bscore/bscore.cpp:19
 extern unsigned char bCoreInitialized;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -29,7 +29,7 @@ void BSCore_InitSDM()
     }
 }
 
-// @f4 0x141b1b000
+// @f4 0x141b1b000  bscore/bscore.cpp:31
 namespace ns_BSCore_KillSDM {
 class BSTGlobalEvent {
 public:
@@ -52,7 +52,7 @@ void BSCore_KillSDM()
 }
 }   // namespace ns_BSCore_KillSDM
 
-// @f4 0x141b1b040
+// @f4 0x141b1b040  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTGlobalEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -68,7 +68,7 @@ void* BSTArray_ctor_BSTGlobalEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSTGlobalEvent
 
-// @f4 0x141b1b080
+// @f4 0x141b1b080  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -216,7 +216,7 @@ LockedLists141B1B1F0::LockedLists141B1B1F0() : flag(false)
 }
 }   // namespace ns_BSTGlobalEvent_KillSDMEventSource_ctor
 
-// @f4 0x141b1b260
+// @f4 0x141b1b260  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -292,7 +292,7 @@ void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor
 
-// @f4 0x141b1b390
+// @f4 0x141b1b390  bscore/BSTGlobalEvent.h:48
 namespace ns_BSTGlobalEvent_dtor {
 extern void* BSTGlobalEvent_vftable[]; // ??_7BSTGlobalEvent@@6B@
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer; // the singleton
@@ -377,7 +377,7 @@ BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint3
 }
 }   // namespace ns_BSTGlobalEvent_scalar_deleting_dtor
 
-// @f4 0x141b1b4a0
+// @f4 0x141b1b4a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTGlobalEvent {
 struct BSTEventSinkBSTGlobalEvent_KillSDMEvent;  // BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 
@@ -398,7 +398,7 @@ void BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTGlobalEvent
 
-// @f4 0x141b1b4f0
+// @f4 0x141b1b4f0  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 void* BSTGlobalEvent_ctor(void*);
@@ -411,7 +411,7 @@ void BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_InitSDM()
     }
 }
 
-// @f4 0x141b1b520
+// @f4 0x141b1b520  bscore/bstsingleton.h:101
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSTGlobalEvent_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 void* BSTGlobalEvent_ctor(void*);
@@ -424,7 +424,7 @@ void BSTSingletonSDMBase_InitSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer()
     }
 }
 
-// @f4 0x141b1b550
+// @f4 0x141b1b550  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_KillSDM {
 
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_global;  // the singleton, constructed in a static buffer
@@ -445,7 +445,7 @@ void BSTGlobalEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x141b1b580
+// @f4 0x141b1b580  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer {
 
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer_global;  // the singleton, constructed in a static buffer
@@ -466,7 +466,7 @@ void BSTGlobalEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer
 
-// @f4 0x141b1b5b0
+// @f4 0x141b1b5b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 

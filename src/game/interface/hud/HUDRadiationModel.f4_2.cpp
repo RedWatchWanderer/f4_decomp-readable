@@ -13,7 +13,7 @@
 #include "types/CurrentRadiationSourceCount.h"
 #include "types/CountdownTimer.h"
 
-// @f4 0x140aaa290
+// @f4 0x140aaa290  game/interface/hud/HUDRadiationModel.cpp:169
 namespace ns_HUDRadiationModel_dtor {
 // src: PC_PDB_2019 0x140aaa290 (Game/Interface/HUD/HUDRadiationModel.cpp)
 // HUDRadiationModel::~HUDRadiationModel: unregisters from the end-load-game and active-effect events, then destroys the
@@ -167,7 +167,7 @@ HUDRadiationModel::~HUDRadiationModel()
 }
 }   // namespace ns_HUDRadiationModel_dtor
 
-// @f4 0x140aad3f0
+// @f4 0x140aad3f0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -237,7 +237,7 @@ BSTGlobalEvent::EventSource<CurrentRadiationSourceCount>::EventSource(void* mana
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor
 
-// @f4 0x140aad4a0
+// @f4 0x140aad4a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

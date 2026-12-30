@@ -4,7 +4,7 @@
 #include "shared/Point3.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c07660
+// @f4 0x141c07660  gamebryo/corelibs/nicollision/NiSegment.cpp:22
 struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float distance); };
 // Evaluates origin plus a scaled direction.
 Point3 Segment::NiSegment_GetPoint(float distance) {
@@ -14,7 +14,7 @@ Point3 Segment::NiSegment_GetPoint(float distance) {
  return point;
 }
 
-// @f4 0x141c07750
+// @f4 0x141c07750  gamebryo/corelibs/nicollision/NiSegment.cpp:38
 namespace ns_NiSegment_LoadBinary {
 struct Arg;
 
@@ -38,7 +38,7 @@ void NiSegment::NiSegment_LoadBinary(Arg* kStream)
 }
 }   // namespace ns_NiSegment_LoadBinary
 
-// @f4 0x141c07790
+// @f4 0x141c07790  gamebryo/corelibs/nicollision/NiSegment.cpp:44
 namespace ns_NiSegment_SaveBinary {
 struct Arg;
 

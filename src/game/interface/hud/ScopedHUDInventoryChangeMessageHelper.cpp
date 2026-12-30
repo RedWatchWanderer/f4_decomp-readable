@@ -11,7 +11,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDInventoryChangeMessageEvent.h"
 
-// @f4 0x140ae1160
+// @f4 0x140ae1160  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:43
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
 class TESBoundObject;
 // Returns the value the guard is built from.  src: reasoned name
@@ -84,7 +84,7 @@ void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(TESBoundObject* apBoun
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded
 
-// @f4 0x140ae11f0
+// @f4 0x140ae11f0  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:34
 namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject {
 struct HUDInventoryChangeMessageEvent;
 
@@ -108,7 +108,7 @@ HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObje
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
 
-// @f4 0x140ae1230
+// @f4 0x140ae1230  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:57
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x8];
@@ -121,7 +121,7 @@ bool HUDInventoryChangeMessageEvent_MatchesDisplayName(const Record* record, con
     return record->key == other->key;
 }
 
-// @f4 0x140ae1250
+// @f4 0x140ae1250  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:66
 namespace ns_ScopedHUDInventoryChangeMessageHelper_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -159,7 +159,7 @@ ScopedHUDInventoryChangeMessageHelper::ScopedHUDInventoryChangeMessageHelper(TES
 }
 }   // namespace ns_ScopedHUDInventoryChangeMessageHelper_ctor
 
-// @f4 0x140ae1280
+// @f4 0x140ae1280  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:74
 namespace ns_ScopedHUDInventoryChangeMessageHelper_dtor {
 struct String
 {
@@ -281,7 +281,7 @@ void ScopedHUDInventoryChangeMessageHelper_dtor(ScopedHUDInventoryChangeMessageH
 }
 }   // namespace ns_ScopedHUDInventoryChangeMessageHelper_dtor
 
-// @f4 0x140ae1480
+// @f4 0x140ae1480  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_HUDInventoryChangeMessageEvent {
 class BGSLocalizedString;
 extern void BSFixedStringCS_ctor_2(BGSLocalizedString*, const BGSLocalizedString&) throw();
@@ -326,7 +326,7 @@ void BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::C
 }
 }   // namespace ns_BSTArray_ConstructItems_HUDInventoryChangeMessageEvent
 
-// @f4 0x140ae1500
+// @f4 0x140ae1500  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDInventoryChangeMessageEvent_96 {
 struct Cls {
     uint32_t flags;
@@ -363,7 +363,7 @@ extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* arArray, void* a
 }
 }   // namespace ns_Find_HUDInventoryChangeMessageEvent_96
 
-// @f4 0x140ae1580
+// @f4 0x140ae1580  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent {
 struct Pool;
 struct Item;
@@ -389,7 +389,7 @@ void BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent
 
-// @f4 0x140ae15d0
+// @f4 0x140ae15d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96 {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -421,7 +421,7 @@ SmallArray60* BSTArray_ctor_HUDInventoryChangeMessageEvent_96(SmallArray60* arra
 }
 }   // namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96
 
-// @f4 0x140ae1640
+// @f4 0x140ae1640  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -475,7 +475,7 @@ HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_ScopedHUDInv
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper
 
-// @f4 0x140ae16b0
+// @f4 0x140ae16b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDInventoryChangeMessageEvent_96 {
 // src: reasoned name (BSTSmallArray<T, 0x60-byte inline buffer> destructor) for a 0x18-byte entry whose member at
 // +8 is destroyed by BSFixedStringCS_dtor: destroys the entries, frees the block (BSTSmallArrayHeapAllocatorCore_Deallocate), empties the array, then
@@ -559,7 +559,7 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     return apArg1;
 }
 
-// @f4 0x140ae1940
+// @f4 0x140ae1940  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96 {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -589,7 +589,7 @@ uint32_t BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent(SmallArray60* 
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96
 
-// @f4 0x140ae1980
+// @f4 0x140ae1980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDInventoryChangeMessageEvent_96 {
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
@@ -633,7 +633,7 @@ extern "C" void BSTArray_Clear_HUDInventoryChangeMessageEvent(Cls* self, uint8_t
 }
 }   // namespace ns_BSTArray_Clear_HUDInventoryChangeMessageEvent_96
 
-// @f4 0x140ae1a10
+// @f4 0x140ae1a10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_HUDInventoryChangeMessageEvent {
 struct Item {
     void* field_0;
@@ -670,7 +670,7 @@ void BSTArray_DestructItems_HUDInventoryChangeMessageEvent(ItemArray* array, uin
 }
 }   // namespace ns_BSTArray_DestructItems_HUDInventoryChangeMessageEvent
 
-// @f4 0x140ae1a70
+// @f4 0x140ae1a70  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDInventoryChangeMessageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 

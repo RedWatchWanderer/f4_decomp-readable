@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "types/hkgpMeshBase.h"
 
-// @f4 0x14154c970
+// @f4 0x14154c970  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:19
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;

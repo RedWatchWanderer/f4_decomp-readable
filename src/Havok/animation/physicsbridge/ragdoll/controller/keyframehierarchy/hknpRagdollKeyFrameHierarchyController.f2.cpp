@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "fields/hknpRagdollKeyFrameHierarchyController.h"
 
-// @f4 0x141a76a80
+// @f4 0x141a76a80  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:104
 extern void hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpRagdollKeyFrameHierarchyController_driveToPose(int64_t self)

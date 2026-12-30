@@ -9,7 +9,7 @@
 #include "shared/TESCamera.h"
 #include "NiPoint3.h"
 
-// @f4 0x1412504e0
+// @f4 0x1412504e0  game/ai/camera/PlayerCameraTransitionState.cpp:22
 namespace ns_PlayerCameraTransitionState_SetTargets {
 // src: PC_PDB_2019 0x1412504e0
 
@@ -89,7 +89,7 @@ void PlayerCameraTransitionState::SetTargets(
 }
 }   // namespace ns_PlayerCameraTransitionState_SetTargets
 
-// @f4 0x1412505b0
+// @f4 0x1412505b0  game/ai/camera/PlayerCameraTransitionState.cpp:44
 namespace ns_PlayerCameraTransitionState_GetRotation {
 uint64_t TESCamera_GetCameraRoot(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -156,7 +156,7 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
 }
 }   // namespace ns_PlayerCameraTransitionState_GetRotation
 
-// @f4 0x141250630
+// @f4 0x141250630  game/ai/camera/PlayerCameraTransitionState.cpp:55
 namespace ns_PlayerCameraTransitionState_GetTranslation {
 extern "C" bool TESCamera_GetCameraRoot(void* self, void** out);
 extern "C" float NiPoint3_ZERO;
@@ -194,7 +194,7 @@ extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTra
 }
 }   // namespace ns_PlayerCameraTransitionState_GetTranslation
 
-// @f4 0x141250990
+// @f4 0x141250990  game/ai/camera/PlayerCameraTransitionState.cpp:37
 namespace ns_PlayerCameraTransitionState_Begin {
 // Begins the transition: the value at +0x28 takes the value of a global time.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).

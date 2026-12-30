@@ -19,7 +19,7 @@
 #include "types/CombatEventSource.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1411db230
+// @f4 0x1411db230  game/ai/combat/CombatPath.cpp:475
 namespace ns_CombatPath_GetSpeedName {
 // CombatPath::GetSpeedName
 // src: PDB 1.10.155 (class, struct, member, method, parameter, local and enumeration names, bases, layouts,

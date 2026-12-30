@@ -5,12 +5,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419b39a0
+// @f4 0x1419b39a0  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:69
 void finishLoadedObjecthkaMeshBindingMapping()
 {
 }
 
-// @f4 0x1419b39b0
+// @f4 0x1419b39b0  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkaMeshBindingMapping {
 // src: PC_PDB_2019 0x1419b39b0
 class hkContainerHeapAllocator
@@ -72,7 +72,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_cleanupLoadedObjecthkaMeshBindingMapping
 
-// @f4 0x1419b3a20
+// @f4 0x1419b3a20  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:128
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkaMeshBinding_ctor(void* apThis);
@@ -83,7 +83,7 @@ void finishLoadedObjecthkaMeshBinding(void* apThis)
 		hkaMeshBinding_ctor(apThis);
 }
 
-// @f4 0x1419b3a40
+// @f4 0x1419b3a40  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:134
 namespace ns_cleanupLoadedObjecthkaMeshBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -100,7 +100,7 @@ void cleanupLoadedObjecthkaMeshBinding(hkaMeshBinding* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaMeshBinding
 
-// @f4 0x1419b3a50
+// @f4 0x1419b3a50  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:138
 extern "C" void* hkaMeshBinding_ctor(void* object, int flags);  // src: PC_PDB_2019 0x141a69cc0
 
 void* getVtablehkaMeshBinding()  // src: PC_PDB_2019 0x1419b3a50
@@ -178,7 +178,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkaMeshBinding_Mapping_dtor
 
-// @f4 0x1419b3b00
+// @f4 0x1419b3b00  Havok/animation/animation/deform/skinning/hkaMeshBinding.h:36
 namespace ns_hkaMeshBinding_Mapping_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -266,7 +266,7 @@ void* Mapping::hkaMeshBinding_Mapping_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_hkaMeshBinding_Mapping_scalar_deleting_dtor
 
-// @f4 0x142ae4ab0
+// @f4 0x142ae4ab0  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:118
 extern unsigned char hkaMeshBindingClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkaMeshBindingClass[];
@@ -278,7 +278,7 @@ void init_hkaMeshBindingClass()
     hkClass_ctor(hkaMeshBindingClass, "hkaMeshBinding", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkaMeshBindingClass_Members, 6, 0, 0, 0, 3);
 }
 
-// @f4 0x142ae4b20
+// @f4 0x142ae4b20  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:59
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -301,7 +301,7 @@ void hkClassInit_hkaMeshBindingMapping()
     hkClass_ctor(&hkaMeshBindingMappingClass, "hkaMeshBindingMapping", 0, 0x10, 0, 0, 0, 0, hkaMeshBinding_MappingClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae4b80
+// @f4 0x142ae4b80  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:160
 namespace ns_init_hkaMeshBindingTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1407c1640
+// @f4 0x1407c1640  shared/distantterrain/BGSTerrainManager.cpp:211
 class NiAVObject {
 public:
     virtual ~NiAVObject();

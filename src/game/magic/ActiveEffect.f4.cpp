@@ -24,7 +24,7 @@
 #include "types/ExtraDataList.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140c4ec30
+// @f4 0x140c4ec30  game/magic/ActiveEffect.cpp:1077
 namespace ns_ActiveEffect_Restart {
 class MagicItem;
 class TESBoundObject;
@@ -261,7 +261,7 @@ void ActiveEffect::Restart()
 }
 }   // namespace ns_ActiveEffect_Restart
 
-// @f4 0x140c4f1b0
+// @f4 0x140c4f1b0  game/magic/ActiveEffect.cpp:949
 namespace ns_ActiveEffect_InstantiateHitEffects {
 
 // Files the allocations of a scope under one memory context.
@@ -325,7 +325,7 @@ void ActiveEffect::InstantiateHitEffects()
 }
 }   // namespace ns_ActiveEffect_InstantiateHitEffects
 
-// @f4 0x140c4f660
+// @f4 0x140c4f660  game/magic/ActiveEffect.cpp:676
 namespace ns_ActiveEffect_LoadGame {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -479,7 +479,7 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_ActiveEffect_LoadGame
 
-// @f4 0x140c50080
+// @f4 0x140c50080  game/magic/ActiveEffect.cpp:1337
 namespace ns_ActiveEffect_GetDescription {
 struct ActiveEffect;
 struct EffectItem;
@@ -560,7 +560,7 @@ void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_
 }
 }   // namespace ns_ActiveEffect_GetDescription
 
-// @f4 0x140c50a00
+// @f4 0x140c50a00  game/magic/ActiveEffect.cpp:1176
 namespace ns_ActiveEffect_DoStandardCustomSkillUsage {
 class MagicItem;
 class TESObjectCELL;
@@ -1192,7 +1192,7 @@ void ActiveEffect::DoStandardCustomSkillUsage(float afSecondsElapsed)
 }
 }   // namespace ns_ActiveEffect_DoStandardCustomSkillUsage
 
-// @f4 0x140c50b30
+// @f4 0x140c50b30  game/magic/ActiveEffect.cpp:1202
 namespace ns_ActiveEffect_CheckSkillUseConditions {
 class MagicItem;
 
@@ -1530,7 +1530,7 @@ bool ActiveEffect::CheckSkillUseConditions() const
 }
 }   // namespace ns_ActiveEffect_CheckSkillUseConditions
 
-// @f4 0x140c50c40
+// @f4 0x140c50c40  game/magic/ActiveEffect.cpp:1004
 namespace ns_ActiveEffect_FindNextUniqueID {
 class BSScrapArrayAllocator {
 public:

@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x1424cb880
+// @f4 0x1424cb880  bspathfinding/IMovementState.cpp:172
 
 extern float real_407b53d2;
 extern float real_40afede0;

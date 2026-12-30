@@ -4,7 +4,7 @@
 #include "shared/TESCamera.h"
 #include "NiAVObject.h"
 
-// @f4 0x1412564b0
+// @f4 0x1412564b0  game/ai/camera/VATSCameraState.cpp:32
 extern const float BSTPoint3_float_BSTPointDefaultOps_float_ZERO[];
 struct BSIntrusiveRefCounted {
     unsigned int uiRefCount;

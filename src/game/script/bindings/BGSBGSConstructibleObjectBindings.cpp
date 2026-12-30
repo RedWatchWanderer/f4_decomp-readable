@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1413a6570
+// @f4 0x1413a6570  game/script/bindings/BGSBGSConstructibleObjectBindings.cpp:18
 // The "ConstructibleObject" form type name, kept as a plain data blob.  src: string in the executable
 extern "C" char str_ConstructibleObject[];
 
@@ -37,7 +37,7 @@ void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
     pOwner->m_pRegistry->RegisterType(0x8F, str_ConstructibleObject);
 }
 
-// @f4 0x142ad6690
+// @f4 0x142ad6690  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSConstructibleObjectBindings;
@@ -53,7 +53,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings(
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSConstructibleObjectBindings
 
-// @f4 0x142ad66c0
+// @f4 0x142ad66c0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSConstructibleObjectBindings[];
@@ -68,7 +68,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings(
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSConstructibleObjectBindings
 
-// @f4 0x142ad66f0
+// @f4 0x142ad66f0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSConstructibleObjectBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSConstructibleObjectBindings;
@@ -84,7 +84,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSConstructibleObjectBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSConstructibleObjectBindings
 
-// @f4 0x142ad6720
+// @f4 0x142ad6720  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSConstructibleObjectBindings;
 
@@ -98,7 +98,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSConstructibleObjectBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSConstructibleObjectBindings);
 }
 
-// @f4 0x142ad6750
+// @f4 0x142ad6750  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSConstructibleObjectBindings[];

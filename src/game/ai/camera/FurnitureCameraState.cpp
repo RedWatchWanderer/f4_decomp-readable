@@ -12,7 +12,7 @@
 #include "types/PlayerCamera.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141246010
+// @f4 0x141246010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -25,7 +25,7 @@ bool FurnitureCameraState_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_FurnitureCameraState_lambda_3917b636_operator_call
 
-// @f4 0x141246060
+// @f4 0x141246060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FurnitureCameraState_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool FurnitureCameraState_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_FurnitureCameraState_lambda_4b841932_operator_call
 
-// @f4 0x1412460b0
+// @f4 0x1412460b0  game/ai/camera/FurnitureCameraState.cpp:41
 namespace ns_FurnitureCameraState_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* ThirdPersonState_vftable;
@@ -78,7 +78,7 @@ extern "C" void FurnitureCameraState_dtor(ThirdPersonState* self)
 }
 }   // namespace ns_FurnitureCameraState_dtor
 
-// @f4 0x141246c50
+// @f4 0x141246c50  game/ai/camera/FurnitureCameraState.cpp:68
 namespace ns_FurnitureCameraState_End {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -339,7 +339,7 @@ void FurnitureCameraState_End(FurnitureCameraState* state)
 }
 }   // namespace ns_FurnitureCameraState_End
 
-// @f4 0x141246cd0
+// @f4 0x141246cd0  game/ai/camera/FurnitureCameraState.cpp:81
 void ThirdPersonState_SaveGame();
 
 void FurnitureCameraState_SaveGame(void)
@@ -348,7 +348,7 @@ void FurnitureCameraState_SaveGame(void)
     return;
 }
 
-// @f4 0x141246ce0
+// @f4 0x141246ce0  game/ai/camera/FurnitureCameraState.cpp:88
 void ThirdPersonState_LoadGame();
 
 void FurnitureCameraState_LoadGame(void)
@@ -357,7 +357,7 @@ void FurnitureCameraState_LoadGame(void)
     return;
 }
 
-// @f4 0x141246cf0
+// @f4 0x141246cf0  game/ai/camera/FurnitureCameraState.cpp:94
 void ThirdPersonState_Revert();
 
 void FurnitureCameraState_Revert(void)
@@ -366,7 +366,7 @@ void FurnitureCameraState_Revert(void)
     return;
 }
 
-// @f4 0x141246d00
+// @f4 0x141246d00  game/ai/camera/FurnitureCameraState.cpp:251
 namespace ns_FurnitureCameraState_GetRotation {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -633,7 +633,7 @@ void FurnitureCameraState_GetRotation(const FurnitureCameraState* state, NiQuate
 }
 }   // namespace ns_FurnitureCameraState_GetRotation
 
-// @f4 0x141246dc0
+// @f4 0x141246dc0  game/ai/camera/FurnitureCameraState.cpp:265
 extern "C" void NiQuaternion_ToRotation(void* self, void* out);
 extern "C" void FurnitureCameraState_GetTranslation_NiMatrix3(void* self, void* arg, void* out);
 
@@ -655,7 +655,7 @@ extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arg)
     FurnitureCameraState_GetTranslation_NiMatrix3(self, arg, buf30);
 }
 
-// @f4 0x141246e10
+// @f4 0x141246e10  game/ai/camera/FurnitureCameraState.cpp:312
 namespace ns_FurnitureCameraState_SetFurniture {
 class NiPoint3 {
 public:
@@ -734,7 +734,7 @@ void FurnitureCameraState::SetFurniture(const TESObjectREFR* apFurniture)
 }
 }   // namespace ns_FurnitureCameraState_SetFurniture
 
-// @f4 0x141246f40
+// @f4 0x141246f40  game/ai/camera/FurnitureCameraState.cpp:280
 namespace ns_FurnitureCameraState_GetTranslation_NiMatrix3 {
 extern void DirectX_XMScalarSinCos(float *sine, float *cosine, float radians);
 extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMNegateX;
@@ -867,7 +867,7 @@ void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
 }
 }   // namespace ns_FurnitureCameraState_GetTranslation_NiMatrix3
 
-// @f4 0x1412472a0
+// @f4 0x1412472a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FurnitureCameraState_lambda_f8540068_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -880,7 +880,7 @@ bool FurnitureCameraState_lambda_f8540068_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_FurnitureCameraState_lambda_f8540068_operator_call
 
-// @f4 0x141247320
+// @f4 0x141247320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FurnitureCameraState_lambda_f09d83ea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -893,7 +893,7 @@ bool FurnitureCameraState_lambda_f09d83ea_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_FurnitureCameraState_lambda_f09d83ea_operator_call
 
-// @f4 0x1412473b0
+// @f4 0x1412473b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FurnitureCameraState_lambda_f99ba986_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -906,7 +906,7 @@ bool FurnitureCameraState_lambda_f99ba986_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FurnitureCameraState_lambda_f99ba986_operator_call
 
-// @f4 0x1412473d0
+// @f4 0x1412473d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FurnitureCameraState_lambda_f99ba986_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -918,7 +918,7 @@ bool FurnitureCameraState_lambda_f99ba986_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_FurnitureCameraState_lambda_f99ba986_helper_func_cdecl
 
-// @f4 0x141247420
+// @f4 0x141247420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FurnitureCameraState_lambda_558d7aa4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -938,7 +938,7 @@ bool FurnitureCameraState_lambda_558d7aa4_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_FurnitureCameraState_lambda_558d7aa4_operator_call
 
-// @f4 0x141247470
+// @f4 0x141247470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -958,7 +958,7 @@ bool FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl
 
-// @f4 0x142ac3950
+// @f4 0x142ac3950  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
 extern float real_41700000;
@@ -970,7 +970,7 @@ void init_DEG_15_FurnitureCameraState()
 }
 }   // namespace ns_init_DEG_15_FurnitureCameraState
 
-// @f4 0x142ac3970
+// @f4 0x142ac3970  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FurnitureCameraState {
 extern float DEG_TO_RAD_FurnitureCameraState;
 extern float DEG_1_FurnitureCameraState;
@@ -981,7 +981,7 @@ void init_DEG_1_FurnitureCameraState()
 }
 }   // namespace ns_init_DEG_1_FurnitureCameraState
 
-// @f4 0x142ac3990
+// @f4 0x142ac3990  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
 extern float real_43b40000;
@@ -993,7 +993,7 @@ void init_DEG_360_FurnitureCameraState()
 }
 }   // namespace ns_init_DEG_360_FurnitureCameraState
 
-// @f4 0x142ac39b0
+// @f4 0x142ac39b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FurnitureCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1002,7 +1002,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FurnitureCameraState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FurnitureCameraState, 0);
 }
 
-// @f4 0x142ac39c0
+// @f4 0x142ac39c0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float fBS2HkScaleSC_FurnitureCameraState;
@@ -1014,7 +1014,7 @@ float init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FurnitureCameraState
 
-// @f4 0x142ac3ac0
+// @f4 0x142ac3ac0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FurnitureCameraState {
 extern float DEG_15_FurnitureCameraState;
 extern float fMaxAngleToConsiderForwardC_FurnitureCameraState;
@@ -1025,7 +1025,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FurnitureCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FurnitureCameraState
 
-// @f4 0x142ac3ae0
+// @f4 0x142ac3ae0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_FurnitureCameraState;
 extern float fSmallAngleS_FurnitureCameraState;
 
@@ -1034,7 +1034,7 @@ void init_Movement_Constants_fSmallAngleS_FurnitureCameraState()
     fSmallAngleS_FurnitureCameraState = DEG_1_FurnitureCameraState;
 }
 
-// @f4 0x142ac3b00
+// @f4 0x142ac3b00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FurnitureCameraState {
 extern float DEG_1_FurnitureCameraState;
 extern float fSmallAngleSpeedS_FurnitureCameraState;
@@ -1045,7 +1045,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FurnitureCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FurnitureCameraState
 
-// @f4 0x142ac3dc0
+// @f4 0x142ac3dc0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_FurnitureCameraState {
 extern float fBS2HkScaleSC_FurnitureCameraState;
 extern float vBS2HkScaleSC_FurnitureCameraState;
@@ -1060,7 +1060,7 @@ void init_bhkConvert_vBS2HkScaleSC_FurnitureCameraState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FurnitureCameraState
 
-// @f4 0x142ac3df0
+// @f4 0x142ac3df0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float vHk2BSScaleSC_FurnitureCameraState[3];

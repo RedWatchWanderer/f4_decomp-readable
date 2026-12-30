@@ -9,7 +9,7 @@
 #include "types/hkaDefaultAnimationControlMapperData.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x1418abfc0
+// @f4 0x1418abfc0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1722
 namespace ns_hkbClipGenerator_startEcho {
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
@@ -237,7 +237,7 @@ void hkbClipGenerator::startEcho(float echoDuration)
 }
 }   // namespace ns_hkbClipGenerator_startEcho
 
-// @f4 0x1418adea0
+// @f4 0x1418adea0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:399
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

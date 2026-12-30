@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "fields/BSSocketServer.h"
 
-// @f4 0x1429718a0
+// @f4 0x1429718a0  bssystem/BSSocketServer.cpp:23
 struct Object
 {
 	void** pVtable;
@@ -26,7 +26,7 @@ Object* BSSocketServer_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x1429718d0
+// @f4 0x1429718d0  bssystem/BSSocketServer.cpp:172
 namespace ns_BSSocketServer_Connect {
 // src: PC_PDB_2019 0x1429718d0 (declaration types; members are read and written at byte offsets)
 
@@ -69,7 +69,7 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
 }
 }   // namespace ns_BSSocketServer_Connect
 
-// @f4 0x1429719d0
+// @f4 0x1429719d0  bssystem/BSSocketServer.cpp:30
 struct Connection {
     char pad00[0x10];
     SOCKET socket;  // 10
@@ -81,7 +81,7 @@ void BSSocketServer_DoDisconnect(Connection* connection)
     shutdown(connection->socket, SD_BOTH);
 }
 
-// @f4 0x1429719f0
+// @f4 0x1429719f0  bssystem/BSSocketServer.cpp:45
 namespace ns_BSSocketServer_DoClose {
 // src: RTTI
 //
@@ -114,7 +114,7 @@ void BSSocketServer::CloseSocket()
 }
 }   // namespace ns_BSSocketServer_DoClose
 
-// @f4 0x142971a20
+// @f4 0x142971a20  bssystem/BSSocketServer.cpp:62
 namespace ns_BSSocketServer_Create {
 extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
 
@@ -134,7 +134,7 @@ void BSSocketServer::BSSocketServer_Create()
 }
 }   // namespace ns_BSSocketServer_Create
 
-// @f4 0x142971a60
+// @f4 0x142971a60  bssystem/BSSocketServer.cpp:96
 namespace ns_BSSocketServer_Bind {
 struct sockaddr;
 
@@ -187,7 +187,7 @@ void BSSocketServer::BSSocketServer_Bind(unsigned int auiPort)
 }
 }   // namespace ns_BSSocketServer_Bind
 
-// @f4 0x142971b30
+// @f4 0x142971b30  bssystem/BSSocketServer.cpp:153
 namespace ns_BSSocketServer_Accept {
 extern "C" __declspec(dllimport) uint64_t __stdcall accept(uint64_t s, void* addr, int* addrlen);
 

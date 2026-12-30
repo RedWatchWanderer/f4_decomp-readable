@@ -16,7 +16,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
 
-// @f4 0x14257e010
+// @f4 0x14257e010  bsplatform/BSModsManager.cpp:430
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_GetUGCAsync {
 #define _VARIADIC_MAX 10
@@ -173,7 +173,7 @@ uint64_t BSModsManager::GetUGCAsync(const char* apContentId, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_GetUGCAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257e380
+// @f4 0x14257e380  bsplatform/BSModsManager.cpp:547
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_DeleteUGCAsync {
 #define _VARIADIC_MAX 10
@@ -310,7 +310,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_DeleteUGCAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257efb0
+// @f4 0x14257efb0  bsplatform/BSModsManager.cpp:986
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_DownloadImageAsync {
 #define _VARIADIC_MAX 10
@@ -461,7 +461,7 @@ uint64_t BSModsManager::DownloadImageAsync(const char* apImageURL, uint8_t* apIm
 }   // namespace ns_BSPlatform_BSModsManager_DownloadImageAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257f320
+// @f4 0x14257f320  bsplatform/BSModsManager.cpp:1111
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_SubscribeAsync {
 #define _VARIADIC_MAX 10
@@ -598,7 +598,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_SubscribeAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257f650
+// @f4 0x14257f650  bsplatform/BSModsManager.cpp:1219
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_UnsubscribeAsync {
 #define _VARIADIC_MAX 10
@@ -735,7 +735,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_UnsubscribeAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257f980
+// @f4 0x14257f980  bsplatform/BSModsManager.cpp:1327
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_FollowAsync {
 #define _VARIADIC_MAX 10
@@ -872,7 +872,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_FollowAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257fcb0
+// @f4 0x14257fcb0  bsplatform/BSModsManager.cpp:1435
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_UnfollowAsync {
 #define _VARIADIC_MAX 10
@@ -1009,7 +1009,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, Func aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_UnfollowAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x14257fff0
+// @f4 0x14257fff0  bsplatform/BSModsManager.cpp:1545
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_RateContentAsync {
 #define _VARIADIC_MAX 10
@@ -1146,7 +1146,7 @@ uint64_t Manager::SubmitAsync(const char* apContentId, int32_t aiRating, Func aC
 }   // namespace ns_BSPlatform_BSModsManager_RateContentAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142580360
+// @f4 0x142580360  bsplatform/BSModsManager.cpp:1650
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_FlagContentAsync {
 #define _VARIADIC_MAX 10
@@ -1297,7 +1297,7 @@ uint64_t BSModsManager::FlagContentAsync(const char* apContentId, int32_t aeAbus
 }   // namespace ns_BSPlatform_BSModsManager_FlagContentAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142581720
+// @f4 0x142581720  bsplatform/BSModsManager.cpp:2152
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_GetFeaturedContentListAsync {
 #define _VARIADIC_MAX 10
@@ -1454,7 +1454,7 @@ uint64_t BSModsManager::GetFeaturedContentListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_GetFeaturedContentListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142582250
+// @f4 0x142582250  bsplatform/BSModsManager.cpp:2435
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_GetCategoriesListAsync {
 #define _VARIADIC_MAX 10
@@ -1612,7 +1612,7 @@ uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_GetCategoriesListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142582490
+// @f4 0x142582490  bsplatform/BSModsManager.cpp:2545
 namespace ns_BSPlatform_BSModsManager_GetCategoriesListCached {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1679,7 +1679,7 @@ int BSModsManager::GetCategoriesListCached(StringList* arCategories)
 }
 }   // namespace ns_BSPlatform_BSModsManager_GetCategoriesListCached
 
-// @f4 0x1425826c0
+// @f4 0x1425826c0  bsplatform/BSModsManager.cpp:2591
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_GetBlacklistAsync {
 #define _VARIADIC_MAX 10
@@ -1837,7 +1837,7 @@ uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSModsManager_GetBlacklistAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425828f0
+// @f4 0x1425828f0  bsplatform/BSModsManager.cpp:2681
 namespace ns_BSPlatform_BSModsManager_IsValidForCurrentPlatform {
 namespace bnet
 {
@@ -1895,7 +1895,7 @@ bool BSPlatform::BSModsManager::IsValidForCurrentPlatform(const bnet::UgcContent
 }
 }   // namespace ns_BSPlatform_BSModsManager_IsValidForCurrentPlatform
 
-// @f4 0x142582990
+// @f4 0x142582990  bsplatform/BSModsManager.cpp:194
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_OnCreateUGC {
 // src: PC_PDB_2019 0x142582990
@@ -2015,7 +2015,7 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
 }   // namespace ns_BSPlatform_BSModsManager_OnCreateUGC
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142582ae0
+// @f4 0x142582ae0  bsplatform/BSModsManager.cpp:340
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_OnUpdateUGC {
 // src: PC_PDB_2019 0x142582ae0
@@ -2109,7 +2109,7 @@ void BSModsManager::OnUpdateUGC(uint64_t aOperationId, bnet_std::void_t&& aResul
 }   // namespace ns_BSPlatform_BSModsManager_OnUpdateUGC
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142582bf0
+// @f4 0x142582bf0  bsplatform/BSModsManager.cpp:459
 namespace ns_BSPlatform_BSModsManager_OnGetUGC {
 
 template <class T, int N, class MemoryPolicy>
@@ -2323,7 +2323,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnGetUGC
 
-// @f4 0x142582d50
+// @f4 0x142582d50  bsplatform/BSModsManager.cpp:576
 namespace ns_BSPlatform_BSModsManager_OnDeleteUGC {
 namespace BSPlatform
 {
@@ -2379,7 +2379,7 @@ void BSModsManager::OnDeleteUGC(unsigned long long aOperationId, void* aVoid,
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnDeleteUGC
 
-// @f4 0x142582e20
+// @f4 0x142582e20  bsplatform/BSModsManager.cpp:692
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_OnUploadBinaryData {
 #define _VARIADIC_MAX 10
@@ -2574,7 +2574,7 @@ void BSPlatform::BSModsManager::OnUploadBinaryData(unsigned __int64 aOperationId
 }   // namespace ns_BSPlatform_BSModsManager_OnUploadBinaryData
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142582fb0
+// @f4 0x142582fb0  bsplatform/BSModsManager.cpp:879
 namespace ns_BSPlatform_BSModsManager_OnDownloadBinaryData {
 extern const char str_empty[];
 extern const uint64_t bnet_FileChunk_UNKNOWN_SIZE;
@@ -2706,7 +2706,7 @@ void BSModsManager::OnDownloadBinaryData(
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSModsManager_OnDownloadBinaryData
 
-// @f4 0x1425831d0
+// @f4 0x1425831d0  bsplatform/BSModsManager.cpp:1015
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_OnDownloadImage {
 #define _VARIADIC_MAX 10
@@ -2817,7 +2817,7 @@ void BSModsManager::OnDownloadImage(unsigned __int64 aOperationId, bnet::UniqueP
 }   // namespace ns_BSPlatform_BSModsManager_OnDownloadImage
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142583310
+// @f4 0x142583310  bsplatform/BSModsManager.cpp:1140
 namespace ns_BSPlatform_BSModsManager_OnSubscribe {
 namespace BSPlatform
 {
@@ -2888,7 +2888,7 @@ void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long l
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnSubscribe
 
-// @f4 0x142583400
+// @f4 0x142583400  bsplatform/BSModsManager.cpp:1248
 namespace ns_BSPlatform_BSModsManager_OnUnsubscribe {
 namespace BSPlatform
 {
@@ -2959,7 +2959,7 @@ void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnUnsubscribe
 
-// @f4 0x1425834f0
+// @f4 0x1425834f0  bsplatform/BSModsManager.cpp:1356
 namespace ns_BSPlatform_BSModsManager_OnFollow {
 namespace BSPlatform
 {
@@ -3030,7 +3030,7 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFollow
 
-// @f4 0x1425835e0
+// @f4 0x1425835e0  bsplatform/BSModsManager.cpp:1464
 namespace ns_BSPlatform_BSModsManager_OnUnfollow {
 namespace BSPlatform
 {
@@ -3099,7 +3099,7 @@ void BSPlatform_BSModsManager_OnUnfollow(RequestManager* manager, RequestId aOpe
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnUnfollow
 
-// @f4 0x1425836d0
+// @f4 0x1425836d0  bsplatform/BSModsManager.cpp:1576
 namespace ns_BSPlatform_BSModsManager_OnRateContent {
 namespace BSPlatform
 {
@@ -3161,7 +3161,7 @@ void BSModsManager::OnRateContent(unsigned long long aOperationId, void* aVoid,
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnRateContent
 
-// @f4 0x1425837a0
+// @f4 0x1425837a0  bsplatform/BSModsManager.cpp:1679
 namespace ns_BSPlatform_BSModsManager_OnFlagContent {
 namespace BSPlatform
 {
@@ -3223,7 +3223,7 @@ void BSModsManager::OnFlagContent(unsigned long long aOperationId, void* aVoid,
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFlagContent
 
-// @f4 0x142583870
+// @f4 0x142583870  bsplatform/BSModsManager.cpp:1790
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSModsManager_OnGetAuthoredContentList {
 #define _VARIADIC_MAX 10   // the game's std::function has ten _Nil slots
@@ -4607,7 +4607,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4(voi
 }
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_Bind_1_BSModsManager_4
 
-// @f4 0x142593f00
+// @f4 0x142593f00  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_BSModsManager {
 template<class T,int Limit> class DynamicMemoryManagementPol {};
 template<class T,int Limit,template<class,int> class Policy> class BSStringT : public Policy<T,Limit> {
@@ -4672,7 +4672,7 @@ unsigned int BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator>::Add(BSPl
 
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_Add_BSModsManager
 
-// @f4 0x142593f90
+// @f4 0x142593f90  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcCreationInfo.h:88
 namespace ns_bnet_UgcCreationInfo_AddCategory {
 // src: reasoned names for the logging controls and string length routine
 extern "C"

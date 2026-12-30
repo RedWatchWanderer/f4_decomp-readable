@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x141be2060
+// @f4 0x141be2060  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:424
 struct NiPoint3
 {
     float x, y, z;

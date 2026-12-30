@@ -22,7 +22,7 @@
 #include "shared/FixedString.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404a2b30
+// @f4 0x1404a2b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -38,7 +38,7 @@ bool BGSCameraShot_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSCameraShot_lambda_3917b636_operator_call
 
-// @f4 0x1404a2b80
+// @f4 0x1404a2b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraShot_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -66,7 +66,7 @@ bool BGSCameraShot_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSCameraShot_lambda_4b841932_operator_call
 
-// @f4 0x1404a2bf0
+// @f4 0x1404a2bf0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -91,7 +91,7 @@ int BGSCameraShot_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x1404a2c50
+// @f4 0x1404a2c50  bsmain/Setting.h:728
 // BGSCameraShot_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -122,7 +122,7 @@ uint32_t Callback::BGSCameraShot_lambda_8070c6ed_operator_call(void* a_key, Item
     return 1;
 }
 
-// @f4 0x1404a2c90
+// @f4 0x1404a2c90  shared/tesforms/gameplay/BGSCameraShot.cpp:241
 namespace ns_BGSCameraShot_ctor {
 uint64_t TESForm_ctor();
 uint64_t TESModel_ctor(uint64_t);
@@ -157,7 +157,7 @@ uint64_t BGSCameraShot_ctor(uint64_t self)
 }
 }   // namespace ns_BGSCameraShot_ctor
 
-// @f4 0x1404a2d50
+// @f4 0x1404a2d50  shared/tesforms/gameplay/BGSCameraShot.cpp:253
 namespace ns_BGSCameraShot_dtor {
 uint64_t BGSCameraShotContext_ResetCamera(uint64_t);
 uint64_t TESCondition_dtor(uint64_t);
@@ -184,7 +184,7 @@ uint64_t BGSCameraShot_dtor(uint64_t self)
 }
 }   // namespace ns_BGSCameraShot_dtor
 
-// @f4 0x1404a2dd0
+// @f4 0x1404a2dd0  shared/tesforms/gameplay/BGSCameraShot.cpp:261
 namespace ns_BGSCameraShot_InitializeData {
 // Reset a record to its defaults; returns 0. src: reasoned name
 
@@ -212,7 +212,7 @@ int BGSCameraShot_InitializeData(BGSCameraShot* self)
 }
 }   // namespace ns_BGSCameraShot_InitializeData
 
-// @f4 0x1404a2e20
+// @f4 0x1404a2e20  shared/tesforms/gameplay/BGSCameraShot.cpp:283
 namespace ns_BGSCameraShot_ClearData {
 struct BGSCameraShot;
 
@@ -230,7 +230,7 @@ void BGSCameraShot_ClearData(BGSCameraShot* apArg1)
 }
 }   // namespace ns_BGSCameraShot_ClearData
 
-// @f4 0x1404a2e40
+// @f4 0x1404a2e40  shared/tesforms/gameplay/BGSCameraShot.cpp:339
 namespace ns_BGSCameraShot_InitItemImpl {
 class BGSCameraShot;
 extern "C" void TESCondition_InitItem(void* self, void* obj);
@@ -249,7 +249,7 @@ extern "C" void BGSCameraShot_InitItemImpl(BGSCameraShot* self)
 }
 }   // namespace ns_BGSCameraShot_InitItemImpl
 
-// @f4 0x1404a2e80
+// @f4 0x1404a2e80  shared/tesforms/gameplay/BGSCameraShot.cpp:291
 namespace ns_BGSCameraShot_Load {
 enum ChunkID
 {
@@ -521,7 +521,7 @@ bool BGSCameraShot::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSCameraShot_Load
 
-// @f4 0x1404a34c0
+// @f4 0x1404a34c0  shared/tesforms/gameplay/BGSCameraShot.cpp:926
 namespace ns_BGSCameraShot_IsInitialized {
 uint64_t BSFixedString_QLength(uint64_t);
 
@@ -547,7 +547,7 @@ bool BGSCameraShot_IsInitialized(uint64_t self)
 }
 }   // namespace ns_BGSCameraShot_IsInitialized
 
-// @f4 0x1404a3510
+// @f4 0x1404a3510  shared/tesforms/gameplay/BGSCameraShot.cpp:614
 namespace ns_BGSCameraShot_FreeCamera {
 extern void* BGSCameraShot_rContext;
 void BGSCameraShotContext_ResetCamera(void*);
@@ -558,7 +558,7 @@ void BGSCameraShot_FreeCamera()
 }
 }   // namespace ns_BGSCameraShot_FreeCamera
 
-// @f4 0x1404a38a0
+// @f4 0x1404a38a0  shared/tesforms/gameplay/BGSCameraShot.cpp:523
 namespace ns_BGSCameraShot_SetCameraTarget {
 struct NiPoint3 {
   float x, y, z;
@@ -696,7 +696,7 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
 }
 }   // namespace ns_BGSCameraShot_SetCameraTarget
 
-// @f4 0x1404a3c50
+// @f4 0x1404a3c50  shared/tesforms/gameplay/BGSCameraShot.cpp:573
 namespace ns_BGSCameraShot_SetCameraLocationRef {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -887,7 +887,7 @@ void BGSCameraShot::SetCameraLocationRef(TESObjectREFR *apRef) {
 }
 }   // namespace ns_BGSCameraShot_SetCameraLocationRef
 
-// @f4 0x1404a5480
+// @f4 0x1404a5480  shared/tesforms/gameplay/BGSCameraShot.cpp:377
 namespace ns_BGSCameraShot_GetLocationNode {
 extern "C" void* BGSCameraShot_rContext;
 struct Obj {
@@ -898,7 +898,7 @@ struct Obj {
 void* BGSCameraShot_GetLocationNode() { return ((Obj*)BGSCameraShot_rContext)->m_v; }
 }   // namespace ns_BGSCameraShot_GetLocationNode
 
-// @f4 0x1404a54a0
+// @f4 0x1404a54a0  shared/tesforms/gameplay/BGSCameraShot.cpp:378
 namespace ns_BGSCameraShot_GetTargetNode {
 extern "C" void* BGSCameraShot_rContext;
 struct Obj {
@@ -909,7 +909,7 @@ struct Obj {
 void* BGSCameraShot_GetTargetNode() { return ((Obj*)BGSCameraShot_rContext)->m_v; }
 }   // namespace ns_BGSCameraShot_GetTargetNode
 
-// @f4 0x1404a54c0
+// @f4 0x1404a54c0  shared/tesforms/gameplay/BGSCameraShot.cpp:379
 namespace ns_BGSCameraShot_GetAttackerRef {
 extern void *BGSCameraShot_rContext;
 
@@ -921,7 +921,7 @@ uint32_t *BGSCameraShot_GetAttackerRef(void *, uint32_t *destination) {
 }
 }   // namespace ns_BGSCameraShot_GetAttackerRef
 
-// @f4 0x1404a54e0
+// @f4 0x1404a54e0  shared/tesforms/gameplay/BGSCameraShot.cpp:380
 namespace ns_BGSCameraShot_GetImagespaceTarget {
 struct Singleton {
     uint8_t unk000[0x100];
@@ -937,14 +937,14 @@ void* BGSCameraShot_GetImagespaceTarget()
 }
 }   // namespace ns_BGSCameraShot_GetImagespaceTarget
 
-// @f4 0x1404a5500
+// @f4 0x1404a5500  shared/tesforms/gameplay/BGSCameraShot.cpp:351
 namespace ns_BGSCameraShot_QCurrentCameraPos {
 extern "C" void* BGSCameraShot_rContext;
 
 char* BGSCameraShot_QCurrentCameraPos() { return (char*)BGSCameraShot_rContext + 0x130; }
 }   // namespace ns_BGSCameraShot_QCurrentCameraPos
 
-// @f4 0x1404a5520
+// @f4 0x1404a5520  shared/tesforms/gameplay/BGSCameraShot.cpp:352
 namespace ns_BGSCameraShot_QCurrentLocationSpring {
 struct Settings
 {
@@ -961,7 +961,7 @@ float BGSCameraShot_QCurrentLocationSpring()
 }
 }   // namespace ns_BGSCameraShot_QCurrentLocationSpring
 
-// @f4 0x1404a5540
+// @f4 0x1404a5540  shared/tesforms/gameplay/BGSCameraShot.cpp:353
 namespace ns_BGSCameraShot_QCurrentLocationPitchSpring {
 struct Settings
 {
@@ -978,7 +978,7 @@ float BGSCameraShot_QCurrentLocationPitchSpring()
 }
 }   // namespace ns_BGSCameraShot_QCurrentLocationPitchSpring
 
-// @f4 0x1404a5560
+// @f4 0x1404a5560  shared/tesforms/gameplay/BGSCameraShot.cpp:354
 namespace ns_BGSCameraShot_QCurrentTargetSpring {
 struct Settings
 {
@@ -995,7 +995,7 @@ float BGSCameraShot_QCurrentTargetSpring()
 }
 }   // namespace ns_BGSCameraShot_QCurrentTargetSpring
 
-// @f4 0x1404a5580
+// @f4 0x1404a5580  shared/tesforms/gameplay/BGSCameraShot.cpp:355
 namespace ns_BGSCameraShot_QLocationRadiusAdjustment {
 extern unsigned __int64 BGSCameraShot_rContext;
 
@@ -1006,14 +1006,14 @@ unsigned __int64 BGSCameraShot_QLocationRadiusAdjustment()
 }
 }   // namespace ns_BGSCameraShot_QLocationRadiusAdjustment
 
-// @f4 0x1404a55a0
+// @f4 0x1404a55a0  shared/tesforms/gameplay/BGSCameraShot.cpp:356
 namespace ns_BGSCameraShot_QRotationOffset {
 extern "C" void* BGSCameraShot_rContext;
 
 char* BGSCameraShot_QRotationOffset() { return (char*)BGSCameraShot_rContext + 0x98; }
 }   // namespace ns_BGSCameraShot_QRotationOffset
 
-// @f4 0x1404a55c0
+// @f4 0x1404a55c0  shared/tesforms/gameplay/BGSCameraShot.cpp:360
 namespace ns_BGSCameraShot_ResetContext {
 extern void* BGSCameraShot_rContext;
 void BGSCameraShotContext_ResetContext(void*);
@@ -1024,7 +1024,7 @@ void BGSCameraShot_ResetContext()
 }
 }   // namespace ns_BGSCameraShot_ResetContext
 
-// @f4 0x1404a55e0
+// @f4 0x1404a55e0  shared/tesforms/gameplay/BGSCameraShot.cpp:366
 namespace ns_BGSCameraShot_ResetPath {
 struct State {
     uint8_t unk000[0x120];
@@ -1040,7 +1040,7 @@ void BGSCameraShot_ResetPath() {
 }
 }   // namespace ns_BGSCameraShot_ResetPath
 
-// @f4 0x1404a5600
+// @f4 0x1404a5600  shared/tesforms/gameplay/BGSCameraShot.cpp:372
 namespace ns_BGSCameraShot_SetEnableFOVChange {
 struct Type;
 
@@ -1059,10 +1059,10 @@ void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
-// @f4 0x1404a5620
+// @f4 0x1404a5620  game/ai/AIProcess.h:1380
 void* BGSCameraShot_lambda_26123e6f_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1404a5630
+// @f4 0x1404a5630  game/ai/AIProcess.h:1380
 namespace ns_BGSCameraShot_lambda_26123e6f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1075,7 +1075,7 @@ int BGSCameraShot_lambda_26123e6f_operator_call(Target** slot)
 }
 }   // namespace ns_BGSCameraShot_lambda_26123e6f_operator_call
 
-// @f4 0x1404a5660
+// @f4 0x1404a5660  game/ai/AIProcess.h:1395
 namespace ns_BGSCameraShot_lambda_fdb409ff_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1088,7 +1088,7 @@ int BGSCameraShot_lambda_fdb409ff_operator_call(Target** slot)
 }
 }   // namespace ns_BGSCameraShot_lambda_fdb409ff_operator_call
 
-// @f4 0x1404a5690
+// @f4 0x1404a5690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_fa8bd4ef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1104,7 +1104,7 @@ bool BGSCameraShot_lambda_fa8bd4ef_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSCameraShot_lambda_fa8bd4ef_operator_call
 
-// @f4 0x1404a5710
+// @f4 0x1404a5710  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1118,7 +1118,7 @@ bool BGSCameraShot_lambda_347c94d0_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x1404a57c0
+// @f4 0x1404a57c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraShot_lambda_72323da0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1130,7 +1130,7 @@ bool BGSCameraShot_lambda_72323da0_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSCameraShot_lambda_72323da0_operator_call
 
-// @f4 0x1404a57e0
+// @f4 0x1404a57e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraShot_lambda_72323da0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1144,7 +1144,7 @@ bool BGSCameraShot_lambda_72323da0_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSCameraShot_lambda_72323da0_helper_func_cdecl
 
-// @f4 0x1404a5830
+// @f4 0x1404a5830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraShot_lambda_91bea0c6_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1172,7 +1172,7 @@ bool BGSCameraShot_lambda_91bea0c6_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSCameraShot_lambda_91bea0c6_operator_call
 
-// @f4 0x1404a5880
+// @f4 0x1404a5880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCameraShot_lambda_91bea0c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1192,7 +1192,7 @@ bool BGSCameraShot_lambda_91bea0c6_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSCameraShot_lambda_91bea0c6_helper_func_cdecl
 
-// @f4 0x1404a5900
+// @f4 0x1404a5900  game/ai/AIProcess.h:1441
 namespace ns_BGSCameraShot_lambda_570142b3_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -1208,7 +1208,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSCameraShot_lambda_570142b3_operator_call
 
-// @f4 0x1404a5940
+// @f4 0x1404a5940  game/ai/AIProcess.h:1453
 namespace ns_BGSCameraShot_lambda_4f41edb0_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1220,7 +1220,7 @@ int BGSCameraShot_lambda_4f41edb0_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSCameraShot_lambda_4f41edb0_operator_call
 
-// @f4 0x1404a5980
+// @f4 0x1404a5980  game/ai/AIProcess.h:1441
 namespace ns_BGSCameraShot_lambda_4fa4cba8_operator_call {
 struct Target;
 
@@ -1241,7 +1241,7 @@ int BGSCameraShot_lambda_4fa4cba8_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_BGSCameraShot_lambda_4fa4cba8_operator_call
 
-// @f4 0x1404a5aa0
+// @f4 0x1404a5aa0  shared/animation/IAnimationGraphManagerHolder.h:98
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAABBFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor, then drops the reference (deleting the result at zero).
 // src: reasoned (the shape of a smart pointer local; name unknown)
@@ -1278,7 +1278,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
     }
 }
 
-// @f4 0x1404a5af0
+// @f4 0x1404a5af0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_ctor {
 class BGSCameraShot;
 
@@ -1304,7 +1304,7 @@ ConcreteFormFactory<BGSCameraShot, 99>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraShot_99_ctor
 
-// @f4 0x1404a5bd0
+// @f4 0x1404a5bd0  shared/tesforms/gameplay/BGSCameraShot.cpp:75
 namespace ns_BGSCameraShotContext_ctor {
 // SkyLightingState constructor (initializes color blend pairs, object pointers, handles, effect name, and resets state) // src: reasoned
 
@@ -1426,7 +1426,7 @@ BGSCameraShotContext* BGSCameraShotContext::BGSCameraShotContext_ctor() {
 }
 }   // namespace ns_BGSCameraShotContext_ctor
 
-// @f4 0x1404a5e90
+// @f4 0x1404a5e90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_dtor {
 class BGSCameraShot;
 
@@ -1571,7 +1571,7 @@ BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned 
 }
 }   // namespace ns_BGSCameraShot_scalar_deleting_dtor
 
-// @f4 0x1404a6160
+// @f4 0x1404a6160  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_Create {
 class MemoryManager;
 class BGSCameraShot;
@@ -1610,7 +1610,7 @@ BGSCameraShot* ConcreteFormFactory<BGSCameraShot, static_cast<ENUM_FORM_ID>(99)>
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraShot_99_Create
 
-// @f4 0x1404a6200
+// @f4 0x1404a6200  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1622,7 +1622,7 @@ ENUM_FORM_ID GetBGSCameraShotFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraShot_99_GetFormID
 
-// @f4 0x1404a6210
+// @f4 0x1404a6210  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1634,7 +1634,7 @@ void* ConcreteFormFactory_BGSCameraShot_99_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraShot_99_GetFormName
 
-// @f4 0x1404a6220
+// @f4 0x1404a6220  shared/tesforms/gameplay/BGSCameraShot.h:191
 namespace ns_BGSCameraShot_GetKeepLocationSpring {
 struct BGSCameraShot
 {
@@ -1652,7 +1652,7 @@ uint32_t BGSCameraShot::BGSCameraShot_GetKeepLocationSpring() const
 }
 }   // namespace ns_BGSCameraShot_GetKeepLocationSpring
 
-// @f4 0x1404a6230
+// @f4 0x1404a6230  shared/tesforms/gameplay/BGSCameraShot.h:193
 namespace ns_BGSCameraShot_GetKeepTargetSpring {
 struct BGSCameraShot
 {
@@ -1670,7 +1670,7 @@ uint32_t BGSCameraShot::BGSCameraShot_GetKeepTargetSpring() const
 }
 }   // namespace ns_BGSCameraShot_GetKeepTargetSpring
 
-// @f4 0x1404a6240
+// @f4 0x1404a6240  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1682,7 +1682,7 @@ OBJECT_CATEGORY_TYPE GetBGSCameraShotFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectCategory
 
-// @f4 0x1404a6250
+// @f4 0x1404a6250  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1694,7 +1694,7 @@ void* ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectName
 
-// @f4 0x1404a6260
+// @f4 0x1404a6260  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1706,7 +1706,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectType
 
-// @f4 0x1404a6270
+// @f4 0x1404a6270  shared/tesforms/gameplay/BGSCameraShot.h:166
 namespace ns_BGSCameraShot_GetPosFollowsTarget {
 struct BGSCameraShot
 {
@@ -1827,7 +1827,7 @@ bool BGSCameraShot::GetPosFollowsTarget() const
 }
 }   // namespace ns_BGSCameraShot_GetPosFollowsTarget
 
-// @f4 0x1404a6280
+// @f4 0x1404a6280  gamebryo/corelibs/nianimation/NiTransformData.inl:25
 // src: reasoned name
 struct Entry {
     char unknown000[0x10];
@@ -1851,7 +1851,7 @@ void* Entry::NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uin
     return data;
 }
 
-// @f4 0x1404a62a0
+// @f4 0x1404a62a0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:86
 uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
@@ -1871,7 +1871,7 @@ uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, u
     return value1;
 }
 
-// @f4 0x1404a62d0
+// @f4 0x1404a62d0  shared/tesforms/gameplay/BGSCameraShot.h:170
 class Unk4A62D0 {
 public:
     unsigned char BGSCameraShot_GetRotFollowsTarget();
@@ -1911,7 +1911,7 @@ unsigned char Unk4A62D0::BGSCameraShot_GetRotFollowsTarget()
     return (unk6C & 2) != 0;
 }
 
-// @f4 0x1404a62e0
+// @f4 0x1404a62e0  shared/tesforms/gameplay/BGSCameraShot.h:186
 struct BGSCameraShot
 {
     unsigned __int64 unk00;
@@ -1937,13 +1937,13 @@ unsigned char BGSCameraShot::GetStartAtTimeZero() const
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x1404a62f0
+// @f4 0x1404a62f0  shared/tesforms/gameplay/BGSCameraShot.h:203
 float BGSCameraShot_GetTargetPercentBetweenActors(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x84);
 }
 
-// @f4 0x1404a6300
+// @f4 0x1404a6300  bsmain/bsspring.h:50
 struct Vector
 {
     float x, y, z;
@@ -1957,7 +1957,7 @@ void InitializeUnitZ(Vector* value)
     value->z = 1.0f;
 }
 
-// @f4 0x1404a6310
+// @f4 0x1404a6310  bsmain/bsspring.h:71
 namespace ns_BSSpring_SpringState_NiPoint3_Reset {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -1990,7 +1990,7 @@ void BSSpring_SpringState_NiPoint3_Reset(Vector3Pair* pair)
 }
 }   // namespace ns_BSSpring_SpringState_NiPoint3_Reset
 
-// @f4 0x1404a6370
+// @f4 0x1404a6370  shared/tesforms/gameplay/BGSCameraShot.cpp:81
 namespace ns_BGSCameraShotContext_ResetCamera {
 struct NiPoint3 {
   float x, y, z;
@@ -2086,7 +2086,7 @@ void BGSCameraShotContext::ResetCamera() {
 }
 }   // namespace ns_BGSCameraShotContext_ResetCamera
 
-// @f4 0x1404a65b0
+// @f4 0x1404a65b0  shared/tesforms/gameplay/BGSCameraShot.cpp:112
 namespace ns_BGSCameraShotContext_ResetContext {
 struct Vector3
 {
@@ -2171,7 +2171,7 @@ void BGSCameraShotContext::ResetContext()
 }
 }   // namespace ns_BGSCameraShotContext_ResetContext
 
-// @f4 0x1404a67f0
+// @f4 0x1404a67f0  gamebryo/corelibs/nimain/NiAVObject.inl:298
 namespace ns_NiAVObject_SetWorldRotate {
 struct NiPoint4 // src: PDB 1.10.155
 {
@@ -2235,7 +2235,7 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 }
 }   // namespace ns_NiAVObject_SetWorldRotate
 
-// @f4 0x1404a6880
+// @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* src) {
     dest[40] = src[0];
@@ -2243,7 +2243,7 @@ void CopyDword0ToA0And4ToA4And8ToA8(uint32_t* dest, const uint32_t* src) {
     dest[42] = src[2];
 }
 
-// @f4 0x1429cf6b0
+// @f4 0x1429cf6b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot();
@@ -2263,7 +2263,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCam
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot
 
-// @f4 0x1429cf6e0
+// @f4 0x1429cf6e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2272,7 +2272,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429cf6f0
+// @f4 0x1429cf6f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2282,7 +2282,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot);
 }
 
-// @f4 0x1429cf700
+// @f4 0x1429cf700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2296,7 +2296,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot
 
-// @f4 0x1429cf710
+// @f4 0x1429cf710  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2310,7 +2310,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot
 
-// @f4 0x1429cf720
+// @f4 0x1429cf720  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2324,7 +2324,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot
 
-// @f4 0x1429cf730
+// @f4 0x1429cf730  shared/tesforms/gameplay/BGSCameraShot.cpp:160
 namespace ns_init_CamShotContext {
 void BGSCameraShotContext_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -2339,7 +2339,7 @@ void init_CamShotContext() {
 }
 }   // namespace ns_init_CamShotContext
 
-// @f4 0x1429cf750
+// @f4 0x1429cf750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSCameraShot {
 extern float DEG_1_BGSCameraShot;
 extern float real_41700000;
@@ -2351,7 +2351,7 @@ void init_DEG_15_BGSCameraShot()
 }
 }   // namespace ns_init_DEG_15_BGSCameraShot
 
-// @f4 0x1429cf770
+// @f4 0x1429cf770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSCameraShot {
 extern float DEG_TO_RAD_BGSCameraShot;
 extern float DEG_1_BGSCameraShot;
@@ -2362,7 +2362,7 @@ void init_DEG_1_BGSCameraShot()
 }
 }   // namespace ns_init_DEG_1_BGSCameraShot
 
-// @f4 0x1429cf790
+// @f4 0x1429cf790  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSCameraShot[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2371,7 +2371,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCameraShot()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCameraShot, 0);
 }
 
-// @f4 0x1429cf800
+// @f4 0x1429cf800  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot {
 extern float fHk2BSScaleSC_BGSCameraShot;
 extern float fBS2HkScaleSC_BGSCameraShot;
@@ -2383,7 +2383,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSCameraShot()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot
 
-// @f4 0x1429cfac0
+// @f4 0x1429cfac0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCameraShot {
 extern float DEG_15_BGSCameraShot;
 extern float fMaxAngleToConsiderForwardC_BGSCameraShot;
@@ -2394,7 +2394,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCameraShot()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSCameraShot
 
-// @f4 0x1429cfae0
+// @f4 0x1429cfae0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSCameraShot {
 extern float DEG_15_BGSCameraShot;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSCameraShot;
@@ -2405,7 +2405,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSCameraShot
 
-// @f4 0x1429cfb00
+// @f4 0x1429cfb00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSCameraShot {
 extern float DEG_1_BGSCameraShot;
 extern float fSmallAngleS_BGSCameraShot;
@@ -2416,7 +2416,7 @@ void init_Movement_Constants_fSmallAngleS_BGSCameraShot()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSCameraShot
 
-// @f4 0x1429cfb20
+// @f4 0x1429cfb20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSCameraShot {
 extern float DEG_1_BGSCameraShot;
 extern float fSmallAngleSpeedS_BGSCameraShot;
@@ -2427,7 +2427,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSCameraShot()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSCameraShot
 
-// @f4 0x1429cfb40
+// @f4 0x1429cfb40  shared/tesforms/gameplay/BGSCameraShot.cpp:157
 namespace ns_init_sCameraShotFactory {
 extern void* sCameraShotFactory;
 extern void* ConcreteObjectFormFactory_BGSCameraShot_99_43_6_vftable[];
@@ -2443,7 +2443,7 @@ void init_sCameraShotFactory()
 }
 }   // namespace ns_init_sCameraShotFactory
 
-// @f4 0x1429cfb70
+// @f4 0x1429cfb70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSCameraShot {
 extern "C" float fBS2HkScaleSC_BGSCameraShot;
 extern "C" float vBS2HkScaleSC_BGSCameraShot;
@@ -2460,7 +2460,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSCameraShot()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSCameraShot
 
-// @f4 0x1429cfba0
+// @f4 0x1429cfba0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSCameraShot {
 extern "C" float fHk2BSScaleSC_BGSCameraShot;
 extern "C" float vHk2BSScaleSC_BGSCameraShot;

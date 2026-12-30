@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Log in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142129e50
+// @f4 0x142129e50  Scaleform/gfx/GFx_Log.cpp:96
 namespace Scaleform {
 
 namespace Render {

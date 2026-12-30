@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1422931a0
+// @f4 0x1422931a0  Scaleform/gfx/GFx_TextField.cpp:1347
 namespace ns_Scaleform_GFx_TextField_GetBounds {
 namespace Scaleform {
 namespace Render {
@@ -69,7 +69,7 @@ Render::Rect<float> TextField::GetBounds(const Render::Matrix2x4<float>& t) cons
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetBounds
 
-// @f4 0x142293470
+// @f4 0x142293470  Scaleform/gfx/GFx_TextField.cpp:1805
 namespace ns_Scaleform_GFx_TextField_GetCursorBounds {
 namespace Scaleform {
 namespace Render {
@@ -168,7 +168,7 @@ Scaleform::Render::RectF Scaleform::GFx::TextField::GetCursorBounds(
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetCursorBounds
 
-// @f4 0x142294380
+// @f4 0x142294380  Scaleform/gfx/GFx_TextField.cpp:804
 namespace ns_Scaleform_GFx_TextField_GetPosition {
 namespace Scaleform {
 template <class T> class Ptr;
@@ -347,7 +347,7 @@ void TextField::GetPosition(Value::DisplayInfo* pinfo)
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetPosition
 
-// @f4 0x142294a00
+// @f4 0x142294a00  Scaleform/gfx/GFx_TextField.cpp:856
 namespace ns_Scaleform_GFx_TextField_GetTopMostMouseEntity {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::GetTopMostMouseEntity
 // src: PC_PDB_2019 0x142294a00
@@ -742,7 +742,7 @@ DisplayObjectBase::TopMostResult TextField::GetTopMostMouseEntity(const Render::
 }}
 }   // namespace ns_Scaleform_GFx_TextField_GetTopMostMouseEntity
 
-// @f4 0x1422950b0
+// @f4 0x1422950b0  Scaleform/gfx/GFx_TextField.cpp:2347
 namespace ns_Scaleform_GFx_TextField_GetX {
 // src: PC_PDB_2019 0x1422950b0
 extern __m128 xmm_0000000000000000000000003f800000; // identity row 0
@@ -805,7 +805,7 @@ double TextField::GetX() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetX
 
-// @f4 0x142295150
+// @f4 0x142295150  Scaleform/gfx/GFx_TextField.cpp:2354
 namespace ns_Scaleform_GFx_TextField_GetY {
 // src: PC_PDB_2019 0x142295150
 extern __m128 xmm_0000000000000000000000003f800000; // identity row 0
@@ -868,7 +868,7 @@ double TextField::GetY() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetY
 
-// @f4 0x142295a80
+// @f4 0x142295a80  Scaleform/gfx/GFx_TextField.cpp:957
 namespace ns_Scaleform_GFx_TextField_IsUrlUnderMouseCursor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1882,7 +1882,7 @@ bool TextField::IsUrlUnderMouseCursor(unsigned mouseIndex, Render::PointF* pPnt,
 }}
 }   // namespace ns_Scaleform_GFx_TextField_IsUrlUnderMouseCursor
 
-// @f4 0x142295d90
+// @f4 0x142295d90  Scaleform/gfx/GFx_TextField.cpp:1435
 namespace ns_Scaleform_GFx_TextField_OnEventLoad {
 // Matrix2x4<float> identity rows (unbound constants)
 extern const __m128 xmm_0000000000000000000000003f800000;
@@ -2039,7 +2039,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnEventLoad
 
-// @f4 0x142298620
+// @f4 0x142298620  Scaleform/gfx/GFx_TextField.cpp:2370
 namespace ns_Scaleform_GFx_TextField_SetHeight {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::SetHeight
 // src: PC_PDB_2019 0x142298620
@@ -2108,7 +2108,7 @@ void TextField::SetHeight(Double height)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetHeight
 
-// @f4 0x142299830
+// @f4 0x142299830  Scaleform/gfx/GFx_TextField.cpp:2443
 namespace ns_Scaleform_GFx_TextField_SetText {
 // Scaleform stand-in declarations (not in include/ yet). Layouts match PC_PDB_2019
 // and the Scaleform::MemoryHeapPT vftable at 0x142eb9a40.
@@ -2234,7 +2234,7 @@ void TextField::SetText(const wchar_t* pnewText, bool reqHtml)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetText
 
-// @f4 0x14229a360
+// @f4 0x14229a360  Scaleform/gfx/GFx_TextField.cpp:2361
 namespace ns_Scaleform_GFx_TextField_SetWidth {
 namespace Scaleform {
 
@@ -2319,7 +2319,7 @@ void TextField::SetWidth(double width)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetWidth
 
-// @f4 0x14229ac60
+// @f4 0x14229ac60  Scaleform/gfx/GFx_TextField.cpp:456
 namespace ns_Scaleform_GFx_TextField_UpdateTransform3D {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

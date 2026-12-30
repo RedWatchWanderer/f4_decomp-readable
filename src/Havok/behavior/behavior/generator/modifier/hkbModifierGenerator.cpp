@@ -15,7 +15,7 @@
 #include "fields/hkbModifierGenerator.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141eef6c0
+// @f4 0x141eef6c0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:31
 namespace ns_hkbModifierGenerator_ctor_hkbModifier {
 class hkbGenerator;
 class hkbModifier;
@@ -77,7 +77,7 @@ void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbMod
 }
 }   // namespace ns_hkbModifierGenerator_ctor_hkbModifier
 
-// @f4 0x141eef790
+// @f4 0x141eef790  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:41
 namespace ns_hkbModifierGenerator_ctor_2 {
 
 class hkbNode_ctor_
@@ -130,7 +130,7 @@ hkbModifierGenerator::hkbModifierGenerator(const hkbModifierGenerator& modGen) t
 }
 }   // namespace ns_hkbModifierGenerator_ctor_2
 
-// @f4 0x141eef870
+// @f4 0x141eef870  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:64
 namespace ns_hkbModifierGenerator_dtor {
 struct hkbModifierGenerator;
 
@@ -181,7 +181,7 @@ void hkbModifierGenerator_dtor(hkbModifierGenerator* apArg1)
 }
 }   // namespace ns_hkbModifierGenerator_dtor
 
-// @f4 0x141eef940
+// @f4 0x141eef940  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:68
 namespace ns_hkbModifierGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -229,7 +229,7 @@ void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace ns_hkbModifierGenerator_getChildren
 
-// @f4 0x141eefb00
+// @f4 0x141eefb00  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:99
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -245,7 +245,7 @@ uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t er
   return 1;
 }
 
-// @f4 0x141eefb60
+// @f4 0x141eefb60  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:116
 namespace ns_hkbModifierGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -266,7 +266,7 @@ void hkbModifierGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbModifierGenerator_cloneNode
 
-// @f4 0x141eefbb0
+// @f4 0x141eefbb0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:129
 namespace ns_hkbModifierGenerator_generate {
 extern "C" unsigned int hkMonitorStream_m_instance;
 extern "C" char str_Et[];
@@ -376,7 +376,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
 }
 }   // namespace ns_hkbModifierGenerator_generate
 
-// @f4 0x141eefd70
+// @f4 0x141eefd70  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:158
 namespace ns_hkbModifierGenerator_updateSync {
 struct hkbContext;
 struct hkbCharacter;
@@ -545,7 +545,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
 }
 }   // namespace ns_hkbModifierGenerator_updateSync
 
-// @f4 0x141eefea0
+// @f4 0x141eefea0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:183
 namespace ns_hkbModifierGenerator_computePartitionInfo {
 struct Object;
 struct hkbModifierGenerator;
@@ -714,14 +714,14 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
 }
 }   // namespace ns_hkbModifierGenerator_computePartitionInfo
 
-// @f4 0x141eeff90
+// @f4 0x141eeff90  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:121
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbModifierGenerator_canRecycleOutput()
 {
     return true;
 }
 
-// @f4 0x141eeffa0
+// @f4 0x141eeffa0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:206
 namespace ns_hkbModifierGenerator_setModifier {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -762,7 +762,7 @@ void hkbModifierGenerator::setModifier(hkbModifier* mod)
 }
 }   // namespace ns_hkbModifierGenerator_setModifier
 
-// @f4 0x141ef0030
+// @f4 0x141ef0030  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:211
 namespace ns_hkbModifierGenerator_setGenerator {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -804,7 +804,7 @@ void hkbModifierGenerator::setGenerator(hkbGenerator* gen)
 }
 }   // namespace ns_hkbModifierGenerator_setGenerator
 
-// @f4 0x141ef00c0
+// @f4 0x141ef00c0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:51
 
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* object);
 extern "C" void hkbGeneratorPartitionInfo_ctor(void* object);
@@ -836,7 +836,7 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
     m_flags |= 1;
 }
 
-// @f4 0x141ef01b0
+// @f4 0x141ef01b0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.h:25
 namespace ns_hkbModifierGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -866,7 +866,7 @@ void hkbModifierGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbModifierGenerator_operator_new
 
-// @f4 0x141ef01e0
+// @f4 0x141ef01e0  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -881,7 +881,7 @@ void hkbModifierGenerator_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ef0230
+// @f4 0x141ef0230  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbModifierGenerator {
 
 class Obj : public hkReferencedObject {};

@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14031c270
+// @f4 0x14031c270  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_ctor {
 // The constructor of ConcreteObjectFormFactory<TESLevCharacter, 46, 14, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 46 (0x2e); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -80,7 +80,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESLevCharacte
 template void ConcreteFormFactory<TESLevCharacter, 46>::ConcreteObjectFormFactory_TESLevCharacter_46_14_0_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_dtor
 
-// @f4 0x14031c4a0
+// @f4 0x14031c4a0  shared/formcomponents/TESLeveledList.h:333
 // src: the import's mangled name
 class MemoryManager
 {

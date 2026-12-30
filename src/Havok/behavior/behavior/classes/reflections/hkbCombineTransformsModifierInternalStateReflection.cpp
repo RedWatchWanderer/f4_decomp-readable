@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de0d50
+// @f4 0x141de0d50  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbCombineTransformsModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbCombineTransformsModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCombineTransformsModifierInternalState
 
-// @f4 0x141de0d70
+// @f4 0x141de0d70  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbCombineTransformsModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbCombineTransformsModifierInternalState(hkbCombineTran
 }
 }   // namespace ns_cleanupLoadedObjecthkbCombineTransformsModifierInternalState
 
-// @f4 0x141de0d80
+// @f4 0x141de0d80  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:77
 namespace ns_getVtablehkbCombineTransformsModifierInternalState {
 extern unsigned char hkbCombineTransformsModifierInternalState_vftable[];
 
@@ -50,7 +50,7 @@ void* getVtablehkbCombineTransformsModifierInternalState()
 }
 }   // namespace ns_getVtablehkbCombineTransformsModifierInternalState
 
-// @f4 0x141de0d90
+// @f4 0x141de0d90  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.h:29
 namespace ns_hkbCombineTransformsModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbCombineTransformsModifierInternalState;
 
@@ -86,14 +86,14 @@ void* hkbCombineTransformsModifierInternalState_dtor(hkbCombineTransformsModifie
 }
 }   // namespace ns_hkbCombineTransformsModifierInternalState_dtor
 
-// @f4 0x141de0db0
+// @f4 0x141de0db0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.h:24
 // src: PC_PDB_2019 0x141de0db0  static void* hkbCombineTransformsModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbCombineTransformsModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141de0dc0
+// @f4 0x141de0dc0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -137,7 +137,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbCombineTransformsModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afa6b0
+// @f4 0x142afa6b0  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:57
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -159,7 +159,7 @@ void init_hkbCombineTransformsModifierInternalStateClass() {
         &hkReferencedObjectClass_2, 0x30, 0, 0, 0, 0, &hkbCombineTransformsModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afa720
+// @f4 0x142afa720  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierInternalStateReflection.cpp:99
 namespace ns_init_hkbCombineTransformsModifierInternalStateTypeInfo {
 extern const char* hkbCombineTransformsModifierInternalStateTypeInfo;
 extern const char* hkbCombineTransformsModifierInternalStateTypeInfo_m_scopedName;

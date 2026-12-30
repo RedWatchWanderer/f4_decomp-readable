@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418bc250
+// @f4 0x1418bc250  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:271
 namespace ns_hkbGeneratorSyncInfo_findNextSyncPoint {
 class hkbGeneratorSyncInfo {
 public:
@@ -60,7 +60,7 @@ void hkbGeneratorSyncInfo::findNextSyncPoint(hkReal startTime, const int *syncPo
 }
 }   // namespace ns_hkbGeneratorSyncInfo_findNextSyncPoint
 
-// @f4 0x1418bc3a0
+// @f4 0x1418bc3a0  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:312
 namespace ns_hkbGeneratorSyncInfo_findPreviousSyncPoint {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -120,7 +120,7 @@ void hkbGeneratorSyncInfo::findPreviousSyncPoint(float startTime, const int* syn
 }
 }   // namespace ns_hkbGeneratorSyncInfo_findPreviousSyncPoint
 
-// @f4 0x1418bc4e0
+// @f4 0x1418bc4e0  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:359
 namespace ns_hkbReferencedGeneratorSyncInfo_ctor_hkbGeneratorSyncInfo {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

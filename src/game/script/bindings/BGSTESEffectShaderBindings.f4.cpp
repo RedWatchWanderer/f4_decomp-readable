@@ -18,7 +18,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413e9230
+// @f4 0x1413e9230  game/script/bindings/BGSTESEffectShaderBindings.cpp:76
 namespace ns_GameScript_BindTESEffectShaderToScript {
 typedef uint64_t vfunc_t(...);
 
@@ -72,7 +72,7 @@ void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
 }
 }   // namespace ns_GameScript_BindTESEffectShaderToScript
 
-// @f4 0x1413e95b0
+// @f4 0x1413e95b0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413e95b0
 
@@ -341,7 +341,7 @@ template NativeFunction1<TESEffectShader, void, TESObjectREFR*>::NativeFunction1
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor
 
-// @f4 0x1413e96b0
+// @f4 0x1413e96b0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor {
 // src: PC_PDB_2019 0x1413e96b0
 

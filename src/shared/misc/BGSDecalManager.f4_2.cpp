@@ -9,7 +9,7 @@
 #include "shared/NiTObjectArray.h"
 #include "types/NiNode.h"
 
-// @f4 0x140182000
+// @f4 0x140182000  shared/misc/BGSDecalManager.cpp:1725
 namespace ns_BGSDecalManager_SaveAllDecals {
 class BGSSaveGameBuffer;
 extern unsigned int BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveGameBuffer *self);

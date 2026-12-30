@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 
-// @f4 0x14254ddb0
+// @f4 0x14254ddb0  bspathfinding/MovementStateTweener.cpp:176
 __declspec(align(16)) struct NiPoint3A
 {
     float x;

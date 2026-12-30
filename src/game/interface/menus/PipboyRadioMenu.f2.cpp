@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/PipboyRadioController.h"
 
-// @f4 0x140b9b250
+// @f4 0x140b9b250  game/interface/menus/PipboyRadioMenu.cpp:70
 extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope {

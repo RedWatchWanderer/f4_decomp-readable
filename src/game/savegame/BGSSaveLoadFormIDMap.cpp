@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/TESDataHandler.h"
 
-// @f4 0x140cdaf60
+// @f4 0x140cdaf60  game/savegame/BGSSaveLoadFormIDMap.cpp:17
 namespace ns_BGSSaveLoadFormIDMap_ctor {
 extern uint8_t BSTScatterTableKernel_deadbeef[];
 
@@ -58,7 +58,7 @@ BGSSaveLoadFormIDMap* BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_ctor()
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_ctor
 
-// @f4 0x140cdafb0
+// @f4 0x140cdafb0  game/savegame/BGSSaveLoadFormIDMap.cpp:22
 // src: reasoned name
 struct First {
     char unknown000[1];
@@ -88,7 +88,7 @@ void Owner::BGSSaveLoadFormIDMap_dtor()
     BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&first);
 }
 
-// @f4 0x140cdafe0
+// @f4 0x140cdafe0  game/savegame/BGSSaveLoadFormIDMap.cpp:36
 namespace ns_BGSSaveLoadFormIDMap_Clear {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -197,7 +197,7 @@ void BGSSaveLoadFormIDMap::Clear()
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Clear
 
-// @f4 0x140cdb110
+// @f4 0x140cdb110  game/savegame/BGSSaveLoadFormIDMap.cpp:31
 extern "C" void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(void* self, void* fn, uint8_t flag);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(void);
 
@@ -208,7 +208,7 @@ extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
     BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, flag);
 }
 
-// @f4 0x140cdb160
+// @f4 0x140cdb160  game/savegame/BGSSaveLoadFormIDMap.cpp:46
 namespace ns_BGSSaveLoadFormIDMap_AddFormID {
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned aiFormID);
@@ -378,7 +378,7 @@ unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_AddFormID
 
-// @f4 0x140cdb310
+// @f4 0x140cdb310  game/savegame/BGSSaveLoadFormIDMap.cpp:67
 namespace ns_BGSSaveLoadFormIDMap_GetFormID {
 struct BGSSaveLoadFormIDMap;
 
@@ -470,7 +470,7 @@ unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int aiFormIDIndex)
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_GetFormID
 
-// @f4 0x140cdb3e0
+// @f4 0x140cdb3e0  game/savegame/BGSSaveLoadFormIDMap.cpp:96
 namespace ns_BGSSaveLoadFormIDMap_Save {
 struct DataHandler;
 struct SaveWriter;
@@ -559,7 +559,7 @@ void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* apFile) const
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Save
 
-// @f4 0x140cdb4d0
+// @f4 0x140cdb4d0  game/savegame/BGSSaveLoadFormIDMap.cpp:111
 namespace ns_BGSSaveLoadFormIDMap_Load {
 struct Stream;
 
@@ -625,7 +625,7 @@ void BGSSaveLoadFormIDMap::Load(Stream* apFile)
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Load
 
-// @f4 0x140cdb6b0
+// @f4 0x140cdb6b0  game/savegame/BGSSaveLoadFormIDMap.cpp:142
 namespace ns_BGSSaveLoadFormIDMap_Swap {
 // src: PC_PDB_2019 0x140cdb6b0
 
@@ -675,7 +675,7 @@ void BGSSaveLoadFormIDMap::Swap(BGSSaveLoadFormIDMap& arRhs) {
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Swap
 
-// @f4 0x140cdb790
+// @f4 0x140cdb790  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -683,7 +683,7 @@ unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, cons
     return self;
 }
 
-// @f4 0x140cdb7a0
+// @f4 0x140cdb7a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -696,7 +696,7 @@ bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call
 
-// @f4 0x140cdb830
+// @f4 0x140cdb830  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -707,7 +707,7 @@ bool BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140cdb850
+// @f4 0x140cdb850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -719,7 +719,7 @@ bool BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_lambda_06bb739e_helper_func_cdecl
 
-// @f4 0x142a9c350
+// @f4 0x142a9c350  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadFormIDMap();
 void atexit_atonexit(void (*cleanup)());
 

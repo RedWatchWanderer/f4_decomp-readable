@@ -4,7 +4,7 @@
 #include <new>
 #include "BSIntrusiveRefCounted.h"
 
-// @f4 0x1406a8150
+// @f4 0x1406a8150  shared/ai/BGSNamedPackageData.cpp:740
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

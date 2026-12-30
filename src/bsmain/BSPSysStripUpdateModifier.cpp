@@ -13,7 +13,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141cfd590
+// @f4 0x141cfd590  bsmain/BSPSysStripUpdateModifier.cpp:94
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -57,7 +57,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     return obj;
 }
 
-// @f4 0x141cfd670
+// @f4 0x141cfd670  bsmain/BSPSysStripUpdateModifier.cpp:107
 uint64_t NiPSysModifier_LoadBinary();
 class DispatchInterface_33 {
 public:
@@ -79,7 +79,7 @@ uint64_t BSPSysStripUpdateModifier_LoadBinary(uint64_t self, uint64_t kStream)
     return callResult2;
 }
 
-// @f4 0x141cfd6c0
+// @f4 0x141cfd6c0  bsmain/BSPSysStripUpdateModifier.cpp:116
 void NiPSysModifier_LinkObject();
 
 void BSPSysStripUpdateModifier_LinkObject(void)
@@ -88,7 +88,7 @@ void BSPSysStripUpdateModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfd6d0
+// @f4 0x141cfd6d0  bsmain/BSPSysStripUpdateModifier.cpp:121
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysStripUpdateModifier_RegisterStreamables(void)
@@ -97,7 +97,7 @@ void BSPSysStripUpdateModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cfd6e0
+// @f4 0x141cfd6e0  bsmain/BSPSysStripUpdateModifier.cpp:126
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -134,7 +134,7 @@ void Record::BSPSysStripUpdateModifier_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x141cfd780
+// @f4 0x141cfd780  bsmain/BSPSysStripUpdateModifier.cpp:104
 namespace ns_BSPSysStripUpdateModifier_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -181,7 +181,7 @@ void* Create_BSPSysStripUpdateModifier()
 }
 }   // namespace ns_BSPSysStripUpdateModifier_CreateObject
 
-// @f4 0x141cfd8b0
+// @f4 0x141cfd8b0  bsmain/BSPSysStripUpdateModifier.cpp:74
 namespace ns_BSPSysStripUpdateModifier_Update {
 // src: reasoned layout. The strip particle data the modifier updates (its active particle count at +0x14).
 struct NiPSysData {
@@ -222,7 +222,7 @@ bool Update(BSPSysStripUpdateModifier* modifier, float afTime, NiPSysData* apDat
 }
 }   // namespace ns_BSPSysStripUpdateModifier_Update
 
-// @f4 0x141cfd950
+// @f4 0x141cfd950  bsmain/BSPSysStripUpdateModifier.cpp:58
 namespace ns_BSPSysStripUpdateModifier_Initialize {
 // Initializes a particle of strip particle data: the data's own initialization of that point.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -256,7 +256,7 @@ void BSPSysStripUpdateModifier::Initialize(NiPSysData* apData, uint16_t ausNewPa
 }
 }   // namespace ns_BSPSysStripUpdateModifier_Initialize
 
-// @f4 0x141cfd970
+// @f4 0x141cfd970  bsmain/BSPSysStripUpdateModifier.cpp:36
 namespace ns_BSPSysStripUpdateModifier_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSPSysStripUpdateModifier_vftable[];
@@ -278,7 +278,7 @@ CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
 }
 }   // namespace ns_BSPSysStripUpdateModifier_ctor
 
-// @f4 0x141cfd9a0
+// @f4 0x141cfd9a0  bsmain/BSPSysStripUpdateModifier.cpp:104
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysStripUpdateModifier_CreateObject();
 
@@ -321,7 +321,7 @@ void* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_scalar_deleting_dtor(
 }
 }   // namespace ns_BSPSysStripUpdateModifier_scalar_deleting_dtor
 
-// @f4 0x141cfda10
+// @f4 0x141cfda10  bsmain/BSPSysStripUpdateModifier.h:29
 namespace ns_BSPSysStripUpdateModifier_GetRTTI {
 extern const NiRTTI BSPSysStripUpdateModifier_ms_RTTI;
 
@@ -337,7 +337,7 @@ const NiRTTI* BSPSysStripUpdateModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysStripUpdateModifier_GetRTTI
 
-// @f4 0x142af5980
+// @f4 0x142af5980  bsmain/BSPSysStripUpdateModifier.cpp:14
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysStripUpdateModifier_ms_RTTI;

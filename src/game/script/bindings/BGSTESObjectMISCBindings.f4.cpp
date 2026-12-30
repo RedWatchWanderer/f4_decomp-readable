@@ -16,7 +16,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
 
-// @f4 0x1413fabb0
+// @f4 0x1413fabb0  game/script/bindings/BGSTESObjectMISCBindings.cpp:27
 namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount {
 // src: PC_PDB_2019 0x1413fabb0
 
@@ -183,7 +183,7 @@ unsigned int GameScript_mem_MiscObject_GetObjectComponentCount(
 }
 }   // namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount
 
-// @f4 0x1413fad00
+// @f4 0x1413fad00  game/script/bindings/BGSTESObjectMISCBindings.cpp:60
 namespace ns_GameScript_BindTESObjectMISCToScript {
 // src: the import's mangled name
 class MemoryManager
@@ -258,7 +258,7 @@ void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
 }
 }   // namespace ns_GameScript_BindTESObjectMISCToScript
 
-// @f4 0x1413faeb0
+// @f4 0x1413faeb0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_34 {
 class BSFixedString {
 public:
@@ -367,7 +367,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_34
 
-// @f4 0x1413faf40
+// @f4 0x1413faf40  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -421,7 +421,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor
 
-// @f4 0x1413fb0b0
+// @f4 0x1413fb0b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC {
 // src: PC_PDB_2019 0x1413fb0b0
 

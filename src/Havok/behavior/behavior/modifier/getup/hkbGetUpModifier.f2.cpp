@@ -6,7 +6,7 @@
 #include "types/hkbCharacter.h"
 #include "types/hkbVariableBindingSet.h"
 
-// @f4 0x141ede320
+// @f4 0x141ede320  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.cpp:211
 extern "C" {
 const void* hkbVariableBindingSet_findBindingByMemberPath(const void*, const char*);
 void* hkStringPtr_operator_assign_char(void*, const char*);

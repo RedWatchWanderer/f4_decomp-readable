@@ -6,13 +6,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dfcb00
+// @f4 0x141dfcb00  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:80
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclMoveParticlesOperatorVertexParticlePair()
 {
 }
 
-// @f4 0x141dfcb50
+// @f4 0x141dfcb50  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:136
 namespace ns_cleanupLoadedObjecthclMoveParticlesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthclMoveParticlesOperator(hclMoveParticlesOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclMoveParticlesOperator
 
-// @f4 0x141dfcb60
+// @f4 0x141dfcb60  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:140
 namespace ns_getVtablehclMoveParticlesOperator {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclOperator_vftable[];
@@ -55,7 +55,7 @@ const void* const* getVtablehclMoveParticlesOperator()
 }
 }   // namespace ns_getVtablehclMoveParticlesOperator
 
-// @f4 0x141dfcbc0
+// @f4 0x141dfcbc0  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperator.h:109
 namespace ns_hclMoveParticlesOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclMoveParticlesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (11).  src: RTTI (the vtables it stores); Havok SDK class names
@@ -94,7 +94,7 @@ hclMoveParticlesOperator::hclMoveParticlesOperator()
 }
 }   // namespace ns_hclMoveParticlesOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141dfcc00
+// @f4 0x141dfcc00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclMoveParticlesOperator {
 // src: Havok 2014.1.0 SDK
 // The virtual slots of hkMemoryAllocator up to bufFree, in the SDK's declaration order.
@@ -139,7 +139,7 @@ void hkArray_dtor_hclMoveParticlesOperator(hkArrayBase* array)
 }
 }   // namespace ns_hkArray_dtor_hclMoveParticlesOperator
 
-// @f4 0x141dfcc70
+// @f4 0x141dfcc70  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperator.h:35
 namespace ns_hclMoveParticlesOperator_dtor {
 // Havok's memory allocator interface.  src: RTTI; layout: Havok SDK
 class hkMemoryAllocator {
@@ -190,7 +190,7 @@ hclMoveParticlesOperator::~hclMoveParticlesOperator() throw()
 }
 }   // namespace ns_hclMoveParticlesOperator_dtor
 
-// @f4 0x141dfcd00
+// @f4 0x141dfcd00  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperator.h:28
 namespace ns_hclMoveParticlesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -266,7 +266,7 @@ hkReferencedObject* hclMoveParticlesOperator_scalar_deleting_dtor(hkReferencedOb
 }
 }   // namespace ns_hclMoveParticlesOperator_scalar_deleting_dtor
 
-// @f4 0x141dfcdb0
+// @f4 0x141dfcdb0  Havok/common/base/container/array/hkarray.inl:169
 typedef float Element;
 struct Allocator {
     virtual void slot0();
@@ -290,7 +290,7 @@ void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& a
     capacity = 0x80000000;
 }
 
-// @f4 0x141dfce20
+// @f4 0x141dfce20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -312,7 +312,7 @@ void hkArray_clearAndDeallocate_hclMoveParticlesOperator(PhysicsArrayStorage* ar
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator
 
-// @f4 0x142b0ccd0
+// @f4 0x142b0ccd0  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:120
 namespace ns_init_hclMoveParticlesOperatorClass {
 extern char hclMoveParticlesOperatorClass;
 extern char hclOperatorClass;
@@ -331,7 +331,7 @@ void init_hclMoveParticlesOperatorClass(void)
 }
 }   // namespace ns_init_hclMoveParticlesOperatorClass
 
-// @f4 0x142b0cd40
+// @f4 0x142b0cd40  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:162
 namespace ns_init_hclMoveParticlesOperatorTypeInfo {
 extern const void* hclMoveParticlesOperatorTypeInfo;
 extern const void* hclMoveParticlesOperatorTypeInfo_m_scopedName;
@@ -357,7 +357,7 @@ void init_hclMoveParticlesOperatorTypeInfo()
 }
 }   // namespace ns_init_hclMoveParticlesOperatorTypeInfo
 
-// @f4 0x142b0cda0
+// @f4 0x142b0cda0  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:70
 extern unsigned char hclMoveParticlesOperator_VertexParticlePairClass_Members[];
 extern unsigned char hclMoveParticlesOperatorVertexParticlePairClass[];
 

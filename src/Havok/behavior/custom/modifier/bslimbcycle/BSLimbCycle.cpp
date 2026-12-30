@@ -11,7 +11,7 @@
 #include "types/hkbGeneratorOutputListener.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141f68de0
+// @f4 0x141f68de0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:27
 namespace ns_BSLimbCycleModifier_ctor {
 // src: RTTI (BSLimbCycleModifier : hkbModifier : hkbNode) and Havok's class shape. Constructor: the node part for
 // node type 0x7f, modifier enabled, then an empty pointer, three empty events (id -1), an empty array
@@ -70,7 +70,7 @@ BSLimbCycleModifier::BSLimbCycleModifier() : hkbModifier(0x7f), m_limbBoneIndexA
 }
 }   // namespace ns_BSLimbCycleModifier_ctor
 
-// @f4 0x141f68e60
+// @f4 0x141f68e60  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:35
 namespace ns_BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (BSLimbCycleModifier : hkbModifier : hkbNode) and Havok's serialization shape: the
 // hkFinishLoadedObjectFlag constructor. Rebuilds the node part (hkbNode_ctor_hkFinishLoadedObjectFlag), resets the runtime array (+0x90)
@@ -145,7 +145,7 @@ BSLimbCycleModifier::BSLimbCycleModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f69850
+// @f4 0x141f69850  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:134
 namespace ns_BSLimbCycleModifier_handleEvent {
 // src: modding community (hkbEvent: the event id first)
 struct hkbEvent {
@@ -243,7 +243,7 @@ void handleEvent(BSLimbCycleModifier* modifier, hkbContext& arContext, const hkb
 }
 }   // namespace ns_BSLimbCycleModifier_handleEvent
 
-// @f4 0x141f698f0
+// @f4 0x141f698f0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.cpp:154
 namespace ns_BSLimbCycleModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -263,7 +263,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSLimbCycleModifier_cloneNode
 
-// @f4 0x141f69c90
+// @f4 0x141f69c90  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerHeapAllocator {
 // The heap allocator object the engine's arrays free through.  Its first member
 // is the vtable pointer and slot +0x20 is the deallocation entry.
@@ -308,7 +308,7 @@ void hkArrayArray_destroyElements(hkArray16* t, int32_t n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerHeapAllocator
 
-// @f4 0x141f69d50
+// @f4 0x141f69d50  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkQsTransformf_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -385,7 +385,7 @@ hkLocalArray<hkQsTransformf>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_hkQsTransformf_ctor
 
-// @f4 0x141f69e60
+// @f4 0x141f69e60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_short_hkContainerHeapAllocator {
 class hkMemoryAllocator {
 public:
@@ -446,7 +446,7 @@ void ArrayHolder::hkArray_dtor_short()
 }
 }   // namespace ns_hkArray_dtor_short_hkContainerHeapAllocator
 
-// @f4 0x141f69f30
+// @f4 0x141f69f30  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkQsTransformf_dtor {
 struct hkQsTransformf
 {
@@ -528,7 +528,7 @@ struct BSLimbCycleModifier{void* field0;void* field8;void* field10;void* field18
 void BSLimbCycleModifier::BSLimbCycleModifier_dtor(){Array<unsigned short>* data=arrays.data;for(int i=arrays.count-1;i>=0;--i)data[i].Clear(hkContainerHeapAllocator_s_alloc);arrays.Clear(hkContainerHeapAllocator_s_alloc);reference88.Reset();reference78.Reset();reference68.Reset();reference58.Reset();hkbNode_dtor();}
 }   // namespace ns_BSLimbCycleModifier_dtor
 
-// @f4 0x141f6a1e0
+// @f4 0x141f6a1e0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.h:31
 namespace ns_BSLimbCycleModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -556,7 +556,7 @@ void* BSLimbCycleModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSLimbCycleModifier_operator_new
 
-// @f4 0x141f6a210
+// @f4 0x141f6a210  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_short_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -587,7 +587,7 @@ void hkArrayBase_short_operator_delete(void* p)
 }
 }   // namespace ns_hkArrayBase_short_operator_delete
 
-// @f4 0x141f6a250
+// @f4 0x141f6a250  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.h:31
 namespace ns_BSLimbCycleModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -672,7 +672,7 @@ void* DeleteBSLimbCycleModifier(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSLimbCycleModifier_scalar_deleting_dtor
 
-// @f4 0x141f6a390
+// @f4 0x141f6a390  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate {
 // Havok memory allocator interface; slot 4 frees a buffer of a known size.
 class hkMemoryAllocator
@@ -736,7 +736,7 @@ void Int16ArrayArray::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAn
 }
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141f6a460
+// @f4 0x141f6a460  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -758,7 +758,7 @@ int32_t* hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve(hkArray16* s
 }
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve
 
-// @f4 0x141f6a4b0
+// @f4 0x141f6a4b0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_setSize {
 
 
@@ -890,7 +890,7 @@ public:
 template void hkArrayBase<hkArray<short, hkContainerHeapAllocator> >::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_setSize
 
-// @f4 0x141f6a5b0
+// @f4 0x141f6a5b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear {
 class hkMemoryAllocator {
 public:
@@ -941,7 +941,7 @@ void ArrayHolder::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear()
 }
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear
 
-// @f4 0x141f6a650
+// @f4 0x141f6a650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_short_hkContainerHeapAllocator {
 class hkContainerHeapAllocator
 {

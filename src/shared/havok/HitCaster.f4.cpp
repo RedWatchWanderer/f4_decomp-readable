@@ -9,7 +9,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140635ef0
+// @f4 0x140635ef0  shared/havok/HitCaster.cpp:50
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_HitCaster_CastShape {
@@ -210,14 +210,14 @@ bool CastShape(bhkWorld *apWorld, const NiPoint3A &aOrigin, const NiPoint3A &aDi
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1429d9630
+// @f4 0x1429d9630  shared/havok/HitCaster.cpp:34
 namespace ns_init_fHitCasterSizeLarge {
 // src: PC_PDB_2019 0x1429d9630: fHitCasterSizeLarge. One definition, two functions: its dynamic initializer 0x1429d9630 and its atexit
 // destructor 0x142b70370.
 SettingT<GameSettingCollection> fHitCasterSizeLarge("fHitCasterSizeLarge", 24.0f);
 }   // namespace ns_init_fHitCasterSizeLarge
 
-// @f4 0x1429d96a0
+// @f4 0x1429d96a0  shared/havok/HitCaster.cpp:33
 namespace ns_init_fHitCasterSizeSmall {
 // src: PC_PDB_2019 0x1429d96a0: fHitCasterSizeSmall. One definition, two functions: its dynamic initializer 0x1429d96a0 and its atexit
 // destructor 0x142b703b0.

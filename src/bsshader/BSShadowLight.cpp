@@ -15,7 +15,7 @@
 #include "types/NiAccumulator.h"
 #include "types/BSShadowLight.h"
 
-// @f4 0x1428c9200
+// @f4 0x1428c9200  bsshader/BSShadowLight.cpp:60
 namespace ns_BSShadowLight_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -87,7 +87,7 @@ BSShadowLight::BSShadowLight() throw() : uiAccumulationIndex(0)
 }
 }   // namespace ns_BSShadowLight_ctor
 
-// @f4 0x1428c92e0
+// @f4 0x1428c92e0  bsshader/BSShadowLight.cpp:84
 namespace ns_BSShadowLight_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
@@ -232,7 +232,7 @@ BSShadowLight::~BSShadowLight() throw()
 }
 }   // namespace ns_BSShadowLight_dtor
 
-// @f4 0x1428c9390
+// @f4 0x1428c9390  bsshader/BSShadowLight.cpp:42
 namespace ns_BSShadowLight_ShadowMapData_ctor {
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A {float m[4][4];};
@@ -274,7 +274,7 @@ BSShadowLight::ShadowMapData::ShadowMapData()
 }
 }   // namespace ns_BSShadowLight_ShadowMapData_ctor
 
-// @f4 0x1428c9460
+// @f4 0x1428c9460  bsshader/BSShadowLight.cpp:264
 namespace ns_BSShadowLight_SetShadowMapCount {
 // src: PC_PDB_2019 0x1428c9460 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and method names, layouts)
@@ -345,7 +345,7 @@ void BSShadowLight::SetShadowMapCount(unsigned int auiMapCount)
 }
 }   // namespace ns_BSShadowLight_SetShadowMapCount
 
-// @f4 0x1428c9800
+// @f4 0x1428c9800  bsshader/BSShadowLight.cpp:176
 namespace ns_BSShadowLight_RenderShadowMap {
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A {
@@ -485,7 +485,7 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
 }
 }   // namespace ns_BSShadowLight_RenderShadowMap
 
-// @f4 0x1428c9a90
+// @f4 0x1428c9a90  bsshader/BSShadowLight.cpp:296
 namespace ns_BSShadowLight_SetGodrayEmitter {
 struct BSShadowLight {
     char m_pad_0x0[0x1dc];
@@ -496,37 +496,37 @@ struct BSShadowLight {
 void BSShadowLight::SetGodrayEmitter(bool abIsEmitter) { bIsGodrayEmitter = abIsEmitter; }
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
-// @f4 0x1428c9aa0
+// @f4 0x1428c9aa0  bsshader/BSShadowLight.cpp:301
 uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x1dc);
 }
 
-// @f4 0x1428c9ab0
+// @f4 0x1428c9ab0  bsshader/BSShadowLight.cpp:306
 void BSShadowLight_SetGodrayIntensity(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e0) = value;
 }
 
-// @f4 0x1428c9ac0
+// @f4 0x1428c9ac0  bsshader/BSShadowLight.cpp:311
 float BSShadowLight_QGodrayIntensity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e0);
 }
 
-// @f4 0x1428c9ad0
+// @f4 0x1428c9ad0  bsshader/BSShadowLight.cpp:316
 void BSShadowLight_SetGodrayNearClipDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x1e4) = value;
 }
 
-// @f4 0x1428c9ae0
+// @f4 0x1428c9ae0  bsshader/BSShadowLight.cpp:321
 float BSShadowLight_QGodrayNearClipDistance(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x1e4);
 }
 
-// @f4 0x1428c9af0
+// @f4 0x1428c9af0  bsshader/BSShadowLight.cpp:326
 namespace ns_BSShadowLight_SetGodrayGridResolution {
 struct BSShadowLight {
     char m_pad_0x0[0x1e8];
@@ -537,7 +537,7 @@ struct BSShadowLight {
 void BSShadowLight::SetGodrayGridResolution(unsigned int auiGridResolution) { uiGodrayGridResolution = auiGridResolution; }
 }   // namespace ns_BSShadowLight_SetGodrayGridResolution
 
-// @f4 0x1428c9b00
+// @f4 0x1428c9b00  bsshader/BSShadowLight.cpp:332
 namespace ns_BSShadowLight_QGodrayGridResolution {
 struct BSShadowLight {
     char m_pad_0x0[0x1e8];
@@ -548,7 +548,7 @@ struct BSShadowLight {
 int BSShadowLight::QGodrayGridResolution() { return uiGodrayGridResolution; }
 }   // namespace ns_BSShadowLight_QGodrayGridResolution
 
-// @f4 0x1428c9b10
+// @f4 0x1428c9b10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -556,7 +556,7 @@ unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x1428c9b20
+// @f4 0x1428c9b20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -569,7 +569,7 @@ bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_BSShadowLight_lambda_f62cc7fc_operator_call
 
-// @f4 0x1428c9bb0
+// @f4 0x1428c9bb0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -580,7 +580,7 @@ bool BSShadowLight_lambda_3e471345_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428c9bd0
+// @f4 0x1428c9bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -592,7 +592,7 @@ bool BSShadowLight_lambda_3e471345_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShadowLight_lambda_3e471345_helper_func_cdecl
 
-// @f4 0x1428c9c00
+// @f4 0x1428c9c00  bscore/BSTArray.inl:43
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -612,7 +612,7 @@ RecordArray* BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_ctor(Rec
     return self;
 }
 
-// @f4 0x1428c9c20
+// @f4 0x1428c9c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor {
 struct Object;
 struct Object2;
@@ -830,7 +830,7 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
 }
 }   // namespace ns_BSShadowLight_ShadowMapData_scalar_deleting_dtor
 
-// @f4 0x1428c9f70
+// @f4 0x1428c9f70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_DestructItems {
 class NiRefObject {
 public:
@@ -876,7 +876,7 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItem
 }
 }   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1428c9fe0
+// @f4 0x1428c9fe0  bsshader/BSShadowLight.h:114
 
 
 bool BSShadowLight::GetIsDirectionalLight() const
@@ -885,7 +885,7 @@ bool BSShadowLight::GetIsDirectionalLight() const
 }
 
 
-// @f4 0x1428c9ff0
+// @f4 0x1428c9ff0  bsshader/BSShadowLight.h:122
 class BSShadowLight;
 
 bool BSShadowLight_GetIsDualParabolicLight(const BSShadowLight*)
@@ -893,7 +893,7 @@ bool BSShadowLight_GetIsDualParabolicLight(const BSShadowLight*)
     return false;
 }
 
-// @f4 0x1428ca000
+// @f4 0x1428ca000  bsshader/BSShadowLight.h:110
 
 
 bool BSShadowLight::GetIsFrustumLight() const
@@ -902,7 +902,7 @@ bool BSShadowLight::GetIsFrustumLight() const
 }
 
 
-// @f4 0x1428ca010
+// @f4 0x1428ca010  bsshader/BSShadowLight.h:118
 class BSShadowLight;
 
 bool BSShadowLight_GetIsParabolicLight(const BSShadowLight*)
@@ -910,7 +910,7 @@ bool BSShadowLight_GetIsParabolicLight(const BSShadowLight*)
     return false;
 }
 
-// @f4 0x1428ca020
+// @f4 0x1428ca020  bsshader/BSShadowLight.h:106
 
 
 bool BSShadowLight::GetIsShadowLight() const
@@ -919,7 +919,7 @@ bool BSShadowLight::GetIsShadowLight() const
 }
 
 
-// @f4 0x1428ca030
+// @f4 0x1428ca030  bsshader/BSShadowLight.h:139
 class BSShadowLight;
 
 bool BSShadowLight_GetNeedsClipPlanes(const BSShadowLight*)
@@ -927,7 +927,7 @@ bool BSShadowLight_GetNeedsClipPlanes(const BSShadowLight*)
     return false;
 }
 
-// @f4 0x1428ca040
+// @f4 0x1428ca040  bsshader/BSShadowLight.h:135
 namespace ns_BSShadowLight_GetPassExtraParam {
 class BSShadowLight;
 
@@ -937,7 +937,7 @@ int BSShadowLight_GetPassExtraParam(const BSShadowLight*)
 }
 }   // namespace ns_BSShadowLight_GetPassExtraParam
 
-// @f4 0x1428ca050
+// @f4 0x1428ca050  bsshader/BSShadowLight.h:166
 struct BSShadowLight_GetProjection_Struct {
     uint8_t unk000[0x198];
     uint8_t* array;

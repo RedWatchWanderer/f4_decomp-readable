@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419bba80
+// @f4 0x1419bba80  Havok/common/base/container/array/hkArrayUtil.inl:43
 namespace ns_hkArrayUtil_constructWithArray_float {
 namespace hkTrait
 {
@@ -30,7 +30,7 @@ void hkArrayUtil::constructWithArray<float>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_float
 
-// @f4 0x1419bbbc0
+// @f4 0x1419bbbc0  Havok/common/base/container/pointermap/hklocalpointermap.h:21
 namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -78,7 +78,7 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_int_int_hkContainerHeapA
 }
 }   // namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor
 
-// @f4 0x1419bbce0
+// @f4 0x1419bbce0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_float_append {
 // src: PDB 1.10.155
 
@@ -119,7 +119,7 @@ void hkArrayBase<float>::append(hkMemoryAllocator& alloc, const float* a, int nu
 }
 }   // namespace ns_hkArrayBase_float_append
 
-// @f4 0x1419bbdd0
+// @f4 0x1419bbdd0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkbGenerator_append {
 
 
@@ -185,7 +185,7 @@ public:
 template void hkArrayBase<hkbGenerator*>::_append(hkMemoryAllocator& alloc, hkbGenerator* const* a, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkbGenerator_append
 
-// @f4 0x1419bbe70
+// @f4 0x1419bbe70  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_append {
 
 
@@ -251,7 +251,7 @@ public:
 template void hkArrayBase<hkbGeneratorSyncInfo*>::_append(hkMemoryAllocator& alloc, hkbGeneratorSyncInfo* const* a, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkbGeneratorSyncInfo_append
 
-// @f4 0x1419bbf10
+// @f4 0x1419bbf10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbGenerator_reserve {
 struct HashSlot;
 struct HashTable;
@@ -288,7 +288,7 @@ LocalHashSlot* hkArrayBase_hkbGenerator_reserve(LocalHashTable* table, LocalHash
 }
 }   // namespace ns_hkArrayBase_hkbGenerator_reserve
 
-// @f4 0x1419bbf60
+// @f4 0x1419bbf60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_reserve {
 struct HashSlot;
 struct HashTable;

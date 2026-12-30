@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f71d50
+// @f4 0x141f71d50  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:25
 namespace ns_BSRagdollContactListenerModifier_ctor {
 class __declspec(novtable) hkbModifier {
 public:
@@ -56,7 +56,7 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::BSRagdollCon
 }
 }   // namespace ns_BSRagdollContactListenerModifier_ctor
 
-// @f4 0x141f71da0
+// @f4 0x141f71da0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:36
 namespace ns_BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag {
 // BSRagdollContactListenerModifier vtable.  src: RTTI (??_7BSRagdollContactListenerModifier@@6B@)
 extern "C" char BSRagdollContactListenerModifier_vftable[];
@@ -97,7 +97,7 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_hkFinish
 }
 }   // namespace ns_BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f71de0
+// @f4 0x141f71de0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:72
 namespace ns_BSRagdollContactListenerModifier_dtor {
 class hkReferencedObject
 {
@@ -167,7 +167,7 @@ BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 }
 }   // namespace ns_BSRagdollContactListenerModifier_dtor
 
-// @f4 0x141f71eb0
+// @f4 0x141f71eb0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:86
 struct Visitor {
     virtual void Visit(void* object);
 };
@@ -191,7 +191,7 @@ void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* vi
     }
 }
 
-// @f4 0x141f71ef0
+// @f4 0x141f71ef0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:79
 namespace ns_BSRagdollContactListenerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -211,7 +211,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSRagdollContactListenerModifier_cloneNode
 
-// @f4 0x141f71f40
+// @f4 0x141f71f40  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:99
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, unsigned char);
 
 void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
@@ -219,7 +219,7 @@ void BSRagdollContactListenerModifier_activate(void* apArg1, void* apArg2)
     BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 1);
 }
 
-// @f4 0x141f71f60
+// @f4 0x141f71f60  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:106
 void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void*, void*, int);
 
 void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
@@ -227,7 +227,7 @@ void BSRagdollContactListenerModifier_deactivate(void* apArg1, void* apArg2)
     BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(apArg2, apArg1, 0);
 }
 
-// @f4 0x141f72310
+// @f4 0x141f72310  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.cpp:114
 namespace ns_BSRagdollContactListenerModifier_update {
 class hkbNode;
 class hkbEvent
@@ -316,7 +316,7 @@ void BSRagdollContactListenerModifier::update(const hkbContext& arContext, float
 }
 }   // namespace ns_BSRagdollContactListenerModifier_update
 
-// @f4 0x141f72590
+// @f4 0x141f72590  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.h:30
 namespace ns_BSRagdollContactListenerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -344,7 +344,7 @@ void* BSRagdollContactListenerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSRagdollContactListenerModifier_operator_new
 
-// @f4 0x141f725c0
+// @f4 0x141f725c0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSRagdollContactListenerModifier.h:30
 namespace ns_BSRagdollContactListenerModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

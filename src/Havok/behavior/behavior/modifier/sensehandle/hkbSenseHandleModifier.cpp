@@ -17,7 +17,7 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbEventQueue.h"
 
-// @f4 0x141ef3700
+// @f4 0x141ef3700  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:80
 namespace ns_hkbSenseHandleModifier_activate {
 class hkbContext;
 class hkLocalFrame;
@@ -66,7 +66,7 @@ void hkbSenseHandleModifier::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbSenseHandleModifier_activate
 
-// @f4 0x141ef37a0
+// @f4 0x141ef37a0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:92
 namespace ns_hkbSenseHandleModifier_update {
 struct hkbSenseHandleModifier;
 struct hkbContext;
@@ -166,7 +166,7 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, const hkbCont
 }
 }   // namespace ns_hkbSenseHandleModifier_update
 
-// @f4 0x141ef3890
+// @f4 0x141ef3890  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:110
 namespace ns_hkbSenseHandleModifier_deactivate {
 // src: PC_PDB_2019 0x141ef3890
 
@@ -202,7 +202,7 @@ void target(hkbSenseHandleModifier* self, void* context) {
 }
 }   // namespace ns_hkbSenseHandleModifier_deactivate
 
-// @f4 0x141ef3ad0
+// @f4 0x141ef3ad0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:161
 namespace ns_hkbSenseHandleModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -223,7 +223,7 @@ void hkbSenseHandleModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbSenseHandleModifier_cloneNode
 
-// @f4 0x141ef3c70
+// @f4 0x141ef3c70  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:213
 namespace ns_hkbSenseHandleModifier_computeSensorPosWS {
 struct hkaSkeleton {
   uint8_t pad00[0x30];
@@ -399,7 +399,7 @@ void hkbSenseHandleModifier::computeSensorPosWS(const hkbContext& context, hkbGe
 }
 }   // namespace ns_hkbSenseHandleModifier_computeSensorPosWS
 
-// @f4 0x141ef4bc0
+// @f4 0x141ef4bc0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:620
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbSenseHandleModifier_senseInSkeleton {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -511,7 +511,7 @@ void hkbSenseHandleModifier::senseInSkeleton(const hkVector4f& sensorPosWS, floa
 }   // namespace ns_hkbSenseHandleModifier_senseInSkeleton
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ef5190
+// @f4 0x141ef5190  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbSenseHandleModifier_Range {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -647,7 +647,7 @@ Object2* hkbSenseHandleModifier_Range_ctor(Object2* apArg1, Range* apArg2)
 }
 }   // namespace ns_hkbSenseHandleModifier_Range_ctor
 
-// @f4 0x141ef5360
+// @f4 0x141ef5360  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbSenseHandleModifier_Range_hkContainerHeapAllocator_dtor {
 
 class hkMemoryAllocator {
@@ -704,7 +704,7 @@ hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_hkbSenseHandleModifier_Range_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ef5440
+// @f4 0x141ef5440  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.h:28
 namespace ns_hkbSenseHandleModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -734,7 +734,7 @@ void hkbSenseHandleModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbSenseHandleModifier_operator_new
 
-// @f4 0x141ef5470
+// @f4 0x141ef5470  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -852,7 +852,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbSenseHandleModifier_scalar_deleting_dtor
 
-// @f4 0x141ef5760
+// @f4 0x141ef5760  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate {
 
 
@@ -893,7 +893,7 @@ void hkArrayBase<hkbSenseHandleModifier::Range>::_clearAndDeallocate(hkMemoryAll
 }
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate
 
-// @f4 0x141ef5840
+// @f4 0x141ef5840  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -921,7 +921,7 @@ HashSlot* hkArrayBase_hkbSenseHandleModifier_Range_reserve(HashTable* table, Has
     return slot;
 }
 
-// @f4 0x141ef5890
+// @f4 0x141ef5890  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1010,7 +1010,7 @@ public:
 template void hkArrayBase<hkbSenseHandleModifier::Range>::clear();
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clear
 
-// @f4 0x141ef5940
+// @f4 0x141ef5940  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbSenseHandleModifier {
 struct hkMemoryAllocator;
 
@@ -1070,7 +1070,7 @@ void hkArray::hkArray_clearAndDeallocate_hkbSenseHandleModifier()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbSenseHandleModifier
 
-// @f4 0x141ef5a10
+// @f4 0x141ef5a10  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_copy {
 
 
@@ -1146,7 +1146,7 @@ void hkArrayBase<hkbSenseHandleModifier::Range>::copy(hkbSenseHandleModifier::Ra
 }
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_copy
 
-// @f4 0x141ef5c70
+// @f4 0x141ef5c70  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:592
 namespace ns_hkbSenseHandleModifier_senseInRigidBody {
 class hkbSenseHandleModifier;
 struct hkVector4f {

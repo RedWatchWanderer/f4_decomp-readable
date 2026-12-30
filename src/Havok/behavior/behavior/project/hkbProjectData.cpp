@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x1418e2760
+// @f4 0x1418e2760  Havok/behavior/behavior/project/hkbProjectData.cpp:22
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -35,7 +35,7 @@ void hkbProjectData::setStringData(hkbProjectStringData* stringData)
     m_stringData = stringData;
 }
 
-// @f4 0x1418e27f0
+// @f4 0x1418e27f0  Havok/behavior/behavior/project/hkbProjectData.cpp:29
 namespace ns_hkbProjectData_ctor {
 struct hkbProjectData;
 
@@ -53,13 +53,13 @@ hkbProjectData* hkbProjectData_ctor(hkbProjectData* apArg1)
 }
 }   // namespace ns_hkbProjectData_ctor
 
-// @f4 0x1418e2800
+// @f4 0x1418e2800  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkbTransitionEffect_EventMode_signed_char_ctor {
 struct Obj { unsigned char f; Obj(int e); };
 Obj::Obj(int e) { f = (unsigned char)e; }
 }   // namespace ns_hkEnum_hkbTransitionEffect_EventMode_signed_char_ctor
 
-// @f4 0x1418e2810
+// @f4 0x1418e2810  Havok/common/base/types/hkrefptr.inl:15
 // src: PC_PDB_2019 0x1418e2810  hkRefPtr<hkbProjectStringData>::hkRefPtr<hkbProjectStringData>(hkFinishLoadedObjectFlag)
 struct hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag
 {
@@ -70,7 +70,7 @@ hkRefPtr_hkbProjectStringData_ctor_hkFinishLoadedObjectFlag::hkRefPtr_hkbProject
 {
 }
 
-// @f4 0x1418e2820
+// @f4 0x1418e2820  Havok/common/base/types/hkrefptr.inl:11
 struct Object;
 
 struct Object
@@ -85,7 +85,7 @@ Object* hkRefPtr_hkbProjectStringData_ctor_hkbProjectData(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x1418e2830
+// @f4 0x1418e2830  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbProjectStringData_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -167,7 +167,7 @@ void* hkbProjectData_dtor(hkbProjectData* apArg1)
 }
 }   // namespace ns_hkbProjectData_dtor
 
-// @f4 0x1418e28f0
+// @f4 0x1418e28f0  Havok/behavior/behavior/project/hkbProjectData.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -182,7 +182,7 @@ void hkbProjectData_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418e2940
+// @f4 0x1418e2940  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbProjectStringData_operator_assign {
 
 class Obj : public hkReferencedObject {};

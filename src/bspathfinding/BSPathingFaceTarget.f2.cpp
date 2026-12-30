@@ -4,7 +4,7 @@
 #include "NiPoint3A.h"
 #include <math.h>
 
-// @f4 0x142534790
+// @f4 0x142534790  bspathfinding/BSPathingFaceTarget.cpp:85
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS
 
@@ -101,7 +101,7 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x142534a00
+// @f4 0x142534a00  bspathfinding/BSPathingFaceTarget.cpp:150
 namespace ns_BSPathingFaceTarget_IsWithinTolerance {
 extern float real_40490fdb;
 extern float real_c0490fdb;

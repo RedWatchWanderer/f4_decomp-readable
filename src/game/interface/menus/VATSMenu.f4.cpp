@@ -66,7 +66,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140bd3a50
+// @f4 0x140bd3a50  game/interface/menus/VATSMenu.cpp:3731
 namespace ns_VATSMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -275,7 +275,7 @@ VATSMenu::VATSMenu(const UIMessage&)
 }
 }   // namespace ns_VATSMenu_ctor
 
-// @f4 0x140bd3fe0
+// @f4 0x140bd3fe0  game/interface/menus/VATSMenu.cpp:3760
 namespace ns_VATSMenu_ProcessMessage {
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -576,7 +576,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_VATSMenu_ProcessMessage
 
-// @f4 0x140bd5720
+// @f4 0x140bd5720  game/interface/menus/VATSMenu.cpp:544
 namespace ns_VATSMenuPrivate_GetNumVATSRoundsToFire {
 class TBO_InstanceData
 {
@@ -745,7 +745,7 @@ namespace VATSMenuPrivate
 }
 }   // namespace ns_VATSMenuPrivate_GetNumVATSRoundsToFire
 
-// @f4 0x140bd5860
+// @f4 0x140bd5860  game/interface/menus/VATSMenu.cpp:3639
 namespace ns_VATSMenuPrivate_GameState_ChangeState {
 class Actor;
 class ActorValueInfo;
@@ -1005,7 +1005,7 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
 }
 }   // namespace ns_VATSMenuPrivate_GameState_ChangeState
 
-// @f4 0x140bd8680
+// @f4 0x140bd8680  game/interface/menus/VATSMenu.cpp:2321
 namespace ns_VATSMenuPrivate_VatsMenuObj_SelectPart {
 class TaskQueueInterface;
 class VatsEffectTarget;
@@ -1261,7 +1261,7 @@ namespace VATSMenuPrivate
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_SelectPart
 
-// @f4 0x140bda7e0
+// @f4 0x140bda7e0  game/interface/menus/VATSMenu.cpp:2181
 namespace ns_VATSMenuPrivate_VatsMenuObj_CollectTargetableParts {
 template <class T> class NiPointer {
 public:
@@ -1520,7 +1520,7 @@ void VatsMenuObj::CollectTargetableParts() {
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_CollectTargetableParts
 
-// @f4 0x140bdabc0
+// @f4 0x140bdabc0  game/interface/menus/VATSMenu.cpp:2285
 namespace ns_VATSMenuPrivate_VatsMenuObj_FindNewPartSelection {
 // src: PC_PDB_2019 0x140bdabc0
 
@@ -1572,7 +1572,7 @@ unsigned int VatsMenuObj::FindNewPartSelection(ArrayIterDirection aeIterDir)
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FindNewPartSelection
 
-// @f4 0x140bde050
+// @f4 0x140bde050  game/interface/menus/VATSMenu.cpp:2915
 namespace ns_VATSMenuPrivate_VatsMenuObj_RefreshActionPointMeter {
 struct BSFixedString {
   const char *data;
@@ -1707,7 +1707,7 @@ void VatsMenuObj::RefreshActionPointMeter() {
 } // namespace VATSMenuPrivate
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_RefreshActionPointMeter
 
-// @f4 0x140bde6e0
+// @f4 0x140bde6e0  game/interface/menus/VATSMenu.cpp:1441
 namespace ns_VATSMenu_lambda_d574a3c9_operator_call {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1854,7 +1854,7 @@ BSContainer::ForEachResult lambda_d574a3c9249452263a2d7de9a7e87a4f::operator()(c
 }
 }   // namespace ns_VATSMenu_lambda_d574a3c9_operator_call
 
-// @f4 0x140be0710
+// @f4 0x140be0710  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_HUDActionPointData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1911,7 +1911,7 @@ void UIMessageQueue_AddMessage_HUDActionPointData(UIMessageQueue* self, void* ar
 }
 }   // namespace ns_UIMessageQueue_AddMessage_HUDActionPointData
 
-// @f4 0x140be0af0
+// @f4 0x140be0af0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BSTSmallArray {
 struct Element
 {
@@ -1987,7 +1987,7 @@ void ElementArray::BSTArray_ConditionalRemove_BSTSmallArray(Visitor* aFunctor, b
 }
 }   // namespace ns_BSTArray_ConditionalRemove_BSTSmallArray
 
-// @f4 0x140be17c0
+// @f4 0x140be17c0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_2136b742 {
 struct Element
 {
@@ -2040,7 +2040,7 @@ int ElementArray::BSTArray_ForEach_lambda_2136b742()
 }
 }   // namespace ns_BSTArray_ForEach_lambda_2136b742
 
-// @f4 0x140be21c0
+// @f4 0x140be21c0  game/ai/combat/Projectile.h:354
 namespace ns_Projectile_Manager_ForEachProjectile_lambda_0e8115cd {
 // Projectile_Manager_ForEachProjectile_lambda_0e8115cd: appends an item to up to three lists while holding the
 // object's spin lock.
@@ -2092,7 +2092,7 @@ void Manager::ForEachProjectile(void* arFunctor, bool abIncludeUnlimited, bool a
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_0e8115cd
 
-// @f4 0x140be2260
+// @f4 0x140be2260  game/ai/combat/Projectile.h:354
 namespace ns_Projectile_Manager_ForEachProjectile_lambda_e70009a0 {
 // Projectile_Manager_ForEachProjectile_lambda_e70009a0: appends an item to up to three lists while holding the
 // object's spin lock.
@@ -2144,7 +2144,7 @@ void Manager::ForEachProjectile(void* arFunctor, bool abIncludeUnlimited, bool a
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_e70009a0
 
-// @f4 0x140be2440
+// @f4 0x140be2440  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_lambda_ad3e34fb {
 
 namespace ActorSounds {
@@ -2257,7 +2257,7 @@ void ProcessLists::ForHighProcessArray(lambda_ad3e34fb834fad1a6d9eb334b1bca9fe& 
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_lambda_ad3e34fb
 
-// @f4 0x140be29c0
+// @f4 0x140be29c0  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -2506,7 +2506,7 @@ void BSGFxObject::make_unique_ptr<VATSMenuPrivate::VatsMenuObj, Scaleform::GFx::
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate
 
-// @f4 0x140be3550
+// @f4 0x140be3550  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ctor {
 template <class T>
 struct BSTOptional {
@@ -2580,7 +2580,7 @@ BSTValueEventSource<ShowingVATSCritAnim>::BSTValueEventSource(const bool& arValu
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ctor
 
-// @f4 0x140be38d0
+// @f4 0x140be38d0  game/interface/menus/VATSMenu.cpp:1053
 namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -2900,7 +2900,7 @@ struct __declspec(novtable) DerivedMsg : IUIMessageData {
 DerivedMsg::~DerivedMsg() {}
 }   // namespace ns_HUDActionPointData_dtor
 
-// @f4 0x140be59c0
+// @f4 0x140be59c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_3_2944 {
 // The allocator of a BSTSmallArray: a heap block or N bytes of local storage.  src: RTTI
 template <uint32_t N>
@@ -2989,7 +2989,7 @@ uint32_t Unknown_Array::BSTArray_Add_3_2944(const Unknown_Item& aValue)
 }
 }   // namespace ns_BSTArray_Add_3_2944
 
-// @f4 0x140be5f20
+// @f4 0x140be5f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Clear {
 // src: PC_PDB_2019 0x140be5f20
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
@@ -3056,7 +3056,7 @@ struct ActionInfo
 template void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Clear
 
-// @f4 0x140be6270
+// @f4 0x140be6270  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ClearValue {
 // Under the object's spin lock, clears the pending flag and runs the update helper.
 
@@ -3101,7 +3101,7 @@ void BSTValueEventSource_ShowingVATSCritAnim_ClearValue(Owner* self)
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ClearValue
 
-// @f4 0x140be6330
+// @f4 0x140be6330  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu {
 namespace Scaleform {
 
@@ -3178,7 +3178,7 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 }
 }   // namespace ns_TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu
 
-// @f4 0x140be6580
+// @f4 0x140be6580  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_3_2944 {
 
 
@@ -3251,7 +3251,7 @@ void ActionListArray::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 }
 }   // namespace ns_BSTArray_DestructItems_3_2944
 
-// @f4 0x140be76f0
+// @f4 0x140be76f0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -3308,7 +3308,7 @@ int BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent(ValueSource* self, Valu
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_ProcessEvent
 
-// @f4 0x140be87a0
+// @f4 0x140be87a0  game/interface/menus/VATSMenu.cpp:1077
 namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_SetSelected {
 namespace Scaleform {
 namespace GFx {
@@ -3442,7 +3442,7 @@ void VATSMenuPrivate::VatsMenuObj::FXPartInfo::SetSelected(bool abSelected)
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_SetSelected
 
-// @f4 0x140be8b90
+// @f4 0x140be8b90  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingVATSCritAnim_SetValueIfDifferent {
 struct LockedValue
 {
@@ -3493,26 +3493,26 @@ bool BSTValueEventSource_ShowingVATSCritAnim_SetValueIfDifferent(LockedValue* ob
 }
 }   // namespace ns_BSTValueEventSource_ShowingVATSCritAnim_SetValueIfDifferent
 
-// @f4 0x142a8d240
+// @f4 0x142a8d240  game/interface/menus/VATSMenu.cpp:206
 namespace ns_init_uVATSMouseLimbPickEdgeSwitch {
 // src: PC_PDB_2019 0x142a8d240: uVATSMouseLimbPickEdgeSwitch. One definition, two functions: its dynamic initializer 0x142a8d240 and its atexit
 // destructor 0x142bd19c0.
 SettingT<INISettingCollection> uVATSMouseLimbPickEdgeSwitch("uVATSMouseLimbPickEdgeSwitch:Interface", 20u);
 }   // namespace ns_init_uVATSMouseLimbPickEdgeSwitch
 
-// @f4 0x142a8d2a0
+// @f4 0x142a8d2a0  game/interface/menus/VATSMenu.cpp:109
 // src: PC_PDB_2019 0x142a8d2a0: uVATSNumAutoMeleeHits. One definition, two functions: its dynamic initializer 0x142a8d2a0 and its atexit
 // destructor 0x142bd1a00.
 SettingT<INISettingCollection> uVATSNumAutoMeleeHits("uVATSNumAutoMeleeHits:VATS", 7u);
 
-// @f4 0x142a8d300
+// @f4 0x142a8d300  game/interface/menus/VATSMenu.cpp:107
 namespace ns_init_uVATSNumAutoShots {
 // src: PC_PDB_2019 0x142a8d300: uVATSNumAutoShots. One definition, two functions: its dynamic initializer 0x142a8d300 and its atexit
 // destructor 0x142bd1a40.
 SettingT<INISettingCollection> uVATSNumAutoShots("uVATSNumAutoShots:VATS", 3u);
 }   // namespace ns_init_uVATSNumAutoShots
 
-// @f4 0x142a8d360
+// @f4 0x142a8d360  game/interface/menus/VATSMenu.cpp:108
 // src: PC_PDB_2019 0x142a8d360: uVATSNumLongBurstShots. One definition, two functions: its dynamic initializer 0x142a8d360 and its atexit
 // destructor 0x142bd1a80.
 SettingT<INISettingCollection> uVATSNumLongBurstShots("uVATSNumLongBurstShots:VATS", 10u);
@@ -3646,7 +3646,7 @@ namespace ns_atexit_uVATSNumLongBurstShots {
 SettingT<INISettingCollection> uVATSNumLongBurstShots("uVATSNumLongBurstShots:VATS", 10u);
 }   // namespace ns_atexit_uVATSNumLongBurstShots
 
-// @f4 0x140bd4740
+// @f4 0x140bd4740  game/interface/menus/VATSMenu.cpp:268
 namespace ns_VATSMenuPrivate_IsValidVATSTarget_Actor {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3938,7 +3938,7 @@ namespace VATSMenuPrivate
 }
 }   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_Actor
 
-// @f4 0x140bd49e0
+// @f4 0x140bd49e0  game/interface/menus/VATSMenu.cpp:333
 namespace ns_VATSMenuPrivate_CollectPotentialTargets {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -4198,7 +4198,7 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
 }
 }   // namespace ns_VATSMenuPrivate_CollectPotentialTargets
 
-// @f4 0x140bd4c30
+// @f4 0x140bd4c30  game/interface/menus/VATSMenu.cpp:347
 #pragma push_macro("INFV")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")

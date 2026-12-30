@@ -26,7 +26,7 @@
 #include "types/PACK_TARG_FILE.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406b1110
+// @f4 0x1406b1110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -40,7 +40,7 @@ bool BGSPackageDataRef_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call
 
-// @f4 0x1406b1160
+// @f4 0x1406b1160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataRef_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -68,7 +68,7 @@ bool BGSPackageDataRef_lambda_4b841932_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_BGSPackageDataRef_lambda_4b841932_operator_call
 
-// @f4 0x1406b11c0
+// @f4 0x1406b11c0  game/ai/AIProcess.h:1380
 namespace ns_BGSPackageDataRef_lambda_04a6b642_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -81,7 +81,7 @@ int BGSPackageDataRef_lambda_04a6b642_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageDataRef_lambda_04a6b642_operator_call
 
-// @f4 0x1406b11f0
+// @f4 0x1406b11f0  game/ai/AIProcess.h:1395
 namespace ns_BGSPackageDataRef_lambda_9316c347_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -94,7 +94,7 @@ int BGSPackageDataRef_lambda_9316c347_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageDataRef_lambda_9316c347_operator_call
 
-// @f4 0x1406b1210
+// @f4 0x1406b1210  shared/ai/BGSPackageDataRef.cpp:95
 namespace ns_BGSPackageDataRef_AllocateLocation {
 // Private declarations: the shared headers do not define these yet.
 class BSHandleRefObject {
@@ -214,7 +214,7 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
 }
 }   // namespace ns_BGSPackageDataRef_AllocateLocation
 
-// @f4 0x1406b1380
+// @f4 0x1406b1380  shared/ai/BGSPackageDataRef.cpp:158
 namespace ns_BGSPackageDataRef_GetRefOrContainer {
 struct BGSPackageDataRef;
 
@@ -233,7 +233,7 @@ unsigned __int64 BGSPackageDataRef_GetRefOrContainer(BGSPackageDataRef* apThis, 
 }
 }   // namespace ns_BGSPackageDataRef_GetRefOrContainer
 
-// @f4 0x1406b1430
+// @f4 0x1406b1430  shared/ai/BGSPackageDataRef.cpp:185
 namespace ns_BGSPackageDataRef_GetAcquireType {
 // src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -252,7 +252,7 @@ uint32_t BGSPackageDataRef::GetAcquireType()
 }
 }   // namespace ns_BGSPackageDataRef_GetAcquireType
 
-// @f4 0x1406b1440
+// @f4 0x1406b1440  shared/ai/BGSPackageDataRef.cpp:196
 namespace ns_BGSPackageDataRef_IsValidTarget {
 struct Handle {
     uint32_t value;
@@ -312,7 +312,7 @@ bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const A
 }
 }   // namespace ns_BGSPackageDataRef_IsValidTarget
 
-// @f4 0x1406b14c0
+// @f4 0x1406b14c0  shared/ai/BGSPackageDataRef.cpp:208
 namespace ns_BGSPackageDataRef_GetHasFurtherTargets {
 // src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -331,7 +331,7 @@ bool BGSPackageDataRef::GetHasFurtherTargets()
 }
 }   // namespace ns_BGSPackageDataRef_GetHasFurtherTargets
 
-// @f4 0x1406b14d0
+// @f4 0x1406b14d0  shared/ai/BGSPackageDataRef.cpp:219
 namespace ns_BGSPackageDataRef_AdvanceToNextTarget {
 // src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -349,7 +349,7 @@ void BGSPackageDataRef::AdvanceToNextTarget()
 }
 }   // namespace ns_BGSPackageDataRef_AdvanceToNextTarget
 
-// @f4 0x1406b14e0
+// @f4 0x1406b14e0  shared/ai/BGSPackageDataRef.cpp:245
 namespace ns_BGSPackageDataRef_GetCount {
 // src: RTTI .?AVBGSPackageDataRef@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -368,7 +368,7 @@ uint32_t BGSPackageDataRef::GetCount()
 }
 }   // namespace ns_BGSPackageDataRef_GetCount
 
-// @f4 0x1406b14f0
+// @f4 0x1406b14f0  shared/ai/BGSPackageDataRef.cpp:227
 namespace ns_BGSPackageDataRef_Validate {
 class TESQuest;
 
@@ -459,7 +459,7 @@ bool BGSPackageDataRef::Validate(BGSPackageDataValidationContext& arContext) con
 }
 }   // namespace ns_BGSPackageDataRef_Validate
 
-// @f4 0x1406b1570
+// @f4 0x1406b1570  shared/ai/BGSPackageDataRef.cpp:259
 struct Object;
 struct Arg3;
 struct Local8;
@@ -503,7 +503,7 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, 
 	}
 }
 
-// @f4 0x1406b1720
+// @f4 0x1406b1720  shared/ai/BGSPackageDataRef.cpp:272
 namespace ns_BGSPackageDataRef_GetDescription {
 struct Part;
 void PackageTarget_GetDescription(Part* part);
@@ -524,7 +524,7 @@ void BGSPackageDataRef::BGSPackageDataRef_GetDescription()
 }
 }   // namespace ns_BGSPackageDataRef_GetDescription
 
-// @f4 0x1406b1740
+// @f4 0x1406b1740  shared/ai/BGSPackageDataRef.cpp:283
 namespace ns_BGSPackageDataRef_SaveGame {
 // BGSPackageDataRef_SaveGame: passes the call on to the object held at +0x10.
 // src: reasoned (name unknown)
@@ -548,7 +548,7 @@ void BGSPackageDataRef::BGSPackageDataRef_SaveGame()
 }
 }   // namespace ns_BGSPackageDataRef_SaveGame
 
-// @f4 0x1406b1750
+// @f4 0x1406b1750  shared/ai/BGSPackageDataRef.cpp:290
 namespace ns_BGSPackageDataRef_LoadGame {
 // BGSPackageDataRef_LoadGame: passes the call on to the object held at +0x10.
 // src: reasoned (name unknown)
@@ -572,7 +572,7 @@ void BGSPackageDataRef::BGSPackageDataRef_LoadGame()
 }
 }   // namespace ns_BGSPackageDataRef_LoadGame
 
-// @f4 0x1406b1760
+// @f4 0x1406b1760  shared/ai/BGSPackageDataRef.cpp:297
 namespace ns_BGSPackageDataRef_InitLoadGame {
 // BGSPackageDataRef_InitLoadGame: passes the call on to the object held at +0x10.
 // src: reasoned (name unknown)
@@ -596,7 +596,7 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataRef_InitLoadGame
 
-// @f4 0x1406b1770
+// @f4 0x1406b1770  shared/ai/BGSPackageDataRef.cpp:58
 namespace ns_BGSPackageDataRef_InternalLoad {
 struct SaveRecord;
 
@@ -646,7 +646,7 @@ void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* apFil
 }
 }   // namespace ns_BGSPackageDataRef_InternalLoad
 
-// @f4 0x1406b1920
+// @f4 0x1406b1920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_b2dd4ca3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -660,7 +660,7 @@ bool BGSPackageDataRef_lambda_b2dd4ca3_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_BGSPackageDataRef_lambda_b2dd4ca3_operator_call
 
-// @f4 0x1406b19a0
+// @f4 0x1406b19a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_a5b171e1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -674,7 +674,7 @@ bool BGSPackageDataRef_lambda_a5b171e1_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_BGSPackageDataRef_lambda_a5b171e1_operator_call
 
-// @f4 0x1406b1a50
+// @f4 0x1406b1a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataRef_lambda_7c816417_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -702,7 +702,7 @@ bool BGSPackageDataRef_lambda_7c816417_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_BGSPackageDataRef_lambda_7c816417_operator_call
 
-// @f4 0x1406b1aa0
+// @f4 0x1406b1aa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataRef_lambda_7c816417_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -722,7 +722,7 @@ bool BGSPackageDataRef_lambda_7c816417_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BGSPackageDataRef_lambda_7c816417_helper_func_cdecl
 
-// @f4 0x1406b1b20
+// @f4 0x1406b1b20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataRef_lambda_fc05bb69_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -735,7 +735,7 @@ bool BGSPackageDataRef_lambda_fc05bb69_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSPackageDataRef_lambda_fc05bb69_operator_call
 
-// @f4 0x1406b1b40
+// @f4 0x1406b1b40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -747,7 +747,7 @@ bool BGSPackageDataRef_lambda_fc05bb69_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1406b1b90
+// @f4 0x1406b1b90  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageDataRef_lambda_c22820d6_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -763,7 +763,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSPackageDataRef_lambda_c22820d6_operator_call
 
-// @f4 0x1406b1bd0
+// @f4 0x1406b1bd0  game/ai/AIProcess.h:1453
 namespace ns_BGSPackageDataRef_lambda_2cc2ed8e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -775,7 +775,7 @@ int BGSPackageDataRef_lambda_2cc2ed8e_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSPackageDataRef_lambda_2cc2ed8e_operator_call
 
-// @f4 0x1406b1c10
+// @f4 0x1406b1c10  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageDataRef_lambda_26a78cf4_operator_call {
 struct Target;
 
@@ -796,7 +796,7 @@ int BGSPackageDataRef_lambda_26a78cf4_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_BGSPackageDataRef_lambda_26a78cf4_operator_call
 
-// @f4 0x1406b1c40
+// @f4 0x1406b1c40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRef {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRef, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRef;
@@ -821,7 +821,7 @@ const void** AutoRegisterCreator_BGSPackageDataRef(const void** creator, const B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRef
 
-// @f4 0x1406b1c90
+// @f4 0x1406b1c90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRef {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRef, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRef;
@@ -862,7 +862,7 @@ BGSPackageDataRef* BGSPackageDataRef_ctor(BGSPackageDataRef* apThis)
 }
 }   // namespace ns_BGSPackageDataRef_ctor
 
-// @f4 0x1406b1df0
+// @f4 0x1406b1df0  shared/ai/BGSNamedPackageData.h:465
 namespace ns_BGSPackageDataPointerTemplate_dtor_IAITarget {
 extern uint8_t IPackageData_vftable[];
 extern uint8_t IAIWorldLocationHandle_vftable[];
@@ -1046,7 +1046,7 @@ void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSPackageDataRef_scalar_deleting_dtor
 
-// @f4 0x1406b2080
+// @f4 0x1406b2080  shared/ai/BGSNamedPackageData.h:488
 namespace ns_BGSPackageDataPointerTemplate_Compare_IAITarget {
 // src: PC_PDB_2019 0x1406b2080
 
@@ -1101,7 +1101,7 @@ bool BGSPackageDataPointerTemplate<Base, Target, TypeName>::Compare(const IPacka
 template class BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>;
 }   // namespace ns_BGSPackageDataPointerTemplate_Compare_IAITarget
 
-// @f4 0x1406b2120
+// @f4 0x1406b2120  shared/ai/BGSNamedPackageData.h:471
 namespace ns_BGSPackageDataPointerTemplate_Copy_IAITarget {
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void PackageTarget_dtor(void* self);
@@ -1151,7 +1151,7 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* ap
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Copy_IAITarget
 
-// @f4 0x1406b2220
+// @f4 0x1406b2220  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -1190,7 +1190,7 @@ void* CreateBGSPackageDataRef()
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Create
 
-// @f4 0x1406b2290
+// @f4 0x1406b2290  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1204,7 +1204,7 @@ void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageDat
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406b22b0
+// @f4 0x1406b22b0  shared/ai/BGSNamedPackageData.h:532
 namespace ns_BGSPackageDataPointerTemplate_InitItem_IAITarget {
 struct Part;
 void PackageTarget_InitItem(Part* part);
@@ -1225,7 +1225,7 @@ void Owner::BGSPackageDataPointerTemplate_InitItem_IAITarget()
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IAITarget
 
-// @f4 0x1406b22c0
+// @f4 0x1406b22c0  shared/ai/BGSNamedPackageData.h:546
 extern "C" {
     void BGSNamedPackageData_IAITarget_Load(void* param);
 }
@@ -1249,7 +1249,7 @@ void BGSPackageDataPointerTemplate_Load_IAITarget(void* self, void* apFile) {
     func(vtable_ptr_addr, rdi);
 }
 
-// @f4 0x1406b2320
+// @f4 0x1406b2320  shared/ai/BGSNamedPackageData.h:553
 namespace ns_BGSPackageDataPointerTemplate_QType_IAITarget {
 class BSFixedString;
 extern const BSFixedString kPackageDataRef2TypeName_2;
@@ -1273,7 +1273,7 @@ const BSFixedString& BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPa
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QType_IAITarget
 
-// @f4 0x1406b2330
+// @f4 0x1406b2330  shared/ai/BGSPackageData.h:66
 // Returns the pointer stored first in the given object.
 // src: reasoned name from the field read
 void* BGSPackageDataValidationContext_QUser(void** object)
@@ -1281,14 +1281,14 @@ void* BGSPackageDataValidationContext_QUser(void** object)
     return *object;
 }
 
-// @f4 0x1406b2340
+// @f4 0x1406b2340  shared/ai/BGSNamedPackageData.h:551
 // Always true (a trivial override).
 bool BGSPackageDataPointerTemplate_Validate_IAITarget()
 {
     return true;
 }
 
-// @f4 0x142a56bf0
+// @f4 0x142a56bf0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataRef {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -1303,7 +1303,7 @@ void init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_B
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataRef
 
-// @f4 0x142a56c10
+// @f4 0x142a56c10  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataRef {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -1318,7 +1318,7 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataRef
 
-// @f4 0x142a56c30
+// @f4 0x142a56c30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPackageDataRef {
 extern float DEG_1_BGSPackageDataRef;
 extern float real_41700000;
@@ -1330,7 +1330,7 @@ void init_DEG_15_BGSPackageDataRef()
 }
 }   // namespace ns_init_DEG_15_BGSPackageDataRef
 
-// @f4 0x142a56c50
+// @f4 0x142a56c50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSPackageDataRef {
 extern float DEG_TO_RAD_BGSPackageDataRef;
 extern float DEG_1_BGSPackageDataRef;
@@ -1341,7 +1341,7 @@ void init_DEG_1_BGSPackageDataRef()
 }
 }   // namespace ns_init_DEG_1_BGSPackageDataRef
 
-// @f4 0x142a56c70
+// @f4 0x142a56c70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPackageDataRef[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1350,7 +1350,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataRef()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageDataRef, 0);
 }
 
-// @f4 0x142a56c80
+// @f4 0x142a56c80  shared/ai/BGSPackageDataRef.cpp:305
 struct BSTScatterTable {
     uint8_t pad[0x1818];
     void* entries;
@@ -1397,7 +1397,7 @@ int InitCreator() {
     return atexit(atexit_autoRegBGSPackageDataRef);
 }
 
-// @f4 0x142a56d50
+// @f4 0x142a56d50  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataRef {
 extern float DEG_15_BGSPackageDataRef;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataRef;
@@ -1408,7 +1408,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataRef
 
-// @f4 0x142a56d70
+// @f4 0x142a56d70  shared/ai/BGSPackageDataRef.cpp:45
 namespace ns_init_kPackageDataRef2TypeName {
 class BSFixedString;
 

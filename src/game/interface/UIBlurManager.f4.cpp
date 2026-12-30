@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 
-// @f4 0x1412b8240
+// @f4 0x1412b8240  game/interface/UIBlurManager.cpp:20
 namespace ns_UIBlurManager_ctor {
 namespace DefaultObjectsReadyEvent {
 struct Event;
@@ -72,7 +72,7 @@ UIBlurManager::UIBlurManager() : blurCount(0)
 }
 }   // namespace ns_UIBlurManager_ctor
 
-// @f4 0x1412b8890
+// @f4 0x1412b8890  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

@@ -5,7 +5,7 @@
 #include "BSSimpleList.h"
 #include "NiPoint2.h"
 
-// @f4 0x140396540
+// @f4 0x140396540  shared/tesforms/world/ImageSpaceModifierInstance.cpp:117
 struct Object;
 
 struct Object
@@ -36,7 +36,7 @@ void ImageSpaceModifierInstanceForm_Apply(Object* apThis)
 	}
 }
 
-// @f4 0x140397090
+// @f4 0x140397090  shared/tesforms/world/ImageSpaceModifierInstance.cpp:324
 template <class T>
 class NiPointer
 {
@@ -140,7 +140,7 @@ void ImageSpaceModifierInstanceForm::UpdateCrossFade()
     CrossFadeLock.Unlock();
 }
 
-// @f4 0x140397360
+// @f4 0x140397360  shared/tesforms/world/ImageSpaceModifierInstance.cpp:621
 // src: RTTI for ImageSpaceModifierInstanceTemp, reasoned duration threshold
 // query.
 uint32_t HasImageSpaceDurationElapsed(const void *instance) {
@@ -153,7 +153,7 @@ uint32_t HasImageSpaceDurationElapsed(const void *instance) {
   return elapsed;
 }
 
-// @f4 0x1403974c0
+// @f4 0x1403974c0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:461
 namespace ns_ImageSpaceModifierInstanceDOF_Apply {
 
 // The updated object.  src: reasoned name
@@ -204,7 +204,7 @@ void ImageSpaceModifierInstanceDOF_Apply(ImageSpaceModifierInstanceDOF* pThis)
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_Apply
 
-// @f4 0x140397a90
+// @f4 0x140397a90  shared/tesforms/world/ImageSpaceModifierInstance.cpp:555
 namespace ns_ImageSpaceModifierInstanceRB_Apply {
 struct PositionSource;
 struct UpdateManager;

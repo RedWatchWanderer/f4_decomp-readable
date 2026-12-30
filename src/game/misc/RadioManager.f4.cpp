@@ -40,7 +40,7 @@
 #include "types/TeleportPath.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x140cc0bc0
+// @f4 0x140cc0bc0  game/misc/RadioManager.cpp:1895
 namespace ns_RadioManager_Reset {
 extern __declspec(thread) unsigned etMemContextS;
 extern BSReadWriteLock RadioStateLock;
@@ -188,7 +188,7 @@ void Reset(bool aShuttingDown) {
 } // namespace RadioManager
 }   // namespace ns_RadioManager_Reset
 
-// @f4 0x140cc10d0
+// @f4 0x140cc10d0  game/misc/RadioManager.cpp:1767
 namespace ns_RadioManager_UnregisterRadioTransmitter {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -397,7 +397,7 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
 } // namespace RadioManager
 }   // namespace ns_RadioManager_UnregisterRadioTransmitter
 
-// @f4 0x140cc14c0
+// @f4 0x140cc14c0  game/misc/RadioManager.cpp:1832
 namespace ns_RadioManager_RegisterRadioReceiver {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -698,7 +698,7 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
 }
 }   // namespace ns_RadioManager_RegisterRadioReceiver
 
-// @f4 0x140cc1720
+// @f4 0x140cc1720  game/misc/RadioManager.cpp:1879
 namespace ns_RadioManager_UnregisterRadioReceiver {
 enum MEM_CONTEXT { kRadioContext = 47 };
 extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -814,7 +814,7 @@ void UnregisterRadioReceiver(TESObjectREFR& arReceiver) {
 }
 }   // namespace ns_RadioManager_UnregisterRadioReceiver
 
-// @f4 0x140cc1b90
+// @f4 0x140cc1b90  game/misc/RadioManager.cpp:1976
 namespace ns_RadioManager_EnablePlayerRadio {
 enum MEM_CONTEXT { kRadioContext = 47 };
 extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -930,7 +930,7 @@ void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
 }
 }   // namespace ns_RadioManager_EnablePlayerRadio
 
-// @f4 0x140cc1d40
+// @f4 0x140cc1d40  game/misc/RadioManager.cpp:2617
 namespace ns_RadioManager_GetPlayerDistanceToTransmitter {
 
 template <int A, int B>
@@ -1035,7 +1035,7 @@ float RadioManager::GetPlayerDistanceToTransmitter(BSPointerHandle<TESObjectREFR
 }
 }   // namespace ns_RadioManager_GetPlayerDistanceToTransmitter
 
-// @f4 0x140cc1e00
+// @f4 0x140cc1e00  game/misc/RadioManager.cpp:2084
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RadioManager_RadioSound {
@@ -1345,7 +1345,7 @@ unsigned RadioSound(unsigned auiSceneID, TESObjectREFR &arTransmitterRef,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cc2340
+// @f4 0x140cc2340  game/misc/RadioManager.cpp:2014
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RadioManager_RadioFile {
@@ -1887,7 +1887,7 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cc3120
+// @f4 0x140cc3120  game/misc/RadioManager.cpp:2478
 namespace ns_RadioManager_SetReceiverActive {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -2087,7 +2087,7 @@ bool RadioManager::SetReceiverActive(BSPointerHandle<TESObjectREFR, BSUntypedPoi
 }
 }   // namespace ns_RadioManager_SetReceiverActive
 
-// @f4 0x140cc3260
+// @f4 0x140cc3260  game/misc/RadioManager.cpp:2506
 namespace ns_RadioManager_SetReceiverVolume {
 namespace BSCRC32
 {
@@ -2240,7 +2240,7 @@ bool RadioManager::SetReceiverVolume(BSPointerHandle<TESObjectREFR> ahReceiverRe
 }
 }   // namespace ns_RadioManager_SetReceiverVolume
 
-// @f4 0x140cc3340
+// @f4 0x140cc3340  game/misc/RadioManager.cpp:2524
 namespace ns_RadioManager_SetReceiverFrequency {
 namespace BSCRC32
 {
@@ -2406,7 +2406,7 @@ bool RadioManager::SetReceiverFrequency(BSPointerHandle<TESObjectREFR> ahReceive
 }
 }   // namespace ns_RadioManager_SetReceiverFrequency
 
-// @f4 0x140cc3450
+// @f4 0x140cc3450  game/misc/RadioManager.cpp:2229
 namespace ns_RadioManager_Update {
 enum MEM_CONTEXT { kAudioContext = 47 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -2527,7 +2527,7 @@ void Update()
 }
 }   // namespace ns_RadioManager_Update
 
-// @f4 0x140cc57a0
+// @f4 0x140cc57a0  game/misc/RadioManager.cpp:600
 namespace ns_UpdateInteriorReception {
 
 
@@ -2588,7 +2588,7 @@ void UpdateInteriorReception(TESObjectCELL* cell) {
 }
 }   // namespace ns_UpdateInteriorReception
 
-// @f4 0x140cc5860
+// @f4 0x140cc5860  game/misc/RadioManager.cpp:607
 namespace ns_RadioManager_lambda_2b1b7881_operator_call {
 class BSHandleRefObject {
 public:
@@ -3009,7 +3009,7 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
 }
 }   // namespace ns_RadioManager_lambda_2b1b7881_operator_call
 
-// @f4 0x140cc5ba0
+// @f4 0x140cc5ba0  game/misc/RadioManager.cpp:677
 namespace ns_RadioManager_lambda_a048067f_operator_call {
 class BSHandleRefObject {
 public:
@@ -3320,7 +3320,7 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_a048067f_oper
 }
 }   // namespace ns_RadioManager_lambda_a048067f_operator_call
 
-// @f4 0x140cc6560
+// @f4 0x140cc6560  game/misc/RadioManager.cpp:1240
 #pragma push_macro("BSSPINLOCK_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RequestDeferredTeleportDoorDistance {
@@ -3567,7 +3567,7 @@ void RequestDeferredTeleportDoorDistance(const TESObjectREFR& arTransmitter, con
 #pragma pop_macro("BSSPINLOCK_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cc68b0
+// @f4 0x140cc68b0  game/misc/RadioManager.cpp:1289
 namespace ns_CheckForDeferredTeleportDoorDistanceResults {
 
 struct ReceiverData;
@@ -3804,7 +3804,7 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
 }
 }   // namespace ns_CheckForDeferredTeleportDoorDistanceResults
 
-// @f4 0x140ccadc0
+// @f4 0x140ccadc0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5013f851 {
 class BSHandleRefObject
 {

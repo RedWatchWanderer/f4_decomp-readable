@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1427074b0
+// @f4 0x1427074b0  bsscript/BSScriptStack.cpp:213
 // The engine's interned string handle.  src: modding community
 class BSFixedString
 {

@@ -17,7 +17,7 @@
 #include "types/CombatController.h"
 #include "enums/ACQUIRE_RESULT.h"
 
-// @f4 0x1410cff60
+// @f4 0x1410cff60  game/ai/combat/CombatBehaviorAcquire.cpp:1049
 namespace ns_CombatBehaviorAcquireFurniture_Update {
 class Actor;
 class CombatController;
@@ -711,7 +711,7 @@ void CombatBehaviorAcquireFurniture::Update() {
 }
 }   // namespace ns_CombatBehaviorAcquireFurniture_Update
 
-// @f4 0x1410d2130
+// @f4 0x1410d2130  game/ai/combat/CombatBehaviorAcquire.cpp:373
 namespace ns_CombatBehaviorFindObject_SearchData_CheckLocation {
 // addr: 0x1410d2130
 // src: public symbol PC_PDB_2019 0x1410d2130

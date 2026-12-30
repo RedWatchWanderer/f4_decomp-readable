@@ -28,7 +28,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x140069b10
+// @f4 0x140069b10  shared/magic/AlchemyItem.cpp:72
 namespace ns_AlchemyItem_dtor {
 // AlchemyItem::~AlchemyItem // src: PDB 1.10.155
 // Restores the AlchemyItem subobject vftables, releases owned data, then destroys each base in reverse order.
@@ -132,7 +132,7 @@ void AlchemyItem_dtor(AlchemyItem* self)
 }
 }   // namespace ns_AlchemyItem_dtor
 
-// @f4 0x140069ca0
+// @f4 0x140069ca0  shared/magic/AlchemyItem.cpp:78
 namespace ns_AlchemyItem_InitializeData {
 extern "C" void MagicItem_InitializeData(void*);
 
@@ -157,7 +157,7 @@ void AlchemyItem_InitializeData(AlchemyItem* self)
 }
 }   // namespace ns_AlchemyItem_InitializeData
 
-// @f4 0x140069ce0
+// @f4 0x140069ce0  shared/magic/AlchemyItem.cpp:89
 namespace ns_AlchemyItem_ClearData {
 class AlchemyItem;
 void MagicItem_RemoveAllEffects(void* object);
@@ -170,7 +170,7 @@ void AlchemyItem_ClearData(AlchemyItem* object)
 }
 }   // namespace ns_AlchemyItem_ClearData
 
-// @f4 0x140069d10
+// @f4 0x140069d10  shared/magic/AlchemyItem.cpp:99
 namespace ns_AlchemyItem_InitItemImpl {
 class TESFile;
 
@@ -292,7 +292,7 @@ void AlchemyItem::InitItemImpl()
 }
 }   // namespace ns_AlchemyItem_InitItemImpl
 
-// @f4 0x140069dd0
+// @f4 0x140069dd0  shared/magic/AlchemyItem.cpp:191
 namespace ns_AlchemyItem_GetDefaultKeyword {
 class AlchemyItem : public TESForm {
 public:
@@ -311,7 +311,7 @@ const void* AlchemyItem::GetDefaultKeyword() const
 }
 }   // namespace ns_AlchemyItem_GetDefaultKeyword
 
-// @f4 0x140069df0
+// @f4 0x140069df0  shared/magic/AlchemyItem.cpp:205
 namespace ns_AlchemyItem_GetAssociatedSkill {
 class AlchemyItem : public TESForm {
 public:
@@ -328,7 +328,7 @@ void* AlchemyItem::GetAssociatedSkill() const
 }
 }   // namespace ns_AlchemyItem_GetAssociatedSkill
 
-// @f4 0x140069e10
+// @f4 0x140069e10  shared/magic/AlchemyItem.cpp:198
 namespace ns_AlchemyItem_InitFromChunk {
 class TESFile;
 extern "C" void TESFile_GetChunkDataStructStream_AlchemyItem_Data(void*, void*);
@@ -344,7 +344,7 @@ void AlchemyItem_InitFromChunk(AlchemyItem* a, TESFile* apFile)
 }
 }   // namespace ns_AlchemyItem_InitFromChunk
 
-// @f4 0x140069e30
+// @f4 0x140069e30  shared/magic/AlchemyItem.cpp:123
 namespace ns_AlchemyItem_LoadMagicItemChunk {
 enum CHUNK_ID {
   DATA = 'ATAD',
@@ -545,7 +545,7 @@ void AlchemyItem::LoadMagicItemChunk(TESFile *apFile, CHUNK_ID apChunkID) {
 }
 }   // namespace ns_AlchemyItem_LoadMagicItemChunk
 
-// @f4 0x14006a180
+// @f4 0x14006a180  shared/magic/AlchemyItem.cpp:155
 namespace ns_AlchemyItem_CopyMagicItemData {
 // CopyMagicItemData: AlchemyItem, virtual function slot 125. Copies the potion data and the name
 // string from another form of the same type.
@@ -589,7 +589,7 @@ void AlchemyItem::CopyMagicItemData(AlchemyItem* apCopy)
 }
 }   // namespace ns_AlchemyItem_CopyMagicItemData
 
-// @f4 0x14006a1d0
+// @f4 0x14006a1d0  shared/magic/AlchemyItem.cpp:212
 namespace ns_AlchemyItem_Data_LoadFrom {
 // src: PC_PDB_2019 0x14006a1d0
 // src: PC_PDB_2019 0x14006a1d0
@@ -634,7 +634,7 @@ void Data::LoadFrom(ScrapStreamer* arStreamer) {
 }
 }   // namespace ns_AlchemyItem_Data_LoadFrom
 
-// @f4 0x14006a330
+// @f4 0x14006a330  shared/magic/AlchemyItem.cpp:47
 namespace ns_GetComponentsALCH {
 class TESBoundObject : public TESForm
 {
@@ -692,7 +692,7 @@ BaseFormComponent* GetComponentsALCH(TESForm* apForm, unsigned int auiType)
 }
 }   // namespace ns_GetComponentsALCH
 
-// @f4 0x14006a360
+// @f4 0x14006a360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlchemyItem_lambda_501d91a8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -708,7 +708,7 @@ bool AlchemyItem_lambda_501d91a8_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_AlchemyItem_lambda_501d91a8_operator_call
 
-// @f4 0x14006a3e0
+// @f4 0x14006a3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlchemyItem_lambda_6c94efec_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -724,7 +724,7 @@ bool AlchemyItem_lambda_6c94efec_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_AlchemyItem_lambda_6c94efec_operator_call
 
-// @f4 0x14006a470
+// @f4 0x14006a470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlchemyItem_lambda_93f128c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -736,7 +736,7 @@ bool AlchemyItem_lambda_93f128c3_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_AlchemyItem_lambda_93f128c3_operator_call
 
-// @f4 0x14006a490
+// @f4 0x14006a490  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlchemyItem_lambda_93f128c3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -749,7 +749,7 @@ bool AlchemyItem_lambda_93f128c3_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_AlchemyItem_lambda_93f128c3_helper_func_cdecl
 
-// @f4 0x14006a4c0
+// @f4 0x14006a4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlchemyItem_lambda_b0dcce42_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -769,7 +769,7 @@ bool AlchemyItem_lambda_b0dcce42_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_AlchemyItem_lambda_b0dcce42_operator_call
 
-// @f4 0x14006a510
+// @f4 0x14006a510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlchemyItem_lambda_b0dcce42_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -789,7 +789,7 @@ bool AlchemyItem_lambda_b0dcce42_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_AlchemyItem_lambda_b0dcce42_helper_func_cdecl
 
-// @f4 0x14006a690
+// @f4 0x14006a690  shared/fileio/TESFile.h:600
 namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm {
 extern bool TESFile_GetChunkData_uint(void* stream, void* destination, uint32_t bytes);
 
@@ -804,7 +804,7 @@ bool ReadWidenedUnsignedValue(void* stream, uint64_t* arpFormPtr)
 }
 }   // namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm
 
-// @f4 0x14006a700
+// @f4 0x14006a700  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_SpellItem_DEFINED")
 namespace ns_TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem {
@@ -843,7 +843,7 @@ bool TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem(FormRe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_SpellItem_DEFINED")
 
-// @f4 0x14006a780
+// @f4 0x14006a780  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_AlchemyItem_48_ctor {
 class AlchemyItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -866,7 +866,7 @@ ConcreteFormFactory<AlchemyItem, 48>::ConcreteFormFactory(const char* name) : na
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_ctor
 
-// @f4 0x14006a7b0
+// @f4 0x14006a7b0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_ctor {
 class AlchemyItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -895,7 +895,7 @@ ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::ConcreteObjectFormFactory(con
 {}
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_ctor
 
-// @f4 0x14006a7f0
+// @f4 0x14006a7f0  shared/magic/AlchemyItem.h:200
 namespace ns_AlchemyItem_Data_ctor {
 void BGSLocalizedString_ctor(void*);
 struct Data {
@@ -921,7 +921,7 @@ Data* AlchemyItem_Data_ctor(Data* self)
 }
 }   // namespace ns_AlchemyItem_Data_ctor
 
-// @f4 0x14006a870
+// @f4 0x14006a870  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_AlchemyItem_48_dtor {
 class AlchemyItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -988,7 +988,7 @@ InternedStringStorage* BGSLocalizedString_operator_assign(InternedStringStorage*
 }
 }   // namespace ns_BGSLocalizedString_operator_assign
 
-// @f4 0x14006a930
+// @f4 0x14006a930  shared/magic/AlchemyItem.h:239
 namespace ns_AlchemyItem_Data_operator_assign {
 struct InternedStringStorage {
     const char* text;
@@ -1015,7 +1015,7 @@ FormRecord* AlchemyItem_Data_operator_assign(FormRecord* target, const FormRecor
 }
 }   // namespace ns_AlchemyItem_Data_operator_assign
 
-// @f4 0x14006a980
+// @f4 0x14006a980  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_SpellItem_operator_call {
 class SpellItem : public TESForm {};
 extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -1251,7 +1251,7 @@ void* IFormFactory::IFormFactory_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_IFormFactory_scalar_deleting_dtor
 
-// @f4 0x14006abe0
+// @f4 0x14006abe0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_AlchemyItem_48_Create {
 class MemoryManager;
 class AlchemyItem;
@@ -1289,28 +1289,28 @@ AlchemyItem* ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)>::Cr
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_Create
 
-// @f4 0x14006ac30
+// @f4 0x14006ac30  shared/tesforms/objects/TESObject.h:218
 // Returns zero.
 int TESBoundObject_CreateInstanceData()
 {
     return 0;
 }
 
-// @f4 0x14006ac40
+// @f4 0x14006ac40  shared/tesforms/objects/TESObject.h:118
 // Reports failure: the call always yields zero.
 int TESObject_DecRef()
 {
     return 0;
 }
 
-// @f4 0x14006ac50
+// @f4 0x14006ac50  shared/tesforms/objects/TESObject.h:219
 // Returns zero.
 int TESBoundObject_GetBaseInstanceData()
 {
     return 0;
 }
 
-// @f4 0x14006ac60
+// @f4 0x14006ac60  shared/magic/AlchemyItem.h:112
 class AlchemyItem;
 
 unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
@@ -1318,14 +1318,14 @@ unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
     return 0x1u;
 }
 
-// @f4 0x14006ac70
+// @f4 0x14006ac70  shared/magic/MagicItem.h:334
 // Returns a zero-valued option or vector component.
 float MagicItem_GetChargeTime()
 {
     return 0.0f;
 }
 
-// @f4 0x14006ac80
+// @f4 0x14006ac80  shared/magic/AlchemyItem.h:161
 namespace ns_AlchemyItem_GetChunkID {
 class AlchemyItem;
 
@@ -1335,7 +1335,7 @@ unsigned int AlchemyItem_GetChunkID(const AlchemyItem*)
 }
 }   // namespace ns_AlchemyItem_GetChunkID
 
-// @f4 0x14006ac90
+// @f4 0x14006ac90  shared/formcomponents/TESForm.h:514
 namespace ns_TESForm_GetDangerous {
 // Tells whether the form is dangerous: form flag bit 17.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1358,7 +1358,7 @@ bool TESForm::GetDangerous() const
 }
 }   // namespace ns_TESForm_GetDangerous
 
-// @f4 0x14006aca0
+// @f4 0x14006aca0  shared/magic/AlchemyItem.h:165
 namespace ns_AlchemyItem_GetData {
 // An object with an embedded member at offset 0x1A8.
 struct AlchemyItem {
@@ -1375,13 +1375,13 @@ void* AlchemyItem::AlchemyItem_GetData()
 }
 }   // namespace ns_AlchemyItem_GetData
 
-// @f4 0x14006acb0
+// @f4 0x14006acb0  shared/magic/AlchemyItem.h:166
 namespace ns_AlchemyItem_GetData_2 {
 struct AlchemyItem { char m_pad[1]; };
 AlchemyItem* AlchemyItem_GetData_2(const AlchemyItem* self) { return (AlchemyItem*)(self + 0x1a8); }
 }   // namespace ns_AlchemyItem_GetData_2
 
-// @f4 0x14006acc0
+// @f4 0x14006acc0  shared/magic/AlchemyItem.h:170
 namespace ns_AlchemyItem_GetDataSize {
 class AlchemyItem;
 
@@ -1391,7 +1391,7 @@ unsigned int AlchemyItem_GetDataSize(const AlchemyItem*)
 }
 }   // namespace ns_AlchemyItem_GetDataSize
 
-// @f4 0x14006acd0
+// @f4 0x14006acd0  shared/tesforms/gameplay/BGSDefaultObjectManager.h:547
 namespace ns_BGSDefaultObjectManager_GetDefaultObject {
 extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 // src: reasoned — retrieves a signed-index entry from the registry's pointer table.
@@ -1402,14 +1402,14 @@ void* GetIndexedRegistryEntry(int32_t aeObject)
 }
 }   // namespace ns_BGSDefaultObjectManager_GetDefaultObject
 
-// @f4 0x14006acf0
+// @f4 0x14006acf0  shared/magic/AlchemyItem.h:115
 // Returns zero.
 int AlchemyItem_GetDelivery()
 {
     return 0;
 }
 
-// @f4 0x14006ad00
+// @f4 0x14006ad00  shared/formcomponents/TESForm.h:455
 namespace ns_TESForm_GetDescriptionOwnerFile {
 // src: RTTI (vtable of AlchemyItem); this slot forwards to the base-class implementation with index -1.
 class TESFile;
@@ -1429,7 +1429,7 @@ TESFile* AlchemyItem::GetFile(int) {
 }
 }   // namespace ns_TESForm_GetDescriptionOwnerFile
 
-// @f4 0x14006ad10
+// @f4 0x14006ad10  shared/formcomponents/BGSEquipType.h:71
 namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData {
 struct BGSEquipType
 {
@@ -1444,7 +1444,7 @@ uint64_t BGSEquipType_GetEquipSlot_TBO_InstanceData(const BGSEquipType* object)
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData
 
-// @f4 0x14006ad20
+// @f4 0x14006ad20  shared/formcomponents/TESForm.h:714
 namespace ns_TESForm_GetFormEditorID {
 // src: reasoned name
 
@@ -1456,7 +1456,7 @@ void* TESForm_GetFormEditorID()
 }
 }   // namespace ns_TESForm_GetFormEditorID
 
-// @f4 0x14006ad30
+// @f4 0x14006ad30  shared/formcomponents/TESForm.h:702
 namespace ns_TESForm_GetFormEditorIDLength {
 extern bool TESForm_GetFormEditorIDLength_bcheckingLength;
 
@@ -1536,7 +1536,7 @@ size_t TESForm_GetFormEditorIDLength(const TESForm* form) {
 }
 }   // namespace ns_TESForm_GetFormEditorIDLength
 
-// @f4 0x14006ad80
+// @f4 0x14006ad80  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1548,7 +1548,7 @@ ENUM_FORM_ID GetAlchemyItemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormID
 
-// @f4 0x14006ad90
+// @f4 0x14006ad90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName {
 struct Object
 {
@@ -1563,14 +1563,14 @@ uint64_t ConcreteFormFactory_AlchemyItem_48_GetFormName(const Object* object)
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName
 
-// @f4 0x14006ada0
+// @f4 0x14006ada0  shared/formcomponents/TESForm.h:546
 // Always false (a trivial override).
 bool TESForm_GetIgnoredBySandbox()
 {
     return false;
 }
 
-// @f4 0x14006adb0
+// @f4 0x14006adb0  shared/formcomponents/TESForm.h:491
 namespace ns_TESForm_GetKnown {
 // Tells whether the form is known: form flag bit 6.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1593,21 +1593,21 @@ bool TESForm::GetKnown() const
 }
 }   // namespace ns_TESForm_GetKnown
 
-// @f4 0x14006adc0
+// @f4 0x14006adc0  shared/formcomponents/TESTexture.h:57
 // Returns zero.
 int TESTexture_GetMaxAllowedSize()
 {
     return 0;
 }
 
-// @f4 0x14006add0
+// @f4 0x14006add0  shared/magic/MagicItem.h:340
 // Returns zero.
 int MagicItem_GetMaxEffectCount()
 {
     return 0;
 }
 
-// @f4 0x14006ade0
+// @f4 0x14006ade0  shared/formcomponents/TESForm.h:533
 namespace ns_TESForm_GetMustUpdate {
 // Tells whether the form must update: form flag bit 8.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1630,7 +1630,7 @@ bool TESForm::GetMustUpdate() const
 }
 }   // namespace ns_TESForm_GetMustUpdate
 
-// @f4 0x14006adf0
+// @f4 0x14006adf0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1642,7 +1642,7 @@ OBJECT_CATEGORY_TYPE GetAlchemyItemFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectCategory
 
-// @f4 0x14006ae00
+// @f4 0x14006ae00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName {
 struct Object
 {
@@ -1657,7 +1657,7 @@ uint64_t ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName(const Objec
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName
 
-// @f4 0x14006ae10
+// @f4 0x14006ae10  shared/tesforms/objects/TESObject.h:270
 namespace ns_TESBoundObject_GetObjectTemplate {
 struct TESBoundObject {
     uint64_t unk00;
@@ -1674,7 +1674,7 @@ void* TESBoundObject_GetObjectTemplate(TESBoundObject* self) {
 }
 }   // namespace ns_TESBoundObject_GetObjectTemplate
 
-// @f4 0x14006ae20
+// @f4 0x14006ae20  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1686,7 +1686,7 @@ OBJECT_TYPE GetAlchemyItemFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectType
 
-// @f4 0x14006ae30
+// @f4 0x14006ae30  shared/formcomponents/TESForm.h:910
 namespace ns_TESForm_GetObjectTypeName {
 // src: reasoned name
 
@@ -1698,14 +1698,14 @@ void* TESForm_GetObjectTypeName()
 }
 }   // namespace ns_TESForm_GetObjectTypeName
 
-// @f4 0x14006ae40
+// @f4 0x14006ae40  shared/tesforms/objects/TESObject.h:268
 // Returns zero.
 int TESBoundObject_GetObjectVoiceType()
 {
     return 0;
 }
 
-// @f4 0x14006ae50
+// @f4 0x14006ae50  shared/formcomponents/TESForm.h:518
 namespace ns_TESForm_GetObstacle {
 // Tells whether the form is an obstacle: form flag bit 25.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1728,7 +1728,7 @@ bool TESForm::GetObstacle() const
 }
 }   // namespace ns_TESForm_GetObstacle
 
-// @f4 0x14006ae60
+// @f4 0x14006ae60  shared/formcomponents/TESForm.h:530
 namespace ns_TESForm_GetOnLocalMap {
 // Tells whether the form shows on the local map: form flag bit 9 clear.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1751,7 +1751,7 @@ bool TESForm::GetOnLocalMap() const
 }
 }   // namespace ns_TESForm_GetOnLocalMap
 
-// @f4 0x14006ae70
+// @f4 0x14006ae70  shared/formcomponents/TESForm.h:496
 namespace ns_TESForm_GetPlayable {
 // Tells whether the form is playable: form flag bit 2 clear.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1775,7 +1775,7 @@ bool TESForm::GetPlayable(const TBO_InstanceData* data) const
 }
 }   // namespace ns_TESForm_GetPlayable
 
-// @f4 0x14006ae80
+// @f4 0x14006ae80  shared/tesforms/objects/TESObject.h:271
 namespace ns_TESBoundObject_GetPreviewTransform {
 class BGSPreviewTransform;
 struct TESBoundObject {
@@ -1797,7 +1797,7 @@ void* TESBoundObject_GetPreviewTransform(TESBoundObject* self) {
 }
 }   // namespace ns_TESBoundObject_GetPreviewTransform
 
-// @f4 0x14006ae90
+// @f4 0x14006ae90  shared/formcomponents/TESForm.h:494
 namespace ns_TESForm_GetRandomAnim {
 struct TESForm {
     void* f000; void* f008; short f010;
@@ -1813,14 +1813,14 @@ bool TESForm_GetRandomAnim(const TESForm* self)
 }
 }   // namespace ns_TESForm_GetRandomAnim
 
-// @f4 0x14006aea0
+// @f4 0x14006aea0  shared/tesforms/objects/TESObject.h:89
 // Returns zero.
 int TESObject_GetRefCount()
 {
     return 0;
 }
 
-// @f4 0x14006aeb0
+// @f4 0x14006aeb0  shared/formcomponents/TESForm.h:475
 namespace ns_TESForm_GetSavedFormType {
 struct TESForm {
     uint64_t unk00;
@@ -1835,7 +1835,7 @@ unsigned int TESForm_GetSavedFormType(const TESForm* self) {
 }
 }   // namespace ns_TESForm_GetSavedFormType
 
-// @f4 0x14006aec0
+// @f4 0x14006aec0  shared/magic/AlchemyItem.h:109
 class AlchemyItem;
 
 unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
@@ -1843,27 +1843,27 @@ unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
     return 0x7u;
 }
 
-// @f4 0x14006aed0
+// @f4 0x14006aed0  shared/tesforms/objects/TESObject.h:98
 // Returns zero.
 int TESObject_GetWaterType()
 {
     return 0;
 }
 
-// @f4 0x14006aee0
+// @f4 0x14006aee0  shared/tesforms/objects/TESObject.h:308
 // Does nothing (an empty override or callback).
 void TESBoundObject_HandleRemoveItemFromContainer()
 {
 }
 
-// @f4 0x14006aef0
+// @f4 0x14006aef0  shared/tesforms/objects/TESObject.h:117
 // Returns zero.
 int TESObject_IncRef()
 {
     return 0;
 }
 
-// @f4 0x14006af00
+// @f4 0x14006af00  shared/magic/AlchemyItem.h:205
 struct HandleSlot {
     int32_t index;
     uint32_t count;
@@ -1884,7 +1884,7 @@ void HandleSlot::Reset()
     next = 0;
 }
 
-// @f4 0x14006af20
+// @f4 0x14006af20  shared/magic/MagicItem.h:87
 namespace ns_MagicItem_Data_Initialize {
 struct Data
 {
@@ -1901,7 +1901,7 @@ void Data::Initialize()
 }
 }   // namespace ns_MagicItem_Data_Initialize
 
-// @f4 0x14006af30
+// @f4 0x14006af30  shared/magic/MagicItem.h:195
 namespace ns_MagicItem_IsAutoCalc {
 // src: PC_PDB_2019 0x14006af30 (declaration types; members are read and written at byte offsets)
 
@@ -1922,21 +1922,21 @@ bool MagicItem_IsAutoCalc(uint8_t* self)
 }
 }   // namespace ns_MagicItem_IsAutoCalc
 
-// @f4 0x14006af50
+// @f4 0x14006af50  shared/tesforms/objects/TESObject.h:97
 // Always false (a trivial override).
 bool TESObject_IsBoundAnimObject()
 {
     return false;
 }
 
-// @f4 0x14006af60
+// @f4 0x14006af60  shared/tesforms/objects/TESObject.h:213
 // Always true (a trivial override).
 bool TESBoundObject_IsBoundObject()
 {
     return true;
 }
 
-// @f4 0x14006af70
+// @f4 0x14006af70  shared/magic/MagicItem.h:127
 struct S {
     char unk00[4];
     uint32_t flags;
@@ -1953,7 +1953,7 @@ fail:
     return false;
 }
 
-// @f4 0x14006af90
+// @f4 0x14006af90  shared/magic/MagicItem.h:172
 // src: reasoned bounds-checked lookup of one of 32 virtual property flags.
 bool HasIndexedVirtualFlag(void *object, uint32_t index) {
   typedef const uint8_t *(*Query)(void *);
@@ -1965,7 +1965,7 @@ bool HasIndexedVirtualFlag(void *object, uint32_t index) {
   return false;
 }
 
-// @f4 0x14006afc0
+// @f4 0x14006afc0  shared/magic/AlchemyItem.h:98
 namespace ns_AlchemyItem_IsFood {
 struct AlchemyItem { void* vtbl; };
 
@@ -1982,35 +1982,35 @@ fail:
 }
 }   // namespace ns_AlchemyItem_IsFood
 
-// @f4 0x14006b000
+// @f4 0x14006b000  shared/formcomponents/TESForm.h:722
 // Always false (a trivial override).
 bool TESForm_IsFormTypeChild()
 {
     return false;
 }
 
-// @f4 0x14006b010
+// @f4 0x14006b010  shared/formcomponents/TESForm.h:499
 // Always false (a trivial override).
 bool TESForm_IsHeadingMarker()
 {
     return false;
 }
 
-// @f4 0x14006b020
+// @f4 0x14006b020  shared/formcomponents/TESForm.h:500
 // Always false (a trivial override).
 bool TESForm_IsHeadtrackMarker()
 {
     return false;
 }
 
-// @f4 0x14006b030
+// @f4 0x14006b030  shared/magic/MagicItem.h:250
 // Always true (a trivial override).
 bool MagicItem_IsMagicItem()
 {
     return true;
 }
 
-// @f4 0x14006b040
+// @f4 0x14006b040  shared/magic/AlchemyItem.h:104
 namespace ns_AlchemyItem_IsMedicine {
 // addr: 0x14006b040
 // src: reasoned name
@@ -2033,14 +2033,14 @@ uint32_t AlchemyItem_IsMedicine(AlchemyItem* self)
 }
 }   // namespace ns_AlchemyItem_IsMedicine
 
-// @f4 0x14006b060
+// @f4 0x14006b060  shared/tesforms/objects/TESObject.h:96
 // Always true (a trivial override).
 bool TESObject_IsObject()
 {
     return true;
 }
 
-// @f4 0x14006b070
+// @f4 0x14006b070  shared/magic/AlchemyItem.h:118
 namespace ns_AlchemyItem_IsPoison {
 struct AlchemyItem {
     virtual void* f0();
@@ -2182,28 +2182,28 @@ uint32_t AlchemyItem_IsPoison(AlchemyItem* self)
 }
 }   // namespace ns_AlchemyItem_IsPoison
 
-// @f4 0x14006b090
+// @f4 0x14006b090  shared/formcomponents/TESForm.h:661
 // Returns zero.
 int TESForm_IsReference_AlchemyItem()
 {
     return 0;
 }
 
-// @f4 0x14006b0a0
+// @f4 0x14006b0a0  shared/formcomponents/TESForm.h:662
 // Returns zero.
 int TESForm_IsReference_AlchemyItem_2()
 {
     return 0;
 }
 
-// @f4 0x14006b0b0
+// @f4 0x14006b0b0  shared/formcomponents/TESForm.h:660
 // Always false (a trivial override).
 bool TESForm_IsWater()
 {
     return false;
 }
 
-// @f4 0x14006b0c0
+// @f4 0x14006b0c0  shared/magic/AlchemyItem.h:262
 namespace ns_AlchemyItem_Data_LoadAddictionName {
 struct Data;
 
@@ -2222,7 +2222,7 @@ void Data::LoadAddictionName()
 }
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 
-// @f4 0x14006b0d0
+// @f4 0x14006b0d0  shared/formcomponents/TESForm.h:298
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -2244,14 +2244,14 @@ void TESForm_LoadEdit(__int64 self)
     return;
 }
 
-// @f4 0x14006b0e0
+// @f4 0x14006b0e0  shared/formcomponents/TESForm.h:290
 // Always true (a trivial override).
 bool TESForm_LoadPartial()
 {
     return true;
 }
 
-// @f4 0x14006b0f0
+// @f4 0x14006b0f0  shared/formcomponents/TESForm.h:890
 namespace ns_TESForm_LoopingActivate {
 class TESObjectREFR;
 // TESForm_LoopingActivate: 29 bytes, AlchemyItem, virtual function slot 63.
@@ -2269,31 +2269,31 @@ void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* apItemActivated,
 }
 }   // namespace ns_TESForm_LoopingActivate
 
-// @f4 0x14006b120
+// @f4 0x14006b120  shared/tesforms/objects/TESObject.h:314
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnCheckModels()
 {
 }
 
-// @f4 0x14006b130
+// @f4 0x14006b130  shared/tesforms/objects/TESObject.h:317
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnCopyReference()
 {
 }
 
-// @f4 0x14006b140
+// @f4 0x14006b140  shared/tesforms/objects/TESObject.h:320
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnFinishScale()
 {
 }
 
-// @f4 0x14006b150
+// @f4 0x14006b150  shared/tesforms/objects/TESObject.h:311
 // Does nothing (an empty override or callback).
 void TESBoundObject_OnRemove3D()
 {
 }
 
-// @f4 0x14006b160
+// @f4 0x14006b160  shared/ai/ActorValue.h:196
 namespace ns_ActorValue_QALCHEMY {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -2305,14 +2305,14 @@ void* ActorValue_QALCHEMY()
 }
 }   // namespace ns_ActorValue_QALCHEMY
 
-// @f4 0x14006b1a0
+// @f4 0x14006b1a0  shared/formcomponents/TESForm.h:911
 // Always true (a trivial override).
 bool TESForm_QAvailableInGame()
 {
     return true;
 }
 
-// @f4 0x14006b1b0
+// @f4 0x14006b1b0  shared/magic/AlchemyItem.h:135
 namespace ns_AlchemyItem_QConsumptionSound {
 class BGSSoundDescriptorForm;
 struct SharedEffectResources;
@@ -2323,7 +2323,7 @@ void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
 }
 }   // namespace ns_AlchemyItem_QConsumptionSound
 
-// @f4 0x14006b1c0
+// @f4 0x14006b1c0  shared/magic/AlchemyItem.h:253
 namespace ns_AlchemyItem_Data_QConsumptionSound {
 struct Data
 {
@@ -2339,7 +2339,7 @@ uint64_t Data::QConsumptionSound() const
 }
 }   // namespace ns_AlchemyItem_Data_QConsumptionSound
 
-// @f4 0x14006b1d0
+// @f4 0x14006b1d0  shared/tesforms/gameplay/BGSDefaultObjectManager.h:546
 namespace ns_BGSDefaultObjectManager_QDefaultObject {
 struct SharedEffectResources;
 
@@ -2351,7 +2351,7 @@ void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t a
 }
 }   // namespace ns_BGSDefaultObjectManager_QDefaultObject
 
-// @f4 0x14006b1e0
+// @f4 0x14006b1e0  shared/formcomponents/TESForm.h:515
 namespace ns_TESForm_QHasCurrents {
 class TESFileArray;
 class TESForm {
@@ -2376,7 +2376,7 @@ bool AlchemyItem::IsFlagged() const
 }
 }   // namespace ns_TESForm_QHasCurrents
 
-// @f4 0x14006b1f0
+// @f4 0x14006b1f0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_ActorValue_QInstance {
 struct LS { volatile long v; };
 extern LS BSTSingletonImplicit_ActorValue_QInstance_initBarrier;
@@ -2425,7 +2425,7 @@ void* Factory::BSTSingletonImplicit_ActorValue_QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_ActorValue_QInstance
 
-// @f4 0x14006b2a0
+// @f4 0x14006b2a0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance {
 
 extern "C" {
@@ -2479,33 +2479,33 @@ extern "C" BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager
 }
 }   // namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance
 
-// @f4 0x14006b350
+// @f4 0x14006b350  shared/formcomponents/TESForm.h:520
 // Always false (a trivial override).
 bool TESForm_QIsLODLandObject()
 {
     return false;
 }
 
-// @f4 0x14006b360
+// @f4 0x14006b360  shared/tesforms/objects/TESObject.h:258
 // Always false (a trivial override).
 bool TESBoundObject_QSupportsCountPerInstance()
 {
     return false;
 }
 
-// @f4 0x14006b370
+// @f4 0x14006b370  shared/formcomponents/TESForm.h:648
 // Does nothing (an empty override or callback).
 void TESForm_SaveObjectBound()
 {
 }
 
-// @f4 0x14006b380
+// @f4 0x14006b380  shared/formcomponents/TESForm.h:650
 // Does nothing (an empty override or callback).
 void TESForm_SavePreviewTransform()
 {
 }
 
-// @f4 0x14006b390
+// @f4 0x14006b390  shared/magic/AlchemyItem.h:122
 namespace ns_AlchemyItem_SetAddictionItem {
 class SpellItem;
 struct AlchemyItem {
@@ -2517,7 +2517,7 @@ struct AlchemyItem {
 void AlchemyItem::SetAddictionItem(SpellItem* apObject) { data_pAddictionItem = apObject; }
 }   // namespace ns_AlchemyItem_SetAddictionItem
 
-// @f4 0x14006b3a0
+// @f4 0x14006b3a0  shared/magic/AlchemyItem.h:256
 namespace ns_AlchemyItem_Data_SetAddictionItem {
 class SpellItem;
 struct Data
@@ -2533,7 +2533,7 @@ void Data::SetAddictionItem(SpellItem* apAddictionItem)
 }
 }   // namespace ns_AlchemyItem_Data_SetAddictionItem
 
-// @f4 0x14006b3b0
+// @f4 0x14006b3b0  shared/tesforms/objects/TESObject.h:101
 class TESObject;
 
 // src: RTTI and CommonLibF4, TESObject::SetAutoCalc, slot 0x4D.
@@ -2541,12 +2541,12 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 {
 }
 
-// @f4 0x14006b3c0
+// @f4 0x14006b3c0  shared/formcomponents/BGSModelMaterialSwap.h:64
 // BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
 void BGSModelMaterialSwap::SetColorRemappingIndex(float v) { fColorRemappingIndex = v; }
 
-// @f4 0x14006b3d0
+// @f4 0x14006b3d0  shared/magic/AlchemyItem.h:138
 namespace ns_AlchemyItem_SetConsumptionSound {
 class BGSSoundDescriptorForm;
 struct AlchemyItem {
@@ -2558,7 +2558,7 @@ struct AlchemyItem {
 void AlchemyItem::SetConsumptionSound(BGSSoundDescriptorForm* apObject) { data_pConsumptionSound = apObject; }
 }   // namespace ns_AlchemyItem_SetConsumptionSound
 
-// @f4 0x14006b3e0
+// @f4 0x14006b3e0  shared/magic/AlchemyItem.h:259
 namespace ns_AlchemyItem_Data_SetConsumptionSound {
 class BGSSoundDescriptorForm;
 struct Data {
@@ -2574,67 +2574,67 @@ void Data::SetConsumptionSound(BGSSoundDescriptorForm* apConsumptionSound) {
 }
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
 
-// @f4 0x14006b3f0
+// @f4 0x14006b3f0  shared/magic/MagicItem.h:148
 // Writes a 32-bit value through the given pointer.
 void MagicItem_Data_SetCostOverride(int* target, int value)
 {
     *target = value;
 }
 
-// @f4 0x14006b400
+// @f4 0x14006b400  shared/formcomponents/BGSEquipType.h:74
 
 void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* value)
 {
     self->pEquipSlot = value;
 }
 
-// @f4 0x14006b410
+// @f4 0x14006b410  shared/magic/MagicItem.h:137
 // Stores a 32-bit value in the field after the first one in the object.
 void MagicItem_Data_SetFlags(int* object, unsigned int value)
 {
     object[1] = value;
 }
 
-// @f4 0x14006b420
+// @f4 0x14006b420  shared/formcomponents/TESForm.h:716
 // Always true (a trivial override).
 bool TESForm_SetFormEditorID()
 {
     return true;
 }
 
-// @f4 0x14006b430
+// @f4 0x14006b430  shared/formcomponents/TESForm.h:474
 // Stores a byte flag in the object's field at offset 0x1A.
 void TESForm_SetFormType(uint8_t* object, uint8_t value)
 {
     object[0x1A] = value;
 }
 
-// @f4 0x14006b440
+// @f4 0x14006b440  shared/formcomponents/BGSModelMaterialSwap.h:61
 
 void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* value) {
     pSwapForm = value;
 }
 
-// @f4 0x14006b450
+// @f4 0x14006b450  shared/tesforms/objects/TESObject.h:267
 // Does nothing (an empty override or callback).
 void TESBoundObject_SetObjectVoiceType()
 {
 }
 
-// @f4 0x14006b460
+// @f4 0x14006b460  shared/formcomponents/BGSPickupPutdownSounds.h:59
 
 void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* value)
 {
     pPickupSound = value;
 }
 
-// @f4 0x14006b470
+// @f4 0x14006b470  shared/formcomponents/BGSPickupPutdownSounds.h:60
 
 void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* value) {
     pPutdownSound = value;
 }
 
-// @f4 0x1429a2f90
+// @f4 0x1429a2f90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem();
 int atexit_atonexit(void (*fn)());
@@ -2646,7 +2646,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
-// @f4 0x1429a2fa0
+// @f4 0x1429a2fa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem();
 int atexit_atonexit(void (*fn)());
@@ -2658,7 +2658,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 
-// @f4 0x1429a2fb0
+// @f4 0x1429a2fb0  shared/magic/AlchemyItem.cpp:58
 namespace ns_init_ALCHregister {
 extern char GetComponentsALCH;
 extern char ALCHregister;
@@ -2667,7 +2667,7 @@ void RegisterComponentAccessFunction_ctor(void *text, uint8_t value, void *data)
 void init_ALCHregister() { RegisterComponentAccessFunction_ctor(&ALCHregister, 0x30, &GetComponentsALCH); }
 }   // namespace ns_init_ALCHregister
 
-// @f4 0x1429a2fd0
+// @f4 0x1429a2fd0  shared/magic/AlchemyItem.cpp:57
 namespace ns_init_sAlchemyFactory {
 extern void* sAlchemyFactory;
 extern void* ConcreteObjectFormFactory_AlchemyItem_48_17_2_vftable[];

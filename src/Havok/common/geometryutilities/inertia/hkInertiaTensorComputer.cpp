@@ -11,7 +11,7 @@
 #include "shared/hkStridedVertices.h"
 #include "types/hkInertiaTensorComputer.h"
 
-// @f4 0x141765020
+// @f4 0x141765020  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkInertiaTensorComputer {
 // Four-lane float type of the engine's math library.
 typedef __m128 hkQuadReal;
@@ -72,7 +72,7 @@ hkQuadReal quadAsin(const hkQuadReal& xx)
 }
 }   // namespace ns_hkMath_quadAsin_hkInertiaTensorComputer
 
-// @f4 0x141765120
+// @f4 0x141765120  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkInertiaTensorComputer {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -125,7 +125,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkInertiaTensorComputer
 
-// @f4 0x141765240
+// @f4 0x141765240  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1656
 namespace ns_hkMassProperties_scaleToDensity {
 // src: PC_PDB_2019 0x141765240
 
@@ -151,7 +151,7 @@ void hkMassProperties::scaleToDensity(hkSimdFloat32 const& density)
 }
 }   // namespace ns_hkMassProperties_scaleToDensity
 
-// @f4 0x141765270
+// @f4 0x141765270  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1647
 namespace ns_hkMassProperties_scaleToMass {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -189,7 +189,7 @@ void hkMassProperties::scaleToMass(const hkSimdFloat32& newMass)
 }
 }   // namespace ns_hkMassProperties_scaleToMass
 
-// @f4 0x1417652b0
+// @f4 0x1417652b0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:38
 namespace ns_hkInertiaTensorComputer_computeSphereVolumeMassProperties {
 struct hkMassProperties
 {
@@ -237,7 +237,7 @@ hkResult hkInertiaTensorComputer::computeSphereVolumeMassProperties(float radius
 
 }   // namespace ns_hkInertiaTensorComputer_computeSphereVolumeMassProperties
 
-// @f4 0x141765380
+// @f4 0x141765380  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:383
 namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassProperties {
 // src: PC_PDB_2019 0x141765380 (Havok/Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp)
 // Mass properties of a solid box: the diagonalized inertia goes on the diagonal of the result's inertia tensor.
@@ -299,7 +299,7 @@ hkResult hkInertiaTensorComputer::computeBoxVolumeMassProperties(const hkVector4
 }
 }   // namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassProperties
 
-// @f4 0x141765400
+// @f4 0x141765400  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:396
 extern "C" {
     extern __m128 g_vectorfConstants_3_m128_f32_0;
     extern __m128 g_vectorfConstants_10_m128_f32_0;
@@ -351,7 +351,7 @@ int* hkInertiaTensorComputer_computeBoxVolumeMassPropertiesDiagonalized(int* sta
     return status;
 }
 
-// @f4 0x141765e50
+// @f4 0x141765e50  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:67
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkInertiaTensorComputer_computeSphereSurfaceMassProperties {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -511,7 +511,7 @@ hkResult hkInertiaTensorComputer::computeSphereSurfaceMassProperties(float radiu
 }   // namespace ns_hkInertiaTensorComputer_computeSphereSurfaceMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141766040
+// @f4 0x141766040  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:126
 namespace ns_hkInertiaTensorComputer_computeBoxSurfaceMassProperties {
 
 
@@ -618,7 +618,7 @@ hkResult hkInertiaTensorComputer::computeBoxSurfaceMassProperties(
 }
 }   // namespace ns_hkInertiaTensorComputer_computeBoxSurfaceMassProperties
 
-// @f4 0x141766d80
+// @f4 0x141766d80  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:811
 namespace ns_hkInertiaTensorComputer_computeConvexHullMassProperties {
 extern void* hkInertiaTensorComputer_s_computeConvexHullMassPropertiesFunction;
 
@@ -642,7 +642,7 @@ OutputSlot* hkInertiaTensorComputer_computeConvexHullMassProperties(OutputSlot* 
 }
 }   // namespace ns_hkInertiaTensorComputer_computeConvexHullMassProperties
 
-// @f4 0x141766dc0
+// @f4 0x141766dc0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1666
 struct hkMassProperties
 {
     float m_volume;
@@ -684,7 +684,7 @@ hkResult hkInertiaTensorComputer::computeApproximateConvexHullMassProperties(
     return status;
 }
 
-// @f4 0x141766e60
+// @f4 0x141766e60  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:419
 namespace ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties {
 struct hkResult
 {
@@ -741,7 +741,7 @@ hkResult& hkInertiaTensorComputer_computeVertexHullVolumeMassProperties(hkResult
 }
 }   // namespace ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties
 
-// @f4 0x141767bd0
+// @f4 0x141767bd0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:936
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkInertiaTensorComputer_combineMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -803,7 +803,7 @@ hkResult hkInertiaTensorComputer::combineMassProperties(const hkArray<hkMassElem
 }   // namespace ns_hkInertiaTensorComputer_combineMassProperties
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141767e90
+// @f4 0x141767e90  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1684
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkInertiaTensorComputer_convertInertiaTensorToPrincipleAxis {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -837,7 +837,7 @@ void hkInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3f& in
 }   // namespace ns_hkInertiaTensorComputer_convertInertiaTensorToPrincipleAxis
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417680d0
+// @f4 0x1417680d0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1039
 
 
 void hkInertiaTensorComputer_shiftInertiaToCom(const hkVector4f& arShift, const hkSimdFloat32& arMass, hkMatrix3f& arInertia);
@@ -850,7 +850,7 @@ void hkInertiaTensorComputer_shiftInertiaFromCom(const hkVector4f& arShift, cons
     hkInertiaTensorComputer_shiftInertiaToCom(arShift, negatedMass, arInertia);
 }
 
-// @f4 0x141768100
+// @f4 0x141768100  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:27
 namespace ns_scaleMassProperties {
 struct hkSimdFloat32 {
     __m128 values;
@@ -876,7 +876,7 @@ void scaleMassProperties(hkSimdFloat32* scale, hkMassProperties* massProperties)
 }
 }   // namespace ns_scaleMassProperties
 
-// @f4 0x141768230
+// @f4 0x141768230  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1177
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_InternalInertiaTensorComputer_compProjectionIntegrals {
 // src: Havok 2013.2 Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp + PC_PDB_2019 0x141768230
@@ -1011,7 +1011,7 @@ void InternalInertiaTensorComputer::compProjectionIntegrals(const hkVector4f* v)
 }   // namespace ns_InternalInertiaTensorComputer_compProjectionIntegrals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417685c0
+// @f4 0x1417685c0  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1263
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_InternalInertiaTensorComputer_compFaceIntegrals {
 // src: Havok 2013.2 Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp + PC_PDB_2019 0x1417685c0
@@ -1104,7 +1104,7 @@ void InternalInertiaTensorComputer::compFaceIntegrals(const hkVector4f* v, hkVec
 }   // namespace ns_InternalInertiaTensorComputer_compFaceIntegrals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141768c50
+// @f4 0x141768c50  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1427
 namespace ns_InternalInertiaTensorComputer_compGeometryAabb {
 class hkVector4f {
 public:
@@ -1203,7 +1203,7 @@ void InternalInertiaTensorComputer::compGeometryAabb(const float* vertices, int 
 }
 }   // namespace ns_InternalInertiaTensorComputer_compGeometryAabb
 
-// @f4 0x141768cd0
+// @f4 0x141768cd0  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkSimdFloat32 {
 class hkSimdFloat32;
 
@@ -1229,7 +1229,7 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value
 template void hkArrayUtil::construct<hkSimdFloat32>(hkSimdFloat32* t, int n, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_construct_hkSimdFloat32
 
-// @f4 0x141768ce0
+// @f4 0x141768ce0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkMassElement {
 
 class hkMatrix3f
@@ -1286,7 +1286,7 @@ void hkArrayUtil::constructWithCopy<hkMassElement>(
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkMassElement
 
-// @f4 0x141768d50
+// @f4 0x141768d50  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkSimdFloat32 {
 class hkBaseObject
 {
@@ -1300,13 +1300,13 @@ void hkBaseObject::firstVirtualFunction()
 }
 }   // namespace ns_hkArrayUtil_destruct_hkSimdFloat32
 
-// @f4 0x141768d60
+// @f4 0x141768d60  Havok/common/base/math/vector/sse/hkssesimdreal.inl:604
 void hkSimdFloat32_div_0_0(__m128* value, const __m128* divisor)
 {
     *value = _mm_div_ps(*value, *divisor);
 }
 
-// @f4 0x141768d70
+// @f4 0x141768d70  Havok/common/base/math/vector/sse/hkssesimdreal.inl:20
 extern __m128 g_vectorfConstants_5_m128_f32_0;
 
 __m128* hkSimdFloat32_getConstant_5(__m128* result)
@@ -1315,7 +1315,7 @@ __m128* hkSimdFloat32_getConstant_5(__m128* result)
     return result;
 }
 
-// @f4 0x141768d80
+// @f4 0x141768d80  Havok/common/base/math/vector/sse/hkssesimdreal.inl:20
 extern __m128 g_vectorfConstants_53_m128_f32_0;
 
 __m128* hkSimdFloat32_getConstant_53(__m128* result)
@@ -1324,40 +1324,40 @@ __m128* hkSimdFloat32_getConstant_53(__m128* result)
     return result;
 }
 
-// @f4 0x141768d90
+// @f4 0x141768d90  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkMassElement: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkMassElement(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x141768de0
+// @f4 0x141768de0  Havok/common/base/math/vector/sse/hkssesimdreal.inl:593
 void hkSimdFloat32_setDiv_0_0(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_div_ps(*a, *b);
 }
 
-// @f4 0x141768df0
+// @f4 0x141768df0  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 void hkVector4f_setPermutation_4097(__m128* dst, const __m128* src)
 {
     *dst = _mm_shuffle_ps(*src, *src, 0x41);
 }
 
-// @f4 0x141768e00
+// @f4 0x141768e00  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 void hkVector4f_setPermutation_4643(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0xE9);
 }
 
-// @f4 0x141768e10
+// @f4 0x141768e10  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 void hkVector4f_setPermutation_8483(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0xe6);
 }
 
-// @f4 0x141768e20
+// @f4 0x141768e20  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 void hkVector4f_setPermutation_8721(__m128* dst, const __m128* src) {
     *dst = _mm_shuffle_ps(*src, *src, 0x5a);
 }
 
-// @f4 0x141768e30
+// @f4 0x141768e30  Havok/common/base/math/vector/sse/hkssevector4.inl:309
 namespace ns_hkVector4f_setSelect_9 {
 struct hkVector4f
 {
@@ -1381,7 +1381,7 @@ void hkVector4f::setSelect(const hkVector4f& trueValue, const hkVector4f& falseV
 }
 }   // namespace ns_hkVector4f_setSelect_9
 
-// @f4 0x141768e50
+// @f4 0x141768e50  Havok/common/base/math/vector/sse/hkssevector4.inl:309
 namespace ns_hkVector4f_setSelect_10 {
 // The 16-byte component mask the select uses.
 extern __m128 hkVector4fComparison_maskToComparison_40_hkInertiaTensorComputer;
@@ -1405,13 +1405,13 @@ void hkVector4f::setSelect(const hkVector4f& trueValue, const hkVector4f& falseV
 template void hkVector4f::setSelect<10>(const hkVector4f& trueValue, const hkVector4f& falseValue);
 }   // namespace ns_hkVector4f_setSelect_10
 
-// @f4 0x141768e70
+// @f4 0x141768e70  Havok/common/base/math/vector/sse/hkssevector4.inl:291
 void hkVector4f_setSelect_12(__m128* result, const __m128* a, const __m128* b)
 {
     *result = _mm_shuffle_ps(*b, *a, 0xe4);
 }
 
-// @f4 0x141768e80
+// @f4 0x141768e80  Havok/common/base/math/vector/sse/hkssesimdreal.inl:652
 namespace ns_hkSimdFloat32_sqrt_0_1 {
 // addr: 0x141768e80
 // src: reasoned from instruction sequence
@@ -1431,7 +1431,7 @@ hkSimdFloat32* hkSimdFloat32::sqrt(hkSimdFloat32* out) const
 }
 }   // namespace ns_hkSimdFloat32_sqrt_0_1
 
-// @f4 0x141768ea0
+// @f4 0x141768ea0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_ctor {
 struct Object;
 
@@ -1452,7 +1452,7 @@ Object* hkArray_hkSimdFloat32_hkContainerHeapAllocator_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_ctor
 
-// @f4 0x141768ec0
+// @f4 0x141768ec0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkSimdFloat32_ctor {
 struct Object;
 
@@ -1473,7 +1473,7 @@ Object* hkArrayBase_hkSimdFloat32_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkSimdFloat32_ctor
 
-// @f4 0x141768ee0
+// @f4 0x141768ee0  Havok/common/base/container/array/hkarray.inl:612
 namespace ns_hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_ctor {
 // src: PDB 1.10.155
 struct hkMassProperties
@@ -1539,7 +1539,7 @@ hkInplaceMassArray* hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_ctor
 }
 }   // namespace ns_hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_ctor
 
-// @f4 0x141768f40
+// @f4 0x141768f40  Havok/common/base/container/array/hkarray.inl:612
 namespace ns_hkInplaceArray_hkMassElement_3_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141768f40
 
@@ -1601,7 +1601,7 @@ hkInplaceArray<T, N, Allocator>::hkInplaceArray(int size)
 template hkInplaceArray<hkMassElement, 3, hkContainerHeapAllocator>::hkInplaceArray(int);
 }   // namespace ns_hkInplaceArray_hkMassElement_3_hkContainerHeapAllocator_ctor
 
-// @f4 0x141768fb0
+// @f4 0x141768fb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141768fb0)
 
@@ -1639,7 +1639,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_dtor
 
-// @f4 0x141769020
+// @f4 0x141769020  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141769020)
 
@@ -1670,7 +1670,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_dtor
 
-// @f4 0x141769080
+// @f4 0x141769080  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkMassElement_3_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141769080)
 
@@ -1701,7 +1701,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkMassElement_3_hkContainerHeapAllocator_dtor
 
-// @f4 0x141769120
+// @f4 0x141769120  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSimdFloat32_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -1743,7 +1743,7 @@ void hkArrayBase<hkSimdFloat32>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkSimdFloat32_clearAndDeallocate
 
-// @f4 0x141769180
+// @f4 0x141769180  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkMassElement_pushBack {
 class hkMemoryAllocator
 {
@@ -1828,7 +1828,7 @@ public:
 template void hkArrayBase<hkMassElement>::_pushBack(hkMemoryAllocator& alloc, const hkMassElement& t);
 }   // namespace ns_hkArrayBase_hkMassElement_pushBack
 
-// @f4 0x141769220
+// @f4 0x141769220  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkSimdFloat32_reserve {
 class hkMemoryAllocator {
 public:
@@ -1885,7 +1885,7 @@ hkResult hkArrayBase<hkSimdFloat32>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkSimdFloat32_reserve
 
-// @f4 0x1417692e0
+// @f4 0x1417692e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkGeometry_Triangle_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1916,7 +1916,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_setSize
 
-// @f4 0x141769340
+// @f4 0x141769340  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkSimdFloat32_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1947,7 +1947,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkSimdFloat32_setSize
 
-// @f4 0x141769490
+// @f4 0x141769490  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141769490)
 
@@ -1985,7 +1985,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141769560
+// @f4 0x141769560  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_pushBack {
 struct Object;
 
@@ -2027,7 +2027,7 @@ void hkArray_hkMassElement_hkContainerHeapAllocator_pushBack(Object* apArg1, voi
 }
 }   // namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141769610
+// @f4 0x141769610  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2059,7 +2059,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_setSize
 
-// @f4 0x141769670
+// @f4 0x141769670  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

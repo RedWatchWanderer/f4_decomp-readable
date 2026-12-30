@@ -10,7 +10,7 @@
 #include "NiAVObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141627370
+// @f4 0x141627370  bsanimation/BShkbAnimationGraph.cpp:3842
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BShkbAnimationGraph_ChangeMotionOnAttachmentsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS

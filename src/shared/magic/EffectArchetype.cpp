@@ -10,7 +10,7 @@
 #include "BSTEventSource.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x14006c380
+// @f4 0x14006c380  shared/magic/EffectArchetype.cpp:167
 namespace ns_EffectArchetypes_GetArchetypeName {
 struct E {
     void* ptr;
@@ -28,7 +28,7 @@ void* EffectArchetypes_GetArchetypeName(int aeID)
 }
 }   // namespace ns_EffectArchetypes_GetArchetypeName
 
-// @f4 0x14006c3a0
+// @f4 0x14006c3a0  shared/magic/EffectArchetype.cpp:176
 struct E {
     void* ptr;
     uint64_t unk08;
@@ -44,7 +44,7 @@ void* EffectArchetypes_GetFixedActorValue(int idx)
     return EffectArchetypes_Archetypes_0_pFixedActorValue[idx].ptr;
 }
 
-// @f4 0x14006c3c0
+// @f4 0x14006c3c0  shared/magic/EffectArchetype.cpp:185
 // One 0x28-byte entry of a static type table; the first dword holds flag bits.
 struct TypeTableEntry {
     uint32_t flags;
@@ -59,7 +59,7 @@ bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask)
     return (EffectArchetypes_Archetypes_0_iFlags[index].flags & mask) != 0;
 }
 
-// @f4 0x14006c3e0
+// @f4 0x14006c3e0  shared/magic/EffectArchetype.cpp:157
 namespace ns_EffectArchetypes_GetEffectSettingFlags {
 struct E {
     void* ptr;
@@ -80,7 +80,7 @@ void EffectArchetypes_GetEffectSettingFlags(int aeID, uint32_t* aruiOverride, ui
 }
 }   // namespace ns_EffectArchetypes_GetEffectSettingFlags
 
-// @f4 0x14006c410
+// @f4 0x14006c410  shared/magic/EffectArchetype.cpp:194
 struct Entry40 {
     int value;
     char pad[36];
@@ -93,7 +93,7 @@ int EffectArchetypes_GetAssociatedFormType(int aeID)
     return EffectArchetypes_Archetypes_0_eAssociatedForm[aeID].value;
 }
 
-// @f4 0x14006c430
+// @f4 0x14006c430  shared/magic/EffectArchetype.cpp:108
 namespace ns_EffectArchetypes_InitArchetypeActorValuePointers {
 void* BSTSingletonImplicit_ActorValue_QInstance();
 extern void* EffectArchetypes_Archetypes_6_pFixedActorValue;
@@ -126,7 +126,7 @@ void EffectArchetypes_InitArchetypeActorValuePointers()
 }
 }   // namespace ns_EffectArchetypes_InitArchetypeActorValuePointers
 
-// @f4 0x14006c530
+// @f4 0x14006c530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectArchetype_lambda_ff2c418e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -142,7 +142,7 @@ bool EffectArchetype_lambda_ff2c418e_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_EffectArchetype_lambda_ff2c418e_operator_call
 
-// @f4 0x14006c5b0
+// @f4 0x14006c5b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectArchetype_lambda_5efdfb74_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -158,7 +158,7 @@ bool EffectArchetype_lambda_5efdfb74_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_EffectArchetype_lambda_5efdfb74_operator_call
 
-// @f4 0x14006c640
+// @f4 0x14006c640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectArchetype_lambda_19620b83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -170,7 +170,7 @@ bool EffectArchetype_lambda_19620b83_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_EffectArchetype_lambda_19620b83_operator_call
 
-// @f4 0x14006c660
+// @f4 0x14006c660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectArchetype_lambda_19620b83_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -183,7 +183,7 @@ bool EffectArchetype_lambda_19620b83_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_EffectArchetype_lambda_19620b83_helper_func_cdecl
 
-// @f4 0x14006c690
+// @f4 0x14006c690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectArchetype_lambda_2904f904_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -203,7 +203,7 @@ bool EffectArchetype_lambda_2904f904_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_EffectArchetype_lambda_2904f904_operator_call
 
-// @f4 0x14006c6e0
+// @f4 0x14006c6e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectArchetype_lambda_2904f904_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -223,7 +223,7 @@ bool EffectArchetype_lambda_2904f904_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_EffectArchetype_lambda_2904f904_helper_func_cdecl
 
-// @f4 0x14006c750
+// @f4 0x14006c750  shared/magic/EffectArchetype.cpp:126
 namespace ns_EffectArchetypes_MainStatusHandler_ctor {
 namespace EffectArchetypes
 {
@@ -251,7 +251,7 @@ namespace EffectArchetypes
 }
 }   // namespace ns_EffectArchetypes_MainStatusHandler_ctor
 
-// @f4 0x14006c790
+// @f4 0x14006c790  shared/magic/EffectArchetype.cpp:132
 namespace ns_EffectArchetypes_MainStatusHandler_dtor {
 namespace EffectArchetypes { class MainStatusHandler { public: virtual ~MainStatusHandler() {} }; }
 namespace MainStatus { struct StageEvent {}; }
@@ -327,7 +327,7 @@ EffectArchetypes_MainStatusHandler_scalar_deleting_dtor::EffectArchetypes_MainSt
     }
 }
 
-// @f4 0x14006c880
+// @f4 0x14006c880  shared/magic/EffectArchetype.cpp:141
 namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent {
 namespace MainStatus {
 struct StageEvent {
@@ -356,7 +356,7 @@ uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
 }
 }   // namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent
 
-// @f4 0x14006c8a0
+// @f4 0x14006c8a0  shared/ai/ActorValue.h:193
 namespace ns_ActorValue_QAGGRESSION {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -368,7 +368,7 @@ void* ActorValue_QAGGRESSION()
 }
 }   // namespace ns_ActorValue_QAGGRESSION
 
-// @f4 0x14006c8c0
+// @f4 0x14006c8c0  shared/ai/ActorValue.h:210
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -378,7 +378,7 @@ void* ActorValue_QCONFIDENCE()
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x98);
 }
 
-// @f4 0x14006c8e0
+// @f4 0x14006c8e0  shared/ai/ActorValue.h:218
 namespace ns_ActorValue_QHEALTH {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -390,7 +390,7 @@ void* ActorValue_QHEALTH()
 }
 }   // namespace ns_ActorValue_QHEALTH
 
-// @f4 0x14006c900
+// @f4 0x14006c900  shared/ai/ActorValue.h:224
 namespace ns_ActorValue_QINVISIBILITY {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -402,7 +402,7 @@ void* ActorValue_QINVISIBILITY()
 }
 }   // namespace ns_ActorValue_QINVISIBILITY
 
-// @f4 0x14006c920
+// @f4 0x14006c920  shared/ai/ActorValue.h:236
 namespace ns_ActorValue_QNIGHT_EYE_BONUS {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -414,7 +414,7 @@ void* ActorValue_QNIGHT_EYE_BONUS()
 }
 }   // namespace ns_ActorValue_QNIGHT_EYE_BONUS
 
-// @f4 0x14006c940
+// @f4 0x14006c940  shared/ai/ActorValue.h:292
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -424,7 +424,7 @@ void* ActorValue_QPARALYSIS()
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x320);
 }
 
-// @f4 0x14006c970
+// @f4 0x14006c970  shared/ai/ActorValue.h:274
 namespace ns_ActorValue_QWEAPON_SPEED_MULT {
 struct SharedEffectResources;
 extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
@@ -436,7 +436,7 @@ void* ActorValue_QWEAPON_SPEED_MULT()
 }
 }   // namespace ns_ActorValue_QWEAPON_SPEED_MULT
 
-// @f4 0x1429a3060
+// @f4 0x1429a3060  shared/magic/EffectArchetype.cpp:53
 namespace ns_init_EffectArchetypes_Archetypes {
 struct ActorValueInfo;
 extern ActorValueInfo** BSTSingletonImplicit_ActorValue_QInstance();
@@ -718,7 +718,7 @@ void init_EffectArchetypes_Archetypes() {
 }
 }   // namespace ns_init_EffectArchetypes_Archetypes
 
-// @f4 0x1429a3880
+// @f4 0x1429a3880  shared/magic/EffectArchetype.cpp:149
 namespace ns_init_EffectArchetypes_StatusHandler {
 void MainStatus_RegisterForStageEvents(void* object);
 void atexit_atonexit(void (*callback)());

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c51a50
+// @f4 0x141c51a50  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:20
 namespace ns_NiStepRotKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_17)();
 extern void* NiAnimationKey_ms_curves_17;
@@ -55,7 +55,7 @@ uint32_t NiStepRotKey_RegisterLoader()
 }
 }   // namespace ns_NiStepRotKey_RegisterLoader
 
-// @f4 0x141c51b10
+// @f4 0x141c51b10  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:25
 namespace ns_NiStepRotKey_RegisterSupportedFunctions {
 // Fills one cell of the dispatch tables (indexed by two kinds, six columns per row): three handlers are set and
 // three slots are cleared.
@@ -86,12 +86,12 @@ void NiStepRotKey_RegisterSupportedFunctions(int eContent, int eType)
 }
 }   // namespace ns_NiStepRotKey_RegisterSupportedFunctions
 
-// @f4 0x141c51ca0
+// @f4 0x141c51ca0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:135
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiRotKey_SaveBinary(self, p + i); }
 
-// @f4 0x141c51d00
+// @f4 0x141c51d00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:43
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
 void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
@@ -104,7 +104,7 @@ void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   return;
 }
 
-// @f4 0x141c51e00
+// @f4 0x141c51e00  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:57
 namespace ns_NiStepRotKey_DeleteArray {
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
@@ -126,7 +126,7 @@ void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
 }
 }   // namespace ns_NiStepRotKey_DeleteArray
 
-// @f4 0x141c520f0
+// @f4 0x141c520f0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:37
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotKey_FillDerivedVals();
 
@@ -136,7 +136,7 @@ void NiStepRotKey_FillDerivedVals(void)
     return;
 }
 
-// @f4 0x141c52100
+// @f4 0x141c52100  gamebryo/corelibs/nianimation/NiStepRotKey.inl:17
 // NiStepRotKey_ctor: resets a keyed value: time -1 and all four components zero. Returns it.
 
 struct Float4Value
@@ -164,7 +164,7 @@ TimedFloat4* TimedFloat4::NiStepRotKey_ctor()
     return this;
 }
 
-// @f4 0x141c52130
+// @f4 0x141c52130  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:20
 namespace ns_NiStepRotKeyautoloader_ctor {
 struct NiStepRotKeyautoloader;
 extern int NiStepRotKeyautoloaderresult;
@@ -208,7 +208,7 @@ void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x141c521f0
+// @f4 0x141c521f0  gamebryo/corelibs/nianimation/NiStepRotKey.inl:35
 namespace ns_NiStepRotKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotKey_Equal();
@@ -220,7 +220,7 @@ void NiStepRotKey_Equal(void)
 }
 }   // namespace ns_NiStepRotKey_Equal
 
-// @f4 0x142af2200
+// @f4 0x142af2200  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:20
 extern uint32_t NiStepRotKeyautoloaderresult;
 uint32_t NiStepRotKey_RegisterLoader();
 

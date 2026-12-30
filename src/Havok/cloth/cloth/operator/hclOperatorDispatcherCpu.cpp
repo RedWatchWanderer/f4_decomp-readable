@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141dd9500
+// @f4 0x141dd9500  Havok/cloth/cloth/operator/hclOperatorDispatcherCpu.cpp:51
 struct ClothBuffer { char bufferData[0x100]; int activeIndex; };
 struct TransformSet;
 struct ClothSimulation;

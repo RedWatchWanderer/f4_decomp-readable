@@ -16,7 +16,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/TaskQueueInterface.h"
 
-// @f4 0x140b42670
+// @f4 0x140b42670  game/interface/menus/LooksMenu.cpp:2474
 namespace ns_LooksMenu_ComputeWeightPoint {
 namespace Scaleform {
 namespace GFx {
@@ -109,7 +109,7 @@ void LooksMenu::ComputeWeightPoint(const NiPoint2& arCurrLoc)
 }
 }   // namespace ns_LooksMenu_ComputeWeightPoint
 
-// @f4 0x140b42910
+// @f4 0x140b42910  game/interface/menus/LooksMenu.cpp:2529
 namespace ns_LooksMenu_MoveSculptCursor {
 namespace Scaleform {
 namespace GFx {
@@ -214,7 +214,7 @@ void LooksMenu::MoveSculptCursor(float aX, float aY)
 }
 }   // namespace ns_LooksMenu_MoveSculptCursor
 
-// @f4 0x140b42c40
+// @f4 0x140b42c40  game/interface/menus/LooksMenu.cpp:186
 namespace ns_LooksMenuUtils_ShowLooksMenu {
 // src: PC_PDB_2019 0x140b42c40 (function name, the parameters apTarget, aMode, apFemaleSpouse, apMaleSpouse and apVendor)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names, the layouts of the
@@ -465,7 +465,7 @@ void LooksMenuUtils::ShowLooksMenu(TESObjectREFR* apTarget, unsigned int aMode, 
 }
 }   // namespace ns_LooksMenuUtils_ShowLooksMenu
 
-// @f4 0x140b44460
+// @f4 0x140b44460  game/interface/menus/LooksMenu.cpp:1370
 namespace ns_LooksMenuUtils_ExitConfirmCallback_operator_call {
 class BSFixedString {
 public:
@@ -519,7 +519,7 @@ void ExitConfirmCallback::operator()(char acButtonPressed)
 }
 }   // namespace ns_LooksMenuUtils_ExitConfirmCallback_operator_call
 
-// @f4 0x140b44bd0
+// @f4 0x140b44bd0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -594,49 +594,49 @@ IMenu* TMenuFactory<LooksMenu, &g_pLooksMenuName>::CreateMenu(UIMessage& arMessa
 }
 }   // namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu
 
-// @f4 0x142a84df0
+// @f4 0x142a84df0  game/interface/menus/LooksMenu.cpp:88
 namespace ns_init_fLooksMenuBodyMouseScale {
 // src: PC_PDB_2019 0x142a84df0: fLooksMenuBodyMouseScale. One definition, two functions: its dynamic initializer 0x142a84df0 and its atexit
 // destructor 0x142bccb70.
 SettingT<INISettingCollection> fLooksMenuBodyMouseScale("fLooksMenuBodyMouseScale:Interface", 0.001f);
 }   // namespace ns_init_fLooksMenuBodyMouseScale
 
-// @f4 0x142a853a0
+// @f4 0x142a853a0  game/interface/menus/LooksMenu.cpp:86
 namespace ns_init_fLooksMenuHeadTrackYawMax {
 // src: PC_PDB_2019 0x142a853a0: fLooksMenuHeadTrackYawMax. One definition, two functions: its dynamic initializer 0x142a853a0 and its atexit
 // destructor 0x142bcceb0.
 SettingT<INISettingCollection> fLooksMenuHeadTrackYawMax("fLooksMenuHeadTrackYawMax:Interface", 60.0f);
 }   // namespace ns_init_fLooksMenuHeadTrackYawMax
 
-// @f4 0x142a85410
+// @f4 0x142a85410  game/interface/menus/LooksMenu.cpp:84
 namespace ns_init_fLooksMenuHeadTrackYawMin {
 // src: PC_PDB_2019 0x142a85410: fLooksMenuHeadTrackYawMin. One definition, two functions: its dynamic initializer 0x142a85410 and its atexit
 // destructor 0x142bccef0.
 SettingT<INISettingCollection> fLooksMenuHeadTrackYawMin("fLooksMenuHeadTrackYawMin:Interface", -60.0f);
 }   // namespace ns_init_fLooksMenuHeadTrackYawMin
 
-// @f4 0x142a85480
+// @f4 0x142a85480  game/interface/menus/LooksMenu.cpp:82
 namespace ns_init_fLooksMenuHeadTrackYawScale {
 // src: PC_PDB_2019 0x142a85480: fLooksMenuHeadTrackYawScale. One definition, two functions: its dynamic initializer 0x142a85480 and its atexit
 // destructor 0x142bccf30.
 SettingT<INISettingCollection> fLooksMenuHeadTrackYawScale("fLooksMenuHeadTrackYawScale:Interface", 70.0f);
 }   // namespace ns_init_fLooksMenuHeadTrackYawScale
 
-// @f4 0x142a85680
+// @f4 0x142a85680  game/interface/menus/LooksMenu.cpp:96
 namespace ns_init_sFaceRegionMaskFemale {
 // src: PC_PDB_2019 0x142a85680: sFaceRegionMaskFemale. One definition, two functions: its dynamic initializer 0x142a85680 and its atexit
 // destructor 0x142bccfd0.
 SettingT<GameSettingCollection> sFaceRegionMaskFemale("sFaceRegionMaskFemale", "Interface\\CharacterGen\\FemaleHeadMask.dds");
 }   // namespace ns_init_sFaceRegionMaskFemale
 
-// @f4 0x142a856e0
+// @f4 0x142a856e0  game/interface/menus/LooksMenu.cpp:95
 namespace ns_init_sFaceRegionMaskMale {
 // src: PC_PDB_2019 0x142a856e0: sFaceRegionMaskMale. One definition, two functions: its dynamic initializer 0x142a856e0 and its atexit
 // destructor 0x142bcd010.
 SettingT<GameSettingCollection> sFaceRegionMaskMale("sFaceRegionMaskMale", "Interface\\CharacterGen\\MaleHeadMask.dds");
 }   // namespace ns_init_sFaceRegionMaskMale
 
-// @f4 0x142a85800
+// @f4 0x142a85800  game/interface/menus/LooksMenu.cpp:93
 namespace ns_init_uMaxLooksMenuFaceUpdateRate {
 // src: PC_PDB_2019 0x142a85800: uMaxLooksMenuFaceUpdateRate. One definition, two functions: its dynamic initializer 0x142a85800 and its atexit
 // destructor 0x142bcd090.

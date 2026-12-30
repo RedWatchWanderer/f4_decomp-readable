@@ -6,7 +6,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaParameterizeAnimationUtil.h"
 
-// @f4 0x142013880
+// @f4 0x142013880  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:135
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #define HK_DISABLE_MATH_CONSTRUCTORS

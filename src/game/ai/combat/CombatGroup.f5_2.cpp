@@ -22,7 +22,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatBlackboard.h"
 
-// @f4 0x14102b7f0
+// @f4 0x14102b7f0  game/ai/combat/CombatGroup.cpp:3011
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

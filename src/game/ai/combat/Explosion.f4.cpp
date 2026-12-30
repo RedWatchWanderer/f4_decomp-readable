@@ -47,7 +47,7 @@
 #include "types/TESLeveledList.h"
 #include "enums/LeveledListAllBelowForce.h"
 
-// @f4 0x140fa9d90
+// @f4 0x140fa9d90  game/ai/combat/Explosion.cpp:205
 namespace ns_Explosion_Manager_Add {
 extern "C"
 {
@@ -178,7 +178,7 @@ void Explosion::Manager::Add(Explosion* apExplosion)
 }
 }   // namespace ns_Explosion_Manager_Add
 
-// @f4 0x140fa9ed0
+// @f4 0x140fa9ed0  game/ai/combat/Explosion.cpp:228
 namespace ns_Explosion_Manager_Remove {
 extern __declspec(thread) unsigned etMemContextS;
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -263,7 +263,7 @@ void Explosion::Manager::Remove(Explosion* apExplosion)
 }
 }   // namespace ns_Explosion_Manager_Remove
 
-// @f4 0x140faa010
+// @f4 0x140faa010  game/ai/combat/Explosion.cpp:246
 namespace ns_Explosion_Manager_RemoveAll {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -301,7 +301,7 @@ void Explosion::Manager::RemoveAll()
 }
 }   // namespace ns_Explosion_Manager_RemoveAll
 
-// @f4 0x140faa160
+// @f4 0x140faa160  game/ai/combat/Explosion.cpp:292
 namespace ns_Explosion_Manager_Update_float {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -479,7 +479,7 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
 }
 }   // namespace ns_Explosion_Manager_Update_float
 
-// @f4 0x140faa520
+// @f4 0x140faa520  game/ai/combat/Explosion.cpp:370
 namespace ns_Explosion_Manager_SaveGame {
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -604,7 +604,7 @@ void Explosion::Manager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_Explosion_Manager_SaveGame
 
-// @f4 0x140faa6f0
+// @f4 0x140faa6f0  game/ai/combat/Explosion.cpp:260
 namespace ns_Explosion_Manager_RemoveAtChecked {
 // addr: 0x140faa6f0
 // src: public symbol Explosion::Manager::RemoveAtChecked, PC_PDB_2019 0x140faa6f0
@@ -654,7 +654,7 @@ void Manager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
 }
 }   // namespace ns_Explosion_Manager_RemoveAtChecked
 
-// @f4 0x140fab970
+// @f4 0x140fab970  game/ai/combat/Explosion.cpp:616
 namespace ns_Explosion_SpawnExplosion {
 class BGSExplosion;
 class MagicItem;
@@ -889,7 +889,7 @@ Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
 }
 }   // namespace ns_Explosion_SpawnExplosion
 
-// @f4 0x140fabc60
+// @f4 0x140fabc60  game/ai/combat/Explosion.cpp:688
 namespace ns_Explosion_Initialize {
 extern __declspec(thread) uint32_t etMemContextS;
 struct ScopedMemoryContext {
@@ -1178,7 +1178,7 @@ void Explosion::Initialize() {
 }
 }   // namespace ns_Explosion_Initialize
 
-// @f4 0x140faca20
+// @f4 0x140faca20  game/ai/combat/Explosion.cpp:2320
 namespace ns_Explosion_LoadGame {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1560,7 +1560,7 @@ void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Explosion_LoadGame
 
-// @f4 0x140facf90
+// @f4 0x140facf90  game/ai/combat/Explosion.cpp:1860
 namespace ns_Explosion_GetDamage {
 class ActorValueInfo {
 public:
@@ -1681,7 +1681,7 @@ float Explosion::GetDamage()
 }
 }   // namespace ns_Explosion_GetDamage
 
-// @f4 0x140fad140
+// @f4 0x140fad140  game/ai/combat/Explosion.cpp:1327
 namespace ns_Explosion_SetActorCause {
 class ActorCause {
 public:
@@ -1802,7 +1802,7 @@ void Explosion::SetActorCause(ActorCause* apActorCause)
 }
 }   // namespace ns_Explosion_SetActorCause
 
-// @f4 0x140fad790
+// @f4 0x140fad790  game/ai/combat/Explosion.cpp:1815
 namespace ns_Explosion_AddTarget {
 // The engine's dynamic array (only what this unit uses).
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1989,7 +1989,7 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apTargetRef, boo
 }
 }   // namespace ns_Explosion_AddTarget
 
-// @f4 0x140fae220
+// @f4 0x140fae220  game/ai/combat/Explosion.cpp:1452
 #pragma push_macro("VSLOT")
 namespace ns_Explosion_ApplyForces {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -2232,7 +2232,7 @@ void Explosion::ApplyForces()
 }   // namespace ns_Explosion_ApplyForces
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140fb0520
+// @f4 0x140fb0520  game/ai/combat/Explosion.cpp:745
 namespace ns_Explosion_GetExplosionArtReady {
 // src: PC_PDB_2019 0x140fb0520 (Explosion::GetExplosionArtReady, Game/AI/Combat/Explosion.cpp)
 // True once the explosion has its 3D, or once its model entry has finished loading (the 3D is then loaded here).
@@ -2438,7 +2438,7 @@ bool Explosion::GetExplosionArtReady()
 }
 }   // namespace ns_Explosion_GetExplosionArtReady
 
-// @f4 0x140fb05d0
+// @f4 0x140fb05d0  game/ai/combat/Explosion.cpp:1705
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2640,7 +2640,7 @@ void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fb0a60
+// @f4 0x140fb0a60  game/ai/combat/Explosion.cpp:769
 namespace ns_Explosion_CheckInit3D {
 struct ScopedMemoryContext {
     explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -3066,7 +3066,7 @@ bool Explosion::CheckInit3D() {
 }
 }   // namespace ns_Explosion_CheckInit3D
 
-// @f4 0x140fb2ee0
+// @f4 0x140fb2ee0  game/ai/combat/Explosion.cpp:1408
 namespace ns_Explosion_lambda_306420c5_operator_call {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance; // monitor stream TLS slot
@@ -3406,7 +3406,7 @@ int lambda_306420c5eee27fd4f6ba5b54c687ec85::operator()(bhkNPCollisionObject *ap
 }
 }   // namespace ns_Explosion_lambda_306420c5_operator_call
 
-// @f4 0x142ab4f00
+// @f4 0x142ab4f00  game/ai/combat/Explosion.cpp:129
 namespace ns_init_iExplosionDebug {
 // src: PC_PDB_2019 0x142ab4f00: iExplosionDebug. One definition, two functions: its dynamic initializer 0x142ab4f00 and its atexit
 // destructor 0x142be86a0.

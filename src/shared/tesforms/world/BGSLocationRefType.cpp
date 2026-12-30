@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
 
-// @f4 0x14038d330
+// @f4 0x14038d330  shared/tesforms/world/BGSLocationRefType.cpp:21
 namespace ns_BGSLocationRefType_ctor {
 struct BGSLocationRefType
 {
@@ -26,7 +26,7 @@ BGSLocationRefType* BGSLocationRefType_ctor(BGSLocationRefType* apThis)
 }
 }   // namespace ns_BGSLocationRefType_ctor
 
-// @f4 0x14038d360
+// @f4 0x14038d360  shared/tesforms/world/BGSLocationRefType.cpp:27
 namespace ns_BGSLocationRefType_dtor {
 extern void* BGSLocationRefType_vftable[];
 void BGSKeyword_ClearData(void* apThis);
@@ -40,7 +40,7 @@ void BGSLocationRefType_dtor(void** apThis)
 }
 }   // namespace ns_BGSLocationRefType_dtor
 
-// @f4 0x14038d390
+// @f4 0x14038d390  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_ctor {
 class BGSLocationRefType;
 
@@ -65,7 +65,7 @@ ConcreteFormFactory<BGSLocationRefType, 5>::ConcreteFormFactory(const char* name
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_ctor
 
-// @f4 0x14038d400
+// @f4 0x14038d400  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_dtor {
 class BGSLocationRefType;
 
@@ -187,7 +187,7 @@ void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x14038d5b0
+// @f4 0x14038d5b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_Create {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -240,7 +240,7 @@ TESForm* ConcreteFormFactory<BGSLocationRefType, 5>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_Create
 
-// @f4 0x14038d620
+// @f4 0x14038d620  shared/tesforms/character/BGSKeyword.h:168
 struct BGSKeyword;
 
 struct BGSKeyword
@@ -256,7 +256,7 @@ void BGSKeyword_GetFormEditorID(BGSKeyword* apArg1)
     BSFixedString_QString(&apArg1->m20);
 }
 
-// @f4 0x14038d630
+// @f4 0x14038d630  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -268,7 +268,7 @@ ENUM_FORM_ID GetBGSLocationRefTypeFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormID
 
-// @f4 0x14038d640
+// @f4 0x14038d640  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -280,7 +280,7 @@ void* ConcreteFormFactory_BGSLocationRefType_5_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormName
 
-// @f4 0x14038d650
+// @f4 0x14038d650  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -290,7 +290,7 @@ OBJECT_CATEGORY_TYPE GetBGSLocationRefTypeFactoryObjectCategory(const IFormFacto
     return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
 }
 
-// @f4 0x14038d660
+// @f4 0x14038d660  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -302,7 +302,7 @@ void* ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName(UnkObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectName
 
-// @f4 0x14038d670
+// @f4 0x14038d670  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -314,7 +314,7 @@ OBJECT_TYPE GetBGSLocationRefTypeFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectType
 
-// @f4 0x1429cb000
+// @f4 0x1429cb000  shared/tesforms/world/BGSLocationRefType.cpp:15
 extern void* sLocationRefTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

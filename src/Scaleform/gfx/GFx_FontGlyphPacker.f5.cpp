@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_FontGlyphPacker in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14239fb10
+// @f4 0x14239fb10  Scaleform/gfx/GFx_FontGlyphPacker.cpp:510
 namespace ns_Scaleform_GFx_FontGlyphPacker_GenerateFontBitmaps {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

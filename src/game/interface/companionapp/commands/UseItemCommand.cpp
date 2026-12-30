@@ -11,7 +11,7 @@
 #include "types/MemoryManager.h"
 #include "types/UseItemCommand.h"
 
-// @f4 0x1409fc640
+// @f4 0x1409fc640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UseItemCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -31,7 +31,7 @@ bool UseItemCommand_lambda_3917b636_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_UseItemCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409fc690
+// @f4 0x1409fc690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool UseItemCommand_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_UseItemCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409fc6e0
+// @f4 0x1409fc6e0  game/interface/companionapp/commands/UseItemCommand.cpp:35
 struct Object
 {
 	void** pVtable;
@@ -71,7 +71,7 @@ Object* UseItemCommand_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x1409fc710
+// @f4 0x1409fc710  game/interface/companionapp/commands/UseItemCommand.cpp:41
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_asUInt(uint64_t);
 
@@ -89,7 +89,7 @@ uint64_t UseItemCommand_Init(uint64_t self, uint64_t arParams)
     return callResult6;
 }
 
-// @f4 0x1409fc780
+// @f4 0x1409fc780  game/interface/companionapp/commands/UseItemCommand.cpp:51
 namespace ns_UseItemCommand_DoValidate {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -135,7 +135,7 @@ void* UseItemCommand_DoValidate(UseItemCommand* request)
 }
 }   // namespace ns_UseItemCommand_DoValidate
 
-// @f4 0x1409fc840
+// @f4 0x1409fc840  game/interface/companionapp/commands/UseItemCommand.cpp:73
 namespace ns_UseItemCommand_DoExecute {
 struct BSFixedString
 {
@@ -260,7 +260,7 @@ Message* UseItemCommand::UseItemCommand_DoExecute()
 }
 }   // namespace ns_UseItemCommand_DoExecute
 
-// @f4 0x1409fca10
+// @f4 0x1409fca10  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
@@ -278,7 +278,7 @@ bool UseItemCommand_lambda_9ace8be9_operator_call(const RegistryKey* key, Regist
     return false;
 }
 
-// @f4 0x1409fca90
+// @f4 0x1409fca90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UseItemCommand_lambda_518361f4_operator_call {
 class RegistryItem;
 
@@ -298,7 +298,7 @@ bool UseItemCommand_lambda_518361f4_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_UseItemCommand_lambda_518361f4_operator_call
 
-// @f4 0x1409fcb10
+// @f4 0x1409fcb10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UseItemCommand_lambda_e27e7903_operator_call {
 class RegistryItem;
 
@@ -318,7 +318,7 @@ bool UseItemCommand_lambda_e27e7903_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_UseItemCommand_lambda_e27e7903_operator_call
 
-// @f4 0x1409fcb90
+// @f4 0x1409fcb90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UseItemCommand_lambda_ca37d282_operator_call {
 class RegistryItem;
 
@@ -338,7 +338,7 @@ bool UseItemCommand_lambda_ca37d282_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_UseItemCommand_lambda_ca37d282_operator_call
 
-// @f4 0x1409fcc10
+// @f4 0x1409fcc10  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // the host singleton
@@ -356,7 +356,7 @@ bool UseItemCommand_lambda_26992ee9_operator_call(const RegistryKey* key, Regist
     return false;
 }
 
-// @f4 0x1409fcca0
+// @f4 0x1409fcca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_03fe2511_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -369,7 +369,7 @@ bool UseItemCommand_lambda_03fe2511_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UseItemCommand_lambda_03fe2511_operator_call
 
-// @f4 0x1409fccc0
+// @f4 0x1409fccc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_03fe2511_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -381,7 +381,7 @@ bool UseItemCommand_lambda_03fe2511_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_UseItemCommand_lambda_03fe2511_helper_func_cdecl
 
-// @f4 0x1409fcd10
+// @f4 0x1409fcd10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_a6f973bc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -401,7 +401,7 @@ bool UseItemCommand_lambda_a6f973bc_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_UseItemCommand_lambda_a6f973bc_operator_call
 
-// @f4 0x1409fcd60
+// @f4 0x1409fcd60  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -419,7 +419,7 @@ bool UseItemCommand_lambda_a6f973bc_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x1409fcdc0
+// @f4 0x1409fcdc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_f1d8497a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -439,7 +439,7 @@ bool UseItemCommand_lambda_f1d8497a_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_UseItemCommand_lambda_f1d8497a_operator_call
 
-// @f4 0x1409fce10
+// @f4 0x1409fce10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_f1d8497a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -459,7 +459,7 @@ bool UseItemCommand_lambda_f1d8497a_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_UseItemCommand_lambda_f1d8497a_helper_func_cdecl
 
-// @f4 0x1409fce70
+// @f4 0x1409fce70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_59f19ae6_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -472,7 +472,7 @@ bool UseItemCommand_lambda_59f19ae6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UseItemCommand_lambda_59f19ae6_operator_call
 
-// @f4 0x1409fce90
+// @f4 0x1409fce90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
@@ -482,7 +482,7 @@ bool UseItemCommand_lambda_59f19ae6_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x1409fcec0
+// @f4 0x1409fcec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_eae61cca_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -495,7 +495,7 @@ bool UseItemCommand_lambda_eae61cca_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UseItemCommand_lambda_eae61cca_operator_call
 
-// @f4 0x1409fcee0
+// @f4 0x1409fcee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UseItemCommand_lambda_eae61cca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
@@ -530,7 +530,7 @@ void* UseItemCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_UseItemCommand_scalar_deleting_dtor
 
-// @f4 0x142a77060
+// @f4 0x142a77060  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand();
 int atexit_atonexit(void (*callback)());
@@ -548,7 +548,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseIte
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand);
 }
 
-// @f4 0x142a77090
+// @f4 0x142a77090  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -557,7 +557,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a770a0
+// @f4 0x142a770a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -571,7 +571,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a770f0
+// @f4 0x142a770f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemCommand;
@@ -582,7 +582,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemComman
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UseItemCommand
 
-// @f4 0x142a77100
+// @f4 0x142a77100  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UseItemCommand;
 
@@ -591,7 +591,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UseItemCommand
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UseItemCommand);
 }
 
-// @f4 0x142a77110
+// @f4 0x142a77110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UseItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UseItemCommand;
@@ -602,7 +602,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UseItemCommand()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UseItemCommand
 
-// @f4 0x142a77120
+// @f4 0x142a77120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UseItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UseItemCommand;
@@ -613,7 +613,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UseItemCommand(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UseItemCommand
 
-// @f4 0x142a77130
+// @f4 0x142a77130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UseItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UseItemCommand;
@@ -624,7 +624,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UseItemComma
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UseItemCommand
 
-// @f4 0x142a77140
+// @f4 0x142a77140  bscore/bscoremath.h:47
 extern float DEG_1_UseItemCommand;
 extern float real_41700000;
 extern float DEG_15_UseItemCommand;
@@ -634,7 +634,7 @@ void init_DEG_15_UseItemCommand()
 	DEG_15_UseItemCommand = real_41700000 * DEG_1_UseItemCommand;
 }
 
-// @f4 0x142a77160
+// @f4 0x142a77160  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_UseItemCommand {
 extern float DEG_TO_RAD_UseItemCommand;
 extern float DEG_1_UseItemCommand;
@@ -645,7 +645,7 @@ void init_DEG_1_UseItemCommand()
 }
 }   // namespace ns_init_DEG_1_UseItemCommand
 
-// @f4 0x142a77180
+// @f4 0x142a77180  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_UseItemCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -654,7 +654,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UseItemCommand, 0);
 }
 
-// @f4 0x142a77190
+// @f4 0x142a77190  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand {
 extern float fHk2BSScaleSC_UseItemCommand;
 extern float fBS2HkScaleSC_UseItemCommand;
@@ -666,7 +666,7 @@ float init_bhkConvert_fBS2HkScaleSC_UseItemCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand
 
-// @f4 0x142a771b0
+// @f4 0x142a771b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_UseItemCommand;
 extern float fMaxAngleToConsiderForwardC_UseItemCommand;
 
@@ -675,7 +675,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_UseItemCommand()
     fMaxAngleToConsiderForwardC_UseItemCommand = DEG_15_UseItemCommand;
 }
 
-// @f4 0x142a771d0
+// @f4 0x142a771d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_UseItemCommand {
 extern float DEG_1_UseItemCommand;
 extern float fSmallAngleS_UseItemCommand;
@@ -686,7 +686,7 @@ void init_Movement_Constants_fSmallAngleS_UseItemCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_UseItemCommand
 
-// @f4 0x142a771f0
+// @f4 0x142a771f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand {
 extern float DEG_1_UseItemCommand;
 extern float fSmallAngleSpeedS_UseItemCommand;
@@ -697,7 +697,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand
 
-// @f4 0x142a77210
+// @f4 0x142a77210  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_UseItemCommand {
 extern float fBS2HkScaleSC_UseItemCommand;
 extern float vBS2HkScaleSC_UseItemCommand;
@@ -712,7 +712,7 @@ void init_bhkConvert_vBS2HkScaleSC_UseItemCommand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_UseItemCommand
 
-// @f4 0x142a77240
+// @f4 0x142a77240  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_UseItemCommand;
 extern float vHk2BSScaleSC_UseItemCommand;
 extern float vHk2BSScaleSC_m128_f32_1_UseItemCommand;

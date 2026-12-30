@@ -5,13 +5,13 @@
 #include "shared/Texture.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x1428cd910
+// @f4 0x1428cd910  bsshader/ImageSpaceTexture.cpp:42
 void ImageSpaceTexture_dtor(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x1428cd920
+// @f4 0x1428cd920  bsshader/ImageSpaceTexture.cpp:81
 namespace ns_ImageSpaceTexture_SetTextureRenderTarget {
 struct ImageSpaceTexture;
 
@@ -34,7 +34,7 @@ void ImageSpaceTexture::SetTextureRenderTarget(int aiRenderTarget)
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureRenderTarget
 
-// @f4 0x1428cd940
+// @f4 0x1428cd940  bsshader/ImageSpaceTexture.cpp:93
 namespace ns_ImageSpaceTexture_SetTextureDepthBuffer {
 class NiTexture;
 struct ImageSpaceTexture {
@@ -56,7 +56,7 @@ void ImageSpaceTexture::SetTextureDepthBuffer(int aiDepthBuffer)
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureDepthBuffer
 
-// @f4 0x1428cd960
+// @f4 0x1428cd960  bsshader/ImageSpaceTexture.cpp:105
 namespace ns_ImageSpaceTexture_SetTextureStencilBuffer {
 struct ImageSpaceTexture;
 
@@ -77,7 +77,7 @@ void ImageSpaceTexture::SetTextureStencilBuffer(int aiStencilBuffer)
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureStencilBuffer
 
-// @f4 0x1428cd980
+// @f4 0x1428cd980  bsshader/ImageSpaceTexture.cpp:117
 namespace ns_ImageSpaceTexture_SetTexture {
 class NiTexture;
 struct ImageSpaceTexture {
@@ -97,7 +97,7 @@ void ImageSpaceTexture::SetTexture(NiTexture* apTex)
 }
 }   // namespace ns_ImageSpaceTexture_SetTexture
 
-// @f4 0x1428cd9a0
+// @f4 0x1428cd9a0  bsshader/ImageSpaceTexture.cpp:278
 namespace ns_ImageSpaceTexture_GetDimensions {
 extern int32_t BSGraphics_gRenderTargetManager[];
 
@@ -143,14 +143,14 @@ void ImageSpaceTexture::GetDimensions(int32_t* auiWidth_out, int32_t* auiHeight_
 }
 }   // namespace ns_ImageSpaceTexture_GetDimensions
 
-// @f4 0x1428cda50
+// @f4 0x1428cda50  bsshader/ImageSpaceTexture.cpp:71
 // Answers the block's secondary link.
 void* ImageSpaceTexture_GetTexture(void** block)
 {
     return block[1];
 }
 
-// @f4 0x1428cda60
+// @f4 0x1428cda60  bsshader/ImageSpaceTexture.cpp:48
 namespace ns_ImageSpaceTexture_GetRenderTarget {
 struct ImageSpaceTexture {
     uint64_t unk00;
@@ -164,7 +164,7 @@ int ImageSpaceTexture::GetRenderTarget() {
 }
 }   // namespace ns_ImageSpaceTexture_GetRenderTarget
 
-// @f4 0x1428cda70
+// @f4 0x1428cda70  bsshader/ImageSpaceTexture.cpp:54
 namespace ns_ImageSpaceTexture_GetDepthBuffer {
 struct ImageSpaceTexture {
     uint64_t unk00;
@@ -179,7 +179,7 @@ int ImageSpaceTexture::GetDepthBuffer() {
 }
 }   // namespace ns_ImageSpaceTexture_GetDepthBuffer
 
-// @f4 0x1428cda80
+// @f4 0x1428cda80  bsshader/ImageSpaceTexture.cpp:60
 namespace ns_ImageSpaceTexture_GetStencilBuffer {
 struct ImageSpaceTexture {
     uint64_t unk00;
@@ -194,7 +194,7 @@ int ImageSpaceTexture::GetStencilBuffer() {
 }
 }   // namespace ns_ImageSpaceTexture_GetStencilBuffer
 
-// @f4 0x1428cda90
+// @f4 0x1428cda90  bsshader/ImageSpaceTexture.cpp:130
 namespace ns_ImageSpaceTexture_ClearTexture {
 #pragma pack(push, 4)
 class NiTexture;
@@ -218,19 +218,19 @@ void ImageSpaceTexture::ClearTexture()
 }
 }   // namespace ns_ImageSpaceTexture_ClearTexture
 
-// @f4 0x1428cdab0
+// @f4 0x1428cdab0  bsshader/ImageSpaceTexture.cpp:146
 
 void ImageSpaceTexture::SetFilterMode(int value) {
     iFilterMode = value;
 }
 
-// @f4 0x1428cdac0
+// @f4 0x1428cdac0  bsshader/ImageSpaceTexture.cpp:156
 
 void ImageSpaceTexture::SetClampMode(int value) {
     iClampMode = value;
 }
 
-// @f4 0x1428cdad0
+// @f4 0x1428cdad0  bsshader/ImageSpaceTexture.cpp:165
 namespace ns_ImageSpaceTexture_SetToDevice {
 namespace BSGraphics
 {
@@ -1396,7 +1396,7 @@ void ImageSpaceTexture::SetToDevice(uint32_t auiStage)
 }
 }   // namespace ns_ImageSpaceTexture_SetToDevice
 
-// @f4 0x1428cdbd0
+// @f4 0x1428cdbd0  bsshader/ImageSpaceTexture.cpp:193
 namespace ns_ImageSpaceTexture_SetCSTextureToDevice {
 // ImageSpaceTexture::SetCSTextureToDevice  // src: PDB 1.10.155
 
@@ -1491,7 +1491,7 @@ void ImageSpaceTexture::SetCSTextureToDevice(unsigned int auiStage)
 }
 }   // namespace ns_ImageSpaceTexture_SetCSTextureToDevice
 
-// @f4 0x1428cdcb0
+// @f4 0x1428cdcb0  bsshader/ImageSpaceTexture.cpp:215
 namespace ns_ImageSpaceTexture_SetVSTextureToDevice {
 struct ThreadState {
     uint8_t pad0[0x8];
@@ -1560,7 +1560,7 @@ void ImageSpaceTexture::SetVSTextureToDevice(uint32_t auiStage)
 }
 }   // namespace ns_ImageSpaceTexture_SetVSTextureToDevice
 
-// @f4 0x1428cdd90
+// @f4 0x1428cdd90  bsshader/ImageSpaceTexture.cpp:243
 // src: PC_PDB_2019 0x1428cdd90
 
 extern "C" __declspec(thread) char* BSGraphics_pCurContext;
@@ -1634,7 +1634,7 @@ void ImageSpaceTexture::ClearFromDevice(unsigned int auiStage)
     }
 }
 
-// @f4 0x1428cded0
+// @f4 0x1428cded0  bsshader/ImageSpaceTexture.cpp:265
 struct Arg1;
 struct Object;
 
@@ -1674,7 +1674,7 @@ Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* apArg1)
 	return apThis;
 }
 
-// @f4 0x1428cdf00
+// @f4 0x1428cdf00  bsshader/ImageSpaceTexture.h:81
 namespace ns_ImageSpaceTexture_QIsDepthBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
 class NiTexture;
@@ -1697,7 +1697,7 @@ int ImageSpaceTexture::ImageSpaceTexture_QIsDepthBuffer()
 }
 }   // namespace ns_ImageSpaceTexture_QIsDepthBuffer
 
-// @f4 0x1428cdf10
+// @f4 0x1428cdf10  bsshader/ImageSpaceTexture.h:82
 namespace ns_ImageSpaceTexture_QIsStencilBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
 class NiTexture;
@@ -1720,7 +1720,7 @@ int ImageSpaceTexture::ImageSpaceTexture_QIsStencilBuffer()
 }
 }   // namespace ns_ImageSpaceTexture_QIsStencilBuffer
 
-// @f4 0x1428cdf20
+// @f4 0x1428cdf20  bsshader/ImageSpaceTexture.h:79
 namespace ns_ImageSpaceTexture_QIsTexture {
 class NiTexture;
 struct ImageSpaceTexture
@@ -1738,7 +1738,7 @@ bool ImageSpaceTexture::ImageSpaceTexture_QIsTexture() const
 }
 }   // namespace ns_ImageSpaceTexture_QIsTexture
 
-// @f4 0x1428cdf30
+// @f4 0x1428cdf30  bsgraphics/win32/BSGraphicsRenderer.inl:694
 namespace ns_BSGraphics_Renderer_SetCSTextureMode {
 struct TextureStageState {
     uint8_t pipelineState[0x20];
@@ -1781,7 +1781,7 @@ void BSGraphics_Renderer_SetCSTextureMode(Renderer*, uint32_t auiStage, uint32_t
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSTextureMode
 
-// @f4 0x1428cdfb0
+// @f4 0x1428cdfb0  bsgraphics/win32/BSGraphicsRenderer.inl:718
 namespace ns_BSGraphics_Renderer_SetVSTexture {
 // The renderer's cached pipeline state (the part for one shader stage).  src: reasoned name
 struct RendererState {
@@ -1829,7 +1829,7 @@ void Renderer::BSGraphics_Renderer_SetVSTexture(uint32_t auiStage, Texture* apTe
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTexture
 
-// @f4 0x1428ce030
+// @f4 0x1428ce030  bsgraphics/win32/BSGraphicsRenderer.inl:896
 namespace ns_BSGraphics_Renderer_SetVSTextureMode {
 // Per-thread renderer shader state (at +0x1B70 of the renderer state block).
 struct ShaderState {

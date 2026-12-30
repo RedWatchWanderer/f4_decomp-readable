@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 
-// @f4 0x141f75b40
+// @f4 0x141f75b40  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:29
 namespace ns_BSSpeedSamplerModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_BS_SPEED_SAMPLER = 0x7a };
 
@@ -49,7 +49,7 @@ BSSpeedSamplerModifier::BSSpeedSamplerModifier()
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor
 
-// @f4 0x141f75b90
+// @f4 0x141f75b90  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:37
 namespace ns_BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag {
 // The modifier's virtual table.  src: reasoned name
 extern "C" char BSSpeedSamplerModifier_vftable[];
@@ -86,7 +86,7 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(BSS
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f75bd0
+// @f4 0x141f75bd0  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:62
 namespace ns_BSSpeedSamplerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -106,7 +106,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSSpeedSamplerModifier_cloneNode
 
-// @f4 0x141f75c20
+// @f4 0x141f75c20  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:70
 namespace ns_BSSpeedSamplerModifier_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -198,7 +198,7 @@ void BSSpeedSamplerModifier::update(const hkbContext& arContext, float afTimeste
 }
 }   // namespace ns_BSSpeedSamplerModifier_update
 
-// @f4 0x141f75ce0
+// @f4 0x141f75ce0  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.cpp:54
 namespace ns_BSSpeedSamplerModifier_ctor_2 {
 struct BSSpeedSamplerModifier;
 struct Arg1;
@@ -248,7 +248,7 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apTh
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor_2
 
-// @f4 0x141f75d50
+// @f4 0x141f75d50  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.h:26
 namespace ns_BSSpeedSamplerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -276,7 +276,7 @@ void* BSSpeedSamplerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSSpeedSamplerModifier_operator_new
 
-// @f4 0x141f75d80
+// @f4 0x141f75d80  Havok/behavior/custom/modifier/bsspeedsampler/BSSpeedSamplerModifier.h:26
 namespace ns_BSSpeedSamplerModifier_operator_delete {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -349,7 +349,7 @@ void* DeleteBSSpeedSamplerModifier(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSSpeedSamplerModifier_scalar_deleting_dtor
 
-// @f4 0x141f75e30
+// @f4 0x141f75e30  Havok/behavior/custom/modifier/bsspeedsampler/BSISpeedSamplerDB.h:24
 namespace ns_BSISpeedSamplerDB_QuerySpeed {
 class BSISpeedSamplerDB {
 public:

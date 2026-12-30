@@ -21,7 +21,7 @@
 #include "types/hknpShapeSignals.h"
 #include "types/hknpCollisionQuery.h"
 
-// @f4 0x141f92910
+// @f4 0x141f92910  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2300
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
 extern "C" const volatile __m128i xmm_33333333333333333333333333333333;
 extern "C" const volatile __m128i xmm_55555555555555555555555555555555;
@@ -52,13 +52,13 @@ int hkMath_countBitsSet_hknpLodShape(unsigned int value) {
     return _mm_cvtsi128_si32(x);
 }
 
-// @f4 0x141f92980
+// @f4 0x141f92980  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hknpLodShape(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141f92b10
+// @f4 0x141f92b10  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:55
 namespace ns_hknpLodShape_ctor_hkFinishLoadedObjectFlag {
 
 class hknpShape
@@ -98,7 +98,7 @@ hknpLodShape::hknpLodShape(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpLodShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f92b50
+// @f4 0x141f92b50  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:60
 namespace ns_hknpLodShape_dtor {
 struct hknpLodShape;
 
@@ -128,14 +128,14 @@ void hknpLodShape_dtor(hknpLodShape* apArg1)
 }
 }   // namespace ns_hknpLodShape_dtor
 
-// @f4 0x141f92ba0
+// @f4 0x141f92ba0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:220
 namespace ns_hknpLodShape_getType {
 class hknpLodShape { public: virtual int calcSize() const; };
 // src: PC_PDB_2019 0x141f92ba0
 int hknpLodShape::calcSize() const { return hknpShapeType::LOD; }
 }   // namespace ns_hknpLodShape_getType
 
-// @f4 0x141f92bb0
+// @f4 0x141f92bb0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:70
 namespace ns_hknpLodShape_calcAabb {
 struct hknpLodShape;
 
@@ -153,7 +153,7 @@ void hknpLodShape_calcAabb(hknpLodShape* apArg1, void* transform)
 }
 }   // namespace ns_hknpLodShape_calcAabb
 
-// @f4 0x141f92bd0
+// @f4 0x141f92bd0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:75
 namespace ns_hknpLodShape_calcSize {
 class hknpLodShape
 {
@@ -174,7 +174,7 @@ int hknpLodShape::calcSize() const
 }
 }   // namespace ns_hknpLodShape_calcSize
 
-// @f4 0x141f92be0
+// @f4 0x141f92be0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:139
 namespace ns_hknpLodShape_selectLevelOfDetail {
 // src: PC_PDB_2019 0x141f92be0
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
@@ -235,7 +235,7 @@ int hknpLodShape::selectLevelOfDetail(const hknpSolverInfo& si, const hknpCdBody
 }
 }   // namespace ns_hknpLodShape_selectLevelOfDetail
 
-// @f4 0x141f92c50
+// @f4 0x141f92c50  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:81
 namespace ns_hknpLodShape_getShapeKeys {
 // hknpLodShape::getShapeKeys: a level-of-detail composite hands the shape key query to the child shape that the
 // config's level of detail selects (capped at the last level). The child's key path gets that level appended
@@ -370,7 +370,7 @@ int hknpLodShape::getShapeKeys(hkUint32* shapeKeysOut, int capacity, hkUint32 pr
 }
 }   // namespace ns_hknpLodShape_getShapeKeys
 
-// @f4 0x141f92d20
+// @f4 0x141f92d20  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:121
 namespace ns_hknpLodShape_getLeafShapes {
 struct hknpShapeCollector;
 
@@ -435,7 +435,7 @@ int hknpLodShape::getLeafShapes(const unsigned int* keys, int numKeys, hknpShape
 }
 }   // namespace ns_hknpLodShape_getLeafShapes
 
-// @f4 0x141f92dd0
+// @f4 0x141f92dd0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:173
 namespace ns_hknpLodShape_queryAabbImpl_hkArray {
 // Used-bits mask of a shape key for each key size in bits.
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -568,7 +568,7 @@ void hknpLodShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, hknpAa
 }
 }   // namespace ns_hknpLodShape_queryAabbImpl_hkArray
 
-// @f4 0x141f92f30
+// @f4 0x141f92f30  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:190
 namespace ns_hknpLodShape_queryAabbImpl_hknpCollisionQueryCollector {
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[256];
 
@@ -668,7 +668,7 @@ void hknpLodShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, const 
 }
 }   // namespace ns_hknpLodShape_queryAabbImpl_hknpCollisionQueryCollector
 
-// @f4 0x141f93090
+// @f4 0x141f93090  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:207
 namespace ns_hknpLodShape_castRayImpl {
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[256];
 
@@ -768,7 +768,7 @@ void hknpLodShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hk
 }
 }   // namespace ns_hknpLodShape_castRayImpl
 
-// @f4 0x141f931d0
+// @f4 0x141f931d0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:228
 struct IndexedObject {
     virtual void unk00();
     virtual void unk08();
@@ -844,7 +844,7 @@ void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Rang
     return result;
 }
 
-// @f4 0x141f93230
+// @f4 0x141f93230  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.h:101
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x1421b4d60
+// @f4 0x1421b4d60  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_StringDataPtr {
 struct Container {
     uint8_t* data;
@@ -23,7 +23,7 @@ void* Scaleform_HashSetBase_GetAlt_StringDataPtr(Container* self)
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_StringDataPtr
 
-// @f4 0x1421b4d90
+// @f4 0x1421b4d90  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_int_StringDataPtr_SF_MsgFormat {
 // src: PC_PDB_2019 0x1421b4d90
 
@@ -264,7 +264,7 @@ template void NodeSetBaseType::add<NodeType>(void* pmemAddr, const NodeType& key
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_int_StringDataPtr_SF_MsgFormat
 
-// @f4 0x1421b4f00
+// @f4 0x1421b4f00  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_int_StringDataPtr_SF_MsgFormat_2 {
 // src: PC_PDB_2019 0x1421b4f00
 // Scaleform/Kernel/SF_MsgFormat.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -628,7 +628,7 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_int_StringDataPtr_SF_MsgFormat_2
 
-// @f4 0x1421b50c0
+// @f4 0x1421b50c0  Scaleform/kernel/sf_hash.h:690
 namespace ns_Scaleform_HashSetBase_findIndexAlt_StringDataPtr {
 // src: PC_PDB_2019 0x1421b50c0
 namespace Scaleform {
@@ -697,7 +697,7 @@ typedef Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeH
 template __int64 Scaleform::HashSetBase<IntNode, IntNode::NodeHashF, IntNode::NodeAltHashF, Scaleform::AllocatorGH<int,2>, Scaleform::HashsetCachedNodeEntry<IntNode, IntNode::NodeHashF> >::findIndexAlt<int>(int const&) const;
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_StringDataPtr
 
-// @f4 0x1421b5150
+// @f4 0x1421b5150  Scaleform/kernel/sf_hash.h:700
 struct Node {
     int64_t next;
     uint64_t key;
@@ -732,7 +732,7 @@ int64_t Scaleform_HashSetBase_findIndexCore_StringDataPtr(void** containerPtr, u
     return -1;
 }
 
-// @f4 0x1421b51b0
+// @f4 0x1421b51b0  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_MsgFormat {
 struct Object;
 
@@ -753,7 +753,7 @@ Object* Scaleform_ArrayBase_ctor_MsgFormat(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_MsgFormat
 
-// @f4 0x1421b51d0
+// @f4 0x1421b51d0  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_MsgFormat {
 struct Object;
 
@@ -774,7 +774,7 @@ Object* Scaleform_ArrayData_ctor_MsgFormat(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_MsgFormat
 
-// @f4 0x1421b51f0
+// @f4 0x1421b51f0  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_MsgFormat {
 struct Object;
 
@@ -795,7 +795,7 @@ Object* Scaleform_ArrayDataBase_ctor_MsgFormat(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_MsgFormat
 
-// @f4 0x1421b5210
+// @f4 0x1421b5210  Scaleform/kernel/sf_array.h:827
 namespace ns_Scaleform_ArrayPOD_ctor {
 struct Object;
 
@@ -816,7 +816,7 @@ Object* Scaleform_ArrayPOD_ctor(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayPOD_ctor
 
-// @f4 0x1421b5230
+// @f4 0x1421b5230  Scaleform/kernel/sf_hash.h:1279
 namespace ns_Scaleform_Hash_ctor_int {
 struct Object;
 
@@ -833,7 +833,7 @@ Object* Scaleform_Hash_ctor_int(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Hash_ctor_int
 
-// @f4 0x1421b5240
+// @f4 0x1421b5240  Scaleform/kernel/sf_hash.h:1147
 namespace ns_Scaleform_HashNode_ctor_int {
 struct Object;
 struct Object2;
@@ -864,7 +864,7 @@ Object2* Scaleform_HashNode_ctor_int(Object2* apArg1, Object* src)
 }
 }   // namespace ns_Scaleform_HashNode_ctor_int
 
-// @f4 0x1421b5260
+// @f4 0x1421b5260  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_int_StringDataPtr_FixedSizeHash_NodeRef {
 struct Object;
 struct Object2;
@@ -907,7 +907,7 @@ Object3* Scaleform_HashNode_ctor_int_StringDataPtr_FixedSizeHash_NodeRef(Object3
 }
 }   // namespace ns_Scaleform_HashNode_ctor_int_StringDataPtr_FixedSizeHash_NodeRef
 
-// @f4 0x1421b5280
+// @f4 0x1421b5280  Scaleform/kernel/sf_hash.h:914
 namespace ns_Scaleform_HashSet_ctor_StringDataPtr {
 struct Object;
 
@@ -924,7 +924,7 @@ Object* Scaleform_HashSet_ctor_StringDataPtr(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashSet_ctor_StringDataPtr
 
-// @f4 0x1421b5290
+// @f4 0x1421b5290  Scaleform/kernel/sf_hash.h:196
 namespace ns_Scaleform_HashSetBase_ctor_StringDataPtr {
 struct Object;
 
@@ -941,7 +941,7 @@ Object* Scaleform_HashSetBase_ctor_StringDataPtr(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashSetBase_ctor_StringDataPtr
 
-// @f4 0x1421b52a0
+// @f4 0x1421b52a0  Scaleform/kernel/sf_hash.h:1234
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_t *self,uint32_t *key,uint64_t next)
 {
   *self = next;
@@ -951,7 +951,7 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_
   return self;
 }
 
-// @f4 0x1421b52c0
+// @f4 0x1421b52c0  Scaleform/kernel/sf_hash.h:1236
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef {
 struct Object;
 struct Object2;
@@ -997,7 +997,7 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef(Object* 
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_NodeRef
 
-// @f4 0x1421b52f0
+// @f4 0x1421b52f0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_int_StringDataPtr_FixedSizeHash {
 struct Object;
 struct Object2;
@@ -1034,7 +1034,7 @@ Object2* Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash(O
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_int_StringDataPtr_FixedSizeHash
 
-// @f4 0x1421b5320
+// @f4 0x1421b5320  Scaleform/kernel/SF_MsgFormat.h:1128
 namespace ns_Scaleform_MsgFormat_StackArray_ctor {
 struct Object;
 
@@ -1057,7 +1057,7 @@ Object* Scaleform_MsgFormat_StackArray_ctor(Object* apArg1)
 }
 }   // namespace ns_Scaleform_MsgFormat_StackArray_ctor
 
-// @f4 0x1421b5340
+// @f4 0x1421b5340  Scaleform/kernel/sf_stackmempool.h:94
 struct InlineStorage {
     void* allocator;
     char reserved[0x200];
@@ -1079,7 +1079,7 @@ InlineStorage* Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor(
     return self;
 }
 
-// @f4 0x1421b5370
+// @f4 0x1421b5370  Scaleform/kernel/SF_MsgFormat.h:874
 namespace ns_Scaleform_FormatterFactory_Args_ctor {
 struct Args;
 
@@ -1100,7 +1100,7 @@ Args* Scaleform_FormatterFactory_Args_ctor(Args* apArg1, void* f, void* n, void*
 }
 }   // namespace ns_Scaleform_FormatterFactory_Args_ctor
 
-// @f4 0x1421b5380
+// @f4 0x1421b5380  Scaleform/kernel/SF_MsgFormat.cpp:319
 extern void* const Scaleform_BoolFormatter_vftable[];
 
 struct ObjectState
@@ -1130,7 +1130,7 @@ ObjectState* Scaleform_BoolFormatter_ctor(ObjectState* self, void* value, uint8_
     return self;
 }
 
-// @f4 0x1421b53b0
+// @f4 0x1421b53b0  Scaleform/kernel/SF_MsgFormat.cpp:985
 namespace ns_Scaleform_DoubleFormatter_ctor_MsgFormat {
 namespace Scaleform
 {
@@ -1198,7 +1198,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_DoubleFormatter_ctor_MsgFormat
 
-// @f4 0x1421b5420
+// @f4 0x1421b5420  Scaleform/kernel/SF_MsgFormat.cpp:973
 namespace ns_Scaleform_DoubleFormatter_ctor_SF_MsgFormat {
 struct DoubleFormatter;
 struct Object2;
@@ -1277,7 +1277,7 @@ FmtResource* Scaleform_FmtResource_ctor(FmtResource* apArg1)
 }
 }   // namespace ns_Scaleform_FmtResource_ctor
 
-// @f4 0x1421b54a0
+// @f4 0x1421b54a0  Scaleform/kernel/SF_MsgFormat.h:117
 namespace ns_Scaleform_Formatter_ctor_MsgFormat {
 struct Formatter;
 
@@ -1299,7 +1299,7 @@ Formatter* Scaleform_Formatter_ctor_MsgFormat(Formatter* apArg1, void* f)
 }
 }   // namespace ns_Scaleform_Formatter_ctor_MsgFormat
 
-// @f4 0x1421b54c0
+// @f4 0x1421b54c0  Scaleform/kernel/SF_MsgFormat.h:112
 namespace ns_Scaleform_Formatter_ctor_SF_MsgFormat {
 struct Formatter;
 
@@ -1339,7 +1339,7 @@ InitStruct* Scaleform_String_InitStruct_ctor(InitStruct* apArg1)
 }
 }   // namespace ns_Scaleform_String_InitStruct_ctor
 
-// @f4 0x1421b54f0
+// @f4 0x1421b54f0  Scaleform/kernel/SF_MsgFormat.cpp:672
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_int {
 // src: Scaleform/Kernel/SF_MsgFormat.cpp
 namespace Scaleform
@@ -1442,7 +1442,7 @@ Scaleform::LongFormatter::LongFormatter(const MsgFormat& f, int v) :
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_int
 
-// @f4 0x1421b5570
+// @f4 0x1421b5570  Scaleform/kernel/SF_MsgFormat.cpp:683
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_uint {
 // src: Scaleform/Kernel/SF_MsgFormat.cpp
 namespace Scaleform
@@ -1545,7 +1545,7 @@ Scaleform::LongFormatter::LongFormatter(const MsgFormat& f, unsigned int v) :
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_uint
 
-// @f4 0x1421b55f0
+// @f4 0x1421b55f0  Scaleform/kernel/SF_MsgFormat.cpp:694
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_long {
 // Scaleform::LongFormatter::LongFormatter(Scaleform::MsgFormat& f, long v)
 // Initialises the formatter bases and stores the sign-extended value.
@@ -1614,7 +1614,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_long(LongFormatter* p, Msg
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_long
 
-// @f4 0x1421b5670
+// @f4 0x1421b5670  Scaleform/kernel/SF_MsgFormat.cpp:705
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_ulong {
 struct LongFormatter;
 struct Object2;
@@ -1675,7 +1675,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_ulong
 
-// @f4 0x1421b56f0
+// @f4 0x1421b56f0  Scaleform/kernel/SF_MsgFormat.cpp:717
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_int64 {
 struct LongFormatter;
 struct Object2;
@@ -1736,7 +1736,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_int64
 
-// @f4 0x1421b5760
+// @f4 0x1421b5760  Scaleform/kernel/SF_MsgFormat.cpp:728
 namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_uint64 {
 struct LongFormatter;
 struct Object2;
@@ -1798,7 +1798,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apAr
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_MsgFormat_uint64
 
-// @f4 0x1421b57e0
+// @f4 0x1421b57e0  Scaleform/kernel/SF_MsgFormat.cpp:609
 namespace ns_Scaleform_LongFormatter_ctor_int {
 struct LongFormatter;
 struct Object2;
@@ -1859,7 +1859,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int v)
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_int
 
-// @f4 0x1421b5860
+// @f4 0x1421b5860  Scaleform/kernel/SF_MsgFormat.cpp:619
 namespace ns_Scaleform_LongFormatter_ctor_uint {
 // src: Scaleform/Kernel/SF_MsgFormat.cpp
 namespace Scaleform
@@ -1962,7 +1962,7 @@ Scaleform::LongFormatter::LongFormatter(unsigned int v) :
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_uint
 
-// @f4 0x1421b58e0
+// @f4 0x1421b58e0  Scaleform/kernel/SF_MsgFormat.cpp:629
 namespace ns_Scaleform_LongFormatter_ctor_long {
 // src: PC_PDB_2019 0x1421b58e0
 
@@ -2040,7 +2040,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_long(LongFormatter* self, long v)
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_long
 
-// @f4 0x1421b5960
+// @f4 0x1421b5960  Scaleform/kernel/SF_MsgFormat.cpp:639
 namespace ns_Scaleform_LongFormatter_ctor_ulong {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -2145,7 +2145,7 @@ Scaleform::LongFormatter::LongFormatter(unsigned int v) :
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_ulong
 
-// @f4 0x1421b59e0
+// @f4 0x1421b59e0  Scaleform/kernel/SF_MsgFormat.cpp:650
 namespace ns_Scaleform_LongFormatter_ctor_int64 {
 extern const void* Scaleform_Formatter_vftable;
 extern const void* Scaleform_LongFormatter_vftable_Formatter;
@@ -2238,7 +2238,7 @@ LongFormatter::LongFormatter(__int64 v)
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_int64
 
-// @f4 0x1421b5a50
+// @f4 0x1421b5a50  Scaleform/kernel/SF_MsgFormat.cpp:660
 namespace ns_Scaleform_LongFormatter_ctor_uint64 {
 struct LongFormatter;
 struct Object2;
@@ -2300,7 +2300,7 @@ LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* 
 }
 }   // namespace ns_Scaleform_LongFormatter_ctor_uint64
 
-// @f4 0x1421b5ad0
+// @f4 0x1421b5ad0  Scaleform/kernel/sf_stackmempool.h:36
 namespace ns_Scaleform_MemPoolImmediateFree_ctor {
 // src: PC_PDB_2019 0x1421b5ad0
 
@@ -2324,7 +2324,7 @@ MemPoolImmediateFree::MemPoolImmediateFree(MemoryHeap *pheap)
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_MemPoolImmediateFree_ctor
 
-// @f4 0x1421b5ae0
+// @f4 0x1421b5ae0  Scaleform/kernel/SF_MsgFormat.cpp:1531
 namespace ns_Scaleform_MsgFormat_ctor_SF_MsgFormat {
 // Scaleform::MsgFormat vftable
 extern const void* const Scaleform_MsgFormat_vftable[];
@@ -2442,7 +2442,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MsgFormat_ctor_SF_MsgFormat
 
-// @f4 0x1421b5b70
+// @f4 0x1421b5b70  Scaleform/kernel/SF_MsgFormat.cpp:1537
 namespace ns_Scaleform_MsgFormat_ctor_LocaleProvider {
 // Scaleform::MsgFormat vftable
 extern const void* const Scaleform_MsgFormat_vftable[];
@@ -2560,7 +2560,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MsgFormat_ctor_LocaleProvider
 
-// @f4 0x1421b5c00
+// @f4 0x1421b5c00  Scaleform/kernel/sf_hash.h:1137
 namespace ns_Scaleform_HashNode_NodeRef_ctor_int {
 struct Object;
 
@@ -2579,7 +2579,7 @@ Object* Scaleform_HashNode_NodeRef_ctor_int(Object* apArg1, void* f, void* s)
 }
 }   // namespace ns_Scaleform_HashNode_NodeRef_ctor_int
 
-// @f4 0x1421b5c10
+// @f4 0x1421b5c10  Scaleform/kernel/SF_MsgFormat.cpp:429
 namespace ns_Scaleform_NumericBase_ctor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2619,7 +2619,7 @@ Scaleform::NumericBase* Scaleform_NumericBase_ctor(Scaleform::NumericBase* objec
 }
 }   // namespace ns_Scaleform_NumericBase_ctor
 
-// @f4 0x1421b5c40
+// @f4 0x1421b5c40  Scaleform/kernel/SF_MsgFormat.cpp:1446
 namespace ns_Scaleform_ResourceFormatter_ctor {
 extern uint8_t Scaleform_ResourceFormatter_vftable;
 
@@ -2679,7 +2679,7 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ctor
 
-// @f4 0x1421b5cb0
+// @f4 0x1421b5cb0  Scaleform/kernel/SF_MsgFormat.cpp:259
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
@@ -2692,7 +2692,7 @@ uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t 
   return self;
 }
 
-// @f4 0x1421b5cf0
+// @f4 0x1421b5cf0  Scaleform/kernel/SF_MsgFormat.cpp:253
 namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr {
 struct StrFormatter;
 struct Object2;
@@ -2726,7 +2726,7 @@ StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr(StrFormatter* 
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr
 
-// @f4 0x1421b5d20
+// @f4 0x1421b5d20  Scaleform/kernel/SF_MsgFormat.cpp:247
 namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_char {
 extern "C" uint8_t Scaleform_StrFormatter_vftable;
 
@@ -2760,7 +2760,7 @@ StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_char(StrFormatter* self, voi
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_char
 
-// @f4 0x1421b5d60
+// @f4 0x1421b5d60  Scaleform/kernel/SF_MsgFormat.cpp:241
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
@@ -2773,7 +2773,7 @@ uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
   return self;
 }
 
-// @f4 0x1421b5db0
+// @f4 0x1421b5db0  Scaleform/kernel/SF_MsgFormat.cpp:236
 namespace ns_Scaleform_StrFormatter_ctor_StringDataPtr {
 struct StringDataPtr;
 
@@ -2808,7 +2808,7 @@ StrFormatter* Scaleform_StrFormatter_ctor_StringDataPtr(StrFormatter* apArg1, co
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_StringDataPtr
 
-// @f4 0x1421b5de0
+// @f4 0x1421b5de0  Scaleform/kernel/SF_MsgFormat.cpp:231
 namespace ns_Scaleform_StrFormatter_ctor_char {
 struct StrFormatter;
 
@@ -2836,7 +2836,7 @@ StrFormatter* Scaleform_StrFormatter_ctor_char(StrFormatter* apThis, const char*
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_char
 
-// @f4 0x1421b5e20
+// @f4 0x1421b5e20  Scaleform/kernel/SF_MsgFormat.cpp:91
 namespace ns_Scaleform_SwitchFormatter_ctor {
 extern uint8_t Scaleform_SwitchFormatter_vftable;
 
@@ -2862,7 +2862,7 @@ SwitchFormatter* Scaleform_SwitchFormatter_ctor(SwitchFormatter* object, void* f
 }
 }   // namespace ns_Scaleform_SwitchFormatter_ctor
 
-// @f4 0x1421b5e60
+// @f4 0x1421b5e60  Scaleform/kernel/SF_MsgFormat.h:67
 namespace ns_Scaleform_FmtResource_TAttrs_ctor {
 struct TAttrs;
 
@@ -2882,7 +2882,7 @@ TAttrs* Scaleform_FmtResource_TAttrs_ctor(TAttrs* apArg1)
 }
 }   // namespace ns_Scaleform_FmtResource_TAttrs_ctor
 
-// @f4 0x1421b5e70
+// @f4 0x1421b5e70  Scaleform/kernel/SF_MsgFormat.cpp:1416
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_int {
 // src: PC_PDB_2019 0x1421b5e70 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -2915,7 +2915,7 @@ Scaleform::ResourceFormatter::ValueType::ValueType(int rc)
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_int
 
-// @f4 0x1421b5e90
+// @f4 0x1421b5e90  Scaleform/kernel/SF_MsgFormat.cpp:1423
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_int_ResouceProvider {
 // src: PC_PDB_2019 0x1421b5e90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -2950,7 +2950,7 @@ Scaleform::ResourceFormatter::ValueType::ValueType(int rc, Scaleform::ResoucePro
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_int_ResouceProvider
 
-// @f4 0x1421b5eb0
+// @f4 0x1421b5eb0  Scaleform/kernel/SF_MsgFormat.cpp:1430
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_char {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2985,7 +2985,7 @@ Scaleform::ResourceFormatter::ValueType* Scaleform_ResourceFormatter_ValueType_c
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_char
 
-// @f4 0x1421b5ed0
+// @f4 0x1421b5ed0  Scaleform/kernel/SF_MsgFormat.cpp:1437
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_char_ResouceProvider {
 struct ValueType;
 
@@ -3007,7 +3007,7 @@ ValueType* Scaleform_ResourceFormatter_ValueType_ctor_ResouceProvider(ValueType*
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_char_ResouceProvider
 
-// @f4 0x1421b5ee0
+// @f4 0x1421b5ee0  Scaleform/kernel/SF_MsgFormat.cpp:1402
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64 {
 struct ValueType;
 
@@ -3029,7 +3029,7 @@ ValueType* Scaleform_ResourceFormatter_ValueType_ctor_uint64(ValueType* apArg1, 
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64
 
-// @f4 0x1421b5f00
+// @f4 0x1421b5f00  Scaleform/kernel/SF_MsgFormat.cpp:1409
 namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64_ResouceProvider {
 // src: PC_PDB_2019 0x1421b5f00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -3064,7 +3064,7 @@ Scaleform::ResourceFormatter::ValueType::ValueType(unsigned __int64 rc, Scalefor
 }
 }   // namespace ns_Scaleform_ResourceFormatter_ValueType_ctor_uint64_ResouceProvider
 
-// @f4 0x1421b5f10
+// @f4 0x1421b5f10  Scaleform/kernel/SF_MsgFormat.cpp:57
 namespace ns_Scaleform_SwitchFormatter_ValueType_ctor {
 namespace Scaleform {
 namespace SwitchFormatter {
@@ -3086,7 +3086,7 @@ Scaleform::SwitchFormatter::ValueType::ValueType(int value)
 }
 }   // namespace ns_Scaleform_SwitchFormatter_ValueType_ctor
 
-// @f4 0x1421b5f20
+// @f4 0x1421b5f20  Scaleform/kernel/SF_MsgFormat.h:1080
 namespace ns_Scaleform_MsgFormat_fmt_record_ctor {
 struct fmt_record;
 struct fmt_value;
@@ -3201,7 +3201,7 @@ void Scaleform_ArrayData_dtor_MsgFormat(StringBuffer* const object)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_MsgFormat
 
-// @f4 0x1421b5f80
+// @f4 0x1421b5f80  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_MsgFormat {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3287,7 +3287,7 @@ void Scaleform_ArrayPOD_dtor(StringBuffer* const object)
 }
 }   // namespace ns_Scaleform_ArrayPOD_dtor
 
-// @f4 0x1421b5fc0
+// @f4 0x1421b5fc0  Scaleform/kernel/sf_hash.h:1284
 namespace ns_Scaleform_Hash_dtor_int {
 struct Entry
 {
@@ -3338,7 +3338,7 @@ void Scaleform_Hash_dtor_int(Object* object)
 }
 }   // namespace ns_Scaleform_Hash_dtor_int
 
-// @f4 0x1421b6020
+// @f4 0x1421b6020  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_int {
 struct Entry
 {
@@ -3389,7 +3389,7 @@ void Scaleform_HashSet_dtor_int(Object* object)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_int
 
-// @f4 0x1421b6080
+// @f4 0x1421b6080  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_StringDataPtr {
 struct Entry
 {
@@ -3440,7 +3440,7 @@ void Scaleform_HashSetBase_dtor_StringDataPtr(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_StringDataPtr
 
-// @f4 0x1421b6120
+// @f4 0x1421b6120  Scaleform/kernel/SF_MsgFormat.cpp:171
 namespace ns_Scaleform_Formatter_dtor {
 struct Formatter;
 
@@ -3711,7 +3711,7 @@ void* Scaleform_SwitchFormatter_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1421b6590
+// @f4 0x1421b6590  Scaleform/kernel/sf_hash.h:1300
 namespace ns_Scaleform_Hash_Add_StringDataPtr {
 namespace Scaleform
 {
@@ -3791,7 +3791,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Hash_Add_StringDataPtr
 
-// @f4 0x1421b65e0
+// @f4 0x1421b65e0  Scaleform/kernel/SF_MsgFormat.cpp:1572
 namespace ns_Scaleform_MsgFormat_AddFormatterRecord {
 // src: PC_PDB_2019 0x1421b65e0 (Scaleform/Kernel/SF_MsgFormat.cpp)
 namespace Scaleform {
@@ -3911,7 +3911,7 @@ void MsgFormat::AddFormatterRecord(Formatter* f, bool allocated)
 }
 }   // namespace ns_Scaleform_MsgFormat_AddFormatterRecord
 
-// @f4 0x1421b66c0
+// @f4 0x1421b66c0  Scaleform/kernel/SF_MsgFormat.cpp:1563
 namespace ns_Scaleform_MsgFormat_AddStringRecord {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4174,7 +4174,7 @@ void MsgFormat::AddStringRecord(const StringDataPtr& str)
 }
 }   // namespace ns_Scaleform_MsgFormat_AddStringRecord
 
-// @f4 0x1421b67b0
+// @f4 0x1421b67b0  Scaleform/kernel/SF_MsgFormat.cpp:401
 int Scaleform_UTF8Util_GetEncodeCharSize(uint32_t codepoint);
 void Scaleform_UTF8Util_EncodeChar(char* dest, uint64_t* outLength, uint32_t codepoint);
 
@@ -4195,7 +4195,7 @@ char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
     return end;
 }
 
-// @f4 0x1421b6820
+// @f4 0x1421b6820  Scaleform/kernel/SF_MsgFormat.cpp:1380
 namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft {
 struct DoubleFormatter;
 
@@ -4265,7 +4265,7 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
 }
 }   // namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft
 
-// @f4 0x1421b68f0
+// @f4 0x1421b68f0  Scaleform/kernel/SF_MsgFormat.cpp:950
 namespace ns_Scaleform_LongFormatter_AppendSignCharLeft {
 struct LocaleProvider {
     virtual void unk00();
@@ -4341,7 +4341,7 @@ void LongFormatter::AppendSignCharLeft(bool negative)
 }
 }   // namespace ns_Scaleform_LongFormatter_AppendSignCharLeft
 
-// @f4 0x1421b69a0
+// @f4 0x1421b69a0  Scaleform/kernel/SF_MsgFormat.cpp:2040
 namespace ns_Scaleform_MsgFormat_Bind {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp, MsgFormat::Bind
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.h (str_ptr, fmt_ptr, fmt_value, fmt_record, StackArray)
@@ -4462,7 +4462,7 @@ void MsgFormat::Bind(Formatter* formatter, const bool allocated)
 } // Scaleform
 }   // namespace ns_Scaleform_MsgFormat_Bind
 
-// @f4 0x1421b6b90
+// @f4 0x1421b6b90  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_StringDataPtr {
 struct Data
 {
@@ -4493,7 +4493,7 @@ void Scaleform_HashSetBase_CheckExpand_StringDataPtr(Container* object, void* pm
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_StringDataPtr
 
-// @f4 0x1421b6be0
+// @f4 0x1421b6be0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_StringDataPtr {
 namespace Scaleform {
 
@@ -4610,7 +4610,7 @@ template void HashSetBase<
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_Clear_StringDataPtr
 
-// @f4 0x1421b6c70
+// @f4 0x1421b6c70  Scaleform/kernel/SF_MsgFormat.cpp:375
 struct StringValue
 {
     const char* data;
@@ -4643,7 +4643,7 @@ void Scaleform_BoolFormatter_Convert(Holder* holder)
     holder->initialized = 1;
 }
 
-// @f4 0x1421b6e50
+// @f4 0x1421b6e50  Scaleform/kernel/SF_MsgFormat.cpp:829
 namespace ns_Scaleform_LongFormatter_Convert {
 extern "C" void* __cdecl memmove(void*, const void*, size_t);
 
@@ -4746,7 +4746,7 @@ void LongFormatter::Convert() {
 }
 }   // namespace ns_Scaleform_LongFormatter_Convert
 
-// @f4 0x1421b70d0
+// @f4 0x1421b70d0  Scaleform/kernel/SF_MsgFormat.cpp:1504
 namespace ns_Scaleform_ResourceFormatter_Convert {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp, ResourceFormatter::Convert
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.h, ResourceFormatter / Formatter / FmtResource
@@ -4833,13 +4833,13 @@ void ResourceFormatter::Convert()
 } // Scaleform
 }   // namespace ns_Scaleform_ResourceFormatter_Convert
 
-// @f4 0x1421b7140
+// @f4 0x1421b7140  Scaleform/kernel/SF_MsgFormat.cpp:299
 namespace ns_Scaleform_StrFormatter_Convert {
 struct StrFormatter { char pad[16]; bool f; void Scaleform_StrFormatter_Convert(); };
 void StrFormatter::Scaleform_StrFormatter_Convert() { f = true; }
 }   // namespace ns_Scaleform_StrFormatter_Convert
 
-// @f4 0x1421b7150
+// @f4 0x1421b7150  Scaleform/kernel/SF_MsgFormat.cpp:131
 __int64 Scaleform_HashSetBase_findIndexAlt_StringDataPtr(__int64, __int64);
 
 void Scaleform_SwitchFormatter_Convert(__int64 obj)
@@ -4871,7 +4871,7 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
     }
 }
 
-// @f4 0x1421b7220
+// @f4 0x1421b7220  Scaleform/kernel/SF_MsgFormat.cpp:2079
 namespace ns_Scaleform_MsgFormat_Evaluate {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp, MsgFormat::Evaluate
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.h (Formatter, MsgFormat::StackArray, fmt_record)
@@ -5352,7 +5352,7 @@ void MsgFormat::Evaluate(UPInt ind)
 }
 }   // namespace ns_Scaleform_MsgFormat_Evaluate
 
-// @f4 0x1421b7960
+// @f4 0x1421b7960  Scaleform/kernel/SF_MsgFormat.cpp:2596
 namespace ns_Scaleform_MsgFormat_FinishFormatD {
 struct MsgFormat
 {
@@ -5379,7 +5379,7 @@ void MsgFormat::FinishFormatD()
 }
 }   // namespace ns_Scaleform_MsgFormat_FinishFormatD
 
-// @f4 0x1421b8470
+// @f4 0x1421b8470  Scaleform/kernel/sf_hash.h:1321
 namespace ns_Scaleform_Hash_Get_StringDataPtr {
 struct Container;
 
@@ -5418,7 +5418,7 @@ bool Scaleform_Hash_Get_int(Table* table, void* key, StringDataPtr* pvalue)
 }
 }   // namespace ns_Scaleform_Hash_Get_StringDataPtr
 
-// @f4 0x1421b8590
+// @f4 0x1421b8590  Scaleform/kernel/SF_MsgFormat.cpp:197
 namespace ns_Scaleform_Formatter_GetNextStr {
 struct Object;
 
@@ -5437,7 +5437,7 @@ Object* Scaleform_Formatter_GetNextStr(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_Scaleform_Formatter_GetNextStr
 
-// @f4 0x1421b85a0
+// @f4 0x1421b85a0  Scaleform/kernel/SF_MsgFormat.h:159
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -5458,14 +5458,14 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Formatter_GetParent()
     return form;
 }
 
-// @f4 0x1421b85b0
+// @f4 0x1421b85b0  Scaleform/kernel/SF_MsgFormat.cpp:208
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Formatter_GetParentPos()
 {
     return false;
 }
 
-// @f4 0x1421b85c0
+// @f4 0x1421b85c0  Scaleform/kernel/SF_MsgFormat.cpp:202
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -5476,7 +5476,7 @@ int BGSActionData::Scaleform_Formatter_GetParentRef() {
     return 0;
 }
 
-// @f4 0x1421b85d0
+// @f4 0x1421b85d0  Scaleform/kernel/sf_locale.h:54
 namespace ns_Scaleform_Locale_GetPositiveSign {
 // src: PC_PDB_2019 0x1421b85d0
 namespace Scaleform {
@@ -5492,7 +5492,7 @@ unsigned long Scaleform::Locale::GetPositiveSign() const
 }
 }   // namespace ns_Scaleform_Locale_GetPositiveSign
 
-// @f4 0x1421b85e0
+// @f4 0x1421b85e0  Scaleform/kernel/SF_MsgFormat.cpp:188
 namespace ns_Scaleform_Formatter_GetPrevStr {
 struct Object;
 
@@ -5511,20 +5511,20 @@ Object* Scaleform_Formatter_GetPrevStr(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_Scaleform_Formatter_GetPrevStr
 
-// @f4 0x1421b85f0
+// @f4 0x1421b85f0  Scaleform/kernel/SF_MsgFormat.cpp:179
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Formatter_GetRequirements()
 {
     return false;
 }
 
-// @f4 0x1421b8600
+// @f4 0x1421b8600  Scaleform/kernel/SF_MsgFormat.h:783
 uint64_t Scaleform_ResourceFormatter_ValueType_GetResouceProvider(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1421b8610
+// @f4 0x1421b8610  Scaleform/kernel/SF_MsgFormat.cpp:386
 namespace ns_Scaleform_BoolFormatter_GetResult {
 struct Object;
 struct Object2;
@@ -5551,7 +5551,7 @@ Object2* Scaleform_BoolFormatter_GetResult(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_BoolFormatter_GetResult
 
-// @f4 0x1421b8630
+// @f4 0x1421b8630  Scaleform/kernel/SF_MsgFormat.cpp:1360
 namespace ns_Scaleform_DoubleFormatter_GetResult {
 typedef uint64_t (*Callback0R)(void);
 
@@ -5568,7 +5568,7 @@ int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argume
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetResult
 
-// @f4 0x1421b8660
+// @f4 0x1421b8660  Scaleform/kernel/SF_MsgFormat.cpp:934
 namespace ns_Scaleform_LongFormatter_GetResult {
 typedef uint64_t (*Callback0R)(void);
 
@@ -5585,7 +5585,7 @@ int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument
 }
 }   // namespace ns_Scaleform_LongFormatter_GetResult
 
-// @f4 0x1421b8690
+// @f4 0x1421b8690  Scaleform/kernel/SF_MsgFormat.cpp:1513
 namespace ns_Scaleform_ResourceFormatter_GetResult {
 struct Object;
 struct Object2;
@@ -5612,7 +5612,7 @@ Object2* Scaleform_ResourceFormatter_GetResult(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_ResourceFormatter_GetResult
 
-// @f4 0x1421b86b0
+// @f4 0x1421b86b0  Scaleform/kernel/SF_MsgFormat.cpp:304
 namespace ns_Scaleform_StrFormatter_GetResult {
 struct Object;
 struct Object2;
@@ -5639,7 +5639,7 @@ Object2* Scaleform_StrFormatter_GetResult(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_StrFormatter_GetResult
 
-// @f4 0x1421b86d0
+// @f4 0x1421b86d0  Scaleform/kernel/SF_MsgFormat.cpp:146
 namespace ns_Scaleform_SwitchFormatter_GetResult {
 struct Object;
 struct Object2;
@@ -5666,7 +5666,7 @@ Object2* Scaleform_SwitchFormatter_GetResult(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_SwitchFormatter_GetResult
 
-// @f4 0x1421b86f0
+// @f4 0x1421b86f0  Scaleform/kernel/SF_MsgFormat.h:1131
 namespace ns_Scaleform_MsgFormat_StackArray_GetSize {
 namespace Scaleform {
 
@@ -5701,7 +5701,7 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 } // namespace Scaleform
 }   // namespace ns_Scaleform_MsgFormat_StackArray_GetSize
 
-// @f4 0x1421b8700
+// @f4 0x1421b8700  Scaleform/kernel/SF_MsgFormat.cpp:391
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -5718,7 +5718,7 @@ uint64_t Scaleform_BoolFormatter_GetSize(Word28Holder* object)
     return object->unk28;
 }
 
-// @f4 0x1421b8710
+// @f4 0x1421b8710  Scaleform/kernel/SF_MsgFormat.cpp:1365
 namespace ns_Scaleform_DoubleFormatter_GetSize {
 struct DoubleFormatter
 {
@@ -5732,7 +5732,7 @@ __int64 Scaleform_DoubleFormatter_GetSize(DoubleFormatter* p)
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetSize
 
-// @f4 0x1421b8720
+// @f4 0x1421b8720  Scaleform/kernel/SF_MsgFormat.cpp:939
 namespace ns_Scaleform_LongFormatter_GetSize {
 struct LongFormatter
 {
@@ -5750,7 +5750,7 @@ unsigned char* Scaleform_LongFormatter_GetSize(LongFormatter* object)
 }
 }   // namespace ns_Scaleform_LongFormatter_GetSize
 
-// @f4 0x1421b8730
+// @f4 0x1421b8730  Scaleform/kernel/SF_MsgFormat.cpp:1518
 namespace ns_Scaleform_ResourceFormatter_GetSize {
 struct ResourceFormatter
 {
@@ -5765,7 +5765,7 @@ __int64 ResourceFormatter::Scaleform_ResourceFormatter_GetSize()
 }
 }   // namespace ns_Scaleform_ResourceFormatter_GetSize
 
-// @f4 0x1421b8740
+// @f4 0x1421b8740  Scaleform/kernel/SF_MsgFormat.cpp:309
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -5814,7 +5814,7 @@ void * Object20::Scaleform_StrFormatter_GetSize()
     return this->unk20;
 }
 
-// @f4 0x1421b8750
+// @f4 0x1421b8750  Scaleform/kernel/SF_MsgFormat.cpp:151
 namespace ns_Scaleform_SwitchFormatter_GetSize {
 struct SwitchFormatter
 {
@@ -5828,7 +5828,7 @@ __int64 Scaleform_SwitchFormatter_GetSize(SwitchFormatter* p)
 }
 }   // namespace ns_Scaleform_SwitchFormatter_GetSize
 
-// @f4 0x1421b8760
+// @f4 0x1421b8760  Scaleform/kernel/SF_MsgFormat.h:555
 // src: PC_PDB_2019 0x1421b8760
 struct ScaleformLongFormatter {
     unsigned __int64 unk00;  // 0x00
@@ -5850,7 +5850,7 @@ unsigned __int64 ScaleformLongFormatter::Scaleform_LongFormatter_GetSizeInternal
     return (const char*)this - pStr + 0x5C;
 }
 
-// @f4 0x1421b8770
+// @f4 0x1421b8770  Scaleform/kernel/SF_MsgFormat.h:1084
 // Scaleform_MsgFormat_fmt_record_GetType: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_MsgFormat_fmt_record_GetType(int* self)
@@ -5858,7 +5858,7 @@ int Scaleform_MsgFormat_fmt_record_GetType(int* self)
     return *self;
 }
 
-// @f4 0x1421b8780
+// @f4 0x1421b8780  Scaleform/kernel/SF_MsgFormat.cpp:59
 // Scaleform_SwitchFormatter_ValueType_GetValue: reads a 32-bit value at the object's first field and
 // returns it.
 int Scaleform_SwitchFormatter_ValueType_GetValue(int* self)
@@ -5866,7 +5866,7 @@ int Scaleform_SwitchFormatter_ValueType_GetValue(int* self)
     return *self;
 }
 
-// @f4 0x1421b8790
+// @f4 0x1421b8790  Scaleform/kernel/SF_MsgFormat.h:1088
 namespace ns_Scaleform_MsgFormat_fmt_record_GetValue {
 // An object whose second word is handed out by address.
 struct fmt_record
@@ -5883,7 +5883,7 @@ uint64_t* fmt_record::GetValue()
 }
 }   // namespace ns_Scaleform_MsgFormat_fmt_record_GetValue
 
-// @f4 0x1421b87a0
+// @f4 0x1421b87a0  Scaleform/kernel/SF_MsgFormat.h:154
 namespace ns_Scaleform_Formatter_HasParent {
 struct Formatter;
 
@@ -5901,7 +5901,7 @@ bool Formatter::HasParent()
 }
 }   // namespace ns_Scaleform_Formatter_HasParent
 
-// @f4 0x1421b87b0
+// @f4 0x1421b87b0  Scaleform/kernel/SF_MsgFormat.cpp:1374
 namespace ns_Scaleform_DoubleFormatter_InitString {
 // src: PC_PDB_2019 0x1421b87b0
 namespace Scaleform {
@@ -5923,7 +5923,7 @@ void LongFormatter::InitString(char* pbuffer, unsigned __int64 size) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_DoubleFormatter_InitString
 
-// @f4 0x1421b87d0
+// @f4 0x1421b87d0  Scaleform/kernel/SF_MsgFormat.cpp:944
 // src: PC_PDB_2019 0x1421b87d0
 void Scaleform_LongFormatter_InitString(const void* self, char* pbuffer, unsigned __int64 size)
 {
@@ -5931,7 +5931,7 @@ void Scaleform_LongFormatter_InitString(const void* self, char* pbuffer, unsigne
         memcpy(pbuffer, *(const void* const*)((const char*)self + 0x10), size);
 }
 
-// @f4 0x1421b87f0
+// @f4 0x1421b87f0  Scaleform/kernel/SF_MsgFormat.cpp:2501
 namespace ns_Scaleform_MsgFormat_InitString {
 namespace Scaleform
 {
@@ -6073,7 +6073,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MsgFormat_InitString
 
-// @f4 0x1421b8900
+// @f4 0x1421b8900  Scaleform/kernel/SF_MsgFormat.cpp:2543
 namespace ns_Scaleform_IsSpace {
 // Checking whether a UTF-8 string holds nothing but white space.
 
@@ -6135,7 +6135,7 @@ bool IsSpace(StringDataPtr str)
 }
 }   // namespace ns_Scaleform_IsSpace
 
-// @f4 0x1421b8990
+// @f4 0x1421b8990  Scaleform/kernel/SF_MsgFormat.cpp:2411
 namespace ns_Scaleform_MsgFormat_MakeString {
 // src: PC_PDB_2019 0x1421b8990 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -6440,7 +6440,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MsgFormat_MakeString
 
-// @f4 0x1421b8b50
+// @f4 0x1421b8b50  Scaleform/kernel/SF_MsgFormat.cpp:1460
 namespace ns_Scaleform_ResourceFormatter_MakeString {
 // src: PC_PDB_2019 0x1421b8b50 (function name, class names)
 // src: PDB 1.10.155 (member names, parameter name, virtual function names, layouts)
@@ -6499,7 +6499,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ResourceFormatter_MakeString
 
-// @f4 0x1421b8b90
+// @f4 0x1421b8b90  Scaleform/kernel/SF_MsgFormat.cpp:2001
 namespace ns_Scaleform_MsgFormat_NextFormatter {
 // src: PC_PDB_2019 0x1421b8b90
 
@@ -6578,7 +6578,7 @@ bool MsgFormat::NextFormatter() {
 }
 }   // namespace ns_Scaleform_MsgFormat_NextFormatter
 
-// @f4 0x1421b8c30
+// @f4 0x1421b8c30  Scaleform/kernel/SF_MsgFormat.cpp:323
 namespace ns_Scaleform_BoolFormatter_Parse {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -6767,12 +6767,12 @@ ResourceFormatter::ValueType::ValueType(int rc)
 }
 }   // namespace ns_Scaleform_BoolFormatter_Parse
 
-// @f4 0x1421b91a0
+// @f4 0x1421b91a0  Scaleform/kernel/SF_MsgFormat.cpp:175
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_Parse() {
 }
 
-// @f4 0x1421b9580
+// @f4 0x1421b9580  Scaleform/kernel/SF_MsgFormat.cpp:1583
 namespace ns_Scaleform_MsgFormat_Parse {
 extern "C" int isspace(int);
 extern "C" int isdigit(int);
@@ -6937,7 +6937,7 @@ void MsgFormat::Parse(const char *fmt) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_MsgFormat_Parse
 
-// @f4 0x1421b9890
+// @f4 0x1421b9890  Scaleform/kernel/SF_MsgFormat.cpp:1470
 namespace ns_Scaleform_ResourceFormatter_Parse {
 namespace Scaleform {
 
@@ -7023,7 +7023,7 @@ void ResourceFormatter::Parse(const StringDataPtr& str)
 }
 }   // namespace ns_Scaleform_ResourceFormatter_Parse
 
-// @f4 0x1421b9970
+// @f4 0x1421b9970  Scaleform/kernel/SF_MsgFormat.cpp:263
 namespace ns_Scaleform_StrFormatter_Parse {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -7216,7 +7216,7 @@ ResourceFormatter::ValueType::ValueType(const char* rc)
 }
 }   // namespace ns_Scaleform_StrFormatter_Parse
 
-// @f4 0x1421b9b70
+// @f4 0x1421b9b70  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_MsgFormat {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -7383,7 +7383,7 @@ void ArrayData<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::MsgF
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_MsgFormat
 
-// @f4 0x1421b9c00
+// @f4 0x1421b9c00  Scaleform/kernel/SF_MsgFormat.h:1134
 namespace ns_Scaleform_MsgFormat_StackArray_PushBack {
 struct fmt_record {
     uint64_t unk00;
@@ -7417,7 +7417,7 @@ void Scaleform_MsgFormat_StackArray_PushBack(Container* container, const fmt_rec
 }
 }   // namespace ns_Scaleform_MsgFormat_StackArray_PushBack
 
-// @f4 0x1421b9c50
+// @f4 0x1421b9c50  Scaleform/kernel/SF_MsgFormat.cpp:2577
 namespace ns_Scaleform_ReadInteger {
 int isdigit_2(int c);
 int atoi_2(const char* s);
@@ -7466,7 +7466,7 @@ int ReadInteger(StringDataPtr& str, int defaultValue, char separator)
 }
 }   // namespace ns_Scaleform_ReadInteger
 
-// @f4 0x1421b9d00
+// @f4 0x1421b9d00  Scaleform/kernel/SF_MsgFormat.cpp:433
 namespace ns_Scaleform_NumericBase_ReadPrintFormat {
 namespace Scaleform {
 class StringDataPtr {
@@ -7539,7 +7539,7 @@ void NumericBase::ReadPrintFormat(StringDataPtr token) {
 }
 }   // namespace ns_Scaleform_NumericBase_ReadPrintFormat
 
-// @f4 0x1421b9f40
+// @f4 0x1421b9f40  Scaleform/kernel/SF_MsgFormat.cpp:474
 namespace ns_Scaleform_NumericBase_ReadWidth {
 struct StringDataPtr {
     const char* data;
@@ -7610,7 +7610,7 @@ void Scaleform_NumericBase_ReadWidth(uint32_t* flags, StringDataPtr* cursor)
 }
 }   // namespace ns_Scaleform_NumericBase_ReadWidth
 
-// @f4 0x1421ba080
+// @f4 0x1421ba080  Scaleform/kernel/SF_MsgFormat.cpp:41
 namespace ns_Scaleform_FmtResource_Reflect {
 struct Object;
 
@@ -7627,7 +7627,7 @@ int Scaleform_FmtResource_Reflect(void* apArg1, Object* attrs)
 }
 }   // namespace ns_Scaleform_FmtResource_Reflect
 
-// @f4 0x1421ba090
+// @f4 0x1421ba090  Scaleform/kernel/SF_MsgFormat.cpp:1975
 namespace ns_Scaleform_MsgFormat_ReplaceFormatter {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp, MsgFormat::ReplaceFormatter
 // src: PC_PDB_2019 0x1421ba090
@@ -7748,7 +7748,7 @@ bool MsgFormat::ReplaceFormatter(Formatter* oldf, Formatter* newf, bool allocate
 }
 }   // namespace ns_Scaleform_MsgFormat_ReplaceFormatter
 
-// @f4 0x1421ba120
+// @f4 0x1421ba120  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_MsgFormat {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -7885,7 +7885,7 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_MsgFormat
 
-// @f4 0x1421ba1c0
+// @f4 0x1421ba1c0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MsgFormat {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -8015,27 +8015,27 @@ void ArrayDataBase<Scaleform::MsgFormat::fmt_record, AllocatorGH_POD<Scaleform::
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MsgFormat
 
-// @f4 0x1421ba3e0
+// @f4 0x1421ba3e0  Scaleform/kernel/SF_MsgFormat.cpp:193
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetNextStr() {
 }
 
-// @f4 0x1421ba3f0
+// @f4 0x1421ba3f0  Scaleform/kernel/SF_MsgFormat.cpp:214
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParent() {
 }
 
-// @f4 0x1421ba400
+// @f4 0x1421ba400  Scaleform/kernel/SF_MsgFormat.cpp:224
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParentPos() {
 }
 
-// @f4 0x1421ba410
+// @f4 0x1421ba410  Scaleform/kernel/SF_MsgFormat.cpp:219
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetParentRef() {
 }
 
-// @f4 0x1421ba420
+// @f4 0x1421ba420  Scaleform/kernel/SF_MsgFormat.h:411
 namespace ns_Scaleform_NumericBase_SetPrefixChar {
 struct NumericBase
 {
@@ -8051,12 +8051,12 @@ void NumericBase::SetPrefixChar(char prefix)
 }
 }   // namespace ns_Scaleform_NumericBase_SetPrefixChar
 
-// @f4 0x1421ba430
+// @f4 0x1421ba430  Scaleform/kernel/SF_MsgFormat.cpp:184
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Formatter_SetPrevStr() {
 }
 
-// @f4 0x1421ba440
+// @f4 0x1421ba440  Scaleform/kernel/SF_MsgFormat.h:688
 namespace ns_Scaleform_DoubleFormatter_SetSeparatorChar {
 struct DoubleFormatter
 {
@@ -8073,7 +8073,7 @@ DoubleFormatter* DoubleFormatter::SetSeparatorChar(uint8_t sep)
 }
 }   // namespace ns_Scaleform_DoubleFormatter_SetSeparatorChar
 
-// @f4 0x1421ba450
+// @f4 0x1421ba450  Scaleform/kernel/SF_MsgFormat.h:540
 namespace ns_Scaleform_LongFormatter_SetSeparatorChar {
 struct LongFormatter
 {
@@ -8090,7 +8090,7 @@ LongFormatter* LongFormatter::SetSeparatorChar(uint8_t sep)
 }
 }   // namespace ns_Scaleform_LongFormatter_SetSeparatorChar
 
-// @f4 0x1421ba460
+// @f4 0x1421ba460  Scaleform/kernel/SF_MsgFormat.h:415
 namespace ns_Scaleform_NumericBase_SetSeparatorChar {
 struct NumericBase
 {
@@ -8110,7 +8110,7 @@ void NumericBase::SetSeparatorChar(char sep)
 }
 }   // namespace ns_Scaleform_NumericBase_SetSeparatorChar
 
-// @f4 0x1421ba470
+// @f4 0x1421ba470  Scaleform/kernel/SF_MsgFormat.h:431
 namespace ns_Scaleform_NumericBase_SetSharpSign {
 struct NumericBase
 {
@@ -8131,7 +8131,7 @@ void NumericBase::SetSharpSign(bool flag)
 }
 }   // namespace ns_Scaleform_NumericBase_SetSharpSign
 
-// @f4 0x1421ba480
+// @f4 0x1421ba480  Scaleform/kernel/SF_MsgFormat.h:407
 namespace ns_Scaleform_NumericBase_SetShowSign {
 struct NumericBase
 {
@@ -8151,7 +8151,7 @@ void NumericBase::SetShowSign(bool flag)
 }
 }   // namespace ns_Scaleform_NumericBase_SetShowSign
 
-// @f4 0x1421ba490
+// @f4 0x1421ba490  Scaleform/kernel/SF_MsgFormat.h:402
 namespace ns_Scaleform_NumericBase_SetWidth {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -8178,7 +8178,7 @@ void Scaleform_NumericBase_SetWidth(Scaleform::NumericBase* object, unsigned int
 }
 }   // namespace ns_Scaleform_NumericBase_SetWidth
 
-// @f4 0x1421ba4a0
+// @f4 0x1421ba4a0  Scaleform/kernel/SF_MsgFormat.cpp:535
 namespace ns_Scaleform_NumericBase_ULong2String {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -8236,7 +8236,7 @@ void NumericBase::ULong2String(char* buff, unsigned long value, bool separator, 
 }
 }   // namespace ns_Scaleform_NumericBase_ULong2String
 
-// @f4 0x1421ba550
+// @f4 0x1421ba550  Scaleform/kernel/SF_MsgFormat.cpp:495
 namespace ns_Scaleform_NumericBase_ULongLong2String {
 extern char str_0123456789ABCDEF[];
 extern char str_0123456789abcdef[];
@@ -8310,7 +8310,7 @@ void NumericBase::ULongLong2String(char* buff, uint64_t value, bool separator, u
 }
 }   // namespace ns_Scaleform_NumericBase_ULongLong2String
 
-// @f4 0x1421ba600
+// @f4 0x1421ba600  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StringDataPtr {
 // src: PC_PDB_2019 0x1421ba600
 // Scaleform/Kernel/SF_MsgFormat.cpp (template from Scaleform/Kernel/SF_Hash.h)

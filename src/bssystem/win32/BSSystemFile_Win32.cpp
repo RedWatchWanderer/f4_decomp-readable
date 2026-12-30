@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b473a0
+// @f4 0x141b473a0  bssystem/win32/BSSystemFile_Win32.cpp:42
 namespace ns_BSSystemFile_ctor_BSSystemFile_Win32 {
 // src: reasoned
 struct Entry
@@ -24,7 +24,7 @@ Entry::Entry() : count(1), index(-1)
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32
 
-// @f4 0x141b473c0
+// @f4 0x141b473c0  bssystem/win32/BSSystemFile_Win32.cpp:49
 namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_2 {
 extern "C" {
     void BSSystemFile_Invalidate(void* param_rdx);
@@ -48,7 +48,7 @@ TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFil
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_2
 
-// @f4 0x141b473f0
+// @f4 0x141b473f0  bssystem/win32/BSSystemFile_Win32.cpp:61
 namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_3 {
 extern "C" {
     void BSSystemFile_Invalidate(void* param_rdx);
@@ -72,7 +72,7 @@ TargetData* BSSystemFile_ctor_BSSystemFile_Win32_3(TargetData* self, BSSystemFil
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_3
 
-// @f4 0x141b47420
+// @f4 0x141b47420  bssystem/win32/BSSystemFile_Win32.cpp:72
 namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32 {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" void BSSystemFile_Invalidate(void* self);
@@ -96,7 +96,7 @@ extern "C" Handle* BSSystemFile_operator_assign_BSSystemFile_Win32(Handle* self,
 }
 }   // namespace ns_BSSystemFile_operator_assign_BSSystemFile_Win32
 
-// @f4 0x141b47470
+// @f4 0x141b47470  bssystem/win32/BSSystemFile_Win32.cpp:92
 // Reasoned: swaps the contents with another (id, pointer); returns this.
 struct BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle
 {
@@ -113,7 +113,7 @@ BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_
     return this;
 }
 
-// @f4 0x141b474a0
+// @f4 0x141b474a0  bssystem/win32/BSSystemFile_Win32.cpp:634
 namespace ns_operator_eq_BSSystemFile {
 // src: reasoned layout: a handle at +8
 struct Handle {
@@ -128,7 +128,7 @@ bool operator_eq_BSSystemFile(const Handle* arLhs, const Handle* arRhs)
 }
 }   // namespace ns_operator_eq_BSSystemFile
 
-// @f4 0x141b474c0
+// @f4 0x141b474c0  bssystem/win32/BSSystemFile_Win32.cpp:506
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
 
 // src: Windows import (DeleteFileA); 0 when the file was deleted, else error 6. Name unknown.
@@ -137,7 +137,7 @@ int BSSystemFile_DeleteFileA(const char* fileName)
     return DeleteFileA(fileName) ? 0 : 6;
 }
 
-// @f4 0x141b474f0
+// @f4 0x141b474f0  bssystem/win32/BSSystemFile_Win32.cpp:514
 extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char* from, const char* to, int failIfExists);
 
 // src: Windows import (CopyFileA); 0 when the file was copied, else error 6. Name unknown.
@@ -146,7 +146,7 @@ int BSSystemFile_CopyFileA(const char* from, const char* to, bool failIfExists)
     return CopyFileA(from, to, failIfExists) ? 0 : 6;
 }
 
-// @f4 0x141b47520
+// @f4 0x141b47520  bssystem/win32/BSSystemFile_Win32.cpp:524
 extern unsigned char imp_DeleteFileA[];
 extern unsigned char imp_MoveFileA[];
 extern unsigned char imp_GetLastError[];
@@ -209,7 +209,7 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
     return ret_p2;
 }
 
-// @f4 0x141b475d0
+// @f4 0x141b475d0  bssystem/win32/BSSystemFile_Win32.cpp:553
 namespace ns_BSSystemFile_SetTime {
 struct _FILETIME {
     unsigned long dwLowDateTime;
@@ -239,7 +239,7 @@ unsigned int BSSystemFile_SetTime(const char* apcPath, const _FILETIME* apCreate
 }
 }   // namespace ns_BSSystemFile_SetTime
 
-// @f4 0x141b47670
+// @f4 0x141b47670  bssystem/win32/BSSystemFile_Win32.cpp:104
 namespace ns_BSSystemFile_DoOpen {
 class BSSystemFile
 {
@@ -304,7 +304,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoOpen(const char* apcPath, AccessMode aeA
 }
 }   // namespace ns_BSSystemFile_DoOpen
 
-// @f4 0x141b477e0
+// @f4 0x141b477e0  bssystem/win32/BSSystemFile_Win32.cpp:188
 namespace ns_BSSystemFile_DoRead {
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer, uint32_t size, uint32_t* read, void* overlapped);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError(void);
@@ -335,7 +335,7 @@ int BSSystemFile::DoRead(void* apvBuffer, uint32_t auiBytes, uint64_t* auiRead)
 }
 }   // namespace ns_BSSystemFile_DoRead
 
-// @f4 0x141b47850
+// @f4 0x141b47850  bssystem/win32/BSSystemFile_Win32.cpp:213
 namespace ns_BSSystemFile_DoReadAt {
 class BSSystemFile
 {
@@ -389,7 +389,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoReadAt(void* apvBuffer, unsigned __int64
 }
 }   // namespace ns_BSSystemFile_DoReadAt
 
-// @f4 0x141b47920
+// @f4 0x141b47920  bssystem/win32/BSSystemFile_Win32.cpp:273
 namespace ns_BSSystemFile_DoWrite {
 extern "C" __declspec(dllimport) int __stdcall WriteFile(void* file, const void* buffer, uint32_t size, uint32_t* written, void* overlapped);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError(void);
@@ -423,7 +423,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoWrite(const void* apvBuffer, unsigned __
 }
 }   // namespace ns_BSSystemFile_DoWrite
 
-// @f4 0x141b47990
+// @f4 0x141b47990  bssystem/win32/BSSystemFile_Win32.cpp:298
 namespace ns_BSSystemFile_DoWriteAt {
 class BSSystemFile
 {
@@ -474,7 +474,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void* apvBuffer, unsigned 
 }
 }   // namespace ns_BSSystemFile_DoWriteAt
 
-// @f4 0x141b47a60
+// @f4 0x141b47a60  bssystem/win32/BSSystemFile_Win32.cpp:353
 namespace ns_BSSystemFile_DoSeek {
 // A file stream: the high bit of the status word marks a closed stream, and the
 // Windows file handle lives at offset 8.
@@ -506,7 +506,7 @@ int BSSystemFile::DoSeek(int64_t aiOffset, unsigned long aeWhence, int64_t* auiP
 }
 }   // namespace ns_BSSystemFile_DoSeek
 
-// @f4 0x141b47ad0
+// @f4 0x141b47ad0  bssystem/win32/BSSystemFile_Win32.cpp:379
 namespace ns_BSSystemFile_DoSetEndOfFile {
 extern "C" __declspec(dllimport) int __stdcall SetEndOfFile(void* file);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
@@ -529,7 +529,7 @@ int BSSystemFile::DoSetEndOfFile() const
 }
 }   // namespace ns_BSSystemFile_DoSetEndOfFile
 
-// @f4 0x141b47b00
+// @f4 0x141b47b00  bssystem/win32/BSSystemFile_Win32.cpp:386
 namespace ns_BSSystemFile_DoGetSize {
 extern "C" __declspec(dllimport) int __stdcall GetFileSizeEx(void* handle, void* size);
 
@@ -550,7 +550,7 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSiz
 }
 }   // namespace ns_BSSystemFile_DoGetSize
 
-// @f4 0x141b47b50
+// @f4 0x141b47b50  bssystem/win32/BSSystemFile_Win32.cpp:416
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
 
@@ -560,7 +560,7 @@ int BSSystemFile::DoFlush() const
     return FlushFileBuffers(hFile) ? 0 : 6;
 }
 
-// @f4 0x141b47b80
+// @f4 0x141b47b80  bssystem/win32/BSSystemFile_Win32.cpp:432
 namespace ns_BSSystemFile_DoReadAsync {
 typedef unsigned long DWORD;
 typedef void* HANDLE;
@@ -625,7 +625,7 @@ int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* apvBuffer, size_t auiBytes,
 }
 }   // namespace ns_BSSystemFile_DoReadAsync
 
-// @f4 0x141b47c40
+// @f4 0x141b47c40  bssystem/win32/BSSystemFile_Win32.cpp:477
 namespace ns_BSSystemFile_DoWriteAsync {
 // src: PDB 1.10.155
 struct _OVERLAPPED {
@@ -681,7 +681,7 @@ int BSSystemFile_DoWriteAsync(BSSystemFile* pThis, const void* apvBuffer,
 }
 }   // namespace ns_BSSystemFile_DoWriteAsync
 
-// @f4 0x141b47cf0
+// @f4 0x141b47cf0  bssystem/win32/BSSystemFile_Win32.cpp:405
 namespace ns_BSSystemFile_DoGetInfo {
 struct _FILETIME
 {
@@ -747,7 +747,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoGetInfo(BSSystemFile::Info& arInfo) cons
 }
 }   // namespace ns_BSSystemFile_DoGetInfo
 
-// @f4 0x141b47d60
+// @f4 0x141b47d60  bssystem/win32/BSSystemFile_Win32.cpp:421
 namespace ns_BSSystemFile_DoClose {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
@@ -765,13 +765,13 @@ int BSSystemFile::DoClose() const
 }
 }   // namespace ns_BSSystemFile_DoClose
 
-// @f4 0x141b47d80
+// @f4 0x141b47d80  bssystem/win32/BSSystemFile_Win32.cpp:32
 // src: REASONED sets the field to the observed constant.
 void SetQwordAt8ToFFFFFFFFFFFFFFFF(uint64_t* fields) {
     fields[1] = 0xffffffffffffffff;
 }
 
-// @f4 0x141b47d90
+// @f4 0x141b47d90  bssystem/win32/BSSystemFile_Win32.cpp:566
 class Object {
 public:
     virtual void Slot00();
@@ -786,7 +786,7 @@ void BSSystemFileAsyncFunctor_ExecuteUserCB(Object* object)
     object->state = 1;
 }
 
-// @f4 0x141b47dc0
+// @f4 0x141b47dc0  bssystem/win32/BSSystemFile_Win32.cpp:574
 namespace ns_BSSystemFileAsyncFunctor_Wait {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -850,7 +850,7 @@ bool BSSystemFileAsyncFunctor::Wait(bool abBlock)
 }
 }   // namespace ns_BSSystemFileAsyncFunctor_Wait
 
-// @f4 0x141b47ea0
+// @f4 0x141b47ea0  bssystem/win32/BSSystemFile_Win32.cpp:621
 namespace ns_BSSystemFileAsyncFunctor_Test {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -875,7 +875,7 @@ bool BSSystemFileAsyncFunctor::BSSystemFileAsyncFunctor_Test() {
 }
 }   // namespace ns_BSSystemFileAsyncFunctor_Test
 
-// @f4 0x141b47f00
+// @f4 0x141b47f00  bssystem/win32/BSSystemFile_Win32.cpp:23
 namespace ns_BSSystemFileIOCompletionRoutine {
 extern "C" uint32_t BSTranslateFileError_ulong(void* self);
 

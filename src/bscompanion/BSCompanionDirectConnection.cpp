@@ -8,7 +8,7 @@
 #include "fields/BSCompanionDirectConnection.h"
 #include "types/BSCompanionSocket.h"
 
-// @f4 0x141b0cd30
+// @f4 0x141b0cd30  bscompanion/BSCompanionDirectConnection.cpp:18
 namespace ns_BSCompanionDirectConnection_ctor {
 struct BSCompanionDirectConnection;
 
@@ -33,7 +33,7 @@ BSCompanionDirectConnection* BSCompanionDirectConnection_ctor(BSCompanionDirectC
 }
 }   // namespace ns_BSCompanionDirectConnection_ctor
 
-// @f4 0x141b0cd80
+// @f4 0x141b0cd80  bscompanion/BSCompanionDirectConnection.cpp:23
 namespace ns_BSCompanionDirectConnection_dtor {
 
 struct BSCompanionDirectConnection
@@ -54,7 +54,7 @@ void BSCompanionDirectConnection_dtor(BSCompanionDirectConnection* apThis)
 }
 }   // namespace ns_BSCompanionDirectConnection_dtor
 
-// @f4 0x141b0cdc0
+// @f4 0x141b0cdc0  bscompanion/BSCompanionDirectConnection.cpp:81
 namespace ns_BSCompanionDirectConnection_RegisterOnDisconnect {
 struct BSCompanionDirectConnection;
 
@@ -72,7 +72,7 @@ void BSCompanionDirectConnection_RegisterOnDisconnect(BSCompanionDirectConnectio
 }
 }   // namespace ns_BSCompanionDirectConnection_RegisterOnDisconnect
 
-// @f4 0x141b0cde0
+// @f4 0x141b0cde0  bscompanion/BSCompanionDirectConnection.cpp:89
 namespace ns_BSCompanionDirectConnection_UnregisterOnDisconnect {
 struct BSCompanionDirectConnection;
 
@@ -90,7 +90,7 @@ void BSCompanionDirectConnection_UnregisterOnDisconnect(BSCompanionDirectConnect
 }
 }   // namespace ns_BSCompanionDirectConnection_UnregisterOnDisconnect
 
-// @f4 0x141b0ce00
+// @f4 0x141b0ce00  bscompanion/BSCompanionDirectConnection.cpp:30
 namespace ns_BSCompanionDirectConnection_SendCore {
 class BSCompanionSocket {
 public:
@@ -123,7 +123,7 @@ void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64
 }
 }   // namespace ns_BSCompanionDirectConnection_SendCore
 
-// @f4 0x141b0ce50
+// @f4 0x141b0ce50  bscompanion/BSCompanionDirectConnection.cpp:53
 namespace ns_BSCompanionDirectConnection_ReceiveCore {
 class BSCompanionSocket {
 public:
@@ -166,7 +166,7 @@ uint64_t BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData,
 }
 }   // namespace ns_BSCompanionDirectConnection_ReceiveCore
 
-// @f4 0x141b0cec0
+// @f4 0x141b0cec0  bscompanion/BSCompanionDirectConnection.cpp:74
 namespace ns_BSCompanionDirectConnection_Disconnect {
 struct BSCompanionDirectConnection;
 
@@ -226,7 +226,7 @@ void* BSCompanionDirectConnection::BSCompanionDirectConnection_scalar_deleting_d
 }
 }   // namespace ns_BSCompanionDirectConnection_scalar_deleting_dtor
 
-// @f4 0x141b0cf50
+// @f4 0x141b0cf50  bscompanion/BSCompanionDirectConnection.h:34
 // movzx eax, byte ptr [rcx + 0x100]. // src: reasoned name
 
 unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
@@ -234,7 +234,7 @@ unsigned char BSCompanionDirectConnection_IsConnected(void* self, void* a2)
     return *(unsigned char *)&((fields::BSCompanionDirectConnection *)self)->Socket_bisConnected;
 }
 
-// @f4 0x141b0cf60
+// @f4 0x141b0cf60  bscompanion/BSCompanionSocket.h:47
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -256,7 +256,7 @@ unsigned int BSCompanionSocket_QConnected(UnkObject* self) {
     return self->unk68;
 }
 
-// @f4 0x141b0cf70
+// @f4 0x141b0cf70  bscompanion/BSCompanionDirectConnection.h:42
 class BSCompanionDirectConnection;
 
 bool BSCompanionDirectConnection_RequiresKeepAlive(const BSCompanionDirectConnection*)

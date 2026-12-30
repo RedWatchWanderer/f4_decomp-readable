@@ -6,7 +6,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/BSParentVelocityModifier.h"
 
-// @f4 0x141cfc030
+// @f4 0x141cfc030  bsmain/BSParentVelocityModifier.cpp:232
 // src: PC_PDB_2019 0x141cfc030
 // Parent-velocity particle modifier equality: the base modifier comparison
 // must pass, then the damping values must be equal.
@@ -22,7 +22,7 @@ bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
     return bResult;
 }
 
-// @f4 0x141cfc210
+// @f4 0x141cfc210  bsmain/BSParentVelocityModifier.cpp:78
 namespace ns_BSParentVelocityModifier_Update {
 struct NiPoint3 {
   float x, y, z;

@@ -12,7 +12,7 @@
 #include "types/hknpConstraint.h"
 #include "shared/hknpBroadPhase.h"
 
-// @f4 0x141894c10
+// @f4 0x141894c10  Havok/physics/physics/dynamics/solver/hknpSolverUtil.cpp:116
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSolverUtil_solveSt {
 #define HK_DISABLE_MATH_CONSTRUCTORS

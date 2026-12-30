@@ -41,7 +41,7 @@
 #include "types/CombatInventoryItemSlot.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x14104da10
+// @f4 0x14104da10  game/ai/combat/CombatInventoryItem.cpp:177
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
 // src: PC_PDB_2019 0x14104da10 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -100,7 +100,7 @@ CombatInventoryItem::CombatInventoryItem(BGSObjectInstance const& arItem, float 
 }
 }   // namespace ns_CombatInventoryItem_ctor_BGSObjectInstance
 
-// @f4 0x14104e660
+// @f4 0x14104e660  game/ai/combat/CombatInventoryItem.cpp:379
 namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance {
 extern float fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str;
 extern float fCombatInventoryOptimalWeaponRangeMax_uValue_str;
@@ -235,7 +235,7 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
 }
 }   // namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance
 
-// @f4 0x14104e890
+// @f4 0x14104e890  game/ai/combat/CombatInventoryItem.cpp:423
 namespace ns_CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT_TESObjectWEAP {
 
 template <int IndexBits, int AgeBits>
@@ -474,7 +474,7 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
 }
 }   // namespace ns_CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT_TESObjectWEAP
 
-// @f4 0x14104e970
+// @f4 0x14104e970  game/ai/combat/CombatInventoryItem.cpp:435
 namespace ns_CombatInventoryItemRanged_CalculateScore_float {
 class HandleManager;
 
@@ -786,7 +786,7 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
 }
 }   // namespace ns_CombatInventoryItemRanged_CalculateScore_float
 
-// @f4 0x14104ef00
+// @f4 0x14104ef00  game/ai/combat/CombatInventoryItem.cpp:494
 namespace ns_CombatInventoryItemThrown_CheckBusy {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -1069,7 +1069,7 @@ bool CombatInventoryItemThrown::CheckBusy(CombatController* apCombatController) 
 }
 }   // namespace ns_CombatInventoryItemThrown_CheckBusy
 
-// @f4 0x14104f360
+// @f4 0x14104f360  game/ai/combat/CombatInventoryItem.cpp:544
 namespace ns_CombatInventoryItemShield_CalculateScore_BGSObjectInstanceT {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -1458,7 +1458,7 @@ float CombatInventoryItemShield::CalculateScore(CombatController* apCombatContro
 }
 }   // namespace ns_CombatInventoryItemShield_CalculateScore_BGSObjectInstanceT
 
-// @f4 0x14104f800
+// @f4 0x14104f800  game/ai/combat/CombatInventoryItem.cpp:592
 namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip {
 class Actor;
 class CombatAimController;
@@ -1938,7 +1938,7 @@ bool CombatInventoryItemOneHandedBlock::CheckShouldEquip(CombatController* apCom
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip
 
-// @f4 0x14104fb20
+// @f4 0x14104fb20  game/ai/combat/CombatInventoryItem.cpp:645
 namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH {
 
 
@@ -2134,7 +2134,7 @@ float CombatInventoryItemTorch::CalculateScore(CombatController* apCombatControl
 }
 }   // namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH
 
-// @f4 0x14104fd20
+// @f4 0x14104fd20  game/ai/combat/CombatInventoryItem.cpp:663
 namespace ns_CombatInventoryItemTorch_CheckShouldEquip {
 class Actor;
 class AIProcess;
@@ -2482,7 +2482,7 @@ bool CombatInventoryItemTorch::CheckShouldEquip(CombatController* apCombatContro
 }
 }   // namespace ns_CombatInventoryItemTorch_CheckShouldEquip
 
-// @f4 0x14104ffe0
+// @f4 0x14104ffe0  game/ai/combat/CombatInventoryItem.cpp:706
 #pragma push_macro("LocalBGSObjectInstance")
 #pragma push_macro("LocalCombatInventoryItemMagic")
 #pragma push_macro("LocalCombatInventoryItem")
@@ -2586,7 +2586,7 @@ LocalCombatInventoryItemMagic::LocalCombatInventoryItemMagic(TESForm* apItem, fl
 #pragma pop_macro("LocalNiRefObject")
 #pragma pop_macro("LocalTBO_InstanceData")
 
-// @f4 0x1410500a0
+// @f4 0x1410500a0  game/ai/combat/CombatInventoryItem.cpp:730
 namespace ns_CombatInventoryItemMagic_GetResource {
 class ActorValueInfo;
 class MagicItem;

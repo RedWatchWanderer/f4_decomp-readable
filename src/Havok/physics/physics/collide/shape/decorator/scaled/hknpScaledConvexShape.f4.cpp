@@ -15,7 +15,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hkSignal0.h"
 
-// @f4 0x1416df360
+// @f4 0x1416df360  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:118
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpScaledConvexShapeBase_ctor_hknpConvexShape {
 // src: Havok/Physics/Physics/Collide/Shape/Decorator/Scaled/hknpScaledConvexShape.cpp (PC_PDB_2019 hknpScaledConvexShapeBase::hknpScaledConvexShapeBase, params childShape/scale/mode)
@@ -167,7 +167,7 @@ hknpScaledConvexShapeBase::hknpScaledConvexShapeBase(const hknpConvexShape* chil
 }   // namespace ns_hknpScaledConvexShapeBase_ctor_hknpConvexShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e2b20
+// @f4 0x1416e2b20  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:648
 namespace ns_hknpScaledConvexShape_dtor {
 
 class hkSignal

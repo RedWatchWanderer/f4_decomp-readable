@@ -7,7 +7,7 @@
 #include <cmath>
 #include "NiBound.h"
 
-// @f4 0x141bb1a90
+// @f4 0x141bb1a90  gamebryo/corelibs/nimain/NiBound.cpp:189
 namespace ns_NiBound_ComputeFromData_NiPoint3 {
 struct NiPoint3 {
     float x, y, z;
@@ -72,7 +72,7 @@ void NiBound::ComputeFromData(int iQuantity, const NiPoint3* pkData)
 }
 }   // namespace ns_NiBound_ComputeFromData_NiPoint3
 
-// @f4 0x141bb1e80
+// @f4 0x141bb1e80  gamebryo/corelibs/nimain/NiBound.cpp:238
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -135,7 +135,7 @@ void NiBound::ComputeFromData(int iQuantity, const NiPoint3A* pkData)
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141bb2000
+// @f4 0x141bb2000  gamebryo/corelibs/nimain/NiBound.cpp:46
 namespace ns_NiBound_TestIntersect {
 // src: PC_PDB_2019 0x141bb2000 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -217,7 +217,7 @@ bool NiBound::TestIntersect(float fTime, const NiBound& kB0, const NiPoint3& kV0
 }
 }   // namespace ns_NiBound_TestIntersect
 
-// @f4 0x141bb2160
+// @f4 0x141bb2160  gamebryo/corelibs/nimain/NiBound.cpp:78
 namespace ns_NiBound_FindIntersect {
 struct NiPoint3 {
     float x, y, z;
@@ -332,7 +332,7 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
 }
 }   // namespace ns_NiBound_FindIntersect
 
-// @f4 0x142aef140
+// @f4 0x142aef140  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiBound;
@@ -345,7 +345,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBound()
     ISQRT_ADDITIVE_CONSTANT_NiBound = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aef160
+// @f4 0x142aef160  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

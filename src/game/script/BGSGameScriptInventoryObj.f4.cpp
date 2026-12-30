@@ -8,7 +8,7 @@
 #include "Setting.h"
 #include "shared/VarType.h"
 
-// @f4 0x1412c65e0
+// @f4 0x1412c65e0  game/script/BGSGameScriptInventoryObj.cpp:85
 namespace ns_GameScript_CreateVarFromValue_FormOrInventoryObj {
 struct ObjectTypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
 struct TypePtr {
@@ -141,7 +141,7 @@ Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirt
 }
 }   // namespace ns_GameScript_CreateVarFromValue_FormOrInventoryObj
 
-// @f4 0x1412c6850
+// @f4 0x1412c6850  game/script/BGSGameScriptInventoryObj.cpp:121
 namespace ns_GameScript_CreateVarFromValue_RefrOrInventoryObj {
 struct ObjectTypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
 struct TypePtr {
@@ -253,7 +253,7 @@ Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirt
 }
 }   // namespace ns_GameScript_CreateVarFromValue_RefrOrInventoryObj
 
-// @f4 0x1412c6aa0
+// @f4 0x1412c6aa0  game/script/BGSGameScriptInventoryObj.cpp:156
 namespace ns_GameScript_BindCObject_FormOrInventoryObj {
 struct BSIntrusiveRefCounted
 {
@@ -527,7 +527,7 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object>& apScriptOb
 }
 }   // namespace ns_GameScript_BindCObject_FormOrInventoryObj
 
-// @f4 0x1412c6c00
+// @f4 0x1412c6c00  game/script/BGSGameScriptInventoryObj.cpp:185
 namespace ns_GameScript_BindCObject_RefrOrInventoryObj {
 // src: PC_PDB_2019 0x1412c6c00
 
@@ -705,7 +705,7 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object, BSTSmartPoi
 }
 }   // namespace ns_GameScript_BindCObject_RefrOrInventoryObj
 
-// @f4 0x1412c6e80
+// @f4 0x1412c6e80  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -844,7 +844,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj
 
-// @f4 0x1412c7180
+// @f4 0x1412c7180  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -983,7 +983,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj
 
-// @f4 0x1412c76d0
+// @f4 0x1412c76d0  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_TESObjectREFR_QTypeInfo_BGSGameScriptInventoryObj {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

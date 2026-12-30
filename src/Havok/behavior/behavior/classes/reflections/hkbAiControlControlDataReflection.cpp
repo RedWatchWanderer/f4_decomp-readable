@@ -3,7 +3,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de8a60
+// @f4 0x141de8a60  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:136
 namespace ns_hkbAiControlControlDataBlendable_staticClass {
 extern unsigned char hkbAiControlControlDataBlendableClass[];
 
@@ -13,7 +13,7 @@ void* hkbAiControlControlDataBlendable_staticClass()
 }
 }   // namespace ns_hkbAiControlControlDataBlendable_staticClass
 
-// @f4 0x141de8a70
+// @f4 0x141de8a70  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:209
 extern unsigned char hkbAiControlControlDataNonBlendableClass[];
 
 void* hkbAiControlControlDataNonBlendable_staticClass()
@@ -21,7 +21,7 @@ void* hkbAiControlControlDataNonBlendable_staticClass()
     return hkbAiControlControlDataNonBlendableClass;
 }
 
-// @f4 0x141de8a80
+// @f4 0x141de8a80  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:62
 namespace ns_hkbAiControlControlData_staticClass {
 extern unsigned char hkbAiControlControlDataClass[];
 
@@ -31,37 +31,37 @@ void* hkbAiControlControlData_staticClass()
 }
 }   // namespace ns_hkbAiControlControlData_staticClass
 
-// @f4 0x141de8a90
+// @f4 0x141de8a90  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlData() {
 }
 
-// @f4 0x141de8aa0
+// @f4 0x141de8aa0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:75
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlData() {
 }
 
-// @f4 0x141de8ab0
+// @f4 0x141de8ab0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:143
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlDataBlendable() {
 }
 
-// @f4 0x141de8ac0
+// @f4 0x141de8ac0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:149
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlDataBlendable() {
 }
 
-// @f4 0x141de8ad0
+// @f4 0x141de8ad0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:216
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbAiControlControlDataNonBlendable() {
 }
 
-// @f4 0x141de8ae0
+// @f4 0x141de8ae0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:222
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbAiControlControlDataNonBlendable() {
 }
 
-// @f4 0x141de8af0
+// @f4 0x141de8af0  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:71
 namespace ns_hkbAiControlControlData_ctor {
 class hkbAiControlControlDataNonBlendable {
 public:
@@ -73,7 +73,7 @@ hkbAiControlControlDataNonBlendable::hkbAiControlControlDataNonBlendable(class h
 }
 }   // namespace ns_hkbAiControlControlData_ctor
 
-// @f4 0x141de8b00
+// @f4 0x141de8b00  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:23
 class hkbAiControlControlDataBlendable {
 public:
     hkbAiControlControlDataBlendable(class hkFinishLoadedObjectFlag);
@@ -83,7 +83,7 @@ hkbAiControlControlDataBlendable::hkbAiControlControlDataBlendable(class hkFinis
 {
 }
 
-// @f4 0x141de8b10
+// @f4 0x141de8b10  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:45
 struct Obj
 {
     void* hkbAiControlControlDataNonBlendable_ctor();
@@ -94,7 +94,7 @@ void* Obj::hkbAiControlControlDataNonBlendable_ctor()
     return this;
 }
 
-// @f4 0x141de8b20
+// @f4 0x141de8b20  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:63
 namespace ns_hkbAiControlControlData_operator_new {
 class hkbAiControlControlData {
 public:
@@ -107,7 +107,7 @@ void * hkbAiControlControlData::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_hkbAiControlControlData_operator_new
 
-// @f4 0x141de8b30
+// @f4 0x141de8b30  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:15
 namespace ns_hkbAiControlControlDataBlendable_operator_new {
 // src: PC_PDB_2019 0x141de8b30
 class hkbAiControlControlDataNonBlendable {
@@ -121,13 +121,13 @@ void * hkbAiControlControlDataNonBlendable::operator new(unsigned __int64, void 
 }
 }   // namespace ns_hkbAiControlControlDataBlendable_operator_new
 
-// @f4 0x141de8b40
+// @f4 0x141de8b40  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:38
 void* hkbAiControlControlDataNonBlendable_operator_new(__int64, void* p)
 {
     return p;
 }
 
-// @f4 0x142b00770
+// @f4 0x142b00770  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:133
 namespace ns_init_hkbAiControlControlDataBlendableClass {
 extern unsigned char hkbAiControlControlDataBlendable_Default[];
 extern unsigned char hkbAiControlControlDataBlendableClass_Members[];
@@ -141,7 +141,7 @@ void init_hkbAiControlControlDataBlendableClass()
 }
 }   // namespace ns_init_hkbAiControlControlDataBlendableClass
 
-// @f4 0x142b007e0
+// @f4 0x142b007e0  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:59
 extern "C" char hkbAiControlControlDataClass_Members[];
 extern "C" char hkbAiControlControlDataClass[];
 
@@ -155,7 +155,7 @@ void registerHkbAiControlControlData() {
                   0, 0, 0, 0, hkbAiControlControlDataClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b00840
+// @f4 0x142b00840  Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection.cpp:206
 namespace ns_init_hkbAiControlControlDataNonBlendableClass {
 extern const char hkbAiControlControlDataNonBlendableClass_Members[];
 extern unsigned char hkbAiControlControlDataNonBlendable_Default[];

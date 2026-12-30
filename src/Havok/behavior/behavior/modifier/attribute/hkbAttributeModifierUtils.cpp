@@ -3,7 +3,7 @@
 #include <new>
 #include <atomic>
 
-// @f4 0x141fc87c0
+// @f4 0x141fc87c0  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifierUtils.cpp:18
 struct Assignment
 {
     int32_t m_attributeIndex;

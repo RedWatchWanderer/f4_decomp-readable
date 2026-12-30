@@ -7,7 +7,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1400c74d0
+// @f4 0x1400c74d0  shared/extradata/ExtraDataObjects.cpp:6332
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) {

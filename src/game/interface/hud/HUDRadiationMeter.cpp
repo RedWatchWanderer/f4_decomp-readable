@@ -21,7 +21,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140aa7590
+// @f4 0x140aa7590  game/interface/hud/HUDRadiationMeter.cpp:124
 // src: reasoned name. An object shut down in two steps.
 class TwoStepObject {
 public:
@@ -37,7 +37,7 @@ void TwoStepObject::HUDRadiationMeter_UpdateDisplayObject()
     HUDComponentBase_UpdateDisplayObject();
 }
 
-// @f4 0x140aa7830
+// @f4 0x140aa7830  game/interface/hud/HUDRadiationMeter.cpp:114
 namespace ns_HUDRadiationMeter_SetRadsNumber {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
@@ -77,7 +77,7 @@ void HUDRadiationMeter::SetRadsNumber(StaticString16 const& nextRadsText)
 }
 }   // namespace ns_HUDRadiationMeter_SetRadsNumber
 
-// @f4 0x140aa7950
+// @f4 0x140aa7950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationMeter_lambda_2377c59e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -91,7 +91,7 @@ bool HUDRadiationMeter_lambda_2377c59e_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationMeter_lambda_2377c59e_operator_call
 
-// @f4 0x140aa79d0
+// @f4 0x140aa79d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationMeter_lambda_996ec5d6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -105,7 +105,7 @@ bool HUDRadiationMeter_lambda_996ec5d6_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDRadiationMeter_lambda_996ec5d6_operator_call
 
-// @f4 0x140aa7a60
+// @f4 0x140aa7a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationMeter_lambda_4ab58f07_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -125,7 +125,7 @@ bool HUDRadiationMeter_lambda_4ab58f07_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDRadiationMeter_lambda_4ab58f07_operator_call
 
-// @f4 0x140aa7ab0
+// @f4 0x140aa7ab0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -143,7 +143,7 @@ bool HUDRadiationMeter_lambda_4ab58f07_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x140aa7b30
+// @f4 0x140aa7b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationMeter_lambda_c3b96594_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -156,7 +156,7 @@ bool HUDRadiationMeter_lambda_c3b96594_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRadiationMeter_lambda_c3b96594_operator_call
 
-// @f4 0x140aa7b50
+// @f4 0x140aa7b50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -168,7 +168,7 @@ bool HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDRadiationMeter_lambda_c3b96594_helper_func_cdecl
 
-// @f4 0x140aa7c00
+// @f4 0x140aa7c00  bscore/bstarrayalg.h:197
 namespace ns_Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -186,7 +186,7 @@ int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arAr
 }
 }   // namespace ns_Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor
 
-// @f4 0x140aa7c50
+// @f4 0x140aa7c50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct PointerArray {
     void** elements;
@@ -206,7 +206,7 @@ int32_t Find_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* arArray, voi
 }
 }   // namespace ns_Find_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7ca0
+// @f4 0x140aa7ca0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -224,7 +224,7 @@ int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(
 }
 }   // namespace ns_Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor
 
-// @f4 0x140aa7cf0
+// @f4 0x140aa7cf0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct PointerArray {
     void** elements;
@@ -244,7 +244,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(Point
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7d40
+// @f4 0x140aa7d40  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
@@ -259,7 +259,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude(void* aA
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7d70
+// @f4 0x140aa7d70  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(void*, void*);
@@ -272,7 +272,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(vo
     }
 }
 
-// @f4 0x140aa7da0
+// @f4 0x140aa7da0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsDisplayMagnitude[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
@@ -287,7 +287,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude(void* a
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7dd0
+// @f4 0x140aa7dd0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude[];
@@ -302,7 +302,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitud
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7e00
+// @f4 0x140aa7e00  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CurrentRadsDisplayMagnitude_ArrayEqualFunctor {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 
@@ -329,7 +329,7 @@ bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEven
 }
 }   // namespace ns_IsInArray_CurrentRadsDisplayMagnitude_ArrayEqualFunctor
 
-// @f4 0x140aa7e60
+// @f4 0x140aa7e60  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 
@@ -351,7 +351,7 @@ bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEven
 }
 }   // namespace ns_IsInArray_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7ec0
+// @f4 0x140aa7ec0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor {
 // Private type for IsInArray_CurrentRadsDisplayMagnitude (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -379,7 +379,7 @@ bool IsInArray_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const* a
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor
 
-// @f4 0x140aa7f20
+// @f4 0x140aa7f20  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>
 
@@ -401,7 +401,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArr
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7f80
+// @f4 0x140aa7f80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct Manager {
     char pad00[0x10];
@@ -433,7 +433,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa7fd0
+// @f4 0x140aa7fd0  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude {
 struct Manager {
     char pad00[0x10];
@@ -465,7 +465,7 @@ void BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8060
+// @f4 0x140aa8060  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadsDisplayMagnitude {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -479,7 +479,7 @@ Obj* BSTArray_ctor_BSTEventSink_CurrentRadsDisplayMagnitude(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8080
+// @f4 0x140aa8080  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -493,7 +493,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa80d0
+// @f4 0x140aa80d0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -536,7 +536,7 @@ LockedLists140AA80D0::LockedLists140AA80D0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_ctor
 
-// @f4 0x140aa8140
+// @f4 0x140aa8140  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -579,7 +579,7 @@ LockedLists140AA8140::LockedLists140AA8140() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ctor
 
-// @f4 0x140aa8290
+// @f4 0x140aa8290  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_ctor {
 // Value event CurrentRadsDisplayMagnitude.  src: RTTI
 struct CurrentRadsDisplayMagnitude {
@@ -663,7 +663,7 @@ BSTValueEventSink<CurrentRadsDisplayMagnitude>::BSTValueEventSink() : requested(
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_ctor
 
-// @f4 0x140aa8530
+// @f4 0x140aa8530  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -688,7 +688,7 @@ void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::BSTArray_dtor_BSTEventSink
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8570
+// @f4 0x140aa8570  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -815,7 +815,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(Object
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor
 
-// @f4 0x140aa8780
+// @f4 0x140aa8780  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_dtor {
 // The current-radiation-magnitude value event sink.  src: RTTI
 struct CurrentRadsSink {
@@ -1012,7 +1012,7 @@ LocalHUDRadiationMeter::~LocalHUDRadiationMeter() // src: PC_PDB_2019 0x140aa885
 }
 }   // namespace ns_HUDRadiationMeter_dtor
 
-// @f4 0x140aa8940
+// @f4 0x140aa8940  bscore/bsstring.h:972
 namespace ns_BSStaticStringT_16_operator_assign {
 extern const char str_empty[];  // the empty text
 
@@ -1038,7 +1038,7 @@ void* BSStaticStringT_16_operator_assign(void* object, const TextSource940* arSt
 }
 }   // namespace ns_BSStaticStringT_16_operator_assign
 
-// @f4 0x140aa8970
+// @f4 0x140aa8970  bscore/bsstring.h:563
 namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_eq {
 // src: PC_PDB_2019 0x140aa8970
 // BSStringT<char,16,FixedLengthMemoryManagementPol>::operator==
@@ -1072,7 +1072,7 @@ bool BSStringT<char, 16, FixedLengthMemoryManagementPol>::operator==(BSStringT c
 }
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_eq
 
-// @f4 0x140aa89d0
+// @f4 0x140aa89d0  bscore/bsstring.h:569
 struct NamedObject
 {
     char pad00[0x10];
@@ -1250,7 +1250,7 @@ void* HUDRadiationMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDRadiationMeter_scalar_deleting_dtor
 
-// @f4 0x140aa8cd0
+// @f4 0x140aa8cd0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_CurrentRadsDisplayMagnitude {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1273,7 +1273,7 @@ uint32_t BSTArray_Add_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* arr
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8d30
+// @f4 0x140aa8d30  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1296,7 +1296,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerAr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8d90
+// @f4 0x140aa8d90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 
@@ -1314,7 +1314,7 @@ uint32_t BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8dd0
+// @f4 0x140aa8dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>
 
@@ -1332,7 +1332,7 @@ uint32_t BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::Ad
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8e20
+// @f4 0x140aa8e20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 
@@ -1353,7 +1353,7 @@ void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8e50
+// @f4 0x140aa8e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>
 
@@ -1374,7 +1374,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::Clear(
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8fc0
+// @f4 0x140aa8fc0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 
@@ -1399,7 +1399,7 @@ void BSTSingletonSDM_KillSDM_CurrentRadsDisplayMagnitude()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa8ff0
+// @f4 0x140aa8ff0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsDisplayMagnitude {
@@ -1425,7 +1425,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsDisplayMagnitudeSD
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa9020
+// @f4 0x140aa9020  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadsDisplayMagnitude {
 // BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceCurrentRadsDisplayMagnitude {
@@ -1451,7 +1451,7 @@ void BSTGlobalEvent_EventSourceCurrentRadsDisplayMagnitudeSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa9050
+// @f4 0x140aa9050  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsDisplayMagnitude {
@@ -1477,7 +1477,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventCurrentRadsDisplayMagnitudeSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa9080
+// @f4 0x140aa9080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkCurrentRadsDisplayMagnitude;  // BSTEventSink<CurrentRadsDisplayMagnitude>
 
@@ -1493,7 +1493,7 @@ void BSTEventSinkCurrentRadsDisplayMagnitudePtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa90b0
+// @f4 0x140aa90b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 struct BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitude;  // BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>
 
@@ -1509,7 +1509,7 @@ void BSTEventSinkBSTValueRequestEventCurrentRadsDisplayMagnitudePtrArray::MoveIt
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa90e0
+// @f4 0x140aa90e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1651,7 +1651,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_No
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify
 
-// @f4 0x140aa93e0
+// @f4 0x140aa93e0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1703,7 +1703,7 @@ void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived(ValueEventSin
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived
 
-// @f4 0x140aa9480
+// @f4 0x140aa9480  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_ProcessEvent {
 void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived();
 
@@ -1714,7 +1714,7 @@ int BSTValueEventSink_CurrentRadsDisplayMagnitude_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_ProcessEvent
 
-// @f4 0x140aa9490
+// @f4 0x140aa9490  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -1734,7 +1734,7 @@ int BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent(void* so
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ProcessEvent
 
-// @f4 0x140aa94d0
+// @f4 0x140aa94d0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsDisplayMagnitude {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1785,7 +1785,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa9610
+// @f4 0x140aa9610  bscore/bstevent.h:131
 namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink {
 struct PointerArray
 {
@@ -1865,7 +1865,7 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(RegistrationLists* 
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink
 
-// @f4 0x140aa97c0
+// @f4 0x140aa97c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude {
 void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1882,7 +1882,7 @@ void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(void* storage,
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude
 
-// @f4 0x140aa9820
+// @f4 0x140aa9820  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1897,7 +1897,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* 
     array->elements.size -= count;
 }
 
-// @f4 0x140aa9880
+// @f4 0x140aa9880  bscore/bsstring.h:813
 namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list arguments);  // the va_list form
 
@@ -1911,7 +1911,7 @@ void BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF
 
-// @f4 0x140aa98d0
+// @f4 0x140aa98d0  bscore/bsstring.h:717
 struct StaticString {
     char buf[0x10];
     char* data;
@@ -1967,7 +1967,7 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     return slen != 0;
 }
 
-// @f4 0x140aa9af0
+// @f4 0x140aa9af0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2051,7 +2051,7 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink
 
-// @f4 0x140aa9c90
+// @f4 0x140aa9c90  bscore/bsstring.h:779
 namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF {
 struct FixedString {
     uint64_t b000;
@@ -2104,7 +2104,7 @@ int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char*
 }
 }   // namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF
 
-// @f4 0x142a80ed0
+// @f4 0x142a80ed0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDRadiationMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

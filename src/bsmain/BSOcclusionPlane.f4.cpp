@@ -8,7 +8,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141cc9af0
+// @f4 0x141cc9af0  bsmain/BSOcclusionPlane.cpp:39
 namespace ns_BSOcclusionPlane_ctor {
 class NiRTTI;
 
@@ -103,7 +103,7 @@ BSOcclusionPlane::BSOcclusionPlane() {
 }
 }   // namespace ns_BSOcclusionPlane_ctor
 
-// @f4 0x141cc9c70
+// @f4 0x141cc9c70  bsmain/BSOcclusionPlane.cpp:61
 namespace ns_BSOcclusionPlane_ctor_NiPoint3 {
 
 

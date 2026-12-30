@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
 
-// @f4 0x140d0abd0
+// @f4 0x140d0abd0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:177
 namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer {
 extern __declspec(thread) unsigned int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -103,7 +103,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
 }
 }   // namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer
 
-// @f4 0x140d0aef0
+// @f4 0x140d0aef0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:262
 namespace ns_BGSUnloadedFormBuffer_CheckBuffer {
 enum SIZE_TYPE
 {

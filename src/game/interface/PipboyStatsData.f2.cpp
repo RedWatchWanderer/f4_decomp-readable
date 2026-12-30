@@ -1,7 +1,7 @@
 // Functions of game/interface/PipboyStatsData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140c41300
+// @f4 0x140c41300  game/interface/PipboyStatsData.cpp:368
 class ActorValueInfo;
 struct Owner;
 

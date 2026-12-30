@@ -19,7 +19,7 @@
 #include "BSTEventSource.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a34b80
+// @f4 0x140a34b80  game/interface/hud/HUDFatigueWarning.cpp:45
 namespace ns_HUDFatigueWarning_UpdateDisplayObject {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t unused);
 extern "C" void HUDComponentBase_UpdateDisplayObject(void* self);
@@ -88,7 +88,7 @@ void HUDFatigueWarning_UpdateDisplayObject(HUDFatigueWarning* self)
 }
 }   // namespace ns_HUDFatigueWarning_UpdateDisplayObject
 
-// @f4 0x140a34c30
+// @f4 0x140a34c30  game/interface/hud/HUDFatigueWarning.cpp:62
 namespace ns_HUDFatigueWarning_CanBeVisible {
 // Holds a spin lock for the lifetime of a scope.
 struct BSAutoLock {
@@ -133,7 +133,7 @@ bool HUDFatigueWarning::CanBeVisible() const {
 }
 }   // namespace ns_HUDFatigueWarning_CanBeVisible
 
-// @f4 0x140a34cd0
+// @f4 0x140a34cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFatigueWarning_lambda_d7100306_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -147,7 +147,7 @@ bool HUDFatigueWarning_lambda_d7100306_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDFatigueWarning_lambda_d7100306_operator_call
 
-// @f4 0x140a34d50
+// @f4 0x140a34d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFatigueWarning_lambda_b72ab3b8_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -161,7 +161,7 @@ bool HUDFatigueWarning_lambda_b72ab3b8_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_HUDFatigueWarning_lambda_b72ab3b8_operator_call
 
-// @f4 0x140a34de0
+// @f4 0x140a34de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFatigueWarning_lambda_fd22ce1c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -181,7 +181,7 @@ bool HUDFatigueWarning_lambda_fd22ce1c_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDFatigueWarning_lambda_fd22ce1c_operator_call
 
-// @f4 0x140a34e30
+// @f4 0x140a34e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -201,7 +201,7 @@ bool HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl
 
-// @f4 0x140a34eb0
+// @f4 0x140a34eb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFatigueWarning_lambda_410b7ab8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -214,7 +214,7 @@ bool HUDFatigueWarning_lambda_410b7ab8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDFatigueWarning_lambda_410b7ab8_operator_call
 
-// @f4 0x140a34ed0
+// @f4 0x140a34ed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -226,7 +226,7 @@ bool HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl
 
-// @f4 0x140a34f80
+// @f4 0x140a34f80  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -244,7 +244,7 @@ int32_t Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(B
 }
 }   // namespace ns_Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
-// @f4 0x140a34fd0
+// @f4 0x140a34fd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct PointerArray {
     void** elements;
@@ -264,7 +264,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(Pointe
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35020
+// @f4 0x140a35020  bscore/bstarrayalg.h:197
 namespace ns_Find_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -282,7 +282,7 @@ int32_t Find_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArr
 }
 }   // namespace ns_Find_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
-// @f4 0x140a35070
+// @f4 0x140a35070  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DisplayFatigueWarningEvent {
 struct PointerArray {
     void** elements;
@@ -302,7 +302,7 @@ int32_t Find_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* arArray, void
 }
 }   // namespace ns_Find_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a350c0
+// @f4 0x140a350c0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -323,7 +323,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent(Laz
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a350f0
+// @f4 0x140a350f0  bscore/bstsingleton.h:186
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -342,7 +342,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent(LazyArgum
     }
 }
 
-// @f4 0x140a35120
+// @f4 0x140a35120  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -363,7 +363,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35150
+// @f4 0x140a35150  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -384,7 +384,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent(LazyArgu
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent
 
-// @f4 0x140a35180
+// @f4 0x140a35180  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -404,7 +404,7 @@ bool IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
-// @f4 0x140a351e0
+// @f4 0x140a351e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -424,7 +424,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(Poin
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35240
+// @f4 0x140a35240  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -444,7 +444,7 @@ bool IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* arArra
 }
 }   // namespace ns_IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
-// @f4 0x140a352a0
+// @f4 0x140a352a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DisplayFatigueWarningEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -464,7 +464,7 @@ bool IsInArray_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* arArray, vo
 }
 }   // namespace ns_IsInArray_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a35300
+// @f4 0x140a35300  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct Manager {
     char pad00[0x10];
@@ -496,7 +496,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent(void*
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a353c0
+// @f4 0x140a353c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -510,7 +510,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a353e0
+// @f4 0x140a353e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -524,7 +524,7 @@ Obj* BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a35430
+// @f4 0x140a35430  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -567,7 +567,7 @@ LockedLists140A35430::LockedLists140A35430() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_ctor
 
-// @f4 0x140a354a0
+// @f4 0x140a354a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_DisplayFatigueWarningEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -610,7 +610,7 @@ LockedLists140A354A0::LockedLists140A354A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_ctor
 
-// @f4 0x140a355f0
+// @f4 0x140a355f0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ctor {
 // Value event DisplayFatigueWarningEvent.  src: RTTI
 class DisplayFatigueWarningEvent {
@@ -685,7 +685,7 @@ BSTValueEventSink<DisplayFatigueWarningEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ctor
 
-// @f4 0x140a35840
+// @f4 0x140a35840  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -710,7 +710,7 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::BSTArra
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35880
+// @f4 0x140a35880  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -817,7 +817,7 @@ void ObjectStub::BSTEventSource_DisplayFatigueWarningEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_dtor
 
-// @f4 0x140a35a90
+// @f4 0x140a35a90  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_dtor {
 // BSTValueEventSink<DisplayFatigueWarningEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_DisplayFatigueWarningEvent {
@@ -1048,7 +1048,7 @@ void* HUDFatigueWarning_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDFatigueWarning_scalar_deleting_dtor
 
-// @f4 0x140a35ec0
+// @f4 0x140a35ec0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1071,7 +1071,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35f20
+// @f4 0x140a35f20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1094,7 +1094,7 @@ uint32_t BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* arra
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a35f80
+// @f4 0x140a35f80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
@@ -1112,7 +1112,7 @@ uint32_t BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::Add
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a35fc0
+// @f4 0x140a35fc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
@@ -1130,7 +1130,7 @@ uint32_t BSTEventSinkDisplayFatigueWarningEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a36000
+// @f4 0x140a36000  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
@@ -1151,7 +1151,7 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::Clear(b
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a36030
+// @f4 0x140a36030  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
@@ -1172,7 +1172,7 @@ void BSTEventSinkDisplayFatigueWarningEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a36060
+// @f4 0x140a36060  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
@@ -1231,7 +1231,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_CopyEventData
 
-// @f4 0x140a36140
+// @f4 0x140a36140  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent {
@@ -1257,7 +1257,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSin
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a36170
+// @f4 0x140a36170  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent {
@@ -1283,7 +1283,7 @@ void BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a361a0
+// @f4 0x140a361a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent {
@@ -1309,7 +1309,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSDM
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a361d0
+// @f4 0x140a361d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent {
@@ -1335,7 +1335,7 @@ void BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DisplayFatigueWarningEvent
 
-// @f4 0x140a36200
+// @f4 0x140a36200  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
@@ -1351,7 +1351,7 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::MoveIte
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a36230
+// @f4 0x140a36230  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
@@ -1367,7 +1367,7 @@ void BSTEventSinkDisplayFatigueWarningEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a36260
+// @f4 0x140a36260  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1509,7 +1509,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Not
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify
 
-// @f4 0x140a36560
+// @f4 0x140a36560  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1562,7 +1562,7 @@ void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived(ValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived
 
-// @f4 0x140a36600
+// @f4 0x140a36600  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived();
 
 int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
@@ -1571,7 +1571,7 @@ int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140a36610
+// @f4 0x140a36610  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent {
 class SharedObjectForShutdown {
 public:
@@ -1591,7 +1591,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent(void* sou
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent
 
-// @f4 0x140a36650
+// @f4 0x140a36650  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent {
 struct GlobalEvents
 {
@@ -1617,7 +1617,7 @@ uint32_t BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent(Glob
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent
 
-// @f4 0x140a36750
+// @f4 0x140a36750  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DisplayFatigueWarningEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1707,7 +1707,7 @@ void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_RegisterSink
 
-// @f4 0x140a36900
+// @f4 0x140a36900  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1722,7 +1722,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x140a36960
+// @f4 0x140a36960  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent {
 void BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1739,7 +1739,7 @@ void BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(void* storage, 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent
 
-// @f4 0x140a369c0
+// @f4 0x140a369c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1847,7 +1847,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink
 
-// @f4 0x142a7a320
+// @f4 0x142a7a320  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFatigueWarning {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFatigueWarning();
@@ -1867,7 +1867,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFatigueWarning
 
-// @f4 0x142a7a350
+// @f4 0x142a7a350  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1876,7 +1876,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7a360
+// @f4 0x142a7a360  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1890,7 +1890,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a7a3b0
+// @f4 0x142a7a3b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning;
@@ -1901,7 +1901,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWar
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning
 
-// @f4 0x142a7a3c0
+// @f4 0x142a7a3c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning;
@@ -1912,7 +1912,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarn
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning
 
-// @f4 0x142a7a3d0
+// @f4 0x142a7a3d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDFatigueWarning[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

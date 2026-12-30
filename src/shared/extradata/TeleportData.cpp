@@ -26,7 +26,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TESFullName.h"
 
-// @f4 0x1400dfe30
+// @f4 0x1400dfe30  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -41,7 +41,7 @@ PairB220* TeleportData_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     return self;
 }
 
-// @f4 0x1400dfe50
+// @f4 0x1400dfe50  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -65,7 +65,7 @@ bool HolderStub::TeleportData_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1400dfe90
+// @f4 0x1400dfe90  shared/extradata/TeleportData.cpp:40
 namespace ns_DoorTeleportData_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -116,13 +116,13 @@ DoorTeleportData* DoorTeleportData_ctor(DoorTeleportData* bounds)
 }
 }   // namespace ns_DoorTeleportData_ctor
 
-// @f4 0x1400dfee0
+// @f4 0x1400dfee0  shared/extradata/TeleportData.cpp:58
 // Does nothing (an empty override or callback).
 void DoorTeleportData_dtor()
 {
 }
 
-// @f4 0x1400dfef0
+// @f4 0x1400dfef0  shared/extradata/TeleportData.cpp:74
 namespace ns_DoorTeleportData_GetLinkedDoorPtr {
 struct NiRefObject
 {
@@ -199,7 +199,7 @@ void DoorTeleportData::GetLinkedDoorPtr(ReferencePtr* result) const
 }
 }   // namespace ns_DoorTeleportData_GetLinkedDoorPtr
 
-// @f4 0x1400dff90
+// @f4 0x1400dff90  shared/extradata/TeleportData.cpp:107
 namespace ns_DoorTeleportData_GetTeleportPosition {
 struct DoorTeleportData {
     uint64_t pTransitionCell;
@@ -213,7 +213,7 @@ void* DoorTeleportData::GetTeleportPosition() {
 }
 }   // namespace ns_DoorTeleportData_GetTeleportPosition
 
-// @f4 0x1400dffa0
+// @f4 0x1400dffa0  shared/extradata/TeleportData.cpp:119
 namespace ns_DoorTeleportData_GetTeleportRotation {
 struct DoorTeleportData {
     uint64_t pTransitionCell;
@@ -228,7 +228,7 @@ void* DoorTeleportData::GetTeleportRotation() {
 }
 }   // namespace ns_DoorTeleportData_GetTeleportRotation
 
-// @f4 0x1400dffb0
+// @f4 0x1400dffb0  shared/extradata/TeleportData.cpp:157
 namespace ns_DoorTeleportData_GetTeleportCell {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
@@ -258,7 +258,7 @@ extern "C" void* DoorTeleportData_GetTeleportCell(DoorTeleportData* self)
 }
 }   // namespace ns_DoorTeleportData_GetTeleportCell
 
-// @f4 0x1400e00d0
+// @f4 0x1400e00d0  shared/extradata/TeleportData.cpp:175
 namespace ns_DoorTeleportData_GetTeleportWorldSpace {
 // src: PC_PDB_2019 0x1400e00d0
 
@@ -561,7 +561,7 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 }
 }   // namespace ns_DoorTeleportData_GetTeleportWorldSpace
 
-// @f4 0x1400e0160
+// @f4 0x1400e0160  shared/extradata/TeleportData.cpp:199
 uint64_t DoorTeleportData_GetTeleportSpace();
 
 uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOutTeleportWorld)
@@ -577,7 +577,7 @@ uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOut
     return callResult1;
 }
 
-// @f4 0x1400e01a0
+// @f4 0x1400e01a0  shared/extradata/TeleportData.cpp:206
 namespace ns_DoorTeleportData_GetTeleportSpace {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
@@ -665,7 +665,7 @@ TESForm* DoorTeleportData::GetTeleportSpace()
 }
 }   // namespace ns_DoorTeleportData_GetTeleportSpace
 
-// @f4 0x1400e0220
+// @f4 0x1400e0220  shared/extradata/TeleportData.cpp:130
 namespace ns_DoorTeleportData_SetTeleportPosition {
 struct DoorTeleportData {
     uint64_t pTransitionCell;  // 00
@@ -681,7 +681,7 @@ void DoorTeleportData::DoorTeleportData_SetTeleportPosition(const Point3& aTelep
 }
 }   // namespace ns_DoorTeleportData_SetTeleportPosition
 
-// @f4 0x1400e0240
+// @f4 0x1400e0240  shared/extradata/TeleportData.cpp:144
 namespace ns_DoorTeleportData_SetTeleportRotation {
 struct DoorTeleportData {
     uint64_t pTransitionCell;  // 00
@@ -698,7 +698,7 @@ void DoorTeleportData::DoorTeleportData_SetTeleportRotation(const Point3& aTelep
 }
 }   // namespace ns_DoorTeleportData_SetTeleportRotation
 
-// @f4 0x1400e0260
+// @f4 0x1400e0260  shared/extradata/TeleportData.cpp:82
 namespace ns_DoorTeleportData_SetConnectedCellsPublic {
 uint64_t DoorTeleportData_GetTeleportCell();
 uint64_t TESObjectCELL_GetOwner(uint64_t);
@@ -728,7 +728,7 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef,
 }
 }   // namespace ns_DoorTeleportData_SetConnectedCellsPublic
 
-// @f4 0x1400e0300
+// @f4 0x1400e0300  shared/extradata/TeleportData.cpp:376
 namespace ns_DoorTeleportData_Load {
 
 struct NiPoint3
@@ -812,7 +812,7 @@ void DoorTeleportData::Load(TESFile* apFile)
 }
 }   // namespace ns_DoorTeleportData_Load
 
-// @f4 0x1400e03d0
+// @f4 0x1400e03d0  shared/extradata/TeleportData.cpp:415
 namespace ns_DoorTeleportData_InitItem {
 class TESObjectCELL;
 
@@ -977,7 +977,7 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_DoorTeleportData_InitItem
 
-// @f4 0x1400e0620
+// @f4 0x1400e0620  shared/extradata/TeleportData.cpp:502
 namespace ns_DoorTeleportData_Copy {
 struct Arg1;
 struct DoorTeleportData;
@@ -1024,7 +1024,7 @@ void DoorTeleportData::Copy(Arg1* apCopy)
 }
 }   // namespace ns_DoorTeleportData_Copy
 
-// @f4 0x1400e06d0
+// @f4 0x1400e06d0  shared/extradata/TeleportData.cpp:545
 namespace ns_DoorTeleportData_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -1179,7 +1179,7 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_DoorTeleportData_SaveGame
 
-// @f4 0x1400e0840
+// @f4 0x1400e0840  shared/extradata/TeleportData.cpp:556
 extern void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, unsigned int size, unsigned int alignment);
 extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, void* reference);
 // src: reasoned name; streams two three-component vectors, a flag, and a reference.
@@ -1192,7 +1192,7 @@ void SerializeVectorPairRecord(void* record, void* stream)
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, state + 8);
 }
 
-// @f4 0x1400e08c0
+// @f4 0x1400e08c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportData_lambda_a911ac0a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1208,7 +1208,7 @@ bool TeleportData_lambda_a911ac0a_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TeleportData_lambda_a911ac0a_operator_call
 
-// @f4 0x1400e0940
+// @f4 0x1400e0940  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportData_lambda_6736db25_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1224,7 +1224,7 @@ bool TeleportData_lambda_6736db25_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TeleportData_lambda_6736db25_operator_call
 
-// @f4 0x1400e09d0
+// @f4 0x1400e09d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportData_lambda_a96b4eef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1244,7 +1244,7 @@ bool TeleportData_lambda_a96b4eef_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TeleportData_lambda_a96b4eef_operator_call
 
-// @f4 0x1400e0a20
+// @f4 0x1400e0a20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1262,7 +1262,7 @@ bool TeleportData_lambda_a96b4eef_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x1400e0aa0
+// @f4 0x1400e0aa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportData_lambda_71303cf9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1274,7 +1274,7 @@ bool TeleportData_lambda_71303cf9_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TeleportData_lambda_71303cf9_operator_call
 
-// @f4 0x1400e0ac0
+// @f4 0x1400e0ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportData_lambda_71303cf9_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1287,7 +1287,7 @@ bool TeleportData_lambda_71303cf9_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TeleportData_lambda_71303cf9_helper_func_cdecl
 
-// @f4 0x1400e0b60
+// @f4 0x1400e0b60  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectCELL_DEFINED")
 namespace ns_TESForm_InitItemTT_TESObjectCELL {
@@ -1325,7 +1325,7 @@ bool TESForm_InitItemTT_TESObjectCELL(FormReference<TESObjectCELL>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectCELL_DEFINED")
 
-// @f4 0x1400e0bf0
+// @f4 0x1400e0bf0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call {
 
 struct FormRequest {
@@ -1341,7 +1341,7 @@ TESObjectCELL* TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call(void* u
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESObjectCELL_operator_call
 
-// @f4 0x1429a7770
+// @f4 0x1429a7770  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportData();
@@ -1361,7 +1361,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Telepo
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportData
 
-// @f4 0x1429a77a0
+// @f4 0x1429a77a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1369,7 +1369,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429a77b0
+// @f4 0x1429a77b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData;
 void* atexit_atonexit(void*);
@@ -1379,7 +1379,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData
 
-// @f4 0x1429a77c0
+// @f4 0x1429a77c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData;
 void* atexit_atonexit(void*);
@@ -1389,7 +1389,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Telepo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData
 
-// @f4 0x1429a77d0
+// @f4 0x1429a77d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData;
 void* atexit_atonexit(void*);
@@ -1399,7 +1399,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData
 
-// @f4 0x1429a77e0
+// @f4 0x1429a77e0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData;
 void* atexit_atonexit(void*);
 
@@ -1407,7 +1407,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData(void)
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData);
 }
 
-// @f4 0x1429a77f0
+// @f4 0x1429a77f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData;
 void* atexit_atonexit(void*);
@@ -1417,7 +1417,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData
 
-// @f4 0x1429a7800
+// @f4 0x1429a7800  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TeleportData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

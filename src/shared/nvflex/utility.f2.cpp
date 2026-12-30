@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x14027ba60
+// @f4 0x14027ba60  shared/nvflex/utility.cpp:1788
 namespace ns_NVFlex_NiPoint3Min {
 // src: PC_PDB_2019 0x14027ba60
 namespace NVFlex {
@@ -27,7 +27,7 @@ NiPoint3 NiPoint3Min(const NiPoint3& a, const NiPoint3& b)
 } // namespace NVFlex
 }   // namespace ns_NVFlex_NiPoint3Min
 
-// @f4 0x14027bba0
+// @f4 0x14027bba0  shared/nvflex/utility.cpp:1813
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -61,7 +61,7 @@ namespace NVFlex
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14027bc80
+// @f4 0x14027bc80  shared/nvflex/utility.cpp:1823
 namespace ns_NVFlex_RandomQRotation {
 // src: PC_PDB_2019 0x14027bc80
 
@@ -96,7 +96,7 @@ Quaternion RandomQRotation() {
 }
 }   // namespace ns_NVFlex_RandomQRotation
 
-// @f4 0x14027d1e0
+// @f4 0x14027d1e0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_NVFlex {
 // src: PC_PDB_2019 0x14027d1e0
 
@@ -151,7 +151,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFunctorNiPoint3, BSTArrayHeapAllocator>(BSTArray<NiPoint3, BSTArrayHeapAllocator>&, const NVFlex::ArrayQuickSortFunctorNiPoint3&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_NVFlex
 
-// @f4 0x14027d5e0
+// @f4 0x14027d5e0  bscore/BSTScatterTable.h:342
 // src: PC_PDB_2019 0x14027d5e0
 
 
@@ -238,7 +238,7 @@ typedef BSTScatterTableKernel<ScatterTraits> ScatterKernel;
 template bool ScatterKernel::GetAt<unsigned int>(ScatterTraits::entry_type const*, unsigned int,
                                                  NiPoint3 const&, unsigned int&) const;
 
-// @f4 0x14027d660
+// @f4 0x14027d660  bscore/BSTScatterTable.h:342
 struct Point3
 {
     float x;
@@ -292,7 +292,7 @@ bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(Poi
     return found ? true : false;
 }
 
-// @f4 0x14027f400
+// @f4 0x14027f400  gamebryo/corelibs/nimain/NiQuaternion.inl:231
 struct Quat
 {
     float x, y, z, w;
@@ -308,7 +308,7 @@ void NiQuaternion_Normalize(Quat* q)
     q->w = q->w * inv;
 }
 
-// @f4 0x14027f540
+// @f4 0x14027f540  bscore/BSTScatterTable.h:1138
 extern "C" void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint64_t length, uint32_t seed);
 
 struct BSTScatterTableEntry_NiPoint3_uint {

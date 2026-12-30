@@ -7,7 +7,7 @@
 #include "types/hkPackfileSectionHeader.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417dfe70
+// @f4 0x1417dfe70  Havok/common/serialize/packfile/binary/hkBinaryPackfileWriter.cpp:506
 // src: PC_PDB_2019 0x1417dfe70
 // src: Havok 2013.2 hkBinaryPackfileWriter.cpp:494
 

@@ -10,7 +10,7 @@
 #include "types/hkRemoteObjectClientSideListener.h"
 #include "types/hkbBehaviorGraphData.h"
 
-// @f4 0x141f437c0
+// @f4 0x141f437c0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:46
 namespace ns_hkbClientCharacterState_ctor_uint64 {
 // src: PC_PDB_2019 0x141f437c0
 
@@ -92,7 +92,7 @@ hkbClientCharacterState::hkbClientCharacterState(unsigned long long characterId)
 }
 }   // namespace ns_hkbClientCharacterState_ctor_uint64
 
-// @f4 0x141f43940
+// @f4 0x141f43940  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:69
 namespace ns_hkbClientCharacterState_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f43940 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -141,7 +141,7 @@ hkbClientCharacterState::hkbClientCharacterState(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbClientCharacterState_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f439b0
+// @f4 0x141f439b0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:73
 namespace ns_hkbClientCharacterState_dtor {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -265,7 +265,7 @@ hkbClientCharacterState::~hkbClientCharacterState() {
 }
 }   // namespace ns_hkbClientCharacterState_dtor
 
-// @f4 0x141f43e30
+// @f4 0x141f43e30  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:85
 namespace ns_hkbBehaviorClient_dtor {
 // src: PC_PDB_2019 0x141f43e30
 
@@ -347,7 +347,7 @@ hkbBehaviorClient::~hkbBehaviorClient() {
 }
 }   // namespace ns_hkbBehaviorClient_dtor
 
-// @f4 0x141f44260
+// @f4 0x141f44260  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:176
 namespace ns_hkbBehaviorClient_setVariableValueWord {
 // hkbBehaviorClient::setVariableValueWord: sends a "set word variable" command for one character.
 // src: symbol map (?setVariableValueWord@hkbBehaviorClient@@QEAAX_KPEBDAEBVhkbVariableValue@@W4VariableType@hkbVariableInfo@@@Z)
@@ -411,7 +411,7 @@ void hkbBehaviorClient::setVariableValueWord(unsigned __int64 characterId, const
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueWord
 
-// @f4 0x141f44440
+// @f4 0x141f44440  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:218
 namespace ns_hkbBehaviorClient_setVariableValueQuadForAll {
 
 
@@ -453,7 +453,7 @@ void hkbBehaviorClient::setVariableValueQuadForAll(char const* variableName, hkV
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueQuadForAll
 
-// @f4 0x141f444e0
+// @f4 0x141f444e0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:235
 namespace ns_hkbBehaviorClient_updateCameraVariables {
 // src: PC_PDB_2019 0x141f444e0
 
@@ -525,7 +525,7 @@ void hkbBehaviorClient::updateCameraVariables(const hkArray<hkStringPtr, hkConta
 }
 }   // namespace ns_hkbBehaviorClient_updateCameraVariables
 
-// @f4 0x141f445f0
+// @f4 0x141f445f0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:263
 namespace ns_hkbBehaviorClient_setBehavior {
 class hkbGenerator : public hkReferencedObject {};
 class hkbBehaviorGraph : public hkbGenerator {
@@ -597,7 +597,7 @@ void hkbBehaviorClient::setBehavior(hkUint64 characterId,
 }
 }   // namespace ns_hkbBehaviorClient_setBehavior
 
-// @f4 0x141f45200
+// @f4 0x141f45200  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:494
 namespace ns_hkbBehaviorClient_aiControlPathTo {
 
 class hkReferencedObject
@@ -640,7 +640,7 @@ void hkbBehaviorClient::aiControlPathTo(unsigned __int64 id, const hkVector4f& g
 }
 }   // namespace ns_hkbBehaviorClient_aiControlPathTo
 
-// @f4 0x141f454a0
+// @f4 0x141f454a0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:572
 class hkaSkeleton : public hkReferencedObject {};
 
 class hkbCharacterAddedInfo : public hkReferencedObject {
@@ -722,7 +722,7 @@ void hkbBehaviorClient::handleCharacterAddedInfo(const hkbCharacterAddedInfo &in
   }
 }
 
-// @f4 0x141f45830
+// @f4 0x141f45830  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:604
 namespace ns_hkbBehaviorClient_handleCharacterInfo {
 class hkbCharacterInfo : public hkReferencedObject {
 public:
@@ -825,7 +825,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
 }
 }   // namespace ns_hkbBehaviorClient_handleCharacterInfo
 
-// @f4 0x141f45d80
+// @f4 0x141f45d80  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:717
 namespace ns_hkbBehaviorClient_handleBehaviorInfo {
 class hkbBehaviorGraphData : public hkReferencedObject {};
 class hkbBehaviorInfo : public hkReferencedObject {
@@ -932,7 +932,7 @@ void hkbBehaviorClient::handleBehaviorInfo(const hkbBehaviorInfo &info) {
 }
 }   // namespace ns_hkbBehaviorClient_handleBehaviorInfo
 
-// @f4 0x141f462c0
+// @f4 0x141f462c0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:786
 namespace ns_hkbBehaviorClient_handleEventRaisedInfo {
 // Havok behavior client: forwards an event-raised message from the remote
 // behavior server to every registered client listener.
@@ -1011,7 +1011,7 @@ void hkbBehaviorClient::handleEventRaisedInfo(const hkbEventRaisedInfo& info)
 }
 }   // namespace ns_hkbBehaviorClient_handleEventRaisedInfo
 
-// @f4 0x141f463c0
+// @f4 0x141f463c0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:803
 namespace ns_hkbBehaviorClient_handleBehaviorGraphInternalStateInfo {
 // src: PC_PDB_2019 0x141f463c0 (function name); class names, member names and layouts from the
 // PDB records for the classes touched.
@@ -1513,7 +1513,7 @@ void hkbBehaviorClient::handleBehaviorGraphInternalStateInfo(const hkbBehaviorGr
 }
 }   // namespace ns_hkbBehaviorClient_handleBehaviorGraphInternalStateInfo
 
-// @f4 0x141f47100
+// @f4 0x141f47100  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1081
 namespace ns_hkbBehaviorClient_handleBehaviorEventsInfo {
 class hkbBehaviorEventsInfo : public hkReferencedObject {
 public:
@@ -1566,7 +1566,7 @@ void hkbBehaviorClient::handleBehaviorEventsInfo(const hkbBehaviorEventsInfo &in
 }
 }   // namespace ns_hkbBehaviorClient_handleBehaviorEventsInfo
 
-// @f4 0x141f48640
+// @f4 0x141f48640  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkStringPtr_append {
 // src: PC_PDB_2019 0x141f48640
 // hkArrayBase<hkStringPtr>::_append: grows the capacity (at least doubling) when needed, copy-constructs the given

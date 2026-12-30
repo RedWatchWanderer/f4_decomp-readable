@@ -25,7 +25,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BGSSoundOutput.h"
 
-// @f4 0x140e3b8f0
+// @f4 0x140e3b8f0  game/ai/AIProcess_High.cpp:6975
 namespace ns_AIProcess_CallforHelpQueued {
 
 
@@ -193,7 +193,7 @@ void AIProcess::CallforHelpQueued(Actor* apActor, Crime* apCrime)
 }
 }   // namespace ns_AIProcess_CallforHelpQueued
 
-// @f4 0x140e58310
+// @f4 0x140e58310  game/ai/AIProcess_High.cpp:15179
 namespace ns_AIProcess_ProcessAmbushWait_High {
 class BSPathingLocation;
 class TESObjectREFR;
@@ -622,7 +622,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessAmbushWait_High
 
-// @f4 0x140e690c0
+// @f4 0x140e690c0  game/ai/AIProcess_High.cpp:822
 namespace ns_HighProcessData_ctor {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

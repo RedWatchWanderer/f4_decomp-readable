@@ -8,7 +8,7 @@
 #include "types/hkbHandle.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141ef39a0
+// @f4 0x141ef39a0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:119
 namespace ns_hkbSenseHandleModifier_isValid {
 class hkbCharacter;
 class hkbNodeInfo;
@@ -117,7 +117,7 @@ bool hkbSenseHandleModifier::isValid(const hkbCharacter* character, hkStringPtr&
 }
 }   // namespace ns_hkbSenseHandleModifier_isValid
 
-// @f4 0x141ef3ed0
+// @f4 0x141ef3ed0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:300
 class hkbSenseHandleModifier {
 public:
     struct Range {
@@ -150,7 +150,7 @@ void hkbSenseHandleModifier::computeMinAndMaxDistance(hkReal &minDistance, hkRea
     }
 }
 
-// @f4 0x141ef4df0
+// @f4 0x141ef4df0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:647
 namespace ns_hkbSenseHandleModifier_setOutputProperties {
 class hkbCharacter;
 class hkLocalFrame;

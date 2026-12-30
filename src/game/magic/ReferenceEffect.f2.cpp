@@ -1,7 +1,7 @@
 // Functions of game/magic/ReferenceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140c7c190
+// @f4 0x140c7c190  game/magic/ReferenceEffect.cpp:142
 // Reasoned: whether forced (0x40) or the value (0x10) is within [0, limit (0x20)).
 struct ReferenceEffect
 {

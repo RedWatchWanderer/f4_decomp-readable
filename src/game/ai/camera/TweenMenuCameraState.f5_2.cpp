@@ -8,7 +8,7 @@
 #include "NiExtraData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141255de0
+// @f4 0x141255de0  game/ai/camera/TweenMenuCameraState.cpp:58
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>

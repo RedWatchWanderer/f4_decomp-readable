@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1400221b0
+// @f4 0x1400221b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementMessageUpdateRequestImmediate {
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
 
@@ -23,7 +23,7 @@ uint32_t BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::AddUninitial
 }
 }   // namespace ns_BSTArray_AddUninitialized_MovementMessageUpdateRequestImmediate
 
-// @f4 0x1400221f0
+// @f4 0x1400221f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSProcedureRangeExecState {
 struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
 
@@ -41,7 +41,7 @@ uint32_t BGSProcedureRangeExecState_WaypointRecordArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSProcedureRangeExecState
 
-// @f4 0x140022230
+// @f4 0x140022230  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSProcedureRange {
 struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
 

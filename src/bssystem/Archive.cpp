@@ -30,7 +30,7 @@
 #include "types/BSFileEntry.h"
 #include "types/BSDirectoryEntry.h"
 
-// @f4 0x141b59f10
+// @f4 0x141b59f10  bssystem/Archive.cpp:78
 namespace ns_FindTexturePathOffset {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const char* s2, size_t n);
 
@@ -55,7 +55,7 @@ extern "C" int FindTexturePathOffset(const char* apPath, bool abStripTexture)
 }
 }   // namespace ns_FindTexturePathOffset
 
-// @f4 0x141b59fa0
+// @f4 0x141b59fa0  bssystem/Archive.cpp:124
 namespace ns_StandardizeTexturePath {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, const char* src);
@@ -83,7 +83,7 @@ bool StandardizeTexturePath(char const* apInPath, char* apOutPath, unsigned int 
 }
 }   // namespace ns_StandardizeTexturePath
 
-// @f4 0x141b5a040
+// @f4 0x141b5a040  bssystem/Archive.cpp:154
 namespace ns_StandardizeModelPath {
 extern const char str_spt[];  // 3-char extension
 
@@ -103,7 +103,7 @@ void StandardizeModelPath(const char* apFileName, char* apStandardizedFileName, 
 }
 }   // namespace ns_StandardizeModelPath
 
-// @f4 0x141b5a110
+// @f4 0x141b5a110  bssystem/Archive.cpp:326
 namespace ns_ArchiveManager_Init {
 
 void MemoryManager_UpdateInitState(void* allocator, int* state);
@@ -151,7 +151,7 @@ void ArchiveManager_Init(bool abUseArchives, const char* apMasterFilePath, const
 }
 }   // namespace ns_ArchiveManager_Init
 
-// @f4 0x141b5a250
+// @f4 0x141b5a250  bssystem/Archive.cpp:368
 namespace ns_ArchiveManager_SetInvalidation {
 extern char     MemoryManager_Instance_cbuffer[];  // MemoryManager instance
 extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager init state
@@ -186,7 +186,7 @@ void ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidatio
 }
 }   // namespace ns_ArchiveManager_SetInvalidation
 
-// @f4 0x141b5a2e0
+// @f4 0x141b5a2e0  bssystem/Archive.cpp:379
 namespace ns_ArchiveManager_Shutdown {
 void MemoryManager_UpdateInitState(void* pool, void* flag);
 void MemoryManager_Deallocate(void* pool, void* block, int alignment);
@@ -216,7 +216,7 @@ void ArchiveManager_Shutdown()
 }
 }   // namespace ns_ArchiveManager_Shutdown
 
-// @f4 0x141b5a7f0
+// @f4 0x141b5a7f0  bssystem/Archive.cpp:538
 namespace ns_ArchiveManager_OpenArchive {
 typedef uint64_t vfunc_t(...);
 
@@ -294,7 +294,7 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
 }
 }   // namespace ns_ArchiveManager_OpenArchive
 
-// @f4 0x141b5abe0
+// @f4 0x141b5abe0  bssystem/Archive.cpp:664
 namespace ns_ArchiveManager_CloseArchive {
 struct Localm118;
 
@@ -332,7 +332,7 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 }
 }   // namespace ns_ArchiveManager_CloseArchive
 
-// @f4 0x141b5ac70
+// @f4 0x141b5ac70  bssystem/Archive.cpp:684
 namespace ns_ArchiveManager_CloseAll {
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -432,7 +432,7 @@ void ArchiveManager::CloseAll() {
 }
 }   // namespace ns_ArchiveManager_CloseAll
 
-// @f4 0x141b5b380
+// @f4 0x141b5b380  bssystem/Archive.cpp:917
 void* ArchiveManager_GetArchiveForFile(void* object, void* key);
 
 // src: reasoned; true when ArchiveManager_GetArchiveForFile finds something. Name unknown.
@@ -441,7 +441,7 @@ bool ArchiveManager_FindFile(void* object, void* key)
     return ArchiveManager_GetArchiveForFile(object, key) != 0;
 }
 
-// @f4 0x141b5b3a0
+// @f4 0x141b5b3a0  bssystem/Archive.cpp:929
 namespace ns_ArchiveManager_GetFileByFileEntry {
 enum ARCHIVE_TYPE_INDEX
 {
@@ -521,7 +521,7 @@ ArchiveFile* ArchiveManager::GetFileByFileEntry(ARCHIVE_TYPE_INDEX aeArchiveType
 }
 }   // namespace ns_ArchiveManager_GetFileByFileEntry
 
-// @f4 0x141b5b420
+// @f4 0x141b5b420  bssystem/Archive.cpp:949
 namespace ns_ArchiveManager_GetFileEntryForFile {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -571,7 +571,7 @@ void* ArchiveManager_GetFileEntryForFile(int aeArchiveTypeIndex)
 }
 }   // namespace ns_ArchiveManager_GetFileEntryForFile
 
-// @f4 0x141b5b4a0
+// @f4 0x141b5b4a0  bssystem/Archive.cpp:965
 namespace ns_ArchiveManager_GetFileNameForFileEntry {
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
@@ -645,7 +645,7 @@ bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeInd
 }
 }   // namespace ns_ArchiveManager_GetFileNameForFileEntry
 
-// @f4 0x141b5c980
+// @f4 0x141b5c980  bssystem/Archive.cpp:1467
 namespace ns_ArchiveManager_WildCardMatch {
 class BSHash;
 extern "C" void BSHash_ctor(void* self, void* a, uint32_t b);
@@ -659,7 +659,7 @@ extern "C" bool ArchiveManager_WildCardMatch(void* apSearchName, BSHash* apHash)
 }
 }   // namespace ns_ArchiveManager_WildCardMatch
 
-// @f4 0x141b5c9e0
+// @f4 0x141b5c9e0  bssystem/Archive.cpp:1430
 namespace ns_ArchiveManager_GetArchiveTypeFromFileExtension {
 enum ARCHIVE_TYPE {
 };
@@ -711,14 +711,14 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
 }
 }   // namespace ns_ArchiveManager_GetArchiveTypeFromFileExtension
 
-// @f4 0x141b5ca80
+// @f4 0x141b5ca80  bssystem/Archive.cpp:196
 // Always false (a trivial override).
 bool ArchiveManager_OutputProfileStats()
 {
     return false;
 }
 
-// @f4 0x141b5ca90
+// @f4 0x141b5ca90  bssystem/Archive.cpp:714
 namespace ns_ArchiveManager_CleanupArchiveStringsAfterStartup {
 class NiRefObject {
 public:
@@ -801,7 +801,7 @@ void ArchiveManager::CleanupArchiveStringsAfterStartup() throw()
 }
 }   // namespace ns_ArchiveManager_CleanupArchiveStringsAfterStartup
 
-// @f4 0x141b5cbc0
+// @f4 0x141b5cbc0  bssystem/Archive.cpp:393
 namespace ns_ArchiveManager_SetStartupFinished {
 extern uint64_t ArchiveManager_uiArchiveFileBufferSizeS;
 
@@ -811,7 +811,7 @@ void ArchiveManager_SetStartupFinished()
 }
 }   // namespace ns_ArchiveManager_SetStartupFinished
 
-// @f4 0x141b5d220
+// @f4 0x141b5d220  bssystem/Archive.cpp:1872
 namespace ns_Archive_dtor {
 uint64_t Archive_DeleteDirectoryStringArray();
 uint64_t Archive_DeleteFilenameStringArray(uint64_t, uint32_t);
@@ -837,7 +837,7 @@ uint64_t Archive_dtor(uint64_t self)
 }
 }   // namespace ns_Archive_dtor
 
-// @f4 0x141b5d290
+// @f4 0x141b5d290  bssystem/Archive.cpp:2425
 namespace ns_Archive_DoesFileCollide {
 struct BSHash;
 
@@ -903,7 +903,7 @@ const char* Archive::DoesFileCollide(BSHash& arDirectoryHash, BSHash& arFileName
 }
 }   // namespace ns_Archive_DoesFileCollide
 
-// @f4 0x141b5d3d0
+// @f4 0x141b5d3d0  bssystem/Archive.cpp:2493
 namespace ns_Archive_FindNewerAndInvalidate {
 struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern char str_Data[],str_empty_3[],str_empty[];extern unsigned char ArchiveManager_sMasterFilePath;
 struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned count;Sub* subs;};struct Archive{
@@ -911,7 +911,7 @@ void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;vo
 size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char pdirectoryName[260];strcpy_s(pdirectoryName,260,str_Data);strcat_s(pdirectoryName,260,Archive_GetDirectoryString(i));if(_access(pdirectoryName,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char pfileName[260];strcpy_s(pfileName,260,pdirectoryName);strcat_s(pfileName,260,str_empty_3);strcat_s(pfileName,260,Archive_GetFileString(i,j));if(_access(pfileName,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 LastWriteTime;Archive_PlatformGetLastWriteTime(&LastWriteTime);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&LastWriteTime);}return result;}
 }   // namespace ns_Archive_FindNewerAndInvalidate
 
-// @f4 0x141b5d680
+// @f4 0x141b5d680  bssystem/Archive.cpp:2131
 namespace ns_Archive_FindFile {
 struct Arg3;
 
@@ -941,7 +941,7 @@ unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 arDire
 }
 }   // namespace ns_Archive_FindFile
 
-// @f4 0x141b5d700
+// @f4 0x141b5d700  bssystem/Archive.cpp:2149
 namespace ns_Archive_FindDirectory {
 // Reference: saved FO3 archive hash lookup source (read-only), target64-bit indices.
 struct BSHash {unsigned __int64 value;int Compare(BSHash* rhs){if(value<rhs->value)return -1;else if(value>rhs->value)return 1;return 0;}};
@@ -1088,7 +1088,7 @@ bool Archive::Archive_FindDirectory(BSHash* arDirectoryHash,size_t* aruiDirector
 }
 }   // namespace ns_Archive_FindDirectory
 
-// @f4 0x141b5d8a0
+// @f4 0x141b5d8a0  bssystem/Archive.cpp:2231
 namespace ns_Archive_FindFileInDirectory {
 typedef unsigned __int64 ArchiveIndex;
 struct BSHash {
@@ -1189,7 +1189,7 @@ done:
 }
 }   // namespace ns_Archive_FindFileInDirectory
 
-// @f4 0x141b5dc40
+// @f4 0x141b5dc40  bssystem/Archive.cpp:2394
 namespace ns_Archive_GetFileByFileEntry {
 struct MemoryManager;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -1283,7 +1283,7 @@ ArchiveFile* Archive::CreateArchiveFile(
 }
 }   // namespace ns_Archive_GetFileByFileEntry
 
-// @f4 0x141b5dda0
+// @f4 0x141b5dda0  bssystem/Archive.cpp:2374
 namespace ns_Archive_GetFileEntryForFile {
 // Archive::GetFileEntryForFile
 // src: PC_PDB_2019 0x141b5dda0
@@ -1411,7 +1411,7 @@ BSFileEntry* Archive::GetFileEntryForFile(BSHash& arDirectoryHash, BSHash& arFil
 }
 }   // namespace ns_Archive_GetFileEntryForFile
 
-// @f4 0x141b5de40
+// @f4 0x141b5de40  bssystem/Archive.cpp:2479
 namespace ns_Archive_InvalidateFile_uint64 {
 // src: PC_PDB_2019 0x141b5de40
 
@@ -1451,7 +1451,7 @@ bool Archive::InvalidateFile(unsigned __int64 auiDirectoryIndex, BSHash& arFileN
 }
 }   // namespace ns_Archive_InvalidateFile_uint64
 
-// @f4 0x141b5deb0
+// @f4 0x141b5deb0  bssystem/Archive.cpp:2460
 namespace ns_Archive_InvalidateFile {
 bool Archive_FindDirectory(__int64, __int64, __int64, int);
 __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, __int64, __int64, unsigned char);
@@ -1507,7 +1507,7 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__i
 }
 }   // namespace ns_Archive_InvalidateFile
 
-// @f4 0x141b5df60
+// @f4 0x141b5df60  bssystem/Archive.cpp:1941
 namespace ns_Archive_GetDirectoryString {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1612,7 +1612,7 @@ char* Archive::GetDirectoryString(unsigned __int64 auiDirectoryIndex) {
 }
 }   // namespace ns_Archive_GetDirectoryString
 
-// @f4 0x141b5e110
+// @f4 0x141b5e110  bssystem/Archive.cpp:1984
 namespace ns_Archive_GetFileString {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1702,7 +1702,7 @@ char *Archive::GetFileString(size_t aiDirectoryIndex, size_t aiFileIndex) {
 }
 }   // namespace ns_Archive_GetFileString
 
-// @f4 0x141b5e3d0
+// @f4 0x141b5e3d0  bssystem/Archive.cpp:2112
 namespace ns_Archive_GetFileNameForFileEntry {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // Archive::GetFileNameForFileEntry  (context: PDB 1.10.155; target kept as its FUN_ placeholder)
@@ -1751,7 +1751,7 @@ char* Archive::GetFileNameForFileEntry(uint64_t apFileEntry)
 }
 }   // namespace ns_Archive_GetFileNameForFileEntry
 
-// @f4 0x141b5e4d0
+// @f4 0x141b5e4d0  bssystem/Archive.cpp:2633
 namespace ns_Archive_CheckInvalidateFile {
 // src: F03 archive loose-file reference; target imports and entry bits.
 extern bool ArchiveManager_bInvalidateOlderFiles;
@@ -1801,7 +1801,7 @@ bool Archive::Archive_CheckInvalidateFile(BSFileEntry* apFile, const char* apFil
 }
 }   // namespace ns_Archive_CheckInvalidateFile
 
-// @f4 0x141b5e5c0
+// @f4 0x141b5e5c0  bssystem/Archive.cpp:1881
 namespace ns_Archive_DeleteDirectoryStringArray {
 struct MemoryManager;
 struct ResourceBufferOwner;
@@ -1861,19 +1861,19 @@ void Archive_DeleteDirectoryStringArray(ResourceBufferOwner* owner)
 }
 }   // namespace ns_Archive_DeleteDirectoryStringArray
 
-// @f4 0x141b5e690
+// @f4 0x141b5e690  bssystem/Archive.cpp:1898
 namespace ns_Archive_DeleteFilenameStringArray {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;static void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Archive{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;void* p1c8;unsigned count,f1d4;void* p1d8;void* p1e0;void* p1e8;void* p1f0;void* p1f8;void* p200;void* p208;void* p210;void* p218;void* p220;void* p228;void* p230;unsigned char flags;void* p240;void* p248;void* memory;void** entries;void DeleteFilenameStringArray(bool);};
 void Archive::DeleteFilenameStringArray(bool abPreserveOffsets){if(!(flags&4)){if(memory)Free(memory);memory=0;if(entries&&!abPreserveOffsets){for(unsigned i=0;i<count;++i)Free(entries[i]);Free(entries);entries=0;}}flags&=~32;}
 }   // namespace ns_Archive_DeleteFilenameStringArray
 
-// @f4 0x141b5e7e0
+// @f4 0x141b5e7e0  bssystem/Archive.cpp:1921
 namespace ns_Archive_DeleteFileData {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;static void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Entry{void* field00;void* field08;void* memory;};
 struct Archive{void* field000;void* field008;void* field010;void* field018;void* field020;void* field028;void* field030;void* field038;void* field040;void* field048;void* field050;void* field058;void* field060;void* field068;void* field070;void* field078;void* field080;void* field088;void* field090;void* field098;void* field0a0;void* field0a8;void* field0b0;void* field0b8;void* field0c0;void* field0c8;void* field0d0;void* field0d8;void* field0e0;void* field0e8;void* field0f0;void* field0f8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;unsigned count,field1d4;void* field1d8;void* field1e0;Entry* entries;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;unsigned char flags;void DeleteFileData();};void Archive::DeleteFileData(){if(!(flags&4)){if(entries){for(unsigned i=0;i<count;++i)Free(entries[i].memory);Free(entries);}entries=0;}}
 }   // namespace ns_Archive_DeleteFileData
 
-// @f4 0x141b5e8c0
+// @f4 0x141b5e8c0  bssystem/Archive.cpp:2799
 namespace ns_ArchiveFile_dtor {
 struct ArchiveFile;
 struct Archive;
@@ -1939,7 +1939,7 @@ void ArchiveFile_dtor(ArchiveFile* apArg1)
 }
 }   // namespace ns_ArchiveFile_dtor
 
-// @f4 0x141b5e960
+// @f4 0x141b5e960  bssystem/Archive.cpp:2833
 namespace ns_ArchiveFile_Open {
 extern "C" void* operator_new_array(void* self);
 
@@ -1972,7 +1972,7 @@ extern "C" uint8_t ArchiveFile_Open(ArchiveFile* self)
 }
 }   // namespace ns_ArchiveFile_Open
 
-// @f4 0x141b5e9b0
+// @f4 0x141b5e9b0  bssystem/Archive.cpp:2874
 namespace ns_ArchiveFile_Seek {
 class ArchiveFile {
 public:
@@ -1993,7 +1993,7 @@ void* ArchiveFile_Seek(ArchiveFile* stream, void* aiOffset)
 }
 }   // namespace ns_ArchiveFile_Seek
 
-// @f4 0x141b5e9d0
+// @f4 0x141b5e9d0  bssystem/Archive.cpp:2887
 namespace ns_ArchiveFile_Seek_int {
 // src: RTTI (.?AVArchiveFile@@); fields from this function
 class ArchiveFile {
@@ -2089,7 +2089,7 @@ void Seek(ArchiveFile* file, int64_t aiOffset, int aiSeekFlags)
 }
 }   // namespace ns_ArchiveFile_Seek_int
 
-// @f4 0x141b5ea60
+// @f4 0x141b5ea60  bssystem/Archive.cpp:2941
 namespace ns_ArchiveFile_GetSize {
 struct ArchiveFile {
     char m_pad_0x0[0x188];
@@ -2099,7 +2099,7 @@ struct ArchiveFile {
 void* ArchiveFile_GetSize(ArchiveFile* self) { return self->uiFileSize; }
 }   // namespace ns_ArchiveFile_GetSize
 
-// @f4 0x141b5ea70
+// @f4 0x141b5ea70  bssystem/Archive.cpp:3263
 namespace ns_ArchiveFile_Exist {
 class Archive;
 struct ArchiveFile {
@@ -2110,7 +2110,7 @@ struct ArchiveFile {
 bool ArchiveFile_Exist(ArchiveFile* self) { return self->spArchive != 0; }
 }   // namespace ns_ArchiveFile_Exist
 
-// @f4 0x141b5ea90
+// @f4 0x141b5ea90  bssystem/Archive.cpp:3280
 namespace ns_ArchiveFile_RdNoSwap {
 extern "C" {
     struct VTable {
@@ -2131,7 +2131,7 @@ void ArchiveFile_RdNoSwap(void* apThis) {
 }
 }   // namespace ns_ArchiveFile_RdNoSwap
 
-// @f4 0x141b5eab0
+// @f4 0x141b5eab0  bssystem/Archive.cpp:2705
 namespace ns_ArchiveFile_ctor {
 // Private stand-ins for the engine's file and archive classes.
 class NiRefObject {
@@ -2244,7 +2244,7 @@ ArchiveFile::ArchiveFile(const char* apFileName, Archive* apArchive, __int64 aiO
 }
 }   // namespace ns_ArchiveFile_ctor
 
-// @f4 0x141b5ec30
+// @f4 0x141b5ec30  bssystem/Archive.cpp:2946
 namespace ns_ArchiveFile_ReadFromArchive {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -2325,7 +2325,7 @@ size_t ArchiveFile::ReadFromArchive(void *apReadBuffer, size_t auiByteCount,
 }
 }   // namespace ns_ArchiveFile_ReadFromArchive
 
-// @f4 0x141b5ee60
+// @f4 0x141b5ee60  bssystem/Archive.cpp:3101
 namespace ns_ArchiveFile_ReadString_wchar_t {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -2388,7 +2388,7 @@ size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)
 }
 }   // namespace ns_ArchiveFile_ReadString_wchar_t
 
-// @f4 0x141b5ef20
+// @f4 0x141b5ef20  bssystem/Archive.cpp:3175
 namespace ns_ArchiveFile_ReadString_char {
 // Windows critical section (src: Windows SDK) - opaque pointer
 struct RTL_CRITICAL_SECTION;
@@ -2489,7 +2489,7 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
 }
 }   // namespace ns_ArchiveFile_ReadString_char
 
-// @f4 0x141b5efe0
+// @f4 0x141b5efe0  bssystem/Archive.cpp:3067
 namespace ns_ArchiveFile_DoRead {
 // A file inside an archive, read from a position within a known length.  src: RTTI
 struct ArchiveFile
@@ -2524,7 +2524,7 @@ size_t ArchiveFile::DoRead(void* apReadBuffer, size_t auiByteCount)
 }
 }   // namespace ns_ArchiveFile_DoRead
 
-// @f4 0x141b5f040
+// @f4 0x141b5f040  bssystem/Archive.cpp:3252
 namespace ns_ArchiveFile_DoWrite {
 class ArchiveFile;
 
@@ -2534,7 +2534,7 @@ int ArchiveFile_DoWrite(const ArchiveFile*)
 }
 }   // namespace ns_ArchiveFile_DoWrite
 
-// @f4 0x141b5f050
+// @f4 0x141b5f050  bssystem/Archive.cpp:3322
 namespace ns_CompressedArchiveFile_dtor {
 struct CompressedArchiveFile;
 
@@ -2579,7 +2579,7 @@ void CompressedArchiveFile_dtor(CompressedArchiveFile* apThis)
 }
 }   // namespace ns_CompressedArchiveFile_dtor
 
-// @f4 0x141b5f100
+// @f4 0x141b5f100  bssystem/Archive.cpp:3345
 namespace ns_CompressedArchiveFile_Open {
 extern "C" void* operator_new_array(void* self);
 
@@ -2612,7 +2612,7 @@ extern "C" uint8_t CompressedArchiveFile_Open(CompressedArchiveFile* self)
 }
 }   // namespace ns_CompressedArchiveFile_Open
 
-// @f4 0x141b5f150
+// @f4 0x141b5f150  bssystem/Archive.cpp:3356
 namespace ns_CompressedArchiveFile_Seek {
 class CompressedArchiveFile {
 public:
@@ -2633,7 +2633,7 @@ void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* aiOffset)
 }
 }   // namespace ns_CompressedArchiveFile_Seek
 
-// @f4 0x141b5f170
+// @f4 0x141b5f170  bssystem/Archive.cpp:3369
 namespace ns_CompressedArchiveFile_Seek_int {
 // A file stream over a compressed archive entry.  src: RTTI
 class CompressedArchiveFile {
@@ -2656,7 +2656,7 @@ void CompressedArchiveFile::Seek(uint64_t aiOffset) {
 }
 }   // namespace ns_CompressedArchiveFile_Seek_int
 
-// @f4 0x141b5f1a0
+// @f4 0x141b5f1a0  bssystem/Archive.cpp:3385
 namespace ns_CompressedArchiveFile_GetSize {
 struct CompressedArchiveFile {
     char m_pad_0x0[0x1d0];
@@ -2666,7 +2666,7 @@ struct CompressedArchiveFile {
 void* CompressedArchiveFile_GetSize(CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
 }   // namespace ns_CompressedArchiveFile_GetSize
 
-// @f4 0x141b5f1b0
+// @f4 0x141b5f1b0  bssystem/Archive.cpp:3394
 namespace ns_CompressedArchiveFile_GetFileSize {
 struct CompressedArchiveFile {
     char m_pad_0x0[0x1d0];
@@ -2676,7 +2676,7 @@ struct CompressedArchiveFile {
 void* CompressedArchiveFile_GetFileSize(const CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
 }   // namespace ns_CompressedArchiveFile_GetFileSize
 
-// @f4 0x141b5f1c0
+// @f4 0x141b5f1c0  bssystem/Archive.cpp:3542
 namespace ns_CompressedArchiveFile_Exist {
 class Archive;
 struct CompressedArchiveFile {
@@ -2687,7 +2687,7 @@ struct CompressedArchiveFile {
 bool CompressedArchiveFile_Exist(CompressedArchiveFile* self) { return self->spArchive != 0; }
 }   // namespace ns_CompressedArchiveFile_Exist
 
-// @f4 0x141b5f1e0
+// @f4 0x141b5f1e0  bssystem/Archive.cpp:3650
 extern "C" {
     struct VTable {
         void* unk_0x00;
@@ -2706,7 +2706,7 @@ void CompressedArchiveFile_RdNoSwap(void* self) {
     *field_ptr += result;
 }
 
-// @f4 0x141b5f3f0
+// @f4 0x141b5f3f0  bssystem/Archive.cpp:3405
 namespace ns_CompressedArchiveFile_StandardReadF {
 
 
@@ -2885,7 +2885,7 @@ unsigned __int64 CompressedArchiveFile::StandardReadF(void* apReadBuffer, unsign
 }
 }   // namespace ns_CompressedArchiveFile_StandardReadF
 
-// @f4 0x141b5f5e0
+// @f4 0x141b5f5e0  bssystem/Archive.cpp:3513
 namespace ns_CompressedArchiveFile_ReadString_wchar_t {
 class CompressedArchiveFile;
 
@@ -2895,7 +2895,7 @@ int CompressedArchiveFile_ReadString_wchar_t(const CompressedArchiveFile*)
 }
 }   // namespace ns_CompressedArchiveFile_ReadString_wchar_t
 
-// @f4 0x141b5f5f0
+// @f4 0x141b5f5f0  bssystem/Archive.cpp:3519
 namespace ns_CompressedArchiveFile_ReadString_char {
 class CompressedArchiveFile;
 
@@ -2905,7 +2905,7 @@ int CompressedArchiveFile_ReadString_char(const CompressedArchiveFile*)
 }
 }   // namespace ns_CompressedArchiveFile_ReadString_char
 
-// @f4 0x141b5f600
+// @f4 0x141b5f600  bssystem/Archive.cpp:3500
 void CompressedArchiveFile_StandardReadF();
 
 void CompressedArchiveFile_DoRead(void)
@@ -2914,7 +2914,7 @@ void CompressedArchiveFile_DoRead(void)
     return;
 }
 
-// @f4 0x141b5f610
+// @f4 0x141b5f610  bssystem/Archive.cpp:3531
 namespace ns_CompressedArchiveFile_DoWrite {
 class CompressedArchiveFile;
 
@@ -2924,7 +2924,7 @@ int CompressedArchiveFile_DoWrite(const CompressedArchiveFile*)
 }
 }   // namespace ns_CompressedArchiveFile_DoWrite
 
-// @f4 0x141b5f620
+// @f4 0x141b5f620  bssystem/Archive.cpp:175
 namespace ns_StandardizeDataPath {
 // src: PC_PDB_2019 0x141b5f620
 void StandardizeDataPath(char const* apFileName, char* apStandardizedFileName, unsigned __int64 auiOutSize)
@@ -2942,7 +2942,7 @@ void StandardizeDataPath(char const* apFileName, char* apStandardizedFileName, u
 }
 }   // namespace ns_StandardizeDataPath
 
-// @f4 0x141b5f6a0
+// @f4 0x141b5f6a0  bssystem/Archive.cpp:1087
 // src: PC_PDB_2019 0x141b5f6a0
 // src: fnv_decomp (src/bssystem/archive.cpp, QuickSortSortKeys; names and structure only)
 
@@ -2994,7 +2994,7 @@ void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
         QuickSortHashArray(apHashArray, iPivot + 1, aiRight);
 }
 
-// @f4 0x141b5f790
+// @f4 0x141b5f790  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive {
 struct Archive
 {
@@ -3029,7 +3029,7 @@ uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Arc
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive
 
-// @f4 0x141b5f840
+// @f4 0x141b5f840  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3045,7 +3045,7 @@ int32_t Find_Archive(BSTPointerArray* array, void* const* key, uint32_t startInd
     return index;
 }
 
-// @f4 0x141b5f890
+// @f4 0x141b5f890  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -3069,7 +3069,7 @@ uint32_t Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive(BSTEventSinkMoveme
 }
 }   // namespace ns_Find_NiPointer_Archive_BSTArrayHeapAllocator_Archive
 
-// @f4 0x141b5f970
+// @f4 0x141b5f970  bscore/BSTArray.inl:793
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archive_uint {
 extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, void*, uint32_t, uint32_t, uint32_t);
 
@@ -3101,7 +3101,7 @@ bool ArchiveArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archi
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archive_uint
 
-// @f4 0x141b5fa00
+// @f4 0x141b5fa00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -3117,7 +3117,7 @@ void* BSTArray_BSHash_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141b5fa20
+// @f4 0x141b5fa20  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3131,7 +3131,7 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141b5fad0
+// @f4 0x141b5fad0  bssystem/BSArchive.h:436
 namespace ns_BSArchive_ctor {
 struct BSArchive
 {
@@ -3148,7 +3148,7 @@ BSArchive* BSArchive_ctor(BSArchive* apThis)
 }
 }   // namespace ns_BSArchive_ctor
 
-// @f4 0x141b5fb20
+// @f4 0x141b5fb20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_dtor {
 struct BSHash;  // BSHash
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3173,7 +3173,7 @@ void BSHashPtrArray::BSTArray_BSHash_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b5fb60
+// @f4 0x141b5fb60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141b5fb60
 // BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>
@@ -3246,7 +3246,7 @@ BSTArray<T, Allocator>::~BSTArray()
 template class BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b5fc20
+// @f4 0x141b5fc20  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_Archive_operator_assign {
 // The reference-counted interface embedded at 0x1b0.
 struct NiRefObject
@@ -3295,7 +3295,7 @@ Pointer* Pointer::BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocato
 }
 }   // namespace ns_NiPointer_Archive_operator_assign
 
-// @f4 0x141b5fc70
+// @f4 0x141b5fc70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_Archive_operator_assign_2 {
 struct NiRefObject
 {
@@ -3520,7 +3520,7 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
     return object;
 }
 
-// @f4 0x141b60000
+// @f4 0x141b60000  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add {
 // The element type: the array holds pointers to keywords.
 struct Keyword;
@@ -3543,7 +3543,7 @@ uint32_t BSTArray_BSHash_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, K
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b60060
+// @f4 0x141b60060  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_AddUninitialized {
 struct BSHash;  // BSHash
 
@@ -3561,7 +3561,7 @@ uint32_t BSHashPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141b600a0
+// @f4 0x141b600a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerArchive;  // NiPointer<Archive>
 
@@ -3579,7 +3579,7 @@ uint32_t NiPointerArchiveArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141b60160
+// @f4 0x141b60160  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Clear {
 struct BSHash;  // BSHash
 
@@ -3600,7 +3600,7 @@ void BSHashPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSHash_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b60190
+// @f4 0x141b60190  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Clear {
 // The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
 class NiRefObject {
@@ -3665,7 +3665,7 @@ void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b602b0
+// @f4 0x141b602b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_DestructItems {
 class BSFile {
 protected:
@@ -3704,7 +3704,7 @@ void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::DestructItems(unsigned
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141b60460
+// @f4 0x141b60460  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3724,7 +3724,7 @@ void Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x141b604d0
+// @f4 0x141b604d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerArchive;  // NiPointer<Archive>
 
@@ -3740,7 +3740,7 @@ void NiPointerArchiveArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex,
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b60600
+// @f4 0x141b60600  bssystem/Archive.h:244
 namespace ns_Archive_QLoadStrings {
 // True when the object should be skipped: a global switch is on (ArchiveManager_bInvalidateOlderFiles, ArchiveManager_bCheckRuntimeCollisions), its flag bit 7
 // (+0x1cc) is set, or one of three mode settings (ArchiveManager_iRetainDirectoryStringTable/dc0/dc4: 1 = follow the object's bit 3/4/5,
@@ -3778,7 +3778,7 @@ bool Object::IsSkipped() const
 }
 }   // namespace ns_Archive_QLoadStrings
 
-// @f4 0x141b60680
+// @f4 0x141b60680  bssystem/Archive.h:156
 namespace ns_ArchiveManager_QMasterFilePath {
 extern char ArchiveManager_sMasterFilePath;
 
@@ -3794,7 +3794,7 @@ const void* BGSProcedureRangeExecState::ArchiveManager_QMasterFilePath() const
 }
 }   // namespace ns_ArchiveManager_QMasterFilePath
 
-// @f4 0x141b60690
+// @f4 0x141b60690  bssystem/BSArchive.h:448
 namespace ns_BSArchive_QRetainDirectoryNames {
 struct BSArchive
 {
@@ -3812,7 +3812,7 @@ uint32_t BSArchive::BSArchive_QRetainDirectoryNames() const
 }
 }   // namespace ns_BSArchive_QRetainDirectoryNames
 
-// @f4 0x141b606a0
+// @f4 0x141b606a0  bssystem/Archive.h:241
 namespace ns_Archive_QRetainDirectoryStringTable {
 extern int32_t ArchiveManager_iRetainDirectoryStringTable;
 bool Archive_QRetainDirectoryStringTable(const char* self) {
@@ -3822,7 +3822,7 @@ bool Archive_QRetainDirectoryStringTable(const char* self) {
 }
 }   // namespace ns_Archive_QRetainDirectoryStringTable
 
-// @f4 0x141b606c0
+// @f4 0x141b606c0  bssystem/Archive.h:142
 // mov eax, dword ptr [rip -> ArchiveManager_iRetainDirectoryStringTable]. // src: reasoned name
 
 extern "C" { extern int ArchiveManager_iRetainDirectoryStringTable; }
@@ -3832,7 +3832,7 @@ int ArchiveManager_QRetainDirectoryStringTable(void)
     return ArchiveManager_iRetainDirectoryStringTable;
 }
 
-// @f4 0x141b606d0
+// @f4 0x141b606d0  bssystem/BSArchive.h:452
 namespace ns_BSArchive_QRetainFileNameOffsets {
 struct BSArchive
 {
@@ -3850,7 +3850,7 @@ uint32_t BSArchive::BSArchive_QRetainFileNameOffsets() const
 }
 }   // namespace ns_BSArchive_QRetainFileNameOffsets
 
-// @f4 0x141b606e0
+// @f4 0x141b606e0  bssystem/BSArchive.h:450
 namespace ns_BSArchive_QRetainFileNames {
 struct BSArchive
 {
@@ -3868,7 +3868,7 @@ uint32_t BSArchive::BSArchive_QRetainFileNames() const
 }
 }   // namespace ns_BSArchive_QRetainFileNames
 
-// @f4 0x141b606f0
+// @f4 0x141b606f0  bssystem/Archive.h:243
 namespace ns_Archive_QRetainFilenameOffsetTable {
 extern int32_t ArchiveManager_iRetainFilenameOffsetTable;
 
@@ -3879,7 +3879,7 @@ bool Archive_QRetainFilenameOffsetTable(const char* self) {
 }
 }   // namespace ns_Archive_QRetainFilenameOffsetTable
 
-// @f4 0x141b60710
+// @f4 0x141b60710  bssystem/Archive.h:148
 namespace ns_ArchiveManager_QRetainFilenameOffsetTable {
 // mov eax, dword ptr [rip -> ArchiveManager_iRetainFilenameOffsetTable]. // src: reasoned name
 
@@ -3891,7 +3891,7 @@ int ArchiveManager_QRetainFilenameOffsetTable(void)
 }
 }   // namespace ns_ArchiveManager_QRetainFilenameOffsetTable
 
-// @f4 0x141b60720
+// @f4 0x141b60720  bssystem/Archive.h:242
 namespace ns_Archive_QRetainFilenameStringTable {
 extern int ArchiveManager_iRetainFilenameStringTable;
 // src: PC_PDB_2019 0x141b60720
@@ -3911,7 +3911,7 @@ bool Archive::QRetainFilenameStringTable()
 }
 }   // namespace ns_Archive_QRetainFilenameStringTable
 
-// @f4 0x141b60740
+// @f4 0x141b60740  bssystem/Archive.h:145
 // mov eax, dword ptr [rip -> ArchiveManager_iRetainFilenameStringTable]. // src: reasoned name
 
 extern "C" { extern int ArchiveManager_iRetainFilenameStringTable; }
@@ -3921,7 +3921,7 @@ int ArchiveManager_QRetainFilenameStringTable(void)
     return ArchiveManager_iRetainFilenameStringTable;
 }
 
-// @f4 0x141b60750
+// @f4 0x141b60750  bssystem/BSArchive.h:456
 namespace ns_BSArchive_QRetainStringsDuringStartup {
 struct BSArchive
 {
@@ -3939,7 +3939,7 @@ uint32_t BSArchive::BSArchive_QRetainStringsDuringStartup() const
 }
 }   // namespace ns_BSArchive_QRetainStringsDuringStartup
 
-// @f4 0x141b60760
+// @f4 0x141b60760  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_Archive_Release {
 // src: reasoned; an embedded reference-counted part (vtable, then the count)
 class NiRefObject {
@@ -3966,7 +3966,7 @@ void NiPointer_Archive_Release(void* unused, Archive* apObject)
 }
 }   // namespace ns_NiPointer_Archive_Release
 
-// @f4 0x141b60780
+// @f4 0x141b60780  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove {
 class NiRefObject {
 public:
@@ -4023,7 +4023,7 @@ void ObjectArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove(uint32
 }
 }   // namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove
 
-// @f4 0x141b60a00
+// @f4 0x141b60a00  bssystem/BSArchive.h:126
 namespace ns_BSHash_WildCardCompare {
 struct BSHash
 {
@@ -4055,7 +4055,7 @@ int BSHash::BSHash_WildCardCompare(const BSHash* arHash) const
 }
 }   // namespace ns_BSHash_WildCardCompare
 
-// @f4 0x141b60ac0
+// @f4 0x141b60ac0  bscore/BSTArray.inl:286
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -4074,7 +4074,7 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin(Source* self, void*
     return out;
 }
 
-// @f4 0x141b60ae0
+// @f4 0x141b60ae0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -4089,7 +4089,7 @@ extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(Source
     return dest;
 }
 
-// @f4 0x142aee360
+// @f4 0x142aee360  bssystem/Archive.cpp:242
 namespace ns_init_ArchiveManager_spLastArchive {
 void atexit_ArchiveManager_spLastArchive();
 void atexit_atonexit(void (*cleanup)());
@@ -4101,7 +4101,7 @@ void init_ArchiveManager_spLastArchive()
 }
 }   // namespace ns_init_ArchiveManager_spLastArchive
 
-// @f4 0x142aee370
+// @f4 0x142aee370  bssystem/Archive.cpp:243
 void atexit_ArchiveManager_spMasterArchives();
 void atexit_atonexit(void (*cleanup)());
 

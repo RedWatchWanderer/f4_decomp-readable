@@ -12,7 +12,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSPSysSubTexModifier.h"
 
-// @f4 0x141cfdb20
+// @f4 0x141cfdb20  bsmain/BSPSysSubTexModifier.cpp:103
 struct CopyableRecord
 {
     char base[0x30];
@@ -34,7 +34,7 @@ void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* de
     dest->values[6] = source->values[6];
 }
 
-// @f4 0x141cfdb70
+// @f4 0x141cfdb70  bsmain/BSPSysSubTexModifier.cpp:120
 extern "C" void NiPSysModifier_LoadBinary(void* self);
 
 
@@ -79,7 +79,7 @@ extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiSt
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
 }
 
-// @f4 0x141cfdc80
+// @f4 0x141cfdc80  bsmain/BSPSysSubTexModifier.cpp:133
 void NiPSysModifier_LinkObject();
 
 void BSPSysSubTexModifier_LinkObject(void)
@@ -88,12 +88,12 @@ void BSPSysSubTexModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfdc90
+// @f4 0x141cfdc90  bsmain/BSPSysSubTexModifier.cpp:138
 extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* stream);
 // src: PC_PDB_2019 0x141cfdc90
 bool BSPSysSubTexModifier_RegisterStreamables(void* self, void* stream) { return NiPSysModifier_RegisterStreamables(self, stream); }
 
-// @f4 0x141cfdca0
+// @f4 0x141cfdca0  bsmain/BSPSysSubTexModifier.cpp:143
 namespace ns_BSPSysSubTexModifier_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
@@ -161,7 +161,7 @@ void BSPSysSubTexModifier_SaveBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_BSPSysSubTexModifier_SaveBinary
 
-// @f4 0x141cfde40
+// @f4 0x141cfde40  bsmain/BSPSysSubTexModifier.cpp:117
 namespace ns_BSPSysSubTexModifier_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -208,7 +208,7 @@ void* Create_BSPSysSubTexModifier()
 }
 }   // namespace ns_BSPSysSubTexModifier_CreateObject
 
-// @f4 0x141cfdef0
+// @f4 0x141cfdef0  bsmain/BSPSysSubTexModifier.cpp:36
 namespace ns_BSPSysSubTexModifier_ctor_char {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
@@ -246,7 +246,7 @@ extern "C" BSPSysSubTexModifier* BSPSysSubTexModifier_ctor_char(BSPSysSubTexModi
 }
 }   // namespace ns_BSPSysSubTexModifier_ctor_char
 
-// @f4 0x141cfe0d0
+// @f4 0x141cfe0d0  bsmain/BSPSysSubTexModifier.cpp:43
 namespace ns_BSPSysSubTexModifier_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSPSysSubTexModifier_vftable[];
@@ -268,7 +268,7 @@ CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor()
 }
 }   // namespace ns_BSPSysSubTexModifier_ctor
 
-// @f4 0x141cfe100
+// @f4 0x141cfe100  bsmain/BSPSysSubTexModifier.cpp:117
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysSubTexModifier_CreateObject();
 
@@ -299,7 +299,7 @@ void* BSPSysSubTexModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cfe180
+// @f4 0x141cfe180  bsmain/BSPSysSubTexModifier.h:30
 namespace ns_BSPSysSubTexModifier_GetRTTI {
 extern const NiRTTI BSPSysSubTexModifier_ms_RTTI;
 
@@ -315,7 +315,7 @@ const NiRTTI* BSPSysSubTexModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysSubTexModifier_GetRTTI
 
-// @f4 0x142af59a0
+// @f4 0x142af59a0  bsmain/BSPSysSubTexModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysSubTexModifier_ms_RTTI;

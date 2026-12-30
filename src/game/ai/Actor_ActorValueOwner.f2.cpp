@@ -45,7 +45,7 @@
 #include "types/bhkCharacterMoveFinishEvent.h"
 #include "types/bhkCharacterStateChangeEvent.h"
 
-// @f4 0x140df6270
+// @f4 0x140df6270  game/ai/Actor_ActorValueOwner.cpp:1531
 namespace ns_Actor_RestoreHealth {
 extern float fEssentialCompanionDeathTime_uValue_str;
 __int64 BSTSingletonImplicit_ActorValue_QInstance(__int64);
@@ -91,7 +91,7 @@ void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
 }
 }   // namespace ns_Actor_RestoreHealth
 
-// @f4 0x140df66c0
+// @f4 0x140df66c0  game/ai/Actor_ActorValueOwner.cpp:1626
 namespace ns_Actor_GetRestoreActorValueRate {
 struct ActorValueInfo { int Kind() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x170); } };
 struct Values {
@@ -195,7 +195,7 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
 }
 }   // namespace ns_Actor_GetRestoreActorValueRate
 
-// @f4 0x140df7080
+// @f4 0x140df7080  game/ai/Actor_ActorValueOwner.cpp:1768
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -222,7 +222,7 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
     return;
 }
 
-// @f4 0x140df7140
+// @f4 0x140df7140  game/ai/Actor_ActorValueOwner.cpp:433
 namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2 {
 enum ACTOR_VALUE_MODIFIER {
     AVM_PERMANENT,
@@ -332,7 +332,7 @@ checkEpsilon:
 }
 }   // namespace ns_Actor_ModActorValue_Actor_ActorValueOwner_2
 
-// @f4 0x140df7350
+// @f4 0x140df7350  game/ai/Actor_ActorValueOwner.cpp:180
 namespace ns_Actor_HandleActorValueModified {
 struct ActorValueInfo;
 struct Actor;
@@ -402,7 +402,7 @@ void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOrigi
 }
 }   // namespace ns_Actor_HandleActorValueModified
 
-// @f4 0x140df76c0
+// @f4 0x140df76c0  game/ai/Actor_ActorValueOwner.cpp:2086
 namespace ns_Actor_GetMobilityCrippled {
 class Actor;
 
@@ -459,7 +459,7 @@ unsigned char Actor::GetMobilityCrippled() const
 }
 }   // namespace ns_Actor_GetMobilityCrippled
 
-// @f4 0x140df7870
+// @f4 0x140df7870  game/ai/Actor_ActorValueOwner.cpp:2143
 namespace ns_Actor_IsCrippled_ActorValueInfo {
 // src: PC_PDB_2019 0x140df7870
 // True when the limb AV is empty and ignore-crippled-limbs is zero.
@@ -509,7 +509,7 @@ bool Actor::IsCrippled(const ActorValueInfo* apActorValue) const
 }
 }   // namespace ns_Actor_IsCrippled_ActorValueInfo
 
-// @f4 0x140df78f0
+// @f4 0x140df78f0  game/ai/Actor_ActorValueOwner.cpp:748
 namespace ns_Actor_CarryWeightModifiedCallback {
 // src: PC_PDB_2019 0x140df78f0
 class ActorValueInfo;
@@ -559,7 +559,7 @@ void Actor::CarryWeightModifiedCallback(Actor* apActor, const ActorValueInfo& ar
 }
 }   // namespace ns_Actor_CarryWeightModifiedCallback
 
-// @f4 0x140df7d80
+// @f4 0x140df7d80  game/ai/Actor_ActorValueOwner.cpp:1412
 namespace ns_Actor_FatigueModifiedCallback {
 class ActorValueInfo;
 
@@ -717,7 +717,7 @@ void Actor::FatigueModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo
 }
 }   // namespace ns_Actor_FatigueModifiedCallback
 
-// @f4 0x140df7e70
+// @f4 0x140df7e70  game/ai/Actor_ActorValueOwner.cpp:1447
 namespace ns_Actor_RadsModifiedCallback {
 class ActorValueInfo;
 
@@ -806,7 +806,7 @@ void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, f
 }
 }   // namespace ns_Actor_RadsModifiedCallback
 
-// @f4 0x140df8180
+// @f4 0x140df8180  game/ai/Actor_ActorValueOwner.cpp:1864
 namespace ns_Actor_ParalysisModifiedCallback {
 class ActorValueInfo;
 class Actor
@@ -838,7 +838,7 @@ void Actor_ParalysisModifiedCallback(Actor* apActor, const ActorValueInfo&, floa
 }
 }   // namespace ns_Actor_ParalysisModifiedCallback
 
-// @f4 0x140df81e0
+// @f4 0x140df81e0  game/ai/Actor_ActorValueOwner.cpp:1882
 class ActorValueInfo;
 
 
@@ -854,7 +854,7 @@ void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, flo
     }
 }
 
-// @f4 0x140df8260
+// @f4 0x140df8260  game/ai/Actor_ActorValueOwner.cpp:1917
 void Actor_ResetArmorRating(void* a, void* b, void* c, float d);
 struct Inner { void** a; };
 struct Outer { Inner* inner; };
@@ -873,7 +873,7 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 	}
 }
 
-// @f4 0x140df8360
+// @f4 0x140df8360  game/ai/Actor_ActorValueOwner.cpp:1963
 class ActorValueInfo;
 
 
@@ -886,7 +886,7 @@ void Actor_BlockFlyingModifiedCallback(Actor* actor, const ActorValueInfo&, floa
         actor->bFlightBlocked = false;
 }
 
-// @f4 0x140df90e0
+// @f4 0x140df90e0  game/ai/Actor_ActorValueOwner.cpp:144
 namespace ns_Actor_GetDamagedActorValueRegenDelay {
 // src: PC_PDB_2019 0x140df90e0
 extern float fDamagedAVRegenDelay_uValue_str; // default damaged regen delay setting value
@@ -956,7 +956,7 @@ float Actor::GetDamagedActorValueRegenDelay(const ActorValueInfo& arInfo) const
 }
 }   // namespace ns_Actor_GetDamagedActorValueRegenDelay
 
-// @f4 0x140df9200
+// @f4 0x140df9200  game/ai/Actor_ActorValueOwner.cpp:611
 namespace ns_Actor_CheckClampDamageModifier {
 class ActorValueInfo {
 public:
@@ -1063,7 +1063,7 @@ float Actor::CheckClampDamageModifier(const ActorValueInfo &arInfo,
 }
 }   // namespace ns_Actor_CheckClampDamageModifier
 
-// @f4 0x140df9500
+// @f4 0x140df9500  game/ai/Actor_ActorValueOwner.cpp:841
 namespace ns_Actor_CheckActorValueDamaged_float {
 
 class ActorValueInfo {
@@ -1147,7 +1147,7 @@ void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo,
 }
 }   // namespace ns_Actor_CheckActorValueDamaged_float
 
-// @f4 0x140dfa1f0
+// @f4 0x140dfa1f0  game/ai/Actor_ActorValueOwner.cpp:2128
 struct Iface58 {
     virtual void v00();
     virtual float Check(void* obj);
@@ -1174,7 +1174,7 @@ extern "C" bool Actor_ActorValueOwner_lambda_2ce5df49_operator_call(CheckFunctor
     return !*self->flag;
 }
 
-// @f4 0x140dfa9b0
+// @f4 0x140dfa9b0  game/ai/Actor_ActorValueOwner.cpp:215
 namespace ns_Actor_AlterActorValue_ModActorValueFunctor {
 class Actor;
 class ActorValueInfo;
@@ -1297,7 +1297,7 @@ void Actor::AlterActorValue<ModActorValueFunctor>(const ActorValueInfo& info, Mo
 }
 }   // namespace ns_Actor_AlterActorValue_ModActorValueFunctor
 
-// @f4 0x140dfab30
+// @f4 0x140dfab30  game/ai/Actor_ActorValueOwner.cpp:215
 namespace ns_Actor_AlterActorValue_ModBaseActorValueFunctor {
 // Only the members this function needs; layouts and names from the PC_PDB_2019 pack types.
 // Base classes are declared so that the fields read here sit at their real offsets.
@@ -1496,7 +1496,7 @@ template void Actor::AlterActorValue<ModBaseActorValueFunctor>(const ActorValueI
                                                                 ModBaseActorValueFunctor& functor, Actor* apSource);
 }   // namespace ns_Actor_AlterActorValue_ModBaseActorValueFunctor
 
-// @f4 0x140dfaca0
+// @f4 0x140dfaca0  game/ai/Actor_ActorValueOwner.cpp:215
 namespace ns_Actor_AlterActorValue_SetBaseActorValueFunctor {
 class Actor;
 class ActorValueInfo {

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_TextFieldDef in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f7a60
+// @f4 0x1422f7a60  Scaleform/gfx/GFx_TextFieldDef.cpp:288
 namespace ns_Scaleform_GFx_GFx_CSMTextSettings {
 namespace Scaleform {
 namespace GFx {
@@ -155,7 +155,7 @@ void GFx_CSMTextSettings(LoadProcess *p, const TagInfo &tagInfo) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_CSMTextSettings
 
-// @f4 0x1422f7ce0
+// @f4 0x1422f7ce0  Scaleform/gfx/GFx_TextFieldDef.cpp:162
 namespace ns_Scaleform_GFx_GFx_DefineEditTextLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextFieldDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1081,7 +1081,7 @@ void    __stdcall GFx_DefineEditTextLoader(LoadProcess* p, const TagInfo& tagInf
 }}
 }   // namespace ns_Scaleform_GFx_GFx_DefineEditTextLoader
 
-// @f4 0x1422f8ed0
+// @f4 0x1422f8ed0  Scaleform/gfx/GFx_TextFieldDef.cpp:54
 namespace ns_Scaleform_GFx_TextFieldDef_Read {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextFieldDef.cpp, TextFieldDef::Read
 // src: PC_PDB_2019 0x1422f8ed0
@@ -1447,7 +1447,7 @@ void TextFieldDef::Read(LoadProcess* p, TagType tagType)
 }}
 }   // namespace ns_Scaleform_GFx_TextFieldDef_Read
 
-// @f4 0x1422f9a30
+// @f4 0x1422f9a30  Scaleform/gfx/GFx_TextFieldDef.cpp:378
 namespace ns_Scaleform_GFx_Clipboard_SetStyledText {
 namespace Scaleform {
 class MemoryHeap;

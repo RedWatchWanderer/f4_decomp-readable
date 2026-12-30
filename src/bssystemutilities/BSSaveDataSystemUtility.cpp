@@ -8,7 +8,7 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSStaticStringT.h"
 
-// @f4 0x14292c160
+// @f4 0x14292c160  bssystemutilities/BSSaveDataSystemUtility.cpp:32
 extern uint8_t BSSaveDataSystemUtility_vftable[];
 
 void BSSaveDataSystemUtility_dtor(uint64_t *self)
@@ -21,7 +21,7 @@ void BSSaveDataSystemUtility_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x14292c190
+// @f4 0x14292c190  bssystemutilities/BSSaveDataSystemUtility.cpp:40
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -36,7 +36,7 @@ void BSSaveDataSystemUtility_Initialize(__int64 self)
     return;
 }
 
-// @f4 0x14292c1a0
+// @f4 0x14292c1a0  bssystemutilities/BSSaveDataSystemUtility.cpp:49
 namespace ns_BSSaveDataSystemUtility_Destroy {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility
@@ -57,7 +57,7 @@ void BSSaveDataSystemUtility::BSSaveDataSystemUtility_Destroy()
 }
 }   // namespace ns_BSSaveDataSystemUtility_Destroy
 
-// @f4 0x14292c1c0
+// @f4 0x14292c1c0  bssystemutilities/BSSaveDataSystemUtility.cpp:59
 namespace ns_BSSaveDataSystemUtility_GetCanSave {
 struct BSSaveDataSystemUtility;
 
@@ -93,7 +93,7 @@ void BSSaveDataSystemUtility::GetCanSave()
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetCanSave
 
-// @f4 0x14292c1d0
+// @f4 0x14292c1d0  bssystemutilities/BSSaveDataSystemUtility.cpp:68
 namespace ns_BSSaveDataSystemUtility_ValidateUser {
 struct BSSaveDataSystemUtility;
 
@@ -130,7 +130,7 @@ void BSSaveDataSystemUtility::ValidateUser()
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUser
 
-// @f4 0x14292c1e0
+// @f4 0x14292c1e0  bssystemutilities/BSSaveDataSystemUtility.cpp:77
 namespace ns_BSSaveDataSystemUtility_ValidateUserAsync {
 struct BSSaveDataSystemUtility;
 
@@ -168,7 +168,7 @@ void BSSaveDataSystemUtility::ValidateUserAsync()
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUserAsync
 
-// @f4 0x14292c1f0
+// @f4 0x14292c1f0  bssystemutilities/BSSaveDataSystemUtility.cpp:86
 namespace ns_BSSaveDataSystemUtility_GetFreeSpaceSize {
 struct BSSaveDataSystemUtility;
 
@@ -207,7 +207,7 @@ void BSSaveDataSystemUtility::GetFreeSpaceSize()
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetFreeSpaceSize
 
-// @f4 0x14292c200
+// @f4 0x14292c200  bssystemutilities/BSSaveDataSystemUtility.cpp:114
 class BSSaveDataSystemUtility;
 
 int BSSaveDataSystemUtility_CreateUtilFile(const BSSaveDataSystemUtility*)
@@ -215,7 +215,7 @@ int BSSaveDataSystemUtility_CreateUtilFile(const BSSaveDataSystemUtility*)
     return 0;
 }
 
-// @f4 0x14292c210
+// @f4 0x14292c210  bssystemutilities/BSSaveDataSystemUtility.cpp:95
 namespace ns_BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry {
 struct BSSaveDataSystemUtility {
     char pad00[0x28];
@@ -234,7 +234,7 @@ bool BSSaveDataSystemUtility::GetMostRecentlyAccessedSaveDataEntry(char* aEntry)
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry
 
-// @f4 0x14292c270
+// @f4 0x14292c270  bssystemutilities/BSSaveDataSystemUtility.cpp:25
 namespace ns_BSSaveDataSystemUtility_ctor {
 struct FileTime { uint32_t dwLowDateTime; uint32_t dwHighDateTime; };
 class BSSaveDataSystemUtilityFile;
@@ -389,7 +389,7 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 }
 }   // namespace ns_BSSaveDataSystemUtility_scalar_deleting_dtor
 
-// @f4 0x14292c330
+// @f4 0x14292c330  bssystemutilities/BSSaveDataSystemUtility.h:247
 namespace ns_BSSaveDataSystemUtility_AutoLoadData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -405,7 +405,7 @@ void BSSaveDataSystemUtility_AutoLoadData(BSSaveDataSystemUtility* self, BSSaveD
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoLoadData
 
-// @f4 0x14292c340
+// @f4 0x14292c340  bssystemutilities/BSSaveDataSystemUtility.h:242
 namespace ns_BSSaveDataSystemUtility_AutoSaveData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -421,21 +421,21 @@ void BSSaveDataSystemUtility_AutoSaveData(BSSaveDataSystemUtility* self, BSSaveD
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoSaveData
 
-// @f4 0x14292c350
+// @f4 0x14292c350  bssystemutilities/BSSaveDataSystemUtility.h:270
 class BSSaveDataSystemUtility;
 
 void BSSaveDataSystemUtility_CallPlatformSpecificUI(BSSaveDataSystemUtility*)
 {
 }
 
-// @f4 0x14292c360
+// @f4 0x14292c360  bssystemutilities/BSSaveDataSystemUtility.h:237
 class BSSaveDataSystemUtility;
 
 void BSSaveDataSystemUtility_DeleteData(BSSaveDataSystemUtility*)
 {
 }
 
-// @f4 0x14292c370
+// @f4 0x14292c370  bssystemutilities/BSSaveDataSystemUtility.h:334
 class BSSaveDataSystemUtility;
 
 bool BSSaveDataSystemUtility_DoGetCanSave(const BSSaveDataSystemUtility*)
@@ -443,7 +443,7 @@ bool BSSaveDataSystemUtility_DoGetCanSave(const BSSaveDataSystemUtility*)
     return true;
 }
 
-// @f4 0x14292c380
+// @f4 0x14292c380  bssystemutilities/BSSaveDataSystemUtility.h:337
 class BSSaveDataSystemUtility;
 
 int BSSaveDataSystemUtility_DoGetFreeSpaceSize(const BSSaveDataSystemUtility*)
@@ -451,7 +451,7 @@ int BSSaveDataSystemUtility_DoGetFreeSpaceSize(const BSSaveDataSystemUtility*)
     return 0;
 }
 
-// @f4 0x14292c390
+// @f4 0x14292c390  bssystemutilities/BSSaveDataSystemUtility.h:335
 class BSSaveDataSystemUtility;
 
 bool BSSaveDataSystemUtility_DoValidateUser(const BSSaveDataSystemUtility*)
@@ -459,7 +459,7 @@ bool BSSaveDataSystemUtility_DoValidateUser(const BSSaveDataSystemUtility*)
     return true;
 }
 
-// @f4 0x14292c3a0
+// @f4 0x14292c3a0  bssystemutilities/BSSaveDataSystemUtility.h:336
 class BSSaveDataSystemUtility;
 
 bool BSSaveDataSystemUtility_DoValidateUserAsync(const BSSaveDataSystemUtility*)
@@ -467,21 +467,21 @@ bool BSSaveDataSystemUtility_DoValidateUserAsync(const BSSaveDataSystemUtility*)
     return true;
 }
 
-// @f4 0x14292c3b0
+// @f4 0x14292c3b0  bssystemutilities/BSSaveDataSystemUtility.h:57
 class BSSaveDataSystemUtility;
 
 void BSSaveDataSystemUtility_FillPlayerIDNameMap(BSSaveDataSystemUtility*)
 {
 }
 
-// @f4 0x14292c3c0
+// @f4 0x14292c3c0  bssystemutilities/BSSaveDataSystemUtility.h:224
 class BSSaveDataSystemUtility;
 
 void BSSaveDataSystemUtility_FormatSaveDataName(BSSaveDataSystemUtility*)
 {
 }
 
-// @f4 0x14292c3d0
+// @f4 0x14292c3d0  bssystemutilities/BSSaveDataSystemUtility.h:211
 class BSSaveDataSystemUtility;
 
 bool BSSaveDataSystemUtility_GetMostRecentSaveDataEntry(const BSSaveDataSystemUtility*)
@@ -489,7 +489,7 @@ bool BSSaveDataSystemUtility_GetMostRecentSaveDataEntry(const BSSaveDataSystemUt
     return false;
 }
 
-// @f4 0x14292c3e0
+// @f4 0x14292c3e0  bssystemutilities/BSSaveDataSystemUtility.h:206
 class BSSaveDataSystemUtility;
 
 int BSSaveDataSystemUtility_GetSaveDataEntries(const BSSaveDataSystemUtility*)
@@ -497,7 +497,7 @@ int BSSaveDataSystemUtility_GetSaveDataEntries(const BSSaveDataSystemUtility*)
     return 0;
 }
 
-// @f4 0x14292c3f0
+// @f4 0x14292c3f0  bssystemutilities/BSSaveDataSystemUtility.h:234
 namespace ns_BSSaveDataSystemUtility_LoadData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -513,7 +513,7 @@ void BSSaveDataSystemUtility_LoadData(BSSaveDataSystemUtility* self, BSSaveDataS
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadData
 
-// @f4 0x14292c400
+// @f4 0x14292c400  bssystemutilities/BSSaveDataSystemUtility.h:267
 namespace ns_BSSaveDataSystemUtility_LoadUserData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -529,7 +529,7 @@ void BSSaveDataSystemUtility_LoadUserData(BSSaveDataSystemUtility* self, BSSaveD
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadUserData
 
-// @f4 0x14292c410
+// @f4 0x14292c410  bssystemutilities/BSSaveDataSystemUtility.h:257
 namespace ns_BSSaveDataSystemUtility_QuickLoadData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -545,7 +545,7 @@ void BSSaveDataSystemUtility_QuickLoadData(BSSaveDataSystemUtility* self, BSSave
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickLoadData
 
-// @f4 0x14292c420
+// @f4 0x14292c420  bssystemutilities/BSSaveDataSystemUtility.h:252
 namespace ns_BSSaveDataSystemUtility_QuickSaveData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -561,7 +561,7 @@ void BSSaveDataSystemUtility_QuickSaveData(BSSaveDataSystemUtility* self, BSSave
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickSaveData
 
-// @f4 0x14292c430
+// @f4 0x14292c430  bssystemutilities/BSSaveDataSystemUtility.h:229
 namespace ns_BSSaveDataSystemUtility_SaveData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -577,7 +577,7 @@ void BSSaveDataSystemUtility_SaveData(BSSaveDataSystemUtility* self, BSSaveDataS
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveData
 
-// @f4 0x14292c440
+// @f4 0x14292c440  bssystemutilities/BSSaveDataSystemUtility.h:262
 namespace ns_BSSaveDataSystemUtility_SaveUserData {
 class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
@@ -593,14 +593,14 @@ void BSSaveDataSystemUtility_SaveUserData(BSSaveDataSystemUtility* self, BSSaveD
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveUserData
 
-// @f4 0x14292c450
+// @f4 0x14292c450  bssystemutilities/BSSaveDataSystemUtility.h:119
 // Copies text into a MAX_PATH (260) character buffer.
 void BSSaveDataSystemUtility_SaveDataEntry_SetName(char* buffer, const char* text)
 {
     strcpy_s(buffer, 0x104, text);
 }
 
-// @f4 0x14292c460
+// @f4 0x14292c460  bssystemutilities/BSSaveDataSystemUtility.h:273
 class BSSaveDataSystemUtility;
 
 void BSSaveDataSystemUtility_WarnMinimumDiskSpaceNotMet(BSSaveDataSystemUtility*)

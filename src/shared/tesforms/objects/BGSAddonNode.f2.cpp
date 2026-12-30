@@ -11,7 +11,7 @@
 #include "types/BGSAddonNodeSoundHandleExtra.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1402e1b00
+// @f4 0x1402e1b00  shared/tesforms/objects/BGSAddonNode.cpp:346
 class SoundForm {
   char form[32];
 

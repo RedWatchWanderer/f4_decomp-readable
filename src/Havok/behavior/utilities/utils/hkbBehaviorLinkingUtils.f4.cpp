@@ -10,7 +10,7 @@
 #include "types/hkClass.h"
 #include "types/hkbBehaviorGraphStringData.h"
 
-// @f4 0x1418b1e20
+// @f4 0x1418b1e20  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:100
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
 class hkbBehaviorGraphStringData : public hkReferencedObject
 {
@@ -74,7 +74,7 @@ void hkbBehaviorLinkingUtils::allocateBehaviorDataAndStringData(hkbBehaviorGraph
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData
 
-// @f4 0x1418b1f80
+// @f4 0x1418b1f80  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:125
 namespace ns_hkbBehaviorLinkingUtils_linkBehavior {
 class hkMemoryAllocator {
 public:
@@ -114,7 +114,7 @@ void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehavior(void* attributeLinke
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehavior
 
-// @f4 0x1418b2070
+// @f4 0x1418b2070  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:145
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviors {
 class hkbNode;
 class hkbBehaviorGraph;
@@ -229,7 +229,7 @@ void hkbBehaviorLinkingUtils::linkBehaviors(hkArray<hkbBehaviorGraph *, hkContai
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehaviors
 
-// @f4 0x1418b23c0
+// @f4 0x1418b23c0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:484
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorAttributes {
 
 
@@ -286,7 +286,7 @@ void hkbBehaviorLinkingUtils::linkBehaviorAttributes(hkbBehaviorGraph& behavior,
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehaviorAttributes
 
-// @f4 0x1418b26d0
+// @f4 0x1418b26d0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:583
 namespace ns_hkbBehaviorLinkingUtils_linkSequenceEvents {
 
 
@@ -356,7 +356,7 @@ void hkbBehaviorLinkingUtils::linkSequenceEvents(hkbSequence& sequence, hkbSymbo
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkSequenceEvents
 
-// @f4 0x1418b28e0
+// @f4 0x1418b28e0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:597
 namespace ns_hkbBehaviorLinkingUtils_unlinkBehavior {
 class hkbNode;
 class hkbBehaviorGraph;
@@ -445,7 +445,7 @@ void hkbBehaviorLinkingUtils::unlinkBehavior(hkbBehaviorGraph &rootBehavior) {
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkBehavior
 
-// @f4 0x1418b2eb0
+// @f4 0x1418b2eb0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:734
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph {
 // Havok Behavior: converts the annotations of every clip generator in a behavior graph into clip triggers.
 
@@ -613,7 +613,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbBehaviorGraph
 
-// @f4 0x1418b2fb0
+// @f4 0x1418b2fb0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:776
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingWithTriggers {
 class hkbEventPayload : public hkReferencedObject {
 public:
@@ -773,7 +773,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbAnimationBindingWi
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingWithTriggers
 
-// @f4 0x1418b35a0
+// @f4 0x1418b35a0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:937
 namespace ns_hkbBehaviorLinkingUtils_linkClipBindings {
 class Dummy;
 
@@ -982,7 +982,7 @@ void hkbBehaviorLinkingUtils::linkClipBindings(const hkbCharacterStringData *str
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkClipBindings
 
-// @f4 0x1418b3b60
+// @f4 0x1418b3b60  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1093
 namespace ns_hkbBehaviorLinkingUtils_reactivateClips {
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -1154,7 +1154,7 @@ void hkbBehaviorLinkingUtils::reactivateClips(const hkArrayBase<hkbCharacter *> 
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_reactivateClips
 
-// @f4 0x1418b3e70
+// @f4 0x1418b3e70  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1156
 namespace ns_hkbBehaviorLinkingUtils_initAnimationBindingSet {
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 public:
@@ -1203,7 +1203,7 @@ void initAnimationBindingSet(const hkbCharacterStringData* stringData, hkbAnimat
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_initAnimationBindingSet
 
-// @f4 0x1418b4fd0
+// @f4 0x1418b4fd0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1236
 namespace ns_hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal {
 class hkbNode;
 class hkbBehaviorGraph;
@@ -1320,7 +1320,7 @@ void hkbBehaviorLinkingUtils::copyIdMappersAndAnimationBindingsInternal(
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal
 
-// @f4 0x1418b5e20
+// @f4 0x1418b5e20  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbBehaviorLinkingUtils_BundleBindingInfo_dtor {
 
 template <class Operations, class Allocator>
@@ -1388,7 +1388,7 @@ template <class T> struct Owner {
 template struct Owner<hkbBehaviorGraphStringData>;
 }   // namespace ns_hkbBehaviorGraphStringData_dtor
 
-// @f4 0x1418b6550
+// @f4 0x1418b6550  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_expandOne {
 typedef unsigned short hkUint16;
 
@@ -1462,7 +1462,7 @@ public:
 template hkbBehaviorLinkingUtils::BundleBindingInfo& hkArrayBase<hkbBehaviorLinkingUtils::BundleBindingInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_expandOne
 
-// @f4 0x1418b6c20
+// @f4 0x1418b6c20  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkbBehaviorLinkingUtils {
 typedef unsigned short hkUint16;
 

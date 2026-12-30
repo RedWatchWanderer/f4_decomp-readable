@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b4a510
+// @f4 0x142b4a510  bsshader/BSFadeNode.cpp:117
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -21,32 +21,32 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_BSFadeNode_fLODMultTrees);
 }
 
-// @f4 0x142b4a680
+// @f4 0x142b4a680  bsshader/BSFadeNode.cpp:60
 // src: PC_PDB_2019 0x142b4a680: fInteriorMeshLODLevel1FadeDefault. One definition, two functions: its dynamic initializer 0x142b4a680 and its atexit
 // destructor 0x142c08650.
 SettingT<INIPrefSettingCollection> fInteriorMeshLODLevel1FadeDefault("fInteriorMeshLODLevel1FadeDist:Display", 2600.0f);
 
-// @f4 0x142b4a6f0
+// @f4 0x142b4a6f0  bsshader/BSFadeNode.cpp:61
 // src: PC_PDB_2019 0x142b4a6f0: fInteriorMeshLODLevel2FadeDefault. One definition, two functions: its dynamic initializer 0x142b4a6f0 and its atexit
 // destructor 0x142c08690.
 SettingT<INIPrefSettingCollection> fInteriorMeshLODLevel2FadeDefault("fInteriorMeshLODLevel2FadeDist:Display", 1950.0f);
 
-// @f4 0x142b4a790
+// @f4 0x142b4a790  bsshader/BSFadeNode.cpp:65
 // src: PC_PDB_2019 0x142b4a790: fMeshLODFadeBoundDefault. One definition, two functions: its dynamic initializer 0x142b4a790 and its atexit
 // destructor 0x142c086d0.
 SettingT<INIPrefSettingCollection> fMeshLODFadeBoundDefault("fMeshLODFadeBoundDefault:Display", 256.0f);
 
-// @f4 0x142b4a800
+// @f4 0x142b4a800  bsshader/BSFadeNode.cpp:66
 // src: PC_PDB_2019 0x142b4a800: fMeshLODFadePercentDefault. One definition, two functions: its dynamic initializer 0x142b4a800 and its atexit
 // destructor 0x142c08710.
 SettingT<INIPrefSettingCollection> fMeshLODFadePercentDefault("fMeshLODFadePercentDefault:Display", 1.2f);
 
-// @f4 0x142b4a870
+// @f4 0x142b4a870  bsshader/BSFadeNode.cpp:64
 // src: PC_PDB_2019 0x142b4a870: fMeshLODFadeScalar. One definition, two functions: its dynamic initializer 0x142b4a870 and its atexit
 // destructor 0x142c08750.
 SettingT<INIPrefSettingCollection> fMeshLODFadeScalar("fMeshLODFadeScalar:Display", 1.0f);
 
-// @f4 0x142b4a8e0
+// @f4 0x142b4a8e0  bsshader/BSFadeNode.cpp:67
 namespace ns_init_fMeshLODFadeTimeDefault {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -84,27 +84,27 @@ void InitINISetting_fMeshLODFadeTime_Display()
 }
 }   // namespace ns_init_fMeshLODFadeTimeDefault
 
-// @f4 0x142b4a950
+// @f4 0x142b4a950  bsshader/BSFadeNode.cpp:52
 // src: PC_PDB_2019 0x142b4a950: fMeshLODLevel1FadeDist. One definition, two functions: its dynamic initializer 0x142b4a950 and its atexit
 // destructor 0x142c087d0.
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeDist("fMeshLODLevel1FadeDist:Display", 3500.0f);
 
-// @f4 0x142b4a9c0
+// @f4 0x142b4a9c0  bsshader/BSFadeNode.cpp:62
 // src: PC_PDB_2019 0x142b4a9c0: fMeshLODLevel1FadeTreeDefault. One definition, two functions: its dynamic initializer 0x142b4a9c0 and its atexit
 // destructor 0x142c08810.
 SettingT<INIPrefSettingCollection> fMeshLODLevel1FadeTreeDefault("fMeshLODLevel1FadeTreeDistance:Display", 2844.0f);
 
-// @f4 0x142b4aa30
+// @f4 0x142b4aa30  bsshader/BSFadeNode.cpp:53
 // src: PC_PDB_2019 0x142b4aa30: fMeshLODLevel2FadeDist. One definition, two functions: its dynamic initializer 0x142b4aa30 and its atexit
 // destructor 0x142c08850.
 SettingT<INIPrefSettingCollection> fMeshLODLevel2FadeDist("fMeshLODLevel2FadeDist:Display", 2000.0f);
 
-// @f4 0x142b4aaa0
+// @f4 0x142b4aaa0  bsshader/BSFadeNode.cpp:63
 // src: PC_PDB_2019 0x142b4aaa0: fMeshLODLevel2FadeTreeDefault. One definition, two functions: its dynamic initializer 0x142b4aaa0 and its atexit
 // destructor 0x142c08890.
 SettingT<INIPrefSettingCollection> fMeshLODLevel2FadeTreeDefault("fMeshLODLevel2FadeTreeDistance:Display", 2048.0f);
 
-// @f4 0x142b4ab10
+// @f4 0x142b4ab10  bsshader/BSFadeNode.cpp:68
 // src: PC_PDB_2019 0x142b4ab10: fSkyCellRefFadeDistance. One definition, two functions: its dynamic initializer 0x142b4ab10 and its atexit
 // destructor 0x142c088d0.
 SettingT<INIPrefSettingCollection> fSkyCellRefFadeDistance("fSkyCellRefFadeDistance", 150000.0f);

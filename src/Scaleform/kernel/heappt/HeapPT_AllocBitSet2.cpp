@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x14241eb50
+// @f4 0x14241eb50  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:26
 void Scaleform_HeapPT_FreeBin_ctor(void* state);
 
 struct Object
@@ -22,7 +22,7 @@ Object* Scaleform_HeapPT_AllocBitSet2_ctor(Object* object, uint64_t count)
     return object;
 }
 
-// @f4 0x14241eb80
+// @f4 0x14241eb80  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:89
 namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc {
 // src: PDB 1.10.155
 namespace Scaleform {
@@ -167,7 +167,7 @@ void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc
 
-// @f4 0x14241edd0
+// @f4 0x14241edd0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:46
 namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_2 {
 // src: PC_PDB_2019 0x14241edd0
 
@@ -245,7 +245,7 @@ uint8_t* AllocBitSet2::Alloc(size_t bytes, HeapSegment** allocSeg) {
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Alloc_2
 
-// @f4 0x14241ef30
+// @f4 0x14241ef30  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:146
 namespace ns_Scaleform_HeapPT_AllocBitSet2_Free {
 namespace Scaleform {
 namespace Heap {
@@ -327,7 +327,7 @@ void Scaleform::HeapPT::AllocBitSet2::Free(Scaleform::Heap::HeapSegment* seg, vo
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_Free
 
-// @f4 0x14241f0a0
+// @f4 0x14241f0a0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:265
 extern "C" uint32_t Scaleform_Heap_BitSet2_GetAlignShift(void* params, int64_t value, uint64_t raw);
 
 struct ShiftInfo {
@@ -347,7 +347,7 @@ uint64_t Scaleform_HeapPT_AllocBitSet2_GetAlignShift(ShiftInfo* info, Params* pa
     return rounded + shift;
 }
 
-// @f4 0x14241f0e0
+// @f4 0x14241f0e0  Scaleform/kernel/sf_heapbitset2.h:266
 namespace ns_Scaleform_Heap_BitSet2_GetAlignShift {
 namespace Scaleform
 {
@@ -384,7 +384,7 @@ unsigned int Scaleform::Heap::BitSet2::GetAlignShift(const unsigned long* buf, u
 }
 }   // namespace ns_Scaleform_Heap_BitSet2_GetAlignShift
 
-// @f4 0x14241f180
+// @f4 0x14241f180  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.h:38
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -401,7 +401,7 @@ void* Scaleform_HeapPT_AllocBitSet2_GetBitSet(UnkObject* self) {
     return &self->unk40;
 }
 
-// @f4 0x14241f190
+// @f4 0x14241f190  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:258
 namespace ns_Scaleform_HeapPT_AllocBitSet2_GetUsableSize {
 struct PageBlock
 {
@@ -421,7 +421,7 @@ __int64 Scaleform_HeapPT_AllocBitSet2_GetUsableSize(__int64* shift, PageBlock* s
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_GetUsableSize
 
-// @f4 0x14241f1c0
+// @f4 0x14241f1c0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:32
 namespace ns_Scaleform_HeapPT_AllocBitSet2_InitSegment {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_AllocBitSet2.cpp, AllocBitSet2::InitSegment
 // src: PC_PDB_2019 0x14241f1c0
@@ -542,7 +542,7 @@ void AllocBitSet2::InitSegment(Heap::HeapSegment* seg)
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_InitSegment
 
-// @f4 0x14241f250
+// @f4 0x14241f250  Scaleform/kernel/heappt/HeapPT_FreeBin.h:187
 struct SsoString {
     char           inlineData[0x10];
     const void*    source;
@@ -567,7 +567,7 @@ void Scaleform_HeapPT_FreeBin_MakeNode(const void* src, SsoString* dest, uint64_
     }
 }
 
-// @f4 0x14241f290
+// @f4 0x14241f290  Scaleform/kernel/sf_heapbitset2.h:180
 // Writes one 2-bit symbol into a packed array of 32-bit words, sixteen symbols per word.
 static inline void SetSymbol(uint32_t* words, size_t index, uint32_t symbol)
 {
@@ -627,7 +627,7 @@ void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* words, size_t index, size_t lengt
     }
 }
 
-// @f4 0x14241f790
+// @f4 0x14241f790  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:178
 namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace {
 namespace Scaleform {
 
@@ -863,7 +863,7 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace
 
-// @f4 0x14241fac0
+// @f4 0x14241fac0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:40
 struct Arg1;
 
 struct Arg1

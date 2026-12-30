@@ -23,7 +23,7 @@
 #include "shared/BSStorage.h"
 #include "enums/BSPlatform.h"
 
-// @f4 0x142572260
+// @f4 0x142572260  bsplatform/BSBethesdaPlatform.cpp:159
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
 // ---- globals of the unit -------------------------------------------------
 extern bool bEnableBNetPlatform_uValue_str;                 // bEnableBNetPlatform
@@ -335,7 +335,7 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Initialize
 
-// @f4 0x142572740
+// @f4 0x142572740  bsplatform/BSBethesdaPlatform.cpp:258
 namespace ns_BSPlatform_BSBethesdaPlatform_Shutdown {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -419,7 +419,7 @@ void BSBethesdaPlatform::Shutdown()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Shutdown
 
-// @f4 0x1425728f0
+// @f4 0x1425728f0  bsplatform/BSBethesdaPlatform.cpp:300
 namespace ns_BSPlatform_BSBethesdaPlatform_Update {
 struct BSBethesdaPlatform;
 
@@ -475,7 +475,7 @@ void BSBethesdaPlatform::Update()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Update
 
-// @f4 0x142572960
+// @f4 0x142572960  bsplatform/BSBethesdaPlatform.cpp:333
 struct UpdateHandler;
 
 struct UpdateState
@@ -503,7 +503,7 @@ bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(const UpdateState* state, bool adv
     return false;
 }
 
-// @f4 0x142572990
+// @f4 0x142572990  bsplatform/BSBethesdaPlatform.cpp:354
 namespace ns_BSPlatform_BSBethesdaPlatform_Login {
 extern int BSPlatform_BSBNetAccountManager_Login(void* object);
 
@@ -529,7 +529,7 @@ int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Login
 
-// @f4 0x1425729c0
+// @f4 0x1425729c0  bsplatform/BSBethesdaPlatform.cpp:384
 namespace ns_BSPlatform_BSBethesdaPlatform_LoginAsync {
 namespace BSPlatform
 {
@@ -566,7 +566,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginAsync
 
-// @f4 0x142572ae0
+// @f4 0x142572ae0  bsplatform/BSBethesdaPlatform.cpp:435
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_LoginSteamAsync {
 #define _VARIADIC_MAX 10
@@ -609,7 +609,7 @@ uint64_t Platform::LoginSteamAsync(void* apAppTicket, uint64_t auiTicketSize, Fn
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginSteamAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142572c00
+// @f4 0x142572c00  bsplatform/BSBethesdaPlatform.cpp:482
 namespace ns_BSPlatform_BSBethesdaPlatform_LoginPS4Async {
 // src: PDB 1.10.155
 
@@ -651,7 +651,7 @@ uint64_t BSBethesdaPlatform::LoginPS4Async(std::function<void(BNetResult, uint64
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginPS4Async
 
-// @f4 0x142572d00
+// @f4 0x142572d00  bsplatform/BSBethesdaPlatform.cpp:529
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_LoginXboxOneAsync {
 #define _VARIADIC_MAX 10
@@ -694,7 +694,7 @@ uint64_t Platform::LoginXboxOneAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LoginXboxOneAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142572dd0
+// @f4 0x142572dd0  bsplatform/BSBethesdaPlatform.cpp:548
 namespace ns_BSPlatform_BSBethesdaPlatform_Logout {
 struct BSBethesdaPlatform
 {
@@ -722,7 +722,7 @@ extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSBethesdaPlatform* self
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_Logout
 
-// @f4 0x142572e00
+// @f4 0x142572e00  bsplatform/BSBethesdaPlatform.cpp:575
 namespace ns_BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn {
 extern const char str_empty;
 extern const char* bnet_CountryEnumToString(uint32_t id);
@@ -751,7 +751,7 @@ bool BSBethesdaPlatform::GetDefaultNewsOptIn()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn
 
-// @f4 0x142572f40
+// @f4 0x142572f40  bsplatform/BSBethesdaPlatform.cpp:680
 namespace ns_BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync {
 namespace BSPlatform
 {
@@ -789,7 +789,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync
 
-// @f4 0x142573050
+// @f4 0x142573050  bsplatform/BSBethesdaPlatform.cpp:727
 namespace ns_BSPlatform_BSBethesdaPlatform_IsAccountLinkableAsync {
 
 
@@ -841,7 +841,7 @@ unsigned __int64 BSBethesdaPlatform::IsAccountLinkableAsync(std::function<void(B
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_IsAccountLinkableAsync
 
-// @f4 0x142573150
+// @f4 0x142573150  bsplatform/BSBethesdaPlatform.cpp:778
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_LinkSteamAsync {
 #define _VARIADIC_MAX 10
@@ -884,7 +884,7 @@ uint64_t Platform::LinkSteamAsync(void* apAppTicket, uint64_t auiTicketSize, Fn_
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LinkSteamAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573270
+// @f4 0x142573270  bsplatform/BSBethesdaPlatform.cpp:825
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_LinkPS4Async {
 #define _VARIADIC_MAX 10
@@ -927,7 +927,7 @@ uint64_t Platform::LinkPS4Async(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LinkPS4Async
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573370
+// @f4 0x142573370  bsplatform/BSBethesdaPlatform.cpp:872
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_LinkXboxOneAsync {
 #define _VARIADIC_MAX 10
@@ -970,7 +970,7 @@ uint64_t Platform::LinkXboxOneAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LinkXboxOneAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573470
+// @f4 0x142573470  bsplatform/BSBethesdaPlatform.cpp:921
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkSteamAsync {
 #define _VARIADIC_MAX 10
@@ -1013,7 +1013,7 @@ uint64_t Platform::UnlinkSteamAsync(const void* apPassword, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkSteamAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573580
+// @f4 0x142573580  bsplatform/BSBethesdaPlatform.cpp:970
 namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkPS4Async {
 namespace BSPlatform {
 
@@ -1050,7 +1050,7 @@ unsigned long long BSPlatform::BSBethesdaPlatform::UnlinkPS4Async(char const* ap
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkPS4Async
 
-// @f4 0x142573690
+// @f4 0x142573690  bsplatform/BSBethesdaPlatform.cpp:1019
 namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkXboxOneAsync {
 namespace BSPlatform
 {
@@ -1086,7 +1086,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkXboxOneAsync
 
-// @f4 0x1425737a0
+// @f4 0x1425737a0  bsplatform/BSBethesdaPlatform.cpp:1068
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_VerifyLinkAsync {
 #define _VARIADIC_MAX 10
@@ -1129,7 +1129,7 @@ uint64_t Platform::VerifyLinkAsync(int32_t aePlatform, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_VerifyLinkAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425738a0
+// @f4 0x1425738a0  bsplatform/BSBethesdaPlatform.cpp:1115
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_RequestCodeAsync {
 #define _VARIADIC_MAX 10
@@ -1180,7 +1180,7 @@ unsigned __int64 BSBethesdaPlatform::RequestCodeAsync(std::function<void(BNetRes
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RequestCodeAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425739a0
+// @f4 0x1425739a0  bsplatform/BSBethesdaPlatform.cpp:1164
 namespace ns_BSPlatform_BSBethesdaPlatform_VerifyCodeAsync {
 
 
@@ -1221,7 +1221,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_VerifyCodeAsync
 
-// @f4 0x142573ab0
+// @f4 0x142573ab0  bsplatform/BSBethesdaPlatform.cpp:1214
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetLegalDocumentsListAsync {
 enum BNetResult {};
@@ -1265,7 +1265,7 @@ uint64_t Platform::GetLegalDocumentsListAsync(bool abDownloadContent, Fn_t aCall
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetLegalDocumentsListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573bc0
+// @f4 0x142573bc0  bsplatform/BSBethesdaPlatform.cpp:1262
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetUnacceptedLegalDocumentsListAsync {
 enum BNetResult {};
@@ -1309,7 +1309,7 @@ uint64_t Platform::GetUnacceptedLegalDocumentsListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetUnacceptedLegalDocumentsListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573cc0
+// @f4 0x142573cc0  bsplatform/BSBethesdaPlatform.cpp:1311
 namespace ns_BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync {
 // src: PC_PDB_2019 0x142573cc0
 namespace BSPlatform
@@ -1344,7 +1344,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync
 
-// @f4 0x142573dc0
+// @f4 0x142573dc0  bsplatform/BSBethesdaPlatform.cpp:1359
 namespace ns_BSPlatform_BSBethesdaPlatform_GetEntitlementsListAsync {
 template <class T, class A> class BSTArray;
 
@@ -1384,7 +1384,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetEntitlementsListAsync
 
-// @f4 0x142573ec0
+// @f4 0x142573ec0  bsplatform/BSBethesdaPlatform.cpp:1409
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_CreateUGCAsync {
 enum BNetResult {};
@@ -1428,7 +1428,7 @@ uint64_t Platform::CreateUGCAsync(const void* arContent, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_CreateUGCAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142573fd0
+// @f4 0x142573fd0  bsplatform/BSBethesdaPlatform.cpp:1458
 namespace ns_BSPlatform_BSBethesdaPlatform_UpdateUGCAsync {
 // src: PC_PDB_2019 0x142573fd0
 
@@ -1505,7 +1505,7 @@ unsigned __int64 BSBethesdaPlatform::UpdateUGCAsync(const BSUserContent& arConte
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UpdateUGCAsync
 
-// @f4 0x1425740e0
+// @f4 0x1425740e0  bsplatform/BSBethesdaPlatform.cpp:1508
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetUGCAsync {
 enum BNetResult {};
@@ -1549,7 +1549,7 @@ uint64_t Platform::GetUGCAsync(const void* apContentId, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetUGCAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425741f0
+// @f4 0x1425741f0  bsplatform/BSBethesdaPlatform.cpp:1557
 namespace ns_BSPlatform_BSBethesdaPlatform_DeleteUGCAsync {
 namespace BSPlatform
 {
@@ -1585,7 +1585,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteUGCAsync
 
-// @f4 0x142574300
+// @f4 0x142574300  bsplatform/BSBethesdaPlatform.cpp:1767
 namespace ns_BSPlatform_BSBethesdaPlatform_SubscribeAsync {
 namespace BSPlatform
 {
@@ -1621,7 +1621,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SubscribeAsync
 
-// @f4 0x142574410
+// @f4 0x142574410  bsplatform/BSBethesdaPlatform.cpp:1816
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_UnsubscribeAsync {
 #define _VARIADIC_MAX 10
@@ -1664,7 +1664,7 @@ uint64_t Platform::UnsubscribeAsync(const void* apContentId, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnsubscribeAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574520
+// @f4 0x142574520  bsplatform/BSBethesdaPlatform.cpp:1865
 namespace ns_BSPlatform_BSBethesdaPlatform_FollowAsync {
 namespace BSPlatform
 {
@@ -1700,7 +1700,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_FollowAsync
 
-// @f4 0x142574630
+// @f4 0x142574630  bsplatform/BSBethesdaPlatform.cpp:1914
 namespace ns_BSPlatform_BSBethesdaPlatform_UnfollowAsync {
 
 
@@ -1751,7 +1751,7 @@ unsigned __int64 BSBethesdaPlatform::UnfollowAsync(const char* apContentId, std:
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UnfollowAsync
 
-// @f4 0x142574740
+// @f4 0x142574740  bsplatform/BSBethesdaPlatform.cpp:1965
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_RateContentAsync {
 #define _VARIADIC_MAX 10
@@ -1794,7 +1794,7 @@ uint64_t Platform::RateContentAsync(const char* apContentId, int32_t aiRating, F
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RateContentAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574860
+// @f4 0x142574860  bsplatform/BSBethesdaPlatform.cpp:2018
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_FlagContentAsync {
 #define _VARIADIC_MAX 10
@@ -1837,7 +1837,7 @@ uint64_t Platform::FlagContentAsync(const char* apContentId, int32_t aeAbuseType
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_FlagContentAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574990
+// @f4 0x142574990  bsplatform/BSBethesdaPlatform.cpp:2066
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredContentListAsync {
 enum BNetResult {};
@@ -1881,7 +1881,7 @@ uint64_t Platform::GetAuthoredContentListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredContentListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574a90
+// @f4 0x142574a90  bsplatform/BSBethesdaPlatform.cpp:2114
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetSubscribedContentListAsync {
 enum BNetResult {};
@@ -1925,7 +1925,7 @@ uint64_t Platform::GetSubscribedContentListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetSubscribedContentListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574b90
+// @f4 0x142574b90  bsplatform/BSBethesdaPlatform.cpp:2162
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetFollowedContentListAsync {
 enum BNetResult {};
@@ -1969,7 +1969,7 @@ uint64_t Platform::GetFollowedContentListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetFollowedContentListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574c90
+// @f4 0x142574c90  bsplatform/BSBethesdaPlatform.cpp:2210
 namespace ns_BSPlatform_BSBethesdaPlatform_GetFeaturedContentListAsync {
 // src: PC_PDB_2019 0x142574c90
 // unsigned __int64 BSPlatform::BSBethesdaPlatform::GetFeaturedContentListAsync(std::function<...> aCallback):
@@ -2025,7 +2025,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetFeaturedContentListAsync
 
-// @f4 0x142574d90
+// @f4 0x142574d90  bsplatform/BSBethesdaPlatform.cpp:2260
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_SearchContentAsync {
 enum BNetResult {};
@@ -2069,7 +2069,7 @@ uint64_t Platform::SearchContentAsync(const void* arSearchParams, Fn_t aCallback
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SearchContentAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574e70
+// @f4 0x142574e70  bsplatform/BSBethesdaPlatform.cpp:2281
 struct BSPlatform_BSBethesdaPlatform_GetCategoriesList_Part;
 int32_t BSPlatform_BSModsManager_GetCategoriesList(BSPlatform_BSBethesdaPlatform_GetCategoriesList_Part* part);
 
@@ -2095,7 +2095,7 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCategoriesList_Object::BSPlatform_BSBet
     return 5;
 }
 
-// @f4 0x142574ea0
+// @f4 0x142574ea0  bsplatform/BSBethesdaPlatform.cpp:2309
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCategoriesListAsync {
 enum BNetResult {};
@@ -2139,7 +2139,7 @@ uint64_t Platform::GetCategoriesListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCategoriesListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142574ff0
+// @f4 0x142574ff0  bsplatform/BSBethesdaPlatform.cpp:2404
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetBlacklistAsync {
 enum BNetResult {};
@@ -2183,7 +2183,7 @@ uint64_t Platform::GetBlacklistAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBlacklistAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425750c0
+// @f4 0x1425750c0  bsplatform/BSBethesdaPlatform.cpp:2425
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreation {
 extern int BSPlatform_BSCreationClubManager_GetCreation(void* object);
 
@@ -2209,7 +2209,7 @@ int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetCreation()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreation
 
-// @f4 0x1425750f0
+// @f4 0x1425750f0  bsplatform/BSBethesdaPlatform.cpp:2454
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationAsync {
 // BSPlatform::BSBethesdaPlatform::GetCreationAsync
 // src: PDB 1.10.155 (name only; the body is reconstructed from the listing)
@@ -2254,7 +2254,7 @@ uint64_t BSBethesdaPlatform::GetCreationAsync(
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationAsync
 
-// @f4 0x142575200
+// @f4 0x142575200  bsplatform/BSBethesdaPlatform.cpp:2503
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_PurchaseCreationAsync {
 #define _VARIADIC_MAX 10
@@ -2297,7 +2297,7 @@ uint64_t Platform::PurchaseCreationAsync(const void* arCreation, Fn_t aCallback)
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_PurchaseCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575310
+// @f4 0x142575310  bsplatform/BSBethesdaPlatform.cpp:2551
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync {
 enum BNetResult {};
@@ -2341,7 +2341,7 @@ uint64_t Platform::GetWalletBalanceAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575410
+// @f4 0x142575410  bsplatform/BSBethesdaPlatform.cpp:2598
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_RefreshBNetEntitlementsAsync {
 #define _VARIADIC_MAX 10
@@ -2384,7 +2384,7 @@ uint64_t Platform::RefreshBNetEntitlementsAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RefreshBNetEntitlementsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575510
+// @f4 0x142575510  bsplatform/BSBethesdaPlatform.cpp:2651
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_RefreshFirstPartyEntitlementsAsync {
 #define _VARIADIC_MAX 10
@@ -2427,7 +2427,7 @@ uint64_t Platform::RefreshFirstPartyEntitlementsAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RefreshFirstPartyEntitlementsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575610
+// @f4 0x142575610  bsplatform/BSBethesdaPlatform.cpp:2708
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_RefreshSteamEntitlementsAsync {
 #define _VARIADIC_MAX 10
@@ -2470,7 +2470,7 @@ uint64_t Platform::RefreshSteamEntitlementsAsync(void* apAppTicket, uint64_t aui
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_RefreshSteamEntitlementsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575730
+// @f4 0x142575730  bsplatform/BSBethesdaPlatform.cpp:2758
 namespace ns_BSPlatform_BSBethesdaPlatform_GetPurchasedCreationsListAsync {
 template <class T, class Allocator>
 class BSTArray;
@@ -2517,7 +2517,7 @@ unsigned __int64 BSBethesdaPlatform::GetPurchasedCreationsListAsync(const BSSear
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetPurchasedCreationsListAsync
 
-// @f4 0x142575840
+// @f4 0x142575840  bsplatform/BSBethesdaPlatform.cpp:2806
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetFeaturedCreationsListAsync {
 enum BNetResult {};
@@ -2561,7 +2561,7 @@ uint64_t Platform::GetFeaturedCreationsListAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetFeaturedCreationsListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575940
+// @f4 0x142575940  bsplatform/BSBethesdaPlatform.cpp:2856
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_SearchCreationsAsync {
 enum BNetResult {};
@@ -2605,7 +2605,7 @@ uint64_t Platform::SearchCreationsAsync(const void* arSearchParams, Fn_t aCallba
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SearchCreationsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575a50
+// @f4 0x142575a50  bsplatform/BSBethesdaPlatform.cpp:2905
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListAsync {
 // src: PC_PDB_2019 0x142575a50
 
@@ -2683,7 +2683,7 @@ unsigned __int64 BSPlatform::BSBethesdaPlatform::GetCreationClubCategoriesListAs
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListAsync
 
-// @f4 0x142575b40
+// @f4 0x142575b40  bsplatform/BSBethesdaPlatform.cpp:2944
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached {
 struct BSBethesdaPlatform
 {
@@ -2711,7 +2711,7 @@ extern "C" uint32_t BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListC
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached
 
-// @f4 0x142575b70
+// @f4 0x142575b70  bsplatform/BSBethesdaPlatform.cpp:2973
 struct BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Part;
 int32_t BSPlatform_BSCreationClubManager_GetCreationsListFromVccsEntitlements(BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Part* part);
 
@@ -2737,7 +2737,7 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Objec
     return 5;
 }
 
-// @f4 0x142575ba0
+// @f4 0x142575ba0  bsplatform/BSBethesdaPlatform.cpp:3002
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlementsAsync {
 template <class T, class Allocator> class BSTArray;
 
@@ -2776,7 +2776,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlementsAsync
 
-// @f4 0x142575cb0
+// @f4 0x142575cb0  bsplatform/BSBethesdaPlatform.cpp:3052
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetVccsCatalogItemEntitlementListAsync {
 enum BNetResult {};
@@ -2820,7 +2820,7 @@ uint64_t Platform::GetVccsCatalogItemEntitlementListAsync(const void* apCatalogI
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetVccsCatalogItemEntitlementListAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575dc0
+// @f4 0x142575dc0  bsplatform/BSBethesdaPlatform.cpp:3102
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetBundleChildCreationsAsync {
 enum BNetResult {};
@@ -2864,7 +2864,7 @@ uint64_t Platform::GetBundleChildCreationsAsync(const void* apCatalogItemId, Fn_
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBundleChildCreationsAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575ed0
+// @f4 0x142575ed0  bsplatform/BSBethesdaPlatform.cpp:3152
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_CreateCreationAsync {
 enum BNetResult {};
@@ -2908,7 +2908,7 @@ uint64_t Platform::CreateCreationAsync(const void* arCreation, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_CreateCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142575fe0
+// @f4 0x142575fe0  bsplatform/BSBethesdaPlatform.cpp:3201
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_UpdateCreationAsync {
 #define _VARIADIC_MAX 10
@@ -2951,7 +2951,7 @@ uint64_t Platform::UpdateCreationAsync(const void* arCreation, Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UpdateCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425760f0
+// @f4 0x1425760f0  bsplatform/BSBethesdaPlatform.cpp:3250
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_DeleteCreationAsync {
 #define _VARIADIC_MAX 10
@@ -2994,7 +2994,7 @@ uint64_t Platform::DeleteCreationAsync(const void* apContentId, Fn_t aCallback) 
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142576200
+// @f4 0x142576200  bsplatform/BSBethesdaPlatform.cpp:3298
 namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredCreationsListAsync {
 
 
@@ -3047,7 +3047,7 @@ unsigned __int64 BSBethesdaPlatform::GetAuthoredCreationsListAsync(std::function
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredCreationsListAsync
 
-// @f4 0x1425762d0
+// @f4 0x1425762d0  bsplatform/BSBethesdaPlatform.cpp:1578
 namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3098,7 +3098,7 @@ BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_UploadBinaryData(BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData
 
-// @f4 0x142576350
+// @f4 0x142576350  bsplatform/BSBethesdaPlatform.cpp:1608
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryDataAsync {
 #define _VARIADIC_MAX 10
@@ -3141,7 +3141,7 @@ uint64_t Platform::UploadBinaryDataAsync(const char* apContentId, BinPtr aupSour
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryDataAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142576490
+// @f4 0x142576490  bsplatform/BSBethesdaPlatform.cpp:1665
 namespace ns_BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync {
 namespace BSPlatform {
 
@@ -3182,7 +3182,7 @@ unsigned __int64 BSPlatform::BSBethesdaPlatform::DownloadBinaryDataAsync(
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync
 
-// @f4 0x1425765d0
+// @f4 0x1425765d0  bsplatform/BSBethesdaPlatform.cpp:1718
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_DownloadImageAsync {
 #define _VARIADIC_MAX 10
@@ -3225,7 +3225,7 @@ uint64_t Platform::DownloadImageAsync(const char* apImageURL, void* apImageBuffe
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DownloadImageAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142576700
+// @f4 0x142576700  bsplatform/BSBethesdaPlatform.cpp:3346
 namespace ns_BSPlatform_BSBethesdaPlatform_GetMOTDAsync {
 // src: PC_PDB_2019 0x142576700
 // unsigned __int64 BSPlatform::BSBethesdaPlatform::GetMOTDAsync(std::function<...> aCallback):
@@ -3274,7 +3274,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetMOTDAsync
 
-// @f4 0x142576830
+// @f4 0x142576830  bsplatform/BSBethesdaPlatform.cpp:3422
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync {
 enum BNetResult {};
@@ -3318,7 +3318,7 @@ uint64_t Platform::GetExternalServerStatusAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x142576a50
+// @f4 0x142576a50  bsplatform/BSBethesdaPlatform.cpp:3648
 namespace ns_BSPlatform_BSBethesdaPlatform_CancelRequest {
 extern "C" {
     extern char str_User_Cancelled[];
@@ -3364,7 +3364,7 @@ void BSBethesdaPlatform::CancelRequest(uint64_t auiRequestId) {
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_CancelRequest
 
-// @f4 0x142576b30
+// @f4 0x142576b30  bsplatform/BSBethesdaPlatform.cpp:3760
 namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest {
 // src: PC_PDB_2019, platform singleton base in the class layout.
 
@@ -3437,7 +3437,7 @@ bool BSPlatform::BSBethesdaPlatform::DeleteRequest(unsigned __int64 auiRequestId
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest
 
-// @f4 0x142576c10
+// @f4 0x142576c10  bsplatform/BSBethesdaPlatform.cpp:3782
 namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn {
 extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs;
 void* BSPlatform_LogLocalOnlyMessage(void*);
@@ -3447,7 +3447,7 @@ void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn
 
-// @f4 0x142576c30
+// @f4 0x142576c30  bsplatform/BSBethesdaPlatform.cpp:3794
 extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs_2;
 void* BSPlatform_LogLocalOnlyMessage(void*);
 
@@ -3455,7 +3455,7 @@ void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
     return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs_2);
 }
 
-// @f4 0x142576c50
+// @f4 0x142576c50  bsplatform/BSBethesdaPlatform.cpp:3812
 namespace ns_BSPlatform_BSBethesdaPlatform_HandleAppConstrained {
 extern "C" void BSPlatform_LogLocalOnlyMessage(void* self);
 extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(void* self, uint8_t flag);
@@ -3469,7 +3469,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_HandleAppConstrained(void* self, b
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleAppConstrained
 
-// @f4 0x142576c90
+// @f4 0x142576c90  bsplatform/BSBethesdaPlatform.cpp:3823
 namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent {
 struct BSBethesdaPlatform;
 
@@ -3488,7 +3488,7 @@ void BSBethesdaPlatform::SubmitBizIntClientTrackingEvent()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent
 
-// @f4 0x142576cb0
+// @f4 0x142576cb0  bsplatform/BSBethesdaPlatform.cpp:3468
 namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet {
 namespace BSPlatform
 {
@@ -3541,7 +3541,7 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
 
-// @f4 0x142576d70
+// @f4 0x142576d70  bsplatform/BSBethesdaPlatform.cpp:3498
 void BSPlatform_GetBNetResultString();
 
 void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
@@ -3550,7 +3550,7 @@ void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
     return;
 }
 
-// @f4 0x142576d80
+// @f4 0x142576d80  bsplatform/BSBethesdaPlatform.cpp:3508
 void BSPlatform_GetBNetResultUserMessage();
 
 void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
@@ -3559,7 +3559,7 @@ void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
     return;
 }
 
-// @f4 0x142576d90
+// @f4 0x142576d90  bsplatform/BSBethesdaPlatform.cpp:3539
 namespace ns_BSPlatform_BSBethesdaPlatform_SetCountryCode {
 extern "C" {
 __declspec(dllimport) long __stdcall GetUserGeoID(unsigned long GeoClass);
@@ -3633,7 +3633,7 @@ void BSBethesdaPlatform::SetCountryCode(const char* apCountryCode)
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SetCountryCode
 
-// @f4 0x142576ef0
+// @f4 0x142576ef0  bsplatform/BSBethesdaPlatform.cpp:3598
 namespace ns_BSPlatform_BSBethesdaPlatform_SetLanguageCode {
 
 template <class T, int32_t N, class Policy>
@@ -3685,7 +3685,7 @@ void BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_SetLanguageCode(const cha
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_SetLanguageCode
 
-// @f4 0x142576fb0
+// @f4 0x142576fb0  bsplatform/BSBethesdaPlatform.cpp:3671
 namespace ns_BSPlatform_BSBethesdaPlatform_AddRequest {
 struct BSCriticalSection {
     CRITICAL_SECTION cs;

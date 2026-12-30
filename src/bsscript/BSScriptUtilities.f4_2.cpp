@@ -17,7 +17,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14270e710
+// @f4 0x14270e710  bsscript/BSScriptUtilities.cpp:406
 namespace ns_BSScript_Internal_WritableStringTable_AddToStringTable {
 // BSScript::Internal::WritableStringTable::AddToStringTable (0x14270e710): gives a string an index in the table the
 // first time it is written.
@@ -475,7 +475,7 @@ BSTScatterTableDefaultKVStorage<BSFixedString, SaveTypeInfoPtr>::~BSTScatterTabl
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_ReadableTypeTable
 
-// @f4 0x142715460
+// @f4 0x142715460  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_ReadableTypeTable {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
@@ -661,7 +661,7 @@ ReadableTypeTable::SaveTypeInfo::~SaveTypeInfo()
 }   // namespace BSScript
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_dtor
 
-// @f4 0x1427159f0
+// @f4 0x1427159f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_ReadableTypeTable {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
@@ -795,7 +795,7 @@ void* BSScript_Internal_ReadableTypeTable_SaveTypeInfo_scalar_deleting_dtor(Save
 }
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_scalar_deleting_dtor
 
-// @f4 0x1427174d0
+// @f4 0x1427174d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_ReadableTypeTable {
 // src: PC_PDB_2019 0x1427174d0
 // static void BSTSmartPointerIntrusiveRefCount<BSScript::Internal::ReadableTypeTable::SaveTypeInfo>::Release(SaveTypeInfo*)

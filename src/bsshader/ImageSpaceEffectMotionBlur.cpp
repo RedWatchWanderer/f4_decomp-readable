@@ -1,7 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectMotionBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142871590
+// @f4 0x142871590  bsshader/ImageSpaceEffectMotionBlur.cpp:17
 namespace ns_ImageSpaceEffectMotionBlur_ctor {
 struct ImageSpaceEffectMotionBlur;
 
@@ -25,7 +25,7 @@ ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur_ctor(ImageSpaceEffectMoti
 }
 }   // namespace ns_ImageSpaceEffectMotionBlur_ctor
 
-// @f4 0x1428715d0
+// @f4 0x1428715d0  bsshader/ImageSpaceEffectMotionBlur.cpp:24
 namespace ns_ImageSpaceEffectMotionBlur_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -80,7 +80,7 @@ void DestroyImageSpaceEffectMotionBlur(ImageSpaceEffectMotionBlur_Object* effect
 }
 }   // namespace ns_ImageSpaceEffectMotionBlur_dtor
 
-// @f4 0x142871820
+// @f4 0x142871820  bsshader/ImageSpaceEffectMotionBlur.cpp:58
 namespace ns_ImageSpaceEffectMotionBlur_UpdateParams {
 struct ImageSpaceEffectMotionBlur;
 struct Object2;
@@ -123,7 +123,7 @@ bool ImageSpaceEffectMotionBlur_UpdateParams(ImageSpaceEffectMotionBlur* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectMotionBlur_UpdateParams
 
-// @f4 0x142871910
+// @f4 0x142871910  bsshader/ImageSpaceEffectMotionBlur.cpp:86
 namespace ns_ImageSpaceEffectMotionBlur_IsActive {
 extern bool bMBEnable_uValue_str;
 struct ImageSpaceEffectMotionBlur {

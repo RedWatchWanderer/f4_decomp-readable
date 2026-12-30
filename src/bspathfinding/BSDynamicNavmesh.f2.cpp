@@ -17,7 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x1424d8b40
+// @f4 0x1424d8b40  bspathfinding/BSDynamicNavmesh.cpp:2558
 namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange {
 template <class T> inline T NiMin(T a, T b) { return a < b ? a : b; }
 template <class T> inline T NiMax(T a, T b) { return a > b ? a : b; }
@@ -79,7 +79,7 @@ bool DynamicNavmesh::UpdateNavmeshZBoundsForXYRange(const BSTSmartPointer<NavMes
 }
 }   // namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange
 
-// @f4 0x1424e0880
+// @f4 0x1424e0880  bspathfinding/BSDynamicNavmesh.cpp:1234
 namespace ns_DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight {
 
 // src: PC_PDB_2019 (class and member names)
@@ -126,7 +126,7 @@ float NavmeshInjection::GetMinHeight() const
 }
 }   // namespace ns_DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight
 
-// @f4 0x1424e08e0
+// @f4 0x1424e08e0  bspathfinding/BSDynamicNavmesh.cpp:1443
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -240,7 +240,7 @@ bool AreEdgesConnectable(const BSFastNavmeshEdgeHandle& arEdgeA, const BSFastNav
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424e0ea0
+// @f4 0x1424e0ea0  bspathfinding/BSDynamicNavmesh.cpp:1721
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -373,7 +373,7 @@ float ValidPortalLink::CalculateScore()
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424e4db0
+// @f4 0x1424e4db0  bspathfinding/BSDynamicNavmesh.cpp:567
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS
 

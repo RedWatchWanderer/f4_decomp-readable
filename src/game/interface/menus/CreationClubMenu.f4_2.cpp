@@ -7,7 +7,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140b4f1e0
+// @f4 0x140b4f1e0  game/interface/menus/CreationClubMenu.cpp:1684
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_CreateQuickAccount {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -320,7 +320,7 @@ void CreationClub::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, b
 }   // namespace ns_CreationClub_CreateQuickAccount
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b510f0
+// @f4 0x140b510f0  game/interface/menus/CreationClubMenu.cpp:3286
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_InstallCreation_NoUpdate {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -696,7 +696,7 @@ bool CreationClub::InstallCreation_NoUpdate(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_CreationClub_InstallCreation_NoUpdate
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b5a580
+// @f4 0x140b5a580  game/interface/menus/CreationClubMenu.cpp:612
 namespace ns_CreationClub_CategorySearchRequest_ctor {
 // src: PC_PDB_2019 0x140b5a580
 // Game/Interface/Menus/CreationClubMenu.cpp
@@ -773,7 +773,7 @@ namespace CreationClub
 }
 }   // namespace ns_CreationClub_CategorySearchRequest_ctor
 
-// @f4 0x140b5a600
+// @f4 0x140b5a600  game/interface/menus/CreationClubMenu.cpp:594
 namespace ns_CreationClub_CreationListRequest_ctor {
 // src: PC_PDB_2019 0x140b5a600
 // Game/Interface/Menus/CreationClubMenu.cpp

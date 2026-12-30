@@ -9,7 +9,7 @@
 #include "types/QueuedChildren.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141713200
+// @f4 0x141713200  bsanimation/BSSubBehaviorGraphSingleton.cpp:84
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS   // the game's own BSTArrayBase and BSTArrayHeapAllocator constructors
 

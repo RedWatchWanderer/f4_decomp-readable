@@ -14,7 +14,7 @@
 #include "types/PipboyCommandResult.h"
 #include "types/PipboyCommand.h"
 
-// @f4 0x1409f7e40
+// @f4 0x1409f7e40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DropItemCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -34,7 +34,7 @@ bool DropItemCommand_lambda_3917b636_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_DropItemCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409f7e90
+// @f4 0x1409f7e90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DropItemCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -61,7 +61,7 @@ bool DropItemCommand_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_DropItemCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409f7ee0
+// @f4 0x1409f7ee0  game/interface/companionapp/commands/DropItemCommand.cpp:32
 namespace ns_DropItemCommand_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -104,7 +104,7 @@ DropItemCommand::DropItemCommand() : target(0), slot(0)
 }
 }   // namespace ns_DropItemCommand_ctor
 
-// @f4 0x1409f7f30
+// @f4 0x1409f7f30  game/interface/companionapp/commands/DropItemCommand.cpp:38
 namespace ns_DropItemCommand_Init {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -170,7 +170,7 @@ void DropItemCommand::Init(Json::Value& arParams)
 }
 }   // namespace ns_DropItemCommand_Init
 
-// @f4 0x1409f8070
+// @f4 0x1409f8070  game/interface/companionapp/commands/DropItemCommand.cpp:53
 namespace ns_DropItemCommand_DoValidate {
 struct LocalMemoryManager;
 extern LocalMemoryManager MemoryManager_Instance_cbuffer;
@@ -224,7 +224,7 @@ void* DropItemCommand_DoValidate(DropItemCommand* request)
 }
 }   // namespace ns_DropItemCommand_DoValidate
 
-// @f4 0x1409f8140
+// @f4 0x1409f8140  game/interface/companionapp/commands/DropItemCommand.cpp:63
 namespace ns_DropItemCommand_DoExecute {
 struct DropItemCommand;
 
@@ -262,7 +262,7 @@ void DropItemCommand_DoExecute(DropItemCommand* apThis)
 }
 }   // namespace ns_DropItemCommand_DoExecute
 
-// @f4 0x1409f81d0
+// @f4 0x1409f81d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DropItemCommand_lambda_8ab60873_operator_call {
 class RegistryItem;
 
@@ -282,7 +282,7 @@ bool DropItemCommand_lambda_8ab60873_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_DropItemCommand_lambda_8ab60873_operator_call
 
-// @f4 0x1409f8250
+// @f4 0x1409f8250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DropItemCommand_lambda_fc25a7d9_operator_call {
 class RegistryItem;
 
@@ -302,7 +302,7 @@ bool DropItemCommand_lambda_fc25a7d9_operator_call(const RegistryKey* key, Regis
 }
 }   // namespace ns_DropItemCommand_lambda_fc25a7d9_operator_call
 
-// @f4 0x1409f82e0
+// @f4 0x1409f82e0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -313,7 +313,7 @@ bool DropItemCommand_lambda_2a03b3ae_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1409f8300
+// @f4 0x1409f8300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DropItemCommand_lambda_2a03b3ae_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -325,7 +325,7 @@ bool DropItemCommand_lambda_2a03b3ae_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_DropItemCommand_lambda_2a03b3ae_helper_func_cdecl
 
-// @f4 0x1409f8350
+// @f4 0x1409f8350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DropItemCommand_lambda_686f5cde_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -352,7 +352,7 @@ bool DropItemCommand_lambda_686f5cde_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_DropItemCommand_lambda_686f5cde_operator_call
 
-// @f4 0x1409f83a0
+// @f4 0x1409f83a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DropItemCommand_lambda_686f5cde_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -456,7 +456,7 @@ DropItemCommand* DropItemCommand_scalar_deleting_dtor(DropItemCommand* apArg1, i
 }
 }   // namespace ns_DropItemCommand_scalar_deleting_dtor
 
-// @f4 0x142a75d90
+// @f4 0x142a75d90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand();
@@ -476,7 +476,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropIt
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand
 
-// @f4 0x142a75dc0
+// @f4 0x142a75dc0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -485,7 +485,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a75dd0
+// @f4 0x142a75dd0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -499,7 +499,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a75e20
+// @f4 0x142a75e20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand;
@@ -510,7 +510,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemComma
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand
 
-// @f4 0x142a75e30
+// @f4 0x142a75e30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand;
@@ -521,7 +521,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemComman
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand
 
-// @f4 0x142a75e40
+// @f4 0x142a75e40  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand;
 
@@ -530,7 +530,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand);
 }
 
-// @f4 0x142a75e50
+// @f4 0x142a75e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DropItemCommand {
 extern float DEG_1_DropItemCommand;
 extern float real_41700000;
@@ -542,7 +542,7 @@ void init_DEG_15_DropItemCommand()
 }
 }   // namespace ns_init_DEG_15_DropItemCommand
 
-// @f4 0x142a75e70
+// @f4 0x142a75e70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DropItemCommand {
 extern float DEG_TO_RAD_DropItemCommand;
 extern float DEG_1_DropItemCommand;
@@ -553,7 +553,7 @@ void init_DEG_1_DropItemCommand()
 }
 }   // namespace ns_init_DEG_1_DropItemCommand
 
-// @f4 0x142a75e90
+// @f4 0x142a75e90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DropItemCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -562,7 +562,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DropItemCommand, 0);
 }
 
-// @f4 0x142a75ea0
+// @f4 0x142a75ea0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_DropItemCommand;
 extern float fBS2HkScaleSC_DropItemCommand;
 
@@ -572,7 +572,7 @@ float init_bhkConvert_fBS2HkScaleSC_DropItemCommand()
     return 1.0f / fHk2BSScaleSC_DropItemCommand;
 }
 
-// @f4 0x142a75ec0
+// @f4 0x142a75ec0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DropItemCommand {
 extern float DEG_15_DropItemCommand;
 extern float fMaxAngleToConsiderForwardC_DropItemCommand;
@@ -583,7 +583,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DropItemCommand()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DropItemCommand
 
-// @f4 0x142a75ee0
+// @f4 0x142a75ee0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DropItemCommand {
 extern float DEG_1_DropItemCommand;
 extern float fSmallAngleS_DropItemCommand;
@@ -594,7 +594,7 @@ void init_Movement_Constants_fSmallAngleS_DropItemCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DropItemCommand
 
-// @f4 0x142a75f00
+// @f4 0x142a75f00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DropItemCommand {
 extern float DEG_1_DropItemCommand;
 extern float fSmallAngleSpeedS_DropItemCommand;
@@ -605,7 +605,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DropItemCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DropItemCommand
 
-// @f4 0x142a75f20
+// @f4 0x142a75f20  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_DropItemCommand;
 extern float vBS2HkScaleSC_DropItemCommand;
 extern float vBS2HkScaleSC_m128_f32_1_DropItemCommand;
@@ -618,7 +618,7 @@ void init_bhkConvert_vBS2HkScaleSC_DropItemCommand()
 	vBS2HkScaleSC_m128_f32_2_DropItemCommand = fBS2HkScaleSC_DropItemCommand;
 }
 
-// @f4 0x142a75f50
+// @f4 0x142a75f50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DropItemCommand {
 extern float fHk2BSScaleSC_DropItemCommand;
 extern float vHk2BSScaleSC_DropItemCommand;

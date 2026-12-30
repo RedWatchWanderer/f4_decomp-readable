@@ -11,7 +11,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x141788830
+// @f4 0x141788830  Havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpSignedDistanceFieldCollisionDetector.cpp:110
 namespace ns_hknpCachedVertexReader_consumeRemaining {
 // src: PC_PDB_2019 (class name)
 class hkBlockStreamBase {
@@ -184,7 +184,7 @@ void hknpCachedVertexReader::consumeRemaining(const hknpSimulationThreadContext&
 }
 }   // namespace ns_hknpCachedVertexReader_consumeRemaining
 
-// @f4 0x141788aa0
+// @f4 0x141788aa0  Havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpSignedDistanceFieldCollisionDetector.cpp:47
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCachedVertexReader_readContactPointCache {
 // src: PC_PDB_2019 0x141788aa0 hknpCachedVertexReader::readContactPointCache
@@ -676,7 +676,7 @@ void hknpCachedVertexReader::readContactPointCache(
 }   // namespace ns_hknpCachedVertexReader_readContactPointCache
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141788d70
+// @f4 0x141788d70  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:201
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpManifoldCollisionCache_setNumContactPoints {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

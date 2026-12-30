@@ -34,7 +34,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatCoverSegment.h"
 
-// @f4 0x1410090e0
+// @f4 0x1410090e0  game/ai/combat/CombatCoverUtilities.cpp:530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -377,7 +377,7 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14100c530
+// @f4 0x14100c530  game/ai/combat/CombatCoverUtilities.cpp:1468
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -672,7 +672,7 @@ CombatCoverLocation* CombatCoverUtilities::CheckCoverLocation(const CombatCoverE
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14100cc40
+// @f4 0x14100cc40  game/ai/combat/CombatCoverUtilities.cpp:2301
 namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatCoverEdge {
 static inline float AbsFloat(float fVal)
 {
@@ -794,7 +794,7 @@ bool CombatCoverUtilities::CheckCoverEdge(const CombatCoverEdge& arCoverEdge)
 }
 }   // namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatCoverEdge
 
-// @f4 0x14100eea0
+// @f4 0x14100eea0  game/ai/combat/CombatCoverUtilities.cpp:1979
 namespace ns_CombatCoverUtilities_ClipCoverSegment {
 // src: PC_PDB_2019 0x14100eea0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -949,7 +949,7 @@ void CombatCoverUtilities::ClipCoverSegment(const CombatCoverEdge& arCoverEdge, 
 }
 }   // namespace ns_CombatCoverUtilities_ClipCoverSegment
 
-// @f4 0x14100f050
+// @f4 0x14100f050  game/ai/combat/CombatCoverUtilities.cpp:1681
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NDEBUG")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1690,7 +1690,7 @@ bool CombatCoverUtilities::FindCoverEdgeSegments(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141012ef0
+// @f4 0x141012ef0  game/ai/combat/CombatCoverUtilities.cpp:3301
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

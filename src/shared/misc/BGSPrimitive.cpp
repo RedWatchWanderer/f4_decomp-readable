@@ -21,7 +21,7 @@
 #include "types/BSMultiBoundSphere.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1401bbb90
+// @f4 0x1401bbb90  shared/misc/BGSPrimitive.cpp:85
 namespace ns_BGSPrimitive_Copy {
 struct BGSPrimitive;
 struct Localm18;
@@ -78,7 +78,7 @@ void BGSPrimitive_Copy(const BGSPrimitive* apCopy)
 }
 }   // namespace ns_BGSPrimitive_Copy
 
-// @f4 0x1401bbc00
+// @f4 0x1401bbc00  shared/misc/BGSPrimitive.cpp:98
 namespace ns_BGSPrimitive_CreateAbstract {
 // src: PC_PDB_2019 0x1401bbc00
 
@@ -132,7 +132,7 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
 }
 }   // namespace ns_BGSPrimitive_CreateAbstract
 
-// @f4 0x1401bbd40
+// @f4 0x1401bbd40  shared/misc/BGSPrimitive.cpp:134
 namespace ns_BGSPrimitive_CreatePlane {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -195,12 +195,12 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
 }
 }   // namespace ns_BGSPrimitive_CreatePlane
 
-// @f4 0x1401bc2a0
+// @f4 0x1401bc2a0  shared/misc/BGSPrimitive.cpp:55
 void BGSPrimitive_ClearGeometryData()
 {
 }
 
-// @f4 0x1401bc2f0
+// @f4 0x1401bc2f0  shared/misc/BGSPrimitive.cpp:46
 namespace ns_BGSPrimitive_ctor {
 struct BGSPrimitive
 {
@@ -218,7 +218,7 @@ BGSPrimitive* BGSPrimitive_ctor(BGSPrimitive* apThis)
 }
 }   // namespace ns_BGSPrimitive_ctor
 
-// @f4 0x1401bc310
+// @f4 0x1401bc310  shared/misc/BGSPrimitive.cpp:226
 namespace ns_BGSPrimitivePlane_ctor {
 struct BGSPrimitivePlane
 {
@@ -238,7 +238,7 @@ BGSPrimitivePlane* BGSPrimitivePlane_ctor(BGSPrimitivePlane* apThis)
 }
 }   // namespace ns_BGSPrimitivePlane_ctor
 
-// @f4 0x1401bc340
+// @f4 0x1401bc340  shared/misc/BGSPrimitive.cpp:278
 namespace ns_BGSPrimitivePlane_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
@@ -255,7 +255,7 @@ void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
 }
 }   // namespace ns_BGSPrimitivePlane_SetColor
 
-// @f4 0x1401bc420
+// @f4 0x1401bc420  shared/misc/BGSPrimitive.cpp:315
 namespace ns_BGSPrimitivePlane_MakeOcclusionPlane {
 struct MemoryManager;
 struct OcclusionPlane;
@@ -322,7 +322,7 @@ OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const BGSPrimitivePlane* de
 }
 }   // namespace ns_BGSPrimitivePlane_MakeOcclusionPlane
 
-// @f4 0x1401bc630
+// @f4 0x1401bc630  shared/misc/BGSPrimitive.cpp:381
 namespace ns_BGSPrimitiveBox_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
@@ -339,7 +339,7 @@ void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
 }
 }   // namespace ns_BGSPrimitiveBox_SetColor
 
-// @f4 0x1401bc9d0
+// @f4 0x1401bc9d0  shared/misc/BGSPrimitive.cpp:434
 namespace ns_BGSPrimitiveBox_MakeOcclusionBox {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -404,7 +404,7 @@ BSOcclusionBox* BGSPrimitiveBox::MakeOcclusionBox(const NiPoint3& akAngle) const
 }
 }   // namespace ns_BGSPrimitiveBox_MakeOcclusionBox
 
-// @f4 0x1401bcb10
+// @f4 0x1401bcb10  shared/misc/BGSPrimitive.cpp:563
 namespace ns_BGSPrimitiveSphere_ctor {
 struct BGSPrimitiveSphere
 {
@@ -424,7 +424,7 @@ BGSPrimitiveSphere* BGSPrimitiveSphere_ctor(BGSPrimitiveSphere* apThis)
 }
 }   // namespace ns_BGSPrimitiveSphere_ctor
 
-// @f4 0x1401bcb40
+// @f4 0x1401bcb40  shared/misc/BGSPrimitive.cpp:659
 
 extern NiColorA BGSPrimitive_Color;
 
@@ -434,7 +434,7 @@ void BGSPrimitiveSphere::SetColor(const NiColorA& color)
     BGSPrimitive_Color = color;
 }
 
-// @f4 0x1401bcb90
+// @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568
 namespace ns_BGSPrimitiveSphere_IsInside {
 // A point in the primitive's local space.
 struct NiPoint3
@@ -465,7 +465,7 @@ bool BGSPrimitiveSphere::IsInside(const NiPoint3& aPoint) const
 }
 }   // namespace ns_BGSPrimitiveSphere_IsInside
 
-// @f4 0x1401bcbd0
+// @f4 0x1401bcbd0  shared/misc/BGSPrimitive.cpp:679
 namespace ns_BGSPrimitiveSphere_MakeMultiBoundShape {
 struct BGSPrimitiveSphere
 {
@@ -519,13 +519,13 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
 }
 }   // namespace ns_BGSPrimitiveSphere_MakeMultiBoundShape
 
-// @f4 0x1401bcd10
+// @f4 0x1401bcd10  gamebryo/corelibs/nimain/nismartpointer.h:36
 void* NiPointer_BSFadeNode_ctor(void** self) { *self = NULL; return self; }
 
-// @f4 0x1401bcd20
+// @f4 0x1401bcd20  gamebryo/corelibs/nimain/nismartpointer.h:36
 void* NiPointer_BSPortalSharedNode_ctor(void** self) { *self = NULL; return self; }
 
-// @f4 0x1401bcd30
+// @f4 0x1401bcd30  bsmain/BSMultiBoundSphere.h:49
 namespace ns_BSMultiBoundSphere_ctor_NiPoint3 {
 class BSMultiBoundShape
 {
@@ -563,7 +563,7 @@ BSMultiBoundSphere::BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius)
 }
 }   // namespace ns_BSMultiBoundSphere_ctor_NiPoint3
 
-// @f4 0x1401bcd80
+// @f4 0x1401bcd80  bsmain/BSPortal.h:114
 namespace ns_BSPortal_ctor_NiPoint3 {
 // src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
@@ -658,7 +658,7 @@ extern "C" void BSPortal_dtor(BSPortal* self)
 }
 }   // namespace ns_BSPortal_dtor
 
-// @f4 0x1401bcf90
+// @f4 0x1401bcf90  bsmain/BSOcclusionShape.h:54
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -672,7 +672,7 @@ void* BSOcclusionShape_operator_new(uint64_t size)
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
 }
 
-// @f4 0x1401bcfe0
+// @f4 0x1401bcfe0  bsmain/BSOcclusionShape.h:54
 namespace ns_BSOcclusionShape_operator_delete {
 class MemoryManager;
 
@@ -691,7 +691,7 @@ void BSOcclusionShape_operator_delete(void* ptr)
 }
 }   // namespace ns_BSOcclusionShape_operator_delete
 
-// @f4 0x1401bd020
+// @f4 0x1401bd020  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1062,7 +1062,7 @@ void* BSPortal::BSPortal_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BSPortal_scalar_deleting_dtor
 
-// @f4 0x1401bd420
+// @f4 0x1401bd420  bsmain/BSMultiBoundSphere.h:41
 extern const NiRTTI BSMultiBoundSphere_ms_RTTI;
 
 
@@ -1072,7 +1072,7 @@ const NiRTTI* BSMultiBoundSphere::GetRTTI() const
     return &BSMultiBoundSphere_ms_RTTI;
 }
 
-// @f4 0x1401bd430
+// @f4 0x1401bd430  bsmain/BSPortal.h:100
 extern const NiRTTI BSPortal_ms_RTTI;
 
 class BSPortal {
@@ -1086,7 +1086,7 @@ const NiRTTI* BSPortal::GetRTTI() const
     return &BSPortal_ms_RTTI;
 }
 
-// @f4 0x1401bd440
+// @f4 0x1401bd440  shared/misc/BGSPrimitive.h:93
 class BGSPrimitive;
 
 int BGSPrimitive_MakeMultiBoundShape(const BGSPrimitive*)
@@ -1094,7 +1094,7 @@ int BGSPrimitive_MakeMultiBoundShape(const BGSPrimitive*)
     return 0;
 }
 
-// @f4 0x1401bd450
+// @f4 0x1401bd450  bsmain/BSMultiBoundSphere.h:78
 // Owner of a float at 0x24; the class is not identified yet.
 class Unknown {
 public:
@@ -1118,7 +1118,7 @@ float Unknown::BSMultiBoundSphere_QMultiBoundRadius() const
     return unk24;
 }
 
-// @f4 0x1401bd460
+// @f4 0x1401bd460  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_BSPortalSharedNode_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1143,7 +1143,7 @@ void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* a_object)
     }
 }
 
-// @f4 0x1429af450
+// @f4 0x1429af450  shared/misc/BGSPrimitive.cpp:37
 namespace ns_init_BGSPrimitive_Color {
 extern int NiColorA_WHITE;
 extern int NiColorA_WHITE_g;

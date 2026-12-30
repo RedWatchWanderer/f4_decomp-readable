@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_FontManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422dd5e0
+// @f4 0x1422dd5e0  Scaleform/kernel/SF_MsgFormat.h:1272
 namespace ns_Scaleform_Format_char_char {
 namespace Scaleform
 {
@@ -76,7 +76,7 @@ UPInt Format<const char*, const char*>(const MsgFormat::Sink& result, const char
 }
 }   // namespace ns_Scaleform_Format_char_char
 
-// @f4 0x1422dd680
+// @f4 0x1422dd680  Scaleform/kernel/SF_MsgFormat.h:1311
 namespace ns_Scaleform_Format_char_char_Scaleform_String {
 namespace Scaleform
 {

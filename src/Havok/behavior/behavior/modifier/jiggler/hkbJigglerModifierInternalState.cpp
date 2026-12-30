@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcc140
+// @f4 0x141fcc140  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.cpp:16
 namespace ns_hkbJigglerModifier_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -81,7 +81,7 @@ hkReferencedObject* hkbJigglerModifier::createInternalState()
 }
 }   // namespace ns_hkbJigglerModifier_createInternalState
 
-// @f4 0x141fcc1b0
+// @f4 0x141fcc1b0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.cpp:21
 namespace ns_hkbJigglerModifier_getInternalState {
 // src: PC_PDB_2019 0x141fcc1b0
 
@@ -145,7 +145,7 @@ void hkbJigglerModifier::getInternalState(hkReferencedObject& internalStateOut) 
 }
 }   // namespace ns_hkbJigglerModifier_getInternalState
 
-// @f4 0x141fcc320
+// @f4 0x141fcc320  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.cpp:31
 namespace ns_hkbJigglerModifier_setInternalState {
 // src: PC_PDB_2019 0x141fcc320
 
@@ -214,7 +214,7 @@ void hkbJigglerModifier::setInternalState(const hkReferencedObject& internalStat
 }
 }   // namespace ns_hkbJigglerModifier_setInternalState
 
-// @f4 0x141fcc4d0
+// @f4 0x141fcc4d0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.h:24
 namespace ns_hkbJigglerModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

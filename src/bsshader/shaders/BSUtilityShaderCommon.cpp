@@ -769,7 +769,7 @@ uint32_t ReadBitsLittleEndian(const uint32_t* words, int pos, uint32_t count)
     return ((high & highMask) | low) & ((1u << count) - 1);
 }
 
-// @f4 0x14291b390
+// @f4 0x14291b390  bsshader/shaders/BSUtilityShaderCommon.cpp:63
 // Maps a small code (0 to 13) to a count: 4 for code 0, 2 for code 13, 1 for codes 2 and 5 to 9, 11 and 12, 0 for the rest.
 uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
 {
@@ -793,7 +793,7 @@ uint32_t BSUtilityShaderVertexConstants_GetSize(uint32_t a_code)
 	return 0;
 }
 
-// @f4 0x14291b400
+// @f4 0x14291b400  bsshader/shaders/BSUtilityShaderCommon.cpp:93
 extern const char str_Add_your_constant_to_BSUtilityShaderPixe[];
 
 const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
@@ -813,7 +813,7 @@ const char* BSUtilityShaderPixelConstants_GetString(uint32_t index)
     return str_Add_your_constant_to_BSUtilityShaderPixe;
 }
 
-// @f4 0x14291b4a0
+// @f4 0x14291b4a0  bsshader/shaders/BSUtilityShaderCommon.cpp:112
 // Maps a node kind to its code.
 // src: reasoned name
 int MapKind(unsigned int kind)
@@ -840,7 +840,7 @@ int MapKind(unsigned int kind)
     }
 }
 
-// @f4 0x14291b500
+// @f4 0x14291b500  bsshader/shaders/BSUtilityShaderCommon.cpp:132
 extern "C" const char str_Add_your_constant_to_BSUtilityShaderSamp[];
 
 extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
@@ -861,7 +861,7 @@ extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
     }
 }
 
-// @f4 0x14291b550
+// @f4 0x14291b550  bsshader/shaders/BSUtilityShaderCommon.cpp:153
 namespace ns_BSUtilityShaderMacros_Get {
 struct ShaderMacro
 {
@@ -1044,13 +1044,13 @@ ShaderMacro* BSUtilityShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apM
 }
 }   // namespace ns_BSUtilityShaderMacros_Get
 
-// @f4 0x14291b990
+// @f4 0x14291b990  bsshader/shaders/BSUtilityShaderCommon.cpp:261
 uint32_t BSUtilityShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0xf7a5ffdf;
 }
 
-// @f4 0x14291b9a0
+// @f4 0x14291b9a0  bsshader/shaders/BSUtilityShaderCommon.cpp:315
 uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
 {
     flags &= 0xfffffffb;
@@ -1066,14 +1066,14 @@ uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
     return flags;
 }
 
-// @f4 0x14291b9e0
+// @f4 0x14291b9e0  bsshader/shaders/BSUtilityShaderCommon.cpp:348
 // src: reasoned - constant getter
 int BSUtilityShaderMacros_GetShaderVersion()
 {
     return 0x25;
 }
 
-// @f4 0x14291b9f0
+// @f4 0x14291b9f0  bsshader/shaders/BSUtilityShaderCommon.cpp:230
 extern unsigned char buffer_BSUtilityShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -1083,7 +1083,7 @@ void* BSUtilityShaderCommon_lambda_e5e578d4_operator_call()
     return buffer_BSUtilityShaderCommon;
 }
 
-// @f4 0x14291ba30
+// @f4 0x14291ba30  bsshader/shaders/BSUtilityShaderCommon.cpp:234
 extern unsigned char buffer_BSUtilityShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 

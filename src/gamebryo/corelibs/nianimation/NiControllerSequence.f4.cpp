@@ -27,7 +27,7 @@
 #include "types/NiNode.h"
 #include "types/NiDefaultAVObjectPalette.h"
 
-// @f4 0x141c11d00
+// @f4 0x141c11d00  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2044
 namespace ns_NiControllerSequence_CreateClone {
 // MemoryManager::UpdateInitState (protected static).
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -76,7 +76,7 @@ NiObject* NiControllerSequence::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiControllerSequence_CreateClone
 
-// @f4 0x141c12d00
+// @f4 0x141c12d00  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:63
 namespace ns_NiControllerSequence_ctor_BSFixedString {
 class MemoryManager {
 public:
@@ -173,7 +173,7 @@ NiControllerSequence::NiControllerSequence(const BSFixedString &kName,
 }
 }   // namespace ns_NiControllerSequence_ctor_BSFixedString
 
-// @f4 0x141c137e0
+// @f4 0x141c137e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:275
 namespace ns_NiControllerSequence_AddInterpolator_BSFixedString {
 // src: PC_PDB_2019 0x141c137e0
 // NiControllerSequence::AddInterpolator: fills an IDTag from the five name
@@ -226,7 +226,7 @@ unsigned int NiControllerSequence::AddInterpolator(NiInterpolator* pkInterpolato
 }
 }   // namespace ns_NiControllerSequence_AddInterpolator_BSFixedString
 
-// @f4 0x141c13f50
+// @f4 0x141c13f50  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1967
 namespace ns_NiControllerSequence_SetArraySize {
 class MemoryManager {
 public:
@@ -307,7 +307,7 @@ void NiControllerSequence::SetArraySize(unsigned uiNewArraySize) {
 }
 }   // namespace ns_NiControllerSequence_SetArraySize
 
-// @f4 0x141c14240
+// @f4 0x141c14240  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:383
 namespace ns_NiControllerSequence_GetTimeAt_BSFixedString {
 // src: PC_PDB_2019 0x141c14240 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -370,7 +370,7 @@ float NiControllerSequence::GetTimeAt(const BSFixedString& kTextKey, float fCurr
 }
 }   // namespace ns_NiControllerSequence_GetTimeAt_BSFixedString
 
-// @f4 0x141c15ba0
+// @f4 0x141c15ba0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1453
 namespace ns_NiControllerSequence_PopulatePoseSequence {
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
@@ -605,7 +605,7 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
 }
 }   // namespace ns_NiControllerSequence_PopulatePoseSequence
 
-// @f4 0x141c16ab0
+// @f4 0x141c16ab0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2744
 namespace ns_NiControllerSequence_CopySequenceMembers {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -700,7 +700,7 @@ void NiControllerSequence::CopySequenceMembers(NiControllerSequence *pDest,
 }
 }   // namespace ns_NiControllerSequence_CopySequenceMembers
 
-// @f4 0x141c16cd0
+// @f4 0x141c16cd0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2675
 namespace ns_NiControllerSequence_SetPriority {
 // src: PC_PDB_2019 0x141c16cd0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -906,7 +906,7 @@ void NiControllerSequence::SetPriority(unsigned int aiIndex, NiAVObject* apRoot)
 }
 }   // namespace ns_NiControllerSequence_SetPriority
 
-// @f4 0x141c17040
+// @f4 0x141c17040  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:522
 namespace ns_NiControllerSequence_SortByBlendInterpolator {
 // src: PC_PDB_2019 0x141c17040 (function name, local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -1134,7 +1134,7 @@ void NiControllerSequence::SortByBlendInterpolator()
 }
 }   // namespace ns_NiControllerSequence_SortByBlendInterpolator
 
-// @f4 0x141c17f40
+// @f4 0x141c17f40  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1993
 namespace ns_NiControllerSequence_ReallocateArrays {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1227,7 +1227,7 @@ bool NiControllerSequence::ReallocateArrays() {
 }
 }   // namespace ns_NiControllerSequence_ReallocateArrays
 
-// @f4 0x141c18270
+// @f4 0x141c18270  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1047
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 namespace ns_NiControllerSequence_ResolveTransformInterpolators {

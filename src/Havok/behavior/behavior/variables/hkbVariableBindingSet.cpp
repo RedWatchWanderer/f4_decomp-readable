@@ -12,7 +12,7 @@
 #include "fields/hkbVariableBindingSet.h"
 #include "types/hkClass.h"
 
-// @f4 0x1419b60e0
+// @f4 0x1419b60e0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:38
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
 class hkbBindable { public: char pad[0x29]; bool m_hasEnableChanged; };
 struct hkbSyncVariableSetup { char pad[8]; };
@@ -49,7 +49,7 @@ void hkbVariableBindingSet::copyVariablesToMembers(hkbSyncVariableSetup& syncVar
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariablesToMembers
 
-// @f4 0x1419b61c0
+// @f4 0x1419b61c0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:78
 namespace ns_hkbVariableBindingSet_copyVariableToEnable {
 struct hkbVariableBindingSet;
 struct hkbBehaviorGraph;
@@ -100,7 +100,7 @@ unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariableToEnable
 
-// @f4 0x1419b6250
+// @f4 0x1419b6250  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:95
 namespace ns_hkbVariableBindingSet_addBinding {
 // src: PC_PDB_2019 0x1419b6250
 class hkMemoryAllocator;
@@ -166,7 +166,7 @@ void hkbVariableBindingSet::addBinding(const char* memberPath, int variableIndex
 }
 }   // namespace ns_hkbVariableBindingSet_addBinding
 
-// @f4 0x1419b6390
+// @f4 0x1419b6390  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:112
 class hkbVariableBindingSet : public hkReferencedObject {
 public:
     struct Binding {
@@ -209,7 +209,7 @@ void hkbVariableBindingSet::removeBinding(const char* memberPath, int variableIn
     }
 }
 
-// @f4 0x1419b64a0
+// @f4 0x1419b64a0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:129
 namespace ns_hkbVariableBindingSet_removeAllBindings {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -241,7 +241,7 @@ void hkbVariableBindingSet::removeAllBindings()
 }
 }   // namespace ns_hkbVariableBindingSet_removeAllBindings
 
-// @f4 0x1419b6500
+// @f4 0x1419b6500  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:136
 namespace ns_hkbVariableBindingSet_removeBindingsByType {
 
 
@@ -323,7 +323,7 @@ void hkbVariableBindingSet::removeBindingsByType(Binding::BindingType bindingTyp
 }
 }   // namespace ns_hkbVariableBindingSet_removeBindingsByType
 
-// @f4 0x1419b65e0
+// @f4 0x1419b65e0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:163
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t memberPath)
@@ -349,7 +349,7 @@ uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t m
   return (uint64_t *)0x0;
 }
 
-// @f4 0x1419b6660
+// @f4 0x1419b6660  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:178
 namespace ns_hkbVariableBindingSet_initMemberOffsetsInternal {
 struct hkbBindable;
 
@@ -443,7 +443,7 @@ void hkbVariableBindingSet::initMemberOffsetsInternal(Binding& binding, hkbBinda
 }
 }   // namespace ns_hkbVariableBindingSet_initMemberOffsetsInternal
 
-// @f4 0x1419b6730
+// @f4 0x1419b6730  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkbVariableBindingSet_Binding {
 // src: PC_PDB_2019 0x1419b6730
 class hkStringPtr
@@ -477,7 +477,7 @@ void Copy(Elem* t, int n, const Elem* tcopy)
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkbVariableBindingSet_Binding
 
-// @f4 0x1419b67c0
+// @f4 0x1419b67c0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbVariableBindingSet_Binding {
 
 
@@ -579,7 +579,7 @@ void* hkbVariableBindingSet_Binding_ctor(Object2* apArg1, Binding* apArg2)
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor
 
-// @f4 0x1419b68d0
+// @f4 0x1419b68d0  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:42
 namespace ns_hkbVariableBindingSet_Binding_ctor_char {
 // src: PC_PDB_2019 0x1419b68d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -644,7 +644,7 @@ hkbVariableBindingSet::Binding::Binding(char const* memberPath, int variableInde
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor_char
 
-// @f4 0x1419b6930
+// @f4 0x1419b6930  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_dtor {
 
 class hkContainerHeapAllocator
@@ -718,7 +718,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419b69d0
+// @f4 0x1419b69d0  Havok/behavior/behavior/variables/hkbVariableBindingSet.h:58
 namespace ns_hkbVariableBindingSet_Binding_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -739,7 +739,7 @@ void hkbVariableBindingSet_Binding_operator_delete(void* p)
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_operator_delete
 
-// @f4 0x1419b6a10
+// @f4 0x1419b6a10  Havok/behavior/behavior/variables/hkbVariableBindingSet.h:31
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -810,7 +810,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbVariableBindingSet_scalar_deleting_dtor
 
-// @f4 0x1419b6b20
+// @f4 0x1419b6b20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clearAndDeallocate {
 // src: PC_PDB_2019 0x1419b6b20
 class hkMemoryAllocator
@@ -863,7 +863,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkbVariableBindingSet::Binding>;
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clearAndDeallocate
 
-// @f4 0x1419b6bb0
+// @f4 0x1419b6bb0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack {
 struct Object;
 struct Binding;
@@ -936,7 +936,7 @@ void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* al
 }
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack
 
-// @f4 0x1419b6c60
+// @f4 0x1419b6c60  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clear {
 
 namespace hkArrayUtil
@@ -980,7 +980,7 @@ namespace hkbVariableBindingSet { struct Binding
 template void hkArrayBase<hkbVariableBindingSet::Binding>::clear();
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clear
 
-// @f4 0x1419b6cb0
+// @f4 0x1419b6cb0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbVariableBindingSet {
 struct hkMemoryAllocator;
 
@@ -1029,7 +1029,7 @@ void hkArray_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbVariableBindingSet
 
-// @f4 0x1419b6e00
+// @f4 0x1419b6e00  Havok/common/base/container/array/hkarray.inl:202
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt {
 
 class hkbVariableBindingSet
@@ -1086,7 +1086,7 @@ void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int index)
 }
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt
 
-// @f4 0x1419b6e80
+// @f4 0x1419b6e80  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:46
 namespace ns_hkbVariableBindingSet_removeBinding {
 
 

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <atomic>
 
-// @f4 0x141f8f200
+// @f4 0x141f8f200  Havok/cloth/cloth/transformset/hclTransformSetDefinition.cpp:18
 // src: RTTI (??_7hclTransformSetDefinition@@6B@ at 0x142e8ec08)
 extern "C" void hkStringPtr_ctor_char(void* string, const char* text);
 
@@ -26,7 +26,7 @@ hclTransformSetDefinition::hclTransformSetDefinition()
     memset(&link, 0, sizeof(link));
 }
 
-// @f4 0x141f8f240
+// @f4 0x141f8f240  Havok/cloth/cloth/transformset/hclTransformSetDefinition.cpp:23
 namespace ns_hclTransformSetDefinition_checkTransformSetValidity {
 struct hkOstream
 {

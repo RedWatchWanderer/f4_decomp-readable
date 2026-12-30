@@ -13,7 +13,7 @@
 #include "MemoryManager.h"
 #include "types/Main.h"
 
-// @f4 0x141451a60
+// @f4 0x141451a60  game/script/bindings/BGSUtilityBindings.cpp:59
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
 struct Holder
 {
@@ -30,7 +30,7 @@ bool BGSUtilityBindings_lambda_ac92e720_operator_call(Holder* holder, void* arAr
 }
 }   // namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call
 
-// @f4 0x141451c40
+// @f4 0x141451c40  game/script/bindings/BGSUtilityBindings.cpp:76
 namespace ns_BGSUtilityBindings_lambda_322960b9_operator_call {
 struct Holder
 {
@@ -47,7 +47,7 @@ bool BGSUtilityBindings_lambda_322960b9_operator_call(Holder* holder, void* arAr
 }
 }   // namespace ns_BGSUtilityBindings_lambda_322960b9_operator_call
 
-// @f4 0x141451c80
+// @f4 0x141451c80  game/script/bindings/BGSUtilityBindings.cpp:84
 namespace ns_BGSUtilityBindings_lambda_2c634954_operator_call {
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
@@ -85,7 +85,7 @@ void BGSUtilityBindings_lambda_2c634954_operator_call(Owner* owner, BSFixedStrin
 }
 }   // namespace ns_BGSUtilityBindings_lambda_2c634954_operator_call
 
-// @f4 0x141451e80
+// @f4 0x141451e80  game/script/bindings/BGSUtilityBindings.cpp:123
 namespace ns_GameScript_st_Utility_GetCurrentRealTime {
 namespace BSScript { class IVirtualMachine; }
 extern uint64_t appTimer_uiLastTime;   // milliseconds since the game started
@@ -101,7 +101,7 @@ float st_Utility_GetCurrentRealTime(BSScript::IVirtualMachine*, unsigned int, vo
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentRealTime
 
-// @f4 0x141451eb0
+// @f4 0x141451eb0  game/script/bindings/BGSUtilityBindings.cpp:135
 namespace ns_GameScript_st_Utility_GetCurrentStackID {
 // Same code as 0x1428ca780 (matched). Original name unknown.
 
@@ -112,7 +112,7 @@ int GameScript_st_Utility_GetCurrentStackID(int apVM, int auiStackID)
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentStackID
 
-// @f4 0x141451f00
+// @f4 0x141451f00  game/script/bindings/BGSUtilityBindings.cpp:178
 namespace ns_GameScript_GetSetting {
 extern void* SettingT_INIPrefSettingCollection_pCollection;
 extern void* SettingT_INISettingCollection_pCollection;
@@ -134,7 +134,7 @@ void GameScript_GetSetting(void* astrName)
 }
 }   // namespace ns_GameScript_GetSetting
 
-// @f4 0x1414520a0
+// @f4 0x1414520a0  game/script/bindings/BGSUtilityBindings.cpp:218
 namespace ns_GameScript_st_Utility_SetINIFloat {
 typedef uint64_t vfunc_t(...);
 
@@ -200,7 +200,7 @@ LAB:
 }
 }   // namespace ns_GameScript_st_Utility_SetINIFloat
 
-// @f4 0x1414521e0
+// @f4 0x1414521e0  game/script/bindings/BGSUtilityBindings.cpp:245
 namespace ns_GameScript_st_Utility_SetINIInt {
 // GameScript::`anonymous namespace'::st_Utility_SetINIInt  // src: PDB 1.10.155
 // Sets an int-valued INI setting, or posts a cached error to the VM's logger.
@@ -297,7 +297,7 @@ post_error:
 }
 }   // namespace ns_GameScript_st_Utility_SetINIInt
 
-// @f4 0x141452460
+// @f4 0x141452460  game/script/bindings/BGSUtilityBindings.cpp:299
 namespace ns_GameScript_latentST_Utility_Wait {
 extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
@@ -311,7 +311,7 @@ bool GameScript_latentST_Utility_Wait(void* apVM, int auiStackID, void* unused, 
 }
 }   // namespace ns_GameScript_latentST_Utility_Wait
 
-// @f4 0x141452490
+// @f4 0x141452490  game/script/bindings/BGSUtilityBindings.cpp:310
 namespace ns_GameScript_latentST_Utility_WaitGameTime {
 extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
@@ -325,7 +325,7 @@ bool GameScript_latentST_Utility_WaitGameTime(void* apVM, int auiStackID, void* 
 }
 }   // namespace ns_GameScript_latentST_Utility_WaitGameTime
 
-// @f4 0x1414524c0
+// @f4 0x1414524c0  game/script/bindings/BGSUtilityBindings.cpp:321
 namespace ns_GameScript_latentST_Utility_WaitMenuMode {
 extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
@@ -339,7 +339,7 @@ bool GameScript_latentST_Utility_WaitMenuMode(void* apVM, int auiStackID, void* 
 }
 }   // namespace ns_GameScript_latentST_Utility_WaitMenuMode
 
-// @f4 0x1414524f0
+// @f4 0x1414524f0  game/script/bindings/BGSUtilityBindings.cpp:489
 namespace ns_GameScript_latentST_Utility_CaptureFrameRate {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSFixedString_ctor(void* self);
@@ -373,7 +373,7 @@ extern "C" bool GameScript_latentST_Utility_CaptureFrameRate(Cls* apVM, uint32_t
 }
 }   // namespace ns_GameScript_latentST_Utility_CaptureFrameRate
 
-// @f4 0x141452570
+// @f4 0x141452570  game/script/bindings/BGSUtilityBindings.cpp:506
 namespace ns_GameScript_st_Utility_StartFrameRateCapture {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
@@ -407,7 +407,7 @@ extern "C" void GameScript_st_Utility_StartFrameRateCapture(void* apVM, uint32_t
 }
 }   // namespace ns_GameScript_st_Utility_StartFrameRateCapture
 
-// @f4 0x1414525f0
+// @f4 0x1414525f0  game/script/bindings/BGSUtilityBindings.cpp:520
 namespace ns_GameScript_st_Utility_EndFrameRateCapture {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
@@ -441,7 +441,7 @@ extern "C" void GameScript_st_Utility_EndFrameRateCapture(void* apVM, uint32_t a
 }
 }   // namespace ns_GameScript_st_Utility_EndFrameRateCapture
 
-// @f4 0x141452670
+// @f4 0x141452670  game/script/bindings/BGSUtilityBindings.cpp:535
 namespace ns_GameScript_st_Utility_GetAverageFrameRate {
 // GameScript::`anonymous namespace'::st_Utility_GetAverageFrameRate  // src: PDB 1.10.155
 // Frame-rate capture is not available in this build, so the function posts a cached
@@ -494,7 +494,7 @@ float GameScript_st_Utility_GetAverageFrameRate(IVirtualMachine* apVM, unsigned 
 }
 }   // namespace ns_GameScript_st_Utility_GetAverageFrameRate
 
-// @f4 0x1414526f0
+// @f4 0x1414526f0  game/script/bindings/BGSUtilityBindings.cpp:552
 namespace ns_GameScript_st_Utility_GetMinFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -593,7 +593,7 @@ float GameScript_st_Utility_GetMinFrameRate(IVirtualMachine* apVM, unsigned int 
 }
 }   // namespace ns_GameScript_st_Utility_GetMinFrameRate
 
-// @f4 0x141452770
+// @f4 0x141452770  game/script/bindings/BGSUtilityBindings.cpp:569
 namespace ns_GameScript_st_Utility_GetMaxFrameRate {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -692,7 +692,7 @@ float GameScript_st_Utility_GetMaxFrameRate(IVirtualMachine* apVM, unsigned int 
 }
 }   // namespace ns_GameScript_st_Utility_GetMaxFrameRate
 
-// @f4 0x1414527f0
+// @f4 0x1414527f0  game/script/bindings/BGSUtilityBindings.cpp:590
 namespace ns_GameScript_st_Utility_EnterTestData {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
@@ -726,7 +726,7 @@ extern "C" void GameScript_st_Utility_EnterTestData(void* apVM, uint32_t auiStac
 }
 }   // namespace ns_GameScript_st_Utility_EnterTestData
 
-// @f4 0x141452870
+// @f4 0x141452870  game/script/bindings/BGSUtilityBindings.cpp:645
 namespace ns_GameScript_st_Utility_PostStartUpTimes {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
@@ -760,7 +760,7 @@ extern "C" void GameScript_st_Utility_PostStartUpTimes(void* apVM, uint32_t auiS
 }
 }   // namespace ns_GameScript_st_Utility_PostStartUpTimes
 
-// @f4 0x1414528f0
+// @f4 0x1414528f0  game/script/bindings/BGSUtilityBindings.cpp:720
 namespace ns_GameScript_st_Utility_GetCurrentMemory {
 // GameScript::`anonymous namespace'::st_Utility_GetCurrentMemory  // src: PDB 1.10.155
 // Leaves the result empty and posts a cached error to the VM's logger.
@@ -813,7 +813,7 @@ BSFixedString* GameScript_st_Utility_GetCurrentMemory(BSFixedString* result, IVi
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentMemory
 
-// @f4 0x141452980
+// @f4 0x141452980  game/script/bindings/BGSUtilityBindings.cpp:737
 namespace ns_GameScript_st_Utility_GetBudgetCount {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
@@ -846,7 +846,7 @@ extern "C" int GameScript_st_Utility_GetBudgetCount(void* apVM, uint32_t auiStac
 }
 }   // namespace ns_GameScript_st_Utility_GetBudgetCount
 
-// @f4 0x141452a90
+// @f4 0x141452a90  game/script/bindings/BGSUtilityBindings.cpp:784
 namespace ns_GameScript_st_Utility_GetBudgetLimit {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern char str_GetBudgetLimit_not_supported_when_memory;
@@ -883,7 +883,7 @@ void* GameScript_st_Utility_GetBudgetLimit(void* result, void* apVM, uint32_t au
 }
 }   // namespace ns_GameScript_st_Utility_GetBudgetLimit
 
-// @f4 0x141452b20
+// @f4 0x141452b20  game/script/bindings/BGSUtilityBindings.cpp:813
 namespace ns_GameScript_st_Utility_OverBudget {
 // src: reasoned name (from its error string). Script native stub used when memory tracking is disabled: reports
 // "OverBudget not supported when memory tracking is disabled." as an error on the calling stack and returns false.
@@ -1015,7 +1015,7 @@ bool OverBudgetNotSupported(BSScript::IVirtualMachine* apVM, uint32_t auiStackID
 }
 }   // namespace ns_GameScript_st_Utility_OverBudget
 
-// @f4 0x141452c30
+// @f4 0x141452c30  game/script/bindings/BGSUtilityBindings.cpp:869
 namespace ns_GameScript_BindUtilityToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1352,7 +1352,7 @@ void GameScript_BindUtilityToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindUtilityToScript
 
-// @f4 0x1414540d0
+// @f4 0x1414540d0  game/script/bindings/BGSUtilityBindings.cpp:875
 namespace ns_GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
@@ -1365,7 +1365,7 @@ void GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCur
 }
 }   // namespace ns_GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime
 
-// @f4 0x1414540f0
+// @f4 0x1414540f0  game/script/bindings/BGSUtilityBindings.cpp:878
 namespace ns_GameScript_BindUtilityToScript_st_Utility_IsInMenuMode_Utility_IsInMenuMode {
 namespace BSScript { class IVirtualMachine; }
 extern Main* appMain;   // the running game
@@ -1381,7 +1381,7 @@ bool st_Utility_IsInMenuMode(BSScript::IVirtualMachine*, unsigned int, void*)
 }
 }   // namespace ns_GameScript_BindUtilityToScript_st_Utility_IsInMenuMode_Utility_IsInMenuMode
 
-// @f4 0x141454110
+// @f4 0x141454110  game/script/bindings/BGSUtilityBindings.cpp:879
 namespace ns_GameScript_BindUtilityToScript_st_Utility_RandomInt_Utility_RandomInt {
 namespace BSScript { class IVirtualMachine; }
 namespace BSRandom { int Int(int aiMin, int aiMax); }
@@ -1404,7 +1404,7 @@ int st_Utility_RandomInt(BSScript::IVirtualMachine*, unsigned int, void*, int ar
 }
 }   // namespace ns_GameScript_BindUtilityToScript_st_Utility_RandomInt_Utility_RandomInt
 
-// @f4 0x141454130
+// @f4 0x141454130  game/script/bindings/BGSUtilityBindings.cpp:880
 namespace ns_GameScript_BindUtilityToScript_st_Utility_RandomFloat_Utility_RandomFloat {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -1423,7 +1423,7 @@ void GameScript_BindUtilityToScript_st_Utility_RandomFloat_Utility_RandomFloat(v
 }
 }   // namespace ns_GameScript_BindUtilityToScript_st_Utility_RandomFloat_Utility_RandomFloat
 
-// @f4 0x141454670
+// @f4 0x141454670  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_78 {
 // A lazily formatted script error message: the captured text and the cached string.  src: RTTI
 struct CachedErrorMessage {
@@ -1461,7 +1461,7 @@ void ReportScriptErrorText(ScriptErrorSink* sink, const char* aFunctorOrString, 
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_78
 
-// @f4 0x141454790
+// @f4 0x141454790  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_lambda_322960b9 {
 // std_Callable_obj_ApplyX_lambda_322960b9: visitor body. Forwards each visited item to the captured target together with
 // the captured context, and keeps visiting.
@@ -1486,7 +1486,7 @@ bool ForwardVisitor::std_Callable_obj_ApplyX_lambda_322960b9(void* _V0)
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_322960b9
 
-// @f4 0x1414547b0
+// @f4 0x1414547b0  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_lambda_ac92e720 {
 struct Holder
 {
@@ -1503,7 +1503,7 @@ bool std_Callable_obj_ApplyX_lambda_ac92e720(Holder* holder, void* _V0)
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_ac92e720
 
-// @f4 0x1414549b0
+// @f4 0x1414549b0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_ac92e720 {
 // The callable a function wrapper keeps at offset 0x18: a vtable and the
 // captured pair copied out of the source callable.
@@ -1578,7 +1578,7 @@ extern "C" void std_Func_class_Reset_alloc_lambda_ac92e720(Handler* self, const 
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_ac92e720
 
-// @f4 0x141454b30
+// @f4 0x141454b30  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_vftable;
 
@@ -1601,7 +1601,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_ctor
 
-// @f4 0x141454b70
+// @f4 0x141454b70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSUtilityBindings {
 // Thread's memory-context id.
 extern __declspec(thread) int etMemContextS;
@@ -1685,7 +1685,7 @@ NativeFunction1StringUInt* NativeFunction1StringUInt::BSScript_NativeFunction1_c
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSUtilityBindings
 
-// @f4 0x141454c10
+// @f4 0x141454c10  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BSFixedString_float {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1736,7 +1736,7 @@ NativeFunction* BSScript_NativeFunction1_ctor_BSFixedString_float(NativeFunction
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_BSFixedString_float
 
-// @f4 0x141454cb0
+// @f4 0x141454cb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_bool {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1787,7 +1787,7 @@ NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_bool(NativeFunct
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_bool
 
-// @f4 0x141454d50
+// @f4 0x141454d50  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1839,7 +1839,7 @@ NativeFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_
 }
 }   // namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_ctor
 
-// @f4 0x141454e10
+// @f4 0x141454e10  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_BGSUtilityBindings {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1891,7 +1891,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSUtilityBindings(NativeFunction*
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSUtilityBindings
 
-// @f4 0x141454ec0
+// @f4 0x141454ec0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_bool {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1943,7 +1943,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_bo
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_bool
 
-// @f4 0x141454f70
+// @f4 0x141454f70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_ArrayWrapper {
 // The engine's thread-local guard word used while script values are built.
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -2044,7 +2044,7 @@ NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_Ar
 }
 }   // namespace ns_BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_ArrayWrapper
 
-// @f4 0x141455050
+// @f4 0x141455050  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2223,7 +2223,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString
 
-// @f4 0x141455130
+// @f4 0x141455130  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -2278,7 +2278,7 @@ NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString(Na
 }
 }   // namespace ns_BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString
 
-// @f4 0x141455230
+// @f4 0x141455230  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction1_ctor_StaticFunctionTag_BSFixedString {
 class BSFixedString;
 
@@ -2333,7 +2333,7 @@ BSScript::NativeLatentFunction1<BSScript::StaticFunctionTag, const BSFixedString
 }
 }   // namespace ns_BSScript_NativeLatentFunction1_ctor_StaticFunctionTag_BSFixedString
 
-// @f4 0x141455280
+// @f4 0x141455280  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction1_ctor_StaticFunctionTag {
 extern const unsigned char BSScript_NativeLatentFunction1_vftable_StaticFunctionTag[];
 
@@ -2378,7 +2378,7 @@ NativeLatentFunction* NativeLatentFunction::BSScript_NativeLatentFunction1_ctor(
 }
 }   // namespace ns_BSScript_NativeLatentFunction1_ctor_StaticFunctionTag
 
-// @f4 0x1414552d0
+// @f4 0x1414552d0  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction3_ctor_StaticFunctionTag {
 extern const void* const BSScript_NativeLatentFunction3_vftable_StaticFunctionTag; // ??_7?$NativeLatentFunction3@UStaticFunctionTag@BSScript@@VVariable@2@AEBVBSFixedString@@AEBV4@V?$ArrayWrapper@VVariable@BSScript@@@2@@BSScript@@6B@
 
@@ -2839,7 +2839,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_ac92e720(void** self, uint32_t f
 }
 }   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ac92e720
 
-// @f4 0x141455a50
+// @f4 0x141455a50  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_int {
 extern "C" {
     uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -2890,7 +2890,7 @@ bool CallStub(
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_int
 
-// @f4 0x141455ae0
+// @f4 0x141455ae0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings {
 void BSFixedString_dtor(BSFixedString* s) throw();
 
@@ -2935,7 +2935,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings
 
-// @f4 0x141455b80
+// @f4 0x141455b80  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float {
 void BSFixedString_dtor(BSFixedString* s) throw();
 
@@ -2980,7 +2980,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(void* unu
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float
 
-// @f4 0x141455c20
+// @f4 0x141455c20  bsscript/bsscriptnativefunctionimpl.inl:130
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -3061,7 +3061,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(ItemSource
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings
 
-// @f4 0x141455cd0
+// @f4 0x141455cd0  bsscript/bsscriptnativefunctionimpl.inl:130
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -3096,7 +3096,7 @@ bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, void* p2, 
 }
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString
 
-// @f4 0x141455db0
+// @f4 0x141455db0  bsscript/bsscriptnativefunctionimpl.inl:130
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString {
 struct PapyrusVariable;
 extern "C" void BSScript_Variable_Assign(PapyrusVariable* variable, const PapyrusVariable* other);
@@ -3160,7 +3160,7 @@ bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, void* p2, 
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString
 
-// @f4 0x141455ec0
+// @f4 0x141455ec0  bsscript/bsscriptnativefunctionimpl.inl:130
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -3195,7 +3195,7 @@ bool CallNativeFunction(void* stack, NativeFunction apStub, void* p1, bool p2, v
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1
 
-// @f4 0x141455f70
+// @f4 0x141455f70  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool {
 namespace BSScript {
 
@@ -3270,7 +3270,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(BSScri
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool
 
-// @f4 0x141456060
+// @f4 0x141456060  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUtilityBindings {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -3310,7 +3310,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUtilityBindings
 
-// @f4 0x141456100
+// @f4 0x141456100  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
@@ -3337,7 +3337,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(Messa
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg
 
-// @f4 0x141456180
+// @f4 0x141456180  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3352,7 +3352,7 @@ bool BSScript_NativeFunction1_HasStub_BSFixedString_uint(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_uint
 
-// @f4 0x141456190
+// @f4 0x141456190  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3367,7 +3367,7 @@ bool BSScript_NativeFunction1_HasStub_BSFixedString_float(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_float
 
-// @f4 0x1414561a0
+// @f4 0x1414561a0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_bool_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3382,7 +3382,7 @@ bool BSScript_NativeFunction1_HasStub_bool_uint(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_bool_uint
 
-// @f4 0x1414561b0
+// @f4 0x1414561b0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3397,7 +3397,7 @@ bool BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub(Att
 }
 }   // namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub
 
-// @f4 0x1414561c0
+// @f4 0x1414561c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3412,7 +3412,7 @@ bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString(Attached12
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString
 
-// @f4 0x1414561d0
+// @f4 0x1414561d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3427,7 +3427,7 @@ bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool(Attac
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool
 
-// @f4 0x1414561e0
+// @f4 0x1414561e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3442,7 +3442,7 @@ bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString(Attached12
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString
 
-// @f4 0x1414561f0
+// @f4 0x1414561f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3457,7 +3457,7 @@ bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString(Attac
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString
 
-// @f4 0x141456200
+// @f4 0x141456200  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3472,7 +3472,7 @@ bool BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString(Attached12
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString
 
-// @f4 0x141456210
+// @f4 0x141456210  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSUtilityBindings {
 class BSFixedString;
 
@@ -3549,7 +3549,7 @@ bool BSScript::NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, unsig
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSUtilityBindings
 
-// @f4 0x1414562c0
+// @f4 0x1414562c0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSFixedString_float {
 class BSFixedString;
 namespace BSScript {
@@ -3639,7 +3639,7 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, float>
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSFixedString_float
 
-// @f4 0x141456360
+// @f4 0x141456360  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool_BGSUtilityBindings {
 namespace BSScript {
 
@@ -3714,7 +3714,7 @@ bool BSScript::NativeFunction1<BSScript::StaticFunctionTag, bool, unsigned int>:
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool_BGSUtilityBindings
 
-// @f4 0x141456410
+// @f4 0x141456410  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int {
 namespace BSScript
 {
@@ -3870,7 +3870,7 @@ bool NativeFunction2<StaticFunctionTag, int, int, int>::MarshallAndDispatch(Vari
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_int
 
-// @f4 0x141456500
+// @f4 0x141456500  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings {
 // A script function written against the native-function template: it is handed the caller's
 // argument block, reads the two interned names the script passed, and invokes the function it
@@ -3954,7 +3954,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings
 
-// @f4 0x141456640
+// @f4 0x141456640  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool {
 
 struct Item {
@@ -4022,7 +4022,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool
 
-// @f4 0x141456760
+// @f4 0x141456760  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_BSFixedString_ArrayWrapper {
 
 struct Variable {
@@ -4105,7 +4105,7 @@ bool NativeFunction::MarshallAndDispatch(
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_BSFixedString_ArrayWrapper
 
-// @f4 0x141456900
+// @f4 0x141456900  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_bool_BSFixedString_ArrayWrapper {
 
 struct Variable {
@@ -4188,7 +4188,7 @@ bool NativeFunction::MarshallAndDispatch(
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_bool_BSFixedString_ArrayWrapper
 
-// @f4 0x141456aa0
+// @f4 0x141456aa0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString {
 
 struct Variable {
@@ -4263,7 +4263,7 @@ bool NativeFunction::MarshallAndDispatch(
 }
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString
 
-// @f4 0x141456d20
+// @f4 0x141456d20  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_322960b9 {
 // A single word of lock-free state in the thread scrap allocator; the qualifier
 // reflects that the word is shared with other threads.
@@ -4304,7 +4304,7 @@ CallableImpl* std_Func_impl_Copy_lambda_322960b9(CallableImpl* self, void* stora
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_322960b9
 
-// @f4 0x141456da0
+// @f4 0x141456da0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ac92e720 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ac92e720;
@@ -4356,7 +4356,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ac92e720_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ac92e720
 
-// @f4 0x141456e20
+// @f4 0x141456e20  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_322960b9 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_322960b9...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -4406,7 +4406,7 @@ void Lambda322960b9FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_322960b9
 
-// @f4 0x141456e80
+// @f4 0x141456e80  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ac92e720 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ac92e720...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -4456,7 +4456,7 @@ void Lambdaac92e720FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ac92e720
 
-// @f4 0x141456ee0
+// @f4 0x141456ee0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_322960b9 {
 // src: RTTI (std::_Func_impl of a lambda returning bool and taking BSScrapArray<BSScript::Variable>&); the captures
 struct LambdaImpl {
@@ -4475,7 +4475,7 @@ bool std_Func_impl_Do_call_lambda_322960b9(LambdaImpl* impl, void* _V0)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_322960b9
 
-// @f4 0x141456f00
+// @f4 0x141456f00  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ac92e720 {
 // src: RTTI (std::_Func_impl of a lambda returning bool and taking BSScrapArray<BSScript::Variable>&); the captures
 struct LambdaImpl {
@@ -4494,7 +4494,7 @@ bool std_Func_impl_Do_call_lambda_ac92e720(LambdaImpl* impl, void* _V0)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ac92e720
 
-// @f4 0x141456f60
+// @f4 0x141456f60  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_322960b9 {
 struct UnkObject {
     uint64_t unk00;
@@ -4506,7 +4506,7 @@ void* std_Func_impl_Get_lambda_322960b9(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_322960b9
 
-// @f4 0x141456f70
+// @f4 0x141456f70  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ac92e720 {
 struct UnkObject {
     uint64_t unk00;
@@ -4518,7 +4518,7 @@ void* std_Func_impl_Get_lambda_ac92e720(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ac92e720
 
-// @f4 0x141456f80
+// @f4 0x141456f80  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_322960b9 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_322960b9;
@@ -4570,7 +4570,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_322960b9_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_322960b9
 
-// @f4 0x141457000
+// @f4 0x141457000  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ac92e720 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ac92e720;
@@ -4622,7 +4622,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ac92e720_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ac92e720
 
-// @f4 0x141457080
+// @f4 0x141457080  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_322960b9_RTTI_Type_Descriptor[];
@@ -4632,7 +4632,7 @@ void* std_Func_impl_Target_type_lambda_322960b9()
     return lambda_322960b9_RTTI_Type_Descriptor;
 }
 
-// @f4 0x141457090
+// @f4 0x141457090  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ac92e720_RTTI_Type_Descriptor[];
@@ -4642,7 +4642,7 @@ void* std_Func_impl_Target_type_lambda_ac92e720()
     return lambda_ac92e720_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1414570a0
+// @f4 0x1414570a0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_322960b9 {
 class MemoryManager;
 
@@ -4667,7 +4667,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_322960b9(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_322960b9
 
-// @f4 0x1414570f0
+// @f4 0x1414570f0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ac92e720 {
 class MemoryManager;
 
@@ -4692,7 +4692,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ac92e720(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ac92e720
 
-// @f4 0x141457140
+// @f4 0x141457140  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_322960b9 {
 class MemoryManager;
 
@@ -4716,7 +4716,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_322960b9(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_322960b9
 
-// @f4 0x141457190
+// @f4 0x141457190  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ac92e720 {
 class MemoryManager;
 
@@ -4740,7 +4740,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ac92e720(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ac92e720
 
-// @f4 0x142add660
+// @f4 0x142add660  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings {
 class BSFixedString;
 
@@ -4756,7 +4756,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings
 
-// @f4 0x142add690
+// @f4 0x142add690  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSUtilityBindings[];
@@ -4771,7 +4771,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings
 
-// @f4 0x142add6c0
+// @f4 0x142add6c0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings {
 class BSFixedString;
 
@@ -4787,7 +4787,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings
 
-// @f4 0x142add6f0
+// @f4 0x142add6f0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSUtilityBindings {
 class BSFixedString;
 
@@ -4803,7 +4803,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSUtilityBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSUtilityBindings
 
-// @f4 0x142add720
+// @f4 0x142add720  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSUtilityBindings[];

@@ -15,7 +15,7 @@
 #include "types/NiTransformController.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c44c90
+// @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
 // Layouts from the 1.10.155 PDB (src: PDB 1.10.155).
 struct NiStream;
@@ -113,7 +113,7 @@ void NiSequence::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiSequence_LoadBinary
 
-// @f4 0x141c44db0
+// @f4 0x141c44db0  gamebryo/corelibs/nianimation/NiSequence.cpp:179
 namespace ns_NiSequence_LinkObject {
 struct NiRefObject {
     virtual void s0();
@@ -274,7 +274,7 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
 }
 }   // namespace ns_NiSequence_LinkObject
 
-// @f4 0x141c44f20
+// @f4 0x141c44f20  gamebryo/corelibs/nianimation/NiSequence.cpp:136
 void NiObject_RegisterStreamables();
 
 void NiSequence_RegisterStreamables(void)
@@ -283,7 +283,7 @@ void NiSequence_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c44f30
+// @f4 0x141c44f30  gamebryo/corelibs/nianimation/NiSequence.cpp:142
 void NiObject_SaveBinary();
 
 void NiSequence_SaveBinary(void)
@@ -292,7 +292,7 @@ void NiSequence_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c44f40
+// @f4 0x141c44f40  gamebryo/corelibs/nianimation/NiSequence.cpp:194
 void NiObject_IsEqual();
 
 void NiSequence_IsEqual(void)
@@ -301,7 +301,7 @@ void NiSequence_IsEqual(void)
     return;
 }
 
-// @f4 0x141c44f50
+// @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -320,7 +320,7 @@ void NiSequence_CreateObject()
     }
 }
 
-// @f4 0x141c45150
+// @f4 0x141c45150  gamebryo/corelibs/nianimation/NiSequence.cpp:59
 namespace ns_NiSequence_CreateFromKFFile {
 struct NiStream {
     uint8_t unk00[0x700];
@@ -364,7 +364,7 @@ void NiSequence_CreateFromKFFile(void* pcSequenceFile, uint32_t uiIndex, NiRefOb
 }
 }   // namespace ns_NiSequence_CreateFromKFFile
 
-// @f4 0x141c45310
+// @f4 0x141c45310  gamebryo/corelibs/nianimation/NiSequence.cpp:27
 namespace ns_NiSequence_ctor {
 // src: PC_PDB_2019 0x141c45310
 
@@ -481,7 +481,7 @@ NiSequence::NiSequence(char const* apcName, unsigned int auiInitSize, unsigned i
 }
 }   // namespace ns_NiSequence_ctor
 
-// @f4 0x141c45440
+// @f4 0x141c45440  gamebryo/corelibs/nianimation/NiSequence.cpp:118
 namespace ns_NiSequence_AddNameControllerPair {
 class NiRefObject
 {
@@ -593,7 +593,7 @@ unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* apcName, N
 }
 }   // namespace ns_NiSequence_AddNameControllerPair
 
-// @f4 0x141c45570
+// @f4 0x141c45570  gamebryo/corelibs/nianimation/NiSequence.cpp:151
 namespace ns_CreateNS_NiSequence_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -614,7 +614,7 @@ void CreateNS_NiSequence_Create()
 }
 }   // namespace ns_CreateNS_NiSequence_Create
 
-// @f4 0x141c45600
+// @f4 0x141c45600  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_char_NiTMallocInterface_char_ctor {
 // NiTArray<char*, NiTMallocInterface<char*>> (Gamebryo array of 8-byte char* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_char {
@@ -648,7 +648,7 @@ NiTArray_char* ConstructNiTArray_char(NiTArray_char* array, uint16_t uiMaxSize, 
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_ctor
 
-// @f4 0x141c45650
+// @f4 0x141c45650  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiTransformController {
 // NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController>>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiPointer_NiTransformController {
@@ -682,7 +682,7 @@ NiTArray_NiPointer_NiTransformController* ConstructNiTArray_NiPointer_NiTransfor
 }
 }   // namespace ns_NiTArray_ctor_NiTransformController
 
-// @f4 0x141c456a0
+// @f4 0x141c456a0  gamebryo/corelibs/nimain/NiTArray.inl:464
 namespace ns_NiTObjectArray_NiPointer_NiTransformController_ctor {
 struct NiTObjectArray_NiPointer_NiTransformController { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_vftable_NiTransformController[]; extern const void* const NiTObjectArray_NiPointer_NiTransformController_vftable[];
@@ -690,7 +690,7 @@ void* NiTNewInterface_NiPointer_NiTransformController_Allocate(size_t count);
 NiTObjectArray_NiPointer_NiTransformController* ConstructNiTObjectArray_NiPointer_NiTransformController(NiTObjectArray_NiPointer_NiTransformController* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_vftable_NiTransformController; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiTNewInterface_NiPointer_NiTransformController_Allocate(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTObjectArray_NiPointer_NiTransformController_vftable; return a; }
 }   // namespace ns_NiTObjectArray_NiPointer_NiTransformController_ctor
 
-// @f4 0x141c45700
+// @f4 0x141c45700  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_char_ctor {
 // NiTPrimitiveArray<char*>, a NiTArray<char*, NiTMallocInterface<char*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -727,7 +727,7 @@ NiTPrimitiveArray_char* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char* 
 }
 }   // namespace ns_NiTPrimitiveArray_char_ctor
 
-// @f4 0x141c457e0
+// @f4 0x141c457e0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -978,7 +978,7 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiSequence_scalar_deleting_dtor
 
-// @f4 0x141c45c10
+// @f4 0x141c45c10  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -1018,7 +1018,7 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** it
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate
 
-// @f4 0x141c45cb0
+// @f4 0x141c45cb0  gamebryo/corelibs/nianimation/NiSequence.h:42
 namespace ns_NiSequence_GetRTTI {
 extern const NiRTTI NiSequence_ms_RTTI;
 
@@ -1034,7 +1034,7 @@ const NiRTTI* NiSequence::GetRTTI() const
 }
 }   // namespace ns_NiSequence_GetRTTI
 
-// @f4 0x141c45cc0
+// @f4 0x141c45cc0  gamebryo/corelibs/nimain/NiTArray.inl:53
 // Stand-in for the object that owns a pointer array and a 16-bit element count.
 class Unk {
 public:
@@ -1054,7 +1054,7 @@ unsigned short Unk::NiTArray_GetSize_NiTransformController()
     return unk12;
 }
 
-// @f4 0x141c45cd0
+// @f4 0x141c45cd0  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_char_NiTMallocInterface_char_RemoveAt {
 class NiObject;
 
@@ -1087,7 +1087,7 @@ NiObject* NiObjectArray::NiTArray_char_NiTMallocInterface_char_RemoveAt(uint32_t
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_RemoveAt
 
-// @f4 0x141c45d20
+// @f4 0x141c45d20  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_RemoveAt_NiTransformController {
 class NiRefObject
 {
@@ -1187,7 +1187,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTransformController(uint32_t uiIndex) 
 }
 }   // namespace ns_NiTArray_RemoveAt_NiTransformController
 
-// @f4 0x141c45df0
+// @f4 0x141c45df0  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_char_NiTMallocInterface_char_SetAt {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
@@ -1218,7 +1218,7 @@ void NiTArray_char_NiTMallocInterface_char_SetAt(SlotArray* array, unsigned int 
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_SetAt
 
-// @f4 0x141c45e60
+// @f4 0x141c45e60  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiTransformController {
 class NiRefObject
 {
@@ -1300,7 +1300,7 @@ void NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTran
 }
 }   // namespace ns_NiTArray_SetAt_NiTransformController
 
-// @f4 0x141c45f30
+// @f4 0x141c45f30  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_char_NiTMallocInterface_char_SetAtGrow {
 struct Object
 {
@@ -1324,7 +1324,7 @@ uint32_t NiTArray_char_NiTMallocInterface_char_SetAtGrow(Object* object, uint32_
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_SetAtGrow
 
-// @f4 0x141c45f80
+// @f4 0x141c45f80  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiTransformController {
 struct ArrayEntry;
 
@@ -1352,7 +1352,7 @@ uint32_t IndexedArray::NiTArray_SetAtGrow_NiTransformController(uint32_t uiIndex
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiTransformController
 
-// @f4 0x141c45ff0
+// @f4 0x141c45ff0  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_char_NiTMallocInterface_char_SetSize {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -1408,7 +1408,7 @@ void NiTArray_char_NiTMallocInterface_char_SetSize(PointerArray* array, uint16_t
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_SetSize
 
-// @f4 0x142af1cb0
+// @f4 0x142af1cb0  gamebryo/corelibs/nianimation/NiSequence.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSequence_ms_RTTI;

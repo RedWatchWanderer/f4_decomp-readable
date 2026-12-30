@@ -6,7 +6,7 @@ extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[64];
 }
 
-// @f4 0x1414f64b0
+// @f4 0x1414f64b0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:302
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2

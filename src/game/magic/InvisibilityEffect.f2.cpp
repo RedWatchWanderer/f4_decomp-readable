@@ -4,7 +4,7 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x140c60210
+// @f4 0x140c60210  game/magic/InvisibilityEffect.cpp:78
 // src: PC_PDB_2019 0x140c60210
 
 class ActorValueInfo;

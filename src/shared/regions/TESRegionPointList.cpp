@@ -16,7 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ValueChainNode.h"
 
-// @f4 0x140296fa0
+// @f4 0x140296fa0  shared/regions/TESRegionPointList.cpp:32
 namespace ns_TESRegionPointList_ScaleResult_Matches {
 class TESRegionPoint;
 extern float real_3a83126f;
@@ -51,7 +51,7 @@ bool ScaleResult::Matches(void* apPoint, float afDistance)
 }
 }   // namespace ns_TESRegionPointList_ScaleResult_Matches
 
-// @f4 0x140297000
+// @f4 0x140297000  shared/regions/TESRegionPointList.cpp:51
 struct S {
     uint64_t a;
     uint64_t b;
@@ -82,7 +82,7 @@ S* TESRegionPointList_ctor(S* self, uint8_t v)
     return result;
 }
 
-// @f4 0x140297040
+// @f4 0x140297040  shared/regions/TESRegionPointList.cpp:63
 namespace ns_TESRegionPointList_dtor {
 struct MemoryManager
 {
@@ -124,7 +124,7 @@ void TESRegionPointList::TESRegionPointList_dtor()
 }
 }   // namespace ns_TESRegionPointList_dtor
 
-// @f4 0x1402972c0
+// @f4 0x1402972c0  shared/regions/TESRegionPointList.cpp:182
 namespace ns_TESRegionPointList_GetDistanceInsideAtMax {
 // Stand-in for the pointed-to type until include/ defines it.
 struct TESRegionPointList {
@@ -137,7 +137,7 @@ struct TESRegionPointList {
 int TESRegionPointList::GetDistanceInsideAtMax() { return iDistanceInsideAtMax; }
 }   // namespace ns_TESRegionPointList_GetDistanceInsideAtMax
 
-// @f4 0x1402972d0
+// @f4 0x1402972d0  shared/regions/TESRegionPointList.cpp:190
 namespace ns_TESRegionPointList_SetDistanceInsideAtMax {
 // Stand-in for the owner class until include/ defines it.
 struct TESRegionPointList {
@@ -150,7 +150,7 @@ struct TESRegionPointList {
 void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance) { this->value = aiDistance; }
 }   // namespace ns_TESRegionPointList_SetDistanceInsideAtMax
 
-// @f4 0x140297670
+// @f4 0x140297670  shared/regions/TESRegionPointList.cpp:309
 namespace ns_TESRegionPointList_RemoveRPL {
 class TESRegionPoint{public:NiPoint2 Point;};
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -161,7 +161,7 @@ BSSimpleList<TESRegionPoint*>*next=m_pkNext;if(next||m_item){BSSimpleList<TESReg
 --iCount;if(bOwnsPointMemory)operator_delete_BGSAIWorldLocation(apPoint);Minimums.x=Minimums.y=FLT_MAX;Maximums.x=Maximums.y=-FLT_MAX;return true;}
 }   // namespace ns_TESRegionPointList_RemoveRPL
 
-// @f4 0x1402977f0
+// @f4 0x1402977f0  shared/regions/TESRegionPointList.cpp:336
 namespace ns_TESRegionPointList_Clear {
 extern "C" void BSSimpleList_TESRegionPoint_RemoveAll(void* self, void* a, void* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -220,7 +220,7 @@ extern "C" void TESRegionPointList_Clear(TESRegionPointList* self)
 }
 }   // namespace ns_TESRegionPointList_Clear
 
-// @f4 0x140297ae0
+// @f4 0x140297ae0  shared/regions/TESRegionPointList.cpp:552
 namespace ns_TESRegionPointList_RecalculateExtents {
 struct TESRegionPointList {
     char pad00[0x1c];
@@ -240,7 +240,7 @@ void TESRegionPointList::RecalculateExtents()
 }
 }   // namespace ns_TESRegionPointList_RecalculateExtents
 
-// @f4 0x140297b10
+// @f4 0x140297b10  shared/regions/TESRegionPointList.cpp:467
 namespace ns_TESRegionPointList_GetMinX {
 extern float real_7f7fffff;
 
@@ -277,7 +277,7 @@ float TESRegionPointList::GetMinX()
 }
 }   // namespace ns_TESRegionPointList_GetMinX
 
-// @f4 0x140297b50
+// @f4 0x140297b50  shared/regions/TESRegionPointList.cpp:489
 namespace ns_TESRegionPointList_GetMaxX {
 extern const float real_ff7fffff;
 // src: reasoned cached maximum over an optional chain of scalar entries.
@@ -299,7 +299,7 @@ float GetMaximumLinkedScalar(const void *owner) {
 }
 }   // namespace ns_TESRegionPointList_GetMaxX
 
-// @f4 0x140297b90
+// @f4 0x140297b90  shared/regions/TESRegionPointList.cpp:511
 namespace ns_TESRegionPointList_GetMinY {
 extern float real_7f7fffff;
 
@@ -336,7 +336,7 @@ float TESRegionPointList::GetMinY()
 }
 }   // namespace ns_TESRegionPointList_GetMinY
 
-// @f4 0x140297bd0
+// @f4 0x140297bd0  shared/regions/TESRegionPointList.cpp:533
 namespace ns_TESRegionPointList_GetMaxY {
 extern float real_ff7fffff;
 
@@ -376,7 +376,7 @@ float TESRegionPointList::GetMaxY()
 }
 }   // namespace ns_TESRegionPointList_GetMaxY
 
-// @f4 0x140297f70
+// @f4 0x140297f70  shared/regions/TESRegionPointList.cpp:650
 namespace ns_TESRegionPointList_Copy {
 // TESRegionPointList::Copy  // src: PDB 1.10.155
 
@@ -454,7 +454,7 @@ TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
 }
 }   // namespace ns_TESRegionPointList_Copy
 
-// @f4 0x140298090
+// @f4 0x140298090  shared/regions/TESRegionPointList.cpp:682
 namespace ns_TESRegionPointList_Validate {
 
 class TESRegionPoint {
@@ -523,7 +523,7 @@ fail:
 }
 }   // namespace ns_TESRegionPointList_Validate
 
-// @f4 0x140298160
+// @f4 0x140298160  shared/regions/TESRegionPointList.cpp:697
 namespace ns_TESRegionPointList_CanAddBetweenPoints {
 
 class TESRegionPoint
@@ -575,7 +575,7 @@ bool TESRegionPointList::CanAddBetweenPoints(const TESRegionPoint* apPoint, floa
 }
 }   // namespace ns_TESRegionPointList_CanAddBetweenPoints
 
-// @f4 0x140298200
+// @f4 0x140298200  shared/regions/TESRegionPointList.cpp:730
 namespace ns_TESRegionPointList_SelfIntersects {
 // addr: 0x140298200
 // src: public PC_PDB_2019 0x140298200
@@ -650,7 +650,7 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
 }
 }   // namespace ns_TESRegionPointList_SelfIntersects
 
-// @f4 0x140298800
+// @f4 0x140298800  shared/regions/TESRegionPointList.cpp:950
 
 class TESRegionPoint {
 public:
@@ -691,7 +691,7 @@ bool TESRegionPointList::SegmentIntersects(const TESRegionPoint* start, const TE
     return false;
 }
 
-// @f4 0x1402989e0
+// @f4 0x1402989e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRegionPointList_lambda_0e671296_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -707,7 +707,7 @@ bool TESRegionPointList_lambda_0e671296_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESRegionPointList_lambda_0e671296_operator_call
 
-// @f4 0x140298a60
+// @f4 0x140298a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRegionPointList_lambda_e10049c8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -723,7 +723,7 @@ bool TESRegionPointList_lambda_e10049c8_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESRegionPointList_lambda_e10049c8_operator_call
 
-// @f4 0x140298af0
+// @f4 0x140298af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionPointList_lambda_e9d86f48_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -743,7 +743,7 @@ bool TESRegionPointList_lambda_e9d86f48_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_TESRegionPointList_lambda_e9d86f48_operator_call
 
-// @f4 0x140298b40
+// @f4 0x140298b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionPointList_lambda_e9d86f48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -763,7 +763,7 @@ bool TESRegionPointList_lambda_e9d86f48_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TESRegionPointList_lambda_e9d86f48_helper_func_cdecl
 
-// @f4 0x140298bc0
+// @f4 0x140298bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionPointList_lambda_9278667e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -775,7 +775,7 @@ bool TESRegionPointList_lambda_9278667e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESRegionPointList_lambda_9278667e_operator_call
 
-// @f4 0x140298be0
+// @f4 0x140298be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionPointList_lambda_9278667e_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -797,7 +797,7 @@ void* TESRegionPointList_ScaleResult_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140298c60
+// @f4 0x140298c60  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionPoint_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -852,7 +852,7 @@ Cls* Cls::BSSimpleList_TESRegionPoint_scalar_deleting_dtor(int flags)
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_scalar_deleting_dtor
 
-// @f4 0x140298d60
+// @f4 0x140298d60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESRegionPoint_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -888,7 +888,7 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** item, Valu
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_AddHead
 
-// @f4 0x140298e00
+// @f4 0x140298e00  shared/regions/TESRegionPointList.h:85
 // TESRegionPointList_Find_2: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
@@ -899,7 +899,7 @@ bool TESRegionPointList_Find_2()
     return TESRegionPointList_Find() != 0;
 }
 
-// @f4 0x140298e90
+// @f4 0x140298e90  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESRegionPoint_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -970,7 +970,7 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_Remove
 
-// @f4 0x140298fc0
+// @f4 0x140298fc0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESRegionPoint_RemoveAll {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1012,7 +1012,7 @@ void BSSimpleList_TESRegionPoint_RemoveAll(ListNode* head, ReleaseNode apDealloc
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_RemoveAll
 
-// @f4 0x140299090
+// @f4 0x140299090  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionPoint_RemoveHead {
 struct ListNode
 {
@@ -1066,7 +1066,7 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeall
 }
 }   // namespace ns_BSSimpleList_TESRegionPoint_RemoveHead
 
-// @f4 0x1429bf790
+// @f4 0x1429bf790  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESRegionPointList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

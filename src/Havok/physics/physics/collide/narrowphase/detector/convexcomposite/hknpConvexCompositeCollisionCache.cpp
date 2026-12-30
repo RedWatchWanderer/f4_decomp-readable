@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x1418ea9b0
+// @f4 0x1418ea9b0  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionCache.cpp:18
 namespace ns_hknpConvexCompositeCollisionCache_construct {
 struct hknpBodyQualityLibrary {
     int32_t unk00;
@@ -123,7 +123,7 @@ void hknpConvexCompositeCollisionCache_construct(hknpWorld* world, const hknpBod
 }
 }   // namespace ns_hknpConvexCompositeCollisionCache_construct
 
-// @f4 0x1418eaac0
+// @f4 0x1418eaac0  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionCache.inl:11
 class hkAabb;
 struct hknpConvexCompositeCollisionCache;
 
@@ -157,7 +157,7 @@ void hknpConvexCompositeCollisionCache_init(hknpConvexCompositeCollisionCache* o
     object->m_numHits = (uint32_t)zero;
 }
 
-// @f4 0x1418eab00
+// @f4 0x1418eab00  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.h:189
 struct hknpCompositeCollisionCache;
 
 struct hknpCompositeCollisionCache

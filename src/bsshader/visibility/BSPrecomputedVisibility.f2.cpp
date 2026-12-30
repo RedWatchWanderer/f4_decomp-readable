@@ -14,7 +14,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1427ad1f0
+// @f4 0x1427ad1f0  bsshader/visibility/BSPrecomputedVisibility.cpp:767
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
 extern "C" void Umbra_Tome_getBounds(void* self, void* out1, void* out2);
 
@@ -52,7 +52,7 @@ extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(Cell
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome
 
-// @f4 0x1427ae1a0
+// @f4 0x1427ae1a0  bsshader/visibility/BSPrecomputedVisibility.cpp:1237
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds {
 namespace Umbra
 {
@@ -128,7 +128,7 @@ bool BSPrecomputedVisibility::MultiCellVisibilityData::IsPointInBounds(NiPoint3 
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds
 
-// @f4 0x1427b1e90
+// @f4 0x1427b1e90  bsshader/visibility/BSPrecomputedVisibility.cpp:150
 namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::OcclusionBuffer,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
@@ -463,7 +463,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTArray(const NiCamera* apCamera
 }
 }   // namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray
 
-// @f4 0x1427b2210
+// @f4 0x1427b2210  bsshader/visibility/BSPrecomputedVisibility.cpp:150
 namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena {
 namespace Umbra {
 class OcclusionBuffer;
@@ -709,7 +709,7 @@ bool GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena(NiCamera* apCamera
 }
 }   // namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTObjectArena
 
-// @f4 0x1427b2560
+// @f4 0x1427b2560  bsshader/visibility/BSPrecomputedVisibility.cpp:150
 namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::ShadowCullerExt,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
@@ -1036,7 +1036,7 @@ bool GatherVisible3D_Recursive_ShadowCullerExt_BSTArray(const NiCamera* apCamera
 }
 }   // namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray
 
-// @f4 0x1427b28d0
+// @f4 0x1427b28d0  bsshader/visibility/BSPrecomputedVisibility.cpp:150
 namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTObjectArena {
 namespace Umbra {
 class ShadowCullerExt;

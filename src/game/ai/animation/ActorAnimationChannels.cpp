@@ -30,7 +30,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f62670
+// @f4 0x140f62670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -43,7 +43,7 @@ bool ActorAnimationChannels_lambda_3917b636_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call
 
-// @f4 0x140f626c0
+// @f4 0x140f626c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorAnimationChannels_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -63,7 +63,7 @@ bool ActorAnimationChannels_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_ActorAnimationChannels_lambda_4b841932_operator_call
 
-// @f4 0x140f62720
+// @f4 0x140f62720  game/ai/AIProcess.h:1380
 namespace ns_ActorAnimationChannels_lambda_b3f7c57d_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -74,7 +74,7 @@ int32_t ActorAnimationChannels_lambda_b3f7c57d_operator_call(void** owner)
 }
 }   // namespace ns_ActorAnimationChannels_lambda_b3f7c57d_operator_call
 
-// @f4 0x140f62750
+// @f4 0x140f62750  game/ai/AIProcess.h:1395
 namespace ns_ActorAnimationChannels_lambda_fc91e28d_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -85,7 +85,7 @@ int32_t ActorAnimationChannels_lambda_fc91e28d_operator_call(void** owner)
 }
 }   // namespace ns_ActorAnimationChannels_lambda_fc91e28d_operator_call
 
-// @f4 0x140f627d0
+// @f4 0x140f627d0  game/ai/animation/ActorAnimationChannels.cpp:85
 namespace ns_ActorSpeedChannel_Actor_float_ctor {
 struct Object
 {
@@ -102,7 +102,7 @@ Object* ActorSpeedChannel_Actor_float_ctor(Object* apThis)
 }
 }   // namespace ns_ActorSpeedChannel_Actor_float_ctor
 
-// @f4 0x140f62a70
+// @f4 0x140f62a70  game/ai/animation/ActorAnimationChannels.cpp:137
 namespace ns_ActorSpeedChannel_Actor_float_Reset {
 extern char FixedStrings_strSpeed;
 
@@ -170,7 +170,7 @@ void ActorSpeedChannel<T, V>::Reset(const T& arActorC)
 template class ActorSpeedChannel<Actor, float>;
 }   // namespace ns_ActorSpeedChannel_Actor_float_Reset
 
-// @f4 0x140f62ad0
+// @f4 0x140f62ad0  game/ai/animation/ActorAnimationChannels.cpp:149
 namespace ns_ActorPitchChannel_Actor_float_operator_call {
 class ScaledValueSource;
 extern float RAD_TO_DEG_ActorAnimationChannels;                          // the scale
@@ -183,7 +183,7 @@ void ActorPitchChannel_Actor_float_operator_call(void* a, void* b, void* c, Scal
 }
 }   // namespace ns_ActorPitchChannel_Actor_float_operator_call
 
-// @f4 0x140f62b00
+// @f4 0x140f62b00  game/ai/animation/ActorAnimationChannels.cpp:158
 namespace ns_ActorRollChannel_Actor_float_operator_call {
 class ScaledValueSource;
 extern float RAD_TO_DEG_ActorAnimationChannels;                          // the scale
@@ -196,7 +196,7 @@ void ActorRollChannel_Actor_float_operator_call(void* a, void* b, void* c, Scale
 }
 }   // namespace ns_ActorRollChannel_Actor_float_operator_call
 
-// @f4 0x140f62b30
+// @f4 0x140f62b30  game/ai/animation/ActorAnimationChannels.cpp:164
 namespace ns_ActorTurnDeltaChannel_Actor_float_ctor {
 struct Integer {
     int value;
@@ -209,7 +209,7 @@ Integer* ActorTurnDeltaChannel_Actor_float_ctor(Integer* integer)
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_ctor
 
-// @f4 0x140f62ca0
+// @f4 0x140f62ca0  game/ai/animation/ActorAnimationChannels.cpp:210
 namespace ns_ActorTurnDeltaChannel_Actor_float_Reset {
 struct IAnimationGraphManagerHolder
 {
@@ -249,7 +249,7 @@ void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Actor* arActorC)
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_Reset
 
-// @f4 0x140f62cd0
+// @f4 0x140f62cd0  game/ai/animation/ActorAnimationChannels.cpp:220
 namespace ns_ActorPitchDeltaChannel_Actor_float_operator_call {
 class ScaledValueSource;
 extern float RAD_TO_DEG_ActorAnimationChannels;                          // the scale
@@ -262,7 +262,7 @@ void ActorPitchDeltaChannel_Actor_float_operator_call(void* a, void* b, void* c,
 }
 }   // namespace ns_ActorPitchDeltaChannel_Actor_float_operator_call
 
-// @f4 0x140f62d00
+// @f4 0x140f62d00  game/ai/animation/ActorAnimationChannels.cpp:227
 namespace ns_ActorDirectionChannel_Actor_float_ctor {
 struct Object
 {
@@ -279,7 +279,7 @@ Object* ActorDirectionChannel_Actor_float_ctor(Object* apThis)
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_ctor
 
-// @f4 0x140f62d20
+// @f4 0x140f62d20  game/ai/animation/ActorAnimationChannels.cpp:236
 namespace ns_ActorDirectionChannel_Actor_float_operator_call {
 // src: PDB 1.10.155 (class BSFixedString)
 
@@ -396,7 +396,7 @@ void ActorDirectionChannel<Actor, float>::operator()(const BSFixedString& __form
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_operator_call
 
-// @f4 0x140f62f50
+// @f4 0x140f62f50  game/ai/animation/ActorAnimationChannels.cpp:276
 namespace ns_ActorDirectionChannel_Actor_float_Reset {
 extern unsigned char FixedStrings_strDirection[];
 
@@ -438,7 +438,7 @@ void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_Reset
 
-// @f4 0x140f62fa0
+// @f4 0x140f62fa0  game/ai/animation/ActorAnimationChannels.cpp:283
 namespace ns_ActorDirectionDegreesChannel_Actor_float_ctor {
 struct Object
 {
@@ -455,7 +455,7 @@ Object* ActorDirectionDegreesChannel_Actor_float_ctor(Object* apThis)
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_ctor
 
-// @f4 0x140f62fc0
+// @f4 0x140f62fc0  game/ai/animation/ActorAnimationChannels.cpp:290
 namespace ns_ActorDirectionDegreesChannel_Actor_float_operator_call {
 // src: PC_PDB_2019 RAD_TO_DEG
 extern const float RAD_TO_DEG_ActorAnimationChannels;
@@ -558,7 +558,7 @@ template void ActorDirectionDegreesChannel<Actor, float>::operator()(
     const BSFixedString&, bool, const Actor&, float&);
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_operator_call
 
-// @f4 0x140f630c0
+// @f4 0x140f630c0  game/ai/animation/ActorAnimationChannels.cpp:311
 namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset {
 extern unsigned char FixedStrings_strDirection[];
 
@@ -600,7 +600,7 @@ void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* arA
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_Reset
 
-// @f4 0x140f63110
+// @f4 0x140f63110  game/ai/animation/ActorAnimationChannels.cpp:325
 namespace ns_HandleWeaponSpeedChannel {
 
 
@@ -638,7 +638,7 @@ void HandleWeaponSpeedChannel(BGSEquipIndex aEquipIndex, Actor const& arActorC, 
 }
 }   // namespace ns_HandleWeaponSpeedChannel
 
-// @f4 0x140f63180
+// @f4 0x140f63180  game/ai/animation/ActorAnimationChannels.cpp:336
 namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call {
 
 struct TBO_InstanceData
@@ -683,7 +683,7 @@ void Channel::ActorWeaponSpeedChannel_Actor_float_operator_call(const void* anim
 }
 }   // namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call
 
-// @f4 0x140f63240
+// @f4 0x140f63240  game/ai/animation/ActorAnimationChannels.cpp:354
 namespace ns_ActorWantBlockChannel_Actor_int_operator_call {
 struct Arg3;
 struct Arg4;
@@ -706,7 +706,7 @@ Arg4* ActorWantBlockChannel_Actor_int_operator_call(void*, void*, void*, Arg3* a
 }
 }   // namespace ns_ActorWantBlockChannel_Actor_int_operator_call
 
-// @f4 0x140f63260
+// @f4 0x140f63260  game/ai/animation/ActorAnimationChannels.cpp:363
 float VATS_GetUpdateMult(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_VATS;
@@ -721,7 +721,7 @@ uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t
     return arfVal;
 }
 
-// @f4 0x140f632a0
+// @f4 0x140f632a0  game/ai/animation/ActorAnimationChannels.cpp:374
 extern "C" {
 float Actor_GetMaxWardPower(void* subject);
 void* BSTSingletonImplicit_ActorValue_QInstance();
@@ -757,7 +757,7 @@ void ActorWardHealthChannel_Actor_float_operator_call(int category, int kind, in
     *result = output;
 }
 
-// @f4 0x140f63310
+// @f4 0x140f63310  game/ai/animation/ActorAnimationChannels.cpp:386
 // The interface at 0x48 of the target (virtual 0x98).
 class ActorCopyGraphVariableChannel_Actor_float_operator_call_Interface
 {
@@ -782,7 +782,7 @@ void* ActorCopyGraphVariableChannel_Actor_float_operator_call(void*, void* a, vo
     return target->handler.Handle(a, b);
 }
 
-// @f4 0x140f63330
+// @f4 0x140f63330  game/ai/animation/ActorAnimationChannels.cpp:397
 namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call {
 struct IAnimationGraphManagerHolder
 {
@@ -821,7 +821,7 @@ void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* ar
 }
 }   // namespace ns_ActorCopyGraphVariableChannel_Actor_int_operator_call
 
-// @f4 0x140f63350
+// @f4 0x140f63350  game/ai/animation/ActorAnimationChannels.cpp:406
 namespace ns_ActorCCSuportChannel_Actor_bool_operator_call {
 uint64_t Actor_GetCharController(uint64_t);
 
@@ -838,7 +838,7 @@ uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t a
 }
 }   // namespace ns_ActorCCSuportChannel_Actor_bool_operator_call
 
-// @f4 0x140f63390
+// @f4 0x140f63390  game/ai/animation/ActorAnimationChannels.cpp:416
 namespace ns_ActorCCOnStairsChannel_Actor_bool_operator_call {
 uint64_t Actor_GetCharController(uint64_t);
 
@@ -855,7 +855,7 @@ uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t
 }
 }   // namespace ns_ActorCCOnStairsChannel_Actor_bool_operator_call
 
-// @f4 0x140f633d0
+// @f4 0x140f633d0  game/ai/animation/ActorAnimationChannels.cpp:426
 namespace ns_ActorCCNormDotUpChannel_Actor_float_operator_call {
 extern __declspec(align(16)) float bhkCharacterController_UpVecSC[4];
 extern float real_3f800000;
@@ -885,7 +885,7 @@ void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unus
 }
 }   // namespace ns_ActorCCNormDotUpChannel_Actor_float_operator_call
 
-// @f4 0x140f63620
+// @f4 0x140f63620  game/ai/animation/ActorAnimationChannels.cpp:495
 namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call {
 extern const float real_3f800000;
 
@@ -917,7 +917,7 @@ void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unus
 }
 }   // namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call
 
-// @f4 0x140f636a0
+// @f4 0x140f636a0  game/ai/animation/ActorAnimationChannels.cpp:506
 namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_Reset {
 struct Object
 {
@@ -937,7 +937,7 @@ void ActorMovementDeltaSmoothedChannel_Actor_float_Reset(Object* object)
 }
 }   // namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_Reset
 
-// @f4 0x140f636d0
+// @f4 0x140f636d0  game/ai/animation/ActorAnimationChannels.cpp:513
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_ctor {
 extern unsigned char ActorMovementDeltaSmoothedChannel_Actor_float_vftable[];
 extern unsigned char ActorSpeedSmoothedChannel_Actor_float_vftable[];
@@ -962,7 +962,7 @@ uint64_t ActorSpeedSmoothedChannel_Actor_float_ctor(uint64_t self)
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f63730
+// @f4 0x140f63730  game/ai/animation/ActorAnimationChannels.cpp:518
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -979,7 +979,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f63750
+// @f4 0x140f63750  game/ai/animation/ActorAnimationChannels.cpp:522
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset {
 float TESObjectREFR_GetScale(uint64_t);
 
@@ -995,7 +995,7 @@ float ActorSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t arActo
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset
 
-// @f4 0x140f63790
+// @f4 0x140f63790  game/ai/animation/ActorAnimationChannels.cpp:532
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 struct ScaledResultOwner {
     uint8_t unk00[0x20];
@@ -1012,7 +1012,7 @@ float ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResult
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
-// @f4 0x140f637c0
+// @f4 0x140f637c0  game/ai/animation/ActorAnimationChannels.cpp:538
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_ctor {
 // Smoothing parameters (the float values of three game settings).
 extern float fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
@@ -1055,7 +1055,7 @@ PlayerFirstSpeedSmoothedChannel* PlayerFirstSpeedSmoothedChannel::PlayerFirstSpe
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f63810
+// @f4 0x140f63810  game/ai/animation/ActorAnimationChannels.cpp:543
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -1072,7 +1072,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f63830
+// @f4 0x140f63830  game/ai/animation/ActorAnimationChannels.cpp:547
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset {
 float TESObjectREFR_GetScale(uint64_t);
 
@@ -1088,7 +1088,7 @@ float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t 
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset
 
-// @f4 0x140f63870
+// @f4 0x140f63870  game/ai/animation/ActorAnimationChannels.cpp:557
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 struct ScaledResultOwner {
     uint8_t unk00[0x20];
@@ -1105,7 +1105,7 @@ float PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(Scaled
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
-// @f4 0x140f638a0
+// @f4 0x140f638a0  game/ai/animation/ActorAnimationChannels.cpp:563
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_ctor {
 extern unsigned char ActorMovementDeltaSmoothedChannel_Actor_float_vftable[];
 extern unsigned char ActorTurnDeltaSmoothedChannel_Actor_float_vftable[];
@@ -1129,7 +1129,7 @@ uint64_t ActorTurnDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f638f0
+// @f4 0x140f638f0  game/ai/animation/ActorAnimationChannels.cpp:568
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -1146,7 +1146,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f63910
+// @f4 0x140f63910  game/ai/animation/ActorAnimationChannels.cpp:575
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 struct Result
 {
@@ -1184,7 +1184,7 @@ float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* co
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
-// @f4 0x140f63950
+// @f4 0x140f63950  game/ai/animation/ActorAnimationChannels.cpp:583
 namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_ctor {
 extern unsigned char ActorMovementDeltaSmoothedChannel_Actor_float_vftable[];
 extern unsigned char PlayerPitchDeltaSmoothedChannel_Actor_float_vftable[];
@@ -1208,7 +1208,7 @@ uint64_t PlayerPitchDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f639a0
+// @f4 0x140f639a0  game/ai/animation/ActorAnimationChannels.cpp:588
 namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -1225,7 +1225,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f639c0
+// @f4 0x140f639c0  game/ai/animation/ActorAnimationChannels.cpp:595
 extern float RAD_TO_DEG_ActorAnimationChannels;  // the scale
 
 float Actor_GetPitchSpeed(void* object);  // the measured value
@@ -1236,7 +1236,7 @@ float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* 
     return Actor_GetPitchSpeed(object) * RAD_TO_DEG_ActorAnimationChannels;
 }
 
-// @f4 0x140f639e0
+// @f4 0x140f639e0  game/ai/animation/ActorAnimationChannels.cpp:601
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor {
 struct Integer {
     int value;
@@ -1249,7 +1249,7 @@ Integer* PlayerDirectionSmoothedChannel_Actor_float_ctor(Integer* integer)
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f63b70
+// @f4 0x140f63b70  game/ai/animation/ActorAnimationChannels.cpp:636
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset {
 struct Object;
 
@@ -1269,7 +1269,7 @@ void PlayerDirectionSmoothedChannel_Actor_float_Reset(Object* apThis, unsigned _
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset
 
-// @f4 0x140f63ba0
+// @f4 0x140f63ba0  game/ai/animation/ActorAnimationChannels.cpp:646
 namespace ns_PlayerControllerXSumChannel_Actor_float_ctor {
 struct Integer {
     int value;
@@ -1282,7 +1282,7 @@ Integer* PlayerControllerXSumChannel_Actor_float_ctor(Integer* integer)
 }
 }   // namespace ns_PlayerControllerXSumChannel_Actor_float_ctor
 
-// @f4 0x140f63c80
+// @f4 0x140f63c80  game/ai/animation/ActorAnimationChannels.cpp:672
 namespace ns_PlayerControllerXSumChannel_Actor_float_Reset {
 struct Obj {
     int m_value;
@@ -1291,7 +1291,7 @@ struct Obj {
 void PlayerControllerXSumChannel_Actor_float_Reset(Obj* self) { self->m_value = 0; }
 }   // namespace ns_PlayerControllerXSumChannel_Actor_float_Reset
 
-// @f4 0x140f63c90
+// @f4 0x140f63c90  game/ai/animation/ActorAnimationChannels.cpp:681
 namespace ns_PlayerControllerYSumChannel_Actor_float_ctor {
 struct Integer {
     int value;
@@ -1304,7 +1304,7 @@ Integer* PlayerControllerYSumChannel_Actor_float_ctor(Integer* integer)
 }
 }   // namespace ns_PlayerControllerYSumChannel_Actor_float_ctor
 
-// @f4 0x140f63d80
+// @f4 0x140f63d80  game/ai/animation/ActorAnimationChannels.cpp:708
 namespace ns_PlayerControllerYSumChannel_Actor_float_Reset {
 struct Obj {
     int m_value;
@@ -1313,7 +1313,7 @@ struct Obj {
 void PlayerControllerYSumChannel_Actor_float_Reset(Obj* self) { self->m_value = 0; }
 }   // namespace ns_PlayerControllerYSumChannel_Actor_float_Reset
 
-// @f4 0x140f63d90
+// @f4 0x140f63d90  game/ai/animation/ActorAnimationChannels.cpp:720
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_ctor {
 extern unsigned char ActorMovementDeltaSmoothedChannel_Actor_float_vftable[];
 extern unsigned char PlayerControllerYSmoothedChannel_Actor_float_vftable[];
@@ -1337,7 +1337,7 @@ uint64_t PlayerControllerYSmoothedChannel_Actor_float_ctor(uint64_t self)
 }
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f63de0
+// @f4 0x140f63de0  game/ai/animation/ActorAnimationChannels.cpp:725
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -1354,7 +1354,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f63e00
+// @f4 0x140f63e00  game/ai/animation/ActorAnimationChannels.cpp:732
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_GetCurrentMovementDelta {
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder: the bool graph variable getter is slot 17)
 class IAnimationGraphManagerHolder
@@ -1464,7 +1464,7 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
 template class PlayerControllerYSmoothedChannel<Actor, float>;
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
-// @f4 0x140f63e90
+// @f4 0x140f63e90  game/ai/animation/ActorAnimationChannels.cpp:748
 namespace ns_PlayerControllerXSmoothedChannel_Actor_float_ctor {
 extern unsigned char ActorMovementDeltaSmoothedChannel_Actor_float_vftable[];
 extern unsigned char PlayerControllerXSmoothedChannel_Actor_float_vftable[];
@@ -1488,7 +1488,7 @@ uint64_t PlayerControllerXSmoothedChannel_Actor_float_ctor(uint64_t self)
 }
 }   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_ctor
 
-// @f4 0x140f63ee0
+// @f4 0x140f63ee0  game/ai/animation/ActorAnimationChannels.cpp:753
 namespace ns_PlayerControllerXSmoothedChannel_Actor_float_dtor {
 // Object whose vtable is installed here (src: RTTI ActorMovementDeltaSmoothedChannel<Actor,float>).
 struct ActorMovementDeltaSmoothedChannel_Actor_float {
@@ -1505,7 +1505,7 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 }
 }   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_dtor
 
-// @f4 0x140f63f90
+// @f4 0x140f63f90  game/ai/animation/ActorAnimationChannels.cpp:784
 namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call {
 struct Type;
 struct Arg4;
@@ -1531,7 +1531,7 @@ Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*,
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call
 
-// @f4 0x140f63fc0
+// @f4 0x140f63fc0  game/ai/animation/ActorAnimationChannels.cpp:792
 namespace ns_PlayerControllerYRawChannel_Actor_float_operator_call {
 class Actor;
 class BSFixedString;
@@ -1568,7 +1568,7 @@ public:
 template class PlayerControllerYRawChannel<Actor, float>;
 }   // namespace ns_PlayerControllerYRawChannel_Actor_float_operator_call
 
-// @f4 0x140f63ff0
+// @f4 0x140f63ff0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActorAnimationChannels_lambda_d2ad92b6_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1576,7 +1576,7 @@ unsigned int* ActorAnimationChannels_lambda_d2ad92b6_ctor(unsigned int* self, co
     return self;
 }
 
-// @f4 0x140f64000
+// @f4 0x140f64000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1589,7 +1589,7 @@ bool ActorAnimationChannels_lambda_d2ad92b6_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_ActorAnimationChannels_lambda_d2ad92b6_operator_call
 
-// @f4 0x140f64080
+// @f4 0x140f64080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_73380843_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1602,7 +1602,7 @@ bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_ActorAnimationChannels_lambda_73380843_operator_call
 
-// @f4 0x140f64110
+// @f4 0x140f64110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorAnimationChannels_lambda_d682d955_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1622,7 +1622,7 @@ bool ActorAnimationChannels_lambda_d682d955_operator_call(void* context, Managed
 }
 }   // namespace ns_ActorAnimationChannels_lambda_d682d955_operator_call
 
-// @f4 0x140f64160
+// @f4 0x140f64160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorAnimationChannels_lambda_d682d955_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1642,7 +1642,7 @@ bool ActorAnimationChannels_lambda_d682d955_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_ActorAnimationChannels_lambda_d682d955_helper_func_cdecl
 
-// @f4 0x140f641e0
+// @f4 0x140f641e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorAnimationChannels_lambda_9cc2ae15_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1655,7 +1655,7 @@ bool ActorAnimationChannels_lambda_9cc2ae15_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorAnimationChannels_lambda_9cc2ae15_operator_call
 
-// @f4 0x140f64200
+// @f4 0x140f64200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1667,7 +1667,7 @@ bool ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActorAnimationChannels_lambda_9cc2ae15_helper_func_cdecl
 
-// @f4 0x140f64270
+// @f4 0x140f64270  game/ai/AIProcess.h:1441
 namespace ns_ActorAnimationChannels_lambda_779f9797_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
@@ -1698,7 +1698,7 @@ uint32_t ActorAnimationChannels_lambda_779f9797_operator_call(const FormTypeFilt
 }
 }   // namespace ns_ActorAnimationChannels_lambda_779f9797_operator_call
 
-// @f4 0x140f642b0
+// @f4 0x140f642b0  game/ai/AIProcess.h:1453
 namespace ns_ActorAnimationChannels_lambda_302b879f_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1710,7 +1710,7 @@ int ActorAnimationChannels_lambda_302b879f_operator_call(void* apArg1)
 }
 }   // namespace ns_ActorAnimationChannels_lambda_302b879f_operator_call
 
-// @f4 0x140f642f0
+// @f4 0x140f642f0  game/ai/AIProcess.h:1441
 namespace ns_ActorAnimationChannels_lambda_4b2399ff_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1734,7 +1734,7 @@ uint32_t ActorAnimationChannels_lambda_4b2399ff_operator_call(Functor* self, For
 }
 }   // namespace ns_ActorAnimationChannels_lambda_4b2399ff_operator_call
 
-// @f4 0x140f64320
+// @f4 0x140f64320  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_AnimationSpeedInformationTypes {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -2050,7 +2050,7 @@ void* ScalarDeletingDestructor(PlayerPitchDeltaSmoothedChannel<Actor, float>* ob
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor
 
-// @f4 0x142ab2a90
+// @f4 0x142ab2a90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels();
@@ -2070,7 +2070,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorA
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorAnimationChannels
 
-// @f4 0x142ab2ac0
+// @f4 0x142ab2ac0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2079,7 +2079,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab2ad0
+// @f4 0x142ab2ad0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels();
@@ -2090,7 +2090,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels
 
-// @f4 0x142ab2ae0
+// @f4 0x142ab2ae0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels();
@@ -2101,7 +2101,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimation
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels
 
-// @f4 0x142ab2af0
+// @f4 0x142ab2af0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels();
 
@@ -2110,7 +2110,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChann
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels);
 }
 
-// @f4 0x142ab2b00
+// @f4 0x142ab2b00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels();
@@ -2121,7 +2121,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels
 
-// @f4 0x142ab2b10
+// @f4 0x142ab2b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorAnimationChannels {
 extern float DEG_1_ActorAnimationChannels;
 extern float DEG_15_ActorAnimationChannels;
@@ -2133,7 +2133,7 @@ void init_DEG_15_ActorAnimationChannels()
 }
 }   // namespace ns_init_DEG_15_ActorAnimationChannels
 
-// @f4 0x142ab2b30
+// @f4 0x142ab2b30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActorAnimationChannels {
 extern float DEG_TO_RAD_ActorAnimationChannels;
 extern float DEG_1_ActorAnimationChannels;
@@ -2144,7 +2144,7 @@ void init_DEG_1_ActorAnimationChannels()
 }
 }   // namespace ns_init_DEG_1_ActorAnimationChannels
 
-// @f4 0x142ab2b50
+// @f4 0x142ab2b50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorAnimationChannels[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2153,7 +2153,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorAnimationChannels()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorAnimationChannels, 0);
 }
 
-// @f4 0x142ab2b60
+// @f4 0x142ab2b60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorAnimationChannels {
 extern float fHk2BSScaleSC_ActorAnimationChannels;
 extern float fBS2HkScaleSC_ActorAnimationChannels;
@@ -2165,7 +2165,7 @@ void init_bhkConvert_fBS2HkScaleSC_ActorAnimationChannels()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorAnimationChannels
 
-// @f4 0x142ab2fe0
+// @f4 0x142ab2fe0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorAnimationChannels {
 extern float DEG_15_ActorAnimationChannels;
 extern float fMaxAngleToConsiderForwardC_ActorAnimationChannels;
@@ -2176,7 +2176,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorAnimationChannels(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorAnimationChannels
 
-// @f4 0x142ab3000
+// @f4 0x142ab3000  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorAnimationChannels {
 extern float DEG_15_ActorAnimationChannels;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorAnimationChannels;
@@ -2187,7 +2187,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorAnimationChannels
 
-// @f4 0x142ab3090
+// @f4 0x142ab3090  game/ai/animation/ActorAnimationChannels.cpp:41
 namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2224,7 +2224,7 @@ void InitINISetting_fPlayerFirstSpeedDeltaSmoothedMaxAcceleration_Animation()
 }
 }   // namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC
 
-// @f4 0x142ab31e0
+// @f4 0x142ab31e0  game/ai/animation/ActorAnimationChannels.cpp:38
 namespace ns_init_fRotationSpeedDeltaSmoothedMaxAccelerationSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2261,7 +2261,7 @@ void InitINISetting_fRotationSpeedDeltaSmoothedMaxAcceleration_Animation()
 }
 }   // namespace ns_init_fRotationSpeedDeltaSmoothedMaxAccelerationSC
 
-// @f4 0x142ab32c0
+// @f4 0x142ab32c0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ActorAnimationChannels;
 extern float fSmallAngleS_ActorAnimationChannels;
 
@@ -2270,7 +2270,7 @@ void init_Movement_Constants_fSmallAngleS_ActorAnimationChannels()
     fSmallAngleS_ActorAnimationChannels = DEG_1_ActorAnimationChannels;
 }
 
-// @f4 0x142ab32e0
+// @f4 0x142ab32e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorAnimationChannels {
 extern float DEG_1_ActorAnimationChannels;
 extern float fSmallAngleSpeedS_ActorAnimationChannels;
@@ -2281,7 +2281,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorAnimationChannels()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorAnimationChannels
 
-// @f4 0x142ab3300
+// @f4 0x142ab3300  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorAnimationChannels {
 extern float fBS2HkScaleSC_ActorAnimationChannels;
 extern float vBS2HkScaleSC_ActorAnimationChannels;
@@ -2297,7 +2297,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActorAnimationChannels()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorAnimationChannels
 
-// @f4 0x142ab3330
+// @f4 0x142ab3330  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorAnimationChannels {
 extern float fHk2BSScaleSC_ActorAnimationChannels;
 extern float vHk2BSScaleSC_ActorAnimationChannels;

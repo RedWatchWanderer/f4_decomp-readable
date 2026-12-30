@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[16*4]; }
 
-// @f4 0x141839340
+// @f4 0x141839340  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1288
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdDynamicSimdTree_getLeafAabb {
 // This unit's copy of the comparison mask table.
@@ -58,7 +58,7 @@ void hkcdDynamicSimdTree::getLeafAabb(int leaf, hkAabb* __restrict aabb) const
 }   // namespace ns_hkcdDynamicSimdTree_getLeafAabb
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141839a20
+// @f4 0x141839a20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1382
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdDynamicSimdTree_refitLeaf {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
@@ -155,7 +155,7 @@ int hkcdDynamicSimdTree::refitLeaf(int leaf, const hkAabb &aabb) {
 }   // namespace ns_hkcdDynamicSimdTree_refitLeaf
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141839da0
+// @f4 0x141839da0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1391
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdDynamicSimdTree_refitAllLeaves {
@@ -321,7 +321,7 @@ int hkcdDynamicSimdTree::refitAllLeaves(int nodeIndex, const AabbProvider *aabbP
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141846ac0
+// @f4 0x141846ac0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:606
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_createChildren {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
@@ -401,7 +401,7 @@ void hkcdSimdTreeUtils::Build::createChildren(const hkcdSimdTree::BuildContext &
 }   // namespace ns_hkcdSimdTreeUtils_Build_createChildren
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141846d30
+// @f4 0x141846d30  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:664
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_createInternals {
 // This unit's copy of the comparison mask table.

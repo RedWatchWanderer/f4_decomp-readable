@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "types/hkbAttachmentManager.h"
 
-// @f4 0x141720420
+// @f4 0x141720420  Havok/behavior/behavior/context/hkbContext.cpp:41
 namespace ns_hkbContext_ctor {
 // Shared object with a 16-bit use count in the low half of its counter word; the high half
 // is nonzero while the object takes part in counting.
@@ -115,7 +115,7 @@ hkbContext* hkbContext::hkbContext_ctor(const hkbContext& other)
 }
 }   // namespace ns_hkbContext_ctor
 
-// @f4 0x141720530
+// @f4 0x141720530  Havok/behavior/behavior/context/hkbContext.cpp:75
 namespace ns_hkbContext_ctor_hkbCharacter {
 class hkbCharacter;
 class hkbBehaviorGraph;
@@ -217,7 +217,7 @@ hkbContext::hkbContext(
 }
 }   // namespace ns_hkbContext_ctor_hkbCharacter
 
-// @f4 0x1417205b0
+// @f4 0x1417205b0  Havok/behavior/behavior/context/hkbContext.cpp:85
 namespace ns_hkbContext_dtor {
 struct hkbPhysicsInterface {
     void** vtable;
@@ -251,7 +251,7 @@ extern "C" void hkbContext_dtor(hkbContext* self)
 }
 }   // namespace ns_hkbContext_dtor
 
-// @f4 0x141720620
+// @f4 0x141720620  Havok/behavior/behavior/context/hkbContext.cpp:98
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
@@ -267,7 +267,7 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
     return value1;
 }
 
-// @f4 0x141720650
+// @f4 0x141720650  Havok/behavior/behavior/context/hkbContext.cpp:114
 // src: reasoned layout: the fallback record keeps its value at +0x10
 struct hkbProjectData {
     void* unk00;  // 00
@@ -301,7 +301,7 @@ void* hkbContext::getWorldUpWS() const
     return inner->m_projectData->value;
 }
 
-// @f4 0x141720680
+// @f4 0x141720680  Havok/behavior/behavior/context/hkbContext.cpp:136
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -317,7 +317,7 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
     return value1;
 }
 
-// @f4 0x1417206b0
+// @f4 0x1417206b0  Havok/behavior/behavior/context/hkbContext.cpp:89
 namespace ns_hkbContext_setPhysicsInterface {
 struct hkbContext;
 
@@ -394,7 +394,7 @@ void hkbContext::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 }
 }   // namespace ns_hkbContext_setPhysicsInterface
 
-// @f4 0x141720750
+// @f4 0x141720750  Havok/behavior/behavior/context/hkbContext.cpp:157
 namespace ns_hkbContext_isActive {
 class hkbEventQueue;
 
@@ -467,7 +467,7 @@ bool hkbContext::isActive(hkbNode* node) const
 }
 }   // namespace ns_hkbContext_isActive
 
-// @f4 0x141720800
+// @f4 0x141720800  Havok/behavior/behavior/context/hkbContext.cpp:169
 namespace ns_hkbContext_sendEventToCharacter {
 // src: PC_PDB_2019 0x141720800
 // Havok behavior types (src: PC_PDB_2019, layouts from the claim's type table).
@@ -588,31 +588,31 @@ void hkbContext::sendEventToCharacter(hkbEvent e, hkbCharacter* character, hkbSy
 }
 }   // namespace ns_hkbContext_sendEventToCharacter
 
-// @f4 0x141720910
+// @f4 0x141720910  Havok/behavior/behavior/context/hkbContext.cpp:187
 // Does nothing (an empty override or callback).
 void hkbContext_markPhysicsForWrite()
 {
 }
 
-// @f4 0x141720920
+// @f4 0x141720920  Havok/behavior/behavior/context/hkbContext.cpp:198
 // Does nothing (an empty override or callback).
 void hkbContext_unmarkPhysicsForWrite()
 {
 }
 
-// @f4 0x141720930
+// @f4 0x141720930  Havok/behavior/behavior/context/hkbContext.cpp:209
 // Does nothing (an empty override or callback).
 void hkbContext_assertNotMultithreading()
 {
 }
 
-// @f4 0x141720940
+// @f4 0x141720940  Havok/common/base/container/pointermap/hkpointermap.h:91
 void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_StoreCast_hkbNode(void* value)
 {
     return value;
 }
 
-// @f4 0x141720950
+// @f4 0x141720950  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry {
 struct QueueEntry
 {
@@ -646,13 +646,13 @@ void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(QueueEntry* t,
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry
 
-// @f4 0x1417209a0
+// @f4 0x1417209a0  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x1417209b0
+// @f4 0x1417209b0  Havok/common/base/types/hkrefptr.inl:49
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -669,7 +669,7 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer)
     object = pointer;
 }
 
-// @f4 0x141720a00
+// @f4 0x141720a00  Havok/common/base/types/hkrefptr.inl:11
 struct LocalC {
     char* vptr;               // 0x00
 };
@@ -721,7 +721,7 @@ extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(Target
     return self;
 }
 
-// @f4 0x141720a60
+// @f4 0x141720a60  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
@@ -740,7 +740,7 @@ void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141720ac0
+// @f4 0x141720ac0  Havok/common/base/types/hkrefptr.inl:73
 struct RefCountedObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -793,7 +793,7 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPt
     self->object = other->object;
 }
 
-// @f4 0x141720b60
+// @f4 0x141720b60  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -818,7 +818,7 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** sl
     *slot = object;
 }
 
-// @f4 0x141720c10
+// @f4 0x141720c10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack {
 extern "C" void hkArrayUtil_reserveMore(void* self, void* a, uint32_t size);
 
@@ -857,7 +857,7 @@ extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, v
 }
 }   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack
 
-// @f4 0x141720ca0
+// @f4 0x141720ca0  Havok/behavior/behavior/event/hkbSharedEventQueue.inl:10
 namespace ns_hkbSharedEventQueue_enqueue {
 class hkbCharacter;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
@@ -906,7 +906,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
 }
 }   // namespace ns_hkbSharedEventQueue_enqueue
 
-// @f4 0x141720d50
+// @f4 0x141720d50  Havok/behavior/behavior/event/hkbEventQueue.inl:29
 namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent {
 class hkbEventQueue;
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
@@ -930,7 +930,7 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_
 }
 }   // namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent
 
-// @f4 0x141720df0
+// @f4 0x141720df0  Havok/common/base/container/pointermap/hkpointermap.h:179
 int hkMapBase_findKey_uint64(void* object, long long key);
 
 struct Object {
@@ -945,7 +945,7 @@ bool* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey(Object* object, b
     return result;
 }
 
-// @f4 0x141720e60
+// @f4 0x141720e60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack {
 struct QueueEntry {
     uint32_t m_event_m_id;

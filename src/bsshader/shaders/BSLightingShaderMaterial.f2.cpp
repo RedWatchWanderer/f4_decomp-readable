@@ -4,7 +4,7 @@
 #include <math.h>
 #include "types/BSShaderProperty.h"
 
-// @f4 0x142826a20
+// @f4 0x142826a20  bsshader/shaders/BSLightingShaderMaterial.cpp:909
 struct NiBinaryStream {
     struct Methods {
         void* unknown[5];
@@ -81,7 +81,7 @@ void BSLightingShaderMaterial::LoadBinary(NiStream* kStream) {
 
 
 
-// @f4 0x142827000
+// @f4 0x142827000  bsshader/shaders/BSLightingShaderMaterial.cpp:245
 struct BSTextureSet;
 struct NiColor {
   float red, green, blue;

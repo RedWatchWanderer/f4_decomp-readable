@@ -36,7 +36,7 @@
 #include "types/ProjectileLaunchData.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140c650e0
+// @f4 0x140c650e0  game/magic/MagicCaster.cpp:1380
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -753,7 +753,7 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x140c66750
+// @f4 0x140c66750  game/magic/MagicCaster.cpp:902
 namespace ns_MagicCaster_FinishCast {
 
 
@@ -953,7 +953,7 @@ void MagicCaster::FinishCast()
 }
 }   // namespace ns_MagicCaster_FinishCast
 
-// @f4 0x140c69390
+// @f4 0x140c69390  game/ai/combat/Projectile.h:331
 namespace ns_Projectile_Manager_Find_Projectile_FindMatchingProjectileFunctor {
 // src: PC_PDB_2019 0x140c69390
 
@@ -1079,14 +1079,14 @@ ProjHandlePtr Manager::FindMatching(const ProjectileLaunchData& arData, const Pr
 }
 }   // namespace ns_Projectile_Manager_Find_Projectile_FindMatchingProjectileFunctor
 
-// @f4 0x142a96aa0
+// @f4 0x142a96aa0  game/magic/MagicCaster.cpp:1982
 namespace ns_init_bMagicDebug {
 // src: PC_PDB_2019 0x142a96aa0: bMagicDebug. One definition, two functions: its dynamic initializer 0x142a96aa0 and its atexit
 // destructor 0x142bd5530.
 SettingT<INISettingCollection> bMagicDebug("bMagicDebug:Combat", false);
 }   // namespace ns_init_bMagicDebug
 
-// @f4 0x142a96b90
+// @f4 0x142a96b90  game/magic/MagicCaster.cpp:597
 // src: PC_PDB_2019 0x142a96b90: fMagicTargetLocationNormalActorRadius. One definition, two functions: its dynamic initializer 0x142a96b90 and its atexit
 // destructor 0x142bd55b0.
 SettingT<INISettingCollection> fMagicTargetLocationNormalActorRadius("fMagicTargetLocationNormalActorRadius:Gameplay", 32.0f);

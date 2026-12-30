@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4220
+// @f4 0x141de4220  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:185
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbGetUpModifier(void* apThis)
 		hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de4240
+// @f4 0x141de4240  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:191
 namespace ns_cleanupLoadedObjecthkbGetUpModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbGetUpModifier(hkbGetUpModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifier
 
-// @f4 0x141de4250
+// @f4 0x141de4250  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:195
 namespace ns_getVtablehkbGetUpModifier {
 // src: PC_PDB_2019 0x141de4250
 //
@@ -65,7 +65,7 @@ void* getVtablehkbGetUpModifier()
 }
 }   // namespace ns_getVtablehkbGetUpModifier
 
-// @f4 0x142afcad0
+// @f4 0x142afcad0  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:175
 extern unsigned char hkbGetUpModifier_Members[];
 extern const char hkbGetUpModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -78,7 +78,7 @@ void init_hkbGetUpModifierClass()
     hkClass_ctor(hkbGetUpModifierClass, "hkbGetUpModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbGetUpModifier_Members, 9, hkbGetUpModifier_Default, 0, 0, 2);
 }
 
-// @f4 0x142afcb40
+// @f4 0x142afcb40  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:217
 extern const void* hkbGetUpModifierTypeInfo;
 extern const void* hkbGetUpModifierTypeInfo_m_scopedName;
 extern void (*hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction)();

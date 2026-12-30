@@ -5,7 +5,7 @@
 #include "fields/BSMagicShaderParticles.h"
 #include "fields/NiNode.h"
 
-// @f4 0x1401cc790
+// @f4 0x1401cc790  shared/misc/BSMagicShaderParticles.cpp:156
 extern uint8_t MSParticleRootName;
 extern uint8_t BSXFlags_TagS;
 void BSMagicShaderParticles_Update3D(uint8_t *, uint8_t *);

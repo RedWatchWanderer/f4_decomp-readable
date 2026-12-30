@@ -3,7 +3,7 @@
 #include <excpt.h>
 #include <intrin.h>
 
-// @f4 0x142937e40
+// @f4 0x142937e40  VC/crt_bld/self_64_amd64/crt/prebuild/rtc/initsect.cpp:49
 typedef void (*HookFn)();
 
 extern HookFn rtc_izz[];
@@ -29,7 +29,7 @@ test:
         goto next;
 }
 
-// @f4 0x142937e78
+// @f4 0x142937e78  VC/crt_bld/self_64_amd64/crt/prebuild/rtc/initsect.cpp:63
 typedef void (*HookFn)();
 
 extern HookFn rtc_tzz[];

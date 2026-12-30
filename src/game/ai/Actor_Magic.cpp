@@ -35,7 +35,7 @@
 #include "types/ActionInput.h"
 #include "types/BGSEquipType.h"
 
-// @f4 0x140e10680
+// @f4 0x140e10680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -48,7 +48,7 @@ bool Actor_Magic_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_Actor_Magic_lambda_3917b636_operator_call
 
-// @f4 0x140e106d0
+// @f4 0x140e106d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -68,7 +68,7 @@ bool Actor_Magic_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_Actor_Magic_lambda_4b841932_operator_call
 
-// @f4 0x140e10720
+// @f4 0x140e10720  game/ai/Actor_Magic.cpp:105
 namespace ns_SoulsTrapped_RegisterSink {
 struct Object;
 struct Owner;
@@ -82,7 +82,7 @@ void SoulsTrapped_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SoulsTrapped_RegisterSink
 
-// @f4 0x140e10750
+// @f4 0x140e10750  game/ai/Actor_Magic.cpp:110
 namespace ns_SoulsTrapped_UnregisterSink {
 struct Object;
 struct Owner;
@@ -96,7 +96,7 @@ void SoulsTrapped_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_SoulsTrapped_UnregisterSink
 
-// @f4 0x140e10780
+// @f4 0x140e10780  game/ai/Actor_Magic.cpp:132
 namespace ns_SpellsLearned_RegisterSink {
 struct Object;
 struct Owner;
@@ -110,7 +110,7 @@ void SpellsLearned_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SpellsLearned_RegisterSink
 
-// @f4 0x140e107b0
+// @f4 0x140e107b0  game/ai/Actor_Magic.cpp:137
 namespace ns_SpellsLearned_UnregisterSink {
 struct Object;
 struct Owner;
@@ -124,7 +124,7 @@ void SpellsLearned_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_SpellsLearned_UnregisterSink
 
-// @f4 0x140e107e0
+// @f4 0x140e107e0  game/ai/Actor_Magic.cpp:2161
 namespace ns_Actor_SetRefraction {
 float ReadOptionalFloatAt8Offset44C(const float* const* ptr);
 
@@ -296,7 +296,7 @@ void Actor_SetRefraction(Actor* self, bool abEnable, float afRefractionPower)
 }
 }   // namespace ns_Actor_SetRefraction
 
-// @f4 0x140e10890
+// @f4 0x140e10890  game/ai/Actor_Magic.cpp:1324
 namespace ns_Actor_AddSpell {
 // src: PC_PDB_2019 0x140e10890
 
@@ -470,7 +470,7 @@ fail:
 }
 }   // namespace ns_Actor_AddSpell
 
-// @f4 0x140e10a60
+// @f4 0x140e10a60  game/ai/Actor_Magic.cpp:1374
 namespace ns_Actor_RemoveSpell {
 class ActiveEffect;
 class Actor;
@@ -620,7 +620,7 @@ bool Actor::RemoveSpell(SpellItem* spell)
 }
 }   // namespace ns_Actor_RemoveSpell
 
-// @f4 0x140e10d40
+// @f4 0x140e10d40  game/ai/Actor_Magic.cpp:1574
 namespace ns_Actor_SetAlpha {
 // Actor_SetAlpha: Actor, virtual function slot 252. The address placeholder is used
 // because the game's own name for this slot is not known.
@@ -671,7 +671,7 @@ void Actor_SetAlpha(Actor* self, float afNewAlpha) {
 }
 }   // namespace ns_Actor_SetAlpha
 
-// @f4 0x140e10dd0
+// @f4 0x140e10dd0  game/ai/Actor_Magic.cpp:1607
 namespace ns_Actor_GetAlpha {
 extern float real_3f800000;
 
@@ -693,7 +693,7 @@ float Actor_GetAlpha(Actor* self)
 }
 }   // namespace ns_Actor_GetAlpha
 
-// @f4 0x140e10e10
+// @f4 0x140e10e10  game/ai/Actor_Magic.cpp:1618
 namespace ns_Actor_GetAlphaMult {
 extern "C" float AIProcess_GetAlphaMult(void* rcx);
 
@@ -719,7 +719,7 @@ extern "C" float Actor_GetAlphaMult(Actor* self)
 }
 }   // namespace ns_Actor_GetAlphaMult
 
-// @f4 0x140e10e30
+// @f4 0x140e10e30  game/ai/Actor_Magic.cpp:1622
 namespace ns_Actor_SetAlphaMult {
 struct Part;
 
@@ -740,7 +740,7 @@ void Actor::SetAlphaMult()
 }
 }   // namespace ns_Actor_SetAlphaMult
 
-// @f4 0x140e10ea0
+// @f4 0x140e10ea0  game/ai/Actor_Magic.cpp:499
 namespace ns_Actor_SetCurrentWeaponEnchantment {
 struct Actor;
 struct Localm18;
@@ -801,7 +801,7 @@ void Actor::SetCurrentWeaponEnchantment(unsigned __int64 apEnchantment)
 }
 }   // namespace ns_Actor_SetCurrentWeaponEnchantment
 
-// @f4 0x140e11710
+// @f4 0x140e11710  game/ai/Actor_Magic.cpp:263
 extern int BGSEquipIndex_DEFAULT;
 void TESObjectREFR_GetEquipSlot(void*, int);
 
@@ -810,21 +810,21 @@ void Actor_GetMagicEquipSlot(void* apArg1)
     TESObjectREFR_GetEquipSlot(apArg1, BGSEquipIndex_DEFAULT);
 }
 
-// @f4 0x140e11730
+// @f4 0x140e11730  game/ai/Actor_Magic.cpp:243
 // src: reasoned — constant 1
 int Actor_GetMagicCastingSource_BGSEquipSlot()
 {
     return 1;
 }
 
-// @f4 0x140e11740
+// @f4 0x140e11740  game/ai/Actor_Magic.cpp:253
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Actor_GetMagicCastingSource_BGSEquipIndex()
 {
     return 0x1;
 }
 
-// @f4 0x140e117f0
+// @f4 0x140e117f0  game/ai/Actor_Magic.cpp:290
 // src: reasoned layout from this function: the owner (a table of pointers at +0x3C8; slot 4 means none)
 struct SlotTableOwner {
     uint8_t unk000[0x3c8];
@@ -840,7 +840,7 @@ void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t slot)
     return 0;
 }
 
-// @f4 0x140e118e0
+// @f4 0x140e118e0  game/ai/Actor_Magic.cpp:1967
 namespace ns_Actor_AddCastPower_Actor_Magic {
 class Actor;
 extern "C" float MagicUtilities_GetCooldownTimer(void* self);
@@ -865,7 +865,7 @@ extern "C" void Actor_AddCastPower_Actor_Magic(Actor* self, SpellItem* apPower)
 }
 }   // namespace ns_Actor_AddCastPower_Actor_Magic
 
-// @f4 0x140e11940
+// @f4 0x140e11940  game/ai/Actor_Magic.cpp:1862
 namespace ns_Actor_CheckResistance {
 class ActorValueInfo;
 class TESBoundObject;
@@ -960,7 +960,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
 }
 }   // namespace ns_Actor_CheckResistance
 
-// @f4 0x140e11bd0
+// @f4 0x140e11bd0  game/ai/Actor_Magic.cpp:1802
 namespace ns_Actor_EffectAdded {
 // Reacts to a magic effect being added to an actor: refreshes the AI process flare flags the effect affects and
 // triggers a pain reaction for hostile effects.
@@ -1340,7 +1340,7 @@ void Actor::EffectAdded(ActiveEffect* apEffect)
 }
 }   // namespace ns_Actor_EffectAdded
 
-// @f4 0x140e11ce0
+// @f4 0x140e11ce0  game/ai/Actor_Magic.cpp:1842
 namespace ns_Actor_EffectRemoved {
 class ActiveEffect;
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
@@ -1366,7 +1366,7 @@ extern "C" void Actor_EffectRemoved(Actor* self, ActiveEffect* apEffect)
 }
 }   // namespace ns_Actor_EffectRemoved
 
-// @f4 0x140e11d30
+// @f4 0x140e11d30  game/ai/Actor_Magic.cpp:1896
 namespace ns_Actor_CheckAbsorb {
 class Actor;
 class MagicItem;
@@ -1498,7 +1498,7 @@ bool Actor::CheckAbsorb(Actor* apCaster, MagicItem*, const EffectItem* apEffectI
 }
 }   // namespace ns_Actor_CheckAbsorb
 
-// @f4 0x140e11e80
+// @f4 0x140e11e80  game/ai/Actor_Magic.cpp:2046
 struct Actor_IsInCastPowerList_Node
 {
     void*               item; // 0x00
@@ -1523,7 +1523,7 @@ bool Actor_IsInCastPowerList_Object::Actor_IsInCastPowerList(void* item) const
     return found;
 }
 
-// @f4 0x140e11eb0
+// @f4 0x140e11eb0  game/ai/Actor_Magic.cpp:1932
 namespace ns_Actor_SaveCastPowers {
 class BGSSaveFormBuffer;
 class TESForm;
@@ -1623,7 +1623,7 @@ void Actor::SaveCastPowers(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_Actor_SaveCastPowers
 
-// @f4 0x140e11f70
+// @f4 0x140e11f70  game/ai/Actor_Magic.cpp:1949
 namespace ns_Actor_LoadCastPowers {
 class Actor;
 class BGSLoadFormBuffer;
@@ -1660,7 +1660,7 @@ void Actor_LoadCastPowers(Actor* target, BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Actor_LoadCastPowers
 
-// @f4 0x140e12040
+// @f4 0x140e12040  game/ai/Actor_Magic.cpp:539
 namespace ns_Actor_Eat {
 class BSReadWriteLock;
 class BGSInventoryItem;
@@ -1961,7 +1961,7 @@ void Actor::Eat(TESBoundObject *apFood, unsigned auiStackID) throw() {
 }
 }   // namespace ns_Actor_Eat
 
-// @f4 0x140e12500
+// @f4 0x140e12500  game/ai/Actor_Magic.cpp:656
 // Actor_DrinkPotion: Actor, virtual function slot 281: runs the visitor callback DrinkPotionSuccessCallback over
 // the actor's items for the given target and value; false when there is no target.
 
@@ -2002,13 +2002,13 @@ bool VisitingActor::Actor_DrinkPotion(void* a_target, unsigned int a_value)
     return false;
 }
 
-// @f4 0x140e12550
+// @f4 0x140e12550  game/ai/Actor_Magic.cpp:531
 // Does nothing (an empty override or callback).
 void Actor_RemoveCastScroll()
 {
 }
 
-// @f4 0x140e12560
+// @f4 0x140e12560  game/ai/Actor_Magic.cpp:420
 namespace ns_Actor_CanCastWornEnchantment {
 // Actor::CanCastWornEnchantment: a constant-effect enchantment that binds an item cannot be cast while one of its
 // bound-item effects is already active on the actor.
@@ -2294,7 +2294,7 @@ bool Actor::CanCastWornEnchantment(EnchantmentItem* apEnchantment)
 }
 }   // namespace ns_Actor_CanCastWornEnchantment
 
-// @f4 0x140e126d0
+// @f4 0x140e126d0  game/ai/Actor_Magic.cpp:403
 namespace ns_Actor_CanCastAllWornEnchantments {
 struct Local8;
 struct Localm18;
@@ -2335,7 +2335,7 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 }
 }   // namespace ns_Actor_CanCastAllWornEnchantments
 
-// @f4 0x140e12740
+// @f4 0x140e12740  game/ai/Actor_Magic.cpp:677
 namespace ns_Actor_CheckEquipWornEnchantment {
 class ExtraDataList;
 struct TESForm
@@ -2379,7 +2379,7 @@ void Actor::Actor_CheckEquipWornEnchantment(BGSObjectInstance* arObject, void* a
 }
 }   // namespace ns_Actor_CheckEquipWornEnchantment
 
-// @f4 0x140e12790
+// @f4 0x140e12790  game/ai/Actor_Magic.cpp:742
 namespace ns_Actor_RefreshEquippedActorValueCharge {
 class TESForm;
 class ActorValueInfo;
@@ -2639,7 +2639,7 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
 }
 }   // namespace ns_Actor_RefreshEquippedActorValueCharge
 
-// @f4 0x140e12980
+// @f4 0x140e12980  game/ai/Actor_Magic.cpp:922
 namespace ns_Actor_CastPermanentMagic {
 // Actor::CastPermanentMagic  // src: PC_PDB_2019 0x140e12980
 
@@ -2875,7 +2875,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
 }
 }   // namespace ns_Actor_CastPermanentMagic
 
-// @f4 0x140e13370
+// @f4 0x140e13370  game/ai/Actor_Magic.cpp:1214
 namespace ns_Actor_UnloadPermanentMagic {
 class Actor;
 class BGSDefaultObjectManager;
@@ -3107,7 +3107,7 @@ void Actor::UnloadPermanentMagic() throw() {
 }
 }   // namespace ns_Actor_UnloadPermanentMagic
 
-// @f4 0x140e13670
+// @f4 0x140e13670  game/ai/Actor_Magic.cpp:325
 namespace ns_Actor_InterruptCast {
 class Actor;
 extern "C" void MagicCaster_InterruptCast(void* self, uint8_t flag);
@@ -3126,7 +3126,7 @@ extern "C" void Actor_InterruptCast(Actor* self, bool abRefund)
 }
 }   // namespace ns_Actor_InterruptCast
 
-// @f4 0x140e136c0
+// @f4 0x140e136c0  game/ai/Actor_Magic.cpp:372
 namespace ns_Actor_CheckCast {
 class MagicItem;
 
@@ -3179,7 +3179,7 @@ bool Actor::CheckCast(MagicItem* apSpell, bool abDualCast, MagicSystem::CannotCa
 }
 }   // namespace ns_Actor_CheckCast
 
-// @f4 0x140e13750
+// @f4 0x140e13750  game/ai/Actor_Magic.cpp:2482
 namespace ns_Actor_IsCasting {
 struct Owner;
 
@@ -3238,7 +3238,7 @@ bool Actor::IsCasting(Owner* apSpell)
 }
 }   // namespace ns_Actor_IsCasting
 
-// @f4 0x140e137f0
+// @f4 0x140e137f0  game/ai/Actor_Magic.cpp:2495
 namespace ns_Actor_WhoIsCasting {
 namespace MagicSystem
 {
@@ -3323,7 +3323,7 @@ unsigned char Actor::WhoIsCasting()
 }
 }   // namespace ns_Actor_WhoIsCasting
 
-// @f4 0x140e13870
+// @f4 0x140e13870  game/ai/Actor_Magic.cpp:2567
 namespace ns_Actor_ShouldRestoreActionPoints {
 // The actor's state sub-object (its virtual table starts at +0x128).  src: reasoned name
 class ActorState {
@@ -3367,7 +3367,7 @@ bool Actor::ShouldRestoreActionPoints()
 }
 }   // namespace ns_Actor_ShouldRestoreActionPoints
 
-// @f4 0x140e138d0
+// @f4 0x140e138d0  game/ai/Actor_Magic.cpp:2549
 namespace ns_Actor_DualCastSpell {
 class TESObjectREFR;
 struct MagicItem {
@@ -3549,7 +3549,7 @@ bool Actor::DualCastSpell(TESObjectREFR* apTarget)
 }
 }   // namespace ns_Actor_DualCastSpell
 
-// @f4 0x140e139b0
+// @f4 0x140e139b0  game/ai/Actor_Magic.cpp:2505
 namespace ns_Actor_SetDualCasting {
 extern "C" void AIProcess_SetDualCasting(void* obj, bool flag);
 
@@ -3580,7 +3580,7 @@ extern "C" void Actor_SetDualCasting(Actor* self, bool abVal)
 }
 }   // namespace ns_Actor_SetDualCasting
 
-// @f4 0x140e13a10
+// @f4 0x140e13a10  game/ai/Actor_Magic.cpp:2514
 bool AIProcess_GetIsDualCasting(void* apObject);
 
 bool Actor_GetIsDualCasting(char* apThis)
@@ -3591,7 +3591,7 @@ bool Actor_GetIsDualCasting(char* apThis)
 	return false;
 }
 
-// @f4 0x140e13ba0
+// @f4 0x140e13ba0  game/ai/Actor_Magic.cpp:3256
 namespace ns_Actor_ApplySpell {
 class SpellItem;
 class TESBoundObject;
@@ -3653,7 +3653,7 @@ void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSo
 }
 }   // namespace ns_Actor_ApplySpell
 
-// @f4 0x140e13c50
+// @f4 0x140e13c50  game/ai/Actor_Magic.cpp:2718
 namespace ns_Actor_HasCastableSpell {
 struct Actor;
 class MagicItem;
@@ -3790,7 +3790,7 @@ unsigned char Actor::HasCastableSpell(unsigned int aeWhichHand)
 }
 }   // namespace ns_Actor_HasCastableSpell
 
-// @f4 0x140e13c90
+// @f4 0x140e13c90  game/ai/Actor_Magic.cpp:2728
 namespace ns_Actor_SetSelectedSpell {
 class MagicItem;
 extern "C" void Actor_SetSelectedPower(void* self, void* a);
@@ -3830,7 +3830,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
 }
 }   // namespace ns_Actor_SetSelectedSpell
 
-// @f4 0x140e13d30
+// @f4 0x140e13d30  game/ai/Actor_Magic.cpp:2757
 namespace ns_Actor_DeselectSpell {
 class MagicItem;
 // The object whose slots are searched.
@@ -3893,7 +3893,7 @@ extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* apSpell)
 }
 }   // namespace ns_Actor_DeselectSpell
 
-// @f4 0x140e13f80
+// @f4 0x140e13f80  game/ai/Actor_Magic.cpp:2836
 struct Actor_GetSelectedSpellPower_Form
 {
     uint8_t unk00[0x1a];
@@ -3917,7 +3917,7 @@ Actor_GetSelectedSpellPower_Form* Actor_GetSelectedSpellPower_Owner::Actor_GetSe
     return NULL;
 }
 
-// @f4 0x140e13fa0
+// @f4 0x140e13fa0  game/ai/Actor_Magic.cpp:3353
 namespace ns_Actor_IsImmune {
 extern "C" float MagicUtilities_GetImmunityThreshold();
 extern "C" float real_42c80000;
@@ -3947,7 +3947,7 @@ extern "C" int Actor_IsImmune(Actor* self, Obj* arDamageType)
 }
 }   // namespace ns_Actor_IsImmune
 
-// @f4 0x140e14010
+// @f4 0x140e14010  game/ai/Actor_Magic.cpp:3316
 namespace ns_Actor_HandleMustStopTrigger {
 struct Actor;
 
@@ -3999,7 +3999,7 @@ void Actor_HandleMustStopTrigger(Actor* this_)
 }
 }   // namespace ns_Actor_HandleMustStopTrigger
 
-// @f4 0x140e144b0
+// @f4 0x140e144b0  game/ai/Actor_Magic.cpp:3207
 namespace ns_Actor_ReAddCasterLights {
 extern "C" void ActorMagicCaster_ReAddLight(void* item, void* argument);
 
@@ -4024,7 +4024,7 @@ void NotifyAll(Notifier* self, void* arShadowSceneNode)
 }
 }   // namespace ns_Actor_ReAddCasterLights
 
-// @f4 0x140e14500
+// @f4 0x140e14500  game/ai/Actor_Magic.cpp:2940
 namespace ns_Actor_ForEachSpell {
 class Actor;
 class AIProcess;
@@ -4121,7 +4121,7 @@ void Actor::ForEachSpell(ForEachSpellVisitor &arVisitor) {
 }
 }   // namespace ns_Actor_ForEachSpell
 
-// @f4 0x140e146b0
+// @f4 0x140e146b0  game/ai/Actor_Magic.cpp:1291
 namespace ns_Actor_HasSpell {
 class Actor;
 extern "C" void Actor_ForEachSpell(void* self, void* visitor);
@@ -4147,7 +4147,7 @@ bool Actor_HasSpell(Actor* self, SpellItem* apSpell)
 }
 }   // namespace ns_Actor_HasSpell
 
-// @f4 0x140e146f0
+// @f4 0x140e146f0  game/ai/Actor_Magic.cpp:2992
 namespace ns_Actor_HandleCastingAudioVisuals {
 extern "C" void* MagicItem_GetAVEffect(void* self);
 extern "C" void ActorMagicCaster_AttachCastingArt_BGSArtObject(void* self, void* arg);
@@ -4203,7 +4203,7 @@ extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int aeSource, bool 
 }
 }   // namespace ns_Actor_HandleCastingAudioVisuals
 
-// @f4 0x140e149e0
+// @f4 0x140e149e0  game/ai/Actor_Magic.cpp:1739
 namespace ns_Actor_AddTarget {
 class TESBoundObject : public TESForm {};
 template<int Bits, int AgeBits> class BSUntypedPointerHandle {
@@ -4526,7 +4526,7 @@ bool Actor::AddTarget(AddTargetData& arData) throw() {
 }
 }   // namespace ns_Actor_AddTarget
 
-// @f4 0x140e14c30
+// @f4 0x140e14c30  game/ai/Actor_Magic.cpp:1657
 namespace ns_Actor_GetWardState {
 struct Part;
 int AIProcess_GetWardState(Part* part);
@@ -4548,7 +4548,7 @@ int Actor::Actor_GetWardState()
 }
 }   // namespace ns_Actor_GetWardState
 
-// @f4 0x140e14c50
+// @f4 0x140e14c50  game/ai/Actor_Magic.cpp:1670
 namespace ns_Actor_SetWardState {
 struct Part;
 
@@ -4569,7 +4569,7 @@ void Actor::SetWardState()
 }
 }   // namespace ns_Actor_SetWardState
 
-// @f4 0x140e14c70
+// @f4 0x140e14c70  game/ai/Actor_Magic.cpp:1679
 // A game object whose pointer at offset 0x300 selects an alternate value.
 struct SelectableObject {
     uint64_t unk000;
@@ -4682,7 +4682,7 @@ float Actor_GetMaxWardPower(SelectableObject* object) {
     return -1.0f;
 }
 
-// @f4 0x140e14c90
+// @f4 0x140e14c90  game/ai/Actor_Magic.cpp:1687
 namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
@@ -4703,7 +4703,7 @@ void Actor::SetMaxWardPower()
 }
 }   // namespace ns_Actor_SetMaxWardPower
 
-// @f4 0x140e14cb0
+// @f4 0x140e14cb0  game/ai/Actor_Magic.cpp:1693
 namespace ns_Actor_GetMagicTarget {
 // MagicTarget subobject of Actor  // src: PDB 1.10.155
 struct MagicTarget
@@ -4727,7 +4727,7 @@ MagicTarget* Actor_GetMagicTarget(Actor* thisActor)
 }
 }   // namespace ns_Actor_GetMagicTarget
 
-// @f4 0x140e14cd0
+// @f4 0x140e14cd0  game/ai/Actor_Magic.cpp:1698
 namespace ns_Actor_CanAddActiveEffect {
 class Actor;
 extern "C" int32_t Actor_GetProcessLevel(void* self);
@@ -4745,7 +4745,7 @@ extern "C" bool Actor_CanAddActiveEffect(const Actor* self)
 }
 }   // namespace ns_Actor_CanAddActiveEffect
 
-// @f4 0x140e14d10
+// @f4 0x140e14d10  game/ai/Actor_Magic.cpp:1517
 namespace ns_Actor_GetActiveEffectList {
 struct Target;
 void* AIProcess_GetActiveEffectList(Target* t);
@@ -4764,7 +4764,7 @@ void* Actor_GetActiveEffectList(Actor* self)
 }
 }   // namespace ns_Actor_GetActiveEffectList
 
-// @f4 0x140e14d30
+// @f4 0x140e14d30  game/ai/Actor_Magic.cpp:2195
 namespace ns_Actor_StartBeingSummoned {
 class BSFixedString
 {
@@ -4863,7 +4863,7 @@ void Actor::Actor_StartBeingSummoned()
 }
 }   // namespace ns_Actor_StartBeingSummoned
 
-// @f4 0x140e14e30
+// @f4 0x140e14e30  game/ai/Actor_Magic.cpp:2216
 namespace ns_Actor_BeginSummonBehavior {
 struct RefPart {
     void** vtable;
@@ -5002,7 +5002,7 @@ void Actor_BeginSummonBehavior(Owner* self)
 }
 }   // namespace ns_Actor_BeginSummonBehavior
 
-// @f4 0x140e14eb0
+// @f4 0x140e14eb0  game/ai/Actor_Magic.cpp:2274
 namespace ns_Actor_InitCommandedActor {
 class ActiveEffect;
 class Actor;
@@ -5128,7 +5128,7 @@ void Actor::InitCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffect)
 }
 }   // namespace ns_Actor_InitCommandedActor
 
-// @f4 0x140e151d0
+// @f4 0x140e151d0  game/ai/Actor_Magic.cpp:2356
 namespace ns_Actor_CleanupCommandedActor {
 class ActiveEffect;
 struct SpellItem {
@@ -5186,7 +5186,7 @@ void Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect)
 }
 }   // namespace ns_Actor_CleanupCommandedActor
 
-// @f4 0x140e154a0
+// @f4 0x140e154a0  game/ai/Actor_Magic.cpp:2407
 namespace ns_Actor_InvalidateCommandedActorEffect {
 struct Part;
 void AIProcess_InvalidateCommandedActorEffect(Part* part);
@@ -5207,14 +5207,14 @@ void Actor::Actor_InvalidateCommandedActorEffect()
 }
 }   // namespace ns_Actor_InvalidateCommandedActorEffect
 
-// @f4 0x140e154c0
+// @f4 0x140e154c0  game/ai/Actor_Magic.cpp:787
 // Always false (a trivial override).
 bool Actor_RefreshItemCharge()
 {
     return false;
 }
 
-// @f4 0x140e154d0
+// @f4 0x140e154d0  game/ai/Actor_Magic.cpp:3216
 namespace ns_Actor_GetSoul {
 extern "C" bool AIProcess_GetSoulTrapped(void* self);
 extern "C" uint8_t Actor_IsNPC(void* self);
@@ -5243,7 +5243,7 @@ extern "C" void Actor_GetSoul(Actor* self)
 }
 }   // namespace ns_Actor_GetSoul
 
-// @f4 0x140e15540
+// @f4 0x140e15540  game/ai/Actor_Magic.cpp:3224
 namespace ns_Actor_GetSoulLevel {
 extern "C" bool AIProcess_GetSoulTrapped(void* self);
 extern "C" uint8_t Actor_IsNPC(void* self);
@@ -5268,14 +5268,14 @@ extern "C" uint32_t Actor_GetSoulLevel(Actor* self)
 }
 }   // namespace ns_Actor_GetSoulLevel
 
-// @f4 0x140e155a0
+// @f4 0x140e155a0  game/ai/Actor_Magic.cpp:3234
 // Always false (a trivial override).
 bool Actor_TrapSoul()
 {
     return false;
 }
 
-// @f4 0x140e155b0
+// @f4 0x140e155b0  game/ai/Actor_Magic.cpp:3243
 namespace ns_Actor_DispelAlteredStates {
 struct Actor;
 
@@ -5315,7 +5315,7 @@ void Actor::DispelAlteredStates(unsigned int aeException)
 }
 }   // namespace ns_Actor_DispelAlteredStates
 
-// @f4 0x140e15620
+// @f4 0x140e15620  game/ai/Actor_Magic.cpp:3274
 namespace ns_Actor_PostReanimate {
 struct Actor;
 struct Object2;
@@ -5781,7 +5781,7 @@ void Actor::PostReanimate()
 }
 }   // namespace ns_Actor_PostReanimate
 
-// @f4 0x140e15820
+// @f4 0x140e15820  game/ai/Actor_Magic.cpp:3072
 namespace ns_Actor_SetWeaponMagicDrawn {
 extern const char str_iMagicEquipped[];
 extern void atexit_Actor_SetWeaponMagicDrawn_imagicEquipped();
@@ -5880,7 +5880,7 @@ bool Actor_SetWeaponMagicDrawn(Actor* self, bool abDrawn)
 }
 }   // namespace ns_Actor_SetWeaponMagicDrawn
 
-// @f4 0x140e15990
+// @f4 0x140e15990  game/ai/Actor_Magic.cpp:3332
 namespace ns_Actor_HandleKillBlowRecharge {
 class TESForm;
 class TBO_InstanceData;
@@ -5982,7 +5982,7 @@ void Actor::HandleKillBlowRecharge(Actor* apTarget, TESBoundObject* apItemUsed,
 }
 }   // namespace ns_Actor_HandleKillBlowRecharge
 
-// @f4 0x140e15ad0
+// @f4 0x140e15ad0  game/ai/Actor_Magic.cpp:2016
 namespace ns_Actor_UpdateCastPowers {
 // The engine's thread-local allocation guard.  src: reasoned name
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -6050,7 +6050,7 @@ void Actor::UpdateCastPowers(float afElapsedTime)
 }
 }   // namespace ns_Actor_UpdateCastPowers
 
-// @f4 0x140e15bd0
+// @f4 0x140e15bd0  game/ai/Actor_Magic.cpp:2058
 namespace ns_Actor_DeleteCastPowers {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6099,7 +6099,7 @@ void Actor::Actor_DeleteCastPowers()
 }
 }   // namespace ns_Actor_DeleteCastPowers
 
-// @f4 0x140e15c90
+// @f4 0x140e15c90  game/ai/Actor_Magic.cpp:2655
 namespace ns_Actor_DoSetSelectedSpell {
 namespace MagicSystem { enum CastingSource : int; }
 class MagicItem;
@@ -6216,7 +6216,7 @@ void Actor::DoSetSelectedSpell(MagicSystem::CastingSource aeWhichHand, MagicItem
 }
 }   // namespace ns_Actor_DoSetSelectedSpell
 
-// @f4 0x140e15ee0
+// @f4 0x140e15ee0  game/ai/AIProcess.h:1380
 namespace ns_Actor_Magic_lambda_e6936b44_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -6229,7 +6229,7 @@ int Actor_Magic_lambda_e6936b44_operator_call(Target** slot)
 }
 }   // namespace ns_Actor_Magic_lambda_e6936b44_operator_call
 
-// @f4 0x140e15f10
+// @f4 0x140e15f10  game/ai/AIProcess.h:1395
 namespace ns_Actor_Magic_lambda_443a6c42_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -6242,7 +6242,7 @@ int Actor_Magic_lambda_443a6c42_operator_call(Target** slot)
 }
 }   // namespace ns_Actor_Magic_lambda_443a6c42_operator_call
 
-// @f4 0x140e15f60
+// @f4 0x140e15f60  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -6260,7 +6260,7 @@ int Actor_Magic_lambda_b6bbf88c_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140e15f90
+// @f4 0x140e15f90  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -6281,7 +6281,7 @@ int Actor_Magic_lambda_b6bbf88c_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140e15fc0
+// @f4 0x140e15fc0  game/ai/Actor_Magic.cpp:98
 namespace ns_SoulsTrapped_QEventSource {
 struct Array
 {
@@ -6327,7 +6327,7 @@ EventSource* SoulsTrapped_QEventSource()
 }
 }   // namespace ns_SoulsTrapped_QEventSource
 
-// @f4 0x140e16060
+// @f4 0x140e16060  game/ai/Actor_Magic.cpp:115
 namespace ns_SoulsTrapped_NotifyOfSoulTrapped {
 char* SoulsTrapped_QEventSource();
 void BSTEventSource_SoulsTrapped_Event_Notify(char*, void*);
@@ -6351,7 +6351,7 @@ void SoulsTrapped_NotifyOfSoulTrapped(char* apCaster, char* apVictim)
 }
 }   // namespace ns_SoulsTrapped_NotifyOfSoulTrapped
 
-// @f4 0x140e160a0
+// @f4 0x140e160a0  game/ai/Actor_Magic.cpp:125
 namespace ns_SpellsLearned_QEventSource {
 struct Array
 {
@@ -6397,7 +6397,7 @@ EventSource* SpellsLearned_QEventSource()
 }
 }   // namespace ns_SpellsLearned_QEventSource
 
-// @f4 0x140e16140
+// @f4 0x140e16140  game/ai/Actor_Magic.cpp:142
 namespace ns_SpellsLearned_NotifyOfSpellLearned {
 struct Manager;
 
@@ -6412,7 +6412,7 @@ void SpellsLearned_NotifyOfSpellLearned()
 }
 }   // namespace ns_SpellsLearned_NotifyOfSpellLearned
 
-// @f4 0x140e16190
+// @f4 0x140e16190  game/ai/Actor_Magic.cpp:409
 namespace ns_Actor_Magic_lambda_e732fd04_operator_call {
 typedef uint64_t (*MemberCallback_1b)(uint64_t);
 typedef uint64_t (*MemberCallback_2b)(uint64_t);
@@ -6440,7 +6440,7 @@ uint64_t Actor_Magic_lambda_e732fd04_operator_call(uint64_t self, uint64_t apEnc
 }
 }   // namespace ns_Actor_Magic_lambda_e732fd04_operator_call
 
-// @f4 0x140e16200
+// @f4 0x140e16200  game/ai/Actor_Magic.cpp:451
 namespace ns_GetEnchantmentFromInventoryItem {
 class ExtraDataList;
 class TESForm;
@@ -6469,7 +6469,7 @@ EnchantmentItem* GetEnchantmentFromInventoryItem(const ObjectInstance& arItem, c
 }
 }   // namespace ns_GetEnchantmentFromInventoryItem
 
-// @f4 0x140e16220
+// @f4 0x140e16220  game/ai/Actor_Magic.cpp:457
 namespace ns_GetPoisonFromInventoryItem {
 class AlchemyItem;
 class ExtraDataList;
@@ -6482,7 +6482,7 @@ AlchemyItem* GetPoisonFromInventoryItem(void*, const Entry* arStack)
 }
 }   // namespace ns_GetPoisonFromInventoryItem
 
-// @f4 0x140e163b0
+// @f4 0x140e163b0  game/ai/Actor_Magic.cpp:684
 namespace ns_Actor_Magic_lambda_c33335fe_operator_call {
 extern "C" void MagicCaster_CastWornEnchantment(void* a, void* b, void* c, int d);
 
@@ -6505,7 +6505,7 @@ extern "C" int Actor_Magic_lambda_c33335fe_operator_call(Cls* self, void* apEnch
 }
 }   // namespace ns_Actor_Magic_lambda_c33335fe_operator_call
 
-// @f4 0x140e16430
+// @f4 0x140e16430  game/ai/Actor_Magic.cpp:827
 namespace ns_Actor_Magic_lambda_ffd50bfc_operator_call {
 
 // src: reasoned names for the spell casting and delivery checks.
@@ -6716,7 +6716,7 @@ BSContainer::ForEachResult ApplyWornEnchantment::operator()(EnchantmentItem* apE
 }
 }   // namespace ns_Actor_Magic_lambda_ffd50bfc_operator_call
 
-// @f4 0x140e16590
+// @f4 0x140e16590  game/ai/Actor_Magic.cpp:971
 namespace ns_Actor_Magic_lambda_0143ac9f_operator_call {
 uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t MagicCaster_CastWornEnchantment(uint64_t, uint64_t, uint64_t, uint8_t);
@@ -6740,7 +6740,7 @@ uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t self, uint64_t apEnc
 }
 }   // namespace ns_Actor_Magic_lambda_0143ac9f_operator_call
 
-// @f4 0x140e165f0
+// @f4 0x140e165f0  game/ai/Actor_Magic.cpp:1013
 namespace ns_Actor_Magic_lambda_91def568_operator_call {
 struct Actor { virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void v50(); virtual void v51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound();  virtual int IsDead(); virtual void GetStartingLocation(); virtual int IsUnconscious(); };
 struct Caps {
@@ -6753,7 +6753,7 @@ bool Caps::Actor_Magic_lambda_91def568_operator_call(Actor* apEnch) {
 }
 }   // namespace ns_Actor_Magic_lambda_91def568_operator_call
 
-// @f4 0x140e16650
+// @f4 0x140e16650  game/ai/Actor_Magic.cpp:1044
 namespace ns_Actor_Magic_lambda_656e4340_operator_call {
 extern "C" void MagicItem_Preload(void* self);
 
@@ -6781,7 +6781,7 @@ extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Objec
 }
 }   // namespace ns_Actor_Magic_lambda_656e4340_operator_call
 
-// @f4 0x140e166a0
+// @f4 0x140e166a0  game/ai/Actor_Magic.cpp:1044
 namespace ns_Actor_Magic_lambda_656e4340_helper_func_cdecl {
 extern "C" void MagicItem_Preload(void* self);
 
@@ -6807,7 +6807,7 @@ extern "C" int Actor_Magic_lambda_656e4340_helper_func_cdecl(Cls* apEnch)
 }
 }   // namespace ns_Actor_Magic_lambda_656e4340_helper_func_cdecl
 
-// @f4 0x140e16700
+// @f4 0x140e16700  game/ai/Actor_Magic.cpp:1069
 namespace ns_Actor_Magic_lambda_d7f70a92_operator_call {
 extern "C" void MagicItem_Unload(void* self, uint8_t flag);
 
@@ -6835,7 +6835,7 @@ extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object*
 }
 }   // namespace ns_Actor_Magic_lambda_d7f70a92_operator_call
 
-// @f4 0x140e16750
+// @f4 0x140e16750  game/ai/Actor_Magic.cpp:1069
 namespace ns_Actor_Magic_lambda_d7f70a92_helper_func_cdecl {
 // Drops one reference from the object once it is no longer used.  src: reasoned name
 void MagicItem_Unload(void* self, bool release);
@@ -6863,7 +6863,7 @@ int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(EnchantmentItem* apEnch)
 }
 }   // namespace ns_Actor_Magic_lambda_d7f70a92_helper_func_cdecl
 
-// @f4 0x140e167b0
+// @f4 0x140e167b0  game/ai/Actor_Magic.cpp:1307
 namespace ns_AddSpellPermanentMagicSuccessCallback {
 extern "C" void BGSInfectionEvent_ctor(void* out, void* a, void* b);
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -6888,7 +6888,7 @@ extern "C" void AddSpellPermanentMagicSuccessCallback(Cls* arSpell, void* apTarg
 }
 }   // namespace ns_AddSpellPermanentMagicSuccessCallback
 
-// @f4 0x140e16810
+// @f4 0x140e16810  game/ai/Actor_Magic.cpp:1709
 namespace ns_AddTarget_IfGhostIgnoreSpell {
 struct MagicItem;
 
@@ -7040,7 +7040,7 @@ bool AddTarget_IfGhostIgnoreSpell(void* arActor, MagicItem* arSpell)
 }
 }   // namespace ns_AddTarget_IfGhostIgnoreSpell
 
-// @f4 0x140e168a0
+// @f4 0x140e168a0  game/ai/Actor_Magic.cpp:2075
 inline uint32_t QuerySelectionMode(void *object) {
   typedef uint32_t (*Query)(void *);
   return reinterpret_cast<Query>((*static_cast<void ***>(object))[107])(object);
@@ -7056,7 +7056,7 @@ bool MatchesRequestedSelectionMode(void *object, uint32_t mode) {
   return false;
 }
 
-// @f4 0x140e16900
+// @f4 0x140e16900  game/ai/Actor_Magic.cpp:2645
 namespace ns_StartStopEquipAbilities {
 // src: RTTI
 class Actor;
@@ -7097,7 +7097,7 @@ void StartStopEquipAbilities(Actor& arTarget, MagicItem& arSpell, bool abStart)
 }
 }   // namespace ns_StartStopEquipAbilities
 
-// @f4 0x140e16940
+// @f4 0x140e16940  game/ai/Actor_Magic.cpp:3048
 namespace ns_DrawSheathMagicHelper {
 struct SlotObject;
 struct SlotManager;
@@ -7253,7 +7253,7 @@ bool SlotOwner::DrawSheathMagicHelper(int32_t aeSource, bool abDrawn) throw()
 }
 }   // namespace ns_DrawSheathMagicHelper
 
-// @f4 0x140e169e0
+// @f4 0x140e169e0  game/ai/Actor_Magic.cpp:3085
 namespace ns_Actor_Magic_lambda_de079bdf_operator_call {
 struct Object;
 struct Arg1;
@@ -7523,7 +7523,7 @@ unsigned int Actor_Magic_lambda_de079bdf_operator_call(Object* apThis, Arg1* arE
 }
 }   // namespace ns_Actor_Magic_lambda_de079bdf_operator_call
 
-// @f4 0x140e16a20
+// @f4 0x140e16a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_513e1de4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -7536,7 +7536,7 @@ bool Actor_Magic_lambda_513e1de4_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_Actor_Magic_lambda_513e1de4_operator_call
 
-// @f4 0x140e16aa0
+// @f4 0x140e16aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_97a22e13_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void*, void*, uint32_t);
@@ -7551,7 +7551,7 @@ bool Actor_Magic_lambda_97a22e13_operator_call(uint32_t* self, void** aHandle)
 }
 }   // namespace ns_Actor_Magic_lambda_97a22e13_operator_call
 
-// @f4 0x140e16b20
+// @f4 0x140e16b20  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -7562,7 +7562,7 @@ bool Actor_Magic_lambda_1004fc11_operator_call(unsigned int* apValue, void** app
 	return false;
 }
 
-// @f4 0x140e16bb0
+// @f4 0x140e16bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_1673c755_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -7575,7 +7575,7 @@ bool Actor_Magic_lambda_1673c755_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Actor_Magic_lambda_1673c755_operator_call
 
-// @f4 0x140e16bd0
+// @f4 0x140e16bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_1673c755_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -7587,7 +7587,7 @@ bool Actor_Magic_lambda_1673c755_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_Actor_Magic_lambda_1673c755_helper_func_cdecl
 
-// @f4 0x140e16c20
+// @f4 0x140e16c20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_b74b25ca_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -7607,7 +7607,7 @@ bool Actor_Magic_lambda_b74b25ca_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_Actor_Magic_lambda_b74b25ca_operator_call
 
-// @f4 0x140e16c70
+// @f4 0x140e16c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_b74b25ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -7627,7 +7627,7 @@ bool Actor_Magic_lambda_b74b25ca_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_Actor_Magic_lambda_b74b25ca_helper_func_cdecl
 
-// @f4 0x140e16cf0
+// @f4 0x140e16cf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_49054c6e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -7647,7 +7647,7 @@ bool Actor_Magic_lambda_49054c6e_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_Actor_Magic_lambda_49054c6e_operator_call
 
-// @f4 0x140e16d40
+// @f4 0x140e16d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Actor_Magic_lambda_49054c6e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -7667,7 +7667,7 @@ bool Actor_Magic_lambda_49054c6e_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_Actor_Magic_lambda_49054c6e_helper_func_cdecl
 
-// @f4 0x140e16dc0
+// @f4 0x140e16dc0  game/ai/AIProcess.h:1441
 namespace ns_Actor_Magic_lambda_4a8c7ae9_operator_call {
 struct Target;
 
@@ -7688,7 +7688,7 @@ int Actor_Magic_lambda_4a8c7ae9_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_Actor_Magic_lambda_4a8c7ae9_operator_call
 
-// @f4 0x140e16e00
+// @f4 0x140e16e00  game/ai/AIProcess.h:1453
 namespace ns_Actor_Magic_lambda_5c3dfe35_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -7700,7 +7700,7 @@ int Actor_Magic_lambda_5c3dfe35_operator_call(void* apArg1)
 }
 }   // namespace ns_Actor_Magic_lambda_5c3dfe35_operator_call
 
-// @f4 0x140e16e80
+// @f4 0x140e16e80  shared/tesforms/world/TESObjectREFR.h:1062
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(uint64_t, uint64_t);
 
@@ -7722,7 +7722,7 @@ uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t self, uint64_t arIte
     return 1;
 }
 
-// @f4 0x140e16f70
+// @f4 0x140e16f70  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_Actor_Magic_lambda_8b17b3ff_operator_call {
 namespace BSContainer
 {
@@ -7803,7 +7803,7 @@ BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_op
 }
 }   // namespace ns_Actor_Magic_lambda_8b17b3ff_operator_call
 
-// @f4 0x140e16fe0
+// @f4 0x140e16fe0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Magic_lambda_a16fca6a_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int DispelWornItemEnchantsVisitor_operator_call(void*, void*);
@@ -7815,7 +7815,7 @@ int Actor_Magic_lambda_a16fca6a_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_Actor_Magic_lambda_a16fca6a_operator_call
 
-// @f4 0x140e17040
+// @f4 0x140e17040  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Magic_lambda_29703125_operator_call {
 // Stand-in declarations for engine types referenced by this lambda.
 class TBO_InstanceData;
@@ -7859,7 +7859,7 @@ int Actor_Magic_lambda_29703125_operator_call(OuterLambda* self, EnchantTarget* 
 }
 }   // namespace ns_Actor_Magic_lambda_29703125_operator_call
 
-// @f4 0x140e170a0
+// @f4 0x140e170a0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_Magic_lambda_434d2c2d_operator_call {
 // The ownership test.  src: traced callee
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void* obj, uint32_t idx);
@@ -7897,7 +7897,7 @@ int Actor_Magic_lambda_434d2c2d_operator_call(void* self, Obj* arItem)
 }
 }   // namespace ns_Actor_Magic_lambda_434d2c2d_operator_call
 
-// @f4 0x140e17100
+// @f4 0x140e17100  game/ai/AIProcess.h:1453
 namespace ns_Actor_Magic_lambda_f9a0de36_operator_call {
 struct Object;
 struct Arg1;
@@ -8173,7 +8173,7 @@ unsigned int Actor_Magic_lambda_f9a0de36_operator_call(Object* apThis, Arg1* arE
 }
 }   // namespace ns_Actor_Magic_lambda_f9a0de36_operator_call
 
-// @f4 0x140e17150
+// @f4 0x140e17150  game/ai/AIProcess.h:1441
 namespace ns_Actor_Magic_lambda_b99b719f_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void*** receiver; };
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
@@ -8190,7 +8190,7 @@ int Actor_Magic_lambda_b99b719f_operator_call(const EntryFilter* self, const voi
 }
 }   // namespace ns_Actor_Magic_lambda_b99b719f_operator_call
 
-// @f4 0x140e171f0
+// @f4 0x140e171f0  game/ai/AIProcess.h:1441
 namespace ns_Actor_Magic_lambda_794956d3_operator_call {
 struct Object;
 struct Arg1;
@@ -8491,7 +8491,7 @@ unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, Arg1* arE
 }
 }   // namespace ns_Actor_Magic_lambda_794956d3_operator_call
 
-// @f4 0x140e172e0
+// @f4 0x140e172e0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -8505,7 +8505,7 @@ int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t star
     return result;
 }
 
-// @f4 0x140e17330
+// @f4 0x140e17330  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SoulsTrapped_Event {
 struct PointerArray {
     void** elements;
@@ -8525,7 +8525,7 @@ int32_t Find_BSTEventSink_SoulsTrapped_Event(PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_SoulsTrapped_Event
 
-// @f4 0x140e17380
+// @f4 0x140e17380  bscore/bstarrayalg.h:197
 namespace ns_Find_SpellsLearned_Event_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8546,7 +8546,7 @@ int32_t BSTPointerArray::GetItemIndex(void* const& arValue, uint32_t aiStartInde
 }
 }   // namespace ns_Find_SpellsLearned_Event_ArrayEqualFunctor
 
-// @f4 0x140e173d0
+// @f4 0x140e173d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SpellsLearned_Event {
 struct PointerArray {
     void** elements;
@@ -8566,7 +8566,7 @@ int32_t Find_SpellsLearned(PointerArray* arArray, void* const& arValue)
 }
 }   // namespace ns_Find_BSTEventSink_SpellsLearned_Event
 
-// @f4 0x140e17420
+// @f4 0x140e17420  bscore/bstarrayalg.h:197
 uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
@@ -8582,7 +8582,7 @@ uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start)
     return idx;
 }
 
-// @f4 0x140e17480
+// @f4 0x140e17480  bscore/bstarrayalg.h:220
 typedef uint64_t Elem;
 struct SmallArr {
     uint32_t capFlags;
@@ -8611,7 +8611,7 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
     return arr->Find(key);
 }
 
-// @f4 0x140e174e0
+// @f4 0x140e174e0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CanCastWornEnchantmentVisitor {
 struct EffectItem;
 
@@ -8704,7 +8704,7 @@ ForEachResult BSTArray_ForEach_CanCastWornEnchantmentVisitor(ActiveEffectArray* 
 }
 }   // namespace ns_BSTArray_ForEach_CanCastWornEnchantmentVisitor
 
-// @f4 0x140e17590
+// @f4 0x140e17590  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor {
 class TESObjectREFR;
 
@@ -8726,7 +8726,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor()
 }
 }   // namespace ns_ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor
 
-// @f4 0x140e175b0
+// @f4 0x140e175b0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CheckSummonedActorEffect {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -8751,7 +8751,7 @@ int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_CheckSummonedActorEffect
 
-// @f4 0x140e17620
+// @f4 0x140e17620  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CheckSummonedActorEffect {
 class TESObjectREFR;
 
@@ -8773,7 +8773,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_CheckSummonedActorEffect()
 }
 }   // namespace ns_ActiveEffectList_ForEach_CheckSummonedActorEffect
 
-// @f4 0x140e17640
+// @f4 0x140e17640  bscore/BSTArray.h:700
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_0143ac9f {
 class MagicItem;
 class TESBoundObject;
@@ -8837,7 +8837,7 @@ BSContainer::ForEachResult EnchantmentArray::BSTArray_EnchantmentItem_BSTArrayHe
     }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_0143ac9f
 
-// @f4 0x140e176d0
+// @f4 0x140e176d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340 {
 namespace BSContainer
 {
@@ -8915,7 +8915,7 @@ BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340
 
-// @f4 0x140e17750
+// @f4 0x140e17750  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568 {
 struct EnchantmentItem
 {
@@ -9062,7 +9062,7 @@ int BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(List*
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568
 
-// @f4 0x140e17800
+// @f4 0x140e17800  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125 {
 struct Intermediate
 {
@@ -9111,7 +9111,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(Pair
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125
 
-// @f4 0x140e17880
+// @f4 0x140e17880  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_29703125 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -9141,7 +9141,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_29703125
 
-// @f4 0x140e178d0
+// @f4 0x140e178d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3 {
 // addr: 0x140e178d0
 // src: reasoned from PC_PDB_2019 0x140e178d0, BSTArray of EquippedItem ForEach with an equip lambda
@@ -9193,7 +9193,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3(Equipped
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_794956d3
 
-// @f4 0x140e17960
+// @f4 0x140e17960  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(void* element, void* first, void* second);
@@ -9210,7 +9210,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f
 
-// @f4 0x140e179e0
+// @f4 0x140e179e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe {
 struct FindEquippedWeaponMagicItemFunctor
 {
@@ -9277,7 +9277,7 @@ BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result B
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe
 
-// @f4 0x140e17a90
+// @f4 0x140e17a90  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_b12e2cbe {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -9307,7 +9307,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_b12e2cbe(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b12e2cbe
 
-// @f4 0x140e17ae0
+// @f4 0x140e17ae0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92 {
 namespace BSContainer
 {
@@ -9386,7 +9386,7 @@ BSContainer::ForEachResult BSTArray<MagicItem*, BSTArrayHeapAllocator>::ForEach<
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92
 
-// @f4 0x140e17b60
+// @f4 0x140e17b60  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe {
 namespace BSContainer
 {
@@ -9478,7 +9478,7 @@ BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe
 
-// @f4 0x140e17bf0
+// @f4 0x140e17bf0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a {
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_a16fca6a6410193e689a996a95c7f097> >
 // src: PC_PDB_2019 0x140e17bf0
@@ -9570,7 +9570,7 @@ public:
 template BSContainer::ForEachResult Array<BGSInventoryItem>::ForEach<Lambda>(const Lambda&) const;
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a
 
-// @f4 0x140e17ca0
+// @f4 0x140e17ca0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_a16fca6a {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -9600,7 +9600,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_a16fca6a(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_a16fca6a
 
-// @f4 0x140e17cf0
+// @f4 0x140e17cf0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04 {
 namespace BSContainer {
 enum ForEachResult {
@@ -9696,7 +9696,7 @@ BSContainer::ForEachResult BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEac
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04
 
-// @f4 0x140e17db0
+// @f4 0x140e17db0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d {
 class TESBoundObject;
 class TBO_InstanceData;
@@ -9766,7 +9766,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(BSTA
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d
 
-// @f4 0x140e17e30
+// @f4 0x140e17e30  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_434d2c2d {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -9796,7 +9796,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_434d2c2d(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_434d2c2d
 
-// @f4 0x140e17e80
+// @f4 0x140e17e80  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_SpellItem_8_CastPermanentMagicFunctor {
 // Runs a check on every object in a small array, stopping at the first one that does not return 1.
 
@@ -9828,7 +9828,7 @@ int BSTArray_ForEach_SpellItem_8_CastPermanentMagicFunctor(SmallArray* array, vo
 }
 }   // namespace ns_BSTArray_ForEach_SpellItem_8_CastPermanentMagicFunctor
 
-// @f4 0x140e17f10
+// @f4 0x140e17f10  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SpellItem {
 // Forward declarations
 class CastPermanentMagicFunctor;
@@ -9873,7 +9873,7 @@ int __fastcall BSTArray_ForEach_SpellItem(SpellItemArray* pArray,
 }
 }   // namespace ns_BSTArray_ForEach_SpellItem
 
-// @f4 0x140e17f80
+// @f4 0x140e17f80  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindEquippedExtraFunctor {
 namespace BSContainer {
     enum ForEachResult {
@@ -9997,7 +9997,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(FindEquippedExtraFunctor&) const;
 }   // namespace ns_BSTArray_ForEach_FindEquippedExtraFunctor
 
-// @f4 0x140e18050
+// @f4 0x140e18050  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_FindEquippedExtraFunctor {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -10027,7 +10027,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* a
 }
 }   // namespace ns_BGSInventoryList_ForEach_FindEquippedExtraFunctor
 
-// @f4 0x140e180a0
+// @f4 0x140e180a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -10062,7 +10062,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor
 
-// @f4 0x140e180e0
+// @f4 0x140e180e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -10097,7 +10097,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect
 
-// @f4 0x140e18120
+// @f4 0x140e18120  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975 {
 struct BGSEquipSlot;
 struct Key;
@@ -10140,7 +10140,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975
 
-// @f4 0x140e181f0
+// @f4 0x140e181f0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_49856243 {
 struct Inner {
     uint8_t field_00[0x20];
@@ -10199,7 +10199,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_49856243(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_49856243
 
-// @f4 0x140e18280
+// @f4 0x140e18280  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_8b17b3ff {
 namespace BSContainer {
     enum ForEachResult {
@@ -10312,7 +10312,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEachContainer
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_8b17b3ff
 
-// @f4 0x140e18390
+// @f4 0x140e18390  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340 {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
@@ -10356,7 +10356,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(uint64_t apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340
 
-// @f4 0x140e18460
+// @f4 0x140e18460  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568 {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
@@ -10399,7 +10399,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(uint64_t apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568
 
-// @f4 0x140e18530
+// @f4 0x140e18530  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92 {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
@@ -10446,7 +10446,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92
 
-// @f4 0x140e18610
+// @f4 0x140e18610  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
@@ -10488,7 +10488,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe
 
-// @f4 0x140e186e0
+// @f4 0x140e186e0  shared/formcomponents/TESEnchantableForm.h:84
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04 {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
@@ -10534,7 +10534,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04
 
-// @f4 0x140e188b0
+// @f4 0x140e188b0  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(void* self, void* param);
@@ -10564,7 +10564,7 @@ extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor
 
-// @f4 0x140e18900
+// @f4 0x140e18900  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* self, void* param);
@@ -10594,7 +10594,7 @@ extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFun
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor
 
-// @f4 0x140e18ab0
+// @f4 0x140e18ab0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de079bdf {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_f9a0de36(void* process, uint8_t listId, const void** callbackSlot);
@@ -10607,7 +10607,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_de079bdf(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de079bdf
 
-// @f4 0x140e18bb0
+// @f4 0x140e18bb0  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor {
 class ActorMagicCaster
 {
@@ -10660,7 +10660,7 @@ void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCa
 }
 }   // namespace ns_Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor
 
-// @f4 0x140e18c30
+// @f4 0x140e18c30  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor {
 extern "C" void MagicCaster_InterruptCast(void* self, uint8_t value);
 
@@ -10678,7 +10678,7 @@ extern "C" void Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor(void* s
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptCastMagicCasterVisitor
 
-// @f4 0x140e18c80
+// @f4 0x140e18c80  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_IsCastingMagicCasterVisitor {
 class MagicItem;
 
@@ -10769,7 +10769,7 @@ void Actor::ForEachMagicCaster(T& visitor)
 template void Actor::ForEachMagicCaster<IsCastingMagicCasterVisitor>(IsCastingMagicCasterVisitor& visitor);
 }   // namespace ns_Actor_ForEachMagicCaster_IsCastingMagicCasterVisitor
 
-// @f4 0x140e18d20
+// @f4 0x140e18d20  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_ReAddCasterLightsVisitor {
 extern "C" void ActorMagicCaster_ReAddLight(void* self, void* arg);
 
@@ -10787,7 +10787,7 @@ extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, vo
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ReAddCasterLightsVisitor
 
-// @f4 0x140e18d70
+// @f4 0x140e18d70  game/ai/Actor.h:2283
 namespace ns_Actor_ForEachMagicCaster_UpdateMagicCasterVisitor {
 class ActorMagicCaster
 {
@@ -10815,7 +10815,7 @@ void Actor::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* visit
 }
 }   // namespace ns_Actor_ForEachMagicCaster_UpdateMagicCasterVisitor
 
-// @f4 0x140e18dc0
+// @f4 0x140e18dc0  shared/formcomponents/TESSpellList.h:117
 namespace ns_TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor {
 int CastPermanentMagicFunctor_operator_call(void* a, void* b);
 
@@ -10858,7 +10858,7 @@ void TESSpellList::ForEachSpellItem(void* arVisitor)
 }
 }   // namespace ns_TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor
 
-// @f4 0x140e18e30
+// @f4 0x140e18e30  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -10981,7 +10981,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunct
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor
 
-// @f4 0x140e18ea0
+// @f4 0x140e18ea0  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor {
 struct Stack {
     char pad0[0x10];
@@ -11024,7 +11024,7 @@ int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BGSInventor
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor
 
-// @f4 0x140e18f20
+// @f4 0x140e18f20  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_SoulsTrapped_Event_ArrayEqualFunctor {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 
@@ -11051,7 +11051,7 @@ bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& arArray, BSTEventSinkSoul
 }
 }   // namespace ns_IsInArray_SoulsTrapped_Event_ArrayEqualFunctor
 
-// @f4 0x140e18f80
+// @f4 0x140e18f80  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_SoulsTrapped_Event {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 
@@ -11073,7 +11073,7 @@ bool IsInArray(BSTEventSinkSoulsTrapped_EventPtrArray& arArray, BSTEventSinkSoul
 }
 }   // namespace ns_IsInArray_BSTEventSink_SoulsTrapped_Event
 
-// @f4 0x140e18fe0
+// @f4 0x140e18fe0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_SpellsLearned_Event_ArrayEqualFunctor {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 
@@ -11100,7 +11100,7 @@ bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& arArray, BSTEventSinkSpe
 }
 }   // namespace ns_IsInArray_SpellsLearned_Event_ArrayEqualFunctor
 
-// @f4 0x140e19040
+// @f4 0x140e19040  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_SpellsLearned_Event {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 
@@ -11122,7 +11122,7 @@ bool IsInArray(BSTEventSinkSpellsLearned_EventPtrArray& arArray, BSTEventSinkSpe
 }
 }   // namespace ns_IsInArray_BSTEventSink_SpellsLearned_Event
 
-// @f4 0x140e190a0
+// @f4 0x140e190a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -11136,7 +11136,7 @@ Obj* BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140e190c0
+// @f4 0x140e190c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -11150,7 +11150,7 @@ Obj* BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_ctor(Obj* s
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140e19160
+// @f4 0x140e19160  bscore/bstevent.h:126
 namespace ns_BSTEventSource_SoulsTrapped_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -11193,7 +11193,7 @@ LockedLists140E19160::LockedLists140E19160() : flag(false)
 }
 }   // namespace ns_BSTEventSource_SoulsTrapped_Event_ctor
 
-// @f4 0x140e191d0
+// @f4 0x140e191d0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_SpellsLearned_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -11236,7 +11236,7 @@ LockedLists140E191D0::LockedLists140E191D0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_ctor
 
-// @f4 0x140e19350
+// @f4 0x140e19350  game/ai/Actor_Magic.cpp:705
 namespace ns_FindEquippedExtraFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
@@ -11267,7 +11267,7 @@ FindEquippedExtraFunctor* FindEquippedExtraFunctor_ctor(FindEquippedExtraFunctor
 }
 }   // namespace ns_FindEquippedExtraFunctor_ctor
 
-// @f4 0x140e19380
+// @f4 0x140e19380  game/ai/Actor_Magic.cpp:465
 namespace ns_FindEquippedWeaponMagicItemFunctor_ctor {
 // A 32-bit id passed by value.
 struct BGSInventoryEquipSlotIndex
@@ -11298,7 +11298,7 @@ FindEquippedWeaponMagicItemFunctor* FindEquippedWeaponMagicItemFunctor::FindEqui
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_ctor
 
-// @f4 0x140e19480
+// @f4 0x140e19480  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11323,7 +11323,7 @@ void BSTEventSinkSoulsTrapped_EventPtrArray::BSTArray_BSTEventSink_SoulsTrapped_
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140e194c0
+// @f4 0x140e194c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11450,7 +11450,7 @@ void BSTEventSource_SpellsLearned_Event_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_dtor
 
-// @f4 0x140e198b0
+// @f4 0x140e198b0  game/ai/Actor_Magic.cpp:384
 namespace ns_CanCastWornEnchantmentVisitor_operator_call {
 // Test whether the owner's link passes the target filter, caching the answer on the owner.
 bool MagicSystem_CheckBoundItemEffects(void* first, void* second);
@@ -11493,7 +11493,7 @@ int CanCastWornEnchantmentVisitor_operator_call(LinkOwner* owner, FilterTarget**
 }
 }   // namespace ns_CanCastWornEnchantmentVisitor_operator_call
 
-// @f4 0x140e19900
+// @f4 0x140e19900  game/ai/Actor_Magic.cpp:868
 namespace ns_CastAliasSpellVisitor_operator_call {
 // addr: 0x140e19900
 // src: PC_PDB_2019 0x140e19900
@@ -11562,7 +11562,7 @@ int LocalCastAliasSpellVisitor::CastAliasSpellVisitor_operator_call(void* arRefA
 }
 }   // namespace ns_CastAliasSpellVisitor_operator_call
 
-// @f4 0x140e19990
+// @f4 0x140e19990  game/ai/Actor_Magic.cpp:352
 class DispatchInterface_30 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11593,7 +11593,7 @@ bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     return value571 == static_cast<uint8_t>(0);
 }
 
-// @f4 0x140e199e0
+// @f4 0x140e199e0  game/ai/Actor_Magic.cpp:2230
 namespace ns_CheckSummonedActorEffect_operator_call {
 // addr: 0x140e199e0
 // src: Fallout 4 PC_PDB_2019 0x140e199e0 (anonymous namespace CheckSummonedActorEffect::operator())
@@ -11686,7 +11686,7 @@ ForEachResult LocalCheckSummonedActorEffect::operator()(const BSTSmartPointer& a
 }
 }   // namespace ns_CheckSummonedActorEffect_operator_call
 
-// @f4 0x140e19ac0
+// @f4 0x140e19ac0  game/ai/Actor_Magic.cpp:895
 namespace ns_DispelAliasSpellVisitor_operator_call {
 namespace BSContainer
 {
@@ -11824,7 +11824,7 @@ namespace
 }
 }   // namespace ns_DispelAliasSpellVisitor_operator_call
 
-// @f4 0x140e19be0
+// @f4 0x140e19be0  game/ai/Actor_Magic.cpp:2585
 namespace ns_DispelFirstOnlyFunctor_operator_call {
 struct Object;
 struct Type1_10;
@@ -11856,7 +11856,7 @@ unsigned int DispelFirstOnlyFunctor_operator_call(Object* apThis, unsigned __int
 }
 }   // namespace ns_DispelFirstOnlyFunctor_operator_call
 
-// @f4 0x140e19c10
+// @f4 0x140e19c10  game/ai/Actor_Magic.cpp:1008
 namespace ns_DispelWornItemEnchantsVisitor_operator_call {
 // Smart-pointer-like handle to the node's key object.
 struct KeyPtr {
@@ -11903,7 +11903,7 @@ int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* item)
 }
 }   // namespace ns_DispelWornItemEnchantsVisitor_operator_call
 
-// @f4 0x140e19cb0
+// @f4 0x140e19cb0  game/ai/Actor_Magic.cpp:717
 // One node of a hash table chain as seen by the lookup helpers: the key
 // compared here lives at offset zero.
 struct HashLookupResult {
@@ -11924,7 +11924,7 @@ int FindEquippedExtraFunctor_operator_call_Actor_Magic(HashLookupResult* query, 
     return 1;
 }
 
-// @f4 0x140e19ce0
+// @f4 0x140e19ce0  game/ai/Actor_Magic.cpp:709
 namespace ns_FindEquippedExtraFunctor_operator_call_Stack {
 struct TESForm;
 struct OwnerForm;
@@ -11957,7 +11957,7 @@ bool OwnedFormFinder::FindEquippedExtraFunctor_operator_call_Stack(FormItem* arS
 }
 }   // namespace ns_FindEquippedExtraFunctor_operator_call_Stack
 
-// @f4 0x140e19d40
+// @f4 0x140e19d40  game/ai/Actor_Magic.cpp:469
 namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic {
 struct FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object {
     void* first;
@@ -11979,7 +11979,7 @@ bool FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic_Object::FindEq
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Actor_Magic
 
-// @f4 0x140e19d70
+// @f4 0x140e19d70  game/ai/Actor_Magic.cpp:477
 namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Stack {
 extern "C" void* ExtraDataList_GetInstanceData(void* self);
 
@@ -12015,7 +12015,7 @@ extern "C" bool FindEquippedWeaponMagicItemFunctor_operator_call_Stack(Cls* self
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_operator_call_Stack
 
-// @f4 0x140e19dd0
+// @f4 0x140e19dd0  game/ai/Actor_Magic.cpp:1276
 struct HasSpellVisitor_operator_call_Item;
 
 struct HasSpellVisitor_operator_call_Visitor {
@@ -12032,7 +12032,7 @@ int HasSpellVisitor_operator_call(HasSpellVisitor_operator_call_Visitor* visitor
     return !found;
 }
 
-// @f4 0x140e19df0
+// @f4 0x140e19df0  game/ai/Actor_Magic.cpp:310
 namespace ns_InterruptCastMagicCasterVisitor_operator_call {
 extern "C" {
     void MagicCaster_InterruptCast(void* param_rcx, uint8_t param_rdx);
@@ -12051,7 +12051,7 @@ uint8_t InterruptCastMagicCasterVisitor_operator_call(TargetObject* self, void* 
 }
 }   // namespace ns_InterruptCastMagicCasterVisitor_operator_call
 
-// @f4 0x140e19e10
+// @f4 0x140e19e10  game/ai/Actor_Magic.cpp:2452
 namespace ns_IsCastingMagicCasterVisitor_operator_call {
 struct SlotOwner;
 
@@ -12117,7 +12117,7 @@ bool IsCastingMagicCasterVisitor_operator_call(SlotState* state, SlotOwner_Targe
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_operator_call
 
-// @f4 0x140e19e90
+// @f4 0x140e19e90  game/ai/Actor_Magic.cpp:1041
 namespace ns_PreloadWornItemEnchantsVisitor_operator_call {
 struct Object;
 struct Object2;
@@ -12146,7 +12146,7 @@ int PreloadWornItemEnchantsVisitor_operator_call(void* apThis, Object* arItem)
 }
 }   // namespace ns_PreloadWornItemEnchantsVisitor_operator_call
 
-// @f4 0x140e19ed0
+// @f4 0x140e19ed0  game/ai/Actor_Magic.cpp:3193
 namespace ns_ReAddCasterLightsVisitor_operator_call {
 extern "C" {
     void ActorMagicCaster_ReAddLight(void* param_rcx, void* param_rdx);
@@ -12165,7 +12165,7 @@ uint8_t ReAddCasterLightsVisitor_operator_call(TargetObject* self, void* apCaste
 }
 }   // namespace ns_ReAddCasterLightsVisitor_operator_call
 
-// @f4 0x140e19ef0
+// @f4 0x140e19ef0  game/ai/Actor_Magic.cpp:2610
 namespace ns_StopStartEquipabilityFunctor_operator_call {
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
@@ -12412,7 +12412,7 @@ BSContainer::ForEachResult StopStartEquipabilityFunctor::operator()(EffectItem* 
 }
 }   // namespace ns_StopStartEquipabilityFunctor_operator_call
 
-// @f4 0x140e19f80
+// @f4 0x140e19f80  game/ai/Actor_Magic.cpp:1066
 namespace ns_UnloadWornItemEnchantsVisitor_operator_call {
 class TBO_InstanceData;
 struct ExtraDataList {
@@ -12433,7 +12433,7 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
 }
 }   // namespace ns_UnloadWornItemEnchantsVisitor_operator_call
 
-// @f4 0x140e19fc0
+// @f4 0x140e19fc0  game/ai/Actor_Magic.cpp:1432
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -12658,7 +12658,7 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 }
 }   // namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor
 
-// @f4 0x140e1a1c0
+// @f4 0x140e1a1c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -12681,7 +12681,7 @@ uint32_t BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add(Poin
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140e1a220
+// @f4 0x140e1a220  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -12704,7 +12704,7 @@ uint32_t BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add(Poi
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140e1a280
+// @f4 0x140e1a280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SoulsTrapped {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 
@@ -12722,7 +12722,7 @@ uint32_t BSTEventSinkSoulsTrapped_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_SoulsTrapped
 
-// @f4 0x140e1a2c0
+// @f4 0x140e1a2c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SpellsLearned {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 
@@ -12740,7 +12740,7 @@ uint32_t BSTEventSinkSpellsLearned_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_SpellsLearned
 
-// @f4 0x140e1a300
+// @f4 0x140e1a300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 
@@ -12761,7 +12761,7 @@ void BSTEventSinkSoulsTrapped_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140e1a330
+// @f4 0x140e1a330  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 
@@ -12782,7 +12782,7 @@ void BSTEventSinkSpellsLearned_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellsLearned_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140e1a370
+// @f4 0x140e1a370  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_SoulsTrapped {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SoulsTrapped()
@@ -12790,13 +12790,13 @@ void BSTArray_DestructItems_SoulsTrapped()
 }
 }   // namespace ns_BSTArray_DestructItems_SoulsTrapped
 
-// @f4 0x140e1a380
+// @f4 0x140e1a380  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SpellsLearned()
 {
 }
 
-// @f4 0x140e1a390
+// @f4 0x140e1a390  game/ai/Actor_Magic.cpp:160
 // Reasoned: a node in a tree; its depth counting itself (parent at 0x10).
 struct CastPowerItem_GetCount_Node
 {
@@ -12814,7 +12814,7 @@ int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
     return depth;
 }
 
-// @f4 0x140e1a3b0
+// @f4 0x140e1a3b0  shared/formcomponents/TESSpellList.h:106
 uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -12830,7 +12830,7 @@ uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x140e1a3d0
+// @f4 0x140e1a3d0  bscore/BSSimpleList.inl:46
 struct TargetStruct
 {
     uint64_t unk00;
@@ -12846,7 +12846,7 @@ extern "C" bool BSSimpleList_SpellItem_IsEmpty(TargetStruct* self)
     return true;
 }
 
-// @f4 0x140e1a3f0
+// @f4 0x140e1a3f0  shared/magic/SpellItem.h:83
 struct SpellItem_IsPCStartSpell_Data
 {
     uint32_t unk00;
@@ -12994,7 +12994,7 @@ uint32_t SpellItem_IsPCStartSpell_Object::SpellItem_IsPCStartSpell()
     return (GetData()->flags >> 17) & 1;
 }
 
-// @f4 0x140e1a410
+// @f4 0x140e1a410  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkSoulsTrapped_Event;  // BSTEventSink<SoulsTrapped::Event>
 
@@ -13010,7 +13010,7 @@ void BSTEventSinkSoulsTrapped_EventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_SoulsTrapped_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140e1a440
+// @f4 0x140e1a440  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_SpellsLearned {
 struct BSTEventSinkSpellsLearned_Event;  // BSTEventSink<SpellsLearned::Event>
 
@@ -13026,7 +13026,7 @@ void BSTEventSinkSpellsLearned_EventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_SpellsLearned
 
-// @f4 0x140e1a470
+// @f4 0x140e1a470  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
@@ -13034,7 +13034,7 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x8);
 }
 
-// @f4 0x140e1a4b0
+// @f4 0x140e1a4b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ActorCPMEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13176,7 +13176,7 @@ void Unknown::BSTEventSource_ActorCPMEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_ActorCPMEvent_Notify
 
-// @f4 0x140e1a7b0
+// @f4 0x140e1a7b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SoulsTrapped_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13318,7 +13318,7 @@ void Unknown::BSTEventSource_SoulsTrapped_Event_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_SoulsTrapped_Event_Notify
 
-// @f4 0x140e1aab0
+// @f4 0x140e1aab0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SpellsLearned_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13460,7 +13460,7 @@ void Unknown::BSTEventSource_SpellsLearned_Event_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_Notify
 
-// @f4 0x140e1adb0
+// @f4 0x140e1adb0  shared/ai/ActorValue.h:191
 struct Ret {
     void* m_value;
 };
@@ -13468,7 +13468,7 @@ struct Ret {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QABSORB_CHANCE() { return *(void**)((char*)BSTSingletonImplicit_ActorValue_QInstance() + 0x0); }
 
-// @f4 0x140e1add0
+// @f4 0x140e1add0  shared/tesforms/character/BGSRefAlias.h:262
 namespace ns_BGSRefAlias_QAliasSpellArray {
 // Anonymous-namespace hash map lookup: opens with a bucket scan.
 // src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
@@ -13532,7 +13532,7 @@ unsigned long long BGSRefAlias_QAliasSpellArray(unsigned long long key)
 }
 }   // namespace ns_BGSRefAlias_QAliasSpellArray
 
-// @f4 0x140e1ae30
+// @f4 0x140e1ae30  game/ai/Actor_Magic.cpp:347
 namespace ns_CheckCastMagicCasterVisitor_QCastOK {
 struct CheckCastMagicCasterVisitor {
     uint64_t pSpell;
@@ -13545,7 +13545,7 @@ unsigned int CheckCastMagicCasterVisitor::QCastOK() {
 }
 }   // namespace ns_CheckCastMagicCasterVisitor_QCastOK
 
-// @f4 0x140e1ae40
+// @f4 0x140e1ae40  game/ai/Actor_Magic.cpp:2442
 namespace ns_IsCastingMagicCasterVisitor_QCastersCasting {
 struct IsCastingMagicCasterVisitor {
     uint64_t pSpell;
@@ -13559,7 +13559,7 @@ unsigned int IsCastingMagicCasterVisitor::QCastersCasting() {
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_QCastersCasting
 
-// @f4 0x140e1ae50
+// @f4 0x140e1ae50  shared/magic/EffectSetting.h:440
 namespace ns_EffectSetting_QEquipAbility {
 class SpellItem;
 struct EffectSetting {
@@ -13571,7 +13571,7 @@ struct EffectSetting {
 SpellItem* EffectSetting::QEquipAbility() { return data_pEquipAbility; }
 }   // namespace ns_EffectSetting_QEquipAbility
 
-// @f4 0x140e1ae60
+// @f4 0x140e1ae60  game/ai/Actor_Magic.cpp:728
 namespace ns_FindEquippedExtraFunctor_QExtra {
 class ExtraDataList;
 struct FindEquippedExtraFunctor {
@@ -13587,7 +13587,7 @@ const ExtraDataList* FindEquippedExtraFunctor::QExtra() {
 }
 }   // namespace ns_FindEquippedExtraFunctor_QExtra
 
-// @f4 0x140e1ae70
+// @f4 0x140e1ae70  game/ai/Actor_Magic.cpp:1269
 namespace ns_HasSpellVisitor_QFound {
 struct HasSpellVisitor {
     uint64_t unk00;
@@ -13601,7 +13601,7 @@ unsigned int HasSpellVisitor::QFound() {
 }
 }   // namespace ns_HasSpellVisitor_QFound
 
-// @f4 0x140e1ae80
+// @f4 0x140e1ae80  shared/events/BGSMiscEvents.h:270
 // mov eax, dword ptr [rip -> BGSCureEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSCureEvent_uiIndex; }
@@ -13611,7 +13611,7 @@ int BGSCureEvent_QIndex(void)
     return BGSCureEvent_uiIndex;
 }
 
-// @f4 0x140e1ae90
+// @f4 0x140e1ae90  shared/events/BGSMiscEvents.h:254
 // mov eax, dword ptr [rip -> BGSInfectionEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSInfectionEvent_uiIndex; }
@@ -13621,7 +13621,7 @@ int BGSInfectionEvent_QIndex(void)
     return BGSInfectionEvent_uiIndex;
 }
 
-// @f4 0x140e1aea0
+// @f4 0x140e1aea0  shared/events/BGSMiscEvents.h:287
 // mov eax, dword ptr [rip -> BGSNewVoicePowerEvent_uiIndex]. // src: reasoned name
 
 extern "C" { extern int BGSNewVoicePowerEvent_uiIndex; }
@@ -13631,7 +13631,7 @@ int BGSNewVoicePowerEvent_QIndex(void)
     return BGSNewVoicePowerEvent_uiIndex;
 }
 
-// @f4 0x140e1aeb0
+// @f4 0x140e1aeb0  game/ai/Actor_Magic.cpp:2438
 namespace ns_IsCastingMagicCasterVisitor_QIsCasting {
 struct IsCastingMagicCasterVisitor
 {
@@ -13654,7 +13654,7 @@ bool IsCastingMagicCasterVisitor::QIsCasting(unsigned char aucCasters) const
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_QIsCasting
 
-// @f4 0x140e1aec0
+// @f4 0x140e1aec0  shared/magic/IngredientItem.h:118
 namespace ns_IngredientItem_QKnownEffectFlags {
 // IngredientItem_QKnownEffectFlags: returns the 16-bit value at +0x180.
 // src: reasoned (name unknown)
@@ -13718,7 +13718,7 @@ uint16_t IngredientItem::IngredientItem_QKnownEffectFlags()
 }
 }   // namespace ns_IngredientItem_QKnownEffectFlags
 
-// @f4 0x140e1aed0
+// @f4 0x140e1aed0  game/ai/Actor_Magic.cpp:484
 namespace ns_FindEquippedWeaponMagicItemFunctor_QMagicFound {
 class MagicItem;
 struct FindEquippedWeaponMagicItemFunctor {
@@ -13734,7 +13734,7 @@ void* FindEquippedWeaponMagicItemFunctor::QMagicFound() {
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_QMagicFound
 
-// @f4 0x140e1aee0
+// @f4 0x140e1aee0  shared/formcomponents/TESSpellList.h:72
 namespace ns_TESSpellList_QSpellCount {
 struct TESSpellList {
     char m_pad_0x0[0x8];
@@ -13745,7 +13745,7 @@ struct TESSpellList {
 int TESSpellList::QSpellCount() { return pSpellData ? *(int*)(pSpellData + 0x18) : 0; }
 }   // namespace ns_TESSpellList_QSpellCount
 
-// @f4 0x140e1aef0
+// @f4 0x140e1aef0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SoulsTrapped_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -13825,7 +13825,7 @@ void BSTEventSource_SoulsTrapped_Event_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_SoulsTrapped_Event_RegisterSink
 
-// @f4 0x140e1b0a0
+// @f4 0x140e1b0a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SpellsLearned_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -13905,7 +13905,7 @@ void BSTEventSource_SpellsLearned_Event_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_RegisterSink
 
-// @f4 0x140e1b250
+// @f4 0x140e1b250  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SoulsTrapped {
 void BSTArray_RemoveFast_SoulsTrapped(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -13922,7 +13922,7 @@ void BSTArray_RemoveFast_SoulsTrapped(void* storage, uint32_t aiIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_SoulsTrapped
 
-// @f4 0x140e1b2b0
+// @f4 0x140e1b2b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SpellsLearned {
 void BSTArray_RemoveFast_SpellsLearned(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -13939,7 +13939,7 @@ void BSTArray_RemoveFast_SpellsLearned(void* storage, uint32_t aiIndex, uint32_t
 }
 }   // namespace ns_BSTArray_RemoveFast_SpellsLearned
 
-// @f4 0x140e1b310
+// @f4 0x140e1b310  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast {
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t aiIndex, uint32_t aiHowMany) {
@@ -13955,7 +13955,7 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t aiIndex, 
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast
 
-// @f4 0x140e1b370
+// @f4 0x140e1b370  game/ai/Actor_Magic.cpp:174
 namespace ns_CastPowerItem_SaveGame {
 class SpellItem : public TESForm
 {
@@ -14013,7 +14013,7 @@ void CastPowerItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CastPowerItem_SaveGame
 
-// @f4 0x140e1b450
+// @f4 0x140e1b450  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SoulsTrapped_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14115,7 +14115,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SoulsTrapped_Event_UnregisterSink
 
-// @f4 0x140e1b5f0
+// @f4 0x140e1b5f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SpellsLearned_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14217,7 +14217,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SpellsLearned_Event_UnregisterSink
 
-// @f4 0x142aa71d0
+// @f4 0x142aa71d0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic();
@@ -14237,7 +14237,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic
 
-// @f4 0x142aa7200
+// @f4 0x142aa7200  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -14246,7 +14246,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa7210
+// @f4 0x142aa7210  bsresource/BSResourceEntryDB.h:534
 union TransformPair
 {
     uint64_t packed;
@@ -14282,7 +14282,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Actor_Magic()
     transform.zRow.xy.packed = 0;
 }
 
-// @f4 0x142aa7260
+// @f4 0x142aa7260  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -14294,7 +14294,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Actor_Magic
 
-// @f4 0x142aa7270
+// @f4 0x142aa7270  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -14306,7 +14306,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Actor_Magic
 
-// @f4 0x142aa7280
+// @f4 0x142aa7280  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -14318,7 +14318,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Actor_Magic
 
-// @f4 0x142aa7290
+// @f4 0x142aa7290  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -14330,7 +14330,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Actor_Magic
 
-// @f4 0x142aa72a0
+// @f4 0x142aa72a0  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_Actor_Magic {
 void atexit_BSAttachTechniques_AttachTechniqueM_Actor_Magic();
 void atexit_atonexit(void (*cleanup)());
@@ -14342,7 +14342,7 @@ void init_BSAttachTechniques_AttachTechniqueM_Actor_Magic()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_Actor_Magic
 
-// @f4 0x142aa72b0
+// @f4 0x142aa72b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Actor_Magic {
 extern float DEG_1_Actor_Magic;
 extern float real_41700000;
@@ -14354,7 +14354,7 @@ void init_DEG_15_Actor_Magic()
 }
 }   // namespace ns_init_DEG_15_Actor_Magic
 
-// @f4 0x142aa72d0
+// @f4 0x142aa72d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Actor_Magic {
 extern float DEG_TO_RAD_Actor_Magic;
 extern float DEG_1_Actor_Magic;
@@ -14365,7 +14365,7 @@ void init_DEG_1_Actor_Magic()
 }
 }   // namespace ns_init_DEG_1_Actor_Magic
 
-// @f4 0x142aa72f0
+// @f4 0x142aa72f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Actor_Magic[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -14374,7 +14374,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Actor_Magic()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Actor_Magic, 0);
 }
 
-// @f4 0x142aa7300
+// @f4 0x142aa7300  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Magic {
 extern float fHk2BSScaleSC_Actor_Magic;
 extern float fBS2HkScaleSC_Actor_Magic;
@@ -14386,7 +14386,7 @@ float init_bhkConvert_fBS2HkScaleSC_Actor_Magic()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_Magic
 
-// @f4 0x142aa7320
+// @f4 0x142aa7320  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_Magic {
 extern float DEG_15_Actor_Magic;
 extern float fMaxAngleToConsiderForwardC_Actor_Magic;
@@ -14397,7 +14397,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_Magic()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor_Magic
 
-// @f4 0x142aa7340
+// @f4 0x142aa7340  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor_Magic {
 extern float DEG_15_Actor_Magic;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor_Magic;
@@ -14408,7 +14408,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor_Magic
 
-// @f4 0x142aa7360
+// @f4 0x142aa7360  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Actor_Magic {
 extern float DEG_1_Actor_Magic;
 extern float fSmallAngleS_Actor_Magic;
@@ -14419,7 +14419,7 @@ void init_Movement_Constants_fSmallAngleS_Actor_Magic()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Actor_Magic
 
-// @f4 0x142aa7380
+// @f4 0x142aa7380  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Actor_Magic {
 extern float DEG_1_Actor_Magic;
 extern float fSmallAngleSpeedS_Actor_Magic;
@@ -14430,7 +14430,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Actor_Magic()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Actor_Magic
 
-// @f4 0x142aa73a0
+// @f4 0x142aa73a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Actor_Magic {
 extern float fBS2HkScaleSC_Actor_Magic;
 extern float vBS2HkScaleSC_Actor_Magic;
@@ -14445,7 +14445,7 @@ void init_bhkConvert_vBS2HkScaleSC_Actor_Magic()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Actor_Magic
 
-// @f4 0x142aa73d0
+// @f4 0x142aa73d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_Magic {
 extern float fHk2BSScaleSC_Actor_Magic;
 extern float vHk2BSScaleSC_Actor_Magic;

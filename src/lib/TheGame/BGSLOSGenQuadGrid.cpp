@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142a6b9f0
+// @f4 0x142a6b9f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid;
 void* atexit_atonexit(void*);
@@ -14,7 +14,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenQuadGrid
 
-// @f4 0x142a6ba00
+// @f4 0x142a6ba00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid;
 void* atexit_atonexit(void*);
@@ -24,7 +24,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGr
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenQuadGrid
 
-// @f4 0x142a6ba10
+// @f4 0x142a6ba10  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSLOSGenQuadGrid;
 extern float DEG_1_BGSLOSGenQuadGrid;
 
@@ -33,7 +33,7 @@ void init_DEG_1_BGSLOSGenQuadGrid()
     DEG_1_BGSLOSGenQuadGrid = DEG_TO_RAD_BGSLOSGenQuadGrid;
 }
 
-// @f4 0x142a6ba30
+// @f4 0x142a6ba30  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BGSLOSGenQuadGrid {
 extern float DEG_1_BGSLOSGenQuadGrid;
 extern float DEG_360_BGSLOSGenQuadGrid;

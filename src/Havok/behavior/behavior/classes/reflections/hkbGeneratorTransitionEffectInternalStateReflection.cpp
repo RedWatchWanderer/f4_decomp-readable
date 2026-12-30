@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4140
+// @f4 0x141de4140  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:80
 namespace ns_finishLoadedObjecthkbGeneratorTransitionEffectInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbGeneratorTransitionEffectInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbGeneratorTransitionEffectInternalState
 
-// @f4 0x141de4160
+// @f4 0x141de4160  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:86
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState(hkbGeneratorTr
 }
 }   // namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState
 
-// @f4 0x141de4170
+// @f4 0x141de4170  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:90
 extern unsigned char hkbGeneratorTransitionEffectInternalState_vftable[];
 
 void* getVtablehkbGeneratorTransitionEffectInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbGeneratorTransitionEffectInternalState()
     return hkbGeneratorTransitionEffectInternalState_vftable;
 }
 
-// @f4 0x141de4180
+// @f4 0x141de4180  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:29
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbGeneratorTransitionEffectInternalState;
 
@@ -64,7 +64,7 @@ hkbGeneratorTransitionEffectInternalState* hkbGeneratorTransitionEffectInternalS
 }
 }   // namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141de4190
+// @f4 0x141de4190  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:24
 class hkbGeneratorTransitionEffectInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -75,7 +75,7 @@ void * hkbGeneratorTransitionEffectInternalState::operator new(unsigned __int64,
     return arg1;
 }
 
-// @f4 0x142afc900
+// @f4 0x142afc900  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:70
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGeneratorTransitionEffectInternalStateClass[];
@@ -87,7 +87,7 @@ void init_hkbGeneratorTransitionEffectInternalStateClass()
     hkClass_ctor(hkbGeneratorTransitionEffectInternalStateClass, "hkbGeneratorTransitionEffectInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbGeneratorTransitionEffectInternalStateClass_Members, 10, 0, 0, 0, 1);
 }
 
-// @f4 0x142afc970
+// @f4 0x142afc970  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:48
 extern void* hkbTransitionEffectSelfTransitionModeEnum;
 extern void* hkbGeneratorTransitionEffectStageEnum;
 extern void* hkbGeneratorTransitionEffectToGeneratorStateEnum;
@@ -103,7 +103,7 @@ void* init_hkbGeneratorTransitionEffectInternalStateClass_Members()
     return hkbGeneratorTransitionEffectStageEnum;
 }
 
-// @f4 0x142afc9a0
+// @f4 0x142afc9a0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:112
 namespace ns_init_hkbGeneratorTransitionEffectInternalStateTypeInfo {
 extern uint64_t hkbGeneratorTransitionEffectInternalStateTypeInfo_m_size;
 extern const char* hkbGeneratorTransitionEffectInternalStateTypeInfo;

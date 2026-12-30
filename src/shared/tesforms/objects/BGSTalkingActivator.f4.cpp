@@ -12,7 +12,7 @@
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 
-// @f4 0x1403060d0
+// @f4 0x1403060d0  shared/tesforms/objects/BGSTalkingActivator.cpp:156
 namespace ns_BGSTalkingActivator_Activate {
 class Actor;
 class TESObjectREFR;
@@ -128,7 +128,7 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
 }
 }   // namespace ns_BGSTalkingActivator_Activate
 
-// @f4 0x1403068c0
+// @f4 0x1403068c0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSTalkingActivator, 28, 33, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 28 (0x1c); then it sets its own vtable.  src: RTTI (the vtables it stores)

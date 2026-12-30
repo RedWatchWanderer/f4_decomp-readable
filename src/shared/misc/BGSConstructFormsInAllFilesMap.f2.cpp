@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x140179590
+// @f4 0x140179590  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1381
 namespace ns_BGSConstructFormsInAllFilesMap_InitConstructedForm {
 class TESObjectREFR;
 class Actor;

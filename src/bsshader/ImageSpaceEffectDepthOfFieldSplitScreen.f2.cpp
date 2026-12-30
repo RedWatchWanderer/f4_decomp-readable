@@ -1,7 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectDepthOfFieldSplitScreen in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1428d1f80
+// @f4 0x1428d1f80  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:332
 struct PassMask
 {
     void* vtable;

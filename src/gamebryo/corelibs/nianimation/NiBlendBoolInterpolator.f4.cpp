@@ -3,7 +3,7 @@
 #include <new>
 #include <stddef.h>
 
-// @f4 0x141c31290
+// @f4 0x141c31290  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:155
 // src: checked FO4 clone template; target RTTI identifies NiBlendBoolInterpolator. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 extern unsigned char NiInterpolator_INVALID_BOOL;

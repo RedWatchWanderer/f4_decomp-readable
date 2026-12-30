@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7600
+// @f4 0x141de7600  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:81
 namespace ns_finishLoadedObjecthkbStateMachineInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbStateMachineInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbStateMachineInternalState
 
-// @f4 0x141de7620
+// @f4 0x141de7620  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbStateMachineInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbStateMachineInternalState(hkbStateMachineInternalStat
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateMachineInternalState
 
-// @f4 0x141de7630
+// @f4 0x141de7630  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:91
 namespace ns_getVtablehkbStateMachineInternalState {
 extern unsigned char hkbStateMachineInternalState_vftable[];
 
@@ -45,7 +45,7 @@ void* getVtablehkbStateMachineInternalState()
 }
 }   // namespace ns_getVtablehkbStateMachineInternalState
 
-// @f4 0x141de7640
+// @f4 0x141de7640  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_DelayedTransitionInfo {
 struct Obj
 {
@@ -58,7 +58,7 @@ void* Obj::hkArray_ctor_DelayedTransitionInfo()
 }
 }   // namespace ns_hkArray_ctor_DelayedTransitionInfo
 
-// @f4 0x141de7650
+// @f4 0x141de7650  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_ctor {
 struct Obj
 {
@@ -71,7 +71,7 @@ void* Obj::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_ctor()
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_ctor
 
-// @f4 0x141de7660
+// @f4 0x141de7660  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:33
 namespace ns_hkbStateMachineInternalState_ctor {
 struct hkbStateMachineInternalState;
 
@@ -89,7 +89,7 @@ hkbStateMachineInternalState* hkbStateMachineInternalState_ctor(hkbStateMachineI
 }
 }   // namespace ns_hkbStateMachineInternalState_ctor
 
-// @f4 0x141de7670
+// @f4 0x141de7670  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:24
 // src: PC_PDB_2019 0x141de7670
 class hkbStateMachineInternalState {
 public:
@@ -101,7 +101,7 @@ void * hkbStateMachineInternalState::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142affb50
+// @f4 0x142affb50  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:71
 extern unsigned char hkbStateMachineInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbStateMachineInternalStateClass[];
@@ -113,7 +113,7 @@ void init_hkbStateMachineInternalStateClass()
     hkClass_ctor(hkbStateMachineInternalStateClass, "hkbStateMachineInternalState", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkbStateMachineInternalStateClass_Members, 12, 0, 0, 0, 0);
 }
 
-// @f4 0x142affbc0
+// @f4 0x142affbc0  Havok/behavior/behavior/classes/reflections/hkbStateMachineInternalStateReflection.cpp:113
 namespace ns_init_hkbStateMachineInternalStateTypeInfo {
 extern const void* hkbStateMachineInternalStateTypeInfo;
 extern const void* hkbStateMachineInternalStateTypeInfo_m_scopedName;

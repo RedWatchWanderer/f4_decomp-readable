@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b56a10
+// @f4 0x141b56a10  bssystem/BSSystemDir.cpp:17
 // Builds the file list from a search pattern and returns the error code.
 // src: reasoned name (0x141b56c00, FindFirstFileA based directory scan)
 extern "C" int32_t BSSystemDir_DoOpen(void* self, const char* pattern);
@@ -30,7 +30,7 @@ FileList::FileList(const char* apcPath)
     this->error = result;
 }
 
-// @f4 0x141b56a40
+// @f4 0x141b56a40  bssystem/BSSystemDir.cpp:22
 void BSSystemDir_DoClose();
 
 void BSSystemDir_dtor(void)
@@ -39,7 +39,7 @@ void BSSystemDir_dtor(void)
     return;
 }
 
-// @f4 0x141b56a50
+// @f4 0x141b56a50  bssystem/BSSystemDir.cpp:33
 // Minimal stand-in declarations for types not yet in the shared headers; only the
 // members this function uses. BSSystemFile::ErrorCode values used here: 0 = no error,
 // 3 = the directory already exists (Win32 ERROR_ALREADY_EXISTS, as mapped by
@@ -105,7 +105,7 @@ bool BSSystemDir::MakePartialDirPath(char const* apPath, unsigned __int64 aStart
     return bResult;
 }
 
-// @f4 0x141b56b30
+// @f4 0x141b56b30  bssystem/BSSystemDir.cpp:81
 void BSSystemDir_MakePartialDirPath(void*, int);
 
 void BSSystemDir_MakeEntireDirPath(void* apPath)

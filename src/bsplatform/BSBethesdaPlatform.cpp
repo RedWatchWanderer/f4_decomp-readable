@@ -25,7 +25,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStaticStringT.h"
 
-// @f4 0x142571ec0
+// @f4 0x142571ec0  bsplatform/BSBethesdaPlatform.cpp:112
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
 namespace BSPlatform {
 class BSBethesdaPlatform {
@@ -47,7 +47,7 @@ void BSPlatform::BSBethesdaPlatform::InitSDM() {
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM
 
-// @f4 0x142571f00
+// @f4 0x142571f00  bsplatform/BSBethesdaPlatform.cpp:120
 namespace ns_BSPlatform_BSBethesdaPlatform_KillSDM {
 extern "C" void BSPlatform_BSBethesdaPlatform_Shutdown(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
@@ -66,7 +66,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_KillSDM()
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_KillSDM
 
-// @f4 0x142577070
+// @f4 0x142577070  bsplatform/BSBethesdaPlatform.cpp:3691
 namespace ns_BSPlatform_BSBethesdaPlatform_GetRequest {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -101,7 +101,7 @@ Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t aui
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetRequest
 
-// @f4 0x142577120
+// @f4 0x142577120  bsplatform/BSBethesdaPlatform.cpp:3712
 namespace ns_BSPlatform_BSBethesdaPlatform_FlushRequest {
 // The spin-then-sleep wait (as in the verified 0x1427af460 and 0x1424ac560).
 // Q14: the sleep counter in this object, not a plain local: with a plain local the counter and the request ID swap
@@ -214,7 +214,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_FlushRequest
 
-// @f4 0x1425772d0
+// @f4 0x1425772d0  bsplatform/BSBethesdaPlatform.cpp:65
 namespace ns_OnBDKError {
 // Same code as 0x141085560 (matched). Original name unknown.
 
@@ -226,7 +226,7 @@ void OnBDKError(void* aOperationId, void* aErrorResult, void* aeErrorCode)
 }
 }   // namespace ns_OnBDKError
 
-// @f4 0x142577420
+// @f4 0x142577420  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_BNetErrorResult {
 extern "C" {
     void bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError(void*);
@@ -253,7 +253,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_BNetErrorResult(void* ptr) {
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_BNetErrorResult
 
-// @f4 0x142577480
+// @f4 0x142577480  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform {
 // The Bethesda.net SDK's allocation hook (no symbol yet).
 extern "C" void* (*bnet_impl_Memory_s_allocator_global)(size_t aSize);
@@ -320,7 +320,7 @@ namespace bnet
 template bnet::UniquePtr<bnet::ErrorResultCallbackWrapper> bnet::CallbackFactory::Create<bnet::ErrorResultCallbackWrapper, const bnet::ErrorResultCallbackWrapper&>(const bnet::ErrorResultCallbackWrapper& a1);
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform
 
-// @f4 0x142577510
+// @f4 0x142577510  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 
@@ -446,7 +446,7 @@ UniquePtr<Wrapper> CallbackFactory::Create<Wrapper, Wrapper>(Wrapper&& arg1)
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2
 
-// @f4 0x1425775a0
+// @f4 0x1425775a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback {
 extern "C" {
     void bnet_impl_Memory_Deleter_BSPlatform_BSTerminatedCallback(void*);
@@ -473,7 +473,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback
 
-// @f4 0x142577600
+// @f4 0x142577600  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_BSTerminatedCallback {
 struct Object;
 struct Object2;
@@ -531,7 +531,7 @@ void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg
 }
 }   // namespace ns_bnet_CallbackFactory_Create_BSTerminatedCallback
 
-// @f4 0x1425776c0
+// @f4 0x1425776c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_BNetErrorResult {
 namespace bnet {
 struct FixedString;
@@ -587,7 +587,7 @@ void Callback<BNetErrorResult, EmptyStatus>::DefaultData<BNetErrorResult>()
 }
 }   // namespace ns_bnet_Callback_DefaultData_BNetErrorResult
 
-// @f4 0x142577700
+// @f4 0x142577700  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 struct GameHeapObject
 {
     virtual void unknown000(int deletionFlag) = 0;
@@ -603,7 +603,7 @@ void bnet_impl_Memory_Delete_Callback_BNetErrorResult_EmptyStatus(GameHeapObject
     bnet_impl_detail_ToValue_ctor_helper(object);
 }
 
-// @f4 0x142577730
+// @f4 0x142577730  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError {
 extern void *bnet_impl_detail_ToValue_ctor_helper;
 
@@ -622,7 +622,7 @@ void bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError(PolymorphicOb
 }
 }   // namespace ns_bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError
 
-// @f4 0x142577760
+// @f4 0x142577760  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback {
 class BSTerminatedCallback {
 public:
@@ -639,7 +639,7 @@ void bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback(BSTerminatedCallbac
 }
 }   // namespace ns_bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback
 
-// @f4 0x142577790
+// @f4 0x142577790  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus {
 class RuntimeObjectForRelease {
 public:
@@ -656,7 +656,7 @@ void bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus(RuntimeObject
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Callback_BNetErrorResult_EmptyStatus
 
-// @f4 0x1425777c0
+// @f4 0x1425777c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError {
 class RuntimeObjectForRelease {
 public:
@@ -673,7 +673,7 @@ void bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError(RuntimeObjec
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_BNetErrorResult_EmptyStatus_BNetError
 
-// @f4 0x1425777f0
+// @f4 0x1425777f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_BSPlatform_BSTerminatedCallback {
 // bnet::_impl::Memory::Deleter<BSPlatform::BSTerminatedCallback>  // src: PDB 1.10.155
 
@@ -706,7 +706,7 @@ void bnet_impl_Memory_Deleter_BSPlatform_BSTerminatedCallback(BSTerminatedCallba
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_BSPlatform_BSTerminatedCallback
 
-// @f4 0x142577820
+// @f4 0x142577820  sdk/bethesdanet/bnet-sdk-cpp/include/logger/Logger.h:227
 namespace ns_bnet_Logger_Log_bnet_BdkMemoryLogT {
 extern bool bnet_BdkMemoryLogT_s_isEnabled;
 extern int bnet_BdkMemoryLogT_s_channel;
@@ -727,7 +727,7 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char* format, ...)
 }
 }   // namespace ns_bnet_Logger_Log_bnet_BdkMemoryLogT
 
-// @f4 0x142577860
+// @f4 0x142577860  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:165
 namespace ns_bnet_MakeCallback_BNetErrorResult {
 namespace bnet {
 
@@ -793,7 +793,7 @@ bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, 
 }
 }   // namespace ns_bnet_MakeCallback_BNetErrorResult
 
-// @f4 0x1425778a0
+// @f4 0x1425778a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x1425778a0
 
@@ -843,7 +843,7 @@ typedef bnet::CallbackWrapper<CB, Fn> CW;
 template CW* bnet::_impl::Memory::New<CW, CW const&>(CW const& arg1);
 }   // namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform
 
-// @f4 0x142577910
+// @f4 0x142577910  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 
@@ -950,7 +950,7 @@ Wrapper* Memory::New<Wrapper, Wrapper>(Wrapper&& arg1)
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2
 
-// @f4 0x142577980
+// @f4 0x142577980  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_BSTerminatedCallback {
 struct BSBethesdaPlatform;
 struct BSTerminatedCallback;
@@ -1014,7 +1014,7 @@ BSTerminatedCallback* BSBethesdaPlatform::bnet_impl_Memory_New_BSTerminatedCallb
 }
 }   // namespace ns_bnet_impl_Memory_New_BSTerminatedCallback
 
-// @f4 0x1425779f0
+// @f4 0x1425779f0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_BNetErrorResult {
 // src: PC_PDB_2019 0x1425779f0
 namespace bnet {
@@ -1102,7 +1102,7 @@ template UniquePtr<ErrorCallback> UniquePtr<ErrorCallbackWrapper>::StaticCast<Er
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_BNetErrorResult
 
-// @f4 0x142577a20
+// @f4 0x142577a20  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult {
 struct Object;
 
@@ -1116,7 +1116,7 @@ Object* bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult(Object* object, vo
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult
 
-// @f4 0x142577a50
+// @f4 0x142577a50  VC/xmemory0:22
 namespace ns_std_Allocate_pair {
 // std_Allocate_pair: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1156,7 +1156,7 @@ Item* std_Allocate_pair(size_t _Count)
 }
 }   // namespace ns_std_Allocate_pair
 
-// @f4 0x142578180
+// @f4 0x142578180  VC/xtree:1147
 namespace ns_std_Tree_insert_uint64 {
 struct Localm18;
 struct Result0;
@@ -1206,7 +1206,7 @@ Arg1* std_Tree_insert_uint64(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __
 }
 }   // namespace ns_std_Tree_insert_uint64
 
-// @f4 0x142578310
+// @f4 0x142578310  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:81
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform {
 namespace bnet {
 namespace _impl {
@@ -1297,7 +1297,7 @@ Callback<BNetErrorResult, EmptyStatus>::Callback(Callback&& other)
 }  // namespace bnet
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform
 
-// @f4 0x1425783a0
+// @f4 0x1425783a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 #pragma push_macro("BNET_ASSERT")
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2 {
 extern const char str_In_Callback_copy_constructor_Copy_constr[];  // assert location text
@@ -1400,7 +1400,7 @@ Callback<BNetErrorResult, EmptyStatus>::Callback(const Callback& other)
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2
 #pragma pop_macro("BNET_ASSERT")
 
-// @f4 0x142578490
+// @f4 0x142578490  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:119
 namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform {
 struct Object
 {
@@ -1427,7 +1427,7 @@ Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaP
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform
 
-// @f4 0x142578510
+// @f4 0x142578510  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:113
 namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2 {
 struct Object
 {
@@ -1454,7 +1454,7 @@ Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaP
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2
 
-// @f4 0x142578560
+// @f4 0x142578560  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:48
 namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform {
 struct bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_256_0_1(bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform* apThis);
@@ -1480,7 +1480,7 @@ bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatfor
 }
 }   // namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform
 
-// @f4 0x1425785a0
+// @f4 0x1425785a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:60
 namespace ns_bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform {
 // Moves the source's subobject into the destination.  src: traced callee
 extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* out, void* source, uint64_t value);
@@ -1513,7 +1513,7 @@ Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBe
 }
 }   // namespace ns_bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform
 
-// @f4 0x142578610
+// @f4 0x142578610  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:48
 namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform {
 struct bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_33_0(bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform* apThis);
@@ -1539,7 +1539,7 @@ bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform
 }
 }   // namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform
 
-// @f4 0x142578660
+// @f4 0x142578660  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:77
 namespace ns_bnet_impl_detail_FixedString_ctor_char_256_0_1_BSBethesdaPlatform {
 struct bnet_impl_detail_FixedString_ctor_char_256_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_256_0_1(bnet_impl_detail_FixedString_ctor_char_256_BSBethesdaPlatform* apThis);
@@ -1565,7 +1565,7 @@ bnet_impl_detail_FixedString_ctor_char_256_BSBethesdaPlatform::bnet_impl_detail_
 }
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_256_0_1_BSBethesdaPlatform
 
-// @f4 0x1425786a0
+// @f4 0x1425786a0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:98
 namespace ns_bnet_impl_detail_FixedString_ctor_char_256_0_BSBethesdaPlatform {
 extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* dst, const char* src, void* ptr);
 
@@ -1592,7 +1592,7 @@ MoveObj* MoveObj::MoveConstruct(MoveObj* other) {
 }
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_256_0_BSBethesdaPlatform
 
-// @f4 0x142578710
+// @f4 0x142578710  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:77
 namespace ns_bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform {
 struct bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_33_0(bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform* apThis);
@@ -1618,7 +1618,7 @@ bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform::bnet_impl_detail_F
 }
 }   // namespace ns_bnet_impl_detail_FixedString_ctor_char_33_BSBethesdaPlatform
 
-// @f4 0x142578790
+// @f4 0x142578790  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_ctor_CallbackWrapper {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -1642,7 +1642,7 @@ Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* ptr, void* deleter) 
 }
 }   // namespace ns_bnet_UniquePtr_ctor_CallbackWrapper
 
-// @f4 0x1425787e0
+// @f4 0x1425787e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:89
 namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor {
 extern "C" {
     extern const char str_m_ptr_nullptr_m_deleter_nullptr[];
@@ -1666,7 +1666,7 @@ Pair* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(Pair* self, void* ptr,
 }
 }   // namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor
 
-// @f4 0x142578830
+// @f4 0x142578830  VC/xtree:1071
 namespace ns_std_Tree_ctor_uint64 {
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
@@ -1680,7 +1680,7 @@ void* std_Tree_ctor_uint64(void* apArg1)
 }
 }   // namespace ns_std_Tree_ctor_uint64
 
-// @f4 0x142578860
+// @f4 0x142578860  VC/xtree:776
 namespace ns_std_Tree_alloc_ctor_uint64 {
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
@@ -1694,7 +1694,7 @@ void* std_Tree_alloc_ctor_uint64(void* apArg1)
 }
 }   // namespace ns_std_Tree_alloc_ctor_uint64
 
-// @f4 0x142578890
+// @f4 0x142578890  VC/xtree:893
 namespace ns_std_Tree_buy_ctor_uint64 {
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
@@ -1708,7 +1708,7 @@ void* std_Tree_buy_ctor_uint64(void* apArg1)
 }
 }   // namespace ns_std_Tree_buy_ctor_uint64
 
-// @f4 0x1425788c0
+// @f4 0x1425788c0  VC/xtree:1007
 namespace ns_std_Tree_comp_ctor_uint64 {
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
@@ -1722,7 +1722,7 @@ void* std_Tree_comp_ctor_uint64(void* apArg1)
 }
 }   // namespace ns_std_Tree_comp_ctor_uint64
 
-// @f4 0x142578970
+// @f4 0x142578970  VC/functional:575
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578970 (std::function<void (BSPlatform::BNetResult, unsigned __int64)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -1776,7 +1776,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64)>;
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_BSBethesdaPlatform
 
-// @f4 0x1425789c0
+// @f4 0x1425789c0  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x1425789c0 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSExternalServerStatusInfo &)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -1830,7 +1830,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const BS
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
 
-// @f4 0x142578a60
+// @f4 0x142578a60  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578a60 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -1884,7 +1884,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const BS
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
-// @f4 0x142578ab0
+// @f4 0x142578ab0  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
 struct FuncBase
 {
@@ -1916,7 +1916,7 @@ Function::Function(Function& _Right)
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
 
-// @f4 0x142578b00
+// @f4 0x142578b00  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSEntitlement_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578b00 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> &)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -1970,7 +1970,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const BS
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSTArray_BSEntitlement_BSBethesdaPlatform
 
-// @f4 0x142578bf0
+// @f4 0x142578bf0  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578bf0 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSCreation &)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -2024,7 +2024,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const BS
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform
 
-// @f4 0x142578c40
+// @f4 0x142578c40  VC/functional:575
 namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578c40 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const BSPlatform::BSUserContent &)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -2078,7 +2078,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const BS
 }
 }   // namespace ns_std_function_ctor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
 
-// @f4 0x142578c90
+// @f4 0x142578c90  VC/functional:575
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_ctor_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578c90 (std::function<void (BSPlatform::BNetResult, unsigned __int64, int)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -2132,7 +2132,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, int)>;
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_ctor_BSBethesdaPlatform
 
-// @f4 0x142578ce0
+// @f4 0x142578ce0  VC/functional:575
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_BSBethesdaPlatform {
 // src: PC_PDB_2019 0x142578ce0 (std::function<void (BSPlatform::BNetResult, unsigned __int64, const char *)> copy constructor)
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
@@ -2186,7 +2186,7 @@ template class function<void (BSPlatform::BNetResult, unsigned __int64, const ch
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_BSBethesdaPlatform
 
-// @f4 0x142578d30
+// @f4 0x142578d30  VC/map:92
 void* std_Tree_alloc_Buyheadnode_uint64(void*);
 
 void* std_map_ctor_uint64(void* apArg1)
@@ -2198,7 +2198,7 @@ void* std_map_ctor_uint64(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142578d80
+// @f4 0x142578d80  sdk/bethesdanet/bnet-sdk-cpp/include/callback/bneterrorcallback.h:85
 namespace ns_bnet_BNetErrorResult_ctor_BSBethesdaPlatform {
 struct Owner;
 
@@ -2236,7 +2236,7 @@ BNetErrorResult* bnet_BNetErrorResult_ctor_BSBethesdaPlatform(BNetErrorResult* o
 }
 }   // namespace ns_bnet_BNetErrorResult_ctor_BSBethesdaPlatform
 
-// @f4 0x142578f30
+// @f4 0x142578f30  sdk/bethesdanet/bnet-sdk-cpp/include/Product.h:306
 namespace ns_bnet_Product_ctor_char {
 // Allocation-free string with an inline buffer; the constructor only touches the
 // bookkeeping pointer and the first byte of the buffer.
@@ -2330,7 +2330,7 @@ struct Obj {
 void BSStaticStringT_40_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
 }   // namespace ns_BSStaticStringT_40_dtor
 
-// @f4 0x142579060
+// @f4 0x142579060  bscore/bsstring.h:670
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_dtor {
 struct Obj {
     char m_pad_0x0[0x28];
@@ -2340,7 +2340,7 @@ struct Obj {
 void BSStringT_char_40_FixedLengthMemoryManagementPol_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_dtor
 
-// @f4 0x142579080
+// @f4 0x142579080  bscore/bstsingleton.h:179
 namespace ns_BSTSingletonSDM_dtor_BSPlatform {
 extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
@@ -2350,7 +2350,7 @@ void BSTSingletonSDM_dtor_BSPlatform()
 }
 }   // namespace ns_BSTSingletonSDM_dtor_BSPlatform
 
-// @f4 0x142579090
+// @f4 0x142579090  bscore/bstsingleton.h:92
 namespace ns_BSTSingletonSDMBase_dtor_BSPlatform {
 extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
@@ -2360,13 +2360,13 @@ void BSTSingletonSDMBase_dtor_BSPlatform()
 }
 }   // namespace ns_BSTSingletonSDMBase_dtor_BSPlatform
 
-// @f4 0x1425790a0
+// @f4 0x1425790a0  bscore/bstsingleton.h:210
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_BSPlatform_BSBethesdaPlatform_dtor()
 {
 }
 
-// @f4 0x1425790b0
+// @f4 0x1425790b0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:107
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -2378,7 +2378,7 @@ void bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(void* self)
     *(void**)self = bnet_BaseCallback_vftable;
 }
 
-// @f4 0x1425790c0
+// @f4 0x1425790c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:107
 namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -2392,7 +2392,7 @@ void bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor(void* self)
 }
 }   // namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor
 
-// @f4 0x1425790d0
+// @f4 0x1425790d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:123
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -2404,13 +2404,13 @@ void bnet_CallbackWrapper_dtor_BNetErrorResult(void* self)
     *(void**)self = bnet_BaseCallback_vftable;
 }
 
-// @f4 0x1425790e0
+// @f4 0x1425790e0  bscore/bsstring.h:444
 // Does nothing (an empty override or callback).
 void FixedLengthMemoryManagementPol_char_40_dtor()
 {
 }
 
-// @f4 0x1425790f0
+// @f4 0x1425790f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:138
 namespace ns_bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor {
 struct Obj {
     void* m_value;
@@ -2419,7 +2419,7 @@ struct Obj {
 void bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor(Obj* self) { self->m_value = 0; }
 }   // namespace ns_bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor
 
-// @f4 0x142579100
+// @f4 0x142579100  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:138
 namespace ns_bnet_impl_FixedVector_dtor_uint64_0 {
 struct Obj {
     void* m_value;
@@ -2446,7 +2446,7 @@ void Object::bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor()
 }
 }   // namespace ns_bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor
 
-// @f4 0x142579120
+// @f4 0x142579120  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:166
 namespace ns_bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor {
 // An object with a flag at +0x8.  src: reasoned name
 struct Object {
@@ -2480,7 +2480,7 @@ void bnet_Optional_bnet_ServerInfo_Protocol_1_dtor(StandInStruct* obj)
 }
 }   // namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_dtor
 
-// @f4 0x142579140
+// @f4 0x142579140  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:166
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor {
 struct StandInStruct {
     uint8_t pad0[0x4];
@@ -2496,7 +2496,7 @@ void bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor(StandInStruct* obj)
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor
 
-// @f4 0x142579150
+// @f4 0x142579150  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2505,7 +2505,7 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(Cal
   slot->context = 0;
 }
 
-// @f4 0x142579190
+// @f4 0x142579190  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor {
 void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
@@ -2516,7 +2516,7 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor(Call
 }
 }   // namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor
 
-// @f4 0x1425791d0
+// @f4 0x1425791d0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_dtor_BNetErrorResult(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2525,7 +2525,7 @@ void bnet_UniquePtr_dtor_BNetErrorResult(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x142579210
+// @f4 0x142579210  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor {
 void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
@@ -2536,7 +2536,7 @@ void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor(CallbackSlot* slot) {
 }
 }   // namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor
 
-// @f4 0x142579250
+// @f4 0x142579250  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 void bnet_UniquePtr_bnet_BaseCallback_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2545,7 +2545,7 @@ void bnet_UniquePtr_bnet_BaseCallback_dtor(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x142579290
+// @f4 0x142579290  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2578,7 +2578,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
 
-// @f4 0x1425792c0
+// @f4 0x1425792c0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSTArray_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2611,7 +2611,7 @@ void std_Func_class_dtor_BSTArray_uint(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_uint
 
-// @f4 0x1425792f0
+// @f4 0x1425792f0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2644,7 +2644,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
-// @f4 0x142579320
+// @f4 0x142579320  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2677,7 +2677,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBeth
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
 
-// @f4 0x142579350
+// @f4 0x142579350  VC/functional:516
 namespace ns_std_Func_class_dtor_BSEntitlement {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2710,7 +2710,7 @@ void std_Func_class_dtor_BSEntitlement(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_BSEntitlement
 
-// @f4 0x142579380
+// @f4 0x142579380  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2743,7 +2743,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_B
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
 
-// @f4 0x1425793b0
+// @f4 0x1425793b0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2776,7 +2776,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSB
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
 
-// @f4 0x1425793e0
+// @f4 0x1425793e0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2809,7 +2809,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatf
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform
 
-// @f4 0x142579410
+// @f4 0x142579410  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2842,7 +2842,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPl
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
 
-// @f4 0x142579440
+// @f4 0x142579440  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2875,7 +2875,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(Own
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
 
-// @f4 0x142579470
+// @f4 0x142579470  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2908,7 +2908,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(Ow
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
 
-// @f4 0x1425794a0
+// @f4 0x1425794a0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -2941,7 +2941,7 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBl
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
 
-// @f4 0x1425794d0
+// @f4 0x1425794d0  VC/xtree:1188
 namespace ns_std_Tree_dtor_uint64 {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2976,7 +2976,7 @@ void* std_Tree_dtor_uint64(ListHead* head)
 }
 }   // namespace ns_std_Tree_dtor_uint64
 
-// @f4 0x142579530
+// @f4 0x142579530  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_uint64 {
 class MemoryManager;
 
@@ -3039,7 +3039,7 @@ void std_Tree_comp_dtor_uint64(void* const* storage)
 }
 }   // namespace ns_std_Tree_comp_dtor_uint64
 
-// @f4 0x1425795f0
+// @f4 0x1425795f0  VC/functional:637
 namespace ns_std_function_dtor_uint {
 struct ObjectStub
 {
@@ -3068,7 +3068,7 @@ void ObjectStub::std_function_dtor_uint()
 }
 }   // namespace ns_std_function_dtor_uint
 
-// @f4 0x142579640
+// @f4 0x142579640  VC/functional:637
 namespace ns_std_function_dtor_BSEntitlement {
 struct ObjectStub
 {
@@ -3132,7 +3132,7 @@ void* std_map_dtor_uint64(ListHead* head)
 }
 }   // namespace ns_std_map_dtor_uint64
 
-// @f4 0x1425796f0
+// @f4 0x1425796f0  VC/Memory:1398
 struct std_auto_ptr_Json_CharReader_dtor_VirtualTable
 {
     void* unk00;
@@ -3389,7 +3389,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_dtor
 
-// @f4 0x1425799b0
+// @f4 0x1425799b0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/BaseCallback.h:21
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -3422,7 +3422,7 @@ struct UrlPort {
 void bnet_ServerInfo_UrlPort_dtor(UrlPort* self) { if (self->protocol_m_hasData) self->protocol_m_hasData = 0; }
 }   // namespace ns_bnet_ServerInfo_UrlPort_dtor
 
-// @f4 0x142579a00
+// @f4 0x142579a00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:78
 namespace ns_bnet_impl_FixedString_operator_assign_256_0_1_BSBethesdaPlatform {
 struct bnet_impl_FixedString_operator_assign_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_256_0_1(bnet_impl_FixedString_operator_assign_BSBethesdaPlatform* apThis);
@@ -3448,7 +3448,7 @@ bnet_impl_FixedString_operator_assign_BSBethesdaPlatform::bnet_impl_FixedString_
 }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_256_0_1_BSBethesdaPlatform
 
-// @f4 0x142579a30
+// @f4 0x142579a30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:94
 namespace ns_bnet_impl_FixedString_operator_assign_256_0_BSBethesdaPlatform {
 struct Str {
     Str(Str& other);
@@ -3469,7 +3469,7 @@ Str::Str(Str& other)
 }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_256_0_BSBethesdaPlatform
 
-// @f4 0x142579a80
+// @f4 0x142579a80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:78
 namespace ns_bnet_impl_FixedString_operator_assign_129_0 {
 struct bnet_impl_FixedString_operator_assign_129_0;
 void bnet_impl_detail_FixedString_Append_char_129_0(bnet_impl_FixedString_operator_assign_129_0* apThis);
@@ -3495,7 +3495,7 @@ bnet_impl_FixedString_operator_assign_129_0::bnet_impl_FixedString_operator_assi
 }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_129_0
 
-// @f4 0x142579ab0
+// @f4 0x142579ab0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:146
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_256_0_1_BSBethesdaPlatform {
 struct bnet_impl_detail_FixedString_operator_assign_char_256_0_1_BSBethesdaPlatform;
 void bnet_impl_detail_FixedString_Append_char_256_0_1(bnet_impl_detail_FixedString_operator_assign_char_256_0_1_BSBethesdaPlatform* apThis);
@@ -3521,7 +3521,7 @@ bnet_impl_detail_FixedString_operator_assign_char_256_0_1_BSBethesdaPlatform::bn
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_256_0_1_BSBethesdaPlatform
 
-// @f4 0x142579ae0
+// @f4 0x142579ae0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:170
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_256_0_BSBethesdaPlatform {
 // FixedString move assignment operator // src: PDB 1.10.155
 struct FixedString {
@@ -3544,7 +3544,7 @@ FixedString* __fastcall bnet_impl_detail_FixedString_operator_assign_char_256_0_
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_256_0_BSBethesdaPlatform
 
-// @f4 0x142579b30
+// @f4 0x142579b30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:146
 namespace ns_bnet_impl_detail_FixedString_operator_assign_129_0 {
 struct bnet_impl_detail_FixedString_operator_assign_129_0;
 void bnet_impl_detail_FixedString_Append_char_129_0(bnet_impl_detail_FixedString_operator_assign_129_0* apThis);
@@ -3570,7 +3570,7 @@ bnet_impl_detail_FixedString_operator_assign_129_0::bnet_impl_detail_FixedString
 }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_129_0
 
-// @f4 0x142579b60
+// @f4 0x142579b60  sdk/bethesdanet/bnet-sdk-cpp/include/callback/bneterrorcallback.h:95
 namespace ns_bnet_BNetErrorResult_operator_assign {
 namespace bnet {
 namespace _impl {
@@ -3634,7 +3634,7 @@ BNetErrorResult& BNetErrorResult::operator=(BNetErrorResult&& other)
 }
 }   // namespace ns_bnet_BNetErrorResult_operator_assign
 
-// @f4 0x142579d40
+// @f4 0x142579d40  VC/xtree:283
 namespace ns_std_Tree_const_iterator_operator_dec_uint64 {
 void std_Tree_unchecked_const_iterator_operator_dec_uint64(void* apThis);
 
@@ -3645,7 +3645,7 @@ void* std_Tree_const_iterator_operator_dec_uint64(void* apThis)
 }
 }   // namespace ns_std_Tree_const_iterator_operator_dec_uint64
 
-// @f4 0x142579d60
+// @f4 0x142579d60  VC/xtree:424
 namespace ns_std_Tree_iterator_operator_dec_uint64 {
 struct TreeNode;
 
@@ -3665,7 +3665,7 @@ TreeIterator& TreeIterator::std_Tree_iterator_operator_dec_uint64()
 }
 }   // namespace ns_std_Tree_iterator_operator_dec_uint64
 
-// @f4 0x142579d80
+// @f4 0x142579d80  VC/xtree:84
 namespace ns_std_Tree_unchecked_const_iterator_operator_dec_uint64 {
 // A red-black tree node of a std::map (VS2012 layout).
 struct TreeNode {
@@ -3703,7 +3703,7 @@ TreeIterator& TreeIterator::operator--()
 }
 }   // namespace ns_std_Tree_unchecked_const_iterator_operator_dec_uint64
 
-// @f4 0x142579e00
+// @f4 0x142579e00  VC/Memory:1149
 class BGSProcedureRangeCreator
 {
 public:
@@ -3715,7 +3715,7 @@ void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSPro
     delete procedure;
 }
 
-// @f4 0x142579e20
+// @f4 0x142579e20  VC/xstddef:179
 namespace ns_std_less_unsigned_int64_operator_call {
 // Comparator: true when the first 64-bit key is below the second (unsigned). The first argument is not read.
 bool std_less_unsigned_int64_operator_call(void* a_unused, const unsigned __int64& _Left, const unsigned __int64& _Right)
@@ -3991,7 +3991,7 @@ void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_bnet_BaseCallback_scalar_deleting_dtor
 
-// @f4 0x14257a1b0
+// @f4 0x14257a1b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:56
 // Same code as 0x140011710 (matched). Original name unknown.
 extern void (*bnet_impl_Memory_s_allocator)(void);
 
@@ -4001,7 +4001,7 @@ void bnet_impl_Memory_Allocate(void)
     return;
 }
 
-// @f4 0x14257a1c0
+// @f4 0x14257a1c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
 namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1 {
 struct FixedString;
 
@@ -4033,7 +4033,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1
 
-// @f4 0x14257a330
+// @f4 0x14257a330  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_uint64 {
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
@@ -4079,7 +4079,7 @@ void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(con
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_uint64
 
-// @f4 0x14257a3e0
+// @f4 0x14257a3e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
 namespace ns_bnet_impl_detail_FixedString_Append_char_33_0 {
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 extern "C" void bnet_impl_detail_FixedString_Append_33_0_uint64(void* self, const char* str, uint64_t len);
@@ -4104,7 +4104,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const 
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_33_0
 
-// @f4 0x14257a560
+// @f4 0x14257a560  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
 namespace ns_bnet_impl_detail_FixedString_Append_char_129_0 {
 extern "C" uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 extern "C" void bnet_impl_detail_FixedString_Append_129_0_uint64(void* self, const char* str, uint64_t len);
@@ -4129,7 +4129,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_129_0
 
-// @f4 0x14257a7d0
+// @f4 0x14257a7d0  bscore/win32/bscoreutils_win32.inl:233
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
 
 extern "C" int BSWideToMultiByteChar(const wchar_t* lpWideCharStr, char* lpMultiByteStr, int cbMultiByte)
@@ -4137,7 +4137,7 @@ extern "C" int BSWideToMultiByteChar(const wchar_t* lpWideCharStr, char* lpMulti
     return WideCharToMultiByte(0xFDE9, 0, lpWideCharStr, -1, lpMultiByteStr, cbMultiByte, nullptr, nullptr);
 }
 
-// @f4 0x14257a830
+// @f4 0x14257a830  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_BaseClone {
 // src: PC_PDB_2019 0x14257a830
 
@@ -4188,7 +4188,7 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_BaseClone
 
-// @f4 0x14257a8a0
+// @f4 0x14257a8a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
 namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_BaseClone {
 // src: PC_PDB_2019 0x14257a8a0
 
@@ -4239,7 +4239,7 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 }
 }   // namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_BaseClone
 
-// @f4 0x14257a910
+// @f4 0x14257a910  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:130
 namespace ns_bnet_CallbackWrapper_Call_BNetErrorResult {
 struct ResultText
 {
@@ -4311,7 +4311,7 @@ void OnlineOperation::bnet_CallbackWrapper_Call_BNetErrorResult()
 }
 }   // namespace ns_bnet_CallbackWrapper_Call_BNetErrorResult
 
-// @f4 0x14257a9c0
+// @f4 0x14257a9c0  bsplatform/BSBethesdaPlatform.cpp:92
 namespace ns_BSPlatform_BSTerminatedCallback_Call {
 // The part's setting at +0xa.  src: reasoned name
 struct BSBethesdaPlatform {
@@ -4335,7 +4335,7 @@ void BSTerminatedCallback::BSPlatform_BSTerminatedCallback_Call()
 }
 }   // namespace ns_BSPlatform_BSTerminatedCallback_Call
 
-// @f4 0x14257a9e0
+// @f4 0x14257a9e0  bsplatform/BSAsyncRequest.h:103
 namespace ns_BSPlatform_BSAsyncRequestBase_CancelRequest {
 struct BSAsyncRequestBase;
 
@@ -4354,19 +4354,19 @@ void BSAsyncRequestBase::CancelRequest()
 }
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_CancelRequest
 
-// @f4 0x14257a9f0
+// @f4 0x14257a9f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:635
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_int()
 {
 }
 
-// @f4 0x14257aa00
+// @f4 0x14257aa00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:635
 // Does nothing (an empty override or callback).
 void bnet_impl_FixedVector_ClearStaticBuffer_uint64()
 {
 }
 
-// @f4 0x14257aa10
+// @f4 0x14257aa10  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:139
 namespace ns_bnet_CallbackWrapper_Clone_BNetErrorResult {
 struct LocalCb {};
 struct bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor {
@@ -4397,7 +4397,7 @@ Wrapper::UniquePtrCb Wrapper::bnet_CallbackWrapper_Clone() const {
 }
 }   // namespace ns_bnet_CallbackWrapper_Clone_BNetErrorResult
 
-// @f4 0x14257aa70
+// @f4 0x14257aa70  bsplatform/BSBethesdaPlatform.cpp:87
 namespace ns_BSPlatform_BSTerminatedCallback_Clone {
 namespace BSPlatform
 {
@@ -4481,7 +4481,7 @@ bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor BSTermina
 }
 }   // namespace ns_BSPlatform_BSTerminatedCallback_Clone
 
-// @f4 0x14257aae0
+// @f4 0x14257aae0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSPlatform_BSBethesdaPlatform_Create {
 namespace BSPlatform {
 
@@ -4509,7 +4509,7 @@ BSPlatform::BSBethesdaPlatform* BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBeth
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSPlatform_BSBethesdaPlatform_Create
 
-// @f4 0x14257ab30
+// @f4 0x14257ab30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:63
 namespace ns_bnet_impl_Memory_Deallocate {
 // Same code as 0x140011710 (matched). Original name unknown.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
@@ -4521,7 +4521,7 @@ void bnet_impl_Memory_Deallocate(void)
 }
 }   // namespace ns_bnet_impl_Memory_Deallocate
 
-// @f4 0x14257ab50
+// @f4 0x14257ab50  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:341
 namespace ns_bnet_detail_Optional_DestroyData_chrono {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4553,7 +4553,7 @@ extern "C" void bnet_detail_Optional_DestroyData_chrono(Cls* self)
 }
 }   // namespace ns_bnet_detail_Optional_DestroyData_chrono
 
-// @f4 0x14257abf0
+// @f4 0x14257abf0  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:341
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" void* str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4585,7 +4585,7 @@ extern "C" void bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData(Cls* s
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData
 
-// @f4 0x14257aca0
+// @f4 0x14257aca0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError {
 struct Obj {
     char m_pad_0x0[0x130];
@@ -4595,7 +4595,7 @@ struct Obj {
 void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError(Obj* self) { return self->m_value; }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError
 
-// @f4 0x14257acb0
+// @f4 0x14257acb0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 // A node with four leading pointers and a payload pointer at offset 0x20.
 struct PayloadHolderE {
     void* unk00;
@@ -4611,7 +4611,7 @@ void* bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_GetError(PayloadHolderE
     return self->payload;
 }
 
-// @f4 0x14257acc0
+// @f4 0x14257acc0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/BaseCallback.h:34
 namespace ns_bnet_BaseCallback_GetError {
 namespace bnet {
 class BaseCallback;
@@ -4623,7 +4623,7 @@ int bnet_BaseCallback_GetError(const BaseCallback*)
 }
 }   // namespace ns_bnet_BaseCallback_GetError
 
-// @f4 0x14257acd0
+// @f4 0x14257acd0  bsplatform/BSBethesdaPlatform.h:311
 namespace ns_BSPlatform_BSBethesdaPlatform_GetLanguageCode {
 extern "C" {
     extern void* str_empty;
@@ -4648,7 +4648,7 @@ extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(BSBethesdaPlatfor
 }
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_GetLanguageCode
 
-// @f4 0x14257acf0
+// @f4 0x14257acf0  sdk/bethesdanet/bnet-sdk-cpp/include/logger/Logger.h:58
 // src: reasoned name
 
 extern unsigned char str_BDK_Memory[];
@@ -4658,7 +4658,7 @@ void* bnet_BdkMemoryLogT_GetName()
     return str_BDK_Memory;
 }
 
-// @f4 0x14257ad00
+// @f4 0x14257ad00  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:187
 // A node whose payload pointer sits at offset 8.
 struct PayloadHolderF {
     void* unk00;
@@ -4671,7 +4671,7 @@ void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetOperationId(Payload
     return self->payload;
 }
 
-// @f4 0x14257ad10
+// @f4 0x14257ad10  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:321
 namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s[];
@@ -4699,7 +4699,7 @@ extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatf
 }
 }   // namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform
 
-// @f4 0x14257ad80
+// @f4 0x14257ad80  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:326
 namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2 {
 extern "C" uint8_t bnet_impl_OnAssertFail(const char* expr, const char* msg, const char* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4721,7 +4721,7 @@ extern "C" bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatf
 }
 }   // namespace ns_bnet_detail_Optional_GetRefData_chrono_duration_int64_BSBethesdaPlatform_2
 
-// @f4 0x14257adc0
+// @f4 0x14257adc0  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:321
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4748,7 +4748,7 @@ extern "C" Cls* bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethe
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform
 
-// @f4 0x14257ae30
+// @f4 0x14257ae30  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:326
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform_2 {
 extern "C" bool bnet_impl_OnAssertFail(const char* expr, const char* msg, void* file, uint32_t line);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4770,7 +4770,7 @@ extern "C" Cls* bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethe
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_GetRefData_BSBethesdaPlatform_2
 
-// @f4 0x14257af20
+// @f4 0x14257af20  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSPlatform {
 namespace BSPlatform
 {
@@ -4813,7 +4813,7 @@ void BSTSingletonSDMBase<BSTSDMTraits<BSPlatform::BSBethesdaPlatform, BSTSinglet
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSPlatform
 
-// @f4 0x14257af60
+// @f4 0x14257af60  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSPlatform {
 namespace BSPlatform
 {
@@ -4865,7 +4865,7 @@ void BSTSingletonSDM<T0, T1>::InitSDM()
 template struct BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer>;
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSPlatform
 
-// @f4 0x14257b020
+// @f4 0x14257b020  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSPlatform {
 // BSPlatform::BSBethesdaPlatform: the singleton object (destroyed through its virtual destructor).
 class BSBethesdaPlatform {
@@ -4891,7 +4891,7 @@ void BSPlatform_BSBethesdaPlatformSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSPlatform
 
-// @f4 0x14257b050
+// @f4 0x14257b050  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSPlatform {
 // BSPlatform::BSBethesdaPlatform: the singleton object (destroyed through its virtual destructor).
 class BSBethesdaPlatform {
@@ -4917,7 +4917,7 @@ void BSPlatform_BSBethesdaPlatformSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSPlatform
 
-// @f4 0x14257b0a0
+// @f4 0x14257b0a0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:114
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr {
 struct Object
 {
@@ -4935,7 +4935,7 @@ uint64_t bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr(Object* obj
 }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MakePtr
 
-// @f4 0x14257b0c0
+// @f4 0x14257b0c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:114
 namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr {
 // bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr: virtual function 4 with its last argument 0, returning its result by value.
 // src: reasoned (name unknown)
@@ -4963,7 +4963,7 @@ Result Object::bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr(void* 
 }
 }   // namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_MakePtr
 
-// @f4 0x14257b0e0
+// @f4 0x14257b0e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:147
 namespace ns_bnet_CallbackWrapper_MakePtr_BNetErrorResult {
 class LocalCallbackWrapper;
 
@@ -5008,7 +5008,7 @@ bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor LocalCal
 }
 }   // namespace ns_bnet_CallbackWrapper_MakePtr_BNetErrorResult
 
-// @f4 0x14257b160
+// @f4 0x14257b160  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:121
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MoveData {
 // bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MoveData: 88 bytes.
 // Real name (PC_PDB_2019): bnet::Callback<bnet::BNetErrorResult,bnet::EmptyStatus>::MoveData
@@ -5105,7 +5105,7 @@ namespace bnet
 }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MoveData
 
-// @f4 0x14257b460
+// @f4 0x14257b460  VC/xtree:897
 namespace ns_std_Tree_buy_Buynode0_uint64 {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 
@@ -5164,7 +5164,7 @@ TreeNode* TreeBuy::std_Tree_buy_Buynode0_uint64()
 }
 }   // namespace ns_std_Tree_buy_Buynode0_uint64
 
-// @f4 0x14257b520
+// @f4 0x14257b520  VC/xtree:1651
 namespace ns_std_Tree_Destroy_if_not_nil_uint64 {
 class MemoryManager;
 
@@ -5183,7 +5183,7 @@ void std_Tree_Destroy_if_not_nil_uint64(void*, void* _Newnode)
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_uint64
 
-// @f4 0x14257b560
+// @f4 0x14257b560  VC/xtree:2060
 namespace ns_std_Tree_Erase_uint64 {
 struct AsyncRequestNode {
     AsyncRequestNode* Left;
@@ -5220,7 +5220,7 @@ void std_Tree_Erase_uint64(void* map, AsyncRequestNode* _Rootnode)
 }
 }   // namespace ns_std_Tree_Erase_uint64
 
-// @f4 0x14257b5e0
+// @f4 0x14257b5e0  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_uint64 {
 class MemoryManager;
 
@@ -5239,7 +5239,7 @@ void std_Tree_alloc_Freeheadnode_uint64(void*, void* _Pnode)
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_uint64
 
-// @f4 0x14257b620
+// @f4 0x14257b620  VC/xtree:916
 namespace ns_std_Tree_buy_Freenode0_uint64 {
 class MemoryManager;
 
@@ -5258,7 +5258,7 @@ void std_Tree_buy_Freenode0_uint64(void*, void* _Pnode)
 }
 }   // namespace ns_std_Tree_buy_Freenode0_uint64
 
-// @f4 0x14257b7f0
+// @f4 0x14257b7f0  VC/xtree:2113
 namespace ns_std_Tree_Lrotate_uint64 {
 struct Node {
     Node* left;
@@ -5301,7 +5301,7 @@ extern "C" void std_Tree_Lrotate_uint64(Tree* self, Node* _Wherenode)
 }
 }   // namespace ns_std_Tree_Lrotate_uint64
 
-// @f4 0x14257b850
+// @f4 0x14257b850  VC/xtree:612
 namespace ns_std_Tree_val_Max_uint64 {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
 struct Node {
@@ -5322,7 +5322,7 @@ Node* std_Tree_val_Max_uint64(Node* _Pnode)
 }
 }   // namespace ns_std_Tree_val_Max_uint64
 
-// @f4 0x14257b880
+// @f4 0x14257b880  VC/xtree:619
 namespace ns_std_Tree_val_Min_uint64 {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
 struct Node {
@@ -5343,13 +5343,13 @@ Node* std_Tree_val_Min_uint64(Node* _Pnode)
 }
 }   // namespace ns_std_Tree_val_Min_uint64
 
-// @f4 0x14257b8a0
+// @f4 0x14257b8a0  VC/xtree:122
 __int64 std_Tree_unchecked_const_iterator_Mynode_uint64(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14257b8b0
+// @f4 0x14257b8b0  VC/xtree:607
 namespace ns_std_Tree_val_Myval_uint64 {
 // A node whose pointer block starts at offset 0x20.
 struct PayloadHolderG {
@@ -5367,7 +5367,7 @@ void** std_Tree_val_Myval_uint64(PayloadHolderG* _Pnode)
 }
 }   // namespace ns_std_Tree_val_Myval_uint64
 
-// @f4 0x14257b8c0
+// @f4 0x14257b8c0  VC/xtree:597
 // A node whose pointer block starts at offset 8.
 struct PayloadHolderH {
     void* unk00;
@@ -5380,7 +5380,7 @@ void** std_Tree_val_Parent_uint64(PayloadHolderH* self)
     return &self->block;
 }
 
-// @f4 0x14257b8d0
+// @f4 0x14257b8d0  VC/functional:516
 namespace ns_std_Func_class_Reset_BSExternalServerStatusInfo_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5402,7 +5402,7 @@ void std_Func_class_Reset_BSExternalServerStatusInfo_Func_class(Node* dst, Node*
 }
 }   // namespace ns_std_Func_class_Reset_BSExternalServerStatusInfo_Func_class
 
-// @f4 0x14257b920
+// @f4 0x14257b920  VC/functional:516
 namespace ns_std_Func_class_Reset_BSTArray_uint {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5424,7 +5424,7 @@ void std_Func_class_Reset_BSTArray_uint(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSTArray_uint
 
-// @f4 0x14257b970
+// @f4 0x14257b970  VC/functional:516
 namespace ns_std_Func_class_Reset_BSStringT_char_DynamicMemoryManagementPol {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5446,7 +5446,7 @@ void std_Func_class_Reset_BSStringT_char_DynamicMemoryManagementPol(Node* dst, N
 }
 }   // namespace ns_std_Func_class_Reset_BSStringT_char_DynamicMemoryManagementPol
 
-// @f4 0x14257b9c0
+// @f4 0x14257b9c0  VC/functional:516
 namespace ns_std_Func_class_Reset_BSTArray_BSCreation {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5468,7 +5468,7 @@ void std_Func_class_Reset_BSTArray_BSCreation(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSTArray_BSCreation
 
-// @f4 0x14257ba10
+// @f4 0x14257ba10  VC/functional:516
 namespace ns_std_Func_class_Reset_BSTArray_BSEntitlement {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5490,7 +5490,7 @@ void std_Func_class_Reset_BSTArray_BSEntitlement(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSTArray_BSEntitlement
 
-// @f4 0x14257ba60
+// @f4 0x14257ba60  VC/functional:516
 namespace ns_std_Func_class_Reset_BSTArray_BSLegalDocument {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5512,7 +5512,7 @@ void std_Func_class_Reset_BSTArray_BSLegalDocument(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSTArray_BSLegalDocument
 
-// @f4 0x14257bab0
+// @f4 0x14257bab0  VC/functional:516
 namespace ns_std_Func_class_Reset_BSTArray_BSUserContent {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5534,7 +5534,7 @@ void std_Func_class_Reset_BSTArray_BSUserContent(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSTArray_BSUserContent
 
-// @f4 0x14257bb00
+// @f4 0x14257bb00  VC/functional:516
 namespace ns_std_Func_class_Reset_BSCreation_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5556,7 +5556,7 @@ void std_Func_class_Reset_BSCreation_Func_class(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSCreation_Func_class
 
-// @f4 0x14257bb50
+// @f4 0x14257bb50  VC/functional:516
 namespace ns_std_Func_class_Reset_BSUserContent_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5578,7 +5578,7 @@ void std_Func_class_Reset_BSUserContent_Func_class(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSUserContent_Func_class
 
-// @f4 0x14257bba0
+// @f4 0x14257bba0  VC/functional:516
 namespace ns_std_Func_class_Reset_int_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5600,7 +5600,7 @@ void std_Func_class_Reset_int_Func_class(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_int_Func_class
 
-// @f4 0x14257bbf0
+// @f4 0x14257bbf0  VC/functional:516
 namespace ns_std_Func_class_Reset_char_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5622,7 +5622,7 @@ void std_Func_class_Reset_char_Func_class(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_char_Func_class
 
-// @f4 0x14257bc40
+// @f4 0x14257bc40  VC/functional:516
 namespace ns_std_Func_class_Reset_BSPlatform_Func_class {
 struct Node {
     virtual Node* Clone(Node* parent);
@@ -5644,7 +5644,7 @@ void std_Func_class_Reset_BSPlatform_Func_class(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Reset_BSPlatform_Func_class
 
-// @f4 0x14257bcc0
+// @f4 0x14257bcc0  VC/xtree:2143
 namespace ns_std_Tree_Rrotate_uint64 {
 struct TreeNode
 {
@@ -5680,7 +5680,7 @@ void OrderedTree::std_Tree_Rrotate_uint64(TreeNode* _Wherenode)
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 
-// @f4 0x14257bd20
+// @f4 0x14257bd20  VC/functional:516
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
@@ -5697,7 +5697,7 @@ void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* object) {
     unk18 = object;
 }
 
-// @f4 0x14257bd30
+// @f4 0x14257bd30  VC/functional:516
 // A node whose payload pointer sits at offset 0x18.
 struct PayloadHolderI {
     void* unk00;
@@ -5712,7 +5712,7 @@ void std_Func_class_Set_uint(PayloadHolderI* self, void* value)
     self->payload = value;
 }
 
-// @f4 0x14257bd40
+// @f4 0x14257bd40  VC/functional:516
 namespace ns_std_Func_class_Set_BSStringT {
 // A node whose payload pointer sits at offset 0x18.
 struct PayloadHolderJ {
@@ -5729,7 +5729,7 @@ void std_Func_class_Set_BSStringT(PayloadHolderJ* self, void* _Ptr)
 }
 }   // namespace ns_std_Func_class_Set_BSStringT
 
-// @f4 0x14257bd50
+// @f4 0x14257bd50  VC/functional:516
 // A node whose payload pointer sits at offset 0x18.
 struct PayloadHolderK {
     void* unk00;
@@ -5744,7 +5744,7 @@ void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* value)
     self->payload = value;
 }
 
-// @f4 0x14257bd60
+// @f4 0x14257bd60  VC/functional:516
 namespace ns_std_Func_class_Set_BSEntitlement {
 struct Setter {
     void* f00;
@@ -5758,7 +5758,7 @@ void std_Func_class_Set_BSEntitlement(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSEntitlement
 
-// @f4 0x14257bd70
+// @f4 0x14257bd70  VC/functional:516
 namespace ns_std_Func_class_Set_BSLegalDocument {
 struct Setter {
     void* f00;
@@ -5772,7 +5772,7 @@ void std_Func_class_Set_BSLegalDocument(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSLegalDocument
 
-// @f4 0x14257bd80
+// @f4 0x14257bd80  VC/functional:516
 namespace ns_std_Func_class_Set_BSTArray_BSUserContent {
 struct Setter {
     void* f00;
@@ -5786,7 +5786,7 @@ void std_Func_class_Set_BSTArray_BSUserContent(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSTArray_BSUserContent
 
-// @f4 0x14257bd90
+// @f4 0x14257bd90  VC/functional:516
 namespace ns_std_Func_class_Set_BSCreation {
 struct Setter {
     void* f00;
@@ -5800,7 +5800,7 @@ void std_Func_class_Set_BSCreation(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSCreation
 
-// @f4 0x14257bda0
+// @f4 0x14257bda0  VC/functional:516
 namespace ns_std_Func_class_Set_BSUserContent {
 struct Setter {
     void* f00;
@@ -5814,7 +5814,7 @@ void std_Func_class_Set_BSUserContent(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSUserContent
 
-// @f4 0x14257bdb0
+// @f4 0x14257bdb0  VC/functional:516
 namespace ns_std_Func_class_Set_int {
 struct Setter {
     void* f00;
@@ -5828,7 +5828,7 @@ void std_Func_class_Set_int(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_int
 
-// @f4 0x14257bdc0
+// @f4 0x14257bdc0  VC/functional:516
 namespace ns_std_Func_class_Set_char {
 struct Setter {
     void* f00;
@@ -5842,7 +5842,7 @@ void std_Func_class_Set_char(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_char
 
-// @f4 0x14257bdd0
+// @f4 0x14257bdd0  VC/functional:516
 namespace ns_std_Func_class_Set_BSBethesdaPlatform {
 struct Setter {
     void* f00;
@@ -5856,7 +5856,7 @@ void std_Func_class_Set_BSBethesdaPlatform(Setter* self, void* _Ptr) {
 }
 }   // namespace ns_std_Func_class_Set_BSBethesdaPlatform
 
-// @f4 0x14257bde0
+// @f4 0x14257bde0  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -5889,7 +5889,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
 
-// @f4 0x14257be10
+// @f4 0x14257be10  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSTArray_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -5922,7 +5922,7 @@ void std_Func_class_Tidy_BSTArray_uint(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_uint
 
-// @f4 0x14257be40
+// @f4 0x14257be40  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -5955,7 +5955,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
-// @f4 0x14257be70
+// @f4 0x14257be70  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -5988,7 +5988,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBeth
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
 
-// @f4 0x14257bea0
+// @f4 0x14257bea0  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSEntitlement {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6021,7 +6021,7 @@ void std_Func_class_Tidy_BSEntitlement(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_BSEntitlement
 
-// @f4 0x14257bed0
+// @f4 0x14257bed0  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6054,7 +6054,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_B
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
 
-// @f4 0x14257bf00
+// @f4 0x14257bf00  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6087,7 +6087,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSB
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
 
-// @f4 0x14257bf30
+// @f4 0x14257bf30  VC/functional:516
 struct SubordinateLink {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -6110,7 +6110,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatf
     }
 }
 
-// @f4 0x14257bf60
+// @f4 0x14257bf60  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6143,7 +6143,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPl
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
 
-// @f4 0x14257bf90
+// @f4 0x14257bf90  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6176,7 +6176,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(Own
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
 
-// @f4 0x14257bfc0
+// @f4 0x14257bfc0  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6209,7 +6209,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(Ow
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
 
-// @f4 0x14257bff0
+// @f4 0x14257bff0  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -6242,7 +6242,7 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBl
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
 
-// @f4 0x14257c020
+// @f4 0x14257c020  VC/xtree:2215
 namespace ns_std_Tree_Tidy_uint64 {
 // src: reasoned layout: a list whose head node starts with its first-node pointer
 struct Node {
@@ -6263,7 +6263,7 @@ void std_Tree_Tidy_uint64(List* list)
 }
 }   // namespace ns_std_Tree_Tidy_uint64
 
-// @f4 0x14257c040
+// @f4 0x14257c040  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_allocate_BSPlatform {
 // std_Wrap_alloc_allocate_BSPlatform: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6308,7 +6308,7 @@ Item* Allocator::std_Wrap_alloc_allocate_BSPlatform(size_t _Count)
 }
 }   // namespace ns_std_Wrap_alloc_allocate_BSPlatform
 
-// @f4 0x14257c0b0
+// @f4 0x14257c0b0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_BSAsyncRequestBase {
 // std_allocator_allocate_BSAsyncRequestBase: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -6353,7 +6353,7 @@ Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_BSAsyncRequestBase
 
-// @f4 0x14257c1e0
+// @f4 0x14257c1e0  VC/xtree:1532
 namespace ns_std_Tree_clear_uint64 {
 extern "C" void std_Tree_Erase_uint64(void* self, void* node);
 
@@ -6376,7 +6376,7 @@ extern "C" void std_Tree_clear_uint64(List* self)
 }
 }   // namespace ns_std_Tree_clear_uint64
 
-// @f4 0x14257c2f0
+// @f4 0x14257c2f0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_deallocate_BSPlatform {
 class MemoryManager;
 
@@ -6395,7 +6395,7 @@ void std_Wrap_alloc_deallocate_BSPlatform(void*, void* _Ptr)
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_BSPlatform
 
-// @f4 0x14257c330
+// @f4 0x14257c330  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_BSAsyncRequestBase {
 class MemoryManager;
 
@@ -6414,7 +6414,7 @@ void std_allocator_deallocate_BSAsyncRequestBase(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_BSAsyncRequestBase
 
-// @f4 0x14257c3b0
+// @f4 0x14257c3b0  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform {
 struct TreeNode
 {
@@ -6502,7 +6502,7 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatfo
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform
 
-// @f4 0x14257c4b0
+// @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
 extern const char str_invalid_map_set_T_iterator[];
@@ -6729,7 +6729,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBe
 }
 }   // namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2
 
-// @f4 0x14257ca00
+// @f4 0x14257ca00  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6738,7 +6738,7 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset(Ca
   slot->context = 0;
 }
 
-// @f4 0x14257ca40
+// @f4 0x14257ca40  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6747,7 +6747,7 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(Cal
   slot->context = 0;
 }
 
-// @f4 0x14257ca80
+// @f4 0x14257ca80  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_BNetErrorResult {
 void bnet_UniquePtr_reset_BNetErrorResult(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
@@ -6758,7 +6758,7 @@ void bnet_UniquePtr_reset_BNetErrorResult(CallbackSlot* slot) {
 }
 }   // namespace ns_bnet_UniquePtr_reset_BNetErrorResult
 
-// @f4 0x14257cac0
+// @f4 0x14257cac0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6767,7 +6767,7 @@ void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_reset(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x14257cb00
+// @f4 0x14257cb00  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_bnet_BaseCallback_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6776,7 +6776,7 @@ void bnet_UniquePtr_bnet_BaseCallback_reset(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x142b41180
+// @f4 0x142b41180  VC/xmemory0:627
 namespace ns_init_std_Error_objects_int_Iostream_object_BSBethesdaPlatform {
 void atexit_std_Error_objects_int_Iostream_object_BSBethesdaPlatform();
 int atexit_atonexit(void (*fn)());
@@ -6789,7 +6789,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_BSBethesdaPlatform
 
-// @f4 0x142b41190
+// @f4 0x142b41190  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_10_BSBethesdaPlatform;
@@ -6801,7 +6801,7 @@ void init_DEG_10_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_10_BSBethesdaPlatform
 
-// @f4 0x142b411b0
+// @f4 0x142b411b0  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_120_BSBethesdaPlatform;
@@ -6813,7 +6813,7 @@ void init_DEG_120_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_120_BSBethesdaPlatform
 
-// @f4 0x142b411d0
+// @f4 0x142b411d0  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_135_BSBethesdaPlatform;
@@ -6825,7 +6825,7 @@ void init_DEG_135_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_135_BSBethesdaPlatform
 
-// @f4 0x142b411f0
+// @f4 0x142b411f0  bscore/bscoremath.h:55
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_150_BSBethesdaPlatform;
 
@@ -6835,7 +6835,7 @@ void init_DEG_150_BSBethesdaPlatform()
     DEG_150_BSBethesdaPlatform = DEG_1_BSBethesdaPlatform * 150.0f;
 }
 
-// @f4 0x142b41210
+// @f4 0x142b41210  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_15_BSBethesdaPlatform;
@@ -6847,7 +6847,7 @@ void init_DEG_15_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_15_BSBethesdaPlatform
 
-// @f4 0x142b41230
+// @f4 0x142b41230  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_180_BSBethesdaPlatform;
@@ -6859,7 +6859,7 @@ void init_DEG_180_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_180_BSBethesdaPlatform
 
-// @f4 0x142b41250
+// @f4 0x142b41250  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSBethesdaPlatform {
 extern float DEG_TO_RAD_BSBethesdaPlatform;
 extern float DEG_1_BSBethesdaPlatform;
@@ -6870,7 +6870,7 @@ void init_DEG_1_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_1_BSBethesdaPlatform
 
-// @f4 0x142b41270
+// @f4 0x142b41270  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_270_BSBethesdaPlatform;
@@ -6882,7 +6882,7 @@ void init_DEG_270_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_270_BSBethesdaPlatform
 
-// @f4 0x142b41290
+// @f4 0x142b41290  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_30_BSBethesdaPlatform;
@@ -6894,7 +6894,7 @@ void init_DEG_30_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_30_BSBethesdaPlatform
 
-// @f4 0x142b412b0
+// @f4 0x142b412b0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_360_BSBethesdaPlatform;
@@ -6906,7 +6906,7 @@ void init_DEG_360_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_360_BSBethesdaPlatform
 
-// @f4 0x142b412d0
+// @f4 0x142b412d0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_45_BSBethesdaPlatform;
@@ -6918,7 +6918,7 @@ void init_DEG_45_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_45_BSBethesdaPlatform
 
-// @f4 0x142b412f0
+// @f4 0x142b412f0  bscore/bscoremath.h:45
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_5_BSBethesdaPlatform;
 
@@ -6928,7 +6928,7 @@ void init_DEG_5_BSBethesdaPlatform()
     DEG_5_BSBethesdaPlatform = DEG_1_BSBethesdaPlatform * 5.0f;
 }
 
-// @f4 0x142b41310
+// @f4 0x142b41310  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_60_BSBethesdaPlatform;
@@ -6940,7 +6940,7 @@ void init_DEG_60_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_60_BSBethesdaPlatform
 
-// @f4 0x142b41330
+// @f4 0x142b41330  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_75_BSBethesdaPlatform;
@@ -6952,7 +6952,7 @@ void init_DEG_75_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_75_BSBethesdaPlatform
 
-// @f4 0x142b41350
+// @f4 0x142b41350  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBethesdaPlatform {
 extern float DEG_1_BSBethesdaPlatform;
 extern float DEG_90_BSBethesdaPlatform;
@@ -6964,7 +6964,7 @@ void init_DEG_90_BSBethesdaPlatform()
 }
 }   // namespace ns_init_DEG_90_BSBethesdaPlatform
 
-// @f4 0x142b41370
+// @f4 0x142b41370  bsplatform/BSBethesdaPlatform.cpp:38
 namespace ns_init_bEnableBNetPlatform {
 // src: placeholder name init_bEnableBNetPlatform (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b41370)
 
@@ -7001,7 +7001,7 @@ int init_bEnableBNetPlatform()
 }
 }   // namespace ns_init_bEnableBNetPlatform
 
-// @f4 0x142b413e0
+// @f4 0x142b413e0  bsplatform/BSBethesdaPlatform.cpp:39
 namespace ns_init_sBNetEnvironment {
 // src: placeholder name init_sBNetEnvironment (dynamic initializer for 'sBNetEnvironment', PC_PDB_2019 0x142b413e0)
 

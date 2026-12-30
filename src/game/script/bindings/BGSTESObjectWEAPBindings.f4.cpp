@@ -23,7 +23,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x141446900
+// @f4 0x141446900  game/script/bindings/BGSTESObjectWEAPBindings.cpp:31
 namespace ns_GameScript_mem_Weapon_Fire {
 class BSFixedString
 {
@@ -230,7 +230,7 @@ void mem_Weapon_Fire(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, T
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Weapon_Fire
 
-// @f4 0x141446aa0
+// @f4 0x141446aa0  game/script/bindings/BGSTESObjectWEAPBindings.cpp:70
 namespace ns_GameScript_BindTESObjectWEAPToScript {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -410,7 +410,7 @@ void GameScript::BindTESObjectWEAPToScript(const BSTSmartPointer<BSScript::IVirt
 }
 }   // namespace ns_GameScript_BindTESObjectWEAPToScript
 
-// @f4 0x141447280
+// @f4 0x141447280  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectWEAP_void_TESObjectREFR_TESAmmo_ctor {
 // src: PC_PDB_2019 0x141447280
 
@@ -680,7 +680,7 @@ template NativeFunction2<TESObjectWEAP, void, TESObjectREFR*, TESAmmo*>::NativeF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectWEAP_void_TESObjectREFR_TESAmmo_ctor
 
-// @f4 0x1414474f0
+// @f4 0x1414474f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectWEAP {
 // The object the native function is bound to.
 struct Self;

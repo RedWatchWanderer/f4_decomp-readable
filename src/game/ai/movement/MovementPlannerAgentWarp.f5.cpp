@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142aafb30
+// @f4 0x142aafb30  game/ai/movement/MovementPlannerAgentWarp.cpp:55
 namespace ns_init_fMinFailureDistanceSC {
 // InitINISetting_fMinFailureDistance_Pathfinding: start-up: registers the INI setting fMinFailureDistance_Pathfinding with its collection and queues its exit handler.
 // src: reasoned (its exit handler is the registry's DestroyINISetting_fMinFailureDistance_Pathfinding; the registry names its siblings InitINISetting_*)
@@ -34,7 +34,7 @@ void InitINISetting_fMinFailureDistance_Pathfinding()
 }
 }   // namespace ns_init_fMinFailureDistanceSC
 
-// @f4 0x142aafbe0
+// @f4 0x142aafbe0  game/ai/movement/MovementPlannerAgentWarp.cpp:54
 namespace ns_init_fWarpMaxTimeSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -55,7 +55,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fWarpMaxTimeSC
 
-// @f4 0x142aafc50
+// @f4 0x142aafc50  game/ai/movement/MovementPlannerAgentWarp.cpp:53
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -74,7 +74,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fWarpPathOffsetSC);
 }
 
-// @f4 0x142aafcc0
+// @f4 0x142aafcc0  game/ai/movement/MovementPlannerAgentWarp.cpp:52
 namespace ns_init_fWarpRequestActorRadiusSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();

@@ -17,7 +17,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IBSTCreator.h"
 
-// @f4 0x1406c1b60
+// @f4 0x1406c1b60  shared/ai/BGSProcedureAcquire.cpp:89
 namespace ns_BGSProcedureAcquire_InitExecState {
 
 
@@ -191,7 +191,7 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureAcquire_InitExecState
 
-// @f4 0x1406c1f20
+// @f4 0x1406c1f20  shared/ai/BGSProcedureAcquire.cpp:458
 namespace ns_BGSProcedureAcquire_ProcessHigh {
 class Actor;
 class AIProcess;
@@ -438,7 +438,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureAcquire_ProcessHigh
 
-// @f4 0x1406c2130
+// @f4 0x1406c2130  shared/ai/BGSProcedureAcquire.cpp:379
 namespace ns_BGSProcedureAcquire_SubProcessActivate {
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 
@@ -712,7 +712,7 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureAcquire_SubProcessActivate
 
-// @f4 0x1406c36c0
+// @f4 0x1406c36c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

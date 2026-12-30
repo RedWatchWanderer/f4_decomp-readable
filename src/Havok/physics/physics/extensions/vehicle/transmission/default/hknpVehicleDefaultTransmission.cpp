@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141f96aa0
+// @f4 0x141f96aa0  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:56
 namespace ns_hknpVehicleDefaultTransmission_calcTransmission {
 
 template <class T>
@@ -73,7 +73,7 @@ void hknpVehicleDefaultTransmission::calcTransmission(float deltaTime, const hkn
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_calcTransmission
 
-// @f4 0x141f96b70
+// @f4 0x141f96b70  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:35
 namespace ns_hknpVehicleDefaultTransmission_calculatePrimaryTransmissionRatio {
 class hknpVehicleDefaultTransmission
 {
@@ -89,7 +89,7 @@ float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(float ve
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_calculatePrimaryTransmissionRatio
 
-// @f4 0x141f96bb0
+// @f4 0x141f96bb0  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:50
 // src: PC_PDB_2019 0x141f96bb0
 
 class hknpVehicleDefaultTransmission
@@ -110,7 +110,7 @@ float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(
         vehicleTopSpeedKPH * 0.621f, wheelRadius, maxEngineRpm, topGearRatio);
 }
 
-// @f4 0x141f96bd0
+// @f4 0x141f96bd0  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:75
 namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque {
 struct TransmissionOutput
 {
@@ -141,7 +141,7 @@ float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaul
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque
 
-// @f4 0x141f96e20
+// @f4 0x141f96e20  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:145
 struct FlagHolder {
     uint8_t unk00[0xf4];
     uint8_t flag;
@@ -168,7 +168,7 @@ uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t
     return out;
 }
 
-// @f4 0x141f96e50
+// @f4 0x141f96e50  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:116
 namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear {
 // src: PC_PDB_2019 0x141f96e50
 
@@ -241,7 +241,7 @@ void hknpVehicleDefaultTransmission::updateCurrentGear(float deltaTime, hknpVehi
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear
 
-// @f4 0x141f96ed0
+// @f4 0x141f96ed0  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:25
 struct Param
 {
     uint8_t unk00[0x11];
@@ -273,7 +273,7 @@ float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, P
     return data->table[index] * data->scale;
 }
 
-// @f4 0x141f96f00
+// @f4 0x141f96f00  Havok/physics/physics/extensions/vehicle/transmission/hknpVehicleTransmission.h:69
 struct Object;
 
 struct Object

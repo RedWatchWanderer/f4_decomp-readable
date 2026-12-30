@@ -15,7 +15,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c434e0
+// @f4 0x141c434e0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:238
 namespace ns_NiQuaternionInterpolator_CopyMembers {
 
 
@@ -59,7 +59,7 @@ void NiQuaternionInterpolator::CopyMembers(NiQuaternionInterpolator* pkDest, NiC
 }
 }   // namespace ns_NiQuaternionInterpolator_CopyMembers
 
-// @f4 0x141c43550
+// @f4 0x141c43550  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:253
 namespace ns_NiQuaternionInterpolator_LoadBinary {
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 uint64_t NiQuaternion_LoadBinary(uint64_t, uint64_t);
@@ -103,7 +103,7 @@ uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 }
 }   // namespace ns_NiQuaternionInterpolator_LoadBinary
 
-// @f4 0x141c435c0
+// @f4 0x141c435c0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:261
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiQuaternionInterpolator_LinkObject(void)
@@ -112,7 +112,7 @@ void NiQuaternionInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c435d0
+// @f4 0x141c435d0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:266
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
 class BinaryStream;
 class NiRotData {
@@ -167,7 +167,7 @@ bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* inte
 }
 }   // namespace ns_NiQuaternionInterpolator_RegisterStreamables
 
-// @f4 0x141c43620
+// @f4 0x141c43620  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:279
 namespace ns_NiQuaternionInterpolator_SaveBinary {
 class NiStream {
 public:
@@ -204,7 +204,7 @@ void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator,
 }
 }   // namespace ns_NiQuaternionInterpolator_SaveBinary
 
-// @f4 0x141c43700
+// @f4 0x141c43700  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
 namespace ns_NiQuaternionInterpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -305,7 +305,7 @@ NiObject* NiQuaternionInterpolator::CreateObject()
 }
 }   // namespace ns_NiQuaternionInterpolator_CreateObject
 
-// @f4 0x141c437e0
+// @f4 0x141c437e0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:27
 namespace ns_NiQuaternionInterpolator_ctor_NiRotData {
 // The NiQuaternionInterpolator vtable.  src: RTTI
 extern "C" char NiQuaternionInterpolator_vftable[];
@@ -361,7 +361,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionIn
 }
 }   // namespace ns_NiQuaternionInterpolator_ctor_NiRotData
 
-// @f4 0x141c43850
+// @f4 0x141c43850  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:33
 namespace ns_NiQuaternionInterpolator_ctor_NiQuaternion {
 struct NiQuaternionInterpolator;
 struct Arg1;
@@ -404,7 +404,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiQuaternion(NiQuaternio
 }
 }   // namespace ns_NiQuaternionInterpolator_ctor_NiQuaternion
 
-// @f4 0x141c43a10
+// @f4 0x141c43a10  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:37
 class NiQuaternionInterpolator;
 
 bool NiQuaternionInterpolator_IsQuaternionValueSupported(const NiQuaternionInterpolator*)
@@ -412,7 +412,7 @@ bool NiQuaternionInterpolator_IsQuaternionValueSupported(const NiQuaternionInter
     return true;
 }
 
-// @f4 0x141c43a20
+// @f4 0x141c43a20  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:163
 namespace ns_NiQuaternionInterpolator_SetPoseValue {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -447,7 +447,7 @@ uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValu
 }
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
 
-// @f4 0x141c43a80
+// @f4 0x141c43a80  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:42
 class NiQuaternionInterpolator;
 
 unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInterpolator*)
@@ -455,7 +455,7 @@ unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInter
     return 0x1u;
 }
 
-// @f4 0x141c43a90
+// @f4 0x141c43a90  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:48
 uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -466,7 +466,7 @@ uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
     return static_cast<uint64_t>(value2);
 }
 
-// @f4 0x141c43ab0
+// @f4 0x141c43ab0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:58
 uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -477,7 +477,7 @@ uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
     return static_cast<uint64_t>(value2);
 }
 
-// @f4 0x141c43ad0
+// @f4 0x141c43ad0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:72
 class NiQuaternionInterpolator;
 
 unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolator*)
@@ -485,7 +485,7 @@ unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolat
     return 2u;
 }
 
-// @f4 0x141c43ae0
+// @f4 0x141c43ae0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:79
 uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -496,7 +496,7 @@ uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
     return value2;
 }
 
-// @f4 0x141c43b00
+// @f4 0x141c43b00  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:94
 uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -507,7 +507,7 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
     return static_cast<uint64_t>(static_cast<uint32_t>(value2));
 }
 
-// @f4 0x141c43cd0
+// @f4 0x141c43cd0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:170
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -522,7 +522,7 @@ void UpdateOptionalData(Record* record, float first, float second)
         NiRotData_GuaranteeKeysAtStartAndEnd(record->data, first, second);
 }
 
-// @f4 0x141c43db0
+// @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiQuaternionInterpolator_CreateObject();
 
@@ -559,7 +559,7 @@ void NiQuaternionInterpolator_dtor(NiQuaternionInterpolator* apThis)
 }
 }   // namespace ns_NiQuaternionInterpolator_dtor
 
-// @f4 0x141c43e30
+// @f4 0x141c43e30  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -576,7 +576,7 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
     return destination;
 }
 
-// @f4 0x141c43e70
+// @f4 0x141c43e70  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -660,7 +660,7 @@ void* ScalarDeletingDestructor(NiQuaternionInterpolatorDtorView* object, unsigne
 }
 }   // namespace ns_NiQuaternionInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c43fb0
+// @f4 0x141c43fb0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:28
 namespace ns_NiQuaternionInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiQuaternionInterpolator_ms_RTTI;
@@ -677,7 +677,7 @@ const NiRTTI* NiQuaternionInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiQuaternionInterpolator_GetRTTI
 
-// @f4 0x141c43fc0
+// @f4 0x141c43fc0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiRotData_Release {
 // NiPointer_NiRotData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -704,7 +704,7 @@ void Object::NiPointer_NiRotData_Release(NiRotData* apObject)
 }
 }   // namespace ns_NiPointer_NiRotData_Release
 
-// @f4 0x141c43fe0
+// @f4 0x141c43fe0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.inl:23
 namespace ns_NiQuaternionInterpolator_SetQuaternionData {
 struct NiRotData {
     void* vtable;
@@ -734,7 +734,7 @@ void NiQuaternionInterpolator::SetQuaternionData(NiRotData* pkQuaternionData)
 }
 }   // namespace ns_NiQuaternionInterpolator_SetQuaternionData
 
-// @f4 0x141c44010
+// @f4 0x141c44010  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:79
 void NiInterpolator_Update();
 
 void NiQuaternionInterpolator_Update(void)
@@ -743,7 +743,7 @@ void NiQuaternionInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c44020
+// @f4 0x141c44020  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:78
 void NiInterpolator_Update_NiColorA();
 
 void NiQuaternionInterpolator_Update_NiColorA(void)
@@ -752,7 +752,7 @@ void NiQuaternionInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c44030
+// @f4 0x141c44030  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:77
 namespace ns_NiQuaternionInterpolator_Update_NiPoint3 {
 // src: PC_PDB_2019 0x141c44030
 
@@ -774,7 +774,7 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 }
 }   // namespace ns_NiQuaternionInterpolator_Update_NiPoint3
 
-// @f4 0x141c44040
+// @f4 0x141c44040  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:76
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiQuaternionInterpolator_Update_NiQuatTransform(void)
@@ -783,7 +783,7 @@ void NiQuaternionInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c44050
+// @f4 0x141c44050  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:75
 void NiInterpolator_Update_bool();
 
 void NiQuaternionInterpolator_Update_bool(void)
@@ -792,7 +792,7 @@ void NiQuaternionInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1b60
+// @f4 0x142af1b60  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:21
 extern unsigned char NiQuaternionInterpolator_ms_RTTI[];  // NiKeyBasedInterpolator::ms_RTTI
 extern const char str_NiQuaternionInterpolator[];     // "NiQuaternionInterpolator"
 extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpolator::ms_RTTI

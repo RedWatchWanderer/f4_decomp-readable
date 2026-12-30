@@ -15,7 +15,7 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x1423ec010
+// @f4 0x1423ec010  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -37,7 +37,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Te
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit
 
-// @f4 0x1423ec180
+// @f4 0x1423ec180  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Text_EditorKit {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -83,7 +83,7 @@ RestrictParams* Scaleform_GFx_Text_EditorKit_RestrictParams_ctor(RestrictParams*
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_RestrictParams_ctor
 
-// @f4 0x1423ec8a0
+// @f4 0x1423ec8a0  Scaleform/kernel/sf_autoptr.h:43
 namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor {
 class DispatchInterface_47 {
 public:
@@ -164,7 +164,7 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor
 
-// @f4 0x1423ec960
+// @f4 0x1423ec960  Scaleform/gfx/text/Text_EditorKit.cpp:1543
 namespace ns_Scaleform_GFx_Text_CompositionString_dtor {
 struct CompositionString;
 struct MemoryHeap;
@@ -301,7 +301,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_dtor
 
-// @f4 0x1423ecac0
+// @f4 0x1423ecac0  Scaleform/gfx/text/Text_EditorKit.cpp:44
 namespace ns_Scaleform_GFx_Text_EditorKit_dtor {
 struct EditorKit;
 
@@ -389,7 +389,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(RestrictParams*
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor
 
-// @f4 0x1423ecb80
+// @f4 0x1423ecb80  Scaleform/kernel/sf_memory.h:238
 namespace ns_Scaleform_NewOverrideBase_325_operator_new {
 struct MemoryHeap
 {
@@ -420,7 +420,7 @@ void ReportWithCode(void *sz, void *adr)
 }
 }   // namespace ns_Scaleform_NewOverrideBase_325_operator_new
 
-// @f4 0x1423ecbb0
+// @f4 0x1423ecbb0  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_Text {
 class DispatchInterface_54 {
 public:
@@ -504,7 +504,7 @@ uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t self, uint64_t p)
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_Text
 
-// @f4 0x1423ecc40
+// @f4 0x1423ecc40  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -526,7 +526,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operato
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit
 
-// @f4 0x1423ecc80
+// @f4 0x1423ecc80  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operator_assign_Text_EditorKit_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -741,7 +741,7 @@ extern "C" RestrictParams* Scaleform_GFx_Text_EditorKit_RestrictParams_scalar_de
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_RestrictParams_scalar_deleting_dtor
 
-// @f4 0x1423ed3c0
+// @f4 0x1423ed3c0  Scaleform/gfx/text/Text_EditorKit.cpp:120
 namespace ns_Scaleform_GFx_Text_EditorKit_Advance {
 // src: PC_PDB_2019 0x1423ed3c0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots)
@@ -962,7 +962,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_Advance
 
-// @f4 0x1423ed570
+// @f4 0x1423ed570  Scaleform/gfx/text/Text_EditorKit.h:295
 void Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
@@ -970,7 +970,7 @@ void Scaleform_GFx_Text_EditorKit_CalcAbsCursorRectInLineBuffer(unsigned __int64
 	Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, 0, 0);
 }
 
-// @f4 0x1423ed890
+// @f4 0x1423ed890  Scaleform/gfx/text/Text_EditorKit.cpp:242
 namespace ns_Scaleform_GFx_Text_EditorKit_CalcCursorRectOnScreen {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp, EditorKit::CalcCursorRectOnScreen;
 //      Src/Render/Text/Text_LineBuffer.h (BufferToView), Src/Render/Render_Types2D.h (Rect, Point)
@@ -1121,7 +1121,7 @@ bool EditorKit::CalcCursorRectOnScreen
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CalcCursorRectOnScreen
 
-// @f4 0x1423eda20
+// @f4 0x1423eda20  Scaleform/gfx/text/Text_EditorKit.cpp:1497
 namespace ns_Scaleform_GFx_Text_EditorKit_CheckRestrict {
 namespace Scaleform {
 class RefCountImplCore {
@@ -1209,7 +1209,7 @@ bool EditorKit::CheckRestrict(wchar_t wcharCode) const
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CheckRestrict
 
-// @f4 0x1423edac0
+// @f4 0x1423edac0  Scaleform/gfx/text/Text_EditorKit.cpp:1653
 namespace ns_Scaleform_GFx_Text_CompositionString_ClearHighlighting {
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -1278,7 +1278,7 @@ void CompositionString::ClearHighlighting()
 }}}
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_ClearHighlighting
 
-// @f4 0x1423edf10
+// @f4 0x1423edf10  Scaleform/gfx/text/Text_EditorKit.cpp:1491
 namespace ns_Scaleform_GFx_Text_EditorKit_ClearRestrict {
 class DispatchInterface_48 {
 public:
@@ -1359,7 +1359,7 @@ void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t self)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ClearRestrict
 
-// @f4 0x1423edfb0
+// @f4 0x1423edfb0  Scaleform/gfx/text/Text_EditorKit.cpp:331
 namespace ns_Scaleform_GFx_Text_EditorKit_ClearWideCursor {
 extern "C" void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void* self, uint32_t id);
 extern "C" void Scaleform_Render_Text_DocView_UpdateHighlight(void* self, void* ptr);
@@ -1390,7 +1390,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_ClearWideCursor(EditorKit* self)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ClearWideCursor
 
-// @f4 0x1423ee080
+// @f4 0x1423ee080  Scaleform/gfx/text/Text_EditorKit.cpp:1167
 namespace ns_Scaleform_GFx_Text_EditorKit_CopyToClipboard {
 extern "C" const char str_empty_69[];
 
@@ -1467,7 +1467,7 @@ void EditorKit::CopyToClipboard(uint64_t startPos, uint64_t endPos, bool useRich
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CopyToClipboard
 
-// @f4 0x1423ee190
+// @f4 0x1423ee190  Scaleform/gfx/text/Text_EditorKit.cpp:1354
 namespace ns_Scaleform_GFx_Text_EditorKit_CreateCompositionString {
 struct EditorKit;
 class MemoryHeap;
@@ -1537,7 +1537,7 @@ unsigned __int64 EditorKit::CreateCompositionString()
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CreateCompositionString
 
-// @f4 0x1423ee200
+// @f4 0x1423ee200  Scaleform/gfx/text/Text_EditorKit.cpp:1192
 namespace ns_Scaleform_GFx_Text_EditorKit_CutToClipboard {
 // src: PC_PDB_2019 0x1423ee200
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp line 1191 (EditorKit::CutToClipboard)
@@ -1663,7 +1663,7 @@ void EditorKit::CutToClipboard(UPInt startPos, UPInt endPos, bool useRichClipboa
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CutToClipboard
 
-// @f4 0x1423ee2d0
+// @f4 0x1423ee2d0  Scaleform/kernel/sf_range.h:501
 namespace ns_Scaleform_RangeDataArray_FindNearestRangeIndex_ArrayLH {
 namespace Scaleform {
 struct ArrayDefaultPolicy {
@@ -1733,7 +1733,7 @@ size_t Scaleform::RangeDataArray<void*, VoidRangeArray>::FindNearestRangeIndex(i
 }
 }   // namespace ns_Scaleform_RangeDataArray_FindNearestRangeIndex_ArrayLH
 
-// @f4 0x1423ee420
+// @f4 0x1423ee420  Scaleform/kernel/sf_range.h:455
 namespace ns_Scaleform_RangeDataArray_FindRangeIndex {
 namespace Scaleform
 {
@@ -1825,7 +1825,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RangeDataArray_FindRangeIndex
 
-// @f4 0x1423ee510
+// @f4 0x1423ee510  Scaleform/gfx/text/Text_EditorKit.h:110
 namespace ns_Scaleform_GFx_Text_CompositionString_GetAllocator {
 struct CompositionString {
     uint64_t unk00;
@@ -1840,7 +1840,7 @@ void* Scaleform_GFx_Text_CompositionString_GetAllocator(CompositionString* self)
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetAllocator
 
-// @f4 0x1423ee520
+// @f4 0x1423ee520  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_RangeData_AllocatorLH {
 struct UnkObject {
     uint64_t unk00;
@@ -1853,7 +1853,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_RangeData_AllocatorLH(UnkObject* self)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_RangeData_AllocatorLH
 
-// @f4 0x1423ee530
+// @f4 0x1423ee530  Scaleform/gfx/text/Text_EditorKit.h:340
 namespace ns_Scaleform_GFx_Text_EditorKit_GetCompositionString {
 struct EditorKit {
     uint64_t unk00;
@@ -1869,7 +1869,7 @@ void* Scaleform_GFx_Text_EditorKit_GetCompositionString(EditorKit* self) {
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetCompositionString
 
-// @f4 0x1423ee540
+// @f4 0x1423ee540  Scaleform/gfx/text/Text_EditorKit.cpp:115
 namespace ns_Scaleform_GFx_Text_EditorKit_GetCursorPos {
 struct EditorKit {
     uint64_t unk00;
@@ -1889,7 +1889,7 @@ void* EditorKit::GetCursorPos() {
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetCursorPos
 
-// @f4 0x1423ee550
+// @f4 0x1423ee550  Scaleform/gfx/text/Text_EditorKit.h:125
 namespace ns_Scaleform_GFx_Text_CompositionString_GetCursorPosition {
 struct CompositionString {
     uint64_t unk00;
@@ -1915,7 +1915,7 @@ void* CompositionString::GetCursorPosition() {
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetCursorPosition
 
-// @f4 0x1423ee560
+// @f4 0x1423ee560  Scaleform/gfx/text/Text_EditorKit.h:268
 namespace ns_Scaleform_GFx_Text_EditorKit_GetCursorRect {
 namespace Scaleform { namespace Render {
 template <class T> struct Rect
@@ -1950,7 +1950,7 @@ Render::Text::CachedValue<Render::Rect<float> > EditorKit::GetCursorRect() const
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetCursorRect
 
-// @f4 0x1423ee590
+// @f4 0x1423ee590  Scaleform/kernel/sf_range.h:156
 namespace ns_Scaleform_RangeData_void_GetData {
 struct UnkObject {
     uint64_t unk00;
@@ -1963,7 +1963,7 @@ void* Scaleform_RangeData_void_GetData(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_RangeData_void_GetData
 
-// @f4 0x1423ee5a0
+// @f4 0x1423ee5a0  Scaleform/gfx/text/Text_EditorKit.cpp:1554
 namespace ns_Scaleform_GFx_Text_CompositionString_GetDefaultStyles {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp, CompositionString::GetDefaultStyles
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.h (HighlightInfo), Src/GFx/Text/Text_EditorKit.h (IMEStyle)
@@ -2097,7 +2097,7 @@ IMEStyle CompositionString::GetDefaultStyles()
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetDefaultStyles
 
-// @f4 0x1423ee640
+// @f4 0x1423ee640  Scaleform/gfx/text/Text_EditorKit.h:287
 namespace ns_Scaleform_GFx_Text_EditorKit_GetDocument {
 struct EditorKit {
     uint64_t unk00;
@@ -2111,20 +2111,20 @@ void* EditorKit::GetDocument() {
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetDocument
 
-// @f4 0x1423ee650
+// @f4 0x1423ee650  Scaleform/gfx/text/Text_EditorKit.h:60
 // Pointer to the index-th 16-byte element of an array.
 void* Scaleform_GFx_Text_IMEStyle_GetElement(void* base, unsigned __int64 index)
 {
     return (char*)base + index * 16;
 }
 
-// @f4 0x1423ee660
+// @f4 0x1423ee660  Scaleform/render/text/Text_DocView.h:756
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAt140(const uint16_t* fields) {
     return fields[160];
 }
 
-// @f4 0x1423ee860
+// @f4 0x1423ee860  Scaleform/kernel/sf_range.h:483
 // src: PC_PDB_2019 0x1423ee860 (declaration types; members are read and written at byte offsets)
 
 uint64_t Scaleform_RangeDataArray_FindRangeIndex(uint8_t*, int64_t);
@@ -2156,7 +2156,7 @@ uint8_t* Scaleform_RangeDataArray_GetIteratorAt(uint8_t* self, uint8_t* a1, int6
     }
 }
 
-// @f4 0x1423ee8e0
+// @f4 0x1423ee8e0  Scaleform/kernel/sf_range.h:537
 struct RangeDataArrayP;
 uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Text_EditorKit(const RangeDataArrayP* self, int64_t index);
 
@@ -2191,7 +2191,7 @@ RangeDataArrayP::Iterator RangeDataArrayP::Scaleform_RangeDataArray_GetIteratorB
     return it;
 }
 
-// @f4 0x1423ee940
+// @f4 0x1423ee940  Scaleform/gfx/text/Text_EditorKit.h:118
 namespace ns_Scaleform_GFx_Text_CompositionString_GetLength {
 struct CompositionString;
 
@@ -2209,7 +2209,7 @@ void Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetLength
 
-// @f4 0x1423ee950
+// @f4 0x1423ee950  Scaleform/render/text/Text_DocView.h:744
 namespace ns_Scaleform_Render_Text_DocView_GetLineBuffer {
 struct DocView {
     uint64_t unk00;
@@ -2231,7 +2231,7 @@ void* DocView::GetLineBuffer() {
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetLineBuffer
 
-// @f4 0x1423ee960
+// @f4 0x1423ee960  Scaleform/gfx/text/Text_EditorKit.h:116
 namespace ns_Scaleform_GFx_Text_CompositionString_GetPosition {
 struct CompositionString {
     uint64_t unk00;
@@ -2254,7 +2254,7 @@ void* Scaleform_GFx_Text_CompositionString_GetPosition(CompositionString* self) 
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetPosition
 
-// @f4 0x1423ee970
+// @f4 0x1423ee970  Scaleform/gfx/text/Text_EditorKit.cpp:1484
 namespace ns_Scaleform_GFx_Text_EditorKit_GetRestrict {
 // src: reasoned name
 struct String {
@@ -2282,7 +2282,7 @@ String* EditorKit::Scaleform_GFx_Text_EditorKit_GetRestrict() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetRestrict
 
-// @f4 0x1423ee980
+// @f4 0x1423ee980  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_RangeData_AllocatorLH {
 struct UnkObject {
     uint64_t unk00;
@@ -2294,7 +2294,7 @@ void* Scaleform_ArrayBase_GetSize_RangeData_AllocatorLH(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_RangeData_AllocatorLH
 
-// @f4 0x1423ee990
+// @f4 0x1423ee990  Scaleform/gfx/text/Text_EditorKit.cpp:1573
 namespace ns_Scaleform_GFx_Text_CompositionString_GetSourceParagraph {
 struct IndexedArray
 {
@@ -2347,7 +2347,7 @@ void* CompositionString::GetSourceParagraph()
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetSourceParagraph
 
-// @f4 0x1423ee9f0
+// @f4 0x1423ee9f0  Scaleform/gfx/text/Text_EditorKit.h:113
 namespace ns_Scaleform_GFx_Text_CompositionString_GetText {
 struct CompositionString {
     uint64_t unk00;
@@ -2363,7 +2363,7 @@ void* Scaleform_GFx_Text_CompositionString_GetText(CompositionString* self) {
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetText
 
-// @f4 0x1423eea00
+// @f4 0x1423eea00  Scaleform/gfx/text/Text_EditorKit.h:121
 namespace ns_Scaleform_GFx_Text_CompositionString_GetTextFormat {
 struct CompositionString;
 
@@ -2381,7 +2381,7 @@ void Scaleform_GFx_Text_CompositionString_GetTextFormat(CompositionString* apArg
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetTextFormat
 
-// @f4 0x1423eea10
+// @f4 0x1423eea10  Scaleform/gfx/text/Text_EditorKit.cpp:1400
 namespace ns_Scaleform_GFx_Text_EditorKit_GlyphPos2TextPos {
 // src: PC_PDB_2019 0x1423eea10
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp line 1399 (EditorKit::GlyphPos2TextPos)
@@ -2472,7 +2472,7 @@ UPInt EditorKit::GlyphPos2TextPos(UPInt glyphPos)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GlyphPos2TextPos
 
-// @f4 0x1423eeaa0
+// @f4 0x1423eeaa0  Scaleform/gfx/text/Text_EditorKit.h:339
 namespace ns_Scaleform_GFx_Text_EditorKit_HasCompositionString {
 struct EditorKit;
 class CompositionString;
@@ -2508,7 +2508,7 @@ unsigned char Scaleform_GFx_Text_EditorKit_HasCompositionString(EditorKit* apThi
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_HasCompositionString
 
-// @f4 0x1423eeaf0
+// @f4 0x1423eeaf0  Scaleform/gfx/text/Text_EditorKit.cpp:1620
 namespace ns_Scaleform_GFx_Text_CompositionString_HighlightText {
 // src: PC_PDB_2019 0x1423eeaf0
 
@@ -2636,7 +2636,7 @@ void CompositionString::HighlightText(unsigned __int64 pos, unsigned __int64 len
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_HighlightText
 
-// @f4 0x1423eec50
+// @f4 0x1423eec50  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_RangeData_AllocatorLH {
 extern "C" void* memmove_2(void* dst, const void* src, size_t n);
 
@@ -2694,7 +2694,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_RangeData_AllocatorLH(sf_ia::ArrayB
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_RangeData_AllocatorLH
 
-// @f4 0x1423eed00
+// @f4 0x1423eed00  Scaleform/gfx/text/Text_EditorKit.cpp:1338
 namespace ns_Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors {
 extern "C" void Scaleform_Render_Text_DocView_SetSelectionTextColor(void* self, uint32_t value);
 extern "C" void Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(void* self, uint32_t value);
@@ -2722,7 +2722,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors(EditorKit
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors
 
-// @f4 0x1423eeda0
+// @f4 0x1423eeda0  Scaleform/kernel/sf_range.h:261
 struct Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH_Container
 {
     uint64_t unk00;
@@ -2745,7 +2745,7 @@ bool Scaleform_RangeDataArray_Iterator_IsFinished_ArrayLH_Iterator::Scaleform_Ra
     return false;
 }
 
-// @f4 0x1423eedc0
+// @f4 0x1423eedc0  Scaleform/gfx/text/Text_EditorKit.h:253
 namespace ns_Scaleform_GFx_Text_EditorKit_IsFocused {
 // An object with packed flags at +0xa0.  src: reasoned name
 struct EditorKit {
@@ -2762,7 +2762,7 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsFocused() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsFocused
 
-// @f4 0x1423eedd0
+// @f4 0x1423eedd0  Scaleform/gfx/text/Text_EditorKit.h:208
 namespace ns_Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet {
 // An object with packed flags at +0xa0.  src: reasoned name
 struct EditorKit {
@@ -2779,7 +2779,7 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet() cons
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsLastDoubleClickFlagSet
 
-// @f4 0x1423eede0
+// @f4 0x1423eede0  Scaleform/render/text/Text_LineBuffer.h:1092
 
 uint32_t Scaleform_Render_Text_LineBuffer_GetVScrollOffsetInFixp(void* object);
 void Scaleform_Render_Text_LineBuffer_IsLineVisible_float(void* object, uint32_t value, float delta);
@@ -2791,13 +2791,13 @@ void Scaleform_Render_Text_LineBuffer_IsLineVisible_Text_EditorKit(void* object,
     Scaleform_Render_Text_LineBuffer_IsLineVisible_float(object, value, delta);
 }
 
-// @f4 0x1423eee30
+// @f4 0x1423eee30  Scaleform/gfx/text/Text_EditorKit.h:224
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAtA0By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[80]) & 0x1;
 }
 
-// @f4 0x1423eee40
+// @f4 0x1423eee40  Scaleform/gfx/text/Text_EditorKit.h:204
 namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed {
 // An object with packed flags at +0xa0.  src: reasoned name
 struct EditorKit {
@@ -2814,13 +2814,13 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsShiftPressed() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsShiftPressed
 
-// @f4 0x1423eee50
+// @f4 0x1423eee50  Scaleform/render/text/Text_Core.h:666
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool WordAt10Equals(const uint16_t* fields, uint16_t expected) {
     return fields[8] == expected;
 }
 
-// @f4 0x1423eee60
+// @f4 0x1423eee60  Scaleform/gfx/text/Text_EditorKit.h:249
 namespace ns_Scaleform_GFx_Text_EditorKit_IsWideCursor {
 // An object with packed flags at +0xa0.  src: reasoned name
 struct EditorKit {
@@ -2837,7 +2837,7 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsWideCursor() const
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_IsWideCursor
 
-// @f4 0x1423eee70
+// @f4 0x1423eee70  Scaleform/render/text/Text_StyledText.h:145
 // Object whose running count at 0x44 this bumps.
 struct CounterObject {
     uint64_t unk00;  // 0x00
@@ -2857,7 +2857,7 @@ void Scaleform_Render_Text_Paragraph_MarkToReformat(CounterObject* object)
     object->count++;
 }
 
-// @f4 0x1423eee80
+// @f4 0x1423eee80  Scaleform/gfx/text/Text_EditorKit.cpp:1029
 #pragma push_macro("SF_MAX_UPINT")
 namespace ns_Scaleform_GFx_Text_EditorKit_OnChar {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp, EditorKit::OnChar
@@ -3204,7 +3204,7 @@ bool EditorKit::OnChar(unsigned long wcharCode)
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnChar
 #pragma pop_macro("SF_MAX_UPINT")
 
-// @f4 0x1423ef150
+// @f4 0x1423ef150  Scaleform/gfx/text/Text_EditorKit.cpp:1126
 namespace ns_Scaleform_GFx_Text_EditorKit_OnDocumentChanged {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3634,7 +3634,7 @@ void EditorKit::OnDocumentChanged(unsigned notifyMask)
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnDocumentChanged
 
-// @f4 0x1423ef1d0
+// @f4 0x1423ef1d0  Scaleform/gfx/text/Text_EditorKit.cpp:665
 namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyDown {
 // src: Scaleform GFx 4.3.28, GFx/Text/Text_EditorKit.cpp, EditorKit::OnKeyDown
 // src: PC_PDB_2019 0x1423ef1d0
@@ -4198,7 +4198,7 @@ bool EditorKit::OnKeyDown(int keyCode, const KeyModifiers& specKeysState)
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyDown
 
-// @f4 0x1423ef8b0
+// @f4 0x1423ef8b0  Scaleform/gfx/text/Text_EditorKit.cpp:641
 namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyUp {
 // What a lookup finds; its kind comes first.
 struct LookupResult {
@@ -4252,7 +4252,7 @@ bool EditorKit::Scaleform_GFx_Text_EditorKit_OnKeyUp(void* keyCode, void* specKe
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyUp
 
-// @f4 0x1423ef910
+// @f4 0x1423ef910  Scaleform/gfx/text/Text_EditorKit.cpp:1149
 namespace ns_Scaleform_GFx_Text_EditorKit_OnKillFocus {
 struct EditorKit;
 
@@ -4278,7 +4278,7 @@ void EditorKit::OnKillFocus()
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKillFocus
 
-// @f4 0x1423ef950
+// @f4 0x1423ef950  Scaleform/gfx/text/Text_EditorKit.cpp:528
 namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseDown {
 struct Rect { float x1, y1, x2, y2; };
 struct Point { float x, y; };
@@ -4412,7 +4412,7 @@ void Scaleform::GFx::Text::EditorKit::OnMouseDown(float x, float y, int buttons)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseDown
 
-// @f4 0x1423efcd0
+// @f4 0x1423efcd0  Scaleform/gfx/text/Text_EditorKit.cpp:618
 namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseMove {
 struct DocView {
     char pad[0x38];
@@ -4454,7 +4454,7 @@ void EditorKit::OnMouseMove(float x, float y)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnMouseMove
 
-// @f4 0x1423efda0
+// @f4 0x1423efda0  Scaleform/gfx/text/Text_EditorKit.cpp:609
 struct TargetStruct
 {
     uint8_t unk00[0xa0];
@@ -4471,7 +4471,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void*
     self->field_a0 &= 0xffdf;
 }
 
-// @f4 0x1423efdc0
+// @f4 0x1423efdc0  Scaleform/gfx/text/Text_EditorKit.cpp:1142
 namespace ns_Scaleform_GFx_Text_EditorKit_OnSetFocus {
 struct EditorKit;
 
@@ -4498,7 +4498,7 @@ void EditorKit::OnSetFocus()
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnSetFocus
 
-// @f4 0x1423f04c0
+// @f4 0x1423f04c0  Scaleform/gfx/text/Text_EditorKit.cpp:1583
 namespace ns_Scaleform_GFx_Text_CompositionString_Reformat {
 struct Item
 {
@@ -4569,7 +4569,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_Reformat()
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_Reformat
 
-// @f4 0x1423f0540
+// @f4 0x1423f0540  Scaleform/gfx/text/Text_EditorKit.cpp:1360
 namespace ns_Scaleform_GFx_Text_EditorKit_ReleaseCompositionString {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
@@ -4598,7 +4598,7 @@ extern "C" void Scaleform_GFx_Text_EditorKit_ReleaseCompositionString(EditorKit*
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ReleaseCompositionString
 
-// @f4 0x1423f05a0
+// @f4 0x1423f05a0  Scaleform/kernel/sf_range.h:448
 namespace ns_Scaleform_RangeDataArray_Iterator_Remove {
 // src: Scaleform GFx 4.3.28, Kernel/SF_Range.h, RangeDataArray<T,Array>::Iterator::Remove (ArrayLH::RemoveAt inline)
 namespace Scaleform
@@ -4662,7 +4662,7 @@ void RangeDataArrayStub::Iterator::Remove()
 } // Scaleform
 }   // namespace ns_Scaleform_RangeDataArray_Iterator_Remove
 
-// @f4 0x1423f0610
+// @f4 0x1423f0610  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_RangeData_AllocatorLH {
 extern "C" void* memmove_2(void* dest, const void* src, size_t count);
 extern "C" void Scaleform_ArrayData_Resize_RangeData_2(void* self, uint64_t index);
@@ -4687,7 +4687,7 @@ extern "C" void Scaleform_ArrayBase_RemoveAt_RangeData(Cls* self, uint64_t index
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_RangeData_AllocatorLH
 
-// @f4 0x1423f0660
+// @f4 0x1423f0660  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -4788,7 +4788,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH
 
-// @f4 0x1423f0700
+// @f4 0x1423f0700  Scaleform/kernel/sf_autoptr.h:74
 namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
@@ -4824,7 +4824,7 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset
 
-// @f4 0x1423f07a0
+// @f4 0x1423f07a0  Scaleform/gfx/text/Text_EditorKit.cpp:438
 struct StateObject
 {
     virtual void unk00();
@@ -4855,7 +4855,7 @@ void Scaleform_GFx_Text_EditorKit_ResetBlink(StateObject* self, uint8_t allowFla
     }
 }
 
-// @f4 0x1423f0810
+// @f4 0x1423f0810  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_RangeData_2 {
 // Scaleform RangeData<void*> // src: PDB 1.10.155
 struct RangeData
@@ -4912,7 +4912,7 @@ skip_reserve:
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_RangeData_2
 
-// @f4 0x1423f08a0
+// @f4 0x1423f08a0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_RangeData_AllocatorLH(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -4939,7 +4939,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH(void*
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_RangeData_AllocatorLH
 
-// @f4 0x1423f0b30
+// @f4 0x1423f0b30  Scaleform/gfx/text/Text_EditorKit.cpp:48
 namespace ns_Scaleform_GFx_Text_EditorKit_SetCursorPos {
 namespace Scaleform {
 namespace Render {
@@ -5107,7 +5107,7 @@ void Scaleform::GFx::Text::EditorKit::SetCursorPos(unsigned __int64 pos, bool se
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetCursorPos
 
-// @f4 0x1423f0ca0
+// @f4 0x1423f0ca0  Scaleform/gfx/text/Text_EditorKit.cpp:1612
 namespace ns_Scaleform_GFx_Text_CompositionString_SetCursorPosition {
 struct EditorKit
 {
@@ -5148,7 +5148,7 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetCursorPosition
 
-// @f4 0x1423f0d30
+// @f4 0x1423f0d30  Scaleform/render/text/Text_DocView.h:710
 namespace ns_Scaleform_Render_Text_DocView_SetEditorKit {
 struct RefObject;
 
@@ -5172,7 +5172,7 @@ void DocView::SetEditorKit(RefObject* ek)
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetEditorKit
 
-// @f4 0x1423f0df0
+// @f4 0x1423f0df0  Scaleform/gfx/text/Text_EditorKit.cpp:1605
 namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition {
 struct Owner {
     char pad00[0x60];
@@ -5189,7 +5189,7 @@ void SetTarget(Owner* owner, void* pos)
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition
 
-// @f4 0x1423f1330
+// @f4 0x1423f1330  Scaleform/kernel/sf_range.h:183
 uint64_t Scaleform_RangeDataArray_SetRange_ArrayLH(uint64_t, uint64_t);
 
 uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t index, uint64_t length, uint64_t data)
@@ -5208,7 +5208,7 @@ uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t 
     return callResult1;
 }
 
-// @f4 0x1423f1360
+// @f4 0x1423f1360  Scaleform/gfx/text/Text_EditorKit.cpp:1476
 namespace ns_Scaleform_GFx_Text_EditorKit_SetRestrict {
 // Reference-counted string: the pointer's low two bits hold the heap type.
 struct StringData
@@ -5260,7 +5260,7 @@ bool EditorKit::Scaleform_GFx_Text_EditorKit_SetRestrict(const String& restrStr)
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetRestrict
 
-// @f4 0x1423f13c0
+// @f4 0x1423f13c0  Scaleform/gfx/text/Text_EditorKit.cpp:1158
 namespace ns_Scaleform_GFx_Text_EditorKit_SetSelection {
 struct Target;
 
@@ -5291,7 +5291,7 @@ void EditorKit::Scaleform_GFx_Text_EditorKit_SetSelection(void* startPos, void* 
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_SetSelection
 
-// @f4 0x1423f1450
+// @f4 0x1423f1450  Scaleform/gfx/text/Text_EditorKit.cpp:1593
 namespace ns_Scaleform_GFx_Text_CompositionString_SetText {
 class CompositionString;
 
@@ -5338,7 +5338,7 @@ void CompositionString::SetText(unsigned __int64 pwstr, unsigned __int64 nchars)
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetText
 
-// @f4 0x1423f1530
+// @f4 0x1423f1530  Scaleform/gfx/text/Text_EditorKit.cpp:1371
 namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset {
 struct EditorKit;
 
@@ -5376,7 +5376,7 @@ extern "C" uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset(EditorKit* 
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphOffset
 
-// @f4 0x1423f1580
+// @f4 0x1423f1580  Scaleform/gfx/text/Text_EditorKit.cpp:1385
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5414,7 +5414,7 @@ uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(uint64_t self, uint64_t t
     return textPos;
 }
 
-// @f4 0x1423f15d0
+// @f4 0x1423f15d0  Scaleform/gfx/text/Text_EditorKit.h:76
 namespace ns_Scaleform_GFx_Text_IMEStyle_Unite {
 namespace Scaleform {
 
@@ -5493,7 +5493,7 @@ void IMEStyle::Unite(const IMEStyle& st)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_IMEStyle_Unite
 
-// @f4 0x1423f1660
+// @f4 0x1423f1660  Scaleform/gfx/text/Text_EditorKit.cpp:297
 namespace ns_Scaleform_GFx_Text_EditorKit_UpdateWideCursor {
 struct HighlightDesc
 {
@@ -5601,7 +5601,7 @@ void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_UpdateWideCursor
 
-// @f4 0x142b364b0
+// @f4 0x142b364b0  Scaleform/kernel/sf_hash.h:518
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

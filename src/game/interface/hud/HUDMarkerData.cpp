@@ -15,7 +15,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDMarkerData.h"
 
-// @f4 0x140a385e0
+// @f4 0x140a385e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -29,7 +29,7 @@ bool HUDMarkerData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_HUDMarkerData_lambda_3917b636_operator_call
 
-// @f4 0x140a38630
+// @f4 0x140a38630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerData_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool HUDMarkerData_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_HUDMarkerData_lambda_4b841932_operator_call
 
-// @f4 0x140a38680
+// @f4 0x140a38680  game/interface/hud/HUDMarkerData.cpp:158
 struct Object;
 
 struct Object
@@ -89,7 +89,7 @@ Object* HUDMarkerData_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x140a38940
+// @f4 0x140a38940  game/interface/hud/HUDMarkerData.cpp:259
 // src: PC_PDB_2019 0x140a38940
 
 
@@ -140,7 +140,7 @@ const BSFixedStringCS& HUDMarkerData::GetMajorFrame() const
 	return BSFixedStringCS_QEmptyString_empty;
 }
 
-// @f4 0x140a38b10
+// @f4 0x140a38b10  game/interface/hud/HUDMarkerData.cpp:346
 namespace ns_HUDMarkerData_GetFlashSymbolNameForMapMarker {
 struct BSFixedString;
 enum MapMarkerType {
@@ -440,7 +440,7 @@ const BSFixedString& HUDMarkerData_GetFlashSymbolNameForMapMarker(const MapMarke
 }
 }   // namespace ns_HUDMarkerData_GetFlashSymbolNameForMapMarker
 
-// @f4 0x140a39000
+// @f4 0x140a39000  game/interface/hud/HUDMarkerData.cpp:449
 extern float fQuestMarkerMinPercentSize_uValue_str;
 extern float fQuestMarkerMaxPercentSize_uValue_str;
 extern float fQuestMarkerFullSizeDistance_uValue_str;
@@ -463,7 +463,7 @@ float HUDMarkerData_CalculateQuestMarkerDisplayScale(int64_t self)
   return value1;
 }
 
-// @f4 0x140a39150
+// @f4 0x140a39150  game/interface/hud/HUDMarkerData.cpp:455
 // src: reasoned name. The fields this function touches.
 struct Record {
     uint32_t id;  // 0
@@ -480,7 +480,7 @@ bool HUDMarkerData_IsMatchFor(const Record* record, const Record* other)
     return false;
 }
 
-// @f4 0x140a39320
+// @f4 0x140a39320  game/interface/hud/HUDMarkerData.cpp:33
 namespace ns_nsHUDMarkerData_QCSQuest {
 extern int S3_HUDMarkerData;
 extern unsigned char QuestStr[];
@@ -500,7 +500,7 @@ void* nsHUDMarkerData_QCSQuest()
 }
 }   // namespace ns_nsHUDMarkerData_QCSQuest
 
-// @f4 0x140a39380
+// @f4 0x140a39380  game/interface/hud/HUDMarkerData.cpp:34
 namespace ns_nsHUDMarkerData_QCSQuestDoor {
 extern int S4_HUDMarkerData;
 extern unsigned char QuestDoorStr[];
@@ -520,7 +520,7 @@ void* nsHUDMarkerData_QCSQuestDoor()
 }
 }   // namespace ns_nsHUDMarkerData_QCSQuestDoor
 
-// @f4 0x140a393e0
+// @f4 0x140a393e0  game/interface/hud/HUDMarkerData.cpp:35
 namespace ns_nsHUDMarkerData_QCSPlayerSet {
 struct BSFixedStringCS { uint8_t unknown0[8]; };
 extern int S5_HUDMarkerData;
@@ -540,7 +540,7 @@ BSFixedStringCS* nsHUDMarkerData_QCSPlayerSet()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPlayerSet
 
-// @f4 0x140a39440
+// @f4 0x140a39440  game/interface/hud/HUDMarkerData.cpp:36
 namespace ns_nsHUDMarkerData_QCSEnemy {
 extern int S6_HUDMarkerData;
 extern unsigned char EnemyStr[];
@@ -560,7 +560,7 @@ void* nsHUDMarkerData_QCSEnemy()
 }
 }   // namespace ns_nsHUDMarkerData_QCSEnemy
 
-// @f4 0x140a394a0
+// @f4 0x140a394a0  game/interface/hud/HUDMarkerData.cpp:37
 namespace ns_nsHUDMarkerData_QCSLocation {
 extern int S7_HUDMarkerData;
 extern unsigned char LocationStr[];
@@ -580,7 +580,7 @@ void* nsHUDMarkerData_QCSLocation()
 }
 }   // namespace ns_nsHUDMarkerData_QCSLocation
 
-// @f4 0x140a39500
+// @f4 0x140a39500  game/interface/hud/HUDMarkerData.cpp:38
 namespace ns_nsHUDMarkerData_QCSEnemyTargeted {
 extern int S8_HUDMarkerData;
 extern unsigned char EnemyTargetedStr[];
@@ -600,7 +600,7 @@ void* nsHUDMarkerData_QCSEnemyTargeted()
 }
 }   // namespace ns_nsHUDMarkerData_QCSEnemyTargeted
 
-// @f4 0x140a39560
+// @f4 0x140a39560  game/interface/hud/HUDMarkerData.cpp:39
 namespace ns_nsHUDMarkerData_QCSFollower {
 extern int S9_HUDMarkerData;
 extern unsigned char FollowerStr[];
@@ -620,7 +620,7 @@ void* nsHUDMarkerData_QCSFollower()
 }
 }   // namespace ns_nsHUDMarkerData_QCSFollower
 
-// @f4 0x140a395c0
+// @f4 0x140a395c0  game/interface/hud/HUDMarkerData.cpp:40
 namespace ns_nsHUDMarkerData_QCSRecon {
 extern int S10_HUDMarkerData;
 extern unsigned char ReconStr[];
@@ -640,7 +640,7 @@ void* nsHUDMarkerData_QCSRecon()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRecon
 
-// @f4 0x140a39620
+// @f4 0x140a39620  game/interface/hud/HUDMarkerData.cpp:41
 namespace ns_nsHUDMarkerData_QCSDirection {
 extern int S11_HUDMarkerData;
 extern unsigned char DirectionStr[];
@@ -660,7 +660,7 @@ void* nsHUDMarkerData_QCSDirection()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDirection
 
-// @f4 0x140a39680
+// @f4 0x140a39680  game/interface/hud/HUDMarkerData.cpp:44
 namespace ns_nsHUDMarkerData_QCSBelowPlayer {
 extern int S12_HUDMarkerData;
 extern unsigned char BelowPlayerStr[];
@@ -680,7 +680,7 @@ void* nsHUDMarkerData_QCSBelowPlayer()
 }
 }   // namespace ns_nsHUDMarkerData_QCSBelowPlayer
 
-// @f4 0x140a396e0
+// @f4 0x140a396e0  game/interface/hud/HUDMarkerData.cpp:45
 namespace ns_nsHUDMarkerData_QCSLevelWithPlayer {
 extern int S13_HUDMarkerData;
 extern unsigned char LevelWithPlayerStr[];
@@ -700,7 +700,7 @@ void* nsHUDMarkerData_QCSLevelWithPlayer()
 }
 }   // namespace ns_nsHUDMarkerData_QCSLevelWithPlayer
 
-// @f4 0x140a39740
+// @f4 0x140a39740  game/interface/hud/HUDMarkerData.cpp:46
 namespace ns_nsHUDMarkerData_QCSAbovePlayer {
 extern int S14_HUDMarkerData;
 extern unsigned char AbovePlayerStr[];
@@ -720,7 +720,7 @@ void* nsHUDMarkerData_QCSAbovePlayer()
 }
 }   // namespace ns_nsHUDMarkerData_QCSAbovePlayer
 
-// @f4 0x140a397a0
+// @f4 0x140a397a0  game/interface/hud/HUDMarkerData.cpp:47
 namespace ns_nsHUDMarkerData_QCSDiscovered {
 extern int S15_HUDMarkerData;
 extern unsigned char DiscoveredStr[];
@@ -740,7 +740,7 @@ void* nsHUDMarkerData_QCSDiscovered()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDiscovered
 
-// @f4 0x140a39800
+// @f4 0x140a39800  game/interface/hud/HUDMarkerData.cpp:48
 namespace ns_nsHUDMarkerData_QCSUndiscovered {
 extern int S16_HUDMarkerData;
 extern unsigned char UndiscoveredStr[];
@@ -760,7 +760,7 @@ void* nsHUDMarkerData_QCSUndiscovered()
 }
 }   // namespace ns_nsHUDMarkerData_QCSUndiscovered
 
-// @f4 0x140a39860
+// @f4 0x140a39860  game/interface/hud/HUDMarkerData.cpp:49
 namespace ns_nsHUDMarkerData_QCSTargeted {
 extern int S17_HUDMarkerData;
 extern unsigned char TargetedStr[];
@@ -780,7 +780,7 @@ void* nsHUDMarkerData_QCSTargeted()
 }
 }   // namespace ns_nsHUDMarkerData_QCSTargeted
 
-// @f4 0x140a398c0
+// @f4 0x140a398c0  game/interface/hud/HUDMarkerData.cpp:52
 namespace ns_nsHUDMarkerData_QCSCaveMarker {
 extern int S18_HUDMarkerData;
 extern unsigned char CaveMarkerStr[];
@@ -800,7 +800,7 @@ void* nsHUDMarkerData_QCSCaveMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCaveMarker
 
-// @f4 0x140a39920
+// @f4 0x140a39920  game/interface/hud/HUDMarkerData.cpp:53
 namespace ns_nsHUDMarkerData_QCSCityMarker {
 extern int S19_HUDMarkerData;
 extern unsigned char CityMarkerStr[];
@@ -820,7 +820,7 @@ void* nsHUDMarkerData_QCSCityMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCityMarker
 
-// @f4 0x140a39980
+// @f4 0x140a39980  game/interface/hud/HUDMarkerData.cpp:54
 namespace ns_nsHUDMarkerData_QCSDiamondCityMarker {
 extern int S20_HUDMarkerData;
 extern unsigned char DiamondCityMarkerStr[];
@@ -840,7 +840,7 @@ void* nsHUDMarkerData_QCSDiamondCityMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDiamondCityMarker
 
-// @f4 0x140a399e0
+// @f4 0x140a399e0  game/interface/hud/HUDMarkerData.cpp:55
 namespace ns_nsHUDMarkerData_QCSEncampmentMarker {
 extern int S21_HUDMarkerData;
 extern unsigned char EncampmentMarkerStr[];
@@ -860,7 +860,7 @@ void* nsHUDMarkerData_QCSEncampmentMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSEncampmentMarker
 
-// @f4 0x140a39a40
+// @f4 0x140a39a40  game/interface/hud/HUDMarkerData.cpp:56
 namespace ns_nsHUDMarkerData_QCSFactoryMarker {
 extern int S22_HUDMarkerData;
 extern unsigned char FactoryMarkerStr[];
@@ -880,7 +880,7 @@ void* nsHUDMarkerData_QCSFactoryMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSFactoryMarker
 
-// @f4 0x140a39aa0
+// @f4 0x140a39aa0  game/interface/hud/HUDMarkerData.cpp:57
 namespace ns_nsHUDMarkerData_QCSMonumentMarker {
 extern int S23_HUDMarkerData;
 extern unsigned char MonumentMarkerStr[];
@@ -900,7 +900,7 @@ void* nsHUDMarkerData_QCSMonumentMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSMonumentMarker
 
-// @f4 0x140a39b00
+// @f4 0x140a39b00  game/interface/hud/HUDMarkerData.cpp:58
 namespace ns_nsHUDMarkerData_QCSMetroMarker {
 extern int S24_HUDMarkerData;
 extern unsigned char MetroMarkerStr[];
@@ -920,7 +920,7 @@ void* nsHUDMarkerData_QCSMetroMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSMetroMarker
 
-// @f4 0x140a39b60
+// @f4 0x140a39b60  game/interface/hud/HUDMarkerData.cpp:59
 namespace ns_nsHUDMarkerData_QCSMilitaryBaseMarker {
 extern uint32_t S25_HUDMarkerData;
 extern BSFixedString MilitaryBaseMarkerStr;
@@ -940,7 +940,7 @@ BSFixedString* GetMilitaryBaseMarkerString()
 }
 }   // namespace ns_nsHUDMarkerData_QCSMilitaryBaseMarker
 
-// @f4 0x140a39bc0
+// @f4 0x140a39bc0  game/interface/hud/HUDMarkerData.cpp:60
 namespace ns_nsHUDMarkerData_QCSLandmarkMarker {
 extern int S26_HUDMarkerData;
 extern unsigned char LandmarkMarkerStr[];
@@ -960,7 +960,7 @@ void* nsHUDMarkerData_QCSLandmarkMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSLandmarkMarker
 
-// @f4 0x140a39c20
+// @f4 0x140a39c20  game/interface/hud/HUDMarkerData.cpp:61
 namespace ns_nsHUDMarkerData_QCSOfficeMarker {
 extern int S27_HUDMarkerData;
 extern unsigned char OfficeMarkerStr[];
@@ -980,7 +980,7 @@ void* nsHUDMarkerData_QCSOfficeMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSOfficeMarker
 
-// @f4 0x140a39c80
+// @f4 0x140a39c80  game/interface/hud/HUDMarkerData.cpp:62
 namespace ns_nsHUDMarkerData_QCSTownRuinsMarker {
 extern int S28_HUDMarkerData;
 extern unsigned char TownRuinsMarkerStr[];
@@ -1000,7 +1000,7 @@ void* nsHUDMarkerData_QCSTownRuinsMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSTownRuinsMarker
 
-// @f4 0x140a39ce0
+// @f4 0x140a39ce0  game/interface/hud/HUDMarkerData.cpp:63
 namespace ns_nsHUDMarkerData_QCSUrbanRuinsMarker {
 
 extern FixedString UrbanRuinsMarkerStr;
@@ -1023,7 +1023,7 @@ FixedString* nsHUDMarkerData_QCSUrbanRuinsMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSUrbanRuinsMarker
 
-// @f4 0x140a39d40
+// @f4 0x140a39d40  game/interface/hud/HUDMarkerData.cpp:64
 namespace ns_nsHUDMarkerData_QCSSancHillsMarker {
 extern int S30_HUDMarkerData;
 extern unsigned char SancHillsMarkerStr[];
@@ -1043,7 +1043,7 @@ void* nsHUDMarkerData_QCSSancHillsMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSancHillsMarker
 
-// @f4 0x140a39da0
+// @f4 0x140a39da0  game/interface/hud/HUDMarkerData.cpp:65
 namespace ns_nsHUDMarkerData_QCSSettlementMarker {
 extern int S31_HUDMarkerData;
 extern unsigned char SettlementMarkerStr[];
@@ -1063,7 +1063,7 @@ void* nsHUDMarkerData_QCSSettlementMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSettlementMarker
 
-// @f4 0x140a39e00
+// @f4 0x140a39e00  game/interface/hud/HUDMarkerData.cpp:66
 namespace ns_nsHUDMarkerData_QCSSewerMarker {
 extern int S32_HUDMarkerData;
 extern unsigned char SewerMarkerStr[];
@@ -1083,7 +1083,7 @@ void* nsHUDMarkerData_QCSSewerMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSewerMarker
 
-// @f4 0x140a39e60
+// @f4 0x140a39e60  game/interface/hud/HUDMarkerData.cpp:67
 namespace ns_nsHUDMarkerData_QCSVaultMarker {
 extern int S33_HUDMarkerData;
 extern unsigned char VaultMarkerStr[];
@@ -1103,7 +1103,7 @@ void* nsHUDMarkerData_QCSVaultMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSVaultMarker
 
-// @f4 0x140a39ec0
+// @f4 0x140a39ec0  game/interface/hud/HUDMarkerData.cpp:68
 namespace ns_nsHUDMarkerData_QCSAirfieldMarker {
 extern int S34_HUDMarkerData;
 extern unsigned char AirfieldMarkerStr[];
@@ -1123,7 +1123,7 @@ void* nsHUDMarkerData_QCSAirfieldMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSAirfieldMarker
 
-// @f4 0x140a39f20
+// @f4 0x140a39f20  game/interface/hud/HUDMarkerData.cpp:69
 namespace ns_nsHUDMarkerData_QCSBunkerHillMarker {
 struct BSFixedStringCS { uint8_t unknown0[8]; };
 extern int S35_HUDMarkerData;
@@ -1143,7 +1143,7 @@ BSFixedStringCS* nsHUDMarkerData_QCSBunkerHillMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSBunkerHillMarker
 
-// @f4 0x140a39f80
+// @f4 0x140a39f80  game/interface/hud/HUDMarkerData.cpp:70
 namespace ns_nsHUDMarkerData_QCSCamperMarker {
 extern int S36_HUDMarkerData;
 extern unsigned char CamperMarkerStr[];
@@ -1163,7 +1163,7 @@ void* nsHUDMarkerData_QCSCamperMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCamperMarker
 
-// @f4 0x140a39fe0
+// @f4 0x140a39fe0  game/interface/hud/HUDMarkerData.cpp:71
 namespace ns_nsHUDMarkerData_QCSCarMarker {
 extern int S37_HUDMarkerData;
 extern unsigned char CarMarkerStr[];
@@ -1183,7 +1183,7 @@ void* nsHUDMarkerData_QCSCarMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCarMarker
 
-// @f4 0x140a3a040
+// @f4 0x140a3a040  game/interface/hud/HUDMarkerData.cpp:72
 namespace ns_nsHUDMarkerData_QCSChurchMarker {
 extern int S38_HUDMarkerData;
 extern unsigned char ChurchMarkerStr[];
@@ -1203,7 +1203,7 @@ void* nsHUDMarkerData_QCSChurchMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSChurchMarker
 
-// @f4 0x140a3a0a0
+// @f4 0x140a3a0a0  game/interface/hud/HUDMarkerData.cpp:73
 namespace ns_nsHUDMarkerData_QCSCountryClubMarker {
 extern int S39_HUDMarkerData;
 extern unsigned char CountryClubMarkerStr[];
@@ -1223,7 +1223,7 @@ void* nsHUDMarkerData_QCSCountryClubMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCountryClubMarker
 
-// @f4 0x140a3a100
+// @f4 0x140a3a100  game/interface/hud/HUDMarkerData.cpp:74
 namespace ns_nsHUDMarkerData_QCSCustomHouseMarker {
 extern int S40_HUDMarkerData;
 extern unsigned char CustomHouseMarkerStr[];
@@ -1243,7 +1243,7 @@ void* nsHUDMarkerData_QCSCustomHouseMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCustomHouseMarker
 
-// @f4 0x140a3a160
+// @f4 0x140a3a160  game/interface/hud/HUDMarkerData.cpp:75
 namespace ns_nsHUDMarkerData_QCSDriveInMarker {
 extern int S41_HUDMarkerData;
 extern unsigned char DriveInMarkerStr[];
@@ -1263,7 +1263,7 @@ void* nsHUDMarkerData_QCSDriveInMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDriveInMarker
 
-// @f4 0x140a3a1c0
+// @f4 0x140a3a1c0  game/interface/hud/HUDMarkerData.cpp:76
 namespace ns_nsHUDMarkerData_QCSElevatedHighwayMarker {
 extern int S42_HUDMarkerData;
 extern unsigned char ElevatedHighwayMarkerStr[];
@@ -1283,7 +1283,7 @@ void* nsHUDMarkerData_QCSElevatedHighwayMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSElevatedHighwayMarker
 
-// @f4 0x140a3a220
+// @f4 0x140a3a220  game/interface/hud/HUDMarkerData.cpp:77
 namespace ns_nsHUDMarkerData_QCSFaneuilHallMarker {
 extern int S43_HUDMarkerData;
 extern unsigned char FaneuilHallMarkerStr[];
@@ -1303,7 +1303,7 @@ void* nsHUDMarkerData_QCSFaneuilHallMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSFaneuilHallMarker
 
-// @f4 0x140a3a280
+// @f4 0x140a3a280  game/interface/hud/HUDMarkerData.cpp:78
 namespace ns_nsHUDMarkerData_QCSFarmMarker {
 extern int S44_HUDMarkerData;
 extern unsigned char FarmMarkerStr[];
@@ -1323,7 +1323,7 @@ void* nsHUDMarkerData_QCSFarmMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSFarmMarker
 
-// @f4 0x140a3a2e0
+// @f4 0x140a3a2e0  game/interface/hud/HUDMarkerData.cpp:79
 namespace ns_nsHUDMarkerData_QCSFillingStationMarker {
 extern int S45_HUDMarkerData;
 extern unsigned char FillingStationMarkerStr[];
@@ -1343,7 +1343,7 @@ void* nsHUDMarkerData_QCSFillingStationMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSFillingStationMarker
 
-// @f4 0x140a3a340
+// @f4 0x140a3a340  game/interface/hud/HUDMarkerData.cpp:80
 namespace ns_nsHUDMarkerData_QCSForestedMarker {
 extern int S46_HUDMarkerData;
 extern unsigned char ForestedMarkerStr[];
@@ -1363,7 +1363,7 @@ void* nsHUDMarkerData_QCSForestedMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSForestedMarker
 
-// @f4 0x140a3a3a0
+// @f4 0x140a3a3a0  game/interface/hud/HUDMarkerData.cpp:81
 namespace ns_nsHUDMarkerData_QCSGoodneighborMarker {
 extern int S47_HUDMarkerData;
 extern unsigned char GoodneighborMarkerStr[];
@@ -1383,7 +1383,7 @@ void* nsHUDMarkerData_QCSGoodneighborMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSGoodneighborMarker
 
-// @f4 0x140a3a400
+// @f4 0x140a3a400  game/interface/hud/HUDMarkerData.cpp:82
 namespace ns_nsHUDMarkerData_QCSGraveyardMarker {
 class BSFixedString;
 
@@ -1406,7 +1406,7 @@ BSFixedString* nsHUDMarkerData_QCSGraveyardMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSGraveyardMarker
 
-// @f4 0x140a3a460
+// @f4 0x140a3a460  game/interface/hud/HUDMarkerData.cpp:83
 namespace ns_nsHUDMarkerData_QCSHospitalMarker {
 extern int S49_HUDMarkerData;
 extern unsigned char HospitalMarkerStr[];
@@ -1426,7 +1426,7 @@ void* nsHUDMarkerData_QCSHospitalMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSHospitalMarker
 
-// @f4 0x140a3a4c0
+// @f4 0x140a3a4c0  game/interface/hud/HUDMarkerData.cpp:84
 namespace ns_nsHUDMarkerData_QCSIndustrialDomeMarker {
 extern int S50_HUDMarkerData;
 extern unsigned char IndustrialDomeMarkerStr[];
@@ -1446,7 +1446,7 @@ void* nsHUDMarkerData_QCSIndustrialDomeMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSIndustrialDomeMarker
 
-// @f4 0x140a3a520
+// @f4 0x140a3a520  game/interface/hud/HUDMarkerData.cpp:85
 namespace ns_nsHUDMarkerData_QCSIndustrialStacksMarker {
 extern int S51_HUDMarkerData;
 extern unsigned char IndustrialStacksMarkerStr[];
@@ -1466,7 +1466,7 @@ void* nsHUDMarkerData_QCSIndustrialStacksMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSIndustrialStacksMarker
 
-// @f4 0x140a3a580
+// @f4 0x140a3a580  game/interface/hud/HUDMarkerData.cpp:86
 namespace ns_nsHUDMarkerData_QCSInstituteMarker {
 extern int S52_HUDMarkerData;
 extern unsigned char InstituteMarkerStr[];
@@ -1486,7 +1486,7 @@ void* nsHUDMarkerData_QCSInstituteMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSInstituteMarker
 
-// @f4 0x140a3a5e0
+// @f4 0x140a3a5e0  game/interface/hud/HUDMarkerData.cpp:87
 namespace ns_nsHUDMarkerData_QCSIrishPrideMarker {
 extern int S53_HUDMarkerData;
 extern unsigned char IrishPrideMarkerStr[];
@@ -1506,7 +1506,7 @@ void* nsHUDMarkerData_QCSIrishPrideMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSIrishPrideMarker
 
-// @f4 0x140a3a640
+// @f4 0x140a3a640  game/interface/hud/HUDMarkerData.cpp:88
 namespace ns_nsHUDMarkerData_QCSJunkyardMarker {
 extern int S54_HUDMarkerData;
 extern unsigned char JunkyardMarkerStr[];
@@ -1526,7 +1526,7 @@ void* nsHUDMarkerData_QCSJunkyardMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSJunkyardMarker
 
-// @f4 0x140a3a6a0
+// @f4 0x140a3a6a0  game/interface/hud/HUDMarkerData.cpp:89
 namespace ns_nsHUDMarkerData_QCSObservatoryMarker {
 extern int S55_HUDMarkerData;
 extern unsigned char ObservatoryMarkerStr[];
@@ -1546,7 +1546,7 @@ void* nsHUDMarkerData_QCSObservatoryMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSObservatoryMarker
 
-// @f4 0x140a3a700
+// @f4 0x140a3a700  game/interface/hud/HUDMarkerData.cpp:90
 namespace ns_nsHUDMarkerData_QCSMechanistMarker {
 extern int S56_HUDMarkerData;
 extern unsigned char MechanistMarkerStr[];
@@ -1566,7 +1566,7 @@ void* nsHUDMarkerData_QCSMechanistMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSMechanistMarker
 
-// @f4 0x140a3a760
+// @f4 0x140a3a760  game/interface/hud/HUDMarkerData.cpp:91
 namespace ns_nsHUDMarkerData_QCSRaiderSettlementMarker {
 extern int S57_HUDMarkerData;
 extern unsigned char RaiderSettlementMarkerStr[];
@@ -1586,7 +1586,7 @@ void* nsHUDMarkerData_QCSRaiderSettlementMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRaiderSettlementMarker
 
-// @f4 0x140a3a7c0
+// @f4 0x140a3a7c0  game/interface/hud/HUDMarkerData.cpp:92
 namespace ns_nsHUDMarkerData_QCSVassalSettlementMarker {
 extern int S58_HUDMarkerData;
 extern unsigned char VassalSettlementMarkerStr[];
@@ -1606,7 +1606,7 @@ void* nsHUDMarkerData_QCSVassalSettlementMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSVassalSettlementMarker
 
-// @f4 0x140a3a820
+// @f4 0x140a3a820  game/interface/hud/HUDMarkerData.cpp:93
 namespace ns_nsHUDMarkerData_QCSPotentialVassalSettlementMarker {
 extern int S59_HUDMarkerData;
 extern unsigned char PotentialVassalSettlementMarkerStr[];
@@ -1626,7 +1626,7 @@ void* nsHUDMarkerData_QCSPotentialVassalSettlementMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPotentialVassalSettlementMarker
 
-// @f4 0x140a3a880
+// @f4 0x140a3a880  game/interface/hud/HUDMarkerData.cpp:94
 namespace ns_nsHUDMarkerData_QCSPierMarker {
 extern int S60_HUDMarkerData;
 extern unsigned char PierMarkerStr[];
@@ -1646,7 +1646,7 @@ void* nsHUDMarkerData_QCSPierMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPierMarker
 
-// @f4 0x140a3a8e0
+// @f4 0x140a3a8e0  game/interface/hud/HUDMarkerData.cpp:95
 namespace ns_nsHUDMarkerData_QCSPondLakeMarker {
 extern int S61_HUDMarkerData;
 extern unsigned char PondLakeMarkerStr[];
@@ -1666,7 +1666,7 @@ void* nsHUDMarkerData_QCSPondLakeMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPondLakeMarker
 
-// @f4 0x140a3a940
+// @f4 0x140a3a940  game/interface/hud/HUDMarkerData.cpp:96
 namespace ns_nsHUDMarkerData_QCSQuarryMarker {
 // src: string "QuarryMarker"
 // Returns the marker object, constructing it on first use.
@@ -1690,7 +1690,7 @@ void* GetQuarryMarker(void) {
 }
 }   // namespace ns_nsHUDMarkerData_QCSQuarryMarker
 
-// @f4 0x140a3a9a0
+// @f4 0x140a3a9a0  game/interface/hud/HUDMarkerData.cpp:97
 namespace ns_nsHUDMarkerData_QCSRadioactiveAreaMarker {
 extern int S63_HUDMarkerData;
 extern unsigned char RadioactiveAreaMarkerStr[];
@@ -1710,7 +1710,7 @@ void* nsHUDMarkerData_QCSRadioactiveAreaMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRadioactiveAreaMarker
 
-// @f4 0x140a3aa00
+// @f4 0x140a3aa00  game/interface/hud/HUDMarkerData.cpp:98
 namespace ns_nsHUDMarkerData_QCSRadioTowerMarker {
 extern int S64_HUDMarkerData;
 extern unsigned char RadioTowerMarkerStr[];
@@ -1730,7 +1730,7 @@ void* nsHUDMarkerData_QCSRadioTowerMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRadioTowerMarker
 
-// @f4 0x140a3aa60
+// @f4 0x140a3aa60  game/interface/hud/HUDMarkerData.cpp:99
 namespace ns_nsHUDMarkerData_QCSSalemMarker {
 extern int S65_HUDMarkerData;
 extern unsigned char SalemMarkerStr[];
@@ -1750,7 +1750,7 @@ void* nsHUDMarkerData_QCSSalemMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSalemMarker
 
-// @f4 0x140a3aac0
+// @f4 0x140a3aac0  game/interface/hud/HUDMarkerData.cpp:100
 namespace ns_nsHUDMarkerData_QCSSchoolMarker {
 extern int S66_HUDMarkerData;
 extern unsigned char SchoolMarkerStr[];
@@ -1770,7 +1770,7 @@ void* nsHUDMarkerData_QCSSchoolMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSchoolMarker
 
-// @f4 0x140a3ab20
+// @f4 0x140a3ab20  game/interface/hud/HUDMarkerData.cpp:101
 namespace ns_nsHUDMarkerData_QCSShipwreckMarker {
 extern int S67_HUDMarkerData;
 extern unsigned char ShipwreckMarkerStr[];
@@ -1790,7 +1790,7 @@ void* nsHUDMarkerData_QCSShipwreckMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSShipwreckMarker
 
-// @f4 0x140a3ab80
+// @f4 0x140a3ab80  game/interface/hud/HUDMarkerData.cpp:102
 namespace ns_nsHUDMarkerData_QCSSubmarineMarker {
 extern int S68_HUDMarkerData;
 extern unsigned char SubmarineMarkerStr[];
@@ -1810,7 +1810,7 @@ void* nsHUDMarkerData_QCSSubmarineMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSubmarineMarker
 
-// @f4 0x140a3abe0
+// @f4 0x140a3abe0  game/interface/hud/HUDMarkerData.cpp:103
 namespace ns_nsHUDMarkerData_QCSSwanPondMarker {
 struct BSFixedStringCS {
     const char* pData;
@@ -1835,7 +1835,7 @@ BSFixedStringCS* nsHUDMarkerData_QCSSwanPondMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSwanPondMarker
 
-// @f4 0x140a3ac40
+// @f4 0x140a3ac40  game/interface/hud/HUDMarkerData.cpp:104
 namespace ns_nsHUDMarkerData_QCSSynthHeadMarker {
 extern int S70_HUDMarkerData;
 extern unsigned char SynthHeadMarkerStr[];
@@ -1855,7 +1855,7 @@ void* nsHUDMarkerData_QCSSynthHeadMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSynthHeadMarker
 
-// @f4 0x140a3aca0
+// @f4 0x140a3aca0  game/interface/hud/HUDMarkerData.cpp:105
 namespace ns_nsHUDMarkerData_QCSTownMarker {
 extern int S71_HUDMarkerData;
 extern unsigned char TownMarkerStr[];
@@ -1875,7 +1875,7 @@ void* nsHUDMarkerData_QCSTownMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSTownMarker
 
-// @f4 0x140a3ad00
+// @f4 0x140a3ad00  game/interface/hud/HUDMarkerData.cpp:106
 namespace ns_nsHUDMarkerData_QCSBoSMarker {
 extern int S72_HUDMarkerData;
 extern unsigned char BoSMarkerStr[];
@@ -1895,7 +1895,7 @@ void* nsHUDMarkerData_QCSBoSMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSBoSMarker
 
-// @f4 0x140a3ad60
+// @f4 0x140a3ad60  game/interface/hud/HUDMarkerData.cpp:107
 namespace ns_nsHUDMarkerData_QCSBrownstoneMarker {
 extern int S73_HUDMarkerData;
 extern unsigned char BrownstoneMarkerStr[];
@@ -1915,7 +1915,7 @@ void* nsHUDMarkerData_QCSBrownstoneMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSBrownstoneMarker
 
-// @f4 0x140a3adc0
+// @f4 0x140a3adc0  game/interface/hud/HUDMarkerData.cpp:108
 extern int S74_HUDMarkerData;
 extern unsigned char BunkerMarkerStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -1933,7 +1933,7 @@ void* nsHUDMarkerData_QCSBunkerMarker()
     return BunkerMarkerStr;
 }
 
-// @f4 0x140a3ae20
+// @f4 0x140a3ae20  game/interface/hud/HUDMarkerData.cpp:109
 namespace ns_nsHUDMarkerData_QCSCastleMarker {
 extern int S75_HUDMarkerData;
 extern unsigned char CastleMarkerStr[];
@@ -1953,7 +1953,7 @@ void* nsHUDMarkerData_QCSCastleMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSCastleMarker
 
-// @f4 0x140a3ae80
+// @f4 0x140a3ae80  game/interface/hud/HUDMarkerData.cpp:110
 namespace ns_nsHUDMarkerData_QCSSkyscraperMarker {
 extern int S76_HUDMarkerData;
 extern unsigned char SkyscraperMarkerStr[];
@@ -1973,7 +1973,7 @@ void* nsHUDMarkerData_QCSSkyscraperMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSkyscraperMarker
 
-// @f4 0x140a3aee0
+// @f4 0x140a3aee0  game/interface/hud/HUDMarkerData.cpp:111
 namespace ns_nsHUDMarkerData_QCSLibertaliaMarker {
 extern int S77_HUDMarkerData;
 extern unsigned char LibertaliaMarkerStr[];
@@ -1993,7 +1993,7 @@ void* nsHUDMarkerData_QCSLibertaliaMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSLibertaliaMarker
 
-// @f4 0x140a3af40
+// @f4 0x140a3af40  game/interface/hud/HUDMarkerData.cpp:112
 namespace ns_nsHUDMarkerData_QCSLowRiseMarker {
 extern uint32_t S78_HUDMarkerData;
 extern FixedString LowRiseMarkerStr;
@@ -2015,7 +2015,7 @@ const FixedString* nsHUDMarkerData_QCSLowRiseMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSLowRiseMarker
 
-// @f4 0x140a3b000
+// @f4 0x140a3b000  game/interface/hud/HUDMarkerData.cpp:114
 namespace ns_nsHUDMarkerData_QCSPoliceStationMarker {
 extern int S80_HUDMarkerData;
 extern unsigned char PoliceStationMarkerStr[];
@@ -2035,7 +2035,7 @@ void* nsHUDMarkerData_QCSPoliceStationMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPoliceStationMarker
 
-// @f4 0x140a3b060
+// @f4 0x140a3b060  game/interface/hud/HUDMarkerData.cpp:115
 namespace ns_nsHUDMarkerData_QCSPrydwenMarker {
 extern int S81_HUDMarkerData;
 extern unsigned char PrydwenMarkerStr[];
@@ -2055,7 +2055,7 @@ void* nsHUDMarkerData_QCSPrydwenMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPrydwenMarker
 
-// @f4 0x140a3b0c0
+// @f4 0x140a3b0c0  game/interface/hud/HUDMarkerData.cpp:116
 namespace ns_nsHUDMarkerData_QCSRailroadFactionMarker {
 extern int S82_HUDMarkerData;
 extern unsigned char RailroadFactionMarkerStr[];
@@ -2075,7 +2075,7 @@ void* nsHUDMarkerData_QCSRailroadFactionMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRailroadFactionMarker
 
-// @f4 0x140a3b120
+// @f4 0x140a3b120  game/interface/hud/HUDMarkerData.cpp:117
 namespace ns_nsHUDMarkerData_QCSRailroadMarker {
 extern int S83_HUDMarkerData;
 extern unsigned char RailroadMarkerStr[];
@@ -2095,7 +2095,7 @@ void* nsHUDMarkerData_QCSRailroadMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRailroadMarker
 
-// @f4 0x140a3b180
+// @f4 0x140a3b180  game/interface/hud/HUDMarkerData.cpp:118
 namespace ns_nsHUDMarkerData_QCSSatelliteMarker {
 extern int S84_HUDMarkerData;
 extern unsigned char SatelliteMarkerStr[];
@@ -2115,7 +2115,7 @@ void* nsHUDMarkerData_QCSSatelliteMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSatelliteMarker
 
-// @f4 0x140a3b1e0
+// @f4 0x140a3b1e0  game/interface/hud/HUDMarkerData.cpp:119
 namespace ns_nsHUDMarkerData_QCSSentinelMarker {
 extern int S85_HUDMarkerData;
 extern unsigned char SentinelMarkerStr[];
@@ -2135,7 +2135,7 @@ void* nsHUDMarkerData_QCSSentinelMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSentinelMarker
 
-// @f4 0x140a3b240
+// @f4 0x140a3b240  game/interface/hud/HUDMarkerData.cpp:120
 namespace ns_nsHUDMarkerData_QCSUSSConstitutionMarker {
 extern int S86_HUDMarkerData;
 extern unsigned char USSConstitutionMarkerStr[];
@@ -2155,7 +2155,7 @@ void* nsHUDMarkerData_QCSUSSConstitutionMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSUSSConstitutionMarker
 
-// @f4 0x140a3b2a0
+// @f4 0x140a3b2a0  game/interface/hud/HUDMarkerData.cpp:121
 namespace ns_nsHUDMarkerData_QCSDoorMarker {
 extern int S87_HUDMarkerData;
 extern unsigned char DoorMarkerStr[];
@@ -2175,7 +2175,7 @@ void* nsHUDMarkerData_QCSDoorMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDoorMarker
 
-// @f4 0x140a3b300
+// @f4 0x140a3b300  game/interface/hud/HUDMarkerData.cpp:122
 namespace ns_nsHUDMarkerData_QCSQuestMarker {
 extern int S88_HUDMarkerData;
 extern unsigned char QuestMarkerStr[];
@@ -2195,7 +2195,7 @@ void* nsHUDMarkerData_QCSQuestMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSQuestMarker
 
-// @f4 0x140a3b360
+// @f4 0x140a3b360  game/interface/hud/HUDMarkerData.cpp:123
 namespace ns_nsHUDMarkerData_QCSPlayerSetMarker {
 extern int S89_HUDMarkerData;
 extern unsigned char PlayerSetMarkerStr[];
@@ -2215,7 +2215,7 @@ void* nsHUDMarkerData_QCSPlayerSetMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPlayerSetMarker
 
-// @f4 0x140a3b3c0
+// @f4 0x140a3b3c0  game/interface/hud/HUDMarkerData.cpp:124
 namespace ns_nsHUDMarkerData_QCSPlayerLocMarker {
 extern int S90_HUDMarkerData;
 extern unsigned char PlayerLocMarkerStr[];
@@ -2235,7 +2235,7 @@ void* nsHUDMarkerData_QCSPlayerLocMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPlayerLocMarker
 
-// @f4 0x140a3b420
+// @f4 0x140a3b420  game/interface/hud/HUDMarkerData.cpp:125
 namespace ns_nsHUDMarkerData_QCSPowerArmorLocMarker {
 extern int S91_HUDMarkerData;
 extern unsigned char PowerArmorLocMarkerStr[];
@@ -2255,7 +2255,7 @@ void* nsHUDMarkerData_QCSPowerArmorLocMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPowerArmorLocMarker
 
-// @f4 0x140a3b480
+// @f4 0x140a3b480  game/interface/hud/HUDMarkerData.cpp:126
 namespace ns_nsHUDMarkerData_QCSDogmeatMarker {
 extern int S92_HUDMarkerData;
 extern unsigned char DogmeatMarkerStr[];
@@ -2275,7 +2275,7 @@ void* nsHUDMarkerData_QCSDogmeatMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDogmeatMarker
 
-// @f4 0x140a3b4e0
+// @f4 0x140a3b4e0  game/interface/hud/HUDMarkerData.cpp:127
 namespace ns_nsHUDMarkerData_QCSTeammateMarker {
 extern uint32_t S93_HUDMarkerData;
 extern FixedString TeammateMarkerStr;
@@ -2297,7 +2297,7 @@ const FixedString* nsHUDMarkerData_QCSTeammateMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSTeammateMarker
 
-// @f4 0x140a3b540
+// @f4 0x140a3b540  game/interface/hud/HUDMarkerData.cpp:128
 namespace ns_nsHUDMarkerData_QCSBottlingPlantMarker {
 extern int S94;
 extern unsigned char BottlingPlantMarkerStr[];
@@ -2317,7 +2317,7 @@ void* nsHUDMarkerData_QCSBottlingPlantMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSBottlingPlantMarker
 
-// @f4 0x140a3b5a0
+// @f4 0x140a3b5a0  game/interface/hud/HUDMarkerData.cpp:129
 namespace ns_nsHUDMarkerData_QCSGalacticMarker {
 extern int S95;
 extern unsigned char GalacticMarkerStr[];
@@ -2337,7 +2337,7 @@ void* nsHUDMarkerData_QCSGalacticMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSGalacticMarker
 
-// @f4 0x140a3b600
+// @f4 0x140a3b600  game/interface/hud/HUDMarkerData.cpp:130
 namespace ns_nsHUDMarkerData_QCSHubMarker {
 extern int S96;
 extern unsigned char HubMarkerStr[];
@@ -2357,7 +2357,7 @@ void* nsHUDMarkerData_QCSHubMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSHubMarker
 
-// @f4 0x140a3b660
+// @f4 0x140a3b660  game/interface/hud/HUDMarkerData.cpp:131
 namespace ns_nsHUDMarkerData_QCSKiddieKingdomeMarker {
 extern const char str_KiddieKingdomeMarker[];  // "KiddieKingdomeMarker"
 extern unsigned char KiddieKingdomeMarkerStr[];  // the static KiddieKingdomeMarkerStr
@@ -2380,7 +2380,7 @@ const unsigned char* nsHUDMarkerData_QCSKiddieKingdomeMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSKiddieKingdomeMarker
 
-// @f4 0x140a3b6c0
+// @f4 0x140a3b6c0  game/interface/hud/HUDMarkerData.cpp:132
 namespace ns_nsHUDMarkerData_QCSMonorailMarker {
 struct MonorailMarkerName {
     const char* text;
@@ -2407,7 +2407,7 @@ const MonorailMarkerName& GetMonorailMarkerName()
 }
 }   // namespace ns_nsHUDMarkerData_QCSMonorailMarker
 
-// @f4 0x140a3b720
+// @f4 0x140a3b720  game/interface/hud/HUDMarkerData.cpp:133
 namespace ns_nsHUDMarkerData_QCSRidesMarker {
 extern int S99;
 extern unsigned char RidesMarkerStr[];
@@ -2427,7 +2427,7 @@ void* nsHUDMarkerData_QCSRidesMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSRidesMarker
 
-// @f4 0x140a3b780
+// @f4 0x140a3b780  game/interface/hud/HUDMarkerData.cpp:134
 namespace ns_nsHUDMarkerData_QCSSafariMarker {
 extern int S100_HUDMarkerData;
 extern unsigned char SafariMarkerStr[];
@@ -2447,7 +2447,7 @@ void* nsHUDMarkerData_QCSSafariMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSSafariMarker
 
-// @f4 0x140a3b7e0
+// @f4 0x140a3b7e0  game/interface/hud/HUDMarkerData.cpp:135
 namespace ns_nsHUDMarkerData_QCSWildWestMarker {
 extern int S101_HUDMarkerData;
 extern unsigned char WildWestMarkerStr[];
@@ -2467,7 +2467,7 @@ void* nsHUDMarkerData_QCSWildWestMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSWildWestMarker
 
-// @f4 0x140a3b840
+// @f4 0x140a3b840  game/interface/hud/HUDMarkerData.cpp:136
 namespace ns_nsHUDMarkerData_QCSPOIMarker {
 extern int S102;
 extern unsigned char POIMarkerStr[];
@@ -2487,7 +2487,7 @@ void* nsHUDMarkerData_QCSPOIMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPOIMarker
 
-// @f4 0x140a3b8a0
+// @f4 0x140a3b8a0  game/interface/hud/HUDMarkerData.cpp:137
 namespace ns_nsHUDMarkerData_QCSDisciplesMarker {
 extern uint32_t S103;
 extern FixedString DisciplesMarkerStr;
@@ -2509,7 +2509,7 @@ const FixedString* nsHUDMarkerData_QCSDisciplesMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSDisciplesMarker
 
-// @f4 0x140a3b900
+// @f4 0x140a3b900  game/interface/hud/HUDMarkerData.cpp:138
 namespace ns_nsHUDMarkerData_QCSPackMarker {
 extern int S104;
 extern unsigned char PackMarkerStr[];
@@ -2529,7 +2529,7 @@ void* nsHUDMarkerData_QCSPackMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSPackMarker
 
-// @f4 0x140a3b960
+// @f4 0x140a3b960  game/interface/hud/HUDMarkerData.cpp:139
 namespace ns_nsHUDMarkerData_QCSOperatorsMarker {
 extern int S105;
 extern unsigned char OperatorsMarkerStr[];
@@ -2549,7 +2549,7 @@ void* nsHUDMarkerData_QCSOperatorsMarker()
 }
 }   // namespace ns_nsHUDMarkerData_QCSOperatorsMarker
 
-// @f4 0x140a3b9d0
+// @f4 0x140a3b9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerData_lambda_89de7597_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2563,7 +2563,7 @@ bool HUDMarkerData_lambda_89de7597_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_HUDMarkerData_lambda_89de7597_operator_call
 
-// @f4 0x140a3ba50
+// @f4 0x140a3ba50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerData_lambda_696d31bf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2577,7 +2577,7 @@ bool HUDMarkerData_lambda_696d31bf_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_HUDMarkerData_lambda_696d31bf_operator_call
 
-// @f4 0x140a3bae0
+// @f4 0x140a3bae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerData_lambda_a1da7e27_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2597,7 +2597,7 @@ bool HUDMarkerData_lambda_a1da7e27_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_HUDMarkerData_lambda_a1da7e27_operator_call
 
-// @f4 0x140a3bb30
+// @f4 0x140a3bb30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerData_lambda_a1da7e27_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2617,7 +2617,7 @@ bool HUDMarkerData_lambda_a1da7e27_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_HUDMarkerData_lambda_a1da7e27_helper_func_cdecl
 
-// @f4 0x140a3bbb0
+// @f4 0x140a3bbb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerData_lambda_2b60c168_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2630,7 +2630,7 @@ bool HUDMarkerData_lambda_2b60c168_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDMarkerData_lambda_2b60c168_operator_call
 
-// @f4 0x140a3bbd0
+// @f4 0x140a3bbd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerData_lambda_2b60c168_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -2642,7 +2642,7 @@ bool HUDMarkerData_lambda_2b60c168_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDMarkerData_lambda_2b60c168_helper_func_cdecl
 
-// @f4 0x142a7a630
+// @f4 0x142a7a630  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData();
@@ -2662,7 +2662,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMar
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerData
 
-// @f4 0x142a7a660
+// @f4 0x142a7a660  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2671,7 +2671,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7a670
+// @f4 0x142a7a670  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2685,7 +2685,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a7a6c0
+// @f4 0x142a7a6c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData;
@@ -2696,7 +2696,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData
 
-// @f4 0x142a7a6d0
+// @f4 0x142a7a6d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData;
@@ -2707,7 +2707,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMark
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData
 
-// @f4 0x142a7a6e0
+// @f4 0x142a7a6e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData;
@@ -2718,7 +2718,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData
 
-// @f4 0x142a7a6f0
+// @f4 0x142a7a6f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData;
@@ -2729,7 +2729,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData
 
-// @f4 0x142a7a700
+// @f4 0x142a7a700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData;
@@ -2740,7 +2740,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData
 
-// @f4 0x142a7a710
+// @f4 0x142a7a710  game/interface/hud/HUDMarkerData.cpp:143
 extern int32_t iMapMarkerFullAlphaDistance_uValue_str;
 extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 
@@ -2750,7 +2750,7 @@ void init_HUDMarkerData_fMarkerFullAlphaDistanceSqr()
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = static_cast<float>(iMapMarkerFullAlphaDistance_uValue_str * iMapMarkerFullAlphaDistance_uValue_str);
 }
 
-// @f4 0x142a7a730
+// @f4 0x142a7a730  game/interface/hud/HUDMarkerData.cpp:142
 extern int32_t iMapMarkerFadeStartDistance_uValue_str;
 extern float HUDMarkerData_fMarkerRevealDistSqr;
 
@@ -2760,7 +2760,7 @@ void init_HUDMarkerData_fMarkerRevealDistSqr()
     HUDMarkerData_fMarkerRevealDistSqr = static_cast<float>(iMapMarkerFadeStartDistance_uValue_str * iMapMarkerFadeStartDistance_uValue_str);
 }
 
-// @f4 0x142a7a750
+// @f4 0x142a7a750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMarkerData {
 extern float DEG_1_HUDMarkerData;
 extern float real_41700000;
@@ -2772,7 +2772,7 @@ void init_DEG_15_HUDMarkerData()
 }
 }   // namespace ns_init_DEG_15_HUDMarkerData
 
-// @f4 0x142a7a770
+// @f4 0x142a7a770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDMarkerData {
 extern float DEG_TO_RAD_HUDMarkerData;
 extern float DEG_1_HUDMarkerData;
@@ -2783,7 +2783,7 @@ void init_DEG_1_HUDMarkerData()
 }
 }   // namespace ns_init_DEG_1_HUDMarkerData
 
-// @f4 0x142a7a790
+// @f4 0x142a7a790  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDMarkerData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2792,7 +2792,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMarkerData, 0);
 }
 
-// @f4 0x142a7a7a0
+// @f4 0x142a7a7a0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMarkerData {
 extern float fHk2BSScaleSC_HUDMarkerData;
 extern float fBS2HkScaleSC_HUDMarkerData;
@@ -2804,7 +2804,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDMarkerData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDMarkerData
 
-// @f4 0x142a7a830
+// @f4 0x142a7a830  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerData {
 extern float DEG_15_HUDMarkerData;
 extern float fMaxAngleToConsiderForwardC_HUDMarkerData;
@@ -2815,7 +2815,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerData()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerData
 
-// @f4 0x142a7a850
+// @f4 0x142a7a850  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDMarkerData {
 extern float DEG_1_HUDMarkerData;
 extern float fSmallAngleS_HUDMarkerData;
@@ -2826,7 +2826,7 @@ void init_Movement_Constants_fSmallAngleS_HUDMarkerData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDMarkerData
 
-// @f4 0x142a7a870
+// @f4 0x142a7a870  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerData {
 extern float DEG_1_HUDMarkerData;
 extern float fSmallAngleSpeedS_HUDMarkerData;
@@ -2837,7 +2837,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerData
 
-// @f4 0x142a7a890
+// @f4 0x142a7a890  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDMarkerData {
 extern float fBS2HkScaleSC_HUDMarkerData;
 extern float vBS2HkScaleSC_HUDMarkerData;
@@ -2852,7 +2852,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDMarkerData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDMarkerData
 
-// @f4 0x142a7a8c0
+// @f4 0x142a7a8c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDMarkerData {
 extern float fHk2BSScaleSC_HUDMarkerData;
 extern float vHk2BSScaleSC_HUDMarkerData;

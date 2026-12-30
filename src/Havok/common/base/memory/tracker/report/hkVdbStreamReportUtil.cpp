@@ -3,7 +3,7 @@
 #include "havok_base.h"
 #include "types/hkTrackerScanSnapshot.h"
 
-// @f4 0x141a9d920
+// @f4 0x141a9d920  Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil.cpp:16
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 
 void writeModuleInfo(uint64_t argument1,uint64_t argument2)
@@ -16,7 +16,7 @@ void writeModuleInfo(uint64_t argument1,uint64_t argument2)
   return;
 }
 
-// @f4 0x141a9d960
+// @f4 0x141a9d960  Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil.cpp:32
 namespace ns_writeStackTrace {
 struct Inner {
     void** array;
@@ -64,7 +64,7 @@ void writeStackTrace(char* text, Context* context)
 }
 }   // namespace ns_writeStackTrace
 
-// @f4 0x141a9da00
+// @f4 0x141a9da00  Havok/common/base/memory/tracker/report/hkVdbStreamReportUtil.cpp:42
 extern const char str_empty_66[];
 
 class hkOstream
@@ -95,7 +95,7 @@ void _writeMemorySystemStats(const hkTrackerScanSnapshot* scanSnapshot, hkOstrea
     }
 }
 
-// @f4 0x141a9db40
+// @f4 0x141a9db40  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -106,7 +106,7 @@ void hkPointerMap_dtor_hkTrackerScanSnapshot_Block_int(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141a9db70
+// @f4 0x141a9db70  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -117,7 +117,7 @@ void hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_dtor(void* 
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141a9dbf0
+// @f4 0x141a9dbf0  Havok/common/base/container/pointermap/hkpointermap.h:191
 typedef unsigned __int64 hkUlong;
 
 enum hkResultEnum

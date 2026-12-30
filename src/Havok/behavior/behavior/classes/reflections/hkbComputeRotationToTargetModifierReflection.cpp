@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141de1510
+// @f4 0x141de1510  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:179
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthkbComputeRotationToTargetModifier(void* apThis)
 		hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de1530
+// @f4 0x141de1530  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:185
 namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkbComputeRotationToTargetModifier(hkbComputeRotationToT
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationToTargetModifier
 
-// @f4 0x142afae40
+// @f4 0x142afae40  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:169
 extern unsigned char hkbComputeRotationToTargetModifierClass_Members[];
 extern unsigned char hkbComputeRotationToTargetModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -43,7 +43,7 @@ void init_hkbComputeRotationToTargetModifierClass()
     hkClass_ctor(hkbComputeRotationToTargetModifierClass, "hkbComputeRotationToTargetModifier", hkbModifierClass, 208, 0, 0, 0, 0, hkbComputeRotationToTargetModifierClass_Members, 7, hkbComputeRotationToTargetModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afaeb0
+// @f4 0x142afaeb0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:211
 extern const void* hkbComputeRotationToTargetModifierTypeInfo;
 extern const void* hkbComputeRotationToTargetModifierTypeInfo_m_scopedName;
 extern void (*hkbComputeRotationToTargetModifierTypeInfo_m_finishLoadedObjectFunction)();

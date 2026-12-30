@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarCsgOperand.h"
 #include "types/hkcdPlanarGeometry.h"
 
-// @f4 0x141fe9820
+// @f4 0x141fe9820  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:946
 namespace ns_hkcdPlanarGeometryBooleanUtil_setOperatorsForInPlaceMerge {
 
 
@@ -64,7 +64,7 @@ hkcdPlanarGeometryBooleanUtil::BooleanState* hkcdPlanarGeometryBooleanUtil::setO
 }
 }   // namespace ns_hkcdPlanarGeometryBooleanUtil_setOperatorsForInPlaceMerge
 
-// @f4 0x141fe9960
+// @f4 0x141fe9960  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:977
 namespace ns_hkcdPlanarGeometryBooleanUtil_compute {
 class hkcdConvexCellsCollection;
 class hkcdConvexCellsTree2D;
@@ -195,7 +195,7 @@ void hkcdPlanarGeometryBooleanUtil::compute(const hkcdPlanarCsgOperand* operandA
 }
 }   // namespace ns_hkcdPlanarGeometryBooleanUtil_compute
 
-// @f4 0x141feb220
+// @f4 0x141feb220  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:900
 namespace ns_hkcdBspBooleanImpl_setOperatorsForInPlaceMerge {
 class hkcdPlanarGeometry;
 class hkcdPlanarGeometryPlanesCollection;
@@ -284,7 +284,7 @@ void hkcdBspBooleanImpl::setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand* input
 }
 }   // namespace ns_hkcdBspBooleanImpl_setOperatorsForInPlaceMerge
 
-// @f4 0x141fed4e0
+// @f4 0x141fed4e0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:110
 namespace ns_hkcdBspBooleanImpl_ctor {
 struct hkcdConvexCellsTree3D;
 struct hkcdConvexCellsTree2D;

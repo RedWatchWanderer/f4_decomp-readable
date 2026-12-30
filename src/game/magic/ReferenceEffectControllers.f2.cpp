@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "NiAVObject.h"
 
-// @f4 0x140c7ded0
+// @f4 0x140c7ded0  game/magic/ReferenceEffectControllers.cpp:651
 class NiUpdateData;
 
 namespace MagicSystem

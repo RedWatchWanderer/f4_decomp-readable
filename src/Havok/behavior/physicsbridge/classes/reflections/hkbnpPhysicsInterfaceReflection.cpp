@@ -1,7 +1,7 @@
 // Functions of Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141df35e0
+// @f4 0x141df35e0  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:87
 namespace ns_finishLoadedObjecthkbnpPhysicsInterface {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -14,7 +14,7 @@ void finishLoadedObjecthkbnpPhysicsInterface(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbnpPhysicsInterface
 
-// @f4 0x141df3600
+// @f4 0x141df3600  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:93
 namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkbnpPhysicsInterface(hkbnpPhysicsInterface* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbnpPhysicsInterface
 
-// @f4 0x141df3610
+// @f4 0x141df3610  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:97
 namespace ns_getVtablehkbnpPhysicsInterface {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtablehkbnpPhysicsInterface()
 }
 }   // namespace ns_getVtablehkbnpPhysicsInterface
 
-// @f4 0x142b097d0
+// @f4 0x142b097d0  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:77
 extern unsigned char hkbnpPhysicsInterface_Members[];
 extern unsigned char hkbPhysicsInterfaceClass[];
 extern unsigned char hkbnpPhysicsInterfaceClass[];
@@ -62,7 +62,7 @@ void init_hkbnpPhysicsInterfaceClass()
     hkClass_ctor(hkbnpPhysicsInterfaceClass, "hkbnpPhysicsInterface", hkbPhysicsInterfaceClass, 160, 0, 0, 0, 0, hkbnpPhysicsInterface_Members, 11, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09840
+// @f4 0x142b09840  Havok/behavior/physicsbridge/classes/reflections/hkbnpPhysicsInterfaceReflection.cpp:119
 namespace ns_init_hkbnpPhysicsInterfaceTypeInfo {
 extern const char str_hkbnpPhysicsInterface[];  // "hkbnpPhysicsInterface"
 extern const char str_hkbnpPhysicsInterface_2[];  // "!hkbnpPhysicsInterface"

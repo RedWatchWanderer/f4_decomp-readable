@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1404b6b60
+// @f4 0x1404b6b60  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:275
 class TESForm;
 class BSIMusicTrack;
 

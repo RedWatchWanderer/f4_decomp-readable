@@ -14,7 +14,7 @@
 #include "shared/QueuedFile.h"
 #include "types/BGSListForm.h"
 
-// @f4 0x140073440
+// @f4 0x140073440  shared/magic/EnchantmentItem.cpp:42
 namespace ns_EnchantmentItem_ctor {
 class TESBoundObject : public TESObject {unsigned char boundLayout[72];};
 struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {};

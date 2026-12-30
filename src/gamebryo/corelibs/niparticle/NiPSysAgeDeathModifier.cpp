@@ -9,7 +9,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c69ee0
+// @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
 // NiPSysAgeDeathModifier::CreateClone (vtable slot 26): makes a new modifier on
 // the game heap (memory context 0x3E), copies the base modifier members, then
@@ -66,7 +66,7 @@ NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiClo
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CreateClone
 
-// @f4 0x141c69fc0
+// @f4 0x141c69fc0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:108
 namespace ns_NiPSysAgeDeathModifier_CopyMembers {
 struct NiPSysAgeDeathModifier;
 struct Arg1;
@@ -94,7 +94,7 @@ void NiPSysAgeDeathModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
 
-// @f4 0x141c69ff0
+// @f4 0x141c69ff0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:144
 namespace ns_NiPSysAgeDeathModifier_LoadBinary {
 // NiPSysAgeDeathModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, the spawn-on-death flag and the spawn modifier link.
@@ -147,7 +147,7 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& k
 }
 }   // namespace ns_NiPSysAgeDeathModifier_LoadBinary
 
-// @f4 0x141c6a060
+// @f4 0x141c6a060  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:155
 namespace ns_NiPSysAgeDeathModifier_LinkObject {
 struct ObjectStream;
 struct ParticleSystem;
@@ -178,7 +178,7 @@ void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, ObjectS
 }
 }   // namespace ns_NiPSysAgeDeathModifier_LinkObject
 
-// @f4 0x141c6a0a0
+// @f4 0x141c6a0a0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:162
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysAgeDeathModifier_RegisterStreamables(void)
@@ -187,7 +187,7 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6a0b0
+// @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
 class OutputStream {
 public:
     virtual void Unk00();
@@ -243,7 +243,7 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     context->WriteObject(child);
 }
 
-// @f4 0x141c6a120
+// @f4 0x141c6a120  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:175
 namespace ns_NiPSysAgeDeathModifier_IsEqual {
 // NiPSysAgeDeathModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches, the spawn-on-death flag is the same and both spawn
@@ -272,7 +272,7 @@ bool NiPSysAgeDeathModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeath
 }
 }   // namespace ns_NiPSysAgeDeathModifier_IsEqual
 
-// @f4 0x141c6a1a0
+// @f4 0x141c6a1a0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:141
 namespace ns_NiPSysAgeDeathModifier_CreateObject {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -327,7 +327,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_CreateObject()
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CreateObject
 
-// @f4 0x141c6a260
+// @f4 0x141c6a260  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:29
 extern uint8_t NiPSysAgeDeathModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -349,7 +349,7 @@ NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOn
   return self;
 }
 
-// @f4 0x141c6a460
+// @f4 0x141c6a460  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:115
 namespace ns_NiPSysAgeDeathModifier_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -421,7 +421,7 @@ void NiPSysAgeDeathModifier_ProcessClone(NiPSysAgeDeathModifier* self, NiCloning
 }
 }   // namespace ns_NiPSysAgeDeathModifier_ProcessClone
 
-// @f4 0x141c6a570
+// @f4 0x141c6a570  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:34
 namespace ns_NiPSysAgeDeathModifier_ctor {
 struct NiPSysAgeDeathModifier
 {
@@ -444,7 +444,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_ctor(NiPSysAgeDeathModifier* apTh
 }
 }   // namespace ns_NiPSysAgeDeathModifier_ctor
 
-// @f4 0x141c6a5b0
+// @f4 0x141c6a5b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:141
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysAgeDeathModifier_CreateObject();
 
@@ -475,7 +475,7 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c6a640
+// @f4 0x141c6a640  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.h:25
 namespace ns_NiPSysAgeDeathModifier_GetRTTI {
 extern const NiRTTI NiPSysAgeDeathModifier_ms_RTTI;
 
@@ -491,7 +491,7 @@ const NiRTTI* NiPSysAgeDeathModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysAgeDeathModifier_GetRTTI
 
-// @f4 0x141c6a650
+// @f4 0x141c6a650  gamebryo/corelibs/niparticle/NiParticleInfo.h:66
 struct Self {
     void* f000; void* f008;
     float value;
@@ -503,7 +503,7 @@ float NiParticleInfo_QLifeSpan(Self* self)
     return self->value;
 }
 
-// @f4 0x142af2f10
+// @f4 0x142af2f10  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAgeDeathModifier_ms_RTTI;

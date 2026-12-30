@@ -22,7 +22,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x140050720
+// @f4 0x140050720  shared/formcomponents/BGSMod_Template.cpp:428
 namespace ns_BGSMod_Template_Item_ctor_Data {
 // src: PC_PDB_2019 0x140050720
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -148,7 +148,7 @@ BGSMod::Template::Item::Item(const Item& arItem, Data& arData)
 }
 }   // namespace ns_BGSMod_Template_Item_ctor_Data
 
-// @f4 0x140051400
+// @f4 0x140051400  shared/formcomponents/BGSMod_Template.cpp:275
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -323,7 +323,7 @@ void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
     } while (!done && file->TESFile_NextChunk());
 }
 
-// @f4 0x140051700
+// @f4 0x140051700  shared/formcomponents/BGSMod_Template.cpp:558
 namespace ns_BGSMod_Template_Items_CreateInstanceDataForReference {
 // src: PC_PDB_2019 0x140051700
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -445,7 +445,7 @@ bool BGSMod::Template::Items::CreateInstanceDataForReference(TESObjectREFR* apRe
 }
 }   // namespace ns_BGSMod_Template_Items_CreateInstanceDataForReference
 
-// @f4 0x1400517b0
+// @f4 0x1400517b0  shared/formcomponents/BGSMod_Template.cpp:762
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra {
@@ -740,7 +740,7 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140052af0
+// @f4 0x140052af0  shared/formcomponents/TESFullName.h:66
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 

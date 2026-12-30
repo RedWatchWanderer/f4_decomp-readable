@@ -14,7 +14,7 @@
 #include "types/hkpConstraintData.h"
 #include "types/hkpTwistLimitConstraintAtom.h"
 
-// @f4 0x14192c4a0
+// @f4 0x14192c4a0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:49
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -101,7 +101,7 @@ void hkpRagdollLimitsData::setInWorldSpace(hkTransformf const & bodyATransform, 
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192c670
+// @f4 0x14192c670  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:75
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -157,7 +157,7 @@ void hkpRagdollLimitsData::setInBodySpace(hkVector4f const & planeAxisA, hkVecto
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192c880
+// @f4 0x14192c880  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:126
 namespace ns_hkpRagdollLimitsData_setConeLimitStabilization {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -178,14 +178,14 @@ void hkpRagdollLimitsData::setConeLimitStabilization(uint8_t enable)
 }
 }   // namespace ns_hkpRagdollLimitsData_setConeLimitStabilization
 
-// @f4 0x14192c8a0
+// @f4 0x14192c8a0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:149
 namespace ns_hkpRagdollLimitsData_getType {
 class hkpRagdollLimitsData { public: virtual int getType() const; };
 // src: PC_PDB_2019 0x14192c8a0
 int hkpRagdollLimitsData::getType() const { return 19; }
 }   // namespace ns_hkpRagdollLimitsData_getType
 
-// @f4 0x14192c9b0
+// @f4 0x14192c9b0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:92
 namespace ns_hkpRagdollLimitsData_getConstraintInfo {
 struct hkpRagdollLimitsData;
 
@@ -203,7 +203,7 @@ void hkpRagdollLimitsData_getConstraintInfo(hkpRagdollLimitsData* apArg1, void* 
 }
 }   // namespace ns_hkpRagdollLimitsData_getConstraintInfo
 
-// @f4 0x14192c9d0
+// @f4 0x14192c9d0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.cpp:97
 namespace ns_hkpRagdollLimitsData_getRuntimeInfo {
 class hkpRagdollLimitsData;
 struct RuntimeInfo;
@@ -222,7 +222,7 @@ void hkpRagdollLimitsData_getRuntimeInfo(const hkpRagdollLimitsData* apArg1, voi
 }
 }   // namespace ns_hkpRagdollLimitsData_getRuntimeInfo
 
-// @f4 0x14192c9e0
+// @f4 0x14192c9e0  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x14192c9e0
 struct hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor
 {
@@ -233,7 +233,7 @@ hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor::hkEnum_hkp
 {
 }
 
-// @f4 0x14192c9f0
+// @f4 0x14192c9f0  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.h:55
 namespace ns_hkpRagdollLimitsData_Atoms_ctor {
 struct Atoms;
 
@@ -271,7 +271,7 @@ Atoms* hkpRagdollLimitsData_Atoms_ctor(Atoms* apArg1)
 }
 }   // namespace ns_hkpRagdollLimitsData_Atoms_ctor
 
-// @f4 0x14192ca40
+// @f4 0x14192ca40  Havok/physics/constraint/atom/hkpConstraintAtom.h:847
 namespace ns_hkpConeLimitConstraintAtom_ctor {
 // addr: 0x14192ca40
 // src: reasoned (Havok cone limit constraint atom initialisation)
@@ -322,7 +322,7 @@ hkpConeLimitConstraintAtom::hkpConeLimitConstraintAtom()
 }
 }   // namespace ns_hkpConeLimitConstraintAtom_ctor
 
-// @f4 0x14192ca60
+// @f4 0x14192ca60  Havok/physics/constraint/atom/hkpConstraintAtom.h:562
 namespace ns_hkpSetLocalRotationsConstraintAtom_ctor {
 struct hkpSetLocalRotationsConstraintAtom;
 
@@ -339,7 +339,7 @@ hkpSetLocalRotationsConstraintAtom* hkpSetLocalRotationsConstraintAtom_ctor(hkpS
 }
 }   // namespace ns_hkpSetLocalRotationsConstraintAtom_ctor
 
-// @f4 0x14192ca70
+// @f4 0x14192ca70  Havok/physics/constraint/atom/hkpConstraintAtom.h:800
 namespace ns_hkpTwistLimitConstraintAtom_ctor {
 // addr: 0x14192ca70
 // src: REASONED: small value/type descriptor constructor
@@ -383,7 +383,7 @@ void* hkpRagdollLimitsData_dtor(hkpRagdollLimitsData* apArg1)
 }
 }   // namespace ns_hkpRagdollLimitsData_dtor
 
-// @f4 0x14192ca90
+// @f4 0x14192ca90  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.h:73
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

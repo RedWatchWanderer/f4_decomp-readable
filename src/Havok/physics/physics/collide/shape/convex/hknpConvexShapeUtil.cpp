@@ -9,7 +9,7 @@
 #include "types/hknpShapeSignals.h"
 #include "types/hknpCollisionQueryType.h"
 
-// @f4 0x141870000
+// @f4 0x141870000  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.cpp:44
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpConvexShape_hkSimdFloat32 {
@@ -157,7 +157,7 @@ bool hknpConvexShapeUtil::getClosestPoints(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141870610
+// @f4 0x141870610  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.cpp:57
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpQueryFilterData {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -417,7 +417,7 @@ bool hknpConvexShapeUtil::getClosestPoints(
 }   // namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpQueryFilterData
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141870d40
+// @f4 0x141870d40  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.cpp:104
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpConvexShapeUtil_getClosestPointsUsingConvexHull {
 #define g_vectorfConstants g_vectorfConstants_2

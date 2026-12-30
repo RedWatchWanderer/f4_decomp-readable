@@ -1029,7 +1029,7 @@ Object& Object::std_chrono_duration_double_std_ratio_1_1_ctor(const Object& othe
 }
 }   // namespace ns_std_chrono_duration_double_std_ratio_1_1_ctor
 
-// @f4 0x142606630
+// @f4 0x142606630  bsplatform/BSEntitlement.cpp:35
 namespace ns_BSPlatform_BSEntitlement_ctor {
 template <class T, int N, class Policy>
 class BSStringT
@@ -1084,7 +1084,7 @@ BSEntitlement::BSEntitlement()
 }
 }   // namespace ns_BSPlatform_BSEntitlement_ctor
 
-// @f4 0x1426066a0
+// @f4 0x1426066a0  bsplatform/BSEntitlement.cpp:48
 namespace ns_BSPlatform_BSEntitlement_ctor_bnet {
 
 template <typename T, int Size, typename Policy>
@@ -1150,7 +1150,7 @@ BSPlatform::BSEntitlement::BSEntitlement(const bnet::Entitlements::Item& arItem)
 }
 }   // namespace ns_BSPlatform_BSEntitlement_ctor_bnet
 
-// @f4 0x142606730
+// @f4 0x142606730  bsplatform/BSEntitlement.cpp:57
 namespace ns_BSPlatform_BSEntitlement_SetEntitlement {
 struct Item {
     uint32_t a;
@@ -1218,7 +1218,7 @@ void BSEntitlement::SetEntitlement(const Item* arItem)
 }
 }   // namespace ns_BSPlatform_BSEntitlement_SetEntitlement
 
-// @f4 0x142606820
+// @f4 0x142606820  bsplatform/BSEntitlement.cpp:98
 namespace ns_BSPlatform_BSEntitlement_Clear {
 
 // Minimal stand-in for the engine string: 16 bytes, with the Set entry point

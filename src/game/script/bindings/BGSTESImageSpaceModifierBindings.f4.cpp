@@ -8,7 +8,7 @@
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
 
-// @f4 0x1413f1890
+// @f4 0x1413f1890  bsscript/bsscriptnativefunctionimpl.inl:56
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
 

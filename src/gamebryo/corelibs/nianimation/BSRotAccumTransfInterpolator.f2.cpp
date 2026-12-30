@@ -18,7 +18,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c49640
+// @f4 0x141c49640  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:136
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSRotAccumTransfInterpolator_Update_NiQuatTransform {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -286,7 +286,7 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
 }   // namespace ns_BSRotAccumTransfInterpolator_Update_NiQuatTransform
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142af1df0
+// @f4 0x142af1df0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator;
@@ -302,7 +302,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator()
     ISQRT_ADDITIVE_CONSTANT_BSRotAccumTransfInterpolator = result;
 }
 
-// @f4 0x142af1e10
+// @f4 0x142af1e10  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -7,7 +7,7 @@
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c802f0
+// @f4 0x141c802f0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:47
 namespace ns_NiPSysFieldModifier_CopyMembers {
 struct NiPSysFieldModifier;
 struct Arg1;
@@ -52,7 +52,7 @@ void NiPSysFieldModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysFieldModifier_CopyMembers
 
-// @f4 0x141c80340
+// @f4 0x141c80340  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:87
 namespace ns_NiPSysFieldModifier_LoadBinary {
 // NiPSysFieldModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the field object link, magnitude, attenuation and max distance, and
@@ -112,7 +112,7 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& kStream
 }
 }   // namespace ns_NiPSysFieldModifier_LoadBinary
 
-// @f4 0x141c80410
+// @f4 0x141c80410  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:103
 namespace ns_NiPSysFieldModifier_LinkObject {
 struct NiPSysFieldModifier;
 
@@ -135,7 +135,7 @@ void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int6
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 
-// @f4 0x141c80450
+// @f4 0x141c80450  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:110
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysFieldModifier_RegisterStreamables(void)
@@ -144,7 +144,7 @@ void NiPSysFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c80460
+// @f4 0x141c80460  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:115
 namespace ns_NiPSysFieldModifier_SaveBinary {
 // src: modding community (NiBinaryStream: Write in slot 6, absolute position at 0x08)
 class NiBinaryStream
@@ -220,7 +220,7 @@ void NiPSysFieldModifier::LocalSaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysFieldModifier_SaveBinary
 
-// @f4 0x141c805c0
+// @f4 0x141c805c0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:30
 namespace ns_NiPSysFieldModifier_ctor_char {
 
 struct SceneObject;
@@ -269,7 +269,7 @@ NiPSysFieldModifier* NiPSysFieldModifier::NiPSysFieldModifier_ctor_char(
 }
 }   // namespace ns_NiPSysFieldModifier_ctor_char
 
-// @f4 0x141c80650
+// @f4 0x141c80650  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:59
 namespace ns_NiPSysFieldModifier_ProcessClone {
 // NiPSysFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -341,7 +341,7 @@ void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProces
 }
 }   // namespace ns_NiPSysFieldModifier_ProcessClone
 
-// @f4 0x141c80760
+// @f4 0x141c80760  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:37
 namespace ns_NiPSysFieldModifier_ctor {
 #pragma pack(push, 1)
 struct NiPSysFieldModifier
@@ -391,7 +391,7 @@ void* NiPSysFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c80800
+// @f4 0x141c80800  gamebryo/corelibs/niparticle/NiPSysFieldModifier.h:28
 namespace ns_NiPSysFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysFieldModifier_ms_RTTI;
 
@@ -407,7 +407,7 @@ const NiRTTI* NiPSysFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysFieldModifier_GetRTTI
 
-// @f4 0x142af40e0
+// @f4 0x142af40e0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldModifier_ms_RTTI;

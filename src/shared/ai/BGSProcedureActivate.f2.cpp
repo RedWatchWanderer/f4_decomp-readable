@@ -3,7 +3,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 
-// @f4 0x1406c7d90
+// @f4 0x1406c7d90  bscore/bscoremath.inl:239
 extern float TWOPI_BGSProcedureActivate; // 2 pi
 
 // The turn from angle a to angle b as a distance and a direction: returns distance * direction,
@@ -36,7 +36,7 @@ float GetAngleDelta(float afStartAngle, float afTargetAngle)
     return direction * diff;
 }
 
-// @f4 0x1406c7e70
+// @f4 0x1406c7e70  bspathfinding/BSPathingSpline.h:237
 
 // A cubic polynomial curve plus a plane constraint.  src: reasoned name
 struct BSPathingSpline
@@ -71,7 +71,7 @@ void BSPathingSpline::Interpolate(float afParameter, float* arOutPoint) const
     arOutPoint[2] = c0.z + arOutPoint[2];
 }
 
-// @f4 0x1406c8120
+// @f4 0x1406c8120  bspathfinding/BSPathingRequest.h:166
 extern const float real_00800000;  // FLT_MIN, "no value" sentinel
 
 struct BSPathingRequest

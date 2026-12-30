@@ -10,7 +10,7 @@
 #include "types/hkbCustomIdSelector.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f49a00
+// @f4 0x141f49a00  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:38
 
 
 class hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag_
@@ -38,7 +38,7 @@ hkbCustomTestGeneratorSimpleTypes::hkbCustomTestGeneratorSimpleTypes(hkFinishLoa
 {
 }
 
-// @f4 0x141f49b10
+// @f4 0x141f49b10  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:63
 namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor {
 // A behavior graph node that produces a pose.  src: PC_PDB_2019 (class name)
 class hkbGenerator : public hkReferencedObject {
@@ -114,7 +114,7 @@ hkbCustomTestGeneratorNestedTypesBase::hkbCustomTestGeneratorNestedTypesBase(
 }
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor
 
-// @f4 0x141f4adf0
+// @f4 0x141f4adf0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:110
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbCustomTestGeneratorNestedTypes_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -194,7 +194,7 @@ hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(const hkbCu
 }   // namespace ns_hkbCustomTestGeneratorNestedTypes_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f4af90
+// @f4 0x141f4af90  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:118
 namespace ns_hkbCustomTestGeneratorNestedTypes_ctor_hkFinishLoadedObjectFlag {
 
 // src: RTTI
@@ -222,7 +222,7 @@ hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(hkFinishLoa
 }
 }   // namespace ns_hkbCustomTestGeneratorNestedTypes_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f4afd0
+// @f4 0x141f4afd0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:124
 namespace ns_hkbCustomTestGeneratorBoneTypes_ctor {
 extern void hkString_memCpy(void* destination, const void* source, int bytes);
 
@@ -274,7 +274,7 @@ hkbCustomTestGeneratorBoneTypes::hkbCustomTestGeneratorBoneTypes(const hkbCustom
 }
 }   // namespace ns_hkbCustomTestGeneratorBoneTypes_ctor
 
-// @f4 0x141f4b3f0
+// @f4 0x141f4b3f0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:184
 namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f4b3f0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -509,7 +509,7 @@ void instantiateDestructor(T* p) { p->T::~T(); }
 template void instantiateDestructor<hkbCustomTestGeneratorNestedTypesBase>(hkbCustomTestGeneratorNestedTypesBase*);
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_dtor
 
-// @f4 0x141f4d1f0
+// @f4 0x141f4d1f0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_operator_assign_hkbCustomTestGeneratorNestedTypesBase {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -850,7 +850,7 @@ void* hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes
 }
 }   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_scalar_deleting_dtor
 
-// @f4 0x141f50420
+// @f4 0x141f50420  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray {
 
 struct hkResult {

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_DisplayList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142205a10
+// @f4 0x142205a10  Scaleform/gfx/GFx_DisplayList.cpp:1305
 namespace ns_Scaleform_GFx_DisplayList_GetBounds {
 // src: PC_PDB_2019 0x142205a10
 // Scaleform::GFx::DisplayList::GetBounds, from Scaleform/GFx/GFx_DisplayList.cpp.
@@ -268,7 +268,7 @@ RectF DisplayList::GetBounds(const Matrix2F& transform) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayList_GetBounds
 
-// @f4 0x1422061b0
+// @f4 0x1422061b0  Scaleform/gfx/GFx_DisplayList.cpp:1341
 namespace ns_Scaleform_GFx_DisplayList_GetRectBounds {
 // src: PC_PDB_2019 0x1422061b0
 // Scaleform::GFx::DisplayList::GetRectBounds, from Scaleform/GFx/GFx_DisplayList.cpp.

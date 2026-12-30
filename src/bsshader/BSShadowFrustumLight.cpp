@@ -7,7 +7,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1428d9510
+// @f4 0x1428d9510  bsshader/BSShadowFrustumLight.cpp:62
 namespace ns_BSShadowFrustumLight_dtor {
 uint64_t BSShadowLight_dtor(uint64_t);
 class BSCullingProcess {
@@ -72,7 +72,7 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
 }
 }   // namespace ns_BSShadowFrustumLight_dtor
 
-// @f4 0x1428d95a0
+// @f4 0x1428d95a0  bsshader/BSShadowFrustumLight.cpp:276
 namespace ns_BSShadowFrustumLight_Accumulate {
 class BSCullingGroup;
 class NiAVObject;
@@ -310,7 +310,7 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* apFul
 }
 }   // namespace ns_BSShadowFrustumLight_Accumulate
 
-// @f4 0x1428d9650
+// @f4 0x1428d9650  bsshader/BSShadowFrustumLight.cpp:301
 uint64_t BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(uint64_t);
 uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
 
@@ -325,7 +325,7 @@ uint64_t BSShadowFrustumLight_Render(uint64_t self)
     return BSShadowLight_RenderShadowMap(self, value4);
 }
 
-// @f4 0x1428d96a0
+// @f4 0x1428d96a0  bsshader/BSShadowFrustumLight.cpp:324
 namespace ns_BSShadowFrustumLight_SetLight {
 // src: symbol map
 class NiPoint4
@@ -451,7 +451,7 @@ void BSShadowFrustumLight::SetLight(NiLight* apLight)
 }
 }   // namespace ns_BSShadowFrustumLight_SetLight
 
-// @f4 0x1428da500
+// @f4 0x1428da500  bsshader/BSShadowFrustumLight.cpp:284
 class Target {
 public:
     virtual void Unk00();
@@ -516,7 +516,7 @@ bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* 
     return true;
 }
 
-// @f4 0x1428da540
+// @f4 0x1428da540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -529,7 +529,7 @@ bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call
 
-// @f4 0x1428da5d0
+// @f4 0x1428da5d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -542,7 +542,7 @@ bool BSShadowFrustumLight_lambda_0b2c2920_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call
 
-// @f4 0x1428da5f0
+// @f4 0x1428da5f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -552,7 +552,7 @@ bool BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x1428da620
+// @f4 0x1428da620  bsshader/BSFadeNode.h:327
 struct Handler
 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -628,7 +628,7 @@ BSShadowFrustumLight* BSShadowFrustumLight::BSShadowFrustumLight_scalar_deleting
 }
 }   // namespace ns_BSShadowFrustumLight_scalar_deleting_dtor
 
-// @f4 0x1428da700
+// @f4 0x1428da700  bsshader/BSShadowFrustumLight.h:49
 namespace ns_BSShadowFrustumLight_GetIsFrustumLight {
 class BSShadowFrustumLight;
 
@@ -638,7 +638,7 @@ bool BSShadowFrustumLight_GetIsFrustumLight(const BSShadowFrustumLight*)
 }
 }   // namespace ns_BSShadowFrustumLight_GetIsFrustumLight
 
-// @f4 0x1428da710
+// @f4 0x1428da710  bsshader/BSLight.h:465
 // Store six floats into the record's value block. src: reasoned name
 
 struct BSLight {

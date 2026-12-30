@@ -6,7 +6,7 @@
 #include <new>
 #include "BSReadWriteLock.h"
 
-// @f4 0x140096430
+// @f4 0x140096430  shared/extradata/ExtraDataList.cpp:7369
 namespace ns_ExtraDataList_SetActionFlag {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -123,7 +123,7 @@ void ExtraDataList::SetActionFlag(OBJECT_ACTION aeType)
 }
 }   // namespace ns_ExtraDataList_SetActionFlag
 
-// @f4 0x1400968a0
+// @f4 0x1400968a0  shared/extradata/ExtraDataList.cpp:7448
 namespace ns_ExtraDataList_SetActionRef {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {

@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c4c730
+// @f4 0x141c4c730  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:154
 namespace ns_NiBezRotKey_CreateFromStream {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -62,7 +62,7 @@ NiBezRotKey* NiBezRotKey_CreateFromStream(NiStream& stream, unsigned int uiNumKe
 }
 }   // namespace ns_NiBezRotKey_CreateFromStream
 
-// @f4 0x141c4c8e0
+// @f4 0x141c4c8e0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:59
 namespace ns_NiBezRotKey_CreateArray {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -114,7 +114,7 @@ NiAnimationKey* NiBezRotKey::CreateArray(unsigned int uiNumKeys) throw()
 }
 }   // namespace ns_NiBezRotKey_CreateArray
 
-// @f4 0x141c4ca10
+// @f4 0x141c4ca10  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:110
 namespace ns_NiBezRotKey_Insert {
 class NiAnimationKey;
 

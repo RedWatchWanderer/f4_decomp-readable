@@ -7,7 +7,7 @@
 #include "fields/hknpUnaryBodyDebugEvent.h"
 #include "types/hknpEvent.h"
 
-// @f4 0x1418eed50
+// @f4 0x1418eed50  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:13
 namespace ns_hknpBodyActivationEvent_printCommand {
 class hknpWorld;
 struct hknpBodyActivationEvent {
@@ -33,7 +33,7 @@ void* hknpBodyActivationEvent::printCommand(hknpWorld* world, void* out)
 }
 }   // namespace ns_hknpBodyActivationEvent_printCommand
 
-// @f4 0x1418eedc0
+// @f4 0x1418eedc0  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:29
 namespace ns_hknpBodyExitedBroadPhaseEvent_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -50,7 +50,7 @@ void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t self,uint64_t world,uint
 }
 }   // namespace ns_hknpBodyExitedBroadPhaseEvent_printCommand
 
-// @f4 0x1418eedf0
+// @f4 0x1418eedf0  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:34
 class hknpWorld;
 
 struct hknpUnaryBodyEvent : public hknpEvent {
@@ -66,7 +66,7 @@ void hknpBodyBreachedExpandedAabbEvent::printCommand(hknpWorld* world, hkOstream
     out << "BodyBreachedExpandedAabbEvent id=" << id;
 }
 
-// @f4 0x1418eee20
+// @f4 0x1418eee20  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:45
 extern uint8_t str_empty_29[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -84,7 +84,7 @@ void hknpUnaryBodyDebugEvent_printCommand(int64_t self,uint64_t world,uint64_t o
   return;
 }
 
-// @f4 0x1418eee90
+// @f4 0x1418eee90  Havok/physics/physics/dynamics/world/events/hknpEvents.cpp:39
 namespace ns_hknpBinaryBodyDebugEvent_printCommand {
 extern uint8_t str_empty_29[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);

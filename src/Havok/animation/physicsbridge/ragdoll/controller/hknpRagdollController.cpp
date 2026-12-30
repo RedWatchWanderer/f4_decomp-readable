@@ -25,7 +25,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141a74c90
+// @f4 0x141a74c90  Havok/animation/physicsbridge/ragdoll/controller/hknpRagdollController.cpp:44
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpRagdollController_calcDesiredPoseWorldSpace {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -671,7 +671,7 @@ void hknpRagdollController::calcDesiredPoseWorldSpace(hkArrayBase<hkQsTransformf
 }   // namespace ns_hknpRagdollController_calcDesiredPoseWorldSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a750b0
+// @f4 0x141a750b0  Havok/animation/physicsbridge/ragdoll/controller/hknpRagdollController.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

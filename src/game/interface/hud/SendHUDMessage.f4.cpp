@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140ae1e90
+// @f4 0x140ae1e90  game/interface/hud/SendHUDMessage.cpp:460
 namespace ns_SendHUDMessage_ShowHUDMessage {
 struct OwnerData;
 
@@ -47,7 +47,7 @@ void SendHUDMessage_ShowHUDMessage(void* apcMessageA, void* apcSoundA, bool abTh
 }
 }   // namespace ns_SendHUDMessage_ShowHUDMessage
 
-// @f4 0x140ae1f10
+// @f4 0x140ae1f10  game/interface/hud/SendHUDMessage.cpp:178
 namespace ns_SendHUDMessage_ShowHUD {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -99,7 +99,7 @@ void ShowHUD()
 }
 }   // namespace ns_SendHUDMessage_ShowHUD
 
-// @f4 0x140ae1f80
+// @f4 0x140ae1f80  game/interface/hud/SendHUDMessage.cpp:168
 namespace ns_SendHUDMessage_CloseHUD {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -151,7 +151,7 @@ void CloseHUD()
 }
 }   // namespace ns_SendHUDMessage_CloseHUD
 
-// @f4 0x140ae2c10
+// @f4 0x140ae2c10  game/interface/hud/SendHUDMessage.cpp:434
 namespace ns_SendHUDMessage_ShowVATSCritAppliedAnimation {
 // BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
 class BSFixedString
@@ -214,7 +214,7 @@ void SendHUDMessage_ShowVATSCritAppliedAnimation()
 }
 }   // namespace ns_SendHUDMessage_ShowVATSCritAppliedAnimation
 
-// @f4 0x140ae2c80
+// @f4 0x140ae2c80  game/interface/hud/SendHUDMessage.cpp:442
 namespace ns_SendHUDMessage_ShowVATSCritBarFilledAnimation {
 // BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
 class BSFixedString
@@ -277,7 +277,7 @@ void SendHUDMessage_ShowVATSCritBarFilledAnimation()
 }
 }   // namespace ns_SendHUDMessage_ShowVATSCritBarFilledAnimation
 
-// @f4 0x140ae3120
+// @f4 0x140ae3120  game/interface/hud/SendHUDMessage.cpp:146
 namespace ns_GenerateHUDMessage_uint {
 // src: PC_PDB_2019 0x140ae3120
 
@@ -372,7 +372,7 @@ void GenerateHUDMessage(
 } // namespace
 }   // namespace ns_GenerateHUDMessage_uint
 
-// @f4 0x140ae3520
+// @f4 0x140ae3520  bsmenu/UIMessageQueue.h:69
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:

@@ -21,7 +21,7 @@
 #include "types/BSBound.h"
 #include "types/hknpCharacterProxyListener.h"
 
-// @f4 0x141dc4350
+// @f4 0x141dc4350  bshavok/bhkCharProxyController.cpp:1188
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate {
@@ -485,7 +485,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCo
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141dc4ae0
+// @f4 0x141dc4ae0  bshavok/bhkCharProxyController.cpp:1321
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

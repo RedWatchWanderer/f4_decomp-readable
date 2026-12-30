@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/NiFrustumPlanes.h"
 
-// @f4 0x141bab550
+// @f4 0x141bab550  gamebryo/corelibs/nimain/NiFrustumPlanes.cpp:19
 void* NiFrustumPlanes_Set_NiFrustum(void* a, void* first, void* second);
 
 struct NiCamera {

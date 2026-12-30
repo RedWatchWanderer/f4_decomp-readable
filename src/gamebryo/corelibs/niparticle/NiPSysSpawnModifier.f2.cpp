@@ -6,7 +6,7 @@
 #include <math.h>
 #include "types/NiPSysSpawnModifier.h"
 
-// @f4 0x141c790b0
+// @f4 0x141c790b0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:311
 // NiPSysSpawnModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the spawn counts, ratios, speed and direction chaos values are the same.
 
@@ -25,7 +25,7 @@ bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier*
 		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
 
-// @f4 0x141c792d0
+// @f4 0x141c792d0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:58
 namespace ns_NiPSysSpawnModifier_SpawnParticles {
 extern "C" float NiParticles_fGlobalEmissionScaleS; // NiParticles::fGlobalEmissionScaleS  // src: PDB 1.10.155
 extern "C" float BSRandom_Float0To1(); // BSRandom::Float0To1  // src: PDB 1.10.155
@@ -76,7 +76,7 @@ void NiPSysSpawnModifier::SpawnParticles(float fCurrentTime, float fSpawnTime, u
 }
 }   // namespace ns_NiPSysSpawnModifier_SpawnParticles
 
-// @f4 0x142af3ce0
+// @f4 0x142af3ce0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier;
@@ -92,7 +92,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysSpawnModifier = result;
 }
 
-// @f4 0x142af3d00
+// @f4 0x142af3d00  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

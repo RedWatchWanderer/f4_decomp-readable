@@ -8,7 +8,7 @@
 #include "types/Calendar.h"
 #include "types/TESWeather.h"
 
-// @f4 0x140658fd0
+// @f4 0x140658fd0  shared/sky/Stars.cpp:116
 namespace ns_Stars_Update {
 
 class NiRefObject {

@@ -10,7 +10,7 @@
 #include "shared/HashSlot.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417225a0
+// @f4 0x1417225a0  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:49
 namespace ns_hknpMotionCinfo_ctor {
 struct hknpMotionCinfo;
 
@@ -53,7 +53,7 @@ hknpMotionCinfo* hknpMotionCinfo_ctor(hknpMotionCinfo* apArg1)
 }
 }   // namespace ns_hknpMotionCinfo_ctor
 
-// @f4 0x1417233b0
+// @f4 0x1417233b0  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:78
 namespace ns_hknpMotionCinfo_setBoxInertia {
 
 struct hknpMotionCinfo
@@ -88,7 +88,7 @@ void hknpMotionCinfo::setBoxInertia(const hkVector4f& halfExtents, float mass)
 }
 }   // namespace ns_hknpMotionCinfo_setBoxInertia
 
-// @f4 0x141723460
+// @f4 0x141723460  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:64
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatHigh")
@@ -141,7 +141,7 @@ void hknpMotionCinfo::setOrientationAndInertiaLocal(const hkQuaternionf& bodyOri
 #pragma pop_macro("hkSse_floatHigh")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1417235c0
+// @f4 0x1417235c0  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:17
 struct Object2 {
     uint8_t unk00[0x40];
 };
@@ -226,7 +226,7 @@ useDefault:
     }
 }
 
-// @f4 0x141723910
+// @f4 0x141723910  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -254,7 +254,7 @@ HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, vo
     return slot;
 }
 
-// @f4 0x141723960
+// @f4 0x141723960  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMassElement_setSize {
 
 
@@ -405,7 +405,7 @@ struct hkMassElement
 template void hkArrayBase<hkMassElement>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkMassElement_setSize
 
-// @f4 0x141723a50
+// @f4 0x141723a50  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_setSize {
 
 

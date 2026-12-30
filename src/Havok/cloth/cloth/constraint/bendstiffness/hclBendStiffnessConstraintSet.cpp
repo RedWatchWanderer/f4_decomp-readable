@@ -10,7 +10,7 @@
 #include "types/hclClothInstance.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f7b190
+// @f4 0x141f7b190  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:35
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int flags);
 
 extern const char hclBendStiffnessConstraintSet_vftable;
@@ -44,14 +44,14 @@ ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* obj
     return object;
 }
 
-// @f4 0x141f7b1d0
+// @f4 0x141f7b1d0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:39
 unsigned char* hclBendStiffnessConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f7b1e0
+// @f4 0x141f7b1e0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:45
 class hclBendStiffnessConstraintSet;
 
 unsigned int hclBendStiffnessConstraintSet_spuElfsSupported(const hclBendStiffnessConstraintSet*)
@@ -59,7 +59,7 @@ unsigned int hclBendStiffnessConstraintSet_spuElfsSupported(const hclBendStiffne
     return 0x1u;
 }
 
-// @f4 0x141f7b1f0
+// @f4 0x141f7b1f0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:185
 namespace ns_hclBendStiffnessConstraintSet_apply {
 // src: symbol map
 class hkVector4f;
@@ -166,7 +166,7 @@ void hclBendStiffnessConstraintSet::apply(hclSimClothInstance* simClothInstance,
 }
 }   // namespace ns_hclBendStiffnessConstraintSet_apply
 
-// @f4 0x141f7b310
+// @f4 0x141f7b310  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:52
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_solveBendStiffnessBatch {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -254,7 +254,7 @@ void solveBendStiffnessBatch(int batchSize, hkVector4f* positions,
 }   // namespace ns_solveBendStiffnessBatch
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f7b4b0
+// @f4 0x141f7b4b0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSet.cpp:109
 namespace ns_solveBendStiffnessRestPoseConfigBatch {
 extern "C" const __m128 xmm_3f8000003f8000003f8000003f800000;  // Packed 1.0f.
 

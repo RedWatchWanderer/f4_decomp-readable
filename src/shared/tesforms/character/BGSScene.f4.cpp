@@ -74,7 +74,7 @@
 #include "enums/ACTOR_ACTION_TYPE.h"
 #include "enums/SCENE_ACTOR_FLAG.h"
 
-// @f4 0x14058a560
+// @f4 0x14058a560  shared/tesforms/character/BGSScene.cpp:188
 namespace ns_BGSScene_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -206,7 +206,7 @@ BGSScene::BGSScene() : pParentQuest(0), pTemplateScene(0)
 }
 }   // namespace ns_BGSScene_ctor
 
-// @f4 0x14058ce60
+// @f4 0x14058ce60  shared/tesforms/character/BGSScene.cpp:1197
 namespace ns_BGSScene_StartOrEndScene {
 // src: PC_PDB_2019 0x14058ce60
 
@@ -661,7 +661,7 @@ void BGSScene::StartOrEndScene() {
 }
 }   // namespace ns_BGSScene_StartOrEndScene
 
-// @f4 0x14058d630
+// @f4 0x14058d630  shared/tesforms/character/BGSScene.cpp:2803
 namespace ns_BGSScene_AllowFaceTarget {
 class BGSScene;
 
@@ -885,7 +885,7 @@ bool BGSScene::AllowFaceTarget(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSScene_AllowFaceTarget
 
-// @f4 0x14058d8f0
+// @f4 0x14058d8f0  shared/tesforms/character/BGSScene.cpp:2631
 namespace ns_BGSScene_EvaluateProgressionFlag {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1079,7 +1079,7 @@ void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abAct
 }
 }   // namespace ns_BGSScene_EvaluateProgressionFlag
 
-// @f4 0x14058da70
+// @f4 0x14058da70  shared/tesforms/character/BGSScene.cpp:1047
 namespace ns_BGSScene_SetSceneActive {
 class BGSScene;
 extern bool BGSScene_QPlayerDialogueScene(const BGSScene *);
@@ -1385,7 +1385,7 @@ void BGSScene::SetSceneActive(bool abFlag) {
 }
 }   // namespace ns_BGSScene_SetSceneActive
 
-// @f4 0x14058de30
+// @f4 0x14058de30  shared/tesforms/character/BGSScene.cpp:1013
 namespace ns_BGSScene_ForceSceneStart {
 class BSHandleRefObject {
 public:
@@ -1646,7 +1646,7 @@ void BGSScene::ForceSceneStart() {
 }
 }   // namespace ns_BGSScene_ForceSceneStart
 
-// @f4 0x14058e330
+// @f4 0x14058e330  shared/tesforms/character/BGSScene.cpp:2670
 namespace ns_BGSScene_RestartActiveActionForAlias {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1830,7 +1830,7 @@ void BGSScene::RestartActiveActionForAlias(unsigned int auiID)
 }
 }   // namespace ns_BGSScene_RestartActiveActionForAlias
 
-// @f4 0x14058e930
+// @f4 0x14058e930  shared/tesforms/character/BGSScene.cpp:2456
 namespace ns_BGSScene_LoadGame {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -2499,7 +2499,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSScene_LoadGame
 
-// @f4 0x14058ed90
+// @f4 0x14058ed90  shared/tesforms/character/BGSScene.cpp:2860
 namespace ns_BGSScene_SetPlayerWalkAway {
 class BGSScene;
 
@@ -2725,7 +2725,7 @@ void BGSScene::SetPlayerWalkAway(bool abFlag)
 }
 }   // namespace ns_BGSScene_SetPlayerWalkAway
 
-// @f4 0x14058fb70
+// @f4 0x14058fb70  shared/tesforms/character/BGSScene.cpp:1470
 namespace ns_BGSScene_StopAllActions {
 class Actor;
 class BGSLoadFormBuffer;
@@ -2946,7 +2946,7 @@ void BGSScene::StopAllActions()
 }
 }   // namespace ns_BGSScene_StopAllActions
 
-// @f4 0x14058fde0
+// @f4 0x14058fde0  shared/tesforms/character/BGSScene.cpp:1870
 namespace ns_BGSScene_SetCurrentActionCompleteFunctor_operator_call {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -3145,7 +3145,7 @@ BSContainer::ForEachResult BGSScene::SetCurrentActionCompleteFunctor::operator()
 }
 }   // namespace ns_BGSScene_SetCurrentActionCompleteFunctor_operator_call
 
-// @f4 0x140590080
+// @f4 0x140590080  shared/tesforms/character/BGSScene.cpp:1546
 namespace ns_BGSScene_AddorRemoveSceneOnActorsFunctor_operator_call {
 class Actor;
 class TESObjectREFR;
@@ -3353,7 +3353,7 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
 }
 }   // namespace ns_BGSScene_AddorRemoveSceneOnActorsFunctor_operator_call
 
-// @f4 0x140590810
+// @f4 0x140590810  shared/tesforms/character/BGSScene.cpp:1775
 namespace ns_BGSScene_StopAllActionsFunctor_operator_call {
 namespace BSContainer {
     enum ForEachResult {
@@ -3473,7 +3473,7 @@ BSContainer::ForEachResult BGSScene::StopAllActionsFunctor::operator()(BGSSceneA
 }
 }   // namespace ns_BGSScene_StopAllActionsFunctor_operator_call
 
-// @f4 0x140590990
+// @f4 0x140590990  shared/tesforms/character/BGSScene.cpp:2260
 namespace ns_BGSScene_CanActorsRunSceneFunctor_operator_call {
 // Checks whether the reference behind a handle may join the owner's group and
 // records the answer in the request's result flag.
@@ -3911,7 +3911,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
 }
 }   // namespace ns_BGSScene_CanActorsRunSceneFunctor_operator_call
 
-// @f4 0x140590f40
+// @f4 0x140590f40  shared/tesforms/character/BGSScene.cpp:2394
 namespace ns_BGSScene_IsDialogueWaitFunctor_operator_call {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -4066,7 +4066,7 @@ BSContainer::ForEachResult BGSScene::IsDialogueWaitFunctor::operator()(unsigned 
 }
 }   // namespace ns_BGSScene_IsDialogueWaitFunctor_operator_call
 
-// @f4 0x1405915f0
+// @f4 0x1405915f0  shared/tesforms/character/BGSScene.cpp:1735
 namespace ns_CalculateDialogueActionPlayerFOVFunctor_operator_call {
 class BGSScene;
 
@@ -4250,7 +4250,7 @@ BSContainer::ForEachResult CalculateDialogueActionPlayerFOVFunctor::operator()(B
 }
 }   // namespace ns_CalculateDialogueActionPlayerFOVFunctor_operator_call
 
-// @f4 0x1405916f0
+// @f4 0x1405916f0  shared/tesforms/character/BGSScene.cpp:1756
 namespace ns_CompleteReferenceCurrentActionFunctor_operator_call {
 class BGSScene;
 
@@ -4418,7 +4418,7 @@ BSContainer::ForEachResult CompleteReferenceCurrentActionFunctor::operator()(BGS
 }
 }   // namespace ns_CompleteReferenceCurrentActionFunctor_operator_call
 
-// @f4 0x140591900
+// @f4 0x140591900  shared/tesforms/character/BGSScene.cpp:1148
 namespace ns_GetSceneActorsInCombat {
 class BGSScene;
 
@@ -4636,7 +4636,7 @@ bool GetSceneActorsInCombat(BGSScene* apScene)
 }
 }   // namespace ns_GetSceneActorsInCombat
 
-// @f4 0x140591a40
+// @f4 0x140591a40  shared/tesforms/character/BGSScene.cpp:1169
 namespace ns_GetSceneActorsInObserveCombat {
 class BGSScene;
 class TESPackage;

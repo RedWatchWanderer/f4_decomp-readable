@@ -40,7 +40,7 @@
 #include "types/NiProperty.h"
 #include "types/NiShadeProperty.h"
 
-// @f4 0x141bb0890
+// @f4 0x141bb0890  gamebryo/corelibs/nimain/BSGeometry.cpp:244
 // src: PC_PDB_2019 0x141bb0890 (declaration types; members are read and written at byte offsets)
 
 uint8_t* NiObject_CreateSharedClone(uint8_t*, uint8_t*);
@@ -92,7 +92,7 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     ((float*)(pkDest + 0x12c))[0] = t7;
 }
 
-// @f4 0x141bb0980
+// @f4 0x141bb0980  gamebryo/corelibs/nimain/BSGeometry.cpp:350
 uint64_t NiAVObject_LoadBinary();
 uint64_t NiBound_LoadBinary(uint64_t, uint64_t);
 uint64_t NiStream_ReadLinkID(uint64_t);
@@ -119,7 +119,7 @@ uint64_t BSGeometry_LoadBinary(uint64_t self, uint64_t kStream)
     return callResult6;
 }
 
-// @f4 0x141bb09f0
+// @f4 0x141bb09f0  gamebryo/corelibs/nimain/BSGeometry.cpp:364
 namespace ns_BSGeometry_LinkObject {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -265,7 +265,7 @@ void BSGeometry::LinkObject(NiStream& kStream)
 }
 }   // namespace ns_BSGeometry_LinkObject
 
-// @f4 0x141bb0aa0
+// @f4 0x141bb0aa0  gamebryo/corelibs/nimain/BSGeometry.cpp:391
 namespace ns_BSGeometry_RegisterStreamables {
 // Registers the geometry with the stream: its base class's objects, then its skin instance, shader property and
 // effect state when present.
@@ -371,7 +371,7 @@ bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_BSGeometry_RegisterStreamables
 
-// @f4 0x141bb0b20
+// @f4 0x141bb0b20  gamebryo/corelibs/nimain/BSGeometry.cpp:416
 uint64_t NiAVObject_SaveBinary();
 uint64_t NiBound_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface141bb0b20_31 {
@@ -446,7 +446,7 @@ uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult6;
 }
 
-// @f4 0x141bb0bb0
+// @f4 0x141bb0bb0  gamebryo/corelibs/nimain/BSGeometry.cpp:430
 class BSGeometry;
 
 bool BSGeometry_IsEqual(const BSGeometry*)
@@ -454,7 +454,7 @@ bool BSGeometry_IsEqual(const BSGeometry*)
     return false;
 }
 
-// @f4 0x141bb0bc0
+// @f4 0x141bb0bc0  gamebryo/corelibs/nimain/BSGeometry.cpp:61
 namespace ns_BSGeometry_ctor {
 // src: PC_PDB_2019 0x141bb0bc0
 
@@ -563,7 +563,7 @@ BSGeometry::BSGeometry()
 }
 }   // namespace ns_BSGeometry_ctor
 
-// @f4 0x141bb0d20
+// @f4 0x141bb0d20  gamebryo/corelibs/nimain/BSGeometry.cpp:100
 // Stand-in for BSGeometry.
 struct Geometry141bb0d20 {
     char pad000[0x108];
@@ -590,7 +590,7 @@ void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* first, bool* se
     }
 }
 
-// @f4 0x141bb0d80
+// @f4 0x141bb0d80  gamebryo/corelibs/nimain/BSGeometry.cpp:119
 struct ParticleTraversal {
     char base[0x10];
     uint32_t flags;
@@ -683,7 +683,7 @@ void BSGeometry_UpdateDownwardPass(ParticleObject* object, ParticleTraversal* tr
         traversal->flags |= 0x200000;
 }
 
-// @f4 0x141bb0df0
+// @f4 0x141bb0df0  gamebryo/corelibs/nimain/BSGeometry.cpp:133
 namespace ns_BSGeometry_UpdateSelectedDownwardPass {
 // src: PC_PDB_2019 0x141bb0df0
 // Partial layouts; virtual declarations preserve the inherited slot order.
@@ -766,7 +766,7 @@ void BSGeometry::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
 }
 }   // namespace ns_BSGeometry_UpdateSelectedDownwardPass
 
-// @f4 0x141bb0e60
+// @f4 0x141bb0e60  gamebryo/corelibs/nimain/BSGeometry.cpp:148
 namespace ns_BSGeometry_UpdateRigidDownwardPass {
 // src: PC_PDB_2019 0x141bb0e60
 // Partial layouts; virtual declarations preserve the inherited slot order.
@@ -849,7 +849,7 @@ void BSGeometry::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int 
 }
 }   // namespace ns_BSGeometry_UpdateRigidDownwardPass
 
-// @f4 0x141bb0ed0
+// @f4 0x141bb0ed0  gamebryo/corelibs/nimain/BSGeometry.cpp:173
 namespace ns_BSGeometry_UpdatePropertyControllers {
 struct BSGeometry;
 class NiProperty;
@@ -988,7 +988,7 @@ void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 U
 }
 }   // namespace ns_BSGeometry_UpdatePropertyControllers
 
-// @f4 0x141bb1240
+// @f4 0x141bb1240  gamebryo/corelibs/nimain/BSGeometry.cpp:259
 namespace ns_BSGeometry_ProcessClone {
 class NiObject;
 class NiCloningProcess;
@@ -1193,7 +1193,7 @@ void BSGeometry::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSGeometry_ProcessClone
 
-// @f4 0x141bb13a0
+// @f4 0x141bb13a0  gamebryo/corelibs/nimain/BSGeometry.cpp:294
 namespace ns_BSGeometry_PostLinkObject {
 struct GeometryData;
 
@@ -1245,7 +1245,7 @@ void BSGeometry::PostLinkObject(NiStream& kStream)
 }
 }   // namespace ns_BSGeometry_PostLinkObject
 
-// @f4 0x141bb1420
+// @f4 0x141bb1420  gamebryo/corelibs/nimain/BSGeometry.cpp:166
 namespace ns_BSGeometry_UpdateTransforms {
 class BSGeometry;
 
@@ -1318,7 +1318,7 @@ void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData& arData)
 }
 }   // namespace ns_BSGeometry_UpdateTransforms
 
-// @f4 0x141bb1450
+// @f4 0x141bb1450  gamebryo/corelibs/nimain/BSGeometry.cpp:532
 uint64_t NiAVObject_UpdateWorldData();
 
 void BSGeometry_UpdateWorldData(uint64_t self)
@@ -1332,7 +1332,7 @@ void BSGeometry_UpdateWorldData(uint64_t self)
     return;
 }
 
-// @f4 0x141bb1490
+// @f4 0x141bb1490  gamebryo/corelibs/nimain/BSGeometry.cpp:513
 class BSGeometry;
 
 BSGeometry* BSGeometry_IsGeometry(BSGeometry* self)
@@ -1340,7 +1340,7 @@ BSGeometry* BSGeometry_IsGeometry(BSGeometry* self)
     return self;
 }
 
-// @f4 0x141bb14a0
+// @f4 0x141bb14a0  gamebryo/corelibs/nimain/BSGeometry.cpp:517
 class BSGeometry;
 
 int BSGeometry_IsBSCombinedTriShape(const BSGeometry*)
@@ -1348,7 +1348,7 @@ int BSGeometry_IsBSCombinedTriShape(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb14b0
+// @f4 0x141bb14b0  gamebryo/corelibs/nimain/BSGeometry.cpp:521
 class BSGeometry;
 
 int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
@@ -1356,7 +1356,7 @@ int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb14c0
+// @f4 0x141bb14c0  gamebryo/corelibs/nimain/BSGeometry.cpp:90
 namespace ns_BSGeometry_SetSkinInstance {
 
 
@@ -1420,7 +1420,7 @@ void BSGeometry::SetSkinInstance(BSSkin::Instance* apSkinInstance)
 }
 }   // namespace ns_BSGeometry_SetSkinInstance
 
-// @f4 0x141bb15e0
+// @f4 0x141bb15e0  gamebryo/corelibs/nimain/BSGeometry.cpp:442
 // The object whose two slots are updated.  src: reasoned name
 struct HandleHolder {
     char pad00[0x148];
@@ -1437,7 +1437,7 @@ void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
         self->source = *reinterpret_cast<void**>(handle);
 }
 
-// @f4 0x141bb1600
+// @f4 0x141bb1600  gamebryo/corelibs/nimain/BSGeometry.cpp:460
 // Reasoned: sets the value at 0x150 and mirrors it into the optional slot at 0x148.
 struct BSGeometry_SetVertexDesc_Object
 {
@@ -1456,7 +1456,7 @@ void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* v)
         *m = v;
 }
 
-// @f4 0x141bb1620
+// @f4 0x141bb1620  gamebryo/corelibs/nimain/BSGeometry.cpp:475
 struct Obj {
     char pad[0x148];
     void** primary;
@@ -1470,7 +1470,7 @@ void* BSGeometry_GetVertexDesc(Obj* self)
     return self->fallback;
 }
 
-// @f4 0x141bb1640
+// @f4 0x141bb1640  gamebryo/corelibs/nimain/BSGeometry.cpp:43
 namespace ns_BSGeometry_ctor_uint64 {
 // src: PC_PDB_2019 0x141bb1640 (declaration types; members are read and written at byte offsets)
 
@@ -1524,7 +1524,7 @@ uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t
 }
 }   // namespace ns_BSGeometry_ctor_uint64
 
-// @f4 0x141bb1730
+// @f4 0x141bb1730  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_unsigned_int64 {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1573,7 +1573,7 @@ void NiBinaryStreamLoad<uint64_t>(NiBinaryStream& stream, uint64_t* values, uint
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_int64
 
-// @f4 0x141bb1750
+// @f4 0x141bb1750  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_unsigned_int64 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -1596,7 +1596,7 @@ os->currentPos += result;
 }
 }   // namespace ns_NiBinaryStreamSave_unsigned_int64
 
-// @f4 0x141bb1780
+// @f4 0x141bb1780  gamebryo/corelibs/nimain/NiStream.inl:22
 // NiStreamLoadBinary_unsigned_int64: writes 8 bytes from the given buffer to the stream at +0x398 (its virtual function 5) and moves the
 // stream's position on by what was written.
 // src: reasoned (name unknown)
@@ -1740,7 +1740,7 @@ void Object::NiStreamLoadBinary_unsigned_int64(const void* a_data)
     s->position += s->Write(a_data, 8);
 }
 
-// @f4 0x141bb17b0
+// @f4 0x141bb17b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_unsigned_int64 {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1817,7 +1817,7 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bb18a0
+// @f4 0x141bb18a0  gamebryo/corelibs/nimain/BSGeometry.h:139
 class ParticleData {
 public:
     virtual void Reserved();
@@ -1845,7 +1845,7 @@ void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleDat
         previous->Destroy();
 }
 
-// @f4 0x141bb18e0
+// @f4 0x141bb18e0  gamebryo/corelibs/nimain/BSGeometry.h:98
 class BSGeometry;
 
 int BSGeometry_GetCustomIndexBuffer(const BSGeometry*)
@@ -1853,7 +1853,7 @@ int BSGeometry_GetCustomIndexBuffer(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb18f0
+// @f4 0x141bb18f0  gamebryo/corelibs/nimain/BSGeometry.h:72
 namespace ns_BSGeometry_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSGeometry_ms_RTTI;
@@ -1870,7 +1870,7 @@ const NiRTTI* BSGeometry::GetRTTI() const
 }
 }   // namespace ns_BSGeometry_GetRTTI
 
-// @f4 0x141bb1900
+// @f4 0x141bb1900  gamebryo/corelibs/nimain/BSGeometry.h:140
 class BSGeometry;
 
 int BSGeometry_GetRenderableTris(const BSGeometry*)
@@ -1878,7 +1878,7 @@ int BSGeometry_GetRenderableTris(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb1910
+// @f4 0x141bb1910  gamebryo/corelibs/nimain/BSGeometry.h:96
 class BSGeometry;
 
 int BSGeometry_GetSegmentData(const BSGeometry*)
@@ -1886,7 +1886,7 @@ int BSGeometry_GetSegmentData(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb1920
+// @f4 0x141bb1920  gamebryo/corelibs/nimain/BSGeometry.h:112
 class BSGeometry;
 
 int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
@@ -1894,7 +1894,7 @@ int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
     return 0;
 }
 
-// @f4 0x141bb1930
+// @f4 0x141bb1930  gamebryo/corelibs/nimain/NiAVObject.inl:194
 // A game object whose header carries a packed bitfield at offset 0x108.
 struct FlagHolder {
     char prefix[0x108];
@@ -1907,7 +1907,7 @@ uint64_t get_packed_flag_bit46(const FlagHolder* holder)
     return (holder->flags >> 46) & 1;
 }
 
-// @f4 0x141bb1940
+// @f4 0x141bb1940  bsshader/BSShaderProperty.h:378
 // name: set/clear bit at +0x30
 
 // src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
@@ -1921,7 +1921,7 @@ void SetFlagBit64(void* object, uint32_t bit, bool set)
     }
 }
 
-// @f4 0x141bb1960
+// @f4 0x141bb1960  gamebryo/corelibs/nimain/NiAVObject.inl:199
 uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
 {
     if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
@@ -1932,14 +1932,14 @@ uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
     return 0xffffbfffffffffffULL;
 }
 
-// @f4 0x141bb1990
+// @f4 0x141bb1990  gamebryo/corelibs/nimain/BSGeometry.h:97
 class BSGeometry;
 
 void BSGeometry_SetSegmentData(BSGeometry*)
 {
 }
 
-// @f4 0x141bb19a0
+// @f4 0x141bb19a0  gamebryo/corelibs/nimain/NiBound.inl:86
 namespace ns_NiBound_Update_BSGeometry {
 struct __declspec(align(16)) NiPoint3Temp
 {
@@ -1980,7 +1980,7 @@ void NiBound::Update(const NiBound& bound, const NiTransform& xform)
 }
 }   // namespace ns_NiBound_Update_BSGeometry
 
-// @f4 0x142aef0d0
+// @f4 0x142aef0d0  gamebryo/corelibs/nimain/BSGeometry.cpp:31
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSGeometry_ms_RTTI;

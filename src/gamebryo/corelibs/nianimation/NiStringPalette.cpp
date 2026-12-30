@@ -8,7 +8,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c463f0
+// @f4 0x141c463f0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:51
 struct NiBinaryStream;
 struct NiStringPalette;
 
@@ -62,7 +62,7 @@ void NiStringPalette::LoadBinary(NiStream& stream)
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
 }
 
-// @f4 0x141c464a0
+// @f4 0x141c464a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:64
 void NiObject_LinkObject();
 
 void NiStringPalette_LinkObject(void)
@@ -71,7 +71,7 @@ void NiStringPalette_LinkObject(void)
     return;
 }
 
-// @f4 0x141c464b0
+// @f4 0x141c464b0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:30
 void NiObject_RegisterStreamables();
 
 void NiStringPalette_RegisterStreamables(void)
@@ -80,7 +80,7 @@ void NiStringPalette_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c464c0
+// @f4 0x141c464c0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:35
 namespace ns_NiStringPalette_SaveBinary {
 // src: PC_PDB_2019 0x141c464c0
 
@@ -139,7 +139,7 @@ void NiStringPalette::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiStringPalette_SaveBinary
 
-// @f4 0x141c46570
+// @f4 0x141c46570  gamebryo/corelibs/nianimation/NiStringPalette.cpp:69
 namespace ns_NiStringPalette_IsEqual {
 // src: PC_PDB_2019 0x141c46570
 // NiStringPalette equality: the palette data matches when the object base state,
@@ -176,7 +176,7 @@ bool NiStringPalette::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiStringPalette_IsEqual
 
-// @f4 0x141c465e0
+// @f4 0x141c465e0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
 namespace ns_NiStringPalette_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -227,7 +227,7 @@ NiStringPalette* NiStringPalette_CreateObject()
 }
 }   // namespace ns_NiStringPalette_CreateObject
 
-// @f4 0x141c466a0
+// @f4 0x141c466a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiStringPalette_CreateObject();
 
@@ -237,7 +237,7 @@ void CreateNS_NiStringPalette_Create(void)
     return;
 }
 
-// @f4 0x141c466b0
+// @f4 0x141c466b0  gamebryo/corelibs/nianimation/NiStringPalette.inl:18
 namespace ns_NiStringPalette_ctor {
 struct NiStringPalette
 {
@@ -259,7 +259,7 @@ NiStringPalette* NiStringPalette_ctor(NiStringPalette* apThis)
 }
 }   // namespace ns_NiStringPalette_ctor
 
-// @f4 0x141c466e0
+// @f4 0x141c466e0  gamebryo/corelibs/nianimation/NiStringPalette.inl:32
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiStringPalette_vftable[];
@@ -315,7 +315,7 @@ void* NiStringPalette_scalar_deleting_dtor(NiStringPalette* apArg1, int apArg2)
 }
 }   // namespace ns_NiStringPalette_scalar_deleting_dtor
 
-// @f4 0x141c467a0
+// @f4 0x141c467a0  gamebryo/corelibs/nianimation/NiStringPalette.h:27
 namespace ns_NiStringPalette_GetRTTI {
 extern const NiRTTI NiStringPalette_ms_RTTI;
 
@@ -331,7 +331,7 @@ const NiRTTI* NiStringPalette::GetRTTI() const
 }
 }   // namespace ns_NiStringPalette_GetRTTI
 
-// @f4 0x142af1cf0
+// @f4 0x142af1cf0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiStringPalette_ms_RTTI;

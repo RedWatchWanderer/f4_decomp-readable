@@ -15,7 +15,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x140cc4510
+// @f4 0x140cc4510  game/misc/RadioManager.cpp:1022
 namespace ns_AddDetectedTransmitter {
 class BSHandleRefObject {
 public:
@@ -422,7 +422,7 @@ void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
 }
 }   // namespace ns_AddDetectedTransmitter
 
-// @f4 0x140cc60a0
+// @f4 0x140cc60a0  game/misc/RadioManager.cpp:1059
 namespace ns_RemoveDetectedTransmitter {
 // src: PC_PDB_2019 0x140cc60a0
 
@@ -607,7 +607,7 @@ void RemoveDetectedTransmitter(const TransmitterData& arTransData)
 }
 }   // namespace ns_RemoveDetectedTransmitter
 
-// @f4 0x140cc6e50
+// @f4 0x140cc6e50  game/misc/RadioManager.cpp:1580
 namespace ns_RadioManager_lambda_a8e809a9_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -810,7 +810,7 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
 }
 }   // namespace ns_RadioManager_lambda_a8e809a9_operator_call
 
-// @f4 0x140cc8090
+// @f4 0x140cc8090  game/misc/RadioManager.cpp:2299
 namespace ns_RadioManager_lambda_298336ac_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1025,7 +1025,7 @@ BSContainer::ForEachResult lambda_298336ac02bbcee4c6be3e113868cced::operator()(
 }
 }   // namespace ns_RadioManager_lambda_298336ac_operator_call
 
-// @f4 0x140cc87b0
+// @f4 0x140cc87b0  game/misc/RadioManager.cpp:2558
 namespace ns_RadioManager_lambda_a6ab018d_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -1200,7 +1200,7 @@ BSContainer::ForEachResult FindTransmitterNameLambda::operator()(BSPointerHandle
 }
 }   // namespace ns_RadioManager_lambda_a6ab018d_operator_call
 
-// @f4 0x140cc8c50
+// @f4 0x140cc8c50  game/misc/RadioManager.cpp:451
 namespace ns_RadioManager_lambda_b575ef25_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -1408,7 +1408,7 @@ BSContainer::ForEachResult VisitTransmittersOnFrequencyLambda::operator()(BSPoin
 }
 }   // namespace ns_RadioManager_lambda_b575ef25_operator_call
 
-// @f4 0x140ccc2d0
+// @f4 0x140ccc2d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     float key;

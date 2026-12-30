@@ -16,7 +16,7 @@
 #include "types/DebugText.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x14211a970
+// @f4 0x14211a970  bsmenu/DebugText.cpp:89
 namespace ns_DebugText_Instance {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -60,7 +60,7 @@ unsigned __int64 DebugText_Instance(bool abCreate)
 }
 }   // namespace ns_DebugText_Instance
 
-// @f4 0x14211aa30
+// @f4 0x14211aa30  bsmenu/DebugText.cpp:108
 
 class DispatchInterface_18 {
 public:
@@ -82,7 +82,7 @@ void DebugText::Free()
 }
 
 
-// @f4 0x14211aaa0
+// @f4 0x14211aaa0  bsmenu/DebugText.cpp:183
 namespace ns_DebugText_ResetDebugMenu {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -136,7 +136,7 @@ void DebugText::ResetDebugMenu()
 }
 }   // namespace ns_DebugText_ResetDebugMenu
 
-// @f4 0x14211ab40
+// @f4 0x14211ab40  bsmenu/DebugText.cpp:194
 namespace ns_DebugText_GetDebugTextFontHeight {
 // A refcounted object looked up once.
 struct Object;
@@ -174,7 +174,7 @@ extern "C" float DebugText_GetDebugTextFontHeight()
 }
 }   // namespace ns_DebugText_GetDebugTextFontHeight
 
-// @f4 0x14211abc0
+// @f4 0x14211abc0  bsmenu/DebugText.cpp:338
 namespace ns_DebugText_Reset {
 extern char DebugText_bFullHelp;
 extern int iDebugTextTopBottomOffset_uValue_str;
@@ -209,7 +209,7 @@ void DebugText::Reset()
 }
 }   // namespace ns_DebugText_Reset
 
-// @f4 0x14211ac70
+// @f4 0x14211ac70  bsmenu/DebugText.cpp:373
 // Reasoned: adds count times the unit (0x40) to total i (0x44).
 struct DebugText_SkipLine_Object
 {
@@ -225,7 +225,7 @@ void DebugText_SkipLine_Object::DebugText_SkipLine(int32_t index, int32_t count)
     totals[index] += unit * count;
 }
 
-// @f4 0x14211ac90
+// @f4 0x14211ac90  bsmenu/DebugText.cpp:386
 struct Log
 {
     virtual void unk00();
@@ -244,7 +244,7 @@ void DebugText_PrintX(Log* log, void* channel, const char* format, ...)
     log->Print(channel, 0, 1, format, args, NULL);
 }
 
-// @f4 0x14211acd0
+// @f4 0x14211acd0  bsmenu/DebugText.cpp:406
 struct DebugText_PrintX_DEBUGTEXT_LOCATION_object
 {
     virtual void unknown000();
@@ -260,7 +260,7 @@ void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_obj
     object->unknown028(first, second, third, fourth, &source, 0);
 }
 
-// @f4 0x14211ad10
+// @f4 0x14211ad10  bsmenu/DebugText.cpp:426
 namespace ns_DebugText_VAPrintX {
 class NiColorA;
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t count, const char* format, va_list arguments);
@@ -291,7 +291,7 @@ void DebugText::VAPrintX(int32_t aiX, int32_t aeLocation, uint32_t aeJustify,
 }
 }   // namespace ns_DebugText_VAPrintX
 
-// @f4 0x14211adc0
+// @f4 0x14211adc0  bsmenu/DebugText.cpp:446
 namespace ns_DebugText_PrintLine {
 class DebugText
 {
@@ -315,7 +315,7 @@ void DebugText::DebugText_PrintLine(void* aeLocation, void* aeJustify, uint64_t 
 }
 }   // namespace ns_DebugText_PrintLine
 
-// @f4 0x14211adf0
+// @f4 0x14211adf0  bsmenu/DebugText.cpp:463
 namespace ns_DebugText_VAPrintLine {
 class NiColorA;
 // src: the C runtime (msvcr110), declared here without the deprecation the CRT header attaches
@@ -344,7 +344,7 @@ uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJusti
 }
 }   // namespace ns_DebugText_VAPrintLine
 
-// @f4 0x14211aea0
+// @f4 0x14211aea0  bsmenu/DebugText.cpp:475
 namespace ns_DebugText_PrintXC {
 class DebugText {
 public:
@@ -365,7 +365,7 @@ void DebugText_PrintXC(DebugText* object, void* aiX, void* aColor, const char* a
 }
 }   // namespace ns_DebugText_PrintXC
 
-// @f4 0x14211aee0
+// @f4 0x14211aee0  bsmenu/DebugText.cpp:485
 struct Callback
 {
     virtual void unknown000();
@@ -381,7 +381,7 @@ void DebugText_PrintXC_DEBUGTEXT_LOCATION(Callback* object, uint64_t firstValue,
     object->unknown028(firstValue, thirdValue, fourthValue, fifthValue, &contextValue, secondValue);
 }
 
-// @f4 0x14211af20
+// @f4 0x14211af20  bsmenu/DebugText.cpp:495
 namespace ns_DebugText_PrintLineC {
 // The debug text object's vtable: slot 7 is the variadic formatter.
 // src: RTTI (DebugText)
@@ -414,7 +414,7 @@ void DebugText_PrintLineC(DebugText* self, int64_t aColor, int aeLocation, int a
 }
 }   // namespace ns_DebugText_PrintLineC
 
-// @f4 0x14211af60
+// @f4 0x14211af60  bsmenu/DebugText.cpp:510
 namespace ns_DebugText_GetCurrentLine {
 struct DebugText
 {
@@ -431,7 +431,7 @@ uint32_t DebugText::DebugText_GetCurrentLine(int32_t aeLocation) const
 }
 }   // namespace ns_DebugText_GetCurrentLine
 
-// @f4 0x14211af70
+// @f4 0x14211af70  bsmenu/DebugText.cpp:517
 
 // Returns the 32-bit field at offset 0x40.
 uint32_t DebugText_GetLineHeight(const DebugText* object)
@@ -439,7 +439,7 @@ uint32_t DebugText_GetLineHeight(const DebugText* object)
     return object->iFontHeight;
 }
 
-// @f4 0x14211af80
+// @f4 0x14211af80  bsmenu/DebugText.cpp:527
 namespace ns_DebugText_GetText {
 // src: PC_PDB_2019 0x14211af80
 struct DebugText
@@ -462,7 +462,7 @@ const char* DebugText::GetText(int32_t aeLocation, int aeJustify, int32_t aiLine
 }
 }   // namespace ns_DebugText_GetText
 
-// @f4 0x14211bb10
+// @f4 0x14211bb10  bsmenu/DebugText.cpp:267
 namespace ns_DebugText_SetColor {
 class NiColorA {
 public:
@@ -554,7 +554,7 @@ void DebugText::SetColor(DebugTextData& text, const NiColorA* apColor)
 }
 }   // namespace ns_DebugText_SetColor
 
-// @f4 0x14211bc20
+// @f4 0x14211bc20  bsmenu/DebugText.cpp:825
 extern "C" void DebugText_ClearFloatingText_NiNode(void* self, uint32_t value);
 
 struct Cls {
@@ -578,7 +578,7 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
     DebugText_ClearFloatingText_NiNode(result, value);
 }
 
-// @f4 0x14211bc70
+// @f4 0x14211bc70  bsmenu/DebugText.cpp:844
 namespace ns_DebugText_ClearFloatingText_NiNode {
 // src: PC_PDB_2019 0x14211bc70
 
@@ -689,7 +689,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
 }
 }   // namespace ns_DebugText_ClearFloatingText_NiNode
 
-// @f4 0x14211bd90
+// @f4 0x14211bd90  bsmenu/DebugText.cpp:805
 class DebugText_AddFloatingText_Object
 {
 public:
@@ -707,7 +707,7 @@ bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* object)
     return false;
 }
 
-// @f4 0x14211bdc0
+// @f4 0x14211bdc0  bsmenu/DebugText.cpp:882
 namespace ns_DebugText_GetFloatingText {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -831,7 +831,7 @@ DebugTextExtraData* DebugText_GetFloatingText(NiNode* apTarget, const void* sear
 }
 }   // namespace ns_DebugText_GetFloatingText
 
-// @f4 0x14211c260
+// @f4 0x14211c260  bscore/BSTArray.h:700
 struct Item;
 struct Context;
 
@@ -861,7 +861,7 @@ uint32_t BSTArray_ForEach_DebugText(ItemArray* items, Context* context)
     return result;
 }
 
-// @f4 0x14211c2d0
+// @f4 0x14211c2d0  bscore/BSTArray.inl:43
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -881,7 +881,7 @@ RecordArray* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_ctor(RecordArra
     return self;
 }
 
-// @f4 0x14211c340
+// @f4 0x14211c340  Scaleform/src/render/Render_Color.h:163
 // Scaleform_Render_Color_ctor: returns its first register argument unchanged.
 uint64_t Scaleform_Render_Color_ctor(uint64_t value)
 {
@@ -921,7 +921,7 @@ PropertyRecordStorage* CopyPropertyRecordStorage(
     return destination;
 }
 
-// @f4 0x14211c500
+// @f4 0x14211c500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor {
 struct DebugText_sPrintData;  // DebugText::sPrintData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1023,7 +1023,7 @@ void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
 }
 }   // namespace ns_IDebugText_scalar_deleting_dtor
 
-// @f4 0x14211c830
+// @f4 0x14211c830  bscore/BSTArray.inl:584
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -1046,7 +1046,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrin
 }
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add
 
-// @f4 0x14211c890
+// @f4 0x14211c890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized {
 struct DebugText_sPrintData;  // DebugText::sPrintData
 
@@ -1064,7 +1064,7 @@ uint32_t DebugText_sPrintDataPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14211c8d0
+// @f4 0x14211c8d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear {
 struct DebugText_sPrintData;  // DebugText::sPrintData
 
@@ -1085,7 +1085,7 @@ void DebugText_sPrintDataPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14211c900
+// @f4 0x14211c900  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1102,7 +1102,7 @@ void DFALL_NiTListItem_DebugTextData_Deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x14211c940
+// @f4 0x14211c940  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_DebugTextData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1126,7 +1126,7 @@ extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_T
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_DebugTextData
 
-// @f4 0x14211ca00
+// @f4 0x14211ca00  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_DebugTextData_DebugTextData_Remove {
 struct DebugTextData;
 
@@ -1182,7 +1182,7 @@ DebugTextData* DebugTextList::Remove(DebugTextData* const& element)
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_DebugTextData_DebugTextData_Remove
 
-// @f4 0x14211ca50
+// @f4 0x14211ca50  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_DebugTextData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1218,7 +1218,7 @@ void NiTPointerListBase_RemoveAll_DebugTextData(List* list)
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_DebugTextData
 
-// @f4 0x14211cad0
+// @f4 0x14211cad0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_DFALL {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1258,7 +1258,7 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(List* self)
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_DFALL
 
-// @f4 0x14211cb50
+// @f4 0x14211cb50  gamebryo/corelibs/nimain/nitpointerlistbase.inl:148
 namespace ns_NiTPointerListBase_RemovePos_DFALL {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1319,7 +1319,7 @@ void* List::NiTPointerListBase_RemovePos_DFALL(Node** kPos)
 }
 }   // namespace ns_NiTPointerListBase_RemovePos_DFALL
 
-// @f4 0x14211cc10
+// @f4 0x14211cc10  gamebryo/corelibs/nimain/nitpointerlistbase.inl:124
 namespace ns_NiTPointerListBase_RemoveTail_DFALL {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1359,14 +1359,14 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(List* self)
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
-// @f4 0x14211ccc0
+// @f4 0x14211ccc0  bsmenu/DebugText.h:104
 // src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
 void SetIndexedDword(unsigned int* values, int index, unsigned int value)
 {
     values[static_cast<__int64>(index) + 17] = value;
 }
 
-// @f4 0x14211ccd0
+// @f4 0x14211ccd0  Scaleform/src/render/Render_Color.h:493
 namespace ns_Scaleform_Render_Color_SetRGBAFloat {
 struct Color;
 
@@ -1388,7 +1388,7 @@ void Color::SetRGBAFloat(float r, float g, float b, float a)
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBAFloat
 
-// @f4 0x14211cd10
+// @f4 0x14211cd10  Scaleform/src/render/Render_Color.h:499
 namespace ns_Scaleform_Render_Color_SetRGBFloat {
 struct Color;
 
@@ -1408,14 +1408,14 @@ void Color::SetRGBFloat(float r, float g, float b)
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 
-// @f4 0x14211cd40
+// @f4 0x14211cd40  Scaleform/src/render/render_types2d.h:422
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
     dest[1] = src[1];
 }
 
-// @f4 0x14211cd50
+// @f4 0x14211cd50  bscore/BSTArray.inl:286
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1434,7 +1434,7 @@ void* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin(Source* self, vo
     return out;
 }
 
-// @f4 0x14211cd70
+// @f4 0x14211cd70  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -1449,7 +1449,7 @@ extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(Sou
     return dest;
 }
 
-// @f4 0x142b15ba0
+// @f4 0x142b15ba0  bsmain/Setting.h:345
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1463,7 +1463,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142b15bf0
+// @f4 0x142b15bf0  bsmenu/DebugText.cpp:53
 namespace ns_init_DebugTextExtraData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -1478,7 +1478,7 @@ void init_DebugTextExtraData_ms_RTTI()
 }
 }   // namespace ns_init_DebugTextExtraData_ms_RTTI
 
-// @f4 0x142b15d20
+// @f4 0x142b15d20  bsmenu/DebugText.cpp:79
 namespace ns_init_pDebugTextList {
 extern unsigned char pDebugTextList[];
 void DebugTextData_ctor(void*);

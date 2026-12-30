@@ -14,7 +14,7 @@
 #include "shared/HandleManager.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
 
-// @f4 0x140ad9b30
+// @f4 0x140ad9b30  game/interface/hud/HUDTargetHealthModel.cpp:84
 #pragma push_macro("DEFER")
 namespace ns_HUDTargetHealthModel_UpdateHUDModel {
 class HUDTargetHealthModel;
@@ -564,7 +564,7 @@ void HUDTargetHealthModel::UpdateHUDModel()
 }   // namespace ns_HUDTargetHealthModel_UpdateHUDModel
 #pragma pop_macro("DEFER")
 
-// @f4 0x140adac60
+// @f4 0x140adac60  game/interface/hud/HUDTargetHealthModel.cpp:129
 namespace ns_HUDTargetHealthModel_lambda_ba986178_operator_call {
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
 {
@@ -653,7 +653,7 @@ NiPointer<TESObjectREFR> Closure::HUDTargetHealthModel_lambda_ba986178_operator_
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ba986178_operator_call
 
-// @f4 0x140ade770
+// @f4 0x140ade770  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ab606b13_operator_call {
 // src: PC_PDB_2019 0x140ade770
 
@@ -732,7 +732,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ab606b13_operator_call
 
-// @f4 0x140ade860
+// @f4 0x140ade860  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b43d9181_operator_call {
 // src: PC_PDB_2019 0x140ade860
 
@@ -811,7 +811,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_b43d9181_operator_call
 
-// @f4 0x140aded30
+// @f4 0x140aded30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_c5b5acc7_operator_call {
 // src: PC_PDB_2019 0x140aded30
 
@@ -890,7 +890,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_c5b5acc7_operator_call
 
-// @f4 0x140adeec0
+// @f4 0x140adeec0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_d2ce6ae4_operator_call {
 // src: PC_PDB_2019 0x140adeec0
 
@@ -969,14 +969,14 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_d2ce6ae4_operator_call
 
-// @f4 0x142a81c20
+// @f4 0x142a81c20  game/interface/hud/HUDTargetHealthModel.cpp:36
 namespace ns_init_iEnemyHealthDisplayAngle {
 // src: PC_PDB_2019 0x142a81c20: iEnemyHealthDisplayAngle. One definition, two functions: its dynamic initializer 0x142a81c20 and its atexit
 // destructor 0x142bcb3c0.
 SettingT<GameSettingCollection> iEnemyHealthDisplayAngle("iEnemyHealthDisplayAngle:Interface", 90);
 }   // namespace ns_init_iEnemyHealthDisplayAngle
 
-// @f4 0x142a81c80
+// @f4 0x142a81c80  game/interface/hud/HUDTargetHealthModel.cpp:37
 namespace ns_init_iEnemyHealthDisplayTime {
 // src: PC_PDB_2019 0x142a81c80: iEnemyHealthDisplayTime. One definition, two functions: its dynamic initializer 0x142a81c80 and its atexit
 // destructor 0x142bcb400.

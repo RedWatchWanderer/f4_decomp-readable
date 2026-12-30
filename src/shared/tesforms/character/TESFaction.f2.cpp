@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/character/TESFaction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1405a5510
+// @f4 0x1405a5510  shared/tesforms/character/TESFaction.cpp:954
 // Object whose refresh request is stored as a single bit in its flag word.
 struct TESFaction {
     virtual void v00();
@@ -63,7 +63,7 @@ bool TESFaction::GetPCAnEnemy()
     return pending;
 }
 
-// @f4 0x1405a60f0
+// @f4 0x1405a60f0  shared/tesforms/character/TESFaction.cpp:553
 namespace ns_TESFaction_IsPlayerResistingArrest {
 // An object with a timeout stamp at +0xf8; the stamp holds either a recent
 // time value or the negative sentinel.  src: reasoned name

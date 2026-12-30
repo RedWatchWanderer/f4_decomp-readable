@@ -3,7 +3,7 @@
 #include <new>
 #include "shared/TableType.h"
 
-// @f4 0x1422e1f50
+// @f4 0x1422e1f50  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Movie {
 extern void Scaleform_RefCountImpl_Release(void* p);
 
@@ -78,7 +78,7 @@ void HashSetBase::RemoveAlt(void* const& key) {
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Movie
 
-// @f4 0x1422e2080
+// @f4 0x1422e2080  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager {
 namespace Scaleform {
 
@@ -343,7 +343,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager
 
-// @f4 0x1422e2200
+// @f4 0x1422e2200  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager_2 {
 namespace Scaleform {
 
@@ -608,7 +608,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_Movie_GFx_IMEManager_2
 
-// @f4 0x1422e26e0
+// @f4 0x1422e26e0  Scaleform/gfx/ime/GFx_IMEManager.cpp:10
 namespace ns_Scaleform_GFx_IMEManagerBase_ctor {
 // Scaleform::GFx::IMEManagerBase vftable
 extern const void* const Scaleform_GFx_IMEManagerBase_vftable[];
@@ -754,7 +754,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ctor
 
-// @f4 0x1422e3c60
+// @f4 0x1422e3c60  Scaleform/gfx/ime/GFx_IMEManager.cpp:38
 namespace ns_Scaleform_GFx_IMEManagerBase_StartComposition {
 // src: Scaleform GFx 4.3.28, Src/GFx/IME/GFx_IMEManager.cpp, IMEManagerBase::StartComposition
 // src: PC_PDB_2019 0x1422e3c60

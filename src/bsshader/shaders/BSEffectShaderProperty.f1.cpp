@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1427cb5a0
+// @f4 0x1427cb5a0  bsshader/shaders/BSEffectShaderProperty.cpp:408
 // src: PC_PDB_2019 0x1427cb5a0
 
 class BSFixedString

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141f42c70
+// @f4 0x141f42c70  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:46
 namespace ns_hkbAlignBoneModifier_modify {
 // src: PC_PDB_2019 0x141f42c70
 

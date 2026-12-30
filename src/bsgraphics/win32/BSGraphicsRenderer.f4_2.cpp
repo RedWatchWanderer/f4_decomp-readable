@@ -1,7 +1,7 @@
 // Functions of bsgraphics/win32/BSGraphicsRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141d09960
+// @f4 0x141d09960  bsgraphics/win32/BSGraphicsRenderer.cpp:8945
 // src: PC_PDB_2019 0x141d09960 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

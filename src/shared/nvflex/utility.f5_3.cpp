@@ -11,7 +11,7 @@
 #include "types/hkRefCountedProperties.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
-// @f4 0x14027a760
+// @f4 0x14027a760  shared/nvflex/utility.cpp:1523
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

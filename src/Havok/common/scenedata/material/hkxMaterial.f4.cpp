@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkxAttributeHolder.h"
 
-// @f4 0x141ab5ae0
+// @f4 0x141ab5ae0  Havok/common/scenedata/material/hkxMaterial.cpp:13
 namespace ns_hkxMaterial_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -83,7 +83,7 @@ hkxMaterial::~hkxMaterial() {
 }
 }   // namespace ns_hkxMaterial_dtor
 
-// @f4 0x141ab5d20
+// @f4 0x141ab5d20  Havok/common/scenedata/material/hkxMaterial.cpp:30
 class hkxMaterial {
 public:
   enum TextureType { Unknown };
@@ -117,7 +117,7 @@ void hkxMaterial::sortTextureStageOrder() {
   }
 }
 
-// @f4 0x141ab6390
+// @f4 0x141ab6390  Havok/common/base/algorithm/sort/hkSort.inl:76
 namespace ns_hkAlgorithm_insertionSort_hkxMaterial_TextureStage_texStageLessFn {
 class hkxMaterial {
 public:

@@ -6,7 +6,7 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141aab1e0
+// @f4 0x141aab1e0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:69
 extern unsigned char hkMemoryMeshBodyClass[];
 
 void* hkMemoryMeshBody_staticClass()
@@ -14,7 +14,7 @@ void* hkMemoryMeshBody_staticClass()
     return hkMemoryMeshBodyClass;
 }
 
-// @f4 0x141aab1f0
+// @f4 0x141aab1f0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:76
 void hkMemoryMeshBody_ctor(void* object);
 
 void finishLoadedObjecthkMemoryMeshBody(void* object)
@@ -23,7 +23,7 @@ void finishLoadedObjecthkMemoryMeshBody(void* object)
         hkMemoryMeshBody_ctor(object);
 }
 
-// @f4 0x141aab210
+// @f4 0x141aab210  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:82
 namespace ns_cleanupLoadedObjecthkMemoryMeshBody {
 struct hkMemoryMeshBody;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthkMemoryMeshBody(hkMemoryMeshBody* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshBody
 
-// @f4 0x141aab220
+// @f4 0x141aab220  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:86
 namespace ns_getVtablehkMemoryMeshBody {
 // src: REASONED 0x141aab220
 //
@@ -70,7 +70,7 @@ void* getVtablehkMemoryMeshBody()
 }
 }   // namespace ns_getVtablehkMemoryMeshBody
 
-// @f4 0x142aea440
+// @f4 0x142aea440  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:66
 extern unsigned char hkMemoryMeshBody_Members[];
 extern unsigned char hkMemoryMeshBodyClass[];
 extern unsigned char hkMeshBodyClass[];
@@ -82,7 +82,7 @@ void init_hkMemoryMeshBodyClass()
     hkClass_ctor(hkMemoryMeshBodyClass, "hkMemoryMeshBody", hkMeshBodyClass, 128, 0, 0, 0, 0, hkMemoryMeshBody_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142aea4b0
+// @f4 0x142aea4b0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshBodyReflection.cpp:108
 extern const char* hkMemoryMeshBodyTypeInfo;
 extern const char* hkMemoryMeshBodyTypeInfo_m_scopedName;
 extern void* hkMemoryMeshBodyTypeInfo_m_finishLoadedObjectFunction;

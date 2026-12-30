@@ -45,7 +45,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "enums/COMBAT_STANCE.h"
 
-// @f4 0x14118b1d0
+// @f4 0x14118b1d0  game/ai/combat/CombatBehaviorRangedMovement.cpp:169
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];
@@ -229,7 +229,7 @@ void CombatBehaviorContextRangedMovement::Enter()
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_Enter
 
-// @f4 0x14118c030
+// @f4 0x14118c030  game/ai/combat/CombatBehaviorRangedMovement.cpp:356
 namespace ns_CombatBehaviorCrouch_Enter {
 class HandleManager;
 
@@ -789,7 +789,7 @@ void CombatBehaviorCrouch::Enter()
 }
 }   // namespace ns_CombatBehaviorCrouch_Enter
 
-// @f4 0x14118c740
+// @f4 0x14118c740  game/ai/combat/CombatBehaviorRangedMovement.cpp:498
 namespace ns_CombatBehaviorMaintainOptimalRange_Update {
 // src: PC_PDB_2019 0x14118c740
 // CombatBehaviorMaintainOptimalRange::Update
@@ -1444,7 +1444,7 @@ release:
 }
 }   // namespace ns_CombatBehaviorMaintainOptimalRange_Update
 
-// @f4 0x14118f070
+// @f4 0x14118f070  game/ai/combat/CombatBehaviorRangedMovement.cpp:110
 namespace ns_CombatBehaviorTreeRangedMovement_Initialize {
 // CombatBehaviorTreeRangedMovement, virtual function slot 0: builds the ranged movement behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -1751,7 +1751,7 @@ void CombatBehaviorTreeRangedMovement_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeRangedMovement_Initialize
 
-// @f4 0x141190810
+// @f4 0x141190810  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement {
 struct BSFixedString {
     const char* data;
@@ -1783,7 +1783,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedM
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextRangedMovement
 
-// @f4 0x141190ab0
+// @f4 0x141190ab0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget {
 struct BSFixedString
 {
@@ -1843,7 +1843,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget
 
-// @f4 0x141194180
+// @f4 0x141194180  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextRangedMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1980,7 +1980,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::E
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411951a0
+// @f4 0x1411951a0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextRangedMovement {
 
 
@@ -2094,7 +2094,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::L
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195320
+// @f4 0x141195320  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 struct CombatBehaviorStack;
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, uint32_t size);

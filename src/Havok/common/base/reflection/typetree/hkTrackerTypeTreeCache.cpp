@@ -14,7 +14,7 @@
 #include "types/hkFreeList.h"
 #include "types/hkTrackerTypeTreeNode.h"
 
-// @f4 0x141abc570
+// @f4 0x141abc570  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:25
 namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree {
 struct LookupTable
 {
@@ -47,7 +47,7 @@ uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(LookupTable* self, uint8_t
 }
 }   // namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree
 
-// @f4 0x141abc620
+// @f4 0x141abc620  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:46
 namespace ns_hkTrackerTypeTreeCache_setTypeExpressionTree {
 struct hkTrackerTypeTreeCache;
 
@@ -66,7 +66,7 @@ void hkTrackerTypeTreeCache::setTypeExpressionTree()
 }
 }   // namespace ns_hkTrackerTypeTreeCache_setTypeExpressionTree
 
-// @f4 0x141abc640
+// @f4 0x141abc640  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:52
 namespace ns_hkTrackerTypeTreeCache_newNode {
 // src: PC_PDB_2019 0x141abc640
 
@@ -127,7 +127,7 @@ hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNode(hkTrackerTypeTreeNode::Ty
 }
 }   // namespace ns_hkTrackerTypeTreeCache_newNode
 
-// @f4 0x141abc7a0
+// @f4 0x141abc7a0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:70
 namespace ns_hkTrackerTypeTreeCache_newNamedNode_char {
 struct hkBool
 {
@@ -234,7 +234,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNamedNode(hkTrackerTypeT
 }
 }   // namespace ns_hkTrackerTypeTreeCache_newNamedNode_char
 
-// @f4 0x141abc8a0
+// @f4 0x141abc8a0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:108
 struct hkTrackerTypeTreeCache;
 
 struct hkTrackerTypeTreeCache
@@ -251,7 +251,7 @@ void hkTrackerTypeTreeCache::getNamedNode(void* apArg2)
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m140, apArg2, 0);
 }
 
-// @f4 0x141abc8c0
+// @f4 0x141abc8c0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:113
 namespace ns_hkTrackerTypeTreeCache_newText {
 // Havok 2014.1 hkCachedHashMap.h
 template <typename Operations, typename Allocator>
@@ -387,7 +387,7 @@ const char* hkTrackerTypeTreeCache::newText(const char* text)
 }
 }   // namespace ns_hkTrackerTypeTreeCache_newText
 
-// @f4 0x141abc9b0
+// @f4 0x141abc9b0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:127
 namespace ns_hkTrackerTypeTreeCache_clear {
 struct hkTrackerTypeTreeCache;
 
@@ -417,7 +417,7 @@ void hkTrackerTypeTreeCache::clear()
 }
 }   // namespace ns_hkTrackerTypeTreeCache_clear
 
-// @f4 0x141abca00
+// @f4 0x141abca00  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:14
 namespace ns_hkTrackerTypeTreeCache_ctor {
 // src: PC_PDB_2019 0x141abca00
 // hkTrackerTypeTreeCache::hkTrackerTypeTreeCache
@@ -469,7 +469,7 @@ hkTrackerTypeTreeCache::hkTrackerTypeTreeCache()
 }
 }   // namespace ns_hkTrackerTypeTreeCache_ctor
 
-// @f4 0x141abcae0
+// @f4 0x141abcae0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abcae0
 
@@ -524,7 +524,7 @@ void* hkTrackerTypeTreeCache_dtor(hkTrackerTypeTreeCache* apArg1)
 }
 }   // namespace ns_hkTrackerTypeTreeCache_dtor
 
-// @f4 0x141abcb80
+// @f4 0x141abcb80  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -602,7 +602,7 @@ void* hkTrackerTypeTreeCache_scalar_deleting_dtor(hkTrackerTypeTreeCache* apArg1
 }
 }   // namespace ns_hkTrackerTypeTreeCache_scalar_deleting_dtor
 
-// @f4 0x141abcce0
+// @f4 0x141abcce0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)

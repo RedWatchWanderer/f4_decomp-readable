@@ -23,7 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14030c560
+// @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -40,7 +40,7 @@ PairB220* TESAmmo_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _P
 }
 }   // namespace ns_TESAmmo_lambda_3763db3e_ctor
 
-// @f4 0x14030c580
+// @f4 0x14030c580  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -64,7 +64,7 @@ bool HolderStub::TESAmmo_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14030c5c0
+// @f4 0x14030c5c0  bsmain/Setting.h:704
 namespace ns_TESAmmo_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -81,7 +81,7 @@ PairB220* TESAmmo_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _This)
 }
 }   // namespace ns_TESAmmo_lambda_b4f61d57_ctor
 
-// @f4 0x14030c5e0
+// @f4 0x14030c5e0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -106,7 +106,7 @@ int TESAmmo_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, vo
     return true;
 }
 
-// @f4 0x14030c640
+// @f4 0x14030c640  bsmain/Setting.h:728
 // TESAmmo_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -137,7 +137,7 @@ uint32_t Callback::TESAmmo_lambda_8070c6ed_operator_call(void* a_key, Item* a_it
     return 1;
 }
 
-// @f4 0x14030c880
+// @f4 0x14030c880  shared/tesforms/objects/TESAmmo.cpp:75
 namespace ns_TESAmmo_dtor {
 extern uint8_t BaseFormComponent_vftable[];
 extern uint8_t TESAmmo_vftable_TESBoundObject[];
@@ -196,7 +196,7 @@ void TESAmmo_dtor(uint64_t *self)
 }
 }   // namespace ns_TESAmmo_dtor
 
-// @f4 0x14030ca10
+// @f4 0x14030ca10  shared/tesforms/objects/TESAmmo.cpp:81
 extern "C" void BGSLocalizedString_SetString(void* p, int zero);
 
 struct Blk {
@@ -223,7 +223,7 @@ void TESAmmo_InitializeData(Self* self)
     ((LocalCb*)((char*)self + 0x180))->invoke();
 }
 
-// @f4 0x14030ca60
+// @f4 0x14030ca60  shared/tesforms/objects/TESAmmo.cpp:122
 namespace ns_TESAmmo_Load {
 class BSFile;
 class TESObjectCELL;
@@ -493,7 +493,7 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
 }
 }   // namespace ns_TESAmmo_Load
 
-// @f4 0x14030cfc0
+// @f4 0x14030cfc0  shared/tesforms/objects/TESAmmo.cpp:96
 namespace ns_TESAmmo_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
@@ -524,7 +524,7 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_TESAmmo_InitItemImpl
 
-// @f4 0x14030d040
+// @f4 0x14030d040  shared/tesforms/objects/TESAmmo.cpp:217
 class NiAVObject;
 
 class NiNodeController {
@@ -680,7 +680,7 @@ void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
     }
 }
 
-// @f4 0x14030d0f0
+// @f4 0x14030d0f0  shared/tesforms/objects/TESAmmo.cpp:320
 // TESAmmo_GetDefaultKeyword: the pointer at +0x750 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -928,7 +928,7 @@ void* TESAmmo_GetDefaultKeyword()
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
 
-// @f4 0x14030d110
+// @f4 0x14030d110  shared/tesforms/objects/TESAmmo.cpp:248
 namespace ns_TESAmmo_GetInventoryAmmoTotal {
 class TESForm {
 public:
@@ -1006,7 +1006,7 @@ unsigned int TESAmmo::GetInventoryAmmoTotal(TESObjectREFR& arRef, TESAmmo* apAmm
 }
 }   // namespace ns_TESAmmo_GetInventoryAmmoTotal
 
-// @f4 0x14030d220
+// @f4 0x14030d220  shared/tesforms/objects/TESAmmo.cpp:282
 extern "C" {
     extern void* AmmoJunkJet_DO_pForm;
     extern void* AmmoSyringer_DO_pForm;
@@ -1025,7 +1025,7 @@ extern "C" bool TESAmmo_GetReloadsWithAmmoRef(void* self)
     return false;
 }
 
-// @f4 0x14030d250
+// @f4 0x14030d250  shared/tesforms/objects/TESAmmo.cpp:289
 namespace ns_TESAmmo_SaveGame {
 // Saves an ammunition form for a save game: the form's own state, then its value component.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1083,7 +1083,7 @@ void TESAmmo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESAmmo_SaveGame
 
-// @f4 0x14030d290
+// @f4 0x14030d290  shared/tesforms/objects/TESAmmo.cpp:297
 namespace ns_TESAmmo_LoadGame {
 struct Arg;
 
@@ -1107,7 +1107,7 @@ void TESAmmo::TESAmmo_LoadGame(Arg* apLoadGameBuffer)
 }
 }   // namespace ns_TESAmmo_LoadGame
 
-// @f4 0x14030d2d0
+// @f4 0x14030d2d0  shared/tesforms/objects/TESAmmo.cpp:307
 namespace ns_TESAmmo_HandleRemoveItemFromContainer {
 extern "C" void ExtraDataList_RemoveExtra_uchar(void* self, uint8_t value);
 
@@ -1145,7 +1145,7 @@ extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectRE
 }
 }   // namespace ns_TESAmmo_HandleRemoveItemFromContainer
 
-// @f4 0x14030d320
+// @f4 0x14030d320  shared/tesforms/objects/TESAmmo.cpp:326
 namespace ns_TESAmmo_GetFilledSlotsImpl {
 class TESAmmo;
 
@@ -1155,7 +1155,7 @@ unsigned int TESAmmo_GetFilledSlotsImpl(const TESAmmo*)
 }
 }   // namespace ns_TESAmmo_GetFilledSlotsImpl
 
-// @f4 0x14030d330
+// @f4 0x14030d330  shared/tesforms/objects/TESAmmo.cpp:336
 float GamePlayFormulas_GetActorAmmoDesirability(uint16_t value); // a 16-bit value as a float
 
 // Reasoned: the float at 0x170 rounded through a 16-bit integer.
@@ -1172,7 +1172,7 @@ float TESAmmo_GetDesirability_Object::TESAmmo_GetDesirability() const
     return GamePlayFormulas_GetActorAmmoDesirability((uint16_t)value);
 }
 
-// @f4 0x14030d350
+// @f4 0x14030d350  shared/tesforms/objects/TESAmmo.cpp:90
 namespace ns_TESAmmo_ClearData {
 struct TESModel {
     virtual void a0();
@@ -1188,7 +1188,7 @@ struct TESAmmo {
 void TESAmmo_ClearData(TESAmmo* self) { self->ShellCasing.target(); }
 }   // namespace ns_TESAmmo_ClearData
 
-// @f4 0x14030d370
+// @f4 0x14030d370  shared/tesforms/objects/TESAmmo.cpp:269
 class StandIn {
 public:
     void* ptr1;
@@ -1205,7 +1205,7 @@ void* TESAmmo_lambda_6d0ff646_ctor(void* rcx, void* rdx, void* r8, void* r9)
     return rcx;
 }
 
-// @f4 0x14030d390
+// @f4 0x14030d390  shared/tesforms/objects/TESAmmo.cpp:263
 namespace ns_TESAmmo_lambda_6d0ff646_operator_call {
 extern const float real_3f800000;  // 1.0f
 
@@ -1254,7 +1254,7 @@ BSContainer::ForEachResult lambda_6d0ff64618133919ea31a0498591426b::operator()(c
 }
 }   // namespace ns_TESAmmo_lambda_6d0ff646_operator_call
 
-// @f4 0x14030d420
+// @f4 0x14030d420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESAmmo_lambda_1bb8b0d9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1270,7 +1270,7 @@ bool TESAmmo_lambda_1bb8b0d9_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESAmmo_lambda_1bb8b0d9_operator_call
 
-// @f4 0x14030d4a0
+// @f4 0x14030d4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESAmmo_lambda_08d59b5d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1286,7 +1286,7 @@ bool TESAmmo_lambda_08d59b5d_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESAmmo_lambda_08d59b5d_operator_call
 
-// @f4 0x14030d530
+// @f4 0x14030d530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESAmmo_lambda_85fcba63_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1306,7 +1306,7 @@ bool TESAmmo_lambda_85fcba63_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_TESAmmo_lambda_85fcba63_operator_call
 
-// @f4 0x14030d580
+// @f4 0x14030d580  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1324,7 +1324,7 @@ bool TESAmmo_lambda_85fcba63_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14030d600
+// @f4 0x14030d600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESAmmo_lambda_15b03ed2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1336,7 +1336,7 @@ bool TESAmmo_lambda_15b03ed2_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESAmmo_lambda_15b03ed2_operator_call
 
-// @f4 0x14030d620
+// @f4 0x14030d620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESAmmo_lambda_15b03ed2_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1349,7 +1349,7 @@ bool TESAmmo_lambda_15b03ed2_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESAmmo_lambda_15b03ed2_helper_func_cdecl
 
-// @f4 0x14030d680
+// @f4 0x14030d680  bshavok/bhkUtilFunctions.h:241
 namespace ns_TESAmmo_lambda_2f1ad5b4_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1514,7 +1514,7 @@ uint32_t Unknown::TESAmmo_lambda_2f1ad5b4_operator_call(const Unknown_Event* apC
 }
 }   // namespace ns_TESAmmo_lambda_2f1ad5b4_operator_call
 
-// @f4 0x14030d870
+// @f4 0x14030d870  bshavok/bhkUtilFunctions.h:277
 namespace ns_TESAmmo_lambda_ac199c06_operator_call {
 struct bhkPhysicsSystem {
     virtual void s0();
@@ -1698,7 +1698,7 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 }
 }   // namespace ns_TESAmmo_lambda_ac199c06_operator_call
 
-// @f4 0x14030da10
+// @f4 0x14030da10  bshavok/bhkUtilFunctions.h:289
 namespace ns_TESAmmo_lambda_ad6e5855_operator_call {
 struct Object;
 struct Object2;
@@ -1852,7 +1852,7 @@ int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, Object3* apColObj)
 }
 }   // namespace ns_TESAmmo_lambda_ad6e5855_operator_call
 
-// @f4 0x14030dae0
+// @f4 0x14030dae0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_ac199c06 {
 struct Element
 {
@@ -1891,7 +1891,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_ac199c06(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_ac199c06
 
-// @f4 0x14030db60
+// @f4 0x14030db60  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_6d0ff646 {
 // BGSInventoryItem::ForEachStack<<lambda_6d0ff64618133919ea31a0498591426b> >
 // addr: 0x14030db60
@@ -1968,7 +1968,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_6d0ff646
 
-// @f4 0x14030dd50
+// @f4 0x14030dd50  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4 {
 struct Node;
 struct Context;
@@ -2019,7 +2019,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_2f1ad5b4
 
-// @f4 0x14030de30
+// @f4 0x14030de30  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855 {
 struct Node;
 struct Context;
@@ -2070,7 +2070,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855
 
-// @f4 0x14030df10
+// @f4 0x14030df10  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_bhkUtilFunctions_SystemIndexData_ctor {
@@ -2109,7 +2109,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_bhkUtilFunctions_SystemIndexDa
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14030df80
+// @f4 0x14030df80  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_ctor {
@@ -2148,7 +2148,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_bhkUtilFunctions_SystemIndexData_B
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14030e010
+// @f4 0x14030e010  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESAmmo_44_ctor {
 class TESAmmo;
 
@@ -2193,7 +2193,7 @@ SystemIndexData* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo(SystemIndexData* 
 }
 }   // namespace ns_bhkUtilFunctions_SystemIndexData_ctor_TESAmmo
 
-// @f4 0x14030e0c0
+// @f4 0x14030e0c0  bshavok/bhkUtilFunctions.h:216
 namespace ns_bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2 {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -2222,7 +2222,7 @@ extern "C" SystemIndexData* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2(Syst
 }
 }   // namespace ns_bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2
 
-// @f4 0x14030e140
+// @f4 0x14030e140  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
@@ -2254,7 +2254,7 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor
 
-// @f4 0x14030e1e0
+// @f4 0x14030e1e0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESAmmo_44_dtor {
 class TESAmmo;
 
@@ -2479,7 +2479,7 @@ TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
 }
 }   // namespace ns_TESAmmo_scalar_deleting_dtor
 
-// @f4 0x14030e4f0
+// @f4 0x14030e4f0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Add {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern void BSTArray_ConstructDefaultItems_bhkUtilFunctions(uint8_t*, uint32_t, uint32_t);
@@ -2498,7 +2498,7 @@ uint32_t AppendDefaultScrapEntryOfSize28(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Add
 
-// @f4 0x14030e550
+// @f4 0x14030e550  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkUtilFunctions {
 struct BhkUtilFunctions_SystemIndexData;  // bhkUtilFunctions::SystemIndexData
 class ScrapHeap;
@@ -2517,7 +2517,7 @@ uint32_t BhkUtilFunctions_SystemIndexDataArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkUtilFunctions
 
-// @f4 0x14030e590
+// @f4 0x14030e590  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear {
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
@@ -2551,7 +2551,7 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear
 
-// @f4 0x14030e6f0
+// @f4 0x14030e6f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESAmmo_44_Create {
 class MemoryManager;
 class TESAmmo;
@@ -2589,7 +2589,7 @@ TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESAmmo_44_Create
 
-// @f4 0x14030e740
+// @f4 0x14030e740  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkUtilFunctions {
 struct ScrapAllocator {
     void* heap;
@@ -2638,7 +2638,7 @@ void BSTArray_DestructItems_bhkUtilFunctions(ElementContainer* self, uint32_t ai
 }
 }   // namespace ns_BSTArray_DestructItems_bhkUtilFunctions
 
-// @f4 0x14030e7b0
+// @f4 0x14030e7b0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -2648,7 +2648,7 @@ ENUM_FORM_ID GetTESAmmoFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x2c);
 }
 
-// @f4 0x14030e7c0
+// @f4 0x14030e7c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2660,7 +2660,7 @@ void* ConcreteFormFactory_TESAmmo_44_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESAmmo_44_GetFormName
 
-// @f4 0x14030e7d0
+// @f4 0x14030e7d0  shared/tesforms/objects/TESAmmo.h:161
 // Reasoned: true while bit 1 of the flag byte at 0x16c is clear.
 struct TESAmmo_GetIsPlayable_Object
 {
@@ -2678,7 +2678,7 @@ bool TESAmmo_GetIsPlayable_Object::TESAmmo_GetIsPlayable() const
     return IsBit1() ? false : true;
 }
 
-// @f4 0x14030e7e0
+// @f4 0x14030e7e0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2690,7 +2690,7 @@ OBJECT_CATEGORY_TYPE GetTESAmmoFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectCategory
 
-// @f4 0x14030e7f0
+// @f4 0x14030e7f0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2702,7 +2702,7 @@ void* ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectName
 
-// @f4 0x14030e800
+// @f4 0x14030e800  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2714,7 +2714,7 @@ OBJECT_TYPE GetTESAmmoFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_GetObjectType
 
-// @f4 0x14030e810
+// @f4 0x14030e810  shared/tesforms/objects/TESAmmo.h:158
 namespace ns_TESAmmo_GetPlayable {
 // Playable unless bit 0x2 of the data flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -2748,7 +2748,7 @@ bool TESAmmo::GetPlayable(const TBO_InstanceData* instance) const
 }
 }   // namespace ns_TESAmmo_GetPlayable
 
-// @f4 0x14030e820
+// @f4 0x14030e820  shared/tesforms/objects/TESAmmo.h:138
 namespace ns_TESAmmo_GetProjectile {
 class BGSProjectile;
 struct TESAmmo {
@@ -2760,7 +2760,7 @@ struct TESAmmo {
 BGSProjectile* TESAmmo::GetProjectile() { return data_pProjectile; }
 }   // namespace ns_TESAmmo_GetProjectile
 
-// @f4 0x14030e830
+// @f4 0x14030e830  shared/tesforms/objects/TESAmmo.h:168
 namespace ns_TESAmmo_HasCountBased3D {
 struct TESAmmo {
     char pad[0x16c];
@@ -2773,7 +2773,7 @@ uint8_t TESAmmo::HasCountBased3D()
 }
 }   // namespace ns_TESAmmo_HasCountBased3D
 
-// @f4 0x14030e840
+// @f4 0x14030e840  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_bhkUtilFunctions {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -2794,7 +2794,7 @@ void Array::BSTArray_InitialReserve_bhkUtilFunctions(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_bhkUtilFunctions
 
-// @f4 0x14030e8b0
+// @f4 0x14030e8b0  shared/tesforms/objects/TESAmmo.h:174
 namespace ns_TESAmmo_QSupportsCountPerInstance {
 class TESAmmo;
 
@@ -2805,7 +2805,7 @@ extern "C" bool TESAmmo_QSupportsCountPerInstance(const TESAmmo*)
 }
 }   // namespace ns_TESAmmo_QSupportsCountPerInstance
 
-// @f4 0x14030e8c0
+// @f4 0x14030e8c0  shared/tesforms/objects/TESAmmo.h:140
 namespace ns_TESAmmo_SetProjectile {
 class BGSProjectile;
 struct TESAmmo {
@@ -2817,7 +2817,7 @@ struct TESAmmo {
 void TESAmmo::SetProjectile(BGSProjectile* apProjectile) { data_pProjectile = apProjectile; }
 }   // namespace ns_TESAmmo_SetProjectile
 
-// @f4 0x14030e8d0
+// @f4 0x14030e8d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin {
 struct Object
 {
@@ -2841,7 +2841,7 @@ uint64_t* BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin(
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_begin
 
-// @f4 0x14030e8f0
+// @f4 0x14030e8f0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end {
 struct Object
 {
@@ -2866,7 +2866,7 @@ uint64_t** Object::BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocat
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_end
 
-// @f4 0x1429c30f0
+// @f4 0x1429c30f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo();
@@ -2886,7 +2886,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
-// @f4 0x1429c3120
+// @f4 0x1429c3120  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2894,7 +2894,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c3130
+// @f4 0x1429c3130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo;
 void* atexit_atonexit(void*);
@@ -2904,7 +2904,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo
 
-// @f4 0x1429c3140
+// @f4 0x1429c3140  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo;
 void* atexit_atonexit(void*);
@@ -2914,7 +2914,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo
 
-// @f4 0x1429c3150
+// @f4 0x1429c3150  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo;
 void* atexit_atonexit(void*);
 
@@ -2922,7 +2922,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
 }
 
-// @f4 0x1429c3160
+// @f4 0x1429c3160  shared/tesforms/objects/TESAmmo.cpp:49
 namespace ns_init_AmmoJunkJet_DO {
 extern unsigned char AmmoJunkJet_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2936,7 +2936,7 @@ void init_AmmoJunkJet_DO()
 }
 }   // namespace ns_init_AmmoJunkJet_DO
 
-// @f4 0x1429c31a0
+// @f4 0x1429c31a0  shared/tesforms/objects/TESAmmo.cpp:53
 namespace ns_init_AmmoSyringer_DO {
 extern unsigned char AmmoSyringer_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2950,7 +2950,7 @@ void init_AmmoSyringer_DO()
 }
 }   // namespace ns_init_AmmoSyringer_DO
 
-// @f4 0x1429c31e0
+// @f4 0x1429c31e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESAmmo[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2959,7 +2959,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESAmmo()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESAmmo, 0);
 }
 
-// @f4 0x1429c31f0
+// @f4 0x1429c31f0  shared/tesforms/objects/TESAmmo.cpp:50
 namespace ns_init_NotJunkJetAmmo_DO {
 extern unsigned char NotJunkJetAmmo_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2973,7 +2973,7 @@ void init_NotJunkJetAmmo_DO()
 }
 }   // namespace ns_init_NotJunkJetAmmo_DO
 
-// @f4 0x1429c3230
+// @f4 0x1429c3230  shared/tesforms/objects/TESAmmo.cpp:54
 namespace ns_init_ObjectTypeSyringerAmmo_DO {
 extern unsigned char ObjectTypeSyringerAmmo_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2987,7 +2987,7 @@ void init_ObjectTypeSyringerAmmo_DO()
 }
 }   // namespace ns_init_ObjectTypeSyringerAmmo_DO
 
-// @f4 0x1429c32d0
+// @f4 0x1429c32d0  shared/tesforms/objects/TESAmmo.cpp:42
 namespace ns_init_sAmmoFactory {
 extern void* sAmmoFactory;
 extern void* ConcreteObjectFormFactory_TESAmmo_44_20_1_vftable[];

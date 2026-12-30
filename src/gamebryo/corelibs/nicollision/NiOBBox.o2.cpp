@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x141c07eb0
+// @f4 0x141c07eb0  gamebryo/corelibs/nicollision/NiOBBox.cpp:35
 struct NiPoint3
 {
     float x, y, z;

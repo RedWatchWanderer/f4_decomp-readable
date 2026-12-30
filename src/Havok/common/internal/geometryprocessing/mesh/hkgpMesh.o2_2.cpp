@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x14194b250
+// @f4 0x14194b250  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1202
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

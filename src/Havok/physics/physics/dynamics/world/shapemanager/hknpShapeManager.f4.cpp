@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14174fb40
+// @f4 0x14174fb40  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:68
 namespace ns_hknpShapeManager_dtor {
 // src: PC_PDB_2019 0x14174fb40
 
@@ -70,7 +70,7 @@ hknpShapeManager::~hknpShapeManager() {
 }
 }   // namespace ns_hknpShapeManager_dtor
 
-// @f4 0x14174fc90
+// @f4 0x14174fc90  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:81
 namespace ns_hknpShapeManager_registerBodyWithMutableShape {
 
 

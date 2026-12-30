@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f553f0
+// @f4 0x141f553f0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:127
 namespace ns_hkVariableTweakingHelper_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -87,7 +87,7 @@ hkVariableTweakingHelper::~hkVariableTweakingHelper() {
 }
 }   // namespace ns_hkVariableTweakingHelper_dtor
 
-// @f4 0x141f55bf0
+// @f4 0x141f55bf0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_BoolVariableInfo {
 
 
@@ -153,7 +153,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::BoolVariableInfo>(
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_BoolVariableInfo
 
-// @f4 0x141f55c50
+// @f4 0x141f55c50  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_IntVariableInfo {
 
 
@@ -201,7 +201,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::IntVariableInfo>(
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_IntVariableInfo
 
-// @f4 0x141f55cb0
+// @f4 0x141f55cb0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_RealVariableInfo {
 
 
@@ -249,7 +249,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::RealVariableInfo>(
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_RealVariableInfo
 
-// @f4 0x141f55d10
+// @f4 0x141f55d10  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper {
 
 

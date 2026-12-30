@@ -22,7 +22,7 @@
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x14074ee50
+// @f4 0x14074ee50  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1114
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *self, void *arFunctor,
@@ -130,7 +130,7 @@ void NavMeshInfoMap::GetAllNavMeshInfo(
 }
 }   // namespace ns_NavMeshInfoMap_GetAllNavMeshInfo
 
-// @f4 0x14074f3c0
+// @f4 0x14074f3c0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1675
 namespace ns_NavMeshInfoMap_ForEach {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -262,7 +262,7 @@ void NavMeshInfoMap::ForEach(IVisitor& arVisitor)
 }
 }   // namespace ns_NavMeshInfoMap_ForEach
 
-// @f4 0x14074f4d0
+// @f4 0x14074f4d0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:688
 namespace ns_NavMeshInfoMap_AddNavMeshInfo {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -584,7 +584,7 @@ void NavMeshInfoMap::AddNavMeshInfo(NavMeshInfo* apNavMeshInfo)
 }
 }   // namespace ns_NavMeshInfoMap_AddNavMeshInfo
 
-// @f4 0x14074f610
+// @f4 0x14074f610  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:714
 namespace ns_NavMeshInfoMap_RemoveNavMeshInfo {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
@@ -695,7 +695,7 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
 }
 }   // namespace ns_NavMeshInfoMap_RemoveNavMeshInfo
 
-// @f4 0x14074f7d0
+// @f4 0x14074f7d0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:736
 namespace ns_NavMeshInfoMap_DeleteNavMeshInfo {
 class BSNavmeshInfo;
 class NavMeshInfoMap;
@@ -863,7 +863,7 @@ void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
 }
 }   // namespace ns_NavMeshInfoMap_DeleteNavMeshInfo
 
-// @f4 0x14074fa90
+// @f4 0x14074fa90  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:770
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshInfoMap_Clear {
@@ -991,7 +991,7 @@ void NavMeshInfoMap::Clear() {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140750c90
+// @f4 0x140750c90  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1206
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshInfoMap_AddInfoToCellKeyMap {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1345,7 +1345,7 @@ void NavMeshInfoMap::AddInfoToCellKeyMap(BSNavmeshInfo* apNavMeshInfo)
 }   // namespace ns_NavMeshInfoMap_AddInfoToCellKeyMap
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140750ee0
+// @f4 0x140750ee0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1238
 namespace ns_NavMeshInfoMap_RemoveInfoFromCellKeyMap {
 class TESObjectCELL {
 public:
@@ -1484,7 +1484,7 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
 }
 }   // namespace ns_NavMeshInfoMap_RemoveInfoFromCellKeyMap
 
-// @f4 0x140754de0
+// @f4 0x140754de0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1822
 namespace ns_ClearPrecomputedPathFlag_Visit {
 struct BSTSmartPointerIntrusiveRefCount {};
 

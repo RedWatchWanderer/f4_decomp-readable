@@ -13,7 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141b456b0
+// @f4 0x141b456b0  bssystem/FilePathUtilities.cpp:56
 namespace ns_FilePathUtilities_Join {
 // src: PC_PDB_2019 0x141b456b0
 
@@ -62,7 +62,7 @@ bool FilePathUtilities::Join(const char* apDirPathStart, const char* apDirPathEn
 }
 }   // namespace ns_FilePathUtilities_Join
 
-// @f4 0x141b457e0
+// @f4 0x141b457e0  bssystem/FilePathUtilities.cpp:85
 namespace ns_FilePathUtilities_SplitPath {
 
 template <class T, int N, class MemoryPolicy>
@@ -111,7 +111,7 @@ bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStati
 }
 }   // namespace ns_FilePathUtilities_SplitPath
 
-// @f4 0x141b458a0
+// @f4 0x141b458a0  bssystem/FilePathUtilities.cpp:112
 namespace ns_FilePathUtilities_SplitExt {
 // src: PC_PDB_2019 0x141b458a0
 
@@ -163,7 +163,7 @@ bool FilePathUtilities::SplitExt(const char* apFilePath, BSStaticStringT<260>& a
 }
 }   // namespace ns_FilePathUtilities_SplitExt
 
-// @f4 0x141b459d0
+// @f4 0x141b459d0  bssystem/FilePathUtilities.cpp:133
 extern char str_empty;
 
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* src, int flags);
@@ -252,7 +252,7 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
     return ok;
 }
 
-// @f4 0x141b45e10
+// @f4 0x141b45e10  bssystem/FilePathUtilities.cpp:30
 namespace ns_FindLastSlash {
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy
@@ -309,7 +309,7 @@ unsigned __int64 FindLastSlash(const char* apDirPath)
 }
 }   // namespace ns_FindLastSlash
 
-// @f4 0x141b45f30
+// @f4 0x141b45f30  bssystem/FilePathUtilities.cpp:196
 namespace ns_MakePathIntoArray {
 
 template<class A, class B>
@@ -414,7 +414,7 @@ bool MakePathIntoArray(const char* apFilePath, PathArena& arFilePathA)
 }
 }   // namespace ns_MakePathIntoArray
 
-// @f4 0x141b46080
+// @f4 0x141b46080  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_int64 {
 extern "C" void* BSTObjectArena_Reserve_char(void* self);
 
@@ -440,7 +440,7 @@ extern "C" uint32_t BSTObjectArena_Add_int64(BSTObjectArena_Add_int64_Struct* se
 }
 }   // namespace ns_BSTObjectArena_Add_int64
 
-// @f4 0x141b460c0
+// @f4 0x141b460c0  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_char_uint64 {
 // A two-pointer entry returned by the lookup below.
 struct PairEntry
@@ -479,7 +479,7 @@ int BSTObjectArena_Add_char_uint64(EntryTable* self, void* aP0, void* aP1)
 }
 }   // namespace ns_BSTObjectArena_Add_char_uint64
 
-// @f4 0x141b46170
+// @f4 0x141b46170  bscore/BSTObjectArena.h:145
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -508,7 +508,7 @@ void* BSTObjectArena_ctor_char(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141b46220
+// @f4 0x141b46220  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_char {
 typedef uint64_t ArenaSlot[2];
 
@@ -577,7 +577,7 @@ void BSTObjectArena_dtor_char(ObjectArena* arena)
 }
 }   // namespace ns_BSTObjectArena_dtor_char
 
-// @f4 0x141b463a0
+// @f4 0x141b463a0  bscore/BSTObjectArena.h:554
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -622,7 +622,7 @@ CursorPair CursorRange::BSTObjectArena_Begin_char() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
 
-// @f4 0x141b46410
+// @f4 0x141b46410  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_char {
 typedef uint64_t ArenaSlot[2];
 
@@ -696,7 +696,7 @@ void BSTObjectArena_Clear_char(ObjectArena* arena, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_Clear_char
 
-// @f4 0x141b46560
+// @f4 0x141b46560  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_char {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 class ScrapHeap;
@@ -767,7 +767,7 @@ void BSTObjectArena<BSTTupleCharUInt64Item, BSTObjectArenaScrapAlloc, 32>::Clear
 }
 }   // namespace ns_BSTObjectArena_ClearFront_char
 
-// @f4 0x141b46670
+// @f4 0x141b46670  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_char {
 struct QueueBlock
 {
@@ -823,7 +823,7 @@ void BSTObjectArena_RemoveHeadPage_char(BlockQueue* queue, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_char
 
-// @f4 0x141b466f0
+// @f4 0x141b466f0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_char {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {

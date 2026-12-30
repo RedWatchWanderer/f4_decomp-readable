@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <string.h>
 
-// @f4 0x14204ffd0
+// @f4 0x14204ffd0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_BSUIScaleformData {
 struct Object;
 struct Object2;
@@ -47,7 +47,7 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(Object2* apArg1)
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_BSUIScaleformData
 
-// @f4 0x1420500c0
+// @f4 0x1420500c0  bsmenu/BSUIMessageData.h:64
 namespace ns_BSUIScaleformData_ctor {
 struct BSUIScaleformData;
 
@@ -102,7 +102,7 @@ void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apAr
 }
 }   // namespace ns_BSUIScaleformData_scalar_deleting_dtor
 
-// @f4 0x142b15000
+// @f4 0x142b15000  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

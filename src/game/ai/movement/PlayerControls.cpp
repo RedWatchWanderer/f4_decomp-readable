@@ -57,7 +57,7 @@
 #include "types/ActionInput.h"
 #include "types/PlayerControls.h"
 
-// @f4 0x140f421e0
+// @f4 0x140f421e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -79,7 +79,7 @@ bool PlayerControls_lambda_3917b636_operator_call(HandleOwner* owner, void** aHa
 }
 }   // namespace ns_PlayerControls_lambda_3917b636_operator_call
 
-// @f4 0x140f42230
+// @f4 0x140f42230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -99,7 +99,7 @@ bool PlayerControls_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_PlayerControls_lambda_4b841932_operator_call
 
-// @f4 0x140f42290
+// @f4 0x140f42290  game/ai/AIProcess.h:1380
 namespace ns_PlayerControls_lambda_55013b95_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -112,7 +112,7 @@ int PlayerControls_lambda_55013b95_operator_call(Target** slot)
 }
 }   // namespace ns_PlayerControls_lambda_55013b95_operator_call
 
-// @f4 0x140f422c0
+// @f4 0x140f422c0  game/ai/AIProcess.h:1395
 namespace ns_PlayerControls_lambda_7a8198e0_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -125,7 +125,7 @@ int PlayerControls_lambda_7a8198e0_operator_call(Target** slot)
 }
 }   // namespace ns_PlayerControls_lambda_7a8198e0_operator_call
 
-// @f4 0x140f422e0
+// @f4 0x140f422e0  game/ai/movement/PlayerControls.cpp:201
 namespace ns_SpellAttack_RegisterSink {
 struct Object;
 struct Owner;
@@ -139,7 +139,7 @@ void SpellAttack_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SpellAttack_RegisterSink
 
-// @f4 0x140f42310
+// @f4 0x140f42310  game/ai/movement/PlayerControls.cpp:206
 namespace ns_SpellAttack_UnregisterSink {
 struct Object;
 struct Owner;
@@ -153,7 +153,7 @@ void SpellAttack_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_SpellAttack_UnregisterSink
 
-// @f4 0x140f425e0
+// @f4 0x140f425e0  game/ai/movement/PlayerControls.cpp:254
 namespace ns_PlayerControls_dtor {
 class MenuOpenCloseEvent;
 class MenuModeChangeEvent;
@@ -286,7 +286,7 @@ PlayerControls::~PlayerControls() throw()
 }
 }   // namespace ns_PlayerControls_dtor
 
-// @f4 0x140f42820
+// @f4 0x140f42820  game/ai/movement/PlayerControls.cpp:2730
 namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent {
 struct BSFixedString
 {
@@ -409,7 +409,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140f42980
+// @f4 0x140f42980  game/ai/movement/PlayerControls.cpp:364
 namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent {
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
@@ -425,7 +425,7 @@ uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const Me
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent
 
-// @f4 0x140f429b0
+// @f4 0x140f429b0  game/ai/movement/PlayerControls.cpp:2795
 namespace ns_PlayerControls_ProcessEvent_TESFurnitureEvent {
 extern uint64_t pPlayer_2;
 
@@ -445,7 +445,7 @@ uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t a
 }
 }   // namespace ns_PlayerControls_ProcessEvent_TESFurnitureEvent
 
-// @f4 0x140f429e0
+// @f4 0x140f429e0  game/ai/movement/PlayerControls.cpp:2807
 namespace ns_PlayerControls_ProcessEvent_UserEventEnabledEvent {
 extern "C" void PlayerControls_DoAction(void* self, int a, int b);
 
@@ -459,7 +459,7 @@ extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uin
 }
 }   // namespace ns_PlayerControls_ProcessEvent_UserEventEnabledEvent
 
-// @f4 0x140f42a20
+// @f4 0x140f42a20  game/ai/movement/PlayerControls.cpp:2764
 namespace ns_PlayerControls_ProcessEvent_QuickContainerStateEvent {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -526,7 +526,7 @@ int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& arEve
 }
 }   // namespace ns_PlayerControls_ProcessEvent_QuickContainerStateEvent
 
-// @f4 0x140f42b80
+// @f4 0x140f42b80  game/ai/movement/PlayerControls.cpp:715
 // Tests the global object's state.  src: reasoned name
 extern "C" bool BSInputDeviceManager_IsGamepadConnected(void* object);
 
@@ -545,7 +545,7 @@ bool PlayerControls_QIsRunning(TestHolder* self)
     return BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || self->flag != 0;
 }
 
-// @f4 0x140f42bc0
+// @f4 0x140f42bc0  game/ai/movement/PlayerControls.cpp:723
 namespace ns_PlayerControls_ClearLerpGraph {
 // src: PC_PDB_2019 0x140f42bc0
 
@@ -596,7 +596,7 @@ void PlayerControls::ClearLerpGraph(LERP_GRAPH aeGraphID) {
 }
 }   // namespace ns_PlayerControls_ClearLerpGraph
 
-// @f4 0x140f42c50
+// @f4 0x140f42c50  game/ai/movement/PlayerControls.cpp:808
 struct CurvePoint {
     float x;
     float y;
@@ -627,7 +627,7 @@ bool CurveTable::AddPoint(int curve, float x, float y)
     return false;
 }
 
-// @f4 0x140f42cd0
+// @f4 0x140f42cd0  game/ai/movement/PlayerControls.cpp:842
 struct CurveSample {
     float input, output;
 };
@@ -658,7 +658,7 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
     return value;
 }
 
-// @f4 0x140f42ef0
+// @f4 0x140f42ef0  game/ai/movement/PlayerControls.cpp:2404
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_NONE = 0 };
@@ -730,7 +730,7 @@ bool PlayerControls::CanPerformAction(DEFAULT_OBJECT aeAction) const {
 }
 }   // namespace ns_PlayerControls_CanPerformAction
 
-// @f4 0x140f435a0
+// @f4 0x140f435a0  game/ai/movement/PlayerControls.cpp:382
 namespace ns_PlayerControls_SetupHeldStatesForForceRelease {
 // The lock that guards the pending list.  src: reasoned name
 extern "C" BSSpinLock nsPlayerControls_HeldStateHandlerArrayLock;
@@ -792,7 +792,7 @@ void PlayerControls::SetupHeldStatesForForceRelease()
 }
 }   // namespace ns_PlayerControls_SetupHeldStatesForForceRelease
 
-// @f4 0x140f437a0
+// @f4 0x140f437a0  game/ai/movement/PlayerControls.cpp:2786
 struct PlayerControls_ClearTogglePOV_Data
 {
     uint8_t  unk00[0x30];
@@ -822,7 +822,7 @@ void PlayerControls_ClearTogglePOV_Object::PlayerControls_ClearTogglePOV()
     }
 }
 
-// @f4 0x140f437d0
+// @f4 0x140f437d0  game/ai/movement/PlayerControls.cpp:568
 namespace ns_PlayerControls_SetCameraAutoRotation {
 struct PlayerControls;
 
@@ -841,7 +841,7 @@ void PlayerControls::SetCameraAutoRotation(float aDirectionX, float aDirectionY)
 }
 }   // namespace ns_PlayerControls_SetCameraAutoRotation
 
-// @f4 0x140f43bf0
+// @f4 0x140f43bf0  game/ai/movement/PlayerControls.cpp:2820
 namespace ns_PlayerControls_ResetRightAttackHeldSeconds {
 // The part's setting at +0x60.  src: reasoned name
 struct AttackBlockHandler {
@@ -865,7 +865,7 @@ void PlayerControls::PlayerControls_ResetRightAttackHeldSeconds()
 }
 }   // namespace ns_PlayerControls_ResetRightAttackHeldSeconds
 
-// @f4 0x140f43c10
+// @f4 0x140f43c10  game/ai/movement/PlayerControls.cpp:2827
 namespace ns_PlayerControls_GetRightAttackHeldSeconds {
 // src: reasoned name
 struct Member {
@@ -893,7 +893,7 @@ float PlayerControls::PlayerControls_GetRightAttackHeldSeconds() const
 }
 }   // namespace ns_PlayerControls_GetRightAttackHeldSeconds
 
-// @f4 0x140f43c40
+// @f4 0x140f43c40  game/ai/movement/PlayerControls.cpp:2833
 namespace ns_PlayerControls_GetRightAttackLastHeldSeconds {
 // src: reasoned name
 struct Member {
@@ -921,7 +921,7 @@ float PlayerControls::PlayerControls_GetRightAttackLastHeldSeconds() const
 }
 }   // namespace ns_PlayerControls_GetRightAttackLastHeldSeconds
 
-// @f4 0x140f43c70
+// @f4 0x140f43c70  game/ai/movement/PlayerControls.cpp:2839
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
@@ -931,7 +931,7 @@ bool HasOptionalByteAt220Offset73(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140f43c90
+// @f4 0x140f43c90  game/ai/movement/PlayerControls.cpp:2845
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
     const uint8_t* values = fields[68];
@@ -941,7 +941,7 @@ bool HasOptionalByteAt220Offset72(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140f43cb0
+// @f4 0x140f43cb0  game/ai/movement/PlayerControls.cpp:2656
 namespace ns_PlayerControls_RegisterActor {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -1016,7 +1016,7 @@ void PlayerControls::RegisterActor(uint32_t const& arHandle)
 }
 }   // namespace ns_PlayerControls_RegisterActor
 
-// @f4 0x140f43e60
+// @f4 0x140f43e60  game/ai/movement/PlayerControls.cpp:2676
 namespace ns_PlayerControls_SaveGame {
 // src: PC_PDB_2019 0x140f43e60 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts, the save helpers' layering)
@@ -1113,7 +1113,7 @@ void PlayerControls::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_PlayerControls_SaveGame
 
-// @f4 0x140f43f30
+// @f4 0x140f43f30  game/ai/movement/PlayerControls.cpp:2691
 namespace ns_PlayerControls_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 class HeldStateHandler {
@@ -1183,12 +1183,12 @@ uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_PlayerControls_LoadGame
 
-// @f4 0x140f43fe0
+// @f4 0x140f43fe0  game/ai/movement/PlayerControls.cpp:2710
 // PlayerControls_FinishLoadGame: sets a bool flag at far offset 0x8c.
 // src: reasoned â€” immediate byte store to an unknown owner (Q4).
 void PlayerControls_FinishLoadGame(void* self) { ((fields::PlayerControls *)self)->Data_bCheckHeldStates = true; }
 
-// @f4 0x140f43ff0
+// @f4 0x140f43ff0  game/ai/movement/PlayerControls.cpp:2719
 namespace ns_PlayerControls_Revert {
 struct PlayerControls;
 class SprintHandler;
@@ -1267,7 +1267,7 @@ void PlayerControls::Revert()
 }
 }   // namespace ns_PlayerControls_Revert
 
-// @f4 0x140f44040
+// @f4 0x140f44040  game/ai/movement/PlayerControls.cpp:748
 namespace ns_PlayerControls_InitLerpGraph {
 extern int FormatTextBuffer(char*, size_t, const char*, ...);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
@@ -1371,7 +1371,7 @@ void PlayerControls::LoadControlGraph(int aeGraphID) {
 }
 }   // namespace ns_PlayerControls_InitLerpGraph
 
-// @f4 0x140f445b0
+// @f4 0x140f445b0  game/ai/movement/PlayerControls.cpp:339
 namespace ns_PlayerControls_ShouldProcessPlayerInput {
 struct UIMessageQueue {
     uint8_t unk00[0x1e0];
@@ -1466,7 +1466,7 @@ bool PlayerControls::PlayerControls_ShouldProcessPlayerInput() {
 }
 }   // namespace ns_PlayerControls_ShouldProcessPlayerInput
 
-// @f4 0x140f45350
+// @f4 0x140f45350  game/ai/movement/PlayerControls.cpp:2572
 namespace ns_PlayerControls_UnregisterHandlers {
 struct PlayerInputHandler {
     virtual ~PlayerInputHandler();
@@ -1533,7 +1533,7 @@ void PlayerControls::ClearInputHandlers() {
 }
 }   // namespace ns_PlayerControls_UnregisterHandlers
 
-// @f4 0x140f455e0
+// @f4 0x140f455e0  game/ai/movement/PlayerControls.cpp:2609
 namespace ns_PlayerControls_RegisterHandler {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char nsPlayerControls_HandlerArrayLock[];
@@ -1628,7 +1628,7 @@ skipA:
 }
 }   // namespace ns_PlayerControls_RegisterHandler
 
-// @f4 0x140f45d10
+// @f4 0x140f45d10  game/ai/movement/PlayerControls.cpp:194
 namespace ns_SpellAttack_QEventSource {
 struct Array
 {
@@ -1674,7 +1674,7 @@ EventSource* SpellAttack_QEventSource()
 }
 }   // namespace ns_SpellAttack_QEventSource
 
-// @f4 0x140f45db0
+// @f4 0x140f45db0  game/ai/movement/PlayerControls.cpp:211
 namespace ns_SpellAttack_NotifyOfSpellAttack {
 class MagicItem;
 void* SpellAttack_QEventSource();
@@ -1687,7 +1687,7 @@ void SpellAttack_NotifyOfSpellAttack(MagicItem* apValue)
 }
 }   // namespace ns_SpellAttack_NotifyOfSpellAttack
 
-// @f4 0x140f461b0
+// @f4 0x140f461b0  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_operator_call {
 extern "C" void* pPlayer_2;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
@@ -1714,7 +1714,7 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, PlayerCo
 }
 }   // namespace ns_PlayerControls_lambda_165fdcca_operator_call
 
-// @f4 0x140f46200
+// @f4 0x140f46200  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
 extern "C" void* pPlayer_2;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
@@ -1740,7 +1740,7 @@ extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* 
 }
 }   // namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl
 
-// @f4 0x140f46480
+// @f4 0x140f46480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_18a6df62_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1753,7 +1753,7 @@ bool PlayerControls_lambda_18a6df62_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_PlayerControls_lambda_18a6df62_operator_call
 
-// @f4 0x140f46500
+// @f4 0x140f46500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_97775867_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1766,7 +1766,7 @@ bool PlayerControls_lambda_97775867_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_PlayerControls_lambda_97775867_operator_call
 
-// @f4 0x140f46580
+// @f4 0x140f46580  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1777,7 +1777,7 @@ bool PlayerControls_lambda_aa92a9eb_operator_call(unsigned int* apValue, void** 
 	return false;
 }
 
-// @f4 0x140f46600
+// @f4 0x140f46600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_1880f90e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1790,7 +1790,7 @@ bool PlayerControls_lambda_1880f90e_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_PlayerControls_lambda_1880f90e_operator_call
 
-// @f4 0x140f46680
+// @f4 0x140f46680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_402ffcb5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1803,7 +1803,7 @@ bool PlayerControls_lambda_402ffcb5_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_PlayerControls_lambda_402ffcb5_operator_call
 
-// @f4 0x140f46710
+// @f4 0x140f46710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_ec10ff87_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1816,7 +1816,7 @@ bool PlayerControls_lambda_ec10ff87_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_ec10ff87_operator_call
 
-// @f4 0x140f46730
+// @f4 0x140f46730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_ec10ff87_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1828,7 +1828,7 @@ bool PlayerControls_lambda_ec10ff87_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_ec10ff87_helper_func_cdecl
 
-// @f4 0x140f46760
+// @f4 0x140f46760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_397c4bca_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1855,7 +1855,7 @@ bool PlayerControls_lambda_397c4bca_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_PlayerControls_lambda_397c4bca_operator_call
 
-// @f4 0x140f467b0
+// @f4 0x140f467b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_397c4bca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1875,7 +1875,7 @@ bool PlayerControls_lambda_397c4bca_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_PlayerControls_lambda_397c4bca_helper_func_cdecl
 
-// @f4 0x140f46830
+// @f4 0x140f46830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_9e891d3c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1895,7 +1895,7 @@ bool PlayerControls_lambda_9e891d3c_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_PlayerControls_lambda_9e891d3c_operator_call
 
-// @f4 0x140f46880
+// @f4 0x140f46880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_9e891d3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1915,7 +1915,7 @@ bool PlayerControls_lambda_9e891d3c_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_PlayerControls_lambda_9e891d3c_helper_func_cdecl
 
-// @f4 0x140f46900
+// @f4 0x140f46900  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_03ef0bf6_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1928,7 +1928,7 @@ bool PlayerControls_lambda_03ef0bf6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_03ef0bf6_operator_call
 
-// @f4 0x140f46920
+// @f4 0x140f46920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_03ef0bf6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -1940,7 +1940,7 @@ bool PlayerControls_lambda_03ef0bf6_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_03ef0bf6_helper_func_cdecl
 
-// @f4 0x140f46950
+// @f4 0x140f46950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_30167f07_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1953,7 +1953,7 @@ bool PlayerControls_lambda_30167f07_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_30167f07_operator_call
 
-// @f4 0x140f46970
+// @f4 0x140f46970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerControls_lambda_30167f07_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -1965,7 +1965,7 @@ bool PlayerControls_lambda_30167f07_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerControls_lambda_30167f07_helper_func_cdecl
 
-// @f4 0x140f469c0
+// @f4 0x140f469c0  game/ai/AIProcess.h:1441
 namespace ns_PlayerControls_lambda_bc01fd13_operator_call {
 struct Target;
 
@@ -1986,7 +1986,7 @@ int PlayerControls_lambda_bc01fd13_operator_call(TypeMatcher* matcher, Form** ar
 }
 }   // namespace ns_PlayerControls_lambda_bc01fd13_operator_call
 
-// @f4 0x140f46a00
+// @f4 0x140f46a00  game/ai/AIProcess.h:1453
 namespace ns_PlayerControls_lambda_47f80438_operator_call {
 
 // BSTArray<EquippedWeapon,BSScrapArrayAllocator>::Add
@@ -2005,7 +2005,7 @@ __int64 PlayerControls_lambda_47f80438_operator_call(EquippedItem* arEquippedIte
 }
 }   // namespace ns_PlayerControls_lambda_47f80438_operator_call
 
-// @f4 0x140f46a30
+// @f4 0x140f46a30  game/ai/AIProcess.h:1453
 namespace ns_PlayerControls_lambda_e75f3b23_operator_call {
 extern "C" unsigned __int64 pPlayer_2;
 
@@ -2029,7 +2029,7 @@ int PlayerControls_lambda_e75f3b23_operator_call(const void* pLambda, const Equi
 }
 }   // namespace ns_PlayerControls_lambda_e75f3b23_operator_call
 
-// @f4 0x140f46ac0
+// @f4 0x140f46ac0  game/ai/AIProcess.h:1441
 namespace ns_PlayerControls_lambda_bb56411c_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2053,7 +2053,7 @@ uint32_t PlayerControls_lambda_bb56411c_operator_call(Functor* self, Form** arEq
 }
 }   // namespace ns_PlayerControls_lambda_bb56411c_operator_call
 
-// @f4 0x140f46b20
+// @f4 0x140f46b20  game/ai/AIProcess.h:1441
 namespace ns_PlayerControls_lambda_1e2adfbd_operator_call {
 // Visitor: stops (0) at the first entry whose form has the wanted form type, whose state (+0x2cf) is 10 or 11 and
 // whose ID (+0x18 of the entry) the manager in pPlayer_2 accepts (Actor_IsAttacking); otherwise continues (1).
@@ -2094,7 +2094,7 @@ uint32_t LocalVisitor::operator()(const Entry& entry) const
 }
 }   // namespace ns_PlayerControls_lambda_1e2adfbd_operator_call
 
-// @f4 0x140f46c40
+// @f4 0x140f46c40  game/ai/movement/PlayerControls.cpp:2564
 struct VirtualObject
 {
     virtual void unknown000(int value);
@@ -2113,7 +2113,7 @@ void DeleteAndClear_ActivateHandler(ObjectHolder* holder)
     holder->object = NULL;
 }
 
-// @f4 0x140f46c70
+// @f4 0x140f46c70  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_AttackBlockHandler {
 // DeleteAndClear_AttackBlockHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2135,7 +2135,7 @@ void Object::DeleteAndClear_AttackBlockHandler()
 }
 }   // namespace ns_DeleteAndClear_AttackBlockHandler
 
-// @f4 0x140f46ca0
+// @f4 0x140f46ca0  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_AutoMoveHandler {
 // Object owned through a base pointer; deleted through its virtual destructor.
 class AutoMoveHandler
@@ -2161,7 +2161,7 @@ void OwnedObjectPtr::DeleteAndClear_AutoMoveHandler()
 }
 }   // namespace ns_DeleteAndClear_AutoMoveHandler
 
-// @f4 0x140f46cd0
+// @f4 0x140f46cd0  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_GrabRotationHandler {
 // DeleteAndClear_GrabRotationHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2183,7 +2183,7 @@ void Object::DeleteAndClear_GrabRotationHandler()
 }
 }   // namespace ns_DeleteAndClear_GrabRotationHandler
 
-// @f4 0x140f46d00
+// @f4 0x140f46d00  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_JumpHandler {
 // DeleteAndClear_JumpHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2205,7 +2205,7 @@ void Object::DeleteAndClear_JumpHandler()
 }
 }   // namespace ns_DeleteAndClear_JumpHandler
 
-// @f4 0x140f46d30
+// @f4 0x140f46d30  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_LookHandler {
 // DeleteAndClear_LookHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2227,7 +2227,7 @@ void Object::DeleteAndClear_LookHandler()
 }
 }   // namespace ns_DeleteAndClear_LookHandler
 
-// @f4 0x140f46d60
+// @f4 0x140f46d60  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_MeleeThrowHandler {
 // An object owned through a single pointer and destroyed through its virtual destructor.
 class MeleeThrowHandler
@@ -2245,7 +2245,7 @@ void DeleteAndClear_MeleeThrowHandler(MeleeThrowHandler** arpThing)
 }
 }   // namespace ns_DeleteAndClear_MeleeThrowHandler
 
-// @f4 0x140f46d90
+// @f4 0x140f46d90  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_MovementHandler {
 // DeleteAndClear_MovementHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2267,7 +2267,7 @@ void Object::DeleteAndClear_MovementHandler()
 }
 }   // namespace ns_DeleteAndClear_MovementHandler
 
-// @f4 0x140f46dc0
+// @f4 0x140f46dc0  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_ReadyWeaponHandler {
 // DeleteAndClear_ReadyWeaponHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2289,7 +2289,7 @@ void Object::DeleteAndClear_ReadyWeaponHandler()
 }
 }   // namespace ns_DeleteAndClear_ReadyWeaponHandler
 
-// @f4 0x140f46df0
+// @f4 0x140f46df0  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_RunHandler {
 // DeleteAndClear_RunHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2311,7 +2311,7 @@ void Object::DeleteAndClear_RunHandler()
 }
 }   // namespace ns_DeleteAndClear_RunHandler
 
-// @f4 0x140f46e20
+// @f4 0x140f46e20  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_SneakHandler {
 // DeleteAndClear_SneakHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2333,7 +2333,7 @@ void Object::DeleteAndClear_SneakHandler()
 }
 }   // namespace ns_DeleteAndClear_SneakHandler
 
-// @f4 0x140f46e50
+// @f4 0x140f46e50  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_SprintHandler {
 // DeleteAndClear_SprintHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2355,7 +2355,7 @@ void Object::DeleteAndClear_SprintHandler()
 }
 }   // namespace ns_DeleteAndClear_SprintHandler
 
-// @f4 0x140f46e80
+// @f4 0x140f46e80  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_TogglePOVHandler {
 // DeleteAndClear_TogglePOVHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2377,7 +2377,7 @@ void Object::DeleteAndClear_TogglePOVHandler()
 }
 }   // namespace ns_DeleteAndClear_TogglePOVHandler
 
-// @f4 0x140f46eb0
+// @f4 0x140f46eb0  game/ai/movement/PlayerControls.cpp:2564
 namespace ns_DeleteAndClear_ToggleRunHandler {
 // DeleteAndClear_ToggleRunHandler: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
@@ -2399,7 +2399,7 @@ void Object::DeleteAndClear_ToggleRunHandler()
 }
 }   // namespace ns_DeleteAndClear_ToggleRunHandler
 
-// @f4 0x140f46ee0
+// @f4 0x140f46ee0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -2413,7 +2413,7 @@ int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start
     return result;
 }
 
-// @f4 0x140f46f30
+// @f4 0x140f46f30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SpellAttack_Event {
 struct PointerArray {
     void** elements;
@@ -2433,7 +2433,7 @@ int32_t Find_BSTEventSink_SpellAttack_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_SpellAttack_Event
 
-// @f4 0x140f46f80
+// @f4 0x140f46f80  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2449,7 +2449,7 @@ int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t
     return index;
 }
 
-// @f4 0x140f46fd0
+// @f4 0x140f46fd0  bscore/bstarrayalg.h:220
 // A qword array with its element count.  The element data pointer is at offset 0
 // and the count at offset 0x10; the layout follows from the search's accesses.
 struct QwordArray {
@@ -2471,7 +2471,7 @@ int Find_HeldStateHandler_BSTArrayHeapAllocator_PlayerInputHandler(QwordArray* a
     return found;
 }
 
-// @f4 0x140f47020
+// @f4 0x140f47020  bscore/bstarrayalg.h:197
 struct PointerSearchArray
 {
     BSTArrayHeapAllocator allocator;
@@ -2491,7 +2491,7 @@ unsigned int FindPointerEntryFromIndex(PointerSearchArray* array, void* const* v
     return result;
 }
 
-// @f4 0x140f47070
+// @f4 0x140f47070  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler {
 struct PointerArray {
     void** elements;
@@ -2511,7 +2511,7 @@ int32_t Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler(Pointer
 }
 }   // namespace ns_Find_PlayerInputHandler_BSTArrayHeapAllocator_PlayerInputHandler
 
-// @f4 0x140f470c0
+// @f4 0x140f470c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd {
 namespace BSContainer {
 enum ForEachResult {
@@ -2595,7 +2595,7 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd
 
-// @f4 0x140f47170
+// @f4 0x140f47170  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967 {
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967: hands each item of an array whose object has the filter's type to PlayerControls_lambda_77ee99e2_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
@@ -2653,7 +2653,7 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ba930967
 
-// @f4 0x140f47210
+// @f4 0x140f47210  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d7ee3447 {
 // addr: 0x140d23300
 // src: public symbol name, PC_PDB_2019 0x140d23300
@@ -2745,7 +2745,7 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_d7ee3
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_d7ee3447
 
-// @f4 0x140f47300
+// @f4 0x140f47300  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_e75f3b23 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -2780,7 +2780,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_e75f3b23
 
-// @f4 0x140f473b0
+// @f4 0x140f473b0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_165fdcca {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -2827,7 +2827,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_165fdcca
 
-// @f4 0x140f47450
+// @f4 0x140f47450  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_77ee99e2 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* process, uint8_t listId, const void** callbackSlot);
@@ -2840,7 +2840,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_77ee99e2(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_77ee99e2
 
-// @f4 0x140f47470
+// @f4 0x140f47470  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_SpellAttack_Event_ArrayEqualFunctor {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 
@@ -2867,7 +2867,7 @@ bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& arArray, BSTEventSinkSpell
 }
 }   // namespace ns_IsInArray_SpellAttack_Event_ArrayEqualFunctor
 
-// @f4 0x140f474d0
+// @f4 0x140f474d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_SpellAttack_Event {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 
@@ -2889,7 +2889,7 @@ bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& arArray, BSTEventSinkSpell
 }
 }   // namespace ns_IsInArray_BSTEventSink_SpellAttack_Event
 
-// @f4 0x140f47530
+// @f4 0x140f47530  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent {
 struct Pool;
 struct Item;
@@ -2915,7 +2915,7 @@ void BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent
 
-// @f4 0x140f47590
+// @f4 0x140f47590  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2929,7 +2929,7 @@ Obj* BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_ctor(Obj* sel
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140f475b0
+// @f4 0x140f475b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2943,7 +2943,7 @@ Obj* BSTArray_HeldStateHandler_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140f475d0
+// @f4 0x140f475d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2957,7 +2957,7 @@ Obj* BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140f47670
+// @f4 0x140f47670  bscore/bstevent.h:126
 namespace ns_BSTEventSource_SpellAttack_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3000,7 +3000,7 @@ LockedLists140F47670::LockedLists140F47670() : flag(false)
 }
 }   // namespace ns_BSTEventSource_SpellAttack_Event_ctor
 
-// @f4 0x140f47790
+// @f4 0x140f47790  game/ai/movement/PlayerControls.cpp:1049
 namespace ns_AttackBlockHandler_ctor {
 class BSFixedString
 {
@@ -3044,7 +3044,7 @@ AttackBlockHandler::AttackBlockHandler(void* arData)
 }
 }   // namespace ns_AttackBlockHandler_ctor
 
-// @f4 0x140f47930
+// @f4 0x140f47930  game/ai/movement/PlayerControls.h:102
 namespace ns_PlayerControlsData_ctor {
 struct PlayerControlsData;
 
@@ -3096,7 +3096,7 @@ PlayerControlsData* PlayerControlsData_ctor(PlayerControlsData* apArg1)
 }
 }   // namespace ns_PlayerControlsData_ctor
 
-// @f4 0x140f479f0
+// @f4 0x140f479f0  game/ai/movement/PlayerControls.h:111
 namespace ns_PlayerInputHandler_ctor {
 struct PlayerInputHandler;
 
@@ -3121,7 +3121,7 @@ PlayerInputHandler* PlayerInputHandler_ctor(PlayerInputHandler* apThis, unsigned
 }
 }   // namespace ns_PlayerInputHandler_ctor
 
-// @f4 0x140f47a10
+// @f4 0x140f47a10  game/ai/movement/PlayerControls.cpp:1807
 namespace ns_ReadyWeaponHandler_ctor {
 struct ReadyWeaponHandler;
 
@@ -3149,7 +3149,7 @@ ReadyWeaponHandler* ReadyWeaponHandler_ctor(ReadyWeaponHandler* apThis, unsigned
 }
 }   // namespace ns_ReadyWeaponHandler_ctor
 
-// @f4 0x140f47a30
+// @f4 0x140f47a30  game/ai/movement/PlayerControls.cpp:2156
 namespace ns_RunHandler_ctor {
 struct PlayerControlsData;
 
@@ -3183,7 +3183,7 @@ RunHandler::RunHandler(PlayerControlsData* arData) : PlayerInputHandler(arData),
 }
 }   // namespace ns_RunHandler_ctor
 
-// @f4 0x140f47a60
+// @f4 0x140f47a60  game/ai/movement/PlayerControls.cpp:2210
 namespace ns_SneakHandler_ctor {
 struct SneakHandler;
 
@@ -3208,7 +3208,7 @@ SneakHandler* SneakHandler_ctor(SneakHandler* apThis, unsigned __int64 arData)
 }
 }   // namespace ns_SneakHandler_ctor
 
-// @f4 0x140f47a80
+// @f4 0x140f47a80  game/ai/movement/PlayerControls.cpp:998
 namespace ns_SprintHandler_ctor {
 struct PlayerControlsData;
 
@@ -3240,7 +3240,7 @@ SprintHandler::SprintHandler(PlayerControlsData* arData) : PlayerInputHandler(ar
 }
 }   // namespace ns_SprintHandler_ctor
 
-// @f4 0x140f47aa0
+// @f4 0x140f47aa0  game/ai/movement/PlayerControls.cpp:2232
 namespace ns_TogglePOVHandler_ctor {
 struct PlayerControlsData;
 
@@ -3284,7 +3284,7 @@ TogglePOVHandler::TogglePOVHandler(PlayerControlsData& arData) : PlayerInputHand
 }
 }   // namespace ns_TogglePOVHandler_ctor
 
-// @f4 0x140f47ad0
+// @f4 0x140f47ad0  game/ai/movement/PlayerControls.cpp:2138
 namespace ns_ToggleRunHandler_ctor {
 struct ToggleRunHandler;
 
@@ -3309,7 +3309,7 @@ ToggleRunHandler* ToggleRunHandler_ctor(ToggleRunHandler* apThis, unsigned __int
 }
 }   // namespace ns_ToggleRunHandler_ctor
 
-// @f4 0x140f47af0
+// @f4 0x140f47af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3334,7 +3334,7 @@ void BSTEventSinkSpellAttack_EventPtrArray::BSTArray_BSTEventSink_SpellAttack_Ev
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140f47b30
+// @f4 0x140f47b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_dtor {
 struct HeldStateHandler;  // HeldStateHandler
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3359,7 +3359,7 @@ void HeldStateHandlerPtrArray::BSTArray_HeldStateHandler_BSTArrayHeapAllocator_d
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140f47b70
+// @f4 0x140f47b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_dtor {
 struct PlayerInputHandler;  // PlayerInputHandler
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4226,7 +4226,7 @@ void* ToggleRunHandler::ScalarDeletingDestructor(unsigned int flags)
 }
 }   // namespace ns_ToggleRunHandler_scalar_deleting_dtor
 
-// @f4 0x140f48680
+// @f4 0x140f48680  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -4249,7 +4249,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Sp
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f486e0
+// @f4 0x140f486e0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -4270,7 +4270,7 @@ uint32_t BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Add(KeywordPointerArray
     return index;
 }
 
-// @f4 0x140f48740
+// @f4 0x140f48740  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add {
 struct PlayerInputHandler;  // PlayerInputHandler
 
@@ -4291,7 +4291,7 @@ uint32_t PlayerInputHandlerPtrArray::Add(PlayerInputHandler* const& aValue)
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f487a0
+// @f4 0x140f487a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SpellAttack {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 
@@ -4309,7 +4309,7 @@ uint32_t BSTEventSinkSpellAttack_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_SpellAttack
 
-// @f4 0x140f487e0
+// @f4 0x140f487e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_AddUninitialized {
 struct HeldStateHandler;  // HeldStateHandler
 
@@ -4327,7 +4327,7 @@ uint32_t HeldStateHandlerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140f48820
+// @f4 0x140f48820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_AddUninitialized {
 struct PlayerInputHandler;  // PlayerInputHandler
 
@@ -4345,7 +4345,7 @@ uint32_t PlayerInputHandlerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140f48870
+// @f4 0x140f48870  game/ai/movement/PlayerControls.cpp:1405
 namespace ns_AttackBlockHandler_CastSpell {
 struct HeldStateHandler
 {
@@ -4470,7 +4470,7 @@ void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 }
 }   // namespace ns_AttackBlockHandler_CastSpell
 
-// @f4 0x140f48ba0
+// @f4 0x140f48ba0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 
@@ -4491,7 +4491,7 @@ void BSTEventSinkSpellAttack_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f48bd0
+// @f4 0x140f48bd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Clear {
 struct HeldStateHandler;  // HeldStateHandler
 
@@ -4512,7 +4512,7 @@ void HeldStateHandlerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f48c00
+// @f4 0x140f48c00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Clear {
 struct PlayerInputHandler;  // PlayerInputHandler
 
@@ -4533,7 +4533,7 @@ void PlayerInputHandlerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f48c70
+// @f4 0x140f48c70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_SpellAttack {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SpellAttack()
@@ -4541,19 +4541,19 @@ void BSTArray_DestructItems_SpellAttack()
 }
 }   // namespace ns_BSTArray_DestructItems_SpellAttack
 
-// @f4 0x140f48c80
+// @f4 0x140f48c80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140f48c90
+// @f4 0x140f48c90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140f48ca0
+// @f4 0x140f48ca0  game/ai/movement/PlayerControls.cpp:2093
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern "C" void BSInputEnableManager_AllocateNewLayer(void* a, void* b, const char* name);
 extern "C" void BSInputEnableManager_EnableUserEvent(void* a, uint32_t id, uint32_t flags, uint32_t zero, int mode);
@@ -4572,7 +4572,7 @@ extern "C" void ActivateHandler_DisableInput(void* self)
     }
 }
 
-// @f4 0x140f49050
+// @f4 0x140f49050  game/ai/movement/PlayerControls.cpp:1910
 namespace ns_ActivateHandler_HandleEvent {
 class ButtonEvent;
 // Reference-counted base whose count shares its low 10 bits with handle bookkeeping.
@@ -4648,7 +4648,7 @@ void ActivateHandler_HandleEvent(ActivateHandler* menu, void* apEvent)
 }
 }   // namespace ns_ActivateHandler_HandleEvent
 
-// @f4 0x140f49770
+// @f4 0x140f49770  game/ai/movement/PlayerControls.cpp:962
 namespace ns_LookHandler_HandleEvent_MouseMoveEvent {
 // LookHandler::HandleEvent(const MouseMoveEvent*): mouse look. When the mouse moves more than 0.05 on either axis
 // while the camera-side check allows it (BSTSingletonSDMBase_pinstanceS_MenuTopicManager, MenuTopicManager_StopRotation) and the player is in the state PlayerCharacter_QUpdatingDialogueRotation
@@ -4726,7 +4726,7 @@ void LookHandler::HandleEvent(MouseMoveEvent* apEvent)
 }
 }   // namespace ns_LookHandler_HandleEvent_MouseMoveEvent
 
-// @f4 0x140f49d60
+// @f4 0x140f49d60  game/ai/movement/PlayerControls.cpp:921
 struct TargetContainer
 {
     uint8_t unk00[0x10];
@@ -4756,7 +4756,7 @@ extern "C" void MovementHandler_HandleEvent_ThumbstickEvent(TargetContainer* des
     src->field24 = 1;
 }
 
-// @f4 0x140f4afe0
+// @f4 0x140f4afe0  game/ai/movement/PlayerControls.cpp:1373
 namespace ns_AttackBlockHandler_HandlePowerAttacks {
 enum DEFAULT_OBJECT
 {
@@ -4837,7 +4837,7 @@ void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs)
 }
 }   // namespace ns_AttackBlockHandler_HandlePowerAttacks
 
-// @f4 0x140f4b390
+// @f4 0x140f4b390  game/ai/movement/PlayerControls.cpp:1157
 namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon {
 // src: PC_PDB_2019 0x140f4b390
 
@@ -4923,7 +4923,7 @@ bool AttackBlockHandler::IsPlayerThrowingWeapon() {
 }
 }   // namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon
 
-// @f4 0x140f4b460
+// @f4 0x140f4b460  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkSpellAttack_Event;  // BSTEventSink<SpellAttack::Event>
 
@@ -4939,7 +4939,7 @@ void BSTEventSinkSpellAttack_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140f4b490
+// @f4 0x140f4b490  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_MoveItems {
 struct HeldStateHandler;  // HeldStateHandler
 
@@ -4955,7 +4955,7 @@ void HeldStateHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInd
 }
 }   // namespace ns_BSTArray_HeldStateHandler_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140f4b4c0
+// @f4 0x140f4b4c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_MoveItems {
 struct PlayerInputHandler;  // PlayerInputHandler
 
@@ -4971,7 +4971,7 @@ void PlayerInputHandlerPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140f4b4f0
+// @f4 0x140f4b4f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SpellAttack_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5113,7 +5113,7 @@ void Unknown::BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_SpellAttack_Event_Notify
 
-// @f4 0x140f4b7f0
+// @f4 0x140f4b7f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5255,7 +5255,7 @@ void Unknown::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_Notify
 
-// @f4 0x140f4bcf0
+// @f4 0x140f4bcf0  game/ai/movement/PlayerControls.h:114
 namespace ns_PlayerInputHandler_PerFrameUpdate {
 class PlayerInputHandler;
 
@@ -5265,7 +5265,7 @@ void PlayerInputHandler_PerFrameUpdate(PlayerInputHandler* object)
 }
 }   // namespace ns_PlayerInputHandler_PerFrameUpdate
 
-// @f4 0x140f4bdd0
+// @f4 0x140f4bdd0  bsdevices/UserEventDefines.h:104
 namespace ns_UserEvents_QAutoMove {
 extern int UserEvents_QAutoMove_local_static_guard;
 extern unsigned char UserEvents_QAutoMove_AutoMoveStr[];
@@ -5285,7 +5285,7 @@ void* UserEvents_QAutoMove()
 }
 }   // namespace ns_UserEvents_QAutoMove
 
-// @f4 0x140f4be40
+// @f4 0x140f4be40  bsdevices/UserEventDefines.h:121
 namespace ns_UserEvents_QDualAttack {
 // The function-local static BSFixedString "DualAttack" and its guard bits.
 extern FixedString UserEvents_QDualAttack_DualAttackStr;
@@ -5309,7 +5309,7 @@ const FixedString& UserEvents_QDualAttack()
 }
 }   // namespace ns_UserEvents_QDualAttack
 
-// @f4 0x140f4bea0
+// @f4 0x140f4bea0  bsdevices/UserEventDefines.h:123
 namespace ns_UserEvents_QForceRelease {
 extern int UserEvents_QForceRelease_local_static_guard;
 extern unsigned char UserEvents_QForceRelease_ForceReleaseStr[];
@@ -5329,7 +5329,7 @@ void* UserEvents_QForceRelease()
 }
 }   // namespace ns_UserEvents_QForceRelease
 
-// @f4 0x140f4bf30
+// @f4 0x140f4bf30  bsdevices/UserEventDefines.h:135
 namespace ns_UserEvents_QMelee {
 extern int UserEvents_QMelee_local_static_guard;
 extern unsigned char UserEvents_QMelee_MeleeStr[];
@@ -5349,7 +5349,7 @@ void* UserEvents_QMelee()
 }
 }   // namespace ns_UserEvents_QMelee
 
-// @f4 0x140f4bf90
+// @f4 0x140f4bf90  bsdevices/UserEventDefines.h:158
 namespace ns_UserEvents_QPrimaryAttack {
 extern int UserEvents_QPrimaryAttack_local_static_guard;
 extern unsigned char UserEvents_QPrimaryAttack_PrimaryAttackStr[];
@@ -5369,7 +5369,7 @@ void* UserEvents_QPrimaryAttack()
 }
 }   // namespace ns_UserEvents_QPrimaryAttack
 
-// @f4 0x140f4c040
+// @f4 0x140f4c040  bsdevices/UserEventDefines.h:197
 namespace ns_UserEvents_QRun {
 extern int UserEvents_QRun_local_static_guard;
 extern unsigned char UserEvents_QRun_RunStr[];
@@ -5389,7 +5389,7 @@ void* UserEvents_QRun()
 }
 }   // namespace ns_UserEvents_QRun
 
-// @f4 0x140f4c0a0
+// @f4 0x140f4c0a0  bsdevices/UserEventDefines.h:200
 namespace ns_UserEvents_QSecondaryAttack {
 extern int UserEvents_QSecondaryAttack_local_static_guard;
 extern unsigned char UserEvents_QSecondaryAttack_SecondaryAttackStr[];
@@ -5409,7 +5409,7 @@ void* UserEvents_QSecondaryAttack()
 }
 }   // namespace ns_UserEvents_QSecondaryAttack
 
-// @f4 0x140f4c100
+// @f4 0x140f4c100  bsdevices/UserEventDefines.h:202
 namespace ns_UserEvents_QSneak {
 extern int UserEvents_QSneak_local_static_guard;
 extern unsigned char UserEvents_QSneak_SneakStr[];
@@ -5429,7 +5429,7 @@ void* UserEvents_QSneak()
 }
 }   // namespace ns_UserEvents_QSneak
 
-// @f4 0x140f4c160
+// @f4 0x140f4c160  bsdevices/UserEventDefines.h:204
 namespace ns_UserEvents_QSprint {
 extern int UserEvents_QSprint_local_static_guard;
 extern unsigned char UserEvents_QSprint_SprintStr[];
@@ -5449,7 +5449,7 @@ void* UserEvents_QSprint()
 }
 }   // namespace ns_UserEvents_QSprint
 
-// @f4 0x140f4c1c0
+// @f4 0x140f4c1c0  bsdevices/UserEventDefines.h:209
 namespace ns_UserEvents_QToggleAlwaysRun {
 extern int UserEvents_QToggleAlwaysRun_local_static_guard;
 extern unsigned char UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr[];
@@ -5469,7 +5469,7 @@ void* UserEvents_QToggleAlwaysRun()
 }
 }   // namespace ns_UserEvents_QToggleAlwaysRun
 
-// @f4 0x140f4c230
+// @f4 0x140f4c230  game/ai/movement/PlayerControls.cpp:2104
 namespace ns_ActivateHandler_ReenableInput {
 extern "C" int BSInputEnableLayer_DecRef(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -5500,7 +5500,7 @@ extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
 }
 }   // namespace ns_ActivateHandler_ReenableInput
 
-// @f4 0x140f4c290
+// @f4 0x140f4c290  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SpellAttack_Event_RegisterSink {
 struct PointerArray
 {
@@ -5580,7 +5580,7 @@ void BSTEventSource_SpellAttack_Event_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_SpellAttack_Event_RegisterSink
 
-// @f4 0x140f4c440
+// @f4 0x140f4c440  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -5597,7 +5597,7 @@ void BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_SpellAttack_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140f4c4a0
+// @f4 0x140f4c4a0  bscore/BSTArray.inl:1146
 void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5612,7 +5612,7 @@ void BSTArray_HeldStateHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, u
     array->elements.size -= count;
 }
 
-// @f4 0x140f4c500
+// @f4 0x140f4c500  bscore/BSTArray.inl:1146
 void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5627,7 +5627,7 @@ void BSTArray_PlayerInputHandler_BSTArrayHeapAllocator_RemoveFast(void* storage,
     array->elements.size -= count;
 }
 
-// @f4 0x140f4c590
+// @f4 0x140f4c590  game/ai/movement/PlayerControls.cpp:1079
 // Reasoned: sets the flag at 0x20; turning it off clears the value at 0x72.
 struct AttackBlockHandler_SetHeldStateActive_Object
 {
@@ -5650,7 +5650,7 @@ void AttackBlockHandler_SetHeldStateActive_Object::AttackBlockHandler_SetHeldSta
     }
 }
 
-// @f4 0x140f4c5a0
+// @f4 0x140f4c5a0  game/ai/movement/PlayerControls.h:137
 namespace ns_HeldStateHandler_SetHeldStateActive {
 struct HeldStateHandler
 {
@@ -5670,7 +5670,7 @@ void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, bool abFlag)
 }
 }   // namespace ns_HeldStateHandler_SetHeldStateActive
 
-// @f4 0x140f4c5b0
+// @f4 0x140f4c5b0  game/ai/movement/PlayerControls.h:116
 namespace ns_PlayerInputHandler_SetInQuickContainer {
 struct PlayerInputHandler
 {
@@ -5689,7 +5689,7 @@ void PlayerInputHandler::SetInQuickContainer(bool aInQuickContainer)
 }
 }   // namespace ns_PlayerInputHandler_SetInQuickContainer
 
-// @f4 0x140f4c5c0
+// @f4 0x140f4c5c0  bsdevices/BSInputEvent.h:399
 struct BSInputEventUser
 {
     int unk00;
@@ -5702,14 +5702,14 @@ void BSInputEventUser::SetInputEventHandlingEnabled(bool value)
     InputEventHandlingEnabled = value;
 }
 
-// @f4 0x140f4c5d0
+// @f4 0x140f4c5d0  game/ai/PlayerCharacter.h:875
 // src: reasoned - copy int from arg2 into 0xa5c
 void PlayerCharacter_SetLoopingActivateRef(void* self, void* other)
 {
     *(int *)&((fields::PlayerCharacter *)self)->hLoopingActivateRef_iBits = *(int*)other;
 }
 
-// @f4 0x140f4c5e0
+// @f4 0x140f4c5e0  game/ai/movement/PlayerControls.h:140
 namespace ns_HeldStateHandler_SetTriggerForceRelease {
 struct HeldStateHandler
 {
@@ -5731,7 +5731,7 @@ void HeldStateHandler::SetTriggerForceRelease(bool abProcRelease)
 }
 }   // namespace ns_HeldStateHandler_SetTriggerForceRelease
 
-// @f4 0x140f4c5f0
+// @f4 0x140f4c5f0  game/ai/movement/PlayerControls.cpp:1901
 namespace ns_ActivateHandler_ShouldHandleEvent {
 // ActivateHandler::ShouldHandleEvent: whether an input event is the "Activate" user event or, while the handler's flag
 // at +0x18 is set, the user event UserEvents_QQCTakeItem names.
@@ -5788,7 +5788,7 @@ bool ActivateHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_ActivateHandler_ShouldHandleEvent
 
-// @f4 0x140f4c680
+// @f4 0x140f4c680  game/ai/movement/PlayerControls.cpp:1061
 namespace ns_AttackBlockHandler_ShouldHandleEvent {
 // AttackBlockHandler::ShouldHandleEvent: while the fighting controls are enabled (BSInputEnableManager_UserEventEnabled with 0x40 on
 // BSTSingletonSDMBase_pinstanceS_BSInputEnableManager), whether an input event is the "SecondaryAttack" user event or the one UserEvents_QPrimaryAttack names.
@@ -5851,7 +5851,7 @@ bool AttackBlockHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_AttackBlockHandler_ShouldHandleEvent
 
-// @f4 0x140f4c720
+// @f4 0x140f4c720  game/ai/movement/PlayerControls.cpp:2123
 namespace ns_AutoMoveHandler_ShouldHandleEvent {
 struct AutoMoveHandler;
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
@@ -5880,7 +5880,7 @@ extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, In
 }
 }   // namespace ns_AutoMoveHandler_ShouldHandleEvent
 
-// @f4 0x140f4c780
+// @f4 0x140f4c780  game/ai/movement/PlayerControls.cpp:1778
 namespace ns_GrabRotationHandler_ShouldHandleEvent {
 // GrabRotationHandler::ShouldHandleEvent: while the player is holding something (the handle at +0xCE8 of the player,
 // pPlayer_2, is set), whether an input event is "SecondaryAttack" or one of the two events UserEvents_QPrimaryAttack and
@@ -6360,7 +6360,7 @@ bool GrabRotationHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_GrabRotationHandler_ShouldHandleEvent
 
-// @f4 0x140f4c840
+// @f4 0x140f4c840  game/ai/movement/PlayerControls.cpp:2182
 namespace ns_JumpHandler_ShouldHandleEvent {
 // JumpHandler::ShouldHandleEvent: whether an input event is the "Jump" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6410,7 +6410,7 @@ bool JumpHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_JumpHandler_ShouldHandleEvent
 
-// @f4 0x140f4c8a0
+// @f4 0x140f4c8a0  game/ai/movement/PlayerControls.cpp:935
 namespace ns_LookHandler_ShouldHandleEvent {
 // LookHandler::ShouldHandleEvent: whether an input event is the "Look" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6460,7 +6460,7 @@ bool LookHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_LookHandler_ShouldHandleEvent
 
-// @f4 0x140f4c900
+// @f4 0x140f4c900  game/ai/movement/PlayerControls.cpp:2318
 namespace ns_MeleeThrowHandler_ShouldHandleEvent {
 // MeleeThrowHandler::ShouldHandleEvent: whether an input event is the "Melee" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6510,7 +6510,7 @@ bool MeleeThrowHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_MeleeThrowHandler_ShouldHandleEvent
 
-// @f4 0x140f4c960
+// @f4 0x140f4c960  game/ai/movement/PlayerControls.cpp:887
 namespace ns_MovementHandler_ShouldHandleEvent {
 struct MovementHandler;
 struct InputEvent;
@@ -6604,7 +6604,7 @@ bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apEv
 }
 }   // namespace ns_MovementHandler_ShouldHandleEvent
 
-// @f4 0x140f4ca70
+// @f4 0x140f4ca70  game/ai/movement/PlayerControls.cpp:1810
 namespace ns_ReadyWeaponHandler_ShouldHandleEvent {
 // ReadyWeaponHandler::ShouldHandleEvent: whether an input event is the "ReadyWeapon" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6654,7 +6654,7 @@ bool ReadyWeaponHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_ReadyWeaponHandler_ShouldHandleEvent
 
-// @f4 0x140f4cad0
+// @f4 0x140f4cad0  game/ai/movement/PlayerControls.cpp:2159
 namespace ns_RunHandler_ShouldHandleEvent {
 // RunHandler::ShouldHandleEvent: whether an input event is the "Run" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6704,7 +6704,7 @@ bool RunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_RunHandler_ShouldHandleEvent
 
-// @f4 0x140f4cb30
+// @f4 0x140f4cb30  game/ai/movement/PlayerControls.cpp:2213
 namespace ns_SneakHandler_ShouldHandleEvent {
 struct SneakHandler;
 extern const char str_Sneak[];        // "Sneak"
@@ -6745,7 +6745,7 @@ bool SneakHandler_ShouldHandleEvent(SneakHandler* self, InputEvent* apEvent)
 }
 }   // namespace ns_SneakHandler_ShouldHandleEvent
 
-// @f4 0x140f4cc60
+// @f4 0x140f4cc60  game/ai/movement/PlayerControls.cpp:2235
 namespace ns_TogglePOVHandler_ShouldHandleEvent {
 class InputEvent;
 struct BSStringPool;
@@ -6784,7 +6784,7 @@ bool TogglePOVHandler::ShouldHandleEvent(InputEvent *apEvent)
 }
 }   // namespace ns_TogglePOVHandler_ShouldHandleEvent
 
-// @f4 0x140f4ccc0
+// @f4 0x140f4ccc0  game/ai/movement/PlayerControls.cpp:2141
 namespace ns_ToggleRunHandler_ShouldHandleEvent {
 // ToggleRunHandler::ShouldHandleEvent: whether an input event is the "ToggleAlwaysRun" user event.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
@@ -6834,7 +6834,7 @@ bool ToggleRunHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_ToggleRunHandler_ShouldHandleEvent
 
-// @f4 0x140f4cd20
+// @f4 0x140f4cd20  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SpellAttack_Event_UnregisterSink {
 struct ListedObject;
 
@@ -6921,7 +6921,7 @@ void BSTEventSource_SpellAttack_Event_UnregisterSink(ObjectLists* lists, ListedO
 }
 }   // namespace ns_BSTEventSource_SpellAttack_Event_UnregisterSink
 
-// @f4 0x140f4d090
+// @f4 0x140f4d090  game/ai/movement/PlayerControls.cpp:1072
 struct TargetStruct
 {
     uint8_t unk00[0x20];
@@ -6941,7 +6941,7 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
     }
 }
 
-// @f4 0x140f4d0b0
+// @f4 0x140f4d0b0  bspathfinding/MovementUtils.h:156
 float fmodf_2(float, float);
 
 extern float real_c0490fdb;
@@ -6995,7 +6995,7 @@ float MovementUtils_WrapEulerAngleVector(ObservedLayout1* typed1)
     }
 }
 
-// @f4 0x142ab0180
+// @f4 0x142ab0180  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls();
 int atexit_atonexit(void (*callback)());
@@ -7013,7 +7013,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls);
 }
 
-// @f4 0x142ab01b0
+// @f4 0x142ab01b0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerControls {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -7024,7 +7024,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerControls
 
-// @f4 0x142ab01c0
+// @f4 0x142ab01c0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -7038,7 +7038,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ab0210
+// @f4 0x142ab0210  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls();
@@ -7049,7 +7049,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerControls
 
-// @f4 0x142ab0220
+// @f4 0x142ab0220  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls();
@@ -7060,7 +7060,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerControls
 
-// @f4 0x142ab0230
+// @f4 0x142ab0230  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls();
@@ -7071,7 +7071,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerControls
 
-// @f4 0x142ab0240
+// @f4 0x142ab0240  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls();
@@ -7082,7 +7082,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerControls
 
-// @f4 0x142ab0250
+// @f4 0x142ab0250  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls();
@@ -7093,7 +7093,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerControls
 
-// @f4 0x142ab0260
+// @f4 0x142ab0260  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls();
@@ -7104,7 +7104,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerContro
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerControls
 
-// @f4 0x142ab0270
+// @f4 0x142ab0270  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_PlayerControls {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_PlayerControls();
@@ -7115,7 +7115,7 @@ void init_BSAttachTechniques_AttachTechniqueM_PlayerControls()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_PlayerControls
 
-// @f4 0x142ab0280
+// @f4 0x142ab0280  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerControls {
 extern float DEG_1_PlayerControls;
 extern float DEG_15_PlayerControls;
@@ -7127,7 +7127,7 @@ void init_DEG_15_PlayerControls()
 }
 }   // namespace ns_init_DEG_15_PlayerControls
 
-// @f4 0x142ab02a0
+// @f4 0x142ab02a0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_PlayerControls {
 extern float DEG_1_PlayerControls;
 extern float DEG_180_PlayerControls;
@@ -7139,7 +7139,7 @@ void init_DEG_180_PlayerControls()
 }
 }   // namespace ns_init_DEG_180_PlayerControls
 
-// @f4 0x142ab02c0
+// @f4 0x142ab02c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PlayerControls {
 extern float DEG_TO_RAD_PlayerControls;
 extern float DEG_1_PlayerControls;
@@ -7150,7 +7150,7 @@ void init_DEG_1_PlayerControls()
 }
 }   // namespace ns_init_DEG_1_PlayerControls
 
-// @f4 0x142ab02e0
+// @f4 0x142ab02e0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_PlayerControls {
 extern float DEG_1_PlayerControls;
 extern float DEG_90_PlayerControls;
@@ -7162,7 +7162,7 @@ void init_DEG_90_PlayerControls()
 }
 }   // namespace ns_init_DEG_90_PlayerControls
 
-// @f4 0x142ab0300
+// @f4 0x142ab0300  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PlayerControls[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7171,7 +7171,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerControls()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerControls, 0);
 }
 
-// @f4 0x142ab0380
+// @f4 0x142ab0380  game/ai/movement/PlayerControls.cpp:184
 namespace ns_init_nsPlayerControls_HandlerArrayLock {
 extern unsigned char nsPlayerControls_HandlerArrayLock[];
 void BSReadWriteLock_ctor(void*);
@@ -7182,7 +7182,7 @@ void init_nsPlayerControls_HandlerArrayLock()
 }
 }   // namespace ns_init_nsPlayerControls_HandlerArrayLock
 
-// @f4 0x142ab0390
+// @f4 0x142ab0390  game/ai/movement/PlayerControls.cpp:185
 extern unsigned char nsPlayerControls_HeldStateHandlerArrayLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -7191,7 +7191,7 @@ void init_nsPlayerControls_HeldStateHandlerArrayLock()
     BSReadWriteLock_ctor(nsPlayerControls_HeldStateHandlerArrayLock);
 }
 
-// @f4 0x142ab0410
+// @f4 0x142ab0410  game/ai/movement/PlayerControls.cpp:93
 namespace ns_init_bAlwaysRunByDefault_G {
 
 
@@ -7215,7 +7215,7 @@ void InitINIPrefSetting_bAlwaysRunByDefault_Controls()
 }
 }   // namespace ns_init_bAlwaysRunByDefault_G
 
-// @f4 0x142ab0670
+// @f4 0x142ab0670  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerControls {
 extern float fHk2BSScaleSC_PlayerControls;
 extern float fBS2HkScaleSC_PlayerControls;
@@ -7227,7 +7227,7 @@ void init_bhkConvert_fBS2HkScaleSC_PlayerControls()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerControls
 
-// @f4 0x142ab07e0
+// @f4 0x142ab07e0  game/ai/movement/PlayerControls.cpp:97
 namespace ns_init_fGamepadHeadingSensitivity_G {
 struct Object;
 
@@ -7258,7 +7258,7 @@ void init_fGamepadHeadingSensitivity_G()
 }
 }   // namespace ns_init_fGamepadHeadingSensitivity_G
 
-// @f4 0x142ab0e80
+// @f4 0x142ab0e80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerControls {
 extern float DEG_15_PlayerControls;
 extern float fMaxAngleToConsiderForwardC_PlayerControls;
@@ -7269,7 +7269,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerControls()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerControls
 
-// @f4 0x142ab0ea0
+// @f4 0x142ab0ea0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerControls {
 extern float DEG_15_PlayerControls;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerControls;
@@ -7280,7 +7280,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerControls
 
-// @f4 0x142ab12b0
+// @f4 0x142ab12b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PlayerControls {
 extern float DEG_1_PlayerControls;
 extern float fSmallAngleS_PlayerControls;
@@ -7291,7 +7291,7 @@ void init_Movement_Constants_fSmallAngleS_PlayerControls()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PlayerControls
 
-// @f4 0x142ab12d0
+// @f4 0x142ab12d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerControls {
 extern float DEG_1_PlayerControls;
 extern float fSmallAngleSpeedS_PlayerControls;
@@ -7302,7 +7302,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PlayerControls()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerControls
 
-// @f4 0x142ab1660
+// @f4 0x142ab1660  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerControls {
 extern float fBS2HkScaleSC_PlayerControls;
 extern float vBS2HkScaleSC_PlayerControls;
@@ -7318,7 +7318,7 @@ void init_bhkConvert_vBS2HkScaleSC_PlayerControls()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerControls
 
-// @f4 0x142ab1690
+// @f4 0x142ab1690  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerControls {
 extern float fHk2BSScaleSC_PlayerControls;
 extern float vHk2BSScaleSC_PlayerControls;

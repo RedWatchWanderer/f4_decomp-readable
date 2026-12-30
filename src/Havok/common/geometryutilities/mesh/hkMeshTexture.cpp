@@ -3,7 +3,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141ffff20
+// @f4 0x141ffff20  Havok/common/geometryutilities/mesh/hkMeshTexture.cpp:19
 struct Object;
 
 struct Object
@@ -21,7 +21,7 @@ Object* hkMeshTexture_Sampler_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141ffff40
+// @f4 0x141ffff40  Havok/common/geometryutilities/mesh/hkMeshTexture.h:34
 namespace ns_hkMeshTexture_Sampler_operator_delete {
 
 struct hkMemoryRouter

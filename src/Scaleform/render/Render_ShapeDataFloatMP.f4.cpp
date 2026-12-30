@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_ShapeDataFloatMP in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423ff900
+// @f4 0x1423ff900  Scaleform/render/Render_ShapeDataFloatMP.cpp:23
 #pragma push_macro("SF_NOVTABLE")
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
 #define SF_NOVTABLE __declspec(novtable)

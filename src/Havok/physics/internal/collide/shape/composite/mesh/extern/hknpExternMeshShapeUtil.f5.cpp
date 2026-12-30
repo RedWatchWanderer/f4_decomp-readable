@@ -8,7 +8,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQuery.h"
 
-// @f4 0x141602d80
+// @f4 0x141602d80  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeUtil.cpp:171
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpExternMeshShapeUtil_getClosestPointsToConvex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -339,7 +339,7 @@ void hknpExternMeshShapeUtil::getClosestPointsToConvex(hknpCollisionQueryContext
 }   // namespace ns_hknpExternMeshShapeUtil_getClosestPointsToConvex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141606610
+// @f4 0x141606610  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1405
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdSimdTree_closestFromAabb_hknpExternMeshShapeInternals {
 // src: PC_PDB_2019 0x141606610

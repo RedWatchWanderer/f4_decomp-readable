@@ -14,7 +14,7 @@
 #include "havok_base.h"
 #include "types/hkxEnum.h"
 
-// @f4 0x141ab89d0
+// @f4 0x141ab89d0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:69
 namespace ns_finishLoadedObjecthkxEnumItem {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkxEnumItem(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxEnumItem
 
-// @f4 0x141ab89f0
+// @f4 0x141ab89f0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkxEnumItem {
 struct Object;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkxEnumItem(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxEnumItem
 
-// @f4 0x141ab8a00
+// @f4 0x141ab8a00  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:122
 extern uint8_t hkxEnum_vftable;
 
 void finishLoadedObjecthkxEnum(void* p)
@@ -54,7 +54,7 @@ void finishLoadedObjecthkxEnum(void* p)
     }
 }
 
-// @f4 0x141ab8a20
+// @f4 0x141ab8a20  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:128
 namespace ns_cleanupLoadedObjecthkxEnum {
 struct hkxEnum;
 
@@ -70,7 +70,7 @@ void cleanupLoadedObjecthkxEnum(hkxEnum* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxEnum
 
-// @f4 0x141ab8a30
+// @f4 0x141ab8a30  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:132
 namespace ns_getVtablehkxEnum {
 extern unsigned char hkxEnum_vftable[];
 
@@ -80,7 +80,7 @@ void* getVtablehkxEnum()
 }
 }   // namespace ns_getVtablehkxEnum
 
-// @f4 0x141ab8a40
+// @f4 0x141ab8a40  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:191
 extern uint8_t hkxSparselyAnimatedEnum_vftable;
 
 void finishLoadedObjecthkxSparselyAnimatedEnum(void* p)
@@ -91,7 +91,7 @@ void finishLoadedObjecthkxSparselyAnimatedEnum(void* p)
     }
 }
 
-// @f4 0x141ab8a60
+// @f4 0x141ab8a60  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:197
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum {
 struct hkxSparselyAnimatedEnum;
 
@@ -107,7 +107,7 @@ void cleanupLoadedObjecthkxSparselyAnimatedEnum(hkxSparselyAnimatedEnum* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedEnum
 
-// @f4 0x141ab8a70
+// @f4 0x141ab8a70  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:201
 namespace ns_getVtablehkxSparselyAnimatedEnum {
 extern unsigned char hkxSparselyAnimatedEnum_vftable[];
 
@@ -117,7 +117,7 @@ void* getVtablehkxSparselyAnimatedEnum()
 }
 }   // namespace ns_getVtablehkxSparselyAnimatedEnum
 
-// @f4 0x141ab8a80
+// @f4 0x141ab8a80  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkxEnum_Item {
 void hkStringPtr_dtor(void* entry);
 
@@ -139,7 +139,7 @@ void hkArrayUtil_destruct_hkxEnum_Item(Item* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkxEnum_Item
 
-// @f4 0x141ab8af0
+// @f4 0x141ab8af0  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.h:49
 namespace ns_hkxEnum_Item_ctor {
 struct Item;
 
@@ -158,7 +158,7 @@ void* hkxEnum_Item_ctor(Item* apArg1)
 }
 }   // namespace ns_hkxEnum_Item_ctor
 
-// @f4 0x141ab8b30
+// @f4 0x141ab8b30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -201,7 +201,7 @@ hkArray<V4Info, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ab8bd0
+// @f4 0x141ab8bd0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxEnum_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -281,7 +281,7 @@ void hkxSparselyAnimatedEnum_dtor(hkxSparselyAnimatedEnum* apArg1)
 }
 }   // namespace ns_hkxSparselyAnimatedEnum_dtor
 
-// @f4 0x141ab8d70
+// @f4 0x141ab8d70  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.h:44
 namespace ns_hkxEnum_Item_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -311,7 +311,7 @@ void hkxEnum_Item_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkxEnum_Item_operator_delete
 
-// @f4 0x141ab8db0
+// @f4 0x141ab8db0  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -326,7 +326,7 @@ void hkxEnum_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ab8e00
+// @f4 0x141ab8e00  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.h:68
 namespace ns_hkxSparselyAnimatedEnum_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -492,7 +492,7 @@ hkxSparselyAnimatedEnum* hkxSparselyAnimatedEnum_scalar_deleting_dtor(hkxSparsel
 }
 }   // namespace ns_hkxSparselyAnimatedEnum_scalar_deleting_dtor
 
-// @f4 0x141ab8fb0
+// @f4 0x141ab8fb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate {
 // src: PC_PDB_2019 0x141ab8fb0
 class hkMemoryAllocator
@@ -545,7 +545,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkxEnum::Item>;
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate
 
-// @f4 0x141ab9040
+// @f4 0x141ab9040  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxEnum_Item_clear {
 
 namespace hkArrayUtil
@@ -586,7 +586,7 @@ namespace hkxEnum { struct Item
 template void hkArrayBase<hkxEnum::Item>::clear();
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clear
 
-// @f4 0x141ab90a0
+// @f4 0x141ab90a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x141ab90a0
 class hkContainerHeapAllocator
@@ -645,7 +645,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142aea820
+// @f4 0x142aea820  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:112
 extern unsigned char hkxEnumClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxEnumClass[];
@@ -657,7 +657,7 @@ void init_hkxEnumClass()
     hkClass_ctor(hkxEnumClass, "hkxEnum", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxEnumClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142aea890
+// @f4 0x142aea890  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:59
 namespace ns_init_hkxEnumItemClass {
 extern unsigned char hkxEnum_ItemClass_Members[];
 extern unsigned char hkxEnumItemClass[];
@@ -670,7 +670,7 @@ void init_hkxEnumItemClass()
 }
 }   // namespace ns_init_hkxEnumItemClass
 
-// @f4 0x142aea8f0
+// @f4 0x142aea8f0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:154
 extern const char* hkxEnumTypeInfo;
 extern const char* hkxEnumTypeInfo_m_scopedName;
 extern void* hkxEnumTypeInfo_m_finishLoadedObjectFunction;
@@ -692,7 +692,7 @@ void init_hkxEnumTypeInfo()
 	hkxEnumTypeInfo_m_size = 0x20;
 }
 
-// @f4 0x142aea950
+// @f4 0x142aea950  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:181
 namespace ns_init_hkxSparselyAnimatedEnumClass {
 extern unsigned char hkxSparselyAnimatedEnumClass_Members[];
 extern unsigned char hkxSparselyAnimatedIntClass[];
@@ -706,7 +706,7 @@ void init_hkxSparselyAnimatedEnumClass()
 }
 }   // namespace ns_init_hkxSparselyAnimatedEnumClass
 
-// @f4 0x142aea9c0
+// @f4 0x142aea9c0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:223
 extern const char* hkxSparselyAnimatedEnumTypeInfo;
 extern const char* hkxSparselyAnimatedEnumTypeInfo_m_scopedName;
 extern void* hkxSparselyAnimatedEnumTypeInfo_m_finishLoadedObjectFunction;

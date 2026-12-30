@@ -25,7 +25,7 @@
 #include "types/CombatSuppressiveFireRequest.h"
 #include "types/CombatActorHitEvent.h"
 
-// @f4 0x1411c0b20
+// @f4 0x1411c0b20  game/ai/combat/CombatBehaviorUseCover.cpp:1823
 namespace ns_CombatBehaviorAttackFromCover_Enter {
 // src: PC_PDB_2019 0x1411c0b20
 // CombatBehaviorAttackFromCover::Enter

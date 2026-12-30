@@ -16,7 +16,7 @@
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
 
-// @f4 0x1425680a0
+// @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
 extern uint8_t PathFollowerStateFollowPathToParameter_vftable[];
 extern float NiPoint3_ZERO;
@@ -40,7 +40,7 @@ uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *self)
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ctor
 
-// @f4 0x142568110
+// @f4 0x142568110  bspathfinding/PathFollowerStateFollowToParameter.cpp:62
 namespace ns_PathFollowerStateFollowPathToParameter_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
@@ -79,7 +79,7 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(PathFollowerStateFol
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_dtor
 
-// @f4 0x142568190
+// @f4 0x142568190  bspathfinding/PathFollowerStateFollowToParameter.cpp:79
 namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float {
 struct TargetData;
 
@@ -124,7 +124,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_flo
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float
 
-// @f4 0x142568230
+// @f4 0x142568230  bspathfinding/PathFollowerStateFollowToParameter.cpp:100
 namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer {
 // 142 B: constructor-style initializer — refcounted pointer assign (incref new,
 // store, release old via helper), two field stores, then a `&&`-gated init call
@@ -177,7 +177,7 @@ void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateD
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer
 
-// @f4 0x1425682d0
+// @f4 0x1425682d0  bspathfinding/PathFollowerStateFollowToParameter.cpp:117
 struct Self {
     void* f00;
     void* f08;
@@ -193,7 +193,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParame
     self->value38 = false;
 }
 
-// @f4 0x142568850
+// @f4 0x142568850  bspathfinding/PathFollowerStateFollowToParameter.cpp:403
 class Writer {
 public:
     virtual void unk00();
@@ -244,7 +244,7 @@ void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* wri
     writer->unk08(self->value18);
 }
 
-// @f4 0x142568910
+// @f4 0x142568910  bspathfinding/PathFollowerStateFollowToParameter.cpp:419
 namespace ns_PathFollowerStateFollowPathToParameter_LoadGame {
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<float>::Read,
 // PathingStreamLoadGame::GetDynamicDataVersionNumber at vtable slot 0x98)
@@ -374,7 +374,7 @@ void PathFollowerStateFollowPathToParameter::LoadGame(BSPathingStreamRead& arStr
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_LoadGame
 
-// @f4 0x142568a00
+// @f4 0x142568a00  bspathfinding/PathFollowerStateFollowToParameter.cpp:438
 namespace ns_PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad {
 struct Counted {
     volatile long refCount;
@@ -397,7 +397,7 @@ void PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad(char* object
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad
 
-// @f4 0x142568a30
+// @f4 0x142568a30  bspathfinding/PathFollowerStateFollowToParameter.cpp:131
 namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData {
 class NiPoint3A
 {
@@ -447,7 +447,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(const P
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData
 
-// @f4 0x142568aa0
+// @f4 0x142568aa0  bspathfinding/PathFollowerStateFollowToParameter.cpp:146
 namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     float w;
@@ -538,7 +538,7 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(BSPathin
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution
 
-// @f4 0x142568cd0
+// @f4 0x142568cd0  bspathfinding/PathFollowerStateFollowToParameter.cpp:209
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
@@ -548,7 +548,7 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_Path
     PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(object, &result, argument);
 }
 
-// @f4 0x142568d00
+// @f4 0x142568d00  bspathfinding/PathFollowerStateFollowToParameter.cpp:219
 namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection {
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
@@ -560,7 +560,7 @@ void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(co
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection
 
-// @f4 0x142568d30
+// @f4 0x142568d30  bspathfinding/PathFollowerStateFollowToParameter.cpp:229
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -722,7 +722,7 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor
 
-// @f4 0x142b40750
+// @f4 0x142b40750  bscore/bscoremath.h:47
 extern float DEG_1_PathFollowerStateFollowToParameter;
 extern float DEG_15_PathFollowerStateFollowToParameter;
 
@@ -732,7 +732,7 @@ void init_DEG_15_PathFollowerStateFollowToParameter()
     DEG_15_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter * 15.0f;
 }
 
-// @f4 0x142b40770
+// @f4 0x142b40770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathFollowerStateFollowToParameter {
 extern float DEG_TO_RAD_PathFollowerStateFollowToParameter;
 extern float DEG_1_PathFollowerStateFollowToParameter;
@@ -743,7 +743,7 @@ void init_DEG_1_PathFollowerStateFollowToParameter()
 }
 }   // namespace ns_init_DEG_1_PathFollowerStateFollowToParameter
 
-// @f4 0x142b40790
+// @f4 0x142b40790  bspathfinding/PathFollowerStateFollowToParameter.cpp:35
 extern float DEG_15_PathFollowerStateFollowToParameter;
 extern float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC;
 
@@ -752,7 +752,7 @@ void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
     MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC = DEG_15_PathFollowerStateFollowToParameter;
 }
 
-// @f4 0x142b407b0
+// @f4 0x142b407b0  bspathfinding/PathFollowerStateFollowToParameter.cpp:40
 namespace ns_init_bPathFollowerTweenBackToPathCenter {
 
 
@@ -776,7 +776,7 @@ void InitINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
 }
 }   // namespace ns_init_bPathFollowerTweenBackToPathCenter
 
-// @f4 0x142b40880
+// @f4 0x142b40880  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathFollowerStateFollowToParameter;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter;
 
@@ -785,7 +785,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollow
     fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter = DEG_15_PathFollowerStateFollowToParameter;
 }
 
-// @f4 0x142b408a0
+// @f4 0x142b408a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter {
 extern float DEG_1_PathFollowerStateFollowToParameter;
 extern float fSmallAngleS_PathFollowerStateFollowToParameter;
@@ -796,7 +796,7 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter
 
-// @f4 0x142b408c0
+// @f4 0x142b408c0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathFollowerStateFollowToParameter;
 extern float fSmallAngleSpeedS_PathFollowerStateFollowToParameter;
 

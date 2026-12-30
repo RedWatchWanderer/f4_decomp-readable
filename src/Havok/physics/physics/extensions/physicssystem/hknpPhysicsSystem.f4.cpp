@@ -31,7 +31,7 @@
 #include "types/hknpSurfaceVelocity.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
-// @f4 0x1414db6a0
+// @f4 0x1414db6a0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:66
 namespace ns_hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1414db6a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -66,7 +66,7 @@ hknpPhysicsSystemData::hknpPhysicsSystemData(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1414db6d0
+// @f4 0x1414db6d0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:71
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpPhysicsSystemData_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -187,7 +187,7 @@ hknpPhysicsSystemData::~hknpPhysicsSystemData()
 }   // namespace ns_hknpPhysicsSystemData_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414dc300
+// @f4 0x1414dc300  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:153
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSystemData_addWorld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -312,7 +312,7 @@ void hknpPhysicsSystemData::addWorld(const hknpWorld* world, hknpCollisionFlags 
 }   // namespace ns_hknpPhysicsSystemData_addWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414dc550
+// @f4 0x1414dc550  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:495
 namespace ns_hknpPhysicsSystemData_removeBody {
 struct hknpMotionCinfo;
 
@@ -383,7 +383,7 @@ void hknpPhysicsSystemData::removeBody(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpPhysicsSystemData_removeBody
 
-// @f4 0x1414dcb30
+// @f4 0x1414dcb30  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:219
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSystemData_collapse {
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
@@ -759,7 +759,7 @@ void hknpPhysicsSystemData::collapse()
 }   // namespace ns_hknpPhysicsSystemData_collapse
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414de1f0
+// @f4 0x1414de1f0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:568
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSystem_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -933,7 +933,7 @@ hknpPhysicsSystem::hknpPhysicsSystem(
 }   // namespace ns_hknpPhysicsSystem_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414de800
+// @f4 0x1414de800  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:741
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpPhysicsSystem_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1168,7 +1168,7 @@ hknpPhysicsSystem::~hknpPhysicsSystem()
 }   // namespace ns_hknpPhysicsSystem_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414deb80
+// @f4 0x1414deb80  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:786
 namespace ns_hknpPhysicsSystem_addToWorld {
 template <class T> class hkLocalArray : public hkArray<T> {
   T *m_localMemory;
@@ -1270,7 +1270,7 @@ void hknpPhysicsSystem::addToWorld(
 }
 }   // namespace ns_hknpPhysicsSystem_addToWorld
 
-// @f4 0x1414dee10
+// @f4 0x1414dee10  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:809
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSystem_removeFromWorld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1344,7 +1344,7 @@ void hknpPhysicsSystem::removeFromWorld()
 }   // namespace ns_hknpPhysicsSystem_removeFromWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414df0e0
+// @f4 0x1414df0e0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.cpp:676
 namespace ns_hknpPhysicsSystem_createConstraints {
 
 namespace hkpConstraintDataUtils {
@@ -1428,7 +1428,7 @@ void hknpPhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
 }
 }   // namespace ns_hknpPhysicsSystem_createConstraints
 
-// @f4 0x1414dfc60
+// @f4 0x1414dfc60  Havok/common/base/container/bitfield/hkBitField.inl:31
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkBitFieldBase_ctor_int {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1707,7 +1707,7 @@ template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int> > >::hkBitFieldB
 }   // namespace ns_hkBitFieldBase_ctor_int
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414dfd40
+// @f4 0x1414dfd40  Havok/common/base/container/bitfield/hkBitField.h:61
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1986,7 +1986,7 @@ template hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int> > >::hkBitFieldB
 }   // namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414dfe30
+// @f4 0x1414dfe30  Havok/common/base/container/localarray/hklocalarray.h:35
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkLocalArray_int_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -2087,7 +2087,7 @@ template hkLocalArray<int>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_int_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414dfec0
+// @f4 0x1414dfec0  Havok/common/base/container/localarray/hklocalarray.h:35
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkLocalArray_ctor_hknpConstraintIdDiscriminant {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -2188,7 +2188,7 @@ template hkLocalArray<hknpConstraintId>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_ctor_hknpConstraintIdDiscriminant
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414e0330
+// @f4 0x1414e0330  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_int_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -2242,7 +2242,7 @@ hkLocalArray<int>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_int_dtor
 
-// @f4 0x1414e03f0
+// @f4 0x1414e03f0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_hknpConstraintIdDiscriminant {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -2306,7 +2306,7 @@ public:
 template class hkLocalArray<Elem>;
 }   // namespace ns_hkLocalArray_dtor_hknpConstraintIdDiscriminant
 
-// @f4 0x1414e20b0
+// @f4 0x1414e20b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hknpMaterial_copyFromArray {
 
 struct hkResult {
@@ -2393,7 +2393,7 @@ hkArrayBase<hknpMaterial>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_copyFromArray
 
-// @f4 0x1414e23d0
+// @f4 0x1414e23d0  Havok/physics/physics/dynamics/world/hknpWorld.inl:247
 namespace ns_hknpWorld_getBodyCinfo {
 // hknpWorld::getBodyCinfo  // src: PDB 1.10.155 0x1414e23d0
 
@@ -2449,7 +2449,7 @@ void hknpWorld::getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo& bodyCinfoOut) con
 }
 }   // namespace ns_hknpWorld_getBodyCinfo
 
-// @f4 0x1414e2460
+// @f4 0x1414e2460  Havok/physics/physics/dynamics/world/hknpWorld.inl:326
 namespace ns_hknpWorld_getConstraint {
 // src: PC_PDB_2019 0x1414e2460
 
@@ -2508,7 +2508,7 @@ const hknpConstraint& hknpWorld::getConstraint(hkHandle<unsigned int, 2147483647
 }
 }   // namespace ns_hknpWorld_getConstraint
 
-// @f4 0x1414e28c0
+// @f4 0x1414e28c0  Havok/common/base/container/array/hkarray.inl:202
 namespace ns_hkArrayBase_hknpBodyCinfo_removeAt {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;

@@ -12,7 +12,7 @@
 #include "shared/RegistryKey.h"
 #include "types/PipboyCommandResult.h"
 
-// @f4 0x1409f9f30
+// @f4 0x1409f9f30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetCustomMapMarkerCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -32,7 +32,7 @@ bool SetCustomMapMarkerCommand_lambda_3917b636_operator_call(const RegistryKey* 
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409f9f80
+// @f4 0x1409f9f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetCustomMapMarkerCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool SetCustomMapMarkerCommand_lambda_4b841932_operator_call(void* context, Entr
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409f9fd0
+// @f4 0x1409f9fd0  game/interface/companionapp/commands/SetCustomMapMarkerCommand.cpp:37
 namespace ns_SetCustomMapMarkerCommand_ctor {
 // src: PC_PDB_2019 0x1409f9fd0
 extern "C" void PipboyCommand_ctor(void* self, unsigned int auiId);
@@ -81,7 +81,7 @@ SetCustomMapMarkerCommand::SetCustomMapMarkerCommand(unsigned int auiId)
 }
 }   // namespace ns_SetCustomMapMarkerCommand_ctor
 
-// @f4 0x1409fa000
+// @f4 0x1409fa000  game/interface/companionapp/commands/SetCustomMapMarkerCommand.cpp:43
 namespace Json {
 
 // A JSON value: array element access and conversions.
@@ -119,7 +119,7 @@ void SetCustomMapMarkerCommand::Init(Json::Value& arguments)
     }
 }
 
-// @f4 0x1409fa1a0
+// @f4 0x1409fa1a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetCustomMapMarkerCommand_lambda_a4363942_operator_call {
 class RegistryItem;
 
@@ -139,7 +139,7 @@ bool SetCustomMapMarkerCommand_lambda_a4363942_operator_call(const RegistryKey* 
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_a4363942_operator_call
 
-// @f4 0x1409fa220
+// @f4 0x1409fa220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetCustomMapMarkerCommand_lambda_cfa7ac12_operator_call {
 class RegistryItem;
 
@@ -159,7 +159,7 @@ bool SetCustomMapMarkerCommand_lambda_cfa7ac12_operator_call(const RegistryKey* 
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_cfa7ac12_operator_call
 
-// @f4 0x1409fa2b0
+// @f4 0x1409fa2b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetCustomMapMarkerCommand_lambda_b967d141_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -172,7 +172,7 @@ bool SetCustomMapMarkerCommand_lambda_b967d141_operator_call(void*, void** aHand
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_b967d141_operator_call
 
-// @f4 0x1409fa2d0
+// @f4 0x1409fa2d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetCustomMapMarkerCommand_lambda_b967d141_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -184,7 +184,7 @@ bool SetCustomMapMarkerCommand_lambda_b967d141_helper_func_cdecl(void* aHandle) 
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_b967d141_helper_func_cdecl
 
-// @f4 0x1409fa320
+// @f4 0x1409fa320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetCustomMapMarkerCommand_lambda_0a994bb0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -204,7 +204,7 @@ bool SetCustomMapMarkerCommand_lambda_0a994bb0_operator_call(void* context, Mana
 }
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_0a994bb0_operator_call
 
-// @f4 0x1409fa370
+// @f4 0x1409fa370  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetCustomMapMarkerCommand_lambda_0a994bb0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -245,7 +245,7 @@ void* SetCustomMapMarkerCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142a766c0
+// @f4 0x142a766c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand();
@@ -265,7 +265,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCus
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetCustomMapMarkerCommand
 
-// @f4 0x142a766f0
+// @f4 0x142a766f0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -274,7 +274,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a76700
+// @f4 0x142a76700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand;
@@ -285,7 +285,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapM
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetCustomMapMarkerCommand
 
-// @f4 0x142a76710
+// @f4 0x142a76710  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SetCustomMapMarkerCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SetCustomMapMarkerCommand;
@@ -296,7 +296,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SetCust
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SetCustomMapMarkerCommand
 
-// @f4 0x142a76720
+// @f4 0x142a76720  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMarkerCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMarkerCommand;
@@ -307,7 +307,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetCustomMapMarkerCommand
 
-// @f4 0x142a76730
+// @f4 0x142a76730  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand;
 
@@ -316,7 +316,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMark
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SetCustomMapMarkerCommand);
 }
 
-// @f4 0x142a76740
+// @f4 0x142a76740  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand;
@@ -327,7 +327,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerComm
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetCustomMapMarkerCommand
 
-// @f4 0x142a76750
+// @f4 0x142a76750  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SetCustomMapMarkerCommand {
 extern float DEG_1_SetCustomMapMarkerCommand;
 extern float real_41700000;
@@ -339,7 +339,7 @@ void init_DEG_15_SetCustomMapMarkerCommand()
 }
 }   // namespace ns_init_DEG_15_SetCustomMapMarkerCommand
 
-// @f4 0x142a76770
+// @f4 0x142a76770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SetCustomMapMarkerCommand {
 extern float DEG_TO_RAD_SetCustomMapMarkerCommand;
 extern float DEG_1_SetCustomMapMarkerCommand;
@@ -350,7 +350,7 @@ void init_DEG_1_SetCustomMapMarkerCommand()
 }
 }   // namespace ns_init_DEG_1_SetCustomMapMarkerCommand
 
-// @f4 0x142a76790
+// @f4 0x142a76790  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SetCustomMapMarkerCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -359,7 +359,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SetCustomMapMarkerCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SetCustomMapMarkerCommand, 0);
 }
 
-// @f4 0x142a767a0
+// @f4 0x142a767a0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand {
 extern float fHk2BSScaleSC_SetCustomMapMarkerCommand;
 extern float fBS2HkScaleSC_SetCustomMapMarkerCommand;
@@ -371,7 +371,7 @@ float init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SetCustomMapMarkerCommand
 
-// @f4 0x142a767c0
+// @f4 0x142a767c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SetCustomMapMarkerCommand {
 extern float DEG_15_SetCustomMapMarkerCommand;
 extern float fMaxAngleToConsiderForwardC_SetCustomMapMarkerCommand;
@@ -382,7 +382,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SetCustomMapMarkerComma
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SetCustomMapMarkerCommand
 
-// @f4 0x142a767e0
+// @f4 0x142a767e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SetCustomMapMarkerCommand {
 extern float DEG_1_SetCustomMapMarkerCommand;
 extern float fSmallAngleS_SetCustomMapMarkerCommand;
@@ -393,7 +393,7 @@ void init_Movement_Constants_fSmallAngleS_SetCustomMapMarkerCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SetCustomMapMarkerCommand
 
-// @f4 0x142a76800
+// @f4 0x142a76800  bspathfinding/MovementDefines.h:208
 extern float DEG_1_SetCustomMapMarkerCommand;
 extern float fSmallAngleSpeedS_SetCustomMapMarkerCommand;
 
@@ -402,7 +402,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SetCustomMapMarkerCommand()
     fSmallAngleSpeedS_SetCustomMapMarkerCommand = DEG_1_SetCustomMapMarkerCommand;
 }
 
-// @f4 0x142a76820
+// @f4 0x142a76820  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SetCustomMapMarkerCommand {
 extern float fBS2HkScaleSC_SetCustomMapMarkerCommand;
 extern float vBS2HkScaleSC_SetCustomMapMarkerCommand;
@@ -417,7 +417,7 @@ void init_bhkConvert_vBS2HkScaleSC_SetCustomMapMarkerCommand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SetCustomMapMarkerCommand
 
-// @f4 0x142a76850
+// @f4 0x142a76850  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SetCustomMapMarkerCommand {
 extern float fHk2BSScaleSC_SetCustomMapMarkerCommand;
 extern float vHk2BSScaleSC_SetCustomMapMarkerCommand;

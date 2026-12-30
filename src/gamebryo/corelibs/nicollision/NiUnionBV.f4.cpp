@@ -3,7 +3,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "NiTransform.h"
 
-// @f4 0x141bf1e90
+// @f4 0x141bf1e90  gamebryo/corelibs/nicollision/NiUnionBV.cpp:348
 namespace ns_NiUnionBV_CreateFromStream {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -93,7 +93,7 @@ NiBoundingVolume* NiUnionBV::CreateFromStream(NiStream& stream)
 }
 }   // namespace ns_NiUnionBV_CreateFromStream
 
-// @f4 0x141bf2060
+// @f4 0x141bf2060  gamebryo/corelibs/nicollision/NiUnionBV.cpp:23
 namespace ns_NiUnionBV_ctor {
 void* NiMalloc_uint64(size_t size);
 
@@ -154,7 +154,7 @@ NiUnionBV::NiUnionBV() : m_kBoundingVolume(2, 1)
 }
 }   // namespace ns_NiUnionBV_ctor
 
-// @f4 0x141bf2370
+// @f4 0x141bf2370  gamebryo/corelibs/nicollision/NiUnionBV.cpp:89
 namespace ns_NiUnionBV_Create {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -279,7 +279,7 @@ NiBoundingVolume* NiUnionBV::Create() const
 }
 }   // namespace ns_NiUnionBV_Create
 
-// @f4 0x141bf2ca0
+// @f4 0x141bf2ca0  gamebryo/corelibs/nicollision/NiUnionBV.cpp:29
 namespace ns_NiUnionBV_ctor_2 {
 // src: FNV NiUnionBV sparse-copy reference; target RTTI NiUnionBV/NiTPrimitiveArray<NiBoundingVolume*>, virtual clone slot and all sparse counter semantics recovered independently.
 class NiBoundingVolume{public:virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void UpdateWorldData();virtual void Create();virtual NiBoundingVolume* Clone();};

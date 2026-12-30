@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142936f90
+// @f4 0x142936f90  VC/crt_bld/self_64_amd64/crt/src/crtexe.c:285
 struct Tag {};
 extern unsigned char RTC_Terminate[];
 extern unsigned char imp_getmainargs[];
@@ -50,7 +50,7 @@ void pre_cpp_init(Tag)
     return;
 }
 
-// @f4 0x142937000
+// @f4 0x142937000  VC/crt_bld/self_64_amd64/crt/src/crtexe.c:367
 // src: reasoned name
 
 void security_init_cookie();

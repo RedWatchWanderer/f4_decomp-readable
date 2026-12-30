@@ -6,7 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x1422e5680
+// @f4 0x1422e5680  Scaleform/gfx/GFx_ZlibSupport.cpp:35
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform

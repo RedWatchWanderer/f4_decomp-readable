@@ -4,7 +4,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141bd07f0
+// @f4 0x141bd07f0  gamebryo/corelibs/nimain/NiBSPNode.cpp:122
 // src: RTTI (.?AVNiBSPNode@@); compared fields from this function
 class NiBSPNode {
 public:
@@ -112,11 +112,11 @@ bool IsEqual(NiBSPNode* object, NiBSPNode* pObject)
     return true;
 }
 
-// @f4 0x141bd0960
+// @f4 0x141bd0960  gamebryo/corelibs/nimain/NiBSPNode.cpp:52
 struct Vector{float x,y,z;};struct Plane{Vector normal;float distance;int Classify(const Vector& v)const{float d=normal.x*v.x+normal.y*v.y+normal.z*v.z-distance;int side;if(d<0)side=2;else side=d>0;return side;}};
 struct Data{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;Vector second;unsigned field7c;void* p80;void* p88;void* p90;void* p98;Vector first;};struct NiCullingProcess{void* p0;void* p8;void* p10;Data* data;};struct Child{void NiAVObject_Cull(NiCullingProcess&);};struct Pair{Child* first;Child* second;};struct Object{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Pair* children;void* p130;void* p138;void* p140;void* p148;Plane plane;void NiBSPNode_OnVisible(NiCullingProcess&);};void Object::NiBSPNode_OnVisible(NiCullingProcess& kCuller){Data* data=kCuller.data;int r=plane.Classify(data->first);if(r==0){Vector v;v.x=data->second.x;v.y=data->second.y;v.z=data->second.z;r=plane.Classify(v);}Pair* p=children;Child* a=p->first;Child* b=p->second;if(r==2){if(b)b->NiAVObject_Cull(kCuller);if(a)a->NiAVObject_Cull(kCuller);}else{if(a)a->NiAVObject_Cull(kCuller);if(b)b->NiAVObject_Cull(kCuller);}}
 
-// @f4 0x141bd0d30
+// @f4 0x141bd0d30  gamebryo/corelibs/nimain/NiPlane.inl:76
 struct NiPlane
 {
     NiPoint3 m_kNormal;
@@ -135,7 +135,7 @@ __int64 NiPlane::WhichSide(const NiPoint3& kPoint)
     return side > 0.0f;
 }
 
-// @f4 0x142aefe90
+// @f4 0x142aefe90  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSPNode;
@@ -151,7 +151,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSPNode()
     ISQRT_ADDITIVE_CONSTANT_NiBSPNode = result;
 }
 
-// @f4 0x142aefeb0
+// @f4 0x142aefeb0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

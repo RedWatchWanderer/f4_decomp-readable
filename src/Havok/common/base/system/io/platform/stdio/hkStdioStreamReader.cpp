@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141896c80
+// @f4 0x141896c80  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:33
 namespace ns_hkStdioStreamReader_ctor {
 struct hkStdioStreamReader;
 
@@ -32,7 +32,7 @@ hkStdioStreamReader* hkStdioStreamReader_ctor(hkStdioStreamReader* apArg1, void*
 }
 }   // namespace ns_hkStdioStreamReader_ctor
 
-// @f4 0x141896cb0
+// @f4 0x141896cb0  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:37
 namespace ns_hkStdioStreamReader_dtor {
 extern void* hkStdioStreamReader_vftable;
 extern void* hkBaseObject_vftable;
@@ -53,7 +53,7 @@ void hkStdioStreamReader_dtor(hkStdioStreamReader* reader)
 }
 }   // namespace ns_hkStdioStreamReader_dtor
 
-// @f4 0x141896cf0
+// @f4 0x141896cf0  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:45
 // hkStdioStreamReader (Havok): stream reader over a stdio file handle.
 class hkStdioStreamReader
 {
@@ -77,7 +77,7 @@ int hkStdioStreamReader::read(void* buf, int nbytes)
     return nread;
 }
 
-// @f4 0x141896d30
+// @f4 0x141896d30  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:56
 struct Object;
 struct Object2;
 
@@ -99,7 +99,7 @@ Object2* hkStdioStreamReader_isOk(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x141896d40
+// @f4 0x141896d40  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:61
 struct Stream
 {
     char unk00[0x10];
@@ -116,7 +116,7 @@ int hkStdioStreamReader_peek(Stream* stream, void* buffer, int count)
     return read;
 }
 
-// @f4 0x141896db0
+// @f4 0x141896db0  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:74
 struct FileHandle
 {
     uint64_t unk00;
@@ -137,7 +137,7 @@ int* hkStdioStreamReader_seek(FileHandle* handle, int* result, int offset, int o
     return result;
 }
 
-// @f4 0x141896e10
+// @f4 0x141896e10  Havok/common/base/system/io/platform/stdio/hkStdioStreamReader.cpp:85
 struct StreamHolder
 {
     uint64_t unk00;
@@ -150,7 +150,7 @@ long hkStdioStreamReader_tell(StreamHolder* holder)
     return ftell(holder->file);
 }
 
-// @f4 0x141896e20
+// @f4 0x141896e20  Havok/common/base/system/io/reader/hkStreamReader.h:53
 namespace ns_hkSeekableStreamReader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

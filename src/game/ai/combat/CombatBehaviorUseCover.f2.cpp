@@ -81,7 +81,7 @@
 #include "types/CombatBehaviorContextCover.h"
 #include "types/BSFastNavmeshTriLocation.h"
 
-// @f4 0x1411b9eb0
+// @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -728,7 +728,7 @@ void CombatBehaviorContextCover::Update()
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1411badf0
+// @f4 0x1411badf0  game/ai/combat/CombatBehaviorUseCover.cpp:476
 namespace ns_CombatBehaviorContextCover_CalcCoverAdvanceChance {
 // src: PC_PDB_2019 0x1411badf0
 // CombatBehaviorContextCover::CalcCoverAdvanceChance
@@ -1121,7 +1121,7 @@ float CombatBehaviorContextCover::CalcCoverAdvanceChance() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverAdvanceChance
 
-// @f4 0x1411bcf40
+// @f4 0x1411bcf40  game/ai/combat/CombatBehaviorUseCover.cpp:1002
 namespace ns_CombatBehaviorFindCover_Update {
 // src: PC_PDB_2019 0x1411bcf40
 // CombatBehaviorFindCover::Update
@@ -1884,7 +1884,7 @@ void CombatBehaviorFindCover::Update()
 }
 }   // namespace ns_CombatBehaviorFindCover_Update
 
-// @f4 0x1411c0d30
+// @f4 0x1411c0d30  game/ai/combat/CombatBehaviorUseCover.cpp:1843
 namespace ns_CombatBehaviorAttackFromCover_Update {
 // src: PC_PDB_2019 0x1411c0d30
 // CombatBehaviorAttackFromCover::Update
@@ -2721,7 +2721,7 @@ void CombatBehaviorAttackFromCover::Update()
 }
 }   // namespace ns_CombatBehaviorAttackFromCover_Update
 
-// @f4 0x1411c13b0
+// @f4 0x1411c13b0  game/ai/combat/CombatBehaviorUseCover.cpp:1935
 namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent {
 // src: PC_PDB_2019 0x1411c13b0
 // CombatBehaviorAttackFromCover::ProcessEvent
@@ -3140,7 +3140,7 @@ void CombatBehaviorAttackFromCover::ProcessEvent(const CombatActorHitEvent&)
 }
 }   // namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent
 
-// @f4 0x1411c1d00
+// @f4 0x1411c1d00  game/ai/combat/CombatBehaviorUseCover.cpp:2104
 namespace ns_CombatBehaviorWaitBehindCover_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -3297,7 +3297,7 @@ static_assert(offsetof(CombatBehaviorWaitBehindCover, spPath) == 16,
               "path layout");
 }   // namespace ns_CombatBehaviorWaitBehindCover_Update
 
-// @f4 0x1411c5310
+// @f4 0x1411c5310  game/ai/combat/CombatBehaviorExpression.h:37
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_bool_bool_CombatBehaviorContextCover {
 class CombatBehaviorThread {
 public:
@@ -3335,7 +3335,7 @@ CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCov
 }
 }   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_bool_bool_CombatBehaviorContextCover
 
-// @f4 0x1411c5370
+// @f4 0x1411c5370  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_OpLessThan {
 class CombatBehaviorThread {
 public:
@@ -3378,7 +3378,7 @@ CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_OpLessThan
 
-// @f4 0x1411c62a0
+// @f4 0x1411c62a0  game/ai/combat/CombatBehaviorExpression.h:24
 namespace ns_OpLessThan_Apply_bool {
 class CombatBehaviorThread {
 public:
@@ -3413,7 +3413,7 @@ bool OpLessThan::Apply<bool, CombatBehaviorMemberFunc<CombatBehaviorContextCover
 }
 }   // namespace ns_OpLessThan_Apply_bool
 
-// @f4 0x1411ce4a0
+// @f4 0x1411ce4a0  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 struct TraversalFlags;
 struct Coverage {
@@ -3601,7 +3601,7 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCove
 }
 }   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1411ce740
+// @f4 0x1411ce740  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
 struct TraversalFlags;
 struct Coverage {
@@ -3780,7 +3780,7 @@ template<> SearchNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCove
 }
 }   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411ce9c0
+// @f4 0x1411ce9c0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
@@ -3931,7 +3931,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1411ceb00
+// @f4 0x1411ceb00  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
@@ -4070,7 +4070,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411cf900
+// @f4 0x1411cf900  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -4257,7 +4257,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1411cfc90
+// @f4 0x1411cfc90  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -4438,7 +4438,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411d02f0
+// @f4 0x1411d02f0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_OpLessThan {
 class CombatBehaviorThread {
 public:
@@ -4495,7 +4495,7 @@ void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBi
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_OpLessThan
 
-// @f4 0x1411d0f40
+// @f4 0x1411d0f40  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Exit {
 extern "C" const float real_ff7fffff;
 
@@ -4567,7 +4567,7 @@ void __fastcall CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_E
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Exit
 
-// @f4 0x1411d0fd0
+// @f4 0x1411d0fd0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Exit {
 
 struct BehaviorFrame {
@@ -4650,7 +4650,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>::Exit(Co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Exit
 
-// @f4 0x1411d22b0
+// @f4 0x1411d22b0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
@@ -4985,7 +4985,7 @@ bool CombatNavmeshSearchT<
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1411d28a0
+// @f4 0x1411d28a0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
@@ -5311,7 +5311,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover,
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411d3cc0
+// @f4 0x1411d3cc0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
 // src: PC_PDB_2019 0x1411d3cc0
 extern "C" float fCombatSearchLocationLOSGoalHeuristic_uValue_str;
@@ -5599,7 +5599,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSe
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1411d3d90
+// @f4 0x1411d3d90  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1411d3d90
 extern "C" float fCombatSearchLocationLOSGoalHeuristic_uValue_str;
@@ -5887,7 +5887,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSe
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411d6300
+// @f4 0x1411d6300  game/ai/combat/CombatTunnelPath.inl:103
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindFlankCover {
 extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindFlankCover(void* self);
@@ -6029,7 +6029,7 @@ int CombatNavmeshSearchTunnel<T0, T1>::UpdateSearchTunnel() {
 template int CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::UpdateSearchTunnel();
 }   // namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindFlankCover
 
-// @f4 0x1411d6c20
+// @f4 0x1411d6c20  game/ai/combat/CombatBehaviorUseCover.cpp:1590
 namespace ns_CombatChangePositionPathController_Update {
 // src: PC_PDB_2019 0x1411d6c20
 

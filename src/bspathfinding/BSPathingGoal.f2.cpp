@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
-// @f4 0x142503660
+// @f4 0x142503660  bspathfinding/BSPathingGoal.cpp:63
 
 struct Target
 {
@@ -50,7 +50,7 @@ float Target::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) con
     return result;
 }
 
-// @f4 0x142503730
+// @f4 0x142503730  bspathfinding/BSPathingGoal.cpp:98
 namespace ns_BSPathingGoal_ComputeTargetAngle {
 extern float const NI_HALF_PI_BSPathingGoal;
 extern float const real_40490fdb;
@@ -111,7 +111,7 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 }
 }   // namespace ns_BSPathingGoal_ComputeTargetAngle
 
-// @f4 0x142503940
+// @f4 0x142503940  bspathfinding/BSPathingGoal.cpp:49
 uint32_t BSPathingGoal_SetPointToFace(uint64_t self, uint64_t arPoint, float afTolerance)
 {
     *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfb);

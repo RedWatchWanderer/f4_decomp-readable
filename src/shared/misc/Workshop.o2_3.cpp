@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "types/TESOpenCloseEvent.h"
 
-// @f4 0x1429bab90
+// @f4 0x1429bab90  shared/misc/Workshop.cpp:5014
 namespace ns_init_Workshop_WorkshopUseMinimumBuildRadiusKW {
 extern unsigned char Workshop_WorkshopUseMinimumBuildRadiusKW[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -22,7 +22,7 @@ void init_Workshop_WorkshopUseMinimumBuildRadiusKW()
 }
 }   // namespace ns_init_Workshop_WorkshopUseMinimumBuildRadiusKW
 
-// @f4 0x1429babd0
+// @f4 0x1429babd0  shared/misc/Workshop.cpp:5025
 namespace ns_init_Workshop_WorkshopWallMaterialTypes {
 extern unsigned char Workshop_WorkshopWallMaterialTypes[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -36,7 +36,7 @@ void init_Workshop_WorkshopWallMaterialTypes()
 }
 }   // namespace ns_init_Workshop_WorkshopWallMaterialTypes
 
-// @f4 0x1429bac10
+// @f4 0x1429bac10  shared/misc/Workshop.cpp:4993
 namespace ns_init_Workshop_bInfiniteItems {
 
 
@@ -60,7 +60,7 @@ void InitINISetting_bInfiniteItems_Workshop()
 }
 }   // namespace ns_init_Workshop_bInfiniteItems
 
-// @f4 0x1429bac70
+// @f4 0x1429bac70  shared/misc/Workshop.cpp:4987
 namespace ns_init_Workshop_bUseAutoDrop {
 
 
@@ -84,7 +84,7 @@ void InitINISetting_bUseAutoDrop_Workshop()
 }
 }   // namespace ns_init_Workshop_bUseAutoDrop
 
-// @f4 0x1429bacd0
+// @f4 0x1429bacd0  shared/misc/Workshop.cpp:4981
 namespace ns_init_Workshop_bUseDropProxy {
 
 
@@ -108,7 +108,7 @@ void InitINISetting_bUseDropProxy_Workshop()
 }
 }   // namespace ns_init_Workshop_bUseDropProxy
 
-// @f4 0x1429bad90
+// @f4 0x1429bad90  shared/misc/Workshop.cpp:552
 namespace ns_init_bWorkshopForceGreenDefaultShader {
 
 
@@ -132,7 +132,7 @@ void InitINISetting_bWorkshopForceGreenDefaultShader_Workshop()
 }
 }   // namespace ns_init_bWorkshopForceGreenDefaultShader
 
-// @f4 0x1429bae50
+// @f4 0x1429bae50  shared/misc/Workshop.cpp:554
 namespace ns_init_bWorkshopShaderOutlineByDefault {
 
 
@@ -156,7 +156,7 @@ void InitINISetting_bWorkshopShaderOutlineByDefault_Workshop()
 }
 }   // namespace ns_init_bWorkshopShaderOutlineByDefault
 
-// @f4 0x1429baeb0
+// @f4 0x1429baeb0  shared/misc/Workshop.cpp:8525
 namespace ns_init_Workshop_bWorkshopShowItemsUsedMessage {
 
 
@@ -180,7 +180,7 @@ void InitINISetting_bWorkshopShowItemsUsedMessage_Workshop()
 }
 }   // namespace ns_init_Workshop_bWorkshopShowItemsUsedMessage
 
-// @f4 0x1429baf10
+// @f4 0x1429baf10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Workshop {
 extern float fHk2BSScaleSC_Workshop;
 extern float fBS2HkScaleSC_Workshop;
@@ -191,7 +191,7 @@ void init_bhkConvert_fBS2HkScaleSC_Workshop()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Workshop
 
-// @f4 0x1429baf30
+// @f4 0x1429baf30  shared/misc/Workshop.cpp:148
 namespace ns_init_fCreatedScrapplePhysicsRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -228,7 +228,7 @@ void InitINISetting_fCreatedScrapplePhysicsRadius_Havok()
 }
 }   // namespace ns_init_fCreatedScrapplePhysicsRadius
 
-// @f4 0x1429bafa0
+// @f4 0x1429bafa0  shared/misc/Workshop.cpp:4984
 namespace ns_init_Workshop_fDropModeCastDist {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -265,7 +265,7 @@ void InitINISetting_fDropModeCastDist_Workshop()
 }
 }   // namespace ns_init_Workshop_fDropModeCastDist
 
-// @f4 0x1429bb010
+// @f4 0x1429bb010  shared/misc/Workshop.cpp:5092
 namespace ns_init_Workshop_Budget_fEffectShaderDrawCountPerGeometry {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -302,7 +302,7 @@ void InitINISetting_fEffectShaderDrawCountPerGeometry_Workshop()
 }
 }   // namespace ns_init_Workshop_Budget_fEffectShaderDrawCountPerGeometry
 
-// @f4 0x1429bb080
+// @f4 0x1429bb080  shared/misc/Workshop.cpp:4974
 namespace ns_init_Workshop_fItemHoldDistantSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -339,7 +339,7 @@ void InitINISetting_fItemHoldDistantSpeed_Workshop()
 }
 }   // namespace ns_init_Workshop_fItemHoldDistantSpeed
 
-// @f4 0x1429bb0f0
+// @f4 0x1429bb0f0  shared/misc/Workshop.cpp:4990
 namespace ns_init_Workshop_fItemPlacementRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -376,7 +376,7 @@ void InitINISetting_fItemPlacementRadius_Workshop()
 }
 }   // namespace ns_init_Workshop_fItemPlacementRadius
 
-// @f4 0x1429bb160
+// @f4 0x1429bb160  shared/misc/Workshop.cpp:4973
 namespace ns_init_Workshop_fItemRotationSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -413,7 +413,7 @@ void InitINISetting_fItemRotationSpeed_Workshop()
 }
 }   // namespace ns_init_Workshop_fItemRotationSpeed
 
-// @f4 0x1429bb1d0
+// @f4 0x1429bb1d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop {
 extern float DEG_15_Workshop;
 extern float fMaxAngleToConsiderForwardC_Workshop;
@@ -424,7 +424,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Workshop
 
-// @f4 0x1429bb1f0
+// @f4 0x1429bb1f0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Workshop {
 extern float DEG_15_Workshop;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Workshop;
@@ -435,7 +435,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Workshop
 
-// @f4 0x1429bb210
+// @f4 0x1429bb210  shared/misc/Workshop.cpp:4579
 namespace ns_init_Workshop_fMaxPushAwayDistance {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -472,7 +472,7 @@ void InitGameSetting_fMaxPushAwayDistance()
 }
 }   // namespace ns_init_Workshop_fMaxPushAwayDistance
 
-// @f4 0x1429bb280
+// @f4 0x1429bb280  shared/misc/Workshop.cpp:4575
 namespace ns_init_Workshop_fMinIntersectToleranceMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -509,7 +509,7 @@ void InitINISetting_fMinIntersectToleranceMult_Workshop()
 }
 }   // namespace ns_init_Workshop_fMinIntersectToleranceMult
 
-// @f4 0x1429bb2f0
+// @f4 0x1429bb2f0  shared/misc/Workshop.cpp:11840
 namespace ns_init_Workshop_fPlayerOutsideBuildAreaTimerDuration {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -546,7 +546,7 @@ void InitGameSetting_fPlayerOutsideBuildAreaTimerDuration()
 }
 }   // namespace ns_init_Workshop_fPlayerOutsideBuildAreaTimerDuration
 
-// @f4 0x1429bb360
+// @f4 0x1429bb360  shared/misc/Workshop.cpp:4577
 namespace ns_init_Workshop_fPointInFrustumRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -583,7 +583,7 @@ void InitINISetting_fPointInFrustumRadius_Workshop()
 }
 }   // namespace ns_init_Workshop_fPointInFrustumRadius
 
-// @f4 0x1429bb3d0
+// @f4 0x1429bb3d0  shared/misc/Workshop.cpp:5767
 namespace ns_init_Workshop_fRecalculateResourcesMaxTime {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -620,7 +620,7 @@ void InitINISetting_fRecalculateResourcesMaxTime_Workshop()
 }
 }   // namespace ns_init_Workshop_fRecalculateResourcesMaxTime
 
-// @f4 0x1429bb440
+// @f4 0x1429bb440  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Workshop {
 extern float DEG_1_Workshop;
 extern float fSmallAngleS_Workshop;
@@ -631,7 +631,7 @@ void init_Movement_Constants_fSmallAngleS_Workshop()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Workshop
 
-// @f4 0x1429bb460
+// @f4 0x1429bb460  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Workshop {
 extern float DEG_1_Workshop;
 extern float fSmallAngleSpeedS_Workshop;
@@ -642,7 +642,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Workshop()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Workshop
 
-// @f4 0x1429bb480
+// @f4 0x1429bb480  shared/misc/Workshop.cpp:4977
 namespace ns_init_Workshop_fSnapHorizontalUnits {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -679,7 +679,7 @@ void InitINISetting_fSnapHorizontalUnits_Workshop()
 }
 }   // namespace ns_init_Workshop_fSnapHorizontalUnits
 
-// @f4 0x1429bb4f0
+// @f4 0x1429bb4f0  shared/misc/Workshop.cpp:4978
 namespace ns_init_Workshop_fSnapRotationDegrees {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -716,7 +716,7 @@ void InitINISetting_fSnapRotationDegrees_Workshop()
 }
 }   // namespace ns_init_Workshop_fSnapRotationDegrees
 
-// @f4 0x1429bb560
+// @f4 0x1429bb560  shared/misc/Workshop.cpp:4976
 namespace ns_init_Workshop_fSnapVerticalUnits {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -753,7 +753,7 @@ void InitINISetting_fSnapVerticalUnits_Workshop()
 }
 }   // namespace ns_init_Workshop_fSnapVerticalUnits
 
-// @f4 0x1429bb5d0
+// @f4 0x1429bb5d0  shared/misc/Workshop.cpp:480
 namespace ns_init_fWireConnectEffectColorB {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -790,7 +790,7 @@ void InitINISetting_fWireConnectEffectColorB_Workshop()
 }
 }   // namespace ns_init_fWireConnectEffectColorB
 
-// @f4 0x1429bb640
+// @f4 0x1429bb640  shared/misc/Workshop.cpp:479
 namespace ns_init_fWireConnectEffectColorG {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -827,7 +827,7 @@ void InitINISetting_fWireConnectEffectColorG_Workshop()
 }
 }   // namespace ns_init_fWireConnectEffectColorG
 
-// @f4 0x1429bb6b0
+// @f4 0x1429bb6b0  shared/misc/Workshop.cpp:478
 namespace ns_init_fWireConnectEffectColorR {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -864,7 +864,7 @@ void InitINISetting_fWireConnectEffectColorR_Workshop()
 }
 }   // namespace ns_init_fWireConnectEffectColorR
 
-// @f4 0x1429bb720
+// @f4 0x1429bb720  shared/misc/Workshop.cpp:4581
 namespace ns_init_Workshop_fWorkshopBuildBaseTimer {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -901,7 +901,7 @@ void InitGameSetting_fWorkshopBuildBaseTimer()
 }
 }   // namespace ns_init_Workshop_fWorkshopBuildBaseTimer
 
-// @f4 0x1429bb790
+// @f4 0x1429bb790  shared/misc/Workshop.cpp:4582
 namespace ns_init_Workshop_fWorkshopBuildResourceTimer {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -938,7 +938,7 @@ void InitGameSetting_fWorkshopBuildResourceTimer()
 }
 }   // namespace ns_init_Workshop_fWorkshopBuildResourceTimer
 
-// @f4 0x1429bb800
+// @f4 0x1429bb800  shared/misc/Workshop.cpp:709
 namespace ns_init_fWorkshopDropProxyMaxZDelta {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -975,7 +975,7 @@ void InitINISetting_fWorkshopDropProxyMaxZDelta_Workshop()
 }
 }   // namespace ns_init_fWorkshopDropProxyMaxZDelta
 
-// @f4 0x1429bb870
+// @f4 0x1429bb870  shared/misc/Workshop.cpp:453
 namespace ns_init_fWorkshopExperienceBase {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1012,7 +1012,7 @@ void InitGameSetting_fWorkshopExperienceBase()
 }
 }   // namespace ns_init_fWorkshopExperienceBase
 
-// @f4 0x1429bb8e0
+// @f4 0x1429bb8e0  shared/misc/Workshop.cpp:454
 namespace ns_init_fWorkshopExperienceMax {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1049,7 +1049,7 @@ void InitGameSetting_fWorkshopExperienceMax()
 }
 }   // namespace ns_init_fWorkshopExperienceMax
 
-// @f4 0x1429bb950
+// @f4 0x1429bb950  shared/misc/Workshop.cpp:452
 namespace ns_init_fWorkshopExperienceMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1086,7 +1086,7 @@ void InitGameSetting_fWorkshopExperienceMult()
 }
 }   // namespace ns_init_fWorkshopExperienceMult
 
-// @f4 0x1429bb9c0
+// @f4 0x1429bb9c0  shared/misc/Workshop.cpp:10328
 namespace ns_init_Workshop_fWorkshopForwardCastMaxXYBound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1123,7 +1123,7 @@ void InitINISetting_fWorkshopForwardCastMaxXYBound_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopForwardCastMaxXYBound
 
-// @f4 0x1429bba30
+// @f4 0x1429bba30  shared/misc/Workshop.cpp:4565
 namespace ns_init_Workshop_fWorkshopItemConnectPointQueryRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1160,7 +1160,7 @@ void InitINISetting_fWorkshopItemConnectPointQueryRadius_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopItemConnectPointQueryRadius
 
-// @f4 0x1429bbaa0
+// @f4 0x1429bbaa0  shared/misc/Workshop.cpp:1217
 namespace ns_init_fWorkshopItemWouldBeSnappedDistance {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1197,7 +1197,7 @@ void InitINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop()
 }
 }   // namespace ns_init_fWorkshopItemWouldBeSnappedDistance
 
-// @f4 0x1429bbb10
+// @f4 0x1429bbb10  shared/misc/Workshop.cpp:178
 namespace ns_init_Workshop_fWorkshopRepairComponentMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1234,7 +1234,7 @@ void InitGameSetting_fWorkshopRepairComponentMult()
 }
 }   // namespace ns_init_Workshop_fWorkshopRepairComponentMult
 
-// @f4 0x1429bbb80
+// @f4 0x1429bbb80  shared/misc/Workshop.cpp:5010
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxFloraRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1271,7 +1271,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxFloraRadius()
 }
 }   // namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxFloraRadius
 
-// @f4 0x1429bbbf0
+// @f4 0x1429bbbf0  shared/misc/Workshop.cpp:5012
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxKeywordRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1308,7 +1308,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxKeywordRadius()
 }
 }   // namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxKeywordRadius
 
-// @f4 0x1429bbc60
+// @f4 0x1429bbc60  shared/misc/Workshop.cpp:5011
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxTurretRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1345,7 +1345,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxTurretRadius()
 }
 }   // namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxTurretRadius
 
-// @f4 0x1429bbcd0
+// @f4 0x1429bbcd0  shared/misc/Workshop.cpp:5013
 namespace ns_init_Workshop_fWorkshopRestrictedBuildSpacing {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1382,7 +1382,7 @@ void InitGameSetting_fWorkshopRestrictedBuildSpacing()
 }
 }   // namespace ns_init_Workshop_fWorkshopRestrictedBuildSpacing
 
-// @f4 0x1429bbd40
+// @f4 0x1429bbd40  shared/misc/Workshop.cpp:555
 namespace ns_init_fWorkshopShaderOutlineBurstAmount {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1419,7 +1419,7 @@ void InitINISetting_fWorkshopShaderOutlineBurstAmount_Workshop()
 }
 }   // namespace ns_init_fWorkshopShaderOutlineBurstAmount
 
-// @f4 0x1429bbe20
+// @f4 0x1429bbe20  shared/misc/Workshop.cpp:9070
 namespace ns_init_Workshop_fWorkshopShapeCastMinNormal {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1456,7 +1456,7 @@ void InitINISetting_fWorkshopShapeCastMinNormal_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopShapeCastMinNormal
 
-// @f4 0x1429bbe90
+// @f4 0x1429bbe90  shared/misc/Workshop.cpp:6850
 namespace ns_init_Workshop_fWorkshopShelterCheckHeight {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1493,7 +1493,7 @@ void InitINISetting_fWorkshopShelterCheckHeight_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopShelterCheckHeight
 
-// @f4 0x1429bbf70
+// @f4 0x1429bbf70  shared/misc/Workshop.cpp:4571
 namespace ns_init_Workshop_fWorkshopSnapIntersectOffset {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1530,7 +1530,7 @@ void InitINISetting_fWorkshopSnapIntersectOffset_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopSnapIntersectOffset
 
-// @f4 0x1429bbfe0
+// @f4 0x1429bbfe0  shared/misc/Workshop.cpp:4569
 namespace ns_init_Workshop_fWorkshopSnapIntersectTolerance {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1567,7 +1567,7 @@ void InitINISetting_fWorkshopSnapIntersectTolerance_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopSnapIntersectTolerance
 
-// @f4 0x1429bc130
+// @f4 0x1429bc130  shared/misc/Workshop.cpp:10982
 namespace ns_init_Workshop_fWorkshopSupportedItemBoundsMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1604,7 +1604,7 @@ void InitINISetting_fWorkshopSupportedItemBoundsMult_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopSupportedItemBoundsMult
 
-// @f4 0x1429bc1a0
+// @f4 0x1429bc1a0  shared/misc/Workshop.cpp:10981
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastLength {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1641,7 +1641,7 @@ void InitINISetting_fWorkshopSupportedItemRayCastLength_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopSupportedItemRayCastLength
 
-// @f4 0x1429bc210
+// @f4 0x1429bc210  shared/misc/Workshop.cpp:10980
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastStart {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1678,7 +1678,7 @@ void InitINISetting_fWorkshopSupportedItemRayCastStart_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopSupportedItemRayCastStart
 
-// @f4 0x1429bc280
+// @f4 0x1429bc280  shared/misc/Workshop.cpp:11006
 namespace ns_init_Workshop_fWorkshopThinItemCeilingCheckHeight {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1715,7 +1715,7 @@ void InitINISetting_fWorkshopThinItemCeilingCheckHeight_Workshop()
 }
 }   // namespace ns_init_Workshop_fWorkshopThinItemCeilingCheckHeight
 
-// @f4 0x1429bc360
+// @f4 0x1429bc360  shared/misc/Workshop.cpp:4506
 namespace ns_init_Workshop_hCurrentPowerConnection {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hCurrentPowerConnection;
@@ -1726,7 +1726,7 @@ void init_Workshop_hCurrentPowerConnection()
 }
 }   // namespace ns_init_Workshop_hCurrentPowerConnection
 
-// @f4 0x1429bc370
+// @f4 0x1429bc370  shared/misc/Workshop.cpp:4488
 namespace ns_init_Workshop_hCurrentSettledRef {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hCurrentSettledRef;
@@ -1737,7 +1737,7 @@ void init_Workshop_hCurrentSettledRef()
 }
 }   // namespace ns_init_Workshop_hCurrentSettledRef
 
-// @f4 0x1429bc380
+// @f4 0x1429bc380  shared/misc/Workshop.cpp:4514
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hCurrentWorkshop;
 
@@ -1746,7 +1746,7 @@ void init_Workshop_hCurrentWorkshop()
 	Workshop_hCurrentWorkshop = BSUntypedPointerHandle_21_5_hNull;
 }
 
-// @f4 0x1429bc390
+// @f4 0x1429bc390  shared/misc/Workshop.cpp:4502
 namespace ns_init_Workshop_hEditSplineConnection {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hEditSplineConnection;
@@ -1757,7 +1757,7 @@ void init_Workshop_hEditSplineConnection()
 }
 }   // namespace ns_init_Workshop_hEditSplineConnection
 
-// @f4 0x1429bc3a0
+// @f4 0x1429bc3a0  shared/misc/Workshop.cpp:4510
 namespace ns_init_Workshop_hFirstPowerConnection {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hFirstPowerConnection;
@@ -1768,7 +1768,7 @@ void init_Workshop_hFirstPowerConnection()
 }
 }   // namespace ns_init_Workshop_hFirstPowerConnection
 
-// @f4 0x1429bc3b0
+// @f4 0x1429bc3b0  shared/misc/Workshop.cpp:4498
 namespace ns_init_Workshop_hLastPlacedSplineMarker {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hLastPlacedSplineMarker;
@@ -1779,7 +1779,7 @@ void init_Workshop_hLastPlacedSplineMarker()
 }
 }   // namespace ns_init_Workshop_hLastPlacedSplineMarker
 
-// @f4 0x1429bc3c0
+// @f4 0x1429bc3c0  shared/misc/Workshop.cpp:4515
 namespace ns_init_Workshop_hLastWorkshop {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hLastWorkshop;
@@ -1790,7 +1790,7 @@ void init_Workshop_hLastWorkshop()
 }
 }   // namespace ns_init_Workshop_hLastWorkshop
 
-// @f4 0x1429bc3d0
+// @f4 0x1429bc3d0  shared/misc/Workshop.cpp:4485
 namespace ns_init_Workshop_hPlacementItem {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_hPlacementItem;
@@ -1801,7 +1801,7 @@ void init_Workshop_hPlacementItem()
 }
 }   // namespace ns_init_Workshop_hPlacementItem
 
-// @f4 0x1429bc3e0
+// @f4 0x1429bc3e0  shared/misc/Workshop.cpp:1896
 namespace ns_init_PowerUtils_hSparksRefr {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int PowerUtils_hSparksRefr;
@@ -1812,7 +1812,7 @@ void init_PowerUtils_hSparksRefr()
 }
 }   // namespace ns_init_PowerUtils_hSparksRefr
 
-// @f4 0x1429bc3f0
+// @f4 0x1429bc3f0  shared/misc/Workshop.cpp:10978
 namespace ns_init_Workshop_kLastGroundInfo {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* apBase);                 // BSTArrayBase::BSTArrayBase
@@ -1861,7 +1861,7 @@ void init_Workshop_kLastGroundInfo()
 }
 }   // namespace ns_init_Workshop_kLastGroundInfo
 
-// @f4 0x1429bc470
+// @f4 0x1429bc470  shared/misc/Workshop.cpp:12038
 namespace ns_init_Workshop_kReferenceEventSink {
 void atexit_Workshop_kReferenceEventSink();
 int atexit_atonexit(void (*fn)());
@@ -1874,7 +1874,7 @@ int RegisterExitDestructor_Workshop_WorkshopReferenceEventSink()
 }
 }   // namespace ns_init_Workshop_kReferenceEventSink
 
-// @f4 0x1429bc480
+// @f4 0x1429bc480  shared/misc/Workshop.cpp:11518
 namespace ns_init_Workshop_ppAssignmentCategoryActorValueFormsA {
 struct Entry { char unknown000[0x38]; };
 struct Globals { char unknown000[0x358]; void* first; char unknown360[8]; void* second; };
@@ -1894,7 +1894,7 @@ void init_Workshop_ppAssignmentCategoryActorValueFormsA()
 }
 }   // namespace ns_init_Workshop_ppAssignmentCategoryActorValueFormsA
 
-// @f4 0x1429bc6b0
+// @f4 0x1429bc6b0  shared/misc/Workshop.cpp:8586
 namespace ns_init_Workshop_sWorkshopCannotRepairItemPrompt {
 class GameSettingCollectionForRegistration {
 public:
@@ -1920,7 +1920,7 @@ int RegisterSWorkshopCannotRepairItemPrompt() {
 }
 }   // namespace ns_init_Workshop_sWorkshopCannotRepairItemPrompt
 
-// @f4 0x1429bc710
+// @f4 0x1429bc710  shared/misc/Workshop.cpp:5049
 namespace ns_init_Workshop_sWorkshopContainerContentsTransferred {
 class GameSettingCollectionForRegistration {
 public:
@@ -1946,7 +1946,7 @@ int RegisterSWorkshopContainerContentsTransferred() {
 }
 }   // namespace ns_init_Workshop_sWorkshopContainerContentsTransferred
 
-// @f4 0x1429bc770
+// @f4 0x1429bc770  shared/misc/Workshop.cpp:5050
 namespace ns_init_Workshop_sWorkshopItemStored {
 class GameSettingCollectionForRegistration {
 public:
@@ -1972,7 +1972,7 @@ int RegisterSWorkshopItemStored() {
 }
 }   // namespace ns_init_Workshop_sWorkshopItemStored
 
-// @f4 0x1429bc7d0
+// @f4 0x1429bc7d0  shared/misc/Workshop.cpp:5052
 namespace ns_init_Workshop_sWorkshopItemsUsed {
 class GameSettingCollectionForRegistration {
 public:
@@ -1998,7 +1998,7 @@ int RegisterSWorkshopItemsUsed() {
 }
 }   // namespace ns_init_Workshop_sWorkshopItemsUsed
 
-// @f4 0x1429bc9b0
+// @f4 0x1429bc9b0  shared/misc/Workshop.cpp:142
 namespace ns_init_sWorkshopMenuScrapText {
 class GameSettingCollectionForRegistration {
 public:
@@ -2024,7 +2024,7 @@ int RegisterSWorkshopMenuScrapText() {
 }
 }   // namespace ns_init_sWorkshopMenuScrapText
 
-// @f4 0x1429bca10
+// @f4 0x1429bca10  shared/misc/Workshop.cpp:5046
 namespace ns_init_Workshop_sWorkshopRatingBeds {
 class GameSettingCollectionForRegistration {
 public:
@@ -2050,7 +2050,7 @@ int RegisterSWorkshopRatingBeds() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingBeds
 
-// @f4 0x1429bca70
+// @f4 0x1429bca70  shared/misc/Workshop.cpp:5034
 namespace ns_init_Workshop_sWorkshopRatingFood {
 class GameSettingCollectionForRegistration {
 public:
@@ -2076,7 +2076,7 @@ int RegisterSWorkshopRatingFood() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingFood
 
-// @f4 0x1429bcad0
+// @f4 0x1429bcad0  shared/misc/Workshop.cpp:5036
 namespace ns_init_Workshop_sWorkshopRatingHappiness {
 class GameSettingCollectionForRegistration {
 public:
@@ -2102,7 +2102,7 @@ int RegisterSWorkshopRatingHappiness() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingHappiness
 
-// @f4 0x1429bcb30
+// @f4 0x1429bcb30  shared/misc/Workshop.cpp:5038
 namespace ns_init_Workshop_sWorkshopRatingPopulation {
 class GameSettingCollectionForRegistration {
 public:
@@ -2128,7 +2128,7 @@ int RegisterSWorkshopRatingPopulation() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPopulation
 
-// @f4 0x1429bcb90
+// @f4 0x1429bcb90  shared/misc/Workshop.cpp:5044
 namespace ns_init_Workshop_sWorkshopRatingPower {
 class GameSettingCollectionForRegistration {
 public:
@@ -2154,7 +2154,7 @@ int RegisterSWorkshopRatingPower() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPower
 
-// @f4 0x1429bcbf0
+// @f4 0x1429bcbf0  shared/misc/Workshop.cpp:5040
 namespace ns_init_Workshop_sWorkshopRatingSafety {
 class GameSettingCollectionForRegistration {
 public:
@@ -2180,7 +2180,7 @@ int RegisterSWorkshopRatingSafety() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingSafety
 
-// @f4 0x1429bcc50
+// @f4 0x1429bcc50  shared/misc/Workshop.cpp:5042
 namespace ns_init_Workshop_sWorkshopRatingWater {
 class GameSettingCollectionForRegistration {
 public:
@@ -2206,7 +2206,7 @@ int RegisterSWorkshopRatingWater() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingWater
 
-// @f4 0x1429bccb0
+// @f4 0x1429bccb0  shared/misc/Workshop.cpp:5053
 namespace ns_init_Workshop_sWorkshopRedundantWiresRemoved {
 class GameSettingCollectionForRegistration {
 public:
@@ -2232,7 +2232,7 @@ int RegisterSWorkshopRedundantWiresRemoved() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRedundantWiresRemoved
 
-// @f4 0x1429bcd10
+// @f4 0x1429bcd10  shared/misc/Workshop.cpp:8585
 namespace ns_init_Workshop_sWorkshopRepairItemPrompt {
 class GameSettingCollectionForRegistration {
 public:
@@ -2258,7 +2258,7 @@ int RegisterSWorkshopRepairItemPrompt() {
 }
 }   // namespace ns_init_Workshop_sWorkshopRepairItemPrompt
 
-// @f4 0x1429bcd70
+// @f4 0x1429bcd70  shared/misc/Workshop.cpp:8280
 namespace ns_init_Workshop_sWorkshopScrapItemPrompt {
 class GameSettingCollectionForRegistration {
 public:
@@ -2284,7 +2284,7 @@ int RegisterSWorkshopScrapItemPrompt() {
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapItemPrompt
 
-// @f4 0x1429bcdd0
+// @f4 0x1429bcdd0  shared/misc/Workshop.cpp:8281
 namespace ns_init_Workshop_sWorkshopScrapPrompt {
 class GameSettingCollectionForRegistration {
 public:
@@ -2310,7 +2310,7 @@ int RegisterSWorkshopScrapPrompt() {
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapPrompt
 
-// @f4 0x1429bce30
+// @f4 0x1429bce30  shared/misc/Workshop.cpp:8445
 namespace ns_init_Workshop_sWorkshopStoreItemPrompt {
 class GameSettingCollectionForRegistration {
 public:
@@ -2336,7 +2336,7 @@ int RegisterSWorkshopStoreItemPrompt() {
 }
 }   // namespace ns_init_Workshop_sWorkshopStoreItemPrompt
 
-// @f4 0x1429bce90
+// @f4 0x1429bce90  shared/misc/Workshop.cpp:5051
 namespace ns_init_Workshop_sWorkshopWallItemsStored {
 class GameSettingCollectionForRegistration {
 public:
@@ -2362,7 +2362,7 @@ int RegisterSWorkshopWallItemsStored() {
 }
 }   // namespace ns_init_Workshop_sWorkshopWallItemsStored
 
-// @f4 0x1429bcef0
+// @f4 0x1429bcef0  shared/misc/Workshop.cpp:8446
 namespace ns_init_Workshop_sWorkshopWire {
 class GameSettingCollectionForRegistration {
 public:
@@ -2388,7 +2388,7 @@ int RegisterSWorkshopWire() {
 }
 }   // namespace ns_init_Workshop_sWorkshopWire
 
-// @f4 0x1429bcf50
+// @f4 0x1429bcf50  shared/misc/Workshop.cpp:176
 namespace ns_init_Workshop_spInputLayer {
 void atexit_Workshop_spInputLayer();
 void atexit_atonexit(void (*cleanup)());
@@ -2400,7 +2400,7 @@ void init_Workshop_spInputLayer()
 }
 }   // namespace ns_init_Workshop_spInputLayer
 
-// @f4 0x1429bcf60
+// @f4 0x1429bcf60  shared/misc/Workshop.cpp:12042
 namespace ns_init_Workshop_spSharedScrappableNPSystemData {
 void atexit_Workshop_spSharedScrappableNPSystemData();
 void atexit_atonexit(void (*cleanup)());
@@ -2412,7 +2412,7 @@ void init_Workshop_spSharedScrappableNPSystemData()
 }
 }   // namespace ns_init_Workshop_spSharedScrappableNPSystemData
 
-// @f4 0x1429bcf70
+// @f4 0x1429bcf70  shared/misc/Workshop.cpp:5082
 namespace ns_init_Workshop_uWorkshopBudgetDrawCount {
 
 
@@ -2436,7 +2436,7 @@ void InitINISetting_uWorkshopBudgetDrawCount_Workshop()
 }
 }   // namespace ns_init_Workshop_uWorkshopBudgetDrawCount
 
-// @f4 0x1429bcfd0
+// @f4 0x1429bcfd0  shared/misc/Workshop.cpp:5081
 namespace ns_init_Workshop_uWorkshopBudgetTriangleCount {
 
 
@@ -2460,7 +2460,7 @@ void InitINISetting_uWorkshopBudgetTriangleCount_Workshop()
 }
 }   // namespace ns_init_Workshop_uWorkshopBudgetTriangleCount
 
-// @f4 0x1429bd0f0
+// @f4 0x1429bd0f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Workshop {
 extern "C" float fBS2HkScaleSC_Workshop;
 extern "C" float vBS2HkScaleSC_Workshop;
@@ -2477,7 +2477,7 @@ void init_bhkConvert_vBS2HkScaleSC_Workshop()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Workshop
 
-// @f4 0x1429bd120
+// @f4 0x1429bd120  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Workshop {
 extern "C" float fHk2BSScaleSC_Workshop;
 extern "C" float vHk2BSScaleSC_Workshop;

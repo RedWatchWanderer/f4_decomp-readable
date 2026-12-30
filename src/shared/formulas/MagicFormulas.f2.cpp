@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "types/MagicFormulas.h"
 
-// @f4 0x140665f20
+// @f4 0x140665f20  shared/formulas/MagicFormulas.cpp:405
 extern SettingT<GameSettingCollection> fWortcraftStrCostDenom;
 
 
@@ -17,7 +17,7 @@ int MagicFormulas::CalcWortcraftMagnitude(float afEffectStrength, int aiEffectCo
     return static_cast<int>(afEffectStrength / (divisor != 0.0f ? divisor : 1.0f));
 }
 
-// @f4 0x140665f80
+// @f4 0x140665f80  shared/formulas/MagicFormulas.cpp:427
 extern float fMagicCEEnchantMagOffset_uValue_str;
 extern float real_3f000000;
 extern float real_3f800000;

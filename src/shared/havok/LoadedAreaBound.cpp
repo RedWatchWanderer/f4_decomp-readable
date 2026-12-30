@@ -41,7 +41,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406364b0
+// @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -55,7 +55,7 @@ bool LoadedAreaBound_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_LoadedAreaBound_lambda_3917b636_operator_call
 
-// @f4 0x140636500
+// @f4 0x140636500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadedAreaBound_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -83,7 +83,7 @@ bool LoadedAreaBound_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_LoadedAreaBound_lambda_4b841932_operator_call
 
-// @f4 0x140636550
+// @f4 0x140636550  shared/havok/LoadedAreaBound.cpp:87
 namespace ns_LoadedAreaBound_ctor {
 // LoadedAreaBound default constructor.
 
@@ -147,7 +147,7 @@ LoadedAreaBound::LoadedAreaBound()
 }
 }   // namespace ns_LoadedAreaBound_ctor
 
-// @f4 0x1406365e0
+// @f4 0x1406365e0  shared/havok/LoadedAreaBound.cpp:95
 namespace ns_LoadedAreaBound_dtor {
 class LoadedAreaBound;
 void LoadedAreaBound_dtor(uint8_t *self);
@@ -190,7 +190,7 @@ void LoadedAreaBound_dtor(uint8_t *self)
 }
 }   // namespace ns_LoadedAreaBound_dtor
 
-// @f4 0x140637140
+// @f4 0x140637140  shared/havok/LoadedAreaBound.cpp:594
 namespace ns_LoadedAreaBound_Clear {
 extern uint64_t LoadedAreaBound_HitListS;
 extern uint32_t LoadedAreaBound_HitListS_iSize;
@@ -231,7 +231,7 @@ void LoadedAreaBound_Clear(int64_t self)
 }
 }   // namespace ns_LoadedAreaBound_Clear
 
-// @f4 0x1406371f0
+// @f4 0x1406371f0  shared/havok/LoadedAreaBound.cpp:435
 namespace ns_LoadedAreaBound_InitSDM {
 // addr: 0x1406371f0
 // src: reasoned, PC_PDB_2019 0x1406371f0 (LoadedAreaBound::InitSDM, local shapeBuildConfig)
@@ -296,7 +296,7 @@ void LocalLoadedAreaBound::LoadedAreaBound_InitSDM()
 }
 }   // namespace ns_LoadedAreaBound_InitSDM
 
-// @f4 0x140637b80
+// @f4 0x140637b80  shared/havok/LoadedAreaBound.cpp:553
 namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound {
 class hknpBSWorld;
 struct bhkWorld {
@@ -329,7 +329,7 @@ void LoadedAreaBound::CheckForDynamicBodiesOutsideBound()
 }
 }   // namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound
 
-// @f4 0x140637bd0
+// @f4 0x140637bd0  shared/havok/LoadedAreaBound.cpp:571
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_LoadedAreaBound_WarpBodiesNotOverlappingBound {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -472,7 +472,7 @@ void LoadedAreaBound::WarpBodiesNotOverlappingBound(
 }   // namespace ns_LoadedAreaBound_WarpBodiesNotOverlappingBound
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1406388a0
+// @f4 0x1406388a0  shared/havok/LoadedAreaBound.cpp:724
 namespace ns_LoadedAreaBound_WarpActor {
 class LoadedAreaBound;
 struct Actor {
@@ -492,7 +492,7 @@ void LoadedAreaBound_WarpActor(LoadedAreaBound* self, Actor* apActor, void* arBo
 }
 }   // namespace ns_LoadedAreaBound_WarpActor
 
-// @f4 0x140639000
+// @f4 0x140639000  shared/havok/LoadedAreaBound.cpp:854
 namespace ns_LoadedAreaBound_ClearBound {
 
 
@@ -561,7 +561,7 @@ void LoadedAreaBound::ClearBound(unsigned int aiIndex)
 }
 }   // namespace ns_LoadedAreaBound_ClearBound
 
-// @f4 0x1406390e0
+// @f4 0x1406390e0  shared/havok/LoadedAreaBound.cpp:876
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_LoadedAreaBound_ContactEvent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -732,7 +732,7 @@ void LoadedAreaBound::ContactEvent(hknpEventHandlerInput const& arInput, hknpEve
 }   // namespace ns_LoadedAreaBound_ContactEvent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140639230
+// @f4 0x140639230  shared/havok/LoadedAreaBound.cpp:894
 namespace ns_LoadedAreaBound_BroadphaseExit {
 
 
@@ -776,7 +776,7 @@ void LoadedAreaBound::BroadphaseExit(const hknpEventHandlerInput& input, const h
 }
 }   // namespace ns_LoadedAreaBound_BroadphaseExit
 
-// @f4 0x140639250
+// @f4 0x140639250  shared/havok/LoadedAreaBound.cpp:905
 // src: PC_PDB_2019 0x140639250
 // LoadedAreaBound::ComputeSpeedReflector: speed scale to apply to a body hitting one of the bound walls.
 
@@ -821,7 +821,7 @@ hkVector4f LoadedAreaBound::ComputeSpeedReflector(const hknpBodyId& arBoundId) c
 	return reflector;
 }
 
-// @f4 0x140639350
+// @f4 0x140639350  shared/havok/LoadedAreaBound.cpp:282
 namespace ns_LoadedAreaBound_lambda_74d2640f_operator_call {
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
@@ -930,7 +930,7 @@ BSContainer::ForEachResult LoadedAreaBound::WarpBodyFunctor::operator()(hknpBody
 }
 }   // namespace ns_LoadedAreaBound_lambda_74d2640f_operator_call
 
-// @f4 0x140639430
+// @f4 0x140639430  shared/havok/LoadedAreaBound.cpp:496
 namespace ns_LoadedAreaBound_lambda_218a6d93_operator_call {
 struct Target;
 
@@ -975,7 +975,7 @@ int ItemVisitor::LoadedAreaBound_lambda_218a6d93_operator_call(Item* const& entr
 }
 }   // namespace ns_LoadedAreaBound_lambda_218a6d93_operator_call
 
-// @f4 0x1406394d0
+// @f4 0x1406394d0  shared/havok/LoadedAreaBound.cpp:909
 namespace ns_LoadedAreaBound_lambda_87f288ee_operator_call {
 struct Object;
 struct Result0;
@@ -1009,7 +1009,7 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 }
 }   // namespace ns_LoadedAreaBound_lambda_87f288ee_operator_call
 
-// @f4 0x140639520
+// @f4 0x140639520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_84b57a48_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1023,7 +1023,7 @@ bool LoadedAreaBound_lambda_84b57a48_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_LoadedAreaBound_lambda_84b57a48_operator_call
 
-// @f4 0x1406395a0
+// @f4 0x1406395a0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1037,7 +1037,7 @@ bool LoadedAreaBound_lambda_726b8d50_operator_call(const uint32_t& key, void* co
     return false;
 }
 
-// @f4 0x140639670
+// @f4 0x140639670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadedAreaBound_lambda_bd01d0ca_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1065,7 +1065,7 @@ bool LoadedAreaBound_lambda_bd01d0ca_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_LoadedAreaBound_lambda_bd01d0ca_operator_call
 
-// @f4 0x1406396c0
+// @f4 0x1406396c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadedAreaBound_lambda_bd01d0ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1085,7 +1085,7 @@ bool LoadedAreaBound_lambda_bd01d0ca_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_LoadedAreaBound_lambda_bd01d0ca_helper_func_cdecl
 
-// @f4 0x140639740
+// @f4 0x140639740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadedAreaBound_lambda_130d5f11_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1097,7 +1097,7 @@ bool LoadedAreaBound_lambda_130d5f11_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_LoadedAreaBound_lambda_130d5f11_operator_call
 
-// @f4 0x140639760
+// @f4 0x140639760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadedAreaBound_lambda_130d5f11_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1111,7 +1111,7 @@ bool LoadedAreaBound_lambda_130d5f11_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_LoadedAreaBound_lambda_130d5f11_helper_func_cdecl
 
-// @f4 0x140639790
+// @f4 0x140639790  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_GridCellArray {
 extern "C" void* ExtraDataList_GetCellHfCollision(void* value);
 extern "C" void CellHfCollision_CalcAabb(void* component, void* state);
@@ -1199,7 +1199,7 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* functor)
 }
 }   // namespace ns_BSTArray_ForEach_GridCellArray
 
-// @f4 0x140639860
+// @f4 0x140639860  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_74d2640f {
 extern "C" uint32_t LoadedAreaBound_lambda_74d2640f_operator_call(void* visitor, uint32_t key);
 
@@ -1263,7 +1263,7 @@ void TraverseEntries(Table* table, void* arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_74d2640f
 
-// @f4 0x140639900
+// @f4 0x140639900  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_74d2640f {
 extern "C" uint32_t LoadedAreaBound_lambda_74d2640f_operator_call(void* visitor, uint32_t key);
 
@@ -1327,7 +1327,7 @@ void TraverseEntries(Table* table, void** aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_74d2640f
 
-// @f4 0x1406399b0
+// @f4 0x1406399b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy {
 struct Entry {
     void* field_00;
@@ -1381,7 +1381,7 @@ void BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy(EntryTable* t
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_hknpBodyId_BSTSetKeyValuePolicy
 
-// @f4 0x140639a70
+// @f4 0x140639a70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint32_t key;
@@ -1449,7 +1449,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x140639ba0
+// @f4 0x140639ba0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1475,7 +1475,7 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x140639c30
+// @f4 0x140639c30  VC/algorithm:42
 namespace ns_std_Find_if_bhkNPCollisionObject_lambda_87f288ee {
 struct Info {
     char pad[0x60];
@@ -1504,7 +1504,7 @@ Elem** std_Find_if_bhkNPCollisionObject_lambda_87f288ee(Elem** _First, Elem** _L
 }
 }   // namespace ns_std_Find_if_bhkNPCollisionObject_lambda_87f288ee
 
-// @f4 0x140639d00
+// @f4 0x140639d00  VC/algorithm:52
 namespace ns_std_find_if_bhkNPCollisionObject_lambda_87f288ee {
 struct Object
 {
@@ -1536,7 +1536,7 @@ void** std_find_if_bhkNPCollisionObject_lambda_87f288ee(void** _First, void** _L
 }
 }   // namespace ns_std_find_if_bhkNPCollisionObject_lambda_87f288ee
 
-// @f4 0x140639f00
+// @f4 0x140639f00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor {
 struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1561,7 +1561,7 @@ void BSTTupleHknpBodyIdHknpBodyIdArray::BSTArray_BSTTuple_hknpBodyId_hknpBodyId_
 }
 }   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140639f50
+// @f4 0x140639f50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
@@ -1615,7 +1615,7 @@ void BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(Container* contain
 }
 }   // namespace ns_BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy
 
-// @f4 0x14063a070
+// @f4 0x14063a070  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpConvexShape_dtor_LoadedAreaBound {
 class hkClass;
 
@@ -1658,7 +1658,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefPtr_hknpConvexShape_dtor_LoadedAreaBound
 
-// @f4 0x14063a0e0
+// @f4 0x14063a0e0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:147
 namespace ns_hknpScaledConvexShape_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1686,7 +1686,7 @@ void* hknpScaledConvexShape_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpScaledConvexShape_operator_new
 
-// @f4 0x14063a110
+// @f4 0x14063a110  shared/havok/LoadedAreaBound.h:55
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1703,7 +1703,7 @@ void LoadedAreaBound_operator_delete(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
 
-// @f4 0x14063a150
+// @f4 0x14063a150  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpConvexShape_operator_assign_LoadedAreaBound {
 void hkRefPtr_hknpConvexShape_operator_assign_LoadedAreaBound(SharedObject** slot, SharedObject* e)
 {
@@ -1785,7 +1785,7 @@ void* LoadedAreaBound_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_LoadedAreaBound_scalar_deleting_dtor
 
-// @f4 0x14063a3e0
+// @f4 0x14063a3e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
@@ -1806,7 +1806,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy(Arra
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hknpBodyId_BSTSetKeyValuePolicy
 
-// @f4 0x14063a470
+// @f4 0x14063a470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear {
 struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
 
@@ -1827,7 +1827,7 @@ void BSTTupleHknpBodyIdHknpBodyIdArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14063a4f0
+// @f4 0x14063a4f0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1844,7 +1844,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hknpBodyId_BSTSetKeyValuePolicy(voi
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x14063a540
+// @f4 0x14063a540  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_hknpBodyId {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_hknpBodyId()
@@ -1852,7 +1852,7 @@ void BSTArray_DestructItems_hknpBodyId()
 }
 }   // namespace ns_BSTArray_DestructItems_hknpBodyId
 
-// @f4 0x14063a550
+// @f4 0x14063a550  bscore/BSTScatterTable.h:1340
 namespace ns_BSTScatterTableBase_EndImpl_hknpBodyId {
 struct Item
 {
@@ -1888,7 +1888,7 @@ OutputRange* BSTScatterTableBase_EndImpl_hknpBodyId(Object* object, OutputRange*
 }
 }   // namespace ns_BSTScatterTableBase_EndImpl_hknpBodyId
 
-// @f4 0x14063a580
+// @f4 0x14063a580  game/ai/Actor.h:846
 namespace ns_Actor_GetEditorLocationCoord {
 struct Object;
 struct Arg1;
@@ -1917,7 +1917,7 @@ Arg1* Actor_GetEditorLocationCoord(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_Actor_GetEditorLocationCoord
 
-// @f4 0x14063a5a0
+// @f4 0x14063a5a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -1952,7 +1952,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(Has
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy
 
-// @f4 0x14063a5f0
+// @f4 0x14063a5f0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_hknpBodyId {
 // One entry of the array.  src: reasoned name
 struct Entry
@@ -1977,7 +1977,7 @@ Entry* BSTScatterTableKernel_GetOccupied_hknpBodyId(Entry* apStart, Entry* apEnd
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hknpBodyId
 
-// @f4 0x14063a610
+// @f4 0x14063a610  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId {
 uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t self, uint64_t apTable, uint64_t auiHashValue)
 {
@@ -1986,32 +1986,32 @@ uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t self, uint64_t ap
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId
 
-// @f4 0x14063a630
+// @f4 0x14063a630  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_hknpBodyId(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x14063a6a0
+// @f4 0x14063a6a0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy()
 {
 }
 
-// @f4 0x14063a6b0
+// @f4 0x14063a6b0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QKey {
 // Returns the object itself.
 void* BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QKey(void* self) { return self; }
 }   // namespace ns_BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QKey
 
-// @f4 0x14063a6c0
+// @f4 0x14063a6c0  bscore/bstset.h:32
 namespace ns_BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QKey {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QKey(void* self) { return self; }
 }   // namespace ns_BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QKey
 
-// @f4 0x14063a6d0
+// @f4 0x14063a6d0  bscore/bstset.h:91
 namespace ns_BSTSetBase_QSize_hknpBodyId {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_hknpBodyId(const int* bounds)
@@ -2020,7 +2020,7 @@ int BSTSetBase_QSize_hknpBodyId(const int* bounds)
 }
 }   // namespace ns_BSTSetBase_QSize_hknpBodyId
 
-// @f4 0x14063a6e0
+// @f4 0x14063a6e0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_hknpBodyId {
 struct Record
 {
@@ -2034,7 +2034,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_hknpBodyId(const Record* record)
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_hknpBodyId
 
-// @f4 0x14063a6f0
+// @f4 0x14063a6f0  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437187b8.
@@ -2043,17 +2043,17 @@ void* BSTScatterTableKernel_QTerminatorAddr_hknpBodyId_BSTSetKeyValuePolicy()
     return &BSTScatterTableKernel_deadbeef_hknpBodyId_BSTSetKeyValuePolicy;
 }
 
-// @f4 0x14063a700
+// @f4 0x14063a700  bscore/BSTScatterTable.h:78
 // Returns the object itself.
 void* BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy_QValue(void* self) { return self; }
 
-// @f4 0x14063a710
+// @f4 0x14063a710  bscore/bstset.h:33
 namespace ns_BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QValue {
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QValue(void* self) { return self; }
 }   // namespace ns_BSTSetKeyValuePolicy_hknpBodyId_hknpBodyId_QValue
 
-// @f4 0x14063a720
+// @f4 0x14063a720  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -2131,7 +2131,7 @@ void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy
 
-// @f4 0x14063a840
+// @f4 0x14063a840  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
@@ -2185,7 +2185,7 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x14063a9d0
+// @f4 0x14063a9d0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(HashMap* map);
@@ -2207,7 +2207,7 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
     }
 }
 
-// @f4 0x14063aa90
+// @f4 0x14063aa90  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hknpBodyId_append {
 // src: PDB 1.10.155
 
@@ -2248,7 +2248,7 @@ void hkArrayBase<hknpBodyId>::append(hkMemoryAllocator& alloc, const hknpBodyId*
 }
 }   // namespace ns_hkArrayBase_hknpBodyId_append
 
-// @f4 0x14063ab30
+// @f4 0x14063ab30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBodyId_reserve {
 struct ArrayAllocator;
 
@@ -2285,7 +2285,7 @@ ReserveResult* hkArrayBase_hknpBodyId_reserve(IndexArray* array, ReserveResult* 
 }
 }   // namespace ns_hkArrayBase_hknpBodyId_reserve
 
-// @f4 0x14063ab90
+// @f4 0x14063ab90  Havok/physics/physics/dynamics/world/hknpWorld.inl:137
 namespace ns_hknpWorld_accessBody {
 // addr: 0x14005b500
 // src: PC_PDB_2019 0x14005b500
@@ -2338,7 +2338,7 @@ const hknpBody& hknpWorld::hknpWorld_accessBody(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpWorld_accessBody
 
-// @f4 0x14063ae80
+// @f4 0x14063ae80  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -2380,7 +2380,7 @@ void hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount(hknpConvexShape** slot
 }
 }   // namespace ns_hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount
 
-// @f4 0x1429d9770
+// @f4 0x1429d9770  shared/havok/LoadedAreaBound.cpp:78
 namespace ns_init_LoadedAreaBound_BroadphaseExitSet {
 extern uint8_t atexit_LoadedAreaBound_BroadphaseExitSet;
 void* atexit_atonexit(void*);
@@ -2390,7 +2390,7 @@ void* init_LoadedAreaBound_BroadphaseExitSet(void) {
 }
 }   // namespace ns_init_LoadedAreaBound_BroadphaseExitSet
 
-// @f4 0x1429d9780
+// @f4 0x1429d9780  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound();
@@ -2410,7 +2410,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loaded
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound
 
-// @f4 0x1429d97b0
+// @f4 0x1429d97b0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2418,7 +2418,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d97c0
+// @f4 0x1429d97c0  shared/havok/LoadedAreaBound.cpp:77
 namespace ns_init_LoadedAreaBound_HitListS {
 struct StackObj20
 {
@@ -2449,7 +2449,7 @@ void init_LoadedAreaBound_HitListS()
 }
 }   // namespace ns_init_LoadedAreaBound_HitListS
 
-// @f4 0x1429d9820
+// @f4 0x1429d9820  shared/havok/LoadedAreaBound.cpp:80
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -2464,7 +2464,7 @@ void init_LoadedAreaBound_MaxExtent()
     LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x1429d9860
+// @f4 0x1429d9860  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound;
 void* atexit_atonexit(void*);
@@ -2474,7 +2474,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadedAreaBound
 
-// @f4 0x1429d9870
+// @f4 0x1429d9870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound;
 void* atexit_atonexit(void*);
@@ -2484,7 +2484,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Loaded
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LoadedAreaBound
 
-// @f4 0x1429d9880
+// @f4 0x1429d9880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound;
 void* atexit_atonexit(void*);
@@ -2494,7 +2494,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBou
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadedAreaBound
 
-// @f4 0x1429d9890
+// @f4 0x1429d9890  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound;
 void* atexit_atonexit(void*);
 
@@ -2502,7 +2502,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LoadedAreaBound);
 }
 
-// @f4 0x1429d98a0
+// @f4 0x1429d98a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound;
 void* atexit_atonexit(void*);
@@ -2512,7 +2512,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LoadedAreaBound
 
-// @f4 0x1429d98b0
+// @f4 0x1429d98b0  shared/havok/LoadedAreaBound.cpp:81
 namespace ns_init_LoadedAreaBound_MinExtent {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -2529,7 +2529,7 @@ void init_LoadedAreaBound_MinExtent()
 }
 }   // namespace ns_init_LoadedAreaBound_MinExtent
 
-// @f4 0x1429d98f0
+// @f4 0x1429d98f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LoadedAreaBound {
 extern float DEG_1_LoadedAreaBound;
 extern float real_41700000;
@@ -2541,7 +2541,7 @@ void init_DEG_15_LoadedAreaBound()
 }
 }   // namespace ns_init_DEG_15_LoadedAreaBound
 
-// @f4 0x1429d9910
+// @f4 0x1429d9910  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_LoadedAreaBound;
 extern float DEG_1_LoadedAreaBound;
 
@@ -2550,7 +2550,7 @@ void init_DEG_1_LoadedAreaBound()
     DEG_1_LoadedAreaBound = DEG_TO_RAD_LoadedAreaBound;
 }
 
-// @f4 0x1429d9930
+// @f4 0x1429d9930  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LoadedAreaBound {
 extern unsigned char EmptyIdentifierSC_LoadedAreaBound[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -2561,7 +2561,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LoadedAreaBound()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LoadedAreaBound
 
-// @f4 0x1429d9940
+// @f4 0x1429d9940  shared/havok/LoadedAreaBound.cpp:52
 namespace ns_init_activateVelC {
 extern __m128 xmm_000000003c23d70a0000000000000000;
 extern __m128 activateVelC;
@@ -2572,7 +2572,7 @@ void init_activateVelC() {
 }
 }   // namespace ns_init_activateVelC
 
-// @f4 0x1429d9950
+// @f4 0x1429d9950  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound {
 extern float fHk2BSScaleSC_LoadedAreaBound;
 extern float fBS2HkScaleSC_LoadedAreaBound;
@@ -2584,7 +2584,7 @@ float init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LoadedAreaBound
 
-// @f4 0x1429d9970
+// @f4 0x1429d9970  bspathfinding/MovementDefines.h:247
 extern float DEG_15_LoadedAreaBound;
 extern float fMaxAngleToConsiderForwardC_LoadedAreaBound;
 
@@ -2593,7 +2593,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadedAreaBound()
     fMaxAngleToConsiderForwardC_LoadedAreaBound = DEG_15_LoadedAreaBound;
 }
 
-// @f4 0x1429d9990
+// @f4 0x1429d9990  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LoadedAreaBound {
 extern float DEG_1_LoadedAreaBound;
 extern float fSmallAngleS_LoadedAreaBound;
@@ -2604,7 +2604,7 @@ void init_Movement_Constants_fSmallAngleS_LoadedAreaBound()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LoadedAreaBound
 
-// @f4 0x1429d99b0
+// @f4 0x1429d99b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LoadedAreaBound {
 extern float DEG_1_LoadedAreaBound;
 extern float fSmallAngleSpeedS_LoadedAreaBound;
@@ -2615,7 +2615,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LoadedAreaBound()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LoadedAreaBound
 
-// @f4 0x1429d99d0
+// @f4 0x1429d99d0  shared/havok/LoadedAreaBound.cpp:73
 namespace ns_init_spUnitBoxShapeS {
 void atexit_spUnitBoxShapeS();
 void atexit_atonexit(void (*cleanup)());
@@ -2627,7 +2627,7 @@ void init_spUnitBoxShapeS()
 }
 }   // namespace ns_init_spUnitBoxShapeS
 
-// @f4 0x1429d99e0
+// @f4 0x1429d99e0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_LoadedAreaBound;
 extern float vBS2HkScaleSC_LoadedAreaBound;
 extern float vBS2HkScaleSC_m128_f32_1_LoadedAreaBound;
@@ -2640,7 +2640,7 @@ void init_bhkConvert_vBS2HkScaleSC_LoadedAreaBound()
 	vBS2HkScaleSC_m128_f32_2_LoadedAreaBound = fBS2HkScaleSC_LoadedAreaBound;
 }
 
-// @f4 0x1429d9a10
+// @f4 0x1429d9a10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LoadedAreaBound {
 extern float fHk2BSScaleSC_LoadedAreaBound;
 extern float vHk2BSScaleSC_LoadedAreaBound;

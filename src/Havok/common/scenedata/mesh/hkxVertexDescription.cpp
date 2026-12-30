@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141ac3260
+// @f4 0x141ac3260  Havok/common/scenedata/mesh/hkxVertexDescription.cpp:13
 // src: PC_PDB_2019 0x141ac3260  hkxVertexDescription::hkxVertexDescription(hkFinishLoadedObjectFlag f)
 struct hkxVertexDescription_ctor
 {
@@ -14,7 +14,7 @@ hkxVertexDescription_ctor::hkxVertexDescription_ctor()
 {
 }
 
-// @f4 0x141ac3270
+// @f4 0x141ac3270  Havok/common/scenedata/mesh/hkxVertexDescription.cpp:16
 // src: PC_PDB_2019 0x141ac3270
 struct hkxVertexDescription {
   struct ElementDecl {
@@ -45,7 +45,7 @@ bool hkxVertexDescription::operator==(const hkxVertexDescription& other) const
   return false;
 }
 
-// @f4 0x141ac32e0
+// @f4 0x141ac32e0  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141ac32e0  hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase<hkxVertexDescription::ElementDecl>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor
 {
@@ -56,7 +56,7 @@ hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_ctor::hkArray_
 {
 }
 
-// @f4 0x141ac32f0
+// @f4 0x141ac32f0  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141ac32f0  hkArrayBase<hkxVertexDescription::ElementDecl>::hkArrayBase<hkxVertexDescription::ElementDecl>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkxVertexDescription_ElementDecl_ctor
 {
@@ -67,7 +67,7 @@ hkArrayBase_hkxVertexDescription_ElementDecl_ctor::hkArrayBase_hkxVertexDescript
 {
 }
 
-// @f4 0x141ac3300
+// @f4 0x141ac3300  Havok/common/base/types/hkBaseTypes.h:771
 namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne {
 struct Object;
 struct Object2;
@@ -90,7 +90,7 @@ Object2* hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne(Object*
 }
 }   // namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne
 
-// @f4 0x141ac3310
+// @f4 0x141ac3310  Havok/common/base/types/hkBaseTypes.h:771
 namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne {
 struct Object;
 struct Object2;

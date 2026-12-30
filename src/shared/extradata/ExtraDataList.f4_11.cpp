@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x140092010
+// @f4 0x140092010  shared/extradata/ExtraDataList.cpp:10586
 namespace ns_ExtraDataList_SetCollisionData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -101,7 +101,7 @@ void ExtraDataList::SetCollisionData(CollisionData* apCollisionData)
 }
 }   // namespace ns_ExtraDataList_SetCollisionData
 
-// @f4 0x140092fb0
+// @f4 0x140092fb0  shared/extradata/ExtraDataList.cpp:9915
 namespace ns_ExtraDataList_SetReflectedByRef {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {

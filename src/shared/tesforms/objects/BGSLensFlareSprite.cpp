@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "types/TESTexture.h"
 
-// @f4 0x1402f0290
+// @f4 0x1402f0290  shared/tesforms/objects/BGSLensFlareSprite.cpp:55
 namespace record_detail {
 struct Reader {
     uintptr_t unknown00;
@@ -43,7 +43,7 @@ void ReadNineByteQuartets(record_detail::Quartet* out, record_detail::Reader* re
     out[8].Read(*reader);
 }
 
-// @f4 0x1402f04c0
+// @f4 0x1402f04c0  shared/tesforms/objects/BGSLensFlareSprite.cpp:89
 namespace ns_BGSLensFlareSprite_ctor {
 
 struct BGSLensFlareSprite
@@ -65,7 +65,7 @@ BGSLensFlareSprite* BGSLensFlareSprite_ctor(BGSLensFlareSprite* apThis)
 }
 }   // namespace ns_BGSLensFlareSprite_ctor
 
-// @f4 0x1402f04f0
+// @f4 0x1402f04f0  shared/tesforms/objects/BGSLensFlareSprite.cpp:145
 namespace ns_BGSLensFlareSprite_StartTextureLoad {
 struct BGSLensFlareSprite;
 
@@ -96,7 +96,7 @@ void BGSLensFlareSprite_StartTextureLoad(BGSLensFlareSprite* apThis)
 }
 }   // namespace ns_BGSLensFlareSprite_StartTextureLoad
 
-// @f4 0x1402f0520
+// @f4 0x1402f0520  shared/tesforms/objects/BGSLensFlareSprite.cpp:114
 struct BGSLensFlareSprite;
 
 struct BSLensFlareSpriteData
@@ -140,7 +140,7 @@ unsigned char BGSLensFlareSprite::Load(unsigned __int64 auiArg1)
 	return 1;
 }
 
-// @f4 0x1402f05f0
+// @f4 0x1402f05f0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData {
 struct TESFile;
 

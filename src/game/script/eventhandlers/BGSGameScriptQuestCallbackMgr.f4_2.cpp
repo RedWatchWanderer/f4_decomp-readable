@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x14134c600
+// @f4 0x14134c600  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:485
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_ClearWait {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int&, unsigned int, unsigned int);
@@ -184,7 +184,7 @@ void WaitingOnQuestStageScripts::ClearWait(unsigned int auiStageToWaitFor, unsig
 }
 }   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_ClearWait
 
-// @f4 0x14134c720
+// @f4 0x14134c720  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:499
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_HandleItemDone {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int&, unsigned int, unsigned int);

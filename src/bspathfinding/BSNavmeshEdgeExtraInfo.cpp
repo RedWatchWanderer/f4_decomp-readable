@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14255b060
+// @f4 0x14255b060  bspathfinding/BSNavmeshEdgeExtraInfo.cpp:32
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -22,7 +22,7 @@ void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, BSPathingStreamWrite& arStre
     BSNavmeshTriangleEdgePortal_Write(object + 1, &arStream);
 }
 
-// @f4 0x14255b0a0
+// @f4 0x14255b0a0  bspathfinding/BSNavmeshEdgeExtraInfo.cpp:41
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -43,7 +43,7 @@ void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead& arStream
     BSNavmeshTriangleEdgePortal_Read(object + 1, &arStream);
 }
 
-// @f4 0x14255b0f0
+// @f4 0x14255b0f0  bspathfinding/BSNavmeshEdgeExtraInfo.cpp:52
 struct BSNavmeshEdgeExtraInfo;
 
 struct BSNavmeshEdgeExtraInfo

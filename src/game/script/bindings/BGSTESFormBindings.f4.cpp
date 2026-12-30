@@ -28,7 +28,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x1413edf80
+// @f4 0x1413edf80  game/script/bindings/BGSTESFormBindings.cpp:92
 namespace ns_GameScript_mem_Form_HasKeyword {
 class BSFixedString
 {
@@ -231,7 +231,7 @@ bool mem_Form_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Form_HasKeyword
 
-// @f4 0x1413ee0d0
+// @f4 0x1413ee0d0  game/script/bindings/BGSTESFormBindings.cpp:114
 namespace ns_GameScript_mem_Form_HasKeywordInFormList {
 class BSFixedString
 {
@@ -395,7 +395,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Form_HasKeywordInFormList
 
-// @f4 0x1413eec20
+// @f4 0x1413eec20  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint {
 class BSFixedString {
 public:
@@ -504,7 +504,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint
 
-// @f4 0x1413eeef0
+// @f4 0x1413eeef0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor {
 // src: PC_PDB_2019 0x1413eeef0
 
@@ -775,7 +775,7 @@ template NativeFunction1<TESForm, bool, BGSKeyword*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_ctor
 
-// @f4 0x1413eeff0
+// @f4 0x1413eeff0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -830,7 +830,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_b
 }
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor
 
-// @f4 0x1413ef600
+// @f4 0x1413ef600  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int {
 // src: PC_PDB_2019 0x1413ef600
 
@@ -1279,7 +1279,7 @@ template bool NativeFunction0<TESForm, int>::StubHandler<int, false, NativeFunct
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int
 
-// @f4 0x1413ef6c0
+// @f4 0x1413ef6c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings {
 // src: PC_PDB_2019 0x1413ef6c0
 

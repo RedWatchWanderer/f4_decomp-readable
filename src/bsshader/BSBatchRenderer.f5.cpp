@@ -7,7 +7,7 @@
 #include "types/BSLeafAnimNode.h"
 #include "types/BSTreeNode.h"
 
-// @f4 0x1428809b0
+// @f4 0x1428809b0  bsshader/BSBatchRenderer.cpp:1311
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #define NIPOINT2_SPECIAL_MEMBERS
 

@@ -9,7 +9,7 @@
 #include "types/MasterFilePathingStreamWriteToBuffer.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14077bee0
+// @f4 0x14077bee0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:342
 extern int PathingStreamMasterFileRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -22,7 +22,7 @@ int PathingStreamMasterFileRead_GetType()
     return PathingStreamMasterFileRead_GetClassType_icrc;
 }
 
-// @f4 0x14077bf20
+// @f4 0x14077bf20  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:23
 namespace ns_PathingStreamMasterFileRead_DoRead_bool {
 // src: RTTI
 class PathingStreamMasterFileRead
@@ -43,7 +43,7 @@ bool PathingStreamMasterFileRead::DoRead(uint8_t* arRetBool)
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_bool
 
-// @f4 0x14077bf60
+// @f4 0x14077bf60  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:29
 namespace ns_PathingStreamMasterFileRead_DoRead_char {
 struct PathingStreamMasterFileRead
 {
@@ -59,7 +59,7 @@ bool PathingStreamMasterFileRead_DoRead_char(PathingStreamMasterFileRead* object
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_char
 
-// @f4 0x14077bfa0
+// @f4 0x14077bfa0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:35
 namespace ns_PathingStreamMasterFileRead_DoRead_uchar {
 struct PathingStreamMasterFileRead
 {
@@ -75,7 +75,7 @@ bool PathingStreamMasterFileRead_DoRead_uchar(PathingStreamMasterFileRead* objec
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uchar
 
-// @f4 0x14077bfe0
+// @f4 0x14077bfe0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:41
 namespace ns_PathingStreamMasterFileRead_DoRead_short {
 struct PathingStreamMasterFileRead
 {
@@ -91,7 +91,7 @@ bool PathingStreamMasterFileRead_DoRead_short(PathingStreamMasterFileRead* objec
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_short
 
-// @f4 0x14077c020
+// @f4 0x14077c020  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:52
 namespace ns_PathingStreamMasterFileRead_DoRead_ushort {
 struct PathingStreamMasterFileRead
 {
@@ -107,7 +107,7 @@ bool PathingStreamMasterFileRead_DoRead_ushort(PathingStreamMasterFileRead* obje
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_ushort
 
-// @f4 0x14077c060
+// @f4 0x14077c060  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:62
 namespace ns_PathingStreamMasterFileRead_DoRead_int {
 struct PathingStreamMasterFileRead
 {
@@ -123,7 +123,7 @@ bool PathingStreamMasterFileRead_DoRead_int(PathingStreamMasterFileRead* object,
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_int
 
-// @f4 0x14077c0a0
+// @f4 0x14077c0a0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:72
 namespace ns_PathingStreamMasterFileRead_DoRead_uint {
 struct PathingStreamMasterFileRead
 {
@@ -139,7 +139,7 @@ bool PathingStreamMasterFileRead_DoRead_uint(PathingStreamMasterFileRead* object
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uint
 
-// @f4 0x14077c0e0
+// @f4 0x14077c0e0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:82
 namespace ns_PathingStreamMasterFileRead_DoRead_int64 {
 struct PathingStreamMasterFileRead
 {
@@ -156,7 +156,7 @@ bool PathingStreamMasterFileRead_DoRead_int64(PathingStreamMasterFileRead* objec
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_int64
 
-// @f4 0x14077c120
+// @f4 0x14077c120  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:92
 namespace ns_PathingStreamMasterFileRead_DoRead_uint64 {
 struct PathingStreamMasterFileRead
 {
@@ -173,7 +173,7 @@ bool PathingStreamMasterFileRead_DoRead_uint64(PathingStreamMasterFileRead* obje
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uint64
 
-// @f4 0x14077c160
+// @f4 0x14077c160  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:102
 namespace ns_PathingStreamMasterFileRead_DoRead_float {
 struct PathingStreamMasterFileRead
 {
@@ -189,7 +189,7 @@ bool PathingStreamMasterFileRead_DoRead_float(PathingStreamMasterFileRead* objec
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_float
 
-// @f4 0x14077c1a0
+// @f4 0x14077c1a0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:112
 namespace ns_PathingStreamMasterFileRead_DoReadNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 extern "C" void TESForm_AddCompileIndex(uint32_t& index, void* file);
@@ -211,7 +211,7 @@ extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(PathingStreamMasterF
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoReadNumericID
 
-// @f4 0x14077c1f0
+// @f4 0x14077c1f0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:124
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -236,7 +236,7 @@ void PathingStreamMasterFileRead_DoReadNumericID_bool(__int64 self)
     return;
 }
 
-// @f4 0x14077c310
+// @f4 0x14077c310  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:152
 struct Object;
 struct Type1_10;
 
@@ -258,7 +258,7 @@ unsigned int PathingStreamMasterFileRead_GetStaticDataVersionNumber(Object* apTh
 	return apThis->p10->u2b0;
 }
 
-// @f4 0x14077c330
+// @f4 0x14077c330  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:160
 class PathingStreamMasterFileRead;
 
 int PathingStreamMasterFileRead_GetDynamicDataVersionNumber(const PathingStreamMasterFileRead*)
@@ -266,7 +266,7 @@ int PathingStreamMasterFileRead_GetDynamicDataVersionNumber(const PathingStreamM
     return 0;
 }
 
-// @f4 0x14077c340
+// @f4 0x14077c340  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:343
 extern int MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -279,7 +279,7 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
     return MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 }
 
-// @f4 0x14077c380
+// @f4 0x14077c380  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:169
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool value)
 {
@@ -288,7 +288,7 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWr
     return true;
 }
 
-// @f4 0x14077c3c0
+// @f4 0x14077c3c0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:175
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char value)
 {
@@ -297,7 +297,7 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWr
     return true;
 }
 
-// @f4 0x14077c400
+// @f4 0x14077c400  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:181
 
 bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
@@ -306,7 +306,7 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamW
     return true;
 }
 
-// @f4 0x14077c440
+// @f4 0x14077c440  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:187
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -319,7 +319,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePat
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short
 
-// @f4 0x14077c480
+// @f4 0x14077c480  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:197
 class BufferWriter
 {
 public:
@@ -337,7 +337,7 @@ bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t 
     return true;
 }
 
-// @f4 0x14077c4c0
+// @f4 0x14077c4c0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:207
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -350,7 +350,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathi
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int
 
-// @f4 0x14077c500
+// @f4 0x14077c500  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:217
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -363,7 +363,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePath
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint
 
-// @f4 0x14077c540
+// @f4 0x14077c540  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:227
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -376,7 +376,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(MasterFilePat
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int64
 
-// @f4 0x14077c580
+// @f4 0x14077c580  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:237
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -389,7 +389,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(MasterFilePa
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint64
 
-// @f4 0x14077c5c0
+// @f4 0x14077c5c0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:247
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_float {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -402,7 +402,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePat
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_float
 
-// @f4 0x14077c600
+// @f4 0x14077c600  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:257
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWriteNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -415,7 +415,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWriteNumericID(MasterFile
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWriteNumericID
 
-// @f4 0x14077c640
+// @f4 0x14077c640  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:267
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString {
 extern "C" uint32_t BSFixedString_QLength(void* self);
 extern "C" void* BSFixedString_QString(void* self);
@@ -440,7 +440,7 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString(Maste
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString
 
-// @f4 0x14077c6b0
+// @f4 0x14077c6b0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:344
 extern int MasterFilePathingStreamGetSize_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -453,7 +453,7 @@ int MasterFilePathingStreamGetSize_GetType()
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
 
-// @f4 0x14077c7a0
+// @f4 0x14077c7a0  shared/pathfinding/pathing/PathingStreamMasterFile.cpp:335
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
@@ -464,7 +464,7 @@ uint8_t MasterFilePathingStreamGetSize_DoWrite(uint64_t self, uint64_t arText)
     return 1;
 }
 
-// @f4 0x14077c7c0
+// @f4 0x14077c7c0  shared/pathfinding/pathing/PathingStreamMasterFile.h:151
 extern int MasterFilePathingStreamGetSize_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -477,7 +477,7 @@ int MasterFilePathingStreamGetSize_GetClassType()
     return MasterFilePathingStreamGetSize_GetClassType_icrc;
 }
 
-// @f4 0x14077c800
+// @f4 0x14077c800  shared/pathfinding/pathing/PathingStreamMasterFile.h:101
 extern int MasterFilePathingStreamWriteToBuffer_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x140150b70
+// @f4 0x140150b70  shared/formcomponents/TESFileContainer.cpp:116
 class TESFile;
 class TESFileArray;
 class MemoryManager {

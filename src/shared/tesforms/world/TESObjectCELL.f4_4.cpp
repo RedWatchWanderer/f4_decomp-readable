@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x1403b8990
+// @f4 0x1403b8990  shared/tesforms/world/TESObjectCELL.cpp:12478
 #pragma push_macro("V16")
 #pragma push_macro("V4")
 namespace ns_TESObjectCELL_GetDestructibleObjectList {

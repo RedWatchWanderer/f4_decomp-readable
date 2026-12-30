@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "types/hkLocalFrame.h"
 
-// @f4 0x14198adb0
+// @f4 0x14198adb0  Havok/behavior/behavior/utils/hkbHandle.cpp:25
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbHandle_getWorldFromHandleTransform {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -107,7 +107,7 @@ void hkbHandle::getWorldFromHandleTransform(hkbPhysicsInterface* physicsInterfac
 }   // namespace ns_hkbHandle_getWorldFromHandleTransform
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14198b0e0
+// @f4 0x14198b0e0  Havok/behavior/behavior/utils/hkbHandle.cpp:99
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbHandle_getExtrapolatedWorldFromHandle {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -168,7 +168,7 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
 }   // namespace ns_hkbHandle_getExtrapolatedWorldFromHandle
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14198b240
+// @f4 0x14198b240  Havok/behavior/behavior/utils/hkbHandle.cpp:151
 struct CompareRecord {
     uint8_t unk00[0x10];
     uint64_t field10;

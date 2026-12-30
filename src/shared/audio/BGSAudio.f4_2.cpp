@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTArrayIterator.h"
 
-// @f4 0x140831260
+// @f4 0x140831260  bscore/BSTArray.h:700
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

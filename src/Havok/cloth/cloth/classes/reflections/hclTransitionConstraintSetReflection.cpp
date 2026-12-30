@@ -7,13 +7,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e03d50
+// @f4 0x141e03d50  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:72
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclTransitionConstraintSetPerParticle()
 {
 }
 
-// @f4 0x141e03da0
+// @f4 0x141e03da0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:130
 namespace ns_cleanupLoadedObjecthclTransitionConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthclTransitionConstraintSet(hclTransitionConstraintSet* p
 }
 }   // namespace ns_cleanupLoadedObjecthclTransitionConstraintSet
 
-// @f4 0x141e03e10
+// @f4 0x141e03e10  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSet.h:181
 // The default constructor of hclTransitionConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (8).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -67,7 +67,7 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
     type = 8;
 }
 
-// @f4 0x141e03e50
+// @f4 0x141e03e50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclTransitionConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -107,7 +107,7 @@ void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
 }
 }   // namespace ns_hkArray_dtor_hclTransitionConstraintSet
 
-// @f4 0x141e03ed0
+// @f4 0x141e03ed0  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSet.h:87
 namespace ns_hclTransitionConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -183,7 +183,7 @@ hclTransitionConstraintSet* hclTransitionConstraintSet::hclTransitionConstraintS
 }
 }   // namespace ns_hclTransitionConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141e03f80
+// @f4 0x141e03f80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate {
 // Empties a Havok array of 16-byte elements and gives its buffer back to the allocator (unless the buffer is not
 // owned), leaving it with no storage.
@@ -213,7 +213,7 @@ void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAnd
 }
 }   // namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate
 
-// @f4 0x141e03ff0
+// @f4 0x141e03ff0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -235,7 +235,7 @@ void hkArray_clearAndDeallocate_hclTransitionConstraintSet(PhysicsArrayStorage* 
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet
 
-// @f4 0x142b0f9d0
+// @f4 0x142b0f9d0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:114
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -254,7 +254,7 @@ void init_hclTransitionConstraintSetClass()
                   0, 0, 0, 0, hclTransitionConstraintSetClass_Members, 6, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0fa40
+// @f4 0x142b0fa40  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:62
 namespace ns_init_hclTransitionConstraintSetPerParticleClass {
 extern unsigned char hclTransitionConstraintSet_PerParticleClass_Members[];
 extern unsigned char hclTransitionConstraintSetPerParticleClass[];
@@ -267,7 +267,7 @@ void init_hclTransitionConstraintSetPerParticleClass()
 }
 }   // namespace ns_init_hclTransitionConstraintSetPerParticleClass
 
-// @f4 0x142b0fab0
+// @f4 0x142b0fab0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:156
 extern const void* hclTransitionConstraintSetTypeInfo;
 extern const void* hclTransitionConstraintSetTypeInfo_m_scopedName;
 extern void (*hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction)();

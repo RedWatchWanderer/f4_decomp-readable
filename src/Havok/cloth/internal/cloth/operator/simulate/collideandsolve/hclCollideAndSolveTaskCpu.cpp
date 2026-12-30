@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include "types/hclClothInstance.h"
 
-// @f4 0x1420212e0
+// @f4 0x1420212e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclCollideAndSolveTaskCpu.cpp:75
 namespace ns_hclSimulateOperator_collideAndSolveTaskCpu {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -122,7 +122,7 @@ void hclSimulateOperator::_collideAndSolveTaskCpu(
 }
 }   // namespace ns_hclSimulateOperator_collideAndSolveTaskCpu
 
-// @f4 0x142021600
+// @f4 0x142021600  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetask.cxx:11
 namespace ns_zeroCachedContacts {
 class hclSimClothData:public hkReferencedObject {
 public:unsigned char simulationData[280];unsigned short m_minPinchedParticleIndex,m_maxPinchedParticleIndex;
@@ -151,7 +151,7 @@ void _zeroCachedContacts(hclSimClothInstance* simClothInstance) {
 }
 }   // namespace ns_zeroCachedContacts
 
-// @f4 0x142025fc0
+// @f4 0x142025fc0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclCollideAndSolveTaskCpu.cpp:47
 namespace ns_solveEnabledCachedContactsCPU {
 // src: PDB 1.10.155 (class, members, offsets and size 0x180; gaps named by their offset)
 class hclSimClothData : public hkReferencedObject
@@ -252,7 +252,7 @@ void _solveEnabledCachedContactsCPU(hclSimClothInstance* simClothInstance, float
 }
 }   // namespace ns_solveEnabledCachedContactsCPU
 
-// @f4 0x142027c60
+// @f4 0x142027c60  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -427,7 +427,7 @@ void _collideAndSolveSingleCollidable<hclTaperedCapsuleShape, hclRegularContactH
 }   // namespace ns_collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHandler
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1420289f0
+// @f4 0x1420289f0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -601,7 +601,7 @@ void _collideAndSolveSingleCollidable<hclConvexHeightFieldShape, hclRegularConta
 }   // namespace ns_collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142029080
+// @f4 0x142029080  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -934,7 +934,7 @@ void _collideAndSolveSingleCollidable<hclConvexGeometryShape, hclPinchedContactH
 }   // namespace ns_collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142029860
+// @f4 0x142029860  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1183,7 +1183,7 @@ void _collideAndSolveSingleCollidable<hclConvexGeometryShape, hclRegularContactH
 }   // namespace ns_collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14202c860
+// @f4 0x14202c860  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1338,7 +1338,7 @@ void _collideAndSolveSingleCollidable<hclPointContactPlanesShape, hclRegularCont
 }   // namespace ns_collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14202cf40
+// @f4 0x14202cf40  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1671,7 +1671,7 @@ void _collideAndSolveSingleCollidable<hclConvexPlanesShape, hclPinchedContactHan
 }   // namespace ns_collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14202d720
+// @f4 0x14202d720  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1920,7 +1920,7 @@ void _collideAndSolveSingleCollidable<hclConvexPlanesShape, hclRegularContactHan
 }   // namespace ns_collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1420322a0
+// @f4 0x1420322a0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclCapsuleShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -1992,7 +1992,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclCapsuleShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142032500
+// @f4 0x142032500  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclCapsuleShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2064,7 +2064,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclCapsuleShape_hclRegularContactHandler
 
-// @f4 0x142032760
+// @f4 0x142032760  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexGeometryShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2136,7 +2136,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclConvexGeometryShape_hclPinchedContactHandlerCPU
 
-// @f4 0x1420329c0
+// @f4 0x1420329c0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexGeometryShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2208,7 +2208,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclConvexGeometryShape_hclRegularContactHandler
 
-// @f4 0x142032c20
+// @f4 0x142032c20  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2280,7 +2280,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142032e80
+// @f4 0x142032e80  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexHeightFieldShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2352,7 +2352,7 @@ void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int nu
 }
 }   // namespace ns_iterateParticles_hclConvexHeightFieldShape_hclRegularContactHandler
 
-// @f4 0x1420330e0
+// @f4 0x1420330e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexPlanesShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2424,7 +2424,7 @@ void iterateParticles<hclConvexPlanesShape,hclPinchedContactHandlerCPU>(int numC
 }
 }   // namespace ns_iterateParticles_hclConvexPlanesShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142033340
+// @f4 0x142033340  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclConvexPlanesShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2496,7 +2496,7 @@ void iterateParticles<hclConvexPlanesShape,hclRegularContactHandler>(int numColl
 }
 }   // namespace ns_iterateParticles_hclConvexPlanesShape_hclRegularContactHandler
 
-// @f4 0x1420335a0
+// @f4 0x1420335a0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclPlaneShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2568,7 +2568,7 @@ void iterateParticles<hclPlaneShape,hclPinchedContactHandlerCPU>(int numCollecte
 }
 }   // namespace ns_iterateParticles_hclPlaneShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142033800
+// @f4 0x142033800  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclPlaneShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2640,7 +2640,7 @@ void iterateParticles<hclPlaneShape,hclRegularContactHandler>(int numCollectedPa
 }
 }   // namespace ns_iterateParticles_hclPlaneShape_hclRegularContactHandler
 
-// @f4 0x142033a60
+// @f4 0x142033a60  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclPointContactPlanesShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2712,7 +2712,7 @@ void iterateParticles<hclPointContactPlanesShape,hclPinchedContactHandlerCPU>(in
 }
 }   // namespace ns_iterateParticles_hclPointContactPlanesShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142033cc0
+// @f4 0x142033cc0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclPointContactPlanesShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2784,7 +2784,7 @@ void iterateParticles<hclPointContactPlanesShape,hclRegularContactHandler>(int n
 }
 }   // namespace ns_iterateParticles_hclPointContactPlanesShape_hclRegularContactHandler
 
-// @f4 0x142033f20
+// @f4 0x142033f20  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclSphereShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -2856,7 +2856,7 @@ void iterateParticles<hclSphereShape,hclPinchedContactHandlerCPU>(int numCollect
 }
 }   // namespace ns_iterateParticles_hclSphereShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142034180
+// @f4 0x142034180  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclSphereShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -2928,7 +2928,7 @@ void iterateParticles<hclSphereShape,hclRegularContactHandler>(int numCollectedP
 }
 }   // namespace ns_iterateParticles_hclSphereShape_hclRegularContactHandler
 
-// @f4 0x1420343e0
+// @f4 0x1420343e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU {
 template <class T>
 struct hkLocalArray {
@@ -3000,7 +3000,7 @@ void iterateParticles<hclTaperedCapsuleShape,hclPinchedContactHandlerCPU>(int nu
 }
 }   // namespace ns_iterateParticles_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU
 
-// @f4 0x142034640
+// @f4 0x142034640  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:425
 namespace ns_iterateParticles_hclTaperedCapsuleShape_hclRegularContactHandler {
 template <class T>
 struct hkLocalArray {
@@ -3072,7 +3072,7 @@ void iterateParticles<hclTaperedCapsuleShape,hclRegularContactHandler>(int numCo
 }
 }   // namespace ns_iterateParticles_hclTaperedCapsuleShape_hclRegularContactHandler
 
-// @f4 0x142034a80
+// @f4 0x142034a80  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcontacthandler.h:523
 namespace ns_hclPinchedContactHandlerCPU_handle1Contact {
 class hclShape;
 
@@ -3168,7 +3168,7 @@ void hclPinchedContactHandlerCPU::handle1Contact(unsigned short particleIndex, f
 }
 }   // namespace ns_hclPinchedContactHandlerCPU_handle1Contact
 
-// @f4 0x142034c90
+// @f4 0x142034c90  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcontacthandler.h:483
 namespace ns_hclPinchedContactHandlerCPU_pinchedContactLogic {
 
 

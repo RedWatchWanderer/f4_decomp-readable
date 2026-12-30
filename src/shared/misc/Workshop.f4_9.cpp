@@ -10,7 +10,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x140215050
+// @f4 0x140215050  shared/misc/Workshop.cpp:10017
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

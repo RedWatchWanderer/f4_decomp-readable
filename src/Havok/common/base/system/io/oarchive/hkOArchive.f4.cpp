@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417c5660
+// @f4 0x1417c5660  Havok/common/base/system/io/oarchive/hkOArchive.cpp:23
 namespace ns_hkOArchive_ctor_char {
 
 class hkStreamReader;
@@ -50,7 +50,7 @@ hkOArchive::hkOArchive(const char* filename, hkBool bs)
 }
 }   // namespace ns_hkOArchive_ctor_char
 
-// @f4 0x1417c5700
+// @f4 0x1417c5700  Havok/common/base/system/io/oarchive/hkOArchive.cpp:29
 namespace ns_hkOArchive_ctor_int {
 // Havok classes this constructor uses. The shared headers do not declare them.
 
@@ -143,7 +143,7 @@ hkOArchive::hkOArchive(void* mem, int memSize, hkBool bs)
 }
 }   // namespace ns_hkOArchive_ctor_int
 
-// @f4 0x1417c58a0
+// @f4 0x1417c58a0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:40
 class hkOArchive : public hkReferencedObject {
 public:
     virtual ~hkOArchive();

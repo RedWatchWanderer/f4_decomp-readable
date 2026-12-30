@@ -16,7 +16,7 @@
 #include "Actor.h"
 #include "types/TESFaction.h"
 
-// @f4 0x1413ea350
+// @f4 0x1413ea350  game/script/bindings/BGSTESFactionBindings.cpp:275
 namespace ns_GameScript_mem_Faction_SendAssaultAlarm {
 // GameScript::`anonymous namespace'::mem_Faction_SendAssaultAlarm
 // src: PC_PDB_2019 0x1413ea350
@@ -143,7 +143,7 @@ void mem_Faction_SendAssaultAlarm(BSScript::IVirtualMachine* apVM, unsigned int 
 void (*keep)(BSScript::IVirtualMachine*, unsigned int, TESFaction*) = &GameScript::mem_Faction_SendAssaultAlarm;
 }   // namespace ns_GameScript_mem_Faction_SendAssaultAlarm
 
-// @f4 0x1413ea470
+// @f4 0x1413ea470  game/script/bindings/BGSTESFactionBindings.cpp:294
 namespace ns_GameScript_latentMem_Faction_SendPlayerToJail {
 // src: PC_PDB_2019 0x1413ea470
 // GameScript::`anonymous namespace'::latentMem_Faction_SendPlayerToJail: the latent native behind
@@ -305,7 +305,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_latentMem_Faction_SendPlayerToJail
 
-// @f4 0x1413ea570
+// @f4 0x1413ea570  game/script/bindings/BGSTESFactionBindings.cpp:309
 namespace ns_GameScript_mem_Faction_SetAlly {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -458,7 +458,7 @@ void GameScript_mem_Faction_SetAlly(BSScript::IVirtualMachine* apVM, unsigned in
 }
 }   // namespace ns_GameScript_mem_Faction_SetAlly
 
-// @f4 0x1413ebb70
+// @f4 0x1413ebb70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -512,7 +512,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFactio
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_ctor
 
-// @f4 0x1413ebdb0
+// @f4 0x1413ebdb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -565,7 +565,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESFactio
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_ctor
 
-// @f4 0x1413ec0d0
+// @f4 0x1413ec0d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -620,7 +620,7 @@ ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFactio
 }
 }   // namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor
 
-// @f4 0x1413ec980
+// @f4 0x1413ec980  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings {
 // src: PC_PDB_2019 0x1413ec980
 
@@ -1068,7 +1068,7 @@ template bool NativeFunction0<TESFaction, unsigned int>::StubHandler<unsigned in
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings
 
-// @f4 0x1413eca40
+// @f4 0x1413eca40  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor {
 // src: PC_PDB_2019 0x1413eca40
 
@@ -1516,7 +1516,7 @@ template bool NativeFunction1<TESFaction, unsigned int, Actor *>::StubHandler<un
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor
 
-// @f4 0x1413ed240
+// @f4 0x1413ed240  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2 {
 // src: PC_PDB_2019 0x1413ed240
 

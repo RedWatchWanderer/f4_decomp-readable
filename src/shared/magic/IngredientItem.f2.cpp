@@ -1,7 +1,7 @@
 // Functions of shared/magic/IngredientItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140075ba0
+// @f4 0x140075ba0  shared/magic/IngredientItem.cpp:184
 struct SkillUsageData {
     uint64_t pEffect;
     void* pSkill;
@@ -68,7 +68,7 @@ bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* arData) {
     return false;
 }
 
-// @f4 0x140075c40
+// @f4 0x140075c40  shared/magic/IngredientItem.cpp:393
 extern float IngredientItem_fSkillUseModifier;
 extern float fDefaultIngredientSkillUseModifier_uValue_str;
 

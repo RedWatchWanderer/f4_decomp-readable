@@ -11,7 +11,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 
-// @f4 0x142736470
+// @f4 0x142736470  bsscript/BSScriptInternalVirtualMachine.cpp:3794
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_VirtualMachine_DispatchStaticCall {

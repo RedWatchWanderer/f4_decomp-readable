@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "fields/hkxAttributeHolder.h"
 
-// @f4 0x141a87980
+// @f4 0x141a87980  Havok/common/scenedata/attributes/hkxAttributeHolder.cpp:25
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
 uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name)
@@ -35,7 +35,7 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
   return (uint64_t *)0x0;
 }
 
-// @f4 0x141a87cc0
+// @f4 0x141a87cc0  Havok/common/scenedata/attributes/hkxAttributeGroup.h:35
 namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder {
 struct hkxAttributeGroup;
 
@@ -61,7 +61,7 @@ void* hkxAttributeGroup_ctor_hkxAttributeHolder(hkxAttributeGroup* apArg1, void*
 }
 }   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder
 
-// @f4 0x141a87d00
+// @f4 0x141a87d00  Havok/common/base/container/array/hkarray.inl:583
 // src: PC_PDB_2019 0x141a87d00
 // Havok array copy assignment for one attribute group per element.
 
@@ -109,7 +109,7 @@ AttributeArray* hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assi
     return pThis;
 }
 
-// @f4 0x141a87e50
+// @f4 0x141a87e50  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -144,7 +144,7 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
     return slot;
 }
 
-// @f4 0x141a87ea0
+// @f4 0x141a87ea0  Havok/common/base/container/array/hkarray.inl:99
 void hkxAttributeGroup_operator_assign(unsigned __int64, unsigned __int64);
 
 void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)

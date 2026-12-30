@@ -26,7 +26,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x1428352a0
+// @f4 0x1428352a0  bsshader/DebrisInstanceGroup.cpp:86
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
 struct DebrisInstanceGroup;
 struct BSGeometry;
@@ -88,7 +88,7 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_dtor
 
-// @f4 0x142835310
+// @f4 0x142835310  bsshader/DebrisInstanceGroup.cpp:94
 namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCullingProcess {
 extern const void* std_Func_impl_vftable_lambda_0130c5f5[];
 
@@ -113,7 +113,7 @@ void VisitDebrisWithCapturedPredicate(void* collection, void* culler)
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCullingProcess
 
-// @f4 0x142835350
+// @f4 0x142835350  bsshader/DebrisInstanceGroup.cpp:105
 namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCuller {
 extern const void* std_Func_impl_vftable_lambda_caa16e10[];
 
@@ -138,7 +138,7 @@ void VisitDebrisWithCapturedFilter(void* collection, void* culler)
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_CullInstances_BSCuller
 
-// @f4 0x142835390
+// @f4 0x142835390  bsshader/DebrisInstanceGroup.cpp:116
 namespace ns_NVFlex_DebrisInstanceGroup_Add {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uint32_t capacity, uint32_t elemSize);
@@ -188,7 +188,7 @@ void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_Add
 
-// @f4 0x142835420
+// @f4 0x142835420  bsshader/DebrisInstanceGroup.cpp:125
 namespace ns_NVFlex_DebrisInstanceGroup_Remove {
 // src: PC_PDB_2019 0x142835420
 template <class T> class NiPointer
@@ -252,7 +252,7 @@ void DebrisInstanceGroup::Remove(DebrisInstanceNode* instance)
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_Remove
 
-// @f4 0x1428354a0
+// @f4 0x1428354a0  bsshader/DebrisInstanceGroup.cpp:138
 namespace ns_NVFlex_DebrisInstanceGroup_RemoveAll {
 
 class BSGeometry;
@@ -344,7 +344,7 @@ void DebrisInstanceGroup::RemoveAll()
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_RemoveAll
 
-// @f4 0x142835570
+// @f4 0x142835570  bsshader/DebrisInstanceGroup.cpp:153
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_uint {
 class BSShaderAccumulator;
 extern int MemoryManager_Instance_uiinitFence;
@@ -403,7 +403,7 @@ void NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(void* self, unsigned int au
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_uint
 
-// @f4 0x142835620
+// @f4 0x142835620  bsshader/DebrisInstanceGroup.cpp:164
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask {
 class BSShaderAccumulator;
 extern int MemoryManager_Instance_uiinitFence;
@@ -462,7 +462,7 @@ void NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask(void* self, unsi
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask
 
-// @f4 0x142835b00
+// @f4 0x142835b00  bsshader/DebrisInstanceGroup.cpp:279
 namespace ns_NVFlex_DebrisInstanceGroupPass_dtor {
 extern "C" void* NVFlex_DebrisInstanceGroupPass_vftable;
 extern "C" void* NiRefObject_vftable;
@@ -496,7 +496,7 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(DebrisInstanceGroupPass* sel
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_dtor
 
-// @f4 0x142835b50
+// @f4 0x142835b50  bsshader/DebrisInstanceGroup.cpp:286
 namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator {
 struct DebrisInstanceGroupPass;
 struct Localm28;
@@ -533,7 +533,7 @@ void DebrisInstanceGroupPass::Render(unsigned __int64 apAccumulator, unsigned in
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator
 
-// @f4 0x142835ba0
+// @f4 0x142835ba0  bsshader/DebrisInstanceGroup.cpp:310
 namespace ns_NVFlex_DebrisInstanceGroupPass_Render {
 uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
@@ -554,7 +554,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
 
-// @f4 0x142835fa0
+// @f4 0x142835fa0  bsshader/DebrisInstanceGroup.cpp:325
 namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call {
 struct Element {
     uint8_t data[0x90];
@@ -600,7 +600,7 @@ void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, Eleme
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call
 
-// @f4 0x142836060
+// @f4 0x142836060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -613,7 +613,7 @@ bool DebrisInstanceGroup_lambda_1f72d51f_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_1f72d51f_operator_call
 
-// @f4 0x1428360f0
+// @f4 0x1428360f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisInstanceGroup_lambda_12257d4a_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -626,7 +626,7 @@ bool DebrisInstanceGroup_lambda_12257d4a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_12257d4a_operator_call
 
-// @f4 0x142836110
+// @f4 0x142836110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -638,7 +638,7 @@ bool DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_12257d4a_helper_func_cdecl
 
-// @f4 0x1428364b0
+// @f4 0x1428364b0  VC/functional:673
 namespace ns_std_function_ctor_lambda_0f372fe2 {
 // src: PC_PDB_2019 0x1428364b0
 // std::function<void (const BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>&)> built
@@ -717,7 +717,7 @@ DebrisDataArrayFunction::DebrisDataArrayFunction(DebrisDataLambda0f372fe2&& _Fun
 }
 }   // namespace ns_std_function_ctor_lambda_0f372fe2
 
-// @f4 0x1428365c0
+// @f4 0x1428365c0  VC/functional:673
 namespace ns_std_function_ctor_lambda_2f6d6b02 {
 class MemoryManager;
 int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2);
@@ -753,7 +753,7 @@ int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 }
 }   // namespace ns_std_function_ctor_lambda_2f6d6b02
 
-// @f4 0x142836680
+// @f4 0x142836680  VC/functional:673
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243b3f {
 // Globals and helpers referenced by this function, named by their addresses.
 extern int MemoryManager_Instance_uiinitFence;
@@ -785,7 +785,7 @@ void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243
 }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243b3f
 
-// @f4 0x1428367a0
+// @f4 0x1428367a0  VC/functional:673
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -834,7 +834,7 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
 }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55
 
-// @f4 0x142836900
+// @f4 0x142836900  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_DebrisInstanceNode {
 struct DebrisInstanceNode {
     void* field_00;
@@ -868,7 +868,7 @@ unsigned int BSTArray_Add_DebrisInstanceNode(RefArray* array, DebrisInstanceNode
 }
 }   // namespace ns_BSTArray_Add_DebrisInstanceNode
 
-// @f4 0x142836970
+// @f4 0x142836970  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_DebrisData {
 namespace NVFlex {
 struct DebrisData {
@@ -902,7 +902,7 @@ void BSTArray<NVFlex::DebrisData, BSTAlignedHeapArrayAllocator<16>::Allocator>::
 }
 }   // namespace ns_BSTArray_ConstructItems_DebrisData
 
-// @f4 0x142836a80
+// @f4 0x142836a80  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor {
 struct Item;
 
@@ -927,7 +927,7 @@ int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(It
 }
 }   // namespace ns_Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor
 
-// @f4 0x142836ad0
+// @f4 0x142836ad0  bscore/bstarrayalg.h:220
 struct Entry;
 struct EntryArray
 {
@@ -958,7 +958,7 @@ int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arra
     return result;
 }
 
-// @f4 0x142836b20
+// @f4 0x142836b20  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0130c5f5 {
 // std_Allocate_lambda_0130c5f5: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -995,7 +995,7 @@ Item* std_Allocate_lambda_0130c5f5(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_0130c5f5
 
-// @f4 0x142836b90
+// @f4 0x142836b90  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0f372fe2 {
 // std_Allocate_lambda_0f372fe2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1033,7 +1033,7 @@ Item* std_Allocate_lambda_0f372fe2(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_0f372fe2
 
-// @f4 0x142836c00
+// @f4 0x142836c00  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_2e935399 {
 // std_Allocate_lambda_2e935399: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1070,7 +1070,7 @@ Item* std_Allocate_lambda_2e935399(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_2e935399
 
-// @f4 0x142836c70
+// @f4 0x142836c70  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_2f6d6b02 {
 // std_Allocate_lambda_2f6d6b02: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1108,7 +1108,7 @@ Item* std_Allocate_lambda_2f6d6b02(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_2f6d6b02
 
-// @f4 0x142836ce0
+// @f4 0x142836ce0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_8e243b3f {
 // std_Allocate_lambda_8e243b3f: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1147,7 +1147,7 @@ Item* std_Allocate_lambda_8e243b3f(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_8e243b3f
 
-// @f4 0x142836d50
+// @f4 0x142836d50  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_caa16e10 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1181,7 +1181,7 @@ ArrayStorage* std_Allocate_lambda_caa16e10(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_caa16e10
 
-// @f4 0x142836dc0
+// @f4 0x142836dc0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_cc5f5a55 {
 // std_Allocate_lambda_cc5f5a55: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1220,7 +1220,7 @@ Item* std_Allocate_lambda_cc5f5a55(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_cc5f5a55
 
-// @f4 0x142836e30
+// @f4 0x142836e30  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_fc0b1edd {
 // std_Allocate_lambda_fc0b1edd: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1256,7 +1256,7 @@ Item* std_Allocate_lambda_fc0b1edd(size_t _Count)
 }
 }   // namespace ns_std_Allocate_lambda_fc0b1edd
 
-// @f4 0x142836fa0
+// @f4 0x142836fa0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_0f372fe2 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1282,7 +1282,7 @@ void std_Func_class_Do_alloc_lambda_0f372fe2(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_0f372fe2
 
-// @f4 0x142837050
+// @f4 0x142837050  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_2f6d6b02 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1308,7 +1308,7 @@ void std_Func_class_Do_alloc_lambda_2f6d6b02(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_2f6d6b02
 
-// @f4 0x142837270
+// @f4 0x142837270  VC/functional:515
 namespace ns_std_Func_class_Reset_lambda_0f372fe2 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1334,7 +1334,7 @@ void std_Func_class_Reset_lambda_0f372fe2(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_0f372fe2
 
-// @f4 0x142837320
+// @f4 0x142837320  VC/functional:515
 namespace ns_std_Func_class_Reset_lambda_2f6d6b02 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1360,7 +1360,7 @@ void std_Func_class_Reset_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_2f6d6b02
 
-// @f4 0x142837540
+// @f4 0x142837540  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_0f372fe2 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1386,7 +1386,7 @@ void std_Func_class_Reset_alloc_lambda_0f372fe2(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_0f372fe2
 
-// @f4 0x1428375f0
+// @f4 0x1428375f0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1412,7 +1412,7 @@ void std_Func_class_Reset_alloc_lambda_2f6d6b02(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02
 
-// @f4 0x142837b10
+// @f4 0x142837b10  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1426,7 +1426,7 @@ void* BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor(vo
     return array;
 }
 
-// @f4 0x142838020
+// @f4 0x142838020  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -1464,7 +1464,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142838120
+// @f4 0x142838120  VC/functional:514
 namespace ns_std_Func_class_dtor_BSShaderProperty {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -1497,7 +1497,7 @@ void std_Func_class_dtor_BSShaderProperty(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_BSShaderProperty
 
-// @f4 0x142838150
+// @f4 0x142838150  VC/functional:515
 namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -1530,7 +1530,7 @@ void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlo
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
-// @f4 0x142838180
+// @f4 0x142838180  VC/functional:515
 namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -1563,7 +1563,7 @@ void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerB
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
-// @f4 0x1428381b0
+// @f4 0x1428381b0  VC/functional:515
 namespace ns_std_Func_class_dtor_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -1596,7 +1596,7 @@ void std_Func_class_dtor_uint(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_uint
 
-// @f4 0x1428381e0
+// @f4 0x1428381e0  VC/functional:515
 namespace ns_std_Func_class_dtor_DebrisInstanceNode {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -1629,7 +1629,7 @@ void std_Func_class_dtor_DebrisInstanceNode(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_DebrisInstanceNode
 
-// @f4 0x142838290
+// @f4 0x142838290  VC/functional:637
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
 struct ObjectStub
 {
@@ -1658,7 +1658,7 @@ void ObjectStub::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
 }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor
 
-// @f4 0x1428382e0
+// @f4 0x1428382e0  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 struct ObjectStub
 {
@@ -1687,7 +1687,7 @@ void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGrou
 }
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
-// @f4 0x142838330
+// @f4 0x142838330  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 struct ObjectStub
 {
@@ -1716,7 +1716,7 @@ void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGrou
 }
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
-// @f4 0x142838380
+// @f4 0x142838380  VC/functional:637
 namespace ns_std_function_void_cdecl_unsigned_int_dtor {
 struct ObjectStub
 {
@@ -1745,7 +1745,7 @@ void ObjectStub::std_function_void_cdecl_unsigned_int_dtor()
 }
 }   // namespace ns_std_function_void_cdecl_unsigned_int_dtor
 
-// @f4 0x1428383d0
+// @f4 0x1428383d0  VC/functional:637
 namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor {
 struct ObjectStub
 {
@@ -1774,7 +1774,7 @@ void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 }
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
 
-// @f4 0x142838420
+// @f4 0x142838420  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1791,7 +1791,7 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
     return destination;
 }
 
-// @f4 0x142838460
+// @f4 0x142838460  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
     virtual void Unknown00();
     virtual void Destroy();
@@ -1818,7 +1818,7 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
     return pointer;
 }
 
-// @f4 0x1428384a0
+// @f4 0x1428384a0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1853,7 +1853,7 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a*
     return self;
 }
 
-// @f4 0x1428385a0
+// @f4 0x1428385a0  VC/functional:514
 namespace ns_std_Func_class_operator_call_BSShaderProperty {
 namespace std
 {
@@ -1875,7 +1875,7 @@ void std_Func_class_operator_call_BSShaderProperty(char* apThis)
 }
 }   // namespace ns_std_Func_class_operator_call_BSShaderProperty
 
-// @f4 0x1428385c0
+// @f4 0x1428385c0  VC/functional:515
 // src: reasoned name. An object whose std::function callback (taking an int by reference) sits at its start.
 struct CallbackHolder {
     std::function<void(int&)> callback;
@@ -1887,7 +1887,7 @@ void std_Func_class_operator_call_uint(CallbackHolder* holder, int value)
     holder->callback(value);
 }
 
-// @f4 0x1428385f0
+// @f4 0x1428385f0  VC/functional:515
 namespace ns_std_Func_class_operator_call_DebrisInstanceNode {
 namespace std
 {
@@ -2380,7 +2380,7 @@ void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(DebrisInstanceGroupPas
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor
 
-// @f4 0x142838ba0
+// @f4 0x142838ba0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NVFlex_DebrisData_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
 extern void BSTArray_ConstructItems_DebrisData(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
@@ -2398,7 +2398,7 @@ uint32_t InsertAlignedArrayValueOfSize90(uint8_t* fields, const void* aValue) {
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisData_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
-// @f4 0x142838c10
+// @f4 0x142838c10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DebrisData {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -2411,7 +2411,7 @@ uint32_t AppendAlignedEntryOfSize90(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_DebrisData
 
-// @f4 0x142838c50
+// @f4 0x142838c50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DebrisInstanceNode {
 struct NiPointerNVFlex_DebrisInstanceNode;  // NiPointer<NVFlex::DebrisInstanceNode>
 
@@ -2429,7 +2429,7 @@ uint32_t NiPointerNVFlex_DebrisInstanceNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DebrisInstanceNode
 
-// @f4 0x142838c90
+// @f4 0x142838c90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -2470,7 +2470,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142838d10
+// @f4 0x142838d10  bscore/BSTArray.inl:1452
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2489,7 +2489,7 @@ void BSTArray_DestructItems_DebrisInstanceNode(RefCounted*** apThis, unsigned in
 	}
 }
 
-// @f4 0x142838d60
+// @f4 0x142838d60  bsshader/DebrisInstanceGroup.h:38
 namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceGroup_ms_RTTI;
@@ -2506,7 +2506,7 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceGroup_GetRTTI() con
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI
 
-// @f4 0x142838d70
+// @f4 0x142838d70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_NVFlex {
 struct NiPointerNVFlex_DebrisInstanceNode;  // NiPointer<NVFlex::DebrisInstanceNode>
 
@@ -2522,7 +2522,7 @@ void NiPointerNVFlex_DebrisInstanceNodeArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_NVFlex
 
-// @f4 0x142838e10
+// @f4 0x142838e10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_NVFlex {
 
 template <class T>
@@ -2558,7 +2558,7 @@ void PointerArray::BSTArray_RemoveFast_NVFlex(uint32_t aiIndex, uint32_t aiHowMa
 }
 }   // namespace ns_BSTArray_RemoveFast_NVFlex
 
-// @f4 0x142838f10
+// @f4 0x142838f10  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0130c5f5 {
 extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
@@ -2588,7 +2588,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_0130c5f5(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0130c5f5
 
-// @f4 0x142838f80
+// @f4 0x142838f80  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0f372fe2 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2629,7 +2629,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0f372fe2
 
-// @f4 0x142839000
+// @f4 0x142839000  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_2e935399 {
 // The one-time setup guard and the engine's scrap-heap manager.  src: modding community
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2665,7 +2665,7 @@ void* CloneStoredCallable(void* self, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2e935399
 
-// @f4 0x142839070
+// @f4 0x142839070  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_2f6d6b02 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2706,7 +2706,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2f6d6b02
 
-// @f4 0x1428390f0
+// @f4 0x1428390f0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_8e243b3f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2745,7 +2745,7 @@ Object* std_Func_impl_Copy_lambda_8e243b3f(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_8e243b3f
 
-// @f4 0x142839170
+// @f4 0x142839170  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_caa16e10 {
 extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
@@ -2775,7 +2775,7 @@ CopyableBlock* std_Func_impl_Copy_lambda_caa16e10(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_caa16e10
 
-// @f4 0x1428391e0
+// @f4 0x1428391e0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_cc5f5a55 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2814,7 +2814,7 @@ Object* std_Func_impl_Copy_lambda_cc5f5a55(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_cc5f5a55
 
-// @f4 0x142839260
+// @f4 0x142839260  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_fc0b1edd {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2847,7 +2847,7 @@ Object* std_Func_impl_Copy_lambda_fc0b1edd(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fc0b1edd
 
-// @f4 0x1428392c0
+// @f4 0x1428392c0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0130c5f5 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0130c5f5...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -2891,7 +2891,7 @@ void Lambda0130c5f5FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0130c5f5
 
-// @f4 0x142839320
+// @f4 0x142839320  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0f372fe2 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0f372fe2...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -2935,7 +2935,7 @@ void Lambda0f372fe2FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0f372fe2
 
-// @f4 0x142839380
+// @f4 0x142839380  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_2e935399 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2e935399...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -2979,7 +2979,7 @@ void Lambda2e935399FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_2e935399
 
-// @f4 0x1428393e0
+// @f4 0x1428393e0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_2f6d6b02 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_2f6d6b02...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -3023,7 +3023,7 @@ void Lambda2f6d6b02FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_2f6d6b02
 
-// @f4 0x142839440
+// @f4 0x142839440  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_8e243b3f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_8e243b3f...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -3067,7 +3067,7 @@ void Lambda8e243b3fFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_8e243b3f
 
-// @f4 0x1428394a0
+// @f4 0x1428394a0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_caa16e10 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_caa16e10...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -3111,7 +3111,7 @@ void Lambdacaa16e10FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_caa16e10
 
-// @f4 0x142839500
+// @f4 0x142839500  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_cc5f5a55 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_cc5f5a55...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -3155,7 +3155,7 @@ void Lambdacc5f5a55FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_cc5f5a55
 
-// @f4 0x142839560
+// @f4 0x142839560  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_fc0b1edd {
 struct MemoryManager;
 
@@ -3196,7 +3196,7 @@ void StoredCallable::std_Func_impl_Delete_this_uint(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fc0b1edd
 
-// @f4 0x1428395c0
+// @f4 0x1428395c0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_0130c5f5 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0130c5f5...>, std::allocator<...>,
 // bool (NVFlex::DebrisInstanceNode&)>, virtual slot 2: _Do_call (VS2012 <functional>:
@@ -3259,7 +3259,7 @@ bool Lambda0130c5f5FuncImpl::_Do_call(NVFlex::DebrisInstanceNode& _V0)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0130c5f5
 
-// @f4 0x1428395e0
+// @f4 0x1428395e0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_0f372fe2 {
 struct Object;
 
@@ -3277,13 +3277,13 @@ void std_Func_impl_Do_call_lambda_0f372fe2(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0f372fe2
 
-// @f4 0x1428395f0
+// @f4 0x1428395f0  VC/functional:239
 // Does nothing (an empty override or callback).
 void std_Func_impl_Do_call_lambda_2e935399()
 {
 }
 
-// @f4 0x142839600
+// @f4 0x142839600  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02 {
 struct Object;
 
@@ -3301,7 +3301,7 @@ void std_Func_impl_Do_call_lambda_2f6d6b02(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_2f6d6b02
 
-// @f4 0x142839610
+// @f4 0x142839610  VC/functional:239
 class RenderPassArray;
 
 // The renderer this callback asks for passes.
@@ -3376,7 +3376,7 @@ RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) 
     return GetSource(callback->owner)->GetPasses(GetGeometry(callback->owner), *callback->technique, *callback->material);
 }
 
-// @f4 0x142839640
+// @f4 0x142839640  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_caa16e10 {
 struct DebrisInstanceNode {
     char pad00[0x148];
@@ -3395,93 +3395,93 @@ void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, DebrisInstanceNode
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_caa16e10
 
-// @f4 0x142839680
+// @f4 0x142839680  VC/functional:239
 // Does nothing (an empty override or callback).
 void std_Func_impl_Do_call_lambda_fc0b1edd()
 {
 }
 
-// @f4 0x142839690
+// @f4 0x142839690  VC/xrefwrap:326
 void* std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x1428396a0
+// @f4 0x1428396a0  VC/xrefwrap:321
 void* std_Callable_base_lambda_0130c5f5_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x1428396b0
+// @f4 0x1428396b0  VC/xrefwrap:326
 void* std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x1428396c0
+// @f4 0x1428396c0  VC/xrefwrap:321
 void* std_Callable_base_lambda_0f372fe2_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x1428396d0
+// @f4 0x1428396d0  VC/xrefwrap:326
 void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x1428396e0
+// @f4 0x1428396e0  VC/xrefwrap:321
 void* std_Callable_base_lambda_2e935399_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x1428396f0
+// @f4 0x1428396f0  VC/xrefwrap:326
 void* std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x142839700
+// @f4 0x142839700  VC/xrefwrap:321
 void* std_Callable_base_lambda_2f6d6b02_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x142839710
+// @f4 0x142839710  VC/xrefwrap:326
 void* std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x142839720
+// @f4 0x142839720  VC/xrefwrap:321
 void* std_Callable_base_lambda_8e243b3f_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x142839730
+// @f4 0x142839730  VC/xrefwrap:326
 void* std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x142839740
+// @f4 0x142839740  VC/xrefwrap:321
 void* std_Callable_base_lambda_caa16e10_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x142839750
+// @f4 0x142839750  VC/xrefwrap:326
 void* std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x142839760
+// @f4 0x142839760  VC/xrefwrap:321
 void* std_Callable_base_lambda_cc5f5a55_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x142839770
+// @f4 0x142839770  VC/xrefwrap:326
 void* std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup(void* self) {
     return self;
 }
 
-// @f4 0x142839780
+// @f4 0x142839780  VC/xrefwrap:321
 void* std_Callable_base_lambda_fc0b1edd_0_Get_DebrisInstanceGroup_2(void* self) {
     return self;
 }
 
-// @f4 0x142839790
+// @f4 0x142839790  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0130c5f5 {
 struct UnkObject {
     uint64_t unk00;
@@ -3493,7 +3493,7 @@ void* std_Func_impl_Get_lambda_0130c5f5(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0130c5f5
 
-// @f4 0x1428397a0
+// @f4 0x1428397a0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0f372fe2 {
 struct UnkObject {
     uint64_t unk00;
@@ -3505,7 +3505,7 @@ void* std_Func_impl_Get_lambda_0f372fe2(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0f372fe2
 
-// @f4 0x1428397b0
+// @f4 0x1428397b0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_2e935399 {
 struct UnkObject {
     uint64_t unk00;
@@ -3517,7 +3517,7 @@ void* std_Func_impl_Get_lambda_2e935399(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_2e935399
 
-// @f4 0x1428397c0
+// @f4 0x1428397c0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_2f6d6b02 {
 struct UnkObject {
     uint64_t unk00;
@@ -3529,7 +3529,7 @@ void* std_Func_impl_Get_lambda_2f6d6b02(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_2f6d6b02
 
-// @f4 0x1428397d0
+// @f4 0x1428397d0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_8e243b3f {
 struct UnkObject {
     uint64_t unk00;
@@ -3541,7 +3541,7 @@ void* std_Func_impl_Get_lambda_8e243b3f(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_8e243b3f
 
-// @f4 0x1428397e0
+// @f4 0x1428397e0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_caa16e10 {
 struct UnkObject {
     uint64_t unk00;
@@ -3553,7 +3553,7 @@ void* std_Func_impl_Get_lambda_caa16e10(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_caa16e10
 
-// @f4 0x1428397f0
+// @f4 0x1428397f0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_cc5f5a55 {
 struct UnkObject {
     uint64_t unk00;
@@ -3565,7 +3565,7 @@ void* std_Func_impl_Get_lambda_cc5f5a55(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_cc5f5a55
 
-// @f4 0x142839800
+// @f4 0x142839800  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_fc0b1edd {
 struct UnkObject {
     uint64_t unk00;
@@ -3577,7 +3577,7 @@ void* std_Func_impl_Get_lambda_fc0b1edd(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_fc0b1edd
 
-// @f4 0x142839810
+// @f4 0x142839810  VC/functional:514
 namespace ns_std_Func_class_Local_BSShaderProperty {
 class NiPointer {
 public:
@@ -3594,7 +3594,7 @@ bool NiPointer::std_Func_class_Local_BSShaderProperty()
 }
 }   // namespace ns_std_Func_class_Local_BSShaderProperty
 
-// @f4 0x142839820
+// @f4 0x142839820  VC/functional:515
 namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 class NiPointer {
 public:
@@ -3611,7 +3611,7 @@ bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGr
 }
 }   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
-// @f4 0x142839830
+// @f4 0x142839830  VC/functional:515
 namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 class NiPointer {
 public:
@@ -3628,7 +3628,7 @@ bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGr
 }
 }   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
-// @f4 0x142839840
+// @f4 0x142839840  VC/functional:515
 namespace ns_std_Func_class_Local_uint {
 class NiPointer {
 public:
@@ -3645,7 +3645,7 @@ bool NiPointer::std_Func_class_Local_uint()
 }
 }   // namespace ns_std_Func_class_Local_uint
 
-// @f4 0x142839850
+// @f4 0x142839850  VC/functional:515
 namespace ns_std_Func_class_Local_DebrisInstanceNode {
 class NiPointer {
 public:
@@ -3662,7 +3662,7 @@ bool NiPointer::IsNull()
 }
 }   // namespace ns_std_Func_class_Local_DebrisInstanceNode
 
-// @f4 0x142839860
+// @f4 0x142839860  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0130c5f5 {
 extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
@@ -3692,7 +3692,7 @@ CopyableBlock* std_Func_impl_Move_lambda_0130c5f5(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0130c5f5
 
-// @f4 0x1428398d0
+// @f4 0x1428398d0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0f372fe2 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -3733,7 +3733,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0f372fe2(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0f372fe2
 
-// @f4 0x142839950
+// @f4 0x142839950  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_2e935399 {
 // std_Func_impl_Move_lambda_2e935399: virtual slot 1 of std::_Func_impl for the stateless lambda
 // <lambda_2e9353996ef31dba39c8029ef29317a4>.  It produces a heap clone of the
@@ -3770,7 +3770,7 @@ FuncImplClone* std_Func_impl_Move_lambda_2e935399(FuncImplClone* self, FuncImplC
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2e935399
 
-// @f4 0x1428399c0
+// @f4 0x1428399c0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_2f6d6b02 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -3811,7 +3811,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2f6d6b02
 
-// @f4 0x142839a40
+// @f4 0x142839a40  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_8e243b3f {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3850,7 +3850,7 @@ Object* std_Func_impl_Move_lambda_8e243b3f(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_8e243b3f
 
-// @f4 0x142839ac0
+// @f4 0x142839ac0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_caa16e10 {
 extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
@@ -3880,7 +3880,7 @@ CopyableBlock* std_Func_impl_Move_lambda_caa16e10(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_caa16e10
 
-// @f4 0x142839b30
+// @f4 0x142839b30  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_cc5f5a55 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3919,7 +3919,7 @@ Object* std_Func_impl_Move_lambda_cc5f5a55(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_cc5f5a55
 
-// @f4 0x142839bb0
+// @f4 0x142839bb0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_fc0b1edd {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3952,7 +3952,7 @@ Object* std_Func_impl_Move_lambda_fc0b1edd(Object* apThis, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fc0b1edd
 
-// @f4 0x142839c60
+// @f4 0x142839c60  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0130c5f5_RTTI_Type_Descriptor[];
@@ -3962,7 +3962,7 @@ void* std_Func_impl_Target_type_lambda_0130c5f5()
     return lambda_0130c5f5_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839c70
+// @f4 0x142839c70  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0f372fe2_RTTI_Type_Descriptor[];
@@ -3972,7 +3972,7 @@ void* std_Func_impl_Target_type_lambda_0f372fe2()
     return lambda_0f372fe2_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839c80
+// @f4 0x142839c80  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_2e935399_RTTI_Type_Descriptor[];
@@ -3982,7 +3982,7 @@ void* std_Func_impl_Target_type_lambda_2e935399()
     return lambda_2e935399_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839c90
+// @f4 0x142839c90  VC/functional:239
 // A global singleton instance.
 extern char lambda_2f6d6b02_RTTI_Type_Descriptor[];
 
@@ -3992,7 +3992,7 @@ void* std_Func_impl_Target_type_lambda_2f6d6b02()
     return lambda_2f6d6b02_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839ca0
+// @f4 0x142839ca0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_8e243b3f_RTTI_Type_Descriptor[];
@@ -4002,7 +4002,7 @@ void* std_Func_impl_Target_type_lambda_8e243b3f()
     return lambda_8e243b3f_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839cb0
+// @f4 0x142839cb0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_caa16e10_RTTI_Type_Descriptor[];
@@ -4012,7 +4012,7 @@ void* std_Func_impl_Target_type_lambda_caa16e10()
     return lambda_caa16e10_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839cc0
+// @f4 0x142839cc0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_cc5f5a55_RTTI_Type_Descriptor[];
@@ -4022,7 +4022,7 @@ void* std_Func_impl_Target_type_lambda_cc5f5a55()
     return lambda_cc5f5a55_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839cd0
+// @f4 0x142839cd0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_fc0b1edd_RTTI_Type_Descriptor[];
@@ -4032,7 +4032,7 @@ void* std_Func_impl_Target_type_lambda_fc0b1edd()
     return lambda_fc0b1edd_RTTI_Type_Descriptor;
 }
 
-// @f4 0x142839ce0
+// @f4 0x142839ce0  VC/functional:514
 namespace ns_std_Func_class_Tidy_BSShaderProperty {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4065,7 +4065,7 @@ void std_Func_class_Tidy_BSShaderProperty(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_BSShaderProperty
 
-// @f4 0x142839d10
+// @f4 0x142839d10  VC/functional:515
 namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4098,7 +4098,7 @@ void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlo
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
-// @f4 0x142839d40
+// @f4 0x142839d40  VC/functional:515
 namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4131,7 +4131,7 @@ void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerB
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
-// @f4 0x142839d70
+// @f4 0x142839d70  VC/functional:515
 namespace ns_std_Func_class_Tidy_uint {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4164,7 +4164,7 @@ void std_Func_class_Tidy_uint(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_uint
 
-// @f4 0x142839da0
+// @f4 0x142839da0  VC/functional:515
 namespace ns_std_Func_class_Tidy_DebrisInstanceNode {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -4197,7 +4197,7 @@ void std_Func_class_Tidy_DebrisInstanceNode(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_DebrisInstanceNode
 
-// @f4 0x142839dd0
+// @f4 0x142839dd0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0130c5f5 {
 class MemoryManager;
 class GameAllocator;
@@ -4228,7 +4228,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_0130c5f5
 
-// @f4 0x142839e40
+// @f4 0x142839e40  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0f372fe2 {
 // std_allocator_allocate_lambda_0f372fe2: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4271,7 +4271,7 @@ Item* Allocator::std_allocator_allocate_lambda_0f372fe2(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_0f372fe2
 
-// @f4 0x142839eb0
+// @f4 0x142839eb0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_2e935399 {
 class MemoryManager;
 class GameAllocator;
@@ -4302,7 +4302,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_2e935399
 
-// @f4 0x142839f20
+// @f4 0x142839f20  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_2f6d6b02 {
 // std_allocator_allocate_lambda_2f6d6b02: allocates room for a_count 32-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4345,7 +4345,7 @@ Item* Allocator::std_allocator_allocate_lambda_2f6d6b02(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_2f6d6b02
 
-// @f4 0x142839f90
+// @f4 0x142839f90  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_8e243b3f {
 // std_allocator_allocate_lambda_8e243b3f: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4389,7 +4389,7 @@ Item* Allocator::std_allocator_allocate_lambda_8e243b3f(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_8e243b3f
 
-// @f4 0x14283a000
+// @f4 0x14283a000  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_caa16e10 {
 struct MemoryManager;
 struct Allocator;
@@ -4429,7 +4429,7 @@ RenderPassCapture* std_allocator_allocate_DebrisInstanceNode(Allocator*, size_t 
 }
 }   // namespace ns_std_allocator_allocate_lambda_caa16e10
 
-// @f4 0x14283a070
+// @f4 0x14283a070  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_cc5f5a55 {
 // std_allocator_allocate_lambda_cc5f5a55: allocates room for a_count 40-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4473,7 +4473,7 @@ Item* Allocator::std_allocator_allocate_lambda_cc5f5a55(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_cc5f5a55
 
-// @f4 0x14283a0e0
+// @f4 0x14283a0e0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_fc0b1edd {
 // std_allocator_allocate_lambda_fc0b1edd: allocates room for a_count 16-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -4514,7 +4514,7 @@ Item* Allocator::std_allocator_allocate_lambda_fc0b1edd(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_fc0b1edd
 
-// @f4 0x14283a170
+// @f4 0x14283a170  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0130c5f5 {
 class MemoryManager;
 
@@ -4533,7 +4533,7 @@ void std_allocator_deallocate_lambda_0130c5f5(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0130c5f5
 
-// @f4 0x14283a1b0
+// @f4 0x14283a1b0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0f372fe2 {
 class MemoryManager;
 
@@ -4552,7 +4552,7 @@ void std_allocator_deallocate_lambda_0f372fe2(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0f372fe2
 
-// @f4 0x14283a1f0
+// @f4 0x14283a1f0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_2e935399 {
 class MemoryManager;
 
@@ -4571,7 +4571,7 @@ void std_allocator_deallocate_lambda_2e935399(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_2e935399
 
-// @f4 0x14283a230
+// @f4 0x14283a230  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_2f6d6b02 {
 class MemoryManager;
 
@@ -4590,7 +4590,7 @@ void std_allocator_deallocate_lambda_2f6d6b02(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_2f6d6b02
 
-// @f4 0x14283a270
+// @f4 0x14283a270  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_8e243b3f {
 class MemoryManager;
 
@@ -4609,7 +4609,7 @@ void std_allocator_deallocate_lambda_8e243b3f(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_8e243b3f
 
-// @f4 0x14283a2b0
+// @f4 0x14283a2b0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_caa16e10 {
 class MemoryManager;
 
@@ -4628,7 +4628,7 @@ void std_allocator_deallocate_lambda_caa16e10(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_caa16e10
 
-// @f4 0x14283a2f0
+// @f4 0x14283a2f0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_cc5f5a55 {
 class MemoryManager;
 
@@ -4647,7 +4647,7 @@ void std_allocator_deallocate_lambda_cc5f5a55(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_cc5f5a55
 
-// @f4 0x14283a330
+// @f4 0x14283a330  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_fc0b1edd {
 class MemoryManager;
 
@@ -4666,7 +4666,7 @@ void std_allocator_deallocate_lambda_fc0b1edd(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_fc0b1edd
 
-// @f4 0x142b4bd90
+// @f4 0x142b4bd90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup();
@@ -4677,7 +4677,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup
 
-// @f4 0x142b4bda0
+// @f4 0x142b4bda0  bsshader/DebrisInstanceGroup.cpp:58
 namespace ns_init_NVFlex_DebrisInstanceGroup_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

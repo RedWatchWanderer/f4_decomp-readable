@@ -15,7 +15,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c64e00
+// @f4 0x141c64e00  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:65
 namespace ns_NiPSysModifier_CopyMembers {
 struct NiPSysModifier;
 struct Arg1;
@@ -53,7 +53,7 @@ void NiPSysModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
 
-// @f4 0x141c64e40
+// @f4 0x141c64e40  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:92
 namespace ns_NiPSysModifier_LoadBinary {
 // NiPSysModifier::LoadBinary (vtable slot 27): loads the base object data,
 // then the name, order, target system link and active flag.
@@ -114,7 +114,7 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifier_LoadBinary
 
-// @f4 0x141c64ee0
+// @f4 0x141c64ee0  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:112
 void NiObject_LinkObject(void*, void*);
 void NiStream_GetObjectFromLinkID(void*);
 
@@ -124,7 +124,7 @@ void NiPSysModifier_LinkObject(void* apArg1, void* apArg2)
     NiStream_GetObjectFromLinkID(apArg2);
 }
 
-// @f4 0x141c64f10
+// @f4 0x141c64f10  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:119
 namespace ns_NiPSysModifier_RegisterStreamables {
 // Registers a particle-system modifier with the stream: its base object, then its name.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -240,7 +240,7 @@ bool NiPSysModifier::NiPSysModifier_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifier_RegisterStreamables
 
-// @f4 0x141c64f60
+// @f4 0x141c64f60  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:129
 namespace ns_NiPSysModifier_SaveBinary {
 struct LinkedObject;
 struct BinaryOutput;
@@ -305,7 +305,7 @@ void NiPSysModifier_SaveBinary(NiPSysModifier* record, NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifier_SaveBinary
 
-// @f4 0x141c64ff0
+// @f4 0x141c64ff0  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:140
 namespace ns_NiPSysModifier_IsEqual {
 // NiPSysModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the name, order and active flag are the same.
@@ -329,21 +329,21 @@ bool NiPSysModifier_IsEqual(NiPSysModifier* self, NiPSysModifier* pkObject)
 }
 }   // namespace ns_NiPSysModifier_IsEqual
 
-// @f4 0x141c65050
+// @f4 0x141c65050  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:45
 class NiPSysMeshEmitter;
 
 void NiPSysModifier_Initialize(NiPSysMeshEmitter*)
 {
 }
 
-// @f4 0x141c65060
+// @f4 0x141c65060  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:50
 class NiPSysMeshEmitter;
 
 void NiPSysModifier_HandleReset(NiPSysMeshEmitter*)
 {
 }
 
-// @f4 0x141c65070
+// @f4 0x141c65070  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:55
 struct C {
     long long unk00;
     long long unk08;
@@ -357,7 +357,7 @@ void NiPSysModifier_SetSystemPointer(C* self, void* value)
     self->unk20 = value;
 }
 
-// @f4 0x141c65080
+// @f4 0x141c65080  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:74
 class LocalNiObject
 {
 public:
@@ -483,7 +483,7 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
     destination->SetEmitterObject(clone);
 }
 
-// @f4 0x141c65180
+// @f4 0x141c65180  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:36
 namespace ns_NiPSysModifier_ctor {
 
 struct NiPSysModifier
@@ -512,7 +512,7 @@ NiPSysModifier* NiPSysModifier_ctor(NiPSysModifier* apThis)
 }
 }   // namespace ns_NiPSysModifier_ctor
 
-// @f4 0x141c651d0
+// @f4 0x141c651d0  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:30
 namespace ns_NiPSysModifier_ctor_BSFixedString {
 // vftable of NiPSysModifier.  src: RTTI
 extern const void* const NiPSysModifier_vftable[];
@@ -551,7 +551,7 @@ NiPSysModifier* NiPSysModifier::NiPSysModifier_ctor_BSFixedString(const char* kN
 }
 }   // namespace ns_NiPSysModifier_ctor_BSFixedString
 
-// @f4 0x141c65250
+// @f4 0x141c65250  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:40
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char NiPSysModifier_vftable[];
@@ -606,7 +606,7 @@ void* NiPSysModifier_scalar_deleting_dtor(NiPSysModifier* apArg1, int apArg2)
 }
 }   // namespace ns_NiPSysModifier_scalar_deleting_dtor
 
-// @f4 0x141c65310
+// @f4 0x141c65310  gamebryo/corelibs/niparticle/NiPSysModifier.h:31
 namespace ns_NiPSysModifier_GetRTTI {
 extern const NiRTTI NiPSysModifier_ms_RTTI;
 
@@ -622,7 +622,7 @@ const NiRTTI* NiPSysModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysModifier_GetRTTI
 
-// @f4 0x141c65320
+// @f4 0x141c65320  gamebryo/corelibs/niparticle/NiPSysModifier.inl:26
 struct NiPSysModifier;
 
 struct NiPSysModifier
@@ -639,7 +639,7 @@ void NiPSysModifier::SetName()
     BSFixedString_operator_assign(&m10);
 }
 
-// @f4 0x142af2b90
+// @f4 0x142af2b90  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifier_ms_RTTI;

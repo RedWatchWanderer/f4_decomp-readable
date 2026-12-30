@@ -25,7 +25,7 @@
 #include "types/CurrentRadsPercentOfLethal.h"
 #include "types/CurrentRadiationSourceCount.h"
 
-// @f4 0x140aaa6c0
+// @f4 0x140aaa6c0  game/interface/hud/HUDRadiationModel.cpp:334
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDRadiationModel_ProcessEvent_PlayerActiveEffectChanged {
@@ -439,7 +439,7 @@ void HUDRadiationModel::RemoveActiveEffect(const PlayerRadiationDamageData& arDa
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aaa800
+// @f4 0x140aaa800  game/interface/hud/HUDRadiationModel.cpp:150
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDRadiationModel_AcquireActiveRadiationEffects {
@@ -923,7 +923,7 @@ void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& arDamag
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aaa960
+// @f4 0x140aaa960  game/interface/hud/HUDRadiationModel.cpp:387
 namespace ns_HUDRadiationModel_AddActiveEffect {
 class ActorValueInfo;
 class ActorValue {
@@ -1047,7 +1047,7 @@ void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& arDamag
 }
 }   // namespace ns_HUDRadiationModel_AddActiveEffect
 
-// @f4 0x140aaaf90
+// @f4 0x140aaaf90  game/interface/hud/HUDRadiationModel.cpp:243
 namespace ns_HUDRadiationModel_CalculateIngestionDamage {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -1112,7 +1112,7 @@ float HUDRadiationModel::CalculateIngestionDamage()
 }
 }   // namespace ns_HUDRadiationModel_CalculateIngestionDamage
 
-// @f4 0x140aab080
+// @f4 0x140aab080  game/interface/hud/HUDRadiationModel.cpp:258
 namespace ns_HUDRadiationModel_CalculateEnvironmentalDamage {
 class PlayerCharacter;
 
@@ -1281,7 +1281,7 @@ float HUDRadiationModel::CalculateEnvironmentalDamage()
 }
 }   // namespace ns_HUDRadiationModel_CalculateEnvironmentalDamage
 
-// @f4 0x140aab2b0
+// @f4 0x140aab2b0  game/interface/hud/HUDRadiationModel.cpp:155
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDRadiationModel_lambda_5cc831d3_operator_call {
@@ -1740,7 +1740,7 @@ void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& arDamag
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140aac000
+// @f4 0x140aac000  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_PlayerRadiationDamageData {
 namespace BSContainer
 {
@@ -1877,7 +1877,7 @@ template void BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128
     lambda_dccd904088c8ebc7c1a4bf7f55f5db88& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_PlayerRadiationDamageData
 
-// @f4 0x140aad380
+// @f4 0x140aad380  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ctor {
 template <class T>
 struct BSTOptional {
@@ -1950,7 +1950,7 @@ BSTValueEventSource<CurrentRadsPercentOfLethal>::BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_ctor
 
-// @f4 0x140aae920
+// @f4 0x140aae920  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent {
 // BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent: under the object's spin lock, sends an event to the event source (created on first use): the value
 // and true when the object's flag is set, otherwise just false. The object, the event and the event source are
@@ -2052,7 +2052,7 @@ void Notifier::BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent
 
-// @f4 0x140aae9f0
+// @f4 0x140aae9f0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent {
 struct CurrentRadsDisplayMagnitude {
     CurrentRadsDisplayMagnitude() : hasValue(false) {}
@@ -2119,7 +2119,7 @@ void BSTValueEventSource<CurrentRadsDisplayMagnitude>::BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent
 
-// @f4 0x140aafa10
+// @f4 0x140aafa10  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2234,7 +2234,7 @@ BSEventNotifyControl BSTValueEventSource<CurrentRadiationSourceCount>::ProcessEv
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ProcessEvent
 
-// @f4 0x140ab0b00
+// @f4 0x140ab0b00  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2312,33 +2312,33 @@ bool BSTValueEventSource<CurrentRadiationSourceCount>::SetValueIfDifferent(const
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_SetValueIfDifferent
 
-// @f4 0x142a810e0
+// @f4 0x142a810e0  game/interface/hud/HUDRadiationModel.cpp:34
 namespace ns_init_bAccumulateInstantDamage {
 // src: PC_PDB_2019 0x142a810e0: bAccumulateInstantDamage. One definition, two functions: its dynamic initializer 0x142a810e0 and its atexit
 // destructor 0x142bcae00.
 SettingT<INISettingCollection> bAccumulateInstantDamage("bAccumulateInstantDamage:Interface", false);
 }   // namespace ns_init_bAccumulateInstantDamage
 
-// @f4 0x142a81230
+// @f4 0x142a81230  game/interface/hud/HUDRadiationModel.cpp:35
 namespace ns_init_uInstantRadiationDisplayDurationMS {
 // src: PC_PDB_2019 0x142a81230: uInstantRadiationDisplayDurationMS. One definition, two functions: its dynamic initializer 0x142a81230 and its atexit
 // destructor 0x142bcae80.
 SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS("uInstantRadiationDisplayDurationMS:Interface", 1000u);
 }   // namespace ns_init_uInstantRadiationDisplayDurationMS
 
-// @f4 0x142a81290
+// @f4 0x142a81290  game/interface/hud/HUDRadiationModel.cpp:36
 namespace ns_init_uRadRadiationSoundFadeMS {
 // src: PC_PDB_2019 0x142a81290: uRadRadiationSoundFadeMS. One definition, two functions: its dynamic initializer 0x142a81290 and its atexit
 // destructor 0x142bcaec0.
 SettingT<INISettingCollection> uRadRadiationSoundFadeMS("uRadRadiationSoundFadeMS:Interface", 250u);
 }   // namespace ns_init_uRadRadiationSoundFadeMS
 
-// @f4 0x142a812f0
+// @f4 0x142a812f0  game/interface/hud/HUDRadiationModel.cpp:37
 // src: PC_PDB_2019 0x142a812f0: uRadWarningDisplayTimeMS. One definition, two functions: its dynamic initializer 0x142a812f0 and its atexit
 // destructor 0x142bcaf00.
 SettingT<INISettingCollection> uRadWarningDisplayTimeMS("uRadWarningDisplayTimeMS:Interface", 1000u);
 
-// @f4 0x142a81350
+// @f4 0x142a81350  game/interface/hud/HUDRadiationModel.cpp:38
 namespace ns_init_uRadiationSoundDurationMS {
 // src: PC_PDB_2019 0x142a81350: uRadiationSoundDurationMS. One definition, two functions: its dynamic initializer 0x142a81350 and its atexit
 // destructor 0x142bcaf40.

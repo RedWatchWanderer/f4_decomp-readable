@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkDiagonalizedMassProperties.h"
 
-// @f4 0x14151e670
+// @f4 0x14151e670  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:73
 namespace ns_hknpTriangleShape_createEmptyTriangleShape {
 // src: PC_PDB_2019 0x14151e670
 
@@ -54,7 +54,7 @@ hknpTriangleShape* hknpTriangleShape::createEmptyTriangleShape(float radius) {
 }
 }   // namespace ns_hknpTriangleShape_createEmptyTriangleShape
 
-// @f4 0x14151e6e0
+// @f4 0x14151e6e0  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:30
 namespace ns_hknpTriangleShape_ctor_hkFinishLoadedObjectFlag {
 
 class hknpShape
@@ -101,7 +101,7 @@ hknpTriangleShape::hknpTriangleShape(hkFinishLoadedObjectFlag flag) throw()
 }
 }   // namespace ns_hknpTriangleShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14151e860
+// @f4 0x14151e860  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:103
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpTriangleShape_setVertices_2 {
@@ -182,7 +182,7 @@ void hknpTriangleShape::setVertices(const hkVector4f& a, const hkVector4f& b, co
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14151e9b0
+// @f4 0x14151e9b0  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:86
 struct Obj
 {
     int hknpTriangleShape_calcSize();
@@ -193,7 +193,7 @@ int Obj::hknpTriangleShape_calcSize()
     return 0xf0;
 }
 
-// @f4 0x14151e9c0
+// @f4 0x14151e9c0  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:53
 namespace ns_hknpTriangleShape_buildMassProperties {
 class hknpShape:public hkReferencedObject {
 public:
@@ -219,7 +219,7 @@ void hknpTriangleShape::buildMassProperties(const MassConfig& massConfig,hkDiago
 }
 }   // namespace ns_hknpTriangleShape_buildMassProperties
 
-// @f4 0x14151ea40
+// @f4 0x14151ea40  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:20
 namespace ns_hknpInplaceTriangleShape_ctor_float {
 // src: PC_PDB_2019 0x14151ea40
 
@@ -254,7 +254,7 @@ hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape
 }
 }   // namespace ns_hknpInplaceTriangleShape_ctor_float
 
-// @f4 0x14151ea90
+// @f4 0x14151ea90  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:39
 namespace ns_hknpInplaceTriangleShape_ctor_bool {
 class hknpShape : public hkReferencedObject
 {
@@ -365,7 +365,7 @@ hknpInplaceTriangleShape::hknpInplaceTriangleShape(bool dummy)
 }
 }   // namespace ns_hknpInplaceTriangleShape_ctor_bool
 
-// @f4 0x14151eb70
+// @f4 0x14151eb70  Havok/common/base/types/hkBaseTypes.h:967
 namespace ns_hkResult_ctor {
 // src: PC_PDB_2019 0x14151eb70  hkResult::hkResult
 struct hkResult
@@ -378,7 +378,7 @@ hkResult::hkResult()
 }
 }   // namespace ns_hkResult_ctor
 
-// @f4 0x14151eb80
+// @f4 0x14151eb80  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:21
 namespace ns_hknpTriangleShape_ctor_float {
 
 template <typename T>
@@ -531,14 +531,14 @@ void hknpTriangleShape_dtor(void)
     return;
 }
 
-// @f4 0x14151ec40
+// @f4 0x14151ec40  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.h:55
 // src: PC_PDB_2019 0x14151ec40  hknpTriangleShape::operator new
 void* hknpTriangleShape_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x14151ec50
+// @f4 0x14151ec50  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.h:55
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -582,7 +582,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpTriangleShape_scalar_deleting_dtor
 
-// @f4 0x14151ed40
+// @f4 0x14151ed40  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.h:90
 // Fixed result: always reports four.
 int hknpTriangleShape_getType()
 {

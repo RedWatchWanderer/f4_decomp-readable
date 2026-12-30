@@ -8,7 +8,7 @@
 #include "shared/TableType.h"
 #include "shared/ScaleformHeap.h"
 
-// @f4 0x14228e9c0
+// @f4 0x14228e9c0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode {
 extern uintptr_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uintptr_t size, uintptr_t seed);
 
@@ -93,7 +93,7 @@ void HashSetBase::RemoveAlt(const String& key) {
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode
 
-// @f4 0x14228ebe0
+// @f4 0x14228ebe0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField {
 struct ImageDesc {
     uint64_t unk00;
@@ -225,7 +225,7 @@ void HashSetBase::add(void* pmemAddr, const HashNode& key, uintptr_t hashValue) 
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField
 
-// @f4 0x14228ed70
+// @f4 0x14228ed70  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField_2 {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -800,7 +800,7 @@ template void Scaleform::GFx::ImageDescHashBase::add<Scaleform::GFx::ImageDescNo
 
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField_2
 
-// @f4 0x14228f8b0
+// @f4 0x14228f8b0  Scaleform/gfx/GFx_TextField.cpp:2639
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_ctor {
 extern void* Scaleform_GFx_TextField_TextDocumentListener_vftable;
 void Scaleform_RefCountImpl_Release(void* pObj);
@@ -920,7 +920,7 @@ TextField::TextDocumentListener::TextDocumentListener()
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_ctor
 
-// @f4 0x14228f930
+// @f4 0x14228f930  Scaleform/gfx/GFx_TextField.cpp:37
 namespace ns_Scaleform_GFx_TextField_ctor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::TextField
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.h, Src/GFx/GFx_TextFieldDef.h, Src/Render/Text/Text_DocView.h (layouts)
@@ -1524,7 +1524,7 @@ TextField::TextField(TextFieldDef* def,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_ctor
 
-// @f4 0x142291600
+// @f4 0x142291600  Scaleform/gfx/GFx_TextField.cpp:2112
 namespace ns_Scaleform_GFx_TextField_ChangeUrlFormat {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::ChangeUrlFormat (GFX_ENABLE_CSS branch)
 // src: PC_PDB_2019 0x142291600
@@ -1929,7 +1929,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
 }
 }   // namespace ns_Scaleform_GFx_TextField_ChangeUrlFormat
 
-// @f4 0x1422920b0
+// @f4 0x1422920b0  Scaleform/gfx/GFx_TextField.cpp:999
 namespace ns_Scaleform_GFx_TextField_CollectUrlZones {
 extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
 struct RefObject {
@@ -2116,7 +2116,7 @@ void TextField::CollectUrlZones() {
 }
 }   // namespace ns_Scaleform_GFx_TextField_CollectUrlZones
 
-// @f4 0x1422927a0
+// @f4 0x1422927a0  Scaleform/gfx/GFx_TextField.cpp:234
 namespace ns_Scaleform_GFx_TextField_CreateEditorKit {
 namespace Scaleform {
 class MemoryHeap {
@@ -2363,7 +2363,7 @@ Ptr<Text::EditorKit> TextField::CreateEditorKit()
 }
 }   // namespace ns_Scaleform_GFx_TextField_CreateEditorKit
 
-// @f4 0x142292a20
+// @f4 0x142292a20  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo {
 // src: PDB 1.10.155
 
@@ -2419,7 +2419,7 @@ void HTMLImageTagInfo::DestructArray(Elem* p, size_t count) {
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo
 
-// @f4 0x142293aa0
+// @f4 0x142293aa0  Scaleform/gfx/GFx_TextField.cpp:1858
 namespace ns_Scaleform_GFx_TextField_GetFontResource {
 namespace Scaleform {
 
@@ -2686,7 +2686,7 @@ FontResource* TextField::GetFontResource()
 }   // Scaleform
 }   // namespace ns_Scaleform_GFx_TextField_GetFontResource
 
-// @f4 0x142293d60
+// @f4 0x142293d60  Scaleform/gfx/GFx_TextField.cpp:264
 namespace ns_Scaleform_GFx_TextField_GetInitialFormats {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp:263, TextField::GetInitialFormats
 
@@ -3635,7 +3635,7 @@ void TextField::GetInitialFormats(Render::Text::TextFormat* ptextFmt, Render::Te
 }} // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_TextField_GetInitialFormats
 
-// @f4 0x142294660
+// @f4 0x142294660  Scaleform/gfx/GFx_TextField.cpp:2577
 namespace ns_Scaleform_GFx_TextField_GetShadowStyle {
 namespace Scaleform
 {
@@ -3699,7 +3699,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetShadowStyle
 
-// @f4 0x142299090
+// @f4 0x142299090  Scaleform/gfx/GFx_TextField.cpp:2588
 namespace ns_Scaleform_GFx_TextField_SetRestrict {
 class MemoryHeap
 {
@@ -3823,7 +3823,7 @@ bool TextField::SetRestrict(const ASString& restrStr)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetRestrict
 
-// @f4 0x142299930
+// @f4 0x142299930  Scaleform/gfx/GFx_TextField.cpp:2465
 namespace ns_Scaleform_GFx_TextField_SetTextColor {
 struct Manager;
 struct Outer;
@@ -3953,7 +3953,7 @@ void TextField::SetTextColor(unsigned long rgb)
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextColor
 
-// @f4 0x14229aac0
+// @f4 0x14229aac0  Scaleform/gfx/GFx_TextField.cpp:2655
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_TranslatorChanged {
 namespace Scaleform { namespace GFx {
 
@@ -4038,7 +4038,7 @@ void TextField::TextDocumentListener::TranslatorChanged()
 } }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_TranslatorChanged
 
-// @f4 0x14229b2d0
+// @f4 0x14229b2d0  Scaleform/gfx/GFx_TextField.cpp:2077
 namespace ns_Scaleform_GFx_TextField_UpdateUrlStyles {
 // src: PC_PDB_2019 0x14229b2d0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and local names, layouts, base classes, virtual slots, enum values, helpers)
@@ -4322,7 +4322,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextField_UpdateUrlStyles
 
-// @f4 0x14229b530
+// @f4 0x14229b530  Scaleform/gfx/GFx_TextField.cpp:2691
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnLineFormat {
 namespace Scaleform {
 class RefCountVImpl {
@@ -4473,7 +4473,7 @@ bool TextField::TextDocumentListener::View_OnLineFormat(Render::Text::DocView&, 
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnLineFormat
 
-// @f4 0x14229b720
+// @f4 0x14229b720  Scaleform/gfx/GFx_TextField.cpp:2733
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_PrepareBidiText {
 namespace Scaleform {
 
@@ -4544,7 +4544,7 @@ bool Derived::DoLoad(void* unused, void* paraText, void* textLen, void* newParaT
 }
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_PrepareBidiText
 
-// @f4 0x14229b7d0
+// @f4 0x14229b7d0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ImageDesc {
 class MemoryHeap {
 public:

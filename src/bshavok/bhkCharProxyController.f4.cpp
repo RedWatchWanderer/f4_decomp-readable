@@ -18,7 +18,7 @@
 #include "types/hknpCharacterProxyListener.h"
 #include "types/hkStepInfo.h"
 
-// @f4 0x141dc2a90
+// @f4 0x141dc2a90  bshavok/bhkCharProxyController.cpp:120
 namespace ns_bhkCharProxyController_dtor {
 
 class hknpThreadSafetyCheck {
@@ -151,7 +151,7 @@ bhkCharProxyController::~bhkCharProxyController() {
 }
 }   // namespace ns_bhkCharProxyController_dtor
 
-// @f4 0x141dc46c0
+// @f4 0x141dc46c0  bshavok/bhkCharProxyController.cpp:1436
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_UpdateTriggersSeen {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -291,7 +291,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
 }   // namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_UpdateTriggersSeen
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141dc5130
+// @f4 0x141dc5130  bshavok/bhkCharProxyController.cpp:1152
 namespace ns_bhkCharProxyController_InitPhysicsSystemImpl {
 struct hknpBodyQualityIdDiscriminant;
 struct hknpMotionIdDiscriminant;
@@ -416,7 +416,7 @@ void bhkCharProxyController::InitPhysicsSystemImpl(const bhkCharacterControllerC
 }
 }   // namespace ns_bhkCharProxyController_InitPhysicsSystemImpl
 
-// @f4 0x141dc5b70
+// @f4 0x141dc5b70  bshavok/bhkCharProxyController.cpp:1017
 namespace ns_bhkCharProxyController_SetTransformImpl {
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;      // thread already holds the world lock
 
@@ -548,7 +548,7 @@ void bhkCharProxyController::SetTransformImpl(const hkTransformf& arTransformC)
 }
 }   // namespace ns_bhkCharProxyController_SetTransformImpl
 
-// @f4 0x141dc5ca0
+// @f4 0x141dc5ca0  bshavok/bhkCharProxyController.cpp:921
 namespace ns_bhkCharProxyController_IntegrateStepImpl {
 // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
@@ -1093,7 +1093,7 @@ bool bhkCharProxyController::IntegrateStepImpl(Unknown_ReleaseArray* apDeferredR
 }
 }   // namespace ns_bhkCharProxyController_IntegrateStepImpl
 
-// @f4 0x141dc5ef0
+// @f4 0x141dc5ef0  bshavok/bhkCharProxyController.cpp:1067
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_bhkCharProxyController_GetCurrentCollisionsImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1304,7 +1304,7 @@ bool bhkCharProxyController::GetCurrentCollisionsImpl(BSScrapArray<const hknpBod
 }   // namespace ns_bhkCharProxyController_GetCurrentCollisionsImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141dc6040
+// @f4 0x141dc6040  bshavok/bhkCharProxyController.cpp:1083
 namespace ns_bhkCharProxyController_CheckPenetrationImpl {
 class hknpCollisionFilter;
 
@@ -1500,7 +1500,7 @@ bool bhkCharProxyController::CheckPenetrationImpl() {
 }
 }   // namespace ns_bhkCharProxyController_CheckPenetrationImpl
 
-// @f4 0x141dc7b90
+// @f4 0x141dc7b90  bshavok/bhkCharacterProxy.h:314
 namespace ns_bhkCharacterProxy_Integrate {
 class bhkWorld;
 class hknpAllHitsCollector;

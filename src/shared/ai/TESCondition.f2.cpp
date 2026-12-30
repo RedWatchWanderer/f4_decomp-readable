@@ -3,7 +3,7 @@
 #include "shared/TESCondition.h"
 #include "enums/ENUM_COMPARISON_CONDITION.h"
 
-// @f4 0x14072b050
+// @f4 0x14072b050  shared/ai/TESCondition.cpp:601
 bool TESCondition::CheckValue(int aiCondition, float afVal1, float afVal2)
 {
     bool result = true;

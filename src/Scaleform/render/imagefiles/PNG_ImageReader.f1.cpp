@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/imagefiles/PNG_ImageReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1424210b0
+// @f4 0x1424210b0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:183
 namespace ns_Scaleform_Render_PNG_LibPNGInput_ctor {
 struct LibPNGInput;
 struct File;
@@ -73,7 +73,7 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ctor
 
-// @f4 0x1424220f0
+// @f4 0x1424220f0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:491
 namespace Scaleform {
 
 class File;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x1409f8d30
+// @f4 0x1409f8d30  game/interface/companionapp/commands/FastTravelCommandResult.cpp:32
 // src: PC_PDB_2019 0x1409f8d30
 // FastTravelCommandResult::FastTravelCommandResult(unsigned int, bool, bool, const BSStringT<char,-1,...>&)
 // (Game/Interface/CompanionApp/Commands/FastTravelCommandResult.cpp).

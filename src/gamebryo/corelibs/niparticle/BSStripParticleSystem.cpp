@@ -5,7 +5,7 @@
 #include <new>
 #include "types/NiRTTI.h"
 
-// @f4 0x141c629b0
+// @f4 0x141c629b0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:77
 void NiParticleSystem_LoadBinary();
 
 void BSStripParticleSystem_LoadBinary(void)
@@ -14,7 +14,7 @@ void BSStripParticleSystem_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c629c0
+// @f4 0x141c629c0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:82
 void NiParticleSystem_LinkObject();
 
 void BSStripParticleSystem_LinkObject(void)
@@ -23,7 +23,7 @@ void BSStripParticleSystem_LinkObject(void)
     return;
 }
 
-// @f4 0x141c629d0
+// @f4 0x141c629d0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:87
 void NiParticleSystem_RegisterStreamables();
 
 void BSStripParticleSystem_RegisterStreamables(void)
@@ -32,7 +32,7 @@ void BSStripParticleSystem_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c629e0
+// @f4 0x141c629e0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:92
 void NiParticleSystem_SaveBinary();
 
 void BSStripParticleSystem_SaveBinary(void)
@@ -41,7 +41,7 @@ void BSStripParticleSystem_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c629f0
+// @f4 0x141c629f0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:97
 void NiParticleSystem_IsEqual();
 
 void BSStripParticleSystem_IsEqual(void)
@@ -50,7 +50,7 @@ void BSStripParticleSystem_IsEqual(void)
     return;
 }
 
-// @f4 0x141c62ac0
+// @f4 0x141c62ac0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:33
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -82,7 +82,7 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
     return aThis;
 }
 
-// @f4 0x141c62b90
+// @f4 0x141c62b90  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:56
 void BSGeometry_OnVisible();
 
 void BSStripParticleSystem_OnVisible(void)
@@ -91,7 +91,7 @@ void BSStripParticleSystem_OnVisible(void)
     return;
 }
 
-// @f4 0x141c62ba0
+// @f4 0x141c62ba0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:43
 namespace ns_BSStripParticleSystem_ctor {
 struct BSStripParticleSystem
 {
@@ -111,7 +111,7 @@ BSStripParticleSystem* BSStripParticleSystem_ctor(BSStripParticleSystem* apThis)
 }
 }   // namespace ns_BSStripParticleSystem_ctor
 
-// @f4 0x141c62bd0
+// @f4 0x141c62bd0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:74
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSStripParticleSystem_CreateObject();
 
@@ -224,7 +224,7 @@ void* BSStripParticleSystem_scalar_deleting_dtor(BSStripParticleSystem* apArg1, 
 }
 }   // namespace ns_BSStripParticleSystem_scalar_deleting_dtor
 
-// @f4 0x141c62c80
+// @f4 0x141c62c80  gamebryo/corelibs/niparticle/BSStripParticleSystem.h:23
 namespace ns_BSStripParticleSystem_GetRTTI {
 extern const NiRTTI BSStripParticleSystem_ms_RTTI;
 
@@ -240,7 +240,7 @@ const NiRTTI* BSStripParticleSystem::GetRTTI() const
 }
 }   // namespace ns_BSStripParticleSystem_GetRTTI
 
-// @f4 0x142af2790
+// @f4 0x142af2790  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:13
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSStripParticleSystem_ms_RTTI;

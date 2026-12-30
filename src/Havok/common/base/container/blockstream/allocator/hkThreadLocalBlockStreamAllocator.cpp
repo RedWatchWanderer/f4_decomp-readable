@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "shared/hkBlockStreamBase.h"
 
-// @f4 0x141764db0
+// @f4 0x141764db0  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.cpp:16
 namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc {
 struct hkBlockStreamAllocator
 {
@@ -42,7 +42,7 @@ void* hkThreadLocalBlockStreamAllocator::blockAlloc()
 }
 }   // namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc
 
-// @f4 0x141764e00
+// @f4 0x141764e00  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.cpp:41
 struct CallbackOwner {
     virtual void unk00();
     virtual void unk08();
@@ -72,7 +72,7 @@ void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
     batch->count = remaining;
 }
 
-// @f4 0x141764e60
+// @f4 0x141764e60  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.cpp:101
 
 class hkBlockStreamAllocator
 {
@@ -117,7 +117,7 @@ void hkThreadLocalBlockStreamAllocator::blockFreeBatch(hkBlockStreamBase::Block*
     m_numFreeBlocks += nblocks;
 }
 
-// @f4 0x141764f30
+// @f4 0x141764f30  Havok/common/base/container/blockstream/allocator/hkThreadLocalBlockStreamAllocator.cpp:65
 namespace ns_hkThreadLocalBlockStreamAllocator_clear {
 struct hkThreadLocalBlockStreamAllocator;
 struct hkBlockStreamAllocator;

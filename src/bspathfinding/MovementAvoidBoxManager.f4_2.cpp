@@ -25,7 +25,7 @@
 #include "types/MovementAvoidBoxOperation.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x142530f70
+// @f4 0x142530f70  bspathfinding/MovementAvoidBoxManager.cpp:237
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_FLOAT_MAX")

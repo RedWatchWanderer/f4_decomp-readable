@@ -11,7 +11,7 @@
 #include <pshpack1.h>
 #include <poppack.h>
 
-// @f4 0x141a0b080
+// @f4 0x141a0b080  Havok/script/vm/virtualmachine/HksObject.cpp:91
 namespace ns_hkbInternal_hks_obj_lessthan {
 namespace hkbInternal {
 
@@ -87,7 +87,7 @@ int hkbInternal::hks_obj_lessthan(hkbInternal::lua_State* s, const hkbInternal::
 }
 }   // namespace ns_hkbInternal_hks_obj_lessthan
 
-// @f4 0x141a0b1b0
+// @f4 0x141a0b1b0  Havok/script/vm/virtualmachine/HksObject.cpp:122
 namespace ns_hkbInternal_hks_obj_equal {
 namespace hkbInternal
 {
@@ -163,7 +163,7 @@ int hks_obj_equal(lua_State* s, const HksObject* a, const HksObject* b)
 }
 }   // namespace ns_hkbInternal_hks_obj_equal
 
-// @f4 0x141a0b2a0
+// @f4 0x141a0b2a0  Havok/script/vm/virtualmachine/HksObject.cpp:144
 namespace ns_hkbInternal_hks_obj_rawequal {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?hks_obj_rawequal@hkbInternal@@YAHPEAUlua_State@1@PEBUHksObject@1@1@Z
@@ -414,7 +414,7 @@ int hks_obj_rawequal(lua_State* s, const HksObject* a, const HksObject* b)
 }
 }   // namespace ns_hkbInternal_hks_obj_rawequal
 
-// @f4 0x141a0f6e0
+// @f4 0x141a0f6e0  Havok/script/vm/virtualmachine/vm-aux.cpp:342
 float hkbInternal_hksi_lua_tonumber(void* self, int index);
 int hkbInternal_hksi_lua_isnumber(void* self, int index);
 void hkbInternal_luaL_typerror(void* self, int index, const char* name);
@@ -430,7 +430,7 @@ float hkbInternal_luaL_checknumber(void* self, int index)
     return value;
 }
 
-// @f4 0x141a13580
+// @f4 0x141a13580  Havok/script/vm/platform/timers/hkstimers.cpp:13
 namespace ns_hkbInternal_hks_calculateFrequency {
 union LARGE_INTEGER {
   __int64 QuadPart;
@@ -501,7 +501,7 @@ double hks_calculateFrequency() {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_calculateFrequency
 
-// @f4 0x141a1b960
+// @f4 0x141a1b960  Havok/script/vm/virtualmachine/kstable/table.cpp:407
 namespace ns_hkbInternal_hks_HashTable_insertNumber {
 
 namespace hkbInternal {
@@ -580,7 +580,7 @@ void hks::HashTable::insertNumber(lua_State* s, float key, const HksObject* valu
 }
 }   // namespace ns_hkbInternal_hks_HashTable_insertNumber
 
-// @f4 0x141a1c3f0
+// @f4 0x141a1c3f0  Havok/script/vm/virtualmachine/kstable/table.cpp:1237
 namespace ns_hkbInternal_hks_HashTable_findKeyPosition {
 namespace hkbInternal
 {
@@ -726,7 +726,7 @@ hkbInternal::hks::HashTable::Node* hkbInternal::hks::HashTable::findKeyPosition(
 }
 }   // namespace ns_hkbInternal_hks_HashTable_findKeyPosition
 
-// @f4 0x141a1ccb0
+// @f4 0x141a1ccb0  Havok/script/vm/virtualmachine/kstable/table.cpp:1378
 namespace ns_hkbInternal_hks_HashTable_resize {
 // src: PC_PDB_2019 names and layouts for the table, state, and callees.
 namespace hkbInternal
@@ -1023,7 +1023,7 @@ void hkbInternal::hks::HashTable::resize(lua_State* s, unsigned int arraySize, u
 }
 }   // namespace ns_hkbInternal_hks_HashTable_resize
 
-// @f4 0x141a1d310
+// @f4 0x141a1d310  Havok/script/vm/virtualmachine/kstable/table.cpp:1633
 namespace ns_hkbInternal_hks_HashTable_tableInsert {
 namespace hkbInternal {
 
@@ -1109,7 +1109,7 @@ void HashTable::tableInsert(lua_State* s, const HksObject* key, const HksObject*
 }
 }   // namespace ns_hkbInternal_hks_HashTable_tableInsert
 
-// @f4 0x141a2a1c0
+// @f4 0x141a2a1c0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2306
 namespace ns_hkbInternal_hks_CodeGenerator_constantFold {
 namespace hkbInternal {
 namespace hks {
@@ -1180,7 +1180,7 @@ int CodeGenerator::constantFold(Opcode op, ExpDescription& e1, ExpDescription& e
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_constantFold
 
-// @f4 0x141a2b480
+// @f4 0x141a2b480  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2229
 namespace ns_hkbInternal_hks_CodeGenerator_setJumpTarget {
 // src: PC_PDB_2019 0x141a2b480
 extern const float real_477fff00;
@@ -1206,7 +1206,7 @@ void CodeGenerator::setJumpTarget(unsigned int pc, int destination)
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_setJumpTarget
 
-// @f4 0x141a36760
+// @f4 0x141a36760  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.cpp:23
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_print {
 // Display names of the chunk allocation types, indexed like the counters below.
 extern const char* ChunkAllocationNames[23];
@@ -1263,7 +1263,7 @@ void MemoryAllocationsByType::print(lua_State* L, const char* filename)
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_print
 
-// @f4 0x141a36d30
+// @f4 0x141a36d30  Havok/script/vm/virtualmachine/kstable/table.cpp:190
 struct Value
 {
     uint32_t type;
@@ -1284,7 +1284,7 @@ int hkbInternal_hks_toIntIndex(const Value* v)
     return -1;
 }
 
-// @f4 0x141a383e0
+// @f4 0x141a383e0  Havok/script/vm/virtualmachine/lib/lib-base.cpp:570
 namespace ns_hkbInternal_hks_base_tonumber {
 // src: PC_PDB_2019 0x141a383e0
 // hkbInternal::hks::base_tonumber (lib-base.cpp), ref: Lua 5.1.5 lbaselib.c luaB_tonumber (MIT), the base of Havok Script
@@ -1369,7 +1369,7 @@ pushnil:
 }}
 }   // namespace ns_hkbInternal_hks_base_tonumber
 
-// @f4 0x141a3c680
+// @f4 0x141a3c680  Havok/script/vm/virtualmachine/lib/lib-math.cpp:223
 namespace ns_hkbInternal_hks_math_random {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkbInternal::hks::math_random (0x141a3c680, 395 bytes). Inline this text into the source; keep the shared include.
@@ -2014,7 +2014,7 @@ int math_random(hkbInternal::lua_State * s)
 }}
 }   // namespace ns_hkbInternal_hks_math_random
 
-// @f4 0x141a3c850
+// @f4 0x141a3c850  Havok/script/vm/virtualmachine/lib/lib-math.cpp:43
 namespace ns_hkbInternal_hks_math_abs {
 // src: PC_PDB_2019 0x141a3c850
 struct TValue { int type; int pad; float n; int pad2; };
@@ -2030,7 +2030,7 @@ int hkbInternal_hks_math_abs(lua_State* s) {
 }
 }   // namespace ns_hkbInternal_hks_math_abs
 
-// @f4 0x141a3c9c0
+// @f4 0x141a3c9c0  Havok/script/vm/virtualmachine/lib/lib-math.cpp:79
 namespace ns_hkbInternal_hks_math_ceil {
 namespace hkbInternal {
 
@@ -2064,7 +2064,7 @@ int math_ceil(lua_State* s)
 }
 }   // namespace ns_hkbInternal_hks_math_ceil
 
-// @f4 0x141a3caf0
+// @f4 0x141a3caf0  Havok/script/vm/virtualmachine/lib/lib-math.cpp:114
 namespace ns_hkbInternal_hks_math_floor {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2100,7 +2100,7 @@ int hkbInternal_hks_math_floor(hkbInternal::lua_State* s)
 }
 }   // namespace ns_hkbInternal_hks_math_floor
 
-// @f4 0x141a3cd20
+// @f4 0x141a3cd20  Havok/script/vm/virtualmachine/lib/lib-math.cpp:274
 namespace ns_hkbInternal_hks_math_sqrt {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2135,7 +2135,7 @@ int hkbInternal_hks_math_sqrt(hkbInternal::lua_State* s)
 }
 }   // namespace ns_hkbInternal_hks_math_sqrt
 
-// @f4 0x141a45e20
+// @f4 0x141a45e20  Havok/script/vm/virtualmachine/kernel/interpreter.cpp:246
 namespace ns_hkbInternal_hks_operator_cast_outofline_hkbInternal_hks_OpcodeMod {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ??$operator_outofline@UOpcodeMod@hks@hkbInternal@@@hks@hkbInternal@@YA?AUHksObject@1@PEAUlua_State@1@U21@1PEBUhksInstruction@1@@Z

@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141946f00
+// @f4 0x141946f00  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.cpp:47
 namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -63,7 +63,7 @@ void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* obj
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex
 
-// @f4 0x141946f80
+// @f4 0x141946f80  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.cpp:14
 namespace ns_hkcdConvexPenetrationUtil_findBestProjection {
 class hkVector4f {
 public:

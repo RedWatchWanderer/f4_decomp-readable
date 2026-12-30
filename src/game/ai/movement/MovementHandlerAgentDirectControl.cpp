@@ -14,7 +14,7 @@
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
 
-// @f4 0x140f37bd0
+// @f4 0x140f37bd0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:37
 namespace ns_MovementHandlerAgentDirectControl_ctor {
 class __declspec(novtable) MovementAgent {
 public:
@@ -81,7 +81,7 @@ MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl()
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_ctor
 
-// @f4 0x140f37d00
+// @f4 0x140f37d00  game/ai/movement/MovementHandlerAgentDirectControl.cpp:51
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -99,7 +99,7 @@ void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, v
     self->unk48 = value;
 }
 
-// @f4 0x140f37d10
+// @f4 0x140f37d10  game/ai/movement/MovementHandlerAgentDirectControl.cpp:59
 struct Obj {
     char m_pad_0x0[0x48];
     void* m_value;
@@ -107,7 +107,7 @@ struct Obj {
 
 void MovementHandlerAgentDirectControl_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
 
-// @f4 0x140f37d30
+// @f4 0x140f37d30  game/ai/movement/MovementHandlerAgentDirectControl.cpp:72
 namespace ns_MovementHandlerAgentDirectControl_Init {
 struct MovementHandlerAgentDirectControl;
 class IMovementState;
@@ -161,7 +161,7 @@ void MovementHandlerAgentDirectControl_Init(MovementHandlerAgentDirectControl* a
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_Init
 
-// @f4 0x140f37d80
+// @f4 0x140f37d80  game/ai/movement/MovementHandlerAgentDirectControl.cpp:82
 namespace ns_MovementHandlerAgentDirectControl_GetAgentType {
 extern int S2_MovementHandlerAgentDirectControl;
 extern unsigned char typeString_MovementHandlerAgentDirectControl[];
@@ -181,7 +181,7 @@ void* MovementHandlerAgentDirectControl_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetAgentType
 
-// @f4 0x140f37de0
+// @f4 0x140f37de0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:90
 namespace ns_MovementHandlerAgentDirectControl_QClassAgentType {
 extern int S2_MovementHandlerAgentDirectControl;
 extern unsigned char typeString_MovementHandlerAgentDirectControl[];
@@ -201,19 +201,19 @@ void* MovementHandlerAgentDirectControl_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_QClassAgentType
 
-// @f4 0x140f37e40
+// @f4 0x140f37e40  game/ai/movement/MovementHandlerAgentDirectControl.cpp:99
 uint8_t MovementHandlerAgentDirectControl_GetAgentSaveType()
 {
     return 0x84;
 }
 
-// @f4 0x140f37e50
+// @f4 0x140f37e50  game/ai/movement/MovementHandlerAgentDirectControl.cpp:107
 uint8_t MovementHandlerAgentDirectControl_QClassAgentSaveType()
 {
     return 0x84;
 }
 
-// @f4 0x140f38090
+// @f4 0x140f38090  game/ai/movement/MovementHandlerAgentDirectControl.cpp:184
 namespace ns_MovementHandlerAgentDirectControl_UpdateLargeDelta {
 class MovementHandlerAgentDirectControl;
 
@@ -223,7 +223,7 @@ void MovementHandlerAgentDirectControl_UpdateLargeDelta(MovementHandlerAgentDire
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_UpdateLargeDelta
 
-// @f4 0x140f380a0
+// @f4 0x140f380a0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:192
 namespace ns_MovementHandlerAgentDirectControl_GetMovementDirectionEuler {
 struct BSReadWriteLock
 {
@@ -269,7 +269,7 @@ NiPoint3* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_G
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementDirectionEuler
 
-// @f4 0x140f380e0
+// @f4 0x140f380e0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:201
 namespace ns_MovementHandlerAgentDirectControl_GetMovementSpeed {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -311,7 +311,7 @@ float MovementHandlerAgentDirectControl::GetMovementSpeed()
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementSpeed
 
-// @f4 0x140f38130
+// @f4 0x140f38130  game/ai/movement/MovementHandlerAgentDirectControl.cpp:210
 namespace ns_MovementHandlerAgentDirectControl_GetMovementRotationSpeed {
 struct BSReadWriteLock
 {
@@ -352,7 +352,7 @@ void* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_GetMo
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementRotationSpeed
 
-// @f4 0x140f38170
+// @f4 0x140f38170  game/ai/movement/MovementHandlerAgentDirectControl.cpp:219
 namespace ns_MovementHandlerAgentDirectControl_SetMovementDirection {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
@@ -410,7 +410,7 @@ void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& arD
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementDirection
 
-// @f4 0x140f381e0
+// @f4 0x140f381e0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:230
 namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed {
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *lock);
 
@@ -438,7 +438,7 @@ void SetLockedScalarPair(void *object, float afSpeedMult) {
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed
 
-// @f4 0x140f38240
+// @f4 0x140f38240  game/ai/movement/MovementHandlerAgentDirectControl.cpp:241
 namespace ns_MovementHandlerAgentDirectControl_SetRotationSpeed {
 // Read/write lock used by the object at +0x50.  src: RTTI (BSReadWriteLock)
 struct BSReadWriteLock {
@@ -496,7 +496,7 @@ void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3& arRotat
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetRotationSpeed
 
-// @f4 0x140f385d0
+// @f4 0x140f385d0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:312
 namespace ns_MovementHandlerAgentDirectControl_ClearForcedMovement {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -557,7 +557,7 @@ void MovementHandlerAgentDirectControl::ClearForcedMovement()
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_ClearForcedMovement
 
-// @f4 0x140f38680
+// @f4 0x140f38680  game/ai/movement/MovementHandlerAgentDirectControl.cpp:123
 extern "C" void RampValueAndDecrementTimer_float(float* a, float* b, float* c, float d)
 {
     float cval = *c;
@@ -577,7 +577,7 @@ extern "C" void RampValueAndDecrementTimer_float(float* a, float* b, float* c, f
     }
 }
 
-// @f4 0x140f386d0
+// @f4 0x140f386d0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:123
 class NiPoint3
 {
 public:
@@ -610,7 +610,7 @@ void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arCurrent, const NiPoint3& ar
     }
 }
 
-// @f4 0x140f387b0
+// @f4 0x140f387b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -679,7 +679,7 @@ AutoRegisterCreator<MovementHandlerAgentDirectControl, BSTCreateFactoryManager<B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl
 
-// @f4 0x140f38800
+// @f4 0x140f38800  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectControl {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -731,7 +731,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectControl, Movemen
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectControl
 
-// @f4 0x140f38850
+// @f4 0x140f38850  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentDirectControl;
@@ -1040,7 +1040,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_dele
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor
 
-// @f4 0x140f38b80
+// @f4 0x140f38b80  bssystem/bstcreatefactory.h:110
 class MemoryManager;
 class MovementHandlerAgentDirectControl;
 class MovementAgent;
@@ -1077,7 +1077,7 @@ MovementHandlerAgentDirectControl* BSTDerivedCreator<MovementHandlerAgentDirectC
     return nullptr;
 }
 
-// @f4 0x140f38bd0
+// @f4 0x140f38bd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1103,7 +1103,7 @@ void Destroy(BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectControl
 
-// @f4 0x142aaeaa0
+// @f4 0x142aaeaa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectControl {
 extern float DEG_1_MovementHandlerAgentDirectControl;
 extern float real_41700000;
@@ -1115,7 +1115,7 @@ void init_DEG_15_MovementHandlerAgentDirectControl()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentDirectControl
 
-// @f4 0x142aaeac0
+// @f4 0x142aaeac0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentDirectControl {
 extern float DEG_TO_RAD_MovementHandlerAgentDirectControl;
 extern float DEG_1_MovementHandlerAgentDirectControl;
@@ -1126,7 +1126,7 @@ void init_DEG_1_MovementHandlerAgentDirectControl()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentDirectControl
 
-// @f4 0x142aaeae0
+// @f4 0x142aaeae0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:28
 namespace ns_init_autoRegisterMovementHandlerAgentDirectControl {
 extern "C" char typeString_MovementHandlerAgentDirectControl;
 extern "C" unsigned int S2_MovementHandlerAgentDirectControl;
@@ -1179,7 +1179,7 @@ void init_autoRegisterMovementHandlerAgentAngleGain()
 }
 }   // namespace ns_init_autoRegisterMovementHandlerAgentDirectControl
 
-// @f4 0x142aaec00
+// @f4 0x142aaec00  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementHandlerAgentDirectControl;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl;
 
@@ -1188,7 +1188,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDir
     fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectControl = DEG_15_MovementHandlerAgentDirectControl;
 }
 
-// @f4 0x142aaec20
+// @f4 0x142aaec20  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectControl {
 extern float DEG_1_MovementHandlerAgentDirectControl;
 extern float fSmallAngleS_MovementHandlerAgentDirectControl;
@@ -1199,7 +1199,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectControl()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectControl
 
-// @f4 0x142aaec40
+// @f4 0x142aaec40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectControl {
 extern float DEG_1_MovementHandlerAgentDirectControl;
 extern float fSmallAngleSpeedS_MovementHandlerAgentDirectControl;

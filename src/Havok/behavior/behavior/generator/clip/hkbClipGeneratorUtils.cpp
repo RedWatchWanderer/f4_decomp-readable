@@ -11,7 +11,7 @@
 #include "types/hkaDefaultAnimationControlMapperData.h"
 #include "types/hkaMirroredSkeleton.h"
 
-// @f4 0x1419ac9f0
+// @f4 0x1419ac9f0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:53
 namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose {
 
 
@@ -196,7 +196,7 @@ void hkbClipGeneratorUtils::convertTrackPoseToBonePose(int numTransformTracks, h
 }
 }   // namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose
 
-// @f4 0x1419acdf0
+// @f4 0x1419acdf0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:181
 namespace ns_hkbClipGeneratorUtils_generateWeightedFloatSlots {
 // src: PC_PDB_2019 0x1419acdf0
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -232,7 +232,7 @@ void hkbClipGeneratorUtils::generateWeightedFloatSlots(int numFloatTracks, float
 }
 }   // namespace ns_hkbClipGeneratorUtils_generateWeightedFloatSlots
 
-// @f4 0x1419ad1a0
+// @f4 0x1419ad1a0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:229
 namespace ns_hkbClipGeneratorUtils_initializeFloatSlots {
 namespace hkString {
     __forceinline void __cdecl memCpy4(void* dst, const void* src, int numWords) {
@@ -299,7 +299,7 @@ void hkbClipGeneratorUtils::initializeFloatSlots(hkbGeneratorOutput& output, int
 }
 }   // namespace ns_hkbClipGeneratorUtils_initializeFloatSlots
 
-// @f4 0x1419ae160
+// @f4 0x1419ae160  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:750
 class hkQsTransformf;
 
 class hkaAnimation
@@ -334,7 +334,7 @@ void hkbClipGeneratorUtils::decompressAnimation(const hkbClipGenerator& clip, in
     clip.m_binding->m_animation->sampleTracks(localTime, numTransformTracks, transformTracks, numFloatTracks, floatTracks);
 }
 
-// @f4 0x1419ae1a0
+// @f4 0x1419ae1a0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:569
 namespace ns_hkbClipGeneratorUtils_applyUserPartitions {
 
 template <typename Storage>
@@ -478,7 +478,7 @@ void hkbClipGeneratorUtils::applyUserPartitions(const hkbClipGenerator& clip, co
 
 }   // namespace ns_hkbClipGeneratorUtils_applyUserPartitions
 
-// @f4 0x1419ae390
+// @f4 0x1419ae390  Havok/behavior/behavior/generator/clip/hkbClipGenerator.inl:94
 namespace ns_hkbClipGenerator_offsetLocalTime {
 class hkaAnimation {
 public:

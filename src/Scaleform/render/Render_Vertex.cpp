@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14233e5d0
+// @f4 0x14233e5d0  Scaleform/render/Render_Vertex.cpp:35
 namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XY32f {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Vertex.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -56,7 +56,7 @@ void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const
 }}
 }   // namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XY32f
 
-// @f4 0x14233e650
+// @f4 0x14233e650  Scaleform/render/Render_Vertex.cpp:55
 // src: reasoned name (Scaleform vertex conversion helper shape: element descriptors, source/destination buffers with
 // stride and offset, vertex count). Copies a two-component 16-bit attribute into a three-component one, third
 // component zero.
@@ -74,7 +74,7 @@ void ConvertVertexU16x2ToU16x3(const void* srcFormat, const void* dstFormat, con
     }
 }
 
-// @f4 0x14233e6c0
+// @f4 0x14233e6c0  Scaleform/render/Render_Vertex.cpp:76
 // src: PC_PDB_2019 0x14233e6c0
 
 struct VertexElement;
@@ -93,7 +93,7 @@ void Scaleform_Render_ConvertVertexData_ARGB_RGBA(const VertexElement* psourceEl
     }
 }
 
-// @f4 0x14233e740
+// @f4 0x14233e740  Scaleform/render/Render_Vertex.cpp:100
 // Writes one byte at offset within each of count records of the given stride.
 void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void* e, uint8_t* base, uint32_t stride, uint32_t offset, uint32_t count, const uint8_t* value)
 {
@@ -105,7 +105,7 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
     }
 }
 
-// @f4 0x14233e780
+// @f4 0x14233e780  Scaleform/render/Render_Vertex.cpp:431
 struct Obj {
     void* m_value;
 };
@@ -114,14 +114,14 @@ extern "C" char Scaleform_Render_SystemVertexFormat_vftable;
 extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
 void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
 
-// @f4 0x14233e790
+// @f4 0x14233e790  Scaleform/kernel/sf_simd_sse.h:185
 // src: reasoned - adds corresponding packed 16-bit integer lanes.
 __m128i AddPackedWords(const __m128i* left, const __m128i* right)
 {
     return _mm_add_epi16(*left, *right);
 }
 
-// @f4 0x14233e7a0
+// @f4 0x14233e7a0  Scaleform/render/Render_Vertex.cpp:417
 extern int Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard;
 extern uint8_t Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_HasSSE2;
 
@@ -146,7 +146,7 @@ void Scaleform_Render_ConvertIndices(unsigned short* pdest, unsigned short* psou
     }
 }
 
-// @f4 0x14233e7e0
+// @f4 0x14233e7e0  Scaleform/render/Render_Vertex.cpp:398
 void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, uint32_t count, uint16_t add)
 {
     switch (count & 3)
@@ -170,7 +170,7 @@ void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, 
     }
 }
 
-// @f4 0x14233e8a0
+// @f4 0x14233e8a0  Scaleform/render/Render_Vertex.cpp:357
 // Scaleform_Render_ConvertIndices_SIMD: adds a 16-bit value element-wise to a 16-bit buffer.
 // src: reasoned name (vectorised element-wise add).
 void Scaleform_Render_ConvertIndices_NonOpt(unsigned short* dst, const unsigned short* src, uint32_t count, unsigned short addend);
@@ -206,7 +206,7 @@ void Scaleform_Render_ConvertIndices_SIMD(unsigned short* dst, const unsigned sh
         *dst++ = (unsigned short)(*src++ + addend);
 }
 
-// @f4 0x14233e950
+// @f4 0x14233e950  Scaleform/render/Render_Vertex.cpp:214
 namespace ns_Scaleform_Render_ConvertVertices {
 // src: PC_PDB_2019 0x14233e950 (function name, parameter names)
 // src: PDB 1.10.155 (type, struct, enum and member names of the stand-in types; layouts)
@@ -349,7 +349,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ConvertVertices
 
-// @f4 0x14233ed50
+// @f4 0x14233ed50  Scaleform/render/Render_Vertex.cpp:308
 // Scaleform_Render_ConvertVertices_Buffered_uchar: 125 bytes.
 extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
 
@@ -369,7 +369,7 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat,
     return esi;
 }
 
-// @f4 0x14233edd0
+// @f4 0x14233edd0  Scaleform/render/Render_Vertex.cpp:169
 void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8_t* dest, uint64_t destStride, uint64_t count, uint64_t copySize)
 {
     uint8_t* srcCur = src;
@@ -419,7 +419,7 @@ void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8
     }
 }
 
-// @f4 0x14233eec0
+// @f4 0x14233eec0  Scaleform/render/Render_Vertex.cpp:324
 namespace ns_Scaleform_Render_InitializeVertices {
 namespace Scaleform
 {
@@ -479,7 +479,7 @@ void Scaleform::Render::InitializeVertices(const VertexFormat& format, void* pve
 }
 }   // namespace ns_Scaleform_Render_InitializeVertices
 
-// @f4 0x142b24ad0
+// @f4 0x142b24ad0  Scaleform/render/Render_Vertex.cpp:453
 void atexit_Scaleform_Render_VertexXY16f_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -489,7 +489,7 @@ void init_Scaleform_Render_VertexXY16f_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16f_Format);
 }
 
-// @f4 0x142b24ae0
+// @f4 0x142b24ae0  Scaleform/render/Render_Vertex.cpp:463
 void atexit_Scaleform_Render_VertexXY16fAlpha_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -499,7 +499,7 @@ void init_Scaleform_Render_VertexXY16fAlpha_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16fAlpha_Format);
 }
 
-// @f4 0x142b24af0
+// @f4 0x142b24af0  Scaleform/render/Render_Vertex.cpp:442
 void atexit_Scaleform_Render_VertexXY16i_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -509,7 +509,7 @@ void init_Scaleform_Render_VertexXY16i_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16i_Format);
 }
 
-// @f4 0x142b24b00
+// @f4 0x142b24b00  Scaleform/render/Render_Vertex.cpp:482
 void atexit_Scaleform_Render_VertexXY16iAlpha_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -519,7 +519,7 @@ void init_Scaleform_Render_VertexXY16iAlpha_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iAlpha_Format);
 }
 
-// @f4 0x142b24b10
+// @f4 0x142b24b10  Scaleform/render/Render_Vertex.cpp:472
 void atexit_Scaleform_Render_VertexXY16iC32_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -529,7 +529,7 @@ void init_Scaleform_Render_VertexXY16iC32_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iC32_Format);
 }
 
-// @f4 0x142b24b20
+// @f4 0x142b24b20  Scaleform/render/Render_Vertex.cpp:494
 void atexit_Scaleform_Render_VertexXY16iCF32_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -539,7 +539,7 @@ void init_Scaleform_Render_VertexXY16iCF32_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iCF32_Format);
 }
 
-// @f4 0x142b24b30
+// @f4 0x142b24b30  Scaleform/render/Render_Vertex.cpp:504
 void atexit_Scaleform_Render_VertexXY16iInstance_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -549,7 +549,7 @@ void init_Scaleform_Render_VertexXY16iInstance_Format()
     atexit_atonexit(atexit_Scaleform_Render_VertexXY16iInstance_Format);
 }
 
-// @f4 0x142b24b40
+// @f4 0x142b24b40  Scaleform/render/Render_Vertex.cpp:513
 void atexit_Scaleform_Render_VertexXY16iUV_Format();
 void atexit_atonexit(void (*cleanup)());
 

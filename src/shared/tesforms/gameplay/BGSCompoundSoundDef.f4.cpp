@@ -13,7 +13,7 @@
 #include "shared/BSISoundCategory.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1402ce060
+// @f4 0x1402ce060  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:202
 namespace ns_BGSCompoundSoundDef_InitItem {
 // Resolves the form IDs a compound sound definition was loaded with into the sound descriptor forms they name.
 
@@ -170,7 +170,7 @@ void BGSCompoundSoundDef::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_BGSCompoundSoundDef_InitItem
 
-// @f4 0x1402ceb60
+// @f4 0x1402ceb60  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:351
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSCompoundSoundDef_lambda_9a949e21_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS

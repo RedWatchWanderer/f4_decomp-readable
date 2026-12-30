@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "shared/Triangle.h"
 
-// @f4 0x141bdb220
+// @f4 0x141bdb220  gamebryo/corelibs/nimain/win32/NiTriShapeData_Win32.cpp:23
 extern unsigned* NiPoint3_ms_pSqrtTable;extern const float real_3f800000;
 inline float ReciprocalLength(float f){unsigned* bits=reinterpret_cast<unsigned*>(&f);float reciprocal;if(*bits==0)reciprocal=0;else{short exponent=(short)((*bits>>23)-0x7f);*bits&=0x7fffff;if(exponent&1)*bits|=0x800000;exponent>>=1;*bits=NiPoint3_ms_pSqrtTable[*bits>>16]|((exponent+0x7f)<<23);reciprocal=1.0f/f;}return reciprocal;}
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point operator-(const Point& b)const{return Point(x-b.x,y-b.y,z-b.z);}Point Cross(const Point& b)const{return Point(y*b.z-z*b.y,z*b.x-x*b.z,x*b.y-y*b.x);}void Unitize(){float r=ReciprocalLength(x*x+y*y+z*z);x*=r;y*=r;z*=r;}void operator+=(const Point& b){x+=b.x;y+=b.y;z+=b.z;}};

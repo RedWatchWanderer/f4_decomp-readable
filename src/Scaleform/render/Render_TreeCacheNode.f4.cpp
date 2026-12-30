@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TreeCacheNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14235f690
+// @f4 0x14235f690  Scaleform/render/Render_TreeCacheNode.cpp:948
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_TreeCacheContainer_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -101,7 +101,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x14235f710
+// @f4 0x14235f710  Scaleform/render/Render_TreeCacheNode.cpp:2030
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_TreeCacheMeshBase_dtor {
 #define SF_NOVTABLE __declspec(novtable)

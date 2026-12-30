@@ -13,7 +13,7 @@
 #include "shared/BSTAtomicValue.h"
 #include "shared/ListNode.h"
 
-// @f4 0x141b6cfb0
+// @f4 0x141b6cfb0  bsresource/BSResourceEntryDB.cpp:39
 namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB {
 struct ID;
 struct EntryBase;
@@ -55,7 +55,7 @@ EntryBase* BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase* apThis, ID* ar
 }
 }   // namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB
 
-// @f4 0x141b6cff0
+// @f4 0x141b6cff0  bsresource/BSResourceEntryDB.cpp:47
 struct AtomicValue {
     volatile uint32_t value;
 
@@ -86,7 +86,7 @@ Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* src, uint32_t
     return dest;
 }
 
-// @f4 0x141b6d030
+// @f4 0x141b6d030  bsresource/BSResourceEntryDB.cpp:50
 namespace ns_BSResource_EntryBase_dtor {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
@@ -123,7 +123,7 @@ void BSResource_EntryBase_dtor(EntryBase* object)
 }
 }   // namespace ns_BSResource_EntryBase_dtor
 
-// @f4 0x141b6d070
+// @f4 0x141b6d070  bsresource/BSResourceEntryDB.cpp:254
 namespace ns_BSResource_IEntryDB_PostFlushNotify_ctor {
 struct PostFlushNotify
 {
@@ -143,7 +143,7 @@ PostFlushNotify* BSResource_IEntryDB_PostFlushNotify_ctor(PostFlushNotify* apThi
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_ctor
 
-// @f4 0x141b6d090
+// @f4 0x141b6d090  bsresource/BSResourceEntryDB.cpp:258
 namespace ns_BSResource_IEntryDB_PostFlushNotify_dtor {
 // The destructor of BSResource::IEntryDB::PostFlushNotify: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -162,7 +162,7 @@ BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify()
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_dtor
 
-// @f4 0x141b6d0b0
+// @f4 0x141b6d0b0  bsresource/BSResourceEntryDB.cpp:264
 namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort {
 // src: reasoned layout: a state word at +8
 struct PostFlushNotify {
@@ -178,7 +178,7 @@ bool PostFlushNotify::TryAbort()
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort
 
-// @f4 0x141b6d0d0
+// @f4 0x141b6d0d0  bsresource/BSResourceEntryDB.cpp:269
 namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted {
 // src: reasoned layout: a state word at +8
 struct PostFlushNotify {
@@ -195,7 +195,7 @@ void PostFlushNotify::Aborted()
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted
 
-// @f4 0x141b6d0f0
+// @f4 0x141b6d0f0  bsresource/BSResourceEntryDB.cpp:101
 extern uint8_t BSResource_IEntryDB_vftable[];
 
 uint64_t * BSResource_IEntryDB_ctor(uint64_t *self)
@@ -229,7 +229,7 @@ uint64_t * BSResource_IEntryDB_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141b6d1a0
+// @f4 0x141b6d1a0  bsresource/BSResourceEntryDB.cpp:105
 namespace ns_BSResource_IEntryDB_dtor {
 // The destructor of BSResource::IEntryDB: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -246,7 +246,7 @@ BSResource::IEntryDB::~IEntryDB()
 }
 }   // namespace ns_BSResource_IEntryDB_dtor
 
-// @f4 0x141b6d1c0
+// @f4 0x141b6d1c0  bsresource/BSResourceEntryDB.cpp:245
 namespace ns_BSResource_IEntryDB_RegisterPostFlushNotify {
 struct Slot
 {
@@ -276,7 +276,7 @@ void BSResource_IEntryDB_RegisterPostFlushNotify(IEntryDB* table, PostFlushNotif
 }
 }   // namespace ns_BSResource_IEntryDB_RegisterPostFlushNotify
 
-// @f4 0x141b6d300
+// @f4 0x141b6d300  bsresource/BSResourceEntryDB.cpp:142
 namespace ns_BSResource_IEntryDB_ExistsIn {
 struct TableOwner;
 void ClearTables(TableOwner* owner);
@@ -304,7 +304,7 @@ bool IEntryDB::BSResource_IEntryDB_ExistsIn(void* arID)
 }
 }   // namespace ns_BSResource_IEntryDB_ExistsIn
 
-// @f4 0x141b6d340
+// @f4 0x141b6d340  bsresource/BSResourceEntryDB.cpp:237
 namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo {
 class IEntryDB;
 
@@ -331,7 +331,7 @@ void IEntryDB::MergePrioritiesFromTo(unsigned int auiFrom, unsigned int auiTo)
 }
 }   // namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo
 
-// @f4 0x141b6d380
+// @f4 0x141b6d380  bsresource/BSResourceEntryDB.cpp:155
 namespace ns_BSResource_IEntryDB_FlushPostFlushNotify {
 namespace BSResource {
 
@@ -391,7 +391,7 @@ void IEntryDB::FlushPostFlushNotify(uint32_t aPriority)
 }
 }   // namespace ns_BSResource_IEntryDB_FlushPostFlushNotify
 
-// @f4 0x141b6d410
+// @f4 0x141b6d410  bsresource/BSResourceEntryDB.cpp:200
 namespace ns_BSResource_IEntryDB_FlushLoads {
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
@@ -498,7 +498,7 @@ unsigned BSResource::IEntryDB::FlushLoads(NotifyLoadDone* apNotify, unsigned aui
 }
 }   // namespace ns_BSResource_IEntryDB_FlushLoads
 
-// @f4 0x141b6d580
+// @f4 0x141b6d580  bsresource/BSResourceEntryDB.cpp:223
 namespace ns_BSResource_IEntryDB_LoadIfSameOrBetter {
 // src: PC_PDB_2019 0x141b6d580 (BSResource/BSResourceEntryDB.cpp)
 
@@ -592,7 +592,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_IEntryDB_LoadIfSameOrBetter
 
-// @f4 0x141b6d670
+// @f4 0x141b6d670  bsresource/BSResourceEntryDB.cpp:82
 extern void* BSResource_IEntryDB_QRequestQueuedCB_instance;
 
 // src: reasoned; replaces the global pointer and returns the previous one. Name unknown.
@@ -603,7 +603,7 @@ void* BSResource_IEntryDB_SetRequestQueuedCB(void* value)
     return previous;
 }
 
-// @f4 0x141b6d690
+// @f4 0x141b6d690  bsresource/BSResourceEntryDB.cpp:93
 extern __declspec(thread) void* IEntryDBThreadData_pOnWaitHandleCB;
 
 // src: reasoned; replaces the thread-local pointer and returns the previous one. Name unknown.
@@ -614,7 +614,7 @@ void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* value)
     return previous;
 }
 
-// @f4 0x141b6d6c0
+// @f4 0x141b6d6c0  bsresource/BSResourceEntryDB.cpp:59
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -624,7 +624,7 @@ bool BSResource_IEntryDB_QIsPrimaryLoadingThread()
     return GetCurrentThreadId() == BSResource_IEntryDB_PrimaryLoadingThreadID;
 }
 
-// @f4 0x141b6d6e0
+// @f4 0x141b6d6e0  bsresource/BSResourceEntryDB.cpp:64
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 
 // Sets the global value.
@@ -633,7 +633,7 @@ void BSResource_IEntryDB_SetPrimaryLoadingThreadID(uint32_t value)
     BSResource_IEntryDB_PrimaryLoadingThreadID = value;
 }
 
-// @f4 0x141b6d6f0
+// @f4 0x141b6d6f0  bsresource/BSResourceEntryDB.cpp:69
 extern uint32_t BSResource_IEntryDB_PrimaryLoadingThreadID;
 extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 
@@ -649,7 +649,7 @@ bool BSResource_IEntryDB_QCanRequestWait()
     return false;
 }
 
-// @f4 0x141b6da10
+// @f4 0x141b6da10  bsresource/BSResourceEntryDB.cpp:313
 namespace ns_BSResource_EntryDBBaseUtil_DemandEntryAction {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -810,7 +810,7 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_DemandEntryAction
 
-// @f4 0x141b6dca0
+// @f4 0x141b6dca0  bsresource/BSResourceEntryDB.cpp:382
 namespace ns_BSResource_EntryDBBaseUtil_PostDemandEntryAction {
 template <class T>
 struct BSTAtomicValue
@@ -853,7 +853,7 @@ void EntryDBBaseUtil::PostDemandEntryAction(EntryBase* apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_PostDemandEntryAction
 
-// @f4 0x141b6dd10
+// @f4 0x141b6dd10  bsresource/BSResourceEntryDB.cpp:285
 namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream {
 struct EntryBase
 {
@@ -909,7 +909,7 @@ int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* 
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream
 
-// @f4 0x141b6dde0
+// @f4 0x141b6dde0  bsresource/BSResourceEntryDB.cpp:526
 namespace ns_BSResource_EntryDBBaseUtil_LoadEntryFromQueueAction {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -1038,7 +1038,7 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_LoadEntryFromQueueAction
 
-// @f4 0x141b6e080
+// @f4 0x141b6e080  bsresource/BSResourceEntryDB.cpp:623
 namespace ns_BSResource_EntryDBBaseUtil_PostLoadEntryFromQueueAction {
 namespace BSResource
 {
@@ -1102,7 +1102,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_PostLoadEntryFromQueueAction
 
-// @f4 0x141b6e100
+// @f4 0x141b6e100  bsresource/BSResourceEntryDB.cpp:655
 namespace ns_BSResource_EntryDBBaseUtil_ReleaseEntryAction {
 template <class T>
 struct BSTAtomicValue
@@ -1160,7 +1160,7 @@ bool EntryDBBaseUtil::ReleaseEntryAction(EntryBase* apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_ReleaseEntryAction
 
-// @f4 0x141b6e170
+// @f4 0x141b6e170  bsresource/BSResourceEntryDB.cpp:730
 namespace ns_BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1250,7 +1250,7 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB
 
-// @f4 0x141b6e240
+// @f4 0x141b6e240  bsresource/BSResourceEntryDB.cpp:779
 extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(void* self);
 extern "C" void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* self, void* arg);
 
@@ -1263,7 +1263,7 @@ extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointe
     return result;
 }
 
-// @f4 0x141b6e290
+// @f4 0x141b6e290  bsresource/BSResourceEntryDB.cpp:791
 namespace ns_BSResource_EntryDBBaseUtil_DemandUserCreateAction {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1351,7 +1351,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_DemandUserCreateAction
 
-// @f4 0x141b6e370
+// @f4 0x141b6e370  bsresource/BSResourceEntryDB.cpp:686
 namespace ns_BSResource_EntryDBBaseUtil_TryFailEntryAction {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1446,7 +1446,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_TryFailEntryAction
 
-// @f4 0x141b6e480
+// @f4 0x141b6e480  bsresource/BSResourceEntryDB.cpp:903
 namespace ns_BSResource_EntryDBBaseUtil_ForceWaitAction {
 extern bool BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 extern DWORD BSResource_IEntryDB_PrimaryLoadingThreadID;
@@ -1549,7 +1549,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_ForceWaitAction
 
-// @f4 0x141b6e600
+// @f4 0x141b6e600  bsresource/BSResourceEntryDB.cpp:836
 namespace ns_BSResource_EntryDBBaseUtil_WaitForEntry {
 typedef unsigned __int64 ULONGLONG;
 typedef unsigned long DWORD;
@@ -1649,14 +1649,14 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_WaitForEntry
 
-// @f4 0x141b6e780
+// @f4 0x141b6e780  bsresource/BSResourceEntryDB.cpp:19
 // Always false (a trivial override).
 bool IEntryDBThreadData_DefaultWaitHandleCB()
 {
     return false;
 }
 
-// @f4 0x141b6e790
+// @f4 0x141b6e790  bsresource/BSResourceEntryDB.cpp:188
 class StandIn {
 public:
     void* ptr1;
@@ -1673,7 +1673,7 @@ void* BSResourceEntryDB_lambda_11bd7638_ctor(void* rcx, void* rdx, void* r8, voi
     return rcx;
 }
 
-// @f4 0x141b6e7b0
+// @f4 0x141b6e7b0  bsresource/BSResourceEntryDB.cpp:160
 namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call {
 struct PostFlushNotify
 {
@@ -1726,7 +1726,7 @@ void Collector::BSResourceEntryDB_lambda_11bd7638_operator_call(PostFlushNotify*
 }
 }   // namespace ns_BSResourceEntryDB_lambda_11bd7638_operator_call
 
-// @f4 0x141b6e850
+// @f4 0x141b6e850  bsresource/bsresourceentryqueue.h:313
 namespace ns_BSResource_EntryBucketQueue_LooseProcessAbsolute {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1872,7 +1872,7 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 }
 }   // namespace ns_BSResource_IEntryDB_PostFlushNotify_scalar_deleting_dtor
 
-// @f4 0x141b6ead0
+// @f4 0x141b6ead0  bsresource/bsresourcelocation.h:137
 // Resource entry database interface; only the queried virtual slot is modelled.
 class BSResourceEntryDB {
 public:
@@ -1890,7 +1890,7 @@ int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* key, unsigned 
     return 2;
 }
 
-// @f4 0x141b6eb10
+// @f4 0x141b6eb10  bsresource/bsresourceentryqueue.h:59
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1943,7 +1943,7 @@ void LockedList::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(
 }
 }   // namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join
 
-// @f4 0x141b6ebd0
+// @f4 0x141b6ebd0  bsresource/bsresourceentryqueue.h:377
 namespace ns_BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute {
 // src: PC_PDB_2019 0x141b6ebd0 (BSResource/BSResourceEntryDB.cpp)
 // EntryBucketQueue::MergeBucketsFromToAbsolute: for each of the auiFrom - auiTo buckets after the first, takes its whole
@@ -2053,7 +2053,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute
 
-// @f4 0x141b6ed00
+// @f4 0x141b6ed00  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2110,7 +2110,7 @@ bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFl
 }
 }   // namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
 
-// @f4 0x141b6eda0
+// @f4 0x141b6eda0  bsresource/bsresourceentryqueue.h:101
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_PopAll {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2160,7 +2160,7 @@ __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
 }
 }   // namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_PopAll
 
-// @f4 0x141b6ee80
+// @f4 0x141b6ee80  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push {
 struct FreeNode {
     FreeNode* next;

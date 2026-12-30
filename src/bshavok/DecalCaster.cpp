@@ -15,7 +15,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141da5810
+// @f4 0x141da5810  bshavok/DecalCaster.cpp:35
 extern float real_43800000;
 
 float DecalCaster_QLargeDecalWidth()
@@ -23,7 +23,7 @@ float DecalCaster_QLargeDecalWidth()
     return real_43800000;
 }
 
-// @f4 0x141da5820
+// @f4 0x141da5820  bshavok/DecalCaster.cpp:36
 extern float real_42000000;
 
 float DecalCaster_QSmallDecalWidth()
@@ -31,7 +31,7 @@ float DecalCaster_QSmallDecalWidth()
     return real_42000000;
 }
 
-// @f4 0x141da5830
+// @f4 0x141da5830  bshavok/DecalCaster.cpp:46
 // DecalCaster_GenerateDecalLayerCollisions: choose a bit mask for the given variant and, when requested,
 // clear the reserved bit groups from it.
 uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
@@ -52,7 +52,7 @@ uint64_t DecalCaster_GenerateDecalLayerCollisions(int index, bool filter)
     return mask;
 }
 
-// @f4 0x141da5870
+// @f4 0x141da5870  bshavok/DecalCaster.cpp:108
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_DecalCaster_ShapeCast {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -356,7 +356,7 @@ unsigned int ShapeCast(bhkWorld* apWorld, NiPoint3A const& arFrom, NiPoint3A con
 }   // namespace ns_DecalCaster_ShapeCast
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x141da5b30
+// @f4 0x141da5b30  bshavok/DecalCaster.cpp:150
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_DecalCaster_GetPenetrations {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -606,7 +606,7 @@ void DecalCaster::GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPos, flo
 }   // namespace ns_DecalCaster_GetPenetrations
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x142af7e80
+// @f4 0x142af7e80  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_DecalCaster;
 extern float fBS2HkScaleSC_DecalCaster;
 
@@ -616,7 +616,7 @@ void init_bhkConvert_fBS2HkScaleSC_DecalCaster()
     fBS2HkScaleSC_DecalCaster = 1.0f / fHk2BSScaleSC_DecalCaster;
 }
 
-// @f4 0x142af7ea0
+// @f4 0x142af7ea0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_DecalCaster;
 extern float vBS2HkScaleSC_DecalCaster;
 extern float vBS2HkScaleSC_m128_f32_1_DecalCaster;

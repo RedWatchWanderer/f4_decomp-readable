@@ -13,7 +13,7 @@
 #include "fields/SimpleAnimationGraphManagerHolder.h"
 #include "enums/BS_TASK_STATE.h"
 
-// @f4 0x1408216e0
+// @f4 0x1408216e0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:65
 namespace ns_SimpleAnimationGraphManagerHolder_ctor {
 struct SimpleAnimationGraphManagerHolder
 {
@@ -34,7 +34,7 @@ SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(Simple
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ctor
 
-// @f4 0x140821720
+// @f4 0x140821720  shared/animation/SimpleAnimationGraphManagerHolder.cpp:70
 namespace ns_SimpleAnimationGraphManagerHolder_dtor {
 struct SimpleAnimationGraphManagerHolder;
 struct BSAnimationGraphManager;
@@ -99,7 +99,7 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_dtor
 
-// @f4 0x140821a80
+// @f4 0x140821a80  shared/animation/SimpleAnimationGraphManagerHolder.cpp:118
 namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask {
 // SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask: whether the pointer at +0x10 is set.
 // src: reasoned (name unknown)
@@ -118,7 +118,7 @@ bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_HasAni
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask
 
-// @f4 0x140821a90
+// @f4 0x140821a90  shared/animation/SimpleAnimationGraphManagerHolder.cpp:125
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x310];
@@ -141,7 +141,7 @@ bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHol
     return false;
 }
 
-// @f4 0x140821ab0
+// @f4 0x140821ab0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:131
 namespace ns_SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask {
 void SimpleAnimationGraphManagerHolder_ClearLoadingTask();
 
@@ -152,7 +152,7 @@ void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void)
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask
 
-// @f4 0x140821ac0
+// @f4 0x140821ac0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:140
 namespace ns_SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl {
 struct SimpleAnimationGraphManagerHolder {
     void** vtable;
@@ -181,7 +181,7 @@ extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(c
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl
 
-// @f4 0x140821b10
+// @f4 0x140821b10  shared/animation/SimpleAnimationGraphManagerHolder.cpp:149
 namespace ns_SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
 // Reference-counted object base: the count sits at +0x08 and the virtual
 // destructor is the first vtable slot.
@@ -234,7 +234,7 @@ bool ExtraAnimGraphPreload::SimpleAnimationGraphManagerHolder_SetAnimationGraphM
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_SetAnimationGraphManagerImpl
 
-// @f4 0x140821b70
+// @f4 0x140821b70  shared/animation/SimpleAnimationGraphManagerHolder.cpp:159
 namespace ns_SimpleAnimationGraphManagerHolder_ConstructAnimationGraph {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -284,13 +284,13 @@ bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_Constr
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ConstructAnimationGraph
 
-// @f4 0x140821c10
+// @f4 0x140821c10  shared/animation/SimpleAnimationGraphManagerHolder.cpp:165
 // Does nothing (an empty override or callback).
 void SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading()
 {
 }
 
-// @f4 0x140821c20
+// @f4 0x140821c20  shared/animation/SimpleAnimationGraphManagerHolder.cpp:169
 namespace ns_SimpleAnimationGraphManagerHolder_ClearLoadingTask {
 struct SimpleAnimationGraphManagerHolder;
 struct SimpleAnimationGraphManagerLoadingTask;
@@ -359,7 +359,7 @@ void SimpleAnimationGraphManagerHolder::ClearLoadingTask()
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ClearLoadingTask
 
-// @f4 0x140821cd0
+// @f4 0x140821cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call {
 class RegistryItem;
 
@@ -379,7 +379,7 @@ bool SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call(const Regis
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call
 
-// @f4 0x140821d60
+// @f4 0x140821d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -399,7 +399,7 @@ bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call(void* conte
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call
 
-// @f4 0x140821db0
+// @f4 0x140821db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -419,7 +419,7 @@ bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl(Managed
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl
 
-// @f4 0x140821e10
+// @f4 0x140821e10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47 {
 struct RefTarget {
     uint32_t unk00;
@@ -488,7 +488,7 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* tab
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47
 
-// @f4 0x140821f10
+// @f4 0x140821f10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -545,7 +545,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f
 
-// @f4 0x1408220e0
+// @f4 0x1408220e0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:36
 namespace ns_SimpleAnimationGraphManagerLoadingTask_ctor {
 struct SimpleAnimationGraphManagerLoadingTask;
 
@@ -572,7 +572,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_c
 }
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_ctor
 
-// @f4 0x140822150
+// @f4 0x140822150  shared/animation/SimpleAnimationGraphManagerHolder.cpp:40
 namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor {
 extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 extern "C" void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
@@ -592,7 +592,7 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(void* self)
 }
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor
 
-// @f4 0x140822190
+// @f4 0x140822190  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -680,7 +680,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_s
 }
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor
 
-// @f4 0x1408222f0
+// @f4 0x1408222f0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:48
 // src: reasoned name. An object with a void* field at +0x318.
 struct FieldHolder_ptr_318 {
     char unk00[0x318];
@@ -693,7 +693,7 @@ void* SimpleAnimationGraphManagerLoadingTask_GetGraphManagerToLoad(const FieldHo
     return holder->field;
 }
 
-// @f4 0x140822300
+// @f4 0x140822300  bsmain/IOManager.h:458
 // src: unknown; tests whether the state value at +0x34 has reached 4.
 struct StateRecord
 {
@@ -706,19 +706,19 @@ bool IOTask_GetTaskFinished(const StateRecord* record)
     return record->state >= 4;
 }
 
-// @f4 0x140822310
+// @f4 0x140822310  shared/animation/IAnimationGraphManagerHolder.h:283
 bool IAnimationGraphManagerLoadingTask_QAborted(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x4u;
 }
 
-// @f4 0x140822320
+// @f4 0x140822320  shared/animation/IAnimationGraphManagerHolder.h:282
 bool IAnimationGraphManagerLoadingTask_QCompleted(const void* self)
 {
     return *reinterpret_cast<const uint32_t*>(static_cast<const unsigned char*>(self) + 0x310) == 0x3u;
 }
 
-// @f4 0x140822330
+// @f4 0x140822330  gamebryo/corelibs/nimain/nismartpointer.h:82
 // src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
 class CountedAt30 {
 public:
@@ -737,7 +737,7 @@ void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, Count
     }
 }
 
-// @f4 0x140822350
+// @f4 0x140822350  shared/animation/SimpleAnimationGraphManagerHolder.cpp:53
 extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self);
 
 struct Cls {
@@ -757,7 +757,7 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_ReportTaskFinished(Cls* s
     reinterpret_cast<void(*)(void*)>(vt[0x1a])(p);
 }
 
-// @f4 0x142a6caa0
+// @f4 0x142a6caa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
@@ -767,7 +767,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHold
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder
 
-// @f4 0x142a6cab0
+// @f4 0x142a6cab0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SimpleAnimationGraphManagerHolder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

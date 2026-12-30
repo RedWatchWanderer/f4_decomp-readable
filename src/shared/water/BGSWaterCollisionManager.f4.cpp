@@ -33,7 +33,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/hknpEventSignal.h"
 
-// @f4 0x1407d7ee0
+// @f4 0x1407d7ee0  shared/water/BGSWaterCollisionManager.cpp:961
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -291,7 +291,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::ResetAllWaterRefData() const
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData
 
-// @f4 0x1407d7f90
+// @f4 0x1407d7f90  shared/water/BGSWaterCollisionManager.cpp:1127
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_Add {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -584,7 +584,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_Add
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1407d8760
+// @f4 0x1407d8760  shared/water/BGSWaterCollisionManager.cpp:1407
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_dtor {
 struct hknpEventHandlerInput;
 struct hknpEvent;
@@ -654,7 +654,7 @@ BGSWaterCollisionManager::bhkWaterfall::~bhkWaterfall()  // src: RTTI
 }
 }   // namespace ns_BGSWaterCollisionManager_bhkWaterfall_dtor
 
-// @f4 0x1407d8950
+// @f4 0x1407d8950  shared/water/BGSWaterCollisionManager.cpp:1460
 #pragma push_macro("g_vectorfConstants")
 namespace ns_BGSWaterCollisionManager_AutoWater_ctor {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -864,7 +864,7 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_ctor
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1407d9070
+// @f4 0x1407d9070  shared/water/BGSWaterCollisionManager.cpp:492
 #pragma push_macro("VSLOT")
 namespace ns_BGSWaterCollisionManager_ApplyCurrent {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -1175,7 +1175,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
 }   // namespace ns_BGSWaterCollisionManager_ApplyCurrent
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1407d9390
+// @f4 0x1407d9390  shared/water/BGSWaterCollisionManager.cpp:799
 namespace ns_BGSWaterCollisionManager_lambda_7caa45bb_operator_call {
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern const float real_7f7fffff;

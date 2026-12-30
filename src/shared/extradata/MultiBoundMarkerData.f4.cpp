@@ -16,7 +16,7 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 
-// @f4 0x1400deec0
+// @f4 0x1400deec0  shared/extradata/MultiBoundMarkerData.cpp:159
 namespace ns_MultiBoundMarkerData_CreateMultiBoundForRef {
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
@@ -269,7 +269,7 @@ BSMultiBound *MultiBoundMarkerData::CreateMultiBoundForRef(RefHandle ahRef) {
 }
 }   // namespace ns_MultiBoundMarkerData_CreateMultiBoundForRef
 
-// @f4 0x1400df500
+// @f4 0x1400df500  shared/extradata/MultiBoundMarkerData.cpp:253
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

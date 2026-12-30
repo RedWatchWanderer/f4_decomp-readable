@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142ae86b0
+// @f4 0x142ae86b0  Havok/behavior/behavior/classes/reflections/hkbBindableReflection.cpp:104
 // Havok's run-time type record: name, scoped name, the finish and clean-up routines for loaded objects, the vtable
 // and the object size.
 struct hkTypeInfo

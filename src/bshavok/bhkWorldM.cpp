@@ -8,14 +8,14 @@
 #include <new>
 #include "types/NiRTTI.h"
 
-// @f4 0x141db5050
+// @f4 0x141db5050  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // Returns the vector with the sign bit of every 32-bit lane cleared.
 __m128i hkMath_quadFabs_bhkWorldM(const __m128i* value)
 {
     return _mm_srli_epi32(_mm_slli_epi32(*value, 1), 1);
 }
 
-// @f4 0x141db5070
+// @f4 0x141db5070  bshavok/bhkWorldM.cpp:18
 namespace ns_bhkWorldM_ctor {
 // src: PC_PDB_2019 0x141db5070 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -91,7 +91,7 @@ void* bhkWorldM_scalar_deleting_dtor(Object* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141db5320
+// @f4 0x141db5320  bshavok/bhkWorldM.h:32
 namespace ns_bhkWorldM_GetRTTI {
 extern const NiRTTI bhkWorldM_ms_RTTI;
 
@@ -107,7 +107,7 @@ const NiRTTI* bhkWorldM::GetRTTI() const
 }
 }   // namespace ns_bhkWorldM_GetRTTI
 
-// @f4 0x142af83d0
+// @f4 0x142af83d0  bshavok/bhkWorldM.cpp:12
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkWorldM_ms_RTTI;
@@ -120,7 +120,7 @@ void init_bhkWorldM_ms_RTTI()
     NiRTTI_ctor(&bhkWorldM_ms_RTTI, "bhkWorldM", &bhkWorld_ms_RTTI);
 }
 
-// @f4 0x142af83f0
+// @f4 0x142af83f0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkWorldM;
 extern float fBS2HkScaleSC_bhkWorldM;
 
@@ -130,7 +130,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkWorldM()
     fBS2HkScaleSC_bhkWorldM = 1.0f / fHk2BSScaleSC_bhkWorldM;
 }
 
-// @f4 0x142af8410
+// @f4 0x142af8410  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkWorldM;
 extern float vBS2HkScaleSC_bhkWorldM;
 extern float vBS2HkScaleSC_m128_f32_1_bhkWorldM;

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x141715f20
+// @f4 0x141715f20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSSubBehaviorGraphSingleton {
 // addr: 0x141715fb0
 // src: public symbol names (singleton teardown)
@@ -60,7 +60,7 @@ void BSTSingletonSDM_KillSDM_BSSubBehaviorGraphSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSSubBehaviorGraphSingleton
 
-// @f4 0x141715fb0
+// @f4 0x141715fb0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSSubBehaviorGraphSingleton {
 // addr: 0x141715fb0
 // src: public symbol names (singleton teardown)

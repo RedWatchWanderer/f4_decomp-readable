@@ -21,7 +21,7 @@
 #include "shared/MovePair.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x1425da080
+// @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -31,7 +31,7 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t
     return fields;
 }
 
-// @f4 0x1425da0a0
+// @f4 0x1425da0a0  bsplatform/BSCoreServicesManager.cpp:66
 namespace ns_BSPlatform_BSCoreServicesManager_dtor {
 struct TriggerEnterEventSink;
 
@@ -64,7 +64,7 @@ void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
 }
 }   // namespace ns_BSPlatform_BSCoreServicesManager_dtor
 
-// @f4 0x1425da110
+// @f4 0x1425da110  bsplatform/BSCoreServicesManager.cpp:74
 // The caller's object as this setter sees it.
 struct ValueHolder {
     void *unk000;     // +0x00
@@ -76,19 +76,19 @@ void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t val
     self->unk008 = value;
 }
 
-// @f4 0x1425da120
+// @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
 // src: REASONED sets the field to the observed constant.
 void BSPlatform_BSCoreServicesManager_Shutdown(uint32_t* fields) {
     fields[2] = 0x0;
 }
 
-// @f4 0x1425da130
+// @f4 0x1425da130  bsplatform/BSCoreServicesManager.cpp:90
 // Does nothing (an empty override or callback).
 void BSPlatform_BSCoreServicesManager_Update()
 {
 }
 
-// @f4 0x1425da140
+// @f4 0x1425da140  bsplatform/BSCoreServicesManager.cpp:99
 struct TargetObject
 {
     uint64_t unk00;
@@ -108,7 +108,7 @@ extern "C" bool BSPlatform_BSCoreServicesManager_IsPlatformInitialized(TargetObj
     return false;
 }
 
-// @f4 0x1425da280
+// @f4 0x1425da280  bsplatform/BSCoreServicesManager.cpp:157
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCoreServicesManager_GetMOTDAsync {
 #define _VARIADIC_MAX 10
@@ -264,7 +264,7 @@ uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSCoreServicesManager_GetMOTDAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425da4b0
+// @f4 0x1425da4b0  bsplatform/BSCoreServicesManager.cpp:222
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* logger, const char* text, int32_t level);
 extern "C" const char str_empty[];
 
@@ -299,7 +299,7 @@ extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* 
     return 0;
 }
 
-// @f4 0x1425da620
+// @f4 0x1425da620  bsplatform/BSCoreServicesManager.cpp:286
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync {
 #define _VARIADIC_MAX 10
@@ -455,7 +455,7 @@ uint64_t BSCoreServicesManager::GetExternalServerStatusAsync(Fn_t aCallback) {
 }   // namespace ns_BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425da9a0
+// @f4 0x1425da9a0  bsplatform/BSCoreServicesManager.cpp:312
 #pragma push_macro("creationClubService")
 #pragma push_macro("freeStringStorage")
 #pragma push_macro("modsService")
@@ -586,7 +586,7 @@ void BSCoreServicesManager::OnGetExternalServerStatus(uint64_t aOperationId, bne
 #pragma pop_macro("modsService")
 #pragma pop_macro("orphanStringIterators")
 
-// @f4 0x1425dad40
+// @f4 0x1425dad40  VC/functional:673
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_lambda_b868380e {
 // src: PC_PDB_2019 0x1425cb270
 // Self-contained minimal MATCH source for the library claim (our own code only).
@@ -622,7 +622,7 @@ Func* Construct(Func* self, const void* _Func) {
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_ctor_lambda_b868380e
 
-// @f4 0x1425dae10
+// @f4 0x1425dae10  VC/functional:673
 namespace ns_std_function_ctor_lambda_d63480f7 {
 // src: PC_PDB_2019 0x1425cb270
 // Self-contained minimal MATCH source for the library claim (our own code only).
@@ -658,7 +658,7 @@ Func* Construct(Func* self, const void* _Func) {
 }
 }   // namespace ns_std_function_ctor_lambda_d63480f7
 
-// @f4 0x1425daf20
+// @f4 0x1425daf20  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager {
 extern "C" {
     void bnet_impl_Memory_Deleter_CMS_BSCoreServicesManager(void*);
@@ -685,7 +685,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager(vo
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager
 
-// @f4 0x1425daf80
+// @f4 0x1425daf80  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager {
 // src: PC_PDB_2019 0x1425daf80
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -738,7 +738,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServ
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager
 
-// @f4 0x1425db020
+// @f4 0x1425db020  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 void* bnet_impl_Memory_New_CMS_Message_BSCoreServicesManager(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_CMS_Message_BSCoreServicesManager(void* self, void* value);
 
@@ -749,7 +749,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServices
     return self;
 }
 
-// @f4 0x1425db050
+// @f4 0x1425db050  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:66
 namespace ns_bnet_impl_UniquePtrFactory_Create_Status {
 extern "C" {
     void bnet_impl_Memory_Deleter_Status_ExtServerStatusResult_BSCoreServicesManager(void*);
@@ -776,7 +776,7 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_Status(void* ptr) {
 }
 }   // namespace ns_bnet_impl_UniquePtrFactory_Create_Status
 
-// @f4 0x1425db0b0
+// @f4 0x1425db0b0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_3 {
 // src: PC_PDB_2019 0x1425db0b0
 // CallbackFactory::Create: allocate, placement-copy BoundCallback, wrap with UniquePtrFactory::Create.
@@ -829,7 +829,7 @@ UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServ
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_3
 
-// @f4 0x1425db150
+// @f4 0x1425db150  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_4 {
 void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
 void bnet_impl_UniquePtrFactory_Create_Status(void* self, void* value);
@@ -842,7 +842,7 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServices
 }
 }   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_4
 
-// @f4 0x1425db1c0
+// @f4 0x1425db1c0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_CMS {
 template <class T>
 inline T Take(T &slot)
@@ -861,7 +861,7 @@ void bnet_Callback_DefaultData_CMS(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_DefaultData_CMS
 
-// @f4 0x1425db210
+// @f4 0x1425db210  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:198
 namespace ns_bnet_Callback_DefaultData_Status {
 // src: PC_PDB_2019 0x1425db210
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
@@ -909,7 +909,7 @@ void bnet_Callback_DefaultData_Status(CallbackStub *self)
 }
 }   // namespace ns_bnet_Callback_DefaultData_Status
 
-// @f4 0x1425db260
+// @f4 0x1425db260  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_CMS {
 class RuntimeObjectForRelease {
 public:
@@ -926,7 +926,7 @@ void bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_CMS(RuntimeObjectFor
 }
 }   // namespace ns_bnet_impl_Memory_Delete_Callback_UniquePtr_FixedVector_CMS
 
-// @f4 0x1425db290
+// @f4 0x1425db290  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_UniquePtr_Status_ExtServerStatusResult {
 class RuntimeObjectForRelease {
 public:
@@ -943,7 +943,7 @@ void bnet_impl_Memory_Delete_UniquePtr_Status_ExtServerStatusResult(RuntimeObjec
 }
 }   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_Status_ExtServerStatusResult
 
-// @f4 0x1425db2c0
+// @f4 0x1425db2c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_CMS_BSCoreServicesManager {
 class RuntimeObjectForRelease {
 public:
@@ -960,7 +960,7 @@ void bnet_impl_Memory_Delete_CMS_BSCoreServicesManager(RuntimeObjectForRelease* 
 }
 }   // namespace ns_bnet_impl_Memory_Delete_CMS_BSCoreServicesManager
 
-// @f4 0x1425db2f0
+// @f4 0x1425db2f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:734
 namespace ns_bnet_impl_Memory_Delete_Status_ExtServerStatusResult_BSCoreServicesManager {
 class RuntimeObjectForRelease {
 public:
@@ -977,7 +977,7 @@ void bnet_impl_Memory_Delete_Status_ExtServerStatusResult_BSCoreServicesManager(
 }
 }   // namespace ns_bnet_impl_Memory_Delete_Status_ExtServerStatusResult_BSCoreServicesManager
 
-// @f4 0x1425db320
+// @f4 0x1425db320  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS {
 class RuntimeObjectForRelease {
 public:
@@ -994,7 +994,7 @@ void bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS(RuntimeObjectFo
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS
 
-// @f4 0x1425db350
+// @f4 0x1425db350  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult {
 class RuntimeObjectForRelease {
 public:
@@ -1011,7 +1011,7 @@ void bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult(RuntimeObje
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult
 
-// @f4 0x1425db380
+// @f4 0x1425db380  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_CMS_BSCoreServicesManager {
 class RuntimeObjectForRelease {
 public:
@@ -1028,7 +1028,7 @@ void bnet_impl_Memory_Deleter_CMS_BSCoreServicesManager(RuntimeObjectForRelease*
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_CMS_BSCoreServicesManager
 
-// @f4 0x1425db3b0
+// @f4 0x1425db3b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:522
 namespace ns_bnet_impl_Memory_Deleter_Status_ExtServerStatusResult_BSCoreServicesManager {
 // Object with a virtual destructor, allocated through the library's allocator hooks.
 class HookedObject
@@ -1051,7 +1051,7 @@ void bnet_impl_Memory_Deleter_Status_ExtServerStatusResult_BSCoreServicesManager
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_Status_ExtServerStatusResult_BSCoreServicesManager
 
-// @f4 0x1425db400
+// @f4 0x1425db400  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager {
 typedef void* (*BNetAllocFn)(size_t);
 extern BNetAllocFn bnet_impl_Memory_s_allocator;   // bnet allocation hook
@@ -1252,7 +1252,7 @@ MessageCallbackBind* bnet::_impl::Memory::New<MessageCallbackBind, const Message
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager
 
-// @f4 0x1425db480
+// @f4 0x1425db480  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_2 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -1320,7 +1320,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_2
 
-// @f4 0x1425db530
+// @f4 0x1425db530  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_3 {
 // src: PC_PDB_2019 0x1425db530
 // Clone of a bound callback: allocate 0x468 bytes through the engine allocator, copy-construct the callback
@@ -1351,7 +1351,7 @@ BoundCallback *bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServic
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_3
 
-// @f4 0x1425db5b0
+// @f4 0x1425db5b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:571
 namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_4 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
@@ -1419,7 +1419,7 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 }
 }   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_BSCoreServicesManager_4
 
-// @f4 0x1425db660
+// @f4 0x1425db660  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager {
 // src: PC_PDB_2019 0x1425db660
 namespace BSPlatform {
@@ -1518,7 +1518,7 @@ template UniquePtr<MessageCallback> UniquePtr<MessageCallbackBind>::StaticCast<M
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager
 
-// @f4 0x1425db690
+// @f4 0x1425db690  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 extern const char bnet_impl_Memory_Deleter_Callback_UniquePtr_FixedVector_CMS_address[];
 void bnet_UniquePtr_StaticCast_CMS_Message_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1528,7 +1528,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_BSCoreServicesManager(vo
     return self;
 }
 
-// @f4 0x1425db6c0
+// @f4 0x1425db6c0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:221
 namespace ns_bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager {
 // src: PC_PDB_2019 0x1425db6c0
 namespace BSPlatform {
@@ -1616,7 +1616,7 @@ template UniquePtr<ExtServerStatusCallback> UniquePtr<ExtServerStatusCallbackBin
 } // namespace bnet
 }   // namespace ns_bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager
 
-// @f4 0x1425db6f0
+// @f4 0x1425db6f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/UniquePtrFactory.h:81
 extern const char bnet_impl_Memory_Deleter_UniquePtr_Status_ExtServerStatusResult_address[];
 void bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BSCoreServicesManager(void* self, void* input, const void* data, uintptr_t key, uint32_t flags);
 
@@ -1626,7 +1626,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreS
     return self;
 }
 
-// @f4 0x1425db720
+// @f4 0x1425db720  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_b868380e {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1648,7 +1648,7 @@ void* std_Allocate_lambda_b868380e(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_b868380e
 
-// @f4 0x1425db790
+// @f4 0x1425db790  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_d63480f7 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1670,7 +1670,7 @@ void* std_Allocate_lambda_d63480f7(size_t _Count) {
 }
 }   // namespace ns_std_Allocate_lambda_d63480f7
 
-// @f4 0x1425db850
+// @f4 0x1425db850  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_b868380e {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1696,7 +1696,7 @@ void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const Callbac
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_b868380e
 
-// @f4 0x1425db8d0
+// @f4 0x1425db8d0  VC/functional:516
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1720,7 +1720,7 @@ void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, co
     owner->impl = impl;
 }
 
-// @f4 0x1425db950
+// @f4 0x1425db950  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_b868380e {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1746,7 +1746,7 @@ void std_Func_class_Reset_lambda_b868380e(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_b868380e
 
-// @f4 0x1425db9d0
+// @f4 0x1425db9d0  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_d63480f7 {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1772,7 +1772,7 @@ void std_Func_class_Reset_lambda_d63480f7(CallbackOwner* owner, const CallbackCa
 }
 }   // namespace ns_std_Func_class_Reset_lambda_d63480f7
 
-// @f4 0x1425dba50
+// @f4 0x1425dba50  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_b868380e {
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
@@ -1798,7 +1798,7 @@ void std_Func_class_Reset_alloc_lambda_b868380e(CallbackOwner* owner, const Call
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_b868380e
 
-// @f4 0x1425dbad0
+// @f4 0x1425dbad0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo {
 // src: PDB 1.10.155
 // std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<<lambda_d63480f72a49d2082d1e27bc3155bb9a>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> > >
@@ -1851,7 +1851,7 @@ void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(FuncClass *func, Lamb
 }
 }   // namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo
 
-// @f4 0x1425dbd50
+// @f4 0x1425dbd50  bsplatform/BSAsyncRequest.h:167
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSExternalServerStatusInfo {
 #define _VARIADIC_MAX 10
@@ -1914,7 +1914,7 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_BSExternalServerStatusInfo
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425dbe50
+// @f4 0x1425dbe50  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_CMS {
 // src: PC_PDB_2019 0x1425dbe50
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the
@@ -1980,7 +1980,7 @@ CallbackStub::CallbackStub(const CallbackStub &other)
 }
 }   // namespace ns_bnet_Callback_ctor_CMS
 
-// @f4 0x1425dbfa0
+// @f4 0x1425dbfa0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:71
 namespace ns_bnet_Callback_ctor_Status {
 // src: PC_PDB_2019 0x1425dbfa0
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the

@@ -4,7 +4,7 @@
 #include <math.h>
 #include "NiAVObject.h"
 
-// @f4 0x140eb0b60
+// @f4 0x140eb0b60  game/ai/PlayerCharacter.cpp:10393
 namespace ns_PlayerCharacter_PlayImpactBasedHitShader {
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;

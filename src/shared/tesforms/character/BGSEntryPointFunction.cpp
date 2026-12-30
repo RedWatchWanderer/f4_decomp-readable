@@ -24,7 +24,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
 
-// @f4 0x140561350
+// @f4 0x140561350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -38,7 +38,7 @@ bool BGSEntryPointFunction_lambda_3917b636_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call
 
-// @f4 0x1405613a0
+// @f4 0x1405613a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -66,7 +66,7 @@ bool BGSEntryPointFunction_lambda_4b841932_operator_call(void* unused, Record** 
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_4b841932_operator_call
 
-// @f4 0x1405613f0
+// @f4 0x1405613f0  shared/tesforms/character/BGSEntryPointFunction.cpp:124
 // Dispatches to the handler registered for the given index in a table of 24-byte entries, when there is one.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -87,7 +87,7 @@ void BGSEntryPointFunction_ExecuteFunction(int32_t index, void* target, uint32_t
         handler(target, value, flag, first, second);
 }
 
-// @f4 0x140561450
+// @f4 0x140561450  shared/tesforms/character/BGSEntryPointFunction.cpp:167
 namespace ns_BGSEntryPointFunction_CheckFunctionArguments {
 class TESObjectREFR;
 struct InputArgument;
@@ -121,7 +121,7 @@ bool BGSEntryPointFunction_CheckFunctionArguments(int32_t aeExpectedFunctionType
 }
 }   // namespace ns_BGSEntryPointFunction_CheckFunctionArguments
 
-// @f4 0x1405614c0
+// @f4 0x1405614c0  shared/tesforms/character/BGSEntryPointFunction.cpp:203
 namespace ns_BGSEntryPointFunction_SetValueFunction {
 class TESObjectREFR;
 class ArgumentHandler {
@@ -157,7 +157,7 @@ void BGSEntryPointFunction_SetValueFunction(TESObjectREFR* apPerkOwner, uint32_t
 }
 }   // namespace ns_BGSEntryPointFunction_SetValueFunction
 
-// @f4 0x140561550
+// @f4 0x140561550  shared/tesforms/character/BGSEntryPointFunction.cpp:221
 namespace ns_BGSEntryPointFunction_AddValueFunction {
 class TESObjectREFR;
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
@@ -190,7 +190,7 @@ void BGSEntryPointFunction_AddValueFunction(TESObjectREFR* apPerkOwner, uint32_t
 }
 }   // namespace ns_BGSEntryPointFunction_AddValueFunction
 
-// @f4 0x1405615f0
+// @f4 0x1405615f0  shared/tesforms/character/BGSEntryPointFunction.cpp:239
 namespace ns_BGSEntryPointFunction_MultiplyValueFunction {
 class TESObjectREFR;
 extern "C" uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
@@ -238,7 +238,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* apPer
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyValueFunction
 
-// @f4 0x140561690
+// @f4 0x140561690  shared/tesforms/character/BGSEntryPointFunction.cpp:257
 namespace ns_BGSEntryPointFunction_AddRangeToValueFunction {
 class TESObjectREFR;
 extern int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
@@ -280,7 +280,7 @@ void BGSEntryPointFunction_AddRangeToValueFunction(TESObjectREFR* apPerkOwner, i
 }
 }   // namespace ns_BGSEntryPointFunction_AddRangeToValueFunction
 
-// @f4 0x140561730
+// @f4 0x140561730  shared/tesforms/character/BGSEntryPointFunction.cpp:276
 namespace ns_BGSEntryPointFunction_AddActorValueMultFunction {
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
@@ -351,7 +351,7 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
 }
 }   // namespace ns_BGSEntryPointFunction_AddActorValueMultFunction
 
-// @f4 0x140561820
+// @f4 0x140561820  shared/tesforms/character/BGSEntryPointFunction.cpp:351
 extern "C" {
     extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
     void SendPerkEntryRun(void* refObj, void* firstRef, void* secondRef);
@@ -443,7 +443,7 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
     }
 }
 
-// @f4 0x140561910
+// @f4 0x140561910  shared/tesforms/character/BGSEntryPointFunction.cpp:301
 namespace ns_BGSEntryPointFunction_MultiplyActorValueMultFunction {
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
@@ -544,7 +544,7 @@ void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerk
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyActorValueMultFunction
 
-// @f4 0x140561a00
+// @f4 0x140561a00  shared/tesforms/character/BGSEntryPointFunction.cpp:326
 namespace ns_BGSEntryPointFunction_MultiplyOnePlusActorValueMultFunction {
 struct TargetObj;
 class ActorValueInfo;
@@ -614,7 +614,7 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
 }
 }   // namespace ns_BGSEntryPointFunction_MultiplyOnePlusActorValueMultFunction
 
-// @f4 0x140561b00
+// @f4 0x140561b00  shared/tesforms/character/BGSEntryPointFunction.cpp:376
 namespace ns_BGSEntryPointFunction_AbsoluteValueFunction {
 class TESObjectREFR;
 extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
@@ -654,7 +654,7 @@ extern "C" void BGSEntryPointFunction_AbsoluteValueFunction(TESObjectREFR* apPer
 }
 }   // namespace ns_BGSEntryPointFunction_AbsoluteValueFunction
 
-// @f4 0x140561b70
+// @f4 0x140561b70  shared/tesforms/character/BGSEntryPointFunction.cpp:390
 namespace ns_BGSEntryPointFunction_NegativeAbsoluteValueFunction {
 extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 extern "C" __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
@@ -695,7 +695,7 @@ extern "C" void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int apPerkOw
 }
 }   // namespace ns_BGSEntryPointFunction_NegativeAbsoluteValueFunction
 
-// @f4 0x140561db0
+// @f4 0x140561db0  shared/tesforms/character/BGSEntryPointFunction.cpp:491
 namespace ns_BGSEntryPointFunction_AddActivateChoiceFunction {
 class TESObjectREFR;
 class MagicItem;
@@ -780,7 +780,7 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
 }
 }   // namespace ns_BGSEntryPointFunction_AddActivateChoiceFunction
 
-// @f4 0x140561eb0
+// @f4 0x140561eb0  shared/tesforms/character/BGSEntryPointFunction.cpp:435
 namespace ns_BGSEntryPointFunction_SelectSpellFunction {
 class TESObjectREFR;
 extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_4;
@@ -822,7 +822,7 @@ extern "C" void BGSEntryPointFunction_SelectSpellFunction(TESObjectREFR* apPerkO
 }
 }   // namespace ns_BGSEntryPointFunction_SelectSpellFunction
 
-// @f4 0x140561ff0
+// @f4 0x140561ff0  shared/tesforms/character/BGSEntryPointFunction.cpp:475
 namespace detail {
 template <class CharT, bool CaseSensitive>
 class BSFixedString;
@@ -865,7 +865,7 @@ void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t 
     }
 }
 
-// @f4 0x140562070
+// @f4 0x140562070  shared/tesforms/character/BGSEntryPointFunction.cpp:564
 namespace ns_BGSEntryPointFunctionData_Load {
 class TESFile;
 uint32_t TESFile_GetTESChunk(void* stream);
@@ -897,7 +897,7 @@ bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(TESFile* apFile)
 }
 }   // namespace ns_BGSEntryPointFunctionData_Load
 
-// @f4 0x1405620d0
+// @f4 0x1405620d0  shared/tesforms/character/BGSEntryPointFunction.cpp:586
 namespace ns_BGSEntryPointFunctionData_ApplyOnAdd {
 // src: RTTI .?AVBGSEntryPointFunctionData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -913,7 +913,7 @@ void BGSEntryPointFunctionData::ApplyOnAdd()
 }
 }   // namespace ns_BGSEntryPointFunctionData_ApplyOnAdd
 
-// @f4 0x1405620e0
+// @f4 0x1405620e0  shared/tesforms/character/BGSEntryPointFunction.cpp:591
 namespace ns_BGSEntryPointFunctionData_GetID {
 struct BGSEntryPointFunctionData {
     uint64_t unk00;
@@ -927,7 +927,7 @@ unsigned int BGSEntryPointFunctionData::GetID() {
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetID
 
-// @f4 0x1405620f0
+// @f4 0x1405620f0  shared/tesforms/character/BGSEntryPointFunction.cpp:598
 namespace ns_BGSEntryPointFunctionData_SetParentPerk {
 class BGSPerk;
 struct BGSEntryPointFunctionData {
@@ -941,7 +941,7 @@ void BGSEntryPointFunctionData::SetParentPerk(BGSPerk* apParent) {
 }
 }   // namespace ns_BGSEntryPointFunctionData_SetParentPerk
 
-// @f4 0x140562100
+// @f4 0x140562100  shared/tesforms/character/BGSEntryPointFunction.cpp:605
 namespace ns_BGSEntryPointFunctionData_GetParentPerk {
 class BGSPerk;
 struct BGSEntryPointFunctionData {
@@ -955,7 +955,7 @@ void* BGSEntryPointFunctionData::GetParentPerk() {
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetParentPerk
 
-// @f4 0x140562110
+// @f4 0x140562110  shared/tesforms/character/BGSEntryPointFunction.cpp:542
 namespace ns_BGSEntryPointFunctionData_CreateFunctionDataOfType {
 class BGSPerk;
 struct TESLevItem;
@@ -1061,7 +1061,7 @@ BGSEntryPointFunctionData *BGSEntryPointFunctionData_CreateFunctionDataOfType(in
 }
 }   // namespace ns_BGSEntryPointFunctionData_CreateFunctionDataOfType
 
-// @f4 0x140562380
+// @f4 0x140562380  shared/tesforms/character/BGSEntryPointFunction.cpp:630
 namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl {
 struct TESFile
 {
@@ -1086,7 +1086,7 @@ bool BGSEntryPointFunctionDataOneValue_LoadImpl(BGSEntryPointFunctionDataOneValu
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl
 
-// @f4 0x1405623c0
+// @f4 0x1405623c0  shared/tesforms/character/BGSEntryPointFunction.cpp:675
 namespace ns_BGSEntryPointFunctionDataTwoValue_CheckConvert {
 class BGSPerk;
 
@@ -1154,7 +1154,7 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
 }
 }   // namespace ns_BGSEntryPointFunctionDataTwoValue_CheckConvert
 
-// @f4 0x140562490
+// @f4 0x140562490  shared/tesforms/character/BGSEntryPointFunction.cpp:655
 namespace ns_BGSEntryPointFunctionDataTwoValue_LoadImpl {
 extern "C" bool TESFile_GetChunkData_uint(void* source, void* destination, uint32_t size);
 
@@ -1187,7 +1187,7 @@ bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValu
 }
 }   // namespace ns_BGSEntryPointFunctionDataTwoValue_LoadImpl
 
-// @f4 0x1405624f0
+// @f4 0x1405624f0  shared/tesforms/character/BGSEntryPointFunction.cpp:706
 namespace ns_BGSEntryPointFunctionDataAVAndValue_InitItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -1215,7 +1215,7 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwne
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_InitItem
 
-// @f4 0x140562560
+// @f4 0x140562560  shared/tesforms/character/BGSEntryPointFunction.cpp:718
 namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl {
 class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t count);
@@ -1239,7 +1239,7 @@ extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFuncti
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl
 
-// @f4 0x1405625c0
+// @f4 0x1405625c0  shared/tesforms/character/BGSEntryPointFunction.cpp:765
 namespace ns_BGSEntryPointFunctionDataLeveledList_InitItem {
 class TESFile;
 
@@ -1348,7 +1348,7 @@ void BGSEntryPointFunctionDataLeveledList_InitItem(BGSEntryPointFunctionDataLeve
 }
 }   // namespace ns_BGSEntryPointFunctionDataLeveledList_InitItem
 
-// @f4 0x140562650
+// @f4 0x140562650  shared/tesforms/character/BGSEntryPointFunction.cpp:748
 namespace ns_BGSEntryPointFunctionDataLeveledList_LoadImpl {
 struct Object {
     uint8_t unknown000[0x18];
@@ -1373,7 +1373,7 @@ uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* so
 }
 }   // namespace ns_BGSEntryPointFunctionDataLeveledList_LoadImpl
 
-// @f4 0x1405626b0
+// @f4 0x1405626b0  shared/tesforms/character/BGSEntryPointFunction.cpp:819
 namespace ns_BGSEntryPointFunctionDataSpellItem_InitItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -1401,7 +1401,7 @@ void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_InitItem
 
-// @f4 0x140562720
+// @f4 0x140562720  shared/tesforms/character/BGSEntryPointFunction.cpp:802
 namespace ns_BGSEntryPointFunctionDataSpellItem_LoadImpl {
 struct Object {
     uint8_t unknown000[0x18];
@@ -1426,7 +1426,7 @@ uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* sour
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_LoadImpl
 
-// @f4 0x140562780
+// @f4 0x140562780  shared/tesforms/character/BGSEntryPointFunction.cpp:862
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd {
 // src: modding community (NiRefObject: reference count at 0x08)
 struct BSAnimationGraphManager
@@ -1512,7 +1512,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBoo
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd
 
-// @f4 0x1405628a0
+// @f4 0x1405628a0  shared/tesforms/character/BGSEntryPointFunction.cpp:1001
 // The thread-local form type.  src: reasoned name (TLS offset 0x9c0)
 extern "C" __declspec(thread) int etMemContextS;
 
@@ -1534,7 +1534,7 @@ bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* apFile)
     return true;
 }
 
-// @f4 0x1405628f0
+// @f4 0x1405628f0  shared/tesforms/character/BGSEntryPointFunction.cpp:987
 namespace ns_BGSEntryPointFunctionDataActivateChoice_InitItem {
 // src: RTTI (BGSEntryPointFunctionDataActivateChoice, virtual slot 2) and the shared symbol map.
 class TESFile;
@@ -1581,7 +1581,7 @@ void BGSEntryPointFunctionDataActivateChoice::ResolveSpellItem(TESForm* apOwner)
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_InitItem
 
-// @f4 0x140562990
+// @f4 0x140562990  shared/tesforms/character/BGSEntryPointFunction.cpp:921
 namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl {
 class BSFile;
 class SpellItem;
@@ -1735,7 +1735,7 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_LoadImpl
 
-// @f4 0x140562b00
+// @f4 0x140562b00  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1756,7 +1756,7 @@ int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e*
     return 1;
 }
 
-// @f4 0x140562b30
+// @f4 0x140562b30  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1777,7 +1777,7 @@ int BGSEntryPointFunction_lambda_ba46875e_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140562b90
+// @f4 0x140562b90  shared/tesforms/character/BGSEntryPointFunction.cpp:108
 namespace ns_SendPerkEntryRun {
 struct NiRefObject {
     virtual void Slot0() throw();
@@ -1841,7 +1841,7 @@ void Holder::Run(TESObjectREFR* apTarget, TESObjectREFR* apPerkOwner)
 }
 }   // namespace ns_SendPerkEntryRun
 
-// @f4 0x140562c60
+// @f4 0x140562c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_5f4105ed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1857,7 +1857,7 @@ bool BGSEntryPointFunction_lambda_5f4105ed_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_5f4105ed_operator_call
 
-// @f4 0x140562ce0
+// @f4 0x140562ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_31e227a4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -1871,7 +1871,7 @@ bool BGSEntryPointFunction_lambda_31e227a4_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_31e227a4_operator_call
 
-// @f4 0x140562d60
+// @f4 0x140562d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1885,7 +1885,7 @@ bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_6ff00726_operator_call
 
-// @f4 0x140562df0
+// @f4 0x140562df0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1895,7 +1895,7 @@ bool BGSEntryPointFunction_lambda_751befac_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140562e10
+// @f4 0x140562e10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_751befac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1909,7 +1909,7 @@ bool BGSEntryPointFunction_lambda_751befac_helper_func_cdecl(void* const& aHandl
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_751befac_helper_func_cdecl
 
-// @f4 0x140562e40
+// @f4 0x140562e40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_515b1ebe_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1937,7 +1937,7 @@ bool BGSEntryPointFunction_lambda_515b1ebe_operator_call(void* unused, Record** 
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_515b1ebe_operator_call
 
-// @f4 0x140562e90
+// @f4 0x140562e90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1957,7 +1957,7 @@ bool BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_515b1ebe_helper_func_cdecl
 
-// @f4 0x140562f10
+// @f4 0x140562f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_bff78e62_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1985,7 +1985,7 @@ bool BGSEntryPointFunction_lambda_bff78e62_operator_call(void* unused, Record** 
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_bff78e62_operator_call
 
-// @f4 0x140562f60
+// @f4 0x140562f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2005,7 +2005,7 @@ bool BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSEntryPointFunction_lambda_bff78e62_helper_func_cdecl
 
-// @f4 0x1405630f0
+// @f4 0x1405630f0  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor, then drops the reference (deleting the result at zero).
@@ -2044,7 +2044,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor
 
-// @f4 0x1405631a0
+// @f4 0x1405631a0  shared/tesforms/character/BGSEntryPointFunction.h:473
 namespace ns_BGSEntryPointFunctionDataActivateChoice_ctor {
 // BGSLocalizedString::BGSLocalizedString  // src: PDB 1.10.155
 void BGSLocalizedString_ctor(void* string);
@@ -2085,7 +2085,7 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_ctor
 
-// @f4 0x140563270
+// @f4 0x140563270  shared/tesforms/character/BGSEntryPointFunction.h:438
 namespace ns_BGSEntryPointFunctionDataText_ctor {
 struct BGSEntryPointFunctionDataText;
 
@@ -2111,7 +2111,7 @@ BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointF
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_ctor
 
-// @f4 0x1405632e0
+// @f4 0x1405632e0  shared/tesforms/character/BGSEntryPointFunction.h:474
 namespace ns_BGSEntryPointFunctionDataActivateChoice_dtor {
 struct BGSLocalizedString
 {
@@ -2194,7 +2194,7 @@ void BGSEntryPointFunctionDataText_dtor(BGSEntryPointFunctionDataText* apThis)
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_dtor
 
-// @f4 0x140563400
+// @f4 0x140563400  shared/tesforms/character/BGSEntryPointFunction.cpp:844
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
 uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t arg2)
@@ -2473,7 +2473,7 @@ void* BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor(PolymorphicObject* 
 }
 }   // namespace ns_BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor
 
-// @f4 0x140563750
+// @f4 0x140563750  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -2515,7 +2515,7 @@ uint32_t BSTArray_Add_BGSEntryPointFunctionDataActivateChoice(SmallPointerArray*
 }
 }   // namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice
 
-// @f4 0x1405637d0
+// @f4 0x1405637d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -2546,7 +2546,7 @@ uint32_t PointerArray::BSTArray_AddUninitialized_BGSEntryPointFunctionDataActiva
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice
 
-// @f4 0x140563810
+// @f4 0x140563810  shared/tesforms/character/BGSEntryPointFunction.h:179
 namespace ns_BGSEntryPointFunctionData_CheckConvert {
 class BGSEntryPointFunctionData;
 
@@ -2556,7 +2556,7 @@ int BGSEntryPointFunctionData_CheckConvert(const BGSEntryPointFunctionData*)
 }
 }   // namespace ns_BGSEntryPointFunctionData_CheckConvert
 
-// @f4 0x140563820
+// @f4 0x140563820  shared/tesforms/character/BGSPerk.h:308
 struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -2568,7 +2568,7 @@ unsigned int BGSEntryPointPerkEntry::GetEntryPoint() {
     return Data_cEntryPoint;
 }
 
-// @f4 0x140563830
+// @f4 0x140563830  shared/tesforms/character/BGSEntryPointFunction.h:339
 namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList {
 class TESLevItem;
 struct BGSEntryPointFunctionDataLeveledList {
@@ -2584,7 +2584,7 @@ void* BGSEntryPointFunctionDataLeveledList::GetLeveledList() {
 }
 }   // namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList
 
-// @f4 0x140563840
+// @f4 0x140563840  shared/tesforms/character/BGSEntryPointFunction.h:487
 namespace ns_BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault {
 struct BGSEntryPointFunctionDataActivateChoice;
 
@@ -2602,7 +2602,7 @@ unsigned int BGSEntryPointFunctionDataActivateChoice::GetReplaceDefault()
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault
 
-// @f4 0x140563850
+// @f4 0x140563850  shared/tesforms/character/BGSEntryPointFunction.h:484
 namespace ns_BGSEntryPointFunctionDataActivateChoice_GetRunImmediately {
 struct BGSEntryPointFunctionDataActivateChoice
 {
@@ -2620,7 +2620,7 @@ unsigned int BGSEntryPointFunctionDataActivateChoice::GetRunImmediately() const
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_GetRunImmediately
 
-// @f4 0x140563860
+// @f4 0x140563860  shared/tesforms/character/BGSEntryPointFunction.h:294
 // src: RTTI .?AVBGSEntryPointFunctionDataAVAndValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataAVAndValue {
@@ -2634,7 +2634,7 @@ uint32_t BGSEntryPointFunctionDataAVAndValue::GetType()
     return 8;
 }
 
-// @f4 0x140563870
+// @f4 0x140563870  shared/tesforms/character/BGSEntryPointFunction.h:476
 // src: RTTI .?AVBGSEntryPointFunctionDataActivateChoice@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataActivateChoice {
@@ -2648,7 +2648,7 @@ uint32_t BGSEntryPointFunctionDataActivateChoice::GetType()
     return 4;
 }
 
-// @f4 0x140563880
+// @f4 0x140563880  shared/tesforms/character/BGSEntryPointFunction.h:408
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataBooleanGraphVariable@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2664,7 +2664,7 @@ uint32_t BGSEntryPointFunctionDataBooleanGraphVariable::GetType()
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_GetType
 
-// @f4 0x140563890
+// @f4 0x140563890  shared/tesforms/character/BGSEntryPointFunction.h:335
 // src: RTTI .?AVBGSEntryPointFunctionDataLeveledList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataLeveledList {
@@ -2678,7 +2678,7 @@ uint32_t BGSEntryPointFunctionDataLeveledList::GetType()
     return 3;
 }
 
-// @f4 0x1405638a0
+// @f4 0x1405638a0  shared/tesforms/character/BGSEntryPointFunction.h:226
 namespace ns_BGSEntryPointFunctionDataOneValue_GetType {
 // src: RTTI .?AVBGSEntryPointFunctionDataOneValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2694,7 +2694,7 @@ uint32_t BGSEntryPointFunctionDataOneValue::GetType()
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetType
 
-// @f4 0x1405638b0
+// @f4 0x1405638b0  shared/tesforms/character/BGSEntryPointFunction.h:372
 // src: RTTI .?AVBGSEntryPointFunctionDataSpellItem@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataSpellItem {
@@ -2708,7 +2708,7 @@ uint32_t BGSEntryPointFunctionDataSpellItem::GetType()
     return 5;
 }
 
-// @f4 0x1405638c0
+// @f4 0x1405638c0  shared/tesforms/character/BGSEntryPointFunction.h:440
 // src: RTTI .?AVBGSEntryPointFunctionDataText@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataText {
@@ -2722,7 +2722,7 @@ uint32_t BGSEntryPointFunctionDataText::GetType()
     return 7;
 }
 
-// @f4 0x1405638d0
+// @f4 0x1405638d0  shared/tesforms/character/BGSEntryPointFunction.h:258
 // src: RTTI .?AVBGSEntryPointFunctionDataTwoValue@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionDataTwoValue {
@@ -2736,13 +2736,13 @@ uint32_t BGSEntryPointFunctionDataTwoValue::GetType()
     return 2;
 }
 
-// @f4 0x1405638e0
+// @f4 0x1405638e0  shared/tesforms/character/BGSEntryPointFunction.h:262
 float BGSEntryPointFunctionDataTwoValue_GetValue1(float* param)
 {
 	return param[6];
 }
 
-// @f4 0x1405638f0
+// @f4 0x1405638f0  shared/tesforms/character/BGSEntryPointFunction.h:263
 struct C {
     long long unk00;
     long long unk08;
@@ -2759,7 +2759,7 @@ float BGSEntryPointFunctionDataTwoValue_GetValue2(C* self)
     return self->unk1c;
 }
 
-// @f4 0x140563900
+// @f4 0x140563900  shared/tesforms/character/BGSEntryPointFunction.h:228
 namespace ns_BGSEntryPointFunctionDataOneValue_GetValue {
 // Reads the float stored at offset 0x18 and returns it.
 struct BGSEntryPointFunctionDataOneValue
@@ -2782,7 +2782,7 @@ float BGSEntryPointFunctionDataOneValue::GetValue()
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetValue
 
-// @f4 0x140563910
+// @f4 0x140563910  shared/tesforms/character/BGSEntryPointFunction.h:168
 // src: RTTI .?AVBGSEntryPointFunctionData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSEntryPointFunctionData {
@@ -2796,7 +2796,7 @@ void BGSEntryPointFunctionData::InitItem()
 {
 }
 
-// @f4 0x140563920
+// @f4 0x140563920  shared/tesforms/character/BGSEntryPointFunction.h:296
 namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue {
 class ActorValueInfo;
 struct BGSEntryPointFunctionDataAVAndValue {
@@ -2812,7 +2812,7 @@ const ActorValueInfo* BGSEntryPointFunctionDataAVAndValue::QActorValue() {
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue
 
-// @f4 0x140563930
+// @f4 0x140563930  shared/tesforms/character/BGSEntryPointFunction.h:490
 namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell {
 class SpellItem;
 struct BGSEntryPointFunctionDataActivateChoice {
@@ -2829,7 +2829,7 @@ SpellItem* BGSEntryPointFunctionDataActivateChoice::QSpell() {
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell
 
-// @f4 0x140563940
+// @f4 0x140563940  shared/tesforms/character/BGSEntryPointFunction.h:376
 namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell {
 class SpellItem;
 struct BGSEntryPointFunctionDataSpellItem {
@@ -2845,7 +2845,7 @@ SpellItem* BGSEntryPointFunctionDataSpellItem::QSpell() {
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell
 
-// @f4 0x140563950
+// @f4 0x140563950  shared/tesforms/character/BGSEntryPointFunction.h:442
 namespace ns_BGSEntryPointFunctionDataText_QText {
 struct BGSEntryPointFunctionDataText;
 
@@ -2864,7 +2864,7 @@ void BGSEntryPointFunctionDataText::QText()
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_QText
 
-// @f4 0x140563960
+// @f4 0x140563960  shared/tesforms/character/BGSEntryPointFunction.h:297
 // Unknown class; BGSEntryPointFunctionDataAVAndValue_QValue returns the float stored at offset 0x20.  src: placeholder
 struct Unk
 {
@@ -2884,7 +2884,7 @@ float BGSEntryPointFunctionDataAVAndValue_QValue(Unk* object)
     return object->unk20;
 }
 
-// @f4 0x140563970
+// @f4 0x140563970  shared/tesforms/character/BGSEntryPointFunction.h:412
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable {
 struct BGSEntryPointFunctionDataBooleanGraphVariable {
     uint64_t unk00;
@@ -2899,7 +2899,7 @@ void* BGSEntryPointFunctionDataBooleanGraphVariable::QVariable() {
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable
 
-// @f4 0x140563980
+// @f4 0x140563980  shared/tesforms/character/BGSEntryPointFunction.h:299
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue {
 class ActorValueInfo;
 struct BGSEntryPointFunctionDataAVAndValue {
@@ -2915,7 +2915,7 @@ void BGSEntryPointFunctionDataAVAndValue::SetActorValue(ActorValueInfo* apValue)
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue
 
-// @f4 0x140563990
+// @f4 0x140563990  shared/tesforms/character/BGSEntryPointFunction.h:300
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue {
 // Object touched by this setter; only the field at offset 0x20 is known.
 class BGSPerk;
@@ -2938,7 +2938,7 @@ void BGSEntryPointFunctionDataAVAndValue::SetValue(float afValue)
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue
 
-// @f4 0x1429d3900
+// @f4 0x1429d3900  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction();
 int atexit_atonexit(void (*callback)());
@@ -2956,7 +2956,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnt
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction);
 }
 
-// @f4 0x1429d3930
+// @f4 0x1429d3930  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2965,7 +2965,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d3940
+// @f4 0x1429d3940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
@@ -2977,7 +2977,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPoint
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
-// @f4 0x1429d3950
+// @f4 0x1429d3950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
@@ -2989,7 +2989,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointF
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction
 
-// @f4 0x1429d3960
+// @f4 0x1429d3960  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction();
 void atexit_atonexit(void (*cleanup)());
@@ -3001,7 +3001,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction
 
-// @f4 0x1429d3970
+// @f4 0x1429d3970  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSEntryPointFunction {
 extern float DEG_1_BGSEntryPointFunction;
 extern float real_41700000;
@@ -3013,7 +3013,7 @@ void init_DEG_15_BGSEntryPointFunction()
 }
 }   // namespace ns_init_DEG_15_BGSEntryPointFunction
 
-// @f4 0x1429d3990
+// @f4 0x1429d3990  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSEntryPointFunction {
 extern float DEG_TO_RAD_BGSEntryPointFunction;
 extern float DEG_1_BGSEntryPointFunction;
@@ -3024,7 +3024,7 @@ void init_DEG_1_BGSEntryPointFunction()
 }
 }   // namespace ns_init_DEG_1_BGSEntryPointFunction
 
-// @f4 0x1429d39b0
+// @f4 0x1429d39b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSEntryPointFunction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3033,7 +3033,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPointFunction()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPointFunction, 0);
 }
 
-// @f4 0x1429d39c0
+// @f4 0x1429d39c0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSEntryPointFunction;
 extern float fBS2HkScaleSC_BGSEntryPointFunction;
 
@@ -3042,7 +3042,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSEntryPointFunction()
     fBS2HkScaleSC_BGSEntryPointFunction = 1.0f / fHk2BSScaleSC_BGSEntryPointFunction;
 }
 
-// @f4 0x1429d39e0
+// @f4 0x1429d39e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPointFunction {
 extern float DEG_15_BGSEntryPointFunction;
 extern float fMaxAngleToConsiderForwardC_BGSEntryPointFunction;
@@ -3053,7 +3053,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPointFunction()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPointFunction
 
-// @f4 0x1429d3a00
+// @f4 0x1429d3a00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPointFunction {
 extern float DEG_1_BGSEntryPointFunction;
 extern float fSmallAngleS_BGSEntryPointFunction;
@@ -3064,7 +3064,7 @@ void init_Movement_Constants_fSmallAngleS_BGSEntryPointFunction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPointFunction
 
-// @f4 0x1429d3a20
+// @f4 0x1429d3a20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPointFunction {
 extern float DEG_1_BGSEntryPointFunction;
 extern float fSmallAngleSpeedS_BGSEntryPointFunction;
@@ -3075,7 +3075,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPointFunction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPointFunction
 
-// @f4 0x1429d3a40
+// @f4 0x1429d3a40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPointFunction {
 extern float fBS2HkScaleSC_BGSEntryPointFunction;
 extern float vBS2HkScaleSC_BGSEntryPointFunction;
@@ -3090,7 +3090,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSEntryPointFunction()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPointFunction
 
-// @f4 0x1429d3a70
+// @f4 0x1429d3a70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEntryPointFunction {
 extern float fHk2BSScaleSC_BGSEntryPointFunction;
 extern float vHk2BSScaleSC_BGSEntryPointFunction;

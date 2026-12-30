@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkTask.h"
 
-// @f4 0x1418e6260
+// @f4 0x1418e6260  Havok/common/base/thread/task/hkTaskScheduler.cpp:252
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
   __forceinline hkLocalArray(int capacity) {

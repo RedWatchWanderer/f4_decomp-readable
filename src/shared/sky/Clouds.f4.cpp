@@ -25,7 +25,7 @@
 #include "types/BSEffectShaderData.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1406459c0
+// @f4 0x1406459c0  shared/sky/Clouds.cpp:41
 namespace ns_Clouds_ctor {
 
 
@@ -94,7 +94,7 @@ Clouds::Clouds()
 }
 }   // namespace ns_Clouds_ctor
 
-// @f4 0x140645b10
+// @f4 0x140645b10  shared/sky/Clouds.cpp:50
 namespace ns_Clouds_dtor {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
@@ -176,7 +176,7 @@ Clouds::~Clouds()
 }
 }   // namespace ns_Clouds_dtor
 
-// @f4 0x140646520
+// @f4 0x140646520  shared/sky/Clouds.cpp:253
 namespace ns_Clouds_RemoveTextures {
 class BSFixedString {
     const char* data;
@@ -229,7 +229,7 @@ void Clouds::RemoveTextures()
 }
 }   // namespace ns_Clouds_RemoveTextures
 
-// @f4 0x140646710
+// @f4 0x140646710  shared/sky/Clouds.cpp:268
 namespace ns_Clouds_SetBaseTexturesFromWeather {
 class NiTexture : public NiRefObject {};
 class NiNode;
@@ -428,7 +428,7 @@ void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
 }
 }   // namespace ns_Clouds_SetBaseTexturesFromWeather
 
-// @f4 0x1429da2a0
+// @f4 0x1429da2a0  shared/sky/Clouds.cpp:35
 namespace ns_init_fWeatherCloudSpeedMax {
 // src: PC_PDB_2019 0x1429da2a0: fWeatherCloudSpeedMax. One definition, two functions: its dynamic initializer 0x1429da2a0 and its atexit
 // destructor 0x142b70910.

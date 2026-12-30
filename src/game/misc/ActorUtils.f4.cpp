@@ -21,7 +21,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BGSEquipSlot.h"
 
-// @f4 0x140ca6040
+// @f4 0x140ca6040  game/misc/ActorUtils.cpp:465
 namespace ns_ActorUtils_CalculateDamageTypeResistances {
 class TESActorBase;
 extern TESClass* Actor_GetClass(Actor* self);
@@ -175,7 +175,7 @@ void CalculateDamageTypeResistances(Actor& arActor) {
 }
 }   // namespace ns_ActorUtils_CalculateDamageTypeResistances
 
-// @f4 0x140ca6250
+// @f4 0x140ca6250  game/misc/ActorUtils.cpp:678
 namespace ns_ActorUtils_ModifyEquippedItemActorValueProperties {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -280,7 +280,7 @@ void ActorUtils::ModifyEquippedItemActorValueProperties(Actor& arActor)
 }
 }   // namespace ns_ActorUtils_ModifyEquippedItemActorValueProperties
 
-// @f4 0x140ca6590
+// @f4 0x140ca6590  game/misc/ActorUtils.cpp:655
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorUtils_UnequipItems {
@@ -463,7 +463,7 @@ void ActorUtils::UnequipItems(Actor& arActor, const ActorValueInfo& arCondition)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140ca6ce0
+// @f4 0x140ca6ce0  game/misc/ActorUtils.cpp:837
 namespace ns_ActorUtils_InCanUseForCombatFurniture {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -634,7 +634,7 @@ bool ActorUtils::InCanUseForCombatFurniture(const Actor& arActor)
 }
 }   // namespace ns_ActorUtils_InCanUseForCombatFurniture
 
-// @f4 0x140ca6e10
+// @f4 0x140ca6e10  game/misc/ActorUtils.cpp:900
 namespace ns_ActorUtils_SnapIntoInteraction {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -994,7 +994,7 @@ bool ActorUtils::SnapIntoInteraction(Actor& arActor, TESObjectREFR& arTarget)
 }
 }   // namespace ns_ActorUtils_SnapIntoInteraction
 
-// @f4 0x140ca8b70
+// @f4 0x140ca8b70  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_ee49d3d5 {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1069,7 +1069,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_ee49d3d5
 
-// @f4 0x140ca9670
+// @f4 0x140ca9670  game/misc/ActorUtils.cpp:392
 namespace ns_ResistanceCollection_ctor {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

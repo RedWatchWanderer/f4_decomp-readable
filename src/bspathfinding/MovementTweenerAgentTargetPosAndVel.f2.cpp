@@ -12,7 +12,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x14254f960
+// @f4 0x14254f960  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:180
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

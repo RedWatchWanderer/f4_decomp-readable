@@ -10,7 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x140ba0380
+// @f4 0x140ba0380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyWorkshopMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -23,7 +23,7 @@ bool PipboyWorkshopMenu_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_3917b636_operator_call
 
-// @f4 0x140ba03d0
+// @f4 0x140ba03d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyWorkshopMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -50,7 +50,7 @@ bool PipboyWorkshopMenu_lambda_4b841932_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_4b841932_operator_call
 
-// @f4 0x140ba0420
+// @f4 0x140ba0420  game/interface/menus/PipboyWorkshopMenu.cpp:16
 // Base constructor of the object.
 void PipboySubMenu_ctor(ConstructedObject* object);
 
@@ -64,7 +64,7 @@ ConstructedObject* PipboyWorkshopMenu_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x140ba0450
+// @f4 0x140ba0450  game/interface/menus/PipboyWorkshopMenu.cpp:22
 namespace ns_PipboyWorkshopMenu_UpdateData {
 struct ObjectInterface {
     uint64_t unk00;
@@ -140,7 +140,7 @@ void PipboyWorkshopMenu_UpdateData(PipboyWorkshopMenu* closure)
 }
 }   // namespace ns_PipboyWorkshopMenu_UpdateData
 
-// @f4 0x140ba0e40
+// @f4 0x140ba0e40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyWorkshopMenu_lambda_1dfd3c97_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -153,7 +153,7 @@ bool PipboyWorkshopMenu_lambda_1dfd3c97_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_1dfd3c97_operator_call
 
-// @f4 0x140ba0ec0
+// @f4 0x140ba0ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyWorkshopMenu_lambda_d882f014_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -166,7 +166,7 @@ bool PipboyWorkshopMenu_lambda_d882f014_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_d882f014_operator_call
 
-// @f4 0x140ba0f50
+// @f4 0x140ba0f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyWorkshopMenu_lambda_75a74415_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -179,7 +179,7 @@ bool PipboyWorkshopMenu_lambda_75a74415_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_75a74415_operator_call
 
-// @f4 0x140ba0f70
+// @f4 0x140ba0f70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyWorkshopMenu_lambda_75a74415_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -195,7 +195,7 @@ bool PipboyWorkshopMenu_lambda_75a74415_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_75a74415_helper_func_cdecl
 
-// @f4 0x140ba0fc0
+// @f4 0x140ba0fc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -222,7 +222,7 @@ bool PipboyWorkshopMenu_lambda_551ad6aa_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_operator_call
 
-// @f4 0x140ba1010
+// @f4 0x140ba1010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -242,7 +242,7 @@ bool PipboyWorkshopMenu_lambda_551ad6aa_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_helper_func_cdecl
 
-// @f4 0x140ba1070
+// @f4 0x140ba1070  game/interface/PipboyWorkshopData.h:95
 namespace ns_PipboyWorkshopData_ForEachWorkshopEntry_lambda_8ab4c576 {
 // Hands every item of the owner's list (+0xa8: items at +0x18, count read by ReadValue28) to PipboyWorkshopMenu_lambda_8ab4c576_operator_call with
 // the given target; the count is re-read each step. Real names unknown.
@@ -317,7 +317,7 @@ void* ScalarDeletingDestructor(PipboyWorkshopMenu* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x142a899d0
+// @f4 0x142a899d0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu();
 int atexit_atonexit(void (*callback)());
@@ -335,7 +335,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu);
 }
 
-// @f4 0x142a89a00
+// @f4 0x142a89a00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -344,7 +344,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a89a10
+// @f4 0x142a89a10  bsresource/BSResourceEntryDB.h:534
 union TransformPair
 {
     uint64_t packed;
@@ -379,7 +379,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_PipboyWorkshopMenu()
     transform.zRow.xy.packed = 0;
 }
 
-// @f4 0x142a89a60
+// @f4 0x142a89a60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorkshopMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorkshopMenu();
@@ -390,7 +390,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorksho
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorkshopMenu
 
-// @f4 0x142a89a70
+// @f4 0x142a89a70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu();
@@ -401,7 +401,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshop
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu
 
-// @f4 0x142a89a80
+// @f4 0x142a89a80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu();
@@ -412,7 +412,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu
 
-// @f4 0x142a89a90
+// @f4 0x142a89a90  game/interface/menus/PipboyWorkshopMenu.cpp:12
 namespace ns_init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC;
@@ -428,7 +428,7 @@ int init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC
 
-// @f4 0x142a89ac0
+// @f4 0x142a89ac0  game/interface/menus/PipboyWorkshopMenu.cpp:11
 namespace ns_init_PipboyWorkshopMenu_ScaleformRaiderKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformRaiderKeySC;
@@ -444,7 +444,7 @@ int init_PipboyWorkshopMenu_ScaleformRaiderKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformRaiderKeySC
 
-// @f4 0x142a89af0
+// @f4 0x142a89af0  game/interface/menus/PipboyWorkshopMenu.cpp:10
 namespace ns_init_PipboyWorkshopMenu_ScaleformRatingKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformRatingKeySC;
@@ -460,7 +460,7 @@ int init_PipboyWorkshopMenu_ScaleformRatingKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformRatingKeySC
 
-// @f4 0x142a89b20
+// @f4 0x142a89b20  game/interface/menus/PipboyWorkshopMenu.cpp:6
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformRootObjKeySC;
 void BSFixedStringCS_ctor_char(BSFixedString* string, const char* text);
@@ -474,7 +474,7 @@ int init_PipboyWorkshopMenu_ScaleformRootObjKeySC()
     return atexit_atonexit(atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC);
 }
 
-// @f4 0x142a89b50
+// @f4 0x142a89b50  game/interface/menus/PipboyWorkshopMenu.cpp:9
 namespace ns_init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC;
@@ -490,7 +490,7 @@ int init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC
 
-// @f4 0x142a89b80
+// @f4 0x142a89b80  game/interface/menus/PipboyWorkshopMenu.cpp:7
 namespace ns_init_PipboyWorkshopMenu_ScaleformTextKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformTextKeySC;
@@ -506,7 +506,7 @@ int init_PipboyWorkshopMenu_ScaleformTextKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformTextKeySC
 
-// @f4 0x142a89bb0
+// @f4 0x142a89bb0  game/interface/menus/PipboyWorkshopMenu.cpp:8
 namespace ns_init_PipboyWorkshopMenu_ScaleformValueKeySC {
 struct BSFixedString;
 extern BSFixedString PipboyWorkshopMenu_ScaleformValueKeySC;
@@ -522,7 +522,7 @@ int init_PipboyWorkshopMenu_ScaleformValueKeySC()
 }
 }   // namespace ns_init_PipboyWorkshopMenu_ScaleformValueKeySC
 
-// @f4 0x142a89be0
+// @f4 0x142a89be0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyWorkshopMenu {
 extern float DEG_1_PipboyWorkshopMenu;
 extern float DEG_15_PipboyWorkshopMenu;
@@ -534,7 +534,7 @@ void init_DEG_15_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_DEG_15_PipboyWorkshopMenu
 
-// @f4 0x142a89c00
+// @f4 0x142a89c00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PipboyWorkshopMenu {
 extern float DEG_TO_RAD_PipboyWorkshopMenu;
 extern float DEG_1_PipboyWorkshopMenu;
@@ -545,7 +545,7 @@ void init_DEG_1_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_DEG_1_PipboyWorkshopMenu
 
-// @f4 0x142a89c20
+// @f4 0x142a89c20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PipboyWorkshopMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -554,7 +554,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyWorkshopMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyWorkshopMenu, 0);
 }
 
-// @f4 0x142a89c30
+// @f4 0x142a89c30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopMenu {
 extern float fHk2BSScaleSC_PipboyWorkshopMenu;
 extern float fBS2HkScaleSC_PipboyWorkshopMenu;
@@ -566,7 +566,7 @@ void init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyWorkshopMenu
 
-// @f4 0x142a89c50
+// @f4 0x142a89c50  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PipboyWorkshopMenu;
 extern float fMaxAngleToConsiderForwardC_PipboyWorkshopMenu;
 
@@ -575,7 +575,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyWorkshopMenu()
     fMaxAngleToConsiderForwardC_PipboyWorkshopMenu = DEG_15_PipboyWorkshopMenu;
 }
 
-// @f4 0x142a89c70
+// @f4 0x142a89c70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PipboyWorkshopMenu {
 extern float DEG_1_PipboyWorkshopMenu;
 extern float fSmallAngleS_PipboyWorkshopMenu;
@@ -586,7 +586,7 @@ void init_Movement_Constants_fSmallAngleS_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyWorkshopMenu
 
-// @f4 0x142a89c90
+// @f4 0x142a89c90  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyWorkshopMenu {
 extern float DEG_1_PipboyWorkshopMenu;
 extern float fSmallAngleSpeedS_PipboyWorkshopMenu;
@@ -597,7 +597,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyWorkshopMenu
 
-// @f4 0x142a89cb0
+// @f4 0x142a89cb0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyWorkshopMenu {
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC'' // src: PDB 1.10.155
 
@@ -615,7 +615,7 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyWorkshopMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyWorkshopMenu
 
-// @f4 0x142a89ce0
+// @f4 0x142a89ce0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyWorkshopMenu {
 extern float fHk2BSScaleSC_PipboyWorkshopMenu;
 extern float vHk2BSScaleSC_PipboyWorkshopMenu;

@@ -25,7 +25,7 @@
 #include "types/BSIOStreamTraits.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141cc2e90
+// @f4 0x141cc2e90  bsmain/BSMultiStreamInstanceTriShape.cpp:34
 namespace ns_BSMultiStreamInstanceTriShape_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -85,7 +85,7 @@ NiObject* BSMultiStreamInstanceTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_CreateClone
 
-// @f4 0x141cc3050
+// @f4 0x141cc3050  bsmain/BSMultiStreamInstanceTriShape.cpp:101
 namespace ns_BSMultiStreamInstanceTriShape_ctor_BSTriShape {
 extern "C" {
 extern const unsigned int BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256, BSTScatterTableKernel_deadbeef_NiObject_bool_256;
@@ -225,7 +225,7 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape(BSTriShape* apTriSh
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor_BSTriShape
 
-// @f4 0x141cc31d0
+// @f4 0x141cc31d0  bsmain/BSMultiStreamInstanceTriShape.cpp:120
 namespace ns_BSMultiStreamInstanceTriShape_ctor_uint64 {
 // src: PC_PDB_2019 0x141cc31d0
 void BSTArrayHeapAllocator_ctor(void* allocator); // BSTArrayHeapAllocator::BSTArrayHeapAllocator
@@ -296,7 +296,7 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape(void* apRendererDat
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor_uint64
 
-// @f4 0x141cc3270
+// @f4 0x141cc3270  bsmain/BSMultiStreamInstanceTriShape.cpp:166
 namespace ns_BSMultiStreamInstanceTriShape_dtor {
 // Stand-ins for engine types whose full definitions live in other units.
 // src: PC_PDB_2019 0x141cc3270
@@ -382,7 +382,7 @@ BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_dtor
 
-// @f4 0x141cc3670
+// @f4 0x141cc3670  bsmain/BSMultiStreamInstanceTriShape.cpp:390
 namespace ns_BSMultiStreamInstanceTriShape_AddGroup_GroupHeader {
 class BSNonReentrantSpinLock {
 public:
@@ -534,7 +534,7 @@ unsigned int BSMultiStreamInstanceTriShape::AddGroup(const GroupHeader& arGroupH
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddGroup_GroupHeader
 
-// @f4 0x141cc3bc0
+// @f4 0x141cc3bc0  bsmain/BSMultiStreamInstanceTriShape.cpp:296
 namespace ns_BSMultiStreamInstanceTriShape_AddGroup_BSIStream {
 class BSNonReentrantSpinLock {
 public:
@@ -693,7 +693,7 @@ unsigned int BSMultiStreamInstanceTriShape::AddGroup(BSIStream* apIStream)
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddGroup_BSIStream
 
-// @f4 0x141cc3d80
+// @f4 0x141cc3d80  bsmain/BSMultiStreamInstanceTriShape.cpp:448
 namespace ns_BSMultiStreamInstanceTriShape_AddGroupQueued_GroupHeader {
 class BSNonReentrantSpinLock {
 public:
@@ -839,7 +839,7 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(const GroupHeader& arGroupHea
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddGroupQueued_GroupHeader
 
-// @f4 0x141cc3f00
+// @f4 0x141cc3f00  bsmain/BSMultiStreamInstanceTriShape.cpp:474
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSMultiStreamInstanceTriShape_AddGroupQueued_float {
@@ -1065,7 +1065,7 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cc4270
+// @f4 0x141cc4270  bsmain/BSMultiStreamInstanceTriShape.cpp:421
 namespace ns_BSMultiStreamInstanceTriShape_AddGroupQueued_BSIStream {
 class BSNonReentrantSpinLock {
 public:
@@ -1218,7 +1218,7 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(BSIStream* apIStream, BSTArra
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_AddGroupQueued_BSIStream
 
-// @f4 0x141cc4d30
+// @f4 0x141cc4d30  bsmain/BSMultiStreamInstanceTriShape.cpp:276
 namespace ns_BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray {
 class BSNonReentrantSpinLock {
 public:
@@ -1330,7 +1330,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue(BSTArray<unsigned
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_RemoveFromGroupAttachQueue_BSTArray
 
-// @f4 0x141cc51d0
+// @f4 0x141cc51d0  bsmain/BSMultiStreamInstanceTriShape.cpp:68
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_BSIStream {
 class BSMultiBoundShape : public NiObject {
 public:

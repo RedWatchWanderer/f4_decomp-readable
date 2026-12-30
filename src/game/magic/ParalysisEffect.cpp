@@ -19,7 +19,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c78f40
+// @f4 0x140c78f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ParalysisEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -32,7 +32,7 @@ bool ParalysisEffect_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ParalysisEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c78f90
+// @f4 0x140c78f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -52,7 +52,7 @@ bool ParalysisEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ParalysisEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c78fe0
+// @f4 0x140c78fe0  game/magic/ParalysisEffect.cpp:62
 namespace ns_ParalysisEffect_ctor {
 extern const char ParalysisEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
@@ -65,7 +65,7 @@ DispatchObject* ParalysisEffect_ctor(DispatchObject* self)
 }
 }   // namespace ns_ParalysisEffect_ctor
 
-// @f4 0x140c79010
+// @f4 0x140c79010  game/magic/ParalysisEffect.cpp:116
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -103,7 +103,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c790d0
+// @f4 0x140c790d0  game/magic/ParalysisEffect.cpp:68
 namespace ns_ParalysisEffect_Start {
 
 // src: RTTI (.?AVActor@@); slot 192 is a state test, slot 97 takes a value
@@ -325,7 +325,7 @@ void ParalysisEffect_Start(ParalysisEffect* effect)
 }
 }   // namespace ns_ParalysisEffect_Start
 
-// @f4 0x140c79140
+// @f4 0x140c79140  game/magic/ParalysisEffect.cpp:85
 namespace ns_ParalysisEffect_Update {
 
 struct Actor {
@@ -544,7 +544,7 @@ void ParalysisEffect_Update(ParalysisEffect *node)
 }
 }   // namespace ns_ParalysisEffect_Update
 
-// @f4 0x140c79190
+// @f4 0x140c79190  game/magic/ParalysisEffect.cpp:95
 namespace ns_ParalysisEffect_Finish {
 struct bhkCharacterController
 {
@@ -587,7 +587,7 @@ void ParalysisEffect::ParalysisEffect_Finish()
 }
 }   // namespace ns_ParalysisEffect_Finish
 
-// @f4 0x140c791f0
+// @f4 0x140c791f0  game/ai/AIProcess.h:1380
 namespace ns_ParalysisEffect_lambda_7a4f3a0f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -600,7 +600,7 @@ int ParalysisEffect_lambda_7a4f3a0f_operator_call(Target** slot)
 }
 }   // namespace ns_ParalysisEffect_lambda_7a4f3a0f_operator_call
 
-// @f4 0x140c79220
+// @f4 0x140c79220  game/ai/AIProcess.h:1395
 namespace ns_ParalysisEffect_lambda_555e120d_operator_call {
 struct ScrapArray;
 struct ScrapRecord;
@@ -618,7 +618,7 @@ uint32_t ParalysisEffect_lambda_555e120d_operator_call(const AppendVisitor* visi
 }
 }   // namespace ns_ParalysisEffect_lambda_555e120d_operator_call
 
-// @f4 0x140c79240
+// @f4 0x140c79240  game/magic/ParalysisEffect.cpp:38
 namespace ns_CheckTarget {
 class Actor;
 class MagicTarget {public:Actor* GetTargetAsActor();};
@@ -654,7 +654,7 @@ bool CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
 }
 }   // namespace ns_CheckTarget
 
-// @f4 0x140c792e0
+// @f4 0x140c792e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ParalysisEffect_lambda_8aefb812_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -667,7 +667,7 @@ bool ParalysisEffect_lambda_8aefb812_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ParalysisEffect_lambda_8aefb812_operator_call
 
-// @f4 0x140c79360
+// @f4 0x140c79360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ParalysisEffect_lambda_ba50722b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -680,7 +680,7 @@ bool ParalysisEffect_lambda_ba50722b_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ParalysisEffect_lambda_ba50722b_operator_call
 
-// @f4 0x140c793e0
+// @f4 0x140c793e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ParalysisEffect_lambda_12861291_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -693,7 +693,7 @@ bool ParalysisEffect_lambda_12861291_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ParalysisEffect_lambda_12861291_operator_call
 
-// @f4 0x140c79470
+// @f4 0x140c79470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_325ba77e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -713,7 +713,7 @@ bool ParalysisEffect_lambda_325ba77e_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ParalysisEffect_lambda_325ba77e_operator_call
 
-// @f4 0x140c794c0
+// @f4 0x140c794c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_325ba77e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -733,7 +733,7 @@ bool ParalysisEffect_lambda_325ba77e_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ParalysisEffect_lambda_325ba77e_helper_func_cdecl
 
-// @f4 0x140c79540
+// @f4 0x140c79540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_38f5016f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -746,7 +746,7 @@ bool ParalysisEffect_lambda_38f5016f_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ParalysisEffect_lambda_38f5016f_operator_call
 
-// @f4 0x140c79560
+// @f4 0x140c79560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_38f5016f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -762,7 +762,7 @@ bool ParalysisEffect_lambda_38f5016f_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ParalysisEffect_lambda_38f5016f_helper_func_cdecl
 
-// @f4 0x140c79590
+// @f4 0x140c79590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_14721343_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -782,7 +782,7 @@ bool ParalysisEffect_lambda_14721343_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ParalysisEffect_lambda_14721343_operator_call
 
-// @f4 0x140c795e0
+// @f4 0x140c795e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ParalysisEffect_lambda_14721343_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -802,7 +802,7 @@ bool ParalysisEffect_lambda_14721343_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ParalysisEffect_lambda_14721343_helper_func_cdecl
 
-// @f4 0x140c79680
+// @f4 0x140c79680  game/ai/AIProcess.h:1441
 namespace ns_ParalysisEffect_lambda_f06f2f05_operator_call {
 struct Target;
 
@@ -823,7 +823,7 @@ int ParalysisEffect_lambda_f06f2f05_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_ParalysisEffect_lambda_f06f2f05_operator_call
 
-// @f4 0x140c796c0
+// @f4 0x140c796c0  game/ai/AIProcess.h:1453
 namespace ns_ParalysisEffect_lambda_f3c635ff_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -835,7 +835,7 @@ int ParalysisEffect_lambda_f3c635ff_operator_call(void* apArg1)
 }
 }   // namespace ns_ParalysisEffect_lambda_f3c635ff_operator_call
 
-// @f4 0x140c79700
+// @f4 0x140c79700  game/ai/AIProcess.h:1441
 namespace ns_ParalysisEffect_lambda_846d2b4c_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -885,7 +885,7 @@ void* ScalarDeletingDestructor(ParalysisEffect* object, unsigned int flags)
 }
 }   // namespace ns_ParalysisEffect_scalar_deleting_dtor
 
-// @f4 0x142a977e0
+// @f4 0x142a977e0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect();
 int atexit_atonexit(void (*callback)());
@@ -903,7 +903,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Paraly
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect);
 }
 
-// @f4 0x142a97810
+// @f4 0x142a97810  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -912,7 +912,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97820
+// @f4 0x142a97820  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -924,7 +924,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ParalysisEffect
 
-// @f4 0x142a97830
+// @f4 0x142a97830  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -936,7 +936,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ParalysisEffect
 
-// @f4 0x142a97840
+// @f4 0x142a97840  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -948,7 +948,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ParalysisEffect
 
-// @f4 0x142a97850
+// @f4 0x142a97850  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -960,7 +960,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ParalysisEffect
 
-// @f4 0x142a97860
+// @f4 0x142a97860  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ParalysisEffect {
 extern float DEG_1_ParalysisEffect;
 extern float real_41700000;
@@ -972,7 +972,7 @@ void init_DEG_15_ParalysisEffect()
 }
 }   // namespace ns_init_DEG_15_ParalysisEffect
 
-// @f4 0x142a97880
+// @f4 0x142a97880  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ParalysisEffect {
 extern float DEG_TO_RAD_ParalysisEffect;
 extern float DEG_1_ParalysisEffect;
@@ -983,7 +983,7 @@ void init_DEG_1_ParalysisEffect()
 }
 }   // namespace ns_init_DEG_1_ParalysisEffect
 
-// @f4 0x142a978a0
+// @f4 0x142a978a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ParalysisEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -992,7 +992,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ParalysisEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ParalysisEffect, 0);
 }
 
-// @f4 0x142a978b0
+// @f4 0x142a978b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ParalysisEffect {
 extern float fHk2BSScaleSC_ParalysisEffect;
 extern float fBS2HkScaleSC_ParalysisEffect;
@@ -1004,7 +1004,7 @@ float init_bhkConvert_fBS2HkScaleSC_ParalysisEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ParalysisEffect
 
-// @f4 0x142a978d0
+// @f4 0x142a978d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ParalysisEffect {
 extern float DEG_15_ParalysisEffect;
 extern float fMaxAngleToConsiderForwardC_ParalysisEffect;
@@ -1015,7 +1015,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ParalysisEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ParalysisEffect
 
-// @f4 0x142a978f0
+// @f4 0x142a978f0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ParalysisEffect {
 extern float DEG_15_ParalysisEffect;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ParalysisEffect;
@@ -1026,7 +1026,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ParalysisEffect
 
-// @f4 0x142a97910
+// @f4 0x142a97910  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ParalysisEffect {
 extern float DEG_1_ParalysisEffect;
 extern float fSmallAngleS_ParalysisEffect;
@@ -1037,7 +1037,7 @@ void init_Movement_Constants_fSmallAngleS_ParalysisEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ParalysisEffect
 
-// @f4 0x142a97930
+// @f4 0x142a97930  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ParalysisEffect {
 extern float DEG_1_ParalysisEffect;
 extern float fSmallAngleSpeedS_ParalysisEffect;
@@ -1048,7 +1048,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ParalysisEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ParalysisEffect
 
-// @f4 0x142a97950
+// @f4 0x142a97950  game/magic/ParalysisEffect.cpp:54
 namespace ns_init_paralyzeRegistrar {
 extern unsigned char paralyzeRegistrar[];
 
@@ -1062,7 +1062,7 @@ void init_paralyzeRegistrar()
 }
 }   // namespace ns_init_paralyzeRegistrar
 
-// @f4 0x142a97980
+// @f4 0x142a97980  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ParalysisEffect {
 extern float fBS2HkScaleSC_ParalysisEffect;
 extern float vBS2HkScaleSC_ParalysisEffect;
@@ -1077,7 +1077,7 @@ void init_bhkConvert_vBS2HkScaleSC_ParalysisEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ParalysisEffect
 
-// @f4 0x142a979b0
+// @f4 0x142a979b0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_ParalysisEffect;
 extern float vHk2BSScaleSC_ParalysisEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ParalysisEffect;

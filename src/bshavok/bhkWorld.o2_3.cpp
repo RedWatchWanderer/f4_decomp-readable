@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141d75ac0
+// @f4 0x141d75ac0  bshavok/bhkWorld.cpp:482
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);

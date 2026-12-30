@@ -46,7 +46,7 @@
 #include "types/BSIReverbType.h"
 #include "types/BSInputEventReceiver.h"
 
-// @f4 0x140c8be90
+// @f4 0x140c8be90  game/audio/TESAudio.cpp:929
 namespace ns_TESAudio_InitSDM {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
 struct Events{void BSTEventSource_BGSActorCellEvent_RegisterSink(void*);};extern Events* pPlayerEventSource;extern char CellSpaceListener[];
@@ -76,7 +76,7 @@ SettingHandlerMap_InstallSettingHandler(TESAudio_DuckingMgmt_fNonDialogVoiceDuck
 TESAudio_DuckingMgmt_DialogueAttenSettings.TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();TESAudio_DuckingMgmt_InterestingAttenSettings.TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();TESAudio_DuckingMgmt_HolotapeAttenSettings.TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();TESAudio_DuckingMgmt_HighlightAttenSettings.TESAudio_DuckingMgmt_DuckingAttenSettings_InstallSettingHandlers();}
 }   // namespace ns_TESAudio_InitSDM
 
-// @f4 0x140c8c030
+// @f4 0x140c8c030  game/audio/TESAudio.cpp:950
 namespace ns_TESAudio_KillSDM {
 extern __declspec(thread) int etMemContextS;  // thread-local allocation tag  // src: PDB 1.10.155
 
@@ -193,7 +193,7 @@ void KillSDM()
 }
 }   // namespace ns_TESAudio_KillSDM
 
-// @f4 0x140c8c3b0
+// @f4 0x140c8c3b0  game/audio/TESAudio.cpp:2238
 namespace ns_TESAudio_UpdateVoiceCategories {
 class TESObjectREFR {
 public:
@@ -320,7 +320,7 @@ void UpdateVoiceCategories() {
 }
 }   // namespace ns_TESAudio_UpdateVoiceCategories
 
-// @f4 0x140c8c6b0
+// @f4 0x140c8c6b0  game/audio/TESAudio.cpp:1120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -797,7 +797,7 @@ void TESAudio::UpdateRegionSounds() {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140c8dcc0
+// @f4 0x140c8dcc0  game/audio/TESAudio.cpp:1874
 namespace ns_TESAudio_RemoveCategorySnapshot {
 class BGSSoundCategorySnapshot;
 
@@ -847,7 +847,7 @@ namespace TESAudio {
 }
 }   // namespace ns_TESAudio_RemoveCategorySnapshot
 
-// @f4 0x140c8ed70
+// @f4 0x140c8ed70  game/audio/TESAudio.cpp:984
 namespace ns_TESAudio_PauseUnpauseAllAudio {
 
 class BSSoundCategoryHandle
@@ -917,7 +917,7 @@ void TESAudio::PauseUnpauseAllAudio(bool abPause, unsigned int aFadeMS)
 }
 }   // namespace ns_TESAudio_PauseUnpauseAllAudio
 
-// @f4 0x140c8f5b0
+// @f4 0x140c8f5b0  game/audio/TESAudio.cpp:615
 namespace ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent {
 // src: PC_PDB_2019 0x140c8f5b0 (function name, parameters aEvt and __formal)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and template argument names, the layouts of
@@ -1284,7 +1284,7 @@ namespace
 }
 }   // namespace ns_MenuModeHandler_MenuModeCounterListener_ProcessEvent
 
-// @f4 0x140c8f7f0
+// @f4 0x140c8f7f0  game/audio/TESAudio.cpp:497
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1817,7 +1817,7 @@ namespace
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c90be0
+// @f4 0x140c90be0  game/audio/TESAudio.cpp:1274
 namespace ns_RegisterAcousticChildMarker {
 // src: PC_PDB_2019 0x140c90be0
 
@@ -2163,7 +2163,7 @@ void RegisterAcousticChildMarker(BSPointerHandle<TESObjectREFR> aSpaceRef, BSPoi
 }  // namespace
 }   // namespace ns_RegisterAcousticChildMarker
 
-// @f4 0x140c90e40
+// @f4 0x140c90e40  game/audio/TESAudio.cpp:1292
 namespace ns_UnregisterAcousticChildMarker {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
@@ -2359,7 +2359,7 @@ namespace
 }
 }   // namespace ns_UnregisterAcousticChildMarker
 
-// @f4 0x140c90ff0
+// @f4 0x140c90ff0  game/audio/TESAudio.cpp:1309
 namespace ns_UpdateAcousticChildMarkers {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
@@ -2524,7 +2524,7 @@ namespace
 }
 }   // namespace ns_UpdateAcousticChildMarkers
 
-// @f4 0x140c93c50
+// @f4 0x140c93c50  bscore/BSTArray.h:700
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ea1aad2f {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -2602,7 +2602,7 @@ BSContainer::ForEachResult BSTArray<BSFixedString, BSScrapArrayAllocator>::ForEa
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ForEach_lambda_ea1aad2f
 
-// @f4 0x140c99490
+// @f4 0x140c99490  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5856d309_operator_call {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -2750,7 +2750,7 @@ BSContainer::ForEachResult Unknown_Shim::BSTSetBase_SetForEachConstShimFunctor_l
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5856d309_operator_call
 
-// @f4 0x140c9bed0
+// @f4 0x140c9bed0  game/audio/TESAudio.cpp:2414
 namespace ns_TESAudio_DuckingMgmt_InstancedIni_HandleINIChange {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -2827,7 +2827,7 @@ void TESAudio::DuckingMgmt::InstancedIni::HandleINIChange(const Setting& arSetti
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_HandleINIChange
 
-// @f4 0x140c9cb80
+// @f4 0x140c9cb80  game/audio/TESAudio.cpp:868
 namespace ns_TESAudioInitialLoadListener_ProcessEvent {
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
@@ -3035,7 +3035,7 @@ namespace
 }
 }   // namespace ns_TESAudioInitialLoadListener_ProcessEvent
 
-// @f4 0x140c9d3b0
+// @f4 0x140c9d3b0  game/audio/TESAudio.cpp:2406
 namespace ns_TESAudio_DuckingMgmt_InstancedIni_RegisterII {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);

@@ -25,7 +25,7 @@
 #include "types/BSCuller.h"
 #include "types/NiAccumulator.h"
 
-// @f4 0x141cce200
+// @f4 0x141cce200  bsmain/BSCullingProcess.cpp:1794
 namespace ns_BSCullingProcess_Process_NiCamera {
 class NiCullingProcess;
 class NiVisibleArray;
@@ -155,7 +155,7 @@ void BSCullingProcess::Process(const NiCamera* apCamera, NiAVObject* apScene, Ni
 }
 }   // namespace ns_BSCullingProcess_Process_NiCamera
 
-// @f4 0x141cce5c0
+// @f4 0x141cce5c0  bsmain/BSCullingProcess.cpp:2019
 namespace ns_BSCullingProcess_AddShared {
 // BSCullingProcess::AddShared (0x141cce5c0): marks an object as shared between rooms; true if it was not marked yet.
 
@@ -457,7 +457,7 @@ bool BSCullingProcess::AddShared(NiAVObject* apObject)
 }
 }   // namespace ns_BSCullingProcess_AddShared
 
-// @f4 0x141cd1d80
+// @f4 0x141cd1d80  bsmain/BSCullingProcess.cpp:902
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

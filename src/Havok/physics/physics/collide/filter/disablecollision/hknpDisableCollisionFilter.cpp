@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141f92890
+// @f4 0x141f92890  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:18
 namespace ns_hknpDisableCollisionFilter_ctor {
 struct hknpDisableCollisionFilter;
 
@@ -32,7 +32,7 @@ hknpDisableCollisionFilter* hknpDisableCollisionFilter_ctor(hknpDisableCollision
 }
 }   // namespace ns_hknpDisableCollisionFilter_ctor
 
-// @f4 0x141f928b0
+// @f4 0x141f928b0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:30
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -43,35 +43,35 @@ int BGSActionData::hknpDisableCollisionFilter_filterBodyPairs() {
     return 0;
 }
 
-// @f4 0x141f928c0
+// @f4 0x141f928c0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:39
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_uchar()
 {
     return false;
 }
 
-// @f4 0x141f928d0
+// @f4 0x141f928d0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:49
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId()
 {
     return false;
 }
 
-// @f4 0x141f928e0
+// @f4 0x141f928e0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:59
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData()
 {
     return false;
 }
 
-// @f4 0x141f928f0
+// @f4 0x141f928f0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:70
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_bool()
 {
     return false;
 }
 
-// @f4 0x141f92900
+// @f4 0x141f92900  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:23
 namespace ns_hknpDisableCollisionFilter_getInstancePtr {
 class hknpDisableCollisionFilter;
 extern unsigned char hknpDisableCollisionFilter_g_instance[];
@@ -82,7 +82,7 @@ void* hknpDisableCollisionFilter_getInstancePtr()
 }
 }   // namespace ns_hknpDisableCollisionFilter_getInstancePtr
 
-// @f4 0x142b14e50
+// @f4 0x142b14e50  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:13
 struct GlobalObject;
 extern GlobalObject hknpDisableCollisionFilter_g_instance;
 void hknpDisableCollisionFilter_ctor(GlobalObject* object);

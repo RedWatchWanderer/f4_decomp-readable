@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1418b8c20
+// @f4 0x1418b8c20  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:110
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -19,7 +19,7 @@ void finishLoadedObjecthkaAnimationBinding(uint64_t p)
     }
 }
 
-// @f4 0x1418b8c50
+// @f4 0x1418b8c50  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkaAnimationBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkaAnimationBinding(hkaAnimationBinding* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationBinding
 
-// @f4 0x1418b8c60
+// @f4 0x1418b8c60  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:120
 namespace ns_getVtablehkaAnimationBinding {
 // The vtable installed on an hkaAnimationBinding object. src: RTTI (??_7hkaAnimationBinding@@6B@)
 extern void* hkaAnimationBinding_vftable;
@@ -72,7 +72,7 @@ void* getVtablehkaAnimationBinding()
 }
 }   // namespace ns_getVtablehkaAnimationBinding
 
-// @f4 0x142ae2250
+// @f4 0x142ae2250  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:100
 extern unsigned char hkaAnimationBindingEnums[];
 extern unsigned char hkaAnimationBinding_Default[];
 extern unsigned char hkaAnimationBindingClass_Members[];
@@ -86,7 +86,7 @@ void init_hkaAnimationBindingClass()
     hkClass_ctor(hkaAnimationBindingClass, "hkaAnimationBinding", hkReferencedObjectClass_2, 88, 0, 0, hkaAnimationBindingEnums, 1, hkaAnimationBindingClass_Members, 6, hkaAnimationBinding_Default, 0, 0, 3);
 }
 
-// @f4 0x142ae22d0
+// @f4 0x142ae22d0  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:62
 extern uint64_t hkaAnimationBindingBlendHintEnum;
 extern uint64_t hkaAnimationBindingClass_Members_5_m_enum;
 
@@ -95,7 +95,7 @@ void init_hkaAnimationBindingClass_Members()
     hkaAnimationBindingClass_Members_5_m_enum = hkaAnimationBindingBlendHintEnum;
 }
 
-// @f4 0x142ae22e0
+// @f4 0x142ae22e0  Havok/animation/animation/classes/reflections/hkaAnimationBindingReflection.cpp:142
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

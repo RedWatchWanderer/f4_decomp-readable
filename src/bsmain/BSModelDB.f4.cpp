@@ -13,7 +13,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x141c8df60
+// @f4 0x141c8df60  bsmain/BSModelDB.cpp:420
 namespace ns_BSModelDB_Demand_BSResource {
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -271,7 +271,7 @@ namespace BSModelDB {
 }
 }   // namespace ns_BSModelDB_Demand_BSResource
 
-// @f4 0x141c8e250
+// @f4 0x141c8e250  bsmain/BSModelDB.cpp:506
 namespace ns_BSModelDB_FindModel {
 
 
@@ -360,7 +360,7 @@ bool BSModelDB::FindModel(const char* apNameText, NiPointer<NiNode>& arResult) {
 }
 }   // namespace ns_BSModelDB_FindModel
 
-// @f4 0x141c8e510
+// @f4 0x141c8e510  bsmain/BSModelDB.cpp:545
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSModelDB_QueuedHandles_AddRequest {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -666,7 +666,7 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
 }   // namespace ns_BSModelDB_QueuedHandles_AddRequest
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141c8f390
+// @f4 0x141c8f390  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OutputModelInfoFunctor {
 namespace BSResource {
     struct EntryBase {
@@ -783,7 +783,7 @@ void BSResource::EntryDBBase<ModelDBTraits>::CachedForEach<BSModelDB::OutputMode
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OutputModelInfoFunctor
 
-// @f4 0x141c900c0
+// @f4 0x141c900c0  bsresource/bsresourcestreamer.h:441
 namespace ns_BSResource_Streamer_ctor_NiNode {
 
 
@@ -895,7 +895,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_Streamer_ctor_NiNode
 
-// @f4 0x141c90f60
+// @f4 0x141c90f60  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB {
 
 class NiNode;
@@ -1023,7 +1023,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB
 
-// @f4 0x141c91120
+// @f4 0x141c91120  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);

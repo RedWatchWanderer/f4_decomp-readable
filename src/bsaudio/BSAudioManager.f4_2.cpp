@@ -8,7 +8,7 @@
 #include <new>
 #include "BSSoundHandle.h"
 
-// @f4 0x141aca5d0
+// @f4 0x141aca5d0  bsaudio/BSAudioManager.cpp:3704
 namespace ns_BSAudioManager_GetSoundHandle {
 struct BSAudioManager;
 
@@ -141,7 +141,7 @@ bool BSAudioManager::GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescr
 }
 }   // namespace ns_BSAudioManager_GetSoundHandle
 
-// @f4 0x141ad37a0
+// @f4 0x141ad37a0  bsaudio/BSAudioManager.cpp:780
 namespace ns_TrackPendingIO {
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -309,7 +309,7 @@ bool TrackPendingIO(BSGameSound *apSound) {
 }
 }   // namespace ns_TrackPendingIO
 
-// @f4 0x141ad39d0
+// @f4 0x141ad39d0  bsaudio/BSAudioManager.cpp:799
 namespace ns_PendingIOComplete {
 // The small-buffer block of a BSTSmallArray; bit 31 of the capacity marks the local buffer.
 class BSTSmallArrayHeapAllocatorCore

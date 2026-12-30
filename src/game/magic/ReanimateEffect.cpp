@@ -24,7 +24,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c7ab00
+// @f4 0x140c7ab00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -37,7 +37,7 @@ bool ReanimateEffect_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ReanimateEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c7ab50
+// @f4 0x140c7ab50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_4b841932_operator_call {
 // An item whose word at +0xC carries a three-bit state in bits 28 to 30; the word is shared with other threads.
 struct StatefulItem
@@ -108,7 +108,7 @@ bool ItemVisitor::ReanimateEffect_lambda_4b841932_operator_call(StatefulItem*& a
 }
 }   // namespace ns_ReanimateEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c7abb0
+// @f4 0x140c7abb0  game/ai/AIProcess.h:1380
 namespace ns_ReanimateEffect_lambda_cad31c96_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -121,7 +121,7 @@ int ReanimateEffect_lambda_cad31c96_operator_call(Target** slot)
 }
 }   // namespace ns_ReanimateEffect_lambda_cad31c96_operator_call
 
-// @f4 0x140c7abe0
+// @f4 0x140c7abe0  game/ai/AIProcess.h:1395
 namespace ns_ReanimateEffect_lambda_85aee578_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -134,7 +134,7 @@ int ReanimateEffect_lambda_85aee578_operator_call(Target** slot)
 }
 }   // namespace ns_ReanimateEffect_lambda_85aee578_operator_call
 
-// @f4 0x140c7ac10
+// @f4 0x140c7ac10  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -145,7 +145,7 @@ bool ReanimateEffect_lambda_347ff46a_operator_call(unsigned int* apValue, void**
 	return false;
 }
 
-// @f4 0x140c7ac90
+// @f4 0x140c7ac90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -158,7 +158,7 @@ bool ReanimateEffect_lambda_8cb51f91_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ReanimateEffect_lambda_8cb51f91_operator_call
 
-// @f4 0x140c7ad10
+// @f4 0x140c7ad10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -171,7 +171,7 @@ bool ReanimateEffect_lambda_cc1d1b7e_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ReanimateEffect_lambda_cc1d1b7e_operator_call
 
-// @f4 0x140c7ada0
+// @f4 0x140c7ada0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_d9a4ba23_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -198,7 +198,7 @@ bool ReanimateEffect_lambda_d9a4ba23_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_ReanimateEffect_lambda_d9a4ba23_operator_call
 
-// @f4 0x140c7adf0
+// @f4 0x140c7adf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -218,7 +218,7 @@ bool ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ReanimateEffect_lambda_d9a4ba23_helper_func_cdecl
 
-// @f4 0x140c7ae70
+// @f4 0x140c7ae70  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -229,7 +229,7 @@ bool ReanimateEffect_lambda_3aaa7fdf_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c7ae90
+// @f4 0x140c7ae90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -245,7 +245,7 @@ bool ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ReanimateEffect_lambda_3aaa7fdf_helper_func_cdecl
 
-// @f4 0x140c7aee0
+// @f4 0x140c7aee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_264cb8b7_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -272,7 +272,7 @@ bool ReanimateEffect_lambda_264cb8b7_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_ReanimateEffect_lambda_264cb8b7_operator_call
 
-// @f4 0x140c7af30
+// @f4 0x140c7af30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReanimateEffect_lambda_264cb8b7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -292,7 +292,7 @@ bool ReanimateEffect_lambda_264cb8b7_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ReanimateEffect_lambda_264cb8b7_helper_func_cdecl
 
-// @f4 0x140c7afb0
+// @f4 0x140c7afb0  game/ai/AIProcess.h:1441
 namespace ns_ReanimateEffect_lambda_a1af1317_operator_call {
 struct Target;
 
@@ -313,7 +313,7 @@ int ReanimateEffect_lambda_a1af1317_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_ReanimateEffect_lambda_a1af1317_operator_call
 
-// @f4 0x140c7aff0
+// @f4 0x140c7aff0  game/ai/AIProcess.h:1453
 namespace ns_ReanimateEffect_lambda_6f7da447_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -325,7 +325,7 @@ int ReanimateEffect_lambda_6f7da447_operator_call(void* apArg1)
 }
 }   // namespace ns_ReanimateEffect_lambda_6f7da447_operator_call
 
-// @f4 0x140c7b030
+// @f4 0x140c7b030  game/ai/AIProcess.h:1441
 namespace ns_ReanimateEffect_lambda_3384d8be_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -349,7 +349,7 @@ uint32_t ReanimateEffect_lambda_3384d8be_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_ReanimateEffect_lambda_3384d8be_operator_call
 
-// @f4 0x140c7b080
+// @f4 0x140c7b080  game/magic/ReanimateEffect.cpp:60
 struct Object;
 
 struct Object
@@ -396,7 +396,7 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x140c7b130
+// @f4 0x140c7b130  game/magic/ReanimateEffect.cpp:83
 namespace ns_ReanimateEffect_CheckTarget {
 struct CheckTargetArgs;
 
@@ -434,7 +434,7 @@ unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_ReanimateEffect_CheckTarget
 
-// @f4 0x140c7b190
+// @f4 0x140c7b190  game/magic/ReanimateEffect.cpp:187
 namespace ns_ReanimateEffect_Finish {
 // ReanimateEffect::Finish  // src: PC_PDB_2019 0x140c7b190
 
@@ -576,7 +576,7 @@ void ReanimateEffect::Finish()
 }
 }   // namespace ns_ReanimateEffect_Finish
 
-// @f4 0x140c7b310
+// @f4 0x140c7b310  game/magic/ReanimateEffect.cpp:97
 namespace ns_ReanimateEffect_Instantiate {
 // src: PC_PDB_2019 0x140c7b310 (ReanimateEffect::Instantiate, Game/Magic/ReanimateEffect.cpp)
 
@@ -656,7 +656,7 @@ ActiveEffect* ReanimateEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, 
 }
 }   // namespace ns_ReanimateEffect_Instantiate
 
-// @f4 0x140c7b3e0
+// @f4 0x140c7b3e0  game/magic/ReanimateEffect.cpp:109
 namespace ns_ReanimateEffect_InstantiatePermanent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -711,7 +711,7 @@ ActiveEffect* ReanimateEffect::InstantiatePermanent(Actor* apCaster, MagicItem* 
 }
 }   // namespace ns_ReanimateEffect_InstantiatePermanent
 
-// @f4 0x140c7b4b0
+// @f4 0x140c7b4b0  game/magic/ReanimateEffect.cpp:127
 namespace ns_ReanimateEffect_LoadGame {
 // Loads the effect: reads the byte at +0xA0, then loads as any command effect.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -757,7 +757,7 @@ void ReanimateEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ReanimateEffect_LoadGame
 
-// @f4 0x140c7b510
+// @f4 0x140c7b510  game/magic/ReanimateEffect.cpp:118
 namespace ns_ReanimateEffect_SaveGame {
 // Saves the effect: the byte at +0xA0, then as any command effect.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -819,7 +819,7 @@ void ReanimateEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ReanimateEffect_SaveGame
 
-// @f4 0x140c7b5b0
+// @f4 0x140c7b5b0  game/magic/ReanimateEffect.cpp:135
 namespace ns_ReanimateEffect_ShouldDispelOnDeath {
 // Whether the effect is dispelled when its target dies: not while the byte at +0xA0 is set, otherwise as any active effect.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -852,7 +852,7 @@ bool ReanimateEffect::ShouldDispelOnDeath() const
 }
 }   // namespace ns_ReanimateEffect_ShouldDispelOnDeath
 
-// @f4 0x142a97b10
+// @f4 0x142a97b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ReanimateEffect {
 extern float DEG_1_ReanimateEffect;
 extern float real_41700000;
@@ -864,7 +864,7 @@ void init_DEG_15_ReanimateEffect()
 }
 }   // namespace ns_init_DEG_15_ReanimateEffect
 
-// @f4 0x142a97b30
+// @f4 0x142a97b30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ReanimateEffect {
 extern float DEG_TO_RAD_ReanimateEffect;
 extern float DEG_1_ReanimateEffect;
@@ -875,7 +875,7 @@ void init_DEG_1_ReanimateEffect()
 }
 }   // namespace ns_init_DEG_1_ReanimateEffect
 
-// @f4 0x142a97b50
+// @f4 0x142a97b50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ReanimateEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -884,7 +884,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReanimateEffect, 0);
 }
 
-// @f4 0x142a97b60
+// @f4 0x142a97b60  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_ReanimateEffect;
 extern float fBS2HkScaleSC_ReanimateEffect;
 
@@ -894,7 +894,7 @@ float init_bhkConvert_fBS2HkScaleSC_ReanimateEffect()
     return 1.0f / fHk2BSScaleSC_ReanimateEffect;
 }
 
-// @f4 0x142a97b80
+// @f4 0x142a97b80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReanimateEffect {
 extern float DEG_15_ReanimateEffect;
 extern float fMaxAngleToConsiderForwardC_ReanimateEffect;
@@ -905,7 +905,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ReanimateEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReanimateEffect
 
-// @f4 0x142a97ba0
+// @f4 0x142a97ba0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReanimateEffect {
 extern float DEG_15_ReanimateEffect;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReanimateEffect;
@@ -916,7 +916,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ReanimateEffect
 
-// @f4 0x142a97bc0
+// @f4 0x142a97bc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ReanimateEffect {
 extern float DEG_1_ReanimateEffect;
 extern float fSmallAngleS_ReanimateEffect;
@@ -927,7 +927,7 @@ void init_Movement_Constants_fSmallAngleS_ReanimateEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ReanimateEffect
 
-// @f4 0x142a97be0
+// @f4 0x142a97be0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ReanimateEffect;
 extern float fSmallAngleSpeedS_ReanimateEffect;
 
@@ -936,7 +936,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ReanimateEffect()
     fSmallAngleSpeedS_ReanimateEffect = DEG_1_ReanimateEffect;
 }
 
-// @f4 0x142a97c00
+// @f4 0x142a97c00  game/magic/ReanimateEffect.cpp:238
 namespace ns_init_permanentReanimateRegistrar {
 extern unsigned char permanentReanimateRegistrar[];
 
@@ -950,7 +950,7 @@ void init_permanentReanimateRegistrar()
 }
 }   // namespace ns_init_permanentReanimateRegistrar
 
-// @f4 0x142a97c30
+// @f4 0x142a97c30  game/magic/ReanimateEffect.cpp:237
 namespace ns_init_reanimateRegistrar {
 extern unsigned char reanimateRegistrar[];
 
@@ -964,7 +964,7 @@ void init_reanimateRegistrar()
 }
 }   // namespace ns_init_reanimateRegistrar
 
-// @f4 0x142a97c60
+// @f4 0x142a97c60  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ReanimateEffect {
 extern float fBS2HkScaleSC_ReanimateEffect;
 extern float vBS2HkScaleSC_ReanimateEffect;
@@ -979,7 +979,7 @@ void init_bhkConvert_vBS2HkScaleSC_ReanimateEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ReanimateEffect
 
-// @f4 0x142a97c90
+// @f4 0x142a97c90  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_ReanimateEffect;
 extern float vHk2BSScaleSC_ReanimateEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ReanimateEffect;

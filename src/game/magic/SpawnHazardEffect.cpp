@@ -28,7 +28,7 @@
 #include "types/ActiveEffect.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140d57540
+// @f4 0x140d57540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -41,7 +41,7 @@ bool SpawnHazardEffect_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call
 
-// @f4 0x140d57590
+// @f4 0x140d57590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -68,7 +68,7 @@ bool SpawnHazardEffect_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_SpawnHazardEffect_lambda_4b841932_operator_call
 
-// @f4 0x140d575f0
+// @f4 0x140d575f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_fbdc0466_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -81,7 +81,7 @@ bool SpawnHazardEffect_lambda_fbdc0466_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_SpawnHazardEffect_lambda_fbdc0466_operator_call
 
-// @f4 0x140d57670
+// @f4 0x140d57670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_2a064219_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -94,7 +94,7 @@ bool SpawnHazardEffect_lambda_2a064219_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_SpawnHazardEffect_lambda_2a064219_operator_call
 
-// @f4 0x140d576f0
+// @f4 0x140d576f0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -105,7 +105,7 @@ bool SpawnHazardEffect_lambda_5dd25053_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x140d57780
+// @f4 0x140d57780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_e9183c9d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -118,7 +118,7 @@ bool SpawnHazardEffect_lambda_e9183c9d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SpawnHazardEffect_lambda_e9183c9d_operator_call
 
-// @f4 0x140d577a0
+// @f4 0x140d577a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_e9183c9d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -130,7 +130,7 @@ bool SpawnHazardEffect_lambda_e9183c9d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SpawnHazardEffect_lambda_e9183c9d_helper_func_cdecl
 
-// @f4 0x140d577f0
+// @f4 0x140d577f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_441cc7a7_operator_call {
 struct ResourceCache {
     void* dispatch;
@@ -172,7 +172,7 @@ bool SpawnHazardEffect_lambda_441cc7a7_operator_call(ResourceVisitor* visitor, c
 }
 }   // namespace ns_SpawnHazardEffect_lambda_441cc7a7_operator_call
 
-// @f4 0x140d57840
+// @f4 0x140d57840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_441cc7a7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -192,7 +192,7 @@ bool SpawnHazardEffect_lambda_441cc7a7_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_SpawnHazardEffect_lambda_441cc7a7_helper_func_cdecl
 
-// @f4 0x140d578a0
+// @f4 0x140d578a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_12215d00_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -212,7 +212,7 @@ bool SpawnHazardEffect_lambda_12215d00_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_SpawnHazardEffect_lambda_12215d00_operator_call
 
-// @f4 0x140d578f0
+// @f4 0x140d578f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_12215d00_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -232,7 +232,7 @@ bool SpawnHazardEffect_lambda_12215d00_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_SpawnHazardEffect_lambda_12215d00_helper_func_cdecl
 
-// @f4 0x140d57950
+// @f4 0x140d57950  game/magic/SpawnHazardEffect.cpp:56
 namespace ns_SpawnHazardEffect_ctor {
 class MagicItem;
 struct ActorCause;
@@ -302,7 +302,7 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 }
 }   // namespace ns_SpawnHazardEffect_ctor
 
-// @f4 0x140d57a50
+// @f4 0x140d57a50  game/magic/SpawnHazardEffect.cpp:72
 void ActorCause_DecRefCount(char*);
 void ActiveEffect_dtor(char*);
 extern char SpawnHazardEffect_vftable[];
@@ -369,7 +369,7 @@ void* SpawnHazardEffect_scalar_deleting_dtor(SpawnHazardEffect* apArg1, int apAr
 }
 }   // namespace ns_SpawnHazardEffect_scalar_deleting_dtor
 
-// @f4 0x140d57bb0
+// @f4 0x140d57bb0  game/magic/SpawnHazardEffect.cpp:90
 namespace ns_SpawnHazardEffect_HandleQueuedStart {
 // Handles a queued start: spawns the hazard unless bit 18 of the effect's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -404,7 +404,7 @@ void SpawnHazardEffect::HandleQueuedStart()
 }
 }   // namespace ns_SpawnHazardEffect_HandleQueuedStart
 
-// @f4 0x140d57bd0
+// @f4 0x140d57bd0  game/magic/SpawnHazardEffect.cpp:45
 namespace ns_SpawnHazardEffect_Instantiate {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -449,7 +449,7 @@ ActiveEffect* SpawnHazardEffect::Instantiate(Actor* apCaster, MagicItem* apSpell
 }
 }   // namespace ns_SpawnHazardEffect_Instantiate
 
-// @f4 0x140d57c80
+// @f4 0x140d57c80  game/magic/SpawnHazardEffect.cpp:97
 namespace ns_SpawnHazardEffect_SpawnHazard {
 class ActorCause;
 class BGSHazard;
@@ -734,7 +734,7 @@ void SpawnHazardEffect::SpawnHazard() {
 }
 }   // namespace ns_SpawnHazardEffect_SpawnHazard
 
-// @f4 0x140d57e30
+// @f4 0x140d57e30  game/magic/SpawnHazardEffect.cpp:78
 namespace ns_SpawnHazardEffect_Start {
 struct SpawnHazardEffect;
 class MagicTarget;
@@ -783,7 +783,7 @@ void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 }
 }   // namespace ns_SpawnHazardEffect_Start
 
-// @f4 0x142aa3c10
+// @f4 0x142aa3c10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SpawnHazardEffect {
 extern float DEG_1_SpawnHazardEffect;
 extern float real_41700000;
@@ -795,7 +795,7 @@ void init_DEG_15_SpawnHazardEffect()
 }
 }   // namespace ns_init_DEG_15_SpawnHazardEffect
 
-// @f4 0x142aa3c30
+// @f4 0x142aa3c30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SpawnHazardEffect {
 extern float DEG_TO_RAD_SpawnHazardEffect;
 extern float DEG_1_SpawnHazardEffect;
@@ -806,7 +806,7 @@ void init_DEG_1_SpawnHazardEffect()
 }
 }   // namespace ns_init_DEG_1_SpawnHazardEffect
 
-// @f4 0x142aa3c50
+// @f4 0x142aa3c50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SpawnHazardEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -815,7 +815,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpawnHazardEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpawnHazardEffect, 0);
 }
 
-// @f4 0x142aa3c60
+// @f4 0x142aa3c60  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_SpawnHazardEffect;
 extern float fBS2HkScaleSC_SpawnHazardEffect;
 
@@ -825,7 +825,7 @@ float init_bhkConvert_fBS2HkScaleSC_SpawnHazardEffect()
     return 1.0f / fHk2BSScaleSC_SpawnHazardEffect;
 }
 
-// @f4 0x142aa3c80
+// @f4 0x142aa3c80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpawnHazardEffect {
 extern float DEG_15_SpawnHazardEffect;
 extern float fMaxAngleToConsiderForwardC_SpawnHazardEffect;
@@ -836,7 +836,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SpawnHazardEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpawnHazardEffect
 
-// @f4 0x142aa3ca0
+// @f4 0x142aa3ca0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SpawnHazardEffect {
 extern float DEG_1_SpawnHazardEffect;
 extern float fSmallAngleS_SpawnHazardEffect;
@@ -847,7 +847,7 @@ void init_Movement_Constants_fSmallAngleS_SpawnHazardEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SpawnHazardEffect
 
-// @f4 0x142aa3cc0
+// @f4 0x142aa3cc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpawnHazardEffect {
 extern float DEG_1_SpawnHazardEffect;
 extern float fSmallAngleSpeedS_SpawnHazardEffect;
@@ -858,7 +858,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpawnHazardEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpawnHazardEffect
 
-// @f4 0x142aa3ce0
+// @f4 0x142aa3ce0  game/magic/SpawnHazardEffect.cpp:141
 extern unsigned char spawnHazardRegistrar[];
 
 void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, int64_t);
@@ -869,7 +869,7 @@ void init_spawnHazardRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(spawnHazardRegistrar, EffectArchetypes::SPAWN_HAZARD, SpawnHazardEffect_Instantiate, 0, 0);
 }
 
-// @f4 0x142aa3d10
+// @f4 0x142aa3d10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SpawnHazardEffect {
 extern float fBS2HkScaleSC_SpawnHazardEffect;
 extern float vBS2HkScaleSC_SpawnHazardEffect;
@@ -884,7 +884,7 @@ void init_bhkConvert_vBS2HkScaleSC_SpawnHazardEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SpawnHazardEffect
 
-// @f4 0x142aa3d40
+// @f4 0x142aa3d40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SpawnHazardEffect {
 extern float fHk2BSScaleSC_SpawnHazardEffect;
 extern float vHk2BSScaleSC_SpawnHazardEffect;

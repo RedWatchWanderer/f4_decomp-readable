@@ -15,7 +15,7 @@
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
 
-// @f4 0x1424f3b40
+// @f4 0x1424f3b40  bspathfinding/MovementSelectIdleUtils.cpp:55
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -27,7 +27,7 @@ void IMovementPlayIdleResult_dtor(void* self)
     *(void**)self = IMovementPlayIdleResult_vftable;
 }
 
-// @f4 0x1424f3b60
+// @f4 0x1424f3b60  bspathfinding/MovementSelectIdleUtils.cpp:60
 class StubOwner {
 public:
     void IMovementPlayIdleResult_SelectIdleResultIncRef(void* entry, int index);
@@ -40,7 +40,7 @@ void StubOwner::IMovementPlayIdleResult_SelectIdleResultIncRef(void* entry, int 
     (void)index;
 }
 
-// @f4 0x1424f3b70
+// @f4 0x1424f3b70  bspathfinding/MovementSelectIdleUtils.cpp:65
 class IMovementPlayIdleResult;
 
 unsigned int IMovementPlayIdleResult_SelectIdleResultDecRef(const IMovementPlayIdleResult*)
@@ -48,7 +48,7 @@ unsigned int IMovementPlayIdleResult_SelectIdleResultDecRef(const IMovementPlayI
     return 1u;
 }
 
-// @f4 0x1424f3b80
+// @f4 0x1424f3b80  bspathfinding/MovementSelectIdleUtils.cpp:80
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -60,7 +60,7 @@ void ISelectIdleFilter_dtor(void* self)
     *(void**)self = ISelectIdleFilter_vftable;
 }
 
-// @f4 0x1424f3ba0
+// @f4 0x1424f3ba0  bspathfinding/MovementSelectIdleUtils.cpp:72
 namespace ns_IMovementSelectIdle_PlayIdle {
 extern char* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;  // a manager singleton
 
@@ -78,7 +78,7 @@ void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* aIdleFormID
 }
 }   // namespace ns_IMovementSelectIdle_PlayIdle
 
-// @f4 0x1424f3bd0
+// @f4 0x1424f3bd0  bspathfinding/MovementSelectIdleUtils.cpp:401
 namespace ns_MovementSelectIdleUtils_PickPathStartIdle {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 
@@ -179,7 +179,7 @@ bool PickPathStartIdle(const IMovementState &arState,
 } // namespace MovementSelectIdleUtils
 }   // namespace ns_MovementSelectIdleUtils_PickPathStartIdle
 
-// @f4 0x1424f3d30
+// @f4 0x1424f3d30  bspathfinding/MovementSelectIdleUtils.cpp:653
 namespace ns_MovementSelectIdleUtils_PickLargeDeltaWithPathIdle {
 extern __m128 DirectX_g_XMInfinity;
 extern float real_3f800000;
@@ -277,7 +277,7 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
 }
 }   // namespace ns_MovementSelectIdleUtils_PickLargeDeltaWithPathIdle
 
-// @f4 0x1424f4290
+// @f4 0x1424f4290  bspathfinding/MovementSelectIdleUtils.cpp:755
 namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithoutPathIdle {
 extern const float real_7f7fffff;
 extern void BSFixedString_ctor(BSFixedString *);
@@ -476,7 +476,7 @@ bool PickAndPlayLargeDeltaWithoutPathIdle(
 } // namespace MovementSelectIdleUtils
 }   // namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithoutPathIdle
 
-// @f4 0x1424f4530
+// @f4 0x1424f4530  bspathfinding/MovementSelectIdleUtils.cpp:87
 struct BSPathingStreamWrite {
     virtual void Write(void* value);
     virtual void Unused1();
@@ -492,7 +492,7 @@ void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& stream)
     stream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
 }
 
-// @f4 0x1424f4570
+// @f4 0x1424f4570  bspathfinding/MovementSelectIdleUtils.cpp:94
 struct BSPathingStreamRead {
     virtual void Read(void* value);
     virtual void Unused1();
@@ -508,7 +508,7 @@ void IdleResultMovementData_Read(char* object, BSPathingStreamRead& stream)
     stream.ReadValue(object + 0xD8);
 }
 
-// @f4 0x1424f4610
+// @f4 0x1424f4610  bspathfinding/MovementSelectIdleUtils.cpp:115
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -528,7 +528,7 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
     return reader;
 }
 
-// @f4 0x1424f4650
+// @f4 0x1424f4650  bspathfinding/MovementSelectIdleUtils.cpp:153
 struct Cls {
     void* ptr00;
     void* ptr08;
@@ -674,7 +674,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 }
 }   // namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor
 
-// @f4 0x1424f5a30
+// @f4 0x1424f5a30  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_IdleResultMovementData {
 struct Page
 {
@@ -710,7 +710,7 @@ Position PagedBuffer::BSTObjectArena_Begin_IdleResultMovementData() const
 }
 }   // namespace ns_BSTObjectArena_Begin_IdleResultMovementData
 
-// @f4 0x1424f5aa0
+// @f4 0x1424f5aa0  bspathfinding/MovementSelectIdleUtils.cpp:203
 namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildCorrectionData {
 struct NiPoint3 {
   float x, y, z;
@@ -843,7 +843,7 @@ bool PathStartIdleSelector::BuildCorrectionData(
 } // namespace MovementSelectIdleUtils
 }   // namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildCorrectionData
 
-// @f4 0x1424f5c60
+// @f4 0x1424f5c60  bspathfinding/MovementSelectIdleUtils.cpp:160
 namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildSelectionData {
 // src: RTTI and the aligned movement vectors
 class NiPoint3A
@@ -1008,7 +1008,7 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
 }
 }   // namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildSelectionData
 
-// @f4 0x1424f5df0
+// @f4 0x1424f5df0  bspathfinding/IMovementQueryPathFollowing.h:103
 namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementSelectIdleUtils {
 
 class IMovementQueryPathFollowing
@@ -1041,7 +1041,7 @@ bool IMovementQueryPathFollowing::FindPointOnPath(float afDistance, NiPoint3A& a
 }
 }   // namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementSelectIdleUtils
 
-// @f4 0x1424f5e30
+// @f4 0x1424f5e30  bspathfinding/IMovementSelectIdle.h:96
 class ISelectIdleFilter;
 
 bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
@@ -1049,7 +1049,7 @@ bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
     return true;
 }
 
-// @f4 0x1424f5e40
+// @f4 0x1424f5e40  bspathfinding/MovementSelectIdleUtils.cpp:362
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1064,7 +1064,7 @@ unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequir
     return self->unk25;
 }
 
-// @f4 0x1424f5e50
+// @f4 0x1424f5e50  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_IdleResultMovementData {
 struct Page
 {
@@ -1100,7 +1100,7 @@ Position PagedBuffer::BSTObjectArena_begin_IdleResultMovementData() const
 }
 }   // namespace ns_BSTObjectArena_begin_IdleResultMovementData
 
-// @f4 0x142b39ae0
+// @f4 0x142b39ae0  bscore/bscoremath.h:47
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_41700000;
 extern float DEG_15_MovementSelectIdleUtils;
@@ -1110,7 +1110,7 @@ void init_DEG_15_MovementSelectIdleUtils()
 	DEG_15_MovementSelectIdleUtils = real_41700000 * DEG_1_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39b00
+// @f4 0x142b39b00  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementSelectIdleUtils;
 extern float DEG_1_MovementSelectIdleUtils;
 
@@ -1119,7 +1119,7 @@ void init_DEG_1_MovementSelectIdleUtils()
     DEG_1_MovementSelectIdleUtils = DEG_TO_RAD_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39b20
+// @f4 0x142b39b20  bscore/bscoremath.h:49
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_42340000;
 extern float DEG_45_MovementSelectIdleUtils;
@@ -1129,7 +1129,7 @@ void init_DEG_45_MovementSelectIdleUtils()
 	DEG_45_MovementSelectIdleUtils = real_42340000 * DEG_1_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39b40
+// @f4 0x142b39b40  bscore/bscoremath.h:45
 extern float DEG_1_MovementSelectIdleUtils;
 extern float real_40a00000;
 extern float DEG_5_MovementSelectIdleUtils;
@@ -1139,7 +1139,7 @@ void init_DEG_5_MovementSelectIdleUtils()
 	DEG_5_MovementSelectIdleUtils = real_40a00000 * DEG_1_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39b60
+// @f4 0x142b39b60  bspathfinding/MovementSelectIdleUtils.cpp:35
 extern float DEG_5_MovementSelectIdleUtils;
 extern float fIdleSelectMaxAngleDifferenceInPathSC;
 
@@ -1148,7 +1148,7 @@ void init_fIdleSelectMaxAngleDifferenceInPathSC()
     fIdleSelectMaxAngleDifferenceInPathSC = DEG_5_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39b80
+// @f4 0x142b39b80  bspathfinding/MovementSelectIdleUtils.cpp:34
 extern float DEG_45_MovementSelectIdleUtils;
 extern float fIdleSelectMovementAngleMaxDifferenceSC;
 
@@ -1157,7 +1157,7 @@ void init_fIdleSelectMovementAngleMaxDifferenceSC()
     fIdleSelectMovementAngleMaxDifferenceSC = DEG_45_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39c80
+// @f4 0x142b39c80  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementSelectIdleUtils;
 extern float fMaxAngleToConsiderForwardC_MovementSelectIdleUtils;
 
@@ -1166,7 +1166,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementSelectIdleUtils
     fMaxAngleToConsiderForwardC_MovementSelectIdleUtils = DEG_15_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39d80
+// @f4 0x142b39d80  bspathfinding/MovementSelectIdleUtils.cpp:33
 extern float DEG_15_MovementSelectIdleUtils;
 extern float fPathSelectRotationAngleEpsilonSC;
 
@@ -1175,7 +1175,7 @@ void init_fPathSelectRotationAngleEpsilonSC()
     fPathSelectRotationAngleEpsilonSC = DEG_15_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39e10
+// @f4 0x142b39e10  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementSelectIdleUtils;
 extern float fSmallAngleS_MovementSelectIdleUtils;
 
@@ -1184,7 +1184,7 @@ void init_Movement_Constants_fSmallAngleS_MovementSelectIdleUtils()
     fSmallAngleS_MovementSelectIdleUtils = DEG_1_MovementSelectIdleUtils;
 }
 
-// @f4 0x142b39e30
+// @f4 0x142b39e30  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementSelectIdleUtils;
 extern float fSmallAngleSpeedS_MovementSelectIdleUtils;
 

@@ -10,7 +10,7 @@
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include "BSScrapArray.h"
 
-// @f4 0x1428490d0
+// @f4 0x1428490d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_GeomData {
 class __declspec(align(16)) NiMatrix3 {
 public:
@@ -99,7 +99,7 @@ unsigned int BSTArray<BSPackedCombinedGeomDataExtra::GeomData, BSTAlignedHeapArr
 }
 }   // namespace ns_BSTArray_Add_GeomData
 
-// @f4 0x142849180
+// @f4 0x142849180  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_ShapeData {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -116,7 +116,7 @@ uint32_t Array::BSTArray_Add_BSPackedCombinedGeomDataExtra()
 }
 }   // namespace ns_BSTArray_Add_ShapeData
 
-// @f4 0x142849250
+// @f4 0x142849250  bscore/BSTArray.inl:714
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_AddN {
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
@@ -149,7 +149,7 @@ uint32_t BSTArray<T, Allocator>::AddN(const T& aValue, uint32_t aiHowMany)
 template uint32_t BSTArray<bool, BSScrapArrayAllocator>::AddN(const bool&, uint32_t);
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_AddN
 
-// @f4 0x142849340
+// @f4 0x142849340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ShapeData {
 struct BSPackedCombinedGeomDataExtra_ShapeData;  // BSPackedCombinedGeomDataExtra::ShapeData
 
@@ -167,7 +167,7 @@ uint32_t BSPackedCombinedGeomDataExtra_ShapeDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ShapeData
 
-// @f4 0x142849d30
+// @f4 0x142849d30  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -186,7 +186,7 @@ void Array::BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t aiAlloc
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142849db0
+// @f4 0x142849db0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)

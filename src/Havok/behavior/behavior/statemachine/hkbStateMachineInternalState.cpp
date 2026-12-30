@@ -11,7 +11,7 @@
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEvent.h"
 
-// @f4 0x1419a34c0
+// @f4 0x1419a34c0  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.cpp:16
 namespace ns_hkbStateMachine_createInternalState {
 // src: PC_PDB_2019 0x1419a34c0
 
@@ -56,7 +56,7 @@ hkReferencedObject* hkbStateMachine::createInternalState()
 }
 }   // namespace ns_hkbStateMachine_createInternalState
 
-// @f4 0x1419a3550
+// @f4 0x1419a3550  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.cpp:21
 namespace ns_hkbStateMachine_getInternalState {
 class hkbEventPayload;
 class hkbNode;
@@ -191,7 +191,7 @@ void hkbStateMachine::getInternalState(hkReferencedObject& internalStateOut) con
 }
 }   // namespace ns_hkbStateMachine_getInternalState
 
-// @f4 0x1419a3920
+// @f4 0x1419a3920  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.cpp:41
 namespace ns_hkbStateMachine_setInternalState {
 class hkbNodeInternalStateInfo;
 class hkbTransitionEffect;
@@ -293,7 +293,7 @@ void hkbStateMachine::setInternalState(const hkReferencedObject& internalStateIn
 }
 }   // namespace ns_hkbStateMachine_setInternalState
 
-// @f4 0x1419a3f30
+// @f4 0x1419a3f30  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:24
 namespace ns_hkbStateMachineInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -323,7 +323,7 @@ void hkbStateMachineInternalState_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbStateMachineInternalState_operator_new
 
-// @f4 0x1419a3f60
+// @f4 0x1419a3f60  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -338,7 +338,7 @@ void hkbStateMachineInternalState_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419a3fb0
+// @f4 0x1419a3fb0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_unsigned_char_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
 struct hkMemoryAllocator {
@@ -371,7 +371,7 @@ hkArrayStub &hkArrayStub::hkArray_unsigned_char_hkContainerHeapAllocator_operato
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1419a4050
+// @f4 0x1419a4050  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_ActiveTransitionInfo {
 class hkbStateMachine {
 public:
@@ -395,7 +395,7 @@ copyActiveTransitionInfos(hkArray<hkbStateMachine::ActiveTransitionInfo> &dst,
 }
 }   // namespace ns_hkArray_operator_assign_ActiveTransitionInfo
 
-// @f4 0x1419a41c0
+// @f4 0x1419a41c0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_operator_assign_DelayedTransitionInfo {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -443,7 +443,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbStateMachineInternalState_scalar_deleting_dtor
 
-// @f4 0x1419a4410
+// @f4 0x1419a4410  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_unsigned_char_copyFromArray {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -638,7 +638,7 @@ hkArrayBase<unsigned char>& hkArrayBase<unsigned char>::copyFromArray(hkMemoryAl
 }
 }   // namespace ns_hkArrayBase_unsigned_char_copyFromArray
 
-// @f4 0x1419a44b0
+// @f4 0x1419a44b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_copyFromArray {
 
 
@@ -721,7 +721,7 @@ hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_copyFromArray
 
-// @f4 0x1419a4610
+// @f4 0x1419a4610  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_copyFromArray {
 
 

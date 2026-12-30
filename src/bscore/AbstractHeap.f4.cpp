@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "types/BSCriticalSection.h"
 
-// @f4 0x141b1e630
+// @f4 0x141b1e630  bscore/AbstractHeap.cpp:189
 
 extern "C" {
 __declspec(dllimport) void EnterCriticalSection(void *);

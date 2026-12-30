@@ -22,7 +22,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x1412c7940
+// @f4 0x1412c7940  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:56
 namespace ns_GameScript_BindBGSInstanceNamingRulesToScript {
 // src: PC_PDB_2019 0x1412c7940
 
@@ -100,7 +100,7 @@ void GameScript::BindBGSInstanceNamingRulesToScript(
 }
 }   // namespace ns_GameScript_BindBGSInstanceNamingRulesToScript
 
-// @f4 0x1412c7ad0
+// @f4 0x1412c7ad0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSInstanceNamingRules {
 // src: PC_PDB_2019 0x1412c7ad0
 
@@ -371,7 +371,7 @@ template NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSInstanceNamingRules
 
-// @f4 0x1412c8170
+// @f4 0x1412c8170  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_QTypeInfo {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

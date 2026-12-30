@@ -9,7 +9,7 @@
 #include "fields/NiBoxBV.h"
 #include "types/NiBox.h"
 
-// @f4 0x141be24a0
+// @f4 0x141be24a0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2042
 namespace ns_NiBoxBV_CreateFromStream {
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -86,7 +86,7 @@ NiBoundingVolume* NiBoxBV::CreateFromStream(NiStream& kStream) {
 }
 }   // namespace ns_NiBoxBV_CreateFromStream
 
-// @f4 0x141be2620
+// @f4 0x141be2620  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2050
 extern "C" {
     void NiBoundingVolume_LoadBinary(void* param);
     void NiBox_LoadBinary(void* param1, void* param2);
@@ -97,7 +97,7 @@ void NiBoxBV_LoadBinary(void* param, void* kStream) {
     NiBox_LoadBinary((uint8_t*)param + 8, kStream);
 }
 
-// @f4 0x141be2660
+// @f4 0x141be2660  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2056
 extern "C" {
     void NiBoundingVolume_SaveBinary(void* param);
     void NiBox_SaveBinary(void* param1, void* param2);
@@ -108,7 +108,7 @@ void NiBoxBV_SaveBinary(void* param, void* kStream) {
     NiBox_SaveBinary((uint8_t*)param + 8, kStream);
 }
 
-// @f4 0x141be26a0
+// @f4 0x141be26a0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:31
 namespace ns_NiBoxBV_ctor_NiPoint3 {
 // src: PC_PDB_2019 0x141be26a0 (declaration types; members are read and written at byte offsets)
 
@@ -149,7 +149,7 @@ uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, uint8_t* kExtent, uint8_t* kCenter
 }
 }   // namespace ns_NiBoxBV_ctor_NiPoint3
 
-// @f4 0x141be2770
+// @f4 0x141be2770  gamebryo/corelibs/nicollision/NiBoxBV.cpp:59
 namespace ns_NiBoxBV_UpdateWorldData {
 struct NiPoint3 {
     float x, y, z;
@@ -215,7 +215,7 @@ void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& kModelABV, const NiT
 }
 }   // namespace ns_NiBoxBV_UpdateWorldData
 
-// @f4 0x141be29d0
+// @f4 0x141be29d0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:42
 namespace ns_NiBoxBV_Copy {
 
 
@@ -233,7 +233,7 @@ void NiBoxBV::Copy(const NiBoundingVolume *kABV)
 }
 }   // namespace ns_NiBoxBV_Copy
 
-// @f4 0x141be2a40
+// @f4 0x141be2a40  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2031
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -252,7 +252,7 @@ void NiBoxBV_Clone(void* object)
     }
 }
 
-// @f4 0x141be2aa0
+// @f4 0x141be2aa0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:48
 namespace ns_NiBoxBV_operator_eq {
 // Two bounding volumes are the same when the other is also a box volume and its box equals this one's.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -296,7 +296,7 @@ bool NiBoxBV::NiBoxBV_operator_eq(const NiBoundingVolume& kABV) const
 }
 }   // namespace ns_NiBoxBV_operator_eq
 
-// @f4 0x141be2af0
+// @f4 0x141be2af0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:53
 namespace ns_NiBoxBV_operator_ne {
 // Tells whether this box bound differs from another bound: the negation of slot 9's comparison.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -332,7 +332,7 @@ bool NiBoxBV::NiBoxBV_operator_ne(const NiBoundingVolume& kABV) const
 }
 }   // namespace ns_NiBoxBV_operator_ne
 
-// @f4 0x141bebf90
+// @f4 0x141bebf90  gamebryo/corelibs/nicollision/NiBoxBV.cpp:1389
 namespace ns_NiBoxBV_RefinePoint {
 class NiPoint3
 {
@@ -515,7 +515,7 @@ void NiBoxBV::RefinePoint(float fTime, const NiBoxBV* pkBBV0, const NiPoint3* pk
 }
 }   // namespace ns_NiBoxBV_RefinePoint
 
-// @f4 0x141bec4e0
+// @f4 0x141bec4e0  gamebryo/corelibs/nicollision/NiBoxBV.inl:23
 namespace ns_NiBoxBV_ctor {
 // src: PC_PDB_2019 0x141bec4e0
 
@@ -558,7 +558,7 @@ NiBoxBV::NiBoxBV(const NiBoxBV& kABV)
 }
 }   // namespace ns_NiBoxBV_ctor
 
-// @f4 0x141bec590
+// @f4 0x141bec590  gamebryo/corelibs/nicollision/NiSegment.h:29
 namespace ns_NiSegment_ctor {
 struct NiSegment;
 
@@ -589,7 +589,7 @@ NiSegment* NiSegment_ctor(NiSegment* apThis)
 }
 }   // namespace ns_NiSegment_ctor
 
-// @f4 0x141bec5f0
+// @f4 0x141bec5f0  gamebryo/corelibs/nicollision/NiBoundingVolume.h:75
 namespace ns_NiBoundingVolume_dtor {
 // The destructor of NiBoundingVolume: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -757,7 +757,7 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 }
 }   // namespace ns_NiBoxBV_scalar_deleting_dtor
 
-// @f4 0x141bec740
+// @f4 0x141bec740  gamebryo/corelibs/nicollision/NiBoxBV.inl:28
 namespace ns_NiBoxBV_Create {
 class MemoryManager {
 public:
@@ -851,13 +851,13 @@ NiBoundingVolume* NiBoxBV::Create() const
 }
 }   // namespace ns_NiBoxBV_Create
 
-// @f4 0x141beca10
+// @f4 0x141beca10  gamebryo/corelibs/nicollision/NiBoundingVolume.inl:19
 int NiBoundingVolume_Type()
 {
     return -1;
 }
 
-// @f4 0x141beca20
+// @f4 0x141beca20  gamebryo/corelibs/nicollision/NiBoxBV.inl:17
 namespace ns_NiBoxBV_Type {
 class NiBoxBV;
 
@@ -867,7 +867,7 @@ unsigned int NiBoxBV_Type(const NiBoxBV*)
 }
 }   // namespace ns_NiBoxBV_Type
 
-// @f4 0x141beca30
+// @f4 0x141beca30  gamebryo/corelibs/nicollision/NiBoundingVolume.inl:24
 class NiBoundingVolume;
 
 int NiBoundingVolume_WhichObjectIntersect(const NiBoundingVolume*)

@@ -10,7 +10,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141b9dd10
+// @f4 0x141b9dd10  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:519
 // src: PC_PDB_2019 0x141b9dd10
 extern float real_7f7fffff;
 struct BSGeometrySegmentSharedData {
@@ -54,7 +54,7 @@ unsigned int BSGeometrySegmentData::FindFirstEmptyCutOffsetEntry(unsigned int au
     return 0xFFFFFFFF;
 }
 
-// @f4 0x141b9f180
+// @f4 0x141b9f180  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb {
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
@@ -188,7 +188,7 @@ template BSContainer::ForEachResult IndexArena::ForEach(
     const lambda_b81da4bb1dc3d543ff31717ba426f6bc&) const;
 }   // namespace ns_BSTObjectArena_ForEach_lambda_b81da4bb
 
-// @f4 0x142aeeb00
+// @f4 0x142aeeb00  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData;
@@ -201,7 +201,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData()
     ISQRT_ADDITIVE_CONSTANT_BSGeometrySegmentData = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aeeb20
+// @f4 0x142aeeb20  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

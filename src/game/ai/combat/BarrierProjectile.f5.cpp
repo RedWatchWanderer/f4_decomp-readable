@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/BSTHashMapTraits.h"
 
-// @f4 0x140fa3000
+// @f4 0x140fa3000  game/ai/combat/BarrierProjectile.cpp:144
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

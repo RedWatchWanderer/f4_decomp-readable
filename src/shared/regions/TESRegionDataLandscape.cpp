@@ -11,7 +11,7 @@
 #include "shared/TESRegionData.h"
 #include "enums/REGION_DATA_ID.h"
 
-// @f4 0x14028cc70
+// @f4 0x14028cc70  shared/regions/TESRegionDataLandscape.cpp:28
 namespace ns_TESRegionDataLandscape_ctor {
 struct TESRegionDataLandscape;
 struct Object2;
@@ -67,7 +67,7 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 }
 }   // namespace ns_TESRegionDataLandscape_ctor
 
-// @f4 0x14028cee0
+// @f4 0x14028cee0  shared/regions/TESRegionDataLandscape.cpp:54
 namespace ns_TESRegionDataLandscape_dtor {
 extern "C" void* TESRegionDataLandscape_vftable;
 extern "C" void TESRegionData_dtor(void* self);
@@ -90,7 +90,7 @@ extern "C" void TESRegionDataLandscape_dtor(TESRegionDataLandscape* self)
 }
 }   // namespace ns_TESRegionDataLandscape_dtor
 
-// @f4 0x14028cf20
+// @f4 0x14028cf20  shared/regions/TESRegionDataLandscape.cpp:63
 namespace ns_TESRegionDataLandscape_LoadRegionDataLandscape {
 struct TESFile;
 struct RegionIcon;
@@ -123,7 +123,7 @@ bool TESRegionDataLandscape::LoadRegionDataLandscape(TESFile* apFile)
 }
 }   // namespace ns_TESRegionDataLandscape_LoadRegionDataLandscape
 
-// @f4 0x14028cf70
+// @f4 0x14028cf70  shared/regions/TESRegionDataLandscape.cpp:88
 namespace ns_TESRegionDataLandscape_GetID {
 class TESRegionDataLandscape;
 
@@ -133,7 +133,7 @@ unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 }
 }   // namespace ns_TESRegionDataLandscape_GetID
 
-// @f4 0x14028cf80
+// @f4 0x14028cf80  shared/regions/TESRegionDataLandscape.cpp:96
 namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
 class TESRegionDataLandscape;
 extern "C" void* BSFixedString_QString(void* self);
@@ -152,7 +152,7 @@ extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* 
 }
 }   // namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture
 
-// @f4 0x14028cfd0
+// @f4 0x14028cfd0  shared/regions/TESRegionDataLandscape.cpp:110
 namespace ns_TESRegionDataLandscape_SetCanopyShadowTexture {
 // Stand-in owner for the RTTI class of virtual slot 10 (Q5 flagged until include/ has it).
 class TESRegionDataLandscape {
@@ -187,7 +187,7 @@ bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const
 }
 }   // namespace ns_TESRegionDataLandscape_SetCanopyShadowTexture
 
-// @f4 0x14028d0a0
+// @f4 0x14028d0a0  shared/regions/TESRegionDataLandscape.cpp:123
 namespace ns_TESRegionDataLandscape_Copy {
 class TESRegionDataLandscape;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -209,7 +209,7 @@ void TESRegionDataLandscape_Copy(void* object)
 }
 }   // namespace ns_TESRegionDataLandscape_Copy
 
-// @f4 0x14028d100
+// @f4 0x14028d100  shared/regions/TESRegionDataLandscape.cpp:133
 namespace ns_TESRegionDataLandscape_Blend {
 // Makes a copy of this region data: creates a new object of the same kind, copies the source into it with option
 // 2, and returns it.
@@ -244,7 +244,7 @@ TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* apRegionData)
 }
 }   // namespace ns_TESRegionDataLandscape_Blend
 
-// @f4 0x14028d300
+// @f4 0x14028d300  shared/regions/TESRegionDataLandscape.cpp:202
 // Whether the landscape region data is loaded: it has a texture at +0x10 whose name QLength reports as set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -279,7 +279,7 @@ bool TESRegionDataLandscape::Validate() const
     return false;
 }
 
-// @f4 0x14028d340
+// @f4 0x14028d340  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -293,7 +293,7 @@ bool TESRegionDataLandscape_lambda_1804a26a_operator_call(const uint32_t& key, v
     return false;
 }
 
-// @f4 0x14028d3d0
+// @f4 0x14028d3d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -305,7 +305,7 @@ bool TESRegionDataLandscape_lambda_ab671488_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESRegionDataLandscape_lambda_ab671488_operator_call
 
-// @f4 0x14028d3f0
+// @f4 0x14028d3f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionDataLandscape_lambda_ab671488_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;

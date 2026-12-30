@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142208a60
+// @f4 0x142208a60  Scaleform/gfx/GFx_DisplayObjContainer.cpp:53
 namespace ns_Scaleform_GFx_DisplayObjContainer_AssignRootNode {
 // src: PC_PDB_2019 0x142208a60 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots, template arguments, helpers)
@@ -310,7 +310,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_AssignRootNode
 
-// @f4 0x142208e70
+// @f4 0x142208e70  Scaleform/gfx/GFx_DisplayObjContainer.cpp:144
 namespace ns_Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject {
 // src: PC_PDB_2019 0x142208e70 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -614,7 +614,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject
 
-// @f4 0x142209110
+// @f4 0x142209110  Scaleform/gfx/GFx_DisplayObjContainer.cpp:673
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetChildDescTree {
 // Scaleform::AmpMovieObjectDesc vftable
 extern const void* const Scaleform_AmpMovieObjectDesc_vftable[];

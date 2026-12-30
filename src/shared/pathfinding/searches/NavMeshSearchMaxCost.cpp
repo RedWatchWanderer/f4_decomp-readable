@@ -9,7 +9,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x14078c1b0
+// @f4 0x14078c1b0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:104
 namespace ns_NavMeshSearchMaxCost_ctor {
 struct NavMeshSearchMaxCost;
 
@@ -40,7 +40,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(NavMeshSearchMaxCost* apThis, un
 }
 }   // namespace ns_NavMeshSearchMaxCost_ctor
 
-// @f4 0x14078c230
+// @f4 0x14078c230  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:110
 extern const char NavMeshSearchMaxCost_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -50,7 +50,7 @@ void NavMeshSearchMaxCost_dtor(DispatchObject* self)
     BSNavmeshSearch_dtor(self);
 }
 
-// @f4 0x14078ca10
+// @f4 0x14078ca10  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:214
 // Reasoned: the check runs only when enabled (0x1d4).
 struct NavMeshSearchMaxCost_IsGoalNode_Object
 {
@@ -68,7 +68,7 @@ bool NavMeshSearchMaxCost_IsGoalNode_Object::NavMeshSearchMaxCost_IsGoalNode()
     return BSNavmeshSearch_IsGoalNode();
 }
 
-// @f4 0x14078ca30
+// @f4 0x14078ca30  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -80,7 +80,7 @@ Obj* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMa
     return self;
 }
 
-// @f4 0x14078ca50
+// @f4 0x14078ca50  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:69
 extern const void *BSNavmeshSearchMaxCostFilters_vftable[];
 struct BSNavmeshSearchMaxCostFilters {
   const void *vtable;
@@ -100,7 +100,7 @@ BSNavmeshSearchMaxCostFilters *InitializeNavmeshMaximumCost(
   return filters;
 }
 
-// @f4 0x14078ca90
+// @f4 0x14078ca90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_dtor {
 struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -176,7 +176,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMax
 }
 }   // namespace ns_NavMeshSearchMaxCost_scalar_deleting_dtor
 
-// @f4 0x14078cc40
+// @f4 0x14078cc40  bscore/bsthashmap.h:283
 struct PoolBlock
 {
     uint8_t unknown000[0x540];
@@ -226,7 +226,7 @@ void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool release)
     pool->count = 0;
 }
 
-// @f4 0x14078cca0
+// @f4 0x14078cca0  bspathfinding/astarsearch.h:297
 
 
 

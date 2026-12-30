@@ -17,7 +17,7 @@
 #include "types/BSNiNode.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141cadff0
+// @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -80,7 +80,7 @@ BSValueNode* BSValueNode::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSValueNode_CreateClone
 
-// @f4 0x141cae0b0
+// @f4 0x141cae0b0  bsmain/BSValueNode.cpp:88
 namespace ns_BSValueNode_CopyMembers {
 class BSNiNode;
 class NiCloningProcess;
@@ -120,7 +120,7 @@ void BSValueNode::CopyMembers(BSValueNode* pDest, NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSValueNode_CopyMembers
 
-// @f4 0x141cae130
+// @f4 0x141cae130  bsmain/BSValueNode.cpp:105
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -217,7 +217,7 @@ void LoadBinary(ValueNodeStreamView* node, PairStream& stream)
     PairLoadBinary(stream, node->valueFlags);
 }
 
-// @f4 0x141cae1b0
+// @f4 0x141cae1b0  bsmain/BSValueNode.cpp:126
 void NiNode_LinkObject();
 
 void BSValueNode_LinkObject(void)
@@ -226,7 +226,7 @@ void BSValueNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141cae1c0
+// @f4 0x141cae1c0  bsmain/BSValueNode.cpp:138
 unsigned char NiNode_RegisterStreamables();
 
 bool BSValueNode_RegisterStreamables()
@@ -235,7 +235,7 @@ bool BSValueNode_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cae1e0
+// @f4 0x141cae1e0  bsmain/BSValueNode.cpp:152
 namespace ns_BSValueNode_SaveBinary {
 class NiBinaryStream
 {
@@ -311,7 +311,7 @@ void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSValueNode_SaveBinary
 
-// @f4 0x141cae260
+// @f4 0x141cae260  bsmain/BSValueNode.cpp:167
 
 
 
@@ -337,7 +337,7 @@ bool BSValueNode::IsEqual(NiObject* apObject) {
     return bEqual;
 }
 
-// @f4 0x141cae2c0
+// @f4 0x141cae2c0  bsmain/BSValueNode.cpp:184
 namespace ns_BSValueNode_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -395,7 +395,7 @@ BSValueNode* BSValueNode_CreateObject()
 }
 }   // namespace ns_BSValueNode_CreateObject
 
-// @f4 0x141cae350
+// @f4 0x141cae350  bsmain/BSValueNode.cpp:32
 namespace ns_BSValueNode_ctor {
 struct BSValueNode
 {
@@ -421,7 +421,7 @@ BSValueNode* BSValueNode_ctor(BSValueNode* apThis)
 }
 }   // namespace ns_BSValueNode_ctor
 
-// @f4 0x141cae3a0
+// @f4 0x141cae3a0  bsmain/BSValueNode.cpp:41
 namespace ns_BSValueNode_ctor_NiNode {
 // The vtable of BSValueNode.  src: symbol (??_7BSValueNode@@6B@)
 extern "C" char BSValueNode_vftable[];
@@ -493,7 +493,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 }
 }   // namespace ns_BSValueNode_ctor_NiNode
 
-// @f4 0x141cae440
+// @f4 0x141cae440  bsmain/BSValueNode.cpp:250
 // src: modding community (BSFixedString: one pooled string)
 struct ValueNodeName {
     const char* data;
@@ -588,7 +588,7 @@ bool ParseValue(ValueNodeView* node)
     return found;
 }
 
-// @f4 0x141cae4e0
+// @f4 0x141cae4e0  bsmain/BSValueNode.cpp:279
 namespace ns_BSValueNode_SetAppCulled {
 struct NiAVObject {
     virtual void v0();
@@ -676,7 +676,7 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 }
 }   // namespace ns_BSValueNode_SetAppCulled
 
-// @f4 0x141cae580
+// @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiObject {
@@ -707,7 +707,7 @@ void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* apObject)
 }
 }   // namespace ns_BSValueNode_ReserveAssociatedObject
 
-// @f4 0x141cae5c0
+// @f4 0x141cae5c0  bsmain/BSValueNode.cpp:222
 namespace ns_BSValueNode_UpdateWorldData {
 
 class NiPoint4
@@ -766,7 +766,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* apData)
 }
 }   // namespace ns_BSValueNode_UpdateWorldData
 
-// @f4 0x141cae700
+// @f4 0x141cae700  bsmain/BSValueNode.cpp:187
 namespace ns_CreateNS_BSValueNode_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSValueNode_CreateObject();
@@ -778,7 +778,7 @@ void CreateNS_BSValueNode_Create(void)
 }
 }   // namespace ns_CreateNS_BSValueNode_Create
 
-// @f4 0x141cae720
+// @f4 0x141cae720  bsmain/BSValueNode.cpp:290
 extern "C" void* BSValueNode_lambda_314b56da_operator_call(void* self, void* obj)
 {
     uint8_t* vtable = *reinterpret_cast<uint8_t**>(obj);
@@ -792,7 +792,7 @@ extern "C" void* BSValueNode_lambda_314b56da_operator_call(void* self, void* obj
     return reinterpret_cast<void*>(1);
 }
 
-// @f4 0x141cae780
+// @f4 0x141cae780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSValueNode_lambda_b90ae9b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -805,7 +805,7 @@ bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_BSValueNode_lambda_b90ae9b8_operator_call
 
-// @f4 0x141cae810
+// @f4 0x141cae810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSValueNode_lambda_bdb518c9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -825,7 +825,7 @@ bool BSValueNode_lambda_bdb518c9_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_BSValueNode_lambda_bdb518c9_operator_call
 
-// @f4 0x141cae860
+// @f4 0x141cae860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSValueNode_lambda_bdb518c9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -845,7 +845,7 @@ bool BSValueNode_lambda_bdb518c9_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_BSValueNode_lambda_bdb518c9_helper_func_cdecl
 
-// @f4 0x141cae8c0
+// @f4 0x141cae8c0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_314b56da {
 namespace BSContainer
 {
@@ -912,7 +912,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_314b56da
 
-// @f4 0x141cae940
+// @f4 0x141cae940  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode {
 struct NiBinaryStream
 {
@@ -931,7 +931,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* is, v
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode
 
-// @f4 0x141cae960
+// @f4 0x141cae960  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode {
 struct NiBinaryStream
 {
@@ -951,7 +951,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode
 
-// @f4 0x141cae980
+// @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -980,7 +980,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode
 
-// @f4 0x141cae9b0
+// @f4 0x141cae9b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1100,7 +1100,7 @@ void* BSValueNode::BSValueNode_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BSValueNode_scalar_deleting_dtor
 
-// @f4 0x141caeaf0
+// @f4 0x141caeaf0  bsmain/BSValueNode.h:38
 namespace ns_BSValueNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSValueNode_ms_RTTI;
@@ -1117,7 +1117,7 @@ const NiRTTI* BSValueNode::GetRTTI() const
 }
 }   // namespace ns_BSValueNode_GetRTTI
 
-// @f4 0x141caeb00
+// @f4 0x141caeb00  bsmain/BSValueNode.h:61
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1127,7 +1127,7 @@ void SetByteBitAt140Mask1(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x141caeb20
+// @f4 0x141caeb20  bsmain/BSValueNode.h:52
 struct Obj {
     char m_pad[0x144];
     int m_value;
@@ -1135,7 +1135,7 @@ struct Obj {
 
 void BSValueNode_SetValue(Obj* self, int v) { self->m_value = v; }
 
-// @f4 0x142af46b0
+// @f4 0x142af46b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSValueNode();
 void atexit_atonexit(void (*cleanup)());
@@ -1147,7 +1147,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode
 
-// @f4 0x142af46c0
+// @f4 0x142af46c0  bsmain/BSValueNode.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSValueNode_ms_RTTI;

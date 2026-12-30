@@ -12,7 +12,7 @@
 #include "NiAVObject.h"
 #include "types/BSPortalGraph.h"
 
-// @f4 0x1427d4f90
+// @f4 0x1427d4f90  bsshader/BSShaderManager.cpp:383
 namespace ns_BSShaderManager_Initialize {
 // Renderer start-up: loads the shader package, builds the shader sets, fills the
 // shader callback tables and makes the eye cube map and the gore test texture set.
@@ -386,7 +386,7 @@ void BSShaderManager::Initialize()
 }
 }   // namespace ns_BSShaderManager_Initialize
 
-// @f4 0x1427d61f0
+// @f4 0x1427d61f0  bsshader/BSShaderManager.cpp:958
 namespace ns_BSShaderManager_GetTexture {
 class NiTexture : public NiRefObject
 {
@@ -468,7 +468,7 @@ void BSShaderManager::GetTexture(const char* apFilename, bool abCheckHardDrive, 
 }
 }   // namespace ns_BSShaderManager_GetTexture
 
-// @f4 0x1427d7170
+// @f4 0x1427d7170  bsshader/BSShaderManager.cpp:1318
 namespace ns_BSShaderManager_StartMapForInstancing {
 
 class BSInstanceGroup : public NiAVObject {
@@ -539,28 +539,28 @@ bool BSShaderManager::StartMapForInstancing()
 }
 }   // namespace ns_BSShaderManager_StartMapForInstancing
 
-// @f4 0x142b4af50
+// @f4 0x142b4af50  bsshader/BSShaderManager.cpp:122
 namespace ns_init_bDo30VFog {
 // src: PC_PDB_2019 0x142b4af50: bDo30VFog. One definition, two functions: its dynamic initializer 0x142b4af50 and its atexit
 // destructor 0x142c08be0.
 SettingT<INISettingCollection> bDo30VFog("bDo30VFog:Display", true);
 }   // namespace ns_init_bDo30VFog
 
-// @f4 0x142b4afb0
+// @f4 0x142b4afb0  bsshader/BSShaderManager.cpp:125
 namespace ns_init_bDoTestHDR {
 // src: PC_PDB_2019 0x142b4afb0: bDoTestHDR. One definition, two functions: its dynamic initializer 0x142b4afb0 and its atexit
 // destructor 0x142c08c20.
 SettingT<INISettingCollection> bDoTestHDR("bDoTestHDR:Display", false);
 }   // namespace ns_init_bDoTestHDR
 
-// @f4 0x142b4b010
+// @f4 0x142b4b010  bsshader/BSShaderManager.cpp:123
 namespace ns_init_bImageSpace {
 // src: PC_PDB_2019 0x142b4b010: bImageSpace. One definition, two functions: its dynamic initializer 0x142b4b010 and its atexit
 // destructor 0x142c08c60.
 SettingT<INISettingCollection> bImageSpace("bImageSpaceEffects:Display", true);
 }   // namespace ns_init_bImageSpace
 
-// @f4 0x142b4b220
+// @f4 0x142b4b220  bsshader/BSShaderManager.cpp:128
 // src: PC_PDB_2019 0x142b4b220: sAntiAliasing. One definition, two functions: its dynamic initializer 0x142b4b220 and its atexit
 // destructor 0x142c08da0.
 SettingT<INIPrefSettingCollection> sAntiAliasing("sAntiAliasing:Display", "TAA");

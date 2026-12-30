@@ -16,7 +16,7 @@
 #include "NiAVObject.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141db5380
+// @f4 0x141db5380  bshavok/bhkRagdollPenetrationUtil.cpp:96
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_bhkRagdollPenetrationUtil_ctor {
@@ -142,7 +142,7 @@ bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141db5490
+// @f4 0x141db5490  bshavok/bhkRagdollPenetrationUtil.cpp:301
 namespace ns_bhkRagdollPenetrationUtil_Initialize {
 struct ScopedMemoryContext {
   uint32_t saved;
@@ -407,7 +407,7 @@ bool bhkRagdollPenetrationUtil::Initialize(NiAVObject *apRoot, int aiGroup) {
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_Initialize
 
-// @f4 0x141db5aa0
+// @f4 0x141db5aa0  bshavok/bhkRagdollPenetrationUtil.cpp:118
 namespace ns_bhkRagdollPenetrationUtil_Update {
 class hknpBSWorld;
 class hknpPhysicsSystem {
@@ -647,7 +647,7 @@ void bhkRagdollPenetrationUtil::Update() {
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_Update
 
-// @f4 0x141db6240
+// @f4 0x141db6240  bshavok/bhkRagdollPenetrationUtil.cpp:483
 namespace ns_bhkRagdollPenetrationUtil_Clear {
 // src: PC_PDB_2019 0x141db6240
 
@@ -720,7 +720,7 @@ void bhkRagdollPenetrationUtil::Clear()
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_Clear
 
-// @f4 0x141db6350
+// @f4 0x141db6350  bshavok/bhkRagdollPenetrationUtil.cpp:66
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_dtor {
 // Marker slot in the Havok thread-local block.
 extern __declspec(thread) unsigned int etMemContextS;
@@ -800,7 +800,7 @@ ConstrainedSystem::~ConstrainedSystem()
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_dtor
 
-// @f4 0x141db6400
+// @f4 0x141db6400  bshavok/bhkRagdollPenetrationUtil.cpp:77
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_ClearRagdollBodyCollideFlags {
 
 class hkaNpRagdollPenetrationDetector;

@@ -35,7 +35,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BSPathingNode.h"
 
-// @f4 0x1406f46d0
+// @f4 0x1406f46d0  shared/ai/BGSProcedureSandbox.cpp:2911
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1638,7 +1638,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1406fb0b0
+// @f4 0x1406fb0b0  shared/ai/BGSProcedureSandbox.cpp:2779
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PathIsSmooth {

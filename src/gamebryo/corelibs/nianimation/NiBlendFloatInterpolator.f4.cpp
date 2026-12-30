@@ -4,7 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x141c250d0
+// @f4 0x141c250d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:141
 namespace ns_NiBlendFloatInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -84,7 +84,7 @@ NiObject* NiBlendFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiBlendFloatInterpolator_CreateClone
 
-// @f4 0x141c252f0
+// @f4 0x141c252f0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;

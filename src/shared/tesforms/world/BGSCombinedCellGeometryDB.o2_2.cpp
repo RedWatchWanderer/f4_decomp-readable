@@ -5,7 +5,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x14035d330
+// @f4 0x14035d330  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1511
 // src: PC_PDB_2019 0x14035d330
 // BGSCombinedCellGeometryDB::CheckHandleForCell
 // (Shared/TESForms/World/BGSCombinedCellGeometryDB.cpp)
@@ -151,7 +151,7 @@ BSResource::ErrorCode BGSCombinedCellGeometryDB::CheckHandleForCell(Handle& arHa
     return eResult;
 }
 
-// @f4 0x14036b960
+// @f4 0x14036b960  bssystem/BSTBTreeFile.h:324
 #pragma push_macro("memmove_s")
 namespace ns_BSBTreeFile_PageBasics_MoveLeft {
 extern int (__cdecl *imp_memmove_s)(void*, size_t, const void*, size_t);

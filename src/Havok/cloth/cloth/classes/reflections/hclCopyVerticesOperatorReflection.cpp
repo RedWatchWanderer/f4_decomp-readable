@@ -7,7 +7,7 @@
 #include "shared/Member10_Object.h"
 #include "havok_base.h"
 
-// @f4 0x141dfb650
+// @f4 0x141dfb650  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:65
 namespace ns_hclCopyVerticesOperator_staticClass {
 extern char hclCopyVerticesOperatorClass;
 
@@ -23,7 +23,7 @@ const void* BGSProcedureRangeExecState::hclCopyVerticesOperator_staticClass() co
 }
 }   // namespace ns_hclCopyVerticesOperator_staticClass
 
-// @f4 0x141dfb6a0
+// @f4 0x141dfb6a0  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclCopyVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthclCopyVerticesOperator(hclCopyVerticesOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclCopyVerticesOperator
 
-// @f4 0x141dfb6b0
+// @f4 0x141dfb6b0  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:82
 namespace ns_getVtablehclCopyVerticesOperator {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclOperator_vftable[];
@@ -66,7 +66,7 @@ const void* const* getVtablehclCopyVerticesOperator()
 }
 }   // namespace ns_getVtablehclCopyVerticesOperator
 
-// @f4 0x141dfb6e0
+// @f4 0x141dfb6e0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.h:119
 // The default constructor of hclCopyVerticesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (4).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -103,7 +103,7 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
     type = 4;
 }
 
-// @f4 0x141dfb720
+// @f4 0x141dfb720  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.h:33
 namespace ns_hclCopyVerticesOperator_dtor {
 struct hkStringPtr
 {
@@ -128,7 +128,7 @@ void hclCopyVerticesOperator_dtor(hclCopyVerticesOperator* apThis)
 }
 }   // namespace ns_hclCopyVerticesOperator_dtor
 
-// @f4 0x141dfb760
+// @f4 0x141dfb760  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.h:26
 namespace ns_hclCopyVerticesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -213,7 +213,7 @@ hclCopyVerticesOperator* hclCopyVerticesOperator_scalar_deleting_dtor(hclCopyVer
 }
 }   // namespace ns_hclCopyVerticesOperator_scalar_deleting_dtor
 
-// @f4 0x142b0c560
+// @f4 0x142b0c560  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:62
 extern unsigned char hclCopyVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclCopyVerticesOperatorClass[];
@@ -225,7 +225,7 @@ void init_hclCopyVerticesOperatorClass()
     hkClass_ctor(hclCopyVerticesOperatorClass, "hclCopyVerticesOperator", hclOperatorClass, 56, 0, 0, 0, 0, hclCopyVerticesOperatorClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c5d0
+// @f4 0x142b0c5d0  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:104
 extern const void* hclCopyVerticesOperatorTypeInfo;
 extern const void* hclCopyVerticesOperatorTypeInfo_m_scopedName;
 extern void (*hclCopyVerticesOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -10,7 +10,7 @@
 #include "types/NiOBBox.h"
 #include "types/NiOBBLeaf.h"
 
-// @f4 0x141c05eb0
+// @f4 0x141c05eb0  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:652
 namespace ns_NiOBBLeaf_FindIntersections {
 // src: PC_PDB_2019 0x141c05eb0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, virtual slots)
@@ -212,7 +212,7 @@ int NiOBBLeaf::FindIntersections(const NiPoint3& origin, const NiPoint3& dir, Ni
 }
 }   // namespace ns_NiOBBLeaf_FindIntersections
 
-// @f4 0x141c062f0
+// @f4 0x141c062f0  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:173
 struct SweepPoint {
     float x, y, z;
 
@@ -405,7 +405,7 @@ int NiOBBLeaf_TentativeCollision(float duration, const SweepPoint &normal, float
     return 0;
 }
 
-// @f4 0x141c06c50
+// @f4 0x141c06c50  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:343
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

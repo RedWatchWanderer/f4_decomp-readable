@@ -77,7 +77,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatGroupDetectionListener.h"
 
-// @f4 0x141024020
+// @f4 0x141024020  game/ai/combat/CombatGroup.cpp:230
 namespace ns_CombatActor_SaveGame {
 // src: PC_PDB_2019 0x141024020 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -321,7 +321,7 @@ void CombatActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, const CombatGrou
 }
 }   // namespace ns_CombatActor_SaveGame
 
-// @f4 0x141024c40
+// @f4 0x141024c40  game/ai/combat/CombatGroup.cpp:491
 namespace ns_CombatSearchLocation_SaveGame {
 // src: PC_PDB_2019 0x141024c40 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, the save helpers'
@@ -583,7 +583,7 @@ void CombatSearchLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatSearchLocation_SaveGame
 
-// @f4 0x141024fc0
+// @f4 0x141024fc0  game/ai/combat/CombatGroup.cpp:544
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -695,7 +695,7 @@ void CombatCluster::Update()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141025150
+// @f4 0x141025150  game/ai/combat/CombatGroup.cpp:575
 namespace ns_CombatCluster_Clone {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -826,7 +826,7 @@ CombatCluster* CombatCluster::Clone() const
 }
 }   // namespace ns_CombatCluster_Clone
 
-// @f4 0x141025460
+// @f4 0x141025460  game/ai/combat/CombatGroup.cpp:624
 namespace ns_CombatCluster_SaveGame {
 
 template <int IndexBits, int AgeBits>
@@ -980,7 +980,7 @@ void CombatCluster::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatCluster_SaveGame
 
-// @f4 0x141025910
+// @f4 0x141025910  game/ai/combat/CombatGroup.cpp:658
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1252,7 +1252,7 @@ CombatGroup::~CombatGroup() {
 }   // namespace ns_CombatGroup_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141025e60
+// @f4 0x141025e60  game/ai/combat/CombatGroup.cpp:779
 namespace ns_CombatGroup_CopyTarget {
 
 template <int IndexBits, int AgeBits>
@@ -1363,7 +1363,7 @@ bool CombatGroup::CopyTarget(const CombatTarget& arCombatTarget)
 }
 }   // namespace ns_CombatGroup_CopyTarget
 
-// @f4 0x141025f90
+// @f4 0x141025f90  game/ai/combat/CombatGroup.cpp:830
 namespace ns_CombatGroup_IsTarget {
 class Actor;
 struct CombatGroup {
@@ -1398,7 +1398,7 @@ bool CombatGroup::IsTarget(void* apActor)
 }
 }   // namespace ns_CombatGroup_IsTarget
 
-// @f4 0x1410260c0
+// @f4 0x1410260c0  game/ai/combat/CombatGroup.cpp:917
 namespace ns_CombatGroup_CanAddTarget {
 
 template <int IndexBits, int AgeBits>
@@ -1517,7 +1517,7 @@ bool CombatGroup::CanAddTarget(Actor* apActor) const
 }
 }   // namespace ns_CombatGroup_CanAddTarget
 
-// @f4 0x1410261a0
+// @f4 0x1410261a0  game/ai/combat/CombatGroup.cpp:935
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_CheckSplitGroupForTarget {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1700,7 +1700,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
 }   // namespace ns_CombatGroup_CheckSplitGroupForTarget
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x141026550
+// @f4 0x141026550  game/ai/combat/CombatGroup.cpp:1000
 namespace ns_CombatGroup_AddMember {
 extern "C" unsigned BSUntypedPointerHandle_21_5_hNull;           // hNull.iBits // src: PDB 1.10.155
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatManager;    // CombatManager instance // src: PDB 1.10.155
@@ -1859,7 +1859,7 @@ bool CombatGroup::AddMember(Actor* apActor)  // src: PC_PDB_2019 0x141026550
 }
 }   // namespace ns_CombatGroup_AddMember
 
-// @f4 0x1410267e0
+// @f4 0x1410267e0  game/ai/combat/CombatGroup.cpp:1109
 namespace ns_CombatGroup_IsMember {
 class Actor;
 void BSReadWriteLock_LockForRead(void* lock);
@@ -1885,7 +1885,7 @@ bool CombatGroup::IsMember(Actor* apActor)
 }
 }   // namespace ns_CombatGroup_IsMember
 
-// @f4 0x1410268e0
+// @f4 0x1410268e0  game/ai/combat/CombatGroup.cpp:1127
 namespace ns_CombatGroup_CanAddMember {
 
 template <int IndexBits, int AgeBits>
@@ -2006,7 +2006,7 @@ bool CombatGroup::CanAddMember(Actor* apActor) const
 }
 }   // namespace ns_CombatGroup_CanAddMember
 
-// @f4 0x141028db0
+// @f4 0x141028db0  game/ai/combat/CombatGroup.cpp:2298
 namespace ns_CombatGroup_IsTargetLocationSuspected {
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float fCombatDetectionSuspectedAttackTimeLimit_uValue_str;
@@ -2111,7 +2111,7 @@ bool CombatGroup::IsTargetLocationSuspected(Actor& arTarget) const
 }
 }   // namespace ns_CombatGroup_IsTargetLocationSuspected
 
-// @f4 0x141028eb0
+// @f4 0x141028eb0  game/ai/combat/CombatGroup.cpp:2316
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_BuildTargetLastSeenLocationArray {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2279,7 +2279,7 @@ void CombatGroup::BuildTargetLastSeenLocationArray(BSTArray<NiPoint3, BSTArrayHe
 }   // namespace ns_CombatGroup_BuildTargetLastSeenLocationArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14102b110
+// @f4 0x14102b110  game/ai/combat/CombatGroup.cpp:2952
 namespace ns_CombatGroup_ComputeMemberHealthPercentage {
 
 template <int IndexBits, int AgeBits>
@@ -2419,7 +2419,7 @@ float CombatGroup::ComputeMemberHealthPercentage() const
 }
 }   // namespace ns_CombatGroup_ComputeMemberHealthPercentage
 
-// @f4 0x14102b400
+// @f4 0x14102b400  game/ai/combat/CombatGroup.cpp:2900
 namespace ns_CombatGroup_IsInCombatWithGuard {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -2536,7 +2536,7 @@ Actor* CombatGroup::IsInCombatWithGuard() const
 }
 }   // namespace ns_CombatGroup_IsInCombatWithGuard
 
-// @f4 0x14102d020
+// @f4 0x14102d020  game/ai/combat/CombatGroup.cpp:3361
 namespace ns_CombatGroup_BuildSearchTeleportDoorArray {
 class CombatCluster;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2685,7 +2685,7 @@ void CombatGroup::BuildSearchTeleportDoorArray()
 }
 }   // namespace ns_CombatGroup_BuildSearchTeleportDoorArray
 
-// @f4 0x14102d720
+// @f4 0x14102d720  game/ai/combat/CombatGroup.cpp:3487
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2833,7 +2833,7 @@ void CombatGroup::AddSearchLocation(Actor* apActor, const BGSWorldLocation& arLo
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14102dfe0
+// @f4 0x14102dfe0  game/ai/combat/CombatGroup.cpp:3677
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -3078,7 +3078,7 @@ void CombatGroup::UpdateClusters() {
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x14102fc80
+// @f4 0x14102fc80  game/ai/combat/CombatGroup.cpp:4144
 namespace ns_CombatGroup_FinishLoadGame {
 class TESPackage;
 class CombatController;
@@ -3513,7 +3513,7 @@ void CombatGroup::FinishLoadGame(BGSLoadGameBuffer*)
 }
 }   // namespace ns_CombatGroup_FinishLoadGame
 
-// @f4 0x141030610
+// @f4 0x141030610  game/ai/combat/CombatGroup.cpp:1080
 namespace ns_CombatGroup_RemoveMember_uint {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3650,7 +3650,7 @@ void CombatGroup::RemoveMember(unsigned int auiIndex)
 }
 }   // namespace ns_CombatGroup_RemoveMember_uint
 
-// @f4 0x141030850
+// @f4 0x141030850  game/ai/combat/CombatGroup.cpp:1202
 namespace ns_CombatGroup_CheckRemoveCombatTarget {
 class CombatGroup;
 class Actor;
@@ -3915,7 +3915,7 @@ bool CombatGroup::CheckRemoveCombatTarget(CombatTarget *apCombatTarget) const {
 }
 }   // namespace ns_CombatGroup_CheckRemoveCombatTarget
 
-// @f4 0x141032b80
+// @f4 0x141032b80  game/ai/combat/CombatBlackboard.inl:403
 namespace ns_CombatGroup_lambda_39929875_operator_call {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -4078,7 +4078,7 @@ BSContainer::ForEachResult Unknown_Lambda::CombatGroup_lambda_39929875_operator_
 }
 }   // namespace ns_CombatGroup_lambda_39929875_operator_call
 
-// @f4 0x141033190
+// @f4 0x141033190  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_CombatSearchDoor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -4158,7 +4158,7 @@ uint32_t Unknown_Array::BSTArray_Add_CombatSearchDoor(TESObjectREFR* aP0, Unknow
 }
 }   // namespace ns_BSTArray_Add_CombatSearchDoor
 
-// @f4 0x141033e20
+// @f4 0x141033e20  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_CombatStrengthActorData_CombatMember {
 float TESObjectREFR_GetHealth(TESBoundObject* object);
 
@@ -4206,7 +4206,7 @@ void WeightedItemArray::BSTArray_ConstructItems_CombatStrengthActorData(uint32_t
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatStrengthActorData_CombatMember
 
-// @f4 0x141033ec0
+// @f4 0x141033ec0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_CombatTarget {
 class BSHandleRefObject {
 public:
@@ -4259,7 +4259,7 @@ void BSTArray<CombatStrengthActorData, BSScrapArrayAllocator>::ConstructItems(un
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTarget
 
-// @f4 0x141034730
+// @f4 0x141034730  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_CombatTarget {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4353,7 +4353,7 @@ template bool BSTArray<CombatTarget, BSTArrayHeapAllocator>::
 }   // namespace ns_BSTArray_CopyTo_CombatTarget
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1410356b0
+// @f4 0x1410356b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_71bcb00b {
 template <class T0, class T1> class BSTArray;
 
@@ -4504,7 +4504,7 @@ BSContainer::ForEachResult BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach
 template BSContainer::ForEachResult BSTArray<ActorHandle, BSTArrayHeapAllocator>::ForEach<LookupActorFunctor>(const LookupActorFunctor& functor);
 }   // namespace ns_BSTArray_ForEach_lambda_71bcb00b
 
-// @f4 0x141036440
+// @f4 0x141036440  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_39929875 {
 
 template <int IndexBits, int AgeBits>
@@ -4694,7 +4694,7 @@ typedef RefHandleSet::SetForEachConstShimFunctor<lambda_7ac1b1199dc419738dd9bbac
 template void RefHandleTable::ForEachImpl<SaveRefShimFunctor>(const SaveRefShimFunctor& aFunctor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_39929875
 
-// @f4 0x141036d50
+// @f4 0x141036d50  game/ai/combat/CombatBlackboard.inl:217
 namespace ns_CombatBlackboard_HasData_Actor {
 // Answers, under the blackboard's read lock, whether the actor-handle set stored under a key holds the given handle
 // (false when the key has no set).
@@ -4773,7 +4773,7 @@ bool CombatBlackboard::HasData<BSPointerHandle<Actor>, BSPointerHandle<Actor> >(
 }
 }   // namespace ns_CombatBlackboard_HasData_Actor
 
-// @f4 0x141036e30
+// @f4 0x141036e30  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatActorKilledEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -4858,7 +4858,7 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatActorKilledEvent
 
-// @f4 0x141036f20
+// @f4 0x141036f20  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatGroupMergedEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -4943,7 +4943,7 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatGroupMergedEvent
 
-// @f4 0x141037970
+// @f4 0x141037970  game/ai/combat/CombatBlackboard.inl:387
 namespace ns_CombatBlackboardUtilities_SaveObject_Actor {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
@@ -5083,7 +5083,7 @@ void SaveObject<const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >(B
 }
 }   // namespace ns_CombatBlackboardUtilities_SaveObject_Actor
 
-// @f4 0x1410387a0
+// @f4 0x1410387a0  game/ai/combat/CombatGroup.h:268
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatCluster_ctor {
@@ -5160,7 +5160,7 @@ CombatCluster::CombatCluster()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14103bd40
+// @f4 0x14103bd40  game/ai/combat/CombatGroup.h:179
 namespace ns_CombatMember_QActiveCluster {
 
 // src: PC_PDB_2019 (CombatObject: a reference-counted combat object)

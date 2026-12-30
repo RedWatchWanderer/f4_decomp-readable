@@ -23,7 +23,7 @@
 #include "enums/BSGraphics.h"
 #include "types/BSLight.h"
 
-// @f4 0x1428c0130
+// @f4 0x1428c0130  bsshader/shaders/BSDFLightShader.cpp:71
 namespace ns_BSDFLightShader_ctor {
 struct NiObject {
   virtual ~NiObject();
@@ -133,7 +133,7 @@ BSDFLightShader *BSDFLightShader_ctor(BSDFLightShader *shader) {
 }
 }   // namespace ns_BSDFLightShader_ctor
 
-// @f4 0x1428c0430
+// @f4 0x1428c0430  bsshader/shaders/BSDFLightShader.cpp:118
 namespace ns_BSDFLightShader_dtor {
 
 template <class T>
@@ -196,7 +196,7 @@ void* BSDFLightShader::BSDFLightShader_dtor()
 }
 }   // namespace ns_BSDFLightShader_dtor
 
-// @f4 0x1428c04e0
+// @f4 0x1428c04e0  bsshader/shaders/BSDFLightShader.cpp:224
 namespace ns_BSDFLightShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -287,7 +287,7 @@ void BSDFLightShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSDFLightShader_RestoreTechnique
 
-// @f4 0x1428c06a0
+// @f4 0x1428c06a0  bsshader/shaders/BSDFLightShader.cpp:171
 namespace ns_BSDFLightShader_SetupTechnique {
 class BSDFLightShader {
 public:
@@ -344,7 +344,7 @@ bool BSDFLightShader::SetupTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSDFLightShader_SetupTechnique
 
-// @f4 0x1428c0760
+// @f4 0x1428c0760  bsshader/shaders/BSDFLightShader.cpp:255
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
@@ -352,7 +352,7 @@ void BSDFLightShader::SetupMaterial(const BSShaderMaterial* material)
 {
 }
 
-// @f4 0x1428c0770
+// @f4 0x1428c0770  bsshader/shaders/BSDFLightShader.cpp:264
 namespace ns_BSDFLightShader_RestoreMaterial {
 
 class BSDFLightShader {
@@ -366,7 +366,7 @@ void BSDFLightShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSDFLightShader_RestoreMaterial
 
-// @f4 0x1428c31a0
+// @f4 0x1428c31a0  bsshader/shaders/BSDFLightShader.cpp:966
 namespace ns_BSDFLightShader_SetupPointLightGeometryStencil {
 class BSLight;
 class BSDFLightShader : public BSShader {
@@ -466,7 +466,7 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
 }
 }   // namespace ns_BSDFLightShader_SetupPointLightGeometryStencil
 
-// @f4 0x1428c3490
+// @f4 0x1428c3490  bsshader/shaders/BSDFLightShader.cpp:911
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_BSDFLightShader_SetupPointLightTransforms {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -665,7 +665,7 @@ void BSDFLightShader::SetupPointLightTransforms(BSLight* apLight, BSGraphics::Co
 }   // namespace ns_BSDFLightShader_SetupPointLightTransforms
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1428c37a0
+// @f4 0x1428c37a0  bsshader/shaders/BSDFLightShader.cpp:1000
 namespace ns_BSDFLightShader_SetupPointLightGeometry {
 extern "C" float powf(float, float);
 
@@ -1040,7 +1040,7 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
 }
 }   // namespace ns_BSDFLightShader_SetupPointLightGeometry
 
-// @f4 0x1428c4290
+// @f4 0x1428c4290  bsshader/shaders/BSDFLightShader.cpp:1140
 namespace ns_BSDFLightShader_RestoreGeometry {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -1128,13 +1128,13 @@ void BSDFLightShader::RestoreGeometry()
 }
 }   // namespace ns_BSDFLightShader_RestoreGeometry
 
-// @f4 0x1428c43b0
+// @f4 0x1428c43b0  bsshader/shaders/BSDFLightShader.cpp:126
 int BSDFLightShader_GetShaderDeclFromID()
 {
     return 0;
 }
 
-// @f4 0x1428c43c0
+// @f4 0x1428c43c0  bsshader/shaders/BSDFLightShader.cpp:1163
 namespace ns_BSDFLightShader_GetTechniqueName {
 extern const char str_BSDFLight[];
 extern const char str_Dir[];
@@ -1158,7 +1158,7 @@ void BSDFLightShader::GetTechniqueName(uint32_t auiTechniqueID, char* apBuffer, 
 }
 }   // namespace ns_BSDFLightShader_GetTechniqueName
 
-// @f4 0x1428c4450
+// @f4 0x1428c4450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDFLightShader_lambda_c9393e93_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1180,7 +1180,7 @@ bool BSDFLightShader_lambda_c9393e93_operator_call(HandleOwner* owner, void** aH
 }
 }   // namespace ns_BSDFLightShader_lambda_c9393e93_operator_call
 
-// @f4 0x1428c44e0
+// @f4 0x1428c44e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDFLightShader_lambda_f3711cc4_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1193,7 +1193,7 @@ bool BSDFLightShader_lambda_f3711cc4_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSDFLightShader_lambda_f3711cc4_operator_call
 
-// @f4 0x1428c4500
+// @f4 0x1428c4500  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1203,7 +1203,7 @@ bool BSDFLightShader_lambda_f3711cc4_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x1428c4590
+// @f4 0x1428c4590  WindowsKits/8.0/include/um/directxmathmatrix.inl:3046
 struct Matrix {
     __m128 rows[4];
 };
@@ -1240,7 +1240,7 @@ void* BSDFLightShader_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSDFLightShader_scalar_deleting_dtor
 
-// @f4 0x142b4fa80
+// @f4 0x142b4fa80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDFLightShader {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSDFLightShader;

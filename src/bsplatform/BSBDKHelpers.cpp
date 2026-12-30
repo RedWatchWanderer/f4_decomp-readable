@@ -38,7 +38,7 @@ int FormatWideStringV(wchar_t* buffer, size_t count, const wchar_t* format, va_l
 }
 }   // namespace ns_FormatWideStringV
 
-// @f4 0x14259bdb0
+// @f4 0x14259bdb0  bsplatform/BSBDKHelpers.cpp:38
 uint8_t BSPlatform_ConvertBdk(int value)
 {
     switch (value)
@@ -54,7 +54,7 @@ uint8_t BSPlatform_ConvertBdk(int value)
     }
 }
 
-// @f4 0x14259be10
+// @f4 0x14259be10  bsplatform/BSBDKHelpers.cpp:61
 namespace ns_BSPlatform_GetBDKPlatform {
 // Maps 0 to 3, 1 to 2 and 2 to 1; anything else gives 3.  src: reasoned name
 int ReverseThreeWayIndex(int aePlatform)
@@ -72,7 +72,7 @@ int ReverseThreeWayIndex(int aePlatform)
 }
 }   // namespace ns_BSPlatform_GetBDKPlatform
 
-// @f4 0x14259be40
+// @f4 0x14259be40  bsplatform/BSBDKHelpers.cpp:79
 // src: reasoned name. The only caller passes the result as the reason of a "bnet::Ugc::Flag" request from BSModsManager;
 // reasons 1..7 carry over unchanged and anything else becomes 0.
 int ToBNetUgcFlagReason(int reason)
@@ -90,7 +90,7 @@ int ToBNetUgcFlagReason(int reason)
     }
 }
 
-// @f4 0x14259beb0
+// @f4 0x14259beb0  bsplatform/BSBDKHelpers.cpp:102
 // Maps a kind to a value (1 -> 1; 2 -> 2; 3 -> 3; 4 -> 4; 5 -> 5; 6 -> 6; 7 -> 7; 8 -> 8; 9 -> 9; 10 -> 10; 11 ->
 // 11; 12 -> 12; 13 -> 13; 14 -> 14; 15 -> 15; 16 -> 16; anything else -> 0). Real names unknown.
 
@@ -136,7 +136,7 @@ int32_t BSPlatform_GetBDKSortType(int32_t kind)
     }
 }
 
-// @f4 0x14259bf80
+// @f4 0x14259bf80  bsplatform/BSBDKHelpers.cpp:134
 namespace ns_BSPlatform_GetBDKSortOrder {
 // Is the value 0x10?
 int BSPlatform_GetBDKSortOrder(int aeSearchOrder)
@@ -145,7 +145,7 @@ int BSPlatform_GetBDKSortOrder(int aeSearchOrder)
 }
 }   // namespace ns_BSPlatform_GetBDKSortOrder
 
-// @f4 0x14259bf90
+// @f4 0x14259bf90  bsplatform/BSBDKHelpers.cpp:150
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
 extern "C" const char str_esmx;
 extern "C" const char str_es_419;
@@ -163,7 +163,7 @@ extern "C" const char* BSPlatform_GetBDKLanguageFromBGSLanguage(const char* name
     return name;
 }
 
-// @f4 0x14259bff0
+// @f4 0x14259bff0  bsplatform/BSBDKHelpers.cpp:173
 // Maps 1 to 2 and 2 to 1; anything else gives 0.  src: reasoned name
 // What the values stand for is not known yet.
 int SwapOneAndTwo(int value)
@@ -178,7 +178,7 @@ int SwapOneAndTwo(int value)
     }
 }
 
-// @f4 0x14259c010
+// @f4 0x14259c010  bsplatform/BSBDKHelpers.cpp:236
 namespace ns_BSPlatform_GetBNetResult {
 struct ResultMapping {
     uint64_t serviceCode;
@@ -551,7 +551,7 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
 }
 }   // namespace ns_BSPlatform_GetBNetResult
 
-// @f4 0x14259f520
+// @f4 0x14259f520  bsplatform/BSBDKHelpers.cpp:191
 // Returns 0 for 0, 1 for 1, and 2 for anything else.  src: reasoned name
 // What the values stand for is not known yet.
 int ClampToThreeStates(int value)
@@ -566,7 +566,7 @@ int ClampToThreeStates(int value)
     }
 }
 
-// @f4 0x14259f540
+// @f4 0x14259f540  bsplatform/BSBDKHelpers.cpp:208
 extern void* pProductNameC;
 
 void* BSPlatform_GetProductName()
@@ -574,7 +574,7 @@ void* BSPlatform_GetProductName()
     return pProductNameC;
 }
 
-// @f4 0x14259f550
+// @f4 0x14259f550  bsplatform/BSBDKHelpers.cpp:217
 namespace ns_BSPlatform_GetVirtualCurrencyId {
 extern void* pCreationCreditsIdC;
 
@@ -584,7 +584,7 @@ void* BSPlatform_GetVirtualCurrencyId()
 }
 }   // namespace ns_BSPlatform_GetVirtualCurrencyId
 
-// @f4 0x14259f560
+// @f4 0x14259f560  bsplatform/BSBDKHelpers.cpp:226
 extern uint32_t bnet_GetCurrentPlatform(const void *source);
 // src: reasoned mapping from an external status to the compact local state.
 uint32_t MapExternalStatus(const void *source) {
@@ -596,7 +596,7 @@ uint32_t MapExternalStatus(const void *source) {
   }
 }
 
-// @f4 0x14259f5a0
+// @f4 0x14259f5a0  bsplatform/BSBDKHelpers.cpp:615
 namespace ns_BSPlatform_GetBNetResultString {
 struct ResultName { uint32_t code; const char* name; };
 struct NameTable;
@@ -1014,7 +1014,7 @@ const char* BSPlatform_GetBNetResultString(uint32_t aeResult) {
 }
 }   // namespace ns_BSPlatform_GetBNetResultString
 
-// @f4 0x1425a2290
+// @f4 0x1425a2290  bsplatform/BSBDKHelpers.cpp:1025
 namespace ns_BSPlatform_GetBNetResultUserMessage {
 struct ResultName { uint32_t code; const char* name; };
 struct NameTable;
@@ -1433,7 +1433,7 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t aeResult) {
 }
 }   // namespace ns_BSPlatform_GetBNetResultUserMessage
 
-// @f4 0x1425a4f60
+// @f4 0x1425a4f60  VC/utility:182
 namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers {
 // A pointer and a 32-bit value.
 struct PointerAndValue
@@ -1453,7 +1453,7 @@ PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_
 }
 }   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
 
-// @f4 0x1425a4f70
+// @f4 0x1425a4f70  VC/utility:138
 extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2(void* dest, void* src, uint32_t* val)
 {
     *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(src);
@@ -1462,7 +1462,7 @@ extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
     return dest;
 }
 
-// @f4 0x1425a4f80
+// @f4 0x1425a4f80  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_5 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1483,7 +1483,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_5(CountedCell25a4* sel
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_5
 
-// @f4 0x1425a4f90
+// @f4 0x1425a4f90  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_8 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1504,7 +1504,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_8(CountedCell25a4* sel
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_8
 
-// @f4 0x1425a4fa0
+// @f4 0x1425a4fa0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_9 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1525,7 +1525,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_9(CountedCell25a4* sel
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_9
 
-// @f4 0x1425a4fb0
+// @f4 0x1425a4fb0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_10 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1546,7 +1546,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_10(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_10
 
-// @f4 0x1425a4fc0
+// @f4 0x1425a4fc0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_16 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1567,7 +1567,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_16(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_16
 
-// @f4 0x1425a4fd0
+// @f4 0x1425a4fd0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_17 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1588,7 +1588,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_17(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_17
 
-// @f4 0x1425a4fe0
+// @f4 0x1425a4fe0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_18 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1609,7 +1609,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_18(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_18
 
-// @f4 0x1425a4ff0
+// @f4 0x1425a4ff0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_19 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1630,7 +1630,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_19(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_19
 
-// @f4 0x1425a5000
+// @f4 0x1425a5000  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_20 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1651,7 +1651,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_20(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_20
 
-// @f4 0x1425a5010
+// @f4 0x1425a5010  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_21 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1672,7 +1672,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_21(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_21
 
-// @f4 0x1425a5020
+// @f4 0x1425a5020  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_22 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1693,7 +1693,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_22(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_22
 
-// @f4 0x1425a5030
+// @f4 0x1425a5030  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_23 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1714,7 +1714,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_23(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_23
 
-// @f4 0x1425a5040
+// @f4 0x1425a5040  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_24 {
 void *std_pair_BSPlatform_BNetResult_char_ctor_24(void *object, const uint32_t *_Val1, uint64_t _Val2) {
   uint32_t value = *_Val1;
@@ -1725,7 +1725,7 @@ void *std_pair_BSPlatform_BNetResult_char_ctor_24(void *object, const uint32_t *
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_24
 
-// @f4 0x1425a5050
+// @f4 0x1425a5050  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_25 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1746,7 +1746,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_25(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_25
 
-// @f4 0x1425a5060
+// @f4 0x1425a5060  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_26 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1767,7 +1767,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_26(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_26
 
-// @f4 0x1425a5070
+// @f4 0x1425a5070  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_27 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1788,7 +1788,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_27(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_27
 
-// @f4 0x1425a5080
+// @f4 0x1425a5080  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_28 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1809,7 +1809,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_28(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_28
 
-// @f4 0x1425a5090
+// @f4 0x1425a5090  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_29 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1830,7 +1830,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_29(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_29
 
-// @f4 0x1425a50a0
+// @f4 0x1425a50a0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_30 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1851,7 +1851,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_30(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_30
 
-// @f4 0x1425a50b0
+// @f4 0x1425a50b0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_31 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1872,7 +1872,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_31(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_31
 
-// @f4 0x1425a50c0
+// @f4 0x1425a50c0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_32 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1893,7 +1893,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_32(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_32
 
-// @f4 0x1425a50d0
+// @f4 0x1425a50d0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_33 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1914,7 +1914,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_33(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_33
 
-// @f4 0x1425a50e0
+// @f4 0x1425a50e0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_34 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1935,7 +1935,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_34(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_34
 
-// @f4 0x1425a50f0
+// @f4 0x1425a50f0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_35 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1956,7 +1956,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_35(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_35
 
-// @f4 0x1425a5100
+// @f4 0x1425a5100  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_36 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1977,7 +1977,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_36(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_36
 
-// @f4 0x1425a5110
+// @f4 0x1425a5110  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_37 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -1998,7 +1998,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_37(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_37
 
-// @f4 0x1425a5120
+// @f4 0x1425a5120  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_38 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2019,7 +2019,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_38(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_38
 
-// @f4 0x1425a5130
+// @f4 0x1425a5130  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_39 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2040,7 +2040,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_39(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_39
 
-// @f4 0x1425a5140
+// @f4 0x1425a5140  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_40 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2061,7 +2061,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_40(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_40
 
-// @f4 0x1425a5150
+// @f4 0x1425a5150  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_41 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2082,7 +2082,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_41(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_41
 
-// @f4 0x1425a5160
+// @f4 0x1425a5160  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_42 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2103,7 +2103,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_42(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_42
 
-// @f4 0x1425a5170
+// @f4 0x1425a5170  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_43 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2124,7 +2124,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_43(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_43
 
-// @f4 0x1425a5180
+// @f4 0x1425a5180  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_44 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2145,7 +2145,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_44(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_44
 
-// @f4 0x1425a5190
+// @f4 0x1425a5190  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_45 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2166,7 +2166,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_45(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_45
 
-// @f4 0x1425a51a0
+// @f4 0x1425a51a0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_46 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2187,7 +2187,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_46(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_46
 
-// @f4 0x1425a51b0
+// @f4 0x1425a51b0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_47 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2208,7 +2208,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_47(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_47
 
-// @f4 0x1425a51c0
+// @f4 0x1425a51c0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_48 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2229,7 +2229,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_48(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_48
 
-// @f4 0x1425a51d0
+// @f4 0x1425a51d0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_49 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2250,7 +2250,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_49(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_49
 
-// @f4 0x1425a51e0
+// @f4 0x1425a51e0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_50 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2271,7 +2271,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_50(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_50
 
-// @f4 0x1425a51f0
+// @f4 0x1425a51f0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_51 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2292,7 +2292,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_51(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_51
 
-// @f4 0x1425a5200
+// @f4 0x1425a5200  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_52 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2313,7 +2313,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_52(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_52
 
-// @f4 0x1425a5210
+// @f4 0x1425a5210  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_54 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2334,7 +2334,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_54(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_54
 
-// @f4 0x1425a5220
+// @f4 0x1425a5220  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_55 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2355,7 +2355,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_55(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_55
 
-// @f4 0x1425a5230
+// @f4 0x1425a5230  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_56 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2376,7 +2376,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_56(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_56
 
-// @f4 0x1425a5240
+// @f4 0x1425a5240  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_57 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2397,7 +2397,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_57(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_57
 
-// @f4 0x1425a5250
+// @f4 0x1425a5250  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_60 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2418,7 +2418,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_60(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_60
 
-// @f4 0x1425a5260
+// @f4 0x1425a5260  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_61 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2439,7 +2439,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_61(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_61
 
-// @f4 0x1425a5270
+// @f4 0x1425a5270  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_62 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2460,7 +2460,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_62(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_62
 
-// @f4 0x1425a5280
+// @f4 0x1425a5280  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_65 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2481,7 +2481,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_65(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_65
 
-// @f4 0x1425a5290
+// @f4 0x1425a5290  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_11 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2502,7 +2502,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_11(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_11
 
-// @f4 0x1425a52a0
+// @f4 0x1425a52a0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_12 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2523,7 +2523,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_12(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_12
 
-// @f4 0x1425a52b0
+// @f4 0x1425a52b0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_13 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2544,7 +2544,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_13(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_13
 
-// @f4 0x1425a52c0
+// @f4 0x1425a52c0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_14 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2565,7 +2565,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_14(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_14
 
-// @f4 0x1425a52d0
+// @f4 0x1425a52d0  VC/utility:138
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_15 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -2586,7 +2586,7 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_15(CountedCell25a4* se
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_15
 
-// @f4 0x1425a52e0
+// @f4 0x1425a52e0  VC/utility:182
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers {
 // A 32-bit value and a pointer.
 struct ValueAndPointer
@@ -2606,7 +2606,7 @@ ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_BSBDK
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers
 
-// @f4 0x1425a52f0
+// @f4 0x1425a52f0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2619,7 +2619,7 @@ uint32_t BSCRC32_CRC_bnet_BNetError_BSBDKHelpers(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1425a5310
+// @f4 0x1425a5310  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -2629,7 +2629,7 @@ uint32_t BSCRC32_CRC_bnet_BNetError_BSIntToType(uint64_t* source, uint32_t scale
     return value;
 }
 
-// @f4 0x1425a5330
+// @f4 0x1425a5330  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -2647,7 +2647,7 @@ uint32_t BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers(const uint32_t* aData, i
 }
 }   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSBDKHelpers
 
-// @f4 0x1425a5350
+// @f4 0x1425a5350  bscore/BSCRC32.h:88
 namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -2659,7 +2659,7 @@ int BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType(int* aData, int aInitialValue,
 }
 }   // namespace ns_BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType
 
-// @f4 0x1425a5370
+// @f4 0x1425a5370  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 struct TableEntry
 {
@@ -2703,7 +2703,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
-// @f4 0x1425a53e0
+// @f4 0x1425a53e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 struct TableEntry {
     void* key;
@@ -2742,7 +2742,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
-// @f4 0x1425a5450
+// @f4 0x1425a5450  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bnet {
 typedef void (*VisitFn)(void* key, void* val);
 
@@ -2773,7 +2773,7 @@ void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn aFunctor, bool abFre
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_bnet
 
-// @f4 0x1425a54e0
+// @f4 0x1425a54e0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool resetCount)
@@ -2802,7 +2802,7 @@ void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool r
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x1425a5570
+// @f4 0x1425a5570  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 struct ScatterEntry {
     uint64_t key;
@@ -2870,7 +2870,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
-// @f4 0x1425a56e0
+// @f4 0x1425a56e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 struct ScatterEntry {
     uint32_t key;
@@ -2941,7 +2941,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
-// @f4 0x1425a5850
+// @f4 0x1425a5850  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
@@ -2974,7 +2974,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers
 
-// @f4 0x1425a58f0
+// @f4 0x1425a58f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
 extern "C" {
 void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
@@ -3007,7 +3007,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
-// @f4 0x1425a5d00
+// @f4 0x1425a5d00  VC/utility:270
 namespace ns_std_make_pair_bnet_BNetError_BSPlatform_BNetResult {
 // A pointer and a 32-bit value, as a pair.
 struct PointerAndValue : public std::pair<void*, unsigned int>
@@ -3023,7 +3023,7 @@ PointerAndValue* PointerAndValue::std_make_pair_bnet_BNetError_BSPlatform_BNetRe
 }
 }   // namespace ns_std_make_pair_bnet_BNetError_BSPlatform_BNetResult
 
-// @f4 0x1425a5d10
+// @f4 0x1425a5d10  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_5 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3044,7 +3044,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_5(CountedCell25a4* sel
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_5
 
-// @f4 0x1425a5d20
+// @f4 0x1425a5d20  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_8 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3065,7 +3065,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_8(CountedCell25a4* sel
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_8
 
-// @f4 0x1425a5d30
+// @f4 0x1425a5d30  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_9 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3086,7 +3086,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_9(CountedCell25a4* sel
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_9
 
-// @f4 0x1425a5d40
+// @f4 0x1425a5d40  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_10 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3107,7 +3107,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_10(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_10
 
-// @f4 0x1425a5d50
+// @f4 0x1425a5d50  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_16 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3128,7 +3128,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_16(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_16
 
-// @f4 0x1425a5d60
+// @f4 0x1425a5d60  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_17 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3149,7 +3149,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_17(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_17
 
-// @f4 0x1425a5d70
+// @f4 0x1425a5d70  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_18 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3170,7 +3170,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_18(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_18
 
-// @f4 0x1425a5d80
+// @f4 0x1425a5d80  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_19 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3191,7 +3191,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_19(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_19
 
-// @f4 0x1425a5d90
+// @f4 0x1425a5d90  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_20 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3212,7 +3212,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_20(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_20
 
-// @f4 0x1425a5da0
+// @f4 0x1425a5da0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_21 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3233,7 +3233,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_21(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_21
 
-// @f4 0x1425a5db0
+// @f4 0x1425a5db0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_22 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3254,7 +3254,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_22(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_22
 
-// @f4 0x1425a5dc0
+// @f4 0x1425a5dc0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_23 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3275,7 +3275,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_23(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_23
 
-// @f4 0x1425a5dd0
+// @f4 0x1425a5dd0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_24 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3296,7 +3296,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_24(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_24
 
-// @f4 0x1425a5de0
+// @f4 0x1425a5de0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_25 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3317,7 +3317,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_25(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_25
 
-// @f4 0x1425a5df0
+// @f4 0x1425a5df0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_26 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3338,7 +3338,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_26(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_26
 
-// @f4 0x1425a5e00
+// @f4 0x1425a5e00  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_27 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3359,7 +3359,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_27(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_27
 
-// @f4 0x1425a5e10
+// @f4 0x1425a5e10  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_28 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3380,7 +3380,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_28(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_28
 
-// @f4 0x1425a5e20
+// @f4 0x1425a5e20  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_29 {
 // std_make_pair_BSPlatform_BNetResult_char_29: fills an (ID, pointer) pair and returns it.
 
@@ -3401,7 +3401,7 @@ IDPointerPair* IDPointerPair::std_make_pair_BSPlatform_BNetResult_char_29(const 
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_29
 
-// @f4 0x1425a5e30
+// @f4 0x1425a5e30  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_30 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3422,7 +3422,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_30(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_30
 
-// @f4 0x1425a5e40
+// @f4 0x1425a5e40  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_31 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3443,7 +3443,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_31(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_31
 
-// @f4 0x1425a5e50
+// @f4 0x1425a5e50  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_32 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3464,7 +3464,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_32(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_32
 
-// @f4 0x1425a5e60
+// @f4 0x1425a5e60  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_33 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3485,7 +3485,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_33(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_33
 
-// @f4 0x1425a5e70
+// @f4 0x1425a5e70  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_34 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3506,7 +3506,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_34(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_34
 
-// @f4 0x1425a5e80
+// @f4 0x1425a5e80  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_35 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3527,7 +3527,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_35(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_35
 
-// @f4 0x1425a5e90
+// @f4 0x1425a5e90  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_36 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3548,7 +3548,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_36(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_36
 
-// @f4 0x1425a5ea0
+// @f4 0x1425a5ea0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_37 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3569,7 +3569,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_37(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_37
 
-// @f4 0x1425a5eb0
+// @f4 0x1425a5eb0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_38 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3590,7 +3590,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_38(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_38
 
-// @f4 0x1425a5ec0
+// @f4 0x1425a5ec0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_39 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3611,7 +3611,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_39(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_39
 
-// @f4 0x1425a5ed0
+// @f4 0x1425a5ed0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_40 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3632,7 +3632,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_40(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_40
 
-// @f4 0x1425a5ee0
+// @f4 0x1425a5ee0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_41 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3653,7 +3653,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_41(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_41
 
-// @f4 0x1425a5ef0
+// @f4 0x1425a5ef0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_42 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3674,7 +3674,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_42(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_42
 
-// @f4 0x1425a5f00
+// @f4 0x1425a5f00  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_43 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3695,7 +3695,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_43(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_43
 
-// @f4 0x1425a5f10
+// @f4 0x1425a5f10  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_44 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3716,7 +3716,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_44(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_44
 
-// @f4 0x1425a5f20
+// @f4 0x1425a5f20  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_45 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3737,7 +3737,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_45(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_45
 
-// @f4 0x1425a5f30
+// @f4 0x1425a5f30  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_46 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3758,7 +3758,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_46(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_46
 
-// @f4 0x1425a5f40
+// @f4 0x1425a5f40  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_47 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3779,7 +3779,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_47(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_47
 
-// @f4 0x1425a5f50
+// @f4 0x1425a5f50  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_48 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3800,7 +3800,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_48(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_48
 
-// @f4 0x1425a5f60
+// @f4 0x1425a5f60  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_49 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3821,7 +3821,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_49(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_49
 
-// @f4 0x1425a5f70
+// @f4 0x1425a5f70  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_50 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3842,7 +3842,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_50(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_50
 
-// @f4 0x1425a5f80
+// @f4 0x1425a5f80  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_51 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3863,7 +3863,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_51(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_51
 
-// @f4 0x1425a5f90
+// @f4 0x1425a5f90  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_52 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3884,7 +3884,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_52(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_52
 
-// @f4 0x1425a5fa0
+// @f4 0x1425a5fa0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_54 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3905,7 +3905,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_54(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_54
 
-// @f4 0x1425a5fb0
+// @f4 0x1425a5fb0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_55 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3926,7 +3926,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_55(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_55
 
-// @f4 0x1425a5fc0
+// @f4 0x1425a5fc0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_56 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3947,7 +3947,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_56(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_56
 
-// @f4 0x1425a5fd0
+// @f4 0x1425a5fd0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_57 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3968,7 +3968,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_57(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_57
 
-// @f4 0x1425a5fe0
+// @f4 0x1425a5fe0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_60 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -3989,7 +3989,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_60(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_60
 
-// @f4 0x1425a5ff0
+// @f4 0x1425a5ff0  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_61 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4010,7 +4010,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_61(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_61
 
-// @f4 0x1425a6000
+// @f4 0x1425a6000  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_62 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4031,7 +4031,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_62(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_62
 
-// @f4 0x1425a6010
+// @f4 0x1425a6010  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_65 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4052,7 +4052,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_65(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_65
 
-// @f4 0x1425a6020
+// @f4 0x1425a6020  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_11 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4073,7 +4073,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_11(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_11
 
-// @f4 0x1425a6030
+// @f4 0x1425a6030  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_12 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4094,7 +4094,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_12(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_12
 
-// @f4 0x1425a6040
+// @f4 0x1425a6040  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_13 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4115,7 +4115,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_13(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_13
 
-// @f4 0x1425a6050
+// @f4 0x1425a6050  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_14 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4136,7 +4136,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_14(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_14
 
-// @f4 0x1425a6060
+// @f4 0x1425a6060  VC/utility:270
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_15 {
 // Private stand-in (Q5 debt): counter cell paired with a link.
 struct CountedCell25a4 {
@@ -4157,7 +4157,7 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_15(CountedCell25a4* se
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_15
 
-// @f4 0x1425a6070
+// @f4 0x1425a6070  bscore/bsthashmap.h:453
 namespace ns_BSTHashMap_ctor_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
@@ -4171,7 +4171,7 @@ void* BSTHashMap_ctor_bnet(void* rcx)
 }
 }   // namespace ns_BSTHashMap_ctor_bnet
 
-// @f4 0x1425a6090
+// @f4 0x1425a6090  bscore/bsthashmap.h:453
 namespace ns_BSTHashMap_ctor_char {
 // src: the offsets, widths and order are the machine code of the function itself.
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
@@ -4199,7 +4199,7 @@ Target* BSTHashMap_ctor_char(Target* self)
 }
 }   // namespace ns_BSTHashMap_ctor_char
 
-// @f4 0x1425a60b0
+// @f4 0x1425a60b0  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
@@ -4213,7 +4213,7 @@ void* BSTHashMapBase_ctor_bnet(void* rcx)
 }
 }   // namespace ns_BSTHashMapBase_ctor_bnet
 
-// @f4 0x1425a60d0
+// @f4 0x1425a60d0  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
@@ -4241,7 +4241,7 @@ BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324_Bu
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSPlatform_324
 
-// @f4 0x1425a60f0
+// @f4 0x1425a60f0  bscore/BSTScatterTable.h:1591
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
 void* BSTScatterTable_ctor_bnet(void* obj)
@@ -4253,7 +4253,7 @@ void* BSTScatterTable_ctor_bnet(void* obj)
     return obj;
 }
 
-// @f4 0x1425a6110
+// @f4 0x1425a6110  bscore/BSTScatterTable.h:1591
 namespace ns_BSTScatterTable_ctor_char {
 // src: reasoned name
 // Clears the bookkeeping words of a fresh 0x3020-byte data block and tags it with the shared descriptor, then
@@ -4284,7 +4284,7 @@ LargeBlock* BSTScatterTable_ctor_char(LargeBlock* block)
 }
 }   // namespace ns_BSTScatterTable_ctor_char
 
-// @f4 0x1425a6130
+// @f4 0x1425a6130  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_bnet {
 
 extern ScatterEntry BSTScatterTableKernel_deadbeef_bnet;
@@ -4313,7 +4313,7 @@ FixedScatterTable* FixedScatterTable::BSTScatterTableBase_ctor_bnet()
 }
 }   // namespace ns_BSTScatterTableBase_ctor_bnet
 
-// @f4 0x1425a6150
+// @f4 0x1425a6150  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
@@ -4340,20 +4340,20 @@ LargeBlock* BSTScatterTableBase_ctor_BSPlatform_324(LargeBlock* block)
 }
 }   // namespace ns_BSTScatterTableBase_ctor_BSPlatform_324
 
-// @f4 0x1425a6170
+// @f4 0x1425a6170  bscore/BSTScatterTable.h:1631
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultHashPolicy_bnet_BNetError_ctor(void* object)
 {
     return object;
 }
 
-// @f4 0x1425a6180
+// @f4 0x1425a6180  bscore/BSTScatterTable.h:1631
 void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x1425a6190
+// @f4 0x1425a6190  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
 extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* aKey, uint32_t* aValue)
 {
@@ -4364,7 +4364,7 @@ extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(void* dest, void* aKe
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet
 
-// @f4 0x1425a61a0
+// @f4 0x1425a61a0  bscore/BSTScatterTable.h:1611
 // src: REASONED initializes two fields from separate caller-provided inputs.
 uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first, const uint64_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
@@ -4372,7 +4372,7 @@ uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* first,
     return fields;
 }
 
-// @f4 0x1425a61b0
+// @f4 0x1425a61b0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_bnet {
 struct Arg2;
 struct Object;
@@ -4406,7 +4406,7 @@ Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 apNext, 
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_bnet
 
-// @f4 0x1425a61d0
+// @f4 0x1425a61d0  bscore/BSTScatterTable.h:70
 // src: REASONED initializes one value field and the fields supplied through both input pointers.
 uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, const uint32_t* first, const uintptr_t* second) {
     *reinterpret_cast<uint32_t*>(fields + 0) = first[0];
@@ -4416,7 +4416,7 @@ uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t value, con
     return fields;
 }
 
-// @f4 0x1425a61f0
+// @f4 0x1425a61f0  bscore/BSTScatterTable.h:726
 namespace ns_BSTScatterTableKernel_ctor_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
@@ -4438,7 +4438,7 @@ Thing* BSTScatterTableKernel_ctor_bnet(Thing* self)
 }
 }   // namespace ns_BSTScatterTableKernel_ctor_bnet
 
-// @f4 0x1425a6210
+// @f4 0x1425a6210  bscore/BSTScatterTable.h:726
 namespace ns_BSTScatterTableKernel_ctor_char {
 #pragma pack(push, 1)
 struct Object
@@ -4577,7 +4577,7 @@ BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer* BS
 }
 }   // namespace ns_BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor
 
-// @f4 0x1425a62b0
+// @f4 0x1425a62b0  bscore/bsthashmap.h:460
 namespace ns_BSTHashMap_dtor_bnet {
 struct Object;
 
@@ -4595,7 +4595,7 @@ void BSTHashMap_dtor_bnet(Object* apArg1)
 }
 }   // namespace ns_BSTHashMap_dtor_bnet
 
-// @f4 0x1425a62c0
+// @f4 0x1425a62c0  bscore/bsthashmap.h:460
 namespace ns_BSTHashMap_dtor_char {
 struct Object;
 
@@ -4613,7 +4613,7 @@ void BSTHashMap_dtor_char(Object* apArg1)
 }
 }   // namespace ns_BSTHashMap_dtor_char
 
-// @f4 0x1425a62d0
+// @f4 0x1425a62d0  bscore/bsthashmap.h:163
 namespace ns_BSTHashMapBase_dtor_bnet {
 struct Object;
 
@@ -4631,7 +4631,7 @@ void BSTHashMapBase_dtor_bnet(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_dtor_bnet
 
-// @f4 0x1425a62e0
+// @f4 0x1425a62e0  bscore/bsthashmap.h:163
 namespace ns_BSTHashMapBase_dtor_char {
 struct Object;
 
@@ -4671,7 +4671,7 @@ void BSTScatterTable_dtor_char(void)
 }
 }   // namespace ns_BSTScatterTable_dtor_char
 
-// @f4 0x1425a6310
+// @f4 0x1425a6310  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_bnet {
 struct InlineScatterBucket {
     uintptr_t key;
@@ -4716,7 +4716,7 @@ void ClearInlineScatterTable512(InlineScatterTable512* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_bnet
 
-// @f4 0x1425a63a0
+// @f4 0x1425a63a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSPlatform_324 {
 struct InlineScatterBucket {
     uintptr_t key;
@@ -4806,7 +4806,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(void** sel
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult
 
-// @f4 0x1425a6630
+// @f4 0x1425a6630  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_bnet {
 struct Object;
 
@@ -4824,7 +4824,7 @@ void BSTHashMapBase_GetAt_bnet(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_bnet
 
-// @f4 0x1425a6640
+// @f4 0x1425a6640  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSPlatform_324 {
 struct Object;
 
@@ -4842,7 +4842,7 @@ void BSTHashMapBase_GetAt_BSPlatform_324(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPlatform_324
 
-// @f4 0x1425a6650
+// @f4 0x1425a6650  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 struct HashTable {
     uint32_t unk00;
@@ -4872,7 +4872,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BN
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
-// @f4 0x1425a66b0
+// @f4 0x1425a66b0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 struct TableEntry {
     uint32_t key;
@@ -4909,7 +4909,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatf
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
-// @f4 0x1425a6710
+// @f4 0x1425a6710  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_bnet {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -4952,7 +4952,7 @@ bool ScatterTableGet(Table* table, const uint64_t& aKey, uint32_t& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_bnet
 
-// @f4 0x1425a67b0
+// @f4 0x1425a67b0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324 {
 // One 0x18-byte slot of the table: the key, the value, and the chain link
 // (a slot is in use only while the link is set).  src: reasoned name
@@ -5013,7 +5013,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324
 
-// @f4 0x1425a6850
+// @f4 0x1425a6850  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_bnet {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -5046,7 +5046,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bnet
 
-// @f4 0x1425a68b0
+// @f4 0x1425a68b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324 {
 // BSTScatterTableEntry: pNext at 0x10, 24 bytes total // src: PDB 1.10.155
 struct ScatterEntry
@@ -5088,7 +5088,7 @@ ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(Sc
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324
 
-// @f4 0x1425a6910
+// @f4 0x1425a6910  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
@@ -5102,7 +5102,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash(void* unused, cons
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bnet_BNetError_Hash
 
-// @f4 0x1425a6930
+// @f4 0x1425a6930  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash {
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
@@ -5114,13 +5114,13 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash(void* self,
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_Hash
 
-// @f4 0x1425a6a30
+// @f4 0x1425a6a30  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bnet()
 {
 }
 
-// @f4 0x1425a6a40
+// @f4 0x1425a6a40  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_324 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPlatform_324()
@@ -5128,13 +5128,13 @@ void BSTScatterTableKernel_NoOpFunctor_BSPlatform_324()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPlatform_324
 
-// @f4 0x1425a6a50
+// @f4 0x1425a6a50  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_bnet(void* value)
 {
     return value;
 }
 
-// @f4 0x1425a6a60
+// @f4 0x1425a6a60  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey {
 void* BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey(void* value)
 {
@@ -5142,20 +5142,20 @@ void* BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey(void* valu
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QKey
 
-// @f4 0x1425a6a70
+// @f4 0x1425a6a70  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_bnet(void* object)
 {
     return object;
 }
 
-// @f4 0x1425a6a80
+// @f4 0x1425a6a80  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_BSPlatform_BNetResult(void* value)
 {
     return value;
 }
 
-// @f4 0x1425a6a90
+// @f4 0x1425a6a90  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
@@ -5171,7 +5171,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bn
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet
 
-// @f4 0x1425a6aa0
+// @f4 0x1425a6aa0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
@@ -5187,7 +5187,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324
 
-// @f4 0x1425a6ab0
+// @f4 0x1425a6ab0  bscore/BSTScatterTable.h:1616
 // A block whose second pointer slot sits at offset 0x08.
 struct OwnedBlockC {
     void* unk00;
@@ -5200,14 +5200,14 @@ void** BSTScatterTableDefaultKVStorage_QValue_bnet(OwnedBlockC* self)
     return &self->unk08;
 }
 
-// @f4 0x1425a6ac0
+// @f4 0x1425a6ac0  bscore/BSTScatterTable.h:1616
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
 void** BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue(Accessor* self) {
     return &self->m_value;
 }
 
-// @f4 0x1425a6ad0
+// @f4 0x1425a6ad0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_bnet {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
@@ -5216,14 +5216,14 @@ void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_bnet
 
-// @f4 0x1425a6ae0
+// @f4 0x1425a6ae0  bscore/BSTScatterTable.h:78
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
 void** BSTScatterTableEntry_QValue_BSPlatform_BNetResult(Accessor* self) {
     return &self->m_value;
 }
 
-// @f4 0x1425a6af0
+// @f4 0x1425a6af0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bnet {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -5263,7 +5263,7 @@ void BSTScatterTableBase_Rehash_bnet(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bnet
 
-// @f4 0x1425a6ba0
+// @f4 0x1425a6ba0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPlatform_324 {
 struct Entry
 {
@@ -5323,7 +5323,7 @@ void BSTScatterTableBase_Rehash_BSPlatform_324(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPlatform_324
 
-// @f4 0x1425a6c50
+// @f4 0x1425a6c50  bscore/bsthashmap.h:182
 namespace ns_BSTHashMapBase_SetAt_bnet {
 struct Object;
 
@@ -5341,7 +5341,7 @@ void BSTHashMapBase_SetAt_bnet(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_bnet
 
-// @f4 0x1425a6c60
+// @f4 0x1425a6c60  bscore/bsthashmap.h:182
 namespace ns_BSTHashMapBase_SetAt_char {
 struct Object;
 
@@ -5359,7 +5359,7 @@ void BSTHashMapBase_SetAt_char(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_char
 
-// @f4 0x1425a6c70
+// @f4 0x1425a6c70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 struct ScatterTable
 {
@@ -5409,7 +5409,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
-// @f4 0x1425a6dc0
+// @f4 0x1425a6dc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 
 struct ScatterTable
@@ -5460,7 +5460,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2
 
-// @f4 0x1425a6f10
+// @f4 0x1425a6f10  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
 // CRC-32 of a 64-bit value.
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t value, uint32_t seed);
@@ -5495,7 +5495,7 @@ void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& aKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
-// @f4 0x1425a6fa0
+// @f4 0x1425a6fa0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 struct Table
 {
@@ -6359,7 +6359,7 @@ bool bnet_impl_StringUtil_Compare_caller_2(const void* functor, void* const* fir
 }
 }   // namespace ns_bnet_impl_StringUtil_Compare_caller_2
 
-// @f4 0x142b418e0
+// @f4 0x142b418e0  bscore/bscoremath.h:46
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_10_BSBDKHelpers;
 
@@ -6369,7 +6369,7 @@ void init_DEG_10_BSBDKHelpers()
     DEG_10_BSBDKHelpers = DEG_1_BSBDKHelpers * 10.0f;
 }
 
-// @f4 0x142b41900
+// @f4 0x142b41900  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_120_BSBDKHelpers;
@@ -6381,7 +6381,7 @@ void init_DEG_120_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_120_BSBDKHelpers
 
-// @f4 0x142b41920
+// @f4 0x142b41920  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_135_BSBDKHelpers;
@@ -6393,7 +6393,7 @@ void init_DEG_135_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_135_BSBDKHelpers
 
-// @f4 0x142b41940
+// @f4 0x142b41940  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_150_BSBDKHelpers;
@@ -6405,7 +6405,7 @@ void init_DEG_150_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_150_BSBDKHelpers
 
-// @f4 0x142b41960
+// @f4 0x142b41960  bscore/bscoremath.h:47
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_15_BSBDKHelpers;
 
@@ -6415,7 +6415,7 @@ void init_DEG_15_BSBDKHelpers()
     DEG_15_BSBDKHelpers = DEG_1_BSBDKHelpers * 15.0f;
 }
 
-// @f4 0x142b41980
+// @f4 0x142b41980  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float DEG_180_BSBDKHelpers;
@@ -6427,7 +6427,7 @@ void init_DEG_180_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_180_BSBDKHelpers
 
-// @f4 0x142b419a0
+// @f4 0x142b419a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSBDKHelpers {
 extern float DEG_TO_RAD_BSBDKHelpers;
 extern float DEG_1_BSBDKHelpers;
@@ -6438,7 +6438,7 @@ void init_DEG_1_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_1_BSBDKHelpers
 
-// @f4 0x142b419c0
+// @f4 0x142b419c0  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_43870000;
@@ -6451,7 +6451,7 @@ void init_DEG_270_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_270_BSBDKHelpers
 
-// @f4 0x142b419e0
+// @f4 0x142b419e0  bscore/bscoremath.h:48
 extern float DEG_1_BSBDKHelpers;
 extern float real_41f00000;
 extern float DEG_30_BSBDKHelpers;
@@ -6461,7 +6461,7 @@ void init_DEG_30_BSBDKHelpers()
 	DEG_30_BSBDKHelpers = real_41f00000 * DEG_1_BSBDKHelpers;
 }
 
-// @f4 0x142b41a00
+// @f4 0x142b41a00  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_43b40000;
@@ -6473,7 +6473,7 @@ void init_DEG_360_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_360_BSBDKHelpers
 
-// @f4 0x142b41a20
+// @f4 0x142b41a20  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_42340000;
@@ -6485,7 +6485,7 @@ void init_DEG_45_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_45_BSBDKHelpers
 
-// @f4 0x142b41a40
+// @f4 0x142b41a40  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_40a00000;
@@ -6497,7 +6497,7 @@ void init_DEG_5_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_5_BSBDKHelpers
 
-// @f4 0x142b41a60
+// @f4 0x142b41a60  bscore/bscoremath.h:50
 extern float DEG_1_BSBDKHelpers;
 extern float real_42700000;
 extern float DEG_60_BSBDKHelpers;
@@ -6507,7 +6507,7 @@ void init_DEG_60_BSBDKHelpers()
 	DEG_60_BSBDKHelpers = real_42700000 * DEG_1_BSBDKHelpers;
 }
 
-// @f4 0x142b41a80
+// @f4 0x142b41a80  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_42960000;
@@ -6519,7 +6519,7 @@ void init_DEG_75_BSBDKHelpers()
 }
 }   // namespace ns_init_DEG_75_BSBDKHelpers
 
-// @f4 0x142b41aa0
+// @f4 0x142b41aa0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBDKHelpers {
 extern float DEG_1_BSBDKHelpers;
 extern float real_42b40000;

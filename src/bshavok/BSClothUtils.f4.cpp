@@ -24,7 +24,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141dab060
+// @f4 0x141dab060  bshavok/BSClothUtils.cpp:2551
 namespace ns_BSClothUtils_ScaleSkinBones {
 // src: Havok 2014.1.0 SDK, hkBitField.h (the storage: its word array and bit count, the constructor and getOffset)
 template <typename ArrayType>
@@ -210,7 +210,7 @@ void BSClothUtils::ScaleSkinBones(hclClothInstance* apCloth,
 }
 }   // namespace ns_BSClothUtils_ScaleSkinBones
 
-// @f4 0x141dab3f0
+// @f4 0x141dab3f0  bshavok/BSClothUtils.cpp:2623
 namespace ns_BSClothUtils_BSInstantiationUtil_instantiateTransformSet {
 // ---- types the shared headers do not carry yet ---------------------------
 
@@ -466,7 +466,7 @@ void BSClothUtils::BSInstantiationUtil::instantiateTransformSet()
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_instantiateTransformSet
 
-// @f4 0x141db0420
+// @f4 0x141db0420  bshavok/BSClothUtils.cpp:2687
 namespace ns_BSClothUtils_lambda_ce4fe95d_operator_call {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 
@@ -603,7 +603,7 @@ int lambda_ce4fe95da14229312382f38b92f82bcb::operator()(BSGeometry* apGeom) cons
 }
 }   // namespace ns_BSClothUtils_lambda_ce4fe95d_operator_call
 
-// @f4 0x141db0dc0
+// @f4 0x141db0dc0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hclTransformSetUsage_TransformTracker {
 // src: Havok 2014 SDK Common/Base/Container/Array/hkArrayUtil.inl:50-56 (constructWithArray, TypeIsClass); Common/Base/Container/BitField/hkBitField.h:52-85,240-311,455-474 and hkBitField.inl:47-51,555-583 (copy ctor, copy); layouts from PDB (PC_PDB_2019 1.10.155)
 
@@ -737,7 +737,7 @@ hclTransformSetUsage::TransformTracker::TransformTracker(const TransformTracker&
 }
 }   // namespace ns_hclTransformSetUsage_TransformTracker_ctor_BSClothUtils
 
-// @f4 0x141db2020
+// @f4 0x141db2020  bshavok/BSClothUtils.cpp:1234
 // Frees the four temporary vertex buffers of a cloth buffer bound to a tri-shape, then drops the shape reference.
 
 
@@ -868,7 +868,7 @@ hclTransformSet::~hclTransformSet() {
 }
 }   // namespace ns_hclTransformSet_dtor
 
-// @f4 0x141db24d0
+// @f4 0x141db24d0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_operator_assign_hclTransformSetUsage {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -922,7 +922,7 @@ hclTransformSetUsage& hclTransformSetUsage::operator=(const hclTransformSetUsage
 }
 }   // namespace ns_hclTransformSetUsage_operator_assign
 
-// @f4 0x141db3740
+// @f4 0x141db3740  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_copyFromArray {
 
 

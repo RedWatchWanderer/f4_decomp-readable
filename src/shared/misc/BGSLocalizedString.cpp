@@ -29,7 +29,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401b2cf0
+// @f4 0x1401b2cf0  shared/misc/BGSLocalizedString.cpp:2334
 namespace ns_BGSLocalizedString_ctor {
 class BGSLocalizedString;
 extern int BSFixedStringCS_QEmptyString_local_static_guard;
@@ -53,7 +53,7 @@ void* BGSLocalizedString_ctor(BGSLocalizedString* apArg1)
 }
 }   // namespace ns_BGSLocalizedString_ctor
 
-// @f4 0x1401b2d50
+// @f4 0x1401b2d50  shared/misc/BGSLocalizedString.cpp:2338
 namespace ns_BGSLocalizedString_ctor_char {
 class BSFixedStringCS
 {
@@ -107,7 +107,7 @@ BGSLocalizedString::BGSLocalizedString(const char* apString) : StringData()
 }
 }   // namespace ns_BGSLocalizedString_ctor_char
 
-// @f4 0x1401b2e10
+// @f4 0x1401b2e10  shared/misc/BGSLocalizedString.cpp:2353
 namespace ns_BGSLocalizedString_QString {
 namespace detail {
     template <class CharT, bool CaseSensitive> class BSFixedString;
@@ -128,7 +128,7 @@ const char* GetTextAfterLocalizationId(const BSFixedStringCS& text)
 }
 }   // namespace ns_BGSLocalizedString_QString
 
-// @f4 0x1401b2e60
+// @f4 0x1401b2e60  shared/misc/BGSLocalizedString.cpp:2365
 namespace ns_BGSLocalizedString_SetString {
 class BGSLocalizedString;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -144,7 +144,7 @@ void BGSLocalizedString_SetString(BGSLocalizedString* a, void* apData)
 }
 }   // namespace ns_BGSLocalizedString_SetString
 
-// @f4 0x1401b2eb0
+// @f4 0x1401b2eb0  shared/misc/BGSLocalizedString.cpp:2372
 namespace ns_BGSLocalizedString_QLength {
 namespace detail {
     template <class CharT, bool CaseSensitive> class BSFixedString;
@@ -167,7 +167,7 @@ uint32_t GetLocalizedFullNameLength(const BSFixedStringCS& text)
 }
 }   // namespace ns_BGSLocalizedString_QLength
 
-// @f4 0x1401b2f10
+// @f4 0x1401b2f10  shared/misc/BGSLocalizedString.cpp:2381
 // src: PC_PDB_2019 0x1401b2f10
 
 // Prefix of a localized-string token: "<ID=".
@@ -196,7 +196,7 @@ bool BGSLocalizedString::QEmpty() const
     return length == 0;
 }
 
-// @f4 0x1401b2f70
+// @f4 0x1401b2f70  shared/misc/BGSLocalizedString.cpp:2387
 namespace ns_BGSLocalizedString_GetEquals {
 // Pooled string handle: equal handles mean equal strings.
 struct BGSLocalizedString
@@ -230,7 +230,7 @@ bool BGSLocalizedString_GetEquals(const BGSLocalizedString& lhs, const BGSLocali
 }
 }   // namespace ns_BGSLocalizedString_GetEquals
 
-// @f4 0x1401b3030
+// @f4 0x1401b3030  shared/misc/BGSLocalizedString.cpp:2397
 namespace ns_BGSLocalizedString_GetEquals_char {
 class BGSLocalizedString {
 public:
@@ -251,7 +251,7 @@ bool BGSLocalizedString::GetEquals(const char* apOtherString) const
 }
 }   // namespace ns_BGSLocalizedString_GetEquals_char
 
-// @f4 0x1401b30b0
+// @f4 0x1401b30b0  shared/misc/BGSLocalizedString.cpp:2406
 namespace ns_BGSLocalizedString_LoadChunk {
 class TESFile {
 public:
@@ -397,7 +397,7 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
 }
 }   // namespace ns_BGSLocalizedString_LoadChunk
 
-// @f4 0x1401b3370
+// @f4 0x1401b3370  shared/misc/BGSLocalizedString.cpp:2770
 struct Integer {
     int value;
 };
@@ -408,7 +408,7 @@ Integer* BGSLocalizedStringDL_ctor(Integer* integer)
     return integer;
 }
 
-// @f4 0x1401b3380
+// @f4 0x1401b3380  shared/misc/BGSLocalizedString.cpp:2778
 namespace ns_BGSLocalizedStringDL_LoadChunk {
 class BGSLocalizedStringDL;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -433,7 +433,7 @@ void BGSLocalizedStringDL_LoadChunk(BGSLocalizedStringDL* value, Stream* arFile)
 }
 }   // namespace ns_BGSLocalizedStringDL_LoadChunk
 
-// @f4 0x1401b3880
+// @f4 0x1401b3880  shared/misc/BGSLocalizedString.cpp:2991
 namespace ns_BGSLocalizedStringIL_QString {
 namespace detail {
     template <class CharT, bool CaseSensitive> class BSFixedString;
@@ -454,7 +454,7 @@ const char* GetTextAfterLocalizationId(const BSFixedStringCS& text)
 }
 }   // namespace ns_BGSLocalizedStringIL_QString
 
-// @f4 0x1401b38d0
+// @f4 0x1401b38d0  shared/misc/BGSLocalizedString.cpp:3000
 namespace ns_BGSLocalizedStringIL_QLength {
 namespace detail {
     template <class CharT, bool CaseSensitive> class BSFixedString;
@@ -477,7 +477,7 @@ uint32_t GetLocalizedTextLength(const BSFixedStringCS& text)
 }
 }   // namespace ns_BGSLocalizedStringIL_QLength
 
-// @f4 0x1401b3ba0
+// @f4 0x1401b3ba0  shared/misc/BGSLocalizedString.cpp:2512
 extern unsigned char bDelocalizedSave;
 
 void BGSLocalizedStrings_InitSDM()
@@ -485,7 +485,7 @@ void BGSLocalizedStrings_InitSDM()
     bDelocalizedSave = 0;
 }
 
-// @f4 0x1401b3bb0
+// @f4 0x1401b3bb0  shared/misc/BGSLocalizedString.cpp:2521
 namespace ns_BGSLocalizedStrings_KillSDM {
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -587,7 +587,7 @@ void KillSDM() {
 }
 }   // namespace ns_BGSLocalizedStrings_KillSDM
 
-// @f4 0x1401b3db0
+// @f4 0x1401b3db0  shared/misc/BGSLocalizedString.cpp:2531
 namespace ns_BGSLocalizedStrings_Precache {
 class TESFile {
 public:
@@ -717,7 +717,7 @@ void Precache(const TESFile& arFile) {
 }
 }   // namespace ns_BGSLocalizedStrings_Precache
 
-// @f4 0x1401b4270
+// @f4 0x1401b4270  shared/misc/BGSLocalizedString.cpp:1291
 namespace ns_ErrorScrapString {
 struct Object;
 
@@ -746,7 +746,7 @@ Object* ErrorScrapString(Object* apThis)
 }
 }   // namespace ns_ErrorScrapString
 
-// @f4 0x1401b42e0
+// @f4 0x1401b42e0  shared/misc/BGSLocalizedString.cpp:1298
 namespace ns_EmptyScrapString {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, int a, int b);
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char* dest, size_t size, const char* src);
@@ -766,7 +766,7 @@ extern "C" Cls_1401b42e0* EmptyScrapString(Cls_1401b42e0* self)
 }
 }   // namespace ns_EmptyScrapString
 
-// @f4 0x1401b45e0
+// @f4 0x1401b45e0  shared/misc/BGSLocalizedString.cpp:1404
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 extern const char* sLanguage_uValue_str;
@@ -793,7 +793,7 @@ void GetStringsFilePath(char* buffer, uint32_t size, const char* fileName, const
         BSsprintf_char_uint64(buffer, size, "%s/%s_%s%s", pStringsFileDirPathC, name, middle, last);
 }
 
-// @f4 0x1401b47c0
+// @f4 0x1401b47c0  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BGSLocalizedString(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -820,7 +820,7 @@ bool BSTScatterTableKernel_GetAt_BGSLocalizedString(HashMapCtl* map, BucketNode*
     return found;
 }
 
-// @f4 0x1401b4830
+// @f4 0x1401b4830  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -857,7 +857,7 @@ bool Map::BSTScatterTableKernel_GetAt_BGSLocalizedString_2(Node* buckets, uint32
     return ok;
 }
 
-// @f4 0x1401b48a0
+// @f4 0x1401b48a0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_3 {
 struct HashEntry
 {
@@ -907,7 +907,7 @@ bool BSTScatterTableKernel_GetAt_BGSLocalizedString_3(HashTable* table, HashEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_3
 
-// @f4 0x1401b4910
+// @f4 0x1401b4910  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BSFixedStringCS {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -965,7 +965,7 @@ void BSTScatterTableBase_KillTable_uint_BSFixedStringCS(HashMap_1401b4910* map, 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BSFixedStringCS
 
-// @f4 0x1401b49f0
+// @f4 0x1401b49f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo {
 struct Slot {
     void* field_00;
@@ -1022,7 +1022,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo
 
-// @f4 0x1401b4ab0
+// @f4 0x1401b4ab0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo {
 struct Slot {
     void* field_00;
@@ -1079,7 +1079,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* conta
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo
 
-// @f4 0x1401b4b70
+// @f4 0x1401b4b70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer {
 struct RefSlot;
 struct HouseRefEntry;
@@ -1167,7 +1167,7 @@ int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer
 
-// @f4 0x1401b4c80
+// @f4 0x1401b4c80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_StringFileInfo_BSContainer {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1241,7 +1241,7 @@ void BSTScatterTableBase_KillTable_StringFileInfo_BSContainer(EntryTable* a_this
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_StringFileInfo_BSContainer
 
-// @f4 0x1401b4d80
+// @f4 0x1401b4d80  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString {
 extern "C" {
 void BSFixedStringCS_ctor_2(BSFixedStringCS* dst, const BSFixedStringCS* src);
@@ -1320,7 +1320,7 @@ bool ScatterTable_1401b4d80::SetAt(ScatterEntry_1401b4d80* entries, uint32_t aui
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString
 
-// @f4 0x1401b4ef0
+// @f4 0x1401b4ef0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1418,7 +1418,7 @@ bool ScatterTable_1401b4ef0::BSTScatterTableKernel_SetAt_BSFixedString_Persisten
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor
 
-// @f4 0x1401b5060
+// @f4 0x1401b5060  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1516,7 +1516,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOp
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor
 
-// @f4 0x1401b51d0
+// @f4 0x1401b51d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1542,7 +1542,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel(Ob
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel
 
-// @f4 0x1401b5260
+// @f4 0x1401b5260  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_PersistentStringInfo(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1560,7 +1560,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableKernel
 
-// @f4 0x1401b52f0
+// @f4 0x1401b52f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_StringFileInfo(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1578,7 +1578,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableK
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableKernel
 
-// @f4 0x1401b5570
+// @f4 0x1401b5570  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor {
 // The head of a record: a 32-bit value followed by an embedded container
 // starting at offset 8.
@@ -1600,7 +1600,7 @@ RecordHead* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor(Re
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedStringCS_ctor
 
-// @f4 0x1401b55a0
+// @f4 0x1401b55a0  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -1610,7 +1610,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_PersistentStringInfo_ctor(vo
     return apArg1;
 }
 
-// @f4 0x1401b55d0
+// @f4 0x1401b55d0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_StringFileInfo_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1622,7 +1622,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_StringFileInfo_ctor(void* ap
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_StringFileInfo_ctor
 
-// @f4 0x1401b5600
+// @f4 0x1401b5600  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_uint_BSFixedStringCS {
 struct Arg2;
 struct Object;
@@ -1651,7 +1651,7 @@ Object* BSTScatterTableEntry_ctor_uint_BSFixedStringCS(Object* apThis, unsigned 
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_uint_BSFixedStringCS
 
-// @f4 0x1401b5640
+// @f4 0x1401b5640  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_PersistentStringInfo {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -1673,7 +1673,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_PersistentStringInfo(uint64_t apNe
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_PersistentStringInfo
 
-// @f4 0x1401b5680
+// @f4 0x1401b5680  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_StringFileInfo {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -1695,7 +1695,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_StringFileInfo(uint64_t apNext, co
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_StringFileInfo
 
-// @f4 0x1401b5cf0
+// @f4 0x1401b5cf0  shared/misc/BGSLocalizedString.h:207
 namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor {
 void MemoryManager_AutoScrapBuffer_ctor(void*);
 
@@ -1707,7 +1707,7 @@ void* BGSLocalizedStrings_ScrapStringBuffer_ctor(void* apArg1)
 }
 }   // namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor
 
-// @f4 0x1401b5d10
+// @f4 0x1401b5d10  shared/misc/BGSLocalizedString.h:214
 namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor_uint64 {
 struct ScrapStringBuffer;
 
@@ -1727,7 +1727,7 @@ ScrapStringBuffer* BGSLocalizedStrings_ScrapStringBuffer_ctor_uint64(ScrapString
 }
 }   // namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor_uint64
 
-// @f4 0x1401b5d40
+// @f4 0x1401b5d40  shared/misc/BGSLocalizedString.h:222
 namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor_char {
 // The object holds a heap string buffer and a second word used as a length cache.
 struct StringBuffer {
@@ -1748,7 +1748,7 @@ StringBuffer* AssignStringBuffer(StringBuffer* self, size_t aByteSize, const cha
 }
 }   // namespace ns_BGSLocalizedStrings_ScrapStringBuffer_ctor_char
 
-// @f4 0x1401b6270
+// @f4 0x1401b6270  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BSFixedStringCS {
 struct PoolEntry2;
 struct PoolTable2;
@@ -1820,7 +1820,7 @@ void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* tablePtr)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BSFixedStringCS
 
-// @f4 0x1401b6350
+// @f4 0x1401b6350  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_PersistentStringInfo {
 struct TableEntry
 {
@@ -1889,7 +1889,7 @@ void BSTScatterTableBase_dtor_PersistentStringInfo(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_PersistentStringInfo
 
-// @f4 0x1401b6420
+// @f4 0x1401b6420  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_StringFileInfo {
 struct TableEntry
 {
@@ -1987,7 +1987,7 @@ void PersistentStringInfo::PersistentStringInfo_dtor()
 }
 }   // namespace ns_PersistentStringInfo_dtor
 
-// @f4 0x1401b65e0
+// @f4 0x1401b65e0  shared/misc/BGSLocalizedString.cpp:1542
 namespace ns_StringFileInfo_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer[];   // the block allocator
 extern int32_t MemoryManager_Instance_uiinitFence;     // its init state, 2 once ready
@@ -2068,7 +2068,7 @@ void StringFileInfo::StringFileInfo_dtor()
 }
 }   // namespace ns_StringFileInfo_dtor
 
-// @f4 0x1401b66d0
+// @f4 0x1401b66d0  bssystem/BSTSmartPointer.h:175
 struct RefCounted
 {
     virtual void unknown000(int value);
@@ -2121,7 +2121,7 @@ Holder* BSTSmartPointer_operator_assign_BGSLocalizedString(Holder* holder, RefCo
     return holder;
 }
 
-// @f4 0x1401b67a0
+// @f4 0x1401b67a0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_PersistentStringInfo {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* self);
@@ -2144,7 +2144,7 @@ extern "C" uint32_t BSContainer_HashMapDeleter_operator_call_PersistentStringInf
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_PersistentStringInfo
 
-// @f4 0x1401b6800
+// @f4 0x1401b6800  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2294,7 +2294,7 @@ void* StringFileInfo_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_StringFileInfo_scalar_deleting_dtor
 
-// @f4 0x1401b6a50
+// @f4 0x1401b6a50  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2336,7 +2336,7 @@ void* UintBSFixedStringCSEntryAllocator::BSTScatterTableHeapAllocator_Allocate_B
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString
 
-// @f4 0x1401b6aa0
+// @f4 0x1401b6aa0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2378,7 +2378,7 @@ void* BSFixedStringAnonymous_namespace_PersistentStringInfoEntryAllocator::BSTSc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo
 
-// @f4 0x1401b6af0
+// @f4 0x1401b6af0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_StringFileInfo {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2420,7 +2420,7 @@ void* BSFixedStringAnonymous_namespace_StringFileInfoEntryAllocator::BSTScatterT
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StringFileInfo
 
-// @f4 0x1401b6b50
+// @f4 0x1401b6b50  bscore/BSTScatterTable.h:209
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
 extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* self, void* apNext, uint32_t* aKey, void* aValue)
@@ -2434,7 +2434,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* 
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
 }
 
-// @f4 0x1401b6b90
+// @f4 0x1401b6b90  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_PersistentStringInfo {
 struct BSFixedString
 {
@@ -2461,7 +2461,7 @@ void BSTScatterTableKernel_ConstructEntry_PersistentStringInfo(Entry* apEntry, E
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_PersistentStringInfo
 
-// @f4 0x1401b6be0
+// @f4 0x1401b6be0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -2476,7 +2476,7 @@ void BSTScatterTableKernel_ConstructEntry_StringFileInfo(ChainTarget* apEntry, v
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo
 
-// @f4 0x1401b6c30
+// @f4 0x1401b6c30  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS {
 class MemoryManager;
 
@@ -2495,7 +2495,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS
 
-// @f4 0x1401b6c70
+// @f4 0x1401b6c70  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo {
 class MemoryManager;
 
@@ -2514,7 +2514,7 @@ void BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo
 
-// @f4 0x1401b6cb0
+// @f4 0x1401b6cb0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_StringFileInfo {
 class MemoryManager;
 
@@ -2533,7 +2533,7 @@ void BSTScatterTableHeapAllocator_Deallocate_StringFileInfo(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StringFileInfo
 
-// @f4 0x1401b6d30
+// @f4 0x1401b6d30  shared/misc/BGSLocalizedString.cpp:1346
 namespace ns_ExtractID {
 extern "C" __declspec(dllimport) int __stdcall strncmp(const char* str1, const char* str2, size_t count);
 extern "C" __declspec(dllimport) unsigned long long __stdcall _strtoui64(const char* nptr, char** endptr, int base);
@@ -2563,7 +2563,7 @@ unsigned int ExtractID(const char* apString)
 }
 }   // namespace ns_ExtractID
 
-// @f4 0x1401b6de0
+// @f4 0x1401b6de0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_4 {
 struct TableEntry {
     uint32_t key;
@@ -2600,7 +2600,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_4(TableEnt
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_4
 
-// @f4 0x1401b6e40
+// @f4 0x1401b6e40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5 {
 struct HashTable {
     uint32_t unk00;
@@ -2630,7 +2630,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_5(TableEnt
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5
 
-// @f4 0x1401b6ea0
+// @f4 0x1401b6ea0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_6 {
 
 struct Entry
@@ -2673,7 +2673,7 @@ Entry* EntryTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_6(Entry* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_6
 
-// @f4 0x1401b6f00
+// @f4 0x1401b6f00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS {
 struct HashEntry
 {
@@ -2722,7 +2722,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(HashTable* table, const 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS
 
-// @f4 0x1401b6fa0
+// @f4 0x1401b6fa0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_PersistentStringInfo {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2762,7 +2762,7 @@ bool BSTScatterTableBase_GetAtImpl_PersistentStringInfo(HashMap* map, const uint
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PersistentStringInfo
 
-// @f4 0x1401b7040
+// @f4 0x1401b7040  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_StringFileInfo {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2802,7 +2802,7 @@ bool BSTScatterTableBase_GetAtImpl_StringFileInfo(HashMap* map, const uint64_t* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_StringFileInfo
 
-// @f4 0x1401b70e0
+// @f4 0x1401b70e0  shared/misc/BGSLocalizedString.cpp:1723
 struct SortedEntry {
     uint32_t key;
     uint32_t value;
@@ -2836,7 +2836,7 @@ uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t key) {
     return found;
 }
 
-// @f4 0x1401b7140
+// @f4 0x1401b7140  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS {
 // BSTScatterTableEntry<uint, BSFixedStringCS>: one slot of the hash table.
 struct UintBSFixedStringCSEntry {
@@ -2874,7 +2874,7 @@ UintBSFixedStringCSEntry* UintBSFixedStringCSEntryKernel::BSTScatterTableKernel_
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS
 
-// @f4 0x1401b71a0
+// @f4 0x1401b71a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PersistentStringInfo {
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::PersistentStringInfo*>: one slot of the hash table.
 struct BSFixedStringAnonymous_namespace_PersistentStringInfoEntry {
@@ -2912,7 +2912,7 @@ BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* BSFixedStringAnonymo
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PersistentStringInfo
 
-// @f4 0x1401b7200
+// @f4 0x1401b7200  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_StringFileInfo {
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::StringFileInfo*>: one slot of the hash table.
 struct BSFixedStringAnonymous_namespace_StringFileInfoEntry {
@@ -2950,7 +2950,7 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_StringFileInfo
 
-// @f4 0x1401b73b0
+// @f4 0x1401b73b0  shared/misc/BGSLocalizedString.cpp:1310
 // src: localization IDs begin with the four characters "<ID=".
 bool HasLocalizationIdPrefix(const char* text)
 {
@@ -2959,7 +2959,7 @@ bool HasLocalizationIdPrefix(const char* text)
     return false;
 }
 
-// @f4 0x1401b73e0
+// @f4 0x1401b73e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS()
@@ -2967,13 +2967,13 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS
 
-// @f4 0x1401b73f0
+// @f4 0x1401b73f0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_PersistentStringInfo()
 {
 }
 
-// @f4 0x1401b7400
+// @f4 0x1401b7400  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_StringFileInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
@@ -2981,7 +2981,7 @@ void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_StringFileInfo
 
-// @f4 0x1401b7410
+// @f4 0x1401b7410  shared/misc/BGSLocalizedString.cpp:1304
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Writes a form ID tag in front of a text.  src: STRING "<ID="
@@ -2990,7 +2990,7 @@ int PrintTaggedString(char* buffer, unsigned int bufferSize, unsigned int formID
     return FormatTextBuffer(buffer, bufferSize, "%s%08X%c%s", "<ID=", formID, '>', text);
 }
 
-// @f4 0x1401b7540
+// @f4 0x1401b7540  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_uint_BSFixedStringCS {
@@ -3051,7 +3051,7 @@ void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401b7650
+// @f4 0x1401b7650  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_PersistentStringInfo {
@@ -3112,7 +3112,7 @@ void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401b7760
+// @f4 0x1401b7760  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_StringFileInfo {
@@ -3173,7 +3173,7 @@ void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401b7880
+// @f4 0x1401b7880  bscore/BSTScatterTable.h:1030
 namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedStringCS {
 struct Slot {
     uint64_t field_00;
@@ -3226,7 +3226,7 @@ void BSTScatterTableBase_ReserveImpl_BSFixedStringCS(SlotTable* table, uint32_t 
 }
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedStringCS
 
-// @f4 0x1401b7940
+// @f4 0x1401b7940  shared/misc/BGSLocalizedString.cpp:1834
 namespace ns_PersistentStringInfo_ResolveID {
 extern unsigned char atexit_BSFixedStringCS_QEmptyString_empty[];
 extern unsigned char str_empty[];
@@ -3285,7 +3285,7 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
 }
 }   // namespace ns_PersistentStringInfo_ResolveID
 
-// @f4 0x1401b81a0
+// @f4 0x1401b81a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_2 {
 
 struct ScatterTable
@@ -3336,7 +3336,7 @@ bool BSTScatterTableKernel_SetAt_BGSLocalizedString_2(ScatterTable* table, Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_2
 
-// @f4 0x1401b82f0
+// @f4 0x1401b82f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_PersistentStringInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -3374,7 +3374,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator
 
-// @f4 0x1401b8440
+// @f4 0x1401b8440  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_StringFileInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -3412,7 +3412,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator
 
-// @f4 0x1401b8590
+// @f4 0x1401b8590  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSLocalizedString(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -3436,7 +3436,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator
 
-// @f4 0x1401b8620
+// @f4 0x1401b8620  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3453,7 +3453,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator
 
-// @f4 0x1401b86b0
+// @f4 0x1401b86b0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_StringFileInfo(HashMap* map);
@@ -3468,7 +3468,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableH
         BSTScatterTableBase_Rehash_StringFileInfo(map);
 }
 
-// @f4 0x1429af2a0
+// @f4 0x1429af2a0  shared/misc/BGSLocalizedString.cpp:58
 namespace ns_init_DLInfoMap {
 extern uint8_t atexit_DLInfoMap;
 void* atexit_atonexit(void*);
@@ -3478,7 +3478,7 @@ void* init_DLInfoMap(void) {
 }
 }   // namespace ns_init_DLInfoMap
 
-// @f4 0x1429af2b0
+// @f4 0x1429af2b0  shared/misc/BGSLocalizedString.cpp:48
 namespace ns_init_ErrorStringC {
 struct BSFixedString;
 extern BSFixedString ErrorStringC;
@@ -3494,7 +3494,7 @@ int init_ErrorStringC()
 }
 }   // namespace ns_init_ErrorStringC
 
-// @f4 0x1429af2e0
+// @f4 0x1429af2e0  shared/misc/BGSLocalizedString.cpp:59
 namespace ns_init_ILInfoMap {
 extern uint8_t atexit_ILInfoMap;
 void* atexit_atonexit(void*);
@@ -3504,7 +3504,7 @@ void* init_ILInfoMap(void) {
 }
 }   // namespace ns_init_ILInfoMap
 
-// @f4 0x1429af2f0
+// @f4 0x1429af2f0  shared/misc/BGSLocalizedString.cpp:57
 namespace ns_init_PLInfoMap {
 extern uint8_t atexit_PLInfoMap;
 void* atexit_atonexit(void*);
@@ -3514,7 +3514,7 @@ void* init_PLInfoMap(void) {
 }
 }   // namespace ns_init_PLInfoMap
 
-// @f4 0x1429af300
+// @f4 0x1429af300  shared/misc/BGSLocalizedString.cpp:63
 namespace ns_init_bKeepDLStringBlocksLoaded {
 
 
@@ -3538,7 +3538,7 @@ void InitINISetting_bKeepDLStringBlocksLoaded_General()
 }
 }   // namespace ns_init_bKeepDLStringBlocksLoaded
 
-// @f4 0x1429af360
+// @f4 0x1429af360  shared/misc/BGSLocalizedString.cpp:64
 namespace ns_init_bKeepILStringBlocksLoaded {
 
 
@@ -3562,7 +3562,7 @@ void InitINISetting_bKeepILStringBlocksLoaded_General()
 }
 }   // namespace ns_init_bKeepILStringBlocksLoaded
 
-// @f4 0x1429af3c0
+// @f4 0x1429af3c0  shared/misc/BGSLocalizedString.cpp:67
 namespace ns_init_bReconstructIDTags {
 
 
@@ -3768,7 +3768,7 @@ void DestroyINISetting_bReconstructIDTags_General()
 }
 }   // namespace ns_atexit_bReconstructIDTags
 
-// @f4 0x1401b46b0
+// @f4 0x1401b46b0  shared/misc/BGSLocalizedString.cpp:2277
 namespace ns_LoadTextFromTESFile {
 struct ScrapStringBuffer
 {

@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 
-// @f4 0x141bfb4f0
+// @f4 0x141bfb4f0  gamebryo/corelibs/nicollision/NiBox.cpp:38
 namespace ns_NiBox_operator_eq {
 struct NiBox  // src: PDB 1.10.155
 {
@@ -43,7 +43,7 @@ bool NiBox::operator==(const NiBox* other) const
 }
 }   // namespace ns_NiBox_operator_eq
 
-// @f4 0x141bfb590
+// @f4 0x141bfb590  gamebryo/corelibs/nicollision/NiBox.cpp:59
 namespace ns_NiBox_CreateFromData {
 class NiPoint3
 {

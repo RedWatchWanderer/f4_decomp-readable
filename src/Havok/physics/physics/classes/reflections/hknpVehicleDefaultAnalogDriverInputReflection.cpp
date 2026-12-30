@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e07ef0
+// @f4 0x141e07ef0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:70
 namespace ns_finishLoadedObjecthknpVehicleDefaultAnalogDriverInput {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthknpVehicleDefaultAnalogDriverInput(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultAnalogDriverInput
 
-// @f4 0x141e07f10
+// @f4 0x141e07f10  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput(hknpVehicleDefaultAn
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAnalogDriverInput
 
-// @f4 0x141e07f20
+// @f4 0x141e07f20  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:80
 extern unsigned char hknpVehicleDefaultAnalogDriverInput_vftable[];
 
 void* getVtablehknpVehicleDefaultAnalogDriverInput()
@@ -49,7 +49,7 @@ void* getVtablehknpVehicleDefaultAnalogDriverInput()
     return hknpVehicleDefaultAnalogDriverInput_vftable;
 }
 
-// @f4 0x141e07f30
+// @f4 0x141e07f30  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:142
 namespace ns_finishLoadedObjecthknpVehicleDriverInputAnalogStatus {
 extern uint8_t hknpVehicleDriverInputAnalogStatus_vftable;
 
@@ -62,7 +62,7 @@ void finishLoadedObjecthknpVehicleDriverInputAnalogStatus(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDriverInputAnalogStatus
 
-// @f4 0x141e07f50
+// @f4 0x141e07f50  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:148
 namespace ns_cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus {
 struct hknpVehicleDriverInputAnalogStatus;
 
@@ -78,7 +78,7 @@ void cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus(hknpVehicleDriverInpu
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDriverInputAnalogStatus
 
-// @f4 0x141e07f60
+// @f4 0x141e07f60  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:152
 extern unsigned char hknpVehicleDriverInputAnalogStatus_vftable[];
 
 void* getVtablehknpVehicleDriverInputAnalogStatus()
@@ -86,7 +86,7 @@ void* getVtablehknpVehicleDriverInputAnalogStatus()
     return hknpVehicleDriverInputAnalogStatus_vftable;
 }
 
-// @f4 0x141e07f70
+// @f4 0x141e07f70  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:78
 namespace ns_hknpVehicleDefaultAnalogDriverInput_ctor {
 struct hknpVehicleDefaultAnalogDriverInput;
 
@@ -104,7 +104,7 @@ hknpVehicleDefaultAnalogDriverInput* hknpVehicleDefaultAnalogDriverInput_ctor(hk
 }
 }   // namespace ns_hknpVehicleDefaultAnalogDriverInput_ctor
 
-// @f4 0x141e07f80
+// @f4 0x141e07f80  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:85
 namespace ns_hknpVehicleDriverInput_ctor {
 struct hknpVehicleDriverInput;
 
@@ -122,7 +122,7 @@ hknpVehicleDriverInput* hknpVehicleDriverInput_ctor(hknpVehicleDriverInput* apAr
 }
 }   // namespace ns_hknpVehicleDriverInput_ctor
 
-// @f4 0x141e07f90
+// @f4 0x141e07f90  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:42
 namespace ns_hknpVehicleDriverInputAnalogStatus_ctor {
 struct hknpVehicleDriverInputAnalogStatus;
 
@@ -140,7 +140,7 @@ hknpVehicleDriverInputAnalogStatus* hknpVehicleDriverInputAnalogStatus_ctor(hknp
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_ctor
 
-// @f4 0x141e07fa0
+// @f4 0x141e07fa0  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:29
 namespace ns_hknpVehicleDriverInputStatus_ctor {
 struct hknpVehicleDriverInputStatus;
 
@@ -194,7 +194,7 @@ void* hknpVehicleDriverInput_dtor(hknpVehicleDriverInput* apArg1)
 }
 }   // namespace ns_hknpVehicleDriverInput_dtor
 
-// @f4 0x141e07fd0
+// @f4 0x141e07fd0  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:45
 namespace ns_hknpVehicleDriverInputAnalogStatus_dtor {
 struct hknpVehicleDriverInputAnalogStatus;
 
@@ -212,7 +212,7 @@ void* hknpVehicleDriverInputAnalogStatus_dtor(hknpVehicleDriverInputAnalogStatus
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_dtor
 
-// @f4 0x141e07fe0
+// @f4 0x141e07fe0  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:31
 namespace ns_hknpVehicleDriverInputStatus_dtor {
 struct hknpVehicleDriverInputStatus;
 
@@ -230,7 +230,7 @@ void* hknpVehicleDriverInputStatus_dtor(hknpVehicleDriverInputStatus* apArg1)
 }
 }   // namespace ns_hknpVehicleDriverInputStatus_dtor
 
-// @f4 0x141e07ff0
+// @f4 0x141e07ff0  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:71
 // src: PC_PDB_2019 0x141e07ff0
 class hknpVehicleDriverInputAnalogStatus {
 public:
@@ -242,13 +242,13 @@ void * hknpVehicleDriverInputAnalogStatus::operator new(unsigned __int64, void *
     return arg1;
 }
 
-// @f4 0x141e08000
+// @f4 0x141e08000  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:37
 void* hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInputRefle(__int64, void* p)
 {
     return p;
 }
 
-// @f4 0x141e08010
+// @f4 0x141e08010  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:71
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -263,7 +263,7 @@ void hknpVehicleDefaultAnalogDriverInput_operator_delete(GameObject* object, uin
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141e08060
+// @f4 0x141e08060  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:80
 namespace ns_hknpVehicleDriverInput_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -280,7 +280,7 @@ void hknpVehicleDriverInput_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpVehicleDriverInput_operator_delete
 
-// @f4 0x141e080b0
+// @f4 0x141e080b0  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:37
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -295,7 +295,7 @@ void hknpVehicleDriverInputAnalogStatus_operator_delete(GameObject* object, uint
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141e08100
+// @f4 0x141e08100  Havok/physics/physics/extensions/vehicle/driverinput/hknpVehicleDriverInput.h:24
 namespace ns_hknpVehicleDriverInputStatus_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -428,7 +428,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleDriverInputStatus_scalar_deleting_dtor
 
-// @f4 0x142b11f60
+// @f4 0x142b11f60  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:60
 extern unsigned char hknpVehicleDefaultAnalogDriverInputClass_Members[];
 extern unsigned char hknpVehicleDriverInputClass[];
 extern unsigned char hknpVehicleDefaultAnalogDriverInputClass[];
@@ -440,7 +440,7 @@ void init_hknpVehicleDefaultAnalogDriverInputClass()
     hkClass_ctor(hknpVehicleDefaultAnalogDriverInputClass, "hknpVehicleDefaultAnalogDriverInput", hknpVehicleDriverInputClass, 32, 0, 0, 0, 0, hknpVehicleDefaultAnalogDriverInputClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11fd0
+// @f4 0x142b11fd0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:102
 namespace ns_init_hknpVehicleDefaultAnalogDriverInputTypeInfo {
 extern const char* hknpVehicleDefaultAnalogDriverInputTypeInfo;
 extern const char* hknpVehicleDefaultAnalogDriverInputTypeInfo_m_scopedName;
@@ -464,7 +464,7 @@ void init_hknpVehicleDefaultAnalogDriverInputTypeInfo()
 }
 }   // namespace ns_init_hknpVehicleDefaultAnalogDriverInputTypeInfo
 
-// @f4 0x142b12030
+// @f4 0x142b12030  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:132
 extern unsigned char hknpVehicleDriverInputAnalogStatusClass_Members[];
 extern unsigned char hknpVehicleDriverInputStatusClass[];
 extern unsigned char hknpVehicleDriverInputAnalogStatusClass[];
@@ -476,7 +476,7 @@ void init_hknpVehicleDriverInputAnalogStatusClass()
     hkClass_ctor(hknpVehicleDriverInputAnalogStatusClass, "hknpVehicleDriverInputAnalogStatus", hknpVehicleDriverInputStatusClass, 32, 0, 0, 0, 0, hknpVehicleDriverInputAnalogStatusClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b120a0
+// @f4 0x142b120a0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultAnalogDriverInputReflection.cpp:174
 namespace ns_init_hknpVehicleDriverInputAnalogStatusTypeInfo {
 extern const char* hknpVehicleDriverInputAnalogStatusTypeInfo;
 extern const char* hknpVehicleDriverInputAnalogStatusTypeInfo_m_scopedName;

@@ -16,7 +16,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x1404ac860
+// @f4 0x1404ac860  shared/tesforms/gameplay/BGSImpactDataSet.cpp:57
 namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
 // src: PC_PDB_2019 0x1404ac860
 
@@ -149,7 +149,7 @@ void BGSImpactDataSet::CreateDefaultImpactDataSet()
 }
 }   // namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet
 
-// @f4 0x1404ac980
+// @f4 0x1404ac980  shared/tesforms/gameplay/BGSImpactDataSet.cpp:75
 // src: PC_PDB_2019 0x1404ac980
 // BGSImpactDataSet::ClearData -- virtual function slot 8.
 // Original source file: Shared/TESForms/Gameplay/BGSImpactDataSet.cpp
@@ -258,7 +258,7 @@ void BGSImpactDataSet::ClearData()
     impactData.size = impactData.capacity;
 }
 
-// @f4 0x1404acf70
+// @f4 0x1404acf70  shared/tesforms/gameplay/BGSImpactDataSet.cpp:295
 namespace ns_BGSImpactDataSet_QueueModelsImpl {
 extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
@@ -513,7 +513,7 @@ void BGSImpactDataSet::QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationS
 }
 }   // namespace ns_BGSImpactDataSet_QueueModelsImpl
 
-// @f4 0x1404ae6d0
+// @f4 0x1404ae6d0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSImpactDataSet, 104, 45, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 104 (0x68); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -589,7 +589,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSImpactDataS
 template void ConcreteFormFactory<BGSImpactDataSet, 104>::ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_dtor
 
-// @f4 0x1404af410
+// @f4 0x1404af410  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

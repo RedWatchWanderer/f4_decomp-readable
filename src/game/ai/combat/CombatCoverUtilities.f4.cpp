@@ -42,7 +42,7 @@
 #include "types/BSPathingSolution.h"
 #include "enums/ACTOR_STANCE.h"
 
-// @f4 0x141009a60
+// @f4 0x141009a60  game/ai/combat/CombatCoverUtilities.cpp:616
 namespace ns_CombatCoverSearchData_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -80,7 +80,7 @@ CombatCoverSearchData::~CombatCoverSearchData()
 }
 }   // namespace ns_CombatCoverSearchData_dtor
 
-// @f4 0x14100aa20
+// @f4 0x14100aa20  game/ai/combat/CombatCoverUtilities.cpp:913
 namespace ns_CombatCoverSearch_ctor_CombatCoverSearchData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -287,7 +287,7 @@ CombatCoverSearch::CombatCoverSearch(const CombatCoverSearchData& arSearchData)
 }
 }   // namespace ns_CombatCoverSearch_ctor_CombatCoverSearchData
 
-// @f4 0x14100ae70
+// @f4 0x14100ae70  game/ai/combat/CombatCoverUtilities.cpp:1034
 namespace ns_CombatCoverSearch_SetCoverLocation {
 
 // src: PC_PDB_2019 (class name)
@@ -444,7 +444,7 @@ void CombatCoverSearch::SetCoverLocation(const NiPointer<CombatCoverLocation>& a
 }
 }   // namespace ns_CombatCoverSearch_SetCoverLocation
 
-// @f4 0x14100b560
+// @f4 0x14100b560  game/ai/combat/CombatCoverUtilities.cpp:1102
 namespace ns_CombatCoverSearchResult_dtor {
 class CombatSearchData {
 public:
@@ -493,7 +493,7 @@ CombatCoverSearchResult::~CombatCoverSearchResult()
 }
 }   // namespace ns_CombatCoverSearchResult_dtor
 
-// @f4 0x14100cd80
+// @f4 0x14100cd80  game/ai/combat/CombatCoverUtilities.cpp:2327
 namespace ns_CombatCoverUtilities_FixCoverEdge {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -624,7 +624,7 @@ bool CombatCoverUtilities::FixCoverEdge(CombatCoverEdge& arCoverEdge)
 }
 }   // namespace ns_CombatCoverUtilities_FixCoverEdge
 
-// @f4 0x14100d6d0
+// @f4 0x14100d6d0  game/ai/combat/CombatCoverUtilities.cpp:2387
 namespace ns_CombatCoverUtilities_GetCoverHeight {
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -717,7 +717,7 @@ unsigned char CombatCoverUtilities::GetCoverHeight(const CombatCoverEdge& arCove
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverHeight
 
-// @f4 0x14100d960
+// @f4 0x14100d960  game/ai/combat/CombatCoverUtilities.cpp:2455
 namespace ns_CombatCoverUtilities_GetConnectedCoverHeight {
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -809,7 +809,7 @@ void CombatCoverUtilities::GetConnectedCoverHeight(const CombatCoverEdge& arStar
 }
 }   // namespace ns_CombatCoverUtilities_GetConnectedCoverHeight
 
-// @f4 0x141010ce0
+// @f4 0x141010ce0  game/ai/combat/CombatCoverUtilities.cpp:2363
 namespace ns_CombatCoverUtilities_GetDynamicCoverUpdateTimeStamp {
 class BSNavmeshObstacleData:public NiRefObject {public:unsigned __int64 LastUpdateTime()const{return *reinterpret_cast<const unsigned __int64*>(reinterpret_cast<const char*>(this)+272);}};
 class BSNavmesh {public:bool GetObstacleForTriangle(unsigned short,NiPointer<BSNavmeshObstacleData>&)const;};
@@ -831,7 +831,7 @@ AITimeStamp CombatCoverUtilities::GetDynamicCoverUpdateTimeStamp(const BSNavmesh
 
 }   // namespace ns_CombatCoverUtilities_GetDynamicCoverUpdateTimeStamp
 
-// @f4 0x141012c60
+// @f4 0x141012c60  game/ai/combat/CombatCoverUtilities.cpp:3221
 namespace ns_CombatEnterCoverPathController_EnterCoverLocation {
 
 class CombatPath
@@ -950,7 +950,7 @@ bool CombatEnterCoverPathController::EnterCoverLocation(Actor* apActor, CombatPa
 }
 }   // namespace ns_CombatEnterCoverPathController_EnterCoverLocation
 
-// @f4 0x141012e60
+// @f4 0x141012e60  game/ai/combat/CombatCoverUtilities.cpp:3295
 namespace ns_CombatMantlePathController_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -995,7 +995,7 @@ CombatMantlePathController::~CombatMantlePathController()
 }
 }   // namespace ns_CombatMantlePathController_dtor
 
-// @f4 0x141013370
+// @f4 0x141013370  game/ai/combat/CombatCoverUtilities.cpp:3334
 namespace ns_CombatMantlePathController_Update {
 // src: PC_PDB_2019 0x141013370
 
@@ -1249,7 +1249,7 @@ void CombatMantlePathController::Update(CombatPath* apPath)
 }
 }   // namespace ns_CombatMantlePathController_Update
 
-// @f4 0x141013e10
+// @f4 0x141013e10  game/ai/combat/CombatCoverUtilities.cpp:2616
 namespace ns_CombatCoverUtilities_lambda_48f9435a_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -1452,7 +1452,7 @@ BSContainer::ForEachResult OpenPathDoorsLambda::operator()(const BSTSmartPointer
 }
 }   // namespace ns_CombatCoverUtilities_lambda_48f9435a_operator_call
 
-// @f4 0x141015120
+// @f4 0x141015120  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatCoverUtilities {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1489,7 +1489,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindCover, Comb
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatCoverUtilities
 
-// @f4 0x141015210
+// @f4 0x141015210  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatCoverUtilities_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1526,7 +1526,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatCoverUtilities_2
 
-// @f4 0x141018430
+// @f4 0x141018430  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -1640,7 +1640,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
 }
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410184f0
+// @f4 0x1410184f0  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1410184f0
 class CombatNavmeshSearch;
@@ -1811,7 +1811,7 @@ void* CombatCoverLocation_scalar_deleting_dtor(CombatCoverLocation* pLocation, u
 }
 }   // namespace ns_CombatCoverLocation_scalar_deleting_dtor
 
-// @f4 0x14101c540
+// @f4 0x14101c540  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindCover {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1904,7 +1904,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindCover(Source* source, vo
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindCover
 
-// @f4 0x14101c6b0
+// @f4 0x14101c6b0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1991,7 +1991,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover(O
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover
 
-// @f4 0x14101cce0
+// @f4 0x14101cce0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2084,7 +2084,7 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities
 
-// @f4 0x14101d0d0
+// @f4 0x14101d0d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2164,7 +2164,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template CombatObjectBase* BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::Create() const;
 }   // namespace ns_BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Create
 
-// @f4 0x14101fd50
+// @f4 0x14101fd50  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindCover {
 struct CombatPathingRequest;
 
@@ -2245,7 +2245,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindCover(RefPtr* destina
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindCover
 
-// @f4 0x14101fe50
+// @f4 0x14101fe50  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 class BGSLoadGameBuffer;
 
@@ -2433,7 +2433,7 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141020000
+// @f4 0x141020000  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2613,7 +2613,7 @@ void CombatPathT<CombatSharedPathT<CombatPath>,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
-// @f4 0x1410201b0
+// @f4 0x1410201b0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 class BGSLoadGameBuffer;
 
@@ -2798,7 +2798,7 @@ void CombatPathT<CombatCoveredPath,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141020350
+// @f4 0x141020350  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2978,7 +2978,7 @@ void CombatPathT<CombatPath,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141021010
+// @f4 0x141021010  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover {
 // src: PC_PDB_2019 0x141021010
 
@@ -3131,7 +3131,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSea
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141021f80
+// @f4 0x141021f80  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindCover {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -3331,7 +3331,7 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCo
 }
 }   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindCover
 
-// @f4 0x141011160
+// @f4 0x141011160  game/ai/combat/CombatCoverUtilities.cpp:2737
 namespace ns_CombatCoverActorUtilities_GetCoverLocation {
 
 // src: PC_PDB_2019 (CombatObject: a reference-counted combat object)
@@ -3387,7 +3387,7 @@ CombatCoverLocation* CombatCoverActorUtilities::GetCoverLocation(const Actor& ar
 }
 }   // namespace ns_CombatCoverActorUtilities_GetCoverLocation
 
-// @f4 0x141011c00
+// @f4 0x141011c00  game/ai/combat/CombatCoverUtilities.cpp:2918
 namespace ns_CombatCoverActorUtilities_CalculateMantleLocation {
 class NiPoint3
 {

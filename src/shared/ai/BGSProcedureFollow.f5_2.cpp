@@ -10,7 +10,7 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "NiPointer.h"
 
-// @f4 0x1406dae30
+// @f4 0x1406dae30  shared/ai/BGSProcedureFollow.cpp:492
 namespace ns_BGSProcedureFollowTo_Process {
 extern SettingT<GameSettingCollection> fFollowSlowdownZoneWidth;
 extern SettingT<GameSettingCollection> fFollowMatchSpeedZoneWidth;

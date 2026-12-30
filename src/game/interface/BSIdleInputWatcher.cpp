@@ -15,7 +15,7 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "enums/INPUT_DEVICE.h"
 
-// @f4 0x1409e6010
+// @f4 0x1409e6010  game/interface/BSIdleInputWatcher.cpp:97
 void* InterfaceStrings_QLoadingMenu();
 void* InterfaceStrings_QConsole();
 void* InterfaceStrings_QMainMenu();
@@ -61,7 +61,7 @@ matched:
     return 0;
 }
 
-// @f4 0x1409e6090
+// @f4 0x1409e6090  game/interface/BSIdleInputWatcher.cpp:78
 // src: reasoned name. An object with a tick stamp at +0x78 and a frozen flag at +0x81.
 struct TickStampOwner {
     char unk00[0x78];
@@ -78,7 +78,7 @@ void BSIdleInputWatcher_ResetInputTime(TickStampOwner* owner)
     }
 }
 
-// @f4 0x1409e60c0
+// @f4 0x1409e60c0  game/interface/BSIdleInputWatcher.cpp:34
 namespace ns_BSIdleInputWatcher_PerformInputProcessing {
 // src: PC_PDB_2019 0x1409e60c0
 
@@ -204,7 +204,7 @@ void BSIdleInputWatcher::PerformInputProcessing(const InputEvent* apQueueHead) {
 }
 }   // namespace ns_BSIdleInputWatcher_PerformInputProcessing
 
-// @f4 0x1409e6240
+// @f4 0x1409e6240  game/interface/BSIdleInputWatcher.cpp:86
 // The process-wide state.  src: reasoned name
 struct Global
 {
@@ -260,7 +260,7 @@ fail:
     return false;
 }
 
-// @f4 0x1409e62c0
+// @f4 0x1409e62c0  bscore/bstarrayalg.h:197
 namespace ns_Find_IdleInputEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -280,7 +280,7 @@ int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void*
 }
 }   // namespace ns_Find_IdleInputEvent_ArrayEqualFunctor
 
-// @f4 0x1409e6310
+// @f4 0x1409e6310  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -300,7 +300,7 @@ int32_t Find_BSTEventSink_IdleInputEvent(const PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_IdleInputEvent
 
-// @f4 0x1409e6360
+// @f4 0x1409e6360  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_IdleInputEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -319,7 +319,7 @@ bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, voi
 }
 }   // namespace ns_IsInArray_IdleInputEvent_ArrayEqualFunctor
 
-// @f4 0x1409e63c0
+// @f4 0x1409e63c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -338,7 +338,7 @@ bool IsInArray_BSTEventSink_IdleInputEvent(const PointerArray* arArray, void* co
 }
 }   // namespace ns_IsInArray_BSTEventSink_IdleInputEvent
 
-// @f4 0x1409e6420
+// @f4 0x1409e6420  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -352,7 +352,7 @@ Obj* BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1409e6460
+// @f4 0x1409e6460  bscore/bstevent.h:126
 namespace ns_BSTEventSource_IdleInputEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -381,7 +381,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_ctor
 
-// @f4 0x1409e6570
+// @f4 0x1409e6570  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkIdleInputEvent;  // BSTEventSink<IdleInputEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -447,7 +447,7 @@ void ObjectStub::BSTEventSource_IdleInputEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_dtor
 
-// @f4 0x1409e66a0
+// @f4 0x1409e66a0  game/interface/BSIdleInputWatcher.h:42
 namespace ns_BSIdleInputWatcher_dtor {
 struct BSIdleInputWatcher;
 
@@ -518,7 +518,7 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
 }
 }   // namespace ns_BSIdleInputWatcher_scalar_deleting_dtor
 
-// @f4 0x1409e67e0
+// @f4 0x1409e67e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -541,7 +541,7 @@ uint32_t BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add(PointerA
 }
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x1409e6840
+// @f4 0x1409e6840  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IdleInputEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -557,7 +557,7 @@ uint32_t BSTArray_AddUninitialized_IdleInputEvent(PointerArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_IdleInputEvent
 
-// @f4 0x1409e6880
+// @f4 0x1409e6880  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkIdleInputEvent;  // BSTEventSink<IdleInputEvent>
 
@@ -578,7 +578,7 @@ void BSTEventSinkIdleInputEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1409e68e0
+// @f4 0x1409e68e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -592,7 +592,7 @@ void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems(Pointe
 }
 }   // namespace ns_BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1409e6910
+// @f4 0x1409e6910  bscore/bstevent.h:207
 namespace ns_BSTEventSource_IdleInputEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -734,7 +734,7 @@ void Unknown::BSTEventSource_IdleInputEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_IdleInputEvent_Notify
 
-// @f4 0x1409e6c50
+// @f4 0x1409e6c50  bscore/BSTArray.inl:1146
 void BSTArray_BSTEventSink_IdleInputEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {

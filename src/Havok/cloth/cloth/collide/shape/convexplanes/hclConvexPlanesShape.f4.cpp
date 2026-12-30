@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclShape.h"
 
-// @f4 0x141f849c0
+// @f4 0x141f849c0  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:21
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -51,7 +51,7 @@ hclConvexPlanesShape::hclConvexPlanesShape(const hkArray<hkVector4f> &planeEquat
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f84cd0
+// @f4 0x141f84cd0  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:44
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

@@ -12,7 +12,7 @@
 #include "shared/PointShape.h"
 #include "shared/SphereShape.h"
 
-// @f4 0x1408c4e60
+// @f4 0x1408c4e60  game/ai/combat/CombatMathUtilities.cpp:98
 namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB {
 struct Line
 {
@@ -61,7 +61,7 @@ bool CombatMathUtilities_CheckIntersection_Line(const Line* arLine, const Box* a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB
 
-// @f4 0x1408c5020
+// @f4 0x1408c5020  game/ai/combat/CombatMathUtilities.cpp:138
 namespace ns_CombatMathUtilities_CheckIntersection_Plane {
 class CombatMathUtilities
 {
@@ -114,7 +114,7 @@ bool CombatMathUtilities::CheckIntersection(LineSegment const& arLineSegment, Pl
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Plane
 
-// @f4 0x1408c50c0
+// @f4 0x1408c50c0  game/ai/combat/CombatMathUtilities.cpp:148
 namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB {
 extern float real_3f800000;
 
@@ -171,7 +171,7 @@ bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const LineSegment* a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB
 
-// @f4 0x1408c5870
+// @f4 0x1408c5870  game/ai/combat/CombatMathUtilities.cpp:360
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the segment to the sphere's surface, or 0 when they touch.
@@ -185,7 +185,7 @@ float CombatMathUtilities_CalculateDistance_LineSegment(const float* segment, Sp
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5970
+// @f4 0x1408c5970  game/ai/combat/CombatMathUtilities.cpp:392
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -200,7 +200,7 @@ float CombatMathUtilities_CalculateDistance_Capsule_Point(CapsuleShape* capsule,
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c59c0
+// @f4 0x1408c59c0  game/ai/combat/CombatMathUtilities.cpp:402
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -214,7 +214,7 @@ float CombatMathUtilities_CalculateDistance_Capsule_Sphere(CapsuleShape* capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5a20
+// @f4 0x1408c5a20  game/ai/combat/CombatMathUtilities.cpp:414
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -228,7 +228,7 @@ float CombatMathUtilities_CalculateDistance_Capsule(CapsuleShape* capsuleFirst, 
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5a80
+// @f4 0x1408c5a80  game/ai/combat/CombatMathUtilities.cpp:426
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -296,7 +296,7 @@ float CombatMathUtilities::CalculateDistance(const SweptShape<Capsule>& arSweptC
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule
 
-// @f4 0x1408c5b40
+// @f4 0x1408c5b40  game/ai/combat/CombatMathUtilities.cpp:439
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -306,7 +306,7 @@ float CombatMathUtilities_CalculateDistance_Cone_Point(const void* shape, PointS
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1408c5b70
+// @f4 0x1408c5b70  game/ai/combat/CombatMathUtilities.cpp:449
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -320,7 +320,7 @@ float CombatMathUtilities_CalculateDistance_Cone_Sphere(const void* shape, Spher
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5bb0
+// @f4 0x1408c5bb0  game/ai/combat/CombatMathUtilities.cpp:459
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -330,7 +330,7 @@ float CombatMathUtilities_CalculateDistance_AABB_Point(const void* shape, PointS
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1408c5be0
+// @f4 0x1408c5be0  game/ai/combat/CombatMathUtilities.cpp:469
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -344,7 +344,7 @@ float CombatMathUtilities_CalculateDistance_AABB_Sphere(const void* shape, Spher
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5c20
+// @f4 0x1408c5c20  game/ai/combat/CombatMathUtilities.cpp:479
 float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -354,7 +354,7 @@ float CombatMathUtilities_CalculateDistance_AABB(const void* shapeA, const void*
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1408c5c50
+// @f4 0x1408c5c50  game/ai/combat/CombatMathUtilities.cpp:489
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -364,7 +364,7 @@ float CombatMathUtilities_CalculateDistance_Box_Point(const void* shape, PointSh
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1408c5c80
+// @f4 0x1408c5c80  game/ai/combat/CombatMathUtilities.cpp:499
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -378,7 +378,7 @@ float CombatMathUtilities_CalculateDistance_Box_Sphere(const void* shape, Sphere
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1408c5f50
+// @f4 0x1408c5f50  game/ai/combat/CombatMathUtilities.cpp:571
 namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment {
 struct SegmentPoint {
     float x, y, z;
@@ -447,7 +447,7 @@ float SegmentDistanceSquared(const LineSegment& arSegment1, const LineSegment& a
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment
 
-// @f4 0x1408c72a0
+// @f4 0x1408c72a0  game/ai/combat/CombatMathUtilities.cpp:858
 namespace ns_CombatMathUtilities_CalculateAverageDistance {
 struct SegmentPoint {
     float x, y, z;
@@ -499,7 +499,7 @@ float SegmentAverageDistance(const LineSegment& arSegment, const SegmentPoint& a
 }
 }   // namespace ns_CombatMathUtilities_CalculateAverageDistance
 
-// @f4 0x1408c76b0
+// @f4 0x1408c76b0  game/ai/combat/CombatMathUtilities.cpp:950
 namespace ns_CombatMathUtilities_CalculateIntersection_Line_Sphere {
 // src: PC_PDB_2019 0x1408c76b0
 
@@ -553,7 +553,7 @@ bool CalculateIntersection(const Line& arLine, const Sphere& arSphere, float& ar
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_Sphere
 
-// @f4 0x1408c7790
+// @f4 0x1408c7790  game/ai/combat/CombatMathUtilities.cpp:979
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Sphere {
 class NiPoint3 {
 public:
@@ -615,7 +615,7 @@ bool CombatMathUtilities::CalculateIntersection(const LineSegment& arSegment, co
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Sphere
 
-// @f4 0x1408c7920
+// @f4 0x1408c7920  game/ai/combat/CombatMathUtilities.cpp:1070
 namespace ns_CombatMathUtilities_CalculateIntersection_Line_Box {
 struct SlabPoint {
   SlabPoint() {}
@@ -702,7 +702,7 @@ bool ClipLineToOrientedBox(const SlabSegment &arLine,
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_Box
 
-// @f4 0x1408c7c10
+// @f4 0x1408c7c10  game/ai/combat/CombatMathUtilities.cpp:1083
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Box {
 struct SlabPoint {
   SlabPoint() {}
@@ -789,7 +789,7 @@ bool ClipSegmentToOrientedBox(const SlabSegment &arSegment,
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_Box
 
-// @f4 0x1408c7f00
+// @f4 0x1408c7f00  game/ai/combat/CombatMathUtilities.cpp:1096
 namespace ns_CombatMathUtilities_CalculateIntersection_Line_HalfSpace {
 
 class CombatMathUtilities
@@ -843,7 +843,7 @@ bool CombatMathUtilities::CalculateIntersection(Line const& arLine, HalfSpace co
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_Line_HalfSpace
 
-// @f4 0x1408c7fb0
+// @f4 0x1408c7fb0  game/ai/combat/CombatMathUtilities.cpp:1121
 namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace {
 extern float real_ff7fffff;
 extern float real_7f7fffff;
@@ -901,7 +901,7 @@ bool CalculateIntersection(const LineSegment& arSegment, const HalfSpace& arHalf
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersection_LineSegment_HalfSpace
 
-// @f4 0x1408c82c0
+// @f4 0x1408c82c0  game/ai/combat/CombatMathUtilities.cpp:1206
 namespace ns_CombatMathUtilities_Calculate2DIntersection_Sphere {
 class NiPoint3 {
 public:
@@ -946,7 +946,7 @@ bool Calculate2DIntersection(LineSegment const& arSegment, Sphere const& arSpher
 }
 }   // namespace ns_CombatMathUtilities_Calculate2DIntersection_Sphere
 
-// @f4 0x1408c8400
+// @f4 0x1408c8400  game/ai/combat/CombatMathUtilities.cpp:1238
 namespace ns_CombatMathUtilities_Calculate2DIntersection {
 namespace CombatMathUtilities
 {
@@ -981,7 +981,7 @@ bool Calculate2DIntersection(const LineSegment& arSegment1, const LineSegment& a
 }
 }   // namespace ns_CombatMathUtilities_Calculate2DIntersection
 
-// @f4 0x1408c8b50
+// @f4 0x1408c8b50  game/ai/combat/CombatMathUtilities.cpp:1365
 namespace ns_CombatMathUtilities_CreateCapsule {
 class NiPoint3 {
 public:
@@ -1134,7 +1134,7 @@ void CombatMathUtilities::CreateCapsule(Actor* apActor, CombatMathUtilities::Cap
 }
 }   // namespace ns_CombatMathUtilities_CreateCapsule
 
-// @f4 0x1408c8c20
+// @f4 0x1408c8c20  game/ai/combat/CombatMathUtilities.cpp:1382
 namespace ns_CombatMathUtilities_CreateCapsule_NiPoint3 {
 class NiPoint3 {
 public:
@@ -1231,7 +1231,7 @@ void CreateCapsule(Actor *apActor, const NiPoint3 &arLocation,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CreateCapsule_NiPoint3
 
-// @f4 0x1408cb6d0
+// @f4 0x1408cb6d0  game/ai/combat/CombatMathUtilities.cpp:1011
 namespace ns_CombatMathUtilities_CalculateIntersectionInternal {
 struct LineSegment
 {
@@ -1273,7 +1273,7 @@ bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* arSegm
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersectionInternal
 
-// @f4 0x1408cb7c0
+// @f4 0x1408cb7c0  game/ai/combat/CombatMathUtilities.cpp:1509
 namespace ns_CombatMathUtilities_CalculateSupport_Sphere {
 extern float real_358637bd;
 extern float real_3f800000;
@@ -1323,7 +1323,7 @@ NiPoint3 CombatMathUtilities::CalculateSupport(const Sphere& arSphere, const NiP
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Sphere
 
-// @f4 0x1408cb980
+// @f4 0x1408cb980  game/ai/combat/CombatMathUtilities.cpp:1533
 namespace ns_CombatMathUtilities_CalculateSupport_Cone {
 struct NiPoint3 {
   float x, y, z;
@@ -1379,7 +1379,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &arCone, const NiP
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone
 
-// @f4 0x1408cbc50
+// @f4 0x1408cbc50  game/ai/combat/CombatMathUtilities.cpp:1554
 namespace ns_CombatMathUtilities_CalculateSupport_Box {
 struct NiPoint3 {
   float x, y, z;
@@ -1423,7 +1423,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &arBox, const NiPoin
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box
 
-// @f4 0x1408ce760
+// @f4 0x1408ce760  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -1543,7 +1543,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB
 
-// @f4 0x1408cead0
+// @f4 0x1408cead0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box {
 class NiPoint3 {
 public:
@@ -1666,7 +1666,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box
 
-// @f4 0x1408cee40
+// @f4 0x1408cee40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule {
 class NiPoint3 {
 public:
@@ -1789,7 +1789,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule
 
-// @f4 0x1408cf1b0
+// @f4 0x1408cf1b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone {
 class NiPoint3 {
 public:
@@ -1909,7 +1909,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone
 
-// @f4 0x1408cf520
+// @f4 0x1408cf520  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace {
 class NiPoint3 {
 public:
@@ -2029,7 +2029,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace
 
-// @f4 0x1408cf890
+// @f4 0x1408cf890  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point {
 class NiPoint3 {
 public:
@@ -2149,7 +2149,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point
 
-// @f4 0x1408cfc00
+// @f4 0x1408cfc00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere {
 class NiPoint3 {
 public:
@@ -2272,7 +2272,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere
 
-// @f4 0x1408cff70
+// @f4 0x1408cff70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -2395,7 +2395,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_2
 
-// @f4 0x1408d02e0
+// @f4 0x1408d02e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2 {
 class NiPoint3 {
 public:
@@ -2518,7 +2518,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_2
 
-// @f4 0x1408d0650
+// @f4 0x1408d0650  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_2 {
 class NiPoint3 {
 public:
@@ -2641,7 +2641,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_2
 
-// @f4 0x1408d09c0
+// @f4 0x1408d09c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2 {
 class NiPoint3 {
 public:
@@ -2761,7 +2761,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_2
 
-// @f4 0x1408d0d30
+// @f4 0x1408d0d30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2 {
 class NiPoint3 {
   public:
@@ -2893,7 +2893,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_2
 
-// @f4 0x1408d10a0
+// @f4 0x1408d10a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2 {
 class NiPoint3 {
   public:
@@ -3025,7 +3025,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_2
 
-// @f4 0x1408d1410
+// @f4 0x1408d1410  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_3 {
 class NiPoint3 {
   public:
@@ -3155,7 +3155,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const AABB
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_3
 
-// @f4 0x1408d1780
+// @f4 0x1408d1780  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3 {
 class NiPoint3 {
   public:
@@ -3286,7 +3286,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Box 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3
 
-// @f4 0x1408d1af0
+// @f4 0x1408d1af0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3 {
 class NiPoint3 {
   public:
@@ -3417,7 +3417,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Caps
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3
 
-// @f4 0x1408d1e60
+// @f4 0x1408d1e60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3 {
 class NiPoint3 {
 public:
@@ -3540,7 +3540,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3
 
-// @f4 0x1408d21d0
+// @f4 0x1408d21d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3 {
 class NiPoint3 {
   public:
@@ -3671,7 +3671,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1, const Half
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3
 
-// @f4 0x1408d2540
+// @f4 0x1408d2540  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3 {
 class NiPoint3 {
 public:
@@ -3882,7 +3882,7 @@ float CalculateDistance(const SweptShape<SweptShape<AABB>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3
 
-// @f4 0x1408d2a70
+// @f4 0x1408d2a70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -4005,7 +4005,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box
 
-// @f4 0x1408d2de0
+// @f4 0x1408d2de0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB {
 class NiPoint3 {
 public:
@@ -4128,7 +4128,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB
 
-// @f4 0x1408d3150
+// @f4 0x1408d3150  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule {
 class NiPoint3 {
   public:
@@ -4260,7 +4260,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule
 
-// @f4 0x1408d34c0
+// @f4 0x1408d34c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone {
 class NiPoint3 {
   public:
@@ -4392,7 +4392,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone
 
-// @f4 0x1408d3830
+// @f4 0x1408d3830  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace {
 class NiPoint3 {
 public:
@@ -4522,7 +4522,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace
 
-// @f4 0x1408d3ba0
+// @f4 0x1408d3ba0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point {
 class NiPoint3 {
 public:
@@ -4652,7 +4652,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point
 
-// @f4 0x1408d3f10
+// @f4 0x1408d3f10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere {
 class NiPoint3 {
 public:
@@ -4782,7 +4782,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere
 
-// @f4 0x1408d4280
+// @f4 0x1408d4280  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_2 {
 class NiPoint3 {
 public:
@@ -4905,7 +4905,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_2
 
-// @f4 0x1408d45f0
+// @f4 0x1408d45f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -5034,7 +5034,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_2
 
-// @f4 0x1408d4960
+// @f4 0x1408d4960  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_2 {
 class NiPoint3 {
 public:
@@ -5164,7 +5164,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_2
 
-// @f4 0x1408d4cd0
+// @f4 0x1408d4cd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_2 {
 class NiPoint3 {
 public:
@@ -5294,7 +5294,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_2
 
-// @f4 0x1408d5040
+// @f4 0x1408d5040  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -5424,7 +5424,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_2
 
-// @f4 0x1408d53b0
+// @f4 0x1408d53b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_2 {
 class NiPoint3 {
 public:
@@ -5554,7 +5554,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_2
 
-// @f4 0x1408d5720
+// @f4 0x1408d5720  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3 {
 class NiPoint3 {
 public:
@@ -5677,7 +5677,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3
 
-// @f4 0x1408d5a90
+// @f4 0x1408d5a90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_3 {
 class NiPoint3 {
 public:
@@ -5806,7 +5806,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_3
 
-// @f4 0x1408d5e00
+// @f4 0x1408d5e00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3 {
 class NiPoint3 {
 public:
@@ -5936,7 +5936,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3
 
-// @f4 0x1408d6170
+// @f4 0x1408d6170  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3 {
 class NiPoint3 {
 public:
@@ -6066,7 +6066,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3
 
-// @f4 0x1408d64e0
+// @f4 0x1408d64e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3 {
 class NiPoint3 {
 public:
@@ -6196,7 +6196,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3
 
-// @f4 0x1408d6850
+// @f4 0x1408d6850  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3 {
 class NiPoint3 {
 public:
@@ -6321,7 +6321,7 @@ float CalculateDistance(const SweptShape<SweptShape<Box> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3
 
-// @f4 0x1408d6bc0
+// @f4 0x1408d6bc0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -6450,7 +6450,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_2
 
-// @f4 0x1408d6f30
+// @f4 0x1408d6f30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB {
 class NiPoint3 {
 public:
@@ -6580,7 +6580,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB
 
-// @f4 0x1408d72a0
+// @f4 0x1408d72a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box {
 class NiPoint3 {
 public:
@@ -6710,7 +6710,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box
 
-// @f4 0x1408d7610
+// @f4 0x1408d7610  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone {
 class NiPoint3 {
 public:
@@ -6835,7 +6835,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone
 
-// @f4 0x1408d7980
+// @f4 0x1408d7980  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace {
 class NiPoint3 {
 public:
@@ -6965,7 +6965,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace
 
-// @f4 0x1408d7cf0
+// @f4 0x1408d7cf0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point {
 class NiPoint3 {
 public:
@@ -7085,7 +7085,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point
 
-// @f4 0x1408d8060
+// @f4 0x1408d8060  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere {
 class NiPoint3 {
   public:
@@ -7217,7 +7217,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere
 
-// @f4 0x1408d83d0
+// @f4 0x1408d83d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_2 {
 class NiPoint3 {
 public:
@@ -7337,7 +7337,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_2
 
-// @f4 0x1408d8740
+// @f4 0x1408d8740  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_2 {
 class NiPoint3 {
 public:
@@ -7457,7 +7457,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_2
 
-// @f4 0x1408d8ab0
+// @f4 0x1408d8ab0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_3 {
 class NiPoint3 {
 public:
@@ -7582,7 +7582,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_3
 
-// @f4 0x1408d8e20
+// @f4 0x1408d8e20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_2 {
 class NiPoint3 {
 public:
@@ -7702,7 +7702,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_2
 
-// @f4 0x1408d9190
+// @f4 0x1408d9190  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -7827,7 +7827,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_2
 
-// @f4 0x1408d9500
+// @f4 0x1408d9500  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_2 {
 class NiPoint3 {
 public:
@@ -7947,7 +7947,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_2
 
-// @f4 0x1408d9870
+// @f4 0x1408d9870  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3 {
 class NiPoint3 {
 public:
@@ -8067,7 +8067,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3
 
-// @f4 0x1408d9be0
+// @f4 0x1408d9be0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3 {
 class NiPoint3 {
 public:
@@ -8192,7 +8192,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3
 
-// @f4 0x1408d9f50
+// @f4 0x1408d9f50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4 {
 class NiPoint3 {
 public:
@@ -8311,7 +8311,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4
 
-// @f4 0x1408da2c0
+// @f4 0x1408da2c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3 {
 class NiPoint3 {
 public:
@@ -8431,7 +8431,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3
 
-// @f4 0x1408da630
+// @f4 0x1408da630  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3 {
 class NiPoint3 {
   public:
@@ -8563,7 +8563,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3
 
-// @f4 0x1408daf20
+// @f4 0x1408daf20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone {
 class NiPoint3 {
   public:
@@ -8694,7 +8694,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone
 
-// @f4 0x1408db290
+// @f4 0x1408db290  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB {
 class NiPoint3 {
 public:
@@ -8819,7 +8819,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB
 
-// @f4 0x1408db600
+// @f4 0x1408db600  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box {
 class NiPoint3 {
   public:
@@ -8951,7 +8951,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box
 
-// @f4 0x1408db970
+// @f4 0x1408db970  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule {
 class NiPoint3 {
 public:
@@ -9076,7 +9076,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule
 
-// @f4 0x1408dbce0
+// @f4 0x1408dbce0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace {
 class NiPoint3 {
   public:
@@ -9208,7 +9208,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace
 
-// @f4 0x1408dc050
+// @f4 0x1408dc050  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point {
 class NiPoint3 {
   public:
@@ -9340,7 +9340,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point
 
-// @f4 0x1408dc3c0
+// @f4 0x1408dc3c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere {
 class NiPoint3 {
 public:
@@ -9465,7 +9465,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere
 
-// @f4 0x1408dc730
+// @f4 0x1408dc730  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_2 {
 class NiPoint3 {
 public:
@@ -9590,7 +9590,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_2
 
-// @f4 0x1408dcaa0
+// @f4 0x1408dcaa0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_2 {
 class NiPoint3 {
   public:
@@ -9722,7 +9722,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_2
 
-// @f4 0x1408dce10
+// @f4 0x1408dce10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_2 {
 class NiPoint3 {
 public:
@@ -9847,7 +9847,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_2
 
-// @f4 0x1408dd180
+// @f4 0x1408dd180  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -9976,7 +9976,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_2
 
-// @f4 0x1408dd4f0
+// @f4 0x1408dd4f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -10101,7 +10101,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_2
 
-// @f4 0x1408dd860
+// @f4 0x1408dd860  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_2 {
 class NiPoint3 {
 public:
@@ -10231,7 +10231,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_2
 
-// @f4 0x1408ddbd0
+// @f4 0x1408ddbd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3 {
 class NiPoint3 {
   public:
@@ -10362,7 +10362,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1, const AABB
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3
 
-// @f4 0x1408ddf40
+// @f4 0x1408ddf40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3 {
 class NiPoint3 {
 public:
@@ -10492,7 +10492,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3
 
-// @f4 0x1408de2b0
+// @f4 0x1408de2b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3 {
 class NiPoint3 {
 public:
@@ -10617,7 +10617,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3
 
-// @f4 0x1408de620
+// @f4 0x1408de620  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_3 {
 class NiPoint3 {
 public:
@@ -10746,7 +10746,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_3
 
-// @f4 0x1408de990
+// @f4 0x1408de990  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3 {
 class NiPoint3 {
 public:
@@ -10871,7 +10871,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3
 
-// @f4 0x1408df1c0
+// @f4 0x1408df1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -10996,7 +10996,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace
 
-// @f4 0x1408df530
+// @f4 0x1408df530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB {
 class NiPoint3 {
 public:
@@ -11126,7 +11126,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB
 
-// @f4 0x1408df8a0
+// @f4 0x1408df8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box {
 class NiPoint3 {
 public:
@@ -11256,7 +11256,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box
 
-// @f4 0x1408dfc10
+// @f4 0x1408dfc10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule {
 class NiPoint3 {
 public:
@@ -11381,7 +11381,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule
 
-// @f4 0x1408dff80
+// @f4 0x1408dff80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone {
 class NiPoint3 {
 public:
@@ -11511,7 +11511,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone
 
-// @f4 0x1408e02f0
+// @f4 0x1408e02f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point {
 class NiPoint3 {
 public:
@@ -11636,7 +11636,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point
 
-// @f4 0x1408e0660
+// @f4 0x1408e0660  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere {
 class NiPoint3 {
 public:
@@ -11761,7 +11761,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere
 
-// @f4 0x1408e09d0
+// @f4 0x1408e09d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_2 {
 class NiPoint3 {
 public:
@@ -11891,7 +11891,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_2
 
-// @f4 0x1408e0d40
+// @f4 0x1408e0d40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_2 {
 class NiPoint3 {
 public:
@@ -12016,7 +12016,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_2
 
-// @f4 0x1408e10b0
+// @f4 0x1408e10b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_2 {
 class NiPoint3 {
 public:
@@ -12136,7 +12136,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_2
 
-// @f4 0x1408e1420
+// @f4 0x1408e1420  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2 {
 class NiPoint3 {
 public:
@@ -12256,7 +12256,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_2
 
-// @f4 0x1408e1790
+// @f4 0x1408e1790  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -12381,7 +12381,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_2
 
-// @f4 0x1408e1b00
+// @f4 0x1408e1b00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2 {
 class NiPoint3 {
 public:
@@ -12501,7 +12501,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_2
 
-// @f4 0x1408e1e70
+// @f4 0x1408e1e70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3 {
 class NiPoint3 {
 public:
@@ -12621,7 +12621,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3
 
-// @f4 0x1408e21e0
+// @f4 0x1408e21e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3 {
 class NiPoint3 {
 public:
@@ -12741,7 +12741,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3
 
-// @f4 0x1408e2550
+// @f4 0x1408e2550  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3 {
 class NiPoint3 {
 public:
@@ -12861,7 +12861,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3
 
-// @f4 0x1408e28c0
+// @f4 0x1408e28c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3 {
 class NiPoint3 {
 public:
@@ -12981,7 +12981,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3
 
-// @f4 0x1408e2c30
+// @f4 0x1408e2c30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3 {
 class NiPoint3 {
 public:
@@ -13100,7 +13100,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3
 
-// @f4 0x1408e3460
+// @f4 0x1408e3460  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -13225,7 +13225,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point
 
-// @f4 0x1408e37d0
+// @f4 0x1408e37d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB {
 class NiPoint3 {
 public:
@@ -13345,7 +13345,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB
 
-// @f4 0x1408e3b40
+// @f4 0x1408e3b40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box {
 class NiPoint3 {
 public:
@@ -13465,7 +13465,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box
 
-// @f4 0x1408e3eb0
+// @f4 0x1408e3eb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule {
 class NiPoint3 {
 public:
@@ -13585,7 +13585,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule
 
-// @f4 0x1408e4220
+// @f4 0x1408e4220  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone {
 class NiPoint3 {
 public:
@@ -13705,7 +13705,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone
 
-// @f4 0x1408e4590
+// @f4 0x1408e4590  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace {
 class NiPoint3 {
 public:
@@ -13825,7 +13825,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace
 
-// @f4 0x1408e4900
+// @f4 0x1408e4900  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere {
 class NiPoint3 {
 public:
@@ -13945,7 +13945,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere
 
-// @f4 0x1408e4c70
+// @f4 0x1408e4c70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2 {
 class NiPoint3 {
 public:
@@ -14070,7 +14070,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_2
 
-// @f4 0x1408e4fe0
+// @f4 0x1408e4fe0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2 {
 class NiPoint3 {
 public:
@@ -14195,7 +14195,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_2
 
-// @f4 0x1408e5350
+// @f4 0x1408e5350  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2 {
 class NiPoint3 {
 public:
@@ -14315,7 +14315,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_2
 
-// @f4 0x1408e56c0
+// @f4 0x1408e56c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_2 {
 class NiPoint3 {
 public:
@@ -14440,7 +14440,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_2
 
-// @f4 0x1408e5a30
+// @f4 0x1408e5a30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -14560,7 +14560,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_2
 
-// @f4 0x1408e5da0
+// @f4 0x1408e5da0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -14685,7 +14685,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_2
 
-// @f4 0x1408e6110
+// @f4 0x1408e6110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3 {
 class NiPoint3 {
   public:
@@ -14816,7 +14816,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const AAB
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3
 
-// @f4 0x1408e6480
+// @f4 0x1408e6480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3 {
 class NiPoint3 {
   public:
@@ -14947,7 +14947,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Box
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3
 
-// @f4 0x1408e67f0
+// @f4 0x1408e67f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3 {
 class NiPoint3 {
   public:
@@ -15078,7 +15078,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Cap
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3
 
-// @f4 0x1408e6b60
+// @f4 0x1408e6b60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3 {
 class NiPoint3 {
   public:
@@ -15209,7 +15209,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Con
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3
 
-// @f4 0x1408e6ed0
+// @f4 0x1408e6ed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3 {
 class NiPoint3 {
   public:
@@ -15340,7 +15340,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point>> &arShape1, const Hal
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3
 
-// @f4 0x1408e7750
+// @f4 0x1408e7750  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere {
 class NiPoint3 {
   public:
@@ -15471,7 +15471,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere
 
-// @f4 0x1408e7ac0
+// @f4 0x1408e7ac0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB {
 class NiPoint3 {
   public:
@@ -15603,7 +15603,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB
 
-// @f4 0x1408e7e30
+// @f4 0x1408e7e30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box {
 class NiPoint3 {
   public:
@@ -15735,7 +15735,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box
 
-// @f4 0x1408e81a0
+// @f4 0x1408e81a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule {
 class NiPoint3 {
 public:
@@ -15855,7 +15855,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule
 
-// @f4 0x1408e8510
+// @f4 0x1408e8510  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone {
 class NiPoint3 {
 public:
@@ -15980,7 +15980,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone
 
-// @f4 0x1408e8880
+// @f4 0x1408e8880  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace {
 class NiPoint3 {
 public:
@@ -16100,7 +16100,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace
 
-// @f4 0x1408e8bf0
+// @f4 0x1408e8bf0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point {
 class NiPoint3 {
 public:
@@ -16220,7 +16220,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point
 
-// @f4 0x1408e8f60
+// @f4 0x1408e8f60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_2 {
 class NiPoint3 {
 public:
@@ -16340,7 +16340,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_2
 
-// @f4 0x1408e92d0
+// @f4 0x1408e92d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2 {
 class NiPoint3 {
 public:
@@ -16460,7 +16460,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_2
 
-// @f4 0x1408e9640
+// @f4 0x1408e9640  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_2 {
 class NiPoint3 {
 public:
@@ -16585,7 +16585,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_2
 
-// @f4 0x1408e99b0
+// @f4 0x1408e99b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2 {
 class NiPoint3 {
 public:
@@ -16710,7 +16710,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_2
 
-// @f4 0x1408e9d20
+// @f4 0x1408e9d20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -16830,7 +16830,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_2
 
-// @f4 0x1408ea090
+// @f4 0x1408ea090  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2 {
 class NiPoint3 {
 public:
@@ -16950,7 +16950,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_2
 
-// @f4 0x1408ea400
+// @f4 0x1408ea400  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3 {
 class NiPoint3 {
 public:
@@ -17075,7 +17075,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere> > &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3
 
-// @f4 0x1408ea770
+// @f4 0x1408ea770  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3 {
 class NiPoint3 {
 public:
@@ -17195,7 +17195,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3
 
-// @f4 0x1408eaae0
+// @f4 0x1408eaae0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3 {
 class NiPoint3 {
 public:
@@ -17315,7 +17315,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3
 
-// @f4 0x1408eae50
+// @f4 0x1408eae50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3 {
 class NiPoint3 {
 public:
@@ -17435,7 +17435,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3
 
-// @f4 0x1408eb1c0
+// @f4 0x1408eb1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
 class NiPoint3 {
 public:
@@ -17555,7 +17555,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3
 
-// @f4 0x1408eb530
+// @f4 0x1408eb530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3 {
 class NiPoint3 {
 public:
@@ -17675,7 +17675,7 @@ float CalculateDistance(const SweptShape<SweptShape<Sphere>> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3
 
-// @f4 0x1408eb8a0
+// @f4 0x1408eb8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_4 {
 class NiPoint3 {
 public:
@@ -17800,7 +17800,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_4
 
-// @f4 0x1408ebc10
+// @f4 0x1408ebc10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_5 {
 class NiPoint3 {
 public:
@@ -17925,7 +17925,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_5
 
-// @f4 0x1408ebf80
+// @f4 0x1408ebf80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4 {
 class NiPoint3 {
 public:
@@ -18045,7 +18045,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_4
 
-// @f4 0x1408ec2f0
+// @f4 0x1408ec2f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4 {
 class NiPoint3 {
 public:
@@ -18165,7 +18165,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_4
 
-// @f4 0x1408ec660
+// @f4 0x1408ec660  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4 {
 class NiPoint3 {
 public:
@@ -18285,7 +18285,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_4
 
-// @f4 0x1408ec9d0
+// @f4 0x1408ec9d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_4 {
 class NiPoint3 {
 public:
@@ -18410,7 +18410,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_4
 
-// @f4 0x1408ecd40
+// @f4 0x1408ecd40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_4 {
 class NiPoint3 {
 public:
@@ -18530,7 +18530,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_4
 
-// @f4 0x1408ed0b0
+// @f4 0x1408ed0b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2 {
 class NiPoint3 {
 public:
@@ -18650,7 +18650,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Sphere_2
 
-// @f4 0x1408ed420
+// @f4 0x1408ed420  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_5 {
 class NiPoint3 {
 public:
@@ -18770,7 +18770,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_5
 
-// @f4 0x1408ed790
+// @f4 0x1408ed790  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5 {
 class NiPoint3 {
 public:
@@ -18890,7 +18890,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_5
 
-// @f4 0x1408edb00
+// @f4 0x1408edb00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5 {
 class NiPoint3 {
 public:
@@ -19010,7 +19010,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_5
 
-// @f4 0x1408ede70
+// @f4 0x1408ede70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5 {
 class NiPoint3 {
 public:
@@ -19135,7 +19135,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_5
 
-// @f4 0x1408f04b0
+// @f4 0x1408f04b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_4 {
 class NiPoint3 {
 public:
@@ -19254,7 +19254,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_4
 
-// @f4 0x1408f0820
+// @f4 0x1408f0820  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_4 {
 class NiPoint3 {
 public:
@@ -19379,7 +19379,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_4
 
-// @f4 0x1408f0b90
+// @f4 0x1408f0b90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_5 {
 class NiPoint3 {
 public:
@@ -19498,7 +19498,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_5
 
-// @f4 0x1408f0f00
+// @f4 0x1408f0f00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_4 {
 class NiPoint3 {
 public:
@@ -19623,7 +19623,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_4
 
-// @f4 0x1408f1270
+// @f4 0x1408f1270  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_4 {
 class NiPoint3 {
 public:
@@ -19743,7 +19743,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_4
 
-// @f4 0x1408f15e0
+// @f4 0x1408f15e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_4 {
 class NiPoint3 {
 public:
@@ -19863,7 +19863,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_4
 
-// @f4 0x1408f1950
+// @f4 0x1408f1950  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_4 {
 class NiPoint3 {
   public:
@@ -19995,7 +19995,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_4
 
-// @f4 0x1408f1cc0
+// @f4 0x1408f1cc0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere_2 {
 class NiPoint3 {
 public:
@@ -20120,7 +20120,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Sphere_2
 
-// @f4 0x1408f2030
+// @f4 0x1408f2030  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_5 {
 class NiPoint3 {
   public:
@@ -20251,7 +20251,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<AABB> 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_5
 
-// @f4 0x1408f23a0
+// @f4 0x1408f23a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_5 {
 class NiPoint3 {
   public:
@@ -20382,7 +20382,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Capsul
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_5
 
-// @f4 0x1408f2710
+// @f4 0x1408f2710  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_5 {
 class NiPoint3 {
   public:
@@ -20513,7 +20513,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Cone> 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_5
 
-// @f4 0x1408f2a80
+// @f4 0x1408f2a80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_5 {
 class NiPoint3 {
   public:
@@ -20644,7 +20644,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<HalfSp
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_5
 
-// @f4 0x1408f2df0
+// @f4 0x1408f2df0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_5 {
 class NiPoint3 {
   public:
@@ -20775,7 +20775,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const SweptShape<Point>
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_5
 
-// @f4 0x1408f3160
+// @f4 0x1408f3160  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6 {
 class NiPoint3 {
   public:
@@ -20906,7 +20906,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const AABB &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6
 
-// @f4 0x1408f34d0
+// @f4 0x1408f34d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_6 {
 class NiPoint3 {
   public:
@@ -21036,7 +21036,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Box &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_6
 
-// @f4 0x1408f3840
+// @f4 0x1408f3840  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6 {
 class NiPoint3 {
 public:
@@ -21156,7 +21156,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6
 
-// @f4 0x1408f3bb0
+// @f4 0x1408f3bb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6 {
 class NiPoint3 {
 public:
@@ -21276,7 +21276,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6
 
-// @f4 0x1408f3f20
+// @f4 0x1408f3f20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6 {
 class NiPoint3 {
 public:
@@ -21396,7 +21396,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6
 
-// @f4 0x1408f4700
+// @f4 0x1408f4700  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5 {
 class NiPoint3 {
 public:
@@ -21521,7 +21521,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_5
 
-// @f4 0x1408f4a70
+// @f4 0x1408f4a70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4 {
 class NiPoint3 {
 public:
@@ -21641,7 +21641,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_4
 
-// @f4 0x1408f4de0
+// @f4 0x1408f4de0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4 {
 class NiPoint3 {
 public:
@@ -21766,7 +21766,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_4
 
-// @f4 0x1408f5150
+// @f4 0x1408f5150  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6 {
 class NiPoint3 {
 public:
@@ -21885,7 +21885,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_6
 
-// @f4 0x1408f54c0
+// @f4 0x1408f54c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4 {
 class NiPoint3 {
 public:
@@ -22005,7 +22005,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_4
 
-// @f4 0x1408f5830
+// @f4 0x1408f5830  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4 {
 class NiPoint3 {
 public:
@@ -22125,7 +22125,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_4
 
-// @f4 0x1408f5ba0
+// @f4 0x1408f5ba0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4 {
 class NiPoint3 {
 public:
@@ -22245,7 +22245,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_4
 
-// @f4 0x1408f5f10
+// @f4 0x1408f5f10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2 {
 class NiPoint3 {
 public:
@@ -22370,7 +22370,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Sphere_2
 
-// @f4 0x1408f6280
+// @f4 0x1408f6280  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5 {
 class NiPoint3 {
   public:
@@ -22501,7 +22501,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<AA
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_5
 
-// @f4 0x1408f65f0
+// @f4 0x1408f65f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5 {
 class NiPoint3 {
   public:
@@ -22632,7 +22632,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Bo
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_5
 
-// @f4 0x1408f6960
+// @f4 0x1408f6960  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_5 {
 class NiPoint3 {
 public:
@@ -22757,7 +22757,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_5
 
-// @f4 0x1408f6cd0
+// @f4 0x1408f6cd0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5 {
 class NiPoint3 {
   public:
@@ -22889,7 +22889,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_5
 
-// @f4 0x1408f7040
+// @f4 0x1408f7040  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5 {
 class NiPoint3 {
   public:
@@ -23020,7 +23020,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const SweptShape<Po
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_5
 
-// @f4 0x1408f73b0
+// @f4 0x1408f73b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6 {
 class NiPoint3 {
 public:
@@ -23145,7 +23145,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6
 
-// @f4 0x1408f7720
+// @f4 0x1408f7720  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6 {
 class NiPoint3 {
   public:
@@ -23276,7 +23276,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Box &arShape2
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6
 
-// @f4 0x1408f7a90
+// @f4 0x1408f7a90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6 {
 class NiPoint3 {
 public:
@@ -23401,7 +23401,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6
 
-// @f4 0x1408f7e00
+// @f4 0x1408f7e00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6 {
 class NiPoint3 {
   public:
@@ -23532,7 +23532,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const HalfSpace &ar
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6
 
-// @f4 0x1408f86b0
+// @f4 0x1408f86b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_4 {
 class NiPoint3 {
   public:
@@ -23662,7 +23662,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Cone>
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_4
 
-// @f4 0x1408f8a20
+// @f4 0x1408f8a20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4 {
 class NiPoint3 {
   public:
@@ -23794,7 +23794,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_4
 
-// @f4 0x1408f8d90
+// @f4 0x1408f8d90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4 {
 class NiPoint3 {
 public:
@@ -23914,7 +23914,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_4
 
-// @f4 0x1408f9100
+// @f4 0x1408f9100  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4 {
 class NiPoint3 {
 public:
@@ -24039,7 +24039,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_4
 
-// @f4 0x1408f9470
+// @f4 0x1408f9470  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_5 {
 class NiPoint3 {
 public:
@@ -24158,7 +24158,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_5
 
-// @f4 0x1408f97e0
+// @f4 0x1408f97e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4 {
 class NiPoint3 {
 public:
@@ -24278,7 +24278,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_4
 
-// @f4 0x1408f9b50
+// @f4 0x1408f9b50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4 {
 class NiPoint3 {
 public:
@@ -24398,7 +24398,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_4
 
-// @f4 0x1408f9ec0
+// @f4 0x1408f9ec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2 {
 class NiPoint3 {
 public:
@@ -24518,7 +24518,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Sphere_2
 
-// @f4 0x1408fa230
+// @f4 0x1408fa230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_5 {
 class NiPoint3 {
 public:
@@ -24638,7 +24638,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_5
 
-// @f4 0x1408fa5a0
+// @f4 0x1408fa5a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5 {
 class NiPoint3 {
   public:
@@ -24769,7 +24769,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Box> 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_5
 
-// @f4 0x1408fa910
+// @f4 0x1408fa910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_5 {
 class NiPoint3 {
 public:
@@ -24894,7 +24894,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_5
 
-// @f4 0x1408fac80
+// @f4 0x1408fac80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_5 {
 class NiPoint3 {
 public:
@@ -25014,7 +25014,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_5
 
-// @f4 0x1408faff0
+// @f4 0x1408faff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5 {
 class NiPoint3 {
   public:
@@ -25145,7 +25145,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const SweptShape<Point
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_5
 
-// @f4 0x1408fb360
+// @f4 0x1408fb360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6 {
 class NiPoint3 {
 public:
@@ -25265,7 +25265,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6
 
-// @f4 0x1408fb6d0
+// @f4 0x1408fb6d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6 {
 class NiPoint3 {
   public:
@@ -25396,7 +25396,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Box &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6
 
-// @f4 0x1408fba40
+// @f4 0x1408fba40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6 {
 class NiPoint3 {
   public:
@@ -25527,7 +25527,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Capsule &arShape
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6
 
-// @f4 0x1408fbdb0
+// @f4 0x1408fbdb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_6 {
 class NiPoint3 {
   public:
@@ -25657,7 +25657,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Cone &arShape2) 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_6
 
-// @f4 0x1408fc120
+// @f4 0x1408fc120  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6 {
 class NiPoint3 {
 public:
@@ -25782,7 +25782,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6
 
-// @f4 0x1408fc900
+// @f4 0x1408fc900  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4 {
 class NiPoint3 {
   public:
@@ -25913,7 +25913,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_4
 
-// @f4 0x1408fcc70
+// @f4 0x1408fcc70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4 {
 class NiPoint3 {
   public:
@@ -26045,7 +26045,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_4
 
-// @f4 0x1408fcfe0
+// @f4 0x1408fcfe0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4 {
 class NiPoint3 {
 public:
@@ -26170,7 +26170,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_4
 
-// @f4 0x1408fd350
+// @f4 0x1408fd350  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4 {
 class NiPoint3 {
   public:
@@ -26302,7 +26302,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_4
 
-// @f4 0x1408fd6c0
+// @f4 0x1408fd6c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4 {
 class NiPoint3 {
   public:
@@ -26434,7 +26434,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_4
 
-// @f4 0x1408fda30
+// @f4 0x1408fda30  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5 {
 class NiPoint3 {
   public:
@@ -26565,7 +26565,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_5
 
-// @f4 0x1408fdda0
+// @f4 0x1408fdda0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4 {
 class NiPoint3 {
   public:
@@ -26697,7 +26697,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_4
 
-// @f4 0x1408fe110
+// @f4 0x1408fe110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
 class NiPoint3 {
   public:
@@ -26829,7 +26829,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Sphere_2
 
-// @f4 0x1408fe480
+// @f4 0x1408fe480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5 {
 class NiPoint3 {
   public:
@@ -26960,7 +26960,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_5
 
-// @f4 0x1408fe7f0
+// @f4 0x1408fe7f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_5 {
 class NiPoint3 {
   public:
@@ -27091,7 +27091,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_5
 
-// @f4 0x1408feb60
+// @f4 0x1408feb60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5 {
 class NiPoint3 {
   public:
@@ -27223,7 +27223,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_5
 
-// @f4 0x1408feed0
+// @f4 0x1408feed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5 {
 class NiPoint3 {
   public:
@@ -27354,7 +27354,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1, const SweptShape<
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_5
 
-// @f4 0x1408ff240
+// @f4 0x1408ff240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_5 {
 class NiPoint3 {
 public:
@@ -27474,7 +27474,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_5
 
-// @f4 0x1408ff5b0
+// @f4 0x1408ff5b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6 {
 class NiPoint3 {
 public:
@@ -27594,7 +27594,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6
 
-// @f4 0x1408ff920
+// @f4 0x1408ff920  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6 {
 class NiPoint3 {
 public:
@@ -27714,7 +27714,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6
 
-// @f4 0x1408ffc90
+// @f4 0x1408ffc90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6 {
 class NiPoint3 {
 public:
@@ -27834,7 +27834,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6
 
-// @f4 0x140900000
+// @f4 0x140900000  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6 {
 class NiPoint3 {
 public:
@@ -27954,7 +27954,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6
 
-// @f4 0x140900370
+// @f4 0x140900370  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6 {
 class NiPoint3 {
 public:
@@ -28073,7 +28073,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6
 
-// @f4 0x1409006e0
+// @f4 0x1409006e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6 {
 class NiPoint3 {
 public:
@@ -28270,7 +28270,7 @@ float CalculateDistance(const SweptShape<HalfSpace> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6
 
-// @f4 0x140900b50
+// @f4 0x140900b50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_4 {
 class NiPoint3 {
 public:
@@ -28389,7 +28389,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_4
 
-// @f4 0x140900ec0
+// @f4 0x140900ec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4 {
 class NiPoint3 {
 public:
@@ -28509,7 +28509,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_4
 
-// @f4 0x140901230
+// @f4 0x140901230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_4 {
 class NiPoint3 {
 public:
@@ -28629,7 +28629,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_4
 
-// @f4 0x1409015a0
+// @f4 0x1409015a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4 {
 class NiPoint3 {
 public:
@@ -28749,7 +28749,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_4
 
-// @f4 0x140901910
+// @f4 0x140901910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4 {
 class NiPoint3 {
 public:
@@ -28874,7 +28874,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_4
 
-// @f4 0x140901c80
+// @f4 0x140901c80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4 {
 class NiPoint3 {
 public:
@@ -28994,7 +28994,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_4
 
-// @f4 0x140901ff0
+// @f4 0x140901ff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_5 {
 class NiPoint3 {
 public:
@@ -29113,7 +29113,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_5
 
-// @f4 0x140902360
+// @f4 0x140902360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2 {
 class NiPoint3 {
 public:
@@ -29233,7 +29233,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Sphere_2
 
-// @f4 0x1409026d0
+// @f4 0x1409026d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5 {
 class NiPoint3 {
 public:
@@ -29353,7 +29353,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_5
 
-// @f4 0x140902a40
+// @f4 0x140902a40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_5 {
 class NiPoint3 {
 public:
@@ -29478,7 +29478,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_5
 
-// @f4 0x140902db0
+// @f4 0x140902db0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5 {
 class NiPoint3 {
 public:
@@ -29598,7 +29598,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_5
 
-// @f4 0x140903120
+// @f4 0x140903120  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5 {
 class NiPoint3 {
 public:
@@ -29718,7 +29718,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_5
 
-// @f4 0x140903490
+// @f4 0x140903490  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5 {
 class NiPoint3 {
 public:
@@ -29838,7 +29838,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_5
 
-// @f4 0x140904ee0
+// @f4 0x140904ee0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_6 {
 class NiPoint3 {
 public:
@@ -30017,7 +30017,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_6
 
-// @f4 0x140905300
+// @f4 0x140905300  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape {
 class NiPoint3 {
 public:
@@ -30136,7 +30136,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape
 
-// @f4 0x140905670
+// @f4 0x140905670  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -30261,7 +30261,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box
 
-// @f4 0x1409059e0
+// @f4 0x1409059e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -30386,7 +30386,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule
 
-// @f4 0x140905d50
+// @f4 0x140905d50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone {
 class NiPoint3 {
 public:
@@ -30506,7 +30506,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone
 
-// @f4 0x1409060c0
+// @f4 0x1409060c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -30626,7 +30626,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace
 
-// @f4 0x140906430
+// @f4 0x140906430  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -30751,7 +30751,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point
 
-// @f4 0x1409067a0
+// @f4 0x1409067a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -30871,7 +30871,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Sphere
 
-// @f4 0x140906b10
+// @f4 0x140906b10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_2 {
 class NiPoint3 {
 public:
@@ -30990,7 +30990,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_2
 
-// @f4 0x140906e80
+// @f4 0x140906e80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -31110,7 +31110,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Box_2
 
-// @f4 0x1409071f0
+// @f4 0x1409071f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -31235,7 +31235,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Capsule_2
 
-// @f4 0x140907560
+// @f4 0x140907560  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -31360,7 +31360,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Cone_2
 
-// @f4 0x1409078d0
+// @f4 0x1409078d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -31480,7 +31480,7 @@ float CalculateDistance(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_HalfSpace_2
 
-// @f4 0x140909240
+// @f4 0x140909240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box {
 class NiPoint3 {
 public:
@@ -31631,7 +31631,7 @@ float CalculateDistance(const Box &arShape1, const Box &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box
 
-// @f4 0x140909670
+// @f4 0x140909670  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -31756,7 +31756,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB
 
-// @f4 0x1409099e0
+// @f4 0x1409099e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape {
 class NiPoint3 {
 public:
@@ -31875,7 +31875,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape
 
-// @f4 0x140909d50
+// @f4 0x140909d50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -31995,7 +31995,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule
 
-// @f4 0x14090a0c0
+// @f4 0x14090a0c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone {
 class NiPoint3 {
 public:
@@ -32115,7 +32115,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone
 
-// @f4 0x14090a430
+// @f4 0x14090a430  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -32235,7 +32235,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace
 
-// @f4 0x14090a7a0
+// @f4 0x14090a7a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -32355,7 +32355,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point
 
-// @f4 0x14090ab10
+// @f4 0x14090ab10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -32475,7 +32475,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Sphere
 
-// @f4 0x14090ae80
+// @f4 0x14090ae80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -32595,7 +32595,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_AABB_2
 
-// @f4 0x14090b1f0
+// @f4 0x14090b1f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_2 {
 class NiPoint3 {
 public:
@@ -32714,7 +32714,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_2
 
-// @f4 0x14090b560
+// @f4 0x14090b560  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -32834,7 +32834,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Capsule_2
 
-// @f4 0x14090b8d0
+// @f4 0x14090b8d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -32954,7 +32954,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Cone_2
 
-// @f4 0x14090bc40
+// @f4 0x14090bc40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -33074,7 +33074,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_HalfSpace_2
 
-// @f4 0x14090bfb0
+// @f4 0x14090bfb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -33269,7 +33269,7 @@ float CalculateDistance(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_SweptShape_Point_2
 
-// @f4 0x14090cde0
+// @f4 0x14090cde0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_Cone {
 class NiPoint3 {
 public:
@@ -33422,7 +33422,7 @@ float CalculateDistance(const Box &arShape1, const Cone &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Cone
 
-// @f4 0x14090d210
+// @f4 0x14090d210  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Box_HalfSpace {
 class NiPoint3 {
 public:
@@ -33575,7 +33575,7 @@ float CalculateDistance(const Box &arShape1, const HalfSpace &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_HalfSpace
 
-// @f4 0x14090d640
+// @f4 0x14090d640  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -33695,7 +33695,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB
 
-// @f4 0x14090d9b0
+// @f4 0x14090d9b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -33815,7 +33815,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box
 
-// @f4 0x14090dd20
+// @f4 0x14090dd20  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape {
 class NiPoint3 {
 public:
@@ -33934,7 +33934,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape
 
-// @f4 0x14090e090
+// @f4 0x14090e090  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone {
 class NiPoint3 {
 public:
@@ -34054,7 +34054,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone
 
-// @f4 0x14090e400
+// @f4 0x14090e400  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -34174,7 +34174,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace
 
-// @f4 0x14090e770
+// @f4 0x14090e770  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -34294,7 +34294,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point
 
-// @f4 0x14090eae0
+// @f4 0x14090eae0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -34414,7 +34414,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere
 
-// @f4 0x14090ee50
+// @f4 0x14090ee50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -34534,7 +34534,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2
 
-// @f4 0x14090f1c0
+// @f4 0x14090f1c0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -34659,7 +34659,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2
 
-// @f4 0x14090f530
+// @f4 0x14090f530  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -34779,7 +34779,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2
 
-// @f4 0x14090f8a0
+// @f4 0x14090f8a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -34904,7 +34904,7 @@ float CalculateDistance(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2
 
-// @f4 0x140910670
+// @f4 0x140910670  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Box {
 class NiPoint3 {
 public:
@@ -35116,7 +35116,7 @@ float CalculateDistance(const Capsule &arShape1, const Box &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Box
 
-// @f4 0x140910b70
+// @f4 0x140910b70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Cone {
 class NiPoint3 {
 public:
@@ -35328,7 +35328,7 @@ float CalculateDistance(const Capsule &arShape1, const Cone &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_Cone
 
-// @f4 0x140911070
+// @f4 0x140911070  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_HalfSpace {
 class NiPoint3 {
 public:
@@ -35540,7 +35540,7 @@ float CalculateDistance(const Capsule &arShape1, const HalfSpace &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_HalfSpace
 
-// @f4 0x140911570
+// @f4 0x140911570  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone {
 class NiPoint3 {
 public:
@@ -35691,7 +35691,7 @@ float CalculateDistance(const Cone &arShape1, const Cone &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone
 
-// @f4 0x1409119a0
+// @f4 0x1409119a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -35811,7 +35811,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB
 
-// @f4 0x140911d10
+// @f4 0x140911d10  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -35936,7 +35936,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box
 
-// @f4 0x140912080
+// @f4 0x140912080  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -36056,7 +36056,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule
 
-// @f4 0x1409123f0
+// @f4 0x1409123f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape {
 class NiPoint3 {
 public:
@@ -36175,7 +36175,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape
 
-// @f4 0x140912760
+// @f4 0x140912760  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -36295,7 +36295,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace
 
-// @f4 0x140912ad0
+// @f4 0x140912ad0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -36420,7 +36420,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point
 
-// @f4 0x140912e40
+// @f4 0x140912e40  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -36540,7 +36540,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Sphere
 
-// @f4 0x1409131b0
+// @f4 0x1409131b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -36660,7 +36660,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_AABB_2
 
-// @f4 0x140913520
+// @f4 0x140913520  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -36780,7 +36780,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Box_2
 
-// @f4 0x140913890
+// @f4 0x140913890  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -36900,7 +36900,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Capsule_2
 
-// @f4 0x140913c00
+// @f4 0x140913c00  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_2 {
 class NiPoint3 {
 public:
@@ -37019,7 +37019,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_2
 
-// @f4 0x140913f70
+// @f4 0x140913f70  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -37139,7 +37139,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_HalfSpace_2
 
-// @f4 0x1409142e0
+// @f4 0x1409142e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -37351,7 +37351,7 @@ float CalculateDistance(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_SweptShape_Point_2
 
-// @f4 0x140914bb0
+// @f4 0x140914bb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_Box {
 class NiPoint3 {
 public:
@@ -37504,7 +37504,7 @@ float CalculateDistance(const Cone &arShape1, const Box &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Box
 
-// @f4 0x140915540
+// @f4 0x140915540  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_HalfSpace {
 class NiPoint3 {
 public:
@@ -37657,7 +37657,7 @@ float CalculateDistance(const Cone &arShape1, const HalfSpace &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_HalfSpace
 
-// @f4 0x140915970
+// @f4 0x140915970  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace {
 class NiPoint3 {
 public:
@@ -37808,7 +37808,7 @@ float CalculateDistance(const HalfSpace &arShape1, const HalfSpace &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace
 
-// @f4 0x140915da0
+// @f4 0x140915da0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -37928,7 +37928,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB
 
-// @f4 0x140916110
+// @f4 0x140916110  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -38053,7 +38053,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box
 
-// @f4 0x140916480
+// @f4 0x140916480  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -38178,7 +38178,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule
 
-// @f4 0x1409167f0
+// @f4 0x1409167f0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone {
 class NiPoint3 {
 public:
@@ -38298,7 +38298,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone
 
-// @f4 0x140916b60
+// @f4 0x140916b60  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape {
 class NiPoint3 {
 public:
@@ -38423,7 +38423,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape
 
-// @f4 0x140916ed0
+// @f4 0x140916ed0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point {
 class NiPoint3 {
 public:
@@ -38543,7 +38543,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point
 
-// @f4 0x140917240
+// @f4 0x140917240  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -38663,7 +38663,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Sphere
 
-// @f4 0x1409175b0
+// @f4 0x1409175b0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -38783,7 +38783,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_AABB_2
 
-// @f4 0x140917920
+// @f4 0x140917920  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -38908,7 +38908,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Box_2
 
-// @f4 0x140917c90
+// @f4 0x140917c90  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -39028,7 +39028,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Capsule_2
 
-// @f4 0x140918000
+// @f4 0x140918000  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -39148,7 +39148,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Cone_2
 
-// @f4 0x140918370
+// @f4 0x140918370  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2 {
 class NiPoint3 {
 public:
@@ -39267,7 +39267,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_2
 
-// @f4 0x1409186e0
+// @f4 0x1409186e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -39499,7 +39499,7 @@ float CalculateDistance(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_SweptShape_Point_2
 
-// @f4 0x140918fb0
+// @f4 0x140918fb0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Box {
 class NiPoint3 {
 public:
@@ -39652,7 +39652,7 @@ float CalculateDistance(const HalfSpace &arShape1, const Box &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Box
 
-// @f4 0x140919940
+// @f4 0x140919940  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Cone {
 class NiPoint3 {
 public:
@@ -39805,7 +39805,7 @@ float CalculateDistance(const HalfSpace &arShape1, const Cone &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Cone
 
-// @f4 0x14091a100
+// @f4 0x14091a100  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB {
 class NiPoint3 {
 public:
@@ -39930,7 +39930,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB
 
-// @f4 0x14091a470
+// @f4 0x14091a470  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box {
 class NiPoint3 {
 public:
@@ -40050,7 +40050,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box
 
-// @f4 0x14091a7e0
+// @f4 0x14091a7e0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule {
 class NiPoint3 {
 public:
@@ -40170,7 +40170,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule
 
-// @f4 0x14091ab50
+// @f4 0x14091ab50  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone {
 class NiPoint3 {
 public:
@@ -40290,7 +40290,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone
 
-// @f4 0x14091aec0
+// @f4 0x14091aec0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace {
 class NiPoint3 {
 public:
@@ -40410,7 +40410,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace
 
-// @f4 0x14091b230
+// @f4 0x14091b230  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape {
 class NiPoint3 {
 public:
@@ -40529,7 +40529,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape
 
-// @f4 0x14091b5a0
+// @f4 0x14091b5a0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -40649,7 +40649,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Sphere
 
-// @f4 0x14091b910
+// @f4 0x14091b910  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2 {
 class NiPoint3 {
 public:
@@ -40769,7 +40769,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_AABB_2
 
-// @f4 0x14091bc80
+// @f4 0x14091bc80  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2 {
 class NiPoint3 {
 public:
@@ -40894,7 +40894,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Box_2
 
-// @f4 0x14091bff0
+// @f4 0x14091bff0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -41014,7 +41014,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Capsule_2
 
-// @f4 0x14091c360
+// @f4 0x14091c360  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2 {
 class NiPoint3 {
 public:
@@ -41134,7 +41134,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_Cone_2
 
-// @f4 0x14091c6d0
+// @f4 0x14091c6d0  game/ai/combat/CombatMathUtilities.cpp:1935
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2 {
 class NiPoint3 {
 public:
@@ -41254,7 +41254,7 @@ float CalculateDistance(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_HalfSpace_2
 
-// @f4 0x14091df50
+// @f4 0x14091df50  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere {
 struct NiPoint3 {
   float x, y, z;
@@ -41338,7 +41338,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(const Swept
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere
 
-// @f4 0x140920070
+// @f4 0x140920070  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere {
 struct NiPoint3 {
   float x, y, z;
@@ -41435,7 +41435,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(const SweptO
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere
 
-// @f4 0x140922600
+// @f4 0x140922600  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere {
 struct NiPoint3 {
   float x, y, z;
@@ -41524,7 +41524,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(const Sw
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere
 
-// @f4 0x140924a60
+// @f4 0x140924a60  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere {
 struct NiPoint3 {
   float x, y, z;
@@ -41621,7 +41621,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(const Swept
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere
 
-// @f4 0x140926ec0
+// @f4 0x140926ec0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere {
 struct NiPoint3 {
   float x, y, z;
@@ -41712,7 +41712,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(const 
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere
 
-// @f4 0x1409291f0
+// @f4 0x1409291f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace PatchAgainstRoundedPatch {
 struct SupportPoint {
   float x, y, z;
@@ -41783,7 +41783,7 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(const 
 }
 }
 
-// @f4 0x14092a600
+// @f4 0x14092a600  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace RoundedPatchPair {
 
 struct SupportPoint {
@@ -41855,7 +41855,7 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere(const Rounde
 }
 }
 
-// @f4 0x14092a8e0
+// @f4 0x14092a8e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB {
 struct NiPoint3 {
   float x, y, z;
@@ -41931,7 +41931,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(const Round
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB
 
-// @f4 0x14092ab90
+// @f4 0x14092ab90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box {
 struct NiPoint3 {
   float x, y, z;
@@ -42024,7 +42024,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(const Rounde
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box
 
-// @f4 0x14092ae30
+// @f4 0x14092ae30  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule {
 struct NiPoint3 {
   float x, y, z;
@@ -42107,7 +42107,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(const Ro
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule
 
-// @f4 0x14092b0b0
+// @f4 0x14092b0b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone {
 struct NiPoint3 {
   float x, y, z;
@@ -42198,7 +42198,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const Round
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone
 
-// @f4 0x14092b330
+// @f4 0x14092b330  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace {
 
 class NiPoint3 {
@@ -42377,7 +42377,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace
 
-// @f4 0x14092b5b0
+// @f4 0x14092b5b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point {
 struct NiPoint3 {
   float x, y, z;
@@ -42442,7 +42442,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(const Roun
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point
 
-// @f4 0x14092b7f0
+// @f4 0x14092b7f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -42517,7 +42517,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(const Rou
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2
 
-// @f4 0x14092ba60
+// @f4 0x14092ba60  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -42605,7 +42605,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(const Roun
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2
 
-// @f4 0x14092bca0
+// @f4 0x14092bca0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -42686,7 +42686,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(const 
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2
 
-// @f4 0x14092bee0
+// @f4 0x14092bee0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -42774,7 +42774,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(const Rou
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2
 
-// @f4 0x14092c120
+// @f4 0x14092c120  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -42856,7 +42856,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(cons
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2
 
-// @f4 0x14092c360
+// @f4 0x14092c360  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2 {
 
 class NiPoint3 {
@@ -43025,7 +43025,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2
 
-// @f4 0x14092c560
+// @f4 0x14092c560  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3 {
 
 class NiPoint3 {
@@ -43194,7 +43194,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3
 
-// @f4 0x14092c740
+// @f4 0x14092c740  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3 {
 
 class NiPoint3 {
@@ -43363,7 +43363,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3
 
-// @f4 0x14092c920
+// @f4 0x14092c920  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3 {
 
 class NiPoint3 {
@@ -43532,7 +43532,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3
 
-// @f4 0x14092cb00
+// @f4 0x14092cb00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3 {
 
 class NiPoint3 {
@@ -43701,7 +43701,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3
 
-// @f4 0x14092cce0
+// @f4 0x14092cce0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3 {
 
 class NiPoint3 {
@@ -43870,7 +43870,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3
 
-// @f4 0x14092cec0
+// @f4 0x14092cec0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3 {
 class NiPoint3 {
 public:
@@ -43954,7 +43954,7 @@ NiPoint3 CalculateSupport<SweptShape<SweptShape<Sphere> >, Point>(
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3
 
-// @f4 0x14092db10
+// @f4 0x14092db10  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2 {
 class NiPoint3 {
 public:
@@ -44083,7 +44083,7 @@ NiPoint3 CalculateSupport<
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2
 
-// @f4 0x14092f480
+// @f4 0x14092f480  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -44176,7 +44176,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(const Swep
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2
 
-// @f4 0x140931410
+// @f4 0x140931410  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -44262,7 +44262,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(const 
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2
 
-// @f4 0x1409333a0
+// @f4 0x1409333a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -44355,7 +44355,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(const Swe
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2
 
-// @f4 0x140935330
+// @f4 0x140935330  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2 {
 struct NiPoint3 {
   float x, y, z;
@@ -44442,7 +44442,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(cons
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2
 
-// @f4 0x140937160
+// @f4 0x140937160  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2 {
 
 class NiPoint3 {

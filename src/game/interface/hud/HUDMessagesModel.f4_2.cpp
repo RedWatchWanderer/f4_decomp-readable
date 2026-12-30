@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140a4a660
+// @f4 0x140a4a660  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -74,7 +74,7 @@ BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>::EventSource(void* m
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor
 
-// @f4 0x140a4a710
+// @f4 0x140a4a710  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "types/hkgpConvexHull.h"
 
-// @f4 0x14169e4a0
+// @f4 0x14169e4a0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:23
 namespace ns_hkGeometryUtility_createConvexGeometry {
 struct Stream {
     char data[0x30];
@@ -43,7 +43,7 @@ void hkGeometryUtility_createConvexGeometry(void* stridedVertsIn, void* geometry
 }
 }   // namespace ns_hkGeometryUtility_createConvexGeometry
 
-// @f4 0x14169e520
+// @f4 0x14169e520  Havok/common/internal/convexhull/hkGeometryUtility.cpp:35
 namespace ns_hkGeometryUtility_createConvexGeometry_hkArray {
 // Havok geometry-processing convex hull (src: RTTI ??_7hkgpConvexHull@@6B@ in its constructor and
 // destructor callees). Fields below the workspace pointer are opaque to this unit.
@@ -111,7 +111,7 @@ void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* stridedVertsI
 }
 }   // namespace ns_hkGeometryUtility_createConvexGeometry_hkArray
 
-// @f4 0x14169e5d0
+// @f4 0x14169e5d0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:51
 namespace ns_hkGeometryUtility_createVerticesFromPlaneEquations {
 extern void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
 
@@ -122,7 +122,7 @@ void hkGeometryUtility_createVerticesFromPlaneEquations(void* planeEquationsIn, 
 }
 }   // namespace ns_hkGeometryUtility_createVerticesFromPlaneEquations
 
-// @f4 0x14169e5f0
+// @f4 0x14169e5f0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:57
 namespace ns_hkGeometryUtility_createGeometryFromPlaneEquations {
 struct StackObj30
 {
@@ -193,7 +193,7 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* planeEquationsIn, 
 }
 }   // namespace ns_hkGeometryUtility_createGeometryFromPlaneEquations
 
-// @f4 0x14169e6a0
+// @f4 0x14169e6a0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:449
 struct Result {char value; Result(){} };
 struct Matrix { __m128 c0,c1,c2; };
 extern const __m128 g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_f32_0,g_vectorfConstants_31_m128_f32_0;
@@ -215,7 +215,7 @@ Result hkGeometryUtility_getAxesFromCovariance(Matrix& m,__m128* o0,__m128* o1,_
  return result;
 }
 
-// @f4 0x14169ef10
+// @f4 0x14169ef10  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1409
 void hkGeometryUtility_createMinBoundingSphere(void* apThis);
 
 void* hkGeometryUtility_createMinBoundingSphere_float(void* apThis)
@@ -224,7 +224,7 @@ void* hkGeometryUtility_createMinBoundingSphere_float(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14169ef30
+// @f4 0x14169ef30  Havok/common/internal/convexhull/hkGeometryUtility.cpp:80
 struct VecArray {
     __m128* data;
     int size;
@@ -244,7 +244,7 @@ void VecArray::hkGeometryUtility_expandPlanes(float w) {
     }
 }
 
-// @f4 0x1416a05d0
+// @f4 0x1416a05d0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:668
 // The starting bound of the box search (a vector constant of the unit; not named in the shared map).
 extern const hkQuadFloat32 xmm_7eccccbf7eccccbf7eccccbf7eccccbf;
 
@@ -291,7 +291,7 @@ void makeOBBUsingAxes(const char* vertexArray, int numVertices, int striding,
     position->addMul(cz, axes->getColumn<2>());
 }
 
-// @f4 0x1416a0700
+// @f4 0x1416a0700  Havok/common/internal/convexhull/hkGeometryUtility.cpp:708
 // makeOBBUsingAxes (pdb name); not bound in the symbol map
 void makeOBBUsingAxes_hkGeometryUtility(const hkFloat32* vertexArray, int numVertices, int striding, hkVector4f& extents,
                    const hkVector4f* axes, hkVector4f& position);
@@ -319,7 +319,7 @@ hkSimdFloat32 getVolumeFromAxes(const hkFloat32* vertexArray, int numVertices, i
     return extents.horizontalMul<3>();
 }
 
-// @f4 0x1416a0b80
+// @f4 0x1416a0b80  Havok/common/internal/convexhull/hkGeometryUtility.cpp:775
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_takeStepAxes {
@@ -349,7 +349,7 @@ void takeStepAxes(const hkVector4f* axesIn, const hkVector4f* direction,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416a0d20
+// @f4 0x1416a0d20  Havok/common/internal/convexhull/hkGeometryUtility.cpp:798
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -494,7 +494,7 @@ hkVector4f lineMinimize(const float* vertexArray, int numVertices, int striding,
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416a1090
+// @f4 0x1416a1090  Havok/common/internal/convexhull/hkGeometryUtility.cpp:928
 namespace ns_doSteepestDescent {
 extern const hkReal real_38d1b717;
 extern const hkReal real_3a83126f;
@@ -548,7 +548,7 @@ hkSimdReal doSteepestDescent(const void* vertexArray, int numVertices, int strid
 }
 }   // namespace ns_doSteepestDescent
 
-// @f4 0x1416a12c0
+// @f4 0x1416a12c0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1138
 namespace ns_MinBoundingSphereFinder_Find {
 // Common/Base/Types/Geometry/Sphere/hkSphere.h: a center, with the radius in w.
 class hkSphere {
@@ -604,7 +604,7 @@ hkSphere MinBoundingSphereFinder::Find()
 }
 }   // namespace ns_MinBoundingSphereFinder_Find
 
-// @f4 0x1416a1380
+// @f4 0x1416a1380  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1159
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_MinBoundingSphereFinder_FindRecurse {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -675,7 +675,7 @@ void MinBoundingSphereFinder::FindRecurse(hkVector4f* vertices, int numVertices,
 }   // namespace ns_MinBoundingSphereFinder_FindRecurse
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416a1b50
+// @f4 0x1416a1b50  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1348
 namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_GetFirstExternalVert {
 extern hkSimdFloat32 g_vectorfConstants_33_m128_f32_0;
 
@@ -712,7 +712,7 @@ int MinBoundingSphereFinder::SimplexBoundingSphere::GetFirstExternalVert(const h
 }
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_GetFirstExternalVert
 
-// @f4 0x1416a1c30
+// @f4 0x1416a1c30  Havok/common/base/memory/router/hkMemoryRouter.h:302
 namespace ns_hkAlignedAllocate_hkVector4f {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -733,7 +733,7 @@ void* hkAlignedAllocate_hkVector4f(unsigned int alignment, unsigned int numberOf
 }
 }   // namespace ns_hkAlignedAllocate_hkVector4f
 
-// @f4 0x1416a1c70
+// @f4 0x1416a1c70  Havok/common/base/memory/router/hkMemoryRouter.h:310
 namespace ns_hkAlignedDeallocate_hkVector4f {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -750,7 +750,7 @@ void hkAlignedDeallocate_hkVector4f(void* ptr) {
 }
 }   // namespace ns_hkAlignedDeallocate_hkVector4f
 
-// @f4 0x1416a1ca0
+// @f4 0x1416a1ca0  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkVector4f {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -783,7 +783,7 @@ hkVector4f* hkAllocateStack_hkVector4f(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkVector4f
 
-// @f4 0x1416a1cf0
+// @f4 0x1416a1cf0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hkVector4f {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -820,7 +820,7 @@ void hkDeallocateStack_hkVector4f(hkVector4f* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkVector4f
 
-// @f4 0x1416a1e50
+// @f4 0x1416a1e50  Havok/common/base/container/array/hkarray.inl:618
 namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {
 // Reference: saved FNV Havok typed array allocation/copy helper; target initializes an inline four-element buffer before copying.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -828,7 +828,7 @@ struct SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor {__m
 SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor::SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor(const SmallArray_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor& a):data(inlineData),count(0),capacity(0x80000004){if(a.count>4){int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];}
 }   // namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_ctor
 
-// @f4 0x1416a1f10
+// @f4 0x1416a1f10  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkVector4f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -888,7 +888,7 @@ ScratchArray* ScratchArray::hkLocalArray_hkVector4f_ctor(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_hkVector4f_ctor
 
-// @f4 0x1416a2080
+// @f4 0x1416a2080  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -910,7 +910,7 @@ void hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_dtor(PhysicsArrayStora
 }
 }   // namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416a20e0
+// @f4 0x1416a20e0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -956,7 +956,7 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 struct SimplexBoundingSphere{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;ArrayStorage first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;ArrayStorage second;void MinBoundingSphereFinder_SimplexBoundingSphere_dtor();};void SimplexBoundingSphere::MinBoundingSphereFinder_SimplexBoundingSphere_dtor(){second.release(16);first.release(16);}
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_dtor
 
-// @f4 0x1416a22e0
+// @f4 0x1416a22e0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign {
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);template<class T>void FreeArray(T* data,int count){Free(data,count*(int)sizeof(T));}template<class T>T* AllocateArray(int& count){int bytes=count*(int)sizeof(T);T* result=(T*)AllocBytes(&bytes);count=bytes/(int)sizeof(T);return result;}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -964,7 +964,7 @@ struct Array {__m128* data;int count,capacity;Array& hkArray_hkVector4f_hkContai
 Array& Array::hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1416a2390
+// @f4 0x1416a2390  Havok/common/base/container/array/hkarray.inl:648
 namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign {
 // Family reference: local matched task-0842. This target was independently reviewed; all four allocator RIP bindings resolve to 0x14382a4d0.
 // Reference: FNV hkpinertiatensorcomputer.cpp copyFromArray and typed allocator wrappers; target SIMD stride 16 and global allocator.
@@ -973,7 +973,7 @@ struct Array {__m128* data;int count,capacity;Array& hkInplaceArray_hkVector4f_2
 Array& Array::hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign(const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.FreeArray(data,capacity&0x3fffffff);int n=a.count;data=hkContainerHeapAllocator_s_alloc.AllocateArray<__m128>(n);capacity=n;}int n=a.count;count=n;__m128* d=data;const __m128* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkInplaceArray_hkVector4f_2_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1416a2440
+// @f4 0x1416a2440  Havok/common/base/container/array/hkarray.inl:648
 namespace ns_hkInplaceArray_hkVector4f_4_hkContainerHeapAllocator_operator_assign {
 struct hkMemoryAllocator
 {
@@ -1024,7 +1024,7 @@ namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*,int*);void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void* Allocate(int* n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;struct Array{__m128* data;int count,capacity;Array& operator=(const Array& rhs){if((capacity&0x3fffffff)<rhs.count){if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*16);int bytes=rhs.count*16;data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);capacity=bytes/16;}count=rhs.count;for(int i=0;i<count;++i)data[i]=rhs.data[i];return *this;}};static void Copy(__m128* dest,const __m128* src,int n){for(int i=0;i<n;++i)dest[i]=src[i];}struct Prefix{__m128 a,b,c;Prefix& operator=(const Prefix& other){a=other.a;b=other.b;c=other.c;return *this;}};struct Object{Prefix prefix;Array first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;Array second;Object& MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign(const Object&);};Object& Object::MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign(const Object& rhs){prefix=rhs.prefix;if((first.capacity&0x3fffffff)<rhs.first.count){if(first.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(first.data,(first.capacity&0x3fffffff)*16);int bytes=rhs.first.count*16;first.data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);first.capacity=bytes/16;}first.count=rhs.first.count;Copy(first.data,rhs.first.data,first.count);if((second.capacity&0x3fffffff)<rhs.second.count){if(second.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(second.data,(second.capacity&0x3fffffff)*16);int bytes=rhs.second.count*16;second.data=(__m128*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);second.capacity=bytes/16;}second.count=rhs.second.count;Copy(second.data,rhs.second.data,second.count);return *this;}
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign
 
-// @f4 0x1416a2720
+// @f4 0x1416a2720  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkVector4f_expandBy {
 // src: reasoned name
 struct hkVector4f {
@@ -1063,7 +1063,7 @@ hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* alloc, int count)
 }
 }   // namespace ns_hkArrayBase_hkVector4f_expandBy
 
-// @f4 0x1416a27c0
+// @f4 0x1416a27c0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkVector4f_copyFromArray {
 struct hkMemoryAllocator;struct Vtable {void* slots[3];void* (*Allocate)(hkMemoryAllocator*,int&);void (*Free)(hkMemoryAllocator*,void*,int);};struct hkMemoryAllocator{Vtable* vtable;void* Allocate(int& n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};
 struct Array{__m128* data;int count,capacity;Array& hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator&,const Array&);};
@@ -1077,7 +1077,7 @@ Array& Array::hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator& alloc,cons
 }
 }   // namespace ns_hkArrayBase_hkVector4f_copyFromArray
 
-// @f4 0x1416a2880
+// @f4 0x1416a2880  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandBy {
 // src: Havok (hkArray<T>::expandBy -> hkArrayBase<T>::_expandBy for a 16-byte element): grows the array by n elements (reserving
 // max(new size, twice the capacity) through hkArrayUtil::_reserve when needed) and returns the first new element.
@@ -1133,7 +1133,7 @@ public:
 template class LocalHkArray<Element>;
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandBy
 
-// @f4 0x142ae0980
+// @f4 0x142ae0980  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1083
 namespace ns_init_epsilon {
 extern __m128 epsilon_hkGeometryUtility;
 

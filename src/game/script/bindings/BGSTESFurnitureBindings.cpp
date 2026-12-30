@@ -9,7 +9,7 @@
 #include "shared/Sink.h"
 #include "BSFixedString.h"
 
-// @f4 0x1413f0220
+// @f4 0x1413f0220  game/script/bindings/BGSTESFurnitureBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
     holder->sink->Report(42, "Furniture");
 }
 
-// @f4 0x1413f0390
+// @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29
 struct Record
 {
     unsigned char unknown[0x180];
@@ -32,7 +32,7 @@ unsigned __int64 GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociated
     return self->value;
 }
 
-// @f4 0x1413f05d0
+// @f4 0x1413f05d0  bsscript/bsscripttypetraitsobject.inl:21
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -137,7 +137,7 @@ void* BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor(void* a
     return apArg1;
 }
 
-// @f4 0x1413f0890
+// @f4 0x1413f0890  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESFurniture_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -173,7 +173,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESFurniture_ExtractFromVariable
 
-// @f4 0x1413f0950
+// @f4 0x1413f0950  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -186,7 +186,7 @@ bool BSScript_NativeFunction0_TESFurniture_TESForm_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413f0960
+// @f4 0x1413f0960  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESFurniture_IsValid();
@@ -199,7 +199,7 @@ bool NiObject::BSScript_SelfTraits_TESFurniture_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f0970
+// @f4 0x1413f0970  bsscript/bsscriptnativefunctionimpl.inl:149
 class TESForm;
 class TESFurniture;
 
@@ -265,7 +265,7 @@ template bool NativeFunction0<TESFurniture, TESForm*>::MarshallAndDispatch(
 
 }  // namespace BSScript
 
-// @f4 0x1413f09d0
+// @f4 0x1413f09d0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESFurniture_TypeMatches {
 struct Variable;
 struct Object;
@@ -306,7 +306,7 @@ bool BSScript_TypeTraits_TESFurniture_TypeMatches(Variable* akVar)
 }
 }   // namespace ns_BSScript_TypeTraits_TESFurniture_TypeMatches
 
-// @f4 0x142ada930
+// @f4 0x142ada930  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESFurnitureBindings;
@@ -322,7 +322,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFurnitureBindings
 
-// @f4 0x142ada960
+// @f4 0x142ada960  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFurnitureBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -335,7 +335,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFurnitureBindings);
 }
 
-// @f4 0x142ada990
+// @f4 0x142ada990  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESFurnitureBindings;
@@ -351,7 +351,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFurnitureBindings
 
-// @f4 0x142ada9c0
+// @f4 0x142ada9c0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESFurnitureBindings;
@@ -367,7 +367,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESFurnitureBindings
 
-// @f4 0x142ada9f0
+// @f4 0x142ada9f0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFurnitureBindings[];

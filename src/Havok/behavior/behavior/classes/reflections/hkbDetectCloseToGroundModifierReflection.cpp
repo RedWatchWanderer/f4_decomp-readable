@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141de19f0
+// @f4 0x141de19f0  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:178
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthkbDetectCloseToGroundModifier(void* apThis)
 		hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de1a10
+// @f4 0x141de1a10  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:184
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkbDetectCloseToGroundModifier(hkbDetectCloseToGroundMod
 }
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifier
 
-// @f4 0x141de1a20
+// @f4 0x141de1a20  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:188
 // src: REASONED 0x141de1a20
 
 class hkFinishLoadedObjectFlag
@@ -56,7 +56,7 @@ void* getDefaulthkbDetectCloseToGroundModifierName()
     return data.m_name;
 }
 
-// @f4 0x142afb320
+// @f4 0x142afb320  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:168
 extern unsigned char hkbDetectCloseToGroundModifier_Members[];
 extern unsigned char hkbDetectCloseToGroundModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -69,7 +69,7 @@ void init_hkbDetectCloseToGroundModifierClass()
     hkClass_ctor(hkbDetectCloseToGroundModifierClass, "hkbDetectCloseToGroundModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbDetectCloseToGroundModifier_Members, 7, hkbDetectCloseToGroundModifier_Default, 0, 0, 2);
 }
 
-// @f4 0x142afb390
+// @f4 0x142afb390  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierReflection.cpp:210
 extern const void* hkbDetectCloseToGroundModifierTypeInfo;
 extern const void* hkbDetectCloseToGroundModifierTypeInfo_m_scopedName;
 extern void (*hkbDetectCloseToGroundModifierTypeInfo_m_finishLoadedObjectFunction)();

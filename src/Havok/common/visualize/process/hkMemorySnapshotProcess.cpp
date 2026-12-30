@@ -9,7 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141a8ed10
+// @f4 0x141a8ed10  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:26
 namespace ns_hkMemorySnapshotProcess_create {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -32,7 +32,7 @@ int64_t hkMemorySnapshotProcess_create(uint64_t contexts)
 }
 }   // namespace ns_hkMemorySnapshotProcess_create
 
-// @f4 0x141a8ed70
+// @f4 0x141a8ed70  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:21
 namespace ns_hkMemorySnapshotProcess_registerProcess {
 extern int hkMemorySnapshotProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
@@ -45,7 +45,7 @@ void hkMemorySnapshotProcess_registerProcess()
 }
 }   // namespace ns_hkMemorySnapshotProcess_registerProcess
 
-// @f4 0x141a8ee80
+// @f4 0x141a8ee80  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:32
 namespace ns_hkMemorySnapshotProcess_ctor {
 struct hkMemorySnapshotProcess;
 
@@ -93,7 +93,7 @@ void* hkMemorySnapshotProcess_dtor(hkMemorySnapshotProcess* apArg1)
 }
 }   // namespace ns_hkMemorySnapshotProcess_dtor
 
-// @f4 0x141a8eed0
+// @f4 0x141a8eed0  Havok/common/visualize/process/hkMemorySnapshotProcess.h:21
 namespace ns_hkMemorySnapshotProcess_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -123,7 +123,7 @@ void hkMemorySnapshotProcess_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemorySnapshotProcess_operator_new
 
-// @f4 0x141a8ef00
+// @f4 0x141a8ef00  Havok/common/visualize/process/hkMemorySnapshotProcess.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -186,7 +186,7 @@ void* hkMemorySnapshotProcess_scalar_deleting_dtor(hkMemorySnapshotProcess* obje
 }
 }   // namespace ns_hkMemorySnapshotProcess_scalar_deleting_dtor
 
-// @f4 0x141a8efe0
+// @f4 0x141a8efe0  Havok/common/visualize/process/hkMemorySnapshotProcess.h:32
 namespace ns_hkMemorySnapshotProcess_getProcessTag {
 extern unsigned int hkMemorySnapshotProcess_m_tag;
 unsigned int hkMemorySnapshotProcess_getProcessTag()

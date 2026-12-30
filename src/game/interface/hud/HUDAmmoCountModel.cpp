@@ -24,7 +24,7 @@
 #include "types/HUDExplosiveAmmoCounterData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140a19b50
+// @f4 0x140a19b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -44,7 +44,7 @@ bool HUDAmmoCountModel_lambda_3917b636_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call
 
-// @f4 0x140a19ba0
+// @f4 0x140a19ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -71,7 +71,7 @@ bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call
 
-// @f4 0x140a19bf0
+// @f4 0x140a19bf0  game/interface/hud/HUDAmmoCountModel.cpp:29
 void HUDAmmoCountModel_UpdateAmmoCount();
 
 void HUDAmmoCountModel_UpdateHUDModel(void)
@@ -80,7 +80,7 @@ void HUDAmmoCountModel_UpdateHUDModel(void)
     return;
 }
 
-// @f4 0x140a19ee0
+// @f4 0x140a19ee0  game/ai/AIProcess.h:1380
 namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call {
 class VisitedItem;
 
@@ -94,7 +94,7 @@ uint32_t HUDAmmoCountModel_lambda_8b77dad9_operator_call(VisitedItem* const& ite
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_8b77dad9_operator_call
 
-// @f4 0x140a19f10
+// @f4 0x140a19f10  game/ai/AIProcess.h:1395
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -106,7 +106,7 @@ uint32_t HUDAmmoCountModel_lambda_ad5103b6_operator_call(VisitedItem* const& ite
     return 1;
 }
 
-// @f4 0x140a19fe0
+// @f4 0x140a19fe0  game/interface/hud/HUDAmmoCountModel.cpp:105
 namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call {
 namespace BSContainer {
     enum ForEachResult {
@@ -254,7 +254,7 @@ BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedIte
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_5630a0e0_operator_call
 
-// @f4 0x140a1a0e0
+// @f4 0x140a1a0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCountModel_lambda_261d0ee4_operator_call {
 class RegistryItem;
 
@@ -274,7 +274,7 @@ bool HUDAmmoCountModel_lambda_261d0ee4_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_261d0ee4_operator_call
 
-// @f4 0x140a1a160
+// @f4 0x140a1a160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCountModel_lambda_3256bca7_operator_call {
 class RegistryItem;
 
@@ -294,7 +294,7 @@ bool HUDAmmoCountModel_lambda_3256bca7_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_3256bca7_operator_call
 
-// @f4 0x140a1a1f0
+// @f4 0x140a1a1f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -314,7 +314,7 @@ bool HUDAmmoCountModel_lambda_0e1b2de9_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_0e1b2de9_operator_call
 
-// @f4 0x140a1a240
+// @f4 0x140a1a240  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -332,7 +332,7 @@ bool HUDAmmoCountModel_lambda_0e1b2de9_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x140a1a2c0
+// @f4 0x140a1a2c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -345,7 +345,7 @@ bool HUDAmmoCountModel_lambda_c2ccc60a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_operator_call
 
-// @f4 0x140a1a2e0
+// @f4 0x140a1a2e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -357,7 +357,7 @@ bool HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_c2ccc60a_helper_func_cdecl
 
-// @f4 0x140a1a350
+// @f4 0x140a1a350  game/ai/AIProcess.h:1441
 namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call {
 struct Target;
 
@@ -378,7 +378,7 @@ int HUDAmmoCountModel_lambda_9a39de8e_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_9a39de8e_operator_call
 
-// @f4 0x140a1a390
+// @f4 0x140a1a390  game/ai/AIProcess.h:1453
 namespace ns_HUDAmmoCountModel_lambda_3ea96881_operator_call {
 class VisitedItem;
 
@@ -393,7 +393,7 @@ uint32_t HUDAmmoCountModel_lambda_3ea96881_operator_call(VisitedItem* const* con
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_3ea96881_operator_call
 
-// @f4 0x140a1a3c0
+// @f4 0x140a1a3c0  game/ai/AIProcess.h:1453
 namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call {
 struct Frame
 {
@@ -428,7 +428,7 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 self, __int64 arEqui
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_b44a3bb1_operator_call
 
-// @f4 0x140a1a440
+// @f4 0x140a1a440  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call {
 namespace BSContainer {
     enum ForEachResult {
@@ -503,7 +503,7 @@ BSContainer::ForEachResult lambda_a69386e269afbc3f7e6d92f89a32be26::operator()(c
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_a69386e2_operator_call
 
-// @f4 0x140a1a4c0
+// @f4 0x140a1a4c0  game/ai/AIProcess.h:1441
 namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call {
 struct Target;
 
@@ -524,7 +524,7 @@ int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_e7c9e8fe_operator_call
 
-// @f4 0x140a1a520
+// @f4 0x140a1a520  game/ai/AIProcess.h:1441
 namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call {
 extern "C" unsigned __int64 pPlayer_2;
 extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, void* functor);
@@ -588,7 +588,7 @@ int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, c
 }
 }   // namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call
 
-// @f4 0x140a1a5a0
+// @f4 0x140a1a5a0  bscore/BSTOptional.h:106
 namespace ns_ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -643,7 +643,7 @@ bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(LockedReadyO
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent
 
-// @f4 0x140a1a610
+// @f4 0x140a1a610  bscore/BSTOptional.h:48
 void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(void* first, void* second, uint32_t mode);  // the mode-0 step
 bool BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(void* first, void* second, uint32_t mode);  // every other mode
 
@@ -657,7 +657,7 @@ bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* first, v
     return BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(first, second, mode);
 }
 
-// @f4 0x140a1a630
+// @f4 0x140a1a630  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe {
 namespace BSContainer {
     enum ForEachResult {
@@ -778,7 +778,7 @@ BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEac
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe
 
-// @f4 0x140a1a720
+// @f4 0x140a1a720  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2 {
 // addr: 0x140a1a720
 // src: public symbol name, PC_PDB_2019 0x140a1a720
@@ -864,7 +864,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2
 
-// @f4 0x140a1a7b0
+// @f4 0x140a1a7b0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_a69386e2 {
 
 // Holds a read lock for its lifetime.
@@ -906,7 +906,7 @@ void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_a69386e2
 
-// @f4 0x140a1a8c0
+// @f4 0x140a1a8c0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b44a3bb1 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -941,7 +941,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b44a3bb1
 
-// @f4 0x140a1a970
+// @f4 0x140a1a970  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_5630a0e0 {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -988,7 +988,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_5630a0e0
 
-// @f4 0x140a1aa30
+// @f4 0x140a1aa30  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData {
 struct Manager {
     char pad00[0x10];
@@ -1020,7 +1020,7 @@ void BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a1aa80
+// @f4 0x140a1aa80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerAmmoCountEvent {
 struct Pool;
 struct Item;
@@ -1046,7 +1046,7 @@ void BSTGlobalEvent_Notify_PlayerAmmoCountEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerAmmoCountEvent
 
-// @f4 0x140a1ad50
+// @f4 0x140a1ad50  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1096,7 +1096,7 @@ void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(ValueSourceFields8* sou
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_ClearValue
 
-// @f4 0x140a1add0
+// @f4 0x140a1add0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1238,7 +1238,7 @@ void Unknown::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_Notify
 
-// @f4 0x140a1b0d0
+// @f4 0x140a1b0d0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerAmmoCountEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1380,7 +1380,7 @@ void Unknown::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_PlayerAmmoCountEvent_Notify
 
-// @f4 0x140a1b3d0
+// @f4 0x140a1b3d0  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1422,7 +1422,7 @@ bool BSTValueEventSource_PlayerAmmoCountEvent_QHasValue(LockedFlagF10L14* object
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_QHasValue
 
-// @f4 0x140a1b430
+// @f4 0x140a1b430  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_SetValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1475,7 +1475,7 @@ void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(ValueSourceFields8* sourc
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_SetValue
 
-// @f4 0x142a78690
+// @f4 0x142a78690  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDAmmoCountModel {
 extern float DEG_1_HUDAmmoCountModel;
 extern float real_41700000;
@@ -1487,7 +1487,7 @@ void init_DEG_15_HUDAmmoCountModel()
 }
 }   // namespace ns_init_DEG_15_HUDAmmoCountModel
 
-// @f4 0x142a786b0
+// @f4 0x142a786b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDAmmoCountModel {
 extern float DEG_TO_RAD_HUDAmmoCountModel;
 extern float DEG_1_HUDAmmoCountModel;
@@ -1498,7 +1498,7 @@ void init_DEG_1_HUDAmmoCountModel()
 }
 }   // namespace ns_init_DEG_1_HUDAmmoCountModel
 
-// @f4 0x142a786d0
+// @f4 0x142a786d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDAmmoCountModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1507,7 +1507,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCountModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDAmmoCountModel, 0);
 }
 
-// @f4 0x142a786e0
+// @f4 0x142a786e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel {
 extern float fHk2BSScaleSC_HUDAmmoCountModel;
 extern float fBS2HkScaleSC_HUDAmmoCountModel;
@@ -1519,7 +1519,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDAmmoCountModel
 
-// @f4 0x142a78700
+// @f4 0x142a78700  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDAmmoCountModel {
 extern float DEG_15_HUDAmmoCountModel;
 extern float fMaxAngleToConsiderForwardC_HUDAmmoCountModel;
@@ -1530,7 +1530,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDAmmoCountModel()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDAmmoCountModel
 
-// @f4 0x142a78720
+// @f4 0x142a78720  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HUDAmmoCountModel {
 extern float DEG_15_HUDAmmoCountModel;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_HUDAmmoCountModel;
@@ -1541,7 +1541,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HUDAmmoCountModel
 
-// @f4 0x142a78740
+// @f4 0x142a78740  bspathfinding/MovementDefines.h:205
 extern float DEG_1_HUDAmmoCountModel;
 extern float fSmallAngleS_HUDAmmoCountModel;
 
@@ -1550,7 +1550,7 @@ void init_Movement_Constants_fSmallAngleS_HUDAmmoCountModel()
     fSmallAngleS_HUDAmmoCountModel = DEG_1_HUDAmmoCountModel;
 }
 
-// @f4 0x142a78760
+// @f4 0x142a78760  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDAmmoCountModel {
 extern float DEG_1_HUDAmmoCountModel;
 extern float fSmallAngleSpeedS_HUDAmmoCountModel;
@@ -1561,7 +1561,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDAmmoCountModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDAmmoCountModel
 
-// @f4 0x142a78780
+// @f4 0x142a78780  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDAmmoCountModel {
 extern float fBS2HkScaleSC_HUDAmmoCountModel;
 extern float vBS2HkScaleSC_HUDAmmoCountModel;
@@ -1576,7 +1576,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDAmmoCountModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDAmmoCountModel
 
-// @f4 0x142a787b0
+// @f4 0x142a787b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel {
 extern float fHk2BSScaleSC_HUDAmmoCountModel;
 extern float vHk2BSScaleSC_HUDAmmoCountModel;

@@ -13,7 +13,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x141930810
+// @f4 0x141930810  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:16
 extern unsigned char hkpPointToPlaneConstraintData_vftable[];
 extern __declspec(align(16)) float g_vectorfConstants_29_m128_f32_0[4], g_vectorfConstants_30_m128_f32_0[4], g_vectorfConstants_31_m128_f32_0[4];
 void* hkpPointToPlaneConstraintData_ctor(void* self) {
@@ -35,7 +35,7 @@ void* hkpPointToPlaneConstraintData_ctor(void* self) {
     return self;
 }
 
-// @f4 0x1419308b0
+// @f4 0x1419308b0  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpPointToPlaneConstraintData_setInWorldSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -86,7 +86,7 @@ void hkpPointToPlaneConstraintData::setInWorldSpace(const hkTransformf& bodyATra
 }   // namespace ns_hkpPointToPlaneConstraintData_setInWorldSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141930a80
+// @f4 0x141930a80  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:44
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpPointToPlaneConstraintData_setInBodySpace {
 // 141930a80 hkpPointToPlaneConstraintData::setInBodySpace
@@ -152,7 +152,7 @@ void hkpPointToPlaneConstraintData::setInBodySpace(hkVector4f const & pivotA, hk
 }   // namespace ns_hkpPointToPlaneConstraintData_setInBodySpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141930c10
+// @f4 0x141930c10  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:89
 namespace ns_hkpPointToPlaneConstraintData_getType {
 class hkpPointToPlaneConstraintData {
 public:
@@ -166,7 +166,7 @@ int hkpPointToPlaneConstraintData::getType() const
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_getType
 
-// @f4 0x141930c20
+// @f4 0x141930c20  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:83
 struct Object;
 struct Object2;
 
@@ -199,7 +199,7 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x141930c90
+// @f4 0x141930c90  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:62
 namespace ns_hkpPointToPlaneConstraintData_getConstraintInfo {
 struct hkpPointToPlaneConstraintData;
 
@@ -217,7 +217,7 @@ void hkpPointToPlaneConstraintData_getConstraintInfo(hkpPointToPlaneConstraintDa
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_getConstraintInfo
 
-// @f4 0x141930cb0
+// @f4 0x141930cb0  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.cpp:67
 namespace ns_hkpPointToPlaneConstraintData_getRuntimeInfo {
 struct hkBool
 {
@@ -252,7 +252,7 @@ void hkpPointToPlaneConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeIn
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_getRuntimeInfo
 
-// @f4 0x141930cd0
+// @f4 0x141930cd0  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.h:41
 namespace ns_hkpPointToPlaneConstraintData_Atoms_ctor {
 struct Atoms;
 
@@ -290,7 +290,7 @@ void* hkpPointToPlaneConstraintData_dtor(hkpPointToPlaneConstraintData* apArg1)
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_dtor
 
-// @f4 0x141930d00
+// @f4 0x141930d00  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.h:57
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

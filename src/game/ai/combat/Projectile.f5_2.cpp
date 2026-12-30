@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142ab5c90
+// @f4 0x142ab5c90  game/ai/combat/Projectile.cpp:168
 namespace ns_init_Projectile_fMostCommonRadius2S {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_Projectile_fMostCommonRadius2S
 
-// @f4 0x142ab5d00
+// @f4 0x142ab5d00  game/ai/combat/Projectile.cpp:169
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -42,22 +42,22 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_Projectile_fMostCommonRadius3S);
 }
 
-// @f4 0x142ab6000
+// @f4 0x142ab6000  game/ai/combat/Projectile.cpp:121
 // src: PC_PDB_2019 0x142ab6000: fProjectileDebugDuration. One definition, two functions: its dynamic initializer 0x142ab6000 and its atexit
 // destructor 0x142be9080.
 SettingT<INISettingCollection> fProjectileDebugDuration("fProjectileDebugDuration:Combat", 5.0f);
 
-// @f4 0x142ab6070
+// @f4 0x142ab6070  game/ai/combat/Projectile.cpp:173
 // src: PC_PDB_2019 0x142ab6070: fProjectileDefaultWaterSplashSize. One definition, two functions: its dynamic initializer 0x142ab6070 and its atexit
 // destructor 0x142be90c0.
 SettingT<INISettingCollection> fProjectileDefaultWaterSplashSize("fProjectileDefaultWaterSplashSize:Combat", 10.0f);
 
-// @f4 0x142ab60e0
+// @f4 0x142ab60e0  game/ai/combat/Projectile.cpp:172
 // src: PC_PDB_2019 0x142ab60e0: fProjectileMaxPenetration. One definition, two functions: its dynamic initializer 0x142ab60e0 and its atexit
 // destructor 0x142be9100.
 SettingT<INISettingCollection> fProjectileMaxPenetration("fProjectileMaxPenetration:Combat", 120.0f);
 
-// @f4 0x142ab6150
+// @f4 0x142ab6150  game/ai/combat/Projectile.cpp:171
 // src: PC_PDB_2019 0x142ab6150: fProjectileNearMissDist. One definition, two functions: its dynamic initializer 0x142ab6150 and its atexit
 // destructor 0x142be9140.
 SettingT<INISettingCollection> fProjectileNearMissDist("fProjectileNearMissDist:Combat", 400.0f);

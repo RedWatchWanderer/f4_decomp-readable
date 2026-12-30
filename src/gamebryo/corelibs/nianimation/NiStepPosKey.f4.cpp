@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x141c51450
+// @f4 0x141c51450  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:139
 namespace ns_NiStepPosKey_CreateFromStream {
 // src: PC_PDB_2019 0x141c51450
 //
@@ -79,7 +79,7 @@ NiAnimationKey* NiStepPosKey::CreateFromStream(NiStream& stream, unsigned int ui
 }
 }   // namespace ns_NiStepPosKey_CreateFromStream
 
-// @f4 0x141c515d0
+// @f4 0x141c515d0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:52
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -111,7 +111,7 @@ Elem* AllocFloatElemArray(uint32_t count)
     return new Elem[count];
 }
 
-// @f4 0x141c516d0
+// @f4 0x141c516d0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:95
 namespace ns_NiStepPosKey_Insert {
 // src: PC_PDB_2019 0x141c516d0
 // NiStepPosKey::Insert: inserts a step position key at fTime, growing the key array by one and filling the new key

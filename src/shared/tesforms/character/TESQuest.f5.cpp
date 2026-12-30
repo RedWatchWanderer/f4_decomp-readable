@@ -6,7 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1405e3a70
+// @f4 0x1405e3a70  shared/tesforms/character/TESQuest.cpp:3560
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

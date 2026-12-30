@@ -7,7 +7,7 @@
 #include "fields/hkbBindable.h"
 #include "fields/hkbVariableBindingSet.h"
 
-// @f4 0x1418bab60
+// @f4 0x1418bab60  Havok/behavior/behavior/node/hkbBindable.cpp:19
 struct TargetObject
 {
     void** vtable;
@@ -18,7 +18,7 @@ void hkbBindable_collectBindables(void* arg, TargetObject* target)
     ((void (*)(TargetObject*, void*))target->vtable[0])(target, arg);
 }
 
-// @f4 0x1418bab80
+// @f4 0x1418bab80  Havok/behavior/behavior/node/hkbBindable.cpp:35
 namespace ns_hkbBindable_copyVariablesToMembers {
 class hkbBehaviorGraph;
 class hkbBindable;
@@ -108,7 +108,7 @@ hkBool32 hkbBindable::copyVariablesToMembers(hkbSyncVariableSetup &syncVariableS
 }
 }   // namespace ns_hkbBindable_copyVariablesToMembers
 
-// @f4 0x1418bad00
+// @f4 0x1418bad00  Havok/behavior/behavior/node/hkbBindable.cpp:63
 namespace ns_hkbBindable_copyVariableToEnable {
 class hkbBindable;
 class hkbBehaviorGraph;
@@ -195,7 +195,7 @@ void hkbBindable::copyVariableToEnable(hkbSyncVariableSetup& syncVariableSetup, 
 }
 }   // namespace ns_hkbBindable_copyVariableToEnable
 
-// @f4 0x1418bae30
+// @f4 0x1418bae30  Havok/behavior/behavior/node/hkbBindable.cpp:85
 namespace ns_hkbBindable_setVariableBindings {
 class hkbVariableBindingSet : public hkReferencedObject {};
 class hkbBindable {
@@ -212,7 +212,7 @@ void hkbBindable::setVariableBindings(hkbVariableBindingSet* bindings) {
 }
 }   // namespace ns_hkbBindable_setVariableBindings
 
-// @f4 0x1418baec0
+// @f4 0x1418baec0  Havok/behavior/behavior/node/hkbBindable.cpp:90
 class hkbBindable;
 class hkbVariableBindingSet;
 
@@ -253,7 +253,7 @@ void hkbBindable::cacheBindables()
     m_areBindablesCached = true;
 }
 
-// @f4 0x1418baf20
+// @f4 0x1418baf20  Havok/behavior/behavior/node/hkbBindable.cpp:24
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -272,7 +272,7 @@ void hkbBindable_CacheBindablesCollector_collectBindable(int64_t self,int64_t bi
   return;
 }
 
-// @f4 0x1418baff0
+// @f4 0x1418baff0  Havok/behavior/behavior/node/hkbBindable.h:108
 namespace ns_hkbBindable_CacheBindablesCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -302,7 +302,7 @@ void hkbBindable_CacheBindablesCollector_operator_delete(void* p, uint64_t __for
 }
 }   // namespace ns_hkbBindable_CacheBindablesCollector_operator_delete
 
-// @f4 0x1418bb030
+// @f4 0x1418bb030  Havok/behavior/behavior/node/hkbBindable.h:22
 namespace ns_hkbBindableCollector_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -320,7 +320,7 @@ void hkbBindableCollector_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbBindableCollector_operator_delete
 
-// @f4 0x1418bb070
+// @f4 0x1418bb070  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbVariableBindingSet_operator_assign_hkbBindable {
 
 class Obj : public hkReferencedObject {};
@@ -385,7 +385,7 @@ uint64_t * hkbBindableCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_
 }
 }   // namespace ns_hkbBindableCollector_scalar_deleting_dtor
 
-// @f4 0x1418bb1a0
+// @f4 0x1418bb1a0  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hkbBindable_optimizeCapacity {
 
 
@@ -453,7 +453,7 @@ class hkbBindable;
 template void hkArrayBase<hkbBindable*>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_hkbBindable_optimizeCapacity
 
-// @f4 0x1418bb210
+// @f4 0x1418bb210  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbBindable_pushBack {
 
 class hkArrayUtil
@@ -500,7 +500,7 @@ public:
 template void hkArrayBase<hkbBindable*>::_pushBack(hkMemoryAllocator& alloc, hkbBindable* const& t);
 }   // namespace ns_hkArrayBase_hkbBindable_pushBack
 
-// @f4 0x1418bb260
+// @f4 0x1418bb260  Havok/behavior/behavior/node/hkbBindable.inl:74
 extern void hkbVariableBindingSet_copyVariableToEnable(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
@@ -527,7 +527,7 @@ void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVar
   return;
 }
 
-// @f4 0x1418bb2f0
+// @f4 0x1418bb2f0  Havok/behavior/behavior/node/hkbBindable.inl:56
 namespace ns_hkbBindable_copyVariablesToMembersInternal {
 struct hkbSyncVariableSetup;
 class hkbBehaviorGraph;
@@ -575,7 +575,7 @@ unsigned int hkbBindable::copyVariablesToMembersInternal(hkbBindable* bindable, 
 }
 }   // namespace ns_hkbBindable_copyVariablesToMembersInternal
 
-// @f4 0x1418bb3e0
+// @f4 0x1418bb3e0  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:85
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
 void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
@@ -598,7 +598,7 @@ void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
   return;
 }
 
-// @f4 0x1418bb450
+// @f4 0x1418bb450  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
@@ -636,7 +636,7 @@ void hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity(HashTable* ta
 }
 }   // namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_optimizeCapacity
 
-// @f4 0x1418bb4c0
+// @f4 0x1418bb4c0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

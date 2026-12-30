@@ -9,7 +9,7 @@
 #include <string.h>
 #include "types/MemoryManager.h"
 
-// @f4 0x14288ee50
+// @f4 0x14288ee50  bsshader/ImageSpaceEffectWaterDisplacement.cpp:85
 namespace ns_ImageSpaceEffectWaterDisplacement_dtor {
 // An effect parameter; its deleting destructor lives in virtual slot 0.
 // src: PDB 1.10.155
@@ -81,7 +81,7 @@ ImageSpaceEffectWaterDisplacement::~ImageSpaceEffectWaterDisplacement()
 }
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_dtor
 
-// @f4 0x14288ef10
+// @f4 0x14288ef10  bsshader/ImageSpaceEffectWaterDisplacement.cpp:98
 namespace ns_ImageSpaceEffectWaterDisplacement_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -229,7 +229,7 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageSpaceEffectWaterDisplacement* 
 }
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_Setup
 
-// @f4 0x14288ff60
+// @f4 0x14288ff60  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint {
 
 // The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
@@ -289,7 +289,7 @@ void* ImageSpaceEffectWaterDisplacement_scalar_deleting_dtor(void* apArg1, int a
     return apArg1;
 }
 
-// @f4 0x142890030
+// @f4 0x142890030  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -309,7 +309,7 @@ void Array::BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x142890070
+// @f4 0x142890070  bsshader/ImageSpaceEffectWaterDisplacement.h:76
 class ImageSpaceEffectWaterDisplacement;
 
 bool ImageSpaceEffectWaterDisplacement_IsActive(const ImageSpaceEffectWaterDisplacement*)
@@ -317,7 +317,7 @@ bool ImageSpaceEffectWaterDisplacement_IsActive(const ImageSpaceEffectWaterDispl
     return true;
 }
 
-// @f4 0x142890080
+// @f4 0x142890080  bsshader/ImageSpaceEffectWaterDisplacement.h:73
 namespace ns_ImageSpaceEffectWaterDisplacement_Shutdown {
 class ImageSpaceEffectWaterDisplacement {
 public:
@@ -330,7 +330,7 @@ void ImageSpaceEffectWaterDisplacement::Shutdown()
 }
 }   // namespace ns_ImageSpaceEffectWaterDisplacement_Shutdown
 
-// @f4 0x142b4e400
+// @f4 0x142b4e400  bsshader/ImageSpaceEffectWaterDisplacement.cpp:48
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -349,7 +349,7 @@ int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowOne()
     return NiColorA_BLACK_a;
 }
 
-// @f4 0x142b4e440
+// @f4 0x142b4e440  bsshader/ImageSpaceEffectWaterDisplacement.cpp:49
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -368,7 +368,7 @@ int init_ImageSpaceEffectWaterDisplacement_TransMatrixRowTwo()
     return NiColorA_BLACK_a;
 }
 
-// @f4 0x142b4e480
+// @f4 0x142b4e480  bsshader/ImageSpaceEffectWaterDisplacement.cpp:40
 namespace ns_init_ImageSpaceEffectWaterDisplacement_fDisplaceOffset {
 struct StackObj20
 {
@@ -399,7 +399,7 @@ void init_ImageSpaceEffectWaterDisplacement_fDisplaceOffset()
 }
 }   // namespace ns_init_ImageSpaceEffectWaterDisplacement_fDisplaceOffset
 
-// @f4 0x142b4e4e0
+// @f4 0x142b4e4e0  bsshader/ImageSpaceEffectWaterDisplacement.cpp:41
 namespace ns_init_ImageSpaceEffectWaterDisplacement_fLastDisplaceOffset {
 struct StackObj20
 {

@@ -4,7 +4,7 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x1422f39c0
+// @f4 0x1422f39c0  Scaleform/kernel/heappt/HeapPT_Root.cpp:569
 namespace ns_Scaleform_HeapPT_HeapRoot_AllocSysDirect {
 extern "C" {
 void __declspec(dllimport) EnterCriticalSection(void* lock);
@@ -77,7 +77,7 @@ void* HeapRoot::AllocSysDirect(unsigned __int64 size)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_AllocSysDirect
 
-// @f4 0x1422f3af0
+// @f4 0x1422f3af0  Scaleform/kernel/heappt/HeapPT_Root.cpp:373
 namespace ns_Scaleform_HeapPT_HeapRoot_ArenaIsEmpty {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_Root.cpp, HeapRoot::ArenaIsEmpty
 // src: PC_PDB_2019 0x1422f3af0
@@ -140,7 +140,7 @@ bool HeapRoot::ArenaIsEmpty(UPInt arena)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_ArenaIsEmpty
 
-// @f4 0x1422f3b70
+// @f4 0x1422f3b70  Scaleform/kernel/heappt/HeapPT_Root.cpp:304
 namespace ns_Scaleform_HeapPT_HeapRoot_CreateArena {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_Root.cpp, HeapRoot::CreateArena
 // src: PC_PDB_2019 0x1422f3b70
@@ -223,7 +223,7 @@ void HeapRoot::CreateArena(UPInt arena, SysAllocPaged* sysAlloc)
 }}
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_CreateArena
 
-// @f4 0x1422f3ca0
+// @f4 0x1422f3ca0  Scaleform/kernel/heappt/HeapPT_Root.cpp:396
 namespace ns_Scaleform_HeapPT_HeapRoot_CreateHeap {
 // Creating a heap: one bookkeeper block holds the heap object, its allocation engine and a copy of its name. The
 // engine takes its pages from the heap's arena (or the root allocator); a heap whose engine fails is freed again.
@@ -436,7 +436,7 @@ MemoryHeapPT* HeapRoot::CreateHeap(const char* name, MemoryHeapPT* parent, const
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_CreateHeap
 
-// @f4 0x1422f3ee0
+// @f4 0x1422f3ee0  Scaleform/kernel/heappt/HeapPT_Root.cpp:356
 namespace ns_Scaleform_HeapPT_HeapRoot_DestroyAllArenas {
 extern "C" {
 void __declspec(dllimport) EnterCriticalSection(void* lock);
@@ -504,7 +504,7 @@ void HeapRoot::DestroyAllArenas()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyAllArenas
 
-// @f4 0x1422f3ff0
+// @f4 0x1422f3ff0  Scaleform/kernel/heappt/HeapPT_Root.cpp:330
 namespace ns_Scaleform_HeapPT_HeapRoot_DestroyArena {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -576,7 +576,7 @@ int HeapRoot::DestroyArena(unsigned __int64 arena)
 }}
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyArena
 
-// @f4 0x1422f4110
+// @f4 0x1422f4110  Scaleform/kernel/heappt/HeapPT_Root.cpp:574
 namespace ns_Scaleform_HeapPT_HeapRoot_FreeSysDirect {
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -621,7 +621,7 @@ void AllocEngine::FreeSysDirect(void* ptr, unsigned __int64 size) {
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_FreeSysDirect
 
-// @f4 0x1422f4310
+// @f4 0x1422f4310  Scaleform/kernel/heappt/HeapPT_Root.cpp:549
 namespace ns_Scaleform_HeapPT_HeapRoot_GetStats {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_Root.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -964,7 +964,7 @@ void HeapRoot::GetStats(MemoryHeap::RootStats* stats) const
 }}
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_GetStats
 
-// @f4 0x1422f4650
+// @f4 0x1422f4650  Scaleform/kernel/heappt/HeapPT_Root.cpp:532
 namespace ns_Scaleform_HeapPT_HeapRoot_VisitSegments {
 extern "C" {
 void __declspec(dllimport) EnterCriticalSection(void* lock);

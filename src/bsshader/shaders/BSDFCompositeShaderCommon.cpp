@@ -4,7 +4,7 @@
 #include <stdarg.h>
 #include <stdint.h>
 
-// @f4 0x1428de770
+// @f4 0x1428de770  bsshader/shaders/BSDFCompositeShaderCommon.cpp:91
 // src: PC_PDB_2019 0x1428de770 (BSDFCompositeShaderPixelConstants::GetSize)
 //
 // A namespace-scope function (the mangled name is
@@ -37,7 +37,7 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique)
 
 }
 
-// @f4 0x1428de7d0
+// @f4 0x1428de7d0  bsshader/shaders/BSDFCompositeShaderCommon.cpp:122
 extern uint8_t str_DepthSampler[];
 extern uint8_t str_NormalSampler[];
 extern uint8_t str_BaseSampler[];
@@ -94,7 +94,7 @@ uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t auiIndex)
   }
 }
 
-// @f4 0x1428de8c0
+// @f4 0x1428de8c0  bsshader/shaders/BSDFCompositeShaderCommon.cpp:153
 // One preprocessor define handed to the shader compiler: a name and its value, the list ending with an
 // all-null entry.
 struct ShaderMacro
@@ -236,13 +236,13 @@ ShaderMacro* BSDFCompositeShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro*
     return apMacros;
 }
 
-// @f4 0x1428deb50
+// @f4 0x1428deb50  bsshader/shaders/BSDFCompositeShaderCommon.cpp:220
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
     return auiID & 0xffe07011;
 }
 
-// @f4 0x1428deb60
+// @f4 0x1428deb60  bsshader/shaders/BSDFCompositeShaderCommon.cpp:247
 bool DrawWorld_QTiledLighting(uint32_t flags);
 
 uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t auiID)

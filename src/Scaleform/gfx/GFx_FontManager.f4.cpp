@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1422de320
+// @f4 0x1422de320  Scaleform/gfx/GFx_FontManager.cpp:88
 namespace ns_Scaleform_GFx_FontManager_ctor_MovieImpl {
 // src: PC_PDB_2019 0x1422de320
 // Scaleform::GFx::FontManager::FontManager(MovieImpl* movie, MovieDefImpl* pdefImpl, FontManagerStates* pstate)
@@ -113,7 +113,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_GFx_FontManager_ctor_MovieImpl
 
-// @f4 0x1422df580
+// @f4 0x1422df580  Scaleform/gfx/GFx_FontManager.cpp:167
 namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_5 {
 // src: reasoned name, 0x1422df580 (Scaleform/GFx/GFx_FontManager.cpp)
 // A debug-dump helper of the font manager: appends one line to a text buffer, indented by three spaces per level.
@@ -227,7 +227,7 @@ void AppendFontDumpLine(FontDumpBuffer* pdump, const char* line)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AddSearchInfo_GFx_FontManager_5
 
-// @f4 0x1422e0410
+// @f4 0x1422e0410  Scaleform/gfx/GFx_FontManager.cpp:683
 namespace ns_Scaleform_GFx_FontManager_CreateFontHandleFromName {
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(void *, const char *, const char *, const char *,
                           unsigned, const char *);
@@ -386,7 +386,7 @@ FontManager::CreateFontHandleFromName(const char *pfontName,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontManager_CreateFontHandleFromName
 
-// @f4 0x1422e1a60
+// @f4 0x1422e1a60  Scaleform/gfx/GFx_FontManager.cpp:107
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_FontManager_commonInit {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)

@@ -87,7 +87,7 @@
 #include "enums/BGSCharacterTint.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x140687b90
+// @f4 0x140687b90  shared/facegen/BSFaceGenUtils.cpp:778
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
 class NiObjectNET : public NiRefObject {
 public:
@@ -173,7 +173,7 @@ bool LoadFaceGenGeometry(NiPointer<BSTriShape>& aspReturnMesh, const char* apNIF
 }
 }   // namespace ns_BSFaceGenUtils_LoadFaceGenGeometry
 
-// @f4 0x140688a50
+// @f4 0x140688a50  shared/facegen/BSFaceGenUtils.cpp:411
 namespace ns_BSFaceGenUtils_BlendFaceCoord {
 
 struct MemoryManager;
@@ -347,7 +347,7 @@ void BSFaceGenUtils_BlendFaceCoord(float afBlendAmount, const FaceCoordinates& a
 }
 }   // namespace ns_BSFaceGenUtils_BlendFaceCoord
 
-// @f4 0x140689260
+// @f4 0x140689260  shared/facegen/BSFaceGenUtils.cpp:571
 namespace ns_BSFaceGenUtils_LoadRawTextureBuffer {
 class BSEventFlag;
 class BSFixedString;
@@ -541,7 +541,7 @@ void LoadRawTextureBuffer(char* apBuffer, char* apFilename, unsigned int auiWidt
 }
 }   // namespace ns_BSFaceGenUtils_LoadRawTextureBuffer
 
-// @f4 0x140689710
+// @f4 0x140689710  shared/facegen/BSFaceGenUtils.cpp:701
 namespace ns_BSFaceGenUtils_RemoveSkinInstances {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -742,7 +742,7 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 }
 }   // namespace ns_BSFaceGenUtils_RemoveSkinInstances
 
-// @f4 0x1406899a0
+// @f4 0x1406899a0  shared/facegen/BSFaceGenUtils.cpp:2521
 namespace ns_BSFaceGenUtils_GenerateFaceCustomizationForNPC {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -896,7 +896,7 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* arNPC, void* arData, F
 }
 }   // namespace ns_BSFaceGenUtils_GenerateFaceCustomizationForNPC
 
-// @f4 0x140689bb0
+// @f4 0x140689bb0  shared/facegen/BSFaceGenUtils.cpp:2002
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenUtils_StartFaceCustomizationGenerationForNPC {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1366,7 +1366,7 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
 }   // namespace ns_BSFaceGenUtils_StartFaceCustomizationGenerationForNPC
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14068aae0
+// @f4 0x14068aae0  shared/facegen/BSFaceGenUtils.cpp:2468
 namespace ns_BSFaceGenUtils_RenderFaceCustomizationTextures {
 namespace BSGraphics {
 class Texture;
@@ -1543,7 +1543,7 @@ void RenderFaceCustomizationTextures(const FaceGenData& arFaceGenData, void* apC
 }  // namespace BSFaceGenUtils
 }   // namespace ns_BSFaceGenUtils_RenderFaceCustomizationTextures
 
-// @f4 0x14068afc0
+// @f4 0x14068afc0  shared/facegen/BSFaceGenUtils.cpp:1442
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenUtils_CreateHeadForNPC {
@@ -1794,7 +1794,7 @@ bool BSFaceGenUtils::CreateHeadForNPC(TESNPC* apNPC, NiPointer<BSFaceGenNiNode>&
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14068b3b0
+// @f4 0x14068b3b0  shared/facegen/BSFaceGenUtils.cpp:1288
 namespace ns_BSFaceGenUtils_BuildHeadNodeForNPC {
 class NiCloningProcess;
 
@@ -2225,7 +2225,7 @@ bool BSFaceGenUtils::BuildHeadNodeForNPC(const TESNPC* apNPC, NiPointer<BSFaceGe
 }
 }   // namespace ns_BSFaceGenUtils_BuildHeadNodeForNPC
 
-// @f4 0x14068b6e0
+// @f4 0x14068b6e0  shared/facegen/BSFaceGenUtils.cpp:1531
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenUtils_PrepareHeadPart {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2508,7 +2508,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
 }   // namespace ns_BSFaceGenUtils_PrepareHeadPart
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14068bc70
+// @f4 0x14068bc70  shared/facegen/BSFaceGenUtils.cpp:1701
 namespace ns_BSFaceGenUtils_PrepareHeadGeometry {
 // src: PC_PDB_2019 0x14068bc70
 
@@ -2712,7 +2712,7 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
 }
 }   // namespace ns_BSFaceGenUtils_PrepareHeadGeometry
 
-// @f4 0x14068bfc0
+// @f4 0x14068bfc0  shared/facegen/BSFaceGenUtils.cpp:1775
 namespace ns_BSFaceGenUtils_PrepareHeadPartForShaders {
 // src: PDB 1.10.155 (class layouts and virtual methods)
 struct NiRTTI;
@@ -3616,7 +3616,7 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
 }
 }   // namespace ns_BSFaceGenUtils_PrepareHeadPartForShaders
 
-// @f4 0x14068c3d0
+// @f4 0x14068c3d0  shared/facegen/BSFaceGenUtils.cpp:2582
 namespace ns_BSFaceGenUtils_AddBoneTint {
 
 class NiNode;
@@ -3748,7 +3748,7 @@ void AddBoneTint(TESObjectREFR* reference, int regionID)
 }
 }   // namespace ns_BSFaceGenUtils_AddBoneTint
 
-// @f4 0x14068e000
+// @f4 0x14068e000  shared/facegen/BSFaceGenUtils.cpp:2690
 namespace ns_BSFaceGenUtils_HighlightHair_BSTriShape {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];
@@ -3900,7 +3900,7 @@ void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
 }
 }   // namespace ns_BSFaceGenUtils_HighlightHair_BSTriShape
 
-// @f4 0x14068e600
+// @f4 0x14068e600  shared/facegen/BSFaceGenUtils.cpp:148
 namespace ns_GetFaceGenModel {
 
 
@@ -3922,7 +3922,7 @@ namespace
 }
 }   // namespace ns_GetFaceGenModel
 
-// @f4 0x14068e6f0
+// @f4 0x14068e6f0  shared/facegen/BSFaceGenUtils.cpp:1299
 namespace ns_BSFaceGenUtils_lambda_8fbaf7f8_operator_call {
 class BGSHeadPart;
 class TESNPC;
@@ -4237,7 +4237,7 @@ void lambda_8fbaf7f885c1949773373430ed7e9b2c::operator()() const {
 }
 }   // namespace ns_BSFaceGenUtils_lambda_8fbaf7f8_operator_call
 
-// @f4 0x14068fe40
+// @f4 0x14068fe40  shared/facegen/BSFaceGenUtils.cpp:3196
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenUtils_GetBlendedSkinTone {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4386,7 +4386,7 @@ NiColor BSFaceGenUtils::GetBlendedSkinTone(const TESNPC& arNPC1, const TESNPC& a
 }   // namespace ns_BSFaceGenUtils_GetBlendedSkinTone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140692d30
+// @f4 0x140692d30  facegen/matrixvt.hpp:83
 namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenUtils {
 extern __declspec(thread) uint32_t etMemContextS;
 void std_vector_float_std_allocator_float_resize(uint8_t *, uint64_t);
@@ -4415,7 +4415,7 @@ uint8_t * FR2MatrixVTC_float_ctor_BSFaceGenUtils(uint8_t *self,uint8_t *m)
 }
 }   // namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenUtils
 
-// @f4 0x140692df0
+// @f4 0x140692df0  facegen/matrixvt.hpp:90
 namespace ns_FR2MatrixVTC_float_ctor_int {
 struct GridStorage {
   GridStorage(uint32_t columns, uint32_t rows);
@@ -4431,7 +4431,7 @@ GridStorage::GridStorage(uint32_t nr, uint32_t nc)
 }
 }   // namespace ns_FR2MatrixVTC_float_ctor_int
 
-// @f4 0x1406933c0
+// @f4 0x1406933c0  facegen/matrixvt.hpp:371
 namespace ns_FR2MatrixVTC_float_operator_add {
 namespace std {
 struct _Container_base0 {
@@ -4517,7 +4517,7 @@ FR2MatrixVTC<float> FR2MatrixVTC<float>::operator+(const FR2MatrixVTC<float>& m)
 }
 }   // namespace ns_FR2MatrixVTC_float_operator_add
 
-// @f4 0x1406938a0
+// @f4 0x1406938a0  shared/facegen/BSFaceGenUtils.cpp:958
 namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call {
 class BSRenderData;
 class NiTexture {

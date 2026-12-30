@@ -5,7 +5,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiBackToFrontAccumulator.h"
 
-// @f4 0x141bdab20
+// @f4 0x141bdab20  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:59
 // Back-to-front depth sort of the accumulated geometry list.
 //
 // The geometry pointers live in m_ppkItems and their view-space sort values in
@@ -87,7 +87,7 @@ void NiBackToFrontAccumulator::SortObjectsByDepth(int l, int r)
     }
 }
 
-// @f4 0x142af03f0
+// @f4 0x142af03f0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator;
@@ -103,7 +103,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator()
     ISQRT_ADDITIVE_CONSTANT_NiBackToFrontAccumulator = result;
 }
 
-// @f4 0x142af0410
+// @f4 0x142af0410  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -15,13 +15,13 @@
 #include "types/BSDynamicTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d65d0
+// @f4 0x1428d65d0  bsshader/ImageSpaceEffectHUDGlass.cpp:354
 // Does nothing (an empty override or callback).
 void ImageSpaceEffectHUDGlass_KillSDM()
 {
 }
 
-// @f4 0x1428d65e0
+// @f4 0x1428d65e0  bsshader/ImageSpaceEffectHUDGlass.cpp:87
 namespace ns_ImageSpaceEffectHUDGlass_ctor {
 struct ImageSpaceTexture;
 struct BSDynamicTriShape;
@@ -128,7 +128,7 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_ctor
 
-// @f4 0x1428d6810
+// @f4 0x1428d6810  bsshader/ImageSpaceEffectHUDGlass.cpp:109
 namespace ns_ImageSpaceEffectHUDGlass_dtor {
 struct ImageSpaceEffectHUDGlass;
 struct ImageSpaceEffectParam;
@@ -180,7 +180,7 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_dtor
 
-// @f4 0x1428d68c0
+// @f4 0x1428d68c0  bsshader/ImageSpaceEffectHUDGlass.cpp:121
 namespace ns_ImageSpaceEffectHUDGlass_SetupHelper {
 // MemoryManager instance storage  // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -318,7 +318,7 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_SetupHelper
 
-// @f4 0x1428d6a30
+// @f4 0x1428d6a30  bsshader/ImageSpaceEffectHUDGlass.cpp:142
 namespace ns_ImageSpaceEffectHUDGlass_Setup {
 struct ImageSpaceEffectHUDGlass;
 
@@ -349,7 +349,7 @@ void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apMa
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_Setup
 
-// @f4 0x1428d6bc0
+// @f4 0x1428d6bc0  bsshader/ImageSpaceEffectHUDGlass.cpp:274
 namespace ns_ImageSpaceEffectHUDGlass_Render {
 // ImageSpaceEffectHUDGlass::Render  // src: PDB 1.10.155
 
@@ -555,7 +555,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_Render
 
-// @f4 0x1428d6e60
+// @f4 0x1428d6e60  bsshader/ImageSpaceEffectHUDGlass.cpp:329
 namespace ns_ImageSpaceEffectHUDGlass_UpdateParams {
 // src: PC_PDB_2019 (class name)
 class ImageSpaceTexture {
@@ -613,7 +613,7 @@ bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_UpdateParams
 
-// @f4 0x1428d6ff0
+// @f4 0x1428d6ff0  bsshader/ImageSpaceEffectHUDGlass.cpp:158
 namespace ns_ImageSpaceEffectHUDGlass_UpdateGeometry {
 struct ScreenElement {
   float bounds[4];
@@ -733,7 +733,7 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_UpdateGeometry
 
-// @f4 0x1428d7370
+// @f4 0x1428d7370  bsshader/ImageSpaceEffectHUDGlass.cpp:359
 struct GpuBuffer;
 struct RenderContext;
 
@@ -906,7 +906,7 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, BSShaderManager_St_uiPipboyScreenTarget, 0);
 }
 
-// @f4 0x1428d75e0
+// @f4 0x1428d75e0  bsshader/ImageSpaceEffectHUDGlass.cpp:381
 namespace ns_BSImagespaceShaderHUDGlassCopy_RestoreGeometry {
 // Render state block of a renderer thread context (+0x1b70).
 struct RenderStateBlock {
@@ -957,7 +957,7 @@ void BSImagespaceShaderHUDGlassCopy::RestoreGeometry() {
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_RestoreGeometry
 
-// @f4 0x1428d7660
+// @f4 0x1428d7660  bsshader/ImageSpaceEffectHUDGlass.cpp:388
 namespace ns_BSImagespaceShaderHUDGlassCopy_Render {
 class ImageSpaceEffectParam;
 struct BSTriShape;
@@ -1031,7 +1031,7 @@ void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, BSTriShape* apGeometry,
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_Render
 
-// @f4 0x1428d77c0
+// @f4 0x1428d77c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1053,7 +1053,7 @@ bool ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call(HandleOwner* owner, 
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call
 
-// @f4 0x1428d7850
+// @f4 0x1428d7850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1066,7 +1066,7 @@ bool ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call(void*, void** aHandl
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_lambda_feff27c9_operator_call
 
-// @f4 0x1428d7870
+// @f4 0x1428d7870  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1099,7 +1099,7 @@ void* ImageSpaceEffectHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_scalar_deleting_dtor
 
-// @f4 0x1428d7960
+// @f4 0x1428d7960  bsshader/ImageSpaceEffectHUDGlass.cpp:62
 namespace ns_CreateQuadData {
 struct XMHALF4  // src: reasoned
 {
@@ -1128,7 +1128,7 @@ void CreateQuadData(XMHALF4* aDest, const __m128* v1)  // src: PDB 1.10.155
 }
 }   // namespace ns_CreateQuadData
 
-// @f4 0x142b50050
+// @f4 0x142b50050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass();
@@ -1139,7 +1139,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass
 
-// @f4 0x142b50060
+// @f4 0x142b50060  bsshader/ImageSpaceEffectHUDGlass.cpp:25
 namespace ns_init_Blur1Tex {
 void atexit_atonexit(void (*)());
 void atexit_Blur1Tex();
@@ -1150,7 +1150,7 @@ void init_Blur1Tex()
 }
 }   // namespace ns_init_Blur1Tex
 
-// @f4 0x142b50070
+// @f4 0x142b50070  bsshader/ImageSpaceEffectHUDGlass.cpp:26
 void atexit_atonexit(void (*)());
 void atexit_Blur2Tex();
 
@@ -1159,7 +1159,7 @@ void init_Blur2Tex()
     atexit_atonexit(atexit_Blur2Tex);
 }
 
-// @f4 0x142b50080
+// @f4 0x142b50080  bsshader/ImageSpaceEffectHUDGlass.cpp:76
 namespace ns_init_bDoHUDQuads {
 struct IniSetting;
 
@@ -1190,7 +1190,7 @@ int init_bDoHUDQuads()
 }
 }   // namespace ns_init_bDoHUDQuads
 
-// @f4 0x142b500e0
+// @f4 0x142b500e0  bsshader/ImageSpaceEffectHUDGlass.cpp:77
 namespace ns_init_bDoHUDQuadsMerge {
 
 

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1401e7030
+// @f4 0x1401e7030  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -28,7 +28,7 @@ int TESCalendar_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     return true;
 }
 
-// @f4 0x1401e7090
+// @f4 0x1401e7090  bsmain/Setting.h:728
 // TESCalendar_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -59,7 +59,7 @@ uint32_t Callback::TESCalendar_lambda_8070c6ed_operator_call(void* a_key, Item* 
     return 1;
 }
 
-// @f4 0x1429b55b0
+// @f4 0x1429b55b0  shared/misc/TESCalendar.cpp:145
 namespace ns_init_sTimeSpanSunset {
 class GameSettingCollectionForRegistration {
 public:

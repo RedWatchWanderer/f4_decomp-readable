@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141ebda30
+// @f4 0x141ebda30  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:141
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

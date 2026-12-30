@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "types/BGSTransform.h"
 
-// @f4 0x1400549e0
+// @f4 0x1400549e0  shared/formcomponents/BGSPreviewTransform.cpp:35
 class BGSPreviewTransform;
 
 class BGSPreviewTransform {
@@ -23,19 +23,19 @@ BGSPreviewTransform::BGSPreviewTransform()
     transformData = 0;
 }
 
-// @f4 0x140054a00
+// @f4 0x140054a00  shared/formcomponents/BGSPreviewTransform.cpp:42
 void BGSPreviewTransform_InitializeDataComponent(BGSPreviewTransform* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x140054a10
+// @f4 0x140054a10  shared/formcomponents/BGSPreviewTransform.cpp:50
 // Does nothing (an empty override or callback).
 void BGSPreviewTransform_ClearDataComponent()
 {
 }
 
-// @f4 0x140054a20
+// @f4 0x140054a20  shared/formcomponents/BGSPreviewTransform.cpp:70
 namespace ns_BGSPreviewTransform_Load {
 class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
@@ -50,7 +50,7 @@ void BGSPreviewTransform_Load(char* self, TESFile* p)
 }
 }   // namespace ns_BGSPreviewTransform_Load
 
-// @f4 0x140054a60
+// @f4 0x140054a60  shared/formcomponents/BGSPreviewTransform.cpp:84
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -79,7 +79,7 @@ void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
     }
 }
 
-// @f4 0x140054ae0
+// @f4 0x140054ae0  shared/formcomponents/BGSPreviewTransform.cpp:99
 namespace ns_BGSPreviewTransform_CopyComponent_TESForm {
 struct BaseFormComponent {
     virtual void Initialize();
@@ -102,7 +102,7 @@ void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFo
 }
 }   // namespace ns_BGSPreviewTransform_CopyComponent_TESForm
 
-// @f4 0x140054b40
+// @f4 0x140054b40  shared/formcomponents/BGSPreviewTransform.cpp:112
 namespace ns_BGSPreviewTransform_GetPreviewTransform {
 extern "C" extern void* DefaultPreviewTransform_pForm;
 
@@ -123,7 +123,7 @@ void* BGSPreviewTransform_GetPreviewTransform(TESForm* apForm)
 }
 }   // namespace ns_BGSPreviewTransform_GetPreviewTransform
 
-// @f4 0x140054b80
+// @f4 0x140054b80  shared/formcomponents/BGSPreviewTransform.cpp:133
 namespace ns_BGSPreviewTransform_ApplyPreviewTransform {
 struct Listener;
 struct Event;
@@ -164,7 +164,7 @@ void BGSPreviewTransform_ApplyPreviewTransform(TESForm* apForm, Event* ap3D)
 }
 }   // namespace ns_BGSPreviewTransform_ApplyPreviewTransform
 
-// @f4 0x140054bf0
+// @f4 0x140054bf0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSTransform_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSTransform {
@@ -202,7 +202,7 @@ bool TESForm_InitItemTT_BGSTransform(FormReference<BGSTransform>& apData, uint32
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSTransform_DEFINED")
 
-// @f4 0x140054c80
+// @f4 0x140054c80  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSTransform_operator_call {
 extern void* TESForm_GetFormByNumericID(uint32_t);
 extern char BGSTransform_RTTI_Type_Descriptor;
@@ -245,13 +245,13 @@ BaseFormComponent* BGSPreviewTransform_scalar_deleting_dtor(BaseFormComponent* o
 }   // namespace ns_BGSPreviewTransform_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x140054d00
+// @f4 0x140054d00  shared/formcomponents/BGSPreviewTransform.h:43
 // Does nothing (an empty override or callback).
 void BGSPreviewTransform_CopyComponent()
 {
 }
 
-// @f4 0x140054d10
+// @f4 0x140054d10  shared/formcomponents/BGSPreviewTransform.h:32
 namespace ns_BGSPreviewTransform_GetFormComponentType {
 class BGSPreviewTransform;
 
@@ -261,7 +261,7 @@ unsigned int BGSPreviewTransform_GetFormComponentType(const BGSPreviewTransform*
 }
 }   // namespace ns_BGSPreviewTransform_GetFormComponentType
 
-// @f4 0x140054d20
+// @f4 0x140054d20  shared/formcomponents/BGSPreviewTransform.h:51
 namespace ns_BGSPreviewTransform_QTransform {
 struct BGSPreviewTransform
 {
@@ -277,7 +277,7 @@ uint64_t BGSPreviewTransform::QTransform() const
 }
 }   // namespace ns_BGSPreviewTransform_QTransform
 
-// @f4 0x1429a2a00
+// @f4 0x1429a2a00  shared/formcomponents/BGSPreviewTransform.cpp:28
 extern unsigned char DefaultPreviewTransform[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());

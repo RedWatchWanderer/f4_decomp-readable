@@ -7,13 +7,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df3ef0
+// @f4 0x141df3ef0  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:70
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclAntiPinchConstraintSetPerParticle()
 {
 }
 
-// @f4 0x141df3f40
+// @f4 0x141df3f40  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:127
 namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthclAntiPinchConstraintSet(hclAntiPinchConstraintSet* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclAntiPinchConstraintSet
 
-// @f4 0x141df3f50
+// @f4 0x141df3f50  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:131
 namespace ns_getVtablehclAntiPinchConstraintSet {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -56,7 +56,7 @@ const void* const* getVtablehclAntiPinchConstraintSet()
 }
 }   // namespace ns_getVtablehclAntiPinchConstraintSet
 
-// @f4 0x141df3fc0
+// @f4 0x141df3fc0  Havok/cloth/cloth/constraint/antipinch/hclAntiPinchConstraintSet.h:159
 // The default constructor of hclAntiPinchConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (19).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -93,7 +93,7 @@ hclAntiPinchConstraintSet::hclAntiPinchConstraintSet()
     type = 19;
 }
 
-// @f4 0x141df4000
+// @f4 0x141df4000  Havok/cloth/cloth/constraint/hclConstraintSet.h:133
 namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -119,7 +119,7 @@ hclConstraintSet* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(hclConstraintSe
 }
 }   // namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df4030
+// @f4 0x141df4030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclAntiPinchConstraintSet {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -149,7 +149,7 @@ void hkArray_dtor_hclAntiPinchConstraintSet(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_dtor_hclAntiPinchConstraintSet
 
-// @f4 0x141df40b0
+// @f4 0x141df40b0  Havok/cloth/cloth/constraint/antipinch/hclAntiPinchConstraintSet.h:75
 namespace ns_hclAntiPinchConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -177,7 +177,7 @@ void hclAntiPinchConstraintSet_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclAntiPinchConstraintSet_operator_delete
 
-// @f4 0x141df4100
+// @f4 0x141df4100  Havok/cloth/cloth/constraint/hclConstraintSet.h:39
 namespace ns_hclConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -249,7 +249,7 @@ void* DeletehclConstraintSet(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141df4220
+// @f4 0x141df4220  Havok/common/base/container/array/hkarray.inl:169
 
 // One entry of the anti-pinch per-particle constraint data (4 bytes).
 struct hclAntiPinchConstraintSet_Particle { // src: PDB 1.10.155
@@ -279,7 +279,7 @@ void hkArrayBase_hclAntiPinchConstraintSet_PerParticle_clearAndDeallocate(hkArra
 	}
 }
 
-// @f4 0x141df4290
+// @f4 0x141df4290  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -301,7 +301,7 @@ void hkArray_clearAndDeallocate_hclAntiPinchConstraintSet(PhysicsArrayStorage* a
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintSet
 
-// @f4 0x142b0a9e0
+// @f4 0x142b0a9e0  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:111
 extern unsigned char hclAntiPinchConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclAntiPinchConstraintSetClass[];
@@ -313,7 +313,7 @@ void init_hclAntiPinchConstraintSetClass()
     hkClass_ctor(hclAntiPinchConstraintSetClass, "hclAntiPinchConstraintSet", hclConstraintSetClass, 64, 0, 0, 0, 0, hclAntiPinchConstraintSetClass_Members, 5, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0aa50
+// @f4 0x142b0aa50  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:60
 extern unsigned char hclAntiPinchConstraintSet_PerParticleClass_Members[];
 extern unsigned char hclAntiPinchConstraintSetPerParticleClass[];
 
@@ -324,7 +324,7 @@ void init_hclAntiPinchConstraintSetPerParticleClass()
     hkClass_ctor(hclAntiPinchConstraintSetPerParticleClass, "hclAntiPinchConstraintSetPerParticle", 0, 4, 0, 0, 0, 0, hclAntiPinchConstraintSet_PerParticleClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0aac0
+// @f4 0x142b0aac0  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:153
 extern const char* hclAntiPinchConstraintSetTypeInfo;
 extern const char* hclAntiPinchConstraintSetTypeInfo_m_scopedName;
 extern void* hclAntiPinchConstraintSetTypeInfo_m_finishLoadedObjectFunction;

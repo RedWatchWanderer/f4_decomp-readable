@@ -7,7 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140b37b50
+// @f4 0x140b37b50  game/interface/menus/HUDTypes.cpp:56
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 
@@ -30,7 +30,7 @@ extern "C" Cls* nsHUDTypes_ObjectiveData_ctor_HUDNotificationEvent(Cls* self, vo
     return self;
 }
 
-// @f4 0x140b37eb0
+// @f4 0x140b37eb0  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -48,7 +48,7 @@ int HUDTypes_lambda_825a184f_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140b37ee0
+// @f4 0x140b37ee0  shared/tesforms/character/BGSBaseAlias.h:166
 // src: PDB 1.10.155  (BGSBaseAlias_vtbl)
 struct BGSBaseAlias
 {
@@ -71,7 +71,7 @@ __int64 HUDTypes_lambda_825a184f_helper_func_cdecl(BGSBaseAlias* apAlias)
     return 1;
 }
 
-// @f4 0x140b37f10
+// @f4 0x140b37f10  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -83,7 +83,7 @@ Obj* BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x142a843f0
+// @f4 0x142a843f0  game/interface/menus/HUDTypes.cpp:29
 namespace ns_init_strCompleteQuestSound {
 class BSFixedString;
 
@@ -100,7 +100,7 @@ void InitializeUIQuestCompleteFixedString()
 }
 }   // namespace ns_init_strCompleteQuestSound
 
-// @f4 0x142a84420
+// @f4 0x142a84420  game/interface/menus/HUDTypes.cpp:43
 namespace ns_init_strMUSQuestComplete_BoS {
 class BSFixedString;
 
@@ -117,7 +117,7 @@ void InitializeMUSQuestCompleteBrotherhoodFixedString()
 }
 }   // namespace ns_init_strMUSQuestComplete_BoS
 
-// @f4 0x142a84450
+// @f4 0x142a84450  game/interface/menus/HUDTypes.cpp:44
 namespace ns_init_strMUSQuestComplete_Inst {
 class BSFixedString;
 
@@ -134,7 +134,7 @@ void InitializeMUSQuestCompleteInstituteFixedString()
 }
 }   // namespace ns_init_strMUSQuestComplete_Inst
 
-// @f4 0x142a84480
+// @f4 0x142a84480  game/interface/menus/HUDTypes.cpp:46
 class BSFixedString;
 
 extern BSFixedString strMUSQuestComplete_MM;
@@ -149,7 +149,7 @@ void InitializeMUSQuestCompleteMinutemenFixedString()
     atexit_atonexit(atexit_strMUSQuestComplete_MM);
 }
 
-// @f4 0x142a844b0
+// @f4 0x142a844b0  game/interface/menus/HUDTypes.cpp:45
 namespace ns_init_strMUSQuestComplete_MQ {
 class BSFixedString;
 
@@ -166,7 +166,7 @@ void InitializeMUSQuestCompleteMainQuestFixedString()
 }
 }   // namespace ns_init_strMUSQuestComplete_MQ
 
-// @f4 0x142a844e0
+// @f4 0x142a844e0  game/interface/menus/HUDTypes.cpp:47
 namespace ns_init_strMUSQuestComplete_RR {
 class BSFixedString;
 
@@ -183,7 +183,7 @@ void InitializeMUSQuestCompleteRailroadFixedString()
 }
 }   // namespace ns_init_strMUSQuestComplete_RR
 
-// @f4 0x142a84510
+// @f4 0x142a84510  game/interface/menus/HUDTypes.cpp:37
 namespace ns_init_strMarkerSoundBoS {
 class BSFixedString;
 
@@ -200,7 +200,7 @@ void InitializeMUSDiscoveryBrotherhoodFixedString()
 }
 }   // namespace ns_init_strMarkerSoundBoS
 
-// @f4 0x142a84540
+// @f4 0x142a84540  game/interface/menus/HUDTypes.cpp:34
 class BSFixedString;
 
 extern BSFixedString strMarkerSoundCity;
@@ -215,7 +215,7 @@ void InitializeMUSDiscoveryCityFixedString()
     atexit_atonexit(atexit_strMarkerSoundCity);
 }
 
-// @f4 0x142a84570
+// @f4 0x142a84570  game/interface/menus/HUDTypes.cpp:35
 namespace ns_init_strMarkerSoundDungeon {
 class BSFixedString;
 
@@ -232,7 +232,7 @@ void InitializeMUSDiscoveryDungeonFixedString()
 }
 }   // namespace ns_init_strMarkerSoundDungeon
 
-// @f4 0x142a845a0
+// @f4 0x142a845a0  game/interface/menus/HUDTypes.cpp:41
 namespace ns_init_strMarkerSoundGeneric {
 class BSFixedString;
 
@@ -249,7 +249,7 @@ void InitializeMUSDiscoveryGenericFixedString()
 }
 }   // namespace ns_init_strMarkerSoundGeneric
 
-// @f4 0x142a845d0
+// @f4 0x142a845d0  game/interface/menus/HUDTypes.cpp:38
 namespace ns_init_strMarkerSoundInstitute {
 class BSFixedString;
 
@@ -266,7 +266,7 @@ void InitializeMUSDiscoveryInstituteFixedString()
 }
 }   // namespace ns_init_strMarkerSoundInstitute
 
-// @f4 0x142a84600
+// @f4 0x142a84600  game/interface/menus/HUDTypes.cpp:39
 class BSFixedString;
 
 extern BSFixedString strMarkerSoundMinutemen;
@@ -281,7 +281,7 @@ void InitializeMUSDiscoveryMinutemenFixedString()
     atexit_atonexit(atexit_strMarkerSoundMinutemen);
 }
 
-// @f4 0x142a84630
+// @f4 0x142a84630  game/interface/menus/HUDTypes.cpp:40
 namespace ns_init_strMarkerSoundRailroad {
 class BSFixedString;
 
@@ -298,7 +298,7 @@ void InitializeMUSDiscoveryRailroadFixedString()
 }
 }   // namespace ns_init_strMarkerSoundRailroad
 
-// @f4 0x142a84660
+// @f4 0x142a84660  game/interface/menus/HUDTypes.cpp:36
 namespace ns_init_strMarkerSoundSanctuary {
 class BSFixedString;
 
@@ -315,7 +315,7 @@ void InitializeMUSDiscoveryTownSanctuaryReturnFixedString()
 }
 }   // namespace ns_init_strMarkerSoundSanctuary
 
-// @f4 0x142a84690
+// @f4 0x142a84690  game/interface/menus/HUDTypes.cpp:33
 namespace ns_init_strMarkerSoundTown {
 class BSFixedString;
 
@@ -332,7 +332,7 @@ void InitializeMUSDiscoveryTownFixedString()
 }
 }   // namespace ns_init_strMarkerSoundTown
 
-// @f4 0x142a846c0
+// @f4 0x142a846c0  game/interface/menus/HUDTypes.cpp:28
 class BSFixedString;
 
 extern BSFixedString strNewQuestSound;
@@ -347,7 +347,7 @@ void InitializeUIQuestNewFixedString()
     atexit_atonexit(atexit_strNewQuestSound);
 }
 
-// @f4 0x142a846f0
+// @f4 0x142a846f0  game/interface/menus/HUDTypes.cpp:30
 namespace ns_init_strUpdateQuestSound {
 class BSFixedString;
 
@@ -364,7 +364,7 @@ void InitializeUIQuestUpdateFixedString()
 }
 }   // namespace ns_init_strUpdateQuestSound
 
-// @f4 0x142a84720
+// @f4 0x142a84720  game/interface/menus/HUDTypes.cpp:31
 namespace ns_init_strUpdateSkillSound {
 class BSFixedString;
 

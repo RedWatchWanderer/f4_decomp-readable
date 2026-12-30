@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "types/ScrapHeap.h"
 
-// @f4 0x142971b60
+// @f4 0x142971b60  gamebryo/corelibs/nimain/NiTCollection.cpp:18
 namespace ns_NiBSScrapAdapter_AllocateFromBSScrap {
 // Allocates a block of the given size (8-byte aligned) from the current thread's heap, after making sure the memory
 // manager is initialised; returns null when there is no heap.
@@ -34,7 +34,7 @@ void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t auiSize)
 }
 }   // namespace ns_NiBSScrapAdapter_AllocateFromBSScrap
 
-// @f4 0x142971bc0
+// @f4 0x142971bc0  gamebryo/corelibs/nimain/NiTCollection.cpp:28
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 

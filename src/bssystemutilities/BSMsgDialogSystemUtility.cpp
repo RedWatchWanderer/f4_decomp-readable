@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 
-// @f4 0x14292d7e0
+// @f4 0x14292d7e0  bssystemutilities/BSMsgDialogSystemUtility.cpp:25
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -20,7 +20,7 @@ void BSMsgDialogSystemUtility_dtor(void* self)
     *(void**)self = BSMsgDialogSystemUtility_vftable;
 }
 
-// @f4 0x14292d800
+// @f4 0x14292d800  bssystemutilities/BSMsgDialogSystemUtility.cpp:18
 namespace ns_BSMsgDialogSystemUtility_ctor {
 struct BSMsgDialogSystemUtility
 {
@@ -72,28 +72,28 @@ void* BSMsgDialogSystemUtility::BSMsgDialogSystemUtility_scalar_deleting_dtor(un
 }
 }   // namespace ns_BSMsgDialogSystemUtility_scalar_deleting_dtor
 
-// @f4 0x14292d870
+// @f4 0x14292d870  bssystemutilities/BSMsgDialogSystemUtility.h:51
 class BSMsgDialogSystemUtility;
 
 void BSMsgDialogSystemUtility_DisplayMessage(BSMsgDialogSystemUtility*)
 {
 }
 
-// @f4 0x14292d880
+// @f4 0x14292d880  bssystemutilities/BSMsgDialogSystemUtility.h:80
 class BSMsgDialogSystemUtility;
 
 void BSMsgDialogSystemUtility_IncrementProgressBar(BSMsgDialogSystemUtility*)
 {
 }
 
-// @f4 0x14292d890
+// @f4 0x14292d890  bssystemutilities/BSMsgDialogSystemUtility.h:76
 class BSMsgDialogSystemUtility;
 
 void BSMsgDialogSystemUtility_ResetProgressBar(BSMsgDialogSystemUtility*)
 {
 }
 
-// @f4 0x14292d8a0
+// @f4 0x14292d8a0  bssystemutilities/BSMsgDialogSystemUtility.h:48
 class BSMsgDialogSystemUtility;
 
 int BSMsgDialogSystemUtility_RunDialog(const BSMsgDialogSystemUtility*)
@@ -101,7 +101,7 @@ int BSMsgDialogSystemUtility_RunDialog(const BSMsgDialogSystemUtility*)
     return 0;
 }
 
-// @f4 0x14292d8b0
+// @f4 0x14292d8b0  bssystemutilities/BSMsgDialogSystemUtility.h:72
 class BSMsgDialogSystemUtility;
 
 void BSMsgDialogSystemUtility_SetProgressBarText(BSMsgDialogSystemUtility*)

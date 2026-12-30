@@ -15,7 +15,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x140823860
+// @f4 0x140823860  shared/camera/CameraCaster.cpp:356
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -967,7 +967,7 @@ const hknpShapeQueryInfo& t4 = t3;
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140827b60
+// @f4 0x140827b60  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster {
 // The flipped shape cast for compressed mesh shapes: the unit's shapeCastFlipped template for castShapeFunc over
 // hknpCompressedMeshShape (src: PC_PDB_2019 0x14022fcb0). It sits in an anonymous namespace, so it keeps its FUN_ name.
@@ -1129,7 +1129,7 @@ void hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster(hk
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster
 
-// @f4 0x140827d80
+// @f4 0x140827d80  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1320,7 +1320,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpDynamicCompoundShape> >(hknpCo
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster
 
-// @f4 0x140827fa0
+// @f4 0x140827fa0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1511,7 +1511,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpExternMeshShape> >(hknpCollisi
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster
 
-// @f4 0x1408281c0
+// @f4 0x1408281c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1702,7 +1702,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpHeightFieldShape> >(hknpCollis
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster
 
-// @f4 0x1408283e0
+// @f4 0x1408283e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1893,7 +1893,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster
 
-// @f4 0x14082c130
+// @f4 0x14082c130  bshavok/bhkCharacterController.h:649
 // src: PC_PDB_2019 0x14082c130
 
 

@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b90bc0
+// @f4 0x141b90bc0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1176
 namespace ns_NiMatrix3_SlowToEulerAngleXYZ {
 class NiPoint4
 {
@@ -62,7 +62,7 @@ bool NiMatrix3::SlowToEulerAngleXYZ(NiPoint3& aOutAngle) const
 }
 }   // namespace ns_NiMatrix3_SlowToEulerAngleXYZ
 
-// @f4 0x141b90da0
+// @f4 0x141b90da0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1023
 namespace ns_NiMatrix3_FromEulerAnglesXYZ {
 class NiMatrix3
 {
@@ -128,7 +128,7 @@ void NiMatrix3::FromEulerAnglesXYZ(float x, float y, float fZAngle)
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesXYZ
 
-// @f4 0x141b91340
+// @f4 0x141b91340  gamebryo/corelibs/nimain/NiMatrix3.cpp:1057
 namespace ns_NiMatrix3_FromEulerAnglesYXZ {
 class NiMatrix3
 {
@@ -194,7 +194,7 @@ void NiMatrix3::FromEulerAnglesYXZ(float y, float x, float fZAngle)
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYXZ
 
-// @f4 0x141b91600
+// @f4 0x141b91600  gamebryo/corelibs/nimain/NiMatrix3.cpp:1074
 namespace ns_NiMatrix3_FromEulerAnglesYZX {
 // Subset of DirectXMath (SSE path) used by the engine's NiMatrix3 Euler-angle setter.
 namespace DirectX
@@ -436,7 +436,7 @@ void NiMatrix3::FromEulerAnglesYZX(float fYAngle, float fZAngle, float fXAngle)
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYZX
 
-// @f4 0x141b91df0
+// @f4 0x141b91df0  gamebryo/corelibs/nimain/NiMatrix3.cpp:222
 namespace ns_NiMatrix3_TransposeTimes {
 struct PackedFloat4 {
     __m128 value;
@@ -512,7 +512,7 @@ PackedBasis* NiMatrix3_TransposeTimes(const PackedBasis* left, PackedBasis* resu
 }
 }   // namespace ns_NiMatrix3_TransposeTimes
 
-// @f4 0x141b92030
+// @f4 0x141b92030  gamebryo/corelibs/nimain/NiMatrix3.cpp:345
 namespace ns_NiMatrix3_TransformVertices {
 struct NiMatrix3 {
   __m128 rows[3];
@@ -534,7 +534,7 @@ void NiMatrix3_TransformVertices(const NiMatrix3 &rot, const NiPoint3 &trn,
 }
 }   // namespace ns_NiMatrix3_TransformVertices
 
-// @f4 0x141b923e0
+// @f4 0x141b923e0  gamebryo/corelibs/nimain/NiMatrix3.cpp:367
 namespace ns_NiMatrix3_TransformNormals_NiPoint3 {
 inline __m128 XMLoadFloat3_(const float* p)
 {
@@ -595,7 +595,7 @@ void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCoun
 }
 }   // namespace ns_NiMatrix3_TransformNormals_NiPoint3
 
-// @f4 0x141b92470
+// @f4 0x141b92470  gamebryo/corelibs/nimain/NiMatrix3.cpp:399
 #pragma push_macro("F4_NI_MATRIX_NORMAL_TRANSFORMS")
 #pragma push_macro("NDEBUG")
 namespace ns_NiMatrix3_TransformNormals_NiPoint3A {
@@ -642,7 +642,7 @@ void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCoun
 #pragma pop_macro("F4_NI_MATRIX_NORMAL_TRANSFORMS")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141b924c0
+// @f4 0x141b924c0  gamebryo/corelibs/nimain/NiMatrix3.cpp:432
 namespace ns_NiMatrix3_TransformVerticesAndNormals {
 inline __m128 XMLoadFloat3_(const float* p)
 {
@@ -707,7 +707,7 @@ void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& rot, const NiPoint3
 }
 }   // namespace ns_NiMatrix3_TransformVerticesAndNormals
 
-// @f4 0x141b92600
+// @f4 0x141b92600  gamebryo/corelibs/nimain/NiMatrix3.cpp:489
 // Rotates an array of 3-component vectors by the three rows of a matrix.
 void NiMatrix3_TransformNormals(const float* rows, unsigned int count, const float* src, float* dst);
 
@@ -717,7 +717,7 @@ void NiMatrix3_TransformVectors(const float* rows, unsigned short count, const f
     NiMatrix3_TransformNormals(rows, count, src, dst);
 }
 
-// @f4 0x141b92610
+// @f4 0x141b92610  gamebryo/corelibs/nimain/NiMatrix3.cpp:516
 namespace ns_NiMatrix3_EigenSolveSymmetric {
 // A row-major 3x4 transform matrix: src: layout inferred from the 48-byte copy in the disassembly.
 __declspec(align(16)) struct Matrix3x4 {
@@ -764,7 +764,7 @@ void NiMatrix3_EigenSolveSymmetric(const Matrix3x4* src, void* afEigenvalue, Mat
 }
 }   // namespace ns_NiMatrix3_EigenSolveSymmetric
 
-// @f4 0x141b926f0
+// @f4 0x141b926f0  gamebryo/corelibs/nimain/NiMatrix3.cpp:952
 namespace ns_NiMatrix3_ToEulerAnglesZXY {
 class NiPoint3
 {
@@ -825,7 +825,7 @@ bool NiMatrix3::ToEulerAnglesZXY(float& rfZAngle, float& rfXAngle, float& rfYAng
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesZXY
 
-// @f4 0x141b92b00
+// @f4 0x141b92b00  gamebryo/corelibs/nimain/NiMatrix3.cpp:1129
 namespace ns_NiMatrix3_LoadBinary {
 // src: PC_PDB_2019 0x141b92b00
 
@@ -891,7 +891,7 @@ void NiMatrix3::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiMatrix3_LoadBinary
 
-// @f4 0x141b92bf0
+// @f4 0x141b92bf0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1145
 struct Cls {
     uint8_t unk00[0x3a0];
     void* unk3a0;
@@ -912,7 +912,7 @@ extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
     }
 }
 
-// @f4 0x141b92c90
+// @f4 0x141b92c90  gamebryo/corelibs/nimain/NiMatrix3.cpp:1156
 // NiPoint4 and NiMatrix3 (Gamebryo/CoreLibs/NiMain): PC_PDB_2019 layouts. NiMatrix3 is 48 bytes: three rows of four
 // floats (the fourth row of the 4x4 used below is the identity). Neither is a shared header yet.
 class NiPoint4
@@ -940,7 +940,7 @@ float NiMatrix3::Determinant()
         XMMATRIX(_mm_load_ps(&m_pEntry[0].x), _mm_load_ps(&m_pEntry[1].x), _mm_load_ps(&m_pEntry[2].x), g_XMIdentityR3.v)));
 }
 
-// @f4 0x141b93590
+// @f4 0x141b93590  gamebryo/corelibs/nimain/NiMatrix3.cpp:954
 extern "C" void NiPoint3_IsOk(float* out);
 
 struct NiMatrix3_lambda_a1d1594f_operator_call_Struct {

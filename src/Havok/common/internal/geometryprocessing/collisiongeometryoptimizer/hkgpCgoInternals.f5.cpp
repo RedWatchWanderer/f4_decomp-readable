@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/hkgpJobQueue.h"
 
-// @f4 0x1419ef4b0
+// @f4 0x1419ef4b0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:152
 namespace ns_hkgpCgoInternal_ICollapse_bind {
 namespace hkgpIndexedMeshDefinitions
 {
@@ -257,7 +257,7 @@ hkgpCgoInternal::EdgeInfo* hkgpCgoInternal::getEdgeInfo(hkgpIndexedMeshDefinitio
 }
 }   // namespace ns_hkgpCgoInternal_ICollapse_bind
 
-// @f4 0x1419ef660
+// @f4 0x1419ef660  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:102
 namespace ns_hkgpCgoInternal_ICollapse_validTriangleSet {
 namespace hkgpIndexedMeshDefinitions
 {
@@ -427,7 +427,7 @@ hkgpCgoInternal::EdgeInfo* hkgpCgoInternal::getEdgeInfo(hkgpIndexedMeshDefinitio
 }
 }   // namespace ns_hkgpCgoInternal_ICollapse_validTriangleSet
 
-// @f4 0x1419ef790
+// @f4 0x1419ef790  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:114
 namespace ns_hkgpCgoInternal_ICollapse_removeTriangle {
 class hkgpTopology {
 public:
@@ -561,7 +561,7 @@ void hkgpCgoInternal::ICollapse::removeTriangle(Triangle *triangle) {
 }
 }   // namespace ns_hkgpCgoInternal_ICollapse_removeTriangle
 
-// @f4 0x1419f1750
+// @f4 0x1419f1750  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:556
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

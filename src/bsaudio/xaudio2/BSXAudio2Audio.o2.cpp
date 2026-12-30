@@ -12,7 +12,7 @@
 #include <xapo.h>
 #include "types/ScrapHeap.h"
 
-// @f4 0x141af2ea0
+// @f4 0x141af2ea0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Add {
 struct IXAudio2Voice;
 
@@ -51,7 +51,7 @@ uint32_t ScrapArray::Add(const XAUDIO2_SEND_DESCRIPTOR& aValue)
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Add
 
-// @f4 0x141af2f10
+// @f4 0x141af2f10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -99,7 +99,7 @@ uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Ad
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add
 
-// @f4 0x141af2fb0
+// @f4 0x141af2fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_AddUninitialized {
 struct XAUDIO2_SEND_DESCRIPTOR;  // XAUDIO2_SEND_DESCRIPTOR
 class ScrapHeap;
@@ -118,7 +118,7 @@ uint32_t XAUDIO2_SEND_DESCRIPTORArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141af2ff0
+// @f4 0x141af2ff0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -145,7 +145,7 @@ uint32_t Array::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_AddUninit
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_AddUninitialized
 
-// @f4 0x141af4720
+// @f4 0x141af4720  bscore/BSTArray.inl:451
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize {
 struct ScrapArray_141af4720 : public BSScrapArrayAllocator, public BSTArrayBase
 {

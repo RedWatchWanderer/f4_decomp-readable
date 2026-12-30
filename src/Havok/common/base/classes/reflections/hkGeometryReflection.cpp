@@ -6,12 +6,12 @@
 #include "shared/Geometry.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de5d70
+// @f4 0x141de5d70  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:84
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkGeometryTriangle() {
 }
 
-// @f4 0x141de5d80
+// @f4 0x141de5d80  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:133
 void hkGeometry_ctor(void* object);
 
 void finishLoadedObjecthkGeometry(void* object)
@@ -20,7 +20,7 @@ void finishLoadedObjecthkGeometry(void* object)
         hkGeometry_ctor(object);
 }
 
-// @f4 0x141de5da0
+// @f4 0x141de5da0  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:139
 namespace ns_cleanupLoadedObjecthkGeometry {
 struct hkGeometry;
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkGeometry(hkGeometry* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkGeometry
 
-// @f4 0x141de5db0
+// @f4 0x141de5db0  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:143
 namespace ns_getVtablehkGeometry {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
@@ -55,7 +55,7 @@ void* getVtablehkGeometry()
 }
 }   // namespace ns_getVtablehkGeometry
 
-// @f4 0x142afe580
+// @f4 0x142afe580  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:123
 extern const char hkGeometryClass_Members[];
 extern unsigned char hkGeometryEnums[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -68,7 +68,7 @@ void init_hkGeometryClass()
     hkClass_ctor(hkGeometryClass, "hkGeometry", hkReferencedObjectClass_2, 48, 0, 0, hkGeometryEnums, 1, hkGeometryClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142afe5f0
+// @f4 0x142afe5f0  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:74
 extern unsigned char hkGeometry_TriangleClass_Members[];
 extern unsigned char hkGeometryTriangleClass[];
 
@@ -79,7 +79,7 @@ void init_hkGeometryTriangleClass()
     hkClass_ctor(hkGeometryTriangleClass, "hkGeometryTriangle", 0, 16, 0, 0, 0, 0, hkGeometry_TriangleClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe650
+// @f4 0x142afe650  Havok/common/base/classes/reflections/hkGeometryReflection.cpp:165
 namespace ns_init_hkGeometryTypeInfo {
 struct TypeInfo
 {

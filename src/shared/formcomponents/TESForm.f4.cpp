@@ -19,7 +19,7 @@
 #include "types/TESValueForm.h"
 #include "types/TESWeightForm.h"
 
-// @f4 0x140151e30
+// @f4 0x140151e30  shared/formcomponents/TESForm.cpp:526
 namespace ns_TESForm_ctor {
 
 // The engine's CRC-32.  src: PC_PDB_2019 (namespace name)
@@ -197,7 +197,7 @@ TESForm::TESForm() : SourceFiles(0)
 }
 }   // namespace ns_TESForm_ctor
 
-// @f4 0x140152150
+// @f4 0x140152150  shared/formcomponents/TESForm.cpp:725
 namespace ns_TESForm_InitializeDataAllComponents {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -262,7 +262,7 @@ void TESForm::InitializeDataAllComponents(void)
 }
 }   // namespace ns_TESForm_InitializeDataAllComponents
 
-// @f4 0x1401523a0
+// @f4 0x1401523a0  shared/formcomponents/TESForm.cpp:4359
 namespace ns_TESForm_LoadData {
 class TESFile
 {
@@ -347,7 +347,7 @@ void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
 }
 }   // namespace ns_TESForm_LoadData
 
-// @f4 0x140153090
+// @f4 0x140153090  shared/formcomponents/TESForm.cpp:7747
 namespace ns_TESForm_IsUnloadedFormID {
 struct BSReadWriteLock
 {
@@ -416,7 +416,7 @@ bool TESForm_IsUnloadedFormID(uint32_t aID)
 }
 }   // namespace ns_TESForm_IsUnloadedFormID
 
-// @f4 0x140154550
+// @f4 0x140154550  shared/formcomponents/TESForm.cpp:2298
 // src: PC_PDB_2019 0x140154550
 // Shared/FormComponents/TESForm.cpp
 
@@ -463,7 +463,7 @@ void TESForm::CopyComponent(BaseFormComponent* apCopyFC)
     }
 }
 
-// @f4 0x140154800
+// @f4 0x140154800  shared/formcomponents/TESForm.cpp:3949
 namespace ns_TESForm_SetFormID {
 class TESForm;
 
@@ -576,7 +576,7 @@ void TESForm::SetFormID(unsigned aiID, bool abUpdateFile) {
 }
 }   // namespace ns_TESForm_SetFormID
 
-// @f4 0x140155000
+// @f4 0x140155000  shared/formcomponents/TESForm.cpp:6569
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSTypedFormValuePair_SetFormValue {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -671,7 +671,7 @@ void SetFormValue(PairArray*& arpPairs, const TESForm* apForm, unsigned int auiV
 }   // namespace ns_BGSTypedFormValuePair_SetFormValue
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140155140
+// @f4 0x140155140  shared/formcomponents/TESForm.cpp:6592
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSTypedFormValuePair_SetFormValueFloat {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -767,7 +767,7 @@ void BGSTypedFormValuePair::SetFormValueFloat(PairArray*& arpPairs, const TESFor
 }   // namespace ns_BGSTypedFormValuePair_SetFormValueFloat
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401560c0
+// @f4 0x1401560c0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_TESForm {
 struct Elem { void* ptr; uint64_t pad; };
 struct Ctx {
@@ -830,7 +830,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_TESForm
 
-// @f4 0x1429abf20
+// @f4 0x1429abf20  shared/formcomponents/TESForm.cpp:2013
 namespace ns_init_bBackgroundLoadVMData {
 // src: PC_PDB_2019 0x1429abf20: bBackgroundLoadVMData. One definition, two functions: its dynamic initializer 0x1429abf20 and its atexit
 // destructor 0x142b57cd0.

@@ -1,7 +1,7 @@
 // Functions of bscompanion/BSByteBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b0a7d0
+// @f4 0x141b0a7d0  bscompanion/BSByteBuffer.cpp:104
 // src: PC_PDB_2019 0x141b0a7d0
 //
 // Grows the buffer so that one more write of aRequiredSize bytes fits: either by

@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "shared/hkCachedHashMap.h"
 
-// @f4 0x14175b7b0
+// @f4 0x14175b7b0  Havok/common/base/object/hkSingleton.cpp:54
 namespace ns_hkSingletonInitNode_findByName {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -38,7 +38,7 @@ hkSingletonInitNode* hkSingletonInitNode::findByName(char const * targetName)
 }
 }   // namespace ns_hkSingletonInitNode_findByName
 
-// @f4 0x14175b800
+// @f4 0x14175b800  Havok/common/base/container/stringmap/hkstringmap.h:48
 // src: PC_PDB_2019 0x14175b800
 // hkStringMap<hkSingletonInitNode const*, hkContainerHeapAllocator>::hkStringMap
 // Starts the map empty.

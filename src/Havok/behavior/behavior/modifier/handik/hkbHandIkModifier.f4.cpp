@@ -10,7 +10,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141ee1cc0
+// @f4 0x141ee1cc0  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.cpp:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbHandIkModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -281,7 +281,7 @@ hkbHandIkModifier::hkbHandIkModifier(const hkbHandIkModifier& mod) : hkbModifier
 }   // namespace ns_hkbHandIkModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ee41a0
+// @f4 0x141ee41a0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbHandIkModifier_InternalHandData {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -336,7 +336,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbHandIkModifier_InternalHandData
 
-// @f4 0x141ee4420
+// @f4 0x141ee4420  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkModifier_InternalHandData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141ee4420
 class hkContainerHeapAllocator
@@ -477,7 +477,7 @@ hkbHandIkModifier::~hkbHandIkModifier() {
 }
 }   // namespace ns_hkbHandIkModifier_dtor
 
-// @f4 0x141ee4c20
+// @f4 0x141ee4c20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -569,7 +569,7 @@ public:
 template void hkArrayBase<hkbHandIkModifier::InternalHandData>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clearAndDeallocate
 
-// @f4 0x141ee4f50
+// @f4 0x141ee4f50  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -661,7 +661,7 @@ public:
 template void hkArrayBase<hkbHandIkModifier::InternalHandData>::clear();
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_clear
 
-// @f4 0x141ee50b0
+// @f4 0x141ee50b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_InternalHandData {
 // src: PC_PDB_2019 0x141ee50b0
 class hkContainerHeapAllocator
@@ -730,7 +730,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_InternalHandData
 
-// @f4 0x141ee5270
+// @f4 0x141ee5270  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copyFromArray {
 class hkMemoryAllocator {};
 

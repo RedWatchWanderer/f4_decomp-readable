@@ -37,7 +37,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 
-// @f4 0x141188770
+// @f4 0x141188770  game/ai/combat/CombatBehaviorRangedBow.cpp:88
 namespace ns_CombatBehaviorContextBow_DrawBow {
 class HandleManager;
 
@@ -389,7 +389,7 @@ bool CombatBehaviorContextBow::DrawBow()
 }
 }   // namespace ns_CombatBehaviorContextBow_DrawBow
 
-// @f4 0x141188c90
+// @f4 0x141188c90  game/ai/combat/CombatBehaviorRangedBow.cpp:180
 namespace ns_CombatBehaviorBowAttack_Enter {
 class CombatBehaviorThread;
 class CombatBehaviorController;
@@ -778,7 +778,7 @@ CombatBehaviorContextBow::~CombatBehaviorContextBow()
 }
 }   // namespace ns_CombatBehaviorContextBow_dtor
 
-// @f4 0x14118a540
+// @f4 0x14118a540  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -915,7 +915,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Enter(Combat
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Enter
 
-// @f4 0x14118aab0
+// @f4 0x14118aab0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_LoadGame {
 
 

@@ -10,7 +10,7 @@
 #include "NiTransform.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BShkbUtils[16*4]; }
 
-// @f4 0x141704940
+// @f4 0x141704940  bsanimation/BShkbUtils.cpp:828
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BShkbUtils
 

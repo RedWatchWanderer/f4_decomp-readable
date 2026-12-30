@@ -22,7 +22,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "hkbContext.h"
 
-// @f4 0x14187a090
+// @f4 0x14187a090  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkbHandIkDriver {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -107,7 +107,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hkbHandIkDriver
 
-// @f4 0x14187a1c0
+// @f4 0x14187a1c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_hkbHandIkDriver (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -163,7 +163,7 @@ extern "C" __m128 hkMath_quadAsin_hkbHandIkDriver(const __m128* apIn)
     return _mm_xor_ps(vResult, vSign);
 }
 
-// @f4 0x14187a2c0
+// @f4 0x14187a2c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkbHandIkDriver {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -216,7 +216,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkbHandIkDriver
 
-// @f4 0x14187a3e0
+// @f4 0x14187a3e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkbHandIkDriver {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -309,7 +309,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hkbHandIkDriver
 
-// @f4 0x14187a520
+// @f4 0x14187a520  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_hkbHandIkDriver {
 // src: PC_PDB_2019 0x14187a520
 
@@ -368,7 +368,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_hkbHandIkDriver
 
-// @f4 0x14187a640
+// @f4 0x14187a640  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:64
 // src: PC_PDB_2019 0x14187a640
 struct Rec {
     void* volatile vptr;
@@ -393,7 +393,7 @@ Rec* hkbHandIkDriver_ctor(Rec* self)
     return self;
 }
 
-// @f4 0x14187b600
+// @f4 0x14187b600  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:365
 namespace ns_hkbHandIkDriver_reset {
 // src: PC_PDB_2019 0x14187b600
 class hkbHandIkDriver {
@@ -407,7 +407,7 @@ void hkbHandIkDriver::reset()
 }
 }   // namespace ns_hkbHandIkDriver_reset
 
-// @f4 0x14187b610
+// @f4 0x14187b610  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:370
 #pragma push_macro("s_alloc")
 namespace ns_hkbHandIkDriver_resetInternal {
 #define s_alloc hkContainerHeapAllocator_s_alloc
@@ -470,7 +470,7 @@ void hkbHandIkDriver::resetInternal(const hkbContext &context, const hkbHandIkDr
 }   // namespace ns_hkbHandIkDriver_resetInternal
 #pragma pop_macro("s_alloc")
 
-// @f4 0x14187b800
+// @f4 0x14187b800  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:400
 namespace ns_hkbHandIkDriver_doArmIKModelSpace {
 
 class hkaSkeleton;
@@ -622,7 +622,7 @@ void hkbHandIkDriver::doArmIKModelSpace(int handIndex, hkReal firstJointGain, hk
 }
 }   // namespace ns_hkbHandIkDriver_doArmIKModelSpace
 
-// @f4 0x14187bfd0
+// @f4 0x14187bfd0  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:476
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define g_vectorfConstants g_vectorfConstants_2
@@ -660,7 +660,7 @@ void hkbHandIkDriver::doArmIKWorldSpace(int handIndex, float firstJointGain, flo
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14187c630
+// @f4 0x14187c630  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.cpp:550
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -793,7 +793,7 @@ void hkbHandIkDriver::computeTargetFromHandle(const hkbContext &context, const h
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14187cb40
+// @f4 0x14187cb40  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbHandIkDriver_InternalHandData {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -842,7 +842,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbHandIkDriver_InternalHandData
 
-// @f4 0x14187cc30
+// @f4 0x14187cc30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkDriver_InternalHandData_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -993,7 +993,7 @@ void* hkbHandle_dtor(hkbHandle* apArg1)
 }
 }   // namespace ns_hkbHandle_dtor
 
-// @f4 0x14187ce80
+// @f4 0x14187ce80  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.h:53
 namespace ns_hkbHandIkDriver_InternalHandData_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1022,7 +1022,7 @@ void hkbHandIkDriver_InternalHandData_operator_delete(void* p)
 }
 }   // namespace ns_hkbHandIkDriver_InternalHandData_operator_delete
 
-// @f4 0x14187cec0
+// @f4 0x14187cec0  Havok/behavior/behavior/driver/handik/hkbHandIkDriver.h:32
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1037,7 +1037,7 @@ void hkbHandIkDriver_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14187cf10
+// @f4 0x14187cf10  Havok/behavior/behavior/utils/hkbHandle.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1052,7 +1052,7 @@ void hkbHandle_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14187cf60
+// @f4 0x14187cf60  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkReferencedObject_operator_assign_hkbHandIkDriver {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x14187cf60)
 
@@ -1110,7 +1110,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkReferencedObject_operator_assign_hkbHandIkDriver
 
-// @f4 0x14187d000
+// @f4 0x14187d000  Havok/behavior/behavior/utils/hkbHandle.inl:26
 namespace ns_hkbHandle_operator_assign {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1283,7 +1283,7 @@ void* call(Wrapper* w, uint32_t flags) {
 }
 }   // namespace ns_hkbHandle_scalar_deleting_dtor
 
-// @f4 0x14187d240
+// @f4 0x14187d240  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clearAndDeallocate {
 // src: PC_PDB_2019 0x0x
 class hkMemoryAllocator
@@ -1334,7 +1334,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkbHandIkDriver::InternalHandData>;
 }   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clearAndDeallocate
 
-// @f4 0x14187d2d0
+// @f4 0x14187d2d0  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -1362,7 +1362,7 @@ HashSlot* hkArrayBase_hkbHandIkDriver_InternalHandData_reserve(HashTable* table,
     return slot;
 }
 
-// @f4 0x14187d430
+// @f4 0x14187d430  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clear {
 
 namespace hkArrayUtil
@@ -1433,7 +1433,7 @@ namespace hkbHandIkDriver { struct InternalHandData
 template void hkArrayBase<hkbHandIkDriver::InternalHandData>::clear();
 }   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clear
 
-// @f4 0x14187d490
+// @f4 0x14187d490  Havok/behavior/behavior/utils/hkbHandle.inl:10
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -1463,7 +1463,7 @@ void hkbHandle::clear()
     m_animationBoneIndex = -1;
 }
 
-// @f4 0x14187d500
+// @f4 0x14187d500  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriver {
 // src: PC_PDB_2019 0x14187d500
 
@@ -1523,7 +1523,7 @@ void hkArray<T, Allocator>::clearAndDeallocate()
 template void hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriver
 
-// @f4 0x14187d5d0
+// @f4 0x14187d5d0  Havok/common/base/math/vector/hkVector4f.inl:902
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -1539,7 +1539,7 @@ hkResult& normalize3IfNotZeroResult(hkVector4f& vector, hkResult& result)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14187d660
+// @f4 0x14187d660  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbHandIkDriver {
 class hkbCharacter;
 class hkbHandle : public hkReferencedObject {

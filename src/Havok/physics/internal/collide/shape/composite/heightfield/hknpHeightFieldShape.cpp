@@ -26,7 +26,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "types/hknpCollisionQueryType.h"
 
-// @f4 0x1414e3ae0
+// @f4 0x1414e3ae0  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:341
 namespace ns_hknpHeightFieldShapeCinfo_ctor {
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -62,7 +62,7 @@ hknpHeightFieldShapeCinfo* hknpHeightFieldShapeCinfo_ctor(hknpHeightFieldShapeCi
 }
 }   // namespace ns_hknpHeightFieldShapeCinfo_ctor
 
-// @f4 0x1414e3b20
+// @f4 0x1414e3b20  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:354
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHeightFieldShape_ctor_hknpHeightFieldShapeCinfo {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -145,7 +145,7 @@ hknpHeightFieldShape::hknpHeightFieldShape(const hknpHeightFieldShapeCinfo& cinf
 }   // namespace ns_hknpHeightFieldShape_ctor_hknpHeightFieldShapeCinfo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414e3d50
+// @f4 0x1414e3d50  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:409
 namespace ns_hknpHeightFieldShape_buildMinMaxTree {
 extern const hkSimdFloat32 g_vectorfConstants_3_m128_f32_0;  // HK_QUADREAL_1
 
@@ -268,7 +268,7 @@ void hknpHeightFieldShape::buildMinMaxTree()
 }
 }   // namespace ns_hknpHeightFieldShape_buildMinMaxTree
 
-// @f4 0x1414e40d0
+// @f4 0x1414e40d0  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:756
 namespace ns_hknpHeightFieldShape_getCoarseMinMax {
 // src: PC_PDB_2019 (hknpMinMaxQuadTree; getMinMax kept copy 0x1414fb320, body as its verified source)
 // getMinMax is __forceinline as Havok's HK_FORCE_INLINE (src: reasoned: an inline Havok member with HK_RESTRICT
@@ -349,7 +349,7 @@ void hknpHeightFieldShape::getCoarseMinMax(int level, int x, int z, hkVector4f* 
 }
 }   // namespace ns_hknpHeightFieldShape_getCoarseMinMax
 
-// @f4 0x1414e41d0
+// @f4 0x1414e41d0  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:456
 namespace ns_hknpHeightFieldShape_calcAabb {
 // src: PC_PDB_2019 0x1414e41d0
 
@@ -406,7 +406,7 @@ void hknpHeightFieldShape::calcAabb( hkTransformf const& transform, hkAabb& aabb
 }
 }   // namespace ns_hknpHeightFieldShape_calcAabb
 
-// @f4 0x1414e4210
+// @f4 0x1414e4210  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:565
 namespace ns_hknpHeightFieldShape_getShapeKeys {
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -574,7 +574,7 @@ int hknpHeightFieldShape::getShapeKeys(hkUint32* shapeKeysOut, int capacity, hkU
 }
 }   // namespace ns_hknpHeightFieldShape_getShapeKeys
 
-// @f4 0x1414e4390
+// @f4 0x1414e4390  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:639
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHeightFieldShape_getLeafShapes {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -841,7 +841,7 @@ int hknpHeightFieldShape::getLeafShapes(const hkUint32* keys, int numKeys, hknpS
 }   // namespace ns_hknpHeightFieldShape_getLeafShapes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414e5ed0
+// @f4 0x1414e5ed0  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:965
 namespace ns_hknpHeightFieldShape_queryAabbImpl_hkArray {
 // Havok height-field shape: AABB overlap queries, with the integer AABB
 // conversion used by the height-field midphase.  Types and field names
@@ -1032,7 +1032,7 @@ void hknpHeightFieldShape_queryAabbImpl_hkArray(const hknpHeightFieldShape* heig
 }
 }   // namespace ns_hknpHeightFieldShape_queryAabbImpl_hkArray
 
-// @f4 0x1414e6090
+// @f4 0x1414e6090  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:1014
 namespace ns_hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector {
 // Havok height-field shape: AABB overlap queries, with the integer AABB
 // conversion used by the height-field midphase.  Types and field names
@@ -1223,7 +1223,7 @@ void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpHe
 }
 }   // namespace ns_hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector
 
-// @f4 0x1414e6ac0
+// @f4 0x1414e6ac0  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:310
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpHeightFieldShape_castShapeImpl {
@@ -1410,7 +1410,7 @@ void hknpHeightFieldShape::castShapeImpl(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1414e7050
+// @f4 0x1414e7050  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:754
 namespace ns_hknpHeightFieldShape_getClosestPointsImpl {
 extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
 
@@ -1535,7 +1535,7 @@ void hknpHeightFieldShape::getClosestPointsImpl(hknpCollisionQueryContext* query
 }
 }   // namespace ns_hknpHeightFieldShape_getClosestPointsImpl
 
-// @f4 0x1414e7410
+// @f4 0x1414e7410  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:775
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1601,7 +1601,7 @@ unsigned hknpHeightFieldShape::calcClosestDistanceSquaredLowerEstimate(
 }   // namespace ns_hknpHeightFieldShape_calcClosestDistanceSquaredLowerEstimate
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1414e7600
+// @f4 0x1414e7600  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:831
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1674,7 +1674,7 @@ unsigned hknpHeightFieldShape::calcClosestDistanceSquaredLowerEstimateWithScale(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1414e7880
+// @f4 0x1414e7880  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:136
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithRay {
 // src: rebuilt from the listing, PDB line map and PDB layouts (hknpheightfieldshapeutils.inl is not in the SDK tree); aabb.getCenter follows Havok 2014 SDK Common/Base/Types/Geometry/Aabb/hkAabb.inl:125-129; the inlined bundle ray/AABB test follows Havok 2014 SDK Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl:124-170
@@ -1812,7 +1812,7 @@ void descendQuadTreeWithRay(QuadTreeWalkerStackElement* stack, int* stackSize, c
 }   // namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithRay
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414e7d50
+// @f4 0x1414e7d50  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:42
 namespace ns_hknpHeightFieldShapeUtils_fillQueryResult {
 // Havok height-field shape query result assembly.
 // Types and field names from the 1.10.155 PDB.
@@ -1934,7 +1934,7 @@ void hknpHeightFieldShapeUtils_fillQueryResult(hknpCollisionResult* resultOut, i
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_fillQueryResult
 
-// @f4 0x1414e7e20
+// @f4 0x1414e7e20  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:65
 namespace ns_hknpHeightFieldShapeUtils_rayCastFindStartCell {
 namespace hknpHeightFieldShapeUtils
 {
@@ -1982,7 +1982,7 @@ void rayCastFindStartCell(RayCastStartCell& startOut, hkVector4fParameter from,
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_rayCastFindStartCell
 
-// @f4 0x1414e8050
+// @f4 0x1414e8050  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:87
 namespace ns_hknpHeightFieldShapeUtils_createRotationMasks {
 struct hkVector4f { __m128 m_quad; };
 struct hkVector4fComparison { __m128 m_mask; };
@@ -2022,7 +2022,7 @@ void createRotationMasks(const hkcdRay& ray, int& rotOffsetOut, hkVector4fCompar
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_createRotationMasks
 
-// @f4 0x1414e8170
+// @f4 0x1414e8170  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:479
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHeightFieldShapeUtils_rayTriangleQuadCheckHelper {
 // src: rebuilt from the listing, PDB line map and PDB layouts (hknpheightfieldshapeutils.inl is not in the SDK tree); the inlined ray/AABB test follows Havok 2014 SDK Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl:14-32 and :59-75
@@ -2105,7 +2105,7 @@ void rayTriangleQuadCheckHelper(const hkcdRay& ray, hkAabb& aabb, const hkVector
 }   // namespace ns_hknpHeightFieldShapeUtils_rayTriangleQuadCheckHelper
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414e83e0
+// @f4 0x1414e83e0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:585
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHeightFieldShapeUtils_evalQuadTriangles {
 // src: rebuilt from the listing and PDB facts (hknpheightfieldshapeutils.inl is not in the SDK tree); the quad-triangle branch logic follows Havok 2013 SDK Physics2012/Collide/Shape/HeightField/SampledHeightField/hkpSampledHeightFieldShape.inl:166-99
@@ -2160,7 +2160,7 @@ hkVector4f evalQuadTriangles(const hkVector4f& fracPos, const hkVector4f& samp, 
 }   // namespace ns_hknpHeightFieldShapeUtils_evalQuadTriangles
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414e9aa0
+// @f4 0x1414e9aa0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpHeightFieldShape {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2551,7 +2551,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpHeightFieldShape
 
-// @f4 0x1414ea500
+// @f4 0x1414ea500  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -2649,7 +2649,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* queryC
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape
 
-// @f4 0x1414ea740
+// @f4 0x1414ea740  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape {
 // sets the first transform to the one from the query space into the instance space (not bound yet)
 extern void hkTransformf_setMul(hkTransformf* self, const hkTransformf& a, const hkTransformf& b);
@@ -2847,7 +2847,7 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape
 
-// @f4 0x1414eaa80
+// @f4 0x1414eaa80  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -2859,7 +2859,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpHeightFieldShape(void* object,
         hknpClosestPointFuncs_compoundVsShape_hknpHeightFieldShape(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x1414f69a0
+// @f4 0x1414f69a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape {
 // src: PC_PDB_2019 0x1414f69a0
 
@@ -3025,7 +3025,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHeightFieldShape
 
-// @f4 0x1414f88c0
+// @f4 0x1414f88c0  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:88
 namespace ns_QuadTreeWalker_0_1_ctor {
 class hknpHeightFieldShape {
 public:
@@ -3140,7 +3140,7 @@ hknpHeightFieldShape* hknpHeightFieldShape_scalar_deleting_dtor(hknpHeightFieldS
 }
 }   // namespace ns_hknpHeightFieldShape_scalar_deleting_dtor
 
-// @f4 0x1414f8f20
+// @f4 0x1414f8f20  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkGeometry_Triangle_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -3172,7 +3172,7 @@ hkVector4f& hkArrayBase_hkGeometry_Triangle_expandOne(hkArrayBase* array, hkMemo
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_expandOne
 
-// @f4 0x1414f8f70
+// @f4 0x1414f8f70  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkVector4f_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -3204,7 +3204,7 @@ hkVector4f& hkArrayBase_hkVector4f_expandOne(hkArrayBase* array, hkMemoryAllocat
 }
 }   // namespace ns_hkArrayBase_hkVector4f_expandOne
 
-// @f4 0x1414f8fc0
+// @f4 0x1414f8fc0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_unsigned_int_pushBack {
 
 class hkArrayUtil
@@ -3250,7 +3250,7 @@ public:
 template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator& alloc, unsigned int const& t);
 }   // namespace ns_hkArrayBase_unsigned_int_pushBack
 
-// @f4 0x1414f9010
+// @f4 0x1414f9010  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:49
 namespace ns_hknpTriangleShape_setVertices_hknpHeightFieldShape {
 class hkcdVertex : public hkVector4f {};
 
@@ -3325,7 +3325,7 @@ void hknpTriangleShape::_setVertices(hkVector4f const& a, hkVector4f const& b, h
 }
 }   // namespace ns_hknpTriangleShape_setVertices_hknpHeightFieldShape
 
-// @f4 0x1414f9170
+// @f4 0x1414f9170  Havok/physics/physics/collide/query/hknpCollisionResult.inl:346
 namespace ns_hknpAabbQueryUtil_addHit_hkArray_hkContainerHeapAllocator {
 class hknpBody;
 struct IntArray {
@@ -3348,7 +3348,7 @@ void hknpAabbQueryUtil_addHit_hknpHeightFieldShape(const hknpBody* queryBody, co
 }
 }   // namespace ns_hknpAabbQueryUtil_addHit_hkArray_hkContainerHeapAllocator
 
-// @f4 0x1414f91c0
+// @f4 0x1414f91c0  Havok/physics/physics/collide/query/hknpCollisionResult.inl:381
 namespace ns_hknpAabbQueryUtil_addHit_hknpCollisionQueryCollector {
 // src: Havok handle types and collision layout
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId>
@@ -3496,7 +3496,7 @@ void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody,
 }
 }   // namespace ns_hknpAabbQueryUtil_addHit_hknpCollisionQueryCollector
 
-// @f4 0x1414f9270
+// @f4 0x1414f9270  Havok/physics/physics/collide/query/hknpCollisionResult.inl:331
 namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hkArray {
 class hknpBody;
 struct IntArray;
@@ -3520,7 +3520,7 @@ void hknpAabbQueryUtil_addHit_hknpQueryFilterData(const hknpBody* queryBody, voi
 }
 }   // namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hkArray
 
-// @f4 0x1414f92c0
+// @f4 0x1414f92c0  Havok/physics/physics/collide/query/hknpCollisionResult.inl:361
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hknpCollisionQueryCollector {
@@ -4091,7 +4091,7 @@ void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody, const hknpQ
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414f93b0
+// @f4 0x1414f93b0  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.inl:114
 namespace ns_hknpMinMaxQuadTree_buildTree {
 struct hknpMinMaxQuadTree;
 
@@ -4123,7 +4123,7 @@ void hknpMinMaxQuadTree::buildTree(float* newMinOut, float* newMaxOut)
 }
 }   // namespace ns_hknpMinMaxQuadTree_buildTree
 
-// @f4 0x1414fa250
+// @f4 0x1414fa250  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:104
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_QuadTreeWalker_0_1_calcNextMinMax {
 // src: PC_PDB_2019 0x1414fa250
@@ -4232,7 +4232,7 @@ void QuadTreeWalker<0, 1>::calcNextMinMax(int rotOffset, hkVector4f* __restrict 
 }   // namespace ns_QuadTreeWalker_0_1_calcNextMinMax
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414fa4b0
+// @f4 0x1414fa4b0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:544
 namespace ns_hknpHeightFieldShapeUtils_QuadCollector_collect4Heights {
 class hknpHeightFieldShape
 {
@@ -4344,7 +4344,7 @@ void hknpHeightFieldShapeUtils::QuadCollector<hknpHeightFieldShape, hknpHeightFi
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_QuadCollector_collect4Heights
 
-// @f4 0x1414fa890
+// @f4 0x1414fa890  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:134
 namespace ns_QuadTreeWalker_0_1_evalTop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -4542,7 +4542,7 @@ ENodeEval QuadTreeWalker<0, 1>::evalTop()
 }
 }   // namespace ns_QuadTreeWalker_0_1_evalTop
 
-// @f4 0x1414faa30
+// @f4 0x1414faa30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandOne {
 class hkGeometry
 {
@@ -4593,7 +4593,7 @@ hkGeometry::Triangle& hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::e
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1414faa80
+// @f4 0x1414faa80  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandOne {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -4638,7 +4638,7 @@ hkVector4f& hkArray<hkVector4f, hkContainerHeapAllocator>::expandOne()
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1414faad0
+// @f4 0x1414faad0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:634
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_HeightCacheT {
 // Havok's HK_FORCE_INLINE is __forceinline on MSVC (hkBaseDefs.h 1.10.155-era Havok).
@@ -4764,7 +4764,7 @@ void TriangleEvaluator<hknpHeightFieldShape, HeightCacheT<3> >::gatherHeightsAnd
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_HeightCacheT
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414fac00
+// @f4 0x1414fac00  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:634
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -4775,7 +4775,7 @@ void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT
 
-// @f4 0x1414fac40
+// @f4 0x1414fac40  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:656
 namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_get {
 struct __declspec(align(16)) hkVector4f
 {
@@ -4813,7 +4813,7 @@ bool hknpHeightFieldShapeUtils_HeightCacheT_3_get(HeightCache* apCache, int x, i
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_get
 
-// @f4 0x1414facd0
+// @f4 0x1414facd0  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.inl:415
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShapeUtil_getClosestPointsToTriangleWithScale {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -5045,7 +5045,7 @@ bool hknpConvexShapeUtil::getClosestPointsToTriangleWithScale(
 }   // namespace ns_hknpConvexShapeUtil_getClosestPointsToTriangleWithScale
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414fb320
+// @f4 0x1414fb320  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.inl:31
 namespace ns_hknpMinMaxQuadTree_getMinMax {
 extern __declspec(align(16)) const float hkIntVector_convertU32ToF32_two16[4];
 
@@ -5106,7 +5106,7 @@ void hknpMinMaxQuadTree::getMinMax(int level, int x, int z, hkVector4f* __restri
 }
 }   // namespace ns_hknpMinMaxQuadTree_getMinMax
 
-// @f4 0x1414fdb00
+// @f4 0x1414fdb00  Havok/geometry/internal/algorithms/intersect/hkcdintersectrayaabb.inl:119
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
@@ -5165,7 +5165,7 @@ int hkcdIntersectRayBundleAabb(const hkcdRay& ray, const hkAabb& aabb0, const hk
     return dNear0.lessEqual(dFar0).getMask();
 }
 
-// @f4 0x1414fdcf0
+// @f4 0x1414fdcf0  Havok/common/base/container/string/hkString.inl:317
 namespace ns_hkString_memSet16 {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/String/hkString.h and hkString.inl,
 // Common/Base/Math/Types/Sse/hkSseMathTypes.h
@@ -5193,7 +5193,7 @@ void hkString::memSet16(void* dst, const void* value, int numQuads)
 }
 }   // namespace ns_hkString_memSet16
 
-// @f4 0x1414fdda0
+// @f4 0x1414fdda0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator
 {
@@ -5271,7 +5271,7 @@ public:
 template void hkArray<unsigned int, hkContainerHeapAllocator>::pushBack(unsigned int const& e);
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1414fddf0
+// @f4 0x1414fddf0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:669
 namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_put {
 // Record one sample of a height field into the shape's lookup cache. The cache is indexed by the
 // low three bits of each grid coordinate, so samples that fall outside the cached window share a
@@ -5325,7 +5325,7 @@ extern "C" void hknpHeightFieldShapeUtils_HeightCacheT_3_put(hknpHeightFieldShap
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_put
 
-// @f4 0x1414fdf90
+// @f4 0x1414fdf90  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.inl:76
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMinMaxQuadTree_setMinMax {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

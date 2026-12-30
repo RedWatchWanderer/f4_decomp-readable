@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fcac40
+// @f4 0x141fcac40  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierUtils.cpp:15
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

@@ -1,7 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclActionReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b0a650
+// @f4 0x142b0a650  Havok/cloth/cloth/classes/reflections/hclActionReflection.cpp:53
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclActionClass[];
 

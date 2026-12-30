@@ -13,7 +13,7 @@
 #include "BaseFormComponent.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x14004ec50
+// @f4 0x14004ec50  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -27,7 +27,7 @@ bool BGSMod_Filter_lambda_3917b636_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x14004eca0
+// @f4 0x14004eca0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -45,7 +45,7 @@ bool BGSMod_Filter_lambda_4b841932_operator_call(void* context, ManagedObject* c
     return true;
 }
 
-// @f4 0x14004ecf0
+// @f4 0x14004ecf0  shared/formcomponents/BGSMod_Filter.cpp:38
 namespace ns_BGSMod_Filter_Data_CreateAndLoad {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -83,7 +83,7 @@ Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* apFile) {
 }
 }   // namespace ns_BGSMod_Filter_Data_CreateAndLoad
 
-// @f4 0x14004edf0
+// @f4 0x14004edf0  shared/formcomponents/BGSMod_Filter.cpp:1208
 // Runs the query over the scratch record.  src: reasoned name
 extern "C" int BGSMod_Filter_Compiler_2048_Run(void* aRecord, void* aObject);
 
@@ -107,7 +107,7 @@ int BGSMod_Filter_Compile(void* aObject)
     return 0;
 }
 
-// @f4 0x14004ee30
+// @f4 0x14004ee30  shared/formcomponents/BGSMod_Filter.cpp:1220
 extern "C" void BGSMod_Filter_Tester_Run(void* a);
 
 struct EE_S { uint64_t a; uint32_t b; uint32_t c; void* d; };
@@ -121,7 +121,7 @@ void BGSMod_Filter_Test(void* p)
     BGSMod_Filter_Tester_Run(&s);
 }
 
-// @f4 0x14004f010
+// @f4 0x14004f010  bscore/bststaticprimitivearray.h:45
 namespace ns_BSTStaticPrimitiveArray_char_Create {
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state
@@ -149,7 +149,7 @@ SizedBuffer* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 }
 }   // namespace ns_BSTStaticPrimitiveArray_char_Create
 
-// @f4 0x14004f1e0
+// @f4 0x14004f1e0  shared/formcomponents/BGSMod_Filter.cpp:792
 // An optional count together with the bound it is measured against. The count is held by
 // reference and may be absent, in which case there is nothing to measure.
 struct BoundedCount {
@@ -165,7 +165,7 @@ bool BGSMod_Filter_Reader_HasData(BoundedCount* self)
     return self->count != 0 ? self->bound < *self->count : false;
 }
 
-// @f4 0x14004f200
+// @f4 0x14004f200  shared/formcomponents/BGSMod_Filter.cpp:800
 struct Object
 {
 	void* pValue;
@@ -178,7 +178,7 @@ void BGSMod_Filter_Reader_Init(Object* apThis, void* apValue)
 	apThis->uiValue = 0;
 }
 
-// @f4 0x14004f210
+// @f4 0x14004f210  shared/formcomponents/BGSMod_Filter.cpp:78
 struct StackItem {
     __forceinline StackItem() : id(0xff), value(0) {}
 
@@ -200,7 +200,7 @@ StackItem ItemStack::BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop() {
     return count ? items[--count] : StackItem();
 }
 
-// @f4 0x14004f340
+// @f4 0x14004f340  shared/formcomponents/BGSMod_Filter.cpp:1199
 namespace ns_BGSMod_Filter_Tester_PopProperty {
 // addr: 0x14004f340
 // src: reasoned
@@ -242,7 +242,7 @@ uint32_t Tester::PopProperty()
 }
 }   // namespace ns_BGSMod_Filter_Tester_PopProperty
 
-// @f4 0x14004f380
+// @f4 0x14004f380  shared/formcomponents/BGSMod_Filter.cpp:837
 namespace ns_BGSMod_Filter_Reader_PopPropertyI {
 namespace BGSMod { namespace Filter {
 class Data {
@@ -289,7 +289,7 @@ unsigned int Reader::PopPropertyI()
 } }
 }   // namespace ns_BGSMod_Filter_Reader_PopPropertyI
 
-// @f4 0x14004f3c0
+// @f4 0x14004f3c0  shared/formcomponents/BGSMod_Filter.cpp:826
 namespace ns_BGSMod_Filter_Reader_PopString {
 namespace BGSMod { namespace Filter {
 class Data {
@@ -335,7 +335,7 @@ const char* Reader::PopString()
 } }
 }   // namespace ns_BGSMod_Filter_Reader_PopString
 
-// @f4 0x14004f400
+// @f4 0x14004f400  shared/formcomponents/BGSMod_Filter.cpp:302
 struct F4Buffer400 {
     char data[0x800];
     uint32_t pos;
@@ -348,7 +348,7 @@ void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t value) {
     }
 }
 
-// @f4 0x14004f420
+// @f4 0x14004f420  shared/formcomponents/BGSMod_Filter.cpp:376
 namespace ns_BGSMod_Filter_Compiler_2048_Push_int {
 struct F4Buffer420 {
     char data[0x800];
@@ -371,7 +371,7 @@ bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t aiValue) {
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_int
 
-// @f4 0x14004f480
+// @f4 0x14004f480  shared/formcomponents/BGSMod_Filter.cpp:350
 namespace ns_BGSMod_Filter_Compiler_2048_Push_float {
 // addr: 0x14004f480
 // src: reasoned from disassembly
@@ -395,7 +395,7 @@ bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_float
 
-// @f4 0x14004f4e0
+// @f4 0x14004f4e0  shared/formcomponents/BGSMod_Filter.cpp:312
 namespace ns_BGSMod_Filter_Compiler_2048_Push_char {
 struct MessageBuffer
 {
@@ -440,7 +440,7 @@ bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* ap
 }
 }   // namespace ns_BGSMod_Filter_Compiler_2048_Push_char
 
-// @f4 0x14004f590
+// @f4 0x14004f590  shared/formcomponents/BGSMod_Filter.cpp:261
 extern char str_d;
 extern char str_f;
 
@@ -481,7 +481,7 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int type, const char
     return ok;
 }
 
-// @f4 0x14004fc60
+// @f4 0x14004fc60  shared/formcomponents/BGSMod_Filter.cpp:1050
 namespace ns_BGSMod_Filter_Tester_Run {
 class TBO_InstanceData;
 template <class T> class BSTStaticPrimitiveArray {
@@ -668,7 +668,7 @@ bool Tester::Run() {
 } // namespace BGSMod
 }   // namespace ns_BGSMod_Filter_Tester_Run
 
-// @f4 0x1400501b0
+// @f4 0x1400501b0  shared/formcomponents/BGSMod_Filter.cpp:445
 // src: PC_PDB_2019 0x1400501b0
 
 const char* __fastcall BGSMod_Filter_Compiler_ScanAndType(

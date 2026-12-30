@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 #include "NiExtraData.h"
 
-// @f4 0x142843260
+// @f4 0x142843260  bsshader/BSPackedCombinedGeomDataExtra.cpp:40
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -167,7 +167,7 @@ BSPackedCombinedGeomDataExtra::~BSPackedCombinedGeomDataExtra() {
       });
 }
 
-// @f4 0x14284a1d0
+// @f4 0x14284a1d0  bsshader/BSFadeNode.h:335
 namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize {
 // Heap block of a BSTArray with aligned storage.  src: RTTI (class key)
 template <uint32_t Alignment>

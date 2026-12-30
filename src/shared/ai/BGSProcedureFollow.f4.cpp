@@ -24,7 +24,7 @@
 #include "types/TESPackage.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 
-// @f4 0x1406da600
+// @f4 0x1406da600  shared/ai/BGSProcedureFollow.cpp:193
 namespace ns_BGSProcedureFollow_InitExecState {
 
 template <uint32_t IndexBits = 21, uint32_t AgeBits = 5>
@@ -250,7 +250,7 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
 }
 }   // namespace ns_BGSProcedureFollow_InitExecState
 
-// @f4 0x1406da820
+// @f4 0x1406da820  shared/ai/BGSProcedureFollow.cpp:311
 namespace ns_BGSProcedureFollow_Process {
 class TESQuest;
 class IPackageData;
@@ -406,7 +406,7 @@ void BGSProcedureFollow::Process(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureFollow_Process
 
-// @f4 0x1406dac60
+// @f4 0x1406dac60  shared/ai/BGSProcedureFollow.cpp:393
 namespace ns_BGSProcedureFollowTo_InitExecState {
 class Actor;
 
@@ -605,7 +605,7 @@ void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedureFollowTo_InitExecState
 
-// @f4 0x1406deed0
+// @f4 0x1406deed0  shared/ai/BGSProcedureFollow.cpp:1888
 namespace ns_BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest {
 class PathingRequest
 {
@@ -715,7 +715,7 @@ void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollow
 }
 }   // namespace ns_BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest
 
-// @f4 0x1406e06e0
+// @f4 0x1406e06e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -775,7 +775,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create
 
-// @f4 0x1406e0780
+// @f4 0x1406e0780  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -833,19 +833,19 @@ IProcedure* BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Create() const
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create
 
-// @f4 0x142a5b170
+// @f4 0x142a5b170  shared/ai/BGSProcedureFollow.cpp:71
 namespace ns_init_bEndOfPathTracksTargetWhenTargetNotFollowingPathS {
 // src: PC_PDB_2019 0x142a5b170: bEndOfPathTracksTargetWhenTargetNotFollowingPathS. One definition, two functions: its dynamic initializer 0x142a5b170 and its atexit
 // destructor 0x142bba300.
 SettingT<INISettingCollection> bEndOfPathTracksTargetWhenTargetNotFollowingPathS("bEndOfPathTracksTargetWhenTargetNotFollowingPath:AI", false);
 }   // namespace ns_init_bEndOfPathTracksTargetWhenTargetNotFollowingPathS
 
-// @f4 0x142a5b1d0
+// @f4 0x142a5b1d0  shared/ai/BGSProcedureFollow.cpp:70
 // src: PC_PDB_2019 0x142a5b1d0: bUseTargetNotFollowingPathBehaviorS. One definition, two functions: its dynamic initializer 0x142a5b1d0 and its atexit
 // destructor 0x142bba340.
 SettingT<INISettingCollection> bUseTargetNotFollowingPathBehaviorS("bUseTargetNotFollowingPathBehavior:AI", true);
 
-// @f4 0x142a5bb00
+// @f4 0x142a5bb00  shared/ai/BGSProcedureFollow.cpp:81
 namespace ns_init_uFollowingCompanionFailsBeforeWarpAttempt {
 // src: PC_PDB_2019 0x142a5bb00: uFollowingCompanionFailsBeforeWarpAttempt. One definition, two functions: its dynamic initializer 0x142a5bb00 and its atexit
 // destructor 0x142bba600.

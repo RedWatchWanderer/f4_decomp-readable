@@ -5,7 +5,7 @@
 #include "BSScrapArray.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14065ed90
+// @f4 0x14065ed90  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -30,7 +30,7 @@ int CombatAIFormulas_Settings_lambda_b4f61d57_operator_call(FlagHolder14b5* self
     return true;
 }
 
-// @f4 0x14065edf0
+// @f4 0x14065edf0  bsmain/Setting.h:728
 // CombatAIFormulas_Settings_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)

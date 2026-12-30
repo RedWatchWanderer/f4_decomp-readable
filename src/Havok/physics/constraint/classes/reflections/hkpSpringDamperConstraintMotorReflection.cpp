@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de2880
+// @f4 0x141de2880  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:68
 namespace ns_finishLoadedObjecthkpSpringDamperConstraintMotor {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkpSpringDamperConstraintMotor(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkpSpringDamperConstraintMotor
 
-// @f4 0x141de28a0
+// @f4 0x141de28a0  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkpSpringDamperConstraintMotor {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkpSpringDamperConstraintMotor(hkpSpringDamperConstraint
 }
 }   // namespace ns_cleanupLoadedObjecthkpSpringDamperConstraintMotor
 
-// @f4 0x141de28b0
+// @f4 0x141de28b0  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:78
 extern unsigned char hkpSpringDamperConstraintMotor_vftable[];
 
 void* getVtablehkpSpringDamperConstraintMotor()
@@ -49,7 +49,7 @@ void* getVtablehkpSpringDamperConstraintMotor()
     return hkpSpringDamperConstraintMotor_vftable;
 }
 
-// @f4 0x141de28c0
+// @f4 0x141de28c0  Havok/physics/constraint/motor/springdamper/hkpSpringDamperConstraintMotor.h:36
 namespace ns_hkpSpringDamperConstraintMotor_ctor {
 struct hkpSpringDamperConstraintMotor;
 
@@ -85,7 +85,7 @@ void* hkpSpringDamperConstraintMotor_dtor(hkpSpringDamperConstraintMotor* apArg1
 }
 }   // namespace ns_hkpSpringDamperConstraintMotor_dtor
 
-// @f4 0x141de28e0
+// @f4 0x141de28e0  Havok/physics/constraint/motor/springdamper/hkpSpringDamperConstraintMotor.h:26
 class hkpSpringDamperConstraintMotor {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -96,7 +96,7 @@ void * hkpSpringDamperConstraintMotor::operator new(unsigned __int64, void * arg
     return arg1;
 }
 
-// @f4 0x141de28f0
+// @f4 0x141de28f0  Havok/physics/constraint/motor/springdamper/hkpSpringDamperConstraintMotor.h:26
 namespace ns_hkpSpringDamperConstraintMotor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -142,7 +142,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpSpringDamperConstraintMotor_scalar_deleting_dtor
 
-// @f4 0x142afbc70
+// @f4 0x142afbc70  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:58
 extern unsigned char hkpSpringDamperConstraintMotorClass_Members[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 extern unsigned char hkpSpringDamperConstraintMotorClass[];
@@ -154,7 +154,7 @@ void init_hkpSpringDamperConstraintMotorClass()
     hkClass_ctor(hkpSpringDamperConstraintMotorClass, "hkpSpringDamperConstraintMotor", hkpLimitedForceConstraintMotorClass, 40, 0, 0, 0, 0, hkpSpringDamperConstraintMotorClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afbce0
+// @f4 0x142afbce0  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:100
 namespace ns_init_hkpSpringDamperConstraintMotorTypeInfo {
 extern uint64_t hkpSpringDamperConstraintMotorTypeInfo_m_size;
 extern const char* hkpSpringDamperConstraintMotorTypeInfo;

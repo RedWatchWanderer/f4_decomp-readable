@@ -13,7 +13,7 @@
 #include "shared/PolymorphicObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1404ba100
+// @f4 0x1404ba100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMusicTrack_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -29,7 +29,7 @@ bool BGSMusicTrack_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSMusicTrack_lambda_3917b636_operator_call
 
-// @f4 0x1404ba150
+// @f4 0x1404ba150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMusicTrack_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -57,7 +57,7 @@ bool BGSMusicTrack_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSMusicTrack_lambda_4b841932_operator_call
 
-// @f4 0x1404ba1a0
+// @f4 0x1404ba1a0  shared/tesforms/gameplay/BGSMusicTrack.cpp:45
 namespace ns_BGSMusicTrack_TestCanPlay {
 // Tells whether the music track may play: true without conditions; else its conditions evaluated on the player,
 // false when there is no player.
@@ -103,7 +103,7 @@ bool BGSMusicTrack::TestCanPlay()
 }
 }   // namespace ns_BGSMusicTrack_TestCanPlay
 
-// @f4 0x1404ba1d0
+// @f4 0x1404ba1d0  shared/tesforms/gameplay/BGSMusicTrack.cpp:33
 struct RC { virtual ~RC(); unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
@@ -111,7 +111,7 @@ struct BGSMusicTrack : RC { virtual ~BGSMusicTrack(); void* m10; BGSMusicTrack()
 // src: RTTI
 BGSMusicTrack::BGSMusicTrack() : m10(0) {}
 
-// @f4 0x1404ba1f0
+// @f4 0x1404ba1f0  shared/tesforms/gameplay/BGSMusicTrack.cpp:38
 namespace ns_BGSMusicTrack_dtor {
 struct BGSMusicTrack;
 
@@ -148,7 +148,7 @@ void BGSMusicTrack_dtor(BGSMusicTrack* apThis)
 }
 }   // namespace ns_BGSMusicTrack_dtor
 
-// @f4 0x1404ba280
+// @f4 0x1404ba280  shared/tesforms/gameplay/BGSMusicTrack.cpp:64
 struct Part;
 void TESCondition_InitItem(Part* part);
 
@@ -167,13 +167,13 @@ void Owner::BGSMusicTrack_InitItem()
         TESCondition_InitItem(part);
 }
 
-// @f4 0x1404ba2a0
+// @f4 0x1404ba2a0  shared/tesforms/gameplay/BGSMusicTrack.cpp:73
 bool BGSMusicTrack_IsConditionChunk(void*, uint32_t value2)
 {
     return value2 == 0x43544943;
 }
 
-// @f4 0x1404ba2b0
+// @f4 0x1404ba2b0  shared/tesforms/gameplay/BGSMusicTrack.cpp:80
 namespace ns_BGSMusicTrack_LoadConditions {
 struct BGSMusicTrack;
 
@@ -220,7 +220,7 @@ void BGSMusicTrack::LoadConditions(unsigned __int64 apFile)
 }
 }   // namespace ns_BGSMusicTrack_LoadConditions
 
-// @f4 0x1404ba380
+// @f4 0x1404ba380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMusicTrack_lambda_766b035d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -236,7 +236,7 @@ bool BGSMusicTrack_lambda_766b035d_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSMusicTrack_lambda_766b035d_operator_call
 
-// @f4 0x1404ba400
+// @f4 0x1404ba400  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -250,7 +250,7 @@ bool BGSMusicTrack_lambda_7f5159c2_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x1404ba490
+// @f4 0x1404ba490  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMusicTrack_lambda_a4c23fed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -262,7 +262,7 @@ bool BGSMusicTrack_lambda_a4c23fed_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSMusicTrack_lambda_a4c23fed_operator_call
 
-// @f4 0x1404ba4b0
+// @f4 0x1404ba4b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMusicTrack_lambda_a4c23fed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -276,7 +276,7 @@ bool BGSMusicTrack_lambda_a4c23fed_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSMusicTrack_lambda_a4c23fed_helper_func_cdecl
 
-// @f4 0x1404ba500
+// @f4 0x1404ba500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMusicTrack_lambda_fed41dad_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -304,7 +304,7 @@ bool BGSMusicTrack_lambda_fed41dad_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSMusicTrack_lambda_fed41dad_operator_call
 
-// @f4 0x1404ba550
+// @f4 0x1404ba550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMusicTrack_lambda_fed41dad_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -377,7 +377,7 @@ void* BSIMusicTrack_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 }
 }   // namespace ns_BSIMusicTrack_scalar_deleting_dtor
 
-// @f4 0x1404ba690
+// @f4 0x1404ba690  bsmusic/BSIMusicTrack.h:77
 class BSIMusicTrack;
 
 bool BSIMusicTrack_TestCanPlay(const BSIMusicTrack*)
@@ -385,7 +385,7 @@ bool BSIMusicTrack_TestCanPlay(const BSIMusicTrack*)
     return true;
 }
 
-// @f4 0x1429d0500
+// @f4 0x1429d0500  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSMusicTrack {
 extern float DEG_1_BGSMusicTrack;
 extern float real_41700000;
@@ -397,7 +397,7 @@ void init_DEG_15_BGSMusicTrack()
 }
 }   // namespace ns_init_DEG_15_BGSMusicTrack
 
-// @f4 0x1429d0520
+// @f4 0x1429d0520  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSMusicTrack {
 extern float DEG_TO_RAD_BGSMusicTrack;
 extern float DEG_1_BGSMusicTrack;
@@ -408,7 +408,7 @@ void init_DEG_1_BGSMusicTrack()
 }
 }   // namespace ns_init_DEG_1_BGSMusicTrack
 
-// @f4 0x1429d0540
+// @f4 0x1429d0540  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSMusicTrack[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -417,7 +417,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMusicTrack, 0);
 }
 
-// @f4 0x1429d0550
+// @f4 0x1429d0550  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSMusicTrack;
 extern float fBS2HkScaleSC_BGSMusicTrack;
 
@@ -427,7 +427,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
     return 1.0f / fHk2BSScaleSC_BGSMusicTrack;
 }
 
-// @f4 0x1429d0570
+// @f4 0x1429d0570  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMusicTrack {
 extern float DEG_15_BGSMusicTrack;
 extern float fMaxAngleToConsiderForwardC_BGSMusicTrack;
@@ -438,7 +438,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMusicTrack()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMusicTrack
 
-// @f4 0x1429d0590
+// @f4 0x1429d0590  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSMusicTrack {
 extern float DEG_1_BGSMusicTrack;
 extern float fSmallAngleS_BGSMusicTrack;
@@ -449,7 +449,7 @@ void init_Movement_Constants_fSmallAngleS_BGSMusicTrack()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSMusicTrack
 
-// @f4 0x1429d05b0
+// @f4 0x1429d05b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSMusicTrack {
 extern float DEG_1_BGSMusicTrack;
 extern float fSmallAngleSpeedS_BGSMusicTrack;
@@ -460,7 +460,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSMusicTrack()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSMusicTrack
 
-// @f4 0x1429d05d0
+// @f4 0x1429d05d0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSMusicTrack;
@@ -475,7 +475,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSMusicTrack()
     vBS2HkScaleSC_m128_f32_2_BGSMusicTrack = v;
 }
 
-// @f4 0x1429d0600
+// @f4 0x1429d0600  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack {
 extern "C" float fHk2BSScaleSC_BGSMusicTrack;
 extern "C" float vHk2BSScaleSC_BGSMusicTrack;

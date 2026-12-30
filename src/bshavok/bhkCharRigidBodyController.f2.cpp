@@ -6,7 +6,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "MemoryManager.h"
 
-// @f4 0x141dca960
+// @f4 0x141dca960  bshavok/bhkCharRigidBodyController.cpp:557
 namespace ns_bhkCharRigidBodyController_InitPhysicsSystemImpl {
 struct hknpBodyQualityIdDiscriminant;
 struct hknpMotionIdDiscriminant;

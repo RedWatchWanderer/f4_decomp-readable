@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x140723190
+// @f4 0x140723190  shared/ai/PackageDataEscort.cpp:51
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

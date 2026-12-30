@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x14059c950
+// @f4 0x14059c950  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_TESPackage_BSTArrayHeapAllocator {
 // A BSTArray of pointers: the heap block, its capacity and the element count.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -29,7 +29,7 @@ void AllocateSufficient_TESPackage_BSTArrayHeapAllocator(PointerArray* arArray, 
 }
 }   // namespace ns_AllocateSufficient_TESPackage_BSTArrayHeapAllocator
 
-// @f4 0x14059caa0
+// @f4 0x14059caa0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -52,7 +52,7 @@ uint32_t BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage(Poi
 }
 }   // namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_Add_BGSSceneActionPackage
 
-// @f4 0x14059cb50
+// @f4 0x14059cb50  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TESPackage_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

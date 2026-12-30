@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkTask.h"
 
-// @f4 0x1418e5480
+// @f4 0x1418e5480  Havok/common/base/thread/task/hkTaskScheduler.cpp:16
 namespace ns_hkTaskScheduler_init {
 class hkTask;
 
@@ -201,7 +201,7 @@ void hkTaskScheduler::init(const hkTaskGraph* graph, ExecutionPolicy executionPo
 }
 }   // namespace ns_hkTaskScheduler_init
 
-// @f4 0x1418e5970
+// @f4 0x1418e5970  Havok/common/base/thread/task/hkTaskScheduler.cpp:116
 namespace ns_hkTaskScheduler_finishTask {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -287,7 +287,7 @@ hkUint32 hkTaskScheduler::finishTask(hkTaskGraph::TaskId taskId)
 }
 }   // namespace ns_hkTaskScheduler_finishTask
 
-// @f4 0x1418e5d30
+// @f4 0x1418e5d30  Havok/common/base/thread/task/hkTaskScheduler.cpp:161
 namespace ns_hkTaskScheduler_reorderTasksForExecutionPolicy {
 // Havok 2014.1 hkLocalArray.h
 template <typename T>
@@ -461,7 +461,7 @@ void hkTaskScheduler::reorderTasksForExecutionPolicy(ExecutionPolicy executionPo
 }
 }   // namespace ns_hkTaskScheduler_reorderTasksForExecutionPolicy
 
-// @f4 0x1418e6a10
+// @f4 0x1418e6a10  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkTaskScheduler_TaskDepth_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -535,7 +535,7 @@ hkLocalArray<hkTaskScheduler::TaskDepth>::hkLocalArray(int capacity) : m_initial
 }
 }   // namespace ns_hkLocalArray_hkTaskScheduler_TaskDepth_ctor
 
-// @f4 0x1418e6b20
+// @f4 0x1418e6b20  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkTaskScheduler_TaskDepth_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

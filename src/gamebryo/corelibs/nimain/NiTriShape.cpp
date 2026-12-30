@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bc9ca0
+// @f4 0x141bc9ca0  gamebryo/corelibs/nimain/NiTriShape.cpp:116
 namespace ns_NiTriShape_CreateClone {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -65,7 +65,7 @@ NiTriShape* NiTriShape_CreateClone(ObjectStream* stream, void* kCloning)
 }
 }   // namespace ns_NiTriShape_CreateClone
 
-// @f4 0x141bc9d70
+// @f4 0x141bc9d70  gamebryo/corelibs/nimain/NiTriShape.cpp:120
 namespace ns_NiTriShape_CopyMembers {
 void NiTriBasedGeom_CopyMembers();
 
@@ -76,7 +76,7 @@ void NiTriShape_CopyMembers(void)
 }
 }   // namespace ns_NiTriShape_CopyMembers
 
-// @f4 0x141bc9d80
+// @f4 0x141bc9d80  gamebryo/corelibs/nimain/NiTriShape.cpp:141
 void NiTriBasedGeom_LoadBinary();
 
 void NiTriShape_LoadBinary(void)
@@ -85,7 +85,7 @@ void NiTriShape_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bc9d90
+// @f4 0x141bc9d90  gamebryo/corelibs/nimain/NiTriShape.cpp:146
 void NiTriBasedGeom_LinkObject();
 
 void NiTriShape_LinkObject(void)
@@ -94,7 +94,7 @@ void NiTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc9da0
+// @f4 0x141bc9da0  gamebryo/corelibs/nimain/NiTriShape.cpp:151
 void NiTriBasedGeom_RegisterStreamables();
 
 void NiTriShape_RegisterStreamables(void)
@@ -103,7 +103,7 @@ void NiTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bc9db0
+// @f4 0x141bc9db0  gamebryo/corelibs/nimain/NiTriShape.cpp:156
 void NiTriBasedGeom_SaveBinary();
 
 void NiTriShape_SaveBinary(void)
@@ -112,7 +112,7 @@ void NiTriShape_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bc9dc0
+// @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
 void NiTriBasedGeom_IsEqual();
 
 void NiTriShape_IsEqual(void)
@@ -121,7 +121,7 @@ void NiTriShape_IsEqual(void)
     return;
 }
 
-// @f4 0x141bc9dd0
+// @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138
 namespace ns_NiTriShape_CreateObject {
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -156,7 +156,7 @@ void* NiTriShape_CreateObject()
 }
 }   // namespace ns_NiTriShape_CreateObject
 
-// @f4 0x141bc9e80
+// @f4 0x141bc9e80  gamebryo/corelibs/nimain/NiTriShape.cpp:32
 namespace ns_NiTriShape_ctor_NiColorA_NiPoint2_DataFlags {
 class NiTriShape;
 struct Ptr {
@@ -189,7 +189,7 @@ void* NiTriShape_ctor_NiColorA_NiPoint2(NiTriShape* self, uint16_t usVertices, P
 }
 }   // namespace ns_NiTriShape_ctor_NiColorA_NiPoint2_DataFlags
 
-// @f4 0x141bca000
+// @f4 0x141bca000  gamebryo/corelibs/nimain/NiTriShape.cpp:51
 namespace ns_NiTriShape_ctor_NiPoint2_DataFlags {
 class NiTriShape;
 struct Ptr {
@@ -221,7 +221,7 @@ void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t usVertices, 
 }
 }   // namespace ns_NiTriShape_ctor_NiPoint2_DataFlags
 
-// @f4 0x141bca0c0
+// @f4 0x141bca0c0  gamebryo/corelibs/nimain/NiTriShape.cpp:60
 namespace ns_NiTriShape_ctor_ushort_NiPoint2 {
 class NiTriShape;
 struct Ptr {
@@ -253,7 +253,7 @@ void* NiTriShape_ctor_ushort_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr
 }
 }   // namespace ns_NiTriShape_ctor_ushort_NiPoint2
 
-// @f4 0x141bca170
+// @f4 0x141bca170  gamebryo/corelibs/nimain/NiTriShape.cpp:69
 namespace ns_NiTriShape_ctor_NiColorA_DataFlags {
 class NiTriShape;
 struct Ptr {
@@ -285,7 +285,7 @@ void* NiTriShape_ctor_NiColorA_DataFlags(NiTriShape* self, uint16_t usVertices, 
 }
 }   // namespace ns_NiTriShape_ctor_NiColorA_DataFlags
 
-// @f4 0x141bca230
+// @f4 0x141bca230  gamebryo/corelibs/nimain/NiTriShape.cpp:78
 namespace ns_NiTriShape_ctor_ushort_NiColorA {
 class NiTriShape;
 struct Ptr {
@@ -317,7 +317,7 @@ void* NiTriShape_ctor_ushort_NiColorA(NiTriShape* self, uint16_t usVertices, Ptr
 }
 }   // namespace ns_NiTriShape_ctor_ushort_NiColorA
 
-// @f4 0x141bca390
+// @f4 0x141bca390  gamebryo/corelibs/nimain/NiTriShape.cpp:95
 namespace ns_NiTriShape_ctor_ushort_NiGeometryData {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -373,7 +373,7 @@ NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoi
 }
 }   // namespace ns_NiTriShape_ctor_ushort_NiGeometryData
 
-// @f4 0x141bca440
+// @f4 0x141bca440  gamebryo/corelibs/nimain/NiTriShape.cpp:100
 namespace ns_NiTriShape_ctor_NiTriShapeData {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTriShape_vftable[];
@@ -395,7 +395,7 @@ CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor_NiTriShapeData()
 }
 }   // namespace ns_NiTriShape_ctor_NiTriShapeData
 
-// @f4 0x141bca470
+// @f4 0x141bca470  gamebryo/corelibs/nimain/NiTriShape.cpp:108
 namespace ns_NiTriShape_dtor {
 extern const char NiTriShape_vftable[];
 void NiTriBasedGeom_dtor(DispatchObject* self);
@@ -407,7 +407,7 @@ void NiTriShape_dtor(DispatchObject* self)
 }
 }   // namespace ns_NiTriShape_dtor
 
-// @f4 0x141bca490
+// @f4 0x141bca490  gamebryo/corelibs/nimain/NiTriShape.cpp:131
 void NiTriBasedGeom_CopyMembers();
 
 void NiTriShape_CopyTo(void)
@@ -416,7 +416,7 @@ void NiTriShape_CopyTo(void)
     return;
 }
 
-// @f4 0x141bca4a0
+// @f4 0x141bca4a0  gamebryo/corelibs/nimain/NiTriShape.cpp:104
 namespace ns_NiTriShape_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTriShape_vftable[];
@@ -461,7 +461,7 @@ void* DeleteNiTriShape(void* object, uint32_t flags) {
 }
 }   // namespace ns_NiTriShape_scalar_deleting_dtor
 
-// @f4 0x141bca540
+// @f4 0x141bca540  gamebryo/corelibs/nimain/NiTriShape.h:28
 namespace ns_NiTriShape_GetRTTI {
 extern const NiRTTI NiTriShape_ms_RTTI;
 
@@ -477,7 +477,7 @@ const NiRTTI* NiTriShape::GetRTTI() const
 }
 }   // namespace ns_NiTriShape_GetRTTI
 
-// @f4 0x142aefb60
+// @f4 0x142aefb60  gamebryo/corelibs/nimain/NiTriShape.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriShape_ms_RTTI;

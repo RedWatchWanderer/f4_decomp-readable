@@ -21,7 +21,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413f8740
+// @f4 0x1413f8740  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -160,7 +160,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings
 
-// @f4 0x1413f8970
+// @f4 0x1413f8970  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -299,7 +299,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectCELLBindings
 
-// @f4 0x1413f90a0
+// @f4 0x1413f90a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ctor {
 // src: PC_PDB_2019 0x1413f90a0
 
@@ -567,7 +567,7 @@ template NativeFunction1<TESObjectCELL, void, TESFaction*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ctor
 
-// @f4 0x1413f91a0
+// @f4 0x1413f91a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -700,7 +700,7 @@ ScriptNativeFunction1_1413f91a0* ScriptNativeFunction1_1413f91a0::BSScript_Nativ
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_ctor
 
-// @f4 0x1413f9970
+// @f4 0x1413f9970  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction {
 // The object the native function is bound to.
 struct Self_1413f9970;
@@ -768,7 +768,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction(Vari
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESFaction
 
-// @f4 0x1413f9a10
+// @f4 0x1413f9a10  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_TESNPC {
 // The object the native function is bound to.
 struct Self_1413f9a10;

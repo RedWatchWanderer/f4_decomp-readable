@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x14271d270
+// @f4 0x14271d270  bsscript/BSScriptMemoryPagePolicy.cpp:45
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_ctor {
 // The engine's spin lock, created unlocked.
 struct UnlockedSpinLock : BSSpinLock
@@ -71,7 +71,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_ctor
 
-// @f4 0x14271d310
+// @f4 0x14271d310  bsscript/BSScriptMemoryPagePolicy.cpp:52
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -85,14 +85,14 @@ void BSScript_SimpleAllocMemoryPagePolicy_dtor(void* self)
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_dtor
 
-// @f4 0x14271d330
+// @f4 0x14271d330  bsscript/BSScriptMemoryPagePolicy.cpp:58
 // Returns the signed integer in the fourth slot of the block.
 int BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize(int* block)
 {
     return block[3];
 }
 
-// @f4 0x14271d340
+// @f4 0x14271d340  bsscript/BSScriptMemoryPagePolicy.cpp:65
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth {
 struct SimpleAllocMemoryPagePolicy
 {
@@ -108,7 +108,7 @@ int BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth(const SimpleAllocMemo
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth
 
-// @f4 0x14271d5a0
+// @f4 0x14271d5a0  bsscript/BSScriptMemoryPagePolicy.cpp:150
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_DisposePage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
 
@@ -205,7 +205,7 @@ void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePa
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_DisposePage
 
-// @f4 0x14271d6a0
+// @f4 0x14271d6a0  bsscript/BSScriptMemoryPagePolicy.h:33
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
@@ -215,7 +215,7 @@ uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
     return self;
 }
 
-// @f4 0x14271d6d0
+// @f4 0x14271d6d0  bsscript/BSScriptMemoryPagePolicy.h:47
 namespace ns_BSScript_MemoryPage_operator_new {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -234,7 +234,7 @@ void* BSScript_MemoryPage_operator_new(size_t auiObjectSize, uint32_t auiPageSiz
 }
 }   // namespace ns_BSScript_MemoryPage_operator_new
 
-// @f4 0x14271d720
+// @f4 0x14271d720  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MemoryPage {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -313,7 +313,7 @@ void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uin
     return self;
 }
 
-// @f4 0x14271d880
+// @f4 0x14271d880  bsscript/BSScriptMemoryPagePolicy.h:134
 namespace ns_BSScript_IMemoryPagePolicy_CreatePage {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -369,7 +369,7 @@ bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t uiSizeInBytes, SizedBuffer**
 }
 }   // namespace ns_BSScript_IMemoryPagePolicy_CreatePage
 
-// @f4 0x142b488b0
+// @f4 0x142b488b0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy {
 class BSFixedString;
 
@@ -385,7 +385,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy
 
-// @f4 0x142b488e0
+// @f4 0x142b488e0  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptMemoryPagePolicy[];
 void BSFixedString_ctor_char(void*, void*);
@@ -398,7 +398,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy);
 }
 
-// @f4 0x142b48910
+// @f4 0x142b48910  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptMemoryPagePolicy {
 class BSFixedString;
 
@@ -414,7 +414,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptMemoryPagePolicy()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptMemoryPagePolicy
 
-// @f4 0x142b48940
+// @f4 0x142b48940  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy {
 class BSFixedString;
 
@@ -430,7 +430,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy
 
-// @f4 0x142b48970
+// @f4 0x142b48970  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy[];

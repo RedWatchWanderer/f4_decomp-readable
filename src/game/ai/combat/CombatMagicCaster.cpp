@@ -49,7 +49,7 @@
 #include "types/CombatUtilities.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x141053a70
+// @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -60,7 +60,7 @@ bool CombatMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x141053ac0
+// @f4 0x141053ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatMagicCaster_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -87,7 +87,7 @@ bool CombatMagicCaster_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_CombatMagicCaster_lambda_4b841932_operator_call
 
-// @f4 0x141053b10
+// @f4 0x141053b10  game/ai/combat/CombatMagicCaster.cpp:354
 namespace ns_CombatMagicItemData_ctor {
 class MagicItem {
 public:
@@ -129,7 +129,7 @@ CombatMagicItemData::CombatMagicItemData(const MagicItem* apMagic,CombatControll
 }
 }   // namespace ns_CombatMagicItemData_ctor
 
-// @f4 0x141053d70
+// @f4 0x141053d70  game/ai/combat/CombatMagicCaster.cpp:411
 namespace ns_CombatMagicItemData_operator_call {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -276,7 +276,7 @@ BSContainer::ForEachResult CombatMagicItemData::operator()(EffectItem *apEffect)
 }
 }   // namespace ns_CombatMagicItemData_operator_call
 
-// @f4 0x141053f70
+// @f4 0x141053f70  game/ai/combat/CombatMagicCaster.cpp:466
 namespace ns_CombatMagicItemData_CreateMagicItem {
 class CombatInventoryItemMagic;
 class CombatMagicItemData;
@@ -320,7 +320,7 @@ CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryI
 }
 }   // namespace ns_CombatMagicItemData_CreateMagicItem
 
-// @f4 0x141054010
+// @f4 0x141054010  game/ai/combat/CombatMagicCaster.cpp:377
 namespace ns_CombatMagicItemData_CalculateCost {
 struct Weapon;
 struct ContextGate;
@@ -426,7 +426,7 @@ float CombatMagicItemData::CombatMagicItemData_CalculateCost() {
 }
 }   // namespace ns_CombatMagicItemData_CalculateCost
 
-// @f4 0x141054140
+// @f4 0x141054140  game/ai/combat/CombatMagicCaster.cpp:438
 namespace ns_CombatMagicItemData_AddEffect {
 
 
@@ -535,7 +535,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
 }
 }   // namespace ns_CombatMagicItemData_AddEffect
 
-// @f4 0x141054240
+// @f4 0x141054240  game/ai/combat/CombatMagicCaster.cpp:332
 namespace ns_CombatMagicEffectDataManager_ctor {
 // src: PC_PDB_2019 0x141054240 (function name)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names, and the layouts of the
@@ -869,7 +869,7 @@ CombatMagicEffectDataManager::CombatMagicEffectDataManager()
 }
 }   // namespace ns_CombatMagicEffectDataManager_ctor
 
-// @f4 0x141054430
+// @f4 0x141054430  game/ai/combat/CombatMagicCaster.cpp:481
 namespace ns_CombatMagicItemSkillChecker_ctor {
 struct Actor;
 struct MagicItem;
@@ -898,7 +898,7 @@ CombatMagicItemSkillChecker::CombatMagicItemSkillChecker(Actor* apCaster, MagicI
 }
 }   // namespace ns_CombatMagicItemSkillChecker_ctor
 
-// @f4 0x141054460
+// @f4 0x141054460  game/ai/combat/CombatMagicCaster.cpp:489
 namespace ns_CombatMagicItemSkillChecker_operator_call {
 // src: PC_PDB_2019 0x141054460
 
@@ -955,7 +955,7 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
 }
 }   // namespace ns_CombatMagicItemSkillChecker_operator_call
 
-// @f4 0x1410544c0
+// @f4 0x1410544c0  game/ai/combat/CombatMagicCaster.cpp:501
 namespace ns_CombatMagicItemSkillChecker_CheckValid {
 struct CombatMagicItemSkillChecker;
 
@@ -976,7 +976,7 @@ unsigned int CombatMagicItemSkillChecker::CheckValid()
 }
 }   // namespace ns_CombatMagicItemSkillChecker_CheckValid
 
-// @f4 0x1410544f0
+// @f4 0x1410544f0  game/ai/combat/CombatMagicCaster.cpp:513
 namespace ns_CombatMagicCaster_ctor {
 extern long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
@@ -1031,7 +1031,7 @@ CombatMagicCaster* CombatMagicCaster::CombatMagicCaster_ctor(MagicItem* apMagicI
 }
 }   // namespace ns_CombatMagicCaster_ctor
 
-// @f4 0x141054550
+// @f4 0x141054550  game/ai/combat/CombatMagicCaster.cpp:120
 namespace ns_CombatMagicCaster_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
 class CombatInventoryItemMagic {
@@ -1065,7 +1065,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 }
 }   // namespace ns_CombatMagicCaster_dtor
 
-// @f4 0x141054590
+// @f4 0x141054590  game/ai/combat/CombatMagicCaster.cpp:521
 void CombatMagicCaster_CheckCost();
 
 void CombatMagicCaster_CheckStartCast(void)
@@ -1074,7 +1074,7 @@ void CombatMagicCaster_CheckStartCast(void)
     return;
 }
 
-// @f4 0x1410545a0
+// @f4 0x1410545a0  game/ai/combat/CombatMagicCaster.cpp:121
 class CombatMagicCaster;
 
 bool CombatMagicCaster_CheckStopCast(const CombatMagicCaster*)
@@ -1082,7 +1082,7 @@ bool CombatMagicCaster_CheckStopCast(const CombatMagicCaster*)
     return false;
 }
 
-// @f4 0x1410545b0
+// @f4 0x1410545b0  game/ai/combat/CombatMagicCaster.cpp:122
 extern "C" float real_3f800000;
 
 // src: reasoned — getter for a global float
@@ -1091,7 +1091,7 @@ float CombatMagicCaster_CalcCastMagicChance()
     return real_3f800000;
 }
 
-// @f4 0x1410545c0
+// @f4 0x1410545c0  game/ai/combat/CombatMagicCaster.cpp:123
 extern "C" float real_3c23d70a;
 
 // src: reasoned — getter for a global float
@@ -1100,7 +1100,7 @@ float CombatMagicCaster_CalcMagicHoldTime()
     return real_3c23d70a;
 }
 
-// @f4 0x1410545d0
+// @f4 0x1410545d0  game/ai/combat/CombatMagicCaster.cpp:654
 namespace ns_CombatMagicCaster_GetMagicTarget {
 struct Object;
 
@@ -1119,7 +1119,7 @@ unsigned __int64 CombatMagicCaster_GetMagicTarget(Object* apThis, unsigned __int
 }
 }   // namespace ns_CombatMagicCaster_GetMagicTarget
 
-// @f4 0x141054600
+// @f4 0x141054600  game/ai/combat/CombatMagicCaster.cpp:124
 class CombatMagicCaster;
 
 // src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1127,7 +1127,7 @@ void CombatMagicCaster_NotifyStartCast(CombatMagicCaster* object)
 {
 }
 
-// @f4 0x141054610
+// @f4 0x141054610  game/ai/combat/CombatMagicCaster.cpp:125
 class CombatMagicCaster;
 
 // src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1135,7 +1135,7 @@ void CombatMagicCaster_NotifyStopCast(CombatMagicCaster* object)
 {
 }
 
-// @f4 0x141054620
+// @f4 0x141054620  game/ai/combat/CombatMagicCaster.cpp:126
 class CombatMagicCaster;
 
 // src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1143,7 +1143,7 @@ void CombatMagicCaster_SetupAimController(CombatMagicCaster* object)
 {
 }
 
-// @f4 0x141054630
+// @f4 0x141054630  game/ai/combat/CombatMagicCaster.cpp:769
 namespace ns_CombatMagicCaster_SaveGame {
 struct CombatMagicCaster;
 
@@ -1163,7 +1163,7 @@ void CombatMagicCaster_SaveGame(const CombatMagicCaster* apThis, unsigned __int6
 }
 }   // namespace ns_CombatMagicCaster_SaveGame
 
-// @f4 0x141054670
+// @f4 0x141054670  game/ai/combat/CombatMagicCaster.cpp:778
 namespace ns_CombatMagicCaster_LoadGame {
 uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(uint64_t);
@@ -1228,7 +1228,7 @@ uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_CombatMagicCaster_LoadGame
 
-// @f4 0x141054980
+// @f4 0x141054980  game/ai/combat/CombatMagicCaster.cpp:630
 namespace ns_CombatMagicCaster_CheckAlreadyCast_Actor {
 class MagicItem
 {
@@ -1341,7 +1341,7 @@ bool CombatMagicCaster::CheckAlreadyCast(Actor* apTarget, MagicItem const* apMag
 }
 }   // namespace ns_CombatMagicCaster_CheckAlreadyCast_Actor
 
-// @f4 0x141054a30
+// @f4 0x141054a30  game/ai/combat/CombatMagicCaster.cpp:645
 namespace ns_CombatMagicCaster_GetMagicTarget_MagicItem {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -1543,7 +1543,7 @@ CombatHandlePtrProxy<Actor> CombatMagicCaster::GetMagicTarget(
 }
 }   // namespace ns_CombatMagicCaster_GetMagicTarget_MagicItem
 
-// @f4 0x141054de0
+// @f4 0x141054de0  game/ai/combat/CombatMagicCaster.cpp:662
 namespace ns_CombatMagicCaster_CheckTargetValid {
 class CombatController;
 struct CombatMagicCaster;
@@ -1641,7 +1641,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
 }
 }   // namespace ns_CombatMagicCaster_CheckTargetValid
 
-// @f4 0x141054e80
+// @f4 0x141054e80  game/ai/combat/CombatMagicCaster.cpp:681
 namespace ns_CombatMagicCaster_CheckAlreadyCast_CombatController {
 class CombatController;
 struct ObjectRefPointer
@@ -1713,7 +1713,7 @@ bool CombatMagicCaster::CheckAlreadyCast(void* apCombatController)
 }
 }   // namespace ns_CombatMagicCaster_CheckAlreadyCast_CombatController
 
-// @f4 0x141054f10
+// @f4 0x141054f10  game/ai/combat/CombatMagicCaster.cpp:128
 class CombatMagicCasterOffensive;
 
 int CombatMagicCasterOffensive_GetCategory(const CombatMagicCasterOffensive*)
@@ -1721,7 +1721,7 @@ int CombatMagicCasterOffensive_GetCategory(const CombatMagicCasterOffensive*)
     return 0;
 }
 
-// @f4 0x141054f20
+// @f4 0x141054f20  game/ai/combat/CombatMagicCaster.cpp:793
 namespace ns_CombatMagicCasterOffensive_CheckStartCast {
 // Whether the caster should start casting: the time since the start at +0x28 has reached the wait at +0x2C, and the cost check passes.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1752,7 +1752,7 @@ bool CombatMagicCasterOffensive::CheckStartCast(CombatController* apCombatContro
 }
 }   // namespace ns_CombatMagicCasterOffensive_CheckStartCast
 
-// @f4 0x141054f60
+// @f4 0x141054f60  game/ai/combat/CombatMagicCaster.cpp:801
 namespace ns_CombatMagicCasterOffensive_CheckStopCast {
 // Whether the caster should stop casting: the time since the start at +0x20 has reached the duration at +0x24.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1782,7 +1782,7 @@ bool CombatMagicCasterOffensive::CheckStopCast(CombatController*)
 }
 }   // namespace ns_CombatMagicCasterOffensive_CheckStopCast
 
-// @f4 0x141055180
+// @f4 0x141055180  game/ai/combat/CombatMagicCaster.cpp:811
 namespace ns_CombatMagicCasterOffensive_NotifyStartCast {
 struct MagicItem;
 
@@ -1885,7 +1885,7 @@ void CombatMagicCasterOffensive_NotifyStartCast(CombatMagicCasterOffensive* apAr
 }
 }   // namespace ns_CombatMagicCasterOffensive_NotifyStartCast
 
-// @f4 0x141055330
+// @f4 0x141055330  game/ai/combat/CombatMagicCaster.cpp:867
 namespace ns_CombatMagicCasterOffensive_SaveGame {
 struct CombatMagicCasterOffensive;
 
@@ -1911,7 +1911,7 @@ void CombatMagicCasterOffensive_SaveGame(CombatMagicCasterOffensive* apThis, uns
 }
 }   // namespace ns_CombatMagicCasterOffensive_SaveGame
 
-// @f4 0x141055380
+// @f4 0x141055380  game/ai/combat/CombatMagicCaster.cpp:877
 namespace ns_CombatMagicCasterOffensive_LoadGame {
 
 
@@ -1997,7 +1997,7 @@ void CombatMagicCasterOffensive::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatMagicCasterOffensive_LoadGame
 
-// @f4 0x141055400
+// @f4 0x141055400  game/ai/combat/CombatMagicCaster.cpp:129
 extern uint32_t CombatMagicCasterOffensive_GetClassType_local_static_guard, CombatMagicCasterOffensive_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterOffensive[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -2011,7 +2011,7 @@ uint32_t CombatMagicCasterOffensive_GetObjectType() {
     return CombatMagicCasterOffensive_GetClassType_uiclassType;
 }
 
-// @f4 0x141055460
+// @f4 0x141055460  game/ai/combat/CombatMagicCaster.cpp:130
 extern float fCombatMagicBuffDuration_uValue_str; // the threshold
 
 struct CombatMagicCasterWard_GetCategory_Data
@@ -2034,7 +2034,7 @@ int32_t CombatMagicCasterWard_GetCategory_Owner::CombatMagicCasterWard_GetCatego
     return (fCombatMagicBuffDuration_uValue_str > data->value) + 2;
 }
 
-// @f4 0x141055480
+// @f4 0x141055480  game/ai/combat/CombatMagicCaster.cpp:901
 namespace ns_CombatMagicCasterWard_CheckShouldEquip {
 class HandleManager;
 class BSHandleRefObject : public NiRefObject {
@@ -2227,7 +2227,7 @@ bool CombatMagicCasterWard::CheckShouldEquip(
 }
 }   // namespace ns_CombatMagicCasterWard_CheckShouldEquip
 
-// @f4 0x1410556a0
+// @f4 0x1410556a0  game/ai/combat/CombatMagicCaster.cpp:932
 namespace ns_CombatMagicCasterWard_CheckStartCast {
 // src: reasoned layout from this function: the caster's spell data (a float at +0x40)
 struct CombatInventoryItemMagic {
@@ -2284,7 +2284,7 @@ bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWard* caster, CombatC
 }
 }   // namespace ns_CombatMagicCasterWard_CheckStartCast
 
-// @f4 0x1410558c0
+// @f4 0x1410558c0  game/ai/combat/CombatMagicCaster.cpp:1118
 namespace ns_CombatMagicCasterWard_SaveGame {
 struct CombatMagicCasterWard;
 
@@ -2308,7 +2308,7 @@ void CombatMagicCasterWard_SaveGame(CombatMagicCasterWard* apThis, unsigned __in
 }
 }   // namespace ns_CombatMagicCasterWard_SaveGame
 
-// @f4 0x141055900
+// @f4 0x141055900  game/ai/combat/CombatMagicCaster.cpp:1127
 namespace ns_CombatMagicCasterWard_LoadGame {
 
 
@@ -2392,7 +2392,7 @@ void CombatMagicCasterWard::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatMagicCasterWard_LoadGame
 
-// @f4 0x141055980
+// @f4 0x141055980  game/ai/combat/CombatMagicCaster.cpp:131
 extern uint32_t CombatMagicCasterWard_GetClassType_local_static_guard, CombatMagicCasterWard_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterWard[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -2406,7 +2406,7 @@ uint32_t CombatMagicCasterWard_GetObjectType() {
     return CombatMagicCasterWard_GetClassType_uiclassType;
 }
 
-// @f4 0x141055e30
+// @f4 0x141055e30  game/ai/combat/CombatMagicCaster.cpp:1142
 namespace ns_CombatMagicCasterRestore_ctor {
 // addr: 0x141055e30
 // src: public symbol PC_PDB_2019 0x141055e30
@@ -2468,7 +2468,7 @@ CasterRestore_141055e30::CasterRestore_141055e30(MagicItem_141055e30* apMagicIte
 }
 }   // namespace ns_CombatMagicCasterRestore_ctor
 
-// @f4 0x141055ec0
+// @f4 0x141055ec0  game/ai/combat/CombatMagicCaster.cpp:132
 class CombatMagicCasterRestore;
 
 unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore*)
@@ -2476,7 +2476,7 @@ unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore
     return 0x1u;
 }
 
-// @f4 0x1410560a0
+// @f4 0x1410560a0  game/ai/combat/CombatMagicCaster.cpp:1172
 namespace ns_CombatMagicCasterRestore_CheckStartCast {
 class ActorValueInfo;
 
@@ -2700,7 +2700,7 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckStartCast
 
-// @f4 0x1410562e0
+// @f4 0x1410562e0  game/ai/combat/CombatMagicCaster.cpp:1212
 namespace ns_CombatMagicCasterRestore_NotifyStartCast {
 class CombatController;
 extern float AITimer_fTimer;
@@ -2848,7 +2848,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* ap
 }
 }   // namespace ns_CombatMagicCasterRestore_NotifyStartCast
 
-// @f4 0x141056520
+// @f4 0x141056520  game/ai/combat/CombatMagicCaster.cpp:1298
 namespace ns_CombatMagicCasterRestore_Unequip {
 extern "C" float CombatAIFormulas_CalcRestoreRestrictTime(void* self);
 extern "C" void CombatBlackboard_Set_AITimer(void* self, void* a, void* b);
@@ -2874,7 +2874,7 @@ extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, c
 }
 }   // namespace ns_CombatMagicCasterRestore_Unequip
 
-// @f4 0x141056580
+// @f4 0x141056580  game/ai/combat/CombatMagicCaster.cpp:1307
 namespace ns_CombatMagicCasterRestore_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct BGSSaveFormBuffer {
@@ -2930,7 +2930,7 @@ void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestore* caster, BGSSave
 }
 }   // namespace ns_CombatMagicCasterRestore_SaveGame
 
-// @f4 0x141056610
+// @f4 0x141056610  game/ai/combat/CombatMagicCaster.cpp:1318
 namespace ns_CombatMagicCasterRestore_LoadGame {
 class CasterRestoreLoadBuffer;
 
@@ -3004,7 +3004,7 @@ void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, Caster
 }
 }   // namespace ns_CombatMagicCasterRestore_LoadGame
 
-// @f4 0x1410566e0
+// @f4 0x1410566e0  game/ai/combat/CombatMagicCaster.cpp:133
 extern uint32_t CombatMagicCasterRestore_GetClassType_local_static_guard, CombatMagicCasterRestore_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterRestore[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3018,7 +3018,7 @@ uint32_t CombatMagicCasterRestore_GetObjectType() {
     return CombatMagicCasterRestore_GetClassType_uiclassType;
 }
 
-// @f4 0x141056940
+// @f4 0x141056940  game/ai/combat/CombatMagicCaster.cpp:134
 namespace ns_CombatMagicCasterSummon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -3046,7 +3046,7 @@ int CombatMagicCasterSummon_GetCategory(const CombatMagicCasterSummon* apObject)
 }
 }   // namespace ns_CombatMagicCasterSummon_GetCategory
 
-// @f4 0x141056c10
+// @f4 0x141056c10  game/ai/combat/CombatMagicCaster.cpp:1393
 namespace ns_CombatMagicCasterSummon_NotifyStopCast {
 struct Arg1;
 struct Local10;
@@ -3078,7 +3078,7 @@ void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
 }
 }   // namespace ns_CombatMagicCasterSummon_NotifyStopCast
 
-// @f4 0x141056c50
+// @f4 0x141056c50  game/ai/combat/CombatMagicCaster.cpp:135
 extern uint32_t CombatMagicCasterSummon_GetClassType_local_static_guard, CombatMagicCasterSummon_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterSummon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3092,7 +3092,7 @@ uint32_t CombatMagicCasterSummon_GetObjectType() {
     return CombatMagicCasterSummon_GetClassType_uiclassType;
 }
 
-// @f4 0x141056cb0
+// @f4 0x141056cb0  game/ai/combat/CombatMagicCaster.cpp:136
 namespace ns_CombatMagicCasterStagger_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -3120,7 +3120,7 @@ int CombatMagicCasterStagger_GetCategory(const CombatMagicCasterStagger* apObjec
 }
 }   // namespace ns_CombatMagicCasterStagger_GetCategory
 
-// @f4 0x141056cd0
+// @f4 0x141056cd0  game/ai/combat/CombatMagicCaster.cpp:1418
 namespace ns_CombatMagicCasterStagger_CheckShouldEquip {
 struct TimeRange {
     float start;
@@ -3156,7 +3156,7 @@ bool CombatController::CombatMagicCasterStagger_CheckShouldEquip(void* unused) {
 }
 }   // namespace ns_CombatMagicCasterStagger_CheckShouldEquip
 
-// @f4 0x141056d20
+// @f4 0x141056d20  game/ai/combat/CombatMagicCaster.cpp:1427
 namespace ns_CombatMagicCasterStagger_CheckStartCast {
 class CombatBlackboard;
 class CombatController;
@@ -3234,7 +3234,7 @@ bool CombatMagicCasterStagger::CheckStartCast(const CombatController* apCombatCo
 }
 }   // namespace ns_CombatMagicCasterStagger_CheckStartCast
 
-// @f4 0x141056dd0
+// @f4 0x141056dd0  game/ai/combat/CombatMagicCaster.cpp:1448
 namespace ns_CombatMagicCasterStagger_CheckStopCast {
 // The engine's type-cast helper: the address of a type-id field is resolved to
 // an intrusive reference-counted object, which is written through out.
@@ -3335,7 +3335,7 @@ bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatContr
 }
 }   // namespace ns_CombatMagicCasterStagger_CheckStopCast
 
-// @f4 0x141056e60
+// @f4 0x141056e60  game/ai/combat/CombatMagicCaster.cpp:1461
 namespace ns_CombatMagicCasterStagger_NotifyStopCast {
 float BSRandom_Float(float minimum, float maximum);
 void CombatBlackboard_Set_AITimer(void* graph, const void* variable, const float* values);
@@ -3360,7 +3360,7 @@ void CombatMagicCasterStagger::NotifyStopCast(const CombatController* state) {
 }
 }   // namespace ns_CombatMagicCasterStagger_NotifyStopCast
 
-// @f4 0x141056ec0
+// @f4 0x141056ec0  game/ai/combat/CombatMagicCaster.cpp:137
 extern uint32_t CombatMagicCasterStagger_GetClassType_local_static_guard, CombatMagicCasterStagger_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterStagger[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3374,7 +3374,7 @@ uint32_t CombatMagicCasterStagger_GetObjectType() {
     return CombatMagicCasterStagger_GetClassType_uiclassType;
 }
 
-// @f4 0x141056f00
+// @f4 0x141056f00  game/ai/combat/CombatMagicCaster.cpp:138
 class CombatMagicCasterDisarm;
 
 unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
@@ -3382,7 +3382,7 @@ unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
     return 0x4u;
 }
 
-// @f4 0x141056f10
+// @f4 0x141056f10  game/ai/combat/CombatMagicCaster.cpp:1478
 namespace ns_CombatMagicCasterDisarm_CheckShouldEquip {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -3580,7 +3580,7 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(
 }
 }   // namespace ns_CombatMagicCasterDisarm_CheckShouldEquip
 
-// @f4 0x1410573d0
+// @f4 0x1410573d0  game/ai/combat/CombatMagicCaster.cpp:1536
 namespace ns_CombatMagicCasterDisarm_NotifyStopCast {
 extern float AITimer_fTimer;
 extern float fCombatMagicDisarmRestrictTime_uValue_str;
@@ -3598,7 +3598,7 @@ void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, DisarmSource* source
 }
 }   // namespace ns_CombatMagicCasterDisarm_NotifyStopCast
 
-// @f4 0x141057410
+// @f4 0x141057410  game/ai/combat/CombatMagicCaster.cpp:139
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
 
 extern uint32_t CombatMagicCasterDisarm_GetClassType_uiclassType;
@@ -3614,7 +3614,7 @@ uint32_t CombatMagicCasterDisarm_GetObjectType()
     return CombatMagicCasterDisarm_GetClassType_uiclassType;
 }
 
-// @f4 0x141057470
+// @f4 0x141057470  game/ai/combat/CombatMagicCaster.cpp:140
 namespace ns_CombatMagicCasterCloak_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -3642,7 +3642,7 @@ int CombatMagicCasterCloak_GetCategory(const CombatMagicCasterCloak* apObject)
 }
 }   // namespace ns_CombatMagicCasterCloak_GetCategory
 
-// @f4 0x141057910
+// @f4 0x141057910  game/ai/combat/CombatMagicCaster.cpp:1622
 namespace ns_CombatMagicCasterCloak_CheckStopCast {
 extern float fCombatMagicCloakDistanceMax_uValue_str;
 extern float fMagicUnitsPerFoot_uValue_str;
@@ -3683,7 +3683,7 @@ bool CombatMagicCasterCloak::CheckStopCast(CombatController const* apCombatContr
 }
 }   // namespace ns_CombatMagicCasterCloak_CheckStopCast
 
-// @f4 0x141057980
+// @f4 0x141057980  game/ai/combat/CombatMagicCaster.cpp:141
 extern uint32_t CombatMagicCasterCloak_GetClassType_local_static_guard, CombatMagicCasterCloak_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterCloak[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3697,7 +3697,7 @@ uint32_t CombatMagicCasterCloak_GetObjectType() {
     return CombatMagicCasterCloak_GetClassType_uiclassType;
 }
 
-// @f4 0x1410579c0
+// @f4 0x1410579c0  game/ai/combat/CombatMagicCaster.cpp:142
 class CombatMagicCasterLight;
 
 unsigned int CombatMagicCasterLight_GetCategory(const CombatMagicCasterLight*)
@@ -3705,7 +3705,7 @@ unsigned int CombatMagicCasterLight_GetCategory(const CombatMagicCasterLight*)
     return 0x4u;
 }
 
-// @f4 0x1410579d0
+// @f4 0x1410579d0  game/ai/combat/CombatMagicCaster.cpp:1645
 namespace ns_CombatMagicCasterLight_CheckShouldEquip {
 // CombatMagicCasterTargetEffect::CheckShouldEquip  // src: PC_PDB_2019 0x1410579d0
 
@@ -3922,7 +3922,7 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
 }
 }   // namespace ns_CombatMagicCasterLight_CheckShouldEquip
 
-// @f4 0x141057af0
+// @f4 0x141057af0  game/ai/combat/CombatMagicCaster.cpp:1667
 namespace ns_CombatMagicCasterLight_CheckStartCast {
 class CombatController;
 // The object these tests run on (nothing of its layout is read here).
@@ -3947,7 +3947,7 @@ bool CombatMagicCasterLight::CombatMagicCasterLight_CheckStartCast(void* apComba
 }
 }   // namespace ns_CombatMagicCasterLight_CheckStartCast
 
-// @f4 0x141057b60
+// @f4 0x141057b60  game/ai/combat/CombatMagicCaster.cpp:1680
 uint8_t CombatController_IsSearching(void*);
 
 bool CombatMagicCasterLight_CheckStopCast(void*, void* object)
@@ -3955,7 +3955,7 @@ bool CombatMagicCasterLight_CheckStopCast(void*, void* object)
     return CombatController_IsSearching(object) == 0;
 }
 
-// @f4 0x141057b80
+// @f4 0x141057b80  game/ai/combat/CombatMagicCaster.cpp:143
 extern uint32_t CombatMagicCasterLight_GetClassType_local_static_guard, CombatMagicCasterLight_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterLight[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3969,7 +3969,7 @@ uint32_t CombatMagicCasterLight_GetObjectType() {
     return CombatMagicCasterLight_GetClassType_uiclassType;
 }
 
-// @f4 0x141057be0
+// @f4 0x141057be0  game/ai/combat/CombatMagicCaster.cpp:144
 namespace ns_CombatMagicCasterInvisibility_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -3997,7 +3997,7 @@ int CombatMagicCasterInvisibility_GetCategory(const CombatMagicCasterInvisibilit
 }
 }   // namespace ns_CombatMagicCasterInvisibility_GetCategory
 
-// @f4 0x141057d30
+// @f4 0x141057d30  game/ai/combat/CombatMagicCaster.cpp:1733
 namespace ns_CombatMagicCasterInvisibility_CheckStartCast {
 class CombatController;
 // The object these tests run on (nothing of its layout is read here).
@@ -4022,7 +4022,7 @@ bool CombatMagicCasterInvisibility::CombatMagicCasterInvisibility_CheckStartCast
 }
 }   // namespace ns_CombatMagicCasterInvisibility_CheckStartCast
 
-// @f4 0x141057da0
+// @f4 0x141057da0  game/ai/combat/CombatMagicCaster.cpp:145
 extern uint32_t CombatMagicCasterInvisibility_GetClassType_local_static_guard, CombatMagicCasterInvisibility_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterInvisibility[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4036,7 +4036,7 @@ uint32_t CombatMagicCasterInvisibility_GetObjectType() {
     return CombatMagicCasterInvisibility_GetClassType_uiclassType;
 }
 
-// @f4 0x141057e00
+// @f4 0x141057e00  game/ai/combat/CombatMagicCaster.cpp:146
 namespace ns_CombatMagicCasterChameleon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -4064,7 +4064,7 @@ int CombatMagicCasterChameleon_GetCategory(const CombatMagicCasterChameleon* apO
 }
 }   // namespace ns_CombatMagicCasterChameleon_GetCategory
 
-// @f4 0x141057f10
+// @f4 0x141057f10  game/ai/combat/CombatMagicCaster.cpp:1774
 namespace ns_CombatMagicCasterChameleon_CheckStartCast {
 class CombatController;
 // The object these tests run on (nothing of its layout is read here).
@@ -4089,7 +4089,7 @@ bool CombatMagicCasterChameleon::CombatMagicCasterChameleon_CheckStartCast(void*
 }
 }   // namespace ns_CombatMagicCasterChameleon_CheckStartCast
 
-// @f4 0x141057f80
+// @f4 0x141057f80  game/ai/combat/CombatMagicCaster.cpp:147
 extern uint32_t CombatMagicCasterChameleon_GetClassType_local_static_guard, CombatMagicCasterChameleon_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterChameleon[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4103,7 +4103,7 @@ uint32_t CombatMagicCasterChameleon_GetObjectType() {
     return CombatMagicCasterChameleon_GetClassType_uiclassType;
 }
 
-// @f4 0x141057fe0
+// @f4 0x141057fe0  game/ai/combat/CombatMagicCaster.cpp:148
 namespace ns_CombatMagicCasterBoundItem_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -4131,7 +4131,7 @@ int CombatMagicCasterBoundItem_GetCategory(const CombatMagicCasterBoundItem* apO
 }
 }   // namespace ns_CombatMagicCasterBoundItem_GetCategory
 
-// @f4 0x141058000
+// @f4 0x141058000  game/ai/combat/CombatMagicCaster.cpp:1800
 namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip {
 class CombatController;
 class CombatInventory;
@@ -4435,7 +4435,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(
 }
 }   // namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip
 
-// @f4 0x141058340
+// @f4 0x141058340  game/ai/combat/CombatMagicCaster.cpp:149
 extern uint32_t CombatMagicCasterBoundItem_GetClassType_local_static_guard, CombatMagicCasterBoundItem_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterBoundItem[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4449,7 +4449,7 @@ uint32_t CombatMagicCasterBoundItem_GetObjectType() {
     return CombatMagicCasterBoundItem_GetClassType_uiclassType;
 }
 
-// @f4 0x1410583a0
+// @f4 0x1410583a0  game/ai/combat/CombatMagicCaster.cpp:150
 namespace ns_CombatMagicCasterArmor_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -4477,7 +4477,7 @@ int CombatMagicCasterArmor_GetCategory(const CombatMagicCasterArmor* apObject)
 }
 }   // namespace ns_CombatMagicCasterArmor_GetCategory
 
-// @f4 0x1410583c0
+// @f4 0x1410583c0  game/ai/combat/CombatMagicCaster.cpp:1867
 namespace ns_CombatMagicCasterArmor_CheckShouldEquip {
 class TESObjectCELL;
 
@@ -4654,7 +4654,7 @@ bool CombatMagicCasterArmor::CheckShouldEquip(
 }
 }   // namespace ns_CombatMagicCasterArmor_CheckShouldEquip
 
-// @f4 0x1410585d0
+// @f4 0x1410585d0  game/ai/combat/CombatMagicCaster.cpp:1897
 namespace ns_CombatMagicCasterArmor_CheckStartCast {
 class CombatController;
 // The object these tests run on (nothing of its layout is read here).
@@ -4679,7 +4679,7 @@ bool CombatMagicCasterArmor::CombatMagicCasterArmor_CheckStartCast(void* apComba
 }
 }   // namespace ns_CombatMagicCasterArmor_CheckStartCast
 
-// @f4 0x1410587d0
+// @f4 0x1410587d0  game/ai/combat/CombatMagicCaster.cpp:151
 extern uint32_t CombatMagicCasterArmor_GetClassType_local_static_guard, CombatMagicCasterArmor_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterArmor[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4693,7 +4693,7 @@ uint32_t CombatMagicCasterArmor_GetObjectType() {
     return CombatMagicCasterArmor_GetClassType_uiclassType;
 }
 
-// @f4 0x141058870
+// @f4 0x141058870  game/ai/combat/CombatMagicCaster.cpp:1941
 namespace ns_CombatMagicCasterTargetEffect_CheckShouldEquip {
 // CombatMagicCasterTargetEffect::CheckShouldEquip  // src: PC_PDB_2019 0x141058870
 
@@ -4909,7 +4909,7 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
 }
 }   // namespace ns_CombatMagicCasterTargetEffect_CheckShouldEquip
 
-// @f4 0x141058a00
+// @f4 0x141058a00  game/ai/combat/CombatMagicCaster.cpp:1962
 namespace ns_CombatMagicCasterTargetEffect_CheckStartCast {
 class CombatController;
 class CombatMagicCasterTargetEffect
@@ -4940,7 +4940,7 @@ bool CombatMagicCasterTargetEffect::CheckStartCast(void* apCombatController)
 }
 }   // namespace ns_CombatMagicCasterTargetEffect_CheckStartCast
 
-// @f4 0x141058a80
+// @f4 0x141058a80  game/ai/combat/CombatMagicCaster.cpp:153
 extern uint32_t CombatMagicCasterTargetEffect_GetClassType_local_static_guard, CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 extern const char str_CombatMagicCasterTargetEffect[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -4954,7 +4954,7 @@ uint32_t CombatMagicCasterTargetEffect_GetObjectType() {
     return CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 }
 
-// @f4 0x141058b00
+// @f4 0x141058b00  game/ai/combat/CombatMagicCaster.cpp:1989
 namespace ns_CombatMagicCasterReanimate_ctor {
 struct CombatMagicCasterReanimate;
 struct CombatInventoryItemMagic;
@@ -5031,7 +5031,7 @@ void* CombatMagicCasterReanimate_ctor(CombatMagicCasterReanimate* apArg1, Combat
 }
 }   // namespace ns_CombatMagicCasterReanimate_ctor
 
-// @f4 0x141058b80
+// @f4 0x141058b80  game/ai/combat/CombatMagicCaster.cpp:1994
 namespace ns_CombatMagicCasterReanimate_dtor {
 struct CombatMagicCasterReanimate;
 struct CombatProjectileAimController;
@@ -5090,7 +5090,7 @@ void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
 }
 }   // namespace ns_CombatMagicCasterReanimate_dtor
 
-// @f4 0x141058c40
+// @f4 0x141058c40  game/ai/combat/CombatMagicCaster.cpp:155
 namespace ns_CombatMagicCasterReanimate_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
@@ -5145,7 +5145,7 @@ CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
 }
 }   // namespace ns_CombatMagicCasterReanimate_GetCategory
 
-// @f4 0x141058c90
+// @f4 0x141058c90  game/ai/combat/CombatMagicCaster.cpp:154
 namespace ns_CombatMagicCasterReanimate_GetMagicTarget {
 struct CombatMagicCasterReanimate;
 struct CombatController;
@@ -5171,7 +5171,7 @@ CombatController* CombatMagicCasterReanimate_GetMagicTarget(CombatMagicCasterRea
 }
 }   // namespace ns_CombatMagicCasterReanimate_GetMagicTarget
 
-// @f4 0x141058df0
+// @f4 0x141058df0  game/ai/combat/CombatMagicCaster.cpp:2035
 namespace ns_CombatMagicCasterReanimate_CheckStartCast {
 
 

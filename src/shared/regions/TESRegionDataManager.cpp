@@ -10,7 +10,7 @@
 #include "types/TESRegionDataManager.h"
 #include "enums/REGION_DATA_ID.h"
 
-// @f4 0x14028e030
+// @f4 0x14028e030  shared/regions/TESRegionDataManager.cpp:27
 namespace ns_TESRegionDataManager_ctor {
 class TESRegionDataManager {
 public:
@@ -26,7 +26,7 @@ TESRegionDataManager* TESRegionDataManager_ctor(TESRegionDataManager* self)
 }
 }   // namespace ns_TESRegionDataManager_ctor
 
-// @f4 0x14028e050
+// @f4 0x14028e050  shared/regions/TESRegionDataManager.cpp:37
 namespace ns_TESRegionDataManager_ConstructRegionData {
 extern __declspec(thread) uint32_t etMemContextS;                 // form type being loaded on this thread
 
@@ -163,7 +163,7 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t aType)
 }
 }   // namespace ns_TESRegionDataManager_ConstructRegionData
 
-// @f4 0x14028e220
+// @f4 0x14028e220  shared/regions/TESRegionDataManager.cpp:83
 // The region data as region objects data when its type is 2, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -180,7 +180,7 @@ TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* d
     return 0;
 }
 
-// @f4 0x14028e260
+// @f4 0x14028e260  shared/regions/TESRegionDataManager.cpp:95
 // The region data as region weather data when its type is 3, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -197,7 +197,7 @@ TESRegionDataWeather* TESRegionDataManager::IsRegionDataWeather(TESRegionData* d
     return 0;
 }
 
-// @f4 0x14028e2a0
+// @f4 0x14028e2a0  shared/regions/TESRegionDataManager.cpp:107
 // The region data as region map data when its type is 4, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -214,7 +214,7 @@ TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* data) con
     return 0;
 }
 
-// @f4 0x14028e2e0
+// @f4 0x14028e2e0  shared/regions/TESRegionDataManager.cpp:119
 // The region data as region landscape data when its type is 5, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -231,7 +231,7 @@ TESRegionDataLandscape* TESRegionDataManager::IsRegionDataLandscape(TESRegionDat
     return 0;
 }
 
-// @f4 0x14028e320
+// @f4 0x14028e320  shared/regions/TESRegionDataManager.cpp:131
 // The region data as region grass data when its type is 6, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -248,7 +248,7 @@ TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* data)
     return 0;
 }
 
-// @f4 0x14028e360
+// @f4 0x14028e360  shared/regions/TESRegionDataManager.cpp:143
 // The region data as region sound data when its type is 7, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -265,7 +265,7 @@ TESRegionDataSound* TESRegionDataManager::IsRegionDataSound(TESRegionData* data)
     return 0;
 }
 
-// @f4 0x14028e3a0
+// @f4 0x14028e3a0  shared/regions/TESRegionDataManager.cpp:156
 namespace ns_TESRegionDataManager_LoadRegionData {
 enum ChunkID
 {
@@ -509,7 +509,7 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
     return object;
 }
 
-// @f4 0x14028e640
+// @f4 0x14028e640  shared/regions/TESRegionDataManager.h:63
 struct UnkObject {
     uint64_t unk00;
     void* unk08;

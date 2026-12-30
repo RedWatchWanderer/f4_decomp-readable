@@ -14,7 +14,7 @@
 #include "NiAVObject.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x14072f150
+// @f4 0x14072f150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -28,7 +28,7 @@ bool BSTempEffectDebris_lambda_3917b636_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call
 
-// @f4 0x14072f1a0
+// @f4 0x14072f1a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectDebris_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
@@ -59,7 +59,7 @@ char BSTempEffectDebris_lambda_4b841932_operator_call(void* aHandle, ModelDBEntr
 }
 }   // namespace ns_BSTempEffectDebris_lambda_4b841932_operator_call
 
-// @f4 0x14072f1f0
+// @f4 0x14072f1f0  shared/tempeffects/BSTempEffectDebris.cpp:66
 namespace ns_BSTempEffectDebris_ctor {
 struct BSTempEffectDebris;
 
@@ -88,7 +88,7 @@ BSTempEffectDebris* BSTempEffectDebris_ctor(BSTempEffectDebris* apThis)
 }
 }   // namespace ns_BSTempEffectDebris_ctor
 
-// @f4 0x14072f610
+// @f4 0x14072f610  shared/tempeffects/BSTempEffectDebris.cpp:168
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData;
 }
@@ -149,7 +149,7 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     return;
 }
 
-// @f4 0x14072f6c0
+// @f4 0x14072f6c0  shared/tempeffects/BSTempEffectDebris.cpp:241
 namespace ns_BSTempEffectDebris_InitHavok {
 class NiNode;
 class Actor;
@@ -341,7 +341,7 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 }
 }   // namespace ns_BSTempEffectDebris_InitHavok
 
-// @f4 0x14072f9e0
+// @f4 0x14072f9e0  shared/tempeffects/BSTempEffectDebris.cpp:355
 namespace ns_BSTempEffectDebris_Get3D {
 struct BSTempEffectDebris {
     uint64_t unk00;
@@ -358,7 +358,7 @@ NiAVObject* BSTempEffectDebris_Get3D(const BSTempEffectDebris* self) {
 }
 }   // namespace ns_BSTempEffectDebris_Get3D
 
-// @f4 0x14072f9f0
+// @f4 0x14072f9f0  shared/tempeffects/BSTempEffectDebris.cpp:305
 
 // A node of the global doubly-linked list.  src: reasoned from the field accesses.
 struct ListNode {
@@ -402,7 +402,7 @@ void BSTempEffectDebris::AddtoDebrisCounter(BSTempEffectDebris* value) {
 }
 
 
-// @f4 0x14072fa70
+// @f4 0x14072fa70  shared/tempeffects/BSTempEffectDebris.cpp:315
 namespace ns_BSTempEffectDebris_RemoveFromDebrisCounter {
 class BSTempEffectDebris;
 // A node of the global list: next, previous and the item.
@@ -488,7 +488,7 @@ void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* abDebrisObje
 }
 }   // namespace ns_BSTempEffectDebris_RemoveFromDebrisCounter
 
-// @f4 0x14072fb90
+// @f4 0x14072fb90  shared/tempeffects/BSTempEffectDebris.cpp:336
 namespace ns_BSTempEffectDebris_LimitDebrisObjects {
 struct QueueItem {
     uint8_t unk00[0x41];
@@ -525,7 +525,7 @@ void BSTempEffectDebris_LimitDebrisObjects() {
 }
 }   // namespace ns_BSTempEffectDebris_LimitDebrisObjects
 
-// @f4 0x14072fbe0
+// @f4 0x14072fbe0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -533,7 +533,7 @@ unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x14072fbf0
+// @f4 0x14072fbf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -547,7 +547,7 @@ bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call
 
-// @f4 0x14072fc70
+// @f4 0x14072fc70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -561,7 +561,7 @@ bool BSTempEffectDebris_lambda_e6675e91_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call
 
-// @f4 0x14072fd00
+// @f4 0x14072fd00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectDebris_lambda_f57227a3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -574,7 +574,7 @@ bool BSTempEffectDebris_lambda_f57227a3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTempEffectDebris_lambda_f57227a3_operator_call
 
-// @f4 0x14072fd20
+// @f4 0x14072fd20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -588,7 +588,7 @@ bool BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl
 
-// @f4 0x14072fd70
+// @f4 0x14072fd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -608,7 +608,7 @@ bool BSTempEffectDebris_lambda_2a5ef3b9_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call
 
-// @f4 0x14072fdc0
+// @f4 0x14072fdc0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -663,7 +663,7 @@ extern "C" void BSList_BSTempEffectDebris_dtor(BSListBase* self)
 }
 }   // namespace ns_BSList_BSTempEffectDebris_dtor
 
-// @f4 0x14072ff30
+// @f4 0x14072ff30  bscore/bslist.inl:267
 namespace ns_BSPointerListBase_BSTempEffectDebris_dtor {
 extern "C" void* BSPointerListBase_BSTempEffectDebris_vftable;
 extern "C" void* BSListBase_BSTempEffectDebris_vftable;
@@ -848,7 +848,7 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSTempEffectDebris_scalar_deleting_dtor
 
-// @f4 0x1407301a0
+// @f4 0x1407301a0  bscore/bslist.inl:438
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -876,7 +876,7 @@ uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t el
     return callResult1;
 }
 
-// @f4 0x140730240
+// @f4 0x140730240  bscore/bslist.inl:283
 namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -900,7 +900,7 @@ extern "C" void BSPointerListBase_BSTempEffectDebris_DeleteItem(void* self, NiTM
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem
 
-// @f4 0x1407302c0
+// @f4 0x1407302c0  shared/tempeffects/BSTempEffectDebris.h:47
 extern const NiRTTI BSTempEffectDebris_ms_RTTI;
 
 
@@ -910,7 +910,7 @@ const NiRTTI* BSTempEffectDebris::GetRTTI() const
     return &BSTempEffectDebris_ms_RTTI;
 }
 
-// @f4 0x1407302d0
+// @f4 0x1407302d0  bscore/bslist.inl:40
 namespace ns_BSListBase_BSTempEffectDebris_GetSize {
 struct Object
 {
@@ -925,7 +925,7 @@ uint32_t BSListBase_BSTempEffectDebris_GetSize(const Object* object)
 }
 }   // namespace ns_BSListBase_BSTempEffectDebris_GetSize
 
-// @f4 0x1407302e0
+// @f4 0x1407302e0  bscore/bslist.inl:74
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -936,7 +936,7 @@ void* BSListBase_BSTempEffectDebris_GetTailPos(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x1407302f0
+// @f4 0x1407302f0  shared/tempeffects/BSTempEffectDebris.h:63
 namespace ns_BSTempEffectDebris_GetType {
 // src: RTTI .?AVBSTempEffectDebris@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -952,7 +952,7 @@ uint32_t BSTempEffectDebris::GetType()
 }
 }   // namespace ns_BSTempEffectDebris_GetType
 
-// @f4 0x140730300
+// @f4 0x140730300  bscore/bslist.inl:46
 namespace ns_BSListBase_BSTempEffectDebris_IsEmpty {
 // BSListBase_BSTempEffectDebris_IsEmpty: whether the 32-bit value at +0x18 is zero.
 // src: reasoned (name unknown)
@@ -971,7 +971,7 @@ bool Object::BSListBase_BSTempEffectDebris_IsEmpty()
 }
 }   // namespace ns_BSListBase_BSTempEffectDebris_IsEmpty
 
-// @f4 0x140730310
+// @f4 0x140730310  bscore/bslist.inl:277
 namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem {
 class MemoryManager;
 
@@ -990,7 +990,7 @@ void* BSPointerListBase_BSTempEffectDebris_NewItem()
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem
 
-// @f4 0x140730350
+// @f4 0x140730350  bscore/bslist.inl:52
 namespace ns_BSListBase_BSTempEffectDebris_RemoveAll {
 // Layout of BSListItem from PDB 1.10.155 (src: data/pdb155_types.h)
 struct BSListItem
@@ -1031,7 +1031,7 @@ void BSListBase_BSTempEffectDebris_RemoveAll(BSListBase *apList)
 }
 }   // namespace ns_BSListBase_BSTempEffectDebris_RemoveAll
 
-// @f4 0x1407303a0
+// @f4 0x1407303a0  bscore/bslist.inl:333
 namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead {
 // Adapted from the saved reviewed reference; original concrete FO4 type is unknown.
 struct Node { Node* next; Node* previous; void* data; };
@@ -1047,7 +1047,7 @@ void* List::BSPointerListBase_BSTempEffectDebris_RemoveHead() {
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveHead
 
-// @f4 0x1407303f0
+// @f4 0x1407303f0  bscore/bslist.inl:379
 namespace ns_BSPointerListBase_BSTempEffectDebris_RemovePos {
 class BSTempEffectDebris;
 
@@ -1112,7 +1112,7 @@ BSTempEffectDebris* BSPointerListBase<BSTempEffectDebris*>::RemovePos(void*& kPo
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemovePos
 
-// @f4 0x140730490
+// @f4 0x140730490  bscore/bslist.inl:356
 namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveTail {
 struct Node {
     Node* prev;
@@ -1144,7 +1144,7 @@ extern "C" void* BSPointerListBase_BSTempEffectDebris_RemoveTail(List* self)
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_RemoveTail
 
-// @f4 0x142a63d20
+// @f4 0x142a63d20  shared/tempeffects/BSTempEffectDebris.cpp:62
 namespace ns_init_BSTempEffectDebris_DebrisLimitList {
 void atexit_BSTempEffectDebris_DebrisLimitList();
 int atexit_atonexit(void (*fn)());
@@ -1157,7 +1157,7 @@ int RegisterExitDestructor_BSList_BSTempEffectDebris()
 }
 }   // namespace ns_init_BSTempEffectDebris_DebrisLimitList
 
-// @f4 0x142a63d30
+// @f4 0x142a63d30  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris();
@@ -1177,7 +1177,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTemp
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris
 
-// @f4 0x142a63d60
+// @f4 0x142a63d60  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1186,7 +1186,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a63d70
+// @f4 0x142a63d70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
@@ -1198,7 +1198,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectDebris
 
-// @f4 0x142a63d80
+// @f4 0x142a63d80  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1208,7 +1208,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempE
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectDebris);
 }
 
-// @f4 0x142a63d90
+// @f4 0x142a63d90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
@@ -1220,7 +1220,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectDebris
 
-// @f4 0x142a63da0
+// @f4 0x142a63da0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
@@ -1232,7 +1232,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebr
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectDebris
 
-// @f4 0x142a63db0
+// @f4 0x142a63db0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris();
 void atexit_atonexit(void (*cleanup)());
@@ -1244,7 +1244,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectDebris
 
-// @f4 0x142a63dc0
+// @f4 0x142a63dc0  shared/tempeffects/BSTempEffectDebris.cpp:60
 namespace ns_init_BSTempEffectDebris_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -1259,7 +1259,7 @@ void init_BSTempEffectDebris_ms_RTTI()
 }
 }   // namespace ns_init_BSTempEffectDebris_ms_RTTI
 
-// @f4 0x142a63de0
+// @f4 0x142a63de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSTempEffectDebris {
 extern float DEG_1_BSTempEffectDebris;
 extern float DEG_15_BSTempEffectDebris;
@@ -1271,7 +1271,7 @@ void init_DEG_15_BSTempEffectDebris()
 }
 }   // namespace ns_init_DEG_15_BSTempEffectDebris
 
-// @f4 0x142a63e00
+// @f4 0x142a63e00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSTempEffectDebris {
 extern float DEG_TO_RAD_BSTempEffectDebris;
 extern float DEG_1_BSTempEffectDebris;
@@ -1282,7 +1282,7 @@ void init_DEG_1_BSTempEffectDebris()
 }
 }   // namespace ns_init_DEG_1_BSTempEffectDebris
 
-// @f4 0x142a63e20
+// @f4 0x142a63e20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSTempEffectDebris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1291,7 +1291,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectDebris()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectDebris, 0);
 }
 
-// @f4 0x142a63e30
+// @f4 0x142a63e30  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BSTempEffectDebris;
 extern float fBS2HkScaleSC_BSTempEffectDebris;
 
@@ -1301,7 +1301,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSTempEffectDebris()
     fBS2HkScaleSC_BSTempEffectDebris = 1.0f / fHk2BSScaleSC_BSTempEffectDebris;
 }
 
-// @f4 0x142a63e50
+// @f4 0x142a63e50  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectDebris {
 extern float DEG_15_BSTempEffectDebris;
 extern float fMaxAngleToConsiderForwardC_BSTempEffectDebris;
@@ -1312,7 +1312,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectDebris()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectDebris
 
-// @f4 0x142a63e70
+// @f4 0x142a63e70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BSTempEffectDebris {
 extern float DEG_1_BSTempEffectDebris;
 extern float fSmallAngleS_BSTempEffectDebris;
@@ -1323,7 +1323,7 @@ void init_Movement_Constants_fSmallAngleS_BSTempEffectDebris()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSTempEffectDebris
 
-// @f4 0x142a63e90
+// @f4 0x142a63e90  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectDebris {
 extern float DEG_1_BSTempEffectDebris;
 extern float fSmallAngleSpeedS_BSTempEffectDebris;
@@ -1334,7 +1334,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectDebris()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectDebris
 
-// @f4 0x142a63eb0
+// @f4 0x142a63eb0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectDebris {
 extern float fBS2HkScaleSC_BSTempEffectDebris;
 extern float vBS2HkScaleSC_BSTempEffectDebris;
@@ -1350,7 +1350,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSTempEffectDebris()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectDebris
 
-// @f4 0x142a63ee0
+// @f4 0x142a63ee0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTempEffectDebris {
 extern float fHk2BSScaleSC_BSTempEffectDebris;
 extern float vHk2BSScaleSC_BSTempEffectDebris;

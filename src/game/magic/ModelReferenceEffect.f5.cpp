@@ -20,7 +20,7 @@
 #include "types/NiControllerSequence.h"
 #include "types/BGSLoadGameSubBuffer.h"
 
-// @f4 0x140c75f20
+// @f4 0x140c75f20  game/magic/ModelReferenceEffect.cpp:172
 namespace ns_ModelReferenceEffect_CheckArtReady {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

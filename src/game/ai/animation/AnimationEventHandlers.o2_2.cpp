@@ -10216,7 +10216,7 @@ ZeroPitchHandler* ZeroPitchHandler_scalar_deleting_dtor(ZeroPitchHandler* handle
 }
 }   // namespace ns_ZeroPitchHandler_scalar_deleting_dtor
 
-// @f4 0x140f87560
+// @f4 0x140f87560  bscore/BSTScatterTable.h:209
 
 struct EventContext;
 struct EventSource;
@@ -10241,7 +10241,7 @@ void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* bind
     }
 }
 
-// @f4 0x140f875b0
+// @f4 0x140f875b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10271,7 +10271,7 @@ Handler* BSTDerivedCreator_Create_ActionActivateDoneHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler
 
-// @f4 0x140f87610
+// @f4 0x140f87610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AddRagdollHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10301,7 +10301,7 @@ Handler* BSTDerivedCreator_Create_AddRagdollHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AddRagdollHandler
 
-// @f4 0x140f87670
+// @f4 0x140f87670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler {
 struct MemoryManager;
 
@@ -10337,7 +10337,7 @@ AlertStateChangeHandler* BSTDerivedCreator_Create_AlertStateChangeHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler
 
-// @f4 0x140f876d0
+// @f4 0x140f876d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AllowRotationHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10367,7 +10367,7 @@ Handler* BSTDerivedCreator_Create_AllowRotationHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AllowRotationHandler
 
-// @f4 0x140f87730
+// @f4 0x140f87730  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10397,7 +10397,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler
 
-// @f4 0x140f87790
+// @f4 0x140f87790  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraEndHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10427,7 +10427,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraEndHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraEndHandler
 
-// @f4 0x140f877f0
+// @f4 0x140f877f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraStartHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10457,7 +10457,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraStartHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimatedCameraStartHandler
 
-// @f4 0x140f87850
+// @f4 0x140f87850  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationDrivenHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10487,7 +10487,7 @@ Handler* BSTDerivedCreator_Create_AnimationDrivenHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimationDrivenHandler
 
-// @f4 0x140f878b0
+// @f4 0x140f878b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationObjectDrawHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10517,7 +10517,7 @@ Handler* BSTDerivedCreator_Create_AnimationObjectDrawHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimationObjectDrawHandler
 
-// @f4 0x140f87910
+// @f4 0x140f87910  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationObjectLoadHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10547,7 +10547,7 @@ Handler* BSTDerivedCreator_Create_AnimationObjectLoadHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimationObjectLoadHandler
 
-// @f4 0x140f87970
+// @f4 0x140f87970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnticipateAttackHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10577,7 +10577,7 @@ Handler* BSTDerivedCreator_Create_AnticipateAttackHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnticipateAttackHandler
 
-// @f4 0x140f879d0
+// @f4 0x140f879d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ArrowAttachHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10607,7 +10607,7 @@ Handler* BSTDerivedCreator_Create_ArrowAttachHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_ArrowAttachHandler
 
-// @f4 0x140f87a30
+// @f4 0x140f87a30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ArrowDetachHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10637,7 +10637,7 @@ Handler* BSTDerivedCreator_Create_ArrowDetachHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_ArrowDetachHandler
 
-// @f4 0x140f87a90
+// @f4 0x140f87a90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttachReferenceHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10667,7 +10667,7 @@ Handler* BSTDerivedCreator_Create_AttachReferenceHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttachReferenceHandler
 
-// @f4 0x140f87af0
+// @f4 0x140f87af0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler0 {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10697,7 +10697,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler0()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler0
 
-// @f4 0x140f87b50
+// @f4 0x140f87b50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler1 {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10727,7 +10727,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler1()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler1
 
-// @f4 0x140f87bb0
+// @f4 0x140f87bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10751,7 +10751,7 @@ AttackStateChangeHandler2* BSTDerivedCreator_Create_AttackStateChangeHandler2()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2
 
-// @f4 0x140f87c10
+// @f4 0x140f87c10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler3 {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10781,7 +10781,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler3()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler3
 
-// @f4 0x140f87c70
+// @f4 0x140f87c70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler4 {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10811,7 +10811,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler4()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler4
 
-// @f4 0x140f87cd0
+// @f4 0x140f87cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10841,7 +10841,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler
 
-// @f4 0x140f87d30
+// @f4 0x140f87d30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStopHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10871,7 +10871,7 @@ Handler* BSTDerivedCreator_Create_AttackStopHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStopHandler
 
-// @f4 0x140f87d90
+// @f4 0x140f87d90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackWinEndHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10901,7 +10901,7 @@ Handler* BSTDerivedCreator_Create_AttackWinEndHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackWinEndHandler
 
-// @f4 0x140f87df0
+// @f4 0x140f87df0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackWinStartHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10931,7 +10931,7 @@ Handler* BSTDerivedCreator_Create_AttackWinStartHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackWinStartHandler
 
-// @f4 0x140f87e50
+// @f4 0x140f87e50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundFadeHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10961,7 +10961,7 @@ Handler* BSTDerivedCreator_Create_AwakeSoundFadeHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AwakeSoundFadeHandler
 
-// @f4 0x140f87eb0
+// @f4 0x140f87eb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundPauseHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -10991,7 +10991,7 @@ Handler* BSTDerivedCreator_Create_AwakeSoundPauseHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AwakeSoundPauseHandler
 
-// @f4 0x140f87f10
+// @f4 0x140f87f10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundResumeHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11021,7 +11021,7 @@ Handler* BSTDerivedCreator_Create_AwakeSoundResumeHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AwakeSoundResumeHandler
 
-// @f4 0x140f87f70
+// @f4 0x140f87f70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler {
 struct MemoryManager;
 
@@ -11077,7 +11077,7 @@ IHandlerFunctor<Actor, BSFixedString>* AwakeSoundStopHandlerCreator::BSTDerivedC
 }
 }   // namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler
 
-// @f4 0x140f87fd0
+// @f4 0x140f87fd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BedEnterHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11107,7 +11107,7 @@ Handler* BSTDerivedCreator_Create_BedEnterHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BedEnterHandler
 
-// @f4 0x140f88030
+// @f4 0x140f88030  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BedFurnitureExitHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11137,7 +11137,7 @@ Handler* BSTDerivedCreator_Create_BedFurnitureExitHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BedFurnitureExitHandler
 
-// @f4 0x140f88090
+// @f4 0x140f88090  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowDrawnHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11167,7 +11167,7 @@ Handler* BSTDerivedCreator_Create_BowDrawnHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BowDrawnHandler
 
-// @f4 0x140f880f0
+// @f4 0x140f880f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowReleaseHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11197,7 +11197,7 @@ Handler* BSTDerivedCreator_Create_BowReleaseHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BowReleaseHandler
 
-// @f4 0x140f88150
+// @f4 0x140f88150  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11233,7 +11233,7 @@ BowZoomStartHandler* BSTDerivedCreator_Create_BowZoomStartHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler
 
-// @f4 0x140f881b0
+// @f4 0x140f881b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowZoomStopHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11263,7 +11263,7 @@ Handler* BSTDerivedCreator_Create_BowZoomStopHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BowZoomStopHandler
 
-// @f4 0x140f88210
+// @f4 0x140f88210  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraOverrideStartHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11293,7 +11293,7 @@ Handler* BSTDerivedCreator_Create_CameraOverrideStartHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_CameraOverrideStartHandler
 
-// @f4 0x140f88270
+// @f4 0x140f88270  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraOverrideStopHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11323,7 +11323,7 @@ Handler* BSTDerivedCreator_Create_CameraOverrideStopHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_CameraOverrideStopHandler
 
-// @f4 0x140f882d0
+// @f4 0x140f882d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraShakeHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -11353,7 +11353,7 @@ Handler* BSTDerivedCreator_Create_CameraShakeHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_CameraShakeHandler
 
-// @f4 0x140f88330
+// @f4 0x140f88330  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ChairEnterHandler {
 struct MemoryPool;
 
@@ -11384,7 +11384,7 @@ ChairEnterHandler* BSTDerivedCreator_Create_ChairEnterHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_ChairEnterHandler
 
-// @f4 0x140f88390
+// @f4 0x140f88390  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ChairFurnitureExitHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11412,7 +11412,7 @@ void* BSTDerivedCreator_Create_ChairFurnitureExitHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ChairFurnitureExitHandler
 
-// @f4 0x140f883f0
+// @f4 0x140f883f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CullFurnitureBoneHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11440,7 +11440,7 @@ void* BSTDerivedCreator_Create_CullFurnitureBoneHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_CullFurnitureBoneHandler
 
-// @f4 0x140f88450
+// @f4 0x140f88450  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CullWeaponsHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11468,7 +11468,7 @@ void* BSTDerivedCreator_Create_CullWeaponsHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_CullWeaponsHandler
 
-// @f4 0x140f884b0
+// @f4 0x140f884b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DeathEmoteHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11496,7 +11496,7 @@ void* BSTDerivedCreator_Create_DeathEmoteHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DeathEmoteHandler
 
-// @f4 0x140f88510
+// @f4 0x140f88510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DeathStopHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11524,7 +11524,7 @@ void* BSTDerivedCreator_Create_DeathStopHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DeathStopHandler
 
-// @f4 0x140f88570
+// @f4 0x140f88570  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DesyncInteractionHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11552,7 +11552,7 @@ void* BSTDerivedCreator_Create_DesyncInteractionHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DesyncInteractionHandler
 
-// @f4 0x140f885d0
+// @f4 0x140f885d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCharacterBumperHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11580,7 +11580,7 @@ void* BSTDerivedCreator_Create_DisableCharacterBumperHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DisableCharacterBumperHandler
 
-// @f4 0x140f88630
+// @f4 0x140f88630  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCharacterPitchHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11608,7 +11608,7 @@ void* BSTDerivedCreator_Create_DisableCharacterPitchHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DisableCharacterPitchHandler
 
-// @f4 0x140f88690
+// @f4 0x140f88690  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCollisionHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11636,7 +11636,7 @@ void* BSTDerivedCreator_Create_DisableCollisionHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DisableCollisionHandler
 
-// @f4 0x140f886f0
+// @f4 0x140f886f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DoNotInterruptAnimationHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11664,7 +11664,7 @@ void* BSTDerivedCreator_Create_DoNotInterruptAnimationHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_DoNotInterruptAnimationHandler
 
-// @f4 0x140f88750
+// @f4 0x140f88750  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EjectShellCasingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11692,7 +11692,7 @@ void* BSTDerivedCreator_Create_EjectShellCasingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_EjectShellCasingHandler
 
-// @f4 0x140f887b0
+// @f4 0x140f887b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCharacterBumperHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11720,7 +11720,7 @@ void* BSTDerivedCreator_Create_EnableCharacterBumperHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_EnableCharacterBumperHandler
 
-// @f4 0x140f88810
+// @f4 0x140f88810  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCharacterPitchHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11748,7 +11748,7 @@ void* BSTDerivedCreator_Create_EnableCharacterPitchHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_EnableCharacterPitchHandler
 
-// @f4 0x140f88870
+// @f4 0x140f88870  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11794,7 +11794,7 @@ EnableCollisionHandler* BSTDerivedCreator<EnableCollisionHandler, IHandlerFuncto
 }
 }   // namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler
 
-// @f4 0x140f888d0
+// @f4 0x140f888d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EndSummonAnimationHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11822,7 +11822,7 @@ void* BSTDerivedCreator_Create_EndSummonAnimationHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_EndSummonAnimationHandler
 
-// @f4 0x140f88930
+// @f4 0x140f88930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FaceEmotionalIdleHandler {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11878,7 +11878,7 @@ template IHandlerFunctor<Actor, BSFixedString>*
 BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString> >::Create();
 }   // namespace ns_BSTDerivedCreator_Create_FaceEmotionalIdleHandler
 
-// @f4 0x140f88990
+// @f4 0x140f88990  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11906,7 +11906,7 @@ void* BSTDerivedCreator_Create_FlightActionEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightActionEndHandler
 
-// @f4 0x140f889f0
+// @f4 0x140f889f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionEntryEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11934,7 +11934,7 @@ void* BSTDerivedCreator_Create_FlightActionEntryEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightActionEntryEndHandler
 
-// @f4 0x140f88a50
+// @f4 0x140f88a50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionGrabHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11962,7 +11962,7 @@ void* BSTDerivedCreator_Create_FlightActionGrabHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightActionGrabHandler
 
-// @f4 0x140f88ab0
+// @f4 0x140f88ab0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11990,7 +11990,7 @@ void* BSTDerivedCreator_Create_FlightActionHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightActionHandler
 
-// @f4 0x140f88b10
+// @f4 0x140f88b10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionReleaseHandler {
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -12020,7 +12020,7 @@ Handler* BSTDerivedCreator_Create_FlightActionReleaseHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightActionReleaseHandler
 
-// @f4 0x140f88b70
+// @f4 0x140f88b70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightCrashLandStartHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12048,7 +12048,7 @@ void* BSTDerivedCreator_Create_FlightCrashLandStartHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightCrashLandStartHandler
 
-// @f4 0x140f88bd0
+// @f4 0x140f88bd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightCruisingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12076,7 +12076,7 @@ void* BSTDerivedCreator_Create_FlightCruisingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightCruisingHandler
 
-// @f4 0x140f88c30
+// @f4 0x140f88c30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightHoveringHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12104,7 +12104,7 @@ void* BSTDerivedCreator_Create_FlightHoveringHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightHoveringHandler
 
-// @f4 0x140f88c90
+// @f4 0x140f88c90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightLandEndHandler {
 // BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>::Create  // src: PDB 1.10.155
 // Allocates a FlightLandEndHandler and sets its reference count and vtable.
@@ -12138,7 +12138,7 @@ void* BSTDerivedCreator_Create_FlightLandEndHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightLandEndHandler
 
-// @f4 0x140f88cf0
+// @f4 0x140f88cf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightLandHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -12167,7 +12167,7 @@ FlightLandHandler* BSTDerivedCreator_Create_FlightLandHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightLandHandler
 
-// @f4 0x140f88d50
+// @f4 0x140f88d50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightLandingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12195,7 +12195,7 @@ void* BSTDerivedCreator_Create_FlightLandingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightLandingHandler
 
-// @f4 0x140f88db0
+// @f4 0x140f88db0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightPerchingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12223,7 +12223,7 @@ void* BSTDerivedCreator_Create_FlightPerchingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightPerchingHandler
 
-// @f4 0x140f88e10
+// @f4 0x140f88e10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightTakeOffHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12251,7 +12251,7 @@ void* BSTDerivedCreator_Create_FlightTakeOffHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_FlightTakeOffHandler
 
-// @f4 0x140f88e70
+// @f4 0x140f88e70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GetUpEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12279,7 +12279,7 @@ void* BSTDerivedCreator_Create_GetUpEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_GetUpEndHandler
 
-// @f4 0x140f88ed0
+// @f4 0x140f88ed0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GetUpStartHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12307,7 +12307,7 @@ void* BSTDerivedCreator_Create_GetUpStartHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_GetUpStartHandler
 
-// @f4 0x140f88f30
+// @f4 0x140f88f30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GunDownStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12335,7 +12335,7 @@ void* BSTDerivedCreator_Create_GunDownStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_GunDownStateChangeHandler
 
-// @f4 0x140f88f90
+// @f4 0x140f88f90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingOffHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12363,7 +12363,7 @@ void* BSTDerivedCreator_Create_HeadTrackingOffHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_HeadTrackingOffHandler
 
-// @f4 0x140f88ff0
+// @f4 0x140f88ff0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingOnHandler {
 // BSTDerivedCreator_Create_HeadTrackingOnHandler: virtual function slot 1 of ?$BSTDerivedCreator@VHeadTrackingOnHandler@@V?$IHandlerFunctor@VActor@@VBSFixedString@@.
 // Lazily initialises the shared heap, allocates an object, and stamps the HeadTrackingOnHandler vftable.
@@ -12396,7 +12396,7 @@ void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_HeadTrackingOnHandler
 
-// @f4 0x140f89050
+// @f4 0x140f89050  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOffHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12424,7 +12424,7 @@ void* BSTDerivedCreator_Create_HeadTrackingRotationOffHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOffHandler
 
-// @f4 0x140f890b0
+// @f4 0x140f890b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOnHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12452,7 +12452,7 @@ void* BSTDerivedCreator_Create_HeadTrackingRotationOnHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOnHandler
 
-// @f4 0x140f89110
+// @f4 0x140f89110  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HitFrameHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12480,7 +12480,7 @@ void* BSTDerivedCreator_Create_HitFrameHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_HitFrameHandler
 
-// @f4 0x140f89170
+// @f4 0x140f89170  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HolotapeLoadedHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12508,7 +12508,7 @@ void* BSTDerivedCreator_Create_HolotapeLoadedHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_HolotapeLoadedHandler
 
-// @f4 0x140f891d0
+// @f4 0x140f891d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleDialogueEnterHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12536,7 +12536,7 @@ void* BSTDerivedCreator_Create_IdleDialogueEnterHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_IdleDialogueEnterHandler
 
-// @f4 0x140f89230
+// @f4 0x140f89230  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleDialogueExitHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12564,7 +12564,7 @@ void* BSTDerivedCreator_Create_IdleDialogueExitHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_IdleDialogueExitHandler
 
-// @f4 0x140f89290
+// @f4 0x140f89290  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleFlavorHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12592,7 +12592,7 @@ void* BSTDerivedCreator_Create_IdleFlavorHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_IdleFlavorHandler
 
-// @f4 0x140f892f0
+// @f4 0x140f892f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_InterruptCastHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12620,7 +12620,7 @@ void* BSTDerivedCreator_Create_InterruptCastHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_InterruptCastHandler
 
-// @f4 0x140f89350
+// @f4 0x140f89350  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_JumpAnimEventHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12648,7 +12648,7 @@ void* BSTDerivedCreator_Create_JumpAnimEventHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_JumpAnimEventHandler
 
-// @f4 0x140f893b0
+// @f4 0x140f893b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillActorHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12676,7 +12676,7 @@ void* BSTDerivedCreator_Create_KillActorHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_KillActorHandler
 
-// @f4 0x140f89410
+// @f4 0x140f89410  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillMoveEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12704,7 +12704,7 @@ void* BSTDerivedCreator_Create_KillMoveEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_KillMoveEndHandler
 
-// @f4 0x140f89470
+// @f4 0x140f89470  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillMoveStartHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12732,7 +12732,7 @@ void* BSTDerivedCreator_Create_KillMoveStartHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_KillMoveStartHandler
 
-// @f4 0x140f894d0
+// @f4 0x140f894d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KnockdownHandler {
 // vtable of KnockdownHandler (src: RTTI)
 extern const void* const KnockdownHandler_vftable[];
@@ -12765,7 +12765,7 @@ KnockdownHandler* CreateKnockdownHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_KnockdownHandler
 
-// @f4 0x140f89530
+// @f4 0x140f89530  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KnockdownTargetHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12793,7 +12793,7 @@ void* BSTDerivedCreator_Create_KnockdownTargetHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_KnockdownTargetHandler
 
-// @f4 0x140f89590
+// @f4 0x140f89590  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LeftHandSpellCastHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12821,7 +12821,7 @@ void* BSTDerivedCreator_Create_LeftHandSpellCastHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_LeftHandSpellCastHandler
 
-// @f4 0x140f895f0
+// @f4 0x140f895f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LeftHandSpellFireHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12849,7 +12849,7 @@ void* BSTDerivedCreator_Create_LeftHandSpellFireHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_LeftHandSpellFireHandler
 
-// @f4 0x140f89650
+// @f4 0x140f89650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LoopingActivateHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12877,7 +12877,7 @@ void* BSTDerivedCreator_Create_LoopingActivateHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_LoopingActivateHandler
 
-// @f4 0x140f896b0
+// @f4 0x140f896b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MotionDrivenHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12905,7 +12905,7 @@ void* BSTDerivedCreator_Create_MotionDrivenHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_MotionDrivenHandler
 
-// @f4 0x140f89710
+// @f4 0x140f89710  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MountDismountEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12933,7 +12933,7 @@ void* BSTDerivedCreator_Create_MountDismountEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_MountDismountEndHandler
 
-// @f4 0x140f89770
+// @f4 0x140f89770  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NPCAttachHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12961,7 +12961,7 @@ void* BSTDerivedCreator_Create_NPCAttachHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_NPCAttachHandler
 
-// @f4 0x140f897d0
+// @f4 0x140f897d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NPCDetachHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12989,7 +12989,7 @@ void* BSTDerivedCreator_Create_NPCDetachHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_NPCDetachHandler
 
-// @f4 0x140f89830
+// @f4 0x140f89830  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PairedAttackDialogueHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13017,7 +13017,7 @@ void* BSTDerivedCreator_Create_PairedAttackDialogueHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PairedAttackDialogueHandler
 
-// @f4 0x140f89890
+// @f4 0x140f89890  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PairedStopHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13045,7 +13045,7 @@ void* BSTDerivedCreator_Create_PairedStopHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PairedStopHandler
 
-// @f4 0x140f898f0
+// @f4 0x140f898f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PerformActivationHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13073,7 +13073,7 @@ void* BSTDerivedCreator_Create_PerformActivationHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PerformActivationHandler
 
-// @f4 0x140f89950
+// @f4 0x140f89950  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PickNewIdleHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13101,7 +13101,7 @@ void* BSTDerivedCreator_Create_PickNewIdleHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PickNewIdleHandler
 
-// @f4 0x140f899b0
+// @f4 0x140f899b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PipboyBootSequenceHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13129,7 +13129,7 @@ void* BSTDerivedCreator_Create_PipboyBootSequenceHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PipboyBootSequenceHandler
 
-// @f4 0x140f89a10
+// @f4 0x140f89a10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PitchOverrideEndHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13157,7 +13157,7 @@ void* BSTDerivedCreator_Create_PitchOverrideEndHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PitchOverrideEndHandler
 
-// @f4 0x140f89a70
+// @f4 0x140f89a70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PitchOverrideStartHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13185,7 +13185,7 @@ void* BSTDerivedCreator_Create_PitchOverrideStartHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PitchOverrideStartHandler
 
-// @f4 0x140f89ad0
+// @f4 0x140f89ad0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerBedEnterHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13213,7 +13213,7 @@ void* BSTDerivedCreator_Create_PlayerBedEnterHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerBedEnterHandler
 
-// @f4 0x140f89b30
+// @f4 0x140f89b30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerChairEnterHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13241,7 +13241,7 @@ void* BSTDerivedCreator_Create_PlayerChairEnterHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerChairEnterHandler
 
-// @f4 0x140f89b90
+// @f4 0x140f89b90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerFastEquipSoundHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13269,7 +13269,7 @@ void* BSTDerivedCreator_Create_PlayerFastEquipSoundHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerFastEquipSoundHandler
 
-// @f4 0x140f89bf0
+// @f4 0x140f89bf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerFurnitureExitHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13297,7 +13297,7 @@ void* BSTDerivedCreator_Create_PlayerFurnitureExitHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerFurnitureExitHandler
 
-// @f4 0x140f89c50
+// @f4 0x140f89c50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerSightedStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13325,7 +13325,7 @@ void* BSTDerivedCreator_Create_PlayerSightedStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerSightedStateChangeHandler
 
-// @f4 0x140f89cb0
+// @f4 0x140f89cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13353,7 +13353,7 @@ void* BSTDerivedCreator_Create_PlayerSneakStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler
 
-// @f4 0x140f89d10
+// @f4 0x140f89d10  bssystem/bstcreatefactory.h:110
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -13379,7 +13379,7 @@ void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
     return nullptr;
 }
 
-// @f4 0x140f89d70
+// @f4 0x140f89d70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13407,7 +13407,7 @@ void* BSTDerivedCreator_Create_RagdollAndGetUpHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler
 
-// @f4 0x140f89dd0
+// @f4 0x140f89dd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RagdollStartHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13435,7 +13435,7 @@ void* BSTDerivedCreator_Create_RagdollStartHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RagdollStartHandler
 
-// @f4 0x140f89e30
+// @f4 0x140f89e30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReadyStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13463,7 +13463,7 @@ void* BSTDerivedCreator_Create_ReadyStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ReadyStateChangeHandler
 
-// @f4 0x140f89e90
+// @f4 0x140f89e90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RecoilStopHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13491,7 +13491,7 @@ void* BSTDerivedCreator_Create_RecoilStopHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RecoilStopHandler
 
-// @f4 0x140f89ef0
+// @f4 0x140f89ef0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReevaluateGraphStateHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13519,7 +13519,7 @@ void* BSTDerivedCreator_Create_ReevaluateGraphStateHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ReevaluateGraphStateHandler
 
-// @f4 0x140f89f50
+// @f4 0x140f89f50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RelaxedStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13547,7 +13547,7 @@ void* BSTDerivedCreator_Create_RelaxedStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RelaxedStateChangeHandler
 
-// @f4 0x140f89fb0
+// @f4 0x140f89fb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReloadCompleteHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13575,7 +13575,7 @@ void* BSTDerivedCreator_Create_ReloadCompleteHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ReloadCompleteHandler
 
-// @f4 0x140f8a010
+// @f4 0x140f8a010  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReloadStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13603,7 +13603,7 @@ void* BSTDerivedCreator_Create_ReloadStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ReloadStateChangeHandler
 
-// @f4 0x140f8a070
+// @f4 0x140f8a070  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RemoveRagdollHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13631,7 +13631,7 @@ void* BSTDerivedCreator_Create_RemoveRagdollHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RemoveRagdollHandler
 
-// @f4 0x140f8a0d0
+// @f4 0x140f8a0d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RightHandSpellCastHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13659,7 +13659,7 @@ void* BSTDerivedCreator_Create_RightHandSpellCastHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RightHandSpellCastHandler
 
-// @f4 0x140f8a130
+// @f4 0x140f8a130  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RightHandSpellFireHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13687,7 +13687,7 @@ void* BSTDerivedCreator_Create_RightHandSpellFireHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_RightHandSpellFireHandler
 
-// @f4 0x140f8a190
+// @f4 0x140f8a190  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SandManKillHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13715,7 +13715,7 @@ void* BSTDerivedCreator_Create_SandManKillHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_SandManKillHandler
 
-// @f4 0x140f8a1f0
+// @f4 0x140f8a1f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SightedStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13743,7 +13743,7 @@ void* BSTDerivedCreator_Create_SightedStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_SightedStateChangeHandler
 
-// @f4 0x140f8a250
+// @f4 0x140f8a250  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SneakStateChangeHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13771,7 +13771,7 @@ void* BSTDerivedCreator_Create_SneakStateChangeHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_SneakStateChangeHandler
 
-// @f4 0x140f8a2b0
+// @f4 0x140f8a2b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StaggeredStopHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13799,7 +13799,7 @@ void* BSTDerivedCreator_Create_StaggeredStopHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_StaggeredStopHandler
 
-// @f4 0x140f8a310
+// @f4 0x140f8a310  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StartFloatingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13827,7 +13827,7 @@ void* BSTDerivedCreator_Create_StartFloatingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_StartFloatingHandler
 
-// @f4 0x140f8a370
+// @f4 0x140f8a370  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StartPCapVoiceHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13855,7 +13855,7 @@ void* BSTDerivedCreator_Create_StartPCapVoiceHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_StartPCapVoiceHandler
 
-// @f4 0x140f8a3d0
+// @f4 0x140f8a3d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StopFloatingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13883,7 +13883,7 @@ void* BSTDerivedCreator_Create_StopFloatingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_StopFloatingHandler
 
-// @f4 0x140f8a430
+// @f4 0x140f8a430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StopMountCameraHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13911,7 +13911,7 @@ void* BSTDerivedCreator_Create_StopMountCameraHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_StopMountCameraHandler
 
-// @f4 0x140f8a490
+// @f4 0x140f8a490  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SyncDeferDeathHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -13939,7 +13939,7 @@ void* BSTDerivedCreator_Create_SyncDeferDeathHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_SyncDeferDeathHandler
 
-// @f4 0x140f8a4f0
+// @f4 0x140f8a4f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SyncEarlyExitHandler {
 // BSTDerivedCreator<SyncEarlyExitHandler,IHandlerFunctor<Actor,BSFixedString>>::Create  // src: PDB 1.10.155
 // Allocates a SyncEarlyExitHandler and sets its reference count and vtable.
@@ -13973,7 +13973,7 @@ void* BSTDerivedCreator_Create_SyncEarlyExitHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_SyncEarlyExitHandler
 
-// @f4 0x140f8a550
+// @f4 0x140f8a550  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullBoneHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14001,7 +14001,7 @@ void* BSTDerivedCreator_Create_UncullBoneHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_UncullBoneHandler
 
-// @f4 0x140f8a5b0
+// @f4 0x140f8a5b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullFurnitureBoneHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -14029,7 +14029,7 @@ UncullFurnitureBoneHandler* BSTDerivedCreator_Create_UncullFurnitureBoneHandler(
 }
 }   // namespace ns_BSTDerivedCreator_Create_UncullFurnitureBoneHandler
 
-// @f4 0x140f8a610
+// @f4 0x140f8a610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullWeaponsHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14057,7 +14057,7 @@ void* BSTDerivedCreator_Create_UncullWeaponsHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_UncullWeaponsHandler
 
-// @f4 0x140f8a670
+// @f4 0x140f8a670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UpdateSightedHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14085,7 +14085,7 @@ void* BSTDerivedCreator_Create_UpdateSightedHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_UpdateSightedHandler
 
-// @f4 0x140f8a6d0
+// @f4 0x140f8a6d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UseStealthBoyHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14113,7 +14113,7 @@ void* BSTDerivedCreator_Create_UseStealthBoyHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_UseStealthBoyHandler
 
-// @f4 0x140f8a730
+// @f4 0x140f8a730  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UseStimpakHandler {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -14145,7 +14145,7 @@ UseStimpakHandler* BSTDerivedCreator_Create_UseStimpakHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_UseStimpakHandler
 
-// @f4 0x140f8a790
+// @f4 0x140f8a790  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_VoiceSpellCastHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14173,7 +14173,7 @@ void* BSTDerivedCreator_Create_VoiceSpellCastHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_VoiceSpellCastHandler
 
-// @f4 0x140f8a7f0
+// @f4 0x140f8a7f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_VoiceSpellFireHandler {
 // A voice-spell handler created through the type's factory.  src: RTTI (class key)
 class VoiceSpellFireHandler {
@@ -14212,7 +14212,7 @@ VoiceSpellFireHandler* createFireHandler()
 }
 }   // namespace ns_BSTDerivedCreator_Create_VoiceSpellFireHandler
 
-// @f4 0x140f8a850
+// @f4 0x140f8a850  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponAttachHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14240,7 +14240,7 @@ void* BSTDerivedCreator_Create_WeaponAttachHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponAttachHandler
 
-// @f4 0x140f8a8b0
+// @f4 0x140f8a8b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponBeginDrawHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14268,7 +14268,7 @@ void* BSTDerivedCreator_Create_WeaponBeginDrawHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponBeginDrawHandler
 
-// @f4 0x140f8a910
+// @f4 0x140f8a910  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponBeginSheatheHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14296,7 +14296,7 @@ void* BSTDerivedCreator_Create_WeaponBeginSheatheHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponBeginSheatheHandler
 
-// @f4 0x140f8a970
+// @f4 0x140f8a970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponDetachHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14324,7 +14324,7 @@ void* BSTDerivedCreator_Create_WeaponDetachHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponDetachHandler
 
-// @f4 0x140f8a9d0
+// @f4 0x140f8a9d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponDrawHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14352,7 +14352,7 @@ void* BSTDerivedCreator_Create_WeaponDrawHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponDrawHandler
 
-// @f4 0x140f8aa30
+// @f4 0x140f8aa30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponFireHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14380,7 +14380,7 @@ void* BSTDerivedCreator_Create_WeaponFireHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponFireHandler
 
-// @f4 0x140f8aa90
+// @f4 0x140f8aa90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponSheatheHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14408,7 +14408,7 @@ void* BSTDerivedCreator_Create_WeaponSheatheHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponSheatheHandler
 
-// @f4 0x140f8aaf0
+// @f4 0x140f8aaf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponSwingHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14436,7 +14436,7 @@ void* BSTDerivedCreator_Create_WeaponSwingHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_WeaponSwingHandler
 
-// @f4 0x140f8ab50
+// @f4 0x140f8ab50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ZeroPitchHandler {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -14464,7 +14464,7 @@ void* BSTDerivedCreator_Create_ZeroPitchHandler(void) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_ZeroPitchHandler
 
-// @f4 0x140f8abb0
+// @f4 0x140f8abb0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_ActionActivateDoneHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14497,7 +14497,7 @@ void Destroy(BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor,
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_ActionActivateDoneHandler
 
-// @f4 0x140f8abd0
+// @f4 0x140f8abd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AddRagdollHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14530,7 +14530,7 @@ void Destroy(BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixed
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AddRagdollHandler
 
-// @f4 0x140f8abf0
+// @f4 0x140f8abf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AlertStateChangeHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14563,7 +14563,7 @@ void Destroy(BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, B
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AlertStateChangeHandler
 
-// @f4 0x140f8ac10
+// @f4 0x140f8ac10  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AllowRotationHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14596,7 +14596,7 @@ void Destroy(BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFi
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AllowRotationHandler
 
-// @f4 0x140f8ac30
+// @f4 0x140f8ac30  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraDeltaStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14629,7 +14629,7 @@ void Destroy(BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraDeltaStartHandler
 
-// @f4 0x140f8ac50
+// @f4 0x140f8ac50  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraEndHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14662,7 +14662,7 @@ void Destroy(BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, 
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraEndHandler
 
-// @f4 0x140f8ac70
+// @f4 0x140f8ac70  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraStartHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14695,7 +14695,7 @@ void Destroy(BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraStartHandler
 
-// @f4 0x140f8ac90
+// @f4 0x140f8ac90  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationDrivenHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14728,7 +14728,7 @@ void Destroy(BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BS
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimationDrivenHandler
 
-// @f4 0x140f8acb0
+// @f4 0x140f8acb0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationObjectDrawHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14761,7 +14761,7 @@ void Destroy(BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimationObjectDrawHandler
 
-// @f4 0x140f8acd0
+// @f4 0x140f8acd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationObjectLoadHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14794,7 +14794,7 @@ void Destroy(BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnimationObjectLoadHandler
 
-// @f4 0x140f8acf0
+// @f4 0x140f8acf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnticipateAttackHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -14827,7 +14827,7 @@ void Destroy(BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, B
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_AnticipateAttackHandler
 
-// @f4 0x140f8ad10
+// @f4 0x140f8ad10  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_ArrowAttachHandler {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 

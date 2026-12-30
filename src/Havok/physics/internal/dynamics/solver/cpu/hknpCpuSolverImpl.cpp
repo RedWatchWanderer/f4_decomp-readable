@@ -6,7 +6,7 @@
 #include "shared/Vector4.h"
 #include "shared/hknpDeactivationState.h"
 
-// @f4 0x141a7b0a0
+// @f4 0x141a7b0a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* r)
 {
@@ -16,7 +16,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* r)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), e));
 }
 
-// @f4 0x141a7b480
+// @f4 0x141a7b480  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:98
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 

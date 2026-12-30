@@ -6,7 +6,7 @@
 #include "BSTEventSink.h"
 #include "shared/PipboyDataGroup.h"
 
-// @f4 0x140c3f8e0
+// @f4 0x140c3f8e0  game/interface/PipboySpecialData.cpp:122
 class BSFixedStringCS {
 public:
   explicit BSFixedStringCS(const char *);

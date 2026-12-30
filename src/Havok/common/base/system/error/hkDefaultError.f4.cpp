@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141997440
+// @f4 0x141997440  Havok/common/base/system/error/hkDefaultError.cpp:65
 // Havok 2014.1 hkStackTracer.h, only what this function uses.
 class hkStackTracer
 {

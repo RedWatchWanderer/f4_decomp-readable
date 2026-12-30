@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141a94e40
+// @f4 0x141a94e40  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:28
 namespace ns_hkDisplaySerializeIStream_ctor {
 struct hkDisplaySerializeIStream;
 
@@ -29,7 +29,7 @@ void* hkDisplaySerializeIStream_ctor(hkDisplaySerializeIStream* apArg1, hkStream
 }
 }   // namespace ns_hkDisplaySerializeIStream_ctor
 
-// @f4 0x141a94e70
+// @f4 0x141a94e70  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:32
 namespace ns_hkDisplaySerializeIStream_readQuadVector4 {
 // hkDisplaySerializeIStream::readQuadVector4: reads x, y, z of a vector and clears w.
 // src: symbol map (?readQuadVector4@hkDisplaySerializeIStream@@QEAAXAEAVhkVector4f@@@Z)
@@ -59,7 +59,7 @@ void hkDisplaySerializeIStream::readQuadVector4(hkVector4f& v)
 }
 }   // namespace ns_hkDisplaySerializeIStream_readQuadVector4
 
-// @f4 0x141a94ea0
+// @f4 0x141a94ea0  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:38
 namespace ns_hkDisplaySerializeIStream_readTransform {
 // src: PC_PDB_2019 0x141a94ea0
 extern const float real_3f800000;
@@ -88,7 +88,7 @@ void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 }
 }   // namespace ns_hkDisplaySerializeIStream_readTransform
 
-// @f4 0x141a94f10
+// @f4 0x141a94f10  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:58
 namespace ns_hkDisplaySerializeIStream_readTriangle {
 class hkDisplaySerializeIStream;
 struct Triangle
@@ -114,7 +114,7 @@ void hkDisplaySerializeIStream_readTriangle(hkDisplaySerializeIStream* stream, T
 }
 }   // namespace ns_hkDisplaySerializeIStream_readTriangle
 
-// @f4 0x141a94f90
+// @f4 0x141a94f90  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:77
 namespace ns_hkDisplaySerializeIStream_readGeometry {
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
@@ -160,7 +160,7 @@ void hkDisplaySerializeIStream::readGeometry(hkGeometry& g)
 }
 }   // namespace ns_hkDisplaySerializeIStream_readGeometry
 
-// @f4 0x141a95060
+// @f4 0x141a95060  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:66
 namespace ns_hkDisplaySerializeIStream_readVectorArray {
 // src: PC_PDB_2019 0x141a95060 (Havok/Common/Visualize/Serialize/hkDisplaySerializeIStream.cpp)
 // hkDisplaySerializeIStream::readVectorArray: reads an element count, then appends that many vectors read with
@@ -209,7 +209,7 @@ void hkDisplaySerializeIStream::readVectorArray(hkArray<hkVector4f, hkContainerH
 }
 }   // namespace ns_hkDisplaySerializeIStream_readVectorArray
 
-// @f4 0x141a959f0
+// @f4 0x141a959f0  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:309
 void hkIArchive_readArrayGeneric(void* self, void** out, int count, int flags);
 
 void hkDisplaySerializeIStream_readHash(void* self, void* dest)
@@ -219,7 +219,7 @@ void hkDisplaySerializeIStream_readHash(void* self, void* dest)
     *(void**)dest = result;
 }
 
-// @f4 0x141a95a30
+// @f4 0x141a95a30  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:314
 namespace ns_hkDisplaySerializeIStream_readAabb {
 class hkDisplaySerializeIStream;
 struct hkAabb;
@@ -239,7 +239,7 @@ void hkDisplaySerializeIStream_readAabb(hkDisplaySerializeIStream* apArg1, hkAab
 }
 }   // namespace ns_hkDisplaySerializeIStream_readAabb
 
-// @f4 0x141a95a60
+// @f4 0x141a95a60  Havok/common/serialize/resource/hkResource.inl:16
 struct GlobalVtbl
 {
     uint8_t unk00[0x20];
@@ -275,7 +275,7 @@ void* hkResource_getContents_hkMemoryMeshBody(Target* self)
     return vtbl->invoke(self, a, global);
 }
 
-// @f4 0x141a95ac0
+// @f4 0x141a95ac0  Havok/common/visualize/shape/hkDisplayAABB.h:17
 namespace ns_hkDisplayAABB_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -305,7 +305,7 @@ void hkDisplayAABB_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayAABB_operator_new
 
-// @f4 0x141a95af0
+// @f4 0x141a95af0  Havok/common/visualize/shape/hkDisplayBox.h:17
 namespace ns_hkDisplayBox_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -335,7 +335,7 @@ void hkDisplayBox_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayBox_operator_new
 
-// @f4 0x141a95b20
+// @f4 0x141a95b20  Havok/common/visualize/shape/hkDisplayCone.h:17
 namespace ns_hkDisplayCone_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -365,7 +365,7 @@ void hkDisplayCone_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayCone_operator_new
 
-// @f4 0x141a95b50
+// @f4 0x141a95b50  Havok/common/visualize/shape/hkDisplayCylinder.h:17
 namespace ns_hkDisplayCylinder_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -395,7 +395,7 @@ void hkDisplayCylinder_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayCylinder_operator_new
 
-// @f4 0x141a95b80
+// @f4 0x141a95b80  Havok/common/visualize/shape/hkDisplayMesh.h:21
 namespace ns_hkDisplayMesh_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -425,7 +425,7 @@ void hkDisplayMesh_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayMesh_operator_new
 
-// @f4 0x141a95bb0
+// @f4 0x141a95bb0  Havok/common/visualize/shape/hkDisplayPlane.h:17
 namespace ns_hkDisplayPlane_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -455,7 +455,7 @@ void hkDisplayPlane_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayPlane_operator_new
 
-// @f4 0x141a95be0
+// @f4 0x141a95be0  Havok/common/visualize/shape/hkDisplaySemiCircle.h:16
 namespace ns_hkDisplaySemiCircle_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -485,7 +485,7 @@ void hkDisplaySemiCircle_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplaySemiCircle_operator_new
 
-// @f4 0x141a95c10
+// @f4 0x141a95c10  Havok/common/visualize/shape/hkDisplayTaperedCapsule.h:17
 namespace ns_hkDisplayTaperedCapsule_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -515,7 +515,7 @@ void hkDisplayTaperedCapsule_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayTaperedCapsule_operator_new
 
-// @f4 0x141a95c40
+// @f4 0x141a95c40  Havok/common/visualize/serialize/hkDisplaySerializeIStream.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -596,7 +596,7 @@ void* hkDisplaySerializeIStream_scalar_deleting_dtor(hkDisplaySerializeIStream* 
 }
 }   // namespace ns_hkDisplaySerializeIStream_scalar_deleting_dtor
 
-// @f4 0x141a95cf0
+// @f4 0x141a95cf0  Havok/common/base/system/io/iarchive/hkIArchive.inl:12
 void hkIArchive_readArrayGeneric(void*, void*, int, int);
 
 int hkIArchive_read8(void* apArg1)

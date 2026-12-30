@@ -4,22 +4,22 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x141de6040
+// @f4 0x141de6040  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfoSyncPoint() {
 }
 
-// @f4 0x141de6050
+// @f4 0x141de6050  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:115
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbGeneratorSyncInfoActiveInterval() {
 }
 
-// @f4 0x141de6060
+// @f4 0x141de6060  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:121
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfoActiveInterval() {
 }
 
-// @f4 0x141de6070
+// @f4 0x141de6070  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:175
 void hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbGeneratorSyncInfo(void* object)
@@ -28,12 +28,12 @@ void finishLoadedObjecthkbGeneratorSyncInfo(void* object)
         hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de6090
+// @f4 0x141de6090  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:181
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbGeneratorSyncInfo() {
 }
 
-// @f4 0x141de60a0
+// @f4 0x141de60a0  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:229
 void hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* object)
@@ -42,7 +42,7 @@ void finishLoadedObjecthkbReferencedGeneratorSyncInfo(void* object)
         hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de60c0
+// @f4 0x141de60c0  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:235
 namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo {
 struct hkbReferencedGeneratorSyncInfo;
 
@@ -58,7 +58,7 @@ void cleanupLoadedObjecthkbReferencedGeneratorSyncInfo(hkbReferencedGeneratorSyn
 }
 }   // namespace ns_cleanupLoadedObjecthkbReferencedGeneratorSyncInfo
 
-// @f4 0x141de60d0
+// @f4 0x141de60d0  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:239
 namespace ns_getVtablehkbReferencedGeneratorSyncInfo {
 // src: REASONED 0x141de60d0
 //
@@ -89,7 +89,7 @@ void* getVtablehkbReferencedGeneratorSyncInfo()
 }
 }   // namespace ns_getVtablehkbReferencedGeneratorSyncInfo
 
-// @f4 0x142afe850
+// @f4 0x142afe850  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:105
 extern unsigned char hkbGeneratorSyncInfo_ActiveIntervalClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoActiveIntervalClass[];
 
@@ -100,7 +100,7 @@ void init_hkbGeneratorSyncInfoActiveIntervalClass()
     hkClass_ctor(hkbGeneratorSyncInfoActiveIntervalClass, "hkbGeneratorSyncInfoActiveInterval", 0, 20, 0, 0, 0, 0, hkbGeneratorSyncInfo_ActiveIntervalClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe8b0
+// @f4 0x142afe8b0  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:165
 extern unsigned char hkbGeneratorSyncInfoClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoClass[];
 
@@ -111,7 +111,7 @@ void init_hkbGeneratorSyncInfoClass()
     hkClass_ctor(hkbGeneratorSyncInfoClass, "hkbGeneratorSyncInfo", 0, 168, 0, 0, 0, 0, hkbGeneratorSyncInfoClass_Members, 10, 0, 0, 0, 1);
 }
 
-// @f4 0x142afe920
+// @f4 0x142afe920  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:59
 extern const char hkbGeneratorSyncInfo_SyncPointClass_Members[];
 extern unsigned char hkbGeneratorSyncInfoSyncPointClass[];
 
@@ -122,7 +122,7 @@ void init_hkbGeneratorSyncInfoSyncPointClass()
     hkClass_ctor(hkbGeneratorSyncInfoSyncPointClass, "hkbGeneratorSyncInfoSyncPoint", 0, 8, 0, 0, 0, 0, hkbGeneratorSyncInfo_SyncPointClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe980
+// @f4 0x142afe980  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:219
 class hkClassMember;
 
 class hkClass
@@ -145,7 +145,7 @@ void init_hkbReferencedGeneratorSyncInfoClass()
                                 hkbReferencedGeneratorSyncInfoClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe9f0
+// @f4 0x142afe9f0  Havok/behavior/behavior/classes/reflections/hkbGeneratorSyncInfoReflection.cpp:261
 extern const char* hkbReferencedGeneratorSyncInfoTypeInfo;
 extern const char* hkbReferencedGeneratorSyncInfoTypeInfo_m_scopedName;
 extern void* hkbReferencedGeneratorSyncInfoTypeInfo_m_finishLoadedObjectFunction;

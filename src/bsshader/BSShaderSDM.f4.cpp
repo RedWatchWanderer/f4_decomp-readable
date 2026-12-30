@@ -1,7 +1,7 @@
 // Functions of bsshader/BSShaderSDM in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14289c2b0
+// @f4 0x14289c2b0  bsshader/BSShaderSDM.cpp:54
 extern __declspec(thread) int etMemContextS;
 extern unsigned char gShaderResourceManagerInstance[];
 extern unsigned char bShaderInitialized;

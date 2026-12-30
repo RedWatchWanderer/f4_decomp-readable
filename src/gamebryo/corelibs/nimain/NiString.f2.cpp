@@ -7,7 +7,7 @@
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x142973890
+// @f4 0x142973890  gamebryo/corelibs/nimain/NiString.cpp:763
 namespace ns_NiString_ToFloat {
 extern const char str_0_4[];
 
@@ -48,7 +48,7 @@ bool NiString::ToFloat(float& f)
 }
 }   // namespace ns_NiString_ToFloat
 
-// @f4 0x142973980
+// @f4 0x142973980  gamebryo/corelibs/nimain/NiString.cpp:802
 namespace ns_NiString_ToPoint3 {
 struct StringHeader {
   size_t capacity;
@@ -136,7 +136,7 @@ bool NiString::ToPoint3(NiPoint3 &point) {
 }
 }   // namespace ns_NiString_ToPoint3
 
-// @f4 0x142973c40
+// @f4 0x142973c40  gamebryo/corelibs/nimain/NiString.cpp:833
 namespace ns_NiString_ToRGB {
 struct StringHeader {
   size_t capacity;
@@ -250,7 +250,7 @@ bool NiString::ToRGB(NiColor &kColor) {
 }
 }   // namespace ns_NiString_ToRGB
 
-// @f4 0x142973fd0
+// @f4 0x142973fd0  gamebryo/corelibs/nimain/NiString.cpp:889
 namespace ns_NiString_ToRGBA {
 struct StringHeader {
   size_t capacity;

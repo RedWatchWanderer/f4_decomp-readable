@@ -11,7 +11,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x141bc4a40
+// @f4 0x141bc4a40  gamebryo/corelibs/nimain/NiCullingProcess.cpp:49
 namespace ns_NiCullingProcess_dtor {
 // src: RTTI
 class NiCullingProcess
@@ -30,7 +30,7 @@ void NiCullingProcess::NiCullingProcess_dtor()
 }
 }   // namespace ns_NiCullingProcess_dtor
 
-// @f4 0x141bc4a60
+// @f4 0x141bc4a60  gamebryo/corelibs/nimain/NiCullingProcess.cpp:31
 namespace ns_NiCullingProcess_ctor {
 class NiPlane {
 public:
@@ -71,14 +71,14 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet)
 {}
 }   // namespace ns_NiCullingProcess_ctor
 
-// @f4 0x141bc4b60
+// @f4 0x141bc4b60  gamebryo/corelibs/nimain/NiCullingProcess.cpp:54
 class NiCullingProcess;
 
 void NiCullingProcess_Process_NiCamera(NiCullingProcess*)
 {
 }
 
-// @f4 0x141bc4b70
+// @f4 0x141bc4b70  gamebryo/corelibs/nimain/NiCullingProcess.cpp:97
 // A seven-word block copied into the owner before the sub-object is updated.
 struct Block7 {
     int a0;
@@ -159,7 +159,7 @@ void NiCullingProcess_SetFrustum(Owner* owner, const Block7& in) {
     }
 }
 
-// @f4 0x141bc4be0
+// @f4 0x141bc4be0  gamebryo/corelibs/nimain/NiCullingProcess.cpp:43
 namespace ns_NiCullingProcess_ctor_bool {
 // src: PC_PDB_2019 0x141bc4be0
 struct NiPlane { float v[4]; NiPlane(); };
@@ -201,7 +201,7 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet, bool bUseVirtua
 }
 }   // namespace ns_NiCullingProcess_ctor_bool
 
-// @f4 0x141bc4e00
+// @f4 0x141bc4e00  gamebryo/corelibs/nimain/NiCullingProcess.cpp:63
 namespace ns_NiCullingProcess_Process {
 struct NiCullingProcess {
     uint8_t unknownPrefix[0x9c];
@@ -330,7 +330,7 @@ NiCullingProcess* NiCullingProcess::NiCullingProcess_scalar_deleting_dtor(uint32
 }
 }   // namespace ns_NiCullingProcess_scalar_deleting_dtor
 
-// @f4 0x141bc4eb0
+// @f4 0x141bc4eb0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:88
 
 
 // NiFrustumPlanes::DisablePlane  // src: PDB 1.10.155
@@ -339,13 +339,13 @@ void NiFrustumPlanes_DisablePlane(NiFrustumPlanes* this_, int ePlane)
     this_->m_uiActivePlanes &= ~(1 << ePlane);
 }
 
-// @f4 0x141bc4ed0
+// @f4 0x141bc4ed0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:98
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt60To3F(uint32_t* fields) {
     fields[24] = 0x3f;
 }
 
-// @f4 0x141bc4ee0
+// @f4 0x141bc4ee0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_GetRTTI {
 class NiRTTI;
 extern char NiCullingProcess_ms_RTTI;
@@ -362,7 +362,7 @@ const void* BGSProcedureRangeExecState::NiCullingProcess_GetRTTI() const
 }
 }   // namespace ns_NiCullingProcess_GetRTTI
 
-// @f4 0x141bc4ef0
+// @f4 0x141bc4ef0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:72
 struct Object
 {
     bool NiFrustumPlanes_IsAnyPlaneActive() const;
@@ -377,7 +377,7 @@ bool Object::NiFrustumPlanes_IsAnyPlaneActive() const
     return value ? true : false;
 }
 
-// @f4 0x141bc4f00
+// @f4 0x141bc4f00  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:52
 // The object only exposes one word to this function: a 32-bit flag word at offset 0x60.
 // The 96 bytes before it are never touched and are not modelled.
 struct FlagWordObject
@@ -407,7 +407,7 @@ unsigned char NiFrustumPlanes_IsPlaneActive(const FlagWordObject* obj, unsigned 
     return (word & (1u << index)) != 0;
 }
 
-// @f4 0x141bc4f10
+// @f4 0x141bc4f10  gamebryo/corelibs/nimain/NiAVObject.h:211
 // An object with packed flags at +0x108.  src: reasoned name
 struct Flags {
     char unknown000[0x108];
@@ -422,7 +422,7 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
     return (bits >> 26) & 1;
 }
 
-// @f4 0x141bc4f20
+// @f4 0x141bc4f20  gamebryo/corelibs/nimain/NiAVObject.inl:134
 uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
 {
     if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
@@ -433,7 +433,7 @@ uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
     return 0xfffffbffffffffffULL;
 }
 
-// @f4 0x141bc4f50
+// @f4 0x141bc4f50  gamebryo/corelibs/nimain/NiCullingProcess.h:109
 struct FlagSource
 {
     uint8_t unk00[0x11d];
@@ -457,7 +457,7 @@ void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* target, boo
         target->flags &= 0xfffffbffffffffffULL;
 }
 
-// @f4 0x142aef610
+// @f4 0x142aef610  gamebryo/corelibs/nimain/NiCullingProcess.cpp:20
 extern unsigned char NiCullingProcess_ms_RTTI;
 extern void NiRTTI_ctor(void* type, const char* name, void* parent);
 

@@ -19,7 +19,7 @@
 #include "TESForm.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140dfe680
+// @f4 0x140dfe680  game/ai/Actor_Combat.cpp:3190
 namespace ns_Actor_GetDamagePerSecond {
 extern const float real_ff7fffff;
 
@@ -58,7 +58,7 @@ float Actor::GetDamagePerSecond(ValueSource* apTarget)
 }
 }   // namespace ns_Actor_GetDamagePerSecond
 
-// @f4 0x140dfea20
+// @f4 0x140dfea20  game/ai/Actor_Combat.cpp:3277
 namespace ns_Actor_CalculateCombatStrength {
 struct Item
 {
@@ -122,7 +122,7 @@ float Actor::Actor_CalculateCombatStrength(Actor* apTarget)
 }
 }   // namespace ns_Actor_CalculateCombatStrength
 
-// @f4 0x140e00510
+// @f4 0x140e00510  game/ai/Actor_Combat.cpp:3735
 namespace ns_Actor_CheckInCombat {
 class Actor;
 struct bhkCharacterController
@@ -150,7 +150,7 @@ void Actor_CheckInCombat(Actor* self)
 }
 }   // namespace ns_Actor_CheckInCombat
 
-// @f4 0x140e011c0
+// @f4 0x140e011c0  game/ai/Actor_Combat.cpp:4710
 namespace ns_Actor_SetHitDirection {
 // src: PC_PDB_2019 0x140e011c0
 extern const float DEG_360_Actor_Combat; // DEG_360
@@ -235,7 +235,7 @@ void Actor::SetHitDirection(TESObjectREFR* apSource)
 }
 }   // namespace ns_Actor_SetHitDirection
 
-// @f4 0x140e03700
+// @f4 0x140e03700  game/ai/Actor_Combat.cpp:919
 namespace ns_Actor_DoMeleeAttack {
 // Actor::DoMeleeAttack  src: PDB 1.10.155
 // Spends the attack's action points, picks the melee target (the VATS target, the melee target search or the
@@ -584,7 +584,7 @@ void Actor_DoMeleeAttack(Actor* actor, BGSEquipIndex aEquipIndex, bool abInComba
 }
 }   // namespace ns_Actor_DoMeleeAttack
 
-// @f4 0x140e03c50
+// @f4 0x140e03c50  game/ai/Actor_Combat.cpp:540
 namespace ns_Actor_WouldKill {
 struct Data
 {
@@ -618,7 +618,7 @@ bool Actor::Actor_WouldKill(float afDamage)
 }
 }   // namespace ns_Actor_WouldKill
 
-// @f4 0x140e040c0
+// @f4 0x140e040c0  game/ai/Actor_Combat.cpp:4350
 namespace ns_Actor_CanUseCover {
 // src: PC_PDB_2019 0x140e040c0
 // bool Actor::CanUseCover() const (Game/AI/Actor_Combat.cpp): an actor can use cover when its combat style allows
@@ -669,7 +669,7 @@ bool Actor::CanUseCover() const
 }
 }   // namespace ns_Actor_CanUseCover
 
-// @f4 0x140e04ce0
+// @f4 0x140e04ce0  game/ai/Actor_Combat.cpp:4581
 
 // src: PDB 1.10.155
 struct AnimationStanceNodeLocationData {
@@ -712,7 +712,7 @@ bool Actor_GetStanceLocationOffset(Actor* actor, unsigned int aeStanceLocation, 
     return result;
 }
 
-// @f4 0x140e0d710
+// @f4 0x140e0d710  game/ai/detection/ActorKnowledge.h:56
 
 float ActorKnowledge::GetDamagePerSecond()
 {

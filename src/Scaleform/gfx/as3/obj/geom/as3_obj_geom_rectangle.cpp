@@ -37,7 +37,7 @@
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
 
-// @f4 0x1423bd4b0
+// @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
 struct RefObject
 {
@@ -123,7 +123,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11(void* unused, VM* ctx, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11
 
-// @f4 0x1423bd560
+// @f4 0x1423bd560  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4 {
 union ScaleformValueData
 {
@@ -178,7 +178,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4
 
-// @f4 0x1423bd5d0
+// @f4 0x1423bd5d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7_at_8;
@@ -233,7 +233,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7(void* owner, VM* vm, AnimationCon
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7
 
-// @f4 0x1423bd640
+// @f4 0x1423bd640  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19 {
 struct AS3Value {
     uint32_t Flags;
@@ -325,7 +325,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_19(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19
 
-// @f4 0x1423bd8b0
+// @f4 0x1423bd8b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5 {
 struct VM {
     char pad[0xa8];
@@ -366,7 +366,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5(void* first, VM* vm, Value* o
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5
 
-// @f4 0x1423bd940
+// @f4 0x1423bd940  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:459
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
@@ -445,7 +445,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits(MovieLoadCo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits
 
-// @f4 0x1423bda20
+// @f4 0x1423bda20  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_20 {
 struct AS3Value {
     uint32_t Flags;
@@ -537,7 +537,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_20(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_20
 
-// @f4 0x1423bdb50
+// @f4 0x1423bdb50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6 {
 union ScaleformValueData
 {
@@ -592,7 +592,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6
 
-// @f4 0x1423bdc70
+// @f4 0x1423bdc70  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7 {
 struct VM {
     char pad[0xa8];
@@ -633,7 +633,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7(void* first, VM* vm, Value* o
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7
 
-// @f4 0x1423bdf10
+// @f4 0x1423bdf10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point {
 struct RefObject
 {
@@ -719,7 +719,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point(void* unused, VM* ctx, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point
 
-// @f4 0x1423be2d0
+// @f4 0x1423be2d0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23 {
 struct VM
 {
@@ -764,7 +764,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D(void* context, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23
 
-// @f4 0x1423be400
+// @f4 0x1423be400  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10 {
 struct NumericCallContext;
 struct NumericCallArguments {
@@ -814,7 +814,7 @@ void InvokeBoundNumericValue(void* environment, NumericCallContext* vm,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10
 
-// @f4 0x1423be470
+// @f4 0x1423be470  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24)(void*, void*);
 
@@ -823,7 +823,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24(void* apA, void* apB, char* a
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8, apD);
 }
 
-// @f4 0x1423be5f0
+// @f4 0x1423be5f0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11 {
 struct VM {
     char pad[0xa8];
@@ -864,7 +864,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11(void* first, VM* vm, Value* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11
 
-// @f4 0x1423be680
+// @f4 0x1423be680  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18)(void*, void*);
 
@@ -873,7 +873,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18(void* apA, void* apB, char* a
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8, apD);
 }
 
-// @f4 0x1423be6a0
+// @f4 0x1423be6a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point {
 struct RefObject
 {
@@ -959,7 +959,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point(void* unused, VM* ctx,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point
 
-// @f4 0x1423be750
+// @f4 0x1423be750  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19 {
 union ScaleformValueData
 {
@@ -1014,7 +1014,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19
 
-// @f4 0x1423be930
+// @f4 0x1423be930  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20)(void*, void*);
 
@@ -1023,7 +1023,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20(void* apA, void* apB, char* a
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8, apD);
 }
 
-// @f4 0x1423be950
+// @f4 0x1423be950  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14 {
 struct RefObject
 {
@@ -1109,7 +1109,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14(void* unused, VM* ctx, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14
 
-// @f4 0x1423beb70
+// @f4 0x1423beb70  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21 {
 struct VM {
     char pad[0xa8];
@@ -1150,7 +1150,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21(void* first, VM* vm, Value* o
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21
 
-// @f4 0x1423befe0
+// @f4 0x1423befe0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:544
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1253,7 +1253,7 @@ Pickable<ClassTraits::fl_geom::Transform> ClassTraits::fl_geom::Transform::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_MakeClassTraits
 
-// @f4 0x1423bf0c0
+// @f4 0x1423bf0c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:288
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits {
 struct SubObject {
     void* vtable;
@@ -1327,7 +1327,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits(VM* vm)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits
 
-// @f4 0x1423bf2a0
+// @f4 0x1423bf2a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23_at_8;
@@ -1382,7 +1382,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23
 
-// @f4 0x1423bf310
+// @f4 0x1423bf310  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17 {
 struct Rectangle : NativeBaseA, NativeBaseB
 {
@@ -1458,7 +1458,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17
 
-// @f4 0x1423bf4f0
+// @f4 0x1423bf4f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:289
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1561,7 +1561,7 @@ Pickable<ClassTraits::fl_geom::PerspectiveProjection> ClassTraits::fl_geom::Pers
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits
 
-// @f4 0x1423bf5d0
+// @f4 0x1423bf5d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform {
 struct RefObject
 {
@@ -1647,7 +1647,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_ColorTransform(void* un
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform
 
-// @f4 0x1423bf680
+// @f4 0x1423bf680  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19 {
 
 struct VM
@@ -1716,7 +1716,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, VM* machine, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19
 
-// @f4 0x1423bf800
+// @f4 0x1423bf800  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point {
 extern "C" void Scaleform_GFx_AS3_Impl_CoerceInternal(void* manager, void* table, void* out, void* arg);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* handle);
@@ -1774,7 +1774,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point(void* unused, VM* vm, Value* obj
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point
 
-// @f4 0x1423bf8b0
+// @f4 0x1423bf8b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point {
 struct ScriptObject
 {
@@ -1859,7 +1859,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point(void* unusedC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point
 
-// @f4 0x1423bf960
+// @f4 0x1423bf960  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform {
 struct RefObject
 {
@@ -1945,7 +1945,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_2_ColorTransform(void* unused, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform
 
-// @f4 0x1423bfc00
+// @f4 0x1423bfc00  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix {
 struct RefObject
 {
@@ -2031,7 +2031,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix(void* unused, VM* ctx,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix
 
-// @f4 0x1423bfda0
+// @f4 0x1423bfda0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection {
 class __multiple_inheritance Listener;
 
@@ -2093,7 +2093,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_double(void* handle
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection
 
-// @f4 0x1423bfe10
+// @f4 0x1423bfe10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix {
 struct RefObject
 {
@@ -2179,7 +2179,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix(void* unused, VM* ctx,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix
 
-// @f4 0x1423bfec0
+// @f4 0x1423bfec0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23 {
 struct Rectangle : NativeBaseA, NativeBaseB
 {
@@ -2208,7 +2208,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23
 
-// @f4 0x1423bff30
+// @f4 0x1423bff30  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3 {
 // The object whose flag decides whether the value is passed on.  src: reasoned
 // name (call site; flag byte at +0xA8)
@@ -2253,7 +2253,7 @@ void Sample_InvokeHook(void* owner, SampleTarget* target, SampleRecord* obj,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3
 
-// @f4 0x1423bffc0
+// @f4 0x1423bffc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix {
 struct RefObject
 {
@@ -2339,7 +2339,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix(void* unused, VM* ctx, Val
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix
 
-// @f4 0x1423c0120
+// @f4 0x1423c0120  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24 {
 
 // An ActionScript 3 value: kind flags (low five bits), a bonus word and a two-word payload (0x20 bytes).
@@ -2415,7 +2415,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24(const ThunkInfo& info, VM& v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24
 
-// @f4 0x1423c01f0
+// @f4 0x1423c01f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4 {
 union ScaleformValueData
 {
@@ -2470,7 +2470,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4
 
-// @f4 0x1423c0310
+// @f4 0x1423c0310  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D {
 union ScaleformValueData
 {
@@ -2525,7 +2525,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D
 
-// @f4 0x1423c0380
+// @f4 0x1423c0380  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D {
 struct RefObject
 {
@@ -2611,7 +2611,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D(void* unused, VM* ctx,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D
 
-// @f4 0x1423c04e0
+// @f4 0x1423c04e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:553
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2714,7 +2714,7 @@ Pickable<ClassTraits::fl_geom::Vector3D> ClassTraits::fl_geom::Vector3D::MakeCla
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits
 
-// @f4 0x1423c05c0
+// @f4 0x1423c05c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5 {
 struct VM {
     char pad[0xa8];
@@ -2755,7 +2755,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5(void* first, VM* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5
 
-// @f4 0x1423c0650
+// @f4 0x1423c0650  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D {
 struct RefObject
 {
@@ -2841,7 +2841,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D(void* unused, VM* ctx, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D
 
-// @f4 0x1423c07b0
+// @f4 0x1423c07b0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
@@ -2954,7 +2954,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2
 
-// @f4 0x1423c0940
+// @f4 0x1423c0940  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26)(void*, void*);
 
@@ -2963,7 +2963,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8, apD);
 }
 
-// @f4 0x1423c0960
+// @f4 0x1423c0960  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D {
 struct RefObject
 {
@@ -3049,7 +3049,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D(void* unus
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D
 
-// @f4 0x1423c0ac0
+// @f4 0x1423c0ac0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection {
 struct RefObject
 {
@@ -3135,7 +3135,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection(void* unu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection
 
-// @f4 0x1423c0b70
+// @f4 0x1423c0b70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27_at_8;
@@ -3190,7 +3190,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27(void* owner, VM* vm, Animati
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27
 
-// @f4 0x1423c0be0
+// @f4 0x1423c0be0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3 {
 namespace Scaleform {
 namespace GFx {
@@ -3273,7 +3273,7 @@ void InvokeFiveNumberThunk(const ThunkInfo&, VM& vm, const Value& obj, Value& re
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3
 
-// @f4 0x1423c0d70
+// @f4 0x1423c0d70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double {
 struct RefObject
 {
@@ -3359,7 +3359,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double(void* unused, VM* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double
 
-// @f4 0x1423c1200
+// @f4 0x1423c1200  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle {
 struct RefObject
 {
@@ -3445,7 +3445,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle(void* unused, VM* ctx
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle
 
-// @f4 0x1423c1370
+// @f4 0x1423c1370  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5)(void*, void*);
 
@@ -3454,7 +3454,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC,
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8, apD);
 }
 
-// @f4 0x1423c1640
+// @f4 0x1423c1640  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6)(void*, void*);
 
@@ -3463,7 +3463,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6(void* apA, void* apB, char* apC,
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8, apD);
 }
 
-// @f4 0x1423c17c0
+// @f4 0x1423c17c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7 {
 struct VM {
     char pad[0xa8];
@@ -3501,7 +3501,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7(void* a, VM* vm, Value* obj, voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7
 
-// @f4 0x1423c1850
+// @f4 0x1423c1850  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_7 {
 struct AS3Value {
     uint32_t Flags;
@@ -3593,7 +3593,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_7(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_7
 
-// @f4 0x1423c1980
+// @f4 0x1423c1980  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8 {
 // Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
@@ -3669,7 +3669,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8(const CallInfo& info, VM& vm, co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8
 
-// @f4 0x1423c1a50
+// @f4 0x1423c1a50  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8 {
 struct AS3Value {
     uint32_t Flags;
@@ -3761,7 +3761,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_8(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8
 
-// @f4 0x1423c1b80
+// @f4 0x1423c1b80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9_at_8;
@@ -3816,7 +3816,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, VM* vm, AnimationCo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9
 
-// @f4 0x1423c1bf0
+// @f4 0x1423c1bf0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D {
 union ScaleformValueData
 {
@@ -3871,7 +3871,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D
 
-// @f4 0x1423c1c60
+// @f4 0x1423c1c60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong)(long long, unsigned int*);
@@ -3926,7 +3926,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_ColorTransform(void* unused, VM* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong
 
-// @f4 0x1423c1cd0
+// @f4 0x1423c1cd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:644
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits {
 struct PoolVTable {
     void* unk00;
@@ -3998,7 +3998,7 @@ Handle* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits(Handle* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits
 
-// @f4 0x1423c1db0
+// @f4 0x1423c1db0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9 {
 struct RefObject
 {
@@ -4084,7 +4084,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9(void* unused, VM* ctx, Value* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9
 
-// @f4 0x1423c1fa0
+// @f4 0x1423c1fa0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1 {
 union ScaleformValueData
 {
@@ -4139,7 +4139,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1
 
-// @f4 0x1423c2130
+// @f4 0x1423c2130  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2 {
 struct VM {
     char pad[0xa8];
@@ -4180,7 +4180,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2(void* first, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2
 
-// @f4 0x1423c21c0
+// @f4 0x1423c21c0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11 {
 // Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
@@ -4256,7 +4256,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11(const CallInfo& info, VM& vm, c
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11
 
-// @f4 0x1423c2290
+// @f4 0x1423c2290  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong {
 
 struct ConvertResult
@@ -4334,7 +4334,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong(void* self, VM* vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong
 
-// @f4 0x1423c2440
+// @f4 0x1423c2440  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3 {
 union ScaleformValueData
 {
@@ -4389,7 +4389,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3
 
-// @f4 0x1423c2560
+// @f4 0x1423c2560  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:695
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits {
 // A memory allocator exposing Allocate in virtual slot 0x50.  src: reasoned name (vtable slot).
 struct MemoryHeap {
@@ -4465,7 +4465,7 @@ Result* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits(Result* _
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits
 
-// @f4 0x1423c2640
+// @f4 0x1423c2640  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12)(void*, void*);
 
@@ -4474,7 +4474,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* a
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8, apD);
 }
 
-// @f4 0x1423c2660
+// @f4 0x1423c2660  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0 {
 union ScaleformValueData
 {
@@ -4529,7 +4529,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0
 
-// @f4 0x1423c26d0
+// @f4 0x1423c26d0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4 {
 struct VM {
     char pad[0xa8];
@@ -4570,7 +4570,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4(void* first, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4
 
-// @f4 0x1423c2760
+// @f4 0x1423c2760  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3_at_8;
@@ -4625,7 +4625,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, VM* vm, Ani
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3
 
-// @f4 0x1423c2910
+// @f4 0x1423c2910  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5 {
 union ScaleformValueData
 {
@@ -4680,7 +4680,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5
 
-// @f4 0x1423c2980
+// @f4 0x1423c2980  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr {
 struct Counted {
     char pad00[0x20];
@@ -4778,7 +4778,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_SPtr(void* context, VM* target, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr
 
-// @f4 0x1423c2af0
+// @f4 0x1423c2af0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2 {
 struct RefObject
 {
@@ -4864,7 +4864,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_2(void* unused, VM* ctx, Value* hol
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2
 
-// @f4 0x1423c2ba0
+// @f4 0x1423c2ba0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6 {
 struct CallbackObject;
 struct ScriptValue;
@@ -4911,7 +4911,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6(NativeCallback*, MovieContext*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6
 
-// @f4 0x1423c2e30
+// @f4 0x1423c2e30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7 {
 union ScaleformValueData
 {
@@ -4966,7 +4966,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7
 
-// @f4 0x1423c2ea0
+// @f4 0x1423c2ea0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle {
 union ScaleformValueData
 {
@@ -5021,7 +5021,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle
 
-// @f4 0x1423c2f10
+// @f4 0x1423c2f10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15 {
 struct Matrix3D : NativeBaseA, NativeBaseB
 {
@@ -5050,7 +5050,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15(void* self, CallState* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15
 
-// @f4 0x1423c2f80
+// @f4 0x1423c2f80  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4 {
 struct VM {
     char pad[0xa8];
@@ -5091,7 +5091,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4(void* first, VM* vm, Value* obj, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4
 
-// @f4 0x1423c3010
+// @f4 0x1423c3010  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8 {
 struct VM {
     char pad[0xa8];
@@ -5132,7 +5132,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8(void* first, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8
 
-// @f4 0x1423c30a0
+// @f4 0x1423c30a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1 {
 struct VM {
     char pad[0xa8];
@@ -5173,7 +5173,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Rectangle(void* first, VM* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1
 
-// @f4 0x1423c3130
+// @f4 0x1423c3130  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D {
 // src: PC_PDB_2019 0x1423c3130
 
@@ -5295,7 +5295,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D(const void* formal, VM* vm, cons
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D
 
-// @f4 0x1423c3230
+// @f4 0x1423c3230  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9 {
 union ScaleformValueData
 {
@@ -5350,7 +5350,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9
 
-// @f4 0x1423c32a0
+// @f4 0x1423c32a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point {
 struct RefObject
 {
@@ -5436,7 +5436,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_2_Point(void* unused, VM* ctx, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point
 
-// @f4 0x1423c3350
+// @f4 0x1423c3350  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_5 {
 // Scaleform_GFx_AS3_ThunkFunc2_Func_Point: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
@@ -5512,7 +5512,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Point(const CallInfo& info, VM& vm, const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_5
 
-// @f4 0x1423c36c0
+// @f4 0x1423c36c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:265
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -5615,7 +5615,7 @@ Pickable<ClassTraits::fl_geom::ColorTransform> ClassTraits::fl_geom::ColorTransf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_MakeClassTraits
 
-// @f4 0x1423c38e0
+// @f4 0x1423c38e0  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ColorTransform(void* apThis)
@@ -5624,7 +5624,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ColorTransform(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c3900
+// @f4 0x1423c3900  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Matrix3D(void* apThis)
@@ -5633,7 +5633,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Matrix3D(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c3920
+// @f4 0x1423c3920  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Matrix(void* apThis)
@@ -5642,7 +5642,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Matrix(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c3940
+// @f4 0x1423c3940  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_PerspectiveProjection(void* apThis)
@@ -5651,7 +5651,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_PerspectiveProjection(void* apThis
 	return apThis;
 }
 
-// @f4 0x1423c3960
+// @f4 0x1423c3960  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Point(void* apThis)
@@ -5660,7 +5660,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Point(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c3980
+// @f4 0x1423c3980  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Rectangle(void* apThis)
@@ -5669,7 +5669,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Rectangle(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c39a0
+// @f4 0x1423c39a0  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Transform(void* apThis)
@@ -5678,7 +5678,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Transform(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c39c0
+// @f4 0x1423c39c0  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_Vector3D(void* apThis)
@@ -5687,7 +5687,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Vector3D(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c3a20
+// @f4 0x1423c3a20  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -5696,7 +5696,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned _
 	return auiArg1;
 }
 
-// @f4 0x1423c3a50
+// @f4 0x1423c3a50  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -5705,7 +5705,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __i
 	return auiArg1;
 }
 
-// @f4 0x1423c3a80
+// @f4 0x1423c3a80  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -5714,7 +5714,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __in
 	return auiArg1;
 }
 
-// @f4 0x1423c3ab0
+// @f4 0x1423c3ab0  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -5723,7 +5723,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned _
 	return auiArg1;
 }
 
-// @f4 0x1423c3b40
+// @f4 0x1423c3b40  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_Matrix3D {
 struct ScriptContext;
 struct PropertyName;
@@ -5765,7 +5765,7 @@ void Scaleform_GFx_AS3_Convert_Matrix3D(ScriptContext* vm, uint64_t& to, const V
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_Matrix3D
 
-// @f4 0x1423c3ba0
+// @f4 0x1423c3ba0  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_PerspectiveProjection {
 extern const unsigned char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
 
@@ -5811,7 +5811,7 @@ void Scaleform_GFx_AS3_Convert_PerspectiveProjection(void* vm, void** to, const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_PerspectiveProjection
 
-// @f4 0x1423c3c00
+// @f4 0x1423c3c00  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ColorTransform {
 namespace Scaleform {
 namespace GFx {
@@ -5882,7 +5882,7 @@ void ConvertUnsafe(Value* to, const SPtr<Instances::fl_geom::ColorTransform>* fr
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ColorTransform
 
-// @f4 0x1423c3c50
+// @f4 0x1423c3c50  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix3D {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -5932,7 +5932,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix3D
 
-// @f4 0x1423c3ca0
+// @f4 0x1423c3ca0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -5982,7 +5982,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix
 
-// @f4 0x1423c3cf0
+// @f4 0x1423c3cf0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_PerspectiveProjection {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -6032,7 +6032,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_PerspectiveProjection
 
-// @f4 0x1423c3e80
+// @f4 0x1423c3e80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:43
 uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char str_eulerAngles[];
@@ -6046,7 +6046,7 @@ uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, uint64_t 
     return arg1;
 }
 
-// @f4 0x1423c3f90
+// @f4 0x1423c3f90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:50
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_21 {
 // Reference-counted modifier produced by the factory; +0x18 is its count.
 struct Modifier {
@@ -6080,7 +6080,7 @@ EulerAngleModifierHolder* CreateEulerAngleModifier(EulerAngleModifierHolder* sel
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_21
 
-// @f4 0x1423c4570
+// @f4 0x1423c4570  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_ColorTransform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6092,7 +6092,7 @@ void Scaleform_GFx_AS3_Value_Pick_ColorTransform(void* a_first, void* a_last, Le
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c4580
+// @f4 0x1423c4580  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Matrix3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6104,7 +6104,7 @@ void Scaleform_GFx_AS3_Value_Pick_Matrix3D(void* a_first, void* a_last, Less a_p
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c4590
+// @f4 0x1423c4590  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6116,7 +6116,7 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix(voi
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c45a0
+// @f4 0x1423c45a0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6128,7 +6128,7 @@ void Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection(void* a_first, void* a_l
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c45b0
+// @f4 0x1423c45b0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point {
 // Sets a handle's payload pointer and the value that goes with it.
 void Scaleform_GFx_AS3_Value_Pick_Object(void* handle, void* value);
@@ -6146,7 +6146,7 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point(Hand
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point
 
-// @f4 0x1423c45c0
+// @f4 0x1423c45c0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Rectangle: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6158,7 +6158,7 @@ void Scaleform_GFx_AS3_Value_Pick_Rectangle(void* a_first, void* a_last, Less a_
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c45d0
+// @f4 0x1423c45d0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Transform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6170,7 +6170,7 @@ void Scaleform_GFx_AS3_Value_Pick_Transform(void* a_first, void* a_last, Less a_
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c45e0
+// @f4 0x1423c45e0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Vector3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -6182,7 +6182,7 @@ void Scaleform_GFx_AS3_Value_Pick_Vector3D(void* a_first, void* a_last, Less a_p
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423c45f0
+// @f4 0x1423c45f0  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D {
 
 struct Result {
@@ -6220,7 +6220,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D(void
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D
 
-// @f4 0x1423c4660
+// @f4 0x1423c4660  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_PerspectiveProjection {
 // A 32-byte script value: flags (the kind in the low five bits), a spare word, and the value itself.
 struct Value {
@@ -6272,7 +6272,7 @@ void VM::Scaleform_GFx_AS3_ReadArg_PerspectiveProjection(uint32_t n, void** resu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_PerspectiveProjection
 
-// @f4 0x1423c46d0
+// @f4 0x1423c46d0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -6333,7 +6333,7 @@ ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, 
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D
 
-// @f4 0x1423c4750
+// @f4 0x1423c4750  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection {
 // Reads a named weak-handle variant member into an output slot; the temporary variant releases its value on scope exit.
 
@@ -6373,7 +6373,7 @@ void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection
 
-// @f4 0x1423c47d0
+// @f4 0x1423c47d0  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -6424,7 +6424,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform
 
-// @f4 0x1423c4840
+// @f4 0x1423c4840  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -6475,7 +6475,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D(void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D
 
-// @f4 0x1423c48b0
+// @f4 0x1423c48b0  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -6526,7 +6526,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix(void* t
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix
 
-// @f4 0x1423c4920
+// @f4 0x1423c4920  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection {
 struct GcObject {
     void* dispatch;
@@ -6568,7 +6568,7 @@ ScriptBinding* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection(S
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection
 
-// @f4 0x1423c4c70
+// @f4 0x1423c4c70  Scaleform/render/Render_Matrix4x4.h:132
 void Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt(void* apThis);
 
 void* Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All(void* apThis)
@@ -6577,7 +6577,7 @@ void* Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c4de0
+// @f4 0x1423c4de0  Scaleform/render/Render_Matrix4x4.h:115
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All_2(uint64_t self)
@@ -6590,7 +6590,7 @@ uint64_t Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All_2(uint64_t self
     return self;
 }
 
-// @f4 0x1423c5070
+// @f4 0x1423c5070  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6636,7 +6636,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform(Record* self, uint64_t 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform
 
-// @f4 0x1423c5100
+// @f4 0x1423c5100  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Matrix3D {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6682,7 +6682,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Matrix3D(Record* self, uint64_
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Matrix3D
 
-// @f4 0x1423c5190
+// @f4 0x1423c5190  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6728,7 +6728,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix(Record* self, uint64_t vm, uint
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix
 
-// @f4 0x1423c5220
+// @f4 0x1423c5220  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6774,7 +6774,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection(Record* self, ui
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection
 
-// @f4 0x1423c52b0
+// @f4 0x1423c52b0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Point {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6820,7 +6820,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Point(Record* self, uint64_t v
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Point
 
-// @f4 0x1423c5340
+// @f4 0x1423c5340  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Vector3D {
 extern const unsigned char Scaleform_GFx_AS3_fl_geom_Vector3DTI[];
 
@@ -6890,7 +6890,7 @@ UnboxArgV1_Vector3DPtr* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Vector3D(Unbox
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Vector3D
 
-// @f4 0x1423c53d0
+// @f4 0x1423c53d0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -6936,7 +6936,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double(Record* self, uint64_t v
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double
 
-// @f4 0x1423c5510
+// @f4 0x1423c5510  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Vector3D {
 class TypeInfo;
 class Instance;
@@ -7002,7 +7002,7 @@ UnboxArgs::UnboxArgs(VM& machine, Value& returnValue, uint32_t argc, const Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Vector3D
 
-// @f4 0x1423c55c0
+// @f4 0x1423c55c0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject {
 // Result of a lookup: a flags word (low 5 bits: kind; bit 9: owned flag), then two pointers.
 struct LookupResult {
@@ -7050,7 +7050,7 @@ LookupRecord* Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject(LookupRec
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject
 
-// @f4 0x1423c5650
+// @f4 0x1423c5650  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Matrix3D {
 struct Value
 {
@@ -7099,7 +7099,7 @@ Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_Matrix3D(Node* self, void* vm, void
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Matrix3D
 
-// @f4 0x1423c56e0
+// @f4 0x1423c56e0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double {
 void Scaleform_GFx_AS3_Value_Convert2Number(void* target, uint32_t* result, uint64_t* value);
 
@@ -7126,7 +7126,7 @@ Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double(Node* self, void* vm, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double
 
-// @f4 0x1423c57c0
+// @f4 0x1423c57c0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_vec_Vector_object_ASString {
 struct ASStringNode;
 
@@ -7199,7 +7199,7 @@ StringConverter::StringConverter(void* vm, void* result, int argc, const Value& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_vec_Vector_object_ASString
 
-// @f4 0x1423c5870
+// @f4 0x1423c5870  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle {
 struct ScriptValue {
     uint32_t flags;
@@ -7244,7 +7244,7 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle(ScriptResult* res
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle
 
-// @f4 0x1423c5900
+// @f4 0x1423c5900  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D {
 struct ScriptValue {
     uint32_t flags;
@@ -7289,7 +7289,7 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D(ScriptResult* resu
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D
 
-// @f4 0x1423c5990
+// @f4 0x1423c5990  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_vec_Vector_object {
 struct ScriptValue {
     uint32_t flags;
@@ -7334,7 +7334,7 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_object(ScriptResult* resu
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_vec_Vector_object
 
-// @f4 0x1423c5af0
+// @f4 0x1423c5af0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double {
 struct VM
 {
@@ -7410,7 +7410,7 @@ Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(Binding* binding, VM*
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double
 
-// @f4 0x1423c6180
+// @f4 0x1423c6180  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double {
 struct LocalSlot;
 
@@ -7449,7 +7449,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double(Result* result, uint64_t 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double
 
-// @f4 0x1423c6400
+// @f4 0x1423c6400  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D {
 extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 
@@ -7528,7 +7528,7 @@ Binding* Binding::Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(VM* vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D
 
-// @f4 0x1423c6600
+// @f4 0x1423c6600  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D {
 // src: reasoned name
 struct Result {
@@ -7614,7 +7614,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D(Result* self, VM* vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D
 
-// @f4 0x1423c66d0
+// @f4 0x1423c66d0  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D {
 struct PropertyName;
 struct VM;
@@ -7693,7 +7693,7 @@ ScriptCall* ScriptCall::Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D(VM* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D
 
-// @f4 0x1423c67a0
+// @f4 0x1423c67a0  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Matrix3D {
 extern "C" void* Scaleform_GFx_AS3_Value_Convert2Number(const void* apValue, void* apCheckResult, double* apdValue);
 
@@ -7826,7 +7826,7 @@ template class UnboxArgV3<SPtr<Instances::fl_geom::Matrix3D>, Instances::fl_geom
 // src: PC_PDB_2019 0x1423c67a0
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Matrix3D
 
-// @f4 0x1423c6830
+// @f4 0x1423c6830  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_double {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -7897,7 +7897,7 @@ template class UnboxArgV3<SPtr<Instances::fl_geom::Point>, Instances::fl_geom::P
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_double
 
-// @f4 0x1423c68c0
+// @f4 0x1423c68c0  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double {
 // src: PDB 1.10.155
 struct Value
@@ -7939,7 +7939,7 @@ extern "C" UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double(UnboxAr
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double
 
-// @f4 0x1423c6940
+// @f4 0x1423c6940  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:258
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -7953,7 +7953,7 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_ctor(Con
     return object;
 }
 
-// @f4 0x1423c6970
+// @f4 0x1423c6970  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:236
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_vftable[];
@@ -7975,7 +7975,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor
 
-// @f4 0x1423c69a0
+// @f4 0x1423c69a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:54
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor {
 struct ColorTransform
 {
@@ -8009,7 +8009,7 @@ ColorTransform* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(ColorTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor
 
-// @f4 0x1423c69f0
+// @f4 0x1423c69f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:688
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_vftable[];
@@ -8031,7 +8031,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor
 
-// @f4 0x1423c6a20
+// @f4 0x1423c6a20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:666
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_vftable[];
@@ -8053,7 +8053,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor
 
-// @f4 0x1423c6a50
+// @f4 0x1423c6a50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:116
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor {
 // The class's vftable.
 extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_vftable[];
@@ -8096,7 +8096,7 @@ Matrix3D* Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor
 
-// @f4 0x1423c6ac0
+// @f4 0x1423c6ac0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:452
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_vftable[];
@@ -8118,7 +8118,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor
 
-// @f4 0x1423c6af0
+// @f4 0x1423c6af0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:430
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_vftable[];
@@ -8140,7 +8140,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor
 
-// @f4 0x1423c6b20
+// @f4 0x1423c6b20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:120
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor {
 struct Matrix
 {
@@ -8170,7 +8170,7 @@ Matrix* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor(Matrix* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor
 
-// @f4 0x1423c6b60
+// @f4 0x1423c6b60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:282
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_vftable[];
@@ -8192,7 +8192,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor
 
-// @f4 0x1423c6b90
+// @f4 0x1423c6b90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:260
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_vftable[];
@@ -8214,7 +8214,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor
 
-// @f4 0x1423c6bc0
+// @f4 0x1423c6bc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:63
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
 double tan_2(double);
 
@@ -8237,7 +8237,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t
     return self;
 }
 
-// @f4 0x1423c6c30
+// @f4 0x1423c6c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:281
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_vftable[];
@@ -8259,7 +8259,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor
 
-// @f4 0x1423c6c60
+// @f4 0x1423c6c60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:225
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
@@ -8281,7 +8281,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Poin
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor
 
-// @f4 0x1423c6c90
+// @f4 0x1423c6c90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:205
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_vftable[];
@@ -8303,7 +8303,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor
 
-// @f4 0x1423c6cc0
+// @f4 0x1423c6cc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:56
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor {
 struct Point
 {
@@ -8325,7 +8325,7 @@ Point* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Point* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor
 
-// @f4 0x1423c6cf0
+// @f4 0x1423c6cf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:637
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_vftable[];
@@ -8347,7 +8347,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor
 
-// @f4 0x1423c6d20
+// @f4 0x1423c6d20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:615
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_vftable[];
@@ -8369,7 +8369,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor
 
-// @f4 0x1423c6d50
+// @f4 0x1423c6d50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:101
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor {
 struct Rectangle
 {
@@ -8395,7 +8395,7 @@ Rectangle* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor(Rectangle* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor
 
-// @f4 0x1423c6d90
+// @f4 0x1423c6d90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:537
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_vftable[];
@@ -8417,7 +8417,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor
 
-// @f4 0x1423c6dc0
+// @f4 0x1423c6dc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:515
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_vftable[];
@@ -8439,7 +8439,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor
 
-// @f4 0x1423c6df0
+// @f4 0x1423c6df0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_ctor {
 struct Transform
 {
@@ -8459,7 +8459,7 @@ Transform* Scaleform_GFx_AS3_Instances_fl_geom_Transform_ctor(Transform* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_ctor
 
-// @f4 0x1423c6e20
+// @f4 0x1423c6e20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:546
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_vftable[];
@@ -8481,7 +8481,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor
 
-// @f4 0x1423c6e50
+// @f4 0x1423c6e50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:481
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor {
 struct Object2
 {
@@ -8606,7 +8606,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor
 
-// @f4 0x1423c7020
+// @f4 0x1423c7020  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:461
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_vftable[];
@@ -8628,7 +8628,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor
 
-// @f4 0x1423c7050
+// @f4 0x1423c7050  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:97
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor {
 struct ListenerBase
 {
@@ -8659,7 +8659,7 @@ Vector3D* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor(Vector3D* listener)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor
 
-// @f4 0x1423c7160
+// @f4 0x1423c7160  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform {
 // Tagged reference: bit 0 set marks a non-refcounted reference; clear marks a heap
 // object whose packed reference count lives at offset 0x20.
@@ -8718,7 +8718,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform(Owner* self) {  // flagged
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform
 
-// @f4 0x1423c7200
+// @f4 0x1423c7200  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D {
 struct VM
 {
@@ -8785,7 +8785,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D(Holder* holder)
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D
 
-// @f4 0x1423c72a0
+// @f4 0x1423c72a0  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix {
 struct VM
 {
@@ -8852,7 +8852,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix(Holder* holder)
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix
 
-// @f4 0x1423c7340
+// @f4 0x1423c7340  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection {
 // Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> >::~UnboxArgV0
 // src: PDB 1.10.155
@@ -10383,7 +10383,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor
 
-// @f4 0x1423c8080
+// @f4 0x1423c8080  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10411,7 +10411,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHand
     return destination;
 }
 
-// @f4 0x1423c80f0
+// @f4 0x1423c80f0  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10439,7 +10439,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* de
     return destination;
 }
 
-// @f4 0x1423c8160
+// @f4 0x1423c8160  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10467,7 +10467,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* dest
     return destination;
 }
 
-// @f4 0x1423c81d0
+// @f4 0x1423c81d0  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10495,7 +10495,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(Coun
     return destination;
 }
 
-// @f4 0x1423c8240
+// @f4 0x1423c8240  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10523,7 +10523,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle(CountedHandle* d
     return destination;
 }
 
-// @f4 0x1423c82b0
+// @f4 0x1423c82b0  Scaleform/gfx/as3/abc/as3_abc_type.h:201
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Vector3D {
 namespace Scaleform
 {
@@ -10618,7 +10618,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Vector3D
 
-// @f4 0x1423c8430
+// @f4 0x1423c8430  Scaleform/render/Render_Matrix3x4.h:194
 void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(void* apThis);
 
 void* Scaleform_Render_operator_mul_Matrix3x4(void* apThis)
@@ -10627,7 +10627,7 @@ void* Scaleform_Render_operator_mul_Matrix3x4(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423c8490
+// @f4 0x1423c8490  Scaleform/gfx/as3/abc/as3_abc_type.h:109
 namespace ns_Scaleform_operator_add_String_GFx {
 uint64_t Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t Scaleform_String_operator_add_SF_String(uint64_t, uint64_t, uint64_t);
@@ -11743,7 +11743,7 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scalar_deleting_dtor(void* ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scalar_deleting_dtor
 
-// @f4 0x1423c8cf0
+// @f4 0x1423c8cf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:140
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_AS3Constructor {
 struct Value {
     uint8_t unk00[0x20];
@@ -11786,7 +11786,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_AS3Constructor(ColorTran
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_AS3Constructor
 
-// @f4 0x1423c9150
+// @f4 0x1423c9150  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:329
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_AS3Constructor {
 // src: PC_PDB_2019 0x1423c9150
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -11837,7 +11837,7 @@ void Matrix::AS3Constructor(unsigned int argc, const Value* argv)
 }}}}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_AS3Constructor
 
-// @f4 0x1423c9270
+// @f4 0x1423c9270  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:198
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_AS3Constructor {
 namespace Scaleform { namespace GFx {
 namespace NumberUtil { bool IsNaN(double number); }
@@ -11891,7 +11891,7 @@ void PerspectiveProjection::AS3Constructor(unsigned argc, const Value* argv)
 }}}}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_AS3Constructor
 
-// @f4 0x1423c9390
+// @f4 0x1423c9390  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_AS3Constructor {
 struct Value {
     uint8_t unk00[0x20];
@@ -11916,7 +11916,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Point_AS3Constructor(Point* owner, uint
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_AS3Constructor
 
-// @f4 0x1423c93f0
+// @f4 0x1423c93f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:502
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_AS3Constructor {
 struct Value {
     uint8_t unk00[0x20];
@@ -11947,13 +11947,13 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_AS3Constructor(Rectangle* own
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_AS3Constructor
 
-// @f4 0x1423c9490
+// @f4 0x1423c9490  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:472
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_AS3Constructor()
 {
 }
 
-// @f4 0x1423c94a0
+// @f4 0x1423c94a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:364
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_AS3Constructor {
 struct Value {
     uint8_t unk00[0x20];
@@ -11984,7 +11984,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_AS3Constructor(Vector3D* owner
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_AS3Constructor
 
-// @f4 0x1423c95d0
+// @f4 0x1423c95d0  Scaleform/render/Render_Matrix4x4.h:252
 namespace ns_Scaleform_Render_Matrix4x4_double_Append {
 // 0x80-byte value: sixteen named qwords keep the copy unrolled.
 struct Src141 {
@@ -12031,7 +12031,7 @@ void Scaleform_Render_Matrix4x4_double_Append(Src141* src, void* matrixA)
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Append
 
-// @f4 0x1423c9670
+// @f4 0x1423c9670  Scaleform/render/Render_Matrix2x4.h:689
 namespace ns_Scaleform_Render_Matrix2x4_double_AppendRotation {
 namespace Scaleform
 {
@@ -12155,7 +12155,7 @@ template Matrix2x4<double>& Matrix2x4<double>::AppendRotation(double angle);
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_AppendRotation
 
-// @f4 0x1423c9900
+// @f4 0x1423c9900  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:193
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFOV {
 // The arc tangent.  src: reasoned name
 extern "C" double atan(double aValue);
@@ -12176,7 +12176,7 @@ double PerspectiveProjection::CalculateFOV(float stageWidth)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFOV
 
-// @f4 0x1423c9930
+// @f4 0x1423c9930  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:188
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFocalLength {
 double tan_2(double radians);
 
@@ -12197,7 +12197,7 @@ double PerspectiveProjection::Scaleform_GFx_AS3_Instances_fl_geom_PerspectivePro
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFocalLength
 
-// @f4 0x1423c9a60
+// @f4 0x1423c9a60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:279
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_GetCxformFromColorTransform {
 extern "C" void Scaleform_Render_Cxform_ctor(void* self);
 extern "C" void Scaleform_Render_Cxform_Normalize(void* self);
@@ -12243,7 +12243,7 @@ extern "C" Cls* Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_GetCxformFr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_GetCxformFromColorTransform
 
-// @f4 0x1423c9b00
+// @f4 0x1423c9b00  Scaleform/render/Render_Matrix4x4.h:1314
 namespace ns_Scaleform_Render_Matrix4x4_double_GetDeterminant {
 namespace Scaleform
 {
@@ -12282,7 +12282,7 @@ template double Matrix4x4<double>::GetDeterminant() const;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_GetDeterminant
 
-// @f4 0x1423c9cf0
+// @f4 0x1423c9cf0  Scaleform/render/Render_Matrix4x4.h:1325
 namespace ns_Scaleform_Render_Matrix4x4_double_GetInverse {
 // src: PC_PDB_2019 0x1423c9cf0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, template arguments)
@@ -12431,7 +12431,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_GetInverse
 
-// @f4 0x1423ca3f0
+// @f4 0x1423ca3f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:555
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_GetMatrix3DF {
 // src: PC_PDB_2019 0x1423ca3f0
 
@@ -12495,7 +12495,7 @@ Scaleform::Render::Matrix4x4<float> Matrix3D::GetMatrix3DF() const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_GetMatrix3DF
 
-// @f4 0x1423ca4d0
+// @f4 0x1423ca4d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:301
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix {
 struct Arg1;
 struct Object;
@@ -12537,7 +12537,7 @@ Arg1* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix(Object* apThis, Arg1*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrix
 
-// @f4 0x1423ca510
+// @f4 0x1423ca510  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:315
 struct Matrix2F
 {
 	float M[2][4];
@@ -12578,7 +12578,7 @@ Matrix2F DoubleTransform::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_GetMatrixF(
 	return result;
 }
 
-// @f4 0x1423ca570
+// @f4 0x1423ca570  Scaleform/render/Render_Matrix4x4.h:1278
 namespace ns_Scaleform_Render_Matrix4x4_double_GetMinor {
 namespace Scaleform
 {
@@ -12608,7 +12608,7 @@ template double Matrix4x4<double>::GetMinor(const Matrix4x4<double>& m, size_t r
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_GetMinor
 
-// @f4 0x1423ca7b0
+// @f4 0x1423ca7b0  Scaleform/render/Render_Matrix2x4.h:513
 namespace ns_Scaleform_Render_Matrix2x4_double_Invert {
 struct Matrix8 {
     double a, b, c, d, e, f, g, h;
@@ -12627,7 +12627,7 @@ Holder* Scaleform_Render_Matrix2x4_double_Invert(Holder* self) {
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_Invert
 
-// @f4 0x1423ca820
+// @f4 0x1423ca820  Scaleform/render/Render_Matrix4x4.h:338
 // Reasoned: a 128-byte value (copied as a whole).
 struct Scaleform_Render_Matrix4x4_double_Invert_Value
 {
@@ -12648,7 +12648,7 @@ void Scaleform_Render_Matrix4x4_double_Invert_Object::Scaleform_Render_Matrix4x4
     value = Scaleform_Render_Matrix4x4_double_GetInverse();
 }
 
-// @f4 0x1423ca8f0
+// @f4 0x1423ca8f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.h:160
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeInstance {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* arg);
@@ -12691,7 +12691,7 @@ extern "C" void** Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeInstance
 
-// @f4 0x1423ca990
+// @f4 0x1423ca990  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.h:300
 struct MovieContext;
 struct TransformState;
 
@@ -12705,7 +12705,7 @@ TransformState** Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeInstance(
     return result;
 }
 
-// @f4 0x1423ca9e0
+// @f4 0x1423ca9e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.h:217
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeInstance {
 struct TargetObj {
     void* vtable;
@@ -12743,7 +12743,7 @@ OutHolder Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeInstance(void* t) 
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeInstance
 
-// @f4 0x1423caa60
+// @f4 0x1423caa60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.h:192
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
 double tan_2(double);
@@ -12773,7 +12773,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInst
     return arg1;
 }
 
-// @f4 0x1423cab10
+// @f4 0x1423cab10  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.h:193
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeInstance {
 extern "C" const void* const Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
 
@@ -12867,7 +12867,7 @@ Pickable<Instances::fl_geom::Point> Point::MakeInstance(Point& t)
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeInstance
 
-// @f4 0x1423cab80
+// @f4 0x1423cab80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.h:337
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeInstance {
 namespace Scaleform {
 template <class T>
@@ -12933,7 +12933,7 @@ Pickable_3cab80<Instances::fl_geom::Rectangle> Rectangle::MakeInstance(Rectangle
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeInstance
 
-// @f4 0x1423cac00
+// @f4 0x1423cac00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.h:196
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
 
@@ -12953,7 +12953,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeInstance(uint64_
     return arg1;
 }
 
-// @f4 0x1423cac80
+// @f4 0x1423cac80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.h:306
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeInstance {
 extern "C" const void* const Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 
@@ -13051,7 +13051,7 @@ Pickable<Instances::fl_geom::Vector3D> Vector3D::MakeInstance(Vector3D& t)
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeInstance
 
-// @f4 0x1423cad00
+// @f4 0x1423cad00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:243
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject {
 class ScriptHeap;
 class TransformOwner;
@@ -13100,7 +13100,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject(void* un
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject
 
-// @f4 0x1423cad90
+// @f4 0x1423cad90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:673
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -13113,7 +13113,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object,
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
-// @f4 0x1423cadd0
+// @f4 0x1423cadd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:437
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable[];
 
@@ -13155,7 +13155,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, v
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject
 
-// @f4 0x1423cae50
+// @f4 0x1423cae50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:267
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeObject {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* self);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* a);
@@ -13196,7 +13196,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_M
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeObject
 
-// @f4 0x1423caef0
+// @f4 0x1423caef0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:212
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject {
 struct Result0;
 
@@ -13233,7 +13233,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject(void*, unsigned _
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject
 
-// @f4 0x1423caf60
+// @f4 0x1423caf60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:622
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable[];
 
@@ -13271,7 +13271,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* contex
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject
 
-// @f4 0x1423cafd0
+// @f4 0x1423cafd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:522
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject {
 struct Result0;
 
@@ -13306,7 +13306,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject(void*, unsign
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject
 
-// @f4 0x1423cb030
+// @f4 0x1423cb030  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:468
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 
@@ -13344,7 +13344,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject
 
-// @f4 0x1423cb0b0
+// @f4 0x1423cb0b0  Scaleform/render/Render_Matrix4x4.h:695
 namespace ns_Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt {
 // src: PC_PDB_2019 0x1423cb0b0
 
@@ -13395,7 +13395,7 @@ template void Matrix4x4<double>::MultiplyMatrix_NonOpt(const Matrix4x4<double>& 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_MultiplyMatrix_NonOpt
 
-// @f4 0x1423cb480
+// @f4 0x1423cb480  Scaleform/render/render_point3.h:68
 double sqrt_2(double, double, double);
 
 double Scaleform_Render_Point3_double_Normalize(uint64_t self)
@@ -13410,7 +13410,7 @@ double Scaleform_Render_Point3_double_Normalize(uint64_t self)
     return callResult711;
 }
 
-// @f4 0x1423cb500
+// @f4 0x1423cb500  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_Pick {
 // Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_Pick
 struct Obj {
@@ -13447,7 +13447,7 @@ TaggedPtr* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_P
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_Pick
 
-// @f4 0x1423cb560
+// @f4 0x1423cb560  Scaleform/render/Render_Matrix4x4.h:234
 namespace ns_Scaleform_Render_Matrix4x4_double_Prepend {
 struct Object;
 struct Localm88;
@@ -13517,7 +13517,7 @@ void Scaleform_Render_Matrix4x4_double_Prepend(Object* apThis, unsigned __int64 
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Prepend
 
-// @f4 0x1423cb6c0
+// @f4 0x1423cb6c0  Scaleform/render/Render_Matrix2x4.h:617
 namespace ns_Scaleform_Render_Matrix2x4_double_Rotation {
 // A 2x4 matrix of doubles.  src: reasoned name
 struct Matrix
@@ -13542,7 +13542,7 @@ extern "C" Matrix* Scaleform_Render_Matrix2x4_double_Rotation(Matrix* result, do
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_Rotation
 
-// @f4 0x1423cb890
+// @f4 0x1423cb890  Scaleform/render/Render_Matrix4x4.h:923
 namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_AS3_Obj_Geom_All_2 {
 // src: PC_PDB_2019 0x1423cb890 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments)
@@ -13624,7 +13624,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_AS3_Obj_Geom_All_2
 
-// @f4 0x1423cba10
+// @f4 0x1423cba10  Scaleform/render/Render_Matrix4x4.h:994
 struct Transform128 {
     double x;
     uint8_t unk08[0x20];
@@ -13645,7 +13645,7 @@ Transform128* Scaleform_Render_Matrix4x4_double_Scaling(Transform128* transform,
     return transform;
 }
 
-// @f4 0x1423cbb10
+// @f4 0x1423cbb10  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_ColorTransform {
 // A reference-counted object: the intrusive counter lives at offset 0x20.
 struct RefCounted {
@@ -13691,7 +13691,7 @@ Handle* RefCountedHandle_Assign(Handle* self, const Handle* other)
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_ColorTransform
 
-// @f4 0x1423cbb80
+// @f4 0x1423cbb80  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13719,7 +13719,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
     return destination;
 }
 
-// @f4 0x1423cbbf0
+// @f4 0x1423cbbf0  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13747,7 +13747,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
     return destination;
 }
 
-// @f4 0x1423cbc60
+// @f4 0x1423cbc60  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13775,7 +13775,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, co
     return destination;
 }
 
-// @f4 0x1423cbcd0
+// @f4 0x1423cbcd0  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13803,7 +13803,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectan
     return destination;
 }
 
-// @f4 0x1423cbd50
+// @f4 0x1423cbd50  Scaleform/render/Render_Matrix4x4.h:608
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
@@ -13816,7 +13816,7 @@ uint64_t Scaleform_Render_Matrix4x4_double_SetIdentity(uint64_t self)
     return 0x3ff0000000000000ULL;
 }
 
-// @f4 0x1423cbd90
+// @f4 0x1423cbd90  Scaleform/render/Render_Matrix2x4.h:907
 namespace ns_Scaleform_Render_Matrix2x4_double_SetInverse {
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -13851,7 +13851,7 @@ void Scaleform::Render::Matrix2x4<double>::SetInverse(const Matrix2x4<double>& m
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_SetInverse
 
-// @f4 0x1423cbfe0
+// @f4 0x1423cbfe0  Scaleform/render/Render_Matrix4x4.h:343
 namespace ns_Scaleform_Render_Matrix4x4_double_Transform {
 namespace Scaleform
 {
@@ -13891,7 +13891,7 @@ template Point3<double> Matrix4x4<double>::Transform(const Point3<double>& p) co
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Transform
 
-// @f4 0x1423cc080
+// @f4 0x1423cc080  Scaleform/render/Render_Matrix4x4.h:969
 namespace ns_Scaleform_Render_Matrix4x4_double_Translation {
 struct TransformState {
     double unk00;
@@ -13926,7 +13926,7 @@ TransformState* Scaleform_Render_Matrix4x4_double_Translation(TransformState* st
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Translation
 
-// @f4 0x1423cc100
+// @f4 0x1423cc100  Scaleform/render/Render_Matrix4x4.h:596
 namespace ns_Scaleform_Render_Matrix4x4_double_Transpose {
 namespace Scaleform
 {
@@ -13968,7 +13968,7 @@ template void Matrix4x4<double>::Transpose();
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Transpose
 
-// @f4 0x1423cc2b0
+// @f4 0x1423cc2b0  Scaleform/render/Render_Matrix3x4.h:804
 namespace ns_Scaleform_Render_Matrix3x4_double_View {
 namespace Scaleform
 {
@@ -14039,7 +14039,7 @@ template void Matrix3x4<double>::View(const Point3<double>& eyePt, const Point3<
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_double_View
 
-// @f4 0x1423cc4a0
+// @f4 0x1423cc4a0  Scaleform/render/Render_Matrix4x4.h:1036
 namespace ns_Scaleform_Render_Matrix4x4_double_View {
 namespace Scaleform
 {
@@ -14114,7 +14114,7 @@ template void Matrix4x4<double>::View(const Point3<double>& eye, const Point3<do
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_View
 
-// @f4 0x1423cc560
+// @f4 0x1423cc560  Scaleform/render/Render_Matrix4x4.h:1017
 namespace ns_Scaleform_Render_Matrix4x4_double_ViewRH {
 struct Vec3 {
     double x;
@@ -14149,7 +14149,7 @@ void Scaleform_Render_Matrix4x4_double_ViewRH(void* self, const Vec3* eyePt, con
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_ViewRH
 
-// @f4 0x1423cc760
+// @f4 0x1423cc760  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:167
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add {
 // src: PC_PDB_2019 0x1423cc760
 
@@ -14300,7 +14300,7 @@ void Vector3D::add(SPtr<Vector3D>& result, Vector3D* v) throw()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add
 
-// @f4 0x1423cc890
+// @f4 0x1423cc890  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:495
 struct Vector3d {
     uint64_t unk00;
     uint64_t unk08;
@@ -14331,7 +14331,7 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_angleBetween(void* unused, doubl
     *result = acos(dot / (lenA * lenB));
 }
 
-// @f4 0x1423cd3c0
+// @f4 0x1423cd3c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:107
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet {
     struct Rectangle { unsigned char unknown[0x40]; double origin; double unknown2[2]; double extent;
     void bottomGet(double* result) const;
@@ -14343,7 +14343,7 @@ void Rectangle::bottomGet(double* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet
 
-// @f4 0x1423cd3d0
+// @f4 0x1423cd3d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:483
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -14353,7 +14353,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom
 	return apOut;
 }
 
-// @f4 0x1423cd4b0
+// @f4 0x1423cd4b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:127
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet {
 struct EventPayload;
 struct DisplayEvent
@@ -14426,7 +14426,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet(voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet
 
-// @f4 0x1423cd530
+// @f4 0x1423cd530  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:113
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet {
 struct Record { unsigned char unknown[0x40]; double value; unsigned char gap[16]; double offset; };
 
@@ -14436,7 +14436,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet(Record* self, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet
 
-// @f4 0x1423cd7e0
+// @f4 0x1423cd7e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:82
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_clone {
 // src: reasoned name
 struct Variant;
@@ -14520,7 +14520,7 @@ void Point::clone(void* arg)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_clone
 
-// @f4 0x1423cdac0
+// @f4 0x1423cdac0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:62
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet {
 namespace Scaleform {
 typedef unsigned long UInt32;
@@ -14560,7 +14560,7 @@ void ColorTransform::colorGet(UInt32& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet
 
-// @f4 0x1423cdaf0
+// @f4 0x1423cdaf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:72
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet {
 namespace Scaleform {
 typedef unsigned long UInt32;
@@ -14605,7 +14605,7 @@ void ColorTransform::colorSet(const Value&, unsigned long value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet
 
-// @f4 0x1423cdb50
+// @f4 0x1423cdb50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:423
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -14615,7 +14615,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_G
 	return apOut;
 }
 
-// @f4 0x1423ce080
+// @f4 0x1423ce080  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:94
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat {
 namespace Scaleform {
 namespace GFx {
@@ -14663,7 +14663,7 @@ void ColorTransform::concat(const Value&, fl_geom::ColorTransform* second)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat
 
-// @f4 0x1423ce290
+// @f4 0x1423ce290  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:429
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -14673,7 +14673,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformG
 	return apOut;
 }
 
-// @f4 0x1423ce6d0
+// @f4 0x1423ce6d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:435
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -14683,7 +14683,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_O
 	return apOut;
 }
 
-// @f4 0x1423cea70
+// @f4 0x1423cea70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:228
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -14726,7 +14726,7 @@ void Rectangle::contains(Object2* result, double x, double y)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains
 
-// @f4 0x1423ceab0
+// @f4 0x1423ceab0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:237
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsPoint {
 // src: PC_PDB_2019 0x1423ceab0
 namespace Scaleform { namespace GFx {
@@ -14828,7 +14828,7 @@ void Rectangle::containsPoint(bool& result, Point* point)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_containsPoint
 
-// @f4 0x1423cec60
+// @f4 0x1423cec60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:146
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createBox {
 namespace Scaleform {
 namespace Render {
@@ -14903,7 +14903,7 @@ void Matrix::createBox(void* result, double scaleX, double scaleY, double rotati
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createBox
 
-// @f4 0x1423ced60
+// @f4 0x1423ced60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:157
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createGradientBox {
 namespace Scaleform
 {
@@ -15015,7 +15015,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_createGradientBox
 
-// @f4 0x1423ceed0
+// @f4 0x1423ceed0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:190
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct {
 namespace Scaleform {
 namespace GFx {
@@ -15174,7 +15174,7 @@ void Vector3D::crossProduct(SPtr<Vector3D>& result, Vector3D* v) throw()
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct
 
-// @f4 0x1423cf090
+// @f4 0x1423cf090  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:291
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr {
 struct RefObj {
     char pad[0x18];
@@ -15211,7 +15211,7 @@ void Matrix3D::decompose() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr
 
-// @f4 0x1423cf0e0
+// @f4 0x1423cf0e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:223
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy {
 struct Vec3 {
     double x;
@@ -15262,7 +15262,7 @@ void Vector3D::decrementBy(void* unused, Vector3D* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
 
-// @f4 0x1423cf170
+// @f4 0x1423cf170  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:273
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -15272,7 +15272,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Ge
 	return apOut;
 }
 
-// @f4 0x1423cf2c0
+// @f4 0x1423cf2c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:541
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -15282,7 +15282,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj
 	return apOut;
 }
 
-// @f4 0x1423cf2e0
+// @f4 0x1423cf2e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:298
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr {
 extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 
@@ -15538,7 +15538,7 @@ void Matrix3D::deltaTransformVector(SPtr<Vector3D>& result, Vector3D* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr
 
-// @f4 0x1423cf550
+// @f4 0x1423cf550  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:122
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet {
 struct Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet_Part
 {
@@ -15562,7 +15562,7 @@ void Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet(doubl
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet
 
-// @f4 0x1423cf570
+// @f4 0x1423cf570  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:230
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_distance {
 struct Point
 {
@@ -15584,7 +15584,7 @@ void Object::Scaleform_GFx_AS3_Classes_fl_geom_Point_distance(double* result, co
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_distance
 
-// @f4 0x1423cf5b0
+// @f4 0x1423cf5b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:504
 // Writes the distance between the double-precision positions (+40) of two points to the result.
 
 struct DoublePoint
@@ -15615,7 +15615,7 @@ void PointMath::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* a_re
 	*a_result = sqrt(dx * dx + dy * dy + dz * dz);
 }
 
-// @f4 0x1423cf600
+// @f4 0x1423cf600  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:238
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct {
 // Scaleform::GFx::AS3::Instances::fl_geom::Vector3D::dotProduct  // src: PDB 1.10.155
 
@@ -15673,7 +15673,7 @@ void Vector3D::dotProduct(double* result, Vector3D* a)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct
 
-// @f4 0x1423cf690
+// @f4 0x1423cf690  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:89
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_equals {
 struct Scaleform_GFx_AS3_Instances_fl_geom_Point_equals_Shared {
     char unknown0[0x18];
@@ -15723,7 +15723,7 @@ void Point::Scaleform_GFx_AS3_Instances_fl_geom_Point_equals(bool* result, Point
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_equals
 
-// @f4 0x1423cf720
+// @f4 0x1423cf720  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:280
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_equals {
 // src: PC_PDB_2019 0x1423cf720
 namespace Scaleform { namespace GFx {
@@ -15823,7 +15823,7 @@ void Rectangle::equals(bool& result, Rectangle* toCompare)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_equals
 
-// @f4 0x1423cf870
+// @f4 0x1423cf870  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:119
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet {
 struct PerspectiveProjection
 {
@@ -15838,7 +15838,7 @@ void PerspectiveProjection::fieldOfViewGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet
 
-// @f4 0x1423cf960
+// @f4 0x1423cf960  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:95
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet {
 struct PerspectiveProjection
 {
@@ -15853,7 +15853,7 @@ void PerspectiveProjection::focalLengthGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
-// @f4 0x1423cfa30
+// @f4 0x1423cfa30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:465
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut);
 
 void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut)
@@ -15863,7 +15863,7 @@ void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj
 	return apOut;
 }
 
-// @f4 0x1423cfed0
+// @f4 0x1423cfed0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:192
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity {
 namespace Scaleform {
 namespace GFx {
@@ -15907,7 +15907,7 @@ void Matrix::identity(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity
 
-// @f4 0x1423cff90
+// @f4 0x1423cff90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:291
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflate {
 namespace Scaleform {
 namespace GFx {
@@ -15947,7 +15947,7 @@ void Rectangle::inflate(const Value&, double dx, double dy)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflate
 
-// @f4 0x1423cffe0
+// @f4 0x1423cffe0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:299
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflatePoint {
 // src: reasoned name for the two incoming coordinate adjustments.
 struct CoordinateUpdate {
@@ -16046,7 +16046,7 @@ void ApplyCoordinateUpdate(CoordinateState* state, void*, const CoordinateUpdate
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_inflatePoint
 
-// @f4 0x1423d0080
+// @f4 0x1423d0080  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:335
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate {
 // An engine object with a plain reference count.  src: reasoned name
 struct RefObject {
@@ -16094,7 +16094,7 @@ void Matrix3D::interpolate()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolate
 
-// @f4 0x1423d01b0
+// @f4 0x1423d01b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:342
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo {
 struct Movie;
 struct ValueStorage
@@ -16136,7 +16136,7 @@ void Matrix3D::interpolateTo()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_interpolateTo
 
-// @f4 0x1423d06f0
+// @f4 0x1423d06f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:199
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert {
 // 2x4 affine matrix of doubles (rows: x, y; columns: x, y, z, translation).
 struct Matrix2x4d
@@ -16199,7 +16199,7 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert
 
-// @f4 0x1423d07e0
+// @f4 0x1423d07e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:387
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty {
     struct Rectangle { unsigned char unknown[0x40]; double width, height;
     void isEmpty(bool* result) const;
@@ -16211,7 +16211,7 @@ void Rectangle::isEmpty(bool* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty
 
-// @f4 0x1423d0800
+// @f4 0x1423d0800  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:139
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet {
 struct Rectangle
 {
@@ -16226,7 +16226,7 @@ void Rectangle::leftGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet
 
-// @f4 0x1423d0810
+// @f4 0x1423d0810  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:145
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet {
 struct Bounds { unsigned char unknown[0x48]; double extent; double position; };
 
@@ -16238,7 +16238,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet(Bounds* self, void*, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftSet
 
-// @f4 0x1423d0830
+// @f4 0x1423d0830  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:62
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet {
 // The square root.  src: reasoned name
 extern "C" double sqrt(double aValue);
@@ -16260,7 +16260,7 @@ void Point::lengthGet(double* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_lengthGet
 
-// @f4 0x1423d0860
+// @f4 0x1423d0860  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:103
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet {
 extern "C" double sqrt_2(double value);
 
@@ -16280,7 +16280,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet(Vector3D*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthGet
 
-// @f4 0x1423d08a0
+// @f4 0x1423d08a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:109
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -16310,7 +16310,7 @@ double Vector3D::lengthSquaredGet(Object2* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet
 
-// @f4 0x1423d08d0
+// @f4 0x1423d08d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:447
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_SPtr(Self* self, Result** out);
@@ -16323,7 +16323,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_
     return out;
 }
 
-// @f4 0x1423d0ea0
+// @f4 0x1423d0ea0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:441
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_SPtr(Self* self, Result** out);
@@ -16336,7 +16336,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_Al
     return out;
 }
 
-// @f4 0x1423d1420
+// @f4 0x1423d1420  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:275
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals {
 namespace Scaleform {
 namespace GFx {
@@ -16417,7 +16417,7 @@ void Vector3D::nearEquals(bool& result, Vector3D* toCompare, double tolerance, b
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals
 
-// @f4 0x1423d1520
+// @f4 0x1423d1520  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:288
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate {
 namespace Scaleform {
 namespace GFx {
@@ -16456,7 +16456,7 @@ void Vector3D::negate(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate
 
-// @f4 0x1423d1560
+// @f4 0x1423d1560  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:99
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize {
 extern "C" double sqrt(double);
 
@@ -16493,7 +16493,7 @@ void Point::normalize(double result, double thickness)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_normalize
 
-// @f4 0x1423d1610
+// @f4 0x1423d1610  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:297
 double sqrt_2(double, double, double);
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(uint64_t self, uint64_t result)
@@ -16514,7 +16514,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(uint64_t self, uint6
     return;
 }
 
-// @f4 0x1423d1690
+// @f4 0x1423d1690  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:116
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_offset {
     struct Point { unsigned char unknown[0x40]; double x, y;
     void offset(void*, double dx, double dy);
@@ -16527,7 +16527,7 @@ void Point::offset(void*, double dx, double dy)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_offset
 
-// @f4 0x1423d16b0
+// @f4 0x1423d16b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:398
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset {
 struct Point { unsigned char unknown[0x50]; double x, y; };
 
@@ -16538,7 +16538,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset(Point* self, void*, do
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offset
 
-// @f4 0x1423d16d0
+// @f4 0x1423d16d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:406
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint {
 struct ScriptVM;
 
@@ -16630,7 +16630,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint(void*,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint
 
-// @f4 0x1423d1750
+// @f4 0x1423d1750  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:453
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr(Self* self, Result** out);
@@ -16643,7 +16643,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_
     return out;
 }
 
-// @f4 0x1423d1d50
+// @f4 0x1423d1d50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:459
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr(Self* self, Result** out);
@@ -16656,7 +16656,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Ge
     return out;
 }
 
-// @f4 0x1423d24a0
+// @f4 0x1423d24a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:244
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_polar {
 struct Value;
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v) throw();
@@ -16721,7 +16721,7 @@ void Point::polar(void* out, double len, double angle)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_polar
 
-// @f4 0x1423d25a0
+// @f4 0x1423d25a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:523
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr(Self* self, Result** out);
@@ -16734,7 +16734,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_A
     return out;
 }
 
-// @f4 0x1423d31f0
+// @f4 0x1423d31f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:306
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -16763,7 +16763,7 @@ double Vector3D::project()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project
 
-// @f4 0x1423d3220
+// @f4 0x1423d3220  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:174
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr(Self* self, Result** out);
@@ -16776,7 +16776,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCen
     return out;
 }
 
-// @f4 0x1423d3240
+// @f4 0x1423d3240  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:76
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr {
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* object);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* object);
@@ -16861,7 +16861,7 @@ void PerspectiveProjection::projectionCenterGet(void* result) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr
 
-// @f4 0x1423d3340
+// @f4 0x1423d3340  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:85
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet {
 namespace Scaleform {
 namespace Render {
@@ -16919,7 +16919,7 @@ void PerspectiveProjection::projectionCenterSet(const Value&, Point* value)
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet
 
-// @f4 0x1423d33b0
+// @f4 0x1423d33b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:529
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_SPtr(Self* self, Result** out);
@@ -16932,7 +16932,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_Al
     return out;
 }
 
-// @f4 0x1423d3a60
+// @f4 0x1423d3a60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:448
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose {
 struct Shared
 {
@@ -16975,7 +16975,7 @@ void Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose
 
-// @f4 0x1423d3ab0
+// @f4 0x1423d3ab0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:154
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet {
     struct Rectangle { unsigned char unknown[0x48]; double origin; double extent;
     void rightGet(double* result) const;
@@ -16987,7 +16987,7 @@ void Rectangle::rightGet(double* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet
 
-// @f4 0x1423d3ac0
+// @f4 0x1423d3ac0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:160
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet {
 struct Record { unsigned char unknown[0x48]; double value; double offset; };
 
@@ -16997,7 +16997,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet(Record* self, void*,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightSet
 
-// @f4 0x1423d3ad0
+// @f4 0x1423d3ad0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:208
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate {
 // src: reasoned name unknown; kept as the placeholder.
 // Applies a transform to the object's 3x2 double matrix through a 2x4 working copy.
@@ -17038,7 +17038,7 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate(void* result, dou
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_rotate
 
-// @f4 0x1423d3b80
+// @f4 0x1423d3b80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:217
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scale {
 namespace Scaleform
 {
@@ -17125,7 +17125,7 @@ void Scaleform::GFx::AS3::Instances::fl_geom::Matrix::scale(const Value& result,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scale
 
-// @f4 0x1423d3c00
+// @f4 0x1423d3c00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:315
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy {
 namespace Scaleform {
 namespace GFx {
@@ -17164,14 +17164,14 @@ void Vector3D::scaleBy(const Value&, double s)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy
 
-// @f4 0x1423d3c30
+// @f4 0x1423d3c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:418
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty()
 {
 }
 
-// @f4 0x1423d3c40
+// @f4 0x1423d3c40  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:489
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(Self* self, Result** out);
@@ -17184,7 +17184,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(
     return out;
 }
 
-// @f4 0x1423d3c60
+// @f4 0x1423d3c60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:167
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr {
 struct Value;
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v) throw();
@@ -17252,7 +17252,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr
 
-// @f4 0x1423d3d20
+// @f4 0x1423d3d20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:174
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet {
 namespace Scaleform { namespace GFx {
 
@@ -17365,7 +17365,7 @@ void Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::sizeSet(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet
 
-// @f4 0x1423d3eb0
+// @f4 0x1423d3eb0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:324
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract {
 // src: PC_PDB_2019 0x1423d3eb0
 
@@ -17518,7 +17518,7 @@ void Vector3D::subtract(SPtr<Vector3D>& result, Vector3D* v) throw()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract
 
-// @f4 0x1423d3fe0
+// @f4 0x1423d3fe0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:180
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr(Self* self, Result** out);
@@ -17531,7 +17531,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS
     return out;
 }
 
-// @f4 0x1423d4290
+// @f4 0x1423d4290  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:110
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString {
 struct ASStringNode;
 struct Formatter;
@@ -17753,7 +17753,7 @@ void ColorTransform::toString(ASString& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString
 
-// @f4 0x1423d4d20
+// @f4 0x1423d4d20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:226
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_toString {
 struct ASStringNode;
 struct Formatter;
@@ -17939,7 +17939,7 @@ void Matrix::toString(ASString& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_toString
 
-// @f4 0x1423d5760
+// @f4 0x1423d5760  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:428
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_toString {
 struct ASStringNode;
 struct Formatter;
@@ -18094,7 +18094,7 @@ void Rectangle::toString(ASString& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_toString
 
-// @f4 0x1423d5fc0
+// @f4 0x1423d5fc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:186
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet {
 struct Rectangle
 {
@@ -18109,7 +18109,7 @@ void Rectangle::topGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet
 
-// @f4 0x1423d5fd0
+// @f4 0x1423d5fd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:495
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr(Self* self, Result** out);
@@ -18122,7 +18122,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_A
     return out;
 }
 
-// @f4 0x1423d60b0
+// @f4 0x1423d60b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:207
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet {
 struct Rectangle;
 struct Traits;
@@ -18191,7 +18191,7 @@ void Rectangle::topLeftSet(void* result, Point* value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet
 
-// @f4 0x1423d6140
+// @f4 0x1423d6140  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:192
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet {
 struct Bounds { unsigned char unknown[0x40]; double extent; double unknown2[2]; double position; };
 
@@ -18203,7 +18203,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet(Bounds* self, void*, d
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet
 
-// @f4 0x1423d6160
+// @f4 0x1423d6160  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:279
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out);
@@ -18216,7 +18216,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_
     return out;
 }
 
-// @f4 0x1423d6180
+// @f4 0x1423d6180  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:248
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr {
 class VM;
 
@@ -18335,7 +18335,7 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr
 
-// @f4 0x1423d62c0
+// @f4 0x1423d62c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:547
 struct Self;
 struct Result;
 void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out);
@@ -18348,7 +18348,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Ge
     return out;
 }
 
-// @f4 0x1423d62e0
+// @f4 0x1423d62e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:455
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr {
 struct LocalVM;
 struct Object;
@@ -18484,7 +18484,7 @@ void Matrix3D::transformVector(Object2& result, Vector3D* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr
 
-// @f4 0x1423d6490
+// @f4 0x1423d6490  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:475
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors {
 struct Value;
 struct VM;
@@ -18739,7 +18739,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors
 
-// @f4 0x1423d6d60
+// @f4 0x1423d6d60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:263
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate {
 struct Point { double x, y; void move(double dx, double dy) { x += dx; y += dy; } };
 struct Entry { unsigned char unknown[0x60]; Point position; };
@@ -18751,7 +18751,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate(Entry* self, void*, do
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_translate
 
-// @f4 0x1423d72a0
+// @f4 0x1423d72a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:161
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet {
 struct Vector3D
 {
@@ -18766,7 +18766,7 @@ void Vector3D::wGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet
 
-// @f4 0x1423d72b0
+// @f4 0x1423d72b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:154
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet {
 struct Record
 {
@@ -18780,7 +18780,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet(Record* self, void*, doub
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wSet
 
-// @f4 0x1423d72c0
+// @f4 0x1423d72c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:122
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet {
 struct Vector3D
 {
@@ -18795,7 +18795,7 @@ void Vector3D::xGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet
 
-// @f4 0x1423d72d0
+// @f4 0x1423d72d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:115
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet {
 struct Record
 {
@@ -18809,7 +18809,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet(Record* self, void*, doub
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xSet
 
-// @f4 0x1423d72e0
+// @f4 0x1423d72e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:135
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet {
 struct Vector3D
 {
@@ -18824,7 +18824,7 @@ void Vector3D::yGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet
 
-// @f4 0x1423d72f0
+// @f4 0x1423d72f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet {
 struct Record
 {
@@ -18838,7 +18838,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet(Record* self, void*, doub
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ySet
 
-// @f4 0x1423d7300
+// @f4 0x1423d7300  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:148
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet {
 struct Vector3D
 {
@@ -18853,7 +18853,7 @@ void Vector3D::zGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet
 
-// @f4 0x1423d7310
+// @f4 0x1423d7310  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet {
 struct Record
 {
@@ -18867,7 +18867,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet(Record* self, void*, doub
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet
 
-// @f4 0x142b33b00
+// @f4 0x142b33b00  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -18879,7 +18879,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
 
-// @f4 0x142b33b40
+// @f4 0x142b33b40  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -18897,7 +18897,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3
 
-// @f4 0x142b33b70
+// @f4 0x142b33b70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -18912,7 +18912,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong
 
-// @f4 0x142b33ba0
+// @f4 0x142b33ba0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -18930,7 +18930,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D
 
-// @f4 0x142b33bd0
+// @f4 0x142b33bd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -18948,7 +18948,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double
 
-// @f4 0x142b33c00
+// @f4 0x142b33c00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:92
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -18966,7 +18966,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9
 
-// @f4 0x142b33c30
+// @f4 0x142b33c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -18984,7 +18984,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D
 
-// @f4 0x142b33c60
+// @f4 0x142b33c60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:107
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -19002,7 +19002,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24
 
-// @f4 0x142b33c90
+// @f4 0x142b33c90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -19020,7 +19020,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12
 
-// @f4 0x142b33cc0
+// @f4 0x142b33cc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:98
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -19038,7 +19038,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15
 
-// @f4 0x142b33cf0
+// @f4 0x142b33cf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -19053,7 +19053,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5
 
-// @f4 0x142b33d20
+// @f4 0x142b33d20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:101
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB

@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "types/ActorPackageData.h"
 
-// @f4 0x140e228d0
+// @f4 0x140e228d0  game/ai/ActorPackageData.cpp:29
 // The destructor of ActorPackageData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -19,7 +19,7 @@ ActorPackageData::~ActorPackageData()
 {
 }
 
-// @f4 0x140e229c0
+// @f4 0x140e229c0  game/ai/ActorPackageData.cpp:57
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -79,7 +79,7 @@ Object* ActorPackageData_CreateActorPackageDataFromType(int type)
     return result;
 }
 
-// @f4 0x140e22b70
+// @f4 0x140e22b70  game/ai/ActorPackageData.cpp:93
 struct Link
 {
     void* target;           // 0x00
@@ -93,7 +93,7 @@ Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* target)
     return self;
 }
 
-// @f4 0x140e22b90
+// @f4 0x140e22b90  game/ai/ActorPackageData.cpp:98
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -108,7 +108,7 @@ PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* first
     return self;
 }
 
-// @f4 0x140e22bb0
+// @f4 0x140e22bb0  bsmain/BSQueuedResourceCollection.h:216
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
 void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
@@ -117,7 +117,7 @@ void* ActorPackageData_lambda_7a6b16ce_ctor(void* self, void* _AeNewPriority, vo
     return self;
 }
 
-// @f4 0x140e22bc0
+// @f4 0x140e22bc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -130,7 +130,7 @@ bool ActorPackageData_lambda_7a6b16ce_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_ActorPackageData_lambda_7a6b16ce_operator_call
 
-// @f4 0x140e22c40
+// @f4 0x140e22c40  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -141,7 +141,7 @@ bool ActorPackageData_lambda_e6d13d00_operator_call(unsigned int* apValue, void*
 	return false;
 }
 
-// @f4 0x140e22cd0
+// @f4 0x140e22cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackageData_lambda_d90f4651_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -161,7 +161,7 @@ bool ActorPackageData_lambda_d90f4651_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_ActorPackageData_lambda_d90f4651_operator_call
 
-// @f4 0x140e22d20
+// @f4 0x140e22d20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackageData_lambda_d90f4651_helper_func_cdecl {
 struct Asset
 {
@@ -197,7 +197,7 @@ bool ActorPackageData_lambda_d90f4651_helper_func_cdecl(Asset* const& aHandle)
 }
 }   // namespace ns_ActorPackageData_lambda_d90f4651_helper_func_cdecl
 
-// @f4 0x140e22da0
+// @f4 0x140e22da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackageData_lambda_52b5ca24_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -210,7 +210,7 @@ bool ActorPackageData_lambda_52b5ca24_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorPackageData_lambda_52b5ca24_operator_call
 
-// @f4 0x140e22dc0
+// @f4 0x140e22dc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorPackageData_lambda_52b5ca24_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceHandle;
@@ -226,7 +226,7 @@ bool ActorPackageData_lambda_52b5ca24_helper_func_cdecl(const ResourceHandle& aH
 }
 }   // namespace ns_ActorPackageData_lambda_52b5ca24_helper_func_cdecl
 
-// @f4 0x142aa7890
+// @f4 0x142aa7890  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData();
 int atexit_atonexit(void (*callback)());
@@ -244,7 +244,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorP
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData);
 }
 
-// @f4 0x142aa78c0
+// @f4 0x142aa78c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -253,7 +253,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa78d0
+// @f4 0x142aa78d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData();
 void atexit_atonexit(void (*cleanup)());
@@ -265,7 +265,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData
 
-// @f4 0x142aa78e0
+// @f4 0x142aa78e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData();
 void atexit_atonexit(void (*cleanup)());
@@ -277,7 +277,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageDa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData
 
-// @f4 0x142aa78f0
+// @f4 0x142aa78f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorPackageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

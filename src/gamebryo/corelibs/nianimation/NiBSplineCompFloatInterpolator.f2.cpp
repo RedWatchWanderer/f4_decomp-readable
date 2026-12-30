@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <stdint.h>
 
-// @f4 0x141c372d0
+// @f4 0x141c372d0  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:173
 // Compares a compressed float B-spline interpolator with another: equal when their base data are equal and both
 // compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -67,7 +67,7 @@ bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiOb
     return true;
 }
 
-// @f4 0x141c37470
+// @f4 0x141c37470  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:46
 struct NiBSplineData {
     void NiBSplineData_GetCompactedValueDegree3(float time,float* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };

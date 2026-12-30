@@ -10,7 +10,7 @@
 #include "types/BSDistantTreeShader.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x142889380
+// @f4 0x142889380  bsshader/shaders/BSDistantTreeShader.cpp:48
 namespace ns_BSDistantTreeShader_ctor {
 extern "C" void BSShader_ctor(void* self, const char* name);
 extern "C" void* BSDistantTreeShader_vftable_NiRefObject;
@@ -38,7 +38,7 @@ extern "C" BSDistantTreeShader* BSDistantTreeShader_ctor(BSDistantTreeShader* se
 }
 }   // namespace ns_BSDistantTreeShader_ctor
 
-// @f4 0x1428893e0
+// @f4 0x1428893e0  bsshader/shaders/BSDistantTreeShader.cpp:54
 namespace ns_BSDistantTreeShader_dtor {
 struct BSDistantTreeShader;
 
@@ -65,7 +65,7 @@ void BSDistantTreeShader_dtor(BSDistantTreeShader* apThis)
 }
 }   // namespace ns_BSDistantTreeShader_dtor
 
-// @f4 0x142889430
+// @f4 0x142889430  bsshader/shaders/BSDistantTreeShader.cpp:195
 void BSShader_EndTechnique();
 
 void BSDistantTreeShader_RestoreTechnique(void)
@@ -74,7 +74,7 @@ void BSDistantTreeShader_RestoreTechnique(void)
     return;
 }
 
-// @f4 0x1428899a0
+// @f4 0x1428899a0  bsshader/shaders/BSDistantTreeShader.cpp:206
 namespace ns_BSDistantTreeShader_SetupGeometry {
 
 // src: reasoned (NiAVObject world transform at 0x70: rotation rows, then translate with scale in w)
@@ -203,7 +203,7 @@ void BSDistantTreeShader::SetupGeometry(BSRenderPass* apCurrentPass) {
 }
 }   // namespace ns_BSDistantTreeShader_SetupGeometry
 
-// @f4 0x142889bb0
+// @f4 0x142889bb0  bsshader/shaders/BSDistantTreeShader.cpp:227
 
 
 // src: RTTI identifies the owner. The modding community documents this BSShader slot.
@@ -211,7 +211,7 @@ void BSDistantTreeShader::RestoreGeometry(BSRenderPass* currentPass)
 {
 }
 
-// @f4 0x142889bc0
+// @f4 0x142889bc0  bsshader/shaders/BSDistantTreeShader.cpp:239
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes the name of distant-tree pass index into the buffer.
@@ -227,11 +227,11 @@ void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t index, void* bu
     }
 }
 
-// @f4 0x142889c00
+// @f4 0x142889c00  bsshader/shaders/BSDistantTreeShader.cpp:253
 // Returns argument 1 unchanged.
 int BSDistantTreeShader_GetTechniqueID(int value) { return value; }
 
-// @f4 0x142889c10
+// @f4 0x142889c10  bsshader/shaders/BSDistantTreeShader.cpp:63
 void BSShader_DeleteShaders();
 
 void BSDistantTreeShader_Shutdown(void)
@@ -240,7 +240,7 @@ void BSDistantTreeShader_Shutdown(void)
     return;
 }
 
-// @f4 0x142889c20
+// @f4 0x142889c20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -248,7 +248,7 @@ unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x142889c30
+// @f4 0x142889c30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDistantTreeShader_lambda_3060215c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -261,7 +261,7 @@ bool BSDistantTreeShader_lambda_3060215c_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_BSDistantTreeShader_lambda_3060215c_operator_call
 
-// @f4 0x142889cc0
+// @f4 0x142889cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDistantTreeShader_lambda_3a27b8b2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -274,7 +274,7 @@ bool BSDistantTreeShader_lambda_3a27b8b2_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSDistantTreeShader_lambda_3a27b8b2_operator_call
 
-// @f4 0x142889ce0
+// @f4 0x142889ce0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -323,7 +323,7 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
 }
 }   // namespace ns_BSDistantTreeShader_scalar_deleting_dtor
 
-// @f4 0x142b4e350
+// @f4 0x142b4e350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)

@@ -9,7 +9,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
 
-// @f4 0x1425c3f60
+// @f4 0x1425c3f60  bsplatform/BSCreationClubManager.cpp:62
 // src: PC_PDB_2019 0x1425c3f60
 // BSPlatform::BSCreationClubManager::BSCreationClubManager(apParent, apAccountManager) (BSPlatform/BSCreationClubManager.cpp)
 

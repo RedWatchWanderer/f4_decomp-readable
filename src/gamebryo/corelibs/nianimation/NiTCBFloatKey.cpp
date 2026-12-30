@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c52200
+// @f4 0x141c52200  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
 namespace ns_NiTCBFloatKey_RegisterLoader {
 // Forward declarations for callee functions // src: PDB 1.10.155
 __int64 NiTCBFloatKey_CreateFromStream(void); // NiTCBFloatKey::CreateFromStream
@@ -57,7 +57,7 @@ __int64 NiTCBFloatKey_RegisterLoader(void)
 }
 }   // namespace ns_NiTCBFloatKey_RegisterLoader
 
-// @f4 0x141c522c0
+// @f4 0x141c522c0  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:28
 // Callback tables filled in for every (row, slot) pair.  src: reasoned name
 extern "C" uint64_t NiAnimationKey_ms_curves[];
 extern "C" uint64_t NiAnimationKey_ms_interps[];
@@ -87,7 +87,7 @@ extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int row, int slot)
     NiAnimationKey_ms_inserts[index] = (uint64_t)&NiTCBFloatKey_Insert;
 }
 
-// @f4 0x141c52490
+// @f4 0x141c52490  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:216
 // LoadBinary-style loader: base class data, then three 4-byte values.
 
 struct NiBinaryStream
@@ -135,7 +135,7 @@ void NiTCBFloatKey_LoadBinary(Emitter* self, NiStream* stream)
 	StreamRead(stream, &self->depth, 4);
 }
 
-// @f4 0x141c52520
+// @f4 0x141c52520  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:226
 namespace ns_NiTCBFloatKey_SaveToStream {
 // Helper that serializes the first two words of one record.
 void NiFloatKey_SaveBinary(void* owner, void* record);
@@ -192,7 +192,7 @@ void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* pkKeys, uint32_t uiNumK
 }
 }   // namespace ns_NiTCBFloatKey_SaveToStream
 
-// @f4 0x141c525e0
+// @f4 0x141c525e0  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:236
 namespace ns_NiTCBFloatKey_SaveBinary {
 uint64_t NiFloatKey_SaveBinary();
 class NiBinaryStream {
@@ -242,7 +242,7 @@ uint64_t NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 }
 }   // namespace ns_NiTCBFloatKey_SaveBinary
 
-// @f4 0x141c52670
+// @f4 0x141c52670  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:67
 namespace ns_NiTCBFloatKey_Copy {
 // Same code as 0x142433c40 (matched). Original name unknown.
 
@@ -269,7 +269,7 @@ extern "C" void NiTCBFloatKey_Copy(DataBlock7* pkNewKey, DataBlock7* pkOrigKey)
 }
 }   // namespace ns_NiTCBFloatKey_Copy
 
-// @f4 0x141c52740
+// @f4 0x141c52740  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:86
 namespace ns_NiTCBFloatKey_DeleteArray {
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
@@ -291,7 +291,7 @@ void NiTCBFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
 }
 }   // namespace ns_NiTCBFloatKey_DeleteArray
 
-// @f4 0x141c52970
+// @f4 0x141c52970  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:56
 namespace ns_NiTCBFloatKey_Interpolate {
 struct BlendInputA {
     int unk00;
@@ -324,7 +324,7 @@ void NiTCBFloatKey_Interpolate(float fTime, const BlendInputA* pKey0, const Blen
 }
 }   // namespace ns_NiTCBFloatKey_Interpolate
 
-// @f4 0x141c52a30
+// @f4 0x141c52a30  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:124
 class NiFloatKey : public NiAnimationKey {
 protected:
     float value;
@@ -363,7 +363,7 @@ void NiTCBFloatKey::FillDerivedVals(NiAnimationKey* animationKeys, unsigned int 
     CalculateDVals(keys[last], keys[previous].value, keys[last].value * 2.0f - keys[previous].value, 1.0f, 1.0f);
 }
 
-// @f4 0x141c52b40
+// @f4 0x141c52b40  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:93
 namespace ns_NiTCBFloatKey_CalculateDVals {
 // src: PC_PDB_2019 0x141c52b40 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -423,7 +423,7 @@ void NiTCBFloatKey::CalculateDVals(NiTCBFloatKey& result, float fValSub1, float 
 }
 }   // namespace ns_NiTCBFloatKey_CalculateDVals
 
-// @f4 0x141c52c60
+// @f4 0x141c52c60  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
 namespace ns_NiTCBFloatKeyautoloader_ctor {
 // NiTCBFloatKeyautoloader_ctor: refreshes the cached global value from the given object and returns it.
 
@@ -473,7 +473,7 @@ void* NiTCBFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x142af2220
+// @f4 0x142af2220  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
 namespace ns_init_theNiTCBFloatKeyautoloader {
 extern uint32_t NiTCBFloatKeyautoloaderresult;
 uint32_t NiTCBFloatKey_RegisterLoader();

@@ -8,7 +8,7 @@
 #include "types/hkbCondition.h"
 #include "types/hkbAttachmentManager.h"
 
-// @f4 0x14198c940
+// @f4 0x14198c940  Havok/behavior/internal/hkbCharacterInternal.cpp:86
 namespace ns_hkbCharacter_initializeLua {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 struct NodeInfoAllocator {
@@ -102,7 +102,7 @@ void hkbCharacter::initializeLua() {
 }
 }   // namespace ns_hkbCharacter_initializeLua
 
-// @f4 0x14198ce50
+// @f4 0x14198ce50  Havok/behavior/internal/hkbCharacterInternal.cpp:234
 namespace ns_hkbCharacter_initScriptFiles {
 class Dummy;
 class hkbPhysicsInterface;

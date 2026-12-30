@@ -47,7 +47,7 @@
 #include "types/HolotapePlayEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141326980
+// @f4 0x141326980  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:300
 namespace ns_GameScript_InventoryEventHandler_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -168,7 +168,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_InventoryEventHandler_ctor
 
-// @f4 0x141326a50
+// @f4 0x141326a50  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:306
 namespace ns_GameScript_InventoryEventHandler_dtor {
 uint64_t BSTScatterTableBase_dtor_InventoryFilter(uint64_t);
 class IVirtualMachine {
@@ -222,7 +222,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
 }
 }   // namespace ns_GameScript_InventoryEventHandler_dtor
 
-// @f4 0x141326af0
+// @f4 0x141326af0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:312
 void TESObjectREFR_Events_RegisterForContainerChanged(void*);
 void TESObjectREFR_Events_RegisterForEquip(void*);
 void TESObjectREFR_Events_RegisterForHolotapeChatter(void*);
@@ -239,7 +239,7 @@ void GameScript_InventoryEventHandler_RegisterForAllGameEvents(void* apArg1)
     TESObjectREFR_Events_RegisterForHolotapePlay(v3);
 }
 
-// @f4 0x141326b50
+// @f4 0x141326b50  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:321
 void TESObjectREFR_Events_UnregisterForContainerChanged(void*);
 void TESObjectREFR_Events_UnregisterForEquip(void*);
 void TESObjectREFR_Events_UnregisterForHolotapeChatter(void*);
@@ -256,7 +256,7 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
     TESObjectREFR_Events_UnregisterForHolotapePlay(v3);
 }
 
-// @f4 0x141327600
+// @f4 0x141327600  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:471
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
 
 extern "C" bool TESContainer_ContainerCanHoldType(uint32_t type);
@@ -284,7 +284,7 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
 }
 }   // namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter
 
-// @f4 0x141328a50
+// @f4 0x141328a50  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:718
 namespace ns_GameScript_InventoryEventHandler_DumpEventInformationToLog {
 
 typedef BSStringT<char, 64, FixedLengthMemoryManagementPol> IndentedPrefix;
@@ -453,7 +453,7 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
 }
 }   // namespace ns_GameScript_InventoryEventHandler_DumpEventInformationToLog
 
-// @f4 0x141328c00
+// @f4 0x141328c00  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:41
 namespace ns_SimpleFormPassesFilter {
 class TESForm;
 class BGSKeyword;
@@ -578,7 +578,7 @@ bool SimpleFormPassesFilter(const TESForm& aBaseObjectToCheck, const TESObjectRE
 }
 }   // namespace ns_SimpleFormPassesFilter
 
-// @f4 0x141328cf0
+// @f4 0x141328cf0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:105
 namespace ns_FormPassesFilter {
 
 
@@ -606,7 +606,7 @@ bool FormPassesFilter(TESForm const* apBaseObjectToCheck, TESObjectREFR const* a
 }
 }   // namespace ns_FormPassesFilter
 
-// @f4 0x141328d80
+// @f4 0x141328d80  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:117
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_e8f792d5_operator_call {
 struct CompareContext
 {
@@ -631,7 +631,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_e8f792d5_operator_call(CompareCon
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_e8f792d5_operator_call
 
-// @f4 0x141328dc0
+// @f4 0x141328dc0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:164
 namespace ns_GameScript_Internal_InventoryFilter_AddFilter {
 // GameScript::Internal::InventoryFilter::AddFilter (0x141328dc0): adds a form's id (0 for none) to the filter set.
 
@@ -773,7 +773,7 @@ void GameScript::Internal::InventoryFilter::AddFilter(const TESForm* apFilterFor
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_AddFilter
 
-// @f4 0x141329080
+// @f4 0x141329080  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:174
 namespace ns_GameScript_Internal_InventoryFilter_RemoveFilter {
 struct FilterEntry
 {
@@ -876,7 +876,7 @@ void InventoryFilter::RemoveFilter(const TESForm* form)
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_RemoveFilter
 
-// @f4 0x1413291c0
+// @f4 0x1413291c0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:186
 namespace ns_GameScript_Internal_InventoryFilter_PassesFilter {
 class TESForm;
 class TESObjectREFR;
@@ -970,7 +970,7 @@ bool GameScript::Internal::InventoryFilter::PassesFilter(TESForm const* apBaseOb
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_PassesFilter
 
-// @f4 0x1413292c0
+// @f4 0x1413292c0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:204
 namespace ns_GameScript_Internal_InventoryFilter_Save {
 
 namespace BSStorageDefs
@@ -1077,7 +1077,7 @@ bool GameScript::Internal::InventoryFilter::Save(BSStorage& arStorage) const
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_Save
 
-// @f4 0x141329370
+// @f4 0x141329370  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:236
 namespace ns_GameScript_Internal_InventoryFilter_SaveEmpty {
 struct StreamBuffer
 {
@@ -1119,7 +1119,7 @@ bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage& object)
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_SaveEmpty
 
-// @f4 0x1413293f0
+// @f4 0x1413293f0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:246
 namespace ns_GameScript_Internal_InventoryFilter_Load {
 class BSStorage {
 public:
@@ -1286,7 +1286,7 @@ bool InventoryFilter::Load(const BSStorage& aStorage, uint16_t ausLoadVersion) {
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_Load
 
-// @f4 0x1413297a0
+// @f4 0x1413297a0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:280
 namespace ns_GameScript_Internal_InventoryFilter_DumpEventInformationToLog {
 struct InventoryFilter
 {
@@ -1313,7 +1313,7 @@ void InventoryFilter::DumpEventInformationToLog(void* apLinePrefix, void* arLogg
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_DumpEventInformationToLog
 
-// @f4 0x141329800
+// @f4 0x141329800  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:191
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call {
 struct EvalNode
 {
@@ -1360,7 +1360,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(EvalContex
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call
 
-// @f4 0x1413298c0
+// @f4 0x1413298c0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:210
 bool GameScript_WriteFormIDToSave(void* arg);
 
 struct PendingState {
@@ -1375,7 +1375,7 @@ int BGSGameScriptInventoryEventHandler_lambda_1db04ca2_operator_call(PendingStat
     return *self->active != 0;
 }
 
-// @f4 0x1413299e0
+// @f4 0x1413299e0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:285
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call {
 int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(uint8_t *, char *, uint64_t, char *, uint32_t, ...);
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
@@ -1408,7 +1408,7 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(uint64_t *
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call
 
-// @f4 0x141329aa0
+// @f4 0x141329aa0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:348
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call {
 namespace BSContainer {
     enum ForEachResult {
@@ -1510,7 +1510,7 @@ BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(v
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call
 
-// @f4 0x141329bb0
+// @f4 0x141329bb0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:414
 extern "C" {
     extern const char str_Object_with_save_ID_0x_016I64X_is_missin_7[];
     extern const char str_empty[];
@@ -1534,7 +1534,7 @@ void FormatLabel(void*** a, void* dst) {
     BSFixedString_operator_shl(dst, b.CStr());
 }
 
-// @f4 0x141329c30
+// @f4 0x141329c30  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:523
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1625,7 +1625,7 @@ bool LocalLambda::BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_ca
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_call
 
-// @f4 0x14132a090
+// @f4 0x14132a090  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:600
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_0bc23d5b_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1717,7 +1717,7 @@ bool LocalLambda::BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_ca
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_0bc23d5b_operator_call
 
-// @f4 0x14132a1c0
+// @f4 0x14132a1c0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:643
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_ce7b2ef8_operator_call {
 namespace BSScript {
 class TypeInfo {
@@ -1806,7 +1806,7 @@ bool HolotapeChatterCallback::BGSGameScriptInventoryEventHandler_lambda_ce7b2ef8
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_ce7b2ef8_operator_call
 
-// @f4 0x14132a320
+// @f4 0x14132a320  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:724
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call {
 class BSFixedString
 {
@@ -1835,7 +1835,7 @@ void BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call(const char
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call
 
-// @f4 0x14132a380
+// @f4 0x14132a380  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:751
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
@@ -1850,7 +1850,7 @@ uint64_t BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor(uint64_t self, 
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor
 
-// @f4 0x14132a3d0
+// @f4 0x14132a3d0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:732
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call {
 struct Target {
     uint64_t unk00;
@@ -1975,7 +1975,7 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call
 
-// @f4 0x14132a570
+// @f4 0x14132a570  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:736
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call {
 // The game's interned string type; its assignment operator is out of line.
 class BSFixedString
@@ -2034,7 +2034,7 @@ BSFixedString& BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call
 
-// @f4 0x14132a630
+// @f4 0x14132a630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_06971695_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2047,7 +2047,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_06971695_operator_call(unsigned i
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_06971695_operator_call
 
-// @f4 0x14132a6b0
+// @f4 0x14132a6b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_d1a4e331_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2060,7 +2060,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_d1a4e331_operator_call(unsigned i
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_d1a4e331_operator_call
 
-// @f4 0x14132a720
+// @f4 0x14132a720  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler {
 
 // Returns the handle's text.
@@ -2295,7 +2295,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInvento
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler
 
-// @f4 0x14132aba0
+// @f4 0x14132aba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2315,7 +2315,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_9d351c54_operator_call(void* cont
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_operator_call
 
-// @f4 0x14132abf0
+// @f4 0x14132abf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2335,7 +2335,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_9d351c54_helper_func_cdecl(Manage
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_helper_func_cdecl
 
-// @f4 0x14132ac70
+// @f4 0x14132ac70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_36e9de4b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2348,7 +2348,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_36e9de4b_operator_call(void*, voi
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_36e9de4b_operator_call
 
-// @f4 0x14132ac90
+// @f4 0x14132ac90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_36e9de4b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -2360,7 +2360,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_36e9de4b_helper_func_cdecl(void* 
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_36e9de4b_helper_func_cdecl
 
-// @f4 0x14132acc0
+// @f4 0x14132acc0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler {
 struct ObjectTypeInfo
 {
@@ -2477,7 +2477,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHand
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler
 
-// @f4 0x14132ad90
+// @f4 0x14132ad90  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler {
 
 struct NiRefObject {
@@ -2563,7 +2563,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(Ow
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler
 
-// @f4 0x14132b890
+// @f4 0x14132b890  bscore/bstscrapfunction.h:74
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind {
 struct Params {
     uint64_t v0, v1, v2, v3, v4;
@@ -2579,7 +2579,7 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind
 }
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind
 
-// @f4 0x14132b910
+// @f4 0x14132b910  VC/functional:618
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind {
 void std_Func_class_Do_alloc_TESObjectREFR(char*, char*, uint64_t*);
 
@@ -2592,7 +2592,7 @@ char* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind(char* sel
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind
 
-// @f4 0x14132b9a0
+// @f4 0x14132b9a0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter {
 // Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
 struct ScatterTableKey {
@@ -2652,7 +2652,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter
 
-// @f4 0x14132bc70
+// @f4 0x14132bc70  bscore/bstscrapfunction.h:51
 namespace ns_BSCore_CreateThreadScrapFunction_Bind {
 // src: reasoned name. Copies a five-word descriptor then registers it.
 void std_Func_class_Do_alloc_TESObjectREFR(void* self, const void* descriptor, void** resultOut);
@@ -2675,7 +2675,7 @@ void* BSCore_CreateThreadScrapFunction_Bind(void* self, const Descriptor* arFunc
 }
 }   // namespace ns_BSCore_CreateThreadScrapFunction_Bind
 
-// @f4 0x14132bd70
+// @f4 0x14132bd70  bscore/bstset.h:95
 namespace ns_BSTSetBase_ForEach_lambda_1db04ca2 {
 void BSTScatterTableBase_ForEachImpl_lambda_1db04ca2(void* self, void** value);
 
@@ -2686,7 +2686,7 @@ void BSTSetBase_ForEach_lambda_1db04ca2(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_1db04ca2
 
-// @f4 0x14132bd90
+// @f4 0x14132bd90  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_8d8b4e27 {
 void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(void* self, void** value);
 
@@ -2697,7 +2697,7 @@ void BSTSetBase_ForEach_lambda_8d8b4e27(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_8d8b4e27
 
-// @f4 0x14132bdc0
+// @f4 0x14132bdc0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_eef4d553 {
 extern "C" uint32_t BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(void* visitor, uint32_t key);
 
@@ -2761,7 +2761,7 @@ void TraverseEntries(Table* table, void* arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_eef4d553
 
-// @f4 0x14132be60
+// @f4 0x14132be60  shared/tesforms/gameplay/BGSListForm.h:130
 namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5 {
 struct IndexBuffer {
     uint32_t* values;
@@ -2814,7 +2814,7 @@ void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(BGSListForm* source, Sta
 }
 }   // namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5
 
-// @f4 0x14132bf20
+// @f4 0x14132bf20  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_131d4fd0 {
 int BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(void* context, void* key, void* value);
 
@@ -2863,7 +2863,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_131d4fd0(Table* table, void* aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_131d4fd0
 
-// @f4 0x14132bfc0
+// @f4 0x14132bfc0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfa19c96 {
 // BSTScatterTableEntry  // src: PDB 1.10.155
 struct BSTScatterTableEntry
@@ -2919,7 +2919,7 @@ void BSTScatterTableBase::ForEachImpl(const void* aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfa19c96
 
-// @f4 0x14132c060
+// @f4 0x14132c060  bscore/BSTScatterTable.h:1505
 // src: PC_PDB_2019 0x14132c060
 //
 // Iteration over the set of form IDs whose inventory event could not be handled. The table is a
@@ -3016,7 +3016,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const
     } while (p != end2);
 }
 
-// @f4 0x14132c170
+// @f4 0x14132c170  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_eef4d553 {
 extern "C" uint32_t BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(void* visitor, uint32_t key);
 
@@ -3080,7 +3080,7 @@ void TraverseEntries(Table* table, void** aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_eef4d553
 
-// @f4 0x14132c210
+// @f4 0x14132c210  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1db04ca2 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -3200,7 +3200,7 @@ void FormIDSet::BSTScatterTableBase_ForEachImpl_lambda_1db04ca2<SetForEachShimFu
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1db04ca2
 
-// @f4 0x14132c2e0
+// @f4 0x14132c2e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler {
 void BSTSmartPointer_operator_assign_InventoryFilter(void* context, void* value);
 
@@ -3227,7 +3227,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler
 
-// @f4 0x14132c350
+// @f4 0x14132c350  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_InventoryFilter {
 struct Slot {
     void* field_00;
@@ -3284,7 +3284,7 @@ void BSTScatterTableBase_KillTable_InventoryFilter(Container* container, void (*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_InventoryFilter
 
-// @f4 0x14132c410
+// @f4 0x14132c410  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_4e0beadb {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_vftable;
 
@@ -3313,7 +3313,7 @@ void BSScript_ErrorLogger_PostError_lambda_4e0beadb(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_4e0beadb
 
-// @f4 0x14132c490
+// @f4 0x14132c490  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_5eb4f15b {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable;
 
@@ -3342,7 +3342,7 @@ void BSScript_ErrorLogger_PostError_lambda_5eb4f15b(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_5eb4f15b
 
-// @f4 0x14132c510
+// @f4 0x14132c510  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_93e4c1ed {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_vftable;
 
@@ -3371,7 +3371,7 @@ void BSScript_ErrorLogger_PostError_lambda_93e4c1ed(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_93e4c1ed
 
-// @f4 0x14132c590
+// @f4 0x14132c590  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a {
 struct MessageObject {
     void* vtable;
@@ -3467,7 +3467,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a
 
-// @f4 0x14132c610
+// @f4 0x14132c610  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler {
 // BSScript::Object: only its reference-count increment is used here.
 struct Object {
@@ -3588,7 +3588,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler
 
-// @f4 0x14132c7e0
+// @f4 0x14132c7e0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle {
 void BSTScatterTableBase_Rehash_InventoryFilter(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -3606,7 +3606,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScrip
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle
 
-// @f4 0x14132c8c0
+// @f4 0x14132c8c0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_0bc23d5b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_0bc23d5b;
@@ -3658,7 +3658,7 @@ void ThreadScrapFunction_0bc23d5b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_0bc23d5b
 
-// @f4 0x14132c960
+// @f4 0x14132c960  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_3786e970 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_3786e970;
@@ -3710,7 +3710,7 @@ void ThreadScrapFunction_3786e970_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_3786e970
 
-// @f4 0x14132ca00
+// @f4 0x14132ca00  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_ce7b2ef8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ce7b2ef8;
@@ -3762,7 +3762,7 @@ void ThreadScrapFunction_ce7b2ef8_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_ce7b2ef8
 
-// @f4 0x14132caa0
+// @f4 0x14132caa0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_fde5815b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_fde5815b;
@@ -3814,7 +3814,7 @@ void ThreadScrapFunction_fde5815b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_fde5815b
 
-// @f4 0x14132cb40
+// @f4 0x14132cb40  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_TESObjectREFR {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3870,7 +3870,7 @@ void std_Func_class_Do_alloc_TESObjectREFR(InventoryEventFunction* self, const I
 }
 }   // namespace ns_std_Func_class_Do_alloc_TESObjectREFR
 
-// @f4 0x14132cc10
+// @f4 0x14132cc10  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_0bc23d5b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_0bc23d5b;
@@ -3922,7 +3922,7 @@ void ThreadScrapFunction_0bc23d5b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_0bc23d5b
 
-// @f4 0x14132ccb0
+// @f4 0x14132ccb0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_3786e970 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_3786e970;
@@ -3974,7 +3974,7 @@ void ThreadScrapFunction_3786e970_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_3786e970
 
-// @f4 0x14132cdf0
+// @f4 0x14132cdf0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_fde5815b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_fde5815b;
@@ -4026,7 +4026,7 @@ void ThreadScrapFunction_fde5815b_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_fde5815b
 
-// @f4 0x14132d220
+// @f4 0x14132d220  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_InventoryFilter {
 extern "C" long _InterlockedIncrement(volatile long* addend);
 
@@ -4066,7 +4066,7 @@ ScatterTableKVStorage* BSTScatterTableDefaultKVStorage_ctor_InventoryFilter(Scat
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_InventoryFilter
 
-// @f4 0x14132d270
+// @f4 0x14132d270  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_InventoryFilter {
 void BSScript_Object_IncRef(char*);
 
@@ -4090,7 +4090,7 @@ char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* 
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_InventoryFilter
 
-// @f4 0x14132d450
+// @f4 0x14132d450  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_vftable;
 
@@ -4113,7 +4113,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_ctor
 
-// @f4 0x14132d490
+// @f4 0x14132d490  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable;
 
@@ -4136,7 +4136,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_ctor
 
-// @f4 0x14132d4d0
+// @f4 0x14132d4d0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_vftable;
 
@@ -4159,7 +4159,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_ctor
 
-// @f4 0x14132d510
+// @f4 0x14132d510  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_vftable;
 
@@ -4182,7 +4182,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_ctor(CachedErrorM
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_ctor
 
-// @f4 0x14132d880
+// @f4 0x14132d880  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_InventoryFilter {
 struct TableEntry
 {
@@ -4305,7 +4305,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(Unknown_Holder* holder
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_InventoryFilter
 
-// @f4 0x14132da60
+// @f4 0x14132da60  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_InventoryFilter {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -4381,7 +4381,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_dtor(void* object)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_dtor
 
-// @f4 0x14132dc30
+// @f4 0x14132dc30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_InventoryFilter {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4429,7 +4429,7 @@ SharedPointer& SharedPointer::BSTSmartPointer_operator_assign_InventoryFilter(co
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_InventoryFilter
 
-// @f4 0x14132dd70
+// @f4 0x14132dd70  bscore/bstset.h:136
 namespace ns_BSTSetBase_SetForEachShimFunctor_lambda_1db04ca2_operator_call {
 class BSStorage;
 
@@ -5076,7 +5076,7 @@ void* GameScript_Internal_InventoryFilter_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_scalar_deleting_dtor
 
-// @f4 0x14132e3b0
+// @f4 0x14132e3b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryFilter {
 class MemoryManager;
 class ArrayAllocator;
@@ -5097,7 +5097,7 @@ void* BSTScatterTableHeapAllocator_Allocate_InventoryFilter(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryFilter
 
-// @f4 0x14132e470
+// @f4 0x14132e470  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter {
 struct TargetObject
 {
@@ -5124,7 +5124,7 @@ void BSTScatterTableKernel_ConstructEntry_InventoryFilter(TargetObject* apEntry,
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter
 
-// @f4 0x14132e4d0
+// @f4 0x14132e4d0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryFilter {
 class MemoryManager;
 
@@ -5143,7 +5143,7 @@ void BSTScatterTableHeapAllocator_Deallocate_InventoryFilter(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryFilter
 
-// @f4 0x14132e560
+// @f4 0x14132e560  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
 struct HashTable
 {
@@ -5178,7 +5178,7 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSSc
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2
 
-// @f4 0x14132e5c0
+// @f4 0x14132e5c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryFilter {
 struct HashTable {
     uint32_t field_00;
@@ -5219,7 +5219,7 @@ bool BSTScatterTableBase_GetAtImpl_InventoryFilter(HashTable* table, uint64_t* a
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_InventoryFilter
 
-// @f4 0x14132e660
+// @f4 0x14132e660  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_GetErrorMsg {
 // src: PC_PDB_2019 0x14132e660
 // BSScript::Internal::CachedErrorMessageImpl<lambda>::GetErrorMsg, for the inventory filters message
@@ -5291,7 +5291,7 @@ void CachedInventoryFiltersMessage::GetErrorMsg(BSFixedString& arMessage) const
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_GetErrorMsg
 
-// @f4 0x14132e730
+// @f4 0x14132e730  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
@@ -5318,7 +5318,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(Messa
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg
 
-// @f4 0x14132e7b0
+// @f4 0x14132e7b0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
@@ -5345,7 +5345,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(Messa
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg
 
-// @f4 0x14132e830
+// @f4 0x14132e830  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg {
 // Engine string handle, stored as one pointer-sized field.
 struct BSFixedString {
@@ -5400,7 +5400,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cache
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg
 
-// @f4 0x14132e900
+// @f4 0x14132e900  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -5436,7 +5436,7 @@ BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGam
     return entry;
 }
 
-// @f4 0x14132e9f0
+// @f4 0x14132e9f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryFilter {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_InventoryFilter()
@@ -5444,7 +5444,7 @@ void BSTScatterTableKernel_NoOpFunctor_InventoryFilter()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryFilter
 
-// @f4 0x14132ea00
+// @f4 0x14132ea00  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:144
 namespace ns_GameScript_Internal_InventoryFilter_QHasFilters {
 struct Record
 {
@@ -5461,7 +5461,7 @@ bool RecordValuesDiffer(const Record* record)
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_QHasFilters
 
-// @f4 0x14132ea10
+// @f4 0x14132ea10  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler {
 extern char BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 
@@ -5477,19 +5477,19 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Invento
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler
 
-// @f4 0x14132ea20
+// @f4 0x14132ea20  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_InventoryFilter(void* value)
 {
     return value;
 }
 
-// @f4 0x14132ea30
+// @f4 0x14132ea30  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_InventoryFilter(void* value)
 {
     return value;
 }
 
-// @f4 0x14132ea40
+// @f4 0x14132ea40  bscore/bsthashmap.h:309
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
@@ -5497,7 +5497,7 @@ struct Obj {
 };
 int BSTHashMapBase_QSize_InventoryFilter(Obj* self) { return self->m_a - self->m_b; }
 
-// @f4 0x14132ea50
+// @f4 0x14132ea50  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter {
 struct Record
 {
@@ -5511,7 +5511,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_InventoryFilter(const Record* record)
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter
 
-// @f4 0x14132ea60
+// @f4 0x14132ea60  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_InventoryFilter {
 extern char BSTScatterTableKernel_deadbeef_InventoryFilter;
 
@@ -5527,7 +5527,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_In
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_InventoryFilter
 
-// @f4 0x14132ea70
+// @f4 0x14132ea70  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter {
 struct UnkObject {
     uint64_t unk00;
@@ -5539,7 +5539,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_InventoryFilter(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter
 
-// @f4 0x14132ea80
+// @f4 0x14132ea80  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_InventoryFilter {
 struct UnkObject {
     uint64_t unk00;
@@ -5551,7 +5551,7 @@ void* BSTScatterTableEntry_QValue_InventoryFilter(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_InventoryFilter
 
-// @f4 0x14132ea90
+// @f4 0x14132ea90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_InventoryFilter {
 
 struct ScatterEntry
@@ -5625,7 +5625,7 @@ void BSTScatterTableBase_Rehash_InventoryFilter(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_InventoryFilter
 
-// @f4 0x14132eba0
+// @f4 0x14132eba0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5651,7 +5651,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter
 
-// @f4 0x14132ebf0
+// @f4 0x14132ebf0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_InventoryFilter {
 struct UnkTable
 {
@@ -5681,7 +5681,7 @@ void BSTHashMapBase_Remove_InventoryFilter(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_InventoryFilter
 
-// @f4 0x14132ec40
+// @f4 0x14132ec40  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_InventoryFilter {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
@@ -5717,7 +5717,7 @@ bool ScatterTable::BSTScatterTableKernel_Remove_InventoryFilter(Entry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_InventoryFilter
 
-// @f4 0x14132ec60
+// @f4 0x14132ec60  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_InventoryFilter {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -5731,7 +5731,7 @@ bool BSTScatterTableBase_RemoveImpl_InventoryFilter(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_InventoryFilter
 
-// @f4 0x14132ecc0
+// @f4 0x14132ecc0  bscore/BSTScatterTable.h:1030
 namespace ns_BSTScatterTableBase_ReserveImpl_InventoryFilter {
 // Lock-ceremony globals (claim 115 family).
 extern int MemoryManager_Instance_uiinitFence;
@@ -5789,7 +5789,7 @@ void BSTScatterTableBase_ReserveImpl_InventoryFilter(H185* h, uint32_t auiSize)
 }
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_InventoryFilter
 
-// @f4 0x14132edc0
+// @f4 0x14132edc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_InventoryFilter(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -5827,7 +5827,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2
 
-// @f4 0x14132ef10
+// @f4 0x14132ef10  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -5844,7 +5844,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScrip
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2
 
-// @f4 0x14132efd0
+// @f4 0x14132efd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0bc23d5b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_0bc23d5b;
@@ -5898,7 +5898,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_0bc23d5b_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0bc23d5b
 
-// @f4 0x14132f060
+// @f4 0x14132f060  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_3786e970 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_3786e970;
@@ -5952,7 +5952,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3786e970_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_3786e970
 
-// @f4 0x14132f0f0
+// @f4 0x14132f0f0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ce7b2ef8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ce7b2ef8;
@@ -6004,7 +6004,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ce7b2ef8_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ce7b2ef8
 
-// @f4 0x14132f170
+// @f4 0x14132f170  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_fde5815b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_fde5815b;
@@ -6058,7 +6058,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_fde5815b_Copy(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fde5815b
 
-// @f4 0x14132f200
+// @f4 0x14132f200  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ffd3f523 {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -6097,7 +6097,7 @@ void* std_Func_impl_Copy_TESObjectREFR(void* src, void* mem)
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ffd3f523
 
-// @f4 0x14132f2a0
+// @f4 0x14132f2a0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_0bc23d5b {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_0bc23d5b...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -6147,7 +6147,7 @@ void Lambda0bc23d5bFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_0bc23d5b
 
-// @f4 0x14132f300
+// @f4 0x14132f300  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_3786e970 {
 // std_Func_impl_Delete_this_lambda_3786e970: std::function implementation slot 4 (delete this) for a callable stored with the
 // thread scrap allocator: destroys the callable, then frees its block to the scrap heap when
@@ -6185,7 +6185,7 @@ void ScrapFunctionImpl::std_Func_impl_Delete_this_lambda_3786e970(bool _Dealloca
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_3786e970
 
-// @f4 0x14132f360
+// @f4 0x14132f360  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ce7b2ef8 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ce7b2ef8...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -6235,7 +6235,7 @@ void Lambdace7b2ef8FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ce7b2ef8
 
-// @f4 0x14132f3c0
+// @f4 0x14132f3c0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_fde5815b {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_fde5815b...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -6285,7 +6285,7 @@ void Lambdafde5815bFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fde5815b
 
-// @f4 0x14132f420
+// @f4 0x14132f420  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ffd3f523 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ffd3f523...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
@@ -6335,7 +6335,7 @@ void Lambdaffd3f523FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ffd3f523
 
-// @f4 0x14132f480
+// @f4 0x14132f480  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_0bc23d5b {
 struct Object;
 
@@ -6353,7 +6353,7 @@ void std_Func_impl_Do_call_lambda_0bc23d5b(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0bc23d5b
 
-// @f4 0x14132f490
+// @f4 0x14132f490  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_3786e970 {
 struct Object;
 
@@ -6371,7 +6371,7 @@ void std_Func_impl_Do_call_lambda_3786e970(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_3786e970
 
-// @f4 0x14132f4a0
+// @f4 0x14132f4a0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_ce7b2ef8 {
 struct Object;
 
@@ -6389,7 +6389,7 @@ void std_Func_impl_Do_call_lambda_ce7b2ef8(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ce7b2ef8
 
-// @f4 0x14132f4b0
+// @f4 0x14132f4b0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_fde5815b {
 struct Object;
 
@@ -6407,7 +6407,7 @@ void std_Func_impl_Do_call_lambda_fde5815b(Object* apArg1)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_fde5815b
 
-// @f4 0x14132f4c0
+// @f4 0x14132f4c0  VC/functional:239
 void BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(char*, void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -6417,67 +6417,67 @@ void std_Func_impl_Do_call_lambda_ffd3f523(char* self, void* _V0)
     BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((self + 0x8), _V0, v1);
 }
 
-// @f4 0x14132f4d0
+// @f4 0x14132f4d0  VC/xrefwrap:326
 void* std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f4e0
+// @f4 0x14132f4e0  VC/xrefwrap:321
 void* std_Callable_base_lambda_0bc23d5b_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f4f0
+// @f4 0x14132f4f0  VC/xrefwrap:326
 void* std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f500
+// @f4 0x14132f500  VC/xrefwrap:321
 void* std_Callable_base_lambda_3786e970_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f510
+// @f4 0x14132f510  VC/xrefwrap:326
 void* std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f520
+// @f4 0x14132f520  VC/xrefwrap:321
 void* std_Callable_base_lambda_ce7b2ef8_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f530
+// @f4 0x14132f530  VC/xrefwrap:326
 void* std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f540
+// @f4 0x14132f540  VC/xrefwrap:321
 void* std_Callable_base_lambda_fde5815b_0_Get_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f550
+// @f4 0x14132f550  VC/xrefwrap:326
 void* std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f560
+// @f4 0x14132f560  VC/xrefwrap:321
 void* std_Callable_base_Get_Bind_Ph_1_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f570
+// @f4 0x14132f570  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0bc23d5b {
 struct UnkObject {
     uint64_t unk00;
@@ -6489,7 +6489,7 @@ void* std_Func_impl_Get_lambda_0bc23d5b(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0bc23d5b
 
-// @f4 0x14132f580
+// @f4 0x14132f580  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_3786e970 {
 struct UnkObject {
     uint64_t unk00;
@@ -6501,7 +6501,7 @@ void* std_Func_impl_Get_lambda_3786e970(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_3786e970
 
-// @f4 0x14132f590
+// @f4 0x14132f590  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ce7b2ef8 {
 struct UnkObject {
     uint64_t unk00;
@@ -6513,7 +6513,7 @@ void* std_Func_impl_Get_lambda_ce7b2ef8(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ce7b2ef8
 
-// @f4 0x14132f5a0
+// @f4 0x14132f5a0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_fde5815b {
 struct UnkObject {
     uint64_t unk00;
@@ -6525,7 +6525,7 @@ void* std_Func_impl_Get_lambda_fde5815b(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_fde5815b
 
-// @f4 0x14132f5b0
+// @f4 0x14132f5b0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ffd3f523 {
 struct UnkObject {
     uint64_t unk00;
@@ -6537,31 +6537,31 @@ void* std_Func_impl_Get_lambda_ffd3f523(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ffd3f523
 
-// @f4 0x14132f5c0
+// @f4 0x14132f5c0  VC/tuple:521
 void* std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f5d0
+// @f4 0x14132f5d0  VC/tuple:521
 void* std_tuple_Get_rest_TESObjectREFR_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f5e0
+// @f4 0x14132f5e0  VC/tuple:521
 void* std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f5f0
+// @f4 0x14132f5f0  VC/tuple:521
 void* std_tuple_Get_rest_Ph_1_TESObjectREFR_BGSGameScriptInventoryEventHandler_2(void* value)
 {
     return value;
 }
 
-// @f4 0x14132f600
+// @f4 0x14132f600  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0bc23d5b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_0bc23d5b;
@@ -6615,7 +6615,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_0bc23d5b_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0bc23d5b
 
-// @f4 0x14132f690
+// @f4 0x14132f690  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_3786e970 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_3786e970;
@@ -6669,7 +6669,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3786e970_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_3786e970
 
-// @f4 0x14132f720
+// @f4 0x14132f720  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ce7b2ef8 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ce7b2ef8;
@@ -6721,7 +6721,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ce7b2ef8_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ce7b2ef8
 
-// @f4 0x14132f7a0
+// @f4 0x14132f7a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_fde5815b {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_fde5815b;
@@ -6775,7 +6775,7 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_fde5815b_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fde5815b
 
-// @f4 0x14132f830
+// @f4 0x14132f830  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ffd3f523 {
 extern const void* const std_Func_impl_vftable_lambda_ffd3f523;
 
@@ -6829,7 +6829,7 @@ InventoryEventCallbackImpl* std_Func_impl_Move_TESObjectREFR(InventoryEventCallb
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ffd3f523
 
-// @f4 0x14132f8d0
+// @f4 0x14132f8d0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0bc23d5b_RTTI_Type_Descriptor[];
@@ -6839,7 +6839,7 @@ void* std_Func_impl_Target_type_lambda_0bc23d5b()
     return lambda_0bc23d5b_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14132f8e0
+// @f4 0x14132f8e0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_3786e970_RTTI_Type_Descriptor[];
@@ -6849,7 +6849,7 @@ void* std_Func_impl_Target_type_lambda_3786e970()
     return lambda_3786e970_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14132f8f0
+// @f4 0x14132f8f0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ce7b2ef8_RTTI_Type_Descriptor[];
@@ -6859,7 +6859,7 @@ void* std_Func_impl_Target_type_lambda_ce7b2ef8()
     return lambda_ce7b2ef8_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14132f900
+// @f4 0x14132f900  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_fde5815b_RTTI_Type_Descriptor[];
@@ -6869,7 +6869,7 @@ void* std_Func_impl_Target_type_lambda_fde5815b()
     return lambda_fde5815b_RTTI_Type_Descriptor;
 }
 
-// @f4 0x14132f910
+// @f4 0x14132f910  VC/functional:239
 // src: reasoned name
 
 extern unsigned char std_Bind_TESObjectREFR[];
@@ -6879,7 +6879,7 @@ void* std_Func_impl_Target_type_lambda_ffd3f523()
     return std_Bind_TESObjectREFR;
 }
 
-// @f4 0x14132f920
+// @f4 0x14132f920  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_0bc23d5b {
 class MemoryManager;
 
@@ -6904,7 +6904,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_0bc23d5b(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_0bc23d5b
 
-// @f4 0x14132f970
+// @f4 0x14132f970  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_3786e970 {
 class MemoryManager;
 
@@ -6929,7 +6929,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_3786e970(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_3786e970
 
-// @f4 0x14132f9c0
+// @f4 0x14132f9c0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ce7b2ef8 {
 class MemoryManager;
 
@@ -6954,7 +6954,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ce7b2ef8(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ce7b2ef8
 
-// @f4 0x14132fa10
+// @f4 0x14132fa10  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_fde5815b {
 class MemoryManager;
 
@@ -6979,7 +6979,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_fde5815b(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_fde5815b
 
-// @f4 0x14132fa60
+// @f4 0x14132fa60  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_Bind {
 class MemoryManager;
 
@@ -7004,7 +7004,7 @@ void* BSTThreadScrapSTLAllocator_allocate_Bind(ScrapAllocator*, size_t aiCount)
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_Bind
 
-// @f4 0x14132fab0
+// @f4 0x14132fab0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_0bc23d5b {
 class MemoryManager;
 
@@ -7028,7 +7028,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_0bc23d5b(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_0bc23d5b
 
-// @f4 0x14132fb00
+// @f4 0x14132fb00  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_3786e970 {
 class MemoryManager;
 
@@ -7052,7 +7052,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_3786e970(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_3786e970
 
-// @f4 0x14132fb50
+// @f4 0x14132fb50  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8 {
 class MemoryManager;
 
@@ -7076,7 +7076,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ce7b2ef8
 
-// @f4 0x14132fba0
+// @f4 0x14132fba0  bscore/bstscrapstlallocator.h:114
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -7098,7 +7098,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_fde5815b(ScrapAllocator*, void
     ScrapHeap_Deallocate(heap, block);
 }
 
-// @f4 0x14132fbf0
+// @f4 0x14132fbf0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_Bind {
 class MemoryManager;
 
@@ -7122,7 +7122,7 @@ void BSTThreadScrapSTLAllocator_deallocate_Bind(ScrapAllocator*, void* apPointer
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_Bind
 
-// @f4 0x142ad35d0
+// @f4 0x142ad35d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryEventHandler();
@@ -7133,7 +7133,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad35e0
+// @f4 0x142ad35e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler();
@@ -7144,7 +7144,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptI
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad35f0
+// @f4 0x142ad35f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptInventoryEventHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7153,7 +7153,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryEventHandler
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptInventoryEventHandler, 0);
 }
 
-// @f4 0x142ad3600
+// @f4 0x142ad3600  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptInventoryEventHandler;
 extern float fBS2HkScaleSC_BGSGameScriptInventoryEventHandler;
@@ -7165,7 +7165,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryEventHandler()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3620
+// @f4 0x142ad3620  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandler {
 class BSFixedString;
 
@@ -7181,7 +7181,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandler
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3650
+// @f4 0x142ad3650  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptInventoryEventHandler[];
@@ -7196,7 +7196,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3680
+// @f4 0x142ad3680  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:23
 namespace ns_init_sOnContainerChangedEventC {
 struct BSFixedString;
 extern BSFixedString sOnContainerChangedEventC;
@@ -7212,7 +7212,7 @@ int init_sOnContainerChangedEventC()
 }
 }   // namespace ns_init_sOnContainerChangedEventC
 
-// @f4 0x142ad36b0
+// @f4 0x142ad36b0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:24
 namespace ns_init_sOnEquippedEventC {
 class BSFixedString;
 
@@ -7228,7 +7228,7 @@ void init_sOnEquippedEventC()
 }
 }   // namespace ns_init_sOnEquippedEventC
 
-// @f4 0x142ad36e0
+// @f4 0x142ad36e0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:25
 namespace ns_init_sOnHolotapeChatterEventC {
 class BSFixedString;
 
@@ -7244,7 +7244,7 @@ void init_sOnHolotapeChatterEventC()
 }
 }   // namespace ns_init_sOnHolotapeChatterEventC
 
-// @f4 0x142ad3710
+// @f4 0x142ad3710  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:26
 namespace ns_init_sOnHolotapePlayEventC {
 class BSFixedString;
 
@@ -7260,7 +7260,7 @@ void init_sOnHolotapePlayEventC()
 }
 }   // namespace ns_init_sOnHolotapePlayEventC
 
-// @f4 0x142ad3740
+// @f4 0x142ad3740  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:27
 namespace ns_init_sOnItemAddedEventC {
 class BSFixedString;
 
@@ -7276,7 +7276,7 @@ void init_sOnItemAddedEventC()
 }
 }   // namespace ns_init_sOnItemAddedEventC
 
-// @f4 0x142ad3770
+// @f4 0x142ad3770  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:29
 namespace ns_init_sOnItemEquippedEventC {
 class BSFixedString;
 
@@ -7292,7 +7292,7 @@ void init_sOnItemEquippedEventC()
 }
 }   // namespace ns_init_sOnItemEquippedEventC
 
-// @f4 0x142ad37a0
+// @f4 0x142ad37a0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:28
 namespace ns_init_sOnItemRemovedEventC {
 class BSFixedString;
 
@@ -7308,7 +7308,7 @@ void init_sOnItemRemovedEventC()
 }
 }   // namespace ns_init_sOnItemRemovedEventC
 
-// @f4 0x142ad37d0
+// @f4 0x142ad37d0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:30
 namespace ns_init_sOnItemUnequippedEventC {
 class BSFixedString;
 
@@ -7324,7 +7324,7 @@ void init_sOnItemUnequippedEventC()
 }
 }   // namespace ns_init_sOnItemUnequippedEventC
 
-// @f4 0x142ad3800
+// @f4 0x142ad3800  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:31
 namespace ns_init_sOnUnequippedEventC {
 class BSFixedString;
 
@@ -7340,7 +7340,7 @@ void init_sOnUnequippedEventC()
 }
 }   // namespace ns_init_sOnUnequippedEventC
 
-// @f4 0x142ad3830
+// @f4 0x142ad3830  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryEventHandler {
 class BSFixedString;
 
@@ -7356,7 +7356,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3860
+// @f4 0x142ad3860  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler {
 class BSFixedString;
 
@@ -7372,7 +7372,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3890
+// @f4 0x142ad3890  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler[];
@@ -7387,7 +7387,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventory
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad38c0
+// @f4 0x142ad38c0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptInventoryEventHandler {
 class BSFixedString;
 
@@ -7403,7 +7403,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptInventoryEventHandler()
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad38f0
+// @f4 0x142ad38f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryEventHandler {
 extern float fBS2HkScaleSC_BGSGameScriptInventoryEventHandler;
 extern float vBS2HkScaleSC_BGSGameScriptInventoryEventHandler;
@@ -7418,7 +7418,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryEventHandler()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryEventHandler
 
-// @f4 0x142ad3920
+// @f4 0x142ad3920  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryEventHandler {
 extern float fHk2BSScaleSC_BGSGameScriptInventoryEventHandler;
 extern float vHk2BSScaleSC_BGSGameScriptInventoryEventHandler;

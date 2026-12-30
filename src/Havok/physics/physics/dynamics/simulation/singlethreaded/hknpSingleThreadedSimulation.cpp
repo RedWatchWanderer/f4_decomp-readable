@@ -8,7 +8,7 @@
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141776bf0
+// @f4 0x141776bf0  Havok/physics/physics/dynamics/world/grid/hknpgrid.inl:85
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter,hknpCsAtomJacRange> (0x141776bf0, 198 bytes). Inline this text into the source; keep the shared include.
@@ -187,7 +187,7 @@ void hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter, hknpCsAtomJacRa
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141776e90
+// @f4 0x141776e90  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.h:374
 namespace ns_hknpDeactivationStepInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -203,7 +203,7 @@ void hknpDeactivationStepInfo_operator_new(void)
 }
 }   // namespace ns_hknpDeactivationStepInfo_operator_new
 
-// @f4 0x141776ec0
+// @f4 0x141776ec0  Havok/physics/physics/dynamics/solver/hknpSolverData.h:130
 namespace ns_hknpSingleThreadedSolverData_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -219,7 +219,7 @@ void hknpSingleThreadedSolverData_operator_new(void)
 }
 }   // namespace ns_hknpSingleThreadedSolverData_operator_new
 
-// @f4 0x141776ef0
+// @f4 0x141776ef0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.h:374
 namespace ns_hknpDeactivationStepInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -291,7 +291,7 @@ void* hknpDeactivationStepInfo_scalar_deleting_dtor(void* object, uint32_t flags
 }
 }   // namespace ns_hknpDeactivationStepInfo_scalar_deleting_dtor
 
-// @f4 0x141776fc0
+// @f4 0x141776fc0  Havok/common/base/container/blockstream/hkblockstream.inl:37
 void hkBlockStreamBase_Stream_clear(void*, void*, void*);
 void hkBlockStreamBase_Stream_append(void*, void*, void*);
 
@@ -301,7 +301,7 @@ void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* apArg2, 
     hkBlockStreamBase_Stream_append(apArg1, apArg2, apArg3);
 }
 
-// @f4 0x141777020
+// @f4 0x141777020  Havok/physics/physics/dynamics/world/hknpWorld.inl:308
 namespace ns_hknpWorld_getNumConstraints {
 
 class hknpConstraintManager

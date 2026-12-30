@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab4a00
+// @f4 0x141ab4a00  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:154
 extern unsigned char hkxVertexDescriptionClass[];
 
 void* hkxVertexDescription_staticClass()
@@ -13,7 +13,7 @@ void* hkxVertexDescription_staticClass()
     return hkxVertexDescriptionClass;
 }
 
-// @f4 0x141ab4a10
+// @f4 0x141ab4a10  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:102
 extern unsigned char hkxVertexDescriptionElementDeclClass[];
 
 void* hkxVertexDescription_ElementDecl_staticClass()
@@ -21,7 +21,7 @@ void* hkxVertexDescription_ElementDecl_staticClass()
     return hkxVertexDescriptionElementDeclClass;
 }
 
-// @f4 0x141ab4a20
+// @f4 0x141ab4a20  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:109
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthkxVertexDescriptionElementDecl(void* object)
@@ -30,7 +30,7 @@ void finishLoadedObjecthkxVertexDescriptionElementDecl(void* object)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x10);
 }
 
-// @f4 0x141ab4a40
+// @f4 0x141ab4a40  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:115
 struct Object;
 
 struct Object
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkxVertexDescriptionElementDecl(Object* apArg1)
     hkStringPtr_dtor(&apArg1->m10);
 }
 
-// @f4 0x141ab4a50
+// @f4 0x141ab4a50  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:161
 void hkxVertexDescription_ctor(void* object);
 
 void finishLoadedObjecthkxVertexDescription(void* object)
@@ -55,7 +55,7 @@ void finishLoadedObjecthkxVertexDescription(void* object)
         hkxVertexDescription_ctor(object);
 }
 
-// @f4 0x141ab4a70
+// @f4 0x141ab4a70  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:167
 void hkxVertexDescription_dtor();
 
 void cleanupLoadedObjecthkxVertexDescription(void)
@@ -64,7 +64,7 @@ void cleanupLoadedObjecthkxVertexDescription(void)
     return;
 }
 
-// @f4 0x141ab4a80
+// @f4 0x141ab4a80  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ab4a80  hkEnum<hkxVertexDescription::DataUsage,unsigned short>::hkEnum<hkxVertexDescription::DataUsage,unsigned short>()
 struct hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor
 {
@@ -75,7 +75,7 @@ hkEnum_hkxVertexDescription_DataType_unsigned_short_ctor::hkEnum_hkxVertexDescri
 {
 }
 
-// @f4 0x141ab4a90
+// @f4 0x141ab4a90  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ab4a90  hkEnum<hkxVertexDescription::DataUsage,unsigned short>::hkEnum<hkxVertexDescription::DataUsage,unsigned short>()
 struct hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor
 {
@@ -86,7 +86,7 @@ hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor::hkEnum_hkxVertexDescr
 {
 }
 
-// @f4 0x141ab4aa0
+// @f4 0x141ab4aa0  Havok/common/scenedata/mesh/hkxVertexDescription.h:80
 namespace ns_hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag {
 struct ElementDecl;
 
@@ -105,7 +105,7 @@ void* hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag(ElementDecl
 }
 }   // namespace ns_hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ab4ae0
+// @f4 0x141ab4ae0  Havok/common/scenedata/mesh/hkxVertexDescription.h:23
 namespace ns_hkxVertexDescription_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -162,7 +162,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkxVertexDescription_scalar_deleting_dtor
 
-// @f4 0x142aea580
+// @f4 0x142aea580  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:151
 extern unsigned char hkxVertexDescriptionClass_Members[];
 extern unsigned char hkxVertexDescriptionEnums[];
 extern unsigned char hkxVertexDescriptionClass[];
@@ -174,7 +174,7 @@ void init_hkxVertexDescriptionClass()
     hkClass_ctor(hkxVertexDescriptionClass, "hkxVertexDescription", 0, 16, 0, 0, hkxVertexDescriptionEnums, 2, hkxVertexDescriptionClass_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142aea5f0
+// @f4 0x142aea5f0  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:99
 extern unsigned char hkxVertexDescription_ElementDeclClass_Members[];
 extern unsigned char hkxVertexDescriptionElementDeclClass[];
 
@@ -185,7 +185,7 @@ void init_hkxVertexDescriptionElementDeclClass()
     hkClass_ctor(hkxVertexDescriptionElementDeclClass, "hkxVertexDescriptionElementDecl", 0, 24, 0, 0, 0, 0, hkxVertexDescription_ElementDeclClass_Members, 6, 0, 0, 0, 4);
 }
 
-// @f4 0x142aea660
+// @f4 0x142aea660  Havok/common/scenedata/classes/reflections/hkxVertexDescriptionReflection.cpp:79
 extern uint64_t hkxVertexDescriptionDataTypeEnum;
 extern uint64_t hkxVertexDescription_ElementDeclClass_Members_1_m_enum;
 extern uint64_t hkxVertexDescriptionDataUsageEnum;

@@ -12,7 +12,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x1414d7350
+// @f4 0x1414d7350  Havok/common/base/types/properties/hkRefCountedProperties.cpp:22
 struct TargetStruct
 {
     uint32_t unk00;
@@ -31,7 +31,7 @@ extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1414d7370
+// @f4 0x1414d7370  Havok/common/base/types/properties/hkRefCountedProperties.cpp:28
 namespace ns_hkRefCountedProperties_ctor_2 {
 struct hkRefCountedProperties;
 struct Arg1;
@@ -62,14 +62,14 @@ hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* ap
 }
 }   // namespace ns_hkRefCountedProperties_ctor_2
 
-// @f4 0x1414d73b0
+// @f4 0x1414d73b0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:37
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
 
-// @f4 0x1414d73c0
+// @f4 0x1414d73c0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:43
 namespace ns_hkRefCountedProperties_dtor {
 // Container heap allocator singleton (hkContainerHeapAllocator::s_alloc). Its vtable's
 // fifth entry frees a block. // src: PDB 1.10.155
@@ -165,7 +165,7 @@ void hkRefCountedProperties_dtor(hkRefCountedProperties* properties)
 }
 }   // namespace ns_hkRefCountedProperties_dtor
 
-// @f4 0x1414d7490
+// @f4 0x1414d7490  Havok/common/base/types/properties/hkRefCountedProperties.cpp:87
 namespace ns_hkRefCountedProperties_removeProperty {
 // hkRefCountedProperties::removeProperty
 // src: PC_PDB_2019 0x1414d7490
@@ -196,7 +196,7 @@ void hkRefCountedProperties::removeProperty(PropertyKey propertyKey)
 }
 }   // namespace ns_hkRefCountedProperties_removeProperty
 
-// @f4 0x1414d75a0
+// @f4 0x1414d75a0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:102
 typedef uint64_t code_t(...);
 
 void hkError_messageWarning(uint32_t a1,uint64_t a2,uint64_t a3,uint32_t a4);
@@ -280,7 +280,7 @@ void hkRefCountedProperties_replaceProperty(int64_t *self,short propertyKey,int6
   hkErrStream_dtor((uint64_t *)(s238));
 }
 
-// @f4 0x1414d7700
+// @f4 0x1414d7700  Havok/common/base/types/properties/hkRefCountedProperties.cpp:121
 namespace ns_hkRefCountedProperties_accessProperty {
 // Havok 2014.1 hkRefCountedProperties.h
 class hkRefCountedProperties
@@ -320,7 +320,7 @@ hkReferencedObject* hkRefCountedProperties::accessProperty(PropertyKey propertyK
 }
 }   // namespace ns_hkRefCountedProperties_accessProperty
 
-// @f4 0x1414d7750
+// @f4 0x1414d7750  Havok/common/base/types/properties/hkRefCountedProperties.cpp:49
 namespace ns_hkRefCountedProperties_addPropertyInternal {
 // Havok 2014.1 hkRefCountedProperties.h, only what this function uses.
 class hkRefCountedProperties
@@ -403,7 +403,7 @@ void hkRefCountedProperties::addPropertyInternal(PropertyKey propertyKey, hkRefe
 }
 }   // namespace ns_hkRefCountedProperties_addPropertyInternal
 
-// @f4 0x1414d79a0
+// @f4 0x1414d79a0  Havok/common/base/container/array/hkArrayUtil.inl:52
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -433,7 +433,7 @@ void CopyConstructHavokReferences(hkRefPtrWithValues* destination, int count, co
         new (&destination[i]) hkRefPtrWithValues(source[i]);
 }
 
-// @f4 0x1414d7a20
+// @f4 0x1414d7a20  Havok/common/base/container/array/hkArrayUtil.inl:66
 struct HavokClass;
 struct StatisticsCollector;
 
@@ -505,7 +505,7 @@ void hkArrayUtil_destruct_hkRefCountedProperties_Entry(PhysicsEntry* entries, in
     }
 }
 
-// @f4 0x1414d7c00
+// @f4 0x1414d7c00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator
 {
@@ -603,7 +603,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefCountedProperties_Entry_dtor
 
-// @f4 0x1414d7d40
+// @f4 0x1414d7d40  Havok/common/base/types/properties/hkRefCountedProperties.h:36
 namespace ns_hkRefCountedProperties_Entry_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -676,7 +676,7 @@ void* Entry::hkRefCountedProperties_Entry_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_hkRefCountedProperties_Entry_scalar_deleting_dtor
 
-// @f4 0x1414d7f10
+// @f4 0x1414d7f10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clearAndDeallocate {
 // _clearAndDeallocate: empties an array of 16-byte entries that each hold a reference-counted object pointer, releasing each
 // reference from the last entry to the first, and gives the buffer back to the given allocator unless the array does
@@ -751,7 +751,7 @@ struct Entry
 template void hkArrayBase<Entry>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clearAndDeallocate
 
-// @f4 0x1414d7fe0
+// @f4 0x1414d7fe0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne {
 typedef unsigned short hkUint16;
 
@@ -820,7 +820,7 @@ public:
 template hkRefCountedProperties::Entry& hkArrayBase<hkRefCountedProperties::Entry>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne
 
-// @f4 0x1414d8040
+// @f4 0x1414d8040  Havok/common/base/container/array/hkarray.inl:76
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
 struct hkArray16 {
@@ -840,7 +840,7 @@ int32_t* hkArrayBase_hkRefCountedProperties_Entry_reserve(hkArray16* self, int32
     return res;
 }
 
-// @f4 0x1414d80c0
+// @f4 0x1414d80c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clear {
 
 
@@ -892,7 +892,7 @@ void hkArrayBase<hkRefCountedProperties::Entry>::clear()
 }
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clear
 
-// @f4 0x1414d8170
+// @f4 0x1414d8170  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefCountedProperties {
 // One allocator object in .data (hkContainerHeapAllocator::s_alloc); its
 // vtable's fifth entry frees a block.  // src: PDB 1.10.155
@@ -1001,7 +1001,7 @@ void __fastcall hkArray_clearAndDeallocate_hkRefCountedProperties(hkArray<hkRefC
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkRefCountedProperties
 
-// @f4 0x1414d8240
+// @f4 0x1414d8240  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne {
 typedef unsigned short hkUint16;
 
@@ -1103,7 +1103,7 @@ public:
 template hkRefCountedProperties::Entry& hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1414d82d0
+// @f4 0x1414d82d0  Havok/common/base/container/array/hkarray.inl:202
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1238,7 +1238,7 @@ public:
 template void hkArrayBase<hkRefCountedProperties::Entry>::removeAt(int index);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt
 
-// @f4 0x1414d8390
+// @f4 0x1414d8390  Havok/common/base/types/hkrefptr.inl:139
 // Replaces the held object pointer without adding a reference to the new one; the old object loses a reference
 // (the low 16 bits of its count word) and deletes itself when that reaches zero.
 

@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
 
-// @f4 0x140ba8aa0
+// @f4 0x140ba8aa0  game/interface/menus/PromptMenu.cpp:29
 extern float fPrompt_DurationSecs_uValue_str;
 extern void BSFixedString_ctor(void* text);
 extern void BSFixedStringCS_ctor(void* text);
@@ -39,7 +39,7 @@ IPromptMenuRequest::IPromptMenuRequest()
     active = false;
 }
 
-// @f4 0x140ba8af0
+// @f4 0x140ba8af0  game/interface/menus/PromptMenu.cpp:34
 namespace ns_IPromptMenuRequest_dtor {
 void BSFixedString_dtor(char*);
 void BSFixedStringCS_dtor(char*);
@@ -54,7 +54,7 @@ void IPromptMenuRequest_dtor(char* self)
 }
 }   // namespace ns_IPromptMenuRequest_dtor
 
-// @f4 0x140ba8b30
+// @f4 0x140ba8b30  game/interface/menus/PromptMenu.cpp:39
 namespace nsLevelUpMenu {
 class LevelUpPromptRequest;
 }
@@ -64,7 +64,7 @@ bool IPromptMenuRequest_Continue(const nsLevelUpMenu::LevelUpPromptRequest*)
     return true;
 }
 
-// @f4 0x140ba9050
+// @f4 0x140ba9050  game/interface/menus/PromptMenu.cpp:140
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
 {
@@ -91,7 +91,7 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
     }
 }
 
-// @f4 0x140ba91d0
+// @f4 0x140ba91d0  game/interface/menus/PromptMenu.cpp:182
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void PromptMenu_MapCodeObjectFunctions(void* apArg1)
@@ -99,7 +99,7 @@ void PromptMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "getButtonFromUserEvent", 0);
 }
 
-// @f4 0x140ba9300
+// @f4 0x140ba9300  game/interface/menus/PromptMenu.cpp:209
 struct PromptMenu;
 class Arg1;
 struct Type2_f0;
@@ -148,7 +148,7 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 	return 0;
 }
 
-// @f4 0x140ba9500
+// @f4 0x140ba9500  game/interface/menus/PromptMenu.cpp:241
 extern "C" void* InterfaceStrings_QPromptMenu(void* self);
 extern "C" void PromptMenu_UpdateVisibility(void* self);
 
@@ -162,7 +162,7 @@ extern "C" int PromptMenu_ProcessEvent(void* self, void** other)
     return 0;
 }
 
-// @f4 0x140ba9610
+// @f4 0x140ba9610  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PromptMenu_lambda_4bc8a9b2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -175,7 +175,7 @@ bool PromptMenu_lambda_4bc8a9b2_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PromptMenu_lambda_4bc8a9b2_operator_call
 
-// @f4 0x140ba9690
+// @f4 0x140ba9690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PromptMenu_lambda_5688f077_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -188,7 +188,7 @@ bool PromptMenu_lambda_5688f077_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PromptMenu_lambda_5688f077_operator_call
 
-// @f4 0x140ba9720
+// @f4 0x140ba9720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -208,7 +208,7 @@ bool PromptMenu_lambda_a1cf9fd7_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call
 
-// @f4 0x140ba9770
+// @f4 0x140ba9770  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -226,7 +226,7 @@ bool PromptMenu_lambda_a1cf9fd7_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140ba97f0
+// @f4 0x140ba97f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PromptMenu_lambda_cb9a9228_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -239,7 +239,7 @@ bool PromptMenu_lambda_cb9a9228_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PromptMenu_lambda_cb9a9228_operator_call
 
-// @f4 0x140ba9810
+// @f4 0x140ba9810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PromptMenu_lambda_cb9a9228_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -255,7 +255,7 @@ bool PromptMenu_lambda_cb9a9228_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PromptMenu_lambda_cb9a9228_helper_func_cdecl
 
-// @f4 0x140ba9930
+// @f4 0x140ba9930  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Value_36 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -297,7 +297,7 @@ void BSGFxObject_make_unique_ptr_Value_36(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_36
 
-// @f4 0x140ba9a10
+// @f4 0x140ba9a10  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -321,7 +321,7 @@ Registration* TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor(Registration* regi
 }
 }   // namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_ctor
 
-// @f4 0x140ba9aa0
+// @f4 0x140ba9aa0  game/interface/UIMessageData.h:103
 extern uint8_t PromptMenuData_vftable[];
 void UIMessage_ctor();
 
@@ -358,7 +358,7 @@ void PromptMenuData_dtor(char* self)
 }
 }   // namespace ns_PromptMenuData_dtor
 
-// @f4 0x140ba9b40
+// @f4 0x140ba9b40  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -489,7 +489,7 @@ void* PromptMenuData_scalar_deleting_dtor(PromptMenuData* apArg1, int apArg2)
 }
 }   // namespace ns_PromptMenuData_scalar_deleting_dtor
 
-// @f4 0x140ba9d10
+// @f4 0x140ba9d10  bscore/BSTValueEvent.h:218
 // src: PDB 1.10.155
 
 extern "C" void BSFixedStringCS_ctor_2(void* dst, const void* src);
@@ -540,7 +540,7 @@ EvData Sink::CopyEventData() const {
     return data;
 }
 
-// @f4 0x140ba9e50
+// @f4 0x140ba9e50  bscore/BSTValueEvent.h:256
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
 // Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
@@ -585,7 +585,7 @@ bool BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived(LockedLatch_2
     return latched;
 }
 
-// @f4 0x142a8a0c0
+// @f4 0x142a8a0c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu();
@@ -605,7 +605,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Prompt
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu
 
-// @f4 0x142a8a0f0
+// @f4 0x142a8a0f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -614,7 +614,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8a100
+// @f4 0x142a8a100  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -628,7 +628,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8a150
+// @f4 0x142a8a150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu();
@@ -639,7 +639,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu
 
-// @f4 0x142a8a160
+// @f4 0x142a8a160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu();
@@ -650,7 +650,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu
 
-// @f4 0x142a8a170
+// @f4 0x142a8a170  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PromptMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -659,7 +659,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PromptMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PromptMenu, 0);
 }
 
-// @f4 0x142a8a260
+// @f4 0x142a8a260  game/interface/menus/PromptMenu.cpp:23
 namespace ns_init_g_PromptMenuFactory {
 struct Menu;
 struct MenuContext;

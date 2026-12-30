@@ -13,7 +13,7 @@
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd0e80
+// @f4 0x141bd0e80  gamebryo/corelibs/nimain/NiColorExtraData.cpp:54
 struct Object;
 struct Arg1;
 
@@ -47,7 +47,7 @@ void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u24 = u242;
 }
 
-// @f4 0x141bd0ec0
+// @f4 0x141bd0ec0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:67
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
     void NiColorA_LoadBinary(void* param1, void* param2);
@@ -59,7 +59,7 @@ void NiColorExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiColorA_LoadBinary((uint8_t*)self + 0x18, stream);
 }
 
-// @f4 0x141bd0f00
+// @f4 0x141bd0f00  gamebryo/corelibs/nimain/NiColorExtraData.cpp:73
 void NiExtraData_LinkObject();
 
 void NiColorExtraData_LinkObject(void)
@@ -68,7 +68,7 @@ void NiColorExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd0f10
+// @f4 0x141bd0f10  gamebryo/corelibs/nimain/NiColorExtraData.cpp:78
 void NiExtraData_RegisterStreamables();
 
 void NiColorExtraData_RegisterStreamables(void)
@@ -77,7 +77,7 @@ void NiColorExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd0f20
+// @f4 0x141bd0f20  gamebryo/corelibs/nimain/NiColorExtraData.cpp:83
 struct Arg;
 
 // src: reasoned name
@@ -103,7 +103,7 @@ void Owner::NiColorExtraData_SaveBinary(Arg* arg)
     NiColorA_SaveBinary(&member, arg);
 }
 
-// @f4 0x141bd1080
+// @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
 namespace ns_NiColorExtraData_ctor_NiColorA {
 // A colour with four floating-point channels.  src: reasoned name
 struct NiColor {
@@ -143,7 +143,7 @@ NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiCol
 }
 }   // namespace ns_NiColorExtraData_ctor_NiColorA
 
-// @f4 0x141bd10e0
+// @f4 0x141bd10e0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:29
 namespace ns_NiColorExtraData_ctor_NiColor {
 // src: PC_PDB_2019 0x141bd10e0 (declaration types; members are read and written at byte offsets)
 // NiColorExtraData::NiColorExtraData(class NiColor) (symbols file)
@@ -198,7 +198,7 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 }
 }   // namespace ns_NiColorExtraData_ctor_NiColor
 
-// @f4 0x141bd1150
+// @f4 0x141bd1150  gamebryo/corelibs/nimain/NiColorExtraData.cpp:35
 // src: REASONED copies the observed fields in order.
 void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src) {
     dest[6] = src[0];
@@ -207,7 +207,7 @@ void CopyDword0To18And4To1CAnd8To20AndCTo24(uint32_t* dest, const uint32_t* src)
     dest[9] = src[3];
 }
 
-// @f4 0x141bd1170
+// @f4 0x141bd1170  gamebryo/corelibs/nimain/NiColorExtraData.cpp:40
 struct TargetStruct
 {
     uint32_t unk00;
@@ -235,7 +235,7 @@ extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStru
     dest->unk20 = src->unk08;
 }
 
-// @f4 0x141bd1190
+// @f4 0x141bd1190  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64
 void NiColorExtraData_CreateObject();
 
 void CreateNS_NiColorExtraData_Create(void)
@@ -244,7 +244,7 @@ void CreateNS_NiColorExtraData_Create(void)
     return;
 }
 
-// @f4 0x141bd11a0
+// @f4 0x141bd11a0  gamebryo/corelibs/nimain/NiColorExtraData.inl:18
 uint64_t NiExtraData_ctor();
 
 extern unsigned char NiColorExtraData_vftable[];
@@ -303,7 +303,7 @@ void* NiColorExtraData::NiColorExtraData_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_NiColorExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd1260
+// @f4 0x141bd1260  gamebryo/corelibs/nimain/NiColorExtraData.h:26
 namespace ns_NiColorExtraData_GetRTTI {
 extern const NiRTTI NiColorExtraData_ms_RTTI;
 
@@ -319,7 +319,7 @@ const NiRTTI* NiColorExtraData::GetRTTI() const
 }
 }   // namespace ns_NiColorExtraData_GetRTTI
 
-// @f4 0x142aefee0
+// @f4 0x142aefee0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorExtraData_ms_RTTI;

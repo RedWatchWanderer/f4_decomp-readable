@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d40
+// @f4 0x141de8d40  Havok/common/base/classes/reflections/hkSweptTransformfReflection.cpp:62
 namespace ns_hkSweptTransformf_staticClass {
 extern unsigned char hkSweptTransformfClass[];
 
@@ -12,12 +12,12 @@ void* hkSweptTransformf_staticClass()
 }
 }   // namespace ns_hkSweptTransformf_staticClass
 
-// @f4 0x141de8d50
+// @f4 0x141de8d50  Havok/common/base/classes/reflections/hkSweptTransformfReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSweptTransformf() {
 }
 
-// @f4 0x142b00c40
+// @f4 0x142b00c40  Havok/common/base/classes/reflections/hkSweptTransformfReflection.cpp:59
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

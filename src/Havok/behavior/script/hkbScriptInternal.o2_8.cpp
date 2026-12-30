@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141a1d050
+// @f4 0x141a1d050  Havok/script/vm/virtualmachine/kstable/table.cpp:1360
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
@@ -28,7 +28,7 @@ void hkbInternal_hks_HashTable_growArray(int64_t self,int64_t s,uint32_t arraySi
   return;
 }
 
-// @f4 0x141a1d100
+// @f4 0x141a1d100  Havok/script/vm/virtualmachine/kstable/table.cpp:943
 namespace ns_hkbInternal_hks_HashTable_getNextArray {
 namespace hkbInternal {
 
@@ -100,7 +100,7 @@ hkbInternal::HksObject hkbInternal::hks::HashTable::hkbInternal_hks_HashTable_ge
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getNextArray
 
-// @f4 0x141a1d1b0
+// @f4 0x141a1d1b0  Havok/script/vm/virtualmachine/kstable/table.cpp:880
 namespace ns_hkbInternal_hks_HashTable_getNextHash {
 extern uint64_t hkbInternal_hks_NilValue;
 extern uint64_t hkbInternal_hks_NilValue_v_cClosure;
@@ -152,7 +152,7 @@ Result* hkbInternal_hks_HashTable_getNextHash(HashTable* container, Result* resu
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getNextHash
 
-// @f4 0x141a1d250
+// @f4 0x141a1d250  Havok/script/vm/virtualmachine/kstable/table.cpp:900
 namespace ns_hkbInternal_hks_HashTable_searchTableForNext {
 // src: PC_PDB_2019 0x141a1d250
 // Real name: hkbInternal::hks::HashTable::searchTableForNext
@@ -224,7 +224,7 @@ namespace hkbInternal {
 }
 }   // namespace ns_hkbInternal_hks_HashTable_searchTableForNext
 
-// @f4 0x141a1d2d0
+// @f4 0x141a1d2d0  Havok/script/vm/virtualmachine/kstable/table.cpp:79
 struct Header {
     uint64_t unk00;
     uint64_t unk08;
@@ -239,7 +239,7 @@ void* hkbInternal_hks_HashTable_hashPartAllocationToNodes(const Header* header, 
     return base + (uint64_t)(index * 3) * 8;
 }
 
-// @f4 0x141a1d2f0
+// @f4 0x141a1d2f0  Havok/script/vm/virtualmachine/kstable/table.cpp:93
 namespace ns_hkbInternal_hks_HashTable_hashNodesToAllocation {
 // src: PC_PDB_2019 0x141a1d2f0
 
@@ -271,7 +271,7 @@ void* HashTable::hashNodesToAllocation(Node* nodes, unsigned int nodesSize)
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HashTable_hashNodesToAllocation
 
-// @f4 0x141a1d3c0
+// @f4 0x141a1d3c0  Havok/script/vm/virtualmachine/kstable/table.cpp:1671
 namespace ns_hkbInternal_hks_HashTable_insertValueIntoArrayPart {
 // src: PC_PDB_2019 0x141a1d3c0
 namespace hkbInternal {
@@ -307,7 +307,7 @@ void HashTable::insertValueIntoArrayPart(lua_State* s, int luaArrayIndex, const 
 }
 }   // namespace ns_hkbInternal_hks_HashTable_insertValueIntoArrayPart
 
-// @f4 0x141a1d440
+// @f4 0x141a1d440  Havok/script/vm/virtualmachine/kstable/table.cpp:1682
 namespace ns_hkbInternal_hks_HashTable_getValueFromArrayPart {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -348,7 +348,7 @@ hkbInternal::hks::HksObject hkbInternal::hks::HashTable::getValueFromArrayPart(i
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getValueFromArrayPart
 
-// @f4 0x141a1d4a0
+// @f4 0x141a1d4a0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:140
 namespace ns_hkbInternal_hks_BytecodeWriter_ctor {
 namespace hkbInternal
 {
@@ -417,7 +417,7 @@ BytecodeWriter::BytecodeWriter(lua_State* state, int (*writer)(lua_State*, void 
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_ctor
 
-// @f4 0x141a1d510
+// @f4 0x141a1d510  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:462
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction {
 struct BytecodeWriter;
 struct Method;
@@ -460,7 +460,7 @@ int BytecodeWriter::dumpFunction(Method* fun)
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction
 
-// @f4 0x141a1d580
+// @f4 0x141a1d580  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:493
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -477,7 +477,7 @@ uint64_t hkbInternal_hks_BytecodeWriter_getGcTable(Word28Holder* object)
     return object->unk28;
 }
 
-// @f4 0x141a1d590
+// @f4 0x141a1d590  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:499
 struct Obj
 {
     char pad[56];
@@ -490,7 +490,7 @@ void* Obj::hkbInternal_hks_BytecodeWriter_getGcPrev()
     return f;
 }
 
-// @f4 0x141a1d5a0
+// @f4 0x141a1d5a0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:160
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
@@ -500,7 +500,7 @@ void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
   return;
 }
 
-// @f4 0x141a1d5d0
+// @f4 0x141a1d5d0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:164
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpInt {
 struct Object;
 namespace hkbInternal { namespace hks {
@@ -567,7 +567,7 @@ void BytecodeWriter::dumpInt(int x)
 }}
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpInt
 
-// @f4 0x141a1d620
+// @f4 0x141a1d620  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:169
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpUint64 {
 struct Object;
 namespace hkbInternal { namespace hks {
@@ -634,7 +634,7 @@ void BytecodeWriter::dumpUint64(unsigned __int64 x)
 }}
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpUint64
 
-// @f4 0x141a1d670
+// @f4 0x141a1d670  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:174
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpNumber {
 struct Object;
 namespace hkbInternal { namespace hks {
@@ -701,7 +701,7 @@ void BytecodeWriter::dumpNumber(float x)
 }}
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpNumber
 
-// @f4 0x141a1d6c0
+// @f4 0x141a1d6c0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:179
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpSize {
 struct Object;
 namespace hkbInternal { namespace hks {
@@ -764,7 +764,7 @@ void BytecodeWriter::hkbInternal_hks_BytecodeWriter_dumpSize(unsigned __int64 x)
 }}
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpSize
 
-// @f4 0x141a1d710
+// @f4 0x141a1d710  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:216
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpString {
 // src: PC_PDB_2019 0x141a1d710
 struct InternString { char hdr[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30];
@@ -787,7 +787,7 @@ void BytecodeWriter::dumpString(InternString* s)
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpString
 
-// @f4 0x141a1d780
+// @f4 0x141a1d780  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:231
 extern void hkbInternal_hks_BytecodeWriter_dumpSize(uint64_t, uint64_t);
 extern void hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -802,7 +802,7 @@ void hkbInternal_hks_BytecodeWriter_dumpInstructions(int64_t *self,int64_t fun)
   return;
 }
 
-// @f4 0x141a1d7f0
+// @f4 0x141a1d7f0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:247
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpConstants {
 namespace hkbInternal
 {
@@ -915,7 +915,7 @@ void BytecodeWriter::dumpConstants(Method const* fun)
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpConstants
 
-// @f4 0x141a1d8c0
+// @f4 0x141a1d8c0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:296
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren {
 struct Method {
     uint8_t unk00[0x38];
@@ -935,7 +935,7 @@ void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* fun, void* 
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren
 
-// @f4 0x141a1d930
+// @f4 0x141a1d930  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:305
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpDebug {
 // src: PC_PDB_2019 0x141a1d930 hkbInternal::hks::BytecodeWriter::dumpDebug (Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp)
 struct InternString { char hdr[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30]; };
@@ -1022,7 +1022,7 @@ void hkbInternal_hks_BytecodeWriter_dumpDebug(BytecodeWriter* self, const Method
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpDebug
 
-// @f4 0x141a1db60
+// @f4 0x141a1db60  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:372
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpBlock {
 // addr: 0x141a1db60
 // src: reasoned layout
@@ -1049,7 +1049,7 @@ void BytecodeWriter::dumpBlock(void* block, unsigned __int64 size)
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpBlock
 
-// @f4 0x141a1de80
+// @f4 0x141a1de80  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:445
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpMethod {
 namespace hkbInternal
 {
@@ -1113,7 +1113,7 @@ void hkbInternal::hks::BytecodeWriter::dumpMethod(hkbInternal::hks::Method const
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpMethod
 
-// @f4 0x141a1df30
+// @f4 0x141a1df30  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:185
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
@@ -1123,7 +1123,7 @@ void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
   return;
 }
 
-// @f4 0x141a1df60
+// @f4 0x141a1df60  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:80
 namespace ns_hkbInternal_hks_BytecodeWriter_updateReferencedPrototypes {
 namespace hkbInternal
 {

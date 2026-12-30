@@ -4,7 +4,7 @@
 #include <math.h>
 #include <stdint.h>
 
-// @f4 0x141d31b90
+// @f4 0x141d31b90  bsgraphics/BSGraphicsRenderTargetManager.cpp:450
 namespace BSGraphics
 {
 // src: reasoned layout (the dynamic-resolution state of the render target manager, from 0xf88)

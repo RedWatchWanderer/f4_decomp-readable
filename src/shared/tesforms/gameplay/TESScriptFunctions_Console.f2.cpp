@@ -27,7 +27,7 @@
 #include "types/PlayerCamera.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14051d240
+// @f4 0x14051d240  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:7989
 namespace ns_Script_SetClipDistFunction {
 
 struct CameraOwner {
@@ -156,7 +156,7 @@ bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_SetClipDistFunction
 
-// @f4 0x140523090
+// @f4 0x140523090  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8558
 namespace ns_Script_SetCameraFOV {
 
 
@@ -234,7 +234,7 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
 }
 }   // namespace ns_Script_SetCameraFOV
 
-// @f4 0x1405266c0
+// @f4 0x1405266c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12539
 namespace ns_Script_ModifyFaceGen {
 class Script;
 class Actor;
@@ -373,7 +373,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_ModifyFaceGen
 
-// @f4 0x140527710
+// @f4 0x140527710  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:14068
 namespace ns_Script_SetBloodParam {
 class Script;
 
@@ -588,7 +588,7 @@ bool Cmd_SetBloodParam_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 }
 }   // namespace ns_Script_SetBloodParam
 
-// @f4 0x14052ee50
+// @f4 0x14052ee50  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17851
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -973,7 +973,7 @@ bool Script::TestAimFunction(const SCRIPT_PARAMETER* apParameters, const char* a
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14052fac0
+// @f4 0x14052fac0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23937
 namespace ns_Script_UpdateGodraySettings {
 
 class NiColor {
@@ -1307,7 +1307,7 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
 }
 }   // namespace ns_Script_UpdateGodraySettings
 
-// @f4 0x1405319e0
+// @f4 0x1405319e0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23647
 namespace ns_Script_UpdateHBAOSettings {
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1623,7 +1623,7 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
 }
 }   // namespace ns_Script_UpdateHBAOSettings
 
-// @f4 0x14053c950
+// @f4 0x14053c950  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR {
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {

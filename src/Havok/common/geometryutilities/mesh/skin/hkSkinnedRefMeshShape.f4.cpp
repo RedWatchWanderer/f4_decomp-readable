@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141f63540
+// @f4 0x141f63540  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:55
 // src: checked FO4 array-release reference. Derived/base identity follows target RTTI vtables; member layouts and packed reference ownership reconstructed from target.
 struct Allocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void Free(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Ref{virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};

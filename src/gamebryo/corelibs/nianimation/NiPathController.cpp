@@ -48,7 +48,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c402a0
+// @f4 0x141c402a0  gamebryo/corelibs/nianimation/NiPathController.cpp:580
 namespace ns_NiPathController_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -190,7 +190,7 @@ NiObject* NiPathController::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPathController_CreateClone
 
-// @f4 0x141c403c0
+// @f4 0x141c403c0  gamebryo/corelibs/nianimation/NiPathController.cpp:584
 namespace ns_NiPathController_CopyMembers {
 // src: PC_PDB_2019 0x141c403c0
 
@@ -292,7 +292,7 @@ void NiPathController::CopyMembers(NiPathController* pkDest, NiCloningProcess& k
 }
 }   // namespace ns_NiPathController_CopyMembers
 
-// @f4 0x141c405a0
+// @f4 0x141c405a0  gamebryo/corelibs/nianimation/NiPathController.cpp:656
 // The part of the writer's vtable this function uses.  src: reasoned name
 struct ChunkWriter;
 
@@ -348,7 +348,7 @@ void NiPathController_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
     NiStream_ReadLinkID(aRecord);
 }
 
-// @f4 0x141c40680
+// @f4 0x141c40680  gamebryo/corelibs/nianimation/NiPathController.cpp:671
 namespace ns_NiPathController_LinkObject {
 struct NiRefObject
 {
@@ -450,7 +450,7 @@ void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* k
 }
 }   // namespace ns_NiPathController_LinkObject
 
-// @f4 0x141c40770
+// @f4 0x141c40770  gamebryo/corelibs/nianimation/NiPathController.cpp:698
 namespace ns_NiPathController_RegisterStreamables {
 // Registers the path controller with the stream: its base class's objects, then its position data and its float
 // data when present.
@@ -497,7 +497,7 @@ bool NiPathController::NiPathController_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiPathController_RegisterStreamables
 
-// @f4 0x141c407e0
+// @f4 0x141c407e0  gamebryo/corelibs/nianimation/NiPathController.cpp:711
 uint64_t NiTimeController_SaveBinary();
 class DispatchInterface141c407e0_31 {
 public:
@@ -604,7 +604,7 @@ uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
     return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
 }
 
-// @f4 0x141c40b60
+// @f4 0x141c40b60  gamebryo/corelibs/nianimation/NiPathController.cpp:49
 namespace ns_NiPathController_dtor {
 struct NiPathController;
 struct NiPosData;
@@ -681,7 +681,7 @@ void NiPathController_dtor(NiPathController* apArg1)
 }
 }   // namespace ns_NiPathController_dtor
 
-// @f4 0x141c40c00
+// @f4 0x141c40c00  gamebryo/corelibs/nianimation/NiPathController.cpp:139
 namespace ns_NiPathController_Update {
 // src: PC_PDB_2019 0x141c40c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, virtual
@@ -1064,7 +1064,7 @@ void NiPathController::GetLoc(float fTime, unsigned int& uiI1, unsigned int& uiI
 }
 }   // namespace ns_NiPathController_Update
 
-// @f4 0x141c40fd0
+// @f4 0x141c40fd0  gamebryo/corelibs/nianimation/NiPathController.cpp:84
 namespace ns_NiPathController_ReplacePctData {
 struct NiRefObject {
     virtual void s0();
@@ -1184,7 +1184,7 @@ void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int 
 }
 }   // namespace ns_NiPathController_ReplacePctData
 
-// @f4 0x141c41100
+// @f4 0x141c41100  gamebryo/corelibs/nianimation/NiPathController.cpp:99
 namespace ns_NiPathController_GetTotalPathLength {
 
 struct NiPathController
@@ -1224,7 +1224,7 @@ float NiPathController::NiPathController_GetTotalPathLength() const
 }
 }   // namespace ns_NiPathController_GetTotalPathLength
 
-// @f4 0x141c41200
+// @f4 0x141c41200  gamebryo/corelibs/nianimation/NiPathController.cpp:635
 namespace ns_NiPathController_ProcessClone {
 // Finishes cloning a path controller: its base class's part, then its position data and float data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1268,7 +1268,7 @@ void NiPathController::NiPathController_ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPathController_ProcessClone
 
-// @f4 0x141c41250
+// @f4 0x141c41250  gamebryo/corelibs/nianimation/NiPathController.cpp:26
 namespace ns_NiPathController_ctor {
 class NiTimeController_ctor_
 {
@@ -1328,7 +1328,7 @@ NiPathController::NiPathController(NiPosData* pkPathData, NiFloatData* pkPctData
 }
 }   // namespace ns_NiPathController_ctor
 
-// @f4 0x141c41300
+// @f4 0x141c41300  gamebryo/corelibs/nianimation/NiPathController.cpp:336
 namespace ns_NiPathController_GenPathInterp {
 class NiPosKey
 {
@@ -1401,7 +1401,7 @@ NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
 }
 }   // namespace ns_NiPathController_GenPathInterp
 
-// @f4 0x141c42250
+// @f4 0x141c42250  gamebryo/corelibs/nianimation/NiPathController.cpp:129
 namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
@@ -1429,7 +1429,7 @@ void NiPathController::SetConstantVelocityData()
 }
 }   // namespace ns_NiPathController_SetConstantVelocityData
 
-// @f4 0x141c42410
+// @f4 0x141c42410  gamebryo/corelibs/nianimation/NiPathController.cpp:653
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPathController_CreateObject();
 
@@ -1439,7 +1439,7 @@ void CreateNS_NiPathController_Create(void)
     return;
 }
 
-// @f4 0x141c42420
+// @f4 0x141c42420  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController {
 struct NiBinaryStream
 {
@@ -1458,7 +1458,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(NiBinaryStream*
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController
 
-// @f4 0x141c42440
+// @f4 0x141c42440  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPathController_BankDir {
 struct NiBinaryStream
 {
@@ -1478,7 +1478,7 @@ void NiBinaryStreamLoadEnum_NiPathController_BankDir(NiBinaryStream* is, void* p
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPathController_BankDir
 
-// @f4 0x141c42460
+// @f4 0x141c42460  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController {
 
 // src: RTTI (class key)
@@ -1532,7 +1532,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathController>>(NiBinaryStream& st
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathController
 
-// @f4 0x141c42480
+// @f4 0x141c42480  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1547,7 +1547,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     stream->position += transferred;
 }
 
-// @f4 0x141c424a0
+// @f4 0x141c424a0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController {
 struct NiBinaryStream
 {
@@ -1574,7 +1574,7 @@ void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStre
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController
 
-// @f4 0x141c424d0
+// @f4 0x141c424d0  gamebryo/corelibs/nimain/NiStream.inl:42
 struct Stream
 {
 	virtual void F0();
@@ -1593,7 +1593,7 @@ void NiStreamLoadEnum_NiPathController_BankDir(char* apThis, void* apValue)
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x141c42500
+// @f4 0x141c42500  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController {
 struct NiStream
 {
@@ -1609,7 +1609,7 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* kStre
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController
 
-// @f4 0x141c42530
+// @f4 0x141c42530  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPathController_BankDir {
 struct NiStream
 {
@@ -1646,7 +1646,7 @@ void* NiPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c42670
+// @f4 0x141c42670  gamebryo/corelibs/nianimation/NiPathController.h:39
 namespace ns_NiPathController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPathController_ms_RTTI;
@@ -1663,7 +1663,7 @@ const NiRTTI* NiPathController::GetRTTI() const
 }
 }   // namespace ns_NiPathController_GetRTTI
 
-// @f4 0x141c42680
+// @f4 0x141c42680  gamebryo/corelibs/nianimation/NiPathController.inl:188
 class NiPathController;
 
 bool NiPathController_IsTransformController(const NiPathController*)
@@ -1671,7 +1671,7 @@ bool NiPathController_IsTransformController(const NiPathController*)
     return true;
 }
 
-// @f4 0x141c42690
+// @f4 0x141c42690  gamebryo/corelibs/nianimation/NiPathController.inl:71
 namespace ns_NiPathController_SetAllowFlip {
 // NiPathController_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
@@ -1700,7 +1700,7 @@ void NiPathController::NiPathController_SetAllowFlip(bool bAllowFlip)
 }
 }   // namespace ns_NiPathController_SetAllowFlip
 
-// @f4 0x141c426b0
+// @f4 0x141c426b0  gamebryo/corelibs/nianimation/NiPathController.inl:81
 namespace ns_NiPathController_SetBank {
 // NiPathController_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
@@ -1729,7 +1729,7 @@ void NiPathController::NiPathController_SetBank(bool bBank)
 }
 }   // namespace ns_NiPathController_SetBank
 
-// @f4 0x141c426d0
+// @f4 0x141c426d0  gamebryo/corelibs/nianimation/NiPathController.inl:91
 namespace ns_NiPathController_SetBankDir {
 struct NiPathController {
     char m_pad[0x84];
@@ -1740,7 +1740,7 @@ struct NiPathController {
 void NiPathController::SetBankDir(int eDir) { m_eBankDir = eDir; }
 }   // namespace ns_NiPathController_SetBankDir
 
-// @f4 0x141c426e0
+// @f4 0x141c426e0  gamebryo/corelibs/nimain/niflags.h:43
 // Sets or clears the given bits of a 16-bit flag word.
 void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, uint16_t mask)
 {
@@ -1750,7 +1750,7 @@ void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, 
         *flags &= ~mask;
 }
 
-// @f4 0x141c42700
+// @f4 0x141c42700  gamebryo/corelibs/nianimation/NiPathController.h:43
 namespace ns_NiPathController_SetBit {
 struct NiPathController {
     char pad[0x48]; unsigned short flags;
@@ -1762,7 +1762,7 @@ void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) 
 }
 }   // namespace ns_NiPathController_SetBit
 
-// @f4 0x141c42720
+// @f4 0x141c42720  gamebryo/corelibs/nianimation/NiPathController.inl:173
 namespace ns_NiPathController_SetCVDataNeedsUpdate {
 // NiPathController_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
@@ -1791,7 +1791,7 @@ void NiPathController::NiPathController_SetCVDataNeedsUpdate(bool bUpdate)
 }
 }   // namespace ns_NiPathController_SetCVDataNeedsUpdate
 
-// @f4 0x141c42740
+// @f4 0x141c42740  gamebryo/corelibs/nianimation/NiPathController.inl:101
 namespace ns_NiPathController_SetConstVelocity {
 // Minimal stand-in for the path-controller object; only the fields used here are modelled.
 struct NiPathController {
@@ -1820,7 +1820,7 @@ void NiPathController::SetConstVelocity(bool bConstVelocity) {
 }
 }   // namespace ns_NiPathController_SetConstVelocity
 
-// @f4 0x141c42870
+// @f4 0x141c42870  gamebryo/corelibs/nianimation/NiPathController.inl:183
 namespace ns_NiPathController_TargetIsRequiredType {
 struct Node;
 
@@ -1863,7 +1863,7 @@ bool NiPathController_TargetIsRequiredType(const NiPathController* object)
 }
 }   // namespace ns_NiPathController_TargetIsRequiredType
 
-// @f4 0x142af1ad0
+// @f4 0x142af1ad0  gamebryo/corelibs/nianimation/NiPathController.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPathController_ms_RTTI;

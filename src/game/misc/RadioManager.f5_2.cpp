@@ -1,7 +1,7 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a9bdf0
+// @f4 0x142a9bdf0  game/misc/RadioManager.cpp:342
 namespace ns_init_fRadioMinSignalLevel {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -31,7 +31,7 @@ int init_fRadioMinSignalLevel()
 }
 }   // namespace ns_init_fRadioMinSignalLevel
 
-// @f4 0x142a9be60
+// @f4 0x142a9be60  game/misc/RadioManager.cpp:344
 namespace ns_init_fRadioPathSearchFailTimeMult {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -52,7 +52,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fRadioPathSearchFailTimeMult
 
-// @f4 0x142a9bed0
+// @f4 0x142a9bed0  game/misc/RadioManager.cpp:339
 namespace ns_init_fRadioPathSearchInterval {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -82,7 +82,7 @@ int init_fRadioPathSearchInterval()
 }
 }   // namespace ns_init_fRadioPathSearchInterval
 
-// @f4 0x142a9bf40
+// @f4 0x142a9bf40  game/misc/RadioManager.cpp:340
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -101,7 +101,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fRadioRadiusCheckInterval);
 }
 
-// @f4 0x142a9bfb0
+// @f4 0x142a9bfb0  game/misc/RadioManager.cpp:341
 namespace ns_init_fRadioStaleLocInterval {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();

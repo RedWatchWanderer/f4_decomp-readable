@@ -10,7 +10,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x1428689f0
+// @f4 0x1428689f0  bsshader/ImageSpaceEffectHDR.cpp:97
 namespace ns_ImageSpaceEffectHDR_ctor {
 extern "C" void ImageSpaceEffect_ctor(void* self);
 extern "C" void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* self, int mode);
@@ -34,7 +34,7 @@ extern "C" ImageSpaceEffectHDR* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR* se
 }
 }   // namespace ns_ImageSpaceEffectHDR_ctor
 
-// @f4 0x142868a40
+// @f4 0x142868a40  bsshader/ImageSpaceEffectHDR.cpp:103
 namespace ns_ImageSpaceEffectHDR_dtor {
 extern "C" void ImageSpaceEffect_dtor(void* self);
 extern "C" void* ImageSpaceEffectHDR_vftable;
@@ -78,7 +78,7 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 }
 }   // namespace ns_ImageSpaceEffectHDR_dtor
 
-// @f4 0x142868af0
+// @f4 0x142868af0  bsshader/ImageSpaceEffectHDR.cpp:115
 namespace ns_ImageSpaceEffectHDR_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -210,7 +210,7 @@ void ImageSpaceEffectHDR_Setup(ImageSpaceEffectHDR* effect, ImageSpaceManager* a
 }
 }   // namespace ns_ImageSpaceEffectHDR_Setup
 
-// @f4 0x142869a30
+// @f4 0x142869a30  bsshader/ImageSpaceEffectHDR.cpp:416
 extern "C" {
     void ImageSpaceTexture_ClearTexture(void* param_rcx);
 }
@@ -231,7 +231,7 @@ void ImageSpaceEffectHDR_ClearAdaptedLight()
     ImageSpaceEffectHDR_bClearAdaptedLight = 0;
 }
 
-// @f4 0x142869a60
+// @f4 0x142869a60  bsshader/ImageSpaceEffectHDR.cpp:426
 namespace ns_ImageSpaceEffectHDR_UpdateParams {
 class ImageSpaceManager;
 struct EffectDesc;
@@ -368,7 +368,7 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142869d80
+// @f4 0x142869d80  bsshader/ImageSpaceTexture.h:96
 namespace ns_ImageSpaceTexture_AcquireTarget {
 struct ImageSpaceTexture;
 
@@ -432,7 +432,7 @@ void ImageSpaceTexture::AcquireTarget()
 }
 }   // namespace ns_ImageSpaceTexture_AcquireTarget
 
-// @f4 0x142869e60
+// @f4 0x142869e60  bsshader/ImageSpaceTexture.h:127
 namespace ns_ImageSpaceTexture_ReleaseTarget {
 extern "C" void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void* self, int value);
 extern "C" void BSGraphics_RenderTargetManager_ReleaseDepthStencil(void* self, int value);
@@ -462,7 +462,7 @@ extern "C" void ImageSpaceTexture_ReleaseTarget(ImageSpaceTexture* self)
 }
 }   // namespace ns_ImageSpaceTexture_ReleaseTarget
 
-// @f4 0x142869ec0
+// @f4 0x142869ec0  bsshader/ImageSpaceEffectHDR.h:63
 extern "C" {
     void ImageSpaceTexture_ClearTexture(void* param_rcx);
 }
@@ -483,7 +483,7 @@ void ImageSpaceEffectHDR_Shutdown()
     ImageSpaceEffectHDR_bClearAdaptedLight = 0;
 }
 
-// @f4 0x142b4cf90
+// @f4 0x142b4cf90  bsshader/ImageSpaceEffectHDR.cpp:25
 void atexit_atonexit(void (*)());
 void atexit_ImageSpaceEffectHDR_spAdaptedLight();
 

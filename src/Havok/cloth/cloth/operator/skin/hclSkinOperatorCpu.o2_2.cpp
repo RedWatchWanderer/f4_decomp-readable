@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclSkinOperatorCpu[16 * 4];
 
-// @f4 0x141e4f2f0
+// @f4 0x141e4f2f0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e4f2f0
@@ -241,7 +241,7 @@ void DualQuaternionSkinning::skinVertex<FloatSkinOutput, FloatSkinOutput, FloatS
 }   // namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4f8d0
+// @f4 0x141e4f8d0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e4f8d0
@@ -499,7 +499,7 @@ void LinearBlendSkinning::skinVertex<FloatSkinOutput, FloatSkinOutput, FloatSkin
 }   // namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e51010
+// @f4 0x141e51010  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e51010
@@ -767,7 +767,7 @@ void LinearBlendSkinning::skinVertex<FloatSkinOutput, FloatSkinOutput, FloatSkin
 }   // namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e521c0
+// @f4 0x141e521c0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e521c0
@@ -984,7 +984,7 @@ void DualQuaternionSkinning::skinVertex<FloatSkinOutput, FloatSkinOutput, EmptyS
 }   // namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e526a0
+// @f4 0x141e526a0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e526a0
@@ -1239,7 +1239,7 @@ void LinearBlendSkinning::skinVertex<FloatSkinOutput, FloatSkinOutput, EmptySkin
 }   // namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e53820
+// @f4 0x141e53820  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3 {
 // src: PC_PDB_2019 0x141e53820
@@ -1449,7 +1449,7 @@ void DualQuaternionSkinning::skinVertex<FloatSkinOutput, EmptySkinInputOutput, E
 }   // namespace ns_DualQuaternionSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e53c70
+// @f4 0x141e53c70  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3 {
 // src: PC_PDB_2019 0x141e53c70
@@ -1707,7 +1707,7 @@ void LinearBlendSkinning::skinVertex<FloatSkinOutput, EmptySkinInputOutput, Empt
 }   // namespace ns_LinearBlendSkinning_skinVertex_FloatSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e54db0
+// @f4 0x141e54db0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e54db0
@@ -1928,7 +1928,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, SimdSkin
 }   // namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e55390
+// @f4 0x141e55390  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e55390
@@ -2181,7 +2181,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, SimdSkinOut
 }   // namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e56560
+// @f4 0x141e56560  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e56560
@@ -2373,7 +2373,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, SimdSkin
 }   // namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e56ac0
+// @f4 0x141e56ac0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e56ac0
@@ -2620,7 +2620,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, SimdSkinOut
 }   // namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e57c40
+// @f4 0x141e57c40  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e57c40
@@ -2805,7 +2805,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, EmptySki
 }   // namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e58110
+// @f4 0x141e58110  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e58110
@@ -3053,7 +3053,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, EmptySkinIn
 }   // namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e59280
+// @f4 0x141e59280  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_FloatSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e59280
@@ -3297,7 +3297,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, FloatSki
 }   // namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_FloatSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e59860
+// @f4 0x141e59860  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_FloatSkinOutput_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e59860
@@ -3558,7 +3558,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, FloatSkinOu
 }   // namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_FloatSkinOutput_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e5af60
+// @f4 0x141e5af60  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_hclSkinOperatorCpu {
 // src: PC_PDB_2019 0x141e5af60
@@ -3818,7 +3818,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, SimdSkinOutput, FloatSkinOu
 }   // namespace ns_LinearBlendSkinning_skinVertex_hclSkinOperatorCpu
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e5c0f0
+// @f4 0x141e5c0f0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3 {
 // src: PC_PDB_2019 0x141e5c0f0
@@ -3996,7 +3996,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, EmptySkinInputOutput, Em
 }   // namespace ns_DualQuaternionSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e5c530
+// @f4 0x141e5c530  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3 {
 // src: PC_PDB_2019 0x141e5c530
@@ -4243,7 +4243,7 @@ void LinearBlendSkinning::skinVertex<SimdSkinOutput, EmptySkinInputOutput, Empty
 }   // namespace ns_LinearBlendSkinning_skinVertex_SimdSkinOutput_EmptySkinInputOutput_hclSkinOperatorCpu_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e5d660
+// @f4 0x141e5d660  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:417
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_DualQuaternionSkinning_skinVertex_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e5d660
@@ -4435,7 +4435,7 @@ void DualQuaternionSkinning::skinVertex<SimdSkinOutput, FloatSkinOutput, EmptySk
 }   // namespace ns_DualQuaternionSkinning_skinVertex_hclSkinOperatorCpu_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e5db40
+// @f4 0x141e5db40  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:98
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_LinearBlendSkinning_skinVertex_hclSkinOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e5db40

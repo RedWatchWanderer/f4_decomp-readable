@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "fields/hclClothData.h"
 
-// @f4 0x141e18060
+// @f4 0x141e18060  Havok/cloth/cloth/cloth/hclClothData.cpp:21
 namespace ns_hclClothData_ctor_char {
 // src: RTTI (hclClothData : hkReferencedObject) and Havok's class shape: default constructor with an empty name and
 // six empty arrays (hkArray default: no data, size 0, DONT_DEALLOCATE capacity flag).
@@ -47,7 +47,7 @@ hclClothData::hclClothData()
 }
 }   // namespace ns_hclClothData_ctor_char
 
-// @f4 0x141e180f0
+// @f4 0x141e180f0  Havok/cloth/cloth/cloth/hclClothData.cpp:26
 namespace ns_hclClothData_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned hkMemoryRouter_s_memoryRouter;
@@ -71,7 +71,7 @@ for(int i=0;i<c.count;++i)c.data[i]->Drop();
 f.Clear();e.Clear();d.Clear();c.Clear();b.Clear();a.Clear();part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclClothData_dtor
 
-// @f4 0x141e184d0
+// @f4 0x141e184d0  Havok/cloth/cloth/cloth/hclClothData.cpp:60
 namespace ns_hclClothData_findMeshBufferIndex {
 extern "C" int hkString_strCasecmp(void* a, uint64_t b);
 
@@ -109,7 +109,7 @@ extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* 
 }
 }   // namespace ns_hclClothData_findMeshBufferIndex
 
-// @f4 0x141e18570
+// @f4 0x141e18570  Havok/cloth/cloth/cloth/hclClothData.cpp:82
 struct hclClothState
 {
     char pad[0x10];
@@ -135,7 +135,7 @@ int hclClothData::findClothState(void* ctx)
     return -1;
 }
 
-// @f4 0x141e185f0
+// @f4 0x141e185f0  Havok/cloth/cloth/cloth/hclClothData.cpp:204
 namespace ns_hclClothData_addAction {
 // The 32-bit word at +0x08 holds a 16-bit reference count and a 16-bit flag
 // word in its halves.  src: reasoned name
@@ -206,7 +206,7 @@ void hclClothData::addAction(hclAction* action)
 }
 }   // namespace ns_hclClothData_addAction
 
-// @f4 0x141e18700
+// @f4 0x141e18700  Havok/cloth/cloth/cloth/hclClothData.cpp:97
 // The four 16-byte default rows copied into the record.  src: reasoned name
 extern "C" __m128 g_vectorfConstants_29_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_30_m128_f32_0;
@@ -247,7 +247,7 @@ Record* hclClothData_InstanceOptions_ctor(Record* self)
     return self;
 }
 
-// @f4 0x141e18750
+// @f4 0x141e18750  Havok/cloth/cloth/cloth/hclClothData.cpp:122
 namespace ns_hclClothData_createInstance {
 extern int32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(unsigned long);
@@ -304,7 +304,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
 }
 }   // namespace ns_hclClothData_createInstance
 
-// @f4 0x141e189f0
+// @f4 0x141e189f0  Havok/cloth/cloth/cloth/hclClothInstance.h:32
 namespace ns_hclClothInstance_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

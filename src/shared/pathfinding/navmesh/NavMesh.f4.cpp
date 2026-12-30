@@ -36,7 +36,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x14073e2b0
+// @f4 0x14073e2b0  shared/pathfinding/navmesh/NavMesh.cpp:513
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -270,7 +270,7 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned int aiIndex)
 }
 }   // namespace ns_NavMesh_DeleteDoorPortalFromArray
 
-// @f4 0x14073e3f0
+// @f4 0x14073e3f0  shared/pathfinding/navmesh/NavMesh.cpp:3028
 namespace ns_NavMesh_UpdateNavMeshInfo {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -366,7 +366,7 @@ bool NavMesh::UpdateNavMeshInfo()
 }
 }   // namespace ns_NavMesh_UpdateNavMeshInfo
 
-// @f4 0x14073e620
+// @f4 0x14073e620  shared/pathfinding/navmesh/NavMesh.cpp:3192
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NavMesh_GetOverlappedNavmeshes {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -545,7 +545,7 @@ void NavMesh::GetOverlappedNavmeshes(const NiPoint3& arBoundsMin, const NiPoint3
 }   // namespace ns_NavMesh_GetOverlappedNavmeshes
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14073ee00
+// @f4 0x14073ee00  shared/pathfinding/navmesh/NavMesh.cpp:1520
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMesh_FixPortalsFromTriangleRemoval {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -706,7 +706,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
 }   // namespace ns_NavMesh_FixPortalsFromTriangleRemoval
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140744120
+// @f4 0x140744120  bscore/BSTArray.h:676
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer {
@@ -760,7 +760,7 @@ template BSContainer::ForEachResult BSTArray<BSNavmeshVertex, BSTArrayHeapAlloca
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142a64720
+// @f4 0x142a64720  shared/pathfinding/navmesh/NavMesh.cpp:40
 namespace ns_init_bFixPortalEdgeindices {
 // src: PC_PDB_2019 0x142a64720: bFixPortalEdgeindices. One definition, two functions: its dynamic initializer 0x142a64720 and its atexit
 // destructor 0x142bbd880.

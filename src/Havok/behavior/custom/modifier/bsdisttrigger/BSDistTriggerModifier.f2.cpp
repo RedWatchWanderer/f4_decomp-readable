@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/hkbEventBase.h"
 
-// @f4 0x141f66590
+// @f4 0x141f66590  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

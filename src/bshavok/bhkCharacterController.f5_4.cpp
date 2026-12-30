@@ -11,7 +11,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141d9ce30
+// @f4 0x141d9ce30  bshavok/bhkCharacterController.cpp:2208
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_bhkCharacterController_IsStep {

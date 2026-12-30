@@ -19,7 +19,7 @@
 #include "shared/RegistryKey.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1409c3bb0
+// @f4 0x1409c3bb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementParametersFixed_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -39,7 +39,7 @@ bool MovementParametersFixed_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_MovementParametersFixed_lambda_3917b636_operator_call
 
-// @f4 0x1409c3c00
+// @f4 0x1409c3c00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -57,7 +57,7 @@ bool MovementParametersFixed_lambda_4b841932_operator_call(void* context, Manage
     return true;
 }
 
-// @f4 0x1409c3c50
+// @f4 0x1409c3c50  game/ai/movement/MovementParametersFixed.cpp:29
 namespace ns_MovementParametersFixed_ctor {
 // src: PC_PDB_2019 0x1409c3c50 (class layout from the same build)
 extern char MovementParametersFixed_vftable[];   // MovementParametersFixed's vtable
@@ -93,7 +93,7 @@ MovementParametersFixed::MovementParametersFixed()
 }
 }   // namespace ns_MovementParametersFixed_ctor
 
-// @f4 0x1409c3ca0
+// @f4 0x1409c3ca0  game/ai/movement/MovementParametersFixed.cpp:34
 // The destructor of IMovementParameters: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -106,7 +106,7 @@ IMovementParameters::~IMovementParameters()
 {
 }
 
-// @f4 0x1409c3cc0
+// @f4 0x1409c3cc0  game/ai/movement/MovementParametersFixed.cpp:51
 namespace ns_MovementParametersFixed_ctor_BSPointerHandle {
 
 struct MovementLimits
@@ -148,7 +148,7 @@ MovementParametersFixed* MovementParametersFixed_ctor_BSPointerHandle(MovementPa
 }
 }   // namespace ns_MovementParametersFixed_ctor_BSPointerHandle
 
-// @f4 0x1409c3d20
+// @f4 0x1409c3d20  game/ai/movement/MovementParametersFixed.cpp:64
 namespace ns_MovementParametersFixed_GetMaxSpeed {
 // Looks the form up by its id and stores it in the out pointer.  src: reasoned name
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* key, void** object);
@@ -207,7 +207,7 @@ float MovementParametersFixed_GetMaxSpeed(MovementParametersFixed* self)
 }
 }   // namespace ns_MovementParametersFixed_GetMaxSpeed
 
-// @f4 0x1409c3db0
+// @f4 0x1409c3db0  game/ai/movement/MovementParametersFixed.cpp:75
 namespace ns_MovementParametersFixed_GetAcceleration {
 extern float real_40000000;  // a float setting or constant
 
@@ -218,7 +218,7 @@ float MovementParametersFixed_GetAcceleration()
 }
 }   // namespace ns_MovementParametersFixed_GetAcceleration
 
-// @f4 0x1409c3dc0
+// @f4 0x1409c3dc0  game/ai/movement/MovementParametersFixed.cpp:80
 extern float real_40000000;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -227,7 +227,7 @@ float MovementParametersFixed_GetDeceleration()
     return real_40000000;
 }
 
-// @f4 0x1409c3dd0
+// @f4 0x1409c3dd0  game/ai/movement/MovementParametersFixed.cpp:85
 // src: REASONED copies the observed fields in order.
 void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[4];
@@ -235,7 +235,7 @@ void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* dest) {
     dest[2] = src[6];
 }
 
-// @f4 0x1409c3df0
+// @f4 0x1409c3df0  game/ai/movement/MovementParametersFixed.cpp:90
 namespace ns_MovementParametersFixed_GetAngleAcceleration {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
 extern "C" float IMovementState_NormalizeAngleAcceleration(void* self, float a);
@@ -267,7 +267,7 @@ extern "C" float MovementParametersFixed_GetAngleAcceleration(MovementParameters
 }
 }   // namespace ns_MovementParametersFixed_GetAngleAcceleration
 
-// @f4 0x1409c3e90
+// @f4 0x1409c3e90  game/ai/movement/MovementParametersFixed.cpp:109
 extern int MovementParametersFixed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -280,7 +280,7 @@ int MovementParametersFixed_GetType()
     return MovementParametersFixed_GetClassType_icrc;
 }
 
-// @f4 0x1409c3ed0
+// @f4 0x1409c3ed0  game/ai/movement/MovementParametersFixed.cpp:115
 namespace ns_MovementParametersFixed_Write {
 // The fixed movement parameters written out to a stream.  src: RTTI
 struct MovementParametersFixed {
@@ -314,7 +314,7 @@ void MovementParametersFixed_Write(const MovementParametersFixed* self, BSPathin
 }
 }   // namespace ns_MovementParametersFixed_Write
 
-// @f4 0x1409c4070
+// @f4 0x1409c4070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementParametersFixed_lambda_28812ad4_operator_call {
 class RegistryItem;
 
@@ -334,7 +334,7 @@ bool MovementParametersFixed_lambda_28812ad4_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_MovementParametersFixed_lambda_28812ad4_operator_call
 
-// @f4 0x1409c40f0
+// @f4 0x1409c40f0  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -352,7 +352,7 @@ bool MovementParametersFixed_lambda_ff5bd5f3_operator_call(const RegistryKey* ke
     return false;
 }
 
-// @f4 0x1409c4180
+// @f4 0x1409c4180  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -364,7 +364,7 @@ bool MovementParametersFixed_lambda_b2c37769_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call
 
-// @f4 0x1409c41a0
+// @f4 0x1409c41a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -374,7 +374,7 @@ bool MovementParametersFixed_lambda_b2c37769_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x1409c41f0
+// @f4 0x1409c41f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -401,7 +401,7 @@ bool MovementParametersFixed_lambda_6ddd36ca_operator_call(void* context, Entry*
 }
 }   // namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call
 
-// @f4 0x1409c4240
+// @f4 0x1409c4240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -448,7 +448,7 @@ IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deletin
 }
 }   // namespace ns_MovementParametersFixed_scalar_deleting_dtor
 
-// @f4 0x1409c42f0
+// @f4 0x1409c42f0  game/ai/movement/MovementParametersFixed.h:109
 extern int MovementParametersFixed_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -461,7 +461,7 @@ int MovementParametersFixed_GetClassType()
     return MovementParametersFixed_GetClassType_icrc;
 }
 
-// @f4 0x142a73be0
+// @f4 0x142a73be0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed();
@@ -481,7 +481,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
 
-// @f4 0x142a73c10
+// @f4 0x142a73c10  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -490,7 +490,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a73c20
+// @f4 0x142a73c20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed;
@@ -501,7 +501,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParam
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed
 
-// @f4 0x142a73c30
+// @f4 0x142a73c30  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed;
 
@@ -510,7 +510,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParame
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed);
 }
 
-// @f4 0x142a73c40
+// @f4 0x142a73c40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed;
@@ -521,7 +521,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed
 
-// @f4 0x142a73c50
+// @f4 0x142a73c50  bscore/bscoremath.h:47
 extern float DEG_1_MovementParametersFixed;
 extern float real_41700000;
 extern float DEG_15_MovementParametersFixed;
@@ -531,7 +531,7 @@ void init_DEG_15_MovementParametersFixed()
 	DEG_15_MovementParametersFixed = real_41700000 * DEG_1_MovementParametersFixed;
 }
 
-// @f4 0x142a73c70
+// @f4 0x142a73c70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementParametersFixed {
 extern float DEG_TO_RAD_MovementParametersFixed;
 extern float DEG_1_MovementParametersFixed;
@@ -542,7 +542,7 @@ void init_DEG_1_MovementParametersFixed()
 }
 }   // namespace ns_init_DEG_1_MovementParametersFixed
 
-// @f4 0x142a73c90
+// @f4 0x142a73c90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementParametersFixed[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -551,7 +551,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementParametersFixed, 0);
 }
 
-// @f4 0x142a73ca0
+// @f4 0x142a73ca0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed {
 extern float fHk2BSScaleSC_MovementParametersFixed;
 extern float fBS2HkScaleSC_MovementParametersFixed;
@@ -563,7 +563,7 @@ float init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed
 
-// @f4 0x142a73cc0
+// @f4 0x142a73cc0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementParametersFixed;
 extern float fMaxAngleToConsiderForwardC_MovementParametersFixed;
 
@@ -572,7 +572,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed
     fMaxAngleToConsiderForwardC_MovementParametersFixed = DEG_15_MovementParametersFixed;
 }
 
-// @f4 0x142a73ce0
+// @f4 0x142a73ce0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed {
 extern float DEG_1_MovementParametersFixed;
 extern float fSmallAngleS_MovementParametersFixed;
@@ -583,7 +583,7 @@ void init_Movement_Constants_fSmallAngleS_MovementParametersFixed()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed
 
-// @f4 0x142a73d00
+// @f4 0x142a73d00  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementParametersFixed;
 extern float fSmallAngleSpeedS_MovementParametersFixed;
 
@@ -592,7 +592,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed()
     fSmallAngleSpeedS_MovementParametersFixed = DEG_1_MovementParametersFixed;
 }
 
-// @f4 0x142a73d20
+// @f4 0x142a73d20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed {
 extern float fBS2HkScaleSC_MovementParametersFixed;
 extern float vBS2HkScaleSC_MovementParametersFixed;
@@ -607,7 +607,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed
 
-// @f4 0x142a73d50
+// @f4 0x142a73d50  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_MovementParametersFixed;
 extern float vHk2BSScaleSC_MovementParametersFixed;
 extern float vHk2BSScaleSC_m128_f32_1_MovementParametersFixed;

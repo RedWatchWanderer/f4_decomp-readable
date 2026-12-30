@@ -13,7 +13,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140796cd0
+// @f4 0x140796cd0  shared/pathfinding/searches/PathingRequestLOS.cpp:36
 namespace ns_PathingRequestLOS_ctor_2 {
 struct BSPathingLOSGridMap
 {
@@ -73,7 +73,7 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
 }
 }   // namespace ns_PathingRequestLOS_ctor_2
 
-// @f4 0x140796db0
+// @f4 0x140796db0  shared/pathfinding/searches/PathingRequestLOS.cpp:44
 struct Virtual3
 {
 	virtual void F0();
@@ -87,7 +87,7 @@ void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140796de0
+// @f4 0x140796de0  shared/pathfinding/searches/PathingRequestLOS.cpp:52
 namespace ns_PathingRequestLOS_CopyTo {
 struct BSPathingLOSGridMap
 {
@@ -208,7 +208,7 @@ void PathingRequestLOS_CopyTo(State* source, State* apDest)
 }
 }   // namespace ns_PathingRequestLOS_CopyTo
 
-// @f4 0x140796eb0
+// @f4 0x140796eb0  shared/pathfinding/searches/PathingRequestLOS.cpp:65
 namespace ns_PathingRequestLOS_GetType {
 extern int icrc_PathingRequestLOS;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -223,7 +223,7 @@ int PathingRequestLOS_GetType()
 }
 }   // namespace ns_PathingRequestLOS_GetType
 
-// @f4 0x140796ef0
+// @f4 0x140796ef0  shared/pathfinding/searches/PathingRequestLOS.cpp:72
 namespace ns_PathingRequestLOS_GetClassType {
 extern int icrc_PathingRequestLOS;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -238,7 +238,7 @@ int PathingRequestLOS_GetClassType()
 }
 }   // namespace ns_PathingRequestLOS_GetClassType
 
-// @f4 0x140796f30
+// @f4 0x140796f30  shared/pathfinding/searches/PathingRequestLOS.cpp:83
 namespace ns_PathingRequestLOS_Write {
 uint64_t PathingRequest_Write();
 uint64_t BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(uint64_t, uint64_t);
@@ -285,7 +285,7 @@ uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 }
 }   // namespace ns_PathingRequestLOS_Write
 
-// @f4 0x140796fc0
+// @f4 0x140796fc0  shared/pathfinding/searches/PathingRequestLOS.cpp:98
 namespace ns_PathingRequestLOS_Read {
 
 class BSPathingStreamRead {
@@ -345,7 +345,7 @@ void PathingRequestLOS::Read(BSPathingStreamRead& arStream) {
 }
 }   // namespace ns_PathingRequestLOS_Read
 
-// @f4 0x1407971d0
+// @f4 0x1407971d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestLOS {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -414,7 +414,7 @@ AutoRegisterCreator<PathingRequestLOS, BSTSmartPointerPathingFactoryManager<BSPa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestLOS
 
-// @f4 0x140797220
+// @f4 0x140797220  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestLOS {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -466,7 +466,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestLOS, BSPathingRequest >, BST
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestLOS
 
-// @f4 0x140797270
+// @f4 0x140797270  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestLOS;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestLOS;
@@ -583,7 +583,7 @@ Owner_PathingRequestLOS_dtor::~Owner_PathingRequestLOS_dtor() throw()
 }
 }   // namespace ns_PathingRequestLOS_dtor
 
-// @f4 0x140797470
+// @f4 0x140797470  bssystem/BSTSmartPointer.h:194
 class ReferenceCountedObject
 {
 public:
@@ -759,7 +759,7 @@ void* PathingRequestLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestLOS_scalar_deleting_dtor
 
-// @f4 0x1407976b0
+// @f4 0x1407976b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Create {
 class MemoryManager;
 class PathingRequestLOS;
@@ -798,7 +798,7 @@ PathingRequestLOS* BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Creat
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Create
 
-// @f4 0x140797710
+// @f4 0x140797710  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -812,7 +812,7 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140797730
+// @f4 0x140797730  bspathfinding/BSPathingLOSGridMap.h:193
 // src: unknown; atomically increments a reference count kept at +0x80.
 struct RefCountedAt80
 {
@@ -825,7 +825,7 @@ void BSPathingLOSGridMap_IncRef(RefCountedAt80* object)
     _InterlockedIncrement(&object->refCount);
 }
 
-// @f4 0x140797740
+// @f4 0x140797740  bscore/BSTArray.inl:367
 // An object with a 32-bit field at 0x08; the words below it are not read here.
 struct Word08Holder
 {
@@ -839,7 +839,7 @@ uint32_t BSTArray_NiPoint3_BSTArrayHeapAllocator_QAllocSize(Word08Holder* target
     return target->word08;
 }
 
-// @f4 0x140797750
+// @f4 0x140797750  bspathfinding/bspathingstreamhelper.h:239
 // The visitor whose virtual slots are called for each field.  src: reasoned name
 struct Visitor;
 
@@ -891,7 +891,7 @@ bool Visitor_VisitEntries(Visitor* visitor, Container* container)
     return true;
 }
 
-// @f4 0x140797810
+// @f4 0x140797810  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -910,7 +910,7 @@ void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllo
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140797880
+// @f4 0x140797880  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write {
 // An element of the source data: three consecutive floats.
 struct Vector3Data {
@@ -953,7 +953,7 @@ bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathi
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write
 
-// @f4 0x142a664b0
+// @f4 0x142a664b0  shared/pathfinding/searches/PathingRequestLOS.cpp:19
 namespace ns_init_autoRegisterPathingRequestLOS {
 extern int icrc_PathingRequestLOS;
 extern unsigned char autoRegisterPathingRequestLOS[];

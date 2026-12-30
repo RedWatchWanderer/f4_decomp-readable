@@ -63,7 +63,7 @@ public:
 template class CSArrayCopy<unsigned int>;
 }   // namespace ns_CSArray_unsigned_int_ctor
 
-// @f4 0x142935f70
+// @f4 0x142935f70  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_ConstructDefaultItems {
 void BSFixedString_ctor(void* name);
 void BSTArrayHeapAllocator_ctor(void* allocator);
@@ -125,7 +125,7 @@ void FffTriDiffMorphArray::ConstructDefaultItems(unsigned int aiStartIndex, unsi
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x142936120
+// @f4 0x142936120  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve {
 // src: PC_PDB_2019 0x142936120
 // bool BSTArray<ShortVert,BSScrapArrayAllocator>::InitialReserve(unsigned int aiReserveSize)
@@ -160,7 +160,7 @@ public:
 template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 }   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x142936350
+// @f4 0x142936350  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize {
 // BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);
@@ -259,7 +259,7 @@ bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
 template bool BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142936480
+// @f4 0x142936480  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize {
 // BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);

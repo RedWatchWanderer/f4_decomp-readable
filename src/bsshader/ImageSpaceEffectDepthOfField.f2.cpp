@@ -12,7 +12,7 @@
 #include "types/ImageSpaceManager.h"
 #include "types/ImageSpaceEffectDepthOfField.h"
 
-// @f4 0x1428d0e10
+// @f4 0x1428d0e10  bsshader/ImageSpaceEffectDepthOfField.cpp:283
 class NiTexture;
 namespace BSGraphics { class Texture; }
 extern bool bScreenSpaceBokeh_uValue_str;
@@ -35,7 +35,7 @@ bool ImageSpaceEffectDepthOfField::IsActive() const {
     return (positive || underwaterPositive) && bDoDepthOfField_uValue_str && !inRange;
 }
 
-// @f4 0x1428d0e90
+// @f4 0x1428d0e90  bsshader/ImageSpaceEffectDepthOfField.cpp:298
 namespace ns_ImageSpaceEffectDepthOfField_DoDepth {
 // Only the one field this function reads is known.
 struct TimedState {

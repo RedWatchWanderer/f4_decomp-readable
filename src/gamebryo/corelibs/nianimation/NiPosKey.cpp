@@ -6,7 +6,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiPosKey.h"
 
-// @f4 0x141c2e480
+// @f4 0x141c2e480  gamebryo/corelibs/nianimation/NiPosKey.cpp:21
 
 typedef void (*Handler_141c2e480)();
 
@@ -60,7 +60,7 @@ int NiPosKey::RegisterLoader()
 }
 
 
-// @f4 0x141c2e550
+// @f4 0x141c2e550  gamebryo/corelibs/nianimation/NiPosKey.cpp:31
 namespace ns_NiPosKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_curves[];
 extern char NiPosKey_ComputeMaxCurvature_address[];
@@ -88,7 +88,7 @@ void NiPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eTy
 }
 }   // namespace ns_NiPosKey_RegisterSupportedFunctions
 
-// @f4 0x141c2e5e0
+// @f4 0x141c2e5e0  gamebryo/corelibs/nianimation/NiPosKey.cpp:202
 namespace ns_NiPosKey_CreateFromStream {
 // Reports that no special handling is requested.
 int NiPosKey_CreateFromStream()
@@ -97,7 +97,7 @@ int NiPosKey_CreateFromStream()
 }
 }   // namespace ns_NiPosKey_CreateFromStream
 
-// @f4 0x141c2e5f0
+// @f4 0x141c2e5f0  gamebryo/corelibs/nianimation/NiPosKey.cpp:209
 struct Object;
 
 struct Member4_Object
@@ -120,14 +120,14 @@ void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiPoint3_LoadBinary(&apThis->k4, auiArg1);
 }
 
-// @f4 0x141c2e630
+// @f4 0x141c2e630  gamebryo/corelibs/nianimation/NiPosKey.cpp:217
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_SaveToStream()
 {
 }
 
-// @f4 0x141c2e640
+// @f4 0x141c2e640  gamebryo/corelibs/nianimation/NiPosKey.cpp:225
 struct Arg1;
 
 struct Member4_Arg1
@@ -150,7 +150,7 @@ void NiPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiPoint3_SaveBinary(&apArg1->k4, auiArg0);
 }
 
-// @f4 0x141c2ebf0
+// @f4 0x141c2ebf0  gamebryo/corelibs/nianimation/NiPosKey.cpp:108
 namespace ns_NiPosKey_GenInterpDefault {
 struct Vec3_141c2ebf0
 {
@@ -200,7 +200,7 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, cons
 }
 }   // namespace ns_NiPosKey_GenInterpDefault
 
-// @f4 0x141c2ecd0
+// @f4 0x141c2ecd0  gamebryo/corelibs/nianimation/NiPosKey.cpp:21
 namespace ns_NiPosKeyautoloader_ctor {
 struct NiPosKeyautoloader;
 extern int NiPosKeyautoloaderresult;
@@ -213,42 +213,42 @@ void* NiPosKeyautoloader_ctor(NiPosKeyautoloader* apArg1)
 }
 }   // namespace ns_NiPosKeyautoloader_ctor
 
-// @f4 0x141c2ecf0
+// @f4 0x141c2ecf0  gamebryo/corelibs/nianimation/NiPosKey.inl:75
 // Same code as 0x14104dbb0 (matched). Original name unknown.
 float NiPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
-// @f4 0x141c2ed00
+// @f4 0x141c2ed00  gamebryo/corelibs/nianimation/NiPosKey.inl:82
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_Copy()
 {
 }
 
-// @f4 0x141c2ed10
+// @f4 0x141c2ed10  gamebryo/corelibs/nianimation/NiPosKey.inl:88
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiPosKey_CreateArray()
 {
     return 0;
 }
 
-// @f4 0x141c2ed20
+// @f4 0x141c2ed20  gamebryo/corelibs/nianimation/NiPosKey.inl:95
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_DeleteArray()
 {
 }
 
-// @f4 0x141c2ed30
+// @f4 0x141c2ed30  gamebryo/corelibs/nianimation/NiPosKey.inl:69
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiPosKey_FillDerivedVals()
 {
 }
 
-// @f4 0x141c2ed70
+// @f4 0x141c2ed70  gamebryo/corelibs/nianimation/NiPosKey.inl:45
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -260,7 +260,7 @@ void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c2eda0
+// @f4 0x141c2eda0  gamebryo/corelibs/nianimation/NiPosKey.inl:53
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -272,7 +272,7 @@ void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKe
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c2edd0
+// @f4 0x141c2edd0  gamebryo/corelibs/nianimation/NiPosKey.inl:61
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -284,7 +284,7 @@ void NiPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*startKe
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142af1340
+// @f4 0x142af1340  gamebryo/corelibs/nianimation/NiPosKey.cpp:25
 extern int32_t NiPosKey_ms_iSampleSize;
 extern float real_3f800000;
 extern float NiPosKey_ms_fSampleDelta;
@@ -295,7 +295,7 @@ void init_NiPosKey_ms_fSampleDelta()
     NiPosKey_ms_fSampleDelta = real_3f800000 / static_cast<float>(NiPosKey_ms_iSampleSize);
 }
 
-// @f4 0x142af1360
+// @f4 0x142af1360  gamebryo/corelibs/nianimation/NiPosKey.cpp:26
 namespace ns_init_NiPosKey_ms_kDefault {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -312,7 +312,7 @@ void init_NiPosKey_ms_kDefault()
 }
 }   // namespace ns_init_NiPosKey_ms_kDefault
 
-// @f4 0x142af13a0
+// @f4 0x142af13a0  gamebryo/corelibs/nianimation/NiPosKey.cpp:21
 namespace ns_init_theNiPosKeyautoloader {
 extern uint32_t NiPosKeyautoloaderresult;
 uint32_t NiPosKey_RegisterLoader();

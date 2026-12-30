@@ -8,7 +8,7 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BGSTerrainNode.h"
 
-// @f4 0x1407c6070
+// @f4 0x1407c6070  shared/distantterrain/BGSTerrainNode.cpp:904
 
 namespace BGSBtrDB { struct DBTraits; }
 namespace BGSBtoDB { struct DBTraits; }

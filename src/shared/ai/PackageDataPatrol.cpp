@@ -10,7 +10,7 @@
 #include "shared/TESPackageData.h"
 #include "types/PackageEventAction.h"
 
-// @f4 0x1407238d0
+// @f4 0x1407238d0  shared/ai/PackageDataPatrol.cpp:35
 namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol {
 // src: RTTI
 struct TESPatrolPackageData { virtual ~TESPatrolPackageData(); unsigned char m8; unsigned char m9; TESPatrolPackageData(); };
@@ -18,7 +18,7 @@ struct TESPatrolPackageData { virtual ~TESPatrolPackageData(); unsigned char m8;
 TESPatrolPackageData::TESPatrolPackageData() : m8(1), m9(0) {}
 }   // namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol
 
-// @f4 0x1407238f0
+// @f4 0x1407238f0  shared/ai/PackageDataPatrol.cpp:43
 extern unsigned char TESPatrolPackageData_vftable[];
 
 uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t self, uint64_t aPatrolData)
@@ -29,7 +29,7 @@ uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t self, uint64_t aPat
     return self;
 }
 
-// @f4 0x140723910
+// @f4 0x140723910  shared/ai/PackageDataPatrol.cpp:51
 namespace ns_TESPatrolPackageData_dtor {
 // src: RTTI
 class TESPackageData
@@ -48,7 +48,7 @@ void TESPackageData::TESPatrolPackageData_dtor()
 }
 }   // namespace ns_TESPatrolPackageData_dtor
 
-// @f4 0x140723930
+// @f4 0x140723930  shared/ai/PackageDataPatrol.cpp:56
 namespace ns_TESPatrolPackageData_Copy {
 // Copies the patrol data's two flags from another package data, when that is patrol data too.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -78,7 +78,7 @@ void TESPatrolPackageData::Copy(TESPackageData* apCopy, TESForm* owner)
 }
 }   // namespace ns_TESPatrolPackageData_Copy
 
-// @f4 0x140723980
+// @f4 0x140723980  shared/ai/PackageDataPatrol.cpp:67
 namespace ns_TESPatrolPackageData_Compare {
 // src: PC_PDB_2019 0x140723980
 
@@ -101,7 +101,7 @@ bool TESPatrolPackageData::Compare(TESPackageData* apCompare) {
 }
 }   // namespace ns_TESPatrolPackageData_Compare
 
-// @f4 0x1407239e0
+// @f4 0x1407239e0  shared/ai/PackageDataPatrol.cpp:83
 // src: RTTI .?AVTESPatrolPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESPatrolPackageData {
@@ -114,7 +114,7 @@ void TESPatrolPackageData::InitItem()
 {
 }
 
-// @f4 0x1407239f0
+// @f4 0x1407239f0  shared/ai/PackageDataPatrol.cpp:128
 // A growable byte buffer.
 struct ByteBuffer {
     uint64_t unk00;
@@ -146,7 +146,7 @@ void TESPatrolPackageData_SaveGame(const BytePair* pair, ByteBuffer* buffer) {
     WriteByte(buffer, pair->second);
 }
 
-// @f4 0x140723a70
+// @f4 0x140723a70  shared/ai/PackageDataPatrol.cpp:136
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* ptr, uint32_t size, uint32_t count);
 
 extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
@@ -155,7 +155,7 @@ extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
     BGSLoadGameBuffer_LoadDataEndian(arg, reinterpret_cast<uint8_t*>(self) + 9, 1, 1);
 }
 
-// @f4 0x140723ac0
+// @f4 0x140723ac0  shared/ai/PackageDataPatrol.cpp:146
 namespace ns_PatrolRefData_ctor_PackageDataPatrol {
 // src: reasoned name
 struct PackageEventAction {
@@ -182,7 +182,7 @@ PatrolRefData* PatrolRefData::PatrolRefData_ctor_PackageDataPatrol()
 }
 }   // namespace ns_PatrolRefData_ctor_PackageDataPatrol
 
-// @f4 0x140723af0
+// @f4 0x140723af0  shared/ai/PackageDataPatrol.cpp:151
 namespace ns_PatrolRefData_dtor {
 struct PatrolRefData;
 
@@ -200,7 +200,7 @@ void PatrolRefData_dtor(PatrolRefData* apArg1)
 }
 }   // namespace ns_PatrolRefData_dtor
 
-// @f4 0x140723b00
+// @f4 0x140723b00  shared/ai/PackageDataPatrol.cpp:157
 struct Inner
 {
     void PackageEventAction_ctor() throw();
@@ -221,7 +221,7 @@ Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* source) thr
     return self;
 }
 
-// @f4 0x140723b30
+// @f4 0x140723b30  shared/ai/PackageDataPatrol.cpp:169
 namespace ns_PatrolRefData_Copy {
 struct Arg1;
 struct PatrolRefData;
@@ -251,7 +251,7 @@ void PatrolRefData::Copy(Arg1* apCopy)
 }
 }   // namespace ns_PatrolRefData_Copy
 
-// @f4 0x140723ba0
+// @f4 0x140723ba0  shared/ai/PackageDataPatrol.cpp:162
 namespace ns_PatrolRefData_InitItem {
 struct PatrolRefData;
 
@@ -272,7 +272,7 @@ void PatrolRefData::InitItem()
 }
 }   // namespace ns_PatrolRefData_InitItem
 
-// @f4 0x140723bc0
+// @f4 0x140723bc0  shared/ai/PackageDataPatrol.cpp:189
 struct PatrolRefData;
 
 struct PatrolRefData

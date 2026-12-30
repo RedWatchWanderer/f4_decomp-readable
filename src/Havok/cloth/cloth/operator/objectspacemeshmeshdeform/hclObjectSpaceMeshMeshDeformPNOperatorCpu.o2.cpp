@@ -8,7 +8,7 @@
 #include "types/hclBuffer.h"
 #include "types/hclBufferUsage.h"
 
-// @f4 0x141eb87c0
+// @f4 0x141eb87c0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:15
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -48,7 +48,7 @@ LocalOp::LocalOp() : Mid(0x1f) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PN)");
 }
 
-// @f4 0x141eb8830
+// @f4 0x141eb8830  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:20
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_dtor {
 struct Operator;
 
@@ -104,7 +104,7 @@ void hclObjectSpaceMeshMeshDeformPNOperator_dtor(hclObjectSpaceMeshMeshDeformPNO
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_dtor
 
-// @f4 0x141eb88f0
+// @f4 0x141eb88f0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:25
 class hclObjectSpaceMeshMeshDeformPNOperator;
 
 unsigned int hclObjectSpaceMeshMeshDeformPNOperator_spuElfsSupported(const hclObjectSpaceMeshMeshDeformPNOperator*)
@@ -112,7 +112,7 @@ unsigned int hclObjectSpaceMeshMeshDeformPNOperator_spuElfsSupported(const hclOb
     return 1u;
 }
 
-// @f4 0x141eb8900
+// @f4 0x141eb8900  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:30
 void hclObjectSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclObjectSpaceMeshMeshDeformPNOperator_spuSupported(void* apArg1, void* apArg2)
@@ -121,7 +121,7 @@ void* hclObjectSpaceMeshMeshDeformPNOperator_spuSupported(void* apArg1, void* ap
     return apArg2;
 }
 
-// @f4 0x141eb8920
+// @f4 0x141eb8920  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:91
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_getBufferUsage {
 void hclBufferUsageTracker_flagTrianglesRead(void* context, uint32_t buffer);
 void hclBufferUsageTracker_flagAllVerticesRead(void* context, uint32_t buffer, uint32_t flags);
@@ -150,7 +150,7 @@ void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* tracker)
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_getBufferUsage
 
-// @f4 0x141eb8990
+// @f4 0x141eb8990  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNOperatorCpu.cpp:45
 namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
 extern "C" const char str_Et[];

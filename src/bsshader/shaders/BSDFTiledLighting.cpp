@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x14286dbd0
+// @f4 0x14286dbd0  bsshader/shaders/BSDFTiledLighting.cpp:47
 struct Vec3
 {
 	Vec3& operator=(const Vec3& other)
@@ -47,7 +47,7 @@ void BSDFTiledLighting_AddLight(unsigned int uiType, const Vec3* aPosition, floa
 	++count;
 }
 
-// @f4 0x14286dea0
+// @f4 0x14286dea0  bsshader/shaders/BSDFTiledLighting.cpp:180
 extern void* BSDFTiledLighting_pDFTLCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -56,7 +56,7 @@ void BSDFTiledLighting_ReloadShaders()
     BSComputeShader_FreeComputeShaders(BSDFTiledLighting_pDFTLCS);
 }
 
-// @f4 0x14286dec0
+// @f4 0x14286dec0  bsshader/shaders/BSDFTiledLighting.cpp:187
 extern void* BSDFTiledLighting_pDFTLCS;
 extern void* BSDFTiledLighting_pSBLightData;
 extern void* BSDFTiledLighting_pSBLightData_1;

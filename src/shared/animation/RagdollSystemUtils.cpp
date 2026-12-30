@@ -11,7 +11,7 @@
 #include "shared/RegistryKey.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140821070
+// @f4 0x140821070  shared/animation/RagdollSystemUtils.cpp:17
 // src: reasoned name. An object tested through virtual slot 1.
 class SlotOneTested {
 public:
@@ -34,7 +34,7 @@ uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* 
     return visitor->found == false;
 }
 
-// @f4 0x1408210c0
+// @f4 0x1408210c0  shared/animation/RagdollSystemUtils.cpp:26
 struct Object
 {
     virtual void v00();
@@ -59,7 +59,7 @@ int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Obje
     return 1;
 }
 
-// @f4 0x140821110
+// @f4 0x140821110  shared/animation/RagdollSystemUtils.cpp:35
 // src: reasoned name. An object tested through virtual slot 3.
 class SlotThreeTested {
 public:
@@ -84,7 +84,7 @@ uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisi
     return 1;
 }
 
-// @f4 0x140821160
+// @f4 0x140821160  shared/animation/RagdollSystemUtils.cpp:44
 namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 5).
 class BSIRagdollDriver {
@@ -115,7 +115,7 @@ uint32_t RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call(VisitFunctor* f
 }
 }   // namespace ns_RagdollSystemUtils_SetPhysicsWorldFunctor_operator_call
 
-// @f4 0x140821190
+// @f4 0x140821190  shared/animation/RagdollSystemUtils.cpp:56
 // src: reasoned name. An item whose virtual slot 6 is run by the visitor.
 class FlaggedVisitItem {
 public:
@@ -144,7 +144,7 @@ uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor*
     return 1;
 }
 
-// @f4 0x1408211c0
+// @f4 0x1408211c0  shared/animation/RagdollSystemUtils.cpp:68
 namespace ns_RagdollSystemUtils_InitRagdollFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 7.
 class BSIRagdollDriver {
@@ -176,7 +176,7 @@ uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(VisitAnyFunctor* fu
 }
 }   // namespace ns_RagdollSystemUtils_InitRagdollFunctor_operator_call
 
-// @f4 0x1408211f0
+// @f4 0x1408211f0  shared/animation/RagdollSystemUtils.cpp:80
 namespace ns_RagdollSystemUtils_UpdateRagdollConstraints_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 8.
 class BSIRagdollDriver {
@@ -209,7 +209,7 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(VisitAnyFunct
 }
 }   // namespace ns_RagdollSystemUtils_UpdateRagdollConstraints_operator_call
 
-// @f4 0x140821220
+// @f4 0x140821220  shared/animation/RagdollSystemUtils.cpp:104
 // src: reasoned name. An object whose virtual at slot 0xc (+0x60) takes a mode byte.
 class ModeTarget {
 public:
@@ -247,7 +247,7 @@ uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operato
     return 1;
 }
 
-// @f4 0x140821250
+// @f4 0x140821250  shared/animation/RagdollSystemUtils.cpp:92
 namespace ns_RagdollSystemUtils_ChangeMotionOnAttachments_operator_call {
 // src: reasoned name. The items visited (virtual slot 9).
 class BSIRagdollDriver {
@@ -282,7 +282,7 @@ uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(VisitFunctor
 }
 }   // namespace ns_RagdollSystemUtils_ChangeMotionOnAttachments_operator_call
 
-// @f4 0x140821280
+// @f4 0x140821280  shared/animation/RagdollSystemUtils.cpp:152
 namespace ns_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 10.
 class BSIRagdollDriver {
@@ -317,7 +317,7 @@ uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(Visi
 }
 }   // namespace ns_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call
 
-// @f4 0x1408212b0
+// @f4 0x1408212b0  shared/animation/RagdollSystemUtils.cpp:164
 namespace ns_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 11.
 class BSIRagdollDriver {
@@ -353,7 +353,7 @@ uint32_t RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(Vi
 }
 }   // namespace ns_RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call
 
-// @f4 0x1408212e0
+// @f4 0x1408212e0  shared/animation/RagdollSystemUtils.cpp:116
 namespace ns_RagdollSystemUtils_EaseInRagdollConstraints_operator_call {
 // src: reasoned name. The items visited (virtual slot 13).
 class BSIRagdollDriver {
@@ -392,7 +392,7 @@ uint32_t RagdollSystemUtils_EaseInRagdollConstraints_operator_call(VisitFunctor*
 }
 }   // namespace ns_RagdollSystemUtils_EaseInRagdollConstraints_operator_call
 
-// @f4 0x140821310
+// @f4 0x140821310  shared/animation/RagdollSystemUtils.cpp:128
 namespace ns_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 14).
 class BSIRagdollDriver {
@@ -432,7 +432,7 @@ uint32_t RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_ca
 }
 }   // namespace ns_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call
 
-// @f4 0x140821340
+// @f4 0x140821340  shared/animation/RagdollSystemUtils.cpp:140
 namespace ns_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call {
 // src: reasoned name. The objects the functor visits; it calls their virtual slot 15.
 class BSIRagdollDriver {
@@ -472,7 +472,7 @@ uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(Vi
 }
 }   // namespace ns_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call
 
-// @f4 0x140821370
+// @f4 0x140821370  shared/animation/RagdollSystemUtils.cpp:176
 namespace ns_RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call {
 // src: reasoned name. The items visited (virtual slot 16).
 class BSIRagdollDriver {
@@ -514,7 +514,7 @@ uint32_t RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(VisitFunctor
 }
 }   // namespace ns_RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call
 
-// @f4 0x1408213b0
+// @f4 0x1408213b0  shared/animation/RagdollSystemUtils.cpp:188
 class QueryVisitor;
 
 // src: reasoned name. An object asked through its virtual at slot 0x11 (+0x88) to fill in the visitor's result.
@@ -562,7 +562,7 @@ bool QueryVisitor::RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_cal
     return result == 0;
 }
 
-// @f4 0x1408213f0
+// @f4 0x1408213f0  shared/animation/RagdollSystemUtils.cpp:200
 class OfferedValue;
 
 // src: reasoned name. An object whose virtual at slot 0x12 (+0x90) is offered the visitor's value.
@@ -608,7 +608,7 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
     return 1;
 }
 
-// @f4 0x140821430
+// @f4 0x140821430  shared/animation/RagdollSystemUtils.cpp:214
 namespace ns_RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call {
 // src: reasoned name. The items visited (virtual slot 21).
 class BSIRagdollDriver {
@@ -655,7 +655,7 @@ uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunct
 }
 }   // namespace ns_RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call
 
-// @f4 0x140821480
+// @f4 0x140821480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RagdollSystemUtils_lambda_c8dd2d1f_operator_call {
 class RegistryItem;
 
@@ -675,7 +675,7 @@ bool RagdollSystemUtils_lambda_c8dd2d1f_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_RagdollSystemUtils_lambda_c8dd2d1f_operator_call
 
-// @f4 0x140821510
+// @f4 0x140821510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RagdollSystemUtils_lambda_17628846_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -702,7 +702,7 @@ bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_RagdollSystemUtils_lambda_17628846_operator_call
 
-// @f4 0x140821560
+// @f4 0x140821560  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -720,7 +720,7 @@ bool RagdollSystemUtils_lambda_17628846_helper_func_cdecl(ManagedObject* const& 
     return true;
 }
 
-// @f4 0x142a6ca80
+// @f4 0x142a6ca80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils;
 void* atexit_atonexit(void*);
@@ -730,7 +730,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils
 
-// @f4 0x142a6ca90
+// @f4 0x142a6ca90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_RagdollSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -22,7 +22,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
 
-// @f4 0x141f97170
+// @f4 0x141f97170  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:94
 namespace ns_hknpVehicleInstance_dtor {
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -158,7 +158,7 @@ hknpVehicleInstance::~hknpVehicleInstance() {
 }
 }   // namespace ns_hknpVehicleInstance_dtor
 
-// @f4 0x141f97980
+// @f4 0x141f97980  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1028
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleInstance_applyAction {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1125,7 +1125,7 @@ hknpAction::Result hknpVehicleInstance::applyAction(hknpWorld* world, float delt
 }   // namespace ns_hknpVehicleInstance_applyAction
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f97da0
+// @f4 0x141f97da0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1013
 namespace ns_hknpVehicleInstance_stepVehicleUsingWheelCollideOutput {
 struct hknpVehicleData
 {
@@ -1242,7 +1242,7 @@ void hknpVehicleInstance::stepVehicleUsingWheelCollideOutput(
 }
 }   // namespace ns_hknpVehicleInstance_stepVehicleUsingWheelCollideOutput
 
-// @f4 0x141f98580
+// @f4 0x141f98580  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:755
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_updateComponents {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1340,7 +1340,7 @@ void hknpVehicleInstance::updateComponents(float deltaTime, const Collision* cdI
 }   // namespace ns_hknpVehicleInstance_updateComponents
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f98d90
+// @f4 0x141f98d90  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:279
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpVehicleInstance_updateSteering {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape

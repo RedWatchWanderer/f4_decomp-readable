@@ -4,7 +4,7 @@
 #include <float.h>
 #include "types/NiBox.h"
 
-// @f4 0x141bfd8f0
+// @f4 0x141bfd8f0  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:215
 struct Vec3
 {
     float x, y, z;
@@ -44,7 +44,7 @@ void Shape::CaseNoZeros(const Vec3* rkPnt, const Vec3* rkDir, void* fLParam, voi
     }
 }
 
-// @f4 0x141bfdd70
+// @f4 0x141bfdd70  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:361
 
 // Clamps a point given in box coordinates to the box, adding the squared distance it moved to rfSqrDistance.
 // src: PC_PDB_2019 0x141bfdd70

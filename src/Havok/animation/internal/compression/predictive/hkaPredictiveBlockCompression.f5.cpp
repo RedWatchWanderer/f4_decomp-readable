@@ -1,7 +1,7 @@
 // Functions of Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142015bf0
+// @f4 0x142015bf0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:191
 // Havok Animation, hkaPredictiveBlockCompression scalar encoder (same unit as encodeBlock 0x142015770 and writeBits
 // 0x142015ad0). The target and its fit test have no PDB names: both are written under their FUN_ addresses.
 namespace hkaPredictiveBlockCompression {

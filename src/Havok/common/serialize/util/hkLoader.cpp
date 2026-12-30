@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1417487e0
+// @f4 0x1417487e0  Havok/common/serialize/util/hkLoader.cpp:35
 namespace ns_hkLoader_load_char {
 struct hkBuiltinTypeRegistry
 {
@@ -40,7 +40,7 @@ void hkLoader_load_char(hkLoader* self, void* filename)
 }
 }   // namespace ns_hkLoader_load_char
 
-// @f4 0x141748820
+// @f4 0x141748820  Havok/common/serialize/util/hkLoader.cpp:40
 namespace ns_hkLoader_load_hkStreamReader {
 class hkStreamReader;
 struct hkBuiltinTypeRegistry
@@ -74,7 +74,7 @@ void hkLoader_load_hkStreamReader(hkLoader* handler, hkStreamReader* streamIn)
 }
 }   // namespace ns_hkLoader_load_hkStreamReader
 
-// @f4 0x141748860
+// @f4 0x141748860  Havok/common/serialize/util/hkLoader.cpp:45
 namespace ns_hkLoader_load_char_hkTypeInfoRegistry {
 class hkTypeInfoRegistry;
 struct hkLoader;
@@ -97,7 +97,7 @@ void hkLoader_load_char_hkTypeInfoRegistry(hkLoader* apArg1, void* filename, hkT
 }
 }   // namespace ns_hkLoader_load_char_hkTypeInfoRegistry
 
-// @f4 0x141748880
+// @f4 0x141748880  Havok/common/serialize/util/hkLoader.cpp:50
 namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry {
 class hkStreamReader;
 class hkTypeInfoRegistry;
@@ -120,7 +120,7 @@ void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(hkLoader* apArg1, hkStreamR
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry
 
-// @f4 0x1417488a0
+// @f4 0x1417488a0  Havok/common/serialize/util/hkLoader.cpp:55
 namespace ns_hkLoader_load_char_hkClass {
 struct GlobalObject;
 
@@ -157,7 +157,7 @@ void* hkLoader_load_char_hkClass(hkLoader* target, void* filename, void* expecte
 }
 }   // namespace ns_hkLoader_load_char_hkClass
 
-// @f4 0x1417488f0
+// @f4 0x1417488f0  Havok/common/serialize/util/hkLoader.cpp:62
 namespace ns_hkLoader_load_hkStreamReader_hkClass {
 class hkStreamReader;
 struct ServiceVtbl
@@ -191,7 +191,7 @@ void* hkLoader_load_hkStreamReader_hkClass(hkLoader* caller, hkStreamReader* rea
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkClass
 
-// @f4 0x141748940
+// @f4 0x141748940  Havok/common/serialize/util/hkLoader.cpp:69
 namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry {
 class hkTypeInfoRegistry;
 struct Object;
@@ -242,7 +242,7 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* file
 }
 }   // namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry
 
-// @f4 0x141748ad0
+// @f4 0x141748ad0  Havok/common/serialize/util/hkSerializeUtil.h:37
 struct ErrorDetails;
 
 struct ErrorDetails
@@ -261,7 +261,7 @@ void* hkSerializeUtil_ErrorDetails_ctor(ErrorDetails* apArg1)
     return apArg1;
 }
 
-// @f4 0x141748b20
+// @f4 0x141748b20  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -289,7 +289,7 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
     return slot;
 }
 
-// @f4 0x141748b70
+// @f4 0x141748b70  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkResource_setSize {
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
@@ -319,7 +319,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkResource_setSize
 
-// @f4 0x141748be0
+// @f4 0x141748be0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

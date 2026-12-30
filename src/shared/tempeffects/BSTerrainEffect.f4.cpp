@@ -32,7 +32,7 @@
 #include "types/BSTempEffect.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x14073acb0
+// @f4 0x14073acb0  shared/tempeffects/BSTerrainEffect.cpp:188
 namespace ns_BSTerrainEffect_ctor {
 void BSTArrayHeapAllocator_ctor(void* apAllocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(void* apBase);        // BSTArrayBase::BSTArrayBase
@@ -275,7 +275,7 @@ BSTerrainEffect::BSTerrainEffect()
 }
 }   // namespace ns_BSTerrainEffect_ctor
 
-// @f4 0x14073adb0
+// @f4 0x14073adb0  shared/tempeffects/BSTerrainEffect.cpp:194
 namespace ns_BSTerrainEffect_dtor {
 // BSTerrainEffect destructor: stops listening for player position events, queues its model for Havok removal and
 // detach, and tears down its members.
@@ -566,7 +566,7 @@ BSTerrainEffect::~BSTerrainEffect()
 }
 }   // namespace ns_BSTerrainEffect_dtor
 
-// @f4 0x14073b180
+// @f4 0x14073b180  shared/tempeffects/BSTerrainEffect.cpp:491
 namespace ns_BSTerrainEffect_SetFollowNode {
 
 template <int IndexBits, int AgeBits>
@@ -733,7 +733,7 @@ void BSTerrainEffect::SetFollowNode(NiAVObject* apFollowNode)
 }
 }   // namespace ns_BSTerrainEffect_SetFollowNode
 
-// @f4 0x14073b490
+// @f4 0x14073b490  shared/tempeffects/BSTerrainEffect.cpp:440
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1041,7 +1041,7 @@ void BSTerrainEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14073b670
+// @f4 0x14073b670  shared/tempeffects/BSTerrainEffect.cpp:455
 namespace ns_BSTerrainEffect_LoadGame {
 // src: PC_PDB_2019 0x14073b670
 class BGSLoadGameBuffer{public:void LoadDataEndian(void*,unsigned,unsigned);void LoadFormID(unsigned*);void LoadStringA(char*);};void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer*,unsigned*);
@@ -1054,7 +1054,7 @@ class BSTerrainEffect:public BSTempEffect{public:void*eventSink;struct Quaternio
 void BSTerrainEffect::LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){BSTempEffect::LoadGame(apLoadGameBuffer);apLoadGameBuffer->LoadDataEndian(&Orientation,16,4);apLoadGameBuffer->LoadDataEndian(&Position,12,4);apLoadGameBuffer->LoadDataEndian(&ModelID,12,1);char followNodeName[260];apLoadGameBuffer->LoadStringA(followNodeName);BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer,&hTarget);unsigned id=0;apLoadGameBuffer->LoadFormID(&id);TESObjectCELL*cell=dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(id));apLoadGameBuffer->LoadDataEndian(&uiPhysGroup,4,4);pCell=cell;if(InitializeModel(false)){BeginEffect();NiNode*model=spModel.p;spFollowNode.Assign(BSUtilities_GetObjectByName(model,BSFixedString(followNodeName),true,true));SetFollowNode(spFollowNode.p);}}
 }   // namespace ns_BSTerrainEffect_LoadGame
 
-// @f4 0x14073bb00
+// @f4 0x14073bb00  shared/tempeffects/BSTerrainEffect.cpp:354
 namespace ns_BSTerrainEffect_InitializeModel {
 class NiCloningProcess;
 class NiObject : public NiRefObject {

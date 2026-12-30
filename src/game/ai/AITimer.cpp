@@ -3,7 +3,7 @@
 #include <float.h>
 #include "shared/BGSSaveLoadBuffer.h"
 
-// @f4 0x140e8f060
+// @f4 0x140e8f060  game/ai/AITimer.cpp:21
 namespace ns_AITimer_SaveGame {
 // src: PC_PDB_2019 0x140e8f060 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, layouts, the save helpers' layering)
@@ -72,7 +72,7 @@ void AITimer::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_AITimer_SaveGame
 
-// @f4 0x140e8f110
+// @f4 0x140e8f110  game/ai/AITimer.cpp:34
 namespace ns_AITimer_LoadGame {
 class AITimer;
 class BGSLoadGameBuffer;
@@ -92,7 +92,7 @@ extern "C" void AITimer_LoadGame(void* self, void* apLoadGameBuffer)
 }
 }   // namespace ns_AITimer_LoadGame
 
-// @f4 0x140e8f200
+// @f4 0x140e8f200  game/ai/AITimer.cpp:57
 struct SaveStream;
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
 extern const float real_7f7fffff;

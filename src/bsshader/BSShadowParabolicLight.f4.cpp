@@ -15,7 +15,7 @@
 #include "types/BSCullingGroup.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x1428da760
+// @f4 0x1428da760  bsshader/BSShadowParabolicLight.cpp:29
 namespace ns_BSShadowParabolicLight_ctor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -222,7 +222,7 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
 }
 }   // namespace ns_BSShadowParabolicLight_ctor
 
-// @f4 0x1428db460
+// @f4 0x1428db460  bsshader/BSShadowParabolicLight.cpp:291
 namespace ns_BSShadowParabolicLight_Accumulate {
 // src: PC_PDB_2019 0x1428db460
 

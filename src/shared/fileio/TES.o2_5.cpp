@@ -10,7 +10,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x140105270
+// @f4 0x140105270  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_TESObjectCELL_ctor_uint {
@@ -49,7 +49,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESObjectCELL_ctor_uint(ArrayS
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1401052e0
+// @f4 0x1401052e0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor_uint {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
@@ -76,7 +76,7 @@ PointerScrapArray* BSScrapArray_NiPointer_TESObjectREFR_ctor_uint(PointerScrapAr
 }
 }   // namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor_uint
 
-// @f4 0x140105350
+// @f4 0x140105350  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -102,7 +102,7 @@ Cls* Cls::BSScrapArray_NiPointer_TESObjectREFR_ctor()
 }
 }   // namespace ns_BSScrapArray_NiPointer_TESObjectREFR_ctor
 
-// @f4 0x140105390
+// @f4 0x140105390  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -116,7 +116,7 @@ Obj* BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401053b0
+// @f4 0x1401053b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_LoadingStatusChanged {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -130,7 +130,7 @@ Obj* BSTArray_ctor_LoadingStatusChanged(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_LoadingStatusChanged
 
-// @f4 0x1401053d0
+// @f4 0x1401053d0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint {
 class TESObjectREFR;
 struct ScrapHeap;
@@ -175,7 +175,7 @@ ScrapReferenceArray* BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint(Scra
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x140105440
+// @f4 0x140105440  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -189,7 +189,7 @@ Obj* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140105460
+// @f4 0x140105460  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -203,7 +203,7 @@ Obj* BSTArray_TESObjectREFR_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140105480
+// @f4 0x140105480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_TESActorBase_unsigned_short_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -217,7 +217,7 @@ Obj* BSTArray_BSTTuple_TESActorBase_unsigned_short_BSTArrayHeapAllocator_ctor(Ob
 }
 }   // namespace ns_BSTArray_BSTTuple_TESActorBase_unsigned_short_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401054a0
+// @f4 0x1401054a0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor_uint {
@@ -256,7 +256,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_TESObjectREFR_BSScrapArr
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140105510
+// @f4 0x140105510  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -282,7 +282,7 @@ Cls* Cls::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_ctor
 
-// @f4 0x140105620
+// @f4 0x140105620  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_CellAttachDetachEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -342,7 +342,7 @@ EventSourceState* BSTEventSource_CellAttachDetachEvent_ctor(EventSourceState* so
 }   // namespace ns_BSTEventSource_CellAttachDetachEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140105690
+// @f4 0x140105690  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_LoadingStatusChanged_Event_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -402,7 +402,7 @@ EventSourceState* BSTEventSource_LoadingStatusChanged_Event_ctor(EventSourceStat
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140105ad0
+// @f4 0x140105ad0  bsmain/Setting.h:1010
 namespace ns_SettingT_INIPrefSettingCollection_ctor_float {
 struct Object;
 class Type;
@@ -442,7 +442,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_float(Object* apThis, unsigned __
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_float
 
-// @f4 0x140105b50
+// @f4 0x140105b50  bsmain/Setting.h:998
 extern "C" {
     extern void* SettingT_INISettingCollection_vftable[];
     extern __declspec(thread) uint32_t etMemContextS;
@@ -476,7 +476,7 @@ Setting::Setting(void* a2, uint32_t a3)
     etMemContextS = saved;
 }
 
-// @f4 0x140105bd0
+// @f4 0x140105bd0  bsmain/Setting.h:1004
 namespace ns_SettingT_INISettingCollection_ctor_uint {
 // SettingT<INISettingCollection>::SettingT<INISettingCollection>  // src: PDB 1.10.155
 
@@ -522,7 +522,7 @@ SettingT<TCollection>::SettingT(const char* apID, int aiValue)
 template class SettingT<INISettingCollection>;
 }   // namespace ns_SettingT_INISettingCollection_ctor_uint
 
-// @f4 0x140105c60
+// @f4 0x140105c60  shared/misc/GridCell.h:248
 struct AutoDisableQueuedCellAttachDetach;
 
 struct AutoDisableQueuedCellAttachDetach
@@ -539,7 +539,7 @@ AutoDisableQueuedCellAttachDetach* GridCellArray_AutoDisableQueuedCellAttachDeta
 	return apThis;
 }
 
-// @f4 0x140105ca0
+// @f4 0x140105ca0  bsresource/BSResourceEntryDB.h:432
 extern "C" {
     void BSFixedString_ctor(void* param);
 }
@@ -624,7 +624,7 @@ GatherQueuedRefFunctor* GatherQueuedRefFunctor_ctor(GatherQueuedRefFunctor* self
 }
 }   // namespace ns_GatherQueuedRefFunctor_ctor
 
-// @f4 0x140105f20
+// @f4 0x140105f20  bshavok/bhkWorld.h:706
 // Real name (PC_PDB_2019 0x140105f20):
 //   bhkPickData::bhkPickData(CFilter aiFilter, NiPoint3 const& arFrom, NiPoint3 const& arTo)
 // Stand-in class/struct layouts from PC_PDB_2019 / Havok 2014.1 (not yet in include/).

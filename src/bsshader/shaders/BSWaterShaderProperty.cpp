@@ -28,7 +28,7 @@
 #include "types/ShadowSceneNode.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x1428316e0
+// @f4 0x1428316e0  bsshader/shaders/BSWaterShaderProperty.cpp:195
 namespace ns_BSWaterShaderProperty_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -86,7 +86,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* arCloneData)
 }
 }   // namespace ns_BSWaterShaderProperty_CreateClone
 
-// @f4 0x142831770
+// @f4 0x142831770  bsshader/shaders/BSWaterShaderProperty.cpp:206
 namespace ns_BSWaterShaderProperty_CopyMembers {
 struct BSWaterShaderProperty {
     char pad00[0x70];
@@ -105,7 +105,7 @@ void BSWaterShaderProperty::CopyMembers(BSWaterShaderProperty* pDest)
 }
 }   // namespace ns_BSWaterShaderProperty_CopyMembers
 
-// @f4 0x1428317b0
+// @f4 0x1428317b0  bsshader/shaders/BSWaterShaderProperty.cpp:36
 namespace ns_BSWaterShaderProperty_LoadBinary {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -147,7 +147,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, Ni
 }
 }   // namespace ns_BSWaterShaderProperty_LoadBinary
 
-// @f4 0x142831870
+// @f4 0x142831870  bsshader/shaders/BSWaterShaderProperty.cpp:55
 namespace ns_BSWaterShaderProperty_LinkObject {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -180,7 +180,7 @@ void BSWaterShaderProperty_LinkObject(int64_t self)
 }
 }   // namespace ns_BSWaterShaderProperty_LinkObject
 
-// @f4 0x1428318f0
+// @f4 0x1428318f0  bsshader/shaders/BSWaterShaderProperty.cpp:76
 // src: PC_PDB_2019 0x1428318f0
 
 class BSWaterShaderProperty
@@ -197,7 +197,7 @@ bool BSWaterShaderProperty::RegisterStreamables(NiStream& kStream)
     return BSShaderProperty_RegisterStreamables(this, kStream);
 }
 
-// @f4 0x142831900
+// @f4 0x142831900  bsshader/shaders/BSWaterShaderProperty.cpp:85
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -234,7 +234,7 @@ void Record::BSWaterShaderProperty_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x142831950
+// @f4 0x142831950  bsshader/shaders/BSWaterShaderProperty.cpp:96
 namespace ns_BSWaterShaderProperty_IsEqual {
 class BSWaterShaderProperty;
 
@@ -244,7 +244,7 @@ bool BSWaterShaderProperty_IsEqual(const BSWaterShaderProperty*)
 }
 }   // namespace ns_BSWaterShaderProperty_IsEqual
 
-// @f4 0x142831960
+// @f4 0x142831960  bsshader/shaders/BSWaterShaderProperty.cpp:28
 namespace ns_BSWaterShaderProperty_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -289,7 +289,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_BSWaterShaderProperty_CreateObject
 
-// @f4 0x1428319f0
+// @f4 0x1428319f0  bsshader/shaders/BSWaterShaderProperty.cpp:101
 void NiObjectNET_PostLinkObject();
 
 void BSWaterShaderProperty_PostLinkObject(void)
@@ -298,7 +298,7 @@ void BSWaterShaderProperty_PostLinkObject(void)
     return;
 }
 
-// @f4 0x142831a80
+// @f4 0x142831a80  bsshader/shaders/BSWaterShaderProperty.cpp:122
 namespace ns_BSWaterShaderProperty_dtor {
 struct RenderPassArray {
     uint64_t unk00;
@@ -360,7 +360,7 @@ BSWaterShaderProperty::~BSWaterShaderProperty() throw()
 }
 }   // namespace ns_BSWaterShaderProperty_dtor
 
-// @f4 0x142831b00
+// @f4 0x142831b00  bsshader/shaders/BSWaterShaderProperty.cpp:130
 namespace ns_BSWaterShaderProperty_QShader {
 class BSWaterShaderProperty;
 
@@ -370,7 +370,7 @@ unsigned int BSWaterShaderProperty_QShader(const BSWaterShaderProperty*)
 }
 }   // namespace ns_BSWaterShaderProperty_QShader
 
-// @f4 0x142831b10
+// @f4 0x142831b10  bsshader/shaders/BSWaterShaderProperty.cpp:285
 namespace ns_BSWaterShaderProperty_GetRenderPasses {
 // BSWaterShaderProperty, virtual function slot 43 (src: RTTI owner).
 // Builds the water render pass list for one geometry and render mode.
@@ -582,7 +582,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 }
 }   // namespace ns_BSWaterShaderProperty_GetRenderPasses
 
-// @f4 0x142832030
+// @f4 0x142832030  bsshader/shaders/BSWaterShaderProperty.cpp:515
 namespace ns_BSWaterShaderProperty_GetRenderPasses_ShadowMapOrMask {
 // src: modding community (BSRenderPass: its pass-group byte at +0x4C)
 struct BloodSplatterRenderPass {
@@ -652,7 +652,7 @@ BloodSplatterPassList* GetDepthPasses(WaterShaderPropertyView* property, void* a
 }
 }   // namespace ns_BSWaterShaderProperty_GetRenderPasses_ShadowMapOrMask
 
-// @f4 0x1428320f0
+// @f4 0x1428320f0  bsshader/shaders/BSWaterShaderProperty.cpp:550
 namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap {
 extern char BSWaterShaderProperty_bEnabled;
 extern void* BSWaterShader_pInstance;
@@ -684,7 +684,7 @@ BSRenderPass** BSWaterShaderProperty_GetRenderPasses_LocalMap(BSWaterShaderPrope
 }
 }   // namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap
 
-// @f4 0x1428321d0
+// @f4 0x1428321d0  bsshader/shaders/BSWaterShaderProperty.cpp:220
 namespace ns_BSWaterShaderProperty_GetDebugRenderPasses {
 // src: PC_PDB_2019 0x1428321d0
 
@@ -807,7 +807,7 @@ BSShaderProperty::RenderPassArray* BSWaterShaderProperty::GetDebugRenderPasses(B
 }
 }   // namespace ns_BSWaterShaderProperty_GetDebugRenderPasses
 
-// @f4 0x142832300
+// @f4 0x142832300  bsshader/shaders/BSWaterShaderProperty.cpp:580
 namespace ns_BSWaterShaderProperty_ForEachTexture {
 struct TextureResource;
 
@@ -852,7 +852,7 @@ int BSWaterShaderProperty_ForEachTexture(BSWaterShaderProperty* property, ForEac
 }
 }   // namespace ns_BSWaterShaderProperty_ForEachTexture
 
-// @f4 0x142832370
+// @f4 0x142832370  bsshader/shaders/BSWaterShaderProperty.cpp:611
 namespace ns_BSWaterShaderProperty_GetSimpleRenderPassArray {
 // BSWaterShaderProperty helper: builds the single simple water pass when the simple-water
 // setting is on (tail callee of the slot 43 render pass builder).
@@ -905,7 +905,7 @@ RenderPassArray*BSWaterShaderProperty::GetSimpleRenderPassArray(BSGeometry* apGe
 }
 }   // namespace ns_BSWaterShaderProperty_GetSimpleRenderPassArray
 
-// @f4 0x142832440
+// @f4 0x142832440  bsshader/shaders/BSWaterShaderProperty.cpp:636
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -937,7 +937,7 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     }
 }
 
-// @f4 0x1428324c0
+// @f4 0x1428324c0  bsshader/shaders/BSWaterShaderProperty.cpp:654
 namespace ns_BSWaterShaderProperty_DoClearRenderPasses {
 struct BSWaterShaderProperty;
 
@@ -967,7 +967,7 @@ void BSWaterShaderProperty_DoClearRenderPasses(BSWaterShaderProperty* apThis)
 }
 }   // namespace ns_BSWaterShaderProperty_DoClearRenderPasses
 
-// @f4 0x1428324f0
+// @f4 0x1428324f0  bsshader/shaders/BSWaterShaderProperty.cpp:28
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSWaterShaderProperty_CreateObject();
 
@@ -1000,7 +1000,7 @@ void* BSWaterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSWaterShaderProperty_scalar_deleting_dtor
 
-// @f4 0x142832560
+// @f4 0x142832560  bsshader/shaders/BSWaterShaderProperty.h:149
 namespace ns_BSWaterShaderProperty_GetMaterialType {
 class BSWaterShaderProperty;
 
@@ -1010,7 +1010,7 @@ unsigned int BSWaterShaderProperty_GetMaterialType(const BSWaterShaderProperty*)
 }
 }   // namespace ns_BSWaterShaderProperty_GetMaterialType
 
-// @f4 0x142832570
+// @f4 0x142832570  bsshader/shaders/BSWaterShaderCommon.h:96
 // A level clamped to at most 7, shifted into bits 13-15.
 unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int a_level)
 {
@@ -1019,7 +1019,7 @@ unsigned int BSWaterShaderUniqueFeatures_GetNumSpecularLightsMask(unsigned int a
 	return a_level << 13;
 }
 
-// @f4 0x142832580
+// @f4 0x142832580  bsshader/shaders/BSWaterShaderProperty.h:39
 namespace ns_BSWaterShaderProperty_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSWaterShaderProperty_ms_RTTI;
@@ -1036,14 +1036,14 @@ const NiRTTI* BSWaterShaderProperty::GetRTTI() const
 }
 }   // namespace ns_BSWaterShaderProperty_GetRTTI
 
-// @f4 0x142832590
+// @f4 0x142832590  bsshader/shaders/BSWaterShaderCommon.h:87
 // src: reasoned - transforms the argument
 unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value)
 {
     return value << 13;
 }
 
-// @f4 0x1428325a0
+// @f4 0x1428325a0  bsshader/shaders/BSWaterShaderMaterial.h:66
 class NiTexture;
 struct BSWaterShaderMaterial {
     uint64_t unk00;
@@ -1062,7 +1062,7 @@ NiTexture* BSWaterShaderMaterial::QNormalTexture01() {
     return spNormalMap01;
 }
 
-// @f4 0x1428325b0
+// @f4 0x1428325b0  bsshader/shaders/BSWaterShaderProperty.h:131
 // src: reasoned name
 struct Member {
     char unknown000[1];
@@ -1088,7 +1088,7 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
     return part ? part->flag : false;
 }
 
-// @f4 0x1428325d0
+// @f4 0x1428325d0  bsshader/shaders/BSWaterShaderProperty.h:123
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
 class BSWaterShaderMaterial;
 class BSShaderMaterial;
@@ -1113,7 +1113,7 @@ void* BSWaterShaderProperty::QWaterShaderMaterial() {
 }
 }   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial
 
-// @f4 0x142b4bbe0
+// @f4 0x142b4bbe0  bsshader/shaders/BSWaterShaderProperty.cpp:21
 extern int NiColorA_WHITE;
 extern int NiColorA_WHITE_g;
 extern int NiColorA_WHITE_b;
@@ -1132,7 +1132,7 @@ int init_BSWaterShaderProperty_WaterColorMult()
     return NiColorA_WHITE_a;
 }
 
-// @f4 0x142b4bc20
+// @f4 0x142b4bc20  bsshader/shaders/BSWaterShaderProperty.cpp:23
 namespace ns_init_BSWaterShaderProperty_bForceLowDetailWater {
 
 
@@ -1156,7 +1156,7 @@ void InitINISetting_bForceLowDetailWater_Water()
 }
 }   // namespace ns_init_BSWaterShaderProperty_bForceLowDetailWater
 
-// @f4 0x142b4bc80
+// @f4 0x142b4bc80  bsshader/shaders/BSWaterShaderProperty.cpp:106
 namespace ns_init_BSWaterShaderProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

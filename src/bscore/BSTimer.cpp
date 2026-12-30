@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/BSTimer.h"
 
-// @f4 0x141b138d0
+// @f4 0x141b138d0  bscore/BSTimer.cpp:83
 extern float BSTimer_fGlobalTimeMultiplier;     // global time multiplier
 
 
@@ -40,7 +40,7 @@ void BSTimer::Update(unsigned int auiTime)
     }
 }
 
-// @f4 0x141b139a0
+// @f4 0x141b139a0  bscore/BSTimer.cpp:36
 namespace ns_BSTimer_SetGlobalTimeMultiplier {
 struct BSTimer
 {
@@ -82,7 +82,7 @@ void BSTimer::BSTimer_SetGlobalTimeMultiplier(float afMult, bool abNow)
 }
 }   // namespace ns_BSTimer_SetGlobalTimeMultiplier
 
-// @f4 0x141b13a20
+// @f4 0x141b13a20  bscore/BSTimer.cpp:64
 extern float BSTimer_fGlobalTimeMultiplier; // Current global time multiplier.
 extern float BSTimer_fGlobalTimeMultiplierTarget; // Target global time multiplier.
 

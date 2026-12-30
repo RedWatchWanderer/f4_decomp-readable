@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 
-// @f4 0x140a27820
+// @f4 0x140a27820  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:87
 // addr: 0x140a27820
 // src: reasoned name (PC_PDB_2019 0x140a27820, hit indicator lambda)
 
@@ -59,7 +59,7 @@ void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndica
     arHit->fAngle = angle;
 }
 
-// @f4 0x140a27b70
+// @f4 0x140a27b70  bscore/bstarrayalg.inl:495
 struct WeightedEntry {
     void* item;
     float lower, upper;

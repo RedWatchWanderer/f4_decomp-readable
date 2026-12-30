@@ -36,7 +36,7 @@
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x140e1b9b0
+// @f4 0x140e1b9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -49,7 +49,7 @@ bool ActorEquipManager_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_ActorEquipManager_lambda_3917b636_operator_call
 
-// @f4 0x140e1ba00
+// @f4 0x140e1ba00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -76,7 +76,7 @@ bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_ActorEquipManager_lambda_4b841932_operator_call
 
-// @f4 0x140e1ba50
+// @f4 0x140e1ba50  game/ai/ActorEquipManager.cpp:62
 namespace ns_ObjectEquipParams_SaveGame {
 struct ObjectEquipParams
 {
@@ -129,14 +129,14 @@ void ObjectEquipParams::SaveGame(Writer* apSaveGameBuffer)
 }
 }   // namespace ns_ObjectEquipParams_SaveGame
 
-// @f4 0x140e1bb80
+// @f4 0x140e1bb80  game/ai/ActorEquipManager.cpp:77
 namespace ns_ObjectEquipParams_LoadGame {
 TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct ObjectEquipParams{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(BGSLoadFormBuffer*);};
 BGSEquipSlot* ReadSlot(BGSLoadFormBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
 void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(apLoadGameBuffer);p10=ReadSlot(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
 }   // namespace ns_ObjectEquipParams_LoadGame
 
-// @f4 0x140e1bf80
+// @f4 0x140e1bf80  game/ai/ActorEquipManager.cpp:264
 namespace ns_ActorEquipManager_EquipSpell_BGSEquipSlot {
 class SpellItem;
 
@@ -194,7 +194,7 @@ bool ActorEquipManager::EquipSpell(Actor* apActor, SpellItem* apSpell, BGSEquipS
 }
 }   // namespace ns_ActorEquipManager_EquipSpell_BGSEquipSlot
 
-// @f4 0x140e1c040
+// @f4 0x140e1c040  game/ai/ActorEquipManager.cpp:282
 namespace ns_ActorEquipManager_EquipSpell_MagicSystem {
 class Actor;
 class ActorEquipManager;
@@ -212,7 +212,7 @@ extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(ActorEquipManager* self
 }
 }   // namespace ns_ActorEquipManager_EquipSpell_MagicSystem
 
-// @f4 0x140e1c330
+// @f4 0x140e1c330  game/ai/ActorEquipManager.cpp:361
 namespace ns_ActorEquipManager_UnequipSpell_MagicSystem {
 class Actor;
 class ActorEquipManager;
@@ -232,7 +232,7 @@ extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(ActorEquipManager* se
 }
 }   // namespace ns_ActorEquipManager_UnequipSpell_MagicSystem
 
-// @f4 0x140e1c5e0
+// @f4 0x140e1c5e0  game/ai/ActorEquipManager.cpp:401
 namespace ns_ActorEquipManager_UnequipItem {
 struct EquippedItem;
 struct TESForm;
@@ -270,7 +270,7 @@ void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 ap
 }
 }   // namespace ns_ActorEquipManager_UnequipItem
 
-// @f4 0x140e1c650
+// @f4 0x140e1c650  game/ai/ActorEquipManager.cpp:416
 extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(void* self, void* args);
 
 extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* arEquippedItemArray, uint8_t abQueueEquip)
@@ -282,7 +282,7 @@ extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* 
     BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(arEquippedItemArray, args);
 }
 
-// @f4 0x140e1cbc0
+// @f4 0x140e1cbc0  game/ai/ActorEquipManager.cpp:588
 namespace ns_ActorEquipManager_ToggleEquipSpell {
 struct Actor;
 struct Localm18;
@@ -348,7 +348,7 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor
 }
 }   // namespace ns_ActorEquipManager_ToggleEquipSpell
 
-// @f4 0x140e1cc90
+// @f4 0x140e1cc90  game/ai/ActorEquipManager.cpp:130
 namespace ns_ActorEquipManager_IsSlotCurrentlyBeingReplaced {
 // src: PC_PDB_2019 0x140e1cc90
 
@@ -390,7 +390,7 @@ bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESForm* apForm, TBO_Instan
 }
 }   // namespace ns_ActorEquipManager_IsSlotCurrentlyBeingReplaced
 
-// @f4 0x140e1cd00
+// @f4 0x140e1cd00  game/ai/ActorEquipManager.cpp:960
 namespace ns_ActorEquipManager_CanEquip {
 class ActorValueInfo;
 
@@ -652,7 +652,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
 }
 }   // namespace ns_ActorEquipManager_CanEquip
 
-// @f4 0x140e1cee0
+// @f4 0x140e1cee0  game/ai/ActorEquipManager.cpp:606
 namespace ns_ActorEquipManager_GetDesiredEquipSlot {
 enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 
@@ -896,7 +896,7 @@ const BGSEquipSlot *ActorEquipManager::GetDesiredEquipSlot(Actor *apEquipper, co
 }
 }   // namespace ns_ActorEquipManager_GetDesiredEquipSlot
 
-// @f4 0x140e1d070
+// @f4 0x140e1d070  game/ai/ActorEquipManager.cpp:672
 namespace ns_ActorEquipManager_GetDesiredUnequipSlot {
 uint64_t Actor_GetSelectedSpellPower(uint64_t);
 uint64_t AIProcess_ForEachEquippedItem_lambda_3891cba9(uint64_t, uint64_t);
@@ -933,7 +933,7 @@ uint64_t ActorEquipManager_GetDesiredUnequipSlot(uint64_t self, uint64_t apEquip
 }
 }   // namespace ns_ActorEquipManager_GetDesiredUnequipSlot
 
-// @f4 0x140e1d100
+// @f4 0x140e1d100  game/ai/ActorEquipManager.cpp:151
 namespace ns_ActorEquipManager_UseObject {
 
 class IKeywordFormBase
@@ -1074,7 +1074,7 @@ bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBo
 }
 }   // namespace ns_ActorEquipManager_UseObject
 
-// @f4 0x140e1d250
+// @f4 0x140e1d250  game/ai/ActorEquipManager.cpp:928
 namespace ns_ActorEquipManager_RestoreLastOneHandItem {
 unsigned char TESObjectREFR_WearingObject(__int64, __int64, int);
 int TESObjectREFR_GetInventoryObjectCount(__int64, __int64);
@@ -1176,7 +1176,7 @@ void ActorEquipManager_RestoreLastOneHandItem(__int64 self, __int64 apEquipper, 
 }
 }   // namespace ns_ActorEquipManager_RestoreLastOneHandItem
 
-// @f4 0x140e1d370
+// @f4 0x140e1d370  game/ai/AIProcess.h:1380
 namespace ns_ActorEquipManager_lambda_78001456_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1189,7 +1189,7 @@ int ActorEquipManager_lambda_78001456_operator_call(Target** slot)
 }
 }   // namespace ns_ActorEquipManager_lambda_78001456_operator_call
 
-// @f4 0x140e1d3a0
+// @f4 0x140e1d3a0  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -1200,7 +1200,7 @@ int ActorEquipManager_lambda_3de4ed3c_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140e1d410
+// @f4 0x140e1d410  game/ai/ActorEquipManager.cpp:239
 namespace ns_ActorEquipManager_lambda_cc268e97_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint64_t);
@@ -1221,7 +1221,7 @@ uint64_t ActorEquipManager_lambda_cc268e97_operator_call(uint64_t *self,int64_t 
 }
 }   // namespace ns_ActorEquipManager_lambda_cc268e97_operator_call
 
-// @f4 0x140e1d480
+// @f4 0x140e1d480  game/ai/ActorEquipManager.cpp:387
 namespace ns_ActorEquipManager_lambda_bcb6ee27_operator_call {
 struct ActorEquipManager_lambda_bcb6ee27_operator_call_A;
 struct ActorEquipManager_lambda_bcb6ee27_operator_call_Item
@@ -1238,7 +1238,7 @@ int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda
 }
 }   // namespace ns_ActorEquipManager_lambda_bcb6ee27_operator_call
 
-// @f4 0x140e1d4d0
+// @f4 0x140e1d4d0  game/ai/ActorEquipManager.cpp:417
 namespace ns_ActorEquipManager_lambda_3a54c598_operator_call {
 // addr: 0x140e1d4d0
 // src: public symbols PC_PDB_2019 0x140e1d4d0 (lambda operator() taking arEquippedItem)
@@ -1295,7 +1295,7 @@ ForEachResult ActorEquipManager_lambda_3a54c598_operator_call(const Closure* clo
 }
 }   // namespace ns_ActorEquipManager_lambda_3a54c598_operator_call
 
-// @f4 0x140e1d580
+// @f4 0x140e1d580  game/ai/ActorEquipManager.cpp:482
 namespace ns_ActorEquipManager_lambda_33b29fcc_operator_call {
 // The object holding the pointer-to-pointer and the counter pointer.  src: reasoned name
 struct Object
@@ -1318,7 +1318,7 @@ int ActorEquipManager_lambda_33b29fcc_operator_call(Object* self, void* arStack)
 }
 }   // namespace ns_ActorEquipManager_lambda_33b29fcc_operator_call
 
-// @f4 0x140e1d5f0
+// @f4 0x140e1d5f0  game/ai/ActorEquipManager.cpp:539
 namespace ns_ActorEquipManager_lambda_919b325d_operator_call {
 struct Object;
 struct Type1_20;
@@ -1368,7 +1368,7 @@ unsigned int ActorEquipManager_lambda_919b325d_operator_call(Object* apThis)
 }
 }   // namespace ns_ActorEquipManager_lambda_919b325d_operator_call
 
-// @f4 0x140e1d6d0
+// @f4 0x140e1d6d0  game/ai/ActorEquipManager.cpp:1040
 namespace ns_ActorEquipManager_DoEquip {
 struct Arg3;
 struct Arg2;
@@ -1453,7 +1453,7 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, Arg2* aObject, A
 }
 }   // namespace ns_ActorEquipManager_DoEquip
 
-// @f4 0x140e1d850
+// @f4 0x140e1d850  game/ai/ActorEquipManager.cpp:1092
 namespace ns_ActorEquipManager_DoEquip_SpellItem_MagicEquipParams {
 uint64_t Actor_GetMagicCastingSource_BGSEquipSlot(uint64_t, uint64_t);
 uint64_t Actor_SetSelectedSpell(uint64_t, uint32_t, uint64_t);
@@ -1480,7 +1480,7 @@ void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_
 }
 }   // namespace ns_ActorEquipManager_DoEquip_SpellItem_MagicEquipParams
 
-// @f4 0x140e1d8b0
+// @f4 0x140e1d8b0  game/ai/ActorEquipManager.cpp:1108
 namespace ns_ActorEquipManager_DoUnequip_SpellItem_MagicEquipParams {
 // src: reasoned name (from what it does and the "UIMagicUnselect" string). Unequips a magic item from an actor and,
 // for the player outside the TLS-guarded case, plays the "UIMagicUnselect" sound.
@@ -1505,7 +1505,7 @@ void UnequipMagicItemCallback(void* context, Actor* apEquipper, void* unused, Ma
 }
 }   // namespace ns_ActorEquipManager_DoUnequip_SpellItem_MagicEquipParams
 
-// @f4 0x140e1d930
+// @f4 0x140e1d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_6bb8fcea_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1518,7 +1518,7 @@ bool ActorEquipManager_lambda_6bb8fcea_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_ActorEquipManager_lambda_6bb8fcea_operator_call
 
-// @f4 0x140e1d9b0
+// @f4 0x140e1d9b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1529,7 +1529,7 @@ bool ActorEquipManager_lambda_657411ee_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x140e1da30
+// @f4 0x140e1da30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_84eab142_operator_call {
 struct Item;
 
@@ -1554,7 +1554,7 @@ bool ActorEquipManager_lambda_84eab142_operator_call(const uint32_t* id, Item* c
 }
 }   // namespace ns_ActorEquipManager_lambda_84eab142_operator_call
 
-// @f4 0x140e1dab0
+// @f4 0x140e1dab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_3d32b4e4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1567,7 +1567,7 @@ bool ActorEquipManager_lambda_3d32b4e4_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_ActorEquipManager_lambda_3d32b4e4_operator_call
 
-// @f4 0x140e1db30
+// @f4 0x140e1db30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_4ef7885c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1580,7 +1580,7 @@ bool ActorEquipManager_lambda_4ef7885c_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_ActorEquipManager_lambda_4ef7885c_operator_call
 
-// @f4 0x140e1dbe0
+// @f4 0x140e1dbe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_0d679f4f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1593,7 +1593,7 @@ bool ActorEquipManager_lambda_0d679f4f_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorEquipManager_lambda_0d679f4f_operator_call
 
-// @f4 0x140e1dc00
+// @f4 0x140e1dc00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1603,7 +1603,7 @@ bool ActorEquipManager_lambda_0d679f4f_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140e1dc50
+// @f4 0x140e1dc50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_3fd66d13_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1623,7 +1623,7 @@ bool ActorEquipManager_lambda_3fd66d13_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_ActorEquipManager_lambda_3fd66d13_operator_call
 
-// @f4 0x140e1dca0
+// @f4 0x140e1dca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_3fd66d13_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1643,7 +1643,7 @@ bool ActorEquipManager_lambda_3fd66d13_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_ActorEquipManager_lambda_3fd66d13_helper_func_cdecl
 
-// @f4 0x140e1dd40
+// @f4 0x140e1dd40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_90722ac7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1663,7 +1663,7 @@ bool ActorEquipManager_lambda_90722ac7_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_ActorEquipManager_lambda_90722ac7_operator_call
 
-// @f4 0x140e1dd90
+// @f4 0x140e1dd90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1681,7 +1681,7 @@ bool ActorEquipManager_lambda_90722ac7_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x140e1ddf0
+// @f4 0x140e1ddf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_b258a645_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1694,7 +1694,7 @@ bool ActorEquipManager_lambda_b258a645_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorEquipManager_lambda_b258a645_operator_call
 
-// @f4 0x140e1de10
+// @f4 0x140e1de10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_b258a645_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1706,7 +1706,7 @@ bool ActorEquipManager_lambda_b258a645_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActorEquipManager_lambda_b258a645_helper_func_cdecl
 
-// @f4 0x140e1de40
+// @f4 0x140e1de40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorEquipManager_lambda_2c431e29_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1719,7 +1719,7 @@ bool ActorEquipManager_lambda_2c431e29_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorEquipManager_lambda_2c431e29_operator_call
 
-// @f4 0x140e1de60
+// @f4 0x140e1de60  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -1729,7 +1729,7 @@ bool ActorEquipManager_lambda_2c431e29_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140e1deb0
+// @f4 0x140e1deb0  game/ai/AIProcess.h:1441
 namespace ns_ActorEquipManager_lambda_b97f6098_operator_call {
 struct Target;
 
@@ -1750,7 +1750,7 @@ int ActorEquipManager_lambda_b97f6098_operator_call(TypeMatcher* matcher, Form**
 }
 }   // namespace ns_ActorEquipManager_lambda_b97f6098_operator_call
 
-// @f4 0x140e1def0
+// @f4 0x140e1def0  game/ai/AIProcess.h:1453
 namespace ns_ActorEquipManager_lambda_c0685737_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1762,7 +1762,7 @@ int ActorEquipManager_lambda_c0685737_operator_call(void* apArg1)
 }
 }   // namespace ns_ActorEquipManager_lambda_c0685737_operator_call
 
-// @f4 0x140e1df80
+// @f4 0x140e1df80  game/ai/ActorEquipManager.cpp:713
 namespace ns_ActorEquipManager_lambda_0dd7b510_operator_call {
 struct Owner;
 bool Actor_IsCrippled(Owner* owner, void* package);
@@ -1788,7 +1788,7 @@ uint32_t PackageCheckFunctor::ActorEquipManager_lambda_0dd7b510_operator_call(Pa
 }
 }   // namespace ns_ActorEquipManager_lambda_0dd7b510_operator_call
 
-// @f4 0x140e1e000
+// @f4 0x140e1e000  game/ai/ActorEquipManager.cpp:733
 namespace ns_ActorEquipManager_lambda_7324d07e_operator_call {
 struct ConditionTarget;
 
@@ -1825,7 +1825,7 @@ VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call
 }
 }   // namespace ns_ActorEquipManager_lambda_7324d07e_operator_call
 
-// @f4 0x140e1e060
+// @f4 0x140e1e060  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_1b1d7206_operator_call {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*);
@@ -1837,7 +1837,7 @@ int ActorEquipManager_lambda_1b1d7206_operator_call()
 }
 }   // namespace ns_ActorEquipManager_lambda_1b1d7206_operator_call
 
-// @f4 0x140e1e080
+// @f4 0x140e1e080  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
@@ -1849,7 +1849,7 @@ int ActorEquipManager_lambda_1b1d7206_helper_func_cdecl(void* arEquippedItem)
 }
 }   // namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl
 
-// @f4 0x140e1e0e0
+// @f4 0x140e1e0e0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_ActorEquipManager_lambda_49ed00ed_operator_call {
 // addr: 0x140e1e0e0
 // src: public symbols, PC_PDB_2019 0x140e1e0e0 (lambda call operator, param apContObj)
@@ -2030,7 +2030,7 @@ uint32_t Lambda::ActorEquipManager_lambda_49ed00ed_operator_call(Source* apContO
 }
 }   // namespace ns_ActorEquipManager_lambda_49ed00ed_operator_call
 
-// @f4 0x140e1e190
+// @f4 0x140e1e190  game/ai/ActorEquipManager.cpp:713
 namespace ns_ActorEquipManager_lambda_5a997000_operator_call {
 struct Owner;
 bool Actor_IsCrippled(Owner* owner, void* package);
@@ -2056,7 +2056,7 @@ uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(Pa
 }
 }   // namespace ns_ActorEquipManager_lambda_5a997000_operator_call
 
-// @f4 0x140e1e210
+// @f4 0x140e1e210  game/ai/ActorEquipManager.cpp:733
 namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call {
 struct Target
 {
@@ -2085,7 +2085,7 @@ int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(Event* arEquippedIt
 }
 }   // namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call
 
-// @f4 0x140e1e270
+// @f4 0x140e1e270  game/ai/ActorEquipManager.cpp:789
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*);
 
@@ -2095,7 +2095,7 @@ int ActorEquipManager_lambda_59e4fc32_operator_call()
     return 1;
 }
 
-// @f4 0x140e1e290
+// @f4 0x140e1e290  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl {
 extern void* pPlayer_2;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
@@ -2107,7 +2107,7 @@ int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)
 }
 }   // namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl
 
-// @f4 0x140e1e2e0
+// @f4 0x140e1e2e0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorEquipManager_lambda_66e60d31_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int UnequipFormTypeFunctor_operator_call(void*, void*);
@@ -2119,7 +2119,7 @@ int ActorEquipManager_lambda_66e60d31_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_ActorEquipManager_lambda_66e60d31_operator_call
 
-// @f4 0x140e1e350
+// @f4 0x140e1e350  game/ai/AIProcess.h:1441
 namespace ns_ActorEquipManager_lambda_9d242117_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2143,7 +2143,7 @@ uint32_t ActorEquipManager_lambda_9d242117_operator_call(Functor* self, Form** a
 }
 }   // namespace ns_ActorEquipManager_lambda_9d242117_operator_call
 
-// @f4 0x140e1f180
+// @f4 0x140e1f180  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(void* element, void* first, void* second);
@@ -2160,7 +2160,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb
 
-// @f4 0x140e1f200
+// @f4 0x140e1f200  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206 {
 
 class PlayerCharacter
@@ -2195,7 +2195,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206(ScrapArr
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206
 
-// @f4 0x140e1f260
+// @f4 0x140e1f260  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9 {
 // addr: 0x140e1f260
 // src: reasoned from PC_PDB_2019 0x140e1f260
@@ -2260,7 +2260,7 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
 
-// @f4 0x140e1f2d0
+// @f4 0x140e1f2d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598 {
 
 struct Entry
@@ -2333,7 +2333,7 @@ int Array::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(c
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598
 
-// @f4 0x140e1f3a0
+// @f4 0x140e1f3a0  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(void* element, void* first, void* second);
 
@@ -2348,7 +2348,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f(PointerL
     return result;
 }
 
-// @f4 0x140e1f420
+// @f4 0x140e1f420  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32 {
 struct Item
 {
@@ -2382,7 +2382,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32(ItemList
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32
 
-// @f4 0x140e1f480
+// @f4 0x140e1f480  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(void* element, void* first, void* second);
@@ -2399,7 +2399,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd
 
-// @f4 0x140e1f500
+// @f4 0x140e1f500  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31 {
 struct Element {
     uint64_t field_00;
@@ -2437,7 +2437,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(Elem
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31
 
-// @f4 0x140e1f590
+// @f4 0x140e1f590  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_66e60d31 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -2467,7 +2467,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_66e60d31(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_66e60d31
 
-// @f4 0x140e1f5e0
+// @f4 0x140e1f5e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e {
 struct Object;
 struct Object2;
@@ -2555,7 +2555,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e
 
-// @f4 0x140e1f690
+// @f4 0x140e1f690  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910ab8cb {
 struct Element
 {
@@ -2609,7 +2609,7 @@ int ElementArray::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910ab8cb
 
-// @f4 0x140e1f740
+// @f4 0x140e1f740  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27 {
 // src: PC_PDB_2019 0x140e1f740
 struct EquippedItem { char instance[0x10]; const void* slot; char pad[0x10]; };
@@ -2631,7 +2631,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(EquipArr
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27
 
-// @f4 0x140e1f7d0
+// @f4 0x140e1f7d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97 {
 bool HasIndexedStackActivity(const void* stack, uint32_t index);
 
@@ -2795,7 +2795,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97
 
-// @f4 0x140e1f890
+// @f4 0x140e1f890  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_cc268e97 {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock) throw();
@@ -2826,7 +2826,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_cc268e97(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cc268e97
 
-// @f4 0x140e1f8e0
+// @f4 0x140e1f8e0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35 {
 struct BGSEquipSlot;
 struct Key;
@@ -2869,7 +2869,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35
 
-// @f4 0x140e1f9b0
+// @f4 0x140e1f9b0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510 {
 bool ActorUtils_InCanUseForCombatFurniture(__int64);
 unsigned char Actor_IsCrippled(__int64, __int64);
@@ -2971,7 +2971,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510
 
-// @f4 0x140e1fab0
+// @f4 0x140e1fab0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000 {
 bool ActorUtils_InCanUseForCombatFurniture(__int64);
 unsigned char Actor_IsCrippled(__int64, __int64);
@@ -3073,7 +3073,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000
 
-// @f4 0x140e1fbb0
+// @f4 0x140e1fbb0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_49ed00ed {
 namespace BSContainer
 {
@@ -3292,7 +3292,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_49ed00ed86db59c26d0ea940226bf5e2>(const lambda_49ed00ed86db59c26d0ea940226bf5e2& arFunc);
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_49ed00ed
 
-// @f4 0x140e1fc90
+// @f4 0x140e1fc90  shared/misc/BGSInventoryEquipSlots.h:80
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
 struct BGSEquipSlot {
     void* unk00;
@@ -3322,7 +3322,7 @@ int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(uint32_t* flags
 }
 }   // namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d
 
-// @f4 0x140e1fde0
+// @f4 0x140e1fde0  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_UnequipFormTypeFunctor {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -3391,7 +3391,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_UnequipFormTypeFunctor
 
-// @f4 0x140e1ff20
+// @f4 0x140e1ff20  shared/tesforms/character/BGSEquipSlot.h:79
 namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510 {
 // An empty tag object.
 struct Tag {
@@ -3404,7 +3404,7 @@ void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510(void* a, void* arFunct
 }
 }   // namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_0dd7b510
 
-// @f4 0x140e1ff40
+// @f4 0x140e1ff40  shared/tesforms/character/BGSEquipSlot.h:79
 namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000 {
 // An empty tag object.
 struct Tag {
@@ -3417,7 +3417,7 @@ void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000(void* a, void* arFunct
 }
 }   // namespace ns_BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000
 
-// @f4 0x140e1ff60
+// @f4 0x140e1ff60  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_33b29fcc {
 struct Stack
 {
@@ -3461,7 +3461,7 @@ int BGSInventoryItem::ForEachStack(SearchData* arFunctor)
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_33b29fcc
 
-// @f4 0x140e1ffd0
+// @f4 0x140e1ffd0  game/ai/ActorEquipManager.h:71
 namespace ns_ObjectEquipParams_GetInstanceData_BGSObjectInstanceT_TESBoundObject {
 // src: PC_PDB_2019 0x140e1ffd0
 struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
@@ -3476,7 +3476,7 @@ const TBO_InstanceData* ObjectEquipParams::GetInstanceData(const BGSObjectInstan
 }
 }   // namespace ns_ObjectEquipParams_GetInstanceData_BGSObjectInstanceT_TESBoundObject
 
-// @f4 0x140e20000
+// @f4 0x140e20000  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSEquipSlot {
 
 struct Reader;
@@ -3502,7 +3502,7 @@ void* BGSObjectInstanceT_TESBoundObject_ctor_ActorEquipManager(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140e20700
+// @f4 0x140e20700  shared/tesforms/objects/BGSObjectInstance.h:63
 namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData {
 void BGSObjectInstance_ctor_TESForm(void* apThis);
 
@@ -3513,7 +3513,7 @@ void* BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData(void* apThis)
 }
 }   // namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData
 
-// @f4 0x140e20a60
+// @f4 0x140e20a60  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3655,7 +3655,7 @@ void Unknown::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify
 
-// @f4 0x142aa7400
+// @f4 0x142aa7400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
 struct RegistrySlot
 {
@@ -3682,7 +3682,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager
 
-// @f4 0x142aa7430
+// @f4 0x142aa7430  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3691,7 +3691,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa7440
+// @f4 0x142aa7440  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3705,7 +3705,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142aa7490
+// @f4 0x142aa7490  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3717,7 +3717,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipMan
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager
 
-// @f4 0x142aa74a0
+// @f4 0x142aa74a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3729,7 +3729,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEq
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager
 
-// @f4 0x142aa74b0
+// @f4 0x142aa74b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3739,7 +3739,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipMana
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager);
 }
 
-// @f4 0x142aa74c0
+// @f4 0x142aa74c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3751,7 +3751,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager
 
-// @f4 0x142aa74d0
+// @f4 0x142aa74d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3763,7 +3763,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager
 
-// @f4 0x142aa74e0
+// @f4 0x142aa74e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3775,7 +3775,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager
 
-// @f4 0x142aa74f0
+// @f4 0x142aa74f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -3785,7 +3785,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManag
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager);
 }
 
-// @f4 0x142aa7500
+// @f4 0x142aa7500  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager();
 void atexit_atonexit(void (*cleanup)());
@@ -3797,7 +3797,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager
 
-// @f4 0x142aa7510
+// @f4 0x142aa7510  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorEquipManager {
 extern float DEG_1_ActorEquipManager;
 extern float real_41700000;
@@ -3809,7 +3809,7 @@ void init_DEG_15_ActorEquipManager()
 }
 }   // namespace ns_init_DEG_15_ActorEquipManager
 
-// @f4 0x142aa7530
+// @f4 0x142aa7530  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActorEquipManager {
 extern float DEG_TO_RAD_ActorEquipManager;
 extern float DEG_1_ActorEquipManager;
@@ -3820,7 +3820,7 @@ void init_DEG_1_ActorEquipManager()
 }
 }   // namespace ns_init_DEG_1_ActorEquipManager
 
-// @f4 0x142aa7550
+// @f4 0x142aa7550  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorEquipManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3829,7 +3829,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorEquipManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorEquipManager, 0);
 }
 
-// @f4 0x142aa7560
+// @f4 0x142aa7560  game/ai/ActorEquipManager.cpp:55
 extern int EquipLock_uiLockCount;
 
 void init_EquipLock()
@@ -3837,7 +3837,7 @@ void init_EquipLock()
     EquipLock_uiLockCount = 0;
 }
 
-// @f4 0x142aa7570
+// @f4 0x142aa7570  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager {
 extern float fHk2BSScaleSC_ActorEquipManager;
 extern float fBS2HkScaleSC_ActorEquipManager;
@@ -3849,7 +3849,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActorEquipManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager
 
-// @f4 0x142aa7590
+// @f4 0x142aa7590  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorEquipManager {
 extern float DEG_15_ActorEquipManager;
 extern float fMaxAngleToConsiderForwardC_ActorEquipManager;
@@ -3860,7 +3860,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorEquipManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorEquipManager
 
-// @f4 0x142aa75b0
+// @f4 0x142aa75b0  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_ActorEquipManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager;
 
@@ -3869,7 +3869,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorEquipManager = DEG_15_ActorEquipManager;
 }
 
-// @f4 0x142aa75d0
+// @f4 0x142aa75d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorEquipManager {
 extern float DEG_1_ActorEquipManager;
 extern float fSmallAngleS_ActorEquipManager;
@@ -3880,7 +3880,7 @@ void init_Movement_Constants_fSmallAngleS_ActorEquipManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorEquipManager
 
-// @f4 0x142aa75f0
+// @f4 0x142aa75f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorEquipManager {
 extern float DEG_1_ActorEquipManager;
 extern float fSmallAngleSpeedS_ActorEquipManager;
@@ -3891,7 +3891,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorEquipManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorEquipManager
 
-// @f4 0x142aa7610
+// @f4 0x142aa7610  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorEquipManager {
 extern float fBS2HkScaleSC_ActorEquipManager;
 extern float vBS2HkScaleSC_ActorEquipManager;
@@ -3906,7 +3906,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActorEquipManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorEquipManager
 
-// @f4 0x142aa7640
+// @f4 0x142aa7640  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_ActorEquipManager;
 extern NiPoint3 vHk2BSScaleSC_ActorEquipManager;
 

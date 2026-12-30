@@ -3,7 +3,7 @@
 #include <stdarg.h>
 #include <new>
 
-// @f4 0x1421afe90
+// @f4 0x1421afe90  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:158
 namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_ctor {
 struct ConstPool;
 
@@ -63,7 +63,7 @@ ConstPool* Scaleform_GFx_AS3_Abc_ConstPool_ctor(ConstPool* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_ctor
 
-// @f4 0x1421aff10
+// @f4 0x1421aff10  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:92
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind {
 struct NamespaceInfo;
 struct StringDataPtr;
@@ -92,7 +92,7 @@ NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(NamespaceI
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind
 
-// @f4 0x1421aff30
+// @f4 0x1421aff30  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:179
 struct Element {
     uint64_t unk00;
 };
@@ -114,7 +114,7 @@ float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t index)
     return 0.0f;
 }
 
-// @f4 0x1421aff70
+// @f4 0x1421aff70  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:197
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize {
 // src: PC_PDB_2019 0x1421aff70
 // Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize
@@ -141,7 +141,7 @@ unsigned __int64 Scaleform::GFx::AS3::Abc::NamespaceSetInfo::GetSize() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceSetInfo_GetSize
 
-// @f4 0x1421aff90
+// @f4 0x1421aff90  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:27
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsBoolean {
 // src: PC_PDB_2019 0x1421b0270
 
@@ -260,7 +260,7 @@ bool Multiname::IsBoolean(const ConstPool& cp) const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsBoolean
 
-// @f4 0x1421b0070
+// @f4 0x1421b0070  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:108
 #pragma push_macro("strncmp")
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsFixedNumType {
 extern "C" int strncmp_2(const char*, const char*, unsigned __int64);
@@ -405,7 +405,7 @@ bool Multiname::IsFixedNumType(const ConstPool& cp) const
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsFixedNumType
 #pragma pop_macro("strncmp")
 
-// @f4 0x1421b0190
+// @f4 0x1421b0190  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:43
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsInt {
 // src: PC_PDB_2019 0x1421b0270
 
@@ -524,7 +524,7 @@ bool Multiname::IsInt(const ConstPool& cp) const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsInt
 
-// @f4 0x1421b0270
+// @f4 0x1421b0270  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:75
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNumber {
 // src: PC_PDB_2019 0x1421b0270
 
@@ -643,7 +643,7 @@ bool Multiname::IsNumber(const ConstPool& cp) const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNumber
 
-// @f4 0x1421b0350
+// @f4 0x1421b0350  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:124
 #pragma push_macro("strncmp")
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNumericType {
 extern "C" int strncmp_2(const char*, const char*, unsigned __int64);
@@ -774,7 +774,7 @@ done:
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNumericType
 #pragma pop_macro("strncmp")
 
-// @f4 0x1421b05b0
+// @f4 0x1421b05b0  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:91
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsString {
 // src: PC_PDB_2019 0x1421b0270
 
@@ -893,7 +893,7 @@ bool Multiname::IsString(const ConstPool& cp) const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsString
 
-// @f4 0x1421b0690
+// @f4 0x1421b0690  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:59
 #pragma push_macro("strncmp")
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsUInt {
 extern "C" int strncmp_2(const char*, const char*, unsigned __int64);
@@ -1020,7 +1020,7 @@ bool Multiname::IsUInt(const ConstPool& cp) const
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsUInt
 #pragma pop_macro("strncmp")
 
-// @f4 0x1421b0770
+// @f4 0x1421b0770  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.cpp:168
 namespace ns_Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr {
 struct Object;
 struct Object2;

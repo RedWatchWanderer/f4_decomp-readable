@@ -4,7 +4,7 @@
 #include <new>
 #include <stddef.h>
 
-// @f4 0x141bd15d0
+// @f4 0x141bd15d0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:87
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 

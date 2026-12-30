@@ -14,7 +14,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c4a720
+// @f4 0x141c4a720  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:70
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -58,7 +58,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     return obj;
 }
 
-// @f4 0x141c4a800
+// @f4 0x141c4a800  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:86
 // src: PC_PDB_2019 0x141c4a800
 
 
@@ -69,7 +69,7 @@ void BSFrustumFOVController::LoadBinary(NiStream& kStream)
     NiFloatInterpController::LoadBinary(kStream);
 }
 
-// @f4 0x141c4a810
+// @f4 0x141c4a810  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:91
 void NiFloatInterpController_LinkObject();
 
 void BSFrustumFOVController_LinkObject(void)
@@ -78,7 +78,7 @@ void BSFrustumFOVController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c4a820
+// @f4 0x141c4a820  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:96
 void NiFloatInterpController_RegisterStreamables();
 
 void BSFrustumFOVController_RegisterStreamables(void)
@@ -87,7 +87,7 @@ void BSFrustumFOVController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c4a830
+// @f4 0x141c4a830  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:101
 void NiFloatInterpController_SaveBinary();
 
 void BSFrustumFOVController_SaveBinary(void)
@@ -96,7 +96,7 @@ void BSFrustumFOVController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c4a840
+// @f4 0x141c4a840  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:106
 void NiFloatInterpController_IsEqual();
 
 void BSFrustumFOVController_IsEqual(void)
@@ -105,7 +105,7 @@ void BSFrustumFOVController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c4a850
+// @f4 0x141c4a850  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82
 namespace ns_BSFrustumFOVController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -152,7 +152,7 @@ void* Create_BSFrustumFOVController()
 }
 }   // namespace ns_BSFrustumFOVController_CreateObject
 
-// @f4 0x141c4a900
+// @f4 0x141c4a900  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:24
 namespace ns_BSFrustumFOVController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSFrustumFOVController_vftable[];
@@ -174,7 +174,7 @@ CombatInventoryItem* CombatInventoryItem::BSFrustumFOVController_ctor()
 }
 }   // namespace ns_BSFrustumFOVController_ctor
 
-// @f4 0x141c4a930
+// @f4 0x141c4a930  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:39
 namespace ns_BSFrustumFOVController_Update {
 extern const float NiInterpController_INVALID_TIME;
 
@@ -230,7 +230,7 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSFrustumFOVController_Update
 
-// @f4 0x141c4aa70
+// @f4 0x141c4aa70  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:28
 namespace ns_BSFrustumFOVController_InterpTargetIsCorrectType {
 class BSFrustumFOVController;
 // addr: 0x141c4aa70
@@ -263,7 +263,7 @@ bool BSFrustumFOVController_InterpTargetIsCorrectType(const BSFrustumFOVControll
 }
 }   // namespace ns_BSFrustumFOVController_InterpTargetIsCorrectType
 
-// @f4 0x141c4aac0
+// @f4 0x141c4aac0  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:33
 namespace ns_BSFrustumFOVController_GetTargetFloatValue {
 // The camera object holding the field of view.  src: reasoned name
 struct Camera {
@@ -289,7 +289,7 @@ void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, fl
 }
 }   // namespace ns_BSFrustumFOVController_GetTargetFloatValue
 
-// @f4 0x141c4ab00
+// @f4 0x141c4ab00  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSFrustumFOVController_CreateObject();
 
@@ -372,7 +372,7 @@ void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned 
 }
 }   // namespace ns_BSFrustumFOVController_scalar_deleting_dtor
 
-// @f4 0x141c4abb0
+// @f4 0x141c4abb0  gamebryo/corelibs/nianimation/BSFrustumFOVController.h:22
 namespace ns_BSFrustumFOVController_GetRTTI {
 extern const NiRTTI BSFrustumFOVController_ms_RTTI;
 
@@ -388,7 +388,7 @@ const NiRTTI* BSFrustumFOVController::GetRTTI() const
 }
 }   // namespace ns_BSFrustumFOVController_GetRTTI
 
-// @f4 0x142af1eb0
+// @f4 0x142af1eb0  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:16
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFrustumFOVController_ms_RTTI;

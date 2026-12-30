@@ -8,7 +8,7 @@
 #include "types/BGSSaveLoadFile.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh[64];
 
-// @f4 0x140e79f30
+// @f4 0x140e79f30  game/ai/AIProcess_MiddleHigh.cpp:6663
 #pragma push_macro("HK_MASKTOCMP_F")
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh

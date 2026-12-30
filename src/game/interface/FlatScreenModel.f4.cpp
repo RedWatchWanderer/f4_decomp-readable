@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x140a01d00
+// @f4 0x140a01d00  game/interface/FlatScreenModel.cpp:38
 namespace ns_FlatScreenModel_ctor {
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -181,7 +181,7 @@ FlatScreenModel::FlatScreenModel() : CustomRendererName(InterfaceStrings::QFlatS
 }
 }   // namespace ns_FlatScreenModel_ctor
 
-// @f4 0x140a024a0
+// @f4 0x140a024a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -251,38 +251,38 @@ BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>::EventSource(vo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor
 
-// @f4 0x142a779f0
+// @f4 0x142a779f0  game/interface/FlatScreenModel.cpp:23
 namespace ns_init_sFlatModelMaterial {
 // src: PC_PDB_2019 0x142a779f0: sFlatModelMaterial. One definition, two functions: its dynamic initializer 0x142a779f0 and its atexit
 // destructor 0x142bc7c30.
 SettingT<INISettingCollection> sFlatModelMaterial("sFlatModelMaterial:Interface", "Materials\\Interface\\HUDGlassFlat.BGEM");
 }   // namespace ns_init_sFlatModelMaterial
 
-// @f4 0x142a77a50
+// @f4 0x142a77a50  game/interface/FlatScreenModel.cpp:24
 // src: PC_PDB_2019 0x142a77a50: sFlatModelMaterial_Shadow. One definition, two functions: its dynamic initializer 0x142a77a50 and its atexit
 // destructor 0x142bc7c70.
 SettingT<INISettingCollection> sFlatModelMaterial_Shadow("sFlatModelMaterial_Shadow:Interface", "Materials\\Interface\\ModMenuShadow.BGEM");
 
-// @f4 0x142a77ab0
+// @f4 0x142a77ab0  game/interface/FlatScreenModel.cpp:21
 namespace ns_init_sFlatModelMesh {
 // src: PC_PDB_2019 0x142a77ab0: sFlatModelMesh. One definition, two functions: its dynamic initializer 0x142a77ab0 and its atexit
 // destructor 0x142bc7cb0.
 SettingT<INISettingCollection> sFlatModelMesh("sFlatModelMesh:Interface", "HUDGlassFlat");
 }   // namespace ns_init_sFlatModelMesh
 
-// @f4 0x142a77b10
+// @f4 0x142a77b10  game/interface/FlatScreenModel.cpp:22
 // src: PC_PDB_2019 0x142a77b10: sFlatModelMesh_Shadow. One definition, two functions: its dynamic initializer 0x142a77b10 and its atexit
 // destructor 0x142bc7cf0.
 SettingT<INISettingCollection> sFlatModelMesh_Shadow("sFlatModelMesh_Shadow:Interface", "HUDShadowFlat");
 
-// @f4 0x142a77b70
+// @f4 0x142a77b70  game/interface/FlatScreenModel.cpp:20
 namespace ns_init_sFlatModelNif16x10 {
 // src: PC_PDB_2019 0x142a77b70: sFlatModelNif16x10. One definition, two functions: its dynamic initializer 0x142a77b70 and its atexit
 // destructor 0x142bc7d30.
 SettingT<INISettingCollection> sFlatModelNif16x10("sFlatModelNif16x10:Interface", "Interface/Objects/HUDGlassFlat16x10.nif");
 }   // namespace ns_init_sFlatModelNif16x10
 
-// @f4 0x142a77bd0
+// @f4 0x142a77bd0  game/interface/FlatScreenModel.cpp:19
 // src: PC_PDB_2019 0x142a77bd0: sFlatModelNif. One definition, two functions: its dynamic initializer 0x142a77bd0 and its atexit
 // destructor 0x142bc7d70.
 SettingT<INISettingCollection> sFlatModelNif("sFlatModelNif:Interface", "Interface/Objects/HUDGlassFlat.nif");

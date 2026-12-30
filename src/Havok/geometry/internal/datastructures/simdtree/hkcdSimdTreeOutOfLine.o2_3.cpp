@@ -7,7 +7,7 @@
 #include <nmmintrin.h>
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
-// @f4 0x141857be0
+// @f4 0x141857be0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:305
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // src: PC_PDB_2019 0x141857be0

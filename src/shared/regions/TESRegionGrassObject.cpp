@@ -13,7 +13,7 @@
 #include "types/TESLandTexture.h"
 #include "enums/REGION_OBJECT_ID.h"
 
-// @f4 0x140290d70
+// @f4 0x140290d70  shared/regions/TESRegionGrassObject.cpp:53
 namespace ns_TESRegionGrassObject_ctor {
 struct SourceFile;
 
@@ -94,7 +94,7 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGI
 }
 }   // namespace ns_TESRegionGrassObject_ctor
 
-// @f4 0x140290ef0
+// @f4 0x140290ef0  shared/regions/TESRegionGrassObject.cpp:118
 // addr: 0x140290ef0
 // src: reasoned from disassembly of region grass object factory
 
@@ -138,7 +138,7 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
     return 0;
 }
 
-// @f4 0x1402912b0
+// @f4 0x1402912b0  shared/regions/TESRegionGrassObject.cpp:315
 uint64_t BSFixedString_QLength(uint64_t);
 
 uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
@@ -154,7 +154,7 @@ uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
     return (static_cast<uint32_t>(callResult1) == 0) ? 4 : 0;
 }
 
-// @f4 0x140291310
+// @f4 0x140291310  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRegionGrassObject_lambda_8042af94_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -170,7 +170,7 @@ bool TESRegionGrassObject_lambda_8042af94_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_TESRegionGrassObject_lambda_8042af94_operator_call
 
-// @f4 0x1402913a0
+// @f4 0x1402913a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -182,7 +182,7 @@ bool TESRegionGrassObject_lambda_ce8513ff_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESRegionGrassObject_lambda_ce8513ff_operator_call
 
-// @f4 0x1402913c0
+// @f4 0x1402913c0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -251,7 +251,7 @@ void* TESRegionObjectBase_scalar_deleting_dtor(PolymorphicObject* object, uint32
 }
 }   // namespace ns_TESRegionObjectBase_scalar_deleting_dtor
 
-// @f4 0x1402914f0
+// @f4 0x1402914f0  shared/regions/TESRegionGrassObject.h:80
 namespace ns_TESRegionGrassObject_GetID {
 class TESRegionGrassObject;
 
@@ -261,32 +261,32 @@ unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 }
 }   // namespace ns_TESRegionGrassObject_GetID
 
-// @f4 0x140291500
+// @f4 0x140291500  shared/regions/TESRegionGrassObject.h:86
 class TESGrass;
 
 void* TESRegionGrassObject_GetObjectA(const TESRegionGrassObject* self) {
     return self->pObject;
 }
 
-// @f4 0x140291510
+// @f4 0x140291510  shared/regions/TESRegionGrassObject.h:90
 
 TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject* self) {
     return self->pParent;
 }
 
-// @f4 0x140291520
+// @f4 0x140291520  shared/regions/TESRegionGrassObject.h:94
 
 void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* value) {
     self->pParent = value;
 }
 
-// @f4 0x140291530
+// @f4 0x140291530  shared/regions/TESRegionPoint.h:46
 void TESRegionPoint_SetX(float* value, float source)
 {
     *value = source;
 }
 
-// @f4 0x140291540
+// @f4 0x140291540  shared/regions/TESRegionPoint.h:47
 // The object this setter writes: a float at +0x04.
 struct FloatValueAt04
 {

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_MorphCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142320070
+// @f4 0x142320070  Scaleform/gfx/GFx_MorphCharacter.cpp:389
 // src: PC_PDB_2019 0x142320070
 namespace Scaleform { namespace Render {
 

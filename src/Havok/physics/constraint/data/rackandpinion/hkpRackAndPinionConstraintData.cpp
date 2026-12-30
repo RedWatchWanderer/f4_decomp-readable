@@ -10,7 +10,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x141f769d0
+// @f4 0x141f769d0  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpRackAndPinionConstraintData_setInWorldSpace {
 // src: rebuilt from the listing and PDB layouts; hkVector4Util::calculatePerpendicularVector, rotateInversePoints per Havok 2014 SDK hkVector4Util.inl (HK_FORCE_INLINE, in prelude)
@@ -83,7 +83,7 @@ void hkpRackAndPinionConstraintData::setInWorldSpace(hkTransformf const & bodyAT
 }   // namespace ns_hkpRackAndPinionConstraintData_setInWorldSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f76d40
+// @f4 0x141f76d40  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:75
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -168,7 +168,7 @@ void hkpRackAndPinionConstraintData::setInBodySpace(const hkVector4f& pinionARot
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f76f70
+// @f4 0x141f76f70  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:116
 namespace ns_hkpRackAndPinionConstraintData_getType {
 
 class hkpRackAndPinionConstraintData : public hkpConstraintData
@@ -184,7 +184,7 @@ int hkpRackAndPinionConstraintData::getType() const
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getType
 
-// @f4 0x141f76f80
+// @f4 0x141f76f80  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:109
 namespace ns_hkpRackAndPinionConstraintData_isValid {
 
 
@@ -236,7 +236,7 @@ hkBool hkpRackAndPinionConstraintData::isValid() const
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_isValid
 
-// @f4 0x141f77030
+// @f4 0x141f77030  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:121
 namespace ns_hkpRackAndPinionConstraintData_getConstraintInfo {
 struct hkpRackAndPinionConstraintData;
 
@@ -254,7 +254,7 @@ void hkpRackAndPinionConstraintData_getConstraintInfo(hkpRackAndPinionConstraint
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getConstraintInfo
 
-// @f4 0x141f77050
+// @f4 0x141f77050  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.cpp:126
 namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo {
 class hkpRackAndPinionConstraintData;
 struct RuntimeInfo;
@@ -273,7 +273,7 @@ void hkpRackAndPinionConstraintData_getRuntimeInfo(const hkpRackAndPinionConstra
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo
 
-// @f4 0x141f77060
+// @f4 0x141f77060  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:69
 // A partially initialised description record: two 16-bit type codes.  src: reasoned name
 struct Record {
     uint16_t first;           // 0x00
@@ -289,7 +289,7 @@ Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
     return self;
 }
 
-// @f4 0x141f77080
+// @f4 0x141f77080  Havok/physics/constraint/atom/hkpConstraintAtom.h:1261
 namespace ns_hkpRackAndPinionConstraintAtom_ctor {
 struct hkpRackAndPinionConstraintAtom
 {
@@ -304,13 +304,13 @@ hkpRackAndPinionConstraintAtom* hkpRackAndPinionConstraintAtom_ctor(hkpRackAndPi
 }
 }   // namespace ns_hkpRackAndPinionConstraintAtom_ctor
 
-// @f4 0x141f77090
+// @f4 0x141f77090  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:74
 void* hkpRackAndPinionConstraintData_Atoms_getAtoms(void* value)
 {
     return value;
 }
 
-// @f4 0x141f770a0
+// @f4 0x141f770a0  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:77
 // src: reasoned - constant getter
 int hkpRackAndPinionConstraintData_Atoms_getSizeOfAllAtoms()
 {

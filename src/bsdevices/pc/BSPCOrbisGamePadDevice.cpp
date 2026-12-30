@@ -495,7 +495,7 @@ void scePadTerminate()
 }
 }   // namespace ns_scePadTerminate
 
-// @f4 0x141b33830
+// @f4 0x141b33830  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:58
 extern "C" void NiMemStream_ctor_uint64(void* self, void* src, uint32_t size);
 extern "C" void BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(void* self, void* src);
 extern "C" void ControlMap_SwitchGamepadBindings(void* self, uint32_t flag);
@@ -512,7 +512,7 @@ extern "C" void BSPCOrbisGamepadDevice_Initialize(void* self)
     NiMemStream_dtor(buf);
 }
 
-// @f4 0x141b33c40
+// @f4 0x141b33c40  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:67
 namespace ns_BSPCOrbisGamepadDevice_Shutdown {
 void scePadClose(int count);
 
@@ -532,7 +532,7 @@ void BSPCOrbisGamepadDevice_Shutdown(BSPCOrbisGamepadDevice* object)
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_Shutdown
 
-// @f4 0x141b33c60
+// @f4 0x141b33c60  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:75
 // src: PDB 1.10.155
 __int64 memset_2(__int64, int, int);
 
@@ -555,7 +555,7 @@ void BSPCOrbisGamepadDevice::ClearInputState()
 	memset_2((__int64)&this->CurrState, 0, 0x90);
 }
 
-// @f4 0x141b33d10
+// @f4 0x141b33d10  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:180
 namespace ns_BSPCOrbisGamepadDevice_SetDeviceLight {
 // Packs a red/green/blue colour into a zeroed four-byte colour and passes it with the device's id to the callee.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -600,7 +600,7 @@ void BSPCOrbisGamepadDevice::SetDeviceLight(const ColorInput* aiColorA)
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_SetDeviceLight
 
-// @f4 0x141b33d50
+// @f4 0x141b33d50  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:191
 namespace ns_BSPCOrbisGamepadDevice_ResetDeviceLight {
 int scePadResetLightBar(unsigned int a_handle);
 
@@ -621,7 +621,7 @@ int BSPCOrbisGamepadDevice::BSPCOrbisGamepadDevice_ResetDeviceLight()
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_ResetDeviceLight
 
-// @f4 0x141b33d60
+// @f4 0x141b33d60  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:41
 namespace ns_BSPCOrbisGamepadDevice_NormalizeThumbstickValue {
 class BSPCOrbisGamepadDevice;
 

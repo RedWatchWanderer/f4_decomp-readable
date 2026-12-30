@@ -4,7 +4,7 @@
 #include <math.h>
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c63fc0
+// @f4 0x141c63fc0  gamebryo/corelibs/niparticle/NiPSysData.cpp:354
 // NiPSysData::IsEqual (vtable slot 31): equal when the base particles data
 // matches, both have or lack rotation speeds, every particle info (and
 // rotation speed) is equal, and the max-added and added counts are the same.
@@ -42,7 +42,7 @@ bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* pkObject)
 	return true;
 }
 
-// @f4 0x142af2ad0
+// @f4 0x142af2ad0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysData;
@@ -58,7 +58,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysData()
     ISQRT_ADDITIVE_CONSTANT_NiPSysData = result;
 }
 
-// @f4 0x142af2af0
+// @f4 0x142af2af0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

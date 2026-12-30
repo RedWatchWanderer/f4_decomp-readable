@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "shared/HashSlot.h"
 
-// @f4 0x141506b70
+// @f4 0x141506b70  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:40
 namespace ns_hkLifoAllocator_ctor {
 struct hkLifoAllocator;
 
@@ -31,7 +31,7 @@ hkLifoAllocator* hkLifoAllocator_ctor(hkLifoAllocator* apArg1, int slabSize)
 }
 }   // namespace ns_hkLifoAllocator_ctor
 
-// @f4 0x141506b90
+// @f4 0x141506b90  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:46
 namespace ns_hkLifoAllocator_init {
 struct hkMemoryAllocator
 {
@@ -103,7 +103,7 @@ void hkLifoAllocator::init(uint64_t slabAllocator, uint64_t largeAllocator, hkMe
 }
 }   // namespace ns_hkLifoAllocator_init
 
-// @f4 0x141506c30
+// @f4 0x141506c30  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:60
 namespace ns_hkLifoAllocator_quit {
 // src: PC_PDB_2019 0x141506c30
 
@@ -176,7 +176,7 @@ void hkLifoAllocator::quit(hkMemoryAllocator* const allocators[3]) {
 }
 }   // namespace ns_hkLifoAllocator_quit
 
-// @f4 0x141506d40
+// @f4 0x141506d40  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:94
 namespace ns_hkLifoAllocator_blockAlloc {
 class hkLifoAllocator
 {
@@ -205,7 +205,7 @@ void* hkLifoAllocator::blockAlloc(int numBytesIn)
 }
 }   // namespace ns_hkLifoAllocator_blockAlloc
 
-// @f4 0x141506d80
+// @f4 0x141506d80  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:99
 namespace ns_hkLifoAllocator_blockFree {
 struct hkLifoAllocator
 {
@@ -236,7 +236,7 @@ void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* p, int numBytes
 }
 }   // namespace ns_hkLifoAllocator_blockFree
 
-// @f4 0x141506dc0
+// @f4 0x141506dc0  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:104
 namespace ns_hkLifoAllocator_bufAlloc {
 class hkMemoryAllocator
 {
@@ -280,7 +280,7 @@ void* hkLifoAllocator::bufAlloc(int& reqNumBytesInOut)
 }
 }   // namespace ns_hkLifoAllocator_bufAlloc
 
-// @f4 0x141506e00
+// @f4 0x141506e00  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:110
 namespace ns_hkLifoAllocator_bufFree {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -314,7 +314,7 @@ void hkLifoAllocator::bufFree(void* p, int numBytes) {
 }
 }   // namespace ns_hkLifoAllocator_bufFree
 
-// @f4 0x141506e40
+// @f4 0x141506e40  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:115
 namespace ns_hkLifoAllocator_bufRealloc {
 class hkLifoAllocator {
 public:
@@ -355,7 +355,7 @@ void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* pold, int old
 }
 }   // namespace ns_hkLifoAllocator_bufRealloc
 
-// @f4 0x141506f20
+// @f4 0x141506f20  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:146
 struct Checkpoint_506f20 {
     void* m_cur;
     void* m_next;
@@ -415,7 +415,7 @@ void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
     return slab;
 }
 
-// @f4 0x141507190
+// @f4 0x141507190  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:301
 namespace ns_hkLifoAllocator_slowBlockFree {
 // src: PC_PDB_2019 0x141507190
 
@@ -474,7 +474,7 @@ void hkLifoAllocator::slowBlockFree(void* p, int numBytesIn)
 }
 }   // namespace ns_hkLifoAllocator_slowBlockFree
 
-// @f4 0x1415071e0
+// @f4 0x1415071e0  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.cpp:240
 namespace ns_hkLifoAllocator_insertNonLifoFree {
 // src: PC_PDB_2019 0x1415071e0
 
@@ -555,7 +555,7 @@ void* hkLifoAllocator_scalar_deleting_dtor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141507550
+// @f4 0x141507550  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_void_clearAndDeallocate_hkLifoAllocator {
 class hkMemoryAllocator {
 public:
@@ -592,7 +592,7 @@ void hkArrayBase<void*>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_void_clearAndDeallocate_hkLifoAllocator
 
-// @f4 0x1415075b0
+// @f4 0x1415075b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator {
 // src: PC_PDB_2019 0x1415075b0
 
@@ -620,7 +620,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator
 
-// @f4 0x141507600
+// @f4 0x141507600  Havok/common/base/container/array/hkarray.inl:418
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandAt {
 
 
@@ -675,7 +675,7 @@ hkLifoAllocator::Implementation::NonLifoFree* hkArrayBase<hkLifoAllocator::Imple
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandAt
 
-// @f4 0x1415076b0
+// @f4 0x1415076b0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandOne {
 
 class hkArrayUtil
@@ -720,7 +720,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>;
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandOne
 
-// @f4 0x141507700
+// @f4 0x141507700  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_void_pushBack_hkLifoAllocator {
 
 class hkArrayUtil
@@ -766,7 +766,7 @@ public:
 template void hkArrayBase<void*>::_pushBack(hkMemoryAllocator& alloc, void* const& t);
 }   // namespace ns_hkArrayBase_void_pushBack_hkLifoAllocator
 
-// @f4 0x141507750
+// @f4 0x141507750  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -794,13 +794,13 @@ HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTab
     return slot;
 }
 
-// @f4 0x1415077f0
+// @f4 0x1415077f0  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.h:48
 int hkLifoAllocator_getAllocatedSize(__int64, __int64, int p)
 {
     return p;
 }
 
-// @f4 0x141507800
+// @f4 0x141507800  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_void_getCapacity {
 struct Object;
 
@@ -817,7 +817,7 @@ int hkArrayBase_void_getCapacity(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_void_getCapacity
 
-// @f4 0x141507810
+// @f4 0x141507810  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity {
 struct Object;
 
@@ -834,7 +834,7 @@ int hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity(Object* a
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity
 
-// @f4 0x141507820
+// @f4 0x141507820  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.h:47
 namespace ns_hkLifoAllocator_getMemoryStatistics {
 
 class hkLifoAllocator : public hkMemoryAllocator
@@ -849,7 +849,7 @@ void hkLifoAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& u
 }
 }   // namespace ns_hkLifoAllocator_getMemoryStatistics
 
-// @f4 0x141507830
+// @f4 0x141507830  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_void_getSize {
 // src: PC_PDB_2019 0x141507830  void hkArrayBase<void*>::popBack(int numToRemove)
 struct hkArrayBase
@@ -865,7 +865,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_void_getSize
 
-// @f4 0x141507840
+// @f4 0x141507840  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getSize {
 // src: PC_PDB_2019 0x141507840  int hkArrayBase<void*>::getSize() const
 struct hkArrayBase
@@ -881,7 +881,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getSize
 
-// @f4 0x141507850
+// @f4 0x141507850  Havok/common/base/container/array/hkarray.inl:59
 namespace ns_hkArrayBase_void_isEmpty {
 struct Object;
 struct Object2;
@@ -905,7 +905,7 @@ Object2* hkArrayBase_void_isEmpty(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkArrayBase_void_isEmpty
 
-// @f4 0x141507860
+// @f4 0x141507860  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_void_popBack {
 // src: PC_PDB_2019 0x141507860  hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::popBack
 struct hkArrayBase
@@ -921,7 +921,7 @@ void hkArrayBase::popBack(int numToRemove)
 }
 }   // namespace ns_hkArrayBase_void_popBack
 
-// @f4 0x141507870
+// @f4 0x141507870  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack {
 // src: PC_PDB_2019 0x141507870  hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::popBack
 struct hkArrayBase

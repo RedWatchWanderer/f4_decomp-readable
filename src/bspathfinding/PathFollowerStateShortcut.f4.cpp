@@ -8,7 +8,7 @@
 #include "shared/IPathFollowerState.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1425693f0
+// @f4 0x1425693f0  bspathfinding/PathFollowerStateShortcut.cpp:52
 struct Ref {
  virtual void Delete(unsigned); virtual void slot1(); virtual void getClassType(); virtual void Release();
  union { long refs; struct { unsigned short count, flags; }; };
@@ -23,7 +23,7 @@ extern void* PathFollowerStateShortcut_vftable[];
 struct Object {void** vtable;void* unknown;Ref* ref;void IPathFollowerState_dtor();void PathFollowerStateShortcut_dtor();};
 void Object::PathFollowerStateShortcut_dtor(){vtable=PathFollowerStateShortcut_vftable;{Context context(0x32);if(ref)ref->Drop();ref=0;}if(ref)ref->Drop();ref=0;IPathFollowerState_dtor();}
 
-// @f4 0x142569b40
+// @f4 0x142569b40  bspathfinding/PathFollowerStateShortcut.cpp:75
 // This unit's copy of the internal-linkage header constant fBS2HkScaleSC (1 / Havok scale), set at startup.
 extern const float fBS2HkScaleSC_PathFollowerStateShortcut;
 

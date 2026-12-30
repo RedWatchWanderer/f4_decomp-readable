@@ -26,7 +26,7 @@
 #include "BSFixedString.h"
 #include "types/BSAudioListener.h"
 
-// @f4 0x141af1270
+// @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
 extern char XAudio2Name;
 
@@ -42,7 +42,7 @@ const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
 }
 }   // namespace ns_BSXAudio2Audio_GetSystemName
 
-// @f4 0x141af1280
+// @f4 0x141af1280  bsaudio/xaudio2/BSXAudio2Audio.cpp:795
 namespace ns_BSXAudio2Audio_ctor {
 struct BSXAudio2Audio
 {
@@ -66,7 +66,7 @@ BSXAudio2Audio* BSXAudio2Audio_ctor(BSXAudio2Audio* apThis)
 }
 }   // namespace ns_BSXAudio2Audio_ctor
 
-// @f4 0x141af12c0
+// @f4 0x141af12c0  bsaudio/xaudio2/BSXAudio2Audio.cpp:801
 namespace ns_BSXAudio2Audio_dtor {
 extern "C" void* BSXAudio2Audio_vftable;
 extern "C" void BSXAudio2GameSound_ClearDefaultOutputMatrices();
@@ -91,7 +91,7 @@ extern "C" void BSXAudio2Audio_dtor(BSXAudio2Audio* self)
 }
 }   // namespace ns_BSXAudio2Audio_dtor
 
-// @f4 0x141af1310
+// @f4 0x141af1310  bsaudio/xaudio2/BSXAudio2Audio.cpp:812
 namespace ns_BSXAudio2Audio_QMasteringVoice {
 struct IXAudio2MasteringVoice;
 
@@ -117,7 +117,7 @@ IXAudio2MasteringVoice* BSXAudio2Audio::QMasteringVoice(bool aProtected) const {
 }
 }   // namespace ns_BSXAudio2Audio_QMasteringVoice
 
-// @f4 0x141af1340
+// @f4 0x141af1340  bsaudio/xaudio2/BSXAudio2Audio.cpp:819
 namespace ns_BSXAudio2Audio_QChannelMask {
 // src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
 struct Audio {
@@ -136,7 +136,7 @@ unsigned int BSXAudio2Audio_QChannelMask()
 }
 }   // namespace ns_BSXAudio2Audio_QChannelMask
 
-// @f4 0x141af1360
+// @f4 0x141af1360  bsaudio/xaudio2/BSXAudio2Audio.cpp:909
 namespace ns_BSXAudio2Audio_QXAudio2InstancePtr {
 // src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
 struct Audio {
@@ -156,7 +156,7 @@ void* BSXAudio2Audio_QXAudio2InstancePtr()
 }
 }   // namespace ns_BSXAudio2Audio_QXAudio2InstancePtr
 
-// @f4 0x141af1380
+// @f4 0x141af1380  bsaudio/xaudio2/BSXAudio2Audio.cpp:922
 namespace ns_BSXAudio2Audio_GetCompatableSourceVoice {
 struct IXAudio2VoiceCallback;
 struct tWAVEFORMATEX;
@@ -179,7 +179,7 @@ void BSXAudio2Audio::BSXAudio2Audio_GetCompatableSourceVoice(void* apFormat, voi
 }
 }   // namespace ns_BSXAudio2Audio_GetCompatableSourceVoice
 
-// @f4 0x141af1420
+// @f4 0x141af1420  bsaudio/xaudio2/BSXAudio2Audio.cpp:935
 namespace ns_BSXAudio2Audio_PatchVoiceToReverbIndex {
 class BSXAudio2Audio;
 extern void* spMainGraph;
@@ -198,7 +198,7 @@ void BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2Audio* object, uint64_t apV
 }
 }   // namespace ns_BSXAudio2Audio_PatchVoiceToReverbIndex
 
-// @f4 0x141af1460
+// @f4 0x141af1460  bsaudio/xaudio2/BSXAudio2Audio.cpp:947
 namespace ns_BSXAudio2Audio_SetReverbSendOnVoice {
 class BSXAudio2Audio;
 struct IXAudio2SourceVoice;
@@ -218,7 +218,7 @@ void BSXAudio2Audio_SetReverbSendOnVoice(BSXAudio2Audio* unused, IXAudio2SourceV
 }
 }   // namespace ns_BSXAudio2Audio_SetReverbSendOnVoice
 
-// @f4 0x141af14a0
+// @f4 0x141af14a0  bsaudio/xaudio2/BSXAudio2Audio.cpp:959
 namespace ns_BSXAudio2Audio_SetMonitorSendOnVoice {
 class BSXAudio2Audio;
 struct IXAudio2SourceVoice;
@@ -237,7 +237,7 @@ void* BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoic
 }
 }   // namespace ns_BSXAudio2Audio_SetMonitorSendOnVoice
 
-// @f4 0x141af1820
+// @f4 0x141af1820  bsaudio/xaudio2/BSXAudio2Audio.cpp:969
 namespace ns_BSXAudio2Audio_ApplyReverbType {
 struct EffectDispatcher;
 struct TimedEffect;
@@ -258,7 +258,7 @@ void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, cons
 }
 }   // namespace ns_BSXAudio2Audio_ApplyReverbType
 
-// @f4 0x141af1d20
+// @f4 0x141af1d20  bsaudio/xaudio2/BSXAudio2Audio.cpp:1067
 namespace ns_BSXAudio2Audio_GetReceiver {
 // BSSpinLock::Lock
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
@@ -330,7 +330,7 @@ SoundName BSXAudio2Audio::BSXAudio2Audio_GetReceiver(uint32_t auiMonitorID)
 }
 }   // namespace ns_BSXAudio2Audio_GetReceiver
 
-// @f4 0x141af1e20
+// @f4 0x141af1e20  bsaudio/xaudio2/BSXAudio2Audio.cpp:1078
 namespace ns_BSXAudio2Audio_SetSpeedOfSound {
 // src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
 struct Audio {
@@ -357,7 +357,7 @@ long BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnits
 }
 }   // namespace ns_BSXAudio2Audio_SetSpeedOfSound
 
-// @f4 0x141af1e40
+// @f4 0x141af1e40  bsaudio/xaudio2/BSXAudio2Audio.cpp:1086
 namespace ns_BSXAudio2Audio_GetDeviceInfo {
 // src: reasoned; the global audio object at 0x145b0d6c0 (pointer at +8, channel mask at +0x128)
 struct Audio {
@@ -381,7 +381,7 @@ void BSXAudio2Audio_GetDeviceInfo()
 }
 }   // namespace ns_BSXAudio2Audio_GetDeviceInfo
 
-// @f4 0x141af1f90
+// @f4 0x141af1f90  bsaudio/xaudio2/BSXAudio2Audio.cpp:787
 class Object {
 public:
     virtual void DeletingDestructor(unsigned int flags);
@@ -401,7 +401,7 @@ void BSXAudio2Audio_KillSDM()
     registerBSXAudio2Audio = 0;
 }
 
-// @f4 0x141af1fe0
+// @f4 0x141af1fe0  bsaudio/xaudio2/BSXAudio2Audio.cpp:757
 namespace ns_CreateGraphs {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -447,7 +447,7 @@ bool CreateGraphs() throw()
 }
 }   // namespace ns_CreateGraphs
 
-// @f4 0x141af2140
+// @f4 0x141af2140  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_XAudio2Monitor {
 namespace BSContainer
 {
@@ -589,7 +589,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor& functor)
 template BSContainer::ForEachResult BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128> >::ForEach<MonitorReleaser>(MonitorReleaser& functor);
 }   // namespace ns_BSTArray_ForEach_XAudio2Monitor
 
-// @f4 0x141af21e0
+// @f4 0x141af21e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -687,7 +687,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio
 
-// @f4 0x141af2350
+// @f4 0x141af2350  bscore/BSTScatterTable.h:1058
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -718,7 +718,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
     return result;
 }
 
-// @f4 0x141af23f0
+// @f4 0x141af23f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSXAudio2Audio {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -787,7 +787,7 @@ AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAud
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BSXAudio2Audio
 
-// @f4 0x141af2440
+// @f4 0x141af2440  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSXAudio2Audio {
 class BSAudio;
 template <class T0, class T1, uint32_t N2>
@@ -839,7 +839,7 @@ AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Audio, BSAudio >, BSTCreateFactor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSXAudio2Audio
 
-// @f4 0x141af2490
+// @f4 0x141af2490  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -853,7 +853,7 @@ InitializedOwner* BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor(InitializedOwner* se
 }
 }   // namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor
 
-// @f4 0x141af24c0
+// @f4 0x141af24c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -876,7 +876,7 @@ PointerListB* BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor(Pointe
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor
 
-// @f4 0x141af24f0
+// @f4 0x141af24f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -910,7 +910,7 @@ TargetObject* BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor(Target
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor
 
-// @f4 0x141af2550
+// @f4 0x141af2550  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -922,7 +922,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor(voi
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor
 
-// @f4 0x141af2580
+// @f4 0x141af2580  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -942,7 +942,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t a, const void* s,
     return this;
 }
 
-// @f4 0x141af25c0
+// @f4 0x141af25c0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_XAudio2Monitor_8_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -976,7 +976,7 @@ TargetObject* BSTSmallArray_XAudio2Monitor_8_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_XAudio2Monitor_8_ctor
 
-// @f4 0x141af2610
+// @f4 0x141af2610  bsaudio/xaudio2/BSXAudio2Audio.cpp:467
 namespace ns_BSXAudio2Graph_ctor {
 // The default reverb parameters of a graph entry (the I3DL2 default preset).
 static const XAUDIO2FX_REVERB_I3DL2_PARAMETERS DefaultReverbParamsC = XAUDIO2FX_I3DL2_PRESET_DEFAULT;
@@ -1043,7 +1043,7 @@ BSXAudio2Graph::BSXAudio2Graph(bool aProtected)
 }
 }   // namespace ns_BSXAudio2Graph_ctor
 
-// @f4 0x141af27c0
+// @f4 0x141af27c0  bsaudio/xaudio2/BSXAudio2Audio.cpp:121
 namespace ns_MonitorAPO_ctor {
 class MonitorAPO;
 class AudioEffectRegistration;
@@ -1081,7 +1081,7 @@ MonitorAPO* InitializeAudioMonitor(MonitorAPO* monitor, float afDecayHalflife)
 }
 }   // namespace ns_MonitorAPO_ctor
 
-// @f4 0x141af2820
+// @f4 0x141af2820  bsaudio/xaudio2/BSXAudio2Audio.cpp:66
 namespace ns_ReverbSendData_ctor {
 // XAudio2 2.7 (DirectX SDK June 2010) I3DL2 reverb parameters, xaudio2fx.h
 #pragma pack(push, 1)
@@ -1159,7 +1159,7 @@ void AllocatorArray::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor()
 }
 }   // namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor
 
-// @f4 0x141af2900
+// @f4 0x141af2900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1185,7 +1185,7 @@ void AllocatorArray::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor
 
-// @f4 0x141af2930
+// @f4 0x141af2930  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor {
 // BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1289,7 +1289,7 @@ void SmallArray::BSTSmallArray_XAudio2Monitor_8_dtor()
 }
 }   // namespace ns_BSTSmallArray_XAudio2Monitor_8_dtor
 
-// @f4 0x141af2a10
+// @f4 0x141af2a10  bsaudio/xaudio2/BSXAudio2Audio.cpp:477
 namespace ns_BSXAudio2Graph_dtor {
 // The engine-callback interface the graph implements: the three slots of its
 // vtable.  src: RTTI (??_7BSXAudio2Graph@?A0x10161111@@6B@ lists exactly these)
@@ -1405,7 +1405,7 @@ BSXAudio2Graph::~BSXAudio2Graph()
 }
 }   // namespace ns_BSXAudio2Graph_dtor
 
-// @f4 0x141af2a80
+// @f4 0x141af2a80  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assign {
 void BSXAudio2Graph_scalar_deleting_dtor(void* object, unsigned int flags);
 
@@ -1427,7 +1427,7 @@ Owner* BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assign(Own
 }
 }   // namespace ns_BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assign
 
-// @f4 0x141af2b70
+// @f4 0x141af2b70  bsaudio/xaudio2/BSXAudio2Audio.cpp:191
 struct VirtualObject
 {
     virtual void unknown000();
@@ -1824,7 +1824,7 @@ void* MonitorAPO_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MonitorAPO_scalar_deleting_dtor
 
-// @f4 0x141af2fa0
+// @f4 0x141af2fa0  sdk/directx/include/xapobase.h:179
 // src: reasoned layout: a reference count at +0x2c
 struct Counted {
     char unk00[0x2c];
@@ -1837,7 +1837,7 @@ long CXAPOBase_AddRef(Counted* object)
     return _InterlockedIncrement(&object->refCount);
 }
 
-// @f4 0x141af3040
+// @f4 0x141af3040  bsaudio/xaudio2/BSXAudio2Audio.cpp:593
 namespace ns_BSXAudio2Graph_ApplyReverbType {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
@@ -1917,7 +1917,7 @@ void BSXAudio2Graph::BSXAudio2Graph_ApplyReverbType(uint8_t aucReverbIndex, BSIR
 }
 }   // namespace ns_BSXAudio2Graph_ApplyReverbType
 
-// @f4 0x141af3400
+// @f4 0x141af3400  sdk/directx/include/xapobase.h:234
 namespace ns_CXAPOBase_CalcInputFrames {
 // src: RTTI — MonitorAPO lives in an anonymous namespace in the game's type info.
 namespace {
@@ -1936,11 +1936,11 @@ int MonitorAPO::CXAPOBase_CalcInputFrames(unsigned int OutputFrameCount)
 }
 }   // namespace ns_CXAPOBase_CalcInputFrames
 
-// @f4 0x141af3410
+// @f4 0x141af3410  sdk/directx/include/xapobase.h:238
 // Returns the second argument unchanged.
 int CXAPOBase_CalcOutputFrames(int, int value) { return value; }
 
-// @f4 0x141af3420
+// @f4 0x141af3420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1966,7 +1966,7 @@ void NiCamera::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear(bool
 }
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Clear
 
-// @f4 0x141af3450
+// @f4 0x141af3450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear {
 // BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -2017,7 +2017,7 @@ void SmallArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear(bo
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear
 
-// @f4 0x141af34b0
+// @f4 0x141af34b0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSAudio {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -2032,7 +2032,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAudio(ChainTarget* apEntry, void* ap
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAudio
 
-// @f4 0x141af3500
+// @f4 0x141af3500  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Create {
 struct Result1;
 
@@ -2071,7 +2071,7 @@ Result1* BSTDerivedCreator_BSXAudio2Audio_BSAudio_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Create
 
-// @f4 0x141af3570
+// @f4 0x141af3570  bsaudio/xaudio2/BSXAudio2Audio.cpp:509
 struct Handler
 {
     virtual void unknown000();
@@ -2098,7 +2098,7 @@ bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t first, uint64_t
     return target->unknown048(first, second, third, 0, 0xffffffff, 0, value) >= 0;
 }
 
-// @f4 0x141af35b0
+// @f4 0x141af35b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAudio_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -2118,13 +2118,13 @@ void BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy(void*, BSAudio* apCreatedO
 }   // namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy
 #pragma pop_macro("BSAudio_DESTRUCTOR_DECLARED")
 
-// @f4 0x141af35d0
+// @f4 0x141af35d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x141af35e0
+// @f4 0x141af35e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_DestructItems()
@@ -2132,7 +2132,7 @@ void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_DestructItems()
 }
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_DestructItems
 
-// @f4 0x141af3840
+// @f4 0x141af3840  bsaudio/xaudio2/BSXAudio2Audio.cpp:659
 namespace ns_BSXAudio2Graph_GetDeviceInfo {
 extern const char str_empty[];
 extern const char str_Index_u_Name_ls_Channels_hu_ChannelMask[];
@@ -2217,7 +2217,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 }
 }   // namespace ns_BSXAudio2Graph_GetDeviceInfo
 
-// @f4 0x141af39e0
+// @f4 0x141af39e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorBSAudioEntry {
     void* key;
@@ -2253,7 +2253,7 @@ BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel
     return entry;
 }
 
-// @f4 0x141af3b20
+// @f4 0x141af3b20  sdk/directx/include/xapobase.h:212
 namespace ns_CXAPOBase_Initialize {
 class BSCXAPOWrapper;
 
@@ -2263,7 +2263,7 @@ int CXAPOBase_Initialize(const BSCXAPOWrapper*)
 }
 }   // namespace ns_CXAPOBase_Initialize
 
-// @f4 0x141af3b30
+// @f4 0x141af3b30  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -2286,7 +2286,7 @@ void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** data
     }
 }
 
-// @f4 0x141af3b50
+// @f4 0x141af3b50  bsaudio/xaudio2/BSXAudio2Audio.cpp:161
 // src: PC_PDB_2019 0x141af3b50  (`anonymous namespace'::MonitorAPO::LockForProcess)
 long MonitorAPO_LockForProcess(CXAPOBase* pThis, unsigned int auiInputParamCount,
                    const XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS* apInputParams,
@@ -2312,7 +2312,7 @@ long MonitorAPO_LockForProcess(CXAPOBase* pThis, unsigned int auiInputParamCount
     return pThis->CXAPOBase::LockForProcess(auiInputParamCount, apInputParams, auiOutputParamCount, apOutputParams);
 }
 
-// @f4 0x141af3c00
+// @f4 0x141af3c00  bscore/BSTArray.inl:1478
 // Stand-in for the container this move request runs on.  src: layout from the call site —
 // a flag dword, an 8-byte item-buffer slot, and the BSTArrayBase part at +0x88.
 struct ItemContainer {
@@ -2336,13 +2336,13 @@ void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_MoveItems(ItemContai
     container->base.MoveItems(items, destIndex, srcIndex, count, 0x10);
 }
 
-// @f4 0x141af3c40
+// @f4 0x141af3c40  bsaudio/xaudio2/BSXAudio2Audio.cpp:747
 // Does nothing (an empty override or callback).
 void BSXAudio2Graph_OnCriticalError()
 {
 }
 
-// @f4 0x141af3c50
+// @f4 0x141af3c50  bsaudio/xaudio2/BSXAudio2Audio.cpp:702
 namespace ns_BSXAudio2Graph_OnProcessingPassEnd {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -2435,13 +2435,13 @@ void BSXAudio2Graph::UpdateReverb() {
 }
 }   // namespace ns_BSXAudio2Graph_OnProcessingPassEnd
 
-// @f4 0x141af3ec0
+// @f4 0x141af3ec0  bsaudio/xaudio2/BSXAudio2Audio.cpp:746
 // Does nothing (an empty override or callback).
 void BSXAudio2Graph_OnProcessingPassStart()
 {
 }
 
-// @f4 0x141af3ed0
+// @f4 0x141af3ed0  bsaudio/xaudio2/BSXAudio2Audio.cpp:560
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSXAudio2Graph_PatchVoiceToReverbIndex {
@@ -2591,7 +2591,7 @@ void BSXAudio2Graph::PatchVoiceToReverbIndex(IXAudio2SourceVoice *apVoice, unsig
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141af41f0
+// @f4 0x141af41f0  bsaudio/xaudio2/BSXAudio2Audio.cpp:495
 namespace ns_BSXAudio2Graph_QChannelMask {
 struct BSXAudio2Graph {
     char m_pad[0x128];
@@ -2602,7 +2602,7 @@ struct BSXAudio2Graph {
 int BSXAudio2Graph::QChannelMask() { return uiMasterChannelMask; }
 }   // namespace ns_BSXAudio2Graph_QChannelMask
 
-// @f4 0x141af4200
+// @f4 0x141af4200  bsaudio/BSAudio.h:70
 namespace ns_BSAudioMonitor_Request_QID {
 struct Request {
     uint32_t fSendLevel;
@@ -2615,7 +2615,7 @@ unsigned int Request::QID() {
 }
 }   // namespace ns_BSAudioMonitor_Request_QID
 
-// @f4 0x141af4210
+// @f4 0x141af4210  bsaudio/xaudio2/BSXAudio2Audio.cpp:494
 namespace ns_BSXAudio2Graph_QMasteringVoice {
 struct IXAudio2MasteringVoice;
 struct BSXAudio2Graph {
@@ -2630,7 +2630,7 @@ void* BSXAudio2Graph::QMasteringVoice() {
 }
 }   // namespace ns_BSXAudio2Graph_QMasteringVoice
 
-// @f4 0x141af4220
+// @f4 0x141af4220  bsaudio/xaudio2/BSXAudio2Audio.cpp:213
 namespace ns_QMonitorVoice {
 extern int32_t ActiveMonitorsA;
 extern void* ActiveMonitorsA_ExtendedBuffer_Core_Buffer_InternalA_0;
@@ -2670,7 +2670,7 @@ void* QMonitorVoice(uint32_t auiID)
 }
 }   // namespace ns_QMonitorVoice
 
-// @f4 0x141af4280
+// @f4 0x141af4280  bsaudio/BSAudio.h:101
 struct UnknownRecord
 {
     int unk00;
@@ -2684,7 +2684,7 @@ int BSAudio_QOutputChannels(const UnknownRecord* record)
     return record->unk10;
 }
 
-// @f4 0x141af4290
+// @f4 0x141af4290  bsaudio/xaudio2/BSXAudio2Audio.cpp:496
 namespace ns_BSXAudio2Graph_QOutputChannels {
 struct BSXAudio2Graph {
     char m_pad[0x12c];
@@ -2695,13 +2695,13 @@ struct BSXAudio2Graph {
 int BSXAudio2Graph::QOutputChannels() { return uiOutputChannels; }
 }   // namespace ns_BSXAudio2Graph_QOutputChannels
 
-// @f4 0x141af42a0
+// @f4 0x141af42a0  bsaudio/xaudio2/BSXAudio2Audio.cpp:223
 int QPreferredProcessor()
 {
     return -1;
 }
 
-// @f4 0x141af42b0
+// @f4 0x141af42b0  bsaudio/xaudio2/BSXAudio2Audio.cpp:415
 // name: 0x88-byte entry table
 
 // src: reasoned name (indexes a table of 0x88-byte entries by a small type code, clamping codes >= 2 to 0)
@@ -2713,7 +2713,7 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
     return *(void**)((char*)base + (static_cast<uint64_t>(index) + 1) * 0x88);
 }
 
-// @f4 0x141af42d0
+// @f4 0x141af42d0  bsaudio/BSAudio.h:69
 namespace ns_BSAudioMonitor_Request_QSendLevel {
 struct Request {
     float fSendLevel;
@@ -2725,14 +2725,14 @@ float Request::QSendLevel() {
 }
 }   // namespace ns_BSAudioMonitor_Request_QSendLevel
 
-// @f4 0x141af42e0
+// @f4 0x141af42e0  bsaudio/xaudio2/BSXAudio2Audio.cpp:254
 // Small stub that returns zero; purpose in this block not identified yet.
 int QSourceVoiceFlags()
 {
     return 0;
 }
 
-// @f4 0x141af42f0
+// @f4 0x141af42f0  bsaudio/xaudio2/BSXAudio2Audio.cpp:497
 // movzx eax, byte ptr [rcx + 0x131]. // src: reasoned name
 
 unsigned char BSXAudio2Graph_QValid(void* self, void* a2)
@@ -2740,14 +2740,14 @@ unsigned char BSXAudio2Graph_QValid(void* self, void* a2)
     return *(unsigned char*)((char*)self + 0x131);
 }
 
-// @f4 0x141af4300
+// @f4 0x141af4300  bsaudio/xaudio2/BSXAudio2Audio.cpp:234
 // QXAudio2InitFlags: returns zero.
 int QXAudio2InitFlags()
 {
     return 0;
 }
 
-// @f4 0x141af4310
+// @f4 0x141af4310  bsaudio/xaudio2/BSXAudio2Audio.cpp:493
 namespace ns_BSXAudio2Graph_QXAudio2Instance {
 struct IXAudio2;
 struct BSXAudio2Graph {
@@ -2761,7 +2761,7 @@ void* BSXAudio2Graph::QXAudio2Instance() {
 }
 }   // namespace ns_BSXAudio2Graph_QXAudio2Instance
 
-// @f4 0x141af4320
+// @f4 0x141af4320  sdk/directx/include/xapobase.h:159
 namespace ns_CXAPOBase_QueryInterface {
 extern const GUID GUID_a90bc001_e897_e897_55e4_9e4700000000;
 extern const GUID GUID_00000000_0000_0000_c000_000000000046;
@@ -2790,7 +2790,7 @@ HRESULT CXAPOBase::QueryInterface(REFIID riid, void** ppInterface)
 }
 }   // namespace ns_CXAPOBase_QueryInterface
 
-// @f4 0x141af4390
+// @f4 0x141af4390  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSAudio {
 struct Arg;
 
@@ -2816,7 +2816,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSAudio(Arg* arName, Arg* apFacto
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSAudio
 
-// @f4 0x141af43b0
+// @f4 0x141af43b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSAudio {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -2881,7 +2881,7 @@ void HashMap::BSTScatterTableBase_Rehash_BSAudio()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSAudio
 
-// @f4 0x141af4480
+// @f4 0x141af4480  sdk/directx/include/xapobase.h:185
 class Counted_141af4480 {
 public:
     virtual void Slot00();
@@ -2913,7 +2913,7 @@ long CXAPOBase_Release(Counted_141af4480* object)
     return count;
 }
 
-// @f4 0x141af44b0
+// @f4 0x141af44b0  bscore/BSTArray.inl:1146
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize10_141af44b0(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x88);
@@ -2927,7 +2927,7 @@ void EraseInlineRangeByMovingTailOfItemSize10_141af44b0(uint8_t* fields, uint32_
     entries->size -= count;
 }
 
-// @f4 0x141af4520
+// @f4 0x141af4520  sdk/directx/include/xapobase.h:220
 namespace ns_CXAPOBase_Reset {
 class BSCXAPOWrapper;
 
@@ -2936,7 +2936,7 @@ void CXAPOBase_Reset(BSCXAPOWrapper*)
 }
 }   // namespace ns_CXAPOBase_Reset
 
-// @f4 0x141af4530
+// @f4 0x141af4530  bsaudio/xaudio2/BSXAudio2Audio.cpp:126
 struct Fade_141af4530 {
     char unk00[0x30];
     void* unk30;     // 30
@@ -2952,7 +2952,7 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float duration)
     fade->duration = duration > 0.001f ? duration : 0.001f;
 }
 
-// @f4 0x141af47a0
+// @f4 0x141af47a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2 {
 struct ScatterTable
 {
@@ -3002,7 +3002,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2
 
-// @f4 0x141af48f0
+// @f4 0x141af48f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2 {
 struct Result {
     unsigned char flag;
@@ -3037,7 +3037,7 @@ bool BSTScatterTableBase_SetAtImpl_BSAudio(Container* self, void** aKey, void* a
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2
 
-// @f4 0x141af4ad0
+// @f4 0x141af4ad0  bsaudio/xaudio2/BSXAudio2Audio.cpp:623
 namespace ns_BSXAudio2Graph_SetReverbSendOnVoice {
 struct BSXAudio2Graph
 {
@@ -3107,7 +3107,7 @@ void BSXAudio2Graph_SetReverbSendOnVoice(BSXAudio2Graph* table, IXAudio2SourceVo
 }
 }   // namespace ns_BSXAudio2Graph_SetReverbSendOnVoice
 
-// @f4 0x142aebdc0
+// @f4 0x142aebdc0  bsaudio/xaudio2/BSXAudio2Audio.cpp:202
 namespace ns_init_ActiveMonitorsA {
 struct GlobalObject;
 extern GlobalObject ActiveMonitorsA_iSize;
@@ -3123,7 +3123,7 @@ int init_ActiveMonitorsA()
 }
 }   // namespace ns_init_ActiveMonitorsA
 
-// @f4 0x142aebde0
+// @f4 0x142aebde0  bsaudio/xaudio2/BSXAudio2Audio.cpp:203
 namespace ns_init_InactiveMonitorsA {
 struct GlobalObject;
 extern GlobalObject InactiveMonitorsA_iSize;
@@ -3139,7 +3139,7 @@ int init_InactiveMonitorsA()
 }
 }   // namespace ns_init_InactiveMonitorsA
 
-// @f4 0x142aebe00
+// @f4 0x142aebe00  bsaudio/xaudio2/BSXAudio2Audio.cpp:201
 extern uint32_t MonitorLock_uiLockCount;
 
 void init_MonitorLock()
@@ -3147,7 +3147,7 @@ void init_MonitorLock()
     MonitorLock_uiLockCount = 0;
 }
 
-// @f4 0x142aebe10
+// @f4 0x142aebe10  bsaudio/xaudio2/BSXAudio2Audio.cpp:88
 extern char MonitorRegC_FriendlyName_8[0x1f0];
 extern __declspec(align(16)) char MonitorRegC_CopyrightInfo_0[0x5e];
 extern const __declspec(align(16)) char str_Copyright_c_2011_ZeniMax_Media[0x5e];
@@ -3172,7 +3172,7 @@ void init_MonitorRegC()
     MonitorRegC_MaxOutputBufferCount = 1;
 }
 
-// @f4 0x142aebef0
+// @f4 0x142aebef0  bsaudio/xaudio2/BSXAudio2Audio.cpp:43
 namespace ns_init_XAudio2Name {
 class BSFixedString;
 
@@ -3189,7 +3189,7 @@ void InitializeXAudio2FixedString()
 }
 }   // namespace ns_init_XAudio2Name
 
-// @f4 0x142aebf20
+// @f4 0x142aebf20  bsaudio/xaudio2/BSXAudio2Audio.cpp:751
 namespace ns_init_spMainGraph {
 void atexit_spMainGraph();
 void atexit_atonexit(void (*cleanup)());
@@ -3201,7 +3201,7 @@ void init_spMainGraph()
 }
 }   // namespace ns_init_spMainGraph
 
-// @f4 0x142aebf30
+// @f4 0x142aebf30  bsaudio/xaudio2/BSXAudio2Audio.cpp:752
 namespace ns_init_spProtectedGraph {
 void atexit_spProtectedGraph();
 void atexit_atonexit(void (*cleanup)());

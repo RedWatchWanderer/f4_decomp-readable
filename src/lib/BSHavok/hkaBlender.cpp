@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14201a8e0
+// @f4 0x14201a8e0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:11
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -85,7 +85,7 @@ void hkaBlender::blend(float *__restrict dst, const float *__restrict srcL, cons
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201aa90
+// @f4 0x14201aa90  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:77
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -129,7 +129,7 @@ void hkaBlender::blend(hkVector4f *__restrict dst, const hkVector4f *__restrict 
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201ab60
+// @f4 0x14201ab60  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:107
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSimdReal_1")
 namespace ns_hkaBlender_blend_hkQuaternionf {
@@ -243,7 +243,7 @@ void hkaBlender::blend( hkQuaternion* __restrict dst, const hkQuaternion* __rest
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSimdReal_1")
 
-// @f4 0x14201b060
+// @f4 0x14201b060  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:178
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaBlender_blend_hkQsTransformf {
 // Note: __forceinline on qlerp is the Havok SDK's own HK_FORCE_INLINE: hkaIndividualBlenderUtils.inl:61 (declaration) and :212 (definition), Havok 2014.1.0 r1; HK_FORCE_INLINE is __forceinline on MSVC (Common/Base/Types/hkBaseDefs.h:464).
@@ -381,7 +381,7 @@ void hkaBlender::blend(hkQsTransform* __restrict dst, const hkQsTransform* __res
 }   // namespace ns_hkaBlender_blend_hkQsTransformf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14201b9a0
+// @f4 0x14201b9a0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:273
 namespace ns_hkaBlender_blend_float_2 {
 // src: Havok 2014.1.0 r1 hkaBlender.h:14-22, hkaIndividualBlenderUtils.inl:114-210, hkaIndividualBlender.inl:272-316; PDB 1.10.155 0x14201b9a0
 
@@ -506,7 +506,7 @@ namespace hkaBlender
 }
 }   // namespace ns_hkaBlender_blend_float_2
 
-// @f4 0x14201bd90
+// @f4 0x14201bd90  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:320
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaBlender_blend_hkVector4f_float {
@@ -633,7 +633,7 @@ void hkaBlender::blend(
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14201c0c0
+// @f4 0x14201c0c0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:358
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaBlender_blend_hkQuaternionf_float_ROTATION_MODE {
 // Note: __forceinline on computeBlendFactorAndWeights1, computeBlendFactorAndWeightsAdditive1 and qlerp is the Havok SDK's own HK_FORCE_INLINE: hkaIndividualBlenderUtils.inl:51/56/61 (declarations) and :114/:201/:212 (definitions), Havok 2014.1.0 r1; HK_FORCE_INLINE is __forceinline on MSVC (Common/Base/Types/hkBaseDefs.h:464).
@@ -809,7 +809,7 @@ void hkaBlender::blend(hkQuaternion* __restrict dst, hkReal* weightsOut, const h
 }   // namespace ns_hkaBlender_blend_hkQuaternionf_float_ROTATION_MODE
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14201c8f0
+// @f4 0x14201c8f0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:439
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSimdReal_0")
 #pragma push_macro("hkSimdReal_1")
@@ -1047,7 +1047,7 @@ void hkaBlender::blend( hkQsTransform* __restrict dst, hkReal* weightsOut,const 
 #pragma pop_macro("hkSimdReal_0")
 #pragma pop_macro("hkSimdReal_1")
 
-// @f4 0x14201d5b0
+// @f4 0x14201d5b0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:541
 #pragma push_macro("g_vectordConstants")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1078,7 +1078,7 @@ void mul(hkFloat32* __restrict dst, const hkFloat32* __restrict srcL, const hkFl
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201d770
+// @f4 0x14201d770  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:557
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaBlender_mul_hkQuaternionf {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1097,7 +1097,7 @@ void mul(hkQuaternionf* __restrict dst, const hkQuaternionf* __restrict srcL, co
 }   // namespace ns_hkaBlender_mul_hkQuaternionf
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14201d820
+// @f4 0x14201d820  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:565
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1127,7 +1127,7 @@ void hkaBlender::mul(hkQsTransformf *__restrict dst, const hkQsTransformf *__res
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201d9f0
+// @f4 0x14201d9f0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:573
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1157,7 +1157,7 @@ void hkaBlender::mulInv(hkQsTransformf *__restrict dst, const hkQsTransformf *__
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201dcd0
+// @f4 0x14201dcd0  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:607
 namespace ns_hkaBlender_rotate {
 // src: PC_PDB_2019 0x14201dcd0
 // hkaBlender::rotate(hkVector4f* dst, hkQuaternionf const* srcL, hkVector4f const* srcR, int n)
@@ -1184,7 +1184,7 @@ void rotate(hkVector4f* __restrict dst, hkQuaternionf const* __restrict srcL, hk
 }
 }   // namespace ns_hkaBlender_rotate
 
-// @f4 0x14201dd90
+// @f4 0x14201dd90  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:615
 namespace ns_hkaBlender_rotateInv {
 // src: PC_PDB_2019 0x14201dd90
 
@@ -1220,7 +1220,7 @@ void rotateInv(hkVector4f* __restrict dst, const hkQuaternionf* __restrict srcL,
 }
 }   // namespace ns_hkaBlender_rotateInv
 
-// @f4 0x14201de50
+// @f4 0x14201de50  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:623
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1250,7 +1250,7 @@ void hkaBlender::transform(hkVector4f *__restrict dst, const hkQsTransformf *__r
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201df10
+// @f4 0x14201df10  Havok/animation/animation/playback/utilities/hkaindividualblender.inl:631
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1280,7 +1280,7 @@ void hkaBlender::transformInv(hkVector4f *__restrict dst, const hkQsTransformf *
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14201e420
+// @f4 0x14201e420  Havok/animation/animation/playback/utilities/hkaindividualblenderutils.inl:118
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkaIndividualBlenderUtilities_computeBlendFactorAndWeights1 {

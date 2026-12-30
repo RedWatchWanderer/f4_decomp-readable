@@ -12,7 +12,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cc7af0
+// @f4 0x141cc7af0  bsmain/BSOcclusionBox.cpp:100
 namespace ns_BSOcclusionBox_CreateClone {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -63,7 +63,7 @@ BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& arClone
 }
 }   // namespace ns_BSOcclusionBox_CreateClone
 
-// @f4 0x141cc7b90
+// @f4 0x141cc7b90  bsmain/BSOcclusionBox.cpp:112
 namespace ns_BSOcclusionBox_CopyMembers {
 struct BSOcclusionBox;
 struct Arg1;
@@ -100,7 +100,7 @@ void BSOcclusionBox::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSOcclusionBox_CopyMembers
 
-// @f4 0x141cc8190
+// @f4 0x141cc8190  bsmain/BSOcclusionBox.cpp:188
 extern "C" void BSOcclusionBox_UpdateVertices(void* self);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -110,7 +110,7 @@ extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
     memcpy_s(dest, 0x80, reinterpret_cast<uint8_t*>(self) + 0x150, 0x80);
 }
 
-// @f4 0x141cc8820
+// @f4 0x141cc8820  bsmain/BSOcclusionBox.cpp:511
 namespace ns_BSOcclusionBox_GetFrustumPlanes {
 
 // The object the values are read from.
@@ -135,7 +135,7 @@ bool BSOcclusionBox::GetFrustumPlanes(void* aCamera, NiFrustumPlanes* akPlanes0,
 }
 }   // namespace ns_BSOcclusionBox_GetFrustumPlanes
 
-// @f4 0x141cc9860
+// @f4 0x141cc9860  bsmain/BSOcclusionBox.cpp:83
 class BSOcclusionBox;
 
 bool BSOcclusionBox_GetIsPlane(const BSOcclusionBox*)
@@ -143,7 +143,7 @@ bool BSOcclusionBox_GetIsPlane(const BSOcclusionBox*)
     return false;
 }
 
-// @f4 0x141cc9870
+// @f4 0x141cc9870  bsmain/BSOcclusionBox.cpp:88
 class BSOcclusionBox;
 
 bool BSOcclusionBox_GetIsBox(const BSOcclusionBox*)
@@ -151,7 +151,7 @@ bool BSOcclusionBox_GetIsBox(const BSOcclusionBox*)
     return true;
 }
 
-// @f4 0x141cc9880
+// @f4 0x141cc9880  bsmain/BSOcclusionShape.h:59
 namespace ns_BSOcclusionShape_ctor_NiPoint3 {
 extern "C" const unsigned char BSOcclusionShape_vftable[];
 extern "C" void NiObject_ctor(void* object);
@@ -194,7 +194,7 @@ BSOcclusionShape* BSOcclusionShape_ctor(  // src: PDB 1.10.155 BSOcclusionShape:
 }
 }   // namespace ns_BSOcclusionShape_ctor_NiPoint3
 
-// @f4 0x141cc98f0
+// @f4 0x141cc98f0  bsmain/BSOcclusionBox.h:45
 namespace ns_BSOcclusionBox_dtor {
 
 extern const void* BSOcclusionBox_vftable[];
@@ -267,7 +267,7 @@ void* BSOcclusionBox_scalar_deleting_dtor(BSOcclusionBox* apArg1, int apArg2)
 }
 }   // namespace ns_BSOcclusionBox_scalar_deleting_dtor
 
-// @f4 0x141cc99f0
+// @f4 0x141cc99f0  bsmain/BSOcclusionBox.h:38
 namespace ns_BSOcclusionBox_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSOcclusionBox_ms_RTTI;
@@ -284,7 +284,7 @@ const NiRTTI* BSOcclusionBox::GetRTTI() const
 }
 }   // namespace ns_BSOcclusionBox_GetRTTI
 
-// @f4 0x141cc9a00
+// @f4 0x141cc9a00  bsmain/BSOcclusionShape.h:96
 // A global singleton instance.
 extern char BSOcclusionShape_kAdjustedViewPlanes[];
 
@@ -294,7 +294,7 @@ void* BSOcclusionShape_QAdjustedViewPlanes()
     return BSOcclusionShape_kAdjustedViewPlanes;
 }
 
-// @f4 0x142af4ac0
+// @f4 0x142af4ac0  bsmain/BSOcclusionBox.cpp:32
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOcclusionBox_ms_RTTI;

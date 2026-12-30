@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
 
-// @f4 0x1404341e0
+// @f4 0x1404341e0  shared/tesforms/world/TESObjectREFR_Events.cpp:44
 namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate {
 namespace BSStringPool { class Entry; }
 
@@ -179,7 +179,7 @@ bool REFREventCallbacks::IEventCallback::LoadAndCreate(const BSStorage& akStorag
 }
 }   // namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate
 
-// @f4 0x140434650
+// @f4 0x140434650  shared/tesforms/world/TESObjectREFR_Events.cpp:2127
 namespace ns_TESHitEvent_GetSourceFormID {
 // A reference-counted object.  src: PC_PDB_2019 NiRefObject
 class NiRefObject {
@@ -409,7 +409,7 @@ unsigned int TESHitEvent::GetSourceFormID() const
 }
 }   // namespace ns_TESHitEvent_GetSourceFormID
 
-// @f4 0x140434d40
+// @f4 0x140434d40  shared/tesforms/world/TESObjectREFR_Events.cpp:327
 namespace ns_TESObjectREFR_Events_SendBookRead {
 
 
@@ -445,7 +445,7 @@ namespace TESObjectREFR_Events {
 }  // namespace TESObjectREFR_Events
 }   // namespace ns_TESObjectREFR_Events_SendBookRead
 
-// @f4 0x140434db0
+// @f4 0x140434db0  shared/tesforms/world/TESObjectREFR_Events.cpp:334
 namespace ns_TESObjectREFR_Events_RegisterForCellAttachDetach {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -491,7 +491,7 @@ void RegisterForCellAttachDetach(BSTEventSink<TESCellAttachDetachEvent>* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCellAttachDetach
 
-// @f4 0x140434ea0
+// @f4 0x140434ea0  shared/tesforms/world/TESObjectREFR_Events.cpp:357
 namespace ns_TESObjectREFR_Events_RegisterForCellFullyLoaded {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -537,7 +537,7 @@ void RegisterForCellFullyLoaded(BSTEventSink<TESCellFullyLoadedEvent>* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCellFullyLoaded
 
-// @f4 0x140434f60
+// @f4 0x140434f60  shared/tesforms/world/TESObjectREFR_Events.cpp:379
 namespace ns_TESObjectREFR_Events_RegisterForCellReadyToApplyDecals {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -583,7 +583,7 @@ void RegisterForCellReadyToApplyDecals(BSTEventSink<TESCellReadyToApplyDecalsEve
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCellReadyToApplyDecals
 
-// @f4 0x140435280
+// @f4 0x140435280  shared/tesforms/world/TESObjectREFR_Events.cpp:672
 namespace ns_TESObjectREFR_Events_SendCommandModeEnter {
 struct NiRefObject
 {
@@ -648,7 +648,7 @@ void TESObjectREFR_Events_SendCommandModeEnter(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeEnter
 
-// @f4 0x140435340
+// @f4 0x140435340  shared/tesforms/world/TESObjectREFR_Events.cpp:693
 namespace ns_TESObjectREFR_Events_SendCommandModeExit {
 
 struct NiRefObject
@@ -715,7 +715,7 @@ void TESObjectREFR_Events_SendCommandModeExit(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeExit
 
-// @f4 0x1404359b0
+// @f4 0x1404359b0  shared/tesforms/world/TESObjectREFR_Events.cpp:563
 namespace ns_TESObjectREFR_Events_SendEnterBleedout {
 
 struct NiRefObject
@@ -782,7 +782,7 @@ void TESObjectREFR_Events_SendEnterBleedout(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendEnterBleedout
 
-// @f4 0x140435a70
+// @f4 0x140435a70  shared/tesforms/world/TESObjectREFR_Events.cpp:585
 namespace ns_TESObjectREFR_Events_SendEnterSneaking {
 
 struct NiRefObject
@@ -849,7 +849,7 @@ void TESObjectREFR_Events_SendEnterSneaking(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendEnterSneaking
 
-// @f4 0x140435b30
+// @f4 0x140435b30  shared/tesforms/world/TESObjectREFR_Events.cpp:607
 namespace ns_TESObjectREFR_Events_SendEscortWaitStart {
 
 struct NiRefObject
@@ -916,7 +916,7 @@ void TESObjectREFR_Events_SendEscortWaitStart(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendEscortWaitStart
 
-// @f4 0x140435bf0
+// @f4 0x140435bf0  shared/tesforms/world/TESObjectREFR_Events.cpp:628
 namespace ns_TESObjectREFR_Events_SendEscortWaitStop {
 
 struct NiRefObject
@@ -983,7 +983,7 @@ void TESObjectREFR_Events_SendEscortWaitStop(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendEscortWaitStop
 
-// @f4 0x1404361a0
+// @f4 0x1404361a0  shared/tesforms/world/TESObjectREFR_Events.cpp:862
 namespace ns_TESObjectREFR_Events_SendHit_HitData {
 class BSFixedString
 {
@@ -1069,7 +1069,7 @@ void TESObjectREFR_Events::SendHit(const HitData& arHitData)
 }
 }   // namespace ns_TESObjectREFR_Events_SendHit_HitData
 
-// @f4 0x1404365f0
+// @f4 0x1404365f0  shared/tesforms/world/TESObjectREFR_Events.cpp:957
 namespace ns_TESObjectREFR_Events_SendInitScript {
 struct NiRefObject
 {
@@ -1134,7 +1134,7 @@ void TESObjectREFR_Events_SendInitScript(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendInitScript
 
-// @f4 0x140436e10
+// @f4 0x140436e10  shared/tesforms/world/TESObjectREFR_Events.cpp:1177
 namespace ns_TESObjectREFR_Events_SendPickpocketFailed {
 struct NiRefObject
 {
@@ -1199,7 +1199,7 @@ void TESObjectREFR_Events_SendPickpocketFailed(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendPickpocketFailed
 
-// @f4 0x140437140
+// @f4 0x140437140  shared/tesforms/world/TESObjectREFR_Events.cpp:1290
 namespace ns_TESObjectREFR_Events_SendReset {
 
 struct NiRefObject
@@ -1266,7 +1266,7 @@ void TESObjectREFR_Events_SendReset(const ObjectRef* reference)
 
 }   // namespace ns_TESObjectREFR_Events_SendReset
 
-// @f4 0x1404380e0
+// @f4 0x1404380e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1739
 
 
 
@@ -1280,7 +1280,7 @@ void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(const NiPointer<TESObjectR
     BSTEventSource_TESSwitchRaceCompleteEvent_Notify(QSource_TESSwitchRaceCompleteEvent(), copy);
 }
 
-// @f4 0x140438460
+// @f4 0x140438460  shared/tesforms/world/TESObjectREFR_Events.cpp:1826
 namespace ns_TESObjectREFR_Events_SendActorForOnPCDialogueTarget {
 struct NiRefObject
 {
@@ -1345,7 +1345,7 @@ void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(const ObjectRef* refere
 }
 }   // namespace ns_TESObjectREFR_Events_SendActorForOnPCDialogueTarget
 
-// @f4 0x1404385e0
+// @f4 0x1404385e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1870
 namespace ns_TESObjectREFR_Events_SendOnPlayerHealTeammate {
 struct NiRefObject
 {
@@ -1410,7 +1410,7 @@ void TESObjectREFR_Events_SendOnPlayerHealTeammate(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerHealTeammate
 
-// @f4 0x1404386a0
+// @f4 0x1404386a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1891
 namespace ns_TESObjectREFR_Events_SendOnPlayerCompanionDismiss {
 struct NiRefObject
 {
@@ -1475,7 +1475,7 @@ void TESObjectREFR_Events_SendOnPlayerCompanionDismiss(const ObjectRef* referenc
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerCompanionDismiss
 
-// @f4 0x140438880
+// @f4 0x140438880  shared/tesforms/world/TESObjectREFR_Events.cpp:1954
 namespace ns_TESObjectREFR_Events_SendOnPlayerCreateRobot {
 struct NiRefObject
 {
@@ -1540,7 +1540,7 @@ void TESObjectREFR_Events_SendOnPlayerCreateRobot(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerCreateRobot
 
-// @f4 0x140438b30
+// @f4 0x140438b30  shared/tesforms/world/TESObjectREFR_Events.cpp:2040
 namespace ns_TESObjectREFR_Events_SendOnPlayerEnterVertibird {
 struct NiRefObject
 {
@@ -1605,7 +1605,7 @@ void TESObjectREFR_Events_SendOnPlayerEnterVertibird(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerEnterVertibird
 
-// @f4 0x140438bf0
+// @f4 0x140438bf0  shared/tesforms/world/TESObjectREFR_Events.cpp:2061
 namespace ns_TESObjectREFR_Events_SendOnPlayerUseWorkBench {
 struct NiRefObject
 {
@@ -1670,7 +1670,7 @@ void TESObjectREFR_Events_SendOnPlayerUseWorkBench(const ObjectRef* reference)
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerUseWorkBench
 
-// @f4 0x140438cb0
+// @f4 0x140438cb0  shared/tesforms/world/TESObjectREFR_Events.cpp:2082
 namespace ns_TESObjectREFR_Events_SendOnSpeechChallengeAvailable {
 struct NiRefObject
 {
@@ -1735,7 +1735,7 @@ void TESObjectREFR_Events_SendOnSpeechChallengeAvailable(const ObjectRef* refere
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnSpeechChallengeAvailable
 
-// @f4 0x1404666e0
+// @f4 0x1404666e0  bssystem/BSStorage.h:197
 namespace ns_BSStorage_ReadString_BSFixedStringCS {
 
 class MemoryManager

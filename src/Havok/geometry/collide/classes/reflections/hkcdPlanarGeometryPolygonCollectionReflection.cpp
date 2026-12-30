@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9810
+// @f4 0x141de9810  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:63
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkcdPlanarGeometryPolygonCollection(void* apThis)
 		hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de9830
+// @f4 0x141de9830  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:69
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometryPo
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141de9840
+// @f4 0x141de9840  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:73
 namespace ns_getVtablehkcdPlanarGeometryPolygonCollection {
 void hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
@@ -46,7 +46,7 @@ void* getVtablehkcdPlanarGeometryPolygonCollection()
 }
 }   // namespace ns_getVtablehkcdPlanarGeometryPolygonCollection
 
-// @f4 0x142b01830
+// @f4 0x142b01830  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:53
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -67,7 +67,7 @@ void init_hkcdPlanarGeometryPolygonCollectionClass()
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01890
+// @f4 0x142b01890  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:95
 namespace ns_init_hkcdPlanarGeometryPolygonCollectionTypeInfo {
 extern const char* hkcdPlanarGeometryPolygonCollectionTypeInfo;
 extern const char* hkcdPlanarGeometryPolygonCollectionTypeInfo_m_scopedName;

@@ -23,7 +23,7 @@
 #include "enums/PACKAGE_OBJECT_TYPE.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140306cf0
+// @f4 0x140306cf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -38,7 +38,7 @@ PairB220* BGSTerminal_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     return self;
 }
 
-// @f4 0x140306d10
+// @f4 0x140306d10  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -62,7 +62,7 @@ bool HolderStub::BGSTerminal_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140306d50
+// @f4 0x140306d50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTerminal_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -70,7 +70,7 @@ unsigned int* BGSTerminal_lambda_3917b636_ctor(unsigned int* self, const unsigne
     return self;
 }
 
-// @f4 0x140306d60
+// @f4 0x140306d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerminal_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -86,7 +86,7 @@ bool BGSTerminal_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_BGSTerminal_lambda_3917b636_operator_call
 
-// @f4 0x140306db0
+// @f4 0x140306db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerminal_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -106,7 +106,7 @@ bool BGSTerminal_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_BGSTerminal_lambda_4b841932_operator_call
 
-// @f4 0x140306e20
+// @f4 0x140306e20  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -131,7 +131,7 @@ int BGSTerminal_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     return true;
 }
 
-// @f4 0x140306e80
+// @f4 0x140306e80  bsmain/Setting.h:728
 // Vtable of the allocator callback used by the owner below.  src: RTTI (vtable slot order)
 struct AllocatorCallback {
     virtual bool allocate(unsigned int count, unsigned int itemSize) = 0;
@@ -154,7 +154,7 @@ int BGSTerminal_lambda_8070c6ed_operator_call(Owner* self, void* unused, void* a
     return 1;
 }
 
-// @f4 0x140306ec0
+// @f4 0x140306ec0  shared/tesforms/objects/BGSTerminal.cpp:617
 namespace ns_BGSTerminal_BodyTextItem_ctor {
 struct BodyTextItem {
     void* p0;
@@ -175,7 +175,7 @@ BodyTextItem* BGSTerminal_BodyTextItem_ctor(BodyTextItem* a, BodyTextItem* arSou
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_ctor
 
-// @f4 0x140306f10
+// @f4 0x140306f10  shared/tesforms/objects/BGSTerminal.cpp:630
 namespace ns_BGSTerminal_MenuItem_ctor {
 extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESCondition_ctor(void* self);
@@ -201,7 +201,7 @@ extern "C" MenuItem* BGSTerminal_MenuItem_ctor(MenuItem* self)
 }
 }   // namespace ns_BGSTerminal_MenuItem_ctor
 
-// @f4 0x140307080
+// @f4 0x140307080  shared/tesforms/objects/BGSTerminal.cpp:667
 namespace ns_BGSTerminal_MenuItem_dtor {
 struct BGSLocalizedString
 {
@@ -228,7 +228,7 @@ void BGSTerminal_MenuItem_dtor(MenuItem* apThis)
 }
 }   // namespace ns_BGSTerminal_MenuItem_dtor
 
-// @f4 0x1403070c0
+// @f4 0x1403070c0  shared/tesforms/objects/BGSTerminal.cpp:675
 struct FlagsHolder
 {
     uint8_t unk00[0x22];
@@ -249,7 +249,7 @@ int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
     return -1;
 }
 
-// @f4 0x140307100
+// @f4 0x140307100  shared/tesforms/objects/BGSTerminal.cpp:690
 namespace ns_BGSTerminal_MenuItem_ClearExistingResult {
 struct MemoryManager;
 struct TESTexture
@@ -313,7 +313,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
 }
 }   // namespace ns_BGSTerminal_MenuItem_ClearExistingResult
 
-// @f4 0x1403071b0
+// @f4 0x1403071b0  shared/tesforms/objects/BGSTerminal.cpp:711
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult {
 extern void BGSTerminal_MenuItem_ClearExistingResult(void *storage);
 // src: reasoned — replaces the stored pointer and selects value kind one.
@@ -328,7 +328,7 @@ uint8_t SetStoredPointerKindOne(void *storage, void *apTerminal) {
 }
 }   // namespace ns_BGSTerminal_MenuItem_SetDisplayResult
 
-// @f4 0x1403072c0
+// @f4 0x1403072c0  shared/tesforms/objects/BGSTerminal.cpp:766
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_BGSNote {
 extern void BGSTerminal_MenuItem_ClearExistingResult(void *storage);
 // src: reasoned — replaces the stored pointer and selects value kind eight.
@@ -343,7 +343,7 @@ uint8_t SetStoredPointerKindEight(void *storage, void *apHolotape) {
 }
 }   // namespace ns_BGSTerminal_MenuItem_SetDisplayResult_BGSNote
 
-// @f4 0x140307300
+// @f4 0x140307300  shared/tesforms/objects/BGSTerminal.cpp:778
 namespace ns_BGSTerminal_MenuItem_LoadDisplayResultString {
 // Creates the object's 8-byte helper (+0x10), initialises it from the argument (BGSLocalizedString_LoadChunk) and updates the
 // flag bits at +0x22 (bit 3 set; bit 2 and the 2-bit field at 4 cleared). Real name unknown.
@@ -393,7 +393,7 @@ void MenuItem::BGSTerminal_MenuItem_LoadDisplayResultString(void* arFile)
 }
 }   // namespace ns_BGSTerminal_MenuItem_LoadDisplayResultString
 
-// @f4 0x140307380
+// @f4 0x140307380  shared/tesforms/objects/BGSTerminal.cpp:83
 namespace ns_BGSTerminal_ctor {
 // addr: 0x140307380
 // src: PC_PDB_2019 0x140307380
@@ -492,7 +492,7 @@ BGSTerminal* BGSTerminal::BGSTerminal_ctor()
 }
 }   // namespace ns_BGSTerminal_ctor
 
-// @f4 0x140307560
+// @f4 0x140307560  shared/tesforms/objects/BGSTerminal.cpp:96
 namespace ns_BGSTerminal_InitializeData {
 void TESFurniture_InitializeData();
 
@@ -503,7 +503,7 @@ void BGSTerminal_InitializeData(void)
 }
 }   // namespace ns_BGSTerminal_InitializeData
 
-// @f4 0x140307570
+// @f4 0x140307570  shared/tesforms/objects/BGSTerminal.cpp:107
 namespace ns_BGSTerminal_ClearData {
 // src: PC_PDB_2019 (BSFixedStringCS: a case-sensitive pooled string)
 class BSFixedStringCS
@@ -605,7 +605,7 @@ void BGSTerminal::ClearData()
 }
 }   // namespace ns_BGSTerminal_ClearData
 
-// @f4 0x140307e40
+// @f4 0x140307e40  shared/tesforms/objects/BGSTerminal.cpp:118
 namespace ns_BGSTerminal_InitItemImpl {
 struct BGSTerminal;
 
@@ -666,7 +666,7 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
 }
 }   // namespace ns_BGSTerminal_InitItemImpl
 
-// @f4 0x140308050
+// @f4 0x140308050  shared/tesforms/objects/BGSTerminal.cpp:574
 namespace ns_BGSTerminal_Show {
 class BGSTerminal;
 class TESObjectREFR;
@@ -689,7 +689,7 @@ extern "C" void BGSTerminal_Show(BGSTerminal* self, TESObjectREFR* arg)
 }
 }   // namespace ns_BGSTerminal_Show
 
-// @f4 0x1403080b0
+// @f4 0x1403080b0  shared/tesforms/objects/BGSTerminal.cpp:412
 namespace ns_BGSTerminal_GetHackDifficultyLockLevel {
 // src: PDB 1.10.155
 enum LOCK_LEVEL
@@ -772,7 +772,7 @@ LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSTerminal_GetHackDifficultyLockLevel
 
-// @f4 0x140308150
+// @f4 0x140308150  shared/tesforms/objects/BGSTerminal.cpp:455
 namespace ns_BGSTerminal_Activate {
 class TESBoundObject;
 // src: BGSTerminal virtual slot 64 (Activate).
@@ -1029,7 +1029,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
 }
 }   // namespace ns_BGSTerminal_Activate
 
-// @f4 0x140308580
+// @f4 0x140308580  shared/tesforms/objects/BGSTerminal.cpp:433
 namespace ns_BGSTerminal_IsTerminalRefInUse {
 struct Object;
 struct Object2;
@@ -1055,12 +1055,12 @@ bool BGSTerminal_IsTerminalRefInUse(Object* apRef)
 }
 }   // namespace ns_BGSTerminal_IsTerminalRefInUse
 
-// @f4 0x140308600
+// @f4 0x140308600  shared/tesforms/objects/BGSTerminal.cpp:588
 extern "C" void TESObjectACTI_SaveGame(void* self, void* buffer);
 // src: PC_PDB_2019 0x140308600
 void BGSTerminal_SaveGame(void* self, void* buffer) { TESObjectACTI_SaveGame(self, buffer); }
 
-// @f4 0x140308610
+// @f4 0x140308610  shared/tesforms/objects/BGSTerminal.cpp:595
 void TESObjectACTI_LoadGame();
 
 void BGSTerminal_LoadGame(void)
@@ -1069,7 +1069,7 @@ void BGSTerminal_LoadGame(void)
     return;
 }
 
-// @f4 0x140308620
+// @f4 0x140308620  shared/tesforms/objects/BGSTerminal.cpp:602
 void TESForm_Revert();
 
 void BGSTerminal_Revert(void)
@@ -1078,10 +1078,10 @@ void BGSTerminal_Revert(void)
     return;
 }
 
-// @f4 0x140308630
+// @f4 0x140308630  game/ai/AIProcess.h:1380
 void* BGSTerminal_lambda_73e30e54_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140308640
+// @f4 0x140308640  game/ai/AIProcess.h:1380
 namespace ns_BGSTerminal_lambda_73e30e54_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1094,7 +1094,7 @@ int BGSTerminal_lambda_73e30e54_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTerminal_lambda_73e30e54_operator_call
 
-// @f4 0x140308670
+// @f4 0x140308670  game/ai/AIProcess.h:1395
 namespace ns_BGSTerminal_lambda_a0639c8d_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1107,7 +1107,7 @@ int BGSTerminal_lambda_a0639c8d_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTerminal_lambda_a0639c8d_operator_call
 
-// @f4 0x140308690
+// @f4 0x140308690  shared/tesforms/objects/BGSTerminal.cpp:63
 namespace ns_GetComponentsTERM {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -1131,7 +1131,7 @@ int GetComponentsTERM(Object* apForm, int auiType)
 }
 }   // namespace ns_GetComponentsTERM
 
-// @f4 0x1403086d0
+// @f4 0x1403086d0  shared/tesforms/objects/BGSTerminal.cpp:126
 namespace ns_BGSTerminal_lambda_e5e91d2c_operator_call {
 struct Item;
 
@@ -1156,7 +1156,7 @@ int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* arItem)
 }
 }   // namespace ns_BGSTerminal_lambda_e5e91d2c_operator_call
 
-// @f4 0x140308720
+// @f4 0x140308720  shared/tesforms/objects/BGSTerminal.cpp:136
 namespace ns_BGSTerminal_lambda_9ea1470d_operator_call {
 uint64_t TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(uint64_t, uint64_t, uint64_t);
 void TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(uint64_t, uint64_t, uint64_t);
@@ -1181,7 +1181,7 @@ finish:
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
 
-// @f4 0x1403087a0
+// @f4 0x1403087a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerminal_lambda_48f3c31a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1197,7 +1197,7 @@ bool BGSTerminal_lambda_48f3c31a_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_BGSTerminal_lambda_48f3c31a_operator_call
 
-// @f4 0x140308820
+// @f4 0x140308820  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerminal_lambda_22ab5b39_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1213,7 +1213,7 @@ bool BGSTerminal_lambda_22ab5b39_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_BGSTerminal_lambda_22ab5b39_operator_call
 
-// @f4 0x1403088d0
+// @f4 0x1403088d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerminal_lambda_b93449dd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1233,7 +1233,7 @@ bool BGSTerminal_lambda_b93449dd_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_BGSTerminal_lambda_b93449dd_operator_call
 
-// @f4 0x140308920
+// @f4 0x140308920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerminal_lambda_b93449dd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1253,7 +1253,7 @@ bool BGSTerminal_lambda_b93449dd_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_BGSTerminal_lambda_b93449dd_helper_func_cdecl
 
-// @f4 0x1403089a0
+// @f4 0x1403089a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerminal_lambda_b1b2bf98_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1265,7 +1265,7 @@ bool BGSTerminal_lambda_b1b2bf98_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSTerminal_lambda_b1b2bf98_operator_call
 
-// @f4 0x1403089c0
+// @f4 0x1403089c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerminal_lambda_b1b2bf98_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1278,7 +1278,7 @@ bool BGSTerminal_lambda_b1b2bf98_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSTerminal_lambda_b1b2bf98_helper_func_cdecl
 
-// @f4 0x140308a10
+// @f4 0x140308a10  game/ai/AIProcess.h:1441
 namespace ns_BGSTerminal_lambda_328fe0ad_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -1294,7 +1294,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSTerminal_lambda_328fe0ad_operator_call
 
-// @f4 0x140308a50
+// @f4 0x140308a50  game/ai/AIProcess.h:1453
 namespace ns_BGSTerminal_lambda_e7104359_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1306,7 +1306,7 @@ int BGSTerminal_lambda_e7104359_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSTerminal_lambda_e7104359_operator_call
 
-// @f4 0x140308a90
+// @f4 0x140308a90  game/ai/AIProcess.h:1441
 namespace ns_BGSTerminal_lambda_9849c5b5_operator_call {
 struct Target;
 
@@ -1327,7 +1327,7 @@ int BGSTerminal_lambda_9849c5b5_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_BGSTerminal_lambda_9849c5b5_operator_call
 
-// @f4 0x140308ac0
+// @f4 0x140308ac0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_9ea1470d {
 class TESFile;
 
@@ -1448,7 +1448,7 @@ uint32_t BSTArray_ForEach_lambda_9ea1470d(BGSTerminal_MenuItemArray& aItems, Men
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9ea1470d
 
-// @f4 0x140308c10
+// @f4 0x140308c10  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_e5e91d2c {
 struct Element
 {
@@ -1481,7 +1481,7 @@ uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* func
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e5e91d2c
 
-// @f4 0x140308cd0
+// @f4 0x140308cd0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSNote_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote {
@@ -1520,7 +1520,7 @@ bool TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(FormRefere
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSNote_DEFINED")
 
-// @f4 0x140308d50
+// @f4 0x140308d50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1534,7 +1534,7 @@ Obj* BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140308d70
+// @f4 0x140308d70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1548,7 +1548,7 @@ Obj* BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140308dd0
+// @f4 0x140308dd0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSTerminal_55_ctor {
 class BGSTerminal;
 
@@ -1574,7 +1574,7 @@ ConcreteFormFactory<BGSTerminal, 55>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_ctor
 
-// @f4 0x140308e40
+// @f4 0x140308e40  shared/tesforms/objects/BGSTerminal.h:74
 namespace ns_BGSTerminal_BodyTextItem_ctor_2 {
 // BGSTerminal_BodyTextItem_ctor_2: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
@@ -1600,7 +1600,7 @@ BodyTextItem* BodyTextItem::BGSTerminal_BodyTextItem_ctor_2()
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_ctor_2
 
-// @f4 0x140308e60
+// @f4 0x140308e60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor {
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -1634,7 +1634,7 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *self)
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140308ed0
+// @f4 0x140308ed0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor {
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -1695,7 +1695,7 @@ Outer_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor::~Outer_BSTArray_
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140308f90
+// @f4 0x140308f90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSTerminal_55_dtor {
 class BGSTerminal;
 
@@ -1761,7 +1761,7 @@ void BodyTextItem::BGSTerminal_BodyTextItem_dtor()
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_dtor
 
-// @f4 0x140309070
+// @f4 0x140309070  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSNote_operator_call {
 // src: RTTI
 class BGSNote : public TESForm {
@@ -1968,7 +1968,7 @@ MenuItem* BGSTerminal_MenuItem_scalar_deleting_dtor(MenuItem* apThis, unsigned i
 }
 }   // namespace ns_BGSTerminal_MenuItem_scalar_deleting_dtor
 
-// @f4 0x140309390
+// @f4 0x140309390  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add {
 struct Elem {
     uint8_t m_o0[8];
@@ -2010,7 +2010,7 @@ uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(LocalS1* se
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add
 
-// @f4 0x140309420
+// @f4 0x140309420  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Add {
 extern "C" void BGSLocalizedString_ctor(void* object);
 extern "C" void* TESCondition_ctor(void* object);
@@ -2072,7 +2072,7 @@ uint32_t AddRecord(RecordArray* self)
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Add
 
-// @f4 0x1403094c0
+// @f4 0x1403094c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSTerminal_BodyTextItem;  // BGSTerminal::BodyTextItem
 
@@ -2090,7 +2090,7 @@ uint32_t BGSTerminal_BodyTextItemArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140309500
+// @f4 0x140309500  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSTerminal_MenuItem;  // BGSTerminal::MenuItem
 
@@ -2108,7 +2108,7 @@ uint32_t BGSTerminal_MenuItemArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140309540
+// @f4 0x140309540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear {
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -2140,7 +2140,7 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *self
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1403095c0
+// @f4 0x1403095c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear {
 void BGSTerminal_MenuItem_ClearExistingResult(uint64_t);
 void TESCondition_dtor(uint64_t);
@@ -2175,7 +2175,7 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *self,cha
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140309660
+// @f4 0x140309660  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BodyTextItem {
 class BGSLocalizedString {
     const char* data;
@@ -2213,7 +2213,7 @@ void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::ConstructDefaul
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BodyTextItem
 
-// @f4 0x1403096b0
+// @f4 0x1403096b0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_MenuItem {
 struct KeyA {
     uint64_t unk00;
@@ -2267,7 +2267,7 @@ void BSTArray_ConstructDefaultItems_BGSTerminal(SlotTable* self, uint32_t aiStar
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MenuItem
 
-// @f4 0x140309730
+// @f4 0x140309730  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSTerminal_55_Create {
 class MemoryManager;
 class BGSTerminal;
@@ -2306,7 +2306,7 @@ BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Do
 }
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_Create
 
-// @f4 0x140309780
+// @f4 0x140309780  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructItems {
 struct KeyValuePair { void* key; void* value; };
 void TESCondition_dtor(void* value); void BSFixedStringCS_dtor(void* key);
@@ -2314,7 +2314,7 @@ struct KeyValuePairArray { KeyValuePair* data; void DestroyRange(uint32_t index,
 void KeyValuePairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyValuePair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { TESCondition_dtor(&p[i].value); BSFixedStringCS_dtor(&p[i].key); } }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1403097d0
+// @f4 0x1403097d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems {
 void BGSTerminal_MenuItem_ClearExistingResult(void* element);
 void TESCondition_dtor(void* member);
@@ -2348,7 +2348,7 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(ElementTa
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140309840
+// @f4 0x140309840  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2360,7 +2360,7 @@ ENUM_FORM_ID GetBGSTerminalFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormID
 
-// @f4 0x140309850
+// @f4 0x140309850  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormName {
 class BGSTerminal;
 
@@ -2384,7 +2384,7 @@ const char* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Get
 }
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormName
 
-// @f4 0x140309860
+// @f4 0x140309860  shared/tesforms/objects/BGSTerminal.h:149
 // Reasoned: the object at 0x10 when flag 0x20 of the byte at 0x22 is set, else NULL.
 struct BGSTerminal_MenuItem_GetHolotape_Object
 {
@@ -2403,7 +2403,7 @@ void* BGSTerminal_MenuItem_GetHolotape_Object::BGSTerminal_MenuItem_GetHolotape(
     return NULL;
 }
 
-// @f4 0x140309870
+// @f4 0x140309870  bscore/BSTArray.inl:546
 struct BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry
 {
     uint8_t data[0x10];
@@ -2424,7 +2424,7 @@ BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_
     return &data[size - 1];
 }
 
-// @f4 0x140309880
+// @f4 0x140309880  bscore/BSTArray.inl:546
 struct BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry
 {
     uint8_t data[0x28];
@@ -2445,7 +2445,7 @@ BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGST
     return &data[size - 1];
 }
 
-// @f4 0x1403098a0
+// @f4 0x1403098a0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2457,7 +2457,7 @@ OBJECT_CATEGORY_TYPE GetBGSTerminalFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectCategory
 
-// @f4 0x1403098b0
+// @f4 0x1403098b0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2467,7 +2467,7 @@ void* ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectName(UnkObject* se
     return self->unk08;
 }
 
-// @f4 0x1403098c0
+// @f4 0x1403098c0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectType {
 class BGSTerminal;
 
@@ -2486,7 +2486,7 @@ unsigned ConcreteObjectFormFactory<BGSTerminal, 55, 116, 3>::GetObjectType() con
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectType
 
-// @f4 0x1403098d0
+// @f4 0x1403098d0  shared/tesforms/objects/BGSTerminal.h:137
 // Reasoned: the object at 0x10 when flag 4 of the byte at 0x22 is set, else NULL.
 struct BGSTerminal_MenuItem_GetSubMenu_Object
 {
@@ -2505,7 +2505,7 @@ void* BGSTerminal_MenuItem_GetSubMenu_Object::BGSTerminal_MenuItem_GetSubMenu() 
     return NULL;
 }
 
-// @f4 0x1403098e0
+// @f4 0x1403098e0  shared/tesforms/objects/BGSTerminal.h:117
 // Reasoned: tests one bit of the flag byte at 0x22.
 struct BGSTerminal_MenuItem_IsFlagSet_Object
 {
@@ -2520,7 +2520,7 @@ bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint3
     return (flags & (1 << bit)) ? true : false;
 }
 
-// @f4 0x140309900
+// @f4 0x140309900  shared/extradata/ExtraDataObjects.h:362
 // Object this getter reads; only the flags byte at 0x10 is known.
 struct UnkObj309900 {
     uint64_t unk00;
@@ -2533,7 +2533,7 @@ int REFR_LOCK_IsLocked(UnkObj309900* obj) {
     return obj->unk10 & 1;
 }
 
-// @f4 0x140309910
+// @f4 0x140309910  game/ai/ActorState.h:145
 // An object with packed flags at +0xc.  src: reasoned name
 struct Flags {
     char unknown000[0xc];
@@ -2548,7 +2548,7 @@ uint32_t Flags::ActorState_QInteractingState() const
     return (bits >> 18) & 3;
 }
 
-// @f4 0x140309920
+// @f4 0x140309920  shared/extradata/ExtraDataObjects.h:367
 // Reasoned: bit 2 of the signed flag byte at 0x10.
 struct REFR_LOCK_QLeveled_Object
 {
@@ -2563,7 +2563,7 @@ int32_t REFR_LOCK_QLeveled_Object::REFR_LOCK_QLeveled() const
     return ((uint32_t)flags & 4) >> 2;
 }
 
-// @f4 0x140309930
+// @f4 0x140309930  shared/tesforms/objects/BGSTerminal.h:134
 namespace ns_BGSTerminal_MenuItem_QResultIsHolotape {
 struct MenuItem
 {
@@ -2581,7 +2581,7 @@ uint32_t MenuItem::BGSTerminal_MenuItem_QResultIsHolotape() const
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResultIsHolotape
 
-// @f4 0x140309940
+// @f4 0x140309940  shared/tesforms/objects/BGSTerminal.h:133
 namespace ns_BGSTerminal_MenuItem_QResultIsImage {
 struct MenuItem
 {
@@ -2599,7 +2599,7 @@ uint32_t MenuItem::BGSTerminal_MenuItem_QResultIsImage() const
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResultIsImage
 
-// @f4 0x140309950
+// @f4 0x140309950  shared/tesforms/objects/BGSTerminal.h:131
 namespace ns_BGSTerminal_MenuItem_QResultIsSubmenu {
 struct MenuItem
 {
@@ -2617,7 +2617,7 @@ uint32_t MenuItem::BGSTerminal_MenuItem_QResultIsSubmenu() const
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResultIsSubmenu
 
-// @f4 0x140309960
+// @f4 0x140309960  shared/tesforms/objects/BGSTerminal.h:132
 namespace ns_BGSTerminal_MenuItem_QResultIsText {
 struct MenuItem
 {
@@ -2635,7 +2635,7 @@ uint32_t MenuItem::BGSTerminal_MenuItem_QResultIsText() const
 }
 }   // namespace ns_BGSTerminal_MenuItem_QResultIsText
 
-// @f4 0x140309970
+// @f4 0x140309970  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2654,7 +2654,7 @@ void Array::BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1403099b0
+// @f4 0x1403099b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2673,7 +2673,7 @@ void Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize(uin
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1429c2ae0
+// @f4 0x1429c2ae0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal();
 int atexit_atonexit(void (*callback)());
@@ -2691,7 +2691,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTer
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal);
 }
 
-// @f4 0x1429c2b10
+// @f4 0x1429c2b10  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2699,7 +2699,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c2b20
+// @f4 0x1429c2b20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2713,7 +2713,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x1429c2b70
+// @f4 0x1429c2b70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal;
 void* atexit_atonexit(void*);
@@ -2723,7 +2723,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerminal
 
-// @f4 0x1429c2b80
+// @f4 0x1429c2b80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal;
 void* atexit_atonexit(void*);
@@ -2733,7 +2733,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTerminal
 
-// @f4 0x1429c2b90
+// @f4 0x1429c2b90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal;
 void* atexit_atonexit(void*);
@@ -2743,7 +2743,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTerminal
 
-// @f4 0x1429c2ba0
+// @f4 0x1429c2ba0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal;
 void* atexit_atonexit(void*);
@@ -2753,7 +2753,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTerminal
 
-// @f4 0x1429c2bb0
+// @f4 0x1429c2bb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTerminal {
 extern float DEG_1_BGSTerminal;
 extern float real_41700000;
@@ -2765,7 +2765,7 @@ void init_DEG_15_BGSTerminal()
 }
 }   // namespace ns_init_DEG_15_BGSTerminal
 
-// @f4 0x1429c2bd0
+// @f4 0x1429c2bd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSTerminal {
 extern float DEG_TO_RAD_BGSTerminal;
 extern float DEG_1_BGSTerminal;
@@ -2776,7 +2776,7 @@ void init_DEG_1_BGSTerminal()
 }
 }   // namespace ns_init_DEG_1_BGSTerminal
 
-// @f4 0x1429c2bf0
+// @f4 0x1429c2bf0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTerminal[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2785,7 +2785,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerminal()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTerminal, 0);
 }
 
-// @f4 0x1429c2c00
+// @f4 0x1429c2c00  shared/tesforms/objects/BGSTerminal.cpp:78
 namespace ns_init_TERMregister {
 extern unsigned char TERMregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -2797,7 +2797,7 @@ void init_TERMregister()
 }
 }   // namespace ns_init_TERMregister
 
-// @f4 0x1429c2c20
+// @f4 0x1429c2c20  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTerminal {
 extern float fHk2BSScaleSC_BGSTerminal;
 extern float fBS2HkScaleSC_BGSTerminal;
@@ -2809,7 +2809,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSTerminal()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTerminal
 
-// @f4 0x1429c2cb0
+// @f4 0x1429c2cb0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTerminal {
 extern float DEG_15_BGSTerminal;
 extern float fMaxAngleToConsiderForwardC_BGSTerminal;
@@ -2820,7 +2820,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTerminal()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTerminal
 
-// @f4 0x1429c2cd0
+// @f4 0x1429c2cd0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTerminal {
 extern float DEG_15_BGSTerminal;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTerminal;
@@ -2831,7 +2831,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTerminal
 
-// @f4 0x1429c2cf0
+// @f4 0x1429c2cf0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTerminal {
 extern float DEG_1_BGSTerminal;
 extern float fSmallAngleS_BGSTerminal;
@@ -2842,7 +2842,7 @@ void init_Movement_Constants_fSmallAngleS_BGSTerminal()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTerminal
 
-// @f4 0x1429c2d10
+// @f4 0x1429c2d10  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTerminal {
 extern float DEG_1_BGSTerminal;
 extern float fSmallAngleSpeedS_BGSTerminal;
@@ -2853,7 +2853,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTerminal()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTerminal
 
-// @f4 0x1429c2e50
+// @f4 0x1429c2e50  shared/tesforms/objects/BGSTerminal.cpp:56
 extern void* sTreeFactory_BGSTerminal;
 extern void* ConcreteObjectFormFactory_BGSTerminal_55_116_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -2867,7 +2867,7 @@ void init_sTreeFactory_BGSTerminal()
 	atexit_atonexit(atexit_sTreeFactory_BGSTerminal);
 }
 
-// @f4 0x1429c2e80
+// @f4 0x1429c2e80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTerminal {
 extern "C" float fBS2HkScaleSC_BGSTerminal;
 extern "C" float vBS2HkScaleSC_BGSTerminal;
@@ -2884,7 +2884,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTerminal()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTerminal
 
-// @f4 0x1429c2eb0
+// @f4 0x1429c2eb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTerminal {
 extern "C" float fHk2BSScaleSC_BGSTerminal;
 extern "C" float vHk2BSScaleSC_BGSTerminal;

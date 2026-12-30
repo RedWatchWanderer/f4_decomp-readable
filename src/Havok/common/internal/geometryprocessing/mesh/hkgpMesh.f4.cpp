@@ -10,7 +10,7 @@
 #include "types/hkGeometry.h"
 #include "types/hkGeometryProcessing.h"
 
-// @f4 0x1419474c0
+// @f4 0x1419474c0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:450
 namespace ns_hkgpMesh_Location_Region_hasCommonSuperset {
 // src: PC_PDB_2019 0x1419474c0
 
@@ -142,7 +142,7 @@ unsigned int hkgpMesh::Location::Region::hasCommonSuperset(const Region* const* 
 }
 }   // namespace ns_hkgpMesh_Location_Region_hasCommonSuperset
 
-// @f4 0x141947820
+// @f4 0x141947820  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:484
 namespace ns_hkgpMesh_ctor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -233,7 +233,7 @@ hkgpMesh::hkgpMesh()
 }
 }   // namespace ns_hkgpMesh_ctor
 
-// @f4 0x141948570
+// @f4 0x141948570  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:617
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -773,7 +773,7 @@ int hkgpMesh::explodeParts(hkArray<hkgpMesh*, hkContainerHeapAllocator>& sets, b
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141949910
+// @f4 0x141949910  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:919
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1065,7 +1065,7 @@ void hkgpMesh::simplify(const SimplifyConfig& config)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14194a560
+// @f4 0x14194a560  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:966
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpMesh_locate {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1297,7 +1297,7 @@ void hkgpMesh::locate(const hkVector4f& x, Location& location, hkBool useTree) c
 }   // namespace ns_hkgpMesh_locate
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14194ab40
+// @f4 0x14194ab40  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1094
 namespace ns_hkgpMesh_clone {
 extern void *hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex(void *);
 extern void *hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_Triangle_BaseVertex_hkgpMesh(void *, void *);
@@ -1438,7 +1438,7 @@ hkgpMesh *hkgpMesh::clone() const {
 }
 }   // namespace ns_hkgpMesh_clone
 
-// @f4 0x14194ae40
+// @f4 0x14194ae40  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1138
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpMesh_append {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1672,7 +1672,7 @@ void hkgpMesh::append(hkgpMesh* other)
 }   // namespace ns_hkgpMesh_append
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14194b100
+// @f4 0x14194b100  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1180
 namespace ns_hkgpMesh_rebuildConvexHull {
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -1766,7 +1766,7 @@ bool hkgpMesh::rebuildConvexHull()
 }
 }   // namespace ns_hkgpMesh_rebuildConvexHull
 
-// @f4 0x14194b7a0
+// @f4 0x14194b7a0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1235
 namespace ns_hkgpMesh_appendToGeometry {
 struct hkGeometry : public hkReferencedObject
 {
@@ -1854,7 +1854,7 @@ void hkgpMesh::appendToGeometry(hkGeometry& geom, bool flipOrientation) const
 }
 }   // namespace ns_hkgpMesh_appendToGeometry
 
-// @f4 0x14194c850
+// @f4 0x14194c850  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1400
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpMesh_appendFromGeometryRaw {
@@ -2143,7 +2143,7 @@ void hkgpMesh::appendFromGeometryRaw(const hkGeometry& geom, const hkMatrix4f& x
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14194d250
+// @f4 0x14194d250  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1483
 namespace ns_hkgpMesh_appendFromConvexHull {
 // src: Havok SDK (hkgpMesh::appendFromConvexHull): appends the triangles of a convex hull to the mesh by building its
 // geometry into a temporary hkGeometry.
@@ -2219,7 +2219,7 @@ void hkgpMesh::appendFromConvexHull(const hkgpConvexHull* hull)
 }
 }   // namespace ns_hkgpMesh_appendFromConvexHull
 
-// @f4 0x14194d4c0
+// @f4 0x14194d4c0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2373
 namespace ns_hkgpMesh_removeButterflies {
 extern const char str_Butterflies_found[];  // "Butterflies found: "
 extern const char str_GeometryProcessing_Mesh_hkgpMesh_cpp[];  // source file name for the report
@@ -2401,7 +2401,7 @@ int hkgpMesh::removeButterflies(int tag)
 }
 }   // namespace ns_hkgpMesh_removeButterflies
 
-// @f4 0x14194f000
+// @f4 0x14194f000  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1798
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpMesh_buildPlaneIndices {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2517,7 +2517,7 @@ int hkgpMesh::buildPlaneIndices(float minCosAngle, float minDistance, bool stopA
 }   // namespace ns_hkgpMesh_buildPlaneIndices
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141951510
+// @f4 0x141951510  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2449
 namespace ns_hkgpMesh_bindEdge {
 // src: PC_PDB_2019 mesh types; reasoned names for the linked lists and tagged adjacency.
 struct hkgpMeshBase
@@ -2642,7 +2642,7 @@ bool hkgpMesh::bindEdge(hkgpMeshBase::Edge edge, bool onlyToNaked, bool mustMatc
 }
 }   // namespace ns_hkgpMesh_bindEdge
 
-// @f4 0x141953b00
+// @f4 0x141953b00  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2855
 namespace ns_hkgpMesh_fixBindings {
 struct hkgpMeshBase {
   struct Vertex;
@@ -2719,7 +2719,7 @@ void hkgpMesh::fixBindings() {
 }
 }   // namespace ns_hkgpMesh_fixBindings
 
-// @f4 0x141954350
+// @f4 0x141954350  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2970
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpMesh_retriangulateFromPlanes {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3391,7 +3391,7 @@ void hkgpMesh::retriangulateFromPlanes()
 }   // namespace ns_hkgpMesh_retriangulateFromPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141955010
+// @f4 0x141955010  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3064
 namespace ns_hkgpMesh_enumerateTriangleOverlaps {
 namespace hkAabbUtil
 {
@@ -3540,7 +3540,7 @@ void hkgpMesh::enumerateTriangleOverlaps(const hkVector4f& a, const hkVector4f& 
 }
 }   // namespace ns_hkgpMesh_enumerateTriangleOverlaps
 
-// @f4 0x1419552b0
+// @f4 0x1419552b0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3081
 namespace ns_hkgpMesh_checkTriangleOverlap {
 // hkLocalArray: an hkArray whose first buffer comes from the memory router's
 // stack allocator.  // src: PDB 1.10.155
@@ -3630,7 +3630,7 @@ unsigned int hkgpMesh::checkTriangleOverlap(hkVector4f const& a, hkVector4f cons
 }
 }   // namespace ns_hkgpMesh_checkTriangleOverlap
 
-// @f4 0x141955940
+// @f4 0x141955940  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3244
 namespace ns_hkgpMesh_countFanPlanes {
 namespace hkgpTopology
 {
@@ -3755,7 +3755,7 @@ int hkgpMesh::countFanPlanes(hkgpMeshBase::Edge edge) const
 }
 }   // namespace ns_hkgpMesh_countFanPlanes
 
-// @f4 0x141955d50
+// @f4 0x141955d50  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3274
 namespace ns_hkgpMesh_checkEdgeCollapseConvex {
 struct hkgpMeshBase {
   struct Vertex;
@@ -3823,7 +3823,7 @@ hkBool hkgpMesh::checkEdgeCollapseConvex(Edge edge) const {
 }
 }   // namespace ns_hkgpMesh_checkEdgeCollapseConvex
 
-// @f4 0x1419566e0
+// @f4 0x1419566e0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3290
 namespace ns_hkgpMesh_computeQEM {
 struct hkgpMeshBase {
   struct Vertex;
@@ -3932,7 +3932,7 @@ void hkgpMesh::computeQEM(Edge e) {
 }
 }   // namespace ns_hkgpMesh_computeQEM
 
-// @f4 0x1419572c0
+// @f4 0x1419572c0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3093
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_getLoopSurfaceArea {
@@ -4012,7 +4012,7 @@ hkSimdReal getLoopSurfaceArea(const hkArray<hkgpMeshBase::Edge, hkContainerHeapA
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419579c0
+// @f4 0x1419579c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:457
 namespace ns_hkcdTreeQueries_allPairs_Tree {
 namespace hkcdDynamicTree
 {
@@ -4109,7 +4109,7 @@ template void Queries::allPairs<Tree, Tree, TrianglePairCollector>(
     const Tree&, const Tree&, TrianglePairCollector&);
 }   // namespace ns_hkcdTreeQueries_allPairs_Tree
 
-// @f4 0x141959630
+// @f4 0x141959630  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:420
 namespace ns_hkcdTreeQueries_closest_Tree_DynamicStoragePtr {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -4248,7 +4248,7 @@ hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest<
 }
 }   // namespace ns_hkcdTreeQueries_closest_Tree_DynamicStoragePtr
 
-// @f4 0x14195d460
+// @f4 0x14195d460  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_CollideShapeTriangle {
 // hkcdTreeQueries<Dynamic,64,0>::UnaryTrampoline<..,0>::processLeaf<Tree<DynamicStoragePtr>, Dynamic<64,hkUint64>,
@@ -4419,7 +4419,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 0>::processLeaf
 }   // namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_CollideShapeTriangle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14195d7e0
+// @f4 0x14195d7e0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:539
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_CollideShapeTriangle {
 // hkcdTreeQueries<Dynamic,64,0>::AabbOverlapsWithEarlyExitWrapper<CollideShapeTriangle>::processLeaf<NodeContext> (hkgpMesh.cpp):
@@ -4576,7 +4576,7 @@ void hkcdDynamicQueries64::AabbOverlapsWithEarlyExitWrapper<CollideShapeTriangle
 }   // namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_CollideShapeTriangle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14195ec70
+// @f4 0x14195ec70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_uint64_CollideShapeTriangle {
 // src: PC_PDB_2019 0x14195ec70
@@ -5626,7 +5626,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 }   // namespace ns_hkcdTreeQueries_unary_uint64_CollideShapeTriangle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14195f8e0
+// @f4 0x14195f8e0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:98
 namespace ns_hkGeometryProcessing_HashTable_ctor_hkgpTriangulatorBase {
 struct Elem32 {
     char pad[32];
@@ -5649,7 +5649,7 @@ BucketTable::BucketTable(int numBuckets) : m_count(0) {
 }
 }   // namespace ns_hkGeometryProcessing_HashTable_ctor_hkgpTriangulatorBase
 
-// @f4 0x141960220
+// @f4 0x141960220  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkgpMeshBase_Triangle_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -5718,7 +5718,7 @@ hkLocalArray<hkgpMeshBase::Triangle*>::hkLocalArray(int capacity) : m_initialCap
 }
 }   // namespace ns_hkLocalArray_hkgpMeshBase_Triangle_ctor
 
-// @f4 0x141961dd0
+// @f4 0x141961dd0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkgpMeshBase_Triangle_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -5778,7 +5778,7 @@ hkLocalArray<hkgpMeshBase::Triangle*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkgpMeshBase_Triangle_dtor
 
-// @f4 0x1419620a0
+// @f4 0x1419620a0  Havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.inl:28
 namespace ns_hkgpTriangulatorType_dtor {
 // Havok geometry processing: triangulator destructor.
 
@@ -6189,7 +6189,7 @@ void* hkgpAbstractMesh<E, V, T, A>::hkgpAbstractMesh_scalar_deleting_dtor_hkgpMe
 template class hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator>;
 }   // namespace ns_hkgpAbstractMesh_scalar_deleting_dtor_hkgpMeshBase
 
-// @f4 0x1419668f0
+// @f4 0x1419668f0  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:148
 namespace ns_hkgpAbstractMesh_checkTopology {
 struct hkgpAbstractMeshDefinitions
 {
@@ -6341,7 +6341,7 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
 }
 }   // namespace ns_hkgpAbstractMesh_checkTopology
 
-// @f4 0x1419685a0
+// @f4 0x1419685a0  Havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.inl:2345
 namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_createEdgeDataHashTable {
 struct Elem32 {
     char pad[0x20];
@@ -6375,7 +6375,7 @@ void Holder::hkgpTriangulatorBase_SparseEdgeDataPolicy_createEdgeDataHashTable()
 }
 }   // namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_createEdgeDataHashTable
 
-// @f4 0x1419743e0
+// @f4 0x1419743e0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:65
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_CollideShapeTriangle_processLeaf {
 // CollideShapeTriangle::processLeaf (hkgpMesh.cpp): tests one mesh triangle of the dynamic tree against a convex shape

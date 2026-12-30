@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141eba730
+// @f4 0x141eba730  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:15
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -46,7 +46,7 @@ LocalOp::LocalOp() : Mid(0x21) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNTB)");
 }
 
-// @f4 0x141eba7a0
+// @f4 0x141eba7a0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:20
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_dtor {
 struct Operator;
 
@@ -102,7 +102,7 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator_dtor(hclObjectSpaceMeshMeshDeformP
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_dtor
 
-// @f4 0x141eba860
+// @f4 0x141eba860  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:25
 class hclObjectSpaceMeshMeshDeformPNTBOperator;
 
 unsigned int hclObjectSpaceMeshMeshDeformPNTBOperator_spuElfsSupported(const hclObjectSpaceMeshMeshDeformPNTBOperator*)
@@ -110,7 +110,7 @@ unsigned int hclObjectSpaceMeshMeshDeformPNTBOperator_spuElfsSupported(const hcl
     return 1u;
 }
 
-// @f4 0x141eba870
+// @f4 0x141eba870  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:30
 void hclObjectSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclObjectSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* apArg2)
@@ -119,7 +119,7 @@ void* hclObjectSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* 
     return apArg2;
 }
 
-// @f4 0x141eba890
+// @f4 0x141eba890  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:106
 struct Object;
 
 struct Member50_Object
@@ -150,7 +150,7 @@ void hclObjectSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, uns
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 3);
 }
 
-// @f4 0x141eba930
+// @f4 0x141eba930  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_executeCpu {
 struct MonitorEvent
 {

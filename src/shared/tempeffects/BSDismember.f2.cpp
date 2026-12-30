@@ -13,7 +13,7 @@
 #include "types/DISMEMBERMENT_CREATION_DATA.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402af2d0
+// @f4 0x1402af2d0  shared/tempeffects/BSDismember.cpp:3284
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BGSDismembermentManager_AddDismembermentVelocityToLimb {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -110,7 +110,7 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
 }   // namespace ns_BGSDismembermentManager_AddDismembermentVelocityToLimb
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1402b20e0
+// @f4 0x1402b20e0  shared/tempeffects/BSDismember.cpp:313
 namespace ns_BSDismember_CloneBone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -254,7 +254,7 @@ NiNode* CloneBone(NiNode* apBone, BSCloningProcess& arCProc, bool abCollisionNee
 }
 }   // namespace ns_BSDismember_CloneBone
 
-// @f4 0x1402b3c70
+// @f4 0x1402b3c70  shared/tempeffects/BSDismember.cpp:1694
 namespace ns_BSDismember_lambda_49bfad98_operator_call {
 struct VTable59
 {
@@ -322,7 +322,7 @@ int BSDismember_lambda_49bfad98_operator_call(ResultData* apArg1, SourceObj** ar
 }
 }   // namespace ns_BSDismember_lambda_49bfad98_operator_call
 
-// @f4 0x1402b85f0
+// @f4 0x1402b85f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_49bfad98 {
 // addr: 0x1402b85f0
 // src: reasoned, PC_PDB_2019 0x1402b85f0 (BSTArray of BSSubIndexTriShape pointers, ForEach with a BSDismember lambda)

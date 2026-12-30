@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <io.h>
 
-// @f4 0x141b542f0
+// @f4 0x141b542f0  bssystem/BSFile.cpp:1939
 namespace ns_BSFile_PageCache_ctor {
 class BSIntrusiveRefCounted {public:BSIntrusiveRefCounted():refCount(0){}unsigned int refCount;};
 class BSSystemFileAsyncFunctor {
@@ -70,7 +70,7 @@ BSFile::PageCache::PageCache(unsigned int aPageCount):PageCount(aPageCount),pPag
 }
 }   // namespace ns_BSFile_PageCache_ctor
 
-// @f4 0x141b54c50
+// @f4 0x141b54c50  bssystem/BSFile.cpp:1657
 namespace ns_BSFile_ctor_char {
 class BSSystemFile;
 extern BSSystemFile *BSSystemFile_ctor_BSSystemFile_Win32_2(BSSystemFile *self, BSSystemFile *source);
@@ -152,7 +152,7 @@ BSFile::BSFile(const char *apName, OpenMode aeMode, size_t auiBufferSize, bool a
 }
 }   // namespace ns_BSFile_ctor_char
 
-// @f4 0x141b55000
+// @f4 0x141b55000  bssystem/BSFile.cpp:955
 namespace ns_BSFile_ChangeBufferSize {
 typedef uint64_t vfunc_t(...);
 
@@ -231,7 +231,7 @@ bool BSFile::ChangeBufferSize(unsigned __int64 auiNewSize)
 }
 }   // namespace ns_BSFile_ChangeBufferSize
 
-// @f4 0x141b55170
+// @f4 0x141b55170  bssystem/BSFile.cpp:172
 namespace ns_BSFile_Open {
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -371,7 +371,7 @@ bool BSFile::Open(bool self, bool abTextMode)
 }
 }   // namespace ns_BSFile_Open
 
-// @f4 0x141b55e00
+// @f4 0x141b55e00  bssystem/BSFile.cpp:391
 namespace ns_BSFile_CheckIsGood {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

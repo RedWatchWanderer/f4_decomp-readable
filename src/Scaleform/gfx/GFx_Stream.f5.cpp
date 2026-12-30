@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Stream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422fa590
+// @f4 0x1422fa590  Scaleform/gfx/GFx_Stream.cpp:192
 struct File
 {
     virtual int32_t unk00() = 0;

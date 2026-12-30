@@ -9,7 +9,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
 
-// @f4 0x141c251b0
+// @f4 0x141c251b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:145
 // The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
 extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source);
 
@@ -27,7 +27,7 @@ int NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* destina
     return value;
 }
 
-// @f4 0x141c251e0
+// @f4 0x141c251e0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:158
 namespace ns_NiBlendFloatInterpolator_LoadBinary {
 // Reads a float blend interpolator: its base data, then its value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -84,7 +84,7 @@ void NiBlendFloatInterpolator::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBlendFloatInterpolator_LoadBinary
 
-// @f4 0x141c25230
+// @f4 0x141c25230  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:165
 void NiBlendInterpolator_LinkObject();
 
 void NiBlendFloatInterpolator_LinkObject(void)
@@ -93,7 +93,7 @@ void NiBlendFloatInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c25240
+// @f4 0x141c25240  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:170
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendFloatInterpolator_RegisterStreamables(void)
@@ -102,7 +102,7 @@ void NiBlendFloatInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c25250
+// @f4 0x141c25250  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:175
 namespace ns_NiBlendFloatInterpolator_SaveBinary {
 // Writes a float blend interpolator: its base data, then its value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -159,7 +159,7 @@ void NiBlendFloatInterpolator::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBlendFloatInterpolator_SaveBinary
 
-// @f4 0x141c253a0
+// @f4 0x141c253a0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:28
 uint64_t NiBlendInterpolator_ctor_bool();
 
 extern unsigned char NiBlendFloatInterpolator_vftable[];
@@ -174,7 +174,7 @@ uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t self)
     return self;
 }
 
-// @f4 0x141c253e0
+// @f4 0x141c253e0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:116
 class NiObjectNET;
 
 // src: RTTI (.?AVNiBlendFloatInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
@@ -207,7 +207,7 @@ bool Update(NiBlendFloatInterpolatorUpdateView* interpolator, float time, NiObje
     return result;
 }
 
-// @f4 0x141c25460
+// @f4 0x141c25460  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:37
 class NiBlendFloatInterpolator;
 
 bool NiBlendFloatInterpolator_IsFloatValueSupported(const NiBlendFloatInterpolator*)
@@ -215,7 +215,7 @@ bool NiBlendFloatInterpolator_IsFloatValueSupported(const NiBlendFloatInterpolat
     return true;
 }
 
-// @f4 0x141c25470
+// @f4 0x141c25470  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:33
 uint64_t NiBlendInterpolator_ctor();
 
 extern unsigned char NiBlendFloatInterpolator_vftable[];
@@ -230,7 +230,7 @@ uint64_t NiBlendFloatInterpolator_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x141c254b0
+// @f4 0x141c254b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:43
 // NiBlendFloatInterpolator_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -296,7 +296,7 @@ void Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
     a_object->Unk2F();
 }
 
-// @f4 0x141c256d0
+// @f4 0x141c256d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendFloatInterpolator_CreateObject();
 
@@ -327,7 +327,7 @@ void* NiBlendFloatInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c25750
+// @f4 0x141c25750  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:24
 namespace ns_NiBlendFloatInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBlendFloatInterpolator_ms_RTTI;
@@ -344,7 +344,7 @@ const NiRTTI* NiBlendFloatInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBlendFloatInterpolator_GetRTTI
 
-// @f4 0x141c25760
+// @f4 0x141c25760  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:43
 void NiInterpolator_Update_NiColorA();
 
 void NiBlendFloatInterpolator_Update_NiColorA(void)
@@ -353,7 +353,7 @@ void NiBlendFloatInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c25770
+// @f4 0x141c25770  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:42
 void NiInterpolator_Update_NiPoint3();
 
 void NiBlendFloatInterpolator_Update_NiPoint3(void)
@@ -362,7 +362,7 @@ void NiBlendFloatInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c25780
+// @f4 0x141c25780  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:44
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBlendFloatInterpolator_Update_NiQuatTransform(void)
@@ -371,7 +371,7 @@ void NiBlendFloatInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c25790
+// @f4 0x141c25790  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:41
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBlendFloatInterpolator_Update_NiQuaternion(void)
@@ -380,7 +380,7 @@ void NiBlendFloatInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c257a0
+// @f4 0x141c257a0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:40
 void NiInterpolator_Update_bool();
 
 void NiBlendFloatInterpolator_Update_bool(void)
@@ -389,7 +389,7 @@ void NiBlendFloatInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0c10
+// @f4 0x142af0c10  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendFloatInterpolator_ms_RTTI;

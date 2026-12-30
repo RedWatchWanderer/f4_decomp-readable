@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402d1610
+// @f4 0x1402d1610  shared/fileio/TESFile.h:638
 namespace BSStreamer {
 class ScrapAllocator {
 public:
@@ -75,7 +75,7 @@ template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
     return read;
 }
 
-// @f4 0x1402d17e0
+// @f4 0x1402d17e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSDamageType, 12, 118, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 12 (0xc); then it sets its own vtable.  src: RTTI (the vtables it stores)

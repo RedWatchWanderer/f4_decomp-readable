@@ -21,7 +21,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140777940
+// @f4 0x140777940  shared/pathfinding/pathing/PathingDoor.cpp:46
 namespace ns_PathingDoor_ctor {
 // src: PC_PDB_2019 0x140777940 (PathingDoor::PathingDoor, Shared/Pathfinding/Pathing/PathingDoor.cpp)
 
@@ -71,7 +71,7 @@ PathingDoor::PathingDoor() : DoorID(0)
 }
 }   // namespace ns_PathingDoor_ctor
 
-// @f4 0x1407779e0
+// @f4 0x1407779e0  shared/pathfinding/pathing/PathingDoor.cpp:61
 namespace ns_PathingDoor_ctor_uint {
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
@@ -149,7 +149,7 @@ PathingDoor::PathingDoor(uint32_t aDoorID) : DoorID(aDoorID)
 }
 }   // namespace ns_PathingDoor_ctor_uint
 
-// @f4 0x140777b30
+// @f4 0x140777b30  shared/pathfinding/pathing/PathingDoor.cpp:128
 namespace ns_PathingDoor_IsOpen {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -354,7 +354,7 @@ bool PathingDoor::IsOpen() const
 }
 }   // namespace ns_PathingDoor_IsOpen
 
-// @f4 0x140777c10
+// @f4 0x140777c10  shared/pathfinding/pathing/PathingDoor.cpp:143
 namespace ns_PathingDoor_IsClosed {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -559,7 +559,7 @@ bool PathingDoor::IsClosed() const
 }
 }   // namespace ns_PathingDoor_IsClosed
 
-// @f4 0x140777cf0
+// @f4 0x140777cf0  shared/pathfinding/pathing/PathingDoor.cpp:158
 namespace ns_PathingDoor_IsOpening {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -764,7 +764,7 @@ bool PathingDoor::IsOpening() const
 }
 }   // namespace ns_PathingDoor_IsOpening
 
-// @f4 0x140777dd0
+// @f4 0x140777dd0  shared/pathfinding/pathing/PathingDoor.cpp:173
 namespace ns_PathingDoor_IsClosing {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -969,7 +969,7 @@ bool PathingDoor::IsClosing() const
 }
 }   // namespace ns_PathingDoor_IsClosing
 
-// @f4 0x140777eb0
+// @f4 0x140777eb0  shared/pathfinding/pathing/PathingDoor.cpp:204
 namespace ns_PathingDoor_GetThisSideDoorLoc {
 class TESWorldSpace;
 
@@ -1197,7 +1197,7 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
 }
 }   // namespace ns_PathingDoor_GetThisSideDoorLoc
 
-// @f4 0x140778630
+// @f4 0x140778630  shared/pathfinding/pathing/PathingDoor.cpp:328
 namespace ns_PathingDoor_GetOtherSideDoor {
 template<class Interface> class BSPointerHandleSmartPointer;
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -1379,7 +1379,7 @@ bool PathingDoor::GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchin
 }
 }   // namespace ns_PathingDoor_GetOtherSideDoor
 
-// @f4 0x1407788a0
+// @f4 0x1407788a0  shared/pathfinding/pathing/PathingDoor.cpp:366
 namespace ns_PathingDoor_PrintDebugText {
 // src: PC_PDB_2019 0x1407788a0
 
@@ -1556,7 +1556,7 @@ void PathingDoor::PrintDebugText(char* apDebugText, int aiMaxSize) const {
 }
 }   // namespace ns_PathingDoor_PrintDebugText
 
-// @f4 0x1407795e0
+// @f4 0x1407795e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

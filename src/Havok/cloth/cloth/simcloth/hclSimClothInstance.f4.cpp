@@ -7,7 +7,7 @@
 #include "types/hclShape.h"
 #include "types/hclAction.h"
 
-// @f4 0x141dd9d80
+// @f4 0x141dd9d80  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:44
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclSimClothInstance_ctor {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -395,7 +395,7 @@ hclSimClothInstance::hclSimClothInstance(const hclSimClothData *simClothData, co
 }   // namespace ns_hclSimClothInstance_ctor
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141dda250
+// @f4 0x141dda250  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:112
 namespace ns_hclSimClothInstance_dtor {
 // hclSimClothInstance::~hclSimClothInstance (src: RTTI vtable name stored first). Frees the
 // thread-allocated blocks, releases the referenced objects it holds, then frees the arrays.
@@ -546,7 +546,7 @@ hclSimClothInstance::~hclSimClothInstance()
 }
 }   // namespace ns_hclSimClothInstance_dtor
 
-// @f4 0x141ddb330
+// @f4 0x141ddb330  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:328
 namespace ns_hclSimClothInstance_addLandscapeCollision {
 // src: PC_PDB_2019 (class name)
 class hclShape : public hkReferencedObject {
@@ -619,7 +619,7 @@ void hclSimClothInstance::addLandscapeCollision(hclCollisionTriangles* landscape
 }
 }   // namespace ns_hclSimClothInstance_addLandscapeCollision
 
-// @f4 0x141ddb650
+// @f4 0x141ddb650  Havok/cloth/cloth/collide/hclCollidable.inl:11
 class hclCollidable : public hkReferencedObject {
 public:
     hkStringPtr m_name;

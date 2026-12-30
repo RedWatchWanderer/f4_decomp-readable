@@ -14,7 +14,7 @@
 #include <cstdint>
 #include "shared/BSTArrayIterator.h"
 
-// @f4 0x141b0de20
+// @f4 0x141b0de20  bscore/MemoryManager.cpp:99
 namespace ns_MemoryManagement_RegisterSink {
 struct Object;
 struct Owner;
@@ -28,7 +28,7 @@ void MemoryManagement_RegisterSink(Object* apSink)
 }
 }   // namespace ns_MemoryManagement_RegisterSink
 
-// @f4 0x141b0de50
+// @f4 0x141b0de50  bscore/MemoryManager.cpp:103
 namespace ns_MemoryManagement_UnregisterSink {
 struct Object;
 struct Owner;
@@ -42,7 +42,7 @@ void MemoryManagement_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_MemoryManagement_UnregisterSink
 
-// @f4 0x141b0de80
+// @f4 0x141b0de80  bscore/MemoryManager.cpp:524
 namespace ns_MemoryManager_dtor {
 // MemoryManager destructor: destroys the global store, its two owned stores and every heap, frees the heap tables
 // and clears the heap map.
@@ -121,7 +121,7 @@ MemoryManager::~MemoryManager()
 }
 }   // namespace ns_MemoryManager_dtor
 
-// @f4 0x141b0dff0
+// @f4 0x141b0dff0  bscore/MemoryManager.cpp:1217
 namespace ns_MemoryManager_AllocateCompactable {
 extern __declspec(thread) bool ThreadLocalSettings_bAllowCleanCompactingStoreST;
 
@@ -305,7 +305,7 @@ bool MemoryManager::MemoryManager_AllocateCompactable(void* arResult, uint64_t a
 }
 }   // namespace ns_MemoryManager_AllocateCompactable
 
-// @f4 0x141b0e1e0
+// @f4 0x141b0e1e0  bscore/MemoryManager.cpp:1279
 namespace ns_MemoryManager_BeginBatchDeallocateCompactable {
 // src: reasoned layout: a handler at +0x438
 struct MemoryManager {
@@ -326,7 +326,7 @@ void MemoryManager::BeginBatchDeallocateCompactable(void* arBatch) const
 }
 }   // namespace ns_MemoryManager_BeginBatchDeallocateCompactable
 
-// @f4 0x141b0e210
+// @f4 0x141b0e210  bscore/MemoryManager.cpp:1302
 namespace ns_MemoryManager_AllocateCompactablePinned {
 struct IMemoryHeap;
 struct IMemoryTracker;
@@ -367,7 +367,7 @@ void* MemoryManager::AllocateCompactablePinned(unsigned __int64 auiSize, unsigne
 }
 }   // namespace ns_MemoryManager_AllocateCompactablePinned
 
-// @f4 0x141b0e2f0
+// @f4 0x141b0e2f0  bscore/MemoryManager.cpp:607
 namespace ns_MemoryManager_SetExternalHavokAllocator {
 class IMemoryHeap;
 struct MemoryManager {
@@ -379,7 +379,7 @@ struct MemoryManager {
 void MemoryManager::SetExternalHavokAllocator(IMemoryHeap* apAllocator) { m_value = apAllocator; }
 }   // namespace ns_MemoryManager_SetExternalHavokAllocator
 
-// @f4 0x141b0e300
+// @f4 0x141b0e300  bscore/MemoryManager.cpp:613
 namespace ns_MemoryManager_GetExternalHavokAllocatorStats {
 class IMemoryHeap {
 public:
@@ -407,7 +407,7 @@ void MemoryManager::GetExternalHavokAllocatorStats(void** apStats) const
 }
 }   // namespace ns_MemoryManager_GetExternalHavokAllocatorStats
 
-// @f4 0x141b0e330
+// @f4 0x141b0e330  bscore/MemoryManager.cpp:625
 namespace ns_MemoryManager_QExternalHavokAllocator {
 class IMemoryHeap;
 struct MemoryManager {
@@ -419,7 +419,7 @@ struct MemoryManager {
 void* MemoryManager::QExternalHavokAllocator() { return m_value; }
 }   // namespace ns_MemoryManager_QExternalHavokAllocator
 
-// @f4 0x141b0e340
+// @f4 0x141b0e340  bscore/MemoryManager.cpp:682
 namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
@@ -440,7 +440,7 @@ void MemoryManager::MemoryManager_CleanPools()
 }
 }   // namespace ns_MemoryManager_CleanPools
 
-// @f4 0x141b0e360
+// @f4 0x141b0e360  bscore/MemoryManager.cpp:712
 namespace ns_MemoryManager_CleanCompactingStore {
 extern __declspec(thread) bool ThreadLocalSettings_bAllowCleanCompactingStoreST;  // per-thread flag
 
@@ -469,7 +469,7 @@ void MemoryManager::MemoryManager_CleanCompactingStore(bool abAlwaysCompact)
 }
 }   // namespace ns_MemoryManager_CleanCompactingStore
 
-// @f4 0x141b0e3d0
+// @f4 0x141b0e3d0  bscore/MemoryManager.cpp:726
 namespace ns_MemoryManager_CompactCompactingStore {
 void CompactingStore_Store_FlushBatchDeallocates(void* session);
 void CompactingStore_Store_RequestFullCompact(void* session);
@@ -490,7 +490,7 @@ void MemoryManager::CompactCompactingStore() const
 }
 }   // namespace ns_MemoryManager_CompactCompactingStore
 
-// @f4 0x141b0e410
+// @f4 0x141b0e410  bscore/MemoryManager.cpp:737
 namespace ns_MemoryManager_StepCompactingStoreMerge {
 void CompactingStore_Store_FlushBatchDeallocates(void* session);
 void CompactingStore_Store_RequestStepMerge(void* session);
@@ -511,7 +511,7 @@ void MemoryManager::StepCompactingStoreMerge() const
 }
 }   // namespace ns_MemoryManager_StepCompactingStoreMerge
 
-// @f4 0x141b0e570
+// @f4 0x141b0e570  bscore/MemoryManager.cpp:1613
 namespace ns_MemoryManager_GetHeapStats {
 class IMemoryHeap {
 public:
@@ -558,7 +558,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
 }
 }   // namespace ns_MemoryManager_GetHeapStats
 
-// @f4 0x141b0e5c0
+// @f4 0x141b0e5c0  bscore/MemoryManager.cpp:1626
 namespace ns_MemoryManager_GetPhysicalHeapStats {
 struct HeapStats;
 class IMemoryHeap {
@@ -612,7 +612,7 @@ bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t auiPhysicalHeapI
 }
 }   // namespace ns_MemoryManager_GetPhysicalHeapStats
 
-// @f4 0x141b0e610
+// @f4 0x141b0e610  bscore/MemoryManager.cpp:1633
 namespace ns_MemoryManager_GetDefaultHeapStats {
 class IMemoryHeap {
 public:
@@ -659,7 +659,7 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
 }
 }   // namespace ns_MemoryManager_GetDefaultHeapStats
 
-// @f4 0x141b0e660
+// @f4 0x141b0e660  bscore/MemoryManager.cpp:1642
 namespace ns_MemoryManager_GetCompactingStoreHeapStats {
 struct HeapStats;
 void CompactingStore_Store_GetHeapStats(void* session, void* value, bool flag);
@@ -682,7 +682,7 @@ bool MemoryManager::GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats*
 }
 }   // namespace ns_MemoryManager_GetCompactingStoreHeapStats
 
-// @f4 0x141b0e6a0
+// @f4 0x141b0e6a0  bscore/MemoryManager.cpp:1653
 namespace ns_MemoryManager_GetCompactingStoreMemoryStats {
 class Store {
 public:
@@ -711,7 +711,7 @@ bool MemoryManager::GetCompactingStoreMemoryStats(void** apStats) const
 }
 }   // namespace ns_MemoryManager_GetCompactingStoreMemoryStats
 
-// @f4 0x141b0e700
+// @f4 0x141b0e700  bscore/MemoryManager.cpp:1667
 // An object with an optional array at +0x430.  src: reasoned name
 struct Holder {
     char pad00[0x430];  // +0x000
@@ -731,7 +731,7 @@ bool IsValidIndex(Holder* self, uint32_t index)
     return false;
 }
 
-// @f4 0x141b0e7a0
+// @f4 0x141b0e7a0  bscore/MemoryManager.cpp:1761
 namespace ns_MemoryManager_GetPoolContextInfo {
 class MemoryManager;
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
@@ -744,7 +744,7 @@ bool MemoryManager_GetPoolContextInfo(const MemoryManager* unused0, void* auiPoo
 }
 }   // namespace ns_MemoryManager_GetPoolContextInfo
 
-// @f4 0x141b0e7d0
+// @f4 0x141b0e7d0  bscore/MemoryManager.cpp:1507
 namespace ns_MemoryManager_Size {
 // src: PC_PDB_2019 (IMemoryHeap: the size query is its second virtual)
 class IMemoryHeap {
@@ -824,19 +824,19 @@ size_t MemoryManager::Size(const void* apPtr) const
 }
 }   // namespace ns_MemoryManager_Size
 
-// @f4 0x141b0e8e0
+// @f4 0x141b0e8e0  bscore/MemoryManager.cpp:1809
 namespace ns_MemoryManager_OutputDebugInfo {
 // Stub that always reports zero.
 int MemoryManager_OutputDebugInfo() { return 0; }
 }   // namespace ns_MemoryManager_OutputDebugInfo
 
-// @f4 0x141b0e8f0
+// @f4 0x141b0e8f0  bscore/MemoryManager.cpp:2386
 int MemoryManager_GetMemoryInThreadStacks()
 {
     return 0;
 }
 
-// @f4 0x141b0e900
+// @f4 0x141b0e900  bscore/MemoryManager.cpp:2530
 namespace ns_MemoryManager_SetReallocOnCrossPageBoundary {
 extern __declspec(thread) uint8_t ThreadLocalSettings_bReallocOnCrossPageBoundaryST;
 extern __declspec(thread) uint32_t ThreadLocalSettings_uiReallocOnCrossPageBoundaryPaddingST;
@@ -848,7 +848,7 @@ void MemoryManager_SetReallocOnCrossPageBoundary(uint64_t abReallocOnCrossPageBo
 }
 }   // namespace ns_MemoryManager_SetReallocOnCrossPageBoundary
 
-// @f4 0x141b0e930
+// @f4 0x141b0e930  bscore/MemoryManager.cpp:2536
 extern __declspec(thread) bool ThreadLocalSettings_bEnableFailedAllocST;
 
 // src: reasoned; sets the thread-local flag and returns its previous value. Name unknown.
@@ -859,7 +859,7 @@ bool MemoryManager_EnableFailedAlloc(bool value)
     return previous;
 }
 
-// @f4 0x141b0e960
+// @f4 0x141b0e960  bscore/MemoryManager.cpp:1602
 namespace ns_MemoryManager_GetHeapByIndex {
 class IMemoryHeap;
 struct MemoryManager {
@@ -887,7 +887,7 @@ void* MemoryManager::GetHeapByIndex(unsigned int aiIndex) const
 }
 }   // namespace ns_MemoryManager_GetHeapByIndex
 
-// @f4 0x141b0e9a0
+// @f4 0x141b0e9a0  bscore/MemoryManager.cpp:1572
 namespace ns_MemoryManager_GetHeapForPointer {
 // src: PC_PDB_2019 0x141b0e9a0
 // Finds the heap that owns a pointer by asking each registered heap in turn.
@@ -933,7 +933,7 @@ IMemoryHeap* MemoryManager::GetHeapForPointer(const void* apMem) const
 }
 }   // namespace ns_MemoryManager_GetHeapForPointer
 
-// @f4 0x141b0ea30
+// @f4 0x141b0ea30  bscore/MemoryManager.cpp:1590
 namespace ns_MemoryManager_GetHeapForPhysicalPointer {
 class IMemoryHeap
 {
@@ -974,7 +974,7 @@ IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* apMem) const
 }
 }   // namespace ns_MemoryManager_GetHeapForPhysicalPointer
 
-// @f4 0x141b0ec90
+// @f4 0x141b0ec90  bscore/MemoryManager.cpp:2479
 namespace ns_MemoryManager_AutoScrapBuffer_ctor {
 extern uintptr_t pZeroAddress;
 
@@ -995,7 +995,7 @@ AutoScrapBuffer::AutoScrapBuffer()
 }
 }   // namespace ns_MemoryManager_AutoScrapBuffer_ctor
 
-// @f4 0x141b0ecc0
+// @f4 0x141b0ecc0  bscore/MemoryManager.cpp:2488
 namespace ns_MemoryManager_AutoScrapBuffer_ctor_uint64 {
 extern uintptr_t pZeroAddress;
 extern "C" void* MemoryManager_Instance(void);
@@ -1025,7 +1025,7 @@ AutoScrapBuffer* MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* resu
 }
 }   // namespace ns_MemoryManager_AutoScrapBuffer_ctor_uint64
 
-// @f4 0x141b0ed40
+// @f4 0x141b0ed40  bscore/MemoryManager.cpp:2492
 namespace ns_MemoryManager_AutoScrapBuffer_dtor {
 extern uintptr_t pZeroAddress;
 void* MemoryManager_Instance();
@@ -1043,7 +1043,7 @@ void MemoryManager_AutoScrapBuffer_dtor(uintptr_t* entry)
 }
 }   // namespace ns_MemoryManager_AutoScrapBuffer_dtor
 
-// @f4 0x141b0edb0
+// @f4 0x141b0edb0  bscore/MemoryManager.cpp:668
 namespace ns_MemoryManager_CreatePoolStore {
 struct MemoryManager;
 
@@ -1065,7 +1065,7 @@ void MemoryManager::CreatePoolStore()
 }
 }   // namespace ns_MemoryManager_CreatePoolStore
 
-// @f4 0x141b0ede0
+// @f4 0x141b0ede0  bscore/MemoryManager.cpp:703
 namespace ns_MemoryManager_CreateCompactingStore {
 extern char ccompactingStoreBuffer;
 
@@ -1084,7 +1084,7 @@ void MemoryManager::CreateCompactingStore(unsigned int auiSize, unsigned int aui
 }
 }   // namespace ns_MemoryManager_CreateCompactingStore
 
-// @f4 0x141b0ef50
+// @f4 0x141b0ef50  bscore/MemoryManager.cpp:474
 namespace ns_MemoryManager_Initialize {
 struct MemoryManager;
 
@@ -1111,7 +1111,7 @@ void MemoryManager::Initialize()
 }
 }   // namespace ns_MemoryManager_Initialize
 
-// @f4 0x141b0f230
+// @f4 0x141b0f230  bscore/MemoryManager.cpp:1179
 namespace ns_MemoryManager_Reallocate_uint {
 class MemoryManager
 {
@@ -1142,7 +1142,7 @@ void* MemoryManager::Reallocate(void* apOldMem, size_t auiNewSize, uint32_t auiA
 }
 }   // namespace ns_MemoryManager_Reallocate_uint
 
-// @f4 0x141b0f2e0
+// @f4 0x141b0f2e0  bscore/MemoryManager.cpp:1080
 // src: PC_PDB_2019 0x141b0f2e0
 // MemoryManager layout from the PC development-build symbols (fields used here).
 class BSSmallBlockAllocator;
@@ -1234,7 +1234,7 @@ void MemoryManager::Deallocate(void* apMem, bool abAlignmentRequired)
     releasePointer(apMem, abAlignmentRequired);
 }
 
-// @f4 0x141b0f450
+// @f4 0x141b0f450  bscore/MemoryManager.cpp:336
 namespace ns_MemoryManager_UpdateInitState {
 extern __declspec(thread) uint32_t uiisInitingThread;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -1272,7 +1272,7 @@ void MemoryManager_UpdateInitState(void* apInstanceBuffer, volatile long* apuiIn
 }
 }   // namespace ns_MemoryManager_UpdateInitState
 
-// @f4 0x141b0f500
+// @f4 0x141b0f500  bscore/MemoryManager.cpp:54
 // The destructor of IMemoryManagerFile: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -1285,7 +1285,7 @@ IMemoryManagerFile::~IMemoryManagerFile()
 {
 }
 
-// @f4 0x141b0f520
+// @f4 0x141b0f520  bscore/MemoryManager.cpp:55
 namespace ns_IMemoryManagerFileFactory_dtor {
 struct IMemoryManagerFileFactory;
 
@@ -1304,7 +1304,7 @@ void IMemoryManagerFileFactory_dtor(IMemoryManagerFileFactory* apThis)
 }
 }   // namespace ns_IMemoryManagerFileFactory_dtor
 
-// @f4 0x141b0f540
+// @f4 0x141b0f540  bscore/MemoryManager.cpp:306
 namespace ns_SetupZeroReturns {
 extern char zeroReturns;
 extern void* pZeroAddress;
@@ -1316,7 +1316,7 @@ void SetupZeroReturns()
 }
 }   // namespace ns_SetupZeroReturns
 
-// @f4 0x141b0f560
+// @f4 0x141b0f560  bscore/MemoryManager.cpp:314
 namespace ns_AllocZero {
 extern uint64_t pZeroAddress;
 
@@ -1329,7 +1329,7 @@ uint64_t AllocZero()
 }
 }   // namespace ns_AllocZero
 
-// @f4 0x141b0f580
+// @f4 0x141b0f580  bscore/MemoryManager.cpp:323
 namespace ns_IsZeroAlloc {
 extern void* pZeroAddress;
 
@@ -1340,21 +1340,21 @@ int IsZeroAlloc(void* apMem)
 }
 }   // namespace ns_IsZeroAlloc
 
-// @f4 0x141b0f5b0
+// @f4 0x141b0f5b0  bscore/bscoremath.inl:170
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
 
-// @f4 0x141b0f5c0
+// @f4 0x141b0f5c0  bscore/bscoremath.inl:165
 // Atomically replaces the value when it equals the expected one; returns the previous value.
 int64_t BSAtomicCompareExchange_MemoryManager_ThreadScrapHeap_BSIntToType(volatile int64_t* value, int64_t expected, int64_t replacement)
 {
     return _InterlockedCompareExchange64(value, replacement, expected);
 }
 
-// @f4 0x141b0f5d0
+// @f4 0x141b0f5d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_MemoryManagement {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
@@ -1373,7 +1373,7 @@ void BSTArray_ConstructItems_MemoryManagement(BSTArrayHeapAllocator* block, uint
 }
 }   // namespace ns_BSTArray_ConstructItems_MemoryManagement
 
-// @f4 0x141b0f600
+// @f4 0x141b0f600  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1389,7 +1389,7 @@ int32_t Find_MemoryManagement_PMPEvent_ArrayEqualFunctor(BSTPointerArray* array,
     return index;
 }
 
-// @f4 0x141b0f650
+// @f4 0x141b0f650  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MemoryManagement_PMPEvent {
 struct PointerArray {
     void** elements;
@@ -1409,7 +1409,7 @@ int32_t Find_BSTEventSink_MemoryManagement_PMPEvent(PointerArray* arArray, void*
 }
 }   // namespace ns_Find_BSTEventSink_MemoryManagement_PMPEvent
 
-// @f4 0x141b0f6a0
+// @f4 0x141b0f6a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_MemoryManagement_PMPEvent_ArrayEqualFunctor {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 
@@ -1436,7 +1436,7 @@ bool IsInArray(BSTEventSinkMemoryManagement_PMPEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_MemoryManagement_PMPEvent_ArrayEqualFunctor
 
-// @f4 0x141b0f700
+// @f4 0x141b0f700  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_MemoryManagement_PMPEvent {
 struct HeapPointerStorage
 {
@@ -1474,7 +1474,7 @@ bool PointerArray::IsInArray_MemoryManagement(void* const& arValue) const
 }
 }   // namespace ns_IsInArray_BSTEventSink_MemoryManagement_PMPEvent
 
-// @f4 0x141b0f760
+// @f4 0x141b0f760  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_MemoryManagement {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1490,7 +1490,7 @@ void* BSTArray_ctor_MemoryManagement(void* array)
 }
 }   // namespace ns_BSTArray_ctor_MemoryManagement
 
-// @f4 0x141b0f7a0
+// @f4 0x141b0f7a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1533,7 +1533,7 @@ LockedLists141B0F7A0::LockedLists141B0F7A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_ctor
 
-// @f4 0x141b0f820
+// @f4 0x141b0f820  bscore/MemoryManager.h:100
 struct Self {
     int value;
 };
@@ -1545,7 +1545,7 @@ Self* MemoryManagement_PMPEvent_ctor(Self* self, int value)
     return self;
 }
 
-// @f4 0x141b0f830
+// @f4 0x141b0f830  bscore/MemoryManager.cpp:94
 namespace ns_MemoryManagement_PMPEventSource_ctor {
 // MemoryManagement_PMPEventSource_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
 // src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
@@ -1600,7 +1600,7 @@ PMPEventSource* PMPEventSource::MemoryManagement_PMPEventSource_ctor()
 }
 }   // namespace ns_MemoryManagement_PMPEventSource_ctor
 
-// @f4 0x141b0f8a0
+// @f4 0x141b0f8a0  bscore/MemoryManager.cpp:279
 namespace ns_MemoryManager_ThreadScrapHeap_ctor {
 extern "C" uint32_t ScrapHeap_QMaxMemory();
 extern "C" void ScrapHeap_ctor(void* self, uint32_t id, uint32_t flags);
@@ -1622,7 +1622,7 @@ extern "C" ThreadScrapHeap* MemoryManager_ThreadScrapHeap_ctor(ThreadScrapHeap* 
 }
 }   // namespace ns_MemoryManager_ThreadScrapHeap_ctor
 
-// @f4 0x141b0f8e0
+// @f4 0x141b0f8e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MemoryManagement {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1698,7 +1698,7 @@ void BSTEventSource_MemoryManagement_PMPEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_dtor
 
-// @f4 0x141b0fa50
+// @f4 0x141b0fa50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_MemoryManagement {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 
@@ -1719,7 +1719,7 @@ uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::Add(BSTEventSinkMemoryMa
 }
 }   // namespace ns_BSTArray_Add_MemoryManagement
 
-// @f4 0x141b0fab0
+// @f4 0x141b0fab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MemoryManagement {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 
@@ -1737,7 +1737,7 @@ uint32_t BSTEventSinkMemoryManagement_PMPEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MemoryManagement
 
-// @f4 0x141b0fb00
+// @f4 0x141b0fb00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MemoryManagement {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 
@@ -1758,7 +1758,7 @@ void BSTEventSinkMemoryManagement_PMPEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_MemoryManagement
 
-// @f4 0x141b0fb30
+// @f4 0x141b0fb30  bscore/IMemoryStore.h:243
 class Allocator {
 public:
     virtual void Slot00();
@@ -1776,7 +1776,7 @@ void IMemoryStore_DeallocateAlign(Allocator* allocator, void* unused1, void* unu
     *pointer = 0;
 }
 
-// @f4 0x141b0fb60
+// @f4 0x141b0fb60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_MemoryManagement {
 struct BSTEventSinkMemoryManagement_PMPEvent;  // BSTEventSink<MemoryManagement::PMPEvent>
 
@@ -1792,7 +1792,7 @@ void BSTEventSinkMemoryManagement_PMPEventPtrArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_MemoryManagement
 
-// @f4 0x141b0fb90
+// @f4 0x141b0fb90  bscore/bstevent.h:207
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1934,7 +1934,7 @@ void Unknown::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent
 }
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_Notify
 
-// @f4 0x141b0ff10
+// @f4 0x141b0ff10  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance {
 // src: PC_PDB_2019 0x141b0ff10
 
@@ -2031,7 +2031,7 @@ PMPEventSource& BSTSingletonImplicit<PMPEventSource>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance
 
-// @f4 0x141b10040
+// @f4 0x141b10040  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_RegisterSink {
 struct PointerArray
 {
@@ -2101,7 +2101,7 @@ void BSTEventSource_MemoryManagement_PMPEvent_RegisterSink(RegistrationLists* li
 }
 }   // namespace ns_BSTEventSource_MemoryManagement_PMPEvent_RegisterSink
 
-// @f4 0x141b101f0
+// @f4 0x141b101f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_MemoryManagement {
 void BSTArray_RemoveFast_MemoryManagement(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2118,7 +2118,7 @@ void BSTArray_RemoveFast_MemoryManagement(void* storage, uint32_t aiIndex, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_MemoryManagement
 
-// @f4 0x141b10260
+// @f4 0x141b10260  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MemoryManagement_PMPEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 

@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1416a38f0
+// @f4 0x1416a38f0  Havok/common/base/math/matrix/hkRotationf.cpp:18
 namespace ns_hkRotationf_setAxisAngle_float {
 struct LocalBuffer {
     uint64_t unk00;
@@ -22,7 +22,7 @@ void hkRotationf_setAxisAngle_float(void* object)
 }
 }   // namespace ns_hkRotationf_setAxisAngle_float
 
-// @f4 0x1416a3920
+// @f4 0x1416a3920  Havok/common/base/math/matrix/hkRotationf.cpp:25
 namespace ns_hkRotationf_setAxisAngle_hkSimdFloat32 {
 struct LocalBuffer;
 
@@ -42,7 +42,7 @@ void hkRotationf_setAxisAngle_hkSimdFloat32(void* object)
 }
 }   // namespace ns_hkRotationf_setAxisAngle_hkSimdFloat32
 
-// @f4 0x1416a3a50
+// @f4 0x1416a3a50  Havok/common/base/math/matrix/hkRotationf.cpp:68
 uint8_t hkMatrix3f_isOk(void*);
 uint8_t hkRotationf_isOrthonormal(void*, float);
 

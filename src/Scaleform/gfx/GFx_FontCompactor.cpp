@@ -10,7 +10,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x142423e50
+// @f4 0x142423e50  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_ushort {
 struct Element
 {
@@ -39,7 +39,7 @@ void* Scaleform_HashSetBase_Get_ushort(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_ushort
 
-// @f4 0x142423e80
+// @f4 0x142423e80  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType {
 struct Element
 {
@@ -74,7 +74,7 @@ Element* Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType(Object* object, 
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_FontCompactor_ContourKeyType
 
-// @f4 0x142423ec0
+// @f4 0x142423ec0  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_GlyphKeyType {
 struct Element
 {
@@ -109,7 +109,7 @@ Element* Scaleform_HashSetBase_Get_GlyphKeyType(Object* object, const GlyphKeyTy
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_GlyphKeyType
 
-// @f4 0x142424390
+// @f4 0x142424390  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ushort_HashsetCachedEntry {
 namespace Scaleform {
 
@@ -308,7 +308,7 @@ void TargetHashSet::add<uint16_t >(void* pmemAddr, const uint16_t& key, uint64_t
 }
 }   // namespace ns_Scaleform_HashSetBase_add_ushort_HashsetCachedEntry
 
-// @f4 0x1424244e0
+// @f4 0x1424244e0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_FontCompactor_ContourKeyType {
 // Open-addressed hash set with cached hash values (the Scaleform HashSetBase layout): a table header of entry count
 // and size mask; the 32-byte entries follow the header. NextInChain is -2 for an empty slot and -1 for the end of a chain.
@@ -412,7 +412,7 @@ void HashSet::Scaleform_HashSetBase_add_FontCompactor_ContourKeyType(void* pmemA
 }
 }   // namespace ns_Scaleform_HashSetBase_add_FontCompactor_ContourKeyType
 
-// @f4 0x142424660
+// @f4 0x142424660  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_GlyphKeyType {
 // Open-addressed hash set with cached hash values (the Scaleform HashSetBase layout): a table header of entry count
 // and size mask; the 32-byte entries follow the header. NextInChain is -2 for an empty slot and -1 for the end of a chain.
@@ -516,7 +516,7 @@ void HashSet::Scaleform_HashSetBase_add_GlyphKeyType(void* pmemAddr, const Glyph
 }
 }   // namespace ns_Scaleform_HashSetBase_add_GlyphKeyType
 
-// @f4 0x1424247e0
+// @f4 0x1424247e0  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_ushort {
 // src: PC_PDB_2019 0x1424247e0
 // Scaleform HashSetBase<unsigned short>::findIndex: -1 for an empty table, otherwise hashes the key bytes and
@@ -678,7 +678,7 @@ __int64 HashSetBase<unsigned short, FixedSizeHash<unsigned short>, FixedSizeHash
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_ushort
 
-// @f4 0x142424870
+// @f4 0x142424870  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType {
 struct Holder
 {
@@ -709,7 +709,7 @@ int64_t Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType(Object* obj
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_FontCompactor_ContourKeyType
 
-// @f4 0x142424890
+// @f4 0x142424890  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_GlyphKeyType {
 struct Holder
 {
@@ -740,7 +740,7 @@ int64_t Scaleform_HashSetBase_findIndex_GlyphKeyType(Object* object, GlyphKeyTyp
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_GlyphKeyType
 
-// @f4 0x1424248b0
+// @f4 0x1424248b0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash {
 // src: reasoned - chained hash lookup returning the entry index.
 
@@ -791,7 +791,7 @@ fail:
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash
 
-// @f4 0x142424900
+// @f4 0x142424900  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType {
 // Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType: finds the index of a key in a chained hash set, starting at the slot of the given hash value. An
 // empty slot (next index -2) or a slot that holds another chain's entry answers -1; otherwise the chain is followed
@@ -855,7 +855,7 @@ intptr_t HashSet::Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyTy
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontCompactor_ContourKeyType
 
-// @f4 0x1424249a0
+// @f4 0x1424249a0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_GlyphKeyType {
 // src: PDB 1.10.155
 // Scaleform::HashSetBase<Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType,261>,Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::GlyphKeyType,Scaleform::GFx::FontCompactor::GlyphKeyType> >::findIndexCore<Scaleform::GFx::FontCompactor::GlyphKeyType>
@@ -905,7 +905,7 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_GlyphKeyType(Scaleform_Hash
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_GlyphKeyType
 
-// @f4 0x142424cc0
+// @f4 0x142424cc0  Scaleform/gfx/GFx_FontCompactor.cpp:32
 namespace ns_Scaleform_GFx_FontCompactor_ctor {
 // src: PC_PDB_2019 0x142424cc0
 //
@@ -1029,7 +1029,7 @@ FontCompactor::FontCompactor(ArrayPagedLH_POD<unsigned char, 12, 256, 261>& data
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_ctor
 
-// @f4 0x142424d70
+// @f4 0x142424d70  Scaleform/gfx/GFx_FontCompactor.h:577
 // A record of a pointer and two 32-bit values.
 struct PointerAndPair
 {
@@ -1049,7 +1049,7 @@ PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ul
 	return this;
 }
 
-// @f4 0x142424d80
+// @f4 0x142424d80  Scaleform/gfx/GFx_FontCompactor.h:575
 TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -1057,7 +1057,7 @@ TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x142424d90
+// @f4 0x142424d90  Scaleform/kernel/sf_arraypaged.h:143
 void Scaleform_ArrayPagedBase_ClearAndRelease_ContourType();
 
 void Scaleform_ArrayPagedBase_dtor_ContourType(void)
@@ -1066,7 +1066,7 @@ void Scaleform_ArrayPagedBase_dtor_ContourType(void)
     return;
 }
 
-// @f4 0x142424da0
+// @f4 0x142424da0  Scaleform/kernel/sf_arraypaged.h:143
 void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType();
 
 void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
@@ -1075,7 +1075,7 @@ void Scaleform_ArrayPagedBase_dtor_GlyphInfoType(void)
     return;
 }
 
-// @f4 0x142424db0
+// @f4 0x142424db0  Scaleform/kernel/sf_arraypaged.h:143
 void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType();
 
 void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
@@ -1084,7 +1084,7 @@ void Scaleform_ArrayPagedBase_dtor_KerningPairType(void)
     return;
 }
 
-// @f4 0x142424dc0
+// @f4 0x142424dc0  Scaleform/kernel/sf_arraypaged.h:143
 void Scaleform_ArrayPagedBase_ClearAndRelease_VertexType();
 
 void Scaleform_ArrayPagedBase_dtor_VertexType(void)
@@ -1129,7 +1129,7 @@ void Scaleform_ArrayPagedPOD_dtor_VertexType(void)
     return;
 }
 
-// @f4 0x142424e10
+// @f4 0x142424e10  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_ushort_FixedSizeHash {
 struct Element
 {
@@ -1185,7 +1185,7 @@ void Scaleform_HashSet_dtor_ushort_FixedSizeHash(Object* object)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_ushort_FixedSizeHash
 
-// @f4 0x142424e70
+// @f4 0x142424e70  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_FontCompactor_ContourKeyType {
 extern "C" {
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -1235,7 +1235,7 @@ void Scaleform_HashSet_dtor_FontCompactor_ContourKeyType(Target* self)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_FontCompactor_ContourKeyType
 
-// @f4 0x142424ed0
+// @f4 0x142424ed0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
@@ -1300,7 +1300,7 @@ void Scaleform_HashSet_dtor_GlyphKeyType(WideTableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_GlyphKeyType
 
-// @f4 0x142424f30
+// @f4 0x142424f30  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_ushort_AllocatorGH {
 struct Element
 {
@@ -1356,7 +1356,7 @@ void Scaleform_HashSetBase_dtor_ushort_AllocatorGH(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_ushort_AllocatorGH
 
-// @f4 0x142424f90
+// @f4 0x142424f90  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
@@ -1421,7 +1421,7 @@ void Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType(WideTableOwner* own
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_FontCompactor_ContourKeyType
 
-// @f4 0x142424ff0
+// @f4 0x142424ff0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_GlyphKeyType {
 struct ResourceHeap;
 struct ResourceHeapDispatch
@@ -1483,7 +1483,7 @@ void ResourceHash::Scaleform_HashSetBase_dtor_GlyphKeyType()
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_GlyphKeyType
 
-// @f4 0x142425060
+// @f4 0x142425060  Scaleform/gfx/GFx_FontCompactor.cpp:37
 namespace ns_Scaleform_GFx_FontCompactor_dtor {
 class MemoryHeap
 {
@@ -1629,7 +1629,7 @@ void Scaleform_GFx_FontCompactor_dtor(FontCompactor* object)
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_dtor
 
-// @f4 0x1424252d0
+// @f4 0x1424252d0  Scaleform/kernel/sf_hash.h:94
 int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64_t data)
 
 {
@@ -1658,7 +1658,7 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
 
 }
 
-// @f4 0x142425300
+// @f4 0x142425300  Scaleform/gfx/GFx_FontCompactor.h:559
 namespace ns_Scaleform_GFx_FontCompactor_ContourKeyType_operator_call {
 struct Record
 {
@@ -1672,7 +1672,7 @@ int Scaleform_GFx_FontCompactor_ContourKeyType_operator_call(const void* context
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_ContourKeyType_operator_call
 
-// @f4 0x142425310
+// @f4 0x142425310  Scaleform/gfx/GFx_FontCompactor.h:580
 namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_operator_call {
 struct Record
 {
@@ -1750,7 +1750,7 @@ void* Scaleform_GFx_FontCompactor_scalar_deleting_dtor(void* apThis, unsigned in
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_scalar_deleting_dtor
 
-// @f4 0x1424253a0
+// @f4 0x1424253a0  Scaleform/gfx/GFx_FontCompactor.cpp:568
 namespace ns_Scaleform_GFx_FontCompactor_AddKerningPair {
 // src: PC_PDB_2019 0x1424253a0 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, template arguments, helpers)
@@ -1970,7 +1970,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_AddKerningPair
 
-// @f4 0x142425570
+// @f4 0x142425570  Scaleform/kernel/sf_allocator.h:242
 namespace ns_Scaleform_AllocatorBaseGH_261_Alloc {
 class MemoryHeap {
 public:
@@ -1999,7 +1999,7 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
 
-// @f4 0x1424255a0
+// @f4 0x1424255a0  Scaleform/gfx/GFx_FontCompactor.cpp:552
 void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
@@ -2010,7 +2010,7 @@ void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyp
     }
 }
 
-// @f4 0x1424255d0
+// @f4 0x1424255d0  Scaleform/gfx/GFx_FontCompactor.cpp:541
 namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphCode {
 // src: PC_PDB_2019 0x1424255d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -2218,7 +2218,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphCode
 
-// @f4 0x142425700
+// @f4 0x142425700  Scaleform/gfx/GFx_FontCompactor.cpp:528
 namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphInfo {
 // src: PC_PDB_2019 0x142425700 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -2425,7 +2425,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphInfo
 
-// @f4 0x142425a10
+// @f4 0x142425a10  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ushort_AllocatorGH {
 struct Element
 {
@@ -2481,7 +2481,7 @@ void Scaleform_HashSetBase_Clear_ushort_AllocatorGH(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ushort_AllocatorGH
 
-// @f4 0x142425a70
+// @f4 0x142425a70  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
@@ -2546,7 +2546,7 @@ void Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType(WideTableOwner* ow
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_FontCompactor_ContourKeyType
 
-// @f4 0x142425ad0
+// @f4 0x142425ad0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_GlyphKeyType {
 // Clears every slot of an open-addressed table (marks it empty) and frees the table block.
 
@@ -2611,7 +2611,7 @@ void Scaleform_HashSetBase_Clear_GlyphKeyType(WideTableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_GlyphKeyType
 
-// @f4 0x142425b70
+// @f4 0x142425b70  Scaleform/gfx/GFx_FontCompactor.cpp:42
 namespace ns_Scaleform_GFx_FontCompactor_Clear {
 struct Entry {
     int64_t key;
@@ -2711,7 +2711,7 @@ void FontCompactor::Clear()
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_Clear
 
-// @f4 0x142425c30
+// @f4 0x142425c30  Scaleform/kernel/sf_arraypaged.h:155
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_ContourType {
 // Scaleform_ArrayPagedBase_ClearAndRelease_ContourType: empties a paged array and gives its memory back: every page from the last to the first, then the
 // page table, goes to the global heap in Scaleform_Memory_pGlobalHeap (its virtual at +0x60); all counts and the table pointer are
@@ -2774,7 +2774,7 @@ void PagedArray::Scaleform_ArrayPagedBase_ClearAndRelease_ContourType()
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_ContourType
 
-// @f4 0x142425cb0
+// @f4 0x142425cb0  Scaleform/kernel/sf_arraypaged.h:155
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType {
 struct MemoryHeap {
     virtual void Fn00();
@@ -2823,7 +2823,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType(PointerStack* stack)
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_GlyphInfoType
 
-// @f4 0x142425d30
+// @f4 0x142425d30  Scaleform/kernel/sf_arraypaged.h:155
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType {
 // Paged array of KerningPairType entries, six entries per page (GFx font compaction).
 struct ArrayPagedBase {
@@ -2865,7 +2865,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType(ArrayPagedBase* se
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_KerningPairType
 
-// @f4 0x142425db0
+// @f4 0x142425db0  Scaleform/kernel/sf_arraypaged.h:155
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_VertexType {
 struct ResourceHeap;
 struct ResourceHeapDispatch
@@ -2919,7 +2919,7 @@ void ResourceArray::Scaleform_ArrayPagedBase_ClearAndRelease_VertexType()
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_VertexType
 
-// @f4 0x142425e30
+// @f4 0x142425e30  Scaleform/gfx/GFx_FontCompactor.cpp:323
 namespace ns_Scaleform_GFx_FontCompactor_ComputeGlyphHash {
 namespace Scaleform
 {
@@ -2977,7 +2977,7 @@ unsigned long Scaleform::GFx::FontCompactor::ComputeGlyphHash(unsigned pos) cons
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_ComputeGlyphHash
 
-// @f4 0x142426140
+// @f4 0x142426140  Scaleform/gfx/GFx_FontCompactor.cpp:595
 namespace ns_Scaleform_GFx_FontCompactor_EndFont {
 // src: PC_PDB_2019 0x142426140 (function name, class names)
 // src: PDB 1.10.155 (member names, layouts, template arguments, helpers)
@@ -3096,7 +3096,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndFont
 
-// @f4 0x142426270
+// @f4 0x142426270  Scaleform/gfx/GFx_FontCompactor.cpp:561
 namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint {
 struct FontCompactor;
 
@@ -3117,7 +3117,7 @@ void FontCompactor::EndGlyph(unsigned int glyphCode, int advanceX, bool mergeCon
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph_uint
 
-// @f4 0x1424262c0
+// @f4 0x1424262c0  Scaleform/gfx/GFx_FontCompactor.cpp:407
 namespace ns_Scaleform_GFx_FontCompactor_EndGlyph {
 namespace Scaleform {
 extern void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(void *, size_t);
@@ -3344,7 +3344,7 @@ void FontCompactor::EndGlyph(bool mergeContours) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_EndGlyph
 
-// @f4 0x1424269a0
+// @f4 0x1424269a0  Scaleform/gfx/GFx_FontCompactor.cpp:335
 namespace ns_Scaleform_GFx_FontCompactor_GlyphsEqual {
 namespace Scaleform {
 namespace GFx {
@@ -3419,7 +3419,7 @@ bool Scaleform::GFx::FontCompactor::GlyphsEqual(
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_GlyphsEqual
 
-// @f4 0x142426a90
+// @f4 0x142426a90  Scaleform/gfx/GFx_FontCompactor.cpp:249
 namespace ns_Scaleform_GFx_FontCompactor_LineTo {
 // src: PC_PDB_2019 0x142426a90
 
@@ -3510,7 +3510,7 @@ void FontCompactor::LineTo(short x, short y)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_LineTo
 
-// @f4 0x142426b70
+// @f4 0x142426b70  Scaleform/gfx/GFx_FontCompactor.cpp:232
 namespace ns_Scaleform_GFx_FontCompactor_MoveTo {
 // A deque of 64-element blocks: a block table and an element count.
 template <class T>
@@ -3578,7 +3578,7 @@ void FontCompactor::MoveTo(short offset, short y) {
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_MoveTo
 
-// @f4 0x142426e10
+// @f4 0x142426e10  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_uchar {
 // Paged byte sink: cursor at +0x08, page count at +0x10, page table at +0x20.
 // Each page is 4096 bytes.  src: reasoned from the page index (cursor >> 12) and the byte store.
@@ -3604,7 +3604,7 @@ void PagedByteSink::Scaleform_ArrayPagedBase_PushBack_uchar(const uint8_t* val) 
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_uchar
 
-// @f4 0x142426e70
+// @f4 0x142426e70  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_ContourType {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_ContourType(void* self, uint64_t index);
 
@@ -3629,7 +3629,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_ContourType(Container* self, u
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_ContourType
 
-// @f4 0x142426ed0
+// @f4 0x142426ed0  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphInfoType {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(void* self, uint64_t index);
 
@@ -3654,7 +3654,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_GlyphInfoType(Container* self,
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_GlyphInfoType
 
-// @f4 0x142426f30
+// @f4 0x142426f30  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_KerningPairType {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(void* self, uint64_t index);
 
@@ -3679,7 +3679,7 @@ extern "C" void Scaleform_ArrayPagedBase_PushBack_KerningPairType(Container* sel
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_KerningPairType
 
-// @f4 0x142426f90
+// @f4 0x142426f90  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_VertexType {
 struct Object
 {
@@ -3703,7 +3703,7 @@ void Scaleform_ArrayPagedBase_PushBack_VertexType(Object* object, const uint32_t
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_VertexType
 
-// @f4 0x142426ff0
+// @f4 0x142426ff0  Scaleform/gfx/GFx_FontCompactor.cpp:268
 namespace ns_Scaleform_GFx_FontCompactor_QuadTo {
 // src: PC_PDB_2019 0x142426ff0 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, template arguments, helpers)
@@ -3833,7 +3833,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_QuadTo
 
-// @f4 0x1424271f0
+// @f4 0x1424271f0  Scaleform/gfx/GFx_FontCompactor.cpp:202
 namespace ns_Scaleform_GFx_FontCompactor_StartFont {
 // src: PC_PDB_2019 0x1424271f0
 // Scaleform::GFx::FontCompactor::StartFont
@@ -3930,7 +3930,7 @@ void FontCompactor::StartFont(const char* name, unsigned flags, unsigned nominal
 }} // Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_FontCompactor_StartFont
 
-// @f4 0x1424273b0
+// @f4 0x1424273b0  Scaleform/gfx/GFx_FontCompactor.cpp:225
 namespace ns_Scaleform_GFx_FontCompactor_StartGlyph {
 struct FontCompactor
 {
@@ -3950,7 +3950,7 @@ void FontCompactor::Scaleform_GFx_FontCompactor_StartGlyph()
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_StartGlyph
 
-// @f4 0x1424273c0
+// @f4 0x1424273c0  Scaleform/gfx/GFx_FontCompactor.cpp:581
 namespace ns_Scaleform_GFx_FontCompactor_UpdateFlags {
 // src: reasoned (a buffer of 4 KB pages)
 struct PagedData
@@ -3980,7 +3980,7 @@ void FontCompactor::Scaleform_GFx_FontCompactor_UpdateFlags(int32_t flags)
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateFlags
 
-// @f4 0x142427420
+// @f4 0x142427420  Scaleform/gfx/GFx_FontCompactor.cpp:587
 namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics {
 struct PagedBuffer {
     char unk00[0x20];
@@ -4014,7 +4014,7 @@ void FontCompactor::UpdateMetrics(int ascent, int descent, int leading) {
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics
 
-// @f4 0x142427590
+// @f4 0x142427590  Scaleform/gfx/gfx_pathdatastorage.h:303
 void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t pos, uint32_t v)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
@@ -4036,7 +4036,7 @@ void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t po
     return;
 }
 
-// @f4 0x142427650
+// @f4 0x142427650  Scaleform/gfx/gfx_pathdatastorage.h:173
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
@@ -4063,7 +4063,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t v)
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar
 
-// @f4 0x142427820
+// @f4 0x142427820  Scaleform/gfx/gfx_pathdatastorage.h:450
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteLine {
 struct PagedBytes;
 void Scaleform_ArrayPagedBase_allocatePage_uchar(PagedBytes* bytes, size_t page);
@@ -4111,7 +4111,7 @@ uint32_t Scaleform_GFx_PathDataEncoder_WriteLine(EdgeEncoder* encoder, int32_t x
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteLine
 
-// @f4 0x142428b80
+// @f4 0x142428b80  Scaleform/gfx/gfx_pathdatastorage.h:277
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
@@ -4148,7 +4148,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen(Cls** self, uint
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteSInt16fixlen
 
-// @f4 0x142428c20
+// @f4 0x142428c20  Scaleform/gfx/gfx_pathdatastorage.h:331
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt15 {
 struct ArrayPagedBytes  // src: PDB 1.10.155
 {
@@ -4201,7 +4201,7 @@ unsigned __int64 PathDataEncoder::WriteUInt15(unsigned int v)
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt15
 
-// @f4 0x142428d10
+// @f4 0x142428d10  Scaleform/gfx/gfx_pathdatastorage.h:259
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
@@ -4236,7 +4236,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(Cls** self, uint
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen
 
-// @f4 0x142429050
+// @f4 0x142429050  Scaleform/gfx/gfx_pathdatastorage.h:267
 namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
@@ -4295,7 +4295,7 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(Cls** self, uint
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen
 
-// @f4 0x1424292e0
+// @f4 0x1424292e0  Scaleform/kernel/sf_arraypaged.h:394
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uchar {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
@@ -4319,7 +4319,7 @@ extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_uchar(Cls* self)
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_uchar
 
-// @f4 0x142429320
+// @f4 0x142429320  Scaleform/kernel/sf_arraypaged.h:394
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_ContourType {
 struct ContourType
 {
@@ -4350,7 +4350,7 @@ ContourType* Scaleform_ArrayPagedBase_acquireDataPtr_ContourType(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_ContourType
 
-// @f4 0x142429360
+// @f4 0x142429360  Scaleform/kernel/sf_arraypaged.h:394
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType {
 struct GlyphInfoType
 {
@@ -4381,7 +4381,7 @@ GlyphInfoType* Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType(Object* obj
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_GlyphInfoType
 
-// @f4 0x1424293a0
+// @f4 0x1424293a0  Scaleform/kernel/sf_arraypaged.h:394
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType {
 struct KerningPairType
 {
@@ -4412,7 +4412,7 @@ KerningPairType* Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType(Object*
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_KerningPairType
 
-// @f4 0x1424293e0
+// @f4 0x1424293e0  Scaleform/kernel/sf_arraypaged.h:394
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_VertexType {
 struct VertexType
 {
@@ -4443,7 +4443,7 @@ VertexType* Scaleform_ArrayPagedBase_acquireDataPtr_VertexType(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_VertexType
 
-// @f4 0x1424294c0
+// @f4 0x1424294c0  Scaleform/kernel/sf_arraypaged.h:372
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType {
 struct MemoryHeap {
     virtual ~MemoryHeap();
@@ -4493,7 +4493,7 @@ void Scaleform_ArrayPagedBase_allocatePage_ContourType(BlockTable* table, size_t
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_ContourType
 
-// @f4 0x142429550
+// @f4 0x142429550  Scaleform/kernel/sf_arraypaged.h:372
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType {
 struct MemoryHeap {
     virtual ~MemoryHeap();
@@ -4543,7 +4543,7 @@ void Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType(BlockTable* table, size
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_GlyphInfoType
 
-// @f4 0x1424295e0
+// @f4 0x1424295e0  Scaleform/kernel/sf_arraypaged.h:372
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType {
 struct MemoryHeap {
     virtual ~MemoryHeap();
@@ -4593,7 +4593,7 @@ void Scaleform_ArrayPagedBase_allocatePage_KerningPairType(BlockTable* table, si
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_KerningPairType
 
-// @f4 0x142429670
+// @f4 0x142429670  Scaleform/kernel/sf_arraypaged.h:372
 namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType {
 // Stand-in for the Scaleform global heap and its vtable layout.
 struct MemoryHeap
@@ -4649,7 +4649,7 @@ void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t n
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType
 
-// @f4 0x142429700
+// @f4 0x142429700  Scaleform/gfx/GFx_FontCompactor.h:602
 namespace ns_Scaleform_GFx_FontCompactor_cmpKerningPairs {
 namespace Scaleform { namespace GFx {
 
@@ -4675,7 +4675,7 @@ bool KerningPairLess(const FontCompactor::KerningPairType& a, const FontCompacto
 } }
 }   // namespace ns_Scaleform_GFx_FontCompactor_cmpKerningPairs
 
-// @f4 0x142429720
+// @f4 0x142429720  Scaleform/gfx/GFx_FontCompactor.cpp:149
 namespace ns_Scaleform_GFx_FontCompactor_computeBounds {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontCompactor.cpp, FontCompactor::computeBounds
 // src: PC_PDB_2019 0x142429720
@@ -4803,7 +4803,7 @@ void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
 }}
 }   // namespace ns_Scaleform_GFx_FontCompactor_computeBounds
 
-// @f4 0x142429e50
+// @f4 0x142429e50  Scaleform/gfx/GFx_FontCompactor.cpp:53
 namespace ns_Scaleform_GFx_FontCompactor_normalizeLastContour {
 namespace Scaleform {
 namespace Render {
@@ -5027,7 +5027,7 @@ void ShapePathPacker::CloseLastContour() {  // src: reasoned
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontCompactor_normalizeLastContour
 
-// @f4 0x14242a2c0
+// @f4 0x14242a2c0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH {
 class MemoryHeap {
 public:
@@ -5255,7 +5255,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH
 
-// @f4 0x14242a410
+// @f4 0x14242a410  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType {
 class MemoryHeap {
 public:
@@ -5494,7 +5494,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType
 
-// @f4 0x14242a540
+// @f4 0x14242a540  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphKeyType {
 struct AllocInfo
 {

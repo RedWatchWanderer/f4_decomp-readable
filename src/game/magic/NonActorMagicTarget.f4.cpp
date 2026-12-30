@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140c782e0
+// @f4 0x140c782e0  game/magic/NonActorMagicTarget.cpp:27
 namespace ns_NonActorMagicTarget_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -58,7 +58,7 @@ NonActorMagicTarget::NonActorMagicTarget() : BSExtraData(0x32), processing(false
 }
 }   // namespace ns_NonActorMagicTarget_ctor
 
-// @f4 0x140c78350
+// @f4 0x140c78350  game/magic/NonActorMagicTarget.cpp:33
 namespace ns_NonActorMagicTarget_ctor_TESObjectREFR {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);

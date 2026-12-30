@@ -7,7 +7,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x14283afd0
+// @f4 0x14283afd0  bsshader/BSDismemberCompute.cpp:54
 namespace ns_BSDismemberCompute_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -36,7 +36,7 @@ void BSDismemberCompute_InitSDM(unsigned __int64 apStream)
 }
 }   // namespace ns_BSDismemberCompute_InitSDM
 
-// @f4 0x14283b040
+// @f4 0x14283b040  bsshader/BSDismemberCompute.cpp:40
 extern void* BSDismemberCompute_pDismemberCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -45,7 +45,7 @@ void BSDismemberCompute_ReloadShaders()
     BSComputeShader_FreeComputeShaders(BSDismemberCompute_pDismemberCS);
 }
 
-// @f4 0x14283b060
+// @f4 0x14283b060  bsshader/BSDismemberCompute.cpp:68
 extern void* BSDismemberCompute_pDismemberCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -54,7 +54,7 @@ void BSDismemberCompute_KillSDM()
     BSComputeShader_FreeComputeShaders(BSDismemberCompute_pDismemberCS);
 }
 
-// @f4 0x14283b080
+// @f4 0x14283b080  bsshader/BSDismemberCompute.cpp:22
 // Does nothing (an empty override or callback).
 void BSDismemberCompute_CompileShaders()
 {

@@ -5,7 +5,7 @@
 #include <cmath>
 #include "types/NiParticleSystem.h"
 
-// @f4 0x141c7ed40
+// @f4 0x141c7ed40  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:166
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 {
@@ -40,7 +40,7 @@ bool IsEqual(BSPSysRecycleBoundModifier* modifier, BSPSysRecycleBoundModifier* a
     return equal;
 }
 
-// @f4 0x142af3fb0
+// @f4 0x142af3fb0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier;
@@ -56,7 +56,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier()
     ISQRT_ADDITIVE_CONSTANT_BSPSysRecycleBoundModifier = result;
 }
 
-// @f4 0x142af3fd0
+// @f4 0x142af3fd0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

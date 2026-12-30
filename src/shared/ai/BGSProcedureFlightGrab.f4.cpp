@@ -19,7 +19,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1406d8ba0
+// @f4 0x1406d8ba0  shared/ai/BGSProcedureFlightGrab.cpp:84
 namespace ns_BGSProcedureFlightGrab_UpdateExecState {
 class Actor;
 class TESPackage;
@@ -230,7 +230,7 @@ void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const
 }
 }   // namespace ns_BGSProcedureFlightGrab_UpdateExecState
 
-// @f4 0x1406d8d40
+// @f4 0x1406d8d40  shared/ai/BGSProcedureFlightGrab.cpp:240
 namespace ns_BGSProcedureFlightGrab_ProcessHigh {
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -838,7 +838,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureFlightGrab_ProcessHigh
 
-// @f4 0x1406d91a0
+// @f4 0x1406d91a0  shared/ai/BGSProcedureFlightGrab.cpp:392
 namespace ns_BGSProcedureFlightGrab_ProcessLow {
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -1226,7 +1226,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureFlightGrab_ProcessLow
 
-// @f4 0x1406da1b0
+// @f4 0x1406da1b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

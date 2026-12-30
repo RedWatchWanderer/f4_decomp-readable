@@ -17,7 +17,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c4b8a0
+// @f4 0x140c4b8a0  game/interface/PipboyRadioData.cpp:38
 namespace ns_PipboyRadioData_ctor {
 
 struct RadioManager { struct PipboyFrequencyDetectionEvent; struct PipboyRadioTuningEvent; };
@@ -38,7 +38,7 @@ PipboyRadioData::PipboyRadioData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThro
 }
 }   // namespace ns_PipboyRadioData_ctor
 
-// @f4 0x140c4b900
+// @f4 0x140c4b900  game/interface/PipboyRadioData.cpp:76
 namespace ns_PipboyRadioData_Populate {
 struct ScatterEntry { float freq; uint64_t state; };
 struct ScatterTable {
@@ -120,7 +120,7 @@ done:
 }
 }   // namespace ns_PipboyRadioData_Populate
 
-// @f4 0x140c4ba10
+// @f4 0x140c4ba10  game/interface/PipboyRadioData.cpp:44
 namespace ns_PipboyRadioData_DoClearData {
 // PipboyRadioData_DoClearData: passes the call on to the object held at +0xA8.
 // src: reasoned (name unknown)
@@ -163,7 +163,7 @@ void PipboyRadioData::PipboyRadioData_DoClearData()
 }
 }   // namespace ns_PipboyRadioData_DoClearData
 
-// @f4 0x140c4ba30
+// @f4 0x140c4ba30  game/interface/PipboyRadioData.cpp:52
 extern "C" void RadioManager_UnregisterPipboyFrequencyDetectionSink(void* self);
 extern "C" void RadioManager_UnregisterPipboyRadioTuningSink(void* self);
 
@@ -176,7 +176,7 @@ extern "C" void PipboyRadioData_DoClearSink(void* self)
     RadioManager_UnregisterPipboyRadioTuningSink(second);
 }
 
-// @f4 0x140c4ba80
+// @f4 0x140c4ba80  game/interface/PipboyRadioData.cpp:93
 struct ObjectWithValue28;
 struct ArrayHolder {
     uint8_t pad0[0x18];
@@ -210,7 +210,7 @@ void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
     return result;
 }
 
-// @f4 0x140c4c080
+// @f4 0x140c4c080  game/interface/PipboyRadioData.cpp:85
 namespace ns_PipboyRadioData_lambda_321bd5c9_operator_call {
 struct Target;
 void PipboyRadioData_AddStation(Target* target);
@@ -223,7 +223,7 @@ int PipboyRadioData_lambda_321bd5c9_operator_call(Target** slot)
 }
 }   // namespace ns_PipboyRadioData_lambda_321bd5c9_operator_call
 
-// @f4 0x140c4c0a0
+// @f4 0x140c4c0a0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_321bd5c9 {
 struct AddStationFunctor;
 class PipboyRadioData
@@ -468,7 +468,7 @@ void BSTSetBase_ForEach_lambda_321bd5c9(const TargetSet* apSet, const AddStation
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_321bd5c9
 
-// @f4 0x140c4c140
+// @f4 0x140c4c140  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -576,7 +576,7 @@ void FrequencySet::BSTScatterTableBase_ForEachImpl_lambda_321bd5c9<SetWork321bd5
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9
 
-// @f4 0x140c4c1e0
+// @f4 0x140c4c1e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy {
 struct Entry {
     void* field_00;
@@ -630,7 +630,7 @@ void BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy(EntryTable* table,
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy
 
-// @f4 0x140c4c3b0
+// @f4 0x140c4c3b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
@@ -684,7 +684,7 @@ void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(Container* container)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy
 
-// @f4 0x140c4c520
+// @f4 0x140c4c520  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call {
 void PipboyRadioData_AddStation(char*, float, void*, void*);
 
@@ -765,7 +765,7 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
 }
 }   // namespace ns_PipboyRadioData_scalar_deleting_dtor
 
-// @f4 0x140c4c680
+// @f4 0x140c4c680  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy {
 class MemoryManager;
 
@@ -784,7 +784,7 @@ void BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy(void*, v
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy
 
-// @f4 0x140c4c720
+// @f4 0x140c4c720  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy()
@@ -792,18 +792,18 @@ void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy
 
-// @f4 0x140c4c730
+// @f4 0x140c4c730  bscore/BSTScatterTable.h:77
 // src: reasoned name: pointer identity operation.
 void *PointerIdentity(void *value) { return value; }
 
-// @f4 0x140c4c740
+// @f4 0x140c4c740  bscore/bstset.h:32
 // Returns the object itself so callers can use the instance as the result.
 void *BSTSetKeyValuePolicy_float_float_QKey(void *object)
 {
     return object;
 }
 
-// @f4 0x140c4c750
+// @f4 0x140c4c750  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy {
 extern char BSTScatterTableKernel_deadbeef_float_BSTSetKeyValuePolicy;
 
@@ -819,21 +819,21 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_fl
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy
 
-// @f4 0x140c4c760
+// @f4 0x140c4c760  bscore/BSTScatterTable.h:78
 // Returns the object itself so callers can use the instance as the result.
 void *BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QValue(void *object)
 {
     return object;
 }
 
-// @f4 0x140c4c770
+// @f4 0x140c4c770  bscore/bstset.h:33
 // Returns the object it was given; no other state is read.
 void* BSTSetKeyValuePolicy_float_float_QValue(void* object)
 {
     return object;
 }
 
-// @f4 0x142a93e30
+// @f4 0x142a93e30  game/interface/PipboyRadioData.cpp:28
 namespace ns_init_PipboyRadioData_StationActiveKeySC {
 class BSFixedString;
 
@@ -849,7 +849,7 @@ void init_PipboyRadioData_StationActiveKeySC()
 }
 }   // namespace ns_init_PipboyRadioData_StationActiveKeySC
 
-// @f4 0x142a93e60
+// @f4 0x142a93e60  game/interface/PipboyRadioData.cpp:27
 namespace ns_init_PipboyRadioData_StationFrequencyKeySC {
 class BSFixedString;
 
@@ -866,7 +866,7 @@ void InitializeFrequencyFixedString()
 }
 }   // namespace ns_init_PipboyRadioData_StationFrequencyKeySC
 
-// @f4 0x142a93e90
+// @f4 0x142a93e90  game/interface/PipboyRadioData.cpp:29
 namespace ns_init_PipboyRadioData_StationInRangeKeySC {
 class BSFixedString;
 
@@ -883,7 +883,7 @@ void InitializeInRangeFixedString()
 }
 }   // namespace ns_init_PipboyRadioData_StationInRangeKeySC
 
-// @f4 0x142a93ec0
+// @f4 0x142a93ec0  game/interface/PipboyRadioData.cpp:26
 namespace ns_init_PipboyRadioData_StationNameKeySC {
 class BSFixedString;
 

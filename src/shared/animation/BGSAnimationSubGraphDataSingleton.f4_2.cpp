@@ -14,7 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140030140
+// @f4 0x140030140  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:104
 namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
 class BGSAnimationSubGraphDataSingleton;
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
@@ -119,7 +119,7 @@ BGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton()
 {}
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_ctor
 
-// @f4 0x140031830
+// @f4 0x140031830  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:497
 namespace ns_RaceSubGraphData_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -198,7 +198,7 @@ ListTable::~ListTable() {
 }
 }   // namespace ns_RaceSubGraphData_dtor
 
-// @f4 0x140033e20
+// @f4 0x140033e20  bscore/BSTArray.inl:1408
 namespace ns_BSTArray_ConstructItems_BGSAnimationSubGraphDataSingleton {
 class BGSAnimationSubGraphDataSingleton {
 public:
@@ -289,7 +289,7 @@ void BSTArray<SubGraphData, BSTArrayHeapAllocator>::ConstructItems<const Role&, 
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSAnimationSubGraphDataSingleton
 
-// @f4 0x140033f20
+// @f4 0x140033f20  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_RaceSubGraphData {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
@@ -490,7 +490,7 @@ SubGraphData::~SubGraphData()
 }
 }   // namespace ns_SubGraphData_dtor
 
-// @f4 0x140035ce0
+// @f4 0x140035ce0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems {
 class BSTSmallArrayHeapAllocatorCore;
 extern void BSTArrayBase_dtor(BSTArrayBase* self);

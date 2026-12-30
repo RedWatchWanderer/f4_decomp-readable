@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSPathingRequest.h"
 
-// @f4 0x142532a80
+// @f4 0x142532a80  bspathfinding/BSPathEventManager.cpp:36
 namespace ns_BSPathEventManager_dtor {
 class BSPathEventManager;
 class BSPathingRequest;
@@ -134,7 +134,7 @@ BSPathEventManager::~BSPathEventManager()
 }
 }   // namespace ns_BSPathEventManager_dtor
 
-// @f4 0x142532b80
+// @f4 0x142532b80  bspathfinding/BSPathEventManager.cpp:46
 namespace ns_BSPathEventManager_AddRequest {
 // BSPathEventManager::AddRequest (0x142532b80): gives a pathing request a new callback id and records it among the
 // request's ids.

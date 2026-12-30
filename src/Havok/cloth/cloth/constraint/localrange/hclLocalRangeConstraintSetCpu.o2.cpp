@@ -5,7 +5,7 @@
 #include "shared/hclFloatVectorAccessor.h"
 #include "shared/NoOffsetCalc.h"
 
-// @f4 0x141f86080
+// @f4 0x141f86080  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_hclFloatVectorAccessor_PreserveVelocityFunctor {
 // Local-range cylinder constraint kernel: projects a cloth particle back onto the
 // surface of a cylinder centred at a reference mesh vertex along its world-space normal,
@@ -143,7 +143,7 @@ void _executeLocalRangePNCylinder<hclSimdVectorAccessor, hclFloatVectorAccessor,
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_hclFloatVectorAccessor_PreserveVelocityFunctor
 
-// @f4 0x141f86460
+// @f4 0x141f86460  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor {
 struct hclBufferRange
 {
@@ -266,7 +266,7 @@ void _executeLocalRangePNCylinder<hclSimdVectorAccessor, hclFloatVectorAccessor,
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor
 
-// @f4 0x141f87570
+// @f4 0x141f87570  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:146
 namespace ns_executeLocalRangeP_hclSimdVectorAccessor_PreserveVelocityFunctor {
 // The local range constraint keeps one cloth particle inside a sphere around a vertex of the
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform).
@@ -370,7 +370,7 @@ void _executeLocalRangeP<hclSimdVectorAccessor, NoOffsetCalc, hclConstraintSet::
 }
 }   // namespace ns_executeLocalRangeP_hclSimdVectorAccessor_PreserveVelocityFunctor
 
-// @f4 0x141f87660
+// @f4 0x141f87660  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:146
 namespace ns_executeLocalRangeP_hclSimdVectorAccessor_EmptyFunctor {
 // The local range constraint keeps one cloth particle inside a sphere around a vertex of the
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform).

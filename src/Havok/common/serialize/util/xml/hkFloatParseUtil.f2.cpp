@@ -1,7 +1,7 @@
 // Functions of Havok/common/serialize/util/xml/hkFloatParseUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141943390
+// @f4 0x141943390  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:99
 namespace ns_hkFloatParseUtil_equals_float {
 // src: PC_PDB_2019 0x141943390
 
@@ -32,7 +32,7 @@ bool hkFloatParseUtil::equals(float a, float b)
 }
 }   // namespace ns_hkFloatParseUtil_equals_float
 
-// @f4 0x141943410
+// @f4 0x141943410  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:114
 class hkFloatParseUtil
 {
 public:

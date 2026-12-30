@@ -15,7 +15,7 @@
 #include "types/BSSegmentedTriShape.h"
 #include "types/BSSubIndexTriShape.h"
 
-// @f4 0x140324630
+// @f4 0x140324630  shared/tesforms/objects/TESObject.cpp:831
 namespace ns_TESBoundObject_SetBoundMinMax {
 struct NiPoint3 {
   float x, y, z;
@@ -130,7 +130,7 @@ void TESBoundObject::SetBoundMinMax(NiAVObject *apData3D) {
 }
 }   // namespace ns_TESBoundObject_SetBoundMinMax
 
-// @f4 0x140324b10
+// @f4 0x140324b10  shared/tesforms/objects/TESObject.cpp:979
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESBoundObject_CalcBoundingBoxRecursive {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -391,7 +391,7 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
 }   // namespace ns_TESBoundObject_CalcBoundingBoxRecursive
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140325170
+// @f4 0x140325170  shared/tesforms/objects/TESObject.cpp:1101
 namespace ns_TESBoundObject_GetBoundSize {
 struct TESBoundObject
 {
@@ -417,7 +417,7 @@ float TESBoundObject::GetBoundSize() const
 }
 }   // namespace ns_TESBoundObject_GetBoundSize
 
-// @f4 0x1403251c0
+// @f4 0x1403251c0  shared/tesforms/objects/TESObject.cpp:1108
 namespace ns_TESBoundObject_GetBoundXYSize {
 extern "C" float real_3f000000;
 

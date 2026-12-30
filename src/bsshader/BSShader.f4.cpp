@@ -11,7 +11,7 @@
 #include "types/ID3D11DeviceContext.h"
 #include "shared/BSShader.h"
 
-// @f4 0x142890fe0
+// @f4 0x142890fe0  bsshader/BSShader.cpp:354
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }

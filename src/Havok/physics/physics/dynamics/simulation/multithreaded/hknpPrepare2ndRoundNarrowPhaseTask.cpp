@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1418fc910
+// @f4 0x1418fc910  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.cpp:30
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor {
 struct hknpPrepare2ndRoundNarrowPhaseTask;
 
@@ -46,7 +46,7 @@ hknpPrepare2ndRoundNarrowPhaseTask* hknpPrepare2ndRoundNarrowPhaseTask_ctor(hknp
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor
 
-// @f4 0x1418fc960
+// @f4 0x1418fc960  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.cpp:36
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_setOutputTasks {
 // src: PC_PDB_2019 0x1418fc960
 class hknpNarrowPhaseTask;
@@ -61,7 +61,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTas
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_setOutputTasks
 
-// @f4 0x1418fd100
+// @f4 0x1418fd100  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.cpp:42
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* apArg2)
@@ -69,7 +69,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 2");
 }
 
-// @f4 0x1418fd110
+// @f4 0x1418fd110  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask {
 struct Inner
 {
@@ -212,7 +212,7 @@ void* hknpPrepare2ndRoundNarrowPhaseTask_dtor(hknpPrepare2ndRoundNarrowPhaseTask
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_dtor
 
-// @f4 0x1418fd190
+// @f4 0x1418fd190  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.h:26
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_operator_delete {
 // src: PC_PDB_2019 0x1418fd190
 
@@ -291,7 +291,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_scalar_deleting_dtor
 
-// @f4 0x1418fd240
+// @f4 0x1418fd240  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -326,7 +326,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
     return slot;
 }
 
-// @f4 0x1418fd290
+// @f4 0x1418fd290  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve {
 struct hkResult {
     int m_enum;
@@ -360,7 +360,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve
 
-// @f4 0x1418fd380
+// @f4 0x1418fd380  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_NewPairSubTask {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -396,7 +396,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_reserve_NewPairSubTask
 
-// @f4 0x1418fd3e0
+// @f4 0x1418fd3e0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {

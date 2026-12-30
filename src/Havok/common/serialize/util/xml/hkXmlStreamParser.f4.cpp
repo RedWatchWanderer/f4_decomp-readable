@@ -7,7 +7,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkParserBuffer.h"
 
-// @f4 0x141941f30
+// @f4 0x141941f30  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:15
 
 
 class hkXmlLexAnalyzer : public hkReferencedObject {

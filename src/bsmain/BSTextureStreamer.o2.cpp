@@ -11,7 +11,7 @@
 #include <cstdint>
 #include "shared/BSTSmallIndexScatterTableUtil.h"
 
-// @f4 0x141cb1ed0
+// @f4 0x141cb1ed0  bsmain/bstextureindex.h:140
 namespace ns_BSTextureIndex_Index_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
@@ -75,7 +75,7 @@ template<>BSTextureIndex::Index<BSTextureStreamer::Pager,BSGraphics::TextureHead
 static_assert(sizeof(BSTextureIndex::Index<BSTextureStreamer::Pager,BSGraphics::TextureHeader>)==3168,"Index layout");
 }   // namespace ns_BSTextureIndex_Index_ctor
 
-// @f4 0x141cb40f0
+// @f4 0x141cb40f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Stream {
 struct BSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>
 
@@ -93,7 +93,7 @@ uint32_t BSTSmartPointerBSResource_StreamBSTSmartPointerIntrusiveRefCountArray::
 }
 }   // namespace ns_BSTArray_AddUninitialized_Stream
 
-// @f4 0x141cb98b0
+// @f4 0x141cb98b0  bsmain/BSTextureStreamer.cpp:1846
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {

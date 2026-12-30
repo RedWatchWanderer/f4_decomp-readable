@@ -7,7 +7,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 
-// @f4 0x1419bdb10
+// @f4 0x1419bdb10  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:60
 namespace ns_hkbTransitionEffect_ctor_hkbNodeType {
 enum hkbNodeType
 {
@@ -79,7 +79,7 @@ hkbTransitionEffect::hkbTransitionEffect(hkbNodeType nodeType)
 }
 }   // namespace ns_hkbTransitionEffect_ctor_hkbNodeType
 
-// @f4 0x1419bdb80
+// @f4 0x1419bdb80  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:71
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbTransitionEffect_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

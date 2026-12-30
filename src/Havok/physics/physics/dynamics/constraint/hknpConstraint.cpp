@@ -15,7 +15,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hkpConstraintQueryOut.h"
 
-// @f4 0x141760e00
+// @f4 0x141760e00  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:91
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_hknpConstraint_init {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -141,7 +141,7 @@ void hknpConstraint::init(const hknpConstraintCinfo &cinfo,
 }   // namespace ns_hknpConstraint_init
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x141760fd0
+// @f4 0x141760fd0  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:96
 namespace ns_hknpConstraint_initImmediate {
 class hkpConstraintAtom;
 class hkpConstraintRuntime;
@@ -256,7 +256,7 @@ void hknpConstraint::initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCo
 }
 }   // namespace ns_hknpConstraint_initImmediate
 
-// @f4 0x141761120
+// @f4 0x141761120  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:106
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraint_initImmediateExportable {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -376,7 +376,7 @@ void hknpConstraint::initImmediateExportable(hknpBodyId bodyIdA, hknpBodyId body
 }   // namespace ns_hknpConstraint_initImmediateExportable
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141761270
+// @f4 0x141761270  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_char {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -392,7 +392,7 @@ void hkAllocateChunk_char(uint32_t numberOfObjects)
 }
 }   // namespace ns_hkAllocateChunk_char
 
-// @f4 0x1417612e0
+// @f4 0x1417612e0  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:15
 namespace ns_hknpConstraint_initCommon {
 // src: PC_PDB_2019 0x1417612e0
 
@@ -517,7 +517,7 @@ void hknpConstraint::_initCommon(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpCons
 }
 }   // namespace ns_hknpConstraint_initCommon
 
-// @f4 0x141761400
+// @f4 0x141761400  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:77
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraint_initImmediate_hkHandle {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -631,7 +631,7 @@ void hknpConstraint::_initImmediate(hknpBodyId bodyIdA, hknpBodyId bodyIdB, hkpC
 }   // namespace ns_hknpConstraint_initImmediate_hkHandle
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141761540
+// @f4 0x141761540  Havok/physics/physics/dynamics/constraint/hknpConstraint.cpp:41
 namespace ns_hknpConstraint_initPermanent {
 // src: PC_PDB_2019 0x141761540
 

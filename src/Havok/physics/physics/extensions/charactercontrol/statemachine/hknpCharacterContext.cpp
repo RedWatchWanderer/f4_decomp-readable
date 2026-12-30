@@ -14,7 +14,7 @@
 #include "havok_base.h"
 #include "types/hknpCharacterStateManager.h"
 
-// @f4 0x1416a5fe0
+// @f4 0x1416a5fe0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:25
 namespace ns_hknpCharacterContext_ctor {
 class hknpCharacterState
 {
@@ -70,7 +70,7 @@ hknpCharacterContext::hknpCharacterContext(hknpCharacterStateManager const* Mana
 }
 }   // namespace ns_hknpCharacterContext_ctor
 
-// @f4 0x1416a6060
+// @f4 0x1416a6060  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:31
 
 
 
@@ -89,7 +89,7 @@ hknpCharacterContext::~hknpCharacterContext() throw()
     m_stateManager->removeReference();
 }
 
-// @f4 0x1416a60d0
+// @f4 0x1416a60d0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:36
 struct UnknownRecord
 {
     int unk00;
@@ -107,7 +107,7 @@ int hknpCharacterContext_getState(const UnknownRecord* record)
     return record->unk20;
 }
 
-// @f4 0x1416a60e0
+// @f4 0x1416a60e0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:41
 extern "C" void* hknpCharacterStateManager_getState(void* self, uint32_t index);
 
 struct Cls {
@@ -131,7 +131,7 @@ extern "C" void hknpCharacterContext_setState(Cls* self, uint32_t a, void* b, vo
     reinterpret_cast<void(*)(void*, Cls*, uint32_t, void*, void*)>(vtbl2[7])(rax2, self, edi, b, c);
 }
 
-// @f4 0x1416a6180
+// @f4 0x1416a6180  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.cpp:60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterContext_update {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -286,7 +286,7 @@ void hknpCharacterContext::update(const hknpCharacterInput& input, hknpCharacter
 }   // namespace ns_hknpCharacterContext_update
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416a6440
+// @f4 0x1416a6440  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterContext.h:114
 namespace ns_hknpCharacterContext_operator_delete {
 extern "C" __declspec(dllimport) void *TlsGetValue(unsigned long index);
 

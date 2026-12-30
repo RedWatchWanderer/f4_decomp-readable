@@ -35,7 +35,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1401ce9f0
+// @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -50,7 +50,7 @@ PairB220* GlobalFunc_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     return self;
 }
 
-// @f4 0x1401cea10
+// @f4 0x1401cea10  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -74,7 +74,7 @@ bool HolderStub::GlobalFunc_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1401cea50
+// @f4 0x1401cea50  shared/misc/GlobalFunc.cpp:97
 extern "C" __declspec(dllimport) int GetUserNameA(char* name, unsigned long* length);
 extern "C" __declspec(dllimport) int sprintf(char* buffer, const char* format, ...);
 
@@ -95,7 +95,7 @@ void UserIdentityCache::FillUserNameGlobal()
     }
 }
 
-// @f4 0x1401ceaa0
+// @f4 0x1401ceaa0  shared/misc/GlobalFunc.cpp:123
 namespace ns_GetHighestPriority {
 extern uint16_t NiInterpController_INVALID_INDEX;
 extern uint8_t NiMultiTargetTransformController_ms_RTTI;
@@ -151,7 +151,7 @@ int GetHighestPriority(NiAVObject* apRoot, NiAVObject* apObj)
 }
 }   // namespace ns_GetHighestPriority
 
-// @f4 0x1401ceb20
+// @f4 0x1401ceb20  shared/misc/GlobalFunc.cpp:146
 namespace ns_RemoveScabbard {
 // RemoveScabbard  // src: PDB 1.10.155
 
@@ -226,7 +226,7 @@ extern "C" char RemoveScabbard(NiNode* apNode)
 }
 }   // namespace ns_RemoveScabbard
 
-// @f4 0x1401cebf0
+// @f4 0x1401cebf0  shared/misc/GlobalFunc.cpp:176
 namespace ns_RunOnPreDisplayOnAllControllers {
 struct NiRTTI;
 struct NiNode;
@@ -361,7 +361,7 @@ void RunOnPreDisplayOnAllControllers(NiAVObject* apObj)
 }
 }   // namespace ns_RunOnPreDisplayOnAllControllers
 
-// @f4 0x1401ced80
+// @f4 0x1401ced80  shared/misc/GlobalFunc.cpp:528
 namespace ns_TintScenegraph {
 struct Object;
 struct Arg;
@@ -383,7 +383,7 @@ void TintScenegraph(Object* apRoot, Arg* arg)
 }
 }   // namespace ns_TintScenegraph
 
-// @f4 0x1401cedc0
+// @f4 0x1401cedc0  shared/misc/GlobalFunc.cpp:556
 namespace ns_UnTintScenegraph {
 class NiAVObject;
 // UnTintScenegraph: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphGeometries_lambda_986b3433) with a fresh visitor, and returns
@@ -401,7 +401,7 @@ int UnTintScenegraph(NiAVObject* apRoot)
 }
 }   // namespace ns_UnTintScenegraph
 
-// @f4 0x1401cede0
+// @f4 0x1401cede0  shared/misc/GlobalFunc.cpp:573
 namespace ns_GetTintColor {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(uint64_t, uint64_t);
 
@@ -416,7 +416,7 @@ bool GetTintColor(uint64_t apRoot, uint64_t arColor)
 }
 }   // namespace ns_GetTintColor
 
-// @f4 0x1401cee10
+// @f4 0x1401cee10  shared/misc/GlobalFunc.cpp:626
 namespace ns_GetCollisionObjectIndexInSceneGraph {
 class NiAVObject;
 class bhkNPCollisionObject;
@@ -463,7 +463,7 @@ int32_t GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionOb
 }
 }   // namespace ns_GetCollisionObjectIndexInSceneGraph
 
-// @f4 0x1401cee90
+// @f4 0x1401cee90  shared/misc/GlobalFunc.cpp:679
 namespace ns_GetCollisionObjectByIndexInSceneGraph {
 // A task handed to the dispatcher.
 struct Task
@@ -507,7 +507,7 @@ extern "C" void* GetCollisionObjectByIndexInSceneGraph(NiAVObject* apRoot, int32
 }
 }   // namespace ns_GetCollisionObjectByIndexInSceneGraph
 
-// @f4 0x1401cef00
+// @f4 0x1401cef00  shared/misc/GlobalFunc.cpp:715
 namespace ns_GetObjectCountInSceneGraph {
 class NiNode;
 
@@ -590,7 +590,7 @@ int GetObjectCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool abI
 }
 }   // namespace ns_GetObjectCountInSceneGraph
 
-// @f4 0x1401cf010
+// @f4 0x1401cf010  shared/misc/GlobalFunc.cpp:791
 extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, const void *key, uint32_t *index,
                           bool firstOption, bool secondOption);
 
@@ -603,7 +603,7 @@ int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
   return -1;
 }
 
-// @f4 0x1401cf050
+// @f4 0x1401cf050  shared/misc/GlobalFunc.cpp:848
 namespace ns_GetObjectByIndexInSceneGraph {
 uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
@@ -619,7 +619,7 @@ uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 }
 }   // namespace ns_GetObjectByIndexInSceneGraph
 
-// @f4 0x1401cf080
+// @f4 0x1401cf080  shared/misc/GlobalFunc.cpp:869
 namespace ns_GetGeometryCountInSceneGraph {
 class NiNode;
 class BSGeometry;
@@ -723,7 +723,7 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 }
 }   // namespace ns_GetGeometryCountInSceneGraph
 
-// @f4 0x1401cf1e0
+// @f4 0x1401cf1e0  shared/misc/GlobalFunc.cpp:953
 bool RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
 uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
@@ -732,7 +732,7 @@ uint32_t GetGeometryIndexInSceneGraph_GlobalFunc(uint64_t object, void* context,
     return RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc(object, context, &count, flags, value, input) ? count : -1;
 }
 
-// @f4 0x1401cf220
+// @f4 0x1401cf220  shared/misc/GlobalFunc.cpp:1021
 bool RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint32_t* count, uint8_t flags, uint8_t value, uint8_t input);
 
 uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* context, uint8_t flags, uint8_t value, uint8_t input)
@@ -741,7 +741,7 @@ uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* co
     return RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty(object, context, &count, flags, value, input) ? count : -1;
 }
 
-// @f4 0x1401cf260
+// @f4 0x1401cf260  shared/misc/GlobalFunc.cpp:1086
 namespace ns_GetGeometryByIndexInSceneGraph {
 uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -757,7 +757,7 @@ uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint6
 }
 }   // namespace ns_GetGeometryByIndexInSceneGraph
 
-// @f4 0x1401cf2a0
+// @f4 0x1401cf2a0  shared/misc/GlobalFunc.cpp:1100
 namespace ns_FindFirstNiTimeControllerRecurse {
 // src: PC_PDB_2019 0x141ba6400
 // src: RTTI
@@ -818,7 +818,7 @@ NiTimeController* FindFirstNiTimeControllerRecurse(NiAVObject* apObject)
 }
 }   // namespace ns_FindFirstNiTimeControllerRecurse
 
-// @f4 0x1401cf330
+// @f4 0x1401cf330  shared/misc/GlobalFunc.cpp:1125
 namespace ns_FindFirstNiCameraRecurse {
 class NiNode;
 struct NiRTTI {const char* name;const NiRTTI* base;};
@@ -855,7 +855,7 @@ NiCamera* FindFirstNiCameraRecurse(NiAVObject* apObject) {
 }
 }   // namespace ns_FindFirstNiCameraRecurse
 
-// @f4 0x1401cf520
+// @f4 0x1401cf520  shared/misc/GlobalFunc.cpp:393
 namespace ns_NodeInFrustum {
 
 bool BoundInFrustum_NiBound_NiCamera(NiBound* part);
@@ -868,7 +868,7 @@ bool NodeInFrustum(NiAVObject* apObject)
 }
 }   // namespace ns_NodeInFrustum
 
-// @f4 0x1401cf540
+// @f4 0x1401cf540  shared/misc/GlobalFunc.cpp:406
 namespace ns_BoundInFrustum {
 class NiBound
 {
@@ -937,7 +937,7 @@ bool BoundInFrustum(NiBound const& aBound, NiCamera* apCamera)
 }
 }   // namespace ns_BoundInFrustum
 
-// @f4 0x1401cf680
+// @f4 0x1401cf680  shared/misc/GlobalFunc.cpp:473
 namespace ns_PointInFrustum {
 // src: modding community (NiBound: a sphere)
 struct NiBound
@@ -960,7 +960,7 @@ bool PointInFrustum(const NiPoint3* aTestLocation, NiCamera* apCamera, float afD
 }
 }   // namespace ns_PointInFrustum
 
-// @f4 0x1401cf7c0
+// @f4 0x1401cf7c0  shared/misc/GlobalFunc.cpp:1259
 namespace ns_SetPhase {
 struct NiTimeController
 {
@@ -1015,7 +1015,7 @@ void SetPhase(const NiObjectNET* apObj, float afPhase)
 }
 }   // namespace ns_SetPhase
 
-// @f4 0x1401cfa70
+// @f4 0x1401cfa70  shared/misc/GlobalFunc.cpp:1287
 bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t arpCell, uint64_t arpWorld)
 {
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
@@ -1035,7 +1035,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     return static_cast<bool>(0);
 }
 
-// @f4 0x1401cfaa0
+// @f4 0x1401cfaa0  shared/misc/GlobalFunc.cpp:1313
 struct GetLocationCell_Struct
 {
     uint8_t unk00[0x1a];
@@ -1062,7 +1062,7 @@ extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
     return TESWorldSpace_GetCellFromWorldCoord(self);
 }
 
-// @f4 0x1401cfb90
+// @f4 0x1401cfb90  shared/misc/GlobalFunc.cpp:1405
 namespace ns_CullChildMarkersOn3D_GlobalFunc {
 class NiAVObject;
 struct Argument {
@@ -1080,7 +1080,7 @@ void CullChildMarkersOn3D_GlobalFunc(NiAVObject* ap3D, bool abCull) {
 }
 }   // namespace ns_CullChildMarkersOn3D_GlobalFunc
 
-// @f4 0x1401cfbe0
+// @f4 0x1401cfbe0  shared/misc/GlobalFunc.cpp:531
 namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call {
 void* AllocateDefaultAlignedBytes(uint64_t size) throw();
 
@@ -1216,7 +1216,7 @@ int Functor::GlobalFunc_lambda_96f0f7dd_operator_call(Actor* apGeometry)
 }
 }   // namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call
 
-// @f4 0x1401cfcd0
+// @f4 0x1401cfcd0  shared/misc/GlobalFunc.cpp:558
 namespace ns_GlobalFunc_lambda_986b3433_operator_call {
 extern "C" void BSEffectShaderData_scalar_deleting_dtor(void* self, int32_t flag);
 extern "C" void BSShaderProperty_ClearRenderPasses(void* self);
@@ -1282,7 +1282,7 @@ extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Con
 }
 }   // namespace ns_GlobalFunc_lambda_986b3433_operator_call
 
-// @f4 0x1401cfd50
+// @f4 0x1401cfd50  shared/misc/GlobalFunc.cpp:565
 namespace ns_GlobalFunc_lambda_986b3433_helper_func_cdecl {
 extern void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
@@ -1397,7 +1397,7 @@ int BSGeometry::GlobalFunc_lambda_986b3433_helper_func_cdecl()
 }
 }   // namespace ns_GlobalFunc_lambda_986b3433_helper_func_cdecl
 
-// @f4 0x1401cfe70
+// @f4 0x1401cfe70  shared/misc/GlobalFunc.cpp:603
 namespace ns_GetCollisionObjectIndex {
 // GetCollisionObjectIndex: no string or RTTI evidence identifies this routine, so it keeps
 // its address as its name.  src: reasoned from the shape of the two call sites.
@@ -1465,7 +1465,7 @@ void GetCollisionObjectIndex(bhkNPCollisionObject* apCollision, ObjectRecData* a
 }
 }   // namespace ns_GetCollisionObjectIndex
 
-// @f4 0x1401cff00
+// @f4 0x1401cff00  shared/misc/GlobalFunc.cpp:656
 namespace ns_GetCollisionObjectByIndex {
 struct TypeNode
 {
@@ -1545,7 +1545,7 @@ void Candidate::GetCollisionObjectByIndex(ObjectRecData* arData)
 }
 }   // namespace ns_GetCollisionObjectByIndex
 
-// @f4 0x1401cff90
+// @f4 0x1401cff90  shared/misc/GlobalFunc.cpp:748
 namespace ns_RecurseAndGetObjectIndexInSceneGraph {
 class NiNode;
 
@@ -1645,7 +1645,7 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apObje
 }
 }   // namespace ns_RecurseAndGetObjectIndexInSceneGraph
 
-// @f4 0x1401d00b0
+// @f4 0x1401d00b0  shared/misc/GlobalFunc.cpp:811
 namespace ns_RecurseAndGetObjectByIndexInSceneGraph {
 // src: PC_PDB_2019 0x1401d00b0
 
@@ -1723,7 +1723,7 @@ NiAVObject* RecurseAndGetObjectByIndexInSceneGraph(NiAVObject* apRoot, int& ariI
 }
 }   // namespace ns_RecurseAndGetObjectByIndexInSceneGraph
 
-// @f4 0x1401d01e0
+// @f4 0x1401d01e0  shared/misc/GlobalFunc.cpp:911
 namespace ns_RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc {
 struct Collection;
 
@@ -1794,7 +1794,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apOb
 }
 }   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_GlobalFunc
 
-// @f4 0x1401d0360
+// @f4 0x1401d0360  shared/misc/GlobalFunc.cpp:975
 namespace ns_RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty {
 class NiNode;
 class BSGeometry;
@@ -1883,7 +1883,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject *apRoot, BSShaderProperty
 }
 }   // namespace ns_RecurseAndGetGeometryIndexInSceneGraph_BSShaderProperty
 
-// @f4 0x1401d0530
+// @f4 0x1401d0530  shared/misc/GlobalFunc.cpp:1042
 namespace ns_RecurseAndGetGeometryByIndexInSceneGraph {
 struct BSFixedString {
     const char* pData;
@@ -1952,7 +1952,7 @@ children:
 }
 }   // namespace ns_RecurseAndGetGeometryByIndexInSceneGraph
 
-// @f4 0x1401d0690
+// @f4 0x1401d0690  shared/misc/GlobalFunc.cpp:1194
 extern "C" char NiParticleSystem_ms_RTTI;
 
 struct SelfVtbl;
@@ -1989,7 +1989,7 @@ int ResetParticleSystems(Self* self)
     return 0;
 }
 
-// @f4 0x1401d0700
+// @f4 0x1401d0700  shared/misc/GlobalFunc.cpp:1496
 namespace ns_GlobalFunc_lambda_fd467079_operator_call {
 struct Value {
     uint64_t data[24];
@@ -2038,7 +2038,7 @@ void lambda_fd467079604679cd9eea2070834c9966::operator()(const char* apBuffer, u
 }
 }   // namespace ns_GlobalFunc_lambda_fd467079_operator_call
 
-// @f4 0x1401d07a0
+// @f4 0x1401d07a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GlobalFunc_lambda_5d2eec91_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2054,7 +2054,7 @@ bool GlobalFunc_lambda_5d2eec91_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_GlobalFunc_lambda_5d2eec91_operator_call
 
-// @f4 0x1401d0820
+// @f4 0x1401d0820  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GlobalFunc_lambda_a552e173_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2070,7 +2070,7 @@ bool GlobalFunc_lambda_a552e173_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_GlobalFunc_lambda_a552e173_operator_call
 
-// @f4 0x1401d08b0
+// @f4 0x1401d08b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GlobalFunc_lambda_3abe72d7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2082,7 +2082,7 @@ bool GlobalFunc_lambda_3abe72d7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_GlobalFunc_lambda_3abe72d7_operator_call
 
-// @f4 0x1401d08d0
+// @f4 0x1401d08d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2095,7 +2095,7 @@ bool GlobalFunc_lambda_3abe72d7_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_GlobalFunc_lambda_3abe72d7_helper_func_cdecl
 
-// @f4 0x1401d0960
+// @f4 0x1401d0960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GlobalFunc_lambda_a3d253e7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2115,7 +2115,7 @@ bool GlobalFunc_lambda_a3d253e7_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_GlobalFunc_lambda_a3d253e7_operator_call
 
-// @f4 0x1401d09b0
+// @f4 0x1401d09b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GlobalFunc_lambda_a3d253e7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2135,7 +2135,7 @@ bool GlobalFunc_lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_GlobalFunc_lambda_a3d253e7_helper_func_cdecl
 
-// @f4 0x1401d0a50
+// @f4 0x1401d0a50  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc {
 struct TraversalVisitor;
 
@@ -2165,7 +2165,7 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(Trave
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc
 
-// @f4 0x1401d0b20
+// @f4 0x1401d0b20  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover {
 struct TraversalVisitor;
 
@@ -2195,7 +2195,7 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVO
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover
 
-// @f4 0x1401d0bf0
+// @f4 0x1401d0bf0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_BSGeometry {
 struct SceneNode;
 struct SceneGeometry;
@@ -2294,7 +2294,7 @@ int BSVisit_TraverseScenegraphGeometries_BSGeometry(NiAVObject* apAVObject, Geom
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSGeometry
 
-// @f4 0x1401d0ca0
+// @f4 0x1401d0ca0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd {
 struct Node;
 struct Leaf;
@@ -2344,7 +2344,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd
 
-// @f4 0x1401d0d60
+// @f4 0x1401d0d60  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_986b3433 {
 struct Node;
 struct Leaf;
@@ -2394,7 +2394,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_986b3433
 
-// @f4 0x1401d0e20
+// @f4 0x1401d0e20  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d {
 struct Node;
 struct Leaf;
@@ -2444,96 +2444,96 @@ int BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d
 
-// @f4 0x1401d0ef0
+// @f4 0x1401d0ef0  VC/xmemory0:907
 void std_Wrap_alloc_std_allocator_char_destroy_char()
 {
 }
 
-// @f4 0x1401d0f00
+// @f4 0x1401d0f00  VC/xmemory0:621
 // Does nothing (an empty override or callback).
 void std_allocator_char_destroy_char()
 {
 }
 
-// @f4 0x1401d0f10
+// @f4 0x1401d0f10  VC/xmemory0:755
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_char_destroy_char()
 {
 }
 
-// @f4 0x1401d0f20
+// @f4 0x1401d0f20  VC/xmemory0:907
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f30
+// @f4 0x1401d0f30  VC/xmemory0:621
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f40
+// @f4 0x1401d0f40  VC/xmemory0:755
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f50
+// @f4 0x1401d0f50  VC/xmemory0:907
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f60
+// @f4 0x1401d0f60  VC/xmemory0:621
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f70
+// @f4 0x1401d0f70  VC/xmemory0:755
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc()
 {
 }
 
-// @f4 0x1401d0f80
+// @f4 0x1401d0f80  VC/xmemory0:907
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
 
-// @f4 0x1401d0f90
+// @f4 0x1401d0f90  VC/xmemory0:621
 // Does nothing (an empty override or callback).
 void std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
 
-// @f4 0x1401d0fa0
+// @f4 0x1401d0fa0  VC/xmemory0:755
 // Does nothing (an empty override or callback).
 void std_allocator_traits_std_allocator_Json_Value_destroy_Json_Value_GlobalFunc_2()
 {
 }
 
-// @f4 0x1401d0fb0
+// @f4 0x1401d0fb0  VC/xmemory0:907
 // Does nothing (an empty override or callback).
 void std_Wrap_alloc_destroy_Container_proxy()
 {
 }
 
-// @f4 0x1401d0fc0
+// @f4 0x1401d0fc0  VC/xmemory0:621
 // Does nothing (an empty override or callback).
 void std_allocator_std_Container_proxy_destroy_std_Container_proxy()
 {
 }
 
-// @f4 0x1401d0fd0
+// @f4 0x1401d0fd0  VC/xmemory0:755
 // Does nothing (an empty override or callback).
 void std_allocator_traits_destroy_Container_proxy()
 {
 }
 
-// @f4 0x1401d0fe0
+// @f4 0x1401d0fe0  VC/xmemory0:907
 namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
@@ -2543,7 +2543,7 @@ void std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void* _Ptr
 }
 }   // namespace ns_std_Wrap_alloc_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
-// @f4 0x1401d0ff0
+// @f4 0x1401d0ff0  VC/xmemory0:621
 namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
@@ -2553,7 +2553,7 @@ void std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFun
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
-// @f4 0x1401d1000
+// @f4 0x1401d1000  VC/xmemory0:755
 namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2 {
 extern void Json_Reader_ErrorInfo_dtor(void* value);
 
@@ -2563,7 +2563,7 @@ void std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2(void*, void
 }
 }   // namespace ns_std_allocator_traits_destroy_Json_Reader_ErrorInfo_GlobalFunc_2
 
-// @f4 0x1401d1010
+// @f4 0x1401d1010  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObject
 {
     void* m_vtable;
@@ -2578,7 +2578,7 @@ RefObject** NiPointer_NiAVObjectPalette_ctor(RefObject** slot, RefObject* object
     return slot;
 }
 
-// @f4 0x1401d1030
+// @f4 0x1401d1030  gamebryo/corelibs/nimain/niflags.h:25
 namespace ns_NiTFlags_unsigned_short_NiProperty_ctor {
 struct Object
 {
@@ -2593,41 +2593,41 @@ Object* NiTFlags_unsigned_short_NiProperty_ctor(Object* apThis)
 }
 }   // namespace ns_NiTFlags_unsigned_short_NiProperty_ctor
 
-// @f4 0x1401d1040
+// @f4 0x1401d1040  VC/xmemory0:830
 uint64_t std_Wrap_alloc_std_allocator_char_ctor(uint64_t value)
 {
     return value;
 }
 
-// @f4 0x1401d1050
+// @f4 0x1401d1050  VC/xmemory0:830
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_Json_Value_ctor(void* self) { return self; }
 
-// @f4 0x1401d1060
+// @f4 0x1401d1060  VC/xmemory0:830
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_std_Container_proxy_ctor(void* self) { return self; }
 
-// @f4 0x1401d1070
+// @f4 0x1401d1070  VC/xmemory0:830
 // Returns the object itself.
 void* std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_ctor(void* self) { return self; }
 
-// @f4 0x1401d1080
+// @f4 0x1401d1080  VC/xmemory0:565
 // Returns the object itself.
 void* std_allocator_char_ctor(void* self) { return self; }
 
-// @f4 0x1401d1090
+// @f4 0x1401d1090  VC/xmemory0:565
 // Returns the object itself.
 void* std_allocator_Json_Value_ctor(void* self) { return self; }
 
-// @f4 0x1401d10a0
+// @f4 0x1401d10a0  VC/xmemory0:565
 // Returns the object itself.
 void* std_allocator_std_Container_proxy_ctor(void* self) { return self; }
 
-// @f4 0x1401d10b0
+// @f4 0x1401d10b0  VC/xmemory0:565
 // Returns the object itself.
 void* std_allocator_Json_Reader_ErrorInfo_ctor(void* self) { return self; }
 
-// @f4 0x1401d10c0
+// @f4 0x1401d10c0  bsshader/shaders/BSEffectShaderData.h:70
 namespace ns_BSEffectShaderData_ctor {
 // src: PC_PDB_2019 0x1401d10c0 (declaration types; members are read and written at byte offsets)
 
@@ -2658,7 +2658,7 @@ uint64_t BSEffectShaderData_ctor(uint8_t* self)
 }
 }   // namespace ns_BSEffectShaderData_ctor
 
-// @f4 0x1401d1140
+// @f4 0x1401d1140  shared/misc/GlobalFunc.cpp:1368
 struct CullChildMarkersFunctor;
 
 struct CullChildMarkersFunctor
@@ -2675,7 +2675,7 @@ CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* a
 	return apThis;
 }
 
-// @f4 0x1401d1150
+// @f4 0x1401d1150  shared/misc/GlobalFunc.cpp:216
 namespace ns_EditorMarkerRemover_ctor {
 extern uint8_t NiControllerManager_ms_RTTI;
 
@@ -2743,7 +2743,7 @@ EditorMarkerRemover* EditorMarkerRemover_ctor(EditorMarkerRemover* target, NiAVO
 }
 }   // namespace ns_EditorMarkerRemover_ctor
 
-// @f4 0x1401d11c0
+// @f4 0x1401d11c0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:18
 namespace ns_NiAlphaProperty_ctor {
 struct NiAlphaProperty
 {
@@ -2765,7 +2765,7 @@ NiAlphaProperty* NiAlphaProperty_ctor(NiAlphaProperty* apThis)
 }
 }   // namespace ns_NiAlphaProperty_ctor
 
-// @f4 0x1401d11f0
+// @f4 0x1401d11f0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:19
 namespace ns_NiFrustumPlanes_ctor {
 uint64_t NiPlane_ctor(uint64_t);
 
@@ -2784,7 +2784,7 @@ uint64_t NiFrustumPlanes_ctor(NiFrustumPlanes* self)
 }
 }   // namespace ns_NiFrustumPlanes_ctor
 
-// @f4 0x1401d1270
+// @f4 0x1401d1270  gamebryo/corelibs/nimain/NiProperty.inl:18
 namespace ns_NiProperty_ctor {
 extern char NiProperty_vftable;
 
@@ -2799,7 +2799,7 @@ VtableObject* NiProperty_ctor(VtableObject* object)
 }
 }   // namespace ns_NiProperty_ctor
 
-// @f4 0x1401d12c0
+// @f4 0x1401d12c0  VC/deque:883
 namespace ns_std_Deque_alloc_dtor_Value {
 namespace std
 {
@@ -2837,7 +2837,7 @@ void std_Deque_alloc_dtor_Value(std::_Container_base12* container)
 }
 }   // namespace ns_std_Deque_alloc_dtor_Value
 
-// @f4 0x1401d1320
+// @f4 0x1401d1320  VC/deque:883
 namespace ns_std_Deque_alloc_dtor_Reader {
 namespace std {
 struct __declspec(dllimport) _Container_base12
@@ -2870,7 +2870,7 @@ void std_Deque_alloc_dtor_Reader(Object* collection)
 }
 }   // namespace ns_std_Deque_alloc_dtor_Reader
 
-// @f4 0x1401d13a0
+// @f4 0x1401d13a0  VC/xstring:963
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2901,7 +2901,7 @@ void String::std_basic_string_char_std_char_traits_char_std_allocator_char_dtor(
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_dtor
 
-// @f4 0x1401d1410
+// @f4 0x1401d1410  VC/deque:1221
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3113,7 +3113,7 @@ void Json_Reader_dtor(Reader* self)
 }
 }   // namespace ns_Json_Reader_dtor
 
-// @f4 0x1401d1720
+// @f4 0x1401d1720  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3148,7 +3148,7 @@ RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCou
     return self;
 }
 
-// @f4 0x1401d17b0
+// @f4 0x1401d17b0  shared/misc/GlobalFunc.cpp:1371
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {
 
 
@@ -3251,7 +3251,7 @@ uint32_t CullChildMarkersFunctor_operator_call_GlobalFunc(MarkerCullVisitor* vis
 }
 }   // namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc
 
-// @f4 0x1401d18a0
+// @f4 0x1401d18a0  shared/misc/GlobalFunc.cpp:281
 namespace ns_EditorMarkerRemover_operator_call {
 class NiAVObject;
 class NiNode;
@@ -3572,14 +3572,14 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_NiProperty_scalar_deleting_dtor
 
-// @f4 0x1401d1bd0
+// @f4 0x1401d1bd0  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:40
 // Returns the address of an element in a 16-byte-strided array rooted at base.
 char* NiFrustumPlanes_GetPlane(char* base, uint32_t index)
 {
     return base + (uint64_t)index * 16;
 }
 
-// @f4 0x1401d1be0
+// @f4 0x1401d1be0  gamebryo/corelibs/nimain/NiAlphaProperty.h:37
 namespace ns_NiAlphaProperty_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiAlphaProperty_ms_RTTI;
@@ -3596,7 +3596,7 @@ const NiRTTI* NiAlphaProperty::GetRTTI() const
 }
 }   // namespace ns_NiAlphaProperty_GetRTTI
 
-// @f4 0x1401d1bf0
+// @f4 0x1401d1bf0  gamebryo/corelibs/nimain/NiProperty.h:23
 namespace ns_NiProperty_GetRTTI {
 extern const NiRTTI NiProperty_ms_RTTI;
 
@@ -3611,7 +3611,7 @@ const NiRTTI* NiProperty::GetRTTI() const
 }
 }   // namespace ns_NiProperty_GetRTTI
 
-// @f4 0x1401d1c00
+// @f4 0x1401d1c00  gamebryo/corelibs/nimain/NiBound.inl:52
 // A four-component float record; only the fourth component is read here.
 struct FloatRecord {
     float unk00;
@@ -3626,7 +3626,7 @@ float NiBound_GetRadius(FloatRecord* record)
     return record->unk0C;
 }
 
-// @f4 0x1401d1c10
+// @f4 0x1401d1c10  gamebryo/corelibs/nianimation/NiTextKey.inl:31
 namespace ns_NiTextKey_GetText {
 struct NiTextKey {
     uint64_t unk00;
@@ -3639,7 +3639,7 @@ void* NiTextKey::GetText() {
 }
 }   // namespace ns_NiTextKey_GetText
 
-// @f4 0x1401d1c20
+// @f4 0x1401d1c20  gamebryo/corelibs/nianimation/NiControllerSequence.inl:172
 struct NiControllerSequence {
     uint64_t unk00;
     uint64_t unk08;
@@ -3656,7 +3656,7 @@ NiTextKeyExtraData* NiControllerSequence::GetTextKeys() {
     return m_spTextKeys;
 }
 
-// @f4 0x1401d1c30
+// @f4 0x1401d1c30  gamebryo/corelibs/nianimation/NiTextKey.inl:26
 namespace ns_NiTextKey_GetTime {
 struct NiTextKey {
     float m_fTime;
@@ -3668,7 +3668,7 @@ float NiTextKey::GetTime() {
 }
 }   // namespace ns_NiTextKey_GetTime
 
-// @f4 0x1401d1c40
+// @f4 0x1401d1c40  shared/misc/GlobalFunc.h:547
 namespace ns_FixedStrings_QArrow {
 // src: reasoned name
 
@@ -3680,7 +3680,7 @@ void* FixedStrings_QArrow()
 }
 }   // namespace ns_FixedStrings_QArrow
 
-// @f4 0x1401d1c50
+// @f4 0x1401d1c50  bsshader/shaders/BSEffectShaderData.h:74
 namespace ns_BSEffectShaderData_QBaseTexture {
 class NiTexture;
 struct BSEffectShaderData {
@@ -3695,7 +3695,7 @@ NiTexture* BSEffectShaderData::QBaseTexture() {
 }
 }   // namespace ns_BSEffectShaderData_QBaseTexture
 
-// @f4 0x1401d1c60
+// @f4 0x1401d1c60  bsmain/BSXFlags.h:112
 struct BSXFlags
 {
     uint32_t BSXFlags_QEditorMarker() const;
@@ -3711,7 +3711,7 @@ uint32_t BSXFlags::BSXFlags_QEditorMarker() const
     return flag;
 }
 
-// @f4 0x1401d1c70
+// @f4 0x1401d1c70  bsshader/BSShaderProperty.h:423
 namespace ns_BSShaderProperty_QEffectShaderData {
 class BSEffectShaderData;
 struct BSShaderProperty {
@@ -3734,7 +3734,7 @@ const BSEffectShaderData* BSShaderProperty::QEffectShaderData() {
 }
 }   // namespace ns_BSShaderProperty_QEffectShaderData
 
-// @f4 0x1401d1c80
+// @f4 0x1401d1c80  bsshader/shaders/BSEffectShaderData.h:115
 namespace ns_BSEffectShaderData_QFillColor {
 struct BSEffectShaderData {
     uint64_t unk00;
@@ -3752,7 +3752,7 @@ void* BSEffectShaderData::QFillColor() {
 }
 }   // namespace ns_BSEffectShaderData_QFillColor
 
-// @f4 0x1401d1c90
+// @f4 0x1401d1c90  bssystem/BSSystemFile.h:124
 extern "C" {
 
     int32_t BSSystemFile_DoRead();
@@ -3768,7 +3768,7 @@ void BSSystemFile_Read(int32_t* out_val) {
     out_val[0] |= result;
 }
 
-// @f4 0x1401d1d20
+// @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29
 void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool enabled)
 {
     char* property = static_cast<char*>(alphaProperty);
@@ -3779,7 +3779,7 @@ void NiAlphaProperty_SetAlphaBlending(void* alphaProperty, bool enabled)
         flags &= ~1;
 }
 
-// @f4 0x1401d1d40
+// @f4 0x1401d1d40  gamebryo/corelibs/nimain/NiAlphaProperty.inl:66
 extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t r8)
 {
     uint16_t* target = (uint16_t*)((uint8_t*)rcx + 0x28);
@@ -3794,7 +3794,7 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t r8)
     }
 }
 
-// @f4 0x1401d1d60
+// @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
 struct RefCountedObject
 {
     virtual void unk00();
@@ -3827,7 +3827,7 @@ void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject
     }
 }
 
-// @f4 0x1401d1d90
+// @f4 0x1401d1d90  gamebryo/corelibs/nimain/niflags.h:43
 void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool enable, uint16_t mask)
 {
     if (enable)
@@ -3836,7 +3836,7 @@ void NiTFlags_unsigned_short_NiProperty_SetBit(uint16_t* value, bool enable, uin
         *value &= ~mask;
 }
 
-// @f4 0x1401d1db0
+// @f4 0x1401d1db0  gamebryo/corelibs/nimain/NiAlphaProperty.h:41
 namespace ns_NiAlphaProperty_SetBit {
 struct NiAlphaProperty
 {
@@ -3854,7 +3854,7 @@ void NiAlphaProperty::SetBit(bool bVal, uint16_t uMask)
 }
 }   // namespace ns_NiAlphaProperty_SetBit
 
-// @f4 0x1401d1dd0
+// @f4 0x1401d1dd0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:52
 namespace ns_NiAlphaProperty_SetDestBlendMode {
 struct NiAlphaProperty
 {
@@ -3871,7 +3871,7 @@ void NiAlphaProperty::SetDestBlendMode(uint16_t eDestBlend)
 }
 }   // namespace ns_NiAlphaProperty_SetDestBlendMode
 
-// @f4 0x1401d1df0
+// @f4 0x1401d1df0  bsshader/BSShaderProperty.h:429
 namespace ns_BSShaderProperty_SetEffectShaderData {
 struct SharedDataBlock
 {
@@ -3911,7 +3911,7 @@ void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* apData)
 }
 }   // namespace ns_BSShaderProperty_SetEffectShaderData
 
-// @f4 0x1401d1ec0
+// @f4 0x1401d1ec0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:40
 uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
 {
     *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) & static_cast<uint16_t>(0xffe1));
@@ -3919,7 +3919,7 @@ uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
     return 0xffe1;
 }
 
-// @f4 0x1401d1ee0
+// @f4 0x1401d1ee0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:78
 struct NiAlphaProperty
 {
     uint8_t unknown000[0x28];
@@ -3932,7 +3932,7 @@ void NiAlphaProperty::SetTestMode(uint16_t bits)
     m_uFlags = (m_uFlags & 0xe3ff) | (bits << 0xa);
 }
 
-// @f4 0x1401d1f00
+// @f4 0x1401d1f00  gamebryo/corelibs/nimain/NiAlphaProperty.inl:134
 namespace ns_NiAlphaProperty_Type {
 class NiAlphaProperty;
 
@@ -3942,7 +3942,7 @@ int NiAlphaProperty_Type(const NiAlphaProperty*)
 }
 }   // namespace ns_NiAlphaProperty_Type
 
-// @f4 0x1401d1f60
+// @f4 0x1401d1f60  VC/xstring:2217
 struct StringBuffer {
     uint8_t* data;
     uint8_t pad8[0x8];
@@ -3957,7 +3957,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_Eos(StringBuf
     p[length] = 0;
 }
 
-// @f4 0x1401d1f80
+// @f4 0x1401d1f80  VC/deque:906
 namespace ns_std_Deque_alloc_Free_proxy_Value {
 namespace std {
 struct _Container_proxy;
@@ -3994,7 +3994,7 @@ void MemoryManagerContainerProxyBase::_Free_proxy()
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Value
 
-// @f4 0x1401d1fe0
+// @f4 0x1401d1fe0  VC/deque:906
 namespace ns_std_Deque_alloc_Free_proxy_Reader {
 // src: PC_PDB_2019 0x1401d1fe0
 // std::_Deque_alloc<0, std::_Deque_base_types<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> > >::_Free_proxy
@@ -4039,7 +4039,7 @@ void _Deque_alloc::_Free_proxy()
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
 
-// @f4 0x1401d20a0
+// @f4 0x1401d20a0  VC/xstring:2253
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy {
 struct String {
     uint8_t* data;
@@ -4073,7 +4073,7 @@ void String::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy
 
-// @f4 0x1401d2200
+// @f4 0x1401d2200  VC/deque:1857
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4159,7 +4159,7 @@ void EntryDeque_1401d2200::std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Re
 }
 }   // namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy
 
-// @f4 0x1401d2360
+// @f4 0x1401d2360  VC/iosfwd:528
 namespace ns_std_char_traits_char_copy {
 uint64_t memcpy_2();
 
@@ -4173,7 +4173,7 @@ uint64_t std_char_traits_char_copy(uint64_t _First1, uint64_t _First2, uint64_t 
 }
 }   // namespace ns_std_char_traits_char_copy
 
-// @f4 0x1401d2380
+// @f4 0x1401d2380  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc {
 class MemoryManager;
 
@@ -4192,7 +4192,7 @@ void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc
 
-// @f4 0x1401d23c0
+// @f4 0x1401d23c0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc {
 class MemoryManager;
 
@@ -4211,7 +4211,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* 
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc
 
-// @f4 0x1401d2400
+// @f4 0x1401d2400  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 class MemoryManager;
 
@@ -4230,7 +4230,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(vo
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
-// @f4 0x1401d2440
+// @f4 0x1401d2440  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 class MemoryManager;
 
@@ -4249,7 +4249,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
-// @f4 0x1401d2480
+// @f4 0x1401d2480  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate {
 class MemoryManager;
 
@@ -4268,7 +4268,7 @@ void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _P
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate
 
-// @f4 0x1401d24c0
+// @f4 0x1401d24c0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 class MemoryManager;
 
@@ -4287,7 +4287,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
-// @f4 0x1401d2500
+// @f4 0x1401d2500  VC/xmemory0:585
 namespace ns_std_allocator_char_deallocate_GlobalFunc {
 class MemoryManager;
 
@@ -4306,7 +4306,7 @@ void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
-// @f4 0x1401d2540
+// @f4 0x1401d2540  VC/xmemory0:585
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4323,7 +4323,7 @@ void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1401d2580
+// @f4 0x1401d2580  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 class MemoryManager;
 
@@ -4342,7 +4342,7 @@ void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
-// @f4 0x1401d25c0
+// @f4 0x1401d25c0  VC/xmemory0:585
 namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 class MemoryManager;
 
@@ -4361,7 +4361,7 @@ void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
-// @f4 0x1401d2600
+// @f4 0x1401d2600  VC/xmemory0:585
 namespace ns_std_allocator_std_Container_proxy_deallocate {
 class MemoryManager;
 
@@ -4380,7 +4380,7 @@ void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_std_Container_proxy_deallocate
 
-// @f4 0x1401d2640
+// @f4 0x1401d2640  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 class MemoryManager;
 
@@ -4399,7 +4399,7 @@ void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _P
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
-// @f4 0x1429afa50
+// @f4 0x1429afa50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc;
 void* atexit_atonexit(void*);
@@ -4409,7 +4409,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GlobalFunc
 
-// @f4 0x1429afa60
+// @f4 0x1429afa60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc;
 void* atexit_atonexit(void*);
@@ -4419,7 +4419,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Global
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GlobalFunc
 
-// @f4 0x1429afa70
+// @f4 0x1429afa70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc;
 void* atexit_atonexit(void*);
@@ -4429,7 +4429,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GlobalFunc
 
-// @f4 0x1429afa80
+// @f4 0x1429afa80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc;
 void* atexit_atonexit(void*);
@@ -4439,7 +4439,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GlobalFunc
 
-// @f4 0x1429afa90
+// @f4 0x1429afa90  shared/misc/GlobalFunc.cpp:1725
 namespace ns_init_FixedStrings_ActorMobilityNotFullyCrippled {
 struct BSFixedString;
 extern BSFixedString FixedStrings_ActorMobilityNotFullyCrippled;
@@ -4455,13 +4455,13 @@ int init_FixedStrings_ActorMobilityNotFullyCrippled()
 }
 }   // namespace ns_init_FixedStrings_ActorMobilityNotFullyCrippled
 
-// @f4 0x1429afac0
+// @f4 0x1429afac0  bsanimation/BSSubGraphDataTypes.h:71
 extern char EmptyIdentifierSC_GlobalFunc;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_GlobalFunc() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_GlobalFunc, 0); }
 
-// @f4 0x1429afad0
+// @f4 0x1429afad0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GlobalFunc {
 extern float fHk2BSScaleSC_GlobalFunc;
 extern float fBS2HkScaleSC_GlobalFunc;
@@ -4473,7 +4473,7 @@ void init_bhkConvert_fBS2HkScaleSC_GlobalFunc()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GlobalFunc
 
-// @f4 0x1429afaf0
+// @f4 0x1429afaf0  shared/misc/GlobalFunc.cpp:1651
 namespace ns_init_FixedStrings_strActorResponse {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strActorResponse;
@@ -4489,7 +4489,7 @@ int init_FixedStrings_strActorResponse()
 }
 }   // namespace ns_init_FixedStrings_strActorResponse
 
-// @f4 0x1429afb20
+// @f4 0x1429afb20  shared/misc/GlobalFunc.cpp:1724
 namespace ns_init_FixedStrings_strAimCrippleWobble {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimCrippleWobble;
@@ -4505,7 +4505,7 @@ int init_FixedStrings_strAimCrippleWobble()
 }
 }   // namespace ns_init_FixedStrings_strAimCrippleWobble
 
-// @f4 0x1429afb50
+// @f4 0x1429afb50  shared/misc/GlobalFunc.cpp:1699
 namespace ns_init_FixedStrings_strAimHeadingCurrent {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimHeadingCurrent;
@@ -4521,7 +4521,7 @@ int init_FixedStrings_strAimHeadingCurrent()
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingCurrent
 
-// @f4 0x1429afb80
+// @f4 0x1429afb80  shared/misc/GlobalFunc.cpp:1695
 namespace ns_init_FixedStrings_strAimHeadingMaxLeft {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimHeadingMaxLeft;
@@ -4537,7 +4537,7 @@ int init_FixedStrings_strAimHeadingMaxLeft()
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingMaxLeft
 
-// @f4 0x1429afbb0
+// @f4 0x1429afbb0  shared/misc/GlobalFunc.cpp:1696
 namespace ns_init_FixedStrings_strAimHeadingMaxRight {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimHeadingMaxRight;
@@ -4553,7 +4553,7 @@ int init_FixedStrings_strAimHeadingMaxRight()
 }
 }   // namespace ns_init_FixedStrings_strAimHeadingMaxRight
 
-// @f4 0x1429afbe0
+// @f4 0x1429afbe0  shared/misc/GlobalFunc.cpp:1700
 namespace ns_init_FixedStrings_strAimLookingCurrent {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimLookingCurrent;
@@ -4569,7 +4569,7 @@ int init_FixedStrings_strAimLookingCurrent()
 }
 }   // namespace ns_init_FixedStrings_strAimLookingCurrent
 
-// @f4 0x1429afc10
+// @f4 0x1429afc10  shared/misc/GlobalFunc.cpp:1698
 namespace ns_init_FixedStrings_strAimLookingMaxDown {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimLookingMaxDown;
@@ -4585,7 +4585,7 @@ int init_FixedStrings_strAimLookingMaxDown()
 }
 }   // namespace ns_init_FixedStrings_strAimLookingMaxDown
 
-// @f4 0x1429afc40
+// @f4 0x1429afc40  shared/misc/GlobalFunc.cpp:1697
 namespace ns_init_FixedStrings_strAimLookingMaxUp {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimLookingMaxUp;
@@ -4601,7 +4601,7 @@ int init_FixedStrings_strAimLookingMaxUp()
 }
 }   // namespace ns_init_FixedStrings_strAimLookingMaxUp
 
-// @f4 0x1429afc70
+// @f4 0x1429afc70  shared/misc/GlobalFunc.cpp:1594
 namespace ns_init_FixedStrings_strAimSightsName {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimSightsName;
@@ -4617,7 +4617,7 @@ int init_FixedStrings_strAimSightsName()
 }
 }   // namespace ns_init_FixedStrings_strAimSightsName
 
-// @f4 0x1429afca0
+// @f4 0x1429afca0  shared/misc/GlobalFunc.cpp:1722
 namespace ns_init_FixedStrings_strAimWobble {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimWobble;
@@ -4633,7 +4633,7 @@ int init_FixedStrings_strAimWobble()
 }
 }   // namespace ns_init_FixedStrings_strAimWobble
 
-// @f4 0x1429afcd0
+// @f4 0x1429afcd0  shared/misc/GlobalFunc.cpp:1723
 namespace ns_init_FixedStrings_strAimWobbleSpeedMult {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAimWobbleSpeedMult;
@@ -4649,7 +4649,7 @@ int init_FixedStrings_strAimWobbleSpeedMult()
 }
 }   // namespace ns_init_FixedStrings_strAimWobbleSpeedMult
 
-// @f4 0x1429afd00
+// @f4 0x1429afd00  shared/misc/GlobalFunc.cpp:1689
 namespace ns_init_FixedStrings_strAllowRotation {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAllowRotation;
@@ -4665,7 +4665,7 @@ int init_FixedStrings_strAllowRotation()
 }
 }   // namespace ns_init_FixedStrings_strAllowRotation
 
-// @f4 0x1429afd30
+// @f4 0x1429afd30  shared/misc/GlobalFunc.cpp:1620
 namespace ns_init_FixedStrings_strAmmoMultiple {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAmmoMultiple;
@@ -4681,7 +4681,7 @@ int init_FixedStrings_strAmmoMultiple()
 }
 }   // namespace ns_init_FixedStrings_strAmmoMultiple
 
-// @f4 0x1429afd60
+// @f4 0x1429afd60  shared/misc/GlobalFunc.cpp:1619
 namespace ns_init_FixedStrings_strAmmoSingle {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAmmoSingle;
@@ -4697,7 +4697,7 @@ int init_FixedStrings_strAmmoSingle()
 }
 }   // namespace ns_init_FixedStrings_strAmmoSingle
 
-// @f4 0x1429afd90
+// @f4 0x1429afd90  shared/misc/GlobalFunc.cpp:1750
 namespace ns_init_FixedStrings_strAnimObjDraw {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAnimObjDraw;
@@ -4713,7 +4713,7 @@ int init_FixedStrings_strAnimObjDraw()
 }
 }   // namespace ns_init_FixedStrings_strAnimObjDraw
 
-// @f4 0x1429afdc0
+// @f4 0x1429afdc0  shared/misc/GlobalFunc.cpp:1749
 namespace ns_init_FixedStrings_strAnimObjLoad {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAnimObjLoad;
@@ -4729,7 +4729,7 @@ int init_FixedStrings_strAnimObjLoad()
 }
 }   // namespace ns_init_FixedStrings_strAnimObjLoad
 
-// @f4 0x1429afdf0
+// @f4 0x1429afdf0  shared/misc/GlobalFunc.cpp:1628
 namespace ns_init_FixedStrings_strAnimVariableScaleName {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAnimVariableScaleName;
@@ -4745,7 +4745,7 @@ int init_FixedStrings_strAnimVariableScaleName()
 }
 }   // namespace ns_init_FixedStrings_strAnimVariableScaleName
 
-// @f4 0x1429afe20
+// @f4 0x1429afe20  shared/misc/GlobalFunc.cpp:1688
 namespace ns_init_FixedStrings_strAnimationDriven {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAnimationDriven;
@@ -4761,7 +4761,7 @@ int init_FixedStrings_strAnimationDriven()
 }
 }   // namespace ns_init_FixedStrings_strAnimationDriven
 
-// @f4 0x1429afe50
+// @f4 0x1429afe50  shared/misc/GlobalFunc.cpp:1729
 namespace ns_init_FixedStrings_strArmorModBodyPartPropName {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strArmorModBodyPartPropName;
@@ -4777,7 +4777,7 @@ int init_FixedStrings_strArmorModBodyPartPropName()
 }
 }   // namespace ns_init_FixedStrings_strArmorModBodyPartPropName
 
-// @f4 0x1429afe80
+// @f4 0x1429afe80  shared/misc/GlobalFunc.cpp:1597
 namespace ns_init_FixedStrings_strArrow0 {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strArrow0;
@@ -4793,7 +4793,7 @@ int init_FixedStrings_strArrow0()
 }
 }   // namespace ns_init_FixedStrings_strArrow0
 
-// @f4 0x1429afeb0
+// @f4 0x1429afeb0  shared/misc/GlobalFunc.cpp:1586
 namespace ns_init_FixedStrings_strArrow {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strArrow;
@@ -4809,7 +4809,7 @@ int init_FixedStrings_strArrow()
 }
 }   // namespace ns_init_FixedStrings_strArrow
 
-// @f4 0x1429afee0
+// @f4 0x1429afee0  shared/misc/GlobalFunc.cpp:1587
 namespace ns_init_FixedStrings_strArrowQuiver {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strArrowQuiver;
@@ -4825,7 +4825,7 @@ int init_FixedStrings_strArrowQuiver()
 }
 }   // namespace ns_init_FixedStrings_strArrowQuiver
 
-// @f4 0x1429aff10
+// @f4 0x1429aff10  shared/misc/GlobalFunc.cpp:1658
 namespace ns_init_FixedStrings_strArrowRelease {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strArrowRelease;
@@ -4841,7 +4841,7 @@ int init_FixedStrings_strArrowRelease()
 }
 }   // namespace ns_init_FixedStrings_strArrowRelease
 
-// @f4 0x1429aff40
+// @f4 0x1429aff40  shared/misc/GlobalFunc.cpp:1590
 namespace ns_init_FixedStrings_strAttachLight {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAttachLight;
@@ -4857,7 +4857,7 @@ int init_FixedStrings_strAttachLight()
 }
 }   // namespace ns_init_FixedStrings_strAttachLight
 
-// @f4 0x1429aff70
+// @f4 0x1429aff70  shared/misc/GlobalFunc.cpp:1591
 namespace ns_init_FixedStrings_strAttachLightOverride {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAttachLightOverride;
@@ -4873,7 +4873,7 @@ int init_FixedStrings_strAttachLightOverride()
 }
 }   // namespace ns_init_FixedStrings_strAttachLightOverride
 
-// @f4 0x1429affa0
+// @f4 0x1429affa0  shared/misc/GlobalFunc.cpp:1565
 namespace ns_init_FixedStrings_strAttachSound {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAttachSound;
@@ -4889,7 +4889,7 @@ int init_FixedStrings_strAttachSound()
 }
 }   // namespace ns_init_FixedStrings_strAttachSound
 
-// @f4 0x1429affd0
+// @f4 0x1429affd0  shared/misc/GlobalFunc.cpp:1726
 namespace ns_init_FixedStrings_strAttackStopEvent {
 struct BSFixedString;
 extern BSFixedString FixedStrings_strAttackStopEvent;
@@ -4905,7 +4905,7 @@ int init_FixedStrings_strAttackStopEvent()
 }
 }   // namespace ns_init_FixedStrings_strAttackStopEvent
 
-// @f4 0x1429b0000
+// @f4 0x1429b0000  shared/misc/GlobalFunc.cpp:1673
 namespace ns_init_FixedStrings_strAttackWinEnd {
 class BSFixedString;
 
@@ -4921,7 +4921,7 @@ void init_FixedStrings_strAttackWinEnd()
 }
 }   // namespace ns_init_FixedStrings_strAttackWinEnd
 
-// @f4 0x1429b0030
+// @f4 0x1429b0030  shared/misc/GlobalFunc.cpp:1672
 namespace ns_init_FixedStrings_strAttackWinStart {
 class BSFixedString;
 
@@ -4937,7 +4937,7 @@ void init_FixedStrings_strAttackWinStart()
 }
 }   // namespace ns_init_FixedStrings_strAttackWinStart
 
-// @f4 0x1429b0060
+// @f4 0x1429b0060  shared/misc/GlobalFunc.cpp:1579
 namespace ns_init_FixedStrings_strAxeBone {
 class BSFixedString;
 
@@ -4953,7 +4953,7 @@ void init_FixedStrings_strAxeBone()
 }
 }   // namespace ns_init_FixedStrings_strAxeBone
 
-// @f4 0x1429b0090
+// @f4 0x1429b0090  shared/misc/GlobalFunc.cpp:1600
 namespace ns_init_FixedStrings_strBackpack {
 class BSFixedString;
 
@@ -4969,7 +4969,7 @@ void init_FixedStrings_strBackpack()
 }
 }   // namespace ns_init_FixedStrings_strBackpack
 
-// @f4 0x1429b00c0
+// @f4 0x1429b00c0  shared/misc/GlobalFunc.cpp:1563
 namespace ns_init_FixedStrings_strBip01Spine2 {
 extern unsigned char FixedStrings_strBip01Spine2[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -4983,7 +4983,7 @@ void init_FixedStrings_strBip01Spine2()
 }
 }   // namespace ns_init_FixedStrings_strBip01Spine2
 
-// @f4 0x1429b00f0
+// @f4 0x1429b00f0  shared/misc/GlobalFunc.cpp:1562
 namespace ns_init_FixedStrings_strBip01Spine {
 // init_FixedStrings_strBip01Spine: static initialiser for the "NPC Spine [Spn0]" node name string; schedules its
 // release at exit.
@@ -5001,7 +5001,7 @@ int init_FixedStrings_strBip01Spine()
 }
 }   // namespace ns_init_FixedStrings_strBip01Spine
 
-// @f4 0x1429b0120
+// @f4 0x1429b0120  shared/misc/GlobalFunc.cpp:1602
 namespace ns_init_FixedStrings_strBlastRadiusNode {
 class BSFixedString;
 
@@ -5017,7 +5017,7 @@ void init_FixedStrings_strBlastRadiusNode()
 }
 }   // namespace ns_init_FixedStrings_strBlastRadiusNode
 
-// @f4 0x1429b0150
+// @f4 0x1429b0150  shared/misc/GlobalFunc.cpp:1621
 namespace ns_init_FixedStrings_strBodyMorphOffset {
 class BSFixedString;
 
@@ -5033,7 +5033,7 @@ void init_FixedStrings_strBodyMorphOffset()
 }
 }   // namespace ns_init_FixedStrings_strBodyMorphOffset
 
-// @f4 0x1429b0180
+// @f4 0x1429b0180  shared/misc/GlobalFunc.cpp:1583
 namespace ns_init_FixedStrings_strBowBone {
 class BSFixedString;
 
@@ -5049,7 +5049,7 @@ void init_FixedStrings_strBowBone()
 }
 }   // namespace ns_init_FixedStrings_strBowBone
 
-// @f4 0x1429b01b0
+// @f4 0x1429b01b0  shared/misc/GlobalFunc.cpp:1643
 namespace ns_init_FixedStrings_strBowZoom {
 class BSFixedString;
 
@@ -5065,7 +5065,7 @@ void init_FixedStrings_strBowZoom()
 }
 }   // namespace ns_init_FixedStrings_strBowZoom
 
-// @f4 0x1429b01e0
+// @f4 0x1429b01e0  shared/misc/GlobalFunc.cpp:1615
 namespace ns_init_FixedStrings_strCameraControlNode {
 class BSFixedString;
 
@@ -5081,7 +5081,7 @@ void init_FixedStrings_strCameraControlNode()
 }
 }   // namespace ns_init_FixedStrings_strCameraControlNode
 
-// @f4 0x1429b0210
+// @f4 0x1429b0210  shared/misc/GlobalFunc.cpp:1572
 namespace ns_init_FixedStrings_strCloseString {
 class BSFixedString;
 
@@ -5097,7 +5097,7 @@ void init_FixedStrings_strCloseString()
 }
 }   // namespace ns_init_FixedStrings_strCloseString
 
-// @f4 0x1429b0240
+// @f4 0x1429b0240  shared/misc/GlobalFunc.cpp:1702
 namespace ns_init_FixedStrings_strConstraintOffset {
 class BSFixedString;
 
@@ -5113,7 +5113,7 @@ void init_FixedStrings_strConstraintOffset()
 }
 }   // namespace ns_init_FixedStrings_strConstraintOffset
 
-// @f4 0x1429b0270
+// @f4 0x1429b0270  shared/misc/GlobalFunc.cpp:1649
 namespace ns_init_FixedStrings_strCrashLand {
 class BSFixedString;
 
@@ -5129,7 +5129,7 @@ void init_FixedStrings_strCrashLand()
 }
 }   // namespace ns_init_FixedStrings_strCrashLand
 
-// @f4 0x1429b02a0
+// @f4 0x1429b02a0  shared/misc/GlobalFunc.cpp:1740
 namespace ns_init_FixedStrings_strCullBoneEvent {
 class BSFixedString;
 
@@ -5145,7 +5145,7 @@ void init_FixedStrings_strCullBoneEvent()
 }
 }   // namespace ns_init_FixedStrings_strCullBoneEvent
 
-// @f4 0x1429b02d0
+// @f4 0x1429b02d0  shared/misc/GlobalFunc.cpp:1573
 namespace ns_init_FixedStrings_strDVPG {
 class BSFixedString;
 
@@ -5161,7 +5161,7 @@ void init_FixedStrings_strDVPG()
 }
 }   // namespace ns_init_FixedStrings_strDVPG
 
-// @f4 0x1429b0300
+// @f4 0x1429b0300  shared/misc/GlobalFunc.cpp:1578
 namespace ns_init_FixedStrings_strDaggerBone {
 class BSFixedString;
 
@@ -5177,7 +5177,7 @@ void init_FixedStrings_strDaggerBone()
 }
 }   // namespace ns_init_FixedStrings_strDaggerBone
 
-// @f4 0x1429b0330
+// @f4 0x1429b0330  shared/misc/GlobalFunc.cpp:1595
 namespace ns_init_FixedStrings_strDecal {
 class BSFixedString;
 
@@ -5193,7 +5193,7 @@ void init_FixedStrings_strDecal()
 }
 }   // namespace ns_init_FixedStrings_strDecal
 
-// @f4 0x1429b0360
+// @f4 0x1429b0360  shared/misc/GlobalFunc.cpp:1568
 namespace ns_init_FixedStrings_strDecalNode {
 class BSFixedString;
 
@@ -5209,7 +5209,7 @@ void init_FixedStrings_strDecalNode()
 }
 }   // namespace ns_init_FixedStrings_strDecalNode
 
-// @f4 0x1429b0390
+// @f4 0x1429b0390  shared/misc/GlobalFunc.cpp:1746
 namespace ns_init_FixedStrings_strDialogueCameraEventRefNode {
 class BSFixedString;
 
@@ -5225,7 +5225,7 @@ void init_FixedStrings_strDialogueCameraEventRefNode()
 }
 }   // namespace ns_init_FixedStrings_strDialogueCameraEventRefNode
 
-// @f4 0x1429b03c0
+// @f4 0x1429b03c0  shared/misc/GlobalFunc.cpp:1745
 namespace ns_init_FixedStrings_strDialogueCameraMidGroundNode {
 class BSFixedString;
 
@@ -5241,7 +5241,7 @@ void init_FixedStrings_strDialogueCameraMidGroundNode()
 }
 }   // namespace ns_init_FixedStrings_strDialogueCameraMidGroundNode
 
-// @f4 0x1429b03f0
+// @f4 0x1429b03f0  shared/misc/GlobalFunc.cpp:1744
 namespace ns_init_FixedStrings_strDialogueCameraMidLookAtNode {
 class BSFixedString;
 
@@ -5257,7 +5257,7 @@ void init_FixedStrings_strDialogueCameraMidLookAtNode()
 }
 }   // namespace ns_init_FixedStrings_strDialogueCameraMidLookAtNode
 
-// @f4 0x1429b0420
+// @f4 0x1429b0420  shared/misc/GlobalFunc.cpp:1680
 namespace ns_init_FixedStrings_strDirection {
 class BSFixedString;
 
@@ -5273,7 +5273,7 @@ void init_FixedStrings_strDirection()
 }
 }   // namespace ns_init_FixedStrings_strDirection
 
-// @f4 0x1429b0450
+// @f4 0x1429b0450  shared/misc/GlobalFunc.cpp:1727
 namespace ns_init_FixedStrings_strDirectionDegrees {
 class BSFixedString;
 
@@ -5289,7 +5289,7 @@ void init_FixedStrings_strDirectionDegrees()
 }
 }   // namespace ns_init_FixedStrings_strDirectionDegrees
 
-// @f4 0x1429b0480
+// @f4 0x1429b0480  shared/misc/GlobalFunc.cpp:1734
 namespace ns_init_FixedStrings_strDismemberedLimbName {
 class BSFixedString;
 
@@ -5305,7 +5305,7 @@ void init_FixedStrings_strDismemberedLimbName()
 }
 }   // namespace ns_init_FixedStrings_strDismemberedLimbName
 
-// @f4 0x1429b04b0
+// @f4 0x1429b04b0  shared/misc/GlobalFunc.cpp:1765
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strDogNose;
@@ -5319,7 +5319,7 @@ void init_FixedStrings_strDogNose()
     atexit_atonexit(atexit_FixedStrings_strDogNose);
 }
 
-// @f4 0x1429b04e0
+// @f4 0x1429b04e0  shared/misc/GlobalFunc.cpp:1585
 namespace ns_init_FixedStrings_strEditorMarker {
 class BSFixedString;
 
@@ -5335,7 +5335,7 @@ void init_FixedStrings_strEditorMarker()
 }
 }   // namespace ns_init_FixedStrings_strEditorMarker
 
-// @f4 0x1429b0510
+// @f4 0x1429b0510  shared/misc/GlobalFunc.cpp:1659
 namespace ns_init_FixedStrings_strEndAnim {
 class BSFixedString;
 
@@ -5351,7 +5351,7 @@ void init_FixedStrings_strEndAnim()
 }
 }   // namespace ns_init_FixedStrings_strEndAnim
 
-// @f4 0x1429b0540
+// @f4 0x1429b0540  shared/misc/GlobalFunc.cpp:1654
 namespace ns_init_FixedStrings_strEnglish {
 extern unsigned char FixedStrings_strEnglish[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -5365,7 +5365,7 @@ void init_FixedStrings_strEnglish()
 }
 }   // namespace ns_init_FixedStrings_strEnglish
 
-// @f4 0x1429b0570
+// @f4 0x1429b0570  shared/misc/GlobalFunc.cpp:1629
 namespace ns_init_FixedStrings_strFemaleOffset {
 class BSFixedString;
 
@@ -5381,7 +5381,7 @@ void init_FixedStrings_strFemaleOffset()
 }
 }   // namespace ns_init_FixedStrings_strFemaleOffset
 
-// @f4 0x1429b05a0
+// @f4 0x1429b05a0  shared/misc/GlobalFunc.cpp:1692
 namespace ns_init_FixedStrings_strFlameProjectileLength {
 class BSFixedString;
 
@@ -5397,7 +5397,7 @@ void init_FixedStrings_strFlameProjectileLength()
 }
 }   // namespace ns_init_FixedStrings_strFlameProjectileLength
 
-// @f4 0x1429b05d0
+// @f4 0x1429b05d0  shared/misc/GlobalFunc.cpp:1758
 namespace ns_init_FixedStrings_strForwardCastPointString {
 class BSFixedString;
 
@@ -5413,7 +5413,7 @@ void init_FixedStrings_strForwardCastPointString()
 }
 }   // namespace ns_init_FixedStrings_strForwardCastPointString
 
-// @f4 0x1429b0600
+// @f4 0x1429b0600  shared/misc/GlobalFunc.cpp:1690
 namespace ns_init_FixedStrings_strGetUpType {
 class BSFixedString;
 
@@ -5429,7 +5429,7 @@ void init_FixedStrings_strGetUpType()
 }
 }   // namespace ns_init_FixedStrings_strGetUpType
 
-// @f4 0x1429b0630
+// @f4 0x1429b0630  shared/misc/GlobalFunc.cpp:1623
 namespace ns_init_FixedStrings_strGraphDeleting {
 class BSFixedString;
 
@@ -5445,7 +5445,7 @@ void init_FixedStrings_strGraphDeleting()
 }
 }   // namespace ns_init_FixedStrings_strGraphDeleting
 
-// @f4 0x1429b0660
+// @f4 0x1429b0660  shared/misc/GlobalFunc.cpp:1701
 namespace ns_init_FixedStrings_strHavokDynamicEvent {
 class BSFixedString;
 
@@ -5461,7 +5461,7 @@ void init_FixedStrings_strHavokDynamicEvent()
 }
 }   // namespace ns_init_FixedStrings_strHavokDynamicEvent
 
-// @f4 0x1429b0690
+// @f4 0x1429b0690  shared/misc/GlobalFunc.cpp:1609
 namespace ns_init_FixedStrings_strHeadMagicNode {
 class BSFixedString;
 
@@ -5477,7 +5477,7 @@ void init_FixedStrings_strHeadMagicNode()
 }
 }   // namespace ns_init_FixedStrings_strHeadMagicNode
 
-// @f4 0x1429b06c0
+// @f4 0x1429b06c0  shared/misc/GlobalFunc.cpp:1638
 namespace ns_init_FixedStrings_strHitFrame {
 class BSFixedString;
 
@@ -5493,7 +5493,7 @@ void init_FixedStrings_strHitFrame()
 }
 }   // namespace ns_init_FixedStrings_strHitFrame
 
-// @f4 0x1429b06f0
+// @f4 0x1429b06f0  shared/misc/GlobalFunc.cpp:1713
 namespace ns_init_FixedStrings_strHitReactionBodyPart {
 class BSFixedString;
 
@@ -5509,7 +5509,7 @@ void init_FixedStrings_strHitReactionBodyPart()
 }
 }   // namespace ns_init_FixedStrings_strHitReactionBodyPart
 
-// @f4 0x1429b0720
+// @f4 0x1429b0720  shared/misc/GlobalFunc.cpp:1714
 namespace ns_init_FixedStrings_strHitReactionDir {
 class BSFixedString;
 
@@ -5525,7 +5525,7 @@ void init_FixedStrings_strHitReactionDir()
 }
 }   // namespace ns_init_FixedStrings_strHitReactionDir
 
-// @f4 0x1429b0750
+// @f4 0x1429b0750  shared/misc/GlobalFunc.cpp:1709
 namespace ns_init_FixedStrings_strHitReactionXChainTwist {
 class BSFixedString;
 
@@ -5541,7 +5541,7 @@ void init_FixedStrings_strHitReactionXChainTwist()
 }
 }   // namespace ns_init_FixedStrings_strHitReactionXChainTwist
 
-// @f4 0x1429b0780
+// @f4 0x1429b0780  shared/misc/GlobalFunc.cpp:1710
 namespace ns_init_FixedStrings_strHitReactionYChainTwist {
 class BSFixedString;
 
@@ -5557,7 +5557,7 @@ void init_FixedStrings_strHitReactionYChainTwist()
 }
 }   // namespace ns_init_FixedStrings_strHitReactionYChainTwist
 
-// @f4 0x1429b07b0
+// @f4 0x1429b07b0  shared/misc/GlobalFunc.cpp:1711
 namespace ns_init_FixedStrings_strHitReactionZChainTwist {
 class BSFixedString;
 
@@ -5573,7 +5573,7 @@ void init_FixedStrings_strHitReactionZChainTwist()
 }
 }   // namespace ns_init_FixedStrings_strHitReactionZChainTwist
 
-// @f4 0x1429b07e0
+// @f4 0x1429b07e0  shared/misc/GlobalFunc.cpp:1616
 namespace ns_init_FixedStrings_strHorseSaddleNode {
 class BSFixedString;
 
@@ -5589,7 +5589,7 @@ void init_FixedStrings_strHorseSaddleNode()
 }
 }   // namespace ns_init_FixedStrings_strHorseSaddleNode
 
-// @f4 0x1429b0810
+// @f4 0x1429b0810  shared/misc/GlobalFunc.cpp:1683
 namespace ns_init_FixedStrings_strHorseSpeedSampled {
 class BSFixedString;
 
@@ -5605,7 +5605,7 @@ void init_FixedStrings_strHorseSpeedSampled()
 }
 }   // namespace ns_init_FixedStrings_strHorseSpeedSampled
 
-// @f4 0x1429b0840
+// @f4 0x1429b0840  shared/misc/GlobalFunc.cpp:1631
 namespace ns_init_FixedStrings_strHumanoidFootIKEnable {
 class BSFixedString;
 
@@ -5621,7 +5621,7 @@ void init_FixedStrings_strHumanoidFootIKEnable()
 }
 }   // namespace ns_init_FixedStrings_strHumanoidFootIKEnable
 
-// @f4 0x1429b0870
+// @f4 0x1429b0870  shared/misc/GlobalFunc.cpp:1719
 namespace ns_init_FixedStrings_strIdleStopEvent {
 class BSFixedString;
 
@@ -5637,7 +5637,7 @@ void init_FixedStrings_strIdleStopEvent()
 }
 }   // namespace ns_init_FixedStrings_strIdleStopEvent
 
-// @f4 0x1429b08a0
+// @f4 0x1429b08a0  shared/misc/GlobalFunc.cpp:1748
 namespace ns_init_FixedStrings_strIdleStopTime {
 class BSFixedString;
 
@@ -5653,7 +5653,7 @@ void init_FixedStrings_strIdleStopTime()
 }
 }   // namespace ns_init_FixedStrings_strIdleStopTime
 
-// @f4 0x1429b08d0
+// @f4 0x1429b08d0  shared/misc/GlobalFunc.cpp:1667
 namespace ns_init_FixedStrings_strImod {
 class BSFixedString;
 
@@ -5669,7 +5669,7 @@ void init_FixedStrings_strImod()
 }
 }   // namespace ns_init_FixedStrings_strImod
 
-// @f4 0x1429b0900
+// @f4 0x1429b0900  shared/misc/GlobalFunc.cpp:1712
 namespace ns_init_FixedStrings_strInitialStumbleDirection {
 // FixedStrings::`dynamic initializer for 'strInitialStumbleDirection''
 // src: PDB 1.10.155
@@ -5688,7 +5688,7 @@ void init_FixedStrings_strInitialStumbleDirection()
 }
 }   // namespace ns_init_FixedStrings_strInitialStumbleDirection
 
-// @f4 0x1429b0930
+// @f4 0x1429b0930  shared/misc/GlobalFunc.cpp:1647
 namespace ns_init_FixedStrings_strInjured {
 class BSFixedString;
 
@@ -5704,7 +5704,7 @@ void init_FixedStrings_strInjured()
 }
 }   // namespace ns_init_FixedStrings_strInjured
 
-// @f4 0x1429b0960
+// @f4 0x1429b0960  shared/misc/GlobalFunc.cpp:1694
 namespace ns_init_FixedStrings_strIsAimActive {
 class BSFixedString;
 
@@ -5720,7 +5720,7 @@ void init_FixedStrings_strIsAimActive()
 }
 }   // namespace ns_init_FixedStrings_strIsAimActive
 
-// @f4 0x1429b0990
+// @f4 0x1429b0990  shared/misc/GlobalFunc.cpp:1644
 namespace ns_init_FixedStrings_strIsBowZoomed {
 class BSFixedString;
 
@@ -5736,7 +5736,7 @@ void init_FixedStrings_strIsBowZoomed()
 }
 }   // namespace ns_init_FixedStrings_strIsBowZoomed
 
-// @f4 0x1429b09c0
+// @f4 0x1429b09c0  shared/misc/GlobalFunc.cpp:1635
 namespace ns_init_FixedStrings_strIsFemale {
 class BSFixedString;
 
@@ -5752,7 +5752,7 @@ void init_FixedStrings_strIsFemale()
 }
 }   // namespace ns_init_FixedStrings_strIsFemale
 
-// @f4 0x1429b09f0
+// @f4 0x1429b09f0  shared/misc/GlobalFunc.cpp:1630
 namespace ns_init_FixedStrings_strIsFirstPerson {
 class BSFixedString;
 
@@ -5768,7 +5768,7 @@ void init_FixedStrings_strIsFirstPerson()
 }
 }   // namespace ns_init_FixedStrings_strIsFirstPerson
 
-// @f4 0x1429b0a20
+// @f4 0x1429b0a20  shared/misc/GlobalFunc.cpp:1732
 namespace ns_init_FixedStrings_strIsGraphDriven {
 class BSFixedString;
 
@@ -5784,7 +5784,7 @@ void init_FixedStrings_strIsGraphDriven()
 }
 }   // namespace ns_init_FixedStrings_strIsGraphDriven
 
-// @f4 0x1429b0a50
+// @f4 0x1429b0a50  shared/misc/GlobalFunc.cpp:1742
 namespace ns_init_FixedStrings_strIsInMT {
 class BSFixedString;
 
@@ -5800,7 +5800,7 @@ void init_FixedStrings_strIsInMT()
 }
 }   // namespace ns_init_FixedStrings_strIsInMT
 
-// @f4 0x1429b0a80
+// @f4 0x1429b0a80  shared/misc/GlobalFunc.cpp:1741
 namespace ns_init_FixedStrings_strIsInSneak {
 class BSFixedString;
 
@@ -5816,7 +5816,7 @@ void init_FixedStrings_strIsInSneak()
 }
 }   // namespace ns_init_FixedStrings_strIsInSneak
 
-// @f4 0x1429b0ab0
+// @f4 0x1429b0ab0  shared/misc/GlobalFunc.cpp:1636
 namespace ns_init_FixedStrings_strIsLeftCastReady {
 class BSFixedString;
 
@@ -5832,7 +5832,7 @@ void init_FixedStrings_strIsLeftCastReady()
 }
 }   // namespace ns_init_FixedStrings_strIsLeftCastReady
 
-// @f4 0x1429b0ae0
+// @f4 0x1429b0ae0  shared/misc/GlobalFunc.cpp:1626
 namespace ns_init_FixedStrings_strIsNPC {
 class BSFixedString;
 
@@ -5848,7 +5848,7 @@ void init_FixedStrings_strIsNPC()
 }
 }   // namespace ns_init_FixedStrings_strIsNPC
 
-// @f4 0x1429b0b10
+// @f4 0x1429b0b10  shared/misc/GlobalFunc.cpp:1625
 namespace ns_init_FixedStrings_strIsPlayer {
 class BSFixedString;
 
@@ -5864,7 +5864,7 @@ void init_FixedStrings_strIsPlayer()
 }
 }   // namespace ns_init_FixedStrings_strIsPlayer
 
-// @f4 0x1429b0b40
+// @f4 0x1429b0b40  shared/misc/GlobalFunc.cpp:1637
 namespace ns_init_FixedStrings_strIsRightCastReady {
 class BSFixedString;
 
@@ -5880,7 +5880,7 @@ void init_FixedStrings_strIsRightCastReady()
 }
 }   // namespace ns_init_FixedStrings_strIsRightCastReady
 
-// @f4 0x1429b0b70
+// @f4 0x1429b0b70  shared/misc/GlobalFunc.cpp:1624
 namespace ns_init_FixedStrings_strIsShouting {
 class BSFixedString;
 
@@ -5896,7 +5896,7 @@ void init_FixedStrings_strIsShouting()
 }
 }   // namespace ns_init_FixedStrings_strIsShouting
 
-// @f4 0x1429b0ba0
+// @f4 0x1429b0ba0  shared/misc/GlobalFunc.cpp:1634
 namespace ns_init_FixedStrings_strIsVoiceReady {
 class BSFixedString;
 
@@ -5912,7 +5912,7 @@ void init_FixedStrings_strIsVoiceReady()
 }
 }   // namespace ns_init_FixedStrings_strIsVoiceReady
 
-// @f4 0x1429b0bd0
+// @f4 0x1429b0bd0  shared/misc/GlobalFunc.cpp:1648
 namespace ns_init_FixedStrings_strLand {
 class BSFixedString;
 
@@ -5928,7 +5928,7 @@ void init_FixedStrings_strLand()
 }
 }   // namespace ns_init_FixedStrings_strLand
 
-// @f4 0x1429b0c00
+// @f4 0x1429b0c00  shared/misc/GlobalFunc.cpp:1650
 namespace ns_init_FixedStrings_strLandTypeIndex {
 class BSFixedString;
 
@@ -5944,7 +5944,7 @@ void init_FixedStrings_strLandTypeIndex()
 }
 }   // namespace ns_init_FixedStrings_strLandTypeIndex
 
-// @f4 0x1429b0c30
+// @f4 0x1429b0c30  shared/misc/GlobalFunc.cpp:1593
 namespace ns_init_FixedStrings_strLaserSightsName {
 class BSFixedString;
 
@@ -5960,7 +5960,7 @@ void init_FixedStrings_strLaserSightsName()
 }
 }   // namespace ns_init_FixedStrings_strLaserSightsName
 
-// @f4 0x1429b0c60
+// @f4 0x1429b0c60  shared/misc/GlobalFunc.cpp:1703
 namespace ns_init_FixedStrings_strLeft {
 class BSFixedString;
 
@@ -5976,7 +5976,7 @@ void init_FixedStrings_strLeft()
 }
 }   // namespace ns_init_FixedStrings_strLeft
 
-// @f4 0x1429b0c90
+// @f4 0x1429b0c90  shared/misc/GlobalFunc.cpp:1645
 namespace ns_init_FixedStrings_strLeftGraphName {
 class BSFixedString;
 
@@ -5992,7 +5992,7 @@ void init_FixedStrings_strLeftGraphName()
 }
 }   // namespace ns_init_FixedStrings_strLeftGraphName
 
-// @f4 0x1429b0cc0
+// @f4 0x1429b0cc0  shared/misc/GlobalFunc.cpp:1610
 namespace ns_init_FixedStrings_strLeftMagicNode {
 extern unsigned char FixedStrings_strLeftMagicNode[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6006,7 +6006,7 @@ void init_FixedStrings_strLeftMagicNode()
 }
 }   // namespace ns_init_FixedStrings_strLeftMagicNode
 
-// @f4 0x1429b0cf0
+// @f4 0x1429b0cf0  shared/misc/GlobalFunc.cpp:1655
 namespace ns_init_FixedStrings_strLeftSpellRelease {
 class BSFixedString;
 
@@ -6022,7 +6022,7 @@ void init_FixedStrings_strLeftSpellRelease()
 }
 }   // namespace ns_init_FixedStrings_strLeftSpellRelease
 
-// @f4 0x1429b0d20
+// @f4 0x1429b0d20  shared/misc/GlobalFunc.cpp:1642
 namespace ns_init_FixedStrings_strLeftWeaponSpeed {
 class BSFixedString;
 
@@ -6038,7 +6038,7 @@ void init_FixedStrings_strLeftWeaponSpeed()
 }
 }   // namespace ns_init_FixedStrings_strLeftWeaponSpeed
 
-// @f4 0x1429b0d50
+// @f4 0x1429b0d50  shared/misc/GlobalFunc.cpp:1608
 namespace ns_init_FixedStrings_strLightOff {
 class BSFixedString;
 
@@ -6054,7 +6054,7 @@ void init_FixedStrings_strLightOff()
 }
 }   // namespace ns_init_FixedStrings_strLightOff
 
-// @f4 0x1429b0d80
+// @f4 0x1429b0d80  shared/misc/GlobalFunc.cpp:1604
 namespace ns_init_FixedStrings_strLightOn {
 class BSFixedString;
 
@@ -6070,7 +6070,7 @@ void init_FixedStrings_strLightOn()
 }
 }   // namespace ns_init_FixedStrings_strLightOn
 
-// @f4 0x1429b0db0
+// @f4 0x1429b0db0  shared/misc/GlobalFunc.cpp:1618
 namespace ns_init_FixedStrings_strLimbNodeName {
 class BSFixedString;
 
@@ -6086,7 +6086,7 @@ void init_FixedStrings_strLimbNodeName()
 }
 }   // namespace ns_init_FixedStrings_strLimbNodeName
 
-// @f4 0x1429b0de0
+// @f4 0x1429b0de0  shared/misc/GlobalFunc.cpp:1743
 namespace ns_init_FixedStrings_strLookAtNode {
 class BSFixedString;
 
@@ -6102,7 +6102,7 @@ void init_FixedStrings_strLookAtNode()
 }
 }   // namespace ns_init_FixedStrings_strLookAtNode
 
-// @f4 0x1429b0e10
+// @f4 0x1429b0e10  shared/misc/GlobalFunc.cpp:1678
 namespace ns_init_FixedStrings_strLookAtOnGain {
 class BSFixedString;
 
@@ -6118,7 +6118,7 @@ void init_FixedStrings_strLookAtOnGain()
 }
 }   // namespace ns_init_FixedStrings_strLookAtOnGain
 
-// @f4 0x1429b0e40
+// @f4 0x1429b0e40  shared/misc/GlobalFunc.cpp:1679
 namespace ns_init_FixedStrings_strLookAtOnLeadIn {
 class BSFixedString;
 
@@ -6134,7 +6134,7 @@ void init_FixedStrings_strLookAtOnLeadIn()
 }
 }   // namespace ns_init_FixedStrings_strLookAtOnLeadIn
 
-// @f4 0x1429b0e70
+// @f4 0x1429b0e70  shared/misc/GlobalFunc.cpp:1684
 namespace ns_init_FixedStrings_strLookAtOutOfRange {
 class BSFixedString;
 
@@ -6150,7 +6150,7 @@ void init_FixedStrings_strLookAtOutOfRange()
 }
 }   // namespace ns_init_FixedStrings_strLookAtOutOfRange
 
-// @f4 0x1429b0ea0
+// @f4 0x1429b0ea0  shared/misc/GlobalFunc.cpp:1580
 namespace ns_init_FixedStrings_strMaceBone {
 class BSFixedString;
 
@@ -6166,7 +6166,7 @@ void init_FixedStrings_strMaceBone()
 }
 }   // namespace ns_init_FixedStrings_strMaceBone
 
-// @f4 0x1429b0ed0
+// @f4 0x1429b0ed0  shared/misc/GlobalFunc.cpp:1612
 namespace ns_init_FixedStrings_strMagicLeft {
 class BSFixedString;
 
@@ -6182,7 +6182,7 @@ void init_FixedStrings_strMagicLeft()
 }
 }   // namespace ns_init_FixedStrings_strMagicLeft
 
-// @f4 0x1429b0f00
+// @f4 0x1429b0f00  shared/misc/GlobalFunc.cpp:1614
 namespace ns_init_FixedStrings_strMagicOther {
 class BSFixedString;
 
@@ -6198,7 +6198,7 @@ void init_FixedStrings_strMagicOther()
 }
 }   // namespace ns_init_FixedStrings_strMagicOther
 
-// @f4 0x1429b0f30
+// @f4 0x1429b0f30  shared/misc/GlobalFunc.cpp:1613
 namespace ns_init_FixedStrings_strMagicRight {
 class BSFixedString;
 
@@ -6214,7 +6214,7 @@ void init_FixedStrings_strMagicRight()
 }
 }   // namespace ns_init_FixedStrings_strMagicRight
 
-// @f4 0x1429b0f60
+// @f4 0x1429b0f60  shared/misc/GlobalFunc.cpp:1763
 namespace ns_init_FixedStrings_strMantleDistance {
 class BSFixedString;
 
@@ -6230,7 +6230,7 @@ void init_FixedStrings_strMantleDistance()
 }
 }   // namespace ns_init_FixedStrings_strMantleDistance
 
-// @f4 0x1429b0f90
+// @f4 0x1429b0f90  shared/misc/GlobalFunc.cpp:1762
 namespace ns_init_FixedStrings_strMantleHeight {
 class BSFixedString;
 
@@ -6246,7 +6246,7 @@ void init_FixedStrings_strMantleHeight()
 }
 }   // namespace ns_init_FixedStrings_strMantleHeight
 
-// @f4 0x1429b0fc0
+// @f4 0x1429b0fc0  shared/misc/GlobalFunc.cpp:1588
 namespace ns_init_FixedStrings_strMarkerSource {
 class BSFixedString;
 
@@ -6262,7 +6262,7 @@ void init_FixedStrings_strMarkerSource()
 }
 }   // namespace ns_init_FixedStrings_strMarkerSource
 
-// @f4 0x1429b0ff0
+// @f4 0x1429b0ff0  shared/misc/GlobalFunc.cpp:1589
 namespace ns_init_FixedStrings_strMarkerTarget {
 class BSFixedString;
 
@@ -6278,7 +6278,7 @@ void init_FixedStrings_strMarkerTarget()
 }
 }   // namespace ns_init_FixedStrings_strMarkerTarget
 
-// @f4 0x1429b1020
+// @f4 0x1429b1020  shared/misc/GlobalFunc.cpp:1653
 namespace ns_init_FixedStrings_strMaxHeadTrackAngle {
 class BSFixedString;
 
@@ -6294,7 +6294,7 @@ void init_FixedStrings_strMaxHeadTrackAngle()
 }
 }   // namespace ns_init_FixedStrings_strMaxHeadTrackAngle
 
-// @f4 0x1429b1050
+// @f4 0x1429b1050  shared/misc/GlobalFunc.cpp:1569
 namespace ns_init_FixedStrings_strModelSwapNode {
 class BSFixedString;
 
@@ -6310,7 +6310,7 @@ void init_FixedStrings_strModelSwapNode()
 }
 }   // namespace ns_init_FixedStrings_strModelSwapNode
 
-// @f4 0x1429b1080
+// @f4 0x1429b1080  shared/misc/GlobalFunc.cpp:1664
 namespace ns_init_FixedStrings_strMovementDirection {
 class BSFixedString;
 
@@ -6326,7 +6326,7 @@ void init_FixedStrings_strMovementDirection()
 }
 }   // namespace ns_init_FixedStrings_strMovementDirection
 
-// @f4 0x1429b10b0
+// @f4 0x1429b10b0  shared/misc/GlobalFunc.cpp:1605
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strNifRound;
@@ -6340,7 +6340,7 @@ void init_FixedStrings_strNifRound()
     atexit_atonexit(atexit_FixedStrings_strNifRound);
 }
 
-// @f4 0x1429b10e0
+// @f4 0x1429b10e0  shared/misc/GlobalFunc.cpp:1691
 namespace ns_init_FixedStrings_strObjectActivated {
 class BSFixedString;
 
@@ -6356,7 +6356,7 @@ void init_FixedStrings_strObjectActivated()
 }
 }   // namespace ns_init_FixedStrings_strObjectActivated
 
-// @f4 0x1429b1110
+// @f4 0x1429b1110  shared/misc/GlobalFunc.cpp:1571
 namespace ns_init_FixedStrings_strOpenString {
 class BSFixedString;
 
@@ -6372,7 +6372,7 @@ void init_FixedStrings_strOpenString()
 }
 }   // namespace ns_init_FixedStrings_strOpenString
 
-// @f4 0x1429b1140
+// @f4 0x1429b1140  shared/misc/GlobalFunc.cpp:1755
 namespace ns_init_FixedStrings_strOriginPointString {
 class BSFixedString;
 
@@ -6388,7 +6388,7 @@ void init_FixedStrings_strOriginPointString()
 }
 }   // namespace ns_init_FixedStrings_strOriginPointString
 
-// @f4 0x1429b1170
+// @f4 0x1429b1170  shared/misc/GlobalFunc.cpp:1693
 namespace ns_init_FixedStrings_strPairedKillTarget {
 class BSFixedString;
 
@@ -6404,7 +6404,7 @@ void init_FixedStrings_strPairedKillTarget()
 }
 }   // namespace ns_init_FixedStrings_strPairedKillTarget
 
-// @f4 0x1429b11a0
+// @f4 0x1429b11a0  shared/misc/GlobalFunc.cpp:1728
 namespace ns_init_FixedStrings_strPartialCover {
 class BSFixedString;
 
@@ -6420,7 +6420,7 @@ void init_FixedStrings_strPartialCover()
 }
 }   // namespace ns_init_FixedStrings_strPartialCover
 
-// @f4 0x1429b11d0
+// @f4 0x1429b11d0  shared/misc/GlobalFunc.cpp:1617
 namespace ns_init_FixedStrings_strPerchFireNode {
 class BSFixedString;
 
@@ -6436,7 +6436,7 @@ void init_FixedStrings_strPerchFireNode()
 }
 }   // namespace ns_init_FixedStrings_strPerchFireNode
 
-// @f4 0x1429b1200
+// @f4 0x1429b1200  shared/misc/GlobalFunc.cpp:1596
 namespace ns_init_FixedStrings_strPermanentDecal {
 class BSFixedString;
 
@@ -6452,7 +6452,7 @@ void init_FixedStrings_strPermanentDecal()
 }
 }   // namespace ns_init_FixedStrings_strPermanentDecal
 
-// @f4 0x1429b1230
+// @f4 0x1429b1230  shared/misc/GlobalFunc.cpp:1704
 namespace ns_init_FixedStrings_strPickup {
 class BSFixedString;
 
@@ -6468,7 +6468,7 @@ void init_FixedStrings_strPickup()
 }
 }   // namespace ns_init_FixedStrings_strPickup
 
-// @f4 0x1429b1260
+// @f4 0x1429b1260  shared/misc/GlobalFunc.cpp:1599
 namespace ns_init_FixedStrings_strPinnedLimb {
 class BSFixedString;
 
@@ -6484,7 +6484,7 @@ void init_FixedStrings_strPinnedLimb()
 }
 }   // namespace ns_init_FixedStrings_strPinnedLimb
 
-// @f4 0x1429b1290
+// @f4 0x1429b1290  shared/misc/GlobalFunc.cpp:1652
 namespace ns_init_FixedStrings_strPlayerResponse {
 class BSFixedString;
 
@@ -6500,7 +6500,7 @@ void init_FixedStrings_strPlayerResponse()
 }
 }   // namespace ns_init_FixedStrings_strPlayerResponse
 
-// @f4 0x1429b12c0
+// @f4 0x1429b12c0  shared/misc/GlobalFunc.cpp:1753
 namespace ns_init_FixedStrings_strPowered {
 class BSFixedString;
 
@@ -6516,7 +6516,7 @@ void init_FixedStrings_strPowered()
 }
 }   // namespace ns_init_FixedStrings_strPowered
 
-// @f4 0x1429b12f0
+// @f4 0x1429b12f0  shared/misc/GlobalFunc.cpp:1669
 namespace ns_init_FixedStrings_strPreHitFrame {
 class BSFixedString;
 
@@ -6532,7 +6532,7 @@ void init_FixedStrings_strPreHitFrame()
 }
 }   // namespace ns_init_FixedStrings_strPreHitFrame
 
-// @f4 0x1429b1320
+// @f4 0x1429b1320  shared/misc/GlobalFunc.cpp:1574
 namespace ns_init_FixedStrings_strPrn {
 extern unsigned char FixedStrings_strPrn[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6546,7 +6546,7 @@ void init_FixedStrings_strPrn()
 }
 }   // namespace ns_init_FixedStrings_strPrn
 
-// @f4 0x1429b1350
+// @f4 0x1429b1350  shared/misc/GlobalFunc.cpp:1601
 namespace ns_init_FixedStrings_strProjectileNode {
 class BSFixedString;
 
@@ -6562,7 +6562,7 @@ void init_FixedStrings_strProjectileNode()
 }
 }   // namespace ns_init_FixedStrings_strProjectileNode
 
-// @f4 0x1429b1380
+// @f4 0x1429b1380  shared/misc/GlobalFunc.cpp:1584
 namespace ns_init_FixedStrings_strQuiverBone {
 class BSFixedString;
 
@@ -6578,7 +6578,7 @@ void init_FixedStrings_strQuiverBone()
 }
 }   // namespace ns_init_FixedStrings_strQuiverBone
 
-// @f4 0x1429b13b0
+// @f4 0x1429b13b0  shared/misc/GlobalFunc.cpp:1598
 namespace ns_init_FixedStrings_strRaceHeadSkinned {
 extern void* RACE_HEAD_NODE_NAME_SKINNED;
 extern unsigned char FixedStrings_strRaceHeadSkinned[];
@@ -6594,7 +6594,7 @@ void init_FixedStrings_strRaceHeadSkinned()
 }
 }   // namespace ns_init_FixedStrings_strRaceHeadSkinned
 
-// @f4 0x1429b13e0
+// @f4 0x1429b13e0  shared/misc/GlobalFunc.cpp:1570
 namespace ns_init_FixedStrings_strRefAttachNode {
 class BSFixedString;
 
@@ -6610,7 +6610,7 @@ void init_FixedStrings_strRefAttachNode()
 }
 }   // namespace ns_init_FixedStrings_strRefAttachNode
 
-// @f4 0x1429b1410
+// @f4 0x1429b1410  shared/misc/GlobalFunc.cpp:1739
 namespace ns_init_FixedStrings_strReloadComplete {
 class BSFixedString;
 
@@ -6626,7 +6626,7 @@ void init_FixedStrings_strReloadComplete()
 }
 }   // namespace ns_init_FixedStrings_strReloadComplete
 
-// @f4 0x1429b1440
+// @f4 0x1429b1440  shared/misc/GlobalFunc.cpp:1738
 namespace ns_init_FixedStrings_strReloadEnd {
 class BSFixedString;
 
@@ -6642,7 +6642,7 @@ void init_FixedStrings_strReloadEnd()
 }
 }   // namespace ns_init_FixedStrings_strReloadEnd
 
-// @f4 0x1429b1470
+// @f4 0x1429b1470  shared/misc/GlobalFunc.cpp:1731
 namespace ns_init_FixedStrings_strReloadSpeedMult {
 class BSFixedString;
 
@@ -6658,7 +6658,7 @@ void init_FixedStrings_strReloadSpeedMult()
 }
 }   // namespace ns_init_FixedStrings_strReloadSpeedMult
 
-// @f4 0x1429b14a0
+// @f4 0x1429b14a0  shared/misc/GlobalFunc.cpp:1646
 namespace ns_init_FixedStrings_strRightGraphName {
 class BSFixedString;
 
@@ -6674,7 +6674,7 @@ void init_FixedStrings_strRightGraphName()
 }
 }   // namespace ns_init_FixedStrings_strRightGraphName
 
-// @f4 0x1429b14d0
+// @f4 0x1429b14d0  shared/misc/GlobalFunc.cpp:1611
 namespace ns_init_FixedStrings_strRightMagicNode {
 extern unsigned char FixedStrings_strRightMagicNode[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6688,7 +6688,7 @@ void init_FixedStrings_strRightMagicNode()
 }
 }   // namespace ns_init_FixedStrings_strRightMagicNode
 
-// @f4 0x1429b1500
+// @f4 0x1429b1500  shared/misc/GlobalFunc.cpp:1656
 namespace ns_init_FixedStrings_strRightSpellRelease {
 class BSFixedString;
 
@@ -6704,7 +6704,7 @@ void init_FixedStrings_strRightSpellRelease()
 }
 }   // namespace ns_init_FixedStrings_strRightSpellRelease
 
-// @f4 0x1429b1530
+// @f4 0x1429b1530  shared/misc/GlobalFunc.cpp:1668
 namespace ns_init_FixedStrings_strRimod {
 class BSFixedString;
 
@@ -6720,7 +6720,7 @@ void init_FixedStrings_strRimod()
 }
 }   // namespace ns_init_FixedStrings_strRimod
 
-// @f4 0x1429b1560
+// @f4 0x1429b1560  shared/misc/GlobalFunc.cpp:1756
 namespace ns_init_FixedStrings_strRotationPointString {
 class BSFixedString;
 
@@ -6736,7 +6736,7 @@ void init_FixedStrings_strRotationPointString()
 }
 }   // namespace ns_init_FixedStrings_strRotationPointString
 
-// @f4 0x1429b1590
+// @f4 0x1429b1590  shared/misc/GlobalFunc.cpp:1606
 namespace ns_init_FixedStrings_strScb {
 extern unsigned char FixedStrings_strScb[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6750,7 +6750,7 @@ void init_FixedStrings_strScb()
 }
 }   // namespace ns_init_FixedStrings_strScb
 
-// @f4 0x1429b15c0
+// @f4 0x1429b15c0  shared/misc/GlobalFunc.cpp:1717
 namespace ns_init_FixedStrings_strSecondSyncFootLeftEvent {
 class BSFixedString;
 
@@ -6766,7 +6766,7 @@ void init_FixedStrings_strSecondSyncFootLeftEvent()
 }
 }   // namespace ns_init_FixedStrings_strSecondSyncFootLeftEvent
 
-// @f4 0x1429b15f0
+// @f4 0x1429b15f0  shared/misc/GlobalFunc.cpp:1718
 namespace ns_init_FixedStrings_strSecondSyncFootRightEvent {
 class BSFixedString;
 
@@ -6782,7 +6782,7 @@ void init_FixedStrings_strSecondSyncFootRightEvent()
 }
 }   // namespace ns_init_FixedStrings_strSecondSyncFootRightEvent
 
-// @f4 0x1429b1620
+// @f4 0x1429b1620  shared/misc/GlobalFunc.cpp:1581
 namespace ns_init_FixedStrings_strShieldBone {
 class BSFixedString;
 
@@ -6798,7 +6798,7 @@ void init_FixedStrings_strShieldBone()
 }
 }   // namespace ns_init_FixedStrings_strShieldBone
 
-// @f4 0x1429b1650
+// @f4 0x1429b1650  shared/misc/GlobalFunc.cpp:1747
 namespace ns_init_FixedStrings_strSightedSpeedMult {
 class BSFixedString;
 
@@ -6814,7 +6814,7 @@ void init_FixedStrings_strSightedSpeedMult()
 }
 }   // namespace ns_init_FixedStrings_strSightedSpeedMult
 
-// @f4 0x1429b1680
+// @f4 0x1429b1680  shared/misc/GlobalFunc.cpp:1757
 namespace ns_init_FixedStrings_strSinkMaxPointString {
 class BSFixedString;
 
@@ -6830,7 +6830,7 @@ void init_FixedStrings_strSinkMaxPointString()
 }
 }   // namespace ns_init_FixedStrings_strSinkMaxPointString
 
-// @f4 0x1429b16b0
+// @f4 0x1429b16b0  shared/misc/GlobalFunc.cpp:1567
 namespace ns_init_FixedStrings_strSkinnedDecalNode {
 class BSFixedString;
 
@@ -6846,7 +6846,7 @@ void init_FixedStrings_strSkinnedDecalNode()
 }
 }   // namespace ns_init_FixedStrings_strSkinnedDecalNode
 
-// @f4 0x1429b16e0
+// @f4 0x1429b16e0  shared/misc/GlobalFunc.cpp:1764
 namespace ns_init_FixedStrings_strSnapToDirectAtTarget {
 class BSFixedString;
 
@@ -6862,7 +6862,7 @@ void init_FixedStrings_strSnapToDirectAtTarget()
 }
 }   // namespace ns_init_FixedStrings_strSnapToDirectAtTarget
 
-// @f4 0x1429b1710
+// @f4 0x1429b1710  shared/misc/GlobalFunc.cpp:1566
 namespace ns_init_FixedStrings_strSoundMarker {
 class BSFixedString;
 
@@ -6878,7 +6878,7 @@ void init_FixedStrings_strSoundMarker()
 }
 }   // namespace ns_init_FixedStrings_strSoundMarker
 
-// @f4 0x1429b1740
+// @f4 0x1429b1740  shared/misc/GlobalFunc.cpp:1564
 namespace ns_init_FixedStrings_strSpecialIdle_AreaEffect {
 class BSFixedString;
 
@@ -6894,7 +6894,7 @@ void init_FixedStrings_strSpecialIdle_AreaEffect()
 }
 }   // namespace ns_init_FixedStrings_strSpecialIdle_AreaEffect
 
-// @f4 0x1429b1770
+// @f4 0x1429b1770  shared/misc/GlobalFunc.cpp:1675
 namespace ns_init_FixedStrings_strSpeed {
 class BSFixedString;
 
@@ -6910,7 +6910,7 @@ void init_FixedStrings_strSpeed()
 }
 }   // namespace ns_init_FixedStrings_strSpeed
 
-// @f4 0x1429b17a0
+// @f4 0x1429b17a0  shared/misc/GlobalFunc.cpp:1681
 namespace ns_init_FixedStrings_strSpeedSampled {
 class BSFixedString;
 
@@ -6926,7 +6926,7 @@ void init_FixedStrings_strSpeedSampled()
 }
 }   // namespace ns_init_FixedStrings_strSpeedSampled
 
-// @f4 0x1429b17d0
+// @f4 0x1429b17d0  shared/misc/GlobalFunc.cpp:1682
 namespace ns_init_FixedStrings_strSpeedSmoothed {
 class BSFixedString;
 
@@ -6942,7 +6942,7 @@ void init_FixedStrings_strSpeedSmoothed()
 }
 }   // namespace ns_init_FixedStrings_strSpeedSmoothed
 
-// @f4 0x1429b1800
+// @f4 0x1429b1800  shared/misc/GlobalFunc.cpp:1666
 namespace ns_init_FixedStrings_strStaggerDirection {
 class BSFixedString;
 
@@ -6958,7 +6958,7 @@ void init_FixedStrings_strStaggerDirection()
 }
 }   // namespace ns_init_FixedStrings_strStaggerDirection
 
-// @f4 0x1429b1830
+// @f4 0x1429b1830  shared/misc/GlobalFunc.cpp:1665
 namespace ns_init_FixedStrings_strStaggerMagnitude {
 class BSFixedString;
 
@@ -6974,7 +6974,7 @@ void init_FixedStrings_strStaggerMagnitude()
 }
 }   // namespace ns_init_FixedStrings_strStaggerMagnitude
 
-// @f4 0x1429b1860
+// @f4 0x1429b1860  shared/misc/GlobalFunc.cpp:1660
 namespace ns_init_FixedStrings_strStopEffect {
 class BSFixedString;
 
@@ -6990,7 +6990,7 @@ void init_FixedStrings_strStopEffect()
 }
 }   // namespace ns_init_FixedStrings_strStopEffect
 
-// @f4 0x1429b1890
+// @f4 0x1429b1890  shared/misc/GlobalFunc.cpp:1733
 namespace ns_init_FixedStrings_strStumpGeomName {
 class BSFixedString;
 
@@ -7006,7 +7006,7 @@ void init_FixedStrings_strStumpGeomName()
 }
 }   // namespace ns_init_FixedStrings_strStumpGeomName
 
-// @f4 0x1429b18c0
+// @f4 0x1429b18c0  shared/misc/GlobalFunc.cpp:1577
 namespace ns_init_FixedStrings_strSwordBone {
 class BSFixedString;
 
@@ -7022,7 +7022,7 @@ void init_FixedStrings_strSwordBone()
 }
 }   // namespace ns_init_FixedStrings_strSwordBone
 
-// @f4 0x1429b18f0
+// @f4 0x1429b18f0  shared/misc/GlobalFunc.cpp:1715
 namespace ns_init_FixedStrings_strSyncFootLeftEvent {
 class BSFixedString;
 
@@ -7038,7 +7038,7 @@ void init_FixedStrings_strSyncFootLeftEvent()
 }
 }   // namespace ns_init_FixedStrings_strSyncFootLeftEvent
 
-// @f4 0x1429b1920
+// @f4 0x1429b1920  shared/misc/GlobalFunc.cpp:1716
 namespace ns_init_FixedStrings_strSyncFootRightEvent {
 class BSFixedString;
 
@@ -7054,7 +7054,7 @@ void init_FixedStrings_strSyncFootRightEvent()
 }
 }   // namespace ns_init_FixedStrings_strSyncFootRightEvent
 
-// @f4 0x1429b1950
+// @f4 0x1429b1950  shared/misc/GlobalFunc.cpp:1685
 namespace ns_init_FixedStrings_strSyncForwardState {
 class BSFixedString;
 
@@ -7070,7 +7070,7 @@ void init_FixedStrings_strSyncForwardState()
 }
 }   // namespace ns_init_FixedStrings_strSyncForwardState
 
-// @f4 0x1429b1980
+// @f4 0x1429b1980  shared/misc/GlobalFunc.cpp:1736
 namespace ns_init_FixedStrings_strSyncGunDown {
 class BSFixedString;
 
@@ -7086,7 +7086,7 @@ void init_FixedStrings_strSyncGunDown()
 }
 }   // namespace ns_init_FixedStrings_strSyncGunDown
 
-// @f4 0x1429b19b0
+// @f4 0x1429b19b0  shared/misc/GlobalFunc.cpp:1751
 namespace ns_init_FixedStrings_strSyncJumpState {
 class BSFixedString;
 
@@ -7102,7 +7102,7 @@ void init_FixedStrings_strSyncJumpState()
 }
 }   // namespace ns_init_FixedStrings_strSyncJumpState
 
-// @f4 0x1429b19e0
+// @f4 0x1429b19e0  shared/misc/GlobalFunc.cpp:1632
 namespace ns_init_FixedStrings_strSyncLocomotionState {
 class BSFixedString;
 
@@ -7118,7 +7118,7 @@ void init_FixedStrings_strSyncLocomotionState()
 }
 }   // namespace ns_init_FixedStrings_strSyncLocomotionState
 
-// @f4 0x1429b1a10
+// @f4 0x1429b1a10  shared/misc/GlobalFunc.cpp:1686
 namespace ns_init_FixedStrings_strSyncSightedState {
 class BSFixedString;
 
@@ -7134,7 +7134,7 @@ void init_FixedStrings_strSyncSightedState()
 }
 }   // namespace ns_init_FixedStrings_strSyncSightedState
 
-// @f4 0x1429b1a40
+// @f4 0x1429b1a40  shared/misc/GlobalFunc.cpp:1687
 namespace ns_init_FixedStrings_strSyncStrafeState {
 class BSFixedString;
 
@@ -7150,7 +7150,7 @@ void init_FixedStrings_strSyncStrafeState()
 }
 }   // namespace ns_init_FixedStrings_strSyncStrafeState
 
-// @f4 0x1429b1a70
+// @f4 0x1429b1a70  shared/misc/GlobalFunc.cpp:1752
 namespace ns_init_FixedStrings_strSyncSwimState {
 class BSFixedString;
 
@@ -7166,7 +7166,7 @@ void init_FixedStrings_strSyncSwimState()
 }
 }   // namespace ns_init_FixedStrings_strSyncSwimState
 
-// @f4 0x1429b1aa0
+// @f4 0x1429b1aa0  shared/misc/GlobalFunc.cpp:1633
 namespace ns_init_FixedStrings_strSyncTurnState {
 class BSFixedString;
 
@@ -7182,7 +7182,7 @@ void init_FixedStrings_strSyncTurnState()
 }
 }   // namespace ns_init_FixedStrings_strSyncTurnState
 
-// @f4 0x1429b1ad0
+// @f4 0x1429b1ad0  shared/misc/GlobalFunc.cpp:1603
 namespace ns_init_FixedStrings_strTorchFire {
 class BSFixedString;
 
@@ -7198,7 +7198,7 @@ void init_FixedStrings_strTorchFire()
 }
 }   // namespace ns_init_FixedStrings_strTorchFire
 
-// @f4 0x1429b1b00
+// @f4 0x1429b1b00  shared/misc/GlobalFunc.cpp:1737
 namespace ns_init_FixedStrings_strTunneling {
 class BSFixedString;
 
@@ -7214,7 +7214,7 @@ void init_FixedStrings_strTunneling()
 }
 }   // namespace ns_init_FixedStrings_strTunneling
 
-// @f4 0x1429b1b30
+// @f4 0x1429b1b30  shared/misc/GlobalFunc.cpp:1676
 namespace ns_init_FixedStrings_strTurnDelta {
 class BSFixedString;
 
@@ -7230,7 +7230,7 @@ void init_FixedStrings_strTurnDelta()
 }
 }   // namespace ns_init_FixedStrings_strTurnDelta
 
-// @f4 0x1429b1b60
+// @f4 0x1429b1b60  shared/misc/GlobalFunc.cpp:1677
 namespace ns_init_FixedStrings_strTurnDeltaSmoothed {
 class BSFixedString;
 
@@ -7246,7 +7246,7 @@ void init_FixedStrings_strTurnDeltaSmoothed()
 }
 }   // namespace ns_init_FixedStrings_strTurnDeltaSmoothed
 
-// @f4 0x1429b1b90
+// @f4 0x1429b1b90  shared/misc/GlobalFunc.cpp:1706
 namespace ns_init_FixedStrings_strTweenEndEvent {
 class BSFixedString;
 
@@ -7262,7 +7262,7 @@ void init_FixedStrings_strTweenEndEvent()
 }
 }   // namespace ns_init_FixedStrings_strTweenEndEvent
 
-// @f4 0x1429b1bc0
+// @f4 0x1429b1bc0  shared/misc/GlobalFunc.cpp:1661
 namespace ns_init_FixedStrings_strTweenPosition {
 struct FixedString;
 
@@ -7279,7 +7279,7 @@ int init_FixedStrings_strTweenPosition()
 }
 }   // namespace ns_init_FixedStrings_strTweenPosition
 
-// @f4 0x1429b1bf0
+// @f4 0x1429b1bf0  shared/misc/GlobalFunc.cpp:1708
 namespace ns_init_FixedStrings_strTweenRotateEndEvent {
 class BSFixedString;
 
@@ -7295,7 +7295,7 @@ void init_FixedStrings_strTweenRotateEndEvent()
 }
 }   // namespace ns_init_FixedStrings_strTweenRotateEndEvent
 
-// @f4 0x1429b1c20
+// @f4 0x1429b1c20  shared/misc/GlobalFunc.cpp:1707
 namespace ns_init_FixedStrings_strTweenRotateStartEvent {
 class BSFixedString;
 
@@ -7311,7 +7311,7 @@ void init_FixedStrings_strTweenRotateStartEvent()
 }
 }   // namespace ns_init_FixedStrings_strTweenRotateStartEvent
 
-// @f4 0x1429b1c50
+// @f4 0x1429b1c50  shared/misc/GlobalFunc.cpp:1662
 namespace ns_init_FixedStrings_strTweenRotation {
 class BSFixedString;
 
@@ -7327,7 +7327,7 @@ void init_FixedStrings_strTweenRotation()
 }
 }   // namespace ns_init_FixedStrings_strTweenRotation
 
-// @f4 0x1429b1c80
+// @f4 0x1429b1c80  shared/misc/GlobalFunc.cpp:1705
 namespace ns_init_FixedStrings_strTweenStartEvent {
 class BSFixedString;
 
@@ -7343,7 +7343,7 @@ void init_FixedStrings_strTweenStartEvent()
 }
 }   // namespace ns_init_FixedStrings_strTweenStartEvent
 
-// @f4 0x1429b1cb0
+// @f4 0x1429b1cb0  shared/misc/GlobalFunc.cpp:1592
 class BSFixedString;
 
 extern BSFixedString FixedStrings_strUnequip;
@@ -7357,7 +7357,7 @@ void init_FixedStrings_strUnequip()
     atexit_atonexit(atexit_FixedStrings_strUnequip);
 }
 
-// @f4 0x1429b1ce0
+// @f4 0x1429b1ce0  shared/misc/GlobalFunc.cpp:1754
 namespace ns_init_FixedStrings_strUnpowered {
 class BSFixedString;
 
@@ -7373,7 +7373,7 @@ void init_FixedStrings_strUnpowered()
 }
 }   // namespace ns_init_FixedStrings_strUnpowered
 
-// @f4 0x1429b1d10
+// @f4 0x1429b1d10  shared/misc/GlobalFunc.cpp:1607
 namespace ns_init_FixedStrings_strUpperBody {
 class BSFixedString;
 
@@ -7389,7 +7389,7 @@ void init_FixedStrings_strUpperBody()
 }
 }   // namespace ns_init_FixedStrings_strUpperBody
 
-// @f4 0x1429b1d40
+// @f4 0x1429b1d40  shared/misc/GlobalFunc.cpp:1674
 namespace ns_init_FixedStrings_strVelocityZ {
 class BSFixedString;
 
@@ -7405,7 +7405,7 @@ void init_FixedStrings_strVelocityZ()
 }
 }   // namespace ns_init_FixedStrings_strVelocityZ
 
-// @f4 0x1429b1d70
+// @f4 0x1429b1d70  shared/misc/GlobalFunc.cpp:1657
 namespace ns_init_FixedStrings_strVoiceRelease {
 class BSFixedString;
 
@@ -7421,7 +7421,7 @@ void init_FixedStrings_strVoiceRelease()
 }
 }   // namespace ns_init_FixedStrings_strVoiceRelease
 
-// @f4 0x1429b1da0
+// @f4 0x1429b1da0  shared/misc/GlobalFunc.cpp:1639
 namespace ns_init_FixedStrings_strWantSprint {
 class BSFixedString;
 
@@ -7437,7 +7437,7 @@ void init_FixedStrings_strWantSprint()
 }
 }   // namespace ns_init_FixedStrings_strWantSprint
 
-// @f4 0x1429b1dd0
+// @f4 0x1429b1dd0  shared/misc/GlobalFunc.cpp:1663
 namespace ns_init_FixedStrings_strWardStrengthC {
 class BSFixedString;
 
@@ -7453,7 +7453,7 @@ void init_FixedStrings_strWardStrengthC()
 }
 }   // namespace ns_init_FixedStrings_strWardStrengthC
 
-// @f4 0x1429b1e00
+// @f4 0x1429b1e00  shared/misc/GlobalFunc.cpp:1582
 namespace ns_init_FixedStrings_strWeapBackBone {
 class BSFixedString;
 
@@ -7469,7 +7469,7 @@ void init_FixedStrings_strWeapBackBone()
 }
 }   // namespace ns_init_FixedStrings_strWeapBackBone
 
-// @f4 0x1429b1e30
+// @f4 0x1429b1e30  shared/misc/GlobalFunc.cpp:1575
 namespace ns_init_FixedStrings_strWeapon {
 class BSFixedString;
 
@@ -7485,7 +7485,7 @@ void init_FixedStrings_strWeapon()
 }
 }   // namespace ns_init_FixedStrings_strWeapon
 
-// @f4 0x1429b1e60
+// @f4 0x1429b1e60  shared/misc/GlobalFunc.cpp:1640
 namespace ns_init_FixedStrings_strWeaponAdjust {
 class BSFixedString;
 
@@ -7501,7 +7501,7 @@ void init_FixedStrings_strWeaponAdjust()
 }
 }   // namespace ns_init_FixedStrings_strWeaponAdjust
 
-// @f4 0x1429b1e90
+// @f4 0x1429b1e90  shared/misc/GlobalFunc.cpp:1720
 namespace ns_init_FixedStrings_strWeaponCharge {
 class BSFixedString;
 
@@ -7517,7 +7517,7 @@ void init_FixedStrings_strWeaponCharge()
 }
 }   // namespace ns_init_FixedStrings_strWeaponCharge
 
-// @f4 0x1429b1ec0
+// @f4 0x1429b1ec0  shared/misc/GlobalFunc.cpp:1730
 namespace ns_init_FixedStrings_strWeaponDrawnSyncState {
 class BSFixedString;
 
@@ -7533,7 +7533,7 @@ void init_FixedStrings_strWeaponDrawnSyncState()
 }
 }   // namespace ns_init_FixedStrings_strWeaponDrawnSyncState
 
-// @f4 0x1429b1ef0
+// @f4 0x1429b1ef0  shared/misc/GlobalFunc.cpp:1735
 namespace ns_init_FixedStrings_strWeaponFire {
 class BSFixedString;
 
@@ -7549,7 +7549,7 @@ void init_FixedStrings_strWeaponFire()
 }
 }   // namespace ns_init_FixedStrings_strWeaponFire
 
-// @f4 0x1429b1f20
+// @f4 0x1429b1f20  shared/misc/GlobalFunc.cpp:1576
 namespace ns_init_FixedStrings_strWeaponLeft {
 class BSFixedString;
 
@@ -7565,7 +7565,7 @@ void init_FixedStrings_strWeaponLeft()
 }
 }   // namespace ns_init_FixedStrings_strWeaponLeft
 
-// @f4 0x1429b1f50
+// @f4 0x1429b1f50  shared/misc/GlobalFunc.cpp:1671
 namespace ns_init_FixedStrings_strWeaponLeftSwing {
 class BSFixedString;
 
@@ -7581,7 +7581,7 @@ void init_FixedStrings_strWeaponLeftSwing()
 }
 }   // namespace ns_init_FixedStrings_strWeaponLeftSwing
 
-// @f4 0x1429b1f80
+// @f4 0x1429b1f80  shared/misc/GlobalFunc.cpp:1721
 namespace ns_init_FixedStrings_strWeaponPower {
 class BSFixedString;
 
@@ -7597,7 +7597,7 @@ void init_FixedStrings_strWeaponPower()
 }
 }   // namespace ns_init_FixedStrings_strWeaponPower
 
-// @f4 0x1429b1fb0
+// @f4 0x1429b1fb0  shared/misc/GlobalFunc.cpp:1641
 namespace ns_init_FixedStrings_strWeaponSpeed {
 class BSFixedString;
 
@@ -7613,7 +7613,7 @@ void init_FixedStrings_strWeaponSpeed()
 }
 }   // namespace ns_init_FixedStrings_strWeaponSpeed
 
-// @f4 0x1429b1fe0
+// @f4 0x1429b1fe0  shared/misc/GlobalFunc.cpp:1670
 namespace ns_init_FixedStrings_strWeaponSwing {
 class BSFixedString;
 
@@ -7629,7 +7629,7 @@ void init_FixedStrings_strWeaponSwing()
 }
 }   // namespace ns_init_FixedStrings_strWeaponSwing
 
-// @f4 0x1429b2010
+// @f4 0x1429b2010  shared/misc/GlobalFunc.cpp:1760
 namespace ns_init_FixedStrings_strWorkshopPowerInputString {
 class BSFixedString;
 
@@ -7645,7 +7645,7 @@ void init_FixedStrings_strWorkshopPowerInputString()
 }
 }   // namespace ns_init_FixedStrings_strWorkshopPowerInputString
 
-// @f4 0x1429b2040
+// @f4 0x1429b2040  shared/misc/GlobalFunc.cpp:1761
 namespace ns_init_FixedStrings_strWorkshopPowerOutputString {
 class BSFixedString;
 
@@ -7661,7 +7661,7 @@ void init_FixedStrings_strWorkshopPowerOutputString()
 }
 }   // namespace ns_init_FixedStrings_strWorkshopPowerOutputString
 
-// @f4 0x1429b2070
+// @f4 0x1429b2070  shared/misc/GlobalFunc.cpp:1759
 namespace ns_init_FixedStrings_strWorkshopSnapPointString {
 class BSFixedString;
 
@@ -7677,7 +7677,7 @@ void init_FixedStrings_strWorkshopSnapPointString()
 }
 }   // namespace ns_init_FixedStrings_strWorkshopSnapPointString
 
-// @f4 0x1429b20a0
+// @f4 0x1429b20a0  shared/misc/GlobalFunc.cpp:1627
 namespace ns_init_FixedStrings_striIsPlayer {
 class BSFixedString;
 
@@ -7693,7 +7693,7 @@ void init_FixedStrings_striIsPlayer()
 }
 }   // namespace ns_init_FixedStrings_striIsPlayer
 
-// @f4 0x1429b20d0
+// @f4 0x1429b20d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GlobalFunc {
 extern "C" float fBS2HkScaleSC_GlobalFunc;
 extern "C" float vBS2HkScaleSC_GlobalFunc;
@@ -7710,7 +7710,7 @@ void init_bhkConvert_vBS2HkScaleSC_GlobalFunc()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GlobalFunc
 
-// @f4 0x1429b2100
+// @f4 0x1429b2100  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GlobalFunc {
 extern "C" float fHk2BSScaleSC_GlobalFunc;
 extern "C" float vHk2BSScaleSC_GlobalFunc;

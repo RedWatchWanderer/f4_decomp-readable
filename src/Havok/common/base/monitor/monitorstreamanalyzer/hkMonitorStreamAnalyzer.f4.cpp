@@ -7,7 +7,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
-// @f4 0x141a9e570
+// @f4 0x141a9e570  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2338
 namespace ns_hkMonitorStreamColorTable_addColor {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -42,7 +42,7 @@ void hkMonitorStreamColorTable::addColor(const char* name, unsigned int color)
 }
 }   // namespace ns_hkMonitorStreamColorTable_addColor
 
-// @f4 0x141a9f210
+// @f4 0x141a9f210  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1846
 namespace ns_hkMonitorStreamAnalyzer_writeStatistics {
 struct hkMonitorStreamFrameInfo;
 
@@ -83,7 +83,7 @@ void hkMonitorStreamAnalyzer::writeStatistics(hkOstream& outStream, int reportLe
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_writeStatistics
 
-// @f4 0x141a9f380
+// @f4 0x141a9f380  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1903
 // Havok 2014.1 hkMonitorStream.h
 class hkMonitorStream
 {
@@ -294,7 +294,7 @@ void hkMonitorStreamAnalyzer::writeRawStatistics(hkOstream& os)
 	}
 }
 
-// @f4 0x141a9f9f0
+// @f4 0x141a9f9f0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:3027
 namespace ns_hkMonitorStreamAnalyzer_drawThreadsToTga {
 
 struct hkMonitorStreamFrameInfo;
@@ -349,7 +349,7 @@ void hkMonitorStreamAnalyzer::drawThreadsToTga(const ThreadDrawInput& input, hkO
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_drawThreadsToTga
 
-// @f4 0x141a9fb50
+// @f4 0x141a9fb50  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:898
 namespace ns_hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame {
 // Havok 2014.1 hkMonitorStream.h
 class hkMonitorStream
@@ -673,7 +673,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_makeStatisticsTreeForSingleFrame
 
-// @f4 0x141aa0730
+// @f4 0x141aa0730  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1201
 namespace ns_hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame {
 // src: PC_PDB_2019 0x141aa0730
 
@@ -824,7 +824,7 @@ void hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame(Node* node
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame
 
-// @f4 0x141aa0940
+// @f4 0x141aa0940  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:44
 namespace ns_hkMonitorStreamAnalyzer_Node_ctor {
 class hkMemoryAllocator {
 public:
@@ -869,7 +869,7 @@ hkMonitorStreamAnalyzer::Node::Node(Node* parent, const char* name, NodeType typ
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_ctor
 
-// @f4 0x141aa0c80
+// @f4 0x141aa0c80  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:58
 namespace ns_hkMonitorStreamAnalyzer_Node_dtor {
 struct Node {
     char pad[0x60];
@@ -892,7 +892,7 @@ Node::~Node() {
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_dtor
 
-// @f4 0x141aa0ea0
+// @f4 0x141aa0ea0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:773
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1188,7 +1188,7 @@ void hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec(hkOstream& os, hkMonit
 }   // namespace ns_hkMonitorStreamAnalyzer_showCombinedThreadSummaryRec
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa11a0
+// @f4 0x141aa11a0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1142
 namespace ns_hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames {
 // Building the statistics tree over every captured frame of one thread: a root directory node gets one child tree
 // per frame, each built from that frame's slice of the monitor stream.
@@ -1285,7 +1285,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForMul
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_makeStatisticsTreeForMultipleFrames
 
-// @f4 0x141aa2690
+// @f4 0x141aa2690  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:3049
 namespace ns_hkMonitorStreamAnalyzer_reverseLookupNodeAtTgaSample {
 // src: PC_PDB_2019 0x141aa2690
 // static hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample(int x, int y, ...)
@@ -1385,7 +1385,7 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSa
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_reverseLookupNodeAtTgaSample
 
-// @f4 0x141aa2f10
+// @f4 0x141aa2f10  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:3108
 #pragma push_macro("HK_MAX_ELF_ID")
 namespace ns_hkMonitorStreamAnalyzer_gatherRawStreamTimerValues {
 // hkMonitorStream.h
@@ -1697,7 +1697,7 @@ void __cdecl hkMonitorStreamAnalyzer::gatherRawStreamTimerValues( const char* fr
 }   // namespace ns_hkMonitorStreamAnalyzer_gatherRawStreamTimerValues
 #pragma pop_macro("HK_MAX_ELF_ID")
 
-// @f4 0x141aa3580
+// @f4 0x141aa3580  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:459
 namespace ns_createNewNode {
 class hkMonitorStreamAnalyzer
 {
@@ -1755,7 +1755,7 @@ hkMonitorStreamAnalyzer::Node* createNewNode(hkMonitorStreamAnalyzer::Node* root
 }
 }   // namespace ns_createNewNode
 
-// @f4 0x141aa3c40
+// @f4 0x141aa3c40  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1830
 namespace ns_hkMakeSumRecursive {
 class hkMonitorStreamAnalyzer
 {
@@ -1808,7 +1808,7 @@ void hkMakeSumRecursive(Node* sum, const Node* tree)
 }
 }   // namespace ns_hkMakeSumRecursive
 
-// @f4 0x141aa3f20
+// @f4 0x141aa3f20  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1304
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkBuildSizePerName {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141aa3f20, hkBuildSizePerName in hkMonitorStreamAnalyzer.cpp); layout via Geiger-1 hklayout. Layout copy additions: Node() {} default ctor, Node placement new/delete, PrintByTypeInfo operator new (router debug() allocator, as the SDK class-allocator macro; __forceinline is the macro's own).
@@ -1952,7 +1952,7 @@ void hkBuildSizePerName(const hkMonitorStreamAnalyzer::Node* node, hkCachedHashM
 }   // namespace ns_hkBuildSizePerName
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa4e90
+// @f4 0x141aa4e90  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2575
 namespace ns_drawStatistics {
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Color/hkColor.h
 struct hkColor
@@ -2138,7 +2138,7 @@ void drawStatistics(const hkMonitorStreamFrameInfo& info, int frameIndex, const 
 }
 }   // namespace ns_drawStatistics
 
-// @f4 0x141aa56f0
+// @f4 0x141aa56f0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkMonitorStreamColorTable_ColorPair {
 
 class hkMonitorStreamColorTable
@@ -2177,7 +2177,7 @@ void hkArrayUtil::constructWithCopy<hkMonitorStreamColorTable::ColorPair>(
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkMonitorStreamColorTable_ColorPair
 
-// @f4 0x141aa6100
+// @f4 0x141aa6100  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkMonitorStreamAnalyzer_Node_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -2246,7 +2246,7 @@ hkLocalArray<hkMonitorStreamAnalyzer::Node*>::hkLocalArray(int capacity) : m_ini
 }
 }   // namespace ns_hkLocalArray_hkMonitorStreamAnalyzer_Node_ctor
 
-// @f4 0x141aa6920
+// @f4 0x141aa6920  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMonitorStreamAnalyzer_Node_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -2358,7 +2358,7 @@ hkMonitorStreamAnalyzerPrintByTypeInfo::~hkMonitorStreamAnalyzerPrintByTypeInfo(
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_dtor
 
-// @f4 0x141aa7840
+// @f4 0x141aa7840  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne {
 typedef unsigned short hkUint16;
 

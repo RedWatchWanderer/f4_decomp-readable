@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1417c2630
+// @f4 0x1417c2630  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:70
 namespace ns_finishLoadedObjecthknpCompositeShape {
 extern void* hknpCompositeShape_vftable;
 
@@ -30,7 +30,7 @@ void finishLoadedObjecthknpCompositeShape(CompositeShape* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthknpCompositeShape
 
-// @f4 0x1417c2670
+// @f4 0x1417c2670  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpCompositeShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -47,7 +47,7 @@ void cleanupLoadedObjecthknpCompositeShape(hknpCompositeShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompositeShape
 
-// @f4 0x1417c2680
+// @f4 0x1417c2680  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:80
 namespace ns_getVtablehknpCompositeShape {
 
 struct hknpShape {
@@ -78,7 +78,7 @@ const void* getVtablehknpCompositeShape()  // src: PC_PDB_2019 0x1417c2680
 }
 }   // namespace ns_getVtablehknpCompositeShape
 
-// @f4 0x142ae1d40
+// @f4 0x142ae1d40  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:60
 extern unsigned char hknpCompositeShape_Members[];
 extern unsigned char hknpShapeClass[];
 extern unsigned char hknpCompositeShapeClass[];
@@ -90,7 +90,7 @@ void init_hknpCompositeShapeClass()
     hkClass_ctor(hknpCompositeShapeClass, "hknpCompositeShape", hknpShapeClass, 96, 0, 0, 0, 0, hknpCompositeShape_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae1db0
+// @f4 0x142ae1db0  Havok/physics/physics/classes/reflections/hknpCompositeShapeReflection.cpp:102
 namespace ns_init_hknpCompositeShapeTypeInfo {
 typedef void (*Callback)();
 

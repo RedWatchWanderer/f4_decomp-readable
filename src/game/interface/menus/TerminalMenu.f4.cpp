@@ -30,7 +30,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "BSSoundHandle.h"
 
-// @f4 0x140bc6dd0
+// @f4 0x140bc6dd0  game/interface/menus/TerminalMenu.cpp:1326
 namespace ns_TerminalMenu_ctor {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -326,7 +326,7 @@ TerminalMenu::TerminalMenu(const UIMessage&)
 }
 }   // namespace ns_TerminalMenu_ctor
 
-// @f4 0x140bc7460
+// @f4 0x140bc7460  game/interface/menus/TerminalMenu.cpp:1404
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TerminalMenu_Call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1264,7 +1264,7 @@ bool TerminalMenu::HackingIsActive() const
 }   // namespace ns_TerminalMenu_Call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140bc87c0
+// @f4 0x140bc87c0  game/interface/menus/TerminalMenu.cpp:1825
 namespace ns_TerminalMenu_SetMode {
 class ExtraDataList;
 class TerminalMenu;

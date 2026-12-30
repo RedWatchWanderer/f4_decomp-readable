@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/IFormFactory.h"
 
-// @f4 0x14055aca0
+// @f4 0x14055aca0  shared/tesforms/character/BGSAction.cpp:23
 namespace ns_BGSAction_ctor {
 uint64_t BGSKeyword_ctor();
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
@@ -26,7 +26,7 @@ uint64_t BGSAction_ctor(uint64_t self)
 }
 }   // namespace ns_BGSAction_ctor
 
-// @f4 0x14055acf0
+// @f4 0x14055acf0  shared/tesforms/character/BGSAction.cpp:33
 extern void* BGSAction_vftable[];
 void BGSKeyword_ClearData(void* apThis);
 void BGSKeyword_dtor(void* apThis);
@@ -38,7 +38,7 @@ void BGSAction_dtor(void** apThis)
 	BGSKeyword_dtor(apThis);
 }
 
-// @f4 0x14055ad20
+// @f4 0x14055ad20  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAction_6_ctor {
 class BGSAction;
 
@@ -63,7 +63,7 @@ ConcreteFormFactory<BGSAction, 6>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_ctor
 
-// @f4 0x14055ad90
+// @f4 0x14055ad90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAction_6_dtor {
 class BGSAction;
 
@@ -148,7 +148,7 @@ BGSAction* BGSAction_scalar_deleting_dtor(BGSAction* apThis, unsigned int auiFla
 }
 }   // namespace ns_BGSAction_scalar_deleting_dtor
 
-// @f4 0x14055af40
+// @f4 0x14055af40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAction_6_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -214,7 +214,7 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<BGSAction, 6>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_Create
 
-// @f4 0x14055afc0
+// @f4 0x14055afc0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAction_6_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -230,7 +230,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSAction, kAACT>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_GetFormID
 
-// @f4 0x14055afd0
+// @f4 0x14055afd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAction_6_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -242,13 +242,13 @@ void* ConcreteFormFactory_BGSAction_6_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSAction_6_GetFormName
 
-// @f4 0x14055afe0
+// @f4 0x14055afe0  shared/formcomponents/TESForm.h:235
 int ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory(void* self)
 {
     return 0;
 }
 
-// @f4 0x14055aff0
+// @f4 0x14055aff0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -260,7 +260,7 @@ void* ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName(UnkObject* self) 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectName
 
-// @f4 0x14055b000
+// @f4 0x14055b000  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -281,7 +281,7 @@ OBJECT_TYPE GetObjectType(const BGSActionObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectType
 
-// @f4 0x1429d2a70
+// @f4 0x1429d2a70  shared/tesforms/character/BGSAction.cpp:15
 extern void* sActorActionFactory;
 extern void* ConcreteObjectFormFactory_BGSAction_6_76_0_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

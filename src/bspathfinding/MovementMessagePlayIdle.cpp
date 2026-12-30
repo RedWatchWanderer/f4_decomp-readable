@@ -13,7 +13,7 @@
 #include "shared/IMovementPlayIdleResult.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142537e30
+// @f4 0x142537e30  bspathfinding/MovementMessagePlayIdle.cpp:31
 namespace ns_MovementMessagePlayIdle_ctor {
 
 
@@ -41,7 +41,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_ctor(MovementMessagePlayIdle* a
 }
 }   // namespace ns_MovementMessagePlayIdle_ctor
 
-// @f4 0x142537e80
+// @f4 0x142537e80  bspathfinding/MovementMessagePlayIdle.cpp:46
 namespace ns_MovementMessagePlayIdle_ctor_uint {
 // src: symbol map (??0BSFixedString@@QEAA@AEBV0@@Z)
 class BSFixedString
@@ -108,7 +108,7 @@ MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t aIdleFormIDC, const BS
 }
 }   // namespace ns_MovementMessagePlayIdle_ctor_uint
 
-// @f4 0x142537f00
+// @f4 0x142537f00  bspathfinding/MovementMessagePlayIdle.cpp:52
 namespace ns_MovementMessagePlayIdle_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
@@ -138,7 +138,7 @@ extern "C" void MovementMessagePlayIdle_dtor(MovementMessagePlayIdle* self)
 }
 }   // namespace ns_MovementMessagePlayIdle_dtor
 
-// @f4 0x142537f70
+// @f4 0x142537f70  bspathfinding/MovementMessagePlayIdle.cpp:59
 extern int icrc_MovementMessagePlayIdle;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -151,7 +151,7 @@ int MovementMessagePlayIdle_GetType()
     return icrc_MovementMessagePlayIdle;
 }
 
-// @f4 0x142537fb0
+// @f4 0x142537fb0  bspathfinding/MovementMessagePlayIdle.cpp:67
 extern int icrc_MovementMessagePlayIdle;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -164,7 +164,7 @@ int MovementMessagePlayIdle_GetClassType()
     return icrc_MovementMessagePlayIdle;
 }
 
-// @f4 0x142538050
+// @f4 0x142538050  bspathfinding/MovementMessagePlayIdle.cpp:89
 namespace ns_MovementMessagePlayIdle_Read {
 // src: reasoned (a serialisation stream)
 class BSPathingStreamRead
@@ -219,7 +219,7 @@ void MovementMessagePlayIdle::Load(BSPathingStreamRead* arStream)
 }
 }   // namespace ns_MovementMessagePlayIdle_Read
 
-// @f4 0x1425380b0
+// @f4 0x1425380b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessagePlayIdle {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -288,7 +288,7 @@ AutoRegisterCreator<MovementMessagePlayIdle, BSTSmartPointerPathingFactoryManage
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePlayIdle
 
-// @f4 0x142538100
+// @f4 0x142538100  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessagePlayIdle {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -340,7 +340,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage >
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePlayIdle
 
-// @f4 0x142538150
+// @f4 0x142538150  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessagePlayIdle {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePlayIdle;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePlayIdle;
@@ -569,7 +569,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_scalar_deleting_dtor(MovementMe
 }
 }   // namespace ns_MovementMessagePlayIdle_scalar_deleting_dtor
 
-// @f4 0x142538450
+// @f4 0x142538450  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create {
 struct Result1;
 
@@ -620,7 +620,7 @@ Result1* BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create()
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create
 
-// @f4 0x1425384e0
+// @f4 0x1425384e0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -634,7 +634,7 @@ void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, Mo
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c6b0
+// @f4 0x142b3c6b0  bspathfinding/MovementMessagePlayIdle.cpp:25
 namespace ns_init_autoRegisterMovementMessagePlayIdle {
 // Registration record for one movement message type.
 struct MessageRegistration
@@ -671,7 +671,7 @@ void atexit_autoRegisterMovementMessagePlayIdle()
     autoRegisterMovementMessagePlayIdle = &IBSTCreator_MovementMessage_vftable;
 }
 
-// @f4 0x142537ff0
+// @f4 0x142537ff0  bspathfinding/MovementMessagePlayIdle.cpp:78
 extern "C" void MovementCorrection_Write(void* self, void* arg);
 
 struct Cls_142537ff0 {

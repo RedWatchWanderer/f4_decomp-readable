@@ -15,7 +15,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x142548490
+// @f4 0x142548490  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:23
 namespace ns_MovementHandlerAgentDirectionPassThrough_ctor {
 class MovementHandlerAgentDirectionPassThrough;
 // src: RTTI (vtable symbol ??_7MovementHandlerAgentDirectionPassThrough@@6B@ at 0x1430349d8)
@@ -36,7 +36,7 @@ void* MovementHandlerAgentDirectionPassThrough_ctor(MovementHandlerAgentDirectio
 }
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_ctor
 
-// @f4 0x1425484d0
+// @f4 0x1425484d0  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:30
 namespace ns_MovementHandlerAgentDirectionPassThrough_GetAgentType {
 extern int S4_MovementHandlerAgentDirectionPassThrough;
 extern unsigned char typeString_MovementHandlerAgentDirectionPassThrough[];
@@ -56,7 +56,7 @@ void* MovementHandlerAgentDirectionPassThrough_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_GetAgentType
 
-// @f4 0x142548530
+// @f4 0x142548530  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:38
 namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentType {
 extern int S4_MovementHandlerAgentDirectionPassThrough;
 extern unsigned char typeString_MovementHandlerAgentDirectionPassThrough[];
@@ -76,15 +76,15 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_QClassAgentType
 
-// @f4 0x142548590
+// @f4 0x142548590  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:47
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentDirectionPassThrough_GetAgentSaveType() { return 5; }
 
-// @f4 0x1425485a0
+// @f4 0x1425485a0  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:55
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentDirectionPassThrough_QClassAgentSaveType() { return 5; }
 
-// @f4 0x1425485b0
+// @f4 0x1425485b0  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:64
 namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateSmallDelta {
 
 
@@ -224,7 +224,7 @@ void MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(MovementHandlerA
 }
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateSmallDelta
 
-// @f4 0x142548710
+// @f4 0x142548710  bspathfinding/MovementHandlerAgentDirectionPassThrough.cpp:81
 namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateLargeDelta {
 class MovementHandlerAgentDirectionPassThrough;
 
@@ -233,7 +233,7 @@ void MovementHandlerAgentDirectionPassThrough_UpdateLargeDelta(MovementHandlerAg
 }
 }   // namespace ns_MovementHandlerAgentDirectionPassThrough_UpdateLargeDelta
 
-// @f4 0x142548720
+// @f4 0x142548720  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectionPassThrough {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -302,7 +302,7 @@ AutoRegisterCreator<MovementHandlerAgentDirectionPassThrough, BSTCreateFactoryMa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x142548770
+// @f4 0x142548770  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectionPassThrough {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -354,7 +354,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentDirectionPassThrough, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x1425487c0
+// @f4 0x1425487c0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentDirectionPassThrough {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentDirectionPassThrough;
@@ -527,7 +527,7 @@ void* MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor(void* apArg1
     return apArg1;
 }
 
-// @f4 0x142548a40
+// @f4 0x142548a40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentDirectionPassThrough {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -566,7 +566,7 @@ MovementHandlerAgentDirectionPassThrough* CreateMovementHandlerAgentDirectionPas
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x142548ab0
+// @f4 0x142548ab0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -580,7 +580,7 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough(void*, M
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3e540
+// @f4 0x142b3e540  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_1_MovementHandlerAgentDirectionPassThrough;
 extern float real_41700000;
@@ -592,7 +592,7 @@ void init_DEG_15_MovementHandlerAgentDirectionPassThrough()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x142b3e560
+// @f4 0x142b3e560  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_TO_RAD_MovementHandlerAgentDirectionPassThrough;
 extern float DEG_1_MovementHandlerAgentDirectionPassThrough;
@@ -603,7 +603,7 @@ void init_DEG_1_MovementHandlerAgentDirectionPassThrough()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x142b3e6a0
+// @f4 0x142b3e6a0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementHandlerAgentDirectionPassThrough;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough;
 
@@ -612,7 +612,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentDir
     fMaxAngleToConsiderForwardC_MovementHandlerAgentDirectionPassThrough = DEG_15_MovementHandlerAgentDirectionPassThrough;
 }
 
-// @f4 0x142b3e6c0
+// @f4 0x142b3e6c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_1_MovementHandlerAgentDirectionPassThrough;
 extern float fSmallAngleS_MovementHandlerAgentDirectionPassThrough;
@@ -623,7 +623,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectionPassThrou
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentDirectionPassThrough
 
-// @f4 0x142b3e6e0
+// @f4 0x142b3e6e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectionPassThrough {
 extern float DEG_1_MovementHandlerAgentDirectionPassThrough;
 extern float fSmallAngleSpeedS_MovementHandlerAgentDirectionPassThrough;

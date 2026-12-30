@@ -13,7 +13,7 @@
 #include "types/hkStructureLayout.h"
 #include "types/hkPlatformObjectWriter.h"
 
-// @f4 0x141934e00
+// @f4 0x141934e00  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:16
 namespace ns_hkPlatformObjectWriter_Cache_ctor {
 // src: PC_PDB_2019 0x141934e00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -65,7 +65,7 @@ hkPlatformObjectWriter::Cache::Cache()
 }
 }   // namespace ns_hkPlatformObjectWriter_Cache_ctor
 
-// @f4 0x141934f30
+// @f4 0x141934f30  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:28
 namespace ns_hkPlatformObjectWriter_Cache_get {
 // Havok 2014.1: hkObjectCopier.h
 class hkObjectCopier
@@ -134,7 +134,7 @@ hkClass* hkPlatformObjectWriter::Cache::get( const hkClass* klass, const hkStruc
 }
 }   // namespace ns_hkPlatformObjectWriter_Cache_get
 
-// @f4 0x141935140
+// @f4 0x141935140  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:66
 namespace ns_hkPlatformObjectWriter_dtor {
 struct hkPlatformObjectWriter;
 
@@ -182,7 +182,7 @@ void* hkPlatformObjectWriter_dtor(hkPlatformObjectWriter* apArg1)
 }
 }   // namespace ns_hkPlatformObjectWriter_dtor
 
-// @f4 0x141935400
+// @f4 0x141935400  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:114
 namespace ns_hkPlatformObjectWriter_writeRaw {
 // A one-word status value; zero means success.
 struct hkResult
@@ -210,7 +210,7 @@ hkResult* hkPlatformObjectWriter::writeRaw(hkResult* result, hkStreamWriter* wri
 }
 }   // namespace ns_hkPlatformObjectWriter_writeRaw
 
-// @f4 0x141935440
+// @f4 0x141935440  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.cpp:121
 // src: PC_PDB_2019 0x141935440
 
 
@@ -267,7 +267,7 @@ void* hkObjectWriter_dtor(hkObjectWriter* apArg1)
 }
 }   // namespace ns_hkObjectWriter_dtor
 
-// @f4 0x141935480
+// @f4 0x141935480  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:26
 namespace ns_hkPlatformObjectWriter_Cache_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -297,7 +297,7 @@ void hkPlatformObjectWriter_Cache_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkPlatformObjectWriter_Cache_operator_new
 
-// @f4 0x1419354b0
+// @f4 0x1419354b0  Havok/common/serialize/copier/hkObjectCopier.h:26
 namespace ns_hkObjectCopier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -327,7 +327,7 @@ void hkObjectCopier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkObjectCopier_operator_new
 
-// @f4 0x1419354e0
+// @f4 0x1419354e0  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -342,7 +342,7 @@ void hkPlatformObjectWriter_Cache_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141935530
+// @f4 0x141935530  Havok/common/serialize/serialize/hkObjectWriter.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -357,7 +357,7 @@ void hkObjectWriter_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141935580
+// @f4 0x141935580  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -452,7 +452,7 @@ void* hkPlatformObjectWriter_scalar_deleting_dtor(hkReferencedObject* self, unsi
 }
 }   // namespace ns_hkPlatformObjectWriter_scalar_deleting_dtor
 
-// @f4 0x1419356f0
+// @f4 0x1419356f0  Havok/common/base/container/pointermap/hkpointermap.h:191
 namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 

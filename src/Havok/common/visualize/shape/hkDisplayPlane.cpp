@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aaa700
+// @f4 0x141aaa700  Havok/common/visualize/shape/hkDisplayPlane.cpp:20
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -43,7 +43,7 @@ hkDisplayPlane::hkDisplayPlane(const hkVector4f& normal, const hkVector4f& perpT
 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aaa790
+// @f4 0x141aaa790  Havok/common/visualize/shape/hkDisplayPlane.cpp:64
 namespace ns_hkDisplayPlane_buildGeometry {
 struct Object;
 struct hkMemoryAllocator;
@@ -121,7 +121,7 @@ void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
 }
 }   // namespace ns_hkDisplayPlane_buildGeometry
 
-// @f4 0x141aaaa60
+// @f4 0x141aaaa60  Havok/common/visualize/shape/hkDisplayPlane.cpp:34
 struct UnkContainer {
     void* unk00;
     void* unk08;
@@ -142,7 +142,7 @@ struct UnkContainer {
 
 void** hkDisplayPlane_getNormal(UnkContainer* p) { return &p->field70; }
 
-// @f4 0x141aaaa70
+// @f4 0x141aaaa70  Havok/common/visualize/shape/hkDisplayPlane.cpp:39
 namespace ns_hkDisplayPlane_getCenter {
 struct hkDisplayPlane;
 
@@ -160,7 +160,7 @@ void* hkDisplayPlane::getCenter()
 }
 }   // namespace ns_hkDisplayPlane_getCenter
 
-// @f4 0x141aaaa80
+// @f4 0x141aaaa80  Havok/common/visualize/shape/hkDisplayPlane.cpp:44
 namespace ns_hkDisplayPlane_getPerpToNormal {
 struct hkDisplayPlane;
 
@@ -178,7 +178,7 @@ void* hkDisplayPlane::getPerpToNormal()
 }
 }   // namespace ns_hkDisplayPlane_getPerpToNormal
 
-// @f4 0x141aaaa90
+// @f4 0x141aaaa90  Havok/common/visualize/shape/hkDisplayPlane.cpp:49
 namespace ns_hkDisplayPlane_getExtents {
 struct hkDisplayPlane;
 
@@ -205,7 +205,7 @@ void hkDisplayPlane_dtor(void)
     return;
 }
 
-// @f4 0x141aaaab0
+// @f4 0x141aaaab0  Havok/common/visualize/shape/hkDisplayPlane.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

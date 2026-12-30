@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x142323600
+// @f4 0x142323600  Scaleform/render/Renderer2DImpl.cpp:44
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_Renderer2DImpl_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -392,7 +392,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1423240c0
+// @f4 0x1423240c0  Scaleform/render/Renderer2DImpl.cpp:58
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_Renderer2DImpl_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -633,7 +633,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1423242a0
+// @f4 0x1423242a0  Scaleform/render/Render_TreeCacheNode.h:503
 namespace ns_Scaleform_Render_TreeCacheRoot_dtor {
 struct Heap;
 struct HeapMethods { void* operations[12]; void (*free)(Heap*, void*); };
@@ -691,7 +691,7 @@ TreeCacheRoot::~TreeCacheRoot() {
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_dtor
 
-// @f4 0x142324bd0
+// @f4 0x142324bd0  Scaleform/render/Renderer2DImpl.cpp:239
 namespace ns_Scaleform_Render_Renderer2DImpl_EntryChanges {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);

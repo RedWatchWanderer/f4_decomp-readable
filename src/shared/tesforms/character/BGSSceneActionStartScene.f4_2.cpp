@@ -10,7 +10,7 @@
 #include "types/STARTSCENEACTIONDATA.h"
 #include "types/BGSScene.h"
 
-// @f4 0x1402c84f0
+// @f4 0x1402c84f0  shared/tesforms/character/BGSSceneActionStartScene.cpp:37
 namespace ns_BGSSceneActionStartScene_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);

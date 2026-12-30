@@ -6,7 +6,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141bca550
+// @f4 0x141bca550  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2474
 namespace ns_NiSkinPartition_LoadBinary {
 // src: PC_PDB_2019 0x141bca550
 
@@ -149,7 +149,7 @@ void NiSkinPartition::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiSkinPartition_LoadBinary
 
-// @f4 0x141bcab50
+// @f4 0x141bcab50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2471
 namespace ns_NiSkinPartition_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -218,7 +218,7 @@ NiObject* NiSkinPartition::CreateObject()
 }
 }   // namespace ns_NiSkinPartition_CreateObject
 
-// @f4 0x141bcad50
+// @f4 0x141bcad50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:816
 namespace ns_NiSkinPartition_Partition_LoadBinary {
 
 class NiStream {

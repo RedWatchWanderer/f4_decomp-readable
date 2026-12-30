@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416a2c50
+// @f4 0x1416a2c50  Havok/geometry/collide/algorithms/triangle/hkcdTriangleUtil.cpp:86
 namespace ns_hkcdTriangleUtil_calcBarycentricCoordinates {
 extern const hkQuadFloat32 hkMath_hkSse_floatTwo;
 extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[16];
@@ -91,7 +91,7 @@ void calcBarycentricCoordinates(const hkVector4f& vP, const hkVector4f& vA,
 }
 }   // namespace ns_hkcdTriangleUtil_calcBarycentricCoordinates
 
-// @f4 0x1416a2f20
+// @f4 0x1416a2f20  Havok/geometry/collide/algorithms/triangle/hkcdTriangleUtil.cpp:170
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTriangleUtil_calcBarycentricCoordinatesDeprecated {
 // src: Havok 2013.2.0 Geometry/Collide/Algorithms/Triangle/hkcdTriangleUtil.cpp:162 + PC_PDB_2019 0x1416a2f20
@@ -193,7 +193,7 @@ void hkcdTriangleUtil::calcBarycentricCoordinatesDeprecated(hkVector4Parameter p
 }   // namespace ns_hkcdTriangleUtil_calcBarycentricCoordinatesDeprecated
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416a3450
+// @f4 0x1416a3450  Havok/geometry/collide/algorithms/triangle/hkcdTriangleUtil.cpp:402
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTriangleUtil_checkForFlatConvexQuad {
 #define HK_DISABLE_MATH_CONSTRUCTORS

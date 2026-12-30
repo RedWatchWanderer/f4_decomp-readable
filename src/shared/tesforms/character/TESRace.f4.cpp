@@ -26,7 +26,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSKeywordForm.h"
 
-// @f4 0x140602d10
+// @f4 0x140602d10  shared/tesforms/character/TESRace.cpp:2799
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESRace_AddDefaultHeadPartSimple {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -344,7 +344,7 @@ bool TESRace::AddDefaultHeadPartSimple(SEX aeSex, BGSHeadPart* apPart)
 }   // namespace ns_TESRace_AddDefaultHeadPartSimple
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140604280
+// @f4 0x140604280  shared/tesforms/character/TESRace.cpp:3805
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_TESRace_CreateMorphSlider {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -655,7 +655,7 @@ BGSCharacterMorph::Slider& TESRace::CreateMorphSlider(unsigned int auiSpecifyID)
 }   // namespace ns_TESRace_CreateMorphSlider
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140604b60
+// @f4 0x140604b60  shared/tesforms/character/TESRace.cpp:4290
 namespace ns_TESRace_RemoveFacialBoneRegion {
 namespace BSContainer
 {
@@ -798,7 +798,7 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
 }
 }   // namespace ns_TESRace_RemoveFacialBoneRegion
 
-// @f4 0x140604f90
+// @f4 0x140604f90  shared/tesforms/character/TESRace.cpp:3854
 namespace ns_TESRace_ImportBodyMorphBoneModifiers {
 namespace Json {
 enum ValueType { nullValue };
@@ -1003,7 +1003,7 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
 }
 }   // namespace ns_TESRace_ImportBodyMorphBoneModifiers
 
-// @f4 0x1406054f0
+// @f4 0x1406054f0  shared/tesforms/character/TESRace.cpp:3920
 namespace ns_TESRace_ImportBodyMorphBoneBaseScales {
 enum SEX { Male, Female, SexCount };
 
@@ -1341,7 +1341,7 @@ bool TESRace::ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound)
 }
 }   // namespace ns_TESRace_ImportBodyMorphBoneBaseScales
 
-// @f4 0x140605ad0
+// @f4 0x140605ad0  shared/tesforms/character/TESRace.cpp:4010
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESRace_ReadFacialBoneRegions {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1641,7 +1641,7 @@ bool TESRace::ReadFacialBoneRegions(SEX aeSex) {
 }   // namespace ns_TESRace_ReadFacialBoneRegions
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140606ba0
+// @f4 0x140606ba0  shared/tesforms/character/TESRace.cpp:2371
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESRace_CalculateMeleeAttackTime {
@@ -1798,7 +1798,7 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140609120
+// @f4 0x140609120  bscore/BSTObjectArena.h:195
 // Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
 
 
@@ -1822,7 +1822,7 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char(FixedStrin
     return a_owner->strings.size - 1;
 }
 
-// @f4 0x14060c2a0
+// @f4 0x14060c2a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESRace_17_50_5_ctor {
 // The constructor of ConcreteObjectFormFactory<TESRace, 17, 50, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 17 (0x11); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -1898,28 +1898,28 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESRace_17_50_
 template void ConcreteFormFactory<TESRace, 17>::ConcreteObjectFormFactory_TESRace_17_50_5_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESRace_17_50_5_dtor
 
-// @f4 0x1429d7c80
+// @f4 0x1429d7c80  shared/tesforms/character/TESRace.cpp:142
 namespace ns_init_fDefaultActionPoints {
 // src: PC_PDB_2019 0x1429d7c80: fDefaultActionPoints. One definition, two functions: its dynamic initializer 0x1429d7c80 and its atexit
 // destructor 0x142b6f5b0.
 SettingT<GameSettingCollection> fDefaultActionPoints("fDefaultActionPoints", 50.0f);
 }   // namespace ns_init_fDefaultActionPoints
 
-// @f4 0x1429d7cf0
+// @f4 0x1429d7cf0  shared/tesforms/character/TESRace.cpp:141
 namespace ns_init_fDefaultHealth {
 // src: PC_PDB_2019 0x1429d7cf0: fDefaultHealth. One definition, two functions: its dynamic initializer 0x1429d7cf0 and its atexit
 // destructor 0x142b6f5f0.
 SettingT<GameSettingCollection> fDefaultHealth("fDefaultHealth", 50.0f);
 }   // namespace ns_init_fDefaultHealth
 
-// @f4 0x1429d7d60
+// @f4 0x1429d7d60  shared/tesforms/character/TESRace.cpp:144
 namespace ns_init_fDefaultMass {
 // src: PC_PDB_2019 0x1429d7d60: fDefaultMass. One definition, two functions: its dynamic initializer 0x1429d7d60 and its atexit
 // destructor 0x142b6f630.
 SettingT<GameSettingCollection> fDefaultMass("fDefaultMass", 1.0f);
 }   // namespace ns_init_fDefaultMass
 
-// @f4 0x1429d7dd0
+// @f4 0x1429d7dd0  shared/tesforms/character/TESRace.cpp:143
 namespace ns_init_fDefaultStamina {
 // src: PC_PDB_2019 0x1429d7dd0: fDefaultStamina. One definition, two functions: its dynamic initializer 0x1429d7dd0 and its atexit
 // destructor 0x142b6f670.

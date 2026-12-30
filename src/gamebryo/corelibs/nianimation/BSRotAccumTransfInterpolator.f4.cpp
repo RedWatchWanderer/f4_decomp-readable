@@ -10,7 +10,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c49400
+// @f4 0x141c49400  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:120
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 // MemoryManager::UpdateInitState (protected static in the game)

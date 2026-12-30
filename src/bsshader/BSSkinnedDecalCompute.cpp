@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 
-// @f4 0x1428604b0
+// @f4 0x1428604b0  bsshader/BSSkinnedDecalCompute.cpp:54
 namespace ns_BSSkinnedDecalCompute_InitSDM {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -37,7 +37,7 @@ void BSSkinnedDecalCompute_InitSDM(unsigned __int64 apStream)
 }
 }   // namespace ns_BSSkinnedDecalCompute_InitSDM
 
-// @f4 0x142860520
+// @f4 0x142860520  bsshader/BSSkinnedDecalCompute.cpp:40
 extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -46,7 +46,7 @@ void BSSkinnedDecalCompute_ReloadShaders()
     BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
 }
 
-// @f4 0x142860540
+// @f4 0x142860540  bsshader/BSSkinnedDecalCompute.cpp:68
 extern void* BSSkinnedDecalCompute_pSkinnedDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
@@ -55,7 +55,7 @@ void BSSkinnedDecalCompute_KillSDM()
     BSComputeShader_FreeComputeShaders(BSSkinnedDecalCompute_pSkinnedDecalCS);
 }
 
-// @f4 0x142860560
+// @f4 0x142860560  bsshader/BSSkinnedDecalCompute.cpp:22
 // Does nothing (an empty override or callback).
 void BSSkinnedDecalCompute_CompileShaders()
 {

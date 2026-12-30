@@ -34,7 +34,7 @@
 #include "types/ActionInput.h"
 #include "types/TESActionData.h"
 
-// @f4 0x140ff9560
+// @f4 0x140ff9560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -47,7 +47,7 @@ bool CombatAnimation_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatAnimation_lambda_3917b636_operator_call
 
-// @f4 0x140ff95b0
+// @f4 0x140ff95b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAnimation_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -74,7 +74,7 @@ bool CombatAnimation_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_CombatAnimation_lambda_4b841932_operator_call
 
-// @f4 0x140ff98b0
+// @f4 0x140ff98b0  game/ai/combat/CombatAnimation.cpp:125
 namespace ns_CombatAnimation_Check {
 class CombatAnimation;
 
@@ -101,7 +101,7 @@ void CombatAnimation::Check()
 }
 }   // namespace ns_CombatAnimation_Check
 
-// @f4 0x140ff98d0
+// @f4 0x140ff98d0  game/ai/combat/CombatAnimation.cpp:133
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -119,7 +119,7 @@ void CombatAnimation_Execute(__int64 self)
     return;
 }
 
-// @f4 0x140ff98e0
+// @f4 0x140ff98e0  game/ai/combat/CombatAnimation.cpp:141
 namespace ns_CombatAnimation_ExecuteTween_NiPoint3 {
 class CombatAnimation;
 class TESObjectREFR;
@@ -381,7 +381,7 @@ unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 }
 }   // namespace ns_CombatAnimation_ExecuteTween_NiPoint3
 
-// @f4 0x140ff9b20
+// @f4 0x140ff9b20  game/ai/combat/CombatAnimation.cpp:184
 namespace ns_CombatAnimation_CanExecute {
 struct CombatAnimation;
 
@@ -403,7 +403,7 @@ void CombatAnimation::CanExecute()
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
-// @f4 0x140ff9b40
+// @f4 0x140ff9b40  game/ai/combat/CombatAnimation.cpp:211
 namespace ns_CombatAnimation_GetEventData {
 struct CombatAnimation
 {
@@ -425,7 +425,7 @@ bool CombatAnimation::CombatAnimation_GetEventData(void* arEvent, void* arfTime)
 }
 }   // namespace ns_CombatAnimation_GetEventData
 
-// @f4 0x140ff9ba0
+// @f4 0x140ff9ba0  game/ai/combat/CombatAnimation.cpp:230
 namespace ns_CombatAnimation_GetEventData_NiPoint3 {
 // src: PC_PDB_2019 0x140ff9ba0
 // CombatAnimation::GetEventData (Game/AI/Combat/CombatAnimation.cpp): time of an animation event in the clip data and
@@ -505,7 +505,7 @@ bool CombatAnimation::GetEventData(const BSFixedString& arEvent, float& arfTime,
 }
 }   // namespace ns_CombatAnimation_GetEventData_NiPoint3
 
-// @f4 0x140ff9c50
+// @f4 0x140ff9c50  game/ai/combat/CombatAnimation.cpp:246
 namespace ns_CombatAnimation_GetTranslation {
 
 struct Owner;
@@ -542,7 +542,7 @@ bool CombatAnimation::GetTranslation(Vector3* arTranslation)
 }
 }   // namespace ns_CombatAnimation_GetTranslation
 
-// @f4 0x140ff9cd0
+// @f4 0x140ff9cd0  game/ai/combat/CombatAnimation.cpp:263
 namespace ns_CombatAnimation_GetTranslationForDistance {
 namespace AnimationSystemUtils
 {
@@ -605,7 +605,7 @@ bool CombatAnimation::GetTranslationForDistance(float afDistance, float& arfTime
 }
 }   // namespace ns_CombatAnimation_GetTranslationForDistance
 
-// @f4 0x140ff9d80
+// @f4 0x140ff9d80  game/ai/combat/CombatAnimation.cpp:281
 namespace ns_CombatAnimation_GetLocationForDistance {
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -744,7 +744,7 @@ bool CombatAnimation::GetLocationForDistance(float afDistance, float& arfTime, N
 }
 }   // namespace ns_CombatAnimation_GetLocationForDistance
 
-// @f4 0x140ff9ed0
+// @f4 0x140ff9ed0  game/ai/combat/CombatAnimation.cpp:298
 namespace ns_CombatAnimation_GetEventTime {
 struct CombatAnimation;
 
@@ -771,7 +771,7 @@ float CombatAnimation::GetEventTime(const BSFixedString& arEvent)
 }
 }   // namespace ns_CombatAnimation_GetEventTime
 
-// @f4 0x140ff9f20
+// @f4 0x140ff9f20  game/ai/combat/CombatAnimation.cpp:307
 namespace ns_CombatAnimation_GetLength {
 // The object that owns the queried sub-object.
 struct CombatAnimation
@@ -792,7 +792,7 @@ extern "C" float CombatAnimation_GetLength(CombatAnimation* self)
 }
 }   // namespace ns_CombatAnimation_GetLength
 
-// @f4 0x140ffa070
+// @f4 0x140ffa070  game/ai/combat/CombatAnimation.cpp:355
 void CombatAnimation_FindAnimation_lambda_0dd91ace(__int64, __int64);
 
 void CombatAnimation_FindAnimation(__int64 self)
@@ -806,7 +806,7 @@ void CombatAnimation_FindAnimation(__int64 self)
     return;
 }
 
-// @f4 0x140ffa080
+// @f4 0x140ffa080  game/ai/combat/CombatAnimation.cpp:366
 namespace ns_CombatAnimation_FindAnimation_float {
 struct SearchState;
 
@@ -827,7 +827,7 @@ bool CombatAnimation_FindAnimation_float(SearchState* search, float afMinDistanc
 }
 }   // namespace ns_CombatAnimation_FindAnimation_float
 
-// @f4 0x140ffa0d0
+// @f4 0x140ffa0d0  game/ai/combat/CombatAnimation.cpp:403
 namespace ns_CombatAnimation_Execute_Actor_ANIM {
 
 struct ClipData {
@@ -936,7 +936,7 @@ bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionD
 }
 }   // namespace ns_CombatAnimation_Execute_Actor_ANIM
 
-// @f4 0x140ffa210
+// @f4 0x140ffa210  game/ai/combat/CombatAnimation.cpp:415
 namespace ns_CombatAnimation_Execute_TESObjectREFR {
 // src: PC_PDB_2019 0x140ffa210
 // CombatAnimation::Execute (Game/AI/Combat/CombatAnimation.cpp): builds a combat animation for the actor and runs its
@@ -1130,7 +1130,7 @@ bool CombatAnimation::Execute(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAn
 }
 }   // namespace ns_CombatAnimation_Execute_TESObjectREFR
 
-// @f4 0x140ffa940
+// @f4 0x140ffa940  game/ai/combat/CombatAnimation.cpp:480
 namespace ns_CombatMovementAnimation_FindAnimation {
 class NiPoint3 {
 public:
@@ -1221,7 +1221,7 @@ bool CombatMovementAnimation::FindAnimation(float afMinDistance, float afMaxDist
 }
 }   // namespace ns_CombatMovementAnimation_FindAnimation
 
-// @f4 0x140ffaa50
+// @f4 0x140ffaa50  game/ai/combat/CombatAnimation.cpp:489
 struct CombatMovementAnimation;
 
 struct CombatMovementAnimation
@@ -1238,7 +1238,7 @@ void CombatMovementAnimation::Execute()
 	CombatAnimation_ExecuteTween_float(this, fMovementDirection);
 }
 
-// @f4 0x140ffaa70
+// @f4 0x140ffaa70  game/ai/combat/CombatAnimation.cpp:356
 namespace ns_CombatAnimation_lambda_0dd91ace_operator_call {
 extern void CombatAnimation_LoadClipData(void* value);
 
@@ -1248,7 +1248,7 @@ void CombatAnimation_lambda_0dd91ace_operator_call(void*, void* arAnim)
 }
 }   // namespace ns_CombatAnimation_lambda_0dd91ace_operator_call
 
-// @f4 0x140ffaa80
+// @f4 0x140ffaa80  game/ai/combat/CombatAnimation.cpp:356
 void CombatAnimation_LoadClipData();
 
 void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
@@ -1257,7 +1257,7 @@ void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
     return;
 }
 
-// @f4 0x140ffaa90
+// @f4 0x140ffaa90  game/ai/combat/CombatAnimation.cpp:356
 namespace ns_CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation {
 // CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation: returns the address of CombatAnimation_lambda_0dd91ace_helper_func_cdecl.
 // src: reasoned â€” RIP-relative lea of a known function (L43).
@@ -1265,7 +1265,7 @@ extern "C" void CombatAnimation_lambda_0dd91ace_helper_func_cdecl();
 void* CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation(void* self) { return (void*)&CombatAnimation_lambda_0dd91ace_helper_func_cdecl; }
 }   // namespace ns_CombatAnimation_lambda_0dd91ace_operator_cast_bool_cdecl_CombatAnimation
 
-// @f4 0x140ffaaa0
+// @f4 0x140ffaaa0  game/ai/combat/CombatAnimation.cpp:367
 struct Object;
 
 struct Object
@@ -1285,7 +1285,7 @@ Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 au
 	return apThis;
 }
 
-// @f4 0x140ffaac0
+// @f4 0x140ffaac0  game/ai/combat/CombatAnimation.cpp:367
 extern "C" void CombatAnimation_CheckAnimation(void* self, float a, float b, float c, float d);
 
 extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* out)
@@ -1302,7 +1302,7 @@ extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* 
     CombatAnimation_CheckAnimation(out, v0, v1, v2, v3);
 }
 
-// @f4 0x140ffab10
+// @f4 0x140ffab10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAnimation_lambda_628fd897_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1315,7 +1315,7 @@ bool CombatAnimation_lambda_628fd897_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatAnimation_lambda_628fd897_operator_call
 
-// @f4 0x140ffab90
+// @f4 0x140ffab90  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1326,7 +1326,7 @@ bool CombatAnimation_lambda_f7961602_operator_call(unsigned int* apValue, void**
 	return false;
 }
 
-// @f4 0x140ffac20
+// @f4 0x140ffac20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAnimation_lambda_57eace99_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1339,7 +1339,7 @@ bool CombatAnimation_lambda_57eace99_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatAnimation_lambda_57eace99_operator_call
 
-// @f4 0x140ffac40
+// @f4 0x140ffac40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1349,7 +1349,7 @@ bool CombatAnimation_lambda_57eace99_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x140ffac90
+// @f4 0x140ffac90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAnimation_lambda_316b6163_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1376,7 +1376,7 @@ bool CombatAnimation_lambda_316b6163_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_CombatAnimation_lambda_316b6163_operator_call
 
-// @f4 0x140fface0
+// @f4 0x140fface0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAnimation_lambda_316b6163_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1396,7 +1396,7 @@ bool CombatAnimation_lambda_316b6163_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_CombatAnimation_lambda_316b6163_helper_func_cdecl
 
-// @f4 0x140ffad40
+// @f4 0x140ffad40  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_AnimationSystemUtils {
 void AnimationSystemUtils_UtilsClipData_ctor(void* entry, void* context);
 
@@ -1423,7 +1423,7 @@ void BSTArray_ConstructItems_AnimationSystemUtils(Owner* owner, uint32_t aiStart
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationSystemUtils
 
-// @f4 0x140ffaee0
+// @f4 0x140ffaee0  game/ai/combat/CombatAnimation.cpp:375
 namespace ns_CombatAnimation_FindAnimation_lambda_a537aee3 {
 void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 void BSTArrayBase_dtor(BSTArrayBase* self) throw();
@@ -1578,7 +1578,7 @@ bool CombatAnimation::CombatAnimation_FindAnimation_lambda_a537aee3(const Finder
 }
 }   // namespace ns_CombatAnimation_FindAnimation_lambda_a537aee3
 
-// @f4 0x140ffb070
+// @f4 0x140ffb070  bscore/bstarrayalg.inl:471
 namespace ns_Shuffle_TESIdleForm_BSScrapArrayAllocator {
 class TESIdleForm;
 
@@ -1632,7 +1632,7 @@ template void Shuffle<const TESIdleForm*, BSScrapArrayAllocator>(
     BSTArray<const TESIdleForm*, BSScrapArrayAllocator>& arArray);
 }   // namespace ns_Shuffle_TESIdleForm_BSScrapArrayAllocator
 
-// @f4 0x140ffb0d0
+// @f4 0x140ffb0d0  bscore/BSScrapArray.inl:23
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_TESIdleForm_ctor_CombatAnimation(InitializedOwner* self)
@@ -1644,7 +1644,7 @@ InitializedOwner* BSScrapArray_TESIdleForm_ctor_CombatAnimation(InitializedOwner
     return self;
 }
 
-// @f4 0x140ffb100
+// @f4 0x140ffb100  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -1667,7 +1667,7 @@ PointerListB* BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation(Po
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation
 
-// @f4 0x140ffb130
+// @f4 0x140ffb130  bscore/BSTArray.inl:584
 namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -1703,7 +1703,7 @@ uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(A
 }
 }   // namespace ns_BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add
 
-// @f4 0x140ffb1c0
+// @f4 0x140ffb1c0  game/ai/combat/CombatAnimation.h:103
 void BSFixedString_operator_assign(BSSpinLock* lock);
 void AnimationSystemUtils_UtilsClipData_dtor(void* element);
 
@@ -1751,7 +1751,7 @@ void CombatAnimation::SetEvent()
 	}
 }
 
-// @f4 0x142ab7650
+// @f4 0x142ab7650  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation();
@@ -1771,7 +1771,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAnimation
 
-// @f4 0x142ab7680
+// @f4 0x142ab7680  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1780,7 +1780,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab7690
+// @f4 0x142ab7690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation();
@@ -1791,7 +1791,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimati
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation
 
-// @f4 0x142ab76a0
+// @f4 0x142ab76a0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation();
 
@@ -1800,7 +1800,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimatio
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation);
 }
 
-// @f4 0x142ab76b0
+// @f4 0x142ab76b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation();
@@ -1811,7 +1811,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation
 
-// @f4 0x142ab76c0
+// @f4 0x142ab76c0  bscore/bscoremath.h:47
 extern float DEG_1_CombatAnimation;
 extern float DEG_15_CombatAnimation;
 
@@ -1821,7 +1821,7 @@ void init_DEG_15_CombatAnimation()
     DEG_15_CombatAnimation = DEG_1_CombatAnimation * 15.0f;
 }
 
-// @f4 0x142ab76e0
+// @f4 0x142ab76e0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatAnimation {
 extern float DEG_1_CombatAnimation;
 extern float DEG_180_CombatAnimation;
@@ -1833,7 +1833,7 @@ void init_DEG_180_CombatAnimation()
 }
 }   // namespace ns_init_DEG_180_CombatAnimation
 
-// @f4 0x142ab7700
+// @f4 0x142ab7700  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CombatAnimation;
 extern float DEG_1_CombatAnimation;
 
@@ -1842,7 +1842,7 @@ void init_DEG_1_CombatAnimation()
     DEG_1_CombatAnimation = DEG_TO_RAD_CombatAnimation;
 }
 
-// @f4 0x142ab7720
+// @f4 0x142ab7720  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatAnimation {
 extern float DEG_1_CombatAnimation;
 extern float DEG_360_CombatAnimation;
@@ -1854,7 +1854,7 @@ void init_DEG_360_CombatAnimation()
 }
 }   // namespace ns_init_DEG_360_CombatAnimation
 
-// @f4 0x142ab7740
+// @f4 0x142ab7740  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatAnimation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1863,7 +1863,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAnimation()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAnimation, 0);
 }
 
-// @f4 0x142ab7750
+// @f4 0x142ab7750  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAnimation {
 extern float fHk2BSScaleSC_CombatAnimation;
 extern float fBS2HkScaleSC_CombatAnimation;
@@ -1875,7 +1875,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatAnimation()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAnimation
 
-// @f4 0x142ab7770
+// @f4 0x142ab7770  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatAnimation;
 extern float fMaxAngleToConsiderForwardC_CombatAnimation;
 
@@ -1884,7 +1884,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAnimation()
     fMaxAngleToConsiderForwardC_CombatAnimation = DEG_15_CombatAnimation;
 }
 
-// @f4 0x142ab7790
+// @f4 0x142ab7790  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatAnimation {
 extern float DEG_1_CombatAnimation;
 extern float fSmallAngleS_CombatAnimation;
@@ -1895,7 +1895,7 @@ void init_Movement_Constants_fSmallAngleS_CombatAnimation()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAnimation
 
-// @f4 0x142ab77b0
+// @f4 0x142ab77b0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatAnimation;
 extern float fSmallAngleSpeedS_CombatAnimation;
 
@@ -1904,7 +1904,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAnimation()
     fSmallAngleSpeedS_CombatAnimation = DEG_1_CombatAnimation;
 }
 
-// @f4 0x142ab77d0
+// @f4 0x142ab77d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAnimation {
 extern float fBS2HkScaleSC_CombatAnimation;
 extern float vBS2HkScaleSC_CombatAnimation;
@@ -1919,7 +1919,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAnimation()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAnimation
 
-// @f4 0x142ab7800
+// @f4 0x142ab7800  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatAnimation;
 extern float vHk2BSScaleSC_CombatAnimation;
 extern float vHk2BSScaleSC_m128_f32_1_CombatAnimation;

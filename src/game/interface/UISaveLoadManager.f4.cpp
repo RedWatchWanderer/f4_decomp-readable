@@ -11,7 +11,7 @@
 #include "types/BGSSaveLoadFileEntry.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1412bc300
+// @f4 0x1412bc300  game/interface/UISaveLoadManager.cpp:248
 namespace ns_UISaveLoadManager_StartSaveLoadListLoading {
 namespace Scaleform {
     typedef size_t UPInt;
@@ -146,7 +146,7 @@ void UISaveLoadManager::StartSaveLoadListLoading(Scaleform::GFx::Movie* apMovie,
 }
 }   // namespace ns_UISaveLoadManager_StartSaveLoadListLoading
 
-// @f4 0x1412bc4d0
+// @f4 0x1412bc4d0  game/interface/UISaveLoadManager.cpp:292
 namespace ns_UISaveLoadManager_UpdateSaveLoadListLoading {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -317,7 +317,7 @@ void UISaveLoadManager::UpdateSaveLoadListLoading(Scaleform::GFx::Movie&, Scalef
 }
 }   // namespace ns_UISaveLoadManager_UpdateSaveLoadListLoading
 
-// @f4 0x1412bccb0
+// @f4 0x1412bccb0  game/interface/UISaveLoadManager.cpp:470
 namespace ns_UISaveLoadManager_PrepSaveGameScreenshot {
 // src: PC_PDB_2019 0x1412bccb0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
@@ -566,7 +566,7 @@ bool UISaveLoadManager::PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::
 }
 }   // namespace ns_UISaveLoadManager_PrepSaveGameScreenshot
 
-// @f4 0x1412bd280
+// @f4 0x1412bd280  game/interface/UISaveLoadManager.cpp:93
 namespace ns_SetPlayTime {
 namespace Scaleform {
 namespace GFx {
@@ -678,7 +678,7 @@ void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntr
 }
 }   // namespace ns_SetPlayTime
 
-// @f4 0x1412bd5a0
+// @f4 0x1412bd5a0  game/interface/UISaveLoadManager.cpp:590
 namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call {
 namespace Scaleform
 {
@@ -786,7 +786,7 @@ int SaveLoadLambda::UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID 
 }
 }   // namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call
 
-// @f4 0x142ad1420
+// @f4 0x142ad1420  game/interface/UISaveLoadManager.cpp:43
 namespace ns_init_uUISaveBatchLoadInterval {
 // src: PC_PDB_2019 0x142ad1420: uUISaveBatchLoadInterval. One definition, two functions: its dynamic initializer 0x142ad1420 and its atexit
 // destructor 0x142bf68f0.

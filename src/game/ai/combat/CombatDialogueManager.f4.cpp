@@ -21,7 +21,7 @@
 #include "types/DialogueResponse.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x141022f20
+// @f4 0x141022f20  game/ai/combat/CombatDialogueManager.cpp:192
 namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo {
 class Actor;
 class CombatBlackboard;
@@ -318,7 +318,7 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
 }
 }   // namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo
 
-// @f4 0x1410235c0
+// @f4 0x1410235c0  game/ai/combat/CombatDialogueManager.cpp:305
 namespace ns_CombatDialogueManager_StartPlayerDialogue {
 class DialogueItem;
 class PlayerCharacter;
@@ -513,14 +513,14 @@ bool CombatDialogueManager::StartPlayerDialogue(
 }
 }   // namespace ns_CombatDialogueManager_StartPlayerDialogue
 
-// @f4 0x142ab8b40
+// @f4 0x142ab8b40  game/ai/combat/CombatDialogueManager.cpp:63
 namespace ns_init_bDebugCombatDialogue {
 // src: PC_PDB_2019 0x142ab8b40: bDebugCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8b40 and its atexit
 // destructor 0x142bea3d0.
 SettingT<INISettingCollection> bDebugCombatDialogue("bDebugCombatDialogue:Combat", false);
 }   // namespace ns_init_bDebugCombatDialogue
 
-// @f4 0x142ab8ba0
+// @f4 0x142ab8ba0  game/ai/combat/CombatDialogueManager.cpp:62
 namespace ns_init_bDisableCombatDialogue {
 // src: PC_PDB_2019 0x142ab8ba0: bDisableCombatDialogue. One definition, two functions: its dynamic initializer 0x142ab8ba0 and its atexit
 // destructor 0x142bea410.

@@ -26,7 +26,7 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141babc40
+// @f4 0x141babc40  gamebryo/corelibs/nimain/NiCamera.cpp:863
 namespace ns_NiCamera_CopyMembers {
 // NiCamera::CopyMembers  // src: PDB 1.10.155
 
@@ -76,7 +76,7 @@ void NiCamera::CopyMembers(NiCamera* pkDest, NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiCamera_CopyMembers
 
-// @f4 0x141babd50
+// @f4 0x141babd50  gamebryo/corelibs/nimain/NiCamera.cpp:883
 namespace ns_NiCamera_LoadBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
@@ -200,7 +200,7 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_NiCamera_LoadBinary
 
-// @f4 0x141babf50
+// @f4 0x141babf50  gamebryo/corelibs/nimain/NiCamera.cpp:920
 namespace ns_NiCamera_LinkObject {
 class NiCamera;
 struct NiRefObject;
@@ -272,7 +272,7 @@ void NiCamera_LinkObject(NiCamera* apArg1, void* kStream)
 }
 }   // namespace ns_NiCamera_LinkObject
 
-// @f4 0x141bac020
+// @f4 0x141bac020  gamebryo/corelibs/nimain/NiCamera.cpp:956
 void NiAVObject_RegisterStreamables();
 
 void NiCamera_RegisterStreamables(void)
@@ -281,7 +281,7 @@ void NiCamera_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bac030
+// @f4 0x141bac030  gamebryo/corelibs/nimain/NiCamera.cpp:961
 namespace ns_NiCamera_SaveBinary {
 struct NiBinaryStream {
     struct Methods {
@@ -347,7 +347,7 @@ void NiCamera::SaveBinary(NiStream& stream) {
 }
 }   // namespace ns_NiCamera_SaveBinary
 
-// @f4 0x141bac3f0
+// @f4 0x141bac3f0  gamebryo/corelibs/nimain/NiCamera.cpp:25
 namespace ns_NiCamera_ctor {
 // src: PC_PDB_2019 0x141bac3f0
 
@@ -457,7 +457,7 @@ NiCamera::NiCamera()
 }
 }   // namespace ns_NiCamera_ctor
 
-// @f4 0x141bac500
+// @f4 0x141bac500  gamebryo/corelibs/nimain/NiCamera.cpp:51
 namespace ns_NiCamera_dtor {
 extern const char NiCamera_vftable[];
 void NiAVObject_dtor(DispatchObject* self);
@@ -469,7 +469,7 @@ void NiCamera_dtor(DispatchObject* self)
 }
 }   // namespace ns_NiCamera_dtor
 
-// @f4 0x141bac520
+// @f4 0x141bac520  gamebryo/corelibs/nimain/NiCamera.cpp:55
 uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 {
     const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
@@ -499,7 +499,7 @@ uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
     return static_cast<uint32_t>(value1081);
 }
 
-// @f4 0x141bac5a0
+// @f4 0x141bac5a0  gamebryo/corelibs/nimain/NiCamera.cpp:75
 namespace ns_NiCamera_AdjustAspectRatio {
 struct NiCamera;
 
@@ -528,7 +528,7 @@ void NiCamera::AdjustAspectRatio(float fTargetAspectRatio, bool bAdjustVerticalD
 }
 }   // namespace ns_NiCamera_AdjustAspectRatio
 
-// @f4 0x141bac650
+// @f4 0x141bac650  gamebryo/corelibs/nimain/NiCamera.cpp:115
 namespace ns_NiCamera_FitNearAndFarToBound {
 
 class NiMatrix3 {
@@ -688,7 +688,7 @@ bool NiCamera::FitNearAndFarToBound(const NiBound& kBound)
 }
 }   // namespace ns_NiCamera_FitNearAndFarToBound
 
-// @f4 0x141bacba0
+// @f4 0x141bacba0  gamebryo/corelibs/nimain/NiCamera.cpp:186
 
 // src: PC_PDB_2019 0x141bacba0
 bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3 & kDir, float afWindowWidth, float afWindowHeight) const
@@ -709,7 +709,7 @@ bool NiCamera::WindowPointToRay(long lWx, long lWy, NiPoint3 & kOrigin, NiPoint3
     return false;
 }
 
-// @f4 0x141bacca0
+// @f4 0x141bacca0  gamebryo/corelibs/nimain/NiCamera.cpp:230
 namespace ns_NiCamera_ViewPointToRay {
 // src: PC_PDB_2019 0x141bacca0
 
@@ -832,7 +832,7 @@ void NiCamera::ViewPointToRay(float fVx, float fVy, NiPoint3& kOrigin, NiPoint3&
 }
 }   // namespace ns_NiCamera_ViewPointToRay
 
-// @f4 0x141bad300
+// @f4 0x141bad300  gamebryo/corelibs/nimain/NiCamera.cpp:474
 struct CameraPoint {
     float x, y, z;
 
@@ -929,7 +929,7 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
     upper.y = upper.x = 1.0f;
 }
 
-// @f4 0x141bad6a0
+// @f4 0x141bad6a0  gamebryo/corelibs/nimain/NiCamera.cpp:588
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiCamera_ScreenSpaceBoundSize {
@@ -1020,7 +1020,7 @@ void NiCamera::ScreenSpaceBoundSize(const NiBound& kSBound, NiPoint2& kBoundSize
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bad780
+// @f4 0x141bad780  gamebryo/corelibs/nimain/NiCamera.cpp:627
 
 // src: PC_PDB_2019 0x141bad780
 bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy, float fZeroTolerance) const
@@ -1052,7 +1052,7 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
     return false;
 }
 
-// @f4 0x141bad940
+// @f4 0x141bad940  gamebryo/corelibs/nimain/NiCamera.cpp:663
 void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)
 {
     float v1;
@@ -1072,7 +1072,7 @@ void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,floa
     return;
 }
 
-// @f4 0x141badab0
+// @f4 0x141badab0  gamebryo/corelibs/nimain/NiCamera.cpp:745
 extern "C" void NiCamera_WorldPtToScreenPt3_NiRect(void* a, void* b, void* c, void* d, void* e, void* f, float g);
 
 extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* kPt, void* fBx, void* fBy, void* fBz, float fZeroTolerance)
@@ -1082,7 +1082,7 @@ extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* kPt, void* fBx, vo
                   kPt, fBx, fBy, fBz, fZeroTolerance);
 }
 
-// @f4 0x141badb00
+// @f4 0x141badb00  gamebryo/corelibs/nimain/NiCamera.cpp:697
 namespace ns_NiCamera_WorldPtToScreenPt3_NiRect {
 // src: PDB 1.10.155
 template <class T>
@@ -1139,7 +1139,7 @@ bool NiCamera::WorldPtToScreenPt3(const float (*const afMatrix)[4], const NiRect
 }
 }   // namespace ns_NiCamera_WorldPtToScreenPt3_NiRect
 
-// @f4 0x141badc90
+// @f4 0x141badc90  gamebryo/corelibs/nimain/NiCamera.cpp:761
 namespace ns_NiCamera_WorldToCameraMatrix {
 // src: PC_PDB_2019 0x141badc90 (function name)
 // src: PDB 1.10.155 (class, member and method names, layouts)
@@ -1305,7 +1305,7 @@ void NiCamera::WorldToCameraMatrix()
 }
 }   // namespace ns_NiCamera_WorldToCameraMatrix
 
-// @f4 0x141bae120
+// @f4 0x141bae120  gamebryo/corelibs/nimain/NiCamera.cpp:750
 void NiAVObject_UpdateWorldData(void*);
 void NiCamera_WorldToCameraMatrix(void*);
 
@@ -1315,7 +1315,7 @@ void NiCamera_UpdateWorldData(void* apArg1)
     NiCamera_WorldToCameraMatrix(apArg1);
 }
 
-// @f4 0x141bae150
+// @f4 0x141bae150  gamebryo/corelibs/nimain/NiCamera.cpp:756
 namespace ns_NiCamera_UpdateWorldBound {
 // Updates the camera's world bound: its center is the camera's world position.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1361,7 +1361,7 @@ void NiCamera::UpdateWorldBound()
 }
 }   // namespace ns_NiCamera_UpdateWorldBound
 
-// @f4 0x141bae180
+// @f4 0x141bae180  gamebryo/corelibs/nimain/NiCamera.cpp:880
 void NiCamera_CreateObject();
 
 void CreateNS_NiCamera_Create(void)
@@ -1391,7 +1391,7 @@ void* DeleteNiCamera(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x141bae1f0
+// @f4 0x141bae1f0  gamebryo/corelibs/nimain/NiCamera.h:31
 extern const NiRTTI NiCamera_ms_RTTI;
 
 
@@ -1401,7 +1401,7 @@ const NiRTTI* NiCamera::GetRTTI() const
     return &NiCamera_ms_RTTI;
 }
 
-// @f4 0x142aef040
+// @f4 0x142aef040  gamebryo/corelibs/nimain/NiCamera.cpp:21
 namespace ns_init_NiCamera_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

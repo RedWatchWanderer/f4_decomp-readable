@@ -10,7 +10,7 @@
 #include <windows.h>
 #include "shared/ValueBuffer.h"
 
-// @f4 0x141892670
+// @f4 0x141892670  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:34
 namespace ns_hkPlaneEquationUtil_findTriPlaneIntersectionPoint {
 class hkPlaneEquationUtil
 {
@@ -66,7 +66,7 @@ hkResult hkPlaneEquationUtil::findTriPlaneIntersectionPoint(
 }
 }   // namespace ns_hkPlaneEquationUtil_findTriPlaneIntersectionPoint
 
-// @f4 0x141892800
+// @f4 0x141892800  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:91
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkPlaneEquationUtil_findPlanarIntersections {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -126,7 +126,7 @@ hkResult hkPlaneEquationUtil::findPlanarIntersections(const hkVector4f &intersec
 }   // namespace ns_hkPlaneEquationUtil_findPlanarIntersections
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141892a40
+// @f4 0x141892a40  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:204
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkPlaneEquationUtil_isNextIntersectionPoint {
@@ -200,7 +200,7 @@ hkBool hkPlaneEquationUtil::isNextIntersectionPoint(
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141892cd0
+// @f4 0x141892cd0  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:542
 namespace ns_hkPlaneEquationUtil_calculateIntersectionLine {
 
 
@@ -222,7 +222,7 @@ void hkPlaneEquationUtil::calculateIntersectionLine(const hkArray<hkVector4f, hk
 }
 }   // namespace ns_hkPlaneEquationUtil_calculateIntersectionLine
 
-// @f4 0x141892fd0
+// @f4 0x141892fd0  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:605
 namespace ns_hkPlaneEquationUtil_weldXsortedVertices {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -354,7 +354,7 @@ finish:
 }
 }   // namespace ns_hkPlaneEquationUtil_weldXsortedVertices
 
-// @f4 0x141893290
+// @f4 0x141893290  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_IntersectionPoint {
 // src: PC_PDB_2019 0x140060630 (twin 0x141893290)
 
@@ -392,7 +392,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_IntersectionPoint
 
-// @f4 0x1418932f0
+// @f4 0x1418932f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkpPlaneEqnIndexPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418932f0)
 
@@ -430,7 +430,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkpPlaneEqnIndexPair
 
-// @f4 0x141893370
+// @f4 0x141893370  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_hkPlaneEquationUtil {
 // src: PC_PDB_2019 0x140060630 (twin 0x141893370)
 
@@ -468,7 +468,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_hkPlaneEquationUtil
 
-// @f4 0x141893450
+// @f4 0x141893450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141893450)
 
@@ -503,7 +503,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate
 
-// @f4 0x1418934b0
+// @f4 0x1418934b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -531,7 +531,7 @@ void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(Val
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate
 
-// @f4 0x141893510
+// @f4 0x141893510  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -568,7 +568,7 @@ void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* arra
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack
 
-// @f4 0x141893570
+// @f4 0x141893570  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -605,7 +605,7 @@ void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkM
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack
 
-// @f4 0x1418935d0
+// @f4 0x1418935d0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack {
 struct PtrArray {
     void** items;
@@ -627,7 +627,7 @@ void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(PtrArray* arr
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack
 
-// @f4 0x141893650
+// @f4 0x141893650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_IntersectionPoint {
 // src: PC_PDB_2019 0x140060630 (twin 0x141893650)
 
@@ -665,7 +665,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_IntersectionPoint
 
-// @f4 0x1418936b0
+// @f4 0x1418936b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418936b0)
 
@@ -703,7 +703,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair
 
-// @f4 0x141893750
+// @f4 0x141893750  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -745,7 +745,7 @@ int hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf(const hkArrayBase* objec
 }
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_indexOf
 
-// @f4 0x141893810
+// @f4 0x141893810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_IntersectionPoint {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
@@ -782,7 +782,7 @@ void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoi
 }
 }   // namespace ns_hkArray_pushBack_IntersectionPoint
 
-// @f4 0x141893870
+// @f4 0x141893870  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_VisitedEdge {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
@@ -819,7 +819,7 @@ void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* e)
 }
 }   // namespace ns_hkArray_pushBack_VisitedEdge
 
-// @f4 0x1418938d0
+// @f4 0x1418938d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkpPlaneEqnIndexPair {
 // addr: 0x1418938d0
 // src: reasoned name (hkArray pushBack for an 8-byte element)

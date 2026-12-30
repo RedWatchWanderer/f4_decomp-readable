@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x14030a610
+// @f4 0x14030a610  shared/tesforms/objects/DoorLock.cpp:187
 class TESForm;
 class TESBoundObject;
 

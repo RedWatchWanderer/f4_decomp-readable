@@ -12,7 +12,7 @@
 #include "types/BSFogProperty.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x140644750
+// @f4 0x140644750  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -27,7 +27,7 @@ PairB220* Atmosphere_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     return self;
 }
 
-// @f4 0x140644770
+// @f4 0x140644770  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,7 +51,7 @@ bool HolderStub::Atmosphere_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1406447b0
+// @f4 0x1406447b0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Atmosphere_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -59,7 +59,7 @@ unsigned int* Atmosphere_lambda_3917b636_ctor(unsigned int* self, const unsigned
     return self;
 }
 
-// @f4 0x1406447c0
+// @f4 0x1406447c0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -71,7 +71,7 @@ bool Atmosphere_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140644810
+// @f4 0x140644810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Atmosphere_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -99,7 +99,7 @@ bool Atmosphere_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Atmosphere_lambda_4b841932_operator_call
 
-// @f4 0x140644860
+// @f4 0x140644860  shared/sky/Atmosphere.cpp:46
 namespace ns_Atmosphere_ctor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -183,7 +183,7 @@ Atmosphere::Atmosphere() throw()
 }
 }   // namespace ns_Atmosphere_ctor
 
-// @f4 0x140644920
+// @f4 0x140644920  shared/sky/Atmosphere.cpp:57
 namespace ns_Atmosphere_dtor {
 struct Atmosphere;
 struct BSFogProperty;
@@ -309,7 +309,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
 }
 }   // namespace ns_Atmosphere_dtor
 
-// @f4 0x140644a20
+// @f4 0x140644a20  shared/sky/Atmosphere.cpp:69
 namespace ns_Atmosphere_GetFog {
 struct Atmosphere {
     uint64_t unk00;
@@ -324,7 +324,7 @@ BSFogProperty* Atmosphere::GetFog() {
 }
 }   // namespace ns_Atmosphere_GetFog
 
-// @f4 0x140644a30
+// @f4 0x140644a30  shared/sky/Atmosphere.cpp:74
 namespace ns_Atmosphere_GetAthmosphereGeo {
 struct Atmosphere {
     uint64_t unk00;
@@ -338,7 +338,7 @@ BSTriShape* Atmosphere::GetAthmosphereGeo() {
 }
 }   // namespace ns_Atmosphere_GetAthmosphereGeo
 
-// @f4 0x140644a40
+// @f4 0x140644a40  shared/sky/Atmosphere.cpp:79
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
@@ -353,7 +353,7 @@ BSTriShape* Atmosphere::GetSkyQuadGeo() {
     return spSkyQuad;
 }
 
-// @f4 0x140645190
+// @f4 0x140645190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Atmosphere_lambda_82f55324_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -367,7 +367,7 @@ bool Atmosphere_lambda_82f55324_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_Atmosphere_lambda_82f55324_operator_call
 
-// @f4 0x140645210
+// @f4 0x140645210  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -381,7 +381,7 @@ bool Atmosphere_lambda_3035fe77_operator_call(const uint32_t& key, void* const& 
     return false;
 }
 
-// @f4 0x1406452a0
+// @f4 0x1406452a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Atmosphere_lambda_e6a5b772_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -409,7 +409,7 @@ bool Atmosphere_lambda_e6a5b772_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Atmosphere_lambda_e6a5b772_operator_call
 
-// @f4 0x1406452f0
+// @f4 0x1406452f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Atmosphere_lambda_e6a5b772_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -429,7 +429,7 @@ bool Atmosphere_lambda_e6a5b772_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Atmosphere_lambda_e6a5b772_helper_func_cdecl
 
-// @f4 0x140645370
+// @f4 0x140645370  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -439,7 +439,7 @@ bool Atmosphere_lambda_e1dd500f_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140645390
+// @f4 0x140645390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -453,7 +453,7 @@ bool Atmosphere_lambda_e1dd500f_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl
 
-// @f4 0x140645460
+// @f4 0x140645460  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -510,7 +510,7 @@ void* Atmosphere_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1429da070
+// @f4 0x1429da070  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere {
 class RefObject;
 
@@ -540,7 +540,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmos
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere
 
-// @f4 0x1429da0a0
+// @f4 0x1429da0a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -548,7 +548,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429da0b0
+// @f4 0x1429da0b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere;
 void* atexit_atonexit(void*);
 
@@ -556,7 +556,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere(v
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere);
 }
 
-// @f4 0x1429da0c0
+// @f4 0x1429da0c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere;
 void* atexit_atonexit(void*);
@@ -566,7 +566,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosp
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere
 
-// @f4 0x1429da0d0
+// @f4 0x1429da0d0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere;
 void* atexit_atonexit(void*);
 
@@ -574,7 +574,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere(vo
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere);
 }
 
-// @f4 0x1429da0e0
+// @f4 0x1429da0e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere;
 void* atexit_atonexit(void*);
@@ -584,7 +584,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere
 
-// @f4 0x1429da0f0
+// @f4 0x1429da0f0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere;
 void* atexit_atonexit(void*);
 
@@ -592,7 +592,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere);
 }
 
-// @f4 0x1429da100
+// @f4 0x1429da100  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Atmosphere {
 extern float DEG_1_Atmosphere;
 extern float real_41700000;
@@ -604,7 +604,7 @@ void init_DEG_15_Atmosphere()
 }
 }   // namespace ns_init_DEG_15_Atmosphere
 
-// @f4 0x1429da120
+// @f4 0x1429da120  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_Atmosphere;
 extern float DEG_1_Atmosphere;
 
@@ -613,7 +613,7 @@ void init_DEG_1_Atmosphere()
     DEG_1_Atmosphere = DEG_TO_RAD_Atmosphere;
 }
 
-// @f4 0x1429da140
+// @f4 0x1429da140  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Atmosphere[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -622,7 +622,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Atmosphere, 0);
 }
 
-// @f4 0x1429da150
+// @f4 0x1429da150  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_Atmosphere;
 extern float fBS2HkScaleSC_Atmosphere;
 
@@ -631,7 +631,7 @@ void init_bhkConvert_fBS2HkScaleSC_Atmosphere()
     fBS2HkScaleSC_Atmosphere = 1.0f / fHk2BSScaleSC_Atmosphere;
 }
 
-// @f4 0x1429da170
+// @f4 0x1429da170  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere {
 extern float DEG_15_Atmosphere;
 extern float fMaxAngleToConsiderForwardC_Atmosphere;
@@ -642,7 +642,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Atmosphere
 
-// @f4 0x1429da190
+// @f4 0x1429da190  bspathfinding/MovementDefines.h:205
 extern float DEG_1_Atmosphere;
 extern float fSmallAngleS_Atmosphere;
 
@@ -651,7 +651,7 @@ void init_Movement_Constants_fSmallAngleS_Atmosphere()
     fSmallAngleS_Atmosphere = DEG_1_Atmosphere;
 }
 
-// @f4 0x1429da1b0
+// @f4 0x1429da1b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Atmosphere {
 extern float DEG_1_Atmosphere;
 extern float fSmallAngleSpeedS_Atmosphere;
@@ -662,7 +662,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Atmosphere()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Atmosphere
 
-// @f4 0x1429da1d0
+// @f4 0x1429da1d0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_Atmosphere;
 extern float vBS2HkScaleSC_Atmosphere;
 extern float vBS2HkScaleSC_m128_f32_1_Atmosphere;
@@ -675,7 +675,7 @@ void init_bhkConvert_vBS2HkScaleSC_Atmosphere()
 	vBS2HkScaleSC_m128_f32_2_Atmosphere = fBS2HkScaleSC_Atmosphere;
 }
 
-// @f4 0x1429da200
+// @f4 0x1429da200  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Atmosphere {
 extern float fHk2BSScaleSC_Atmosphere;
 extern float vHk2BSScaleSC_Atmosphere;

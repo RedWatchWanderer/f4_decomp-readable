@@ -8,12 +8,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x1419410d0
+// @f4 0x1419410d0  Havok/common/serialize/classes/reflections/hkPackfileHeaderReflection.cpp:77
 void cleanupLoadedObjecthkPackfileHeader()
 {
 }
 
-// @f4 0x142ae33a0
+// @f4 0x142ae33a0  Havok/common/serialize/classes/reflections/hkPackfileHeaderReflection.cpp:67
 extern unsigned char hkPackfileHeaderClass_Members[];
 extern unsigned char hkPackfileHeaderClass[];
 

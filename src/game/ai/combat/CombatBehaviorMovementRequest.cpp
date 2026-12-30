@@ -60,7 +60,7 @@
 #include "types/CombatBehaviorAccessors.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140882380
+// @f4 0x140882380  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -77,7 +77,7 @@ PairB220* CombatBehaviorMovementRequest_lambda_3763db3e_ctor(PairB220* self, voi
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor
 
-// @f4 0x1408823a0
+// @f4 0x1408823a0  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -103,7 +103,7 @@ bool HolderStub::CombatBehaviorMovementRequest_lambda_3763db3e_operator_call(voi
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_operator_call
 
-// @f4 0x1408823e0
+// @f4 0x1408823e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMovementRequest_lambda_3917b636_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
@@ -120,7 +120,7 @@ Handle32& Handle32::CombatBehaviorMovementRequest_lambda_3917b636_ctor(const Han
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_3917b636_ctor
 
-// @f4 0x1408823f0
+// @f4 0x1408823f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMovementRequest_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -140,7 +140,7 @@ bool CombatBehaviorMovementRequest_lambda_3917b636_operator_call(const RegistryK
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_3917b636_operator_call
 
-// @f4 0x140882440
+// @f4 0x140882440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorMovementRequest_lambda_4b841932_operator_call {
 // A reference-counted engine object: the heap block, the count and the state
 // bits packed above them.  src: reasoned name
@@ -168,7 +168,7 @@ bool CombatObject_ReturnToManager(void* unused, RefObject** aHandle)
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_4b841932_operator_call
 
-// @f4 0x1408824a0
+// @f4 0x1408824a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:66
 namespace ns_CombatBehaviorContextMovementRequest_SetRequest {
 // CombatBehaviorContextMovementRequest::SetRequest: a new request of no higher priority than an active one is
 // marked as superseded; otherwise the current request is finished and replaced.
@@ -240,7 +240,7 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
 }
 }   // namespace ns_CombatBehaviorContextMovementRequest_SetRequest
 
-// @f4 0x140882570
+// @f4 0x140882570  game/ai/combat/CombatBehaviorMovementRequest.cpp:85
 namespace ns_CombatBehaviorContextMovementRequest_SaveGame {
 struct SaveBuffer;
 struct CombatState
@@ -260,7 +260,7 @@ void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* apSa
 }
 }   // namespace ns_CombatBehaviorContextMovementRequest_SaveGame
 
-// @f4 0x1408825a0
+// @f4 0x1408825a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:94
 namespace ns_CombatBehaviorContextMovementRequest_LoadGame {
 class BGSLoadFormBuffer;
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
@@ -301,7 +301,7 @@ void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGam
 }
 }   // namespace ns_CombatBehaviorContextMovementRequest_LoadGame
 
-// @f4 0x140882600
+// @f4 0x140882600  game/ai/combat/CombatBehaviorMovementRequest.cpp:103
 namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent {
 
 
@@ -399,7 +399,7 @@ void CombatBehaviorWaitForMovementRequest::ProcessEvent(const CombatMovementRequ
 }
 }   // namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent
 
-// @f4 0x1408826a0
+// @f4 0x1408826a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:112
 namespace ns_CombatBehaviorMovementRequest_Enter {
 
 // src: PC_PDB_2019 (CombatMovementRequest: a counted object; its status in the top three bits of the flags at 10)
@@ -499,7 +499,7 @@ void CombatBehaviorMovementRequest::Enter()
 }
 }   // namespace ns_CombatBehaviorMovementRequest_Enter
 
-// @f4 0x140882790
+// @f4 0x140882790  game/ai/combat/CombatBehaviorMovementRequest.cpp:129
 namespace ns_CombatBehaviorMovementRequest_Update {
 // src: PC_PDB_2019 0x140882790
 
@@ -632,7 +632,7 @@ void CombatBehaviorMovementRequest::Update()
 }
 }   // namespace ns_CombatBehaviorMovementRequest_Update
 
-// @f4 0x140882880
+// @f4 0x140882880  game/ai/combat/CombatBehaviorMovementRequest.cpp:147
 namespace ns_CombatBehaviorMovementRequest_Exit {
 // addr: 0x140882880
 // src: reasoned from PC_PDB_2019 0x140882880 (CombatBehaviorMovementRequest::Exit)
@@ -699,7 +699,7 @@ void CombatBehaviorMovementRequest::CombatBehaviorMovementRequest_Exit()
 }
 }   // namespace ns_CombatBehaviorMovementRequest_Exit
 
-// @f4 0x140882930
+// @f4 0x140882930  game/ai/combat/CombatBehaviorMovementRequest.cpp:176
 namespace ns_CombatBehaviorMovementRequest_LoadGame {
 
 // The behavior thread of the current OS thread.
@@ -745,7 +745,7 @@ void CombatBehaviorMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace ns_CombatBehaviorMovementRequest_LoadGame
 
-// @f4 0x1408829a0
+// @f4 0x1408829a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:190
 namespace ns_CombatMovementRequest_SaveGame {
 class SharedArgument;
 class InnerPart;
@@ -770,7 +770,7 @@ void CombatMovementRequest::CombatMovementRequest_SaveGame(SharedArgument* apSav
 }
 }   // namespace ns_CombatMovementRequest_SaveGame
 
-// @f4 0x1408829e0
+// @f4 0x1408829e0  game/ai/combat/CombatBehaviorMovementRequest.cpp:199
 namespace ns_CombatMovementRequest_LoadGame {
 // CombatMovementRequest_LoadGame: hands the argument to the object itself, then to its member at +0x10.
 // src: reasoned (name unknown)
@@ -799,7 +799,7 @@ void CombatMovementRequest::CombatMovementRequest_LoadGame(Arg* apLoadGameBuffer
 }
 }   // namespace ns_CombatMovementRequest_LoadGame
 
-// @f4 0x140882a60
+// @f4 0x140882a60  game/ai/combat/CombatBehaviorMovementRequest.cpp:215
 namespace ns_CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatMovementRequestFollowActor_vftable[];
@@ -823,7 +823,7 @@ CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(uint64_t *se
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest
 
-// @f4 0x140882ab0
+// @f4 0x140882ab0  game/ai/combat/CombatBehaviorMovementRequest.cpp:224
 namespace ns_CombatMovementRequestFollowActor_ctor_CombatPath {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -860,7 +860,7 @@ uint64_t CombatMovementRequestFollowActor_ctor_CombatPath(uint64_t self, uint64_
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatPath
 
-// @f4 0x140882d70
+// @f4 0x140882d70  game/ai/combat/CombatBehaviorMovementRequest.cpp:263
 namespace ns_CombatMovementRequestFollowActor_Clear {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CombatPath {
@@ -890,7 +890,7 @@ void CombatMovementRequestFollowActor_Clear(CombatMovementRequestFollowActor* ho
 }
 }   // namespace ns_CombatMovementRequestFollowActor_Clear
 
-// @f4 0x140882da0
+// @f4 0x140882da0  game/ai/combat/CombatBehaviorMovementRequest.cpp:282
 namespace ns_CombatMovementRequestFollowActor_SaveGame {
 class BGSSaveGameBuffer;
 class CombatPath;
@@ -999,7 +999,7 @@ void CombatMovementRequestFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
 }
 }   // namespace ns_CombatMovementRequestFollowActor_SaveGame
 
-// @f4 0x140882ec0
+// @f4 0x140882ec0  game/ai/combat/CombatBehaviorMovementRequest.cpp:295
 namespace ns_CombatMovementRequestFollowActor_LoadGame {
 // An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
 template <int IndexBits, int AgeBits>
@@ -1090,7 +1090,7 @@ void CombatMovementRequestFollowActor::LoadGame(BGSLoadGameBuffer* apLoadGameBuf
 }
 }   // namespace ns_CombatMovementRequestFollowActor_LoadGame
 
-// @f4 0x140882f50
+// @f4 0x140882f50  game/ai/combat/CombatBehaviorMovementRequest.cpp:25
 namespace ns_CombatMovementRequestFollowActor_GetObjectType {
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_local_static_guard;
 extern const char str_CombatMovementRequestFollowActor[];
@@ -1107,7 +1107,7 @@ uint32_t CombatMovementRequestFollowActor_GetObjectType()
 }
 }   // namespace ns_CombatMovementRequestFollowActor_GetObjectType
 
-// @f4 0x140882fd0
+// @f4 0x140882fd0  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatBehaviorMovementRequest_lambda_86ccd29d_operator_call {
 struct Node
 {
@@ -1137,7 +1137,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_86ccd29d_operator_call(NodeRef* a_
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_86ccd29d_operator_call
 
-// @f4 0x140883040
+// @f4 0x140883040  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatBehaviorMovementRequest_lambda_e1edc553_operator_call {
 struct Node
 {
@@ -1167,7 +1167,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_e1edc553_operator_call(NodeRef* a_
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_e1edc553_operator_call
 
-// @f4 0x1408830b0
+// @f4 0x1408830b0  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatBehaviorMovementRequest_lambda_845e2f59_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -1205,7 +1205,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_845e2f59_operator_call
 
-// @f4 0x140883110
+// @f4 0x140883110  game/ai/combat/CombatBehaviorMovementRequest.cpp:38
 namespace ns_CombatBehaviorTreeMovementRequest_Initialize {
 struct BehaviorTree;
 struct TreeNode {
@@ -1363,7 +1363,7 @@ void CombatBehaviorTreeMovementRequest_Initialize(BehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeMovementRequest_Initialize
 
-// @f4 0x140883600
+// @f4 0x140883600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMovementRequest_lambda_c8cafc33_operator_call {
 class RegistryItem;
 
@@ -1383,7 +1383,7 @@ bool CombatBehaviorMovementRequest_lambda_c8cafc33_operator_call(const RegistryK
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_c8cafc33_operator_call
 
-// @f4 0x140883680
+// @f4 0x140883680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorMovementRequest_lambda_b173648e_operator_call {
 class RegistryItem;
 
@@ -1403,7 +1403,7 @@ bool CombatBehaviorMovementRequest_lambda_b173648e_operator_call(const RegistryK
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_b173648e_operator_call
 
-// @f4 0x140883710
+// @f4 0x140883710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorMovementRequest_lambda_78739313_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1415,7 +1415,7 @@ bool CombatBehaviorMovementRequest_lambda_78739313_operator_call(void*, void* aH
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_78739313_operator_call
 
-// @f4 0x140883730
+// @f4 0x140883730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorMovementRequest_lambda_78739313_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1429,7 +1429,7 @@ bool CombatBehaviorMovementRequest_lambda_78739313_helper_func_cdecl(void* const
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_78739313_helper_func_cdecl
 
-// @f4 0x140883780
+// @f4 0x140883780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1456,7 +1456,7 @@ bool CombatBehaviorMovementRequest_lambda_435c43ed_operator_call(void* context, 
 }
 }   // namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_operator_call
 
-// @f4 0x1408837d0
+// @f4 0x1408837d0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1474,7 +1474,7 @@ bool CombatBehaviorMovementRequest_lambda_435c43ed_helper_func_cdecl(ManagedObje
     return true;
 }
 
-// @f4 0x140883870
+// @f4 0x140883870  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBlackboard {
 struct CallbackContext;
 struct Callback
@@ -1492,7 +1492,7 @@ void CombatBehaviorExpression_operator_cast_bool_bool_CombatBlackboard(const Cal
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBlackboard
 
-// @f4 0x1408838e0
+// @f4 0x1408838e0  game/ai/combat/CombatBehaviorExpression.h:157
 namespace ns_CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatBlackboard {
 struct Callback {
     void* (*fn)(void*, void*);
@@ -1509,7 +1509,7 @@ void* Callback::CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatBlackboa
 }
 }   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatBlackboard
 
-// @f4 0x140883a00
+// @f4 0x140883a00  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource {
 // class key unknown (no RTTI)
 class CombatBehaviorAcquireResource {
@@ -1558,7 +1558,7 @@ CombatBehaviorStack::Handle CombatBehaviorStack::Allocate<CombatBehaviorAcquireR
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource
 
-// @f4 0x140883a50
+// @f4 0x140883a50  game/ai/combat/CombatBehaviorStack.inl:99
 // Appends a 0x18-byte record to the byte buffer: makes room (CombatBehaviorStack_CheckBuffer), returns a reference (buffer, offset) to
 // the new record and constructs it in place from `source` and `value` (CombatBehaviorAcquireResource_ctor_BSFixedString with a trailing 0, skipped for
 // a null address like a placement new). Real names unknown.
@@ -1604,7 +1604,7 @@ RecordRef ByteBuffer::Append(Source* source, const uint32_t& value)
     return ref;
 }
 
-// @f4 0x140883ad0
+// @f4 0x140883ad0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextMovementRequest {
 // Stand-in for the descriptor returned by the element-info query.
 struct ItemInfo {
@@ -1656,7 +1656,7 @@ RangeOut* CombatBehaviorStack_Allocate_CombatBehaviorContextMovementRequest(Cont
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextMovementRequest
 
-// @f4 0x140883b40
+// @f4 0x140883b40  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementRequest {
 struct Elem8 { uint64_t unk00_64; };
 
@@ -1690,7 +1690,7 @@ Iter CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorMovementReq
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementRequest
 
-// @f4 0x140883b90
+// @f4 0x140883b90  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWaitForMovementRequest {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorEventSink_ctor_CombatBehaviorWaitForMovementRequest(void* ptr);
@@ -1723,7 +1723,7 @@ extern "C" Out* CombatBehaviorStack_Allocate_CombatBehaviorWaitForMovementReques
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140883bf0
+// @f4 0x140883bf0  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBlackboard {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1778,7 +1778,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBlackboar
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBlackboard
 
-// @f4 0x140883c90
+// @f4 0x140883c90  game/ai/combat/CombatBehaviorTree.inl:186
 namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextMovementRequest {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -1831,7 +1831,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<Context>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextMovementRequest
 
-// @f4 0x140883d20
+// @f4 0x140883d20  game/ai/combat/CombatBehaviorTree.inl:119
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAcquireResource_BSFixedString_CombatBehaviorResource {
 extern uint8_t CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1860,7 +1860,7 @@ uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest(uint64_
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAcquireResource_BSFixedString_CombatBehaviorResource
 
-// @f4 0x140883dc0
+// @f4 0x140883dc0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -1915,7 +1915,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorMovementRequest>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest
 
-// @f4 0x140883e30
+// @f4 0x140883e30  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWaitForMovementRequest {
 struct MemoryManager;
 class CombatBehaviorWaitForMovementRequest;
@@ -1960,7 +1960,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorWaitForMov
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140883ea0
+// @f4 0x140883ea0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireResource {
 // src: reasoned name. A 0x18-byte element of a byte stack; 0x1410c6370 destroys one.
 struct StackElement {
@@ -1985,7 +1985,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireResource
 
-// @f4 0x140883ed0
+// @f4 0x140883ed0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMovementRequest {
 // Global block allocator returned by the shared accessor.
 struct BlockAllocator {
@@ -2018,7 +2018,7 @@ void BlockPool::Release()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMovementRequest
 
-// @f4 0x140883f10
+// @f4 0x140883f10  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -2060,7 +2060,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMovementRequest
 
-// @f4 0x140883f40
+// @f4 0x140883f40  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
@@ -2080,7 +2080,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140883f70
+// @f4 0x140883f70  game/ai/combat/CombatBehaviorTree.inl:160
 namespace ns_CombatBehaviorTree_EvaluateFunction_CombatBehaviorContextMovementRequest {
 struct Node {
     void* vtable;
@@ -2113,7 +2113,7 @@ Node* CombatBehaviorTree_EvaluateFunction_CombatBehaviorContextMovementRequest(u
 }
 }   // namespace ns_CombatBehaviorTree_EvaluateFunction_CombatBehaviorContextMovementRequest
 
-// @f4 0x140883ff0
+// @f4 0x140883ff0  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatStaticBlackboardMemberBase {
 class CombatStaticBlackboardMemberBase : public CombatBlackboardMemberBase {};
 
@@ -2139,7 +2139,7 @@ unsigned Find<const CombatStaticBlackboardMemberBase*, MemberPredicate, BSTArray
 }
 }   // namespace ns_Find_CombatStaticBlackboardMemberBase
 
-// @f4 0x1408841a0
+// @f4 0x1408841a0  game/ai/combat/CombatBehaviorStack.h:97
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextMovementRequest {
 class SizedSource;
 
@@ -2158,7 +2158,7 @@ uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextMovementRequest(
 }
 }   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408841c0
+// @f4 0x1408841c0  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextMovementRequest {
 struct UnkStruct {
     uint64_t unk00;
@@ -2182,7 +2182,7 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 }
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextMovementRequest
 
-// @f4 0x140884220
+// @f4 0x140884220  game/ai/combat/CombatObject.h:47
 namespace ns_CombatObjectT_Load_CombatMovementRequest {
 CountedRefObject* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* owner);  // the owner's object
 
@@ -2204,7 +2204,7 @@ void CombatObjectT_Load_CombatMovementRequest(void* apLoadGameBuffer, CountedRef
 }
 }   // namespace ns_CombatObjectT_Load_CombatMovementRequest
 
-// @f4 0x140884280
+// @f4 0x140884280  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatMovementRequestFollowActor_ctor {
 struct CombatFactoryRegistration
 {
@@ -2288,7 +2288,7 @@ CombatFactoryRegistration* AutoRegisterCombatObject_CombatMovementRequestFollowA
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatMovementRequestFollowActor_ctor
 
-// @f4 0x140884370
+// @f4 0x140884370  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatMovementRequestFollowActor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -2357,7 +2357,7 @@ AutoRegisterCreator<CombatMovementRequestFollowActor, BSTCreateFactoryManager<ui
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatMovementRequestFollowActor
 
-// @f4 0x1408843c0
+// @f4 0x1408843c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatMovementRequestFollowActor {
 // Registers the CombatMovementRequestFollowActor creator with the combat
 // object factory on construction.  src: RTTI (AutoRegisterFactory vftable)
@@ -2407,7 +2407,7 @@ KindedPart* CombatBehaviorContextChild_ctor(KindedPart* object)
 }
 }   // namespace ns_CombatBehaviorContextChild_ctor
 
-// @f4 0x140884480
+// @f4 0x140884480  game/ai/combat/CombatBehaviorFlowControl.inl:336
 namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorWaitForMovementRequest {
 struct Target;
 
@@ -2452,7 +2452,7 @@ void* CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(v
 }
 }   // namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextMovementRequest
 
-// @f4 0x140884570
+// @f4 0x140884570  game/ai/combat/CombatBehaviorTreeNode.h:224
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBlackboard {
 extern void* CombatBehaviorTreeConditionalNode_vftable_CombatBlackboard[];  // the vtable of CombatBehaviorTreeConditionalNode<...> (decorated .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc1@VCombatBlackboard@@P81@EBA_NPEBVCombatBlackboardFlag@@@ZPEAV2@@@@@@@) (src: RTTI)
 
@@ -2500,7 +2500,7 @@ VtableObject* CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextMove
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408845f0
+// @f4 0x1408845f0  game/ai/combat/CombatBehaviorTreeNode.h:194
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorContextMovementRequest {
 extern void* CombatBehaviorTreeNodeEvaluateFunction_vftable_CombatBehaviorContextMovementRequest[];
 void CombatBehaviorTreeNode_ctor(void* apThis);
@@ -2514,7 +2514,7 @@ void** CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorContextMovement
 }
 }   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorContextMovementRequest
 
-// @f4 0x140884630
+// @f4 0x140884630  game/ai/combat/CombatBehaviorTreeNode.h:122
 namespace ns_CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorAcquireResource {
 extern "C" void CombatBehaviorTreeNode_ctor(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
@@ -2628,7 +2628,7 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorWaitForMovemen
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140884770
+// @f4 0x140884770  game/ai/combat/CombatBehaviorFlowControl.h:356
 namespace ns_CombatBehaviorWaitForEventBase_ctor_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. The part built at +1.
 struct BytePart3 {
@@ -2658,7 +2658,7 @@ PartAndValue* CombatBehaviorWaitForEventBase_ctor_CombatBehaviorWaitForMovementR
 }
 }   // namespace ns_CombatBehaviorWaitForEventBase_ctor_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x1408847a0
+// @f4 0x1408847a0  game/ai/combat/combatdelegate.h:87
 namespace ns_CombatDelegate_void_cdecl_CombatMovementRequestEvent_ctor {
 extern "C" {
     void CombatPtr_ctor_CombatBehaviorThread(void* param1);
@@ -2681,7 +2681,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatMovementRequestEvent_ctor(TargetOb
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatMovementRequestEvent_ctor
 
-// @f4 0x140884800
+// @f4 0x140884800  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest {
 // src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
 class LayoutField {
@@ -2762,7 +2762,7 @@ CombatBehaviorContextMovementRequest* CombatBehaviorContextMovementRequest_ctor(
 }
 }   // namespace ns_CombatBehaviorContextMovementRequest_ctor
 
-// @f4 0x1408848f0
+// @f4 0x1408848f0  game/ai/combat/CombatBehaviorMovementRequest.cpp:32
 namespace ns_CombatBehaviorTreeMovementRequest_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeMovementRequest {
@@ -2908,7 +2908,7 @@ void CombatBehaviorContextChild_dtor(HeldEventObject1* whole)
 }
 }   // namespace ns_CombatBehaviorContextChild_dtor
 
-// @f4 0x140884ac0
+// @f4 0x140884ac0  game/ai/combat/CombatBehaviorFlowControl.inl:349
 namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -3040,7 +3040,7 @@ void CombatBehaviorWaitForEventBase_dtor_CombatBehaviorWaitForMovementRequest(He
 }
 }   // namespace ns_CombatBehaviorWaitForEventBase_dtor_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140884c90
+// @f4 0x140884c90  game/ai/combat/CombatBlackboard.inl:601
 namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextMovementRequest {
 // Array of pointers: the heap block and the element count, in the order the engine lays them out.
 struct PointerArray {
@@ -3219,7 +3219,7 @@ void CombatMovementRequestFollowActor_dtor(CombatMovementRequestFollowActor* hol
 }
 }   // namespace ns_CombatMovementRequestFollowActor_dtor
 
-// @f4 0x140884e80
+// @f4 0x140884e80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3818,7 +3818,7 @@ void* CombatSharedObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140885710
+// @f4 0x140885710  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort {
 struct CombatBehaviorContext;
 struct CombatBehaviorContextData
@@ -3859,7 +3859,7 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(CombatBeha
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort
 
-// @f4 0x140885780
+// @f4 0x140885780  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(void* object);
@@ -3877,7 +3877,7 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest
 
-// @f4 0x140885790
+// @f4 0x140885790  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireResource_Abort(void* object);
@@ -3895,7 +3895,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireRes
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort
 
-// @f4 0x1408857a0
+// @f4 0x1408857a0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -3912,7 +3912,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Abort
 
-// @f4 0x1408857d0
+// @f4 0x1408857d0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorWaitForMovementRequest {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -3929,7 +3929,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorWaitForMovementRequest
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140885800
+// @f4 0x140885800  game/savegame/buffers/BGSLoadGameBuffer.h:71
 namespace ns_BGSLoadGameBuffer_AdvanceBuffer {
 // Struct: stand-in for an unknown 0x28-byte structure with a
 // 32-bit field at 0x24.
@@ -3959,7 +3959,7 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_AdvanceBuffer(unsigned int auiPosition
 }
 }   // namespace ns_BGSLoadGameBuffer_AdvanceBuffer
 
-// @f4 0x140885810
+// @f4 0x140885810  game/ai/combat/CombatBlackboard.inl:697
 namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMovementRequest {
 struct Obj {
     char m_pad_0[0x8];
@@ -3970,7 +3970,7 @@ extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMovementRequest(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextMovementRequest
 
-// @f4 0x140885820
+// @f4 0x140885820  game/ai/combat/CombatBlackboard.h:124
 namespace ns_CombatBlackboard_CheckFlag {
 
 // src: reasoned name. What is tested against the mask.
@@ -3989,7 +3989,7 @@ bool CombatBlackboard_CheckFlag(const CombatBlackboard* record, const CombatBlac
 }
 }   // namespace ns_CombatBlackboard_CheckFlag
 
-// @f4 0x140885840
+// @f4 0x140885840  game/ai/combat/CombatBehaviorMovementRequest.h:84
 namespace ns_CombatMovementRequest_Clear {
 // Does nothing (an empty override or callback).
 void CombatMovementRequest_Clear()
@@ -3997,7 +3997,7 @@ void CombatMovementRequest_Clear()
 }
 }   // namespace ns_CombatMovementRequest_Clear
 
-// @f4 0x140885850
+// @f4 0x140885850  game/ai/combat/CombatBehaviorMovementRequest.h:41
 namespace ns_CombatBehaviorContextMovementRequest_ClearRequest {
 // rewrite: vol (insights L0646)
 
@@ -4038,7 +4038,7 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
 }
 }   // namespace ns_CombatBehaviorContextMovementRequest_ClearRequest
 
-// @f4 0x1408858d0
+// @f4 0x1408858d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatMovementRequestFollowActor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4145,7 +4145,7 @@ CombatObjectBase* BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatMovementRequestFollowActor
 
-// @f4 0x140885960
+// @f4 0x140885960  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* object) const;
@@ -4156,7 +4156,7 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(D
     delete object;
 }
 
-// @f4 0x140885980
+// @f4 0x140885980  game/ai/combat/CombatBehaviorContext.h:54
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter()
@@ -4164,7 +4164,7 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter()
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Enter
 
-// @f4 0x140885990
+// @f4 0x140885990  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBlackboard {
 // Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
 class CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
@@ -4224,7 +4224,7 @@ void CombatBehaviorTreeConditionalNode<FlagExpression>::Enter(NodeContext* apThr
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBlackboard
 
-// @f4 0x140885ab0
+// @f4 0x140885ab0  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorAcquireResource {
 struct CombatBehaviorThread;
 struct Object;
@@ -4264,7 +4264,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorAcquireResource(Object* a
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorAcquireResource
 
-// @f4 0x140885b10
+// @f4 0x140885b10  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorMovementRequest_Enter(void* self);
@@ -4292,7 +4292,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_Enter
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_Enter
 
-// @f4 0x140885b60
+// @f4 0x140885b60  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitForMovementRequest_Enter {
 struct Stream
 {
@@ -4352,7 +4352,7 @@ void CombatBehaviorTreeNodeObject<Behavior>::Enter(Stream* apThread)
 template class CombatBehaviorTreeNodeObject<CombatBehaviorWaitForMovementRequest>;
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitForMovementRequest_Enter
 
-// @f4 0x140885c10
+// @f4 0x140885c10  game/ai/combat/CombatBehaviorTreeNode.inl:332
 namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextMovementRequest {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -4441,7 +4441,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextMovementRequest
 
-// @f4 0x140885c90
+// @f4 0x140885c90  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -4467,7 +4467,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementR
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140885ce0
+// @f4 0x140885ce0  game/ai/combat/CombatBehaviorTreeNode.inl:297
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextMovementRequest {
 
 class CombatBehaviorContextMovementRequest
@@ -4571,7 +4571,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextMovementRequest
 
-// @f4 0x140885d90
+// @f4 0x140885d90  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -4596,7 +4596,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Exit(void* o
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Exit
 
-// @f4 0x140885dc0
+// @f4 0x140885dc0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Exit {
 
 
@@ -4652,7 +4652,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementRequest>::Exit(Comba
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Exit
 
-// @f4 0x140885e00
+// @f4 0x140885e00  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorThread {
@@ -4671,7 +4671,7 @@ void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorWaitForMovementRequest(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140885e30
+// @f4 0x140885e30  game/ai/combat/CombatBehaviorContext.inl:35
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Fail {
 struct ScrapStackEntry
 {
@@ -4724,7 +4724,7 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Fail(void* addre
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Fail
 
-// @f4 0x140885ea0
+// @f4 0x140885ea0  game/ai/combat/CombatBlackboard.inl:561
 namespace ns_FindCombatBlackboardMember {
 // src: reasoned name. An object with a pointer at +0x8.
 struct CombatBlackboardMemberBase {
@@ -4740,7 +4740,7 @@ bool FindCombatBlackboardMember(const CombatBlackboardMemberBase* apMember, void
 }
 }   // namespace ns_FindCombatBlackboardMember
 
-// @f4 0x140885eb0
+// @f4 0x140885eb0  game/ai/combat/CombatBlackboard.inl:568
 namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMovementRequest {
 struct Entry;
 
@@ -4766,7 +4766,7 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMovemen
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextMovementRequest
 
-// @f4 0x140885f30
+// @f4 0x140885f30  game/ai/combat/CombatBehavior.h:55
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -4786,7 +4786,7 @@ void CombatBehaviorAccessors::Finish(bool flag)
 }
 
 
-// @f4 0x140885fb0
+// @f4 0x140885fb0  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBlackboard[];
@@ -4806,7 +4806,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard
 
-// @f4 0x140886010
+// @f4 0x140886010  game/ai/combat/CombatBehaviorTreeNode.h:199
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextMovementRequest {
 extern int CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest[];
@@ -4826,7 +4826,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextM
 }
 }   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886070
+// @f4 0x140886070  game/ai/combat/CombatBehaviorTreeNode.h:92
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -4844,7 +4844,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireResourc
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource;
 }
 
-// @f4 0x1408860d0
+// @f4 0x1408860d0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMovementRequest {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest[];
@@ -4864,7 +4864,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMovementReques
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMovementRequest
 
-// @f4 0x140886130
+// @f4 0x140886130  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForMovementRequest {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest[];
@@ -4884,7 +4884,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForMovemen
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886190
+// @f4 0x140886190  game/ai/combat/CombatBehaviorMovementRequest.h:124
 namespace ns_CombatMovementRequestFollowActor_GetClassType {
 extern uint32_t CombatMovementRequestFollowActor_GetClassType_local_static_guard;
 extern const char str_CombatMovementRequestFollowActor[];
@@ -4901,7 +4901,7 @@ uint32_t CombatMovementRequestFollowActor_GetClassType()
 }
 }   // namespace ns_CombatMovementRequestFollowActor_GetClassType
 
-// @f4 0x140886270
+// @f4 0x140886270  game/ai/combat/CombatBehaviorContext.inl:16
 namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextMovementRequest {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -4947,7 +4947,7 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextMovementRequest
 }
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408862c0
+// @f4 0x1408862c0  game/ai/combat/CombatBlackboard.inl:733
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextMovementRequest {
 struct Object
 {
@@ -4964,7 +4964,7 @@ int CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextMoveme
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408862e0
+// @f4 0x1408862e0  game/ai/combat/CombatBehaviorContext.inl:67
 namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextMovementRequest {
 class SizedSource;
 
@@ -4984,7 +4984,7 @@ uint32_t CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextMovementR
 }
 }   // namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886300
+// @f4 0x140886300  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBlackboard {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBlackboard[];
@@ -5004,7 +5004,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBlackboard()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBlackboard
 
-// @f4 0x140886360
+// @f4 0x140886360  game/ai/combat/CombatBehaviorTreeNode.h:198
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetType_CombatBehaviorContextMovementRequest {
 extern int CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest[];
@@ -5024,7 +5024,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetType_CombatBehaviorContextMoveme
 }
 }   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_GetType_CombatBehaviorContextMovementRequest
 
-// @f4 0x1408863c0
+// @f4 0x1408863c0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource[];
@@ -5044,7 +5044,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_GetType
 
-// @f4 0x140886420
+// @f4 0x140886420  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest[];
@@ -5064,7 +5064,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType
 
-// @f4 0x140886480
+// @f4 0x140886480  game/ai/combat/CombatBehaviorTreeNode.h:91
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -5082,7 +5082,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorWaitForMovementRequ
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest;
 }
 
-// @f4 0x1408865f0
+// @f4 0x1408865f0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorAcquireResource_ctor_CombatBehaviorResource(void* ptr);
@@ -5111,7 +5111,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_L
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_LoadGame
 
-// @f4 0x140886700
+// @f4 0x140886700  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorWaitForMovementRequest {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorEventSink_ctor_CombatBehaviorWaitForMovementRequest(uint8_t* field);
@@ -5150,7 +5150,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorWaitForMovementRequ
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886780
+// @f4 0x140886780  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest {
 // addr: 0x140886780
 // src: reasoned name
@@ -5222,7 +5222,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementReque
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886900
+// @f4 0x140886900  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -5268,7 +5268,7 @@ SingletonArray* GetSingletonArray()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886a40
+// @f4 0x140886a40  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextMovementRequest {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -5293,7 +5293,7 @@ void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextMovementR
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886a80
+// @f4 0x140886a80  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct CombatBehaviorThread
@@ -5347,7 +5347,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_SaveGame(voi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_SaveGame
 
-// @f4 0x140886aa0
+// @f4 0x140886aa0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame {
 void CombatObjectT_Save_CombatSharedObject(void* apA, void* apB);
 
@@ -5357,7 +5357,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame(voi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_SaveGame
 
-// @f4 0x140886ac0
+// @f4 0x140886ac0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -5379,7 +5379,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorWaitForMovementRequ
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886ae0
+// @f4 0x140886ae0  game/ai/combat/CombatBehaviorFlowControl.inl:405
 namespace ns_CombatBehaviorWaitForEventBase_SaveGame_CombatBehaviorWaitForMovementRequest {
 struct Object;
 
@@ -5397,7 +5397,7 @@ void CombatBehaviorWaitForEventBase_SaveGame_CombatBehaviorWaitForMovementReques
 }
 }   // namespace ns_CombatBehaviorWaitForEventBase_SaveGame_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886af0
+// @f4 0x140886af0  game/ai/combat/CombatBlackboard.inl:623
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest {
 struct BGSSaveGameBuffer {
     uint8_t field_00[0x14];
@@ -5449,7 +5449,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(Owner*
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886c00
+// @f4 0x140886c00  game/ai/combat/CombatBehaviorMovementRequest.h:82
 namespace ns_CombatMovementRequest_Start {
 // Does nothing (an empty override or callback).
 void CombatMovementRequest_Start()
@@ -5457,7 +5457,7 @@ void CombatMovementRequest_Start()
 }
 }   // namespace ns_CombatMovementRequest_Start
 
-// @f4 0x140886c10
+// @f4 0x140886c10  game/ai/combat/CombatBehaviorContext.h:55
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Update {
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Update()
@@ -5465,7 +5465,7 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Update()
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextMovementRequest_Update
 
-// @f4 0x140886c20
+// @f4 0x140886c20  game/ai/combat/CombatBehaviorTreeNode.inl:181
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContextMovementRequest {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -5552,7 +5552,7 @@ template class CombatBehaviorTreeNodeEvaluateFunction<
     CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee, bool (CombatBehaviorContextFlee::*)() const> > >;
 }   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886cb0
+// @f4 0x140886cb0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireResource_Update(void* object);
@@ -5570,7 +5570,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireRes
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update
 
-// @f4 0x140886cc0
+// @f4 0x140886cc0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorMovementRequest_Update(void* object);
@@ -5588,7 +5588,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update
 
-// @f4 0x140886cd0
+// @f4 0x140886cd0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest(void* object);
@@ -5606,7 +5606,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWai
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886ce0
+// @f4 0x140886ce0  game/ai/combat/CombatBehaviorFlowControl.inl:368
 namespace ns_CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest {
 class CombatMovementRequestEvent;
 class CombatBehaviorWaitForMovementRequest;
@@ -5665,19 +5665,19 @@ void CombatBehaviorWaitForEventBase<T, E>::Update()
 template void CombatBehaviorWaitForEventBase<CombatBehaviorWaitForMovementRequest, CombatMovementRequestEvent>::Update();
 }   // namespace ns_CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest
 
-// @f4 0x140886d90
+// @f4 0x140886d90  game/ai/combat/CombatBehaviorMovementRequest.h:83
 // Does nothing (an empty override or callback).
 void CombatMovementRequest_Update()
 {
 }
 
-// @f4 0x140886da0
+// @f4 0x140886da0  game/ai/combat/CombatBehaviorTreeNode.inl:271
 namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextMovementRequest {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_MovementRequest_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886dd0
+// @f4 0x140886dd0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBlackboard {
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
@@ -5692,7 +5692,7 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBlackboa
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBlackboard
 
-// @f4 0x140886de0
+// @f4 0x140886de0  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextMovementRequest {
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
@@ -5707,7 +5707,7 @@ bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_Validate_CombatBehavi
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextMovementRequest
 
-// @f4 0x140886df0
+// @f4 0x140886df0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate {
 extern void CombatBehaviorBranch_Validate(void* value);
 
@@ -5717,7 +5717,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate(voi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Validate
 
-// @f4 0x140886e00
+// @f4 0x140886e00  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorAction_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(void*, void* value)
@@ -5725,7 +5725,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Validate(voi
     CombatBehaviorAction_Validate(value);
 }
 
-// @f4 0x140886e10
+// @f4 0x140886e10  game/ai/combat/CombatBehaviorTreeNode.h:89
 extern void CombatBehaviorBranch_Validate(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequest(void*, void* value)
@@ -5733,7 +5733,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorWaitForMovementRequ
     CombatBehaviorBranch_Validate(value);
 }
 
-// @f4 0x142a71360
+// @f4 0x142a71360  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest();
@@ -5753,7 +5753,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest
 
-// @f4 0x142a71390
+// @f4 0x142a71390  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorMovementRequest {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
@@ -5764,7 +5764,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorMovementRequest
 
-// @f4 0x142a713a0
+// @f4 0x142a713a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementRequest {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementRequest();
 void atexit_atonexit(void (*cleanup)());
@@ -5776,7 +5776,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementRequest
 
-// @f4 0x142a713b0
+// @f4 0x142a713b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementRequest {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementRequest();
 void atexit_atonexit(void (*cleanup)());
@@ -5788,7 +5788,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementRequest
 
-// @f4 0x142a713c0
+// @f4 0x142a713c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementRequest {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementRequest();
 void atexit_atonexit(void (*cleanup)());
@@ -5800,7 +5800,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovement
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementRequest
 
-// @f4 0x142a713d0
+// @f4 0x142a713d0  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatBehaviorMovementRequest {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
@@ -5813,7 +5813,7 @@ void init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatBehaviorMoveme
 }
 }   // namespace ns_init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatBehaviorMovementRequest
 
-// @f4 0x142a713f0
+// @f4 0x142a713f0  game/ai/combat/CombatBehaviorMovementRequest.cpp:21
 namespace ns_init_CombatBlackboardDisableMovementRequestFlag {
 extern unsigned char CombatBlackboardDisableMovementRequestFlag[];
 void CombatBlackboardFlag_ctor(void*, const char*, int);
@@ -5827,7 +5827,7 @@ void init_CombatBlackboardDisableMovementRequestFlag()
 }
 }   // namespace ns_init_CombatBlackboardDisableMovementRequestFlag
 
-// @f4 0x142a71420
+// @f4 0x142a71420  bscore/bscoremath.h:47
 extern float DEG_1_CombatBehaviorMovementRequest;
 extern float real_41700000;
 extern float DEG_15_CombatBehaviorMovementRequest;
@@ -5837,7 +5837,7 @@ void init_DEG_15_CombatBehaviorMovementRequest()
 	DEG_15_CombatBehaviorMovementRequest = real_41700000 * DEG_1_CombatBehaviorMovementRequest;
 }
 
-// @f4 0x142a71440
+// @f4 0x142a71440  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorMovementRequest {
 extern float DEG_TO_RAD_CombatBehaviorMovementRequest;
 extern float DEG_1_CombatBehaviorMovementRequest;
@@ -5848,7 +5848,7 @@ void init_DEG_1_CombatBehaviorMovementRequest()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorMovementRequest
 
-// @f4 0x142a71460
+// @f4 0x142a71460  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMovementRequest {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorMovementRequest[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -5859,7 +5859,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMovementRequest()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorMovementRequest
 
-// @f4 0x142a71470
+// @f4 0x142a71470  game/ai/combat/CombatBehaviorMovementRequest.cpp:55
 namespace ns_init_MovementRequestTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeMovementRequest {
@@ -5886,7 +5886,7 @@ void InitCombatBehaviorTreeMovementRequest()
 }
 }   // namespace ns_init_MovementRequestTree
 
-// @f4 0x142a714b0
+// @f4 0x142a714b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest {
 extern float fHk2BSScaleSC_CombatBehaviorMovementRequest;
 extern float fBS2HkScaleSC_CombatBehaviorMovementRequest;
@@ -5898,7 +5898,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorMovementRequest
 
-// @f4 0x142a714d0
+// @f4 0x142a714d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMovementRequest {
 extern float DEG_15_CombatBehaviorMovementRequest;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorMovementRequest;
@@ -5909,7 +5909,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMovementR
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorMovementRequest
 
-// @f4 0x142a714f0
+// @f4 0x142a714f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMovementRequest {
 extern float DEG_1_CombatBehaviorMovementRequest;
 extern float fSmallAngleS_CombatBehaviorMovementRequest;
@@ -5920,7 +5920,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorMovementRequest()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorMovementRequest
 
-// @f4 0x142a71510
+// @f4 0x142a71510  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorMovementRequest {
 extern float DEG_1_CombatBehaviorMovementRequest;
 extern float fSmallAngleSpeedS_CombatBehaviorMovementRequest;
@@ -5931,7 +5931,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorMovementRequest()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorMovementRequest
 
-// @f4 0x142a71530
+// @f4 0x142a71530  game/ai/combat/CombatBehaviorMovementRequest.cpp:22
 namespace ns_init_registerCombatMovementRequestFollowActor {
 extern unsigned char registerCombatMovementRequestFollowActor[];
 void AutoRegisterCombatObject_CombatMovementRequestFollowActor_ctor(void*);
@@ -5945,7 +5945,7 @@ void init_registerCombatMovementRequestFollowActor()
 }
 }   // namespace ns_init_registerCombatMovementRequestFollowActor
 
-// @f4 0x142a71550
+// @f4 0x142a71550  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CombatBehaviorMovementRequest;
 extern float vBS2HkScaleSC_CombatBehaviorMovementRequest;
 extern float vBS2HkScaleSC_m128_f32_1_CombatBehaviorMovementRequest;
@@ -5958,7 +5958,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorMovementRequest()
 	vBS2HkScaleSC_m128_f32_2_CombatBehaviorMovementRequest = fBS2HkScaleSC_CombatBehaviorMovementRequest;
 }
 
-// @f4 0x142a71580
+// @f4 0x142a71580  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest {
 extern float fHk2BSScaleSC_CombatBehaviorMovementRequest;
 extern float vHk2BSScaleSC_CombatBehaviorMovementRequest;

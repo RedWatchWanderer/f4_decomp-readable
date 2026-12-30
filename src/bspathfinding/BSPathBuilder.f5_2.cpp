@@ -15,7 +15,7 @@
 #include "types/MovementMessage.h"
 #include "types/BSVirtualPathingNode.h"
 
-// @f4 0x142524870
+// @f4 0x142524870  bspathfinding/BSPathBuilder.cpp:1061
 enum RAYCASTPATH_RESULT { Pending, Success, Failure };
 
 struct FindTriangleForLocationFilter {

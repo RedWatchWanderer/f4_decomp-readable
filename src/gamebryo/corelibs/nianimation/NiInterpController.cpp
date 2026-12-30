@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x141c1b5f0
+// @f4 0x141c1b5f0  gamebryo/corelibs/nianimation/NiInterpController.cpp:126
 void NiTimeController_CopyMembers();
 
 void NiInterpController_CopyMembers(void)
@@ -18,7 +18,7 @@ void NiInterpController_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c1b600
+// @f4 0x141c1b600  gamebryo/corelibs/nianimation/NiInterpController.cpp:135
 void NiTimeController_LoadBinary();
 
 void NiInterpController_LoadBinary(void)
@@ -27,7 +27,7 @@ void NiInterpController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c1b610
+// @f4 0x141c1b610  gamebryo/corelibs/nianimation/NiInterpController.cpp:140
 void NiTimeController_LinkObject();
 
 void NiInterpController_LinkObject(void)
@@ -36,7 +36,7 @@ void NiInterpController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1b620
+// @f4 0x141c1b620  gamebryo/corelibs/nianimation/NiInterpController.cpp:145
 void NiTimeController_RegisterStreamables();
 
 void NiInterpController_RegisterStreamables(void)
@@ -45,7 +45,7 @@ void NiInterpController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c1b630
+// @f4 0x141c1b630  gamebryo/corelibs/nianimation/NiInterpController.cpp:150
 void NiTimeController_SaveBinary();
 
 void NiInterpController_SaveBinary(void)
@@ -54,7 +54,7 @@ void NiInterpController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c1b640
+// @f4 0x141c1b640  gamebryo/corelibs/nianimation/NiInterpController.cpp:155
 void NiTimeController_IsEqual();
 
 void NiInterpController_IsEqual(void)
@@ -63,7 +63,7 @@ void NiInterpController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c1b650
+// @f4 0x141c1b650  gamebryo/corelibs/nianimation/NiInterpController.cpp:41
 namespace ns_NiInterpController_ResetTimeExtrema {
 // Resets the controller's key time range to zero, unless a controller manager controls it.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -143,7 +143,7 @@ void NiInterpController::ResetTimeExtrema()
 }
 }   // namespace ns_NiInterpController_ResetTimeExtrema
 
-// @f4 0x141c1b670
+// @f4 0x141c1b670  gamebryo/corelibs/nianimation/NiInterpController.cpp:36
 // NiMultiTargetTransformController is not in the shared headers yet;
 // declare only what virtual slot 57 needs.
 class NiMultiTargetTransformController {
@@ -157,7 +157,7 @@ int NiMultiTargetTransformController::NiInterpController_GetCtlrID()
     return 0;
 }
 
-// @f4 0x141c1b680
+// @f4 0x141c1b680  gamebryo/corelibs/nianimation/NiInterpController.cpp:54
 namespace ns_NiInterpController_GuaranteeTimeRange {
 class NiNode;
 class BSGeometry;
@@ -363,7 +363,7 @@ void NiInterpController::GuaranteeTimeRange(NiAVObject* pkObject, float fStartTi
 }
 }   // namespace ns_NiInterpController_GuaranteeTimeRange
 
-// @f4 0x141c1b820
+// @f4 0x141c1b820  gamebryo/corelibs/nianimation/NiInterpController.cpp:31
 struct Object;
 
 struct Object
@@ -414,7 +414,7 @@ void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned
     return self;
 }
 
-// @f4 0x141c1b8c0
+// @f4 0x141c1b8c0  gamebryo/corelibs/nianimation/NiInterpController.h:30
 namespace ns_NiInterpController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiInterpController_ms_RTTI;
@@ -431,13 +431,13 @@ const NiRTTI* NiInterpController::GetRTTI() const
 }
 }   // namespace ns_NiInterpController_GetRTTI
 
-// @f4 0x141c1b8d0
+// @f4 0x141c1b8d0  gamebryo/corelibs/nimain/BSGeometry.h:119
 unsigned __int64 BSGeometry_QProperty(const unsigned __int64* values, unsigned int index)
 {
     return values[static_cast<unsigned __int64>(index) + 38];
 }
 
-// @f4 0x142af08c0
+// @f4 0x142af08c0  gamebryo/corelibs/nianimation/NiInterpController.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiInterpController_ms_RTTI;

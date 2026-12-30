@@ -25,7 +25,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x140c7ba50
+// @f4 0x140c7ba50  game/magic/ReferenceEffect.cpp:72
 namespace ns_ReferenceEffect_ctor_ReferenceEffectController {
 class TESObjectREFR {
 public:
@@ -139,7 +139,7 @@ ReferenceEffect::ReferenceEffect(ReferenceEffectController& arController)
 }
 }   // namespace ns_ReferenceEffect_ctor_ReferenceEffectController
 
-// @f4 0x140c7bbb0
+// @f4 0x140c7bbb0  game/magic/ReferenceEffect.cpp:152
 namespace ns_ReferenceEffect_InstantiateHitEffects {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -265,7 +265,7 @@ void ReferenceEffect::InstantiateHitEffects(
 }
 }   // namespace ns_ReferenceEffect_InstantiateHitEffects
 
-// @f4 0x140c7c020
+// @f4 0x140c7c020  game/magic/ReferenceEffect.cpp:114
 namespace ns_ReferenceEffect_Detach {
 // src: PC_PDB_2019 0x140c7c020 (function name, local name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts)
@@ -578,7 +578,7 @@ void ReferenceEffect::Detach()
 }
 }   // namespace ns_ReferenceEffect_Detach
 
-// @f4 0x140c7c130
+// @f4 0x140c7c130  game/magic/ReferenceEffect.cpp:210
 namespace ns_ReferenceEffect_GetTargetActor {
 
 class TESFileArray;
@@ -652,7 +652,7 @@ Actor* ReferenceEffect::GetTargetActor()
 }
 }   // namespace ns_ReferenceEffect_GetTargetActor
 
-// @f4 0x140c7c1c0
+// @f4 0x140c7c1c0  game/magic/ReferenceEffect.cpp:220
 namespace ns_ReferenceEffect_UpdateParentCell {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -875,7 +875,7 @@ void ReferenceEffect::UpdateParentCell(NiAVObject* apRoot)
 }
 }   // namespace ns_ReferenceEffect_UpdateParentCell
 
-// @f4 0x140c7c630
+// @f4 0x140c7c630  game/magic/ReferenceEffect.cpp:236
 namespace ns_ReferenceEffect_GetAttachRoot {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESObjectREFR;
@@ -1057,7 +1057,7 @@ NiAVObject* ReferenceEffect::GetAttachRoot() {
 }
 }   // namespace ns_ReferenceEffect_GetAttachRoot
 
-// @f4 0x140c7c840
+// @f4 0x140c7c840  game/magic/ReferenceEffect.cpp:258
 #pragma push_macro("LocalOwnedCameraEffectController")
 #pragma push_macro("LocalOwnedController")
 namespace ns_CreateOwnedController {

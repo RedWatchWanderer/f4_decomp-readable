@@ -5,7 +5,7 @@
 #include <math.h>
 #include "shared/hkpVehicleFrictionStatus.h"
 
-// @f4 0x142011690
+// @f4 0x142011690  Havok/physics/constraintsolver/vehiclefriction/hkpVehicleFrictionSolver.cpp:28
 // src: reasoned (layout from the field offsets this function uses)
 struct hkVehicleFrictionDescription : public hkReferencedObject
 {
@@ -100,7 +100,7 @@ void hkVehicleFrictionDescriptionInitValues(const hkVehicleFrictionDescription::
 	}
 }
 
-// @f4 0x142012b40
+// @f4 0x142012b40  Havok/physics/constraintsolver/vehiclefriction/hkpVehicleFrictionSolver.cpp:190
 #pragma push_macro("HK_REAL_HIGH")
 #define HK_REAL_HIGH    1.8446726e+019f
 

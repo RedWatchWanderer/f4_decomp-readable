@@ -15,7 +15,7 @@
 #include "shared/BSISoundDescriptor.h"
 #include "BSSoundHandle.h"
 
-// @f4 0x14016cc90
+// @f4 0x14016cc90  shared/misc/BGSAnimAudioStateManager.cpp:89
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 

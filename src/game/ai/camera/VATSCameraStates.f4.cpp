@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "Actor.h"
 
-// @f4 0x14083ef60
+// @f4 0x14083ef60  game/ai/camera/VATSCameraStates.cpp:294
 namespace ns_VATSCamera_LookAtCameraState_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
@@ -134,7 +134,7 @@ VATSCamera::LookAtCameraState::LookAtCameraState()
 }
 }   // namespace ns_VATSCamera_LookAtCameraState_ctor
 
-// @f4 0x14083f6f0
+// @f4 0x14083f6f0  game/ai/camera/VATSCameraStates.cpp:366
 namespace ns_VATSCamera_ActorLookCameraState_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);

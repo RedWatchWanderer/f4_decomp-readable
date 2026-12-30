@@ -16,7 +16,7 @@
 #include "shared/ScatterEntry.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1404a6c00
+// @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
 extern "C" void* BGSCollisionLayer_vftable_TESForm;
 extern "C" void* BGSCollisionLayer_vftable_TESDescription;
@@ -65,7 +65,7 @@ BGSCollisionLayer* BGSCollisionLayer_ctor(BGSCollisionLayer* object)
 }
 }   // namespace ns_BGSCollisionLayer_ctor
 
-// @f4 0x1404a6c70
+// @f4 0x1404a6c70  shared/tesforms/gameplay/BGSCollisionLayer.cpp:41
 namespace ns_BGSCollisionLayer_dtor {
 extern "C" uint8_t BGSCollisionLayer_vftable_TESForm[];  // src: RTTI - BGSCollisionLayer vtable
 extern "C" uint8_t BGSCollisionLayer_vftable_TESDescription[];  // src: RTTI - BGSCollisionLayer TESDescription vtable
@@ -162,7 +162,7 @@ BGSCollisionLayer::~BGSCollisionLayer() throw()
 }
 }   // namespace ns_BGSCollisionLayer_dtor
 
-// @f4 0x1404a6d00
+// @f4 0x1404a6d00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:48
 namespace ns_BGSCollisionLayer_Load {
 enum ChunkID
 {
@@ -457,7 +457,7 @@ bool BGSCollisionLayer::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSCollisionLayer_Load
 
-// @f4 0x1404a7290
+// @f4 0x1404a7290  shared/tesforms/gameplay/BGSCollisionLayer.cpp:150
 namespace ns_BGSCollisionLayer_ClearData {
 // Clears a collision layer form's data: frees its list of layers it collides with.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -497,7 +497,7 @@ void BGSCollisionLayer::ClearData()
 }
 }   // namespace ns_BGSCollisionLayer_ClearData
 
-// @f4 0x1404a72c0
+// @f4 0x1404a72c0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:167
 void TESForm_SetDelete();
 
 void BGSCollisionLayer_SetDelete(void)
@@ -506,7 +506,7 @@ void BGSCollisionLayer_SetDelete(void)
     return;
 }
 
-// @f4 0x1404a72d0
+// @f4 0x1404a72d0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:156
 struct Cls {
     uint8_t unk00[0x50];
     void** data;
@@ -532,7 +532,7 @@ extern "C" uint64_t BGSCollisionLayer_GenerateBitField(Cls* self)
     return result;
 }
 
-// @f4 0x1404a7310
+// @f4 0x1404a7310  shared/tesforms/gameplay/BGSCollisionLayer.cpp:184
 namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex {
 // src: PC_PDB_2019 (BSCRC32)
 namespace BSCRC32
@@ -614,7 +614,7 @@ const BGSCollisionLayer* BGSCollisionLayer::GetCollisionLayerFromIndex(unsigned 
 }
 }   // namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex
 
-// @f4 0x1404a7390
+// @f4 0x1404a7390  bscore/BSScrapArray.inl:84
 void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
@@ -623,7 +623,7 @@ void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1404a73b0
+// @f4 0x1404a73b0  bscore/BSTArray.inl:121
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -720,7 +720,7 @@ Unknown* Unknown::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(const Un
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor
 
-// @f4 0x1404a74d0
+// @f4 0x1404a74d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer {
 struct HashEntry
 {
@@ -771,7 +771,7 @@ bool HashTable::BSTScatterTableKernel_GetAt_BGSCollisionLayer(HashEntry* apTable
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer
 
-// @f4 0x1404a7540
+// @f4 0x1404a7540  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSCollisionLayer {
 struct Node {
     uint8_t unknown0[8];
@@ -827,7 +827,7 @@ void BSTScatterTableBase_KillTable_BGSCollisionLayer(Cont* cont, void (*aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCollisionLayer
 
-// @f4 0x1404a7600
+// @f4 0x1404a7600  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -908,7 +908,7 @@ bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(Hash
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor
 
-// @f4 0x1404a7770
+// @f4 0x1404a7770  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -934,7 +934,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel(
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel
 
-// @f4 0x1404a7810
+// @f4 0x1404a7810  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor {
 struct ConditionStorage
 {
@@ -964,7 +964,7 @@ ConditionArray* BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor(ConditionA
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1404a7940
+// @f4 0x1404a7940  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor {
 class BGSCollisionLayer;
 
@@ -1013,7 +1013,7 @@ void BGSCollisionLayerPtrArrayScrap::BSScrapArray_BGSCollisionLayer_dtor()
 }
 }   // namespace ns_BSScrapArray_BGSCollisionLayer_dtor
 
-// @f4 0x1404a79e0
+// @f4 0x1404a79e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1039,7 +1039,7 @@ void AllocatorArray::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor
 
-// @f4 0x1404a7a10
+// @f4 0x1404a7a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor {
 struct BGSCollisionLayer;  // BGSCollisionLayer
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1064,7 +1064,7 @@ void BGSCollisionLayerPtrArray::BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1404a7aa0
+// @f4 0x1404a7aa0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSCollisionLayer {
 struct Entry {
     void* value;
@@ -1117,7 +1117,7 @@ void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSCollisionLayer
 
-// @f4 0x1404a7b90
+// @f4 0x1404a7b90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_dtor {
 class BGSCollisionLayer;
 
@@ -1320,7 +1320,7 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
 }
 }   // namespace ns_BGSCollisionLayer_scalar_deleting_dtor
 
-// @f4 0x1404a7e00
+// @f4 0x1404a7e00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1352,7 +1352,7 @@ uint32_t BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add(ScrapPointerArray*
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add
 
-// @f4 0x1404a7e60
+// @f4 0x1404a7e60  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1373,7 +1373,7 @@ uint32_t BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add(KeywordPointerArra
     return index;
 }
 
-// @f4 0x1404a7ec0
+// @f4 0x1404a7ec0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized {
 struct BGSCollisionLayer;  // BGSCollisionLayer
 class ScrapHeap;
@@ -1392,7 +1392,7 @@ uint32_t BGSCollisionLayerPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1404a7f00
+// @f4 0x1404a7f00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSCollisionLayer;  // BGSCollisionLayer
 
@@ -1410,7 +1410,7 @@ uint32_t BGSCollisionLayerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1404a7f40
+// @f4 0x1404a7f40  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1452,7 +1452,7 @@ void* UintBGSCollisionLayerEntryAllocator::BSTScatterTableHeapAllocator_Allocate
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer
 
-// @f4 0x1404a7f90
+// @f4 0x1404a7f90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1478,7 +1478,7 @@ void NiCamera::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear(bool abFre
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear
 
-// @f4 0x1404a7fc0
+// @f4 0x1404a7fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear {
 struct BGSCollisionLayer;  // BGSCollisionLayer
 
@@ -1499,7 +1499,7 @@ void BGSCollisionLayerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404a8020
+// @f4 0x1404a8020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create {
 class MemoryManager;
 class BGSCollisionLayer;
@@ -1538,7 +1538,7 @@ BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_
 }
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create
 
-// @f4 0x1404a8070
+// @f4 0x1404a8070  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1555,7 +1555,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer(void*, void* bloc
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1404a80f0
+// @f4 0x1404a80f0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer_2 {
 struct TableEntry {
     uint32_t key;
@@ -1592,7 +1592,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCollisionLayer_2(TableEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer_2
 
-// @f4 0x1404a8150
+// @f4 0x1404a8150  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSCollisionLayer {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -1634,7 +1634,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCollisionLayer(const HashMap* a_map, const
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCollisionLayer
 
-// @f4 0x1404a81e0
+// @f4 0x1404a81e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1646,7 +1646,7 @@ ENUM_FORM_ID GetBGSCollisionLayerFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormID
 
-// @f4 0x1404a81f0
+// @f4 0x1404a81f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1658,7 +1658,7 @@ void* ConcreteFormFactory_BGSCollisionLayer_136_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormName
 
-// @f4 0x1404a8200
+// @f4 0x1404a8200  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer {
 // BSTScatterTableEntry<uint, BGSCollisionLayer*>: one slot of the hash table.
 struct UintBGSCollisionLayerEntry {
@@ -1696,7 +1696,7 @@ UintBGSCollisionLayerEntry* UintBGSCollisionLayerEntryKernel::BSTScatterTableKer
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer
 
-// @f4 0x1404a8260
+// @f4 0x1404a8260  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1706,7 +1706,7 @@ OBJECT_CATEGORY_TYPE GetBGSCollisionLayerFactoryObjectCategory(const IFormFactor
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
 
-// @f4 0x1404a8270
+// @f4 0x1404a8270  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1718,7 +1718,7 @@ void* ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName(UnkObje
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectName
 
-// @f4 0x1404a8280
+// @f4 0x1404a8280  shared/formcomponents/TESForm.h:234
 class CollisionLayerFormFactory
 {
 public:
@@ -1731,7 +1731,7 @@ unsigned int CollisionLayerFormFactory::ConcreteObjectFormFactory_BGSCollisionLa
     return 99;
 }
 
-// @f4 0x1404a8290
+// @f4 0x1404a8290  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1743,7 +1743,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(void* rc
     return rdx + (offset * 8);
 }
 
-// @f4 0x1404a82b0
+// @f4 0x1404a82b0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1755,14 +1755,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(void* 
     return rdx + (offset * 8);
 }
 
-// @f4 0x1404a82d0
+// @f4 0x1404a82d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1404a82e0
+// @f4 0x1404a82e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1783,20 +1783,20 @@ bool ScrapPointerArray::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Initial
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1404a8340
+// @f4 0x1404a8340  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 {
 }
 
-// @f4 0x1404a8350
+// @f4 0x1404a8350  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey(void* self) { return self; }
 
-// @f4 0x1404a8360
+// @f4 0x1404a8360  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCollisionLayer(void* self) { return self; }
 
-// @f4 0x1404a8370
+// @f4 0x1404a8370  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSCollisionLayer[];
@@ -1806,7 +1806,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer()
     return BSTScatterTableKernel_deadbeef_BGSCollisionLayer;
 }
 
-// @f4 0x1404a8380
+// @f4 0x1404a8380  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1818,7 +1818,7 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue(UnkO
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue
 
-// @f4 0x1404a8390
+// @f4 0x1404a8390  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSCollisionLayer {
 struct UnkObject {
     uint64_t unk00;
@@ -1830,7 +1830,7 @@ void* BSTScatterTableEntry_QValue_BGSCollisionLayer(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSCollisionLayer
 
-// @f4 0x1404a83a0
+// @f4 0x1404a83a0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSCollisionLayer {
@@ -1891,7 +1891,7 @@ void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1404a84c0
+// @f4 0x1404a84c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -1942,7 +1942,7 @@ bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator
 
-// @f4 0x1404a8610
+// @f4 0x1404a8610  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCollisionLayer(HashMap* map);
@@ -1964,7 +1964,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAll
     }
 }
 
-// @f4 0x1404a86a0
+// @f4 0x1404a86a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1999,7 +1999,7 @@ bool BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize(PointerArray* arra
 }
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429cfbd0
+// @f4 0x1429cfbd0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:30
 namespace ns_init_CollisionLayerMap {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2013,7 +2013,7 @@ void init_CollisionLayerMap()
 }
 }   // namespace ns_init_CollisionLayerMap
 
-// @f4 0x1429cfbe0
+// @f4 0x1429cfbe0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:28
 extern void* sCollisionLayerFactory;
 extern void* ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

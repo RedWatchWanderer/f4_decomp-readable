@@ -6,7 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x1406882d0
+// @f4 0x1406882d0  shared/facegen/BSFaceGenUtils.cpp:285
 namespace ns_BSFaceGenUtils_MergeFaceGenCoord {
 namespace std {
 struct _Container_base0 {
@@ -132,7 +132,7 @@ void MergeFaceGenCoord(const FR2MatrixVTC<float> (&arCopyFromCoord1)[2][2], cons
 }
 }   // namespace ns_BSFaceGenUtils_MergeFaceGenCoord
 
-// @f4 0x140689040
+// @f4 0x140689040  shared/facegen/BSFaceGenUtils.cpp:215
 namespace ns_BSFaceGenUtils_ClampCoord {
 // addr: 0x140689040
 // src: reasoned; PC_PDB_2019 0x140689040 (BSFaceGenUtils::ClampCoord)
@@ -183,7 +183,7 @@ void BSFaceGenUtils_ClampCoord(FR2MatrixVTC (&arCoord)[2][2], float clampVal)
 }
 }   // namespace ns_BSFaceGenUtils_ClampCoord
 
-// @f4 0x1406911d0
+// @f4 0x1406911d0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSFaceGenUtils {
 namespace BSFaceGenUtils {
     struct BoneData {

@@ -7,7 +7,7 @@
 #include "types/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x1420f0690
+// @f4 0x1420f0690  bsmenu/components/BSGFxObject.cpp:26
 void BSFixedStringCS_ctor_char(void* str, const char* text); // constructs a fixed string
 
 // src: reasoned
@@ -28,7 +28,7 @@ NamedValue::NamedValue(const char* n, void* o, uint32_t v)
     value = v;
 }
 
-// @f4 0x1420f06d0
+// @f4 0x1420f06d0  bsmenu/components/BSGFxObject.cpp:31
 namespace ns_BSGFxObject_ctor {
 // Initialises the array allocator.  src: BSTArray
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* alloc);
@@ -66,7 +66,7 @@ Object::Object() : field0(0), field8(0)
 }
 }   // namespace ns_BSGFxObject_ctor
 
-// @f4 0x1420f0710
+// @f4 0x1420f0710  bsmenu/components/BSGFxObject.cpp:48
 namespace ns_BSGFxObject_ctor_BSGFxObjectInit {
 struct BSGFxObjectInit {
     uint8_t base[8];
@@ -99,7 +99,7 @@ BSGFxObject* BSGFxObject_ctor_BSGFxObjectInit(BSGFxObject* object, void* arParen
 }
 }   // namespace ns_BSGFxObject_ctor_BSGFxObjectInit
 
-// @f4 0x1420f0780
+// @f4 0x1420f0780  bsmenu/components/BSGFxObject.cpp:54
 namespace ns_BSGFxObject_ctor_Scaleform_Value {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -179,7 +179,7 @@ BSGFxObject::BSGFxObject(const Scaleform::GFx::Value& arValue)
 }
 }   // namespace ns_BSGFxObject_ctor_Scaleform_Value
 
-// @f4 0x1420f0840
+// @f4 0x1420f0840  bsmenu/components/BSGFxObject.cpp:66
 namespace ns_BSGFxObject_ctor_Value_char {
 namespace Scaleform {
 namespace GFx {
@@ -244,7 +244,7 @@ BSGFxObject::BSGFxObject(const Scaleform::GFx::Value& arFlashObject, const char*
 #endif
 }   // namespace ns_BSGFxObject_ctor_Value_char
 
-// @f4 0x1420f0880
+// @f4 0x1420f0880  bsmenu/components/BSGFxObject.cpp:72
 namespace ns_BSGFxObject_ctor_BSFixedStringCS {
 namespace Scaleform {
 namespace GFx {
@@ -303,7 +303,7 @@ public:
 BSGFxObject::BSGFxObject(const BSFixedStringCS& arValue) : Value(arValue.QString()) {}
 }   // namespace ns_BSGFxObject_ctor_BSFixedStringCS
 
-// @f4 0x1420f0a60
+// @f4 0x1420f0a60  bsmenu/components/BSGFxObject.cpp:310
 namespace ns_BSGFxObject_Invoke_uint {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* a, void* b, void* c, void* d, void* e, uint64_t f, bool g);
 
@@ -322,7 +322,7 @@ void BSGFxObject::BSGFxObject_Invoke_uint(void* name, void* presult, void* pargs
 }
 }   // namespace ns_BSGFxObject_Invoke_uint
 
-// @f4 0x1420f0aa0
+// @f4 0x1420f0aa0  bsmenu/components/BSGFxObject.cpp:316
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -336,7 +336,7 @@ void BSGFxObject_Invoke(char* self, char* name, char* presult)
     Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
 }
 
-// @f4 0x1420f0ae0
+// @f4 0x1420f0ae0  bsmenu/components/BSGFxObject.cpp:322
 void Scaleform_GFx_Value_ObjectInterface_HasMember(void* first, void* second, void* arg, bool kind);
 
 // Reasoned: forwards with whether the masked type (0x08 & 0x8f) is 10.
@@ -354,7 +354,7 @@ void BSGFxObject_HasMember_Object::BSGFxObject_HasMember(void* arg)
     Scaleform_GFx_Value_ObjectInterface_HasMember(first, second, arg, (flags & 0x8f) == 0xa);
 }
 
-// @f4 0x1420f0b10
+// @f4 0x1420f0b10  bsmenu/components/BSGFxObject.cpp:327
 namespace ns_BSGFxObject_GetMember_Scaleform {
 struct BSGFxObject {
     void* pObjectInterface;
@@ -375,7 +375,7 @@ void BSGFxObject::GetMember(void* name, void* pval)
 }
 }   // namespace ns_BSGFxObject_GetMember_Scaleform
 
-// @f4 0x1420f0b50
+// @f4 0x1420f0b50  bsmenu/components/BSGFxObject.cpp:332
 namespace ns_BSGFxObject_SetMember_Scaleform {
 struct BSGFxObject {
     void* pObjectInterface;
@@ -396,7 +396,7 @@ void BSGFxObject::SetMember(void* name, void* val)
 }
 }   // namespace ns_BSGFxObject_SetMember_Scaleform
 
-// @f4 0x1420f0b90
+// @f4 0x1420f0b90  bsmenu/components/BSGFxObject.cpp:337
 namespace ns_BSGFxObject_SetMember {
 struct BSGFxObject {
     void* pObjectInterface;
@@ -417,7 +417,7 @@ void BSGFxObject::SetMember(void* name, void* val)
 }
 }   // namespace ns_BSGFxObject_SetMember
 
-// @f4 0x1420f0bd0
+// @f4 0x1420f0bd0  bsmenu/components/BSGFxObject.cpp:342
 namespace ns_BSGFxObject_GetArraySize {
 namespace Scaleform
 {
@@ -500,7 +500,7 @@ uint32_t BSGFxObject_GetArraySize(const Scaleform::GFx::Value* value)
 }
 }   // namespace ns_BSGFxObject_GetArraySize
 
-// @f4 0x1420f0c80
+// @f4 0x1420f0c80  bsmenu/components/BSGFxObject.cpp:409
 namespace ns_BSGFxObject_ClearElements {
 struct BSGFxObject {
     void* pObjectInterface;
@@ -529,7 +529,7 @@ void BSGFxObject::ClearElements() {
 }
 }   // namespace ns_BSGFxObject_ClearElements
 
-// @f4 0x1420f0d00
+// @f4 0x1420f0d00  bsmenu/components/BSGFxObject.cpp:426
 namespace ns_BSGFxObject_PushBack {
 class Value;
 class ObjectInterface;
@@ -598,7 +598,7 @@ void Value::BSGFxObject_PushBack(const Value& arValue)
 }
 }   // namespace ns_BSGFxObject_PushBack
 
-// @f4 0x1420f0dc0
+// @f4 0x1420f0dc0  bsmenu/components/BSGFxObject.cpp:132
 namespace ns_BSGFxObject_GetMember {
 class ObjectInterface;
 
@@ -633,7 +633,7 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* apMembe
 }
 }   // namespace ns_BSGFxObject_GetMember
 
-// @f4 0x1420f0e00
+// @f4 0x1420f0e00  bsmenu/components/BSGFxObject.cpp:139
 void BSGFxObject_AcquireFlashObjectByMemberName(void*, void*);
 
 void* BSGFxObject_GetMemberObjectByPath(void* apArg1, void* apArg2)
@@ -642,7 +642,7 @@ void* BSGFxObject_GetMemberObjectByPath(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1420f0ea0
+// @f4 0x1420f0ea0  bsmenu/components/BSGFxObject.cpp:149
 namespace ns_BSGFxObject_GetMemberBool {
 struct MovieObjectInterface;
 
@@ -681,7 +681,7 @@ bool BSGFxObject::GetMemberBool(const char* apMemberName) const
 }
 }   // namespace ns_BSGFxObject_GetMemberBool
 
-// @f4 0x1420f0f10
+// @f4 0x1420f0f10  bsmenu/components/BSGFxObject.cpp:154
 namespace ns_BSGFxObject_GetMemberInt {
 struct ObjectInterface;
 struct BSGFxObject;
@@ -747,7 +747,7 @@ int BSGFxObject::GetMemberInt(const char* apMemberName) const
 }
 }   // namespace ns_BSGFxObject_GetMemberInt
 
-// @f4 0x1420f0f90
+// @f4 0x1420f0f90  bsmenu/components/BSGFxObject.cpp:165
 namespace ns_BSGFxObject_GetMemberUInt {
 struct BSGFxObject {
     void* pObjectInterface;
@@ -793,7 +793,7 @@ int32_t BSGFxObject::GetMemberUInt(void* apMemberName) const {
 }
 }   // namespace ns_BSGFxObject_GetMemberUInt
 
-// @f4 0x1420f1210
+// @f4 0x1420f1210  bsmenu/components/BSGFxObject.cpp:205
 namespace ns_BSGFxObject_SetMemberUInt {
 enum GFxValueType : unsigned int
 {
@@ -838,7 +838,7 @@ void BSGFxObject::SetMemberUInt(const char* apMemberName, unsigned int aValue)
 }
 }   // namespace ns_BSGFxObject_SetMemberUInt
 
-// @f4 0x1420f13a0
+// @f4 0x1420f13a0  bsmenu/components/BSGFxObject.cpp:238
 namespace ns_BSGFxObject_GetParentMovie {
 struct ObjectInterface
 {
@@ -860,7 +860,7 @@ void* BSGFxObject::BSGFxObject_GetParentMovie() const
 }
 }   // namespace ns_BSGFxObject_GetParentMovie
 
-// @f4 0x1420f1540
+// @f4 0x1420f1540  bsmenu/components/BSGFxObject.cpp:363
 extern "C" {
     void Scaleform_GFx_Movie_GetVariable(void* param1, void* param2);
 }
@@ -878,7 +878,7 @@ TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* arA
     return self;
 }
 
-// @f4 0x1420f1570
+// @f4 0x1420f1570  bsmenu/components/BSGFxObject.cpp:38
 namespace ns_ConstructActionScriptObject {
 struct Movie;
 struct Invocation
@@ -911,7 +911,7 @@ MovieValue* ConstructActionScriptObject(MovieValue* result, Movie* arParentMovie
 }
 }   // namespace ns_ConstructActionScriptObject
 
-// @f4 0x1420f15d0
+// @f4 0x1420f15d0  bsmenu/components/BSGFxObject.h:170
 namespace ns_BSGFxObject_InvokeT_int_unsigned_int {
 struct ObjectInterface;
 struct BSGFxObject;
@@ -972,7 +972,7 @@ void BSGFxObject_InvokeT_int_unsigned_int(BSGFxObject* receiver, const char* apM
 }
 }   // namespace ns_BSGFxObject_InvokeT_int_unsigned_int
 
-// @f4 0x1420f1690
+// @f4 0x1420f1690  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSGFxFunctionBase {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1008,7 +1008,7 @@ void* UsesBSGFXFunctionHandler_ctor(void* array)
     return array;
 }
 
-// @f4 0x142b15220
+// @f4 0x142b15220  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

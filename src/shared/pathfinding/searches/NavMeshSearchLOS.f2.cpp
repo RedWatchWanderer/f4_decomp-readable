@@ -16,7 +16,7 @@
 #include "types/PathingRequestLOS.h"
 #include "types/BSPathingLOSMap.h"
 
-// @f4 0x14078a9e0
+// @f4 0x14078a9e0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:66
 namespace ns_NavMeshSearchLOS_BuildNodePath {
 class NiPoint3 {
 public:
@@ -232,7 +232,7 @@ bool NavMeshSearchLOS::BuildNodePath(
 }
 }   // namespace ns_NavMeshSearchLOS_BuildNodePath
 
-// @f4 0x14078ade0
+// @f4 0x14078ade0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:144
 namespace ns_NavMeshSearchLOS_SetNodeData {
 struct BSNavmesh;    // src: PDB 1.10.155
 
@@ -339,7 +339,7 @@ void NavMeshSearchLOS::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNav
 }
 }   // namespace ns_NavMeshSearchLOS_SetNodeData
 
-// @f4 0x14078b630
+// @f4 0x14078b630  shared/pathfinding/searches/NavMeshSearchLOS.cpp:305
 struct Point { volatile float x; volatile float y; volatile float z; };
 
 struct vc0 {

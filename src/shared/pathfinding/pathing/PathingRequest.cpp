@@ -14,7 +14,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14077b570
+// @f4 0x14077b570  shared/pathfinding/pathing/PathingRequest.cpp:27
 namespace ns_PathingRequest_ctor {
 extern char PathingRequest_vftable;
 
@@ -29,7 +29,7 @@ VtableObject* PathingRequest_ctor(VtableObject* object)
 }
 }   // namespace ns_PathingRequest_ctor
 
-// @f4 0x14077b5a0
+// @f4 0x14077b5a0  shared/pathfinding/pathing/PathingRequest.cpp:33
 namespace ns_PathingRequest_dtor {
 extern const char PathingRequest_vftable[];
 void BSPathingRequest_dtor(DispatchObject* self);
@@ -41,7 +41,7 @@ void PathingRequest_dtor(DispatchObject* self)
 }
 }   // namespace ns_PathingRequest_dtor
 
-// @f4 0x14077b5c0
+// @f4 0x14077b5c0  shared/pathfinding/pathing/PathingRequest.cpp:39
 namespace ns_PathingRequest_ctor_2 {
 class PathingRequest;
 extern "C" void BSPathingRequest_ctor(void* self);
@@ -57,7 +57,7 @@ extern "C" void* PathingRequest_ctor_2(PathingRequest* self, void* aRequest)
 }
 }   // namespace ns_PathingRequest_ctor_2
 
-// @f4 0x14077b600
+// @f4 0x14077b600  shared/pathfinding/pathing/PathingRequest.cpp:47
 namespace ns_PathingRequest_GetType {
 extern int icrc_PathingRequest;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -72,7 +72,7 @@ int PathingRequest_GetType()
 }
 }   // namespace ns_PathingRequest_GetType
 
-// @f4 0x14077b640
+// @f4 0x14077b640  shared/pathfinding/pathing/PathingRequest.cpp:54
 namespace ns_PathingRequest_GetClassType {
 extern int icrc_PathingRequest;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -87,7 +87,7 @@ int PathingRequest_GetClassType()
 }
 }   // namespace ns_PathingRequest_GetClassType
 
-// @f4 0x14077b680
+// @f4 0x14077b680  shared/pathfinding/pathing/PathingRequest.cpp:65
 void BSPathingRequest_Write();
 
 void PathingRequest_Write(void)
@@ -96,7 +96,7 @@ void PathingRequest_Write(void)
     return;
 }
 
-// @f4 0x14077b690
+// @f4 0x14077b690  shared/pathfinding/pathing/PathingRequest.cpp:73
 void BSPathingRequest_Read();
 
 void PathingRequest_Read(void)
@@ -105,7 +105,7 @@ void PathingRequest_Read(void)
     return;
 }
 
-// @f4 0x14077b6a0
+// @f4 0x14077b6a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequest {
 class PathingRequest;
 
@@ -168,7 +168,7 @@ PathingRequestCreator* PathingRequestCreator::AutoRegisterCreator_ctor_PathingRe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequest
 
-// @f4 0x14077b6f0
+// @f4 0x14077b6f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequest {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -220,7 +220,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequest, BSPathingRequest >, BSTSma
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequest
 
-// @f4 0x14077b740
+// @f4 0x14077b740  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequest;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequest;
@@ -417,7 +417,7 @@ PathingRequest* PathingRequest_scalar_deleting_dtor(PathingRequest* request, uin
 }
 }   // namespace ns_PathingRequest_scalar_deleting_dtor
 
-// @f4 0x14077b9f0
+// @f4 0x14077b9f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Create {
 struct BSPathingRequest;
 
@@ -449,7 +449,7 @@ BSPathingRequest* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Create
 
-// @f4 0x14077ba60
+// @f4 0x14077ba60  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -463,7 +463,7 @@ void BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy(void*, BSPathingR
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x142a65a80
+// @f4 0x142a65a80  shared/pathfinding/pathing/PathingRequest.cpp:21
 namespace ns_init_autoRegisterPathingRequest {
 struct PathingTypeRegistration;
 

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x14220ac20
+// @f4 0x14220ac20  Scaleform/gfx/GFx_Input.cpp:125
 namespace ns_Scaleform_GFx_InputEventsQueue_ctor {
 struct InputEventsQueue;
 
@@ -28,7 +28,7 @@ InputEventsQueue* Scaleform_GFx_InputEventsQueue_ctor(InputEventsQueue* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_ctor
 
-// @f4 0x14220ac40
+// @f4 0x14220ac40  Scaleform/gfx/GFx_Input.cpp:28
 namespace ns_Scaleform_GFx_MouseState_ctor {
 struct MouseState
 {
@@ -59,7 +59,7 @@ MouseState* Scaleform_GFx_MouseState_ctor(MouseState* object)
 }
 }   // namespace ns_Scaleform_GFx_MouseState_ctor
 
-// @f4 0x14220ac80
+// @f4 0x14220ac80  Scaleform/kernel/sf_array.h:487
 namespace ns_Scaleform_ArrayBase_operator_index_WeakPtr {
 namespace Scaleform {
 
@@ -92,7 +92,7 @@ WeakPtr<GFx::InteractiveObject>& InteractiveObjectWeakArray::Scaleform_ArrayBase
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_index_WeakPtr
 
-// @f4 0x14220ac90
+// @f4 0x14220ac90  Scaleform/gfx/GFx_Input.cpp:273
 namespace ns_Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -135,7 +135,7 @@ void Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputE
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent
 
-// @f4 0x14220acf0
+// @f4 0x14220acf0  Scaleform/gfx/GFx_Input.cpp:141
 namespace ns_Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry {
 struct InputEventsQueue
 {
@@ -168,7 +168,7 @@ uint8_t*InputEventsQueue::AddEmptyQueueEntry()
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry
 
-// @f4 0x14220ad60
+// @f4 0x14220ad60  Scaleform/gfx/GFx_Input.cpp:222
 namespace ns_Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent {
 struct EventData
 {
@@ -193,7 +193,7 @@ void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, unsigned l
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent
 
-// @f4 0x14220adb0
+// @f4 0x14220adb0  Scaleform/gfx/GFx_Input.cpp:285
 namespace ns_Scaleform_GFx_InputEventsQueue_AddGeolocationEvent {
 struct RingBuffer;
 
@@ -231,7 +231,7 @@ Node* Scaleform_GFx_InputEventsQueue_AddGeolocationEvent(void* context, int idGe
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddGeolocationEvent
 
-// @f4 0x14220ae40
+// @f4 0x14220ae40  Scaleform/gfx/GFx_Input.cpp:208
 namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyEvent {
 struct KeyModifiers
 {
@@ -277,7 +277,7 @@ void InputEventsQueue::Scaleform_GFx_InputEventsQueue_AddKeyEvent(unsigned long 
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddKeyEvent
 
-// @f4 0x14220aea0
+// @f4 0x14220aea0  Scaleform/gfx/GFx_Input.cpp:173
 namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent {
 struct RingBuffer;
 
@@ -318,7 +318,7 @@ Object* InputEventsQueue::AddMouseButtonEvent(unsigned int mouseIndex, float* po
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent
 
-// @f4 0x14220af20
+// @f4 0x14220af20  Scaleform/gfx/GFx_Input.cpp:161
 struct Slot
 {
     uint32_t x;
@@ -342,7 +342,7 @@ void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t 
     }
 }
 
-// @f4 0x14220af60
+// @f4 0x14220af60  Scaleform/gfx/GFx_Input.cpp:189
 namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseWheel {
 struct RingBuffer;
 
@@ -384,7 +384,7 @@ Object* InputEventsQueue::AddMouseWheel(unsigned int mouseIndex, const float* po
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseWheel
 
-// @f4 0x14220afe0
+// @f4 0x14220afe0  Scaleform/gfx/GFx_Input.cpp:301
 namespace ns_Scaleform_GFx_InputEventsQueue_AddStatusEvent {
 namespace Scaleform
 {
@@ -425,7 +425,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddStatusEvent
 
-// @f4 0x14220b080
+// @f4 0x14220b080  Scaleform/gfx/GFx_Input.cpp:440
 namespace ns_Scaleform_GFx_EventId_ConvertKeyCodeToAscii {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Input.cpp, EventId::ConvertKeyCodeToAscii
 // src: PC_PDB_2019 0x14220b080
@@ -490,7 +490,7 @@ UByte Scaleform::GFx::EventId::ConvertKeyCodeToAscii() const
 }
 }   // namespace ns_Scaleform_GFx_EventId_ConvertKeyCodeToAscii
 
-// @f4 0x14220b0f0
+// @f4 0x14220b0f0  Scaleform/gfx/GFx_Input.cpp:412
 namespace ns_Scaleform_GFx_EventId_ConvertToButtonKeyCode {
 struct EventId {
     unsigned long long unk00;
@@ -526,7 +526,7 @@ int LocalFn(const EventId* ev) {
 }
 }   // namespace ns_Scaleform_GFx_EventId_ConvertToButtonKeyCode
 
-// @f4 0x14220b220
+// @f4 0x14220b220  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr {
 // src: REASONED: the weak-pointer slot destructor — drops the last strong reference through
 // the global reference manager; the map's own name is a template instantiation.
@@ -573,7 +573,7 @@ void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* p)
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr
 
-// @f4 0x14220b240
+// @f4 0x14220b240  Scaleform/gfx/GFx_Input.h:225
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry {
 // An object whose second word is handed out by address.
 struct InputEventsQueueEntry
@@ -590,13 +590,13 @@ uint64_t* InputEventsQueueEntry::GetAccelerometerEntry()
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry
 
-// @f4 0x14220b250
+// @f4 0x14220b250  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_WeakPtr(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x14220b260
+// @f4 0x14220b260  Scaleform/gfx/GFx_Input.cpp:312
 namespace ns_Scaleform_GFx_InputEventsQueue_GetEntry {
 namespace Scaleform
 {
@@ -691,7 +691,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_GetEntry
 
-// @f4 0x14220b310
+// @f4 0x14220b310  Scaleform/gfx/GFx_Input.h:222
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry {
 // An object whose second word is handed out by address.
 struct InputEventsQueueEntry
@@ -708,7 +708,7 @@ uint64_t* InputEventsQueueEntry::GetGamePadAnalogEntry()
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry
 
-// @f4 0x14220b320
+// @f4 0x14220b320  Scaleform/gfx/GFx_Input.h:228
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry {
 // An object whose second word is handed out by address.
 struct InputEventsQueueEntry
@@ -725,7 +725,7 @@ uint64_t* InputEventsQueueEntry::GetGeolocationEntry()
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry
 
-// @f4 0x14220b330
+// @f4 0x14220b330  Scaleform/gfx/GFx_Input.h:213
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry {
 // An object whose second word is handed out by address.
 struct InputEventsQueueEntry
@@ -742,7 +742,7 @@ uint64_t* InputEventsQueueEntry::GetKeyEntry()
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry
 
-// @f4 0x14220b480
+// @f4 0x14220b480  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -865,7 +865,7 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject
 
-// @f4 0x14220b520
+// @f4 0x14220b520  Scaleform/gfx/GFx_Input.cpp:33
 void Scaleform_GFx_MouseState_ResetState(int64_t self)
 {
   *(uint8_t *)(self + 0x4c) = *(uint8_t *)(self + 0x4c) & 0xe0;
@@ -876,7 +876,7 @@ void Scaleform_GFx_MouseState_ResetState(int64_t self)
   return;
 }
 
-// @f4 0x14220b540
+// @f4 0x14220b540  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_WeakPtr {
 namespace Scaleform {
 namespace GFx { class InteractiveObject; }
@@ -931,7 +931,7 @@ void ArrayBase<WeakArrayData>::Resize(size_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_WeakPtr
 
-// @f4 0x14220b5a0
+// @f4 0x14220b5a0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject {
 struct Object
 {
@@ -959,7 +959,7 @@ void Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject(Object* object, uint64
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_WeakPtr_InteractiveObject
 
-// @f4 0x14220b600
+// @f4 0x14220b600  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject {
 // Scaleform array storage (SF_Array.h): resizing an array without constructing new elements; shrinking destroys
 // the dropped elements (last first) and may release memory, growing reserves 25% extra.
@@ -1184,7 +1184,7 @@ template void ArrayDataBase<WeakPtr<GFx::InteractiveObject>, AllocatorLH<WeakPtr
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_WeakPtr_InteractiveObject
 
-// @f4 0x14220b6c0
+// @f4 0x14220b6c0  Scaleform/gfx/GFx_Input.cpp:107
 namespace ns_Scaleform_GFx_MouseState_SetMouseButtonDownEntity {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Input.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1542,7 +1542,7 @@ void MouseState::SetMouseButtonDownEntity(unsigned buttonIdx, InteractiveObject*
 }}
 }   // namespace ns_Scaleform_GFx_MouseState_SetMouseButtonDownEntity
 
-// @f4 0x14220b7b0
+// @f4 0x14220b7b0  Scaleform/gfx/GFx_Input.cpp:51
 namespace ns_Scaleform_GFx_MouseState_UpdateState {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Input.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1924,7 +1924,7 @@ void MouseState::UpdateState(const InputEventsQueue::QueueEntry& qe)
 }}
 }   // namespace ns_Scaleform_GFx_MouseState_UpdateState
 
-// @f4 0x142b1b100
+// @f4 0x142b1b100  Scaleform/kernel/sf_hash.h:518
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

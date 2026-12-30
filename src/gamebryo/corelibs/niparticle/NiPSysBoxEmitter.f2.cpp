@@ -8,7 +8,7 @@
 #include <cmath>
 #include "types/NiPSysBoxEmitter.h"
 
-// @f4 0x141c6cc00
+// @f4 0x141c6cc00  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:116
 // NiPSysBoxEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysBoxEmitter fields are the same.
 
@@ -20,7 +20,7 @@ bool NiPSysBoxEmitter_IsEqual(NiPSysBoxEmitter* self, NiPSysBoxEmitter* pkObject
 	return NiPSysVolumeEmitter_IsEqual(self, pkObject) && self->m_fEmitterWidth == pkObject->m_fEmitterWidth && self->m_fEmitterHeight == pkObject->m_fEmitterHeight && self->m_fEmitterDepth == pkObject->m_fEmitterDepth;
 }
 
-// @f4 0x142af3080
+// @f4 0x142af3080  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysBoxEmitter;
@@ -36,7 +36,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoxEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysBoxEmitter = result;
 }
 
-// @f4 0x142af30a0
+// @f4 0x142af30a0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

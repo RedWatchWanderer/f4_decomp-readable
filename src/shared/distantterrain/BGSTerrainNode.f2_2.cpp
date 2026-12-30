@@ -5,7 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 
-// @f4 0x1407c7210
+// @f4 0x1407c7210  shared/distantterrain/BGSTerrainNode.cpp:764
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS

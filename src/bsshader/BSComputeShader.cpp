@@ -11,7 +11,7 @@
 #include "types/BSShaderManager.h"
 #include "types/BSComputeShader.h"
 
-// @f4 0x1428dccb0
+// @f4 0x1428dccb0  bsshader/BSComputeShader.cpp:22
 namespace ns_BSComputeShader_ctor {
 extern "C" {
     extern long NiRefObject_ms_uiObjects;
@@ -76,7 +76,7 @@ BSComputeShader::BSComputeShader(char const* apFXPFilename) throw()
 }
 }   // namespace ns_BSComputeShader_ctor
 
-// @f4 0x1428dcd30
+// @f4 0x1428dcd30  bsshader/BSComputeShader.cpp:30
 namespace ns_BSComputeShader_dtor {
 // Releases the shader object held at self+0x18.  src: reasoned name
 extern "C" void BSShaderManager_UnregisterShaderLoader(void* shader);
@@ -122,7 +122,7 @@ void BSComputeShader_Destroy(BSComputeShaderObject* self)
 }
 }   // namespace ns_BSComputeShader_dtor
 
-// @f4 0x1428dcd90
+// @f4 0x1428dcd90  bsshader/BSComputeShader.cpp:39
 namespace ns_BSComputeShader_Run {
 // Target: BSComputeShader_Run (100 bytes)
 namespace BSGraphics {
@@ -173,7 +173,7 @@ void ShaderSet::Dispatch(unsigned int auiTechniqueID, unsigned int auiThreadsX, 
 }
 }   // namespace ns_BSComputeShader_Run
 
-// @f4 0x1428dce00
+// @f4 0x1428dce00  bsshader/BSComputeShader.cpp:106
 namespace ns_BSComputeShader_LoadTechniquesFromStream {
 struct CacheStream {
   void *resource;
@@ -281,7 +281,7 @@ unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
 }
 }   // namespace ns_BSComputeShader_LoadTechniquesFromStream
 
-// @f4 0x1428dd050
+// @f4 0x1428dd050  bsshader/BSComputeShader.cpp:132
 class BSIStream;
 
 
@@ -291,7 +291,7 @@ void BSComputeShader::ReloadShaders(BSIStream* apStream) {
     LoadTechniquesFromStream(apStream);
 }
 
-// @f4 0x1428dd060
+// @f4 0x1428dd060  bsshader/BSComputeShader.cpp:137
 namespace ns_BSComputeShader_FreeComputeShaders {
 extern unsigned char BSGraphics_gRenderer[];
 extern void __fastcall BSGraphics_Renderer_DestroyShader_ComputeShader(void* renderer, void* shader); // src: PDB 1.10.155 BSGraphics::Renderer::DestroyShader

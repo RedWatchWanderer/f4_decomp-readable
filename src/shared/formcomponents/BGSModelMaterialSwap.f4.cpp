@@ -5,7 +5,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/TESModel.h"
 
-// @f4 0x140052f20
+// @f4 0x140052f20  shared/formcomponents/BGSModelMaterialSwap.cpp:177
 namespace ns_BGSModelMaterialSwap_CopyComponent {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -50,7 +50,7 @@ void BGSModelMaterialSwap::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_BGSModelMaterialSwap_CopyComponent
 
-// @f4 0x1429a2920
+// @f4 0x1429a2920  shared/formcomponents/BGSModelMaterialSwap.cpp:78
 namespace ns_init_bRenamePropertiesOnMaterialSwap {
 // src: PC_PDB_2019 0x1429a2920: bRenamePropertiesOnMaterialSwap. One definition, two functions: its dynamic initializer 0x1429a2920 and its atexit
 // destructor 0x142b52890.

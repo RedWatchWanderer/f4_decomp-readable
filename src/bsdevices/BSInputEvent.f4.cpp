@@ -5,7 +5,7 @@
 #include "types/InputEvent.h"
 #include "types/BSInputEventQueue.h"
 
-// @f4 0x141b2d300
+// @f4 0x141b2d300  bsdevices/BSInputEvent.cpp:296
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);

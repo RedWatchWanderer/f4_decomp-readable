@@ -32,7 +32,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c38cc0
+// @f4 0x141c38cc0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:147
 namespace ns_NiBSplinePoint3Interpolator_CopyMembers {
 struct NiBSplinePoint3Interpolator;
 struct Arg1;
@@ -69,7 +69,7 @@ void NiBSplinePoint3Interpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_CopyMembers
 
-// @f4 0x141c38d00
+// @f4 0x141c38d00  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:163
 namespace ns_NiBSplinePoint3Interpolator_LoadBinary {
 // NiBSplinePoint3Interpolator, virtual function slot 27.  src: RTTI (owner field)
 // Helpers are bound to their addresses in the shared symbol map.
@@ -110,7 +110,7 @@ void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, Spli
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_LoadBinary
 
-// @f4 0x141c38d50
+// @f4 0x141c38d50  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:171
 void NiBSplineInterpolator_LinkObject();
 
 void NiBSplinePoint3Interpolator_LinkObject(void)
@@ -119,7 +119,7 @@ void NiBSplinePoint3Interpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c38d60
+// @f4 0x141c38d60  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:176
 unsigned char NiBSplineInterpolator_RegisterStreamables();
 
 bool NiBSplinePoint3Interpolator_RegisterStreamables()
@@ -128,7 +128,7 @@ bool NiBSplinePoint3Interpolator_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c38d80
+// @f4 0x141c38d80  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:185
 namespace ns_NiBSplinePoint3Interpolator_SaveBinary {
 // Writes a point B-spline interpolator: its base class's data, its constant value, then its control-point
 // handle.
@@ -205,7 +205,7 @@ void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SaveBinary(NiStrea
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_SaveBinary
 
-// @f4 0x141c38e40
+// @f4 0x141c38e40  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:159
 namespace ns_NiBSplinePoint3Interpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -305,7 +305,7 @@ NiObject* NiBSplinePoint3Interpolator::CreateObject()
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_CreateObject
 
-// @f4 0x141c38f00
+// @f4 0x141c38f00  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:27
 namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData {
 class NiBSplineBasisData;
 class NiBSplineData;
@@ -346,7 +346,7 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpo
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData
 
-// @f4 0x141c38f50
+// @f4 0x141c38f50  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:34
 namespace ns_NiBSplinePoint3Interpolator_ctor_NiPoint3 {
 struct NiBSplinePoint3Interpolator;
 struct NiPoint3;
@@ -383,7 +383,7 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSpline
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiPoint3
 
-// @f4 0x141c39080
+// @f4 0x141c39080  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:38
 class NiBSplineCompPoint3Interpolator;
 
 bool NiBSplinePoint3Interpolator_IsPoint3ValueSupported(const NiBSplineCompPoint3Interpolator*)
@@ -391,7 +391,7 @@ bool NiBSplinePoint3Interpolator_IsPoint3ValueSupported(const NiBSplineCompPoint
     return true;
 }
 
-// @f4 0x141c39090
+// @f4 0x141c39090  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:107
 struct Vec3 { float x, y, z; };
 
 class Refd
@@ -428,7 +428,7 @@ void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* p)
     }
 }
 
-// @f4 0x141c390e0
+// @f4 0x141c390e0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:43
 class NiBSplineCompPoint3Interpolator;
 
 unsigned int NiBSplinePoint3Interpolator_GetChannelCount(const NiBSplineCompPoint3Interpolator*)
@@ -436,7 +436,7 @@ unsigned int NiBSplinePoint3Interpolator_GetChannelCount(const NiBSplineCompPoin
     return 1u;
 }
 
-// @f4 0x141c390f0
+// @f4 0x141c390f0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:90
 namespace ns_NiBSplinePoint3Interpolator_GetDimension {
 class NiBSplinePoint3Interpolator;
 // Channel numbers of NiBSplineCompPoint3Interpolator.
@@ -451,7 +451,7 @@ uint32_t NiBSplinePoint3Interpolator_GetDimension(const NiBSplinePoint3Interpola
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetDimension
 
-// @f4 0x141c39110
+// @f4 0x141c39110  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:99
 namespace ns_NiBSplinePoint3Interpolator_GetDegree {
 class NiBSplinePoint3Interpolator;
 // Channel numbers of NiBSplineCompPoint3Interpolator.
@@ -466,7 +466,7 @@ uint32_t NiBSplinePoint3Interpolator_GetDegree(const NiBSplinePoint3Interpolator
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetDegree
 
-// @f4 0x141c39130
+// @f4 0x141c39130  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:77
 namespace ns_NiBSplinePoint3Interpolator_GetChannelPosed {
 struct NiBSplinePoint3Interpolator
 {
@@ -543,7 +543,7 @@ bool NiBSplinePoint3Interpolator_GetChannelPosed(NiBSplinePoint3Interpolator* ob
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetChannelPosed
 
-// @f4 0x141c39170
+// @f4 0x141c39170  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:116
 namespace ns_NiBSplinePoint3Interpolator_GetControlHandle {
 // The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -569,7 +569,7 @@ uint32_t NiBSplinePoint3Interpolator::GetControlHandle(uint16_t usChannel) const
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetControlHandle
 
-// @f4 0x141c39190
+// @f4 0x141c39190  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:129
 // Sets the data handle of a channel; only channel 0 has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -592,7 +592,7 @@ void NiBSplinePoint3Interpolator::SetControlHandle(uint32_t newHandle, uint16_t 
         handle = newHandle;
 }
 
-// @f4 0x141c391b0
+// @f4 0x141c391b0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:159
 void NiBSplinePoint3Interpolator_CreateObject();
 
 void CreateNS_NiBSplinePoint3Interpolator_Create(void)
@@ -622,7 +622,7 @@ void* NiBSplinePoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c39220
+// @f4 0x141c39220  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:27
 namespace ns_NiBSplinePoint3Interpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBSplinePoint3Interpolator_ms_RTTI;
@@ -639,7 +639,7 @@ const NiRTTI* NiBSplinePoint3Interpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetRTTI
 
-// @f4 0x141c39230
+// @f4 0x141c39230  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:66
 void NiInterpolator_Update();
 
 void NiBSplinePoint3Interpolator_Update(void)
@@ -648,7 +648,7 @@ void NiBSplinePoint3Interpolator_Update(void)
     return;
 }
 
-// @f4 0x141c39240
+// @f4 0x141c39240  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:67
 void NiInterpolator_Update_NiColorA();
 
 void NiBSplinePoint3Interpolator_Update_NiColorA(void)
@@ -657,7 +657,7 @@ void NiBSplinePoint3Interpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c39250
+// @f4 0x141c39250  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:65
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplinePoint3Interpolator_Update_NiQuatTransform(void)
@@ -666,7 +666,7 @@ void NiBSplinePoint3Interpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c39260
+// @f4 0x141c39260  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:68
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplinePoint3Interpolator_Update_NiQuaternion(void)
@@ -675,7 +675,7 @@ void NiBSplinePoint3Interpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c39270
+// @f4 0x141c39270  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.h:64
 void NiInterpolator_Update_bool();
 
 void NiBSplinePoint3Interpolator_Update_bool(void)
@@ -684,7 +684,7 @@ void NiBSplinePoint3Interpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1720
+// @f4 0x142af1720  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplinePoint3Interpolator_ms_RTTI;

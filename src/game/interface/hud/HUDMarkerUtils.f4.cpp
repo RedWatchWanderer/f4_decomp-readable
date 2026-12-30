@@ -33,7 +33,7 @@
 #include "NiAVObject.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140a3c050
+// @f4 0x140a3c050  game/interface/hud/HUDMarkerUtils.cpp:62
 namespace ns_CalculateCompassMarkersFunctor_CalculateCompassAngle {
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -161,7 +161,7 @@ void CalculateCompassMarkersFunctor::CalculateCompassAngle(BSPointerHandle<TESOb
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_CalculateCompassAngle
 
-// @f4 0x140a3c260
+// @f4 0x140a3c260  game/interface/hud/HUDMarkerUtils.cpp:136
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -461,7 +461,7 @@ void CalculateCompassMarkersFunctor::UpdateLocationMarkers()
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140a3c750
+// @f4 0x140a3c750  game/interface/hud/HUDMarkerUtils.cpp:225
 namespace ns_CalculateCompassMarkersFunctor_UpdateEnemyMarkers {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -628,7 +628,7 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_UpdateEnemyMarkers
 
-// @f4 0x140a3ca50
+// @f4 0x140a3ca50  game/interface/hud/HUDMarkerUtils.cpp:89
 namespace ns_HUDMarkerUtils_lambda_a1f1457e_operator_call {
 
 
@@ -956,7 +956,7 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
 }
 }   // namespace ns_HUDMarkerUtils_lambda_a1f1457e_operator_call
 
-// @f4 0x140a3cbd0
+// @f4 0x140a3cbd0  game/interface/hud/HUDMarkerUtils.cpp:150
 namespace ns_HUDMarkerUtils_lambda_e16ddf27_operator_call {
 class TESWorldSpace;
 

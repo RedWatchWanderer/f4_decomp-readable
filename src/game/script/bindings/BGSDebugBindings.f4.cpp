@@ -32,7 +32,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
 
-// @f4 0x1413b9130
+// @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
 namespace BSStringPool
 {
@@ -182,7 +182,7 @@ void st_Debug_CenterOnCell(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 }
 }   // namespace ns_GameScript_st_Debug_CenterOnCell
 
-// @f4 0x1413b9370
+// @f4 0x1413b9370  game/script/bindings/BGSDebugBindings.cpp:287
 namespace ns_GameScript_st_Debug_DumpAliasData {
 // src: PC_PDB_2019 0x1413b9370
 // GameScript::`anonymous namespace'::st_Debug_DumpAliasData (Game/Script/Bindings/BGSDebugBindings.cpp): the native
@@ -508,7 +508,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_st_Debug_DumpAliasData
 
-// @f4 0x1413b9570
+// @f4 0x1413b9570  game/script/bindings/BGSDebugBindings.cpp:313
 namespace ns_GameScript_st_Debug_DumpEventRegistrations {
 class StaticFunctionTag;
 class EventRegistrationLog;
@@ -661,7 +661,7 @@ void PapyrusDebug::DumpEventRegistrations(IVirtualMachine* apVM, uint32_t auiSta
 }
 }   // namespace ns_GameScript_st_Debug_DumpEventRegistrations
 
-// @f4 0x1413b9690
+// @f4 0x1413b9690  game/script/bindings/BGSDebugBindings.cpp:365
 namespace ns_GameScript_st_Debug_EnableDetection {
 namespace BSScript
 {
@@ -784,7 +784,7 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
 }
 }   // namespace ns_GameScript_st_Debug_EnableDetection
 
-// @f4 0x1413b99b0
+// @f4 0x1413b99b0  game/script/bindings/BGSDebugBindings.cpp:550
 namespace ns_GameScript_st_Debug_StartScriptProfiling {
 class BSFixedString
 {
@@ -989,7 +989,7 @@ void st_Debug_StartScriptProfiling(BSScript::IVirtualMachine* apVM, unsigned int
 } // namespace GameScript
 }   // namespace ns_GameScript_st_Debug_StartScriptProfiling
 
-// @f4 0x1413b9ee0
+// @f4 0x1413b9ee0  game/script/bindings/BGSDebugBindings.cpp:656
 namespace ns_GameScript_st_Debug_StopScriptProfiling {
 class BSFixedString  // src: RTTI
 {
@@ -1120,7 +1120,7 @@ void GameScript_st_Debug_StopScriptProfiling(IVirtualMachine* apVM, uint32_t aui
 }
 }   // namespace ns_GameScript_st_Debug_StopScriptProfiling
 
-// @f4 0x1413ba460
+// @f4 0x1413ba460  game/script/bindings/BGSDebugBindings.cpp:801
 namespace ns_GameScript_st_Debug_TraceUser {
 namespace BSStringPool { class Entry; }
 
@@ -1289,7 +1289,7 @@ bool st_Debug_TraceUser(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 }
 }   // namespace ns_GameScript_st_Debug_TraceUser
 
-// @f4 0x1413bc030
+// @f4 0x1413bc030  game/ai/AIProcess.h:1724
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ForEachActorKnowledge_lambda_da6d0106 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1399,7 +1399,7 @@ void AIProcess::ForEachActorKnowledge<DetectionStateClearer>(DetectionStateClear
 }   // namespace ns_AIProcess_ForEachActorKnowledge_lambda_da6d0106
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1413bc0c0
+// @f4 0x1413bc0c0  game/ai/ProcessLists.h:423
 namespace ns_ProcessLists_ForHighProcessArray_lambda_92bab009 {
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -1559,7 +1559,7 @@ void ProcessLists::ForHighProcessArray<lambda_92bab009aa1b143c341c5697f980fff6>(
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_lambda_92bab009
 
-// @f4 0x1413bc170
+// @f4 0x1413bc170  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_52 {
 class BSFixedString {
 public:
@@ -1668,7 +1668,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_52
 
-// @f4 0x1413bc200
+// @f4 0x1413bc200  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint {
 class BSFixedString {
 public:
@@ -1777,7 +1777,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint
 
-// @f4 0x1413bc290
+// @f4 0x1413bc290  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_128 {
 class BSFixedString {
 public:
@@ -1886,7 +1886,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_128
 
-// @f4 0x1413bc320
+// @f4 0x1413bc320  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89 {
 class BSFixedString {
 public:
@@ -1995,7 +1995,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89
 
-// @f4 0x1413bc3b0
+// @f4 0x1413bc3b0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319 {
 class BSFixedString {
 public:
@@ -2104,7 +2104,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319
 
-// @f4 0x1413bc550
+// @f4 0x1413bc550  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_Object {
 // src: PC_PDB_2019 0x1413bc550
 
@@ -2301,7 +2301,7 @@ template NativeFunction1<StaticFunctionTag, void, Object*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_Object
 
-// @f4 0x1413bc650
+// @f4 0x1413bc650  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR {
 // src: PC_PDB_2019 0x1413bc650
 
@@ -2505,7 +2505,7 @@ template NativeFunction1<StaticFunctionTag, void, TESObjectREFR*>::NativeFunctio
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR
 
-// @f4 0x1413bc750
+// @f4 0x1413bc750  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_TESQuest_ctor {
 // src: PC_PDB_2019 0x1413bc750
 
@@ -2709,7 +2709,7 @@ template NativeFunction1<StaticFunctionTag, void, TESQuest*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_TESQuest_ctor
 
-// @f4 0x1413bca40
+// @f4 0x1413bca40  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_Object {
 // src: PC_PDB_2019 0x1413bca40
 
@@ -2908,7 +2908,7 @@ template NativeFunction2<StaticFunctionTag, void, const BSFixedString&, Object*>
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_StaticFunctionTag_Object
 
-// @f4 0x1413bce00
+// @f4 0x1413bce00  game/script/bindings/BGSDebugBindings.cpp:237
 namespace ns_GameScript_AliasDumpFunctor_operator_call {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -3247,7 +3247,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
 } // namespace GameScript
 }   // namespace ns_GameScript_AliasDumpFunctor_operator_call
 
-// @f4 0x1413bd9a0
+// @f4 0x1413bd9a0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1 {
 namespace BSScript {
 
@@ -3309,7 +3309,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixe
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BSFixedString_1
 
-// @f4 0x1413be6b0
+// @f4 0x1413be6b0  game/script/bindings/BGSDebugBindings.cpp:121
 namespace ns_GameScript_LatentPlayerMover_MovePlayer {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -3730,7 +3730,7 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
 } // namespace GameScript
 }   // namespace ns_GameScript_LatentPlayerMover_MovePlayer
 
-// @f4 0x1413be920
+// @f4 0x1413be920  game/script/bindings/BGSDebugBindings.cpp:98
 namespace ns_GameScript_LatentPlayerMover_ProcessEvent {
 namespace BSScript
 {
@@ -3942,7 +3942,7 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
 } // namespace GameScript
 }   // namespace ns_GameScript_LatentPlayerMover_ProcessEvent
 
-// @f4 0x1413bebb0
+// @f4 0x1413bebb0  game/script/bindings/BGSDebugBindings.cpp:84
 namespace ns_GameScript_LatentPlayerMover_TryMovePlayer {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -4089,7 +4089,7 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
 } // namespace GameScript
 }   // namespace ns_GameScript_LatentPlayerMover_TryMovePlayer
 
-// @f4 0x142ad8850
+// @f4 0x142ad8850  game/script/bindings/BGSDebugBindings.cpp:40
 namespace ns_init_bVMEnableTrace {
 // src: PC_PDB_2019 0x142ad8850: bVMEnableTrace. One definition, two functions: its dynamic initializer 0x142ad8850 and its atexit
 // destructor 0x142bf9440.

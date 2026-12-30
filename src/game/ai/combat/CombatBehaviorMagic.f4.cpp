@@ -50,7 +50,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 
-// @f4 0x14115e800
+// @f4 0x14115e800  game/ai/combat/CombatBehaviorMagic.cpp:93
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
 
 template <class T>
@@ -691,7 +691,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
 }
 }   // namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem
 
-// @f4 0x14115ec60
+// @f4 0x14115ec60  game/ai/combat/CombatBehaviorMagic.cpp:126
 namespace ns_CombatBehaviorContextMagic_CastSpell {
 
 
@@ -1002,7 +1002,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 }
 }   // namespace ns_CombatBehaviorContextMagic_CastSpell
 
-// @f4 0x14115f230
+// @f4 0x14115f230  game/ai/combat/CombatBehaviorMagic.cpp:242
 namespace ns_CombatBehaviorContextMagic_CheckStartCast {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1283,7 +1283,7 @@ bool CombatBehaviorContextMagic::CheckStartCast() const
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckStartCast
 
-// @f4 0x14115f680
+// @f4 0x14115f680  game/ai/combat/CombatBehaviorMagic.cpp:327
 namespace ns_CombatBehaviorContextMagic_CheckDualCastSpells {
 class MagicItem;
 class CombatMagicCaster;
@@ -1619,7 +1619,7 @@ bool CombatBehaviorContextMagic::CheckDualCastSpells() const
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckDualCastSpells
 
-// @f4 0x14115f750
+// @f4 0x14115f750  game/ai/combat/CombatBehaviorMagic.cpp:336
 namespace ns_CombatBehaviorContextMagic_CheckDualCastCost {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1932,7 +1932,7 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() const
 }
 }   // namespace ns_CombatBehaviorContextMagic_CheckDualCastCost
 
-// @f4 0x14115f910
+// @f4 0x14115f910  game/ai/combat/CombatBehaviorMagic.cpp:362
 namespace ns_CombatBehaviorContextMagic_LoadGame {
 class HandleManager;
 class BaseFormComponent;
@@ -2488,7 +2488,7 @@ void CombatBehaviorContextMagic::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorContextMagic_LoadGame
 
-// @f4 0x1411600f0
+// @f4 0x1411600f0  game/ai/combat/CombatBehaviorMagic.cpp:553
 namespace ns_CombatBehaviorPrepareDualCast_Enter {
 class HandleManager;
 class BaseFormComponent;
@@ -3106,7 +3106,7 @@ void CombatBehaviorPrepareDualCast::Enter()
 }
 }   // namespace ns_CombatBehaviorPrepareDualCast_Enter
 
-// @f4 0x141160280
+// @f4 0x141160280  game/ai/combat/CombatBehaviorMagic.cpp:578
 namespace ns_CombatBehaviorPrepareDualCast_Update {
 class Actor;
 class TESObjectREFR;
@@ -3331,7 +3331,7 @@ void CombatBehaviorPrepareDualCast::Update() {
 }
 }   // namespace ns_CombatBehaviorPrepareDualCast_Update
 
-// @f4 0x141160470
+// @f4 0x141160470  game/ai/combat/CombatBehaviorMagic.cpp:49
 namespace ns_CombatBehaviorTreeMagic_Initialize {
 // CombatBehaviorTreeMagic, virtual function slot 0: builds the magic casting behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -3570,7 +3570,7 @@ void CombatBehaviorTreeMagic_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeMagic_Initialize
 
-// @f4 0x1411618e0
+// @f4 0x1411618e0  game/ai/combat/CombatBehaviorTree.inl:56
 namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
@@ -3679,7 +3679,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic
 
-// @f4 0x1411620f0
+// @f4 0x1411620f0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool {
 void CombatBehaviorTreeNode_ctor(void* node);
 
@@ -3713,7 +3713,7 @@ CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcen
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool
 
-// @f4 0x1411635c0
+// @f4 0x1411635c0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -3852,7 +3852,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(Comb
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Enter
 
-// @f4 0x141164030
+// @f4 0x141164030  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_LoadGame {
 
 

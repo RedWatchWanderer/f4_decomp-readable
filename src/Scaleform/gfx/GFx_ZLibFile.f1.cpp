@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ZLibFile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1424004c0
+// @f4 0x1424004c0  Scaleform/gfx/GFx_ZLibFile.cpp:280
 namespace Scaleform { namespace GFx {
 
 class ZLibFileImpl

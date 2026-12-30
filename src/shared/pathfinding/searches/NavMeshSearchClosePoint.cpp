@@ -25,7 +25,7 @@
 #include "shared/BSPathingLockData.h"
 #include "types/PathingRequestClosePoint.h"
 
-// @f4 0x140780b80
+// @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
 extern const void* const NavMeshSearchClosePoint_vftable[];
 extern uint8_t* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(uint8_t*);
@@ -40,7 +40,7 @@ uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
 }
 }   // namespace ns_NavMeshSearchClosePoint_ctor
 
-// @f4 0x140780bc0
+// @f4 0x140780bc0  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:92
 namespace ns_NavMeshSearchClosePoint_dtor {
 uint64_t AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(uint64_t);
 class PathingRequestClosePoint {
@@ -67,7 +67,7 @@ uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 }
 }   // namespace ns_NavMeshSearchClosePoint_dtor
 
-// @f4 0x140781a10
+// @f4 0x140781a10  bscore/BSTObjectArena.h:169
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle
@@ -124,7 +124,7 @@ AStarNode* BSTObjectArena_Allocate_NavMeshSearchClosePoint(void* arena, const BS
 }
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint
 
-// @f4 0x140781a80
+// @f4 0x140781a80  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator {
 struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
 class ScrapHeap;
@@ -148,7 +148,7 @@ void AllocateSufficient(BSFastNavmeshEdgeHandleArrayScrap& arArray, uint32_t aui
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
 
-// @f4 0x140781ac0
+// @f4 0x140781ac0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFastNavmeshTriLocation_BSScrapArrayAllocator {
 struct BSFastNavmeshTriLocation;  // BSFastNavmeshTriLocation
 class ScrapHeap;
@@ -172,7 +172,7 @@ void AllocateSufficient(BSFastNavmeshTriLocationArrayScrap& arArray, uint32_t au
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
-// @f4 0x140781b00
+// @f4 0x140781b00  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator {
 // Swap helper: exchanges two 24-byte records through a scratch buffer.
 void BSTArrayInternal_SwapElements(void* a, void* b, void* scratch, uint32_t size);
@@ -205,7 +205,7 @@ void ReverseItems(ReverseOwner* arArray, uint32_t auiStart, uint32_t auiEnd)
 }
 }   // namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
 
-// @f4 0x140781b70
+// @f4 0x140781b70  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* dst, void* src, void* tmp, uint32_t size);
 
@@ -231,7 +231,7 @@ extern "C" void ArrayReverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator(Cls*
 }
 }   // namespace ns_ArrayReverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
-// @f4 0x140781bd0
+// @f4 0x140781bd0  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct TraversalNode
 {
@@ -268,7 +268,7 @@ void BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHand
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140781c30
+// @f4 0x140781c30  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct TreeEntry
 {
@@ -325,7 +325,7 @@ void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(T
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140781da0
+// @f4 0x140781da0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator {
 class NiPoint3 {
 public:
@@ -367,7 +367,7 @@ void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::ConstructItems<c
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
-// @f4 0x140781ee0
+// @f4 0x140781ee0  bscore/bstarrayalg.h:197
 int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -382,7 +382,7 @@ int32_t Find_NavMeshSearchClosePoint(const void* self, const uint64_t* val, uint
     return idx;
 }
 
-// @f4 0x140781f30
+// @f4 0x140781f30  bspathfinding/astarsearch.h:610
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper {
 struct Object;
 struct Object2;
@@ -470,7 +470,7 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper
 
-// @f4 0x1407820f0
+// @f4 0x1407820f0  bspathfinding/astarsearch.h:450
 namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator {
 // BSTArrayBase::SetAllocSize  // src: PDB 1.10.155
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, void* functor, uint32_t capacity, uint32_t minCount, uint32_t itemSize);
@@ -624,7 +624,7 @@ void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_
 }
 }   // namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
 
-// @f4 0x1407822d0
+// @f4 0x1407822d0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint {
 typedef unsigned __int64 Key;
 typedef unsigned __int64 Value;
@@ -730,7 +730,7 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint
 
-// @f4 0x140782600
+// @f4 0x140782600  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2 {
 struct Block {
     void* word0;
@@ -794,7 +794,7 @@ bool BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMes
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2
 
-// @f4 0x1407826f0
+// @f4 0x1407826f0  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_Block {
     uint8_t data[0x540];
@@ -832,7 +832,7 @@ void BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_BSFastNavmeshEdge
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x1407827a0
+// @f4 0x1407827a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSNavmeshInfo {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
@@ -857,7 +857,7 @@ bool PointerArrayHolder::IsInArray_BSNavmeshInfo(void* const& arValue)
 }
 }   // namespace ns_IsInArray_BSNavmeshInfo
 
-// @f4 0x140782800
+// @f4 0x140782800  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
@@ -882,7 +882,7 @@ bool PointerArrayHolder::IsInArray_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmesh
 }
 }   // namespace ns_IsInArray_BSNavmeshInfo_BSScrapArrayAllocator_BSNavmeshInfo
 
-// @f4 0x140782860
+// @f4 0x140782860  bscore/bstarrayalg.inl:415
 namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator {
 struct Element
 {
@@ -912,7 +912,7 @@ void Reverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(Object* arArray)
 }
 }   // namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator
 
-// @f4 0x1407828c0
+// @f4 0x1407828c0  bscore/bstarrayalg.inl:415
 namespace ns_Reverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* tmp, uint32_t size);
 
@@ -945,7 +945,7 @@ extern "C" void Reverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator(Cls* arAr
 }
 }   // namespace ns_Reverse_BSFastNavmeshTriLocation_BSScrapArrayAllocator
 
-// @f4 0x140782920
+// @f4 0x140782920  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct BTreeEntry
 {
@@ -1004,7 +1004,7 @@ bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** arFunct
 }
 }   // namespace ns_BSTBTreePolicy_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x1407829c0
+// @f4 0x1407829c0  bspathfinding/astarsearch.h:404
 namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_BSScrapArrayAllocator {
 struct TargetObj {
     unsigned char pad000[0x110];
@@ -1063,7 +1063,7 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(TargetObj
 }
 }   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_BSScrapArrayAllocator
 
-// @f4 0x140782aa0
+// @f4 0x140782aa0  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
@@ -1075,7 +1075,7 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint
 
-// @f4 0x140782b40
+// @f4 0x140782b40  bspathfinding/astarqueue.h:77
 extern "C" {
     void memset_2(void* dest, void* src, size_t count);
 }
@@ -1113,7 +1113,7 @@ void* AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_ctor(void* sel
     return self;
 }
 
-// @f4 0x140782b70
+// @f4 0x140782b70  bspathfinding/astarsearch.h:281
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
 
@@ -1208,7 +1208,7 @@ AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::AStarSearch()
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor
 
-// @f4 0x140782c50
+// @f4 0x140782c50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 void BSTArrayBase_ctor(void*);
 
@@ -1220,7 +1220,7 @@ void* BSTArray_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(void* apArg
 }
 }   // namespace ns_BSTArray_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140782c80
+// @f4 0x140782c80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSNavmeshFlagFilters {
 void BSTArrayBase_ctor(void*);
 
@@ -1232,7 +1232,7 @@ void* BSTArray_ctor_BSNavmeshFlagFilters(void* apArg1)
 }
 }   // namespace ns_BSTArray_ctor_BSNavmeshFlagFilters
 
-// @f4 0x140782cd0
+// @f4 0x140782cd0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // Sets up a block pool holding 84 entries per block, takes its first block and resets it.
 
@@ -1281,7 +1281,7 @@ PoolOwner* BSTBTree_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(PoolOw
 }
 }   // namespace ns_BSTBTree_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140782d30
+// @f4 0x140782d30  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct PooledBlockHeader {
     char data[0x540];
@@ -1314,7 +1314,7 @@ PooledBlockList* BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140782d80
+// @f4 0x140782d80  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // Sets up a block pool holding 84 entries per block, takes its first block and resets it.
 
@@ -1363,7 +1363,7 @@ PoolOwner* BSTHashMapBase_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140782e00
+// @f4 0x140782e00  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ctor_BSFastNavmeshTriLocation {
 void BSTArrayBase_ctor(void*);
 
@@ -1375,7 +1375,7 @@ void* BSTSmallArray_ctor_BSFastNavmeshTriLocation(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_ctor_BSFastNavmeshTriLocation
 
-// @f4 0x140782e30
+// @f4 0x140782e30  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSNavmeshFlagFilters_FlagCosts_4_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -1387,7 +1387,7 @@ void* BSTSmallArray_BSNavmeshFlagFilters_FlagCosts_4_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_BSNavmeshFlagFilters_FlagCosts_4_ctor
 
-// @f4 0x140782f30
+// @f4 0x140782f30  bspathfinding/BSNavmeshFlagFilters.h:34
 namespace ns_BSNavmeshFlagFilters_ctor {
 // Constructs the array base.  src: reasoned name
 extern "C" void* BSTArrayBase_ctor(void* aBase);
@@ -1411,7 +1411,7 @@ BSNavmeshFlagFilters* BSNavmeshFlagFilters_ctor(BSNavmeshFlagFilters* self)
 }
 }   // namespace ns_BSNavmeshFlagFilters_ctor
 
-// @f4 0x140782fb0
+// @f4 0x140782fb0  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:54
 namespace ns_NavmeshSearchClosePointFilters_ctor {
 // src: PC_PDB_2019 0x140782fb0
 template <class T> class BSScrapArray { public: char data[0x20]; };
@@ -1497,7 +1497,7 @@ NavmeshSearchClosePointFilters::NavmeshSearchClosePointFilters(const BSPathingRe
 }
 }   // namespace ns_NavmeshSearchClosePointFilters_ctor
 
-// @f4 0x1407830f0
+// @f4 0x1407830f0  bspathfinding/BSNavmeshSearchFilters.h:83
 namespace ns_NavmeshSearchHighLevelSolutionFilter_ctor {
 struct NavmeshSearchHighLevelSolutionFilter;
 
@@ -1517,7 +1517,7 @@ NavmeshSearchHighLevelSolutionFilter* NavmeshSearchHighLevelSolutionFilter_ctor(
 }
 }   // namespace ns_NavmeshSearchHighLevelSolutionFilter_ctor
 
-// @f4 0x140783260
+// @f4 0x140783260  bspathfinding/astarsearch.h:290
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor {
 // Vtable of the A* search class instantiated over the BSFastNavmesh tri-location and edge-handle types.
 extern char AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable[];
@@ -1544,7 +1544,7 @@ void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(unsigne
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor
 
-// @f4 0x1407832d0
+// @f4 0x1407832d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // BSTArray_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1583,7 +1583,7 @@ void SmallArray::BSTArray_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
 }
 }   // namespace ns_BSTArray_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140783310
+// @f4 0x140783310  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSNavmeshFlagFilters {
 struct Object
 {
@@ -1609,7 +1609,7 @@ void BSTArray_dtor_BSNavmeshFlagFilters(Object* object)
 }
 }   // namespace ns_BSTArray_dtor_BSNavmeshFlagFilters
 
-// @f4 0x140783350
+// @f4 0x140783350  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSNavmesh_256 {
 // src: PC_PDB_2019 0x140783350
 // BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256> >
@@ -1699,7 +1699,7 @@ public:
 template class BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256> >;
 }   // namespace ns_BSTArray_dtor_BSNavmesh_256
 
-// @f4 0x140783400
+// @f4 0x140783400  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct Item
 {
@@ -1759,7 +1759,7 @@ void BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Pool* 
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x1407834c0
+// @f4 0x1407834c0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct PoolChunk {
     char items[0xc000];
@@ -2043,7 +2043,7 @@ void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 }
 }   // namespace ns_NavmeshSearchTriangleFlagFilter_dtor
 
-// @f4 0x140783790
+// @f4 0x140783790  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct PathingRequestClosePoint {
@@ -2189,7 +2189,7 @@ extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor
 }
 }   // namespace ns_NavMeshSearchClosePoint_scalar_deleting_dtor
 
-// @f4 0x140783b10
+// @f4 0x140783b10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -2231,7 +2231,7 @@ uint32_t BSTArray_Add_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(SmallPoin
 }
 }   // namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140783b90
+// @f4 0x140783b90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint {
 struct Object;
 struct BSFastNavmeshEdgeHandle;
@@ -2280,7 +2280,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
-// @f4 0x140783c10
+// @f4 0x140783c10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint {
 struct Object;
 struct BSFastNavmeshTriLocation;
@@ -2335,7 +2335,7 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
-// @f4 0x140783c90
+// @f4 0x140783c90  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_BSNavmeshFlagFilters {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -2362,7 +2362,7 @@ uint32_t Array::BSTArray_Add_BSNavmeshFlagFilters()
 }
 }   // namespace ns_BSTArray_Add_BSNavmeshFlagFilters
 
-// @f4 0x140783ce0
+// @f4 0x140783ce0  bspathfinding/BSNavmeshFlagFilters.h:57
 namespace ns_BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -2405,7 +2405,7 @@ void BSNavmeshFlagFilters::BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint(
 }
 }   // namespace ns_BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint
 
-// @f4 0x140783d80
+// @f4 0x140783d80  bspathfinding/BSNavmeshFlagFilters.h:101
 namespace ns_BSNavmeshFlagFilters_AddFlag_bool {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -2460,7 +2460,7 @@ void BSNavmeshFlagFilters::BSNavmeshFlagFilters_AddFlag_bool(uint32_t auiFlag, b
 }
 }   // namespace ns_BSNavmeshFlagFilters_AddFlag_bool
 
-// @f4 0x140783e20
+// @f4 0x140783e20  bspathfinding/astarqueue.h:101
 namespace ns_AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode {
 
 
@@ -2521,7 +2521,7 @@ void AStarQueue<T_LOCATION, T_EDGE>::AddNode(AStarNode<T_LOCATION, T_EDGE>* apNo
 template class AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>;
 }   // namespace ns_AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode
 
-// @f4 0x140783ea0
+// @f4 0x140783ea0  bspathfinding/astarsearch.h:338
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode {
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
@@ -2728,7 +2728,7 @@ AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::AddNode(
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode
 
-// @f4 0x140784060
+// @f4 0x140784060  bspathfinding/astarsearch.h:312
 namespace ns_AStarSearch_AddStartNode_NavMeshSearchClosePoint {
 struct Object
 {
@@ -2746,7 +2746,7 @@ void AStarSearch_AddStartNode_NavMeshSearchClosePoint(Object* object, void* aiKe
 }
 }   // namespace ns_AStarSearch_AddStartNode_NavMeshSearchClosePoint
 
-// @f4 0x140784090
+// @f4 0x140784090  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_AddStartNode_NavMeshSearchClosePoint_2 {
 struct Object
 {
@@ -2764,7 +2764,7 @@ void AStarSearch_AddStartNode_NavMeshSearchClosePoint_2(Object* object, void* ai
 }
 }   // namespace ns_AStarSearch_AddStartNode_NavMeshSearchClosePoint_2
 
-// @f4 0x1407840d0
+// @f4 0x1407840d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -2791,7 +2791,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSFastNavmeshTriLocation_BSFastNavmesh
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784110
+// @f4 0x140784110  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_AddUninitialized {
 struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
 class ScrapHeap;
@@ -2810,7 +2810,7 @@ uint32_t BSFastNavmeshEdgeHandleArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140784150
+// @f4 0x140784150  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_AddUninitialized {
 struct BSFastNavmeshTriLocation;  // BSFastNavmeshTriLocation
 class ScrapHeap;
@@ -2829,7 +2829,7 @@ uint32_t BSFastNavmeshTriLocationArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140784190
+// @f4 0x140784190  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSNavmeshFlagFilters {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -2856,7 +2856,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSNavmeshFlagFilters()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSNavmeshFlagFilters
 
-// @f4 0x1407841d0
+// @f4 0x1407841d0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -2884,7 +2884,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNav
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784220
+// @f4 0x140784220  bscore/BSTArray.h:838
 struct Obj {
     char m_pad_0x0[0x8];
     void* m_value;
@@ -2893,7 +2893,7 @@ struct Obj {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 64); }
 
-// @f4 0x140784230
+// @f4 0x140784230  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint_2 {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct TriEdgeNode {
@@ -2928,7 +2928,7 @@ TriEdgeNode* TriEdgeNodeHeap::BSTObjectArena_Allocate_NavMeshSearchClosePoint_2(
 }
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint_2
 
-// @f4 0x140784280
+// @f4 0x140784280  bspathfinding/astarnodeheap.h:110
 namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
 struct BSFastNavmeshTriHandle
@@ -2985,7 +2985,7 @@ AStarNode* AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation(void* arena, cons
 }
 }   // namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint
 
-// @f4 0x1407842f0
+// @f4 0x1407842f0  bspathfinding/astarnodeheap.h:93
 namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint_2 {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct TriEdgeNode {
@@ -3020,7 +3020,7 @@ TriEdgeNode* TriEdgeNodeHeap::AllocateNode()
 }
 }   // namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint_2
 
-// @f4 0x140784330
+// @f4 0x140784330  bspathfinding/astarsearch.h:489
 namespace ns_AStarSearch_BuildNodePath_BSFastNavmeshTriLocation {
 extern "C" void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(void* self);
 extern "C" bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(void* self);
@@ -3057,7 +3057,7 @@ extern "C" void* AStarSearch_BuildNodePath_BSFastNavmeshTriLocation(AStarSearch_
 }
 }   // namespace ns_AStarSearch_BuildNodePath_BSFastNavmeshTriLocation
 
-// @f4 0x140784390
+// @f4 0x140784390  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_BSFastNavmeshTriLocation {
 // addr: 0x1407881e0
 // src: public PC_PDB_2019 0x1407881e0
@@ -3099,7 +3099,7 @@ void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(LocalAStarSearch* self)
 }
 }   // namespace ns_AStarSearch_BuildPathStart_BSFastNavmeshTriLocation
 
-// @f4 0x1407845d0
+// @f4 0x1407845d0  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:63
 namespace ns_NavmeshSearchClosePointFilters_CanCrossEdge {
 class BSNavmesh;
 
@@ -3253,7 +3253,7 @@ bool NavmeshSearchClosePointFilters::CanCrossEdge(const NavmeshSearchTraversalDa
 }
 }   // namespace ns_NavmeshSearchClosePointFilters_CanCrossEdge
 
-// @f4 0x1407846b0
+// @f4 0x1407846b0  bspathfinding/BSNavmeshSearchFilters.h:189
 namespace ns_NavmeshSearchDoorFilter_CanCrossEdge {
 bool BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(void* owner, uint16_t id, void* self, void* arg);
 
@@ -3293,7 +3293,7 @@ bool NavmeshSearchDoorFilter::CanCrossEdge(const NavmeshSearchTraversalData& arT
 }
 }   // namespace ns_NavmeshSearchDoorFilter_CanCrossEdge
 
-// @f4 0x140784700
+// @f4 0x140784700  bspathfinding/BSNavmeshSearchFilters.h:91
 namespace ns_NavmeshSearchHighLevelSolutionFilter_CanCrossEdge {
 struct BSFastNavmeshTriHandle {
     BSNavmesh* mesh;
@@ -3341,7 +3341,7 @@ bool NavmeshSearchHighLevelSolutionFilter::CanCrossEdge(const NavmeshSearchTrave
 }
 }   // namespace ns_NavmeshSearchHighLevelSolutionFilter_CanCrossEdge
 
-// @f4 0x140784760
+// @f4 0x140784760  bspathfinding/BSNavmeshSearchFilters.h:122
 // Asks which state one of an object's entries is in, and answers whether it is in one of the three
 // states this caller takes to mean the same thing: the entry does not apply here at all, or it is
 // in the lowest state, or in the third.  Any other state is refused.  Everything the answer turns on
@@ -3369,7 +3369,7 @@ bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* hold
     return state == -1 || state == 0 || state == 2;
 }
 
-// @f4 0x1407847b0
+// @f4 0x1407847b0  bspathfinding/BSNavmeshFlagFilters.h:139
 namespace ns_BSNavmeshFlagFilters_CanTraverse {
 template<class T, unsigned N> class BSTSmallArrayHeapAllocator
 {
@@ -3431,7 +3431,7 @@ bool BSNavmeshFlagFilters::CanTraverse(unsigned auiFromTriFlags, unsigned auiToT
 }
 }   // namespace ns_BSNavmeshFlagFilters_CanTraverse
 
-// @f4 0x140784850
+// @f4 0x140784850  bspathfinding/astarsearch.h:237
 namespace ns_AStarSearch_CheckSearchTimer_BSFastNavmeshTriLocation {
 extern "C" uint64_t BSPrecisionTimer_GetTimer();
 
@@ -3453,7 +3453,7 @@ extern "C" bool AStarSearch_CheckSearchTimer_BSFastNavmeshTriLocation(AStarSearc
 }
 }   // namespace ns_AStarSearch_CheckSearchTimer_BSFastNavmeshTriLocation
 
-// @f4 0x140784890
+// @f4 0x140784890  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // BSTArray_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3491,7 +3491,7 @@ void SmallArray::BSTArray_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 }
 }   // namespace ns_BSTArray_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x1407848d0
+// @f4 0x1407848d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSNavmeshFlagFilters {
 // BSTArray_Clear_BSNavmeshFlagFilters: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3534,7 +3534,7 @@ void SmallArray::BSTArray_Clear_BSNavmeshFlagFilters(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSNavmeshFlagFilters
 
-// @f4 0x140784910
+// @f4 0x140784910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSNavmesh_256 {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
@@ -3593,7 +3593,7 @@ extern "C" void BSTArray_Clear_BSNavmesh_256(Container* self, uint8_t abFreeMemo
 }
 }   // namespace ns_BSTArray_Clear_BSNavmesh_256
 
-// @f4 0x1407849b0
+// @f4 0x1407849b0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct QueueElem {
     uint64_t payload[12];
@@ -3663,7 +3663,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784ae0
+// @f4 0x140784ae0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 
 // A stand-in for AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> (96 bytes, the front pointer's step).  src: reasoned
@@ -3710,7 +3710,7 @@ void BSTObjectArena<AStarNodeBSFastNavmeshTriLocationBSFastNavmeshEdgeHandleItem
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784b20
+// @f4 0x140784b20  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct Node
 {
@@ -3748,7 +3748,7 @@ void BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(P
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784c00
+// @f4 0x140784c00  bspathfinding/astarsearch.h:666
 namespace ns_DefaultConstructNodeHelper_Create_BSFastNavmeshTriLocation {
 // A node of an A* search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct TriEdgeNode {
@@ -3785,7 +3785,7 @@ TriEdgeNode* TriEdgeNodeHelper::Create()
 }
 }   // namespace ns_DefaultConstructNodeHelper_Create_BSFastNavmeshTriLocation
 
-// @f4 0x140784c40
+// @f4 0x140784c40  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -3806,7 +3806,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_Deallocate
 
-// @f4 0x140784c50
+// @f4 0x140784c50  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_256_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -3817,7 +3817,7 @@ void BSTSmallArrayHeapAllocator_256_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_256_Deallocate
 
-// @f4 0x140784c60
+// @f4 0x140784c60  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_64_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -3828,7 +3828,7 @@ void BSTSmallArrayHeapAllocator_64_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_64_Deallocate
 
-// @f4 0x140784c70
+// @f4 0x140784c70  bscore/bstbtree.h:1122
 void BSTObjectArenaHeapAlloc_Deallocate(void);
 
 void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(void* apArg1, void* apArg2, uint8_t apArg3)
@@ -3848,7 +3848,7 @@ void BSTBTreePolicy_DeleteNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
     }
 }
 
-// @f4 0x140784cd0
+// @f4 0x140784cd0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSNavmesh_256 {
 class NiRefObject {
 public:
@@ -3879,7 +3879,7 @@ void SmallArray::BSTArray_DestructItems_BSNavmesh_256(uint32_t aiStartIndex, uin
 }
 }   // namespace ns_BSTArray_DestructItems_BSNavmesh_256
 
-// @f4 0x140784d40
+// @f4 0x140784d40  bscore/bstbtree.h:338
 namespace ns_BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct BTreeEntry
 {
@@ -3935,7 +3935,7 @@ bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(c
 }
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140784e90
+// @f4 0x140784e90  bspathfinding/BSNavmesh.inl:209
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3950,7 +3950,7 @@ uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
     return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
 }
 
-// @f4 0x140784ee0
+// @f4 0x140784ee0  bspathfinding/astarsearch.h:719
 namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint {
 struct Entry
 {
@@ -3968,7 +3968,7 @@ void AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint(Entry* object, voi
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint
 
-// @f4 0x140784f10
+// @f4 0x140784f10  bspathfinding/astarsearch.h:733
 namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2 {
 struct Entry
 {
@@ -3987,7 +3987,7 @@ void AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2(Entry* object, v
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2
 
-// @f4 0x140784f80
+// @f4 0x140784f80  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct Sample
 {
@@ -4033,7 +4033,7 @@ void SampleBuffer::BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavm
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140785020
+// @f4 0x140785020  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 struct Object
 {
@@ -4072,7 +4072,7 @@ Object* BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x1407852e0
+// @f4 0x1407852e0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
@@ -4109,7 +4109,7 @@ void BSTObjectArena_RemoveHeadPage_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHan
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140785390
+// @f4 0x140785390  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -4152,7 +4152,7 @@ void* BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Qu
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140785440
+// @f4 0x140785440  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -4172,7 +4172,7 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize(
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140785480
+// @f4 0x140785480  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -4192,7 +4192,7 @@ void Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1407854d0
+// @f4 0x1407854d0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2 {
 struct TreeKey {
     uint64_t low;
@@ -4267,7 +4267,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2
 
-// @f4 0x1407856d0
+// @f4 0x1407856d0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
@@ -4294,7 +4294,7 @@ void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
-// @f4 0x140785750
+// @f4 0x140785750  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Swap {
 struct Entry
 {
@@ -4316,7 +4316,7 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Swap(Container* obje
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Swap
 
-// @f4 0x140785790
+// @f4 0x140785790  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Swap {
 struct Record {
     uint8_t unknown000[0x20];
@@ -4336,7 +4336,7 @@ void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Swap(RecordArray* o
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Swap
 
-// @f4 0x1407857d0
+// @f4 0x1407857d0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BSFastNavmeshEdgeHandle_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
@@ -4347,7 +4347,7 @@ void BSTArrayInternal_SwapItems_BSFastNavmeshEdgeHandle_24_Swap(void* apItem1, v
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFastNavmeshEdgeHandle_24_Swap
 
-// @f4 0x1407857f0
+// @f4 0x1407857f0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BSFastNavmeshTriLocation_32_Swap {
 struct Record
 {
@@ -4363,7 +4363,7 @@ void BSTArrayInternal_SwapItems_BSFastNavmeshTriLocation_32_Swap(void* apItem1, 
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFastNavmeshTriLocation_32_Swap
 
-// @f4 0x142a65bd0
+// @f4 0x142a65bd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_NavMeshSearchClosePoint {
 extern float DEG_1_NavMeshSearchClosePoint;
 extern float DEG_15_NavMeshSearchClosePoint;
@@ -4375,7 +4375,7 @@ void init_DEG_15_NavMeshSearchClosePoint()
 }
 }   // namespace ns_init_DEG_15_NavMeshSearchClosePoint
 
-// @f4 0x142a65bf0
+// @f4 0x142a65bf0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_NavMeshSearchClosePoint {
 extern float DEG_TO_RAD_NavMeshSearchClosePoint;
 extern float DEG_1_NavMeshSearchClosePoint;
@@ -4386,7 +4386,7 @@ void init_DEG_1_NavMeshSearchClosePoint()
 }
 }   // namespace ns_init_DEG_1_NavMeshSearchClosePoint
 
-// @f4 0x142a65c10
+// @f4 0x142a65c10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchClosePoint {
 extern float DEG_15_NavMeshSearchClosePoint;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchClosePoint;
@@ -4397,7 +4397,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchClosePoint
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchClosePoint
 
-// @f4 0x142a65c30
+// @f4 0x142a65c30  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchClosePoint {
 extern float DEG_1_NavMeshSearchClosePoint;
 extern float fSmallAngleS_NavMeshSearchClosePoint;
@@ -4408,7 +4408,7 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchClosePoint()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_NavMeshSearchClosePoint
 
-// @f4 0x142a65c50
+// @f4 0x142a65c50  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchClosePoint {
 extern float DEG_1_NavMeshSearchClosePoint;
 extern float fSmallAngleSpeedS_NavMeshSearchClosePoint;

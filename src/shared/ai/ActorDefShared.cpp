@@ -4,20 +4,20 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x14069af10
+// @f4 0x14069af10  shared/ai/ActorDefShared.cpp:178
 uint32_t GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(uint32_t value, uint32_t value2)
 {
     return value2 << 8 | value;
 }
 
-// @f4 0x14069af20
+// @f4 0x14069af20  shared/ai/ActorDefShared.cpp:188
 // Packs a 16-bit low part and two bytes into one 32-bit value: low | byte2 << 16 | byte3 << 24.  src: reasoned name
 unsigned int PackLowAndHighBytes(unsigned int low, unsigned int byte2, unsigned int byte3)
 {
     return ((byte3 << 8 | byte2) << 16) | low;
 }
 
-// @f4 0x142a555d0
+// @f4 0x142a555d0  shared/ai/ActorDefShared.cpp:28
 namespace ns_init_ActionGunChange {
 extern unsigned char ActionGunChange[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -31,7 +31,7 @@ void init_ActionGunChange()
 }
 }   // namespace ns_init_ActionGunChange
 
-// @f4 0x142a55610
+// @f4 0x142a55610  shared/ai/ActorDefShared.cpp:25
 namespace ns_init_ActionSwimStart {
 extern unsigned char ActionSwimStart[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -45,7 +45,7 @@ void init_ActionSwimStart()
 }
 }   // namespace ns_init_ActionSwimStart
 
-// @f4 0x142a55650
+// @f4 0x142a55650  shared/ai/ActorDefShared.cpp:26
 namespace ns_init_ActionSwimStop {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition ActionSwimStop;
@@ -63,7 +63,7 @@ int init_ActionSwimStop()
 }
 }   // namespace ns_init_ActionSwimStop
 
-// @f4 0x142a55690
+// @f4 0x142a55690  shared/ai/ActorDefShared.cpp:29
 namespace ns_init_Chargen3rdPersonCamera {
 extern unsigned char Chargen3rdPersonCamera[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -77,7 +77,7 @@ void init_Chargen3rdPersonCamera()
 }
 }   // namespace ns_init_Chargen3rdPersonCamera
 
-// @f4 0x142a556d0
+// @f4 0x142a556d0  shared/ai/ActorDefShared.cpp:42
 namespace ns_init_JumpHeightModifyingActorValueDO {
 extern unsigned char JumpHeightModifyingActorValueDO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -91,7 +91,7 @@ void init_JumpHeightModifyingActorValueDO()
 }
 }   // namespace ns_init_JumpHeightModifyingActorValueDO
 
-// @f4 0x142a55710
+// @f4 0x142a55710  shared/ai/ActorDefShared.cpp:21
 namespace ns_init_KeywordActorTypeDogDO_SC {
 extern unsigned char KeywordActorTypeDogDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -105,7 +105,7 @@ void init_KeywordActorTypeDogDO_SC()
 }
 }   // namespace ns_init_KeywordActorTypeDogDO_SC
 
-// @f4 0x142a55750
+// @f4 0x142a55750  shared/ai/ActorDefShared.cpp:23
 extern unsigned char KeywordPlayerCanStimpak[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -117,7 +117,7 @@ void init_KeywordPlayerCanStimpak()
     atexit_atonexit(atexit_KeywordPlayerCanStimpak);
 }
 
-// @f4 0x142a55790
+// @f4 0x142a55790  shared/ai/ActorDefShared.cpp:40
 namespace ns_init_KeywordRoboticsExpertCommandMode {
 extern unsigned char KeywordRoboticsExpertCommandMode[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -131,7 +131,7 @@ void init_KeywordRoboticsExpertCommandMode()
 }
 }   // namespace ns_init_KeywordRoboticsExpertCommandMode
 
-// @f4 0x142a557d0
+// @f4 0x142a557d0  shared/ai/ActorDefShared.cpp:22
 namespace ns_init_NoPathFailureWarpingKeyword_SC {
 extern unsigned char NoPathFailureWarpingKeyword_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -145,7 +145,7 @@ void init_NoPathFailureWarpingKeyword_SC()
 }
 }   // namespace ns_init_NoPathFailureWarpingKeyword_SC
 
-// @f4 0x142a55810
+// @f4 0x142a55810  shared/ai/ActorDefShared.cpp:31
 namespace ns_init_PerkGrenadeTrajectoryObject_DO {
 extern unsigned char PerkGrenadeTrajectoryObject_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -159,7 +159,7 @@ void init_PerkGrenadeTrajectoryObject_DO()
 }
 }   // namespace ns_init_PerkGrenadeTrajectoryObject_DO
 
-// @f4 0x142a55850
+// @f4 0x142a55850  shared/ai/ActorDefShared.cpp:32
 namespace ns_init_PerkGrenadeTrajectoryShader_DO {
 extern unsigned char PerkGrenadeTrajectoryShader_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);

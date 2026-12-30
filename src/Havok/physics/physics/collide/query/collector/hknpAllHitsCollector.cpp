@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "hkAabb16.h"
 
-// @f4 0x14151ed50
+// @f4 0x14151ed50  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.cpp:23
 struct hknpCollisionResult;
 
 namespace hkAlgorithm
@@ -39,7 +39,7 @@ void hknpAllHitsCollector::sortHits()
     hkAlgorithm::sort<hknpCollisionResult>(m_hits_m_data, m_hits_m_size);
 }
 
-// @f4 0x14151ed80
+// @f4 0x14151ed80  Havok/physics/physics/collide/query/collector/hknpAllHitsCollector.cpp:17
 namespace ns_hknpAllHitsCollector_addHit {
 class Object;
 
@@ -85,7 +85,7 @@ void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisio
 }
 }   // namespace ns_hknpAllHitsCollector_addHit
 
-// @f4 0x14151ee80
+// @f4 0x14151ee80  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpCollisionResult {
 struct hknpCollisionResult;
 
@@ -109,7 +109,7 @@ void hkAlgorithm_quickSort_hknpCollisionResult(hknpCollisionResult* pArr, int iS
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpCollisionResult
 
-// @f4 0x14151f1c0
+// @f4 0x14151f1c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpCollisionResult_pushBack {
 struct hknpCollisionResult
 {
@@ -143,7 +143,7 @@ void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* alloc, co
 }
 }   // namespace ns_hkArrayBase_hknpCollisionResult_pushBack
 
-// @f4 0x14151f250
+// @f4 0x14151f250  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack {
 class Object;
 

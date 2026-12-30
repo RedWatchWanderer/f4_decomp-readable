@@ -12,7 +12,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141782e50
+// @f4 0x141782e50  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:839
 namespace ns_hknpConvexCompositeCollisionDetector_queryAabbWithNmp {
 struct hknpAabbQuery;
 struct hknpPointQuery;
@@ -239,7 +239,7 @@ int hknpConvexCompositeCollisionDetector::queryAabbWithNmp(
 }
 }   // namespace ns_hknpConvexCompositeCollisionDetector_queryAabbWithNmp
 
-// @f4 0x141784c00
+// @f4 0x141784c00  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:933
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexCompositeCollisionDetector_collideWithChildren {
 #define HK_DISABLE_MATH_CONSTRUCTORS

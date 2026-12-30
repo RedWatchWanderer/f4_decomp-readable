@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "shared/PathingCellInfo.h"
 
-// @f4 0x140776650
+// @f4 0x140776650  shared/pathfinding/pathing/PathingCell.cpp:76
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>

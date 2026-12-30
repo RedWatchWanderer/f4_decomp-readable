@@ -15,7 +15,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/ImportantEventData.h"
 
-// @f4 0x14002b110
+// @f4 0x14002b110  shared/animation/AnimationEventLookupSingleton.cpp:215
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -213,7 +213,7 @@ BehaviorGraphSpecificDataLookupSingleton::~BehaviorGraphSpecificDataLookupSingle
 }   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14002b6c0
+// @f4 0x14002b6c0  shared/animation/AnimationEventLookupSingleton.cpp:377
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ReadInformationForBehaviorHelper {
@@ -371,7 +371,7 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14002cec0
+// @f4 0x14002cec0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
@@ -498,7 +498,7 @@ Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton
 
-// @f4 0x14002e3f0
+// @f4 0x14002e3f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {

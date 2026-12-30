@@ -11,7 +11,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 
-// @f4 0x141ece700
+// @f4 0x141ece700  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:20
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbComputeRotationToTargetModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -131,7 +131,7 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier() :
 }   // namespace ns_hkbComputeRotationToTargetModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ece790
+// @f4 0x141ece790  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:34
 namespace ns_hkbComputeRotationToTargetModifier_ctor_2 {
 struct hkbComputeRotationToTargetModifier;
 struct Object2;
@@ -187,7 +187,7 @@ void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_ctor_2
 
-// @f4 0x141ece830
+// @f4 0x141ece830  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:47
 namespace ns_hkbComputeRotationToTargetModifier_activate {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
@@ -203,7 +203,7 @@ void hkbComputeRotationToTargetModifier_activate(hkbComputeRotationToTargetModif
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_activate
 
-// @f4 0x141ece850
+// @f4 0x141ece850  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:53
 namespace ns_hkbComputeRotationToTargetModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -224,7 +224,7 @@ void hkbComputeRotationToTargetModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_cloneNode
 
-// @f4 0x141ece8a0
+// @f4 0x141ece8a0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:58
 void hkbComputeRotationToTargetModifierUtils_modifyInternal();
 
 void hkbComputeRotationToTargetModifier_modify(void)
@@ -233,7 +233,7 @@ void hkbComputeRotationToTargetModifier_modify(void)
     return;
 }
 
-// @f4 0x141ece8b0
+// @f4 0x141ece8b0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:39
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -259,7 +259,7 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier(hkFinishL
   if (f.m_finishing) m_flagByte = 0x46;
 }
 
-// @f4 0x141ece8f0
+// @f4 0x141ece8f0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.h:24
 namespace ns_hkbComputeRotationToTargetModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -289,7 +289,7 @@ void hkbComputeRotationToTargetModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_operator_new
 
-// @f4 0x141ece920
+// @f4 0x141ece920  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

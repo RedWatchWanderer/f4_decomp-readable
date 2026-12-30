@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkDataClassImpl.h"
 
-// @f4 0x1417f0e40
+// @f4 0x1417f0e40  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:23
 namespace ns_worthPrinting_hkDataObject_Value {
 typedef int hkBool32;
 typedef float hkReal;
@@ -216,7 +216,7 @@ hkBool32 worthPrinting<hkDataObject_Value>(const hkDataObject_Value& value)
 }  // namespace
 }   // namespace ns_worthPrinting_hkDataObject_Value
 
-// @f4 0x1417f1080
+// @f4 0x1417f1080  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:23
 namespace ns_worthPrinting_hkDataArray_Value {
 typedef int hkBool32;
 typedef float hkReal;
@@ -454,7 +454,7 @@ template hkBool32 worthPrinting<hkDataArray_Value>(const hkDataArray_Value& valu
 }  // namespace
 }   // namespace ns_worthPrinting_hkDataArray_Value
 
-// @f4 0x1417f3690
+// @f4 0x1417f3690  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:197
 namespace ns_SeenObjects_scanObject {
 // src: Havok SDK (hkDataObject.h): identifies a data object
 struct hkDataObject_Handle

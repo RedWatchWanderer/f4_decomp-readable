@@ -47,7 +47,7 @@
 #include "types/CHAR_NORM.h"
 #include "types/hknpBSMaterial.h"
 
-// @f4 0x14039ef40
+// @f4 0x14039ef40  shared/tesforms/world/TESLand.cpp:6090
 namespace ns_TESObjectLAND_OutputToFile {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -380,7 +380,7 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
 }
 }   // namespace ns_TESObjectLAND_OutputToFile
 
-// @f4 0x14039f810
+// @f4 0x14039f810  shared/tesforms/world/TESLand.cpp:5365
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESObjectLAND_DrawLandBorder {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -763,7 +763,7 @@ void TESObjectLAND::DrawLandBorder(bool abShow, unsigned int auiColor1) {
 }   // namespace ns_TESObjectLAND_DrawLandBorder
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1403a08f0
+// @f4 0x1403a08f0  shared/tesforms/world/TESLand.cpp:1339
 namespace ns_TESObjectLAND_LoadVertices {
 extern __declspec(thread) int etMemContextS;
 extern uint8_t TES_bLoadingMenuOpen;
@@ -841,7 +841,7 @@ bool TESObjectLAND::LoadVertices(bool abLoad3D, bool abCreateHavokData)
 }
 }   // namespace ns_TESObjectLAND_LoadVertices
 
-// @f4 0x1403a1fe0
+// @f4 0x1403a1fe0  shared/tesforms/world/TESLand.cpp:3142
 namespace ns_TESObjectLAND_Detach3D {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1184,7 +1184,7 @@ void TESObjectLAND::Detach3D()
 }
 }   // namespace ns_TESObjectLAND_Detach3D
 
-// @f4 0x1403a61f0
+// @f4 0x1403a61f0  shared/tesforms/world/TESLand.cpp:3386
 namespace ns_TESObjectLAND_CreateLandscape {
 // Creates the land's loaded data at the default height when it has none yet, filling the height, colour and
 // normal arrays and clearing the texture arrays, in the terrain memory context.
@@ -1338,7 +1338,7 @@ bool TESObjectLAND::CreateLandscape()
 }
 }   // namespace ns_TESObjectLAND_CreateLandscape
 
-// @f4 0x1403a6d40
+// @f4 0x1403a6d40  shared/tesforms/world/TESLand.cpp:2676
 namespace ns_TESObjectLAND_MakeLandTriStrips {
 extern __declspec(thread) int etMemContextS;
 
@@ -1456,7 +1456,7 @@ void TESObjectLAND::MakeLandTriStrips(unsigned char aiBlock)
 }
 }   // namespace ns_TESObjectLAND_MakeLandTriStrips
 
-// @f4 0x1403a7ad0
+// @f4 0x1403a7ad0  shared/tesforms/world/TESLand.cpp:6005
 namespace ns_TESObjectLAND_LoadedLandData_Request {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
@@ -1518,7 +1518,7 @@ LoadedLandData* __fastcall LoadedLandData_Request() {
 }
 }   // namespace ns_TESObjectLAND_LoadedLandData_Request
 
-// @f4 0x1403a7e40
+// @f4 0x1403a7e40  shared/tesforms/world/TESLand.cpp:6075
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectLAND_LoadedLandData_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1609,7 +1609,7 @@ TESObjectLAND::LoadedLandData::~LoadedLandData()
 }   // namespace ns_TESObjectLAND_LoadedLandData_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403a9ee0
+// @f4 0x1403a9ee0  Havok/physics/custom/collide/shape/material/hknpBSMaterial.h:58
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpBSMaterialProperties_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1674,118 +1674,118 @@ hknpBSMaterialProperties::~hknpBSMaterialProperties()
 }   // namespace ns_hknpBSMaterialProperties_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1429cb6f0
+// @f4 0x1429cb6f0  shared/tesforms/world/TESLand.cpp:529
 namespace ns_init_bCurrentCellOnly {
 // src: PC_PDB_2019 0x1429cb6f0: bCurrentCellOnly. One definition, two functions: its dynamic initializer 0x1429cb6f0 and its atexit
 // destructor 0x142b68aa0.
 SettingT<INISettingCollection> bCurrentCellOnly("bCurrentCellOnly:Landscape", false);
 }   // namespace ns_init_bCurrentCellOnly
 
-// @f4 0x1429cb750
+// @f4 0x1429cb750  shared/tesforms/world/TESLand.cpp:98
 namespace ns_init_bDisableLandTextureLoad {
 // src: PC_PDB_2019 0x1429cb750: bDisableLandTextureLoad. One definition, two functions: its dynamic initializer 0x1429cb750 and its atexit
 // destructor 0x142b68ae0.
 SettingT<INISettingCollection> bDisableLandTextureLoad("bDisableLandTextureLoad:Display", false);
 }   // namespace ns_init_bDisableLandTextureLoad
 
-// @f4 0x1429cb7b0
+// @f4 0x1429cb7b0  shared/tesforms/world/TESLand.cpp:544
 namespace ns_init_bDrawQuadBorders {
 // src: PC_PDB_2019 0x1429cb7b0: bDrawQuadBorders. One definition, two functions: its dynamic initializer 0x1429cb7b0 and its atexit
 // destructor 0x142b68b20.
 SettingT<INISettingCollection> bDrawQuadBorders("bDrawQuadBorders:Landscape", true);
 }   // namespace ns_init_bDrawQuadBorders
 
-// @f4 0x1429cb830
+// @f4 0x1429cb830  shared/tesforms/world/TESLand.cpp:542
 // src: PC_PDB_2019 0x1429cb830: fLandBorderHeightFt. One definition, two functions: its dynamic initializer 0x1429cb830 and its atexit
 // destructor 0x142b68b60.
 SettingT<INISettingCollection> fLandBorderHeightFt("fLandBorderHeightFt:Landscape", 1.0f);
 
-// @f4 0x1429cb8a0
+// @f4 0x1429cb8a0  shared/tesforms/world/TESLand.cpp:538
 namespace ns_init_fLandFriction {
 // src: PC_PDB_2019 0x1429cb8a0: fLandFriction. One definition, two functions: its dynamic initializer 0x1429cb8a0 and its atexit
 // destructor 0x142b68ba0.
 SettingT<INISettingCollection> fLandFriction("fLandFriction:Landscape", 2.5f);
 }   // namespace ns_init_fLandFriction
 
-// @f4 0x1429cb910
+// @f4 0x1429cb910  shared/tesforms/world/TESLand.cpp:528
 namespace ns_init_fLandTextureTilingMult {
 // src: PC_PDB_2019 0x1429cb910: fLandTextureTilingMult. One definition, two functions: its dynamic initializer 0x1429cb910 and its atexit
 // destructor 0x142b68be0.
 SettingT<INISettingCollection> fLandTextureTilingMult("fLandTextureTilingMult:Landscape", 1.5f);
 }   // namespace ns_init_fLandTextureTilingMult
 
-// @f4 0x1429cb980
+// @f4 0x1429cb980  shared/tesforms/world/TESLand.cpp:543
 namespace ns_init_fQuadBorderHeightFt {
 // src: PC_PDB_2019 0x1429cb980: fQuadBorderHeightFt. One definition, two functions: its dynamic initializer 0x1429cb980 and its atexit
 // destructor 0x142b68c20.
 SettingT<INISettingCollection> fQuadBorderHeightFt("fQuadBorderHeightFt:Landscape", 0.5f);
 }   // namespace ns_init_fQuadBorderHeightFt
 
-// @f4 0x1429cb9f0
+// @f4 0x1429cb9f0  shared/tesforms/world/TESLand.cpp:531
 // src: PC_PDB_2019 0x1429cb9f0: fTexturePctThreshold. One definition, two functions: its dynamic initializer 0x1429cb9f0 and its atexit
 // destructor 0x142b68c60.
 SettingT<INISettingCollection> fTexturePctThreshold("fTexturePctThreshold:Grass", 0.005f);
 
-// @f4 0x1429cba60
+// @f4 0x1429cba60  shared/tesforms/world/TESLand.cpp:534
 namespace ns_init_iLandBorder1B {
 // src: PC_PDB_2019 0x1429cba60: iLandBorder1B. One definition, two functions: its dynamic initializer 0x1429cba60 and its atexit
 // destructor 0x142b68ca0.
 SettingT<INISettingCollection> iLandBorder1B("iLandBorder1B:Landscape", 0);
 }   // namespace ns_init_iLandBorder1B
 
-// @f4 0x1429cbac0
+// @f4 0x1429cbac0  shared/tesforms/world/TESLand.cpp:533
 namespace ns_init_iLandBorder1G {
 // src: PC_PDB_2019 0x1429cbac0: iLandBorder1G. One definition, two functions: its dynamic initializer 0x1429cbac0 and its atexit
 // destructor 0x142b68ce0.
 SettingT<INISettingCollection> iLandBorder1G("iLandBorder1G:Landscape", 255);
 }   // namespace ns_init_iLandBorder1G
 
-// @f4 0x1429cbb20
+// @f4 0x1429cbb20  shared/tesforms/world/TESLand.cpp:532
 namespace ns_init_iLandBorder1R {
 // src: PC_PDB_2019 0x1429cbb20: iLandBorder1R. One definition, two functions: its dynamic initializer 0x1429cbb20 and its atexit
 // destructor 0x142b68d20.
 SettingT<INISettingCollection> iLandBorder1R("iLandBorder1R:Landscape", 255);
 }   // namespace ns_init_iLandBorder1R
 
-// @f4 0x1429cbb80
+// @f4 0x1429cbb80  shared/tesforms/world/TESLand.cpp:537
 // src: PC_PDB_2019 0x1429cbb80: iLandBorder2B. One definition, two functions: its dynamic initializer 0x1429cbb80 and its atexit
 // destructor 0x142b68d60.
 SettingT<INISettingCollection> iLandBorder2B("iLandBorder2B:Landscape", 0);
 
-// @f4 0x1429cbbe0
+// @f4 0x1429cbbe0  shared/tesforms/world/TESLand.cpp:536
 namespace ns_init_iLandBorder2G {
 // src: PC_PDB_2019 0x1429cbbe0: iLandBorder2G. One definition, two functions: its dynamic initializer 0x1429cbbe0 and its atexit
 // destructor 0x142b68da0.
 SettingT<INISettingCollection> iLandBorder2G("iLandBorder2G:Landscape", 0);
 }   // namespace ns_init_iLandBorder2G
 
-// @f4 0x1429cbc40
+// @f4 0x1429cbc40  shared/tesforms/world/TESLand.cpp:535
 namespace ns_init_iLandBorder2R {
 // src: PC_PDB_2019 0x1429cbc40: iLandBorder2R. One definition, two functions: its dynamic initializer 0x1429cbc40 and its atexit
 // destructor 0x142b68de0.
 SettingT<INISettingCollection> iLandBorder2R("iLandBorder2R:Landscape", 0);
 }   // namespace ns_init_iLandBorder2R
 
-// @f4 0x1429cbca0
+// @f4 0x1429cbca0  shared/tesforms/world/TESLand.cpp:530
 namespace ns_init_iMaxGrassTypesPerTexture {
 // src: PC_PDB_2019 0x1429cbca0: iMaxGrassTypesPerTexture. One definition, two functions: its dynamic initializer 0x1429cbca0 and its atexit
 // destructor 0x142b68e20.
 SettingT<INISettingCollection> iMaxGrassTypesPerTexture("iMaxGrassTypesPerTexure:Grass", 2);
 }   // namespace ns_init_iMaxGrassTypesPerTexture
 
-// @f4 0x1429cbd00
+// @f4 0x1429cbd00  shared/tesforms/world/TESLand.cpp:541
 // src: PC_PDB_2019 0x1429cbd00: iQuadBorderB. One definition, two functions: its dynamic initializer 0x1429cbd00 and its atexit
 // destructor 0x142b68e60.
 SettingT<INISettingCollection> iQuadBorderB("iQuadBorderB:Landscape", 255);
 
-// @f4 0x1429cbd60
+// @f4 0x1429cbd60  shared/tesforms/world/TESLand.cpp:540
 namespace ns_init_iQuadBorderG {
 // src: PC_PDB_2019 0x1429cbd60: iQuadBorderG. One definition, two functions: its dynamic initializer 0x1429cbd60 and its atexit
 // destructor 0x142b68ea0.
 SettingT<INISettingCollection> iQuadBorderG("iQuadBorderG:Landscape", 255);
 }   // namespace ns_init_iQuadBorderG
 
-// @f4 0x1429cbdc0
+// @f4 0x1429cbdc0  shared/tesforms/world/TESLand.cpp:539
 namespace ns_init_iQuadBorderR {
 // src: PC_PDB_2019 0x1429cbdc0: iQuadBorderR. One definition, two functions: its dynamic initializer 0x1429cbdc0 and its atexit
 // destructor 0x142b68ee0.

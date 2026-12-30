@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b3e9c0
+// @f4 0x142b3e9c0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:44
 namespace ns_init_fNavmeshBoundsActorRadiusMultiplierSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_fNavmeshBoundsActorRadiusMultiplierSC()
 }
 }   // namespace ns_init_fNavmeshBoundsActorRadiusMultiplierSC
 
-// @f4 0x142b3ea30
+// @f4 0x142b3ea30  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:37
 // src: PC_PDB_2019 0x142b3ea30: fNavmeshBoundsMinTimeOfImpactSC. One definition, two functions: its dynamic initializer 0x142b3ea30 and its atexit
 // destructor 0x142c03ab0.
 SettingT<INISettingCollection> fNavmeshBoundsMinTimeOfImpactSC("fNavmeshBoundsMinTimeOfImpact:Pathfinding", 0.0333f);

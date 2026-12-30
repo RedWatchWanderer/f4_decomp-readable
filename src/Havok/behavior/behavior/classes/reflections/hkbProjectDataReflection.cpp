@@ -9,7 +9,7 @@
 #include "shared/Geometry.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x14174c5d0
+// @f4 0x14174c5d0  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:65
 extern unsigned char hkbProjectDataClass[];
 
 void* hkbProjectData_staticClass()
@@ -17,7 +17,7 @@ void* hkbProjectData_staticClass()
     return hkbProjectDataClass;
 }
 
-// @f4 0x14174c5e0
+// @f4 0x14174c5e0  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:72
 void hkbProjectData_ctor(void* flag);
 
 void finishLoadedObjecthkbProjectData(void* thisPtr)
@@ -28,7 +28,7 @@ void finishLoadedObjecthkbProjectData(void* thisPtr)
     }
 }
 
-// @f4 0x14174c600
+// @f4 0x14174c600  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbProjectData {
 struct hkbProjectData;
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkbProjectData(hkbProjectData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbProjectData
 
-// @f4 0x14174c610
+// @f4 0x14174c610  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:82
 namespace ns_getVtablehkbProjectData {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
@@ -63,7 +63,7 @@ void* getVtablehkbProjectData()
 }
 }   // namespace ns_getVtablehkbProjectData
 
-// @f4 0x142ae1810
+// @f4 0x142ae1810  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:62
 extern unsigned char hkbProjectDataClass_Members[];
 extern unsigned char hkbProjectDataClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -75,7 +75,7 @@ void init_hkbProjectDataClass()
     hkClass_ctor(hkbProjectDataClass, "hkbProjectData", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbProjectDataClass_Members, 3, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae1880
+// @f4 0x142ae1880  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:45
 extern uint64_t hkbTransitionEffectEventModeEnum;
 extern uint64_t hkbProjectDataClass_Members_2_m_enum;
 
@@ -84,7 +84,7 @@ void init_hkbProjectDataClass_Members()
     hkbProjectDataClass_Members_2_m_enum = hkbTransitionEffectEventModeEnum;
 }
 
-// @f4 0x142ae1890
+// @f4 0x142ae1890  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:104
 extern const char* hkbProjectDataTypeInfo;
 extern const char* hkbProjectDataTypeInfo_m_scopedName;
 extern void* hkbProjectDataTypeInfo_m_finishLoadedObjectFunction;

@@ -9,7 +9,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d0750
+// @f4 0x1428d0750  bsshader/ImageSpaceEffectDepthOfField.cpp:42
 namespace ns_ImageSpaceEffectDepthOfField_ctor {
 template <class T>
 class NiTMallocInterface
@@ -115,7 +115,7 @@ ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField() : UseFog(false)
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_ctor
 
-// @f4 0x1428d0a40
+// @f4 0x1428d0a40  bsshader/ImageSpaceEffectDepthOfField.cpp:88
 namespace ns_ImageSpaceEffectDepthOfField_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -224,7 +224,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager *apManager,
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_Setup
 
-// @f4 0x142b4ff70
+// @f4 0x142b4ff70  bsshader/ImageSpaceEffectDepthOfField.cpp:31
 namespace ns_init_bDoDepthOfField {
 // src: PC_PDB_2019 0x142b4ff70: bDoDepthOfField. One definition, two functions: its dynamic initializer 0x142b4ff70 and its atexit
 // destructor 0x142c0b9f0.

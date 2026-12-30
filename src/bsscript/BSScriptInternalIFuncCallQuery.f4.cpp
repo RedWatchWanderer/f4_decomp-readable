@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x142794710
+// @f4 0x142794710  bsscript/BSScriptInternalIFuncCallQuery.cpp:22
 // src: PC_PDB_2019 (class name)
 class BSFixedString {
 public:

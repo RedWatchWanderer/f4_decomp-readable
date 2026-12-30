@@ -6,7 +6,7 @@
 #include "types/hkaParameterizeAnimationUtil.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
-// @f4 0x142013da0
+// @f4 0x142013da0  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:227
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")

@@ -18,7 +18,7 @@
 #include "NiPointer.h"
 #include "types/VATS.h"
 
-// @f4 0x1412423e0
+// @f4 0x1412423e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool BleedoutCameraState_lambda_3917b636_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_BleedoutCameraState_lambda_3917b636_operator_call
 
-// @f4 0x141242430
+// @f4 0x141242430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BleedoutCameraState_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -58,7 +58,7 @@ bool BleedoutCameraState_lambda_4b841932_operator_call(void* context, Entry** aH
 }
 }   // namespace ns_BleedoutCameraState_lambda_4b841932_operator_call
 
-// @f4 0x141242480
+// @f4 0x141242480  game/ai/camera/BleedoutCameraState.cpp:35
 namespace ns_BleedoutCameraState_Begin {
 struct NiPoint4 {
   float x, y, z, w;
@@ -150,7 +150,7 @@ void BleedoutCameraState::Begin() {
 }
 }   // namespace ns_BleedoutCameraState_Begin
 
-// @f4 0x141242650
+// @f4 0x141242650  game/ai/camera/BleedoutCameraState.cpp:60
 namespace ns_BleedoutCameraState_End {
 // src: modding community (NiRefObject: reference count at 0x08)
 struct NiAVObject
@@ -210,7 +210,7 @@ void BleedoutCameraState::End()
 }
 }   // namespace ns_BleedoutCameraState_End
 
-// @f4 0x1412426c0
+// @f4 0x1412426c0  game/ai/camera/BleedoutCameraState.cpp:80
 namespace ns_BleedoutCameraState_Update {
 struct NiPoint4 {
   float x, y, z, w;
@@ -364,7 +364,7 @@ void BleedoutCameraState::Update(BSTSmartPointer<TESCameraState> &) {
 }
 }   // namespace ns_BleedoutCameraState_Update
 
-// @f4 0x141242b20
+// @f4 0x141242b20  game/ai/camera/BleedoutCameraState.cpp:119
 namespace ns_BleedoutCameraState_UpdateRotation {
 
 class Actor;
@@ -441,7 +441,7 @@ void BleedoutCameraState::UpdateRotation(NiQuaternion& arRotation, float afHeadi
 }
 }   // namespace ns_BleedoutCameraState_UpdateRotation
 
-// @f4 0x141242d50
+// @f4 0x141242d50  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -452,7 +452,7 @@ bool BleedoutCameraState_lambda_c62d7731_operator_call(unsigned int* apValue, vo
 	return false;
 }
 
-// @f4 0x141242dd0
+// @f4 0x141242dd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BleedoutCameraState_lambda_8d940afe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -465,7 +465,7 @@ bool BleedoutCameraState_lambda_8d940afe_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_BleedoutCameraState_lambda_8d940afe_operator_call
 
-// @f4 0x141242e60
+// @f4 0x141242e60  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -476,7 +476,7 @@ bool BleedoutCameraState_lambda_bc19f360_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141242e80
+// @f4 0x141242e80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BleedoutCameraState_lambda_bc19f360_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -488,7 +488,7 @@ bool BleedoutCameraState_lambda_bc19f360_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BleedoutCameraState_lambda_bc19f360_helper_func_cdecl
 
-// @f4 0x141242ed0
+// @f4 0x141242ed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BleedoutCameraState_lambda_59ffb4d4_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -521,7 +521,7 @@ char BleedoutCameraState_lambda_59ffb4d4_operator_call(void* aHandle, ResourceEn
 }
 }   // namespace ns_BleedoutCameraState_lambda_59ffb4d4_operator_call
 
-// @f4 0x141242f20
+// @f4 0x141242f20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -539,7 +539,7 @@ bool BleedoutCameraState_lambda_59ffb4d4_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x142ac2940
+// @f4 0x142ac2940  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState();
@@ -559,7 +559,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bleedo
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState
 
-// @f4 0x142ac2970
+// @f4 0x142ac2970  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -568,7 +568,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac2980
+// @f4 0x142ac2980  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BleedoutCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BleedoutCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -580,7 +580,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BleedoutCamer
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BleedoutCameraState
 
-// @f4 0x142ac2990
+// @f4 0x142ac2990  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BleedoutCameraState();
 void atexit_atonexit(void (*cleanup)());
 
@@ -590,7 +590,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BleedoutCamera
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BleedoutCameraState);
 }
 
-// @f4 0x142ac29a0
+// @f4 0x142ac29a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BleedoutCameraState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BleedoutCameraState();
 void atexit_atonexit(void (*cleanup)());
@@ -602,7 +602,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BleedoutCameraState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BleedoutCameraState
 
-// @f4 0x142ac29b0
+// @f4 0x142ac29b0  bscore/bscoremath.h:47
 extern float DEG_1_BleedoutCameraState;
 extern float real_41700000;
 extern float DEG_15_BleedoutCameraState;
@@ -612,7 +612,7 @@ void init_DEG_15_BleedoutCameraState()
 	DEG_15_BleedoutCameraState = real_41700000 * DEG_1_BleedoutCameraState;
 }
 
-// @f4 0x142ac29d0
+// @f4 0x142ac29d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BleedoutCameraState {
 extern float DEG_TO_RAD_BleedoutCameraState;
 extern float DEG_1_BleedoutCameraState;
@@ -623,7 +623,7 @@ void init_DEG_1_BleedoutCameraState()
 }
 }   // namespace ns_init_DEG_1_BleedoutCameraState
 
-// @f4 0x142ac29f0
+// @f4 0x142ac29f0  bscore/bscoremath.h:49
 extern float DEG_1_BleedoutCameraState;
 extern float real_42340000;
 extern float DEG_45_BleedoutCameraState;
@@ -633,7 +633,7 @@ void init_DEG_45_BleedoutCameraState()
 	DEG_45_BleedoutCameraState = real_42340000 * DEG_1_BleedoutCameraState;
 }
 
-// @f4 0x142ac2a10
+// @f4 0x142ac2a10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BleedoutCameraState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -642,7 +642,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BleedoutCameraState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BleedoutCameraState, 0);
 }
 
-// @f4 0x142ac2a20
+// @f4 0x142ac2a20  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BleedoutCameraState;
 extern float fBS2HkScaleSC_BleedoutCameraState;
 
@@ -652,7 +652,7 @@ float init_bhkConvert_fBS2HkScaleSC_BleedoutCameraState()
     return 1.0f / fHk2BSScaleSC_BleedoutCameraState;
 }
 
-// @f4 0x142ac2a40
+// @f4 0x142ac2a40  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BleedoutCameraState {
 extern float DEG_15_BleedoutCameraState;
 extern float fMaxAngleToConsiderForwardC_BleedoutCameraState;
@@ -663,7 +663,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BleedoutCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BleedoutCameraState
 
-// @f4 0x142ac2a60
+// @f4 0x142ac2a60  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BleedoutCameraState;
 extern float fSmallAngleS_BleedoutCameraState;
 
@@ -672,7 +672,7 @@ void init_Movement_Constants_fSmallAngleS_BleedoutCameraState()
     fSmallAngleS_BleedoutCameraState = DEG_1_BleedoutCameraState;
 }
 
-// @f4 0x142ac2a80
+// @f4 0x142ac2a80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BleedoutCameraState {
 extern float DEG_1_BleedoutCameraState;
 extern float fSmallAngleSpeedS_BleedoutCameraState;
@@ -683,7 +683,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BleedoutCameraState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BleedoutCameraState
 
-// @f4 0x142ac2b00
+// @f4 0x142ac2b00  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BleedoutCameraState;
 extern float vBS2HkScaleSC_BleedoutCameraState;
 extern float vBS2HkScaleSC_m128_f32_1_BleedoutCameraState;
@@ -696,7 +696,7 @@ void init_bhkConvert_vBS2HkScaleSC_BleedoutCameraState()
 	vBS2HkScaleSC_m128_f32_2_BleedoutCameraState = fBS2HkScaleSC_BleedoutCameraState;
 }
 
-// @f4 0x142ac2b30
+// @f4 0x142ac2b30  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BleedoutCameraState {
 extern float fHk2BSScaleSC_BleedoutCameraState;
 extern float vHk2BSScaleSC_BleedoutCameraState;

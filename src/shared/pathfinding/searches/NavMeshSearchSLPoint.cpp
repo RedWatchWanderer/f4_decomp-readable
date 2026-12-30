@@ -9,7 +9,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x14078d3c0
+// @f4 0x14078d3c0  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:36
 namespace ns_NavMeshSearchSLPoint_ctor {
 uint64_t BSNavmeshSearch_ctor();
 
@@ -32,7 +32,7 @@ uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t a
 }
 }   // namespace ns_NavMeshSearchSLPoint_ctor
 
-// @f4 0x14078d460
+// @f4 0x14078d460  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:42
 extern const char NavMeshSearchSLPoint_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -42,7 +42,7 @@ void NavMeshSearchSLPoint_dtor(DispatchObject* self)
     BSNavmeshSearch_dtor(self);
 }
 
-// @f4 0x14078d860
+// @f4 0x14078d860  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:100
 namespace ns_NavMeshSearchSLPoint_BuildPathToSafeStraightLine {
 // External routines used by this search.
 void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void* p);                       // avoid-node array DecRefCount

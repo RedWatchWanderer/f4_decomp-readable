@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14004c2f0
+// @f4 0x14004c2f0  shared/formcomponents/BGSMod_Container.cpp:601
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

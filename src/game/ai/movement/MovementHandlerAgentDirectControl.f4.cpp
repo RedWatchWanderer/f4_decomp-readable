@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/IMovementControllerRegisterInterface.h"
 
-// @f4 0x140f37e60
+// @f4 0x140f37e60  game/ai/movement/MovementHandlerAgentDirectControl.cpp:144
 namespace ns_MovementHandlerAgentDirectControl_UpdateSmallDelta {
 class NiPoint3 {
 public:
@@ -132,7 +132,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_UpdateSmallDelta
 
-// @f4 0x140f382b0
+// @f4 0x140f382b0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:253
 namespace ns_MovementHandlerAgentDirectControl_RampToMovementDirection {
 struct NiPoint3 {
     float x, y, z;
@@ -199,7 +199,7 @@ void SetRotationTarget(RotationState& rotation, const NiPoint3& arDirectionEuler
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_RampToMovementDirection
 
-// @f4 0x140f384c0
+// @f4 0x140f384c0  game/ai/movement/MovementHandlerAgentDirectControl.cpp:278
 namespace ns_MovementHandlerAgentDirectControl_RampToMovementSpeed {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

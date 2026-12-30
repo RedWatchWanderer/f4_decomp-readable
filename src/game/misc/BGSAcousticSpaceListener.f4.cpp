@@ -15,7 +15,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140d12410
+// @f4 0x140d12410  game/misc/BGSAcousticSpaceListener.cpp:160
 namespace ns_BGSAcousticSpaceListener_SaveGame {
 // src: PC_PDB_2019 0x140d12410
 
@@ -192,7 +192,7 @@ void BGSAcousticSpaceListener::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_BGSAcousticSpaceListener_SaveGame
 
-// @f4 0x140d12630
+// @f4 0x140d12630  game/misc/BGSAcousticSpaceListener.cpp:179
 namespace ns_BGSAcousticSpaceListener_LoadGame {
 // src: PC_PDB_2019 0x140d12630
 
@@ -348,7 +348,7 @@ void BGSAcousticSpaceListener::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSAcousticSpaceListener_LoadGame
 
-// @f4 0x140d127a0
+// @f4 0x140d127a0  game/misc/BGSAcousticSpaceListener.cpp:201
 namespace ns_BGSAcousticSpaceListener_ClearStack {
 // src: PC_PDB_2019 0x140d127a0
 

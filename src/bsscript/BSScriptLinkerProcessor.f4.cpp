@@ -17,7 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1427993c0
+// @f4 0x1427993c0  bsscript/BSScriptLinkerProcessor.cpp:737
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_LinkerProcessor_ConvertVariableType {
@@ -596,7 +596,7 @@ bool BSScript::LinkerProcessor::ConvertVariableType(const BSFixedString& asType,
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14279a8d0
+// @f4 0x14279a8d0  bsscript/BSScriptLinkerProcessor.cpp:352
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_LinkerProcessor_ConvertObjectVariables {
@@ -1022,7 +1022,7 @@ bool BSScript::LinkerProcessor::ConvertObjectVariables(BSScript::UnlinkedTypes::
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14279bcd0
+// @f4 0x14279bcd0  bsscript/BSScriptLinkerProcessor.cpp:1171
 namespace ns_BSScript_LinkerProcessor_TypeCheckParents {
 extern const BSFixedString sEmptyStateNameC_BSScriptLinkerProcessor; // sEmptyStateNameC
 
@@ -1094,7 +1094,7 @@ bool BSScript::LinkerProcessor::TypeCheckParents(const ObjectTypeInfo& aObjectTy
 }
 }   // namespace ns_BSScript_LinkerProcessor_TypeCheckParents
 
-// @f4 0x14279bdb0
+// @f4 0x14279bdb0  bsscript/BSScriptLinkerProcessor.cpp:1240
 namespace ns_BSScript_LinkerProcessor_InheritedFunctionMatch {
 extern "C" const BSFixedString sEmptyStateNameC_BSScriptLinkerProcessor;
 
@@ -1250,7 +1250,7 @@ bool BSScript::LinkerProcessor::InheritedFunctionMatch(
 }
 }   // namespace ns_BSScript_LinkerProcessor_InheritedFunctionMatch
 
-// @f4 0x14279bee0
+// @f4 0x14279bee0  bsscript/BSScriptLinkerProcessor.cpp:1269
 namespace ns_BSScript_LinkerProcessor_FunctionSignaturesMatch {
 struct String;
 
@@ -1319,7 +1319,7 @@ bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* f
 }
 }   // namespace ns_BSScript_LinkerProcessor_FunctionSignaturesMatch
 
-// @f4 0x14279d610
+// @f4 0x14279d610  bsscript/BSScriptLinkerProcessor.cpp:520
 namespace ns_BSScriptLinkerProcessor_lambda_61338f74_operator_call {
 // <lambda_61338f74f586bda617c214665a009445>::operator() in BSScript::LinkerProcessor (BSScriptLinkerProcessor.cpp):
 // the per-function callback while linking an object's functions. Converts the unlinked function (empty state); on
@@ -1501,7 +1501,7 @@ BSScript::ForEachResult BSScript::ConvertFunctionClosure::BSScriptLinkerProcesso
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_61338f74_operator_call
 
-// @f4 0x14279dc20
+// @f4 0x14279dc20  bsscript/BSScriptLinkerProcessor.cpp:651
 namespace ns_BSScriptLinkerProcessor_lambda_d986a7f5_operator_call {
 // src: PC_PDB_2019
 class BSFixedString {
@@ -1844,7 +1844,7 @@ int BSScript::ConvertPropertyGroup::BSScriptLinkerProcessor_lambda_d986a7f5_oper
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_d986a7f5_operator_call
 
-// @f4 0x14279e660
+// @f4 0x14279e660  bsscript/BSScriptLinkerProcessor.cpp:895
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScriptLinkerProcessor_lambda_686b088d_operator_call {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2153,7 +2153,7 @@ int lambda_686b088df364aa8385e73fa855effd8f::operator()(BSFixedString* asName, O
 }   // namespace ns_BSScriptLinkerProcessor_lambda_686b088d_operator_call
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1427a2120
+// @f4 0x1427a2120  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_0ab67797 {
 // BSTScatterTableBase<BSFixedString -> UnlinkedTypes::Function*, scrap allocator>::KillTable<lambda> as used by
 // BSScript::LinkerProcessor while linking a state's functions: for every used entry the lambda converts the unlinked

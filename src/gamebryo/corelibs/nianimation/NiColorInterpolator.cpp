@@ -36,7 +36,7 @@
 #include "types/NiStream.h"
 #include "types/NiColorKey.h"
 
-// @f4 0x141c1ed20
+// @f4 0x141c1ed20  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:230
 namespace ns_NiColorInterpolator_CopyMembers {
 
 
@@ -80,7 +80,7 @@ void NiColorInterpolator::CopyMembers(NiColorInterpolator* pkDest, NiCloningProc
 }
 }   // namespace ns_NiColorInterpolator_CopyMembers
 
-// @f4 0x141c1ed90
+// @f4 0x141c1ed90  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:246
 namespace ns_NiColorInterpolator_LoadBinary {
 // Reads a color interpolator: its base class's data, its constant color, then the link to its color data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -142,7 +142,7 @@ void NiColorInterpolator::NiColorInterpolator_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiColorInterpolator_LoadBinary
 
-// @f4 0x141c1ee00
+// @f4 0x141c1ee00  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:254
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiColorInterpolator_LinkObject(void)
@@ -151,7 +151,7 @@ void NiColorInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1ee10
+// @f4 0x141c1ee10  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:259
 namespace ns_NiColorInterpolator_RegisterStreamables {
 // Registers a color interpolator with the stream: its base class's objects, then its color data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -193,7 +193,7 @@ bool NiColorInterpolator::NiColorInterpolator_RegisterStreamables(NiStream& kStr
 }
 }   // namespace ns_NiColorInterpolator_RegisterStreamables
 
-// @f4 0x141c1ee60
+// @f4 0x141c1ee60  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:272
 namespace ns_NiColorInterpolator_SaveBinary {
 // Writes a color interpolator: its base class's data, its constant color, then a link to its color data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -250,7 +250,7 @@ void NiColorInterpolator::NiColorInterpolator_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiColorInterpolator_SaveBinary
 
-// @f4 0x141c1ef40
+// @f4 0x141c1ef40  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:242
 namespace ns_NiColorInterpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -352,7 +352,7 @@ NiObject* NiColorInterpolator::CreateObject()
 }
 }   // namespace ns_NiColorInterpolator_CreateObject
 
-// @f4 0x141c1f020
+// @f4 0x141c1f020  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:26
 extern uint8_t NiColorInterpolator_vftable[];
 extern uint32_t NiInterpolator_INVALID_COLORA;
 extern uint32_t NiInterpolator_INVALID_COLORA_g;
@@ -377,7 +377,7 @@ uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *self,int64_t pkColorDa
   return self;
 }
 
-// @f4 0x141c1f090
+// @f4 0x141c1f090  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:32
 namespace ns_NiColorInterpolator_ctor_NiColorA {
 // Vtable stamped into a fresh color interpolator.  src: RTTI (??_7NiColorInterpolator@@6B@)
 extern "C" char NiColorInterpolator_vftable;
@@ -414,14 +414,14 @@ void* NiColorInterpolatorCtor(NiColorInterpolator* self, NiColorSource* kPoseVal
 }
 }   // namespace ns_NiColorInterpolator_ctor_NiColorA
 
-// @f4 0x141c1f250
+// @f4 0x141c1f250  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:36
 // Always true (a trivial override).
 bool NiColorInterpolator_IsColorAValueSupported()
 {
     return true;
 }
 
-// @f4 0x141c1f260
+// @f4 0x141c1f260  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:158
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -454,7 +454,7 @@ uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
     return value621;
 }
 
-// @f4 0x141c1f2c0
+// @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41
 namespace ns_NiColorInterpolator_GetKeyChannelCount {
 // NiColorInterpolator is not yet in the shared headers; declare only what this
 // function needs. RTTI places this member at virtual slot 60.
@@ -470,7 +470,7 @@ int NiColorInterpolator::NiColorInterpolator_GetKeyChannelCount()
 }
 }   // namespace ns_NiColorInterpolator_GetKeyChannelCount
 
-// @f4 0x141c1f2d0
+// @f4 0x141c1f2d0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:46
 namespace ns_NiColorInterpolator_GetKeyCount {
 // Returns the key count of the interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -506,7 +506,7 @@ uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyCount(uint16_t usChannel
 }
 }   // namespace ns_NiColorInterpolator_GetKeyCount
 
-// @f4 0x141c1f2f0
+// @f4 0x141c1f2f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:56
 namespace ns_NiColorInterpolator_GetKeyType {
 // Returns the key type of the color interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -543,14 +543,14 @@ uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t usChannel)
 }
 }   // namespace ns_NiColorInterpolator_GetKeyType
 
-// @f4 0x141c1f310
+// @f4 0x141c1f310  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:70
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int NiColorInterpolator_GetKeyContent()
 {
     return 3;
 }
 
-// @f4 0x141c1f320
+// @f4 0x141c1f320  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:77
 namespace ns_NiColorInterpolator_GetKeyArray {
 // Returns the key array of the interpolator's data (any channel), or null when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -586,7 +586,7 @@ void* NiColorInterpolator::NiColorInterpolator_GetKeyArray(uint16_t usChannel) c
 }
 }   // namespace ns_NiColorInterpolator_GetKeyArray
 
-// @f4 0x141c1f340
+// @f4 0x141c1f340  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:92
 namespace ns_NiColorInterpolator_GetKeyStride {
 // Returns the size of one key of the color interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -623,7 +623,7 @@ uint8_t NiColorInterpolator::NiColorInterpolator_GetKeyStride(uint16_t usChannel
 }
 }   // namespace ns_NiColorInterpolator_GetKeyStride
 
-// @f4 0x141c1f510
+// @f4 0x141c1f510  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:165
 namespace ns_NiColorInterpolator_GuaranteeTimeRange {
 // Makes the interpolator's data cover a time range, when it has data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -653,7 +653,7 @@ void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTim
 }
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c1f5f0
+// @f4 0x141c1f5f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:242
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorInterpolator_CreateObject();
 
@@ -690,7 +690,7 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 }
 }   // namespace ns_NiColorInterpolator_dtor
 
-// @f4 0x141c1f630
+// @f4 0x141c1f630  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -774,7 +774,7 @@ void* ScalarDeletingDestructor(NiColorInterpolatorDtorView* object, unsigned int
 }
 }   // namespace ns_NiColorInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c1f750
+// @f4 0x141c1f750  gamebryo/corelibs/nianimation/NiColorInterpolator.h:27
 namespace ns_NiColorInterpolator_GetRTTI {
 extern const NiRTTI NiColorInterpolator_ms_RTTI;
 
@@ -790,7 +790,7 @@ const NiRTTI* NiColorInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiColorInterpolator_GetRTTI
 
-// @f4 0x141c1f760
+// @f4 0x141c1f760  gamebryo/corelibs/nianimation/NiColorInterpolator.inl:22
 struct RefObject_141c1f760 {
     void* vtable;
     long refCount;
@@ -817,12 +817,12 @@ void NiColorInterpolator_SetColorData(RefHolder_141c1f760* holder, RefObject_141
     }
 }
 
-// @f4 0x141c1f790
+// @f4 0x141c1f790  gamebryo/corelibs/nianimation/NiColorInterpolator.h:76
 extern "C" bool NiInterpolator_Update(void* self, float time, void* target, float& value);
 // src: PC_PDB_2019 0x141c1f790
 bool NiColorInterpolator_Update(void* self, float time, void* target, float& value) { return NiInterpolator_Update(self, time, target, value); }
 
-// @f4 0x141c1f7a0
+// @f4 0x141c1f7a0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:75
 void NiInterpolator_Update_NiPoint3();
 
 void NiColorInterpolator_Update_NiPoint3(void)
@@ -831,7 +831,7 @@ void NiColorInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c1f7b0
+// @f4 0x141c1f7b0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:74
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiColorInterpolator_Update_NiQuatTransform(void)
@@ -840,7 +840,7 @@ void NiColorInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c1f7c0
+// @f4 0x141c1f7c0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:77
 void NiInterpolator_Update_NiQuaternion();
 
 void NiColorInterpolator_Update_NiQuaternion(void)
@@ -849,7 +849,7 @@ void NiColorInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c1f7d0
+// @f4 0x141c1f7d0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:73
 void NiInterpolator_Update_bool();
 
 void NiColorInterpolator_Update_bool(void)
@@ -858,7 +858,7 @@ void NiColorInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0a80
+// @f4 0x142af0a80  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiColorInterpolator_ms_RTTI;

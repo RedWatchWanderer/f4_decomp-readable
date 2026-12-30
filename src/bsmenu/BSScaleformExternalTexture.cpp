@@ -10,7 +10,7 @@
 #include "fields/BSScaleformExternalTexture.h"
 #include "fields/BSScaleformManager.h"
 
-// @f4 0x142114320
+// @f4 0x142114320  bsmenu/BSScaleformExternalTexture.cpp:17
 void BSFixedString_ctor(void*);
 
 void* BSScaleformExternalTexture_ctor(void* apArg1)
@@ -21,7 +21,7 @@ void* BSScaleformExternalTexture_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142114350
+// @f4 0x142114350  bsmenu/BSScaleformExternalTexture.cpp:22
 namespace ns_BSScaleformExternalTexture_dtor {
 struct BSScaleformExternalTexture;
 struct Object2;
@@ -97,7 +97,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
 }
 }   // namespace ns_BSScaleformExternalTexture_dtor
 
-// @f4 0x1421143f0
+// @f4 0x1421143f0  bsmenu/BSScaleformExternalTexture.cpp:31
 namespace ns_BSScaleformExternalTexture_ReleaseTexture {
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" void BSScaleformImageLoader_RemoveTexture(void* globalData, void* self);
@@ -142,7 +142,7 @@ cleanup:
 }
 }   // namespace ns_BSScaleformExternalTexture_ReleaseTexture
 
-// @f4 0x142114450
+// @f4 0x142114450  bsmenu/BSScaleformExternalTexture.cpp:46
 namespace ns_BSScaleformExternalTexture_SetTexture {
 struct BSScaleformExternalTexture;
 struct Object2;
@@ -247,7 +247,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
 }
 }   // namespace ns_BSScaleformExternalTexture_SetTexture
 
-// @f4 0x142114530
+// @f4 0x142114530  bsmenu/BSScaleformExternalTexture.cpp:65
 uint64_t BSFixedString_operator_assign(uint64_t);
 uint64_t BSScaleformImageLoader_AddTexture(uint64_t, uint64_t);
 
@@ -262,7 +262,7 @@ uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t self, uint64
     return BSScaleformImageLoader_AddTexture(value4, self);
 }
 
-// @f4 0x142114570
+// @f4 0x142114570  bsmenu/BSScaleformExternalTexture.cpp:77
 struct BSScaleformExternalTexture
 {
     uint64_t spGamebryoTexture; // 0x00
@@ -275,7 +275,7 @@ uint64_t BSScaleformExternalTexture::QGamebryoTexture() const
     return spGamebryoTexture;
 }
 
-// @f4 0x142114580
+// @f4 0x142114580  bsmenu/BSScaleformExternalTexture.cpp:86
 namespace ns_BSScaleformExternalTexture_LoadPNG {
 struct NiTexture;
 
@@ -344,7 +344,7 @@ bool BSScaleformExternalTexture::LoadPNG(BSFixedString const& arTexturePath)
 }
 }   // namespace ns_BSScaleformExternalTexture_LoadPNG
 
-// @f4 0x142114620
+// @f4 0x142114620  bsmenu/BSScaleformExternalTexture.cpp:95
 extern "C" {
     extern void BSFixedString_QString(void* rcx);
 }
@@ -365,7 +365,7 @@ extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
     }
 }
 
-// @f4 0x142114640
+// @f4 0x142114640  bsmenu/BSScaleformManager.h:77
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSScaleformManager_QImageLoader(void* self, void* a2)

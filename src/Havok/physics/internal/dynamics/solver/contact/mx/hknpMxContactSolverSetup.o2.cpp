@@ -11,7 +11,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x14191e1c0
+// @f4 0x14191e1c0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.cpp:170
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1496,7 +1496,7 @@ void __cdecl hknpMxContactSolverSetup::buildContactJacobianWithCache(
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x141921510
+// @f4 0x141921510  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:430
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpMxContactSolverSetup_buildContactJacobianForSingleManifold_1_hknpCdBodyBase {
@@ -2991,7 +2991,7 @@ template void hknpMxContactSolverSetup::_buildContactJacobianForSingleManifold<1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1419237b0
+// @f4 0x1419237b0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:430
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpMxContactSolverSetup_buildContactJacobianForSingleManifold_3_hknpCdBodyBase {
@@ -4242,7 +4242,7 @@ template void hknpMxContactSolverSetup::_buildContactJacobianForSingleManifold<3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1419262a0
+// @f4 0x1419262a0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.cpp:80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpMxContactSolverSetup_buildContactJacobianForSingleManifold_3_hknpCdBody {

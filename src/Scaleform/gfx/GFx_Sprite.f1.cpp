@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x14226b0c0
+// @f4 0x14226b0c0  Scaleform/gfx/GFx_Sprite.cpp:79
 namespace ns_Scaleform_GFx_Sprite_ctor {
 namespace Scaleform {
 
@@ -285,7 +285,7 @@ Sprite::Sprite(TimelineDef* pdef, MovieDefImpl* pdefImpl, ASMovieRootBase* pr,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_ctor
 
-// @f4 0x14226bdb0
+// @f4 0x14226bdb0  Scaleform/gfx/GFx_Sprite.cpp:249
 namespace ns_Scaleform_GFx_Sprite_GetBounds {
 // src: PC_PDB_2019 0x14226bdb0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -496,7 +496,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetBounds
 
-// @f4 0x14226c070
+// @f4 0x14226c070  Scaleform/gfx/GFx_Sprite.cpp:286
 namespace ns_Scaleform_GFx_Sprite_GetFocusRect {
 // src: PC_PDB_2019 0x14226c070 (function name, class names)
 // src: PDB 1.10.155 (local names, layouts, base classes, virtual slots, template arguments)
@@ -767,7 +767,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetFocusRect
 
-// @f4 0x14226c370
+// @f4 0x14226c370  Scaleform/gfx/GFx_SpriteDef.h:182
 namespace ns_Scaleform_GFx_SpriteDef_GetScale9Grid {
 namespace Scaleform {
 namespace Render {
@@ -809,7 +809,7 @@ Render::Rect<float> SpriteDef::GetScale9Grid() const {
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetScale9Grid
 
-// @f4 0x14226d330
+// @f4 0x14226d330  Scaleform/gfx/GFx_Sprite.cpp:1566
 namespace ns_Scaleform_GFx_Sprite_PointTestLocal {
 namespace Scaleform {
 namespace Render {

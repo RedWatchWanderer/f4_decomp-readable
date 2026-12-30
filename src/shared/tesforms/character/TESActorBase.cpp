@@ -52,7 +52,7 @@
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405a24c0
+// @f4 0x1405a24c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -66,7 +66,7 @@ bool TESActorBase_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_TESActorBase_lambda_3917b636_operator_call
 
-// @f4 0x1405a2510
+// @f4 0x1405a2510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActorBase_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -94,7 +94,7 @@ bool TESActorBase_lambda_4b841932_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_TESActorBase_lambda_4b841932_operator_call
 
-// @f4 0x1405a2560
+// @f4 0x1405a2560  shared/tesforms/character/TESActorBase.cpp:45
 
 // A non-player character form: form type at 0x1a, base data flags at 0x70.  src: modding community (F4SE TESNPC)
 class TESNPC {
@@ -131,7 +131,7 @@ SEX TESNPC::GetSex()
     return SEX_NONE;
 }
 
-// @f4 0x1405a2580
+// @f4 0x1405a2580  shared/tesforms/character/TESActorBase.cpp:56
 // Reasoned: a form of type 0x2D whose flag bit 4 (at 0x70) is set.
 struct TESActorBase_IsAutoCalc_Form
 {
@@ -153,7 +153,7 @@ bool TESActorBase_IsAutoCalc_Form::TESActorBase_IsAutoCalc() const
     return false;
 }
 
-// @f4 0x1405a25a0
+// @f4 0x1405a25a0  shared/tesforms/character/TESActorBase.cpp:64
 extern "C" {
     extern void TESActorBaseData_SetFlagBit(void* rcx, int32_t rdx, uint8_t r8, uint8_t r9);
 }
@@ -178,7 +178,7 @@ extern "C" void TESActorBase_SetAutoCalc(TESActorBase_SetAutoCalc_Object* self, 
     }
 }
 
-// @f4 0x1405a25d0
+// @f4 0x1405a25d0  shared/tesforms/character/TESActorBase.cpp:73
 namespace ns_TESActorBase_GetActorValue {
 struct ActorValueInfo;
 
@@ -244,7 +244,7 @@ float TESActorBase::TESActorBase_GetActorValue(ActorValueInfo* arInfo)
 }
 }   // namespace ns_TESActorBase_GetActorValue
 
-// @f4 0x1405a2830
+// @f4 0x1405a2830  shared/tesforms/character/TESActorBase.cpp:265
 // Reasoned: the record that holds this part at 0x11c; its state word is at 0x00.
 struct TESActorBase_GetIsPlayerOwner_Outer
 {
@@ -262,7 +262,7 @@ bool TESActorBase_GetIsPlayerOwner_Inner::TESActorBase_GetIsPlayerOwner() const
     return outer->state == 7;
 }
 
-// @f4 0x1405a2850
+// @f4 0x1405a2850  shared/tesforms/character/TESActorBase.cpp:123
 namespace ns_TESActorBase_ShouldRunInitDefaultWorn {
 // src: PC_PDB_2019 0x1405a2850
 
@@ -570,7 +570,7 @@ bool TESActorBase::ShouldRunInitDefaultWorn(TESObjectREFR* apRef) {
 }
 }   // namespace ns_TESActorBase_ShouldRunInitDefaultWorn
 
-// @f4 0x1405a2950
+// @f4 0x1405a2950  shared/tesforms/character/TESActorBase.cpp:152
 namespace ns_TESActorBase_AddChange {
 struct TESActorBase;
 
@@ -604,7 +604,7 @@ bool TESActorBase_AddChange(TESActorBase* apArg1, int aiChangeFlags)
 }
 }   // namespace ns_TESActorBase_AddChange
 
-// @f4 0x1405a29d0
+// @f4 0x1405a29d0  shared/tesforms/character/TESActorBase.cpp:168
 namespace ns_TESActorBase_RemoveChange {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void* pSaveLoadGame;
@@ -630,7 +630,7 @@ extern "C" void TESActorBase_RemoveChange(TESActorBase* self, int aiChangeFlags)
 }
 }   // namespace ns_TESActorBase_RemoveChange
 
-// @f4 0x1405a2a40
+// @f4 0x1405a2a40  shared/tesforms/character/TESActorBase.cpp:183
 uint64_t TESForm_SaveGame();
 uint64_t TESActorBaseData_SaveGame(uint64_t, uint64_t);
 uint64_t TESSpellList_SaveGame(uint64_t, uint64_t);
@@ -664,7 +664,7 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     return;
 }
 
-// @f4 0x1405a2ac0
+// @f4 0x1405a2ac0  shared/tesforms/character/TESActorBase.cpp:202
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct SourceFile
@@ -708,7 +708,7 @@ void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
     }
 }
 
-// @f4 0x1405a2b80
+// @f4 0x1405a2b80  shared/tesforms/character/TESActorBase.cpp:222
 void TESForm_Revert();
 
 void TESActorBase_Revert(void)
@@ -717,7 +717,7 @@ void TESActorBase_Revert(void)
     return;
 }
 
-// @f4 0x1405a2b90
+// @f4 0x1405a2b90  shared/tesforms/character/TESActorBase.cpp:243
 namespace ns_TESActorBase_Reset3DForLoadedActors {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -768,7 +768,7 @@ void TESActorBase_Reset3DForLoadedActors(TESActorBase* owner, bool acResetFlags)
 }
 }   // namespace ns_TESActorBase_Reset3DForLoadedActors
 
-// @f4 0x1405a2c40
+// @f4 0x1405a2c40  game/ai/AIProcess.h:1380
 namespace ns_TESActorBase_lambda_5e745c74_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -781,7 +781,7 @@ int TESActorBase_lambda_5e745c74_operator_call(Target** slot)
 }
 }   // namespace ns_TESActorBase_lambda_5e745c74_operator_call
 
-// @f4 0x1405a2c70
+// @f4 0x1405a2c70  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -792,7 +792,7 @@ int TESActorBase_lambda_7af89d58_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x1405a2ca0
+// @f4 0x1405a2ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActorBase_lambda_6b663f30_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -808,7 +808,7 @@ bool TESActorBase_lambda_6b663f30_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESActorBase_lambda_6b663f30_operator_call
 
-// @f4 0x1405a2d20
+// @f4 0x1405a2d20  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -820,7 +820,7 @@ bool TESActorBase_lambda_1cea00ad_operator_call(uint32_t* key, uint64_t* value) 
     return false;
 }
 
-// @f4 0x1405a2db0
+// @f4 0x1405a2db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActorBase_lambda_085ea737_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -832,7 +832,7 @@ bool TESActorBase_lambda_085ea737_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESActorBase_lambda_085ea737_operator_call
 
-// @f4 0x1405a2dd0
+// @f4 0x1405a2dd0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -844,7 +844,7 @@ bool TESActorBase_lambda_085ea737_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1405a2e20
+// @f4 0x1405a2e20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActorBase_lambda_b317bde4_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -872,7 +872,7 @@ bool TESActorBase_lambda_b317bde4_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_TESActorBase_lambda_b317bde4_operator_call
 
-// @f4 0x1405a2e70
+// @f4 0x1405a2e70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActorBase_lambda_b317bde4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -892,7 +892,7 @@ bool TESActorBase_lambda_b317bde4_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESActorBase_lambda_b317bde4_helper_func_cdecl
 
-// @f4 0x1405a2f10
+// @f4 0x1405a2f10  game/ai/AIProcess.h:1441
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -906,7 +906,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     return 1;
 }
 
-// @f4 0x1405a2f50
+// @f4 0x1405a2f50  game/ai/AIProcess.h:1453
 namespace ns_TESActorBase_lambda_0ca6ef30_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -918,7 +918,7 @@ int TESActorBase_lambda_0ca6ef30_operator_call(void* apArg1)
 }
 }   // namespace ns_TESActorBase_lambda_0ca6ef30_operator_call
 
-// @f4 0x1405a2f90
+// @f4 0x1405a2f90  game/ai/AIProcess.h:1441
 namespace ns_TESActorBase_lambda_f086e72f_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -969,7 +969,7 @@ void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_
     return object;
 }
 
-// @f4 0x1405a3050
+// @f4 0x1405a3050  shared/tesforms/character/TESActorBase.cpp:231
 namespace ns_Reset3DMobIterator_Operate {
 uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t, uint64_t, uint64_t);
 
@@ -989,7 +989,7 @@ uint64_t Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3
 }
 }   // namespace ns_Reset3DMobIterator_Operate
 
-// @f4 0x1405a3080
+// @f4 0x1405a3080  shared/ai/ActorValue.h:199
 namespace ns_ActorValue_QASSISTANCE {
 struct Ret {
     char m_pad_0x0[0x40];
@@ -1000,7 +1000,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QASSISTANCE() { return *(void**)((char*)BSTSingletonImplicit_ActorValue_QInstance() + 0x40); }
 }   // namespace ns_ActorValue_QASSISTANCE
 
-// @f4 0x1405a30a0
+// @f4 0x1405a30a0  shared/ai/ActorValue.h:290
 namespace ns_ActorValue_QENERGY {
 // ActorValue_QENERGY: the pointer at +0x310 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1114,7 +1114,7 @@ void* ActorValue_QENERGY()
 }
 }   // namespace ns_ActorValue_QENERGY
 
-// @f4 0x1429d57e0
+// @f4 0x1429d57e0  bscore/bscoremath.h:47
 extern float DEG_1_TESActorBase;
 extern float real_41700000;
 extern float DEG_15_TESActorBase;
@@ -1124,7 +1124,7 @@ void init_DEG_15_TESActorBase()
 	DEG_15_TESActorBase = real_41700000 * DEG_1_TESActorBase;
 }
 
-// @f4 0x1429d5800
+// @f4 0x1429d5800  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESActorBase {
 extern float DEG_TO_RAD_TESActorBase;
 extern float DEG_1_TESActorBase;
@@ -1135,7 +1135,7 @@ void init_DEG_1_TESActorBase()
 }
 }   // namespace ns_init_DEG_1_TESActorBase
 
-// @f4 0x1429d5820
+// @f4 0x1429d5820  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESActorBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1144,7 +1144,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESActorBase()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActorBase, 0);
 }
 
-// @f4 0x1429d5830
+// @f4 0x1429d5830  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActorBase {
 extern float fHk2BSScaleSC_TESActorBase;
 extern float fBS2HkScaleSC_TESActorBase;
@@ -1156,7 +1156,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESActorBase()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActorBase
 
-// @f4 0x1429d5850
+// @f4 0x1429d5850  bspathfinding/MovementDefines.h:247
 extern float DEG_15_TESActorBase;
 extern float fMaxAngleToConsiderForwardC_TESActorBase;
 
@@ -1165,7 +1165,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESActorBase()
     fMaxAngleToConsiderForwardC_TESActorBase = DEG_15_TESActorBase;
 }
 
-// @f4 0x1429d5870
+// @f4 0x1429d5870  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESActorBase {
 extern float DEG_15_TESActorBase;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESActorBase;
@@ -1176,7 +1176,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESActorBase
 
-// @f4 0x1429d5890
+// @f4 0x1429d5890  bspathfinding/MovementDefines.h:205
 extern float DEG_1_TESActorBase;
 extern float fSmallAngleS_TESActorBase;
 
@@ -1185,7 +1185,7 @@ void init_Movement_Constants_fSmallAngleS_TESActorBase()
     fSmallAngleS_TESActorBase = DEG_1_TESActorBase;
 }
 
-// @f4 0x1429d58b0
+// @f4 0x1429d58b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESActorBase {
 extern float DEG_1_TESActorBase;
 extern float fSmallAngleSpeedS_TESActorBase;
@@ -1196,7 +1196,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESActorBase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESActorBase
 
-// @f4 0x1429d58d0
+// @f4 0x1429d58d0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_TESActorBase;
 extern float vBS2HkScaleSC_TESActorBase;
 extern float vBS2HkScaleSC_m128_f32_1_TESActorBase;
@@ -1209,7 +1209,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESActorBase()
 	vBS2HkScaleSC_m128_f32_2_TESActorBase = fBS2HkScaleSC_TESActorBase;
 }
 
-// @f4 0x1429d5900
+// @f4 0x1429d5900  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESActorBase {
 extern float fHk2BSScaleSC_TESActorBase;
 extern float vHk2BSScaleSC_TESActorBase;

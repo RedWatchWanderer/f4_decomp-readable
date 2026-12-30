@@ -31,7 +31,7 @@
 #include "types/ClosestQuestTarget.h"
 #include "types/ActiveEffect.h"
 
-// @f4 0x140c5daf0
+// @f4 0x140c5daf0  game/magic/GuideEffect.cpp:117
 namespace ns_FindNearestObjective {
 // src: PC_PDB_2019 0x140c5daf0 (`anonymous namespace'::FindNearestObjective, Game/Magic/GuideEffect.cpp)
 
@@ -165,7 +165,7 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
 }
 }   // namespace ns_FindNearestObjective
 
-// @f4 0x140c5efc0
+// @f4 0x140c5efc0  game/magic/GuideEffect.cpp:258
 namespace ns_GuideEffect_Finish {
 
 // A hazard placed in the world.  src: RTTI (Hazard)
@@ -377,7 +377,7 @@ void GuideEffect::Finish()
 }
 }   // namespace ns_GuideEffect_Finish
 
-// @f4 0x140c5f210
+// @f4 0x140c5f210  game/magic/GuideEffect.cpp:164
 namespace ns_GuideEffect_Instantiate {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -488,7 +488,7 @@ ActiveEffect* GuideEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, Effe
 }
 }   // namespace ns_GuideEffect_Instantiate
 
-// @f4 0x140c5f3f0
+// @f4 0x140c5f3f0  game/magic/GuideEffect.cpp:172
 namespace ns_GuideEffect_SaveGame {
 class MagicItem;
 class TESBoundObject;
@@ -657,7 +657,7 @@ void GuideEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_GuideEffect_SaveGame
 
-// @f4 0x140c5f5b0
+// @f4 0x140c5f5b0  game/magic/GuideEffect.cpp:199
 namespace ns_GuideEffect_Start {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>

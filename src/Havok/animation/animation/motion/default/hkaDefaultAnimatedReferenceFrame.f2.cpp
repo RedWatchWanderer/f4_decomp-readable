@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f9eb50
+// @f4 0x141f9eb50  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:242
 // src: Havok 2014.1.0 SDK, Animation/Animation/Motion/hkaAnimatedReferenceFrame.h
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {

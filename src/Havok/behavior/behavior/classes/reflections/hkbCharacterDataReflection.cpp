@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418ba9d0
+// @f4 0x1418ba9d0  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:113
 namespace ns_finishLoadedObjecthkbCharacterData {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbCharacterData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterData
 
-// @f4 0x1418ba9f0
+// @f4 0x1418ba9f0  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:119
 namespace ns_cleanupLoadedObjecthkbCharacterData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbCharacterData(hkbCharacterData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterData
 
-// @f4 0x1418baa00
+// @f4 0x1418baa00  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:123
 namespace ns_getVtablehkbCharacterData {
 void hkbCharacterData_ctor(void* buffer, uint32_t flags);
 
@@ -46,7 +46,7 @@ void* getVtablehkbCharacterData()
 }
 }   // namespace ns_getVtablehkbCharacterData
 
-// @f4 0x142ae25d0
+// @f4 0x142ae25d0  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:103
 extern unsigned char hkbCharacterData_Default[];
 extern unsigned char hkbCharacterDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -59,7 +59,7 @@ void init_hkbCharacterDataClass()
     hkClass_ctor(hkbCharacterDataClass, "hkbCharacterData", hkReferencedObjectClass_2, 240, 0, 0, 0, 0, hkbCharacterDataClass_Members, 17, hkbCharacterData_Default, 0, 0, 10);
 }
 
-// @f4 0x142ae2640
+// @f4 0x142ae2640  Havok/behavior/behavior/classes/reflections/hkbCharacterDataReflection.cpp:145
 namespace ns_init_hkbCharacterDataTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

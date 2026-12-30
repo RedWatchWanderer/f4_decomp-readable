@@ -14,7 +14,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSImpactDataSet.h"
 
-// @f4 0x1402eca60
+// @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -30,7 +30,7 @@ bool BGSExplosion_lambda_3917b636_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSExplosion_lambda_3917b636_operator_call
 
-// @f4 0x1402ecab0
+// @f4 0x1402ecab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSExplosion_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool BGSExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSExplosion_lambda_4b841932_operator_call
 
-// @f4 0x1402ecbe0
+// @f4 0x1402ecbe0  shared/tesforms/objects/BGSExplosion.cpp:402
 namespace ns_BGSExplosionData_LoadFrom {
 struct ScrapStreamer {
     const unsigned char* BufferA;
@@ -117,7 +117,7 @@ void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
 }
 }   // namespace ns_BGSExplosionData_LoadFrom
 
-// @f4 0x1402ed340
+// @f4 0x1402ed340  shared/tesforms/objects/BGSExplosion.cpp:168
 namespace ns_BGSExplosion_dtor {
 extern uint8_t BaseFormComponent_vftable;
 extern uint8_t BGSExplosion_vftable_TESBoundObject;
@@ -143,7 +143,7 @@ void BGSExplosion_dtor(uint8_t *self)
 }
 }   // namespace ns_BGSExplosion_dtor
 
-// @f4 0x1402ed3c0
+// @f4 0x1402ed3c0  shared/tesforms/objects/BGSExplosion.cpp:174
 namespace ns_BGSExplosion_GetData {
     struct BGSExplosion { char m_pad[1];
     BGSExplosion* GetData();
@@ -151,7 +151,7 @@ namespace ns_BGSExplosion_GetData {
 BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)(this + 0xd8); }
 }   // namespace ns_BGSExplosion_GetData
 
-// @f4 0x1402ed3d0
+// @f4 0x1402ed3d0  shared/tesforms/objects/BGSExplosion.cpp:180
 // src: PC_PDB_2019 0x1402ed3d0 (declaration types; members are read and written at byte offsets)
 
 extern float NiPoint3_ZERO;
@@ -178,7 +178,7 @@ void BGSExplosion_InitializeData(uint8_t* self)
     *(uint64_t*)(self + 0x13c) = (uint64_t)0;
 }
 
-// @f4 0x1402ed470
+// @f4 0x1402ed470  shared/tesforms/objects/BGSExplosion.cpp:228
 namespace ns_BGSExplosion_Load {
 enum ChunkID
 {
@@ -472,7 +472,7 @@ bool BGSExplosion::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSExplosion_Load
 
-// @f4 0x1402ed750
+// @f4 0x1402ed750  shared/tesforms/objects/BGSExplosion.cpp:186
 namespace ns_BGSExplosion_InitItemImpl {
 class TESFile;
 class TESForm;
@@ -564,7 +564,7 @@ void BGSExplosion::InitItemImpl() {
 }
 }   // namespace ns_BGSExplosion_InitItemImpl
 
-// @f4 0x1402edae0
+// @f4 0x1402edae0  shared/tesforms/objects/BGSExplosion.cpp:387
 namespace ns_BGSExplosion_UnClone3D {
 // Releases the explosion's cloned 3D through TESObject's version, unless bit 5 of the explosion's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -612,7 +612,7 @@ void BGSExplosion::UnClone3D(TESObjectREFR* apRequester)
 }
 }   // namespace ns_BGSExplosion_UnClone3D
 
-// @f4 0x1402edb00
+// @f4 0x1402edb00  shared/tesforms/objects/BGSExplosion.cpp:351
 struct Object;
 
 struct Object
@@ -628,7 +628,7 @@ void BGSExplosion_GetSoundLevelValue(Object* apThis)
 	AiFormulas_GetSoundLevelValue(apThis->u138, 1.0f);
 }
 
-// @f4 0x1402edb20
+// @f4 0x1402edb20  shared/tesforms/objects/BGSExplosion.cpp:317
 // An object with 32-bit flags at +0x134.  src: reasoned name
 struct Flags {
     char unknown000[0x134];
@@ -646,7 +646,7 @@ void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
         bits &= ~mask;
 }
 
-// @f4 0x1402edb40
+// @f4 0x1402edb40  shared/tesforms/objects/BGSExplosion.cpp:329
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
@@ -663,7 +663,7 @@ uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x1402edb90
+// @f4 0x1402edb90  shared/tesforms/objects/BGSExplosion.cpp:306
 namespace ns_BGSExplosion_TestHavokLayer {
 class BGSExplosion;
 extern "C" int BSFixedString_QLength(void* self);
@@ -682,7 +682,7 @@ extern "C" void BGSExplosion_TestHavokLayer(BGSExplosion* self)
 }
 }   // namespace ns_BGSExplosion_TestHavokLayer
 
-// @f4 0x1402edbd0
+// @f4 0x1402edbd0  shared/tesforms/objects/BGSExplosion.cpp:294
 // addr: 0x1402edbd0
 // src: reasoned name, PC_PDB_2019 0x1402edbd0
 // BGSExplosion::QueueModelsImpl: the explosion queues its own model, hands the
@@ -849,7 +849,7 @@ void BGSExplosion_1402edbd0::BGSExplosion_QueueModelsImpl(QueuedCollection_1402e
         arQueued.BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()->TESModelDB_TESQueuedHandles_AddRequest(pShared, ArgsType_1402edbd0(TES_1402edbd0::TES_GetLODMult(this)));
 }
 
-// @f4 0x1402edcf0
+// @f4 0x1402edcf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_cb6eb174_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -865,7 +865,7 @@ bool BGSExplosion_lambda_cb6eb174_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSExplosion_lambda_cb6eb174_operator_call
 
-// @f4 0x1402edd70
+// @f4 0x1402edd70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_73f8acca_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -881,7 +881,7 @@ bool BGSExplosion_lambda_73f8acca_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSExplosion_lambda_73f8acca_operator_call
 
-// @f4 0x1402ede00
+// @f4 0x1402ede00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSExplosion_lambda_8b923e74_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -901,7 +901,7 @@ bool BGSExplosion_lambda_8b923e74_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSExplosion_lambda_8b923e74_operator_call
 
-// @f4 0x1402ede50
+// @f4 0x1402ede50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSExplosion_lambda_8b923e74_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -921,7 +921,7 @@ bool BGSExplosion_lambda_8b923e74_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_BGSExplosion_lambda_8b923e74_helper_func_cdecl
 
-// @f4 0x1402eded0
+// @f4 0x1402eded0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSExplosion_lambda_e038d2d8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -933,7 +933,7 @@ bool BGSExplosion_lambda_e038d2d8_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSExplosion_lambda_e038d2d8_operator_call
 
-// @f4 0x1402edef0
+// @f4 0x1402edef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSExplosion_lambda_e038d2d8_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -946,7 +946,7 @@ bool BGSExplosion_lambda_e038d2d8_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSExplosion_lambda_e038d2d8_helper_func_cdecl
 
-// @f4 0x1402edfc0
+// @f4 0x1402edfc0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSExplosionData {
 struct TESFile;
 struct RecordDestination;
@@ -1002,7 +1002,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestinatio
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSExplosionData
 
-// @f4 0x1402ee060
+// @f4 0x1402ee060  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSExplosion_90_ctor {
 class BGSExplosion;
 
@@ -1027,7 +1027,7 @@ ConcreteFormFactory<BGSExplosion, 90>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_ctor
 
-// @f4 0x1402ee0d0
+// @f4 0x1402ee0d0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSExplosion_90_dtor {
 class BGSExplosion;
 
@@ -1152,7 +1152,7 @@ void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSExplosion_scalar_deleting_dtor
 
-// @f4 0x1402ee2b0
+// @f4 0x1402ee2b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSExplosion_90_Create {
 class MemoryManager;
 class BGSExplosion;
@@ -1190,7 +1190,7 @@ BGSExplosion* ConcreteFormFactory<BGSExplosion, static_cast<ENUM_FORM_ID>(90)>::
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_Create
 
-// @f4 0x1402ee300
+// @f4 0x1402ee300  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1202,7 +1202,7 @@ ENUM_FORM_ID GetBGSExplosionFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormID
 
-// @f4 0x1402ee310
+// @f4 0x1402ee310  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1214,7 +1214,7 @@ void* ConcreteFormFactory_BGSExplosion_90_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormName
 
-// @f4 0x1402ee320
+// @f4 0x1402ee320  shared/tesforms/objects/BGSExplosion.h:165
 namespace ns_BGSExplosion_GetImpactDataSet {
 class BGSImpactDataSet;
 struct BGSExplosion {
@@ -1226,7 +1226,7 @@ struct BGSExplosion {
 BGSImpactDataSet* BGSExplosion::GetImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSExplosion_GetImpactDataSet
 
-// @f4 0x1402ee330
+// @f4 0x1402ee330  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1238,7 +1238,7 @@ OBJECT_CATEGORY_TYPE GetBGSExplosionFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectCategory
 
-// @f4 0x1402ee340
+// @f4 0x1402ee340  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1250,7 +1250,7 @@ void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName
 
-// @f4 0x1402ee350
+// @f4 0x1402ee350  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1260,13 +1260,13 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectT
     return static_cast<OBJECT_TYPE>(34);
 }
 
-// @f4 0x1402ee360
+// @f4 0x1402ee360  game/ai/combat/Explosion.h:366
 bool Explosion_IsFlagSet(const void *object, uint32_t mask) {
   const char *bytes = static_cast<const char *>(object);
   return (*reinterpret_cast<const uint32_t *>(bytes + 0x5f8) & mask) != 0;
 }
 
-// @f4 0x1429c1620
+// @f4 0x1429c1620  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSExplosion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1275,7 +1275,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSExplosion()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSExplosion, 0);
 }
 
-// @f4 0x1429c1630
+// @f4 0x1429c1630  shared/tesforms/objects/BGSExplosion.cpp:58
 extern void* sExplosionFactory;
 extern void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

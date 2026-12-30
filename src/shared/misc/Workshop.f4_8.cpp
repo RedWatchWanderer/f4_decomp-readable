@@ -12,7 +12,7 @@
 #include "ActorValue.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140201610
+// @f4 0x140201610  shared/misc/Workshop.cpp:3729
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

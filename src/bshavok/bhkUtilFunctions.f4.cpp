@@ -30,7 +30,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpActivationMode.h"
 
-// @f4 0x141d8bcd0
+// @f4 0x141d8bcd0  bshavok/bhkUtilFunctions.cpp:486
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkUtilFunctions_RemovePhysicsSubSystemFromWorld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -254,7 +254,7 @@ bool bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(NiAVObject& ar3d)
 }   // namespace ns_bhkUtilFunctions_RemovePhysicsSubSystemFromWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d8bf10
+// @f4 0x141d8bf10  bshavok/bhkUtilFunctions.cpp:514
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_bhkUtilFunctions_RemoveAllPhysicsSubSystemsFromWorld {
@@ -394,7 +394,7 @@ bool RemoveAllPhysicsSubSystemsFromWorld(NiAVObject &ar3d) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141d8c620
+// @f4 0x141d8c620  bshavok/bhkUtilFunctions.cpp:1322
 namespace ns_bhkUtilFunctions_UpdateBodyVelocities {
 // A 3x3 rotation stored as three rows of four floats.  src: modding community (NiMatrix3)
 class NiMatrix3 {
@@ -516,7 +516,7 @@ void bhkUtilFunctions_UpdateBodyVelocities(NiAVObject* ap3d, bhkAutoWorldMark* a
 }
 }   // namespace ns_bhkUtilFunctions_UpdateBodyVelocities
 
-// @f4 0x141d8c7c0
+// @f4 0x141d8c7c0  bshavok/bhkUtilFunctions.cpp:1633
 #pragma push_macro("g_vectorfConstants")
 namespace ns_bhkUtilFunctions_CanAddToCombinedShape {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -800,7 +800,7 @@ bool bhkUtilFunctions::CanAddToCombinedShape(const hknpShape* apShape)
 }   // namespace ns_bhkUtilFunctions_CanAddToCombinedShape
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141d8dca0
+// @f4 0x141d8dca0  bshavok/bhkUtilFunctions.cpp:1164
 namespace ns_bhkUtilFunctions_AttachCollisionObjects {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -978,7 +978,7 @@ void AttachCollisionObjects(
 }
 }   // namespace ns_bhkUtilFunctions_AttachCollisionObjects
 
-// @f4 0x141d8e160
+// @f4 0x141d8e160  bshavok/bhkUtilFunctions.cpp:1219
 namespace ns_bhkUtilFunctions_DetachCollisionObjects {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -1143,7 +1143,7 @@ void DetachCollisionObjects(
 } // namespace bhkUtilFunctions
 }   // namespace ns_bhkUtilFunctions_DetachCollisionObjects
 
-// @f4 0x141d8eae0
+// @f4 0x141d8eae0  bshavok/bhkUtilFunctions.cpp:1028
 namespace ns_bhkUtilFunctions_GatherAttachedAndConstrainedSystemBodies {
 class hknpBSWorld;
 
@@ -1237,7 +1237,7 @@ void GatherAttachedAndConstrainedSystemBodies(const hknpBSWorld &arWorld, hknpBo
 }
 }   // namespace ns_bhkUtilFunctions_GatherAttachedAndConstrainedSystemBodies
 
-// @f4 0x141d90260
+// @f4 0x141d90260  bshavok/bhkUtilFunctions.cpp:936
 namespace ns_GatherConstrainedSystemBodiesHelper {
 class hknpBSWorld;
 
@@ -1525,7 +1525,7 @@ namespace
 }
 }   // namespace ns_GatherConstrainedSystemBodiesHelper
 
-// @f4 0x141d90840
+// @f4 0x141d90840  bshavok/bhkUtilFunctions.cpp:1283
 namespace ns_TraverseScenegraphUpdateBodyVelocities {
 // src: PC_PDB_2019 0x141d90840
 
@@ -1750,7 +1750,7 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
 }
 }   // namespace ns_TraverseScenegraphUpdateBodyVelocities
 
-// @f4 0x141d91270
+// @f4 0x141d91270  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions {
 struct MaterialData {
     uint32_t a;

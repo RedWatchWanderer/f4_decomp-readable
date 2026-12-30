@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141a95d40
+// @f4 0x141a95d40  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:125
 namespace ns_finishLoadedObjecthkbVariableBindingSetBinding {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -14,7 +14,7 @@ void finishLoadedObjecthkbVariableBindingSetBinding(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbVariableBindingSetBinding
 
-// @f4 0x141a95d60
+// @f4 0x141a95d60  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:131
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkbVariableBindingSetBinding(void)
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthkbVariableBindingSetBinding(void)
     return;
 }
 
-// @f4 0x141a95d70
+// @f4 0x141a95d70  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:203
 namespace ns_finishLoadedObjecthkbVariableBindingSet {
 extern uint8_t hkbVariableBindingSet_vftable;
 
@@ -36,7 +36,7 @@ void finishLoadedObjecthkbVariableBindingSet(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbVariableBindingSet
 
-// @f4 0x141a95d90
+// @f4 0x141a95d90  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:209
 namespace ns_cleanupLoadedObjecthkbVariableBindingSet {
 struct hkbVariableBindingSet;
 
@@ -52,7 +52,7 @@ void cleanupLoadedObjecthkbVariableBindingSet(hkbVariableBindingSet* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbVariableBindingSet
 
-// @f4 0x141a95da0
+// @f4 0x141a95da0  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:213
 extern unsigned char hkbVariableBindingSet_vftable[];
 
 void* getVtablehkbVariableBindingSet()
@@ -60,7 +60,7 @@ void* getVtablehkbVariableBindingSet()
     return hkbVariableBindingSet_vftable;
 }
 
-// @f4 0x141a95db0
+// @f4 0x141a95db0  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141a95db0  hkEnum<hkbVariableBindingSet::Binding::BindingType,signed char>::hkEnum<hkbVariableBindingSet::Binding::BindingType,signed char>()
 struct hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 {
@@ -71,7 +71,7 @@ hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkFinishLoad
 {
 }
 
-// @f4 0x141a95dc0
+// @f4 0x141a95dc0  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141a95dc0  hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase<hkbVariableBindingSet::Binding>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 {
@@ -82,7 +82,7 @@ hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag::hkArray
 {
 }
 
-// @f4 0x141a95dd0
+// @f4 0x141a95dd0  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141a95dd0  hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags,signed char>::hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags,signed char>()
 struct hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor
 {
@@ -93,7 +93,7 @@ hkEnum_hkbVariableBindingSet_Binding_BindingType_signed_char_ctor::hkEnum_hkbVar
 {
 }
 
-// @f4 0x141a95de0
+// @f4 0x141a95de0  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141a95de0  hkEnum<hkClassMember::Type,unsigned char>::hkEnum<hkClassMember::Type,unsigned char>()
 struct hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection
 {
@@ -104,7 +104,7 @@ hkEnum_hkClassMember_Type_unsigned_char_ctor_hkbVariableBindingSetReflection::hk
 {
 }
 
-// @f4 0x141a95df0
+// @f4 0x141a95df0  Havok/common/base/types/hkBaseTypes.h:792
 // src: PC_PDB_2019 0x141a95df0
 struct hkFlags_ctor
 {
@@ -115,7 +115,7 @@ hkFlags_ctor::hkFlags_ctor()
 {
 }
 
-// @f4 0x141a95e00
+// @f4 0x141a95e00  Havok/behavior/behavior/variables/hkbVariableBindingSet.h:138
 namespace ns_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
@@ -126,7 +126,7 @@ void* hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag(void* apArg1)
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142ae9370
+// @f4 0x142ae9370  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:75
 extern uint64_t hkbVariableBindingSetBindingBindingTypeEnum;
 extern uint64_t hkbVariableBindingSet_Binding_Members_7_m_enum;
 
@@ -135,7 +135,7 @@ void init_hkbVariableBindingSet_Binding_Members()
     hkbVariableBindingSet_Binding_Members_7_m_enum = hkbVariableBindingSetBindingBindingTypeEnum;
 }
 
-// @f4 0x142ae9380
+// @f4 0x142ae9380  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:115
 namespace ns_init_hkbVariableBindingSetBindingClass {
 extern unsigned char hkbVariableBindingSetBindingEnums[];
 extern unsigned char hkbVariableBindingSetBinding_Default[];
@@ -150,7 +150,7 @@ void init_hkbVariableBindingSetBindingClass()
 }
 }   // namespace ns_init_hkbVariableBindingSetBindingClass
 
-// @f4 0x142ae9400
+// @f4 0x142ae9400  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:193
 extern unsigned char hkbVariableBindingSet_Default[];
 extern unsigned char hkbVariableBindingSet_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -163,7 +163,7 @@ void init_hkbVariableBindingSetClass()
     hkClass_ctor(hkbVariableBindingSetClass, "hkbVariableBindingSet", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbVariableBindingSet_Members, 4, hkbVariableBindingSet_Default, 0, 0, 2);
 }
 
-// @f4 0x142ae9470
+// @f4 0x142ae9470  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:235
 namespace ns_init_hkbVariableBindingSetTypeInfo {
 extern uint64_t hkbVariableBindingSetTypeInfo_m_size;
 extern const char* hkbVariableBindingSetTypeInfo;

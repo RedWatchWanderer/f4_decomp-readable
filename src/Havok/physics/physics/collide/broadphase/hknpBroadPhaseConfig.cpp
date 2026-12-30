@@ -15,7 +15,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141769dc0
+// @f4 0x141769dc0  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:16
 namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
 struct hknpBroadPhaseConfig;
 
@@ -33,7 +33,7 @@ hknpBroadPhaseConfig* hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(hknpBro
 }
 }   // namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141769de0
+// @f4 0x141769de0  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:27
 namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig {
 extern "C" {
 extern uint8_t hknpDefaultBroadPhaseConfig_vftable[];
@@ -75,7 +75,7 @@ hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseC
 }
 }   // namespace ns_hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig
 
-// @f4 0x141769e30
+// @f4 0x141769e30  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:22
 // Base constructor of the object.
 void hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -89,20 +89,20 @@ ConstructedObject* hknpDefaultBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(Con
     return object;
 }
 
-// @f4 0x141769e60
+// @f4 0x141769e60  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:42
 // Fixed result: always reports four.
 int hknpDefaultBroadPhaseConfig_getNumLayers()
 {
     return 4;
 }
 
-// @f4 0x141769e70
+// @f4 0x141769e70  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:47
 uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 {
     return base + (uint64_t)index + 2;
 }
 
-// @f4 0x141769e90
+// @f4 0x141769e90  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:54
 struct TableEntry
 {
     uint8_t unk00[0x40];
@@ -138,7 +138,7 @@ hknpBroadPhaseConfig_Layer_ctor::hknpBroadPhaseConfig_Layer_ctor()
 {
 }
 
-// @f4 0x141769ef0
+// @f4 0x141769ef0  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.h:44
 namespace ns_hknpBroadPhaseConfig_ctor {
 struct hknpBroadPhaseConfig;
 
@@ -158,7 +158,7 @@ hknpBroadPhaseConfig* hknpBroadPhaseConfig_ctor(hknpBroadPhaseConfig* apArg1)
 }
 }   // namespace ns_hknpBroadPhaseConfig_ctor
 
-// @f4 0x141769f10
+// @f4 0x141769f10  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.h:50
 namespace ns_hknpBroadPhaseConfig_dtor {
 struct hknpBroadPhaseConfig;
 
@@ -194,7 +194,7 @@ void* hknpDefaultBroadPhaseConfig_dtor(hknpDefaultBroadPhaseConfig* apArg1)
 }
 }   // namespace ns_hknpDefaultBroadPhaseConfig_dtor
 
-// @f4 0x141769f30
+// @f4 0x141769f30  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.h:40
 namespace ns_hknpBroadPhaseConfig_operator_delete {
 
 struct hkMemoryRouter
@@ -230,7 +230,7 @@ void hknpBroadPhaseConfig::operator delete(void* p, size_t nbytes)
 }
 }   // namespace ns_hknpBroadPhaseConfig_operator_delete
 
-// @f4 0x141769f80
+// @f4 0x141769f80  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.h:95
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

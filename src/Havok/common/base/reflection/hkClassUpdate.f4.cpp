@@ -6,7 +6,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x1419437b0
+// @f4 0x1419437b0  Havok/common/base/reflection/hkClassUpdate.cpp:166
 namespace ns_hkClass_updateMetadataInplace_hkClassUpdate {
 class hkMemoryAllocator
 {

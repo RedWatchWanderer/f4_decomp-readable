@@ -5,7 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x14276d3d0
+// @f4 0x14276d3d0  bsscript/BSScriptPropertyTypeInfo.cpp:415
 namespace ns_BSScript_PropertyTypeInfo_GetGetFunction {
 typedef uint64_t vfunc_t(...);
 
@@ -97,7 +97,7 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_GetGetFunction
 
-// @f4 0x14276d540
+// @f4 0x14276d540  bsscript/BSScriptPropertyTypeInfo.cpp:428
 namespace ns_BSScript_PropertyTypeInfo_GetSetFunction {
 typedef uint64_t vfunc_t(...);
 
@@ -189,7 +189,7 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_GetSetFunction
 
-// @f4 0x14276d860
+// @f4 0x14276d860  bsscript/BSScriptPropertyTypeInfo.cpp:140
 namespace ns_BSScript_Internal_AutoPropGetFunction_Call {
 // AutoPropGetFunction::Call: ported from the AutoPropSetFunction::Call source (0x14276dcb0) with the hand-written
 // noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
@@ -470,7 +470,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropGetFunction::Call(co
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_Call
 
-// @f4 0x14276dcb0
+// @f4 0x14276dcb0  bsscript/BSScriptPropertyTypeInfo.cpp:332
 namespace ns_BSScript_Internal_AutoPropSetFunction_Call {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -749,7 +749,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_Call
 
-// @f4 0x14276e160
+// @f4 0x14276e160  bsscript/bsscripttypetraitsobject.inl:192
 namespace ns_BSScript_TypeTraits_TypeMatches_BSTSmartPointer {
 extern BSFixedString sBaseObjectNameC_BSScriptPropertyTypeInfo;
 

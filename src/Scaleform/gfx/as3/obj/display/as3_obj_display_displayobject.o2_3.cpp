@@ -12,7 +12,7 @@
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
 
-// @f4 0x142b1f060
+// @f4 0x142b1f060  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_8 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -30,7 +30,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_8
 
-// @f4 0x142b1f090
+// @f4 0x142b1f090  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:102
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -45,7 +45,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10
 
-// @f4 0x142b1f0c0
+// @f4 0x142b1f0c0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:92
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -63,7 +63,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_0
 
-// @f4 0x142b1f0f0
+// @f4 0x142b1f0f0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:108
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -78,7 +78,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16
 
-// @f4 0x142b1f120
+// @f4 0x142b1f120  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NativeWindow {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -93,7 +93,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NativeWindow() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NativeWindow
 
-// @f4 0x142b1f150
+// @f4 0x142b1f150  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:111
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -108,7 +108,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19
 
-// @f4 0x142b1f180
+// @f4 0x142b1f180  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:112
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -126,7 +126,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_20
 
-// @f4 0x142b1f1b0
+// @f4 0x142b1f1b0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_21 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -141,7 +141,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_21() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_21
 
-// @f4 0x142b1f1e0
+// @f4 0x142b1f1e0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_23 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -159,7 +159,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_23
 
-// @f4 0x142b1f210
+// @f4 0x142b1f210  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -174,7 +174,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25
 
-// @f4 0x142b1f240
+// @f4 0x142b1f240  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_27 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -192,7 +192,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_27()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_27
 
-// @f4 0x142b1f270
+// @f4 0x142b1f270  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -210,7 +210,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29
 
-// @f4 0x142b1f2a0
+// @f4 0x142b1f2a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -228,7 +228,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31
 
-// @f4 0x142b1f2d0
+// @f4 0x142b1f2d0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -243,7 +243,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33
 
-// @f4 0x142b1f300
+// @f4 0x142b1f300  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:127
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_35_TextSnapshot {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -258,7 +258,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_35_TextSnapshot() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_35_TextSnapshot
 
-// @f4 0x142b1f330
+// @f4 0x142b1f330  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_36 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -276,7 +276,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_36()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_36
 
-// @f4 0x142b1f360
+// @f4 0x142b1f360  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:136
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -291,7 +291,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44
 
-// @f4 0x142b1f390
+// @f4 0x142b1f390  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:137
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -306,7 +306,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45
 
-// @f4 0x142b1f3c0
+// @f4 0x142b1f3c0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:103
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_11_Rectangle {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -321,7 +321,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_11_Rectangle() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_11_Rectangle
 
-// @f4 0x142b1f3f0
+// @f4 0x142b1f3f0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:105
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -336,7 +336,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13
 
-// @f4 0x142b1f420
+// @f4 0x142b1f420  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:106
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -354,7 +354,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_14
 
-// @f4 0x142b1f450
+// @f4 0x142b1f450  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_BitmapData {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -372,7 +372,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_BitmapData()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_BitmapData
 
-// @f4 0x142b1f480
+// @f4 0x142b1f480  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -390,7 +390,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_3
 
-// @f4 0x142b1f4b0
+// @f4 0x142b1f4b0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -405,7 +405,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_5
 
-// @f4 0x142b1f4e0
+// @f4 0x142b1f4e0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:183
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -423,7 +423,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7
 
-// @f4 0x142b1f510
+// @f4 0x142b1f510  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:194
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -441,7 +441,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_18
 
-// @f4 0x142b1f540
+// @f4 0x142b1f540  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:195
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Vector_uint {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -459,7 +459,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Vector_uint()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Vector_uint
 
-// @f4 0x142b1f570
+// @f4 0x142b1f570  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:197
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Object {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -477,7 +477,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Object()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Object
 
-// @f4 0x142b1f5a0
+// @f4 0x142b1f5a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_34 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -492,7 +492,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_34() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_34
 
-// @f4 0x142b1f5d0
+// @f4 0x142b1f5d0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_accessibility {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -507,7 +507,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_accessibility() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_accessibility
 
-// @f4 0x142b1f600
+// @f4 0x142b1f600  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -522,7 +522,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_3
 
-// @f4 0x142b1f630
+// @f4 0x142b1f630  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -540,7 +540,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_5
 
-// @f4 0x142b1f660
+// @f4 0x142b1f660  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -555,7 +555,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_7
 
-// @f4 0x142b1f690
+// @f4 0x142b1f690  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_9_Array {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -573,7 +573,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_9_Array()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_9_Array
 
-// @f4 0x142b1f6c0
+// @f4 0x142b1f6c0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -591,7 +591,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_18
 
-// @f4 0x142b1f6f0
+// @f4 0x142b1f6f0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -606,7 +606,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20
 
-// @f4 0x142b1f720
+// @f4 0x142b1f720  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:138
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_24 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -621,7 +621,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_24() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_24
 
-// @f4 0x142b1f750
+// @f4 0x142b1f750  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_26 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -636,7 +636,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_26() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_26
 
-// @f4 0x142b1f780
+// @f4 0x142b1f780  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:142
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_28 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -651,7 +651,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_28() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_28
 
-// @f4 0x142b1f7b0
+// @f4 0x142b1f7b0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:144
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_30 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -666,7 +666,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_30() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_30
 
-// @f4 0x142b1f7e0
+// @f4 0x142b1f7e0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:146
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_32_Rectangle {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -684,7 +684,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_32_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_32_Rectangle
 
-// @f4 0x142b1f810
+// @f4 0x142b1f810  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:148
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_34 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -699,7 +699,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_34() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_34
 
-// @f4 0x142b1f840
+// @f4 0x142b1f840  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:150
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_36 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -714,7 +714,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_36() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_36
 
-// @f4 0x142b1f870
+// @f4 0x142b1f870  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:152
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_38 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -729,7 +729,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_38() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_38
 
-// @f4 0x142b1f8a0
+// @f4 0x142b1f8a0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:154
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_40_Rectangle {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -747,7 +747,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_40_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_40_Rectangle
 
-// @f4 0x142b1f8d0
+// @f4 0x142b1f8d0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:157
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_43_Transform {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -765,7 +765,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_43_Transform()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_43_Transform
 
-// @f4 0x142b1f900
+// @f4 0x142b1f900  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:159
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_45 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -780,7 +780,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_45() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_45
 
-// @f4 0x142b1f930
+// @f4 0x142b1f930  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:161
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_47 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -795,7 +795,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_47() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_47
 
-// @f4 0x142b1f960
+// @f4 0x142b1f960  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:163
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_49 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -810,7 +810,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_49() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_49
 
-// @f4 0x142b1f990
+// @f4 0x142b1f990  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:165
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_51 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -825,7 +825,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_51() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_51
 
-// @f4 0x142b1f9c0
+// @f4 0x142b1f9c0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:167
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_53 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -840,7 +840,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_53() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_53
 
-// @f4 0x142b1f9f0
+// @f4 0x142b1f9f0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:168
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_54_Rectangle {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -858,7 +858,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_54_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_54_Rectangle
 
-// @f4 0x142b1fa20
+// @f4 0x142b1fa20  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:169
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_55_Rectangle {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -876,7 +876,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_55_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_55_Rectangle
 
-// @f4 0x142b1fa50
+// @f4 0x142b1fa50  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_56_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -894,7 +894,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_56_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_56_Point
 
-// @f4 0x142b1fa80
+// @f4 0x142b1fa80  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:171
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_57_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -912,7 +912,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_57_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_57_Vector3D
 
-// @f4 0x142b1fab0
+// @f4 0x142b1fab0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:172
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_58 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -930,7 +930,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_58()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_58
 
-// @f4 0x142b1fae0
+// @f4 0x142b1fae0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:174
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_60_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -948,7 +948,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_60_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_60_Point
 
-// @f4 0x142b1fb10
+// @f4 0x142b1fb10  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:175
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_61_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -966,7 +966,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_61_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_61_Vector3D
 
-// @f4 0x142b1fb40
+// @f4 0x142b1fb40  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -981,7 +981,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_11
 
-// @f4 0x142b1fb70
+// @f4 0x142b1fb70  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -999,7 +999,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_14
 
-// @f4 0x142b1fba0
+// @f4 0x142b1fba0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1014,7 +1014,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_1
 
-// @f4 0x142b1fbd0
+// @f4 0x142b1fbd0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:76
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1032,7 +1032,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_4
 
-// @f4 0x142b1fc00
+// @f4 0x142b1fc00  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:78
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1050,7 +1050,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_6
 
-// @f4 0x142b1fc30
+// @f4 0x142b1fc30  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1065,7 +1065,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_8
 
-// @f4 0x142b1fc60
+// @f4 0x142b1fc60  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:81
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1083,7 +1083,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_9
 
-// @f4 0x142b1fc90
+// @f4 0x142b1fc90  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1101,7 +1101,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10
 
-// @f4 0x142b1fcc0
+// @f4 0x142b1fcc0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1119,7 +1119,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_11
 
-// @f4 0x142b1fcf0
+// @f4 0x142b1fcf0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1137,7 +1137,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_12
 
-// @f4 0x142b1fd20
+// @f4 0x142b1fd20  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_Array {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1155,7 +1155,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_Array()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_Array
 
-// @f4 0x142b1fd50
+// @f4 0x142b1fd50  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:87
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1173,7 +1173,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15
 
-// @f4 0x142b1fd80
+// @f4 0x142b1fd80  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:91
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Graphics {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1188,7 +1188,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Graphics()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Graphics
 
-// @f4 0x142b1fdb0
+// @f4 0x142b1fdb0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GraphicsPath {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1206,7 +1206,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GraphicsPath()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GraphicsPath
 
-// @f4 0x142b1fde0
+// @f4 0x142b1fde0  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1224,7 +1224,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1
 
-// @f4 0x142b1fe10
+// @f4 0x142b1fe10  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1242,7 +1242,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_3
 
-// @f4 0x142b1fe40
+// @f4 0x142b1fe40  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1260,7 +1260,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5
 
-// @f4 0x142b1fe70
+// @f4 0x142b1fe70  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1275,7 +1275,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_7
 
-// @f4 0x142b1fea0
+// @f4 0x142b1fea0  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1293,7 +1293,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_9
 
-// @f4 0x142b1fed0
+// @f4 0x142b1fed0  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1311,7 +1311,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_11
 
-// @f4 0x142b1ff00
+// @f4 0x142b1ff00  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Loader {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1326,7 +1326,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Loader()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Loader
 
-// @f4 0x142b1ff30
+// @f4 0x142b1ff30  Scaleform/gfx/as3/obj/display/as3_obj_display_loaderinfo.cpp:537
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1341,7 +1341,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0
 
-// @f4 0x142b1ff60
+// @f4 0x142b1ff60  Scaleform/gfx/as3/obj/display/as3_obj_display_loaderinfo.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1356,7 +1356,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7
 
-// @f4 0x142b1ff90
+// @f4 0x142b1ff90  Scaleform/gfx/as3/obj/display/as3_obj_display_loaderinfo.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1371,7 +1371,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17
 
-// @f4 0x142b1ffc0
+// @f4 0x142b1ffc0  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1386,7 +1386,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_6
 
-// @f4 0x142b1fff0
+// @f4 0x142b1fff0  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.cpp:93
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1401,7 +1401,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_11
 
-// @f4 0x142b20020
+// @f4 0x142b20020  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_DisplayObject {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1419,7 +1419,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_DisplayObject()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_DisplayObject
 
-// @f4 0x142b20050
+// @f4 0x142b20050  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1433,7 +1433,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_3
 
-// @f4 0x142b20080
+// @f4 0x142b20080  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1451,7 +1451,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_5
 
-// @f4 0x142b200b0
+// @f4 0x142b200b0  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1469,7 +1469,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_7
 
-// @f4 0x142b200e0
+// @f4 0x142b200e0  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_fl_media {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1483,7 +1483,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_fl_media()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_fl_media
 
-// @f4 0x142b20110
+// @f4 0x142b20110  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_11 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1497,7 +1497,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_11
 
-// @f4 0x142b20140
+// @f4 0x142b20140  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1515,7 +1515,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_13
 
-// @f4 0x142b20170
+// @f4 0x142b20170  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1529,7 +1529,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_15
 
-// @f4 0x142b201a0
+// @f4 0x142b201a0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_1 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1543,7 +1543,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_1
 
-// @f4 0x142b201d0
+// @f4 0x142b201d0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1561,7 +1561,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_5
 
-// @f4 0x142b20200
+// @f4 0x142b20200  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_fl_media {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1575,7 +1575,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_fl_media()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_fl_media
 
-// @f4 0x142b20230
+// @f4 0x142b20230  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_9 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1589,7 +1589,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_9
 
-// @f4 0x142b20260
+// @f4 0x142b20260  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_13 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1603,7 +1603,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_13
 
-// @f4 0x142b20290
+// @f4 0x142b20290  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:93
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1621,7 +1621,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_1
 
-// @f4 0x142b202c0
+// @f4 0x142b202c0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:97
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_5 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1635,7 +1635,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_5
 
-// @f4 0x142b202f0
+// @f4 0x142b202f0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:99
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_InteractiveObject {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1653,7 +1653,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_InteractiveObject()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_InteractiveObject
 
-// @f4 0x142b20320
+// @f4 0x142b20320  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:101
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_9 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1667,7 +1667,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_9
 
-// @f4 0x142b20350
+// @f4 0x142b20350  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:109
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1681,7 +1681,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_17
 
-// @f4 0x142b20380
+// @f4 0x142b20380  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_22 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1695,7 +1695,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_22
 
-// @f4 0x142b203b0
+// @f4 0x142b203b0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_24 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1713,7 +1713,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_24
 
-// @f4 0x142b203e0
+// @f4 0x142b203e0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_26 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1727,7 +1727,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_26()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_26
 
-// @f4 0x142b20410
+// @f4 0x142b20410  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_28 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1741,7 +1741,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_28()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_28
 
-// @f4 0x142b20440
+// @f4 0x142b20440  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_30 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1755,7 +1755,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_30()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_30
 
-// @f4 0x142b20470
+// @f4 0x142b20470  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_32 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1769,7 +1769,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_32()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_32
 
-// @f4 0x142b204a0
+// @f4 0x142b204a0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_34 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1783,7 +1783,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_34()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_34
 
-// @f4 0x142b204d0
+// @f4 0x142b204d0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_37 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1797,7 +1797,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_37()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_37
 
-// @f4 0x142b20500
+// @f4 0x142b20500  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_38 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1811,7 +1811,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_38()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_38
 
-// @f4 0x142b20530
+// @f4 0x142b20530  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_Event {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1825,7 +1825,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_Event
 
-// @f4 0x142b20560
+// @f4 0x142b20560  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:135
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_43 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1839,7 +1839,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_43()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_43
 
-// @f4 0x142b20590
+// @f4 0x142b20590  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:138
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1853,7 +1853,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46
 
-// @f4 0x142b205c0
+// @f4 0x142b205c0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:141
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_49 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1867,7 +1867,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_49()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_49
 
-// @f4 0x142b205f0
+// @f4 0x142b205f0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:143
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_51 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1881,7 +1881,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_51()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_51
 
-// @f4 0x142b20620
+// @f4 0x142b20620  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:104
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_12 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1895,7 +1895,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_12
 
-// @f4 0x142b20650
+// @f4 0x142b20650  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:107
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -1909,7 +1909,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_15
 
-// @f4 0x142b20680
+// @f4 0x142b20680  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:182
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ColorTransform {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1925,7 +1925,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ColorTransform()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ColorTransform
 
-// @f4 0x142b206b0
+// @f4 0x142b206b0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:192
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_16 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1941,7 +1941,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_16
 
-// @f4 0x142b206e0
+// @f4 0x142b206e0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:193
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_17 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1957,7 +1957,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_17
 
-// @f4 0x142b20710
+// @f4 0x142b20710  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:199
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_23 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1973,7 +1973,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_23
 
-// @f4 0x142b20740
+// @f4 0x142b20740  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:201
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_25 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1989,7 +1989,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_25()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_25
 
-// @f4 0x142b20770
+// @f4 0x142b20770  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:202
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_26 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2005,7 +2005,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_26()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_26
 
-// @f4 0x142b207a0
+// @f4 0x142b207a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:204
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_28 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2021,7 +2021,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_28()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_28
 
-// @f4 0x142b207d0
+// @f4 0x142b207d0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:207
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_31_ByteArray {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2037,7 +2037,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_31_ByteArray()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_31_ByteArray
 
-// @f4 0x142b20800
+// @f4 0x142b20800  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:208
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_32_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2053,7 +2053,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_32_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_32_Rectangle
 
-// @f4 0x142b20830
+// @f4 0x142b20830  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:209
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_33 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2069,7 +2069,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_33()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_33
 
-// @f4 0x142b20860
+// @f4 0x142b20860  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:188
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_12_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2085,7 +2085,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_12_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_12_Rectangle
 
-// @f4 0x142b20890
+// @f4 0x142b20890  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2101,7 +2101,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters
 
-// @f4 0x142b208c0
+// @f4 0x142b208c0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_7 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2117,7 +2117,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_7
 
-// @f4 0x142b208f0
+// @f4 0x142b208f0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2133,7 +2133,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16
 
-// @f4 0x142b20920
+// @f4 0x142b20920  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_17 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2149,7 +2149,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_17
 
-// @f4 0x142b20950
+// @f4 0x142b20950  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_18 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2165,7 +2165,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_18
 
-// @f4 0x142b20980
+// @f4 0x142b20980  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:91
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_19 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2181,7 +2181,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_19
 
-// @f4 0x142b209b0
+// @f4 0x142b209b0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_14 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2197,7 +2197,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_14
 
-// @f4 0x142b209e0
+// @f4 0x142b209e0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2213,7 +2213,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1
 
-// @f4 0x142b20a10
+// @f4 0x142b20a10  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_2 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2229,7 +2229,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_2
 
-// @f4 0x142b20a40
+// @f4 0x142b20a40  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2245,7 +2245,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16
 
-// @f4 0x142b20a70
+// @f4 0x142b20a70  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_11 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2261,7 +2261,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_11
 
-// @f4 0x142b20aa0
+// @f4 0x142b20aa0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:97
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_13 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2277,7 +2277,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_13
 
-// @f4 0x142b20ad0
+// @f4 0x142b20ad0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:98
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_14 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2293,7 +2293,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_14
 
-// @f4 0x142b20b00
+// @f4 0x142b20b00  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:99
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2309,7 +2309,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15
 
-// @f4 0x142b20b30
+// @f4 0x142b20b30  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2325,7 +2325,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4
 
-// @f4 0x142b20b60
+// @f4 0x142b20b60  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2341,7 +2341,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5
 
-// @f4 0x142b20b90
+// @f4 0x142b20b90  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2357,7 +2357,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6
 
-// @f4 0x142b20bc0
+// @f4 0x142b20bc0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2373,7 +2373,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7
 
-// @f4 0x142b20bf0
+// @f4 0x142b20bf0  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_3 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2389,7 +2389,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_3
 
-// @f4 0x142b20c20
+// @f4 0x142b20c20  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_fl_system {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2405,7 +2405,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_fl_system()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_fl_system
 
-// @f4 0x142b20c50
+// @f4 0x142b20c50  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.cpp:94
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_12 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2421,7 +2421,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_12
 
-// @f4 0x142b20c80
+// @f4 0x142b20c80  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2437,7 +2437,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13
 
-// @f4 0x142b20cb0
+// @f4 0x142b20cb0  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.cpp:96
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2453,7 +2453,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14
 
-// @f4 0x142b20ce0
+// @f4 0x142b20ce0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Sprite_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2469,7 +2469,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Sprite_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Sprite_Rectangle
 
-// @f4 0x142b20d10
+// @f4 0x142b20d10  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_39 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2485,7 +2485,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_39()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_39
 
-// @f4 0x142b20d40
+// @f4 0x142b20d40  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_41 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2501,7 +2501,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_41()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_41
 
-// @f4 0x142b20d70
+// @f4 0x142b20d70  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_48 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2517,7 +2517,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_48()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_48
 
-// @f4 0x142b20da0
+// @f4 0x142b20da0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:142
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_50 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2533,7 +2533,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_50()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_50
 
-// @f4 0x142b20dd0
+// @f4 0x142b20dd0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:205
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_29 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2549,7 +2549,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_29()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_29
 
-// @f4 0x142b20e00
+// @f4 0x142b20e00  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:206
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_30 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2565,7 +2565,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_30()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_30
 
-// @f4 0x142b20e30
+// @f4 0x142b20e30  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:189
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_13 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2581,7 +2581,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_13
 
-// @f4 0x142b20e60
+// @f4 0x142b20e60  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:191
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2597,7 +2597,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle
 
-// @f4 0x142b20e90
+// @f4 0x142b20e90  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:173
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2613,7 +2613,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59
 
-// @f4 0x142b20ec0
+// @f4 0x142b20ec0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2629,7 +2629,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5
 
-// @f4 0x142b20ef0
+// @f4 0x142b20ef0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:92
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_vec {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2645,7 +2645,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_vec()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_vec
 
-// @f4 0x142b20f20
+// @f4 0x142b20f20  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2661,7 +2661,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12
 
-// @f4 0x142b20f50
+// @f4 0x142b20f50  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:139
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Stage {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2677,7 +2677,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Stage()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Stage
 
-// @f4 0x142b20f80
+// @f4 0x142b20f80  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2693,7 +2693,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Rectangle
 
-// @f4 0x142b20fb0
+// @f4 0x142b20fb0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_4 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2709,7 +2709,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_4
 
-// @f4 0x142b20fe0
+// @f4 0x142b20fe0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_6 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2725,7 +2725,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_6
 
-// @f4 0x142b21010
+// @f4 0x142b21010  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:93
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_9 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2741,7 +2741,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_9
 
-// @f4 0x142b21040
+// @f4 0x142b21040  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Matrix {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2757,7 +2757,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Matrix()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Matrix
 
-// @f4 0x142b21070
+// @f4 0x142b21070  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_GraphicsPath {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2773,7 +2773,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_GraphicsPath()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_GraphicsPath
 
-// @f4 0x142b210a0
+// @f4 0x142b210a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:184
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Rectangle {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2789,7 +2789,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Rectangle
 
-// @f4 0x142b210d0
+// @f4 0x142b210d0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:196
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2805,7 +2805,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point
 
-// @f4 0x142b21100
+// @f4 0x142b21100  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2821,7 +2821,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24
 
-// @f4 0x142b21130
+// @f4 0x142b21130  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Stage {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2837,7 +2837,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Stage()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Stage
 
-// @f4 0x142b21160
+// @f4 0x142b21160  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:185
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_9_Point {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2853,7 +2853,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_9_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_9_Point
 
-// @f4 0x142b21190
+// @f4 0x142b21190  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:203
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_long {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2869,7 +2869,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_long()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_long
 
-// @f4 0x142b211c0
+// @f4 0x142b211c0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:187
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Object {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2885,7 +2885,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_Object()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Object
 
-// @f4 0x142b211f0
+// @f4 0x142b211f0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:94
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Graphics {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -2901,7 +2901,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_Graphics()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Graphics
 
-// @f4 0x142b21220
+// @f4 0x142b21220  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_GraphicsPath {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {

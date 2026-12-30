@@ -9,7 +9,7 @@
 #include "types/hkPackfileData.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417dbb30
+// @f4 0x1417dbb30  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:474
 namespace ns_hkDataObjectUtil_toObjectWithRegistry {
 class hkObjectResource;
 class hkTypeInfoRegistry;
@@ -53,7 +53,7 @@ hkObjectResource* __cdecl hkDataObjectUtil::toObjectWithRegistry(const hkDataObj
 }
 }   // namespace ns_hkDataObjectUtil_toObjectWithRegistry
 
-// @f4 0x1417dbe90
+// @f4 0x1417dbe90  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:698
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataObjectUtil_getExtraStorageSize {
 // src: Havok 2014 SDK Common/Serialize/Data/Util/hkDataObjectUtil.h (declaration), hkDataObject.inl, hkDataObjectImpl.h, hkBaseDefs.h:372 (HK_NEXT_MULTIPLE_OF), hkRelArrayUtil.h:42; shape and class layouts from PDB (PC_PDB_2019 1.10.155)
@@ -190,7 +190,7 @@ int hkDataObjectUtil::getExtraStorageSize(const hkClass* klass, const hkDataObje
 }   // namespace ns_hkDataObjectUtil_getExtraStorageSize
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417dc3e0
+// @f4 0x1417dc3e0  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:104
 namespace ns_Copier_ctor {
 
 
@@ -237,7 +237,7 @@ Copier::Copier(const hkClassNameRegistry* creg, unsigned int allocatedOnHeap, un
 }
 }   // namespace ns_Copier_ctor
 
-// @f4 0x1417dd550
+// @f4 0x1417dd550  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:338
 namespace ns_Copier_deepCopyToNative {
 struct hkDataObject_Handle {
     void *p0, *p1;

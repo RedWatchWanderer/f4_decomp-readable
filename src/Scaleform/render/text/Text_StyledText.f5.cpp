@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/text/Text_StyledText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14227df50
+// @f4 0x14227df50  Scaleform/render/text/Text_StyledText.cpp:1852
 // src: PC_PDB_2019 0x14227df50 (function name)
 // src: PDB 1.10.155 (class, member, method, enum, parameter and local names, layouts)
 namespace Scaleform

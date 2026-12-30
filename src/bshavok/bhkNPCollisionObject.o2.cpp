@@ -17,7 +17,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkPhysicsSystem.h"
 
-// @f4 0x141d7f260
+// @f4 0x141d7f260  bshavok/bhkNPCollisionObject.cpp:1078
 class bhkNPCollisionObject;
 
 bhkNPCollisionObject* bhkNPCollisionObject_IsbhkNPCollisionObject(bhkNPCollisionObject* self)
@@ -25,7 +25,7 @@ bhkNPCollisionObject* bhkNPCollisionObject_IsbhkNPCollisionObject(bhkNPCollision
     return self;
 }
 
-// @f4 0x141d7f270
+// @f4 0x141d7f270  bshavok/bhkNPCollisionObject.cpp:632
 struct Obj {
     char m_pad_0x0[0x88];
     void* m_value;
@@ -33,7 +33,7 @@ struct Obj {
 
 void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* self) { return self->m_value; }
 
-// @f4 0x141d7f280
+// @f4 0x141d7f280  bshavok/bhkNPCollisionObject.cpp:648
 namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld {
 class bhkNPCollisionObject;
 struct hknpBodyId { unsigned int value; };
@@ -48,7 +48,7 @@ bhkNPCollisionObject* bhkNPCollisionObject::Getbhk(const hknpBSWorld* apWorld,co
 }
 }   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld
 
-// @f4 0x141d7f2f0
+// @f4 0x141d7f2f0  bshavok/bhkNPCollisionObject.cpp:640
 namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld {
 struct hknpThreadSafetyCheck;
 
@@ -115,7 +115,7 @@ void* bhkNPCollisionObject_Getbhk_bhkWorld(const bhkWorld* apWorld, const int* a
 }
 }   // namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld
 
-// @f4 0x141d7f370
+// @f4 0x141d7f370  bshavok/bhkNPCollisionObject.cpp:655
 struct bhkNPCollisionObject_GetbhkNPCollisionObject_Object
 {
     uint8_t unk00[0x100];
@@ -146,7 +146,7 @@ extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObje
     return 0;
 }
 
-// @f4 0x141d7f3a0
+// @f4 0x141d7f3a0  bshavok/bhkNPCollisionObject.cpp:600
 namespace ns_bhkNPCollisionObject_CreateInstance {
 struct __declspec(align(16)) Transform { __m128 r0; __m128 r1; __m128 r2; union { __m128 r3; __m128i r3i; }; };
 
@@ -200,25 +200,25 @@ void bhkNPCollisionObject::bhkNPCollisionObject_CreateInstance(void* arWorld)
 }
 }   // namespace ns_bhkNPCollisionObject_CreateInstance
 
-// @f4 0x141d7f490
+// @f4 0x141d7f490  bshavok/bhkNPCollisionObject.cpp:49
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_hktoNiTransform()
 {
 }
 
-// @f4 0x141d7f4a0
+// @f4 0x141d7f4a0  bshavok/bhkNPCollisionObject.cpp:50
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_NitohkTransform()
 {
 }
 
-// @f4 0x141d7f4b0
+// @f4 0x141d7f4b0  bshavok/bhkNPCollisionObject.cpp:51
 // Does nothing (an empty override or callback).
 void bhkNPCollisionObject_ClearVelocities()
 {
 }
 
-// @f4 0x141d7f4c0
+// @f4 0x141d7f4c0  bshavok/bhkNPCollisionObject.cpp:492
 namespace ns_bhkNPCollisionObject_AddToWorld {
 // src: PDB 1.10.155 bhkNPCollisionObject::AddToWorld
 
@@ -324,7 +324,7 @@ void bhkNPCollisionObject::AddToWorld(bhkWorld& arWorld) {
 }
 }   // namespace ns_bhkNPCollisionObject_AddToWorld
 
-// @f4 0x141d7f640
+// @f4 0x141d7f640  bshavok/bhkNPCollisionObject.cpp:524
 namespace ns_bhkNPCollisionObject_RemoveFromWorld {
 struct Part;
 void bhkPhysicsSystem_RemoveFromWorld(Part* part);
@@ -345,7 +345,7 @@ void bhkNPCollisionObject::bhkNPCollisionObject_RemoveFromWorld()
 }
 }   // namespace ns_bhkNPCollisionObject_RemoveFromWorld
 
-// @f4 0x141d7f660
+// @f4 0x141d7f660  bshavok/bhkNPCollisionObject.cpp:532
 namespace ns_bhkNPCollisionObject_GetBody {
 // src: PC_PDB_2019 0x141d7f660 (bhkNPCollisionObject::GetBody, BSHavok/bhkNPCollisionObject.cpp)
 // The physics body of a collision object: its system's body id, looked up in the world's body array under the
@@ -419,7 +419,7 @@ const hknpBody* bhkNPCollisionObject::GetBody() const
 }
 }   // namespace ns_bhkNPCollisionObject_GetBody
 
-// @f4 0x141d7f710
+// @f4 0x141d7f710  bshavok/bhkNPCollisionObject.cpp:550
 namespace ns_bhkNPCollisionObject_AccessBody {
 // src: PC_PDB_2019 0x141d7f660 (bhkNPCollisionObject::AccessBody, BSHavok/bhkNPCollisionObject.cpp)
 // The physics body of a collision object: its system's body id, looked up in the world's body array under the
@@ -503,7 +503,7 @@ hknpBody* bhkNPCollisionObject::AccessBody() const
 }
 }   // namespace ns_bhkNPCollisionObject_AccessBody
 
-// @f4 0x141d7f7c0
+// @f4 0x141d7f7c0  bshavok/bhkNPCollisionObject.cpp:544
 namespace ns_bhkNPCollisionObject_GetBodyId {
 struct IndexedSource
 {
@@ -537,7 +537,7 @@ uint32_t* bhkNPCollisionObject_GetBodyId(IndexedSource* self, uint32_t* result)
 }
 }   // namespace ns_bhkNPCollisionObject_GetBodyId
 
-// @f4 0x141d7f810
+// @f4 0x141d7f810  bshavok/bhkNPCollisionObject.cpp:978
 namespace ns_bhkNPCollisionObject_GetShape {
 extern "C" void* bhkPhysicsSystem_getWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
@@ -562,7 +562,7 @@ extern "C" void* bhkNPCollisionObject_GetShape(bhkNPCollisionObject* self)
 }
 }   // namespace ns_bhkNPCollisionObject_GetShape
 
-// @f4 0x141d7f860
+// @f4 0x141d7f860  bshavok/bhkNPCollisionObject.cpp:1003
 namespace ns_bhkNPCollisionObject_GetWorld {
 struct Part;
 #ifdef __clang__
@@ -601,7 +601,7 @@ int bhkNPCollisionObject::bhkNPCollisionObject_GetWorld()
 #endif
 }   // namespace ns_bhkNPCollisionObject_GetWorld
 
-// @f4 0x141d7f880
+// @f4 0x141d7f880  bshavok/bhkNPCollisionObject.cpp:1010
 namespace ns_bhkNPCollisionObject_AccessWorld {
 struct Part;
 #ifdef __clang__
@@ -640,7 +640,7 @@ int bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()
 #endif
 }   // namespace ns_bhkNPCollisionObject_AccessWorld
 
-// @f4 0x141d7f8a0
+// @f4 0x141d7f8a0  bshavok/bhkNPCollisionObject.cpp:662
 namespace ns_bhkNPCollisionObject_GetLinearVelocity {
 struct bhkNPCollisionObject;
 struct Object2;
@@ -701,7 +701,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
 }
 }   // namespace ns_bhkNPCollisionObject_GetLinearVelocity
 
-// @f4 0x141d7f930
+// @f4 0x141d7f930  bshavok/bhkNPCollisionObject.cpp:674
 namespace ns_bhkNPCollisionObject_SetLinearVelocity {
 // Returns the current object, or NULL when the context has none.  src: reasoned name
 extern "C" void* bhkPhysicsSystem_getWorld(void* context);
@@ -749,7 +749,7 @@ bool ApplyContextLimit(LookupContext* self, void* arLinVel)
 }
 }   // namespace ns_bhkNPCollisionObject_SetLinearVelocity
 
-// @f4 0x141d7f9c0
+// @f4 0x141d7f9c0  bshavok/bhkNPCollisionObject.cpp:686
 // The number of a body in a physics world; 0x7FFFFFFF means no body.
 struct BodyId {
     BodyId() {}
@@ -792,7 +792,7 @@ bool BodyHolder::bhkNPCollisionObject_GetAngularVelocity(void* argument)
     return false;
 }
 
-// @f4 0x141d7fa50
+// @f4 0x141d7fa50  bshavok/bhkNPCollisionObject.cpp:698
 namespace ns_bhkNPCollisionObject_SetAngularVelocity {
 extern void* bhkPhysicsSystem_getWorld(void* object);
 extern int* bhkPhysicsSystem_GetBodyId(void* object, int* result, int index);
@@ -828,7 +828,7 @@ bool bhkNPCollisionObject::SetAngularVelocity(const void* arAngVel)
 }
 }   // namespace ns_bhkNPCollisionObject_SetAngularVelocity
 
-// @f4 0x141d7fae0
+// @f4 0x141d7fae0  bshavok/bhkNPCollisionObject.cpp:711
 namespace ns_bhkNPCollisionObject_GetVelocity {
 // bhkNPCollisionObject_GetVelocity: when the node resolves to a target, dispatches to it with the node's id (or
 // the invalid id 0x7FFFFFFF without a node) and the two arguments.
@@ -874,7 +874,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* arLinVel, void
 }
 }   // namespace ns_bhkNPCollisionObject_GetVelocity
 
-// @f4 0x141d7fb80
+// @f4 0x141d7fb80  bshavok/bhkNPCollisionObject.cpp:724
 namespace ns_bhkNPCollisionObject_SetVelocity {
 struct ObjectID
 {
@@ -918,7 +918,7 @@ bool bhkNPCollisionObject::SetVelocity(void* arLinVel, void* arAngVel)
 }
 }   // namespace ns_bhkNPCollisionObject_SetVelocity
 
-// @f4 0x141d7fc20
+// @f4 0x141d7fc20  bshavok/bhkNPCollisionObject.cpp:736
 namespace ns_bhkNPCollisionObject_GetPreviousLinearVelocity {
 struct hknpBodyId
 {
@@ -1059,7 +1059,7 @@ bool bhkNPCollisionObject::GetPreviousLinearVelocity(hkVector4f& arLinVel) const
 }
 }   // namespace ns_bhkNPCollisionObject_GetPreviousLinearVelocity
 
-// @f4 0x141d7fd10
+// @f4 0x141d7fd10  bshavok/bhkNPCollisionObject.cpp:749
 namespace ns_bhkNPCollisionObject_GetPreviousAngularVelocity {
 
 struct hknpBodyId
@@ -1156,7 +1156,7 @@ bool bhkNPCollisionObject::GetPreviousAngularVelocity(hkVector4f& arAngVel) cons
 }
 }   // namespace ns_bhkNPCollisionObject_GetPreviousAngularVelocity
 
-// @f4 0x141d7fe00
+// @f4 0x141d7fe00  bshavok/bhkNPCollisionObject.cpp:786
 namespace ns_bhkNPCollisionObject_ApplyLinearImpulse {
 struct bhkNPCollisionObject;
 struct Object2;
@@ -1206,7 +1206,7 @@ bool bhkNPCollisionObject::ApplyLinearImpulse(void* arLinImpl)
 }
 }   // namespace ns_bhkNPCollisionObject_ApplyLinearImpulse
 
-// @f4 0x141d7fe90
+// @f4 0x141d7fe90  bshavok/bhkNPCollisionObject.cpp:798
 namespace ns_bhkNPCollisionObject_ApplyAngularImpulse {
 
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
@@ -1249,7 +1249,7 @@ bool bhkNPCollisionObject::ApplyAngularImpulse(const hkVector4f& arAngImpl)
 }
 }   // namespace ns_bhkNPCollisionObject_ApplyAngularImpulse
 
-// @f4 0x141d7ff20
+// @f4 0x141d7ff20  bshavok/bhkNPCollisionObject.cpp:811
 namespace ns_bhkNPCollisionObject_ApplyPointImpulseAt {
 struct ObjectID
 {

@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141888f20
+// @f4 0x141888f20  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:23
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaSampleAndCombineUtils_blendNormal {
 // src: Havok 2014.1.0 (hkaSampleAndCombineUtils.h, hkaSkeleton.h/.inl, hkMonitorStream.h/.inl) and PC_PDB_2019 (0x141888f20)
@@ -215,7 +215,7 @@ void hkaSampleAndCombineUtils::blendNormal(hkaSampleAndCombineUtils::TransformBl
 }   // namespace ns_hkaSampleAndCombineUtils_blendNormal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141889350
+// @f4 0x141889350  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:156
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaSampleAndCombineUtils_blendAdditive {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -383,7 +383,7 @@ void hkaSampleAndCombineUtils::blendAdditive(TransformBlendParameters& paramsIn,
 }   // namespace ns_hkaSampleAndCombineUtils_blendAdditive
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141889910
+// @f4 0x141889910  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:94
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -460,7 +460,7 @@ void hkaSampleAndCombineUtils::blendNormalFloat(FloatBlendParameters& paramsIn, 
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141889ac0
+// @f4 0x141889ac0  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:238
 namespace ns_hkaSampleAndCombineUtils_getMaxTrackIndex {
 struct hkBool { char m_bool; };
 
@@ -487,7 +487,7 @@ int hkaSampleAndCombineUtils::getMaxTrackIndex(const short* trackToBoneMapping, 
 }
 }   // namespace ns_hkaSampleAndCombineUtils_getMaxTrackIndex
 
-// @f4 0x141889b20
+// @f4 0x141889b20  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:269
 namespace ns_hkaSampleAndCombineUtils_scaleTranslations {
 typedef const hkSimdFloat32& hkSimdFloat32Parameter;
 
@@ -509,7 +509,7 @@ void hkaSampleAndCombineUtils::scaleTranslations(float scaleR, hkQsTransformf* p
 }
 }   // namespace ns_hkaSampleAndCombineUtils_scaleTranslations
 
-// @f4 0x141889b60
+// @f4 0x141889b60  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:278
 namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton {
 class hkQsTransformf;
 struct hkaSkeleton {
@@ -542,7 +542,7 @@ void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* bone
 }
 }   // namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton
 
-// @f4 0x141889b90
+// @f4 0x141889b90  Havok/animation/animation/playback/utilities/hkaSampleAndCombineUtils.cpp:287
 class hkaSampleAndCombineUtils
 {
 public:
@@ -559,13 +559,13 @@ void hkaSampleAndCombineUtils::copyReferencePose(hkQsTransformf* pose, float* fl
     hkString::memCpy4(floats, referenceFloats, static_cast<int>(numFloats));
 }
 
-// @f4 0x141889bf0
+// @f4 0x141889bf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_unsigned_int_unsigned_int_hkaSampleAndCombineUtils(int apArg1, int apArg2)
 {
     return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141889c00
+// @f4 0x141889c00  Havok/common/base/container/array/hkarray.inl:480
 namespace ns_hkArrayBase_float_begin {
 // src: PC_PDB_2019 0x141889c00  hkArrayBase<float>::begin
 struct hkArrayBase
@@ -580,7 +580,7 @@ const float* hkArrayBase::begin() const
 }
 }   // namespace ns_hkArrayBase_float_begin
 
-// @f4 0x141889c10
+// @f4 0x141889c10  Havok/common/base/math/vector/hkSimdFloat32.inl:31
 __m128* hkSimdFloat32_fromUint8(__m128* result, const uint8_t* value)
 {
     int v = *value;

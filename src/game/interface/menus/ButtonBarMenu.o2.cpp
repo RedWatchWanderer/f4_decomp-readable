@@ -13,7 +13,7 @@
 #include "BSFixedString.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140b07020
+// @f4 0x140b07020  bsmenu/components/BSGFxFunctionHandler.h:88
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
 extern uint8_t BSTFunction_ButtonHintDataWithClone_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -38,7 +38,7 @@ BSTFunction_ButtonHintDataWithClone_ctor(uint64_t *self,int64_t arParentObject,u
 }
 }   // namespace ns_BSTFunction_ButtonHintDataWithClone_ctor
 
-// @f4 0x140b07090
+// @f4 0x140b07090  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_SaveLoadMessageStringData_ctor_ButtonBarMenu {
 // Copy helpers for the two interned name handles the record carries.
 // src: reasoned name
@@ -70,7 +70,7 @@ NameRecord* BSTOptional_SaveLoadMessageStringData_ctor_ButtonBarMenu(NameRecord*
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_ctor_ButtonBarMenu
 
-// @f4 0x140b07140
+// @f4 0x140b07140  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_ctor {
 // vtable of BSTValueEventSink<SaveLoadMessageStringEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_SaveLoadMessageStringEvent_vftable[];
@@ -126,7 +126,7 @@ BSTValueEventSink_SaveLoadMessageStringEvent::BSTValueEventSink_SaveLoadMessageS
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_ctor
 
-// @f4 0x140b072b0
+// @f4 0x140b072b0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ButtonBarMenu_g_pButtonBarMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -177,7 +177,7 @@ extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEv
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEvent
 
-// @f4 0x140b07400
+// @f4 0x140b07400  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ButtonBarMenuUpdateEvent {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -194,7 +194,7 @@ void BSTArray_dtor_ButtonBarMenuUpdateEvent(Arr* self)
 }
 }   // namespace ns_BSTArray_dtor_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b07440
+// @f4 0x140b07440  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ButtonHintDataWithClone {
 void BSTArray_Clear_ButtonHintDataWithClone(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -208,7 +208,7 @@ void BSTArray_dtor_ButtonHintDataWithClone(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_ButtonHintDataWithClone
 
-// @f4 0x140b074c0
+// @f4 0x140b074c0  bscore/bstevent.h:109
 // Object whose vtable is installed here (src: RTTI BSTEventSink<SaveLoadMessageStringEvent>).
 struct BSTEventSink_SaveLoadMessageStringEvent {
     const void* const* vtable;
@@ -300,7 +300,7 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_dtor(
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_dtor
 
-// @f4 0x140b07640
+// @f4 0x140b07640  VC/Memory:1398
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -322,7 +322,7 @@ void std_unique_ptr_dtor_ButtonHintDataVector(void* apArg1)
     }
 }
 
-// @f4 0x140b07690
+// @f4 0x140b07690  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_ButtonHintDataWithClone {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -444,7 +444,7 @@ void ButtonHintDataWithClone::ButtonHintDataWithClone_dtor()
 }
 }   // namespace ns_ButtonHintDataWithClone_dtor
 
-// @f4 0x140b077e0
+// @f4 0x140b077e0  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_SaveLoadMessageStringData_operator_assign {
 void BSFixedString_dtor(char*);
 void BSFixedStringCS_dtor(char*);
@@ -482,7 +482,7 @@ char* BSTOptional_SaveLoadMessageStringData_operator_assign(char* self, char* ar
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_operator_assign
 
-// @f4 0x140b07870
+// @f4 0x140b07870  VC/Memory:1381
 namespace ns_std_unique_ptr_operator_assign_ButtonHintDataVector {
 void std_unique_ptr_reset_ButtonHintDataVector(char*, char*);
 
@@ -498,7 +498,7 @@ char* std_unique_ptr_operator_assign_ButtonHintDataVector(char* self, char* _Rig
 }
 }   // namespace ns_std_unique_ptr_operator_assign_ButtonHintDataVector
 
-// @f4 0x140b07ad0
+// @f4 0x140b07ad0  VC/Memory:1149
 namespace ns_std_default_delete_ButtonHintDataVector_operator_call {
 struct OwnedObject;
 
@@ -524,7 +524,7 @@ void std_default_delete_ButtonHintDataVector_operator_call(void* unused, void* _
 }
 }   // namespace ns_std_default_delete_ButtonHintDataVector_operator_call
 
-// @f4 0x140b07b20
+// @f4 0x140b07b20  VC/Memory:1149
 namespace ns_std_default_delete_ButtonHintDataWithClone_operator_call {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -792,7 +792,7 @@ ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHint
 }
 }   // namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor
 
-// @f4 0x140b07f70
+// @f4 0x140b07f70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -815,7 +815,7 @@ uint32_t BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_ButtonBarMenuUpdateEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b07fd0
+// @f4 0x140b07fd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ButtonBarMenuUpdateEvent {
 struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
 
@@ -833,7 +833,7 @@ uint32_t BSTEventSinkButtonBarMenuUpdateEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b08010
+// @f4 0x140b08010  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ButtonHintDataWithClone {
 struct Std_unique_ptrButtonHintDataWithClone;  // std::unique_ptr<ButtonHintDataWithClone>
 
@@ -851,7 +851,7 @@ uint32_t Std_unique_ptrButtonHintDataWithCloneArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ButtonHintDataWithClone
 
-// @f4 0x140b08060
+// @f4 0x140b08060  bsmenu/components/BSGFxFunctionHandler.h:98
 struct VirtualTable
 {
     void* unk00;
@@ -870,7 +870,7 @@ void BSTFunction_ButtonHintDataWithClone_CallFlashFunction(void* self)
     func(static_cast<char*>(vtable->unk30) + vtable->unk28);
 }
 
-// @f4 0x140b08070
+// @f4 0x140b08070  bsmenu/IMenu.h:84
 // The object whose mask word sits at 0x58.
 struct UnkMaskHolder
 {
@@ -895,7 +895,7 @@ bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t mask)
     return (holder->unk058 & mask) > 0;
 }
 
-// @f4 0x140b08080
+// @f4 0x140b08080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ButtonBarMenuUpdateEvent {
 struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
 
@@ -916,7 +916,7 @@ void BSTEventSinkButtonBarMenuUpdateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b080b0
+// @f4 0x140b080b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ButtonHintDataWithClone {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -959,7 +959,7 @@ void BSTArray_Clear_ButtonHintDataWithClone(int64_t *self,char abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ButtonHintDataWithClone
 
-// @f4 0x140b08300
+// @f4 0x140b08300  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ButtonHintDataWithClone {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1017,7 +1017,7 @@ void BSTArray_DestructItems_ButtonHintDataWithClone(Container* container, uint32
 }
 }   // namespace ns_BSTArray_DestructItems_ButtonHintDataWithClone
 
-// @f4 0x140b083c0
+// @f4 0x140b083c0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_ButtonBarMenuUpdateEvent {
 // BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceButtonBarMenuUpdateEvent {
@@ -1043,7 +1043,7 @@ void BSTGlobalEvent_EventSourceButtonBarMenuUpdateEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b083f0
+// @f4 0x140b083f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_ButtonBarMenuUpdateEvent {
 // BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceButtonBarMenuUpdateEvent {
@@ -1069,7 +1069,7 @@ void BSTGlobalEvent_EventSourceButtonBarMenuUpdateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b08420
+// @f4 0x140b08420  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ButtonBarMenuUpdateEvent {
 struct BSTEventSinkButtonBarMenuUpdateEvent;  // BSTEventSink<ButtonBarMenuUpdateEvent>
 
@@ -1085,7 +1085,7 @@ void BSTEventSinkButtonBarMenuUpdateEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b08450
+// @f4 0x140b08450  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1227,7 +1227,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Not
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify
 
-// @f4 0x140b08750
+// @f4 0x140b08750  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1369,7 +1369,7 @@ void Unknown::BSTEventSource_ButtonBarMenuUpdateEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_Notify
 
-// @f4 0x140b08a50
+// @f4 0x140b08a50  bsmenu/IMenu.h:122
 class ButtonBarMenu;
 
 bool IMenu_OnButtonEventRelease(const ButtonBarMenu*)
@@ -1377,7 +1377,7 @@ bool IMenu_OnButtonEventRelease(const ButtonBarMenu*)
     return false;
 }
 
-// @f4 0x140b08ad0
+// @f4 0x140b08ad0  bsmenu/IMenu.h:77
 namespace ns_IMenu_PreDisplay {
 class ButtonBarMenu;
 
@@ -1387,7 +1387,7 @@ void IMenu_PreDisplay(ButtonBarMenu* object)
 }
 }   // namespace ns_IMenu_PreDisplay
 
-// @f4 0x140b08ae0
+// @f4 0x140b08ae0  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived();
 
 int BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent()
@@ -1396,7 +1396,7 @@ int BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140b08af0
+// @f4 0x140b08af0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -1416,7 +1416,7 @@ int BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent(void* sourc
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ProcessEvent
 
-// @f4 0x140b08c20
+// @f4 0x140b08c20  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1510,7 +1510,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_RegisterSink
 
-// @f4 0x140b08dd0
+// @f4 0x140b08dd0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SaveLoadMessageStringEvent_RegisterSink {
 struct PointerArray
 {
@@ -1580,7 +1580,7 @@ void BSTEventSource_SaveLoadMessageStringEvent_RegisterSink(RegistrationLists* l
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_RegisterSink
 
-// @f4 0x140b08f80
+// @f4 0x140b08f80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ButtonBarMenuUpdateEvent {
 void BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1597,7 +1597,7 @@ void BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(void* storage, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_ButtonBarMenuUpdateEvent
 
-// @f4 0x140b09010
+// @f4 0x140b09010  Scaleform/src/gfx/gfx_player.h:944
 namespace ns_Scaleform_GFx_Value_SetUndefined {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
@@ -1624,7 +1624,7 @@ extern "C" void Scaleform_GFx_Value_SetUndefined(Value* self)
 }
 }   // namespace ns_Scaleform_GFx_Value_SetUndefined
 
-// @f4 0x140b09050
+// @f4 0x140b09050  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1726,7 +1726,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_UnregisterSink
 
-// @f4 0x140b091f0
+// @f4 0x140b091f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SaveLoadMessageStringEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1828,7 +1828,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_UnregisterSink
 
-// @f4 0x140b09390
+// @f4 0x140b09390  VC/Memory:1442
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -1850,7 +1850,7 @@ void std_unique_ptr_Delete_ButtonHintDataVector(void* apArg1)
     }
 }
 
-// @f4 0x140b093e0
+// @f4 0x140b093e0  VC/Memory:1442
 namespace ns_std_unique_ptr_Delete_ButtonHintDataWithClone {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1875,7 +1875,7 @@ void std_unique_ptr_Delete_ButtonHintDataWithClone(char* self)
 }
 }   // namespace ns_std_unique_ptr_Delete_ButtonHintDataWithClone
 
-// @f4 0x140b09510
+// @f4 0x140b09510  VC/Memory:1432
 namespace ns_std_unique_ptr_reset_ButtonHintDataVector {
 extern "C" void ButtonHintDataVector_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1905,7 +1905,7 @@ extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_B
 }
 }   // namespace ns_std_unique_ptr_reset_ButtonHintDataVector
 
-// @f4 0x142a82b40
+// @f4 0x142a82b40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu();
@@ -1925,7 +1925,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Button
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonBarMenu
 
-// @f4 0x142a82b70
+// @f4 0x142a82b70  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1934,7 +1934,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a82b80
+// @f4 0x142a82b80  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1948,7 +1948,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a82bd0
+// @f4 0x142a82bd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonBarMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonBarMenu();
@@ -1959,7 +1959,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonBarMenu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonBarMenu
 
-// @f4 0x142a82be0
+// @f4 0x142a82be0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu();
@@ -1970,7 +1970,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonBarMenu
 
-// @f4 0x142a82bf0
+// @f4 0x142a82bf0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ButtonBarMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1979,7 +1979,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonBarMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ButtonBarMenu, 0);
 }
 
-// @f4 0x142a82c00
+// @f4 0x142a82c00  game/interface/menus/ButtonBarMenu.cpp:27
 // src: reasoned
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // src: reasoned

@@ -9,7 +9,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 
-// @f4 0x1409fb1c0
+// @f4 0x1409fb1c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ToggleComponentFavoriteCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -29,7 +29,7 @@ bool ToggleComponentFavoriteCommand_lambda_3917b636_operator_call(const Registry
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409fb210
+// @f4 0x1409fb210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ToggleComponentFavoriteCommand_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool ToggleComponentFavoriteCommand_lambda_4b841932_operator_call(void* context,
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409fb260
+// @f4 0x1409fb260  game/interface/companionapp/commands/ToggleComponentFavoriteCommand.cpp:31
 class PipboyCommand
 {
 public:
@@ -74,7 +74,7 @@ ToggleComponentFavoriteCommand::ToggleComponentFavoriteCommand(unsigned int auiI
 {
 }
 
-// @f4 0x1409fb290
+// @f4 0x1409fb290  game/interface/companionapp/commands/ToggleComponentFavoriteCommand.cpp:37
 namespace ns_ToggleComponentFavoriteCommand_Init {
 struct ToggleComponentFavoriteCommand;
 
@@ -103,7 +103,7 @@ void ToggleComponentFavoriteCommand_Init(ToggleComponentFavoriteCommand* apThis,
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_Init
 
-// @f4 0x1409fb2e0
+// @f4 0x1409fb2e0  game/interface/companionapp/commands/ToggleComponentFavoriteCommand.cpp:46
 namespace ns_ToggleComponentFavoriteCommand_DoValidate {
 struct LocalMemoryManager;
 
@@ -137,7 +137,7 @@ void* ToggleComponentFavoriteCommand_DoValidate(const ToggleComponentFavoriteCom
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_DoValidate
 
-// @f4 0x1409fb370
+// @f4 0x1409fb370  game/interface/companionapp/commands/ToggleComponentFavoriteCommand.cpp:54
 namespace ns_ToggleComponentFavoriteCommand_DoExecute {
 struct ToggleComponentFavoriteCommand;
 
@@ -171,7 +171,7 @@ void ToggleComponentFavoriteCommand_DoExecute(ToggleComponentFavoriteCommand* ap
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_DoExecute
 
-// @f4 0x1409fb3f0
+// @f4 0x1409fb3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call {
 class RegistryItem;
 
@@ -191,7 +191,7 @@ bool ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call(const Registry
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_ae548c16_operator_call
 
-// @f4 0x1409fb470
+// @f4 0x1409fb470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call {
 class RegistryItem;
 
@@ -211,7 +211,7 @@ bool ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call(const Registry
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_9acd2f15_operator_call
 
-// @f4 0x1409fb500
+// @f4 0x1409fb500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -224,7 +224,7 @@ bool ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call(void*, void** 
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_operator_call
 
-// @f4 0x1409fb520
+// @f4 0x1409fb520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -240,7 +240,7 @@ bool ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl(EventSink*
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_ac8b09ed_helper_func_cdecl
 
-// @f4 0x1409fb570
+// @f4 0x1409fb570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -260,7 +260,7 @@ bool ToggleComponentFavoriteCommand_lambda_349e365c_operator_call(void* context,
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_lambda_349e365c_operator_call
 
-// @f4 0x1409fb5c0
+// @f4 0x1409fb5c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -301,7 +301,7 @@ void* ToggleComponentFavoriteCommand_scalar_deleting_dtor(void* apArg1, int apAr
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_scalar_deleting_dtor
 
-// @f4 0x142a76c60
+// @f4 0x142a76c60  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand();
@@ -321,7 +321,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Toggle
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76c90
+// @f4 0x142a76c90  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -330,7 +330,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a76ca0
+// @f4 0x142a76ca0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -344,7 +344,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a76cf0
+// @f4 0x142a76cf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand;
@@ -355,7 +355,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleCompone
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76d00
+// @f4 0x142a76d00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand;
@@ -366,7 +366,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76d10
+// @f4 0x142a76d10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand;
@@ -377,7 +377,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavorit
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76d20
+// @f4 0x142a76d20  bscore/bscoremath.h:47
 extern float DEG_1_ToggleComponentFavoriteCommand;
 extern float real_41700000;
 extern float DEG_15_ToggleComponentFavoriteCommand;
@@ -387,7 +387,7 @@ void init_DEG_15_ToggleComponentFavoriteCommand()
 	DEG_15_ToggleComponentFavoriteCommand = real_41700000 * DEG_1_ToggleComponentFavoriteCommand;
 }
 
-// @f4 0x142a76d40
+// @f4 0x142a76d40  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ToggleComponentFavoriteCommand {
 extern float DEG_TO_RAD_ToggleComponentFavoriteCommand;
 extern float DEG_1_ToggleComponentFavoriteCommand;
@@ -398,7 +398,7 @@ void init_DEG_1_ToggleComponentFavoriteCommand()
 }
 }   // namespace ns_init_DEG_1_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76d60
+// @f4 0x142a76d60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ToggleComponentFavoriteCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -407,7 +407,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ToggleComponentFavoriteCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ToggleComponentFavoriteCommand, 0);
 }
 
-// @f4 0x142a76d70
+// @f4 0x142a76d70  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand {
 extern float fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float fBS2HkScaleSC_ToggleComponentFavoriteCommand;
@@ -419,7 +419,7 @@ float init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76d90
+// @f4 0x142a76d90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleComponentFavoriteCommand {
 extern float DEG_15_ToggleComponentFavoriteCommand;
 extern float fMaxAngleToConsiderForwardC_ToggleComponentFavoriteCommand;
@@ -430,7 +430,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleComponentFavorite
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76db0
+// @f4 0x142a76db0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ToggleComponentFavoriteCommand {
 extern float DEG_1_ToggleComponentFavoriteCommand;
 extern float fSmallAngleS_ToggleComponentFavoriteCommand;
@@ -441,7 +441,7 @@ void init_Movement_Constants_fSmallAngleS_ToggleComponentFavoriteCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76dd0
+// @f4 0x142a76dd0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ToggleComponentFavoriteCommand {
 extern float DEG_1_ToggleComponentFavoriteCommand;
 extern float fSmallAngleSpeedS_ToggleComponentFavoriteCommand;
@@ -452,7 +452,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ToggleComponentFavoriteCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76df0
+// @f4 0x142a76df0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleComponentFavoriteCommand {
 extern float fBS2HkScaleSC_ToggleComponentFavoriteCommand;
 extern float vBS2HkScaleSC_ToggleComponentFavoriteCommand;
@@ -467,7 +467,7 @@ void init_bhkConvert_vBS2HkScaleSC_ToggleComponentFavoriteCommand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleComponentFavoriteCommand
 
-// @f4 0x142a76e20
+// @f4 0x142a76e20  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float vHk2BSScaleSC_ToggleComponentFavoriteCommand;
 extern float vHk2BSScaleSC_m128_f32_1_ToggleComponentFavoriteCommand;

@@ -20,7 +20,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141d21220
+// @f4 0x141d21220  bsgraphics/BSGraphicsState.cpp:108
 namespace ns_BSGraphics_State_ctor {
 struct BSTArrayBase {
  struct IAllocatorFunctor {
@@ -122,7 +122,7 @@ State::State():iCurrentFrame(0),fOffsetX(0),fOffsetY(0),iCurrentFrameOffset(0),i
 }
 }   // namespace ns_BSGraphics_State_ctor
 
-// @f4 0x141d213e0
+// @f4 0x141d213e0  bsgraphics/BSGraphicsState.cpp:121
 namespace ns_BSGraphics_State_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);            // BSTArrayBase::~BSTArrayBase // src: PDB 1.10.155
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator // src: PDB 1.10.155
@@ -224,7 +224,7 @@ BSGraphics::State::~State()
 }
 }   // namespace ns_BSGraphics_State_dtor
 
-// @f4 0x141d215c0
+// @f4 0x141d215c0  bsgraphics/BSGraphicsState.cpp:133
 namespace ns_BSGraphics_State_SetCameraData {
 
 
@@ -264,7 +264,7 @@ void BSGraphics::State::SetCameraData(const NiCamera* apCamera, bool aAddJitter,
 }
 }   // namespace ns_BSGraphics_State_SetCameraData
 
-// @f4 0x141d21650
+// @f4 0x141d21650  bsgraphics/BSGraphicsState.cpp:158
 namespace ns_BSGraphics_State_CacheCameraData {
 extern void BSGraphics_State_BuildCameraStateData(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t BSGraphics_State_FindCameraStateData(void);
@@ -285,7 +285,7 @@ void BSGraphics_State_CacheCameraData(int64_t self,uint64_t apCamera,bool aAddJi
 }
 }   // namespace ns_BSGraphics_State_CacheCameraData
 
-// @f4 0x141d216c0
+// @f4 0x141d216c0  bsgraphics/BSGraphicsState.cpp:249
 uint64_t BSTArray_ForEach_CameraStateData(uint64_t, uint64_t);
 
 uint64_t BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
@@ -296,7 +296,7 @@ uint64_t BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
     return callResult1;
 }
 
-// @f4 0x141d218d0
+// @f4 0x141d218d0  bsgraphics/BSGraphicsState.cpp:510
 namespace ns_BSGraphics_State_SetScreenSpaceCameraData {
 template <class T>
 class NiRect
@@ -447,7 +447,7 @@ void BSGraphics::State::SetScreenSpaceCameraData(const NiRect<float>* apPort)
 }
 }   // namespace ns_BSGraphics_State_SetScreenSpaceCameraData
 
-// @f4 0x141d21ab0
+// @f4 0x141d21ab0  bsgraphics/BSGraphicsState.cpp:491
 namespace ns_BSGraphics_State_SetCameraViewPort {
 struct NiRectFloat {
     float fLeft;
@@ -514,7 +514,7 @@ void State::BSGraphics_State_SetCameraViewPort(
 }
 }   // namespace ns_BSGraphics_State_SetCameraViewPort
 
-// @f4 0x141d22770
+// @f4 0x141d22770  bsgraphics/BSGraphicsState.cpp:716
 struct Object;
 struct Object2;
 
@@ -579,7 +579,7 @@ void BSGraphics_State_DestroyDefaultTextures(Object* apArg1)
     ReleasePtr(apArg1->m120);
 }
 
-// @f4 0x141d22a10
+// @f4 0x141d22a10  bsgraphics/BSGraphicsState.cpp:442
 namespace ns_BSGraphics_State_UpdateTemporalData {
 namespace BSGraphics
 {
@@ -685,7 +685,7 @@ void BSGraphics::State::UpdateTemporalData()
 }
 }   // namespace ns_BSGraphics_State_UpdateTemporalData
 
-// @f4 0x141d22f20
+// @f4 0x141d22f20  bsgraphics/BSGraphicsState.cpp:219
 namespace ns_BSGraphics_State_ApplyCameraStateData {
 template <class T>
 struct NiRect;
@@ -783,7 +783,7 @@ void BSGraphics::Renderer::SetCameraState(
 }
 }   // namespace ns_BSGraphics_State_ApplyCameraStateData
 
-// @f4 0x141d23130
+// @f4 0x141d23130  bsgraphics/BSGraphicsState.cpp:262
 namespace ns_BSGraphics_State_UpdatePreviousFrameCameraData {
 namespace BSGraphics {
 
@@ -865,7 +865,7 @@ void BSGraphics::State::UpdatePreviousFrameCameraData(CameraStateData& arCameraS
 }
 }   // namespace ns_BSGraphics_State_UpdatePreviousFrameCameraData
 
-// @f4 0x141d231f0
+// @f4 0x141d231f0  bsgraphics/BSGraphicsState.cpp:284
 namespace ns_BSGraphics_State_FindCameraStateData {
 template <class T>
 class BSTArrayIterator {
@@ -914,7 +914,7 @@ BSGraphics::CameraStateData* BSGraphics::State::FindCameraStateData(const NiCame
 }
 }   // namespace ns_BSGraphics_State_FindCameraStateData
 
-// @f4 0x141d23290
+// @f4 0x141d23290  bsgraphics/BSGraphicsState.cpp:252
 void BSGraphics_State_UpdatePreviousFrameCameraData(void* target);
 
 int32_t BSGraphicsState_lambda_899f2f99_operator_call(void** owner)
@@ -923,7 +923,7 @@ int32_t BSGraphicsState_lambda_899f2f99_operator_call(void** owner)
     return true;
 }
 
-// @f4 0x141d23310
+// @f4 0x141d23310  bsgraphics/BSGraphicsState.cpp:631
 namespace ns_BSGraphics_CreateDefaultTexture {
 // Creates a small texture filled with a solid colour, random grey noise or caller-supplied values.
 
@@ -1056,7 +1056,7 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& aNiTexture, const ch
 }
 }   // namespace ns_BSGraphics_CreateDefaultTexture
 
-// @f4 0x141d234a0
+// @f4 0x141d234a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_7daeea06 {
 
 namespace BSContainer {
@@ -1113,7 +1113,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor)
 template BSContainer::ForEachResult BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::ForEach(const FindCameraState&);
 }   // namespace ns_BSTArray_ForEach_lambda_7daeea06
 
-// @f4 0x141d23530
+// @f4 0x141d23530  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_899f2f99 {
 class NiCamera;
 
@@ -1180,7 +1180,7 @@ BSContainer::ForEachResult BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_ForEach_lambda_899f2f99
 
-// @f4 0x141d23650
+// @f4 0x141d23650  bscore/BSTArray.inl:43
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator
 {
     BSTArrayHeapAllocator_ctor_();
@@ -1210,7 +1210,7 @@ BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::BSTArray()
 {
 }
 
-// @f4 0x141d236d0
+// @f4 0x141d236d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141d236d0
 
@@ -1263,7 +1263,7 @@ LocalBSTArray::~LocalBSTArray()
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d23770
+// @f4 0x141d23770  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char NiPoint2_ZERO[];
@@ -1326,7 +1326,7 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(__int64 self)
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add
 
-// @f4 0x141d23800
+// @f4 0x141d23800  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CameraStateData {
 // src: PC_PDB_2019 0x141d23800
 namespace BSGraphics { struct CameraStateData { char data[0x250]; }; }
@@ -1353,7 +1353,7 @@ public:
 template unsigned int BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::AddUninitialized();
 }   // namespace ns_BSTArray_AddUninitialized_CameraStateData
 
-// @f4 0x141d23840
+// @f4 0x141d23840  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Clear {
 struct BSGraphics_CameraStateData;  // BSGraphics::CameraStateData
 
@@ -1374,7 +1374,7 @@ void BSGraphics_CameraStateDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d238e0
+// @f4 0x141d238e0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize {
 // bool BSTArray<BSGraphics::CameraStateData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
 // src: PC_PDB_2019 0x141d238e0
@@ -1403,7 +1403,7 @@ bool Array::BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSi
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141d239d0
+// @f4 0x141d239d0  bscore/BSTArray.inl:286
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1422,7 +1422,7 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
     return out;
 }
 
-// @f4 0x141d239f0
+// @f4 0x141d239f0  bscore/BSTArray.inl:308
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
@@ -1435,7 +1435,7 @@ uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(uint64_t 
     return arg2;
 }
 
-// @f4 0x142af6830
+// @f4 0x142af6830  bsgraphics/BSGraphicsState.cpp:39
 namespace ns_init_BSGraphics_bAsyncResourceCopies {
 // src: placeholder name init_BSGraphics_bAsyncResourceCopies (dynamic initializer for 'bAsyncResourceCopies', PC_PDB_2019 0x142af6830)
 
@@ -1472,7 +1472,7 @@ int init_BSGraphics_bAsyncResourceCopies()
 }
 }   // namespace ns_init_BSGraphics_bAsyncResourceCopies
 
-// @f4 0x142af68a0
+// @f4 0x142af68a0  bsgraphics/BSGraphicsState.cpp:52
 namespace ns_init_BSGraphics_bBorderless {
 
 // src: placeholder name init_BSGraphics_bBorderless (dynamic initializer for 'bBorderless', PC_PDB_2019 0x142af68a0)
@@ -1509,7 +1509,7 @@ int init_BSGraphics_bBorderless()
 }
 }   // namespace ns_init_BSGraphics_bBorderless
 
-// @f4 0x142af6910
+// @f4 0x142af6910  bsgraphics/BSGraphicsState.cpp:40
 namespace ns_init_BSGraphics_bEnableCameraCache {
 // src: placeholder name init_BSGraphics_bEnableCameraCache (dynamic initializer for 'bEnableCameraCache', PC_PDB_2019 0x142af6910)
 
@@ -1546,7 +1546,7 @@ int init_BSGraphics_bEnableCameraCache()
 }
 }   // namespace ns_init_BSGraphics_bEnableCameraCache
 
-// @f4 0x142af6980
+// @f4 0x142af6980  bsgraphics/BSGraphicsState.cpp:51
 namespace ns_init_BSGraphics_bFullScreen {
 
 // src: placeholder name init_BSGraphics_bFullScreen (dynamic initializer for 'bFullScreen', PC_PDB_2019 0x142af6980)
@@ -1583,7 +1583,7 @@ int init_BSGraphics_bFullScreen()
 }
 }   // namespace ns_init_BSGraphics_bFullScreen
 
-// @f4 0x142af69f0
+// @f4 0x142af69f0  bsgraphics/BSGraphicsState.cpp:53
 namespace ns_init_BSGraphics_bMaximizeWindow {
 
 // src: placeholder name init_BSGraphics_bMaximizeWindow (dynamic initializer for 'bMaximizeWindow', PC_PDB_2019 0x142af69f0)
@@ -1620,7 +1620,7 @@ int init_BSGraphics_bMaximizeWindow()
 }
 }   // namespace ns_init_BSGraphics_bMaximizeWindow
 
-// @f4 0x142af6a60
+// @f4 0x142af6a60  bsgraphics/BSGraphicsState.cpp:54
 namespace ns_init_BSGraphics_bTopMostWindow {
 
 // src: placeholder name init_BSGraphics_bTopMostWindow (dynamic initializer for 'bTopMostWindow', PC_PDB_2019 0x142af6a60)
@@ -1657,7 +1657,7 @@ int init_BSGraphics_bTopMostWindow()
 }
 }   // namespace ns_init_BSGraphics_bTopMostWindow
 
-// @f4 0x142af6ad0
+// @f4 0x142af6ad0  bsgraphics/BSGraphicsState.cpp:35
 namespace ns_init_BSGraphics_gState {
 struct GlobalObject;
 extern GlobalObject BSGraphics_gState;
@@ -1673,7 +1673,7 @@ int init_BSGraphics_gState()
 }
 }   // namespace ns_init_BSGraphics_gState
 
-// @f4 0x142af6af0
+// @f4 0x142af6af0  bsgraphics/BSGraphicsState.cpp:47
 namespace ns_init_BSGraphics_iINIScreenHeight {
 
 // src: placeholder name init_BSGraphics_iINIScreenHeight (dynamic initializer for 'iINIScreenHeight', PC_PDB_2019 0x142af6af0)
@@ -1710,7 +1710,7 @@ int init_BSGraphics_iINIScreenHeight()
 }
 }   // namespace ns_init_BSGraphics_iINIScreenHeight
 
-// @f4 0x142af6b60
+// @f4 0x142af6b60  bsgraphics/BSGraphicsState.cpp:49
 namespace ns_init_BSGraphics_iINIScreenPosX {
 // src: placeholder name init_BSGraphics_iINIScreenPosX (dynamic initializer for 'iINIScreenPosX', PC_PDB_2019 0x142af6b60)
 
@@ -1747,7 +1747,7 @@ int init_BSGraphics_iINIScreenPosX()
 }
 }   // namespace ns_init_BSGraphics_iINIScreenPosX
 
-// @f4 0x142af6bd0
+// @f4 0x142af6bd0  bsgraphics/BSGraphicsState.cpp:50
 namespace ns_init_BSGraphics_iINIScreenPosY {
 // src: placeholder name init_BSGraphics_iINIScreenPosY (dynamic initializer for 'iINIScreenPosY', PC_PDB_2019 0x142af6bd0)
 
@@ -1784,7 +1784,7 @@ int init_BSGraphics_iINIScreenPosY()
 }
 }   // namespace ns_init_BSGraphics_iINIScreenPosY
 
-// @f4 0x142af6c40
+// @f4 0x142af6c40  bsgraphics/BSGraphicsState.cpp:46
 namespace ns_init_BSGraphics_iINIScreenWidth {
 
 // src: placeholder name init_BSGraphics_iINIScreenWidth (dynamic initializer for 'iINIScreenWidth', PC_PDB_2019 0x142af6c40)
@@ -1821,7 +1821,7 @@ int init_BSGraphics_iINIScreenWidth()
 }
 }   // namespace ns_init_BSGraphics_iINIScreenWidth
 
-// @f4 0x142af6cb0
+// @f4 0x142af6cb0  bsgraphics/BSGraphicsState.cpp:68
 namespace ns_init_BSGraphics_iPresentInterval {
 
 // src: placeholder name init_BSGraphics_iPresentInterval (dynamic initializer for 'iPresentInterval', PC_PDB_2019 0x142af6cb0)

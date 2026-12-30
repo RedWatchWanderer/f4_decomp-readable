@@ -5,7 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x14071a940
+// @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
 // src: PC_PDB_2019 (NiPoint3)
 struct NiPoint3
@@ -91,7 +91,7 @@ uint32_t TESPackage::GetLocationRadius(Actor* apActor)
 }
 }   // namespace ns_TESPackage_GetLocationRadius
 
-// @f4 0x14071b6f0
+// @f4 0x14071b6f0  shared/ai/Package.cpp:6746
 namespace ns_TESPackage_IsActorAtLocation {
 class TESForm
 {
@@ -580,7 +580,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
 }
 }   // namespace ns_TESPackage_IsActorAtLocation
 
-// @f4 0x14071c330
+// @f4 0x14071c330  shared/ai/Package.cpp:7078
 namespace ns_TESPackage_IsTargetAtLocation {
 class Actor;
 class TESWorldSpace;
@@ -733,7 +733,7 @@ bool TESPackage::IsTargetAtLocation(Actor* apActor, int aiExtraRadius)
 }
 }   // namespace ns_TESPackage_IsTargetAtLocation
 
-// @f4 0x14071e0c0
+// @f4 0x14071e0c0  shared/ai/Package.cpp:8496
 namespace ns_TESPackage_FormMatchesPackageObjectType {
 // src: STRING, package object category names
 enum PackageObjectType : unsigned {
@@ -978,7 +978,7 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
 }
 }   // namespace ns_TESPackage_FormMatchesPackageObjectType
 
-// @f4 0x14071ec30
+// @f4 0x14071ec30  shared/ai/Package.cpp:8249
 // src: PC_PDB_2019 0x14071ec30
 bool TestHour(float startHour, int durationMinutes, float currentHour)
 {

@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <new>
 
-// @f4 0x141c4ea20
+// @f4 0x141c4ea20  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:23
 namespace ns_NiLinFloatKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_1)();
 extern void* NiAnimationKey_ms_curves_1;
@@ -55,7 +55,7 @@ uint32_t NiLinFloatKey_RegisterLoader()
 }
 }   // namespace ns_NiLinFloatKey_RegisterLoader
 
-// @f4 0x141c4eae0
+// @f4 0x141c4eae0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:28
 namespace ns_NiLinFloatKey_RegisterSupportedFunctions {
 extern "C" {
 void NiLinFloatKey_Interpolate(void);
@@ -85,11 +85,11 @@ void RegisterHandlerSlot(int eContent, int eType) {
 }
 }   // namespace ns_NiLinFloatKey_RegisterSupportedFunctions
 
-// @f4 0x141c4ec60
+// @f4 0x141c4ec60  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:144
 void NiFloatKey_SaveBinary(void* self, void** e);
 void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiFloatKey_SaveBinary(self, p + i); }
 
-// @f4 0x141c4ecc0
+// @f4 0x141c4ecc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:63
 namespace ns_NiLinFloatKey_Copy {
 void NiLinFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 {
@@ -98,7 +98,7 @@ void NiLinFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 }
 }   // namespace ns_NiLinFloatKey_Copy
 
-// @f4 0x141c4ed80
+// @f4 0x141c4ed80  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:77
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -117,7 +117,7 @@ void NiLinFloatKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c4ef80
+// @f4 0x141c4ef80  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:52
 namespace ns_NiLinFloatKey_Interpolate {
 float NiInterpScalar_Linear(uint64_t, float, float);
 
@@ -131,7 +131,7 @@ float NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, 
 }
 }   // namespace ns_NiLinFloatKey_Interpolate
 
-// @f4 0x141c4efb0
+// @f4 0x141c4efb0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:46
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatKey_Equal();
 
@@ -141,7 +141,7 @@ void NiLinFloatKey_Equal(void)
     return;
 }
 
-// @f4 0x141c4efc0
+// @f4 0x141c4efc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:40
 namespace ns_NiLinFloatKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -150,7 +150,7 @@ void NiLinFloatKey_FillDerivedVals()
 }
 }   // namespace ns_NiLinFloatKey_FillDerivedVals
 
-// @f4 0x141c4efd0
+// @f4 0x141c4efd0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:23
 extern int NiLinFloatKeyautoloaderresult;
 int NiLinFloatKey_RegisterLoader(void*);
 
@@ -160,7 +160,7 @@ void* NiLinFloatKeyautoloader_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142af2080
+// @f4 0x142af2080  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:23
 namespace ns_init_theNiLinFloatKeyautoloader {
 extern uint32_t NiLinFloatKeyautoloaderresult;
 uint32_t NiLinFloatKey_RegisterLoader();

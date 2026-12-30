@@ -35,7 +35,7 @@
 #include "types/BSGeometrySegmentSharedData.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x140299a10
+// @f4 0x140299a10  shared/tempeffects/BSDismemberUtils.cpp:524
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("VIRTUAL_PAD16")
 #pragma push_macro("VIRTUAL_PAD4")
@@ -388,7 +388,7 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
 #pragma pop_macro("VIRTUAL_PAD16")
 #pragma pop_macro("VIRTUAL_PAD4")
 
-// @f4 0x14029a410
+// @f4 0x14029a410  shared/tempeffects/BSDismemberUtils.cpp:771
 namespace ns_BSDismember_ValidateMeatCapData {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -583,7 +583,7 @@ bool ValidateMeatCapData(MeatCapData* apMeatCapData)
 }  // namespace BSDismember
 }   // namespace ns_BSDismember_ValidateMeatCapData
 
-// @f4 0x14029ddd0
+// @f4 0x14029ddd0  shared/tempeffects/BSDismemberUtils.cpp:1339
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSDismemberUtils_lambda_8f881acc_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -846,7 +846,7 @@ unsigned int lambda_8f881acc21f704ae5ecdcf7d9954108e::operator()(const BSFixedSt
 }   // namespace ns_BSDismemberUtils_lambda_8f881acc_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14029df10
+// @f4 0x14029df10  shared/tempeffects/BSDismemberUtils.cpp:1345
 namespace ns_BSDismemberUtils_lambda_2964c14f_operator_call {
 // Private stand-ins for the Gamebryo types this functor touches (Q5: the shared headers do not define them).
 
@@ -985,7 +985,7 @@ BSContainer::ForEachResult BSBoneByTransformFinder::operator()(const NiTransform
 }
 }   // namespace ns_BSDismemberUtils_lambda_2964c14f_operator_call
 
-// @f4 0x1402a0a70
+// @f4 0x1402a0a70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Add {
 // Appends a copy of an entry to a scrap-heap array and returns its index.
 
@@ -1033,7 +1033,7 @@ uint32_t Unknown_Array::push_back(const Unknown_Entry& aValue)
 }
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Add
 
-// @f4 0x1402a1460
+// @f4 0x1402a1460  shared/tempeffects/BSDismemberUtils.cpp:697
 namespace ns_BSDismember_FindLoopFunctor_FindLoop {
 // src: PC_PDB_2019 0x1402a1460 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

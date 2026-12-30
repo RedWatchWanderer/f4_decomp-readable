@@ -7,7 +7,7 @@
 #include "shared/NiColorA.h"
 #include "NiPoint2.h"
 
-// @f4 0x141bc9f50
+// @f4 0x141bc9f50  gamebryo/corelibs/nimain/NiTriShape.cpp:41
 namespace ns_NiTriShape_ctor_ushort_NiColorA_NiPoint2 {
 // src: PC_PDB_2019 0x141bc9f50
 class MemoryManager
@@ -80,7 +80,7 @@ NiTriShape::NiTriShape(unsigned short usVertices, NiGeometryData::TPtrAllocation
 }
 }   // namespace ns_NiTriShape_ctor_ushort_NiColorA_NiPoint2
 
-// @f4 0x141bca2e0
+// @f4 0x141bca2e0  gamebryo/corelibs/nimain/NiTriShape.cpp:87
 namespace ns_NiTriShape_ctor_ushort_DataFlags {
 // src: PC_PDB_2019 0x141bca2e0
 extern int32_t MemoryManager_Instance_uiinitFence;

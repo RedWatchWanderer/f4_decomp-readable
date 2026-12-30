@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141eef380
+// @f4 0x141eef380  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:19
 namespace ns_hkbMirrorModifier_ctor {
 struct hkbMirrorModifier;
 
@@ -36,7 +36,7 @@ void* hkbMirrorModifier_ctor(hkbMirrorModifier* apArg1)
 }
 }   // namespace ns_hkbMirrorModifier_ctor
 
-// @f4 0x141eef3c0
+// @f4 0x141eef3c0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:25
 namespace ns_hkbMirrorModifier_ctor_2 {
 struct hkbMirrorModifier;
 struct Object2;
@@ -73,7 +73,7 @@ void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* mod)
 }
 }   // namespace ns_hkbMirrorModifier_ctor_2
 
-// @f4 0x141eef410
+// @f4 0x141eef410  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:38
 namespace ns_hkbMirrorModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -94,7 +94,7 @@ void hkbMirrorModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbMirrorModifier_cloneNode
 
-// @f4 0x141eef460
+// @f4 0x141eef460  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:43
 // src: PC_PDB_2019 0x141eef460 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkbCharacterSetup_getMirroredSkeleton(uint8_t*);
@@ -113,7 +113,7 @@ void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
     }
 }
 
-// @f4 0x141eef4e0
+// @f4 0x141eef4e0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:75
 namespace ns_hkbMirrorModifier_predictiveModify {
 struct hkbMirrorModifier;
 
@@ -152,7 +152,7 @@ void hkbMirrorModifier_predictiveModify(hkbMirrorModifier* apArg1)
 }
 }   // namespace ns_hkbMirrorModifier_predictiveModify
 
-// @f4 0x141eef4f0
+// @f4 0x141eef4f0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:60
 void hkbGeneratorSyncInfo_mirrorSyncInfo(void*, void*, void*);
 
 void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* apArg2, void* apArg3)
@@ -160,7 +160,7 @@ void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* apArg2, void* apArg3)
     hkbGeneratorSyncInfo_mirrorSyncInfo(apArg3, apArg2, apArg3);
 }
 
-// @f4 0x141eef500
+// @f4 0x141eef500  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:66
 extern void hkbGeneratorPartitionInfo_mirror(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbCharacterSetup_getMirroredSkeleton(void);
 
@@ -175,7 +175,7 @@ void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,int64_t *context,uint64
   return;
 }
 
-// @f4 0x141eef540
+// @f4 0x141eef540  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:30
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -201,7 +201,7 @@ hkbMirrorModifier::hkbMirrorModifier(hkFinishLoadedObjectFlag f)
   if (f.m_finishing) m_flagByte = 0x51;
 }
 
-// @f4 0x141eef580
+// @f4 0x141eef580  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.h:21
 namespace ns_hkbMirrorModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -231,7 +231,7 @@ void hkbMirrorModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbMirrorModifier_operator_new
 
-// @f4 0x141eef5b0
+// @f4 0x141eef5b0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

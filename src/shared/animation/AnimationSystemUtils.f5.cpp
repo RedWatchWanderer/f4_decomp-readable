@@ -14,7 +14,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140800740
+// @f4 0x140800740  shared/animation/AnimationSystemUtils.cpp:538
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

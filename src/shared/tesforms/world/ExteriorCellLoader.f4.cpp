@@ -24,7 +24,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CELL_LOAD_DATA.h"
 
-// @f4 0x140391390
+// @f4 0x140391390  shared/tesforms/world/ExteriorCellLoader.cpp:81
 namespace ns_CellLoaderTask_ctor_int {
 enum IO_TASK_PRIORITY : int;
 enum BS_TASK_STATE : int;
@@ -141,7 +141,7 @@ CellLoaderTask::CellLoaderTask(ExteriorCellLoader* loader, int x, int y, TESWorl
 }
 }   // namespace ns_CellLoaderTask_ctor_int
 
-// @f4 0x140391c10
+// @f4 0x140391c10  shared/tesforms/world/ExteriorCellLoader.cpp:380
 namespace ns_ExteriorCellLoader_CellIsQueued_TESObjectCELL {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
@@ -228,7 +228,7 @@ bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
 }
 }   // namespace ns_ExteriorCellLoader_CellIsQueued_TESObjectCELL
 
-// @f4 0x140391cc0
+// @f4 0x140391cc0  shared/tesforms/world/ExteriorCellLoader.cpp:393
 namespace ns_ExteriorCellLoader_GetQueuedCell {
 
 class BSAutoReadLock {
@@ -480,7 +480,7 @@ void ExteriorCellLoader::GetQueuedCell(short aiCellX, short aiCellY, NiPointer<C
 }
 }   // namespace ns_ExteriorCellLoader_GetQueuedCell
 
-// @f4 0x140391db0
+// @f4 0x140391db0  shared/tesforms/world/ExteriorCellLoader.cpp:505
 namespace ns_ExteriorCellLoader_QueueCellLoad_TESObjectCELL {
 class ExteriorCellLoader;
 class TESObjectCELL;
@@ -871,7 +871,7 @@ void ExteriorCellLoader::QueueCellLoad(TESObjectCELL *apInterior, TESWorldSpace 
 }
 }   // namespace ns_ExteriorCellLoader_QueueCellLoad_TESObjectCELL
 
-// @f4 0x1403922a0
+// @f4 0x1403922a0  shared/tesforms/world/ExteriorCellLoader.cpp:426
 namespace ns_ExteriorCellLoader_TryCancelTasks {
 // src: PC_PDB_2019 0x1403922a0 (function name, parameter and the local)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -1249,7 +1249,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
 }
 }   // namespace ns_ExteriorCellLoader_TryCancelTasks
 
-// @f4 0x140392500
+// @f4 0x140392500  shared/tesforms/world/ExteriorCellLoader.cpp:452
 namespace ns_ExteriorCellLoader_WaitForTasks {
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -1579,7 +1579,7 @@ void ExteriorCellLoader::WaitForTasks() {
 }
 }   // namespace ns_ExteriorCellLoader_WaitForTasks
 
-// @f4 0x140392af0
+// @f4 0x140392af0  shared/tesforms/world/ExteriorCellLoader.cpp:401
 namespace ns_ExteriorCellLoader_PostProcessCompletedTasks {
 extern __declspec(thread) bool bExteriorCellIteration;
 
@@ -1833,7 +1833,7 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
 }
 }   // namespace ns_ExteriorCellLoader_PostProcessCompletedTasks
 
-// @f4 0x140392da0
+// @f4 0x140392da0  shared/tesforms/world/ExteriorCellLoader.cpp:580
 namespace ns_ExteriorCellLoader_RemoveCell_short {
 extern __declspec(thread) bool bExteriorCellIteration;
 
@@ -2010,7 +2010,7 @@ void ExteriorCellLoader::RemoveCell(short aiCellX, short aiCellY)
 }
 }   // namespace ns_ExteriorCellLoader_RemoveCell_short
 
-// @f4 0x140392e40
+// @f4 0x140392e40  shared/tesforms/world/ExteriorCellLoader.cpp:590
 namespace ns_ExteriorCellLoader_RemoveCell_uint {
 extern __declspec(thread) bool bExteriorCellIteration;
 
@@ -2102,7 +2102,7 @@ void ExteriorCellLoader::RemoveCell(const unsigned int auiInteriorID) {
 }
 }   // namespace ns_ExteriorCellLoader_RemoveCell_uint
 
-// @f4 0x140393e90
+// @f4 0x140393e90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_67051cf4 {
 class DoorTeleportData;
 
@@ -2358,7 +2358,7 @@ template void RefHandleTable::ForEachImpl<lambda_67051cf450bbd97d8509da78b2530e0
     const lambda_67051cf450bbd97d8509da78b2530e03& aFunctor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_67051cf4
 
-// @f4 0x1429cb230
+// @f4 0x1429cb230  shared/tesforms/world/ExteriorCellLoader.cpp:47
 namespace ns_init_bBackgroundCellLoads {
 // src: PC_PDB_2019 0x1429cb230: bBackgroundCellLoads. One definition, two functions: its dynamic initializer 0x1429cb230 and its atexit
 // destructor 0x142b68770.

@@ -3,7 +3,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1401b9bc0
+// @f4 0x1401b9bc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor {
 struct ObjectVisibilityData {
     uint32_t v0, v1, v2, v3, v4, v5;
@@ -93,7 +93,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor
 
-// @f4 0x1401b9d60
+// @f4 0x1401b9d60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager {
 typedef uint32_t ScatterKey;
 

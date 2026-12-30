@@ -11,7 +11,7 @@
 #include "types/BSLensFlareRenderData.h"
 #include "types/BSPortalGraph.h"
 
-// @f4 0x14280f330
+// @f4 0x14280f330  bsshader/ShadowSceneNode.cpp:682
 namespace ns_ShadowSceneNode_AddLight_LIGHT_CREATE_PARAMS {
 // src: PC_PDB_2019 0x14280f330
 // src: PDB 1.10.155 (base layouts and virtual slots)

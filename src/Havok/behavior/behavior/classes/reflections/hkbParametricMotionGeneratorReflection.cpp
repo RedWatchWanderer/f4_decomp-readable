@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5c10
+// @f4 0x141de5c10  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:124
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbParametricMotionGenerator(void* apThis)
 		hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de5c30
+// @f4 0x141de5c30  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:130
 namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbParametricMotionGenerator(hkbParametricMotionGenerato
 }
 }   // namespace ns_cleanupLoadedObjecthkbParametricMotionGenerator
 
-// @f4 0x141de5c40
+// @f4 0x141de5c40  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:134
 namespace ns_getVtablehkbParametricMotionGenerator {
 void hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
@@ -44,7 +44,7 @@ void* getVtablehkbParametricMotionGenerator()
 }
 }   // namespace ns_getVtablehkbParametricMotionGenerator
 
-// @f4 0x142afe2f0
+// @f4 0x142afe2f0  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:71
 extern uint64_t hkbParametricMotionGeneratorMotionSpaceTypeEnum;
 extern uint64_t hkbParametricMotionGenerator_Members_0_m_enum;
 
@@ -53,7 +53,7 @@ void init_hkbParametricMotionGenerator_Members()
     hkbParametricMotionGenerator_Members_0_m_enum = hkbParametricMotionGeneratorMotionSpaceTypeEnum;
 }
 
-// @f4 0x142afe300
+// @f4 0x142afe300  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:114
 extern unsigned char hkbParametricMotionGenerator_Default[];
 extern unsigned char hkbParametricMotionGeneratorEnums[];
 extern unsigned char hkbParametricMotionGenerator_Members[];
@@ -67,7 +67,7 @@ void init_hkbParametricMotionGeneratorClass()
     hkClass_ctor(hkbParametricMotionGeneratorClass, "hkbParametricMotionGenerator", hkbProceduralBlenderGeneratorClass, 240, 0, 0, hkbParametricMotionGeneratorEnums, 1, hkbParametricMotionGenerator_Members, 7, hkbParametricMotionGenerator_Default, 0, 0, 2);
 }
 
-// @f4 0x142afe380
+// @f4 0x142afe380  Havok/behavior/behavior/classes/reflections/hkbParametricMotionGeneratorReflection.cpp:156
 namespace ns_init_hkbParametricMotionGeneratorTypeInfo {
 extern const void* hkbParametricMotionGeneratorTypeInfo;
 extern const void* hkbParametricMotionGeneratorTypeInfo_m_scopedName;

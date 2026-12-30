@@ -7,7 +7,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141e09400
+// @f4 0x141e09400  Havok/physics/physics/classes/reflections/hknpVehicleDefaultTransmissionReflection.cpp:73
 namespace ns_finishLoadedObjecthknpVehicleDefaultTransmission {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpVehicleDefaultTransmission(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultTransmission
 
-// @f4 0x141e09420
+// @f4 0x141e09420  Havok/physics/physics/classes/reflections/hknpVehicleDefaultTransmissionReflection.cpp:79
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultTransmission {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpVehicleDefaultTransmission(hknpVehicleDefaultTransmi
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultTransmission
 
-// @f4 0x141e09430
+// @f4 0x141e09430  Havok/physics/physics/classes/reflections/hknpVehicleDefaultTransmissionReflection.cpp:83
 namespace ns_getVtablehknpVehicleDefaultTransmission {
 extern unsigned char hknpVehicleDefaultTransmission_vftable[];
 
@@ -49,7 +49,7 @@ void* getVtablehknpVehicleDefaultTransmission()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultTransmission
 
-// @f4 0x141e09440
+// @f4 0x141e09440  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.h:30
 namespace ns_hknpVehicleDefaultTransmission_ctor {
 struct hknpVehicleDefaultTransmission;
 
@@ -67,7 +67,7 @@ hknpVehicleDefaultTransmission* hknpVehicleDefaultTransmission_ctor(hknpVehicleD
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_ctor
 
-// @f4 0x141e09450
+// @f4 0x141e09450  Havok/physics/physics/extensions/vehicle/transmission/hknpVehicleTransmission.h:62
 struct hknpVehicleTransmission;
 
 struct hknpVehicleTransmission
@@ -115,7 +115,7 @@ void hknpVehicleDefaultTransmission_dtor(hknpVehicleDefaultTransmission* self)
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_dtor
 
-// @f4 0x141e09520
+// @f4 0x141e09520  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.h:22
 namespace ns_hknpVehicleDefaultTransmission_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -132,7 +132,7 @@ void hknpVehicleDefaultTransmission_operator_delete(GameObject* p, uint64_t nbyt
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_operator_delete
 
-// @f4 0x141e09570
+// @f4 0x141e09570  Havok/physics/physics/extensions/vehicle/transmission/hknpVehicleTransmission.h:58
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -205,7 +205,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleTransmission_scalar_deleting_dtor
 
-// @f4 0x142b129f0
+// @f4 0x142b129f0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultTransmissionReflection.cpp:63
 extern unsigned char hknpVehicleDefaultTransmissionClass_Members[];
 extern unsigned char hknpVehicleTransmissionClass[];
 extern unsigned char hknpVehicleDefaultTransmissionClass[];
@@ -217,7 +217,7 @@ void init_hknpVehicleDefaultTransmissionClass()
     hkClass_ctor(hknpVehicleDefaultTransmissionClass, "hknpVehicleDefaultTransmission", hknpVehicleTransmissionClass, 72, 0, 0, 0, 0, hknpVehicleDefaultTransmissionClass_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142b12a60
+// @f4 0x142b12a60  Havok/physics/physics/classes/reflections/hknpVehicleDefaultTransmissionReflection.cpp:105
 namespace ns_init_hknpVehicleDefaultTransmissionTypeInfo {
 extern const void* hknpVehicleDefaultTransmissionTypeInfo;
 extern const void* hknpVehicleDefaultTransmissionTypeInfo_m_scopedName;

@@ -26,7 +26,7 @@
 #include "types/NiTimeController.h"
 #include "types/ShadowSceneNode.h"
 
-// @f4 0x1428d9820
+// @f4 0x1428d9820  bsshader/BSShadowFrustumLight.cpp:192
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

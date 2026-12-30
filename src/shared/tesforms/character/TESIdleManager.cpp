@@ -43,7 +43,7 @@
 #include "types/TESIdleManager.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405a9f10
+// @f4 0x1405a9f10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -58,7 +58,7 @@ PairB220* TESIdleManager_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     return self;
 }
 
-// @f4 0x1405a9f30
+// @f4 0x1405a9f30  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -82,7 +82,7 @@ bool HolderStub::TESIdleManager_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1405a9f70
+// @f4 0x1405a9f70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -90,7 +90,7 @@ unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsi
     return self;
 }
 
-// @f4 0x1405a9f80
+// @f4 0x1405a9f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESIdleManager_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -104,7 +104,7 @@ bool TESIdleManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_TESIdleManager_lambda_3917b636_operator_call
 
-// @f4 0x1405a9fd0
+// @f4 0x1405a9fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleManager_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -132,7 +132,7 @@ bool TESIdleManager_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESIdleManager_lambda_4b841932_operator_call
 
-// @f4 0x1405aa0f0
+// @f4 0x1405aa0f0  shared/tesforms/character/TESIdleManager.cpp:63
 
 
 EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* apThis)
@@ -142,7 +142,7 @@ EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FIL
 	return apThis;
 }
 
-// @f4 0x1405aa110
+// @f4 0x1405aa110  shared/tesforms/character/TESIdleManager.cpp:68
 // A 32-bit value at +0x0 with a flag at +0x4 saying it is set.
 struct OptionalInt
 {
@@ -160,7 +160,7 @@ OptionalInt* OptionalInt::EVENT_COLLECT_FILTER_ctor_uint(int a_value)
 	return this;
 }
 
-// @f4 0x1405aa220
+// @f4 0x1405aa220  shared/tesforms/character/TESIdleManager.cpp:90
 namespace ns_TESIdleManager_AddLoadedIdle {
 // The engine's dynamic array (only what this unit uses).
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -245,7 +245,7 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* apIdle) {
 }
 }   // namespace ns_TESIdleManager_AddLoadedIdle
 
-// @f4 0x1405aa300
+// @f4 0x1405aa300  shared/tesforms/character/TESIdleManager.cpp:120
 namespace ns_TESIdleManager_RemoveLoadedIdle {
 class TESIdleForm;
 struct Member {
@@ -264,7 +264,7 @@ void TESIdleManager::RemoveLoadedIdle(void* apIdle)
 }
 }   // namespace ns_TESIdleManager_RemoveLoadedIdle
 
-// @f4 0x1405aa330
+// @f4 0x1405aa330  shared/tesforms/character/TESIdleManager.cpp:129
 struct TESIdleManager_AddIdleForAction_Source {
     char unknown0[0x28];
     uint32_t index;
@@ -298,7 +298,7 @@ void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_A
     }
 }
 
-// @f4 0x1405aa550
+// @f4 0x1405aa550  shared/tesforms/character/TESIdleManager.cpp:151
 namespace ns_TESIdleManager_IsRootIdle {
 struct IDLE_ANIM_ROOT {
     uint64_t unk00;
@@ -323,7 +323,7 @@ bool TESIdleManager_IsRootIdle(const TESIdleManager* unused, TESForm* apIdle, ID
 }
 }   // namespace ns_TESIdleManager_IsRootIdle
 
-// @f4 0x1405aa8a0
+// @f4 0x1405aa8a0  shared/tesforms/character/TESIdleManager.cpp:326
 namespace ns_TESIdleManager_DestroyRootIdleArrayForms {
 struct TESForm;
 struct NiFormArray;
@@ -447,7 +447,7 @@ void TESIdleManager::DestroyRootIdleArrayForms()
 }
 }   // namespace ns_TESIdleManager_DestroyRootIdleArrayForms
 
-// @f4 0x1405aaa20
+// @f4 0x1405aaa20  shared/tesforms/character/TESIdleManager.cpp:365
 namespace ns_TESIdleManager_AddIdleAnimRoot_char {
 struct MemoryManager;
 struct NamedEntry;
@@ -492,7 +492,7 @@ NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* apBehaviorGraphName)
 }
 }   // namespace ns_TESIdleManager_AddIdleAnimRoot_char
 
-// @f4 0x1405aaac0
+// @f4 0x1405aaac0  shared/tesforms/character/TESIdleManager.cpp:388
 namespace ns_TESIdleManager_AddIdleAnimRoot_TESIdleForm {
 struct TESIdleForm;
 
@@ -523,7 +523,7 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 }
 }   // namespace ns_TESIdleManager_AddIdleAnimRoot_TESIdleForm
 
-// @f4 0x1405aab00
+// @f4 0x1405aab00  shared/tesforms/character/TESIdleManager.cpp:438
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESForm {
 class BSFixedString
 {
@@ -582,7 +582,7 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(TESForm* apForm) const throw()
 }
 }   // namespace ns_TESIdleManager_GetIdleAnimRoot_TESForm
 
-// @f4 0x1405aabb0
+// @f4 0x1405aabb0  shared/tesforms/character/TESIdleManager.cpp:455
 namespace ns_TESIdleManager_GetIdleAnimRoot_TESObjectREFR {
 class BSFixedString
 {
@@ -821,7 +821,7 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(const TESObjectREFR& arObjectToF
 }
 }   // namespace ns_TESIdleManager_GetIdleAnimRoot_TESObjectREFR
 
-// @f4 0x1405aac80
+// @f4 0x1405aac80  shared/tesforms/character/TESIdleManager.cpp:467
 namespace ns_TESIdleManager_GetIdleAnimRoot_char {
 class IDLE_ANIM_ROOT;
 
@@ -885,7 +885,7 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(const char* apBehaviorGraphName)
 }
 }   // namespace ns_TESIdleManager_GetIdleAnimRoot_char
 
-// @f4 0x1405aaee0
+// @f4 0x1405aaee0  shared/tesforms/character/TESIdleManager.cpp:402
 namespace ns_TESIdleManager_GetLooseIdleArray_char {
 class TESForm;
 
@@ -964,7 +964,7 @@ NiFormArray* TESIdleManager::GetLooseIdleArray(const char* apBehaviorGraphName) 
 }
 }   // namespace ns_TESIdleManager_GetLooseIdleArray_char
 
-// @f4 0x1405aaf80
+// @f4 0x1405aaf80  shared/tesforms/character/TESIdleManager.cpp:421
 namespace ns_TESIdleManager_GetLooseIdleArray_TESForm {
 class TESForm;
 class TESIdleManager;
@@ -987,7 +987,7 @@ void* TESIdleManager_GetLooseIdleArray(void* self, TESForm* apForm)
 }
 }   // namespace ns_TESIdleManager_GetLooseIdleArray_TESForm
 
-// @f4 0x1405aafb0
+// @f4 0x1405aafb0  shared/tesforms/character/TESIdleManager.cpp:497
 namespace ns_TESIdleManager_RemoveAsActionRoot {
 class TESForm;
 
@@ -1050,7 +1050,7 @@ void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* apIdle)
 }
 }   // namespace ns_TESIdleManager_RemoveAsActionRoot
 
-// @f4 0x1405ab170
+// @f4 0x1405ab170  shared/tesforms/character/TESIdleManager.cpp:716
 namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR {
 // Scrap-heap allocator of a local array: heap pointer, entry pointer, capacity.
 class BSScrapArrayAllocator
@@ -1182,7 +1182,7 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* 
 }
 }   // namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR
 
-// @f4 0x1405ab4d0
+// @f4 0x1405ab4d0  shared/tesforms/character/TESIdleManager.cpp:791
 namespace ns_TESIdleManager_CollectIdles_BGSActionData {
 struct IdleArray;
 class TESIdleManager {
@@ -1202,7 +1202,7 @@ bool TESIdleManager::CollectIdles(BGSActionData& arActionData, IdleArray& arIdle
 }
 }   // namespace ns_TESIdleManager_CollectIdles_BGSActionData
 
-// @f4 0x1405ab7c0
+// @f4 0x1405ab7c0  shared/tesforms/character/TESIdleManager.cpp:1058
 namespace ns_TESIdleManager_CollectActionIdlesForRoot {
 // src: PC_PDB_2019 0x1405ab7c0
 
@@ -1329,7 +1329,7 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 }
 }   // namespace ns_TESIdleManager_CollectActionIdlesForRoot
 
-// @f4 0x1405ab8c0
+// @f4 0x1405ab8c0  shared/tesforms/character/TESIdleManager.cpp:539
 namespace ns_TESIdleManager_GetBehaviorGraphNameForForm {
 class NiAVObject;
 class TESForm;
@@ -1357,7 +1357,7 @@ void TESIdleManager_GetBehaviorGraphNameForForm(void* apForm, void* aOutName, vo
 }
 }   // namespace ns_TESIdleManager_GetBehaviorGraphNameForForm
 
-// @f4 0x1405ab930
+// @f4 0x1405ab930  shared/tesforms/character/TESIdleManager.cpp:569
 namespace ns_TESIdleManager_GetBehaviorGraphNameFromModelAnd3D {
 extern unsigned char str_empty[];
 extern unsigned char str_hkx[];
@@ -1572,7 +1572,7 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 ap3d
 }
 }   // namespace ns_TESIdleManager_GetBehaviorGraphNameFromModelAnd3D
 
-// @f4 0x1405abb00
+// @f4 0x1405abb00  shared/tesforms/character/TESIdleManager.cpp:605
 namespace ns_TESIdleManager_GetIdleForSequence {
 template <class T, int N> class BSTSmallArray;
 struct ConditionCheckParams {
@@ -1630,7 +1630,7 @@ TESIdleForm* TESIdleManager::GetIdleForSequence(BGSActionData* apActionData, TES
 }
 }   // namespace ns_TESIdleManager_GetIdleForSequence
 
-// @f4 0x1405abbd0
+// @f4 0x1405abbd0  shared/tesforms/character/TESIdleManager.cpp:224
 namespace ns_TESIdleManager_lambda_88342bdd_operator_call {
 uint64_t TESForm_InitItem(uint64_t);
 
@@ -1651,7 +1651,7 @@ uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pi
 }
 }   // namespace ns_TESIdleManager_lambda_88342bdd_operator_call
 
-// @f4 0x1405abc10
+// @f4 0x1405abc10  shared/tesforms/character/TESIdleManager.cpp:232
 namespace ns_TESIdleManager_lambda_88342bdd_helper_func_cdecl {
 extern "C" void TESForm_InitItem(void* self);
 
@@ -1677,7 +1677,7 @@ extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleForm** pi
 }
 }   // namespace ns_TESIdleManager_lambda_88342bdd_helper_func_cdecl
 
-// @f4 0x1405abc60
+// @f4 0x1405abc60  shared/tesforms/character/TESIdleManager.cpp:237
 namespace ns_TESIdleManager_lambda_eb0f7f22_operator_call {
 struct Object
 {
@@ -1698,7 +1698,7 @@ int TESIdleManager_lambda_eb0f7f22_operator_call(void* self, Object** pidle, boo
 }
 }   // namespace ns_TESIdleManager_lambda_eb0f7f22_operator_call
 
-// @f4 0x1405abca0
+// @f4 0x1405abca0  shared/tesforms/character/TESIdleManager.cpp:240
 namespace ns_TESIdleManager_lambda_eb0f7f22_helper_func_cdecl {
 extern "C" bool TESIdleForm_InitParents(void* self, uint32_t flags);
 
@@ -1714,7 +1714,7 @@ extern "C" int TESIdleManager_lambda_eb0f7f22_helper_func_cdecl(void** pidle, ui
 }
 }   // namespace ns_TESIdleManager_lambda_eb0f7f22_helper_func_cdecl
 
-// @f4 0x1405abd10
+// @f4 0x1405abd10  shared/tesforms/character/TESIdleManager.cpp:827
 namespace ns_TESIdleManager_lambda_75c70356_operator_call {
 class BSScrapArrayAllocator {
 public:
@@ -1763,7 +1763,7 @@ int TESIdleManager_lambda_75c70356_operator_call(Context* context, Input* apIdle
 }
 }   // namespace ns_TESIdleManager_lambda_75c70356_operator_call
 
-// @f4 0x1405abed0
+// @f4 0x1405abed0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1775,7 +1775,7 @@ bool TESIdleManager_lambda_f68f9d9b_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x1405abf50
+// @f4 0x1405abf50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESIdleManager_lambda_64f8ce83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1791,7 +1791,7 @@ bool TESIdleManager_lambda_64f8ce83_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESIdleManager_lambda_64f8ce83_operator_call
 
-// @f4 0x1405abfe0
+// @f4 0x1405abfe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleManager_lambda_db9e3c93_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1819,7 +1819,7 @@ bool TESIdleManager_lambda_db9e3c93_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESIdleManager_lambda_db9e3c93_operator_call
 
-// @f4 0x1405ac030
+// @f4 0x1405ac030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleManager_lambda_db9e3c93_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1839,7 +1839,7 @@ bool TESIdleManager_lambda_db9e3c93_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_TESIdleManager_lambda_db9e3c93_helper_func_cdecl
 
-// @f4 0x1405ac0b0
+// @f4 0x1405ac0b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleManager_lambda_220dafee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1851,7 +1851,7 @@ bool TESIdleManager_lambda_220dafee_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESIdleManager_lambda_220dafee_operator_call
 
-// @f4 0x1405ac0d0
+// @f4 0x1405ac0d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleManager_lambda_220dafee_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1865,7 +1865,7 @@ bool TESIdleManager_lambda_220dafee_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESIdleManager_lambda_220dafee_helper_func_cdecl
 
-// @f4 0x1405ac100
+// @f4 0x1405ac100  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_IDLE_ANIM_ROOT_BSScrapArrayAllocator {
 class ScrapHeap;
 
@@ -1911,7 +1911,7 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }
 }   // namespace ns_AddUnique_IDLE_ANIM_ROOT_BSScrapArrayAllocator
 
-// @f4 0x1405ac1b0
+// @f4 0x1405ac1b0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFixedString_BSScrapArrayAllocator {
 struct ScrapArray : public BSScrapArrayAllocator
 {
@@ -1934,7 +1934,7 @@ void ScrapArray::AllocateSufficient_BSFixedString_BSScrapArrayAllocator(uint32_t
 }
 }   // namespace ns_AllocateSufficient_BSFixedString_BSScrapArrayAllocator
 
-// @f4 0x1405ac1f0
+// @f4 0x1405ac1f0  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_TESIdleForm_BSTArrayHeapAllocator {
 // ClearArray_TESIdleForm_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
@@ -1969,7 +1969,7 @@ void ItemArray::ClearArray_TESIdleForm_BSTArrayHeapAllocator(bool abFreeMemory)
 }
 }   // namespace ns_ClearArray_TESIdleForm_BSTArrayHeapAllocator
 
-// @f4 0x1405ac3d0
+// @f4 0x1405ac3d0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_eb0f7f22 {
 extern "C" bool TESIdleForm_InitParents(void* item, uint32_t flag);
 
@@ -2042,7 +2042,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_eb0f7f22
 
-// @f4 0x1405ac590
+// @f4 0x1405ac590  bscore/bstarrayalg.h:197
 int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -2057,7 +2057,7 @@ int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t star
     return idx;
 }
 
-// @f4 0x1405ac5e0
+// @f4 0x1405ac5e0  bscore/bstarrayalg.h:220
 namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT {
 struct PointerArray {
     void* vtbl;
@@ -2081,7 +2081,7 @@ int Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT(PointerArray* arArr
 }
 }   // namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT
 
-// @f4 0x1405ac630
+// @f4 0x1405ac630  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2097,7 +2097,7 @@ int32_t Find_TESIdleForm(BSTPointerArray* array, void* const* key, uint32_t star
     return index;
 }
 
-// @f4 0x1405ac680
+// @f4 0x1405ac680  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_TESIdleForm {
 class TESIdleForm
 {
@@ -2130,7 +2130,7 @@ uint32_t ItemArray::BSTArray_ForEach_TESIdleForm()
 }
 }   // namespace ns_BSTArray_ForEach_TESIdleForm
 
-// @f4 0x1405ac6e0
+// @f4 0x1405ac6e0  shared/tesforms/character/TESIdleForm.h:183
 namespace ns_TESIdleForm_ForEachIdle_lambda_75c70356 {
 struct TESIdleForm;
 
@@ -2174,7 +2174,7 @@ void TESIdleForm::TESIdleForm_ForEachIdle_lambda_75c70356(void* arFunc)
 }
 }   // namespace ns_TESIdleForm_ForEachIdle_lambda_75c70356
 
-// @f4 0x1405ac750
+// @f4 0x1405ac750  shared/tesforms/character/TESIdleForm.h:183
 namespace ns_TESIdleForm_ForEachIdle_ObjectEventFinder {
 struct TESIdleForm;
 
@@ -2218,7 +2218,7 @@ void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arFunc)
 }
 }   // namespace ns_TESIdleForm_ForEachIdle_ObjectEventFinder
 
-// @f4 0x1405ac7c0
+// @f4 0x1405ac7c0  shared/ai/TESCondition.h:299
 namespace ns_TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck {
 // addr: 0x1405ac7c0
 // src: public symbol name, PC_PDB_2019 0x1405ac7c0
@@ -2322,7 +2322,7 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
 }
 }   // namespace ns_TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
 
-// @f4 0x1405ac880
+// @f4 0x1405ac880  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_TESIdleForm {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -2354,7 +2354,7 @@ bool RemoveFirstEqual_TESIdleForm(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_TESIdleForm
 
-// @f4 0x1405ac920
+// @f4 0x1405ac920  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -2386,7 +2386,7 @@ bool RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(PointerArray
 }
 }   // namespace ns_RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm
 
-// @f4 0x1405ac9d0
+// @f4 0x1405ac9d0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_IDLE_ANIM_ROOT_ctor {
 class IDLE_ANIM_ROOT;
 class ScrapHeap;
@@ -2416,7 +2416,7 @@ IDLE_ANIM_ROOTPtrScrapArray* IDLE_ANIM_ROOTPtrScrapArray::BSScrapArray(uint32_t 
 }
 }   // namespace ns_BSScrapArray_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405aca40
+// @f4 0x1405aca40  bscore/BSTArray.inl:56
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_ctor {
 class IDLE_ANIM_ROOT;
 class ScrapHeap;
@@ -2446,7 +2446,7 @@ IDLE_ANIM_ROOTPtrScrapBSTArray* IDLE_ANIM_ROOTPtrScrapBSTArray::BSTArray(uint32_
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_ctor
 
-// @f4 0x1405acab0
+// @f4 0x1405acab0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2460,7 +2460,7 @@ Obj* BSTArray_TESIdleForm_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405acb30
+// @f4 0x1405acb30  bsmain/bstcaseinsensitivestringmap.h:45
 namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ctor {
 void* NiMalloc_uint64(uint32_t size);
 
@@ -2510,7 +2510,7 @@ BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT*>::BSTCaseInsensitiveStringMap(uint32
 }
 }   // namespace ns_BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405acbd0
+// @f4 0x1405acbd0  gamebryo/corelibs/nimain/nitmap.h:66
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_ctor {
 class IDLE_ANIM_ROOT;
 template <class K, class V> class NiTMapItem;
@@ -2552,7 +2552,7 @@ NiTMap<const char*, IDLE_ANIM_ROOT*>::NiTMap(unsigned int hashSize) : NiTMapBase
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405acc30
+// @f4 0x1405acc30  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_IDLE_ANIM_ROOT;
@@ -2584,7 +2584,7 @@ MapStub *MapStub::NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405acc80
+// @f4 0x1405acc80  gamebryo/corelibs/nimain/nitstringmap.inl:20
 namespace ns_NiTStringMap_IDLE_ANIM_ROOT_ctor {
 void* NiMalloc_uint64(uint32_t size);
 
@@ -2639,7 +2639,7 @@ NiTStringMap<IDLE_ANIM_ROOT* >::NiTStringMap(uint32_t hashSize, bool copy)
 }
 }   // namespace ns_NiTStringMap_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405accf0
+// @f4 0x1405accf0  gamebryo/corelibs/nimain/nitstringmap.inl:34
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_ctor {
 extern "C" void* NiTMapBase_vftable_IDLE_ANIM_ROOT;
 extern "C" void* NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable;
@@ -2694,7 +2694,7 @@ void IDLE_ANIM_ROOTPtrArrayScrap::BSScrapArray_IDLE_ANIM_ROOT_dtor()
 }
 }   // namespace ns_BSScrapArray_IDLE_ANIM_ROOT_dtor
 
-// @f4 0x1405acdd0
+// @f4 0x1405acdd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -2720,7 +2720,7 @@ void AllocatorArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor
 
-// @f4 0x1405ace00
+// @f4 0x1405ace00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_dtor {
 struct TESIdleForm;  // TESIdleForm
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2745,7 +2745,7 @@ void TESIdleFormPtrArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1405acec0
+// @f4 0x1405acec0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_dtor {
 // NiTMap<const char*, IDLE_ANIM_ROOT*> (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct NiTMap_char_IDLE_ANIM_ROOT {
@@ -2773,7 +2773,7 @@ void DestroyNiTMap_char_IDLE_ANIM_ROOT(NiTMap_char_IDLE_ANIM_ROOT* map)
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_dtor
 
-// @f4 0x1405acf00
+// @f4 0x1405acf00  gamebryo/corelibs/nimain/nitmapbase.inl:34
 namespace ns_NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_dtor {
 // Frees the map's nodes.  src: reasoned name
 extern "C" void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(void* pMap);
@@ -2802,7 +2802,7 @@ void NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_dtor(Id
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_dtor
 
-// @f4 0x1405acf40
+// @f4 0x1405acf40  gamebryo/corelibs/nimain/nitstringmap.inl:40
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor {
 extern void* NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable[];extern void* NiTMap_char_IDLE_ANIM_ROOT_vftable[];extern void* NiTMapBase_vftable_IDLE_ANIM_ROOT[];void NiFree_NiMemoryDefines(void*);
 struct Item{Item* next;const char* key;void* value;};struct Map{void* vtable;unsigned hashSize,field0c;Item** buckets;void* field18;bool copy;void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor();};void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(){vtable=NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable;if(copy){for(unsigned i=0;i<hashSize;++i){Item* item=buckets[i];while(item){Item* old=item;item=item->next;NiFree_NiMemoryDefines((void*)old->key);}}}vtable=NiTMap_char_IDLE_ANIM_ROOT_vftable;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();vtable=NiTMapBase_vftable_IDLE_ANIM_ROOT;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();NiFree_NiMemoryDefines(buckets);}
@@ -2836,7 +2836,7 @@ extern "C" void IDLE_ANIM_ROOT_dtor(IDLE_ANIM_ROOT* self)
 }
 }   // namespace ns_IDLE_ANIM_ROOT_dtor
 
-// @f4 0x1405ad0d0
+// @f4 0x1405ad0d0  bscore/bstarrayalg.h:114
 int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -2846,7 +2846,7 @@ int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Inter
     return 1;
 }
 
-// @f4 0x1405ad120
+// @f4 0x1405ad120  shared/tesforms/character/TESIdleManager.cpp:878
 namespace ns_ConditionItemIsTrueForActivateObjectCheck_operator_call {
 enum class ConditionCommand : unsigned {
     GET_ACTOR_VALUE = 0x100e,
@@ -3013,7 +3013,7 @@ bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const ConditionFilt
 }
 }   // namespace ns_ConditionItemIsTrueForActivateObjectCheck_operator_call
 
-// @f4 0x1405ad5a0
+// @f4 0x1405ad5a0  shared/tesforms/character/TESIdleManager.cpp:1009
 namespace ns_ObjectEventFinder_operator_call {
 // src: PC_PDB_2019 0x1405ad5a0 (declaration types; members are read and written at byte offsets)
 
@@ -3217,7 +3217,7 @@ void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
 }
 }   // namespace ns_IDLE_ANIM_ROOT_scalar_deleting_dtor
 
-// @f4 0x1405ad900
+// @f4 0x1405ad900  bscore/BSTArray.inl:584
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -3239,7 +3239,7 @@ uint32_t BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add(ScrapArray* array, vo
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Add
 
-// @f4 0x1405ad960
+// @f4 0x1405ad960  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3262,7 +3262,7 @@ uint32_t BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add(PointerArray* array, voi
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Add
 
-// @f4 0x1405ad9c0
+// @f4 0x1405ad9c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_AddUninitialized {
 struct IDLE_ANIM_ROOT;  // IDLE_ANIM_ROOT
 class ScrapHeap;
@@ -3281,7 +3281,7 @@ uint32_t IDLE_ANIM_ROOTPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1405ada00
+// @f4 0x1405ada00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_AddUninitialized {
 struct TESIdleForm;  // TESIdleForm
 
@@ -3299,7 +3299,7 @@ uint32_t TESIdleFormPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1405ada40
+// @f4 0x1405ada40  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate {
 class MemoryManager;
 
@@ -3318,7 +3318,7 @@ void* DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate()
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate
 
-// @f4 0x1405ada80
+// @f4 0x1405ada80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -3344,7 +3344,7 @@ void NiCamera::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_Clear
 
-// @f4 0x1405adab0
+// @f4 0x1405adab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Clear {
 struct TESIdleForm;  // TESIdleForm
 
@@ -3365,13 +3365,13 @@ void TESIdleFormPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1405adae0
+// @f4 0x1405adae0  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_IDLE_ANIM_ROOT()
 {
 }
 
-// @f4 0x1405adaf0
+// @f4 0x1405adaf0  gamebryo/corelibs/nimain/nitstringmap.inl:106
 namespace ns_NiTStringTemplateMap_ClearValue_NiTMap {
 struct NiTStringTemplateMap_ClearValue_NiTMap_Target
 {
@@ -3403,7 +3403,7 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiTMap(NiTStringTemplateMap_Clea
 }
 }   // namespace ns_NiTStringTemplateMap_ClearValue_NiTMap
 
-// @f4 0x1405adb10
+// @f4 0x1405adb10  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate {
 class MemoryManager;
 
@@ -3422,7 +3422,7 @@ void DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate(void*, void* p)
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate
 
-// @f4 0x1405adb50
+// @f4 0x1405adb50  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_DeleteItem {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -3446,7 +3446,7 @@ extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_DeleteItem
 
-// @f4 0x1405adbc0
+// @f4 0x1405adbc0  gamebryo/corelibs/nimain/nitmapbase.inl:148
 struct Cls {
     void** vtable;
     uint8_t unk08[8];
@@ -3470,7 +3470,7 @@ extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** out)
     return false;
 }
 
-// @f4 0x1405adc80
+// @f4 0x1405adc80  gamebryo/corelibs/nimain/nitmapbase.inl:214
 namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT {
 // NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*>>, const char*, IDLE_ANIM_ROOT*>::GetNext: returns the
 // item at the iterator and advances it to the next item in the chain or the next non-empty bucket.
@@ -3518,7 +3518,7 @@ void NiTMapBase<DFALL<NiTMapItem<const char*, IDLE_ANIM_ROOT*> >, const char*, I
 }
 }   // namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT
 
-// @f4 0x1405add40
+// @f4 0x1405add40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -3539,25 +3539,25 @@ bool ScrapPointerArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialRes
 }
 }   // namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1405add80
+// @f4 0x1405add80  bsmain/bstcaseinsensitivestringmap.h:70
 bool BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_IsKeysEqual(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
 
-// @f4 0x1405adda0
+// @f4 0x1405adda0  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_IDLE_ANIM_ROOT(const void* context, const void* left, const void* right)
 {
     return left == right;
 }
 
-// @f4 0x1405addb0
+// @f4 0x1405addb0  gamebryo/corelibs/nimain/nitstringmap.inl:79
 bool NiTStringTemplateMap_IsKeysEqual_NiTMap(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
 
-// @f4 0x1405addd0
+// @f4 0x1405addd0  bsmain/bstcaseinsensitivestringmap.h:55
 struct LookupTable
 {
     uint8_t unknown000[8];
@@ -3572,13 +3572,13 @@ uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* 
     return hash % object->modulus;
 }
 
-// @f4 0x1405ade30
+// @f4 0x1405ade30  gamebryo/corelibs/nimain/nitmapbase.inl:171
 unsigned int NiTMapBase_KeyToHashIndex_IDLE_ANIM_ROOT(char* apThis, unsigned __int64 auiKey)
 {
 	return static_cast<unsigned int>(auiKey % *reinterpret_cast<unsigned int*>(apThis + 8));
 }
 
-// @f4 0x1405ade40
+// @f4 0x1405ade40  gamebryo/corelibs/nimain/nitstringmap.inl:59
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -3591,7 +3591,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiTMap(unsigned int* divisor, c
     return hash % divisor[2];
 }
 
-// @f4 0x1405ade70
+// @f4 0x1405ade70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3604,7 +3604,7 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, u
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1405adea0
+// @f4 0x1405adea0  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3628,7 +3628,7 @@ NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiT
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem
 
-// @f4 0x1405adf50
+// @f4 0x1405adf50  bscore/BSTArray.inl:1040
 void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3647,7 +3647,7 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
     }
 }
 
-// @f4 0x1405adfb0
+// @f4 0x1405adfb0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT {
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
@@ -3689,7 +3689,7 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
 }
 }   // namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT
 
-// @f4 0x1405ae060
+// @f4 0x1405ae060  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -3737,7 +3737,7 @@ Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt(Itera
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1405ae100
+// @f4 0x1405ae100  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -3773,7 +3773,7 @@ Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BST
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1405ae190
+// @f4 0x1405ae190  bscore/BSTArray.inl:1146
 void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3788,7 +3788,7 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, u
     array->elements.size -= count;
 }
 
-// @f4 0x1405ae200
+// @f4 0x1405ae200  gamebryo/corelibs/nimain/nitstringmap.inl:145
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt {
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
@@ -3800,7 +3800,7 @@ void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(v
 }
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt
 
-// @f4 0x1405ae310
+// @f4 0x1405ae310  gamebryo/corelibs/nimain/nitmapbase.inl:189
 namespace ns_NiTMapBase_SetValue_IDLE_ANIM_ROOT {
 class TESFile;
 class TESWorldSpace
@@ -3829,7 +3829,7 @@ void WorldOffsetMap::NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* pkIt
 }
 }   // namespace ns_NiTMapBase_SetValue_IDLE_ANIM_ROOT
 
-// @f4 0x1405ae320
+// @f4 0x1405ae320  gamebryo/corelibs/nimain/nitstringmap.inl:88
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetValue {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -3882,7 +3882,7 @@ void NiTStringTemplateMap::SetValue(NiTMapItem* pkItem, const char* pcKey, Creat
 }
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetValue
 
-// @f4 0x1429d5ca0
+// @f4 0x1429d5ca0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESIdleManager {
 extern float DEG_1_TESIdleManager;
 extern float real_41700000;
@@ -3894,7 +3894,7 @@ void init_DEG_15_TESIdleManager()
 }
 }   // namespace ns_init_DEG_15_TESIdleManager
 
-// @f4 0x1429d5cc0
+// @f4 0x1429d5cc0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TESIdleManager;
 extern float DEG_1_TESIdleManager;
 
@@ -3903,7 +3903,7 @@ void init_DEG_1_TESIdleManager()
     DEG_1_TESIdleManager = DEG_TO_RAD_TESIdleManager;
 }
 
-// @f4 0x1429d5ce0
+// @f4 0x1429d5ce0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESIdleManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3912,7 +3912,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESIdleManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESIdleManager, 0);
 }
 
-// @f4 0x1429d5cf0
+// @f4 0x1429d5cf0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager {
 extern float fHk2BSScaleSC_TESIdleManager;
 extern float fBS2HkScaleSC_TESIdleManager;
@@ -3924,7 +3924,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESIdleManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager
 
-// @f4 0x1429d5d10
+// @f4 0x1429d5d10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESIdleManager {
 extern float DEG_15_TESIdleManager;
 extern float fMaxAngleToConsiderForwardC_TESIdleManager;
@@ -3935,7 +3935,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESIdleManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESIdleManager
 
-// @f4 0x1429d5d30
+// @f4 0x1429d5d30  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESIdleManager {
 extern float DEG_1_TESIdleManager;
 extern float fSmallAngleS_TESIdleManager;
@@ -3946,7 +3946,7 @@ void init_Movement_Constants_fSmallAngleS_TESIdleManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESIdleManager
 
-// @f4 0x1429d5d50
+// @f4 0x1429d5d50  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESIdleManager {
 extern float DEG_1_TESIdleManager;
 extern float fSmallAngleSpeedS_TESIdleManager;
@@ -3957,7 +3957,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESIdleManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESIdleManager
 
-// @f4 0x1429d5d70
+// @f4 0x1429d5d70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESIdleManager {
 extern float fBS2HkScaleSC_TESIdleManager;
 extern float vBS2HkScaleSC_TESIdleManager;
@@ -3973,7 +3973,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESIdleManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESIdleManager
 
-// @f4 0x1429d5da0
+// @f4 0x1429d5da0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESIdleManager {
 struct Point {
     float x, y, z;

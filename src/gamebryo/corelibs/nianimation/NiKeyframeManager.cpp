@@ -15,7 +15,7 @@
 #include "types/NiKeyframeManager.h"
 #include "types/NiSequence.h"
 
-// @f4 0x141c3b3b0
+// @f4 0x141c3b3b0  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:115
 namespace ns_NiKeyframeManager_LinkObject {
 uint64_t NiTimeController_LinkObject();
 uint64_t NiStream_GetNumberOfLinkIDs(uint64_t);
@@ -52,7 +52,7 @@ uint64_t NiKeyframeManager_LinkObject(uint64_t self, uint64_t kStream)
 }
 }   // namespace ns_NiKeyframeManager_LinkObject
 
-// @f4 0x141c3b420
+// @f4 0x141c3b420  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:140
 namespace ns_NiKeyframeManager_RegisterStreamables {
 void NiTimeController_RegisterStreamables();
 
@@ -63,7 +63,7 @@ void NiKeyframeManager_RegisterStreamables(void)
 }
 }   // namespace ns_NiKeyframeManager_RegisterStreamables
 
-// @f4 0x141c3b430
+// @f4 0x141c3b430  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:146
 void NiTimeController_SaveBinary();
 
 void NiKeyframeManager_SaveBinary(void)
@@ -72,7 +72,7 @@ void NiKeyframeManager_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c3b440
+// @f4 0x141c3b440  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:152
 namespace ns_NiKeyframeManager_IsEqual {
 void NiTimeController_IsEqual();
 
@@ -83,7 +83,7 @@ void NiKeyframeManager_IsEqual(void)
 }
 }   // namespace ns_NiKeyframeManager_IsEqual
 
-// @f4 0x141c3b4e0
+// @f4 0x141c3b4e0  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:29
 namespace ns_NiKeyframeManager_ctor {
 uint64_t NiTimeController_ctor();
 uint64_t NiMalloc_uint64(uint32_t);
@@ -110,7 +110,7 @@ uint64_t NiKeyframeManager_ctor(uint64_t self)
 }
 }   // namespace ns_NiKeyframeManager_ctor
 
-// @f4 0x141c3b550
+// @f4 0x141c3b550  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:33
 namespace ns_NiKeyframeManager_TargetIsRequiredType {
 struct Node;
 
@@ -153,7 +153,7 @@ bool NiKeyframeManager_TargetIsRequiredType(const NiKeyframeManager* object)
 }
 }   // namespace ns_NiKeyframeManager_TargetIsRequiredType
 
-// @f4 0x141c3b640
+// @f4 0x141c3b640  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:57
 namespace ns_NiKeyframeManager_Add_NiSequence {
 extern "C" void NiTStringTemplateMap_SetAt_NiPointer(void* container, void* value, void** ref);
 
@@ -185,7 +185,7 @@ bool NiKeyframeManager::Add(NiSequence* pkSequence)
 }
 }   // namespace ns_NiKeyframeManager_Add_NiSequence
 
-// @f4 0x141c3b670
+// @f4 0x141c3b670  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:67
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiKeyframeManager_CreateObject();
 
@@ -195,7 +195,7 @@ void CreateNS_NiKeyframeManager_Create(void)
     return;
 }
 
-// @f4 0x141c3b6c0
+// @f4 0x141c3b6c0  gamebryo/corelibs/nimain/nitmapbase.inl:21
 namespace ns_NiTMapBase_ctor_NiPointer {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_NiPointer;
@@ -227,7 +227,7 @@ MapStub *MapStub::NiTMapBase_ctor_NiPointer(unsigned int uiHashSize)
 }
 }   // namespace ns_NiTMapBase_ctor_NiPointer
 
-// @f4 0x141c3b710
+// @f4 0x141c3b710  gamebryo/corelibs/nimain/nitpointermap.h:29
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_ctor {
 class NiSequence;
 template <class T> class NiPointer;
@@ -270,7 +270,7 @@ NiTPointerMap<const char*, NiPointer<NiSequence>>::NiTPointerMap(unsigned int ha
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_ctor
 
-// @f4 0x141c3b770
+// @f4 0x141c3b770  gamebryo/corelibs/nimain/nitstringmap.inl:27
 namespace ns_NiTStringPointerMap_NiPointer_NiSequence_ctor {
 void* NiMalloc_uint64(uint32_t size);
 
@@ -331,7 +331,7 @@ NiTStringPointerMap<NiPointer<NiSequence > >::NiTStringPointerMap(uint32_t hashS
 }
 }   // namespace ns_NiTStringPointerMap_NiPointer_NiSequence_ctor
 
-// @f4 0x141c3b7e0
+// @f4 0x141c3b7e0  gamebryo/corelibs/nimain/nitstringmap.inl:34
 namespace ns_NiTStringTemplateMap_ctor_NiPointer {
 // src: RTTI (vtable symbols), Gamebryo SDK layout.
 void* NiMalloc_uint64(uint32_t bytes) throw();
@@ -391,7 +391,7 @@ NiTStringTemplateMap<Base, Value>::NiTStringTemplateMap(uint32_t hashSize, bool 
 template NiTStringTemplateMap<NiTPointerMap<const char*, NiPointer<NiSequence> >, NiPointer<NiSequence> >::NiTStringTemplateMap(uint32_t, bool) throw();
 }   // namespace ns_NiTStringTemplateMap_ctor_NiPointer
 
-// @f4 0x141c3b870
+// @f4 0x141c3b870  gamebryo/corelibs/nimain/nitmapbase.inl:34
 namespace ns_NiTMapBase_dtor_NiPointer {
 uint64_t NiTMapBase_RemoveAll_NiPointer();
 uint64_t NiFree_NiMemoryDefines(uint64_t);
@@ -407,7 +407,7 @@ uint64_t NiTMapBase_dtor_NiPointer(uint64_t self)
 }
 }   // namespace ns_NiTMapBase_dtor_NiPointer
 
-// @f4 0x141c3b8a0
+// @f4 0x141c3b8a0  gamebryo/corelibs/nimain/nitpointermap.inl:18
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_dtor {
 // NiTPointerMap<const char*, NiPointer<NiSequence>> (Gamebryo hash map; hash table at +0x10).  src: RTTI
 struct NiTPointerMap_char_NiPointer_NiSequence {
@@ -435,7 +435,7 @@ void DestroyNiTPointerMap_char_NiPointer_NiSequence(NiTPointerMap_char_NiPointer
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_dtor
 
-// @f4 0x141c3b8f0
+// @f4 0x141c3b8f0  gamebryo/corelibs/nimain/nitstringmap.inl:40
 namespace ns_NiTStringTemplateMap_dtor_NiPointer {
 // Reference: saved FNV nitstringmap.inl copied-key destructor. Target template identities and all three vtable transitions independently resolved.
 extern void NiFree(void*);
@@ -481,7 +481,7 @@ void NiKeyframeManager::NiKeyframeManager_dtor()
 }
 }   // namespace ns_NiKeyframeManager_dtor
 
-// @f4 0x141c3b9b0
+// @f4 0x141c3b9b0  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* arPtr) {
@@ -500,7 +500,7 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** des
 }
 }   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager
 
-// @f4 0x141c3b9f0
+// @f4 0x141c3b9f0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -660,13 +660,13 @@ void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 }
 }   // namespace ns_NiKeyframeManager_scalar_deleting_dtor
 
-// @f4 0x141c3bc80
+// @f4 0x141c3bc80  gamebryo/corelibs/nimain/nitmapbase.inl:197
 // Does nothing (an empty override or callback).
 void NiTMapBase_ClearValue_NiPointer()
 {
 }
 
-// @f4 0x141c3bc90
+// @f4 0x141c3bc90  gamebryo/corelibs/nimain/nitstringmap.inl:106
 namespace ns_NiTStringTemplateMap_ClearValue_NiPointer {
 struct NiTStringTemplateMap_ClearValue_NiTMap_Target
 {
@@ -698,7 +698,7 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_C
 }
 }   // namespace ns_NiTStringTemplateMap_ClearValue_NiPointer
 
-// @f4 0x141c3bcb0
+// @f4 0x141c3bcb0  gamebryo/corelibs/nimain/nitpointermap.inl:34
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem {
 
 template <class T>
@@ -754,7 +754,7 @@ void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntr
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem
 
-// @f4 0x141c3bd00
+// @f4 0x141c3bd00  gamebryo/corelibs/nianimation/NiKeyframeManager.h:30
 extern const NiRTTI NiKeyframeManager_ms_RTTI;
 
 
@@ -764,7 +764,7 @@ const NiRTTI* NiKeyframeManager::GetRTTI() const
     return &NiKeyframeManager_ms_RTTI;
 }
 
-// @f4 0x141c3bd10
+// @f4 0x141c3bd10  gamebryo/corelibs/nimain/nitstringmap.inl:71
 namespace ns_NiTStringTemplateMap_HashChar {
 unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned int uiCurrentHash)
 {
@@ -773,18 +773,18 @@ unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned i
 }
 }   // namespace ns_NiTStringTemplateMap_HashChar
 
-// @f4 0x141c3bd20
+// @f4 0x141c3bd20  gamebryo/corelibs/nimain/nitmapbase.inl:181
 bool NiTMapBase_IsKeysEqual_NiPointer(void *, const void *left, const void *right) {
   return left == right;
 }
 
-// @f4 0x141c3bd30
+// @f4 0x141c3bd30  gamebryo/corelibs/nimain/nitstringmap.inl:79
 bool NiTStringTemplateMap_IsKeysEqual_NiPointer(void*, const char* object, const char* object2)
 {
     return _stricmp(object, object2) == 0;
 }
 
-// @f4 0x141c3bd50
+// @f4 0x141c3bd50  gamebryo/corelibs/nimain/nitmapbase.inl:171
 namespace ns_NiTMapBase_KeyToHashIndex_NiPointer {
 unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 key)
 {
@@ -792,7 +792,7 @@ unsigned int NiTMapBase_KeyToHashIndex_NiPointer(char* apThis, unsigned __int64 
 }
 }   // namespace ns_NiTMapBase_KeyToHashIndex_NiPointer
 
-// @f4 0x141c3bd60
+// @f4 0x141c3bd60  gamebryo/corelibs/nimain/nitstringmap.inl:59
 unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor, const char* text)
 {
     unsigned int hash = 0;
@@ -805,7 +805,7 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor
     return hash % divisor[2];
 }
 
-// @f4 0x141c3bd90
+// @f4 0x141c3bd90  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem {
 struct Object;
 
@@ -823,7 +823,7 @@ void NiTPointerMap_char_NiPointer_NiSequence_NewItem(Object* apArg1)
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem
 
-// @f4 0x141c3bda0
+// @f4 0x141c3bda0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiSequence_Release {
 // NiPointer_NiSequence_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -850,7 +850,7 @@ void Object::NiPointer_NiSequence_Release(NiSequence* apObject)
 }
 }   // namespace ns_NiPointer_NiSequence_Release
 
-// @f4 0x141c3bdc0
+// @f4 0x141c3bdc0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_NiPointer {
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
@@ -892,7 +892,7 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
 }
 }   // namespace ns_NiTMapBase_RemoveAll_NiPointer
 
-// @f4 0x141c3bf80
+// @f4 0x141c3bf80  gamebryo/corelibs/nianimation/NiSequence.inl:42
 // src: PC_PDB_2019 0x141c3bf80 (NiSequence::SetName, NiKeyframeManager.cpp)
 
 void* NiMalloc(size_t stSizeInBytes);
@@ -911,7 +911,7 @@ void NiSequence::SetName(const char* apcName)
     }
 }
 
-// @f4 0x141c3bff0
+// @f4 0x141c3bff0  gamebryo/corelibs/nimain/nitmapbase.inl:189
 namespace ns_NiTMapBase_SetValue_NiPointer {
 class NiRefObject
 {
@@ -981,7 +981,7 @@ void NiTMapBase<NiTPointerAllocator<unsigned __int64>, const char*, NiPointer<Ni
 }
 }   // namespace ns_NiTMapBase_SetValue_NiPointer
 
-// @f4 0x141c3c110
+// @f4 0x141c3c110  gamebryo/corelibs/nianimation/NiKeyframeManager.h:42
 namespace ns_NiKeyframeManager_Update {
 class NiKeyframeManager;
 
@@ -990,7 +990,7 @@ void NiKeyframeManager_Update(NiKeyframeManager*)
 }
 }   // namespace ns_NiKeyframeManager_Update
 
-// @f4 0x142af1810
+// @f4 0x142af1810  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:23
 namespace ns_init_NiKeyframeManager_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

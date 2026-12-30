@@ -10,7 +10,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1410f7450
+// @f4 0x1410f7450  game/ai/combat/CombatBehaviorCloseMovement.cpp:116
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfRange {
 class BSHandleRefObject {
 public:

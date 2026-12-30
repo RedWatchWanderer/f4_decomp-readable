@@ -23,7 +23,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140779c10
+// @f4 0x140779c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -37,7 +37,7 @@ bool PathingLockData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PathingLockData_lambda_3917b636_operator_call
 
-// @f4 0x140779c60
+// @f4 0x140779c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingLockData_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool PathingLockData_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_PathingLockData_lambda_4b841932_operator_call
 
-// @f4 0x140779cb0
+// @f4 0x140779cb0  shared/pathfinding/pathing/PathingLockData.cpp:31
 namespace ns_PathingLockData_ctor {
 
 struct PathingLockData
@@ -84,7 +84,7 @@ PathingLockData* PathingLockData_ctor(PathingLockData* apThis)
 }
 }   // namespace ns_PathingLockData_ctor
 
-// @f4 0x140779cf0
+// @f4 0x140779cf0  shared/pathfinding/pathing/PathingLockData.cpp:38
 namespace ns_PathingLockData_ctor_BSPointerHandle {
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) throw();
 
@@ -150,7 +150,7 @@ PathingLockData::PathingLockData(const uint32_t* ahActor, bool abRespectMinUse) 
 }
 }   // namespace ns_PathingLockData_ctor_BSPointerHandle
 
-// @f4 0x140779db0
+// @f4 0x140779db0  shared/pathfinding/pathing/PathingLockData.cpp:47
 namespace ns_PathingLockData_dtor {
 
 struct PathingLockData
@@ -171,7 +171,7 @@ void PathingLockData_dtor(PathingLockData* apThis)
 }
 }   // namespace ns_PathingLockData_dtor
 
-// @f4 0x140779df0
+// @f4 0x140779df0  shared/pathfinding/pathing/PathingLockData.cpp:62
 namespace ns_PathingLockData_GetType {
 class PathingLockData;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* a, void* b);
@@ -185,7 +185,7 @@ uint32_t PathingLockData_GetType(const PathingLockData* unused)
 }
 }   // namespace ns_PathingLockData_GetType
 
-// @f4 0x140779e20
+// @f4 0x140779e20  shared/pathfinding/pathing/PathingLockData.cpp:53
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char str_PathingLockData[];
@@ -198,7 +198,7 @@ uint32_t PathingLockData_GetClassType()
     return value2;
 }
 
-// @f4 0x140779e50
+// @f4 0x140779e50  shared/pathfinding/pathing/PathingLockData.cpp:69
 namespace ns_PathingLockData_Copy {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -240,7 +240,7 @@ void* PathingLockData_Copy(const PathingLockData* src)
 }
 }   // namespace ns_PathingLockData_Copy
 
-// @f4 0x140779ef0
+// @f4 0x140779ef0  shared/pathfinding/pathing/PathingLockData.cpp:81
 namespace ns_PathingLockData_CanTraverse {
 // Reasoned: calls the fourth virtual with a zero value.
 class PathingLockData
@@ -260,7 +260,7 @@ void PathingLockData::PathingLockData_CanTraverse(void* aspDoor)
 }
 }   // namespace ns_PathingLockData_CanTraverse
 
-// @f4 0x140779f20
+// @f4 0x140779f20  shared/pathfinding/pathing/PathingLockData.cpp:91
 namespace ns_PathingLockData_CanTraverse_float {
 // Reasoned: virtual 0x10 with an output flag that starts false.
 class PathingLockData
@@ -280,7 +280,7 @@ void* PathingLockData::PathingLockData_CanTraverse_float(void* aspDoor, void* ar
 }
 }   // namespace ns_PathingLockData_CanTraverse_float
 
-// @f4 0x14077a200
+// @f4 0x14077a200  shared/pathfinding/pathing/PathingLockData.cpp:170
 namespace ns_PathingLockData_Read {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -364,7 +364,7 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_PathingLockData_Read
 
-// @f4 0x14077a2e0
+// @f4 0x14077a2e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_e0750475_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -378,7 +378,7 @@ bool PathingLockData_lambda_e0750475_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PathingLockData_lambda_e0750475_operator_call
 
-// @f4 0x14077a360
+// @f4 0x14077a360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingLockData_lambda_c8071656_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -392,7 +392,7 @@ bool PathingLockData_lambda_c8071656_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PathingLockData_lambda_c8071656_operator_call
 
-// @f4 0x14077a410
+// @f4 0x14077a410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingLockData_lambda_c93e1ada_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -412,7 +412,7 @@ bool PathingLockData_lambda_c93e1ada_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_PathingLockData_lambda_c93e1ada_operator_call
 
-// @f4 0x14077a460
+// @f4 0x14077a460  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -430,7 +430,7 @@ bool PathingLockData_lambda_c93e1ada_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x14077a4e0
+// @f4 0x14077a4e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingLockData_lambda_b8eaf45b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -443,7 +443,7 @@ bool PathingLockData_lambda_b8eaf45b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingLockData_lambda_b8eaf45b_operator_call
 
-// @f4 0x14077a500
+// @f4 0x14077a500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingLockData_lambda_b8eaf45b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -457,7 +457,7 @@ bool PathingLockData_lambda_b8eaf45b_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingLockData_lambda_b8eaf45b_helper_func_cdecl
 
-// @f4 0x14077a530
+// @f4 0x14077a530  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPathingLockData {
 typedef void (*VisitFn)(void* key, void* val);
 
@@ -488,7 +488,7 @@ void BSTScatterTableBase_KillTable_BSPathingLockData(void* self, VisitFn aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingLockData
 
-// @f4 0x14077a5c0
+// @f4 0x14077a5c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_PathingLockData {
 struct HashEntry
 {
@@ -569,7 +569,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData(HashTable* table, HashEntry* en
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PathingLockData
 
-// @f4 0x14077a730
+// @f4 0x14077a730  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_PathingLockData(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
@@ -589,7 +589,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData
 
-// @f4 0x14077a7e0
+// @f4 0x14077a7e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingLockData {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -658,7 +658,7 @@ AutoRegisterCreator<PathingLockData, BSTSmartPointerPathingFactoryManager<BSPath
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingLockData
 
-// @f4 0x14077a830
+// @f4 0x14077a830  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingLockData {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -709,7 +709,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingLockData, BSPathingLockData >, BSTS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingLockData
 
-// @f4 0x14077aa70
+// @f4 0x14077aa70  bscore/BSTScatterTable.h:1024
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData(char* entry, void** value);
 
 // Destroys every occupied entry and resets the hash map to empty.
@@ -976,7 +976,7 @@ PathingLockData* PathingLockData::PathingLockData_scalar_deleting_dtor(uint32_t 
 }
 }   // namespace ns_PathingLockData_scalar_deleting_dtor
 
-// @f4 0x14077ae30
+// @f4 0x14077ae30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create {
 struct MemoryManager;
 struct ActorLockData;
@@ -1029,7 +1029,7 @@ PathingLockData* BSTDerivedCreator_PathingLockData_BSPathingLockData_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create
 
-// @f4 0x14077aec0
+// @f4 0x14077aec0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -1045,13 +1045,13 @@ void BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy(void*, BSPathin
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Destroy
 #pragma pop_macro("BSPathingLockData_DESTRUCTOR_DECLARED")
 
-// @f4 0x14077aee0
+// @f4 0x14077aee0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingLockData(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x14077aef0
+// @f4 0x14077aef0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLockData {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1089,7 +1089,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(ScatterTable
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingLockData
 
-// @f4 0x14077afa0
+// @f4 0x14077afa0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLockData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData()
@@ -1097,7 +1097,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingLockData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingLockData
 
-// @f4 0x14077afb0
+// @f4 0x14077afb0  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x14077afb0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingLockData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1183,7 +1183,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     return BSTSingletonImplicit_instance_BSPathingLockData;
 }
 
-// @f4 0x14077b0e0
+// @f4 0x14077b0e0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingLockData {
 struct Arg;
 
@@ -1209,7 +1209,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSPathingLockData(Arg* arName, Ar
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingLockData
 
-// @f4 0x14077b100
+// @f4 0x14077b100  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPathingLockData {
 struct Entry
 {
@@ -1269,7 +1269,7 @@ void Table::BSTScatterTableBase_Rehash_BSPathingLockData()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingLockData
 
-// @f4 0x14077b1c0
+// @f4 0x14077b1c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_PathingLockData_2 {
 
 struct ScatterTable
@@ -1320,7 +1320,7 @@ bool BSTScatterTableKernel_SetAt_PathingLockData_2(ScatterTable* table, ScatterE
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PathingLockData_2
 
-// @f4 0x14077b310
+// @f4 0x14077b310  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2 {
 struct BSTScatterTableEntry;
 struct IBSTCreatorBase;
@@ -1367,7 +1367,7 @@ bool BSTScatterTableBase::SetAtImpl(uint32_t* aKey, IBSTCreatorBase* const* aVal
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2
 
-// @f4 0x142a65860
+// @f4 0x142a65860  bscore/bscoremath.h:47
 extern float DEG_1_PathingLockData;
 extern float DEG_15_PathingLockData;
 
@@ -1377,7 +1377,7 @@ void init_DEG_15_PathingLockData()
     DEG_15_PathingLockData = DEG_1_PathingLockData * 15.0f;
 }
 
-// @f4 0x142a65880
+// @f4 0x142a65880  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathingLockData {
 extern float DEG_TO_RAD_PathingLockData;
 extern float DEG_1_PathingLockData;
@@ -1388,7 +1388,7 @@ void init_DEG_1_PathingLockData()
 }
 }   // namespace ns_init_DEG_1_PathingLockData
 
-// @f4 0x142a658a0
+// @f4 0x142a658a0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingLockData {
 extern unsigned char EmptyIdentifierSC_PathingLockData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -1399,7 +1399,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingLockData()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingLockData
 
-// @f4 0x142a658b0
+// @f4 0x142a658b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingLockData {
 extern float fHk2BSScaleSC_PathingLockData;
 extern float fBS2HkScaleSC_PathingLockData;
@@ -1411,7 +1411,7 @@ void init_bhkConvert_fBS2HkScaleSC_PathingLockData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingLockData
 
-// @f4 0x142a658d0
+// @f4 0x142a658d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathingLockData;
 extern float fMaxAngleToConsiderForwardC_PathingLockData;
 
@@ -1420,7 +1420,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathingLockData()
     fMaxAngleToConsiderForwardC_PathingLockData = DEG_15_PathingLockData;
 }
 
-// @f4 0x142a658f0
+// @f4 0x142a658f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathingLockData {
 extern float DEG_1_PathingLockData;
 extern float fSmallAngleS_PathingLockData;
@@ -1431,7 +1431,7 @@ void init_Movement_Constants_fSmallAngleS_PathingLockData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathingLockData
 
-// @f4 0x142a65910
+// @f4 0x142a65910  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathingLockData {
 extern float DEG_1_PathingLockData;
 extern float fSmallAngleSpeedS_PathingLockData;
@@ -1442,7 +1442,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingLockData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathingLockData
 
-// @f4 0x142a65930
+// @f4 0x142a65930  shared/pathfinding/pathing/PathingLockData.cpp:25
 namespace ns_init_registerPathingLockData {
 struct Object;
 struct Object2;
@@ -1501,7 +1501,7 @@ void init_registerPathingLockData()
 }
 }   // namespace ns_init_registerPathingLockData
 
-// @f4 0x142a65a20
+// @f4 0x142a65a20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PathingLockData {
 extern float fBS2HkScaleSC_PathingLockData;
 extern float vBS2HkScaleSC_PathingLockData;
@@ -1517,7 +1517,7 @@ void init_bhkConvert_vBS2HkScaleSC_PathingLockData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PathingLockData
 
-// @f4 0x142a65a50
+// @f4 0x142a65a50  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_PathingLockData;
 extern float vHk2BSScaleSC_PathingLockData;
 extern float vHk2BSScaleSC_m128_f32_1_PathingLockData;

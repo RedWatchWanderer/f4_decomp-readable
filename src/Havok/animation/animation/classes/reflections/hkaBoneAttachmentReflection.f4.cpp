@@ -5,7 +5,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419b3930
+// @f4 0x1419b3930  Havok/animation/animation/rig/hkaBoneAttachment.h:57
 namespace ns_hkaBoneAttachment_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419b3930 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

@@ -4,7 +4,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c69e00
+// @f4 0x141c69e00  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:54
 extern float real_3f800000;
 
 struct FloatTarget
@@ -25,7 +25,7 @@ void NiPSysAirFieldSpreadCtlr_SetTargetFloatValue(NiPSysAirFieldSpreadCtlr* self
     self->m_pkModifier->value = (fValue < 0.0f) ? 0.0f : ((fValue > real_3f800000) ? real_3f800000 : fValue);
 }
 
-// @f4 0x142af2ec0
+// @f4 0x142af2ec0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldSpreadCtlr;
@@ -41,7 +41,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldSpreadCtlr()
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldSpreadCtlr = result;
 }
 
-// @f4 0x142af2ee0
+// @f4 0x142af2ee0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

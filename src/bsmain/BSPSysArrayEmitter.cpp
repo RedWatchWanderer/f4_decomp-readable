@@ -22,7 +22,7 @@
 #include "types/NiNode.h"
 #include "types/BSPSysArrayEmitter.h"
 
-// @f4 0x141cc1620
+// @f4 0x141cc1620  bsmain/BSPSysArrayEmitter.cpp:44
 namespace ns_PArrayPoint_CreateClone {
 class PArrayPoint;
 
@@ -32,7 +32,7 @@ PArrayPoint* PArrayPoint_CreateClone(PArrayPoint* self)
 }
 }   // namespace ns_PArrayPoint_CreateClone
 
-// @f4 0x141cc1630
+// @f4 0x141cc1630  bsmain/BSPSysArrayEmitter.cpp:54
 void NiExtraData_CopyMembers();
 
 void PArrayPoint_CopyMembers(void)
@@ -41,7 +41,7 @@ void PArrayPoint_CopyMembers(void)
     return;
 }
 
-// @f4 0x141cc1640
+// @f4 0x141cc1640  bsmain/BSPSysArrayEmitter.cpp:66
 namespace ns_PArrayPoint_CreateObject {
 struct NiObject;
 
@@ -94,7 +94,7 @@ NiObject* PArrayPoint_CreateObject()
 }
 }   // namespace ns_PArrayPoint_CreateObject
 
-// @f4 0x141cc16f0
+// @f4 0x141cc16f0  bsmain/BSPSysArrayEmitter.cpp:145
 namespace ns_BSPSysArrayEmitter_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -191,7 +191,7 @@ NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSPSysArrayEmitter_CreateClone
 
-// @f4 0x141cc17b0
+// @f4 0x141cc17b0  bsmain/BSPSysArrayEmitter.cpp:157
 namespace ns_BSPSysArrayEmitter_CopyMembers {
 
 
@@ -226,7 +226,7 @@ void BSPSysArrayEmitter::CopyMembers(BSPSysArrayEmitter* apDest, NiCloningProces
 }
 }   // namespace ns_BSPSysArrayEmitter_CopyMembers
 
-// @f4 0x141cc1830
+// @f4 0x141cc1830  bsmain/BSPSysArrayEmitter.cpp:240
 void NiPSysVolumeEmitter_LoadBinary();
 
 void BSPSysArrayEmitter_LoadBinary(void)
@@ -235,7 +235,7 @@ void BSPSysArrayEmitter_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cc1840
+// @f4 0x141cc1840  bsmain/BSPSysArrayEmitter.cpp:252
 void NiPSysVolumeEmitter_LinkObject();
 
 void BSPSysArrayEmitter_LinkObject(void)
@@ -244,7 +244,7 @@ void BSPSysArrayEmitter_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc1850
+// @f4 0x141cc1850  bsmain/BSPSysArrayEmitter.cpp:276
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void BSPSysArrayEmitter_RegisterStreamables(void)
@@ -253,7 +253,7 @@ void BSPSysArrayEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cc1860
+// @f4 0x141cc1860  bsmain/BSPSysArrayEmitter.cpp:285
 void NiPSysVolumeEmitter_SaveBinary();
 
 void BSPSysArrayEmitter_SaveBinary(void)
@@ -262,7 +262,7 @@ void BSPSysArrayEmitter_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cc1870
+// @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
 void NiPSysVolumeEmitter_IsEqual();
 
 void BSPSysArrayEmitter_IsEqual(void)
@@ -271,7 +271,7 @@ void BSPSysArrayEmitter_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc1880
+// @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230
 namespace ns_BSPSysArrayEmitter_CreateObject {
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -320,7 +320,7 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 }
 }   // namespace ns_BSPSysArrayEmitter_CreateObject
 
-// @f4 0x141cc1a40
+// @f4 0x141cc1a40  bsmain/BSPSysArrayEmitter.cpp:595
 namespace ns_BSPSysArrayEmitter_SetEmitterObj {
 class NiAVObject;
 struct BSPSysArrayEmitter
@@ -337,7 +337,7 @@ void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* ap
 }
 }   // namespace ns_BSPSysArrayEmitter_SetEmitterObj
 
-// @f4 0x141cc1c20
+// @f4 0x141cc1c20  bsmain/BSPSysArrayEmitter.cpp:356
 namespace ns_BSPSysArrayEmitter_SetupArray {
 
 struct NiRefObject
@@ -438,7 +438,7 @@ void BSPSysArrayEmitter::SetupArray()
 }
 }   // namespace ns_BSPSysArrayEmitter_SetupArray
 
-// @f4 0x141cc1d40
+// @f4 0x141cc1d40  bsmain/BSPSysArrayEmitter.cpp:389
 namespace ns_BSPSysArrayEmitter_Add {
 template <class T>
 class NiPointer {
@@ -551,7 +551,7 @@ NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
 }
 }   // namespace ns_BSPSysArrayEmitter_Add
 
-// @f4 0x141cc1e40
+// @f4 0x141cc1e40  bsmain/BSPSysArrayEmitter.cpp:380
 struct ItemObject
 {
     virtual void unk00() = 0;
@@ -588,7 +588,7 @@ void BSPSysArrayEmitter_ClearAll(ItemArray* array)
     array->unk94 = 0;
 }
 
-// @f4 0x141cc1eb0
+// @f4 0x141cc1eb0  bsmain/BSPSysArrayEmitter.cpp:102
 namespace ns_BSPSysArrayEmitter_ctor {
 struct BSPSysArrayEmitter
 {
@@ -618,7 +618,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter_ctor(BSPSysArrayEmitter* apThis)
 }
 }   // namespace ns_BSPSysArrayEmitter_ctor
 
-// @f4 0x141cc1f10
+// @f4 0x141cc1f10  bsmain/BSPSysArrayEmitter.cpp:114
 void BSPSysArrayEmitter_GetAPoint(void*, void*, void*, void*);
 
 void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -626,7 +626,7 @@ void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, vo
     BSPSysArrayEmitter_GetAPoint(apArg1, apArg3, apArg4, apArg4);
 }
 
-// @f4 0x141cc1f30
+// @f4 0x141cc1f30  bsmain/BSPSysArrayEmitter.cpp:260
 namespace ns_BSPSysArrayEmitter_PostLinkObject {
 class BSPSysArrayEmitter;
 void NiObject_PostLinkObject(void*, void*);
@@ -639,7 +639,7 @@ void BSPSysArrayEmitter_PostLinkObject(BSPSysArrayEmitter* apArg1, void* arStrea
 }
 }   // namespace ns_BSPSysArrayEmitter_PostLinkObject
 
-// @f4 0x141cc1f60
+// @f4 0x141cc1f60  bsmain/BSPSysArrayEmitter.cpp:431
 namespace ns_BSPSysArrayEmitter_SetObjectPointers {
 extern "C" void* BSPSysArrayEmitter_Add(void* self);
 
@@ -666,7 +666,7 @@ extern "C" void BSPSysArrayEmitter_SetObjectPointers(void* self, void* apObject)
 }
 }   // namespace ns_BSPSysArrayEmitter_SetObjectPointers
 
-// @f4 0x141cc1fc0
+// @f4 0x141cc1fc0  bsmain/BSPSysArrayEmitter.cpp:451
 namespace ns_BSPSysArrayEmitter_GetAPoint {
 extern "C" {
 float BSRandom_Float0To1(void);
@@ -715,7 +715,7 @@ void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
 }
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint
 
-// @f4 0x141cc22c0
+// @f4 0x141cc22c0  bsmain/BSPSysArrayEmitter.cpp:233
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysArrayEmitter_CreateObject();
 
@@ -725,7 +725,7 @@ void CreateNS_BSPSysArrayEmitter_Create(void)
     return;
 }
 
-// @f4 0x141cc22d0
+// @f4 0x141cc22d0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiPointer_NiAVObject {
 // NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>> (Gamebryo array of 8-byte NiPointer<NiAVObject> elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiPointer_NiAVObject {
@@ -759,7 +759,7 @@ NiTArray_NiPointer_NiAVObject* ConstructNiTArray_NiPointer_NiAVObject(NiTArray_N
 }
 }   // namespace ns_NiTArray_ctor_NiPointer_NiAVObject
 
-// @f4 0x141cc2320
+// @f4 0x141cc2320  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_NiPointer_NiAVObject_ctor {
 // NiTPrimitiveArray<NiPointer<NiAVObject>>, a NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject>>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -796,7 +796,7 @@ NiTPrimitiveArray_NiPointer_NiAVObject* ConstructNiTPrimitiveArray_NiPointer_NiA
 }
 }   // namespace ns_NiTPrimitiveArray_NiPointer_NiAVObject_ctor
 
-// @f4 0x141cc2380
+// @f4 0x141cc2380  bsmain/BSPSysArrayEmitter.h:50
 namespace ns_PArrayPoint_ctor {
 struct PArrayPoint;
 
@@ -972,7 +972,7 @@ void* PArrayPoint_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PArrayPoint_scalar_deleting_dtor
 
-// @f4 0x141cc25f0
+// @f4 0x141cc25f0  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_Add_NiAVObject {
 struct StringArray
 {
@@ -995,7 +995,7 @@ unsigned int StringArray::NiTArray_Add_NiAVObject(char*& element)
 }
 }   // namespace ns_NiTArray_Add_NiAVObject
 
-// @f4 0x141cc2650
+// @f4 0x141cc2650  gamebryo/corelibs/nimain/NiTArray.inl:400
 namespace ns_NiTArray_Compact_NiPointer_NiAVObject {
 void* NiMalloc(size_t size);
 void NiFree(void* pMemory);
@@ -1066,7 +1066,7 @@ void NiTArray<T, TAlloc>::Compact()
 template void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > >::Compact();
 }   // namespace ns_NiTArray_Compact_NiPointer_NiAVObject
 
-// @f4 0x141cc27d0
+// @f4 0x141cc27d0  bsmain/BSPSysArrayEmitter.h:72
 namespace ns_BSPSysArrayEmitter_GetRTTI {
 extern const NiRTTI BSPSysArrayEmitter_ms_RTTI;
 
@@ -1082,7 +1082,7 @@ const NiRTTI* BSPSysArrayEmitter::GetRTTI() const
 }
 }   // namespace ns_BSPSysArrayEmitter_GetRTTI
 
-// @f4 0x141cc27e0
+// @f4 0x141cc27e0  bsmain/BSPSysArrayEmitter.h:47
 namespace ns_PArrayPoint_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI PArrayPoint_ms_RTTI;
@@ -1099,7 +1099,7 @@ const NiRTTI* PArrayPoint::GetRTTI() const
 }
 }   // namespace ns_PArrayPoint_GetRTTI
 
-// @f4 0x141cc27f0
+// @f4 0x141cc27f0  gamebryo/corelibs/nimain/NiTArray.inl:53
 // Stand-in for the object layout this getter reads: a 16-bit field at offset 0x12.
 struct S {
     uint32_t unk00;
@@ -1118,7 +1118,7 @@ int NiTArray_GetSize_NiAVObject_NiTMallocInterface(S *obj) {
     return obj->unk12;
 }
 
-// @f4 0x141cc2800
+// @f4 0x141cc2800  gamebryo/corelibs/nimain/NiTArray.inl:362
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -1154,7 +1154,7 @@ void NiTArray_RemoveAll_NiTMallocInterface(UnkPointerArray* self) {
     self->growBy = 0;
 }
 
-// @f4 0x141cc2860
+// @f4 0x141cc2860  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_RemoveAt_NiTMallocInterface {
 class NiRefObject
 {
@@ -1254,7 +1254,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiTMallocInterface(uint32_t uiIndex) thr
 }
 }   // namespace ns_NiTArray_RemoveAt_NiTMallocInterface
 
-// @f4 0x141cc2930
+// @f4 0x141cc2930  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiPointer_NiAVObject {
 class NiRefObject
 {
@@ -1336,7 +1336,7 @@ void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > 
 }
 }   // namespace ns_NiTArray_SetAt_NiPointer_NiAVObject
 
-// @f4 0x141cc2a00
+// @f4 0x141cc2a00  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface {
 struct StringArray
 {
@@ -1358,7 +1358,7 @@ unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface(unsig
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTMallocInterface
 
-// @f4 0x142af48f0
+// @f4 0x142af48f0  bsmain/BSPSysArrayEmitter.cpp:34
 namespace ns_init_PArrayPoint_TagS {
 class BSFixedString;
 
@@ -1375,7 +1375,7 @@ void InitializePAPFixedString()
 }
 }   // namespace ns_init_PArrayPoint_TagS
 
-// @f4 0x142af4920
+// @f4 0x142af4920  bsmain/BSPSysArrayEmitter.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysArrayEmitter_ms_RTTI;
@@ -1388,7 +1388,7 @@ void init_BSPSysArrayEmitter_ms_RTTI()
     NiRTTI_ctor(&BSPSysArrayEmitter_ms_RTTI, "BSPSysArrayEmitter", &NiPSysVolumeEmitter_ms_RTTI);
 }
 
-// @f4 0x142af4940
+// @f4 0x142af4940  bsmain/BSPSysArrayEmitter.cpp:25
 namespace ns_init_PArrayPoint_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

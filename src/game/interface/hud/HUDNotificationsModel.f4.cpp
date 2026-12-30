@@ -29,7 +29,7 @@
 #include "types/HUDTutorialTextEvent.h"
 #include "types/HUDNotificationDisplayEvent.h"
 
-// @f4 0x140a65800
+// @f4 0x140a65800  game/interface/hud/HUDNotificationsModel.cpp:499
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -139,7 +139,7 @@ BSEventNotifyControl HUDNotificationsModel::ProcessEvent(const HUDNotificationEv
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent
 
-// @f4 0x140a66380
+// @f4 0x140a66380  game/interface/hud/HUDNotificationsModel.cpp:333
 namespace ns_HUDNotificationsModel_UpdateLocationVignette {
 // src: PC_PDB_2019 0x140a66380
 
@@ -305,7 +305,7 @@ void HUDNotificationsModel::UpdateLocationVignette()
 }
 }   // namespace ns_HUDNotificationsModel_UpdateLocationVignette
 
-// @f4 0x140a66d70
+// @f4 0x140a66d70  game/interface/hud/HUDNotificationsModel.cpp:659
 namespace ns_HUDNotificationsModel_ClearSyncedXPUpdate {
 template <class T>
 struct BSTOptional {
@@ -380,7 +380,7 @@ void HUDNotificationsModel::ClearSyncedXPUpdate()
 }
 }   // namespace ns_HUDNotificationsModel_ClearSyncedXPUpdate
 
-// @f4 0x140a67da0
+// @f4 0x140a67da0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NotificationInfo {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -502,7 +502,7 @@ public:
 template uint32_t Unknown_Array<nsHUDTypes::NotificationInfo>::BSTArray_Add_NotificationInfo<HUDNotificationEvent>(HUDNotificationEvent aP0);
 }   // namespace ns_BSTArray_Add_NotificationInfo
 
-// @f4 0x140a67e80
+// @f4 0x140a67e80  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_ObjectiveData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -608,7 +608,7 @@ template uint32_t Unknown_Array<nsHUDTypes::ObjectiveData>::BSTArray_Add_Objecti
 
 }   // namespace ns_BSTArray_Add_ObjectiveData
 
-// @f4 0x140a68450
+// @f4 0x140a68450  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_NotificationInfo {
 class BSFixedString {
 public:
@@ -660,7 +660,7 @@ void ParamArray::BSTArray_ConstructItems_nsHUDTypes(uint32_t aiStartIndex, uint3
 }
 }   // namespace ns_BSTArray_ConstructItems_NotificationInfo
 
-// @f4 0x140a6b6f0
+// @f4 0x140a6b6f0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -730,7 +730,7 @@ BSTGlobalEvent::EventSource<HUDNotificationEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor
 
-// @f4 0x140a6b7a0
+// @f4 0x140a6b7a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -801,7 +801,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective
 
-// @f4 0x140a6b850
+// @f4 0x140a6b850  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -872,7 +872,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >:
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent
 
-// @f4 0x140a6b900
+// @f4 0x140a6b900  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -943,7 +943,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent
 
-// @f4 0x140a6b9b0
+// @f4 0x140a6b9b0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1014,7 +1014,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >::EventS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent
 
-// @f4 0x140a6ba60
+// @f4 0x140a6ba60  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1085,7 +1085,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >::Even
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent
 
-// @f4 0x140a6bb10
+// @f4 0x140a6bb10  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1155,7 +1155,7 @@ BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor
 
-// @f4 0x140a6bbc0
+// @f4 0x140a6bbc0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDExperienceUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1225,7 +1225,7 @@ BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExperienceUpdateEvent_ctor
 
-// @f4 0x140a6bc70
+// @f4 0x140a6bc70  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1295,7 +1295,7 @@ BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>::EventSource(void* mana
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor
 
-// @f4 0x140a6bd20
+// @f4 0x140a6bd20  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1365,7 +1365,7 @@ BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ctor
 
-// @f4 0x140a6bdd0
+// @f4 0x140a6bdd0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1435,7 +1435,7 @@ BSTGlobalEvent::EventSource<HUDTutorialTextEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor
 
-// @f4 0x140a6be80
+// @f4 0x140a6be80  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1504,7 +1504,7 @@ BSTGlobalEvent::EventSource<ShowingExperienceEvent>::EventSource(void* manager) 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_ctor
 
-// @f4 0x140a6d510
+// @f4 0x140a6d510  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_dtor {
 
 void BSFixedStringCS_dtor(void* a_string);
@@ -1571,7 +1571,7 @@ BSTValueEventSource<HUDNotificationDisplayEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_dtor
 
-// @f4 0x140a6d580
+// @f4 0x140a6d580  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2199,7 +2199,7 @@ void* BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEven
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor
 
-// @f4 0x140a6f7e0
+// @f4 0x140a6f7e0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -2300,7 +2300,7 @@ void Meter::BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent
 
-// @f4 0x140a70360
+// @f4 0x140a70360  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2427,7 +2427,7 @@ void BSTValueEventSource<HUDNotificationDisplayEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ClearValue
 
-// @f4 0x140a70630
+// @f4 0x140a70630  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ClearValueIfHasValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2561,7 +2561,7 @@ void BSTValueEventSource<HUDNotificationDisplayEvent>::ClearValueIfHasValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ClearValueIfHasValue
 
-// @f4 0x140a728f0
+// @f4 0x140a728f0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -2635,7 +2635,7 @@ BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_ExperienceMet
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_ProcessEvent
 
-// @f4 0x140a729a0
+// @f4 0x140a729a0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2795,7 +2795,7 @@ BSEventNotifyControl BSTValueEventSource<HUDNotificationDisplayEvent>::ProcessEv
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_ProcessEvent
 
-// @f4 0x140a72a90
+// @f4 0x140a72a90  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2957,7 +2957,7 @@ BSEventNotifyControl BSTValueEventSource<HUDObjectiveDisplayEvent>::ProcessEvent
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_ProcessEvent
 
-// @f4 0x140a72b70
+// @f4 0x140a72b70  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3093,7 +3093,7 @@ BSEventNotifyControl BSTValueEventSource<HUDQuestVaultBoySwfName>::ProcessEvent(
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_ProcessEvent
 
-// @f4 0x140a72c40
+// @f4 0x140a72c40  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3229,7 +3229,7 @@ BSEventNotifyControl BSTValueEventSource<HUDTutorialTextEvent>::ProcessEvent(con
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_ProcessEvent
 
-// @f4 0x140a74e90
+// @f4 0x140a74e90  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_SetValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3361,7 +3361,7 @@ void BSTValueEventSource<HUDNotificationDisplayEvent>::SetValue(ValueType& arVal
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_SetValue
 
-// @f4 0x140a74f30
+// @f4 0x140a74f30  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_SetValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3497,7 +3497,7 @@ void BSTValueEventSource<HUDObjectiveDisplayEvent>::SetValue(ValueType& arValue)
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_SetValue
 
-// @f4 0x140a74fd0
+// @f4 0x140a74fd0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_SetValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3610,7 +3610,7 @@ void BSTValueEventSource<HUDQuestVaultBoySwfName>::SetValue(const ValueType& arV
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_SetValue
 
-// @f4 0x140a751d0
+// @f4 0x140a751d0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3727,7 +3727,7 @@ bool BSTValueEventSource<HUDTutorialTextEvent>::SetValueIfDifferent(const ValueT
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_SetValueIfDifferent
 
-// @f4 0x140a75290
+// @f4 0x140a75290  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -3778,98 +3778,98 @@ bool BSTValueEventSource_ShowingExperienceEvent_SetValueIfDifferent(LockedValue*
 }
 }   // namespace ns_BSTValueEventSource_ShowingExperienceEvent_SetValueIfDifferent
 
-// @f4 0x142a7fde0
+// @f4 0x142a7fde0  game/interface/hud/HUDNotificationsModel.cpp:72
 namespace ns_init_bCanPlayAnotherSoundIfAlreadyDisplaying {
 // src: PC_PDB_2019 0x142a7fde0: bCanPlayAnotherSoundIfAlreadyDisplaying. One definition, two functions: its dynamic initializer 0x142a7fde0 and its atexit
 // destructor 0x142bca380.
 SettingT<INISettingCollection> bCanPlayAnotherSoundIfAlreadyDisplaying("bCanPlayAnotherSoundIfAlreadyDisplaying:Interface", false);
 }   // namespace ns_init_bCanPlayAnotherSoundIfAlreadyDisplaying
 
-// @f4 0x142a7ff20
+// @f4 0x142a7ff20  game/interface/hud/HUDNotificationsModel.cpp:73
 namespace ns_init_uDelayBeforePlayingXPSoundMS {
 // src: PC_PDB_2019 0x142a7ff20: uDelayBeforePlayingXPSoundMS. One definition, two functions: its dynamic initializer 0x142a7ff20 and its atexit
 // destructor 0x142bca440.
 SettingT<INISettingCollection> uDelayBeforePlayingXPSoundMS("uDelayBeforePlayingXPSoundMS:Interface", 317u);
 }   // namespace ns_init_uDelayBeforePlayingXPSoundMS
 
-// @f4 0x142a7ff80
+// @f4 0x142a7ff80  game/interface/hud/HUDNotificationsModel.cpp:55
 namespace ns_init_uDelayBetweenLastObjectiveAndQuestCompleteOrFailed {
 // src: PC_PDB_2019 0x142a7ff80: uDelayBetweenLastObjectiveAndQuestCompleteOrFailed. One definition, two functions: its dynamic initializer 0x142a7ff80 and its atexit
 // destructor 0x142bca480.
 SettingT<INISettingCollection> uDelayBetweenLastObjectiveAndQuestCompleteOrFailed("uDelayBetweenLastObjectiveAndQuestCompleteOrFailed:Interface", 1000u);
 }   // namespace ns_init_uDelayBetweenLastObjectiveAndQuestCompleteOrFailed
 
-// @f4 0x142a7ffe0
+// @f4 0x142a7ffe0  game/interface/hud/HUDNotificationsModel.cpp:56
 namespace ns_init_uLocationTextDisplayTime {
 // src: PC_PDB_2019 0x142a7ffe0: uLocationTextDisplayTime. One definition, two functions: its dynamic initializer 0x142a7ffe0 and its atexit
 // destructor 0x142bca4c0.
 SettingT<INISettingCollection> uLocationTextDisplayTime("uLocationTextDisplayTime:Interface", 4000u);
 }   // namespace ns_init_uLocationTextDisplayTime
 
-// @f4 0x142a80040
+// @f4 0x142a80040  game/interface/hud/HUDNotificationsModel.cpp:59
 namespace ns_init_uNotificationPostDisplayCooldown {
 // src: PC_PDB_2019 0x142a80040: uNotificationPostDisplayCooldown. One definition, two functions: its dynamic initializer 0x142a80040 and its atexit
 // destructor 0x142bca500.
 SettingT<INISettingCollection> uNotificationPostDisplayCooldown("uNotificationPostDisplayCooldown:Interface", 2000u);
 }   // namespace ns_init_uNotificationPostDisplayCooldown
 
-// @f4 0x142a800a0
+// @f4 0x142a800a0  game/interface/hud/HUDNotificationsModel.cpp:66
 namespace ns_init_uNotificationSyncedXPStartDelayMS {
 // src: PC_PDB_2019 0x142a800a0: uNotificationSyncedXPStartDelayMS. One definition, two functions: its dynamic initializer 0x142a800a0 and its atexit
 // destructor 0x142bca540.
 SettingT<INISettingCollection> uNotificationSyncedXPStartDelayMS("uNotificationSyncedXPStartDelayMS:Interface", 1000u);
 }   // namespace ns_init_uNotificationSyncedXPStartDelayMS
 
-// @f4 0x142a80100
+// @f4 0x142a80100  game/interface/hud/HUDNotificationsModel.cpp:61
 namespace ns_init_uObjectiveVignetteDisplayTime_Max {
 // src: PC_PDB_2019 0x142a80100: uObjectiveVignetteDisplayTime_Max. One definition, two functions: its dynamic initializer 0x142a80100 and its atexit
 // destructor 0x142bca580.
 SettingT<INISettingCollection> uObjectiveVignetteDisplayTime_Max("uObjectiveVignetteDisplayTime_Max:Interface", 8000u);
 }   // namespace ns_init_uObjectiveVignetteDisplayTime_Max
 
-// @f4 0x142a80160
+// @f4 0x142a80160  game/interface/hud/HUDNotificationsModel.cpp:60
 namespace ns_init_uObjectiveVignetteDisplayTime_Min {
 // src: PC_PDB_2019 0x142a80160: uObjectiveVignetteDisplayTime_Min. One definition, two functions: its dynamic initializer 0x142a80160 and its atexit
 // destructor 0x142bca5c0.
 SettingT<INISettingCollection> uObjectiveVignetteDisplayTime_Min("uObjectiveVignetteDisplayTime_Min:Interface", 4000u);
 }   // namespace ns_init_uObjectiveVignetteDisplayTime_Min
 
-// @f4 0x142a801c0
+// @f4 0x142a801c0  game/interface/hud/HUDNotificationsModel.cpp:57
 namespace ns_init_uQuestVignetteDisplayTime_Max {
 // src: PC_PDB_2019 0x142a801c0: uQuestVignetteDisplayTime_Max. One definition, two functions: its dynamic initializer 0x142a801c0 and its atexit
 // destructor 0x142bca600.
 SettingT<INISettingCollection> uQuestVignetteDisplayTime_Max("uQuestVignetteDisplayTime_Max:Interface", 10000u);
 }   // namespace ns_init_uQuestVignetteDisplayTime_Max
 
-// @f4 0x142a80220
+// @f4 0x142a80220  game/interface/hud/HUDNotificationsModel.cpp:58
 namespace ns_init_uQuestVignetteDisplayTime_Min {
 // src: PC_PDB_2019 0x142a80220: uQuestVignetteDisplayTime_Min. One definition, two functions: its dynamic initializer 0x142a80220 and its atexit
 // destructor 0x142bca640.
 SettingT<INISettingCollection> uQuestVignetteDisplayTime_Min("uQuestVignetteDisplayTime_Min:Interface", 6000u);
 }   // namespace ns_init_uQuestVignetteDisplayTime_Min
 
-// @f4 0x142a80280
+// @f4 0x142a80280  game/interface/hud/HUDNotificationsModel.cpp:70
 namespace ns_init_uXPCooldownTimer {
 // src: PC_PDB_2019 0x142a80280: uXPCooldownTimer. One definition, two functions: its dynamic initializer 0x142a80280 and its atexit
 // destructor 0x142bca680.
 SettingT<INISettingCollection> uXPCooldownTimer("uXPCooldownTimer:Interface", 250u);
 }   // namespace ns_init_uXPCooldownTimer
 
-// @f4 0x142a802e0
+// @f4 0x142a802e0  game/interface/hud/HUDNotificationsModel.cpp:68
 namespace ns_init_uXPLevelUpDelay {
 // src: PC_PDB_2019 0x142a802e0: uXPLevelUpDelay. One definition, two functions: its dynamic initializer 0x142a802e0 and its atexit
 // destructor 0x142bca6c0.
 SettingT<INISettingCollection> uXPLevelUpDelay("uXPLevelUpDelay:Interface", 5250u);
 }   // namespace ns_init_uXPLevelUpDelay
 
-// @f4 0x142a80340
+// @f4 0x142a80340  game/interface/hud/HUDNotificationsModel.cpp:69
 namespace ns_init_uXPNormalDelay {
 // src: PC_PDB_2019 0x142a80340: uXPNormalDelay. One definition, two functions: its dynamic initializer 0x142a80340 and its atexit
 // destructor 0x142bca700.
 SettingT<INISettingCollection> uXPNormalDelay("uXPNormalDelay:Interface", 1000u);
 }   // namespace ns_init_uXPNormalDelay
 
-// @f4 0x142a803a0
+// @f4 0x142a803a0  game/interface/hud/HUDNotificationsModel.cpp:71
 namespace ns_init_uXPSoundCooldownTimer {
 // src: PC_PDB_2019 0x142a803a0: uXPSoundCooldownTimer. One definition, two functions: its dynamic initializer 0x142a803a0 and its atexit
 // destructor 0x142bca740.

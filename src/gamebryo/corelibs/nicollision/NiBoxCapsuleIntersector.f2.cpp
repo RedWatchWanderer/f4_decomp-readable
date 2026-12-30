@@ -6,7 +6,7 @@
 #include "types/NiCapsuleBV.h"
 #include "types/NiStream.h"
 
-// @f4 0x141bfe0c0
+// @f4 0x141bfe0c0  gamebryo/corelibs/nicollision/NiBoxCapsuleIntersector.cpp:53
 namespace ns_NiBoxCapsuleIntersector_ComputeContactInformation {
 // src: PC_PDB_2019 0x141bfe0c0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

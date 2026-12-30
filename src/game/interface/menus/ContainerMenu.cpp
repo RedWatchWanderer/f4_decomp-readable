@@ -32,7 +32,7 @@
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412635a0
+// @f4 0x1412635a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -45,7 +45,7 @@ bool ContainerMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_3917b636_operator_call
 
-// @f4 0x1412635f0
+// @f4 0x1412635f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool ContainerMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_ContainerMenu_lambda_4b841932_operator_call
 
-// @f4 0x141263640
+// @f4 0x141263640  game/interface/menus/ContainerMenu.cpp:98
 namespace ns_OpenContainerMenuEventData_ctor {
 struct PluginFileList;
 struct ExtraDataList;
@@ -122,7 +122,7 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
 }
 }   // namespace ns_OpenContainerMenuEventData_ctor
 
-// @f4 0x1412636e0
+// @f4 0x1412636e0  game/interface/menus/ContainerMenu.cpp:77
 void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
@@ -140,7 +140,7 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
     return self;
 }
 
-// @f4 0x141263730
+// @f4 0x141263730  game/interface/menus/ContainerMenu.cpp:85
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
 {
@@ -149,7 +149,7 @@ char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
     return (r2 + 0x18);
 }
 
-// @f4 0x141263850
+// @f4 0x141263850  game/interface/menus/ContainerMenu.cpp:357
 namespace ns_ContainerMenu_dtor {
 struct Counter
 {
@@ -204,7 +204,7 @@ void ContainerMenu::ContainerMenu_dtor()
 }
 }   // namespace ns_ContainerMenu_dtor
 
-// @f4 0x141265a80
+// @f4 0x141265a80  game/interface/menus/ContainerMenu.cpp:639
 namespace ns_ContainerMenu_AddTempDroppedItems {
 struct NiRefObject
 {
@@ -278,7 +278,7 @@ void ContainerMenu::ContainerMenu_AddTempDroppedItems()
 }
 }   // namespace ns_ContainerMenu_AddTempDroppedItems
 
-// @f4 0x141265b00
+// @f4 0x141265b00  game/interface/menus/ContainerMenu.cpp:668
 namespace ns_ContainerMenu_AddTempFusionCore {
 struct ContainerMenu;
 struct Object2;
@@ -362,7 +362,7 @@ void ContainerMenu::AddTempFusionCore()
 }
 }   // namespace ns_ContainerMenu_AddTempFusionCore
 
-// @f4 0x141265c00
+// @f4 0x141265c00  game/interface/menus/ContainerMenu.cpp:690
 namespace ns_ContainerMenu_RemoveTempItems {
 
 class TESObjectREFR
@@ -410,7 +410,7 @@ void ContainerMenu::ContainerMenu_RemoveTempItems()
 }
 }   // namespace ns_ContainerMenu_RemoveTempItems
 
-// @f4 0x141265e70
+// @f4 0x141265e70  game/interface/menus/ContainerMenu.cpp:1429
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 extern void* pPlayer_2;
 void* TESObjectREFR_GetHandle(void* source, void* scratch);
@@ -486,7 +486,7 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
     return false;
 }
 
-// @f4 0x141266820
+// @f4 0x141266820  game/interface/menus/ContainerMenu.cpp:1283
 namespace ns_ContainerMenu_IsPlantedExplosiveWeapon {
 struct Stack
 {
@@ -551,7 +551,7 @@ bool ContainerMenu::ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* arI
 }
 }   // namespace ns_ContainerMenu_IsPlantedExplosiveWeapon
 
-// @f4 0x141266d50
+// @f4 0x141266d50  game/ai/AIProcess.h:1380
 namespace ns_ContainerMenu_lambda_198a3b3f_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -562,7 +562,7 @@ int32_t ContainerMenu_lambda_198a3b3f_operator_call(void** owner)
 }
 }   // namespace ns_ContainerMenu_lambda_198a3b3f_operator_call
 
-// @f4 0x141266d80
+// @f4 0x141266d80  game/ai/AIProcess.h:1395
 namespace ns_ContainerMenu_lambda_70d75085_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -573,7 +573,7 @@ int32_t ContainerMenu_lambda_70d75085_operator_call(void** owner)
 }
 }   // namespace ns_ContainerMenu_lambda_70d75085_operator_call
 
-// @f4 0x141266da0
+// @f4 0x141266da0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -594,7 +594,7 @@ int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x141266dd0
+// @f4 0x141266dd0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -615,7 +615,7 @@ int ContainerMenu_lambda_5d929b74_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x141266e20
+// @f4 0x141266e20  game/interface/menus/ContainerMenu.cpp:644
 namespace ns_ContainerMenu_lambda_6085cf3e_operator_call {
 struct Arg1;
 struct Localm18;
@@ -682,7 +682,7 @@ unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, Arg1* a
 }
 }   // namespace ns_ContainerMenu_lambda_6085cf3e_operator_call
 
-// @f4 0x141266ec0
+// @f4 0x141266ec0  game/interface/menus/ContainerMenu.cpp:770
 namespace ns_ContainerMenu_lambda_7c9e9ead_operator_call {
 namespace BSContainer
 {
@@ -779,7 +779,7 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_7c9e9ead_oper
 }
 }   // namespace ns_ContainerMenu_lambda_7c9e9ead_operator_call
 
-// @f4 0x141267110
+// @f4 0x141267110  game/interface/menus/ContainerMenu.cpp:778
 namespace ns_ContainerMenu_lambda_3954a104_operator_call {
 void InventoryUserUIInterfaceEntry_AddStackID(void* target);
 
@@ -790,7 +790,7 @@ int32_t ContainerMenu_lambda_3954a104_operator_call(void** owner)
 }
 }   // namespace ns_ContainerMenu_lambda_3954a104_operator_call
 
-// @f4 0x141267140
+// @f4 0x141267140  game/interface/menus/ContainerMenu.cpp:826
 namespace ns_ContainerMenu_lambda_418c70d6_operator_call {
 namespace BSContainer
 {
@@ -887,7 +887,7 @@ BSContainer::ForEachResult MergeEntryFunctor::ContainerMenu_lambda_418c70d6_oper
 }
 }   // namespace ns_ContainerMenu_lambda_418c70d6_operator_call
 
-// @f4 0x141267230
+// @f4 0x141267230  game/interface/menus/ContainerMenu.cpp:847
 namespace ns_ContainerMenu_lambda_93da2d36_operator_call {
 namespace BSContainer
 {
@@ -1049,7 +1049,7 @@ BSContainer::ForEachResult ContainerMenu_lambda_93da2d36_operator_call::operator
 }
 }   // namespace ns_ContainerMenu_lambda_93da2d36_operator_call
 
-// @f4 0x141267360
+// @f4 0x141267360  game/interface/menus/ContainerMenu.cpp:834
 namespace ns_ContainerMenu_lambda_688e2d4c_operator_call {
 void InventoryUserUIInterfaceEntry_AddStackID(void* target);
 
@@ -1060,7 +1060,7 @@ int32_t ContainerMenu_lambda_688e2d4c_operator_call(void** owner)
 }
 }   // namespace ns_ContainerMenu_lambda_688e2d4c_operator_call
 
-// @f4 0x1412673a0
+// @f4 0x1412673a0  game/interface/menus/ContainerMenu.cpp:907
 namespace ns_ContainerMenu_lambda_d94bfea7_operator_call {
 struct Visitor
 {
@@ -1129,7 +1129,7 @@ bool ContainerMenu_lambda_d94bfea7_operator_call(Context* context, Visitor* apFi
 }
 }   // namespace ns_ContainerMenu_lambda_d94bfea7_operator_call
 
-// @f4 0x141267460
+// @f4 0x141267460  game/interface/menus/ContainerMenu.cpp:972
 namespace ns_ContainerMenu_lambda_ddaa98aa_operator_call {
 // src: PC_PDB_2019 0x141267460
 
@@ -1246,7 +1246,7 @@ BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(c
 }
 }   // namespace ns_ContainerMenu_lambda_ddaa98aa_operator_call
 
-// @f4 0x1412677d0
+// @f4 0x1412677d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_3f6df571_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1259,7 +1259,7 @@ bool ContainerMenu_lambda_3f6df571_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_3f6df571_operator_call
 
-// @f4 0x141267850
+// @f4 0x141267850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1272,7 +1272,7 @@ bool ContainerMenu_lambda_5ae1f4fb_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_5ae1f4fb_operator_call
 
-// @f4 0x1412678d0
+// @f4 0x1412678d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_11950f8e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1285,7 +1285,7 @@ bool ContainerMenu_lambda_11950f8e_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_11950f8e_operator_call
 
-// @f4 0x141267950
+// @f4 0x141267950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_36d161e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1298,7 +1298,7 @@ bool ContainerMenu_lambda_36d161e3_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_36d161e3_operator_call
 
-// @f4 0x1412679d0
+// @f4 0x1412679d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1311,7 +1311,7 @@ bool ContainerMenu_lambda_fd9c4bb2_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_ContainerMenu_lambda_fd9c4bb2_operator_call
 
-// @f4 0x141267a60
+// @f4 0x141267a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_23212c89_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1324,7 +1324,7 @@ bool ContainerMenu_lambda_23212c89_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_23212c89_operator_call
 
-// @f4 0x141267a80
+// @f4 0x141267a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_23212c89_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1339,7 +1339,7 @@ bool ContainerMenu_lambda_23212c89_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_23212c89_helper_func_cdecl
 
-// @f4 0x141267ad0
+// @f4 0x141267ad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_c662124b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1359,7 +1359,7 @@ bool ContainerMenu_lambda_c662124b_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_ContainerMenu_lambda_c662124b_operator_call
 
-// @f4 0x141267b20
+// @f4 0x141267b20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_c662124b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1379,7 +1379,7 @@ bool ContainerMenu_lambda_c662124b_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_ContainerMenu_lambda_c662124b_helper_func_cdecl
 
-// @f4 0x141267b80
+// @f4 0x141267b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_d4573e15_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1406,7 +1406,7 @@ bool ContainerMenu_lambda_d4573e15_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_d4573e15_operator_call
 
-// @f4 0x141267bd0
+// @f4 0x141267bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_d4573e15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1426,7 +1426,7 @@ bool ContainerMenu_lambda_d4573e15_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_ContainerMenu_lambda_d4573e15_helper_func_cdecl
 
-// @f4 0x141267c30
+// @f4 0x141267c30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_b8cbc0de_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1439,7 +1439,7 @@ bool ContainerMenu_lambda_b8cbc0de_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_b8cbc0de_operator_call
 
-// @f4 0x141267c50
+// @f4 0x141267c50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_b8cbc0de_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1454,7 +1454,7 @@ bool ContainerMenu_lambda_b8cbc0de_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_b8cbc0de_helper_func_cdecl
 
-// @f4 0x141267c80
+// @f4 0x141267c80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_6fd10f71_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1467,7 +1467,7 @@ bool ContainerMenu_lambda_6fd10f71_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_6fd10f71_operator_call
 
-// @f4 0x141267ca0
+// @f4 0x141267ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ContainerMenu_lambda_6fd10f71_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1482,7 +1482,7 @@ bool ContainerMenu_lambda_6fd10f71_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ContainerMenu_lambda_6fd10f71_helper_func_cdecl
 
-// @f4 0x141267d10
+// @f4 0x141267d10  game/ai/AIProcess.h:1441
 namespace ns_ContainerMenu_lambda_bb6dd900_operator_call {
 // src: modding community (LocalTESForm, formType at 0x1A)
 struct LocalTESForm
@@ -1513,7 +1513,7 @@ uint32_t ContainerMenu_lambda_bb6dd900_operator_call(const FormTypeFilter* filte
 }
 }   // namespace ns_ContainerMenu_lambda_bb6dd900_operator_call
 
-// @f4 0x141267d50
+// @f4 0x141267d50  game/ai/AIProcess.h:1453
 namespace ns_ContainerMenu_lambda_47e3945e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1525,7 +1525,7 @@ int ContainerMenu_lambda_47e3945e_operator_call(void* apArg1)
 }
 }   // namespace ns_ContainerMenu_lambda_47e3945e_operator_call
 
-// @f4 0x141267d90
+// @f4 0x141267d90  game/interface/InventoryUserUIInterface.h:105
 namespace ns_ContainerMenu_lambda_e684aac8_operator_call {
 // A small array of 16-bit indices that keeps up to four of them inline.  src: reasoned name
 struct SmallIndexArray {
@@ -1574,7 +1574,7 @@ int IndexedItemVisitor::operator()(void* item)
 }
 }   // namespace ns_ContainerMenu_lambda_e684aac8_operator_call
 
-// @f4 0x141267ea0
+// @f4 0x141267ea0  game/ai/AIProcess.h:1441
 namespace ns_ContainerMenu_lambda_eefc8ee0_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1598,7 +1598,7 @@ uint32_t ContainerMenu_lambda_eefc8ee0_operator_call(Functor* self, Form** arEqu
 }
 }   // namespace ns_ContainerMenu_lambda_eefc8ee0_operator_call
 
-// @f4 0x141267ed0
+// @f4 0x141267ed0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_nsContainerMenu {
 struct Object;
 struct Elem1_0;
@@ -1637,7 +1637,7 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int aP0, unsi
 }
 }   // namespace ns_BSTArray_Add_nsContainerMenu
 
-// @f4 0x141268090
+// @f4 0x141268090  bscore/bstarrayalg.inl:210
 struct SortItem { char pad[0x24]; uint8_t flags; };
 
 struct SmallArrayU32 {
@@ -1684,7 +1684,7 @@ uint32_t FindFirstGreaterEqualSorted_lambda_77cf2765(const SmallArrayU32& arArra
     return SearchImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-// @f4 0x141268120
+// @f4 0x141268120  bscore/BSTArray.h:700
 // Visits every 32-byte entry of the array at +0x08 in order; stops and returns the visitor's result as soon as it is
 // not 1 (continue), otherwise returns 1.
 
@@ -1727,7 +1727,7 @@ uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor)
 	return result;
 }
 
-// @f4 0x141268190
+// @f4 0x141268190  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_3954a104 {
 class Handler;
 
@@ -1767,7 +1767,7 @@ int BSTArray_ForEach_lambda_3954a104(const Utf16String* source, Handler* const& 
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3954a104
 
-// @f4 0x141268210
+// @f4 0x141268210  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_688e2d4c {
 class Handler;
 
@@ -1807,7 +1807,7 @@ int BSTArray_ForEach_lambda_688e2d4c(const Utf16String* source, Handler* const& 
 }
 }   // namespace ns_BSTArray_ForEach_lambda_688e2d4c
 
-// @f4 0x141268290
+// @f4 0x141268290  bscore/BSTArray.h:700
 // src: reasoned name. One 0x20-byte entry of the walked array.
 struct WalkedEntry20 {
     char bytes[0x20];
@@ -1848,7 +1848,7 @@ uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker
     return result;
 }
 
-// @f4 0x141268430
+// @f4 0x141268430  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -1878,7 +1878,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector
 }
 }   // namespace ns_BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector
 
-// @f4 0x1412685f0
+// @f4 0x1412685f0  shared/extradata/ExtraDataList.h:1110
 namespace ns_ExtraDataList_ForEachDroppedItem_lambda_6085cf3e {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1990,7 +1990,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
 }
 }   // namespace ns_ExtraDataList_ForEachDroppedItem_lambda_6085cf3e
 
-// @f4 0x141268750
+// @f4 0x141268750  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_418c70d6 {
 struct VisitContext;
 
@@ -2041,7 +2041,7 @@ void InventoryUserUIInterface::ForEachEntry(VisitContext* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_418c70d6
 
-// @f4 0x1412687c0
+// @f4 0x1412687c0  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead {
 struct Entry32 {
     uint8_t data[0x20];
@@ -2076,7 +2076,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead
 
-// @f4 0x141268830
+// @f4 0x141268830  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa {
 struct Owner;
 struct Source;
@@ -2115,7 +2115,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owne
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa
 
-// @f4 0x1412688a0
+// @f4 0x1412688a0  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7 {
 
 
@@ -2194,7 +2194,7 @@ void BGSListForm_ForEachInList_lambda_d94bfea7(BGSListForm *pListForm, TransferI
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7
 
-// @f4 0x1412689e0
+// @f4 0x1412689e0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
@@ -2266,7 +2266,7 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryIt
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8
 
-// @f4 0x141268a90
+// @f4 0x141268a90  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector {
 struct Stack
 {
@@ -2321,7 +2321,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryColle
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector
 
-// @f4 0x141268af0
+// @f4 0x141268af0  bscore/bstarrayalg.h:305
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
@@ -2344,7 +2344,7 @@ bool PointerArrayHolder::IsInArray_TESQuest_BSScrapArrayAllocator(void* const& i
     return index != -1;
 }
 
-// @f4 0x141268b50
+// @f4 0x141268b50  bscore/bstarrayalg.h:310
 struct Listener;
 
 struct ListenerArray
@@ -2375,7 +2375,7 @@ bool ListenerArray::IsInArray_TESQuest_BSScrapArrayAllocator_TESQuest(Listener* 
     return found != UINT32_MAX;
 }
 
-// @f4 0x141268bb0
+// @f4 0x141268bb0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_OpenContainerMenuEventData {
 struct Manager {
     char pad00[0x10];
@@ -2407,7 +2407,7 @@ void BSTGlobalEvent_Notify_OpenContainerMenuEventData(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_OpenContainerMenuEventData
 
-// @f4 0x141268c00
+// @f4 0x141268c00  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16 {
 struct SortKey
 {
@@ -2457,7 +2457,7 @@ int SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16(Sort
 }
 }   // namespace ns_SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16
 
-// @f4 0x141268c90
+// @f4 0x141268c90  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_48 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -2499,7 +2499,7 @@ void BSGFxObject_make_unique_ptr_Movie_48(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_48
 
-// @f4 0x141268d50
+// @f4 0x141268d50  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -2513,7 +2513,7 @@ void** BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu(void** apTh
 }
 }   // namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_ctor_ContainerMenu
 
-// @f4 0x141268d80
+// @f4 0x141268d80  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2527,7 +2527,7 @@ void* BSTArray_ctor_nsContainerMenu(void* array)
     return array;
 }
 
-// @f4 0x141268da0
+// @f4 0x141268da0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_ContainerMenu {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -2541,7 +2541,7 @@ void** BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_Contain
 }
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_ctor_ContainerMenu
 
-// @f4 0x141268e20
+// @f4 0x141268e20  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor {
 extern unsigned char g_pContainerMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -2561,7 +2561,7 @@ void* TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor(void* object, void* 
 }
 }   // namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_ctor
 
-// @f4 0x141268e80
+// @f4 0x141268e80  game/interface/menus/ContainerMenu.cpp:136
 namespace ns_nsContainerMenu_BatteryCollector_ctor {
 struct Member10
 {
@@ -2600,7 +2600,7 @@ void BSScrapArray_InventoryUserUIInterfaceEntry_dtor_ContainerMenu(void* apArg1)
 }
 }   // namespace ns_BSScrapArray_InventoryUserUIInterfaceEntry_dtor_ContainerMenu
 
-// @f4 0x141268ff0
+// @f4 0x141268ff0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2625,7 +2625,7 @@ void NsContainerMenu_BatteryCollector_DataArray::BSTArray_dtor_nsContainerMenu()
 }
 }   // namespace ns_BSTArray_dtor_nsContainerMenu
 
-// @f4 0x141269030
+// @f4 0x141269030  bscore/BSTArray.inl:155
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_dtor_ContainerMenu {
 void BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_ContainerMenu(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
@@ -2664,7 +2664,7 @@ void BatteryCollector::nsContainerMenu_BatteryCollector_dtor()
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_dtor
 
-// @f4 0x141269190
+// @f4 0x141269190  game/interface/menus/ContainerMenu.cpp:139
 namespace ns_nsContainerMenu_BatteryCollector_operator_call {
 unsigned char PowerArmor_IsPowerArmorBattery(__int64);
 void BSTArray_Add_nsContainerMenu(__int64, int, __int64, int);
@@ -2712,7 +2712,7 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 arItem)
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call
 
-// @f4 0x141269200
+// @f4 0x141269200  game/interface/menus/ContainerMenu.cpp:147
 namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack {
 uint8_t PowerArmor_IsPowerArmorBattery(char*);
 void BSTArray_Add_nsContainerMenu(char*, uint32_t, char*, uint32_t);
@@ -2735,7 +2735,7 @@ uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(char* arg0, char* 
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_operator_call_Stack
 
-// @f4 0x141269250
+// @f4 0x141269250  game/interface/menus/ContainerMenu.cpp:182
 struct nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data
 {
     uint8_t  unk00[0x1c];
@@ -2760,7 +2760,7 @@ uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsConta
     return clear ? 1 : 0;
 }
 
-// @f4 0x141269270
+// @f4 0x141269270  game/interface/menus/ContainerMenu.cpp:122
 char* InterfaceStrings_QContainerMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
@@ -2901,7 +2901,7 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 }
 }   // namespace ns_OpenContainerMenuMessage_scalar_deleting_dtor
 
-// @f4 0x141269990
+// @f4 0x141269990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 
@@ -2919,7 +2919,7 @@ uint32_t NsContainerMenu_BatteryCollector_DataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_nsContainerMenu
 
-// @f4 0x1412699d0
+// @f4 0x1412699d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ContainerMenu {
 struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
 class ScrapHeap;
@@ -2938,7 +2938,7 @@ uint32_t InventoryUserUIInterfaceEntryArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ContainerMenu
 
-// @f4 0x141269a10
+// @f4 0x141269a10  game/interface/menus/ContainerMenu.h:105
 namespace ns_ContainerMenu_CanTransferItem {
 unsigned char ContainerMenu_IsPlantedExplosiveWeapon();
 
@@ -2949,7 +2949,7 @@ bool ContainerMenu_CanTransferItem()
 }
 }   // namespace ns_ContainerMenu_CanTransferItem
 
-// @f4 0x141269a30
+// @f4 0x141269a30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_nsContainerMenu {
 struct NsContainerMenu_BatteryCollector_Data;  // nsContainerMenu::BatteryCollector::Data
 
@@ -2970,7 +2970,7 @@ void NsContainerMenu_BatteryCollector_DataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_nsContainerMenu
 
-// @f4 0x141269c30
+// @f4 0x141269c30  bscore/BSTArray.inl:745
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert {
 // The allocator of a small array.  src: RTTI (class key of the allocator functor)
 // The sign bit of the capacity selects the block stored in the object itself.
@@ -3026,7 +3026,7 @@ bool BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert(SmallArray* self
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert
 
-// @f4 0x141269cd0
+// @f4 0x141269cd0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized {
 // Inline-capacity allocator: the count's high bit says the block is the inline buffer.
 template <int N>
@@ -3077,7 +3077,7 @@ void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized(Inl
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized
 
-// @f4 0x141269d20
+// @f4 0x141269d20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_OpenContainerMenuEventData_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3219,7 +3219,7 @@ void Unknown::BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_OpenContainerMenuEventData_Notify
 
-// @f4 0x142ac78e0
+// @f4 0x142ac78e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ContainerMenu {
 extern float DEG_1_ContainerMenu;
 extern float real_41700000;
@@ -3231,7 +3231,7 @@ void init_DEG_15_ContainerMenu()
 }
 }   // namespace ns_init_DEG_15_ContainerMenu
 
-// @f4 0x142ac7900
+// @f4 0x142ac7900  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ContainerMenu {
 extern float DEG_TO_RAD_ContainerMenu;
 extern float DEG_1_ContainerMenu;
@@ -3242,7 +3242,7 @@ void init_DEG_1_ContainerMenu()
 }
 }   // namespace ns_init_DEG_1_ContainerMenu
 
-// @f4 0x142ac7920
+// @f4 0x142ac7920  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ContainerMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3251,7 +3251,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ContainerMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ContainerMenu, 0);
 }
 
-// @f4 0x142ac7930
+// @f4 0x142ac7930  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenu {
 extern float fHk2BSScaleSC_ContainerMenu;
 extern float fBS2HkScaleSC_ContainerMenu;
@@ -3263,7 +3263,7 @@ float init_bhkConvert_fBS2HkScaleSC_ContainerMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ContainerMenu
 
-// @f4 0x142ac7950
+// @f4 0x142ac7950  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ContainerMenu {
 extern float DEG_15_ContainerMenu;
 extern float fMaxAngleToConsiderForwardC_ContainerMenu;
@@ -3274,7 +3274,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ContainerMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ContainerMenu
 
-// @f4 0x142ac7970
+// @f4 0x142ac7970  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenu {
 extern float DEG_15_ContainerMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenu;
@@ -3285,7 +3285,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ContainerMenu
 
-// @f4 0x142ac7a00
+// @f4 0x142ac7a00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ContainerMenu {
 extern float DEG_1_ContainerMenu;
 extern float fSmallAngleS_ContainerMenu;
@@ -3296,7 +3296,7 @@ void init_Movement_Constants_fSmallAngleS_ContainerMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ContainerMenu
 
-// @f4 0x142ac7a20
+// @f4 0x142ac7a20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ContainerMenu {
 extern float DEG_1_ContainerMenu;
 extern float fSmallAngleSpeedS_ContainerMenu;
@@ -3307,7 +3307,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ContainerMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ContainerMenu
 
-// @f4 0x142ac7a40
+// @f4 0x142ac7a40  game/interface/menus/ContainerMenu.cpp:54
 namespace ns_init_g_ContainerMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -3326,7 +3326,7 @@ uint64_t init_g_ContainerMenuFactory()
 }
 }   // namespace ns_init_g_ContainerMenuFactory
 
-// @f4 0x142ac7a80
+// @f4 0x142ac7a80  game/interface/menus/ContainerMenu.cpp:108
 namespace ns_init_nsContainerMenu_strSwitchLeft {
 class BSFixedString;
 
@@ -3342,7 +3342,7 @@ void init_nsContainerMenu_strSwitchLeft()
 }
 }   // namespace ns_init_nsContainerMenu_strSwitchLeft
 
-// @f4 0x142ac7ab0
+// @f4 0x142ac7ab0  game/interface/menus/ContainerMenu.cpp:109
 namespace ns_init_nsContainerMenu_strSwitchRight {
 class BSFixedString;
 
@@ -3358,7 +3358,7 @@ void init_nsContainerMenu_strSwitchRight()
 }
 }   // namespace ns_init_nsContainerMenu_strSwitchRight
 
-// @f4 0x142ac7ae0
+// @f4 0x142ac7ae0  game/interface/menus/ContainerMenu.cpp:110
 namespace ns_init_nsContainerMenu_strTakeAllTheThings {
 class BSFixedString;
 
@@ -3374,7 +3374,7 @@ void init_nsContainerMenu_strTakeAllTheThings()
 }
 }   // namespace ns_init_nsContainerMenu_strTakeAllTheThings
 
-// @f4 0x142ac7b70
+// @f4 0x142ac7b70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ContainerMenu {
 extern float fBS2HkScaleSC_ContainerMenu;
 extern float vBS2HkScaleSC_ContainerMenu;
@@ -3389,7 +3389,7 @@ void init_bhkConvert_vBS2HkScaleSC_ContainerMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ContainerMenu
 
-// @f4 0x142ac7ba0
+// @f4 0x142ac7ba0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ContainerMenu {
 extern float fHk2BSScaleSC_ContainerMenu;
 extern float vHk2BSScaleSC_ContainerMenu;

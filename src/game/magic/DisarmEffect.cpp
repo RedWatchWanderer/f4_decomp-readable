@@ -12,7 +12,7 @@
 #include "Actor.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5aa80
+// @f4 0x140c5aa80  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -27,7 +27,7 @@ PairB220* DisarmEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     return self;
 }
 
-// @f4 0x140c5aaa0
+// @f4 0x140c5aaa0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -51,7 +51,7 @@ bool HolderStub::DisarmEffect_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140c5aae0
+// @f4 0x140c5aae0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the 32-bit value at src into dst and returns dst.
 void * DisarmEffect_lambda_3917b636_ctor(void * dst, const void * src)
 {
@@ -59,7 +59,7 @@ void * DisarmEffect_lambda_3917b636_ctor(void * dst, const void * src)
     return dst;
 }
 
-// @f4 0x140c5aaf0
+// @f4 0x140c5aaf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisarmEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -72,7 +72,7 @@ bool DisarmEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DisarmEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5ab40
+// @f4 0x140c5ab40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -99,7 +99,7 @@ bool DisarmEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_DisarmEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5aba0
+// @f4 0x140c5aba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisarmEffect_lambda_e23d0554_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -112,7 +112,7 @@ bool DisarmEffect_lambda_e23d0554_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DisarmEffect_lambda_e23d0554_operator_call
 
-// @f4 0x140c5ac20
+// @f4 0x140c5ac20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisarmEffect_lambda_4ac49538_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -125,7 +125,7 @@ bool DisarmEffect_lambda_4ac49538_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DisarmEffect_lambda_4ac49538_operator_call
 
-// @f4 0x140c5aca0
+// @f4 0x140c5aca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisarmEffect_lambda_c3c34c19_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -138,7 +138,7 @@ bool DisarmEffect_lambda_c3c34c19_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DisarmEffect_lambda_c3c34c19_operator_call
 
-// @f4 0x140c5ad30
+// @f4 0x140c5ad30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_7621a491_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -151,7 +151,7 @@ bool DisarmEffect_lambda_7621a491_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DisarmEffect_lambda_7621a491_operator_call
 
-// @f4 0x140c5ad50
+// @f4 0x140c5ad50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_7621a491_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -163,7 +163,7 @@ bool DisarmEffect_lambda_7621a491_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DisarmEffect_lambda_7621a491_helper_func_cdecl
 
-// @f4 0x140c5ada0
+// @f4 0x140c5ada0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_06899bda_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -190,7 +190,7 @@ bool DisarmEffect_lambda_06899bda_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_DisarmEffect_lambda_06899bda_operator_call
 
-// @f4 0x140c5adf0
+// @f4 0x140c5adf0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -208,7 +208,7 @@ bool DisarmEffect_lambda_06899bda_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x140c5ae50
+// @f4 0x140c5ae50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_c01de567_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -228,7 +228,7 @@ bool DisarmEffect_lambda_c01de567_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_DisarmEffect_lambda_c01de567_operator_call
 
-// @f4 0x140c5aea0
+// @f4 0x140c5aea0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DisarmEffect_lambda_c01de567_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -248,7 +248,7 @@ bool DisarmEffect_lambda_c01de567_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_DisarmEffect_lambda_c01de567_helper_func_cdecl
 
-// @f4 0x140c5af00
+// @f4 0x140c5af00  game/magic/DisarmEffect.cpp:39
 namespace ns_DisarmEffect_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const DisarmEffect_vftable[];
@@ -296,7 +296,7 @@ void* ScalarDeletingDestructor(DisarmEffect* object, unsigned int flags)
 }
 }   // namespace ns_DisarmEffect_scalar_deleting_dtor
 
-// @f4 0x140c5afb0
+// @f4 0x140c5afb0  game/magic/DisarmEffect.cpp:45
 namespace ns_DisarmEffect_CheckTarget {
 struct CheckTargetArgs;
 
@@ -334,7 +334,7 @@ unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_DisarmEffect_CheckTarget
 
-// @f4 0x140c5b010
+// @f4 0x140c5b010  game/magic/DisarmEffect.cpp:60
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -372,7 +372,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c5b0d0
+// @f4 0x140c5b0d0  game/magic/DisarmEffect.cpp:70
 namespace ns_DisarmEffect_Start {
 // Starts the effect: sets flag 0x40, and when the target is an actor that can be disarmed, sets the value at
 // +0x80 to 1, runs the base class's start and sets the value at +0x7C to 10.
@@ -428,7 +428,7 @@ void DisarmEffect::Start()
 }
 }   // namespace ns_DisarmEffect_Start
 
-// @f4 0x140c5b120
+// @f4 0x140c5b120  game/magic/DisarmEffect.cpp:90
 namespace ns_DisarmEffect_Update {
 struct DisarmEffect;
 struct Object2;
@@ -477,7 +477,7 @@ void DisarmEffect_Update(DisarmEffect* apArg1, float apArg2)
 }
 }   // namespace ns_DisarmEffect_Update
 
-// @f4 0x142a95660
+// @f4 0x142a95660  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect();
@@ -497,7 +497,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Disarm
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisarmEffect
 
-// @f4 0x142a95690
+// @f4 0x142a95690  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -506,7 +506,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a956a0
+// @f4 0x142a956a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -518,7 +518,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect
 
-// @f4 0x142a956b0
+// @f4 0x142a956b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -530,7 +530,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect
 
-// @f4 0x142a956c0
+// @f4 0x142a956c0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -540,7 +540,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect);
 }
 
-// @f4 0x142a956d0
+// @f4 0x142a956d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DisarmEffect {
 extern float DEG_1_DisarmEffect;
 extern float real_41700000;
@@ -552,7 +552,7 @@ void init_DEG_15_DisarmEffect()
 }
 }   // namespace ns_init_DEG_15_DisarmEffect
 
-// @f4 0x142a956f0
+// @f4 0x142a956f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DisarmEffect {
 extern float DEG_TO_RAD_DisarmEffect;
 extern float DEG_1_DisarmEffect;
@@ -563,7 +563,7 @@ void init_DEG_1_DisarmEffect()
 }
 }   // namespace ns_init_DEG_1_DisarmEffect
 
-// @f4 0x142a95710
+// @f4 0x142a95710  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DisarmEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -572,7 +572,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DisarmEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DisarmEffect, 0);
 }
 
-// @f4 0x142a95720
+// @f4 0x142a95720  game/magic/DisarmEffect.cpp:104
 namespace ns_init_disarmRegistrar {
 extern unsigned char disarmRegistrar[];
 
@@ -586,7 +586,7 @@ void init_disarmRegistrar()
 }
 }   // namespace ns_init_disarmRegistrar
 
-// @f4 0x142a95750
+// @f4 0x142a95750  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DisarmEffect {
 extern float fHk2BSScaleSC_DisarmEffect;
 extern float fBS2HkScaleSC_DisarmEffect;
@@ -598,7 +598,7 @@ float init_bhkConvert_fBS2HkScaleSC_DisarmEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DisarmEffect
 
-// @f4 0x142a95770
+// @f4 0x142a95770  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DisarmEffect {
 extern float DEG_15_DisarmEffect;
 extern float fMaxAngleToConsiderForwardC_DisarmEffect;
@@ -609,7 +609,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DisarmEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DisarmEffect
 
-// @f4 0x142a95790
+// @f4 0x142a95790  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DisarmEffect {
 extern float DEG_1_DisarmEffect;
 extern float fSmallAngleS_DisarmEffect;
@@ -620,7 +620,7 @@ void init_Movement_Constants_fSmallAngleS_DisarmEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DisarmEffect
 
-// @f4 0x142a957b0
+// @f4 0x142a957b0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_DisarmEffect;
 extern float fSmallAngleSpeedS_DisarmEffect;
 
@@ -629,7 +629,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DisarmEffect()
     fSmallAngleSpeedS_DisarmEffect = DEG_1_DisarmEffect;
 }
 
-// @f4 0x142a957d0
+// @f4 0x142a957d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DisarmEffect {
 extern float fBS2HkScaleSC_DisarmEffect;
 extern float vBS2HkScaleSC_DisarmEffect;
@@ -644,7 +644,7 @@ void init_bhkConvert_vBS2HkScaleSC_DisarmEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DisarmEffect
 
-// @f4 0x142a95800
+// @f4 0x142a95800  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DisarmEffect {
 extern float fHk2BSScaleSC_DisarmEffect;
 extern float vHk2BSScaleSC_DisarmEffect;

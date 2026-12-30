@@ -3,7 +3,7 @@
 #include "BSSoundHandle.h"
 #include <new>
 
-// @f4 0x1409c4630
+// @f4 0x1409c4630  game/ai/NonMorphFaceManagement.cpp:248
 namespace ns_NonMorphFaceManagement_Update {
 namespace BSStringPool { class Entry; }
 

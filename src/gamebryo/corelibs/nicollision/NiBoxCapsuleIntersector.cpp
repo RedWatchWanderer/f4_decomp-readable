@@ -7,7 +7,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiBoxBV.h"
 
-// @f4 0x141bfde70
+// @f4 0x141bfde70  gamebryo/corelibs/nicollision/NiBoxCapsuleIntersector.cpp:28
 namespace ns_NiBoxCapsuleIntersector_ctor {
 // src: PC_PDB_2019 0x141bfde70
 
@@ -55,7 +55,7 @@ NiBoxCapsuleIntersector::NiBoxCapsuleIntersector(const NiBoxBV& kBox, const NiCa
 }
 }   // namespace ns_NiBoxCapsuleIntersector_ctor
 
-// @f4 0x141bfdf00
+// @f4 0x141bfdf00  gamebryo/corelibs/nicollision/NiBoxCapsuleIntersector.cpp:37
 namespace ns_NiBoxCapsuleIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfdf00 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

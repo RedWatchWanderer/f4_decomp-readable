@@ -3,7 +3,7 @@
 #include "types/PlayerCamera.h"
 
 
-// @f4 0x14124d290
+// @f4 0x14124d290  game/ai/camera/PlayerCamera.cpp:2237
 // Retarget a value and estimate how long the change will take: no work if the
 // target is unchanged; otherwise divide the distance from the current base by
 // the rate, or snap to the target when the rate is not positive.

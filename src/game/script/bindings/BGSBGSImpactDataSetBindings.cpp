@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413a8280
+// @f4 0x1413a8280  game/script/bindings/BGSBGSImpactDataSetBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -17,7 +17,7 @@ void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
     holder->sink->Report(104, "ImpactDataSet");
 }
 
-// @f4 0x142ad6bf0
+// @f4 0x142ad6bf0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSImpactDataSetBindings;
@@ -33,7 +33,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings
 
-// @f4 0x142ad6c20
+// @f4 0x142ad6c20  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSImpactDataSetBindings[];
@@ -48,7 +48,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings
 
-// @f4 0x142ad6c50
+// @f4 0x142ad6c50  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSImpactDataSetBindings;
@@ -64,7 +64,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings
 
-// @f4 0x142ad6c80
+// @f4 0x142ad6c80  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSImpactDataSetBindings;
 
@@ -78,7 +78,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings);
 }
 
-// @f4 0x142ad6cb0
+// @f4 0x142ad6cb0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings[];

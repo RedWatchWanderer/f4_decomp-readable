@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141777e60
+// @f4 0x141777e60  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:325
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpSolverIdDiscriminant> hknpSolverId;
 class hknpSpaceSplitter : public hkBaseObject {
 public:

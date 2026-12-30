@@ -5,7 +5,7 @@
 #include "NiMatrix3.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x14082eba0
+// @f4 0x14082eba0  shared/camera/TESCameraState.cpp:19
 struct TESCameraState;
 struct TransformSourceDispatch
 {
@@ -68,7 +68,7 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& aspT
     blend = afDuration;
 }
 
-// @f4 0x14082ef50
+// @f4 0x14082ef50  shared/camera/TESCameraState.cpp:33
 class TransitionState;
 class TransitionState {
 public:
@@ -114,7 +114,7 @@ void TransitionState::Begin()
     return;
 }
 
-// @f4 0x14082eff0
+// @f4 0x14082eff0  bssystem/BSTSmartPointer.h:194
 struct RefCounted {
     virtual void Release(int flag);
     uint8_t unk08[8];

@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSInstanceNamingRules.h"
 
-// @f4 0x140049fc0
+// @f4 0x140049fc0  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:27
 namespace ns_BGSInstanceNamingRulesForm_ctor {
 extern "C" char BGSInstanceNamingRulesForm_vftable[];
 extern "C" void (*BGSInstanceNamingRulesForm_ctor_data)(void* self);
@@ -18,7 +18,7 @@ BGSInstanceNamingRulesForm* BGSInstanceNamingRulesForm_ctor(BGSInstanceNamingRul
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_ctor
 
-// @f4 0x140049ff0
+// @f4 0x140049ff0  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:34
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -34,13 +34,13 @@ void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
     return;
 }
 
-// @f4 0x14004a000
+// @f4 0x14004a000  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:42
 void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x14004a010
+// @f4 0x14004a010  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:49
 namespace ns_BGSInstanceNamingRulesForm_InitComponent {
 struct FormFile;
 struct PluginFile;
@@ -76,7 +76,7 @@ void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, 
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_InitComponent
 
-// @f4 0x14004a080
+// @f4 0x14004a080  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:75
 namespace ns_BGSInstanceNamingRulesForm_CopyComponent {
 class BaseFormComponent;
 extern "C" char BaseFormComponent_RTTI_Type_Descriptor[];
@@ -118,7 +118,7 @@ BaseFormComponent* BGSInstanceNamingRulesForm_scalar_deleting_dtor(BaseFormCompo
 }   // namespace ns_BGSInstanceNamingRulesForm_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x14004a120
+// @f4 0x14004a120  shared/formcomponents/BGSInstanceNamingRulesForm.h:31
 class BGSInstanceNamingRulesForm;
 
 unsigned int BGSInstanceNamingRulesForm_GetFormComponentType(const BGSInstanceNamingRulesForm*)

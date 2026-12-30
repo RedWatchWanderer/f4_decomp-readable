@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Input in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14220b340
+// @f4 0x14220b340  Scaleform/gfx/GFx_Input.cpp:114
 namespace Scaleform {
 
 typedef size_t UPInt;

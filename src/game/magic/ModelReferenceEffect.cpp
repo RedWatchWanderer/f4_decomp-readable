@@ -48,7 +48,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x140c747f0
+// @f4 0x140c747f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -61,7 +61,7 @@ bool ModelReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c74840
+// @f4 0x140c74840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -81,7 +81,7 @@ bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_ModelReferenceEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c74890
+// @f4 0x140c74890  game/magic/ModelReferenceEffect.cpp:74
 namespace ns_ModelReferenceEffect_ctor {
 struct ModelReferenceEffect;
 
@@ -146,7 +146,7 @@ void* ModelReferenceEffect_ctor(ModelReferenceEffect* apArg1)
 }
 }   // namespace ns_ModelReferenceEffect_ctor
 
-// @f4 0x140c74950
+// @f4 0x140c74950  game/magic/ModelReferenceEffect.cpp:84
 namespace ns_ModelReferenceEffect_ctor_ReferenceEffectController {
 // addr: 0x140c74950
 // src: PC_PDB_2019 0x140c74950
@@ -280,13 +280,13 @@ LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& 
 }
 }   // namespace ns_ModelReferenceEffect_ctor_ReferenceEffectController
 
-// @f4 0x140c74ae0
+// @f4 0x140c74ae0  game/magic/ModelReferenceEffect.cpp:740
 namespace ns_ModelReferenceEffect_Get3D {
 
 NiAVObject* ModelReferenceEffect_Get3D(const ModelReferenceEffect* self) { return self->spArtObject3D; }
 }   // namespace ns_ModelReferenceEffect_Get3D
 
-// @f4 0x140c74c00
+// @f4 0x140c74c00  game/magic/ModelReferenceEffect.cpp:259
 #pragma push_macro("RESERVED_VIRTUAL")
 namespace ns_ModelReferenceEffect_Update {
 // src: PC_PDB_2019 for symbol names, with reasoned names for the partial layouts.
@@ -645,7 +645,7 @@ bool ModelReferenceEffect::Update(float afTimeDelta) throw()
 }   // namespace ns_ModelReferenceEffect_Update
 #pragma pop_macro("RESERVED_VIRTUAL")
 
-// @f4 0x140c757c0
+// @f4 0x140c757c0  game/magic/ModelReferenceEffect.cpp:248
 namespace ns_ModelReferenceEffect_UpdateParentCell {
 // Updates the parent cell as any reference effect does, unless bit 0 of the byte at +0xD0 is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -680,7 +680,7 @@ void ModelReferenceEffect::UpdateParentCell(NiAVObject* apRoot)
 }
 }   // namespace ns_ModelReferenceEffect_UpdateParentCell
 
-// @f4 0x140c757e0
+// @f4 0x140c757e0  game/magic/ModelReferenceEffect.cpp:377
 namespace ns_ModelReferenceEffect_GetAttachRoot {
 // The root to attach to: the object at +0x78 when there is one, otherwise the reference effect's own.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -716,7 +716,7 @@ NiAVObject* ModelReferenceEffect::GetAttachRoot()
 }
 }   // namespace ns_ModelReferenceEffect_GetAttachRoot
 
-// @f4 0x140c75800
+// @f4 0x140c75800  game/magic/ModelReferenceEffect.cpp:574
 namespace ns_ModelReferenceEffect_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -950,7 +950,7 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ModelReferenceEffect_SaveGame
 
-// @f4 0x140c75a80
+// @f4 0x140c75a80  game/magic/ModelReferenceEffect.cpp:673
 namespace ns_ModelReferenceEffect_ProcessEvent {
 extern "C" void* FixedStrings_strEndAnim;
 
@@ -979,13 +979,13 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 }
 }   // namespace ns_ModelReferenceEffect_ProcessEvent
 
-// @f4 0x140c75ad0
+// @f4 0x140c75ad0  game/magic/ModelReferenceEffect.cpp:688
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAtD0By1(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[52]) & 0x1;
 }
 
-// @f4 0x140c75ae0
+// @f4 0x140c75ae0  game/magic/ModelReferenceEffect.cpp:134
 namespace ns_ModelReferenceEffect_DetachImpl {
 class NiNode;
 
@@ -1338,7 +1338,7 @@ void ModelReferenceEffect::DetachImpl()
 }
 }   // namespace ns_ModelReferenceEffect_DetachImpl
 
-// @f4 0x140c75e30
+// @f4 0x140c75e30  game/magic/ModelReferenceEffect.cpp:436
 namespace ns_ModelReferenceEffect_DetachHitEffectArt {
 extern "C" void BGSAttachTechniques_DetachItem(void* self);
 extern "C" void* ReferenceEffect_GetTargetActor(void* self);
@@ -1366,7 +1366,7 @@ extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* se
 }
 }   // namespace ns_ModelReferenceEffect_DetachHitEffectArt
 
-// @f4 0x140c75e80
+// @f4 0x140c75e80  game/magic/ModelReferenceEffect.cpp:347
 namespace ns_ModelReferenceEffect_SwitchFirstThirdPerson {
 class TargetItem;
 
@@ -1651,7 +1651,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 }
 }   // namespace ns_ModelReferenceEffect_SwitchFirstThirdPerson
 
-// @f4 0x140c76270
+// @f4 0x140c76270  game/magic/ModelReferenceEffect.cpp:621
 namespace ns_ModelReferenceEffect_PostChangeAnimationManager {
 class ModelReferenceEffect;
 // src: modding community (NiRefObject-style reference count at +8; slot 0 the scalar deleting destructor)
@@ -1712,7 +1712,7 @@ void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base,
 }
 }   // namespace ns_ModelReferenceEffect_PostChangeAnimationManager
 
-// @f4 0x140c76440
+// @f4 0x140c76440  game/magic/ModelReferenceEffect.cpp:652
 namespace ns_ModelReferenceEffect_SetupAnimEventSinks {
 struct Object;
 struct ModelReferenceEffect;
@@ -1800,7 +1800,7 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Obje
 }
 }   // namespace ns_ModelReferenceEffect_SetupAnimEventSinks
 
-// @f4 0x140c764f0
+// @f4 0x140c764f0  game/magic/ModelReferenceEffect.cpp:694
 namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData {
 struct LoadBuffer {
     void** vtbl;
@@ -1878,7 +1878,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
 }
 }   // namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData
 
-// @f4 0x140c76600
+// @f4 0x140c76600  game/magic/ModelReferenceEffect.cpp:720
 uint8_t ModelReferenceEffect_AttachHitEffectArt();
 void ModelReferenceEffect_RestoreLoadedAnimationData(char*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
@@ -1902,7 +1902,7 @@ void ModelReferenceEffect_FinishArtReady(char* self)
     *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x10;
 }
 
-// @f4 0x140c76670
+// @f4 0x140c76670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_4f218f1b_operator_call {
 struct Manager
 {
@@ -1923,7 +1923,7 @@ bool ModelReferenceEffect_lambda_4f218f1b_operator_call(const uint32_t* id, void
 }
 }   // namespace ns_ModelReferenceEffect_lambda_4f218f1b_operator_call
 
-// @f4 0x140c766f0
+// @f4 0x140c766f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1936,7 +1936,7 @@ bool ModelReferenceEffect_lambda_a3e298d1_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_ModelReferenceEffect_lambda_a3e298d1_operator_call
 
-// @f4 0x140c76770
+// @f4 0x140c76770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1949,7 +1949,7 @@ bool ModelReferenceEffect_lambda_7c4543fe_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_ModelReferenceEffect_lambda_7c4543fe_operator_call
 
-// @f4 0x140c76800
+// @f4 0x140c76800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_0ce778e0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1976,7 +1976,7 @@ bool ModelReferenceEffect_lambda_0ce778e0_operator_call(void* context, Entry** a
 }
 }   // namespace ns_ModelReferenceEffect_lambda_0ce778e0_operator_call
 
-// @f4 0x140c76850
+// @f4 0x140c76850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1996,7 +1996,7 @@ bool ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_ModelReferenceEffect_lambda_0ce778e0_helper_func_cdecl
 
-// @f4 0x140c768d0
+// @f4 0x140c768d0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -2007,7 +2007,7 @@ bool ModelReferenceEffect_lambda_ecf1c6c7_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c768f0
+// @f4 0x140c768f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -2023,7 +2023,7 @@ bool ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ModelReferenceEffect_lambda_ecf1c6c7_helper_func_cdecl
 
-// @f4 0x140c76920
+// @f4 0x140c76920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_c1ca08a1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2050,7 +2050,7 @@ bool ModelReferenceEffect_lambda_c1ca08a1_operator_call(void* context, Entry** a
 }
 }   // namespace ns_ModelReferenceEffect_lambda_c1ca08a1_operator_call
 
-// @f4 0x140c76970
+// @f4 0x140c76970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2070,7 +2070,7 @@ bool ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl
 
-// @f4 0x140c76a10
+// @f4 0x140c76a10  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor {
 struct Node;
 struct NiAVObject;
@@ -2120,7 +2120,7 @@ int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* apAVObj
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor
 
-// @f4 0x140c76ae0
+// @f4 0x140c76ae0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_ctor {
 void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
 extern char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
@@ -2135,7 +2135,7 @@ void** ConcreteTempEffectFactory_ModelReferenceEffect_9_ctor(void** object)
 }
 }   // namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_ctor
 
-// @f4 0x140c76b10
+// @f4 0x140c76b10  shared/tempeffects/BSTempEffect.h:96
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
 extern unsigned char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
@@ -2264,7 +2264,7 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
 }
 }   // namespace ns_ModelReferenceEffect_scalar_deleting_dtor
 
-// @f4 0x140c76c50
+// @f4 0x140c76c50  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2285,7 +2285,7 @@ void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_Create
 
-// @f4 0x140c76cb0
+// @f4 0x140c76cb0  game/magic/ReferenceEffect.h:139
 namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
@@ -2299,7 +2299,7 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
 }
 }   // namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded
 
-// @f4 0x140c76cd0
+// @f4 0x140c76cd0  game/magic/ReferenceEffect.h:111
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
 {
@@ -2311,7 +2311,7 @@ bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
     return true;
 }
 
-// @f4 0x140c76cf0
+// @f4 0x140c76cf0  game/magic/ModelReferenceEffect.h:62
 extern const NiRTTI ModelReferenceEffect_ms_RTTI;
 
 
@@ -2321,7 +2321,7 @@ const NiRTTI* ModelReferenceEffect::GetRTTI() const
     return &ModelReferenceEffect_ms_RTTI;
 }
 
-// @f4 0x140c76d00
+// @f4 0x140c76d00  game/magic/ModelReferenceEffect.h:77
 namespace ns_ModelReferenceEffect_GetType {
 class ModelReferenceEffect;
 
@@ -2331,13 +2331,13 @@ unsigned int ModelReferenceEffect_GetType(const ModelReferenceEffect*)
 }
 }   // namespace ns_ModelReferenceEffect_GetType
 
-// @f4 0x140c76d10
+// @f4 0x140c76d10  game/magic/ModelReferenceEffect.h:97
 // src: REASONED tests whether any selected bits of the field are set.
 bool DwordAtD0HasMaskBits(const uint32_t* fields, uint32_t mask) {
     return (fields[52] & mask) != 0;
 }
 
-// @f4 0x140c76d20
+// @f4 0x140c76d20  shared/misc/GlobalFunc.h:620
 namespace ns_FixedStrings_QEndAnim {
 extern char FixedStrings_strEndAnim;
 
@@ -2353,7 +2353,7 @@ const void* BGSProcedureRangeExecState::FixedStrings_QEndAnim() const
 }
 }   // namespace ns_FixedStrings_QEndAnim
 
-// @f4 0x140c76d30
+// @f4 0x140c76d30  shared/misc/GlobalFunc.h:621
 namespace ns_FixedStrings_QStopEffect {
 extern char FixedStrings_strStopEffect;
 
@@ -2369,7 +2369,7 @@ const void* BGSProcedureRangeExecState::FixedStrings_QStopEffect() const
 }
 }   // namespace ns_FixedStrings_QStopEffect
 
-// @f4 0x140c76d40
+// @f4 0x140c76d40  game/magic/ReferenceEffect.h:116
 namespace ns_ReferenceEffect_QTarget {
 // ReferenceEffect_QTarget: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -2398,7 +2398,7 @@ Handle ReferenceEffect::ReferenceEffect_QTarget()
 }
 }   // namespace ns_ReferenceEffect_QTarget
 
-// @f4 0x140c76d50
+// @f4 0x140c76d50  shared/tesforms/objects/BGSArtObject.h:105
 namespace ns_BGSArtObjectCloneTask_SetFlag {
 // An object with 32-bit flags at +0xc8.  src: reasoned name
 struct BGSArtObjectCloneTask {
@@ -2418,7 +2418,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t aeFlag, bool 
 }
 }   // namespace ns_BGSArtObjectCloneTask_SetFlag
 
-// @f4 0x140c76d70
+// @f4 0x140c76d70  game/magic/ModelReferenceEffect.h:98
 namespace ns_ModelReferenceEffect_SetFlag {
 // An object with 32-bit flags at +0xd0.  src: reasoned name
 struct ModelReferenceEffect {
@@ -2438,7 +2438,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SetFlag(uint32_t aeFlag, bool ab
 }
 }   // namespace ns_ModelReferenceEffect_SetFlag
 
-// @f4 0x142a97110
+// @f4 0x142a97110  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect();
@@ -2458,7 +2458,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelR
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect
 
-// @f4 0x142a97140
+// @f4 0x142a97140  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2467,7 +2467,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97150
+// @f4 0x142a97150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2479,7 +2479,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenc
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ModelReferenceEffect
 
-// @f4 0x142a97160
+// @f4 0x142a97160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2491,7 +2491,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelRe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ModelReferenceEffect
 
-// @f4 0x142a97170
+// @f4 0x142a97170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2503,7 +2503,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReference
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ModelReferenceEffect
 
-// @f4 0x142a97180
+// @f4 0x142a97180  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2513,7 +2513,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEf
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ModelReferenceEffect);
 }
 
-// @f4 0x142a97190
+// @f4 0x142a97190  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2525,7 +2525,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ModelReferenceEffect
 
-// @f4 0x142a971a0
+// @f4 0x142a971a0  game/magic/ModelReferenceEffect.cpp:65
 namespace ns_init_ModelReferenceEffect_ms_RTTI {
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
@@ -2540,7 +2540,7 @@ void RegisterType_ModelReferenceEffect()
 }
 }   // namespace ns_init_ModelReferenceEffect_ms_RTTI
 
-// @f4 0x142a971c0
+// @f4 0x142a971c0  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect {
 void atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2552,7 +2552,7 @@ void init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect
 
-// @f4 0x142a971d0
+// @f4 0x142a971d0  bscore/bscoremath.h:47
 extern float DEG_1_ModelReferenceEffect;
 extern float real_41700000;
 extern float DEG_15_ModelReferenceEffect;
@@ -2562,7 +2562,7 @@ void init_DEG_15_ModelReferenceEffect()
 	DEG_15_ModelReferenceEffect = real_41700000 * DEG_1_ModelReferenceEffect;
 }
 
-// @f4 0x142a971f0
+// @f4 0x142a971f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ModelReferenceEffect {
 extern float DEG_TO_RAD_ModelReferenceEffect;
 extern float DEG_1_ModelReferenceEffect;
@@ -2573,7 +2573,7 @@ void init_DEG_1_ModelReferenceEffect()
 }
 }   // namespace ns_init_DEG_1_ModelReferenceEffect
 
-// @f4 0x142a97210
+// @f4 0x142a97210  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ModelReferenceEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2582,7 +2582,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ModelReferenceEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ModelReferenceEffect, 0);
 }
 
-// @f4 0x142a97220
+// @f4 0x142a97220  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect {
 extern float fHk2BSScaleSC_ModelReferenceEffect;
 extern float fBS2HkScaleSC_ModelReferenceEffect;
@@ -2593,7 +2593,7 @@ void init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ModelReferenceEffect
 
-// @f4 0x142a97240
+// @f4 0x142a97240  bspathfinding/MovementDefines.h:247
 extern float DEG_15_ModelReferenceEffect;
 extern float fMaxAngleToConsiderForwardC_ModelReferenceEffect;
 
@@ -2602,7 +2602,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ModelReferenceEffect()
     fMaxAngleToConsiderForwardC_ModelReferenceEffect = DEG_15_ModelReferenceEffect;
 }
 
-// @f4 0x142a97260
+// @f4 0x142a97260  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ModelReferenceEffect {
 extern float DEG_1_ModelReferenceEffect;
 extern float fSmallAngleS_ModelReferenceEffect;
@@ -2613,7 +2613,7 @@ void init_Movement_Constants_fSmallAngleS_ModelReferenceEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ModelReferenceEffect
 
-// @f4 0x142a97280
+// @f4 0x142a97280  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ModelReferenceEffect {
 extern float DEG_1_ModelReferenceEffect;
 extern float fSmallAngleSpeedS_ModelReferenceEffect;
@@ -2624,7 +2624,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ModelReferenceEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ModelReferenceEffect
 
-// @f4 0x142a972a0
+// @f4 0x142a972a0  game/magic/ModelReferenceEffect.cpp:62
 namespace ns_init_sDefaultMagicModelEffectFactory {
 extern unsigned char sDefaultMagicModelEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
@@ -2638,7 +2638,7 @@ void init_sDefaultMagicModelEffectFactory()
 }
 }   // namespace ns_init_sDefaultMagicModelEffectFactory
 
-// @f4 0x142a972d0
+// @f4 0x142a972d0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_ModelReferenceEffect;
 extern float vBS2HkScaleSC_ModelReferenceEffect;
 extern float vBS2HkScaleSC_m128_f32_1_ModelReferenceEffect;
@@ -2651,7 +2651,7 @@ void init_bhkConvert_vBS2HkScaleSC_ModelReferenceEffect()
 	vBS2HkScaleSC_m128_f32_2_ModelReferenceEffect = fBS2HkScaleSC_ModelReferenceEffect;
 }
 
-// @f4 0x142a97300
+// @f4 0x142a97300  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ModelReferenceEffect {
 extern float fHk2BSScaleSC_ModelReferenceEffect;
 extern float vHk2BSScaleSC_ModelReferenceEffect;

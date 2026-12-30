@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 
-// @f4 0x14100a0f0
+// @f4 0x14100a0f0  game/ai/combat/CombatCoverUtilities.cpp:821
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatCoverSearchData_CheckAim {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -255,7 +255,7 @@ bool CombatCoverSearchData::CheckAim(const ActorStance& arStance, float afHeadin
 }   // namespace ns_CombatCoverSearchData_CheckAim
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410116e0
+// @f4 0x1410116e0  game/ai/combat/CombatCoverUtilities.cpp:2811
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatCoverActorUtilities_CheckCoverAim {
 #define NIPOINT3_SPECIAL_MEMBERS

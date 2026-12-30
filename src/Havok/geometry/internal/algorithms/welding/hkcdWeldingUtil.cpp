@@ -6,7 +6,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkcdWeldingUtil.h"
 
-// @f4 0x1418ff660
+// @f4 0x1418ff660  Havok/geometry/internal/algorithms/welding/hkcdWeldingUtil.cpp:129
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdWeldingUtil_motionWeldCvxVsCvx {
@@ -207,7 +207,7 @@ hkResult hkcdWeldingUtil::motionWeldCvxVsCvx(const MotionWeldConfig& config, con
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418ff960
+// @f4 0x1418ff960  Havok/geometry/internal/algorithms/welding/hkcdWeldingUtil.cpp:138
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdWeldingUtil_motionWeldCvxVsCvx_GetClosestPointStatus {
@@ -408,7 +408,7 @@ hkResult hkcdWeldingUtil::motionWeldCvxVsCvx(getClosestPountsFunc func, const Mo
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418ffc70
+// @f4 0x1418ffc70  Havok/geometry/internal/algorithms/welding/hkcdWeldingUtil.cpp:22
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdWeldingUtil::applyModifiedNormal (0x1418ffc70, 266 bytes). Inline this text into the source; keep the shared include.
@@ -490,7 +490,7 @@ void hkcdWeldingUtil::applyModifiedNormal(hkVector4f const & newNormal, hkSimdFl
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418ffd80
+// @f4 0x1418ffd80  Havok/geometry/internal/algorithms/welding/hkcdWeldingUtil.cpp:31
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdWeldingUtil_motionWeldCvxVsCvxImpl {

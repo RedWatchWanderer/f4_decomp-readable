@@ -6,7 +6,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 
-// @f4 0x140390c00
+// @f4 0x140390c00  shared/tesforms/world/BGSWorldLocation.cpp:30
 uint64_t BSPathingLocation_GetCell(uint64_t);
 uint64_t PathingCell_GetParentSpace(uint64_t);
 
@@ -31,7 +31,7 @@ uint64_t BGSWorldLocation_ctor_BSPathingLocation(uint64_t self, uint64_t arPathi
     return self;
 }
 
-// @f4 0x140390c70
+// @f4 0x140390c70  shared/tesforms/world/BGSWorldLocation.cpp:40
 namespace ns_BGSWorldLocation_GetCell {
 // addr: 0x140390c70
 // src: PC_PDB_2019 0x140390c70
@@ -92,7 +92,7 @@ TESObjectCELL* BGSWorldLocation::BGSWorldLocation_GetCell() const
 }
 }   // namespace ns_BGSWorldLocation_GetCell
 
-// @f4 0x140390d00
+// @f4 0x140390d00  shared/tesforms/world/BGSWorldLocation.cpp:67
 struct Node {
     uint8_t unk00[0x1a];
     uint8_t type;
@@ -123,7 +123,7 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node*
     return false;
 }
 
-// @f4 0x140390d40
+// @f4 0x140390d40  shared/tesforms/world/BGSWorldLocation.cpp:91
 uint64_t BGSWorldLocation_GetCell();
 uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint32_t);
 
@@ -139,7 +139,7 @@ uint64_t BGSWorldLocation_IsLocationLoaded()
     return TES_IsCellLoaded(value2, callResult1, 0);
 }
 
-// @f4 0x140390d70
+// @f4 0x140390d70  shared/tesforms/world/BGSWorldLocation.cpp:102
 namespace ns_BGSWorldLocation_IsLocationAttached {
 uint64_t BGSWorldLocation_GetCell();
 uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint8_t);
@@ -157,7 +157,7 @@ uint64_t BGSWorldLocation_IsLocationAttached()
 }
 }   // namespace ns_BGSWorldLocation_IsLocationAttached
 
-// @f4 0x140390da0
+// @f4 0x140390da0  shared/tesforms/world/BGSWorldLocation.cpp:116
 struct SpacePosition
 {
     float x;
@@ -180,7 +180,7 @@ float SpacePosition::BGSWorldLocation_GetDistanceSquared(const SpacePosition& ot
     return dx * dx + dy * dy + dz * dz;
 }
 
-// @f4 0x140390e40
+// @f4 0x140390e40  shared/tesforms/world/BGSWorldLocation.cpp:141
 struct Vec3
 {
     float x, y, z;
@@ -205,7 +205,7 @@ float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Posit
     return dx * dx + dy * dy + dz * dz;
 }
 
-// @f4 0x140390f00
+// @f4 0x140390f00  shared/tesforms/world/BGSWorldLocation.cpp:198
 struct Buffer {
     uint8_t pad0[0x8];
     uint8_t* data;
@@ -241,7 +241,7 @@ void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
     BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->next, 0);
 }
 
-// @f4 0x140390fa0
+// @f4 0x140390fa0  shared/tesforms/world/BGSWorldLocation.cpp:208
 // BGSWorldLocation_LoadGame: loads the record from a save buffer: reads its first 12 bytes, then a form
 // id; keeps the form only when it is of type 0x4A, or of type 0x3F with bit 0 of its flags
 // set.
@@ -292,7 +292,7 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
     }
 }
 
-// @f4 0x140391070
+// @f4 0x140391070  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -306,7 +306,7 @@ bool BGSWorldLocation_lambda_af3b3b26_operator_call(const uint32_t& key, void* c
     return false;
 }
 
-// @f4 0x140391140
+// @f4 0x140391140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSWorldLocation_lambda_255b5994_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -318,7 +318,7 @@ bool BGSWorldLocation_lambda_255b5994_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSWorldLocation_lambda_255b5994_operator_call
 
-// @f4 0x140391160
+// @f4 0x140391160  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -330,7 +330,7 @@ bool BGSWorldLocation_lambda_255b5994_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1429cb100
+// @f4 0x1429cb100  shared/tesforms/world/BGSWorldLocation.cpp:25
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -345,7 +345,7 @@ void init_BGSWorldLocation_INVALID()
     BGSWorldLocation_INVALID_Point_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x1429cb140
+// @f4 0x1429cb140  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
 
@@ -355,7 +355,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocat
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation);
 }
 
-// @f4 0x1429cb150
+// @f4 0x1429cb150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -367,7 +367,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation
 
-// @f4 0x1429cb160
+// @f4 0x1429cb160  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
 

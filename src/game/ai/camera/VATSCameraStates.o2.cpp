@@ -9,7 +9,7 @@
 #include "Actor.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14083fac0
+// @f4 0x14083fac0  game/ai/camera/VATSCameraStates.cpp:66
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

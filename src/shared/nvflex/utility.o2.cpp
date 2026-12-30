@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14027a380
+// @f4 0x14027a380  shared/nvflex/utility.cpp:1487
 #pragma push_macro("g_vectorfConstants")
 namespace ns_NVFlex_printHknpShapeInfo {
 #define g_vectorfConstants g_vectorfConstants_2

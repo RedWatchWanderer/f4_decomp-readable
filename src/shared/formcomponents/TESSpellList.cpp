@@ -19,7 +19,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESSpellList.h"
 
-// @f4 0x140166730
+// @f4 0x140166730  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -35,7 +35,7 @@ bool TESSpellList_lambda_3917b636_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESSpellList_lambda_3917b636_operator_call
 
-// @f4 0x140166780
+// @f4 0x140166780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -55,7 +55,7 @@ bool TESSpellList_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TESSpellList_lambda_4b841932_operator_call
 
-// @f4 0x1401667d0
+// @f4 0x1401667d0  shared/formcomponents/TESSpellList.cpp:36
 namespace ns_TESSpellList_ctor {
 extern void* TESSpellList_vftable[];
 
@@ -67,7 +67,7 @@ void** TESSpellList_ctor(void** apThis)
 }
 }   // namespace ns_TESSpellList_ctor
 
-// @f4 0x1401667f0
+// @f4 0x1401667f0  shared/formcomponents/TESSpellList.cpp:44
 namespace ns_TESSpellList_dtor {
 struct SpellListData;
 
@@ -103,13 +103,13 @@ void TESSpellList_dtor(TESSpellList* list)
 }
 }   // namespace ns_TESSpellList_dtor
 
-// @f4 0x140166880
+// @f4 0x140166880  shared/formcomponents/TESSpellList.cpp:52
 // Does nothing (an empty override or callback).
 void TESSpellList_InitializeDataComponent()
 {
 }
 
-// @f4 0x140166890
+// @f4 0x140166890  shared/formcomponents/TESSpellList.cpp:59
 namespace ns_TESSpellList_ClearDataComponent {
 extern "C" void TESSpellList_SpellData_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -136,7 +136,7 @@ extern "C" void TESSpellList_ClearDataComponent(TESSpellList* self)
 }
 }   // namespace ns_TESSpellList_ClearDataComponent
 
-// @f4 0x140167220
+// @f4 0x140167220  shared/formcomponents/TESSpellList.cpp:67
 namespace ns_TESSpellList_FreeSpellList {
 extern "C" void TESSpellList_SpellData_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -159,7 +159,7 @@ extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
 }
 }   // namespace ns_TESSpellList_FreeSpellList
 
-// @f4 0x140167830
+// @f4 0x140167830  shared/formcomponents/TESSpellList.cpp:183
 namespace ns_TESSpellList_AddSpell_TESForm {
 
 
@@ -211,7 +211,7 @@ bool TESSpellList::AddSpell(TESForm* apSpellIn)
 }
 }   // namespace ns_TESSpellList_AddSpell_TESForm
 
-// @f4 0x140167930
+// @f4 0x140167930  shared/formcomponents/TESSpellList.cpp:569
 namespace ns_TESSpellList_RemoveSpell_SpellItem {
 class SpellItem;
 class TESLevSpell;
@@ -262,7 +262,7 @@ void TESSpellList::RemoveSpell(SpellItem* apSpell, bool abMaintainOrder)
 }
 }   // namespace ns_TESSpellList_RemoveSpell_SpellItem
 
-// @f4 0x1401679d0
+// @f4 0x1401679d0  shared/formcomponents/TESSpellList.cpp:590
 namespace ns_TESSpellList_RemoveSpell_TESLevSpell {
 // addr: 0x1401679d0
 // src: reasoned from disassembly shape
@@ -317,7 +317,7 @@ void TESSpellList::RemoveSpell(TESLevSpell* apSpell, bool abMaintainOrder)
 }
 }   // namespace ns_TESSpellList_RemoveSpell_TESLevSpell
 
-// @f4 0x140167a80
+// @f4 0x140167a80  shared/formcomponents/TESSpellList.cpp:611
 namespace ns_TESSpellList_RemoveSpell_TESShout {
 // addr: 0x140167a80
 // src: PC_PDB_2019 0x140167a80
@@ -372,7 +372,7 @@ void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, boo
 }
 }   // namespace ns_TESSpellList_RemoveSpell_TESShout
 
-// @f4 0x140167b30
+// @f4 0x140167b30  shared/formcomponents/TESSpellList.cpp:632
 
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -411,7 +411,7 @@ void TESSpellList::RemoveSpell(TESForm* apSpell, bool abMaintainOrder)
 }
 
 
-// @f4 0x140167ce0
+// @f4 0x140167ce0  shared/formcomponents/TESSpellList.cpp:1320
 namespace ns_TESSpellList_SaveGame {
 
 class SpellItem : public TESForm
@@ -491,7 +491,7 @@ void TESSpellList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESSpellList_SaveGame
 
-// @f4 0x140168230
+// @f4 0x140168230  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSpellList_lambda_86f5d01f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -507,7 +507,7 @@ bool TESSpellList_lambda_86f5d01f_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESSpellList_lambda_86f5d01f_operator_call
 
-// @f4 0x1401682b0
+// @f4 0x1401682b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSpellList_lambda_4359255a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -523,7 +523,7 @@ bool TESSpellList_lambda_4359255a_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESSpellList_lambda_4359255a_operator_call
 
-// @f4 0x140168330
+// @f4 0x140168330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSpellList_lambda_33749727_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -539,7 +539,7 @@ bool TESSpellList_lambda_33749727_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESSpellList_lambda_33749727_operator_call
 
-// @f4 0x1401683c0
+// @f4 0x1401683c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_9899621b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -551,7 +551,7 @@ bool TESSpellList_lambda_9899621b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESSpellList_lambda_9899621b_operator_call
 
-// @f4 0x1401683e0
+// @f4 0x1401683e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_9899621b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -564,7 +564,7 @@ bool TESSpellList_lambda_9899621b_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESSpellList_lambda_9899621b_helper_func_cdecl
 
-// @f4 0x140168410
+// @f4 0x140168410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_8ee254ca_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -584,7 +584,7 @@ bool TESSpellList_lambda_8ee254ca_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TESSpellList_lambda_8ee254ca_operator_call
 
-// @f4 0x140168460
+// @f4 0x140168460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_8ee254ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -604,7 +604,7 @@ bool TESSpellList_lambda_8ee254ca_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESSpellList_lambda_8ee254ca_helper_func_cdecl
 
-// @f4 0x1401684e0
+// @f4 0x1401684e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_9b9f2dcd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -624,7 +624,7 @@ bool TESSpellList_lambda_9b9f2dcd_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TESSpellList_lambda_9b9f2dcd_operator_call
 
-// @f4 0x140168530
+// @f4 0x140168530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESSpellList_lambda_9b9f2dcd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -644,7 +644,7 @@ bool TESSpellList_lambda_9b9f2dcd_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESSpellList_lambda_9b9f2dcd_helper_func_cdecl
 
-// @f4 0x140168620
+// @f4 0x140168620  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_SpellItem {
 // src: RTTI
 class SpellItem : public TESForm {
@@ -664,7 +664,7 @@ bool BGSLoadGameBuffer_LoadFormID_SpellItem(Reader* reader, SpellItem** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_SpellItem
 
-// @f4 0x140168680
+// @f4 0x140168680  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESLevSpell {
 // src: RTTI
 class TESLevSpell : public TESForm {
@@ -684,7 +684,7 @@ bool BGSLoadGameBuffer_LoadFormID_TESLevSpell(Reader* reader, TESLevSpell** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESLevSpell
 
-// @f4 0x1401686e0
+// @f4 0x1401686e0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESShout {
 struct TESShout; // src: PDB 1.10.155
 struct TESForm; // src: PDB 1.10.155
@@ -714,7 +714,7 @@ int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESShout(void *thisPtr, TESShout 
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESShout
 
-// @f4 0x140168740
+// @f4 0x140168740  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_SpellItem_ctor {
@@ -753,7 +753,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_SpellItem_ctor(ArrayStorage<BS
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1401687b0
+// @f4 0x1401687b0  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_TESLevSpell_ctor {
@@ -792,7 +792,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESLevSpell_ctor(ArrayStorage<
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140168820
+// @f4 0x140168820  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_TESShout_ctor {
@@ -831,7 +831,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESShout_ctor(ArrayStorage<BSS
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140168890
+// @f4 0x140168890  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_ctor {
@@ -870,7 +870,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_SpellItem_BSScrapArrayAllocator_ct
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140168900
+// @f4 0x140168900  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_ctor {
@@ -909,7 +909,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESLevSpell_BSScrapArrayAllocator_
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140168970
+// @f4 0x140168970  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_ctor {
@@ -1020,7 +1020,7 @@ void TESShoutPtrArrayScrap::BSScrapArray_TESShout_dtor()
 }
 }   // namespace ns_BSScrapArray_TESShout_dtor
 
-// @f4 0x140168a90
+// @f4 0x140168a90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1046,7 +1046,7 @@ void AllocatorArray::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor
 
-// @f4 0x140168ac0
+// @f4 0x140168ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1072,7 +1072,7 @@ void AllocatorArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor
 
-// @f4 0x140168af0
+// @f4 0x140168af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1098,7 +1098,7 @@ void AllocatorArray::BSTArray_TESShout_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor
 
-// @f4 0x140168b20
+// @f4 0x140168b20  shared/formcomponents/TESSpellList.h:181
 namespace ns_TESSpellList_SpellData_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1182,7 +1182,7 @@ void* TESSpellList_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESSpellList_scalar_deleting_dtor
 
-// @f4 0x140168cc0
+// @f4 0x140168cc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
@@ -1206,7 +1206,7 @@ uint32_t Array::BSTArray_SpellItem_BSScrapArrayAllocator_Add(void* const& aValue
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Add
 
-// @f4 0x140168d20
+// @f4 0x140168d20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1238,7 +1238,7 @@ uint32_t BSTArray_TESLevSpell_BSScrapArrayAllocator_Add(ScrapPointerArray* array
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add
 
-// @f4 0x140168d80
+// @f4 0x140168d80  bscore/BSTArray.inl:584
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -1258,7 +1258,7 @@ uint32_t BSTArray_TESShout_BSScrapArrayAllocator_Add(ScrapArray* array, void** e
     return index;
 }
 
-// @f4 0x140168de0
+// @f4 0x140168de0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_AddUninitialized {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -1276,7 +1276,7 @@ uint32_t Array::BSTArray_SpellItem_BSScrapArrayAllocator_AddUninitialized()
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140168e20
+// @f4 0x140168e20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_AddUninitialized {
 struct TESLevSpell;  // TESLevSpell
 class ScrapHeap;
@@ -1295,7 +1295,7 @@ uint32_t TESLevSpellPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140168e60
+// @f4 0x140168e60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_AddUninitialized {
 struct TESShout;  // TESShout
 class ScrapHeap;
@@ -1314,7 +1314,7 @@ uint32_t TESShoutPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140168ea0
+// @f4 0x140168ea0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1340,7 +1340,7 @@ void NiCamera::BSTArray_SpellItem_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Clear
 
-// @f4 0x140168ed0
+// @f4 0x140168ed0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1366,7 +1366,7 @@ void NiCamera::BSTArray_TESLevSpell_BSScrapArrayAllocator_Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Clear
 
-// @f4 0x140168f00
+// @f4 0x140168f00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1392,7 +1392,7 @@ void NiCamera::BSTArray_TESShout_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_Clear
 
-// @f4 0x140168f60
+// @f4 0x140168f60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -1404,7 +1404,7 @@ void BSTArray_SpellItem_BSScrapArrayAllocator_InitialReserve(void* self, uint32_
 }
 }   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140168fa0
+// @f4 0x140168fa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1425,7 +1425,7 @@ bool ScrapPointerArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_InitialReserv
 }
 }   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140168fe0
+// @f4 0x140168fe0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -1437,7 +1437,7 @@ void BSTArray_TESShout_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t
 }
 }   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1429acd00
+// @f4 0x1429acd00  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList();
@@ -1457,7 +1457,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpe
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList
 
-// @f4 0x1429acd30
+// @f4 0x1429acd30  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1465,7 +1465,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429acd40
+// @f4 0x1429acd40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList;
 void* atexit_atonexit(void*);
@@ -1475,7 +1475,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList
 
-// @f4 0x1429acd50
+// @f4 0x1429acd50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList;
 void* atexit_atonexit(void*);
@@ -1485,7 +1485,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 
-// @f4 0x1429acd60
+// @f4 0x1429acd60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList;
 void* atexit_atonexit(void*);
@@ -1495,7 +1495,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList
 
-// @f4 0x1429acd70
+// @f4 0x1429acd70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESSpellList {
 extern float DEG_1_TESSpellList;
 extern float DEG_15_TESSpellList;
@@ -1507,7 +1507,7 @@ void init_DEG_15_TESSpellList()
 }
 }   // namespace ns_init_DEG_15_TESSpellList
 
-// @f4 0x1429acd90
+// @f4 0x1429acd90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESSpellList {
 extern float DEG_TO_RAD_TESSpellList;
 extern float DEG_1_TESSpellList;
@@ -1518,7 +1518,7 @@ void init_DEG_1_TESSpellList()
 }
 }   // namespace ns_init_DEG_1_TESSpellList
 
-// @f4 0x1429acdb0
+// @f4 0x1429acdb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESSpellList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1527,7 +1527,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESSpellList()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESSpellList, 0);
 }
 
-// @f4 0x1429acdc0
+// @f4 0x1429acdc0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESSpellList {
 extern float fHk2BSScaleSC_TESSpellList;
 extern float fBS2HkScaleSC_TESSpellList;
@@ -1539,7 +1539,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESSpellList()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESSpellList
 
-// @f4 0x1429acde0
+// @f4 0x1429acde0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_TESSpellList;
 extern float fMaxAngleToConsiderForwardC_TESSpellList;
 
@@ -1548,7 +1548,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESSpellList()
     fMaxAngleToConsiderForwardC_TESSpellList = DEG_15_TESSpellList;
 }
 
-// @f4 0x1429ace00
+// @f4 0x1429ace00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESSpellList {
 extern float DEG_1_TESSpellList;
 extern float fSmallAngleS_TESSpellList;
@@ -1559,7 +1559,7 @@ void init_Movement_Constants_fSmallAngleS_TESSpellList()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESSpellList
 
-// @f4 0x1429ace20
+// @f4 0x1429ace20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESSpellList {
 extern float DEG_1_TESSpellList;
 extern float fSmallAngleSpeedS_TESSpellList;
@@ -1570,7 +1570,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESSpellList()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESSpellList
 
-// @f4 0x1429ace40
+// @f4 0x1429ace40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESSpellList {
 extern "C" float fBS2HkScaleSC_TESSpellList;
 extern "C" float vBS2HkScaleSC_TESSpellList;
@@ -1587,7 +1587,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESSpellList()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESSpellList
 
-// @f4 0x1429ace70
+// @f4 0x1429ace70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESSpellList {
 extern "C" float fHk2BSScaleSC_TESSpellList;
 extern "C" float vHk2BSScaleSC_TESSpellList;

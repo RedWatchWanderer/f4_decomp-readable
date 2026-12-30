@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1404bacb0
+// @f4 0x1404bacb0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMusicTrackFormWrapper, 120, 77, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 120 (0x78); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -80,7 +80,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSMusicTrackF
 template void ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_dtor
 
-// @f4 0x1404baf30
+// @f4 0x1404baf30  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

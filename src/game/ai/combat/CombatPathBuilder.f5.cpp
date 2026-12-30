@@ -22,7 +22,7 @@
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1411e3cf0
+// @f4 0x1411e3cf0  game/ai/combat/CombatPathBuilder.cpp:619
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -177,7 +177,7 @@ bool CombatPathBuilder::FindCloseLocation(const NiPoint3& arLocation, float afRa
 }
 }   // namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray
 
-// @f4 0x1411e40f0
+// @f4 0x1411e40f0  game/ai/combat/CombatPathBuilder.cpp:941
 namespace ns_CombatPathBuilder_CheckNavmeshPath {
 
 struct BSNavmeshTriangle {
@@ -317,7 +317,7 @@ bool CombatPathBuilder::CheckNavmeshPath(BSPathingLocation &arStartLocation,
 }
 }   // namespace ns_CombatPathBuilder_CheckNavmeshPath
 
-// @f4 0x1411e6c20
+// @f4 0x1411e6c20  game/ai/combat/CombatPathBuilder.cpp:314
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

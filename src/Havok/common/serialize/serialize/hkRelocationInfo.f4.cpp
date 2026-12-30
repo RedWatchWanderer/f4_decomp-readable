@@ -4,7 +4,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
-// @f4 0x141934950
+// @f4 0x141934950  Havok/common/serialize/serialize/hkRelocationInfo.cpp:13
 namespace ns_hkRelocationInfo_dtor {
 // src: PC_PDB_2019 0x141934950
 
@@ -60,7 +60,7 @@ hkRelocationInfo::~hkRelocationInfo() {
 }
 }   // namespace ns_hkRelocationInfo_dtor
 
-// @f4 0x141934a90
+// @f4 0x141934a90  Havok/common/serialize/serialize/hkRelocationInfo.cpp:37
 namespace ns_hkRelocationInfo_addImport {
 // hkRelocationInfo::addImport
 // src: PC_PDB_2019 0x141934a90

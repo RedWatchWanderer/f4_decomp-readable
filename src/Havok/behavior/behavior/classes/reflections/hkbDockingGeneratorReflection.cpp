@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de1b90
+// @f4 0x141de1b90  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:226
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkbDockingGenerator(void* apThis)
 		hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de1bb0
+// @f4 0x141de1bb0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:232
 namespace ns_cleanupLoadedObjecthkbDockingGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkbDockingGenerator(hkbDockingGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbDockingGenerator
 
-// @f4 0x141de1bc0
+// @f4 0x141de1bc0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:236
 namespace ns_getVtablehkbDockingGenerator {
 // src: PC_PDB_2019 0x141de1bc0
 
@@ -53,7 +53,7 @@ void* getVtablehkbDockingGenerator()
 }
 }   // namespace ns_getVtablehkbDockingGenerator
 
-// @f4 0x142afb4c0
+// @f4 0x142afb4c0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:167
 extern uint64_t hkbDockingGeneratorBlendTypeEnum;
 extern uint64_t hkbDockingGenerator_Members_3_m_enum;
 extern uint64_t hkbDockingGeneratorDockingFlagBitsEnum;
@@ -65,7 +65,7 @@ void init_hkbDockingGenerator_Members() {
     hkbDockingGenerator_Members_4_m_enum = hkbDockingGeneratorDockingFlagBitsEnum;
 }
 
-// @f4 0x142afb4e0
+// @f4 0x142afb4e0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:216
 extern unsigned char hkbDockingGeneratorEnums[];
 extern const char hkbDockingGenerator_Default[];
 extern unsigned char hkbDockingGenerator_Members[];
@@ -79,7 +79,7 @@ void init_hkbDockingGeneratorClass()
     hkClass_ctor(hkbDockingGeneratorClass, "hkbDockingGenerator", hkbGeneratorClass, 224, 0, 0, hkbDockingGeneratorEnums, 2, hkbDockingGenerator_Members, 12, hkbDockingGenerator_Default, 0, 0, 1);
 }
 
-// @f4 0x142afb560
+// @f4 0x142afb560  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:258
 extern const void* hkbDockingGeneratorTypeInfo;
 extern const void* hkbDockingGeneratorTypeInfo_m_scopedName;
 extern void (*hkbDockingGeneratorTypeInfo_m_finishLoadedObjectFunction)();

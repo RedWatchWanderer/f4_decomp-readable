@@ -16,7 +16,7 @@
 #include "NiPoint4.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x1402001f0
+// @f4 0x1402001f0  shared/misc/Workshop.cpp:1531
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Workshop_lambda_711f7a2c_operator_call {

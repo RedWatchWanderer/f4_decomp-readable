@@ -23,7 +23,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/HUDComponentBase.h"
 
-// @f4 0x140a229d0
+// @f4 0x140a229d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDComponentBase_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -43,7 +43,7 @@ bool HUDComponentBase_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDComponentBase_lambda_3917b636_operator_call
 
-// @f4 0x140a22a20
+// @f4 0x140a22a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDComponentBase_lambda_4b841932_operator_call {
 struct Item
 {
@@ -81,7 +81,7 @@ bool Visitor::HUDComponentBase_lambda_4b841932_operator_call(Item* const& aHandl
 }
 }   // namespace ns_HUDComponentBase_lambda_4b841932_operator_call
 
-// @f4 0x140a22c10
+// @f4 0x140a22c10  game/interface/hud/HUDComponentBase.cpp:66
 struct MeterControl {
     char unknown[0x24];
 };
@@ -128,7 +128,7 @@ void HUDActionPointMeter::HUDComponentBase_UpdateHUDMode()
     displayState = state == 0;
 }
 
-// @f4 0x140a22ca0
+// @f4 0x140a22ca0  game/interface/hud/HUDComponentBase.cpp:79
 // src: reasoned name. An object with a byte at +0xf2.
 struct ByteAtf2 {
     char unk00[0xf2];
@@ -143,7 +143,7 @@ void HUDComponentBase_SetColor(ByteAtf2* object)
     BSGFxShaderFXTarget_SetToHUDColor(object, object->value);
 }
 
-// @f4 0x140a22cc0
+// @f4 0x140a22cc0  game/interface/hud/HUDComponentBase.cpp:127
 namespace ns_HUDComponentBase_EnableWidgetDisplay {
 // src: reasoned name. An object with a flag at +0xf1 and one at +0xc0.
 struct HUDComponentBase {
@@ -162,7 +162,7 @@ void HUDComponentBase::EnableWidgetDisplay()
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplay
 
-// @f4 0x140a22ce0
+// @f4 0x140a22ce0  game/interface/hud/HUDComponentBase.cpp:133
 namespace ns_HUDComponentBase_DisableWidgetDisplay {
 // src: reasoned name. An object with a flag at +0xf1 and one at +0xc0.
 struct HUDComponentBase {
@@ -181,7 +181,7 @@ void HUDComponentBase::DisableWidgetDisplay()
 }
 }   // namespace ns_HUDComponentBase_DisableWidgetDisplay
 
-// @f4 0x140a22d00
+// @f4 0x140a22d00  game/interface/hud/HUDComponentBase.cpp:142
 namespace ns_HUDComponentBase_EnableWidgetDisplayMS {
 extern uint64_t appTimer_uiLastTime;  // the current time stamp
 
@@ -206,7 +206,7 @@ void HUDComponentBase::EnableWidgetDisplayMS(uint32_t arMilliSecondsToDelayUntil
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplayMS
 
-// @f4 0x140a22d40
+// @f4 0x140a22d40  game/interface/hud/HUDComponentBase.cpp:148
 void HUDComponentBase_SetWidgetDisplayEnabled(int64_t self,char aEnabled)
 {
   if (aEnabled != '\0') {
@@ -219,7 +219,7 @@ void HUDComponentBase_SetWidgetDisplayEnabled(int64_t self,char aEnabled)
   return;
 }
 
-// @f4 0x140a22d70
+// @f4 0x140a22d70  game/interface/hud/HUDComponentBase.cpp:160
 namespace ns_HUDComponentBase_IsWidgetDisplayEnabled {
 extern uint64_t appTimer_uiLastTime;  // the current time stamp
 
@@ -243,7 +243,7 @@ bool HUDComponentBase::HUDComponentBase_IsWidgetDisplayEnabled() const
 }
 }   // namespace ns_HUDComponentBase_IsWidgetDisplayEnabled
 
-// @f4 0x140a22da0
+// @f4 0x140a22da0  game/interface/hud/HUDComponentBase.cpp:121
 // Stand-in for the unidentified class this flag setter belongs to;
 // only the byte field at 0xF0 is known so far.
 struct UnkA22DA0 {
@@ -288,7 +288,7 @@ void UnkA22DA0::HUDComponentBase_OnRegisterFlashElements()
     unkF0 = 1;
 }
 
-// @f4 0x140a22db0
+// @f4 0x140a22db0  game/interface/hud/HUDComponentBase.cpp:57
 namespace ns_HUDComponentBase_CanBeVisible {
 class HUDComponentBase;
 
@@ -334,7 +334,7 @@ bool HUDComponentBase::Impl_IsVisible()
 }
 }   // namespace ns_HUDComponentBase_CanBeVisible
 
-// @f4 0x140a22e10
+// @f4 0x140a22e10  game/interface/hud/HUDComponentBase.cpp:43
 // src: reasoned name. An object with a uint8_t field at +0xe4.
 struct FieldHolder_u8_e4 {
     char unk00[0xe4];
@@ -347,7 +347,7 @@ uint8_t HUDComponentBase_IsValidHUDMode(const FieldHolder_u8_e4* holder)
     return holder->field;
 }
 
-// @f4 0x140a22e20
+// @f4 0x140a22e20  game/interface/hud/HUDComponentBase.cpp:48
 struct Object
 {
     virtual void unk00();
@@ -374,7 +374,7 @@ void Object::HUDComponentBase_SetDisplayWarningColor(bool value)
     }
 }
 
-// @f4 0x140a22e40
+// @f4 0x140a22e40  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other);
@@ -389,7 +389,7 @@ Handle32& Handle32::HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x140a22e50
+// @f4 0x140a22e50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDComponentBase_lambda_0c82993f_operator_call {
 class RegistryItem;
 
@@ -409,7 +409,7 @@ bool HUDComponentBase_lambda_0c82993f_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDComponentBase_lambda_0c82993f_operator_call
 
-// @f4 0x140a22ed0
+// @f4 0x140a22ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDComponentBase_lambda_3961cbb6_operator_call {
 class RegistryItem;
 
@@ -429,7 +429,7 @@ bool HUDComponentBase_lambda_3961cbb6_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDComponentBase_lambda_3961cbb6_operator_call
 
-// @f4 0x140a22f60
+// @f4 0x140a22f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDComponentBase_lambda_59c1e923_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -442,7 +442,7 @@ bool HUDComponentBase_lambda_59c1e923_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDComponentBase_lambda_59c1e923_operator_call
 
-// @f4 0x140a22f80
+// @f4 0x140a22f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDComponentBase_lambda_59c1e923_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceHandle;
@@ -457,7 +457,7 @@ bool HUDComponentBase_lambda_59c1e923_helper_func_cdecl(const ResourceHandle& aH
 }
 }   // namespace ns_HUDComponentBase_lambda_59c1e923_helper_func_cdecl
 
-// @f4 0x140a22fd0
+// @f4 0x140a22fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDComponentBase_lambda_6622243a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -477,7 +477,7 @@ bool HUDComponentBase_lambda_6622243a_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDComponentBase_lambda_6622243a_operator_call
 
-// @f4 0x140a23020
+// @f4 0x140a23020  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -528,7 +528,7 @@ void* HUDComponentBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142a78e20
+// @f4 0x142a78e20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase {
 struct ReferenceObject;
 
@@ -555,7 +555,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDComponentBase
 
-// @f4 0x142a78e50
+// @f4 0x142a78e50  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -564,7 +564,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a78e60
+// @f4 0x142a78e60  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -578,7 +578,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a78eb0
+// @f4 0x142a78eb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase;
@@ -589,7 +589,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentB
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase
 
-// @f4 0x142a78ec0
+// @f4 0x142a78ec0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBase {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBase;
@@ -600,7 +600,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBase
 
-// @f4 0x142a78ed0
+// @f4 0x142a78ed0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase;
@@ -611,7 +611,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase
 
-// @f4 0x142a78ee0
+// @f4 0x142a78ee0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDComponentBase {
 extern float DEG_1_HUDComponentBase;
 extern float real_41700000;
@@ -623,7 +623,7 @@ void init_DEG_15_HUDComponentBase()
 }
 }   // namespace ns_init_DEG_15_HUDComponentBase
 
-// @f4 0x142a78f00
+// @f4 0x142a78f00  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDComponentBase;
 extern float DEG_1_HUDComponentBase;
 
@@ -632,7 +632,7 @@ void init_DEG_1_HUDComponentBase()
     DEG_1_HUDComponentBase = DEG_TO_RAD_HUDComponentBase;
 }
 
-// @f4 0x142a78f20
+// @f4 0x142a78f20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDComponentBase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -641,7 +641,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDComponentBase()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDComponentBase, 0);
 }
 
-// @f4 0x142a78f30
+// @f4 0x142a78f30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDComponentBase {
 extern float fHk2BSScaleSC_HUDComponentBase;
 extern float fBS2HkScaleSC_HUDComponentBase;
@@ -653,7 +653,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDComponentBase()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDComponentBase
 
-// @f4 0x142a78fc0
+// @f4 0x142a78fc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDComponentBase {
 extern float DEG_15_HUDComponentBase;
 extern float fMaxAngleToConsiderForwardC_HUDComponentBase;
@@ -664,7 +664,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDComponentBase()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDComponentBase
 
-// @f4 0x142a78fe0
+// @f4 0x142a78fe0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDComponentBase {
 extern float DEG_1_HUDComponentBase;
 extern float fSmallAngleS_HUDComponentBase;
@@ -675,7 +675,7 @@ void init_Movement_Constants_fSmallAngleS_HUDComponentBase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDComponentBase
 
-// @f4 0x142a79000
+// @f4 0x142a79000  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDComponentBase {
 extern float DEG_1_HUDComponentBase;
 extern float fSmallAngleSpeedS_HUDComponentBase;
@@ -686,7 +686,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDComponentBase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDComponentBase
 
-// @f4 0x142a79020
+// @f4 0x142a79020  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDComponentBase {
 extern float fBS2HkScaleSC_HUDComponentBase;
 extern float vBS2HkScaleSC_HUDComponentBase;
@@ -701,7 +701,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDComponentBase()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDComponentBase
 
-// @f4 0x142a79050
+// @f4 0x142a79050  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDComponentBase {
 extern float fHk2BSScaleSC_HUDComponentBase;
 extern float vHk2BSScaleSC_HUDComponentBase;

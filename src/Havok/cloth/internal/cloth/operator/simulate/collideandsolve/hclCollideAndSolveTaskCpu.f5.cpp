@@ -6,7 +6,7 @@
 #include "shared/hclRegularContactHandler.h"
 #include "types/hclPointContactPlanesShape.h"
 
-// @f4 0x14202de80
+// @f4 0x14202de80  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclCapsuleShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -311,7 +311,7 @@ template void _collectParticles<hclCapsuleShape>(
 }   // namespace ns_collectParticles_hclCapsuleShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14202e6a0
+// @f4 0x14202e6a0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclConvexGeometryShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -616,7 +616,7 @@ template void _collectParticles<hclConvexGeometryShape>(
 }   // namespace ns_collectParticles_hclConvexGeometryShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14202eec0
+// @f4 0x14202eec0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclConvexHeightFieldShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -961,7 +961,7 @@ template void _collectParticles<hclConvexHeightFieldShape>(
 }   // namespace ns_collectParticles_hclConvexHeightFieldShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14202f810
+// @f4 0x14202f810  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclConvexPlanesShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -1266,7 +1266,7 @@ template void _collectParticles<hclConvexPlanesShape>(
 }   // namespace ns_collectParticles_hclConvexPlanesShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x142030030
+// @f4 0x142030030  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclPlaneShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -1571,7 +1571,7 @@ template void _collectParticles<hclPlaneShape>(
 }   // namespace ns_collectParticles_hclPlaneShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x142030850
+// @f4 0x142030850  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclPointContactPlanesShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
@@ -1874,7 +1874,7 @@ template void _collectParticles<hclPointContactPlanesShape>(
 }   // namespace ns_collectParticles_hclPointContactPlanesShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x142031070
+// @f4 0x142031070  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetaskcollect.cxx:459
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_collectParticles_hclSphereShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection

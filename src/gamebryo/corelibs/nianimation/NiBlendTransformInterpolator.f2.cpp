@@ -14,7 +14,7 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 
-// @f4 0x141c24930
+// @f4 0x141c24930  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:51
 namespace ns_NiBlendTransformInterpolator_StoreSingleValue {
 
 // src: Gamebryo (NiSqrt, SSE form)
@@ -187,7 +187,7 @@ bool NiBlendTransformInterpolator::StoreSingleValue(float fTime, NiObjectNET* pk
 }
 }   // namespace ns_NiBlendTransformInterpolator_StoreSingleValue
 
-// @f4 0x141c24a40
+// @f4 0x141c24a40  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:82
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_NiBlendTransformInterpolator_BlendValues {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -573,7 +573,7 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET* pkInter
 }   // namespace ns_NiBlendTransformInterpolator_BlendValues
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141c25010
+// @f4 0x141c25010  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:225
 extern float NiBlendInterpolator_INVALID_TIME;
 
 uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
@@ -592,7 +592,7 @@ uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
     }
 }
 
-// @f4 0x141c25030
+// @f4 0x141c25030  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:246
 extern float NiBlendInterpolator_INVALID_TIME;
 
 uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, uint64_t kItem)
@@ -621,7 +621,7 @@ uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, 
     }
 }
 
-// @f4 0x142af0bc0
+// @f4 0x142af0bc0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator;
@@ -637,7 +637,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBlendTransformInterpolator = result;
 }
 
-// @f4 0x142af0be0
+// @f4 0x142af0be0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern float real_3f758559;
 extern float real_bf000000;
 extern float real_3f800a31;

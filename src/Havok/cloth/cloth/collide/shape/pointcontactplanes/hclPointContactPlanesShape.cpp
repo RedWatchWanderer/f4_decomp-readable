@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec3850
+// @f4 0x141ec3850  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.cpp:20
 struct Object
 {
 	void** pVtable;
@@ -26,7 +26,7 @@ Object* hclPointContactPlanesShape_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141ec3870
+// @f4 0x141ec3870  Havok/common/base/types/hkBaseTypes.h:753
 struct Self {
     int value;
 };
@@ -38,7 +38,7 @@ Self* hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape(Self* self, int va
     return self;
 }
 
-// @f4 0x141ec3880
+// @f4 0x141ec3880  Havok/cloth/cloth/collide/shape/hclShape.h:49
 extern "C" void* hclShape_vftable;
 
 struct hclShape {
@@ -70,7 +70,7 @@ void hclPointContactPlanesShape_dtor(void* self)
     *(void**)self = hkBaseObject_vftable;
 }
 
-// @f4 0x141ec38b0
+// @f4 0x141ec38b0  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:20
 namespace ns_hclPointContactPlanesShape_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -120,7 +120,7 @@ void* DeletehclPointContactPlanesShape(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclPointContactPlanesShape_scalar_deleting_dtor
 
-// @f4 0x141ec3970
+// @f4 0x141ec3970  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:37
 class hclPointContactPlanesShape;
 
 hclPointContactPlanesShape* hclPointContactPlanesShape_createTransformedShapeVirtual(hclPointContactPlanesShape* self)
@@ -128,7 +128,7 @@ hclPointContactPlanesShape* hclPointContactPlanesShape_createTransformedShapeVir
     return self;
 }
 
-// @f4 0x141ec3980
+// @f4 0x141ec3980  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.inl:19
 namespace ns_hclPointContactPlanesShape_getClosestPoint4 {
 struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
@@ -179,7 +179,7 @@ void hclPointContactPlanesShape::getClosestPoint4(
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4
 
-// @f4 0x141ec3ad0
+// @f4 0x141ec3ad0  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:37
 namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual {
 struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
@@ -229,7 +229,7 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual
 
-// @f4 0x141ec3c80
+// @f4 0x141ec3c80  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:37
 struct Vector4Table
 {
     uint8_t unk00[0x18];

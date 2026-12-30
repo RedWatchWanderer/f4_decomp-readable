@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141dedf30
+// @f4 0x141dedf30  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:110
 namespace ns_finishLoadedObjecthkbCustomTestGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbCustomTestGenerator(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGenerator
 
-// @f4 0x141dedf50
+// @f4 0x141dedf50  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkbCustomTestGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbCustomTestGenerator(hkbCustomTestGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGenerator
 
-// @f4 0x141dedf60
+// @f4 0x141dedf60  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:120
 namespace ns_getVtablehkbCustomTestGenerator {
 void hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t value);
 
@@ -50,7 +50,7 @@ uint64_t getVtablehkbCustomTestGenerator()
 }
 }   // namespace ns_getVtablehkbCustomTestGenerator
 
-// @f4 0x141dedf90
+// @f4 0x141dedf90  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:793
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -63,7 +63,7 @@ void finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorAnnotatedTypes
 
-// @f4 0x141dedfb0
+// @f4 0x141dedfb0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:799
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -80,7 +80,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(hkbCustomTestGenera
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes
 
-// @f4 0x141dedfc0
+// @f4 0x141dedfc0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:803
 namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes {
 // src: PC_PDB_2019 0x141dedfc0
 
@@ -321,7 +321,7 @@ void* getVtablehkbCustomTestGeneratorAnnotatedTypes()
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes
 
-// @f4 0x141dedff0
+// @f4 0x141dedff0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:986
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -332,7 +332,7 @@ void finishLoadedObjecthkbCustomTestGeneratorBoneTypes(void* apThis)
 		hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141dee010
+// @f4 0x141dee010  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:992
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -349,7 +349,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes(hkbCustomTestGeneratorBo
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorBoneTypes
 
-// @f4 0x141dee020
+// @f4 0x141dee020  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:996
 namespace ns_getVtablehkbCustomTestGeneratorBoneTypes {
 void hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t zero);
 
@@ -361,7 +361,7 @@ void* getVtablehkbCustomTestGeneratorBoneTypes()
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorBoneTypes
 
-// @f4 0x141dee050
+// @f4 0x141dee050  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1434
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorComplexTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -374,7 +374,7 @@ void finishLoadedObjecthkbCustomTestGeneratorComplexTypes(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorComplexTypes
 
-// @f4 0x141dee070
+// @f4 0x141dee070  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1440
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -391,7 +391,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes(hkbCustomTestGenerato
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorComplexTypes
 
-// @f4 0x141dee080
+// @f4 0x141dee080  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1444
 namespace ns_getVtablehkbCustomTestGeneratorComplexTypes {
 void hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(void* buffer, int value);
 
@@ -403,7 +403,7 @@ void* getVtablehkbCustomTestGeneratorComplexTypes()
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorComplexTypes
 
-// @f4 0x141dee0b0
+// @f4 0x141dee0b0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1538
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -414,7 +414,7 @@ void finishLoadedObjecthkbCustomTestGeneratorHiddenTypes(void* apThis)
 		hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141dee0d0
+// @f4 0x141dee0d0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1544
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -431,7 +431,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes(hkbCustomTestGenerator
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorHiddenTypes
 
-// @f4 0x141dee0e0
+// @f4 0x141dee0e0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1548
 namespace ns_getVtablehkbCustomTestGeneratorHiddenTypes {
 // src: REASONED - constructs an hkbCustomTestGeneratorHiddenTypes on the stack (zeroed finish flag)
 // and returns the pointer-sized field at its start. Its constructor is not named in the shared map.
@@ -460,7 +460,7 @@ void *getVtablehkbCustomTestGeneratorHiddenTypes()
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorHiddenTypes
 
-// @f4 0x141dee110
+// @f4 0x141dee110  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1628
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -473,7 +473,7 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypes(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypes
 
-// @f4 0x141dee130
+// @f4 0x141dee130  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1634
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -490,7 +490,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes(hkbCustomTestGenerator
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypes
 
-// @f4 0x141dee140
+// @f4 0x141dee140  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1638
 namespace ns_getVtablehkbCustomTestGeneratorNestedTypes {
 void hkbCustomTestGeneratorNestedTypes_ctor(void* buffer, uint32_t flags);
 
@@ -502,7 +502,7 @@ void* getVtablehkbCustomTestGeneratorNestedTypes()
 }
 }   // namespace ns_getVtablehkbCustomTestGeneratorNestedTypes
 
-// @f4 0x141dee170
+// @f4 0x141dee170  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1970
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -515,7 +515,7 @@ void finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
-// @f4 0x141dee190
+// @f4 0x141dee190  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1976
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -532,7 +532,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase(hkbCustomTestGener
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorNestedTypesBase
 
-// @f4 0x141dee1a0
+// @f4 0x141dee1a0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1980
 void hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(void* out, uint32_t flags);
 
 void* getVtablehkbCustomTestGeneratorNestedTypesBase()
@@ -542,7 +542,7 @@ void* getVtablehkbCustomTestGeneratorNestedTypesBase()
     return *(void**)buffer;
 }
 
-// @f4 0x141dee1d0
+// @f4 0x141dee1d0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2429
 namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -555,7 +555,7 @@ void finishLoadedObjecthkbCustomTestGeneratorSimpleTypes(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCustomTestGeneratorSimpleTypes
 
-// @f4 0x141dee1f0
+// @f4 0x141dee1f0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2435
 namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -572,7 +572,7 @@ void cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes(hkbCustomTestGenerator
 }
 }   // namespace ns_cleanupLoadedObjecthkbCustomTestGeneratorSimpleTypes
 
-// @f4 0x142b03ee0
+// @f4 0x142b03ee0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:783
 namespace ns_init_hkbCustomTestGeneratorAnnotatedTypesClass {
 extern unsigned char hkbCustomTestGeneratorAnnotatedTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorAnnotatedTypesClass[];
@@ -586,7 +586,7 @@ void init_hkbCustomTestGeneratorAnnotatedTypesClass()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorAnnotatedTypesClass
 
-// @f4 0x142b03f50
+// @f4 0x142b03f50  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:825
 namespace ns_init_hkbCustomTestGeneratorAnnotatedTypesTypeInfo {
 extern const char* hkbCustomTestGeneratorAnnotatedTypesTypeInfo;
 extern const char* hkbCustomTestGeneratorAnnotatedTypesTypeInfo_m_scopedName;
@@ -610,7 +610,7 @@ void init_hkbCustomTestGeneratorAnnotatedTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorAnnotatedTypesTypeInfo
 
-// @f4 0x142b03fb0
+// @f4 0x142b03fb0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:976
 extern unsigned char hkbCustomTestGeneratorBoneTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorBoneTypesClass[];
 extern unsigned char hkbCustomTestGeneratorNestedTypesClass[];
@@ -622,7 +622,7 @@ void init_hkbCustomTestGeneratorBoneTypesClass()
     hkClass_ctor(hkbCustomTestGeneratorBoneTypesClass, "hkbCustomTestGeneratorBoneTypes", hkbCustomTestGeneratorNestedTypesClass, 1472, 0, 0, 0, 0, hkbCustomTestGeneratorBoneTypesClass_Members, 14, 0, 0, 0, 0);
 }
 
-// @f4 0x142b04020
+// @f4 0x142b04020  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1018
 namespace ns_init_hkbCustomTestGeneratorBoneTypesTypeInfo {
 extern const char* hkbCustomTestGeneratorBoneTypesTypeInfo;
 extern const char* hkbCustomTestGeneratorBoneTypesTypeInfo_m_scopedName;
@@ -646,7 +646,7 @@ void init_hkbCustomTestGeneratorBoneTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorBoneTypesTypeInfo
 
-// @f4 0x142b04080
+// @f4 0x142b04080  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:100
 namespace ns_init_hkbCustomTestGeneratorClass {
 extern unsigned char hkbCustomTestGenerator_Members[];
 extern unsigned char hkbCustomTestGenerator_Attributes[];
@@ -661,7 +661,7 @@ void init_hkbCustomTestGeneratorClass()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorClass
 
-// @f4 0x142b040f0
+// @f4 0x142b040f0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1424
 namespace ns_init_hkbCustomTestGeneratorComplexTypesClass {
 extern unsigned char hkbCustomTestGeneratorComplexTypesEnums[];
 extern unsigned char hkbCustomTestGeneratorComplexTypesClass_Members[];
@@ -676,7 +676,7 @@ void init_hkbCustomTestGeneratorComplexTypesClass()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorComplexTypesClass
 
-// @f4 0x142b04160
+// @f4 0x142b04160  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1383
 extern void* hkbCustomTestGeneratorComplexTypesCustomEnumEnum;
 extern void* hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
 extern void* hkbCustomTestGeneratorComplexTypesClass_Members_4_m_enum;
@@ -733,7 +733,7 @@ void* init_hkbCustomTestGeneratorComplexTypesClass_Members()
     return hkbCustomTestGeneratorComplexTypesCustomFlagEnum;
 }
 
-// @f4 0x142b04220
+// @f4 0x142b04220  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1466
 namespace ns_init_hkbCustomTestGeneratorComplexTypesTypeInfo {
 extern const void* hkbCustomTestGeneratorComplexTypesTypeInfo;
 extern const void* hkbCustomTestGeneratorComplexTypesTypeInfo_m_scopedName;
@@ -759,7 +759,7 @@ void init_hkbCustomTestGeneratorComplexTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorComplexTypesTypeInfo
 
-// @f4 0x142b04280
+// @f4 0x142b04280  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1528
 namespace ns_init_hkbCustomTestGeneratorHiddenTypesClass {
 extern unsigned char hkbCustomTestGeneratorHiddenTypes_Members[];
 extern unsigned char hkbReferencePoseGeneratorClass[];
@@ -773,7 +773,7 @@ void init_hkbCustomTestGeneratorHiddenTypesClass()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorHiddenTypesClass
 
-// @f4 0x142b042f0
+// @f4 0x142b042f0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1570
 namespace ns_init_hkbCustomTestGeneratorHiddenTypesTypeInfo {
 extern const void* hkbCustomTestGeneratorHiddenTypesTypeInfo;
 extern const void* hkbCustomTestGeneratorHiddenTypesTypeInfo_m_scopedName;
@@ -799,7 +799,7 @@ void init_hkbCustomTestGeneratorHiddenTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorHiddenTypesTypeInfo
 
-// @f4 0x142b04350
+// @f4 0x142b04350  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1960
 extern unsigned char hkbCustomTestGeneratorNestedTypesBaseClass_Members[];
 extern unsigned char hkbCustomTestGeneratorComplexTypesClass[];
 extern unsigned char hkbCustomTestGeneratorNestedTypesBaseClass[];
@@ -811,7 +811,7 @@ void init_hkbCustomTestGeneratorNestedTypesBaseClass()
     hkClass_ctor(hkbCustomTestGeneratorNestedTypesBaseClass, "hkbCustomTestGeneratorNestedTypesBase", hkbCustomTestGeneratorComplexTypesClass, 704, 0, 0, 0, 0, hkbCustomTestGeneratorNestedTypesBaseClass_Members, 23, 0, 0, 0, 0);
 }
 
-// @f4 0x142b043c0
+// @f4 0x142b043c0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2002
 namespace ns_init_hkbCustomTestGeneratorNestedTypesBaseTypeInfo {
 extern const char* hkbCustomTestGeneratorNestedTypesBaseTypeInfo;
 extern const char* hkbCustomTestGeneratorNestedTypesBaseTypeInfo_m_scopedName;
@@ -835,7 +835,7 @@ void init_hkbCustomTestGeneratorNestedTypesBaseTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorNestedTypesBaseTypeInfo
 
-// @f4 0x142b04420
+// @f4 0x142b04420  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1618
 namespace ns_init_hkbCustomTestGeneratorNestedTypesClass {
 extern unsigned char hkbCustomTestGeneratorNestedTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorNestedTypesClass[];
@@ -849,7 +849,7 @@ void init_hkbCustomTestGeneratorNestedTypesClass()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorNestedTypesClass
 
-// @f4 0x142b04490
+// @f4 0x142b04490  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:1660
 namespace ns_init_hkbCustomTestGeneratorNestedTypesTypeInfo {
 extern const char* hkbCustomTestGeneratorNestedTypesTypeInfo;
 extern const char* hkbCustomTestGeneratorNestedTypesTypeInfo_m_scopedName;
@@ -873,7 +873,7 @@ void init_hkbCustomTestGeneratorNestedTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorNestedTypesTypeInfo
 
-// @f4 0x142b044f0
+// @f4 0x142b044f0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2419
 extern unsigned char hkbCustomTestGeneratorSimpleTypesClass_Members[];
 extern unsigned char hkbCustomTestGeneratorSimpleTypes_Default[];
 extern unsigned char hkbCustomTestGeneratorHiddenTypesClass[];
@@ -886,7 +886,7 @@ void init_hkbCustomTestGeneratorSimpleTypesClass()
     hkClass_ctor(hkbCustomTestGeneratorSimpleTypesClass, "hkbCustomTestGeneratorSimpleTypes", hkbCustomTestGeneratorHiddenTypesClass, 256, 0, 0, 0, 0, hkbCustomTestGeneratorSimpleTypesClass_Members, 29, hkbCustomTestGeneratorSimpleTypes_Default, 0, 0, 0);
 }
 
-// @f4 0x142b04560
+// @f4 0x142b04560  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2461
 namespace ns_init_hkbCustomTestGeneratorSimpleTypesTypeInfo {
 extern const void* hkbCustomTestGeneratorSimpleTypesTypeInfo;
 extern const void* hkbCustomTestGeneratorSimpleTypesTypeInfo_m_scopedName;
@@ -912,7 +912,7 @@ void init_hkbCustomTestGeneratorSimpleTypesTypeInfo()
 }
 }   // namespace ns_init_hkbCustomTestGeneratorSimpleTypesTypeInfo
 
-// @f4 0x142b045c0
+// @f4 0x142b045c0  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:142
 namespace ns_init_hkbCustomTestGeneratorTypeInfo {
 extern const char* hkbCustomTestGeneratorTypeInfo;
 extern const char* hkbCustomTestGeneratorTypeInfo_m_scopedName;

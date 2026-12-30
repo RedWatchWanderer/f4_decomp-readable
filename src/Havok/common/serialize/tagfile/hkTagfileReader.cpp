@@ -6,7 +6,7 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x1417e29a0
+// @f4 0x1417e29a0  Havok/common/serialize/tagfile/hkTagfileReader.cpp:14
 // src: PC_PDB_2019 0x1417e29a0
 
 struct hkEnum_int {

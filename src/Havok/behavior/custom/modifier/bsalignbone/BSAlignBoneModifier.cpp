@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f5b420
+// @f4 0x141f5b420  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:55
 // Havok part of the modifier (an interface class); its out-of-line set-up builds the base object.
 class __declspec(novtable) hkbAlignBoneModifier {
 public:
@@ -52,7 +52,7 @@ BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : target(mode)
         flags = 0x7e;
 }
 
-// @f4 0x141f5b470
+// @f4 0x141f5b470  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:89
 namespace ns_BSAlignBoneModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -116,7 +116,7 @@ void BSAlignBoneModifier::BSAlignBoneModifier_dtor()
 }
 }   // namespace ns_BSAlignBoneModifier_dtor
 
-// @f4 0x141f5bac0
+// @f4 0x141f5bac0  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.h:29
 namespace ns_BSAlignBoneModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -144,7 +144,7 @@ void* BSAlignBoneModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSAlignBoneModifier_operator_new
 
-// @f4 0x141f5baf0
+// @f4 0x141f5baf0  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.h:29
 namespace ns_BSAlignBoneModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -231,7 +231,7 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 }
 }   // namespace ns_BSAlignBoneModifier_scalar_deleting_dtor
 
-// @f4 0x141f5bbc0
+// @f4 0x141f5bbc0  Havok/behavior/custom/modifier/bsalignbone/BSIAlignBoneModifierSingleton.h:44
 class Type;
 
 class Type

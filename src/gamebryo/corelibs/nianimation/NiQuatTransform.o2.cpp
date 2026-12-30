@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c1c000
+// @f4 0x141c1c000  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:173
 uint64_t NiPoint3_LoadBinary();
 uint64_t NiQuaternion_LoadBinary(uint64_t, uint64_t);
 class DispatchInterface141c1c000_38 {
@@ -30,7 +30,7 @@ uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
     return callResult3;
 }
 
-// @f4 0x141c1c050
+// @f4 0x141c1c050  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:180
 struct NiBinaryStream
 {
     virtual ~NiBinaryStream();
@@ -73,7 +73,7 @@ void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* kStream)
     stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->scale, sizeof(transform->scale));
 }
 
-// @f4 0x142af0930
+// @f4 0x142af0930  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:25
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

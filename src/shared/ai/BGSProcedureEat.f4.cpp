@@ -14,7 +14,7 @@
 #include "types/TESPackage.h"
 #include "enums/DEFAULT_OBJECT.h"
 
-// @f4 0x1406cbc20
+// @f4 0x1406cbc20  shared/ai/BGSProcedureEat.cpp:108
 namespace ns_BGSProcedureEat_Process {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -299,7 +299,7 @@ void BGSProcedureEat::Process(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureEat_Process
 
-// @f4 0x1406cc180
+// @f4 0x1406cc180  shared/ai/BGSProcedureEat.cpp:229
 namespace ns_BGSProcedureEatExecState_ProcessHigh {
 class BGSProcedureEatExecState;
 class AIProcess;
@@ -539,7 +539,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
 }
 }   // namespace ns_BGSProcedureEatExecState_ProcessHigh
 
-// @f4 0x1406ccd90
+// @f4 0x1406ccd90  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1f523da6 {
 struct Manager;
 struct Inner {
@@ -597,7 +597,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1f523da6
 
-// @f4 0x1406cd170
+// @f4 0x1406cd170  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

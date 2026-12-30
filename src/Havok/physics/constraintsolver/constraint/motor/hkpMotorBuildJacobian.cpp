@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "types/hkp1dMotorSolverInfo.h"
 
-// @f4 0x141a7ac90
+// @f4 0x141a7ac90  Havok/physics/constraintsolver/constraint/motor/hkpMotorBuildJacobian.cpp:37
 struct hkpConstraintQueryParameters
 {
     float m_subStepDeltaTime;
@@ -169,7 +169,7 @@ extern "C" void hkCalcMotorData(const hkpConstraintMotor* someMotor,
     output->m_damping = damping;
 }
 
-// @f4 0x141a7aeb0
+// @f4 0x141a7aeb0  Havok/physics/constraintsolver/constraint/motor/hkpMotorBuildJacobian.cpp:167
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearVelocityMotorBeginJacobian {
 // src: PC_PDB_2019 0x141a7aeb0 (hk1dLinearVelocityMotorBeginJacobian, motor/hkpmotorbuildjacobian.cpp:167-174 per the PDB line map);
@@ -248,7 +248,7 @@ void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& directionOfConstrain
 }   // namespace ns_hk1dLinearVelocityMotorBeginJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a7b000
+// @f4 0x141a7b000  Havok/physics/constraintsolver/constraint/motor/hkpMotorBuildJacobian.cpp:179
 struct hk1dLinearVelocityMotorInfo {
     float targetVelocity;
     float tau;
@@ -303,7 +303,7 @@ extern "C" void hk1dLinearVelocityMotorCommitJacobian(
     out->jacobianSchemas = schema + 1;
 }
 
-// @f4 0x141a7b070
+// @f4 0x141a7b070  Havok/common/base/types/hkBaseTypes.h:878
 // src: PC_PDB_2019 0x141a7b070  hkpConstraintQueryStepInfo const* hkPadSpu<hkpConstraintQueryStepInfo const*>::operator->(void) const
 struct hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow
 {
@@ -316,7 +316,7 @@ void* hkPadSpu_hkpConstraintQueryStepInfo_operator_arrow::getPtr() const
     return ptr;
 }
 
-// @f4 0x141a7b080
+// @f4 0x141a7b080  Havok/physics/constraintsolver/jacobian/hkpJacobian1dLinearMotorSchema.h:23
 namespace ns_hkpJacobian1dLinearMotorSchema_init1dLinearMotor {
 
 struct hkp1Lin2AngJacobian

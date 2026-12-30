@@ -22,7 +22,7 @@
 #include "types/PortalLinkedRefData.h"
 #include "types/RoomRefData.h"
 
-// @f4 0x1400b5a30
+// @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -74,7 +74,7 @@ bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocat
     return false;
 }
 
-// @f4 0x1400b5bd0
+// @f4 0x1400b5bd0  bscore/bstbtree.h:291
 struct BTreeNode
 {
     uint32_t key;
@@ -162,7 +162,7 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
     return inserted;
 }
 
-// @f4 0x1400b5d00
+// @f4 0x1400b5d00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct FormIdEntry
 {
@@ -201,7 +201,7 @@ void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatt
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x1400b5df0
+// @f4 0x1400b5df0  game/magic/MagicCaster.h:189
 class MagicCaster;
 
 // src: RTTI and CommonLibF4, MagicCaster::SetDualCasting, slot 0x18.
@@ -209,7 +209,7 @@ extern "C" void MagicCaster_SetDualCasting(MagicCaster*, bool)
 {
 }
 
-// @f4 0x1400b5e00
+// @f4 0x1400b5e00  shared/extradata/ExtraDataObjects.h:2918
 // A record whose status word sits at 0x30.
 struct StatusRecord
 {
@@ -234,7 +234,7 @@ void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t status)
     record->status = status;
 }
 
-// @f4 0x1400b5e10
+// @f4 0x1400b5e10  shared/extradata/ExtraDataObjects.h:4103
 namespace ns_ExtraEssentialProtected_SetEssential {
 // Stand-in for the owner class until include/ defines it.
 struct ExtraEssentialProtected {
@@ -247,7 +247,7 @@ struct ExtraEssentialProtected {
 void ExtraEssentialProtected::SetEssential(bool aStatus) { Essential = aStatus; }
 }   // namespace ns_ExtraEssentialProtected_SetEssential
 
-// @f4 0x1400b5e20
+// @f4 0x1400b5e20  shared/extradata/ExtraDataList.h:739
 namespace ns_BSExtraData_SetExtraType {
 // Stand-in for the owner class until include/ defines it.
 struct BSExtraData {
@@ -260,11 +260,11 @@ struct BSExtraData {
 void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
-// @f4 0x1400b5e30
+// @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
 struct Flags18 { char pad[0x18]; uint32_t flags; };
 void SetFlagMask(Flags18* s, uint32_t mask, bool set) { if (set) s->flags |= mask; else s->flags &= ~mask; }
 
-// @f4 0x1400b5e40
+// @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
 {
   ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
@@ -273,7 +273,7 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
   return;
 }
 
-// @f4 0x1400b5e60
+// @f4 0x1400b5e60  shared/extradata/MapMarkerData.h:172
 // Stand-in for the owner class until include/ defines it.
 struct MapMarkerData {
     uint8_t unknown0[16];
@@ -284,7 +284,7 @@ struct MapMarkerData {
 // Stores the incoming value into the object's field.
 void MapMarkerData::SetFlags(bool value) { cFlags = value; }
 
-// @f4 0x1400b5e70
+// @f4 0x1400b5e70  game/savegame/buffers/BGSSaveFormBuffer.h:46
 struct BGSSaveFormBuffer {
     uint64_t unk00;
     uint64_t Buffer;
@@ -299,7 +299,7 @@ void BGSSaveFormBuffer::SetForm(TESForm* value) {
     pForm = value;
 }
 
-// @f4 0x1400b5e80
+// @f4 0x1400b5e80  bscore/bstbtree.h:188
 struct Src {
     unsigned int a;          // 0
     unsigned int unk04;      // 4
@@ -319,7 +319,7 @@ void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int i
     self->arrB[index + 1] = src->b;
 }
 
-// @f4 0x1400b5ea0
+// @f4 0x1400b5ea0  shared/tesforms/world/TESObjectREFR.h:2100
 void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char auiArg1)
@@ -327,7 +327,7 @@ void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char auiA
 	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)auiArg1);
 }
 
-// @f4 0x1400b5eb0
+// @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157
 namespace ns_ExtraEnableStateParent_SetInverse {
 struct Record
 {
@@ -345,7 +345,7 @@ void SetFirstFlag(Record* record, bool abVal)
 }
 }   // namespace ns_ExtraEnableStateParent_SetInverse
 
-// @f4 0x1400b5ec0
+// @f4 0x1400b5ec0  bscore/BSSimpleList.inl:62
 // src: reasoned - copies the source integer only when it is nonzero.
 void CopyNonzeroInteger(unsigned int* destination, const unsigned int* source)
 {
@@ -353,20 +353,20 @@ void CopyNonzeroInteger(unsigned int* destination, const unsigned int* source)
         *destination = *source;
 }
 
-// @f4 0x1400b5ed0
+// @f4 0x1400b5ed0  shared/extradata/ExtraDataObjects.h:2390
 // Stores a 32-bit value through the destination pointer.
 void CollisionData_SetLayer(int* dst, int value)
 {
     *dst = value;
 }
 
-// @f4 0x1400b5ee0
+// @f4 0x1400b5ee0  bscore/bstbtree.h:182
 void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
 {
     values[static_cast<unsigned __int64>(index) + 4] = value;
 }
 
-// @f4 0x1400b5ef0
+// @f4 0x1400b5ef0  bsmain/BSCurrent.h:73
 // src: reasoned name
 
 void* BSCurrent_Velocities_SetVel(void*, void*);
@@ -376,14 +376,14 @@ void* BSCurrent_Velocities_SetLinear3(char* rcx, char* rdx)
     return BSCurrent_Velocities_SetVel(rdx, rcx);
 }
 
-// @f4 0x1400b5f00
+// @f4 0x1400b5f00  bsmain/BSOcclusionPlane.h:115
 // src: reasoned - assigns a 64-bit slot after thirty-four leading slots.
 void SetIndexedSlot34(unsigned __int64* values, int index, unsigned __int64 value)
 {
     values[static_cast<__int64>(index) + 34] = value;
 }
 
-// @f4 0x1400b5f10
+// @f4 0x1400b5f10  game/savegame/buffers/BGSLoadFormBuffer.h:88
 namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData {
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
@@ -400,7 +400,7 @@ void BGSLoadFormData::SetLoadingPackageFromExtraData(bool abValue)
 }
 }   // namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData
 
-// @f4 0x1400b5f30
+// @f4 0x1400b5f30  bsmain/BSPortal.h:134
 namespace ns_BSPortal_SetMultiBoundRoomLeft {
 class BSMultiBoundRoom;
 struct BSPortal {
@@ -412,7 +412,7 @@ struct BSPortal {
 void BSPortal::SetMultiBoundRoomLeft(BSMultiBoundRoom* apRoom) { m_value = apRoom; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomLeft
 
-// @f4 0x1400b5f40
+// @f4 0x1400b5f40  bsmain/BSPortal.h:137
 namespace ns_BSPortal_SetMultiBoundRoomRight {
 class BSMultiBoundRoom;
 struct BSPortal {
@@ -424,7 +424,7 @@ struct BSPortal {
 void BSPortal::SetMultiBoundRoomRight(BSMultiBoundRoom* apRoom) { m_value = apRoom; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
-// @f4 0x1400b5f50
+// @f4 0x1400b5f50  shared/extradata/ExtraDataObjects.h:2296
 struct ExtraOcclusionPlaneRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -437,7 +437,7 @@ void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLi
     pData = value;
 }
 
-// @f4 0x1400b5f60
+// @f4 0x1400b5f60  game/savegame/buffers/BGSLoadFormBuffer.h:73
 namespace ns_BGSLoadFormData_SetOldChangeFlags {
 // Stand-in for the owner class until include/ defines it.
 struct BGSLoadFormData {
@@ -450,7 +450,7 @@ struct BGSLoadFormData {
 void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = aiChangeFlags; }
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
-// @f4 0x1400b5f70
+// @f4 0x1400b5f70  shared/extradata/ExtraDataObjects.h:872
 // ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
@@ -460,7 +460,7 @@ struct ExtraReferenceHandles {
 };
 void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
 
-// @f4 0x1400b5f80
+// @f4 0x1400b5f80  shared/extradata/ExtraDataObjects.h:2236
 struct ExtraPatrolRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -473,7 +473,7 @@ void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* value) {
     pPatrolData = value;
 }
 
-// @f4 0x1400b5f90
+// @f4 0x1400b5f90  shared/extradata/ExtraDataObjects.h:1159
 namespace ns_ExtraEnableStateParent_SetPopIn {
 struct Record
 {
@@ -491,7 +491,7 @@ void SetSecondFlag(Record* record, bool abVal)
 }
 }   // namespace ns_ExtraEnableStateParent_SetPopIn
 
-// @f4 0x1400b5fa0
+// @f4 0x1400b5fa0  shared/extradata/ExtraDataObjects.h:1161
 namespace ns_ExtraEnableStateParent_SetPopOut {
 struct Record
 {
@@ -509,7 +509,7 @@ void SetThirdFlag(Record* record, bool abVal)
 }
 }   // namespace ns_ExtraEnableStateParent_SetPopOut
 
-// @f4 0x1400b5fb0
+// @f4 0x1400b5fb0  shared/extradata/ExtraDataObjects.h:2329
 struct ExtraPortalRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -522,7 +522,7 @@ void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* value) {
     pData = value;
 }
 
-// @f4 0x1400b5fc0
+// @f4 0x1400b5fc0  shared/extradata/ExtraDataObjects.h:4105
 // Stand-in for the owner class until include/ defines it.
 struct ExtraEssentialProtected {
     uint8_t unknown0[25];
@@ -533,7 +533,7 @@ struct ExtraEssentialProtected {
 // Stores the incoming value into the object's field.
 void ExtraEssentialProtected::SetProtected(bool value) { Protected = value; }
 
-// @f4 0x1400b5fd0
+// @f4 0x1400b5fd0  game/savegame/buffers/BGSLoadFormBuffer.h:84
 struct BGSLoadFormData {
     unsigned char unk00[0x20];
     unsigned short usFlags;   // 0x20
@@ -548,7 +548,7 @@ void BGSLoadFormData::SetReconstructedForm(bool set)
         usFlags &= (unsigned short)0xfff7;
 }
 
-// @f4 0x1400b5ff0
+// @f4 0x1400b5ff0  shared/extradata/ExtraDataObjects.h:548
 // ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
@@ -558,13 +558,13 @@ struct ExtraOriginalReference {
 };
 void ExtraOriginalReference::SetReference(int* src) { hReference = *src; }
 
-// @f4 0x1400b6000
+// @f4 0x1400b6000  bscore/bstbtree.h:186
 void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
 {
     values[static_cast<unsigned __int64>(index + 1u) + 4] = value;
 }
 
-// @f4 0x1400b6010
+// @f4 0x1400b6010  shared/extradata/ExtraDataObjects.h:2363
 struct ExtraRoomRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -577,7 +577,7 @@ void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* value) {
     pData = value;
 }
 
-// @f4 0x1400b6020
+// @f4 0x1400b6020  bscore/BSTArray.inl:380
 namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -612,7 +612,7 @@ bool BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize(PointerArray* array,
 }
 }   // namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b60b0
+// @f4 0x1400b60b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -647,7 +647,7 @@ bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList(PointerArra
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_ExtraDataList
 
-// @f4 0x1400b6140
+// @f4 0x1400b6140  bscore/BSTArray.inl:380
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount,
@@ -685,7 +685,7 @@ bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t 
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b61d0
+// @f4 0x1400b61d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize {
 struct FACTION_RANK
 {
@@ -751,7 +751,7 @@ bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b62c0
+// @f4 0x1400b62c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize {
 struct ArrayEntry
 {
@@ -818,7 +818,7 @@ bool BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize(EntryArra
 }
 }   // namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b63b0
+// @f4 0x1400b63b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_SetSize {
 struct ExtraGuardedRefData_GuardInfo;  // ExtraGuardedRefData::GuardInfo
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -856,7 +856,7 @@ bool ExtraGuardedRefData_GuardInfoArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b6440
+// @f4 0x1400b6440  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetSize {
 // BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
 union SmallArrayBuffer
@@ -953,7 +953,7 @@ done:
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetSize
 
-// @f4 0x1400b6500
+// @f4 0x1400b6500  bscore/BSTArray.inl:380
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize {
 struct FloatArray_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize {
     BSTArrayHeapAllocator allocator;
@@ -1007,7 +1007,7 @@ bool BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize(FloatArray_BSTArray_AITi
 }
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b6610
+// @f4 0x1400b6610  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_SetSize {
 struct TBO_InstanceData
 {
@@ -1100,7 +1100,7 @@ bool BSTArray_BGSObjectInstance::BSTArray_BGSObjectInstance_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1400b6710
+// @f4 0x1400b6710  bscore/BSTArray.inl:380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1208,13 +1208,13 @@ bool BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::SetSize(u
 }   // namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1400b6800
+// @f4 0x1400b6800  game/magic/MagicCaster.h:150
 // Does nothing (an empty override or callback).
 void MagicCaster_SetSkipCheckCast()
 {
 }
 
-// @f4 0x1400b6810
+// @f4 0x1400b6810  shared/extradata/ExtraDataObjects.h:2498
 // Stand-in for the owner class until include/ defines it.
 struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
@@ -1225,7 +1225,7 @@ struct ExtraSayToTopicInfo {
 // Stores the incoming value into the object's field.
 void ExtraSayToTopicInfo::SetSoundID(unsigned int value) { SoundID = value; }
 
-// @f4 0x1400b6820
+// @f4 0x1400b6820  bscore/BSTScatterTable.h:221
 struct ThreeInts {
     int first;
     int second;
@@ -1240,7 +1240,7 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
     ptr->fourth = value;
 }
 
-// @f4 0x1400b6830
+// @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
 // ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
@@ -1250,7 +1250,7 @@ struct ExtraHeadingTarget {
 };
 void ExtraHeadingTarget::SetTarget(int* src) { hTarget = *src; }
 
-// @f4 0x1400b68f0
+// @f4 0x1400b68f0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle {
 struct Object
 {
@@ -1272,13 +1272,13 @@ void BSTBTreePolicy_ShiftRight_BSPointerHandle(Object* apNode, uint32_t auiStart
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSPointerHandle
 
-// @f4 0x1400b69c0
+// @f4 0x1400b69c0  game/magic/MagicCaster.h:105
 // Does nothing (an empty override or callback).
 void MagicCaster_SpellCast()
 {
 }
 
-// @f4 0x1400b69d0
+// @f4 0x1400b69d0  game/magic/MagicCaster.h:92
 void MagicCaster_ReleaseCast(void*, int, unsigned char);
 
 void MagicCaster_StartCastImpl(void* apArg1)
@@ -1286,7 +1286,7 @@ void MagicCaster_StartCastImpl(void* apArg1)
     MagicCaster_ReleaseCast(apArg1, 0, 1);
 }
 
-// @f4 0x1400b69e0
+// @f4 0x1400b69e0  game/magic/MagicCaster.h:90
 struct Object;
 void MagicCaster_StartReady(Object* object);
 
@@ -1297,17 +1297,17 @@ bool MagicCaster_StartChargeImpl(Object* object)
     return true;
 }
 
-// @f4 0x1400b69f0
+// @f4 0x1400b69f0  game/magic/MagicCaster.h:91
 extern "C" void MagicCaster_StartCast(void* self);
 // src: PC_PDB_2019 0x1400b69f0
 void MagicCaster_StartReadyImpl(void* self) { MagicCaster_StartCast(self); }
 
-// @f4 0x1400b6a00
+// @f4 0x1400b6a00  bscore/BSTArray.h:346
 struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
 template <class T> inline void Swap2(T& x, T& y) { T t = x; x = y; y = t; }
 void SwapEntryFields(Swap18* x, Swap18* y) { Swap2(y->b, x->b); Swap2(y->a, x->a); Swap2(y->p, x->p); }
 
-// @f4 0x1400b6a30
+// @f4 0x1400b6a30  shared/extradata/ExtraDataList.h:860
 namespace ns_ExtraDataList_UnlinkExtra {
 void BSReadWriteLock_LockForWrite( void* lock ) throw();
 void BSReadWriteLock_UnlockWrite( void* lock ) throw();
@@ -1374,7 +1374,7 @@ void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t acType )
 }
 }   // namespace ns_ExtraDataList_UnlinkExtra
 
-// @f4 0x1400b6ca0
+// @f4 0x1400b6ca0  bscore/BSTObjectArena.h:555
 struct IteratorOwner;
 
 struct EntryBlock
@@ -1428,14 +1428,14 @@ EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_
         : EntryIterator(end, nextOwner);
 }
 
-// @f4 0x1400b6fb0
+// @f4 0x1400b6fb0  bscore/newoverloads.inl:22
 void* ourMemcpy(void* dst, const void* src, size_t n)
 {
     memcpy(dst, src, n);
     return dst;
 }
 
-// @f4 0x1429a5ec0
+// @f4 0x1429a5ec0  shared/extradata/ExtraDataList.cpp:278
 extern uint32_t BaseExtraList_ExtraCritSection_uiLockCount;
 
 void init_BaseExtraList_ExtraCritSection()
@@ -1443,7 +1443,7 @@ void init_BaseExtraList_ExtraCritSection()
     BaseExtraList_ExtraCritSection_uiLockCount = 0;
 }
 
-// @f4 0x1429a5ed0
+// @f4 0x1429a5ed0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList();
 int atexit_atonexit(void (*callback)());
@@ -1461,7 +1461,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraD
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList);
 }
 
-// @f4 0x1429a5f00
+// @f4 0x1429a5f00  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1469,7 +1469,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429a5f10
+// @f4 0x1429a5f10  shared/extradata/ExtraDataList.cpp:16246
 extern uint32_t ExtraInteraction_Lock_uiLockCount;
 
 void init_ExtraInteraction_Lock()
@@ -1477,7 +1477,7 @@ void init_ExtraInteraction_Lock()
     ExtraInteraction_Lock_uiLockCount = 0;
 }
 
-// @f4 0x1429a5f20
+// @f4 0x1429a5f20  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1487,7 +1487,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList(
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList);
 }
 
-// @f4 0x1429a5f30
+// @f4 0x1429a5f30  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1497,7 +1497,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDat
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList);
 }
 
-// @f4 0x1429a5f40
+// @f4 0x1429a5f40  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1507,7 +1507,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList);
 }
 
-// @f4 0x1429a5f50
+// @f4 0x1429a5f50  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1517,7 +1517,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList);
 }
 
-// @f4 0x1429a5f60
+// @f4 0x1429a5f60  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1527,7 +1527,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList);
 }
 
-// @f4 0x1429a5f70
+// @f4 0x1429a5f70  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList();
 int atexit_atonexit(void (*fn)());
 
@@ -1537,7 +1537,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList);
 }
 
-// @f4 0x1429a5f80
+// @f4 0x1429a5f80  bscore/bscoremath.h:47
 extern float DEG_1_ExtraDataList;
 extern float DEG_15_ExtraDataList;
 
@@ -1547,7 +1547,7 @@ void init_DEG_15_ExtraDataList()
     DEG_15_ExtraDataList = DEG_1_ExtraDataList * 15.0f;
 }
 
-// @f4 0x1429a5fa0
+// @f4 0x1429a5fa0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_ExtraDataList;
 extern float DEG_1_ExtraDataList;
 
@@ -1556,7 +1556,7 @@ void init_DEG_1_ExtraDataList()
     DEG_1_ExtraDataList = DEG_TO_RAD_ExtraDataList;
 }
 
-// @f4 0x1429a5fc0
+// @f4 0x1429a5fc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ExtraDataList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1565,7 +1565,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataList()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExtraDataList, 0);
 }
 
-// @f4 0x1429a5fd0
+// @f4 0x1429a5fd0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_ExtraDataList;
 extern float fBS2HkScaleSC_ExtraDataList;
 
@@ -1575,7 +1575,7 @@ void init_bhkConvert_fBS2HkScaleSC_ExtraDataList()
     fBS2HkScaleSC_ExtraDataList = 1.0f / fHk2BSScaleSC_ExtraDataList;
 }
 
-// @f4 0x1429a5ff0
+// @f4 0x1429a5ff0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_ExtraDataList;
 extern float fMaxAngleToConsiderForwardC_ExtraDataList;
 
@@ -1584,7 +1584,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ExtraDataList()
     fMaxAngleToConsiderForwardC_ExtraDataList = DEG_15_ExtraDataList;
 }
 
-// @f4 0x1429a6010
+// @f4 0x1429a6010  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_ExtraDataList;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ExtraDataList;
 
@@ -1593,7 +1593,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_ExtraDataList = DEG_15_ExtraDataList;
 }
 
-// @f4 0x1429a6030
+// @f4 0x1429a6030  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ExtraDataList;
 extern float fSmallAngleS_ExtraDataList;
 
@@ -1602,7 +1602,7 @@ void init_Movement_Constants_fSmallAngleS_ExtraDataList()
     fSmallAngleS_ExtraDataList = DEG_1_ExtraDataList;
 }
 
-// @f4 0x1429a6050
+// @f4 0x1429a6050  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ExtraDataList;
 extern float fSmallAngleSpeedS_ExtraDataList;
 
@@ -1611,7 +1611,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ExtraDataList()
     fSmallAngleSpeedS_ExtraDataList = DEG_1_ExtraDataList;
 }
 
-// @f4 0x1429a60d0
+// @f4 0x1429a60d0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_ExtraDataList;
 extern "C" float vBS2HkScaleSC_ExtraDataList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataList;
@@ -1626,7 +1626,7 @@ void init_bhkConvert_vBS2HkScaleSC_ExtraDataList()
     vBS2HkScaleSC_m128_f32_2_ExtraDataList = v;
 }
 
-// @f4 0x1429a6100
+// @f4 0x1429a6100  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_ExtraDataList;
 extern "C" float vHk2BSScaleSC_ExtraDataList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataList;

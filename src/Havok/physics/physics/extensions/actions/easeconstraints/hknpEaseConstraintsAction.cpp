@@ -13,7 +13,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpAction.h"
 
-// @f4 0x141884710
+// @f4 0x141884710  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:172
 namespace ns_hknpEaseConstraintsAction_loosenConstraints {
 // src: reasoned layout from this function
 struct hknpEaseConstraintsAction {
@@ -35,7 +35,7 @@ void*hknpEaseConstraintsAction::loosenConstraints(void* world)
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
-// @f4 0x141884770
+// @f4 0x141884770  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:259
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020;
     float value;
@@ -47,7 +47,7 @@ float hknpEaseConstraintsAction_getDuration(Self* self)
     return self->value;
 }
 
-// @f4 0x141884950
+// @f4 0x141884950  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:18
 namespace ns_hknpEaseConstraintsAction_saveLimits {
 // Havok types (not in shared headers - Q5 flagged, accepted)
 
@@ -192,7 +192,7 @@ void hknpEaseConstraintsAction::_saveLimits(
 }
 }   // namespace ns_hknpEaseConstraintsAction_saveLimits
 
-// @f4 0x141884cc0
+// @f4 0x141884cc0  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:102
 namespace ns_hknpEaseConstraintsAction_partiallyRestoreConstraint {
 struct Object
 {
@@ -389,7 +389,7 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
 }
 }   // namespace ns_hknpEaseConstraintsAction_dtor
 
-// @f4 0x141884fe0
+// @f4 0x141884fe0  Havok/physics/physics/extensions/actions/hknpAction.h:169
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -404,7 +404,7 @@ void hknpArrayAction_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141885030
+// @f4 0x141885030  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.h:40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -448,7 +448,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpEaseConstraintsAction_scalar_deleting_dtor
 
-// @f4 0x141885180
+// @f4 0x141885180  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_float_expandBy {
 
 
@@ -490,7 +490,7 @@ public:
 template float* hkArrayBase<float>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_float_expandBy
 
-// @f4 0x1418851f0
+// @f4 0x1418851f0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_float_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
@@ -517,7 +517,7 @@ hkElemStub *hkArrayStub::hkArray_float_hkContainerHeapAllocator_expandBy(int n)
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141885260
+// @f4 0x141885260  Havok/physics/physics/extensions/actions/hknpAction.h:186
 namespace ns_hknpArrayAction_getBodies {
 // Havok physics action types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141885260
@@ -549,7 +549,7 @@ void hknpArrayAction::getBodies(const hknpBodyId*& bodiesOut, int& numBodiesOut)
 }
 }   // namespace ns_hknpArrayAction_getBodies
 
-// @f4 0x141885270
+// @f4 0x141885270  Havok/physics/physics/extensions/actions/hknpAction.h:192
 namespace ns_hknpArrayAction_removeBody {
 
 struct BodyIdArray_hy73

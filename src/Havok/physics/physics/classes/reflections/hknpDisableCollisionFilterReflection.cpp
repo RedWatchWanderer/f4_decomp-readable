@@ -13,7 +13,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e05f00
+// @f4 0x141e05f00  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:63
 namespace ns_finishLoadedObjecthknpDisableCollisionFilter {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthknpDisableCollisionFilter(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpDisableCollisionFilter
 
-// @f4 0x141e05f20
+// @f4 0x141e05f20  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpDisableCollisionFilter {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -45,7 +45,7 @@ void cleanupLoadedObjecthknpDisableCollisionFilter(hknpDisableCollisionFilter* p
 }
 }   // namespace ns_cleanupLoadedObjecthknpDisableCollisionFilter
 
-// @f4 0x141e05f30
+// @f4 0x141e05f30  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:73
 extern unsigned char hknpDisableCollisionFilter_vftable[];
 
 void* getVtablehknpDisableCollisionFilter()
@@ -53,7 +53,7 @@ void* getVtablehknpDisableCollisionFilter()
     return hknpDisableCollisionFilter_vftable;
 }
 
-// @f4 0x141e05f40
+// @f4 0x141e05f40  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.h:58
 namespace ns_hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 struct hknpDisableCollisionFilter;
 
@@ -89,7 +89,7 @@ void* hknpDisableCollisionFilter_dtor(hknpDisableCollisionFilter* apArg1)
 }
 }   // namespace ns_hknpDisableCollisionFilter_dtor
 
-// @f4 0x141e05f60
+// @f4 0x141e05f60  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.h:22
 // src: PC_PDB_2019 0x141e05f60
 class hknpDisableCollisionFilter {
 public:
@@ -101,7 +101,7 @@ void * hknpDisableCollisionFilter::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141e05f70
+// @f4 0x141e05f70  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.h:22
 namespace ns_hknpDisableCollisionFilter_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -147,7 +147,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpDisableCollisionFilter_scalar_deleting_dtor
 
-// @f4 0x142b106a0
+// @f4 0x142b106a0  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:53
 extern unsigned char hknpDisableCollisionFilterClass[];
 extern unsigned char hknpCollisionFilterClass[];
 
@@ -158,7 +158,7 @@ void init_hknpDisableCollisionFilterClass()
     hkClass_ctor(hknpDisableCollisionFilterClass, "hknpDisableCollisionFilter", hknpCollisionFilterClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b10700
+// @f4 0x142b10700  Havok/physics/physics/classes/reflections/hknpDisableCollisionFilterReflection.cpp:95
 namespace ns_init_hknpDisableCollisionFilterTypeInfo {
 extern const char* hknpDisableCollisionFilterTypeInfo;
 extern const char* hknpDisableCollisionFilterTypeInfo_m_scopedName;

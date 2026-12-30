@@ -23,7 +23,7 @@
 #include "NiPointer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x142114650
+// @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
 extern "C" void* BSScaleformFileOpener_vftable;
 extern "C" uint32_t GFx_Compile_with_SF_BUILD_DEBUG;
@@ -48,7 +48,7 @@ extern "C" Cls* BSScaleformFileOpener_ctor(Cls* self)
     return self;
 }
 
-// @f4 0x142114690
+// @f4 0x142114690  bsmenu/BSScaleformFileOpener.cpp:143
 namespace ns_BSScaleformFileOpener_dtor {
 extern const char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(DispatchObject* self);
@@ -60,7 +60,7 @@ void BSScaleformFileOpener_dtor(DispatchObject* self)
 }
 }   // namespace ns_BSScaleformFileOpener_dtor
 
-// @f4 0x1421146b0
+// @f4 0x1421146b0  bsmenu/BSScaleformFileOpener.cpp:152
 namespace ns_BSScaleformFileOpener_OpenFile {
 struct BSScaleformFileOpener;
 
@@ -83,7 +83,7 @@ void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* purl, i
 }
 }   // namespace ns_BSScaleformFileOpener_OpenFile
 
-// @f4 0x142114710
+// @f4 0x142114710  bsmenu/BSScaleformFileOpener.cpp:158
 namespace ns_BSScaleformFileOpener_GetFileModifyTime {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -96,7 +96,7 @@ int BGSActionData::BSScaleformFileOpener_GetFileModifyTime() {
 }
 }   // namespace ns_BSScaleformFileOpener_GetFileModifyTime
 
-// @f4 0x142114aa0
+// @f4 0x142114aa0  bsmenu/BSScaleformFileOpener.cpp:205
 namespace ns_BSScaleformFileOpener_InitSDM {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -158,7 +158,7 @@ void BSScaleformFileOpener::InitSDM()
 }
 }   // namespace ns_BSScaleformFileOpener_InitSDM
 
-// @f4 0x142114b50
+// @f4 0x142114b50  bsmenu/BSScaleformFileOpener.cpp:218
 namespace ns_BSScaleformFileOpener_FlushReleases {
 extern __declspec(thread) int etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
@@ -173,7 +173,7 @@ void BSScaleformFileOpener_FlushReleases(bool abAllBuckets)
 }
 }   // namespace ns_BSScaleformFileOpener_FlushReleases
 
-// @f4 0x142114ba0
+// @f4 0x142114ba0  bsmenu/BSScaleformFileOpener.cpp:225
 namespace ns_BSScaleformFileOpener_KillSDM {
 // Extension ids registered for the Scaleform file database.
 extern uint32_t GFXExt_uiExt;
@@ -214,7 +214,7 @@ void BSScaleformFileOpener_KillSDM()
 }
 }   // namespace ns_BSScaleformFileOpener_KillSDM
 
-// @f4 0x142114c40
+// @f4 0x142114c40  bsmenu/BSScaleformFileOpener.cpp:199
 namespace ns_BSScaleformFileOpener_ExistsIn {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 extern void BSResource_IEntryDB_ExistsIn(uint64_t, uint64_t);
@@ -233,7 +233,7 @@ void BSScaleformFileOpener_ExistsIn(uint64_t apFilePath)
 }
 }   // namespace ns_BSScaleformFileOpener_ExistsIn
 
-// @f4 0x142114cc0
+// @f4 0x142114cc0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_ScaleformFile_FileData {
 namespace BSResource {
 
@@ -443,7 +443,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_ScaleformFile_FileData
 
-// @f4 0x142115050
+// @f4 0x142115050  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_7706abfa {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -751,7 +751,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 } // namespace anon
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_7706abfa
 
-// @f4 0x142115410
+// @f4 0x142115410  bscore/bstintrusiverbtree.h:45
 namespace ns_BSTIntrusiveRBTree_Iterate_ScaleformFile {
 namespace ScaleformFile { struct FileData {}; struct DBTraits {}; }
 namespace BSResource {
@@ -823,7 +823,7 @@ typedef BSTIntrusiveRBTree<ST::StreamRequest, ST::StreamRequestKey, ST::RBTNodeA
 ST::StreamRequest* (*forceIter)(ST::StreamRequest*) = TREE::Force::get();
 }   // namespace ns_BSTIntrusiveRBTree_Iterate_ScaleformFile
 
-// @f4 0x142115480
+// @f4 0x142115480  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_ScaleformFile {
 // addr: 0x140d54b60
 // src: PC_PDB_2019 0x140d54b60
@@ -941,7 +941,7 @@ void LocalEntryBucketQueue::BSResource_EntryBucketQueue_Process_ScaleformFile(co
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_ScaleformFile
 
-// @f4 0x142115570
+// @f4 0x142115570  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight {
 class RBNodeLocal;
 
@@ -1040,7 +1040,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight(
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight
 
-// @f4 0x1421156b0
+// @f4 0x1421156b0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft {
 class RBNodeLocal;
 
@@ -1139,7 +1139,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft(
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_RightLeft
 
-// @f4 0x1421157f0
+// @f4 0x1421157f0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScaleformFile_FileData_2_LeftRight {
 // src: PC_PDB_2019 0x1421157f0
 
@@ -1237,7 +1237,7 @@ bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* ap
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScaleformFile_FileData_2_LeftRight
 
-// @f4 0x142115940
+// @f4 0x142115940  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScaleformFile_FileData_2_RightLeft {
 // src: PC_PDB_2019 0x142115940
 
@@ -1335,7 +1335,7 @@ bool target(RBNode** arpTreeRoot, RBNode** apNode, RBNode** apParent, RBNode* ap
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScaleformFile_FileData_2_RightLeft
 
-// @f4 0x142115a90
+// @f4 0x142115a90  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight {
 // src: PC_PDB_2019 0x142115a90
 // Right rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
@@ -1383,7 +1383,7 @@ void Tree::BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight(TreeNode
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_LeftRight
 
-// @f4 0x142115b00
+// @f4 0x142115b00  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft {
 struct StreamRequestNode
 {
@@ -1431,7 +1431,7 @@ void BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft(StreamRequestN
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft
 
-// @f4 0x142115ca0
+// @f4 0x142115ca0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_ScaleformFile {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 
@@ -1449,7 +1449,7 @@ int64_t BSTObjectArena_ctor_ScaleformFile(int64_t self)
 }
 }   // namespace ns_BSTObjectArena_ctor_ScaleformFile
 
-// @f4 0x142115d50
+// @f4 0x142115d50  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_ScaleformFile {
 struct Object;
 
@@ -1473,7 +1473,7 @@ void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_ScaleformFile
 
-// @f4 0x142115db0
+// @f4 0x142115db0  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_ctor {
 extern const void* const BSResource_EntryDB_ScaleformFile_DBTraits_vftable[];
 
@@ -1502,7 +1502,7 @@ FileEntryDB* BSResource_EntryDB_ScaleformFile_DBTraits_ctor(FileEntryDB* object)
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_ctor
 
-// @f4 0x142115e20
+// @f4 0x142115e20  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_ScaleformFile {
 class ScaleformFile {public:struct FileData;struct DBTraits {};};
 template<class T> struct BSTAtomicValue {T Value; BSTAtomicValue(T value):Value(value) {} operator T()const{return Value;} };
@@ -1548,7 +1548,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_ScaleformFile(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142115f20
+// @f4 0x142115f20  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ScaleformFile {
 namespace ScaleformFile {
 struct FileData;
@@ -1651,7 +1651,7 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ScaleformFile
 
-// @f4 0x142116170
+// @f4 0x142116170  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_ScaleformFile {
 namespace ScaleformFile
 {
@@ -1728,7 +1728,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_REntryCache_ctor_ScaleformFile
 
-// @f4 0x142116320
+// @f4 0x142116320  bsmenu/BSScaleformFileOpener.cpp:67
 namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char {
 void BSFixedString_ctor_char(void*);
 
@@ -1739,7 +1739,7 @@ void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1)
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char
 
-// @f4 0x142116340
+// @f4 0x142116340  bsmenu/BSScaleformFileOpener.cpp:62
 namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_BSScaleformFileOpener {
 void BSFixedString_ctor(void*);
 
@@ -1750,7 +1750,7 @@ void* ScaleformFile_DBTraits_ArgsType_ctor_BSScaleformFileOpener(void* apArg1)
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_BSScaleformFileOpener
 
-// @f4 0x142116360
+// @f4 0x142116360  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_ScaleformFile {
 struct Object;
 
@@ -1770,7 +1770,7 @@ void* BSResource_EntryDBTraits_CArgs_ctor_ScaleformFile(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_ScaleformFile
 
-// @f4 0x1421163a0
+// @f4 0x1421163a0  bsmenu/BSScaleformFileOpener.cpp:32
 namespace ns_ScaleformFile_FileData_ctor {
 struct FileData;
 
@@ -1791,7 +1791,7 @@ FileData* ScaleformFile_FileData_ctor(FileData* apArg1, unsigned int auiFileSize
 }
 }   // namespace ns_ScaleformFile_FileData_ctor
 
-// @f4 0x1421164e0
+// @f4 0x1421164e0  bsmenu/BSScaleformFileOpener.cpp:128
 namespace ns_ScaleformFile_MemoryFile_ctor {
 extern "C" {
 char* BSFixedString_QString(void* str);
@@ -1844,7 +1844,7 @@ MemoryFile* ScaleformFile_MemoryFile_ctor(MemoryFile* self, Handle* arHandle)
 }
 }   // namespace ns_ScaleformFile_MemoryFile_ctor
 
-// @f4 0x1421165d0
+// @f4 0x1421165d0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_ScaleformFile {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* alloc, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -1907,7 +1907,7 @@ Arena::~Arena() {
 }
 }   // namespace ns_BSTObjectArena_dtor_ScaleformFile
 
-// @f4 0x142116740
+// @f4 0x142116740  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_dtor {
 struct Object;
 struct Object2;
@@ -1985,7 +1985,7 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_dtor(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_dtor
 
-// @f4 0x142116800
+// @f4 0x142116800  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_ScaleformFile {
 struct StringPair;
 
@@ -2017,7 +2017,7 @@ void BSResource_EntryDBBase_dtor_ScaleformFile(Object* self)
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_ScaleformFile
 
-// @f4 0x142116890
+// @f4 0x142116890  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_ScaleformFile {
 struct Object;
 
@@ -2037,7 +2037,7 @@ void BSResource_REntryCache_dtor_ScaleformFile(Object* apArg1)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_ScaleformFile
 
-// @f4 0x1421168b0
+// @f4 0x1421168b0  bsresource/BSResourceEntryDB.h:351
 namespace ns_BSResource_RHandleType_dtor_ScaleformFile {
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
@@ -2086,7 +2086,7 @@ RHandle::~RHandle() {
 }
 }   // namespace ns_BSResource_RHandleType_dtor_ScaleformFile
 
-// @f4 0x142116920
+// @f4 0x142116920  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_ScaleformFile {
 struct StringPair;
 void BSFixedString_dtor(StringPair* str);
@@ -2108,7 +2108,7 @@ void BSResource_Streamer_dtor_ScaleformFile(LargeObject* self)
 }
 }   // namespace ns_BSResource_Streamer_dtor_ScaleformFile
 
-// @f4 0x142116980
+// @f4 0x142116980  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_ScaleformFile {
 struct Object;
 
@@ -2171,7 +2171,7 @@ void Scaleform_MemoryFile_dtor(MemoryFile* owner)
 }
 }   // namespace ns_Scaleform_MemoryFile_dtor
 
-// @f4 0x142116a20
+// @f4 0x142116a20  bsmenu/BSScaleformFileOpener.cpp:130
 namespace ns_ScaleformFile_MemoryFile_dtor {
 struct MemoryHeap {
     virtual void s0();
@@ -2256,7 +2256,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
 }
 }   // namespace ns_ScaleformFile_MemoryFile_dtor
 
-// @f4 0x142116ac0
+// @f4 0x142116ac0  bsmenu/BSScaleformFileOpener.cpp:47
 namespace ns_ScaleformFile_FileData_operator_new {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2273,7 +2273,7 @@ void ScaleformFile_FileData_operator_new(int64_t auiObjectSize,uint32_t auiBuffe
 }
 }   // namespace ns_ScaleformFile_FileData_operator_new
 
-// @f4 0x142116b10
+// @f4 0x142116b10  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_ScaleformFile {
 // src: PC_PDB_2019 0x142116b10
 
@@ -2395,7 +2395,7 @@ void* ScaleformFile_DBTraits_ArgsType_operator_assign(void* apArg1)
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_operator_assign
 
-// @f4 0x142116bb0
+// @f4 0x142116bb0  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_ScaleformFile {
 struct Object;
 struct Object2;
@@ -2831,7 +2831,7 @@ void* ScaleformFile_MemoryFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ScaleformFile_MemoryFile_scalar_deleting_dtor
 
-// @f4 0x142117110
+// @f4 0x142117110  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile {
 extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
@@ -2848,7 +2848,7 @@ uint64_t BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t self,int64_t apR
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile
 
-// @f4 0x142117180
+// @f4 0x142117180  bsresource/bsresourceentrycache.h:562
 namespace ns_BSResource_REntryCache_AcquireIfExist_ScaleformFile {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2896,7 +2896,7 @@ void Lock::WithReadLock(void* arID) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_ScaleformFile
 
-// @f4 0x142117230
+// @f4 0x142117230  bsresource/bsresourceentrycache.h:296
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile {
 struct ID
 {
@@ -2934,7 +2934,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, cons
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile
 
-// @f4 0x1421172b0
+// @f4 0x1421172b0  bsresource/bsresourceentrycache.h:92
 namespace ns_BSResource_REntryCache_AcquireReadCtrl_ScaleformFile {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3009,7 +3009,7 @@ void REntryCache<EntryCacheTraits>::AcquireReadCtrl(BSSafeSleep& arSleeper)
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_ScaleformFile
 
-// @f4 0x142117340
+// @f4 0x142117340  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3037,7 +3037,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile(Ctrl* apCtrl, BSSafeS
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_ScaleformFile
 
-// @f4 0x1421173c0
+// @f4 0x1421173c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_ScaleformFile {
 namespace ScaleformFile {
 struct FileData;
@@ -3088,7 +3088,7 @@ unsigned int BSTObjectArena<ArenaEntry*, BSTObjectArenaScrapAlloc, 128>::Add(
 }
 }   // namespace ns_BSTObjectArena_Add_ScaleformFile
 
-// @f4 0x1421173f0
+// @f4 0x1421173f0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_ScaleformFile {
 struct StreamRequest;
 
@@ -3148,7 +3148,7 @@ void StreamRequestQueue::BSTLocklessQueue_PtrMultiProdCons_Add_ScaleformFile(Str
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_ScaleformFile
 
-// @f4 0x1421174f0
+// @f4 0x1421174f0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_ScaleformFile {
 struct ScaleformFileData;
 struct ScaleformDBTraits;
@@ -3215,7 +3215,7 @@ ScaleformArenaIterator ScaleformArena::Begin() const
 }
 }   // namespace ns_BSTObjectArena_Begin_ScaleformFile
 
-// @f4 0x142117560
+// @f4 0x142117560  Scaleform/src/kernel/SF_File.h:481
 namespace ns_Scaleform_MemoryFile_BytesAvailable {
 namespace Scaleform {
 
@@ -3244,7 +3244,7 @@ int MemoryFile::BytesAvailable() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_MemoryFile_BytesAvailable
 
-// @f4 0x142117570
+// @f4 0x142117570  bsresource/BSResourceEntryDB.h:615
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_ScaleformFile {
 // src: PC_PDB_2019 0x142117570
 
@@ -3317,7 +3317,7 @@ void EntryDBBaseStandIn::BSResource_EntryDBBase_CallFactoryCreate_ScaleformFile(
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_ScaleformFile
 
-// @f4 0x1421175b0
+// @f4 0x1421175b0  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_ScaleformFile {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
@@ -3357,7 +3357,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_ScaleformFile
 
-// @f4 0x142117600
+// @f4 0x142117600  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_CancelLoads {
 struct Object;
 
@@ -3375,7 +3375,7 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_CancelLoads
 
-// @f4 0x142117610
+// @f4 0x142117610  Scaleform/src/kernel/SF_File.h:503
 namespace ns_Scaleform_MemoryFile_ChangeSize {
 namespace Scaleform {
 class MemoryFile { public: unsigned __int64 baseFile[3]; int size; virtual bool ChangeSize(int newSize); };
@@ -3384,7 +3384,7 @@ bool MemoryFile::ChangeSize(int newSize) { size = newSize; return true; }
 }
 }   // namespace ns_Scaleform_MemoryFile_ChangeSize
 
-// @f4 0x142117620
+// @f4 0x142117620  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_ScaleformFile {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* alloc, void* page);
 
@@ -3456,7 +3456,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_ScaleformFile
 
-// @f4 0x1421177a0
+// @f4 0x1421177a0  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_ScaleformFile {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3526,7 +3526,7 @@ void BSResource_REntryCache_Clear_ScaleformFile(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_ScaleformFile
 
-// @f4 0x142117860
+// @f4 0x142117860  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ScaleformFile {
 // BSTObjectArena_ClearFront_ScaleformFile: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -3580,7 +3580,7 @@ void SlotPool::BSTObjectArena_ClearFront_ScaleformFile(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ScaleformFile
 
-// @f4 0x1421178f0
+// @f4 0x1421178f0  Scaleform/src/kernel/SF_File.h:436
 namespace ns_Scaleform_MemoryFile_Close {
 namespace Scaleform {
 
@@ -3611,7 +3611,7 @@ bool MemoryFile::Close()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_MemoryFile_Close
 
-// @f4 0x142117900
+// @f4 0x142117900  bscore/bstlocklessqueue.h:355
 namespace ns_BSTLocklessQueue_ObjQueueBase_Consume {
 struct Object;
 
@@ -3629,7 +3629,7 @@ void BSTLocklessQueue_ObjQueueBase_Consume(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Consume
 
-// @f4 0x142117a70
+// @f4 0x142117a70  Scaleform/src/kernel/SF_File.h:442
 namespace ns_Scaleform_MemoryFile_CopyFromStream {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -3642,7 +3642,7 @@ int BGSActionData::Scaleform_MemoryFile_CopyFromStream() {
 }
 }   // namespace ns_Scaleform_MemoryFile_CopyFromStream
 
-// @f4 0x142117a80
+// @f4 0x142117a80  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_Create_BSResource {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ScaleformFile[];
 void BSResource_EntryDB_ScaleformFile_DBTraits_ctor(void*);
@@ -3653,7 +3653,7 @@ void BSTSingletonSDMOpStaticBuffer_Create_BSResource()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Create_BSResource
 
-// @f4 0x142117a90
+// @f4 0x142117a90  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_ScaleformFile {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -3731,7 +3731,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_REntryCache_Create_ScaleformFile
 
-// @f4 0x142117c60
+// @f4 0x142117c60  bsresource/BSResourceEntryDB.h:1604
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_Demand {
 // src: PC_PDB_2019 0x142117c60
 
@@ -3825,7 +3825,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_Demand
 
-// @f4 0x142117c90
+// @f4 0x142117c90  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_char_ID_FileData {
 // src: PC_PDB_2019 0x142117c90
 // BSResource::EntryDBBase<...>::Demand for ScaleformFile DB entries.
@@ -3909,7 +3909,7 @@ ErrorCode EntryDBBase<Traits>::Demand(char const* apNameText, ID const& arNameID
 template struct BSResource::EntryDBBase<SFDBTraits>;
 }   // namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_char_ID_FileData
 
-// @f4 0x142117da0
+// @f4 0x142117da0  bsresource/BSResourceEntryDB.h:1078
 namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_ID_FileData_ArgsType {
 namespace BSResource {
 enum ErrorCode { RC_OK };
@@ -3942,7 +3942,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arName
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_ID_FileData_ArgsType
 
-// @f4 0x142117dd0
+// @f4 0x142117dd0  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_ScaleformFile {
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct Stream {
@@ -4022,7 +4022,7 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, 
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_ScaleformFile
 
-// @f4 0x142117ee0
+// @f4 0x142117ee0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_ScaleformFile {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4047,7 +4047,7 @@ void BSResource_REntryCache_Destroy_ScaleformFile(void* unused, void* apEntry)
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_ScaleformFile
 
-// @f4 0x142117f30
+// @f4 0x142117f30  bsmenu/BSScaleformFileOpener.cpp:107
 namespace ns_ScaleformFile_DBTraits_Destroy {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4078,7 +4078,7 @@ void ScaleformFile_DBTraits_Destroy(int64_t *arpData)
 }
 }   // namespace ns_ScaleformFile_DBTraits_Destroy
 
-// @f4 0x142117fa0
+// @f4 0x142117fa0  bsresource/BSResourceEntryDB.h:1371
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter {
 struct Object;
 
@@ -4096,7 +4096,7 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter(Object* apAr
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoLoadIfSameOrBetter
 
-// @f4 0x142117fb0
+// @f4 0x142117fb0  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoMergeLoadsFromTo {
 struct Object;
 
@@ -4114,14 +4114,14 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_DoMergeLoadsFromTo(Object* apArg1
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_DoMergeLoadsFromTo
 
-// @f4 0x1421180c0
+// @f4 0x1421180c0  Scaleform/src/kernel/SF_File.h:426
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_MemoryFile_Flush()
 {
     return true;
 }
 
-// @f4 0x1421180d0
+// @f4 0x1421180d0  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_ScaleformFile {
 struct Object;
 
@@ -4141,7 +4141,7 @@ void BSResource_EntryDBBase_FlushReleaseQueue_ScaleformFile(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_ScaleformFile
 
-// @f4 0x1421180f0
+// @f4 0x1421180f0  bsresource/BSResourceEntryDB.h:1700
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases_bool {
 void BSResource_EntryBucketQueue_Process_ScaleformFile(void* target, void** source);
 
@@ -4163,7 +4163,7 @@ void BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(char* base, bool ab
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases_bool
 
-// @f4 0x142118170
+// @f4 0x142118170  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases_BSScaleformFileOpener {
 namespace BSResource
 {
@@ -4204,7 +4204,7 @@ template class EntryDB<ScaleformFile::DBTraits>;
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases_BSScaleformFileOpener
 
-// @f4 0x1421181b0
+// @f4 0x1421181b0  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_ScaleformFile {
 typedef uint64_t vfunc_t(...);
 
@@ -4243,7 +4243,7 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_ScaleformFile
 
-// @f4 0x142118260
+// @f4 0x142118260  Scaleform/src/kernel/SF_File.h:427
 namespace ns_Scaleform_MemoryFile_GetErrorCode {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -4256,7 +4256,7 @@ int BGSActionData::Scaleform_MemoryFile_GetErrorCode() {
 }
 }   // namespace ns_Scaleform_MemoryFile_GetErrorCode
 
-// @f4 0x142118270
+// @f4 0x142118270  Scaleform/src/kernel/SF_File.h:421
 namespace ns_Scaleform_MemoryFile_GetFilePath {
 namespace Scaleform
 {
@@ -4313,7 +4313,7 @@ const char* Scaleform::MemoryFile::GetFilePath()
 }
 }   // namespace ns_Scaleform_MemoryFile_GetFilePath
 
-// @f4 0x142118280
+// @f4 0x142118280  Scaleform/src/kernel/SF_File.h:432
 namespace ns_Scaleform_MemoryFile_GetLength {
 // src: PC_PDB_2019 0x142118280
 namespace Scaleform {
@@ -4329,7 +4329,7 @@ int Scaleform::MemoryFile::GetLength()
 }
 }   // namespace ns_Scaleform_MemoryFile_GetLength
 
-// @f4 0x142118290
+// @f4 0x142118290  bscore/bstintrusiverbtree.h:381
 void BSTIntrusiveRBTree_Iterate_ScaleformFile();
 
 void BSTIntrusiveRBTree_GetSuccessor_ScaleformFile(void)
@@ -4338,7 +4338,7 @@ void BSTIntrusiveRBTree_GetSuccessor_ScaleformFile(void)
     return;
 }
 
-// @f4 0x1421182a0
+// @f4 0x1421182a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_ScaleformFile {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ScaleformFile[];
 extern void* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
@@ -4353,7 +4353,7 @@ void BSTSingletonSDM_InitSDM_ScaleformFile()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_ScaleformFile
 
-// @f4 0x1421182d0
+// @f4 0x1421182d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_ScaleformFile {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ScaleformFile[];
 extern void* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
@@ -4368,7 +4368,7 @@ void BSTSingletonSDMBase_InitSDM_ScaleformFile()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_ScaleformFile
 
-// @f4 0x142118300
+// @f4 0x142118300  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_ScaleformFile {
 namespace ScaleformFile { struct FileData; struct DBTraits {}; }
 
@@ -4514,7 +4514,7 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_ScaleformFile
 
-// @f4 0x142118510
+// @f4 0x142118510  bsmenu/BSScaleformFileOpener.cpp:103
 namespace ns_ScaleformFile_DBTraits_IsReleasable {
 // Constant affirmative answer for the interior-cell world location query.
 bool ScaleformFile_DBTraits_IsReleasable()
@@ -4523,7 +4523,7 @@ bool ScaleformFile_DBTraits_IsReleasable()
 }
 }   // namespace ns_ScaleformFile_DBTraits_IsReleasable
 
-// @f4 0x142118520
+// @f4 0x142118520  Scaleform/src/kernel/SF_File.h:423
 namespace ns_Scaleform_MemoryFile_IsValid {
 struct MemoryFile
 {
@@ -4538,14 +4538,14 @@ unsigned char MemoryFile::Scaleform_MemoryFile_IsValid()
 }
 }   // namespace ns_Scaleform_MemoryFile_IsValid
 
-// @f4 0x142118530
+// @f4 0x142118530  Scaleform/src/kernel/SF_File.h:424
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_MemoryFile_IsWritable()
 {
     return false;
 }
 
-// @f4 0x142118540
+// @f4 0x142118540  Scaleform/src/kernel/SF_File.h:433
 namespace ns_Scaleform_MemoryFile_LGetLength {
 struct MemoryFile
 {
@@ -4559,7 +4559,7 @@ __int64 Scaleform_MemoryFile_LGetLength(MemoryFile* p)
 }
 }   // namespace ns_Scaleform_MemoryFile_LGetLength
 
-// @f4 0x142118550
+// @f4 0x142118550  Scaleform/src/kernel/SF_File.h:498
 namespace ns_Scaleform_MemoryFile_LSeek {
 typedef uint64_t (*Callback0R)(void);
 
@@ -4572,7 +4572,7 @@ int64_t Scaleform_MemoryFile_LSeek(int64_t *self)
 }
 }   // namespace ns_Scaleform_MemoryFile_LSeek
 
-// @f4 0x142118570
+// @f4 0x142118570  Scaleform/src/kernel/SF_File.h:430
 namespace ns_Scaleform_MemoryFile_LTell {
 struct MemoryFile
 {
@@ -4587,7 +4587,7 @@ __int64 MemoryFile::Scaleform_MemoryFile_LTell()
 }
 }   // namespace ns_Scaleform_MemoryFile_LTell
 
-// @f4 0x142118720
+// @f4 0x142118720  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile {
 // src: PC_PDB_2019 0x142118720 (BSTLocklessQueue::PtrMultiProdCons<StreamRequest,4,0>::Next, BSMenu/BSScaleformFileOpener.cpp):
 // takes the next pointer off a fixed ring shared by several producers and consumers, then moves the release index past
@@ -4673,14 +4673,14 @@ typedef BSResource::StreamerTraits<BSResource::RHandleType<ScaleformFileEntry, S
 template ScaleformFileStreamRequest* BSTLocklessQueue::PtrMultiProdCons<ScaleformFileStreamRequest, 4, 0>::Next();
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_ScaleformFile
 
-// @f4 0x1421187d0
+// @f4 0x1421187d0  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_ScaleformFile {
 // Empty stub: returns immediately without touching any state.
 void BSResource_REntryCache_NoOpFunctor_ScaleformFile() {
 }
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_ScaleformFile
 
-// @f4 0x1421187e0
+// @f4 0x1421187e0  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_ScaleformFile {
 struct Object;
 
@@ -4697,7 +4697,7 @@ void* BSTObjectArena_PageEnd_ScaleformFile(Object* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEnd_ScaleformFile
 
-// @f4 0x1421187f0
+// @f4 0x1421187f0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_ScaleformFile {
 struct Object;
 
@@ -4714,7 +4714,7 @@ void* BSTObjectArena_PageEndT_ScaleformFile(Object* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEndT_ScaleformFile
 
-// @f4 0x142118800
+// @f4 0x142118800  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_ScaleformFile {
 // BSResource::EntryQueue<BSResource::Entry<ScaleformFile::FileData*, ...::CArgs> >::Pop
 // src: PC_PDB_2019 0x142118800
@@ -4777,7 +4777,7 @@ bool LocalEntryQueue::BSResource_EntryQueue_Pop_ScaleformFile(LocalEntry*& arpEn
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_ScaleformFile
 
-// @f4 0x142118d30
+// @f4 0x142118d30  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_ScaleformFile {
 // src: PC_PDB_2019 0x142118d30
 
@@ -4881,7 +4881,7 @@ Req* target(StreamerObj* self, Req** appDeadHead) {
 }
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_ScaleformFile
 
-// @f4 0x142118e80
+// @f4 0x142118e80  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_Push_ScaleformFile {
 // BSResource::EntryQueue<BSResource::Entry<ScaleformFile::FileData*, ...::CArgs> >::Push
 // src: PC_PDB_2019 0x142118e80
@@ -4938,7 +4938,7 @@ void LocalEntryQueue::BSResource_EntryQueue_Push_ScaleformFile(LocalEntry* apEnt
 }
 }   // namespace ns_BSResource_EntryQueue_Push_ScaleformFile
 
-// @f4 0x142118f70
+// @f4 0x142118f70  bsmenu/BSScaleformFileOpener.cpp:44
 namespace ns_ScaleformFile_FileData_QEmptyFileData {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern int ScaleformFile_FileData_QEmptyFileData_instance;
@@ -4971,7 +4971,7 @@ void* ScaleformFile_FileData_QEmptyFileData()
 }
 }   // namespace ns_ScaleformFile_FileData_QEmptyFileData
 
-// @f4 0x1421191c0
+// @f4 0x1421191c0  Scaleform/src/kernel/SF_File.h:452
 namespace ns_Scaleform_MemoryFile_Read {
 struct MemoryFile {
     uint64_t unk00;
@@ -5000,7 +5000,7 @@ int Scaleform_MemoryFile_Read(MemoryFile* self, void* pbufer, int numBytes)
 }
 }   // namespace ns_Scaleform_MemoryFile_Read
 
-// @f4 0x142119210
+// @f4 0x142119210  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_ScaleformFile {
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
@@ -5040,7 +5040,7 @@ void EntryDBBase::Release(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_Release_ScaleformFile
 
-// @f4 0x142119260
+// @f4 0x142119260  bsresource/BSResourceEntryDB.h:315
 namespace ns_BSResource_RHandleType_Release_ScaleformFile {
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
@@ -5083,7 +5083,7 @@ void ReleaseHandle(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_RHandleType_Release_ScaleformFile
 
-// @f4 0x1421192b0
+// @f4 0x1421192b0  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_ScaleformFile {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_ScaleformFile;
@@ -5197,7 +5197,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_ScaleformFile
 
-// @f4 0x142119650
+// @f4 0x142119650  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_ScaleformFile {
 struct Node;
 extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScaleformFile_FileData_2_LeftRight(Node** root, Node** fixNode, Node** fixParent);
@@ -5316,7 +5316,7 @@ void UnlinkRBNode(Node* z) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_ScaleformFile
 
-// @f4 0x1421197f0
+// @f4 0x1421197f0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ScaleformFile {
 struct Entry
 {
@@ -5369,7 +5369,7 @@ void BSTObjectArena_RemoveHeadPage_ScaleformFile(List* list, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ScaleformFile
 
-// @f4 0x142119870
+// @f4 0x142119870  bsresource/bsresourceentrycache.h:881
 namespace ns_BSResource_REntryCache_RemoveTombstones_ScaleformFile {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
@@ -5530,7 +5530,7 @@ void BSTScatterTable::RehashClearTombstones() {
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_ScaleformFile
 
-// @f4 0x142119af0
+// @f4 0x142119af0  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_ScaleformFile {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -5763,7 +5763,7 @@ void BSResource_Streamer_Reschedule_ScaleformFile(Streamer* queue, unsigned aOld
 } // namespace CombinedCellGeometryStreaming
 }   // namespace ns_BSResource_Streamer_Reschedule_ScaleformFile
 
-// @f4 0x142119ed0
+// @f4 0x142119ed0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_ScaleformFile {
 struct Object;
 struct Object2;
@@ -5871,7 +5871,7 @@ void* BSTObjectArena_Reserve_ScaleformFile(Object* apArg1)
 }
 }   // namespace ns_BSTObjectArena_Reserve_ScaleformFile
 
-// @f4 0x142119f60
+// @f4 0x142119f60  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_ScaleformFile {
 // addr: 0x1400f31f0
 // src: PC_PDB_2019 0x1400f31f0
@@ -5910,7 +5910,7 @@ void Streamer::BSResource_Streamer_ScheduleRequest_ScaleformFile(StreamRequest* 
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_ScaleformFile
 
-// @f4 0x142119ff0
+// @f4 0x142119ff0  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_ScaleformFile {
 struct TreeNode {
     uint64_t keyHi;
@@ -5955,7 +5955,7 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_ScaleformFile
 
-// @f4 0x14211a0b0
+// @f4 0x14211a0b0  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_ScaleformFile {
 struct TreeKey {
     uint64_t high;
@@ -6015,7 +6015,7 @@ TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* apTreeRoot, const Tre
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_ScaleformFile
 
-// @f4 0x14211a1e0
+// @f4 0x14211a1e0  bsresource/bsresourceentrycache.h:814
 namespace ns_BSResource_REntryCache_Search_ScaleformFile {
 namespace BSResource {
 
@@ -6077,7 +6077,7 @@ CacheEntry** EntryCache::BSResource_REntryCache_Search_ScaleformFile(const ID& a
 }
 }   // namespace ns_BSResource_REntryCache_Search_ScaleformFile
 
-// @f4 0x14211a2a0
+// @f4 0x14211a2a0  Scaleform/src/kernel/SF_File.h:486
 namespace ns_Scaleform_MemoryFile_Seek {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -6106,7 +6106,7 @@ int Scaleform_MemoryFile_Seek(MemoryFile* object, int offset, int origin)
 }
 }   // namespace ns_Scaleform_MemoryFile_Seek
 
-// @f4 0x14211a2d0
+// @f4 0x14211a2d0  Scaleform/src/kernel/SF_File.h:190
 namespace ns_Scaleform_File_SeekToBegin {
 struct File;
 
@@ -6136,7 +6136,7 @@ void Scaleform_File_SeekToBegin(File* apArg1)
 }
 }   // namespace ns_Scaleform_File_SeekToBegin
 
-// @f4 0x14211a2e0
+// @f4 0x14211a2e0  bsresource/bsresourcestreamer.h:131
 struct FlagHolder {
     uint64_t unk00;
     uint64_t unk08;
@@ -6154,7 +6154,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetBlack(FlagHolder* apObj, bool ab
         apObj->uiFlags &= ~static_cast<uint64_t>(1);
 }
 
-// @f4 0x14211a2f0
+// @f4 0x14211a2f0  bsresource/bsresourcestreamer.h:147
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild {
 struct Obj
 {
@@ -6168,7 +6168,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild(Obj* apReq, __int64 ap
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetLeftChild
 
-// @f4 0x14211a300
+// @f4 0x14211a300  bscore/bstintrusiverbtree.h:30
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
@@ -6187,7 +6187,7 @@ void RefPtrHandle::BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile(void*
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetOtherSide_ScaleformFile
 
-// @f4 0x14211a310
+// @f4 0x14211a310  bscore/bstintrusiverbtree.h:38
 namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_ScaleformFile {
 // src: PC_PDB_2019 0x14211a310
 // RightLeft helper: relink the parent's "other" side to the given child.
@@ -6204,7 +6204,7 @@ void BSTIntrusiveRBTree_RightLeft_SetOtherSide_ScaleformFile(StreamRequest* apPa
 }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetOtherSide_ScaleformFile
 
-// @f4 0x14211a320
+// @f4 0x14211a320  bsresource/bsresourcestreamer.h:137
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetParent_ScaleformFile {
 // src: PC_PDB_2019 0x14211a320
 struct StreamRequest {
@@ -6223,7 +6223,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetParent_ScaleformFile(StreamReque
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetParent_ScaleformFile
 
-// @f4 0x14211a330
+// @f4 0x14211a330  bsresource/bsresourcestreamer.h:55
 namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_ScaleformFile {
 // src: PC_PDB_2019 0x14211a330
 //
@@ -6281,7 +6281,7 @@ void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<Scalef
 }
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_ScaleformFile
 
-// @f4 0x14211a350
+// @f4 0x14211a350  bsresource/bsresourcestreamer.h:133
 // src: REASONED 0x14211a350
 //
 // Sets or clears bit 0 of the 64-bit word at +0x28 according to the argument.
@@ -6306,7 +6306,7 @@ void FlagWord::SetFlag(bool a_bValue)
 		m_flags |= 1ull;
 }
 
-// @f4 0x14211a360
+// @f4 0x14211a360  bsresource/bsresourcestreamer.h:149
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
@@ -6325,7 +6325,7 @@ void RefPtrHandle::BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_Scalefo
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRightChild_ScaleformFile
 
-// @f4 0x14211a370
+// @f4 0x14211a370  bsresource/BSResourceEntryDB.h:1198
 namespace ns_BSResource_EntryDBBase_SetRootLocation {
 struct Obj
 {
@@ -6339,7 +6339,7 @@ void Obj::BSResource_EntryDBBase_SetRootLocation(__int64 apRootLocation)
 }
 }   // namespace ns_BSResource_EntryDBBase_SetRootLocation
 
-// @f4 0x14211a380
+// @f4 0x14211a380  bsresource/bsresourcestreamer.h:153
 namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile {
 struct Obj
 {
@@ -6353,7 +6353,7 @@ void BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile(Obj* apReq
 }
 }   // namespace ns_BSResource_StreamerTraits_RBTNodeAccess_SetRootPtr_ScaleformFile
 
-// @f4 0x14211a390
+// @f4 0x14211a390  bscore/bstintrusiverbtree.h:29
 namespace ns_BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile {
 struct Obj
 {
@@ -6367,7 +6367,7 @@ void BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile(Obj* apParent, __int
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_SetThisSide_ScaleformFile
 
-// @f4 0x14211a3a0
+// @f4 0x14211a3a0  bscore/bstintrusiverbtree.h:37
 namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
@@ -6386,7 +6386,7 @@ void RefPtrHandle::BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile(void* 
 }
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile
 
-// @f4 0x14211a3b0
+// @f4 0x14211a3b0  Scaleform/src/kernel/SF_File.h:469
 struct BufferState {
     uint64_t unk00;
     uint64_t unk08;
@@ -6408,12 +6408,12 @@ uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t count)
     return count;
 }
 
-// @f4 0x14211a3e0
+// @f4 0x14211a3e0  bscore/bstlocklessqueue.h:215
 // Empty stub: returns immediately without touching any state.
 void BSTLocklessQueue_PtrMultiProdCons_Sync_ScaleformFile() {
 }
 
-// @f4 0x14211a3f0
+// @f4 0x14211a3f0  bsresource/bsresourcestreamer.h:191
 struct StreamEntry
 {
     uint8_t unknown000[0x30];
@@ -6448,7 +6448,7 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
     ++object->count;
 }
 
-// @f4 0x14211a450
+// @f4 0x14211a450  bsresource/bsresourcestreamer.h:211
 void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
 {
   **(uint64_t **)(apReq + 0x30) = *(uint64_t *)(self + 0x718);
@@ -6457,7 +6457,7 @@ void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
   return;
 }
 
-// @f4 0x14211a470
+// @f4 0x14211a470  Scaleform/src/kernel/SF_File.h:429
 namespace ns_Scaleform_MemoryFile_Tell {
 // src: PC_PDB_2019 0x14211a470
 namespace Scaleform {
@@ -6473,7 +6473,7 @@ int Scaleform::MemoryFile::Tell()
 }
 }   // namespace ns_Scaleform_MemoryFile_Tell
 
-// @f4 0x14211a480
+// @f4 0x14211a480  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -6504,7 +6504,7 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile(LockVal* lo
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ScaleformFile
 
-// @f4 0x14211a540
+// @f4 0x14211a540  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_ScaleformFile {
 struct Object;
 
@@ -6527,7 +6527,7 @@ void BSResource_Streamer_UnscheduleRequest_ScaleformFile(Object* apArg1, void* a
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_ScaleformFile
 
-// @f4 0x14211a5b0
+// @f4 0x14211a5b0  bsresource/BSResourceEntryDB.h:1377
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -6540,7 +6540,7 @@ int BGSActionData::BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush() {
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush
 
-// @f4 0x14211a5c0
+// @f4 0x14211a5c0  Scaleform/src/kernel/SF_File.h:447
 namespace ns_Scaleform_MemoryFile_Write {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -6553,7 +6553,7 @@ int BGSActionData::Scaleform_MemoryFile_Write() {
 }
 }   // namespace ns_Scaleform_MemoryFile_Write
 
-// @f4 0x142b15b50
+// @f4 0x142b15b50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile();
 void atexit_atonexit(void (*cleanup)());
@@ -6565,7 +6565,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile
 
-// @f4 0x142b15b60
+// @f4 0x142b15b60  bsmenu/BSScaleformFileOpener.cpp:135
 namespace ns_init_ScaleformFile_GFXExt {
 extern unsigned char GFXExt[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -6576,7 +6576,7 @@ void init_ScaleformFile_GFXExt()
 }
 }   // namespace ns_init_ScaleformFile_GFXExt
 
-// @f4 0x142b15b80
+// @f4 0x142b15b80  bsmenu/BSScaleformFileOpener.cpp:134
 namespace ns_init_ScaleformFile_SWFExt {
 struct FixedString;
 extern FixedString SWFExt;

@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141dfc6f0
+// @f4 0x141dfc6f0  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:183
 namespace ns_finishLoadedObjecthclMeshMeshDeformOperator {
 // finishLoadedObjecthclMeshMeshDeformOperator: finishes a loaded hclMeshMeshDeformOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclMeshMeshDeformOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclMeshMeshDeformOperator
 
-// @f4 0x141dfc740
+// @f4 0x141dfc740  Havok/cloth/cloth/classes/reflections/hclMeshMeshDeformOperatorReflection.cpp:193
 namespace ns_getVtablehclMeshMeshDeformOperator {
 // getVtablehclMeshMeshDeformOperator: returns the vtable of hclMeshMeshDeformOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

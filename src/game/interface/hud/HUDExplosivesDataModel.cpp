@@ -23,7 +23,7 @@
 #include "types/HUDExplosiveIndicatorData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140a30900
+// @f4 0x140a30900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -37,7 +37,7 @@ bool HUDExplosivesDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call
 
-// @f4 0x140a30950
+// @f4 0x140a30950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExplosivesDataModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool HUDExplosivesDataModel_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_4b841932_operator_call
 
-// @f4 0x140a309c0
+// @f4 0x140a309c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -82,7 +82,7 @@ int HUDExplosivesDataModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, v
     return true;
 }
 
-// @f4 0x140a30a20
+// @f4 0x140a30a20  bsmain/Setting.h:728
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -111,7 +111,7 @@ uint32_t HUDExplosivesDataModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* 
     return 1;
 }
 
-// @f4 0x140a30a60
+// @f4 0x140a30a60  game/interface/hud/HUDExplosivesDataModel.cpp:42
 namespace ns_HUDExplosivesDataModel_ctor {
 extern "C" void BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor(void* self);
 extern "C" void* nsHUDModes_QExplosiveIndicatorsModesA();
@@ -145,7 +145,7 @@ extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
 }
 }   // namespace ns_HUDExplosivesDataModel_ctor
 
-// @f4 0x140a30eb0
+// @f4 0x140a30eb0  game/interface/hud/HUDExplosivesDataModel.cpp:52
 class QueuedItem;
 
 // src: reasoned name. A queue at +0x38 of its owner.
@@ -170,7 +170,7 @@ uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const
     return 0;
 }
 
-// @f4 0x140a31320
+// @f4 0x140a31320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExplosivesDataModel_lambda_13c83e8b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -184,7 +184,7 @@ bool HUDExplosivesDataModel_lambda_13c83e8b_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_13c83e8b_operator_call
 
-// @f4 0x140a313a0
+// @f4 0x140a313a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExplosivesDataModel_lambda_02ef83cd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -198,7 +198,7 @@ bool HUDExplosivesDataModel_lambda_02ef83cd_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_02ef83cd_operator_call
 
-// @f4 0x140a31430
+// @f4 0x140a31430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExplosivesDataModel_lambda_d1f72492_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -218,7 +218,7 @@ bool HUDExplosivesDataModel_lambda_d1f72492_operator_call(void* context, Managed
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_d1f72492_operator_call
 
-// @f4 0x140a31480
+// @f4 0x140a31480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExplosivesDataModel_lambda_d1f72492_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -238,7 +238,7 @@ bool HUDExplosivesDataModel_lambda_d1f72492_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_d1f72492_helper_func_cdecl
 
-// @f4 0x140a31500
+// @f4 0x140a31500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExplosivesDataModel_lambda_76b3d9fe_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -251,7 +251,7 @@ bool HUDExplosivesDataModel_lambda_76b3d9fe_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_76b3d9fe_operator_call
 
-// @f4 0x140a31520
+// @f4 0x140a31520  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -261,7 +261,7 @@ bool HUDExplosivesDataModel_lambda_76b3d9fe_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140a31560
+// @f4 0x140a31560  game/ai/combat/Projectile.h:361
 namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call {
 struct Item;
 
@@ -283,7 +283,7 @@ int Holder::HUDExplosivesDataModel_lambda_598f664a_operator_call(Item* aspProjec
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_598f664a_operator_call
 
-// @f4 0x140a31640
+// @f4 0x140a31640  bscore/BSTArray.inl:653
 struct Object;
 struct Elem1_0;
 
@@ -318,7 +318,7 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	return r0;
 }
 
-// @f4 0x140a31860
+// @f4 0x140a31860  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_HUDExplosiveIndicatorData {
 class SortCompare10;
 
@@ -347,7 +347,7 @@ void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(SortedArray10* arArray, S
 }
 }   // namespace ns_ArrayQuickSortRecursive_HUDExplosiveIndicatorData
 
-// @f4 0x140a31b70
+// @f4 0x140a31b70  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_HUDExplosiveIndicatorData {
 struct HUDExplosiveIndicatorData
 {
@@ -429,7 +429,7 @@ bool BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUDExplo
 }
 }   // namespace ns_BSTArray_CopyTo_HUDExplosiveIndicatorData
 
-// @f4 0x140a31cf0
+// @f4 0x140a31cf0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -447,7 +447,7 @@ int32_t Find_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFuncto
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a31d40
+// @f4 0x140a31d40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct PointerArray {
     void** elements;
@@ -467,7 +467,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(Poi
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a31d90
+// @f4 0x140a31d90  bscore/bstarrayalg.h:197
 namespace ns_Find_ExplosiveIndicatorResultEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -485,7 +485,7 @@ int32_t Find_ExplosiveIndicatorResultEvent_ArrayEqualFunctor(BSTPointerArray* ar
 }
 }   // namespace ns_Find_ExplosiveIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a31de0
+// @f4 0x140a31de0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ExplosiveIndicatorResultEvent {
 struct PointerArray {
     void** elements;
@@ -505,7 +505,7 @@ int32_t Find_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* arArray, v
 }
 }   // namespace ns_Find_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a31e40
+// @f4 0x140a31e40  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_lambda_598f664a {
 class FilteredElement;
 class FilterVisitor;
@@ -554,7 +554,7 @@ uint32_t BSTArray_ForEach_lambda_598f664a(FilteredElementArray* array, FilterVis
 }
 }   // namespace ns_BSTArray_ForEach_lambda_598f664a
 
-// @f4 0x140a31fd0
+// @f4 0x140a31fd0  game/ai/combat/Projectile.h:354
 namespace ns_Projectile_Manager_ForEachProjectile_lambda_e0dea8c4 {
 // src: PC_PDB_2019 (projectile array element type)
 class Projectile;
@@ -663,7 +663,7 @@ void Projectile::Manager::ForEachProjectile(
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_e0dea8c4
 
-// @f4 0x140a32170
+// @f4 0x140a32170  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_28899d4a {
 // LoadedReferenceMap_ForEachRef_lambda_28899d4a: adds a_item to the locked list under the list's lock.
 
@@ -710,7 +710,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* arF
 }
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_28899d4a
 
-// @f4 0x140a321b0
+// @f4 0x140a321b0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -731,7 +731,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a321e0
+// @f4 0x140a321e0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -752,7 +752,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent(LazyAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32210
+// @f4 0x140a32210  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -773,7 +773,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEv
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32240
+// @f4 0x140a32240  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -794,7 +794,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent(LazyA
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32270
+// @f4 0x140a32270  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -814,7 +814,7 @@ bool IsInArray_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFunc
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a322d0
+// @f4 0x140a322d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -834,7 +834,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(P
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32330
+// @f4 0x140a32330  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ExplosiveIndicatorResultEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -854,7 +854,7 @@ bool IsInArray_ExplosiveIndicatorResultEvent_ArrayEqualFunctor(PointerArray* arA
 }
 }   // namespace ns_IsInArray_ExplosiveIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a32390
+// @f4 0x140a32390  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ExplosiveIndicatorResultEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -874,7 +874,7 @@ bool IsInArray_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* arArray,
 }
 }   // namespace ns_IsInArray_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a323f0
+// @f4 0x140a323f0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ExplosiveIndicatorResultEvent {
 struct Manager {
     char pad00[0x10];
@@ -906,7 +906,7 @@ void BSTGlobalEvent_Notify_ExplosiveIndicatorResultEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32440
+// @f4 0x140a32440  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_HUDExplosiveIndicatorData {
 uint32_t ArrayPartitionRecursive_HUDExplosiveIndicatorData(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -928,7 +928,7 @@ void QuickSort_HUDExplosiveIndicatorData(CountedList* arArray, void* arFunctor) 
 }
 }   // namespace ns_QuickSort_HUDExplosiveIndicatorData
 
-// @f4 0x140a32530
+// @f4 0x140a32530  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -942,7 +942,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32550
+// @f4 0x140a32550  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_ExplosiveIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -956,7 +956,7 @@ Obj* BSTArray_ctor_BSTEventSink_ExplosiveIndicatorResultEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32570
+// @f4 0x140a32570  bscore/BSTArray.inl:102
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1061,7 +1061,7 @@ Unknown::Unknown(const Unknown& aCopy)
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel
 
-// @f4 0x140a32670
+// @f4 0x140a32670  bscore/BSTArray.inl:43
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1075,7 +1075,7 @@ Obj* BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosives
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel_2
 
-// @f4 0x140a326f0
+// @f4 0x140a326f0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1118,7 +1118,7 @@ LockedLists140A326F0::LockedLists140A326F0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_ctor
 
-// @f4 0x140a32760
+// @f4 0x140a32760  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1161,7 +1161,7 @@ LockedLists140A32760::LockedLists140A32760() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_ctor
 
-// @f4 0x140a327d0
+// @f4 0x140a327d0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalInPlaceF18 {
@@ -1181,7 +1181,7 @@ OptionalInPlaceF18* BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDExplosive
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel
 
-// @f4 0x140a328e0
+// @f4 0x140a328e0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_HUDExplosiveIndicatorDataArray_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalInPlaceF18 {
@@ -1201,7 +1201,7 @@ OptionalInPlaceF18* BSTValueEvent_HUDExplosiveIndicatorDataArray_ctor(OptionalIn
 }
 }   // namespace ns_BSTValueEvent_HUDExplosiveIndicatorDataArray_ctor
 
-// @f4 0x140a32910
+// @f4 0x140a32910  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor {
 extern "C" void* BSTValueEventSource_ExplosiveIndicatorResultEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
@@ -1240,7 +1240,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor
 
-// @f4 0x140a32ae0
+// @f4 0x140a32ae0  game/interface/hud/HUDEvents.h:523
 namespace ns_ExplosiveIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct ExplosiveIndicatorResultEvent {
@@ -1285,7 +1285,7 @@ HUDExplosiveIndicatorDataArray* HUDExplosiveIndicatorDataArray_ctor_HUDExplosive
 }
 }   // namespace ns_HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel_2
 
-// @f4 0x140a32b70
+// @f4 0x140a32b70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -1302,7 +1302,7 @@ void BSTArray_dtor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(Arr* self)
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32bb0
+// @f4 0x140a32bb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1327,7 +1327,7 @@ void BSTEventSinkExplosiveIndicatorResultEventPtrArray::BSTArray_dtor_BSTEventSi
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a32bf0
+// @f4 0x140a32bf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_dtor {
 struct HUDExplosiveIndicatorData;  // HUDExplosiveIndicatorData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1434,7 +1434,7 @@ void ObjectStub::BSTEventSource_ExplosiveIndicatorResultEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_dtor
 
-// @f4 0x140a32dd0
+// @f4 0x140a32dd0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayHeapAllocator's destructor
@@ -1773,7 +1773,7 @@ void* HUDExplosivesDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDExplosivesDataModel_scalar_deleting_dtor
 
-// @f4 0x140a33430
+// @f4 0x140a33430  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1796,7 +1796,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(Pointer
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33490
+// @f4 0x140a33490  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1819,7 +1819,7 @@ uint32_t BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent(PointerArray* a
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a334f0
+// @f4 0x140a334f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add {
 
 // BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator>
@@ -1840,7 +1840,7 @@ uint32_t HUDExplosiveIndicatorDataArray::Add(const HUDExplosiveIndicatorData& aV
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a33570
+// @f4 0x140a33570  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
 
@@ -1858,7 +1858,7 @@ uint32_t BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a335b0
+// @f4 0x140a335b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
 
@@ -1876,7 +1876,7 @@ uint32_t BSTEventSinkExplosiveIndicatorResultEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a335f0
+// @f4 0x140a335f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDExplosiveIndicatorData {
 // A BSTArray of 0xc-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArrayC : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1892,7 +1892,7 @@ uint32_t BSTArray_AddUninitialized_HUDExplosiveIndicatorData(HeapArrayC* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDExplosiveIndicatorData
 
-// @f4 0x140a33630
+// @f4 0x140a33630  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent {
 extern __int64 BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern __int64 BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
@@ -1986,7 +1986,7 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent
 
-// @f4 0x140a33790
+// @f4 0x140a33790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
 
@@ -2007,7 +2007,7 @@ void BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::Clea
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a337c0
+// @f4 0x140a337c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
 
@@ -2028,7 +2028,7 @@ void BSTEventSinkExplosiveIndicatorResultEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a337f0
+// @f4 0x140a337f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Clear {
 struct HUDExplosiveIndicatorData;  // HUDExplosiveIndicatorData
 
@@ -2049,7 +2049,7 @@ void HUDExplosiveIndicatorDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a33820
+// @f4 0x140a33820  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue {
 void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayHeapAllocator's destructor
@@ -2080,7 +2080,7 @@ void BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue(OptionalHeapArray* op
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_ClearValue
 
-// @f4 0x140a33930
+// @f4 0x140a33930  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_Create {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalPlacedF18 {
@@ -2101,7 +2101,7 @@ void BSTOptional_HUDExplosiveIndicatorDataArray_Create(OptionalPlacedF18* option
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_Create
 
-// @f4 0x140a339b0
+// @f4 0x140a339b0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue {
 // A BSTArray on the engine heap (items need no destructor).
 struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2131,7 +2131,7 @@ void BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue(OptionalPlainHeapA
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_DestructValue
 
-// @f4 0x140a339f0
+// @f4 0x140a339f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -2150,7 +2150,7 @@ void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve(Hea
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140a33a30
+// @f4 0x140a33a30  bscore/BSTOptional.h:306
 // src: reasoned name. What the check fills in (unused here).
 struct CheckScratch {
     void* value;  // 00
@@ -2176,7 +2176,7 @@ bool BSTOptional_HUDExplosiveIndicatorDataArray_IsEqualValue(EnabledChecker* che
     return false;
 }
 
-// @f4 0x140a33a60
+// @f4 0x140a33a60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 class SharedObjectForShutdown {
 public:
@@ -2193,7 +2193,7 @@ void BSTSingletonSDM_KillSDM_BSTValueRequestEvent() {
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33a90
+// @f4 0x140a33a90  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExplosiveIndicatorResultEvent {
@@ -2219,7 +2219,7 @@ void BSTGlobalEvent_EventSourceExplosiveIndicatorResultEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33ac0
+// @f4 0x140a33ac0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventExplosiveIndicatorResultEvent {
@@ -2245,7 +2245,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventExplosiveIndicatorResultEvent
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33af0
+// @f4 0x140a33af0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExplosiveIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExplosiveIndicatorResultEvent {
@@ -2271,7 +2271,7 @@ void BSTGlobalEvent_EventSourceExplosiveIndicatorResultEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33b20
+// @f4 0x140a33b20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>
 
@@ -2287,7 +2287,7 @@ void BSTEventSinkBSTValueRequestEventExplosiveIndicatorResultEventPtrArray::Move
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33b50
+// @f4 0x140a33b50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ExplosiveIndicatorResultEvent {
 struct BSTEventSinkExplosiveIndicatorResultEvent;  // BSTEventSink<ExplosiveIndicatorResultEvent>
 
@@ -2303,7 +2303,7 @@ void BSTEventSinkExplosiveIndicatorResultEventPtrArray::MoveItems(uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33b80
+// @f4 0x140a33b80  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2445,7 +2445,7 @@ void Unknown::BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownE
 }
 }   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_Notify
 
-// @f4 0x140a33fb0
+// @f4 0x140a33fb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2503,7 +2503,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a33ff0
+// @f4 0x140a33ff0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2563,7 +2563,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent
 
-// @f4 0x140a34090
+// @f4 0x140a34090  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
 
@@ -2613,7 +2613,7 @@ bool Owner::BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue()
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_QHasValue
 
-// @f4 0x140a34190
+// @f4 0x140a34190  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2703,7 +2703,7 @@ void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a34340
+// @f4 0x140a34340  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2720,7 +2720,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(void
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ExplosiveIndicatorResultEvent
 
-// @f4 0x140a343a0
+// @f4 0x140a343a0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2735,7 +2735,7 @@ void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* storag
     array->elements.size -= count;
 }
 
-// @f4 0x140a34400
+// @f4 0x140a34400  bscore/BSTArray.inl:451
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2754,7 +2754,7 @@ void Array::BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSiz
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140a34440
+// @f4 0x140a34440  bscore/BSTArray.inl:380
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool __fastcall BSTArrayHeapAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
@@ -2813,7 +2813,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140a34530
+// @f4 0x140a34530  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_SetValue {
 // src: reasoned name. An optional value (0x18 bytes) with its flag at +0x18.
 struct ExchangedOptional {
@@ -2837,7 +2837,7 @@ void BSTOptional_HUDExplosiveIndicatorDataArray_SetValue(ExchangedOptional* opti
 }
 }   // namespace ns_BSTOptional_HUDExplosiveIndicatorDataArray_SetValue
 
-// @f4 0x140a34600
+// @f4 0x140a34600  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_SetValueIfDifferent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2886,7 +2886,7 @@ bool BSTValueEventSource_ExplosiveIndicatorResultEvent_SetValueIfDifferent(Locke
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_SetValueIfDifferent
 
-// @f4 0x140a34690
+// @f4 0x140a34690  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap {
 // src: reasoned name. One 0xc-byte item of the array.
 struct SwappedItemC {
@@ -2908,7 +2908,7 @@ void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap(SwappedItemAr
 }
 }   // namespace ns_BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap
 
-// @f4 0x140a346d0
+// @f4 0x140a346d0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap {
 struct Arg;
 
@@ -2928,7 +2928,7 @@ void BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap(Arg* apItem1, 
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap
 
-// @f4 0x140a346f0
+// @f4 0x140a346f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_ExplosiveIndicatorResultEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3036,7 +3036,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ExplosiveIndicatorResultEvent
 
-// @f4 0x142a79f70
+// @f4 0x142a79f70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel();
@@ -3056,7 +3056,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExp
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel
 
-// @f4 0x142a79fa0
+// @f4 0x142a79fa0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3065,7 +3065,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a79fb0
+// @f4 0x142a79fb0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3079,7 +3079,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a7a000
+// @f4 0x142a7a000  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosivesDataModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosivesDataModel;
@@ -3090,7 +3090,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosives
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDExplosivesDataModel
 
-// @f4 0x142a7a010
+// @f4 0x142a7a010  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosivesDataModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosivesDataModel;
@@ -3101,7 +3101,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosivesD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDExplosivesDataModel
 
-// @f4 0x142a7a020
+// @f4 0x142a7a020  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel {
 typedef void (*ExitCallback)();
 
@@ -3114,7 +3114,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDExplosivesDataModel
 
-// @f4 0x142a7a030
+// @f4 0x142a7a030  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDExplosivesDataModel {
 extern float DEG_1_HUDExplosivesDataModel;
 extern float real_41700000;
@@ -3126,7 +3126,7 @@ void init_DEG_15_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_DEG_15_HUDExplosivesDataModel
 
-// @f4 0x142a7a050
+// @f4 0x142a7a050  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDExplosivesDataModel {
 extern float DEG_TO_RAD_HUDExplosivesDataModel;
 extern float DEG_1_HUDExplosivesDataModel;
@@ -3137,7 +3137,7 @@ void init_DEG_1_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_DEG_1_HUDExplosivesDataModel
 
-// @f4 0x142a7a070
+// @f4 0x142a7a070  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDExplosivesDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3146,7 +3146,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDExplosivesDataModel()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDExplosivesDataModel, 0);
 }
 
-// @f4 0x142a7a080
+// @f4 0x142a7a080  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel {
 extern float fHk2BSScaleSC_HUDExplosivesDataModel;
 extern float fBS2HkScaleSC_HUDExplosivesDataModel;
@@ -3158,7 +3158,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExplosivesDataModel
 
-// @f4 0x142a7a260
+// @f4 0x142a7a260  bspathfinding/MovementDefines.h:247
 extern float DEG_15_HUDExplosivesDataModel;
 extern float fMaxAngleToConsiderForwardC_HUDExplosivesDataModel;
 
@@ -3167,7 +3167,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExplosivesDataModel(
     fMaxAngleToConsiderForwardC_HUDExplosivesDataModel = DEG_15_HUDExplosivesDataModel;
 }
 
-// @f4 0x142a7a280
+// @f4 0x142a7a280  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDExplosivesDataModel {
 extern float DEG_1_HUDExplosivesDataModel;
 extern float fSmallAngleS_HUDExplosivesDataModel;
@@ -3178,7 +3178,7 @@ void init_Movement_Constants_fSmallAngleS_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDExplosivesDataModel
 
-// @f4 0x142a7a2a0
+// @f4 0x142a7a2a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDExplosivesDataModel {
 extern float DEG_1_HUDExplosivesDataModel;
 extern float fSmallAngleSpeedS_HUDExplosivesDataModel;
@@ -3189,7 +3189,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDExplosivesDataModel
 
-// @f4 0x142a7a2c0
+// @f4 0x142a7a2c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDExplosivesDataModel {
 extern float fBS2HkScaleSC_HUDExplosivesDataModel;
 extern float vBS2HkScaleSC_HUDExplosivesDataModel;
@@ -3204,7 +3204,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDExplosivesDataModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDExplosivesDataModel
 
-// @f4 0x142a7a2f0
+// @f4 0x142a7a2f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel {
 extern float fHk2BSScaleSC_HUDExplosivesDataModel;
 extern float vHk2BSScaleSC_HUDExplosivesDataModel;

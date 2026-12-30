@@ -11,7 +11,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c43660
+// @f4 0x141c43660  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:287
 namespace ns_NiQuaternionInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiQuaternionInterpolator@@); fields from this function, names from the modding community (Gamebryo)
@@ -51,7 +51,7 @@ bool IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* p
 }
 }   // namespace ns_NiQuaternionInterpolator_IsEqual
 
-// @f4 0x141c438b0
+// @f4 0x141c438b0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:198
 namespace ns_NiQuaternionInterpolator_Update_NiQuaternion {
 class NiQuaternion
 {
@@ -170,7 +170,7 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 }
 }   // namespace ns_NiQuaternionInterpolator_Update_NiQuaternion
 
-// @f4 0x141c43b20
+// @f4 0x141c43b20  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:107
 namespace ns_NiQuaternionInterpolator_GetChannelPosed {
 struct NiQuaternionInterpolator
 {
@@ -202,7 +202,7 @@ bool NiQuaternionInterpolator_GetChannelPosed(const NiQuaternionInterpolator* ob
 }
 }   // namespace ns_NiQuaternionInterpolator_GetChannelPosed
 
-// @f4 0x141c43b70
+// @f4 0x141c43b70  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:117
 namespace ns_NiQuaternionInterpolator_Collapse {
 // src: PC_PDB_2019 0x141c43b70 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts, virtual slots)
@@ -344,7 +344,7 @@ void NiQuaternionInterpolator::Collapse()
 }
 }   // namespace ns_NiQuaternionInterpolator_Collapse
 
-// @f4 0x142af1b80
+// @f4 0x142af1b80  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiQuaternionInterpolator;
@@ -360,7 +360,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternionInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiQuaternionInterpolator = result;
 }
 
-// @f4 0x142af1ba0
+// @f4 0x142af1ba0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a97eb0
+// @f4 0x141a97eb0  Havok/common/scenedata/material/hkxMaterial.h:34
 // src: PC_PDB_2019 0x141a97eb0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

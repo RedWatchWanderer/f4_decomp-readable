@@ -17,7 +17,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140754fc0
+// @f4 0x140754fc0  shared/pathfinding/navmeshinfo/PrecomputedNavmeshInfoPath.cpp:87
 namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers {
 class ScrapHeap;
 class NavMeshInfoMap;
@@ -391,7 +391,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
 }
 }   // namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers
 
-// @f4 0x140755ca0
+// @f4 0x140755ca0  shared/tesforms/world/TESObjectCELL.h:780
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int FindRoadMarkersFunctor_operator_call(void* context, void* item);
 

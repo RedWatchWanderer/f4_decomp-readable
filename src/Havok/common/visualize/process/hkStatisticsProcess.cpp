@@ -13,7 +13,7 @@
 #include "shared/hkSignal.h"
 #include "havok_base.h"
 
-// @f4 0x141a8f8a0
+// @f4 0x141a8f8a0  Havok/common/visualize/process/hkStatisticsProcess.cpp:25
 namespace ns_hkStatisticsProcess_create {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -36,7 +36,7 @@ int64_t hkStatisticsProcess_create(uint64_t contexts)
 }
 }   // namespace ns_hkStatisticsProcess_create
 
-// @f4 0x141a8f900
+// @f4 0x141a8f900  Havok/common/visualize/process/hkStatisticsProcess.cpp:30
 namespace ns_hkStatisticsProcess_registerProcess {
 extern int hkStatisticsProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
@@ -49,7 +49,7 @@ void hkStatisticsProcess_registerProcess()
 }
 }   // namespace ns_hkStatisticsProcess_registerProcess
 
-// @f4 0x141a903b0
+// @f4 0x141a903b0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -67,7 +67,7 @@ void* hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess(hkMemoryAllocator* all
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess
 
-// @f4 0x141a90400
+// @f4 0x141a90400  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap {
 struct StringMap
 {
@@ -93,7 +93,7 @@ void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(StringMap* t, int 
 }
 }   // namespace ns_hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap
 
-// @f4 0x141a90450
+// @f4 0x141a90450  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap {
 void hkStringPtr_dtor(void* entry);
 
@@ -115,7 +115,7 @@ void hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap(StringMap* t, int n
 }
 }   // namespace ns_hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap
 
-// @f4 0x141a904d0
+// @f4 0x141a904d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a904d0)
 
@@ -130,7 +130,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a90530
+// @f4 0x141a90530  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkMonitorStreamStringMap_StringMap_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141a90530
 class hkContainerHeapAllocator
@@ -245,7 +245,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkMonitorStreamStringMap_dtor
 
-// @f4 0x141a90690
+// @f4 0x141a90690  Havok/common/visualize/process/hkStatisticsProcess.h:22
 namespace ns_hkStatisticsProcess_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -275,7 +275,7 @@ void hkStatisticsProcess_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkStatisticsProcess_operator_new
 
-// @f4 0x141a906c0
+// @f4 0x141a906c0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:33
 namespace ns_hkMonitorStreamStringMap_StringMap_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -305,7 +305,7 @@ void hkMonitorStreamStringMap_StringMap_operator_delete(void* p, uint64_t __form
 }
 }   // namespace ns_hkMonitorStreamStringMap_StringMap_operator_delete
 
-// @f4 0x141a90700
+// @f4 0x141a90700  Havok/common/visualize/process/hkStatisticsProcess.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -320,7 +320,7 @@ void hkStatisticsProcess_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a90750
+// @f4 0x141a90750  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -429,7 +429,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkStatisticsProcess_scalar_deleting_dtor
 
-// @f4 0x141a908c0
+// @f4 0x141a908c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a908c0
 
@@ -457,7 +457,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate
 
-// @f4 0x141a90910
+// @f4 0x141a90910  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a90910
 class hkMemoryAllocator
@@ -510,7 +510,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkMonitorStreamStringMap::StringMap>;
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate
 
-// @f4 0x141a909a0
+// @f4 0x141a909a0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne {
 struct Item16;
 
@@ -544,7 +544,7 @@ StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* 
 }
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne
 
-// @f4 0x141a90a10
+// @f4 0x141a90a10  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear {
 
 // One entry of the monitor stream string map: a key and its display string.
@@ -585,7 +585,7 @@ void hkArrayBase<T>::clear()
 template void hkArrayBase<hkMonitorStreamStringMap::StringMap>::clear();
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear
 
-// @f4 0x141a90a70
+// @f4 0x141a90a70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_GlobalFixup {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a90a70)
 
@@ -616,7 +616,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_GlobalFixup
 
-// @f4 0x141a90ad0
+// @f4 0x141a90ad0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap {
 // src: PC_PDB_2019 0x141a90ad0
 class hkContainerHeapAllocator
@@ -672,7 +672,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap
 
-// @f4 0x141a90b90
+// @f4 0x141a90b90  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess {
 // src: PC_PDB_2019 0x141a90b90
 
@@ -712,7 +712,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }
 }   // namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess
 
-// @f4 0x141a90c50
+// @f4 0x141a90c50  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkMonitorStreamStringMap {
 struct EntryArray;
 struct Item16;
@@ -747,7 +747,7 @@ StringMap* hkArray_expandOne_hkMonitorStreamStringMap(LocalEntryArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hkMonitorStreamStringMap
 
-// @f4 0x141a90ce0
+// @f4 0x141a90ce0  Havok/common/visualize/process/hkStatisticsProcess.h:31
 namespace ns_hkStatisticsProcess_getProcessTag {
 extern unsigned int hkStatisticsProcess_m_tag;
 unsigned int hkStatisticsProcess_getProcessTag()

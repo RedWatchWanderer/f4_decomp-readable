@@ -50,7 +50,7 @@
 #include "types/BSInputEnableManager.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140a946c0
+// @f4 0x140a946c0  game/interface/hud/HUDQuickContainerDataModel.cpp:553
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDQuickContainerDataModel_lambda_5a8bd09f_operator_call {

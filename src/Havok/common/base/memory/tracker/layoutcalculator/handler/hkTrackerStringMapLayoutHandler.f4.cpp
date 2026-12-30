@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x141ac5000
+// @f4 0x141ac5000  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.cpp:17
 struct hkSubString {
   const char *m_start;
   const char *m_end;

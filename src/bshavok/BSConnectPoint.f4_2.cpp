@@ -18,7 +18,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141d66e10
+// @f4 0x141d66e10  bshavok/BSConnectPoint.cpp:789
 namespace ns_BSConnectPoint_Parent_FindOrCreateNode {
 // BSFixedString::BSFixedString()
 void BSFixedString_ctor(BSFixedString* apThis);
@@ -292,7 +292,7 @@ NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* a
 }
 }   // namespace ns_BSConnectPoint_Parent_FindOrCreateNode
 
-// @f4 0x141d677a0
+// @f4 0x141d677a0  bshavok/BSConnectPoint.cpp:1072
 namespace ns_BSConnectPoint_Parents_CreateObject {
 class BSFixedString {
 public:
@@ -355,7 +355,7 @@ NiObject* BSConnectPoint::Parents::CreateObject() {
 }
 }   // namespace ns_BSConnectPoint_Parents_CreateObject
 
-// @f4 0x141d678c0
+// @f4 0x141d678c0  bshavok/BSConnectPoint.cpp:955
 namespace ns_BSConnectPoint_Parents_ctor_uint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -475,7 +475,7 @@ Parents::Parents(uint32_t auiParents, const Parent* apArray) : NiExtraData(BSCon
 }
 }   // namespace ns_BSConnectPoint_Parents_ctor_uint
 
-// @f4 0x141d6b950
+// @f4 0x141d6b950  bshavok/BSConnectPoint.cpp:462
 namespace ns_BSConnectPoint_SkinAttach_KillOldBones {
 class NiNode;
 class NiAVObject;

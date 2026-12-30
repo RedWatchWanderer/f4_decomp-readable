@@ -10,7 +10,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1407985f0
+// @f4 0x1407985f0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:25
 namespace ns_PathingRequestSafeStraightLine_ctor {
 struct PathingRequestSafeStraightLine
 {
@@ -30,7 +30,7 @@ PathingRequestSafeStraightLine* PathingRequestSafeStraightLine_ctor(PathingReque
 }
 }   // namespace ns_PathingRequestSafeStraightLine_ctor
 
-// @f4 0x140798630
+// @f4 0x140798630  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:33
 namespace ns_PathingRequestSafeStraightLine_ctor_2 {
 class PathingRequestSafeStraightLine;
 extern "C" void PathingRequestClosePoint_ctor_2(void* self);
@@ -47,7 +47,7 @@ extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraigh
 }
 }   // namespace ns_PathingRequestSafeStraightLine_ctor_2
 
-// @f4 0x140798680
+// @f4 0x140798680  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:40
 struct Virtual3
 {
 	virtual void F0();
@@ -61,7 +61,7 @@ void* PathingRequestSafeStraightLine_operator_assign(void* apOut, Virtual3* apOb
 	return apOut;
 }
 
-// @f4 0x1407986b0
+// @f4 0x1407986b0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:50
 namespace ns_PathingRequestSafeStraightLine_CopyTo {
 // Copies the request's members to another request of the same kind: as any pathing request, then the value at +0x188.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -93,7 +93,7 @@ void PathingRequestSafeStraightLine::PathingRequestSafeStraightLine_CopyTo(Pathi
 }
 }   // namespace ns_PathingRequestSafeStraightLine_CopyTo
 
-// @f4 0x1407986f0
+// @f4 0x1407986f0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:60
 namespace ns_PathingRequestSafeStraightLine_GetType {
 extern int icrc_PathingRequestSafeStraightLine;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -108,7 +108,7 @@ int PathingRequestSafeStraightLine_GetType()
 }
 }   // namespace ns_PathingRequestSafeStraightLine_GetType
 
-// @f4 0x140798730
+// @f4 0x140798730  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:67
 namespace ns_PathingRequestSafeStraightLine_GetClassType {
 extern int icrc_PathingRequestSafeStraightLine;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -123,7 +123,7 @@ int PathingRequestSafeStraightLine_GetClassType()
 }
 }   // namespace ns_PathingRequestSafeStraightLine_GetClassType
 
-// @f4 0x140798770
+// @f4 0x140798770  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:78
 void PathingRequest_Write();
 
 void PathingRequestSafeStraightLine_Write(void)
@@ -132,7 +132,7 @@ void PathingRequestSafeStraightLine_Write(void)
     return;
 }
 
-// @f4 0x140798780
+// @f4 0x140798780  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:90
 void PathingRequest_Read();
 
 void PathingRequestSafeStraightLine_Read(void)
@@ -141,7 +141,7 @@ void PathingRequestSafeStraightLine_Read(void)
     return;
 }
 
-// @f4 0x140798790
+// @f4 0x140798790  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestSafeStraightLine {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -210,7 +210,7 @@ AutoRegisterCreator<PathingRequestSafeStraightLine, BSTSmartPointerPathingFactor
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestSafeStraightLine
 
-// @f4 0x1407987e0
+// @f4 0x1407987e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestSafeStraightLine {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -262,7 +262,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestSafeStraightLine, BSPathingR
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestSafeStraightLine
 
-// @f4 0x140798830
+// @f4 0x140798830  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStraightLine {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestSafeStraightLine;
@@ -463,7 +463,7 @@ extern "C" void* PathingRequestSafeStraightLine_scalar_deleting_dtor(void* self,
 }
 }   // namespace ns_PathingRequestSafeStraightLine_scalar_deleting_dtor
 
-// @f4 0x140798b10
+// @f4 0x140798b10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Create {
 struct Result1;
 
@@ -498,7 +498,7 @@ Result1* BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Creat
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Create
 
-// @f4 0x140798b80
+// @f4 0x140798b80  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -512,7 +512,7 @@ void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRe
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140798ba0
+// @f4 0x140798ba0  shared/pathfinding/searches/PathingRequestSafeStraightLine.h:42
 namespace ns_PathingRequestSafeStraightLine_GetTarget {
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
@@ -523,7 +523,7 @@ struct PathingRequestSafeStraightLine {
 TESObjectREFR* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 }   // namespace ns_PathingRequestSafeStraightLine_GetTarget
 
-// @f4 0x140798bb0
+// @f4 0x140798bb0  shared/pathfinding/searches/PathingRequestSafeStraightLine.h:41
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
@@ -532,7 +532,7 @@ struct PathingRequestSafeStraightLine {
 
 void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* v) { pTarget = v; }
 
-// @f4 0x142a665a0
+// @f4 0x142a665a0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:19
 namespace ns_init_autoRegisterPathingRequestSafeStraightLine {
 extern int icrc_PathingRequestSafeStraightLine;
 extern unsigned char autoRegisterPathingRequestSafeStraightLine[];

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkBitFieldStorage.h"
 
-// @f4 0x1414d50b0
+// @f4 0x1414d50b0  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:80
 struct hknpBodyId {
     hkUint32 m_serialAndIndex;
 };

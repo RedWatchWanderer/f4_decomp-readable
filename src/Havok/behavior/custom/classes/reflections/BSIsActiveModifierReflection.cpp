@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df16b0
+// @f4 0x141df16b0  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:225
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSIsActiveModifier(void* apThis)
 		BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df16d0
+// @f4 0x141df16d0  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:231
 namespace ns_cleanupLoadedObjectBSIsActiveModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSIsActiveModifier(BSIsActiveModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSIsActiveModifier
 
-// @f4 0x141df16e0
+// @f4 0x141df16e0  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:235
 namespace ns_getVtableBSIsActiveModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSIsActiveModifier()
 }
 }   // namespace ns_getVtableBSIsActiveModifier
 
-// @f4 0x142b07650
+// @f4 0x142b07650  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:215
 extern unsigned char BSIsActiveModifierClass_Members[];
 extern unsigned char BSIsActiveModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -62,7 +62,7 @@ void init_BSIsActiveModifierClass()
     hkClass_ctor(BSIsActiveModifierClass, "BSIsActiveModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSIsActiveModifierClass_Members, 10, BSIsActiveModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b076c0
+// @f4 0x142b076c0  Havok/behavior/custom/classes/reflections/BSIsActiveModifierReflection.cpp:257
 extern const void* BSIsActiveModifierTypeInfo;
 extern const void* BSIsActiveModifierTypeInfo_m_scopedName;
 extern void (*BSIsActiveModifierTypeInfo_m_finishLoadedObjectFunction)();

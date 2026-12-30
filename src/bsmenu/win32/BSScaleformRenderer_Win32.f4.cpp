@@ -10,7 +10,7 @@
 #include <utility>
 #include "types/SFRendererInitializedEvent.h"
 
-// @f4 0x14204d440
+// @f4 0x14204d440  bsmenu/win32/BSScaleformRenderer_Win32.cpp:52
 namespace ns_BSScaleformRenderer_ctor {
 namespace Scaleform {
 class MemoryHeap
@@ -85,7 +85,7 @@ BSScaleformRenderer::BSScaleformRenderer() : bInitialized(false)
 }
 }   // namespace ns_BSScaleformRenderer_ctor
 
-// @f4 0x14204d630
+// @f4 0x14204d630  bsmenu/win32/BSScaleformRenderer_Win32.cpp:69
 namespace ns_BSScaleformRenderer_Initialize {
 // src: PC_PDB_2019 0x14204d630 (function name, the locals halParams, renderparam and initedEvent)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset; virtual slots without a name are named by their vtable offset)
@@ -647,7 +647,7 @@ void BSScaleformRenderer::Initialize()
 }
 }   // namespace ns_BSScaleformRenderer_Initialize
 
-// @f4 0x14204d890
+// @f4 0x14204d890  bsmenu/win32/BSScaleformRenderer_Win32.cpp:99
 namespace ns_BSScaleformRenderer_BeginFrame {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -680,7 +680,7 @@ void BSScaleformRenderer::BSScaleformRenderer_BeginFrame()
 }
 }   // namespace ns_BSScaleformRenderer_BeginFrame
 
-// @f4 0x14204d9c0
+// @f4 0x14204d9c0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:133
 namespace ns_BSScaleformRenderer_DisplayMovie {
 extern unsigned tls_index;                 // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;    // thread-local render marker
@@ -738,7 +738,7 @@ bool BSScaleformRenderer::DisplayMovie(void* arDisplayHandle, bool abRenderMenu)
 }
 }   // namespace ns_BSScaleformRenderer_DisplayMovie
 
-// @f4 0x14204f300
+// @f4 0x14204f300  Scaleform/src/render/d3d1x/D3D1x_HAL.h:237
 namespace ns_Scaleform_Render_D3D1x_RenderTargetData_UpdateData {
 namespace Scaleform {
 class MemoryHeap {
@@ -824,7 +824,7 @@ void RenderTargetData::UpdateData(RenderBuffer* buffer, ID3D11View* prt, DepthSt
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderTargetData_UpdateData
 
-// @f4 0x14204f420
+// @f4 0x14204f420  Scaleform/src/render/d3d1x/D3D1x_Texture.h:187
 namespace ns_Scaleform_Render_D3D1x_TextureManager_createMappedTexture {
 namespace Scaleform {
 

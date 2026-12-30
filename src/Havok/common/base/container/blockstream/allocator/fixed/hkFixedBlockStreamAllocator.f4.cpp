@@ -6,7 +6,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkBlockStreamAllocator.h"
 
-// @f4 0x1419bf000
+// @f4 0x1419bf000  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:143
 #pragma push_macro("HK_ERROR")
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_MONITOR_ADD_VALUE_INTERN")

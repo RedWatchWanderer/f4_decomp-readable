@@ -8,7 +8,7 @@
 #include "NiObject.h"
 #include "types/NiPosKey.h"
 
-// @f4 0x141c2fba0
+// @f4 0x141c2fba0  gamebryo/corelibs/nianimation/NiPosData.cpp:107
 namespace ns_NiPosData_LoadBinary {
 class NiBinaryStream {
 public:
@@ -71,7 +71,7 @@ void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
 }
 }   // namespace ns_NiPosData_LoadBinary
 
-// @f4 0x141c2fc70
+// @f4 0x141c2fc70  gamebryo/corelibs/nianimation/NiPosData.cpp:135
 void NiObject_LinkObject();
 
 void NiPosData_LinkObject(void)
@@ -80,7 +80,7 @@ void NiPosData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c2fc80
+// @f4 0x141c2fc80  gamebryo/corelibs/nianimation/NiPosData.cpp:140
 void NiObject_RegisterStreamables();
 
 void NiPosData_RegisterStreamables(void)
@@ -89,7 +89,7 @@ void NiPosData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c2fc90
+// @f4 0x141c2fc90  gamebryo/corelibs/nianimation/NiPosData.cpp:145
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -156,7 +156,7 @@ void SaveBinary(NiPosDataSaveView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141c2fd40
+// @f4 0x141c2fd40  gamebryo/corelibs/nianimation/NiPosData.cpp:163
 namespace ns_NiPosData_IsEqual {
 // src: modding community (Gamebryo NiAnimationKey: keys of one type compared through a per-type function)
 struct NiPosDataKey;
@@ -203,7 +203,7 @@ bool IsEqual(NiPosDataView* data, NiPosDataView* pkObject)
 }
 }   // namespace ns_NiPosData_IsEqual
 
-// @f4 0x141c2fde0
+// @f4 0x141c2fde0  gamebryo/corelibs/nianimation/NiPosData.cpp:104
 namespace ns_NiPosData_CreateObject {
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
@@ -254,7 +254,7 @@ void* NiPosData_CreateObject()
 }
 }   // namespace ns_NiPosData_CreateObject
 
-// @f4 0x141c2fef0
+// @f4 0x141c2fef0  gamebryo/corelibs/nianimation/NiPosData.cpp:36
 #pragma push_macro("ms_deletes")
 #pragma push_macro("ms_keysizes")
 namespace ns_NiPosData_ReplaceAnim {
@@ -325,7 +325,7 @@ void NiPosData::ReplaceAnim(NiPosKey* pkKeys, unsigned int uiNumKeys, NiAnimatio
 #pragma pop_macro("ms_deletes")
 #pragma pop_macro("ms_keysizes")
 
-// @f4 0x141c2ff80
+// @f4 0x141c2ff80  gamebryo/corelibs/nianimation/NiPosData.cpp:51
 // src: RTTI (NiPosData vtable in the neighbouring destructor); Gamebryo NiPosData::SetAnim
 // Key size in bytes for each NiAnimationKey::KeyType.
 extern const unsigned char NiAnimationKey_ms_keysizes_6[];
@@ -358,7 +358,7 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
     m_eType = eType;
 }
 
-// @f4 0x141c2ffc0
+// @f4 0x141c2ffc0  gamebryo/corelibs/nianimation/NiPosData.cpp:69
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -377,7 +377,7 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
     return;
 }
 
-// @f4 0x141c30010
+// @f4 0x141c30010  gamebryo/corelibs/nianimation/NiPosData.cpp:80
 namespace ns_NiPosData_GetSequenceData {
 struct NiRefObject;
 struct NiPosData;
@@ -485,7 +485,7 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
 }
 }   // namespace ns_NiPosData_GetSequenceData
 
-// @f4 0x141c30140
+// @f4 0x141c30140  gamebryo/corelibs/nianimation/NiPosData.cpp:104
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPosData_CreateObject();
 
@@ -495,7 +495,7 @@ void CreateNS_NiPosData_Create(void)
     return;
 }
 
-// @f4 0x141c30150
+// @f4 0x141c30150  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -512,7 +512,7 @@ OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef*
     return destination;
 }
 
-// @f4 0x142af1430
+// @f4 0x142af1430  gamebryo/corelibs/nianimation/NiPosData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPosData_ms_RTTI;

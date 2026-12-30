@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "hknpSolverInfo.h"
 
-// @f4 0x1417647c0
+// @f4 0x1417647c0  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:18
 namespace ns_hknpSolverInfo_ctor {
 
 extern "C" float real_3f666666;
@@ -38,7 +38,7 @@ hknpSolverInfo* hknpSolverInfo_ctor(hknpSolverInfo* __restrict object)
 }
 }   // namespace ns_hknpSolverInfo_ctor
 
-// @f4 0x141764970
+// @f4 0x141764970  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:56
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -84,7 +84,7 @@ void hknpSolverInfo_setStepInfo(hknpSolverInfo* solverInfo, const hkVector4f& gr
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141764b90
+// @f4 0x141764b90  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:31
 namespace ns_hknpSolverInfo_setMaxTimDistance {
 extern float real_46fffe00;
 extern __m128 hkMath_hkSse_floatTwo;

@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141d9c080
+// @f4 0x141d9c080  bshavok/bhkCharacterController.cpp:2731
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterController

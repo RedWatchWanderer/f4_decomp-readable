@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1414e2da0
+// @f4 0x1414e2da0  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.cpp:31
 namespace ns_hknpCompositeShape_buildEdgeWeldingMap {
 class hknpShape : public hkReferencedObject
 {
@@ -73,7 +73,7 @@ void hknpCompositeShape::buildEdgeWeldingMap(const EdgeWeld* entries, int numEnt
 }
 }   // namespace ns_hknpCompositeShape_buildEdgeWeldingMap
 
-// @f4 0x1414e34a0
+// @f4 0x1414e34a0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.inl:25
 namespace ns_hknpSparseCompactMap_unsigned_short_buildMap {
 namespace hknpSparseCompactMapUtil
 {

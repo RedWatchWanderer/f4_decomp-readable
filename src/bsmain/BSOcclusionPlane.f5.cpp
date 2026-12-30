@@ -1,7 +1,7 @@
 // Functions of bsmain/BSOcclusionPlane in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142af4b60
+// @f4 0x142af4b60  bsmain/BSOcclusionPlane.cpp:31
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

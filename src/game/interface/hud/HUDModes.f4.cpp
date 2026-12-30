@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 
-// @f4 0x140a4eef0
+// @f4 0x140a4eef0  game/interface/hud/HUDModes.cpp:491
 namespace ns_HUDModes_ctor_HUDModeInitParams {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
 class BSFixedString {
@@ -107,7 +107,7 @@ HUDModes::HUDModes(const HUDModeInitParams& arInitParams)
 }
 }   // namespace ns_HUDModes_ctor_HUDModeInitParams
 
-// @f4 0x140a4eff0
+// @f4 0x140a4eff0  game/interface/hud/HUDModes.cpp:502
 namespace ns_HUDModes_Init {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -210,7 +210,7 @@ void HUDModes::Init(const HUDModeInitParams& arInitParams)
 }
 }   // namespace ns_HUDModes_Init
 
-// @f4 0x140a4f110
+// @f4 0x140a4f110  game/interface/hud/HUDModes.cpp:528
 namespace ns_HUDModes_PowerArmorCanBeVisible {
 namespace BSStringPool { struct Entry; }
 
@@ -306,7 +306,7 @@ bool HUDModes::PowerArmorCanBeVisible(const HUDModeArray& arModesA)
 }
 }   // namespace ns_HUDModes_PowerArmorCanBeVisible
 
-// @f4 0x140a4f260
+// @f4 0x140a4f260  game/interface/hud/HUDModes.cpp:522
 namespace ns_HUDModes_HiddenByDialogueCamera {
 // src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
 class BSFixedString
@@ -381,7 +381,7 @@ bool HUDModes::HiddenByDialogueCamera(const BSTArray<HUDModeType>& arModesA) con
 }
 }   // namespace ns_HUDModes_HiddenByDialogueCamera
 
-// @f4 0x140a4f390
+// @f4 0x140a4f390  game/interface/hud/HUDModes.cpp:536
 namespace ns_HUDModes_OnHUDModesChanged {
 // src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
 class BSFixedString
@@ -479,7 +479,7 @@ void HUDModes::OnHUDModesChanged(const BSTArray<HUDModeType>& arModesA)
 }
 }   // namespace ns_HUDModes_OnHUDModesChanged
 
-// @f4 0x140a50ac0
+// @f4 0x140a50ac0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDModes {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -527,7 +527,7 @@ uint32_t BSTArray<HUDModeType, BSTArrayHeapAllocator>::Add(HUDModeType&& amValue
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDModes
 
-// @f4 0x142a7aeb0
+// @f4 0x142a7aeb0  game/interface/hud/HUDModes.cpp:292
 namespace ns_init_pActionPointsMeterModesA {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the checker
 // binds only placeholders. The function-local statics it uses are written out as the compiler generates them (guard

@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402d6ad0
+// @f4 0x1402d6ad0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:318
 namespace ns_BGSMaterialSwap_GetColorRemappingIndex {
 extern const float real_7f7fffff;
 
@@ -81,7 +81,7 @@ float BGSMaterialSwap::GetColorRemappingIndex(const BSFixedString& arcBaseMateri
 }
 }   // namespace ns_BGSMaterialSwap_GetColorRemappingIndex
 
-// @f4 0x1402d6cf0
+// @f4 0x1402d6cf0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:264
 // The script context id of the running thread.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -239,7 +239,7 @@ void Unknown::BGSMaterialSwap_ModMaterialSwaps(const Unknown_Event& event)
     }
 }
 
-// @f4 0x1402d6f00
+// @f4 0x1402d6f00  shared/tesforms/gameplay/BGSMaterialSwap.cpp:114
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -492,7 +492,7 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1402d7c80
+// @f4 0x1402d7c80  bscore/BSTScatterTable.h:1611
 struct BSStringPool_Entry;
 
 
@@ -520,7 +520,7 @@ BSTScatterTableDefaultKVStorage<BSFixedString, BGSMaterialSwap::Entry>::BSTScatt
 {
 }
 
-// @f4 0x1402d7d80
+// @f4 0x1402d7d80  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMaterialSwap, 145, 111, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 145 (0x91); then it sets its own vtable.  src: RTTI (the vtables it stores)

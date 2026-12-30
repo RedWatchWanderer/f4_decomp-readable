@@ -9,7 +9,7 @@
 #include "shared/NiColorA.h"
 #include "MemoryManager.h"
 
-// @f4 0x14211afc0
+// @f4 0x14211afc0  bsmenu/DebugText.cpp:539
 namespace ns_DebugText_ClearText {
 namespace BSContainer
 {
@@ -161,7 +161,7 @@ bool DebugText::ClearText(int aiXPos, int aiYPos, DEBUGTEXT_JUSTIFY aeJustify)
 }
 }   // namespace ns_DebugText_ClearText
 
-// @f4 0x14211b2f0
+// @f4 0x14211b2f0  bsmenu/DebugText.cpp:621
 namespace ns_DebugText_Print_float {
 struct DrawText {
   virtual void Destroy();

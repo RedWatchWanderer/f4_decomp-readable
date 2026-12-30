@@ -6,72 +6,72 @@
 #include <stddef.h>
 #include "havok_base.h"
 
-// @f4 0x141e06160
+// @f4 0x141e06160  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:89
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerFourBlendEntryBlock() {
 }
 
-// @f4 0x141e06170
+// @f4 0x141e06170  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:136
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerThreeBlendEntryBlock() {
 }
 
-// @f4 0x141e06180
+// @f4 0x141e06180  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:182
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerTwoBlendEntryBlock() {
 }
 
-// @f4 0x141e06190
+// @f4 0x141e06190  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:228
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerOneBlendEntryBlock() {
 }
 
-// @f4 0x141e061a0
+// @f4 0x141e061a0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:274
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockP() {
 }
 
-// @f4 0x141e061b0
+// @f4 0x141e061b0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:321
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPN() {
 }
 
-// @f4 0x141e061c0
+// @f4 0x141e061c0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:369
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNT() {
 }
 
-// @f4 0x141e061d0
+// @f4 0x141e061d0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:418
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockPNTB() {
 }
 
-// @f4 0x141e061e0
+// @f4 0x141e061e0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:464
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedP() {
 }
 
-// @f4 0x141e061f0
+// @f4 0x141e061f0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:511
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPN() {
 }
 
-// @f4 0x141e06200
+// @f4 0x141e06200  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:559
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNT() {
 }
 
-// @f4 0x141e06210
+// @f4 0x141e06210  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:608
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBoneSpaceDeformerLocalBlockUnpackedPNTB() {
 }
 
-// @f4 0x141e06220
+// @f4 0x141e06220  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:662
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclBoneSpaceDeformer() {
 }
 
-// @f4 0x141e06230
+// @f4 0x141e06230  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:668
 namespace ns_cleanupLoadedObjecthclBoneSpaceDeformer {
 void hclBoneSpaceDeformer_dtor();
 
@@ -82,7 +82,7 @@ void cleanupLoadedObjecthclBoneSpaceDeformer(void)
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformer
 
-// @f4 0x141e06240
+// @f4 0x141e06240  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.h:28
 // src: PC_PDB_2019 0x141e06240
 class hclBoneSpaceDeformer {
 public:
@@ -94,7 +94,7 @@ void * hclBoneSpaceDeformer::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141e06250
+// @f4 0x141e06250  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.h:28
 namespace ns_hclBoneSpaceDeformer_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void *imp_TlsGetValue;
@@ -150,7 +150,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hclBoneSpaceDeformer_scalar_deleting_dtor
 
-// @f4 0x142b10830
+// @f4 0x142b10830  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:652
 namespace ns_init_hclBoneSpaceDeformerClass {
 extern unsigned char hclBoneSpaceDeformerEnums[];
 extern unsigned char hclBoneSpaceDeformerClass_Members[];
@@ -164,7 +164,7 @@ void init_hclBoneSpaceDeformerClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerClass
 
-// @f4 0x142b108a0
+// @f4 0x142b108a0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:79
 extern unsigned char hclBoneSpaceDeformer_FourBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerFourBlendEntryBlockClass[];
 
@@ -175,7 +175,7 @@ void init_hclBoneSpaceDeformerFourBlendEntryBlockClass()
     hkClass_ctor(hclBoneSpaceDeformerFourBlendEntryBlockClass, "hclBoneSpaceDeformerFourBlendEntryBlock", 0, 48, 0, 0, 0, 0, hclBoneSpaceDeformer_FourBlendEntryBlockClass_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142b10910
+// @f4 0x142b10910  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:264
 namespace ns_init_hclBoneSpaceDeformerLocalBlockPClass {
 class hkClass;
 class hkClassEnum;
@@ -199,7 +199,7 @@ void init_hclBoneSpaceDeformerLocalBlockPClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockPClass
 
-// @f4 0x142b10970
+// @f4 0x142b10970  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:311
 namespace ns_init_hclBoneSpaceDeformerLocalBlockPNClass {
 // Static initializer of the Havok class description for hclBoneSpaceDeformer::LocalBlockPN (0x180 bytes, two
 // members, no parent).
@@ -229,7 +229,7 @@ void init_hclBoneSpaceDeformerLocalBlockPNClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockPNClass
 
-// @f4 0x142b109d0
+// @f4 0x142b109d0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:408
 namespace ns_init_hclBoneSpaceDeformerLocalBlockPNTBClass {
 extern unsigned char hclBoneSpaceDeformer_LocalBlockPNTBClass_Members[];
 extern unsigned char hclBoneSpaceDeformerLocalBlockPNTBClass[];
@@ -242,7 +242,7 @@ void init_hclBoneSpaceDeformerLocalBlockPNTBClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockPNTBClass
 
-// @f4 0x142b10a30
+// @f4 0x142b10a30  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:359
 namespace ns_init_hclBoneSpaceDeformerLocalBlockPNTClass {
 extern unsigned char hclBoneSpaceDeformer_LocalBlockPNTClass_Members[];
 extern unsigned char hclBoneSpaceDeformerLocalBlockPNTClass[];
@@ -255,7 +255,7 @@ void init_hclBoneSpaceDeformerLocalBlockPNTClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockPNTClass
 
-// @f4 0x142b10a90
+// @f4 0x142b10a90  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:454
 namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -275,7 +275,7 @@ void init_hclBoneSpaceDeformerLocalBlockUnpackedPClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPClass
 
-// @f4 0x142b10af0
+// @f4 0x142b10af0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:501
 namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNClass {
 extern unsigned char hclBoneSpaceDeformer_LocalBlockUnpackedPNClass_Members[];
 extern unsigned char hclBoneSpaceDeformerLocalBlockUnpackedPNClass[];
@@ -288,7 +288,7 @@ void init_hclBoneSpaceDeformerLocalBlockUnpackedPNClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNClass
 
-// @f4 0x142b10b50
+// @f4 0x142b10b50  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:598
 namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNTBClass {
 extern unsigned char hclBoneSpaceDeformer_LocalBlockUnpackedPNTBClass_Members[];
 extern unsigned char hclBoneSpaceDeformerLocalBlockUnpackedPNTBClass[];
@@ -301,7 +301,7 @@ void init_hclBoneSpaceDeformerLocalBlockUnpackedPNTBClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNTBClass
 
-// @f4 0x142b10bb0
+// @f4 0x142b10bb0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:549
 namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNTClass {
 extern unsigned char hclBoneSpaceDeformer_LocalBlockUnpackedPNTClass_Members[];
 extern unsigned char hclBoneSpaceDeformerLocalBlockUnpackedPNTClass[];
@@ -314,7 +314,7 @@ void init_hclBoneSpaceDeformerLocalBlockUnpackedPNTClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerLocalBlockUnpackedPNTClass
 
-// @f4 0x142b10c10
+// @f4 0x142b10c10  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:218
 extern unsigned char hclBoneSpaceDeformer_OneBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerOneBlendEntryBlockClass[];
 
@@ -325,7 +325,7 @@ void init_hclBoneSpaceDeformerOneBlendEntryBlockClass()
     hkClass_ctor(hclBoneSpaceDeformerOneBlendEntryBlockClass, "hclBoneSpaceDeformerOneBlendEntryBlock", 0, 64, 0, 0, 0, 0, hclBoneSpaceDeformer_OneBlendEntryBlockClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b10c70
+// @f4 0x142b10c70  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:126
 namespace ns_init_hclBoneSpaceDeformerThreeBlendEntryBlockClass {
 extern unsigned char hclBoneSpaceDeformer_ThreeBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerThreeBlendEntryBlockClass[];
@@ -338,7 +338,7 @@ void init_hclBoneSpaceDeformerThreeBlendEntryBlockClass()
 }
 }   // namespace ns_init_hclBoneSpaceDeformerThreeBlendEntryBlockClass
 
-// @f4 0x142b10ce0
+// @f4 0x142b10ce0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceDeformerReflection.cpp:172
 namespace ns_init_hclBoneSpaceDeformerTwoBlendEntryBlockClass {
 extern unsigned char hclBoneSpaceDeformer_TwoBlendEntryBlockClass_Members[];
 extern unsigned char hclBoneSpaceDeformerTwoBlendEntryBlockClass[];

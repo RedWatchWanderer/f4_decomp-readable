@@ -14,7 +14,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x140216f00
+// @f4 0x140216f00  shared/misc/Workshop.cpp:11287
 namespace ns_Workshop_lambda_e30d1162_operator_call {
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -257,7 +257,7 @@ bool GroundTriangleTest::Workshop_lambda_e30d1162_operator_call(const NiPoint3& 
 }
 }   // namespace ns_Workshop_lambda_e30d1162_operator_call
 
-// @f4 0x14022fcb0
+// @f4 0x14022fcb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop {
 // The flipped shape cast for compressed mesh shapes: the unit's shapeCastFlipped template for castShapeFunc over
 // hknpCompressedMeshShape (src: PC_PDB_2019 0x14022fcb0). It sits in an anonymous namespace, so it keeps its FUN_ name.
@@ -419,7 +419,7 @@ void hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop(hknpCo
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_Workshop
 
-// @f4 0x14022fed0
+// @f4 0x14022fed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -610,7 +610,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpDynamicCompoundShape> >(hknpCo
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_Workshop
 
-// @f4 0x1402300f0
+// @f4 0x1402300f0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -801,7 +801,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpExternMeshShape> >(hknpCollisi
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_Workshop
 
-// @f4 0x140230310
+// @f4 0x140230310  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -992,7 +992,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpHeightFieldShape> >(hknpCollis
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_Workshop
 
-// @f4 0x140230530
+// @f4 0x140230530  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:723
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -1183,7 +1183,7 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
 }
 }   // namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_Workshop
 
-// @f4 0x140241160
+// @f4 0x140241160  shared/misc/Workshop.cpp:4691
 namespace ns_Workshop_PlacementItemData_Clear {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1355,7 +1355,7 @@ void PlacementItemData::Clear() {
 }
 }   // namespace ns_Workshop_PlacementItemData_Clear
 
-// @f4 0x140241d40
+// @f4 0x140241d40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSConnectPoint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

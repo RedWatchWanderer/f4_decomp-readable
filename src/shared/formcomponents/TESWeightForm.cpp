@@ -8,7 +8,7 @@
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
 
-// @f4 0x14016a140
+// @f4 0x14016a140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -24,7 +24,7 @@ bool TESWeightForm_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESWeightForm_lambda_3917b636_operator_call
 
-// @f4 0x14016a190
+// @f4 0x14016a190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -44,7 +44,7 @@ bool TESWeightForm_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESWeightForm_lambda_4b841932_operator_call
 
-// @f4 0x14016a1e0
+// @f4 0x14016a1e0  shared/formcomponents/TESWeightForm.cpp:41
 extern void* TESWeightForm_vftable[];
 
 void** TESWeightForm_ctor(void** apThis)
@@ -54,7 +54,7 @@ void** TESWeightForm_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x14016a200
+// @f4 0x14016a200  shared/formcomponents/TESWeightForm.cpp:47
 namespace ns_TESWeightForm_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -71,7 +71,7 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_TESWeightForm_dtor
 
-// @f4 0x14016a220
+// @f4 0x14016a220  shared/formcomponents/TESWeightForm.cpp:55
 struct ObjectWithValue8 {
   void *unk00;
   uint32_t value08;
@@ -79,13 +79,13 @@ struct ObjectWithValue8 {
 
 void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->value08 = 0; }
 
-// @f4 0x14016a230
+// @f4 0x14016a230  shared/formcomponents/TESWeightForm.cpp:63
 // Does nothing (an empty override or callback).
 void TESWeightForm_ClearDataComponent()
 {
 }
 
-// @f4 0x14016a240
+// @f4 0x14016a240  shared/formcomponents/TESWeightForm.cpp:70
 namespace ns_TESWeightForm_CopyComponent {
 // src: RTTI (AlchemyItem virtual slot 6).
 
@@ -111,7 +111,7 @@ void AlchemyItem::CopyWeightFromComponent(BaseFormComponent* apCopyFC) {
 }
 }   // namespace ns_TESWeightForm_CopyComponent
 
-// @f4 0x14016a440
+// @f4 0x14016a440  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_ce05d4b2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -127,7 +127,7 @@ bool TESWeightForm_lambda_ce05d4b2_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESWeightForm_lambda_ce05d4b2_operator_call
 
-// @f4 0x14016a4c0
+// @f4 0x14016a4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_72edbe0f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -143,7 +143,7 @@ bool TESWeightForm_lambda_72edbe0f_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESWeightForm_lambda_72edbe0f_operator_call
 
-// @f4 0x14016a540
+// @f4 0x14016a540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_64e2d200_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -159,7 +159,7 @@ bool TESWeightForm_lambda_64e2d200_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESWeightForm_lambda_64e2d200_operator_call
 
-// @f4 0x14016a5d0
+// @f4 0x14016a5d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_6f6b1856_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -171,7 +171,7 @@ bool TESWeightForm_lambda_6f6b1856_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESWeightForm_lambda_6f6b1856_operator_call
 
-// @f4 0x14016a5f0
+// @f4 0x14016a5f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_6f6b1856_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -184,7 +184,7 @@ bool TESWeightForm_lambda_6f6b1856_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESWeightForm_lambda_6f6b1856_helper_func_cdecl
 
-// @f4 0x14016a620
+// @f4 0x14016a620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_51419b00_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -204,7 +204,7 @@ bool TESWeightForm_lambda_51419b00_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESWeightForm_lambda_51419b00_operator_call
 
-// @f4 0x14016a670
+// @f4 0x14016a670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_51419b00_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -224,7 +224,7 @@ bool TESWeightForm_lambda_51419b00_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESWeightForm_lambda_51419b00_helper_func_cdecl
 
-// @f4 0x14016a6f0
+// @f4 0x14016a6f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_c2496134_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -244,7 +244,7 @@ bool TESWeightForm_lambda_c2496134_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESWeightForm_lambda_c2496134_operator_call
 
-// @f4 0x14016a740
+// @f4 0x14016a740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWeightForm_lambda_c2496134_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -293,7 +293,7 @@ void* TESWeightForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 }
 }   // namespace ns_TESWeightForm_scalar_deleting_dtor
 
-// @f4 0x1429acef0
+// @f4 0x1429acef0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm();
@@ -313,7 +313,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWei
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm
 
-// @f4 0x1429acf20
+// @f4 0x1429acf20  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -321,7 +321,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429acf30
+// @f4 0x1429acf30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm;
 void* atexit_atonexit(void*);
@@ -331,7 +331,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightFor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm
 
-// @f4 0x1429acf40
+// @f4 0x1429acf40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm;
 void* atexit_atonexit(void*);
@@ -341,7 +341,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm
 
-// @f4 0x1429acf50
+// @f4 0x1429acf50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm;
 void* atexit_atonexit(void*);
@@ -351,7 +351,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm
 
-// @f4 0x1429acf60
+// @f4 0x1429acf60  bscore/bscoremath.h:47
 extern float DEG_1_TESWeightForm;
 extern float DEG_15_TESWeightForm;
 
@@ -361,7 +361,7 @@ void init_DEG_15_TESWeightForm()
     DEG_15_TESWeightForm = DEG_1_TESWeightForm * 15.0f;
 }
 
-// @f4 0x1429acf80
+// @f4 0x1429acf80  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESWeightForm {
 extern float DEG_TO_RAD_TESWeightForm;
 extern float DEG_1_TESWeightForm;
@@ -372,7 +372,7 @@ void init_DEG_1_TESWeightForm()
 }
 }   // namespace ns_init_DEG_1_TESWeightForm
 
-// @f4 0x1429acfa0
+// @f4 0x1429acfa0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESWeightForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -381,7 +381,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWeightForm, 0);
 }
 
-// @f4 0x1429acfb0
+// @f4 0x1429acfb0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWeightForm {
 extern float fHk2BSScaleSC_TESWeightForm;
 extern float fBS2HkScaleSC_TESWeightForm;
@@ -393,7 +393,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESWeightForm()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWeightForm
 
-// @f4 0x1429acfd0
+// @f4 0x1429acfd0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESWeightForm {
 extern float DEG_15_TESWeightForm;
 extern float fMaxAngleToConsiderForwardC_TESWeightForm;
@@ -404,7 +404,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESWeightForm()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESWeightForm
 
-// @f4 0x1429acff0
+// @f4 0x1429acff0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESWeightForm {
 extern float DEG_1_TESWeightForm;
 extern float fSmallAngleS_TESWeightForm;
@@ -415,7 +415,7 @@ void init_Movement_Constants_fSmallAngleS_TESWeightForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESWeightForm
 
-// @f4 0x1429ad010
+// @f4 0x1429ad010  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESWeightForm {
 extern float DEG_1_TESWeightForm;
 extern float fSmallAngleSpeedS_TESWeightForm;
@@ -426,7 +426,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESWeightForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESWeightForm
 
-// @f4 0x1429ad030
+// @f4 0x1429ad030  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESWeightForm {
 extern "C" float fBS2HkScaleSC_TESWeightForm;
 extern "C" float vBS2HkScaleSC_TESWeightForm;
@@ -443,7 +443,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESWeightForm()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESWeightForm
 
-// @f4 0x1429ad060
+// @f4 0x1429ad060  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_TESWeightForm;
 extern "C" float vHk2BSScaleSC_TESWeightForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESWeightForm;

@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x142305410
+// @f4 0x142305410  Scaleform/kernel/sf_hash.h:741
 #pragma push_macro("SF_HASHNODE_ASSIGN_DECLARED")
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource {
 #define SF_HASHNODE_ASSIGN_DECLARED
@@ -453,7 +453,7 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource
 #pragma pop_macro("SF_HASHNODE_ASSIGN_DECLARED")
 
-// @f4 0x1423058f0
+// @f4 0x1423058f0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource_2 {
 // src: PC_PDB_2019 0x1423058f0
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -904,7 +904,7 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ResourceId_GFx_FontResource_2
 
-// @f4 0x1423066e0
+// @f4 0x1423066e0  Scaleform/gfx/GFx_FontResource.cpp:205
 namespace ns_Scaleform_GFx_FontData_ctor_char {
 typedef unsigned __int64 Scaleform_UPInt;
 
@@ -1097,7 +1097,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontData_ctor_char
 
-// @f4 0x142306be0
+// @f4 0x142306be0  Scaleform/gfx/GFx_FontResource.cpp:1726
 namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_ctor {
 // Scaleform::GFx::GFxSystemFontResourceKey vftable
 extern const void* const Scaleform_GFx_GFxSystemFontResourceKey_vftable[];
@@ -1251,7 +1251,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_ctor
 
-// @f4 0x142306d60
+// @f4 0x142306d60  Scaleform/gfx/GFx_FontResource.cpp:35
 namespace ns_Scaleform_GFx_TextureGlyphData_ctor_GFx_FontResource {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2200,7 +2200,7 @@ TextureGlyphData::TextureGlyphData(const TextureGlyphData& orig)
 }}
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_ctor_GFx_FontResource
 
-// @f4 0x142309b20
+// @f4 0x142309b20  Scaleform/gfx/GFx_FontResource.cpp:1802
 namespace ns_Scaleform_GFx_FontResource_CreateFontResource {
 namespace Scaleform {
 
@@ -2419,7 +2419,7 @@ FontResource* FontResource::CreateFontResource(const char* pname, unsigned fontF
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontResource_CreateFontResource
 
-// @f4 0x14230a4f0
+// @f4 0x14230a4f0  Scaleform/gfx/GFx_FontResource.cpp:886
 namespace ns_Scaleform_GFx_FontData_GetCharRanges {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp:885 (FontData::GetCharRanges)
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.h:218 (FontData), :287 (CodeTableType), Src/Kernel/SF_Array.h (ArrayDataBase, ArrayData, Array, ArrayDefaultPolicy), Src/Kernel/SF_Alg.h (QuickSort/QuickSortSliced), Src/Kernel/SF_Hash.h (HashIdentityLH, HashsetCachedEntry, iterators)
@@ -3021,7 +3021,7 @@ String FontData::GetCharRanges() const
 }} // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_FontData_GetCharRanges
 
-// @f4 0x14230d7e0
+// @f4 0x14230d7e0  Scaleform/gfx/GFx_FontResource.cpp:1446
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_Read {
 // src: PC_PDB_2019 0x14230d7e0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots, template arguments)
@@ -3335,7 +3335,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_Read
 
-// @f4 0x1423111c0
+// @f4 0x1423111c0  Scaleform/gfx/GFx_FontResource.cpp:1573
 namespace ns_Scaleform_GFx_TextureGlyphBinder_Visit {
 // Scaleform::GFx::TextureGlyphBinder::Visit  // src: PC_PDB_2019 0x1423111c0
 

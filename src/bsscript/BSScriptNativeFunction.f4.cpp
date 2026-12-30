@@ -4,7 +4,7 @@
 #include "shared/Scratch.h"
 #include "BSFixedString.h"
 
-// @f4 0x14270d440
+// @f4 0x14270d440  bsscript/BSScriptNativeFunction.cpp:124
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex {
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
 
@@ -102,7 +102,7 @@ bool NativeFunctionBase::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
 } }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex
 
-// @f4 0x14270d550
+// @f4 0x14270d550  bsscript/BSScriptNativeFunction.cpp:216
 namespace ns_BSScript_NF_util_NativeFunctionBase_Call {
 // Calls a native script function: checks that the call can run, marshals the arguments and dispatches, then stores
 // the result on the stack or reports why the call failed.

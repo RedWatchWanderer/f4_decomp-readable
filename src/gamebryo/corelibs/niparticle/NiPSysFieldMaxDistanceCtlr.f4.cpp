@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141c724d0
+// @f4 0x141c724d0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:73
 struct Object {
     void* vtable;
 };

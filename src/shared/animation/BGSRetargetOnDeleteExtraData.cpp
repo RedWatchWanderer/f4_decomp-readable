@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "fields/BGSRetargetOnDeleteExtraData.h"
 
-// @f4 0x1400371b0
+// @f4 0x1400371b0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:17
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
 extern "C" void NiExtraData_ctor(void* a);
 
@@ -31,21 +31,21 @@ BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDel
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_ctor
 
-// @f4 0x140037270
+// @f4 0x140037270  shared/animation/BGSRetargetOnDeleteExtraData.cpp:33
 // Always false (a trivial override).
 bool BGSRetargetOnDeleteExtraData_IsStreamable()
 {
     return false;
 }
 
-// @f4 0x140037280
+// @f4 0x140037280  shared/animation/BGSRetargetOnDeleteExtraData.cpp:39
 // Always false (a trivial override).
 bool BGSRetargetOnDeleteExtraData_IsCloneable()
 {
     return false;
 }
 
-// @f4 0x140037290
+// @f4 0x140037290  shared/animation/BGSRetargetOnDeleteExtraData.cpp:44
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -58,7 +58,7 @@ void BGSRetargetOnDeleteExtraData_SkipRetarget(UnkObject* self) {
     self->unk1C = 0;
 }
 
-// @f4 0x1400372a0
+// @f4 0x1400372a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies one 32-bit value into another and hands back the destination.
 uint32_t* BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor(uint32_t* destination, const uint32_t* source)
 {
@@ -66,7 +66,7 @@ uint32_t* BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor(uint32_t* destinatio
     return destination;
 }
 
-// @f4 0x1400372b0
+// @f4 0x1400372b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -82,7 +82,7 @@ bool BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call(const uint32_t& 
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_2e980f48_operator_call
 
-// @f4 0x140037330
+// @f4 0x140037330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -98,7 +98,7 @@ bool BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call(const uint32_t& 
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call
 
-// @f4 0x1400373c0
+// @f4 0x1400373c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -118,7 +118,7 @@ bool BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call(void* context, M
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call
 
-// @f4 0x140037410
+// @f4 0x140037410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -138,7 +138,7 @@ bool BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl(ManagedObjec
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl
 
-// @f4 0x140037490
+// @f4 0x140037490  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -150,7 +150,7 @@ bool BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call(void*, void* aHa
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_operator_call
 
-// @f4 0x1400374b0
+// @f4 0x1400374b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_f082f16a_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -189,7 +189,7 @@ void* BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData_scalar_deleting
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_scalar_deleting_dtor
 
-// @f4 0x140037540
+// @f4 0x140037540  gamebryo/corelibs/nimain/NiExtraData.h:36
 extern uint8_t NiExtraData_ms_RTTI[];
 
 // Returns the address of a static object.
@@ -198,7 +198,7 @@ void* NiExtraData_GetRTTI()
     return NiExtraData_ms_RTTI;
 }
 
-// @f4 0x140037550
+// @f4 0x140037550  gamebryo/corelibs/nimain/NiObject.h:152
 // Default for slot 22 of the NiObject vtable (shared by many Ni classes that do not override it):
 // returns a null result.
 // Real name unknown: the slot's name is not confirmed, so the address name is kept.
@@ -207,7 +207,7 @@ void* NiObject_IsBhkBlendCollisionObject()
     return 0;
 }
 
-// @f4 0x140037560
+// @f4 0x140037560  gamebryo/corelibs/nimain/NiObject.h:152
 // Default for slot 24 of the NiObject vtable (shared by many Ni classes that do not override it):
 // returns a null result.
 // Real name unknown: the slot's name is not confirmed, so the address name is kept.
@@ -216,7 +216,7 @@ void* NiObject_IsBhkLimitedHingeConstraint()
     return 0;
 }
 
-// @f4 0x140037570
+// @f4 0x140037570  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsBhkNiCollisionObject {
 // BGSRetargetOnDeleteExtraData virtual slot 21: returns zero. // src: RTTI (owner in pack.json)
 
@@ -226,7 +226,7 @@ int ReturnZero()
 }
 }   // namespace ns_NiObject_IsBhkNiCollisionObject
 
-// @f4 0x140037580
+// @f4 0x140037580  gamebryo/corelibs/nimain/NiObject.h:152
 // BGSRetargetOnDeleteExtraData virtual slot 23: returns zero. // src: RTTI (owner in pack.json)
 
 int ReturnZero()
@@ -234,7 +234,7 @@ int ReturnZero()
     return 0;
 }
 
-// @f4 0x140037590
+// @f4 0x140037590  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsDynamicTriShape {
 // BGSRetargetOnDeleteExtraData virtual slot 11: returns zero. // src: RTTI (owner in pack.json)
 
@@ -244,19 +244,19 @@ int ReturnZero()
 }
 }   // namespace ns_NiObject_IsDynamicTriShape
 
-// @f4 0x1400375a0
+// @f4 0x1400375a0  gamebryo/corelibs/nimain/NiObject.h:152
 // Reports no inherited value for the retarget-on-delete extra data.
 int NiObject_IsFadeNode() { return 0; }
 
-// @f4 0x1400375b0
+// @f4 0x1400375b0  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsGeometry() { return 0; }
 
-// @f4 0x1400375c0
+// @f4 0x1400375c0  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsLight() { return 0; }
 
-// @f4 0x1400375d0
+// @f4 0x1400375d0  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsLinesGeom {
 // src: RTTI. BGSRetargetOnDeleteExtraData is not in the shared headers yet;
 // declare only the virtual this unit defines.
@@ -272,7 +272,7 @@ int BGSRetargetOnDeleteExtraData::NiObject_IsLinesGeom()
 }
 }   // namespace ns_NiObject_IsLinesGeom
 
-// @f4 0x1400375e0
+// @f4 0x1400375e0  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsMultiBoundNode {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -285,7 +285,7 @@ uint32_t NiObject_IsMultiBoundNode(BGSRetargetOnDeleteExtraData* extraData)
 }
 }   // namespace ns_NiObject_IsMultiBoundNode
 
-// @f4 0x1400375f0
+// @f4 0x1400375f0  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsNiGeometry {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -298,7 +298,7 @@ uint32_t NiObject_IsNiGeometry(BGSRetargetOnDeleteExtraData* extraData)
 }
 }   // namespace ns_NiObject_IsNiGeometry
 
-// @f4 0x140037600
+// @f4 0x140037600  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsNiTriBasedGeom {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -311,7 +311,7 @@ uint32_t NiObject_IsNiTriBasedGeom(BGSRetargetOnDeleteExtraData* extraData)
 }
 }   // namespace ns_NiObject_IsNiTriBasedGeom
 
-// @f4 0x140037610
+// @f4 0x140037610  gamebryo/corelibs/nimain/NiObject.h:152
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
 
@@ -322,7 +322,7 @@ uint32_t NiObject_IsNiTriShape(BGSRetargetOnDeleteExtraData* extraData)
     return 0;
 }
 
-// @f4 0x140037620
+// @f4 0x140037620  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsNode_BGSRetargetOnDeleteExtraData {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -335,7 +335,7 @@ uint32_t NiObject_IsNode_BGSRetargetOnDeleteExtraData(BGSRetargetOnDeleteExtraDa
 }
 }   // namespace ns_NiObject_IsNode_BGSRetargetOnDeleteExtraData
 
-// @f4 0x140037630
+// @f4 0x140037630  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsNode_BGSRetargetOnDeleteExtraData_2 {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -348,7 +348,7 @@ uint32_t NiObject_IsNode_BGSRetargetOnDeleteExtraData_2(BGSRetargetOnDeleteExtra
 }
 }   // namespace ns_NiObject_IsNode_BGSRetargetOnDeleteExtraData_2
 
-// @f4 0x140037640
+// @f4 0x140037640  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsParticleSystem {
 // Extra data that re-runs a retarget operation when it is removed.  src: RTTI (class key)
 struct BGSRetargetOnDeleteExtraData;
@@ -361,42 +361,42 @@ uint32_t NiObject_IsParticleSystem(BGSRetargetOnDeleteExtraData* extraData)
 }
 }   // namespace ns_NiObject_IsParticleSystem
 
-// @f4 0x140037650
+// @f4 0x140037650  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsParticlesGeom() { return 0; }
 
-// @f4 0x140037660
+// @f4 0x140037660  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsSegmentedTriShape() { return 0; }
 
-// @f4 0x140037670
+// @f4 0x140037670  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsSubIndexTriShape() { return 0; }
 
-// @f4 0x140037680
+// @f4 0x140037680  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsSwitchNode() { return 0; }
 
-// @f4 0x140037690
+// @f4 0x140037690  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsTriShape() { return 0; }
 
-// @f4 0x1400376a0
+// @f4 0x1400376a0  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsTriStrips() { return 0; }
 
-// @f4 0x1400376b0
+// @f4 0x1400376b0  gamebryo/corelibs/nimain/NiObject.h:152
 // Returns zero.
 int NiObject_IsbhkNPCollisionObject() { return 0; }
 
-// @f4 0x1400376c0
+// @f4 0x1400376c0  gamebryo/corelibs/nimain/NiExtraData.h:56
 // Always false (a trivial override).
 bool NiExtraData_KeepForExport()
 {
     return false;
 }
 
-// @f4 0x1400376d0
+// @f4 0x1400376d0  gamebryo/corelibs/nimain/NiExtraData.h:62
 class NiExtraData;
 
 // src: RTTI and CommonLibF4 declaration order, NiExtraData::KeepForExporterOnly, slot 0x29.
@@ -405,7 +405,7 @@ extern "C" bool NiExtraData_KeepForExporterOnly(const NiExtraData*)
     return false;
 }
 
-// @f4 0x1429a2290
+// @f4 0x1429a2290  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRetargetOnDeleteExtraData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRetargetOnDeleteExtraData();
@@ -425,7 +425,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRet
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRetargetOnDeleteExtraData
 
-// @f4 0x1429a22c0
+// @f4 0x1429a22c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRetargetOnDeleteExtraData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRetargetOnDeleteExtraData();
 int atexit_atonexit(void (*fn)());
@@ -437,7 +437,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRetargetOnD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSRetargetOnDeleteExtraData
 
-// @f4 0x1429a22d0
+// @f4 0x1429a22d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDeleteExtraData {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDeleteExtraData();
 int atexit_atonexit(void (*fn)());
@@ -449,7 +449,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSRetargetOnDeleteExtraData
 
-// @f4 0x1429a22e0
+// @f4 0x1429a22e0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:13
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -465,7 +465,7 @@ void init_BGSRetargetOnDeleteExtraData_RetargetExtraName()
     atexit_atonexit(atexit_BGSRetargetOnDeleteExtraData_RetargetExtraName);
 }
 
-// @f4 0x1429a2310
+// @f4 0x1429a2310  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSRetargetOnDeleteExtraData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

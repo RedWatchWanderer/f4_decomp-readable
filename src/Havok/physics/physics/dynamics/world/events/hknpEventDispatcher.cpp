@@ -89,7 +89,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x141773500
+// @f4 0x141773500  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:92
 namespace ns_hknpEventDispatcher_getSignal {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -162,7 +162,7 @@ hknpEventSignal& hknpEventDispatcher::getSignal(hknpEventType::Enum eventType)
 }
 }   // namespace ns_hknpEventDispatcher_getSignal
 
-// @f4 0x141773570
+// @f4 0x141773570  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:69
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpEventDispatcher_getSignal_hknpBodyId {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1651,7 +1651,7 @@ hknpEventSignal& hknpEventDispatcher::getSignal(hknpEventType::Enum eventType, h
 }   // namespace ns_hknpEventDispatcher_getSignal_hknpBodyId
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417736b0
+// @f4 0x1417736b0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:109
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpEventDispatcher_unsubscribeAllSignals {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1811,7 +1811,7 @@ void hknpEventDispatcher::unsubscribeAllSignals(hknpBodyId id)
 }   // namespace ns_hknpEventDispatcher_unsubscribeAllSignals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141773770
+// @f4 0x141773770  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:139
 namespace ns_hknpEventDispatcher_print {
 class hknpWorld;
 class hkOstream;
@@ -1980,7 +1980,7 @@ void hknpEventDispatcher::print(const hkCommand& command, hkOstream& stream) con
 }
 }   // namespace ns_hknpEventDispatcher_print
 
-// @f4 0x1417738f0
+// @f4 0x1417738f0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:26
 // src: PC_PDB_2019 0x1417738f0
 
 class hknpWorld;
@@ -2027,7 +2027,7 @@ hknpEventDispatcher::Entry* hknpEventDispatcher::allocateEntry(hknpBodyId id) {
     return entry;
 }
 
-// @f4 0x1417739d0
+// @f4 0x1417739d0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.cpp:46
 namespace ns_hknpEventDispatcher_freeEntry {
 
 
@@ -2079,7 +2079,7 @@ void hknpEventDispatcher::freeEntry(hknpBodyId id, Entry& entry)
 }
 }   // namespace ns_hknpEventDispatcher_freeEntry
 
-// @f4 0x141773aa0
+// @f4 0x141773aa0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpEventDispatcher_Entry {
 void hkSignal_destroy(void* entry);
 
@@ -2101,7 +2101,7 @@ void hkArrayUtil_destruct_hknpEventDispatcher_Entry(Entry* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpEventDispatcher_Entry
 
-// @f4 0x141773b60
+// @f4 0x141773b60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141773b60
 class hkContainerHeapAllocator
@@ -2214,7 +2214,7 @@ void hknpEventDispatcher::hknpEventDispatcher_dtor()
 }
 }   // namespace ns_hknpEventDispatcher_dtor
 
-// @f4 0x141773d00
+// @f4 0x141773d00  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.h:127
 namespace ns_hknpEventDispatcher_Entry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2244,7 +2244,7 @@ void hknpEventDispatcher_Entry_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hknpEventDispatcher_Entry_operator_delete
 
-// @f4 0x141773d40
+// @f4 0x141773d40  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.h:82
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2338,7 +2338,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpEventDispatcher_scalar_deleting_dtor
 
-// @f4 0x141773e60
+// @f4 0x141773e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate {
 // src: PC_PDB_2019 0x141773e60
 class hkMemoryAllocator
@@ -2392,7 +2392,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hknpEventDispatcher::Entry>;
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate
 
-// @f4 0x141773ef0
+// @f4 0x141773ef0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_expandBy {
 
 
@@ -2452,7 +2452,7 @@ hknpEventDispatcher::Entry* hkArrayBase<hknpEventDispatcher::Entry>::_expandBy(h
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_expandBy
 
-// @f4 0x141773f80
+// @f4 0x141773f80  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher {
 struct ListNode;
 
@@ -2496,7 +2496,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t
 }
 }   // namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher
 
-// @f4 0x141774050
+// @f4 0x141774050  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_reserve {
 struct hkResult {
     int m_enum;
@@ -2530,7 +2530,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_reserve
 
-// @f4 0x1417740e0
+// @f4 0x1417740e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clear {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -2594,7 +2594,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clear
 
-// @f4 0x141774140
+// @f4 0x141774140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpEventDispatcher {
 // src: PC_PDB_2019 0x141774140
 class hkContainerHeapAllocator
@@ -2650,7 +2650,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventDispatcher
 
-// @f4 0x1417741d0
+// @f4 0x1417741d0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.inl:11
 namespace ns_hknpEventDispatcher_exec {
 // src: PC_PDB_2019 0x1417741d0
 struct hknpEvent {
@@ -2757,7 +2757,7 @@ void hknpEventDispatcher::exec(const hkCommand& command) {
 }
 }   // namespace ns_hknpEventDispatcher_exec
 
-// @f4 0x141774380
+// @f4 0x141774380  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_expandBy {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2822,7 +2822,7 @@ hknpEventDispatcher::Entry* hkArray<hknpEventDispatcher::Entry, hkContainerHeapA
 }
 }   // namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141774420
+// @f4 0x141774420  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2 {
 struct ListNode;
 
@@ -2866,7 +2866,7 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(uint64
 }
 }   // namespace ns_hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2
 
-// @f4 0x1417744f0
+// @f4 0x1417744f0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.inl:71
 namespace ns_hknpEventDispatcher_flushRemainingEvents {
 // src: PC_PDB_2019 (hknpEventDispatcher), 88 bytes
 class hknpEventDispatcher {
@@ -2881,7 +2881,7 @@ void hknpEventDispatcher::flushRemainingEvents()
 }
 }   // namespace ns_hknpEventDispatcher_flushRemainingEvents
 
-// @f4 0x141774500
+// @f4 0x141774500  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity {
 struct Object;
 
@@ -2898,7 +2898,7 @@ int hkArrayBase_hknpEventDispatcher_Entry_getCapacity(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity
 
-// @f4 0x141774510
+// @f4 0x141774510  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize {
 // src: PC_PDB_2019 0x141774510  int hkArrayBase<hknpEventDispatcher::Entry>::getSize() const
 struct hkArrayBase
@@ -2914,7 +2914,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize
 
-// @f4 0x141774520
+// @f4 0x141774520  Havok/physics/physics/dynamics/world/events/hknpEvents.h:46
 namespace ns_hknpEvent_isBinaryEvent {
 struct hknpEvent;
 
@@ -2932,7 +2932,7 @@ bool hknpEvent::isBinaryEvent()
 }
 }   // namespace ns_hknpEvent_isBinaryEvent
 
-// @f4 0x141774530
+// @f4 0x141774530  Havok/physics/physics/dynamics/world/events/hknpEvents.h:43
 namespace ns_hknpEvent_isUnaryEvent {
 struct hknpEvent;
 
@@ -2950,13 +2950,13 @@ bool hknpEvent::isUnaryEvent()
 }
 }   // namespace ns_hknpEvent_isUnaryEvent
 
-// @f4 0x141774540
+// @f4 0x141774540  Havok/physics/physics/dynamics/world/events/hknpEvents.h:101
 // src: PC_PDB_2019 0x141774540
 extern "C" void hknpEmptyEvent_printCommand()
 {
 }
 
-// @f4 0x141774550
+// @f4 0x141774550  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {

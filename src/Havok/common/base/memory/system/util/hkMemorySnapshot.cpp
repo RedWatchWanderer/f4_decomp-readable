@@ -9,7 +9,7 @@
 #include "shared/HashSlot.h"
 #include "havok_base.h"
 
-// @f4 0x141a7c620
+// @f4 0x141a7c620  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:28
 namespace ns_hkMemorySnapshot_ctor_hkMemoryAllocator {
 
 
@@ -53,7 +53,7 @@ hkMemorySnapshot::hkMemorySnapshot(hkMemoryAllocator* a)
 }
 }   // namespace ns_hkMemorySnapshot_ctor_hkMemoryAllocator
 
-// @f4 0x141a7c670
+// @f4 0x141a7c670  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:33
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkMemorySnapshot_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -144,7 +144,7 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
 }   // namespace ns_hkMemorySnapshot_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a7c7c0
+// @f4 0x141a7c7c0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:44
 namespace ns_hkMemorySnapshot_setAllocator {
 class hkMemoryAllocator;
 struct hkMemorySnapshot;
@@ -165,7 +165,7 @@ void hkMemorySnapshot::setAllocator(hkMemoryAllocator* a)
 }
 }   // namespace ns_hkMemorySnapshot_setAllocator
 
-// @f4 0x141a7c7d0
+// @f4 0x141a7c7d0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:50
 void hkStackTracer_CallTree_swap(void* destination, void* source);
 void hkString_memCpy(void* destination, void* source, uint32_t size);
 
@@ -218,7 +218,7 @@ void hkMemorySnapshot_swap(State* dest, State* source)
     hkString_memCpy(dstArray, srcArray, 0x14);
 }
 
-// @f4 0x141a7c870
+// @f4 0x141a7c870  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:61
 namespace ns_hkMemorySnapshot_clear {
 struct VolAt___int64 { volatile __int64 v; }; struct vc0 {
     virtual void s0();
@@ -326,7 +326,7 @@ void hkMemorySnapshot_clear(__int64 self)
 }
 }   // namespace ns_hkMemorySnapshot_clear
 
-// @f4 0x141a7c970
+// @f4 0x141a7c970  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:71
 namespace ns_hkMemorySnapshot_dtor {
 struct hkMemorySnapshot;
 
@@ -346,7 +346,7 @@ void hkMemorySnapshot_dtor(hkMemorySnapshot* apArg1)
 }
 }   // namespace ns_hkMemorySnapshot_dtor
 
-// @f4 0x141a7c9a0
+// @f4 0x141a7c9a0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:76
 // Havok 2014.1 hkMemorySnapshot.h, reduced: the call tree member is left out
 class hkMemorySnapshot
 {
@@ -390,7 +390,7 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 	return id;
 }
 
-// @f4 0x141a7ca90
+// @f4 0x141a7ca90  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:87
 namespace ns_hkMemorySnapshot_addParentProvider {
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -408,7 +408,7 @@ void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 }
 }   // namespace ns_hkMemorySnapshot_addParentProvider
 
-// @f4 0x141a7caf0
+// @f4 0x141a7caf0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:93
 namespace ns_hkMemorySnapshot_addItem {
 
 
@@ -472,7 +472,7 @@ int hkMemorySnapshot::addItem(int id, hkEnum<StatusBits, signed char> status, co
 }
 }   // namespace ns_hkMemorySnapshot_addItem
 
-// @f4 0x141a7cbb0
+// @f4 0x141a7cbb0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:105
 namespace ns_hkMemorySnapshot_setCallStack {
 // src: PC_PDB_2019 0x141a7cbb0
 class hkMemoryAllocator;
@@ -494,7 +494,7 @@ void hkMemorySnapshot::setCallStack(int id, const unsigned long long* addresses,
 }
 }   // namespace ns_hkMemorySnapshot_setCallStack
 
-// @f4 0x141a7cbf0
+// @f4 0x141a7cbf0  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:125
 namespace ns_hkMemorySnapshot_sort {
 struct hkMemorySnapshot
 {
@@ -518,7 +518,7 @@ void hkMemorySnapshot::sort()
 }
 }   // namespace ns_hkMemorySnapshot_sort
 
-// @f4 0x141a7cc20
+// @f4 0x141a7cc20  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:130
 namespace ns_hkMemorySnapshot_allocationDiff {
 class hkMemoryAllocator;
 class hkMemorySnapshot {
@@ -567,7 +567,7 @@ void hkMemorySnapshot::allocationDiff(const hkMemorySnapshot& snapA, const hkMem
 }
 }   // namespace ns_hkMemorySnapshot_allocationDiff
 
-// @f4 0x141a7cf00
+// @f4 0x141a7cf00  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:185
 namespace ns_hkMemorySnapshot_dumpAllocation {
 // hkMemorySnapshot::dumpAllocation
 // src: PC_PDB_2019 0x141a7cf00
@@ -618,7 +618,7 @@ void hkMemorySnapshot::dumpAllocation(const Allocation& alloc, hkOstream& stream
 }
 }   // namespace ns_hkMemorySnapshot_dumpAllocation
 
-// @f4 0x141a7d020
+// @f4 0x141a7d020  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:119
 namespace ns_compareAllocations {
 struct Entry { uint64_t key; int priority; };
 
@@ -628,7 +628,7 @@ int compareAllocations(const Entry* a, const Entry* b)
 }
 }   // namespace ns_compareAllocations
 
-// @f4 0x141a7d150
+// @f4 0x141a7d150  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkMemorySnapshot {
 // src: PDB 1.10.155
 
@@ -682,7 +682,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMemorySnapshot
 
-// @f4 0x141a7d400
+// @f4 0x141a7d400  Havok/common/base/memory/system/util/hkMemorySnapshot.h:120
 namespace ns_hkMemorySnapshot_Provider_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -719,7 +719,7 @@ int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_
 }
 }   // namespace ns_hkMemorySnapshot_Provider_scalar_deleting_dtor
 
-// @f4 0x141a7d500
+// @f4 0x141a7d500  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_append {
 // src: PDB 1.10.155
 
@@ -761,7 +761,7 @@ void hkArrayBase<hkMemorySnapshot::Allocation>::append(hkMemoryAllocator& alloc,
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_append
 
-// @f4 0x141a7d5b0
+// @f4 0x141a7d5b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a7d5b0
 
@@ -789,7 +789,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_clearAndDeallocate
 
-// @f4 0x141a7d600
+// @f4 0x141a7d600  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemorySnapshot_Provider_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a7d600
 
@@ -817,7 +817,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Provider_clearAndDeallocate
 
-// @f4 0x141a7d650
+// @f4 0x141a7d650  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_expandOne {
 
 class hkArrayUtil
@@ -859,7 +859,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkMemorySnapshot::Allocation>;
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_expandOne
 
-// @f4 0x141a7d6a0
+// @f4 0x141a7d6a0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMemorySnapshot_Provider_expandOne {
 struct LocalEntryArray;
 
@@ -899,7 +899,7 @@ Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, voi
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Provider_expandOne
 
-// @f4 0x141a7d710
+// @f4 0x141a7d710  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack {
 struct Object;
 struct Allocation;
@@ -945,7 +945,7 @@ void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* allo
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack
 
-// @f4 0x141a7d780
+// @f4 0x141a7d780  Havok/common/base/container/array/hkarray.inl:76
 struct LocalHashSlot;
 struct LocalHashTable;
 
@@ -975,7 +975,7 @@ HashSlot* hkArrayBase_hkMemorySnapshot_Allocation_reserve(HashTable* table, Hash
     return slot;
 }
 
-// @f4 0x141a7d8b0
+// @f4 0x141a7d8b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkMemorySnapshot_Allocation_hkContainerHeapAllocator_pushBack {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 

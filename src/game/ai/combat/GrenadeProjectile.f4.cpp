@@ -36,7 +36,7 @@
 #include "types/BGSProjectileData.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140fb8760
+// @f4 0x140fb8760  game/ai/combat/GrenadeProjectile.cpp:78
 namespace ns_GrenadeProjectile_ctor {
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
@@ -93,7 +93,7 @@ GrenadeProjectile::GrenadeProjectile() : bCollisionGroupReset(false) {
 }
 }   // namespace ns_GrenadeProjectile_ctor
 
-// @f4 0x140fb8d80
+// @f4 0x140fb8d80  game/ai/combat/GrenadeProjectile.cpp:565
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_InitHavok {
 
@@ -397,7 +397,7 @@ void GrenadeProjectile::InitHavok()
 }   // namespace ns_GrenadeProjectile_InitHavok
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140fb9b10
+// @f4 0x140fb9b10  game/ai/combat/GrenadeProjectile.cpp:649
 namespace ns_GrenadeProjectile_AddInitialVelocity {
 class TESFileArray;
 class TESObjectCELL;
@@ -826,7 +826,7 @@ void GrenadeProjectile::AddInitialVelocity()
 }
 }   // namespace ns_GrenadeProjectile_AddInitialVelocity
 
-// @f4 0x140fb9db0
+// @f4 0x140fb9db0  game/ai/combat/GrenadeProjectile.cpp:189
 namespace ns_GrenadeProjectile_Track {
 class MagicItem;
 
@@ -1042,7 +1042,7 @@ void GrenadeProjectile::Track()
 }
 }   // namespace ns_GrenadeProjectile_Track
 
-// @f4 0x140fba040
+// @f4 0x140fba040  game/ai/combat/GrenadeProjectile.cpp:201
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_GrenadeProjectile_Handle3DLoaded {
 // src: PC_PDB_2019 0x140fba040  GrenadeProjectile::Handle3DLoaded (Game/Ai/Combat/GrenadeProjectile.cpp)
@@ -1292,7 +1292,7 @@ void GrenadeProjectile::Handle3DLoaded()
 }   // namespace ns_GrenadeProjectile_Handle3DLoaded
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x140fba2f0
+// @f4 0x140fba2f0  game/ai/combat/GrenadeProjectile.cpp:616
 #pragma push_macro("VSLOT")
 namespace ns_GrenadeProjectile_SetVelocityDamping {
 struct hknpMotionIdBaseDiscriminant;

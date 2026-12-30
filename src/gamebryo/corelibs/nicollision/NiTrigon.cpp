@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 
 class NiTrigon;
-// @f4 0x141bfed60
+// @f4 0x141bfed60  gamebryo/corelibs/nicollision/NiTrigon.cpp:27
 struct TrianglePoint
 {
     float x;
@@ -42,7 +42,7 @@ TrianglePoint Triangle::GetNormal() const
     return kNormal;
 }
 
-// @f4 0x141bfeee0
+// @f4 0x141bfeee0  gamebryo/corelibs/nicollision/NiTrigon.cpp:45
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 extern "C" void NiTrigon_LoadBinary(void* self, void* kStream)
@@ -53,7 +53,7 @@ extern "C" void NiTrigon_LoadBinary(void* self, void* kStream)
     NiPoint3_LoadBinary(p + 0x18, kStream);
 }
 
-// @f4 0x141bfef20
+// @f4 0x141bfef20  gamebryo/corelibs/nicollision/NiTrigon.cpp:52
 extern "C" void NiPoint3_SaveBinary(void* self, void* src);
 
 extern "C" void NiTrigon_SaveBinary(void* self, void* kStream)

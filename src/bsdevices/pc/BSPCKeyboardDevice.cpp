@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141b2f000
+// @f4 0x141b2f000  bsdevices/pc/BSPCKeyboardDevice.cpp:16
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -21,7 +21,7 @@ void BSPCKeyboardDevice_Initialize(__int64 self)
     return;
 }
 
-// @f4 0x141b2f010
+// @f4 0x141b2f010  bsdevices/pc/BSPCKeyboardDevice.cpp:28
 namespace ns_BSPCKeyboardDevice_Poll {
 // src: PC_PDB_2019 0x141b2f010
 class BSInputDevice {
@@ -61,14 +61,14 @@ void BSPCKeyboardDevice::Poll(float afPollDelta) {
 }
 }   // namespace ns_BSPCKeyboardDevice_Poll
 
-// @f4 0x141b2f130
+// @f4 0x141b2f130  bsdevices/pc/BSPCKeyboardDevice.cpp:22
 class BSPCKeyboardDevice;
 
 void BSPCKeyboardDevice_Shutdown(BSPCKeyboardDevice*)
 {
 }
 
-// @f4 0x141b2f140
+// @f4 0x141b2f140  bsdevices/pc/BSPCKeyboardDevice.cpp:170
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 struct State {
@@ -84,7 +84,7 @@ void BSPCKeyboardDevice_ClearInputState(State* state)
     memset(state->previous, 0, 0x100);
 }
 
-// @f4 0x141b2f180
+// @f4 0x141b2f180  bsdevices/pc/BSPCKeyboardDevice.cpp:43
 namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput {
 struct tagRAWINPUT
 {
@@ -188,7 +188,7 @@ done:
 }
 }   // namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput
 
-// @f4 0x141b2f360
+// @f4 0x141b2f360  bsdevices/pc/BSPCKeyboardDevice.cpp:163
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_AddCharEvent(void*);
 

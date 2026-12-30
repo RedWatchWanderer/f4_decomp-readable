@@ -11,7 +11,7 @@
 #include <vector>
 #include <stdexcept>
 
-// @f4 0x141d51410
+// @f4 0x141d51410  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:843
 namespace ns_DirectX_GenerateMipMaps_bool {
 // src: PC_PDB_2019 0x141d51410
 // src: DirectXTex apr2013 DirectXTexMipmaps.cpp, GenerateMipMaps (MIT licence, Copyright (c) Microsoft Corporation)
@@ -236,7 +236,7 @@ long GenerateMipMaps(const Image& baseImage, unsigned long filter, size_t levels
 }
 }   // namespace ns_DirectX_GenerateMipMaps_bool
 
-// @f4 0x141d516b0
+// @f4 0x141d516b0  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:911
 namespace ns_DirectX_GenerateMipMaps_TexMetadata {
 // src: PC_PDB_2019 0x141d516b0 DirectX::GenerateMipMaps (BSGraphics/Win32/DirectXTex/DirectXTexMipmaps.cpp)
 // src: DirectXTex dec2012 DirectXTexMipmaps.cpp, GenerateMipMaps(srcImages, nimages, metadata, ...)
@@ -444,7 +444,7 @@ long GenerateMipMaps(const Image* srcImages, size_t nimages, const TexMetadata& 
 }
 }   // namespace ns_DirectX_GenerateMipMaps_TexMetadata
 
-// @f4 0x141d519e0
+// @f4 0x141d519e0  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:1012
 #pragma push_macro("E_FAIL")
 #pragma push_macro("E_INVALIDARG")
 #pragma push_macro("E_NOTIMPL")
@@ -637,7 +637,7 @@ long DirectX::GenerateMipMaps3D(const Image* baseImages, unsigned __int64 depth,
 #pragma pop_macro("E_POINTER")
 #pragma pop_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
 
-// @f4 0x141d51ed0
+// @f4 0x141d51ed0  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:55
 bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
 {
     uint64_t n = *out;
@@ -667,7 +667,7 @@ bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
     return true;
 }
 
-// @f4 0x141d51f40
+// @f4 0x141d51f40  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:74
 // src: DirectXTex (MIT License, Microsoft Corporation), _CountMips3D in
 // DirectXTexMipmaps.cpp: number of mip levels down to 1x1x1.
 
@@ -692,7 +692,7 @@ size_t DirectX_CountMips3D(size_t width, size_t height, size_t depth)
     return mipLevels;
 }
 
-// @f4 0x141d51f80
+// @f4 0x141d51f80  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:95
 namespace ns_DirectX_CalculateMipLevels3D {
 namespace DirectX
 {
@@ -733,7 +733,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_CalculateMipLevels3D
 
-// @f4 0x141d52020
+// @f4 0x141d52020  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:119
 namespace ns_DirectX_EnsureWicBitmapPixelFormat {
 // src: Windows SDK (GUID)
 struct _GUID
@@ -891,7 +891,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_EnsureWicBitmapPixelFormat
 
-// @f4 0x141d52180
+// @f4 0x141d52180  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:156
 namespace ns_DirectX_ResizeSeparateColorAndAlpha {
 // src: PC_PDB_2019 0x141d52180
 // src: DirectXTex apr2014 DirectXTexMipmaps.cpp, _ResizeSeparateColorAndAlpha; DirectXTexP.h _GetWICInterp (MIT licence, Copyright (c) Microsoft Corporation)
@@ -1255,7 +1255,7 @@ long _ResizeSeparateColorAndAlpha(IWICImagingFactory* pWIC, IWICBitmap* original
 }
 }   // namespace ns_DirectX_ResizeSeparateColorAndAlpha
 
-// @f4 0x141d527b0
+// @f4 0x141d527b0  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:364
 namespace ns_DirectX_GenerateMipMapsUsingWIC {
 // src: PC_PDB_2019 0x141d527b0
 // src: DirectXTex (MIT, Microsoft) DirectXTexMipmaps.cpp, 2012 release: _GenerateMipMapsUsingWIC
@@ -1468,7 +1468,7 @@ HRESULT _GenerateMipMapsUsingWIC( const Image& baseImage, DWORD filter, size_t l
 }
 }   // namespace ns_DirectX_GenerateMipMapsUsingWIC
 
-// @f4 0x141d52d40
+// @f4 0x141d52d40  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:538
 namespace ns_DirectX_Generate3DMipsPointFilter {
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
@@ -1572,7 +1572,7 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
 } // namespace DirectX
 }   // namespace ns_DirectX_Generate3DMipsPointFilter
 
-// @f4 0x141d53100
+// @f4 0x141d53100  bsgraphics/win32/directxtex/DirectXTexMipmaps.cpp:651
 namespace ns_DirectX_Generate3DMipsBoxFilter {
 // src: PC_PDB_2019 0x141d53100 DirectX::_Generate3DMipsBoxFilter (BSGraphics/Win32/DirectXTex/DirectXTexMipmaps.cpp)
 // src: DirectXTex jan2013 DirectXTexMipmaps.cpp, _Generate3DMipsBoxFilter (MIT licence, Copyright (c) Microsoft Corporation)
@@ -1831,7 +1831,7 @@ long _Generate3DMipsBoxFilter(size_t depth, size_t levels, const ScratchImage& m
 }
 }   // namespace ns_DirectX_Generate3DMipsBoxFilter
 
-// @f4 0x141d537b0
+// @f4 0x141d537b0  VC/xmemory0:22
 namespace ns_std_Allocate_DirectX_Image {
 // std_Allocate_DirectX_Image: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1871,7 +1871,7 @@ Image* std_Allocate_DirectX_Image(size_t _Count)
 }
 }   // namespace ns_std_Allocate_DirectX_Image
 
-// @f4 0x141d53cc0
+// @f4 0x141d53cc0  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmapLock_dtor {
 struct IUnknown
 {
@@ -1890,7 +1890,7 @@ void ScopedObject_IWICBitmapLock_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmapLock_dtor
 
-// @f4 0x141d53cf0
+// @f4 0x141d53cf0  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICPixelFormatInfo2_dtor {
 struct IUnknown
 {
@@ -1909,7 +1909,7 @@ void ScopedObject_IWICPixelFormatInfo2_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICPixelFormatInfo2_dtor
 
-// @f4 0x141d53d20
+// @f4 0x141d53d20  VC/vector:899
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1941,7 +1941,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(Contai
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor
 
-// @f4 0x141d53e20
+// @f4 0x141d53e20  VC/vector:1484
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to {
 struct Image { uint64_t a, b, c, d, e, f; };
 struct Vec {
@@ -1961,7 +1961,7 @@ size_t Vec::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t 
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to
 
-// @f4 0x141d53e80
+// @f4 0x141d53e80  VC/vector:1495
 struct Range
 {
     uint64_t lower;
@@ -1975,13 +1975,13 @@ bool std_vector_DirectX_Image_std_allocator_DirectX_Image_Inside(const Range* ra
     return false;
 }
 
-// @f4 0x141d53ea0
+// @f4 0x141d53ea0  VC/vector:1693
 // Does nothing (an empty override or callback).
 void std_vector_DirectX_Image_std_allocator_DirectX_Image_Orphan_range()
 {
 }
 
-// @f4 0x141d53eb0
+// @f4 0x141d53eb0  VC/vector:1500
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2053,7 +2053,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vec
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate
 
-// @f4 0x141d54020
+// @f4 0x141d54020  VC/vector:1525
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve {
 namespace std {
     __declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char* message);
@@ -2090,7 +2090,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(ElementVector*
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve
 
-// @f4 0x141d540c0
+// @f4 0x141d540c0  VC/vector:1535
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -2122,7 +2122,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(Contai
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy
 
-// @f4 0x141d54160
+// @f4 0x141d54160  VC/vector:1666
 // std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -2131,7 +2131,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Xlen()
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x141d54180
+// @f4 0x141d54180  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_allocate {
 // std_Wrap_alloc_std_allocator_DirectX_Image_allocate: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2176,7 +2176,7 @@ Image* Allocator::std_Wrap_alloc_std_allocator_DirectX_Image_allocate(size_t _Co
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_allocate
 
-// @f4 0x141d541f0
+// @f4 0x141d541f0  VC/xmemory0:590
 namespace ns_std_allocator_DirectX_Image_allocate {
 // std_allocator_DirectX_Image_allocate: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2221,7 +2221,7 @@ Image* Allocator::std_allocator_DirectX_Image_allocate(size_t _Count)
 }
 }   // namespace ns_std_allocator_DirectX_Image_allocate
 
-// @f4 0x141d54290
+// @f4 0x141d54290  VC/xmemory0:886
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2238,7 +2238,7 @@ void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d542d0
+// @f4 0x141d542d0  VC/xmemory0:585
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2255,7 +2255,7 @@ void std_allocator_DirectX_Image_deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d54350
+// @f4 0x141d54350  VC/vector:1184
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back {
 extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(void* self, uint32_t count);
 
@@ -2312,7 +2312,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(C
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back
 
-// @f4 0x141d54460
+// @f4 0x141d54460  VC/vector:956
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve {
 // src: reasoned (a 48-byte element)
 struct Image

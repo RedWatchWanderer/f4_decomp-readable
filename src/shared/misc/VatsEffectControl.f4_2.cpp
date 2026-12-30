@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "shared/BSTArrayIteratorBase.h"
 
-// @f4 0x1401e9a50
+// @f4 0x1401e9a50  shared/misc/VatsEffectControl.cpp:412
 namespace ns_VatsEffectControl_EnableVatsSegments {
 
 

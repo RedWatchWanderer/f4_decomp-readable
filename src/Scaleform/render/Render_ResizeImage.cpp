@@ -4,7 +4,7 @@
 #include <math.h>
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x14242e6b0
+// @f4 0x14242e6b0  Scaleform/render/Render_ResizeImage.cpp:741
 namespace ns_Scaleform_Render_CreateResizeInterpolationArray {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -111,7 +111,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_CreateResizeInterpolationArray
 
-// @f4 0x14242e7e0
+// @f4 0x14242e7e0  Scaleform/render/Render_ResizeImage.cpp:548
 namespace ns_Scaleform_Render_PixelFilterRGB24_Filter {
 // src: PC_PDB_2019 0x14242e7e0 (function name)
 // src: PDB 1.10.155 (struct, method, enumerator, parameter and local names)
@@ -193,7 +193,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PixelFilterRGB24_Filter
 
-// @f4 0x14242e8e0
+// @f4 0x14242e8e0  Scaleform/render/Render_ResizeImage.cpp:652
 namespace ns_Scaleform_Render_PixelFilterRGB24toRGBA32_Filter {
 namespace Scaleform { namespace Render {
 
@@ -238,7 +238,7 @@ void PixelFilterRGB24toRGBA32::Filter(unsigned char* pDst, unsigned char const* 
 }} // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_PixelFilterRGB24toRGBA32_Filter
 
-// @f4 0x14242e9e0
+// @f4 0x14242e9e0  Scaleform/render/Render_ResizeImage.cpp:597
 namespace ns_Scaleform_Render_PixelFilterRGBA32_Filter {
 // Scaleform_Render_PixelFilterRGBA32_Filter: 297 bytes.
 // Real name (PC_PDB_2019): Scaleform::Render::PixelFilterRGBA32::Filter
@@ -323,7 +323,7 @@ void Scaleform::Render::PixelFilterRGBA32::Filter(
 }
 }   // namespace ns_Scaleform_Render_PixelFilterRGBA32_Filter
 
-// @f4 0x14242eb50
+// @f4 0x14242eb50  Scaleform/render/Render_ResizeImage.cpp:46
 // stand-in: a polyphase filter with 256 phases; coefficient (tap, phase) is at coefficients[tap * 256 + phase]
 struct PolyphaseFilter {
     void NormalizeCoefficients();
@@ -388,7 +388,7 @@ void PolyphaseFilter::NormalizeCoefficients()
     coefficients[0] = coefficients[numTaps * 256 - 1];
 }
 
-// @f4 0x14242ed60
+// @f4 0x14242ed60  Scaleform/render/Render_ResizeImage.cpp:349
 namespace ns_Scaleform_Render_PixelFilterBilinearGray8 {
 namespace Scaleform { namespace Render {
 
@@ -412,7 +412,7 @@ void PixelFilterBilinearGray8(
 } } // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_PixelFilterBilinearGray8
 
-// @f4 0x14242edd0
+// @f4 0x14242edd0  Scaleform/render/Render_ResizeImage.cpp:299
 namespace ns_Scaleform_Render_PixelFilterBilinearRGB24 {
 // src: PDB 1.10.155 (enumerator and parameter names)
 namespace Scaleform
@@ -466,7 +466,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PixelFilterBilinearRGB24
 
-// @f4 0x14242eed0
+// @f4 0x14242eed0  Scaleform/render/Render_ResizeImage.cpp:256
 namespace ns_Scaleform_Render_PixelFilterBilinearRGBA32 {
 // src: PDB 1.10.155 (enumerator and parameter names)
 namespace Scaleform
@@ -525,7 +525,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PixelFilterBilinearRGBA32
 
-// @f4 0x14242f010
+// @f4 0x14242f010  Scaleform/render/Render_ResizeImage.cpp:336
 // Bilinear blend of four colours of four bytes with 8-bit fractions a_fx and a_fy (0 to 256), rounded; alpha opaque.
 // Written in the order of an accumulating bilinear span filter: start at half, add each corner times its weight.
 void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* a_out, const uint8_t* a_c00, const uint8_t* a_c10, const uint8_t* a_c01, const uint8_t* a_c11, int a_fx, int a_fy)
@@ -559,13 +559,13 @@ void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* a_out, const uint8
 	a_out[3] = 0xff;
 }
 
-// @f4 0x14242f120
+// @f4 0x14242f120  Scaleform/render/Render_ResizeImage.cpp:102
 void Scaleform_Render_PixelFilterBoxGray8(unsigned char* dest, const unsigned char* source)
 {
     *dest = *source;
 }
 
-// @f4 0x14242f130
+// @f4 0x14242f130  Scaleform/render/Render_ResizeImage.cpp:108
 // src: reasoned name (copies a pixel of three bytes; passed to the image scaling loop)
 void CopyPixel24(uint8_t* destination, const uint8_t* source)
 {
@@ -574,7 +574,7 @@ void CopyPixel24(uint8_t* destination, const uint8_t* source)
     destination[2] = source[2];
 }
 
-// @f4 0x14242f150
+// @f4 0x14242f150  Scaleform/render/Render_ResizeImage.cpp:116
 // src: reasoned name (copies a pixel of four bytes; passed to the image scaling loop)
 void CopyPixel32(uint8_t* destination, const uint8_t* source)
 {
@@ -584,7 +584,7 @@ void CopyPixel32(uint8_t* destination, const uint8_t* source)
     destination[3] = source[3];
 }
 
-// @f4 0x14242f170
+// @f4 0x14242f170  Scaleform/render/Render_ResizeImage.cpp:126
 // src: reasoned name (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
 void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
 {
@@ -594,7 +594,7 @@ void CopyPixel24To32(uint8_t* destination, const uint8_t* source)
     destination[3] = 0xFF;
 }
 
-// @f4 0x14242f190
+// @f4 0x14242f190  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH {
 class MemoryHeap
 {
@@ -636,7 +636,7 @@ void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(Buffer* buffer, unsigned long
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH
 
-// @f4 0x14242f240
+// @f4 0x14242f240  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve {
 // src: PC_PDB_2019 0x14242f240
 namespace Scaleform {
@@ -698,7 +698,7 @@ void ArrayUnsafeBase<short, AllocatorGH<short, 2> >::Reserve(unsigned __int64 ca
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve
 
-// @f4 0x14242f2f0
+// @f4 0x14242f2f0  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve {
 // src: PC_PDB_2019 0x14242f2f0
 namespace Scaleform {
@@ -760,7 +760,7 @@ void ArrayUnsafeBase<int, AllocatorGH<int, 2> >::Reserve(unsigned __int64 cap, u
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve
 
-// @f4 0x14242f3a0
+// @f4 0x14242f3a0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH {
 extern "C" {
     void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH(void* param1);
@@ -781,7 +781,7 @@ void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH(TargetObject* self, void* size
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH
 
-// @f4 0x14242f3d0
+// @f4 0x14242f3d0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize {
 extern "C" {
     void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Reserve(void* param1);
@@ -802,7 +802,7 @@ void Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize(Target
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_short_Scaleform_AllocatorGH_short_2_Resize
 
-// @f4 0x14242f400
+// @f4 0x14242f400  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize {
 extern "C" {
     void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Reserve(void* param1);
@@ -823,7 +823,7 @@ void Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize(TargetObje
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_int_Scaleform_AllocatorGH_int_2_Resize
 
-// @f4 0x14242f430
+// @f4 0x14242f430  Scaleform/render/Render_ResizeImage.cpp:812
 namespace ns_Scaleform_Render_ResizeImage {
 namespace Scaleform {
 namespace Render {
@@ -884,7 +884,7 @@ void ResizeImage(unsigned char* pDst, int dstWidth, int dstHeight, int dstPitch,
 } }
 }   // namespace ns_Scaleform_Render_ResizeImage
 
-// @f4 0x14242f5f0
+// @f4 0x14242f5f0  Scaleform/render/Render_ResizeImage.cpp:464
 namespace ns_Scaleform_Render_ResizeImageBilinear {
 typedef void (*PixelConverter)(uint8_t* destination, const uint8_t* source, int32_t count);
 
@@ -923,7 +923,7 @@ void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t ds
 }
 }   // namespace ns_Scaleform_Render_ResizeImageBilinear
 
-// @f4 0x14242f760
+// @f4 0x14242f760  Scaleform/render/Render_ResizeImage.cpp:212
 namespace ns_Scaleform_Render_ResizeImageBox {
 typedef void (*PixelConverter)(uint8_t* destination, const uint8_t* source, int32_t count);
 
@@ -962,7 +962,7 @@ void Scaleform_Render_ResizeImageBox(uint8_t* pDst, int32_t dstWidth, int32_t ds
 }
 }   // namespace ns_Scaleform_Render_ResizeImageBox
 
-// @f4 0x14242f8d0
+// @f4 0x14242f8d0  Scaleform/render/Render_ResizeImage.cpp:28
 namespace ns_Scaleform_Render_ImageFilterLut_reallocLut {
 extern "C" float __cdecl ceilf(float);
 

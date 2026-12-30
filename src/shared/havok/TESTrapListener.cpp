@@ -35,7 +35,7 @@
 #include "types/MemoryManager.h"
 #include "types/hknpEventHandlerInput.h"
 
-// @f4 0x1406407f0
+// @f4 0x1406407f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -49,7 +49,7 @@ bool TESTrapListener_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_TESTrapListener_lambda_3917b636_operator_call
 
-// @f4 0x140640840
+// @f4 0x140640840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrapListener_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -77,7 +77,7 @@ bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_TESTrapListener_lambda_4b841932_operator_call
 
-// @f4 0x140640890
+// @f4 0x140640890  shared/havok/TESTrapListener.cpp:59
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
@@ -104,7 +104,7 @@ void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
 }
 
-// @f4 0x140640900
+// @f4 0x140640900  shared/havok/TESTrapListener.cpp:81
 namespace ns_TrapTargetEntry_Run {
 class ZoneEntry;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
@@ -135,7 +135,7 @@ extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* 
 }
 }   // namespace ns_TrapTargetEntry_Run
 
-// @f4 0x140640d40
+// @f4 0x140640d40  shared/havok/TESTrapListener.cpp:606
 namespace ns_ActiveTriggers_ClearCurrentRefs {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 extern "C" void BSTArray_ConditionalRemove_ActiveTriggers(void* self, void* ptr, bool flag);
@@ -160,7 +160,7 @@ extern "C" void ActiveTriggers_ClearCurrentRefs(void* self)
 }
 }   // namespace ns_ActiveTriggers_ClearCurrentRefs
 
-// @f4 0x140640ef0
+// @f4 0x140640ef0  shared/havok/TESTrapListener.cpp:635
 extern __declspec(thread) uint64_t ActiveTriggers_pIgnoreTriggerExitRefr;
 
 void ActiveTriggers_IgnoreActiveTriggerDeletion(uint64_t apRefr)
@@ -168,7 +168,7 @@ void ActiveTriggers_IgnoreActiveTriggerDeletion(uint64_t apRefr)
     ActiveTriggers_pIgnoreTriggerExitRefr = apRefr;
 }
 
-// @f4 0x140640f20
+// @f4 0x140640f20  shared/havok/TESTrapListener.cpp:666
 namespace ns_TESTrapListener_ctor {
 // src: PC_PDB_2019 0x140640f20 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -204,7 +204,7 @@ TESTrapListener::TESTrapListener()
 }
 }   // namespace ns_TESTrapListener_ctor
 
-// @f4 0x140641000
+// @f4 0x140641000  shared/havok/TESTrapListener.cpp:820
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 struct Cell {
@@ -229,7 +229,7 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
     return nullptr;
 }
 
-// @f4 0x140641050
+// @f4 0x140641050  shared/havok/TESTrapListener.cpp:899
 // The state object reached through the owner's slot at 0xe0.  src: reasoned name
 struct TargetState {
     char pad00[0x1a];
@@ -252,7 +252,7 @@ bool TargetOwner_Check(TargetOwner* owner, void* arg)
     return true;
 }
 
-// @f4 0x1406411d0
+// @f4 0x1406411d0  shared/havok/TESTrapListener.cpp:921
 namespace ns_TESTrapListener_Revert {
 // src: PC_PDB_2019 0x1406411d0
 // static void TESTrapListener::Revert() (Shared/Havok/TESTrapListener.cpp): under the active-trigger lock, forgets
@@ -377,7 +377,7 @@ void TESTrapListener::Revert()
 }
 }   // namespace ns_TESTrapListener_Revert
 
-// @f4 0x1406412a0
+// @f4 0x1406412a0  shared/havok/TESTrapListener.cpp:682
 namespace ns_TESTrapListener_contactPointAddedCallback {
 class TESObjectREFR;
 class hknpBSWorld;
@@ -493,7 +493,7 @@ bool TESTrapListener::contactPointAddedCallback(const hknpCollisionResult& arCol
 }
 }   // namespace ns_TESTrapListener_contactPointAddedCallback
 
-// @f4 0x140641510
+// @f4 0x140641510  shared/havok/TESTrapListener.cpp:751
 namespace ns_TESTrapListener_onBodyRemovedSignalImpl {
 // src: PC_PDB_2019 0x140641510
 struct hknpBodyIdBaseDiscriminant;
@@ -737,7 +737,7 @@ void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId a
 }
 }   // namespace ns_TESTrapListener_onBodyRemovedSignalImpl
 
-// @f4 0x140641740
+// @f4 0x140641740  shared/havok/TESTrapListener.cpp:786
 namespace ns_TESTrapListener_onBodyAddedSignalImpl {
 struct hknpBodyId
 {
@@ -942,7 +942,7 @@ void TESTrapListener::onBodyAddedSignalImpl(hknpBSWorld* apWorld, hknpBodyId aBo
 }
 }   // namespace ns_TESTrapListener_onBodyAddedSignalImpl
 
-// @f4 0x140641850
+// @f4 0x140641850  shared/havok/TESTrapListener.cpp:298
 namespace ns_ActiveTriggers_CompareTrapTriggerInfo {
 struct TrapTriggerInfo
 {
@@ -957,7 +957,7 @@ bool ActiveTriggers_CompareTrapTriggerInfo(const TrapTriggerInfo& arOne, const T
 }
 }   // namespace ns_ActiveTriggers_CompareTrapTriggerInfo
 
-// @f4 0x140642200
+// @f4 0x140642200  shared/havok/TESTrapListener.cpp:528
 namespace ns_TESTrapListener_lambda_aa2890f4_operator_call {
 struct Object;
 struct Object2;
@@ -1317,7 +1317,7 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
 }
 }   // namespace ns_TESTrapListener_lambda_aa2890f4_operator_call
 
-// @f4 0x140642430
+// @f4 0x140642430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_ab145ef4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1331,7 +1331,7 @@ bool TESTrapListener_lambda_ab145ef4_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_TESTrapListener_lambda_ab145ef4_operator_call
 
-// @f4 0x1406424b0
+// @f4 0x1406424b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_6557c2b7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1347,7 +1347,7 @@ bool TESTrapListener_lambda_6557c2b7_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_TESTrapListener_lambda_6557c2b7_operator_call
 
-// @f4 0x140642540
+// @f4 0x140642540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrapListener_lambda_aaeaa437_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1375,7 +1375,7 @@ bool TESTrapListener_lambda_aaeaa437_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_TESTrapListener_lambda_aaeaa437_operator_call
 
-// @f4 0x140642590
+// @f4 0x140642590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrapListener_lambda_aaeaa437_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1395,7 +1395,7 @@ bool TESTrapListener_lambda_aaeaa437_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_TESTrapListener_lambda_aaeaa437_helper_func_cdecl
 
-// @f4 0x140642610
+// @f4 0x140642610  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrapListener_lambda_637d7fad_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1407,7 +1407,7 @@ bool TESTrapListener_lambda_637d7fad_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESTrapListener_lambda_637d7fad_operator_call
 
-// @f4 0x140642630
+// @f4 0x140642630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrapListener_lambda_637d7fad_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1421,7 +1421,7 @@ bool TESTrapListener_lambda_637d7fad_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESTrapListener_lambda_637d7fad_helper_func_cdecl
 
-// @f4 0x1406426a0
+// @f4 0x1406426a0  bscore/bstarrayalg.h:351
 // A small array of 32-bit values: two kept inline (flag bit 31 of the first word), more on the heap.
 struct SmallValueArray
 {
@@ -1460,7 +1460,7 @@ unsigned int SmallValueArray::AddUnique_hknpBodyId_BSTSmallArrayHeapAllocator_4(
 	return index;
 }
 
-// @f4 0x1406429c0
+// @f4 0x1406429c0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ActiveTriggers {
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {
@@ -1512,7 +1512,7 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::ConstructItems<const Trap
 }
 }   // namespace ns_BSTArray_ConstructItems_ActiveTriggers
 
-// @f4 0x140642a70
+// @f4 0x140642a70  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -1582,7 +1582,7 @@ int SegmentedPointerArray_IndexOfKey(SegmentedPointerArray* array, const uint32_
     return -1;
 }
 
-// @f4 0x140642b40
+// @f4 0x140642b40  bscore/bstarrayalg.h:197
 namespace ns_Find_ActiveTriggers {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -1613,7 +1613,7 @@ template unsigned Find<ActiveTriggers::TrapTriggerInfo, TriggerPredicate, BSTArr
     const BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>&, const ActiveTriggers::TrapTriggerInfo&, unsigned, TriggerPredicate&);
 }   // namespace ns_Find_ActiveTriggers
 
-// @f4 0x140642bb0
+// @f4 0x140642bb0  bscore/bstarrayalg.h:197
 struct IdArray
 {
     uint32_t capacityAndFlags;
@@ -1638,7 +1638,7 @@ uint32_t Find_hknpBodyId_4(const IdArray* array, const uint32_t& value, uint32_t
     return found;
 }
 
-// @f4 0x140642c10
+// @f4 0x140642c10  bscore/bstarrayalg.h:220
 struct SearchArray
 {
     uint32_t flags;
@@ -1668,7 +1668,7 @@ int Find_hknpBodyId_BSTSmallArrayHeapAllocator_4_hknpBodyId(SearchArray* object,
     return found;
 }
 
-// @f4 0x140642c70
+// @f4 0x140642c70  bscore/bstscrapset.h:82
 extern "C" {
     void BSTBTreePolicy_IterateNode_BSPointerHandle(void* param_rcx, void* param_rdx);
 }
@@ -1684,7 +1684,7 @@ void BSTScrapSet_ForEach(void* self, void* arFunctor)
     }
 }
 
-// @f4 0x140642cc0
+// @f4 0x140642cc0  bscore/bstbtree.h:1018
 namespace ns_BSTBTreePolicy_IterateNode_BSPointerHandle {
 namespace BSContainer
 {
@@ -1802,7 +1802,7 @@ BSContainer::ForEachResult BSTBTreePolicy_IterateNode_BSPointerHandle(const SetN
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_BSPointerHandle
 
-// @f4 0x140642da0
+// @f4 0x140642da0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4 {
 struct Node;
 struct Context;
@@ -1853,7 +1853,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4
 
-// @f4 0x140642e80
+// @f4 0x140642e80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1867,7 +1867,7 @@ Obj* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor(Obj* sel
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140642ea0
+// @f4 0x140642ea0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener {
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1987,7 +1987,7 @@ Unknown_Array* Unknown_Array::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_c
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener
 
-// @f4 0x140642fc0
+// @f4 0x140642fc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2 {
 // The base constructor is not declared in BSTArray.h yet; call it here by its
 // placeholder name as a free function taking the object pointer.
@@ -2011,7 +2011,7 @@ IndexedArray* BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListe
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener_2
 
-// @f4 0x140643030
+// @f4 0x140643030  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -2042,7 +2042,7 @@ void* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x140643070
+// @f4 0x140643070  bscore/BSTSmallArray.inl:165
 namespace ns_BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener {
 void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener(void* apThis);
 
@@ -2053,7 +2053,7 @@ void* BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener(void* apThis)
 }
 }   // namespace ns_BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener
 
-// @f4 0x140643090
+// @f4 0x140643090  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener_2 {
 void BSTArrayBase_ctor(void*);
 
@@ -2065,7 +2065,7 @@ void* BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener_2(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_hknpBodyId_1_ctor_TESTrapListener_2
 
-// @f4 0x140643110
+// @f4 0x140643110  shared/havok/TESTrapListener.h:140
 uint64_t ZoneEntry_ctor(uint64_t, uint64_t);
 
 extern unsigned char TrapEntry_vftable[];
@@ -2123,7 +2123,7 @@ TrapTriggerInfo* ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener(TrapTrigger
 }
 }   // namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener
 
-// @f4 0x140643180
+// @f4 0x140643180  shared/havok/TESTrapListener.cpp:243
 namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle {
 uint64_t BSPrecisionTimer_GetTimer();
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2170,7 +2170,7 @@ TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_ctor_BSPointerH
 }
 }   // namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle
 
-// @f4 0x140643320
+// @f4 0x140643320  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140643320
 // BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::~BSTArray() (Shared/Havok/TESTrapListener.cpp):
@@ -2270,7 +2270,7 @@ public:
 template class BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1406433c0
+// @f4 0x1406433c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor {
 // An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
 struct SmallArray {
@@ -2301,7 +2301,7 @@ void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor()
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor
 
-// @f4 0x140643420
+// @f4 0x140643420  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -2412,7 +2412,7 @@ void ActiveTriggers_TrapTriggerInfo_dtor(TrapTriggerInfo* object)
 }
 }   // namespace ns_ActiveTriggers_TrapTriggerInfo_dtor
 
-// @f4 0x1406435e0
+// @f4 0x1406435e0  shared/havok/TESTrapListener.cpp:426
 namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2443,7 +2443,7 @@ void ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete(void* p)
 }
 }   // namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete
 
-// @f4 0x140643710
+// @f4 0x140643710  bscore/bstscrapset.h:125
 namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_call {
 // src: PC_PDB_2019 0x140643710
 // BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::SetForEachConstShimFunctor<<lambda_fcd86065518896d613a06576ac24d166>>::operator()
@@ -2514,7 +2514,7 @@ BSContainer::ForEachResult SetForEachConstShimFunctor<Lambda>::operator()(RefrHa
 template struct SetForEachConstShimFunctor<lambda_fcd86065518896d613a06576ac24d166>;
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_call
 
-// @f4 0x140643780
+// @f4 0x140643780  shared/havok/TESTrapListener.cpp:316
 namespace ns_ActiveTriggers_RemoveFoundTrigger_operator_call {
 struct SmartPtr {
     void* ptr;
@@ -2731,7 +2731,7 @@ uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uin
 }
 }   // namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor
 
-// @f4 0x1406439e0
+// @f4 0x1406439e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add {
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 
@@ -2777,7 +2777,7 @@ uint32_t EntryArray::Add(const TrapTriggerInfo& aValue)
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add
 
-// @f4 0x140643a80
+// @f4 0x140643a80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add {
 // The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
 template <uint32_t N>
@@ -2814,7 +2814,7 @@ uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const 
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add
 
-// @f4 0x140643b00
+// @f4 0x140643b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActiveTriggers {
 struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
 
@@ -2832,7 +2832,7 @@ uint32_t ActiveTriggers_TrapTriggerInfoArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ActiveTriggers
 
-// @f4 0x140643b40
+// @f4 0x140643b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 
@@ -2845,7 +2845,7 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized
 
-// @f4 0x140643b80
+// @f4 0x140643b80  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -2876,7 +2876,7 @@ Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin(Container* con
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin
 
-// @f4 0x140643bf0
+// @f4 0x140643bf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear {
 struct BSTSmallArrayHeapAllocatorCore {
     void Deallocate() throw();
@@ -2935,7 +2935,7 @@ void TrapTriggerArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140643c90
+// @f4 0x140643c90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear {
 // BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -2971,7 +2971,7 @@ void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool abF
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear
 
-// @f4 0x140643cd0
+// @f4 0x140643cd0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear {
 struct Block {
     void* items[32];
@@ -3041,7 +3041,7 @@ void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, 
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x140643e20
+// @f4 0x140643e20  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront {
 // BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -3101,7 +3101,7 @@ void SlotPool::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bo
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x140643eb0
+// @f4 0x140643eb0  shared/havok/TESTrapListener.h:201
 namespace ns_TESTrapListener_CreateZoneEntry {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3146,7 +3146,7 @@ TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* ahRef, hknpBodyId aBod
 }
 }   // namespace ns_TESTrapListener_CreateZoneEntry
 
-// @f4 0x140643f40
+// @f4 0x140643f40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ActiveTriggers {
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {
@@ -3202,7 +3202,7 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 }
 }   // namespace ns_BSTArray_DestructItems_ActiveTriggers
 
-// @f4 0x140643fd0
+// @f4 0x140643fd0  bscore/BSPrecisionTimer.h:65
 // src: reasoned name — seconds-per-tick scale factor.
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 
@@ -3222,7 +3222,7 @@ float BSPrecisionTimeStamp::ElapsedTime()
     return (float)(now - iTimeStamp) * scale;
 }
 
-// @f4 0x1406440d0
+// @f4 0x1406440d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -3234,7 +3234,7 @@ bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve
 
-// @f4 0x140644110
+// @f4 0x140644110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems {
 struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
 
@@ -3250,7 +3250,7 @@ void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140644140
+// @f4 0x140644140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems {
 extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
@@ -3273,7 +3273,7 @@ extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems
 
-// @f4 0x140644210
+// @f4 0x140644210  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove {
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {
@@ -3340,7 +3340,7 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, 
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1406442e0
+// @f4 0x1406442e0  bscore/BSTArray.inl:1076
 extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, uint32_t count);
 
 uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
@@ -3355,7 +3355,7 @@ uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt
     return outIt;
 }
 
-// @f4 0x140644370
+// @f4 0x140644370  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint(void* self, uint32_t index, uint32_t count);
 
@@ -3372,7 +3372,7 @@ uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFa
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140644400
+// @f4 0x140644400  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint {
 struct StringBuffer;
 struct Record
@@ -3407,7 +3407,7 @@ void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_ui
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x140644480
+// @f4 0x140644480  bscore/BSTArray.inl:1146
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -3421,7 +3421,7 @@ void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, ui
     entries->size -= count;
 }
 
-// @f4 0x1406444e0
+// @f4 0x1406444e0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -3456,7 +3456,7 @@ void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueu
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
-// @f4 0x140644560
+// @f4 0x140644560  shared/havok/TESTrapListener.cpp:431
 struct FormatState {
     uint8_t unk00[0x90];
     void* formatter;
@@ -3477,7 +3477,7 @@ void ActiveTriggers_hknpBSSpecificBodiesCollector_addHit(FormatState* state, voi
         hknpAnyHitCollector_addHit(state, arg);
 }
 
-// @f4 0x1406445f0
+// @f4 0x1406445f0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -3508,7 +3508,7 @@ Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin(Container* con
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin
 
-// @f4 0x140644660
+// @f4 0x140644660  bshavok/bhkWorld.h:868
 namespace ns_bhkTrapListener_contactPointAddedCallback {
 class bhkTrapListener;
 
@@ -3518,7 +3518,7 @@ bool bhkTrapListener_contactPointAddedCallback(const bhkTrapListener*)
 }
 }   // namespace ns_bhkTrapListener_contactPointAddedCallback
 
-// @f4 0x140644670
+// @f4 0x140644670  bshavok/bhkWorld.h:869
 namespace ns_bhkTrapListener_contactPointRemovedCallback {
 class bhkTrapListener;
 
@@ -3528,7 +3528,7 @@ bool bhkTrapListener_contactPointRemovedCallback(const bhkTrapListener*)
 }
 }   // namespace ns_bhkTrapListener_contactPointRemovedCallback
 
-// @f4 0x140644680
+// @f4 0x140644680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end {
 struct Object;
 struct Arg1;
@@ -3557,7 +3557,7 @@ Arg1* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end(Object* 
 }
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
 
-// @f4 0x1406446b0
+// @f4 0x1406446b0  bscore/BSTArray.inl:297
 struct Cls {
     uint32_t flags;
     uint8_t unk04[4];
@@ -3582,7 +3582,7 @@ extern "C" void** BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end(Cls* self
     return result;
 }
 
-// @f4 0x1406446f0
+// @f4 0x1406446f0  bscore/BSTObjectArena.h:551
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -3601,7 +3601,7 @@ Position PagedBuffer::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() 
     return Position(where, 0);
 }
 
-// @f4 0x140644730
+// @f4 0x140644730  Havok/physics/physics/collide/query/hknpCollisionQuery.inl:52
 namespace ns_hknpQueryFilterData_setFromBody {
 struct hknpBody;
 struct hknpQueryFilterData;
@@ -3634,7 +3634,7 @@ void hknpQueryFilterData::setFromBody(const hknpBody& body)
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody
 
-// @f4 0x1429d9d80
+// @f4 0x1429d9d80  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener();
@@ -3654,7 +3654,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener
 
-// @f4 0x1429d9db0
+// @f4 0x1429d9db0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -3662,7 +3662,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9dc0
+// @f4 0x1429d9dc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3672,7 +3672,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener
 
-// @f4 0x1429d9dd0
+// @f4 0x1429d9dd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3682,7 +3682,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTra
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener
 
-// @f4 0x1429d9de0
+// @f4 0x1429d9de0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3692,7 +3692,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener
 
-// @f4 0x1429d9df0
+// @f4 0x1429d9df0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3702,7 +3702,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener
 
-// @f4 0x1429d9e00
+// @f4 0x1429d9e00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3712,7 +3712,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener
 
-// @f4 0x1429d9e10
+// @f4 0x1429d9e10  shared/havok/TESTrapListener.cpp:264
 extern unsigned char ActiveTriggers_ActiveTriggersA[];
 extern unsigned char ActiveTriggers_ActiveTriggersA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3727,7 +3727,7 @@ void init_ActiveTriggers_ActiveTriggersA()
     atexit_atonexit(atexit_ActiveTriggers_ActiveTriggersA);
 }
 
-// @f4 0x1429d9e40
+// @f4 0x1429d9e40  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESTrapListener {
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener;
 void* atexit_atonexit(void*);
@@ -3737,7 +3737,7 @@ void* init_BSAttachTechniques_AttachTechniqueM_TESTrapListener(void) {
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_TESTrapListener
 
-// @f4 0x1429d9e50
+// @f4 0x1429d9e50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESTrapListener {
 extern float DEG_1_TESTrapListener;
 extern float real_41700000;
@@ -3749,7 +3749,7 @@ void init_DEG_15_TESTrapListener()
 }
 }   // namespace ns_init_DEG_15_TESTrapListener
 
-// @f4 0x1429d9e70
+// @f4 0x1429d9e70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESTrapListener {
 extern float DEG_TO_RAD_TESTrapListener;
 extern float DEG_1_TESTrapListener;
@@ -3760,7 +3760,7 @@ void init_DEG_1_TESTrapListener()
 }
 }   // namespace ns_init_DEG_1_TESTrapListener
 
-// @f4 0x1429d9e90
+// @f4 0x1429d9e90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESTrapListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3769,7 +3769,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTrapListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTrapListener, 0);
 }
 
-// @f4 0x1429d9ea0
+// @f4 0x1429d9ea0  shared/havok/TESTrapListener.cpp:267
 namespace ns_init_ActiveTriggers_TriggerDataLock {
 extern int ActiveTriggers_TriggerDataLock_uiLockCount;
 
@@ -3779,7 +3779,7 @@ void init_ActiveTriggers_TriggerDataLock()
 }
 }   // namespace ns_init_ActiveTriggers_TriggerDataLock
 
-// @f4 0x1429d9eb0
+// @f4 0x1429d9eb0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrapListener {
 extern float fHk2BSScaleSC_TESTrapListener;
 extern float fBS2HkScaleSC_TESTrapListener;
@@ -3791,7 +3791,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESTrapListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrapListener
 
-// @f4 0x1429d9ed0
+// @f4 0x1429d9ed0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrapListener {
 extern float DEG_15_TESTrapListener;
 extern float fMaxAngleToConsiderForwardC_TESTrapListener;
@@ -3802,7 +3802,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrapListener()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrapListener
 
-// @f4 0x1429d9ef0
+// @f4 0x1429d9ef0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESTrapListener {
 extern float DEG_1_TESTrapListener;
 extern float fSmallAngleS_TESTrapListener;
@@ -3813,7 +3813,7 @@ void init_Movement_Constants_fSmallAngleS_TESTrapListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESTrapListener
 
-// @f4 0x1429d9f10
+// @f4 0x1429d9f10  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESTrapListener {
 extern float DEG_1_TESTrapListener;
 extern float fSmallAngleSpeedS_TESTrapListener;
@@ -3824,7 +3824,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESTrapListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESTrapListener
 
-// @f4 0x1429da010
+// @f4 0x1429da010  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrapListener {
 extern float fBS2HkScaleSC_TESTrapListener;
 extern float vBS2HkScaleSC_TESTrapListener;
@@ -3839,7 +3839,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESTrapListener()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrapListener
 
-// @f4 0x1429da040
+// @f4 0x1429da040  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrapListener {
 extern float fHk2BSScaleSC_TESTrapListener;
 extern float vHk2BSScaleSC_TESTrapListener;

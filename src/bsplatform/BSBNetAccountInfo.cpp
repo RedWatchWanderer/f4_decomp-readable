@@ -12,7 +12,7 @@
 #include <string.h>
 #include "havok_base.h"
 
-// @f4 0x14256bd40
+// @f4 0x14256bd40  bsplatform/BSBNetAccountInfo.cpp:33
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSBNetAccountInfo_ctor {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors and destructors
@@ -91,7 +91,7 @@ BSBNetAccountInfo::BSBNetAccountInfo()
 }   // namespace ns_BSPlatform_BSBNetAccountInfo_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256be00
+// @f4 0x14256be00  bsplatform/BSBNetAccountInfo.cpp:41
 namespace ns_BSPlatform_BSBNetAccountInfo_AcceptLegalDocument {
 // The array's allocator functor for the length of one call.
 template <class A> struct FunctorScope
@@ -141,7 +141,7 @@ void BSPlatform::BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId)
 }
 }   // namespace ns_BSPlatform_BSBNetAccountInfo_AcceptLegalDocument
 
-// @f4 0x14256be90
+// @f4 0x14256be90  bsplatform/BSBNetAccountInfo.cpp:64
 struct Object;
 
 struct Object
@@ -157,7 +157,7 @@ void BSPlatform_BSBNetAccountInfo_GetAcceptedLegalDocuments(Object* apArg1)
     BSTArray_int_BSTArrayHeapAllocator_CopyTo_int_BSTArrayHeapAllocator(&apArg1->m28);
 }
 
-// @f4 0x14256bea0
+// @f4 0x14256bea0  bsplatform/BSBNetAccountInfo.cpp:72
 namespace ns_BSPlatform_BSBNetAccountInfo_Clear {
 // src: PC_PDB_2019 0x14256bea0
 // void BSPlatform::BSBNetAccountInfo::Clear() (BSPlatform/BSBNetAccountInfo.cpp): empties the account details.
@@ -222,14 +222,14 @@ void BSBNetAccountInfo::Clear()
 }   // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBNetAccountInfo_Clear
 
-// @f4 0x14256bf00
+// @f4 0x14256bf00  bsplatform/BSBNetAccountInfo.cpp:87
 // Answers whether the 16-bit count at offset 0x8 is non-zero and the flag at offset 0x21 is set.
 bool BSPlatform_BSBNetAccountInfo_ValidForQuickCreate(const char* object)
 {
     return *reinterpret_cast<const unsigned short*>(object + 0x8) != 0 && object[0x21] != 0;
 }
 
-// @f4 0x14256c130
+// @f4 0x14256c130  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_InitialReserve {
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase& self, const BSTArrayBase::IAllocatorFunctor& functor, unsigned int aiReserveSize, unsigned int aiItemSize);
 
@@ -261,7 +261,7 @@ bool BSTArrayIntHeapAllocatorReserve::InitialReserve(unsigned int aiReserveSize)
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x14256c180
+// @f4 0x14256c180  bscore/BSTArray.inl:451
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetAllocSize {
 // bool BSTArray<int,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
 // src: PC_PDB_2019 0x14256c180
@@ -290,7 +290,7 @@ bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14256c1d0
+// @f4 0x14256c1d0  bscore/BSTArray.inl:276
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -309,7 +309,7 @@ void* BSTArray_int_BSTArrayHeapAllocator_begin(Source* self, void* out)
     return out;
 }
 
-// @f4 0x14256c1f0
+// @f4 0x14256c1f0  bscore/BSTArray.inl:297
 struct SourceStruct {
     uint64_t unk00;
     uint64_t unk08;
@@ -332,7 +332,7 @@ extern "C" uint64_t* BSTArray_int_BSTArrayHeapAllocator_end(SourceStruct* self, 
     return dest;
 }
 
-// @f4 0x142b40be0
+// @f4 0x142b40be0  bscore/bscoremath.h:46
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_10_BSBNetAccountInfo;
 
@@ -342,7 +342,7 @@ void init_DEG_10_BSBNetAccountInfo()
     DEG_10_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 10.0f;
 }
 
-// @f4 0x142b40c00
+// @f4 0x142b40c00  bscore/bscoremath.h:53
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_120_BSBNetAccountInfo;
 
@@ -352,7 +352,7 @@ void init_DEG_120_BSBNetAccountInfo()
     DEG_120_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 120.0f;
 }
 
-// @f4 0x142b40c20
+// @f4 0x142b40c20  bscore/bscoremath.h:54
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_135_BSBNetAccountInfo;
 
@@ -362,7 +362,7 @@ void init_DEG_135_BSBNetAccountInfo()
     DEG_135_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 135.0f;
 }
 
-// @f4 0x142b40c40
+// @f4 0x142b40c40  bscore/bscoremath.h:55
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_150_BSBNetAccountInfo;
 
@@ -372,7 +372,7 @@ void init_DEG_150_BSBNetAccountInfo()
     DEG_150_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 150.0f;
 }
 
-// @f4 0x142b40c60
+// @f4 0x142b40c60  bscore/bscoremath.h:47
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_15_BSBNetAccountInfo;
 
@@ -382,7 +382,7 @@ void init_DEG_15_BSBNetAccountInfo()
     DEG_15_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 15.0f;
 }
 
-// @f4 0x142b40c80
+// @f4 0x142b40c80  bscore/bscoremath.h:56
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_180_BSBNetAccountInfo;
 
@@ -392,7 +392,7 @@ void init_DEG_180_BSBNetAccountInfo()
     DEG_180_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 180.0f;
 }
 
-// @f4 0x142b40ca0
+// @f4 0x142b40ca0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSBNetAccountInfo;
 extern float DEG_1_BSBNetAccountInfo;
 
@@ -401,7 +401,7 @@ void init_DEG_1_BSBNetAccountInfo()
     DEG_1_BSBNetAccountInfo = DEG_TO_RAD_BSBNetAccountInfo;
 }
 
-// @f4 0x142b40cc0
+// @f4 0x142b40cc0  bscore/bscoremath.h:57
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_270_BSBNetAccountInfo;
 
@@ -411,7 +411,7 @@ void init_DEG_270_BSBNetAccountInfo()
     DEG_270_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 270.0f;
 }
 
-// @f4 0x142b40ce0
+// @f4 0x142b40ce0  bscore/bscoremath.h:48
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_30_BSBNetAccountInfo;
 
@@ -421,7 +421,7 @@ void init_DEG_30_BSBNetAccountInfo()
     DEG_30_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 30.0f;
 }
 
-// @f4 0x142b40d00
+// @f4 0x142b40d00  bscore/bscoremath.h:58
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_360_BSBNetAccountInfo;
 
@@ -431,7 +431,7 @@ void init_DEG_360_BSBNetAccountInfo()
     DEG_360_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 360.0f;
 }
 
-// @f4 0x142b40d20
+// @f4 0x142b40d20  bscore/bscoremath.h:49
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_45_BSBNetAccountInfo;
 
@@ -441,7 +441,7 @@ void init_DEG_45_BSBNetAccountInfo()
     DEG_45_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 45.0f;
 }
 
-// @f4 0x142b40d40
+// @f4 0x142b40d40  bscore/bscoremath.h:45
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_5_BSBNetAccountInfo;
 
@@ -451,7 +451,7 @@ void init_DEG_5_BSBNetAccountInfo()
     DEG_5_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 5.0f;
 }
 
-// @f4 0x142b40d60
+// @f4 0x142b40d60  bscore/bscoremath.h:50
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_60_BSBNetAccountInfo;
 
@@ -461,7 +461,7 @@ void init_DEG_60_BSBNetAccountInfo()
     DEG_60_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 60.0f;
 }
 
-// @f4 0x142b40d80
+// @f4 0x142b40d80  bscore/bscoremath.h:51
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_75_BSBNetAccountInfo;
 
@@ -471,7 +471,7 @@ void init_DEG_75_BSBNetAccountInfo()
     DEG_75_BSBNetAccountInfo = DEG_1_BSBNetAccountInfo * 75.0f;
 }
 
-// @f4 0x142b40da0
+// @f4 0x142b40da0  bscore/bscoremath.h:52
 extern float DEG_1_BSBNetAccountInfo;
 extern float DEG_90_BSBNetAccountInfo;
 

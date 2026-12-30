@@ -9,7 +9,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x1401bc720
+// @f4 0x1401bc720  shared/misc/BGSPrimitive.cpp:411
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

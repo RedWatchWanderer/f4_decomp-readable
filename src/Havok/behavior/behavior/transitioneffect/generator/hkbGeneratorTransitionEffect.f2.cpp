@@ -7,7 +7,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "fields/hkbGeneratorTransitionEffect.h"
 
-// @f4 0x1418d32a0
+// @f4 0x1418d32a0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:121
 namespace ns_hkbGeneratorTransitionEffect_activate {
 class hkbBehaviorGraph;
 class hkbCharacterSetup;
@@ -169,7 +169,7 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_activate
 
-// @f4 0x1418d33d0
+// @f4 0x1418d33d0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:270
 namespace ns_hkbGeneratorTransitionEffect_update {
 class hkbContext;
 class hkbNodeInfo;
@@ -266,7 +266,7 @@ void hkbGeneratorTransitionEffect::update(const hkbContext& context, float times
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_update
 
-// @f4 0x1418d38f0
+// @f4 0x1418d38f0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:151
 namespace ns_hkbGeneratorTransitionEffect_updateSync {
 class hkbBehaviorGraph;
 class hkbContext;
@@ -414,7 +414,7 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext &context) {
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_updateSync
 
-// @f4 0x1418d3b50
+// @f4 0x1418d3b50  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:407
 uint8_t hkbGeneratorTransitionEffect_isDone(int64_t self)
 {
   if (((0.0 < ((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition) &&
@@ -425,7 +425,7 @@ uint8_t hkbGeneratorTransitionEffect_isDone(int64_t self)
   return 0;
 }
 
-// @f4 0x1418d3bb0
+// @f4 0x1418d3bb0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:472
 namespace ns_hkbGeneratorTransitionEffect_SetTimeInTransition {
 class hkbGeneratorTransitionEffect;
 
@@ -495,7 +495,7 @@ void hkbGeneratorTransitionEffect::SetTimeInTransition(float afTimeInTransition)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_SetTimeInTransition
 
-// @f4 0x1418d4100
+// @f4 0x1418d4100  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:17
 namespace ns_hkbGeneratorTransitionEffect_computeStage {
 class hkbGenerator;
 class hkbGeneratorTransitionEffect;

@@ -40,7 +40,7 @@
 #include "types/ShadowSceneNode.h"
 #include "types/HUDSubtitleDisplayEvent.h"
 
-// @f4 0x140d36e50
+// @f4 0x140d36e50  game/misc/Main.cpp:10141
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Main_Shutdown {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -677,7 +677,7 @@ void Main::Shutdown() {
 }   // namespace ns_Main_Shutdown
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d37830
+// @f4 0x140d37830  game/misc/Main.cpp:3319
 namespace ns_Main_Main_AudioInit {
 class BSFixedString
 {
@@ -793,7 +793,7 @@ void Main::Main_AudioInit()
 }
 }   // namespace ns_Main_Main_AudioInit
 
-// @f4 0x140d37db0
+// @f4 0x140d37db0  game/misc/Main.cpp:3540
 namespace ns_Main_InitSceneGraph {
 // Builds the world scene graph at start-up: the world root, the shadow scene
 // node, the sky and weather nodes, and the LOD root nodes.
@@ -1030,7 +1030,7 @@ void Main_InitSceneGraph(void* owner, void* arg)
 }
 }   // namespace ns_Main_InitSceneGraph
 
-// @f4 0x140d39a60
+// @f4 0x140d39a60  game/misc/Main.cpp:4653
 namespace ns_Main_OnIdle_MultiBoundCulling {
 
 class NiCamera {
@@ -1108,7 +1108,7 @@ void Main::OnIdle_MultiBoundCulling() {
 }
 }   // namespace ns_Main_OnIdle_MultiBoundCulling
 
-// @f4 0x140d3a5a0
+// @f4 0x140d3a5a0  game/misc/Main.cpp:6128
 namespace ns_Main_OnIdle_UpdateVegetationCollisions {
 class TESBoundObject;
 class TESObjectREFR;
@@ -1362,7 +1362,7 @@ void Main::OnIdle_UpdateVegetationCollisions() {
 }
 }   // namespace ns_Main_OnIdle_UpdateVegetationCollisions
 
-// @f4 0x140d3b600
+// @f4 0x140d3b600  game/misc/Main.cpp:8404
 namespace ns_Main_ChangeSignedInPlayer {
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t size, const char* src);
@@ -1421,7 +1421,7 @@ void Main::ChangeSignedInPlayer()
 }
 }   // namespace ns_Main_ChangeSignedInPlayer
 
-// @f4 0x140d3b800
+// @f4 0x140d3b800  game/misc/Main.cpp:8451
 #pragma push_macro("SLOTS8")
 namespace ns_Main_PerformGameReset {
 #define SLOTS8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7();
@@ -2105,7 +2105,7 @@ void Main::PerformGameReset()
 }   // namespace ns_Main_PerformGameReset
 #pragma pop_macro("SLOTS8")
 
-// @f4 0x140d3c380
+// @f4 0x140d3c380  game/misc/Main.cpp:8745
 namespace ns_Main_InitSky {
 class NiDirectionalLight {
 public:
@@ -2206,7 +2206,7 @@ void Main::InitSky() {
 }
 }   // namespace ns_Main_InitSky
 
-// @f4 0x140d3cbe0
+// @f4 0x140d3cbe0  game/misc/Main.cpp:6439
 namespace ns_Main_DrawWorld_And_UI {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2382,7 +2382,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
 }
 }   // namespace ns_Main_DrawWorld_And_UI
 
-// @f4 0x140d3e620
+// @f4 0x140d3e620  game/misc/Main.cpp:7132
 namespace ns_Main_CreatePlayerCharacter {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2973,7 +2973,7 @@ void Main_CreatePlayerCharacter()
 }
 }   // namespace ns_Main_CreatePlayerCharacter
 
-// @f4 0x140d3f290
+// @f4 0x140d3f290  game/misc/Main.cpp:7784
 namespace ns_Main_RegisterResourceArchives {
 
 class BSFixedString
@@ -3208,7 +3208,7 @@ namespace
 }
 }   // namespace ns_Main_RegisterResourceArchives
 
-// @f4 0x140d41330
+// @f4 0x140d41330  game/misc/Main.cpp:5100
 namespace ns_ApplyPlayerFlyMountSpeedScaling {
 namespace {
 
@@ -3331,7 +3331,7 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
 }
 }   // namespace ns_ApplyPlayerFlyMountSpeedScaling
 
-// @f4 0x140d41c00
+// @f4 0x140d41c00  game/misc/Main.cpp:6236
 namespace ns_Main_lambda_ac06c835_operator_call {
 template <unsigned Bits, unsigned Age>
 class BSUntypedPointerHandle {
@@ -3535,7 +3535,7 @@ BSContainer::ForEachResult Main_lambda_ac06c835_operator_call_lambda::Main_lambd
 }
 }   // namespace ns_Main_lambda_ac06c835_operator_call
 
-// @f4 0x140d43200
+// @f4 0x140d43200  bscore/BSTArray.h:614
 struct Cell {
     uint8_t pad0[0x44];
     uint8_t state;
@@ -3616,7 +3616,7 @@ void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool remov
     }
 }
 
-// @f4 0x140d43940
+// @f4 0x140d43940  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_FindStartingWorld {
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::FindStartingWorld>
 // src: PC_PDB_2019 0x140d43940
@@ -3684,7 +3684,7 @@ template <class F> void TESDataHandler::ForEachFormOfType(int aeType, F& arFunc)
 template void TESDataHandler::ForEachFormOfType<FindStartingWorld>(int, FindStartingWorld&);
 }   // namespace ns_TESDataHandler_ForEachFormOfType_FindStartingWorld
 
-// @f4 0x140d43a50
+// @f4 0x140d43a50  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_PlayerRegionState {
 // src: PC_PDB_2019 0x140d43a50
 
@@ -3770,7 +3770,7 @@ template void BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>:
     NiPointer<PlayerCharacter>);
 }   // namespace ns_BSTSingletonSDM_InitSDM_PlayerRegionState
 
-// @f4 0x140d478b0
+// @f4 0x140d478b0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_dtor {
 void BSFixedStringCS_dtor(void* a_string);
 
@@ -3836,7 +3836,7 @@ BSTValueEventSource<HUDSubtitleDisplayEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_dtor
 
-// @f4 0x140d4b470
+// @f4 0x140d4b470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_1024 {
 class BSFixedString
 {
@@ -3897,7 +3897,7 @@ void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(b
 }
 }   // namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_1024
 
-// @f4 0x140d4bdf0
+// @f4 0x140d4bdf0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4029,7 +4029,7 @@ void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValue
 
-// @f4 0x140d515e0
+// @f4 0x140d515e0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4189,7 +4189,7 @@ BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ProcessEvent
 
-// @f4 0x140d51870
+// @f4 0x140d51870  game/misc/Main.cpp:1878
 namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_PositionPlayerEvent {
 
 enum BSEventNotifyControl { kContinue };
@@ -4260,667 +4260,667 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(
 }
 }   // namespace ns_PathManagerPositionPlayerAdapter_ProcessEvent_PositionPlayerEvent
 
-// @f4 0x142a9f730
+// @f4 0x142a9f730  game/misc/Main.cpp:1680
 namespace ns_init_bAllowMergeInstancing {
 // src: PC_PDB_2019 0x142a9f730: bAllowMergeInstancing. One definition, two functions: its dynamic initializer 0x142a9f730 and its atexit
 // destructor 0x142bd9a60.
 SettingT<INISettingCollection> bAllowMergeInstancing("bAllowMergeInstancing:Display", true);
 }   // namespace ns_init_bAllowMergeInstancing
 
-// @f4 0x142a9f790
+// @f4 0x142a9f790  game/misc/Main.cpp:527
 // src: PC_PDB_2019 0x142a9f790: bAllowTextureFallback. One definition, two functions: its dynamic initializer 0x142a9f790 and its atexit
 // destructor 0x142bd9aa0.
 SettingT<INISettingCollection> bAllowTextureFallback("bAllowTextureFallback:General", true);
 
-// @f4 0x142a9f7f0
+// @f4 0x142a9f7f0  game/misc/Main.cpp:3038
 namespace ns_init_bAllowYesToAll {
 // src: PC_PDB_2019 0x142a9f7f0: bAllowYesToAll. One definition, two functions: its dynamic initializer 0x142a9f7f0 and its atexit
 // destructor 0x142bd9ae0.
 SettingT<INISettingCollection> bAllowYesToAll("bAllowYesToAll:MESSAGES", true);
 }   // namespace ns_init_bAllowYesToAll
 
-// @f4 0x142a9f850
+// @f4 0x142a9f850  game/misc/Main.cpp:1431
 // src: PC_PDB_2019 0x142a9f850: bAlwaysActive. One definition, two functions: its dynamic initializer 0x142a9f850 and its atexit
 // destructor 0x142bd9b20.
 SettingT<INISettingCollection> bAlwaysActive("bAlwaysActive:General", false);
 
-// @f4 0x142a9f8b0
+// @f4 0x142a9f8b0  game/misc/Main.cpp:442
 namespace ns_init_bAutoloadDLC {
 // src: PC_PDB_2019 0x142a9f8b0: bAutoloadDLC. One definition, two functions: its dynamic initializer 0x142a9f8b0 and its atexit
 // destructor 0x142bd9b60.
 SettingT<INISettingCollection> bAutoloadDLC("bAutoloadDLC:General", true);
 }   // namespace ns_init_bAutoloadDLC
 
-// @f4 0x142a9f910
+// @f4 0x142a9f910  game/misc/Main.cpp:2894
 // src: PC_PDB_2019 0x142a9f910: bBlockMessageBoxes. One definition, two functions: its dynamic initializer 0x142a9f910 and its atexit
 // destructor 0x142bd9ba0.
 SettingT<INISettingCollection> bBlockMessageBoxes("bBlockMessageBoxes:MESSAGES", true);
 
-// @f4 0x142a9f970
+// @f4 0x142a9f970  game/misc/Main.cpp:1706
 namespace ns_init_bBuildPrimitives {
 // src: PC_PDB_2019 0x142a9f970: bBuildPrimitives. One definition, two functions: its dynamic initializer 0x142a9f970 and its atexit
 // destructor 0x142bd9be0.
 SettingT<INISettingCollection> bBuildPrimitives("bBuildPrimitives:Display", false);
 }   // namespace ns_init_bBuildPrimitives
 
-// @f4 0x142a9f9d0
+// @f4 0x142a9f9d0  game/misc/Main.cpp:1433
 // src: PC_PDB_2019 0x142a9f9d0: bCRTMemoryChecks. One definition, two functions: its dynamic initializer 0x142a9f9d0 and its atexit
 // destructor 0x142bd9c20.
 SettingT<INISettingCollection> bCRTMemoryChecks("bCRTMemoryChecks:General", false);
 
-// @f4 0x142a9fa30
+// @f4 0x142a9fa30  game/misc/Main.cpp:1557
 namespace ns_init_bCameraPathRecord {
 // src: PC_PDB_2019 0x142a9fa30: bCameraPathRecord. One definition, two functions: its dynamic initializer 0x142a9fa30 and its atexit
 // destructor 0x142bd9c60.
 SettingT<INISettingCollection> bCameraPathRecord("bRecord:CameraPath", false);
 }   // namespace ns_init_bCameraPathRecord
 
-// @f4 0x142a9fa90
+// @f4 0x142a9fa90  game/misc/Main.cpp:1556
 // src: PC_PDB_2019 0x142a9fa90: bCameraPathStart. One definition, two functions: its dynamic initializer 0x142a9fa90 and its atexit
 // destructor 0x142bd9ca0.
 SettingT<INISettingCollection> bCameraPathStart("bStart:CameraPath", false);
 
-// @f4 0x142a9faf0
+// @f4 0x142a9faf0  game/misc/Main.cpp:1501
 namespace ns_init_bChangeTimeMultSlowly {
 // src: PC_PDB_2019 0x142a9faf0: bChangeTimeMultSlowly. One definition, two functions: its dynamic initializer 0x142a9faf0 and its atexit
 // destructor 0x142bd9ce0.
 SettingT<INISettingCollection> bChangeTimeMultSlowly("bChangeTimeMultSlowly:General", true);
 }   // namespace ns_init_bChangeTimeMultSlowly
 
-// @f4 0x142a9fb50
+// @f4 0x142a9fb50  game/misc/Main.cpp:1631
 // src: PC_PDB_2019 0x142a9fb50: bCheckRuntimeCollisions. One definition, two functions: its dynamic initializer 0x142a9fb50 and its atexit
 // destructor 0x142bd9d20.
 SettingT<INISettingCollection> bCheckRuntimeCollisions("bCheckRuntimeCollisions:Archive", false);
 
-// @f4 0x142a9fbb0
+// @f4 0x142a9fbb0  game/misc/Main.cpp:2896
 namespace ns_init_bDisableAssertQueuing {
 // src: PC_PDB_2019 0x142a9fbb0: bDisableAssertQueuing. One definition, two functions: its dynamic initializer 0x142a9fbb0 and its atexit
 // destructor 0x142bd9d60.
 SettingT<INISettingCollection> bDisableAssertQueuing("bDisableAssertQueuing:MESSAGES", true);
 }   // namespace ns_init_bDisableAssertQueuing
 
-// @f4 0x142a9fc10
+// @f4 0x142a9fc10  game/misc/Main.cpp:1552
 // src: PC_PDB_2019 0x142a9fc10: bDisplayBoundingVolumes. One definition, two functions: its dynamic initializer 0x142a9fc10 and its atexit
 // destructor 0x142bd9da0.
 SettingT<INISettingCollection> bDisplayBoundingVolumes("bDisplayBoundingVolumes:General", false);
 
-// @f4 0x142a9fc70
+// @f4 0x142a9fc70  game/misc/Main.cpp:1570
 namespace ns_init_bDisplayLODLandINI {
 // src: PC_PDB_2019 0x142a9fc70: bDisplayLODLandINI. One definition, two functions: its dynamic initializer 0x142a9fc70 and its atexit
 // destructor 0x142bd9de0.
 SettingT<INISettingCollection> bDisplayLODLandINI("bDisplayLODLand:LOD", true);
 }   // namespace ns_init_bDisplayLODLandINI
 
-// @f4 0x142a9fcd0
+// @f4 0x142a9fcd0  game/misc/Main.cpp:1654
 // src: PC_PDB_2019 0x142a9fcd0: bDynamicObjectQueryManager. One definition, two functions: its dynamic initializer 0x142a9fcd0 and its atexit
 // destructor 0x142bd9e20.
 SettingT<INISettingCollection> bDynamicObjectQueryManager("bDynamicObjectQueryManager:Display", true);
 
-// @f4 0x142a9fd30
+// @f4 0x142a9fd30  game/misc/Main.cpp:1523
 namespace ns_init_bEnableAsyncLoads {
 // src: PC_PDB_2019 0x142a9fd30: bEnableAsyncLoads. One definition, two functions: its dynamic initializer 0x142a9fd30 and its atexit
 // destructor 0x142bd9e60.
 SettingT<INISettingCollection> bEnableAsyncLoads("bEnableAsyncLoads:Audio", true);
 }   // namespace ns_init_bEnableAsyncLoads
 
-// @f4 0x142a9fd90
+// @f4 0x142a9fd90  game/misc/Main.cpp:1522
 // src: PC_PDB_2019 0x142a9fd90: bEnableAudio. One definition, two functions: its dynamic initializer 0x142a9fd90 and its atexit
 // destructor 0x142bd9ea0.
 SettingT<INISettingCollection> bEnableAudio("bEnableAudio:Audio", true);
 
-// @f4 0x142a9fdf0
+// @f4 0x142a9fdf0  game/misc/Main.cpp:1553
 namespace ns_init_bEnableBoundingVolumeOcclusion {
 // src: PC_PDB_2019 0x142a9fdf0: bEnableBoundingVolumeOcclusion. One definition, two functions: its dynamic initializer 0x142a9fdf0 and its atexit
 // destructor 0x142bd9ee0.
 SettingT<INISettingCollection> bEnableBoundingVolumeOcclusion("bEnableBoundingVolumeOcclusion:General", true);
 }   // namespace ns_init_bEnableBoundingVolumeOcclusion
 
-// @f4 0x142a9fe50
+// @f4 0x142a9fe50  game/misc/Main.cpp:1434
 // src: PC_PDB_2019 0x142a9fe50: bEnableFileCaching. One definition, two functions: its dynamic initializer 0x142a9fe50 and its atexit
 // destructor 0x142bd9f20.
 SettingT<INISettingCollection> bEnableFileCaching("bEnableFileCaching:General", false);
 
-// @f4 0x142a9feb0
+// @f4 0x142a9feb0  game/misc/Main.cpp:1486
 namespace ns_init_bEnableFileStreamer {
 // src: PC_PDB_2019 0x142a9feb0: bEnableFileStreamer. One definition, two functions: its dynamic initializer 0x142a9feb0 and its atexit
 // destructor 0x142bd9f60.
 SettingT<INISettingCollection> bEnableFileStreamer("bEnableFileStreamer:General", true);
 }   // namespace ns_init_bEnableFileStreamer
 
-// @f4 0x142a9ff10
+// @f4 0x142a9ff10  game/misc/Main.cpp:1711
 // src: PC_PDB_2019 0x142a9ff10: bEnableLayerDebugging. One definition, two functions: its dynamic initializer 0x142a9ff10 and its atexit
 // destructor 0x142bd9fa0.
 SettingT<INISettingCollection> bEnableLayerDebugging("bEnableLayerDebugging:Controls", true);
 
-// @f4 0x142a9ff70
+// @f4 0x142a9ff70  game/misc/Main.cpp:1640
 namespace ns_init_bInvalidateOlderFiles {
 // src: PC_PDB_2019 0x142a9ff70: bInvalidateOlderFiles. One definition, two functions: its dynamic initializer 0x142a9ff70 and its atexit
 // destructor 0x142bd9fe0.
 SettingT<INISettingCollection> bInvalidateOlderFiles("bInvalidateOlderFiles:Archive", false);
 }   // namespace ns_init_bInvalidateOlderFiles
 
-// @f4 0x142a9ffd0
+// @f4 0x142a9ffd0  game/misc/Main.cpp:480
 // src: PC_PDB_2019 0x142a9ffd0: bLaunchVisibilityQueriesInPlayerUpdate. One definition, two functions: its dynamic initializer 0x142a9ffd0 and its atexit
 // destructor 0x142bda020.
 SettingT<INISettingCollection> bLaunchVisibilityQueriesInPlayerUpdate("bLaunchVisibilityQueriesInPlayerUpdate:General", true);
 
-// @f4 0x142aa0030
+// @f4 0x142aa0030  game/misc/Main.cpp:1702
 namespace ns_init_bLoadMarkers {
 // src: PC_PDB_2019 0x142aa0030: bLoadMarkers. One definition, two functions: its dynamic initializer 0x142aa0030 and its atexit
 // destructor 0x142bda060.
 SettingT<INISettingCollection> bLoadMarkers("bLoadMarkers:Display", true);
 }   // namespace ns_init_bLoadMarkers
 
-// @f4 0x142aa0090
+// @f4 0x142aa0090  game/misc/Main.cpp:1681
 // src: PC_PDB_2019 0x142aa0090: bMergeInstancingOnAllCombinedMeshes. One definition, two functions: its dynamic initializer 0x142aa0090 and its atexit
 // destructor 0x142bda0a0.
 SettingT<INISettingCollection> bMergeInstancingOnAllCombinedMeshes("bMergeInstancingOnAllCombinedMeshes:Display", false);
 
-// @f4 0x142aa00f0
+// @f4 0x142aa00f0  game/misc/Main.cpp:1655
 namespace ns_init_bMultiThreadedAccumulation {
 // src: PC_PDB_2019 0x142aa00f0: bMultiThreadedAccumulation. One definition, two functions: its dynamic initializer 0x142aa00f0 and its atexit
 // destructor 0x142bda0e0.
 SettingT<INISettingCollection> bMultiThreadedAccumulation("bMultiThreadedAccumulation:Display", true);
 }   // namespace ns_init_bMultiThreadedAccumulation
 
-// @f4 0x142aa0150
+// @f4 0x142aa0150  game/misc/Main.cpp:1649
 // src: PC_PDB_2019 0x142aa0150: bMultiThreadedRendering. One definition, two functions: its dynamic initializer 0x142aa0150 and its atexit
 // destructor 0x142bda120.
 SettingT<INISettingCollection> bMultiThreadedRendering("bMultiThreadedRendering:Display", false);
 
-// @f4 0x142aa01b0
+// @f4 0x142aa01b0  game/misc/Main.cpp:1650
 namespace ns_init_bMultiThreadedRenderingDFL {
 // src: PC_PDB_2019 0x142aa01b0: bMultiThreadedRenderingDFL. One definition, two functions: its dynamic initializer 0x142aa01b0 and its atexit
 // destructor 0x142bda160.
 SettingT<INISettingCollection> bMultiThreadedRenderingDFL("bMultiThreadedRenderingDFL:Display", false);
 }   // namespace ns_init_bMultiThreadedRenderingDFL
 
-// @f4 0x142aa0210
+// @f4 0x142aa0210  game/misc/Main.cpp:1651
 // src: PC_PDB_2019 0x142aa0210: bMultiThreadedRenderingFWD. One definition, two functions: its dynamic initializer 0x142aa0210 and its atexit
 // destructor 0x142bda1a0.
 SettingT<INISettingCollection> bMultiThreadedRenderingFWD("bMultiThreadedRenderingFWD:Display", false);
 
-// @f4 0x142aa0270
+// @f4 0x142aa0270  game/misc/Main.cpp:1653
 namespace ns_init_bMultiThreadedRenderingPPLD {
 // src: PC_PDB_2019 0x142aa0270: bMultiThreadedRenderingPPLD. One definition, two functions: its dynamic initializer 0x142aa0270 and its atexit
 // destructor 0x142bda1e0.
 SettingT<INISettingCollection> bMultiThreadedRenderingPPLD("bMultiThreadedRenderingPPLD:Display", false);
 }   // namespace ns_init_bMultiThreadedRenderingPPLD
 
-// @f4 0x142aa02d0
+// @f4 0x142aa02d0  game/misc/Main.cpp:1652
 // src: PC_PDB_2019 0x142aa02d0: bMultiThreadedRenderingPPM. One definition, two functions: its dynamic initializer 0x142aa02d0 and its atexit
 // destructor 0x142bda220.
 SettingT<INISettingCollection> bMultiThreadedRenderingPPM("bMultiThreadedRenderingPPM:Display", false);
 
-// @f4 0x142aa0330
+// @f4 0x142aa0330  game/misc/Main.cpp:1656
 namespace ns_init_bMultiThreadedRenderingUNP {
 // src: PC_PDB_2019 0x142aa0330: bMultiThreadedRenderingUNP. One definition, two functions: its dynamic initializer 0x142aa0330 and its atexit
 // destructor 0x142bda260.
 SettingT<INISettingCollection> bMultiThreadedRenderingUNP("bMultiThreadedRenderingUNP:Display", true);
 }   // namespace ns_init_bMultiThreadedRenderingUNP
 
-// @f4 0x142aa0390
+// @f4 0x142aa0390  game/misc/Main.cpp:482
 // src: PC_PDB_2019 0x142aa0390: bPauseMenuDrawOptimization. One definition, two functions: its dynamic initializer 0x142aa0390 and its atexit
 // destructor 0x142bda2a0.
 SettingT<INISettingCollection> bPauseMenuDrawOptimization("bPauseMenuDrawOptimization:Display", true);
 
-// @f4 0x142aa0450
+// @f4 0x142aa0450  game/misc/Main.cpp:490
 namespace ns_init_bPipboyCompanionEnabled {
 // src: PC_PDB_2019 0x142aa0450: bPipboyCompanionEnabled. One definition, two functions: its dynamic initializer 0x142aa0450 and its atexit
 // destructor 0x142bda320.
 SettingT<INIPrefSettingCollection> bPipboyCompanionEnabled("bPipboyCompanionEnabled:General", false);
 }   // namespace ns_init_bPipboyCompanionEnabled
 
-// @f4 0x142aa04b0
+// @f4 0x142aa04b0  game/misc/Main.cpp:1565
 // src: PC_PDB_2019 0x142aa04b0: bPreCullActors. One definition, two functions: its dynamic initializer 0x142aa04b0 and its atexit
 // destructor 0x142bda360.
 SettingT<INISettingCollection> bPreCullActors("bPreCullActors:General", true);
 
-// @f4 0x142aa0510
+// @f4 0x142aa0510  game/misc/Main.cpp:1673
 namespace ns_init_bPreloadPlayerFlyMountPathCells {
 // src: PC_PDB_2019 0x142aa0510: bPreloadPlayerFlyMountPathCells. One definition, two functions: its dynamic initializer 0x142aa0510 and its atexit
 // destructor 0x142bda3a0.
 SettingT<INISettingCollection> bPreloadPlayerFlyMountPathCells("bPreloadPlayerFlyMountPathCells:General", true);
 }   // namespace ns_init_bPreloadPlayerFlyMountPathCells
 
-// @f4 0x142aa0570
+// @f4 0x142aa0570  game/misc/Main.cpp:1499
 // src: PC_PDB_2019 0x142aa0570: bRunVTuneTest. One definition, two functions: its dynamic initializer 0x142aa0570 and its atexit
 // destructor 0x142bda3e0.
 SettingT<INISettingCollection> bRunVTuneTest("bRunVTuneTest:General", false);
 
-// @f4 0x142aa05d0
+// @f4 0x142aa05d0  game/misc/Main.cpp:1701
 namespace ns_init_bShowMarkersGame {
 // src: PC_PDB_2019 0x142aa05d0: bShowMarkersGame. One definition, two functions: its dynamic initializer 0x142aa05d0 and its atexit
 // destructor 0x142bda420.
 SettingT<INISettingCollection> bShowMarkersGame("bShowMarkers:Display", false);
 }   // namespace ns_init_bShowMarkersGame
 
-// @f4 0x142aa0630
+// @f4 0x142aa0630  game/misc/Main.cpp:457
 // src: PC_PDB_2019 0x142aa0630: bSkipStreamInstall. One definition, two functions: its dynamic initializer 0x142aa0630 and its atexit
 // destructor 0x142bda460.
 SettingT<INISettingCollection> bSkipStreamInstall("bSkipStreamInstall:StreamInstall", true);
 
-// @f4 0x142aa0690
+// @f4 0x142aa0690  game/misc/Main.cpp:1430
 namespace ns_init_bUseArchives {
 // src: PC_PDB_2019 0x142aa0690: bUseArchives. One definition, two functions: its dynamic initializer 0x142aa0690 and its atexit
 // destructor 0x142bda4a0.
 SettingT<INISettingCollection> bUseArchives("bUseArchives:Archive", true);
 }   // namespace ns_init_bUseArchives
 
-// @f4 0x142aa06f0
+// @f4 0x142aa06f0  game/misc/Main.cpp:1597
 // src: PC_PDB_2019 0x142aa06f0: bUseBackgroundFileLoader. One definition, two functions: its dynamic initializer 0x142aa06f0 and its atexit
 // destructor 0x142bda4e0.
 SettingT<INISettingCollection> bUseBackgroundFileLoader("bUseBackgroundFileLoader:BackgroundLoad", false);
 
-// @f4 0x142aa0750
+// @f4 0x142aa0750  game/misc/Main.cpp:1564
 namespace ns_init_bUseHardDriveCache {
 // src: PC_PDB_2019 0x142aa0750: bUseHardDriveCache. One definition, two functions: its dynamic initializer 0x142aa0750 and its atexit
 // destructor 0x142bda520.
 SettingT<INISettingCollection> bUseHardDriveCache("bUseHardDriveCache:General", false);
 }   // namespace ns_init_bUseHardDriveCache
 
-// @f4 0x142aa07b0
+// @f4 0x142aa07b0  game/misc/Main.cpp:1670
 // src: PC_PDB_2019 0x142aa07b0: bUsePlayerFlyMountCellNextCellQueue. One definition, two functions: its dynamic initializer 0x142aa07b0 and its atexit
 // destructor 0x142bda560.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellNextCellQueue("bUsePlayerFlyMountCellNextCellQueue:General", true);
 
-// @f4 0x142aa0810
+// @f4 0x142aa0810  game/misc/Main.cpp:1671
 namespace ns_init_bUsePlayerFlyMountCellUpdateCustomGridCenter {
 // src: PC_PDB_2019 0x142aa0810: bUsePlayerFlyMountCellUpdateCustomGridCenter. One definition, two functions: its dynamic initializer 0x142aa0810 and its atexit
 // destructor 0x142bda5a0.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateCustomGridCenter("bUsePlayerFlyMountCellUpdateCustomGridCenter:General", true);
 }   // namespace ns_init_bUsePlayerFlyMountCellUpdateCustomGridCenter
 
-// @f4 0x142aa0870
+// @f4 0x142aa0870  game/misc/Main.cpp:1669
 // src: PC_PDB_2019 0x142aa0870: bUsePlayerFlyMountCellUpdateLogic. One definition, two functions: its dynamic initializer 0x142aa0870 and its atexit
 // destructor 0x142bda5e0.
 SettingT<INISettingCollection> bUsePlayerFlyMountCellUpdateLogic("bUsePlayerFlyMountCellUpdateLogic:General", true);
 
-// @f4 0x142aa08d0
+// @f4 0x142aa08d0  game/misc/Main.cpp:1676
 namespace ns_init_bUsePlayerFlyMountSpeedScale {
 // src: PC_PDB_2019 0x142aa08d0: bUsePlayerFlyMountSpeedScale. One definition, two functions: its dynamic initializer 0x142aa08d0 and its atexit
 // destructor 0x142bda620.
 SettingT<INISettingCollection> bUsePlayerFlyMountSpeedScale("bUsePlayerFlyMountSpeedScale:General", true);
 }   // namespace ns_init_bUsePlayerFlyMountSpeedScale
 
-// @f4 0x142aa0930
+// @f4 0x142aa0930  game/misc/Main.cpp:1692
 // src: PC_PDB_2019 0x142aa0930: bUseSunbeams. One definition, two functions: its dynamic initializer 0x142aa0930 and its atexit
 // destructor 0x142bda660.
 SettingT<INISettingCollection> bUseSunbeams("bUseSunbeams:Display", false);
 
-// @f4 0x142aa0990
+// @f4 0x142aa0990  game/misc/Main.cpp:1504
 namespace ns_init_bUseThreadedMorpher {
 // src: PC_PDB_2019 0x142aa0990: bUseThreadedMorpher. One definition, two functions: its dynamic initializer 0x142aa0990 and its atexit
 // destructor 0x142bda6a0.
 SettingT<INISettingCollection> bUseThreadedMorpher("bUseThreadedMorpher:General", false);
 }   // namespace ns_init_bUseThreadedMorpher
 
-// @f4 0x142aa09f0
+// @f4 0x142aa09f0  game/misc/Main.cpp:1503
 // src: PC_PDB_2019 0x142aa09f0: bUseThreadedParticleSystem. One definition, two functions: its dynamic initializer 0x142aa09f0 and its atexit
 // destructor 0x142bda6e0.
 SettingT<INISettingCollection> bUseThreadedParticleSystem("bUseThreadedParticleSystem:General", false);
 
-// @f4 0x142aa0a50
+// @f4 0x142aa0a50  game/misc/Main.cpp:1502
 namespace ns_init_bUseThreadedTempEffects {
 // src: PC_PDB_2019 0x142aa0a50: bUseThreadedTempEffects. One definition, two functions: its dynamic initializer 0x142aa0a50 and its atexit
 // destructor 0x142bda720.
 SettingT<INISettingCollection> bUseThreadedTempEffects("bUseThreadedTempEffects:General", true);
 }   // namespace ns_init_bUseThreadedTempEffects
 
-// @f4 0x142aa0ab0
+// @f4 0x142aa0ab0  game/misc/Main.cpp:2895
 // src: PC_PDB_2019 0x142aa0ab0: bUseWindowsMessageBox. One definition, two functions: its dynamic initializer 0x142aa0ab0 and its atexit
 // destructor 0x142bda760.
 SettingT<INISettingCollection> bUseWindowsMessageBox("bUseWindowsMessageBox:MESSAGES", false);
 
-// @f4 0x142aa1750
+// @f4 0x142aa1750  game/misc/Main.cpp:1549
 namespace ns_init_hAsyncReadPriorityThreshold {
 // src: PC_PDB_2019 0x142aa1750: hAsyncReadPriorityThreshold. One definition, two functions: its dynamic initializer 0x142aa1750 and its atexit
 // destructor 0x142bdae30.
 SettingT<INISettingCollection> hAsyncReadPriorityThreshold("hAsyncReadPriorityThreshold:Audio", (unsigned char)64);
 }   // namespace ns_init_hAsyncReadPriorityThreshold
 
-// @f4 0x142aa17b0
+// @f4 0x142aa17b0  game/misc/Main.cpp:1560
 // src: PC_PDB_2019 0x142aa17b0: iCameraPathFPS. One definition, two functions: its dynamic initializer 0x142aa17b0 and its atexit
 // destructor 0x142bdae70.
 SettingT<INISettingCollection> iCameraPathFPS("iFPS:CameraPath", 30);
 
-// @f4 0x142aa1810
+// @f4 0x142aa1810  game/misc/Main.cpp:1562
 namespace ns_init_iCameraPathTake {
 // src: PC_PDB_2019 0x142aa1810: iCameraPathTake. One definition, two functions: its dynamic initializer 0x142aa1810 and its atexit
 // destructor 0x142bdaeb0.
 SettingT<INISettingCollection> iCameraPathTake("iTake:CameraPath", 0);
 }   // namespace ns_init_iCameraPathTake
 
-// @f4 0x142aa1870
+// @f4 0x142aa1870  game/misc/Main.cpp:1645
 // src: PC_PDB_2019 0x142aa1870: iDebugTextSubPage. One definition, two functions: its dynamic initializer 0x142aa1870 and its atexit
 // destructor 0x142bdaef0.
 SettingT<INISettingCollection> iDebugTextSubPage("iDebugTextSubPage:Display", 0);
 
-// @f4 0x142aa18d0
+// @f4 0x142aa18d0  game/misc/Main.cpp:1500
 namespace ns_init_iFPSClamp {
 // src: PC_PDB_2019 0x142aa18d0: iFPSClamp. One definition, two functions: its dynamic initializer 0x142aa18d0 and its atexit
 // destructor 0x142bdaf30.
 SettingT<INISettingCollection> iFPSClamp("iFPSClamp:General", 0);
 }   // namespace ns_init_iFPSClamp
 
-// @f4 0x142aa1990
+// @f4 0x142aa1990  game/misc/Main.cpp:1628
 // src: PC_PDB_2019 0x142aa1990: iMaxDesiredParticles. One definition, two functions: its dynamic initializer 0x142aa1990 and its atexit
 // destructor 0x142bdafb0.
 SettingT<INIPrefSettingCollection> iMaxDesiredParticles("iMaxDesired:Particles", 750);
 
-// @f4 0x142aa19f0
+// @f4 0x142aa19f0  game/misc/Main.cpp:518
 namespace ns_init_iMaxJobThreads {
 // src: PC_PDB_2019 0x142aa19f0: iMaxJobThreads. One definition, two functions: its dynamic initializer 0x142aa19f0 and its atexit
 // destructor 0x142bdaff0.
 SettingT<INISettingCollection> iMaxJobThreads("iMaxJobThreads:General", 32);
 }   // namespace ns_init_iMaxJobThreads
 
-// @f4 0x142aa1a50
+// @f4 0x142aa1a50  game/misc/Main.cpp:1716
 // src: PC_PDB_2019 0x142aa1a50: iMultiplexDecompressionBufferSize. One definition, two functions: its dynamic initializer 0x142aa1a50 and its atexit
 // destructor 0x142bdb030.
 SettingT<INISettingCollection> iMultiplexDecompressionBufferSize("iMultiplexDecompressionBufferSize:Archive", 65536);
 
-// @f4 0x142aa1ab0
+// @f4 0x142aa1ab0  game/misc/Main.cpp:1677
 namespace ns_init_iPlayerFlyMountHighQueuedRefCount {
 // src: PC_PDB_2019 0x142aa1ab0: iPlayerFlyMountHighQueuedRefCount. One definition, two functions: its dynamic initializer 0x142aa1ab0 and its atexit
 // destructor 0x142bdb070.
 SettingT<INISettingCollection> iPlayerFlyMountHighQueuedRefCount("iPlayerFlyMountHighQueuedRefCount:General", 200);
 }   // namespace ns_init_iPlayerFlyMountHighQueuedRefCount
 
-// @f4 0x142aa1b10
+// @f4 0x142aa1b10  game/misc/Main.cpp:1674
 // src: PC_PDB_2019 0x142aa1b10: iPreloadPlayerFlyMountPathCellsGridSize. One definition, two functions: its dynamic initializer 0x142aa1b10 and its atexit
 // destructor 0x142bdb0b0.
 SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsGridSize("iPreloadPlayerFlyMountPathCellsGridSize:General", 3);
 
-// @f4 0x142aa1b70
+// @f4 0x142aa1b70  game/misc/Main.cpp:1675
 namespace ns_init_iPreloadPlayerFlyMountPathCellsMax {
 // src: PC_PDB_2019 0x142aa1b70: iPreloadPlayerFlyMountPathCellsMax. One definition, two functions: its dynamic initializer 0x142aa1b70 and its atexit
 // destructor 0x142bdb0f0.
 SettingT<INISettingCollection> iPreloadPlayerFlyMountPathCellsMax("iPreloadPlayerFlyMountPathCellsMax:General", 6);
 }   // namespace ns_init_iPreloadPlayerFlyMountPathCellsMax
 
-// @f4 0x142aa1bd0
+// @f4 0x142aa1bd0  game/misc/Main.cpp:1632
 // src: PC_PDB_2019 0x142aa1bd0: iRetainDirectoryStringTable. One definition, two functions: its dynamic initializer 0x142aa1bd0 and its atexit
 // destructor 0x142bdb130.
 SettingT<INISettingCollection> iRetainDirectoryStringTable("iRetainDirectoryStringTable:Archive", 1);
 
-// @f4 0x142aa1c30
+// @f4 0x142aa1c30  game/misc/Main.cpp:1634
 namespace ns_init_iRetainFilenameOffsetTable {
 // src: PC_PDB_2019 0x142aa1c30: iRetainFilenameOffsetTable. One definition, two functions: its dynamic initializer 0x142aa1c30 and its atexit
 // destructor 0x142bdb170.
 SettingT<INISettingCollection> iRetainFilenameOffsetTable("iRetainFilenameOffsetTable:Archive", 1);
 }   // namespace ns_init_iRetainFilenameOffsetTable
 
-// @f4 0x142aa1c90
+// @f4 0x142aa1c90  game/misc/Main.cpp:1633
 // src: PC_PDB_2019 0x142aa1c90: iRetainFilenameStringTable. One definition, two functions: its dynamic initializer 0x142aa1c90 and its atexit
 // destructor 0x142bdb1b0.
 SettingT<INISettingCollection> iRetainFilenameStringTable("iRetainFilenameStringTable:Archive", 1);
 
-// @f4 0x142aa1d00
+// @f4 0x142aa1d00  game/misc/Main.cpp:2880
 namespace ns_init_pAbortText {
 // src: PC_PDB_2019 0x142aa1d00: pAbortText. One definition, two functions: its dynamic initializer 0x142aa1d00 and its atexit
 // destructor 0x142bdb210.
 SettingT<GameSettingCollection> pAbortText("sAbortText", "Abort");
 }   // namespace ns_init_pAbortText
 
-// @f4 0x142aa1d60
+// @f4 0x142aa1d60  game/misc/Main.cpp:2884
 // src: PC_PDB_2019 0x142aa1d60: pContinueText. One definition, two functions: its dynamic initializer 0x142aa1d60 and its atexit
 // destructor 0x142bdb250.
 SettingT<GameSettingCollection> pContinueText("sContinueText", "Continue Running Executable?");
 
-// @f4 0x142aa1dc0
+// @f4 0x142aa1dc0  game/misc/Main.cpp:2882
 namespace ns_init_pIgnoreText {
 // src: PC_PDB_2019 0x142aa1dc0: pIgnoreText. One definition, two functions: its dynamic initializer 0x142aa1dc0 and its atexit
 // destructor 0x142bdb290.
 SettingT<GameSettingCollection> pIgnoreText("sIgnoreText", "Ignore");
 }   // namespace ns_init_pIgnoreText
 
-// @f4 0x142aa1e20
+// @f4 0x142aa1e20  game/misc/Main.cpp:2878
 // src: PC_PDB_2019 0x142aa1e20: pNoText. One definition, two functions: its dynamic initializer 0x142aa1e20 and its atexit
 // destructor 0x142bdb2d0.
 SettingT<GameSettingCollection> pNoText("sNoText", "No");
 
-// @f4 0x142aa1e80
+// @f4 0x142aa1e80  game/misc/Main.cpp:2883
 namespace ns_init_pOKText {
 // src: PC_PDB_2019 0x142aa1e80: pOKText. One definition, two functions: its dynamic initializer 0x142aa1e80 and its atexit
 // destructor 0x142bdb310.
 SettingT<GameSettingCollection> pOKText("sOKText", "OK");
 }   // namespace ns_init_pOKText
 
-// @f4 0x142aa1ef0
+// @f4 0x142aa1ef0  game/misc/Main.cpp:2881
 // src: PC_PDB_2019 0x142aa1ef0: pRetryText. One definition, two functions: its dynamic initializer 0x142aa1ef0 and its atexit
 // destructor 0x142bdb380.
 SettingT<GameSettingCollection> pRetryText("sRetryText", "Retry");
 
-// @f4 0x142aa1f50
+// @f4 0x142aa1f50  game/misc/Main.cpp:2877
 namespace ns_init_pYesText {
 // src: PC_PDB_2019 0x142aa1f50: pYesText. One definition, two functions: its dynamic initializer 0x142aa1f50 and its atexit
 // destructor 0x142bdb3c0.
 SettingT<GameSettingCollection> pYesText("sYesText", "Yes");
 }   // namespace ns_init_pYesText
 
-// @f4 0x142aa1fb0
+// @f4 0x142aa1fb0  game/misc/Main.cpp:2879
 // src: PC_PDB_2019 0x142aa1fb0: pYesToAllText. One definition, two functions: its dynamic initializer 0x142aa1fb0 and its atexit
 // destructor 0x142bdb400.
 SettingT<GameSettingCollection> pYesToAllText("sYesToAllText", "Yes to All");
 
-// @f4 0x142aa2020
+// @f4 0x142aa2020  game/misc/Main.cpp:1635
 namespace ns_init_sArchiveInvalidationFile {
 // src: PC_PDB_2019 0x142aa2020: sArchiveInvalidationFile. One definition, two functions: its dynamic initializer 0x142aa2020 and its atexit
 // destructor 0x142bdb490.
 SettingT<INISettingCollection> sArchiveInvalidationFile("sInvalidationFile:Archive", "ArchiveInvalidation.txt");
 }   // namespace ns_init_sArchiveInvalidationFile
 
-// @f4 0x142aa2080
+// @f4 0x142aa2080  game/misc/Main.cpp:1519
 // src: PC_PDB_2019 0x142aa2080: sAudioAPI. One definition, two functions: its dynamic initializer 0x142aa2080 and its atexit
 // destructor 0x142bdb4d0.
 SettingT<INISettingCollection> sAudioAPI("sAudioAPI:Audio", "XAudio2");
 
-// @f4 0x142aa2170
+// @f4 0x142aa2170  game/misc/Main.cpp:1558
 namespace ns_init_sCameraOffsetID {
 // src: PC_PDB_2019 0x142aa2170: sCameraOffsetID. One definition, two functions: its dynamic initializer 0x142aa2170 and its atexit
 // destructor 0x142bdb560.
 SettingT<INISettingCollection> sCameraOffsetID("sOffsetID:CameraPath", "");
 }   // namespace ns_init_sCameraOffsetID
 
-// @f4 0x142aa21d0
+// @f4 0x142aa21d0  game/misc/Main.cpp:1561
 // src: PC_PDB_2019 0x142aa21d0: sCameraPathDir. One definition, two functions: its dynamic initializer 0x142aa21d0 and its atexit
 // destructor 0x142bdb5a0.
 SettingT<INISettingCollection> sCameraPathDir("sDirectoryName:CameraPath", "TestCameraPath");
 
-// @f4 0x142aa2230
+// @f4 0x142aa2230  game/misc/Main.cpp:1559
 namespace ns_init_sCameraPathNif {
 // src: PC_PDB_2019 0x142aa2230: sCameraPathNif. One definition, two functions: its dynamic initializer 0x142aa2230 and its atexit
 // destructor 0x142bdb5e0.
 SettingT<INISettingCollection> sCameraPathNif("sNif:CameraPath", "Cameras\\CameraTest.nif");
 }   // namespace ns_init_sCameraPathNif
 
-// @f4 0x142aa22f0
+// @f4 0x142aa22f0  game/misc/Main.cpp:1594
 // src: PC_PDB_2019 0x142aa22f0: sCopyProtectionMessage2. One definition, two functions: its dynamic initializer 0x142aa22f0 and its atexit
 // destructor 0x142bdb660.
 SettingT<INISettingCollection> sCopyProtectionMessage2("sCopyProtectionMessage2:CopyProtectionStrings", "Insert the Fallout4 Disc.");
 
-// @f4 0x142aa2350
+// @f4 0x142aa2350  game/misc/Main.cpp:1592
 namespace ns_init_sCopyProtectionMessage {
 // src: PC_PDB_2019 0x142aa2350: sCopyProtectionMessage. One definition, two functions: its dynamic initializer 0x142aa2350 and its atexit
 // destructor 0x142bdb6a0.
 SettingT<INISettingCollection> sCopyProtectionMessage("sCopyProtectionMessage:CopyProtectionStrings", "Unable to find a CD-ROM/DVD drive on this computer.");
 }   // namespace ns_init_sCopyProtectionMessage
 
-// @f4 0x142aa23b0
+// @f4 0x142aa23b0  game/misc/Main.cpp:1593
 // src: PC_PDB_2019 0x142aa23b0: sCopyProtectionTitle2. One definition, two functions: its dynamic initializer 0x142aa23b0 and its atexit
 // destructor 0x142bdb6e0.
 SettingT<INISettingCollection> sCopyProtectionTitle2("sCopyProtectionTitle2:CopyProtectionStrings", "Fallout4 Disc Not Found");
 
-// @f4 0x142aa2410
+// @f4 0x142aa2410  game/misc/Main.cpp:1591
 namespace ns_init_sCopyProtectionTitle {
 // src: PC_PDB_2019 0x142aa2410: sCopyProtectionTitle. One definition, two functions: its dynamic initializer 0x142aa2410 and its atexit
 // destructor 0x142bdb720.
 SettingT<INISettingCollection> sCopyProtectionTitle("sCopyProtectionTitle:CopyProtectionStrings", "CD-ROM Drive Not Found");
 }   // namespace ns_init_sCopyProtectionTitle
 
-// @f4 0x142aa2470
+// @f4 0x142aa2470  game/misc/Main.cpp:1644
 // src: PC_PDB_2019 0x142aa2470: sDebugText. One definition, two functions: its dynamic initializer 0x142aa2470 and its atexit
 // destructor 0x142bdb760.
 SettingT<INISettingCollection> sDebugText("sDebugText:Display", "VATS");
 
-// @f4 0x142aa2500
+// @f4 0x142aa2500  game/misc/Main.cpp:1439
 namespace ns_init_sEssentialFileCacheList {
 // src: PC_PDB_2019 0x142aa2500: sEssentialFileCacheList. One definition, two functions: its dynamic initializer 0x142aa2500 and its atexit
 // destructor 0x142bdb7b0.
 SettingT<INISettingCollection> sEssentialFileCacheList("sEssentialFileCacheList:General", "");
 }   // namespace ns_init_sEssentialFileCacheList
 
-// @f4 0x142aa2560
+// @f4 0x142aa2560  game/misc/Main.cpp:1490
 // src: PC_PDB_2019 0x142aa2560: sFaceEmotionalIdlesAsset. One definition, two functions: its dynamic initializer 0x142aa2560 and its atexit
 // destructor 0x142bdb7f0.
 SettingT<INISettingCollection> sFaceEmotionalIdlesAsset("sFaceEmotionalIdlesAsset:FaceGen", "Misc\\FaceEmotions.bin");
 
-// @f4 0x142aa2620
+// @f4 0x142aa2620  game/misc/Main.cpp:1646
 namespace ns_init_sHideTexturePath {
 // src: PC_PDB_2019 0x142aa2620: sHideTexturePath. One definition, two functions: its dynamic initializer 0x142aa2620 and its atexit
 // destructor 0x142bdb870.
 SettingT<INISettingCollection> sHideTexturePath("sHideTexturePath:Display", "");
 }   // namespace ns_init_sHideTexturePath
 
-// @f4 0x142aa2680
+// @f4 0x142aa2680  game/misc/Main.cpp:1442
 // src: PC_PDB_2019 0x142aa2680: sMasterArchiveList. One definition, two functions: its dynamic initializer 0x142aa2680 and its atexit
 // destructor 0x142bdb8b0.
 SettingT<INISettingCollection> sMasterArchiveList("sArchiveList:Archive", "");
 
-// @f4 0x142aa26e0
+// @f4 0x142aa26e0  game/misc/Main.cpp:1539
 namespace ns_init_sMissingAssetSoundFile {
 // src: PC_PDB_2019 0x142aa26e0: sMissingAssetSoundFile. One definition, two functions: its dynamic initializer 0x142aa26e0 and its atexit
 // destructor 0x142bdb8f0.
 SettingT<INISettingCollection> sMissingAssetSoundFile("sMissingAssetSoundFile:Audio", "");
 }   // namespace ns_init_sMissingAssetSoundFile
 
-// @f4 0x142aa2a70
+// @f4 0x142aa2a70  game/misc/Main.cpp:1492
 // src: PC_PDB_2019 0x142aa2a70: sStartingCell. One definition, two functions: its dynamic initializer 0x142aa2a70 and its atexit
 // destructor 0x142bdbb40.
 SettingT<INISettingCollection> sStartingCell("sStartingCell:General", "");
 
-// @f4 0x142aa2ad0
+// @f4 0x142aa2ad0  game/misc/Main.cpp:1495
 namespace ns_init_sStartingCellX {
 // src: PC_PDB_2019 0x142aa2ad0: sStartingCellX. One definition, two functions: its dynamic initializer 0x142aa2ad0 and its atexit
 // destructor 0x142bdbb80.
 SettingT<INISettingCollection> sStartingCellX("sStartingCellX:General", "");
 }   // namespace ns_init_sStartingCellX
 
-// @f4 0x142aa2b30
+// @f4 0x142aa2b30  game/misc/Main.cpp:1496
 // src: PC_PDB_2019 0x142aa2b30: sStartingCellY. One definition, two functions: its dynamic initializer 0x142aa2b30 and its atexit
 // destructor 0x142bdbbc0.
 SettingT<INISettingCollection> sStartingCellY("sStartingCellY:General", "");
 
-// @f4 0x142aa2b90
+// @f4 0x142aa2b90  game/misc/Main.cpp:1497
 namespace ns_init_sStartingConsoleCommand {
 // src: PC_PDB_2019 0x142aa2b90: sStartingConsoleCommand. One definition, two functions: its dynamic initializer 0x142aa2b90 and its atexit
 // destructor 0x142bdbc00.
 SettingT<INISettingCollection> sStartingConsoleCommand("sStartingConsoleCommand:General", "");
 }   // namespace ns_init_sStartingConsoleCommand
 
-// @f4 0x142aa2bf0
+// @f4 0x142aa2bf0  game/misc/Main.cpp:1494
 // src: PC_PDB_2019 0x142aa2bf0: sStartingWorld. One definition, two functions: its dynamic initializer 0x142aa2bf0 and its atexit
 // destructor 0x142bdbc40.
 SettingT<INISettingCollection> sStartingWorld("sStartingWorld:General", "");
 
-// @f4 0x142aa2c80
+// @f4 0x142aa2c80  game/misc/Main.cpp:1483
 namespace ns_init_sTestFile10 {
 // src: PC_PDB_2019 0x142aa2c80: sTestFile10. One definition, two functions: its dynamic initializer 0x142aa2c80 and its atexit
 // destructor 0x142bdbc90.
 SettingT<INISettingCollection> sTestFile10("sTestFile10:General", "");
 }   // namespace ns_init_sTestFile10
 
-// @f4 0x142aa2ce0
+// @f4 0x142aa2ce0  game/misc/Main.cpp:1474
 // src: PC_PDB_2019 0x142aa2ce0: sTestFile1. One definition, two functions: its dynamic initializer 0x142aa2ce0 and its atexit
 // destructor 0x142bdbcd0.
 SettingT<INISettingCollection> sTestFile1("sTestFile1:General", "");
 
-// @f4 0x142aa2d40
+// @f4 0x142aa2d40  game/misc/Main.cpp:1475
 namespace ns_init_sTestFile2 {
 // src: PC_PDB_2019 0x142aa2d40: sTestFile2. One definition, two functions: its dynamic initializer 0x142aa2d40 and its atexit
 // destructor 0x142bdbd10.
 SettingT<INISettingCollection> sTestFile2("sTestFile2:General", "");
 }   // namespace ns_init_sTestFile2
 
-// @f4 0x142aa2da0
+// @f4 0x142aa2da0  game/misc/Main.cpp:1476
 // src: PC_PDB_2019 0x142aa2da0: sTestFile3. One definition, two functions: its dynamic initializer 0x142aa2da0 and its atexit
 // destructor 0x142bdbd50.
 SettingT<INISettingCollection> sTestFile3("sTestFile3:General", "");
 
-// @f4 0x142aa2e00
+// @f4 0x142aa2e00  game/misc/Main.cpp:1477
 namespace ns_init_sTestFile4 {
 // src: PC_PDB_2019 0x142aa2e00: sTestFile4. One definition, two functions: its dynamic initializer 0x142aa2e00 and its atexit
 // destructor 0x142bdbd90.
 SettingT<INISettingCollection> sTestFile4("sTestFile4:General", "");
 }   // namespace ns_init_sTestFile4
 
-// @f4 0x142aa2e60
+// @f4 0x142aa2e60  game/misc/Main.cpp:1478
 // src: PC_PDB_2019 0x142aa2e60: sTestFile5. One definition, two functions: its dynamic initializer 0x142aa2e60 and its atexit
 // destructor 0x142bdbdd0.
 SettingT<INISettingCollection> sTestFile5("sTestFile5:General", "");
 
-// @f4 0x142aa2ec0
+// @f4 0x142aa2ec0  game/misc/Main.cpp:1479
 namespace ns_init_sTestFile6 {
 // src: PC_PDB_2019 0x142aa2ec0: sTestFile6. One definition, two functions: its dynamic initializer 0x142aa2ec0 and its atexit
 // destructor 0x142bdbe10.
 SettingT<INISettingCollection> sTestFile6("sTestFile6:General", "");
 }   // namespace ns_init_sTestFile6
 
-// @f4 0x142aa2f20
+// @f4 0x142aa2f20  game/misc/Main.cpp:1480
 // src: PC_PDB_2019 0x142aa2f20: sTestFile7. One definition, two functions: its dynamic initializer 0x142aa2f20 and its atexit
 // destructor 0x142bdbe50.
 SettingT<INISettingCollection> sTestFile7("sTestFile7:General", "");
 
-// @f4 0x142aa2f80
+// @f4 0x142aa2f80  game/misc/Main.cpp:1481
 namespace ns_init_sTestFile8 {
 // src: PC_PDB_2019 0x142aa2f80: sTestFile8. One definition, two functions: its dynamic initializer 0x142aa2f80 and its atexit
 // destructor 0x142bdbe90.
 SettingT<INISettingCollection> sTestFile8("sTestFile8:General", "");
 }   // namespace ns_init_sTestFile8
 
-// @f4 0x142aa2fe0
+// @f4 0x142aa2fe0  game/misc/Main.cpp:1482
 // src: PC_PDB_2019 0x142aa2fe0: sTestFile9. One definition, two functions: its dynamic initializer 0x142aa2fe0 and its atexit
 // destructor 0x142bdbed0.
 SettingT<INISettingCollection> sTestFile9("sTestFile9:General", "");
 
-// @f4 0x142aa3040
+// @f4 0x142aa3040  game/misc/Main.cpp:1440
 namespace ns_init_sUnessentialFileCacheList {
 // src: PC_PDB_2019 0x142aa3040: sUnessentialFileCacheList. One definition, two functions: its dynamic initializer 0x142aa3040 and its atexit
 // destructor 0x142bdbf10.
 SettingT<INISettingCollection> sUnessentialFileCacheList("sUnessentialFileCacheList:General", "");
 }   // namespace ns_init_sUnessentialFileCacheList
 
-// @f4 0x142aa30f0
+// @f4 0x142aa30f0  game/misc/Main.cpp:1508
 // src: PC_PDB_2019 0x142aa30f0: uESMPageCacheMaxPageCount. One definition, two functions: its dynamic initializer 0x142aa30f0 and its atexit
 // destructor 0x142bdc000.
 SettingT<INISettingCollection> uESMPageCacheMaxPageCount("uESMPageCacheMaxPageCount:General", 5000u);
 
-// @f4 0x142aa3150
+// @f4 0x142aa3150  game/misc/Main.cpp:1526
 namespace ns_init_uMaxSizeForCachedSound {
 // src: PC_PDB_2019 0x142aa3150: uMaxSizeForCachedSound. One definition, two functions: its dynamic initializer 0x142aa3150 and its atexit
 // destructor 0x142bdc040.
 SettingT<INISettingCollection> uMaxSizeForCachedSound("uMaxSizeForCachedSound:Audio", 262144u);
 }   // namespace ns_init_uMaxSizeForCachedSound
 
-// @f4 0x142aa31b0
+// @f4 0x142aa31b0  game/misc/Main.cpp:1541
 // src: PC_PDB_2019 0x142aa31b0: uStreamingThreshold. One definition, two functions: its dynamic initializer 0x142aa31b0 and its atexit
 // destructor 0x142bdc080.
 SettingT<INISettingCollection> uStreamingThreshold("uStreamingThreshold:Audio", 4194304u);
 
-// @f4 0x142aa3210
+// @f4 0x142aa3210  game/misc/Main.cpp:1536
 namespace ns_init_uiAudioHWThread {
 // src: PC_PDB_2019 0x142aa3210: uiAudioHWThread. One definition, two functions: its dynamic initializer 0x142aa3210 and its atexit
 // destructor 0x142bdc0c0.
 SettingT<INISettingCollection> uiAudioHWThread("uiAudioHWThread:Audio", 2u);
 }   // namespace ns_init_uiAudioHWThread
 
-// @f4 0x142aa3270
+// @f4 0x142aa3270  game/misc/Main.cpp:1537
 // src: PC_PDB_2019 0x142aa3270: uiInitialCacheSize. One definition, two functions: its dynamic initializer 0x142aa3270 and its atexit
 // destructor 0x142bdc100.
 SettingT<INISettingCollection> uiInitialCacheSize("uiInitialCacheSize:Audio", 1048576u);
 
-// @f4 0x142aa32d0
+// @f4 0x142aa32d0  game/misc/Main.cpp:1538
 namespace ns_init_uiMaxAudioCacheSize {
 // src: PC_PDB_2019 0x142aa32d0: uiMaxAudioCacheSize. One definition, two functions: its dynamic initializer 0x142aa32d0 and its atexit
 // destructor 0x142bdc140.

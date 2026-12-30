@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1427cc150
+// @f4 0x1427cc150  bsshader/shaders/BSEffectShaderProperty.h:227
 struct BSEffectShaderProperty_SetMaterialAlpha_Data
 {
     uint8_t unk00[0x54];

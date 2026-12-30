@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-// @f4 0x1416e6ee0
+// @f4 0x1416e6ee0  bsanimation/BShkFloatController.cpp:34
 struct FloatValueTable {
     uint8_t pad00[0x62];
     int16_t count;
@@ -35,7 +35,7 @@ float BShkFloatController::GetRawValue(const FloatValueContext* arOutput) const 
     return 0.0f;
 }
 
-// @f4 0x1416e6f10
+// @f4 0x1416e6f10  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:226
 // src: reasoned; a 16-byte element
 struct TrackHeader {
     void* unk[2];
@@ -52,7 +52,7 @@ TrackHeader* hkbGeneratorOutput::accessTrackHeader(int trackId) const
     return m_tracks + trackId + 1;
 }
 
-// @f4 0x1416e6f20
+// @f4 0x1416e6f20  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:241
 // src: reasoned; a 16-byte directory entry whose +4 field is a byte offset from the block start
 struct Entry {
     int unk00;       // 00

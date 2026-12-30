@@ -1,7 +1,7 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142ae03b0
+// @f4 0x142ae03b0  bsanimation/BShkbAnimationGraph.cpp:159
 namespace ns_init_fAnimInterpFarDistS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -31,7 +31,7 @@ int init_fAnimInterpFarDistS()
 }
 }   // namespace ns_init_fAnimInterpFarDistS
 
-// @f4 0x142ae0420
+// @f4 0x142ae0420  bsanimation/BShkbAnimationGraph.cpp:151
 namespace ns_init_fAnimInterpMaxTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -52,7 +52,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fAnimInterpMaxTimeS
 
-// @f4 0x142ae0490
+// @f4 0x142ae0490  bsanimation/BShkbAnimationGraph.cpp:147
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -71,7 +71,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fAnimInterpMinTimeS);
 }
 
-// @f4 0x142ae0500
+// @f4 0x142ae0500  bsanimation/BShkbAnimationGraph.cpp:158
 namespace ns_init_fAnimInterpNearDistS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -92,7 +92,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fAnimInterpNearDistS
 
-// @f4 0x142ae0570
+// @f4 0x142ae0570  bsanimation/BShkbAnimationGraph.cpp:164
 namespace ns_init_fAnimInterpSlopS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -122,7 +122,7 @@ int init_fAnimInterpSlopS()
 }
 }   // namespace ns_init_fAnimInterpSlopS
 
-// @f4 0x142ae0600
+// @f4 0x142ae0600  bsanimation/BShkbAnimationGraph.cpp:141
 namespace ns_init_fBoneLODDistanceScaleS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

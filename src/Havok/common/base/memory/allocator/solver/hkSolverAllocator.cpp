@@ -7,7 +7,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkSolverAllocator.h"
 
-// @f4 0x141e207d0
+// @f4 0x141e207d0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:19
 namespace ns_hkSolverAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -65,7 +65,7 @@ hkSolverAllocator::hkSolverAllocator()
 }
 }   // namespace ns_hkSolverAllocator_ctor
 
-// @f4 0x141e20830
+// @f4 0x141e20830  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:27
 namespace ns_hkSolverAllocator_setBuffer {
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -157,7 +157,7 @@ void hkSolverAllocator::setBuffer(void* vbuffer, int bufferSize)
 }
 }   // namespace ns_hkSolverAllocator_setBuffer
 
-// @f4 0x141e208c0
+// @f4 0x141e208c0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:23
 extern "C" void* hkSolverAllocator_vftable;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
 extern "C" void hkMemoryAllocator_dtor(void* self);
@@ -170,7 +170,7 @@ extern "C" void hkSolverAllocator_dtor(void* self)
     hkMemoryAllocator_dtor(self);
 }
 
-// @f4 0x141e20900
+// @f4 0x141e20900  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:48
 int hkSolverAllocator_allocate(void* object, uint32_t* size, bool flag);
 
 int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
@@ -183,7 +183,7 @@ int hkSolverAllocator_blockAlloc(void* object, uint32_t size)
     return 0;
 }
 
-// @f4 0x141e20940
+// @f4 0x141e20940  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:65
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -193,7 +193,7 @@ void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, in
         allocator->bufFree(address, (size + 0x7f) & 0xffffff80);
 }
 
-// @f4 0x141e20970
+// @f4 0x141e20970  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:73
 void hkSolverAllocator_allocate(void*, void*, int);
 
 void hkSolverAllocator_bufAlloc(void* apArg1, void* apArg2)
@@ -201,7 +201,7 @@ void hkSolverAllocator_bufAlloc(void* apArg1, void* apArg2)
     hkSolverAllocator_allocate(apArg1, apArg2, 0);
 }
 
-// @f4 0x141e20980
+// @f4 0x141e20980  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:160
 namespace ns_hkSolverAllocator_bufFree {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall
@@ -296,7 +296,7 @@ void hkSolverAllocator::bufFree(void *data, int size) {
 }
 }   // namespace ns_hkSolverAllocator_bufFree
 
-// @f4 0x141e20bc0
+// @f4 0x141e20bc0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:245
 
 
 // src: PC_PDB_2019 0x141e20bc0
@@ -305,7 +305,7 @@ bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
     return numBytes <= (int)(m_bufferEnd - m_bufferStart);
 }
 
-// @f4 0x141e20be0
+// @f4 0x141e20be0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:250
 void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
 {
   *u = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
@@ -315,7 +315,7 @@ void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
   return;
 }
 
-// @f4 0x141e20c20
+// @f4 0x141e20c20  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:258
 struct BufferState
 {
     uint64_t unk00;
@@ -331,7 +331,7 @@ void hkSolverAllocator_resetPeakMemoryStatistics(BufferState* state)
     state->length = state->end - state->begin;
 }
 
-// @f4 0x141e20c40
+// @f4 0x141e20c40  Havok/common/base/memory/allocator/solver/hkSolverAllocator.cpp:78
 namespace ns_hkSolverAllocator_allocate {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -487,13 +487,13 @@ void* hkSolverAllocator_scalar_deleting_dtor(void* apArg1)
 }
 }   // namespace ns_hkSolverAllocator_scalar_deleting_dtor
 
-// @f4 0x141e20ea0
+// @f4 0x141e20ea0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.h:66
 // Returns the third integer argument.
 int hkSolverAllocator_getAllocatedSize(int a, int b, int c) {
     return c;
 }
 
-// @f4 0x141e20eb0
+// @f4 0x141e20eb0  Havok/common/base/container/array/hkarray.inl:47
 struct Object;
 
 struct Object
@@ -508,7 +508,7 @@ int hkArrayBase_hkSolverAllocator_Element_getCapacity(Object* apArg1)
     return apArg1->mc & 0x3fffffff;
 }
 
-// @f4 0x141e20ec0
+// @f4 0x141e20ec0  Havok/common/base/memory/allocator/solver/hkSolverAllocator.h:58
 namespace ns_hkSolverAllocator_Element_getEnd {
 class hkSolverAllocator
 {
@@ -530,7 +530,7 @@ char* hkSolverAllocator::Element::getEnd()
 }
 }   // namespace ns_hkSolverAllocator_Element_getEnd
 
-// @f4 0x141e20ed0
+// @f4 0x141e20ed0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSolverAllocator_Element_getSize {
 namespace hkSolverAllocator {
 struct Element {
@@ -556,7 +556,7 @@ int hkArrayBase<T>::popBack(int numToRemove) {
 template int hkArrayBase<hkSolverAllocator::Element>::popBack(int numToRemove);
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_getSize
 
-// @f4 0x141e20ee0
+// @f4 0x141e20ee0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkSolverAllocator_Element_popBack {
 namespace hkSolverAllocator
 {
@@ -587,7 +587,7 @@ void hkArrayBase<T>::popBack(int numToRemove)
 template class hkArrayBase<hkSolverAllocator::Element>;
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_popBack
 
-// @f4 0x141e20ef0
+// @f4 0x141e20ef0  Havok/common/base/container/array/hkarray.inl:215
 namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy {
 namespace hkMemUtil
 {
@@ -631,7 +631,7 @@ void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int index)
 }
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy
 
-// @f4 0x141e20f40
+// @f4 0x141e20f40  Havok/common/base/container/array/hkarray.inl:521
 struct HkSolverAllocatorElement
 {
     char* m_start; // 0x00

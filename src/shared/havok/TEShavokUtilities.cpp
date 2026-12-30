@@ -41,7 +41,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14063b7c0
+// @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -55,7 +55,7 @@ bool TEShavokUtilities_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_TEShavokUtilities_lambda_3917b636_operator_call
 
-// @f4 0x14063b810
+// @f4 0x14063b810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TEShavokUtilities_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -83,7 +83,7 @@ bool TEShavokUtilities_lambda_4b841932_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_TEShavokUtilities_lambda_4b841932_operator_call
 
-// @f4 0x14063b860
+// @f4 0x14063b860  shared/havok/TEShavokUtilities.cpp:395
 // Reads the value into the record.  src: reasoned name
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, void* aRecord);
 
@@ -97,7 +97,7 @@ float TESHavokUtilities_GetSceneGraphMass(void* apObject)
     return value;
 }
 
-// @f4 0x14063b8a0
+// @f4 0x14063b8a0  shared/havok/TEShavokUtilities.cpp:111
 namespace ns_TESHavokUtilities_GetTotalBuoyancy {
 class hkAabb;
 class hkcdVertex;
@@ -268,7 +268,7 @@ float GetTotalBuoyancy(const hknpBody& arBody)
 }
 }   // namespace ns_TESHavokUtilities_GetTotalBuoyancy
 
-// @f4 0x14063bac0
+// @f4 0x14063bac0  shared/havok/TEShavokUtilities.cpp:100
 struct Result0;
 
 struct Result0
@@ -290,7 +290,7 @@ float TESHavokUtilities_GetMaterialBuoyancy()
 	return 0.0f;
 }
 
-// @f4 0x14063baf0
+// @f4 0x14063baf0  shared/havok/TEShavokUtilities.cpp:180
 namespace ns_TESHavokUtilities_FindBodyIdRef {
 // src: PC_PDB_2019 0x14063baf0
 void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* world, const void* bodyId);
@@ -310,7 +310,7 @@ TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* arWorld, hknpBodyId aBodyId
 }
 }   // namespace ns_TESHavokUtilities_FindBodyIdRef
 
-// @f4 0x14063bbe0
+// @f4 0x14063bbe0  shared/havok/TEShavokUtilities.cpp:689
 namespace ns_TESHavokUtilities_NotifyReferenceOfDynamicMovement {
 class NiAVObject;
 class Actor;
@@ -429,7 +429,7 @@ bool NotifyReferenceOfDynamicMovement(const TESObjectREFR& arRefr, bool aEnable)
 }
 }   // namespace ns_TESHavokUtilities_NotifyReferenceOfDynamicMovement
 
-// @f4 0x14063bcd0
+// @f4 0x14063bcd0  shared/havok/TEShavokUtilities.cpp:363
 namespace ns_TESHavokUtilities_CheckTransChangeCallback {
 class NiCollisionObject;
 struct NiAVObject
@@ -465,7 +465,7 @@ bool TESHavokUtilities_CheckTransChangeCallback(NiAVObject* task)
 }
 }   // namespace ns_TESHavokUtilities_CheckTransChangeCallback
 
-// @f4 0x14063bd30
+// @f4 0x14063bd30  shared/havok/TEShavokUtilities.cpp:302
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(void* owner, void* value);
 
@@ -475,7 +475,7 @@ void TESHavokUtilities_InspectHavokObjects(void* owner, void* value)
     BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b(owner, &saved);
 }
 
-// @f4 0x14063bdc0
+// @f4 0x14063bdc0  shared/havok/TEShavokUtilities.cpp:416
 namespace ns_TESHavokUtilities_Should3DRagDoll {
 struct FORM;
 struct BSTDefaultScatterTable;
@@ -780,7 +780,7 @@ bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D)
 }
 }   // namespace ns_TESHavokUtilities_Should3DRagDoll
 
-// @f4 0x14063be50
+// @f4 0x14063be50  shared/havok/TEShavokUtilities.cpp:610
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_TESHavokUtilities_GetClosestBipedAVObject {
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -871,7 +871,7 @@ namespace TESHavokUtilities
 }   // namespace ns_TESHavokUtilities_GetClosestBipedAVObject
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x14063bf40
+// @f4 0x14063bf40  shared/havok/TEShavokUtilities.cpp:252
 namespace ns_TESHavokUtilities_AddExplosionImpulse {
 class HitData;
 class NiAVObject;
@@ -917,7 +917,7 @@ void TESHavokUtilities_AddExplosionImpulse(NiAVObject* apObject, void* aLocation
 }
 }   // namespace ns_TESHavokUtilities_AddExplosionImpulse
 
-// @f4 0x14063c070
+// @f4 0x14063c070  shared/havok/TEShavokUtilities.cpp:490
 uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
 void bhkTelekinesisListener_UnsubscribeForContacts(void*);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
@@ -932,7 +932,7 @@ void TESHavokUtilities_ClearTelekinesisObject(void* object)
     }
 }
 
-// @f4 0x14063c0b0
+// @f4 0x14063c0b0  shared/havok/TEShavokUtilities.cpp:470
 namespace ns_TESHavokUtilities_IsTelekinesisObject {
 class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
@@ -948,7 +948,7 @@ bool TESHavokUtilities_IsTelekinesisObject(bhkNPCollisionObject* apBody)
 }
 }   // namespace ns_TESHavokUtilities_IsTelekinesisObject
 
-// @f4 0x14063c0e0
+// @f4 0x14063c0e0  shared/havok/TEShavokUtilities.cpp:478
 void bhkNPCollisionObject_GetProperty_float(void*, int, void*);
 unsigned char bhkNPCollisionObject_HasProperty_float(void*, int);
 
@@ -965,7 +965,7 @@ float TESHavokUtilities_GetTelekinesisValue(void* apArg1)
     return _mm_cvtss_f32(zero);
 }
 
-// @f4 0x14063c220
+// @f4 0x14063c220  shared/havok/TEShavokUtilities.cpp:556
 namespace ns_TESHavokUtilities_PopTemporaryMass {
 class Actor;
 
@@ -986,7 +986,7 @@ void TESHavokUtilities_PopTemporaryMass(Actor* actor)
 }
 }   // namespace ns_TESHavokUtilities_PopTemporaryMass
 
-// @f4 0x14063c320
+// @f4 0x14063c320  shared/havok/TEShavokUtilities.cpp:532
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
@@ -999,7 +999,7 @@ void TESHavokUtilities_ClearNonSelfDamagingThrownObject(void* object)
     }
 }
 
-// @f4 0x14063c360
+// @f4 0x14063c360  shared/havok/TEShavokUtilities.cpp:512
 namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject {
 class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
@@ -1015,7 +1015,7 @@ bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* apBod
 }
 }   // namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject
 
-// @f4 0x14063c390
+// @f4 0x14063c390  shared/havok/TEShavokUtilities.cpp:520
 struct TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object;
 
 bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue);
@@ -1032,7 +1032,7 @@ uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilitie
     return 0;
 }
 
-// @f4 0x14063c480
+// @f4 0x14063c480  shared/havok/TEShavokUtilities.cpp:594
 namespace ns_TESHavokUtilities_ClearPlayerGrabThrownObject {
 class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
@@ -1048,7 +1048,7 @@ void TESHavokUtilities_ClearPlayerGrabThrownObject(bhkNPCollisionObject* apBody)
 }
 }   // namespace ns_TESHavokUtilities_ClearPlayerGrabThrownObject
 
-// @f4 0x14063c4c0
+// @f4 0x14063c4c0  shared/havok/TEShavokUtilities.cpp:585
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
 
 bool TESHavokUtilities_IsPlayerGrabThrownObject(void* object)
@@ -1061,7 +1061,7 @@ bool TESHavokUtilities_IsPlayerGrabThrownObject(void* object)
     return false;
 }
 
-// @f4 0x14063c530
+// @f4 0x14063c530  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_TEShavokUtilities {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1451,7 +1451,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_TEShavokUtilities
 
-// @f4 0x14063cf90
+// @f4 0x14063cf90  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -1549,7 +1549,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* queryCont
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities
 
-// @f4 0x14063d1d0
+// @f4 0x14063d1d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -1775,7 +1775,7 @@ void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryC
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities
 
-// @f4 0x14063d510
+// @f4 0x14063d510  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -1790,7 +1790,7 @@ void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(hknpCollisionQue
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities
 
-// @f4 0x14063d580
+// @f4 0x14063d580  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2338,7 +2338,7 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14063e400
+// @f4 0x14063e400  shared/havok/TEShavokUtilities.cpp:304
 uint64_t bhkNPCollisionObject_GetShape(uint64_t);
 uint64_t bhkUtilFunctions_GetTriangleCountOfShape(uint64_t);
 
@@ -2351,7 +2351,7 @@ uint32_t TEShavokUtilities_lambda_b390bd1b_operator_call(uint64_t self, uint64_t
     return 0;
 }
 
-// @f4 0x14063e440
+// @f4 0x14063e440  shared/havok/TEShavokUtilities.cpp:369
 namespace ns_TEShavokUtilities_lambda_622235e1_operator_call {
 struct hknpBody
 {
@@ -2395,7 +2395,7 @@ int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* apColObj)
 }
 }   // namespace ns_TEShavokUtilities_lambda_622235e1_operator_call
 
-// @f4 0x14063e4d0
+// @f4 0x14063e4d0  shared/havok/TEShavokUtilities.cpp:399
 namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call {
 float bhkNPCollisionObject_GetMass(uint64_t);
 
@@ -2417,7 +2417,7 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t
 }
 }   // namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call
 
-// @f4 0x14063eb00
+// @f4 0x14063eb00  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2429,7 +2429,7 @@ bool TEShavokUtilities_lambda_dcd4d85f_operator_call(uint32_t* key, uint64_t* va
     return false;
 }
 
-// @f4 0x14063eb80
+// @f4 0x14063eb80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_16ae1485_operator_call {
 extern char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* registry, void* item, uint32_t value);
@@ -2449,7 +2449,7 @@ bool ItemRegisterVisitor::operator()(void* const& item) const
 }
 }   // namespace ns_TEShavokUtilities_lambda_16ae1485_operator_call
 
-// @f4 0x14063ec10
+// @f4 0x14063ec10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TEShavokUtilities_lambda_88ea4e13_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2477,7 +2477,7 @@ bool TEShavokUtilities_lambda_88ea4e13_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_TEShavokUtilities_lambda_88ea4e13_operator_call
 
-// @f4 0x14063ec60
+// @f4 0x14063ec60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2497,7 +2497,7 @@ bool TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl
 
-// @f4 0x14063ece0
+// @f4 0x14063ece0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -2507,7 +2507,7 @@ bool TEShavokUtilities_lambda_3a4f4276_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14063ed00
+// @f4 0x14063ed00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2521,7 +2521,7 @@ bool TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TEShavokUtilities_lambda_3a4f4276_helper_func_cdecl
 
-// @f4 0x14063ed30
+// @f4 0x14063ed30  bshavok/bhkNPCollisionObject.h:292
 namespace ns_bhkNPCollisionObject_GetProperty_unsigned_int {
 struct hknpBodyId
 {
@@ -2634,7 +2634,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_unsigned_int(unsigne
 }
 }   // namespace ns_bhkNPCollisionObject_GetProperty_unsigned_int
 
-// @f4 0x14063ee00
+// @f4 0x14063ee00  bshavok/bhkNPCollisionObject.h:292
 namespace ns_bhkNPCollisionObject_GetProperty_float {
 struct hknpBodyId
 {
@@ -2747,7 +2747,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_float(unsigned short
 }
 }   // namespace ns_bhkNPCollisionObject_GetProperty_float
 
-// @f4 0x14063f110
+// @f4 0x14063f110  bshavok/bhkNPCollisionObject.h:316
 namespace ns_bhkNPCollisionObject_SetProperty_unsigned_int {
 // addr: 0x14063f190
 // src: public symbol names, PC_PDB_2019 0x14063f190
@@ -2805,7 +2805,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_SetProperty_unsigned_int(unsigne
 }
 }   // namespace ns_bhkNPCollisionObject_SetProperty_unsigned_int
 
-// @f4 0x14063f190
+// @f4 0x14063f190  bshavok/bhkNPCollisionObject.h:316
 namespace ns_bhkNPCollisionObject_SetProperty_float {
 // addr: 0x14063f190
 // src: public symbol names, PC_PDB_2019 0x14063f190
@@ -2863,7 +2863,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_SetProperty_float(unsigned short
 }
 }   // namespace ns_bhkNPCollisionObject_SetProperty_float
 
-// @f4 0x14063f210
+// @f4 0x14063f210  bshavok/bhkNPCollisionObject.h:316
 namespace ns_bhkNPCollisionObject_SetProperty_bool {
 // addr: 0x14063f190
 // src: public symbol names, PC_PDB_2019 0x14063f190
@@ -2921,7 +2921,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_SetProperty_bool(unsigned short 
 }
 }   // namespace ns_bhkNPCollisionObject_SetProperty_bool
 
-// @f4 0x14063f290
+// @f4 0x14063f290  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8 {
 struct Node;
 struct Leaf;
@@ -3021,7 +3021,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8
 
-// @f4 0x14063f370
+// @f4 0x14063f370  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26 {
 struct Node;
 struct Context;
@@ -3072,7 +3072,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26
 
-// @f4 0x14063f450
+// @f4 0x14063f450  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_622235e1 {
 struct Node;
 struct Context;
@@ -3123,7 +3123,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_622235e1(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_622235e1
 
-// @f4 0x14063f530
+// @f4 0x14063f530  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b {
 extern "C" void* bhkNPCollisionObject_GetShape(void* c);
 extern "C" uint32_t bhkUtilFunctions_GetTriangleCountOfShape(void* p);
@@ -3203,7 +3203,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b390bd1b
 
-// @f4 0x14063f600
+// @f4 0x14063f600  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df {
 struct Node;
 struct Context;
@@ -3254,7 +3254,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f5df66df
 
-// @f4 0x14063f8c0
+// @f4 0x14063f8c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities {
 struct hkVector4
 {
@@ -3347,7 +3347,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(CollisionDe
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities
 
-// @f4 0x14063fa40
+// @f4 0x14063fa40  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:276
 namespace ns_hknpBodyManager_getProperty_unsigned_int {
 // The lookup table that owns the bit set and its entries.  src: reasoned name
 struct BitTable
@@ -3383,7 +3383,7 @@ unsigned int* hknpBodyManager_getProperty_unsigned_int(void* aOwner, hknpBodyId 
 }
 }   // namespace ns_hknpBodyManager_getProperty_unsigned_int
 
-// @f4 0x14063faa0
+// @f4 0x14063faa0  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:276
 namespace ns_hknpBodyManager_getProperty_float {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -3564,7 +3564,7 @@ public:
 template float* hknpBodyManager::getProperty<float>(hknpBodyId id, hkUint16 key) const;
 }   // namespace ns_hknpBodyManager_getProperty_float
 
-// @f4 0x14063fb00
+// @f4 0x14063fb00  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:276
 namespace ns_hknpBodyManager_getProperty_bool {
 struct hknpBodyId { unsigned m_value; };
 template<class Key> struct hkMapOperations {};
@@ -3608,7 +3608,7 @@ public:
 template bool* hknpBodyManager::getProperty<bool>(hknpBodyId, unsigned short) const;
 }   // namespace ns_hknpBodyManager_getProperty_bool
 
-// @f4 0x14063fb60
+// @f4 0x14063fb60  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_unsigned_int {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
@@ -3650,7 +3650,7 @@ void hknpWorld::hknpWorld_setBodyProperty_unsigned_int(hknpBodyId bodyId, unsign
 }
 }   // namespace ns_hknpWorld_setBodyProperty_unsigned_int
 
-// @f4 0x14063fbd0
+// @f4 0x14063fbd0  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_float {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
@@ -3692,7 +3692,7 @@ void hknpWorld::hknpWorld_setBodyProperty_float(hknpBodyId bodyId, unsigned shor
 }
 }   // namespace ns_hknpWorld_setBodyProperty_float
 
-// @f4 0x14063fc40
+// @f4 0x14063fc40  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_bool {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
@@ -3734,7 +3734,7 @@ void hknpWorld::hknpWorld_setBodyProperty_bool(hknpBodyId bodyId, unsigned short
 }
 }   // namespace ns_hknpWorld_setBodyProperty_bool
 
-// @f4 0x14063fcb0
+// @f4 0x14063fcb0  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:244
 namespace ns_hknpBodyManager_setProperty_unsigned_int {
 struct Chunk
 {
@@ -3783,7 +3783,7 @@ void hknpBodyManager::hknpBodyManager_setProperty_unsigned_int(hknpBodyId bodyId
 }
 }   // namespace ns_hknpBodyManager_setProperty_unsigned_int
 
-// @f4 0x14063fd90
+// @f4 0x14063fd90  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:244
 namespace ns_hknpBodyManager_setProperty_float {
 class hkMemoryAllocator;
 
@@ -3850,7 +3850,7 @@ void hknpBodyManager::setProperty<float>(hknpBodyId bodyId, unsigned short key, 
 }
 }   // namespace ns_hknpBodyManager_setProperty_float
 
-// @f4 0x14063fe70
+// @f4 0x14063fe70  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:244
 namespace ns_hknpBodyManager_setProperty_bool {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -4019,7 +4019,7 @@ public:
 template void hknpBodyManager::setProperty<bool>(hknpBodyId id, hkUint16 key, const bool& value);
 }   // namespace ns_hknpBodyManager_setProperty_bool
 
-// @f4 0x14063ff60
+// @f4 0x14063ff60  Havok/physics/physics/collide/shape/hknpshapekeyiterator.inl:13
 namespace ns_hknpShapeKeyIterator_64_ctor {
 struct hknpShape
 {
@@ -4063,7 +4063,7 @@ Holder* hknpShapeKeyIterator_64_ctor(Holder* self, hknpShape* shape, const GetSh
 }
 }   // namespace ns_hknpShapeKeyIterator_64_ctor
 
-// @f4 0x1429d9be0
+// @f4 0x1429d9be0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities();
 int atexit_atonexit(void (*callback)());
@@ -4081,7 +4081,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShav
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities);
 }
 
-// @f4 0x1429d9c10
+// @f4 0x1429d9c10  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -4089,7 +4089,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9c20
+// @f4 0x1429d9c20  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
@@ -4097,7 +4097,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtil
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities);
 }
 
-// @f4 0x1429d9c30
+// @f4 0x1429d9c30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities;
 void* atexit_atonexit(void*);
@@ -4107,7 +4107,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtili
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities
 
-// @f4 0x1429d9c40
+// @f4 0x1429d9c40  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities;
 void* atexit_atonexit(void*);
 
@@ -4115,7 +4115,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities(voi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities);
 }
 
-// @f4 0x1429d9c50
+// @f4 0x1429d9c50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TEShavokUtilities {
 extern float DEG_1_TEShavokUtilities;
 extern float real_41700000;
@@ -4127,7 +4127,7 @@ void init_DEG_15_TEShavokUtilities()
 }
 }   // namespace ns_init_DEG_15_TEShavokUtilities
 
-// @f4 0x1429d9c70
+// @f4 0x1429d9c70  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TEShavokUtilities;
 extern float DEG_1_TEShavokUtilities;
 
@@ -4136,7 +4136,7 @@ void init_DEG_1_TEShavokUtilities()
     DEG_1_TEShavokUtilities = DEG_TO_RAD_TEShavokUtilities;
 }
 
-// @f4 0x1429d9c90
+// @f4 0x1429d9c90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TEShavokUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4145,7 +4145,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TEShavokUtilities()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TEShavokUtilities, 0);
 }
 
-// @f4 0x1429d9ca0
+// @f4 0x1429d9ca0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_TEShavokUtilities;
 extern float fBS2HkScaleSC_TEShavokUtilities;
 
@@ -4155,7 +4155,7 @@ float init_bhkConvert_fBS2HkScaleSC_TEShavokUtilities()
     return 1.0f / fHk2BSScaleSC_TEShavokUtilities;
 }
 
-// @f4 0x1429d9cc0
+// @f4 0x1429d9cc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities {
 extern float DEG_15_TEShavokUtilities;
 extern float fMaxAngleToConsiderForwardC_TEShavokUtilities;
@@ -4166,7 +4166,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TEShavokUtilities
 
-// @f4 0x1429d9ce0
+// @f4 0x1429d9ce0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_TEShavokUtilities;
 extern float fSmallAngleS_TEShavokUtilities;
 
@@ -4175,7 +4175,7 @@ void init_Movement_Constants_fSmallAngleS_TEShavokUtilities()
     fSmallAngleS_TEShavokUtilities = DEG_1_TEShavokUtilities;
 }
 
-// @f4 0x1429d9d00
+// @f4 0x1429d9d00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities {
 extern float DEG_1_TEShavokUtilities;
 extern float fSmallAngleSpeedS_TEShavokUtilities;
@@ -4186,7 +4186,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TEShavokUtilities
 
-// @f4 0x1429d9d20
+// @f4 0x1429d9d20  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_TEShavokUtilities;
 extern float vBS2HkScaleSC_TEShavokUtilities;
 extern float vBS2HkScaleSC_m128_f32_1_TEShavokUtilities;
@@ -4199,7 +4199,7 @@ void init_bhkConvert_vBS2HkScaleSC_TEShavokUtilities()
 	vBS2HkScaleSC_m128_f32_2_TEShavokUtilities = fBS2HkScaleSC_TEShavokUtilities;
 }
 
-// @f4 0x1429d9d50
+// @f4 0x1429d9d50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities {
 extern float fHk2BSScaleSC_TEShavokUtilities;
 extern float vHk2BSScaleSC_TEShavokUtilities;

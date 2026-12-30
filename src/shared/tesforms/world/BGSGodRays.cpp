@@ -8,7 +8,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/NiColor.h"
 
-// @f4 0x140373960
+// @f4 0x140373960  shared/tesforms/world/BGSGodRays.cpp:32
 namespace ns_BGSGodRays_ctor {
 // BGSGodRays_ctor: BGSGodRays constructor: builds the form base, then sets the default ray
 // colours and parameters and the form type, and initialises the form.
@@ -53,7 +53,7 @@ BGSGodRays* BGSGodRays::BGSGodRays_ctor()
 }
 }   // namespace ns_BGSGodRays_ctor
 
-// @f4 0x140373a00
+// @f4 0x140373a00  shared/tesforms/world/BGSGodRays.cpp:41
 namespace ns_BGSGodRays_dtor {
 struct GodRaysData
 {
@@ -78,7 +78,7 @@ void BGSGodRays_dtor(BGSGodRays* apThis)
 }
 }   // namespace ns_BGSGodRays_dtor
 
-// @f4 0x140373a30
+// @f4 0x140373a30  shared/tesforms/world/BGSGodRays.cpp:54
 namespace ns_BGSGodRays_Load {
 enum ChunkID
 {
@@ -291,7 +291,7 @@ bool BGSGodRays::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSGodRays_Load
 
-// @f4 0x140373c10
+// @f4 0x140373c10  shared/tesforms/world/BGSGodRays.cpp:47
 namespace ns_BGSGodRays_ClearData {
 struct BGSGodRays;
 
@@ -309,7 +309,7 @@ void BGSGodRays_ClearData(BGSGodRays* apArg1)
 }
 }   // namespace ns_BGSGodRays_ClearData
 
-// @f4 0x140373c20
+// @f4 0x140373c20  shared/tesforms/world/BGSGodRays.cpp:89
 namespace ns_BGSGodRays_GodRaysData_LoadFrom {
 struct RayColor {
     float red, green, blue;
@@ -359,7 +359,7 @@ void ReadGodRaysData(GodRaysData* data, FormDataReader* arStreamer)
 }
 }   // namespace ns_BGSGodRays_GodRaysData_LoadFrom
 
-// @f4 0x140374040
+// @f4 0x140374040  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSGodRays_157_ctor {
 class BGSGodRays;
 
@@ -384,7 +384,7 @@ ConcreteFormFactory<BGSGodRays, 157>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_ctor
 
-// @f4 0x140374120
+// @f4 0x140374120  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSGodRays_157_dtor {
 class BGSGodRays;
 
@@ -513,7 +513,7 @@ void* BGSGodRays_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x1403742d0
+// @f4 0x1403742d0  shared/tesforms/world/BGSGodRays.h:100
 namespace ns_BGSGodRays_GodRaysData_Clear {
 extern "C" __declspec(dllimport) int memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -560,7 +560,7 @@ void BGSGodRays::GodRaysData::Clear()
 }
 }   // namespace ns_BGSGodRays_GodRaysData_Clear
 
-// @f4 0x140374390
+// @f4 0x140374390  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSGodRays_157_Create {
 struct MemoryManager;
 struct BGSGodRays;
@@ -588,7 +588,7 @@ BGSGodRays* GodRaysFactory::ConcreteFormFactory_BGSGodRays_157_Create() const
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_Create
 
-// @f4 0x1403743e0
+// @f4 0x1403743e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -600,7 +600,7 @@ ENUM_FORM_ID GetBGSGodRaysFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormID
 
-// @f4 0x1403743f0
+// @f4 0x1403743f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -612,7 +612,7 @@ void* ConcreteFormFactory_BGSGodRays_157_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormName
 
-// @f4 0x140374400
+// @f4 0x140374400  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -624,7 +624,7 @@ OBJECT_CATEGORY_TYPE GetBGSGodRaysFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectCategory
 
-// @f4 0x140374410
+// @f4 0x140374410  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -636,7 +636,7 @@ void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectName
 
-// @f4 0x140374420
+// @f4 0x140374420  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -646,7 +646,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectT
     return static_cast<OBJECT_TYPE>(125);
 }
 
-// @f4 0x1429cab10
+// @f4 0x1429cab10  shared/tesforms/world/BGSGodRays.cpp:27
 extern void* sGodRaysFactory;
 extern void* ConcreteObjectFormFactory_BGSGodRays_157_125_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

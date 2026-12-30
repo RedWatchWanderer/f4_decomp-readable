@@ -4,7 +4,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141aac230
+// @f4 0x141aac230  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1294
 namespace ns_hkMath_twoSin {
 // src: PC_PDB_2019 0x141aac230
 // Body: hkPlanarPrelude.h, transcribed against the pack's data symbols.
@@ -124,7 +124,7 @@ __m128d twoSin(const __m128d& inX)
 }  // namespace hkMath
 }   // namespace ns_hkMath_twoSin
 
-// @f4 0x141aac400
+// @f4 0x141aac400  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1509
 namespace ns_hkMath_twoCos {
 // src: PC_PDB_2019 0x141aac400
 // Body: hkPlanarPrelude.h, transcribed against the pack's data symbols.
@@ -243,7 +243,7 @@ __m128d twoCos(const __m128d& inX)
 }  // namespace hkMath
 }   // namespace ns_hkMath_twoCos
 
-// @f4 0x141aac5b0
+// @f4 0x141aac5b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1611
 namespace ns_hkMath_twoSinCos {
 // src: PC_PDB_2019 0x141aac5b0
 // Body: hkPlanarPrelude.h, transcribed against the pack's data symbols.
@@ -379,7 +379,7 @@ void twoSinCos(const __m128d& inX, __m128d& s, __m128d& c)
 }  // namespace hkMath
 }   // namespace ns_hkMath_twoSinCos
 
-// @f4 0x141aac7d0
+// @f4 0x141aac7d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1908
 namespace ns_hkMath_twoAsin {
 // src: PC_PDB_2019 0x141aac7d0
 // Body: hkPlanarPrelude.h, transcribed against the pack's data symbols.
@@ -505,7 +505,7 @@ __m128d twoAsin(const __m128d& xx)
 }  // namespace hkMath
 }   // namespace ns_hkMath_twoAsin
 
-// @f4 0x141aacfd0
+// @f4 0x141aacfd0  Havok/common/base/math/quaternion/hkQuaterniond.cpp:26
 namespace ns_hkQuaterniond_setAxisAngle_double {
 
 
@@ -526,7 +526,7 @@ void hkQuaterniond::setAxisAngle(const hkVector4d& axis, double angle)
 }
 }   // namespace ns_hkQuaterniond_setAxisAngle_double
 
-// @f4 0x141aad000
+// @f4 0x141aad000  Havok/common/base/math/quaternion/hkQuaterniond.cpp:15
 namespace ns_hkQuaterniond_setAxisAngle_hkSimdDouble64 {
 extern const __m128i hkMath_hkSse_intOne;
 extern const __m128d hkMath_hkSse_D_sinCoeff0;
@@ -658,7 +658,7 @@ void setQuaternionAxisAngle(hkQuaterniond& rotation, hkVector4dParameter axis, h
 }
 }   // namespace ns_hkQuaterniond_setAxisAngle_hkSimdDouble64
 
-// @f4 0x141aad310
+// @f4 0x141aad310  Havok/common/base/math/quaternion/hkQuaterniond.cpp:86
 namespace ns_hkQuaterniond_setFromEulerAngles_double {
 
 
@@ -680,7 +680,7 @@ void hkQuaterniond::setFromEulerAngles(double roll, double pitch, double yaw)
 }
 }   // namespace ns_hkQuaterniond_setFromEulerAngles_double
 
-// @f4 0x141aadd90
+// @f4 0x141aadd90  Havok/common/base/math/quaternion/hkQuaterniond.cpp:138
 namespace ns_hkQuaterniond_set {
 // src: PC_PDB_2019 0x141aadd90
 
@@ -750,7 +750,7 @@ void hkQuaterniond::LocalSet(const hkRotationd& r)
 }
 }   // namespace ns_hkQuaterniond_set
 
-// @f4 0x141aaf230
+// @f4 0x141aaf230  Havok/common/base/math/quaternion/hkQuaterniond.cpp:120
 namespace ns_hkQuaterniond_getAngleSr {
 extern __declspec(align(16)) const long long linearLimit_hkQuaterniond[2];
 extern __declspec(align(16)) const long long limit_hkQuaterniond[2];
@@ -891,7 +891,7 @@ hkSimdDouble64 hkQuaterniond::getAngleSr() const
 }
 }   // namespace ns_hkQuaterniond_getAngleSr
 
-// @f4 0x141aaf4e0
+// @f4 0x141aaf4e0  Havok/common/base/math/quaternion/hkQuaterniond.cpp:143
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -909,7 +909,7 @@ void setQuaterniondFlippedRotation(hkQuaterniond& rotation, hkVector4dParameter 
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141aaf730
+// @f4 0x141aaf730  Havok/common/base/math/vector/hkVector4d.inl:381
 namespace ns_hkVector4d_getIndexOfMaxComponent_3 {
 extern "C" const unsigned char hkVector4Comparison_maskToLastIndex_2[16];
 extern "C" const __declspec(align(16)) __int64 hkVector4dComparison_maskToComparison_2[2];
@@ -990,7 +990,7 @@ int hkVector4d::getIndexOfMaxComponent3() const
 }
 }   // namespace ns_hkVector4d_getIndexOfMaxComponent_3
 
-// @f4 0x141ab06b0
+// @f4 0x141ab06b0  Havok/common/base/math/vector/sse/hkssevector4util_d.inl:66
 #pragma push_macro("K")
 namespace ns_hkVector4UtilImpl_double_sinCos {
 extern const __declspec(align(16)) double hkMath_hkSse_D_signMask[2];

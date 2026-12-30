@@ -10,7 +10,7 @@
 #include "MemoryManager.h"
 #include "types/NiCamera.h"
 
-// @f4 0x140678580
+// @f4 0x140678580  shared/facegen/BSFaceGenManager.cpp:277
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);

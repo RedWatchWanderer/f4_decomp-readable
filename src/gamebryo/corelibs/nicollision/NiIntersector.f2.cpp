@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 
-// @f4 0x141bfbcc0
+// @f4 0x141bfbcc0  gamebryo/corelibs/nicollision/NiIntersector.cpp:48
 struct Point3
 {
     float x, y, z;

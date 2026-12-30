@@ -11,7 +11,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140d07330
+// @f4 0x140d07330  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:49
 namespace ns_BGSLoadGameSubBuffer_LoadCharController {
 class bhkCharacterController;
 class AIProcess;
@@ -161,7 +161,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
 }
 }   // namespace ns_BGSLoadGameSubBuffer_LoadCharController
 
-// @f4 0x140d07b50
+// @f4 0x140d07b50  game/savegame/buffers/BGSLoadGameSubBuffer.cpp:227
 namespace ns_BGSSaveLoadQueuedSubBufferMap_QueueSubBuffer {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141c46230
+// @f4 0x141c46230  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:28
 void NiObjectNET_LoadBinary();
 
 void NiSequenceStreamHelper_LoadBinary(void)
@@ -15,7 +15,7 @@ void NiSequenceStreamHelper_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c46240
+// @f4 0x141c46240  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:33
 void NiObjectNET_LinkObject();
 
 void NiSequenceStreamHelper_LinkObject(void)
@@ -24,7 +24,7 @@ void NiSequenceStreamHelper_LinkObject(void)
     return;
 }
 
-// @f4 0x141c46250
+// @f4 0x141c46250  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:38
 void NiObjectNET_RegisterStreamables();
 
 void NiSequenceStreamHelper_RegisterStreamables(void)
@@ -33,7 +33,7 @@ void NiSequenceStreamHelper_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c46260
+// @f4 0x141c46260  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:43
 void NiObjectNET_SaveBinary();
 
 void NiSequenceStreamHelper_SaveBinary(void)
@@ -42,7 +42,7 @@ void NiSequenceStreamHelper_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c46270
+// @f4 0x141c46270  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:48
 void NiObjectNET_IsEqual();
 
 void NiSequenceStreamHelper_IsEqual(void)
@@ -51,7 +51,7 @@ void NiSequenceStreamHelper_IsEqual(void)
     return;
 }
 
-// @f4 0x141c46280
+// @f4 0x141c46280  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
 namespace ns_NiSequenceStreamHelper_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -98,7 +98,7 @@ void* Create_NiSequenceStreamHelper()
 }
 }   // namespace ns_NiSequenceStreamHelper_CreateObject
 
-// @f4 0x141c46330
+// @f4 0x141c46330  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiSequenceStreamHelper_CreateObject();
 
@@ -108,7 +108,7 @@ void CreateNS_NiSequenceStreamHelper_Create(void)
     return;
 }
 
-// @f4 0x141c46340
+// @f4 0x141c46340  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.h:30
 // Base constructor of the object.
 void NiObjectNET_ctor(ConstructedObject* object);
 
@@ -143,7 +143,7 @@ void* NiSequenceStreamHelper_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c463e0
+// @f4 0x141c463e0  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.h:26
 namespace ns_NiSequenceStreamHelper_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiSequenceStreamHelper_ms_RTTI;
@@ -160,7 +160,7 @@ const NiRTTI* NiSequenceStreamHelper::GetRTTI() const
 }
 }   // namespace ns_NiSequenceStreamHelper_GetRTTI
 
-// @f4 0x142af1cd0
+// @f4 0x142af1cd0  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSequenceStreamHelper_ms_RTTI;

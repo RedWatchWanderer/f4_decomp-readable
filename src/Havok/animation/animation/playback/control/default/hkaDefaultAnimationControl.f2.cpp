@@ -7,7 +7,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x1418dfa00
+// @f4 0x1418dfa00  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:81
 namespace ns_hkaDefaultAnimationControl_update {
 class hkaAnimationBinding : public hkReferencedObject {
 public:
@@ -102,7 +102,7 @@ void hkaDefaultAnimationControl::update(float stepDelta) {
 }
 }   // namespace ns_hkaDefaultAnimationControl_update
 
-// @f4 0x1418dfda0
+// @f4 0x1418dfda0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:227
 namespace ns_hkaDefaultAnimationControl_getFutureTime {
 typedef int8_t hkInt8;
 typedef uint8_t hkUint8;

@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarEntity.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdConvexCellsTree3D[16 * 4];
 
-// @f4 0x141fdc600
+// @f4 0x141fdc600  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.inl:35
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToFirstIndex")
 

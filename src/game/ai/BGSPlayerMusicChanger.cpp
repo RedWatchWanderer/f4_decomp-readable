@@ -12,7 +12,7 @@
 #include "types/BGSMusicType.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140e8fe80
+// @f4 0x140e8fe80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -25,7 +25,7 @@ bool BGSPlayerMusicChanger_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call
 
-// @f4 0x140e8fed0
+// @f4 0x140e8fed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPlayerMusicChanger_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool BGSPlayerMusicChanger_lambda_4b841932_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_4b841932_operator_call
 
-// @f4 0x140e90030
+// @f4 0x140e90030  game/ai/BGSPlayerMusicChanger.cpp:78
 namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorDeathEvent {
 struct NiRefObject
 {
@@ -118,7 +118,7 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
 }
 }   // namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorDeathEvent
 
-// @f4 0x140e900d0
+// @f4 0x140e900d0  game/ai/BGSPlayerMusicChanger.cpp:35
 namespace ns_BGSPlayerMusicChanger_SetPlayer {
 class BGSPlayerMusicChanger;
 class PlayerCharacter;
@@ -137,7 +137,7 @@ extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, Pla
 }
 }   // namespace ns_BGSPlayerMusicChanger_SetPlayer
 
-// @f4 0x140e90120
+// @f4 0x140e90120  game/ai/BGSPlayerMusicChanger.cpp:105
 namespace ns_BGSPlayerMusicChanger_Revert {
 // Description passed with the release request.
 extern char str_empty[];
@@ -174,7 +174,7 @@ void BGSPlayerMusicChanger::Revert()
 }
 }   // namespace ns_BGSPlayerMusicChanger_Revert
 
-// @f4 0x140e90170
+// @f4 0x140e90170  game/ai/BGSPlayerMusicChanger.cpp:116
 struct Object;
 
 struct Object
@@ -190,7 +190,7 @@ void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u18, 0);
 }
 
-// @f4 0x140e90190
+// @f4 0x140e90190  game/ai/BGSPlayerMusicChanger.cpp:123
 namespace ns_BGSPlayerMusicChanger_LoadGame {
 class BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, void* out);
@@ -246,7 +246,7 @@ extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, BGSL
 }
 }   // namespace ns_BGSPlayerMusicChanger_LoadGame
 
-// @f4 0x140e90270
+// @f4 0x140e90270  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPlayerMusicChanger_lambda_60cd2542_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -268,7 +268,7 @@ bool BGSPlayerMusicChanger_lambda_60cd2542_operator_call(HandleOwner* owner, voi
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_60cd2542_operator_call
 
-// @f4 0x140e902f0
+// @f4 0x140e902f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPlayerMusicChanger_lambda_7278915a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -281,7 +281,7 @@ bool BGSPlayerMusicChanger_lambda_7278915a_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_7278915a_operator_call
 
-// @f4 0x140e90380
+// @f4 0x140e90380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -293,7 +293,7 @@ bool BGSPlayerMusicChanger_lambda_03c74f57_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_operator_call
 
-// @f4 0x140e903a0
+// @f4 0x140e903a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -305,7 +305,7 @@ bool BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl
 
-// @f4 0x140e903f0
+// @f4 0x140e903f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -325,7 +325,7 @@ bool BGSPlayerMusicChanger_lambda_ae169a77_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_operator_call
 
-// @f4 0x140e90440
+// @f4 0x140e90440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -345,7 +345,7 @@ bool BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl
 
-// @f4 0x140e90510
+// @f4 0x140e90510  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -359,7 +359,7 @@ int Find_BGSActorDeathEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t star
     return result;
 }
 
-// @f4 0x140e90560
+// @f4 0x140e90560  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSActorDeathEvent {
 struct PointerArray {
     void** elements;
@@ -379,7 +379,7 @@ int32_t Find_BSTEventSink_BGSActorDeathEvent(PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_BGSActorDeathEvent
 
-// @f4 0x140e905b0
+// @f4 0x140e905b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BGSActorDeathEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSActorDeathEvent;  // BSTEventSink<BGSActorDeathEvent>
 
@@ -406,7 +406,7 @@ bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& arArray, BSTEventSinkBGSA
 }
 }   // namespace ns_IsInArray_BGSActorDeathEvent_ArrayEqualFunctor
 
-// @f4 0x140e90610
+// @f4 0x140e90610  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BGSActorDeathEvent {
 struct BSTEventSinkBGSActorDeathEvent;  // BSTEventSink<BGSActorDeathEvent>
 
@@ -428,7 +428,7 @@ bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& arArray, BSTEventSinkBGSA
 }
 }   // namespace ns_IsInArray_BSTEventSink_BGSActorDeathEvent
 
-// @f4 0x140e90690
+// @f4 0x140e90690  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -451,7 +451,7 @@ uint32_t BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add(Poin
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140e906f0
+// @f4 0x140e906f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSActorDeathEvent {
 struct BSTEventSinkBGSActorDeathEvent;  // BSTEventSink<BGSActorDeathEvent>
 
@@ -469,7 +469,7 @@ uint32_t BSTEventSinkBGSActorDeathEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSActorDeathEvent
 
-// @f4 0x140e90740
+// @f4 0x140e90740  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkBGSActorDeathEvent;  // BSTEventSink<BGSActorDeathEvent>
 
@@ -485,7 +485,7 @@ void BSTEventSinkBGSActorDeathEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140e90770
+// @f4 0x140e90770  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSActorDeathEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -565,7 +565,7 @@ void BSTEventSource_BGSActorDeathEvent_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_BGSActorDeathEvent_RegisterSink
 
-// @f4 0x140e90920
+// @f4 0x140e90920  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BGSActorDeathEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -580,7 +580,7 @@ void BSTArray_RemoveFast_BGSActorDeathEvent(void* storage, uint32_t first, uint3
     array->elements.size -= count;
 }
 
-// @f4 0x142aa9240
+// @f4 0x142aa9240  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPlayerMusicChanger {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPlayerMusicChanger();
@@ -600,7 +600,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPla
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPlayerMusicChanger
 
-// @f4 0x142aa9270
+// @f4 0x142aa9270  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -609,7 +609,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa9280
+// @f4 0x142aa9280  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPlayerMusicChanger {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
@@ -621,7 +621,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPlayerMusi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPlayerMusicChanger
 
-// @f4 0x142aa9290
+// @f4 0x142aa9290  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPlayerMusicChanger {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
@@ -633,7 +633,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPlay
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPlayerMusicChanger
 
-// @f4 0x142aa92a0
+// @f4 0x142aa92a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusicChanger {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
@@ -645,7 +645,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusic
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPlayerMusicChanger
 
-// @f4 0x142aa92b0
+// @f4 0x142aa92b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
 
@@ -655,7 +655,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicCh
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPlayerMusicChanger);
 }
 
-// @f4 0x142aa92c0
+// @f4 0x142aa92c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger();
 void atexit_atonexit(void (*cleanup)());
@@ -667,7 +667,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPlayerMusicChanger
 
-// @f4 0x142aa92d0
+// @f4 0x142aa92d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPlayerMusicChanger {
 extern float DEG_1_BGSPlayerMusicChanger;
 extern float real_41700000;
@@ -679,7 +679,7 @@ void init_DEG_15_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_DEG_15_BGSPlayerMusicChanger
 
-// @f4 0x142aa92f0
+// @f4 0x142aa92f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSPlayerMusicChanger {
 extern float DEG_TO_RAD_BGSPlayerMusicChanger;
 extern float DEG_1_BGSPlayerMusicChanger;
@@ -690,7 +690,7 @@ void init_DEG_1_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_DEG_1_BGSPlayerMusicChanger
 
-// @f4 0x142aa9310
+// @f4 0x142aa9310  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPlayerMusicChanger[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -699,7 +699,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPlayerMusicChanger()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPlayerMusicChanger, 0);
 }
 
-// @f4 0x142aa9320
+// @f4 0x142aa9320  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPlayerMusicChanger {
 extern float fHk2BSScaleSC_BGSPlayerMusicChanger;
 extern float fBS2HkScaleSC_BGSPlayerMusicChanger;
@@ -711,7 +711,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSPlayerMusicChanger
 
-// @f4 0x142aa9340
+// @f4 0x142aa9340  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPlayerMusicChanger {
 extern float DEG_15_BGSPlayerMusicChanger;
 extern float fMaxAngleToConsiderForwardC_BGSPlayerMusicChanger;
@@ -722,7 +722,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSPlayerMusicChanger
 
-// @f4 0x142aa9360
+// @f4 0x142aa9360  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSPlayerMusicChanger {
 extern float DEG_1_BGSPlayerMusicChanger;
 extern float fSmallAngleS_BGSPlayerMusicChanger;
@@ -733,7 +733,7 @@ void init_Movement_Constants_fSmallAngleS_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSPlayerMusicChanger
 
-// @f4 0x142aa9380
+// @f4 0x142aa9380  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSPlayerMusicChanger;
 extern float fSmallAngleSpeedS_BGSPlayerMusicChanger;
 
@@ -742,7 +742,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSPlayerMusicChanger()
     fSmallAngleSpeedS_BGSPlayerMusicChanger = DEG_1_BGSPlayerMusicChanger;
 }
 
-// @f4 0x142aa93a0
+// @f4 0x142aa93a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSPlayerMusicChanger {
 extern float fBS2HkScaleSC_BGSPlayerMusicChanger;
 extern float vBS2HkScaleSC_BGSPlayerMusicChanger;
@@ -757,7 +757,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSPlayerMusicChanger()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSPlayerMusicChanger
 
-// @f4 0x142aa93d0
+// @f4 0x142aa93d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPlayerMusicChanger {
 extern float fHk2BSScaleSC_BGSPlayerMusicChanger;
 extern float vHk2BSScaleSC_BGSPlayerMusicChanger;

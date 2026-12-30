@@ -8,7 +8,7 @@
 #include "AIProcess.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x140bd4620
+// @f4 0x140bd4620  game/interface/menus/VATSMenu.cpp:248
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

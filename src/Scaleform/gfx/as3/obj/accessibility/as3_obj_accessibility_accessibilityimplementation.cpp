@@ -4,7 +4,7 @@
 #include "shared/Counted.h"
 #include "shared/Less.h"
 
-// @f4 0x1423bc480
+// @f4 0x1423bc480  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isimpletextselection.cpp:60
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -94,7 +94,7 @@ Pickable<ClassTraits::fl_accessibility::ISimpleTextSelection> ClassTraits::fl_ac
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_MakeClassTraits
 
-// @f4 0x1423bc560
+// @f4 0x1423bc560  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:97
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -197,7 +197,7 @@ Pickable<ClassTraits::fl_accessibility::AccessibilityProperties> ClassTraits::fl
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_MakeClassTraits
 
-// @f4 0x1423bc640
+// @f4 0x1423bc640  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibility.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -299,7 +299,7 @@ Pickable<ClassTraits::fl_accessibility::Accessibility> ClassTraits::fl_accessibi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_MakeClassTraits
 
-// @f4 0x1423bc730
+// @f4 0x1423bc730  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isearchabletext.cpp:58
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -389,7 +389,7 @@ Pickable<ClassTraits::fl_accessibility::ISearchableText> ClassTraits::fl_accessi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_MakeClassTraits
 
-// @f4 0x1423bc810
+// @f4 0x1423bc810  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:121
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -492,7 +492,7 @@ Pickable<ClassTraits::fl_accessibility::AccessibilityImplementation> ClassTraits
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_MakeClassTraits
 
-// @f4 0x1423bc8f0
+// @f4 0x1423bc8f0  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation(void* apThis)
@@ -501,7 +501,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityImplementation(void* 
 	return apThis;
 }
 
-// @f4 0x1423bc910
+// @f4 0x1423bc910  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties(void* apThis)
@@ -510,7 +510,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_AccessibilityProperties(void* apTh
 	return apThis;
 }
 
-// @f4 0x1423bc930
+// @f4 0x1423bc930  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -522,7 +522,7 @@ void Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation(void* a_first, voi
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423bc940
+// @f4 0x1423bc940  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -534,7 +534,7 @@ void Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties(void* a_first, void* a
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1423bc970
+// @f4 0x1423bc970  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibility.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_vftable[];
@@ -556,7 +556,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor
 
-// @f4 0x1423bc9a0
+// @f4 0x1423bc9a0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibility.cpp:35
 namespace ns_Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable[];
@@ -578,7 +578,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_accessibi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor
 
-// @f4 0x1423bc9d0
+// @f4 0x1423bc9d0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:114
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_vftable[];
@@ -600,7 +600,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor
 
-// @f4 0x1423bca00
+// @f4 0x1423bca00  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:92
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_vftable[];
@@ -622,7 +622,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ac
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor
 
-// @f4 0x1423bca30
+// @f4 0x1423bca30  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor {
 struct AccessibilityImplementation
 {
@@ -644,7 +644,7 @@ AccessibilityImplementation* Scaleform_GFx_AS3_Instances_fl_accessibility_Access
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor
 
-// @f4 0x1423bca60
+// @f4 0x1423bca60  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:90
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_vftable[];
@@ -666,7 +666,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor
 
-// @f4 0x1423bca90
+// @f4 0x1423bca90  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:68
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_vftable[];
@@ -688,7 +688,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ac
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor
 
-// @f4 0x1423bcac0
+// @f4 0x1423bcac0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:43
 namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor {
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_vftable;
@@ -754,7 +754,7 @@ extern "C" AccessibilityProperties* Scaleform_GFx_AS3_Instances_fl_accessibility
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor
 
-// @f4 0x1423bcb50
+// @f4 0x1423bcb50  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isearchabletext.cpp:51
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_vftable[];
@@ -776,7 +776,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor
 
-// @f4 0x1423bcb80
+// @f4 0x1423bcb80  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isimpletextselection.cpp:53
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_vftable[];
@@ -1509,7 +1509,7 @@ ISimpleTextSelection* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleText
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scalar_deleting_dtor
 
-// @f4 0x1423bd1d0
+// @f4 0x1423bd1d0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.h:136
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* param);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* param);
@@ -1545,7 +1545,7 @@ extern "C" Result** Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_Accessibil
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeInstance
 
-// @f4 0x1423bd250
+// @f4 0x1423bd250  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.h:115
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void *parent, void *key);
 
@@ -1559,7 +1559,7 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties
     return slot;
 }
 
-// @f4 0x1423bd2a0
+// @f4 0x1423bd2a0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:99
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* self);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* arg);
@@ -1589,7 +1589,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityI
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_MakeObject
 
-// @f4 0x1423bd310
+// @f4 0x1423bd310  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:75
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);

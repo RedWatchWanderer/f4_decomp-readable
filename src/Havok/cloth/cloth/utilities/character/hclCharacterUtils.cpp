@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hclCharacterUtils.h"
 
-// @f4 0x141dddfa0
+// @f4 0x141dddfa0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:23
 namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
 // hclCharacterUtils_constructInstanceToDataCollidableMap: 199 bytes.
 // Real name (PC_PDB_2019): hclCharacterUtils::constructInstanceToDataCollidableMap
@@ -85,7 +85,7 @@ void hclCharacterUtils::constructInstanceToDataCollidableMap(const hclClothInsta
 }
 }   // namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap
 
-// @f4 0x141dde070
+// @f4 0x141dde070  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:44
 namespace ns_hclCharacterUtils_repositionPerInstanceCollidables {
 
 template <typename T, typename A>
@@ -136,7 +136,7 @@ void hclCharacterUtils::repositionPerInstanceCollidables(hclClothInstance* cloth
 }
 }   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables
 
-// @f4 0x141dde0d0
+// @f4 0x141dde0d0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:58
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclSimClothInstance {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -215,7 +215,7 @@ void hclCharacterUtils::repositionPerInstanceCollidables(hclClothInstance* cloth
 }   // namespace ns_hclCharacterUtils_repositionPerInstanceCollidables_hclSimClothInstance
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dde270
+// @f4 0x141dde270  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:146
 namespace ns_hclCharacterUtils_transferMotion_hclClothInstance {
 struct ElementPair;
 
@@ -247,7 +247,7 @@ void hclCharacterUtils_transferMotion_hclClothInstance(hclClothInstance* clothIn
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance
 
-// @f4 0x141dde2f0
+// @f4 0x141dde2f0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:161
 extern void hclCharacterUtils_calculateWorldDelta(void*, void*, float, float, void*);
 extern void hclCharacterUtils_transferMotion_hclSimClothInstance(void*, void*);
 
@@ -259,7 +259,7 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothIn
     hclCharacterUtils_transferMotion_hclSimClothInstance(simClothInstance, local);
 }
 
-// @f4 0x141dde340
+// @f4 0x141dde340  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:173
 namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly {
 // 16-byte vector transformed by the element pass.
 struct hkVector4f {
@@ -303,7 +303,7 @@ void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* simClot
 }
 }   // namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly
 
-// @f4 0x141dde3d0
+// @f4 0x141dde3d0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:283
 namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf {
 struct hkTransformf {
     __m128 unk00;
@@ -353,7 +353,7 @@ void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimC
 }
 }   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf
 
-// @f4 0x141dde490
+// @f4 0x141dde490  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:295
 namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance {
 struct hkOstream
 {
@@ -424,7 +424,7 @@ void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hc
 }
 }   // namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance
 
-// @f4 0x141dde560
+// @f4 0x141dde560  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:205
 namespace ns_hclCharacterUtils_teleport_hclClothInstance {
 
 
@@ -480,7 +480,7 @@ void hclCharacterUtils::teleport(hclClothInstance* clothInstance,
 }
 }   // namespace ns_hclCharacterUtils_teleport_hclClothInstance
 
-// @f4 0x141dde5e0
+// @f4 0x141dde5e0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:217
 
 
 
@@ -502,7 +502,7 @@ void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTran
     _teleport(simClothInstance, worldDelta, repositionCollidables);
 }
 
-// @f4 0x141dde630
+// @f4 0x141dde630  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:314
 
 struct Element;
 
@@ -538,7 +538,7 @@ hkBool hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance(Cursor* 
 	return result;
 }
 
-// @f4 0x141dde820
+// @f4 0x141dde820  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:85
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
@@ -574,7 +574,7 @@ void hclCharacterUtils::_calculateWorldDelta(hkQsTransformf& worldFromOldModelTr
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ddecd0
+// @f4 0x141ddecd0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:130
 namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance {
 struct hkVector4f {
     uint64_t unk00;
@@ -610,7 +610,7 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance(hclSimClothInstance* s
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance
 
-// @f4 0x141dded60
+// @f4 0x141dded60  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:187
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -634,7 +634,7 @@ void hclCharacterUtils::_calculateWorldDelta(const hkQsTransformf& worldFromOldM
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ddef00
+// @f4 0x141ddef00  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:224
 namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_2 {
 struct Collidable {
     char pad0[0x20];
@@ -727,7 +727,7 @@ void hclSimClothInstance::hclCharacterUtils_teleport_hclSimClothInstance(const h
 }
 }   // namespace ns_hclCharacterUtils_teleport_hclSimClothInstance_2
 
-// @f4 0x141ddf130
+// @f4 0x141ddf130  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_hclCharacterUtils {
 // src: reasoned name. Combines two int arrays element by element through a binary function, in place, last
 // element first: a[i] = op(a[i], b[i]) for every index of b (Havok-style array: data pointer, then int size).

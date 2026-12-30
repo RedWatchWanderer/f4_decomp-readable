@@ -13,7 +13,7 @@
 #include "types/TESObjectCELL.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140d78420
+// @f4 0x140d78420  game/ai/Actor.cpp:13884
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_Actor_KillDying {
 #define NIPOINT3OPS_SPECIAL_MEMBERS

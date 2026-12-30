@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x142423f10
+// @f4 0x142423f10  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedPOD {
 namespace Scaleform {
 namespace Alg {
@@ -129,7 +129,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedPOD
 
-// @f4 0x142425ea0
+// @f4 0x142425ea0  Scaleform/gfx/GFx_FontCompactor.cpp:386
 namespace ns_Scaleform_GFx_FontCompactor_ComputePathHash {
 extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[];
 
@@ -200,7 +200,7 @@ unsigned long FontCompactor::ComputePathHash(unsigned int pos) const
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_ComputePathHash
 
-// @f4 0x142426c30
+// @f4 0x142426c30  Scaleform/gfx/GFx_FontCompactor.cpp:352
 namespace ns_Scaleform_GFx_FontCompactor_PathsEqual {
 // src: PC_PDB_2019 0x142426c30 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -293,7 +293,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_PathsEqual
 
-// @f4 0x142429c40
+// @f4 0x142429c40  Scaleform/gfx/GFx_FontCompactor.cpp:294
 namespace ns_Scaleform_GFx_FontCompactor_navigateToEndGlyph {
 extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[];
 

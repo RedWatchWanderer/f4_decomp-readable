@@ -11,7 +11,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkMemoryTrackStreamReader.h"
 
-// @f4 0x1417c9410
+// @f4 0x1417c9410  Havok/common/base/system/io/istream/hkIstream.cpp:28
 namespace ns_hkIstream_ctor_hkStreamReader {
 struct hkIstream;
 
@@ -54,7 +54,7 @@ void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, hkStreamReader* sb)
 }
 }   // namespace ns_hkIstream_ctor_hkStreamReader
 
-// @f4 0x1417c9510
+// @f4 0x1417c9510  Havok/common/base/system/io/istream/hkIstream.cpp:38
 namespace ns_hkIstream_ctor_int {
 struct hkIstream;
 struct Object2;
@@ -127,7 +127,7 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
 }
 }   // namespace ns_hkIstream_ctor_int
 
-// @f4 0x1417c95e0
+// @f4 0x1417c95e0  Havok/common/base/system/io/istream/hkIstream.cpp:43
 namespace ns_hkIstream_ctor_hkMemoryTrack {
 class hkMemoryTrack;
 struct hkIstream;
@@ -200,7 +200,7 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
 }
 }   // namespace ns_hkIstream_ctor_hkMemoryTrack
 
-// @f4 0x1417c96a0
+// @f4 0x1417c96a0  Havok/common/base/system/io/istream/hkIstream.cpp:48
 namespace ns_hkIstream_dtor {
 struct hkIstream;
 
@@ -246,7 +246,7 @@ void* hkIstream_dtor(hkIstream* apArg1)
 }
 }   // namespace ns_hkIstream_dtor
 
-// @f4 0x1417c9720
+// @f4 0x1417c9720  Havok/common/base/system/io/istream/hkIstream.cpp:52
 namespace ns_hkIstream_isOk {
 struct Result {
     uint8_t value;
@@ -277,7 +277,7 @@ Result* hkIstream_isOk(Holder* holder, Result* out) {
 }
 }   // namespace ns_hkIstream_isOk
 
-// @f4 0x1417c9760
+// @f4 0x1417c9760  Havok/common/base/system/io/istream/hkIstream.cpp:225
 namespace ns_hkIstream_operator_shr_hkBool {
 class hkBool {
 public:
@@ -340,7 +340,7 @@ hkIstream& hkIstream::operator>>(hkBool& b)  // src: PC_PDB_2019 0x1417c9760
 }
 }   // namespace ns_hkIstream_operator_shr_hkBool
 
-// @f4 0x1417c9870
+// @f4 0x1417c9870  Havok/common/base/system/io/istream/hkIstream.cpp:259
 namespace ns_hkIstream_operator_shr_char {
 struct Object;
 struct hkStreamReader;
@@ -369,7 +369,7 @@ void* hkIstream_operator_shr_char(Object* apArg1, void* c)
 }
 }   // namespace ns_hkIstream_operator_shr_char
 
-// @f4 0x1417c98a0
+// @f4 0x1417c98a0  Havok/common/base/system/io/istream/hkIstream.cpp:281
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
@@ -385,7 +385,7 @@ int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
   return argument1;
 }
 
-// @f4 0x1417c98e0
+// @f4 0x1417c98e0  Havok/common/base/system/io/istream/hkIstream.cpp:287
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_ushort(int64_t argument1,short *argument2)
@@ -401,7 +401,7 @@ int64_t hkIstream_operator_shr_ushort(int64_t argument1,short *argument2)
   return argument1;
 }
 
-// @f4 0x1417c9920
+// @f4 0x1417c9920  Havok/common/base/system/io/istream/hkIstream.cpp:294
 namespace ns_hkIstream_operator_shr_int {
 struct Context {
     uint64_t unk00;
@@ -426,7 +426,7 @@ Context* hkIstream_operator_shr_int(Context* context, int* i)
 }
 }   // namespace ns_hkIstream_operator_shr_int
 
-// @f4 0x1417c9960
+// @f4 0x1417c9960  Havok/common/base/system/io/istream/hkIstream.cpp:300
 namespace ns_hkIstream_operator_shr_uint {
 struct ResultSlot;
 
@@ -452,7 +452,7 @@ Context* hkIstream_operator_shr_uint(Context* context, int* i)
 }
 }   // namespace ns_hkIstream_operator_shr_uint
 
-// @f4 0x1417c99a0
+// @f4 0x1417c99a0  Havok/common/base/system/io/istream/hkIstream.cpp:306
 namespace ns_hkIstream_operator_shr_float {
 struct Holder {
     uint64_t unk00;
@@ -469,7 +469,7 @@ Holder* hkIstream_operator_shr_float(Holder* self, float* f)
 }
 }   // namespace ns_hkIstream_operator_shr_float
 
-// @f4 0x1417c99e0
+// @f4 0x1417c99e0  Havok/common/base/system/io/istream/hkIstream.cpp:312
 namespace ns_hkIstream_operator_shr_double {
 struct DataHolder {
     void* unk00;
@@ -487,7 +487,7 @@ DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* d)
 }
 }   // namespace ns_hkIstream_operator_shr_double
 
-// @f4 0x1417c9a20
+// @f4 0x1417c9a20  Havok/common/base/system/io/istream/hkIstream.cpp:320
 namespace ns_hkIstream_operator_shr_int64 {
 struct ResultHolder
 {
@@ -514,7 +514,7 @@ SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* i)
 }
 }   // namespace ns_hkIstream_operator_shr_int64
 
-// @f4 0x1417c9a60
+// @f4 0x1417c9a60  Havok/common/base/system/io/istream/hkIstream.cpp:326
 extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
@@ -530,7 +530,7 @@ int64_t hkIstream_operator_shr_uint64(int64_t argument1,int64_t *argument2)
   return argument1;
 }
 
-// @f4 0x1417c9ca0
+// @f4 0x1417c9ca0  Havok/common/base/system/io/istream/hkIstream.cpp:378
 
 void eatWhiteSpace(hkStreamReader& reader);
 
@@ -577,7 +577,7 @@ int hkIstream::getline(char* str, int maxsize, char delim)
     return -1;
 }
 
-// @f4 0x1417c9d90
+// @f4 0x1417c9d90  Havok/common/base/system/io/istream/hkIstream.cpp:413
 namespace ns_hkIstream_read {
 struct hkIstream;
 struct hkStreamReader;
@@ -606,7 +606,7 @@ void hkIstream::read()
 }
 }   // namespace ns_hkIstream_read
 
-// @f4 0x1417c9db0
+// @f4 0x1417c9db0  Havok/common/base/system/io/istream/hkIstream.cpp:418
 namespace ns_hkIstream_setStreamReader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -630,7 +630,7 @@ void hkIstream::setStreamReader(hkStreamReader* newReader)
 }
 }   // namespace ns_hkIstream_setStreamReader
 
-// @f4 0x1417c9e40
+// @f4 0x1417c9e40  Havok/common/base/system/io/istream/hkIstream.cpp:71
 namespace ns_eatWhiteSpace {
 // src: PC_PDB_2019 0x1417c9e40
 
@@ -663,7 +663,7 @@ void eatWhiteSpace(hkStreamReader& reader)
 }
 }   // namespace ns_eatWhiteSpace
 
-// @f4 0x1417c9ef0
+// @f4 0x1417c9ef0  Havok/common/base/system/io/istream/hkIstream.cpp:93
 namespace ns_readInteger64 {
 class hkBool;
 class hkStreamReader : public hkReferencedObject
@@ -732,7 +732,7 @@ uint64_t readInteger64(hkStreamReader& reader, bool& negOut)
 }
 }   // namespace ns_readInteger64
 
-// @f4 0x1417ca070
+// @f4 0x1417ca070  Havok/common/base/system/io/istream/hkIstream.cpp:181
 namespace ns_readFloat {
 class hkStreamReader {
 public:
@@ -793,7 +793,7 @@ float readFloat(hkStreamReader& reader)
 }
 }   // namespace ns_readFloat
 
-// @f4 0x1417ca160
+// @f4 0x1417ca160  Havok/common/base/system/io/istream/hkIstream.cpp:270
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
 void readInteger_short(uint64_t address, uint16_t* out)
@@ -805,7 +805,7 @@ void readInteger_short(uint64_t address, uint16_t* out)
     *out = value;
 }
 
-// @f4 0x1417ca190
+// @f4 0x1417ca190  Havok/common/base/system/io/istream/hkIstream.cpp:270
 uint16_t readInteger64_hkIStream(uint64_t address, bool* negative);
 
 void readInteger_unsigned_short(uint64_t address, uint16_t* out)
@@ -817,7 +817,7 @@ void readInteger_unsigned_short(uint64_t address, uint16_t* out)
     *out = value;
 }
 
-// @f4 0x1417ca1c0
+// @f4 0x1417ca1c0  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
@@ -830,7 +830,7 @@ void readInteger_int(void* self, int* result)
     *result = value;
 }
 
-// @f4 0x1417ca1f0
+// @f4 0x1417ca1f0  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct ResultSlot;
 int readInteger64_hkIStream(void*,ResultSlot*);
 
@@ -843,7 +843,7 @@ void readInteger_unsigned_int(void* self, int* result)
     *result = value;
 }
 
-// @f4 0x1417ca220
+// @f4 0x1417ca220  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
@@ -857,7 +857,7 @@ void readInteger_int64(Object* object, int64_t* result)
     *result = value;
 }
 
-// @f4 0x1417ca250
+// @f4 0x1417ca250  Havok/common/base/system/io/istream/hkIstream.cpp:270
 struct Object;
 
 int64_t readInteger64_hkIStream(Object* object, bool* flag);
@@ -871,7 +871,7 @@ void readInteger_unsigned_int64(Object* object, int64_t* result)
     *result = value;
 }
 
-// @f4 0x1417ca2e0
+// @f4 0x1417ca2e0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkStreamReader_dtor {
 
 
@@ -896,7 +896,7 @@ hkRefPtr<T>::~hkRefPtr() throw()
 template class hkRefPtr<hkStreamReader>;
 }   // namespace ns_hkRefPtr_hkStreamReader_dtor
 
-// @f4 0x1417ca340
+// @f4 0x1417ca340  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.h:17
 namespace ns_hkMemoryStreamReader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -926,7 +926,7 @@ void hkMemoryStreamReader_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryStreamReader_operator_new
 
-// @f4 0x1417ca370
+// @f4 0x1417ca370  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:141
 namespace ns_hkMemoryTrackStreamReader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -956,7 +956,7 @@ void hkMemoryTrackStreamReader_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryTrackStreamReader_operator_new
 
-// @f4 0x1417ca3a0
+// @f4 0x1417ca3a0  Havok/common/base/system/io/istream/hkIstream.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -971,7 +971,7 @@ void hkIstream_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1417ca3f0
+// @f4 0x1417ca3f0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkIStream {
 
 
@@ -1001,7 +1001,7 @@ void hkRefPtr<T>::operator=(T* e)
 template void hkRefPtr<hkStreamReader>::operator=(hkStreamReader* e);
 }   // namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkIStream
 
-// @f4 0x1417ca480
+// @f4 0x1417ca480  Havok/common/base/types/hkrefptr.inl:97
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkRefNew {
 
 
@@ -1089,7 +1089,7 @@ void* hkIstream::hkIstream_scalar_deleting_dtor(unsigned int auiFlags)
 }
 }   // namespace ns_hkIstream_scalar_deleting_dtor
 
-// @f4 0x1417ca550
+// @f4 0x1417ca550  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkStreamReader_setAndDontIncrementRefCount {
 class hkReferencedObject
 {

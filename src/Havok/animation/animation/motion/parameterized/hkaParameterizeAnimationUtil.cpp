@@ -5,7 +5,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaParameterizeAnimationUtil.h"
 
-// @f4 0x142013260
+// @f4 0x142013260  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:35
 namespace ns_hkaParameterizeAnimationUtil_project {
 // src: PC_PDB_2019 0x142013260
 
@@ -72,7 +72,7 @@ void hkaParameterizeAnimationUtil::project(
 }
 }   // namespace ns_hkaParameterizeAnimationUtil_project
 
-// @f4 0x142013390
+// @f4 0x142013390  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:84
 // src: Havok 2014.1 SDK Animation/Animation/Motion/Parameterized/hkaParameterizeAnimationUtil.h:29 (declaration) and Motion/hkaAnimatedReferenceFrame.h:36-42 (virtual order); body rebuilt from the listing and PDB layouts
 
 
@@ -89,7 +89,7 @@ void hkaParameterizeAnimationUtil::computeLinearSpeed(const hkaAnimatedReference
     linearSpeedOut = speed.getReal();
 }
 
-// @f4 0x142013490
+// @f4 0x142013490  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:98
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -117,7 +117,7 @@ void hkaParameterizeAnimationUtil::computeLinearDirection(const hkaAnimatedRefer
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x142013cf0
+// @f4 0x142013cf0  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:205
 
 // src: PC_PDB_2019 0x142013cf0
 void hkaParameterizeAnimationUtil::computeTurnSpeed(float rotationAngleR, float radiusR,
@@ -149,7 +149,7 @@ void hkaParameterizeAnimationUtil::computeTurnSpeed(float rotationAngleR, float 
     }
 }
 
-// @f4 0x142014140
+// @f4 0x142014140  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:301
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

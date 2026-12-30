@@ -12,7 +12,7 @@
 #include <string.h>
 #include "shared/AlwaysMatch.h"
 
-// @f4 0x141474b60
+// @f4 0x141474b60  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:288
 namespace ns_GameScript_TrackedStatsEventHandler_LoadGame {
 struct BSStorage {
     virtual void vf00();
@@ -60,7 +60,7 @@ bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHa
 }
 }   // namespace ns_GameScript_TrackedStatsEventHandler_LoadGame
 
-// @f4 0x1414752e0
+// @f4 0x1414752e0  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:79
 namespace ns_GameScript_Internal_StatsEventList_Register {
 // Sets the value stored for an object in a keyed list, adding a new entry when the object is not listed yet.
 
@@ -156,7 +156,7 @@ void Unknown_List::SetValue(const Unknown_Ref& aspObject, uint32_t aThreshold)
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Register
 
-// @f4 0x1414755d0
+// @f4 0x1414755d0  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:161
 namespace ns_GameScript_Internal_StatsEventList_Load {
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -477,7 +477,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_Internal_StatsEventList_Load
 
-// @f4 0x1414766e0
+// @f4 0x1414766e0  game/script/BGSGameScriptUtils.h:319
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_AddToMapAndCall_StatsEventList {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -740,7 +740,7 @@ namespace GameScript
 }   // namespace ns_GameScript_AddToMapAndCall_StatsEventList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141476880
+// @f4 0x141476880  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_1c5c8b85 {
 namespace BSContainer
 {
@@ -897,7 +897,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 template void BSTArray<TrackedStatTarget>::ConditionalRemove<lambda_1c5c8b85905ee524e7d7e4692efa3706>(const lambda_1c5c8b85905ee524e7d7e4692efa3706& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_1c5c8b85
 
-// @f4 0x141476c20
+// @f4 0x141476c20  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StatsEventList {
 extern void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* ptr);
 extern void BSFixedString_dtor(void* str);

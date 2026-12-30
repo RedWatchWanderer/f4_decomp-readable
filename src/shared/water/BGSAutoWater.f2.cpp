@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 #include "shared/QueuedFile.h"
 
-// @f4 0x1407d1710
+// @f4 0x1407d1710  shared/water/BGSAutoWater.cpp:274
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

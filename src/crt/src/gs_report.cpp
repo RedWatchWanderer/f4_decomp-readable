@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142937370
+// @f4 0x142937370  VC/crt_bld/self_64_amd64/crt/src/gs_report.c:64
 extern "C" void __cdecl __crt_debugger_hook(int reserved);
 extern "C" LONG __cdecl __crtUnhandledException(EXCEPTION_POINTERS* pointers);
 extern "C" void __cdecl __crtTerminateProcess(UINT code);
@@ -23,7 +23,7 @@ void raise_securityfailure(EXCEPTION_POINTERS* ExceptionPointers)
     __crtTerminateProcess(0xC0000409);
 }
 
-// @f4 0x142937490
+// @f4 0x142937490  VC/crt_bld/self_64_amd64/crt/src/gs_report.c:480
 struct Value {
     uint64_t x;
 };

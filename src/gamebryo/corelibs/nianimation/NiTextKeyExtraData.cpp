@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "types/NiTextKey.h"
 
-// @f4 0x141c46af0
+// @f4 0x141c46af0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:74
 void NiExtraData_LinkObject();
 
 void NiTextKeyExtraData_LinkObject(void)
@@ -15,7 +15,7 @@ void NiTextKeyExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c46b00
+// @f4 0x141c46b00  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:79
 // Validates the owner before iterating.  src: reasoned name
 extern "C" bool NiExtraData_RegisterStreamables(void* self, void* arg2);
 // Applies arg2 to one element.  src: reasoned name
@@ -45,7 +45,7 @@ bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
     return true;
 }
 
-// @f4 0x141c46b70
+// @f4 0x141c46b70  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:90
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -114,7 +114,7 @@ void SaveBinary(TextKeyExtraDataSaveView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141c46d50
+// @f4 0x141c46d50  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:53
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiTextKeyExtraData_CreateObject();
 
@@ -124,7 +124,7 @@ void CreateNS_NiTextKeyExtraData_Create(void)
     return;
 }
 
-// @f4 0x141c46d60
+// @f4 0x141c46d60  gamebryo/corelibs/nianimation/NiTextKey.inl:17
 void BSFixedString_ctor(void*);
 
 void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
@@ -134,7 +134,7 @@ void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141c46d80
+// @f4 0x141c46d80  gamebryo/corelibs/nianimation/NiTextKeyExtraData.inl:17
 namespace ns_NiTextKeyExtraData_ctor {
 struct NiTextKeyExtraData
 {
@@ -157,7 +157,7 @@ NiTextKeyExtraData* NiTextKeyExtraData_ctor(NiTextKeyExtraData* apThis)
 }
 }   // namespace ns_NiTextKeyExtraData_ctor
 
-// @f4 0x141c46db0
+// @f4 0x141c46db0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.inl:30
 namespace ns_NiTextKeyExtraData_dtor {
 struct NiObject
 {
@@ -287,7 +287,7 @@ void* NiTextKeyExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c46fc0
+// @f4 0x141c46fc0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.h:29
 namespace ns_NiTextKeyExtraData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTextKeyExtraData_ms_RTTI;
@@ -304,7 +304,7 @@ const NiRTTI* NiTextKeyExtraData::GetRTTI() const
 }
 }   // namespace ns_NiTextKeyExtraData_GetRTTI
 
-// @f4 0x141c46fd0
+// @f4 0x141c46fd0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.h:44
 class NiTextKeyExtraData;
 
 bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
@@ -312,7 +312,7 @@ bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
     return true;
 }
 
-// @f4 0x141c46fe0
+// @f4 0x141c46fe0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.inl:36
 struct Record
 {
     unsigned __int64 field00, field08, field10;
@@ -328,7 +328,7 @@ void SetRecordValueAndPointer(Record* record, void* object, unsigned int value)
     record->object = object;
 }
 
-// @f4 0x141c46ff0
+// @f4 0x141c46ff0  gamebryo/corelibs/nianimation/NiTextKey.inl:21
 struct Self {
     float value;
 };
@@ -339,7 +339,7 @@ void NiTextKey_SetTime(Self* self, float value)
     self->value = value;
 }
 
-// @f4 0x142af1d10
+// @f4 0x142af1d10  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTextKeyExtraData_ms_RTTI;

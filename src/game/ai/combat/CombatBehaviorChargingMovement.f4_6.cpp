@@ -18,7 +18,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "shared/CombatBehaviorEventSink.h"
 
-// @f4 0x14084dd90
+// @f4 0x14084dd90  game/ai/combat/CombatBehaviorChargingMovement.cpp:3248
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFlipDynamicObject_ProcessEvent {
 // src: PC_PDB_2019 0x14084dd90 (function name, parameter and local names)

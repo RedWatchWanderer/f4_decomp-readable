@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141c27bf0
+// @f4 0x141c27bf0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:646
 namespace ns_NiBlendAccumTransformInterpolator_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -58,7 +58,7 @@ NiObject* NiBlendAccumTransformInterpolator::CreateObject()
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CreateObject
 
-// @f4 0x141c289d0
+// @f4 0x141c289d0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:370
 namespace ns_NiBlendAccumTransformInterpolator_ReallocateArrays {
 // Grows the accumulated-transform array to the new blend array size, keeping the old items.
 

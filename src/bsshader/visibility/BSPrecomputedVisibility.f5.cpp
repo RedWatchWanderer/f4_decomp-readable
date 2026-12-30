@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b499f0
+// @f4 0x142b499f0  bsshader/visibility/BSPrecomputedVisibility.cpp:282
 namespace ns_init_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault
 
-// @f4 0x142b49a60
+// @f4 0x142b49a60  bsshader/visibility/BSPrecomputedVisibility.cpp:266
 namespace ns_init_BSPrecomputedVisibility_fPreVisCameraBufferNear {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -44,7 +44,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSPrecomputedVisibility_fPreVisCameraBufferNear
 
-// @f4 0x142b49ad0
+// @f4 0x142b49ad0  bsshader/visibility/BSPrecomputedVisibility.cpp:267
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

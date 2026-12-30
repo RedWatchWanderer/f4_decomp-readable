@@ -30,7 +30,7 @@
 #include "shared/ScatterEntry.h"
 #include "types/FlexCollisionGeometry.h"
 
-// @f4 0x1402745e0
+// @f4 0x1402745e0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
 // src: reasoned (Shared/NVFlex/utility.cpp): out = A * B for a 3-column matrix A (three SSE columns) and four SSE
 // columns of B, each output column the combination of A's columns by B's x, y and z.
@@ -46,7 +46,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility(cons
 }
 }   // namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility
 
-// @f4 0x1402746e0
+// @f4 0x1402746e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_utility_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -62,7 +62,7 @@ bool utility_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_utility_lambda_3917b636_operator_call
 
-// @f4 0x140274730
+// @f4 0x140274730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_utility_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -82,7 +82,7 @@ bool utility_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_utility_lambda_4b841932_operator_call
 
-// @f4 0x140274780
+// @f4 0x140274780  shared/nvflex/utility.cpp:170
 namespace ns_NVFlex_errorCallback {
 extern "C" __declspec(dllimport) int __cdecl printf(const char*, ...);
 extern const char str_Flex_s_s_d[];
@@ -93,7 +93,7 @@ void NVFlex_errorCallback()
 }
 }   // namespace ns_NVFlex_errorCallback
 
-// @f4 0x1402747a0
+// @f4 0x1402747a0  shared/nvflex/utility.cpp:176
 namespace ns_NVFlex_expandPredictedAabb {
 class NiPoint3 {
 public:
@@ -137,7 +137,7 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 } // namespace NVFlex
 }   // namespace ns_NVFlex_expandPredictedAabb
 
-// @f4 0x140274b10
+// @f4 0x140274b10  shared/nvflex/utility.cpp:202
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer_2;
 
@@ -158,7 +158,7 @@ extern "C" void* NVFlex_getHavokWorld()
     return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(world) + 0x60);
 }
 
-// @f4 0x140279ac0
+// @f4 0x140279ac0  shared/nvflex/utility.cpp:534
 namespace ns_NVFlex_convertSphereShape {
 extern const float fHk2BSScaleSC_utility;
 
@@ -234,7 +234,7 @@ void NVFlex::convertSphereShape(const hknpSphereShape& shape, float scale, bool 
 }
 }   // namespace ns_NVFlex_convertSphereShape
 
-// @f4 0x14027a0a0
+// @f4 0x14027a0a0  shared/nvflex/utility.cpp:1421
 namespace ns_NVFlex_isEmpty_hkAabb16 {
 struct hkAabb16
 {
@@ -250,7 +250,7 @@ bool NVFlex_isEmpty_hkAabb16(const hkAabb16& aabb)
 }
 }   // namespace ns_NVFlex_isEmpty_hkAabb16
 
-// @f4 0x14027a0d0
+// @f4 0x14027a0d0  shared/nvflex/utility.cpp:1425
 namespace ns_NVFlex_isEmpty_hkAabb {
 struct hkAabb
 {
@@ -268,7 +268,7 @@ bool NVFlex_isEmpty_hkAabb(const hkAabb& aabb)
 }
 }   // namespace ns_NVFlex_isEmpty_hkAabb
 
-// @f4 0x14027a330
+// @f4 0x14027a330  shared/nvflex/utility.cpp:1446
 namespace ns_NVFlex_printInt {
 struct hkAabb16 {
     uint16_t minX;
@@ -288,7 +288,7 @@ int NVFlex_printInt(const hkAabb16& a)
 }
 }   // namespace ns_NVFlex_printInt
 
-// @f4 0x14027b8e0
+// @f4 0x14027b8e0  shared/nvflex/utility.cpp:1745
 extern const char str_LOD[];
 
 const char* NVFlex_shapeString(int32_t index)
@@ -319,7 +319,7 @@ const char* NVFlex_shapeString(int32_t index)
     }
 }
 
-// @f4 0x14027ba00
+// @f4 0x14027ba00  shared/nvflex/utility.cpp:1779
 namespace ns_NVFlex_NiPoint3Max {
 namespace NVFlex
 {
@@ -335,7 +335,7 @@ NiPoint3 NiPoint3Max(NiPoint3 const& a, NiPoint3 const& b)
 }
 }   // namespace ns_NVFlex_NiPoint3Max
 
-// @f4 0x14027bac0
+// @f4 0x14027bac0  shared/nvflex/utility.cpp:1796
 namespace ns_NVFlex_NiPoint3Neg1To1 {
 float BSRandom_FloatNeg1To1();
 
@@ -350,7 +350,7 @@ Point3 NVFlex_NiPoint3Neg1To1(const Point3& base, float offset)
 }
 }   // namespace ns_NVFlex_NiPoint3Neg1To1
 
-// @f4 0x14027bb30
+// @f4 0x14027bb30  shared/nvflex/utility.cpp:1804
 namespace ns_NVFlex_NiPoint3Neg10To10 {
 extern float real_41200000;
 
@@ -374,7 +374,7 @@ NiPoint3* NiPoint3::NVFlex_NiPoint3Neg10To10(const Point3* offset)
 }
 }   // namespace ns_NVFlex_NiPoint3Neg10To10
 
-// @f4 0x14027cd90
+// @f4 0x14027cd90  shared/nvflex/utility.cpp:1450
 namespace ns_NVFlex_printBipedPart {
 // src: strings (returns the BIPED_PART enum value names P_OTHER..P_ADDONARM, NUMFILTERPARTS)
 enum BIPED_PART {
@@ -478,7 +478,7 @@ const char* GetBipedPartName(BIPED_PART part)
 }
 }   // namespace ns_NVFlex_printBipedPart
 
-// @f4 0x14027cf40
+// @f4 0x14027cf40  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* utility_lambda_1677e483_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -486,7 +486,7 @@ unsigned int* utility_lambda_1677e483_ctor(unsigned int* self, const unsigned in
     return self;
 }
 
-// @f4 0x14027cf50
+// @f4 0x14027cf50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_utility_lambda_1677e483_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -502,7 +502,7 @@ bool utility_lambda_1677e483_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_utility_lambda_1677e483_operator_call
 
-// @f4 0x14027cfd0
+// @f4 0x14027cfd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_utility_lambda_c6306509_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -518,7 +518,7 @@ bool utility_lambda_c6306509_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_utility_lambda_c6306509_operator_call
 
-// @f4 0x14027d060
+// @f4 0x14027d060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_utility_lambda_c4e2bb52_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -538,7 +538,7 @@ bool utility_lambda_c4e2bb52_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_utility_lambda_c4e2bb52_operator_call
 
-// @f4 0x14027d0b0
+// @f4 0x14027d0b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_utility_lambda_c4e2bb52_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -558,7 +558,7 @@ bool utility_lambda_c4e2bb52_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_utility_lambda_c4e2bb52_helper_func_cdecl
 
-// @f4 0x14027d130
+// @f4 0x14027d130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_utility_lambda_c96a1296_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -570,7 +570,7 @@ bool utility_lambda_c96a1296_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_utility_lambda_c96a1296_operator_call
 
-// @f4 0x14027d150
+// @f4 0x14027d150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_utility_lambda_c96a1296_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -583,7 +583,7 @@ bool utility_lambda_c96a1296_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_utility_lambda_c96a1296_helper_func_cdecl
 
-// @f4 0x14027d3d0
+// @f4 0x14027d3d0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_NVFlex {
 unsigned int ArrayPartitionRecursive_NVFlex(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -602,7 +602,7 @@ void ArrayQuickSortRecursive_NVFlex(SortedRange* arArray, void* arFunctor, unsig
 }
 }   // namespace ns_ArrayQuickSortRecursive_NVFlex
 
-// @f4 0x14027d460
+// @f4 0x14027d460  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_NiPoint3 {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -621,7 +621,7 @@ uint32_t BSCRC32_CRC_NiPoint3(Object* aData, uint32_t aInitialValue)
 }
 }   // namespace ns_BSCRC32_CRC_NiPoint3
 
-// @f4 0x14027d490
+// @f4 0x14027d490  bscore/BSCRC32.h:71
 
 // class key unknown (no RTTI)
 
@@ -643,7 +643,7 @@ uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& data, uint32_t seed, BSIntToType<1
     return result;
 }
 
-// @f4 0x14027d4f0
+// @f4 0x14027d4f0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructItems_NiPoint3 {
 class NiPoint3 {
 public:
@@ -670,7 +670,7 @@ void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&>(
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructItems_NiPoint3
 
-// @f4 0x14027d6d0
+// @f4 0x14027d6d0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -711,7 +711,7 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
 }
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x14027d790
+// @f4 0x14027d790  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_NVFlex {
 uint32_t ArrayPartitionRecursive_NVFlex(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NVFlex(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -733,7 +733,7 @@ void QuickSort_NVFlex(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_NVFlex
 
-// @f4 0x14027d9c0
+// @f4 0x14027d9c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableKernel {
 struct A {
     uint8_t pad0[0x20];
@@ -756,7 +756,7 @@ void BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableKernel(A* self, 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableKernel
 
-// @f4 0x14027da50
+// @f4 0x14027da50  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char {
 struct hkMemoryAllocator {
  virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* allocate(int&);
@@ -768,7 +768,7 @@ unsigned char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_char(int& 
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char
 
-// @f4 0x14027da80
+// @f4 0x14027da80  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkVector4f {
 typedef __m128 Element;
 
@@ -792,7 +792,7 @@ Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkVector4f(int& reqNumInO
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkVector4f
 
-// @f4 0x14027dc30
+// @f4 0x14027dc30  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1314
 namespace ns_hkMxVectorUtil_rotateDirection_4_utility {
 struct hkMxVectorf4 { __m128 m_vec[4]; };
 namespace hkMxVectorUtil
@@ -839,7 +839,7 @@ void rotateDirection(const hkMxVectorf4& mat, const hkMxVectorf4& vIn, hkMxVecto
 }
 }   // namespace ns_hkMxVectorUtil_rotateDirection_4_utility
 
-// @f4 0x14027dd80
+// @f4 0x14027dd80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -853,7 +853,7 @@ Obj* BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14027dda0
+// @f4 0x14027dda0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -898,7 +898,7 @@ extern "C" LocalBSTArray* BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint(Loca
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x14027e230
+// @f4 0x14027e230  Havok/common/base/math/quaternion/hkQuaternionf.inl:44
 void hkQuaternionf_set(void* apThis);
 
 void* hkQuaternionf_ctor_hkRotationf(void* apThis)
@@ -907,7 +907,7 @@ void* hkQuaternionf_ctor_hkRotationf(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14027e290
+// @f4 0x14027e290  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:107
 namespace ns_hknpShapeCollectorWithInplaceTriangle_ctor {
 
 
@@ -963,7 +963,7 @@ hknpShapeCollectorWithInplaceTriangle::hknpShapeCollectorWithInplaceTriangle()
 }
 }   // namespace ns_hknpShapeCollectorWithInplaceTriangle_ctor
 
-// @f4 0x14027e2d0
+// @f4 0x14027e2d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor {
 struct NVFlex_Triangle;  // NVFlex::Triangle
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -988,7 +988,7 @@ void NVFlex_TriangleArray::BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14027e350
+// @f4 0x14027e350  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint {
 // BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint destroys one element's embedded subobject.
 void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(void* element, void* subobject);
@@ -1058,7 +1058,7 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(Owner* owner)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint
 
-// @f4 0x14027e450
+// @f4 0x14027e450  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
@@ -1100,7 +1100,7 @@ hkArray<uint8_t, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility
 
-// @f4 0x14027e4b0
+// @f4 0x14027e4b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_int_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -1135,7 +1135,7 @@ void hkArray_int_hkContainerHeapAllocator_dtor(HavokIndexArray* array)
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_dtor
 
-// @f4 0x14027e510
+// @f4 0x14027e510  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor {
 // Empties an hkArray of 16-byte elements and gives its buffer back to the container allocator, unless the array
 // does not own its buffer.
@@ -1192,7 +1192,7 @@ void hkArray::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor
 
-// @f4 0x14027e570
+// @f4 0x14027e570  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1224,7 +1224,7 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 extern void* hkBaseObject_vftable[];struct hkGeometry{void* vtable;void* field08;ArrayStorage first;ArrayStorage second;void hkGeometry_dtor();};void hkGeometry::hkGeometry_dtor(){second.release(16);first.release(16);vtable=hkBaseObject_vftable;}
 }   // namespace ns_hkGeometry_dtor
 
-// @f4 0x14027e6c0
+// @f4 0x14027e6c0  Havok/common/base/types/geometry/hkGeometry.h:30
 namespace ns_hkGeometry_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1313,7 +1313,7 @@ void* hkGeometry::hkGeometry_scalar_deleting_dtor(unsigned flags) {
 }
 }   // namespace ns_hkGeometry_scalar_deleting_dtor
 
-// @f4 0x14027e970
+// @f4 0x14027e970  bscore/BSTArray.inl:602
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility {
 // BSTArray<int, BSTArrayHeapAllocator>
 struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1331,7 +1331,7 @@ uint32_t IntArray::Add(int&& amValue)
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility
 
-// @f4 0x14027e9d0
+// @f4 0x14027e9d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2 {
 // A growable array of 32-bit values: the heap block plus the element count.
 struct UInt32Array
@@ -1356,7 +1356,7 @@ uint32_t BSTArray_int_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_Add_utility_2
 
-// @f4 0x14027ea30
+// @f4 0x14027ea30  bscore/BSTArray.inl:616
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Add {
 namespace NVFlex
 {
@@ -1385,7 +1385,7 @@ uint32_t LocalBSTArray::BSTArray_int_NVFlex_PinnedArrayAllocator_Add()
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_Add
 
-// @f4 0x14027ea70
+// @f4 0x14027ea70  bscore/BSTArray.inl:616
 namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Add {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1398,7 +1398,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Add
 
-// @f4 0x14027eab0
+// @f4 0x14027eab0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Add {
 // src: modding community (Buffout 4 PDB)
 namespace NVFlex {
@@ -1437,7 +1437,7 @@ uint32_t NVFlexQuaternionArray::Add()
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Add
 
-// @f4 0x14027eb10
+// @f4 0x14027eb10  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add {
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1471,7 +1471,7 @@ extern "C" uint32_t BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add(Array* se
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add
 
-// @f4 0x14027eb80
+// @f4 0x14027eb80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility {
 // NiPoint3
 struct NiPoint3 {
@@ -1505,7 +1505,7 @@ uint32_t NiPoint3Array::Add(const NiPoint3& aValue)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_utility
 
-// @f4 0x14027ec00
+// @f4 0x14027ec00  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1518,7 +1518,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_Add
 
-// @f4 0x14027ec40
+// @f4 0x14027ec40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized {
 // BSTArray<int, BSTArrayHeapAllocator>
 struct IntArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1534,7 +1534,7 @@ uint32_t IntArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14027ec80
+// @f4 0x14027ec80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1547,7 +1547,7 @@ uint32_t AppendPinnedEntryOfSize4(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_AddUninitialized
 
-// @f4 0x14027ecc0
+// @f4 0x14027ecc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FlexCollisionGeometry {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1560,7 +1560,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_FlexCollisionGeometry
 
-// @f4 0x14027ed00
+// @f4 0x14027ed00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1573,7 +1573,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_AddUninitialized
 
-// @f4 0x14027ed40
+// @f4 0x14027ed40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized {
 struct NVFlex_Triangle;  // NVFlex::Triangle
 
@@ -1591,7 +1591,7 @@ uint32_t NVFlex_TriangleArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14027ed80
+// @f4 0x14027ed80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
@@ -1604,7 +1604,7 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_AddUninitialized
 
-// @f4 0x14027edc0
+// @f4 0x14027edc0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1621,7 +1621,7 @@ void* Allocate24ByteEntries(void*, uint32_t auiCount)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage
 
-// @f4 0x14027ee10
+// @f4 0x14027ee10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear {
 struct NVFlex_Triangle;  // NVFlex::Triangle
 
@@ -1642,7 +1642,7 @@ void NVFlex_TriangleArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14027ee70
+// @f4 0x14027ee70  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems {
 namespace NVFlex
 {
@@ -1673,7 +1673,7 @@ void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(Triang
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x14027eee0
+// @f4 0x14027eee0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint {
 class MemoryManager;
 
@@ -1692,7 +1692,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint
 
-// @f4 0x14027ef40
+// @f4 0x14027ef40  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_NiPoint3_uint {
 void BSCRC32_GenerateCRC(uint32_t& hash, const void* data, uint32_t size, uint32_t seed) throw();   // BSCRC32::GenerateCRC
 
@@ -1724,7 +1724,7 @@ bool HashMap::BSTHashMapBase_GetAt_NiPoint3_uint(const NiPoint3& aKey, uint32_t&
 }
 }   // namespace ns_BSTHashMapBase_GetAt_NiPoint3_uint
 
-// @f4 0x14027f010
+// @f4 0x14027f010  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiPoint3_uint {
 extern "C" void BSCRC32_GenerateCRC(void* out, void* a, uint32_t b, uint32_t c);
 extern "C" void BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator(void* self, void* a, uint32_t b, void* c, void* d);
@@ -1738,7 +1738,7 @@ extern "C" void BSTScatterTableBase_GetAtImpl_NiPoint3_uint(void* self, void* aK
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiPoint3_uint
 
-// @f4 0x14027f080
+// @f4 0x14027f080  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiPoint3_uint {
 // Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
 // an entry with no chain link, and counts it as used. Returns null when no entry is free.
@@ -1782,7 +1782,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiPoint3_ui
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiPoint3_uint
 
-// @f4 0x14027f180
+// @f4 0x14027f180  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_NiPoint3_Hash {
 void BSCRC32_GenerateCRC(void* buffer, void* context, uint32_t count, uint32_t flags);
 
@@ -1794,7 +1794,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPoint3_Hash(void* object, void* aKey
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiPoint3_Hash
 
-// @f4 0x14027f1f0
+// @f4 0x14027f1f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1814,7 +1814,7 @@ void Array::BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x14027f230
+// @f4 0x14027f230  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -1831,7 +1831,7 @@ void ResetAndReserveHeapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x14027f3f0
+// @f4 0x14027f3f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint()
@@ -1839,7 +1839,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint
 
-// @f4 0x14027f690
+// @f4 0x14027f690  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1917,7 +1917,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint
 
-// @f4 0x14027f7d0
+// @f4 0x14027f7d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator {
 
 struct ScatterTable;
@@ -1968,7 +1968,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator
 
-// @f4 0x14027f930
+// @f4 0x14027f930  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableHeapAllocator {
 // Object layout as used here: a pointer at +0x20 is passed on to the helper.
 struct Owner {
@@ -1998,7 +1998,7 @@ bool BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableHeapAllocator(Ow
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x14027f9c0
+// @f4 0x14027f9c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_SetSize {
 struct NVFlex_Triangle;  // NVFlex::Triangle
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -2043,7 +2043,7 @@ bool NVFlex_TriangleArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x14027fad0
+// @f4 0x14027fad0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Swap {
 struct TripleWordEntry {
   uint32_t first;
@@ -2061,7 +2061,7 @@ void SwapTripleWordEntries(TripleWordEntry *const *owner, uint32_t aiIndex1,
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Swap
 
-// @f4 0x14027fb10
+// @f4 0x14027fb10  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_NiPoint3_12_Swap {
 struct Arg;
 
@@ -2081,7 +2081,7 @@ void BSTArrayInternal_SwapItems_NiPoint3_12_Swap(Arg* apItem1, Arg* apItem2)
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_NiPoint3_12_Swap
 
-// @f4 0x14027fb30
+// @f4 0x14027fb30  WindowsKits/8.0/include/um/directxmathmatrix.inl:1646
 namespace ns_DirectX_XMMatrixRotationAxis {
 extern "C"
 {
@@ -2125,7 +2125,7 @@ XMMATRIX XMMatrixRotationAxis(__m128 const& Axis, float Angle)
 }
 }   // namespace ns_DirectX_XMMatrixRotationAxis
 
-// @f4 0x14027fba0
+// @f4 0x14027fba0  WindowsKits/8.0/include/um/directxmathmatrix.inl:1555
 namespace ns_DirectX_XMMatrixRotationNormal {
 namespace DirectX
 {
@@ -2185,7 +2185,7 @@ XMMATRIX XMMatrixRotationNormal(const __m128& NormalAxis, float Angle)
 }
 }   // namespace ns_DirectX_XMMatrixRotationNormal
 
-// @f4 0x14027fc90
+// @f4 0x14027fc90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_unsigned_char_clearAndDeallocate_utility {
 struct hkMemoryAllocator
 {
@@ -2216,7 +2216,7 @@ void BufferArray::hkArrayBase_unsigned_char_clearAndDeallocate_utility(hkMemoryA
 }
 }   // namespace ns_hkArrayBase_unsigned_char_clearAndDeallocate_utility
 
-// @f4 0x14027fcf0
+// @f4 0x14027fcf0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_int_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -2250,7 +2250,7 @@ void IndexArray::hkArrayBase_int_clearAndDeallocate(hkMemoryAllocator* alloc)
 }
 }   // namespace ns_hkArrayBase_int_clearAndDeallocate
 
-// @f4 0x14027fd50
+// @f4 0x14027fd50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate {
 // Empties an hkArray of 16-byte elements and gives its buffer back to the given allocator, unless the array does
 // not own its buffer.
@@ -2300,7 +2300,7 @@ void hkArray::hkArrayBase_hkGeometry_Triangle_clearAndDeallocate(hkMemoryAllocat
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate
 
-// @f4 0x14027fdb0
+// @f4 0x14027fdb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVector4f_clearAndDeallocate {
 // Empties a Havok array of 16-byte elements and gives its buffer back to the allocator (unless the buffer is not
 // owned), leaving it with no storage.
@@ -2330,7 +2330,7 @@ void hkVector4Array::hkArrayBase_hkVector4f_clearAndDeallocate(hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hkVector4f_clearAndDeallocate
 
-// @f4 0x14027fe10
+// @f4 0x14027fe10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_int_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef unsigned int Element;
@@ -2350,7 +2350,7 @@ void Array::hkArrayBase_int_pushBack(Allocator& alloc, const Element& t) {
 }
 }   // namespace ns_hkArrayBase_int_pushBack
 
-// @f4 0x14027fe80
+// @f4 0x14027fe80  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:78
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpTriangleShape_setVertices_utility {
@@ -2442,7 +2442,7 @@ void hknpTriangleShape::_setVertices(const hkVector4f& a, const hkVector4f& b, c
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x140280270
+// @f4 0x140280270  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate_utility {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2468,7 +2468,7 @@ extern "C" void hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocat
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate_utility
 
-// @f4 0x1402802d0
+// @f4 0x1402802d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -2498,7 +2498,7 @@ void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140280330
+// @f4 0x140280330  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate {
 struct HavokAllocator;
 
@@ -2550,7 +2550,7 @@ void PlaneArray::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDe
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140280390
+// @f4 0x140280390  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -2572,7 +2572,7 @@ void hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArray
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x140280620
+// @f4 0x140280620  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:69
 namespace ns_hknpShapeCollector_prepareShape {
 // Prepares the collector's triangle shape prototype from the indexed quad of vertices: sets the
 // prototype's vertices and plane, copies the collector's radius, the triangle flag and the parent
@@ -2706,7 +2706,7 @@ void hknpShapeCollector::prepareShape(int index)
 }
 }   // namespace ns_hknpShapeCollector_prepareShape
 
-// @f4 0x140280850
+// @f4 0x140280850  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_int_hkContainerHeapAllocator_pushBack {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -2744,7 +2744,7 @@ void IntArray::hkArray_int_hkContainerHeapAllocator_pushBack(const int& e)
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1402808b0
+// @f4 0x1402808b0  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:24
 namespace ns_hknpShapeCollector_reset {
 struct hkTransformf {
     __m128 unk00;
@@ -2825,7 +2825,7 @@ void hknpShapeCollector::reset(const hkTransformf& transform, int numTriangles)
 }
 }   // namespace ns_hknpShapeCollector_reset
 
-// @f4 0x1429be630
+// @f4 0x1429be630  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_utility {
 extern float DEG_1_utility;
 extern float real_41700000;
@@ -2837,7 +2837,7 @@ void init_DEG_15_utility()
 }
 }   // namespace ns_init_DEG_15_utility
 
-// @f4 0x1429be650
+// @f4 0x1429be650  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_utility {
 extern float DEG_TO_RAD_utility;
 extern float DEG_1_utility;
@@ -2848,7 +2848,7 @@ void init_DEG_1_utility()
 }
 }   // namespace ns_init_DEG_1_utility
 
-// @f4 0x1429be670
+// @f4 0x1429be670  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_utility[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2857,7 +2857,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_utility()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_utility, 0);
 }
 
-// @f4 0x1429be680
+// @f4 0x1429be680  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_utility {
 extern float fHk2BSScaleSC_utility;
 extern float fBS2HkScaleSC_utility;
@@ -2869,7 +2869,7 @@ float init_bhkConvert_fBS2HkScaleSC_utility()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_utility
 
-// @f4 0x1429be6a0
+// @f4 0x1429be6a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_utility {
 extern float DEG_15_utility;
 extern float fMaxAngleToConsiderForwardC_utility;
@@ -2880,7 +2880,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_utility()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_utility
 
-// @f4 0x1429be6c0
+// @f4 0x1429be6c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_utility {
 extern float DEG_1_utility;
 extern float fSmallAngleS_utility;
@@ -2891,7 +2891,7 @@ void init_Movement_Constants_fSmallAngleS_utility()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_utility
 
-// @f4 0x1429be6e0
+// @f4 0x1429be6e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_utility {
 extern float DEG_1_utility;
 extern float fSmallAngleSpeedS_utility;
@@ -2902,7 +2902,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_utility()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_utility
 
-// @f4 0x1429be700
+// @f4 0x1429be700  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_utility {
 extern "C" float fBS2HkScaleSC_utility;
 extern "C" float vBS2HkScaleSC_utility;
@@ -2919,7 +2919,7 @@ void init_bhkConvert_vBS2HkScaleSC_utility()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_utility
 
-// @f4 0x1429be730
+// @f4 0x1429be730  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_utility {
 extern "C" float fHk2BSScaleSC_utility;
 extern "C" float vHk2BSScaleSC_utility;

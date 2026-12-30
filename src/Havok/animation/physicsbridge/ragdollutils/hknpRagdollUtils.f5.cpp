@@ -7,7 +7,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x1419c2220
+// @f4 0x1419c2220  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:71
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 
-// @f4 0x140ece740
+// @f4 0x140ece740  bscore/BSTArray.h:712
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

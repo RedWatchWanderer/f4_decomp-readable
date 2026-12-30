@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x141c02630
+// @f4 0x141c02630  gamebryo/corelibs/nicollision/NiSphere.cpp:22
 extern "C" bool NiSphere_operator_eq(const float* self, const float* kSphere)
 {
     if (self[0] == kSphere[0] &&
@@ -15,7 +15,7 @@ extern "C" bool NiSphere_operator_eq(const float* self, const float* kSphere)
     return false;
 }
 
-// @f4 0x141c02670
+// @f4 0x141c02670  gamebryo/corelibs/nicollision/NiSphere.cpp:27
 // A four-float vector.  src: reasoned name
 struct Vec4 {
     float m_fX, m_fY, m_fZ, m_fW;

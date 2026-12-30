@@ -7,7 +7,7 @@
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
 
-// @f4 0x14015af70
+// @f4 0x14015af70  shared/formcomponents/TESImageSpaceModifiableForm.cpp:31
 extern void* TESImageSpaceModifiableForm_vftable[];
 
 void** TESImageSpaceModifiableForm_ctor(void** apThis)
@@ -17,19 +17,19 @@ void** TESImageSpaceModifiableForm_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x14015af90
+// @f4 0x14015af90  shared/formcomponents/TESImageSpaceModifiableForm.cpp:37
 void TESImageSpaceModifiableForm_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x14015afa0
+// @f4 0x14015afa0  shared/formcomponents/TESImageSpaceModifiableForm.cpp:43
 // Does nothing (an empty override or callback).
 void TESImageSpaceModifiableForm_ClearDataComponent()
 {
 }
 
-// @f4 0x14015afb0
+// @f4 0x14015afb0  shared/formcomponents/TESImageSpaceModifiableForm.cpp:60
 struct File;
 
 struct TESForm {
@@ -121,7 +121,7 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* apOwner)
     }
 }
 
-// @f4 0x14015b040
+// @f4 0x14015b040  shared/formcomponents/TESImageSpaceModifiableForm.cpp:95
 class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(other)imageSpace=other->imageSpace;}
 
 // @f4 0x14015b090

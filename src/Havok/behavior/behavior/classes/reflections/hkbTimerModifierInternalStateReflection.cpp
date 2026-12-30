@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de7920
+// @f4 0x141de7920  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbTimerModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbTimerModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbTimerModifierInternalState
 
-// @f4 0x141de7940
+// @f4 0x141de7940  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbTimerModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthkbTimerModifierInternalState(hkbTimerModifierInternalSt
 }
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifierInternalState
 
-// @f4 0x141de7950
+// @f4 0x141de7950  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:76
 extern unsigned char hkbTimerModifierInternalState_vftable[];
 
 void* getVtablehkbTimerModifierInternalState()
@@ -47,7 +47,7 @@ void* getVtablehkbTimerModifierInternalState()
     return hkbTimerModifierInternalState_vftable;
 }
 
-// @f4 0x141de7960
+// @f4 0x141de7960  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.h:29
 namespace ns_hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbTimerModifierInternalState;
 
@@ -83,7 +83,7 @@ void* hkbTimerModifierInternalState_dtor(hkbTimerModifierInternalState* apArg1)
 }
 }   // namespace ns_hkbTimerModifierInternalState_dtor
 
-// @f4 0x141de7980
+// @f4 0x141de7980  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.h:24
 class hkbTimerModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -94,7 +94,7 @@ void * hkbTimerModifierInternalState::operator new(unsigned __int64, void * arg1
     return arg1;
 }
 
-// @f4 0x141de7990
+// @f4 0x141de7990  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.h:24
 namespace ns_hkbTimerModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -140,7 +140,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbTimerModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afff40
+// @f4 0x142afff40  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:56
 extern unsigned char hkbTimerModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbTimerModifierInternalStateClass[];
@@ -152,7 +152,7 @@ void init_hkbTimerModifierInternalStateClass()
     hkClass_ctor(hkbTimerModifierInternalStateClass, "hkbTimerModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbTimerModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afffb0
+// @f4 0x142afffb0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbTimerModifierInternalStateTypeInfo {
 void finishLoadedObjecthkbTimerModifierInternalState(void* object);
 void cleanupLoadedObjecthkbTimerModifierInternalState(void* object);

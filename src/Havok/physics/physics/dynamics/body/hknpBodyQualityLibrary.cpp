@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14176f440
+// @f4 0x14176f440  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.cpp:14
 namespace ns_hknpBodyQualityLibraryCinfo_ctor {
 // src: PC_PDB_2019 0x14176f440 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -53,7 +53,7 @@ hknpBodyQualityLibraryCinfo::hknpBodyQualityLibraryCinfo()
 }
 }   // namespace ns_hknpBodyQualityLibraryCinfo_ctor
 
-// @f4 0x14176f460
+// @f4 0x14176f460  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.cpp:22
 namespace ns_hknpBodyQualityLibrary_ctor {
 struct hknpBodyQualityLibrary;
 
@@ -87,7 +87,7 @@ hknpBodyQualityLibrary* hknpBodyQualityLibrary_ctor(hknpBodyQualityLibrary* apAr
 }
 }   // namespace ns_hknpBodyQualityLibrary_ctor
 
-// @f4 0x14176f520
+// @f4 0x14176f520  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.cpp:32
 namespace ns_hknpBodyQualityLibrary_initialize {
 
 struct hknpBodyQualityLibraryCinfo;
@@ -222,7 +222,7 @@ void* hknpBodyQualityLibrary_dtor(hknpBodyQualityLibrary* apArg1)
 }
 }   // namespace ns_hknpBodyQualityLibrary_dtor
 
-// @f4 0x14176f740
+// @f4 0x14176f740  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.h:36
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

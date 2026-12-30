@@ -19,7 +19,7 @@
 #include "types/BSMagicShaderParticles.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140c7ffb0
+// @f4 0x140c7ffb0  game/magic/ShaderReferenceEffect.cpp:91
 namespace ns_ShaderReferenceEffect_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* heap);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -93,7 +93,7 @@ ShaderReferenceEffect::ShaderReferenceEffect()
 }
 }   // namespace ns_ShaderReferenceEffect_ctor
 
-// @f4 0x140c800b0
+// @f4 0x140c800b0  game/magic/ShaderReferenceEffect.cpp:111
 namespace ns_ShaderReferenceEffect_ctor_ReferenceEffectController {
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
@@ -289,7 +289,7 @@ ShaderReferenceEffect::ShaderReferenceEffect(ReferenceEffectController &arContro
 }
 }   // namespace ns_ShaderReferenceEffect_ctor_ReferenceEffectController
 
-// @f4 0x140c80900
+// @f4 0x140c80900  game/magic/ShaderReferenceEffect.cpp:649
 namespace ns_ShaderReferenceEffect_UpdatePosition {
 class NiNode;
 class NiRTTI;
@@ -666,7 +666,7 @@ void ShaderReferenceEffect::UpdatePosition()
 }
 }   // namespace ns_ShaderReferenceEffect_UpdatePosition
 
-// @f4 0x140c80d20
+// @f4 0x140c80d20  game/magic/ShaderReferenceEffect.cpp:347
 namespace ns_ShaderReferenceEffect_Update3D {
 // addr: 0x140c80d20
 
@@ -977,7 +977,7 @@ void ShaderReferenceEffect::ShaderReferenceEffect_Update3D()
 }
 }   // namespace ns_ShaderReferenceEffect_Update3D
 
-// @f4 0x140c80e10
+// @f4 0x140c80e10  game/magic/ShaderReferenceEffect.cpp:690
 namespace ns_ShaderReferenceEffect_ClearTarget {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern unsigned hPlayer_2;
@@ -1365,7 +1365,7 @@ void ShaderReferenceEffect::ClearTarget() {
 }
 }   // namespace ns_ShaderReferenceEffect_ClearTarget
 
-// @f4 0x140c81400
+// @f4 0x140c81400  game/magic/ShaderReferenceEffect.cpp:814
 namespace ns_ShaderReferenceEffect_GetStackableMatch {
 class NiTexture;
 class TESObjectREFR;
@@ -1615,7 +1615,7 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
 }
 }   // namespace ns_ShaderReferenceEffect_GetStackableMatch
 
-// @f4 0x140c81520
+// @f4 0x140c81520  game/magic/ShaderReferenceEffect.cpp:241
 namespace ns_ShaderReferenceEffect_DetachImpl {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -2016,7 +2016,7 @@ void ShaderReferenceEffect::DetachImpl() {
 }
 }   // namespace ns_ShaderReferenceEffect_DetachImpl
 
-// @f4 0x140c81cf0
+// @f4 0x140c81cf0  game/magic/ShaderReferenceEffect.cpp:161
 namespace ns_ShaderReferenceEffect_ClearEffectShaderData {
 
 template <int IndexBits, int AgeBits>

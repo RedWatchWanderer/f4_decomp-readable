@@ -29,7 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSTEventSource.h"
 
-// @f4 0x140afb3f0
+// @f4 0x140afb3f0  game/interface/menus/BarterMenu.cpp:496
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BarterMenu_DoItemTransfer {

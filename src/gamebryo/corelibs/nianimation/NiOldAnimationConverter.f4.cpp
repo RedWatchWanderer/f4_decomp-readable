@@ -14,7 +14,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPosData.h"
 
-// @f4 0x141c30300
+// @f4 0x141c30300  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:77
 namespace ns_NiOldAnimationConverter_ConvertLookAtController {
 class BSFixedString {
 public:
@@ -428,7 +428,7 @@ void NiOldAnimationConverter::ConvertLookAtController(NiLookAtController* pkCont
 }
 }   // namespace ns_NiOldAnimationConverter_ConvertLookAtController
 
-// @f4 0x141c306f0
+// @f4 0x141c306f0  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:160
 namespace ns_NiOldAnimationConverter_ConvertRollController {
 
 class NiRTTI {
@@ -671,7 +671,7 @@ void NiOldAnimationConverter::ConvertRollController(NiRollController* pkControll
 }
 }   // namespace ns_NiOldAnimationConverter_ConvertRollController
 
-// @f4 0x141c30890
+// @f4 0x141c30890  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:207
 namespace ns_NiOldAnimationConverter_ConvertPathController {
 class NiObjectNET;
 class NiTimeController;

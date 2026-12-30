@@ -3,7 +3,7 @@
 #include <cstdint>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de8760
+// @f4 0x141de8760  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:93
 void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkpPrismaticConstraintDataAtoms(void* object)
@@ -12,12 +12,12 @@ void finishLoadedObjecthkpPrismaticConstraintDataAtoms(void* object)
         hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de8780
+// @f4 0x141de8780  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:99
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpPrismaticConstraintDataAtoms() {
 }
 
-// @f4 0x141de8790
+// @f4 0x141de8790  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:147
 extern uint8_t hkpPrismaticConstraintData_vftable[];
 extern void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(uint64_t, uint64_t);
 extern void hkpConstraintData_ctor(void);
@@ -32,7 +32,7 @@ void finishLoadedObjecthkpPrismaticConstraintData(uint64_t *p,uint32_t finishing
   return;
 }
 
-// @f4 0x141de87d0
+// @f4 0x141de87d0  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:153
 namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -49,7 +49,7 @@ void cleanupLoadedObjecthkpPrismaticConstraintData(hkpPrismaticConstraintData* p
 }
 }   // namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData
 
-// @f4 0x141de87e0
+// @f4 0x141de87e0  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:157
 namespace ns_getVtablehkpPrismaticConstraintData {
 extern uint8_t hkpPrismaticConstraintData_vftable;
 
@@ -72,7 +72,7 @@ void* getVtablehkpPrismaticConstraintData()
 }
 }   // namespace ns_getVtablehkpPrismaticConstraintData
 
-// @f4 0x141de8820
+// @f4 0x141de8820  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:90
 namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
@@ -98,7 +98,7 @@ hkpPrismaticConstraintData* hkpPrismaticConstraintData_ctor_hkFinishLoadedObject
 }
 }   // namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142b00380
+// @f4 0x142b00380  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:83
 extern unsigned char hkpPrismaticConstraintDataAtomsEnums[];
 extern unsigned char hkpPrismaticConstraintData_AtomsClass_Members[];
 extern unsigned char hkpPrismaticConstraintDataAtomsClass[];
@@ -110,7 +110,7 @@ void init_hkpPrismaticConstraintDataAtomsClass()
     hkClass_ctor(hkpPrismaticConstraintDataAtomsClass, "hkpPrismaticConstraintDataAtoms", 0, 256, 0, 0, hkpPrismaticConstraintDataAtomsEnums, 1, hkpPrismaticConstraintData_AtomsClass_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142b003f0
+// @f4 0x142b003f0  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:137
 extern unsigned char hkpPrismaticConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpPrismaticConstraintDataClass[];
@@ -122,7 +122,7 @@ void init_hkpPrismaticConstraintDataClass()
     hkClass_ctor(hkpPrismaticConstraintDataClass, "hkpPrismaticConstraintData", hkpConstraintDataClass, 288, 0, 0, 0, 0, hkpPrismaticConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b00460
+// @f4 0x142b00460  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:179
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

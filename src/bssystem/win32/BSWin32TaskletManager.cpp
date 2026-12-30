@@ -14028,7 +14028,7 @@ void tr_static_init()
 }
 }   // namespace f4m_141b6bb00
 
-// @f4 0x141b6bb10
+// @f4 0x141b6bb10  bssystem/win32/BSWin32TaskletManager.cpp:26
 namespace ns_BSWin32TaskletManager_ctor {
 // Vftables of the tasklet managers, bound by their addresses in the game image.
 extern "C" char BSTaskletManager_vftable[];   // ??_7BSTaskletManager@@6B@
@@ -14123,7 +14123,7 @@ BSWin32TaskletManager::BSWin32TaskletManager(unsigned int auiNumThreads)
 }
 }   // namespace ns_BSWin32TaskletManager_ctor
 
-// @f4 0x141b6bc90
+// @f4 0x141b6bc90  bssystem/win32/BSWin32TaskletManager.cpp:74
 namespace ns_BSWin32TaskletManager_dtor {
 extern "C" void* BSWin32TaskletManager_vftable;
 extern "C" void* imp_CloseHandle;
@@ -14147,7 +14147,7 @@ extern "C" void BSWin32TaskletManager_dtor(BSWin32TaskletManager* self)
 }
 }   // namespace ns_BSWin32TaskletManager_dtor
 
-// @f4 0x141b6bcd0
+// @f4 0x141b6bcd0  bssystem/win32/BSWin32TaskletManager.cpp:86
 struct ThreadGroup
 {
     void* field00;
@@ -14312,7 +14312,7 @@ void ThreadGroup::BSWin32TaskletManager_ShutdownAllTasks()
     CloseHandle(event);
 }
 
-// @f4 0x141b6bd70
+// @f4 0x141b6bd70  bssystem/win32/BSWin32TaskletManager.cpp:425
 void BSTaskletManager_QInstance();
 
 void BSWin32TaskletManager_QWin32Instance(void)
@@ -14321,7 +14321,7 @@ void BSWin32TaskletManager_QWin32Instance(void)
     return;
 }
 
-// @f4 0x141b6bd80
+// @f4 0x141b6bd80  bssystem/win32/BSWin32TaskletManager.cpp:307
 namespace ns_BSWin32TaskletManager_ProcessTasklet {
 class BSWin32TaskletGroupData;
 
@@ -14420,7 +14420,7 @@ void BSWin32TaskletManager::ProcessTasklet(BSWin32TaskletGroupData* apGroupData,
 }
 }   // namespace ns_BSWin32TaskletManager_ProcessTasklet
 
-// @f4 0x141b6bec0
+// @f4 0x141b6bec0  bssystem/win32/BSWin32TaskletManager.cpp:409
 // Reasoned: whether the value is one of the six at 0x60.
 struct BSWin32TaskletManager_IsTaskletThread_Object
 {
@@ -14440,7 +14440,7 @@ bool BSWin32TaskletManager_IsTaskletThread_Object::BSWin32TaskletManager_IsTaskl
     return false;
 }
 
-// @f4 0x141b6bef0
+// @f4 0x141b6bef0  bssystem/win32/BSWin32TaskletManager.cpp:117
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -14464,7 +14464,7 @@ bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, B
     return tasklet != 0;
 }
 
-// @f4 0x141b6bf60
+// @f4 0x141b6bf60  bssystem/win32/BSWin32TaskletManager.cpp:129
 namespace ns_BSWin32TaskletManager_OpenTaskGroupData {
 struct Tasklet {
     void* unk00;
@@ -14500,7 +14500,7 @@ char BSWin32TaskletManager::OpenTaskGroupData(Tasklet* apGroupData)
 }
 }   // namespace ns_BSWin32TaskletManager_OpenTaskGroupData
 
-// @f4 0x141b6bfd0
+// @f4 0x141b6bfd0  bssystem/win32/BSWin32TaskletManager.cpp:202
 namespace ns_BSWin32TaskletManager_AttachTaskData {
 extern void* imp_EnterCriticalSection;
 extern void* imp_LeaveCriticalSection;
@@ -14566,7 +14566,7 @@ bool BSWin32TaskletManager::AttachTaskData(BSTaskletGroupData* apGroupData, BSTa
 }
 }   // namespace ns_BSWin32TaskletManager_AttachTaskData
 
-// @f4 0x141b6c090
+// @f4 0x141b6c090  bssystem/win32/BSWin32TaskletManager.cpp:246
 namespace ns_BSWin32TaskletManager_CloseTaskGroupData {
 extern "C" {
     __declspec(dllimport) void EnterCriticalSection(void* cs);
@@ -14610,7 +14610,7 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupDat
 }
 }   // namespace ns_BSWin32TaskletManager_CloseTaskGroupData
 
-// @f4 0x141b6c0e0
+// @f4 0x141b6c0e0  bssystem/win32/BSWin32TaskletManager.cpp:265
 class BGSProcedureRangeCreator
 {
 public:
@@ -14622,7 +14622,7 @@ void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSPro
     delete procedure;
 }
 
-// @f4 0x141b6c100
+// @f4 0x141b6c100  bssystem/win32/BSWin32TaskletManager.cpp:159
 namespace ns_BSWin32TaskletManager_QueueTaskData {
 // src: FNV BSConsoleFileCache priority-bucket insertion; target uses semaphore without extra counter increment.
 struct Inner{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned field20;unsigned field24;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned priority;};
@@ -14631,7 +14631,7 @@ struct BSWin32TaskletManager{void* field0;void* field8;void* field10;void* field
 bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* arData){Inner* initial=arData->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=arData->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=arData;tails[index]=&arData->next;arData->next=0;arData->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
 }   // namespace ns_BSWin32TaskletManager_QueueTaskData
 
-// @f4 0x141b6c1d0
+// @f4 0x141b6c1d0  bssystem/win32/BSWin32TaskletManager.cpp:396
 namespace ns_BSWin32TaskletManager_ProcessQueue {
 class BSWin32TaskletData;
 struct BSTaskletGroupData;
@@ -14759,7 +14759,7 @@ void BSWin32TaskletManager::ProcessQueue()
 }
 }   // namespace ns_BSWin32TaskletManager_ProcessQueue
 
-// @f4 0x141b6c350
+// @f4 0x141b6c350  bssystem/win32/BSWin32TaskletManager.cpp:289
 namespace ns_BSWin32TaskletManager_ResumeTaskletThreads {
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* thread);
 
@@ -14779,7 +14779,7 @@ void BSWin32TaskletManager::ResumeTaskletThreads()
 }
 }   // namespace ns_BSWin32TaskletManager_ResumeTaskletThreads
 
-// @f4 0x141b6c390
+// @f4 0x141b6c390  bssystem/win32/BSWin32TaskletManager.cpp:273
 namespace ns_BSWin32TaskletManager_ThreadInitProc {
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
@@ -14804,7 +14804,7 @@ void BSWin32TaskletManager_ThreadInitProc(BSWin32TaskletManager* apThis)
 }
 }   // namespace ns_BSWin32TaskletManager_ThreadInitProc
 
-// @f4 0x141b6c3f0
+// @f4 0x141b6c3f0  bssystem/win32/BSWin32TaskletManager.cpp:280
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long exitCode);
 
 void BSTaskletManager_OnStartup(void* worker);
@@ -14820,7 +14820,7 @@ void BSWin32TaskletManager_ThreadProc(void* worker)
     ExitThread(0);
 }
 
-// @f4 0x141b6c420
+// @f4 0x141b6c420  bscore/win32/bssemaphore_win32.inl:75
 namespace ns_BSCountedSemaphore_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* lpSemaphoreAttributes, long lInitialCount,
                                                                 long lMaximumCount, const char* lpName);
@@ -14853,7 +14853,7 @@ BSCountedSemaphore::BSCountedSemaphore(int aiCount, int aiMaxCount)
 }
 }   // namespace ns_BSCountedSemaphore_ctor
 
-// @f4 0x141b6c460
+// @f4 0x141b6c460  bssystem/BSTaskletManager.h:88
 namespace ns_BSTaskletManager_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void*, long, long, const char*);
 
@@ -14947,12 +14947,12 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, 
 }
 }   // namespace ns_BSWin32TaskletManager_scalar_deleting_dtor
 
-// @f4 0x141b6c5d0
+// @f4 0x141b6c5d0  bssystem/win32/BSWin32TaskletGroupData.h:63
 // src: FNV BSConsoleFileCache CompleteTask; target semaphore signaling after lock release.
 struct Completion{void* field0;void* field8;HANDLE semaphore;CRITICAL_SECTION lock;unsigned char field40;bool pending;unsigned short field42;unsigned field44;unsigned count,completed;void BSWin32TaskletGroupData_SignalTaskCompletion();};
 void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&lock);++completed;bool done=!pending && completed==count;LeaveCriticalSection(&lock);if(done)ReleaseSemaphore(semaphore,1,0);}
 
-// @f4 0x141b6c640
+// @f4 0x141b6c640  bscore/win32/bssemaphore_win32.inl:111
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
 struct BSCountedSemaphore {

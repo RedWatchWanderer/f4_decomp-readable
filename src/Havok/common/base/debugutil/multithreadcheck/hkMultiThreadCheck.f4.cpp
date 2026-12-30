@@ -5,7 +5,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 
-// @f4 0x14175b1d0
+// @f4 0x14175b1d0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:115
 namespace ns_hkMultiThreadCheck_markForWriteImpl {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -107,7 +107,7 @@ void hkMultiThreadCheck::markForWriteImpl()
 }
 }   // namespace ns_hkMultiThreadCheck_markForWriteImpl
 
-// @f4 0x14175b240
+// @f4 0x14175b240  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:166
 namespace ns_hkMultiThreadCheck_isMarkedForWriteImpl {
 
 // Windows critical section (the kit has no windows.h)
@@ -206,7 +206,7 @@ bool hkMultiThreadCheck::isMarkedForWriteImpl()
 }
 }   // namespace ns_hkMultiThreadCheck_isMarkedForWriteImpl
 
-// @f4 0x14175b3b0
+// @f4 0x14175b3b0  Havok/common/base/debugutil/multithreadcheck/hkMultiThreadCheck.cpp:46
 namespace ns_printStackTrace {
 class hkMemoryAllocator {
 public:

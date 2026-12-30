@@ -12,7 +12,7 @@
 #include "shared/HandleManager.h"
 #include "types/ActorLockData.h"
 
-// @f4 0x140779f40
+// @f4 0x140779f40  shared/pathfinding/pathing/PathingLockData.cpp:102
 namespace ns_PathingLockData_CanTraverse_bool {
 class TESActorBase;
 class Actor;
@@ -199,7 +199,7 @@ bool PathingLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor>& aspDoor,
 }
 }   // namespace ns_PathingLockData_CanTraverse_bool
 
-// @f4 0x14077a150
+// @f4 0x14077a150  shared/pathfinding/pathing/PathingLockData.cpp:155
 namespace ns_PathingLockData_Write {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

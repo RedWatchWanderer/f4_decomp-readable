@@ -6,7 +6,7 @@
 #include "types/hkaLookAtIkSolver.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaLookAtIkSolver[64]; }
 
-// @f4 0x142036d00
+// @f4 0x142036d00  Havok/animation/animation/ik/lookat/hkaLookAtIkSolver.cpp:224
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_DP1")

@@ -7,7 +7,7 @@
 #include "shared/PmfBaseB.h"
 #include "shared/SecondBase.h"
 
-// @f4 0x142b184d0
+// @f4 0x142b184d0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -28,7 +28,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39
 
-// @f4 0x142b18500
+// @f4 0x142b18500  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_40 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -49,7 +49,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_40()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_40
 
-// @f4 0x142b18530
+// @f4 0x142b18530  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_12 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -70,7 +70,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_12
 
-// @f4 0x142b18560
+// @f4 0x142b18560  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1012
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -91,7 +91,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_2
 
-// @f4 0x142b18590
+// @f4 0x142b18590  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1014
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_4 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -112,7 +112,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_4
 
-// @f4 0x142b185c0
+// @f4 0x142b185c0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1016
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_6 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -133,7 +133,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_6
 
-// @f4 0x142b185f0
+// @f4 0x142b185f0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1018
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -154,7 +154,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_8
 
-// @f4 0x142b18620
+// @f4 0x142b18620  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1019
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_9 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -175,7 +175,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_9
 
-// @f4 0x142b18650
+// @f4 0x142b18650  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_10 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -196,7 +196,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_10
 
-// @f4 0x142b18680
+// @f4 0x142b18680  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1026
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_16 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -217,7 +217,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_16
 
-// @f4 0x142b186b0
+// @f4 0x142b186b0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1027
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_17 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -238,7 +238,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_17
 
-// @f4 0x142b186e0
+// @f4 0x142b186e0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1028
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_18 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -259,7 +259,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_18
 
-// @f4 0x142b18710
+// @f4 0x142b18710  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1029
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -280,7 +280,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_19
 
-// @f4 0x142b18740
+// @f4 0x142b18740  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1021
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_11 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -301,7 +301,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_11
 
-// @f4 0x142b18770
+// @f4 0x142b18770  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1022
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_12 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -322,7 +322,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_12
 
-// @f4 0x142b187a0
+// @f4 0x142b187a0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1023
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -343,7 +343,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_13
 
-// @f4 0x142b187d0
+// @f4 0x142b187d0  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1024
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -364,7 +364,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_14
 
-// @f4 0x142b18800
+// @f4 0x142b18800  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1025
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -385,7 +385,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Array_15
 
-// @f4 0x142b18830
+// @f4 0x142b18830  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1733
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -406,7 +406,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_1
 
-// @f4 0x142b18860
+// @f4 0x142b18860  Scaleform/gfx/as3/obj/as3_obj_date.cpp:157
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_27 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -427,7 +427,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_27()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_27
 
-// @f4 0x142b18890
+// @f4 0x142b18890  Scaleform/gfx/as3/obj/as3_obj_date.cpp:158
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_28 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -448,7 +448,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_28()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_28
 
-// @f4 0x142b188c0
+// @f4 0x142b188c0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:159
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_29 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -469,7 +469,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_29()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_29
 
-// @f4 0x142b188f0
+// @f4 0x142b188f0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_30 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -490,7 +490,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_30()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_30
 
-// @f4 0x142b18920
+// @f4 0x142b18920  Scaleform/gfx/as3/obj/as3_obj_date.cpp:161
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_31 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -511,7 +511,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_31()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_31
 
-// @f4 0x142b18950
+// @f4 0x142b18950  Scaleform/gfx/as3/obj/as3_obj_date.cpp:162
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_32 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -532,7 +532,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_32()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_32
 
-// @f4 0x142b18980
+// @f4 0x142b18980  Scaleform/gfx/as3/obj/as3_obj_date.cpp:163
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_33 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -553,7 +553,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_33()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_33
 
-// @f4 0x142b189b0
+// @f4 0x142b189b0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:164
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_34 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -574,7 +574,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_34()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_34
 
-// @f4 0x142b189e0
+// @f4 0x142b189e0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:165
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_35 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -595,7 +595,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_35()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_35
 
-// @f4 0x142b18a10
+// @f4 0x142b18a10  Scaleform/gfx/as3/obj/as3_obj_date.cpp:166
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_36 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -616,7 +616,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_36()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_36
 
-// @f4 0x142b18a40
+// @f4 0x142b18a40  Scaleform/gfx/as3/obj/as3_obj_date.cpp:167
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_37 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -637,7 +637,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_37()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_37
 
-// @f4 0x142b18a70
+// @f4 0x142b18a70  Scaleform/gfx/as3/obj/as3_obj_date.cpp:168
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_38 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -658,7 +658,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_38()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_38
 
-// @f4 0x142b18aa0
+// @f4 0x142b18aa0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:169
 // Handler options; only the bit set is initialised.
 struct HandlerFlags
 {
@@ -687,7 +687,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39()
     Scaleform_GFx_AS3_ThunkFunc2_Method_Date_39 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCSeconds);
 }
 
-// @f4 0x142b18ad0
+// @f4 0x142b18ad0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_40 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -708,7 +708,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_40()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Date_40
 
-// @f4 0x142b18b00
+// @f4 0x142b18b00  Scaleform/gfx/as3/obj/as3_obj_error.cpp:226
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Error {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -729,7 +729,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Error()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Error
 
-// @f4 0x142b18b30
+// @f4 0x142b18b30  Scaleform/gfx/as3/obj/as3_obj_global.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_52 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -750,7 +750,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_52()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_52
 
-// @f4 0x142b18b60
+// @f4 0x142b18b60  Scaleform/gfx/as3/obj/as3_obj_global.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_54 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -771,7 +771,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_54()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_54
 
-// @f4 0x142b18b90
+// @f4 0x142b18b90  Scaleform/gfx/as3/obj/as3_obj_global.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_55 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -792,7 +792,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_55()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_55
 
-// @f4 0x142b18bc0
+// @f4 0x142b18bc0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:71
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_57 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -813,7 +813,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_57()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_57
 
-// @f4 0x142b18bf0
+// @f4 0x142b18bf0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_58 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -834,7 +834,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_58()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_58
 
-// @f4 0x142b18c20
+// @f4 0x142b18c20  Scaleform/gfx/as3/obj/as3_obj_global.cpp:77
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_73_URLRequest {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -855,7 +855,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_73_URLRequest()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_73_URLRequest
 
-// @f4 0x142b18c50
+// @f4 0x142b18c50  Scaleform/gfx/as3/obj/as3_obj_global.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Class {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -876,7 +876,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Class()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Class
 
-// @f4 0x142b18c80
+// @f4 0x142b18c80  Scaleform/gfx/as3/obj/as3_obj_global.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_80 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -897,7 +897,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_80()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_80
 
-// @f4 0x142b18cb0
+// @f4 0x142b18cb0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:103
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_91 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -918,7 +918,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_91()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_91
 
-// @f4 0x142b18ce0
+// @f4 0x142b18ce0  Scaleform/gfx/as3/obj/as3_obj_global.cpp:104
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_92 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -939,7 +939,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_92()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GlobalObjectCPP_92
 
-// @f4 0x142b18d10
+// @f4 0x142b18d10  Scaleform/gfx/as3/obj/as3_obj_math.cpp:271
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_4 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -960,7 +960,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_4
 
-// @f4 0x142b18d40
+// @f4 0x142b18d40  Scaleform/gfx/as3/obj/as3_obj_math.cpp:283
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_16 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -981,7 +981,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_16
 
-// @f4 0x142b18d70
+// @f4 0x142b18d70  Scaleform/gfx/as3/obj/as3_obj_math.cpp:281
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1002,7 +1002,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_14
 
-// @f4 0x142b18da0
+// @f4 0x142b18da0  Scaleform/gfx/as3/obj/as3_obj_math.cpp:282
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1023,7 +1023,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Math_15
 
-// @f4 0x142b18dd0
+// @f4 0x142b18dd0  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1212
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1044,7 +1044,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_1
 
-// @f4 0x142b18e00
+// @f4 0x142b18e00  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1211
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1065,7 +1065,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_String_0
 
-// @f4 0x142b18e30
+// @f4 0x142b18e30  Scaleform/gfx/as3/obj/as3_obj_function.cpp:537
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ThunkFunction {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1086,7 +1086,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ThunkFunction()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ThunkFunction
 
-// @f4 0x142b18e60
+// @f4 0x142b18e60  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3427
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_4 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1107,7 +1107,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_4
 
-// @f4 0x142b18e90
+// @f4 0x142b18e90  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3439
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_16 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1128,7 +1128,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_16
 
-// @f4 0x142b18ec0
+// @f4 0x142b18ec0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3443
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_20 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1149,7 +1149,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_20
 
-// @f4 0x142b18ef0
+// @f4 0x142b18ef0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3444
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_21 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1170,7 +1170,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_21
 
-// @f4 0x142b18f20
+// @f4 0x142b18f20  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3448
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_25 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1191,7 +1191,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_25()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_25
 
-// @f4 0x142b18f50
+// @f4 0x142b18f50  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3453
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_30 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1212,7 +1212,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_30()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_30
 
-// @f4 0x142b18f80
+// @f4 0x142b18f80  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3456
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1233,7 +1233,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33
 
-// @f4 0x142b18fb0
+// @f4 0x142b18fb0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3438
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_15 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1250,7 +1250,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_15()
 
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_15
 
-// @f4 0x142b18fe0
+// @f4 0x142b18fe0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_6 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1267,7 +1267,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_6()
 
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_6
 
-// @f4 0x142b19010
+// @f4 0x142b19010  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_21 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1283,7 +1283,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_21
 
-// @f4 0x142b19040
+// @f4 0x142b19040  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:102
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_28 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1299,7 +1299,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_28()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_28
 
-// @f4 0x142b19070
+// @f4 0x142b19070  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:103
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_29 {
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
@@ -1315,7 +1315,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_29()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_29
 
-// @f4 0x142b190a0
+// @f4 0x142b190a0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:105
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_31 {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1334,7 +1334,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_31()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_31
 
-// @f4 0x142b190d0
+// @f4 0x142b190d0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1352,7 +1352,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36
 
-// @f4 0x142b19100
+// @f4 0x142b19100  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1370,7 +1370,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_14
 
-// @f4 0x142b19130
+// @f4 0x142b19130  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1388,7 +1388,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15
 
-// @f4 0x142b19160
+// @f4 0x142b19160  Scaleform/gfx/as3/obj/as3_obj_global.cpp:1047
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_4;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_5;
 extern double Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_6;
@@ -1410,7 +1410,7 @@ void init_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers()
     Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_Numbers_8 = real_4008000000000000;
 }
 
-// @f4 0x142b191b0
+// @f4 0x142b191b0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:828
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_Function_f {
 extern const char* Scaleform_GFx_AS3_NS_AS3;
 extern const void* Scaleform_GFx_AS3_InstanceTraits_Function_tit_4;
@@ -1453,7 +1453,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_Function_f()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_Function_f
 
-// @f4 0x142b19260
+// @f4 0x142b19260  Scaleform/gfx/as3/obj/as3_obj_function.cpp:646
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_MethodInd_f {
 extern const char* Scaleform_GFx_AS3_NS_AS3;
 extern const void* Scaleform_GFx_AS3_InstanceTraits_MethodInd_tit_3;
@@ -1519,7 +1519,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_MethodInd_f()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_MethodInd_f
 
-// @f4 0x142b19310
+// @f4 0x142b19310  Scaleform/gfx/as3/obj/as3_obj_function.cpp:589
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_Thunk_f {
 extern const char* Scaleform_GFx_AS3_NS_AS3;
 extern const void* Scaleform_GFx_AS3_InstanceTraits_Thunk_tit_4;
@@ -1562,7 +1562,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_Thunk_f()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_Thunk_f
 
-// @f4 0x142b193c0
+// @f4 0x142b193c0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:693
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_VTableInd_f {
 extern const char* Scaleform_GFx_AS3_NS_AS3;
 extern const void* Scaleform_GFx_AS3_InstanceTraits_VTableInd_tit_3;
@@ -1629,7 +1629,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_VTableInd_f()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_VTableInd_f
 
-// @f4 0x142b19470
+// @f4 0x142b19470  Scaleform/gfx/as3/obj/as3_obj_array.cpp:2070
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Array_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_Array_ti_2_NamespaceName;
@@ -1675,7 +1675,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_Array_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Array_ti
 
-// @f4 0x142b19500
+// @f4 0x142b19500  Scaleform/gfx/as3/obj/as3_obj_boolean.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_ti {
 extern "C" uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern "C" uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_ti_0_NamespaceName;
@@ -1689,7 +1689,7 @@ extern "C" void init_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_ti
 
-// @f4 0x142b19520
+// @f4 0x142b19520  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1578
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti {
 extern uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti_0_NamespaceName;
@@ -1825,7 +1825,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti(void)
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Date_ti
 
-// @f4 0x142b19650
+// @f4 0x142b19650  Scaleform/gfx/as3/obj/as3_obj_namespace.cpp:412
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_ti {
 extern "C" uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern "C" uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_ti_2_NamespaceName;
@@ -1839,7 +1839,7 @@ extern "C" void init_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_ti
 
-// @f4 0x142b19670
+// @f4 0x142b19670  Scaleform/gfx/as3/obj/as3_obj_number.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Number_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_Number_ti_0_NamespaceName;
@@ -1861,7 +1861,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_Number_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Number_ti
 
-// @f4 0x142b196b0
+// @f4 0x142b196b0  Scaleform/gfx/as3/obj/as3_obj_object.cpp:372
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Object_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_Object_ti_0_NamespaceName;
@@ -1877,7 +1877,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_Object_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_Object_ti
 
-// @f4 0x142b196d0
+// @f4 0x142b196d0  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:354
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_QName_ti {
 extern "C" uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern "C" uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_QName_ti_2_NamespaceName;
@@ -1891,7 +1891,7 @@ extern "C" void init_Scaleform_GFx_AS3_InstanceTraits_fl_QName_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_QName_ti
 
-// @f4 0x142b196f0
+// @f4 0x142b196f0  Scaleform/gfx/as3/obj/as3_obj_regexp.cpp:401
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_RegExp_ti {
 extern "C" uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern "C" uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_RegExp_ti_8_NamespaceName;
@@ -1905,7 +1905,7 @@ extern "C" void init_Scaleform_GFx_AS3_InstanceTraits_fl_RegExp_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_RegExp_ti
 
-// @f4 0x142b19710
+// @f4 0x142b19710  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1224
 namespace ns_init_Scaleform_GFx_AS3_ClassTraits_fl_String_ti {
 extern uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern uint64_t Scaleform_GFx_AS3_ClassTraits_fl_String_ti_0_NamespaceName;
@@ -1916,7 +1916,7 @@ void init_Scaleform_GFx_AS3_ClassTraits_fl_String_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ClassTraits_fl_String_ti
 
-// @f4 0x142b19720
+// @f4 0x142b19720  Scaleform/gfx/as3/obj/as3_obj_string.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_String_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_String_ti_1_NamespaceName;
@@ -1964,7 +1964,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_String_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_String_ti
 
-// @f4 0x142b197b0
+// @f4 0x142b197b0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:5120
 namespace ns_init_Scaleform_GFx_AS3_ClassTraits_fl_XML_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_ClassTraits_fl_XML_ti_0_NamespaceName;
@@ -1980,7 +1980,7 @@ void* init_Scaleform_GFx_AS3_ClassTraits_fl_XML_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ClassTraits_fl_XML_ti
 
-// @f4 0x142b197d0
+// @f4 0x142b197d0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4670
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti {
 extern uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti_2_NamespaceName;
@@ -2110,7 +2110,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti(void)
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XML_ti
 
-// @f4 0x142b198f0
+// @f4 0x142b198f0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:1849
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti {
 extern uint64_t Scaleform_GFx_AS3_NS_AS3;
 extern uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti_2_NamespaceName;
@@ -2240,7 +2240,7 @@ void init_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti(void)
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_ti
 
-// @f4 0x142b19a10
+// @f4 0x142b19a10  Scaleform/gfx/as3/obj/as3_obj_int.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_int_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_int_ti_0_NamespaceName;
@@ -2260,7 +2260,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_int_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_int_ti
 
-// @f4 0x142b19a40
+// @f4 0x142b19a40  Scaleform/gfx/as3/obj/as3_obj_uint.cpp:48
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti_0_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_uint_ti_1_NamespaceName;

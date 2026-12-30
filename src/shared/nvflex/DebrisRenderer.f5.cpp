@@ -13,7 +13,7 @@
 #include "types/NiCamera.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x140266340
+// @f4 0x140266340  shared/nvflex/DebrisRenderer.cpp:74
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NVFlex_DebrisRenderer_AddDebris {

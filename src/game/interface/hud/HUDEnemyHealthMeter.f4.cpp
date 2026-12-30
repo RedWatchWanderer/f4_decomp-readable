@@ -11,7 +11,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTSingletonSDM.h"
 
-// @f4 0x140a2b780
+// @f4 0x140a2b780  game/interface/hud/HUDEnemyHealthMeter.cpp:32
 namespace ns_HUDEnemyHealthMeter_ctor {
 class BSGFxObject;
 
@@ -182,7 +182,7 @@ HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& arFlashObject, void*
 }
 }   // namespace ns_HUDEnemyHealthMeter_ctor
 
-// @f4 0x140a2b980
+// @f4 0x140a2b980  game/interface/hud/HUDEnemyHealthMeter.cpp:47
 namespace ns_HUDEnemyHealthMeter_UpdateDisplayObject {
 // src: PC_PDB_2019 0x140a2b980
 // virtual void HUDEnemyHealthMeter::UpdateDisplayObject()
@@ -356,7 +356,7 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
 }
 }   // namespace ns_HUDEnemyHealthMeter_UpdateDisplayObject
 
-// @f4 0x140a2c400
+// @f4 0x140a2c400  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter {
 // BSTOptional<HUDEnemyHealthDisplayData> copy constructor.  src: PDB 1.10.155
 
@@ -403,7 +403,7 @@ BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor
 }
 }   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter
 
-// @f4 0x140a2c610
+// @f4 0x140a2c610  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

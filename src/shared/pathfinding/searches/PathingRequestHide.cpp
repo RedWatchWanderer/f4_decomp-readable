@@ -14,7 +14,7 @@
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1407965d0
+// @f4 0x1407965d0  shared/pathfinding/searches/PathingRequestHide.cpp:25
 namespace ns_PathingRequestHide_ctor {
 extern const void* const PathingRequestHide_vftable[];
 
@@ -82,7 +82,7 @@ PathingRequestHide* PathingRequestHide_ctor(PathingRequestHide* object)
 }
 }   // namespace ns_PathingRequestHide_ctor
 
-// @f4 0x140796620
+// @f4 0x140796620  shared/pathfinding/searches/PathingRequestHide.cpp:34
 namespace ns_PathingRequestHide_ctor_2 {
 // Stand-in for the PathingRequest base copy constructor (PathingRequest_ctor_2).
 class PathingRequestBase_PathingRequest_ctor_2
@@ -124,7 +124,7 @@ PathingRequestHide::PathingRequestHide(const PathingRequestHide& aRequest)
 }
 }   // namespace ns_PathingRequestHide_ctor_2
 
-// @f4 0x140796690
+// @f4 0x140796690  shared/pathfinding/searches/PathingRequestHide.cpp:43
 struct Virtual3
 {
 	virtual void F0();
@@ -138,7 +138,7 @@ void* PathingRequestHide_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x1407966c0
+// @f4 0x1407966c0  shared/pathfinding/searches/PathingRequestHide.cpp:53
 namespace ns_PathingRequestHide_CopyTo {
 struct PathingRequestHide;
 struct Arg1;
@@ -175,7 +175,7 @@ void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apDest)
 }
 }   // namespace ns_PathingRequestHide_CopyTo
 
-// @f4 0x140796710
+// @f4 0x140796710  shared/pathfinding/searches/PathingRequestHide.cpp:64
 namespace ns_PathingRequestHide_GetType {
 extern int icrc_PathingRequestHide;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -190,7 +190,7 @@ int PathingRequestHide_GetType()
 }
 }   // namespace ns_PathingRequestHide_GetType
 
-// @f4 0x140796750
+// @f4 0x140796750  shared/pathfinding/searches/PathingRequestHide.cpp:71
 namespace ns_PathingRequestHide_GetClassType {
 extern int icrc_PathingRequestHide;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -205,7 +205,7 @@ int PathingRequestHide_GetClassType()
 }
 }   // namespace ns_PathingRequestHide_GetClassType
 
-// @f4 0x140796790
+// @f4 0x140796790  shared/pathfinding/searches/PathingRequestHide.cpp:82
 namespace ns_PathingRequestHide_Write {
 struct PathingRequestHide;
 class BSPathingStreamWrite;
@@ -241,7 +241,7 @@ void PathingRequestHide_Write(PathingRequestHide* apThis, BSPathingStreamWrite* 
 }
 }   // namespace ns_PathingRequestHide_Write
 
-// @f4 0x1407967e0
+// @f4 0x1407967e0  shared/pathfinding/searches/PathingRequestHide.cpp:95
 namespace ns_PathingRequestHide_Read {
 struct PathingRequestHide;
 class BSPathingStreamRead;
@@ -278,7 +278,7 @@ void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead& ar
 }
 }   // namespace ns_PathingRequestHide_Read
 
-// @f4 0x140796820
+// @f4 0x140796820  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestHide {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -312,7 +312,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestHide
 
-// @f4 0x140796870
+// @f4 0x140796870  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestHide {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -363,7 +363,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestHide, BSPathingRequest >, BS
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestHide
 
-// @f4 0x1407968c0
+// @f4 0x1407968c0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestHide;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestHide;
@@ -613,7 +613,7 @@ extern "C" void* PathingRequestHide_scalar_deleting_dtor(void* self, uint32_t fl
 }
 }   // namespace ns_PathingRequestHide_scalar_deleting_dtor
 
-// @f4 0x140796bb0
+// @f4 0x140796bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -683,7 +683,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template BSPathingRequest* BSTDerivedCreator<PathingRequestHide, BSPathingRequest>::Create() const;
 }   // namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Create
 
-// @f4 0x140796c30
+// @f4 0x140796c30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -697,11 +697,11 @@ void BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy(void*, BSPath
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140796c50
+// @f4 0x140796c50  shared/pathfinding/searches/PathingRequestHide.h:42
 struct Obj { char m_pad[1]; };
 Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return (Obj*)(self + 0x140); }
 
-// @f4 0x142a66460
+// @f4 0x142a66460  shared/pathfinding/searches/PathingRequestHide.cpp:19
 extern int icrc_PathingRequestHide;
 extern unsigned char autoRegisterPathingRequestHide[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(void*, int);

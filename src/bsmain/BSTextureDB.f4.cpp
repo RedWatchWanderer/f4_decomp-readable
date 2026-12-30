@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 #include "shared/BSTAtomicValue.h"
 
-// @f4 0x141c95ac0
+// @f4 0x141c95ac0  bsmain/BSTextureDB.cpp:88
 namespace ns_BSTextureDB_DBTraits_Create {
 enum MEM_CONTEXT { kTextureContext = 0x40 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -114,7 +114,7 @@ void DBTraits::Create(TextureStreamPtr& arpStream, const char* path, const ArgsT
 }
 }   // namespace ns_BSTextureDB_DBTraits_Create
 
-// @f4 0x141c95bc0
+// @f4 0x141c95bc0  bsmain/BSTextureDB.cpp:155
 namespace ns_BSTextureDB_DBTraits_Destroy {
 // src: PC_PDB_2019 0x141c95bc0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
@@ -174,7 +174,7 @@ void BSTextureDB::DBTraits::Destroy(NiPointer<NiTexture>& arpTexture)
 }
 }   // namespace ns_BSTextureDB_DBTraits_Destroy
 
-// @f4 0x141c95c70
+// @f4 0x141c95c70  bsmain/BSTextureDB.cpp:113
 namespace ns_BSTextureDB_DBTraits_UserWaitForEntry {
 class NiTexture;
 
@@ -287,7 +287,7 @@ bool BSTextureDB::DBTraits::UserWaitForEntry(BSResource::EntryBase* apEntry, uns
 }
 }   // namespace ns_BSTextureDB_DBTraits_UserWaitForEntry
 
-// @f4 0x141c95d60
+// @f4 0x141c95d60  bsmain/BSTextureDB.cpp:192
 namespace ns_BSTextureDB_InitSDM {
 class MemoryManager;
 namespace BSResource {
@@ -363,7 +363,7 @@ void BSTextureDB::InitSDM()
 }
 }   // namespace ns_BSTextureDB_InitSDM
 
-// @f4 0x141c961e0
+// @f4 0x141c961e0  bsmain/BSTextureDB.cpp:617
 namespace ns_BSTextureDB_Request_ID {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -703,7 +703,7 @@ ErrorCode Request(const ID &arID, TextureHandle &arResult, bool abIsCubeMap,
 } // namespace BSTextureDB
 }   // namespace ns_BSTextureDB_Request_ID
 
-// @f4 0x141c96760
+// @f4 0x141c96760  bsmain/BSTextureDB.cpp:741
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureDB_Demand_BSResource {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1285,7 +1285,7 @@ namespace BSTextureDB
 }   // namespace ns_BSTextureDB_Demand_BSResource
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141c97ef0
+// @f4 0x141c97ef0  bsmain/BSTextureDB.cpp:422
 namespace ns_BSTextureDB_QueuedHandles_AddRequest_char {
 // src: PC_PDB_2019 0x141c97ef0
 
@@ -1460,7 +1460,7 @@ void BSTextureDB::QueuedHandles::AddRequest(const char* apNameText, bool abAllow
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_AddRequest_char
 
-// @f4 0x141c984c0
+// @f4 0x141c984c0  bsmain/BSTextureDB.cpp:355
 namespace ns_BSTextureDB_StreamerRequest_ID {
 
 class NiTexture;
@@ -1563,7 +1563,7 @@ BSResource::ErrorCode StreamerRequest(TextureHandle& arHandle, const BSResource:
 }
 }   // namespace ns_BSTextureDB_StreamerRequest_ID
 
-// @f4 0x141c99d10
+// @f4 0x141c99d10  bsmain/bstexturestreamertypes.h:137
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_dtor {
 // Binary header of a streamed texture.
 namespace BSGraphics {
@@ -1608,7 +1608,7 @@ public:
 template class BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>;
 }   // namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_dtor
 
-// @f4 0x141c9a720
+// @f4 0x141c9a720  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_2_Add {
 class NiTexture;
 
@@ -1750,7 +1750,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSTextureDB_DBTraits_2_Add
 
-// @f4 0x141c9b050
+// @f4 0x141c9b050  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB {
 // src: PDB 1.10.155
 
@@ -1840,7 +1840,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BS
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB
 
-// @f4 0x141c9b4f0
+// @f4 0x141c9b4f0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_NiTexture {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1996,7 +1996,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_NiTexture
 
-// @f4 0x141c9b6d0
+// @f4 0x141c9b6d0  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB {
 // Finds the entries registered under id in the list at +0x100 and offers each to BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB until one is taken.
 // Returns whether any entry was found.
@@ -2050,7 +2050,7 @@ bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t aPrior
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB
 
-// @f4 0x141c9c0c0
+// @f4 0x141c9c0c0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_NiTexture {
 namespace BSStringPool { class Entry; }
 

@@ -23,7 +23,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BSPathingGoal.h"
 
-// @f4 0x140715270
+// @f4 0x140715270  shared/ai/BGSProcedureWander.cpp:531
 namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR {
 extern float AITimer_fTimer;
 
@@ -69,7 +69,7 @@ void BGSProcedureWanderExecState::Init(TESObjectREFR* apRef, bool abPreferredOnl
 }
 }   // namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR
 
-// @f4 0x140715650
+// @f4 0x140715650  shared/ai/BGSProcedureWander.cpp:217
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -416,7 +416,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("VF1")
 
-// @f4 0x140716a80
+// @f4 0x140716a80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -476,7 +476,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureWander_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_Create
 
-// @f4 0x142a62330
+// @f4 0x142a62330  shared/ai/BGSProcedureWander.cpp:47
 namespace ns_init_iFramesBetweenClosePointRequests {
 // src: PC_PDB_2019 0x142a62330: iFramesBetweenClosePointRequests. One definition, two functions: its dynamic initializer 0x142a62330 and its atexit
 // destructor 0x142bbc6e0.

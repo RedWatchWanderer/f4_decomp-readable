@@ -27,7 +27,7 @@
 #include "types/BSBound.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141dc2eb0
+// @f4 0x141dc2eb0  bshavok/bhkCharProxyController.cpp:433
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")

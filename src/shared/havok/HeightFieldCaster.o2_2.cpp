@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x140069110
+// @f4 0x140069110  Havok/geometry/internal/algorithms/distance/hkcddistancepointtriangle.inl:120
 #pragma push_macro("HK_ASSERT")
 #pragma push_macro("HK_ASSERT2")
 #pragma push_macro("HK_ASSERT3")

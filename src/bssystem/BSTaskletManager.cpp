@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include "types/BSSemaphoreBase.h"
 
-// @f4 0x141b6c670
+// @f4 0x141b6c670  bssystem/BSTaskletManager.cpp:225
 namespace ns_BSTaskletManagerCallback_ctor {
 
 // src: PDB 1.10.155
@@ -79,7 +79,7 @@ BSTaskletManagerCallback::BSTaskletManagerCallback(Phase aePhase)
 }
 }   // namespace ns_BSTaskletManagerCallback_ctor
 
-// @f4 0x141b6c730
+// @f4 0x141b6c730  bssystem/BSTaskletManager.cpp:47
 namespace ns_BSTaskletManager_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle); // src: kernel32 import
 
@@ -103,7 +103,7 @@ void BSTaskletManager::BSTaskletManager_dtor()
 }
 }   // namespace ns_BSTaskletManager_dtor
 
-// @f4 0x141b6c750
+// @f4 0x141b6c750  bssystem/BSTaskletManager.cpp:69
 struct ObjectBase
 {
     virtual void unknown000();
@@ -131,7 +131,7 @@ bool BSTaskletManager_CreateTaskGroup(Object* object, void** result)
     return false;
 }
 
-// @f4 0x141b6c800
+// @f4 0x141b6c800  bssystem/BSTaskletManager.cpp:144
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -177,7 +177,7 @@ void BSTaskletManager_DestroyTaskGroup(uint64_t self, uint64_t aGroup, uint8_t a
     }
 }
 
-// @f4 0x141b6c870
+// @f4 0x141b6c870  bssystem/BSTaskletManager.cpp:181
 namespace ns_BSTaskletManager_RegisterOnStartupCallback {
 class BSTaskletManagerCallback;
 
@@ -218,7 +218,7 @@ bool BSTaskletManager::RegisterOnStartupCallback(BSTaskletManagerCallback* apCal
 }
 }   // namespace ns_BSTaskletManager_RegisterOnStartupCallback
 
-// @f4 0x141b6c8c0
+// @f4 0x141b6c8c0  bssystem/BSTaskletManager.cpp:198
 namespace ns_BSTaskletManager_RegisterOnExitCallback {
 class BSTaskletManagerCallback;
 
@@ -259,7 +259,7 @@ bool BSTaskletManager::RegisterOnExitCallback(BSTaskletManagerCallback* apCallba
 }
 }   // namespace ns_BSTaskletManager_RegisterOnExitCallback
 
-// @f4 0x141b6c910
+// @f4 0x141b6c910  bssystem/BSTaskletManager.cpp:217
 namespace ns_BSTaskletManager_SignalInstanceAvailable {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(
     void* hSemaphore, long releaseCount, long* previousCount);
@@ -310,14 +310,14 @@ void BSTaskletManager::SignalInstanceAvailable()
 }
 }   // namespace ns_BSTaskletManager_SignalInstanceAvailable
 
-// @f4 0x141b6c950
+// @f4 0x141b6c950  bssystem/BSTaskletManager.cpp:51
 class BSTaskletManager;
 
 void BSTaskletManager_SetTaskletThreadPriority(BSTaskletManager*)
 {
 }
 
-// @f4 0x141b6c960
+// @f4 0x141b6c960  bssystem/BSTaskletManager.cpp:155
 namespace ns_BSTaskletManager_OnStartup {
 // Calls virtual slot 1 on each non-null entry of a global table
 struct BSTaskletManagerCallback {
@@ -338,7 +338,7 @@ void BSTaskletManager_OnStartup() {
 }
 }   // namespace ns_BSTaskletManager_OnStartup
 
-// @f4 0x141b6c9b0
+// @f4 0x141b6c9b0  bssystem/BSTaskletManager.cpp:167
 namespace ns_BSTaskletManager_OnExit {
 extern "C" int BSTaskletManager_siNumExit;
 extern "C" void* BSTaskletManager_spOnExit;
@@ -367,14 +367,14 @@ extern "C" void BSTaskletManager_OnExit()
 }
 }   // namespace ns_BSTaskletManager_OnExit
 
-// @f4 0x141b6ca00
+// @f4 0x141b6ca00  bssystem/BSTaskletManager.cpp:55
 class BSTaskletManager;
 
 void BSTaskletManager_InstanceAvailable(BSTaskletManager*)
 {
 }
 
-// @f4 0x141b6ca10
+// @f4 0x141b6ca10  bssystem/BSTaskletManager.cpp:40
 namespace ns_BSTaskletGroupData_dtor {
 // The destructor of BSTaskletGroupData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -389,14 +389,14 @@ BSTaskletGroupData::~BSTaskletGroupData()
 }
 }   // namespace ns_BSTaskletGroupData_dtor
 
-// @f4 0x141b6ca30
+// @f4 0x141b6ca30  bssystem/BSTaskletManager.cpp:43
 class BSTaskletGroupData;
 
 void BSTaskletGroupData_SetMaxConcurrent(BSTaskletGroupData*)
 {
 }
 
-// @f4 0x141b6ca40
+// @f4 0x141b6ca40  bssystem/BSTaskletManager.cpp:22
 namespace ns_BSTasklet_dtor {
 // src: RTTI
 class BSTasklet
@@ -415,7 +415,7 @@ void BSTasklet::BSTasklet_dtor()
 }
 }   // namespace ns_BSTasklet_dtor
 
-// @f4 0x141b6ca60
+// @f4 0x141b6ca60  bssystem/BSTaskletManager.cpp:26
 namespace ns_BSTaskletData_dtor {
 // src: RTTI
 class BSTaskletData
@@ -434,7 +434,7 @@ void BSTaskletData::BSTaskletData_dtor()
 }
 }   // namespace ns_BSTaskletData_dtor
 
-// @f4 0x141b6ca80
+// @f4 0x141b6ca80  bssystem/BSTaskletManager.cpp:29
 class BSTaskletData;
 
 bool BSTaskletData_OnStartup(const BSTaskletData*)
@@ -442,14 +442,14 @@ bool BSTaskletData_OnStartup(const BSTaskletData*)
     return true;
 }
 
-// @f4 0x141b6ca90
+// @f4 0x141b6ca90  bssystem/BSTaskletManager.cpp:34
 class BSTaskletData;
 
 void BSTaskletData_Process(BSTaskletData*)
 {
 }
 
-// @f4 0x141b6caa0
+// @f4 0x141b6caa0  bssystem/BSTaskletManager.cpp:37
 class BSTaskletData;
 
 // src: RTTI (slot 3 of BSTaskletData's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -569,7 +569,7 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 }
 }   // namespace ns_BSTaskletManagerCallback_scalar_deleting_dtor
 
-// @f4 0x141b6cc70
+// @f4 0x141b6cc70  bscore/win32/bssemaphore_win32.inl:84
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 struct BSCountedSemaphore {

@@ -15,7 +15,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1402e12c0
+// @f4 0x1402e12c0  shared/tesforms/objects/BGSAddonNode.cpp:81
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -212,7 +212,7 @@ bool __fastcall Form::Load(File* file) {
     return true;
 }
 
-// @f4 0x1402e17a0
+// @f4 0x1402e17a0  shared/tesforms/objects/BGSAddonNode.cpp:140
 namespace ns_BGSAddonNode_AddMasterParticleSystemToManager {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -347,7 +347,7 @@ void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* apValueNode)
 }
 }   // namespace ns_BGSAddonNode_AddMasterParticleSystemToManager
 
-// @f4 0x1402e3490
+// @f4 0x1402e3490  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAddonNode, 97, 41, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 97 (0x61); then it sets its own vtable.  src: RTTI (the vtables it stores)

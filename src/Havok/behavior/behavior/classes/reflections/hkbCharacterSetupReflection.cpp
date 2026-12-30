@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de0be0
+// @f4 0x141de0be0  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:84
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbCharacterSetup_ctor(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbCharacterSetup(void* apThis)
 		hkbCharacterSetup_ctor(apThis);
 }
 
-// @f4 0x141de0c00
+// @f4 0x141de0c00  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:90
 namespace ns_cleanupLoadedObjecthkbCharacterSetup {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbCharacterSetup(hkbCharacterSetup* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSetup
 
-// @f4 0x141de0c10
+// @f4 0x141de0c10  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:94
 namespace ns_getVtablehkbCharacterSetup {
 void hkbCharacterSetup_ctor(void* thisPtr, int flags);  // hkbCharacterSetup::hkbCharacterSetup
 
@@ -50,7 +50,7 @@ void* getVtablehkbCharacterSetup()  // src: PC_PDB_2019 0x141de0c10
 }
 }   // namespace ns_getVtablehkbCharacterSetup
 
-// @f4 0x142afa440
+// @f4 0x142afa440  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:74
 extern unsigned char hkbCharacterSetup_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbCharacterSetupClass[];
@@ -62,7 +62,7 @@ void init_hkbCharacterSetupClass()
     hkClass_ctor(hkbCharacterSetupClass, "hkbCharacterSetup", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkbCharacterSetup_Members, 10, 0, 0, 0, 2);
 }
 
-// @f4 0x142afa4b0
+// @f4 0x142afa4b0  Havok/behavior/behavior/classes/reflections/hkbCharacterSetupReflection.cpp:116
 namespace ns_init_hkbCharacterSetupTypeInfo {
 extern const void* hkbCharacterSetupTypeInfo;
 extern const void* hkbCharacterSetupTypeInfo_m_scopedName;

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 
-// @f4 0x142741600
+// @f4 0x142741600  bsscript/BSScriptInternalVirtualMachine.cpp:5148
 namespace ns_BSScript_Internal_VirtualMachine_ForceFullGarbageCollection {
 struct MemoryContextMarker
 {
@@ -91,7 +91,7 @@ void VirtualMachine::ForceFullGarbageCollection()
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ForceFullGarbageCollection
 
-// @f4 0x142741790
+// @f4 0x142741790  bsscript/BSScriptInternalVirtualMachine.cpp:5170
 namespace ns_BSScript_Internal_VirtualMachine_AdjustLocks {
 namespace BSScript {
 class Stack;
@@ -138,7 +138,7 @@ bool VirtualMachine::AdjustLocks(const BSTSmartPointer<BSScript::Object, BSTSmar
 }}
 }   // namespace ns_BSScript_Internal_VirtualMachine_AdjustLocks
 
-// @f4 0x142741810
+// @f4 0x142741810  bsscript/BSScriptInternalVirtualMachine.cpp:5198
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectTypeImpl {
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned __int64, unsigned int); }
 bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a1, uint8_t *a2);
@@ -201,7 +201,7 @@ LAB:
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetObjectTypeImpl
 
-// @f4 0x142741a90
+// @f4 0x142741a90  bsscript/BSScriptInternalVirtualMachine.cpp:5234
 namespace ns_BSScript_Internal_VirtualMachine_GetStructTypeImpl {
 // BSScript::Internal::VirtualMachine::GetStructTypeImpl (0x142741a90): looks the struct type of a name up and links
 // the name first when the map does not hold a linked type for it yet.
@@ -361,7 +361,7 @@ bool BSScript::Internal::VirtualMachine::GetStructTypeImpl(const BSFixedString& 
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetStructTypeImpl
 
-// @f4 0x142741bc0
+// @f4 0x142741bc0  bsscript/BSScriptInternalVirtualMachine.cpp:5874
 namespace ns_BSScript_Internal_VirtualMachine_AttemptStackThaw {
 // src: PC_PDB_2019 0x142741bc0 BSScript::Internal::VirtualMachine::AttemptStackThaw
 

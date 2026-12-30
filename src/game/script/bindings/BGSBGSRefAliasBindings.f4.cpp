@@ -14,7 +14,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x1413b1bd0
+// @f4 0x1413b1bd0  game/script/bindings/BGSBGSRefAliasBindings.cpp:106
 namespace ns_GameScript_mem_ReferenceAlias_RemoveFromRef {
 class TESQuest;
 
@@ -246,7 +246,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_RemoveFromRef
 
-// @f4 0x1413b2710
+// @f4 0x1413b2710  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413b2710
 // A native script function constructor, ported from the byte-matched 0x1413965b0.
@@ -313,7 +313,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefAli
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_ctor
 
-// @f4 0x1413b2960
+// @f4 0x1413b2960  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR {
 // The object the native function is bound to.
 struct Self;

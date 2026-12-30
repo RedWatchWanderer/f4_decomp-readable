@@ -14,7 +14,7 @@
 #include "types/ImageSpaceEffectSunbeams.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142870e60
+// @f4 0x142870e60  bsshader/ImageSpaceEffectSunbeams.cpp:19
 namespace ns_ImageSpaceEffectSunbeams_ctor {
 struct ImageSpaceEffectSunbeams
 {
@@ -33,7 +33,7 @@ ImageSpaceEffectSunbeams* ImageSpaceEffectSunbeams_ctor(ImageSpaceEffectSunbeams
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_ctor
 
-// @f4 0x142870e90
+// @f4 0x142870e90  bsshader/ImageSpaceEffectSunbeams.cpp:25
 namespace ns_ImageSpaceEffectSunbeams_dtor {
 struct ImageSpaceEffectSunbeams;
 struct Type1_30;
@@ -89,7 +89,7 @@ void ImageSpaceEffectSunbeams_dtor(ImageSpaceEffectSunbeams* apThis)
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_dtor
 
-// @f4 0x142871280
+// @f4 0x142871280  bsshader/ImageSpaceEffectSunbeams.cpp:70
 namespace ns_ImageSpaceEffectSunbeams_UpdateParams {
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
@@ -158,14 +158,14 @@ bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_UpdateParams
 
-// @f4 0x142871410
+// @f4 0x142871410  bsshader/ImageSpaceEffectSunbeams.cpp:106
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectSunbeams::ReturnTextures()
 {
 }
 
-// @f4 0x142871420
+// @f4 0x142871420  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectSunbeams_lambda_006046ef_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -173,7 +173,7 @@ unsigned int* ImageSpaceEffectSunbeams_lambda_006046ef_ctor(unsigned int* self, 
     return self;
 }
 
-// @f4 0x142871430
+// @f4 0x142871430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -195,7 +195,7 @@ bool ImageSpaceEffectSunbeams_lambda_006046ef_operator_call(HandleOwner* owner, 
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call
 
-// @f4 0x1428714c0
+// @f4 0x1428714c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -208,7 +208,7 @@ bool ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call(void*, void** aHandl
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call
 
-// @f4 0x1428714e0
+// @f4 0x1428714e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -241,7 +241,7 @@ void* ImageSpaceEffectSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_scalar_deleting_dtor
 
-// @f4 0x142871570
+// @f4 0x142871570  bsshader/ImageSpaceEffectSunbeams.h:42
 namespace ns_ImageSpaceEffectSunbeams_IsActive {
 extern bool ImageSpaceEffectSunbeams_bEnabled;
 struct ImageSpaceEffectSunbeams {

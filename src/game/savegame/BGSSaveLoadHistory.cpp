@@ -18,7 +18,7 @@
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140ce9b70
+// @f4 0x140ce9b70  game/savegame/BGSSaveLoadHistory.cpp:20
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_SetAllocSize(char*, void*, uint32_t, uint32_t, uint32_t);
@@ -45,7 +45,7 @@ char* BGSSaveLoadHistory_ctor(char* self)
     return self;
 }
 
-// @f4 0x140ce9be0
+// @f4 0x140ce9be0  game/savegame/BGSSaveLoadHistory.cpp:26
 namespace ns_BGSSaveLoadHistory_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -69,7 +69,7 @@ void BGSSaveLoadHistory::BGSSaveLoadHistory_dtor()
 }
 }   // namespace ns_BGSSaveLoadHistory_dtor
 
-// @f4 0x140ce9c30
+// @f4 0x140ce9c30  game/savegame/BGSSaveLoadHistory.cpp:31
 void ClearArrayOfArrays_char_BSTArrayHeapAllocator();
 
 void BGSSaveLoadHistory_Clear(void)
@@ -78,7 +78,7 @@ void BGSSaveLoadHistory_Clear(void)
     return;
 }
 
-// @f4 0x140ce9c40
+// @f4 0x140ce9c40  game/savegame/BGSSaveLoadHistory.cpp:38
 void BGSSaveLoadHistory_AddNoteVarArgs(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of BGSSaveLoadHistory_AddNoteVarArgs: it packs its arguments into a va_list and forwards them).
@@ -90,7 +90,7 @@ void BGSSaveLoadHistory_AddNote(void* target, const char* format, ...)
     va_end(args);
 }
 
-// @f4 0x140ce9c70
+// @f4 0x140ce9c70  game/savegame/BGSSaveLoadHistory.cpp:49
 namespace ns_BGSSaveLoadHistory_AddNoteVarArgs {
 // Formats a note and appends a heap copy of it to the save/load history.
 
@@ -150,7 +150,7 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* apNote, char* aVarList)
 }
 }   // namespace ns_BGSSaveLoadHistory_AddNoteVarArgs
 
-// @f4 0x140ce9e10
+// @f4 0x140ce9e10  game/savegame/BGSSaveLoadHistory.cpp:86
 namespace ns_BGSSaveLoadHistory_Load {
 class BGSSaveLoadHistory;
 class BGSSaveLoadHistory {
@@ -205,7 +205,7 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
 }
 }   // namespace ns_BGSSaveLoadHistory_Load
 
-// @f4 0x140ce9f50
+// @f4 0x140ce9f50  game/savegame/BGSSaveLoadHistory.cpp:107
 namespace ns_BGSSaveLoadHistory_Rewind {
 // src: PC_PDB_2019 0x140ce9f50 (BGSSaveLoadHistory::Rewind, Game/SaveGame/BGSSaveLoadHistory.cpp)
 // Frees the notes from index aiCount on and drops them from the array.
@@ -268,7 +268,7 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 }
 }   // namespace ns_BGSSaveLoadHistory_Rewind
 
-// @f4 0x140cea030
+// @f4 0x140cea030  game/savegame/BGSSaveLoadHistory.cpp:122
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
 void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
@@ -301,7 +301,7 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
 
 }
 
-// @f4 0x140cea0a0
+// @f4 0x140cea0a0  game/savegame/BGSSaveLoadHistory.cpp:133
 // The note array: a heap-allocated block plus its element count.
 struct NoteArray {
     BSTArrayHeapAllocator allocator;
@@ -316,7 +316,7 @@ void BGSSaveLoadHistory_Swap(NoteArray* self, NoteArray* arRhs)
     std::swap(arRhs->allocator.data, self->allocator.data);
 }
 
-// @f4 0x140cea0d0
+// @f4 0x140cea0d0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_char_BSTArrayHeapAllocator {
 // A BSTArray of pointers: the heap block, its capacity and the element count.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -338,7 +338,7 @@ void AllocateSufficient_char_BSTArrayHeapAllocator(PointerArray* arArray, uint32
 }
 }   // namespace ns_AllocateSufficient_char_BSTArrayHeapAllocator
 
-// @f4 0x140cea110
+// @f4 0x140cea110  bscore/bstarrayalg.h:148
 namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -392,7 +392,7 @@ void BufferArray::ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool abFreeMemor
 }
 }   // namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator
 
-// @f4 0x140cea200
+// @f4 0x140cea200  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_char {
 // BSTArray_ForEach_char: gives every item of an array of heap blocks back to the heap (the array itself is left as it is) and
 // returns 1. The array uses include/ BSTArray.h (begin and end after CommonLibF4's BSTArray: null for an
@@ -429,7 +429,7 @@ uint32_t BlockArray::BSTArray_ForEach_char()
 }
 }   // namespace ns_BSTArray_ForEach_char
 
-// @f4 0x140cea290
+// @f4 0x140cea290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_BGSSaveLoadHistory {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -443,7 +443,7 @@ Obj* BSTArray_char_BSTArrayHeapAllocator_ctor_BGSSaveLoadHistory(Obj* self)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_BGSSaveLoadHistory
 
-// @f4 0x140cea2d0
+// @f4 0x140cea2d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -467,7 +467,7 @@ void CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory()
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory
 
-// @f4 0x140cea360
+// @f4 0x140cea360  bscore/bstarrayalg.h:125
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -483,7 +483,7 @@ int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* 
     return 1;
 }
 
-// @f4 0x140cea3b0
+// @f4 0x140cea3b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -506,7 +506,7 @@ uint32_t BSTArray_char_BSTArrayHeapAllocator_Add(PointerArray* array, void* cons
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_BGSSaveLoadHistory
 
-// @f4 0x140cea410
+// @f4 0x140cea410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BGSSaveLoadHistory {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -522,7 +522,7 @@ uint32_t CharPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_BGSSaveLoadHistory
 
-// @f4 0x140cea450
+// @f4 0x140cea450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BGSSaveLoadHistory {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -541,7 +541,7 @@ void CharPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_BGSSaveLoadHistory
 
-// @f4 0x140cea4c0
+// @f4 0x140cea4c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -555,7 +555,7 @@ void CharPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_BGSSaveLoadHistory
 
-// @f4 0x140cea500
+// @f4 0x140cea500  bscore/BSTArray.inl:1146
 void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -570,7 +570,7 @@ void BSTArray_char_BSTArrayHeapAllocator_RemoveFast_BGSSaveLoadHistory(void* sto
     array->elements.size -= count;
 }
 
-// @f4 0x140cea560
+// @f4 0x140cea560  bscore/BSTArray.inl:451
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_BGSSaveLoadHistory {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

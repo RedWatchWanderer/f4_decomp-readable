@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141881fa0
+// @f4 0x141881fa0  Havok/behavior/behavior/utils/hkbUtils.cpp:25
 namespace ns_hkbUtils_computeAllNodeValidities {
 class hkMemoryAllocator {
 public:
@@ -118,7 +118,7 @@ int hkbUtils::computeAllNodeValidities(hkbCharacter* character, hkArray<hkbNode*
 }
 }   // namespace ns_hkbUtils_computeAllNodeValidities
 
-// @f4 0x141882320
+// @f4 0x141882320  Havok/behavior/behavior/utils/hkbUtils.cpp:218
 #pragma push_macro("s_alloc")
 namespace ns_hkbUtils_collectNodesByClass {
 #define s_alloc hkContainerTempAllocator_s_alloc
@@ -210,7 +210,7 @@ void hkbUtils_collectNodesByClass(const hkClass &klass, hkbNode *rootNode, const
 }   // namespace ns_hkbUtils_collectNodesByClass
 #pragma pop_macro("s_alloc")
 
-// @f4 0x141882ca0
+// @f4 0x141882ca0  Havok/behavior/behavior/utils/hkbUtils.cpp:715
 namespace ns_hkbUtils_removeDuplicateEvents {
 class hkbEventPayload;
 class hkbNode;
@@ -333,7 +333,7 @@ void hkbUtils::removeDuplicateEvents(hkbEventQueue &queue) {
 }
 }   // namespace ns_hkbUtils_removeDuplicateEvents
 
-// @f4 0x141883230
+// @f4 0x141883230  Havok/behavior/behavior/utils/hkbUtils.cpp:274
 namespace ns_hkbUtils_collectNodesLeafFirstInternal {
 template <typename T>
 class hkLocalArray : public hkArray<T>
@@ -441,7 +441,7 @@ void hkbUtils::collectNodesLeafFirstInternal(hkbNode* rootNodeTemplate, hkbBehav
 }
 }   // namespace ns_hkbUtils_collectNodesLeafFirstInternal
 
-// @f4 0x141883990
+// @f4 0x141883990  Havok/common/base/container/pointermap/hklocalpointermap.h:28
 namespace ns_hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 

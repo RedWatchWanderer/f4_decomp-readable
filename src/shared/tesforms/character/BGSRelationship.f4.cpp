@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x140588910
+// @f4 0x140588910  shared/tesforms/character/BGSRelationship.cpp:528
 namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC {
 class TESFile;
 class TESNPC;
@@ -195,7 +195,7 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC
 
-// @f4 0x1405899c0
+// @f4 0x1405899c0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSRelationship, 125, 80, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 125 (0x7d); then it sets its own vtable.  src: RTTI (the vtables it stores)

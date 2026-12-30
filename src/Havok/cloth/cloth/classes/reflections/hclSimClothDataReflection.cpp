@@ -7,49 +7,49 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e000b0
+// @f4 0x141e000b0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:83
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataLandscapeCollisionData()
 {
 }
 
-// @f4 0x141e000c0
+// @f4 0x141e000c0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:89
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataLandscapeCollisionData()
 {
 }
 
-// @f4 0x141e000d0
+// @f4 0x141e000d0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:140
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataOverridableSimulationInfo()
 {
 }
 
-// @f4 0x141e000e0
+// @f4 0x141e000e0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:146
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataOverridableSimulationInfo()
 {
 }
 
-// @f4 0x141e000f0
+// @f4 0x141e000f0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:194
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataParticleData()
 {
 }
 
-// @f4 0x141e00100
+// @f4 0x141e00100  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:200
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataParticleData()
 {
 }
 
-// @f4 0x141e00110
+// @f4 0x141e00110  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:268
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataCollidableTransformMap()
 {
 }
 
-// @f4 0x141e00120
+// @f4 0x141e00120  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:274
 void hclSimClothData_CollidableTransformMap_dtor();
 
 void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
@@ -58,25 +58,25 @@ void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
     return;
 }
 
-// @f4 0x141e00130
+// @f4 0x141e00130  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:321
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataCollidablePinchingData()
 {
 }
 
-// @f4 0x141e00140
+// @f4 0x141e00140  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:377
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclSimClothDataTransferMotionData()
 {
 }
 
-// @f4 0x141e00150
+// @f4 0x141e00150  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:383
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimClothDataTransferMotionData()
 {
 }
 
-// @f4 0x141e00160
+// @f4 0x141e00160  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:454
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
 extern unsigned char hclSimClothData_vftable[];
@@ -89,7 +89,7 @@ void finishLoadedObjecthclSimClothData(uint64_t p)
     }
 }
 
-// @f4 0x141e00190
+// @f4 0x141e00190  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:460
 namespace ns_cleanupLoadedObjecthclSimClothData {
 struct hclSimClothData
 {
@@ -105,7 +105,7 @@ void hclSimClothData::cleanupLoadedObjecthclSimClothData()
 }
 }   // namespace ns_cleanupLoadedObjecthclSimClothData
 
-// @f4 0x141e001a0
+// @f4 0x141e001a0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:464
 namespace ns_getVtablehclSimClothData {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, int value);
 
@@ -125,7 +125,7 @@ uint64_t getVtablehclSimClothData()
 }
 }   // namespace ns_getVtablehclSimClothData
 
-// @f4 0x141e00300
+// @f4 0x141e00300  Havok/cloth/cloth/simcloth/hclSimClothData.h:384
 namespace ns_hclSimClothData_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -149,7 +149,7 @@ hclSimClothData* hclSimClothData_ctor(hclSimClothData* apThis)
 }
 }   // namespace ns_hclSimClothData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e00330
+// @f4 0x141e00330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclConstraintSet_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -171,7 +171,7 @@ void hkArray_hclConstraintSet_hkContainerHeapAllocator_dtor(PhysicsArrayStorage*
 }
 }   // namespace ns_hkArray_hclConstraintSet_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e00390
+// @f4 0x141e00390  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor {
 struct TargetArray {
     void* data;
@@ -205,7 +205,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor(TargetArray* array)
 }
 }   // namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e003f0
+// @f4 0x141e003f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclSimClothData {
 struct hkMemoryAllocator
 {
@@ -246,7 +246,7 @@ void ScratchArray::hkArray_dtor_hclSimClothData()
 }
 }   // namespace ns_hkArray_dtor_hclSimClothData
 
-// @f4 0x141e00450
+// @f4 0x141e00450  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -316,7 +316,7 @@ void hclSimClothData_CollidableTransformMap_dtor(CollidableTransformMap* apArg1)
 }
 }   // namespace ns_hclSimClothData_CollidableTransformMap_dtor
 
-// @f4 0x141e005e0
+// @f4 0x141e005e0  Havok/cloth/cloth/simcloth/hclSimClothData.h:233
 namespace ns_hclSimClothData_CollidableTransformMap_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -347,7 +347,7 @@ void hclSimClothData_CollidableTransformMap_operator_delete(void* p)
 }
 }   // namespace ns_hclSimClothData_CollidableTransformMap_operator_delete
 
-// @f4 0x141e00620
+// @f4 0x141e00620  Havok/cloth/cloth/simcloth/hclSimClothData.h:47
 namespace ns_hclSimClothData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -418,7 +418,7 @@ void* DeletehclSimClothData(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimClothData_scalar_deleting_dtor
 
-// @f4 0x141e00720
+// @f4 0x141e00720  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclConstraintSet_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -444,7 +444,7 @@ void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& a
 }
 }   // namespace ns_hkArrayBase_hclConstraintSet_clearAndDeallocate
 
-// @f4 0x141e00780
+// @f4 0x141e00780  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclSimClothPose_clearAndDeallocate {
 typedef void* Element;
 
@@ -474,7 +474,7 @@ void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& al
 }
 }   // namespace ns_hkArrayBase_hclSimClothPose_clearAndDeallocate
 
-// @f4 0x141e007e0
+// @f4 0x141e007e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -500,7 +500,7 @@ void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocat
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate
 
-// @f4 0x141e00840
+// @f4 0x141e00840  Havok/common/base/container/array/hkarray.inl:169
 class MemoryAllocator
 {
 public:
@@ -529,7 +529,7 @@ void hkArrayBase_hclSimClothData_ParticleData_clearAndDeallocate(ArrayStorage* a
     array->capacityAndFlags = INT32_MIN;
 }
 
-// @f4 0x141e008e0
+// @f4 0x141e008e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclConstraintSet_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -551,7 +551,7 @@ void hkArray_hclConstraintSet_hkContainerHeapAllocator_clearAndDeallocate(Physic
 }
 }   // namespace ns_hkArray_hclConstraintSet_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141e00940
+// @f4 0x141e00940  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -573,7 +573,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_clearAndDeallocate(Physics
 }
 }   // namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141e009a0
+// @f4 0x141e009a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData {
 // The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
 struct MemoryManagerVtbl {
@@ -609,7 +609,7 @@ void Buffer_Clear(Buffer* self)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData
 
-// @f4 0x141e00a00
+// @f4 0x141e00a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ParticleData {
 struct hkMemoryAllocator
 {
@@ -650,7 +650,7 @@ void Array::hkArray_clearAndDeallocate_hclSimClothData()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ParticleData
 
-// @f4 0x142b0dd80
+// @f4 0x142b0dd80  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:444
 namespace ns_init_hclSimClothDataClass {
 extern unsigned char hclSimClothDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -664,7 +664,7 @@ void init_hclSimClothDataClass()
 }
 }   // namespace ns_init_hclSimClothDataClass
 
-// @f4 0x142b0ddf0
+// @f4 0x142b0ddf0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:311
 extern unsigned char hclSimClothData_CollidablePinchingDataClass_Members[];
 extern unsigned char hclSimClothDataCollidablePinchingDataClass[];
 
@@ -675,7 +675,7 @@ void init_hclSimClothDataCollidablePinchingDataClass()
     hkClass_ctor(hclSimClothDataCollidablePinchingDataClass, "hclSimClothDataCollidablePinchingData", 0, 8, 0, 0, 0, 0, hclSimClothData_CollidablePinchingDataClass_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0de60
+// @f4 0x142b0de60  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:258
 namespace ns_init_hclSimClothDataCollidableTransformMapClass {
 extern unsigned char hclSimClothData_CollidableTransformMapClass_Members[];
 extern unsigned char hclSimClothDataCollidableTransformMap_Default[];
@@ -689,7 +689,7 @@ void init_hclSimClothDataCollidableTransformMapClass()
 }
 }   // namespace ns_init_hclSimClothDataCollidableTransformMapClass
 
-// @f4 0x142b0ded0
+// @f4 0x142b0ded0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:73
 extern unsigned char hclSimClothData_LandscapeCollisionDataClass_Members[];
 extern unsigned char hclSimClothDataLandscapeCollisionDataClass[];
 
@@ -700,7 +700,7 @@ void init_hclSimClothDataLandscapeCollisionDataClass()
     hkClass_ctor(hclSimClothDataLandscapeCollisionDataClass, "hclSimClothDataLandscapeCollisionData", 0, 20, 0, 0, 0, 0, hclSimClothData_LandscapeCollisionDataClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0df30
+// @f4 0x142b0df30  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:130
 namespace ns_init_hclSimClothDataOverridableSimulationInfoClass {
 class hkClass;
 class hkClassEnum;
@@ -723,7 +723,7 @@ void init_hclSimClothDataOverridableSimulationInfoClass()
 }
 }   // namespace ns_init_hclSimClothDataOverridableSimulationInfoClass
 
-// @f4 0x142b0dfa0
+// @f4 0x142b0dfa0  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:184
 extern unsigned char hclSimClothData_ParticleDataClass_Members[];
 extern unsigned char hclSimClothDataParticleDataClass[];
 
@@ -734,7 +734,7 @@ void init_hclSimClothDataParticleDataClass()
     hkClass_ctor(hclSimClothDataParticleDataClass, "hclSimClothDataParticleData", 0, 16, 0, 0, 0, 0, hclSimClothData_ParticleDataClass_Members, 4, 0, 0, 0, 2);
 }
 
-// @f4 0x142b0e010
+// @f4 0x142b0e010  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:367
 namespace ns_init_hclSimClothDataTransferMotionDataClass {
 extern unsigned char hclSimClothData_TransferMotionDataClass_Members[];
 extern unsigned char hclSimClothDataTransferMotionDataClass[];
@@ -747,7 +747,7 @@ void init_hclSimClothDataTransferMotionDataClass()
 }
 }   // namespace ns_init_hclSimClothDataTransferMotionDataClass
 
-// @f4 0x142b0e070
+// @f4 0x142b0e070  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:486
 namespace ns_init_hclSimClothDataTypeInfo {
 struct hkClass;
 

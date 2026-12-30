@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141699120
+// @f4 0x141699120  Havok/common/base/monitor/hkMonitorStream.cpp:68
 namespace ns_hkMonitorStream_resize {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -52,7 +52,7 @@ void hkMonitorStream::resize(int newSize) {
 }
 }   // namespace ns_hkMonitorStream_resize
 
-// @f4 0x1416991a0
+// @f4 0x1416991a0  Havok/common/base/monitor/hkMonitorStream.cpp:94
 namespace ns_hkMonitorStream_setStaticBuffer {
 void hkMonitorStream_clear(void* self);
 
@@ -82,7 +82,7 @@ void hkMonitorStream::setStaticBuffer(char* buffer, int bufferSize, bool clearBu
 }
 }   // namespace ns_hkMonitorStream_setStaticBuffer
 
-// @f4 0x141699200
+// @f4 0x141699200  Havok/common/base/monitor/hkMonitorStream.cpp:43
 namespace ns_hkMonitorStream_clear {
 class hkMemoryAllocator {
 public:
@@ -118,7 +118,7 @@ uint32_t hkMonitorStream_clear(uint64_t self)
 }
 }   // namespace ns_hkMonitorStream_clear
 
-// @f4 0x141699270
+// @f4 0x141699270  Havok/common/base/monitor/hkMonitorStream.cpp:24
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
@@ -177,7 +177,7 @@ void hkMonitorStream::init()
 }
 
 
-// @f4 0x1416992d0
+// @f4 0x1416992d0  Havok/common/base/monitor/hkMonitorStream.cpp:57
 namespace ns_hkMonitorStream_quit {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(uint32_t index, void* value);
@@ -200,13 +200,13 @@ extern "C" void hkMonitorStream_quit()
 }
 }   // namespace ns_hkMonitorStream_quit
 
-// @f4 0x141699350
+// @f4 0x141699350  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream {
 struct hkMemoryAllocator { virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
 char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& reqNumInOut) { int n=reqNumInOut; void* p=Allocate(n); reqNumInOut=n; return static_cast<char*>(p); }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream
 
-// @f4 0x141699390
+// @f4 0x141699390  Havok/common/base/memory/router/hkMemoryRouter.h:413
 namespace ns_hkMemDebugBlockAlloc_hkMonitorStream {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -232,7 +232,7 @@ void* hkMemDebugBlockAlloc_hkMonitorStream(unsigned int n)
 }
 }   // namespace ns_hkMemDebugBlockAlloc_hkMonitorStream
 
-// @f4 0x1416993c0
+// @f4 0x1416993c0  Havok/common/base/memory/router/hkMemoryRouter.h:413
 namespace ns_hkMemDebugBlockFree_hkMonitorStream {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -257,7 +257,7 @@ extern "C" void hkMemDebugBlockFree_hkMonitorStream(void* t, uint32_t n)
 }
 }   // namespace ns_hkMemDebugBlockFree_hkMonitorStream
 
-// @f4 0x141699400
+// @f4 0x141699400  Havok/common/base/memory/router/hkMemoryRouter.h:413
 namespace ns_hkMemDebugBufAlloc_char {
 class hkMemoryAllocator {
 public:
@@ -284,7 +284,7 @@ uint64_t hkMemDebugBufAlloc_char(uint64_t reqInOut)
 }
 }   // namespace ns_hkMemDebugBufAlloc_char
 
-// @f4 0x141699440
+// @f4 0x141699440  Havok/common/base/memory/router/hkMemoryRouter.h:413
 namespace ns_hkMemDebugBufFree_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -307,7 +307,7 @@ void hkMemDebugBufFree_char(void* t, int n)
 }
 }   // namespace ns_hkMemDebugBufFree_char
 
-// @f4 0x141699480
+// @f4 0x141699480  Havok/common/base/thread/thread/hkthreadlocaldata.h:87
 namespace ns_hkThreadLocalData_hkMonitorStream_ctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsAlloc();
 
@@ -324,7 +324,7 @@ TlsSlot* hkThreadLocalData_hkMonitorStream_ctor(TlsSlot* slot)
 }
 }   // namespace ns_hkThreadLocalData_hkMonitorStream_ctor
 
-// @f4 0x142ae0960
+// @f4 0x142ae0960  Havok/common/base/monitor/hkMonitorStream.cpp:15
 namespace ns_init_hkMonitorStream_m_instance {
 extern uint32_t hkMonitorStream_m_instance;
 extern uint32_t atexit_hkMonitorStream_m_instance;

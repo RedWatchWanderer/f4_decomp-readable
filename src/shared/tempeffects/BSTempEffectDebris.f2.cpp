@@ -6,7 +6,7 @@
 #include "types/NiCamera.h"
 #include "types/NiNode.h"
 
-// @f4 0x14072f230
+// @f4 0x14072f230  shared/tempeffects/BSTempEffectDebris.cpp:83
 namespace ns_BSTempEffectDebris_ctor_TESObjectCELL {
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -299,7 +299,7 @@ BSTempEffectDebris::BSTempEffectDebris(
 }
 }   // namespace ns_BSTempEffectDebris_ctor_TESObjectCELL
 
-// @f4 0x14072f880
+// @f4 0x14072f880  shared/tempeffects/BSTempEffectDebris.cpp:191
 namespace ns_BSTempEffectDebris_Update {
 // BSTempEffect : NiObject // src: PDB 1.10.155
 struct TESObjectCELL;

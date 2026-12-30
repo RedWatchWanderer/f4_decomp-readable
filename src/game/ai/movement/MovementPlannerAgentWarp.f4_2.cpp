@@ -19,7 +19,7 @@
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x140f3cb00
+// @f4 0x140f3cb00  game/ai/movement/MovementPlannerAgentWarp.cpp:80
 namespace ns_MovementPlannerAgentWarp_ctor {
 class MemoryManager {
 public:void* Allocate(size_t,unsigned int,bool);static MemoryManager* GetSingleton();
@@ -66,7 +66,7 @@ public:
 MovementPlannerAgentWarp::MovementPlannerAgentWarp():fWarpTimer(0),pActor(0),spBackwardPathQueue(new BSActorPathingMessageQueue),spForwardPathQueue(new BSActorPathingMessageQueue),pRegisterInterface(0),eState(0),uiPathFailureCount(0),ForceWarpBehavior(false),DisableWarping(false){}
 }   // namespace ns_MovementPlannerAgentWarp_ctor
 
-// @f4 0x140f3de60
+// @f4 0x140f3de60  game/ai/movement/MovementPlannerAgentWarp.cpp:399
 namespace ns_MovementPlannerAgentWarp_BuildBackwardRequest {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

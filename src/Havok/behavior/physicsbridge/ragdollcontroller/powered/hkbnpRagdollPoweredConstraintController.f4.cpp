@@ -5,7 +5,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x1419c0c20
+// @f4 0x1419c0c20  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:69
 namespace ns_hkbnpRagdollPoweredConstraintController_updateJointMotors {
 struct __declspec(align(16)) hkbPoweredRagdollControlData {
   float m_maxForce, m_tau, m_damping;
@@ -169,7 +169,7 @@ void hkbnpRagdollPoweredConstraintController::updateJointMotors(
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_updateJointMotors
 
-// @f4 0x1419c10c0
+// @f4 0x1419c10c0  Havok/physics/physics/dynamics/world/hknpWorld.inl:355
 namespace ns_hknpWorld_isConstraintEnabled {
 struct hknpConstraintId
 {

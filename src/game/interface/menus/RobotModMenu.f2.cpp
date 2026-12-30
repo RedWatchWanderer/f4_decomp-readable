@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140bb0960
+// @f4 0x140bb0960  game/interface/menus/RobotModMenu.cpp:1482
 namespace ns_RobotModMenu_lambda_544ecaf4_operator_call {
 class TESObjectREFR {
 public:
@@ -65,7 +65,7 @@ uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, 
 }
 }   // namespace ns_RobotModMenu_lambda_544ecaf4_operator_call
 
-// @f4 0x140bb0f40
+// @f4 0x140bb0f40  game/interface/menus/RobotModMenu.cpp:1737
 namespace ns_RobotModMenu_lambda_5d7d6ba5_operator_call {
 extern "C" __int64 BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" unsigned int InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(__int64 actorValue);

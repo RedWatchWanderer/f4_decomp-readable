@@ -17,7 +17,7 @@
 #include "types/PATH_DATA.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14049f370
+// @f4 0x14049f370  shared/tesforms/gameplay/BGSCameraPath.cpp:64
 namespace ns_BGSCameraPath_dtor {
 class BGSCameraPath;
 class NiFormArray;
@@ -99,7 +99,7 @@ BGSCameraPath::~BGSCameraPath()
 }
 }   // namespace ns_BGSCameraPath_dtor
 
-// @f4 0x14049fd10
+// @f4 0x14049fd10  shared/tesforms/gameplay/BGSCameraPath.cpp:345
 namespace ns_BGSCameraPath_InitParents {
 // src: PC_PDB_2019 0x14049fd10, FNV_DECOMP BGSCameraPath::InitParents (bgscamerapath.cpp:251)
 
@@ -244,7 +244,7 @@ bool BGSCameraPath::InitParents(bool abForcePrevOnNext)
 }
 }   // namespace ns_BGSCameraPath_InitParents
 
-// @f4 0x14049ff20
+// @f4 0x14049ff20  shared/tesforms/gameplay/BGSCameraPath.cpp:454
 namespace ns_BGSCameraPath_FixNextPaths {
 class TESForm {
 public:
@@ -350,7 +350,7 @@ void BGSCameraPath::FixNextPaths(NiFormArray *apArray) {
 }
 }   // namespace ns_BGSCameraPath_FixNextPaths
 
-// @f4 0x1404a0420
+// @f4 0x1404a0420  shared/tesforms/gameplay/BGSCameraPath.cpp:793
 namespace ns_BGSCameraPath_GetCameraPathToPlay {
 class BSScrapArrayAllocator {
 public:
@@ -477,7 +477,7 @@ BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TE
 }
 }   // namespace ns_BGSCameraPath_GetCameraPathToPlay
 
-// @f4 0x1429cf5e0
+// @f4 0x1429cf5e0  shared/tesforms/gameplay/BGSCameraPath.cpp:32
 namespace ns_init_bDebugCameraPathSelection {
 // src: PC_PDB_2019 0x1429cf5e0: bDebugCameraPathSelection. One definition, two functions: its dynamic initializer 0x1429cf5e0 and its atexit
 // destructor 0x142b6b4f0.

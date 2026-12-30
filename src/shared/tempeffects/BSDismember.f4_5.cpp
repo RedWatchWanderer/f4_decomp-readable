@@ -5,7 +5,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1402bec40
+// @f4 0x1402bec40  shared/tempeffects/BSDismember.cpp:450
 class BSFixedString {
 public:
   const char *data;

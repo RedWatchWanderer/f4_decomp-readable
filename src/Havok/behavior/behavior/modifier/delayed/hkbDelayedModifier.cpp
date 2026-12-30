@@ -12,7 +12,7 @@
 #include "fields/hkbDelayedModifier.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ececd0
+// @f4 0x141ececd0  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:21
 namespace ns_hkbDelayedModifier_ctor {
 struct hkbDelayedModifier;
 
@@ -39,7 +39,7 @@ void* hkbDelayedModifier_ctor(hkbDelayedModifier* apArg1)
 }
 }   // namespace ns_hkbDelayedModifier_ctor
 
-// @f4 0x141eced10
+// @f4 0x141eced10  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:30
 namespace ns_hkbDelayedModifier_ctor_2 {
 struct hkbDelayedModifier;
 struct Object2;
@@ -76,7 +76,7 @@ void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* mod)
 }
 }   // namespace ns_hkbDelayedModifier_ctor_2
 
-// @f4 0x141eced60
+// @f4 0x141eced60  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:43
 namespace ns_hkbDelayedModifier_activate {
 struct hkbDelayedModifier;
 
@@ -96,7 +96,7 @@ void hkbDelayedModifier_activate(hkbDelayedModifier* apArg1)
 }
 }   // namespace ns_hkbDelayedModifier_activate
 
-// @f4 0x141eced90
+// @f4 0x141eced90  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:52
 namespace ns_hkbDelayedModifier_update {
 
 typedef float hkReal;
@@ -174,7 +174,7 @@ void hkbDelayedModifier::update(const hkbContext& context, hkReal timestep)
 }
 }   // namespace ns_hkbDelayedModifier_update
 
-// @f4 0x141ecee10
+// @f4 0x141ecee10  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:63
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -235,7 +235,7 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
     }
 }
 
-// @f4 0x141ecef00
+// @f4 0x141ecef00  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:76
 namespace ns_hkbDelayedModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -256,7 +256,7 @@ void hkbDelayedModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbDelayedModifier_cloneNode
 
-// @f4 0x141ecef50
+// @f4 0x141ecef50  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:89
 namespace ns_hkbDelayedModifier_modify {
 // src: PC_PDB_2019 0x141ecef50
 
@@ -288,7 +288,7 @@ void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 }
 }   // namespace ns_hkbDelayedModifier_modify
 
-// @f4 0x141ecef70
+// @f4 0x141ecef70  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:81
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
 void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
@@ -300,7 +300,7 @@ void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
   return;
 }
 
-// @f4 0x141ecef90
+// @f4 0x141ecef90  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:97
 namespace ns_hkbDelayedModifier_modifySyncInfo {
 struct hkbDelayedModifier;
 struct hkbModifier;
@@ -407,7 +407,7 @@ void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* _
 }
 }   // namespace ns_hkbDelayedModifier_modifySyncInfo
 
-// @f4 0x141ecf090
+// @f4 0x141ecf090  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:35
 // src: PC_PDB_2019 0x141ecf090
 
 
@@ -440,7 +440,7 @@ hkbDelayedModifier::hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbNode(
     }
 }
 
-// @f4 0x141ecf0d0
+// @f4 0x141ecf0d0  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.h:22
 namespace ns_hkbDelayedModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -470,7 +470,7 @@ void hkbDelayedModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbDelayedModifier_operator_new
 
-// @f4 0x141ecf100
+// @f4 0x141ecf100  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

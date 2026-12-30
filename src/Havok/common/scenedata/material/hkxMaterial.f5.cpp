@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkxAttributeHolder.h"
 
-// @f4 0x141ab60a0
+// @f4 0x141ab60a0  Havok/common/scenedata/material/hkxMaterial.cpp:85
 struct hkxAttributeGroup;
 
 

@@ -12,7 +12,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "fields/hkbTransitionEffect.h"
 
-// @f4 0x1419bdc10
+// @f4 0x1419bdc10  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:75
 namespace ns_hkbTransitionEffect_copyVariablesToMembers {
 class hkbBehaviorGraph;
 class hkbBindable;
@@ -112,7 +112,7 @@ hkBool32 hkbTransitionEffect::copyVariablesToMembers(
 }
 }   // namespace ns_hkbTransitionEffect_copyVariablesToMembers
 
-// @f4 0x1419bdd70
+// @f4 0x1419bdd70  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:103
 namespace ns_hkbTransitionEffect_copyVariableToEnable {
 class hkbBehaviorGraph;
 class hkbBindable;
@@ -200,7 +200,7 @@ void hkbTransitionEffect::copyVariableToEnable(hkbSyncVariableSetup& syncVariabl
 }
 }   // namespace ns_hkbTransitionEffect_copyVariableToEnable
 
-// @f4 0x1419bde80
+// @f4 0x1419bde80  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:204
 namespace ns_hkbTransitionEffect_computeSelfTransitionMode {
 // src: PC_PDB_2019 0x1419bde80
 
@@ -287,7 +287,7 @@ hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransiti
 }
 }   // namespace ns_hkbTransitionEffect_computeSelfTransitionMode
 
-// @f4 0x1419bdfa0
+// @f4 0x1419bdfa0  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:129
 namespace ns_hkbTransitionEffect_applySelfTransitionMode {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
@@ -483,7 +483,7 @@ void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkb
 }
 }   // namespace ns_hkbTransitionEffect_applySelfTransitionMode
 
-// @f4 0x1419be0a0
+// @f4 0x1419be0a0  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:190
 int hkbTransitionEffect_getEventMode(int64_t self)
 {
   if (*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage == '\0') {
@@ -492,7 +492,7 @@ int hkbTransitionEffect_getEventMode(int64_t self)
   return (int)*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage;
 }
 
-// @f4 0x1419be4c0
+// @f4 0x1419be4c0  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:274
 // Sets the object's description (+0x10, 0x50 bytes, 16-aligned) from a copy, then puts back the parts the object
 // owns: four pointers and two counts kept elsewhere in the object. Real names unknown.
 
@@ -558,7 +558,7 @@ void Owner::SetDescription(const Description& newDescription)
     description.secondCount = secondCount;
 }
 
-// @f4 0x1419be530
+// @f4 0x1419be530  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect {
 struct TargetStruct
 {
@@ -579,7 +579,7 @@ extern "C" TargetStruct* hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAl
 }
 }   // namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect
 
-// @f4 0x1419be550
+// @f4 0x1419be550  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTransitionEffect {
 struct TargetStruct
 {
@@ -605,7 +605,7 @@ namespace ns_BindingInfo_ctor {
 extern void* BindingInfo_vftable[];extern void* hkbVariableBindingSet_vftable[];struct Array{void* data;unsigned count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};struct BasePart{void* vtable;unsigned flags,field0c;void Init(){flags=0xffff0001;vtable=hkbVariableBindingSet_vftable;}};struct BindingInfo{void* vtable;unsigned flags08,field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;BasePart part;Array first;int field80;unsigned short field84,field86;Array second,third,fourth,fifth;BindingInfo* BindingInfo_ctor();};BindingInfo* BindingInfo::BindingInfo_ctor(){flags08=0xffff0001;vtable=BindingInfo_vftable;part.Init();first.Init();field80=-1;field84=0;second.Init();third.Init();fourth.Init();fifth.Init();return this;}
 }   // namespace ns_BindingInfo_ctor
 
-// @f4 0x1419be610
+// @f4 0x1419be610  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:13
 namespace ns_hkbVariableBindingSet_ctor {
 extern "C" uint8_t hkbVariableBindingSet_vftable[];
 
@@ -649,7 +649,7 @@ struct BindingInfo {void** vtable;unsigned char prefix[0x58];BaseStorage base;Ar
 void BindingInfo::BindingInfo_dtor(){a.release(6);b.release(6);c.release(4);d.release(4);base.hkbVariableBindingSet_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_BindingInfo_dtor
 
-// @f4 0x1419be790
+// @f4 0x1419be790  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:28
 namespace ns_BindingInfo_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -677,7 +677,7 @@ void* BindingInfo_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BindingInfo_operator_new
 
-// @f4 0x1419be7c0
+// @f4 0x1419be7c0  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:28
 namespace ns_BindingInfo_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

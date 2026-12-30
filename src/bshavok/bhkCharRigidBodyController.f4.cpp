@@ -6,7 +6,7 @@
 #include "types/hknpCharacterRigidBodyListener.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141dcb240
+// @f4 0x141dcb240  bshavok/bhkCharRigidBodyController.cpp:199
 #pragma push_macro("VSLOT")
 namespace ns_bhkCharRigidBodyController_GetPositionImpl {
 struct hknpBodyId
@@ -146,7 +146,7 @@ void bhkCharRigidBodyController::GetPositionImpl(hkVector4f& arPos, bool abApply
 }   // namespace ns_bhkCharRigidBodyController_GetPositionImpl
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141dcbb40
+// @f4 0x141dcbb40  bshavok/bhkCharRigidBodyController.cpp:455
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -280,7 +280,7 @@ void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool a
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141dc9ab0
+// @f4 0x141dc9ab0  bshavok/bhkCharRigidBodyController.cpp:81
 namespace ns_bhkCharRigidBodyController_dtor {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 

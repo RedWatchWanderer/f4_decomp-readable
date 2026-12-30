@@ -13,7 +13,7 @@
 #include "hkbContext.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141f42bb0
+// @f4 0x141f42bb0  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:26
 namespace ns_hkbAlignBoneModifier_ctor {
 extern "C" void hkbNode_ctor_hkbNodeType(void* object, int code);
 
@@ -63,7 +63,7 @@ hkbAlignBoneModifier* hkbAlignBoneModifier_ctor(hkbAlignBoneModifier* object)
 }
 }   // namespace ns_hkbAlignBoneModifier_ctor
 
-// @f4 0x141f42c30
+// @f4 0x141f42c30  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:40
 struct UnkHolder
 {
     uint32_t unk00[0x27];
@@ -77,7 +77,7 @@ void hkbAlignBoneModifier_activate(UnkHolder* self)
     self->unk9c_hi = 0;
 }
 
-// @f4 0x141f42c40
+// @f4 0x141f42c40  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:112
 // src: PC_PDB_2019 0x141f42c40
 
 
@@ -97,7 +97,7 @@ void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
     m_lastDeltaTime = deltaTime;
 }
 
-// @f4 0x141f42d80
+// @f4 0x141f42d80  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:32
 namespace ns_hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag {
 
 struct hkbNode  // src: PDB 1.10.155
@@ -130,7 +130,7 @@ hkbAlignBoneModifier::hkbAlignBoneModifier(hkFinishLoadedObjectFlag flag)  // sr
 }
 }   // namespace ns_hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f42e00
+// @f4 0x141f42e00  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

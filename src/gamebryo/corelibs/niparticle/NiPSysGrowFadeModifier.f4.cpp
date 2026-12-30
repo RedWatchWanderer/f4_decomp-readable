@@ -4,7 +4,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x141c738c0
+// @f4 0x141c738c0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:95
 namespace ns_NiPSysGrowFadeModifier_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 extern __declspec(thread) unsigned int etMemContextS;
@@ -37,7 +37,7 @@ UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(Clone* kClo
 }
 }   // namespace ns_NiPSysGrowFadeModifier_CreateClone
 
-// @f4 0x141c73c40
+// @f4 0x141c73c40  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:117
 namespace ns_NiPSysGrowFadeModifier_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -110,7 +110,7 @@ NiObject* NiPSysGrowFadeModifier::CreateObject()
 }
 }   // namespace ns_NiPSysGrowFadeModifier_CreateObject
 
-// @f4 0x141c73d00
+// @f4 0x141c73d00  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:31
 struct Object;
 
 class BSFixedString

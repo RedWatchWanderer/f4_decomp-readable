@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4650
+// @f4 0x141de4650  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:295
 // addr: 0x1419b5830
 // src: RTTI
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbHandIkModifierHand(void* obj)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)obj + 0x58);
 }
 
-// @f4 0x141de4670
+// @f4 0x141de4670  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:301
 namespace ns_cleanupLoadedObjecthkbHandIkModifierHand {
 struct Object;
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbHandIkModifierHand(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkModifierHand
 
-// @f4 0x141de4680
+// @f4 0x141de4680  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:383
 void hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbHandIkModifier(void* object)
@@ -45,7 +45,7 @@ void finishLoadedObjecthkbHandIkModifier(void* object)
         hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de46a0
+// @f4 0x141de46a0  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:389
 namespace ns_cleanupLoadedObjecthkbHandIkModifier {
 struct hkbHandIkModifier;
 
@@ -61,7 +61,7 @@ void cleanupLoadedObjecthkbHandIkModifier(hkbHandIkModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkModifier
 
-// @f4 0x141de46b0
+// @f4 0x141de46b0  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:393
 namespace ns_getVtablehkbHandIkModifier {
 // src: PC_PDB_2019 0x141de46b0
 //
@@ -92,7 +92,7 @@ void* getVtablehkbHandIkModifier()
 }
 }   // namespace ns_getVtablehkbHandIkModifier
 
-// @f4 0x141de46d0
+// @f4 0x141de46d0  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.h:158
 namespace ns_hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag {
 struct Hand;
 
@@ -111,7 +111,7 @@ void* hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag(Hand* apArg1)
 }
 }   // namespace ns_hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141de4720
+// @f4 0x141de4720  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.h:78
 namespace ns_hkbHandIkModifier_Hand_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -188,7 +188,7 @@ Hand* hkbHandIkModifier_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
 }
 }   // namespace ns_hkbHandIkModifier_Hand_scalar_deleting_dtor
 
-// @f4 0x142afcf50
+// @f4 0x142afcf50  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:334
 extern uint64_t hkbBlendCurveUtilsBlendCurveEnum;
 extern uint64_t hkbHandIkModifier_Members_1_m_enum;
 
@@ -197,7 +197,7 @@ void init_hkbHandIkModifier_Members()
     hkbHandIkModifier_Members_1_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
 }
 
-// @f4 0x142afcf60
+// @f4 0x142afcf60  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:373
 extern unsigned char hkbHandIkModifier_Default[];
 extern unsigned char hkbHandIkModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -210,7 +210,7 @@ void init_hkbHandIkModifierClass()
     hkClass_ctor(hkbHandIkModifierClass, "hkbHandIkModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbHandIkModifier_Members, 3, hkbHandIkModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afcfd0
+// @f4 0x142afcfd0  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:285
 extern unsigned char hkbHandIkModifier_HandClass_Members[];
 extern const char hkbHandIkModifierHand_Default[];
 extern unsigned char hkbHandIkModifierHandClass[];
@@ -222,7 +222,7 @@ void init_hkbHandIkModifierHandClass()
     hkClass_ctor(hkbHandIkModifierHandClass, "hkbHandIkModifierHand", 0, 96, 0, 0, 0, 0, hkbHandIkModifier_HandClass_Members, 14, hkbHandIkModifierHand_Default, 0, 0, 4);
 }
 
-// @f4 0x142afd040
+// @f4 0x142afd040  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:415
 extern const void* hkbHandIkModifierTypeInfo;
 extern const void* hkbHandIkModifierTypeInfo_m_scopedName;
 extern void (*hkbHandIkModifierTypeInfo_m_finishLoadedObjectFunction)();

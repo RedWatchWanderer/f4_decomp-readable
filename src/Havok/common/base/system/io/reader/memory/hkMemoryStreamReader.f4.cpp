@@ -5,7 +5,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkSeekableStreamReader.h"
 
-// @f4 0x1419357e0
+// @f4 0x1419357e0  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:16
 namespace ns_hkMemoryStreamReader_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

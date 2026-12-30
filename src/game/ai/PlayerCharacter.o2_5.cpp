@@ -87,7 +87,7 @@
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140ebf760
+// @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
 class PlayerCharacter;
 class MemoryManager;
@@ -142,7 +142,7 @@ bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, PlayerCreate
 }
 }   // namespace ns_PlayerCharacter_ConstructAnimationGraph
 
-// @f4 0x140ebfe70
+// @f4 0x140ebfe70  game/ai/PlayerCharacter.cpp:5558
 namespace ns_PlayerCharacter_PostCreateAnimationGraphManager {
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
@@ -281,7 +281,7 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
 }
 }   // namespace ns_PlayerCharacter_PostCreateAnimationGraphManager
 
-// @f4 0x140ebffa0
+// @f4 0x140ebffa0  game/ai/PlayerCharacter.cpp:5734
 namespace ns_PlayerCharacter_PopulateGraphNodesToTarget {
 
 struct PlayerCharacter {
@@ -323,7 +323,7 @@ bool PlayerCharacter_PopulateGraphNodesToTarget(PlayerCharacter* owner, ScrapArr
 }
 }   // namespace ns_PlayerCharacter_PopulateGraphNodesToTarget
 
-// @f4 0x140ec02e0
+// @f4 0x140ec02e0  game/ai/PlayerCharacter.cpp:5802
 namespace ns_PlayerCharacter_PreLoadAnimationGraphManager {
 // src: RTTI (.?AVPlayerCharacter@@); slot 139 takes a bool and returns an object (non-null tested)
 class PlayerCharacter {
@@ -508,7 +508,7 @@ int32_t PlayerCharacter_PreLoadAnimationGraphManager(PlayerCharacterSinkView* si
 }
 }   // namespace ns_PlayerCharacter_PreLoadAnimationGraphManager
 
-// @f4 0x140ec04f0
+// @f4 0x140ec04f0  game/ai/PlayerCharacter.cpp:5818
 namespace ns_PlayerCharacter_GetAnimationCanBeInterpolated {
 class PlayerCharacter;
 
@@ -518,7 +518,7 @@ bool PlayerCharacter_GetAnimationCanBeInterpolated(const PlayerCharacter*)
 }
 }   // namespace ns_PlayerCharacter_GetAnimationCanBeInterpolated
 
-// @f4 0x140ec0500
+// @f4 0x140ec0500  game/ai/PlayerCharacter.cpp:5825
 struct Arg1;
 
 struct Arg1
@@ -536,7 +536,7 @@ void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* apArg1)
 	apArg1->u8 = 0;
 }
 
-// @f4 0x140ec0530
+// @f4 0x140ec0530  game/ai/PlayerCharacter.cpp:5833
 namespace ns_PlayerCharacter_GetBehaviorRootNameOverrides {
 class PlayerCharacter;
 
@@ -709,7 +709,7 @@ unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(PlayerCharacter* apTh
 }
 }   // namespace ns_PlayerCharacter_GetBehaviorRootNameOverrides
 
-// @f4 0x140ec0590
+// @f4 0x140ec0590  game/ai/PlayerCharacter.cpp:5840
 namespace ns_PlayerCharacter_GetBehaviorRootNameReplacement {
 struct StringBuffer {
     char inlineBuffer[0x100];
@@ -906,7 +906,7 @@ bool PlayerCharacter_GetBehaviorRootNameReplacement(PlayerCharacter* player, BSF
 }
 }   // namespace ns_PlayerCharacter_GetBehaviorRootNameReplacement
 
-// @f4 0x140ec06d0
+// @f4 0x140ec06d0  game/ai/PlayerCharacter.cpp:5865
 // addr: 0x140ec06d0
 // src: reasoned, PC_PDB_2019 0x140ec06d0
 // PlayerCharacter::GetBehaviorRootData
@@ -1131,7 +1131,7 @@ bool LocalPlayerCharacter::PlayerCharacter_GetBehaviorRootData(bool abOnlyCollec
     return bResult;
 }
 
-// @f4 0x140ec07b0
+// @f4 0x140ec07b0  game/ai/PlayerCharacter.cpp:13754
 extern char FixedStrings_strPlayerResponse;
 
 class BGSProcedureRangeExecState
@@ -1145,7 +1145,7 @@ const void* BGSProcedureRangeExecState::PlayerCharacter_GetResponseString() cons
     return &FixedStrings_strPlayerResponse;
 }
 
-// @f4 0x140ec0a90
+// @f4 0x140ec0a90  game/ai/PlayerCharacter.cpp:3830
 namespace ns_PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection {
 extern bool bPlayerGraphFeedback_uValue_str;
 
@@ -1169,7 +1169,7 @@ bool PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection(PlayerCharacter* obj
 }
 }   // namespace ns_PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection
 
-// @f4 0x140ec0ac0
+// @f4 0x140ec0ac0  game/ai/PlayerCharacter.cpp:15497
 namespace ns_PlayerCharacter_EffectAdded {
 class PlayerCharacter;
 extern "C" void SendHUDMessage_ShowHUDMessage(void* self, uint32_t a, uint8_t b, uint8_t c);
@@ -1237,7 +1237,7 @@ extern "C" void PlayerCharacter_EffectAdded(PlayerCharacter* self, ActiveEffect*
 }
 }   // namespace ns_PlayerCharacter_EffectAdded
 
-// @f4 0x140ec0ba0
+// @f4 0x140ec0ba0  game/ai/PlayerCharacter.cpp:15519
 namespace ns_PlayerCharacter_EffectRemoved {
 class PlayerCharacter;
 extern "C" void Actor_EffectRemoved(void* self);
@@ -1274,7 +1274,7 @@ extern "C" void PlayerCharacter_EffectRemoved(PlayerCharacter* self, ActiveEffec
 }
 }   // namespace ns_PlayerCharacter_EffectRemoved
 
-// @f4 0x140ec0c00
+// @f4 0x140ec0c00  game/ai/PlayerCharacter.cpp:15529
 namespace ns_PlayerCharacter_EffectActiveStatusChanged {
 uint64_t MagicTarget_EffectActiveStatusChanged();
 uint64_t PlayerActiveEffectChanged_QEventSource();
@@ -1320,7 +1320,7 @@ uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEff
 }
 }   // namespace ns_PlayerCharacter_EffectActiveStatusChanged
 
-// @f4 0x140ec1110
+// @f4 0x140ec1110  game/ai/PlayerCharacter.cpp:15625
 namespace ns_PlayerCharacter_SetInIronSightsImpl {
 class TBO_InstanceData {
 public:
@@ -1479,7 +1479,7 @@ bool PlayerCharacter::SetInIronSightsImpl(bool abSighted) throw() {
 }
 }   // namespace ns_PlayerCharacter_SetInIronSightsImpl
 
-// @f4 0x140ec13a0
+// @f4 0x140ec13a0  game/ai/PlayerCharacter.cpp:15678
 namespace ns_PlayerCharacter_SetReloadingImpl {
 class PlayerCharacter;
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
@@ -1538,7 +1538,7 @@ void PlayerCharacter_SetReloadingImpl(PlayerCharacter* base, bool abReloading)
 }
 }   // namespace ns_PlayerCharacter_SetReloadingImpl
 
-// @f4 0x140ec1450
+// @f4 0x140ec1450  game/ai/PlayerCharacter.cpp:16020
 namespace ns_PlayerCharacter_ShowHidePipboyFX {
 template <class T> class NiPointer {
 public:
@@ -1652,7 +1652,7 @@ void PlayerCharacter::ShowHidePipboyFX(bool abShow) throw() {
 }
 }   // namespace ns_PlayerCharacter_ShowHidePipboyFX
 
-// @f4 0x140ec1a70
+// @f4 0x140ec1a70  game/ai/PlayerCharacter.cpp:15807
 namespace ns_PlayerCharacter_ShouldPlayLargeDeltas {
 // The character-state enum and the Havok character context.  src: RTTI (PDB types)
 namespace hknpCharacterState {
@@ -1729,7 +1729,7 @@ bool PlayerCharacter::ShouldPlayLargeDeltas() const
 }
 }   // namespace ns_PlayerCharacter_ShouldPlayLargeDeltas
 
-// @f4 0x140ec1ad0
+// @f4 0x140ec1ad0  game/ai/PlayerCharacter.cpp:15813
 namespace ns_PlayerCharacter_IsInCombatStance {
 // The interface this routine is a slot of. The character implements it past its own data, so the
 // pointer the call hands over is not a pointer to the character.  // src: RTTI
@@ -1755,7 +1755,7 @@ bool PlayerCharacter_IsInCombatStance(const IMovementPlayerControlsFilter* contr
 }
 }   // namespace ns_PlayerCharacter_IsInCombatStance
 
-// @f4 0x140ec1af0
+// @f4 0x140ec1af0  game/ai/PlayerCharacter.cpp:15819
 namespace ns_PlayerCharacter_DampenRotationInput {
 // src: PC_PDB_2019 0x140ec1af0
 
@@ -1786,7 +1786,7 @@ bool PlayerCharacter::DampenRotationInput() const
 }
 }   // namespace ns_PlayerCharacter_DampenRotationInput
 
-// @f4 0x140ec1d30
+// @f4 0x140ec1d30  game/ai/PlayerCharacter.cpp:15911
 // The record that holds this part at 0x4c0 (virtual 0x470).
 class PlayerCharacter_IsInThirdPerson_Outer
 {
@@ -1945,7 +1945,7 @@ void PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
     reinterpret_cast<PlayerCharacter_IsInThirdPerson_Outer*>(reinterpret_cast<char*>(this) - 0x4c0)->Run();
 }
 
-// @f4 0x140ec1d50
+// @f4 0x140ec1d50  game/ai/PlayerCharacter.cpp:15875
 namespace ns_PlayerCharacter_FilterDampenedOutput {
 
 // src: PC_PDB_2019 0x140ec1d50
@@ -2024,7 +2024,7 @@ void PlayerCharacter::FilterDampenedOutput(const MovementData&, MovementData& ar
 }
 }   // namespace ns_PlayerCharacter_FilterDampenedOutput
 
-// @f4 0x140ec1e10
+// @f4 0x140ec1e10  game/ai/PlayerCharacter.cpp:15889
 namespace ns_PlayerCharacter_ForceWalkBeforeRun {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
 
@@ -2051,7 +2051,7 @@ extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
 }
 }   // namespace ns_PlayerCharacter_ForceWalkBeforeRun
 
-// @f4 0x140ec1e50
+// @f4 0x140ec1e50  game/ai/PlayerCharacter.cpp:15895
 namespace ns_PlayerCharacter_GetNormalizedAngleAccelerationMultiplier {
 class Actor {
 public:
@@ -2078,7 +2078,7 @@ float PlayerCharacter::GetNormalizedAngleAccelerationMultiplier() const {
 }
 }   // namespace ns_PlayerCharacter_GetNormalizedAngleAccelerationMultiplier
 
-// @f4 0x140ec1e70
+// @f4 0x140ec1e70  game/ai/PlayerCharacter.cpp:15901
 namespace ns_PlayerCharacter_ValidateNewPath {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern float fMaxDistanceToPathToFurnitureS_uValue_str;
@@ -2153,7 +2153,7 @@ void PlayerCharacter::ValidateNewPath(const MovementMessageNewPath& arNewPathMes
 }
 }   // namespace ns_PlayerCharacter_ValidateNewPath
 
-// @f4 0x140ec1f40
+// @f4 0x140ec1f40  game/ai/PlayerCharacter.cpp:6364
 namespace ns_PlayerCharacter_OnExperienceModified {
 class ActorValueInfo;
 
@@ -2286,7 +2286,7 @@ void PlayerCharacter::OnExperienceModified(float aOriginalValue, float aDelta) {
 }
 }   // namespace ns_PlayerCharacter_OnExperienceModified
 
-// @f4 0x140ec2130
+// @f4 0x140ec2130  game/ai/PlayerCharacter.cpp:16806
 namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_ctor {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
@@ -2306,7 +2306,7 @@ uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self,
 }
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_ctor
 
-// @f4 0x140ec2180
+// @f4 0x140ec2180  game/ai/PlayerCharacter.cpp:16818
 namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_dtor {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
@@ -2324,7 +2324,7 @@ void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(uint64_t self)
 }
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_dtor
 
-// @f4 0x140ec21d0
+// @f4 0x140ec21d0  game/ai/PlayerCharacter.cpp:16830
 namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsMessageSuppressed {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 
@@ -2335,7 +2335,7 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsMessageSuppressed()
 }
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsMessageSuppressed
 
-// @f4 0x140ec2200
+// @f4 0x140ec2200  game/ai/PlayerCharacter.cpp:16835
 namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
 
@@ -2346,7 +2346,7 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed()
 }
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed
 
-// @f4 0x140ec2430
+// @f4 0x140ec2430  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -2364,7 +2364,7 @@ int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140ec2460
+// @f4 0x140ec2460  shared/tesforms/character/BGSBaseAlias.h:166
 // PlayerCharacter_lambda_831ba88d_helper_func_cdecl: calls slot 6 of the object when there is one; always reports success.
 
 class SlotSixObject
@@ -2387,7 +2387,7 @@ unsigned int PlayerCharacter_lambda_831ba88d_helper_func_cdecl(SlotSixObject* a_
     return 1;
 }
 
-// @f4 0x140ec24a0
+// @f4 0x140ec24a0  game/ai/AIProcess.h:1380
 namespace ns_PlayerCharacter_lambda_d835c3fd_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2400,7 +2400,7 @@ int PlayerCharacter_lambda_d835c3fd_operator_call(Target** slot)
 }
 }   // namespace ns_PlayerCharacter_lambda_d835c3fd_operator_call
 
-// @f4 0x140ec24d0
+// @f4 0x140ec24d0  game/ai/AIProcess.h:1395
 namespace ns_PlayerCharacter_lambda_248a6bb9_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2413,7 +2413,7 @@ int PlayerCharacter_lambda_248a6bb9_operator_call(Target** slot)
 }
 }   // namespace ns_PlayerCharacter_lambda_248a6bb9_operator_call
 
-// @f4 0x140ec2520
+// @f4 0x140ec2520  game/ai/PlayerCharacter.cpp:634
 namespace ns_CriticalHitEvent_QEventSource {
 struct Array
 {
@@ -2459,7 +2459,7 @@ EventSource* CriticalHitEvent_QEventSource()
 }
 }   // namespace ns_CriticalHitEvent_QEventSource
 
-// @f4 0x140ec25c0
+// @f4 0x140ec25c0  game/ai/PlayerCharacter.cpp:651
 uint64_t CriticalHitEvent_QEventSource();
 uint64_t BSTEventSource_CriticalHitEvent_Event_Notify(uint64_t, uint64_t);
 
@@ -2482,7 +2482,7 @@ void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t apActor, uint64_t apWeap
     return;
 }
 
-// @f4 0x140ec2600
+// @f4 0x140ec2600  game/ai/PlayerCharacter.cpp:676
 namespace ns_BobbleheadCollected_QEventSource {
 struct Array
 {
@@ -2528,7 +2528,7 @@ EventSource* BobbleheadCollected_QEventSource()
 }
 }   // namespace ns_BobbleheadCollected_QEventSource
 
-// @f4 0x140ec26a0
+// @f4 0x140ec26a0  game/ai/PlayerCharacter.cpp:677
 namespace ns_Bounty_QEventSource {
 struct Array
 {
@@ -2574,7 +2574,7 @@ EventSource* Bounty_QEventSource()
 }
 }   // namespace ns_Bounty_QEventSource
 
-// @f4 0x140ec2740
+// @f4 0x140ec2740  game/ai/PlayerCharacter.cpp:678
 namespace ns_ChestLooted_QEventSource {
 struct Array
 {
@@ -2620,7 +2620,7 @@ EventSource* ChestLooted_QEventSource()
 }
 }   // namespace ns_ChestLooted_QEventSource
 
-// @f4 0x140ec27e0
+// @f4 0x140ec27e0  game/ai/PlayerCharacter.cpp:679
 namespace ns_CorpseEaten_QEventSource {
 struct Array
 {
@@ -2666,7 +2666,7 @@ EventSource* CorpseEaten_QEventSource()
 }
 }   // namespace ns_CorpseEaten_QEventSource
 
-// @f4 0x140ec2880
+// @f4 0x140ec2880  game/ai/PlayerCharacter.cpp:680
 namespace ns_CustomMarkerUpdate_QEventSource {
 struct Array
 {
@@ -2712,7 +2712,7 @@ EventSource* CustomMarkerUpdate_QEventSource()
 }
 }   // namespace ns_CustomMarkerUpdate_QEventSource
 
-// @f4 0x140ec2920
+// @f4 0x140ec2920  game/ai/PlayerCharacter.cpp:681
 namespace ns_DaysJailed_QEventSource {
 struct Array
 {
@@ -2758,7 +2758,7 @@ EventSource* DaysJailed_QEventSource()
 }
 }   // namespace ns_DaysJailed_QEventSource
 
-// @f4 0x140ec29c0
+// @f4 0x140ec29c0  game/ai/PlayerCharacter.cpp:682
 namespace ns_FatmanDeaths_QEventSource {
 struct Array
 {
@@ -2804,7 +2804,7 @@ EventSource* FatmanDeaths_QEventSource()
 }
 }   // namespace ns_FatmanDeaths_QEventSource
 
-// @f4 0x140ec2a60
+// @f4 0x140ec2a60  game/ai/PlayerCharacter.cpp:683
 namespace ns_FinePaid_QEventSource {
 struct Array
 {
@@ -2850,7 +2850,7 @@ EventSource* FinePaid_QEventSource()
 }
 }   // namespace ns_FinePaid_QEventSource
 
-// @f4 0x140ec2b00
+// @f4 0x140ec2b00  game/ai/PlayerCharacter.cpp:684
 namespace ns_FusionCoreConsumed_QEventSource {
 struct Array
 {
@@ -2896,7 +2896,7 @@ EventSource* FusionCoreConsumed_QEventSource()
 }
 }   // namespace ns_FusionCoreConsumed_QEventSource
 
-// @f4 0x140ec2ba0
+// @f4 0x140ec2ba0  game/ai/PlayerCharacter.cpp:685
 namespace ns_FusionCoreEjected_QEventSource {
 struct Array
 {
@@ -2942,7 +2942,7 @@ EventSource* FusionCoreEjected_QEventSource()
 }
 }   // namespace ns_FusionCoreEjected_QEventSource
 
-// @f4 0x140ec2c40
+// @f4 0x140ec2c40  game/ai/PlayerCharacter.cpp:686
 namespace ns_HolotapeStateChanged_QEventSource {
 struct Array
 {
@@ -2988,7 +2988,7 @@ EventSource* HolotapeStateChanged_QEventSource()
 }
 }   // namespace ns_HolotapeStateChanged_QEventSource
 
-// @f4 0x140ec2ce0
+// @f4 0x140ec2ce0  game/ai/PlayerCharacter.cpp:687
 namespace ns_InvestmentMade_QEventSource {
 struct Array
 {
@@ -3034,7 +3034,7 @@ EventSource* InvestmentMade_QEventSource()
 }
 }   // namespace ns_InvestmentMade_QEventSource
 
-// @f4 0x140ec2d80
+// @f4 0x140ec2d80  game/ai/PlayerCharacter.cpp:688
 namespace ns_ItemCrafted_QEventSource {
 struct Array
 {
@@ -3080,7 +3080,7 @@ EventSource* ItemCrafted_QEventSource()
 }
 }   // namespace ns_ItemCrafted_QEventSource
 
-// @f4 0x140ec2e20
+// @f4 0x140ec2e20  game/ai/PlayerCharacter.cpp:689
 namespace ns_ItemPickpocketed_QEventSource {
 struct Array
 {
@@ -3126,7 +3126,7 @@ EventSource* ItemPickpocketed_QEventSource()
 }
 }   // namespace ns_ItemPickpocketed_QEventSource
 
-// @f4 0x140ec2ec0
+// @f4 0x140ec2ec0  game/ai/PlayerCharacter.cpp:690
 namespace ns_ItemSteal_QEventSource {
 struct Array
 {
@@ -3172,7 +3172,7 @@ EventSource* ItemSteal_QEventSource()
 }
 }   // namespace ns_ItemSteal_QEventSource
 
-// @f4 0x140ec2f60
+// @f4 0x140ec2f60  game/ai/PlayerCharacter.cpp:691
 namespace ns_JailEscape_QEventSource {
 struct Array
 {
@@ -3218,7 +3218,7 @@ EventSource* JailEscape_QEventSource()
 }
 }   // namespace ns_JailEscape_QEventSource
 
-// @f4 0x140ec3000
+// @f4 0x140ec3000  game/ai/PlayerCharacter.cpp:692
 namespace ns_Jailing_QEventSource {
 struct Array
 {
@@ -3264,7 +3264,7 @@ EventSource* Jailing_QEventSource()
 }
 }   // namespace ns_Jailing_QEventSource
 
-// @f4 0x140ec30a0
+// @f4 0x140ec30a0  game/ai/PlayerCharacter.cpp:693
 namespace ns_JunkItemFound_QEventSource {
 struct Array
 {
@@ -3310,7 +3310,7 @@ EventSource* JunkItemFound_QEventSource()
 }
 }   // namespace ns_JunkItemFound_QEventSource
 
-// @f4 0x140ec3140
+// @f4 0x140ec3140  game/ai/PlayerCharacter.cpp:694
 namespace ns_LevelIncrease_QEventSource {
 struct Array
 {
@@ -3356,7 +3356,7 @@ EventSource* LevelIncrease_QEventSource()
 }
 }   // namespace ns_LevelIncrease_QEventSource
 
-// @f4 0x140ec31e0
+// @f4 0x140ec31e0  game/ai/PlayerCharacter.cpp:695
 namespace ns_LocationMarkerArrayUpdate_QEventSource {
 struct Array
 {
@@ -3402,7 +3402,7 @@ EventSource* LocationMarkerArrayUpdate_QEventSource()
 }
 }   // namespace ns_LocationMarkerArrayUpdate_QEventSource
 
-// @f4 0x140ec3280
+// @f4 0x140ec3280  game/ai/PlayerCharacter.cpp:696
 namespace ns_MineDisarmed_QEventSource {
 struct Array
 {
@@ -3448,7 +3448,7 @@ EventSource* MineDisarmed_QEventSource()
 }
 }   // namespace ns_MineDisarmed_QEventSource
 
-// @f4 0x140ec3320
+// @f4 0x140ec3320  game/ai/PlayerCharacter.cpp:697
 namespace ns_MysteriousStrangerVisits_QEventSource {
 struct Array
 {
@@ -3494,7 +3494,7 @@ EventSource* MysteriousStrangerVisits_QEventSource()
 }
 }   // namespace ns_MysteriousStrangerVisits_QEventSource
 
-// @f4 0x140ec33c0
+// @f4 0x140ec33c0  game/ai/PlayerCharacter.cpp:698
 namespace ns_PlayerAddicted_QEventSource {
 struct Array
 {
@@ -3540,7 +3540,7 @@ EventSource* PlayerAddicted_QEventSource()
 }
 }   // namespace ns_PlayerAddicted_QEventSource
 
-// @f4 0x140ec3460
+// @f4 0x140ec3460  game/ai/PlayerCharacter.cpp:699
 namespace ns_PlayerDifficultySettingChanged_QEventSource {
 struct Array
 {
@@ -3586,7 +3586,7 @@ EventSource* PlayerDifficultySettingChanged_QEventSource()
 }
 }   // namespace ns_PlayerDifficultySettingChanged_QEventSource
 
-// @f4 0x140ec3500
+// @f4 0x140ec3500  game/ai/PlayerCharacter.cpp:700
 namespace ns_PlayerInDialogueChanged_QEventSource {
 struct Array
 {
@@ -3632,7 +3632,7 @@ EventSource* PlayerInDialogueChanged_QEventSource()
 }
 }   // namespace ns_PlayerInDialogueChanged_QEventSource
 
-// @f4 0x140ec35a0
+// @f4 0x140ec35a0  game/ai/PlayerCharacter.cpp:701
 namespace ns_PlayerLifeStateChanged_QEventSource {
 struct Array
 {
@@ -3678,7 +3678,7 @@ EventSource* PlayerLifeStateChanged_QEventSource()
 }
 }   // namespace ns_PlayerLifeStateChanged_QEventSource
 
-// @f4 0x140ec3640
+// @f4 0x140ec3640  game/ai/PlayerCharacter.cpp:702
 namespace ns_PoisonedWeapon_QEventSource {
 struct Array
 {
@@ -3724,7 +3724,7 @@ EventSource* PoisonedWeapon_QEventSource()
 }
 }   // namespace ns_PoisonedWeapon_QEventSource
 
-// @f4 0x140ec36e0
+// @f4 0x140ec36e0  game/ai/PlayerCharacter.cpp:703
 namespace ns_RelationshipChange_QEventSource {
 struct Array
 {
@@ -3770,7 +3770,7 @@ EventSource* RelationshipChange_QEventSource()
 }
 }   // namespace ns_RelationshipChange_QEventSource
 
-// @f4 0x140ec3780
+// @f4 0x140ec3780  game/ai/PlayerCharacter.cpp:704
 namespace ns_RicochetHit_QEventSource {
 struct Array
 {
@@ -3816,7 +3816,7 @@ EventSource* RicochetHit_QEventSource()
 }
 }   // namespace ns_RicochetHit_QEventSource
 
-// @f4 0x140ec3820
+// @f4 0x140ec3820  game/ai/PlayerCharacter.cpp:705
 namespace ns_SandmanKill_QEventSource {
 struct Array
 {
@@ -3862,7 +3862,7 @@ EventSource* SandmanKill_QEventSource()
 }
 }   // namespace ns_SandmanKill_QEventSource
 
-// @f4 0x140ec38c0
+// @f4 0x140ec38c0  game/ai/PlayerCharacter.cpp:706
 namespace ns_SpeechChallengeSucceeded_QEventSource {
 struct Array
 {
@@ -3908,7 +3908,7 @@ EventSource* SpeechChallengeSucceeded_QEventSource()
 }
 }   // namespace ns_SpeechChallengeSucceeded_QEventSource
 
-// @f4 0x140ec3960
+// @f4 0x140ec3960  game/ai/PlayerCharacter.cpp:707
 namespace ns_TerminalHacked_QEventSource {
 union QueueLock
 {
@@ -3980,7 +3980,7 @@ GuardedQueues* TerminalHacked_QEventSource()
 }
 }   // namespace ns_TerminalHacked_QEventSource
 
-// @f4 0x140ec3a00
+// @f4 0x140ec3a00  game/ai/PlayerCharacter.cpp:708
 namespace ns_WeaponAttack_QEventSource {
 struct Array
 {
@@ -4026,7 +4026,7 @@ EventSource* WeaponAttack_QEventSource()
 }
 }   // namespace ns_WeaponAttack_QEventSource
 
-// @f4 0x140ec3aa0
+// @f4 0x140ec3aa0  game/ai/PlayerCharacter.cpp:714
 namespace ns_TravelMarkerStateChange_QEventSource {
 struct Array
 {
@@ -4072,7 +4072,7 @@ EventSource* TravelMarkerStateChange_QEventSource()
 }
 }   // namespace ns_TravelMarkerStateChange_QEventSource
 
-// @f4 0x140ec3b40
+// @f4 0x140ec3b40  game/ai/PlayerCharacter.cpp:766
 namespace ns_FirstThirdPersonSwitch_QEventSource {
 struct Array
 {
@@ -4118,7 +4118,7 @@ EventSource* FirstThirdPersonSwitch_QEventSource()
 }
 }   // namespace ns_FirstThirdPersonSwitch_QEventSource
 
-// @f4 0x140ec3be0
+// @f4 0x140ec3be0  game/ai/PlayerCharacter.cpp:782
 namespace ns_FirstThirdPersonSwitch_NotifyPerspectiveChange {
 struct Local18;
 
@@ -4144,7 +4144,7 @@ void FirstThirdPersonSwitch_NotifyPerspectiveChange(unsigned int eFrom, unsigned
 }
 }   // namespace ns_FirstThirdPersonSwitch_NotifyPerspectiveChange
 
-// @f4 0x140ec3c10
+// @f4 0x140ec3c10  game/ai/PlayerCharacter.cpp:796
 namespace ns_PlayerActiveEffectChanged_QEventSource {
 struct Array
 {
@@ -4190,7 +4190,7 @@ EventSource* PlayerActiveEffectChanged_QEventSource()
 }
 }   // namespace ns_PlayerActiveEffectChanged_QEventSource
 
-// @f4 0x140ec3cb0
+// @f4 0x140ec3cb0  game/ai/PlayerCharacter.cpp:17477
 namespace ns_SpellExpiredFeedback_Clear {
 // The storage of a small array: inline while the top capacity bit is set, otherwise on the heap.
 struct BSTSmallArrayHeapAllocatorCore {
@@ -4222,7 +4222,7 @@ void SpellExpiredFeedback_Clear()
 }
 }   // namespace ns_SpellExpiredFeedback_Clear
 
-// @f4 0x140ec3cf0
+// @f4 0x140ec3cf0  game/ai/PlayerCharacter.cpp:830
 // addr: 0x140ec3cf0
 // src: public symbols, PC_PDB_2019 0x140ec3cf0
 extern unsigned tls_index;
@@ -4252,7 +4252,7 @@ void UpdatePlayerScenegraph(float afTime, void* ar3dRoot, void* apCamera, bool a
     etMemContextS = old;
 }
 
-// @f4 0x140ec4310
+// @f4 0x140ec4310  game/ai/PlayerCharacter.cpp:16986
 namespace ns_PerkUtilities_ClearHighlightedObjects {
 namespace PerkUtilities {
 void ClearHighlightedObjects();
@@ -4339,7 +4339,7 @@ void ClearHighlightedObjects()
 } // namespace PerkUtilities
 }   // namespace ns_PerkUtilities_ClearHighlightedObjects
 
-// @f4 0x140ec4930
+// @f4 0x140ec4930  game/ai/PlayerCharacter.cpp:17201
 namespace ns_PerkUtilities_RemoveGrenadeTrajectory {
 struct Object;
 struct TESObjectREFR;
@@ -4573,7 +4573,7 @@ void PerkUtilities_RemoveGrenadeTrajectory()
 }
 }   // namespace ns_PerkUtilities_RemoveGrenadeTrajectory
 
-// @f4 0x140ec4d50
+// @f4 0x140ec4d50  game/ai/PlayerCharacter.cpp:1431
 namespace ns_ClearAllWaterEffects {
 // BSTArrayBase constructor, InitialReserve and destructor (not declared by the shared header yet).
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
@@ -4653,7 +4653,7 @@ void ClearAllWaterEffects()
 }
 }   // namespace ns_ClearAllWaterEffects
 
-// @f4 0x140ec4e50
+// @f4 0x140ec4e50  game/ai/PlayerCharacter.cpp:2017
 namespace ns_SetZoneAttachDetachTimes {
 class TESObjectREFR;
 class TESWorldSpace;
@@ -4702,7 +4702,7 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 }
 }   // namespace ns_SetZoneAttachDetachTimes
 
-// @f4 0x140ec4f10
+// @f4 0x140ec4f10  game/ai/PlayerCharacter.cpp:2382
 namespace ns_PlayerCharacter_lambda_247a5d98_operator_call {
 // src: PC_PDB_2019 0x140ec4f10 (declaration types; members are read and written at byte offsets)
 
@@ -4758,7 +4758,7 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(uint8_t* self, uint8_t* a
 }
 }   // namespace ns_PlayerCharacter_lambda_247a5d98_operator_call
 
-// @f4 0x140ec5090
+// @f4 0x140ec5090  game/ai/PlayerCharacter.cpp:2590
 namespace ns_PlayerCharacter_lambda_22a6eea3_operator_call {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
@@ -4774,7 +4774,7 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* a
 }
 }   // namespace ns_PlayerCharacter_lambda_22a6eea3_operator_call
 
-// @f4 0x140ec50d0
+// @f4 0x140ec50d0  game/ai/PlayerCharacter.cpp:2596
 namespace ns_PlayerCharacter_lambda_22a6eea3_helper_func_cdecl {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
@@ -4790,7 +4790,7 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_helper_func_cdecl(void* apGroup)
 }
 }   // namespace ns_PlayerCharacter_lambda_22a6eea3_helper_func_cdecl
 
-// @f4 0x140ec5120
+// @f4 0x140ec5120  game/ai/PlayerCharacter.cpp:2591
 namespace ns_PlayerCharacter_lambda_620b808c_operator_call {
 class NegatedCheckSubject;
 bool TESObjectREFR_IsCellAttached(NegatedCheckSubject* subject);   // the check
@@ -4802,7 +4802,7 @@ uint32_t PlayerCharacter_lambda_620b808c_operator_call(void* owner, NegatedCheck
 }
 }   // namespace ns_PlayerCharacter_lambda_620b808c_operator_call
 
-// @f4 0x140ec5140
+// @f4 0x140ec5140  game/ai/PlayerCharacter.cpp:2591
 namespace ns_PlayerCharacter_lambda_620b808c_helper_func_cdecl {
 class NegatedCheckSubject;
 bool TESObjectREFR_IsCellAttached(NegatedCheckSubject* subject);   // the check
@@ -4814,7 +4814,7 @@ uint32_t PlayerCharacter_lambda_620b808c_helper_func_cdecl(NegatedCheckSubject* 
 }
 }   // namespace ns_PlayerCharacter_lambda_620b808c_helper_func_cdecl
 
-// @f4 0x140ec51e0
+// @f4 0x140ec51e0  game/ai/PlayerCharacter.cpp:3501
 extern "C" {
     void MuzzleFlash_Update(void* param_rcx, float param_xmm1, void* param_r8);
 }
@@ -4830,7 +4830,7 @@ int32_t PlayerCharacter_lambda_53935fb6_operator_call(void* self, void* apMuzzle
     return 1;
 }
 
-// @f4 0x140ec56a0
+// @f4 0x140ec56a0  game/ai/PlayerCharacter.cpp:3631
 namespace ns_PlayerCharacter_lambda_2a26719a_operator_call {
 extern unsigned __int64 pPlayer_2;
 float TESObjectREFR_GetDistanceSqFromReference(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
@@ -4844,7 +4844,7 @@ unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int
 }
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_operator_call
 
-// @f4 0x140ec5710
+// @f4 0x140ec5710  game/ai/PlayerCharacter.cpp:3631
 namespace ns_PlayerCharacter_lambda_2a26719a_helper_func_cdecl {
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(void* self, void* a, int b, int c, uint8_t d);
 extern "C" void* pPlayer_2;
@@ -4858,7 +4858,7 @@ extern "C" int PlayerCharacter_lambda_2a26719a_helper_func_cdecl(void* apRef1, v
 }
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_helper_func_cdecl
 
-// @f4 0x140ec57b0
+// @f4 0x140ec57b0  game/ai/PlayerCharacter.cpp:3919
 extern "C" {
     void MuzzleFlash_Update(void* param_rcx, float param_xmm1, void* param_r8);
 }
@@ -4874,7 +4874,7 @@ int32_t PlayerCharacter_lambda_00600dc5_operator_call(void* self, void* apMuzzle
     return 1;
 }
 
-// @f4 0x140ec57e0
+// @f4 0x140ec57e0  game/ai/PlayerCharacter.cpp:4660
 namespace ns_SetStartSpellFunctor {
 struct SpellItem;
 
@@ -4943,7 +4943,7 @@ int SetStartSpellFunctor(SpellItem* apForm)
 }
 }   // namespace ns_SetStartSpellFunctor
 
-// @f4 0x140ec5860
+// @f4 0x140ec5860  game/ai/PlayerCharacter.cpp:5108
 namespace ns_GetPlayerVoiceNode {
 class NiNode;
 
@@ -4981,7 +4981,7 @@ extern "C" NiAVObject* GetPlayerVoiceNode(NiAVObject* ap3D) {
 }
 }   // namespace ns_GetPlayerVoiceNode
 
-// @f4 0x140ec5aa0
+// @f4 0x140ec5aa0  game/ai/PlayerCharacter.cpp:5156
 namespace ns_ClearPlayerAudioOverrides {
 // src: PC_PDB_2019 0x140ec5aa0
 
@@ -5032,7 +5032,7 @@ void ClearPlayerAudioOverrides(NiAVObject* apFirst, NiAVObject* apThird)
 }
 }   // namespace ns_ClearPlayerAudioOverrides
 
-// @f4 0x140ec5bd0
+// @f4 0x140ec5bd0  game/ai/PlayerCharacter.cpp:5171
 namespace ns_SwapPlayerFollowObjects {
 // The element list a node hands out.
 struct ElementList
@@ -5120,7 +5120,7 @@ void SwapPlayerFollowObjects(NiAVObject* apFrom, NiAVObject* apTo)
 }
 }   // namespace ns_SwapPlayerFollowObjects
 
-// @f4 0x140ec5ca0
+// @f4 0x140ec5ca0  game/ai/PlayerCharacter.cpp:5219
 uint64_t BSVisit_TraverseScenegraphNodes_lambda_72a26a41(uint64_t, uint64_t);
 
 uint64_t GetAddonLightHelper(uint64_t arg1, uint64_t arg2, uint64_t arg3)
@@ -5151,7 +5151,7 @@ uint64_t GetAddonLightHelper(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return arg1;
 }
 
-// @f4 0x140ec5d30
+// @f4 0x140ec5d30  game/ai/PlayerCharacter.cpp:5224
 namespace ns_PlayerCharacter_lambda_72a26a41_operator_call {
 // <lambda_72a26a413cb70dcf0f29017c9129f7af>::operator()
 // src: PC_PDB_2019 0x140ec5d30
@@ -5234,7 +5234,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
 }
 }   // namespace ns_PlayerCharacter_lambda_72a26a41_operator_call
 
-// @f4 0x140ec5e40
+// @f4 0x140ec5e40  game/ai/PlayerCharacter.cpp:5869
 namespace ns_PlayerCharacter_lambda_f2efa159_operator_call {
 struct Vtbl {
     uint8_t unk00[0x470];
@@ -5261,7 +5261,7 @@ extern "C" uint32_t PlayerCharacter_lambda_f2efa159_operator_call(Obj* self, Arg
 }
 }   // namespace ns_PlayerCharacter_lambda_f2efa159_operator_call
 
-// @f4 0x140ec5eb0
+// @f4 0x140ec5eb0  game/ai/PlayerCharacter.cpp:6818
 namespace ns_PlayerCharacter_lambda_3ab28a41_operator_call {
 struct Object;
 struct Type1_18;
@@ -5300,7 +5300,7 @@ unsigned int PlayerCharacter_lambda_3ab28a41_operator_call(Object* apThis, unsig
 }
 }   // namespace ns_PlayerCharacter_lambda_3ab28a41_operator_call
 
-// @f4 0x140ec7090
+// @f4 0x140ec7090  game/ai/PlayerCharacter.cpp:14418
 namespace ns_PlayerCharacter_lambda_6dd04e6c_operator_call {
 extern "C" uint32_t BGSInventoryItem_SumStackCounts(void* self);
 
@@ -5332,7 +5332,7 @@ extern "C" int PlayerCharacter_lambda_6dd04e6c_operator_call(PlayerCharacter_lam
 }
 }   // namespace ns_PlayerCharacter_lambda_6dd04e6c_operator_call
 
-// @f4 0x140ec7170
+// @f4 0x140ec7170  game/ai/PlayerCharacter.cpp:15484
 namespace ns_PlayerCharacter_lambda_b3adb1ec_operator_call {
 void TESObjectCELL_QueueReferences(void*, int);
 void TESObjectCELL_QueueGrassData(void*);
@@ -5345,7 +5345,7 @@ int PlayerCharacter_lambda_b3adb1ec_operator_call(void* apArg1, void* arCell)
 }
 }   // namespace ns_PlayerCharacter_lambda_b3adb1ec_operator_call
 
-// @f4 0x140ec71a0
+// @f4 0x140ec71a0  game/ai/PlayerCharacter.cpp:15489
 // PlayerCharacter_lambda_b3adb1ec_helper_func_cdecl: resets the object's state (with option 0), refreshes it and reports success.
 
 struct ResettableObject
@@ -5362,7 +5362,7 @@ unsigned int ResettableObject::PlayerCharacter_lambda_b3adb1ec_helper_func_cdecl
     return 1;
 }
 
-// @f4 0x140ec7280
+// @f4 0x140ec7280  game/ai/PlayerCharacter.cpp:15960
 namespace ns_EnableLightEffects {
 // Processes the two byte arguments through a context.  src: traced callee
 extern "C" void NiNode_ForEachChild_lambda_81515686(void* self, void* pContext);
@@ -5387,7 +5387,7 @@ void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
 }
 }   // namespace ns_EnableLightEffects
 
-// @f4 0x140ec7530
+// @f4 0x140ec7530  game/ai/PlayerCharacter.cpp:16143
 class PlayerCharacter_lambda_06eeb997_operator_call_Target
 {
 public:
@@ -5451,7 +5451,7 @@ int32_t PlayerCharacter_lambda_06eeb997_operator_call_Functor::PlayerCharacter_l
     return 0;
 }
 
-// @f4 0x140ec76a0
+// @f4 0x140ec76a0  game/ai/PlayerCharacter.cpp:16879
 namespace ns_PerkUtilities_GatherHighlightObjects {
 // addr: 0x140ec76a0
 // src: public symbol PC_PDB_2019 0x140ec76a0
@@ -5586,7 +5586,7 @@ void LocalPerkUtilities::PerkUtilities_GatherHighlightObjects(HighlightArena& ar
 }
 }   // namespace ns_PerkUtilities_GatherHighlightObjects
 
-// @f4 0x140ec77c0
+// @f4 0x140ec77c0  game/ai/PlayerCharacter.cpp:16888
 namespace ns_PlayerCharacter_lambda_e51f56fd_operator_call {
 // The object whose value is looked up.  src: reasoned name
 struct LookupSource {
@@ -5631,7 +5631,7 @@ int32_t PlayerCharacter_lambda_e51f56fd_operator_call(LookupSource* self, Target
 }
 }   // namespace ns_PlayerCharacter_lambda_e51f56fd_operator_call
 
-// @f4 0x140ec7850
+// @f4 0x140ec7850  game/ai/PlayerCharacter.cpp:16892
 namespace ns_PlayerCharacter_lambda_b9221fcd_operator_call {
 struct Source
 {
@@ -5696,7 +5696,7 @@ int PlayerCharacter_lambda_b9221fcd_operator_call(Source* source, Node* arRef)
 }
 }   // namespace ns_PlayerCharacter_lambda_b9221fcd_operator_call
 
-// @f4 0x140ec7930
+// @f4 0x140ec7930  game/ai/PlayerCharacter.cpp:16898
 namespace ns_PlayerCharacter_lambda_f1ce30c4_operator_call {
 extern "C" {
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* a1, void* a2);
@@ -5722,7 +5722,7 @@ int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, void** arItem) {
 }
 }   // namespace ns_PlayerCharacter_lambda_f1ce30c4_operator_call
 
-// @f4 0x140ec79f0
+// @f4 0x140ec79f0  game/ai/PlayerCharacter.cpp:16932
 namespace ns_PerkUtilities_CanHighlightObjects {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 unsigned __int64 InterfaceStrings_QVATSMenu();
@@ -5767,7 +5767,7 @@ unsigned char PerkUtilities_CanHighlightObjects()
 }
 }   // namespace ns_PerkUtilities_CanHighlightObjects
 
-// @f4 0x140ec7a90
+// @f4 0x140ec7a90  game/ai/PlayerCharacter.cpp:16952
 namespace ns_PlayerCharacter_lambda_be787e3e_operator_call {
 void VatsEffectControl_AddTarget(void*, void*, void*);
 
@@ -5778,7 +5778,7 @@ int PlayerCharacter_lambda_be787e3e_operator_call(void* apArg1, void* apArg2, vo
 }
 }   // namespace ns_PlayerCharacter_lambda_be787e3e_operator_call
 
-// @f4 0x140ec7ab0
+// @f4 0x140ec7ab0  game/ai/PlayerCharacter.cpp:16952
 namespace ns_PlayerCharacter_lambda_be787e3e_helper_func_cdecl {
 void VatsEffectControl_AddTarget(void*, void*);
 
@@ -5789,7 +5789,7 @@ int PlayerCharacter_lambda_be787e3e_helper_func_cdecl(void* apArg1, void* arspTa
 }
 }   // namespace ns_PlayerCharacter_lambda_be787e3e_helper_func_cdecl
 
-// @f4 0x140ec7ae0
+// @f4 0x140ec7ae0  game/ai/PlayerCharacter.cpp:16974
 namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call {
 extern uint8_t PerkUtilities_HighlightedObjectMap_at_8[];
 extern uint64_t PerkUtilities_HighlightedObjectMap_pTable;
@@ -5810,7 +5810,7 @@ uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t self,uint32_t *a
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call
 
-// @f4 0x140ec7b50
+// @f4 0x140ec7b50  game/ai/PlayerCharacter.cpp:16974
 namespace ns_PlayerCharacter_lambda_2dc2248e_helper_func_cdecl {
 // PlayerCharacter_lambda_2dc2248e_helper_func_cdecl (Game/AI/PlayerCharacter.cpp): drops a VATS effect target: takes its reference handle out of the
 // handle -> target map at PerkUtilities_HighlightedObjectMap_at_8, then removes the target from VatsEffectControl. Returns true so a
@@ -5896,7 +5896,7 @@ BSContainer::ForEachResult PlayerCharacter_lambda_2dc2248e_helper_func_cdecl(con
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_helper_func_cdecl
 
-// @f4 0x140ec7d10
+// @f4 0x140ec7d10  game/ai/PlayerCharacter.cpp:17029
 namespace ns_PerkUtilities_CanShowTrajectory {
 
 namespace InterfaceStrings
@@ -6129,7 +6129,7 @@ namespace PerkUtilities
 }
 }   // namespace ns_PerkUtilities_CanShowTrajectory
 
-// @f4 0x140ec8730
+// @f4 0x140ec8730  game/ai/PlayerCharacter.cpp:17453
 namespace ns_SpellExpiredFeedback_Process {
 extern uint8_t SpellExpiredFeedback_RWLock[];   // handled first and last
 extern uint8_t SpellExpiredFeedback_DataA[];   // the list taken from
@@ -6151,7 +6151,7 @@ void SpellExpiredFeedback_Process()
 }
 }   // namespace ns_SpellExpiredFeedback_Process
 
-// @f4 0x140ec8770
+// @f4 0x140ec8770  game/ai/PlayerCharacter.cpp:17456
 namespace ns_PlayerCharacter_lambda_ea09930a_operator_call {
 // src: PC_PDB_2019 0x140ec8770
 
@@ -6259,7 +6259,7 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 }
 }   // namespace ns_PlayerCharacter_lambda_ea09930a_operator_call
 
-// @f4 0x140ec8890
+// @f4 0x140ec8890  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6279,7 +6279,7 @@ bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, void** ha
     return false;
 }
 
-// @f4 0x140ec8910
+// @f4 0x140ec8910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_c8a37555_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -6292,7 +6292,7 @@ bool PlayerCharacter_lambda_c8a37555_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_PlayerCharacter_lambda_c8a37555_operator_call
 
-// @f4 0x140ec8990
+// @f4 0x140ec8990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_9e2a24c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -6305,7 +6305,7 @@ bool PlayerCharacter_lambda_9e2a24c8_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_PlayerCharacter_lambda_9e2a24c8_operator_call
 
-// @f4 0x140ec8a10
+// @f4 0x140ec8a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_7726eda2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -6318,7 +6318,7 @@ bool PlayerCharacter_lambda_7726eda2_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_PlayerCharacter_lambda_7726eda2_operator_call
 
-// @f4 0x140ec8a90
+// @f4 0x140ec8a90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCharacter_lambda_e440df91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -6331,7 +6331,7 @@ bool PlayerCharacter_lambda_e440df91_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_PlayerCharacter_lambda_e440df91_operator_call
 
-// @f4 0x140ec8b20
+// @f4 0x140ec8b20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_a65e0e57_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -6344,7 +6344,7 @@ bool PlayerCharacter_lambda_a65e0e57_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_a65e0e57_operator_call
 
-// @f4 0x140ec8b40
+// @f4 0x140ec8b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_a65e0e57_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6356,7 +6356,7 @@ bool PlayerCharacter_lambda_a65e0e57_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_a65e0e57_helper_func_cdecl
 
-// @f4 0x140ec8b90
+// @f4 0x140ec8b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_bd1639cd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6376,7 +6376,7 @@ bool PlayerCharacter_lambda_bd1639cd_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_PlayerCharacter_lambda_bd1639cd_operator_call
 
-// @f4 0x140ec8be0
+// @f4 0x140ec8be0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6394,7 +6394,7 @@ bool PlayerCharacter_lambda_bd1639cd_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x140ec8c60
+// @f4 0x140ec8c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_4310a0a2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6414,7 +6414,7 @@ bool PlayerCharacter_lambda_4310a0a2_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_PlayerCharacter_lambda_4310a0a2_operator_call
 
-// @f4 0x140ec8cb0
+// @f4 0x140ec8cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_4310a0a2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6434,7 +6434,7 @@ bool PlayerCharacter_lambda_4310a0a2_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_PlayerCharacter_lambda_4310a0a2_helper_func_cdecl
 
-// @f4 0x140ec8d10
+// @f4 0x140ec8d10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_0556d7b9_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -6447,7 +6447,7 @@ bool PlayerCharacter_lambda_0556d7b9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_0556d7b9_operator_call
 
-// @f4 0x140ec8d30
+// @f4 0x140ec8d30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_0556d7b9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6459,7 +6459,7 @@ bool PlayerCharacter_lambda_0556d7b9_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_0556d7b9_helper_func_cdecl
 
-// @f4 0x140ec8d60
+// @f4 0x140ec8d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_f598849e_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -6472,7 +6472,7 @@ bool PlayerCharacter_lambda_f598849e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_f598849e_operator_call
 
-// @f4 0x140ec8d80
+// @f4 0x140ec8d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCharacter_lambda_f598849e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6484,7 +6484,7 @@ bool PlayerCharacter_lambda_f598849e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerCharacter_lambda_f598849e_helper_func_cdecl
 
-// @f4 0x140ec8e10
+// @f4 0x140ec8e10  game/ai/AIProcess.h:1441
 namespace ns_PlayerCharacter_lambda_af2fce2c_operator_call {
 struct Target;
 
@@ -6505,7 +6505,7 @@ int PlayerCharacter_lambda_af2fce2c_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_PlayerCharacter_lambda_af2fce2c_operator_call
 
-// @f4 0x140ec8e50
+// @f4 0x140ec8e50  game/ai/AIProcess.h:1453
 namespace ns_PlayerCharacter_lambda_1a2c2fe9_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -6517,7 +6517,7 @@ int PlayerCharacter_lambda_1a2c2fe9_operator_call(void* apArg1)
 }
 }   // namespace ns_PlayerCharacter_lambda_1a2c2fe9_operator_call
 
-// @f4 0x140ec8f60
+// @f4 0x140ec8f60  game/ai/AIProcess.h:1458
 namespace ns_PlayerCharacter_lambda_12f48140_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
@@ -6557,7 +6557,7 @@ uint32_t PlayerCharacter_lambda_12f48140_operator_call(FloatTargetFunctor* funct
 }
 }   // namespace ns_PlayerCharacter_lambda_12f48140_operator_call
 
-// @f4 0x140ec8fb0
+// @f4 0x140ec8fb0  game/ai/AIProcess.h:1458
 namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
@@ -6597,7 +6597,7 @@ uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* funct
 }
 }   // namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call
 
-// @f4 0x140ec9210
+// @f4 0x140ec9210  shared/tesforms/world/TESObjectREFR.h:1042
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t apContObj)
@@ -6628,7 +6628,7 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t a
     return 1;
 }
 
-// @f4 0x140ec9310
+// @f4 0x140ec9310  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_PlayerCharacter_lambda_e15454ee_operator_call {
 
 struct Reference
@@ -6686,7 +6686,7 @@ int Visitor::PlayerCharacter_lambda_e15454ee_operator_call(void* unused, const u
 }
 }   // namespace ns_PlayerCharacter_lambda_e15454ee_operator_call
 
-// @f4 0x140ec9460
+// @f4 0x140ec9460  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PlayerCharacter_lambda_1027b657_operator_call {
 struct Object;
 struct Object2;
@@ -6768,7 +6768,7 @@ int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, Object2* apCon
 }
 }   // namespace ns_PlayerCharacter_lambda_1027b657_operator_call
 
-// @f4 0x140ec9500
+// @f4 0x140ec9500  game/ai/AIProcess.h:1441
 namespace ns_PlayerCharacter_lambda_3f8bb3c3_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -6792,7 +6792,7 @@ uint32_t PlayerCharacter_lambda_3f8bb3c3_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_PlayerCharacter_lambda_3f8bb3c3_operator_call
 
-// @f4 0x140ec9590
+// @f4 0x140ec9590  game/ai/AIProcess.h:1453
 namespace ns_PlayerCharacter_lambda_65b6c220_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
@@ -6837,7 +6837,7 @@ uint32_t PlayerCharacter_lambda_65b6c220_operator_call(FloatTargetFunctor2* func
 }
 }   // namespace ns_PlayerCharacter_lambda_65b6c220_operator_call
 
-// @f4 0x140ec95e0
+// @f4 0x140ec95e0  game/ai/AIProcess.h:1453
 namespace ns_PlayerCharacter_lambda_bb364c99_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
@@ -6882,7 +6882,7 @@ uint32_t PlayerCharacter_lambda_bb364c99_operator_call(FloatTargetFunctor2* func
 }
 }   // namespace ns_PlayerCharacter_lambda_bb364c99_operator_call
 
-// @f4 0x140ec9720
+// @f4 0x140ec9720  game/ai/AIProcess.h:1441
 namespace ns_PlayerCharacter_lambda_649e3229_operator_call {
 struct CodeValue
 {
@@ -6953,7 +6953,7 @@ int PlayerCharacter_lambda_649e3229_operator_call(ObjectData* object, SourceData
 }
 }   // namespace ns_PlayerCharacter_lambda_649e3229_operator_call
 
-// @f4 0x140ec9790
+// @f4 0x140ec9790  game/ai/AIProcess.h:1441
 namespace ns_PlayerCharacter_lambda_8f0ff677_operator_call {
 struct CodeValue
 {
@@ -7024,7 +7024,7 @@ int PlayerCharacter_lambda_8f0ff677_operator_call(ObjectData* object, SourceData
 }
 }   // namespace ns_PlayerCharacter_lambda_8f0ff677_operator_call
 
-// @f4 0x140ec9a30
+// @f4 0x140ec9a30  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerXRawChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7060,7 +7060,7 @@ uint32_t BSTArray_Add_PlayerControllerXRawChannel(ScrapArray<RefPointer>* array,
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerXRawChannel
 
-// @f4 0x140ec9aa0
+// @f4 0x140ec9aa0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerXSmoothedChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7096,7 +7096,7 @@ uint32_t BSTArray_Add_PlayerControllerXSmoothedChannel(ScrapArray<RefPointer>* a
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerXSmoothedChannel
 
-// @f4 0x140ec9b10
+// @f4 0x140ec9b10  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerXSumChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7132,7 +7132,7 @@ uint32_t BSTArray_Add_PlayerControllerXSumChannel(ScrapArray<RefPointer>* array,
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerXSumChannel
 
-// @f4 0x140ec9b80
+// @f4 0x140ec9b80  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerYRawChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7168,7 +7168,7 @@ uint32_t BSTArray_Add_PlayerControllerYRawChannel(ScrapArray<RefPointer>* array,
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerYRawChannel
 
-// @f4 0x140ec9bf0
+// @f4 0x140ec9bf0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerYSmoothedChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7204,7 +7204,7 @@ uint32_t BSTArray_Add_PlayerControllerYSmoothedChannel(ScrapArray<RefPointer>* a
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerYSmoothedChannel
 
-// @f4 0x140ec9c60
+// @f4 0x140ec9c60  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerControllerYSumChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7240,7 +7240,7 @@ uint32_t BSTArray_Add_PlayerControllerYSumChannel(ScrapArray<RefPointer>* array,
 }
 }   // namespace ns_BSTArray_Add_PlayerControllerYSumChannel
 
-// @f4 0x140ec9cd0
+// @f4 0x140ec9cd0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerDirectionSmoothedChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7276,7 +7276,7 @@ uint32_t BSTArray_Add_PlayerDirectionSmoothedChannel(ScrapArray<RefPointer>* arr
 }
 }   // namespace ns_BSTArray_Add_PlayerDirectionSmoothedChannel
 
-// @f4 0x140ec9d40
+// @f4 0x140ec9d40  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerFirstSpeedSmoothedChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7312,7 +7312,7 @@ uint32_t BSTArray_Add_PlayerFirstSpeedSmoothedChannel(ScrapArray<RefPointer>* ar
 }
 }   // namespace ns_BSTArray_Add_PlayerFirstSpeedSmoothedChannel
 
-// @f4 0x140ec9db0
+// @f4 0x140ec9db0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerPitchDeltaSmoothedChannel {
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7348,7 +7348,7 @@ uint32_t BSTArray_Add_PlayerPitchDeltaSmoothedChannel(ScrapArray<RefPointer>* ar
 }
 }   // namespace ns_BSTArray_Add_PlayerPitchDeltaSmoothedChannel
 
-// @f4 0x140ec9e20
+// @f4 0x140ec9e20  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTEventSource_BSMovementDataChangedEvent {
 // src: PC_PDB_2019 0x140ec9e20
 // BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSScrapArrayAllocator>::Add<BShkbAnimationGraph*>(
@@ -7385,7 +7385,7 @@ template unsigned int BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSSc
     ::Add<BShkbAnimationGraph*>(BShkbAnimationGraph* aP0);
 }   // namespace ns_BSTArray_Add_BSTEventSource_BSMovementDataChangedEvent
 
-// @f4 0x140ec9ea0
+// @f4 0x140ec9ea0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTransformDeltaEvent {
 // Stand-ins for the game types used by this array's element conversion.
 class BSScrapArrayAllocator {
@@ -7422,7 +7422,7 @@ unsigned int BSTArray_Add_BSTransformDeltaEvent(EventSourceArray* pthis, BShkbAn
 }
 }   // namespace ns_BSTArray_Add_BSTransformDeltaEvent
 
-// @f4 0x140ec9f20
+// @f4 0x140ec9f20  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_hknpBSMouseSpringAction {
 // A reference-counted object's count word: the count sits in the low half and the handle
 // flag word above it.  src: reasoned name
@@ -7465,7 +7465,7 @@ uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringA
 }
 }   // namespace ns_BSTArray_Add_hknpBSMouseSpringAction
 
-// @f4 0x140ec9fb0
+// @f4 0x140ec9fb0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_PlayerCharacter {
 // BSTArray_Add_PlayerCharacter: appends a pair of a 32-bit value and a float to a BSTArray.
 struct PointerHandle {
@@ -7517,7 +7517,7 @@ uint32_t BSTArray_Add_PlayerCharacter(ElementArray* array, const PointerHandle& 
 }
 }   // namespace ns_BSTArray_Add_PlayerCharacter
 
-// @f4 0x140eca020
+// @f4 0x140eca020  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -7583,7 +7583,7 @@ uint32_t ScrapArray::BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiN
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode
 
-// @f4 0x140eca160
+// @f4 0x140eca160  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32 {
 // addr: 0x140eca160
 // src: public symbol PC_PDB_2019 0x140eca160
@@ -7627,7 +7627,7 @@ uint32_t AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32(LocalBSTArray& arArra
 }
 }   // namespace ns_AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32
 
-// @f4 0x140eca1d0
+// @f4 0x140eca1d0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_TESQuest_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -7681,7 +7681,7 @@ uint32_t AddUnique_TESQuest_BSScrapArrayAllocator(FunctorArray* arArray, ScriptF
 }
 }   // namespace ns_AddUnique_TESQuest_BSScrapArrayAllocator
 
-// @f4 0x140eca280
+// @f4 0x140eca280  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator {
 struct Entry {
     uint64_t key;
@@ -7713,7 +7713,7 @@ uint32_t EntryArray::AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAlloc
 }
 }   // namespace ns_AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator
 
-// @f4 0x140eca320
+// @f4 0x140eca320  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -7726,7 +7726,7 @@ uint32_t BSCRC32_CRC_TESFaction_PlayerCharacter(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x140eca340
+// @f4 0x140eca340  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESFaction_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -7738,7 +7738,7 @@ uint32_t BSCRC32_CRC_TESFaction_BSIntToType(uint64_t* aData, uint32_t aInitialVa
 }
 }   // namespace ns_BSCRC32_CRC_TESFaction_BSIntToType
 
-// @f4 0x140eca360
+// @f4 0x140eca360  game/ai/combat/CombatUtilities.h:212
 namespace ns_CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR {
 extern "C" {
     float CombatUtilities_CalculateBoundDistanceSquared(void* param1, void* param2);
@@ -7757,7 +7757,7 @@ TargetObject* CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR(T
 }
 }   // namespace ns_CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR
 
-// @f4 0x140eca390
+// @f4 0x140eca390  game/ai/combat/CombatUtilities.h:209
 namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A {
 extern "C" {
     float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param1, void* param2);
@@ -7777,7 +7777,7 @@ void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(TargetObject* self, 
 }
 }   // namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A
 
-// @f4 0x140eca730
+// @f4 0x140eca730  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_MagicItem {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -7911,7 +7911,7 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
 }
 }   // namespace ns_BSTArray_ConditionalRemove_MagicItem
 
-// @f4 0x140ecab10
+// @f4 0x140ecab10  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05 {
 
 extern "C" bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* item);
@@ -7985,7 +7985,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05
 
-// @f4 0x140ecac60
+// @f4 0x140ecac60  bscore/BSTScatterTable.h:606
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -8034,7 +8034,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     return removed;
 }
 
-// @f4 0x140ecad30
+// @f4 0x140ecad30  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -8084,7 +8084,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x140ecae00
+// @f4 0x140ecae00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget {
 struct HandleMapEntry
 {
@@ -8138,7 +8138,7 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget
 
-// @f4 0x140ecaef0
+// @f4 0x140ecaef0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_VatsEffectTarget_BSTScatterTableScrapAllocator {
 struct HandleMapEntry
 {
@@ -8192,7 +8192,7 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_VatsEffectTarget_BSTScatterTableScrapAllocator
 
-// @f4 0x140ecba40
+// @f4 0x140ecba40  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_PlayerCharacter {
 struct Val {
     Val(const Val& o) : v(o.v) {}
@@ -8221,7 +8221,7 @@ void Array::BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t aiSta
 }
 }   // namespace ns_BSTArray_ConstructItems_PlayerCharacter
 
-// @f4 0x140ecbcb0
+// @f4 0x140ecbcb0  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_BSPointerHandle {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_PlayerCharacter_2();
 extern "C" void BSTScatterTableBase_KillTable_PlayerCharacter_2(void* self, void* fn, bool flag);
@@ -8238,7 +8238,7 @@ extern "C" void BSTHashMapBase_CopyTo_BSPointerHandle(void* self, void* arRhs)
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_BSPointerHandle
 
-// @f4 0x140ecbd00
+// @f4 0x140ecbd00  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
@@ -8364,7 +8364,7 @@ bool Unknown_Array::BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPoint
 }
 }   // namespace ns_BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
-// @f4 0x140ecbe90
+// @f4 0x140ecbe90  bscore/bstarrayalg.h:197
 namespace ns_Find_BobbleheadCollected_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8380,7 +8380,7 @@ int Find_BobbleheadCollected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue
 }
 }   // namespace ns_Find_BobbleheadCollected_Event_ArrayEqualFunctor
 
-// @f4 0x140ecbee0
+// @f4 0x140ecbee0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BobbleheadCollected_Event {
 struct PointerArray {
     void** elements;
@@ -8400,7 +8400,7 @@ int32_t Find_BSTEventSink_BobbleheadCollected_Event(PointerArray* arArray, void*
 }
 }   // namespace ns_Find_BSTEventSink_BobbleheadCollected_Event
 
-// @f4 0x140ecbf30
+// @f4 0x140ecbf30  bscore/bstarrayalg.h:197
 namespace ns_Find_Bounty_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8416,7 +8416,7 @@ int Find_Bounty_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t ai
 }
 }   // namespace ns_Find_Bounty_Event_ArrayEqualFunctor
 
-// @f4 0x140ecbf80
+// @f4 0x140ecbf80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_Bounty_Event {
 struct PointerArray {
     void** elements;
@@ -8436,7 +8436,7 @@ int32_t Find_BSTEventSink_Bounty_Event(PointerArray* arArray, void* const& arVal
 }
 }   // namespace ns_Find_BSTEventSink_Bounty_Event
 
-// @f4 0x140ecbfd0
+// @f4 0x140ecbfd0  bscore/bstarrayalg.h:197
 namespace ns_Find_ChestLooted_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8452,7 +8452,7 @@ int Find_ChestLooted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 }
 }   // namespace ns_Find_ChestLooted_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc020
+// @f4 0x140ecc020  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ChestLooted_Event {
 struct PointerArray {
     void** elements;
@@ -8472,7 +8472,7 @@ int32_t Find_BSTEventSink_ChestLooted_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_ChestLooted_Event
 
-// @f4 0x140ecc070
+// @f4 0x140ecc070  bscore/bstarrayalg.h:197
 namespace ns_Find_CorpseEaten_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8488,7 +8488,7 @@ int Find_CorpseEaten_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 }
 }   // namespace ns_Find_CorpseEaten_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc0c0
+// @f4 0x140ecc0c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CorpseEaten_Event {
 struct PointerArray {
     void** elements;
@@ -8508,7 +8508,7 @@ int32_t Find_BSTEventSink_CorpseEaten_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_CorpseEaten_Event
 
-// @f4 0x140ecc110
+// @f4 0x140ecc110  bscore/bstarrayalg.h:197
 namespace ns_Find_CriticalHitEvent_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8524,7 +8524,7 @@ int Find_CriticalHitEvent_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, u
 }
 }   // namespace ns_Find_CriticalHitEvent_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc160
+// @f4 0x140ecc160  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CriticalHitEvent_Event {
 struct PointerArray {
     void** elements;
@@ -8544,7 +8544,7 @@ int32_t Find_BSTEventSink_CriticalHitEvent_Event(PointerArray* arArray, void* co
 }
 }   // namespace ns_Find_BSTEventSink_CriticalHitEvent_Event
 
-// @f4 0x140ecc1b0
+// @f4 0x140ecc1b0  bscore/bstarrayalg.h:197
 namespace ns_Find_CustomMarkerUpdate_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8560,7 +8560,7 @@ int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 }
 }   // namespace ns_Find_CustomMarkerUpdate_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc200
+// @f4 0x140ecc200  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CustomMarkerUpdate_Event {
 struct PointerArray {
     void** elements;
@@ -8580,7 +8580,7 @@ int32_t Find_BSTEventSink_CustomMarkerUpdate_Event(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_CustomMarkerUpdate_Event
 
-// @f4 0x140ecc250
+// @f4 0x140ecc250  bscore/bstarrayalg.h:197
 namespace ns_Find_DaysJailed_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8596,7 +8596,7 @@ int Find_DaysJailed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_
 }
 }   // namespace ns_Find_DaysJailed_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc2a0
+// @f4 0x140ecc2a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DaysJailed_Event {
 struct PointerArray {
     void** elements;
@@ -8616,7 +8616,7 @@ int32_t Find_BSTEventSink_DaysJailed_Event(PointerArray* arArray, void* const& a
 }
 }   // namespace ns_Find_BSTEventSink_DaysJailed_Event
 
-// @f4 0x140ecc2f0
+// @f4 0x140ecc2f0  bscore/bstarrayalg.h:197
 namespace ns_Find_FatmanDeaths_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8632,7 +8632,7 @@ int Find_FatmanDeaths_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 }
 }   // namespace ns_Find_FatmanDeaths_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc340
+// @f4 0x140ecc340  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FatmanDeaths_Event {
 struct PointerArray {
     void** elements;
@@ -8652,7 +8652,7 @@ int32_t Find_BSTEventSink_FatmanDeaths_Event(PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_FatmanDeaths_Event
 
-// @f4 0x140ecc390
+// @f4 0x140ecc390  bscore/bstarrayalg.h:197
 namespace ns_Find_FinePaid_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8668,7 +8668,7 @@ int Find_FinePaid_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t 
 }
 }   // namespace ns_Find_FinePaid_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc3e0
+// @f4 0x140ecc3e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FinePaid_Event {
 struct PointerArray {
     void** elements;
@@ -8688,7 +8688,7 @@ int32_t Find_BSTEventSink_FinePaid_Event(PointerArray* arArray, void* const& arV
 }
 }   // namespace ns_Find_BSTEventSink_FinePaid_Event
 
-// @f4 0x140ecc430
+// @f4 0x140ecc430  bscore/bstarrayalg.h:197
 namespace ns_Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8704,7 +8704,7 @@ int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(Arr* arArray, void* arVa
 }
 }   // namespace ns_Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc480
+// @f4 0x140ecc480  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FirstThirdPersonSwitch_Event {
 struct PointerArray {
     void** elements;
@@ -8724,7 +8724,7 @@ int32_t Find_BSTEventSink_FirstThirdPersonSwitch_Event(PointerArray* arArray, vo
 }
 }   // namespace ns_Find_BSTEventSink_FirstThirdPersonSwitch_Event
 
-// @f4 0x140ecc4d0
+// @f4 0x140ecc4d0  bscore/bstarrayalg.h:197
 namespace ns_Find_FusionCoreConsumed_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8740,7 +8740,7 @@ int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 }
 }   // namespace ns_Find_FusionCoreConsumed_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc520
+// @f4 0x140ecc520  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FusionCoreConsumed_Event {
 struct PointerArray {
     void** elements;
@@ -8760,7 +8760,7 @@ int32_t Find_BSTEventSink_FusionCoreConsumed_Event(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_FusionCoreConsumed_Event
 
-// @f4 0x140ecc570
+// @f4 0x140ecc570  bscore/bstarrayalg.h:197
 namespace ns_Find_FusionCoreEjected_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8776,7 +8776,7 @@ int Find_FusionCoreEjected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, 
 }
 }   // namespace ns_Find_FusionCoreEjected_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc5c0
+// @f4 0x140ecc5c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FusionCoreEjected_Event {
 struct PointerArray {
     void** elements;
@@ -8796,7 +8796,7 @@ int32_t Find_BSTEventSink_FusionCoreEjected_Event(PointerArray* arArray, void* c
 }
 }   // namespace ns_Find_BSTEventSink_FusionCoreEjected_Event
 
-// @f4 0x140ecc610
+// @f4 0x140ecc610  bscore/bstarrayalg.h:197
 namespace ns_Find_HolotapeStateChanged_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8812,7 +8812,7 @@ int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValu
 }
 }   // namespace ns_Find_HolotapeStateChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc660
+// @f4 0x140ecc660  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HolotapeStateChanged_Event {
 struct PointerArray {
     void** elements;
@@ -8832,7 +8832,7 @@ int32_t Find_BSTEventSink_HolotapeStateChanged_Event(PointerArray* arArray, void
 }
 }   // namespace ns_Find_BSTEventSink_HolotapeStateChanged_Event
 
-// @f4 0x140ecc6b0
+// @f4 0x140ecc6b0  bscore/bstarrayalg.h:197
 namespace ns_Find_InvestmentMade_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8848,7 +8848,7 @@ int Find_InvestmentMade_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 }
 }   // namespace ns_Find_InvestmentMade_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc700
+// @f4 0x140ecc700  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_InvestmentMade_Event {
 struct PointerArray {
     void** elements;
@@ -8869,7 +8869,7 @@ int32_t Find_BSTEventSink_InvestmentMade_Event(PointerArray* arArray, void* cons
 
 }   // namespace ns_Find_BSTEventSink_InvestmentMade_Event
 
-// @f4 0x140ecc750
+// @f4 0x140ecc750  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemCrafted_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8885,7 +8885,7 @@ int Find_ItemCrafted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 }
 }   // namespace ns_Find_ItemCrafted_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc7a0
+// @f4 0x140ecc7a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ItemCrafted_Event {
 struct PointerArray {
     void** elements;
@@ -8906,7 +8906,7 @@ int32_t Find_BSTEventSink_ItemCrafted_Event(PointerArray* arArray, void* const& 
 
 }   // namespace ns_Find_BSTEventSink_ItemCrafted_Event
 
-// @f4 0x140ecc7f0
+// @f4 0x140ecc7f0  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemPickpocketed_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8922,7 +8922,7 @@ int Find_ItemPickpocketed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, u
 }
 }   // namespace ns_Find_ItemPickpocketed_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc840
+// @f4 0x140ecc840  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ItemPickpocketed_Event {
 struct Form;
 
@@ -8962,7 +8962,7 @@ int32_t Find_BSTEventSink_ItemPickpocketed_Event(const FormArray* arArray, Form*
 }
 }   // namespace ns_Find_BSTEventSink_ItemPickpocketed_Event
 
-// @f4 0x140ecc890
+// @f4 0x140ecc890  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemSteal_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -8978,7 +8978,7 @@ int Find_ItemSteal_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t
 }
 }   // namespace ns_Find_ItemSteal_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc8e0
+// @f4 0x140ecc8e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ItemSteal_Event {
 struct PointerArray {
     void** elements;
@@ -8999,7 +8999,7 @@ int32_t Find_BSTEventSink_ItemSteal_Event(PointerArray* arArray, void* const& ar
 
 }   // namespace ns_Find_BSTEventSink_ItemSteal_Event
 
-// @f4 0x140ecc930
+// @f4 0x140ecc930  bscore/bstarrayalg.h:197
 namespace ns_Find_JailEscape_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9015,7 +9015,7 @@ int Find_JailEscape_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_
 }
 }   // namespace ns_Find_JailEscape_Event_ArrayEqualFunctor
 
-// @f4 0x140ecc980
+// @f4 0x140ecc980  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_JailEscape_Event {
 struct PointerArray {
     void** elements;
@@ -9036,7 +9036,7 @@ int32_t Find_BSTEventSink_JailEscape_Event(PointerArray* arArray, void* const& a
 
 }   // namespace ns_Find_BSTEventSink_JailEscape_Event
 
-// @f4 0x140ecc9d0
+// @f4 0x140ecc9d0  bscore/bstarrayalg.h:197
 namespace ns_Find_Jailing_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9052,7 +9052,7 @@ int Find_Jailing_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t a
 }
 }   // namespace ns_Find_Jailing_Event_ArrayEqualFunctor
 
-// @f4 0x140ecca20
+// @f4 0x140ecca20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_Jailing_Event {
 struct PointerArray {
     void** elements;
@@ -9073,7 +9073,7 @@ int32_t Find_BSTEventSink_Jailing_Event(PointerArray* arArray, void* const& arVa
 
 }   // namespace ns_Find_BSTEventSink_Jailing_Event
 
-// @f4 0x140ecca70
+// @f4 0x140ecca70  bscore/bstarrayalg.h:197
 namespace ns_Find_JunkItemFound_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9089,7 +9089,7 @@ int Find_JunkItemFound_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint
 }
 }   // namespace ns_Find_JunkItemFound_Event_ArrayEqualFunctor
 
-// @f4 0x140eccac0
+// @f4 0x140eccac0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_JunkItemFound_Event {
 struct PointerArray {
     void** elements;
@@ -9110,7 +9110,7 @@ int32_t Find_BSTEventSink_JunkItemFound_Event(PointerArray* arArray, void* const
 
 }   // namespace ns_Find_BSTEventSink_JunkItemFound_Event
 
-// @f4 0x140eccb10
+// @f4 0x140eccb10  bscore/bstarrayalg.h:197
 namespace ns_Find_LevelIncrease_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9126,7 +9126,7 @@ int Find_LevelIncrease_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint
 }
 }   // namespace ns_Find_LevelIncrease_Event_ArrayEqualFunctor
 
-// @f4 0x140eccb60
+// @f4 0x140eccb60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LevelIncrease_Event {
 struct PointerArray {
     void** elements;
@@ -9147,7 +9147,7 @@ int32_t Find_BSTEventSink_LevelIncrease_Event(PointerArray* arArray, void* const
 
 }   // namespace ns_Find_BSTEventSink_LevelIncrease_Event
 
-// @f4 0x140eccbb0
+// @f4 0x140eccbb0  bscore/bstarrayalg.h:197
 namespace ns_Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9163,7 +9163,7 @@ int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* a
 }
 }   // namespace ns_Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor
 
-// @f4 0x140eccc00
+// @f4 0x140eccc00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocationMarkerArrayUpdate_Event {
 struct PointerArray {
     void** elements;
@@ -9184,7 +9184,7 @@ int32_t Find_BSTEventSink_LocationMarkerArrayUpdate_Event(PointerArray* arArray,
 
 }   // namespace ns_Find_BSTEventSink_LocationMarkerArrayUpdate_Event
 
-// @f4 0x140eccc50
+// @f4 0x140eccc50  bscore/bstarrayalg.h:197
 namespace ns_Find_MineDisarmed_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9200,7 +9200,7 @@ int Find_MineDisarmed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 }
 }   // namespace ns_Find_MineDisarmed_Event_ArrayEqualFunctor
 
-// @f4 0x140eccca0
+// @f4 0x140eccca0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MineDisarmed_Event {
 struct PointerArray {
     void** elements;
@@ -9221,7 +9221,7 @@ int32_t Find_BSTEventSink_MineDisarmed_Event(PointerArray* arArray, void* const&
 
 }   // namespace ns_Find_BSTEventSink_MineDisarmed_Event
 
-// @f4 0x140ecccf0
+// @f4 0x140ecccf0  bscore/bstarrayalg.h:197
 namespace ns_Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9237,7 +9237,7 @@ int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(Arr* arArray, void* ar
 }
 }   // namespace ns_Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor
 
-// @f4 0x140eccd40
+// @f4 0x140eccd40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MysteriousStrangerVisits_Event {
 struct PointerArray {
     void** elements;
@@ -9258,7 +9258,7 @@ int32_t Find_BSTEventSink_MysteriousStrangerVisits_Event(PointerArray* arArray, 
 
 }   // namespace ns_Find_BSTEventSink_MysteriousStrangerVisits_Event
 
-// @f4 0x140eccd90
+// @f4 0x140eccd90  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9274,7 +9274,7 @@ int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(Arr* arArray, void* a
 }
 }   // namespace ns_Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140eccde0
+// @f4 0x140eccde0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerActiveEffectChanged_Event {
 struct PointerArray {
     void** elements;
@@ -9295,7 +9295,7 @@ int32_t Find_BSTEventSink_PlayerActiveEffectChanged_Event(PointerArray* arArray,
 
 }   // namespace ns_Find_BSTEventSink_PlayerActiveEffectChanged_Event
 
-// @f4 0x140ecce30
+// @f4 0x140ecce30  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerAddicted_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9311,7 +9311,7 @@ int Find_PlayerAddicted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 }
 }   // namespace ns_Find_PlayerAddicted_Event_ArrayEqualFunctor
 
-// @f4 0x140ecce80
+// @f4 0x140ecce80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerAddicted_Event {
 struct PointerArray {
     void** elements;
@@ -9332,7 +9332,7 @@ int32_t Find_BSTEventSink_PlayerAddicted_Event(PointerArray* arArray, void* cons
 
 }   // namespace ns_Find_BSTEventSink_PlayerAddicted_Event
 
-// @f4 0x140ecced0
+// @f4 0x140ecced0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9348,7 +9348,7 @@ int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(Arr* arArray, void* a
 }
 }   // namespace ns_Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor
 
-// @f4 0x140eccf20
+// @f4 0x140eccf20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerCharacterQuestEvent_Event {
 struct PointerArray {
     void** elements;
@@ -9369,7 +9369,7 @@ int32_t Find_BSTEventSink_PlayerCharacterQuestEvent_Event(PointerArray* arArray,
 
 }   // namespace ns_Find_BSTEventSink_PlayerCharacterQuestEvent_Event
 
-// @f4 0x140eccf70
+// @f4 0x140eccf70  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9385,7 +9385,7 @@ int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(Arr* arArray, vo
 }
 }   // namespace ns_Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140eccfc0
+// @f4 0x140eccfc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerDifficultySettingChanged_Event {
 struct PointerArray {
     void** elements;
@@ -9406,7 +9406,7 @@ int32_t Find_BSTEventSink_PlayerDifficultySettingChanged_Event(PointerArray* arA
 
 }   // namespace ns_Find_BSTEventSink_PlayerDifficultySettingChanged_Event
 
-// @f4 0x140ecd010
+// @f4 0x140ecd010  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9422,7 +9422,7 @@ int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arV
 }
 }   // namespace ns_Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd060
+// @f4 0x140ecd060  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerInDialogueChanged_Event {
 struct PointerArray {
     void** elements;
@@ -9442,7 +9442,7 @@ int32_t Find_BSTEventSink_PlayerInDialogueChanged_Event(PointerArray* arArray, v
 }
 }   // namespace ns_Find_BSTEventSink_PlayerInDialogueChanged_Event
 
-// @f4 0x140ecd0b0
+// @f4 0x140ecd0b0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9458,7 +9458,7 @@ int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arVa
 }
 }   // namespace ns_Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd100
+// @f4 0x140ecd100  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerLifeStateChanged_Event {
 struct PointerArray {
     void** elements;
@@ -9478,7 +9478,7 @@ int32_t Find_BSTEventSink_PlayerLifeStateChanged_Event(PointerArray* arArray, vo
 }
 }   // namespace ns_Find_BSTEventSink_PlayerLifeStateChanged_Event
 
-// @f4 0x140ecd150
+// @f4 0x140ecd150  bscore/bstarrayalg.h:197
 namespace ns_Find_PoisonedWeapon_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9494,7 +9494,7 @@ int Find_PoisonedWeapon_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 }
 }   // namespace ns_Find_PoisonedWeapon_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd1a0
+// @f4 0x140ecd1a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PoisonedWeapon_Event {
 struct PointerArray {
     void** elements;
@@ -9514,7 +9514,7 @@ int32_t Find_BSTEventSink_PoisonedWeapon_Event(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_PoisonedWeapon_Event
 
-// @f4 0x140ecd1f0
+// @f4 0x140ecd1f0  bscore/bstarrayalg.h:197
 namespace ns_Find_RelationshipChange_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9530,7 +9530,7 @@ int Find_RelationshipChange_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 }
 }   // namespace ns_Find_RelationshipChange_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd240
+// @f4 0x140ecd240  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RelationshipChange_Event {
 struct PointerArray {
     void** elements;
@@ -9550,7 +9550,7 @@ int32_t Find_BSTEventSink_RelationshipChange_Event(PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_RelationshipChange_Event
 
-// @f4 0x140ecd290
+// @f4 0x140ecd290  bscore/bstarrayalg.h:197
 namespace ns_Find_RicochetHit_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9566,7 +9566,7 @@ int Find_RicochetHit_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 }
 }   // namespace ns_Find_RicochetHit_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd2e0
+// @f4 0x140ecd2e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RicochetHit_Event {
 struct PointerArray {
     void** elements;
@@ -9586,7 +9586,7 @@ int32_t Find_BSTEventSink_RicochetHit_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_RicochetHit_Event
 
-// @f4 0x140ecd330
+// @f4 0x140ecd330  bscore/bstarrayalg.h:197
 namespace ns_Find_SandmanKill_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9602,7 +9602,7 @@ int Find_SandmanKill_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 }
 }   // namespace ns_Find_SandmanKill_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd380
+// @f4 0x140ecd380  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SandmanKill_Event {
 struct PointerArray {
     void** elements;
@@ -9622,7 +9622,7 @@ int32_t Find_BSTEventSink_SandmanKill_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_SandmanKill_Event
 
-// @f4 0x140ecd3d0
+// @f4 0x140ecd3d0  bscore/bstarrayalg.h:197
 namespace ns_Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9638,7 +9638,7 @@ int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(Arr* arArray, void* ar
 }
 }   // namespace ns_Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd420
+// @f4 0x140ecd420  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SpeechChallengeSucceeded_Event {
 struct PointerArray {
     void** elements;
@@ -9658,7 +9658,7 @@ int32_t Find_BSTEventSink_SpeechChallengeSucceeded_Event(PointerArray* arArray, 
 }
 }   // namespace ns_Find_BSTEventSink_SpeechChallengeSucceeded_Event
 
-// @f4 0x140ecd470
+// @f4 0x140ecd470  bscore/bstarrayalg.h:197
 namespace ns_Find_TerminalHacked_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9674,7 +9674,7 @@ int Find_TerminalHacked_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 }
 }   // namespace ns_Find_TerminalHacked_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd4c0
+// @f4 0x140ecd4c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TerminalHacked_Event {
 struct PointerArray {
     void** elements;
@@ -9694,7 +9694,7 @@ int32_t Find_BSTEventSink_TerminalHacked_Event(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_TerminalHacked_Event
 
-// @f4 0x140ecd510
+// @f4 0x140ecd510  bscore/bstarrayalg.h:197
 namespace ns_Find_TravelMarkerStateChange_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9710,7 +9710,7 @@ int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(Arr* arArray, void* arV
 }
 }   // namespace ns_Find_TravelMarkerStateChange_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd560
+// @f4 0x140ecd560  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TravelMarkerStateChange_Event {
 struct PointerArray {
     void** elements;
@@ -9730,7 +9730,7 @@ int32_t Find_BSTEventSink_TravelMarkerStateChange_Event(PointerArray* arArray, v
 }
 }   // namespace ns_Find_BSTEventSink_TravelMarkerStateChange_Event
 
-// @f4 0x140ecd5b0
+// @f4 0x140ecd5b0  bscore/bstarrayalg.h:197
 namespace ns_Find_WeaponAttack_Event_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -9746,7 +9746,7 @@ int Find_WeaponAttack_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 }
 }   // namespace ns_Find_WeaponAttack_Event_ArrayEqualFunctor
 
-// @f4 0x140ecd600
+// @f4 0x140ecd600  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_WeaponAttack_Event {
 struct PointerArray {
     void** elements;
@@ -9766,7 +9766,7 @@ int32_t Find_BSTEventSink_WeaponAttack_Event(PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_WeaponAttack_Event
 
-// @f4 0x140ecd650
+// @f4 0x140ecd650  bscore/bstarrayalg.h:197
 uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 40);
@@ -9782,7 +9782,7 @@ uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start)
     return idx;
 }
 
-// @f4 0x140ecd6b0
+// @f4 0x140ecd6b0  bscore/bstarrayalg.h:220
 typedef uint64_t Elem;
 struct SmallArr {
     uint32_t capFlags;
@@ -9812,7 +9812,7 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
     return arr->Find(key);
 }
 
-// @f4 0x140ecd710
+// @f4 0x140ecd710  bscore/bstarrayalg.h:197
 int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -9827,7 +9827,7 @@ int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* va
     return idx;
 }
 
-// @f4 0x140ecd760
+// @f4 0x140ecd760  bscore/bstarrayalg.h:220
 namespace ns_Find_TESQuest_BSScrapArrayAllocator_TESQuest {
 struct ScrapHeap;
 
@@ -9857,7 +9857,7 @@ uint32_t ScratchPointerArray::Find_TESQuest_BSScrapArrayAllocator_TESQuest(void*
 }
 }   // namespace ns_Find_TESQuest_BSScrapArrayAllocator_TESQuest
 
-// @f4 0x140ecd7b0
+// @f4 0x140ecd7b0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -9871,7 +9871,7 @@ uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, c
     return result;
 }
 
-// @f4 0x140ecd800
+// @f4 0x140ecd800  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor {
 struct Entry
 {
@@ -9910,7 +9910,7 @@ int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(Container* arArray, S
 }
 }   // namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor
 
-// @f4 0x140ecd860
+// @f4 0x140ecd860  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_BSTArray {
 struct Pair
 {
@@ -9942,7 +9942,7 @@ int Find_BSTTuple_NiPointer_NiLight_bool_BSTArray(PairArray* arArray, const Pair
 }
 }   // namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_BSTArray
 
-// @f4 0x140ecd8c0
+// @f4 0x140ecd8c0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool {
 struct SearchEntry
 {
@@ -9979,7 +9979,7 @@ int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(SearchOb
 }
 }   // namespace ns_Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool
 
-// @f4 0x140ecd910
+// @f4 0x140ecd910  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -9995,7 +9995,7 @@ uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
     return idx;
 }
 
-// @f4 0x140ecd970
+// @f4 0x140ecd970  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
@@ -10004,7 +10004,7 @@ void FindFirstGreaterEqualSorted_TESObjectREFR(void* apA, void* apB, void* apC)
 	FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(apA, apB, apC, acBuffer);
 }
 
-// @f4 0x140ecd990
+// @f4 0x140ecd990  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool {
 // src: PC_PDB_2019 0x140ecd990
 // Donor: 0x1400cdf30 (FindFirstGreaterEqualSorted)
@@ -10061,7 +10061,7 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool
 
-// @f4 0x140ecdba0
+// @f4 0x140ecdba0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_247a5d98 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
@@ -10112,7 +10112,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 }
 }   // namespace ns_BSTArray_ForEach_lambda_247a5d98
 
-// @f4 0x140ecdc70
+// @f4 0x140ecdc70  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_247a5d98 {
 class TESObjectREFR;
 
@@ -10134,7 +10134,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_247a5d98()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_247a5d98
 
-// @f4 0x140ecdca0
+// @f4 0x140ecdca0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_30fee536 {
 namespace BSContainer
 {
@@ -10211,7 +10211,7 @@ BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEac
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_30fee536
 
-// @f4 0x140ecdd40
+// @f4 0x140ecdd40  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_4d534566 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -10236,7 +10236,7 @@ int BSTArray_ForEach_lambda_4d534566(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4d534566
 
-// @f4 0x140ecded0
+// @f4 0x140ecded0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_649e3229 {
 struct TypedFormEntry { void* form; void* owner; void* extra; void* metadata; void* state; };
 struct TypedFormArray { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
@@ -10261,7 +10261,7 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_649e3229
 
-// @f4 0x140ecdf80
+// @f4 0x140ecdf80  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c {
 struct Item
 {
@@ -10310,7 +10310,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c
 
-// @f4 0x140ece000
+// @f4 0x140ece000  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_6dd04e6c {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -10340,7 +10340,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_6dd04e6c(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6dd04e6c
 
-// @f4 0x140ece0b0
+// @f4 0x140ece0b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_81847629 {
 namespace BSContainer
 {
@@ -10434,7 +10434,7 @@ BSContainer::ForEachResult BSTArray<EquippedItem, BSScrapArrayAllocator>::ForEac
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_81847629
 
-// @f4 0x140ece190
+// @f4 0x140ece190  shared/tesforms/world/BGSLoadedReferenceCollection.h:58
 namespace ns_LoadedReferenceMap_ForEach_lambda_81a98a73 {
 void BSReadWriteLock_LockForRead(void*);
 void BSTScatterTableBase_ForEachImpl_lambda_81a98a73(void*, void*);
@@ -10451,7 +10451,7 @@ void LoadedReferenceMap_ForEach_lambda_81a98a73(void* apArg1, void* arFunctor)
 }
 }   // namespace ns_LoadedReferenceMap_ForEach_lambda_81a98a73
 
-// @f4 0x140ece1e0
+// @f4 0x140ece1e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f0ff677 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 struct TypedFormEntry { void* form; void* owner; void* extra; void* metadata; void* state; };
@@ -10477,7 +10477,7 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f0ff677
 
-// @f4 0x140ece280
+// @f4 0x140ece280  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_9c36b870 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -10502,7 +10502,7 @@ int BSTArray_ForEach_lambda_9c36b870(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9c36b870
 
-// @f4 0x140ece2f0
+// @f4 0x140ece2f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a34b04ad {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(void* element, void* first, void* second);
@@ -10519,7 +10519,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a34b04ad(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a34b04ad
 
-// @f4 0x140ece370
+// @f4 0x140ece370  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce {
 // A 40-byte array entry; its fields are not known yet.
 struct Entry {
@@ -10555,7 +10555,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce(Owner* o
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce
 
-// @f4 0x140ece3f0
+// @f4 0x140ece3f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c {
 struct Record
 {
@@ -10598,7 +10598,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c(ElementA
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c
 
-// @f4 0x140ece490
+// @f4 0x140ece490  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_c4e693f9 {
 class Item;
 
@@ -10636,7 +10636,7 @@ uint32_t ItemArray::BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_c4e693f9
 
-// @f4 0x140ece500
+// @f4 0x140ece500  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BGSQuestObjective {
 // src: PC_PDB_2019 0x140ece500 (BSTObjectArena<BGSQuestObjective*,BSTObjectArenaScrapAlloc,32>::ForEach<lambda>)
 
@@ -10754,7 +10754,7 @@ BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestO
 }
 }   // namespace ns_BSTObjectArena_ForEach_BGSQuestObjective
 
-// @f4 0x140ece640
+// @f4 0x140ece640  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4 {
 struct Entry {
     void* key;
@@ -10808,7 +10808,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(Entr
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4
 
-// @f4 0x140ece6f0
+// @f4 0x140ece6f0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_f1ce30c4 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -10838,7 +10838,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_f1ce30c4(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_f1ce30c4
 
-// @f4 0x140ece900
+// @f4 0x140ece900  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_StatInventoryVisitor {
 namespace BSContainer {
     enum ForEachResult {
@@ -10991,7 +10991,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(StatInventoryVisitor&) const;
 }   // namespace ns_BSTArray_ForEach_StatInventoryVisitor
 
-// @f4 0x140ece9c0
+// @f4 0x140ece9c0  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_StatInventoryVisitor {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -11021,7 +11021,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 }
 }   // namespace ns_BGSInventoryList_ForEach_StatInventoryVisitor
 
-// @f4 0x140ecea10
+// @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -11056,7 +11056,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98
 
-// @f4 0x140eced80
+// @f4 0x140eced80  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657 {
 // GridCellArray_ForEachAttachedCell_lambda_09d1b657: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to PlayerCharacter_lambda_09d1b657_operator_call
 // with the visitor, as long as it answers 1. When a start occupant is given, the walk begins at it (the occupants
@@ -11098,7 +11098,7 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, 
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657
 
-// @f4 0x140ecee30
+// @f4 0x140ecee30  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_b3adb1ec {
 uint64_t GridCellArray_Get(uint64_t, uint32_t, uint32_t);
 void TESObjectCELL_QueueReferences(uint64_t, uint64_t);
@@ -11142,7 +11142,7 @@ finish:
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_b3adb1ec
 
-// @f4 0x140eceee0
+// @f4 0x140eceee0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029 {
 struct BGSEquipSlot;
 struct Key;
@@ -11185,7 +11185,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029
 
-// @f4 0x140ecf290
+// @f4 0x140ecf290  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_3ab28a41 {
 struct NiNode
 {
@@ -11225,7 +11225,7 @@ int NiNode_ForEachChild_lambda_3ab28a41(NiNode* node, Args* aFunctor)
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_3ab28a41
 
-// @f4 0x140ecf360
+// @f4 0x140ecf360  game/ai/combat/CombatManager.h:183
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_CombatingAGuardFunctor {
 struct Item;
 struct Arg;
@@ -11267,7 +11267,7 @@ int Holder::Visit(Target* arFunctor, Arg* apTarget)
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_CombatingAGuardFunctor
 
-// @f4 0x140ecf3f0
+// @f4 0x140ecf3f0  game/ai/combat/CombatManager.h:201
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3 {
 struct Actor;
 struct PlayerCharacter;
@@ -11310,7 +11310,7 @@ uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3
 
-// @f4 0x140ecf480
+// @f4 0x140ecf480  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657 {
 struct Rec24 { uint32_t count; uint32_t flagsB; void* value; };
 struct BGSInventoryItem { void* first; Sink* sink; };
@@ -11356,7 +11356,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_1027b657(TESContainer* arr, 
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657
 
-// @f4 0x140ecf550
+// @f4 0x140ecf550  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_1a84d0e7 {
 // addr: 0x140ecf550
 // src: PC_PDB_2019 0x140ecf550
@@ -11424,7 +11424,7 @@ uint32_t TESContainer::ForEachContainerObject(ContainerFunc& arFunc) {
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_1a84d0e7
 
-// @f4 0x140ecf600
+// @f4 0x140ecf600  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_b3337e21 {
 class TESBoundObject;
 
@@ -11567,7 +11567,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const NotifyPlay
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_b3337e21
 
-// @f4 0x140ecf7d0
+// @f4 0x140ecf7d0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_65b6c220 {
 // src: PC_PDB_2019 0x140ecf7d0
 // AIProcess::ForEachEquippedItem<lambda> (Game/AI/PlayerCharacter.cpp): under the equipped-items lock, calls the
@@ -11676,7 +11676,7 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_65b6c220(const A
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_65b6c220
 
-// @f4 0x140ecf8d0
+// @f4 0x140ecf8d0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f10229b {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -11711,7 +11711,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_8f10229b(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f10229b
 
-// @f4 0x140ecf980
+// @f4 0x140ecf980  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_bb364c99 {
 // src: PC_PDB_2019 0x140ecf980
 // AIProcess::ForEachEquippedItem<lambda> (Game/AI/PlayerCharacter.cpp): under the equipped-items lock, calls the
@@ -11812,7 +11812,7 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_bb364c99
 
-// @f4 0x140ecfa80
+// @f4 0x140ecfa80  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd {
 struct EntryTarget {
     char field_00[0x1a];
@@ -11871,7 +11871,7 @@ int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFor
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd
 
-// @f4 0x140ecfc20
+// @f4 0x140ecfc20  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
 // addr: 0x140e676f0
 // src: PC_PDB_2019 0x140e676f0
@@ -11930,7 +11930,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apP
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3
 
-// @f4 0x140ecfd10
+// @f4 0x140ecfd10  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_65b6c220(void* process, uint8_t listId, const void** callbackSlot);
@@ -11943,7 +11943,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_12f48140(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140
 
-// @f4 0x140ecfd30
+// @f4 0x140ecfd30  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_bb364c99(void* process, uint8_t listId, const void** callbackSlot);
@@ -11956,7 +11956,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6
 
-// @f4 0x140ecfd50
+// @f4 0x140ecfd50  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_dce27d52(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -11967,7 +11967,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_382ea6cf(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_dce27d52(process, 0x2b, &slot);
 }
 
-// @f4 0x140ecfd70
+// @f4 0x140ecfd70  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -12014,7 +12014,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a
 
-// @f4 0x140ecfe10
+// @f4 0x140ecfe10  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_3ca1d188(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -12025,7 +12025,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_a463d1e9(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_3ca1d188(process, 0x2b, &slot);
 }
 
-// @f4 0x140ecfe30
+// @f4 0x140ecfe30  game/ai/ProcessLists.h:436
 namespace ns_ProcessLists_ForEachHighActor_lambda_e5433ec1 {
 struct Arg;
 
@@ -12052,7 +12052,7 @@ void ProcessLists::ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arFunctor)
 }
 }   // namespace ns_ProcessLists_ForEachHighActor_lambda_e5433ec1
 
-// @f4 0x140ecfe50
+// @f4 0x140ecfe50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable {
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 struct VatsTargetHandle {
@@ -12165,7 +12165,7 @@ void BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTabl
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable
 
-// @f4 0x140ecff90
+// @f4 0x140ecff90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -12265,7 +12265,7 @@ void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_093ec977<Work093ec977>
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977
 
-// @f4 0x140ed1090
+// @f4 0x140ed1090  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -12292,7 +12292,7 @@ bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashMapCtl* map, BucketNode** t
     return found;
 }
 
-// @f4 0x140ed1100
+// @f4 0x140ed1100  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -12331,7 +12331,7 @@ bool BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor
 
-// @f4 0x140ed1160
+// @f4 0x140ed1160  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -12370,7 +12370,7 @@ bool BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor(HashT
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor
 
-// @f4 0x140ed11c0
+// @f4 0x140ed11c0  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_PlayerCharacter_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -12397,7 +12397,7 @@ bool BSTScatterTableKernel_GetAt_PlayerCharacter_2(HashMapCtl* map, BucketNode**
     return found;
 }
 
-// @f4 0x140ed1230
+// @f4 0x140ed1230  shared/animation/animationsystemmanagerutils.h:63
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer {
 struct Inventory;
 struct Form;
@@ -12479,7 +12479,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_B
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer
 
-// @f4 0x140ed13a0
+// @f4 0x140ed13a0  shared/animation/animationsystemmanagerutils.h:63
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer {
 
 // A BSTArray of 8-byte items on the scrap heap.
@@ -12535,7 +12535,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer
 
-// @f4 0x140ed1510
+// @f4 0x140ed1510  shared/animation/animationsystemmanagerutils.h:63
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer {
 
 
@@ -12592,7 +12592,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_B
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer
 
-// @f4 0x140ed15f0
+// @f4 0x140ed15f0  shared/animation/animationsystemmanagerutils.h:81
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR {
 
 struct BSAnimationGraphManager
@@ -12648,7 +12648,7 @@ bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransf
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR
 
-// @f4 0x140ed1680
+// @f4 0x140ed1680  shared/animation/animationsystemmanagerutils.h:92
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedEvent {
 struct Result
 {
@@ -12674,7 +12674,7 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedE
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedEvent
 
-// @f4 0x140ed16c0
+// @f4 0x140ed16c0  shared/animation/animationsystemmanagerutils.h:92
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent {
 struct Inner;
 
@@ -12707,7 +12707,7 @@ bool Outer::AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDelt
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent
 
-// @f4 0x140ed1720
+// @f4 0x140ed1720  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BobbleheadCollected_Event_ArrayEqualFunctor {
 struct Item;
 
@@ -12728,7 +12728,7 @@ bool ItemArray::IsInArray_BobbleheadCollected(Item* const& arValue)
 }
 }   // namespace ns_IsInArray_BobbleheadCollected_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1780
+// @f4 0x140ed1780  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BobbleheadCollected_Event {
 struct BSTEventSinkBobbleheadCollected_Event;  // BSTEventSink<BobbleheadCollected::Event>
 
@@ -12750,7 +12750,7 @@ bool IsInArray(BSTEventSinkBobbleheadCollected_EventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_BSTEventSink_BobbleheadCollected_Event
 
-// @f4 0x140ed17e0
+// @f4 0x140ed17e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_Bounty_Event_ArrayEqualFunctor {
 struct BSTEventSinkBounty_Event;  // BSTEventSink<Bounty::Event>
 
@@ -12777,7 +12777,7 @@ bool IsInArray(BSTEventSinkBounty_EventPtrArray& arArray, BSTEventSinkBounty_Eve
 }
 }   // namespace ns_IsInArray_Bounty_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1840
+// @f4 0x140ed1840  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_Bounty_Event {
 struct BSTEventSinkBounty_Event;  // BSTEventSink<Bounty::Event>
 
@@ -12799,7 +12799,7 @@ bool IsInArray(BSTEventSinkBounty_EventPtrArray& arArray, BSTEventSinkBounty_Eve
 }
 }   // namespace ns_IsInArray_BSTEventSink_Bounty_Event
 
-// @f4 0x140ed18a0
+// @f4 0x140ed18a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ChestLooted_Event_ArrayEqualFunctor {
 struct BSTEventSinkChestLooted_Event;  // BSTEventSink<ChestLooted::Event>
 
@@ -12826,7 +12826,7 @@ bool IsInArray(BSTEventSinkChestLooted_EventPtrArray& arArray, BSTEventSinkChest
 }
 }   // namespace ns_IsInArray_ChestLooted_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1900
+// @f4 0x140ed1900  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ChestLooted_Event {
 struct BSTEventSinkChestLooted_Event;  // BSTEventSink<ChestLooted::Event>
 
@@ -12848,7 +12848,7 @@ bool IsInArray(BSTEventSinkChestLooted_EventPtrArray& arArray, BSTEventSinkChest
 }
 }   // namespace ns_IsInArray_BSTEventSink_ChestLooted_Event
 
-// @f4 0x140ed1960
+// @f4 0x140ed1960  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CorpseEaten_Event_ArrayEqualFunctor {
 struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
 
@@ -12875,7 +12875,7 @@ bool IsInArray(BSTEventSinkCorpseEaten_EventPtrArray& arArray, BSTEventSinkCorps
 }
 }   // namespace ns_IsInArray_CorpseEaten_Event_ArrayEqualFunctor
 
-// @f4 0x140ed19c0
+// @f4 0x140ed19c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CorpseEaten_Event {
 struct BSTEventSinkCorpseEaten_Event;  // BSTEventSink<CorpseEaten::Event>
 
@@ -12897,7 +12897,7 @@ bool IsInArray(BSTEventSinkCorpseEaten_EventPtrArray& arArray, BSTEventSinkCorps
 }
 }   // namespace ns_IsInArray_BSTEventSink_CorpseEaten_Event
 
-// @f4 0x140ed1a20
+// @f4 0x140ed1a20  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CriticalHitEvent_Event_ArrayEqualFunctor {
 struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
 
@@ -12924,7 +12924,7 @@ bool IsInArray(BSTEventSinkCriticalHitEvent_EventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_CriticalHitEvent_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1a80
+// @f4 0x140ed1a80  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CriticalHitEvent_Event {
 struct BSTEventSinkCriticalHitEvent_Event;  // BSTEventSink<CriticalHitEvent::Event>
 
@@ -12946,7 +12946,7 @@ bool IsInArray(BSTEventSinkCriticalHitEvent_EventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_BSTEventSink_CriticalHitEvent_Event
 
-// @f4 0x140ed1ae0
+// @f4 0x140ed1ae0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CustomMarkerUpdate_Event_ArrayEqualFunctor {
 struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
 
@@ -12973,7 +12973,7 @@ bool IsInArray(BSTEventSinkCustomMarkerUpdate_EventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_CustomMarkerUpdate_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1b40
+// @f4 0x140ed1b40  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CustomMarkerUpdate_Event {
 struct BSTEventSinkCustomMarkerUpdate_Event;  // BSTEventSink<CustomMarkerUpdate::Event>
 
@@ -12995,7 +12995,7 @@ bool IsInArray(BSTEventSinkCustomMarkerUpdate_EventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_BSTEventSink_CustomMarkerUpdate_Event
 
-// @f4 0x140ed1ba0
+// @f4 0x140ed1ba0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DaysJailed_Event_ArrayEqualFunctor {
 struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
 
@@ -13022,7 +13022,7 @@ bool IsInArray(BSTEventSinkDaysJailed_EventPtrArray& arArray, BSTEventSinkDaysJa
 }
 }   // namespace ns_IsInArray_DaysJailed_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1c00
+// @f4 0x140ed1c00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DaysJailed_Event {
 struct BSTEventSinkDaysJailed_Event;  // BSTEventSink<DaysJailed::Event>
 
@@ -13044,7 +13044,7 @@ bool IsInArray(BSTEventSinkDaysJailed_EventPtrArray& arArray, BSTEventSinkDaysJa
 }
 }   // namespace ns_IsInArray_BSTEventSink_DaysJailed_Event
 
-// @f4 0x140ed1c60
+// @f4 0x140ed1c60  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_FatmanDeaths_Event_ArrayEqualFunctor {
 struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
 
@@ -13071,7 +13071,7 @@ bool IsInArray(BSTEventSinkFatmanDeaths_EventPtrArray& arArray, BSTEventSinkFatm
 }
 }   // namespace ns_IsInArray_FatmanDeaths_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1cc0
+// @f4 0x140ed1cc0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FatmanDeaths_Event {
 struct BSTEventSinkFatmanDeaths_Event;  // BSTEventSink<FatmanDeaths::Event>
 
@@ -13093,7 +13093,7 @@ bool IsInArray(BSTEventSinkFatmanDeaths_EventPtrArray& arArray, BSTEventSinkFatm
 }
 }   // namespace ns_IsInArray_BSTEventSink_FatmanDeaths_Event
 
-// @f4 0x140ed1d20
+// @f4 0x140ed1d20  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_FinePaid_Event_ArrayEqualFunctor {
 struct BSTEventSinkFinePaid_Event;  // BSTEventSink<FinePaid::Event>
 
@@ -13120,7 +13120,7 @@ bool IsInArray(BSTEventSinkFinePaid_EventPtrArray& arArray, BSTEventSinkFinePaid
 }
 }   // namespace ns_IsInArray_FinePaid_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1d80
+// @f4 0x140ed1d80  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FinePaid_Event {
 struct BSTEventSinkFinePaid_Event;  // BSTEventSink<FinePaid::Event>
 
@@ -13142,7 +13142,7 @@ bool IsInArray(BSTEventSinkFinePaid_EventPtrArray& arArray, BSTEventSinkFinePaid
 }
 }   // namespace ns_IsInArray_BSTEventSink_FinePaid_Event
 
-// @f4 0x140ed1de0
+// @f4 0x140ed1de0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_FirstThirdPersonSwitch_Event_ArrayEqualFunctor {
 struct BSTEventSinkFirstThirdPersonSwitch_Event;  // BSTEventSink<FirstThirdPersonSwitch::Event>
 
@@ -13169,7 +13169,7 @@ bool IsInArray(BSTEventSinkFirstThirdPersonSwitch_EventPtrArray& arArray, BSTEve
 }
 }   // namespace ns_IsInArray_FirstThirdPersonSwitch_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1e40
+// @f4 0x140ed1e40  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FirstThirdPersonSwitch_Event {
 // Private type for IsInArray_FirstThirdPersonSwitch (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -13197,7 +13197,7 @@ bool IsInArray_FirstThirdPersonSwitch(PointerArray* arArray, void* const* arValu
 }
 }   // namespace ns_IsInArray_BSTEventSink_FirstThirdPersonSwitch_Event
 
-// @f4 0x140ed1ea0
+// @f4 0x140ed1ea0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_FusionCoreConsumed_Event_ArrayEqualFunctor {
 struct BSTEventSinkFusionCoreConsumed_Event;  // BSTEventSink<FusionCoreConsumed::Event>
 
@@ -13224,7 +13224,7 @@ bool IsInArray(BSTEventSinkFusionCoreConsumed_EventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_FusionCoreConsumed_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1f00
+// @f4 0x140ed1f00  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FusionCoreConsumed_Event {
 struct BSTEventSinkFusionCoreConsumed_Event;  // BSTEventSink<FusionCoreConsumed::Event>
 
@@ -13246,7 +13246,7 @@ bool IsInArray(BSTEventSinkFusionCoreConsumed_EventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_IsInArray_BSTEventSink_FusionCoreConsumed_Event
 
-// @f4 0x140ed1f60
+// @f4 0x140ed1f60  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_FusionCoreEjected_Event_ArrayEqualFunctor {
 struct BSTEventSinkFusionCoreEjected_Event;  // BSTEventSink<FusionCoreEjected::Event>
 
@@ -13273,7 +13273,7 @@ bool IsInArray(BSTEventSinkFusionCoreEjected_EventPtrArray& arArray, BSTEventSin
 }
 }   // namespace ns_IsInArray_FusionCoreEjected_Event_ArrayEqualFunctor
 
-// @f4 0x140ed1fc0
+// @f4 0x140ed1fc0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FusionCoreEjected_Event {
 struct BSTEventSinkFusionCoreEjected_Event;  // BSTEventSink<FusionCoreEjected::Event>
 
@@ -13295,7 +13295,7 @@ bool IsInArray(BSTEventSinkFusionCoreEjected_EventPtrArray& arArray, BSTEventSin
 }
 }   // namespace ns_IsInArray_BSTEventSink_FusionCoreEjected_Event
 
-// @f4 0x140ed2020
+// @f4 0x140ed2020  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HolotapeStateChanged_Event_ArrayEqualFunctor {
 struct BSTEventSinkHolotapeStateChanged_Event;  // BSTEventSink<HolotapeStateChanged::Event>
 
@@ -13322,7 +13322,7 @@ bool IsInArray(BSTEventSinkHolotapeStateChanged_EventPtrArray& arArray, BSTEvent
 }
 }   // namespace ns_IsInArray_HolotapeStateChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2080
+// @f4 0x140ed2080  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HolotapeStateChanged_Event {
 struct BSTEventSinkHolotapeStateChanged_Event;  // BSTEventSink<HolotapeStateChanged::Event>
 
@@ -13344,7 +13344,7 @@ bool IsInArray(BSTEventSinkHolotapeStateChanged_EventPtrArray& arArray, BSTEvent
 }
 }   // namespace ns_IsInArray_BSTEventSink_HolotapeStateChanged_Event
 
-// @f4 0x140ed20e0
+// @f4 0x140ed20e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_InvestmentMade_Event_ArrayEqualFunctor {
 struct BSTEventSinkInvestmentMade_Event;  // BSTEventSink<InvestmentMade::Event>
 
@@ -13371,7 +13371,7 @@ bool IsInArray(BSTEventSinkInvestmentMade_EventPtrArray& arArray, BSTEventSinkIn
 }
 }   // namespace ns_IsInArray_InvestmentMade_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2140
+// @f4 0x140ed2140  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_InvestmentMade_Event {
 struct BSTEventSinkInvestmentMade_Event;  // BSTEventSink<InvestmentMade::Event>
 
@@ -13393,7 +13393,7 @@ bool IsInArray(BSTEventSinkInvestmentMade_EventPtrArray& arArray, BSTEventSinkIn
 }
 }   // namespace ns_IsInArray_BSTEventSink_InvestmentMade_Event
 
-// @f4 0x140ed21a0
+// @f4 0x140ed21a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ItemCrafted_Event_ArrayEqualFunctor {
 struct BSTEventSinkItemCrafted_Event;  // BSTEventSink<ItemCrafted::Event>
 
@@ -13420,7 +13420,7 @@ bool IsInArray(BSTEventSinkItemCrafted_EventPtrArray& arArray, BSTEventSinkItemC
 }
 }   // namespace ns_IsInArray_ItemCrafted_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2200
+// @f4 0x140ed2200  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ItemCrafted_Event {
 struct BSTEventSinkItemCrafted_Event;  // BSTEventSink<ItemCrafted::Event>
 
@@ -13442,7 +13442,7 @@ bool IsInArray(BSTEventSinkItemCrafted_EventPtrArray& arArray, BSTEventSinkItemC
 }
 }   // namespace ns_IsInArray_BSTEventSink_ItemCrafted_Event
 
-// @f4 0x140ed2260
+// @f4 0x140ed2260  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ItemPickpocketed_Event_ArrayEqualFunctor {
 struct BSTEventSinkItemPickpocketed_Event;  // BSTEventSink<ItemPickpocketed::Event>
 
@@ -13469,7 +13469,7 @@ bool IsInArray(BSTEventSinkItemPickpocketed_EventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_ItemPickpocketed_Event_ArrayEqualFunctor
 
-// @f4 0x140ed22c0
+// @f4 0x140ed22c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ItemPickpocketed_Event {
 struct BSTEventSinkItemPickpocketed_Event;  // BSTEventSink<ItemPickpocketed::Event>
 
@@ -13491,7 +13491,7 @@ bool IsInArray(BSTEventSinkItemPickpocketed_EventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_BSTEventSink_ItemPickpocketed_Event
 
-// @f4 0x140ed2320
+// @f4 0x140ed2320  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ItemSteal_Event_ArrayEqualFunctor {
 // Returns whether the pointer array holds the given pointer.
 
@@ -13519,7 +13519,7 @@ bool PointerArray::IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& arVa
 }
 }   // namespace ns_IsInArray_ItemSteal_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2380
+// @f4 0x140ed2380  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ItemSteal_Event {
 // Private type for IsInArray_BSTEventSink_ItemSteal_Event (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -13547,7 +13547,7 @@ bool IsInArray_BSTEventSink_ItemSteal_Event(PointerArray* arArray, void* const* 
 }
 }   // namespace ns_IsInArray_BSTEventSink_ItemSteal_Event
 
-// @f4 0x140ed23e0
+// @f4 0x140ed23e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_JailEscape_Event_ArrayEqualFunctor {
 struct BSTEventSinkJailEscape_Event;  // BSTEventSink<JailEscape::Event>
 
@@ -13574,7 +13574,7 @@ bool IsInArray(BSTEventSinkJailEscape_EventPtrArray& arArray, BSTEventSinkJailEs
 }
 }   // namespace ns_IsInArray_JailEscape_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2440
+// @f4 0x140ed2440  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_JailEscape_Event {
 struct BSTEventSinkJailEscape_Event;  // BSTEventSink<JailEscape::Event>
 
@@ -13596,7 +13596,7 @@ bool IsInArray(BSTEventSinkJailEscape_EventPtrArray& arArray, BSTEventSinkJailEs
 }
 }   // namespace ns_IsInArray_BSTEventSink_JailEscape_Event
 
-// @f4 0x140ed24a0
+// @f4 0x140ed24a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_Jailing_Event_ArrayEqualFunctor {
 struct BSTEventSinkJailing_Event;  // BSTEventSink<Jailing::Event>
 
@@ -13623,7 +13623,7 @@ bool IsInArray(BSTEventSinkJailing_EventPtrArray& arArray, BSTEventSinkJailing_E
 }
 }   // namespace ns_IsInArray_Jailing_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2500
+// @f4 0x140ed2500  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_Jailing_Event {
 struct BSTEventSinkJailing_Event;  // BSTEventSink<Jailing::Event>
 
@@ -13645,7 +13645,7 @@ bool IsInArray(BSTEventSinkJailing_EventPtrArray& arArray, BSTEventSinkJailing_E
 }
 }   // namespace ns_IsInArray_BSTEventSink_Jailing_Event
 
-// @f4 0x140ed2560
+// @f4 0x140ed2560  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_JunkItemFound_Event_ArrayEqualFunctor {
 struct BSTEventSinkJunkItemFound_Event;  // BSTEventSink<JunkItemFound::Event>
 
@@ -13672,7 +13672,7 @@ bool IsInArray(BSTEventSinkJunkItemFound_EventPtrArray& arArray, BSTEventSinkJun
 }
 }   // namespace ns_IsInArray_JunkItemFound_Event_ArrayEqualFunctor
 
-// @f4 0x140ed25c0
+// @f4 0x140ed25c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_JunkItemFound_Event {
 struct BSTEventSinkJunkItemFound_Event;  // BSTEventSink<JunkItemFound::Event>
 
@@ -13694,7 +13694,7 @@ bool IsInArray(BSTEventSinkJunkItemFound_EventPtrArray& arArray, BSTEventSinkJun
 }
 }   // namespace ns_IsInArray_BSTEventSink_JunkItemFound_Event
 
-// @f4 0x140ed2620
+// @f4 0x140ed2620  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_LevelIncrease_Event_ArrayEqualFunctor {
 struct BSTEventSinkLevelIncrease_Event;  // BSTEventSink<LevelIncrease::Event>
 
@@ -13721,7 +13721,7 @@ bool IsInArray(BSTEventSinkLevelIncrease_EventPtrArray& arArray, BSTEventSinkLev
 }
 }   // namespace ns_IsInArray_LevelIncrease_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2680
+// @f4 0x140ed2680  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_LevelIncrease_Event {
 struct BSTEventSinkLevelIncrease_Event;  // BSTEventSink<LevelIncrease::Event>
 
@@ -13743,7 +13743,7 @@ bool IsInArray(BSTEventSinkLevelIncrease_EventPtrArray& arArray, BSTEventSinkLev
 }
 }   // namespace ns_IsInArray_BSTEventSink_LevelIncrease_Event
 
-// @f4 0x140ed26e0
+// @f4 0x140ed26e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor {
 struct BSTEventSinkLocationMarkerArrayUpdate_Event;  // BSTEventSink<LocationMarkerArrayUpdate::Event>
 
@@ -13770,7 +13770,7 @@ bool IsInArray(BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray& arArray, BST
 }
 }   // namespace ns_IsInArray_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2740
+// @f4 0x140ed2740  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_LocationMarkerArrayUpdate_Event {
 struct BSTEventSinkLocationMarkerArrayUpdate_Event;  // BSTEventSink<LocationMarkerArrayUpdate::Event>
 
@@ -13792,7 +13792,7 @@ bool IsInArray(BSTEventSinkLocationMarkerArrayUpdate_EventPtrArray& arArray, BST
 }
 }   // namespace ns_IsInArray_BSTEventSink_LocationMarkerArrayUpdate_Event
 
-// @f4 0x140ed27a0
+// @f4 0x140ed27a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_MineDisarmed_Event_ArrayEqualFunctor {
 struct BSTEventSinkMineDisarmed_Event;  // BSTEventSink<MineDisarmed::Event>
 
@@ -13819,7 +13819,7 @@ bool IsInArray(BSTEventSinkMineDisarmed_EventPtrArray& arArray, BSTEventSinkMine
 }
 }   // namespace ns_IsInArray_MineDisarmed_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2800
+// @f4 0x140ed2800  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_MineDisarmed_Event {
 struct BSTEventSinkMineDisarmed_Event;  // BSTEventSink<MineDisarmed::Event>
 
@@ -13841,7 +13841,7 @@ bool IsInArray(BSTEventSinkMineDisarmed_EventPtrArray& arArray, BSTEventSinkMine
 }
 }   // namespace ns_IsInArray_BSTEventSink_MineDisarmed_Event
 
-// @f4 0x140ed2860
+// @f4 0x140ed2860  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_MysteriousStrangerVisits_Event_ArrayEqualFunctor {
 struct BSTEventSinkMysteriousStrangerVisits_Event;  // BSTEventSink<MysteriousStrangerVisits::Event>
 
@@ -13868,7 +13868,7 @@ bool IsInArray(BSTEventSinkMysteriousStrangerVisits_EventPtrArray& arArray, BSTE
 }
 }   // namespace ns_IsInArray_MysteriousStrangerVisits_Event_ArrayEqualFunctor
 
-// @f4 0x140ed28c0
+// @f4 0x140ed28c0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_MysteriousStrangerVisits_Event {
 struct BSTEventSinkMysteriousStrangerVisits_Event;  // BSTEventSink<MysteriousStrangerVisits::Event>
 
@@ -13890,7 +13890,7 @@ bool IsInArray(BSTEventSinkMysteriousStrangerVisits_EventPtrArray& arArray, BSTE
 }
 }   // namespace ns_IsInArray_BSTEventSink_MysteriousStrangerVisits_Event
 
-// @f4 0x140ed2920
+// @f4 0x140ed2920  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerActiveEffectChanged_Event_ArrayEqualFunctor {
 struct BSTEventSinkPlayerActiveEffectChanged_Event;  // BSTEventSink<PlayerActiveEffectChanged::Event>
 
@@ -13917,7 +13917,7 @@ bool IsInArray(BSTEventSinkPlayerActiveEffectChanged_EventPtrArray& arArray, BST
 }
 }   // namespace ns_IsInArray_PlayerActiveEffectChanged_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2980
+// @f4 0x140ed2980  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerActiveEffectChanged_Event {
 struct BSTEventSinkPlayerActiveEffectChanged_Event;  // BSTEventSink<PlayerActiveEffectChanged::Event>
 
@@ -13939,7 +13939,7 @@ bool IsInArray(BSTEventSinkPlayerActiveEffectChanged_EventPtrArray& arArray, BST
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerActiveEffectChanged_Event
 
-// @f4 0x140ed29e0
+// @f4 0x140ed29e0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerAddicted_Event_ArrayEqualFunctor {
 struct BSTEventSinkPlayerAddicted_Event;  // BSTEventSink<PlayerAddicted::Event>
 
@@ -13966,7 +13966,7 @@ bool IsInArray(BSTEventSinkPlayerAddicted_EventPtrArray& arArray, BSTEventSinkPl
 }
 }   // namespace ns_IsInArray_PlayerAddicted_Event_ArrayEqualFunctor
 
-// @f4 0x140ed2a40
+// @f4 0x140ed2a40  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerAddicted_Event {
 struct BSTEventSinkPlayerAddicted_Event;  // BSTEventSink<PlayerAddicted::Event>
 
@@ -13988,7 +13988,7 @@ bool IsInArray(BSTEventSinkPlayerAddicted_EventPtrArray& arArray, BSTEventSinkPl
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerAddicted_Event
 
-// @f4 0x140ed2aa0
+// @f4 0x140ed2aa0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor {
 struct BSTEventSinkPlayerCharacterQuestEvent_Event;  // BSTEventSink<PlayerCharacterQuestEvent::Event>
 

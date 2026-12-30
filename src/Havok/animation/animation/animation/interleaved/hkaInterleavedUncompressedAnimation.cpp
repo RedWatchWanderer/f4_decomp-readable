@@ -7,7 +7,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141fa0f70
+// @f4 0x141fa0f70  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:16
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaInterleavedUncompressedAnimation_ctor_hkaAnimation {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout, virtual names from the PDB type stream; function body rebuilt from the listing and PDB layouts (not ported from SDK source)
@@ -91,7 +91,7 @@ hkaInterleavedUncompressedAnimation::hkaInterleavedUncompressedAnimation(const h
 }   // namespace ns_hkaInterleavedUncompressedAnimation_ctor_hkaAnimation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fa1390
+// @f4 0x141fa1390  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:71
 struct Self {
     virtual void Unused0();
     virtual void Unused1();
@@ -108,7 +108,7 @@ void hkaInterleavedUncompressedAnimation_sampleTracks(Self* object, float time, 
     object->Run(time, values[0], argument, values[1], other);
 }
 
-// @f4 0x141fa13c0
+// @f4 0x141fa13c0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:76
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -229,7 +229,7 @@ void hkaInterleavedUncompressedAnimation::samplePartialTracks(float time, unsign
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa16f0
+// @f4 0x141fa16f0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:120
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -319,7 +319,7 @@ void hkaInterleavedUncompressedAnimation::sampleIndividualTransformTracks(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa1930
+// @f4 0x141fa1930  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:152
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks {
 // src: PC_PDB_2019 0x141fa1930
@@ -429,7 +429,7 @@ void hkaInterleavedUncompressedAnimation::sampleIndividualFloatTracks(float time
 }   // namespace ns_hkaInterleavedUncompressedAnimation_sampleIndividualFloatTracks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fa1ad0
+// @f4 0x141fa1ad0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:285
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -458,14 +458,14 @@ void hkaInterleavedUncompressedAnimation::transformTrack(int track, const hkQsTr
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141fa1c70
+// @f4 0x141fa1c70  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:51
 int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t self)
 {
   return ((uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size + (uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_transforms_m_size * 0xc) * 4 +
          0x58;
 }
 
-// @f4 0x141fa1c90
+// @f4 0x141fa1c90  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:56
 // src: PC_PDB_2019 0x141fa1c90
 int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
     int divisor = ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks;
@@ -473,7 +473,7 @@ int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
     return ((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size / ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks;
 }
 
-// @f4 0x141fa1cb0
+// @f4 0x141fa1cb0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:184
 int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
 {
   int index;
@@ -488,7 +488,7 @@ int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
   return index;
 }
 
-// @f4 0x141fa1ce0
+// @f4 0x141fa1ce0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:201
 namespace ns_hkaInterleavedUncompressedAnimation_getDataChunks {
 // src: PC_PDB_2019 0x141fa1ce0
 // src: Havok Content Tools 2012.1.0 (type and field names)
@@ -551,7 +551,7 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getDataChunks
 
-// @f4 0x141fa1d60
+// @f4 0x141fa1d60  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.cpp:225
 int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks(int64_t self)
 {
   return (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks * 8 + 0x1fU & 0xfffffff0) + (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks + 1) * 0x60

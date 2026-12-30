@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14082ca70
+// @f4 0x14082ca70  bsmain/bsspring.h:30
 extern "C" float expf(float);
 
 struct NiPoint2 {

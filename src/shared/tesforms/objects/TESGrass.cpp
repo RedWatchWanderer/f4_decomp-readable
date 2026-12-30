@@ -8,7 +8,7 @@
 #include "Setting.h"
 #include "fields/TESGrass.h"
 
-// @f4 0x14031a7b0
+// @f4 0x14031a7b0  shared/tesforms/objects/TESGrass.cpp:37
 namespace ns_TESGrass_ctor {
 // addr: 0x14031a7b0
 // src: RTTI (TESGrass constructor)
@@ -61,7 +61,7 @@ TESGrass* TESGrass_ctor(TESGrass* self)
 }
 }   // namespace ns_TESGrass_ctor
 
-// @f4 0x14031a850
+// @f4 0x14031a850  shared/tesforms/objects/TESGrass.cpp:46
 extern "C" void* TESGrass_vftable_TESBoundObject;
 extern "C" void* TESGrass_vftable_TESModel;
 extern "C" void TESModel_dtor(void* self);
@@ -76,7 +76,7 @@ extern "C" void TESGrass_dtor(void* self)
     TESBoundObject_dtor(p);
 }
 
-// @f4 0x14031a890
+// @f4 0x14031a890  shared/tesforms/objects/TESGrass.cpp:55
 namespace ns_TESGrass_SetDensity {
 // Sets the density when it is at most 100; tells whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -121,7 +121,7 @@ bool TESGrass::SetDensity(uint8_t acDensity)
 }
 }   // namespace ns_TESGrass_SetDensity
 
-// @f4 0x14031a8b0
+// @f4 0x14031a8b0  shared/tesforms/objects/TESGrass.cpp:69
 namespace ns_TESGrass_SetMinSlopeDegrees {
 // Sets the minimum slope when it is at most 90 degrees and not above the maximum; tells whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -164,7 +164,7 @@ bool TESGrass::SetMinSlopeDegrees(uint8_t acMinSlopeDegrees)
 }
 }   // namespace ns_TESGrass_SetMinSlopeDegrees
 
-// @f4 0x14031a8d0
+// @f4 0x14031a8d0  shared/tesforms/objects/TESGrass.cpp:83
 namespace ns_TESGrass_SetMaxSlopeDegrees {
 // Sets the maximum slope when it is at most 90 degrees and not below the minimum; tells whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -207,7 +207,7 @@ bool TESGrass::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 }
 }   // namespace ns_TESGrass_SetMaxSlopeDegrees
 
-// @f4 0x14031a8f0
+// @f4 0x14031a8f0  shared/tesforms/objects/TESGrass.cpp:98
 namespace ns_TESGrass_SetPositionRange {
 // Sets the grass's position range when it lies in 0..512 (a NaN fails the test); returns whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -236,7 +236,7 @@ bool TESGrass::SetPositionRange(float afRange)
 }
 }   // namespace ns_TESGrass_SetPositionRange
 
-// @f4 0x14031a920
+// @f4 0x14031a920  shared/tesforms/objects/TESGrass.cpp:113
 namespace ns_TESGrass_SetHeightRange {
 // Sets the grass's height range when it lies in 0..1 (a NaN fails the test); returns whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -265,7 +265,7 @@ bool TESGrass::SetHeightRange(float afRange)
 }
 }   // namespace ns_TESGrass_SetHeightRange
 
-// @f4 0x14031a950
+// @f4 0x14031a950  shared/tesforms/objects/TESGrass.cpp:128
 namespace ns_TESGrass_SetColorRange {
 // Sets the grass's color range when it lies in 0..1 (a NaN fails the test); returns whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -294,7 +294,7 @@ bool TESGrass::SetColorRange(float afRange)
 }
 }   // namespace ns_TESGrass_SetColorRange
 
-// @f4 0x14031a980
+// @f4 0x14031a980  shared/tesforms/objects/TESGrass.cpp:143
 namespace ns_TESGrass_SetWavePeriod {
 // Sets the wave period when it is positive; tells whether it was set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -339,7 +339,7 @@ bool TESGrass::SetWavePeriod(float afPeriod)
 }
 }   // namespace ns_TESGrass_SetWavePeriod
 
-// @f4 0x14031a9a0
+// @f4 0x14031a9a0  shared/tesforms/objects/TESGrass.cpp:156
 namespace ns_TESGrass_InitializeData {
 // Sets a grass form's data to its defaults.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -387,7 +387,7 @@ void TESGrass::InitializeData()
 }
 }   // namespace ns_TESGrass_InitializeData
 
-// @f4 0x14031aa00
+// @f4 0x14031aa00  shared/tesforms/objects/TESGrass.cpp:174
 namespace ns_TESGrass_Load {
 enum ChunkID
 {
@@ -600,7 +600,7 @@ bool TESGrass::Load(TESFile* apFile)
 }
 }   // namespace ns_TESGrass_Load
 
-// @f4 0x14031ad40
+// @f4 0x14031ad40  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESGrass_39_ctor {
 class TESGrass;
 
@@ -625,7 +625,7 @@ ConcreteFormFactory<TESGrass, 39>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESGrass_39_ctor
 
-// @f4 0x14031adb0
+// @f4 0x14031adb0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESGrass_39_dtor {
 class TESGrass;
 
@@ -790,7 +790,7 @@ TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
 }
 }   // namespace ns_TESGrass_scalar_deleting_dtor
 
-// @f4 0x14031af80
+// @f4 0x14031af80  shared/formcomponents/TESForm.h:210
 class MemoryManager;
 class TESGrass;
 enum class ENUM_FORM_ID : int;
@@ -827,7 +827,7 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
     return nullptr;
 }
 
-// @f4 0x14031afd0
+// @f4 0x14031afd0  shared/tesforms/objects/TESGrass.h:152
 namespace ns_TESGrass_GetColorRange {
 struct TESGrass {
     char m_pad_0x0[0xac];
@@ -837,7 +837,7 @@ struct TESGrass {
 float TESGrass_GetColorRange(const TESGrass* self) { return self->Data_fColorRange; }
 }   // namespace ns_TESGrass_GetColorRange
 
-// @f4 0x14031afe0
+// @f4 0x14031afe0  shared/tesforms/objects/TESGrass.h:100
 // movzx eax, byte ptr [rcx + 0x98]. // src: reasoned name
 
 unsigned char TESGrass_GetDensity(void* self, void* a2)
@@ -845,13 +845,13 @@ unsigned char TESGrass_GetDensity(void* self, void* a2)
     return ((fields::TESGrass *)self)->Data_cDensity;
 }
 
-// @f4 0x14031aff0
+// @f4 0x14031aff0  shared/tesforms/objects/TESGrass.h:123
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAt9C(const uint16_t* fields) {
     return fields[78];
 }
 
-// @f4 0x14031b000
+// @f4 0x14031b000  shared/tesforms/objects/TESGrass.h:167
 // Reasoned: bit 2 of the signed flag byte at 0xb4.
 struct TESGrass_GetFitToSlope_Object
 {
@@ -866,7 +866,7 @@ bool TESGrass_GetFitToSlope_Object::TESGrass_GetFitToSlope() const
     return (((uint32_t)flags >> 2) & 1) ? true : false;
 }
 
-// @f4 0x14031b010
+// @f4 0x14031b010  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -876,7 +876,7 @@ ENUM_FORM_ID GetTESGrassFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x27);
 }
 
-// @f4 0x14031b020
+// @f4 0x14031b020  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESGrass_39_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -888,7 +888,7 @@ void* ConcreteFormFactory_TESGrass_39_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESGrass_39_GetFormName
 
-// @f4 0x14031b030
+// @f4 0x14031b030  shared/tesforms/objects/TESGrass.h:146
 namespace ns_TESGrass_GetHeightRange {
 struct TESGrass {
     char m_pad_0x0[0xa8];
@@ -898,7 +898,7 @@ struct TESGrass {
 float TESGrass_GetHeightRange(const TESGrass* self) { return self->Data_fHeightRange; }
 }   // namespace ns_TESGrass_GetHeightRange
 
-// @f4 0x14031b040
+// @f4 0x14031b040  shared/tesforms/objects/TESGrass.h:119
 namespace ns_TESGrass_GetMaxSlope {
 // The maximum slope in radians.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -938,7 +938,7 @@ float TESGrass::GetMaxSlope() const
 }
 }   // namespace ns_TESGrass_GetMaxSlope
 
-// @f4 0x14031b060
+// @f4 0x14031b060  shared/tesforms/objects/TESGrass.h:110
 // movzx eax, byte ptr [rcx + 0x9a]. // src: reasoned name
 
 unsigned char TESGrass_GetMaxSlopeDegrees(void* self, void* a2)
@@ -946,7 +946,7 @@ unsigned char TESGrass_GetMaxSlopeDegrees(void* self, void* a2)
     return ((fields::TESGrass *)self)->Data_cMaxSlopeDegrees;
 }
 
-// @f4 0x14031b070
+// @f4 0x14031b070  shared/tesforms/objects/TESGrass.h:115
 namespace ns_TESGrass_GetMinSlope {
 // The minimum slope in radians.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -986,7 +986,7 @@ float TESGrass::GetMinSlope() const
 }
 }   // namespace ns_TESGrass_GetMinSlope
 
-// @f4 0x14031b090
+// @f4 0x14031b090  shared/tesforms/objects/TESGrass.h:105
 // movzx eax, byte ptr [rcx + 0x99]. // src: reasoned name
 
 unsigned char TESGrass_GetMinSlopeDegrees(void* self, void* a2)
@@ -994,7 +994,7 @@ unsigned char TESGrass_GetMinSlopeDegrees(void* self, void* a2)
     return ((fields::TESGrass *)self)->Data_cMinSlopeDegrees;
 }
 
-// @f4 0x14031b0a0
+// @f4 0x14031b0a0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1004,7 +1004,7 @@ OBJECT_CATEGORY_TYPE GetTESGrassFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }
 
-// @f4 0x14031b0b0
+// @f4 0x14031b0b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1016,7 +1016,7 @@ void* ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName
 
-// @f4 0x14031b0c0
+// @f4 0x14031b0c0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1026,7 +1026,7 @@ OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x9);
 }
 
-// @f4 0x14031b0d0
+// @f4 0x14031b0d0  shared/tesforms/objects/TESGrass.h:140
 namespace ns_TESGrass_GetPositionRange {
 struct TESGrass {
     char m_pad_0x0[0xa4];
@@ -1036,7 +1036,7 @@ struct TESGrass {
 float TESGrass_GetPositionRange(const TESGrass* self) { return self->Data_fPositionRange; }
 }   // namespace ns_TESGrass_GetPositionRange
 
-// @f4 0x14031b0e0
+// @f4 0x14031b0e0  shared/tesforms/objects/TESGrass.h:131
 struct ObjectWithValueA0 {
   void *unk00;
   void *unk08;
@@ -1065,7 +1065,7 @@ uint32_t TESGrass_GetUnderwaterState(const ObjectWithValueA0 *object) {
   return object->valueA0;
 }
 
-// @f4 0x14031b0f0
+// @f4 0x14031b0f0  shared/tesforms/objects/TESGrass.h:164
 // Reasoned: bit 1 of the signed flag byte at 0xb4.
 struct TESGrass_GetUniformScaling_Object
 {
@@ -1080,7 +1080,7 @@ bool TESGrass_GetUniformScaling_Object::TESGrass_GetUniformScaling() const
     return (((uint32_t)flags >> 1) & 1) ? true : false;
 }
 
-// @f4 0x14031b100
+// @f4 0x14031b100  shared/tesforms/objects/TESGrass.h:161
 struct Object
 {
     bool TESGrass_GetVertexLighting() const;
@@ -1095,7 +1095,7 @@ bool Object::TESGrass_GetVertexLighting() const
     return flag;
 }
 
-// @f4 0x14031b110
+// @f4 0x14031b110  shared/tesforms/objects/TESGrass.h:158
 namespace ns_TESGrass_GetWavePeriod {
 struct TESGrass {
     char m_pad_0x0[0xb0];
@@ -1105,13 +1105,13 @@ struct TESGrass {
 float TESGrass_GetWavePeriod(const TESGrass* self) { return self->Data_fWavePeriod; }
 }   // namespace ns_TESGrass_GetWavePeriod
 
-// @f4 0x14031b120
+// @f4 0x14031b120  shared/tesforms/objects/TESGrass.h:127
 void TESGrass_SetDistanceFromWaterLevel(void* self, uint16_t value)
 {
     *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0x9c) = value;
 }
 
-// @f4 0x14031b130
+// @f4 0x14031b130  shared/tesforms/objects/TESGrass.h:168
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1121,7 +1121,7 @@ void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14031b150
+// @f4 0x14031b150  shared/tesforms/objects/TESGrass.h:135
 namespace ns_TESGrass_SetUnderwaterState {
 struct TESGrass {
     char m_pad[0xa0];
@@ -1131,7 +1131,7 @@ struct TESGrass {
 void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_eUnderwater = aeUnderwater; }
 }   // namespace ns_TESGrass_SetUnderwaterState
 
-// @f4 0x14031b160
+// @f4 0x14031b160  shared/tesforms/objects/TESGrass.h:165
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1141,7 +1141,7 @@ void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14031b180
+// @f4 0x14031b180  shared/tesforms/objects/TESGrass.h:162
 void TESGrass_SetVertexLighting(void *object, bool value) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xb4);
@@ -1152,7 +1152,7 @@ void TESGrass_SetVertexLighting(void *object, bool value) {
   }
 }
 
-// @f4 0x1429c3d60
+// @f4 0x1429c3d60  shared/tesforms/objects/TESGrass.cpp:28
 namespace ns_init_TESGrass_fWaveOffsetRange {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1189,7 +1189,7 @@ void InitINISetting_fWaveOffsetRange_Grass()
 }
 }   // namespace ns_init_TESGrass_fWaveOffsetRange
 
-// @f4 0x1429c3dd0
+// @f4 0x1429c3dd0  shared/tesforms/objects/TESGrass.cpp:32
 extern void* sGrassFactory;
 extern void* ConcreteObjectFormFactory_TESGrass_39_9_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

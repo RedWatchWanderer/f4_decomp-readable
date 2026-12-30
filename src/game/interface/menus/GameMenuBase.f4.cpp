@@ -13,7 +13,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140b324e0
+// @f4 0x140b324e0  game/interface/menus/GameMenuBase.cpp:23
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameMenuBase_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -115,7 +115,7 @@ GameMenuBase::GameMenuBase() : pFilterHolder(0), pButtonHintBar_mc(0)
 }   // namespace ns_GameMenuBase_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b32870
+// @f4 0x140b32870  game/interface/menus/GameMenuBase.cpp:43
 namespace ns_GameMenuBase_CacheShaderFXQuadsForRenderer_Impl {
 
 // Holds a write lock for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
@@ -198,7 +198,7 @@ bool GameMenuBase::CacheShaderFXQuadsForRenderer_Impl()
 }
 }   // namespace ns_GameMenuBase_CacheShaderFXQuadsForRenderer_Impl
 
-// @f4 0x140b32c00
+// @f4 0x140b32c00  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -446,7 +446,7 @@ void BSGFxObject::make_unique_ptr<ButtonHintBar, BSGFxShaderFXTarget, char*>(std
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char
 
-// @f4 0x142a83e40
+// @f4 0x142a83e40  game/interface/menus/GameMenuBase.cpp:14
 namespace ns_init_bShowShaderQuads {
 // src: PC_PDB_2019 0x142a83e40: bShowShaderQuads. One definition, two functions: its dynamic initializer 0x142a83e40 and its atexit
 // destructor 0x142bcc340.

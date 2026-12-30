@@ -41,7 +41,7 @@
 #include "types/NiBackToFrontAccumulator.h"
 #include "types/NiAlphaAccumulator.h"
 
-// @f4 0x14284df50
+// @f4 0x14284df50  bsshader/DrawWorld.cpp:621
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DrawWorld_BuildSceneLists {
@@ -545,7 +545,7 @@ void DrawWorld::BuildSceneLists(BSCullingProcess* apCullingProcess, BSCullingGro
 #pragma pop_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14284f350
+// @f4 0x14284f350  bsshader/DrawWorld.cpp:1194
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DrawWorld_MainAccum {
@@ -940,7 +940,7 @@ void MainAccum() {
 #pragma pop_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142850100
+// @f4 0x142850100  bsshader/DrawWorld.cpp:1463
 namespace ns_DrawWorld_Restore1stPersonToWorld {
 
 
@@ -1061,7 +1061,7 @@ void DrawWorld::Restore1stPersonToWorld()
 }
 }   // namespace ns_DrawWorld_Restore1stPersonToWorld
 
-// @f4 0x142851bd0
+// @f4 0x142851bd0  bsshader/DrawWorld.cpp:2230
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DrawWorld_RenderDeferredDecals {
@@ -1537,7 +1537,7 @@ void DrawWorld::RenderDeferredDecals(BSScrapArray<BSDeferredDecal::BSDFDecal*>& 
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142852590
+// @f4 0x142852590  bsshader/DrawWorld.cpp:2425
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1698,7 +1698,7 @@ void DrawWorld::DeferredDecals()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x142857110
+// @f4 0x142857110  bsshader/DrawWorld.cpp:4359
 namespace ns_DrawWorld_Imagespace {
 enum MEM_CONTEXT { kImageSpaceMemoryContext = 0x1f };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -1923,59 +1923,59 @@ void* BSCullingGroup_scalar_deleting_dtor(BSCullingGroup* pGroup, unsigned int u
 }
 }   // namespace ns_BSCullingGroup_scalar_deleting_dtor
 
-// @f4 0x142b4c020
+// @f4 0x142b4c020  bsshader/DrawWorld.cpp:179
 namespace ns_init_bComputeShaderDeferredTiledLighting {
 // src: PC_PDB_2019 0x142b4c020: bComputeShaderDeferredTiledLighting. One definition, two functions: its dynamic initializer 0x142b4c020 and its atexit
 // destructor 0x142c09640.
 SettingT<INIPrefSettingCollection> bComputeShaderDeferredTiledLighting("bComputeShaderDeferredTiledLighting:Display", true);
 }   // namespace ns_init_bComputeShaderDeferredTiledLighting
 
-// @f4 0x142b4c080
+// @f4 0x142b4c080  bsshader/DrawWorld.cpp:171
 namespace ns_init_bForceIgnoreSmoothness {
 // src: PC_PDB_2019 0x142b4c080: bForceIgnoreSmoothness. One definition, two functions: its dynamic initializer 0x142b4c080 and its atexit
 // destructor 0x142c09680.
 SettingT<INIPrefSettingCollection> bForceIgnoreSmoothness("bForceIgnoreSmoothness:Display", false);
 }   // namespace ns_init_bForceIgnoreSmoothness
 
-// @f4 0x142b4c0e0
+// @f4 0x142b4c0e0  bsshader/DrawWorld.cpp:185
 namespace ns_init_bNVGodrays_ForceCasters {
 // src: PC_PDB_2019 0x142b4c0e0: bNVGodrays_ForceCasters. One definition, two functions: its dynamic initializer 0x142b4c0e0 and its atexit
 // destructor 0x142c096c0.
 SettingT<INIPrefSettingCollection> bNVGodrays_ForceCasters("bVolumetricLightingForceCasters:Display", false);
 }   // namespace ns_init_bNVGodrays_ForceCasters
 
-// @f4 0x142b4c140
+// @f4 0x142b4c140  bsshader/DrawWorld.cpp:169
 // src: PC_PDB_2019 0x142b4c140: bSinglePassDirShadow. One definition, two functions: its dynamic initializer 0x142b4c140 and its atexit
 // destructor 0x142c09700.
 SettingT<INIPrefSettingCollection> bSinglePassDirShadow("bSinglePassDirShadow:Display", true);
 
-// @f4 0x142b4c1a0
+// @f4 0x142b4c1a0  bsshader/DrawWorld.cpp:205
 namespace ns_init_bUseAutoDynamicResolution {
 // src: PC_PDB_2019 0x142b4c1a0: bUseAutoDynamicResolution. One definition, two functions: its dynamic initializer 0x142b4c1a0 and its atexit
 // destructor 0x142c09740.
 SettingT<INISettingCollection> bUseAutoDynamicResolution("bUseAutoDynamicResolution:Display", false);
 }   // namespace ns_init_bUseAutoDynamicResolution
 
-// @f4 0x142b4c200
+// @f4 0x142b4c200  bsshader/DrawWorld.cpp:181
 namespace ns_init_bZPrePass {
 // src: PC_PDB_2019 0x142b4c200: bZPrePass. One definition, two functions: its dynamic initializer 0x142b4c200 and its atexit
 // destructor 0x142c09780.
 SettingT<INISettingCollection> bZPrePass("bZPrePass:Display", true);
 }   // namespace ns_init_bZPrePass
 
-// @f4 0x142b4c2f0
+// @f4 0x142b4c2f0  bsshader/DrawWorld.cpp:172
 namespace ns_init_iMaxFocusShadows {
 // src: PC_PDB_2019 0x142b4c2f0: iMaxFocusShadows. One definition, two functions: its dynamic initializer 0x142b4c2f0 and its atexit
 // destructor 0x142c09810.
 SettingT<INIPrefSettingCollection> iMaxFocusShadows("iMaxFocusShadows:Display", 1);
 }   // namespace ns_init_iMaxFocusShadows
 
-// @f4 0x142b4c350
+// @f4 0x142b4c350  bsshader/DrawWorld.cpp:173
 // src: PC_PDB_2019 0x142b4c350: iMaxFocusShadowsDialogue. One definition, two functions: its dynamic initializer 0x142b4c350 and its atexit
 // destructor 0x142c09850.
 SettingT<INIPrefSettingCollection> iMaxFocusShadowsDialogue("iMaxFocusShadowsDialogue:Display", 4);
 
-// @f4 0x142b4c3b0
+// @f4 0x142b4c3b0  bsshader/DrawWorld.cpp:180
 namespace ns_init_iTiledLightingMinLights {
 // src: PC_PDB_2019 0x142b4c3b0: iTiledLightingMinLights. One definition, two functions: its dynamic initializer 0x142b4c3b0 and its atexit
 // destructor 0x142c09890.

@@ -8,7 +8,7 @@
 #include "types/hkbVariableValueSet.h"
 #include "types/hkbHandIkDriverInfo.h"
 
-// @f4 0x14198d380
+// @f4 0x14198d380  Havok/behavior/behavior/character/hkbCharacterData.cpp:25
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbCharacterData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -107,7 +107,7 @@ hkbCharacterData::hkbCharacterData() :
 }   // namespace ns_hkbCharacterData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14198d490
+// @f4 0x14198d490  Havok/behavior/behavior/character/hkbCharacterData.cpp:30
 namespace ns_hkbCharacterData_dtor {
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -190,7 +190,7 @@ hkbCharacterData::~hkbCharacterData() {
 }
 }   // namespace ns_hkbCharacterData_dtor
 
-// @f4 0x14198d910
+// @f4 0x14198d910  Havok/behavior/behavior/character/hkbCharacterData.cpp:76
 namespace ns_hkbCharacterData_addCharacterPropertyObject {
 // src: PC_PDB_2019 0x14198d910
 // Havok/Behavior/Behavior/Character/hkbCharacterData.cpp
@@ -309,7 +309,7 @@ int hkbCharacterData::addCharacterPropertyObject(const char* name, hkReferencedO
 }
 }   // namespace ns_hkbCharacterData_addCharacterPropertyObject
 
-// @f4 0x14198dab0
+// @f4 0x14198dab0  Havok/behavior/behavior/character/hkbCharacterData.cpp:49
 struct hkbCharacterStringData {
   struct FileNameMeshNamePair {
     hkStringPtr m_fileName;

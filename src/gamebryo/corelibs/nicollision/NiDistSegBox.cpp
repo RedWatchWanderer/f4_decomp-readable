@@ -7,7 +7,7 @@
 #include "types/NiBox.h"
 #include "types/NiSegment.h"
 
-// @f4 0x141bfcb10
+// @f4 0x141bfcb10  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:407
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -456,7 +456,7 @@ void Case000(const NiBox &kBox, NiPoint3 &kPnt, float &fSqrDistance) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bfd160
+// @f4 0x141bfd160  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:22
 namespace ns_Face {
 static inline float &Coordinate(NiPoint3 &point, int axis) { return reinterpret_cast<float *>(&point)[axis]; }
 
@@ -631,7 +631,7 @@ void Face(const NiBox &kBox, int i0, int i1, int i2, NiPoint3 &rkPnt, const NiPo
 }
 }   // namespace ns_Face
 
-// @f4 0x141bfd9e0
+// @f4 0x141bfd9e0  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:259
 namespace ns_Case0 {
 struct NiBox {
     float center[3];
@@ -691,7 +691,7 @@ void Case0(const NiBox &kBox, int i0, int i1, int i2, float rkPnt[3], const floa
 }
 }   // namespace ns_Case0
 
-// @f4 0x141bfdc60
+// @f4 0x141bfdc60  gamebryo/corelibs/nicollision/NiDistSegBox.cpp:326
 // Case00: projects a point onto face `axis` of an axis-aligned box (half extents at +0x30), returning the ray
 // parameter for that axis, then clamps the two other axes into the box and adds the squared clamp distance.
 

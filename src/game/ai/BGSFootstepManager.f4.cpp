@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 
-// @f4 0x140e8f250
+// @f4 0x140e8f250  game/ai/BGSFootstepManager.cpp:68
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSFootstepManager_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -89,7 +89,7 @@ BGSFootstepManager::BGSFootstepManager()
 }   // namespace ns_BGSFootstepManager_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e8f300
+// @f4 0x140e8f300  game/ai/BGSFootstepManager.cpp:74
 namespace ns_BGSFootstepManager_dtor {
 class BSFixedString
 {
@@ -205,7 +205,7 @@ BGSFootstepManager::~BGSFootstepManager()
 }
 }   // namespace ns_BGSFootstepManager_dtor
 
-// @f4 0x140e8f510
+// @f4 0x140e8f510  game/ai/BGSFootstepManager.cpp:25
 namespace ns_InitCachedFormData {
 // src: PC_PDB_2019 (BSFixedString, the members used here)
 class BSFixedString

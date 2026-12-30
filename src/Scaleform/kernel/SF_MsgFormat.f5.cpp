@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1421b9a30
+// @f4 0x1421b9a30  Scaleform/kernel/SF_MsgFormat.cpp:95
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1421b9a30

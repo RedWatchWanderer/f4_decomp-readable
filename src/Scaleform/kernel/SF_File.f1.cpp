@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/SF_File in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14239db40
+// @f4 0x14239db40  Scaleform/kernel/SF_File.cpp:559
 namespace Scaleform {
 
 class File

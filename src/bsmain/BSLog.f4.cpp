@@ -10,7 +10,7 @@
 #include "types/BSLog.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141cf37f0
+// @f4 0x141cf37f0  bsmain/BSLog.cpp:298
 namespace ns_BSLog_ctor {
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
 // header does not declare yet; this member type does the same.
@@ -108,7 +108,7 @@ BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamp
 }
 }   // namespace ns_BSLog_ctor
 
-// @f4 0x141cf3990
+// @f4 0x141cf3990  bsmain/BSLog.cpp:331
 namespace ns_BSLog_CycleLog {
 class BSFixedString {
 public:
@@ -204,7 +204,7 @@ void BSLog::CycleLog() {
 }
 }   // namespace ns_BSLog_CycleLog
 
-// @f4 0x141cf3d20
+// @f4 0x141cf3d20  bsmain/BSLog.cpp:407
 class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -258,7 +258,7 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
     return false;
 }
 
-// @f4 0x141cf4480
+// @f4 0x141cf4480  bsmain/BSLog.cpp:49
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_LogWriteThread_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -327,7 +327,7 @@ LogWriteThread::LogWriteThread() : hWriteEvent(CreateEventA(0, FALSE, FALSE, 0))
 }   // namespace ns_LogWriteThread_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141cf45e0
+// @f4 0x141cf45e0  bsmain/BSLog.cpp:72
 namespace ns_LogWriteThread_AddLog {
 class BSLog;
 struct LockGuard {

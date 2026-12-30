@@ -6,7 +6,7 @@
 #include "types/ActiveEffect.h"
 #include "types/ActorCause.h"
 
-// @f4 0x140d57b30
+// @f4 0x140d57b30  game/magic/SpawnHazardEffect.cpp:120
 namespace ns_SpawnHazardEffect_Finish {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 

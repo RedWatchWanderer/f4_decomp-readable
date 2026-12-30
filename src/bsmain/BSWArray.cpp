@@ -12,7 +12,7 @@
 #include "BSTArray.h"
 #include "shared/NiIntegersExtraData.h"
 
-// @f4 0x141cfcd00
+// @f4 0x141cfcd00  bsmain/BSWArray.cpp:55
 namespace ns_BSWArray_CreateClone {
 class BSWArray;
 
@@ -22,7 +22,7 @@ BSWArray* BSWArray_CreateClone(BSWArray* self)
 }
 }   // namespace ns_BSWArray_CreateClone
 
-// @f4 0x141cfcd10
+// @f4 0x141cfcd10  bsmain/BSWArray.cpp:62
 void NiIntegersExtraData_CopyMembers();
 
 void BSWArray_CopyMembers(void)
@@ -31,7 +31,7 @@ void BSWArray_CopyMembers(void)
     return;
 }
 
-// @f4 0x141cfcd20
+// @f4 0x141cfcd20  bsmain/BSWArray.cpp:72
 void NiIntegersExtraData_LoadBinary();
 
 void BSWArray_LoadBinary(void)
@@ -40,7 +40,7 @@ void BSWArray_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cfcd30
+// @f4 0x141cfcd30  bsmain/BSWArray.cpp:79
 void NiIntegersExtraData_LinkObject();
 
 void BSWArray_LinkObject(void)
@@ -49,7 +49,7 @@ void BSWArray_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfcd40
+// @f4 0x141cfcd40  bsmain/BSWArray.cpp:89
 unsigned char NiIntegersExtraData_RegisterStreamables();
 
 bool BSWArray_RegisterStreamables()
@@ -58,7 +58,7 @@ bool BSWArray_RegisterStreamables()
     return result == 0;
 }
 
-// @f4 0x141cfcd60
+// @f4 0x141cfcd60  bsmain/BSWArray.cpp:96
 void NiIntegersExtraData_SaveBinary();
 
 void BSWArray_SaveBinary(void)
@@ -67,7 +67,7 @@ void BSWArray_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cfcd70
+// @f4 0x141cfcd70  bsmain/BSWArray.cpp:104
 void NiIntegersExtraData_IsEqual();
 
 void BSWArray_IsEqual(void)
@@ -76,7 +76,7 @@ void BSWArray_IsEqual(void)
     return;
 }
 
-// @f4 0x141cfcd80
+// @f4 0x141cfcd80  bsmain/BSWArray.cpp:113
 namespace ns_BSWArray_CreateObject {
 struct Object;
 
@@ -136,7 +136,7 @@ Object* BSWArray_CreateObject()
 }
 }   // namespace ns_BSWArray_CreateObject
 
-// @f4 0x141cfce50
+// @f4 0x141cfce50  bsmain/BSWArray.cpp:33
 namespace ns_BSWArray_ctor {
 struct BSWArray;
 
@@ -165,7 +165,7 @@ BSWArray* BSWArray_ctor(BSWArray* apThis)
 }
 }   // namespace ns_BSWArray_ctor
 
-// @f4 0x141cfce90
+// @f4 0x141cfce90  bsmain/BSWArray.cpp:40
 namespace ns_BSWArray_ctor_uint {
 struct BSWArray;
 
@@ -188,7 +188,7 @@ BSWArray* BSWArray_ctor_uint(BSWArray* apThis)
 }
 }   // namespace ns_BSWArray_ctor_uint
 
-// @f4 0x141cfced0
+// @f4 0x141cfced0  bsmain/BSWArray.cpp:46
 namespace ns_BSWArray_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -203,7 +203,7 @@ extern "C" void BSWArray_dtor(NiIntegersExtraData* self)
 }
 }   // namespace ns_BSWArray_dtor
 
-// @f4 0x141cfcf10
+// @f4 0x141cfcf10  bsmain/BSWArray.cpp:150
 namespace ns_BSWArray_Find {
 // twin propagate: copied from matched 0x141cc6d00 (byte-identical normalised body), references renamed positionally
 
@@ -262,7 +262,7 @@ BSWArray* BSWArray_Find(NiObjectNET* apObject)
 }
 }   // namespace ns_BSWArray_Find
 
-// @f4 0x141cfcfb0
+// @f4 0x141cfcfb0  bsmain/BSWArray.cpp:120
 namespace ns_CreateNS_BSWArray_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSWArray_CreateObject();
@@ -300,7 +300,7 @@ extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraDat
 }
 }   // namespace ns_BSWArray_scalar_deleting_dtor
 
-// @f4 0x141cfd040
+// @f4 0x141cfd040  bsmain/BSWArray.h:43
 namespace ns_BSWArray_GetRTTI {
 class NiRTTI;
 class BSWArray;
@@ -313,7 +313,7 @@ const NiRTTI* BSWArray_GetRTTI(const BSWArray*)
 }
 }   // namespace ns_BSWArray_GetRTTI
 
-// @f4 0x141cfd050
+// @f4 0x141cfd050  bsmain/BSWArray.h:55
 namespace ns_BSWArray_Tag {
 extern char BSWArray_TagS;
 
@@ -329,7 +329,7 @@ const void* BGSProcedureRangeExecState::BSWArray_Tag() const
 }
 }   // namespace ns_BSWArray_Tag
 
-// @f4 0x142af5910
+// @f4 0x142af5910  bsmain/BSWArray.cpp:29
 namespace ns_init_BSWArray_TagS {
 class BSFixedString;
 
@@ -346,7 +346,7 @@ void InitializeBSWFixedString()
 }
 }   // namespace ns_init_BSWArray_TagS
 
-// @f4 0x142af5940
+// @f4 0x142af5940  bsmain/BSWArray.cpp:24
 namespace ns_init_BSWArray_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

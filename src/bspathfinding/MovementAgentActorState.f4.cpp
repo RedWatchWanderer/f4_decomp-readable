@@ -17,7 +17,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142502960
+// @f4 0x142502960  bspathfinding/MovementAgentActorState.cpp:151
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementAgentActorState_UpdateSmallDelta {
@@ -267,7 +267,7 @@ void MovementAgentActorState::UpdateSmallDelta(const MovementPlannerUpdateDataSm
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142502b90
+// @f4 0x142502b90  bspathfinding/MovementAgentActorState.cpp:204
 namespace ns_MovementAgentActorState_SetFaceTarget_float {
 
 template <class LockType> struct BSAutoLockWritePolicy {
@@ -330,7 +330,7 @@ void MovementAgentActorState::SetFaceTarget(const BSPathingFaceTarget& arNewFace
 }
 }   // namespace ns_MovementAgentActorState_SetFaceTarget_float
 
-// @f4 0x142b3ab10
+// @f4 0x142b3ab10  bspathfinding/MovementAgentActorState.cpp:45
 class BSFixedString {
 public:
     const char* data;

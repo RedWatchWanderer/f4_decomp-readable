@@ -38,7 +38,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x1410e0360
+// @f4 0x1410e0360  game/ai/combat/CombatBehaviorAvoidThreat.cpp:198
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
 // src: PC_PDB_2019 0x1410e0360
 // CombatBehaviorContextAvoidThreat::CheckShouldDodge
@@ -491,7 +491,7 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldDodge() const
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge
 
-// @f4 0x1410e25d0
+// @f4 0x1410e25d0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:640
 namespace ns_CombatBehaviorDodgeThreat_Update {
 // src: PC_PDB_2019 0x1410e25d0
 // CombatBehaviorDodgeThreat::Update
@@ -1053,7 +1053,7 @@ void CombatBehaviorDodgeThreat::Update()
 }
 }   // namespace ns_CombatBehaviorDodgeThreat_Update
 
-// @f4 0x1410eabc0
+// @f4 0x1410eabc0  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
 struct TraversalFlags;
 struct Coverage {
@@ -1216,7 +1216,7 @@ SearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyAvoidThreat_
 }
 }   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410eae40
+// @f4 0x1410eae40  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyAvoidThreat {
 struct TraversalFlags;
 struct Coverage {
@@ -1376,7 +1376,7 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
 }
 }   // namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyAvoidThreat
 
-// @f4 0x1410eb0c0
+// @f4 0x1410eb0c0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
 extern float fCombatPathingAddNodeMaxCost_uValue_str;
 
@@ -1528,7 +1528,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410eb200
+// @f4 0x1410eb200  game/ai/combat/CombatPathBuilder.inl:242
 #pragma push_macro("apParentNode")
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1410eb200
@@ -1635,7 +1635,7 @@ extern "C" Node* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 #pragma pop_macro("apParentNode")
 
-// @f4 0x1410ebe80
+// @f4 0x1410ebe80  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -1815,7 +1815,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_C
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410ec200
+// @f4 0x1410ec200  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -1990,7 +1990,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_C
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410eda50
+// @f4 0x1410eda50  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
 class BSNavmesh;
 class NiPoint3 {
@@ -2325,7 +2325,7 @@ bool CombatNavmeshSearchT<
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410ee040
+// @f4 0x1410ee040  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 class BSNavmesh;
 class NiPoint3 {
@@ -2651,7 +2651,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat,
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410f0d80
+// @f4 0x1410f0d80  game/ai/combat/CombatTunnelPath.inl:103
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyAvoidThreat {
 extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyAvoidThreat(void* self);

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/BSGFxDisplayObject.h"
 
-// @f4 0x140a21260
+// @f4 0x140a21260  game/interface/hud/HUDCompassMarker.cpp:42
 extern "C" float __cdecl fmodf(float, float);
 
 namespace Scaleform {

@@ -12,7 +12,7 @@
 #include <stddef.h>
 #include <cstddef>
 
-// @f4 0x14236eef0
+// @f4 0x14236eef0  Scaleform/render/Render_Tessellator.cpp:1061
 int64_t * Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
 
 {
@@ -53,7 +53,7 @@ int64_t * Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType(int64_t *sel
 
 }
 
-// @f4 0x14236ef60
+// @f4 0x14236ef60  Scaleform/render/Render_Tessellator.cpp:1061
 int64_t * Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
 
 {
@@ -94,7 +94,7 @@ int64_t * Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType(int64_t *self
 
 }
 
-// @f4 0x14236f050
+// @f4 0x14236f050  Scaleform/kernel/sf_alg.h:446
 namespace ns_Scaleform_Alg_InsertionSortSliced {
 // src: PC_PDB_2019 0x14236f050 (function name)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, layouts, template arguments)
@@ -185,7 +185,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Alg_InsertionSortSliced
 
-// @f4 0x14236f1f0
+// @f4 0x14236f1f0  Scaleform/render/render_math2d.h:136
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex {
 uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, float, float, float);
 
@@ -202,7 +202,7 @@ void Scaleform_Render_Math2D_LinePointDistance_TessVertex(uint64_t v1, uint64_t 
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex
 
-// @f4 0x14236f230
+// @f4 0x14236f230  Scaleform/kernel/sf_alg.h:564
 namespace ns_Scaleform_Alg_LowerBound_OuterEdgeType {
 void Scaleform_Alg_LowerBoundSliced_OuterEdgeType(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
@@ -212,7 +212,7 @@ void Scaleform_Alg_LowerBound_OuterEdgeType(void** arr, void* val, void* less)
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_OuterEdgeType
 
-// @f4 0x14236f250
+// @f4 0x14236f250  Scaleform/kernel/sf_alg.h:564
 namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint {
 void Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
@@ -222,7 +222,7 @@ void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint
 
-// @f4 0x14236f270
+// @f4 0x14236f270  Scaleform/kernel/sf_alg.h:564
 namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool {
 void Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
@@ -232,7 +232,7 @@ void Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool
 
-// @f4 0x14236f290
+// @f4 0x14236f290  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_OuterEdgeType {
 struct OuterEdgeType {
     uint64_t a;
@@ -265,7 +265,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_OuterEdgeType(Deque16* arr, int64_t start
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_OuterEdgeType
 
-// @f4 0x14236f340
+// @f4 0x14236f340  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint {
 typedef bool (*CompareFn)(void* item, int key);
 
@@ -306,7 +306,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdge
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_uint
 
-// @f4 0x14236f3f0
+// @f4 0x14236f3f0  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool {
 struct SearchContainer
 {
@@ -342,7 +342,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdge
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Render_ArrayPaged_Tessellator_StrokerEdgeType_4_16_bool
 
-// @f4 0x14236f4a0
+// @f4 0x14236f4a0  Scaleform/render/Render_Tessellator.cpp:1063
 namespace ns_Scaleform_Render_TessBaseLineIterator_Next_PendingEndType {
 namespace Scaleform {
 namespace Render {
@@ -405,7 +405,7 @@ bool Scaleform_Render_TessBaseLineIterator_Next(Scaleform::Render::LineIteratorD
 }
 }   // namespace ns_Scaleform_Render_TessBaseLineIterator_Next_PendingEndType
 
-// @f4 0x14236f550
+// @f4 0x14236f550  Scaleform/render/Render_Tessellator.cpp:1063
 namespace ns_Scaleform_Render_TessBaseLineIterator_Next_ScanChainType {
 namespace Scaleform
 {
@@ -491,7 +491,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TessBaseLineIterator_Next_ScanChainType
 
-// @f4 0x14236f600
+// @f4 0x14236f600  Scaleform/kernel/sf_alg.h:401
 namespace ns_Scaleform_Alg_QuickSort_uint_Tessellator {
 // Sorts a paged array of unsigned indices by handing the full range to the sliced quicksort.
 // Scaleform::Alg::QuickSort<Scaleform::Render::ArrayPaged<unsigned int,4,16>,Scaleform::Render::Tessellator::CmpScanbeams>  // src: PDB 1.10.155
@@ -517,7 +517,7 @@ void Scaleform_Alg_QuickSort_uint_Tessellator(ArrayPaged* arr, CmpScanbeams less
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_uint_Tessellator
 
-// @f4 0x14236f660
+// @f4 0x14236f660  Scaleform/kernel/sf_alg.h:401
 namespace ns_Scaleform_Alg_QuickSort_ArrayJagged {
 // The value forwarded to the callee; passed by value.
 struct CmpVer1
@@ -534,7 +534,7 @@ extern "C" void Scaleform_Alg_QuickSort_ArrayJagged(void* arr, CmpVer1 less)
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_ArrayJagged
 
-// @f4 0x1423714d0
+// @f4 0x1423714d0  Scaleform/render/Render_Tessellator.cpp:3031
 namespace ns_Scaleform_Render_TessIntersection {
 extern "C" double fabs(double);
 
@@ -564,7 +564,7 @@ bool Scaleform_Render_TessIntersection(const TessVertex* v1, const TessVertex* v
 }
 }   // namespace ns_Scaleform_Render_TessIntersection
 
-// @f4 0x1423715c0
+// @f4 0x1423715c0  Scaleform/render/render_math2d.h:219
 namespace ns_Scaleform_Render_Math2D_TurnRatio_TessVertex {
 // Scaleform's tessellator: how sharply a path turns at the middle of three vertices. The cosine of the angle between
 // the two edges (their lengths are given) is mirrored for a turn to the other side, then centred on zero.
@@ -600,7 +600,7 @@ float Scaleform_Render_Math2D_TurnRatio_TessVertex(const Scaleform::Render::Tess
 }
 }   // namespace ns_Scaleform_Render_Math2D_TurnRatio_TessVertex
 
-// @f4 0x142371a20
+// @f4 0x142371a20  Scaleform/render/Render_Tessellator.cpp:86
 namespace ns_Scaleform_Render_Tessellator_ctor {
 struct LinearHeap;
 extern const void* const Scaleform_Render_Tessellator_vftable[];
@@ -739,7 +739,7 @@ Tessellator* Tessellator::Scaleform_Render_Tessellator_ctor(LinearHeap* heap1, L
 }
 }   // namespace ns_Scaleform_Render_Tessellator_ctor
 
-// @f4 0x142371f00
+// @f4 0x142371f00  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_operator_index {
 // Scaleform::Render::ArrayPaged<unsigned int,3,4>::operator[]  // src: PDB 1.10.155
 struct LinearHeap;
@@ -759,7 +759,7 @@ unsigned int* Scaleform_Render_ArrayPaged_unsigned_int_3_4_operator_index(ArrayP
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_operator_index
 
-// @f4 0x142371f20
+// @f4 0x142371f20  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index {
 // One 4-byte entry.  src: reasoned name
 struct Entry {
@@ -781,7 +781,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index(
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_operator_index
 
-// @f4 0x142371f40
+// @f4 0x142371f40  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator {
 struct Object
 {
@@ -795,7 +795,7 @@ uint64_t* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator
 
-// @f4 0x142371f60
+// @f4 0x142371f60  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator_2 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -817,7 +817,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoCh
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType_8_Render_Tessellator_2
 
-// @f4 0x142371f80
+// @f4 0x142371f80  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -839,7 +839,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2(u
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_2
 
-// @f4 0x142371fa0
+// @f4 0x142371fa0  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -861,7 +861,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8(u
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_MonoVertexType_8
 
-// @f4 0x142371fc0
+// @f4 0x142371fc0  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_BaseLineType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -874,7 +874,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_BaseLineType(void
     return base_val + (static_cast<uint64_t>(element_offset) * 0x1C);
 }
 
-// @f4 0x142371fe0
+// @f4 0x142371fe0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_EdgeType {
 struct PagedArray
 {
@@ -889,7 +889,7 @@ void** Scaleform_Render_ArrayPaged_operator_index_EdgeType(PagedArray* array, ui
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_EdgeType
 
-// @f4 0x142372000
+// @f4 0x142372000  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_InnerQuadType {
 struct Entry
 {
@@ -909,7 +909,7 @@ Entry* Scaleform_Render_ArrayPaged_operator_index_InnerQuadType(Object* object, 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_InnerQuadType
 
-// @f4 0x142372020
+// @f4 0x142372020  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -931,7 +931,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_Inters
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_IntersectionType
 
-// @f4 0x142372040
+// @f4 0x142372040  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoChainType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -943,7 +943,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoC
     return base_val + (static_cast<uint64_t>(offset_bits) * 0x2C);
 }
 
-// @f4 0x142372060
+// @f4 0x142372060  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator {
 // src: PDB 1.10.155
 struct MonoVertexType {};
@@ -966,7 +966,7 @@ MonoVertexType* Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVerte
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator
 
-// @f4 0x142372080
+// @f4 0x142372080  Scaleform/render/render_containers.h:225
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -978,7 +978,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoV
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
 
-// @f4 0x1423720a0
+// @f4 0x1423720a0  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_MonotoneType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -991,7 +991,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_MonotoneType(void
     return base_val + (static_cast<uint64_t>(offset_bits) << 5);
 }
 
-// @f4 0x1423720c0
+// @f4 0x1423720c0  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_OuterEdgeType_16_Render_Tessellator(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1003,7 +1003,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_Outer
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
 
-// @f4 0x1423720e0
+// @f4 0x1423720e0  Scaleform/render/render_containers.h:225
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_OuterEdgeType_16_Render_Tessellator_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1015,7 +1015,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_Outer
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
 
-// @f4 0x142372100
+// @f4 0x142372100  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_PathType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1027,7 +1027,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_PathT
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
 
-// @f4 0x142372120
+// @f4 0x142372120  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_PendingEndType(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1039,7 +1039,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_PendingEndType(vo
     return base_val + (static_cast<uint64_t>(offset_bits) << 4);
 }
 
-// @f4 0x142372140
+// @f4 0x142372140  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator {
 // One 24-byte entry.  src: reasoned name
 struct Entry {
@@ -1061,7 +1061,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanCh
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator
 
-// @f4 0x142372160
+// @f4 0x142372160  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator_2 {
 // One 24-byte entry.  src: reasoned name
 struct Entry {
@@ -1083,7 +1083,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanCh
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_ScanChainType_8_Render_Tessellator_2
 
-// @f4 0x142372180
+// @f4 0x142372180  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -1105,7 +1105,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVer
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator
 
-// @f4 0x1423721a0
+// @f4 0x1423721a0  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator_2 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -1127,7 +1127,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVer
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_SrcVertexType_16_Render_Tessellator_2
 
-// @f4 0x1423721c0
+// @f4 0x1423721c0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StarVertexType {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -1149,7 +1149,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StarVertexType(uin
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StarVertexType
 
-// @f4 0x1423721e0
+// @f4 0x1423721e0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -1171,7 +1171,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_Stroke
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator
 
-// @f4 0x142372200
+// @f4 0x142372200  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator_2 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -1193,7 +1193,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Tessellator_Stroke
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_StrokerEdgeType_16_Render_Tessellator_2
 
-// @f4 0x142372220
+// @f4 0x142372220  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1206,7 +1206,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_op
     return base_val + (static_cast<uint64_t>(element_offset) * 0x1C);
 }
 
-// @f4 0x142372240
+// @f4 0x142372240  Scaleform/render/render_containers.h:225
 extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_operator_index_Render_Tessellator_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -1219,7 +1219,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_op
     return base_val + (static_cast<uint64_t>(element_offset) * 0x1C);
 }
 
-// @f4 0x142372260
+// @f4 0x142372260  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator {
 // src: REASONED splits the index into a block number and the entry within that block.
 const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t i) {
@@ -1227,7 +1227,7 @@ const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* cons
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator
 
-// @f4 0x142372280
+// @f4 0x142372280  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator_2 {
 // src: REASONED splits the index into a block number and the entry within that block.
 const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* const* fields, size_t i) {
@@ -1235,7 +1235,7 @@ const uint32_t* GetPagedDwordEntryAt20Shift4Stride14(const uint32_t* const* cons
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TessVertex_16_Render_Tessellator_2
 
-// @f4 0x1423722a0
+// @f4 0x1423722a0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType {
 // One 24-byte entry.  src: reasoned name
 struct Entry {
@@ -1257,7 +1257,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType(uint
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_TmpEdgeAAType
 
-// @f4 0x1423722c0
+// @f4 0x1423722c0  Scaleform/render/render_containers.h:536
 namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator {
 // Four runs in this unit, each with its data pointer at +0x10, indexed by a pointer-sized element number.
 struct IntRun
@@ -1303,7 +1303,7 @@ int* IntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator(
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator
 
-// @f4 0x1423722d0
+// @f4 0x1423722d0  Scaleform/render/render_containers.h:535
 namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator_2 {
 // Four runs in this unit, each with its data pointer at +0x10, indexed by a pointer-sized element number.
 struct IntRun
@@ -1349,7 +1349,7 @@ unsigned int* UIntRun::Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Te
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_operator_index_Render_Tessellator_2
 
-// @f4 0x1423722e0
+// @f4 0x1423722e0  Scaleform/render/render_containers.h:536
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index {
 // Four runs in this unit, each with its data pointer at +0x10, indexed by a pointer-sized element number.
 struct IntRun
@@ -1395,7 +1395,7 @@ float* FloatRun::Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index(unsig
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_operator_index
 
-// @f4 0x1423722f0
+// @f4 0x1423722f0  Scaleform/render/render_containers.h:536
 namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType {
 // Four runs in this unit, each with its data pointer at +0x10, indexed by a pointer-sized element number.
 struct IntRun
@@ -1441,7 +1441,7 @@ void** PointerRun::Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType(uns
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_operator_index_MonoChainType
 
-// @f4 0x142372300
+// @f4 0x142372300  Scaleform/render/render_containers.h:536
 // A 24-byte element.
 struct Element24
 {
@@ -1466,7 +1466,7 @@ Element24* ElementArrayOwner::Scaleform_Render_ArrayUnsafe_operator_index_EdgeAA
 	return &m_elements[a_index];
 }
 
-// @f4 0x142372310
+// @f4 0x142372310  Scaleform/render/render_containers.h:325
 namespace ns_Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index {
 // One 24-byte entry.  src: reasoned name
 struct Entry {
@@ -1488,7 +1488,7 @@ Entry* PagedArray::Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index(uint
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_ArrayAdaptor_operator_index
 
-// @f4 0x142372330
+// @f4 0x142372330  Scaleform/render/Render_Tessellator.h:321
 namespace ns_Scaleform_Render_Tessellator_CmpScanbeams_operator_call {
 namespace Scaleform {
 namespace Render {
@@ -1526,7 +1526,7 @@ bool CmpScanbeams::Scaleform_Render_Tessellator_CmpScanbeams_operator_call(unsig
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_CmpScanbeams_operator_call
 
-// @f4 0x142372370
+// @f4 0x142372370  Scaleform/render/Render_Tessellator.h:335
 namespace ns_Scaleform_Render_Tessellator_CmpVer1_operator_call {
 struct Entry
 {
@@ -1584,7 +1584,7 @@ Tessellator *Scaleform_Render_Tessellator_scalar_deleting_dtor(Tessellator *obje
 }
 }   // namespace ns_Scaleform_Render_Tessellator_scalar_deleting_dtor
 
-// @f4 0x142372400
+// @f4 0x142372400  Scaleform/render/render_containers.h:346
 namespace ns_Scaleform_Render_ArrayJagged_AddArray {
 // Scaleform_Render_ArrayJagged_AddArray: appends a zeroed 32-byte element to an arena-backed vector, doubling its
 // capacity (starting at 16) when full, and returns the new element.
@@ -1634,7 +1634,7 @@ ArenaElement* ArenaVector::Scaleform_Render_ArrayJagged_AddArray()
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_AddArray
 
-// @f4 0x1423724a0
+// @f4 0x1423724a0  Scaleform/render/Render_Tessellator.h:542
 namespace ns_Scaleform_Render_Tessellator_AddVertex {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType(void* self, uint64_t index);
 
@@ -1666,7 +1666,7 @@ extern "C" void Scaleform_Render_Tessellator_AddVertex(Tessellator* self, float 
 }
 }   // namespace ns_Scaleform_Render_Tessellator_AddVertex
 
-// @f4 0x142372770
+// @f4 0x142372770  Scaleform/render/Render_Tessellator.cpp:90
 namespace ns_Scaleform_Render_Tessellator_Clear {
 extern "C" void Scaleform_Render_LinearHeap_ClearAndRelease(void* buffer);
 
@@ -1792,7 +1792,7 @@ void RenderContext::Reset() {
 }
 }   // namespace ns_Scaleform_Render_Tessellator_Clear
 
-// @f4 0x142372e50
+// @f4 0x142372e50  Scaleform/render/Render_Tessellator.cpp:367
 namespace ns_Scaleform_Render_Tessellator_ClosePath {
 namespace Scaleform {
 namespace Render {
@@ -1855,7 +1855,7 @@ void Tessellator::ClosePath() {
 }
 }   // namespace ns_Scaleform_Render_Tessellator_ClosePath
 
-// @f4 0x142372fa0
+// @f4 0x142372fa0  Scaleform/render/Render_Tessellator.cpp:381
 namespace ns_Scaleform_Render_Tessellator_FinalizePath {
 // src: PC_PDB_2019 0x142372fa0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots, template arguments)
@@ -1985,7 +1985,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_FinalizePath
 
-// @f4 0x142373100
+// @f4 0x142373100  Scaleform/render/Render_Tessellator.h:268
 struct Scaleform_Render_Tessellator_GetLastX_Entry
 {
     float    value;
@@ -2009,7 +2009,7 @@ float Scaleform_Render_Tessellator_GetLastX_Deque::Scaleform_Render_Tessellator_
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x142373130
+// @f4 0x142373130  Scaleform/render/Render_Tessellator.h:269
 struct Scaleform_Render_Tessellator_GetLastY_Entry
 {
     float    first;
@@ -2034,7 +2034,7 @@ float Scaleform_Render_Tessellator_GetLastY_Deque::Scaleform_Render_Tessellator_
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x142373160
+// @f4 0x142373160  Scaleform/render/Render_Tessellator.cpp:2099
 namespace ns_Scaleform_Render_Tessellator_GetMesh {
 namespace Scaleform { namespace Render {
 
@@ -2068,7 +2068,7 @@ void Tessellator::GetMesh(unsigned meshIdx, TessMesh* mesh) const
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_GetMesh
 
-// @f4 0x1423731c0
+// @f4 0x1423731c0  Scaleform/render/Render_Tessellator.h:284
 namespace ns_Scaleform_Render_Tessellator_GetMeshCount {
 struct Tessellator {
     char m_pad[0x360];
@@ -2078,7 +2078,7 @@ struct Tessellator {
 int Scaleform_Render_Tessellator_GetMeshCount(Tessellator* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_Tessellator_GetMeshCount
 
-// @f4 0x1423731d0
+// @f4 0x1423731d0  Scaleform/render/Render_Tessellator.h:286
 struct Scaleform_Render_Tessellator_GetMeshTriangleCount_Entry
 {
     uint32_t value;
@@ -2099,7 +2099,7 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
     return entries[index].value;
 }
 
-// @f4 0x1423731f0
+// @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
 uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
@@ -2108,7 +2108,7 @@ uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t
     return value3;
 }
 
-// @f4 0x142373220
+// @f4 0x142373220  Scaleform/render/render_containers.h:376
 // A 32-byte element whose first member is a pointer.
 struct Element32
 {
@@ -2133,7 +2133,7 @@ void* Element32Owner::Scaleform_Render_ArrayJagged_GetSize(unsigned __int64 a_in
 	return m_elements[a_index].m_value;
 }
 
-// @f4 0x142373230
+// @f4 0x142373230  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_GetSize {
 struct Getter {
     void* f00;
@@ -2145,7 +2145,7 @@ void* Scaleform_Render_ArrayPaged_unsigned_int_3_4_GetSize(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_GetSize
 
-// @f4 0x142373240
+// @f4 0x142373240  Scaleform/render/render_containers.h:220
 // Object accessor: returns the pointer held at offset 8.
 class Unk {
 public:
@@ -2158,7 +2158,7 @@ void* Unk::Scaleform_Render_ArrayPaged_unsigned_int_4_16_GetSize() {
     return unk08;
 }
 
-// @f4 0x142373250
+// @f4 0x142373250  Scaleform/render/render_containers.h:220
 // Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoChainType_8 (0x142373250): returns the 8-byte member at offset 0x8.
 // The class is not yet in include/ (owner unknown), so a stand-in class carries the
 // layout; only the member's offset matters for this getter.  src: reasoned name
@@ -2173,7 +2173,7 @@ void* F4Block::Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoChainType_8()
     return unk08;
 }
 
-// @f4 0x142373260
+// @f4 0x142373260  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_MonoVertexType_2 {
 struct Getter {
     void* f00;
@@ -2185,7 +2185,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_MonoVertexType_2(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_MonoVertexType_2
 
-// @f4 0x142373270
+// @f4 0x142373270  Scaleform/render/render_containers.h:220
 struct ObjectWithPointer8 {
   void *unk00;
   void *pointer8;
@@ -2193,7 +2193,7 @@ struct ObjectWithPointer8 {
 
 void *Scaleform_Render_ArrayPaged_GetSize_MonoVertexType_8(ObjectWithPointer8 *object) { return object->pointer8; }
 
-// @f4 0x142373280
+// @f4 0x142373280  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_EdgeType {
 struct Getter {
     void* f00;
@@ -2205,7 +2205,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_EdgeType(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_EdgeType
 
-// @f4 0x142373290
+// @f4 0x142373290  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_InnerQuadType {
 struct Getter {
     void* f00;
@@ -2217,7 +2217,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_InnerQuadType(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_InnerQuadType
 
-// @f4 0x1423732a0
+// @f4 0x1423732a0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_IntersectionType {
 struct Getter {
     void* f00;
@@ -2229,7 +2229,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Tessellator_IntersectionType(Getter* s
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_IntersectionType
 
-// @f4 0x1423732b0
+// @f4 0x1423732b0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoChainType {
 struct Getter {
     void* f00;
@@ -2241,7 +2241,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoChainType(Getter* self
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoChainType
 
-// @f4 0x1423732c0
+// @f4 0x1423732c0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoVertexType {
 struct UnkObject {
     uint64_t unk00;
@@ -2253,7 +2253,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoVertexType(UnkObject* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_MonoVertexType
 
-// @f4 0x1423732d0
+// @f4 0x1423732d0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_MonotoneType {
 struct Getter {
     void* f00;
@@ -2265,7 +2265,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_MonotoneType(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_MonotoneType
 
-// @f4 0x1423732e0
+// @f4 0x1423732e0  Scaleform/render/render_containers.h:220
 // The holder whose second pointer field this accessor returns.
 struct Holder {
     void* unk00;
@@ -2278,7 +2278,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_OuterEdgeType(Holder* self)
     return self->unk08;
 }
 
-// @f4 0x1423732f0
+// @f4 0x1423732f0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_PathType {
 struct UnkObject {
     uint64_t unk00;
@@ -2290,7 +2290,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Tessellator_PathType(UnkObject* self) 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_PathType
 
-// @f4 0x142373300
+// @f4 0x142373300  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_PendingEndType {
 struct UnkObject {
     uint64_t unk00;
@@ -2302,7 +2302,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_PendingEndType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_PendingEndType
 
-// @f4 0x142373310
+// @f4 0x142373310  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_ScanChainType {
 struct Object
 {
@@ -2316,7 +2316,7 @@ void *Scaleform_Render_ArrayPaged_GetSize_ScanChainType(const Object *object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_ScanChainType
 
-// @f4 0x142373320
+// @f4 0x142373320  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_StarVertexType {
 struct Getter {
     void* f00;
@@ -2328,7 +2328,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_StarVertexType(Getter* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StarVertexType
 
-// @f4 0x142373330
+// @f4 0x142373330  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerEdgeType {
 struct UnkObject {
     uint64_t unk00;
@@ -2340,7 +2340,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_StrokerEdgeType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerEdgeType
 
-// @f4 0x142373340
+// @f4 0x142373340  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -2352,7 +2352,7 @@ void* Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_GetSize(UnkObjec
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_GetSize
 
-// @f4 0x142373350
+// @f4 0x142373350  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -2364,7 +2364,7 @@ void* Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_GetSize(UnkOb
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_GetSize
 
-// @f4 0x142373360
+// @f4 0x142373360  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_TmpEdgeAAType {
 struct UnkObject {
     uint64_t unk00;
@@ -2376,7 +2376,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_TmpEdgeAAType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_TmpEdgeAAType
 
-// @f4 0x142373370
+// @f4 0x142373370  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_int_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -2388,7 +2388,7 @@ void* Scaleform_Render_ArrayUnsafe_int_GetSize(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_GetSize
 
-// @f4 0x142373380
+// @f4 0x142373380  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -2400,7 +2400,7 @@ void* Scaleform_Render_ArrayUnsafe_unsigned_long_GetSize(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_GetSize
 
-// @f4 0x142373390
+// @f4 0x142373390  Scaleform/render/render_containers.h:531
 namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_Tessellator {
 struct UnkObject {
     uint64_t unk00;
@@ -2412,7 +2412,7 @@ void* Scaleform_Render_ArrayUnsafe_GetSize_Tessellator(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_GetSize_Tessellator
 
-// @f4 0x1423733a0
+// @f4 0x1423733a0  Scaleform/render/render_containers.h:319
 namespace ns_Scaleform_Render_ArrayJagged_ArrayAdaptor_GetSize {
 struct Object
 {
@@ -2426,7 +2426,7 @@ uint64_t Scaleform_Render_ArrayJagged_ArrayAdaptor_GetSize(const Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_ArrayAdaptor_GetSize
 
-// @f4 0x1423733b0
+// @f4 0x1423733b0  Scaleform/render/Render_Tessellator.cpp:417
 namespace ns_Scaleform_Render_Tessellator_GetSrcBounds {
 // src: PC_PDB_2019 0x1423733b0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, template arguments, helper names)
@@ -2506,7 +2506,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_GetSrcBounds
 
-// @f4 0x1423735b0
+// @f4 0x1423735b0  Scaleform/render/Render_Tessellator.cpp:2122
 namespace ns_Scaleform_Render_Tessellator_GetTrianglesI16 {
 namespace Scaleform
 {
@@ -2591,7 +2591,7 @@ void Tessellator::GetTrianglesI16(unsigned int meshIdx, unsigned short* idx, uns
 }
 }   // namespace ns_Scaleform_Render_Tessellator_GetTrianglesI16
 
-// @f4 0x1423736a0
+// @f4 0x1423736a0  Scaleform/render/Render_Tessellator.h:293
 namespace ns_Scaleform_Render_Tessellator_GetVertexCount {
 struct Tessellator {
     char m_pad[0x320];
@@ -2601,7 +2601,7 @@ struct Tessellator {
 int Scaleform_Render_Tessellator_GetVertexCount(Tessellator* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_Tessellator_GetVertexCount
 
-// @f4 0x1423736b0
+// @f4 0x1423736b0  Scaleform/render/Render_Tessellator.cpp:2106
 namespace ns_Scaleform_Render_Tessellator_GetVertices {
 // Tessellated vertex: position, index, two style words, flags and owning mesh.
 struct TessVertex {
@@ -2654,7 +2654,7 @@ uint32_t Tessellator::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t
 }
 }   // namespace ns_Scaleform_Render_Tessellator_GetVertices
 
-// @f4 0x142373780
+// @f4 0x142373780  Scaleform/render/render_math2d.h:277
 namespace ns_Scaleform_Render_Math2D_Intersection {
 namespace Scaleform
 {
@@ -2684,7 +2684,7 @@ bool Scaleform::Render::Math2D::Intersection(float ax, float ay, float bx, float
 }
 }   // namespace ns_Scaleform_Render_Math2D_Intersection
 
-// @f4 0x1423738b0
+// @f4 0x1423738b0  Scaleform/render/render_math2d.h:122
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_float {
 extern "C" float sqrtf_2(float x);
 
@@ -2704,7 +2704,7 @@ extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x1, float
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_float
 
-// @f4 0x1423739f0
+// @f4 0x1423739f0  Scaleform/render/render_containers.h:381
 namespace ns_Scaleform_Render_ArrayJagged_PushBack {
 struct TriangleType
 {
@@ -2743,7 +2743,7 @@ void ArenaSet::Scaleform_Render_ArrayJagged_PushBack(uint64_t i, const TriangleT
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_PushBack
 
-// @f4 0x142373a90
+// @f4 0x142373a90  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_PushBack {
 struct IntegerBlockStorage
 {
@@ -2768,7 +2768,7 @@ void AppendIntegerToBlockStorage(IntegerBlockStorage* storage, const int* val)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_PushBack
 
-// @f4 0x142373af0
+// @f4 0x142373af0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack {
 extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_4_16_allocPage(void* self, uint64_t count);
 
@@ -2793,7 +2793,7 @@ extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack(Cls* self
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_PushBack
 
-// @f4 0x142373b50
+// @f4 0x142373b50  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8 {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -2821,7 +2821,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType_8
 
-// @f4 0x142373bb0
+// @f4 0x142373bb0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2 {
 struct Object
 {
@@ -2844,7 +2844,7 @@ void Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2(Object* object, uint6
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_2
 
-// @f4 0x142373c10
+// @f4 0x142373c10  Scaleform/render/render_containers.h:204
 struct QueuedItem;
 
 // Queue of pointers stored in pages of 16.
@@ -2870,7 +2870,7 @@ void PagedQueue::Scaleform_Render_ArrayPaged_PushBack_MonoVertexType_8(QueuedIte
     ++count;
 }
 
-// @f4 0x142373c70
+// @f4 0x142373c70  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_BaseLineType {
 struct BaseLineType
 {
@@ -2905,7 +2905,7 @@ void Scaleform_Render_ArrayPaged_PushBack_BaseLineType(Object* object, const Bas
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_BaseLineType
 
-// @f4 0x142373cf0
+// @f4 0x142373cf0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_EdgeType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -2933,7 +2933,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_EdgeType(void* const& val)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_EdgeType
 
-// @f4 0x142373d50
+// @f4 0x142373d50  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_InnerQuadType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_InnerQuadType(void* aOwner, size_t aIndex);
 
@@ -2968,7 +2968,7 @@ void Scaleform_Render_ArrayPaged_PushBack_InnerQuadType(SegArray* aThis, const E
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_InnerQuadType
 
-// @f4 0x142373db0
+// @f4 0x142373db0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType {
 struct IntersectionType
 {
@@ -3005,7 +3005,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType(Container
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_IntersectionType
 
-// @f4 0x142373e20
+// @f4 0x142373e20  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType {
 struct MonoChainType {
     uint32_t unk00;
@@ -3050,7 +3050,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType(RecordPool* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoChainType
 
-// @f4 0x142373ec0
+// @f4 0x142373ec0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType {
 struct MonoVertexType
 {
@@ -3083,7 +3083,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType(Object* obj
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_MonoVertexType
 
-// @f4 0x142373f20
+// @f4 0x142373f20  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonotoneType {
 // A 32-byte queued record.
 struct MonotoneType
@@ -3116,7 +3116,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_MonotoneType(const Monotone
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_MonotoneType
 
-// @f4 0x142373fa0
+// @f4 0x142373fa0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType {
 struct OuterEdgeType
 {
@@ -3149,7 +3149,7 @@ void Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType(Object* object, const Ou
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_OuterEdgeType
 
-// @f4 0x142374000
+// @f4 0x142374000  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType {
 struct PathType
 {
@@ -3181,7 +3181,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType(Object* object, c
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_PathType
 
-// @f4 0x142374070
+// @f4 0x142374070  Scaleform/render/render_containers.h:204
 struct ScriptStackEntry {
     uint64_t value;
     uint64_t type;
@@ -3211,7 +3211,7 @@ void ScriptStack::Scaleform_Render_ArrayPaged_PushBack_PendingEndType(const Scri
     ++size;
 }
 
-// @f4 0x1423740d0
+// @f4 0x1423740d0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_ScanChainType {
 struct BlockPool;
 
@@ -3250,7 +3250,7 @@ void PagedRecords::Scaleform_Render_ArrayPaged_PushBack_ScanChainType(const Scan
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_ScanChainType
 
-// @f4 0x142374140
+// @f4 0x142374140  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType {
 struct AllocationPool;
 struct Entry;
@@ -3278,7 +3278,7 @@ void PagedArray::Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType(
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Tessellator_SrcVertexType
 
-// @f4 0x1423741a0
+// @f4 0x1423741a0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_StarVertexType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -3306,7 +3306,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_StarVertexType(void* const&
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StarVertexType
 
-// @f4 0x142374200
+// @f4 0x142374200  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -3334,7 +3334,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType(void* const
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerEdgeType
 
-// @f4 0x142374260
+// @f4 0x142374260  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack {
 struct TessMesh
 {
@@ -3369,7 +3369,7 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack(Object* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack
 
-// @f4 0x1423742e0
+// @f4 0x1423742e0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_PushBack {
 struct Elem20 {
     uint32_t d[5];
@@ -3395,7 +3395,7 @@ void target(Table* self, const Elem20& val) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_PushBack
 
-// @f4 0x142374360
+// @f4 0x142374360  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType(void* self, uint64_t count);
 
@@ -3430,7 +3430,7 @@ extern "C" void Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType(Cls* self, Tm
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpEdgeAAType
 
-// @f4 0x1423743d0
+// @f4 0x1423743d0  Scaleform/render/render_containers.h:565
 namespace ns_Scaleform_Render_ArrayMatrix_unsigned_short_Resize {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* ptr, uint64_t size);
 extern "C" void* memset_2(void* dest, int value, uint64_t count);
@@ -3451,7 +3451,7 @@ extern "C" void* Scaleform_Render_ArrayMatrix_unsigned_short_Resize(Scaleform_Re
 }
 }   // namespace ns_Scaleform_Render_ArrayMatrix_unsigned_short_Resize
 
-// @f4 0x142374420
+// @f4 0x142374420  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_int_Resize {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* ptr, uint64_t size);
 extern "C" void* memset_2(void* dest, int value, uint64_t size);
@@ -3480,7 +3480,7 @@ extern "C" void Scaleform_Render_ArrayUnsafe_int_Resize(Container* self, uint64_
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_int_Resize
 
-// @f4 0x1423744c0
+// @f4 0x1423744c0  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_Resize {
 // Scaleform::Render::ArrayUnsafe<unsigned long>  // src: PDB 1.10.155
 struct ArrayUnsafe_ulong {
@@ -3508,7 +3508,7 @@ void Scaleform_Render_ArrayUnsafe_unsigned_long_Resize(ArrayUnsafe_ulong* pArr, 
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_long_Resize
 
-// @f4 0x142374560
+// @f4 0x142374560  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_Resize_MonoChainType {
 // An arena that hands out blocks it frees all at once.
 struct LinearHeap {
@@ -3539,7 +3539,7 @@ void ArenaPointerArray::Scaleform_Render_ArrayUnsafe_Resize_MonoChainType(size_t
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_MonoChainType
 
-// @f4 0x142374600
+// @f4 0x142374600  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* ptr, uint64_t size);
 extern "C" void* memset_2(void* dst, int val, uint64_t size);
@@ -3573,7 +3573,7 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType(Cls* self, uint64
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_EdgeAAType
 
-// @f4 0x1423746a0
+// @f4 0x1423746a0  Scaleform/render/Render_Tessellator.cpp:197
 namespace ns_Scaleform_Render_Tessellator_SetEdgeAAWidth {
 struct Tessellator
 {
@@ -3596,7 +3596,7 @@ extern "C" void Scaleform_Render_Tessellator_SetEdgeAAWidth(Tessellator* self, f
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SetEdgeAAWidth
 
-// @f4 0x1423746c0
+// @f4 0x1423746c0  Scaleform/render/Render_Tessellator.cpp:206
 // Reasoned: sets the mode (0x18); mode 2 is stored as 0 with the special flag (0x21) set.
 struct Scaleform_Render_Tessellator_SetFillRule_Object
 {
@@ -3622,7 +3622,7 @@ void Scaleform_Render_Tessellator_SetFillRule_Object::Scaleform_Render_Tessellat
     }
 }
 
-// @f4 0x1423746e0
+// @f4 0x1423746e0  Scaleform/render/Render_Matrix2x4.h:1141
 namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToRect {
 namespace Scaleform
 {
@@ -3659,7 +3659,7 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToR
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToRect
 
-// @f4 0x142374770
+// @f4 0x142374770  Scaleform/render/Render_Tessellator.cpp:186
 // name: copy record
 
 // src: reasoned name (copies a float, its >0 flag and a dword from a source record into a target object)
@@ -3671,7 +3671,7 @@ void CopyFloatAndPositiveFlag(void* target, const void* source)
     *(uint32_t*)((char*)target + 0x3b4) = *(const uint32_t*)((const char*)source + 0xc);
 }
 
-// @f4 0x142374790
+// @f4 0x142374790  Scaleform/render/Render_Tessellator.cpp:2180
 namespace ns_Scaleform_Render_Tessellator_SortTrianglesByVertex1 {
 // Two pointers taken from a table entry and looked up together.
 struct NamePair {
@@ -3808,7 +3808,7 @@ void* Tessellator::Scaleform_Render_Tessellator_SortTrianglesByVertex1(uint32_t 
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SortTrianglesByVertex1
 
-// @f4 0x1423747d0
+// @f4 0x1423747d0  Scaleform/render/render_containers.h:427
 namespace ns_Scaleform_Render_ArrayJagged_Split {
 struct BufferSegment
 {
@@ -3858,7 +3858,7 @@ bool Scaleform_Render_ArrayJagged_Split(BufferSegments* segments, size_t i, size
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_Split
 
-// @f4 0x1423748b0
+// @f4 0x1423748b0  Scaleform/render/Render_Tessellator.cpp:2260
 namespace ns_Scaleform_Render_Tessellator_SplitMeshes {
 // src: PC_PDB_2019 0x1423748b0 (function name, class names)
 // src: PDB 1.10.155 (member names, layouts, template arguments, helper names)
@@ -3968,7 +3968,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_SplitMeshes
 
-// @f4 0x142374a30
+// @f4 0x142374a30  Scaleform/render/Render_Tessellator.cpp:4105
 namespace ns_Scaleform_Render_Tessellator_StretchTo {
 namespace Scaleform {
 namespace Render {
@@ -4105,7 +4105,7 @@ Matrix2x4<float> Tessellator::StretchTo(float x1, float y1, float x2, float y2)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_StretchTo
 
-// @f4 0x142374d40
+// @f4 0x142374d40  Scaleform/render/Render_Tessellator.cpp:3832
 namespace ns_Scaleform_Render_Tessellator_Tessellate {
 // src: PC_PDB_2019 0x142374d40
 // Scaleform::Render::Tessellator::Tessellate(bool),
@@ -4556,7 +4556,7 @@ void Tessellator::Tessellate(bool autoSplitMeshes)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_Tessellate
 
-// @f4 0x142375060
+// @f4 0x142375060  Scaleform/render/Render_Tessellator.cpp:4085
 namespace ns_Scaleform_Render_Tessellator_Transform {
 // Scaleform tessellator: transforms the mesh vertices of the tessellation by a 2x4 matrix and
 // keeps the bounding box of the result. Field names and layout come from the 1.10.155 PDB.
@@ -4721,7 +4721,7 @@ void Tessellator::Transform(const Matrix2x4<float>& m)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_Transform
 
-// @f4 0x142375190
+// @f4 0x142375190  Scaleform/render/render_containers.h:573
 // A matrix of 16-bit values allocated from a linear heap; elements are
 // addressed row-major through Size. // src: PDB 1.10.155
 struct ArrayMatrixUShort
@@ -4738,7 +4738,7 @@ unsigned short Scaleform_Render_ArrayMatrix_unsigned_short_ValueAt(ArrayMatrixUS
     return m->Array[j + i * m->Size];
 }
 
-// @f4 0x1423751b0
+// @f4 0x1423751b0  Scaleform/render/render_containers.h:526
 // Reasoned: clears an array of 32-bit values (count at 0x08, data at 0x10).
 struct Scaleform_Render_ArrayUnsafe_int_Zero_Array
 {
@@ -4754,7 +4754,7 @@ void Scaleform_Render_ArrayUnsafe_int_Zero_Array::Scaleform_Render_ArrayUnsafe_i
     memset(data, 0, count * sizeof(uint32_t));
 }
 
-// @f4 0x1423751d0
+// @f4 0x1423751d0  Scaleform/render/Render_Tessellator.cpp:745
 namespace ns_Scaleform_Render_Tessellator_addEventVertex_SrcVertexType {
 // src: PC_PDB_2019 0x1423751d0 (Scaleform/Render/Render_Tessellator.cpp)
 
@@ -4848,7 +4848,7 @@ unsigned Tessellator::addEventVertex(const SrcVertexType& v1)
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addEventVertex_SrcVertexType
 
-// @f4 0x142375570
+// @f4 0x142375570  Scaleform/render/Render_Tessellator.cpp:1018
 namespace ns_Scaleform_Render_Tessellator_addPendingEnd {
 // src: PC_PDB_2019 0x142375570 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, slot 0)
@@ -4988,7 +4988,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addPendingEnd
 
-// @f4 0x1423756a0
+// @f4 0x1423756a0  Scaleform/render/Render_Tessellator.cpp:3490
 namespace ns_Scaleform_Render_Tessellator_addStrokerEdge {
 // A pair of 28-bit IDs.  src: reasoned name
 struct StrokerEdgeType {
@@ -5031,7 +5031,7 @@ void Tessellator::addStrokerEdge(uint32_t ia, uint32_t ib)
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addStrokerEdge
 
-// @f4 0x142375720
+// @f4 0x142375720  Scaleform/render/Render_Tessellator.cpp:3532
 namespace ns_Scaleform_Render_Tessellator_addStrokerJoin {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5383,7 +5383,7 @@ unsigned Tessellator::addStrokerJoin(const StrokerEdgeType* e1, const StrokerEdg
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_addStrokerJoin
 
-// @f4 0x142375bc0
+// @f4 0x142375bc0  Scaleform/render/Render_Tessellator.cpp:344
 namespace ns_Scaleform_Render_Tessellator_addStyle {
 struct LinearHeap;
 
@@ -5440,7 +5440,7 @@ void Tessellator::Scaleform_Render_Tessellator_addStyle(uint32_t style, bool com
 }
 }   // namespace ns_Scaleform_Render_Tessellator_addStyle
 
-// @f4 0x142375cd0
+// @f4 0x142375cd0  Scaleform/render/Render_Tessellator.cpp:3082
 namespace ns_Scaleform_Render_Tessellator_addTriangleAA {
 // src: PC_PDB_2019 0x142375cd0
 // Scaleform::Render::Tessellator::addTriangleAA(MonoVertexType*, MonoVertexType*,
@@ -5887,7 +5887,7 @@ void Tessellator::addTriangleAA(MonoVertexType* self,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_addTriangleAA
 
-// @f4 0x142375fe0
+// @f4 0x142375fe0  Scaleform/render/render_containers.h:453
 namespace ns_Scaleform_Render_ArrayJagged_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 // src: REASONED from the split arena and table arguments, doubling growth, and installed pointer.
@@ -5909,7 +5909,7 @@ void InsertSplitArenaPointerTableBlock(void* const* arena, uintptr_t* a, size_t 
 }
 }   // namespace ns_Scaleform_Render_ArrayJagged_allocPage
 
-// @f4 0x142376090
+// @f4 0x142376090  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -5932,7 +5932,7 @@ void InsertArenaPointerTableBlockOfSize20(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage
 
-// @f4 0x142376130
+// @f4 0x142376130  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -5953,7 +5953,7 @@ void InsertArenaPointerTableBlockOfSize40(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x1423761d0
+// @f4 0x1423761d0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8 {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -5976,7 +5976,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType_8
 
-// @f4 0x142376270
+// @f4 0x142376270  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2 {
 // A pointer table with a capacity that doubles when a slot beyond the end is requested.
 struct PointerTable {
@@ -6007,7 +6007,7 @@ void Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2(PointerTable* self, 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_2
 
-// @f4 0x142376310
+// @f4 0x142376310  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8 {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6030,7 +6030,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_MonoVertexType_8
 
-// @f4 0x1423763b0
+// @f4 0x1423763b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6053,7 +6053,7 @@ void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_BaseLineType
 
-// @f4 0x142376450
+// @f4 0x142376450  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6076,7 +6076,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_EdgeType
 
-// @f4 0x1423764f0
+// @f4 0x1423764f0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6099,7 +6099,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_InnerQuadType
 
-// @f4 0x142376590
+// @f4 0x142376590  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6122,7 +6122,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_IntersectionType
 
-// @f4 0x142376630
+// @f4 0x142376630  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6145,7 +6145,7 @@ void InsertArenaPointerTableBlockOfSize2C0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType
 
-// @f4 0x1423766d0
+// @f4 0x1423766d0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType {
 // Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType: adds page a_page (256 bytes from the arena) to the page table, doubling the
 // table (starting at 16 entries) when the page index is beyond its capacity.
@@ -6183,7 +6183,7 @@ void PageTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoVertexType
 
-// @f4 0x142376770
+// @f4 0x142376770  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -6204,7 +6204,7 @@ void InsertArenaPointerTableBlockOfSize200(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x142376810
+// @f4 0x142376810  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6227,7 +6227,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OuterEdgeType
 
-// @f4 0x1423768b0
+// @f4 0x1423768b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6250,7 +6250,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_PathType
 
-// @f4 0x142376950
+// @f4 0x142376950  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6273,7 +6273,7 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_PendingEndType
 
-// @f4 0x1423769f0
+// @f4 0x1423769f0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_ScanChainType {
 struct BlockPool;
 
@@ -6313,7 +6313,7 @@ void BlockMap::Scaleform_Render_ArrayPaged_allocPage_ScanChainType(size_t nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ScanChainType
 
-// @f4 0x142376a90
+// @f4 0x142376a90  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType {
 // Allocates a new 0x80-byte block for slot a_index from the arena, first growing the block table (to 16 entries, then
 // doubling, copying the existing pointers) when the index is past its capacity.
@@ -6351,7 +6351,7 @@ void BlockTable::Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Tessellator_SrcVertexType
 
-// @f4 0x142376b30
+// @f4 0x142376b30  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6374,7 +6374,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StarVertexType
 
-// @f4 0x142376bd0
+// @f4 0x142376bd0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType {
 void* Scaleform_Render_LinearHeap_Alloc(void* allocator, uint64_t size);
 
@@ -6406,7 +6406,7 @@ void BlockArray::Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType(uint64_t 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerEdgeType
 
-// @f4 0x142376c70
+// @f4 0x142376c70  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6429,7 +6429,7 @@ void InsertArenaPointerTableBlockOfSize1C0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage
 
-// @f4 0x142376d10
+// @f4 0x142376d10  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6452,7 +6452,7 @@ void InsertArenaPointerTableBlockOfSize140(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage
 
-// @f4 0x142376db0
+// @f4 0x142376db0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -6475,7 +6475,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType
 
-// @f4 0x142376e50
+// @f4 0x142376e50  Scaleform/render/Render_Tessellator.cpp:309
 namespace ns_Scaleform_Render_Tessellator_buildEdgeList {
 // src: PC_PDB_2019 0x142376e50
 // Scaleform::Render::Tessellator::buildEdgeList(unsigned, unsigned, int,
@@ -6746,7 +6746,7 @@ void Tessellator::buildEdgeList(unsigned start, unsigned numEdges, int step,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_buildEdgeList
 
-// @f4 0x1423770d0
+// @f4 0x1423770d0  Scaleform/render/Render_Tessellator.cpp:147
 namespace ns_Scaleform_Render_Tessellator_clearHeap1 {
 // src: PC_PDB_2019 0x1423770d0
 // Scaleform::Render::Tessellator::clearHeap1(), from
@@ -6987,7 +6987,7 @@ void Tessellator::clearHeap1()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_clearHeap1
 
-// @f4 0x1423773e0
+// @f4 0x1423773e0  Scaleform/render/Render_Tessellator.cpp:231
 namespace ns_Scaleform_Render_Tessellator_cmpActiveChains {
 struct MonoChainType
 {
@@ -7004,7 +7004,7 @@ bool Scaleform_Render_Tessellator_cmpActiveChains(MonoChainType* a, MonoChainTyp
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpActiveChains
 
-// @f4 0x142377410
+// @f4 0x142377410  Scaleform/render/Render_Tessellator.cpp:247
 namespace ns_Scaleform_Render_Tessellator_cmpEdgeAA {
 struct TmpEdgeAAType
 {
@@ -7024,7 +7024,7 @@ extern "C" bool Scaleform_Render_Tessellator_cmpEdgeAA(TmpEdgeAAType* a, TmpEdge
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpEdgeAA
 
-// @f4 0x142377440
+// @f4 0x142377440  Scaleform/render/Render_Tessellator.cpp:239
 // An object with a float key at +8.
 struct FloatKey
 {
@@ -7040,7 +7040,7 @@ bool FloatKey::Scaleform_Render_Tessellator_cmpIntersectionY(const FloatKey& a_o
 	return a_other.m_key > m_key;
 }
 
-// @f4 0x142377450
+// @f4 0x142377450  Scaleform/render/Render_Tessellator.cpp:222
 namespace ns_Scaleform_Render_Tessellator_cmpMonoChains {
 // Item keyed by a 3D position stored at 0x08.
 struct MonoChainType
@@ -7062,7 +7062,7 @@ bool Scaleform_Render_Tessellator_cmpMonoChains(const MonoChainType* a, const Mo
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpMonoChains
 
-// @f4 0x142377490
+// @f4 0x142377490  Scaleform/render/Render_Tessellator.cpp:255
 bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(a);
@@ -7077,7 +7077,7 @@ bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
     return value6 < value5;
 }
 
-// @f4 0x1423774b0
+// @f4 0x1423774b0  Scaleform/render/Render_Tessellator.cpp:263
 struct FormIdPair
 {
     uint32_t first;
@@ -7097,7 +7097,7 @@ bool Scaleform_Render_Tessellator_cmpStrokerEdges(const FormIdPair* a, const For
     return aSecond < bSecond;
 }
 
-// @f4 0x1423774f0
+// @f4 0x1423774f0  Scaleform/render/Render_Tessellator.cpp:271
 extern "C" {
     bool Scaleform_Render_Tessellator_cmpStrokerNode1(uint32_t* param_rcx, uint32_t param_rdx);
 }
@@ -7109,7 +7109,7 @@ extern "C" bool Scaleform_Render_Tessellator_cmpStrokerNode1(uint32_t* e, uint32
     return val_rcx < val_rdx;
 }
 
-// @f4 0x142377510
+// @f4 0x142377510  Scaleform/render/Render_Tessellator.cpp:2346
 namespace ns_Scaleform_Render_Tessellator_collectFanEdges_ArrayPaged {
 // src: PC_PDB_2019 0x142377510
 
@@ -7202,7 +7202,7 @@ void Tessellator::collectFanEdges(const ArrayPaged<MonoVertexType*, 4>* chain,
 }} // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_Tessellator_collectFanEdges_ArrayPaged
 
-// @f4 0x142377680
+// @f4 0x142377680  Scaleform/render/Render_Tessellator.cpp:2449
 namespace ns_Scaleform_Render_Tessellator_collectFanEdges_MonotoneType {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -7454,7 +7454,7 @@ void Tessellator::collectFanEdges(MonotoneType* m)
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_collectFanEdges_MonotoneType
 
-// @f4 0x142377780
+// @f4 0x142377780  Scaleform/render/Render_Tessellator.cpp:2485
 namespace ns_Scaleform_Render_Tessellator_computeMiter {
 namespace Scaleform {
 namespace Render {
@@ -7590,7 +7590,7 @@ bool Tessellator::computeMiter(const TessVertex& v1, const TessVertex& v2,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_computeMiter
 
-// @f4 0x142377ba0
+// @f4 0x142377ba0  Scaleform/render/Render_Tessellator.cpp:1097
 namespace ns_Scaleform_Render_Tessellator_connectPendingToLeft {
 namespace Scaleform {
 namespace Render {
@@ -7822,7 +7822,7 @@ void Tessellator::connectPendingToLeft(ScanChainType* scan, unsigned targetVerte
 }
 }   // namespace ns_Scaleform_Render_Tessellator_connectPendingToLeft
 
-// @f4 0x1423787b0
+// @f4 0x1423787b0  Scaleform/render/Render_Tessellator.cpp:1147
 namespace ns_Scaleform_Render_Tessellator_connectPendingToRight {
 namespace Scaleform {
 namespace Render {
@@ -8133,7 +8133,7 @@ void Tessellator::connectPendingToRight(ScanChainType* scan, unsigned targetVert
 }
 }   // namespace ns_Scaleform_Render_Tessellator_connectPendingToRight
 
-// @f4 0x1423790b0
+// @f4 0x1423790b0  Scaleform/render/Render_Tessellator.cpp:1418
 namespace ns_Scaleform_Render_Tessellator_connectStarting {
 namespace Scaleform {
 namespace Render {
@@ -8294,7 +8294,7 @@ void Tessellator::connectStarting(ScanChainType* scan, BaseLineType* upperBase) 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_connectStarting
 
-// @f4 0x142379390
+// @f4 0x142379390  Scaleform/render/Render_Tessellator.cpp:1183
 namespace ns_Scaleform_Render_Tessellator_connectStartingToLeft {
 namespace Scaleform {
 namespace Render {
@@ -8522,7 +8522,7 @@ void Tessellator::connectStartingToLeft(ScanChainType* scan, BaseLineType* upper
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_connectStartingToLeft
 
-// @f4 0x142379f70
+// @f4 0x142379f70  Scaleform/render/Render_Tessellator.cpp:1282
 namespace ns_Scaleform_Render_Tessellator_connectStartingToPending {
 namespace Scaleform {
 namespace Render {
@@ -8850,7 +8850,7 @@ void Tessellator::connectStartingToPending(ScanChainType* scan, BaseLineType* up
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_connectStartingToPending
 
-// @f4 0x14237b850
+// @f4 0x14237b850  Scaleform/render/Render_Tessellator.cpp:1235
 namespace ns_Scaleform_Render_Tessellator_connectStartingToRight {
 namespace Scaleform {
 namespace Render {
@@ -9030,7 +9030,7 @@ void Tessellator::connectStartingToRight(ScanChainType* scan, BaseLineType* uppe
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_connectStartingToRight
 
-// @f4 0x14237c350
+// @f4 0x14237c350  Scaleform/render/Render_Tessellator.cpp:2381
 namespace ns_Scaleform_Render_Tessellator_countFanEdges {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp, Tessellator::countFanEdges
 // src: PC_PDB_2019 0x14237c350
@@ -9197,7 +9197,7 @@ unsigned Tessellator::countFanEdges(MonotoneType* m)
 }
 }   // namespace ns_Scaleform_Render_Tessellator_countFanEdges
 
-// @f4 0x14237c4c0
+// @f4 0x14237c4c0  Scaleform/render/render_containers.h:473
 extern "C" void Scaleform_Render_ArrayJagged_allocPage(void* self, void* block, uint64_t count);
 
 struct Cls_14237c4c0 {
@@ -9226,7 +9226,7 @@ extern "C" void* Scaleform_Render_ArrayJagged_dataPtr(Cls_14237c4c0* self, uint6
     return base + flags * 24;
 }
 
-// @f4 0x14237c510
+// @f4 0x14237c510  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_dataPtr {
 extern "C" void Scaleform_Render_ArrayPaged_unsigned_int_3_4_allocPage(void* self, uint64_t index);
 
@@ -9251,7 +9251,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_unsigned_int_3_4_dataPtr(Scaleform_
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_3_4_dataPtr
 
-// @f4 0x14237c550
+// @f4 0x14237c550  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_dataPtr {
 struct Element
 {
@@ -9282,7 +9282,7 @@ Element* Scaleform_Render_ArrayPaged_unsigned_int_4_16_dataPtr(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_unsigned_int_4_16_dataPtr
 
-// @f4 0x14237c590
+// @f4 0x14237c590  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType_8 {
 struct PagedStorage {
     void* heap;
@@ -9305,7 +9305,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType_8(PagedS
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType_8
 
-// @f4 0x14237c5d0
+// @f4 0x14237c5d0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_2 {
 struct PagedStorage {
     void* heap;
@@ -9328,7 +9328,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_2(PagedStorage* sto
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_2
 
-// @f4 0x14237c610
+// @f4 0x14237c610  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_8 {
 struct PagedStorage {
     void* heap;
@@ -9351,7 +9351,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_8(PagedStorage* sto
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonoVertexType_8
 
-// @f4 0x14237c650
+// @f4 0x14237c650  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_BaseLineType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_BaseLineType(void* self, uint64_t index);
 
@@ -9375,7 +9375,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_BaseLineType(Scaleform_Rend
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_BaseLineType
 
-// @f4 0x14237c690
+// @f4 0x14237c690  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_EdgeType {
 struct PagedStorage {
     void* heap;
@@ -9398,7 +9398,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_EdgeType(PagedStorage* storage)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_EdgeType
 
-// @f4 0x14237c6d0
+// @f4 0x14237c6d0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_InnerQuadType {
 struct InnerQuadType
 {
@@ -9429,7 +9429,7 @@ InnerQuadType* Scaleform_Render_ArrayPaged_dataPtr_InnerQuadType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_InnerQuadType
 
-// @f4 0x14237c710
+// @f4 0x14237c710  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_IntersectionType {
 struct IntersectionType
 {
@@ -9462,7 +9462,7 @@ IntersectionType* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_IntersectionTy
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_IntersectionType
 
-// @f4 0x14237c760
+// @f4 0x14237c760  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_Tessellator_MonoChainType(void* self, uint64_t count);
 
@@ -9487,7 +9487,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType(C
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoChainType
 
-// @f4 0x14237c7a0
+// @f4 0x14237c7a0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoVertexType {
 struct MonoVertexType
 {
@@ -9518,7 +9518,7 @@ MonoVertexType* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoVertexType(O
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_MonoVertexType
 
-// @f4 0x14237c7e0
+// @f4 0x14237c7e0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonotoneType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_MonotoneType(void* self, uint64_t index);
 
@@ -9541,7 +9541,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_MonotoneType(Cls_14237c7e0*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_MonotoneType
 
-// @f4 0x14237c820
+// @f4 0x14237c820  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OuterEdgeType {
 struct OuterEdgeType
 {
@@ -9572,7 +9572,7 @@ OuterEdgeType* Scaleform_Render_ArrayPaged_dataPtr_OuterEdgeType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OuterEdgeType
 
-// @f4 0x14237c860
+// @f4 0x14237c860  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_PathType {
 struct PathType
 {
@@ -9603,7 +9603,7 @@ PathType* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_PathType(Object* objec
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_PathType
 
-// @f4 0x14237c8a0
+// @f4 0x14237c8a0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_PendingEndType {
 // Scaleform_Render_ArrayPaged_dataPtr_PendingEndType: returns the slot for the next element of a paged array (16 entries of 16
 // bytes per page), adding a page when needed.
@@ -9635,7 +9635,7 @@ PendingEndType* PagedArray::Scaleform_Render_ArrayPaged_dataPtr_PendingEndType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_PendingEndType
 
-// @f4 0x14237c8e0
+// @f4 0x14237c8e0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ScanChainType {
 struct ScanChainType
 {
@@ -9666,7 +9666,7 @@ ScanChainType* Scaleform_Render_ArrayPaged_dataPtr_ScanChainType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ScanChainType
 
-// @f4 0x14237c930
+// @f4 0x14237c930  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_SrcVertexType {
 struct PagedStorage {
     void* heap;
@@ -9689,7 +9689,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Tessellator_SrcVertexType(PagedSto
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Tessellator_SrcVertexType
 
-// @f4 0x14237c970
+// @f4 0x14237c970  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StarVertexType {
 struct PagedStorage {
     void* heap;
@@ -9712,7 +9712,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_StarVertexType(PagedStorage* stora
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StarVertexType
 
-// @f4 0x14237c9b0
+// @f4 0x14237c9b0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerEdgeType {
 struct PagedStorage {
     void* heap;
@@ -9735,7 +9735,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_StrokerEdgeType(PagedStorage* stor
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerEdgeType
 
-// @f4 0x14237c9f0
+// @f4 0x14237c9f0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_dataPtr {
 extern "C" void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_allocPage(void* self, uint64_t index);
 
@@ -9759,7 +9759,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_dataP
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_dataPtr
 
-// @f4 0x14237ca30
+// @f4 0x14237ca30  Scaleform/render/render_containers.h:271
 extern "C" void Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_allocPage(void* self, uint64_t index);
 
 struct Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_dataPtr_Struct {
@@ -9782,7 +9782,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_da
     return reinterpret_cast<void*>(base + static_cast<uint64_t>(low) * 20);
 }
 
-// @f4 0x14237ca80
+// @f4 0x14237ca80  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpEdgeAAType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_TmpEdgeAAType(void* self, uint64_t index);
 
@@ -9808,7 +9808,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_TmpEdgeAAType(Cls_14237ca80
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpEdgeAAType
 
-// @f4 0x14237cad0
+// @f4 0x14237cad0  Scaleform/render/Render_Tessellator.cpp:435
 namespace ns_Scaleform_Render_Tessellator_decomposePath {
 // src: PC_PDB_2019 0x14237cad0
 // Scaleform::Render::Tessellator::decomposePath(const PathType&), from
@@ -10058,7 +10058,7 @@ void Tessellator::decomposePath(const PathType& path)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_decomposePath
 
-// @f4 0x14237cd50
+// @f4 0x14237cd50  Scaleform/render/Render_Tessellator.cpp:3504
 namespace ns_Scaleform_Render_Tessellator_emitStrokerTrapezoid {
 // src: PC_PDB_2019 0x14237cd50 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, slot 0)
@@ -10168,7 +10168,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_emitStrokerTrapezoid
 
-// @f4 0x14237ce70
+// @f4 0x14237ce70  Scaleform/render/Render_Tessellator.cpp:3519
 namespace ns_Scaleform_Render_Tessellator_emitStrokerVertex {
 struct TessVertex
 {
@@ -10223,7 +10223,7 @@ void Tessellator::Scaleform_Render_Tessellator_emitStrokerVertex(float x, float 
 }
 }   // namespace ns_Scaleform_Render_Tessellator_emitStrokerVertex
 
-// @f4 0x14237cf20
+// @f4 0x14237cf20  Scaleform/render/Render_Tessellator.cpp:2780
 namespace ns_Scaleform_Render_Tessellator_emitTriangles {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -10795,7 +10795,7 @@ void Tessellator::emitTriangles()
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_emitTriangles
 
-// @f4 0x14237dcc0
+// @f4 0x14237dcc0  Scaleform/render/Render_Tessellator.cpp:2135
 namespace ns_Scaleform_Render_Tessellator_emitVertex {
 // src: PC_PDB_2019 0x14237dcc0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots, template arguments)
@@ -10910,7 +10910,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_emitVertex
 
-// @f4 0x14237de50
+// @f4 0x14237de50  Scaleform/render/Render_Tessellator.cpp:2294
 namespace ns_Scaleform_Render_Tessellator_emitVertex_bool {
 // src: PC_PDB_2019 0x14237de50
 
@@ -11063,7 +11063,7 @@ unsigned int Tessellator::emitVertex(unsigned int meshIdx, unsigned int ver, uns
 }
 }   // namespace ns_Scaleform_Render_Tessellator_emitVertex_bool
 
-// @f4 0x14237e160
+// @f4 0x14237e160  Scaleform/render/Render_Tessellator.cpp:855
 namespace ns_Scaleform_Render_Tessellator_growMonotone_MonotoneType {
 // src: PC_PDB_2019 0x14237e160
 
@@ -11150,7 +11150,7 @@ void Tessellator::growMonotone(MonotoneType* m, unsigned int vertex) {
 }
 }   // namespace ns_Scaleform_Render_Tessellator_growMonotone_MonotoneType
 
-// @f4 0x14237e570
+// @f4 0x14237e570  Scaleform/render/Render_Tessellator.cpp:926
 namespace ns_Scaleform_Render_Tessellator_growMonotone_ScanChainType {
 namespace Scaleform
 {
@@ -11373,7 +11373,7 @@ void Scaleform::Render::Tessellator::growMonotone(
 }
 }   // namespace ns_Scaleform_Render_Tessellator_growMonotone_ScanChainType
 
-// @f4 0x14237e810
+// @f4 0x14237e810  Scaleform/render/Render_Tessellator.cpp:1878
 namespace ns_Scaleform_Render_Tessellator_monotonize {
 namespace Scaleform {
 namespace Render {
@@ -11669,7 +11669,7 @@ void Tessellator::monotonize()
 }
 }   // namespace ns_Scaleform_Render_Tessellator_monotonize
 
-// @f4 0x14237ec40
+// @f4 0x14237ec40  Scaleform/render/Render_Tessellator.cpp:3058
 namespace ns_Scaleform_Render_Tessellator_moveVertexAA {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -11878,7 +11878,7 @@ void Tessellator::moveVertexAA(const TessVertex& refVer, TessVertex* aaVer,
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_moveVertexAA
 
-// @f4 0x14237ee30
+// @f4 0x14237ee30  Scaleform/render/Render_Tessellator.cpp:1500
 namespace ns_Scaleform_Render_Tessellator_nextChainInBundle {
 struct Tessellator {
     uint8_t unk00[0x230];
@@ -11939,7 +11939,7 @@ extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* 
 }
 }   // namespace ns_Scaleform_Render_Tessellator_nextChainInBundle
 
-// @f4 0x14237eef0
+// @f4 0x14237eef0  Scaleform/render/Render_Tessellator.cpp:556
 namespace ns_Scaleform_Render_Tessellator_nextScanbeam {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp, Tessellator::nextScanbeam
 // src: PC_PDB_2019 0x14237eef0
@@ -12322,7 +12322,7 @@ unsigned Tessellator::nextScanbeam(CoordType yb, CoordType yt,
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_nextScanbeam
 
-// @f4 0x14237f7f0
+// @f4 0x14237f7f0  Scaleform/render/Render_Tessellator.cpp:512
 namespace ns_Scaleform_Render_Tessellator_perceiveStyles {
 // src: PC_PDB_2019 0x14237f7f0
 
@@ -12393,7 +12393,7 @@ void Tessellator::Scaleform_Render_Tessellator_perceiveStyles(const NodeList* ae
 }
 }   // namespace ns_Scaleform_Render_Tessellator_perceiveStyles
 
-// @f4 0x14237f930
+// @f4 0x14237f930  Scaleform/render/Render_Tessellator.cpp:3750
 namespace ns_Scaleform_Render_Tessellator_processEdgeAA {
 extern const float real_f149f2ca;
 
@@ -12632,7 +12632,7 @@ void Tessellator::processEdgeAA()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_processEdgeAA
 
-// @f4 0x14237fe90
+// @f4 0x14237fe90  Scaleform/render/Render_Tessellator.cpp:2579
 namespace ns_Scaleform_Render_Tessellator_processFan {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp:2578, Tessellator::processFan
 
@@ -13379,7 +13379,7 @@ void Tessellator::processFan(unsigned start, unsigned end)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_processFan
 
-// @f4 0x142380900
+// @f4 0x142380900  Scaleform/render/Render_Tessellator.cpp:1825
 namespace ns_Scaleform_Render_Tessellator_processInterior {
 // src: PC_PDB_2019 0x142380900 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, slot 0)
@@ -13500,7 +13500,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_processInterior
 
-// @f4 0x142380a90
+// @f4 0x142380a90  Scaleform/render/Render_Tessellator.cpp:3638
 namespace ns_Scaleform_Render_Tessellator_processStrokerEdges {
 namespace Scaleform {
 namespace Alg {
@@ -13715,7 +13715,7 @@ void Tessellator::processStrokerEdges()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_processStrokerEdges
 
-// @f4 0x142380f70
+// @f4 0x142380f70  Scaleform/render/Render_Tessellator.cpp:893
 void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m + 0x8);
@@ -13770,7 +13770,7 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
     return;
 }
 
-// @f4 0x142380ff0
+// @f4 0x142380ff0  Scaleform/render/Render_Tessellator.cpp:994
 namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType {
 uint64_t Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
 
@@ -13808,7 +13808,7 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,i
 }
 }   // namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType
 
-// @f4 0x142381090
+// @f4 0x142381090  Scaleform/render/Render_Tessellator.cpp:972
 namespace ns_Scaleform_Render_Tessellator_replaceMonotone_ScanChainType {
 extern "C" void* Scaleform_Render_Tessellator_startMonotone(void* context, uint32_t flags);
 
@@ -13875,7 +13875,7 @@ void Scaleform_Render_Tessellator_replaceMonotone_ScanChainType(void* context, S
 }
 }   // namespace ns_Scaleform_Render_Tessellator_replaceMonotone_ScanChainType
 
-// @f4 0x142381220
+// @f4 0x142381220  Scaleform/render/Render_Tessellator.cpp:1980
 namespace ns_Scaleform_Render_Tessellator_setMesh {
 // src: PC_PDB_2019 0x142381220 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, slot 0, enum value)
@@ -14034,7 +14034,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_setMesh
 
-// @f4 0x142381360
+// @f4 0x142381360  Scaleform/render/Render_Tessellator.cpp:2019
 namespace ns_Scaleform_Render_Tessellator_setMesh_2 {
 namespace Scaleform {
 
@@ -14214,7 +14214,7 @@ uint32_t Tessellator::setMesh(uint32_t style1, uint32_t style2) {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_setMesh_2
 
-// @f4 0x142381650
+// @f4 0x142381650  Scaleform/render/Render_Tessellator.cpp:535
 namespace ns_Scaleform_Render_Tessellator_setupIntersections {
 // src: PC_PDB_2019 0x142381650 (function name, class names)
 // src: PDB 1.10.155 (members, layouts, base classes, template arguments, slot 0, helper names)
@@ -14305,7 +14305,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_setupIntersections
 
-// @f4 0x142381770
+// @f4 0x142381770  Scaleform/render/Render_Tessellator.cpp:2189
 namespace ns_Scaleform_Render_Tessellator_splitMesh {
 namespace Scaleform {
 namespace Alg {
@@ -14525,7 +14525,7 @@ void Tessellator::splitMesh(TessMesh* mesh)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_splitMesh
 
-// @f4 0x142381e70
+// @f4 0x142381e70  Scaleform/render/Render_Tessellator.cpp:952
 namespace ns_Scaleform_Render_Tessellator_startMonotone {
 namespace Scaleform { namespace Render {
 template <class T, unsigned SzShift, unsigned PageSize>
@@ -14576,7 +14576,7 @@ Tessellator::MonotoneType* Tessellator::startMonotone(unsigned int style)
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_startMonotone
 
-// @f4 0x142381f20
+// @f4 0x142381f20  Scaleform/render/Render_Tessellator.cpp:961
 namespace ns_Scaleform_Render_Tessellator_startMonotone_ScanChainType {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -14861,7 +14861,7 @@ void Tessellator::startMonotone(ScanChainType* scan, unsigned vertex)
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_startMonotone_ScanChainType
 
-// @f4 0x142382150
+// @f4 0x142382150  Scaleform/render/Render_Tessellator.cpp:1809
 namespace ns_Scaleform_Render_Tessellator_swapChains {
 // src: PC_PDB_2019 0x142382150 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, template arguments, Alg::Swap)
@@ -14953,7 +14953,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Tessellator_swapChains
 
-// @f4 0x142384160
+// @f4 0x142384160  Scaleform/render/Render_Tessellator.cpp:3139
 namespace ns_Scaleform_Render_Tessellator_triangleRatio {
 namespace Scaleform {
 namespace Render {
@@ -15078,7 +15078,7 @@ float Tessellator::triangleRatio(MonoVertexType* m1, MonoVertexType* m2, MonoVer
 }
 }   // namespace ns_Scaleform_Render_Tessellator_triangleRatio
 
-// @f4 0x142384200
+// @f4 0x142384200  Scaleform/render/Render_Tessellator.cpp:3287
 namespace ns_Scaleform_Render_Tessellator_triangulateMonotoneAA {
 // src: PC_PDB_2019 0x142384200
 // Scaleform::Render::Tessellator::triangulateMonotoneAA(MonotoneType*),
@@ -15511,7 +15511,7 @@ void Tessellator::triangulateMonotoneAA(MonotoneType* m)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Tessellator_triangulateMonotoneAA
 
-// @f4 0x142384480
+// @f4 0x142384480  Scaleform/render/Render_Tessellator.cpp:3152
 namespace ns_Scaleform_Render_Tessellator_triangulateMountainAA {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp, Tessellator::triangulateMountainAA
 // src: PC_PDB_2019 0x142384480
@@ -15769,7 +15769,7 @@ void Tessellator::triangulateMountainAA()
 }}
 }   // namespace ns_Scaleform_Render_Tessellator_triangulateMountainAA
 
-// @f4 0x142384e40
+// @f4 0x142384e40  Scaleform/render/Render_Tessellator.cpp:3382
 namespace ns_Scaleform_Render_Tessellator_unflipTriangles {
 namespace Scaleform {
 namespace Render {

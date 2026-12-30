@@ -62,7 +62,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140cc0a60
+// @f4 0x140cc0a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -84,7 +84,7 @@ bool RadioManager_lambda_3917b636_operator_call(HandleOwner* owner, void** aHand
 }
 }   // namespace ns_RadioManager_lambda_3917b636_operator_call
 
-// @f4 0x140cc0ab0
+// @f4 0x140cc0ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -104,7 +104,7 @@ bool RadioManager_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_RadioManager_lambda_4b841932_operator_call
 
-// @f4 0x140cc0b00
+// @f4 0x140cc0b00  game/misc/RadioManager.cpp:1617
 namespace ns_RadioManager_InitSDM {
 // Thread-local state word used while the object registrations run.
 extern __declspec(thread) int etMemContextS;
@@ -127,7 +127,7 @@ void RadioManager_InitSDM()
 }
 }   // namespace ns_RadioManager_InitSDM
 
-// @f4 0x140cc0b60
+// @f4 0x140cc0b60  game/misc/RadioManager.cpp:1624
 namespace ns_RadioManager_KillSDM {
 extern __declspec(thread) int etMemContextS;
 extern unsigned char TheLoadGameListener[];
@@ -147,7 +147,7 @@ void RadioManager_KillSDM()
 }
 }   // namespace ns_RadioManager_KillSDM
 
-// @f4 0x140cc0e80
+// @f4 0x140cc0e80  game/misc/RadioManager.cpp:1935
 namespace ns_RadioManager_SaveGame {
 struct Local18;
 struct Local10;
@@ -179,7 +179,7 @@ void RadioManager_SaveGame(unsigned __int64 apSaveGameBuffer)
 }
 }   // namespace ns_RadioManager_SaveGame
 
-// @f4 0x140cc10b0
+// @f4 0x140cc10b0  game/misc/RadioManager.cpp:1945
 namespace ns_RadioManager_Revert {
 void RadioManager_Reset(int value);
 
@@ -189,7 +189,7 @@ void RadioManager_Revert()
 }
 }   // namespace ns_RadioManager_Revert
 
-// @f4 0x140cc10c0
+// @f4 0x140cc10c0  game/misc/RadioManager.cpp:1759
 namespace ns_RadioManager_RegisterRadioTransmitter {
 class TESObjectREFR;
 void RegisterRadioTransmitterImpl(void*, void*, void*, unsigned char);
@@ -200,7 +200,7 @@ void RadioManager_RegisterRadioTransmitter(void* arTransmitterRef, void* auiQues
 }
 }   // namespace ns_RadioManager_RegisterRadioTransmitter
 
-// @f4 0x140cc1860
+// @f4 0x140cc1860  game/misc/RadioManager.cpp:2545
 namespace ns_RadioManager_QInvalidStation {
 // Returns zero.
 float RadioManager_QInvalidStation()
@@ -209,7 +209,7 @@ float RadioManager_QInvalidStation()
 }
 }   // namespace ns_RadioManager_QInvalidStation
 
-// @f4 0x140cc1870
+// @f4 0x140cc1870  game/misc/RadioManager.cpp:1952
 namespace ns_RadioManager_EnumeratePlayerDiscoveredStations {
 extern unsigned char DiscoveredFreqs[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -257,7 +257,7 @@ __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 }
 }   // namespace ns_RadioManager_EnumeratePlayerDiscoveredStations
 
-// @f4 0x140cc1950
+// @f4 0x140cc1950  game/misc/RadioManager.cpp:2553
 namespace ns_RadioManager_GetRadioStationName {
 extern uint8_t RadioStateLock;
 extern uint8_t TransmitterMap_at_8;
@@ -288,7 +288,7 @@ void* RadioManager_GetRadioStationName(float afFrequency)
 }
 }   // namespace ns_RadioManager_GetRadioStationName
 
-// @f4 0x140cc19d0
+// @f4 0x140cc19d0  game/misc/RadioManager.cpp:1964
 namespace ns_RadioManager_TunePlayerRadio {
 struct StackObj60
 {
@@ -318,7 +318,7 @@ void RadioManager_TunePlayerRadio(float afFreq, bool apArg2)
 }
 }   // namespace ns_RadioManager_TunePlayerRadio
 
-// @f4 0x140cc1a60
+// @f4 0x140cc1a60  game/misc/RadioManager.cpp:2175
 namespace ns_RadioManager_QCurrentPlayerFreq {
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockRead(void* lock);
@@ -340,7 +340,7 @@ extern "C" float RadioManager_QCurrentPlayerFreq()
 }
 }   // namespace ns_RadioManager_QCurrentPlayerFreq
 
-// @f4 0x140cc1ab0
+// @f4 0x140cc1ab0  game/misc/RadioManager.cpp:2184
 namespace ns_RadioManager_IsPlayerInOuterRange {
 extern char RadioStateLock;
 extern void* pPipboyReceiver;
@@ -371,7 +371,7 @@ bool RadioManager_IsPlayerInOuterRange(float afTestFreq)
 }
 }   // namespace ns_RadioManager_IsPlayerInOuterRange
 
-// @f4 0x140cc1cf0
+// @f4 0x140cc1cf0  game/misc/RadioManager.cpp:2222
 namespace ns_RadioManager_QPlayerRadioEnabled {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
@@ -393,7 +393,7 @@ extern "C" bool RadioManager_QPlayerRadioEnabled()
 }
 }   // namespace ns_RadioManager_QPlayerRadioEnabled
 
-// @f4 0x140cc2830
+// @f4 0x140cc2830  game/misc/RadioManager.cpp:2157
 namespace ns_RadioManager_StopSceneSounds {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -436,7 +436,7 @@ void RadioManager_StopSceneSounds(int auiSceneID)
 }
 }   // namespace ns_RadioManager_StopSceneSounds
 
-// @f4 0x140cc28b0
+// @f4 0x140cc28b0  game/misc/RadioManager.cpp:2374
 namespace ns_RadioManager_GetIsAnyoneListening {
 struct TESObjectREFR; // src: PDB 1.10.155
 
@@ -468,7 +468,7 @@ bool __fastcall RadioManager_GetIsAnyoneListening(TESObjectREFR& arTransmitterRe
 }
 }   // namespace ns_RadioManager_GetIsAnyoneListening
 
-// @f4 0x140cc2900
+// @f4 0x140cc2900  game/misc/RadioManager.cpp:2384
 namespace ns_RadioManager_GetIsSceneSoundPlayingNow {
 
 extern BSReadWriteLock RadioStateLock;
@@ -596,7 +596,7 @@ bool GetIsSceneSoundPlayingNow(unsigned auiSceneID, TESObjectREFR &arTransmitter
 }
 }   // namespace ns_RadioManager_GetIsSceneSoundPlayingNow
 
-// @f4 0x140cc2b30
+// @f4 0x140cc2b30  game/misc/RadioManager.cpp:2407
 namespace ns_RadioManager_GetSceneSoundState {
 class TESObjectREFR;
 
@@ -850,7 +850,7 @@ void GetSceneSoundState(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef
 }
 }   // namespace ns_RadioManager_GetSceneSoundState
 
-// @f4 0x140cc2ce0
+// @f4 0x140cc2ce0  game/misc/RadioManager.cpp:2434
 namespace ns_RadioManager_GetSceneSoundID {
 extern BSSpinLock RadioStateLock;
 extern void BSReadWriteLock_LockForRead(BSSpinLock *);
@@ -975,7 +975,7 @@ unsigned RadioManager_GetSceneSoundID(unsigned auiSceneID, Reference *arTransmit
 }
 }   // namespace ns_RadioManager_GetSceneSoundID
 
-// @f4 0x140cc2f00
+// @f4 0x140cc2f00  game/misc/RadioManager.cpp:2457
 namespace ns_RadioManager_GetSceneSoundDuration {
 extern BSSpinLock RadioStateLock;
 extern void BSReadWriteLock_LockForRead(BSSpinLock *);
@@ -1099,7 +1099,7 @@ void *RadioManager_GetSceneSoundDuration(unsigned auiSceneID, Reference *arTrans
 }
 }   // namespace ns_RadioManager_GetSceneSoundDuration
 
-// @f4 0x140cc3580
+// @f4 0x140cc3580  game/misc/RadioManager.cpp:2574
 namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink {
 // src: reasoned name
 
@@ -1112,7 +1112,7 @@ void* RadioManager_RegisterPipboyFrequencyDetectionSink(char* aSink)
 }
 }   // namespace ns_RadioManager_RegisterPipboyFrequencyDetectionSink
 
-// @f4 0x140cc35a0
+// @f4 0x140cc35a0  game/misc/RadioManager.cpp:2581
 namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink {
 // src: reasoned name
 
@@ -1125,7 +1125,7 @@ void* RadioManager_UnregisterPipboyFrequencyDetectionSink(char* aSink)
 }
 }   // namespace ns_RadioManager_UnregisterPipboyFrequencyDetectionSink
 
-// @f4 0x140cc35c0
+// @f4 0x140cc35c0  game/misc/RadioManager.cpp:2588
 namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink {
 // src: reasoned name
 
@@ -1138,7 +1138,7 @@ void* RadioManager_RegisterPipboyTransmitterDetectionSink(char* apSink)
 }
 }   // namespace ns_RadioManager_RegisterPipboyTransmitterDetectionSink
 
-// @f4 0x140cc35e0
+// @f4 0x140cc35e0  game/misc/RadioManager.cpp:2595
 namespace ns_RadioManager_UnregisterPipboyTransmitterDetectionSink {
 extern char PipboyTransmitterDetectionEventSource;
 void BSTEventSource_UnregisterSink_RadioManager(void *global, void *object);
@@ -1146,7 +1146,7 @@ void BSTEventSource_UnregisterSink_RadioManager(void *global, void *object);
 void RadioManager_UnregisterPipboyTransmitterDetectionSink(void *apSink) { BSTEventSource_UnregisterSink_RadioManager(&PipboyTransmitterDetectionEventSource, apSink); }
 }   // namespace ns_RadioManager_UnregisterPipboyTransmitterDetectionSink
 
-// @f4 0x140cc3600
+// @f4 0x140cc3600  game/misc/RadioManager.cpp:2602
 namespace ns_RadioManager_RegisterPipboyRadioTuningSink {
 // src: reasoned name
 
@@ -1159,7 +1159,7 @@ void* RadioManager_RegisterPipboyRadioTuningSink(char* aSink)
 }
 }   // namespace ns_RadioManager_RegisterPipboyRadioTuningSink
 
-// @f4 0x140cc3620
+// @f4 0x140cc3620  game/misc/RadioManager.cpp:2609
 namespace ns_RadioManager_UnregisterPipboyRadioTuningSink {
 // src: reasoned name
 
@@ -1172,7 +1172,7 @@ void* RadioManager_UnregisterPipboyRadioTuningSink(char* aSink)
 }
 }   // namespace ns_RadioManager_UnregisterPipboyRadioTuningSink
 
-// @f4 0x140cc3640
+// @f4 0x140cc3640  game/misc/RadioManager.cpp:1104
 namespace ns_SceneChannel_Handles_Stop {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, uint32_t value);
@@ -1201,14 +1201,14 @@ extern "C" void SceneChannel_Handles_Stop(Handles* self, uint16_t ausFadeMS)
 }
 }   // namespace ns_SceneChannel_Handles_Stop
 
-// @f4 0x140cc36d0
+// @f4 0x140cc36d0  game/misc/RadioManager.cpp:1154
 namespace ns_SceneChannel_dtor {
 void BSTScatterTableBase_KillTable_lambda_90003d2a(void* list, void* out, bool flag);
 void BSTScatterTableBase_dtor_Handles(void* list);
 void FlushList(char* self) { char* list = self + 8; { char tmp[8]; BSTScatterTableBase_KillTable_lambda_90003d2a(list, tmp, true); } BSTScatterTableBase_dtor_Handles(list); }
 }   // namespace ns_SceneChannel_dtor
 
-// @f4 0x140cc3700
+// @f4 0x140cc3700  game/misc/RadioManager.cpp:1124
 namespace ns_SceneChannel_UpdateMusicState {
 
 namespace BSAudioUtil {
@@ -1239,7 +1239,7 @@ void SceneChannel::UpdateMusicState(BSSoundHandle& arhMusic) {
 }
 }   // namespace ns_SceneChannel_UpdateMusicState
 
-// @f4 0x140cc3780
+// @f4 0x140cc3780  game/misc/RadioManager.cpp:1145
 namespace ns_SceneChannel_GetBestHandles {
 // addr: 0x140cc3780
 // src: reasoned from PC_PDB_2019 0x140cc3780 (SceneChannel::GetBestHandles)
@@ -1293,7 +1293,7 @@ void SceneChannel::GetBestHandles(Handles* arOutHandles)
 }
 }   // namespace ns_SceneChannel_GetBestHandles
 
-// @f4 0x140cc3800
+// @f4 0x140cc3800  game/misc/RadioManager.cpp:1164
 namespace ns_TransmitterData_dtor {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -1416,7 +1416,7 @@ namespace
 }
 }   // namespace ns_TransmitterData_dtor
 
-// @f4 0x140cc3a00
+// @f4 0x140cc3a00  game/misc/RadioManager.cpp:1576
 namespace ns_ReceiverData_RecalcTunedFreq {
 struct Object;
 
@@ -1447,7 +1447,7 @@ float ReceiverData_RecalcTunedFreq(Object* self)
 }
 }   // namespace ns_ReceiverData_RecalcTunedFreq
 
-// @f4 0x140cc3b20
+// @f4 0x140cc3b20  game/misc/RadioManager.cpp:1208
 namespace ns_ReceiverData_StopStatic {
 uint8_t BSSoundHandle_IsValid(char*);
 void BSSoundHandle_Release(char*, uint32_t);
@@ -1462,7 +1462,7 @@ void ReceiverData_StopStatic(char* self)
 }
 }   // namespace ns_ReceiverData_StopStatic
 
-// @f4 0x140cc4400
+// @f4 0x140cc4400  game/misc/RadioManager.cpp:1605
 namespace ns_ReceiverData_ClearRangeMap {
 
 // One chained hash-table slot.
@@ -1522,7 +1522,7 @@ void ReceiverData::ClearRangeMap()
 }
 }   // namespace ns_ReceiverData_ClearRangeMap
 
-// @f4 0x140cc4800
+// @f4 0x140cc4800  game/misc/RadioManager.cpp:377
 namespace ns_GetTransmitterData {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" bool TESObjectREFR_GetTransmitterData(void* self, void* arg);
@@ -1547,7 +1547,7 @@ extern "C" bool GetTransmitterData(void* ahTransRef, void* arData)
 }
 }   // namespace ns_GetTransmitterData
 
-// @f4 0x140cc4880
+// @f4 0x140cc4880  game/misc/RadioManager.cpp:394
 namespace ns_SetSoundPositionFromReceiver {
 // Resolves the source object and writes it to the out pointer.
 // src: traced callee
@@ -1612,7 +1612,7 @@ void SetSoundPositionFromReceiver(void* arHandle, void* ahReceiverRef)
 }
 }   // namespace ns_SetSoundPositionFromReceiver
 
-// @f4 0x140cc4910
+// @f4 0x140cc4910  game/misc/RadioManager.cpp:411
 namespace ns_GetActiveReceivers {
 void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(char*, void*);
 extern char ReceiverMap_at_8[];
@@ -1634,7 +1634,7 @@ uint32_t GetActiveReceivers(char* arTransData, char* arRcvrA)
 }
 }   // namespace ns_GetActiveReceivers
 
-// @f4 0x140cc4970
+// @f4 0x140cc4970  game/misc/RadioManager.cpp:413
 namespace ns_RadioManager_lambda_4eb2a017_operator_call {
 // The predicate that decides whether a candidate object joins the collection.  src: reasoned name
 extern "C" bool ReceiverData_ActivelyReceives(void* object, void* parameter);
@@ -1679,7 +1679,7 @@ int CollectMatchingPointer(void* context, void* unused, void* apRcvrData)
 }
 }   // namespace ns_RadioManager_lambda_4eb2a017_operator_call
 
-// @f4 0x140cc4a00
+// @f4 0x140cc4a00  game/misc/RadioManager.cpp:426
 namespace ns_GetFirstActiveReceiver {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned int auiVal, unsigned int auiStart);
@@ -1777,7 +1777,7 @@ ReceiverData* GetFirstActiveReceiver(ObjectRefHandle ahTransRef)
 }
 }   // namespace ns_GetFirstActiveReceiver
 
-// @f4 0x140cc4af0
+// @f4 0x140cc4af0  game/misc/RadioManager.cpp:432
 namespace ns_RadioManager_lambda_5d8f05d7_operator_call {
 uint64_t ReceiverData_ActivelyReceives(uint64_t, uint64_t);
 
@@ -1794,7 +1794,7 @@ bool RadioManager_lambda_5d8f05d7_operator_call(uint64_t *self,uint64_t argument
 }
 }   // namespace ns_RadioManager_lambda_5d8f05d7_operator_call
 
-// @f4 0x140cc4b40
+// @f4 0x140cc4b40  game/misc/RadioManager.cpp:469
 namespace ns_StopHandlesForReceiver {
 namespace BSContainer
 {
@@ -1911,7 +1911,7 @@ void StopHandlesForReceiver(ReceiverData& arRcvrData, bool abStaticToo)
 void (*const DAT_StopHandlesForReceiver)(ReceiverData&, bool) = StopHandlesForReceiver;
 }   // namespace ns_StopHandlesForReceiver
 
-// @f4 0x140cc4c30
+// @f4 0x140cc4c30  game/misc/RadioManager.cpp:471
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_RadioManager_lambda_cfe156ac_operator_call {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -2343,7 +2343,7 @@ BSContainer::ForEachResult lambda_cfe156acb178deb52b9705221a9fccdd::operator()(c
 }   // namespace ns_RadioManager_lambda_cfe156ac_operator_call
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140cc4e40
+// @f4 0x140cc4e40  game/misc/RadioManager.cpp:473
 namespace ns_RadioManager_lambda_d6be22a3_operator_call {
 struct SoundData
 {
@@ -2416,7 +2416,7 @@ int RadioManager_lambda_d6be22a3_operator_call(Closure* closure, void*, ChannelO
 }
 }   // namespace ns_RadioManager_lambda_d6be22a3_operator_call
 
-// @f4 0x140cc4f00
+// @f4 0x140cc4f00  game/misc/RadioManager.cpp:500
 namespace ns_SyncToTransmitter {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -2643,7 +2643,7 @@ bool SyncToTransmitter(A0xa30a2e76::ReceiverData& arNewRcvrData, A0xa30a2e76::Tr
 }
 }   // namespace ns_SyncToTransmitter
 
-// @f4 0x140cc4fd0
+// @f4 0x140cc4fd0  game/misc/RadioManager.cpp:503
 // Two values carried by the visitor.
 struct VisitorPair {
     void* first;
@@ -2674,7 +2674,7 @@ int VisitEntryChildren(const VisitorPair* pair, void* unused, VisitedEntry* entr
     return 1;
 }
 
-// @f4 0x140cc5430
+// @f4 0x140cc5430  game/misc/RadioManager.cpp:516
 namespace ns_RadioManager_lambda_5e42481a_operator_call {
 // addr: 0x140cc5430
 // src: PC_PDB_2019 0x140cc5430
@@ -2791,7 +2791,7 @@ void RadioManager_lambda_5e42481a_operator_call(SetupSoundClosure* apClosure, BS
 }
 }   // namespace ns_RadioManager_lambda_5e42481a_operator_call
 
-// @f4 0x140cc5540
+// @f4 0x140cc5540  game/misc/RadioManager.cpp:558
 namespace ns_TrySyncPlayback {
 void BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(char*, void*);
 extern char TransmitterMap_at_8[];
@@ -2814,7 +2814,7 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
 }
 }   // namespace ns_TrySyncPlayback
 
-// @f4 0x140cc55a0
+// @f4 0x140cc55a0  game/misc/RadioManager.cpp:562
 namespace ns_RadioManager_lambda_8f3db67f_operator_call {
 extern bool ReceiverData_ActivelyReceives(void* receiver, void* apTransData);
 extern bool SyncToTransmitter(void* receiver, void* apTransData);
@@ -2833,7 +2833,7 @@ int RadioManager_lambda_8f3db67f_operator_call(RadioSyncCapture* self, void* __f
 }
 }   // namespace ns_RadioManager_lambda_8f3db67f_operator_call
 
-// @f4 0x140cc5600
+// @f4 0x140cc5600  game/misc/RadioManager.cpp:575
 namespace ns_InitPipboyReceiver {
 struct Object;
 struct Object2;
@@ -2906,7 +2906,7 @@ void InitPipboyReceiver()
 }
 }   // namespace ns_InitPipboyReceiver
 
-// @f4 0x140cc5700
+// @f4 0x140cc5700  game/misc/RadioManager.cpp:590
 namespace ns_RadioPathSearch {
 class TESObjectREFR;
 
@@ -2938,7 +2938,7 @@ float RadioPathSearch(TESObjectREFR& arTransmitter, TESObjectREFR& arReceiver, f
 }
 }   // namespace ns_RadioPathSearch
 
-// @f4 0x140cc5d60
+// @f4 0x140cc5d60  game/misc/RadioManager.cpp:677
 namespace ns_RadioManager_lambda_a048067f_helper_func_cdecl {
 void RadioManager_lambda_a048067f_operator_call(uint32_t, uint32_t*, void*);
 
@@ -2952,7 +2952,7 @@ void RadioManager_lambda_a048067f_helper_func_cdecl(char* ahTransRef, void* apTr
 }
 }   // namespace ns_RadioManager_lambda_a048067f_helper_func_cdecl
 
-// @f4 0x140cc5e20
+// @f4 0x140cc5e20  game/misc/RadioManager.cpp:984
 namespace ns_PlayDetectionMessage {
 extern "C" uint8_t bFirstUpdate;
 extern "C" const char* sRadioStationDefaultName_uValue_str;
@@ -2978,7 +2978,7 @@ void PlayDetectionMessage(bool abFound, void* apTransRef) {
 }
 }   // namespace ns_PlayDetectionMessage
 
-// @f4 0x140cc5ea0
+// @f4 0x140cc5ea0  game/misc/RadioManager.cpp:1002
 namespace ns_IsAnyOtherDetected {
 
 template <int IndexBits, int AgeBits>
@@ -3196,7 +3196,7 @@ bool IsAnyOtherDetected(ObjectRefHandle aQueryRepeater, ObjectRefHandle aRepeate
 }
 }   // namespace ns_IsAnyOtherDetected
 
-// @f4 0x140cc6030
+// @f4 0x140cc6030  game/misc/RadioManager.cpp:1009
 namespace ns_RadioManager_lambda_16aee748_operator_call {
 struct HandleTable;
 
@@ -3234,7 +3234,7 @@ BSContainer::ForEachResult RadioManager_lambda_16aee748_operator_call(FindOtherA
 }
 }   // namespace ns_RadioManager_lambda_16aee748_operator_call
 
-// @f4 0x140cc63c0
+// @f4 0x140cc63c0  game/misc/RadioManager.cpp:1156
 namespace ns_RadioManager_lambda_90003d2a_operator_call {
 uint8_t BSSoundHandle_IsValid(char*);
 void BSSoundHandle_Release(char*, uint32_t);
@@ -3254,7 +3254,7 @@ uint32_t RadioManager_lambda_90003d2a_operator_call(char* self, char* parameter0
 }
 }   // namespace ns_RadioManager_lambda_90003d2a_operator_call
 
-// @f4 0x140cc6420
+// @f4 0x140cc6420  game/misc/RadioManager.cpp:1159
 namespace ns_RadioManager_lambda_90003d2a_helper_func_cdecl {
 struct Handle
 {
@@ -3286,7 +3286,7 @@ int Owner::RadioManager_lambda_90003d2a_helper_func_cdecl(const HandlePair* arHa
 }
 }   // namespace ns_RadioManager_lambda_90003d2a_helper_func_cdecl
 
-// @f4 0x140cc6480
+// @f4 0x140cc6480  game/misc/RadioManager.cpp:1167
 namespace ns_RadioManager_lambda_11de3acc_operator_call {
 extern unsigned char SceneChannelCache_2[];
 void StaticObjectCache_SceneChannel_32_Release(void*, void*, void*);
@@ -3298,7 +3298,7 @@ int RadioManager_lambda_11de3acc_operator_call(void* apArg1, void* apArg2, void*
 }
 }   // namespace ns_RadioManager_lambda_11de3acc_operator_call
 
-// @f4 0x140cc64b0
+// @f4 0x140cc64b0  game/misc/RadioManager.cpp:1170
 namespace ns_RadioManager_lambda_11de3acc_helper_func_cdecl {
 extern unsigned char SceneChannelCache_2[];
 void StaticObjectCache_SceneChannel_32_Release(void*);
@@ -3310,7 +3310,7 @@ int RadioManager_lambda_11de3acc_helper_func_cdecl()
 }
 }   // namespace ns_RadioManager_lambda_11de3acc_helper_func_cdecl
 
-// @f4 0x140cc6ba0
+// @f4 0x140cc6ba0  game/misc/RadioManager.cpp:1406
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_RadioManager_lambda_e937ea77_operator_call {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -3384,7 +3384,7 @@ void RangeResultWriter::RadioManager_lambda_e937ea77_operator_call(float aDist, 
 }   // namespace ns_RadioManager_lambda_e937ea77_operator_call
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140cc6c80
+// @f4 0x140cc6c80  game/misc/RadioManager.cpp:1507
 class StandIn {
 public:
     void* ptr1;
@@ -3401,7 +3401,7 @@ void* RadioManager_lambda_689284be_ctor(void* rcx, void* rdx, void* r8, void* r9
     return rcx;
 }
 
-// @f4 0x140cc6ca0
+// @f4 0x140cc6ca0  game/misc/RadioManager.cpp:1497
 namespace ns_RadioManager_lambda_689284be_operator_call {
 
 template <int IndexBits, int AgeBits>
@@ -3640,7 +3640,7 @@ BSContainer::ForEachResult RepeaterVisitor::RadioManager_lambda_689284be_operato
 }
 }   // namespace ns_RadioManager_lambda_689284be_operator_call
 
-// @f4 0x140cc6fb0
+// @f4 0x140cc6fb0  game/misc/RadioManager.cpp:1607
 namespace ns_RadioManager_lambda_4ff32c8f_operator_call {
 extern unsigned char RangeInfoCache_2[];
 void StaticObjectCache_RangeInfo_256_Release(void*, void*, void*);
@@ -3652,7 +3652,7 @@ int RadioManager_lambda_4ff32c8f_operator_call(void* apArg1, void* apArg2, void*
 }
 }   // namespace ns_RadioManager_lambda_4ff32c8f_operator_call
 
-// @f4 0x140cc6fe0
+// @f4 0x140cc6fe0  game/misc/RadioManager.cpp:1610
 namespace ns_RadioManager_lambda_4ff32c8f_helper_func_cdecl {
 extern unsigned char RangeInfoCache_2[];
 void StaticObjectCache_RangeInfo_256_Release(void*);
@@ -3664,7 +3664,7 @@ int RadioManager_lambda_4ff32c8f_helper_func_cdecl()
 }
 }   // namespace ns_RadioManager_lambda_4ff32c8f_helper_func_cdecl
 
-// @f4 0x140cc7900
+// @f4 0x140cc7900  game/misc/RadioManager.cpp:1713
 namespace ns_RadioManager_lambda_5013f851_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void RegisterRadioTransmitterImpl(void* self, uint32_t a, void* b, uint32_t c);
@@ -3689,7 +3689,7 @@ extern "C" int RadioManager_lambda_5013f851_operator_call(void* self, void* aRep
 }
 }   // namespace ns_RadioManager_lambda_5013f851_operator_call
 
-// @f4 0x140cc7a80
+// @f4 0x140cc7a80  game/misc/RadioManager.cpp:1786
 namespace ns_RadioManager_lambda_11b8970e_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, uint32_t flags);
@@ -3713,7 +3713,7 @@ extern "C" int RadioManager_lambda_11b8970e_operator_call(void* self, void* aRep
 }
 }   // namespace ns_RadioManager_lambda_11b8970e_operator_call
 
-// @f4 0x140cc7ae0
+// @f4 0x140cc7ae0  game/misc/RadioManager.cpp:1793
 namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
@@ -3739,7 +3739,7 @@ extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(void* self)
 }
 }   // namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl
 
-// @f4 0x140cc7bb0
+// @f4 0x140cc7bb0  game/misc/RadioManager.cpp:1906
 extern unsigned char TransmitterDataCache[];
 void StaticObjectCache_TransmitterData_64_Release(void*, void*, void*);
 
@@ -3749,7 +3749,7 @@ int RadioManager_lambda_a6ccea12_operator_call(void* apArg1, void* apArg2, void*
     return 1;
 }
 
-// @f4 0x140cc7be0
+// @f4 0x140cc7be0  game/misc/RadioManager.cpp:1909
 namespace ns_RadioManager_lambda_a6ccea12_helper_func_cdecl {
 extern unsigned char TransmitterDataCache[];
 void StaticObjectCache_TransmitterData_64_Release(void*);
@@ -3761,7 +3761,7 @@ int RadioManager_lambda_a6ccea12_helper_func_cdecl()
 }
 }   // namespace ns_RadioManager_lambda_a6ccea12_helper_func_cdecl
 
-// @f4 0x140cc7c10
+// @f4 0x140cc7c10  game/misc/RadioManager.cpp:1912
 namespace ns_RadioManager_lambda_7cda01f4_operator_call {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Release(void* self, uint32_t value);
@@ -3779,7 +3779,7 @@ extern "C" int RadioManager_lambda_7cda01f4_operator_call(void* unused, void* un
 }
 }   // namespace ns_RadioManager_lambda_7cda01f4_operator_call
 
-// @f4 0x140cc7c60
+// @f4 0x140cc7c60  game/misc/RadioManager.cpp:1916
 namespace ns_RadioManager_lambda_7cda01f4_helper_func_cdecl {
 uint8_t BSSoundHandle_IsValid(char*);
 void BSSoundHandle_Release(char*, uint32_t);
@@ -3798,7 +3798,7 @@ uint32_t RadioManager_lambda_7cda01f4_helper_func_cdecl(char* parameter0, char* 
 }
 }   // namespace ns_RadioManager_lambda_7cda01f4_helper_func_cdecl
 
-// @f4 0x140cc7cc0
+// @f4 0x140cc7cc0  game/misc/RadioManager.cpp:1922
 namespace ns_RadioManager_lambda_6e35c7d1_operator_call {
 extern unsigned char RepeaterDataCache[];
 void StaticObjectCache_RepeaterData_16_Release(void*, void*, void*);
@@ -3810,7 +3810,7 @@ int RadioManager_lambda_6e35c7d1_operator_call(void* apArg1, void* apArg2, void*
 }
 }   // namespace ns_RadioManager_lambda_6e35c7d1_operator_call
 
-// @f4 0x140cc7cf0
+// @f4 0x140cc7cf0  game/misc/RadioManager.cpp:1925
 namespace ns_RadioManager_lambda_6e35c7d1_helper_func_cdecl {
 extern unsigned char RepeaterDataCache[];
 void StaticObjectCache_RepeaterData_16_Release(void*);
@@ -3822,7 +3822,7 @@ int RadioManager_lambda_6e35c7d1_helper_func_cdecl()
 }
 }   // namespace ns_RadioManager_lambda_6e35c7d1_helper_func_cdecl
 
-// @f4 0x140cc7d30
+// @f4 0x140cc7d30  game/misc/RadioManager.cpp:1936
 namespace ns_RadioManager_lambda_fccf3dca_operator_call {
 // The growing byte buffer a save writes into: the block, its capacity and the
 // number of bytes already used.  src: reasoned name
@@ -3864,7 +3864,7 @@ int32_t WriteFloat(Context* self, float ffreq)
 }
 }   // namespace ns_RadioManager_lambda_fccf3dca_operator_call
 
-// @f4 0x140cc7da0
+// @f4 0x140cc7da0  game/misc/RadioManager.cpp:2163
 namespace ns_RadioManager_lambda_593b10fd_operator_call {
 extern "C" void BSCRC32_GenerateCRC_2(void* self, uint32_t a, uint32_t b);
 extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor(void* self, void* a, void* b, void* c, void* d);
@@ -3895,7 +3895,7 @@ extern "C" uint32_t RadioManager_lambda_593b10fd_operator_call(void** self, uint
 }
 }   // namespace ns_RadioManager_lambda_593b10fd_operator_call
 
-// @f4 0x140cc81e0
+// @f4 0x140cc81e0  game/misc/RadioManager.cpp:2365
 namespace ns_RadioManager_lambda_298336ac_helper_func_cdecl {
 void RadioManager_lambda_298336ac_operator_call(uint32_t, uint32_t*, void*);
 
@@ -3909,7 +3909,7 @@ void RadioManager_lambda_298336ac_helper_func_cdecl(char* ahTransRef, void* apTr
 }
 }   // namespace ns_RadioManager_lambda_298336ac_helper_func_cdecl
 
-// @f4 0x140cc8270
+// @f4 0x140cc8270  game/misc/RadioManager.cpp:2252
 namespace ns_RadioManager_lambda_0eebc84f_operator_call {
 
 template <int IndexBits, int AgeBits>
@@ -4199,7 +4199,7 @@ BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_0eebc84f_oper
 }
 }   // namespace ns_RadioManager_lambda_0eebc84f_operator_call
 
-// @f4 0x140cc8440
+// @f4 0x140cc8440  game/misc/RadioManager.cpp:2322
 namespace ns_RadioManager_lambda_140beac6_operator_call {
 // src: PC_PDB_2019 0x140cc8440 (declaration types; members are read and written at byte offsets)
 
@@ -4228,7 +4228,7 @@ uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, 
 }
 }   // namespace ns_RadioManager_lambda_140beac6_operator_call
 
-// @f4 0x140cc84c0
+// @f4 0x140cc84c0  game/misc/RadioManager.cpp:2272
 namespace ns_RadioManager_lambda_626279af_operator_call {
 
 // The two handles a lookup can fill.  src: reasoned name
@@ -4312,7 +4312,7 @@ int RadioManager_lambda_626279af_operator_call(void** ppOuter, uint32_t uiUnused
 }
 }   // namespace ns_RadioManager_lambda_626279af_operator_call
 
-// @f4 0x140cc85d0
+// @f4 0x140cc85d0  game/misc/RadioManager.cpp:2325
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_RadioManager_lambda_b2753e73_operator_call {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -4605,7 +4605,7 @@ BSContainer::ForEachResult lambda_b2753e73f6e329d8bb95ec5f82725d9a::operator()(B
 }   // namespace ns_RadioManager_lambda_b2753e73_operator_call
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140cc8870
+// @f4 0x140cc8870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_cc24b6d2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -4618,7 +4618,7 @@ bool RadioManager_lambda_cc24b6d2_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RadioManager_lambda_cc24b6d2_operator_call
 
-// @f4 0x140cc88f0
+// @f4 0x140cc88f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_5b38cf02_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -4631,7 +4631,7 @@ bool RadioManager_lambda_5b38cf02_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RadioManager_lambda_5b38cf02_operator_call
 
-// @f4 0x140cc8970
+// @f4 0x140cc8970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_7b7881b3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -4644,7 +4644,7 @@ bool RadioManager_lambda_7b7881b3_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_RadioManager_lambda_7b7881b3_operator_call
 
-// @f4 0x140cc8a00
+// @f4 0x140cc8a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_6c1e2d61_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4657,7 +4657,7 @@ bool RadioManager_lambda_6c1e2d61_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_RadioManager_lambda_6c1e2d61_operator_call
 
-// @f4 0x140cc8a20
+// @f4 0x140cc8a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_6c1e2d61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -4669,7 +4669,7 @@ bool RadioManager_lambda_6c1e2d61_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_RadioManager_lambda_6c1e2d61_helper_func_cdecl
 
-// @f4 0x140cc8a70
+// @f4 0x140cc8a70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_9b75bac5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4689,7 +4689,7 @@ bool RadioManager_lambda_9b75bac5_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_RadioManager_lambda_9b75bac5_operator_call
 
-// @f4 0x140cc8ac0
+// @f4 0x140cc8ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_9b75bac5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4709,7 +4709,7 @@ bool RadioManager_lambda_9b75bac5_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_RadioManager_lambda_9b75bac5_helper_func_cdecl
 
-// @f4 0x140cc8b40
+// @f4 0x140cc8b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_c50c0f65_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4729,7 +4729,7 @@ bool RadioManager_lambda_c50c0f65_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_RadioManager_lambda_c50c0f65_operator_call
 
-// @f4 0x140cc8b90
+// @f4 0x140cc8b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RadioManager_lambda_c50c0f65_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4749,7 +4749,7 @@ bool RadioManager_lambda_c50c0f65_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_RadioManager_lambda_c50c0f65_helper_func_cdecl
 
-// @f4 0x140cc8d40
+// @f4 0x140cc8d40  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_float_RadioManager {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -4767,7 +4767,7 @@ uint32_t BSCRC32_CRC_float_RadioManager(const uint32_t* aData, int aInitialValue
 }
 }   // namespace ns_BSCRC32_CRC_float_RadioManager
 
-// @f4 0x140cc8d60
+// @f4 0x140cc8d60  bscore/BSCRC32.h:88
 namespace ns_BSCRC32_CRC_float_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -4779,7 +4779,7 @@ int BSCRC32_CRC_float_BSIntToType(int* aData, int aInitialValue, void* apUnused)
 }
 }   // namespace ns_BSCRC32_CRC_float_BSIntToType
 
-// @f4 0x140cc8e60
+// @f4 0x140cc8e60  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor {
 struct ScatterTableEntry
 {
@@ -4831,7 +4831,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneChannel_AlwaysMatchExtractValueFunctor
 
-// @f4 0x140cc8f30
+// @f4 0x140cc8f30  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData {
 struct ScatterTableEntry
 {
@@ -4883,7 +4883,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ReceiverData
 
-// @f4 0x140cc9000
+// @f4 0x140cc9000  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Handles {
 // One slot of the table's entry array; free slots have a null next.
 struct Entry {
@@ -4962,7 +4962,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Handles(Table* table, Entry* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Handles
 
-// @f4 0x140cc91b0
+// @f4 0x140cc91b0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TransmitterData {
 struct HashBucketEntry {
     uint32_t key;
@@ -5017,7 +5017,7 @@ done: ;
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TransmitterData
 
-// @f4 0x140cc9280
+// @f4 0x140cc9280  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_Handles {
 struct Handles {
     uint32_t data[4];
@@ -5120,7 +5120,7 @@ void ScatterTable::ConditionalRemoveImpl(void* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_Handles
 
-// @f4 0x140cc9420
+// @f4 0x140cc9420  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_140beac6 {
 struct SceneChannel {
     uint64_t pad00;
@@ -5234,7 +5234,7 @@ void IterScatterTable::PurgeEmptyChannels(OuterCtx* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_140beac6
 
-// @f4 0x140cc96b0
+// @f4 0x140cc96b0  bscore/bstset.h:107
 namespace ns_BSTSetBase_CopyTo_float {
 // 0x140742ec0: releases an array of small entries on "other" and then hands the
 // repacked holder to a helper that works on the block at holder + 8.
@@ -5287,7 +5287,7 @@ void BSTSetBase_CopyTo_float(Holder* holder, Holder* other)
 }
 }   // namespace ns_BSTSetBase_CopyTo_float
 
-// @f4 0x140cc9750
+// @f4 0x140cc9750  bscore/bstarrayalg.h:197
 namespace ns_Find_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -5305,7 +5305,7 @@ int32_t Find_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor(BSTPoi
 }
 }   // namespace ns_Find_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor
 
-// @f4 0x140cc97a0
+// @f4 0x140cc97a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent {
 struct PointerArray {
     void** elements;
@@ -5325,7 +5325,7 @@ int32_t Find_BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent(PointerArra
 }
 }   // namespace ns_Find_BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cc97f0
+// @f4 0x140cc97f0  bscore/bstarrayalg.h:197
 namespace ns_Find_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -5343,7 +5343,7 @@ int32_t Find_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor(BSTPointerArr
 }
 }   // namespace ns_Find_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor
 
-// @f4 0x140cc9840
+// @f4 0x140cc9840  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RadioManager_PipboyRadioTuningEvent {
 struct PointerArray {
     void** elements;
@@ -5363,7 +5363,7 @@ int32_t Find_BSTEventSink_RadioManager_PipboyRadioTuningEvent(PointerArray* arAr
 }
 }   // namespace ns_Find_BSTEventSink_RadioManager_PipboyRadioTuningEvent
 
-// @f4 0x140cc9890
+// @f4 0x140cc9890  bscore/bstarrayalg.h:197
 namespace ns_Find_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -5381,7 +5381,7 @@ int32_t Find_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor(BSTP
 }
 }   // namespace ns_Find_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor
 
-// @f4 0x140cc98e0
+// @f4 0x140cc98e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RadioManager_PipboyTransmitterDetectionEvent {
 struct PointerArray {
     void** elements;
@@ -5401,7 +5401,7 @@ int32_t Find_BSTEventSink_RadioManager_PipboyTransmitterDetectionEvent(PointerAr
 }
 }   // namespace ns_Find_BSTEventSink_RadioManager_PipboyTransmitterDetectionEvent
 
-// @f4 0x140cc9930
+// @f4 0x140cc9930  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_float_CopyValues {
 void BSTScatterTableBase_ForEachImpl_float_CopyValues(void* self, void** value);
 
@@ -5412,7 +5412,7 @@ void BSTSetBase_ForEach_float_CopyValues(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_float_CopyValues
 
-// @f4 0x140cc9950
+// @f4 0x140cc9950  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_11b8970e {
 void BSTScatterTableBase_ForEachImpl_lambda_11b8970e(void* self, void** value);
 
@@ -5423,7 +5423,7 @@ void BSTSetBase_ForEach_lambda_11b8970e(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_11b8970e
 
-// @f4 0x140cc99b0
+// @f4 0x140cc99b0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_5013f851 {
 void BSTScatterTableBase_ForEachImpl_lambda_5013f851(void* self, void** value);
 
@@ -5434,7 +5434,7 @@ void BSTSetBase_ForEach_lambda_5013f851(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_5013f851
 
-// @f4 0x140cc9a90
+// @f4 0x140cc9a90  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_16aee748 {
 void BSTScatterTableBase_ForEachImpl_lambda_16aee748(void* self, void** value);
 
@@ -5445,7 +5445,7 @@ void BSTSetBase_ForEach_lambda_16aee748(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_16aee748
 
-// @f4 0x140cc9b20
+// @f4 0x140cc9b20  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_689284be {
 void BSTScatterTableBase_ForEachImpl_lambda_689284be(void* self, void** value);
 
@@ -5456,7 +5456,7 @@ void BSTSetBase_ForEach_lambda_689284be(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_689284be
 
-// @f4 0x140cc9b70
+// @f4 0x140cc9b70  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_fccf3dca {
 void BSTScatterTableBase_ForEachImpl_lambda_fccf3dca(void* self, void** value);
 
@@ -5467,7 +5467,7 @@ void BSTSetBase_ForEach_lambda_fccf3dca(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_fccf3dca
 
-// @f4 0x140cc9b90
+// @f4 0x140cc9b90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_626279af {
 struct Entry {
     int key;
@@ -5527,7 +5527,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_626279af(EntryTable* table, Visitor* 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_626279af
 
-// @f4 0x140cc9c30
+// @f4 0x140cc9c30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_298336ac {
 struct Entry {
     uint32_t key;
@@ -5580,7 +5580,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_298336ac(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_298336ac
 
-// @f4 0x140cc9ce0
+// @f4 0x140cc9ce0  bscore/BSTScatterTable.h:1505
 // Subtracts the current delta from the value of every used entry in the table.
 
 struct SlotTarget
@@ -5640,7 +5640,7 @@ void BSTScatterTableBase_ForEachImpl_RangeInfo(SlotTable* table, const float* co
     } while (entry != end);
 }
 
-// @f4 0x140cc9d60
+// @f4 0x140cc9d60  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_Handles {
 extern "C" int RadioManager_lambda_4d1281f6_operator_call(void* argument, uint32_t* id, void* value);
 
@@ -5710,7 +5710,7 @@ void ProcessNodes(NodeList* list, void* aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_Handles
 
-// @f4 0x140cc9fd0
+// @f4 0x140cc9fd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_593b10fd {
 extern "C" {
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, int seed);
@@ -5821,7 +5821,7 @@ void OuterTable::RemoveFromAllInner(KeyWrap* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_593b10fd
 
-// @f4 0x140cca120
+// @f4 0x140cca120  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a8e809a9 {
 struct Entry {
     uint32_t key;
@@ -5874,7 +5874,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_a8e809a9(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a8e809a9
 
-// @f4 0x140cca1d0
+// @f4 0x140cca1d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5df70e84 {
 // One 24-byte slot of the entry array. A null link marks a free slot.
 struct VisitEntry {
@@ -5929,7 +5929,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_5df70e84(VisitArray* list, void* aFun
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5df70e84
 
-// @f4 0x140cca270
+// @f4 0x140cca270  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5d8f05d7 {
 // src: PC_PDB_2019 0x140cca270
 
@@ -6002,7 +6002,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5d8f05d7(Table* table, Visitor* aFun
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5d8f05d7
 
-// @f4 0x140cca340
+// @f4 0x140cca340  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfe156ac {
 // One 24-byte slot of the entry array. A null link marks a free slot.
 struct VisitEntry {
@@ -6057,7 +6057,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_cfe156ac(VisitArray* list, void* aFun
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfe156ac
 
-// @f4 0x140cca3e0
+// @f4 0x140cca3e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2b1b7881 {
 struct Entry {
     uint32_t key;
@@ -6110,7 +6110,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2b1b7881
 
-// @f4 0x140cca490
+// @f4 0x140cca490  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d6be22a3 {
 struct Entry {
     int key;
@@ -6170,7 +6170,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_d6be22a3(EntryTable* table, Visitor* 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d6be22a3
 
-// @f4 0x140cca530
+// @f4 0x140cca530  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f3db67f {
 struct TableValue;
 
@@ -6260,7 +6260,7 @@ void ValueTable::BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(const ChangeVis
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f3db67f
 
-// @f4 0x140cca610
+// @f4 0x140cca610  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6ab018d {
 struct Entry {
     uint32_t key;
@@ -6313,7 +6313,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_a6ab018d(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6ab018d
 
-// @f4 0x140cca6c0
+// @f4 0x140cca6c0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a8793249 {
 struct Entry {
     uint32_t key;
@@ -6366,7 +6366,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_a8793249(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a8793249
 
-// @f4 0x140cca770
+// @f4 0x140cca770  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4eb2a017 {
 // addr: 0x140cca770
 // src: reasoned from PC_PDB_2019 0x140cca770
@@ -6439,7 +6439,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(ReceiveQueue* queue, Receiv
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4eb2a017
 
-// @f4 0x140cca880
+// @f4 0x140cca880  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a048067f {
 struct Entry {
     uint32_t key;
@@ -6492,7 +6492,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_a048067f(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a048067f
 
-// @f4 0x140cca930
+// @f4 0x140cca930  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d5b93287 {
 // One 24-byte slot of the entry array. A null link marks a free slot.
 struct VisitEntry {
@@ -6547,7 +6547,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_d5b93287(VisitArray* list, void* aFun
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d5b93287
 
-// @f4 0x140cca9d0
+// @f4 0x140cca9d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_27f8f9c3 {
 struct EntryValue {
     float data[4];
@@ -6656,7 +6656,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_27f8f9c3(HashMap<OuterEntry>& arMap,
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_27f8f9c3
 
-// @f4 0x140ccab50
+// @f4 0x140ccab50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_b575ef25 {
 struct Entry {
     uint32_t key;
@@ -6709,7 +6709,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_b575ef25(Table* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_b575ef25
 
-// @f4 0x140ccac00
+// @f4 0x140ccac00  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_float_CopyValues {
 struct Entry {
     uint32_t key;
@@ -6779,7 +6779,7 @@ void BSTScatterTableBase_ForEachImpl_float_CopyValues(Table* table, Holder* cons
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_float_CopyValues
 
-// @f4 0x140ccad10
+// @f4 0x140ccad10  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_11b8970e {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -6914,7 +6914,7 @@ void ReferenceSet::BSTScatterTableBase_ForEachImpl_lambda_11b8970e<SetForEachCon
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_11b8970e
 
-// @f4 0x140ccaeb0
+// @f4 0x140ccaeb0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_16aee748 {
 // addr: 0x140ccaeb0
 // src: reasoned from PC_PDB_2019 0x140ccaeb0 (BSTScatterTableBase ForEachImpl, RadioManager)
@@ -7012,7 +7012,7 @@ void HandleTable::BSTScatterTableBase_ForEachImpl_lambda_16aee748(ShimFunctor& a
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_16aee748
 
-// @f4 0x140ccafa0
+// @f4 0x140ccafa0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_689284be {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -7147,7 +7147,7 @@ void ReferenceSet::BSTScatterTableBase_ForEachImpl_lambda_689284be<SetForEachCon
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_689284be
 
-// @f4 0x140ccb050
+// @f4 0x140ccb050  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fccf3dca {
 struct BGSSaveGameBuffer
 {
@@ -7227,7 +7227,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_fccf3dca(ScatterTable* self, const F
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fccf3dca
 
-// @f4 0x140ccb130
+// @f4 0x140ccb130  game/misc/RadioManager.cpp:448
 namespace ns_ForEachTransmitterOnFreq_lambda_0eebc84f {
 // The registry.  src: reasoned name
 extern "C" void* TransmitterMap_at_8;
@@ -7256,7 +7256,7 @@ int ForEachTransmitterOnFreq_lambda_0eebc84f(float afFreq, void* context, void* 
 }
 }   // namespace ns_ForEachTransmitterOnFreq_lambda_0eebc84f
 
-// @f4 0x140ccb1f0
+// @f4 0x140ccb1f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager {
 struct TableEntry
 {
@@ -7300,7 +7300,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager(TableHeader* table, TableEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager
 
-// @f4 0x140ccb260
+// @f4 0x140ccb260  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_2 {
 struct TableEntry
 {
@@ -7344,7 +7344,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_2(TableHeader* table, TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_2
 
-// @f4 0x140ccb2d0
+// @f4 0x140ccb2d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_3 {
 struct TableEntry
 {
@@ -7388,7 +7388,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_3(TableHeader* table, TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_3
 
-// @f4 0x140ccb340
+// @f4 0x140ccb340  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_4 {
 struct TableEntry
 {
@@ -7432,7 +7432,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_4(TableHeader* table, TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_4
 
-// @f4 0x140ccb3b0
+// @f4 0x140ccb3b0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_5 {
 struct TableEntry
 {
@@ -7476,7 +7476,7 @@ bool BSTScatterTableKernel_GetAt_RadioManager_5(TableHeader* table, TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_5
 
-// @f4 0x140ccb490
+// @f4 0x140ccb490  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TransmitterData_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -7515,7 +7515,7 @@ bool BSTScatterTableKernel_GetAt_TransmitterData_NoOpPreviousValueFunctor(HashTa
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TransmitterData_NoOpPreviousValueFunctor
 
-// @f4 0x140ccb4f0
+// @f4 0x140ccb4f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
@@ -7544,7 +7544,7 @@ bool IsInArray_PipboyFrequencyDetectionEvent(BSTEventSinkMovementMessageUpdateRe
 }
 }   // namespace ns_IsInArray_RadioManager_PipboyFrequencyDetectionEvent_ArrayEqualFunctor
 
-// @f4 0x140ccb550
+// @f4 0x140ccb550  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
 
@@ -7566,7 +7566,7 @@ bool IsInArray(BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray& a
 }
 }   // namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent
 
-// @f4 0x140ccb5b0
+// @f4 0x140ccb5b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor {
 struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
 
@@ -7593,7 +7593,7 @@ bool IsInArray(BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray& arArray,
 }
 }   // namespace ns_IsInArray_RadioManager_PipboyRadioTuningEvent_ArrayEqualFunctor
 
-// @f4 0x140ccb610
+// @f4 0x140ccb610  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyRadioTuningEvent {
 // Private type for IsInArray_PipboyRadioTuningEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -7621,7 +7621,7 @@ bool IsInArray_PipboyRadioTuningEvent(PointerArray* arArray, void* const* arValu
 }
 }   // namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyRadioTuningEvent
 
-// @f4 0x140ccb670
+// @f4 0x140ccb670  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 
@@ -7648,7 +7648,7 @@ bool IsInArray(BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray&
 }
 }   // namespace ns_IsInArray_RadioManager_PipboyTransmitterDetectionEvent_ArrayEqualFunctor
 
-// @f4 0x140ccb6d0
+// @f4 0x140ccb6d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyTransmitterDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 
@@ -7670,7 +7670,7 @@ bool IsInArray(BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray&
 }
 }   // namespace ns_IsInArray_BSTEventSink_RadioManager_PipboyTransmitterDetectionEvent
 
-// @f4 0x140ccb730
+// @f4 0x140ccb730  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_SceneChannel {
 struct PoolAllocator;
 
@@ -7710,7 +7710,7 @@ void BSTScatterTableBase_KillTable_uint_SceneChannel(PoolOwner* owner, void (*aF
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_SceneChannel
 
-// @f4 0x140ccb7f0
+// @f4 0x140ccb7f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_float_int {
 extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
 extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
@@ -7771,7 +7771,7 @@ void OwnerStub::BSTScatterTableBase_KillTable_float_int(void (*aFunctor)(NodeStu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_float_int
 
-// @f4 0x140ccb8b0
+// @f4 0x140ccb8b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo {
 struct Entry {
     uint32_t key;
@@ -7828,7 +7828,7 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo(Table* table, void 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo
 
-// @f4 0x140ccb970
+// @f4 0x140ccb970  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData {
 struct Entry {
     uint32_t key;
@@ -7885,7 +7885,7 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData(Table* table, vo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData
 
-// @f4 0x140ccba30
+// @f4 0x140ccba30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData {
 struct Entry {
     uint32_t key;
@@ -7942,7 +7942,7 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData(Table* table, vo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData
 
-// @f4 0x140ccbaf0
+// @f4 0x140ccbaf0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData {
 struct Entry {
     uint32_t key;
@@ -7999,7 +7999,7 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData(Table* table,
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData
 
-// @f4 0x140ccbbb0
+// @f4 0x140ccbbb0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_SceneChannel_Handles {
 
 // One chained hash-table slot.
@@ -8059,7 +8059,7 @@ void BSTScatterTableBase_KillTable_SceneChannel_Handles(HashTable* table, Releas
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SceneChannel_Handles
 
-// @f4 0x140ccbc70
+// @f4 0x140ccbc70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_90003d2a {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -8149,7 +8149,7 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_90003d2a
 
-// @f4 0x140ccbd70
+// @f4 0x140ccbd70  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_4ff32c8f {
 
 // One chained hash-table slot.
@@ -8208,7 +8208,7 @@ void BSTScatterTableBase_KillTable_lambda_4ff32c8f(HashTable* table, void* aFunc
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_4ff32c8f
 
-// @f4 0x140ccbe30
+// @f4 0x140ccbe30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_6e35c7d1 {
 
 // One chained hash-table slot.
@@ -8267,7 +8267,7 @@ void BSTScatterTableBase_KillTable_lambda_6e35c7d1(HashTable* table, void* aFunc
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_6e35c7d1
 
-// @f4 0x140ccbef0
+// @f4 0x140ccbef0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4 {
 
 struct ReceiverData
@@ -8347,7 +8347,7 @@ int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4
 
-// @f4 0x140ccbfe0
+// @f4 0x140ccbfe0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_a6ccea12 {
 extern "C" {
 extern uint8_t TransmitterDataCache[];
@@ -8403,7 +8403,7 @@ void BSTScatterTableBase_KillTable_lambda_a6ccea12(ClearableArray* self, void* a
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_a6ccea12
 
-// @f4 0x140ccc0a0
+// @f4 0x140ccc0a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_11de3acc {
 
 // One chained hash-table slot.
@@ -8462,7 +8462,7 @@ void BSTScatterTableBase_KillTable_lambda_11de3acc(HashTable* table, void* aFunc
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_11de3acc
 
-// @f4 0x140ccc160
+// @f4 0x140ccc160  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -8543,7 +8543,7 @@ bool BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(HashTable
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor
 
-// @f4 0x140ccc570
+// @f4 0x140ccc570  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager {
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry {
     uint32_t key;
@@ -8615,7 +8615,7 @@ bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Ra
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager
 
-// @f4 0x140ccc6e0
+// @f4 0x140ccc6e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_2 {
 struct TableSlot {
     uint32_t key;
@@ -8686,7 +8686,7 @@ bool TableFreeList::InsertEntry(TableSlot* entries, uint32_t auiHashValue, const
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_2
 
-// @f4 0x140ccc850
+// @f4 0x140ccc850  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_3 {
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry {
     uint32_t key;
@@ -8758,7 +8758,7 @@ bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Re
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_3
 
-// @f4 0x140ccc9c0
+// @f4 0x140ccc9c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_4 {
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry {
     uint32_t key;
@@ -8830,7 +8830,7 @@ bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Tr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_4
 
-// @f4 0x140cccb30
+// @f4 0x140cccb30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_5 {
 struct Handles { uint32_t a, b, c, d;  };
 
@@ -8900,7 +8900,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_5
 
-// @f4 0x140ccce40
+// @f4 0x140ccce40  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 // BSTScatterTableBase_SetAtIfNotPresentImpl_float: inserts a_value under the 32-bit key *a_key, growing the table while the insert
 // reports no room. Returns whether a new entry was created.
@@ -8935,7 +8935,7 @@ bool UIntKeyMap::BSTScatterTableBase_SetAtIfNotPresentImpl_float(uint32_t* aKey,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x140cccee0
+// @f4 0x140cccee0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -8961,7 +8961,7 @@ void BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableKernel(Objec
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableKernel
 
-// @f4 0x140cccf70
+// @f4 0x140cccf70  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -8987,7 +8987,7 @@ void BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableKernel(Object* objec
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableKernel
 
-// @f4 0x140ccd000
+// @f4 0x140ccd000  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -9013,7 +9013,7 @@ void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableKer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x140ccd090
+// @f4 0x140ccd090  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager {
 struct Key {
     uint32_t value;
@@ -9039,7 +9039,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager(Object* object, uint32_t* aKey, 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager
 
-// @f4 0x140ccd120
+// @f4 0x140ccd120  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_2 {
 struct Key {
     uint32_t value;
@@ -9065,7 +9065,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_2(Object* object, uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_2
 
-// @f4 0x140ccd1b0
+// @f4 0x140ccd1b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_3 {
 struct Key {
     uint32_t value;
@@ -9091,7 +9091,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_3(Object* object, uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_3
 
-// @f4 0x140ccd240
+// @f4 0x140ccd240  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_4 {
 struct Key {
     uint32_t value;
@@ -9117,7 +9117,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_4(Object* object, uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_4
 
-// @f4 0x140ccd2d0
+// @f4 0x140ccd2d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_5 {
 struct Key {
     uint32_t value;
@@ -9143,7 +9143,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_5(Object* object, uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_5
 
-// @f4 0x140ccd3d0
+// @f4 0x140ccd3d0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_RangeInfo_ctor {
 class Anonymous_namespace_RangeInfo;  // `anonymous_namespace'::RangeInfo
 class ScrapHeap;
@@ -9173,7 +9173,7 @@ Anonymous_namespace_RangeInfoPtrScrapArray* Anonymous_namespace_RangeInfoPtrScra
 }
 }   // namespace ns_BSScrapArray_RangeInfo_ctor
 
-// @f4 0x140ccd440
+// @f4 0x140ccd440  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_ReceiverData_ctor {
 class Anonymous_namespace_ReceiverData;  // `anonymous_namespace'::ReceiverData
 class ScrapHeap;
@@ -9203,7 +9203,7 @@ Anonymous_namespace_ReceiverDataPtrScrapArray* Anonymous_namespace_ReceiverDataP
 }
 }   // namespace ns_BSScrapArray_ReceiverData_ctor
 
-// @f4 0x140ccd4b0
+// @f4 0x140ccd4b0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_ctor {
 class Anonymous_namespace_RangeInfo;  // `anonymous_namespace'::RangeInfo
 class ScrapHeap;
@@ -9233,7 +9233,7 @@ Anonymous_namespace_RangeInfoPtrScrapBSTArray* Anonymous_namespace_RangeInfoPtrS
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_ctor
 
-// @f4 0x140ccd520
+// @f4 0x140ccd520  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_ctor {
 class Anonymous_namespace_ReceiverData;  // `anonymous_namespace'::ReceiverData
 class ScrapHeap;
@@ -9263,7 +9263,7 @@ Anonymous_namespace_ReceiverDataPtrScrapBSTArray* Anonymous_namespace_ReceiverDa
 }
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_ctor
 
-// @f4 0x140ccd590
+// @f4 0x140ccd590  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PipboyFrequencyDetectionEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9277,7 +9277,7 @@ Obj* BSTArray_ctor_PipboyFrequencyDetectionEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PipboyFrequencyDetectionEvent
 
-// @f4 0x140ccd5b0
+// @f4 0x140ccd5b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PipboyRadioTuningEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9291,7 +9291,7 @@ Obj* BSTArray_ctor_PipboyRadioTuningEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PipboyRadioTuningEvent
 
-// @f4 0x140ccd5d0
+// @f4 0x140ccd5d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PipboyTransmitterDetectionEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9305,7 +9305,7 @@ Obj* BSTArray_ctor_PipboyTransmitterDetectionEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PipboyTransmitterDetectionEvent
 
-// @f4 0x140ccd780
+// @f4 0x140ccd780  bscore/bstevent.h:126
 namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9348,7 +9348,7 @@ LockedLists140CCD780::LockedLists140CCD780() : flag(false)
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_ctor
 
-// @f4 0x140ccd7f0
+// @f4 0x140ccd7f0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9391,7 +9391,7 @@ LockedLists140CCD7F0::LockedLists140CCD7F0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_ctor
 
-// @f4 0x140ccd860
+// @f4 0x140ccd860  bscore/bstevent.h:126
 namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9434,7 +9434,7 @@ LockedLists140CCD860::LockedLists140CCD860() : flag(false)
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_ctor
 
-// @f4 0x140ccdfb0
+// @f4 0x140ccdfb0  game/misc/RadioManager.cpp:110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_StaticObjectCache_RangeInfo_256_ctor {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -9518,7 +9518,7 @@ namespace
 }   // namespace ns_StaticObjectCache_RangeInfo_256_ctor
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140cce060
+// @f4 0x140cce060  game/misc/RadioManager.cpp:110
 namespace ns_StaticObjectCache_ReceiverData_64_ctor {
 extern unsigned char BSTScatterTableKernel_deadbeef_RangeInfo[];
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -9598,7 +9598,7 @@ StaticObjectCache<ReceiverData, 64>::StaticObjectCache()
 }
 }   // namespace ns_StaticObjectCache_ReceiverData_64_ctor
 
-// @f4 0x140cce0f0
+// @f4 0x140cce0f0  game/misc/RadioManager.cpp:110
 namespace ns_StaticObjectCache_RepeaterData_16_ctor {
 extern uint8_t BSTScatterTableKernel_deadbeef_5[];
 
@@ -9635,7 +9635,7 @@ StaticObjectCache* StaticObjectCache_RepeaterData_16_ctor(StaticObjectCache* cac
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_ctor
 
-// @f4 0x140cce140
+// @f4 0x140cce140  game/misc/RadioManager.cpp:110
 namespace ns_StaticObjectCache_SceneChannel_32_ctor {
 // src: PDB 1.10.155
 // BSTScatterTableKernel_deadbeef_Handles: BSTScatterTable sentinel terminator
@@ -9710,7 +9710,7 @@ StaticObjectCache_SceneChannel_32* StaticObjectCache_SceneChannel_32_ctor(Static
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_ctor
 
-// @f4 0x140cce1a0
+// @f4 0x140cce1a0  game/misc/RadioManager.cpp:110
 namespace ns_StaticObjectCache_TransmitterData_64_ctor {
 // addr: 0x140cce1a0
 // src: public symbol name, PC_PDB_2019 0x140cce1a0
@@ -9785,18 +9785,18 @@ StaticObjectCache::StaticObjectCache()
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_ctor
 
-// @f4 0x140cce210
+// @f4 0x140cce210  bscore/BSTScatterTable.h:135
 void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_uint_SceneChannel(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140cce220
+// @f4 0x140cce220  bscore/BSTScatterTable.h:135
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData {
 void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData(void** self, void* apValueStore) { *self = apValueStore; return self; }
 }   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_ReceiverData
 
-// @f4 0x140cce230
+// @f4 0x140cce230  bscore/BSTScatterTable.h:135
 void* BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_Handles(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140cce240
+// @f4 0x140cce240  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9813,7 +9813,7 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager
 
-// @f4 0x140cce250
+// @f4 0x140cce250  bscore/BSTScatterTable.h:805
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager_2 {
 
 extern "C" TargetStruct* BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager_2(TargetStruct* self, TargetStruct* aRhs)
@@ -9825,7 +9825,7 @@ extern "C" TargetStruct* BSTScatterTableBase_ConstIterator_ctor_uint_SceneChanne
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager_2
 
-// @f4 0x140cce270
+// @f4 0x140cce270  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeInfo {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9842,7 +9842,7 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_RangeInfo(PairB220* self, void*
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeInfo
 
-// @f4 0x140cce280
+// @f4 0x140cce280  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_ReceiverData {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9859,7 +9859,7 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_ReceiverData(PairB220* self, vo
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_ReceiverData
 
-// @f4 0x140cce290
+// @f4 0x140cce290  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_TransmitterData {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9876,7 +9876,7 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_TransmitterData(PairB220* self,
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_TransmitterData
 
-// @f4 0x140cce2a0
+// @f4 0x140cce2a0  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_RadioManager {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9893,7 +9893,7 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_RadioManager(PairB220* self, vo
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RadioManager
 
-// @f4 0x140cce2b0
+// @f4 0x140cce2b0  bscore/BSTScatterTable.h:805
 // A pair of 8-byte values.
 struct Pair {
     uint64_t first;
@@ -9944,7 +9944,7 @@ DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x140cce300
+// @f4 0x140cce300  bscore/BSTScatterTable.h:906
 TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -9952,7 +9952,7 @@ TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* pt
     return ptr;
 }
 
-// @f4 0x140cce310
+// @f4 0x140cce310  bscore/BSTScatterTable.h:906
 TwoPointers* BSTScatterTableBase_Iterator_ctor_BSPointerHandle(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -9969,7 +9969,7 @@ DispatchObject* LoadGameListener_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x140cce330
+// @f4 0x140cce330  game/misc/RadioManager.h:32
 namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor {
 // A small record holding a scalar value at offset 0 and a byte flag at offset 4.
 struct PipboyFrequencyDetectionEvent {
@@ -9987,7 +9987,7 @@ PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(P
 }
 }   // namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor
 
-// @f4 0x140cce340
+// @f4 0x140cce340  game/misc/RadioManager.h:59
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, uint8_t abTemporary)
 {
@@ -9996,7 +9996,7 @@ char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, ui
     return self;
 }
 
-// @f4 0x140cce350
+// @f4 0x140cce350  game/misc/RadioManager.h:44
 namespace ns_RadioManager_PipboyTransmitterDetectionEvent_ctor {
 // A pointer paired with a one-byte flag.
 struct PipboyTransmitterDetectionEvent
@@ -10025,7 +10025,7 @@ DispatchObject* PlayerCellListener_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x140cce370
+// @f4 0x140cce370  game/misc/RadioManager.cpp:253
 namespace ns_RangeInfo_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -10071,7 +10071,7 @@ RangeInfo* RangeInfo_ctor(RangeInfo* self)
 }
 }   // namespace ns_RangeInfo_ctor
 
-// @f4 0x140cce3f0
+// @f4 0x140cce3f0  game/misc/RadioManager.cpp:300
 namespace ns_ReceiverData_ctor {
 extern uint8_t BSTScatterTableKernel_deadbeef_RangeInfo;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -10128,7 +10128,7 @@ Record::Record() :
 }
 }   // namespace ns_ReceiverData_ctor
 
-// @f4 0x140cce440
+// @f4 0x140cce440  game/misc/RadioManager.cpp:331
 namespace ns_RepeaterData_ctor {
 extern char BSTScatterTableKernel_deadbeef_5;
 
@@ -10142,7 +10142,7 @@ void* RepeaterData_ctor(void* rcx)
 }
 }   // namespace ns_RepeaterData_ctor
 
-// @f4 0x140cce460
+// @f4 0x140cce460  game/misc/RadioManager.cpp:190
 namespace ns_SceneChannel_ctor {
 extern "C" uint8_t BSTScatterTableKernel_deadbeef_Handles[];
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
@@ -10178,7 +10178,7 @@ SceneChannel* SceneChannel_ctor(SceneChannel* self)
 }
 }   // namespace ns_SceneChannel_ctor
 
-// @f4 0x140cce4a0
+// @f4 0x140cce4a0  game/misc/RadioManager.cpp:214
 namespace ns_TransmitterData_ctor {
 extern uint8_t  BSTScatterTableKernel_deadbeef_uint_SceneChannel[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -10230,13 +10230,13 @@ DispatchObject* WorkshopListener_ctor(DispatchObject* self)
 }
 }   // namespace ns_WorkshopListener_ctor
 
-// @f4 0x140cce4f0
+// @f4 0x140cce4f0  shared/misc/handletypes.h:126
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_RangeInfo()
 {
 }
 
-// @f4 0x140cce500
+// @f4 0x140cce500  shared/misc/handletypes.h:126
 namespace ns_HandleDetail_AsKeyStorage_dtor_ReceiverData {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_ReceiverData()
@@ -10244,13 +10244,13 @@ void HandleDetail_AsKeyStorage_dtor_ReceiverData()
 }
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_ReceiverData
 
-// @f4 0x140cce510
+// @f4 0x140cce510  shared/misc/handletypes.h:126
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_TESObjectREFR_RepeaterData()
 {
 }
 
-// @f4 0x140cce520
+// @f4 0x140cce520  shared/misc/handletypes.h:126
 namespace ns_HandleDetail_AsKeyStorage_dtor_TransmitterData {
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_TransmitterData()
@@ -10258,7 +10258,7 @@ void HandleDetail_AsKeyStorage_dtor_TransmitterData()
 }
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_TransmitterData
 
-// @f4 0x140cce530
+// @f4 0x140cce530  shared/misc/handletypes.h:126
 // Does nothing (an empty override or callback).
 void HandleDetail_AsKeyStorage_dtor_SceneChannel()
 {
@@ -10316,7 +10316,7 @@ void AllocatorArray::BSScrapArray_ReceiverData_dtor()
 }
 }   // namespace ns_BSScrapArray_ReceiverData_dtor
 
-// @f4 0x140cce5a0
+// @f4 0x140cce5a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -10342,7 +10342,7 @@ void AllocatorArray::BSTArray_RangeInfo_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_dtor
 
-// @f4 0x140cce5d0
+// @f4 0x140cce5d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -10368,7 +10368,7 @@ void AllocatorArray::BSTArray_ReceiverData_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_dtor
 
-// @f4 0x140cce600
+// @f4 0x140cce600  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PipboyFrequencyDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10393,7 +10393,7 @@ void BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::BSTArray_dt
 }
 }   // namespace ns_BSTArray_dtor_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cce640
+// @f4 0x140cce640  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PipboyRadioTuningEvent {
 struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10418,7 +10418,7 @@ void BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::BSTArray_dtor_Pipb
 }
 }   // namespace ns_BSTArray_dtor_PipboyRadioTuningEvent
 
-// @f4 0x140cce680
+// @f4 0x140cce680  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PipboyTransmitterDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10596,7 +10596,7 @@ void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_dtor(Object* ob
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_dtor
 
-// @f4 0x140cceb10
+// @f4 0x140cceb10  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_SceneChannel {
 struct Entry {
     void* value;
@@ -10649,7 +10649,7 @@ void BSTScatterTableBase_dtor_uint_SceneChannel(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_SceneChannel
 
-// @f4 0x140ccebd0
+// @f4 0x140ccebd0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_float_int {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -10689,7 +10689,7 @@ void BSTScatterTableBase_dtor_float_int(uint8_t* self) {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_float_int
 
-// @f4 0x140ccec90
+// @f4 0x140ccec90  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_RangeInfo {
 struct Entry {
     uint32_t key;
@@ -10744,7 +10744,7 @@ void BSTScatterTableBase_dtor_RangeInfo(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_RangeInfo
 
-// @f4 0x140cced60
+// @f4 0x140cced60  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ReceiverData {
 struct Entry {
     uint32_t key;
@@ -10799,7 +10799,7 @@ void BSTScatterTableBase_dtor_ReceiverData(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ReceiverData
 
-// @f4 0x140ccee30
+// @f4 0x140ccee30  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_RepeaterData {
 struct Entry {
     uint32_t key;
@@ -10854,7 +10854,7 @@ void BSTScatterTableBase_dtor_RepeaterData(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_RepeaterData
 
-// @f4 0x140ccef00
+// @f4 0x140ccef00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TransmitterData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -10924,7 +10924,7 @@ void BSTScatterTableBase_dtor_TransmitterData(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TransmitterData
 
-// @f4 0x140ccefd0
+// @f4 0x140ccefd0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_Handles {
 // One chained hash-table slot.
 struct HashEntry {
@@ -10983,7 +10983,7 @@ void BSTScatterTableBase_dtor_Handles(HashTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_Handles
 
-// @f4 0x140ccf240
+// @f4 0x140ccf240  game/misc/RadioManager.cpp:118
 namespace ns_StaticObjectCache_RangeInfo_256_dtor {
 // src: PC_PDB_2019 0x140ccf240
 // `anonymous namespace'::StaticObjectCache<RangeInfo,256>::~StaticObjectCache()
@@ -11068,7 +11068,7 @@ void StaticObjectCache_RangeInfo_256_dtor(StaticObjectCache<RangeInfo, 256>* cac
 }
 }   // namespace ns_StaticObjectCache_RangeInfo_256_dtor
 
-// @f4 0x140ccf310
+// @f4 0x140ccf310  game/misc/RadioManager.cpp:118
 namespace ns_StaticObjectCache_ReceiverData_64_dtor {
 extern "C" void ReceiverData_ClearRangeMap(void* self);
 extern "C" void BSTScatterTableBase_dtor_RangeInfo(void* self);
@@ -11084,7 +11084,7 @@ extern "C" void StaticObjectCache_ReceiverData_64_dtor(void* self)
 }
 }   // namespace ns_StaticObjectCache_ReceiverData_64_dtor
 
-// @f4 0x140ccf360
+// @f4 0x140ccf360  game/misc/RadioManager.cpp:118
 namespace ns_StaticObjectCache_RepeaterData_16_dtor {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
@@ -11100,7 +11100,7 @@ extern "C" void StaticObjectCache_RepeaterData_16_dtor(void* self)
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_dtor
 
-// @f4 0x140ccf3a0
+// @f4 0x140ccf3a0  game/misc/RadioManager.cpp:118
 namespace ns_StaticObjectCache_SceneChannel_32_dtor {
 
 struct SoundPair {
@@ -11174,7 +11174,7 @@ StaticObjectCache::~StaticObjectCache() {
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_dtor
 
-// @f4 0x140ccf4b0
+// @f4 0x140ccf4b0  game/misc/RadioManager.cpp:118
 namespace ns_StaticObjectCache_TransmitterData_64_dtor {
 typedef uint8_t SlotStorage40[0x40];
 extern void TransmitterData_dtor(SlotStorage40*);
@@ -11188,7 +11188,7 @@ void Destroy64SlotsInReverse(SlotStorage40* slots) {
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_dtor
 
-// @f4 0x140ccf5b0
+// @f4 0x140ccf5b0  game/misc/RadioManager.cpp:304
 namespace ns_ReceiverData_dtor {
 extern "C" {
     void ReceiverData_ClearRangeMap(void* param);
@@ -11201,7 +11201,7 @@ void ReceiverData_dtor(void* param) {
 }
 }   // namespace ns_ReceiverData_dtor
 
-// @f4 0x140ccf9b0
+// @f4 0x140ccf9b0  bscore/bstset.h:171
 namespace ns_BSTSetBase_CopyValues_operator_call_float {
 void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis, void* apA, void* apB);
 
@@ -11212,7 +11212,7 @@ int BSTSetBase_CopyValues_operator_call_float(char** apThis, void* aValue)
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_float
 
-// @f4 0x140ccf9d0
+// @f4 0x140ccf9d0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_float {
 struct Field
 {
@@ -11240,7 +11240,7 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_float(Outer* object, voi
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_float
 
-// @f4 0x140ccf9f0
+// @f4 0x140ccf9f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call {
 void RadioManager_lambda_11b8970e_operator_call(char*, uint32_t*);
 
@@ -11255,7 +11255,7 @@ void BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call(char* s
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_11b8970e_operator_call
 
-// @f4 0x140ccfa10
+// @f4 0x140ccfa10  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RegisterRadioTransmitterImpl(void* self, uint32_t a, void* b, uint32_t c);
@@ -11287,7 +11287,7 @@ extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_ca
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call
 
-// @f4 0x140ccfa80
+// @f4 0x140ccfa80  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_16aee748_operator_call {
 namespace BSContainer
 {
@@ -11335,7 +11335,7 @@ BSContainer::ForEachResult BSTSetBase_SetForEachConstShimFunctor_lambda_16aee748
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_16aee748_operator_call
 
-// @f4 0x140ccfaf0
+// @f4 0x140ccfaf0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call {
 void RadioManager_lambda_689284be_operator_call(char*, uint32_t*);
 
@@ -11350,7 +11350,7 @@ void BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call(char* s
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_689284be_operator_call
 
-// @f4 0x140ccfb10
+// @f4 0x140ccfb10  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_fccf3dca_operator_call {
 // src: PC_PDB_2019 0x140ccfb10 (callee: BGSSaveGameBuffer::ExpandBuffer(unsigned int); the buffer keeps its data
 //      pointer at +08, capacity at +10 and write position at +14)
@@ -11935,7 +11935,7 @@ void* ScalarDeletingDestructor(WorkshopListener* object, unsigned int flags)
 }
 }   // namespace ns_WorkshopListener_scalar_deleting_dtor
 
-// @f4 0x140cd01a0
+// @f4 0x140cd01a0  game/misc/RadioManager.cpp:129
 namespace ns_StaticObjectCache_RangeInfo_256_Acquire {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -12009,7 +12009,7 @@ RangeInfo* StaticObjectCache::Acquire() const
 }
 }   // namespace ns_StaticObjectCache_RangeInfo_256_Acquire
 
-// @f4 0x140cd0320
+// @f4 0x140cd0320  game/misc/RadioManager.cpp:129
 namespace ns_StaticObjectCache_ReceiverData_64_Acquire {
 extern unsigned int BSTScatterTableKernel_deadbeef_Handles;      // scatter table end markers
 extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;
@@ -12212,7 +12212,7 @@ ReceiverData* StaticObjectCache<ReceiverData, 64>::Acquire()
 }
 }   // namespace ns_StaticObjectCache_ReceiverData_64_Acquire
 
-// @f4 0x140cd0480
+// @f4 0x140cd0480  game/misc/RadioManager.cpp:129
 namespace ns_StaticObjectCache_RepeaterData_16_Acquire {
 extern unsigned int BSTScatterTableKernel_deadbeef_Handles;      // scatter table end markers
 extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;
@@ -12389,7 +12389,7 @@ RepeaterData* StaticObjectCache<RepeaterData, 16>::Acquire()
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_Acquire
 
-// @f4 0x140cd0560
+// @f4 0x140cd0560  game/misc/RadioManager.cpp:129
 namespace ns_StaticObjectCache_SceneChannel_32_Acquire {
 extern unsigned int BSTScatterTableKernel_deadbeef_Handles;      // scatter table end markers
 extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;
@@ -12553,7 +12553,7 @@ SceneChannel* StaticObjectCache<SceneChannel, 32>::Acquire()
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_Acquire
 
-// @f4 0x140cd0670
+// @f4 0x140cd0670  game/misc/RadioManager.cpp:129
 namespace ns_StaticObjectCache_TransmitterData_64_Acquire {
 extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;      // deadbeef: scatter table end marker
 
@@ -12689,7 +12689,7 @@ TransmitterData* StaticObjectCache<TransmitterData, 64>::Acquire()
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_Acquire
 
-// @f4 0x140cd0790
+// @f4 0x140cd0790  bscore/BSTArray.inl:584
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -12721,7 +12721,7 @@ uint32_t BSTArray_RangeInfo_BSScrapArrayAllocator_Add(ScrapPointerArray* array, 
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Add
 
-// @f4 0x140cd07f0
+// @f4 0x140cd07f0  bscore/BSTArray.inl:584
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -12741,7 +12741,7 @@ uint32_t BSTArray_ReceiverData_BSScrapArrayAllocator_Add(ScrapArray* array, void
     return index;
 }
 
-// @f4 0x140cd0850
+// @f4 0x140cd0850  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PipboyFrequencyDetectionEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -12764,7 +12764,7 @@ uint32_t BSTArray_Add_PipboyFrequencyDetectionEvent(PointerArray* array, void* c
 }
 }   // namespace ns_BSTArray_Add_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cd08b0
+// @f4 0x140cd08b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PipboyRadioTuningEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -12787,7 +12787,7 @@ uint32_t BSTArray_Add_PipboyRadioTuningEvent(PointerArray* array, void* const& a
 }
 }   // namespace ns_BSTArray_Add_PipboyRadioTuningEvent
 
-// @f4 0x140cd0910
+// @f4 0x140cd0910  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PipboyTransmitterDetectionEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -12810,7 +12810,7 @@ uint32_t BSTArray_Add_PipboyTransmitterDetectionEvent(PointerArray* array, void*
 }
 }   // namespace ns_BSTArray_Add_PipboyTransmitterDetectionEvent
 
-// @f4 0x140cd0990
+// @f4 0x140cd0990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_AddUninitialized {
 struct Anonymous_namespace_RangeInfo;  // `anonymous_namespace'::RangeInfo
 class ScrapHeap;
@@ -12829,7 +12829,7 @@ uint32_t Anonymous_namespace_RangeInfoPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140cd09d0
+// @f4 0x140cd09d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_AddUninitialized {
 struct Anonymous_namespace_ReceiverData;  // `anonymous_namespace'::ReceiverData
 class ScrapHeap;
@@ -12848,7 +12848,7 @@ uint32_t Anonymous_namespace_ReceiverDataPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140cd0a10
+// @f4 0x140cd0a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PipboyFrequencyDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
 
@@ -12866,7 +12866,7 @@ uint32_t BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::AddUnin
 }
 }   // namespace ns_BSTArray_AddUninitialized_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cd0a50
+// @f4 0x140cd0a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PipboyRadioTuningEvent {
 struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
 
@@ -12884,7 +12884,7 @@ uint32_t BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddUninitialized_PipboyRadioTuningEvent
 
-// @f4 0x140cd0a90
+// @f4 0x140cd0a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PipboyTransmitterDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 
@@ -12902,7 +12902,7 @@ uint32_t BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::AddUn
 }
 }   // namespace ns_BSTArray_AddUninitialized_PipboyTransmitterDetectionEvent
 
-// @f4 0x140cd0ad0
+// @f4 0x140cd0ad0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneChannel_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
@@ -12923,7 +12923,7 @@ void* BSTScatterTableHeapAllocator_Allocate_SceneChannel_BSTScatterTableDefaultK
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneChannel_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140cd0b20
+// @f4 0x140cd0b20  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_float_int {
 class MemoryManager;
 class ArrayAllocator;
@@ -12944,7 +12944,7 @@ void* BSTScatterTableHeapAllocator_Allocate_float_int(ArrayAllocator*, uint32_t 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_float_int
 
-// @f4 0x140cd0b70
+// @f4 0x140cd0b70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_float_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
@@ -12965,7 +12965,7 @@ void* BSTScatterTableHeapAllocator_Allocate_float_BSTSetKeyValuePolicy(ArrayAllo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_float_BSTSetKeyValuePolicy
 
-// @f4 0x140cd0bc0
+// @f4 0x140cd0bc0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeInfo {
 class MemoryManager;
 class ArrayAllocator;
@@ -12986,7 +12986,7 @@ void* BSTScatterTableHeapAllocator_Allocate_RangeInfo(ArrayAllocator*, uint32_t 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeInfo
 
-// @f4 0x140cd0c10
+// @f4 0x140cd0c10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ReceiverData {
 class MemoryManager;
 class ArrayAllocator;
@@ -13007,7 +13007,7 @@ void* BSTScatterTableHeapAllocator_Allocate_ReceiverData(ArrayAllocator*, uint32
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ReceiverData
 
-// @f4 0x140cd0c60
+// @f4 0x140cd0c60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_RepeaterData {
 class MemoryManager;
 class ArrayAllocator;
@@ -13028,7 +13028,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_RepeaterData(ArrayAl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd0cb0
+// @f4 0x140cd0cb0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TransmitterData {
 class MemoryManager;
 class ArrayAllocator;
@@ -13049,7 +13049,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TransmitterData(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TransmitterData
 
-// @f4 0x140cd0d00
+// @f4 0x140cd0d00  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -13068,7 +13068,7 @@ void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t co
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x140cd0f50
+// @f4 0x140cd0f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -13094,7 +13094,7 @@ void NiCamera::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Clear
 
-// @f4 0x140cd0f80
+// @f4 0x140cd0f80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -13120,7 +13120,7 @@ void NiCamera::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemo
 }
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Clear
 
-// @f4 0x140cd0fb0
+// @f4 0x140cd0fb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PipboyFrequencyDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
 
@@ -13141,7 +13141,7 @@ void BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::Clear(bool 
 }
 }   // namespace ns_BSTArray_Clear_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cd0fe0
+// @f4 0x140cd0fe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PipboyRadioTuningEvent {
 struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
 
@@ -13162,7 +13162,7 @@ void BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_Clear_PipboyRadioTuningEvent
 
-// @f4 0x140cd1010
+// @f4 0x140cd1010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PipboyTransmitterDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 
@@ -13183,7 +13183,7 @@ void BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_PipboyTransmitterDetectionEvent
 
-// @f4 0x140cd11a0
+// @f4 0x140cd11a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_SceneChannel {
 class MemoryManager;
 
@@ -13202,7 +13202,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_SceneChannel(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_SceneChannel
 
-// @f4 0x140cd11e0
+// @f4 0x140cd11e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_int {
 class MemoryManager;
 
@@ -13221,7 +13221,7 @@ void BSTScatterTableHeapAllocator_Deallocate_float_int(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_int
 
-// @f4 0x140cd1220
+// @f4 0x140cd1220  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeInfo {
 class MemoryManager;
 
@@ -13240,7 +13240,7 @@ void BSTScatterTableHeapAllocator_Deallocate_RangeInfo(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeInfo
 
-// @f4 0x140cd1260
+// @f4 0x140cd1260  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ReceiverData {
 class MemoryManager;
 
@@ -13259,7 +13259,7 @@ void BSTScatterTableHeapAllocator_Deallocate_ReceiverData(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ReceiverData
 
-// @f4 0x140cd12a0
+// @f4 0x140cd12a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_RepeaterData {
 class MemoryManager;
 
@@ -13278,7 +13278,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_RepeaterData(void*,
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd12e0
+// @f4 0x140cd12e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TransmitterData {
 class MemoryManager;
 
@@ -13297,7 +13297,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TransmitterData(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TransmitterData
 
-// @f4 0x140cd1320
+// @f4 0x140cd1320  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Handles {
 class MemoryManager;
 
@@ -13316,7 +13316,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Handles(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Handles
 
-// @f4 0x140cd1570
+// @f4 0x140cd1570  game/misc/RadioManager.cpp:74
 namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree {
 int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 {
@@ -13353,7 +13353,7 @@ int StaticObjectCache_RangeInfo_256_FindFirstFree(uint8_t* object)
 }
 }   // namespace ns_StaticObjectCache_RangeInfo_256_FindFirstFree
 
-// @f4 0x140cd15e0
+// @f4 0x140cd15e0  game/misc/RadioManager.cpp:74
 namespace ns_StaticObjectCache_ReceiverData_64_FindFirstFree {
 struct SlotBitmap
 {
@@ -13393,7 +13393,7 @@ int SlotBitmap::StaticObjectCache_ReceiverData_64_FindFirstFree() const
 }
 }   // namespace ns_StaticObjectCache_ReceiverData_64_FindFirstFree
 
-// @f4 0x140cd1650
+// @f4 0x140cd1650  game/misc/RadioManager.cpp:74
 namespace ns_StaticObjectCache_RepeaterData_16_FindFirstFree {
 struct BitMapObj {
     uint8_t unk00[0x300];
@@ -13432,7 +13432,7 @@ int StaticObjectCache_RepeaterData_16_FindFirstFree(BitMapObj* obj) {
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_FindFirstFree
 
-// @f4 0x140cd16c0
+// @f4 0x140cd16c0  game/misc/RadioManager.cpp:74
 namespace ns_StaticObjectCache_SceneChannel_32_FindFirstFree {
 struct BitMapObj {
     uint8_t unk00[0x800];
@@ -13471,7 +13471,7 @@ int StaticObjectCache_SceneChannel_32_FindFirstFree(BitMapObj* obj) {
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_FindFirstFree
 
-// @f4 0x140cd1730
+// @f4 0x140cd1730  game/misc/RadioManager.cpp:74
 namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree {
 struct BitMapObj {
     uint8_t unk00[0x1000];
@@ -13510,14 +13510,14 @@ int StaticObjectCache_TransmitterData_64_FindFirstFree(BitMapObj* obj) {
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_FindFirstFree
 
-// @f4 0x140cd17a0
+// @f4 0x140cd17a0  game/misc/RadioManager.cpp:269
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields30And20(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
     *reinterpret_cast<uint32_t*>(fields + 32) = 0;
 }
 
-// @f4 0x140cd17b0
+// @f4 0x140cd17b0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_uint_SceneChannel {
 struct Object;
 
@@ -13535,7 +13535,7 @@ void BSTHashMapBase_GetAt_uint_SceneChannel(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_uint_SceneChannel
 
-// @f4 0x140cd17c0
+// @f4 0x140cd17c0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_float_int {
 struct Object;
 
@@ -13553,7 +13553,7 @@ void BSTHashMapBase_GetAt_float_int(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_float_int
 
-// @f4 0x140cd17d0
+// @f4 0x140cd17d0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_RangeInfo {
 struct Object;
 
@@ -13571,7 +13571,7 @@ void BSTHashMapBase_GetAt_RangeInfo(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_RangeInfo
 
-// @f4 0x140cd17e0
+// @f4 0x140cd17e0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_ReceiverData {
 struct Object;
 
@@ -13589,7 +13589,7 @@ void BSTHashMapBase_GetAt_ReceiverData(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_ReceiverData
 
-// @f4 0x140cd17f0
+// @f4 0x140cd17f0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_RepeaterData {
 struct Object;
 
@@ -13607,7 +13607,7 @@ void BSTHashMapBase_GetAt_RepeaterData(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_RepeaterData
 
-// @f4 0x140cd1800
+// @f4 0x140cd1800  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_TransmitterData {
 struct Object;
 
@@ -13625,7 +13625,7 @@ void BSTHashMapBase_GetAt_TransmitterData(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TransmitterData
 
-// @f4 0x140cd1810
+// @f4 0x140cd1810  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_Handles {
 struct Object;
 
@@ -13643,7 +13643,7 @@ void BSTHashMapBase_GetAt_Handles(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Handles
 
-// @f4 0x140cd1820
+// @f4 0x140cd1820  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_6 {
 struct TableEntry {
     uint32_t key;
@@ -13680,7 +13680,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_6(TableEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_6
 
-// @f4 0x140cd18d0
+// @f4 0x140cd18d0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_7 {
 struct TableEntry {
     uint32_t key;
@@ -13717,7 +13717,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_7(TableEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_7
 
-// @f4 0x140cd1930
+// @f4 0x140cd1930  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_8 {
 struct TableEntry {
     uint32_t key;
@@ -13754,7 +13754,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_8(TableEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_8
 
-// @f4 0x140cd1990
+// @f4 0x140cd1990  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_9 {
 struct TableEntry {
     uint32_t key;
@@ -13791,7 +13791,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_9(TableEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_9
 
-// @f4 0x140cd19f0
+// @f4 0x140cd19f0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RadioManager_10 {
 struct TableEntry {
     uint32_t key;
@@ -13828,7 +13828,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_10(TableEntry* a
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RadioManager_10
 
-// @f4 0x140cd1aa0
+// @f4 0x140cd1aa0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_SceneChannel {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -13870,7 +13870,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_SceneChannel(const HashMap* a_map, const
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_SceneChannel
 
-// @f4 0x140cd1bc0
+// @f4 0x140cd1bc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_RangeInfo {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -13926,7 +13926,7 @@ bool BSTScatterTableBase_GetAtImpl_RangeInfo(HashTable* table, const uint32_t* a
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_RangeInfo
 
-// @f4 0x140cd1c50
+// @f4 0x140cd1c50  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ReceiverData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -13968,7 +13968,7 @@ bool BSTScatterTableBase_GetAtImpl_ReceiverData(const HashMap* a_map, const uint
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ReceiverData
 
-// @f4 0x140cd1ce0
+// @f4 0x140cd1ce0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPointerHandle_RepeaterData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -14010,7 +14010,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPointerHandle_RepeaterData(const HashMap* a
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd1d70
+// @f4 0x140cd1d70  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TransmitterData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -14052,7 +14052,7 @@ bool BSTScatterTableBase_GetAtImpl_TransmitterData(const HashMap* a_map, const u
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TransmitterData
 
-// @f4 0x140cd1e00
+// @f4 0x140cd1e00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_Handles {
 struct Handles
 {
@@ -14113,7 +14113,7 @@ bool BSTScatterTableBase_GetAtImpl_Handles(HashTable* table, const uint32_t* aKe
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_Handles
 
-// @f4 0x140cd1ea0
+// @f4 0x140cd1ea0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SceneChannel {
 // BSTScatterTableEntry<uint, `anonymous_namespace'::SceneChannel*>: one slot of the hash table.
 struct UintAnonymous_namespace_SceneChannelEntry {
@@ -14151,7 +14151,7 @@ UintAnonymous_namespace_SceneChannelEntry* UintAnonymous_namespace_SceneChannelE
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SceneChannel
 
-// @f4 0x140cd1f00
+// @f4 0x140cd1f00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_float_int {
 struct HashEntry
 {
@@ -14186,7 +14186,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_float_int(HashTable* table, HashEnt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_float_int
 
-// @f4 0x140cd1f50
+// @f4 0x140cd1f50  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -14221,7 +14221,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(HashTabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy
 
-// @f4 0x140cd1fa0
+// @f4 0x140cd1fa0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_RangeInfo {
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, `anonymous_namespace'::RangeInfo*>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry {
@@ -14259,7 +14259,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeIn
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeInfo
 
-// @f4 0x140cd2000
+// @f4 0x140cd2000  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ReceiverData {
 // An entry of the fixed-size table.  The pointer at +0x10 is null while the
 // entry is unused.  src: reasoned name from the 0x18-byte stride and the test.
@@ -14302,7 +14302,7 @@ TableSlot* TakeFreeTableSlot(TableFreeList* list, TableSlot* apTable)
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_ReceiverData
 
-// @f4 0x140cd2060
+// @f4 0x140cd2060  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_RepeaterData {
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, `anonymous_namespace'::RepeaterData*>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry {
@@ -14340,7 +14340,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Repeate
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd20c0
+// @f4 0x140cd20c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TransmitterData {
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, `anonymous_namespace'::TransmitterData*>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry {
@@ -14378,7 +14378,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Transmi
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TransmitterData
 
-// @f4 0x140cd2120
+// @f4 0x140cd2120  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Handles {
 struct Entry {
     uint64_t u0, u8, u10;
@@ -14407,7 +14407,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_Handles(Table* t, Entry* apTable) {
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Handles
 
-// @f4 0x140cd2170
+// @f4 0x140cd2170  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_uint_SceneChannel {
 // addr: 0x140cd2190
 // src: reasoned name
@@ -14428,7 +14428,7 @@ Node* BSTScatterTableKernel_GetOccupied_uint_SceneChannel(Node* apStart, Node* a
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_uint_SceneChannel
 
-// @f4 0x140cd2190
+// @f4 0x140cd2190  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_RangeInfo {
 // addr: 0x140cd2190
 // src: reasoned name
@@ -14449,7 +14449,7 @@ Node* BSTScatterTableKernel_GetOccupied_RangeInfo(Node* apStart, Node* apEnd)
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_RangeInfo
 
-// @f4 0x140cd21b0
+// @f4 0x140cd21b0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_ReceiverData {
 // addr: 0x140cd2190
 // src: reasoned name
@@ -14470,7 +14470,7 @@ Node* BSTScatterTableKernel_GetOccupied_ReceiverData(Node* apStart, Node* apEnd)
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_ReceiverData
 
-// @f4 0x140cd21d0
+// @f4 0x140cd21d0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_TransmitterData {
 // addr: 0x140cd2190
 // src: reasoned name
@@ -14491,7 +14491,7 @@ Node* BSTScatterTableKernel_GetOccupied_TransmitterData(Node* apStart, Node* apE
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_TransmitterData
 
-// @f4 0x140cd21f0
+// @f4 0x140cd21f0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_Handles {
 // BSTScatterTableKernel_GetOccupied_Handles: the first entry in [a_begin, a_end) whose pointer at +0x18 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -14517,7 +14517,7 @@ Entry* BSTScatterTableKernel_GetOccupied_Handles(Entry* apStart, Entry* apEnd)
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_Handles
 
-// @f4 0x140cd2240
+// @f4 0x140cd2240  bscore/bsthashmap.h:394
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue)
 {
@@ -14534,7 +14534,7 @@ void BSTHashMapBase_GetValue_SceneChannel(char* self, char* aWhere, char* aValue
     }
 }
 
-// @f4 0x140cd2270
+// @f4 0x140cd2270  bscore/BSTScatterTable.h:1369
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, char* aValue)
 {
@@ -14551,7 +14551,7 @@ void BSTScatterTableBase_GetValueImpl_SceneChannel(char* self, char* aWhere, cha
     }
 }
 
-// @f4 0x140cd22a0
+// @f4 0x140cd22a0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_float_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -14563,7 +14563,7 @@ int BSTScatterTableDefaultHashPolicy_float_Hash(void* apThis, int* aKey)
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_float_Hash
 
-// @f4 0x140cd2520
+// @f4 0x140cd2520  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -14584,7 +14584,7 @@ bool ScrapPointerArray::BSTArray_RangeInfo_BSScrapArrayAllocator_InitialReserve(
 }
 }   // namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140cd2560
+// @f4 0x140cd2560  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -14605,7 +14605,7 @@ bool ScrapPointerArray::BSTArray_ReceiverData_BSScrapArrayAllocator_InitialReser
 }
 }   // namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140cd26a0
+// @f4 0x140cd26a0  game/misc/RadioManager.cpp:386
 namespace ns_IsPlayingOrPaused {
 bool BSSoundHandle_IsPlaying(void* value);
 bool BSSoundHandle_IsPaused(void* value);
@@ -14617,7 +14617,7 @@ bool IsPlayingOrPaused(void* arHandle)
 }
 }   // namespace ns_IsPlayingOrPaused
 
-// @f4 0x140cd2730
+// @f4 0x140cd2730  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PipboyFrequencyDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyFrequencyDetectionEvent;  // BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>
 
@@ -14633,7 +14633,7 @@ void BSTEventSinkRadioManager_PipboyFrequencyDetectionEventPtrArray::MoveItems(u
 }
 }   // namespace ns_BSTArray_MoveItems_PipboyFrequencyDetectionEvent
 
-// @f4 0x140cd2760
+// @f4 0x140cd2760  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PipboyRadioTuningEvent {
 struct BSTEventSinkRadioManager_PipboyRadioTuningEvent;  // BSTEventSink<RadioManager::PipboyRadioTuningEvent>
 
@@ -14649,7 +14649,7 @@ void BSTEventSinkRadioManager_PipboyRadioTuningEventPtrArray::MoveItems(uint32_t
 }
 }   // namespace ns_BSTArray_MoveItems_PipboyRadioTuningEvent
 
-// @f4 0x140cd2790
+// @f4 0x140cd2790  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PipboyTransmitterDetectionEvent {
 struct BSTEventSinkRadioManager_PipboyTransmitterDetectionEvent;  // BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>
 
@@ -14665,14 +14665,14 @@ void BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray::MoveItems
 }
 }   // namespace ns_BSTArray_MoveItems_PipboyTransmitterDetectionEvent
 
-// @f4 0x140cd27c0
+// @f4 0x140cd27c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel {
 void BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel(void* self)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel
 
-// @f4 0x140cd27d0
+// @f4 0x140cd27d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_float_int {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_float_int()
@@ -14680,7 +14680,7 @@ void BSTScatterTableKernel_NoOpFunctor_float_int()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_float_int
 
-// @f4 0x140cd27e0
+// @f4 0x140cd27e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeInfo {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_RangeInfo()
@@ -14688,7 +14688,7 @@ void BSTScatterTableKernel_NoOpFunctor_RangeInfo()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeInfo
 
-// @f4 0x140cd27f0
+// @f4 0x140cd27f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ReceiverData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_ReceiverData()
@@ -14696,7 +14696,7 @@ void BSTScatterTableKernel_NoOpFunctor_ReceiverData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ReceiverData
 
-// @f4 0x140cd2800
+// @f4 0x140cd2800  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_RepeaterData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_RepeaterData()
@@ -14704,7 +14704,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_RepeaterData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd2810
+// @f4 0x140cd2810  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TransmitterData {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TransmitterData()
@@ -14712,7 +14712,7 @@ void BSTScatterTableKernel_NoOpFunctor_TransmitterData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TransmitterData
 
-// @f4 0x140cd2820
+// @f4 0x140cd2820  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Handles {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_Handles()
@@ -14720,7 +14720,7 @@ void BSTScatterTableKernel_NoOpFunctor_Handles()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Handles
 
-// @f4 0x140cd2830
+// @f4 0x140cd2830  bscore/bstevent.h:207
 namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14862,7 +14862,7 @@ void Unknown::BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify(c
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_Notify
 
-// @f4 0x140cd2b30
+// @f4 0x140cd2b30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -15004,7 +15004,7 @@ void Unknown::BSTEventSource_RadioManager_PipboyRadioTuningEvent_Notify(const Un
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_Notify
 
-// @f4 0x140cd2e30
+// @f4 0x140cd2e30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -15146,7 +15146,7 @@ void Unknown::BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_Notify
 
-// @f4 0x140cd31a0
+// @f4 0x140cd31a0  game/misc/RadioManager.cpp:666
 namespace ns_LoadGameListener_ProcessEvent {
 enum BSEventNotifyControl : int
 {
@@ -15230,7 +15230,7 @@ BSEventNotifyControl LoadGameListener::ProcessEvent(const TESLoadGameEvent& a_ev
 }
 }   // namespace ns_LoadGameListener_ProcessEvent
 
-// @f4 0x140cd3200
+// @f4 0x140cd3200  game/misc/RadioManager.cpp:645
 namespace ns_PlayerCellListener_ProcessEvent {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -15305,7 +15305,7 @@ namespace
 }
 }   // namespace ns_PlayerCellListener_ProcessEvent
 
-// @f4 0x140cd3260
+// @f4 0x140cd3260  game/misc/RadioManager.cpp:707
 namespace ns_WorkshopListener_ProcessEvent {
 void TESObjectREFR_MakeTransmitterRepeater(char*, uint32_t, float, float, uint8_t);
 
@@ -15318,7 +15318,7 @@ uint32_t WorkshopListener_ProcessEvent(char* self, char* arEvt)
 }
 }   // namespace ns_WorkshopListener_ProcessEvent
 
-// @f4 0x140cd32a0
+// @f4 0x140cd32a0  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_TransmitterData {
 struct HashEntry
 {
@@ -15357,7 +15357,7 @@ bool BSTScatterTableKernel_QContainsKey_TransmitterData(HashTable* table, HashEn
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_TransmitterData
 
-// @f4 0x140cd3300
+// @f4 0x140cd3300  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_TransmitterData {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, int unused);
 
@@ -15402,7 +15402,7 @@ bool BSTScatterTableBase_QContainsKeyImpl_TransmitterData(HashTable* table, cons
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_TransmitterData
 
-// @f4 0x140cd3620
+// @f4 0x140cd3620  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15482,7 +15482,7 @@ void BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink(Even
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_RegisterSink
 
-// @f4 0x140cd37d0
+// @f4 0x140cd37d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15562,7 +15562,7 @@ void BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink(EventSinkLi
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_RegisterSink
 
-// @f4 0x140cd3980
+// @f4 0x140cd3980  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15642,7 +15642,7 @@ void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink(Ev
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_RegisterSink
 
-// @f4 0x140cd3b30
+// @f4 0x140cd3b30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_SceneChannel {
 class HeapManager;
 
@@ -15714,7 +15714,7 @@ void ScatterTable::BSTScatterTableBase_Rehash_uint_SceneChannel()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_SceneChannel
 
-// @f4 0x140cd3c40
+// @f4 0x140cd3c40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_float_int {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -15792,7 +15792,7 @@ void BSTScatterTableBase_Rehash_float_int(Table_BSTScatterTableBase_Rehash_float
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_float_int
 
-// @f4 0x140cd3d50
+// @f4 0x140cd3d50  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -15870,7 +15870,7 @@ void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(Table_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy
 
-// @f4 0x140cd3e60
+// @f4 0x140cd3e60  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_RangeInfo {
 // src: modding community
 struct MemoryManager;
@@ -15963,7 +15963,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_RangeInfo() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_RangeInfo
 
-// @f4 0x140cd3f70
+// @f4 0x140cd3f70  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_ReceiverData {
 // src: modding community
 struct MemoryManager;
@@ -16056,7 +16056,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ReceiverData() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ReceiverData
 
-// @f4 0x140cd4080
+// @f4 0x140cd4080  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData {
 // src: modding community
 struct MemoryManager;
@@ -16149,7 +16149,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData() 
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData
 
-// @f4 0x140cd4190
+// @f4 0x140cd4190  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TransmitterData {
 // src: modding community
 struct MemoryManager;
@@ -16242,7 +16242,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TransmitterData() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TransmitterData
 
-// @f4 0x140cd42a0
+// @f4 0x140cd42a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_Handles {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -16322,7 +16322,7 @@ void BSTScatterTableBase_Rehash_Handles(Table_BSTScatterTableBase_Rehash_Handles
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Handles
 
-// @f4 0x140cd43b0
+// @f4 0x140cd43b0  game/misc/RadioManager.cpp:148
 namespace ns_StaticObjectCache_RangeInfo_256_Release {
 // The engine memory manager with its one-time-init state.  src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -16381,7 +16381,7 @@ void StaticObjectCache_RangeInfo_256_Release(Pool* pool, char* apObject)
 }
 }   // namespace ns_StaticObjectCache_RangeInfo_256_Release
 
-// @f4 0x140cd4490
+// @f4 0x140cd4490  game/misc/RadioManager.cpp:148
 namespace ns_StaticObjectCache_ReceiverData_64_Release {
 struct ReceiverData {
     uint64_t pad00;
@@ -16433,7 +16433,7 @@ void StaticObjectCache_ReceiverData_64_Release(Pool96* self, ReceiverData* apObj
 }
 }   // namespace ns_StaticObjectCache_ReceiverData_64_Release
 
-// @f4 0x140cd4570
+// @f4 0x140cd4570  game/misc/RadioManager.cpp:148
 namespace ns_StaticObjectCache_RepeaterData_16_Release {
 // A destruction helper for the small table embedded in each pool block.
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* table);
@@ -16491,7 +16491,7 @@ void StaticObjectCache_RepeaterData_16_Release(BlockPool* self, RepeaterData* ap
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_Release
 
-// @f4 0x140cd4640
+// @f4 0x140cd4640  game/misc/RadioManager.cpp:148
 namespace ns_StaticObjectCache_SceneChannel_32_Release {
 class MemoryManager {
     friend void FreeObject(void* p);
@@ -16551,7 +16551,7 @@ void StaticObjectCache_SceneChannel_32::Release(SceneChannel* apObject)
 }
 }   // namespace ns_StaticObjectCache_SceneChannel_32_Release
 
-// @f4 0x140cd4720
+// @f4 0x140cd4720  game/misc/RadioManager.cpp:148
 namespace ns_StaticObjectCache_TransmitterData_64_Release {
 struct TransmitterData {
     uint8_t data[0x40];
@@ -16599,7 +16599,7 @@ void StaticObjectCache_TransmitterData_64_Release(Pool64* self, TransmitterData*
 }
 }   // namespace ns_StaticObjectCache_TransmitterData_64_Release
 
-// @f4 0x140cd47d0
+// @f4 0x140cd47d0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_float_int {
 struct UnkMap
 {
@@ -16629,7 +16629,7 @@ bool BSTHashMapBase_Remove_float_int(UnkOwner* a_this, const uint32_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_float_int
 
-// @f4 0x140cd4820
+// @f4 0x140cd4820  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TransmitterData {
 struct UnkMap
 {
@@ -16659,7 +16659,7 @@ bool BSTHashMapBase_Remove_TransmitterData(UnkOwner* a_this, const uint32_t* aKe
 }
 }   // namespace ns_BSTHashMapBase_Remove_TransmitterData
 
-// @f4 0x140cd4870
+// @f4 0x140cd4870  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_float_int {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -16674,7 +16674,7 @@ bool BSTScatterTableKernel_Remove_float_int(ScatterTable64* table, ScatterTableE
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_float_int
 
-// @f4 0x140cd4890
+// @f4 0x140cd4890  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TransmitterData {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -16689,7 +16689,7 @@ bool BSTScatterTableKernel_Remove_TransmitterData(ScatterTable64* table, Scatter
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TransmitterData
 
-// @f4 0x140cd48b0
+// @f4 0x140cd48b0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint_SceneChannel {
 // BSTHashMapBase_RemoveAt_uint_SceneChannel: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -16724,7 +16724,7 @@ void Owner::BSTHashMapBase_RemoveAt_uint_SceneChannel(const uint32_t& aKey, void
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_SceneChannel
 
-// @f4 0x140cd4910
+// @f4 0x140cd4910  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_ReceiverData {
 // BSTHashMapBase_RemoveAt_ReceiverData: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -16759,7 +16759,7 @@ void Owner::BSTHashMapBase_RemoveAt_ReceiverData(const uint32_t& aKey, void* a_v
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_ReceiverData
 
-// @f4 0x140cd4970
+// @f4 0x140cd4970  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_Handles {
 // BSTHashMapBase_RemoveAt_Handles: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -16794,7 +16794,7 @@ void Owner::BSTHashMapBase_RemoveAt_Handles(const uint32_t& aKey, void* a_value)
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_Handles
 
-// @f4 0x140cd49d0
+// @f4 0x140cd49d0  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator {
 struct Arg;
 
@@ -16814,7 +16814,7 @@ void BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator(Ar
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SceneChannel_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd4a00
+// @f4 0x140cd4a00  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_ReceiverData {
 struct Arg;
 
@@ -16834,7 +16834,7 @@ void BSTScatterTableKernel_RemoveAt_ReceiverData(Arg* a, Arg* apTable, Arg* auiH
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_ReceiverData
 
-// @f4 0x140cd4a30
+// @f4 0x140cd4a30  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_Handles {
 struct Arg;
 
@@ -16854,7 +16854,7 @@ void BSTScatterTableKernel_RemoveAt_Handles(Arg* a, Arg* apTable, Arg* auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Handles
 
-// @f4 0x140cd4a60
+// @f4 0x140cd4a60  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel_Iterator {
 struct HashEntry {
     uint32_t key;
@@ -16922,7 +16922,7 @@ HashIterator* BSTScatterTableBase_RemoveAtImpl_SceneChannel_Iterator(HashTable* 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel_Iterator
 
-// @f4 0x140cd4b60
+// @f4 0x140cd4b60  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator {
 // BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -16951,7 +16951,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel(const uint32_t& a
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd4bc0
+// @f4 0x140cd4bc0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_ReceiverData {
 // BSTScatterTableBase_RemoveAtImpl_ReceiverData: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -16980,7 +16980,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_ReceiverData(const uint32_t& aKey, 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ReceiverData
 
-// @f4 0x140cd4c20
+// @f4 0x140cd4c20  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager {
 extern "C" {
     void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
@@ -17063,7 +17063,7 @@ Iter Table::RemoveAtImpl(const Iter& aWhere) {
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager
 
-// @f4 0x140cd4d30
+// @f4 0x140cd4d30  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager_2 {
 // BSTScatterTableBase_RemoveAtImpl_Handles: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -17092,7 +17092,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_Handles(const uint32_t& aKey, void*
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RadioManager_2
 
-// @f4 0x140cd4d90
+// @f4 0x140cd4d90  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -17107,7 +17107,7 @@ void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* storage, uint32_t f
     array->elements.size -= count;
 }
 
-// @f4 0x140cd4df0
+// @f4 0x140cd4df0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent {
 void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -17124,7 +17124,7 @@ void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* storage, uint32_t aiIndex,
 }
 }   // namespace ns_BSTArray_RemoveFast_PipboyRadioTuningEvent
 
-// @f4 0x140cd4e50
+// @f4 0x140cd4e50  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -17139,7 +17139,7 @@ void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* storage, uint32_t
     array->elements.size -= count;
 }
 
-// @f4 0x140cd4eb0
+// @f4 0x140cd4eb0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_float_int {
 struct UnkMap
 {
@@ -17162,7 +17162,7 @@ void* BSTScatterTableBase_RemoveImpl_float_int(UnkMap* map, const uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_float_int
 
-// @f4 0x140cd4f00
+// @f4 0x140cd4f00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TransmitterData {
 struct UnkMap
 {
@@ -17185,7 +17185,7 @@ void* BSTScatterTableBase_RemoveImpl_TransmitterData(UnkMap* map, const uint32_t
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TransmitterData
 
-// @f4 0x140cd5000
+// @f4 0x140cd5000  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_SceneChannel_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -17236,7 +17236,7 @@ bool BSTScatterTableKernel_SetAt_SceneChannel_BSTScatterTableHeapAllocator(Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_SceneChannel_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5150
+// @f4 0x140cd5150  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_float_int_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 

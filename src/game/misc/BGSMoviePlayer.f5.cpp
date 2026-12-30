@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a9e800
+// @f4 0x142a9e800  game/misc/BGSMoviePlayer.cpp:26
 namespace ns_init_BGSMoviePlayer_fChancesToPlayAlternateIntro {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

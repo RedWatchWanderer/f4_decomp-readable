@@ -7,7 +7,7 @@
 #include "hknpCollisionTypes.h"
 #include "NiPoint3A.h"
 
-// @f4 0x140fb7f30
+// @f4 0x140fb7f30  game/ai/combat/FlameProjectile.cpp:300
 class TESObjectREFR;
 class HandleManager;
 

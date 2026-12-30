@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x140309f10
+// @f4 0x140309f10  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSZoomData, 146, 113, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 146 (0x92); then it sets its own vtable.  src: RTTI (the vtables it stores)

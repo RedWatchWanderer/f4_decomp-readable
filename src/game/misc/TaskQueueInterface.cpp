@@ -50,7 +50,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140d57f00
+// @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -63,7 +63,7 @@ bool TaskQueueInterface_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_TaskQueueInterface_lambda_3917b636_operator_call
 
-// @f4 0x140d57f50
+// @f4 0x140d57f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -90,7 +90,7 @@ bool TaskQueueInterface_lambda_4b841932_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_TaskQueueInterface_lambda_4b841932_operator_call
 
-// @f4 0x140d57fa0
+// @f4 0x140d57fa0  game/misc/TaskQueueInterface.cpp:197
 namespace ns_TaskQueueInterface_ProcessQueues {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -185,7 +185,7 @@ bool TaskQueueInterface::ProcessQueues(float afBudgetMS, unsigned int auiMaxIter
 }
 }   // namespace ns_TaskQueueInterface_ProcessQueues
 
-// @f4 0x140d58140
+// @f4 0x140d58140  game/misc/TaskQueueInterface.cpp:253
 void TaskQueueInterface_ProcessQueues(void*, float, int);
 
 void TaskQueueInterface_FlushQueues(void* apArg1)
@@ -193,7 +193,7 @@ void TaskQueueInterface_FlushQueues(void* apArg1)
     TaskQueueInterface_ProcessQueues(apArg1, 2e+03f, 0x80);
 }
 
-// @f4 0x140d58160
+// @f4 0x140d58160  game/misc/TaskQueueInterface.cpp:263
 namespace ns_TaskQueueInterface_ForceFlushQueues {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -287,7 +287,7 @@ void TaskQueueInterface::ForceFlushQueues() {
 }
 }   // namespace ns_TaskQueueInterface_ForceFlushQueues
 
-// @f4 0x140d58300
+// @f4 0x140d58300  game/misc/TaskQueueInterface.cpp:342
 namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate {
 
 class NiNode : public NiAVObject {};
@@ -361,7 +361,7 @@ void TaskQueueInterface::QueueSkyEmittanceUpdate(NiNode* __restrict apNode, NiCo
 }
 }   // namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate
 
-// @f4 0x140d583f0
+// @f4 0x140d583f0  game/misc/TaskQueueInterface.cpp:268
 namespace ns_TaskQueueInterface_QueueScriptFunctionCall {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -489,7 +489,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
 }
 }   // namespace ns_TaskQueueInterface_QueueScriptFunctionCall
 
-// @f4 0x140d585d0
+// @f4 0x140d585d0  game/misc/TaskQueueInterface.cpp:330
 namespace ns_TaskQueueInterface_QueueWeaponFire {
 class TESAmmo;
 // src: PC_PDB_2019 0x140d585d0
@@ -571,7 +571,7 @@ void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* apWeapon, RefStub* apRef
 }
 }   // namespace ns_TaskQueueInterface_QueueWeaponFire
 
-// @f4 0x140d589f0
+// @f4 0x140d589f0  game/misc/TaskQueueInterface.cpp:378
 namespace ns_TaskQueueInterface_QueueNodeAttach {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -653,7 +653,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* apChildNode,
 }
 }   // namespace ns_TaskQueueInterface_QueueNodeAttach
 
-// @f4 0x140d58ae0
+// @f4 0x140d58ae0  game/misc/TaskQueueInterface.cpp:398
 namespace ns_TaskQueueInterface_QueueNodeDetach {
 class NiAVObject;
 extern "C" {
@@ -737,7 +737,7 @@ void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
 }
 }   // namespace ns_TaskQueueInterface_QueueNodeDetach
 
-// @f4 0x140d58bb0
+// @f4 0x140d58bb0  game/misc/TaskQueueInterface.cpp:414
 namespace ns_TaskQueueInterface_QueueNodeRemoveAllChildren {
 struct Message;
 
@@ -795,7 +795,7 @@ void TaskQueueInterface::QueueNodeRemoveAllChildren(RefCounted* apNode)
 }
 }   // namespace ns_TaskQueueInterface_QueueNodeRemoveAllChildren
 
-// @f4 0x140d58c80
+// @f4 0x140d58c80  game/misc/TaskQueueInterface.cpp:434
 namespace ns_TaskQueueInterface_QueueBiped3DDetach {
 
 
@@ -887,7 +887,7 @@ void TaskQueueInterface::QueueBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwn
 }
 }   // namespace ns_TaskQueueInterface_QueueBiped3DDetach
 
-// @f4 0x140d58d70
+// @f4 0x140d58d70  game/misc/TaskQueueInterface.cpp:452
 namespace ns_TaskQueueInterface_QueueSSNRemoveObject {
 
 
@@ -957,7 +957,7 @@ void TaskQueueInterface::QueueSSNRemoveObject(NiAVObject* __restrict apObject, i
 }
 }   // namespace ns_TaskQueueInterface_QueueSSNRemoveObject
 
-// @f4 0x140d59100
+// @f4 0x140d59100  game/misc/TaskQueueInterface.cpp:505
 namespace ns_TaskQueueInterface_QueueMHEInstantiateHitEffects {
 
 class ActiveEffect;
@@ -1025,7 +1025,7 @@ void TaskQueueInterface::QueueMHEInstantiateHitEffects(ActiveEffect* __restrict 
 }
 }   // namespace ns_TaskQueueInterface_QueueMHEInstantiateHitEffects
 
-// @f4 0x140d591d0
+// @f4 0x140d591d0  game/misc/TaskQueueInterface.cpp:517
 namespace ns_TaskQueueInterface_QueueActiveEffectStart {
 class ActiveEffect;
 struct Message;
@@ -1083,7 +1083,7 @@ void TaskQueueInterface::QueueActiveEffectStart(ActiveEffect* apActiveEffect)
 }
 }   // namespace ns_TaskQueueInterface_QueueActiveEffectStart
 
-// @f4 0x140d592a0
+// @f4 0x140d592a0  game/misc/TaskQueueInterface.cpp:530
 namespace ns_TaskQueueInterface_QueueUpdateDestructibleObject {
 
 
@@ -1163,7 +1163,7 @@ void TaskQueueInterface::QueueUpdateDestructibleObject(TESObjectREFR* __restrict
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdateDestructibleObject
 
-// @f4 0x140d593a0
+// @f4 0x140d593a0  game/misc/TaskQueueInterface.cpp:547
 namespace ns_TaskQueueInterface_QueuePickedUpObjectRemoval {
 extern "C" unsigned char TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
@@ -1259,7 +1259,7 @@ extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(TaskQueueInterface
 }
 }   // namespace ns_TaskQueueInterface_QueuePickedUpObjectRemoval
 
-// @f4 0x140d59600
+// @f4 0x140d59600  game/misc/TaskQueueInterface.cpp:591
 namespace ns_TaskQueueInterface_QueueActorKillAll {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -1330,7 +1330,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorKillAll()
 }
 }   // namespace ns_TaskQueueInterface_QueueActorKillAll
 
-// @f4 0x140d596c0
+// @f4 0x140d596c0  game/misc/TaskQueueInterface.cpp:599
 namespace ns_TaskQueueInterface_QueueActorMeleeAttack {
 // addr: 0x140d596c0
 // src: PC_PDB_2019 0x140d596c0
@@ -1420,7 +1420,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor
 }
 }   // namespace ns_TaskQueueInterface_QueueActorMeleeAttack
 
-// @f4 0x140d598b0
+// @f4 0x140d598b0  game/misc/TaskQueueInterface.cpp:613
 namespace ns_TaskQueueInterface_QueueActorKnockExplosion {
 struct BSPackedTask;
 extern "C" unsigned char TaskQueueInterface_bActive;
@@ -1488,7 +1488,7 @@ void TaskQueueInterface::QueueActorKnockExplosion(Actor* __restrict apActor, flo
 }
 }   // namespace ns_TaskQueueInterface_QueueActorKnockExplosion
 
-// @f4 0x140d59c60
+// @f4 0x140d59c60  game/misc/TaskQueueInterface.cpp:1058
 namespace ns_TaskQueueInterface_QueueActorStartCombat {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -1565,7 +1565,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* arActor,
 }
 }   // namespace ns_TaskQueueInterface_QueueActorStartCombat
 
-// @f4 0x140d59f00
+// @f4 0x140d59f00  game/misc/TaskQueueInterface.cpp:671
 namespace ns_TaskQueueInterface_QueueGetUpFromKnock {
 struct Message;
 
@@ -1640,7 +1640,7 @@ void TaskQueueInterface::QueueGetUpFromKnock(Actor& arActor)
 }
 }   // namespace ns_TaskQueueInterface_QueueGetUpFromKnock
 
-// @f4 0x140d59fc0
+// @f4 0x140d59fc0  game/misc/TaskQueueInterface.cpp:871
 namespace ns_TaskQueueInterface_QueueHavokInit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -1722,7 +1722,7 @@ void TaskQueueInterface::QueueHavokInit(TESObjectREFR* apRef)
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokInit
 
-// @f4 0x140d5a190
+// @f4 0x140d5a190  game/misc/TaskQueueInterface.cpp:711
 namespace ns_TaskQueueInterface_QueueHavokRemove {
 class NiAVObject;
 struct Message;
@@ -1787,7 +1787,7 @@ void TaskQueueInterface::QueueHavokRemove(NiAVObject* ap3D)
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokRemove
 
-// @f4 0x140d5a350
+// @f4 0x140d5a350  game/misc/TaskQueueInterface.cpp:791
 namespace ns_TaskQueueInterface_QueueHavokCollisionLayerChange {
 
 
@@ -1857,7 +1857,7 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokCollisionLayerChange
 
-// @f4 0x140d5a430
+// @f4 0x140d5a430  game/misc/TaskQueueInterface.cpp:814
 namespace ns_TaskQueueInterface_QueueHavokCollisionFilterChange {
 
 
@@ -1927,7 +1927,7 @@ void TaskQueueInterface::QueueHavokCollisionFilterChange(bhkNPCollisionObject* a
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokCollisionFilterChange
 
-// @f4 0x140d5a510
+// @f4 0x140d5a510  game/misc/TaskQueueInterface.cpp:833
 namespace ns_TaskQueueInterface_QueueHavokCollisionLayerGroupChange {
 enum COL_LAYER {
     COL_LAYER_UNIDENTIFIED = 0
@@ -1995,7 +1995,7 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(NiAVObject* ap3D, C
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokCollisionLayerGroupChange
 
-// @f4 0x140d5a600
+// @f4 0x140d5a600  game/misc/TaskQueueInterface.cpp:855
 namespace ns_TaskQueueInterface_QueueHavokScaleDynamicMass {
 
 
@@ -2065,7 +2065,7 @@ void TaskQueueInterface::QueueHavokScaleDynamicMass(NiAVObject* __restrict ap3D,
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokScaleDynamicMass
 
-// @f4 0x140d5a6e0
+// @f4 0x140d5a6e0  game/misc/TaskQueueInterface.cpp:886
 namespace ns_TaskQueueInterface_QueueHavokMove {
 
 
@@ -2134,7 +2134,7 @@ void TaskQueueInterface::QueueHavokMove(TESObjectREFR* apRef) {
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokMove
 
-// @f4 0x140d5a7b0
+// @f4 0x140d5a7b0  game/misc/TaskQueueInterface.cpp:900
 namespace ns_TaskQueueInterface_QueueHavokDetach {
 class TESObjectREFR;
 class TESObjectCELL;
@@ -2274,7 +2274,7 @@ void TaskQueueInterface::QueueHavokDetach(TESObjectREFR* apRef)
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokDetach
 
-// @f4 0x140d5a9a0
+// @f4 0x140d5a9a0  game/misc/TaskQueueInterface.cpp:1706
 namespace ns_TaskQueueInterface_QueueHavokConstrainObjectsAndAdd {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -2380,7 +2380,7 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t aiConstraintTy
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokConstrainObjectsAndAdd
 
-// @f4 0x140d5ac10
+// @f4 0x140d5ac10  game/misc/TaskQueueInterface.cpp:1904
 namespace ns_TaskQueueInterface_QueueKillHavok {
 
 
@@ -2448,7 +2448,7 @@ void TaskQueueInterface::QueueKillHavok(NiAVObject* ap3D) {
 }
 }   // namespace ns_TaskQueueInterface_QueueKillHavok
 
-// @f4 0x140d5adb0
+// @f4 0x140d5adb0  game/misc/TaskQueueInterface.cpp:921
 namespace ns_TaskQueueInterface_QueueAttachEnchantmentVisuals {
 
 
@@ -2517,7 +2517,7 @@ void TaskQueueInterface::QueueAttachEnchantmentVisuals(TESObjectREFR* apRef) {
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachEnchantmentVisuals
 
-// @f4 0x140d5af30
+// @f4 0x140d5af30  game/misc/TaskQueueInterface.cpp:953
 namespace ns_TaskQueueInterface_QueueAttachWeapon {
 // An object with an atomic reference count at +0x28.  src: reasoned (lock inc at +0x28)
 struct Actor {
@@ -2602,7 +2602,7 @@ void TaskQueueInterface::QueueAttachWeapon(Actor* apActor, const EventTarget& ar
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachWeapon
 
-// @f4 0x140d5b030
+// @f4 0x140d5b030  game/misc/TaskQueueInterface.cpp:1094
 namespace ns_TaskQueueInterface_QueueRemoveWeapon {
 // src: PC_PDB_2019 0x140d5b030
 
@@ -2674,7 +2674,7 @@ void TaskQueueInterface::QueueRemoveWeapon(ActorStub* apActor, TESObjectWEAP* ap
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveWeapon
 
-// @f4 0x140d5b120
+// @f4 0x140d5b120  game/misc/TaskQueueInterface.cpp:976
 namespace ns_TaskQueueInterface_QueueReparentWeapon {
 class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d5b120
@@ -2751,7 +2751,7 @@ void TaskQueueInterface::QueueReparentWeapon(ActorStub* apActor, const TESObject
 }
 }   // namespace ns_TaskQueueInterface_QueueReparentWeapon
 
-// @f4 0x140d5b220
+// @f4 0x140d5b220  game/misc/TaskQueueInterface.cpp:997
 namespace ns_TaskQueueInterface_QueueAttachTorch {
 class TESObjectLIGH;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -2859,7 +2859,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_sour
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachTorch
 
-// @f4 0x140d5b320
+// @f4 0x140d5b320  game/misc/TaskQueueInterface.cpp:1014
 namespace ns_TaskQueueInterface_QueueAttachAmmo {
 class TESAmmo;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -2967,7 +2967,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* a_sourc
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachAmmo
 
-// @f4 0x140d5b500
+// @f4 0x140d5b500  game/misc/TaskQueueInterface.cpp:1131
 namespace ns_TaskQueueInterface_QueueUpdate3D {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 
@@ -3078,7 +3078,7 @@ dispatch_done:
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdate3D
 
-// @f4 0x140d5b7b0
+// @f4 0x140d5b7b0  game/misc/TaskQueueInterface.cpp:1185
 namespace ns_TaskQueueInterface_QueueCharacterReset3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3152,7 +3152,7 @@ void TaskQueueInterface::QueueCharacterReset3D(Actor* apActor, bool abReloadAll,
 }
 }   // namespace ns_TaskQueueInterface_QueueCharacterReset3D
 
-// @f4 0x140d5b990
+// @f4 0x140d5b990  game/misc/TaskQueueInterface.cpp:1255
 namespace ns_TaskQueueInterface_QueueActorSetPosition {
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -3230,7 +3230,7 @@ void TaskQueueInterface::QueueActorSetPosition(Actor* apActor, TESObjectCELL* ap
 }
 }   // namespace ns_TaskQueueInterface_QueueActorSetPosition
 
-// @f4 0x140d5bac0
+// @f4 0x140d5bac0  game/misc/TaskQueueInterface.cpp:1278
 namespace ns_TaskQueueInterface_QueueActorSetRotation {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -3301,7 +3301,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor
 }
 }   // namespace ns_TaskQueueInterface_QueueActorSetRotation
 
-// @f4 0x140d5bd90
+// @f4 0x140d5bd90  game/misc/TaskQueueInterface.cpp:1317
 namespace ns_TaskQueueInterface_QueueActorTriggerPain {
 // TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
@@ -3378,7 +3378,7 @@ void TaskQueueInterface::QueueActorTriggerPain(Actor* apActor, bool abVoice, boo
 }
 }   // namespace ns_TaskQueueInterface_QueueActorTriggerPain
 
-// @f4 0x140d5be80
+// @f4 0x140d5be80  game/misc/TaskQueueInterface.cpp:1331
 namespace ns_TaskQueueInterface_QueueActorApplyCriticalStage {
 struct BSPackedTask {
     uint32_t taskKind;
@@ -3444,7 +3444,7 @@ void TaskQueueInterface::QueueActorApplyCriticalStage(Actor* apActor) {
 }
 }   // namespace ns_TaskQueueInterface_QueueActorApplyCriticalStage
 
-// @f4 0x140d5c2a0
+// @f4 0x140d5c2a0  game/misc/TaskQueueInterface.cpp:1370
 namespace ns_TaskQueueInterface_QueueDispelSpell {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3541,7 +3541,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueDispelSpell(const ObjectHandle&
 }
 }   // namespace ns_TaskQueueInterface_QueueDispelSpell
 
-// @f4 0x140d5c590
+// @f4 0x140d5c590  game/misc/TaskQueueInterface.cpp:1421
 namespace ns_TaskQueueInterface_QueueQuickRelease {
 extern "C" void* memset(void* dst, int val, size_t n);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -3629,7 +3629,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueQuickRelease(RefStub* apCaster,
 }
 }   // namespace ns_TaskQueueInterface_QueueQuickRelease
 
-// @f4 0x140d5cb70
+// @f4 0x140d5cb70  game/misc/TaskQueueInterface.cpp:1518
 namespace ns_TaskQueueInterface_QueueAttachHazardLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3721,7 +3721,7 @@ void TaskQueueInterface::QueueAttachHazardLight(Hazard* apHazard)
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachHazardLight
 
-// @f4 0x140d5d0c0
+// @f4 0x140d5d0c0  game/misc/TaskQueueInterface.cpp:1596
 namespace ns_TaskQueueInterface_QueueAddDecalEmitter {
 class BGSDecalEmitter;
 // Game globals and helper routines used by this function.
@@ -3802,7 +3802,7 @@ extern "C" void TaskQueueInterface_QueueAddDecalEmitter(TaskQueueInterface* self
 }
 }   // namespace ns_TaskQueueInterface_QueueAddDecalEmitter
 
-// @f4 0x140d5d180
+// @f4 0x140d5d180  game/misc/TaskQueueInterface.cpp:1609
 namespace ns_TaskQueueInterface_QueueMenuTextureDegrade {
 struct LocalMessage;
 
@@ -3863,7 +3863,7 @@ void TaskQueueInterface::QueueMenuTextureDegrade(uint32_t auiMaxPriority, uint32
 }
 }   // namespace ns_TaskQueueInterface_QueueMenuTextureDegrade
 
-// @f4 0x140d5d4b0
+// @f4 0x140d5d4b0  game/misc/TaskQueueInterface.cpp:1742
 namespace ns_TaskQueueInterface_QueueAddTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3928,7 +3928,7 @@ void TaskQueueInterface::QueueAddTempEffect(BSTempEffect* apEffect)
 }
 }   // namespace ns_TaskQueueInterface_QueueAddTempEffect
 
-// @f4 0x140d5d6f0
+// @f4 0x140d5d6f0  game/misc/TaskQueueInterface.cpp:1202
 namespace ns_TaskQueueInterface_QueueDisableReference {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -4006,7 +4006,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueDisableReference(TESObjectREFR*
 }
 }   // namespace ns_TaskQueueInterface_QueueDisableReference
 
-// @f4 0x140d5d7b0
+// @f4 0x140d5d7b0  game/misc/TaskQueueInterface.cpp:1218
 namespace ns_TaskQueueInterface_QueueMoveRefToNewSpace {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -4088,7 +4088,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR
 }
 }   // namespace ns_TaskQueueInterface_QueueMoveRefToNewSpace
 
-// @f4 0x140d5d8a0
+// @f4 0x140d5d8a0  game/misc/TaskQueueInterface.cpp:1781
 namespace ns_TaskQueueInterface_QueueTutorialMenu {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -4156,7 +4156,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueTutorialMenu(uint32_t aeMessage
 }
 }   // namespace ns_TaskQueueInterface_QueueTutorialMenu
 
-// @f4 0x140d5da50
+// @f4 0x140d5da50  game/misc/TaskQueueInterface.cpp:1811
 namespace ns_TaskQueueInterface_QueueApplyPerk {
 class BGSPerk;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
@@ -4230,7 +4230,7 @@ void TaskQueueInterface::QueueApplyPerk(TESObjectREFR* apOwner, BGSPerk* apPerk,
 }
 }   // namespace ns_TaskQueueInterface_QueueApplyPerk
 
-// @f4 0x140d5db60
+// @f4 0x140d5db60  game/misc/TaskQueueInterface.cpp:1830
 namespace ns_TaskQueueInterface_QueueSendRaceSwitchComplete {
 struct LocalMessage;
 
@@ -4289,7 +4289,7 @@ void TaskQueueInterface::QueueSendRaceSwitchComplete(Actor* apActor)
 }
 }   // namespace ns_TaskQueueInterface_QueueSendRaceSwitchComplete
 
-// @f4 0x140d5dc20
+// @f4 0x140d5dc20  game/misc/TaskQueueInterface.cpp:1845
 namespace ns_TaskQueueInterface_QueueUpdateActorInWater {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -4360,7 +4360,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const uint32
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdateActorInWater
 
-// @f4 0x140d5e1f0
+// @f4 0x140d5e1f0  game/misc/TaskQueueInterface.cpp:1963
 namespace ns_TaskQueueInterface_QueueVATSOcclusionQuery {
 struct VatsEffectTarget {
     volatile long refCount;
@@ -4424,7 +4424,7 @@ void TaskQueueInterface::QueueVATSOcclusionQuery(TargetPointer* arspTarget) {
 }
 }   // namespace ns_TaskQueueInterface_QueueVATSOcclusionQuery
 
-// @f4 0x140d5e2c0
+// @f4 0x140d5e2c0  game/misc/TaskQueueInterface.cpp:1977
 namespace ns_TaskQueueInterface_QueueVATSEffectDisable {
 // Stand-in for the packed task: first dword is the task type, the rest is payload.
 struct BSPackedTask {
@@ -4475,7 +4475,7 @@ void TaskQueueInterface::QueueVATSEffectDisable() {
 }
 }   // namespace ns_TaskQueueInterface_QueueVATSEffectDisable
 
-// @f4 0x140d5e480
+// @f4 0x140d5e480  game/misc/TaskQueueInterface.cpp:2010
 namespace ns_TaskQueueInterface_QueuePlayerPassTime {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4540,7 +4540,7 @@ void TaskQueueInterface::TaskQueueInterface_QueuePlayerPassTime(int aiHours, boo
 }
 }   // namespace ns_TaskQueueInterface_QueuePlayerPassTime
 
-// @f4 0x140d5e610
+// @f4 0x140d5e610  game/misc/TaskQueueInterface.cpp:2030
 namespace ns_TaskQueueInterface_QueueClosePipboy {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4597,7 +4597,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueClosePipboy()
 }
 }   // namespace ns_TaskQueueInterface_QueueClosePipboy
 
-// @f4 0x140d5e6d0
+// @f4 0x140d5e6d0  game/misc/TaskQueueInterface.cpp:2038
 namespace ns_TaskQueueInterface_QueueTogglePipboyLight {
 struct Message {
 	uint32_t type;
@@ -4644,7 +4644,7 @@ void TaskQueueInterface::QueueTogglePipboyLight()
 }
 }   // namespace ns_TaskQueueInterface_QueueTogglePipboyLight
 
-// @f4 0x140d5e870
+// @f4 0x140d5e870  game/misc/TaskQueueInterface.cpp:2076
 namespace ns_TaskQueueInterface_QueueLooksMenuPick {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4712,7 +4712,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueLooksMenuPick()
 }
 }   // namespace ns_TaskQueueInterface_QueueLooksMenuPick
 
-// @f4 0x140d5eb10
+// @f4 0x140d5eb10  game/misc/TaskQueueInterface.cpp:2123
 namespace ns_TaskQueueInterface_QueueActorHeadPostLoad {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -4787,7 +4787,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorHeadPostLoad(BSFaceGenPend
 }
 }   // namespace ns_TaskQueueInterface_QueueActorHeadPostLoad
 
-// @f4 0x140d5ee70
+// @f4 0x140d5ee70  game/misc/TaskQueueInterface.cpp:2191
 namespace ns_TaskQueueInterface_QueueTransferActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4882,7 +4882,7 @@ void TaskQueueInterface::QueueTransferActiveEffect(RefHandle ahFromTarget, RefHa
 }
 }   // namespace ns_TaskQueueInterface_QueueTransferActiveEffect
 
-// @f4 0x140d5ef70
+// @f4 0x140d5ef70  game/misc/TaskQueueInterface.cpp:2213
 namespace ns_TaskQueueInterface_QueueBreakableParticleFX {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4936,7 +4936,7 @@ void TaskQueueInterface::QueueBreakableParticleFX(uint32_t aMaterial, RefCounted
 }
 }   // namespace ns_TaskQueueInterface_QueueBreakableParticleFX
 
-// @f4 0x140d5f120
+// @f4 0x140d5f120  game/misc/TaskQueueInterface.cpp:2249
 namespace ns_TaskQueueInterface_QueueRebuildBendableSpline {
 class TESObjectREFR;
 struct NiRefObject { void* vtbl; long refCount; };
@@ -4995,7 +4995,7 @@ void TaskQueueInterface::QueueRebuildBendableSpline(TESObjectREFR& arRef, bool a
 }
 }   // namespace ns_TaskQueueInterface_QueueRebuildBendableSpline
 
-// @f4 0x140d5f230
+// @f4 0x140d5f230  game/misc/TaskQueueInterface.cpp:2272
 namespace ns_TaskQueueInterface_QueueRepairWorkshopObject {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5078,7 +5078,7 @@ void TaskQueueInterface::QueueRepairWorkshopObject(TESObjectREFR& arRef) {
 }
 }   // namespace ns_TaskQueueInterface_QueueRepairWorkshopObject
 
-// @f4 0x140d5f310
+// @f4 0x140d5f310  game/misc/TaskQueueInterface.cpp:2290
 namespace ns_TaskQueueInterface_QueueProcessWorkshopSwitchEvent {
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -5154,7 +5154,7 @@ void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR& arWorksh
 }
 }   // namespace ns_TaskQueueInterface_QueueProcessWorkshopSwitchEvent
 
-// @f4 0x140d5f430
+// @f4 0x140d5f430  game/misc/TaskQueueInterface.cpp:2311
 namespace ns_TaskQueueInterface_QueueProcessWorkshopDestructionEvent {
 class TESObjectREFR;
 struct BSPackedTask {
@@ -5215,7 +5215,7 @@ void TaskQueueInterface::QueueProcessWorkshopDestructionEvent(TESObjectREFR& arW
 }
 }   // namespace ns_TaskQueueInterface_QueueProcessWorkshopDestructionEvent
 
-// @f4 0x140d5f560
+// @f4 0x140d5f560  game/misc/TaskQueueInterface.cpp:2330
 namespace ns_TaskQueueInterface_QueueRefillSharedWorkshopContainer {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5269,7 +5269,7 @@ void TaskQueueInterface::QueueRefillSharedWorkshopContainer()
 }
 }   // namespace ns_TaskQueueInterface_QueueRefillSharedWorkshopContainer
 
-// @f4 0x140d5f620
+// @f4 0x140d5f620  game/misc/TaskQueueInterface.cpp:2344
 namespace ns_TaskQueueInterface_QueueGetWorkshopBudgetCounts {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5354,7 +5354,7 @@ void TaskPoster::QueueOrRunTask(uint32_t aDrawsBefore, uint32_t aTrianglesBefore
 }
 }   // namespace ns_TaskQueueInterface_QueueGetWorkshopBudgetCounts
 
-// @f4 0x140d5f700
+// @f4 0x140d5f700  game/misc/TaskQueueInterface.cpp:2360
 namespace ns_TaskQueueInterface_QueueAttackedBy {
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -5433,7 +5433,7 @@ void TaskQueueInterface::QueueAttackedBy(Actor& arAttacked, Actor& arAttacker, A
 }
 }   // namespace ns_TaskQueueInterface_QueueAttackedBy
 
-// @f4 0x140d5fbc0
+// @f4 0x140d5fbc0  game/misc/TaskQueueInterface.cpp:2449
 namespace ns_TaskQueueInterface_QueueStartAnimatedCamera {
 // src: PC_PDB_2019 0x140d5fbc0
 
@@ -5509,7 +5509,7 @@ void TaskQueueInterface::QueueStartAnimatedCamera(const void* arPayload, bool ab
 }
 }   // namespace ns_TaskQueueInterface_QueueStartAnimatedCamera
 
-// @f4 0x140d5fcf0
+// @f4 0x140d5fcf0  game/misc/TaskQueueInterface.cpp:2467
 namespace ns_TaskQueueInterface_QueueStopInteractingQuick {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -5583,7 +5583,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const uint
 }
 }   // namespace ns_TaskQueueInterface_QueueStopInteractingQuick
 
-// @f4 0x140d5fe90
+// @f4 0x140d5fe90  game/misc/TaskQueueInterface.cpp:2491
 namespace ns_TaskQueueInterface_QueueAlertActorsToDoorOpen {
 // The object that owns the receiver.  src: reasoned name
 struct MessageTarget {
@@ -5664,7 +5664,7 @@ void SendReference(void* holder, RefObject* arRef)
 }
 }   // namespace ns_TaskQueueInterface_QueueAlertActorsToDoorOpen
 
-// @f4 0x140d5ff50
+// @f4 0x140d5ff50  game/misc/TaskQueueInterface.cpp:2508
 namespace ns_TaskQueueInterface_QueueEquipItem {
 class TESBoundObject;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -5741,7 +5741,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* ahEqu
 }
 }   // namespace ns_TaskQueueInterface_QueueEquipItem
 
-// @f4 0x140d60120
+// @f4 0x140d60120  game/misc/TaskQueueInterface.cpp:2537
 namespace ns_TaskQueueInterface_QueueInventoryItemStackUpdated {
 class TESBoundObject;
 extern "C" void BSSpinLock_Lock(void* lock, uint32_t spin);
@@ -5828,7 +5828,7 @@ void TaskQueueInterface::QueueInventoryItemStackUpdated(const uint32_t* ahOwner,
 }
 }   // namespace ns_TaskQueueInterface_QueueInventoryItemStackUpdated
 
-// @f4 0x140d60200
+// @f4 0x140d60200  game/misc/TaskQueueInterface.cpp:2550
 namespace ns_TaskQueueInterface_Instantiate {
 // src: PC_PDB_2019 0x140d60200
 extern __declspec(thread) unsigned int etMemContextS; // the calling thread's current memory context
@@ -5883,7 +5883,7 @@ void TaskQueueInterface::Instantiate(BSPackedTaskQueue& apQueue, BSPackedTaskQue
 }
 }   // namespace ns_TaskQueueInterface_Instantiate
 
-// @f4 0x140d63690
+// @f4 0x140d63690  game/misc/TaskQueueInterface.cpp:4974
 namespace ns_TaskQueueInterface_QueueIfActive {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t a);
@@ -5925,7 +5925,7 @@ extern "C" void TaskQueueInterface_QueueIfActive(TaskQueueInterface* self, void*
 }
 }   // namespace ns_TaskQueueInterface_QueueIfActive
 
-// @f4 0x140d63740
+// @f4 0x140d63740  game/ai/AIProcess.h:1380
 namespace ns_TaskQueueInterface_lambda_d32bb2b5_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -5938,7 +5938,7 @@ int TaskQueueInterface_lambda_d32bb2b5_operator_call(Target** slot)
 }
 }   // namespace ns_TaskQueueInterface_lambda_d32bb2b5_operator_call
 
-// @f4 0x140d63770
+// @f4 0x140d63770  game/ai/AIProcess.h:1395
 namespace ns_TaskQueueInterface_lambda_d77ed87e_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -5951,7 +5951,7 @@ int TaskQueueInterface_lambda_d77ed87e_operator_call(Target** slot)
 }
 }   // namespace ns_TaskQueueInterface_lambda_d77ed87e_operator_call
 
-// @f4 0x140d63790
+// @f4 0x140d63790  game/misc/TaskQueueInterface.cpp:148
 namespace ns_KillHighProcessActor {
 struct Object;
 struct Object2;
@@ -6005,7 +6005,7 @@ bool KillHighProcessActor(Object* apArg1)
 }
 }   // namespace ns_KillHighProcessActor
 
-// @f4 0x140d63810
+// @f4 0x140d63810  game/misc/TaskQueueInterface.cpp:2732
 namespace ns_QueueDeferredCells {
 namespace BSContainer
 {
@@ -6246,7 +6246,7 @@ void QueueDeferredCells(const RunAnimationsParams& arParams)
 }
 }   // namespace ns_QueueDeferredCells
 
-// @f4 0x140d63950
+// @f4 0x140d63950  game/misc/TaskQueueInterface.cpp:2736
 namespace ns_TaskQueueInterface_lambda_68e8c227_operator_call {
 struct Owner;
 struct Item;
@@ -6260,7 +6260,7 @@ int TaskQueueInterface_lambda_68e8c227_operator_call(Owner** capture, Item** asp
 }
 }   // namespace ns_TaskQueueInterface_lambda_68e8c227_operator_call
 
-// @f4 0x140d63980
+// @f4 0x140d63980  game/misc/TaskQueueInterface.cpp:2910
 namespace ns_TaskQueueInterface_lambda_20997ad3_operator_call {
 uint64_t NiObjectGarbage_Add(uint64_t);
 struct InterlockedWord4At8 {
@@ -6293,7 +6293,7 @@ uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t self, uint64_
 }
 }   // namespace ns_TaskQueueInterface_lambda_20997ad3_operator_call
 
-// @f4 0x140d639d0
+// @f4 0x140d639d0  game/misc/TaskQueueInterface.cpp:2910
 namespace ns_TaskQueueInterface_lambda_20997ad3_helper_func_cdecl {
 uint64_t NiObjectGarbage_Add(uint64_t);
 struct InterlockedWord4At8 {
@@ -6326,7 +6326,7 @@ uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
 }
 }   // namespace ns_TaskQueueInterface_lambda_20997ad3_helper_func_cdecl
 
-// @f4 0x140d63a30
+// @f4 0x140d63a30  game/misc/TaskQueueInterface.cpp:3342
 namespace ns_TaskQueueInterface_lambda_49578dbc_operator_call {
 class NiAVObject
 {
@@ -6387,7 +6387,7 @@ int TaskQueueInterface_lambda_49578dbc_operator_call(void* unused, NiAVObject* a
 }
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_operator_call
 
-// @f4 0x140d63a70
+// @f4 0x140d63a70  game/misc/TaskQueueInterface.cpp:3347
 namespace ns_TaskQueueInterface_lambda_49578dbc_helper_func_cdecl {
 struct NiAVObject;
 
@@ -6414,7 +6414,7 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 }
 }   // namespace ns_TaskQueueInterface_lambda_49578dbc_helper_func_cdecl
 
-// @f4 0x140d63ac0
+// @f4 0x140d63ac0  game/misc/TaskQueueInterface.cpp:3359
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apObj)
 {
@@ -6427,7 +6427,7 @@ uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apOb
     return 0;
 }
 
-// @f4 0x140d63b00
+// @f4 0x140d63b00  game/misc/TaskQueueInterface.cpp:3364
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
 {
@@ -6440,7 +6440,7 @@ uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
     return 0;
 }
 
-// @f4 0x140d63b60
+// @f4 0x140d63b60  game/misc/TaskQueueInterface.cpp:4491
 namespace ns_TaskQueueInterface_lambda_046e47ec_operator_call {
 char* NiObjectNET_GetExtraData(char*, char*);
 void BSClothExtraData_ScaleSkinBones(char*, char*);
@@ -6458,7 +6458,7 @@ uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* self, char* apOb
 }
 }   // namespace ns_TaskQueueInterface_lambda_046e47ec_operator_call
 
-// @f4 0x140d63bb0
+// @f4 0x140d63bb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_d371b116_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -6480,7 +6480,7 @@ bool TaskQueueInterface_lambda_d371b116_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_TaskQueueInterface_lambda_d371b116_operator_call
 
-// @f4 0x140d63c30
+// @f4 0x140d63c30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_ba0c422b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -6493,7 +6493,7 @@ bool TaskQueueInterface_lambda_ba0c422b_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_TaskQueueInterface_lambda_ba0c422b_operator_call
 
-// @f4 0x140d63cb0
+// @f4 0x140d63cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_654ee7f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -6506,7 +6506,7 @@ bool TaskQueueInterface_lambda_654ee7f8_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_TaskQueueInterface_lambda_654ee7f8_operator_call
 
-// @f4 0x140d63d30
+// @f4 0x140d63d30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_f236cbd4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -6519,7 +6519,7 @@ bool TaskQueueInterface_lambda_f236cbd4_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_TaskQueueInterface_lambda_f236cbd4_operator_call
 
-// @f4 0x140d63db0
+// @f4 0x140d63db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_ab6930e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -6532,7 +6532,7 @@ bool TaskQueueInterface_lambda_ab6930e9_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_TaskQueueInterface_lambda_ab6930e9_operator_call
 
-// @f4 0x140d63e60
+// @f4 0x140d63e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_2900124f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6552,7 +6552,7 @@ bool TaskQueueInterface_lambda_2900124f_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_TaskQueueInterface_lambda_2900124f_operator_call
 
-// @f4 0x140d63eb0
+// @f4 0x140d63eb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_2900124f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6572,7 +6572,7 @@ bool TaskQueueInterface_lambda_2900124f_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TaskQueueInterface_lambda_2900124f_helper_func_cdecl
 
-// @f4 0x140d63f30
+// @f4 0x140d63f30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_9e5c1624_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -6585,7 +6585,7 @@ bool TaskQueueInterface_lambda_9e5c1624_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TaskQueueInterface_lambda_9e5c1624_operator_call
 
-// @f4 0x140d63f50
+// @f4 0x140d63f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_9e5c1624_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6597,7 +6597,7 @@ bool TaskQueueInterface_lambda_9e5c1624_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_TaskQueueInterface_lambda_9e5c1624_helper_func_cdecl
 
-// @f4 0x140d63f80
+// @f4 0x140d63f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_38709a48_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6617,7 +6617,7 @@ bool TaskQueueInterface_lambda_38709a48_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_TaskQueueInterface_lambda_38709a48_operator_call
 
-// @f4 0x140d63fd0
+// @f4 0x140d63fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_38709a48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6637,7 +6637,7 @@ bool TaskQueueInterface_lambda_38709a48_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TaskQueueInterface_lambda_38709a48_helper_func_cdecl
 
-// @f4 0x140d64030
+// @f4 0x140d64030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_efa42fa0_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -6650,7 +6650,7 @@ bool TaskQueueInterface_lambda_efa42fa0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TaskQueueInterface_lambda_efa42fa0_operator_call
 
-// @f4 0x140d64050
+// @f4 0x140d64050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6662,7 +6662,7 @@ bool TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl
 
-// @f4 0x140d64080
+// @f4 0x140d64080  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -6673,7 +6673,7 @@ bool TaskQueueInterface_lambda_139e19a0_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140d640a0
+// @f4 0x140d640a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TaskQueueInterface_lambda_139e19a0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
@@ -6685,7 +6685,7 @@ bool TaskQueueInterface_lambda_139e19a0_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_TaskQueueInterface_lambda_139e19a0_helper_func_cdecl
 
-// @f4 0x140d64130
+// @f4 0x140d64130  game/ai/AIProcess.h:1441
 namespace ns_TaskQueueInterface_lambda_6efa06ed_operator_call {
 struct Target;
 
@@ -6706,7 +6706,7 @@ int TaskQueueInterface_lambda_6efa06ed_operator_call(TypeMatcher* matcher, Form*
 }
 }   // namespace ns_TaskQueueInterface_lambda_6efa06ed_operator_call
 
-// @f4 0x140d64170
+// @f4 0x140d64170  game/ai/AIProcess.h:1453
 namespace ns_TaskQueueInterface_lambda_3bdb9d06_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -6718,7 +6718,7 @@ int TaskQueueInterface_lambda_3bdb9d06_operator_call(void* apArg1)
 }
 }   // namespace ns_TaskQueueInterface_lambda_3bdb9d06_operator_call
 
-// @f4 0x140d641b0
+// @f4 0x140d641b0  game/ai/AIProcess.h:1441
 namespace ns_TaskQueueInterface_lambda_45be05ef_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -6742,7 +6742,7 @@ uint32_t TaskQueueInterface_lambda_45be05ef_operator_call(Functor* self, Form** 
 }
 }   // namespace ns_TaskQueueInterface_lambda_45be05ef_operator_call
 
-// @f4 0x140d641e0
+// @f4 0x140d641e0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_NiNode {
 extern "C" void CELLJobs_QueuePostRenderUpdate(uint64_t key, void* ctx);
 struct Entry {
@@ -6803,7 +6803,7 @@ void TraverseEntries(Table* table, void** arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_NiNode
 
-// @f4 0x140d64360
+// @f4 0x140d64360  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor, then drops the reference (deleting the result at zero).
@@ -6842,7 +6842,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor
 
-// @f4 0x140d643b0
+// @f4 0x140d643b0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor {
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
@@ -6922,7 +6922,7 @@ void BSAnimationGraphManager::BSAnimationGraphManager_ForEachAnimationGraph_SetP
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor
 
-// @f4 0x140d64490
+// @f4 0x140d64490  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor, then drops the reference (deleting the result at zero).
@@ -6961,7 +6961,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor
 
-// @f4 0x140d644e0
+// @f4 0x140d644e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_NiNodeSetHashPolicy {
 class NiNode;  // src: CommonLibF4
 
@@ -7026,7 +7026,7 @@ void BSTScatterTableBase_ForEachImpl_NiNodeSetHashPolicy(NiNodeSetTable* set, co
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_NiNodeSetHashPolicy
 
-// @f4 0x140d64580
+// @f4 0x140d64580  game/ai/ProcessLists.h:423
 namespace ns_ProcessLists_ForHighProcessArray_bool {
 struct IndexedBuffer {
     char unk00[0x40];
@@ -7051,7 +7051,7 @@ void ProcessLists_ForHighProcessArray_bool(IndexedBuffer* buffer, bool (*aVisito
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_bool
 
-// @f4 0x140d645d0
+// @f4 0x140d645d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_NiNodeSetHashPolicy {
 struct NiNode
 {
@@ -7132,7 +7132,7 @@ bool BSTScatterTableKernel::GetAt(const BSTScatterTableEntry* apTable, uint32_t 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_NiNodeSetHashPolicy
 
-// @f4 0x140d64660
+// @f4 0x140d64660  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiNodeSetHashPolicy {
 // A reference-counted scene-graph object: the vtable pointer first, the reference count at 0x08.
 // src: CommonLibF4
@@ -7215,7 +7215,7 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiNodeSetHashPolicy
 
-// @f4 0x140d64730
+// @f4 0x140d64730  bscore/BSTScatterTable.h:438
 extern "C" {
 void* __fastcall BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(void* table, void* entries);
 }
@@ -7302,7 +7302,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
     return inserted;
 }
 
-// @f4 0x140d64890
+// @f4 0x140d64890  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface {
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(void* table);
@@ -7317,7 +7317,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQu
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface
 
-// @f4 0x140d64930
+// @f4 0x140d64930  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec {
 extern uint8_t BSClothExtraData_ExtraDataStr;
 void* NiObjectNET_GetExtraData(void* obj, void* rtti);
@@ -7370,7 +7370,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec
 
-// @f4 0x140d649f0
+// @f4 0x140d649f0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3 {
 // src: PC_PDB_2019 0x140d649f0 (declaration types; members are read and written at byte offsets)
 
@@ -7397,7 +7397,7 @@ uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3(uint8_t* apAVObject
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3
 
-// @f4 0x140d64a30
+// @f4 0x140d64a30  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_49578dbc {
 class NiNode;
 
@@ -7528,7 +7528,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_49578dbc(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_49578dbc
 
-// @f4 0x140d64b00
+// @f4 0x140d64b00  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e {
 class NiNode;
 struct SceneVisitor;
@@ -7660,7 +7660,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e
 
-// @f4 0x140d64be0
+// @f4 0x140d64be0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy {
 void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis);
 
@@ -7671,7 +7671,7 @@ void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy
 
-// @f4 0x140d64c00
+// @f4 0x140d64c00  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_NiNodeSetHashPolicy {
 struct HashEntry
 {
@@ -7733,7 +7733,7 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
 }
 }   // namespace ns_BSTScatterTableBase_ctor_NiNodeSetHashPolicy
 
-// @f4 0x140d64d60
+// @f4 0x140d64d60  bscore/bstset.h:192
 namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor {
 void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
 
@@ -7745,7 +7745,7 @@ void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor
 
-// @f4 0x140d64d80
+// @f4 0x140d64d80  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_NiPointer {
 void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
 
@@ -7757,7 +7757,7 @@ void* BSTSetBase_ctor_NiPointer(void* apArg1)
 }
 }   // namespace ns_BSTSetBase_ctor_NiPointer
 
-// @f4 0x140d64e40
+// @f4 0x140d64e40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiNodeSetHashPolicy {
 struct NiRefObject
 {
@@ -7833,7 +7833,7 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiNodeSetHashPolicy
 
-// @f4 0x140d64f40
+// @f4 0x140d64f40  bscore/BSTScatterTable.h:753
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_NiNode()
 {
@@ -7857,7 +7857,7 @@ void BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_dtor(Object* apArg1)
 }
 }   // namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_dtor
 
-// @f4 0x140d64f60
+// @f4 0x140d64f60  bscore/bstset.h:62
 namespace ns_BSTSetBase_dtor_NiPointer {
 struct Object;
 
@@ -7875,7 +7875,7 @@ void BSTSetBase_dtor_NiPointer(Object* apArg1)
 }
 }   // namespace ns_BSTSetBase_dtor_NiPointer
 
-// @f4 0x140d64f70
+// @f4 0x140d64f70  bscore/bstset.h:31
 namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor {
 // Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
 class NiRefObject
@@ -7904,13 +7904,13 @@ void RefPointer::BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor()
 }
 }   // namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor
 
-// @f4 0x140d64f90
+// @f4 0x140d64f90  bscore/BSTScatterTable.h:807
 // Does nothing (an empty override or callback).
 void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 {
 }
 
-// @f4 0x140d64fa0
+// @f4 0x140d64fa0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7945,7 +7945,7 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
     return self;
 }
 
-// @f4 0x140d65020
+// @f4 0x140d65020  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call {
 void CELLJobs_QueuePostRenderUpdate(char*, char*);
 
@@ -8065,7 +8065,7 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 }
 }   // namespace ns_TaskQueueInterface_scalar_deleting_dtor
 
-// @f4 0x140d651e0
+// @f4 0x140d651e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
@@ -8086,7 +8086,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolic
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy
 
-// @f4 0x140d652d0
+// @f4 0x140d652d0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
 class MemoryManager;
 
@@ -8105,7 +8105,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePoli
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy
 
-// @f4 0x140d653d0
+// @f4 0x140d653d0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy {
 struct Arg1;
 struct Object;
@@ -8130,7 +8130,7 @@ void BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy(Object* apThis, Arg1* aKe
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy
 
-// @f4 0x140d65420
+// @f4 0x140d65420  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_NiNode {
 struct NiRefObject
 {
@@ -8196,7 +8196,7 @@ bool BSTSetBase_GetIsElement_NiPointer(PointerMap* map, const uint64_t* arElem)
 }
 }   // namespace ns_BSTSetBase_GetIsElement_NiNode
 
-// @f4 0x140d654a0
+// @f4 0x140d654a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy {
 struct HashEntry
 {
@@ -8231,7 +8231,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(HashTable* tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy
 
-// @f4 0x140d654f0
+// @f4 0x140d654f0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy {
 // BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -8255,20 +8255,20 @@ Entry* BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy(Entry* apStart, Ent
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_NiNodeSetHashPolicy
 
-// @f4 0x140d65510
+// @f4 0x140d65510  bssystem/BSTSmartPointer.h:76
 // Returns the pointer stored at the start of the object it is given.
 void* BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_GetPtr(void* const* holder)
 {
     return *holder;
 }
 
-// @f4 0x140d65520
+// @f4 0x140d65520  game/misc/TaskQueueInterface.cpp:140
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftRightQwordAt0By4(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) >> 0x4;
 }
 
-// @f4 0x140d65530
+// @f4 0x140d65530  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -8280,7 +8280,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
     return result;
 }
 
-// @f4 0x140d65550
+// @f4 0x140d65550  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -8292,7 +8292,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiPo
     return result;
 }
 
-// @f4 0x140d65570
+// @f4 0x140d65570  bscore/BSTScatterTable.h:213
 class DecrementAndMask {
 public:
     uint32_t BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mask) const;
@@ -8306,7 +8306,7 @@ uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_NiNode(uint32_t mas
     return (count - 1) & mask;
 }
 
-// @f4 0x140d65580
+// @f4 0x140d65580  bscore/BSTScatterTable.h:701
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
 struct ScatterTableSlot16
 {
@@ -8330,7 +8330,7 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
     }
 }
 
-// @f4 0x140d655a0
+// @f4 0x140d655a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy()
@@ -8338,7 +8338,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy
 
-// @f4 0x140d655b0
+// @f4 0x140d655b0  bssystem/BSPackedTaskQueue.h:161
 namespace ns_BSPackedTaskQueue_Process {
 // The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
 struct ObjectVTable {
@@ -8372,7 +8372,7 @@ bool BSPackedTaskQueue::Process()
 }
 }   // namespace ns_BSPackedTaskQueue_Process
 
-// @f4 0x140d65680
+// @f4 0x140d65680  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -8455,7 +8455,7 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy
 
-// @f4 0x140d657e0
+// @f4 0x140d657e0  bscore/BSTScatterTable.h:370
 // src: reasoned names for a pointer-key hash table and its collision chains.
 struct PointerHashEntry {
     uintptr_t key;
@@ -8514,7 +8514,7 @@ bool InsertPointerHashEntry(PointerHashTable* table, PointerHashEntry* entries,
     return false;
 }
 
-// @f4 0x140d65970
+// @f4 0x140d65970  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2 {
 extern uint32_t BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(uint64_t);
@@ -8535,7 +8535,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQu
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2
 
-// @f4 0x140d65a50
+// @f4 0x140d65a50  game/misc/TaskQueueInterface.cpp:2750
 char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -8551,7 +8551,7 @@ bool FilterBipedPartOnAdd_ShouldAddToWorld(char* self, char* apColObj)
     return value6;
 }
 
-// @f4 0x142aa3d70
+// @f4 0x142aa3d70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface();
@@ -8571,7 +8571,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQu
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface
 
-// @f4 0x142aa3da0
+// @f4 0x142aa3da0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8580,7 +8580,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa3db0
+// @f4 0x142aa3db0  bscore/bstsingleton.h:138
 struct FloatPair
 {
     union
@@ -8612,7 +8612,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_TaskQueueInterface()
     Scaleform_Render_Matrix3x4_float_Identity_M_2_0 = 0;
 }
 
-// @f4 0x142aa3e00
+// @f4 0x142aa3e00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8624,7 +8624,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInte
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface
 
-// @f4 0x142aa3e10
+// @f4 0x142aa3e10  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
 
@@ -8634,7 +8634,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQue
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface);
 }
 
-// @f4 0x142aa3e20
+// @f4 0x142aa3e20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8646,7 +8646,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInter
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface
 
-// @f4 0x142aa3e30
+// @f4 0x142aa3e30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8658,7 +8658,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface
 
-// @f4 0x142aa3e40
+// @f4 0x142aa3e40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8670,7 +8670,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface
 
-// @f4 0x142aa3e50
+// @f4 0x142aa3e50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8682,7 +8682,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterfa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface
 
-// @f4 0x142aa3e60
+// @f4 0x142aa3e60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8694,7 +8694,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterf
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface
 
-// @f4 0x142aa3e70
+// @f4 0x142aa3e70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface();
 void atexit_atonexit(void (*cleanup)());
@@ -8706,7 +8706,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface
 
-// @f4 0x142aa3e80
+// @f4 0x142aa3e80  game/misc/TaskQueueInterface.cpp:159
 namespace ns_init_ActiveQueueLock {
 extern int ActiveQueueLock_uiLockCount;
 
@@ -8716,7 +8716,7 @@ void init_ActiveQueueLock()
 }
 }   // namespace ns_init_ActiveQueueLock
 
-// @f4 0x142aa3e90
+// @f4 0x142aa3e90  bscore/bscoremath.h:47
 extern float DEG_1_TaskQueueInterface;
 extern float real_41700000;
 extern float DEG_15_TaskQueueInterface;
@@ -8726,7 +8726,7 @@ void init_DEG_15_TaskQueueInterface()
 	DEG_15_TaskQueueInterface = real_41700000 * DEG_1_TaskQueueInterface;
 }
 
-// @f4 0x142aa3eb0
+// @f4 0x142aa3eb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TaskQueueInterface {
 extern float DEG_TO_RAD_TaskQueueInterface;
 extern float DEG_1_TaskQueueInterface;
@@ -8737,7 +8737,7 @@ void init_DEG_1_TaskQueueInterface()
 }
 }   // namespace ns_init_DEG_1_TaskQueueInterface
 
-// @f4 0x142aa3ed0
+// @f4 0x142aa3ed0  game/misc/TaskQueueInterface.cpp:143
 extern int DeferredCellNodeLock_uiLockCount;
 
 void init_DeferredCellNodeLock()
@@ -8745,7 +8745,7 @@ void init_DeferredCellNodeLock()
     DeferredCellNodeLock_uiLockCount = 0;
 }
 
-// @f4 0x142aa3ee0
+// @f4 0x142aa3ee0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TaskQueueInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8754,7 +8754,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TaskQueueInterface()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TaskQueueInterface, 0);
 }
 
-// @f4 0x142aa3ef0
+// @f4 0x142aa3ef0  game/misc/TaskQueueInterface.cpp:145
 namespace ns_init_ForcedDeferredCellNodes {
 struct DeferredCellNodeEntry
 {
@@ -8813,7 +8813,7 @@ void InitForcedDeferredCellNodes()
 }
 }   // namespace ns_init_ForcedDeferredCellNodes
 
-// @f4 0x142aa3f90
+// @f4 0x142aa3f90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface {
 extern float fHk2BSScaleSC_TaskQueueInterface;
 extern float fBS2HkScaleSC_TaskQueueInterface;
@@ -8825,7 +8825,7 @@ float init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TaskQueueInterface
 
-// @f4 0x142aa3fb0
+// @f4 0x142aa3fb0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TaskQueueInterface {
 extern float DEG_15_TaskQueueInterface;
 extern float fMaxAngleToConsiderForwardC_TaskQueueInterface;
@@ -8836,7 +8836,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TaskQueueInterface()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TaskQueueInterface
 
-// @f4 0x142aa3fd0
+// @f4 0x142aa3fd0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TaskQueueInterface {
 extern float DEG_15_TaskQueueInterface;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TaskQueueInterface;
@@ -8847,7 +8847,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TaskQueueInterface
 
-// @f4 0x142aa3ff0
+// @f4 0x142aa3ff0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TaskQueueInterface {
 extern float DEG_1_TaskQueueInterface;
 extern float fSmallAngleS_TaskQueueInterface;
@@ -8858,7 +8858,7 @@ void init_Movement_Constants_fSmallAngleS_TaskQueueInterface()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TaskQueueInterface
 
-// @f4 0x142aa4010
+// @f4 0x142aa4010  bspathfinding/MovementDefines.h:208
 extern float DEG_1_TaskQueueInterface;
 extern float fSmallAngleSpeedS_TaskQueueInterface;
 
@@ -8867,7 +8867,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TaskQueueInterface()
     fSmallAngleSpeedS_TaskQueueInterface = DEG_1_TaskQueueInterface;
 }
 
-// @f4 0x142aa4030
+// @f4 0x142aa4030  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TaskQueueInterface {
 extern float fBS2HkScaleSC_TaskQueueInterface;
 extern float vBS2HkScaleSC_TaskQueueInterface;
@@ -8882,7 +8882,7 @@ void init_bhkConvert_vBS2HkScaleSC_TaskQueueInterface()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TaskQueueInterface
 
-// @f4 0x142aa4060
+// @f4 0x142aa4060  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface {
 extern float fHk2BSScaleSC_TaskQueueInterface;
 extern float vHk2BSScaleSC_TaskQueueInterface;

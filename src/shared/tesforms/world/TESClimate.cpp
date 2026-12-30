@@ -15,7 +15,7 @@
 #include "shared/ValueChainNode.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x140398910
+// @f4 0x140398910  shared/tesforms/world/TESClimate.cpp:87
 namespace ns_TESClimate_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void TESTexture_dtor(void* self);
@@ -49,7 +49,7 @@ extern "C" void TESClimate_dtor(TESClimate* self)
 }
 }   // namespace ns_TESClimate_dtor
 
-// @f4 0x140398980
+// @f4 0x140398980  shared/tesforms/world/TESClimate.cpp:94
 struct ClimateMoonFlags {
   uint8_t moons : 2;
   uint8_t phaseLength : 4;
@@ -65,7 +65,7 @@ void ResetClimateTiming(void *climate) {
   moon->moons = 3;
 }
 
-// @f4 0x1403989b0
+// @f4 0x1403989b0  shared/tesforms/world/TESClimate.cpp:102
 namespace ns_TESClimate_Load {
 enum ChunkID
 {
@@ -343,7 +343,7 @@ bool TESClimate::Load(TESFile* apFile)
 }
 }   // namespace ns_TESClimate_Load
 
-// @f4 0x140398e70
+// @f4 0x140398e70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESClimate_lambda_8c668313_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -359,7 +359,7 @@ bool TESClimate_lambda_8c668313_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESClimate_lambda_8c668313_operator_call
 
-// @f4 0x140398ef0
+// @f4 0x140398ef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESClimate_lambda_a17de265_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -375,7 +375,7 @@ bool TESClimate_lambda_a17de265_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESClimate_lambda_a17de265_operator_call
 
-// @f4 0x140398f80
+// @f4 0x140398f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESClimate_lambda_3509b4ac_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -403,7 +403,7 @@ bool TESClimate_lambda_3509b4ac_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESClimate_lambda_3509b4ac_operator_call
 
-// @f4 0x140398fd0
+// @f4 0x140398fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESClimate_lambda_3509b4ac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -423,7 +423,7 @@ bool TESClimate_lambda_3509b4ac_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESClimate_lambda_3509b4ac_helper_func_cdecl
 
-// @f4 0x140399050
+// @f4 0x140399050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESClimate_lambda_38672536_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -435,7 +435,7 @@ bool TESClimate_lambda_38672536_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESClimate_lambda_38672536_operator_call
 
-// @f4 0x140399070
+// @f4 0x140399070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESClimate_lambda_38672536_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -449,7 +449,7 @@ bool TESClimate_lambda_38672536_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESClimate_lambda_38672536_helper_func_cdecl
 
-// @f4 0x1403990c0
+// @f4 0x1403990c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESClimate_58_ctor {
 class TESClimate;
 
@@ -474,7 +474,7 @@ ConcreteFormFactory<TESClimate, 58>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_ctor
 
-// @f4 0x140399140
+// @f4 0x140399140  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_WeatherEntry_dtor {
 void BSSimpleList_WeatherEntry_RemoveAll(void*, int, int);
 
@@ -484,7 +484,7 @@ void BSSimpleList_WeatherEntry_dtor(void* apArg1)
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_dtor
 
-// @f4 0x140399150
+// @f4 0x140399150  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESClimate_58_dtor {
 class TESClimate;
 
@@ -623,7 +623,7 @@ TESClimate* TESClimate_scalar_deleting_dtor(TESClimate* climate, uint32_t delete
 }
 }   // namespace ns_TESClimate_scalar_deleting_dtor
 
-// @f4 0x140399350
+// @f4 0x140399350  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_WeatherEntry_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -659,7 +659,7 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueC
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddHead
 
-// @f4 0x1403993f0
+// @f4 0x1403993f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESClimate_58_Create {
 class MemoryManager;
 class TESClimate;
@@ -698,7 +698,7 @@ TESClimate* ConcreteFormFactory<TESClimate, static_cast<ENUM_FORM_ID>(58)>::DoCr
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_Create
 
-// @f4 0x140399450
+// @f4 0x140399450  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESClimate_58_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -710,7 +710,7 @@ ENUM_FORM_ID GetTESClimateFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_GetFormID
 
-// @f4 0x140399460
+// @f4 0x140399460  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESClimate_58_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -722,7 +722,7 @@ void* ConcreteFormFactory_TESClimate_58_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_GetFormName
 
-// @f4 0x140399470
+// @f4 0x140399470  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -734,7 +734,7 @@ OBJECT_CATEGORY_TYPE GetTESClimateFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectCategory
 
-// @f4 0x140399480
+// @f4 0x140399480  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -746,7 +746,7 @@ void* ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName(UnkObject* self
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectName
 
-// @f4 0x140399490
+// @f4 0x140399490  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -758,7 +758,7 @@ OBJECT_TYPE GetTESClimateFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectType
 
-// @f4 0x1403994a0
+// @f4 0x1403994a0  shared/sky/Sky.h:543
 struct Object
 {
     void Sky_InvalidateCachedValues();
@@ -773,7 +773,7 @@ void Object::Sky_InvalidateCachedValues()
     flags |= 0x7e00;
 }
 
-// @f4 0x1403994b0
+// @f4 0x1403994b0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_WeatherEntry_RemoveAll {
 struct ChainNode;
 
@@ -832,7 +832,7 @@ void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor apDealloc
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_RemoveAll
 
-// @f4 0x1429cb2b0
+// @f4 0x1429cb2b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESClimate {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESClimate();
@@ -852,7 +852,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCli
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESClimate
 
-// @f4 0x1429cb2e0
+// @f4 0x1429cb2e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -861,7 +861,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429cb2f0
+// @f4 0x1429cb2f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate();
 void atexit_atonexit(void (*cleanup)());
 
@@ -871,7 +871,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESClimate);
 }
 
-// @f4 0x1429cb300
+// @f4 0x1429cb300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate();
 void atexit_atonexit(void (*cleanup)());
@@ -883,7 +883,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESClimate
 
-// @f4 0x1429cb310
+// @f4 0x1429cb310  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESClimate[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -892,7 +892,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESClimate()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESClimate, 0);
 }
 
-// @f4 0x1429cb320
+// @f4 0x1429cb320  shared/tesforms/world/TESClimate.cpp:62
 namespace ns_init_sClimateFactory {
 extern void* sClimateFactory;
 extern void* ConcreteObjectFormFactory_TESClimate_58_56_7_vftable[];

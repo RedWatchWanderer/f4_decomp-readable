@@ -5,7 +5,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiAdditionalGeometryData.h"
 
-// @f4 0x141bafc20
+// @f4 0x141bafc20  gamebryo/corelibs/nimain/NiGeometryData.cpp:60
 namespace ns_NiGeometryData_ctor_ushort {
 class NiPoint3 {
 public:
@@ -167,7 +167,7 @@ NiGeometryData::NiGeometryData(unsigned short count, TPtrAllocation<NiPoint3> po
 }
 }   // namespace ns_NiGeometryData_ctor_ushort
 
-// @f4 0x141bafd40
+// @f4 0x141bafd40  gamebryo/corelibs/nimain/NiGeometryData.cpp:98
 namespace ns_NiGeometryData_ctor {
 class NiObject
 {

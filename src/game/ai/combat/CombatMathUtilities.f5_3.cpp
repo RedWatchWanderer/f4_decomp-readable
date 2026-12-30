@@ -4,7 +4,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x140978260
+// @f4 0x140978260  game/ai/combat/CombatMathUtilities.cpp:1848
 class NiPoint3 {
 public:
   float x, y, z;

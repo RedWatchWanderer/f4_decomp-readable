@@ -12,7 +12,7 @@
 #include "types/NiTCBRotKey.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c53fc0
+// @f4 0x141c53fc0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_NiTCBRotKey_RegisterLoader {
 extern uint8_t bRegistered_NiTCBRotKey;
 extern unsigned char NiTCBRotKey_CreateFromStream[];
@@ -62,7 +62,7 @@ uint32_t NiTCBRotKey_RegisterLoader()
 }
 }   // namespace ns_NiTCBRotKey_RegisterLoader
 
-// @f4 0x141c54080
+// @f4 0x141c54080  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:25
 extern "C" {
 void NiTCBRotKey_Interpolate(void);
 void NiTCBRotKey_Equal(void);
@@ -90,7 +90,7 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_inserts[idx] = (void*)&NiTCBRotKey_Insert;
 }
 
-// @f4 0x141c54260
+// @f4 0x141c54260  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:209
 struct SaveStream
 {
     virtual void Close();
@@ -133,7 +133,7 @@ void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer)
     writer->stream->WriteValue(record->thirdValue);
 }
 
-// @f4 0x141c542f0
+// @f4 0x141c542f0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:219
 namespace ns_NiTCBRotKey_SaveToStream {
 class NiBinaryStream {
 public:
@@ -179,7 +179,7 @@ void NiTCBRotKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKe
 }
 }   // namespace ns_NiTCBRotKey_SaveToStream
 
-// @f4 0x141c543b0
+// @f4 0x141c543b0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:229
 namespace ns_NiTCBRotKey_SaveBinary {
 uint64_t NiRotKey_SaveBinary();
 class NiBinaryStream {
@@ -229,7 +229,7 @@ uint64_t NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 }
 }   // namespace ns_NiTCBRotKey_SaveBinary
 
-// @f4 0x141c54440
+// @f4 0x141c54440  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:53
 
 class NiAnimationKey;
 struct TCBRotationKeyData
@@ -280,7 +280,7 @@ void NiTCBRotKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 }
 
 
-// @f4 0x141c54580
+// @f4 0x141c54580  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:72
 namespace ns_NiTCBRotKey_DeleteArray {
 class NiAnimationKey;
 extern char MemoryManager_Instance_cbuffer;
@@ -301,7 +301,7 @@ void NiTCBRotKey_DeleteArray(void* pkKeyArray)
 }
 }   // namespace ns_NiTCBRotKey_DeleteArray
 
-// @f4 0x141c54820
+// @f4 0x141c54820  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:79
 namespace ns_NiTCBRotKey_Interpolate {
 struct Arg2;
 struct Arg1;
@@ -348,7 +348,7 @@ void NiTCBRotKey_Interpolate(float fTime, Arg1* pKey0, Arg2* pKey1, unsigned __i
 }
 }   // namespace ns_NiTCBRotKey_Interpolate
 
-// @f4 0x141c54910
+// @f4 0x141c54910  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:126
 namespace ns_NiTCBRotKey_FillDerivedVals {
 
 
@@ -399,7 +399,7 @@ tail:
 }
 }   // namespace ns_NiTCBRotKey_FillDerivedVals
 
-// @f4 0x141c549c0
+// @f4 0x141c549c0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:88
 namespace ns_NiTCBRotKey_CalculateDVals {
 // src: PC_PDB_2019 0x141c549c0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -496,7 +496,7 @@ void NiTCBRotKey::CalculateDVals(const NiTCBRotKey* pPrev, const NiTCBRotKey* pN
 }
 }   // namespace ns_NiTCBRotKey_CalculateDVals
 
-// @f4 0x141c54e10
+// @f4 0x141c54e10  gamebryo/corelibs/nianimation/NiTCBRotKey.inl:17
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
 struct Object
@@ -512,7 +512,7 @@ Object* NiTCBRotKey_ctor(Object* object)
     return object;
 }
 
-// @f4 0x141c54e40
+// @f4 0x141c54e40  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 extern int NiTCBRotKeyautoloaderresult;
 int NiTCBRotKey_RegisterLoader(void*);
 
@@ -555,7 +555,7 @@ void* NiTCBRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 }   // namespace ns_NiTCBRotKey_vector_deleting_dtor
 
-// @f4 0x142af22b0
+// @f4 0x142af22b0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_init_theNiTCBRotKeyautoloader {
 extern uint32_t NiTCBRotKeyautoloaderresult;
 uint32_t NiTCBRotKey_RegisterLoader();

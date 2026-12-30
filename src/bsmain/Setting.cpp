@@ -21,7 +21,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 
-// @f4 0x141c91bd0
+// @f4 0x141c91bd0  bsmain/Setting.cpp:61
 namespace ns_SettingHandlerMap_InstallSettingHandler {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
@@ -126,7 +126,7 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
 }
 }   // namespace ns_SettingHandlerMap_InstallSettingHandler
 
-// @f4 0x141c91d60
+// @f4 0x141c91d60  bsmain/Setting.cpp:71
 namespace ns_SettingHandlerMap_UninstallSettingHandler {
 extern "C" int __cdecl atexit(void (__cdecl*)(void));
 extern "C" void __cdecl atexit_SettingHandlerMap_anonymous_namespace_QSettingEventHandlers_mHandlers_address(void);
@@ -187,7 +187,7 @@ void SettingHandlerMap_UninstallSettingHandler(Setting* __restrict pSetting, voi
 }
 }   // namespace ns_SettingHandlerMap_UninstallSettingHandler
 
-// @f4 0x141c91e10
+// @f4 0x141c91e10  bsmain/Setting.cpp:78
 namespace ns_SettingHandlerMap_SettingUpdated {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 aValue, unsigned int aStart);
@@ -267,7 +267,7 @@ void SettingUpdated(const Setting& arSetting) {
 }
 }   // namespace ns_SettingHandlerMap_SettingUpdated
 
-// @f4 0x141c91ef0
+// @f4 0x141c91ef0  bsmain/Setting.cpp:31
 namespace ns_Setting_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -294,7 +294,7 @@ extern "C" void Setting_dtor(Setting* self)
 }
 }   // namespace ns_Setting_dtor
 
-// @f4 0x141c91f50
+// @f4 0x141c91f50  bsmain/Setting.cpp:181
 namespace ns_Setting_operator_assign_char {
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -360,7 +360,7 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
 }
 }   // namespace ns_Setting_operator_assign_char
 
-// @f4 0x141c920e0
+// @f4 0x141c920e0  bsmain/Setting.cpp:93
 // A value described by a one-letter type code.
 struct TypedValue {
     uint32_t Setting_DataSize() const;
@@ -400,7 +400,7 @@ uint32_t TypedValue::Setting_DataSize() const
     return size;
 }
 
-// @f4 0x141c92250
+// @f4 0x141c92250  bsmain/Setting.cpp:36
 
 
 bool Setting::IsPrefSetting()
@@ -409,7 +409,7 @@ bool Setting::IsPrefSetting()
 }
 
 
-// @f4 0x141c92260
+// @f4 0x141c92260  bsmain/Setting.cpp:45
 namespace ns_SettingHandlerMap_QSettingEventHandlers {
 struct ResourceCache
 {
@@ -450,7 +450,7 @@ ResourceCache* SettingHandlerMap_QSettingEventHandlers()
 }
 }   // namespace ns_SettingHandlerMap_QSettingEventHandlers
 
-// @f4 0x141c922c0
+// @f4 0x141c922c0  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -500,7 +500,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x141c92390
+// @f4 0x141c92390  bscore/bsthashmap.h:244
 namespace ns_BSTHashMapBase_ConditionalRemoveAt_Setting {
 struct HashTable;
 
@@ -533,7 +533,7 @@ bool BSTHashMapBase_ConditionalRemoveAt_Setting(TableOwner* owner, void* const& 
 }
 }   // namespace ns_BSTHashMapBase_ConditionalRemoveAt_Setting
 
-// @f4 0x141c923f0
+// @f4 0x141c923f0  bscore/BSTScatterTable.h:606
 struct RmEntry {
     uint64_t key;
     uint64_t val;
@@ -592,7 +592,7 @@ bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_
     return removed;
 }
 
-// @f4 0x141c924d0
+// @f4 0x141c924d0  bscore/BSTScatterTable.h:1167
 namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_Setting {
 struct Table;
 struct Value;
@@ -614,7 +614,7 @@ bool BSTScatterTableBase_ConditionalRemoveAtImpl_Setting(Map* map, const char** 
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_Setting
 
-// @f4 0x141c92530
+// @f4 0x141c92530  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_Setting {
 struct Node {
     uint64_t key;
@@ -653,7 +653,7 @@ bool Map::BSTScatterTableKernel_GetAt_Setting(Node* apTable, uint32_t auiHashVal
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Setting
 
-// @f4 0x141c925a0
+// @f4 0x141c925a0  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -691,7 +691,7 @@ void BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator(PoolOwne
     owner->field_0C = owner->count;
 }
 
-// @f4 0x141c92660
+// @f4 0x141c92660  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -766,7 +766,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunct
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor
 
-// @f4 0x141c927d0
+// @f4 0x141c927d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -784,7 +784,7 @@ void BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableKernel(ScatterTable* t
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableKernel
 
-// @f4 0x141c929c0
+// @f4 0x141c929c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -880,7 +880,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Setting_BSTScatterTableDefaultKV
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Setting_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141c92b30
+// @f4 0x141c92b30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_Setting_BSTScatterTableDefaultKVStorage {
 class ArrayAllocator;
 
@@ -900,7 +900,7 @@ void* BSTScatterTableHeapAllocator_Allocate_Setting_BSTScatterTableDefaultKVStor
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Setting_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141c92ba0
+// @f4 0x141c92ba0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Setting_BSTScatterTableDefaultKVStorage {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -918,7 +918,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Setting_BSTScatterTableDefaultKVSto
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Setting_BSTScatterTableDefaultKVStorage
 
-// @f4 0x141c92c00
+// @f4 0x141c92c00  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_Setting_2 {
 struct HashTable {
     uint32_t unk00;
@@ -948,7 +948,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Setting_2(TableEntry* apTable
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Setting_2
 
-// @f4 0x141c92c60
+// @f4 0x141c92c60  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_Setting_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1001,7 +1001,7 @@ bool BSTScatterTableBase_GetAtImpl_Setting_BSTScatterTableHeapAllocator(HashTabl
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_Setting_BSTScatterTableHeapAllocator
 
-// @f4 0x141c92d00
+// @f4 0x141c92d00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator {
 struct Bucket
 {
@@ -1043,7 +1043,7 @@ Bucket* ScatterTable::BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableH
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator
 
-// @f4 0x141c92dd0
+// @f4 0x141c92dd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator()
@@ -1051,20 +1051,20 @@ void BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Setting_BSTScatterTableHeapAllocator
 
-// @f4 0x141c92de0
+// @f4 0x141c92de0  bscore/BSTScatterTable.h:1615
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QKey(void* object)
 {
     return object;
 }
 
-// @f4 0x141c92df0
+// @f4 0x141c92df0  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_Setting(void* value)
 {
     return value;
 }
 
-// @f4 0x141c92e00
+// @f4 0x141c92e00  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Setting {
 // The scatter table's sentinel entry, filled with the DEADBEEF pattern.
 extern unsigned char BSTScatterTableKernel_deadbeef_Setting[];
@@ -1078,7 +1078,7 @@ unsigned char* BSTScatterTableKernel_QTerminatorAddr_Setting()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_Setting
 
-// @f4 0x141c92e10
+// @f4 0x141c92e10  bscore/BSTScatterTable.h:1616
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QValue(void* self)
@@ -1086,7 +1086,7 @@ void* BSTScatterTableDefaultKVStorage_Setting_void_cdecl_Setting_QValue(void* se
     return (char*)self + 8;
 }
 
-// @f4 0x141c92e20
+// @f4 0x141c92e20  bscore/BSTScatterTable.h:78
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableEntry_QValue_Setting(void* self)
@@ -1094,7 +1094,7 @@ void* BSTScatterTableEntry_QValue_Setting(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x141c92e30
+// @f4 0x141c92e30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
@@ -1167,7 +1167,7 @@ void BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(ScatterTabl
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator
 
-// @f4 0x141c92f40
+// @f4 0x141c92f40  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_Setting {
 struct UnkTable
 {
@@ -1197,7 +1197,7 @@ void BSTHashMapBase_Remove_Setting(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_Setting
 
-// @f4 0x141c92f90
+// @f4 0x141c92f90  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, void* c)
@@ -1206,7 +1206,7 @@ uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, voi
     return BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(self, a, b, c, scratch);
 }
 
-// @f4 0x141c92fb0
+// @f4 0x141c92fb0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_Setting {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -1220,7 +1220,7 @@ bool BSTScatterTableBase_RemoveImpl_Setting(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_Setting
 
-// @f4 0x141c93010
+// @f4 0x141c93010  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_Setting_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -1270,7 +1270,7 @@ bool BSTScatterTableKernel_SetAt_Setting_BSTScatterTableHeapAllocator(ScatterTab
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_Setting_BSTScatterTableHeapAllocator
 
-// @f4 0x141c93160
+// @f4 0x141c93160  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);

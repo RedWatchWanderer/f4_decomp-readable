@@ -15,7 +15,7 @@
 #include "types/hkGeometryUtils.h"
 #include "types/triInfo.h"
 
-// @f4 0x14182f830
+// @f4 0x14182f830  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 // src: hkMath_quadAsin_hkGeometryUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
 // six polynomial constants, which sit in one 96-byte table per function).
 //
@@ -71,7 +71,7 @@ extern "C" __m128 hkMath_quadAsin_hkGeometryUtils(const __m128* apIn)
     return _mm_xor_ps(vResult, vSign);
 }
 
-// @f4 0x14182f9b0
+// @f4 0x14182f9b0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:35
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkGeometryUtils_createGrid {
 // src: rebuilt from the listing and PDB layouts (hkGeometryUtils.cpp is not in the SDK)
@@ -143,7 +143,7 @@ void hkGeometryUtils::createGrid(const hkGeometryUtils::GridInput& input, hkGeom
 }   // namespace ns_hkGeometryUtils_createGrid
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141831810
+// @f4 0x141831810  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1509
 struct hkGeometry : hkReferencedObject
 {
     hkArray<hkVector4f> m_vertices;
@@ -178,7 +178,7 @@ void hkGeometryUtils::quantize(hkGeometry& mesh, int resolution)
     }
 }
 
-// @f4 0x1418335c0
+// @f4 0x1418335c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1253
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -321,7 +321,7 @@ void hkGeometryUtils::createCylinderGeometry(const hkVector4f& top, const hkVect
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141833c70
+// @f4 0x141833c70  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1393
 namespace ns_hkGeometryUtils_createPlaneGeometry {
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
@@ -370,7 +370,7 @@ void createPlaneGeometry(const hkVector4f& normal, const hkVector4f& perpToNorma
 }
 }   // namespace ns_hkGeometryUtils_createPlaneGeometry
 
-// @f4 0x141833ec0
+// @f4 0x141833ec0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1492
 namespace ns_hkGeometryUtils_appendGeometry {
 // Appending one geometry to another: the vertices are appended, then the triangles, with their vertex indices
 // shifted past the vertices that were already there.
@@ -424,7 +424,7 @@ void hkGeometryUtils::appendGeometry(const hkGeometry& input, hkGeometry& geomIn
 }
 }   // namespace ns_hkGeometryUtils_appendGeometry
 
-// @f4 0x141833fb0
+// @f4 0x141833fb0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1553
 namespace ns_hkGeometryUtils_getGeometryInsideAabb {
 class Allocator;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -461,7 +461,7 @@ void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* geometryIn, void* g
 }
 }   // namespace ns_hkGeometryUtils_getGeometryInsideAabb
 
-// @f4 0x1418343c0
+// @f4 0x1418343c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1434
 namespace ns_hkGeometryUtils_computeVolume {
 struct Triangle
 {
@@ -521,7 +521,7 @@ void hkGeometryUtils::computeVolume(const hkGeometry& geometry, hkSimdFloat32& v
 }
 }   // namespace ns_hkGeometryUtils_computeVolume
 
-// @f4 0x141834560
+// @f4 0x141834560  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:118
 namespace ns_hkGeometryUtils_Node_ctor_uint {
 // src: PC_PDB_2019 0x141834560 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -553,7 +553,7 @@ hkGeometryUtils::Node::Node(unsigned int vertexIndex)
 }
 }   // namespace ns_hkGeometryUtils_Node_ctor_uint
 
-// @f4 0x1418348f0
+// @f4 0x1418348f0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:111
 struct SortTriple
 {
     uint32_t unk00;
@@ -596,7 +596,7 @@ SortTriple* hkGeometryUtils_Node_Triangle_ctor(SortTriple* state, uint32_t a, ui
     return state;
 }
 
-// @f4 0x141834940
+// @f4 0x141834940  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:142
 namespace ns_hkGeometryUtils_Node_Edge_ctor_uint {
 // src: PC_PDB_2019 0x141834940
 
@@ -674,7 +674,7 @@ hkGeometryUtils::Node::Edge::Edge(unsigned int endpointIndex,
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_ctor_uint
 
-// @f4 0x141834a50
+// @f4 0x141834a50  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:160
 namespace ns_hkGeometryUtils_Node_Edge_operator_assign {
 // An edge of a geometry node graph: its endpoint, the triangles that use it, their indices, the in/out counts and
 // the manifold/winding flags. Assignment copies every member.
@@ -731,7 +731,7 @@ hkGeometryUtils::Node::Edge& hkGeometryUtils::Node::Edge::operator=(const Edge& 
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_operator_assign
 
-// @f4 0x141834c30
+// @f4 0x141834c30  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:148
 namespace ns_hkGeometryUtils_Node_Edge_ctor {
 class hkMemoryAllocator
 {
@@ -886,7 +886,7 @@ hkGeometryUtils::Node::Edge::Edge(const Edge& other)
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_ctor
 
-// @f4 0x141834e50
+// @f4 0x141834e50  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:173
 namespace ns_hkGeometryUtils_Node_Edge_hasTriangleSameWinding {
 namespace hkGeometryUtils {
 struct Node {
@@ -914,7 +914,7 @@ bool hkGeometryUtils::Node::Edge::hasTriangleSameWinding(const Triangle& triangl
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_hasTriangleSameWinding
 
-// @f4 0x141834ed0
+// @f4 0x141834ed0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:189
 namespace ns_hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding {
 typedef uint32_t hkUint32;
 
@@ -965,7 +965,7 @@ bool hkGeometryUtils::Node::Edge::hasTriangleIgnoreWinding(const Triangle& trian
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding
 
-// @f4 0x141835140
+// @f4 0x141835140  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:205
 namespace ns_hkGeometryUtils_Node_findEdge {
 struct Edge {
     int32_t key;
@@ -998,7 +998,7 @@ Edge* Node::findEdge(unsigned int endpointIndex)
 }
 }   // namespace ns_hkGeometryUtils_Node_findEdge
 
-// @f4 0x141835180
+// @f4 0x141835180  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:240
 namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry {
 struct Edge
 {
@@ -1032,7 +1032,7 @@ bool Node::checkForNonManifoldGeometry()
 }
 }   // namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry
 
-// @f4 0x1418351b0
+// @f4 0x1418351b0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:250
 extern uint8_t str_empty_2[];
 extern uint8_t str_empty_14[];
 extern uint8_t str_and[];
@@ -1069,7 +1069,7 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
   return;
 }
 
-// @f4 0x1418352c0
+// @f4 0x1418352c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:346
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkWeldVertices {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1155,7 +1155,7 @@ void hkWeldVertices(const hkArray<hkVector4f>& vertsIn, hkArray<hkVector4f>& uni
 }   // namespace ns_hkWeldVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141835570
+// @f4 0x141835570  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:415
 namespace ns_hkTriangle_isDegenerate {
 class hkGeometry
 {
@@ -1180,7 +1180,7 @@ namespace
 }
 }   // namespace ns_hkTriangle_isDegenerate
 
-// @f4 0x1418355a0
+// @f4 0x1418355a0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:447
 namespace ns_sameTriangleConsideringWinding {
 struct Object {
     uint32_t a;
@@ -1225,7 +1225,7 @@ bool sameTriangleConsideringWinding(const Object* triA, const Object* triB)
 }
 }   // namespace ns_sameTriangleConsideringWinding
 
-// @f4 0x1418355f0
+// @f4 0x1418355f0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:469
 namespace ns_hashTriangle {
 namespace hkGeometry {
 struct Triangle {
@@ -1242,7 +1242,7 @@ unsigned __int64 hashTriangle(const hkGeometry::Triangle& t1)
 }
 }   // namespace ns_hashTriangle
 
-// @f4 0x141835620
+// @f4 0x141835620  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1427
 namespace ns_determinant3x3 {
 struct Object
 {
@@ -1266,7 +1266,7 @@ __m128* determinant3x3(__m128* output, const Object* col0, const Object* col1, c
 }
 }   // namespace ns_determinant3x3
 
-// @f4 0x141835670
+// @f4 0x141835670  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -1284,7 +1284,7 @@ void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object,
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt
 
-// @f4 0x1418356b0
+// @f4 0x1418356b0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32 {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -1302,7 +1302,7 @@ void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* alloc
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32
 
-// @f4 0x1418356f0
+// @f4 0x1418356f0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -1320,7 +1320,7 @@ void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(hkMemoryAllocat
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef
 
-// @f4 0x141835730
+// @f4 0x141835730  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_triInfo {
 // src: PC_PDB_2019 0x141835730
 // The 2019 PDB name for this address is hkMemoryAllocator::_bufAlloc<hkSphere>.
@@ -1352,7 +1352,7 @@ hkSphere* hkMemoryAllocator_bufAlloc_triInfo(hkMemoryAllocator& alloc, int& reqN
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_triInfo
 
-// @f4 0x141835870
+// @f4 0x141835870  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge {
 void hkGeometryUtils_Node_Edge_ctor(void* item, void* arg);
 
@@ -1373,7 +1373,7 @@ void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Edge* t, int n, voi
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge
 
-// @f4 0x1418358c0
+// @f4 0x1418358c0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node {
 extern void hkGeometryUtils_Node_ctor(uint64_t, uint64_t);
 
@@ -1395,7 +1395,7 @@ void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node(int64_t t,uint32_t n,uin
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node
 
-// @f4 0x1418359a0
+// @f4 0x1418359a0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node_Edge {
 // src: PC_PDB_2019 0x1418359a0
 class hkContainerHeapAllocator
@@ -1489,7 +1489,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node_Edge
 
-// @f4 0x141835a60
+// @f4 0x141835a60  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node {
 void hkGeometryUtils_Node_dtor(void* entry);
 
@@ -1510,7 +1510,7 @@ void hkArrayUtil_destruct_hkGeometryUtils_Node(Node* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkGeometryUtils_Node
 
-// @f4 0x141835b30
+// @f4 0x141835b30  Havok/common/base/algorithm/sort/hkSort.inl:143
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -1527,7 +1527,7 @@ void hkAlgorithm_quickSort_weldVerticesVirtualNs(void* apData, int count, BSSort
         hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs(apData, 0, count - 1, less);
 }
 
-// @f4 0x141835b50
+// @f4 0x141835b50  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_triInfo_sortByIndex {
 // src: PC_PDB_2019 0x141835b50
 
@@ -1554,7 +1554,7 @@ template void quickSort<triInfo, sortByIndex>(triInfo *pArr, int iSize, sortByIn
 }   // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSort_triInfo_sortByIndex
 
-// @f4 0x141835b70
+// @f4 0x141835b70  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_triInfo_sortByKey {
 // src: PC_PDB_2019 0x141835b70
 // hkAlgorithm::quickSort<triInfo, sortByKey>
@@ -1593,7 +1593,7 @@ struct sortByKey
 template void hkAlgorithm::quickSort<triInfo, sortByKey>(triInfo* pArr, int iSize, sortByKey cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_triInfo_sortByKey
 
-// @f4 0x141835b90
+// @f4 0x141835b90  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs {
 // src: PDB 1.10.155
 
@@ -1651,7 +1651,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs
 
-// @f4 0x141835cc0
+// @f4 0x141835cc0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByIndex {
 // src: PDB 1.10.155
 
@@ -1702,7 +1702,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByIndex
 
-// @f4 0x141835de0
+// @f4 0x141835de0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByKey {
 // src: PDB 1.10.155
 
@@ -1753,7 +1753,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByKey
 
-// @f4 0x141835f10
+// @f4 0x141835f10  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1801,7 +1801,7 @@ Array* hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor(Array* array, 
 }
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor
 
-// @f4 0x141836070
+// @f4 0x141836070  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1849,7 +1849,7 @@ Array* hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor(Arr
 }
 }   // namespace ns_hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor
 
-// @f4 0x1418360f0
+// @f4 0x1418360f0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_triInfo_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1894,7 +1894,7 @@ Array* hkArray_triInfo_hkContainerTempAllocator_ctor(Array* array, int n)
 }
 }   // namespace ns_hkArray_triInfo_hkContainerTempAllocator_ctor
 
-// @f4 0x141836230
+// @f4 0x141836230  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141836230)
 
@@ -1925,7 +1925,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_dtor
 
-// @f4 0x141836290
+// @f4 0x141836290  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141836290
 class hkContainerHeapAllocator
@@ -2024,7 +2024,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_dtor
 
-// @f4 0x141836390
+// @f4 0x141836390  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_dtor {
 // hkArray<hkGeometryUtils::Node, hkContainerTempAllocator>::~hkArray
 // src: PDB 1.10.155
@@ -2084,7 +2084,7 @@ void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_dtor(hkArray* array)
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_dtor
 
-// @f4 0x141836410
+// @f4 0x141836410  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometryUtils_Node_Triangle_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141836410)
 
@@ -2122,7 +2122,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkGeometryUtils_Node_Triangle_hkContainerHeapAllocator_dtor
 
-// @f4 0x141836470
+// @f4 0x141836470  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141836470)
 
@@ -2153,7 +2153,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418364d0
+// @f4 0x1418364d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_triInfo_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418364d0)
 
@@ -2319,7 +2319,7 @@ hkGeometryUtils::Node::~Node()
 }
 }   // namespace ns_hkGeometryUtils_Node_dtor
 
-// @f4 0x141836730
+// @f4 0x141836730  Havok/common/geometryutilities/misc/hkGeometryUtils.h:156
 namespace ns_hkGeometryUtils_Node_Edge_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2337,7 +2337,7 @@ void hkGeometryUtils_Node_Edge_operator_delete(int64_t p)
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_operator_delete
 
-// @f4 0x141836770
+// @f4 0x141836770  Havok/common/geometryutilities/misc/hkGeometryUtils.h:138
 namespace ns_hkGeometryUtils_Node_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2356,7 +2356,7 @@ void hkGeometryUtils_Node_operator_delete(void* p)
 }
 }   // namespace ns_hkGeometryUtils_Node_operator_delete
 
-// @f4 0x141836940
+// @f4 0x141836940  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_Triangle {
 class hkMemoryAllocator;
 
@@ -2516,7 +2516,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkGeometryUtils_Node_scalar_deleting_dtor
 
-// @f4 0x141836be0
+// @f4 0x141836be0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hk1AxisSweep_AabbInt_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141836be0)
 
@@ -2551,7 +2551,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hk1AxisSweep_AabbInt_clearAndDeallocate
 
-// @f4 0x141836d40
+// @f4 0x141836d40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometryUtils_Node_clearAndDeallocate {
 // src: PC_PDB_2019 0x141836d40
 class hkMemoryAllocator
@@ -2605,7 +2605,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkGeometryUtils::Node>;
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_clearAndDeallocate
 
-// @f4 0x141836dd0
+// @f4 0x141836dd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate {
 // src: PC_PDB_2019 0x141836dd0
 
@@ -2633,7 +2633,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate
 
-// @f4 0x141836e20
+// @f4 0x141836e20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_weldVerticesVirtualNs_VertexRef_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141836e20)
 
@@ -2668,7 +2668,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_weldVerticesVirtualNs_VertexRef_clearAndDeallocate
 
-// @f4 0x141836e80
+// @f4 0x141836e80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_triInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x141836e80
 
@@ -2717,7 +2717,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<triInfo>;
 }   // namespace ns_hkArrayBase_triInfo_clearAndDeallocate
 
-// @f4 0x141836ee0
+// @f4 0x141836ee0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_pushBack {
 struct LocalItemArray;
 
@@ -2755,7 +2755,7 @@ void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* allo
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_pushBack
 
-// @f4 0x141836f40
+// @f4 0x141836f40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometryUtils_Node_pushBack {
 struct Object;
 
@@ -2783,7 +2783,7 @@ void hkArrayBase_hkGeometryUtils_Node_pushBack(Object* apArg1, void* alloc, void
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_pushBack
 
-// @f4 0x141836fa0
+// @f4 0x141836fa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack {
 struct Object;
 struct Triangle;
@@ -2838,7 +2838,7 @@ void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* al
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack
 
-// @f4 0x141837020
+// @f4 0x141837020  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometry_Triangle_pushBack {
 namespace hkGeometry
 {
@@ -2882,7 +2882,7 @@ void hkArrayBase<hkGeometry::Triangle>::_pushBack(hkMemoryAllocator& alloc, cons
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_pushBack
 
-// @f4 0x141837080
+// @f4 0x141837080  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve {
 struct LocalHashSlot
 {
@@ -2917,7 +2917,7 @@ LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* tab
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve
 
-// @f4 0x1418370d0
+// @f4 0x1418370d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -2949,7 +2949,7 @@ HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(HashTable* table, Ha
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve
 
-// @f4 0x141837390
+// @f4 0x141837390  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkGeometryUtils_Node_clear {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h, hkArray.inl, hkArrayUtil.h and hkArrayUtil.inl
 // src: PC_PDB_2019 0x141837390 (hkArrayBase<hkGeometryUtils::Node>::clear), 0x141836620 (Node's destructor)
@@ -3000,7 +3000,7 @@ public:
 template void hkArrayBase<hkGeometryUtils::Node>::clear();
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_clear
 
-// @f4 0x141837410
+// @f4 0x141837410  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141837410)
 
@@ -3038,7 +3038,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141837470
+// @f4 0x141837470  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkGeometryUtils_Edge {
 class hkMemoryAllocator {
 public:
@@ -3099,7 +3099,7 @@ void hkArray<hkGeometryUtils::Node::Edge, hkContainerHeapAllocator>::clearAndDea
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkGeometryUtils_Edge
 
-// @f4 0x141837570
+// @f4 0x141837570  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -3141,7 +3141,7 @@ void hkArray<hkGeometryUtils::Node, hkContainerTempAllocator>::clearAndDeallocat
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1418375f0
+// @f4 0x1418375f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkGeometryUtils_Triangle {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418375f0)
 
@@ -3179,7 +3179,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkGeometryUtils_Triangle
 
-// @f4 0x141837650
+// @f4 0x141837650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_weldVerticesVirtualNs {
 // src: PC_PDB_2019 0x140060630 (twin 0x141837650)
 
@@ -3217,7 +3217,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_weldVerticesVirtualNs
 
-// @f4 0x1418376b0
+// @f4 0x1418376b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_triInfo_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418376b0)
 
@@ -3248,7 +3248,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_triInfo_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x141837710
+// @f4 0x141837710  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_copy {
 // addr: 0x141837710
 // src: reasoned from callee symbol (element copy-assignment loop)
@@ -3269,7 +3269,7 @@ void hkArrayBase_hkGeometryUtils_Node_Edge_copy(Edge* dst, const Edge* src, int 
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_copy
 
-// @f4 0x141837930
+// @f4 0x141837930  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_copyFromArray {
 
 
@@ -3353,7 +3353,7 @@ hkArrayBase<hkGeometryUtils::Node::Triangle>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_copyFromArray
 
-// @f4 0x141837b90
+// @f4 0x141837b90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack {
 struct Object;
 
@@ -3382,7 +3382,7 @@ void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(Object*
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141837bf0
+// @f4 0x141837bf0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack {
 struct Object;
 
@@ -3411,7 +3411,7 @@ void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(Object* apAr
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack
 
-// @f4 0x141837c50
+// @f4 0x141837c50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometryUtils_Node_Triangle_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator {
 public:
@@ -3463,7 +3463,7 @@ typedef hkGeometryUtils::Node::Triangle GTri;
 template void hkArray<GTri, hkContainerHeapAllocator>::pushBack(const GTri& e);
 }   // namespace ns_hkArray_hkGeometryUtils_Node_Triangle_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141837cd0
+// @f4 0x141837cd0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack {
 struct Triangle
 {
@@ -3498,7 +3498,7 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* ar
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141837dd0
+// @f4 0x141837dd0  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3516,7 +3516,7 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,ui
   return;
 }
 
-// @f4 0x141837e00
+// @f4 0x141837e00  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;

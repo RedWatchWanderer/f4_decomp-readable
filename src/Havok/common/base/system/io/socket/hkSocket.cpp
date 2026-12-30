@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "types/hkSocket.h"
 
-// @f4 0x1419976d0
+// @f4 0x1419976d0  Havok/common/base/system/io/socket/hkSocket.cpp:215
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t hkSocket_s_platformGetAddressString;
 
@@ -21,7 +21,7 @@ void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
   return;
 }
 
-// @f4 0x141997780
+// @f4 0x141997780  Havok/common/base/system/io/socket/hkSocket.cpp:172
 namespace ns_hkSocket_ReaderAdapter_read {
 struct hkSocket {
     virtual void unk00();
@@ -54,7 +54,7 @@ int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buf, int nbytes)
 }
 }   // namespace ns_hkSocket_ReaderAdapter_read
 
-// @f4 0x141997800
+// @f4 0x141997800  Havok/common/base/system/io/socket/hkSocket.cpp:188
 namespace ns_hkSocket_ReaderAdapter_isOk {
 struct Object;
 struct hkSocket;
@@ -82,7 +82,7 @@ void* hkSocket_ReaderAdapter_isOk(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkSocket_ReaderAdapter_isOk
 
-// @f4 0x141997830
+// @f4 0x141997830  Havok/common/base/system/io/socket/hkSocket.cpp:193
 namespace ns_hkSocket_WriterAdapter_write {
 struct hkSocket {
     virtual void unk00();
@@ -116,7 +116,7 @@ int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buf, int nbytes)
 }
 }   // namespace ns_hkSocket_WriterAdapter_write
 
-// @f4 0x1419978b0
+// @f4 0x1419978b0  Havok/common/base/system/io/socket/hkSocket.cpp:210
 namespace ns_hkSocket_WriterAdapter_isOk {
 struct Object;
 struct hkSocket;
@@ -144,7 +144,7 @@ void* hkSocket_WriterAdapter_isOk(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkSocket_WriterAdapter_isOk
 
-// @f4 0x1419978e0
+// @f4 0x1419978e0  Havok/common/base/system/io/socket/hkSocket.cpp:145
 namespace ns_hkSocketCreate {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -165,7 +165,7 @@ void hkSocketCreate(void)
 }
 }   // namespace ns_hkSocketCreate
 
-// @f4 0x1419979a0
+// @f4 0x1419979a0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.h:17
 namespace ns_hkBsdSocket_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -195,7 +195,7 @@ void hkBsdSocket_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkBsdSocket_operator_new
 
-// @f4 0x1419979d0
+// @f4 0x1419979d0  Havok/common/base/system/io/socket/hkSocket.h:100
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -210,7 +210,7 @@ void hkSocket_ReaderAdapter_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141997a20
+// @f4 0x141997a20  Havok/common/base/system/io/socket/hkSocket.h:111
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -225,7 +225,7 @@ void hkSocket_WriterAdapter_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141997a70
+// @f4 0x141997a70  Havok/common/base/system/io/socket/hkSocket.h:33
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -350,7 +350,7 @@ hkSocket* hkSocket_scalar_deleting_dtor(hkSocket* object, uint8_t flags)
 }
 }   // namespace ns_hkSocket_scalar_deleting_dtor
 
-// @f4 0x141997bf0
+// @f4 0x141997bf0  Havok/common/base/system/io/socket/hkSocket.h:56
 namespace ns_hkSocket_asyncSelect {
 struct Object;
 
@@ -367,7 +367,7 @@ Object* hkSocket_asyncSelect(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkSocket_asyncSelect
 
-// @f4 0x141997c00
+// @f4 0x141997c00  Havok/common/base/system/io/socket/hkSocket.h:59
 
 // The base socket cannot be read from.
 // src: PC_PDB_2019 0x141997c00

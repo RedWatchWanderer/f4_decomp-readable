@@ -11,7 +11,7 @@
 #include "types/hkClass.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141743750
+// @f4 0x141743750  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefVariant {
 // hkArrayUtil_destruct_hkRefVariant: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -37,7 +37,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefVariant<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefVariant
 
-// @f4 0x141743800
+// @f4 0x141743800  Havok/common/base/memory/router/hkMemoryRouter.h:288
 namespace ns_hkAllocate_float {
 // src: PC_PDB_2019 0x141743800
 
@@ -64,7 +64,7 @@ T* hkAllocate(int numberOfObjects, int cl)
 template float* hkAllocate<float>(int numberOfObjects, int alignment);
 }   // namespace ns_hkAllocate_float
 
-// @f4 0x141743830
+// @f4 0x141743830  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbNodeInfo {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141743830)
 
@@ -86,7 +86,7 @@ void* hkAllocateStack_hkbNodeInfo(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbNodeInfo
 
-// @f4 0x141743880
+// @f4 0x141743880  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141743880)
 
@@ -108,7 +108,7 @@ void* hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph
 
-// @f4 0x1417438d0
+// @f4 0x1417438d0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbNode {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1417438d0)
 
@@ -130,7 +130,7 @@ void* hkAllocateStack_hkbNode(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbNode
 
-// @f4 0x141743920
+// @f4 0x141743920  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbStateListener {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141743920)
 
@@ -152,7 +152,7 @@ void* hkAllocateStack_hkbStateListener(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbStateListener
 
-// @f4 0x141743970
+// @f4 0x141743970  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2 {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141743970)
 
@@ -174,7 +174,7 @@ void* hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2(int n, const char*) 
 }
 }   // namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2
 
-// @f4 0x1417439c0
+// @f4 0x1417439c0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3 {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -207,7 +207,7 @@ void* hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(int n)
 }
 }   // namespace ns_hkAllocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3
 
-// @f4 0x141743a10
+// @f4 0x141743a10  Havok/common/base/memory/router/hkMemoryRouter.h:296
 namespace ns_hkDeallocate_float {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -223,7 +223,7 @@ void hkDeallocate_float(uint64_t ptr)
 }
 }   // namespace ns_hkDeallocate_float
 
-// @f4 0x141743a40
+// @f4 0x141743a40  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbNodeInfo {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141743a40)
 
@@ -253,7 +253,7 @@ void hkDeallocateStack_hkbNodeInfo(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbNodeInfo
 
-// @f4 0x141743ab0
+// @f4 0x141743ab0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141743ab0)
 
@@ -283,7 +283,7 @@ void hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph
 
-// @f4 0x141743b20
+// @f4 0x141743b20  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbNode {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141743b20)
 
@@ -313,7 +313,7 @@ void hkDeallocateStack_hkbNode(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbNode
 
-// @f4 0x141743b90
+// @f4 0x141743b90  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbStateListener {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141743b90)
 
@@ -343,7 +343,7 @@ void hkDeallocateStack_hkbStateListener(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbStateListener
 
-// @f4 0x141743c00
+// @f4 0x141743c00  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2 {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141743c00)
 
@@ -373,7 +373,7 @@ void hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_2
 
-// @f4 0x141743c70
+// @f4 0x141743c70  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -411,7 +411,7 @@ void hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(hkbGeneratorOutput*
 }
 }   // namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3
 
-// @f4 0x141743ce0
+// @f4 0x141743ce0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2192
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1 {
 struct hkbBehaviorGraph;
 struct Object2;
@@ -564,7 +564,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
 }
 }   // namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1
 
-// @f4 0x141743e10
+// @f4 0x141743e10  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2192
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0 {
 uint8_t hkStringPtr_ctor(uint8_t *);
 void hkStringPtr_dtor(uint8_t *);

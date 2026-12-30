@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141928280
+// @f4 0x141928280  Havok/common/visualize/shape/hkDisplaySphere.cpp:86
 // hkGeometry is not in the shared headers. // src: PDB 1.10.155
 struct hkGeometryTriangle
 {

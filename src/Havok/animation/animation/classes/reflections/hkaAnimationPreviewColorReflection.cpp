@@ -11,7 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e12710
+// @f4 0x141e12710  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:66
 namespace ns_finishLoadedObjecthkaAnimationPreviewColorContainer {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkaAnimationPreviewColorContainer(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaAnimationPreviewColorContainer
 
-// @f4 0x141e12730
+// @f4 0x141e12730  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkaAnimationPreviewColorContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkaAnimationPreviewColorContainer(hkaAnimationPreviewCol
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationPreviewColorContainer
 
-// @f4 0x141e12740
+// @f4 0x141e12740  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:76
 namespace ns_getVtablehkaAnimationPreviewColorContainer {
 extern unsigned char hkaAnimationPreviewColorContainer_vftable[];
 
@@ -53,7 +53,7 @@ void* getVtablehkaAnimationPreviewColorContainer()
 }
 }   // namespace ns_getVtablehkaAnimationPreviewColorContainer
 
-// @f4 0x141e12750
+// @f4 0x141e12750  Havok/animation/animation/animation/util/hkaAnimationPreviewColor.h:42
 namespace ns_hkaAnimationPreviewColorContainer_ctor {
 struct hkaAnimationPreviewColorContainer;
 
@@ -71,7 +71,7 @@ hkaAnimationPreviewColorContainer* hkaAnimationPreviewColorContainer_ctor(hkaAni
 }
 }   // namespace ns_hkaAnimationPreviewColorContainer_ctor
 
-// @f4 0x141e12760
+// @f4 0x141e12760  Havok/animation/animation/animation/util/hkaAnimationPreviewColor.h:26
 // src: PC_PDB_2019 0x141e12760
 class hkaAnimationPreviewColorContainer {
 public:
@@ -83,7 +83,7 @@ void * hkaAnimationPreviewColorContainer::operator new(unsigned __int64, void * 
     return arg1;
 }
 
-// @f4 0x141e12770
+// @f4 0x141e12770  Havok/animation/animation/animation/util/hkaAnimationPreviewColor.h:26
 namespace ns_hkaAnimationPreviewColorContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -131,7 +131,7 @@ void* hkaAnimationPreviewColorContainer_scalar_deleting_dtor(hkReferencedObject*
 }
 }   // namespace ns_hkaAnimationPreviewColorContainer_scalar_deleting_dtor
 
-// @f4 0x142b13d10
+// @f4 0x142b13d10  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:56
 // Havok reflection class object; hkClass_ctor is its constructor (hkClass::hkClass), called here by the
 // static initializer of the class object (a defined global cannot be bound by f4check, so it is declared extern).
 struct LocalHkClass
@@ -153,7 +153,7 @@ void init_hkaAnimationPreviewColorContainerClass()
                                 0, 0, 0, 0, &hkaAnimationPreviewColorContainerClass_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142b13d80
+// @f4 0x142b13d80  Havok/animation/animation/classes/reflections/hkaAnimationPreviewColorReflection.cpp:98
 namespace ns_init_hkaAnimationPreviewColorContainerTypeInfo {
 extern const char* hkaAnimationPreviewColorContainerTypeInfo;
 extern const char* hkaAnimationPreviewColorContainerTypeInfo_m_scopedName;

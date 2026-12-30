@@ -5,7 +5,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x1416dbd90
+// @f4 0x1416dbd90  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:18
 namespace ns_hknpContactSolverEvent_calculateContactPointPositions {
 struct hknpMotionIdDiscriminant;
 
@@ -116,7 +116,7 @@ void hknpContactSolverEvent::calculateContactPointPositions(hknpWorld* world, hk
 }
 }   // namespace ns_hknpContactSolverEvent_calculateContactPointPositions
 
-// @f4 0x1416dbee0
+// @f4 0x1416dbee0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:33
 namespace ns_hknpContactSolverEvent_predictCurrentContactPointDistances {
 // src: PC_PDB_2019 0x1416dbee0  hknpContactSolverEvent::predictCurrentContactPointDistances (Havok 2014.1, hknpEvents)
 
@@ -206,7 +206,7 @@ void hknpContactSolverEvent::predictCurrentContactPointDistances(hknpWorld* worl
 }
 }   // namespace ns_hknpContactSolverEvent_predictCurrentContactPointDistances
 
-// @f4 0x1416dbfe0
+// @f4 0x1416dbfe0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:53
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpContactSolverEvent_calculateToi {
@@ -272,7 +272,7 @@ hkSimdFloat32 hknpContactSolverEvent::calculateToi(hknpWorld* world, const hkSim
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1416dc100
+// @f4 0x1416dc100  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:83
 namespace ns_hknpContactImpulseEvent_printCommand {
 // src: PC_PDB_2019 0x1416dc100
 // hknpContactImpulseEvent::printCommand - one line on the console stream: the
@@ -336,7 +336,7 @@ void hknpContactImpulseEvent::printCommand(hknpWorld* world, hkOstream& out) con
 }
 }   // namespace ns_hknpContactImpulseEvent_printCommand
 
-// @f4 0x1416dc2b0
+// @f4 0x1416dc2b0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:106
 // src: PC_PDB_2019 0x1416dc2b0
 
 class hknpWorld;
@@ -372,7 +372,7 @@ void hknpContactImpulseClippedEvent::printCommand(hknpWorld* world, hkOstream& o
         << " pos3=" << manifold.m_positions[3];
 }
 
-// @f4 0x1416dc3c0
+// @f4 0x1416dc3c0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:119
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpConstraintForceEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -380,7 +380,7 @@ void hknpConstraintForceEvent_printCommand(void* apArg1, void* apArg2, void* apA
     hkOstream_operator_shl_char_2(apArg3, "ConstraintForceEvent", apArg3);
 }
 
-// @f4 0x1416dc3e0
+// @f4 0x1416dc3e0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:124
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -388,7 +388,7 @@ void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* apArg2, v
     hkOstream_operator_shl_char_2(apArg3, "ConstraintForceExceededEvent", apArg3);
 }
 
-// @f4 0x1416dc400
+// @f4 0x1416dc400  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:129
 namespace ns_hknpLinearIntegrationClippedEvent_printCommand {
 
 
@@ -409,7 +409,7 @@ void hknpLinearIntegrationClippedEvent::printCommand(hknpWorld* world, hkOstream
 }
 }   // namespace ns_hknpLinearIntegrationClippedEvent_printCommand
 
-// @f4 0x1416dc480
+// @f4 0x1416dc480  Havok/physics/physics/dynamics/world/hknpWorld.inl:28
 namespace ns_hknpWorld_getContactSolverType {
 class hknpThreadSafetyCheck
 {

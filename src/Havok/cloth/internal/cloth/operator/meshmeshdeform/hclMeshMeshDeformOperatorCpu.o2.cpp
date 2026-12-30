@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141eb3c40
+// @f4 0x141eb3c40  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:63
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -176,7 +176,7 @@ template void _meshMesDeformGeneric<FloatMeshMeshDeformOutput, EmptyMeshMeshDefo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141eb3d60
+// @f4 0x141eb3d60  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:63
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -344,7 +344,7 @@ template void _meshMesDeformGeneric<SimdMeshMeshDeformOutput, SimdMeshMeshDeform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141eb3f60
+// @f4 0x141eb3f60  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:63
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_meshMesDeformGeneric_SimdMeshMeshDeformOutput_EmptyMeshMeshDeformOutput {

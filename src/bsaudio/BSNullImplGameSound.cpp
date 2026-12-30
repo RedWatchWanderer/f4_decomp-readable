@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141af5210
+// @f4 0x141af5210  bsaudio/BSNullImplGameSound.cpp:19
 namespace ns_BSNullImplGameSound_ctor {
 // BSGameSound::BSGameSound()
 void BSGameSound_ctor(void* sound);
@@ -50,21 +50,21 @@ BSNullImplGameSound::BSNullImplGameSound() :
 }
 }   // namespace ns_BSNullImplGameSound_ctor
 
-// @f4 0x141af5270
+// @f4 0x141af5270  bsaudio/BSNullImplGameSound.cpp:74
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_SyncOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
 
-// @f4 0x141af5280
+// @f4 0x141af5280  bsaudio/BSNullImplGameSound.cpp:75
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_StartAsyncOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
 
-// @f4 0x141af5290
+// @f4 0x141af5290  bsaudio/BSNullImplGameSound.cpp:76
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_TestAsyncOpenReady(const BSNullImplGameSound*)
@@ -72,7 +72,7 @@ bool BSNullImplGameSound_TestAsyncOpenReady(const BSNullImplGameSound*)
     return true;
 }
 
-// @f4 0x141af52a0
+// @f4 0x141af52a0  bsaudio/BSNullImplGameSound.cpp:77
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_FinishAsyncOpen(const BSNullImplGameSound*)
@@ -80,14 +80,14 @@ bool BSNullImplGameSound_FinishAsyncOpen(const BSNullImplGameSound*)
     return true;
 }
 
-// @f4 0x141af52b0
+// @f4 0x141af52b0  bsaudio/BSNullImplGameSound.cpp:78
 extern void BSGameSound_OpenResult(void* context, bool flag);
 void BSNullImplGameSound_HandleExternalOpen(void* context)
 {
     BSGameSound_OpenResult(context, true);
 }
 
-// @f4 0x141af52c0
+// @f4 0x141af52c0  bsaudio/BSNullImplGameSound.cpp:23
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90;
@@ -101,14 +101,14 @@ bool SetFourthFlagAndSucceed(Record* record)
     return true;
 }
 
-// @f4 0x141af52d0
+// @f4 0x141af52d0  bsaudio/BSNullImplGameSound.cpp:80
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_UpdateEmitterPosition(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af52e0
+// @f4 0x141af52e0  bsaudio/BSNullImplGameSound.cpp:62
 uint64_t BSGameSound_Update();
 
 uint8_t BSNullImplGameSound_Update(uint64_t self)
@@ -128,28 +128,28 @@ uint8_t BSNullImplGameSound_Update(uint64_t self)
     return 1;
 }
 
-// @f4 0x141af5330
+// @f4 0x141af5330  bsaudio/BSNullImplGameSound.cpp:86
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_Seek(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5340
+// @f4 0x141af5340  bsaudio/BSNullImplGameSound.cpp:87
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_WaitForSyncedSeek(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5350
+// @f4 0x141af5350  bsaudio/BSNullImplGameSound.cpp:88
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_SeekForClone(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5360
+// @f4 0x141af5360  bsaudio/BSNullImplGameSound.cpp:89
 class BSNullImplGameSound;
 
 bool BSNullImplGameSound_IsSeeking(const BSNullImplGameSound*)
@@ -157,7 +157,7 @@ bool BSNullImplGameSound_IsSeeking(const BSNullImplGameSound*)
     return false;
 }
 
-// @f4 0x141af5370
+// @f4 0x141af5370  bsaudio/BSNullImplGameSound.cpp:91
 class BSNullImplGameSound;
 
 int BSNullImplGameSound_GetCurrentPlaybackPosition(const BSNullImplGameSound*)
@@ -165,7 +165,7 @@ int BSNullImplGameSound_GetCurrentPlaybackPosition(const BSNullImplGameSound*)
     return 0;
 }
 
-// @f4 0x141af5380
+// @f4 0x141af5380  bsaudio/BSNullImplGameSound.cpp:30
 struct Cls {
     uint8_t unk00[0x98];
     uint32_t flags;
@@ -180,7 +180,7 @@ extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
     self->flags = v;
 }
 
-// @f4 0x141af53a0
+// @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37
 struct StateBits
 {
     char reserved[0x98];
@@ -197,7 +197,7 @@ void ClearFlag7SetFlag9(StateBits* state)
     state->bit7 = 0;
 }
 
-// @f4 0x141af53c0
+// @f4 0x141af53c0  bsaudio/BSNullImplGameSound.cpp:44
 // An object whose 32-bit flag word sits at +0x98 (the fields before it are not known here).
 struct FlagHolder
 {
@@ -231,7 +231,7 @@ void FlagHolder::BSNullImplGameSound_StopImpl()
 	m_flags &= ~0x280u;
 }
 
-// @f4 0x141af53e0
+// @f4 0x141af53e0  bsaudio/BSNullImplGameSound.cpp:50
 struct Object;
 
 struct Object
@@ -263,7 +263,7 @@ void BSNullImplGameSound_StartSyncedPlaybackImpl(Object* apArg1)
     apArg1->vf18();
 }
 
-// @f4 0x141af53f0
+// @f4 0x141af53f0  bsaudio/BSNullImplGameSound.cpp:55
 class Voice {
 public:
     virtual void Slot00();
@@ -295,35 +295,35 @@ void BSNullImplGameSound_StopSyncedPlaybackImpl(Voice* voice)
     voice->Slot20(true);
 }
 
-// @f4 0x141af5410
+// @f4 0x141af5410  bsaudio/BSNullImplGameSound.cpp:79
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_SetVolumeImpl(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5420
+// @f4 0x141af5420  bsaudio/BSNullImplGameSound.cpp:83
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_RecalcAttenuationCurveImpl(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5430
+// @f4 0x141af5430  bsaudio/BSNullImplGameSound.cpp:84
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_DoApplyEffectChain(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5440
+// @f4 0x141af5440  bsaudio/BSNullImplGameSound.cpp:85
 class BSNullImplGameSound;
 
 void BSNullImplGameSound_DoApplyReverbIndex(BSNullImplGameSound*)
 {
 }
 
-// @f4 0x141af5450
+// @f4 0x141af5450  bsaudio/BSNullImplGameSound.cpp:81
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToC8And4ToCCAnd8ToD0(uint32_t* dest, const uint32_t* src) {
     dest[50] = src[0];
@@ -331,7 +331,7 @@ void CopyDword0ToC8And4ToCCAnd8ToD0(uint32_t* dest, const uint32_t* src) {
     dest[52] = src[2];
 }
 
-// @f4 0x141af5480
+// @f4 0x141af5480  bsaudio/BSNullImplGameSound.cpp:82
 // src: REASONED copies the observed fields in order.
 void CopyDwordC8To0AndCCTo4AndD0To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[50];

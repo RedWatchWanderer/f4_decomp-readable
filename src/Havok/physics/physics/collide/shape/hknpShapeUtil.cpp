@@ -26,7 +26,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x1417b9ed0
+// @f4 0x1417b9ed0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpShapeUtil(const __m128* values)
 {
@@ -35,7 +35,7 @@ __m128 hkMath_quadReciprocal_hknpShapeUtil(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1417b9ef0
+// @f4 0x1417b9ef0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpShapeUtil(const Vector4* vector)
 {
@@ -45,7 +45,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpShapeUtil(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1417b9f20
+// @f4 0x1417b9f20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 namespace ns_hkMath_quadFabs_hknpShapeUtil {
 // Quad of four floats the engine's math helpers work on.
 typedef __m128 hkQuad;
@@ -65,7 +65,7 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }
 }   // namespace ns_hkMath_quadFabs_hknpShapeUtil
 
-// @f4 0x1417b9f40
+// @f4 0x1417b9f40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:737
 extern const __m128 xmm_3727c5ac3727c5ac3727c5ac3727c5ac;
 
 bool hkMath_equal(float x, float y)
@@ -75,7 +75,7 @@ bool hkMath_equal(float x, float y)
     return _mm_ucomile_ss(d, xmm_3727c5ac3727c5ac3727c5ac3727c5ac) != 0;
 }
 
-// @f4 0x1417b9f80
+// @f4 0x1417b9f80  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:231
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpShapeUtil_buildAabbMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -140,7 +140,7 @@ hkResult hknpShapeUtil::buildAabbMassProperties(const hknpShape::MassConfig& mas
 }   // namespace ns_hknpShapeUtil_buildAabbMassProperties
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417ba080
+// @f4 0x1417ba080  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:265
 namespace ns_hknpShapeUtil_buildSphereMassProperties {
 // src: PC_PDB_2019 0x1417ba080
 struct hkResult
@@ -209,7 +209,7 @@ hkResult hknpShapeUtil::buildSphereMassProperties(const hknpShape::MassConfig& m
 }
 }   // namespace ns_hknpShapeUtil_buildSphereMassProperties
 
-// @f4 0x1417badf0
+// @f4 0x1417badf0  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:524
 void buildShapeDisplayGeometriesRecursive(void* a, void* b, void* c, void* d, uint8_t flag, void* extra);
 
 void hknpShapeUtil_buildShapeDisplayGeometries(void* a, void* b, void* c, void* d, void* extra)
@@ -217,7 +217,7 @@ void hknpShapeUtil_buildShapeDisplayGeometries(void* a, void* b, void* c, void* 
     buildShapeDisplayGeometriesRecursive(a, b, c, d, 0, extra);
 }
 
-// @f4 0x1417bb470
+// @f4 0x1417bb470  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:653
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpShapeUtil_calcScalingParameters_hknpShapeType {
@@ -304,7 +304,7 @@ void hknpShapeUtil::calcScalingParameters(hknpShapeType::Enum shapeType,
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1417bbb00
+// @f4 0x1417bbb00  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:797
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpShapeUtil_flattenIntoConvexShapes {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -519,7 +519,7 @@ void hknpShapeUtil::flattenIntoConvexShapes(const hknpShape* shape, const hkTran
 }   // namespace ns_hknpShapeUtil_flattenIntoConvexShapes
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417bc110
+// @f4 0x1417bc110  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpShapeUtil {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -910,7 +910,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpShapeUtil
 
-// @f4 0x1417bcb70
+// @f4 0x1417bcb70  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -1008,7 +1008,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil(Walker* queryContext,
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil
 
-// @f4 0x1417bcdb0
+// @f4 0x1417bcdb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil {
 class hknpCollisionQueryCollector;
 // sets the first transform to the one from the query space into the instance space (not bound yet)
@@ -1202,7 +1202,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryConte
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil
 
-// @f4 0x1417bd0f0
+// @f4 0x1417bd0f0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1214,7 +1214,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpShapeUtil(void* object, Dispat
         hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x1417bd160
+// @f4 0x1417bd160  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpShapeUtil {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -1760,7 +1760,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpShapeUtil
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417be4a0
+// @f4 0x1417be4a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil {
 // src: PC_PDB_2019 0x1417be4a0
 
@@ -1926,7 +1926,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpShapeUtil
 
-// @f4 0x1417be6c0
+// @f4 0x1417be6c0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1974,7 +1974,7 @@ Array* hkArray_hkVector4f_hkContainerTempAllocator_ctor(Array* array, int n)
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_ctor
 
-// @f4 0x1417be780
+// @f4 0x1417be780  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_dtor {
 class hkVector4f
 {
@@ -2028,7 +2028,7 @@ hkArray<hkVector4f, hkContainerTempAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_dtor
 
-// @f4 0x1417be7e0
+// @f4 0x1417be7e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417be7e0)
 
@@ -2059,7 +2059,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_dtor
 
-// @f4 0x1417be850
+// @f4 0x1417be850  Havok/common/visualize/shape/hkDisplayCapsule.h:17
 namespace ns_hkDisplayCapsule_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2089,7 +2089,7 @@ void hkDisplayCapsule_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayCapsule_operator_new
 
-// @f4 0x1417be880
+// @f4 0x1417be880  Havok/common/visualize/shape/hkDisplayConvex.h:17
 namespace ns_hkDisplayConvex_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2119,7 +2119,7 @@ void hkDisplayConvex_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayConvex_operator_new
 
-// @f4 0x1417be8b0
+// @f4 0x1417be8b0  Havok/common/visualize/shape/hkDisplaySphere.h:17
 namespace ns_hkDisplaySphere_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2149,7 +2149,7 @@ void hkDisplaySphere_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplaySphere_operator_new
 
-// @f4 0x1417be8e0
+// @f4 0x1417be8e0  Havok/common/visualize/shape/hkDisplayWireframe.h:17
 namespace ns_hkDisplayWireframe_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2179,7 +2179,7 @@ void hkDisplayWireframe_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplayWireframe_operator_new
 
-// @f4 0x1417be910
+// @f4 0x1417be910  Havok/common/base/types/geometry/hkGeometry.h:30
 namespace ns_hkGeometry_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2209,7 +2209,7 @@ void hkGeometry_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkGeometry_operator_new
 
-// @f4 0x1417be9a0
+// @f4 0x1417be9a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDisplayGeometry_pushBack {
 
 class hkArrayUtil
@@ -2256,7 +2256,7 @@ public:
 template void hkArrayBase<hkDisplayGeometry*>::_pushBack(hkMemoryAllocator& alloc, hkDisplayGeometry* const& t);
 }   // namespace ns_hkArrayBase_hkDisplayGeometry_pushBack
 
-// @f4 0x1417be9f0
+// @f4 0x1417be9f0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpConvexShape_pushBack {
 class hkMemoryAllocator
 {
@@ -2308,7 +2308,7 @@ public:
 template void hkArrayBase<const hknpConvexShape*>::_pushBack(hkMemoryAllocator& alloc, const hknpConvexShape* const& t);
 }   // namespace ns_hkArrayBase_hknpConvexShape_pushBack
 
-// @f4 0x1417bea40
+// @f4 0x1417bea40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTransformf_pushBack {
 class hkMemoryAllocator
 {
@@ -2372,7 +2372,7 @@ public:
 template void hkArrayBase<hkTransformf>::_pushBack(hkMemoryAllocator& alloc, const hkTransformf& t);
 }   // namespace ns_hkArrayBase_hkTransformf_pushBack
 
-// @f4 0x1417beab0
+// @f4 0x1417beab0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdVertex_reserve {
 struct hkResult {
     int m_enum;
@@ -2406,7 +2406,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdVertex_reserve
 
-// @f4 0x1417beb10
+// @f4 0x1417beb10  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdVertex_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -2441,7 +2441,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdVertex_setSize
 
-// @f4 0x1417beba0
+// @f4 0x1417beba0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417beba0)
 
@@ -2479,7 +2479,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1417bec00
+// @f4 0x1417bec00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417bec00)
 
@@ -2517,7 +2517,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1417becc0
+// @f4 0x1417becc0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_expandBy {
 // hkArray<hkVector4f, hkContainerTempAllocator>::expandBy  (PDB 1.10.155)
 // src: PDB 1.10.155
@@ -2583,7 +2583,7 @@ hkVector4f* hkArray_hkVector4f_hkContainerTempAllocator_expandBy(hkArray* array,
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_expandBy
 
-// @f4 0x1417bedb0
+// @f4 0x1417bedb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2647,7 +2647,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417bee10
+// @f4 0x1417bee10  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpConvexShape_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2711,7 +2711,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hknpConvexShape_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417bee70
+// @f4 0x1417bee70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_pushBack {
 struct hkTransformf
 {
@@ -2746,7 +2746,7 @@ void hkArray_hkTransformf_hkContainerHeapAllocator_pushBack(EntryArray* array, c
 }
 }   // namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417beee0
+// @f4 0x1417beee0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -2782,7 +2782,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_reserve
 
-// @f4 0x1417bef60
+// @f4 0x1417bef60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkResult {

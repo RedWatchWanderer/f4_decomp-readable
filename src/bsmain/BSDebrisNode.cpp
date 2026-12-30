@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include <new>
 
-// @f4 0x141cc0570
+// @f4 0x141cc0570  bsmain/BSDebrisNode.cpp:33
 namespace ns_BSDebrisNode_CreateClone {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t align, bool flag);
@@ -40,7 +40,7 @@ extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arCloneData)
 }
 }   // namespace ns_BSDebrisNode_CreateClone
 
-// @f4 0x141cc0610
+// @f4 0x141cc0610  bsmain/BSDebrisNode.cpp:75
 void BSRangeNode_LoadBinary();
 
 void BSDebrisNode_LoadBinary(void)
@@ -49,7 +49,7 @@ void BSDebrisNode_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cc0620
+// @f4 0x141cc0620  bsmain/BSDebrisNode.cpp:84
 void BSRangeNode_LinkObject();
 
 void BSDebrisNode_LinkObject(void)
@@ -58,7 +58,7 @@ void BSDebrisNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc0630
+// @f4 0x141cc0630  bsmain/BSDebrisNode.cpp:96
 unsigned char BSRangeNode_RegisterStreamables();
 
 bool BSDebrisNode_RegisterStreamables()
@@ -67,7 +67,7 @@ bool BSDebrisNode_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cc0650
+// @f4 0x141cc0650  bsmain/BSDebrisNode.cpp:110
 void BSRangeNode_SaveBinary();
 
 void BSDebrisNode_SaveBinary(void)
@@ -76,7 +76,7 @@ void BSDebrisNode_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cc0660
+// @f4 0x141cc0660  bsmain/BSDebrisNode.cpp:120
 void BSRangeNode_IsEqual();
 
 void BSDebrisNode_IsEqual(void)
@@ -85,7 +85,7 @@ void BSDebrisNode_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc0670
+// @f4 0x141cc0670  bsmain/BSDebrisNode.cpp:131
 namespace ns_BSDebrisNode_CreateObject {
 struct NiObject;
 
@@ -117,7 +117,7 @@ NiObject* BSDebrisNode_CreateObject()
 }
 }   // namespace ns_BSDebrisNode_CreateObject
 
-// @f4 0x141cc06e0
+// @f4 0x141cc06e0  bsmain/BSDebrisNode.cpp:134
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSDebrisNode_CreateObject();
 
@@ -127,7 +127,7 @@ void CreateNS_BSDebrisNode_Create(void)
     return;
 }
 
-// @f4 0x141cc06f0
+// @f4 0x141cc06f0  bsmain/BSDebrisNode.h:42
 namespace ns_BSDebrisNode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSDebrisNode_vftable[];
@@ -170,7 +170,7 @@ void* BSDebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cc0790
+// @f4 0x141cc0790  bsmain/BSDebrisNode.h:36
 namespace ns_BSDebrisNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSDebrisNode_ms_RTTI;
@@ -187,7 +187,7 @@ const NiRTTI* BSDebrisNode::GetRTTI() const
 }
 }   // namespace ns_BSDebrisNode_GetRTTI
 
-// @f4 0x142af48a0
+// @f4 0x142af48a0  bsmain/BSDebrisNode.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDebrisNode_ms_RTTI;

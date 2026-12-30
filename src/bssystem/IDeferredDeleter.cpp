@@ -20357,7 +20357,7 @@ unsigned int read_buf(z_stream_s* strm, unsigned char* buf, unsigned int size)
 }
 }   // namespace ns_read_buf
 
-// @f4 0x141b66d40
+// @f4 0x141b66d40  bssystem/IDeferredDeleter.cpp:19
 namespace ns_IDDQueueCollection_RegisterQueue {
 class IGCQueue;
 
@@ -20392,7 +20392,7 @@ void IDDQueueCollection::RegisterQueue(IGCQueue& arQueueToAdd)
 }
 }   // namespace ns_IDDQueueCollection_RegisterQueue
 
-// @f4 0x141b66da0
+// @f4 0x141b66da0  bssystem/IDeferredDeleter.cpp:26
 namespace ns_IDDQueueCollection_UnregisterQueue {
 struct Table {};
 
@@ -20410,7 +20410,7 @@ void* IDDQueueCollection::UnregisterQueue(void* arQueueToRemove)
 }
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 
-// @f4 0x141b66dc0
+// @f4 0x141b66dc0  bscore/bstarrayalg.h:197
 namespace ns_Find_IGCQueue {
 struct ArrayItem;
 
@@ -20433,7 +20433,7 @@ int Find_IGCQueue(const ItemArray* arArray, ArrayItem* const* arValue, uint32_t 
 }
 }   // namespace ns_Find_IGCQueue
 
-// @f4 0x141b66e10
+// @f4 0x141b66e10  bscore/bstarrayalg.h:454
 struct ListedObject;
 
 // A pointer array laid out as the engine's arrays are.
@@ -20463,7 +20463,7 @@ bool RemoveFirstEqualFast_IGCQueue(ObjectArray* array, ListedObject** object)
     return index != 0xFFFFFFFF;
 }
 
-// @f4 0x141b66eb0
+// @f4 0x141b66eb0  bscore/bstarrayalg.h:462
 namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue {
 // Removes the first pointer equal to *key from a BSTArray by moving the last element into its slot; returns whether
 // one was found.
@@ -20491,7 +20491,7 @@ bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* 
 }
 }   // namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue
 
-// @f4 0x141b66f80
+// @f4 0x141b66f80  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -20512,7 +20512,7 @@ uint32_t BSTArray_IGCQueue_BSTArrayHeapAllocator_Add(KeywordPointerArray* array,
     return index;
 }
 
-// @f4 0x141b66fe0
+// @f4 0x141b66fe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_AddUninitialized {
 struct IGCQueue;  // IGCQueue
 
@@ -20530,7 +20530,7 @@ uint32_t IGCQueuePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141b67020
+// @f4 0x141b67020  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems {
 struct IGCQueue;  // IGCQueue
 
@@ -20546,7 +20546,7 @@ void IGCQueuePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint
 }
 }   // namespace ns_BSTArray_IGCQueue_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b67050
+// @f4 0x141b67050  bscore/BSTArray.inl:1146
 void BSTArray_IGCQueue_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {

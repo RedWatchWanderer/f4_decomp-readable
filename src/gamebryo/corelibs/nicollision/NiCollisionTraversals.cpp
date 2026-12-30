@@ -29,7 +29,7 @@
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141bdc230
+// @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
 extern void* NiCollisionTraversals_IFindIntersections_vftable[];
 
@@ -41,7 +41,7 @@ void** NiCollisionTraversals_IFindIntersections_ctor(void** apThis)
 }
 }   // namespace ns_NiCollisionTraversals_IFindIntersections_ctor
 
-// @f4 0x141bdc250
+// @f4 0x141bdc250  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:106
 namespace ns_NiCollisionTraversals_IFindIntersections_dtor {
 // The destructor of NiCollisionTraversals::IFindIntersections: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -58,7 +58,7 @@ NiCollisionTraversals::IFindIntersections::~IFindIntersections()
 }
 }   // namespace ns_NiCollisionTraversals_IFindIntersections_dtor
 
-// @f4 0x141bdc270
+// @f4 0x141bdc270  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:111
 namespace ns_NiCollisionTraversals_InstallSpecializedIntersection {
 extern "C" void* NiCollisionTraversals_gInstalledIntersectionTests;
 extern "C" uint32_t NiCollisionTraversals_gInstalledIntersectionTests_at_10;
@@ -93,7 +93,7 @@ extern "C" void NiCollisionTraversals_InstallSpecializedIntersection(void* arPtr
 }
 }   // namespace ns_NiCollisionTraversals_InstallSpecializedIntersection
 
-// @f4 0x141bdc2d0
+// @f4 0x141bdc2d0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:119
 namespace ns_NiCollisionTraversals_UninstallSpecializedIntersection {
 struct ReferencePointerArray {
   BSTArrayHeapAllocator allocator;
@@ -127,7 +127,7 @@ void RemoveRegisteredReference(void *const *arPtr) {
 }
 }   // namespace ns_NiCollisionTraversals_UninstallSpecializedIntersection
 
-// @f4 0x141bdc330
+// @f4 0x141bdc330  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:172
 namespace ns_NiCollisionTraversals_CreateCollisionData {
 // Does nothing (an empty override or callback).
 void NiCollisionTraversals_CreateCollisionData()
@@ -135,7 +135,7 @@ void NiCollisionTraversals_CreateCollisionData()
 }
 }   // namespace ns_NiCollisionTraversals_CreateCollisionData
 
-// @f4 0x141bdc340
+// @f4 0x141bdc340  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:137
 namespace ns_NiCollisionTraversals_CheckForCollisionData {
 class NiNode;
 
@@ -172,7 +172,7 @@ bool CheckForCollisionData(NiAVObject* pkRoot, bool bRecursive) {
 }
 }   // namespace ns_NiCollisionTraversals_CheckForCollisionData
 
-// @f4 0x141bdc3f0
+// @f4 0x141bdc3f0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:177
 namespace ns_NiCollisionTraversals_ClearWorldVelocities {
 class NiCollisionObject
 {
@@ -235,7 +235,7 @@ void NiCollisionTraversals::ClearWorldVelocities(NiAVObject* pkRoot, NiPoint3& k
 }
 }   // namespace ns_NiCollisionTraversals_ClearWorldVelocities
 
-// @f4 0x141bdc4a0
+// @f4 0x141bdc4a0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:206
 namespace ns_NiCollisionTraversals_CreateWorldVertices {
 // src: reasoned name — recursive cleanup of a polymorphic tree node
 struct Node;
@@ -304,7 +304,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
 }
 }   // namespace ns_NiCollisionTraversals_CreateWorldVertices
 
-// @f4 0x141bdc580
+// @f4 0x141bdc580  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:246
 namespace ns_NiCollisionTraversals_UpdateWorldVertices {
 struct Node;
 void NiCollisionData_UpdateWorldVertices(void* p);
@@ -344,7 +344,7 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
 }
 }   // namespace ns_NiCollisionTraversals_UpdateWorldVertices
 
-// @f4 0x141bdc600
+// @f4 0x141bdc600  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:271
 namespace ns_NiCollisionTraversals_DestroyWorldVertices {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldVertices();};
@@ -352,12 +352,12 @@ struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI
 void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[i]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldVertices
 
-// @f4 0x141bdc760
+// @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
 struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* AsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
-// @f4 0x141bdc7e0
+// @f4 0x141bdc7e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:362
 namespace ns_NiCollisionTraversals_DestroyWorldNormals {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldNormals();};
@@ -365,7 +365,7 @@ struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI
 void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->AsNode()){for(unsigned i=0;i<pkObj->count;++i)if(pkObj->children[i])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[i]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldNormals
 
-// @f4 0x141bdc860
+// @f4 0x141bdc860  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1240
 namespace ns_NiCollisionTraversals_UpdateWorldData {
 struct Params {
     float f;
@@ -412,7 +412,7 @@ void NiCollisionTraversals_UpdateWorldData(Target* pkRoot)
 }
 }   // namespace ns_NiCollisionTraversals_UpdateWorldData
 
-// @f4 0x141bdcb60
+// @f4 0x141bdcb60  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:685
 namespace ns_NiCollisionTraversals_TestPropagateCollisions {
 // src: Gamebryo 2.6 NiCollisionTraversals.cpp:796 TestPropagateCollisions (FO4 variant per disasm)
 
@@ -661,7 +661,7 @@ int NiCollisionTraversals::TestPropagateCollisions(float fDeltaTime, NiCollision
 }
 }   // namespace ns_NiCollisionTraversals_TestPropagateCollisions
 
-// @f4 0x141bdcda0
+// @f4 0x141bdcda0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:388
 namespace ns_NiCollisionTraversals_TestCollisions {
 struct Shape
 {
@@ -713,7 +713,7 @@ bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* a, Record* k
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisions
 
-// @f4 0x141bdce80
+// @f4 0x141bdce80  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:404
 namespace ns_NiCollisionTraversals_TestCollisions_bool {
 struct Object;
 struct NiAVObject;
@@ -803,7 +803,7 @@ int NiCollisionTraversals::TestCollisions(float fDeltaTime, Object* kRecord0, No
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisions_bool
 
-// @f4 0x141bdcf20
+// @f4 0x141bdcf20  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:633
 namespace ns_NiCollisionTraversals_TestCollisionsForRecord0 {
 // src: PC_PDB_2019 0x141bdcf20 (Gamebryo/CoreLibs/NiCollision/NiCollisionTraversals.cpp)
 
@@ -897,7 +897,7 @@ int NiCollisionTraversals::TestCollisionsForRecord0(NiNode* pkNode, float fDelta
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisionsForRecord0
 
-// @f4 0x141bdd000
+// @f4 0x141bdd000  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:659
 namespace ns_NiCollisionTraversals_TestCollisionsForRecord1 {
 class NiNode;
 
@@ -972,7 +972,7 @@ int TestCollisionsForRecord1(NiNode* pkNode, float fDeltaTime, NiCollisionGroup:
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisionsForRecord1
 
-// @f4 0x141bdd0e0
+// @f4 0x141bdd0e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1053
 namespace ns_NiCollisionTraversals_TestHandleCollisions {
 
 class NiCollisionGroup {
@@ -1058,7 +1058,7 @@ int TestHandleCollisions(float fDeltaTime, NiCollisionGroup::Record& kRecord0, N
 }
 }   // namespace ns_NiCollisionTraversals_TestHandleCollisions
 
-// @f4 0x141bdd240
+// @f4 0x141bdd240  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:910
 namespace ns_NiCollisionTraversals_PropagateCollisions {
 // src: Gamebryo 2.6 CoreLibs/NiCollision/NiCollisionTraversals.cpp:1016-1149
 // src: Gamebryo 2.6 CoreLibs/NiCollision/NiCollisionGroup.h:82-112, CoreLibs/NiCollision/NiCollisionData.h:77-97
@@ -1386,7 +1386,7 @@ int PropagateCollisions(float fDeltaTime, NiCollisionGroup::Record& kRecord0,
 }
 }   // namespace ns_NiCollisionTraversals_PropagateCollisions
 
-// @f4 0x141bdd440
+// @f4 0x141bdd440  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1177
 namespace ns_NiCollisionTraversals_FindCollisions {
 // src: PC_PDB_2019 0x141bdd440
 
@@ -1441,7 +1441,7 @@ int FindCollisions(float fDeltaTime,Record& kRecord0,Record& kRecord1) {
 }
 }   // namespace ns_NiCollisionTraversals_FindCollisions
 
-// @f4 0x141bdd5a0
+// @f4 0x141bdd5a0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:860
 namespace ns_NiCollisionTraversals_FindCollisionsForRecord0 {
 
 struct NiPointer
@@ -1522,7 +1522,7 @@ int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDelta
 }
 }   // namespace ns_NiCollisionTraversals_FindCollisionsForRecord0
 
-// @f4 0x141bdd670
+// @f4 0x141bdd670  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:885
 namespace ns_NiCollisionTraversals_FindCollisionsForRecord1 {
 // Gamebryo scene-graph and collision types used by the traversal helpers.
 // src: PDB 1.10.155
@@ -1598,7 +1598,7 @@ int FindCollisionsForRecord1(NiNode* pkNode, float fDeltaTime,
 } // namespace NiCollisionTraversals
 }   // namespace ns_NiCollisionTraversals_FindCollisionsForRecord1
 
-// @f4 0x141bdd740
+// @f4 0x141bdd740  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:543
 namespace ns_NiCollisionTraversals_FindCollisionDataAndCollisions {
 // src: PC_PDB_2019 0x141bdd740 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -1811,7 +1811,7 @@ namespace NiCollisionTraversals
 }
 }   // namespace ns_NiCollisionTraversals_FindCollisionDataAndCollisions
 
-// @f4 0x141bdd930
+// @f4 0x141bdd930  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:455
 namespace ns_NiCollisionTraversals_TestCollisionDataAndCollisions {
 // src: PC_PDB_2019 0x141bdd930 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -2024,7 +2024,7 @@ namespace NiCollisionTraversals
 }
 }   // namespace ns_NiCollisionTraversals_TestCollisionDataAndCollisions
 
-// @f4 0x141bdde90
+// @f4 0x141bdde90  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1496
 namespace ns_NiCollisionTraversals_Find_NIBOUNDvsNIBOUND {
 struct Arg1;
 struct Arg2;
@@ -2109,7 +2109,7 @@ unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, Arg1* pkObj1, Ar
 }
 }   // namespace ns_NiCollisionTraversals_Find_NIBOUNDvsNIBOUND
 
-// @f4 0x141bddf30
+// @f4 0x141bddf30  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1523
 namespace ns_NiCollisionTraversals_Find_OBBvsOBB {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2199,7 +2199,7 @@ int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, N
 }
 }   // namespace ns_NiCollisionTraversals_Find_OBBvsOBB
 
-// @f4 0x141bde020
+// @f4 0x141bde020  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1548
 namespace ns_NiCollisionTraversals_Find_OBBvsTRI {
 class NiNode;
 class NiAVObject;
@@ -2287,7 +2287,7 @@ int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, N
 }
 }   // namespace ns_NiCollisionTraversals_Find_OBBvsTRI
 
-// @f4 0x141bde110
+// @f4 0x141bde110  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1576
 namespace ns_NiCollisionTraversals_Find_OBBvsABV {
 // src: PC_PDB_2019 0x141bde110 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -2389,7 +2389,7 @@ namespace NiCollisionTraversals
 }
 }   // namespace ns_NiCollisionTraversals_Find_OBBvsABV
 
-// @f4 0x141bde230
+// @f4 0x141bde230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1602
 namespace ns_NiCollisionTraversals_Find_TRIvsTRI {
 struct NiAVObject;
 struct Entry;
@@ -2452,7 +2452,7 @@ int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, E
 }
 }   // namespace ns_NiCollisionTraversals_Find_TRIvsTRI
 
-// @f4 0x141bde2d0
+// @f4 0x141bde2d0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1626
 namespace ns_NiCollisionTraversals_Find_ABVvsABV {
 struct Arg1;
 struct Arg2;
@@ -2537,7 +2537,7 @@ unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* pkObj1, Arg2* pkOb
 }
 }   // namespace ns_NiCollisionTraversals_Find_ABVvsABV
 
-// @f4 0x141bde370
+// @f4 0x141bde370  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1661
 namespace ns_NiCollisionTraversals_Test_NIBOUNDvsNIBOUND {
 struct CollisionState {
     uint32_t GetLayer() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x30); }
@@ -2564,7 +2564,7 @@ int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float fDeltaTime, NiAVObject* pk
 }
 }   // namespace ns_NiCollisionTraversals_Test_NIBOUNDvsNIBOUND
 
-// @f4 0x141bde3e0
+// @f4 0x141bde3e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1693
 namespace ns_NiCollisionTraversals_Test_OBBvsOBB {
 class NiAVObject;
 
@@ -2626,7 +2626,7 @@ namespace NiCollisionTraversals
 }
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsOBB
 
-// @f4 0x141bde4b0
+// @f4 0x141bde4b0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1717
 // src: PC_PDB_2019 0x141bde4b0 (declaration types; members are read and written at byte offsets)
 
 bool NiCollisionData_TestOBBCollisions(uint8_t*, float, uint8_t*, uint8_t*, uint8_t*, int32_t, int32_t);
@@ -2663,7 +2663,7 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint
     return testOBBCollisions;
 }
 
-// @f4 0x141bde580
+// @f4 0x141bde580  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1744
 namespace ns_NiCollisionTraversals_Test_OBBvsABV {
 // The collision object reached through each source.  src: reasoned name
 struct CollisionObject { uint8_t m_pad00[0x60]; void* m_field60; };
@@ -2713,7 +2713,7 @@ int TestIntersection(float fDeltaTime, CollisionSource* pkObj1,
 }
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsABV
 
-// @f4 0x141bde650
+// @f4 0x141bde650  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1768
 namespace ns_NiCollisionTraversals_Test_TRIvsTRI {
 struct NiAVObject;
 struct Type1_100;
@@ -2766,14 +2766,14 @@ void NiCollisionTraversals_Test_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, A
 }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsTRI
 
-// @f4 0x141bde6f0
+// @f4 0x141bde6f0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1791
 namespace ns_NiCollisionTraversals_Test_TRIvsABV {
 uint8_t NiCollisionUtils_TriToBndVolTestIntersect();
 
 int NiCollisionTraversals_Test_TRIvsABV() { return NiCollisionUtils_TriToBndVolTestIntersect(); }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsABV
 
-// @f4 0x141bde710
+// @f4 0x141bde710  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1798
 namespace ns_NiCollisionTraversals_Test_ABVvsABV {
 struct NiAVObject;
 struct Entry;
@@ -2831,7 +2831,7 @@ int NiCollisionTraversals::Test_ABVvsABV(float fDeltaTime, NiAVObject* pkObj1, N
 }
 }   // namespace ns_NiCollisionTraversals_Test_ABVvsABV
 
-// @f4 0x141bde790
+// @f4 0x141bde790  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1117
 
 class NiCollisionGroup
 {
@@ -2950,7 +2950,7 @@ int NiCollisionTraversals::HandleCollisions(float fDeltaTime, NiCollisionGroup::
     return 0;
 }
 
-// @f4 0x141bde960
+// @f4 0x141bde960  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1350
 namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode {
 
 struct NiPick  // src: PC_PDB_2019 0x141bde960
@@ -3026,7 +3026,7 @@ bool NiCollisionTraversals::FindIntersectionsSwitchNode(const NiPoint3& kOrigin,
 }
 }   // namespace ns_NiCollisionTraversals_FindIntersectionsSwitchNode
 
-// @f4 0x141bdea40
+// @f4 0x141bdea40  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -3042,7 +3042,7 @@ int32_t Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPo
     return index;
 }
 
-// @f4 0x141bdea90
+// @f4 0x141bdea90  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray
 {
@@ -3068,7 +3068,7 @@ int32_t PointerArray::Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersecti
 }
 }   // namespace ns_Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_BSTArray
 
-// @f4 0x141bdeae0
+// @f4 0x141bdeae0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_NiCollisionTraversals {
 struct Key;
 struct IFindIntersections
@@ -3139,7 +3139,7 @@ uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, FindA
 }
 }   // namespace ns_BSTArray_ForEach_NiCollisionTraversals
 
-// @f4 0x141bdebb0
+// @f4 0x141bdebb0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 // Private type for IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -3167,7 +3167,7 @@ bool IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmart
 }
 }   // namespace ns_IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
-// @f4 0x141bdec10
+// @f4 0x141bdec10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_NiCollisionTraversals {
 namespace NiCollisionTraversals
 {
@@ -3215,7 +3215,7 @@ done:
 }
 }   // namespace ns_IsInArray_NiCollisionTraversals
 
-// @f4 0x141bdec70
+// @f4 0x141bdec70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_NiCollisionTraversals {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -3237,7 +3237,7 @@ RecordArray* BSTArray_ctor_NiCollisionTraversals(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_NiCollisionTraversals
 
-// @f4 0x141bdecf0
+// @f4 0x141bdecf0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:64
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -3253,7 +3253,7 @@ void* NiCollisionTraversals_InstalledIntersectionTests_ctor(void* array)
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_ctor
 
-// @f4 0x141bdede0
+// @f4 0x141bdede0  gamebryo/corelibs/nicollision/NiPick.inl:176
 namespace ns_NiPick_Record_ctor {
 // src: PC_PDB_2019 0x141bdede0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -3369,7 +3369,7 @@ NiPick::Record::Record(NiAVObject* pObject)
 }
 }   // namespace ns_NiPick_Record_ctor
 
-// @f4 0x141bdeef0
+// @f4 0x141bdeef0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_NiCollisionTraversals {
 // A reference-counted object stored in the array.  src: reasoned name
 struct ScrapObject {
@@ -3416,7 +3416,7 @@ void BSTArray_dtor_NiCollisionTraversals(ScrapObjectArray* self, void* unused)
 }
 }   // namespace ns_BSTArray_dtor_NiCollisionTraversals
 
-// @f4 0x141bdefe0
+// @f4 0x141bdefe0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFindIntersections {
@@ -3452,7 +3452,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiCollisionTraversal
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals
 
-// @f4 0x141bdf0d0
+// @f4 0x141bdf0d0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:52
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call {
 struct IFindIntersections
 {
@@ -3552,7 +3552,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 }
 }   // namespace ns_NiCollisionTraversals_IFindIntersections_scalar_deleting_dtor
 
-// @f4 0x141bdf210
+// @f4 0x141bdf210  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_NiCollisionTraversals {
 struct Counted {
     uint64_t field_00;
@@ -3580,7 +3580,7 @@ uint32_t BSTArray_Add_NiCollisionTraversals(CountedArray* array, Counted** aValu
 }
 }   // namespace ns_BSTArray_Add_NiCollisionTraversals
 
-// @f4 0x141bdf280
+// @f4 0x141bdf280  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add {
 struct Object
 {
@@ -3605,7 +3605,7 @@ uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add(Object* 
 }
 }   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add
 
-// @f4 0x141bdf2e0
+// @f4 0x141bdf2e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:78
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest {
 struct InstalledIntersectionTests
 {
@@ -3634,7 +3634,7 @@ uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest
 
-// @f4 0x141bdf340
+// @f4 0x141bdf340  gamebryo/corelibs/nicollision/NiPick.inl:376
 namespace ns_NiPick_Results_AddNew {
 
 struct NiRefObject
@@ -3763,7 +3763,7 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* pObject)
 }
 }   // namespace ns_NiPick_Results_AddNew
 
-// @f4 0x141bdf460
+// @f4 0x141bdf460  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiCollisionTraversals {
 struct BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<NiCollisionTraversals::IFindIntersections,BSTSmartPointerIntrusiveRefCount>
 
@@ -3781,7 +3781,7 @@ uint32_t BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerI
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiCollisionTraversals
 
-// @f4 0x141bdf4b0
+// @f4 0x141bdf4b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NiCollisionTraversals {
 struct IFindIntersections {
     virtual void DeleteThis(uint32_t flags);
@@ -3816,7 +3816,7 @@ void BSTArray_Clear_NiCollisionTraversals(RefCountedArray* array, bool abFreeMem
 }
 }   // namespace ns_BSTArray_Clear_NiCollisionTraversals
 
-// @f4 0x141bdf530
+// @f4 0x141bdf530  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NiCollisionTraversals {
 class NiRefObject
 {
@@ -3850,7 +3850,7 @@ void BSTArray_DestructItems_NiCollisionTraversals(RefObjectPtrArray* a_array, ui
 }
 }   // namespace ns_BSTArray_DestructItems_NiCollisionTraversals
 
-// @f4 0x141bdf640
+// @f4 0x141bdf640  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_NiCollisionTraversals {
 struct BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<NiCollisionTraversals::IFindIntersections,BSTSmartPointerIntrusiveRefCount>
 
@@ -3866,7 +3866,7 @@ void BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerIntru
 }
 }   // namespace ns_BSTArray_MoveItems_NiCollisionTraversals
 
-// @f4 0x141bdf6a0
+// @f4 0x141bdf6a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_NiCollisionTraversals {
 struct Ref {
     void* vtbl;
@@ -3917,7 +3917,7 @@ void __fastcall Arr::RemoveRange(uint32_t aiIndex, uint32_t aiHowMany) {
 }
 }   // namespace ns_BSTArray_RemoveFast_NiCollisionTraversals
 
-// @f4 0x141bdf760
+// @f4 0x141bdf760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:85
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest {
 struct InstalledIntersectionTests {
     void** pTestsA_pBuffer;
@@ -3943,7 +3943,7 @@ void InstalledIntersectionTests::RemoveIntersectionTest(void** arTest)
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest
 
-// @f4 0x141bdf7c0
+// @f4 0x141bdf7c0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow {
 struct Object
 {
@@ -3967,7 +3967,7 @@ uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow(Ob
 }
 }   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow
 
-// @f4 0x141bdf860
+// @f4 0x141bdf860  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize {
 void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int bytes);void NiBSScrapAdapter_DeallocateFromScrap(void* pointer);
 struct Array{virtual void slot0();char** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;static char** Alloc(unsigned int count){return static_cast<char**>(NiBSScrapAdapter_AllocateFromBSScrap(count*sizeof(char*)));} static void Free(char** pointer){NiBSScrapAdapter_DeallocateFromScrap(pointer);} void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize);};
@@ -4038,7 +4038,7 @@ struct Array{virtual void slot0();char** m_pBase;unsigned short m_usMaxSize,m_us
     }
 }   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize
 
-// @f4 0x141bdf970
+// @f4 0x141bdf970  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:68
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_TestApplies {
 class IFindIntersections;
 class NiNode;
@@ -4109,7 +4109,7 @@ bool InstalledIntersectionTests::TestApplies(NiNode* pkNode,
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_TestApplies
 
-// @f4 0x142af06f0
+// @f4 0x142af06f0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:97
 namespace ns_init_NiCollisionTraversals_gInstalledIntersectionTests {
 extern unsigned char NiCollisionTraversals_gInstalledIntersectionTests[];
 extern unsigned char NiCollisionTraversals_gInstalledIntersectionTests_at_10[];

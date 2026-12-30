@@ -33,7 +33,7 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/TESFullName.h"
 
-// @f4 0x1406a31d0
+// @f4 0x1406a31d0  shared/ai/BGSAIWorldLocationUtils.cpp:45
 namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef {
 class TESBoundObject {
 public:
@@ -108,7 +108,7 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESOb
 }
 }   // namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef
 
-// @f4 0x1406a32f0
+// @f4 0x1406a32f0  shared/ai/BGSAIWorldLocationUtils.cpp:93
 namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationPoint {
 // src: PC_PDB_2019 0x1406a32f0
 

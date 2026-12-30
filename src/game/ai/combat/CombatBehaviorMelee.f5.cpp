@@ -25,7 +25,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1411665f0
+// @f4 0x1411665f0  game/ai/combat/CombatBehaviorMelee.cpp:609
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

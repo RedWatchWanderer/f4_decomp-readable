@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 
-// @f4 0x1408aab30
+// @f4 0x1408aab30  game/ai/combat/CombatDefs.cpp:68
 // src: PC_PDB_2019 0x1408aab30 (function name, parameter)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases and layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)

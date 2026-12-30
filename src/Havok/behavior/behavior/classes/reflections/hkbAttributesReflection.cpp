@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include <stdint.h>
 
-// @f4 0x1419bc100
+// @f4 0x1419bc100  Havok/behavior/behavior/classes/reflections/hkbAttributesReflection.cpp:107
 namespace ns_cleanupLoadedObjecthkbRoleAttribute {
 // A type whose only operation is the cleanup hook; the body has no work to do.
 class hkBaseObject {
@@ -17,7 +17,7 @@ public:
 void hkBaseObject::cleanupLoadedObjecthkbRoleAttribute() {}
 }   // namespace ns_cleanupLoadedObjecthkbRoleAttribute
 
-// @f4 0x142ae59d0
+// @f4 0x142ae59d0  Havok/behavior/behavior/classes/reflections/hkbAttributesReflection.cpp:97
 extern unsigned char hkbRoleAttributeEnums[];
 extern unsigned char hkbRoleAttributeClass_Members[];
 extern unsigned char hkbRoleAttributeClass[];
@@ -29,7 +29,7 @@ void init_hkbRoleAttributeClass()
     hkClass_ctor(hkbRoleAttributeClass, "hkbRoleAttribute", 0, 4, 0, 0, hkbRoleAttributeEnums, 2, hkbRoleAttributeClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae5a40
+// @f4 0x142ae5a40  Havok/behavior/behavior/classes/reflections/hkbAttributesReflection.cpp:79
 extern uint64_t hkbRoleAttributeRoleEnum;
 extern uint64_t hkbRoleAttributeClass_Members_0_m_enum;
 extern uint64_t hkbRoleAttributeRoleFlagsEnum;

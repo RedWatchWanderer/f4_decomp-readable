@@ -1,7 +1,7 @@
 // Functions of Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141df3de0
+// @f4 0x141df3de0  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:69
 namespace ns_hkbnpRagdollInterface_staticClass {
 extern char hkbnpRagdollInterfaceClass;
 
@@ -17,7 +17,7 @@ const void* BGSProcedureRangeExecState::hkbnpRagdollInterface_staticClass() cons
 }
 }   // namespace ns_hkbnpRagdollInterface_staticClass
 
-// @f4 0x141df3df0
+// @f4 0x141df3df0  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:76
 namespace ns_finishLoadedObjecthkbnpRagdollInterface {
 void hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -30,7 +30,7 @@ void finishLoadedObjecthkbnpRagdollInterface(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbnpRagdollInterface
 
-// @f4 0x141df3e10
+// @f4 0x141df3e10  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:82
 namespace ns_cleanupLoadedObjecthkbnpRagdollInterface {
 struct hkbnpRagdollInterface
 {
@@ -46,7 +46,7 @@ void hkbnpRagdollInterface::cleanupLoadedObjecthkbnpRagdollInterface()
 }
 }   // namespace ns_cleanupLoadedObjecthkbnpRagdollInterface
 
-// @f4 0x141df3e20
+// @f4 0x141df3e20  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:86
 namespace ns_getVtablehkbnpRagdollInterface {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -65,7 +65,7 @@ void* getVtablehkbnpRagdollInterface()
 }
 }   // namespace ns_getVtablehkbnpRagdollInterface
 
-// @f4 0x142b0a580
+// @f4 0x142b0a580  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:66
 extern unsigned char hkbnpRagdollInterface_Members[];
 extern unsigned char hkbRagdollInterfaceClass[];
 extern unsigned char hkbnpRagdollInterfaceClass[];
@@ -77,7 +77,7 @@ void init_hkbnpRagdollInterfaceClass()
     hkClass_ctor(hkbnpRagdollInterfaceClass, "hkbnpRagdollInterface", hkbRagdollInterfaceClass, 96, 0, 0, 0, 0, hkbnpRagdollInterface_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0a5f0
+// @f4 0x142b0a5f0  Havok/behavior/physicsbridge/classes/reflections/hkbnpRagdollInterfaceReflection.cpp:108
 // Registration record for the hkbnpRagdollInterface type. Returns the instance
 // obtained from the engine so the caller can use the same pointer.
 extern "C" {

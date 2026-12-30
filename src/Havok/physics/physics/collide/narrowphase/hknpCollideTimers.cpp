@@ -12,7 +12,7 @@
 #include "types/hknpSdfDetectorTimers.h"
 #include "types/hknpCvxCompositeTimers.h"
 
-// @f4 0x1419d1870
+// @f4 0x1419d1870  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:68
 namespace ns_hknpCvxCvxDetectorTimers_exportTimers {
 extern const char str_Wt[];
 
@@ -131,7 +131,7 @@ void hknpCvxCvxDetectorTimers::exportTimers(hkMonitorStream& stream)
 }
 }   // namespace ns_hknpCvxCvxDetectorTimers_exportTimers
 
-// @f4 0x1419d1b40
+// @f4 0x1419d1b40  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:78
 // src: PC_PDB_2019 0x1419d1b40 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Wt[];
@@ -194,7 +194,7 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
     }
 }
 
-// @f4 0x1419d1be0
+// @f4 0x1419d1be0  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:87
 namespace ns_hknpCvxCompositeKeysTimers_exportTimers {
 extern const char str_Wt[];
 
@@ -312,7 +312,7 @@ void hknpCvxCompositeKeysTimers::exportTimers(hkMonitorStream& stream)
 }
 }   // namespace ns_hknpCvxCompositeKeysTimers_exportTimers
 
-// @f4 0x1419d1eb0
+// @f4 0x1419d1eb0  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:109
 namespace ns_hknpCvxCompositeTimers_exportTimers {
 extern const char str_Wt[];
 
@@ -430,7 +430,7 @@ void hknpCvxCompositeTimers::exportTimers(hkMonitorStream* stream)
 }
 }   // namespace ns_hknpCvxCompositeTimers_exportTimers
 
-// @f4 0x1419d2140
+// @f4 0x1419d2140  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:122
 namespace ns_hknpCompositeCompositeTimers_exportTimers {
 struct hknpCompositeCompositeTimers;
 struct hkMonitorStream;
@@ -604,7 +604,7 @@ void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* stream)
 }
 }   // namespace ns_hknpCompositeCompositeTimers_exportTimers
 
-// @f4 0x1419d2420
+// @f4 0x1419d2420  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:26
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 #undef g_vectorfConstants
@@ -638,7 +638,7 @@ void hknpCollideTimers::clear(bool enabled)
 }
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1419d24c0
+// @f4 0x1419d24c0  Havok/physics/physics/collide/narrowphase/hknpCollideTimers.cpp:137
 namespace ns_hknpCollideTimers_exportTimers {
 class hkMonitorStream;
 struct hknpCollideTimers;

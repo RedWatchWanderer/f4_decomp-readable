@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 
-// @f4 0x141ddab90
+// @f4 0x141ddab90  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:481
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclSimClothInstance_updateAabbs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -194,7 +194,7 @@ void hclSimClothInstance::updateAabbs()
 }   // namespace ns_hclSimClothInstance_updateAabbs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ddad80
+// @f4 0x141ddad80  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:361
 namespace ns_hclSimClothInstance_overrideSimulationInfo {
 // Havok cloth instance: copies the simulation settings into its own small settings block
 // (allocated on first use), masks the optional flags by what the cloth setup supports and
@@ -289,7 +289,7 @@ void hclSimClothInstance::overrideSimulationInfo(const OverridableSimulationInfo
 }
 }   // namespace ns_hclSimClothInstance_overrideSimulationInfo
 
-// @f4 0x141ddaf50
+// @f4 0x141ddaf50  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:423
 namespace ns_hclSimClothInstance_resetSimulationInfo {
 // Havok cloth instance: drops its own settings block and falls back to the cloth setup's values.
 

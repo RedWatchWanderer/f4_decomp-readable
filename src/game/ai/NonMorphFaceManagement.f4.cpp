@@ -14,7 +14,7 @@
 #include "types/LipSynchAnim.h"
 #include "types/BSAnimationGraphManager.h"
 
-// @f4 0x1409c4890
+// @f4 0x1409c4890  game/ai/NonMorphFaceManagement.cpp:65
 namespace ns_RetrieveInternalHandle_uint {
 extern char MemoryManager_Instance_cbuffer[];        // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
@@ -98,7 +98,7 @@ NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
 }
 }   // namespace ns_RetrieveInternalHandle_uint
 
-// @f4 0x1409c4b90
+// @f4 0x1409c4b90  game/ai/NonMorphFaceManagement.cpp:119
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_InitializeInternalHandleData {
 
@@ -205,7 +205,7 @@ namespace
 }   // namespace ns_InitializeInternalHandleData
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1409c5010
+// @f4 0x1409c5010  bsanimation/BSAnimationGraphManager.h:193
 namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor {
 // BSAnimationGraphManager::ForEachSubGraphManager<EachGraphMgrFunctor> (0x1409c5010): sets a float graph variable on every
 // sub graph manager, under the dependent manager lock.

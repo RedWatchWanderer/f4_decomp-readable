@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "types/IRendererResourceManager.h"
 
-// @f4 0x141ba0750
+// @f4 0x141ba0750  gamebryo/corelibs/nimain/IRendererResourceManager.cpp:19
 // The destructor of IRendererResourceManager: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 

@@ -50,7 +50,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141d83830
+// @f4 0x141d83830  bshavok/bhkPhysicsSystem.cpp:345
 namespace ns_bhkPhysicsSystem_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -99,7 +99,7 @@ bhkPhysicsSystem* bhkPhysicsSystem_CreateObject() {
 }
 }   // namespace ns_bhkPhysicsSystem_CreateObject
 
-// @f4 0x141d838b0
+// @f4 0x141d838b0  bshavok/bhkPhysicsSystem.cpp:414
 namespace ns_bhkPhysicsSystem_CreateClone {
 class NiObject;
 class NiCloningProcess;
@@ -286,7 +286,7 @@ NiObject* bhkPhysicsSystem::CreateClone(NiCloningProcess& arCloning)
 }
 }   // namespace ns_bhkPhysicsSystem_CreateClone
 
-// @f4 0x141d84090
+// @f4 0x141d84090  bshavok/bhkPhysicsSystem.cpp:480
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -534,7 +534,7 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d84cc0
+// @f4 0x141d84cc0  bshavok/bhkPhysicsSystem.cpp:624
 namespace ns_bhkPhysicsSystem_RemoveSubSystemFromWorld {
 
 typedef hkHandle<unsigned int, 0x7FFFFFFFu, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -692,7 +692,7 @@ bool bhkPhysicsSystem::RemoveSubSystemFromWorld(const hkLocalArray<hknpBodyId>& 
 }
 }   // namespace ns_bhkPhysicsSystem_RemoveSubSystemFromWorld
 
-// @f4 0x141d850a0
+// @f4 0x141d850a0  bshavok/bhkPhysicsSystem.cpp:740
 namespace ns_bhkRagdollSystem_CreateClone {
 class NiObject;
 class NiCloningProcess;
@@ -885,7 +885,7 @@ NiObject* bhkRagdollSystem::CreateClone(NiCloningProcess& arCloning)
 }
 }   // namespace ns_bhkRagdollSystem_CreateClone
 
-// @f4 0x141d85d20
+// @f4 0x141d85d20  bshavok/bhkPhysicsSystem.cpp:780
 namespace ns_bhkRagdollSystem_CreateRagdollInterface {
 
 // Private views of the classes involved (layouts per the development-build symbols).
@@ -1186,7 +1186,7 @@ hkbnpRagdollInterface* bhkRagdollSystem::CreateRagdollInterface() const
 }
 }   // namespace ns_bhkRagdollSystem_CreateRagdollInterface
 
-// @f4 0x141d888d0
+// @f4 0x141d888d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpBodyCinfo_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1317,7 +1317,7 @@ struct hknpBodyCinfo
 template void hkArrayBase<hknpBodyCinfo>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_setSize
 
-// @f4 0x141d88bf0
+// @f4 0x141d88bf0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;

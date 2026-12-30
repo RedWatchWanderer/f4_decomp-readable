@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include "shared/PolymorphicObject.h"
 
-// @f4 0x1401d2710
+// @f4 0x1401d2710  shared/misc/GridArray.cpp:16
 namespace ns_GridArray_ctor {
 struct GridArray { const void* dispatch; };
 extern const char GridArray_vftable[];
@@ -18,7 +18,7 @@ GridArray* GridArray_ctor(GridArray* self)
 }
 }   // namespace ns_GridArray_ctor
 
-// @f4 0x1401d2730
+// @f4 0x1401d2730  shared/misc/GridArray.cpp:21
 namespace ns_GridArray_dtor {
 // Object whose vtable is installed here (src: RTTI GridArray).
 struct GridArray {
@@ -35,7 +35,7 @@ void ConstructGridArray(GridArray* object)
 }
 }   // namespace ns_GridArray_dtor
 
-// @f4 0x1401d2750
+// @f4 0x1401d2750  shared/misc/GridArray.cpp:29
 struct Object
 {
 	char pad00[0x8];
@@ -50,7 +50,7 @@ void GridArray_Init(Object* apThis)
 	apThis->u8 = 0xffffd8f0;
 }
 
-// @f4 0x1401d2770
+// @f4 0x1401d2770  shared/misc/GridArray.cpp:42
 namespace ns_GridArray_DetachAll {
 // Detaches every cell of the grid, row by row.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -84,7 +84,7 @@ void GridArray::GridArray_DetachAll()
 }
 }   // namespace ns_GridArray_DetachAll
 
-// @f4 0x1401d27e0
+// @f4 0x1401d27e0  shared/misc/GridArray.cpp:36
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -98,7 +98,7 @@ void GridArray_KillAll(__int64 self)
     return;
 }
 
-// @f4 0x1401d27f0
+// @f4 0x1401d27f0  shared/misc/GridArray.cpp:59
 namespace ns_GridArray_SetCenter {
 // Moves the grid to new coordinates: shifts it by the difference from the coordinates at +8 and +0xC (virtual at +0x20); whether it moved.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -131,7 +131,7 @@ bool GridArray::GridArray_SetCenter(int32_t aiX, int32_t aiY)
 }
 }   // namespace ns_GridArray_SetCenter
 
-// @f4 0x1401d2840
+// @f4 0x1401d2840  shared/misc/GridArray.cpp:80
 namespace ns_GridArray_Shift {
 // Source: FNV fallout_shared/gridarray.cpp; target virtual layout verified.
 class GridArray

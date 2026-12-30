@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416a14c0
+// @f4 0x1416a14c0  Havok/common/internal/convexhull/hkGeometryUtility.cpp:1196
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern const hkSimdFloat32 epsilon_hkGeometryUtility;

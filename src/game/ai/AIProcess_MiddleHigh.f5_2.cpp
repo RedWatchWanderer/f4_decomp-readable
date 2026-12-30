@@ -20,7 +20,7 @@
 #include "types/MiddleLowProcessData.h"
 #include "types/ActiveEffect.h"
 
-// @f4 0x140e83a60
+// @f4 0x140e83a60  game/ai/AIProcess_MiddleHigh.cpp:3948
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -617,7 +617,7 @@ void AIProcess::DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e89d40
+// @f4 0x140e89d40  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CommandedActorData {
 namespace BSContainer
 {

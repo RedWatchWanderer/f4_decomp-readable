@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkStridedVertices.h"
 
-// @f4 0x141655e70
+// @f4 0x141655e70  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:316
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

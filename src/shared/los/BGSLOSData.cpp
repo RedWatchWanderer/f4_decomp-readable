@@ -12,7 +12,7 @@
 #include "types/BGSLOSUtilities.h"
 #include "types/BitReader.h"
 
-// @f4 0x1407fd5c0
+// @f4 0x1407fd5c0  shared/los/BGSLOSData.cpp:107
 namespace ns_BGSLOSData_dtor {
 // The live-object counter every reference-counted engine object updates.
 // src: reasoned name
@@ -61,7 +61,7 @@ BGSLOSData::~BGSLOSData()
 }
 }   // namespace ns_BGSLOSData_dtor
 
-// @f4 0x1407fd660
+// @f4 0x1407fd660  shared/los/BGSLOSData.cpp:117
 bool IsBitSet(const unsigned char* data, unsigned int bit);
 
 static unsigned int CountZeros(unsigned int word)
@@ -99,7 +99,7 @@ bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
     return state;
 }
 
-// @f4 0x1407fd750
+// @f4 0x1407fd750  shared/los/BGSLOSData.cpp:150
 
 
 // src: PC_PDB_2019 0x1407fd750
@@ -149,7 +149,7 @@ void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOS
     }
 }
 
-// @f4 0x1407fd8a0
+// @f4 0x1407fd8a0  shared/los/BGSLOSData.cpp:188
 namespace ns_BGSLOSData_SetLOSData {
 struct BGSLOSData;
 
@@ -181,7 +181,7 @@ void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataS
 }
 }   // namespace ns_BGSLOSData_SetLOSData
 
-// @f4 0x1407fd930
+// @f4 0x1407fd930  shared/los/BGSLOSData.cpp:200
 namespace ns_BGSLOSData_SetQuadGridOffsetArray {
 class BGSLOSData;
 // MemoryManager::Instance globals (src: reasoned)
@@ -226,7 +226,7 @@ void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1407fda50
+// @f4 0x1407fda50  shared/los/BGSLOSData.cpp:24
 // src: PC_PDB_2019 0x1407fda50
 
 // Private stand-ins until include/ has the types.

@@ -10,7 +10,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpQueryFilterData.h"
 
-// @f4 0x1418ebb00
+// @f4 0x1418ebb00  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.cpp:21
 // src: PC_PDB_2019 0x1418ebb00
 
 // hknpCollisionQueryType carries the collision query type enum used by

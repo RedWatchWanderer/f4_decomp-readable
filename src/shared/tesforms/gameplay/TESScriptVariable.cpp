@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 class TESFile;
-// @f4 0x140558150
+// @f4 0x140558150  shared/tesforms/gameplay/TESScriptVariable.cpp:27
 struct ScriptVariable
 {
 	unsigned __int64 u0;
@@ -24,7 +24,7 @@ ScriptVariable* ScriptVariable_ctor_TESScriptVariable(ScriptVariable* apThis)
 	return apThis;
 }
 
-// @f4 0x140558170
+// @f4 0x140558170  shared/tesforms/gameplay/TESScriptVariable.cpp:31
 struct DestString {
     char* data;
     unsigned int length;
@@ -70,7 +70,7 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* apCopy) {
     return dest;
 }
 
-// @f4 0x140558220
+// @f4 0x140558220  shared/tesforms/gameplay/TESScriptVariable.cpp:75
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
@@ -83,7 +83,7 @@ void ScriptVariable::Load(TESFile* apFile)
     }
 }
 
-// @f4 0x140558280
+// @f4 0x140558280  bscore/bsstring.h:563
 // Compares two nullable text pointers without regard to case. A null right-hand text
 // matches only a null left-hand text; an empty right-hand text matches any left-hand text.
 // src: reasoned name (no RTTI, symbol or string in the executable names this helper)
@@ -101,7 +101,7 @@ bool CompareNullableTextEqual(const char* const* lhs, const char* const* arStrin
     return CompareNullableText(lhs, *arString ? *arString : "") == 0;
 }
 
-// @f4 0x1405582e0
+// @f4 0x1405582e0  bscore/bsstring.h:569
 struct FixedString {
     const char* data;
 

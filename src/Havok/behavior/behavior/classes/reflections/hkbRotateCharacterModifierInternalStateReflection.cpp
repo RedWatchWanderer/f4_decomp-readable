@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de6210
+// @f4 0x141de6210  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbRotateCharacterModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbRotateCharacterModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbRotateCharacterModifierInternalState
 
-// @f4 0x141de6230
+// @f4 0x141de6230  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbRotateCharacterModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbRotateCharacterModifierInternalState(hkbRotateCharact
 }
 }   // namespace ns_cleanupLoadedObjecthkbRotateCharacterModifierInternalState
 
-// @f4 0x141de6240
+// @f4 0x141de6240  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierInternalStateReflection.cpp:76
 extern unsigned char hkbRotateCharacterModifierInternalState_vftable[];
 
 void* getVtablehkbRotateCharacterModifierInternalState()
@@ -48,7 +48,7 @@ void* getVtablehkbRotateCharacterModifierInternalState()
     return hkbRotateCharacterModifierInternalState_vftable;
 }
 
-// @f4 0x141de6250
+// @f4 0x141de6250  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.h:29
 namespace ns_hkbRotateCharacterModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbRotateCharacterModifierInternalState;
 
@@ -84,7 +84,7 @@ void* hkbRotateCharacterModifierInternalState_dtor(hkbRotateCharacterModifierInt
 }
 }   // namespace ns_hkbRotateCharacterModifierInternalState_dtor
 
-// @f4 0x141de6270
+// @f4 0x141de6270  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.h:24
 class hkbRotateCharacterModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -95,7 +95,7 @@ void * hkbRotateCharacterModifierInternalState::operator new(unsigned __int64, v
     return arg1;
 }
 
-// @f4 0x141de6280
+// @f4 0x141de6280  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.h:24
 namespace ns_hkbRotateCharacterModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -141,7 +141,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbRotateCharacterModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afebf0
+// @f4 0x142afebf0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierInternalStateReflection.cpp:56
 extern unsigned char hkbRotateCharacterModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbRotateCharacterModifierInternalStateClass[];
@@ -153,7 +153,7 @@ void init_hkbRotateCharacterModifierInternalStateClass()
     hkClass_ctor(hkbRotateCharacterModifierInternalStateClass, "hkbRotateCharacterModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbRotateCharacterModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afec60
+// @f4 0x142afec60  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbRotateCharacterModifierInternalStateTypeInfo {
 extern const char* hkbRotateCharacterModifierInternalStateTypeInfo;
 extern const char* hkbRotateCharacterModifierInternalStateTypeInfo_m_scopedName;

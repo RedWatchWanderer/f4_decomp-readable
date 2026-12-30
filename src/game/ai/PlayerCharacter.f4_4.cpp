@@ -30,7 +30,7 @@
 #include "types/MenuModeChangeEvent.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x140e97440
+// @f4 0x140e97440  game/ai/PlayerCharacter.cpp:963
 namespace ns_PlayerCharacter_ctor {
 // The player's constructor. The base classes below are declared only as far as this constructor needs them:
 // their own constructors live in other units, so they are declared novtable and Actor forwards to its constructor.

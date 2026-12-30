@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a846d0
+// @f4 0x141a846d0  Havok/common/base/math/util/hkVector2fUtil.cpp:86
 namespace ns_hkVector2Util_convexHullSimplePolyline {
 template <class T> class hkFixedArray {
   protected:
@@ -101,7 +101,7 @@ void convexHullSimplePolyline(const hkArrayBase<hkVector2f> &line, hkArray<int> 
 }
 }   // namespace ns_hkVector2Util_convexHullSimplePolyline
 
-// @f4 0x141a84b70
+// @f4 0x141a84b70  Havok/common/base/math/util/hkVector2fUtil.cpp:288
 namespace ns_hkVector2Util_convexHullVertices {
 namespace hkVector2Util {
     hkResult convexHullIndices(const hkArrayBase<hkVector2f>& points, hkArrayBase<int>& indicesOut);

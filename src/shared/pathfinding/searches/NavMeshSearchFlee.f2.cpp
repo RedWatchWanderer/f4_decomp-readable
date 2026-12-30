@@ -9,7 +9,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 
-// @f4 0x1407894c0
+// @f4 0x1407894c0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:115
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 

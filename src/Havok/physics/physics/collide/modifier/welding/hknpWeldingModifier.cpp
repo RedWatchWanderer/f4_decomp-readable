@@ -28,7 +28,7 @@
 #include "types/hkcdWeldingUtil.h"
 #include "types/hknpConvexShapeUtil.h"
 
-// @f4 0x14177ff80
+// @f4 0x14177ff80  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:288
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpTriangleWeldingModifier_postMeshCollideCallback {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x14177ff80); timer idiom from work/1414c4cb0
@@ -778,7 +778,7 @@ void hknpTriangleWeldingModifier::postMeshCollideCallback(const hknpSimulationTh
 }   // namespace ns_hknpTriangleWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141780bc0
+// @f4 0x141780bc0  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:48
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_setupMotionWeldConfigBodyA {
@@ -1006,7 +1006,7 @@ hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo* __restrict solverInfo,
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141781860
+// @f4 0x141781860  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:106
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_triNormalWeld {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1144,7 +1144,7 @@ void _triNormalWeld(
 }   // namespace ns_triNormalWeld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141781ab0
+// @f4 0x141781ab0  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:139
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_neighborWeld {
@@ -1347,7 +1347,7 @@ void _neighborWeld(const hknpSimulationThreadContext &tl, const hknpSolverInfo *
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141781f80
+// @f4 0x141781f80  Havok/common/base/memory/router/hkMemoryRouter.h:385
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -1363,7 +1363,7 @@ void hkDeallocateStack_hknpWeldingUtil_ManifoldData(hkbGeneratorOutput* ptr, int
     stack->fastBlockFree(ptr, bytes);
 }
 
-// @f4 0x141782000
+// @f4 0x141782000  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor {
 // src: PC_PDB_2019 0x141782000
 
@@ -1415,7 +1415,7 @@ void* hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor(LocalBuffer* self, int cap
 }
 }   // namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_ctor
 
-// @f4 0x141782090
+// @f4 0x141782090  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1472,7 +1472,7 @@ hkLocalBuffer<hknpWeldingUtil::ManifoldData>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hknpWeldingUtil_ManifoldData_dtor
 
-// @f4 0x141782130
+// @f4 0x141782130  Havok/geometry/internal/algorithms/welding/hkcdWeldingUtil.inl:10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // src: PC_PDB_2019 0x141782130
@@ -1531,7 +1531,7 @@ void hkcdWeldingUtil::_applyModifiedNormal(hkVector4f const & newNormal, hkSimdF
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141782280
+// @f4 0x141782280  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.inl:28
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

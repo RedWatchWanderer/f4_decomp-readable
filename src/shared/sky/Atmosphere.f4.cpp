@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include "types/BSFogProperty.h"
 
-// @f4 0x140644a50
+// @f4 0x140644a50  shared/sky/Atmosphere.cpp:86
 namespace ns_Atmosphere_Init {
 // src: PC_PDB_2019 0x140644a50
 // Atmosphere::Init (Shared/Sky/Atmosphere.cpp)

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141c5f350
+// @f4 0x141c5f350  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:353
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

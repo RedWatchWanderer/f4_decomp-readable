@@ -7,7 +7,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/BSThread.h"
 
-// @f4 0x140cbc250
+// @f4 0x140cbc250  game/misc/JobListManager.cpp:1732
 namespace ns_JobListManager_Init {
 // Builds the engine's job lists under memory context 0x56: sets the task
 // queue's thread counts, then creates each named job list (with its own
@@ -224,7 +224,7 @@ void JobListManager_Init()
 }
 }   // namespace ns_JobListManager_Init
 
-// @f4 0x140cbd190
+// @f4 0x140cbd190  game/misc/JobListManager.cpp:1883
 namespace ns_JobListManager_ServingThread_RunJobLists {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
 
@@ -324,7 +324,7 @@ void JobListManager::ServingThread::RunJobLists()
 }
 }   // namespace ns_JobListManager_ServingThread_RunJobLists
 
-// @f4 0x140cbf610
+// @f4 0x140cbf610  game/misc/JobListManager.cpp:171
 namespace ns_JobListManager_ServingThread_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 

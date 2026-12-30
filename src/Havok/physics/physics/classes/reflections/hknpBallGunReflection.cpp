@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e02ab0
+// @f4 0x141e02ab0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:166
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpBallGun_ctor(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthknpBallGun(void* apThis)
 		hknpBallGun_ctor(apThis);
 }
 
-// @f4 0x141e02ad0
+// @f4 0x141e02ad0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:172
 namespace ns_cleanupLoadedObjecthknpBallGun {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthknpBallGun(hknpBallGun* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpBallGun
 
-// @f4 0x141e02ae0
+// @f4 0x141e02ae0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:176
 namespace ns_getVtablehknpBallGun {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtablehknpBallGun()
 }
 }   // namespace ns_getVtablehknpBallGun
 
-// @f4 0x142b0efa0
+// @f4 0x142b0efa0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:156
 extern unsigned char hknpBallGun_Members[];
 extern const char hknpBallGun_Default[];
 extern unsigned char hknpBallGunClass[];
@@ -62,7 +62,7 @@ void init_hknpBallGunClass()
     hkClass_ctor(hknpBallGunClass, "hknpBallGun", hknpFirstPersonGunClass, 144, 0, 0, 0, 0, hknpBallGun_Members, 11, hknpBallGun_Default, 0, 0, 0);
 }
 
-// @f4 0x142b0f010
+// @f4 0x142b0f010  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:198
 namespace ns_init_hknpBallGunTypeInfo {
 void finishLoadedObjecthknpBallGun(void* object);
 void cleanupLoadedObjecthknpBallGun(void* object);

@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "types/ImageSpaceModifierInstance.h"
 
-// @f4 0x1412b5fd0
+// @f4 0x1412b5fd0  game/interface/UI3DSceneManager.cpp:571
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 
@@ -87,7 +87,7 @@ UI3DSceneManager::UI3DSceneManager()
     InitLightingSchemes();
 }
 
-// @f4 0x1412b7bf0
+// @f4 0x1412b7bf0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add {
 
 
@@ -110,7 +110,7 @@ uint32_t ImageSpaceModifierInstanceNiPtrArray::Add(const NiPointer<ImageSpaceMod
 }
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add
 
-// @f4 0x1412b7c60
+// @f4 0x1412b7c60  bscore/BSTArray.inl:584
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -132,7 +132,7 @@ uint32_t BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add(UInt32Array* 
 	return array->PushBack(*value);
 }
 
-// @f4 0x1412b7cc0
+// @f4 0x1412b7cc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ImageSpaceModifierInstance {
 struct NiPointerImageSpaceModifierInstance;  // NiPointer<ImageSpaceModifierInstance>
 
@@ -150,7 +150,7 @@ uint32_t NiPointerImageSpaceModifierInstanceArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ImageSpaceModifierInstance
 
-// @f4 0x1412b7d00
+// @f4 0x1412b7d00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_AddUninitialized {
 struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
 

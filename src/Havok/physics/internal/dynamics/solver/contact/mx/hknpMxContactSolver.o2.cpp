@@ -15,7 +15,7 @@
 #include "types/hknpContactSolverTemp.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x1417ab040
+// @f4 0x1417ab040  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.cpp:196
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1628,7 +1628,7 @@ void hknpMxContactSolver::injectJacobian(hknpCsContactJacInjector* injector, uns
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1417b4ac0
+// @f4 0x1417b4ac0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolver.inl:779
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -15,7 +15,7 @@
 #include "enums/Interface3D.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 
-// @f4 0x140bf3410
+// @f4 0x140bf3410  game/interface/menus/WorkshopMenu.cpp:2282
 namespace ns_WorkshopMenu_LoadDisplay3D {
 namespace Scaleform {
 namespace GFx {
@@ -426,7 +426,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
 }
 }   // namespace ns_WorkshopMenu_LoadDisplay3D
 
-// @f4 0x140bf7630
+// @f4 0x140bf7630  game/interface/menus/WorkshopMenu.cpp:937
 namespace ns_WorkshopMenuGeometry_ctor {
 class NiAVObject : public NiRefObject {
 public:

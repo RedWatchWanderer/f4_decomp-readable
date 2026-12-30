@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/hclOperator.h"
 
-// @f4 0x141eb1780
+// @f4 0x141eb1780  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.inl:71
 
 class hclBlendSomeVerticesOperator : public hclOperator
 {

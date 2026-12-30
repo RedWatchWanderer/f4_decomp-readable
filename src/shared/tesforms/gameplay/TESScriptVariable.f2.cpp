@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESScriptVariable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1405581d0
+// @f4 0x1405581d0  shared/tesforms/gameplay/TESScriptVariable.cpp:41
 // The sub-object comparator.  src: traced callee
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(void* a1, void* a2);
 

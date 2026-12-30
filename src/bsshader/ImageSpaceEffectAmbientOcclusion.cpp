@@ -7,7 +7,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142869ef0
+// @f4 0x142869ef0  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:82
 // Stand-in for ImageSpaceEffect (src: RTTI); its constructor is ImageSpaceEffect_ctor.
 class ImageSpaceEffect_ctor_
 {
@@ -32,7 +32,7 @@ ImageSpaceEffectAmbientOcclusion::ImageSpaceEffectAmbientOcclusion()
     isActive = false;
 }
 
-// @f4 0x142869f20
+// @f4 0x142869f20  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:88
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectItem {
 public:
@@ -85,7 +85,7 @@ void DestroyImageSpaceEffectAmbientOcclusion(ImageSpaceEffectAmbientOcclusion_Ob
     ImageSpaceEffect_dtor(effect);
 }
 
-// @f4 0x142869f90
+// @f4 0x142869f90  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:98
 namespace ns_ImageSpaceEffectAmbientOcclusion_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -250,7 +250,7 @@ void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* ef
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_Setup
 
-// @f4 0x14286a720
+// @f4 0x14286a720  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:171
 namespace ns_ImageSpaceEffectAmbientOcclusion_UpdateParams {
 struct Camera {
     char transformAndFrustum[0x170];
@@ -330,7 +330,7 @@ bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceEffectAmbientOcclus
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_UpdateParams
 
-// @f4 0x14286ab50
+// @f4 0x14286ab50  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:264
 namespace ns_ImageSpaceEffectAmbientOcclusion_SetBlurSigma {
 extern "C" bool ComputeKernel();
 extern "C" float ImageSpaceEffectAmbientOcclusion_fBlurSigma;
@@ -347,7 +347,7 @@ extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float afValue)
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_SetBlurSigma
 
-// @f4 0x14286aee0
+// @f4 0x14286aee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -369,7 +369,7 @@ bool ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call(HandleOwner*
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call
 
-// @f4 0x14286af70
+// @f4 0x14286af70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -382,7 +382,7 @@ bool ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call(void*, void*
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_d3cb5cbc_operator_call
 
-// @f4 0x14286af90
+// @f4 0x14286af90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -415,7 +415,7 @@ void* ImageSpaceEffectAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int ap
 }
 }   // namespace ns_ImageSpaceEffectAmbientOcclusion_scalar_deleting_dtor
 
-// @f4 0x142b4d010
+// @f4 0x142b4d010  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:33
 namespace ns_init_BlurKernel {
 extern unsigned char BlurKernel[];
 extern unsigned char BlurKernel_iSize[];

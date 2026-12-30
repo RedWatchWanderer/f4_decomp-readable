@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataClass.h"
 
-// @f4 0x1419387c0
+// @f4 0x1419387c0  Havok/common/serialize/data/hkDataObject.cpp:95
 namespace ns_hkDataWorld_addClassMemberTypeExpression {
 // Havok data world: adds a class member whose type is given as a type expression.
 

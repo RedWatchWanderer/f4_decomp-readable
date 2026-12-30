@@ -20,7 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/PTYPE.h"
 
-// @f4 0x140f51e40
+// @f4 0x140f51e40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CustomPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -33,7 +33,7 @@ bool CustomPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CustomPackage_lambda_3917b636_operator_call
 
-// @f4 0x140f51e90
+// @f4 0x140f51e90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CustomPackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool CustomPackage_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_CustomPackage_lambda_4b841932_operator_call
 
-// @f4 0x140f51ee0
+// @f4 0x140f51ee0  game/ai/custompackages/CustomPackage.cpp:33
 namespace ns_CustomActorPackageData_ctor {
 extern void* CustomActorPackageData_vftable[]; // ??_7CustomActorPackageData@@6B@
 
@@ -101,7 +101,7 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
 }
 }   // namespace ns_CustomActorPackageData_ctor
 
-// @f4 0x140f51f50
+// @f4 0x140f51f50  game/ai/custompackages/CustomPackage.cpp:47
 namespace ns_CustomActorPackageData_dtor {
 
 struct CustomActorPackageData
@@ -123,7 +123,7 @@ void CustomActorPackageData_dtor(CustomActorPackageData* apThis)
 }
 }   // namespace ns_CustomActorPackageData_dtor
 
-// @f4 0x140f51f90
+// @f4 0x140f51f90  game/ai/custompackages/CustomPackage.cpp:85
 namespace ns_CustomActorPackageData_SaveGame {
 struct BGSSaveFormBuffer;
 struct PackageData;
@@ -210,7 +210,7 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
 }
 }   // namespace ns_CustomActorPackageData_SaveGame
 
-// @f4 0x140f52210
+// @f4 0x140f52210  game/ai/custompackages/CustomPackage.cpp:155
 namespace ns_CustomActorPackageData_InitLoadGame {
 // CustomActorPackageData::InitLoadGame
 // src: PDB 1.10.155
@@ -324,7 +324,7 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPack
 }
 }   // namespace ns_CustomActorPackageData_InitLoadGame
 
-// @f4 0x140f52320
+// @f4 0x140f52320  game/ai/custompackages/CustomPackage.cpp:194
 namespace ns_CustomActorPackageData_ResetPackData {
 uint64_t TESPackage_GetCustomPackageData(uint64_t);
 uint64_t BGSPackageDataList_Copy(uint64_t, uint64_t);
@@ -340,13 +340,13 @@ void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 }
 }   // namespace ns_CustomActorPackageData_ResetPackData
 
-// @f4 0x140f52360
+// @f4 0x140f52360  game/ai/custompackages/CustomPackage.cpp:53
 
 IProcedureTreeExecState* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
     return self->pProcedureExecState;
 }
 
-// @f4 0x140f52370
+// @f4 0x140f52370  game/ai/custompackages/CustomPackage.cpp:59
 namespace ns_CustomActorPackageData_SetProcedureExecState {
 struct CustomActorPackageData {
     uint64_t unk00;
@@ -361,7 +361,7 @@ void CustomActorPackageData_SetProcedureExecState(CustomActorPackageData* self, 
 }
 }   // namespace ns_CustomActorPackageData_SetProcedureExecState
 
-// @f4 0x140f52380
+// @f4 0x140f52380  game/ai/custompackages/CustomPackage.cpp:64
 namespace ns_CustomActorPackageData_ClearProcedureExecState {
 // src: reasoned layout from this function: the package data's object (slot 5 gives its type key)
 class IProcedureTreeExecState {
@@ -403,7 +403,7 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* data
 }
 }   // namespace ns_CustomActorPackageData_ClearProcedureExecState
 
-// @f4 0x140f52410
+// @f4 0x140f52410  game/ai/AIProcess.h:1380
 namespace ns_CustomPackage_lambda_d0851694_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -416,7 +416,7 @@ int CustomPackage_lambda_d0851694_operator_call(Target** slot)
 }
 }   // namespace ns_CustomPackage_lambda_d0851694_operator_call
 
-// @f4 0x140f52440
+// @f4 0x140f52440  game/ai/AIProcess.h:1395
 namespace ns_CustomPackage_lambda_82631637_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -429,7 +429,7 @@ int CustomPackage_lambda_82631637_operator_call(Target** slot)
 }
 }   // namespace ns_CustomPackage_lambda_82631637_operator_call
 
-// @f4 0x140f52470
+// @f4 0x140f52470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CustomPackage_lambda_9f491239_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -442,7 +442,7 @@ bool CustomPackage_lambda_9f491239_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CustomPackage_lambda_9f491239_operator_call
 
-// @f4 0x140f524f0
+// @f4 0x140f524f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CustomPackage_lambda_07d9a14d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -455,7 +455,7 @@ bool CustomPackage_lambda_07d9a14d_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CustomPackage_lambda_07d9a14d_operator_call
 
-// @f4 0x140f52580
+// @f4 0x140f52580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CustomPackage_lambda_6d721d22_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -475,7 +475,7 @@ bool CustomPackage_lambda_6d721d22_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_CustomPackage_lambda_6d721d22_operator_call
 
-// @f4 0x140f525d0
+// @f4 0x140f525d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CustomPackage_lambda_6d721d22_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -495,7 +495,7 @@ bool CustomPackage_lambda_6d721d22_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_CustomPackage_lambda_6d721d22_helper_func_cdecl
 
-// @f4 0x140f52650
+// @f4 0x140f52650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CustomPackage_lambda_c50e543d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -508,7 +508,7 @@ bool CustomPackage_lambda_c50e543d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CustomPackage_lambda_c50e543d_operator_call
 
-// @f4 0x140f52670
+// @f4 0x140f52670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -520,7 +520,7 @@ bool CustomPackage_lambda_c50e543d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl
 
-// @f4 0x140f526e0
+// @f4 0x140f526e0  game/ai/AIProcess.h:1441
 namespace ns_CustomPackage_lambda_ba67d884_operator_call {
 struct Target;
 
@@ -541,7 +541,7 @@ int CustomPackage_lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_CustomPackage_lambda_ba67d884_operator_call
 
-// @f4 0x140f52720
+// @f4 0x140f52720  game/ai/AIProcess.h:1453
 namespace ns_CustomPackage_lambda_705d8f51_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -553,7 +553,7 @@ int CustomPackage_lambda_705d8f51_operator_call(void* apArg1)
 }
 }   // namespace ns_CustomPackage_lambda_705d8f51_operator_call
 
-// @f4 0x140f52760
+// @f4 0x140f52760  game/ai/AIProcess.h:1441
 namespace ns_CustomPackage_lambda_f1ff24dc_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -610,7 +610,7 @@ CustomActorPackageData* CustomActorPackageData_scalar_deleting_dtor(CustomActorP
 }
 }   // namespace ns_CustomActorPackageData_scalar_deleting_dtor
 
-// @f4 0x140f52800
+// @f4 0x140f52800  game/ai/custompackages/CustomPackage.h:53
 namespace ns_CustomActorPackageData_GetPackageType {
 class CustomActorPackageData;
 
@@ -620,7 +620,7 @@ unsigned int CustomActorPackageData_GetPackageType(const CustomActorPackageData*
 }
 }   // namespace ns_CustomActorPackageData_GetPackageType
 
-// @f4 0x140f52810
+// @f4 0x140f52810  shared/ai/PackageDataCustom.h:89
 struct TESCustomPackageData {
     uint64_t unk00;
     uint64_t Data_pDataA;
@@ -637,7 +637,7 @@ unsigned int TESCustomPackageData::QVersion() {
     return iVersion;
 }
 
-// @f4 0x142ab1920
+// @f4 0x142ab1920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage();
@@ -648,7 +648,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage
 
-// @f4 0x142ab1930
+// @f4 0x142ab1930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage();
@@ -659,7 +659,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage
 
-// @f4 0x142ab1940
+// @f4 0x142ab1940  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage();
 
@@ -668,7 +668,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage);
 }
 
-// @f4 0x142ab1950
+// @f4 0x142ab1950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage();
@@ -679,7 +679,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage
 
-// @f4 0x142ab1960
+// @f4 0x142ab1960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CustomPackage {
 extern float DEG_1_CustomPackage;
 extern float DEG_15_CustomPackage;
@@ -691,7 +691,7 @@ void init_DEG_15_CustomPackage()
 }
 }   // namespace ns_init_DEG_15_CustomPackage
 
-// @f4 0x142ab1980
+// @f4 0x142ab1980  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CustomPackage {
 extern float DEG_TO_RAD_CustomPackage;
 extern float DEG_1_CustomPackage;
@@ -702,7 +702,7 @@ void init_DEG_1_CustomPackage()
 }
 }   // namespace ns_init_DEG_1_CustomPackage
 
-// @f4 0x142ab19a0
+// @f4 0x142ab19a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CustomPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -711,7 +711,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CustomPackage, 0);
 }
 
-// @f4 0x142ab19b0
+// @f4 0x142ab19b0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CustomPackage {
 extern float DEG_15_CustomPackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CustomPackage;

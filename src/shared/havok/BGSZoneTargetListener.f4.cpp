@@ -8,7 +8,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x14062fc60
+// @f4 0x14062fc60  shared/havok/BGSZoneTargetListener.cpp:234
 namespace ns_BGSZoneTargetListener_AddZoneTargetPair {
 // src: PDB 1.10.155 (class and members)
 template <int IndexBits, int AgeBits>

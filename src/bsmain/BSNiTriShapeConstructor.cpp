@@ -13,7 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiNode.h"
 
-// @f4 0x141d02e20
+// @f4 0x141d02e20  bsmain/BSNiTriShapeConstructor.cpp:27
 namespace ns_BSNiTriShapeConstructor_ctor {
 
 
@@ -76,7 +76,7 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
 }
 }   // namespace ns_BSNiTriShapeConstructor_ctor
 
-// @f4 0x141d03010
+// @f4 0x141d03010  bsmain/BSNiTriShapeConstructor.cpp:47
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint {
 
 struct Source
@@ -125,7 +125,7 @@ void BSNiTriShapeConstructor::AddTriangles(uint32_t auiVertexCount, const Source
 }
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint
 
-// @f4 0x141d03100
+// @f4 0x141d03100  bsmain/BSNiTriShapeConstructor.cpp:73
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort {
 class NiPoint3;
 class NiColorA;
@@ -159,7 +159,7 @@ void BSNiTriShapeConstructor::AddTriangles(uint32_t auiVertexCount, uint32_t aui
 }
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort
 
-// @f4 0x141d03200
+// @f4 0x141d03200  bsmain/BSNiTriShapeConstructor.cpp:97
 namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray {
 // src: PC_PDB_2019 0x141d03200
 class NiPoint3 {
@@ -218,7 +218,7 @@ void BSNiTriShapeConstructor::AddTriangles(BSScrapArray<NiPoint3> const& arVerte
 }
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray
 
-// @f4 0x141d03310
+// @f4 0x141d03310  bsmain/BSNiTriShapeConstructor.cpp:125
 struct Obj1;
 struct Obj2;
 struct Obj3;

@@ -31,7 +31,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSCollisionSoundEvent.h"
 
-// @f4 0x140d19120
+// @f4 0x140d19120  game/misc/BGSImpactManager.cpp:1082
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSImpactManager_SoundHandlePool_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -91,7 +91,7 @@ BGSImpactManager::SoundHandlePool::SoundHandlePool(unsigned int auiPoolSize)
 }   // namespace ns_BGSImpactManager_SoundHandlePool_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d19770
+// @f4 0x140d19770  game/misc/BGSImpactManager.cpp:456
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -392,7 +392,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140d19e10
+// @f4 0x140d19e10  game/misc/BGSImpactManager.cpp:599
 namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent {
 // Source: disassembly of 0x140d19e10 + PDB function facts (BGSImpactManager::ProcessEvent, params arEvt, __formal,
 // local historyItem; BGSImpactManager::CollisionSoundPlayedRecently, params arSearchItem, auiCurrentTime)
@@ -534,7 +534,7 @@ bool BGSImpactManager::CollisionSoundPlayedRecently(const CollisionSoundHistoryI
 }
 }   // namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent
 
-// @f4 0x140d1a050
+// @f4 0x140d1a050  game/misc/BGSImpactManager.cpp:632
 namespace ns_BGSImpactManager_CleanCollisionSoundHistory {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -625,7 +625,7 @@ void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 auiCurrentTim
 }
 }   // namespace ns_BGSImpactManager_CleanCollisionSoundHistory
 
-// @f4 0x140d1a130
+// @f4 0x140d1a130  game/misc/BGSImpactManager.cpp:718
 namespace ns_BGSImpactManager_PlayImpactEffect_char {
 class BSStringPool { public: struct Entry; };
 
@@ -733,7 +733,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, const char* 
 }
 }   // namespace ns_BGSImpactManager_PlayImpactEffect_char
 
-// @f4 0x140d1ae30
+// @f4 0x140d1ae30  game/misc/BGSImpactManager.cpp:943
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BGSImpactManager_KnockAreaEffect {
@@ -863,7 +863,7 @@ void BGSImpactManager::KnockAreaEffect(TESObjectREFR* apRefObject, float afMagni
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140d1b020
+// @f4 0x140d1b020  game/misc/BGSImpactManager.cpp:1048
 namespace ns_BGSImpactManager_ImpactDebugDataManager_Disable {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -912,7 +912,7 @@ void BGSImpactManager::ImpactDebugDataManager::Disable()
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_Disable
 
-// @f4 0x142a9e740
+// @f4 0x142a9e740  game/misc/BGSImpactManager.cpp:40
 namespace ns_init_iCollisionSoundTimeDelta {
 // src: PC_PDB_2019 0x142a9e740: iCollisionSoundTimeDelta. One definition, two functions: its dynamic initializer 0x142a9e740 and its atexit
 // destructor 0x142bd9040.

@@ -61,7 +61,7 @@
 #include "types/BGSCameraShot.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140fe0090
+// @f4 0x140fe0090  game/ai/combat/VATS.cpp:4407
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_VATS_AimActorAtObject {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -256,7 +256,7 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
 }   // namespace ns_VATS_AimActorAtObject
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140fe23e0
+// @f4 0x140fe23e0  game/ai/combat/VATS.cpp:1840
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_VATS_Update {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -1507,7 +1507,7 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
 }   // namespace ns_VATS_Update
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x140fe4140
+// @f4 0x140fe4140  game/ai/combat/VATS.cpp:4182
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -2291,7 +2291,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140feb500
+// @f4 0x140feb500  game/ai/combat/VATS.cpp:3725
 namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call {
 class MagicItem;
 
@@ -2549,7 +2549,7 @@ namespace
 }
 }   // namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call
 
-// @f4 0x140febdd0
+// @f4 0x140febdd0  game/ai/combat/VATS.cpp:660
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_VATSCameraContext_GetDynamicCameraTimes {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -2860,7 +2860,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
 }   // namespace ns_VATSCameraContext_GetDynamicCameraTimes
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x140fed8a0
+// @f4 0x140fed8a0  game/ai/combat/VATS.cpp:786
 namespace ns_VATSCameraContext_SetCameraTimes {
 
 // Shortest time a VATS camera shot stays up (0.1 in the image; a writable global).
@@ -3051,7 +3051,7 @@ void VATSCameraContext::SetCameraTimes(const NiPointer<Actor>& aspVATSAttacker,
 }
 }   // namespace ns_VATSCameraContext_SetCameraTimes
 
-// @f4 0x140fedea0
+// @f4 0x140fedea0  game/ai/combat/VATS.cpp:1004
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -75,7 +75,7 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/PTYPE.h"
 
-// @f4 0x140e9ac60
+// @f4 0x140e9ac60  game/ai/PlayerCharacter.cpp:1449
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1356,7 +1356,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140e9c730
+// @f4 0x140e9c730  game/ai/PlayerCharacter.cpp:2663
 namespace ns_PlayerCharacter_CanFastTravel {
 class TESWorldSpace;
 
@@ -1542,7 +1542,7 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
 }
 }   // namespace ns_PlayerCharacter_CanFastTravel
 
-// @f4 0x140ea3060
+// @f4 0x140ea3060  game/ai/PlayerCharacter.cpp:11703
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_TryDialogueCamera {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1888,7 +1888,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
 }   // namespace ns_PlayerCharacter_TryDialogueCamera
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140ea5ab0
+// @f4 0x140ea5ab0  game/ai/PlayerCharacter.cpp:6684
 namespace ns_PlayerCharacter_UpdateAnimation {
 // Stand-in declarations of the classes this function touches; fields the shared headers do not have yet
 // are named at their offsets.
@@ -2730,7 +2730,7 @@ void PlayerCharacter::UpdateAnimation(float afDelta)
 }
 }   // namespace ns_PlayerCharacter_UpdateAnimation
 
-// @f4 0x140eaf6b0
+// @f4 0x140eaf6b0  game/ai/PlayerCharacter.cpp:9916
 #pragma push_macro("VF1")
 #pragma push_macro("VF10")
 #pragma push_macro("VF100")
@@ -3225,7 +3225,7 @@ void PlayerCharacter::UpdateMouseSprings() {
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x140eb9410
+// @f4 0x140eb9410  game/ai/PlayerCharacter.cpp:16045
 namespace ns_PlayerCharacter_ShowPipboyLight {
 class NiAVObject;
 class NiNode;
@@ -3773,7 +3773,7 @@ notify:
 }
 }   // namespace ns_PlayerCharacter_ShowPipboyLight
 
-// @f4 0x140ebe600
+// @f4 0x140ebe600  game/ai/PlayerCharacter.cpp:3014
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -4238,7 +4238,7 @@ void PlayerCharacter::UpdateActor3DPosition()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x140ec7e60
+// @f4 0x140ec7e60  game/ai/PlayerCharacter.cpp:17044
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

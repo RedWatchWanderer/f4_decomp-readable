@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x141242a50
+// @f4 0x141242a50  game/ai/camera/BleedoutCameraState.cpp:147
 
 class TESForm {
 public:
@@ -230,7 +230,7 @@ void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* position
     }
 }
 
-// @f4 0x142ac2aa0
+// @f4 0x142ac2aa0  game/ai/camera/BleedoutCameraState.cpp:30
 namespace ns_init_sDeathCameraEffect {
 // src: PC_PDB_2019 0x142ac2aa0: sDeathCameraEffect. One definition, two functions: its dynamic initializer 0x142ac2aa0 and its atexit
 // destructor 0x142bee630.

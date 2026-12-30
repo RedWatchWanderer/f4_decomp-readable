@@ -14,7 +14,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 
-// @f4 0x140d0d310
+// @f4 0x140d0d310  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint32_t key;
@@ -83,7 +83,7 @@ bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor
 
-// @f4 0x140d0d470
+// @f4 0x140d0d470  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching {
 struct ID {
     uint32_t file;
@@ -162,7 +162,7 @@ bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const ID*
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching
 
-// @f4 0x140d0ea10
+// @f4 0x140d0ea10  game/misc/AppResourceCaching.cpp:223
 namespace ns_AppResourceCaching_Manager_AddESMOp {
 // src: PC_PDB_2019 0x140d0ea10
 
@@ -295,7 +295,7 @@ namespace {
 }
 }   // namespace ns_AppResourceCaching_Manager_AddESMOp
 
-// @f4 0x140d0ec50
+// @f4 0x140d0ec50  game/misc/AppResourceCaching.cpp:209
 namespace ns_AppResourceCaching_Manager_AddOp {
 // src: PC_PDB_2019 0x140d0ec50
 
@@ -529,7 +529,7 @@ namespace AppResourceCaching {
 }
 }   // namespace ns_AppResourceCaching_Manager_AddOp
 
-// @f4 0x140d0fb10
+// @f4 0x140d0fb10  game/misc/AppResourceCaching.cpp:380
 namespace ns_AppResourceCaching_Manager_ProcessEvent_ArchiveRegisteredEvent {
 enum BSEventNotifyControl
 {

@@ -28,7 +28,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1424dfe70
+// @f4 0x1424dfe70  bspathfinding/BSDynamicNavmesh.cpp:423
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BreakNavmeshAlongCellBoundaries {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

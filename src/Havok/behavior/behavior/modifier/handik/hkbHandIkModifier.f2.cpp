@@ -6,7 +6,7 @@
 #include "types/hkbNodeInfo.h"
 #include "types/hkbHandle.h"
 
-// @f4 0x141ee2150
+// @f4 0x141ee2150  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.cpp:305
 class hkbCharacter;
 class hkbVariableBindingSet;
 

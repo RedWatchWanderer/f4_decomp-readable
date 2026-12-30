@@ -40,7 +40,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/IMovementSelectIdle.h"
 
-// @f4 0x142503e40
+// @f4 0x142503e40  bspathfinding/MovementAgentPathFollowerStandard.cpp:3344
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
 extern "C" {
     extern const __m128 DirectX_g_XMInfinity;    // g_XMInfinity
@@ -375,7 +375,7 @@ bool CheckGoalReachedFunctor::IsEndReached(const PathFollowerStateUpdateData& ar
 }
 }   // namespace ns_CheckGoalReachedFunctor_IsEndReached
 
-// @f4 0x1425060d0
+// @f4 0x1425060d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3175
 namespace ns_MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath {
 struct __declspec(align(16)) FollowVector {
   float x, y, z, w;
@@ -476,7 +476,7 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath
 
-// @f4 0x142506b10
+// @f4 0x142506b10  bspathfinding/MovementAgentPathFollowerStandard.cpp:2865
 namespace ns_MovementAgentPathFollowerStandard_IterateOverNextNodes {
 // One node of a pathing solution (size 0x48).  // src: PDB 1.10.155
 class MovementMessage;
@@ -583,7 +583,7 @@ bool MovementAgentPathFollowerStandard::IterateOverNextNodes(IMovementQueryPathF
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_IterateOverNextNodes
 
-// @f4 0x142506d40
+// @f4 0x142506d40  bspathfinding/MovementAgentPathFollowerStandard.cpp:3110
 namespace ns_MovementAgentPathFollowerStandard_GetNextNode {
 class BSPathingNode {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
@@ -645,7 +645,7 @@ BSPathingNode const* MovementAgentPathFollowerStandard::GetNextNode() const
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetNextNode
 
-// @f4 0x142506de0
+// @f4 0x142506de0  bspathfinding/MovementAgentPathFollowerStandard.cpp:3125
 namespace ns_MovementAgentPathFollowerStandard_GetLastNode {
 class BSPathingNode {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
@@ -707,7 +707,7 @@ BSPathingNode const* MovementAgentPathFollowerStandard::GetLastNode() const
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetLastNode
 
-// @f4 0x142506f30
+// @f4 0x142506f30  bspathfinding/MovementAgentPathFollowerStandard.cpp:1936
 namespace ns_MovementAgentPathFollowerStandard_StopMoving {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -868,7 +868,7 @@ MovementAgentPathFollowerStandard::StopMoving(
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StopMoving
 
-// @f4 0x142507e30
+// @f4 0x142507e30  bspathfinding/MovementAgentPathFollowerStandard.cpp:1047
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsGoal {
 extern const Point3 NiPoint3_ZERO;
 struct __declspec(align(16)) PathFollowerStateUpdateData {
@@ -961,7 +961,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsGoal(const PathFollowe
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsGoal
 
-// @f4 0x142508190
+// @f4 0x142508190  bspathfinding/MovementAgentPathFollowerStandard.cpp:876
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_MovementAgentPathFollowerStandard_EndIdleIsValid {
@@ -1086,7 +1086,7 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142508810
+// @f4 0x142508810  bspathfinding/MovementAgentPathFollowerStandard.cpp:972
 namespace ns_MovementAgentPathFollowerStandard_StartRotateTowardsPathState {
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -1216,7 +1216,7 @@ void MovementAgentPathFollowerStandard::StartRotateTowardsPathState(const PathFo
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartRotateTowardsPathState
 
-// @f4 0x142508960
+// @f4 0x142508960  bspathfinding/MovementAgentPathFollowerStandard.cpp:988
 namespace ns_MovementAgentPathFollowerStandard_StartRotateDuringPathState {
 // MovementAgentPathFollowerStandard_StartRotateDuringPathState  src: PDB 1.10.155 (MovementAgentPathFollowerStandard::StartRotateDuringPathState)
 
@@ -1296,7 +1296,7 @@ uint32_t MovementAgentPathFollowerStandard::StartRotateDuringPathState(const Pat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartRotateDuringPathState
 
-// @f4 0x1425098c0
+// @f4 0x1425098c0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2755
 namespace ns_MovementAgentPathFollowerStandard_PickPathStartIdle {
 struct IMovementState {
   virtual ~IMovementState();
@@ -1507,7 +1507,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_PickPathStartIdle
 
-// @f4 0x14250a360
+// @f4 0x14250a360  bspathfinding/MovementAgentPathFollowerStandard.cpp:2317
 namespace ns_MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     __m128 vector() const { return _mm_load_ps(&x); }
@@ -1622,7 +1622,7 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float afPa
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal
 
-// @f4 0x14250a4e0
+// @f4 0x14250a4e0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2348
 namespace ns_MovementAgentPathFollowerStandard_ComputePointOnGoalRadiusParameter {
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -1727,7 +1727,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ComputePointOnGoalRadiusParameter
 
-// @f4 0x14250aeb0
+// @f4 0x14250aeb0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1921
 namespace ns_MovementAgentPathFollowerStandard_ResetLastMovementEuler {
 struct MovementAgentPathFollowerStandard;
 struct IMovementState;

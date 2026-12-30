@@ -14,7 +14,7 @@
 #include "shared/AStarSearchBase.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x14251a950
+// @f4 0x14251a950  bspathfinding/BSNavmeshSearch.cpp:147
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

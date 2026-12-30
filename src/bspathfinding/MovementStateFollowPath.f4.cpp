@@ -6,7 +6,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142b3f0c0
+// @f4 0x142b3f0c0  bspathfinding/MovementStateFollowPath.cpp:27
 class BSFixedString {
 public:
     const char* data;

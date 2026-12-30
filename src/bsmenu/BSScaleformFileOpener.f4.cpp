@@ -9,7 +9,7 @@
 #include "shared/BSIntToType.h"
 #include "NiPointer.h"
 
-// @f4 0x142114720
+// @f4 0x142114720  bsmenu/BSScaleformFileOpener.cpp:168
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSScaleformFileOpener_OpenFileEx {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -283,7 +283,7 @@ Scaleform::File* BSScaleformFileOpener::OpenFileEx(const char* purl, Scaleform::
 }   // namespace ns_BSScaleformFileOpener_OpenFileEx
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x142116450
+// @f4 0x142116450  Scaleform/src/kernel/SF_File.h:522
 namespace ns_Scaleform_MemoryFile_ctor_char {
 // Scaleform_MemoryFile_ctor_char: 132 bytes.
 // Real name (PC_PDB_2019): Scaleform::MemoryFile::MemoryFile
@@ -351,7 +351,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_MemoryFile_ctor_char
 
-// @f4 0x142117910
+// @f4 0x142117910  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -468,7 +468,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_ScaleformFile
 
-// @f4 0x142117b10
+// @f4 0x142117b10  bsmenu/BSScaleformFileOpener.cpp:84
 namespace ns_ScaleformFile_DBTraits_Create {
 
 extern char MemoryManager_Instance_cbuffer[];        // MemoryManager singleton storage
@@ -621,7 +621,7 @@ namespace ScaleformFile
 }
 }   // namespace ns_ScaleformFile_DBTraits_Create
 
-// @f4 0x142117fc0
+// @f4 0x142117fc0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ScaleformFile {
 // src: PDB 1.10.155
 
@@ -707,7 +707,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, 
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ScaleformFile
 
-// @f4 0x142118580
+// @f4 0x142118580  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ScaleformFile {
 
 
@@ -907,7 +907,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ScaleformFile
 
-// @f4 0x1421188a0
+// @f4 0x1421188a0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1058,7 +1058,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_ScaleformFile
 
-// @f4 0x142118a60
+// @f4 0x142118a60  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile {
 // src: PC_PDB_2019 0x142118a60
 // Pops queued Scaleform file requests at or above the given priority and loads them, stopping at the first one
@@ -1148,7 +1148,7 @@ bool EntryDBBase<ScaleformDBTraits>::PopIfSameOrBetter(unsigned int aPriority, b
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile
 
-// @f4 0x142118b60
+// @f4 0x142118b60  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ScaleformFile {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1299,7 +1299,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ScaleformFile
 
-// @f4 0x142119480
+// @f4 0x142119480  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_ScaleformFile {
 
 namespace ScaleformFile { struct DBTraits {}; struct FileData; }
@@ -1404,7 +1404,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_ScaleformFile
 
-// @f4 0x142119530
+// @f4 0x142119530  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_ScaleformFile {
 
 namespace ScaleformFile { struct DBTraits {}; struct FileData; }

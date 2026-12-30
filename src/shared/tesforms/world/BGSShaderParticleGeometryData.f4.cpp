@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14038fd40
+// @f4 0x14038fd40  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSShaderParticleGeometryData_59_88_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 59 (0x3b); then it sets its own vtable.  src: RTTI (the vtables it stores)

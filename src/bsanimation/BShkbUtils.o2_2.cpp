@@ -7,7 +7,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x14170aeb0
+// @f4 0x14170aeb0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_hkRefPtr_hkbBehaviorGraph_ctor {
 class ScrapHeap;
 
@@ -36,7 +36,7 @@ HkRefPtrHkbBehaviorGraphScrapArray* HkRefPtrHkbBehaviorGraphScrapArray::BSScrapA
 }
 }   // namespace ns_BSScrapArray_hkRefPtr_hkbBehaviorGraph_ctor
 
-// @f4 0x14170af20
+// @f4 0x14170af20  bscore/BSTArray.inl:56
 namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 

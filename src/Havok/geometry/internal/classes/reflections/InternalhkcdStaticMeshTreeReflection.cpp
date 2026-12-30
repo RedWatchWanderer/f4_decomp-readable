@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dee340
+// @f4 0x141dee340  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:373
 namespace ns_hkcdStaticMeshTreeBase_staticClass {
 extern unsigned char hkcdStaticMeshTreeBaseClass[];
 
@@ -17,7 +17,7 @@ void* hkcdStaticMeshTreeBase_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_staticClass
 
-// @f4 0x141dee350
+// @f4 0x141dee350  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:253
 namespace ns_hkcdStaticMeshTreeBase_Section_staticClass {
 extern unsigned char hkcdStaticMeshTreeBaseSectionClass[];
 
@@ -27,7 +27,7 @@ void* hkcdStaticMeshTreeBase_Section_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_staticClass
 
-// @f4 0x141dee360
+// @f4 0x141dee360  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:105
 namespace ns_hkcdStaticMeshTreeBase_Section_SharedVertices_staticClass {
 extern unsigned char hkcdStaticMeshTreeBaseSectionSharedVerticesClass[];
 
@@ -37,7 +37,7 @@ void* hkcdStaticMeshTreeBase_Section_SharedVertices_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_SharedVertices_staticClass
 
-// @f4 0x141dee370
+// @f4 0x141dee370  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:150
 extern unsigned char hkcdStaticMeshTreeBaseSectionPrimitivesClass[];
 
 void* hkcdStaticMeshTreeBase_Section_Primitives_staticClass()
@@ -45,7 +45,7 @@ void* hkcdStaticMeshTreeBase_Section_Primitives_staticClass()
     return hkcdStaticMeshTreeBaseSectionPrimitivesClass;
 }
 
-// @f4 0x141dee380
+// @f4 0x141dee380  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:195
 namespace ns_hkcdStaticMeshTreeBase_Section_DataRuns_staticClass {
 extern unsigned char hkcdStaticMeshTreeBaseSectionDataRunsClass[];
 
@@ -55,7 +55,7 @@ void* hkcdStaticMeshTreeBase_Section_DataRuns_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_DataRuns_staticClass
 
-// @f4 0x141dee390
+// @f4 0x141dee390  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:320
 namespace ns_hkcdStaticMeshTreeBase_Primitive_staticClass {
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveClass[];
 
@@ -65,7 +65,7 @@ void* hkcdStaticMeshTreeBase_Primitive_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Primitive_staticClass
 
-// @f4 0x141dee3a0
+// @f4 0x141dee3a0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:471
 namespace ns_hkcdStaticMeshTreeDefaultDataRun_staticClass {
 extern unsigned char hkcdStaticMeshTreeDefaultDataRunClass[];
 
@@ -75,27 +75,27 @@ void* hkcdStaticMeshTreeDefaultDataRun_staticClass()
 }
 }   // namespace ns_hkcdStaticMeshTreeDefaultDataRun_staticClass
 
-// @f4 0x141dee3b0
+// @f4 0x141dee3b0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:112
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionSharedVertices() {
 }
 
-// @f4 0x141dee3c0
+// @f4 0x141dee3c0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:157
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionPrimitives() {
 }
 
-// @f4 0x141dee3d0
+// @f4 0x141dee3d0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:202
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBaseSectionDataRuns() {
 }
 
-// @f4 0x141dee3e0
+// @f4 0x141dee3e0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:260
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdStaticMeshTreeBaseSection() {
 }
 
-// @f4 0x141dee3f0
+// @f4 0x141dee3f0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:266
 // src: PC_PDB_2019 0x140060630 (twin 0x141dee3f0)
 
 
@@ -108,12 +108,12 @@ struct Elem {
 
 template struct hkArray<Elem>;
 
-// @f4 0x141dee460
+// @f4 0x141dee460  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:327
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitive() {
 }
 
-// @f4 0x141dee470
+// @f4 0x141dee470  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:380
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
 void finishLoadedObjecthkcdStaticMeshTreeBase(void* object)
@@ -122,7 +122,7 @@ void finishLoadedObjecthkcdStaticMeshTreeBase(void* object)
         hkcdStaticMeshTreeBase_ctor(object);
 }
 
-// @f4 0x141dee490
+// @f4 0x141dee490  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:386
 namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBase {
 void hkcdStaticMeshTreeBase_dtor();
 
@@ -133,17 +133,17 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBase(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBase
 
-// @f4 0x141dee4a0
+// @f4 0x141dee4a0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:435
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshort() {
 }
 
-// @f4 0x141dee4b0
+// @f4 0x141dee4b0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:478
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun() {
 }
 
-// @f4 0x141dee4c0
+// @f4 0x141dee4c0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:143
 struct Obj
 {
     void* hkcdStaticMeshTreeBase_Section_ctor();
@@ -154,7 +154,7 @@ void* Obj::hkcdStaticMeshTreeBase_Section_ctor()
     return this;
 }
 
-// @f4 0x141dee4d0
+// @f4 0x141dee4d0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:127
 namespace ns_hkcdStaticMeshTreeBase_Section_operator_new {
 // src: PC_PDB_2019 0x141dee4d0
 namespace hkcdStaticMeshTreeBase {
@@ -170,7 +170,7 @@ void * hkcdStaticMeshTreeBase::Section::operator new(unsigned __int64, void * ar
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Section_operator_new
 
-// @f4 0x141dee4e0
+// @f4 0x141dee4e0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:43
 namespace ns_hkcdStaticMeshTreeBase_operator_new {
 // src: PC_PDB_2019 0x141dee4e0
 class hkcdStaticMeshTreeBase {
@@ -184,7 +184,7 @@ void * hkcdStaticMeshTreeBase::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_operator_new
 
-// @f4 0x141dee4f0
+// @f4 0x141dee4f0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:43
 namespace ns_hkcdStaticMeshTreeBase_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -240,7 +240,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_scalar_deleting_dtor
 
-// @f4 0x142b04750
+// @f4 0x142b04750  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:370
 namespace ns_init_hkcdStaticMeshTreeBaseClass {
 extern unsigned char hkcdStaticMeshTreeBaseEnums[];
 extern unsigned char hkcdStaticMeshTreeBaseClass_Members[];
@@ -255,7 +255,7 @@ void init_hkcdStaticMeshTreeBaseClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBaseClass
 
-// @f4 0x142b047c0
+// @f4 0x142b047c0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:317
 namespace ns_init_hkcdStaticMeshTreeBasePrimitiveClass {
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveEnums[];
 extern unsigned char hkcdStaticMeshTreeBase_PrimitiveClass_Members[];
@@ -269,7 +269,7 @@ void init_hkcdStaticMeshTreeBasePrimitiveClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBasePrimitiveClass
 
-// @f4 0x142b04830
+// @f4 0x142b04830  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:429
 namespace ns_init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass {
 extern unsigned char hkcdStaticMeshTreeBase_PrimitiveDataRunBase_unsigned_short_Members[];
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass[];
@@ -282,7 +282,7 @@ void init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass
 
-// @f4 0x142b04890
+// @f4 0x142b04890  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:250
 extern unsigned char hkcdStaticMeshTreeBaseSectionEnums[];
 extern unsigned char hkcdStaticMeshTreeBase_SectionClass_Members[];
 extern unsigned char hkcdStaticTreeTreehkcdStaticTreeDynamicStorage4Class[];
@@ -295,7 +295,7 @@ void init_hkcdStaticMeshTreeBaseSectionClass()
     hkClass_ctor(hkcdStaticMeshTreeBaseSectionClass, "hkcdStaticMeshTreeBaseSection", hkcdStaticTreeTreehkcdStaticTreeDynamicStorage4Class, 96, 0, 0, hkcdStaticMeshTreeBaseSectionEnums, 1, hkcdStaticMeshTreeBase_SectionClass_Members, 12, 0, 0, 0, 3);
 }
 
-// @f4 0x142b04900
+// @f4 0x142b04900  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:192
 namespace ns_init_hkcdStaticMeshTreeBaseSectionDataRunsClass {
 extern unsigned char hkcdStaticMeshTreeBase_Section_DataRuns_Members[];
 extern unsigned char hkcdStaticMeshTreeBaseSectionDataRunsClass[];
@@ -308,7 +308,7 @@ void init_hkcdStaticMeshTreeBaseSectionDataRunsClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBaseSectionDataRunsClass
 
-// @f4 0x142b04960
+// @f4 0x142b04960  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:147
 namespace ns_init_hkcdStaticMeshTreeBaseSectionPrimitivesClass {
 class hkClass;
 class hkClassEnum;
@@ -331,7 +331,7 @@ void init_hkcdStaticMeshTreeBaseSectionPrimitivesClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBaseSectionPrimitivesClass
 
-// @f4 0x142b049c0
+// @f4 0x142b049c0  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:102
 namespace ns_init_hkcdStaticMeshTreeBaseSectionSharedVerticesClass {
 extern unsigned char hkcdStaticMeshTreeBase_Section_SharedVertices_Members[];
 extern unsigned char hkcdStaticMeshTreeBaseSectionSharedVerticesClass[];
@@ -344,7 +344,7 @@ void init_hkcdStaticMeshTreeBaseSectionSharedVerticesClass()
 }
 }   // namespace ns_init_hkcdStaticMeshTreeBaseSectionSharedVerticesClass
 
-// @f4 0x142b04a20
+// @f4 0x142b04a20  Havok/geometry/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:468
 extern unsigned char hkcdStaticMeshTreeBasePrimitiveDataRunBaseunsignedshortClass[];
 extern unsigned char hkcdStaticMeshTreeDefaultDataRunClass[];
 

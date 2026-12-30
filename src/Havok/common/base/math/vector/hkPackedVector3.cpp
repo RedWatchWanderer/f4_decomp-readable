@@ -10,7 +10,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14175ad50
+// @f4 0x14175ad50  Havok/common/base/math/vector/sse/hksseintvector.inl:183
 namespace ns_hkIntVector_getU8_3 {
 struct hkIntVector
 {
@@ -25,7 +25,7 @@ unsigned char hkIntVector::getU8()
 }
 }   // namespace ns_hkIntVector_getU8_3
 
-// @f4 0x14175ad60
+// @f4 0x14175ad60  Havok/common/base/math/vector/sse/hksseintvector.inl:183
 namespace ns_hkIntVector_getU8_7 {
 struct hkIntVector
 {
@@ -40,7 +40,7 @@ unsigned char hkIntVector::hkIntVector_getU8_7()
 }
 }   // namespace ns_hkIntVector_getU8_7
 
-// @f4 0x14175ad70
+// @f4 0x14175ad70  Havok/common/base/math/vector/sse/hksseintvector.inl:183
 namespace ns_hkIntVector_getU8_11 {
 struct hkIntVector
 {
@@ -55,7 +55,7 @@ unsigned char hkIntVector::hkIntVector_getU8_11()
 }
 }   // namespace ns_hkIntVector_getU8_11
 
-// @f4 0x14175add0
+// @f4 0x14175add0  Havok/common/base/math/vector/hkPackedVector3.inl:25
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: Havok 2014.1 SDK Source/Common/Base/Math/Vector/hkPackedVector3.inl:24-104 (hkPackedVector3::_pack, HK_FORCE_INLINE at hkPackedVector3.h:32; generic int-vector branch), ported by hand and written directly in pack; constants bound as DAT_<addr> externs; 2^31 compare of hkIntVector::setConvertF32toS32 inlined by hand ; the out-of-line copy of _pack is written as hkPackedVector3_pack(self, vIn) because the prelude declares _pack forceinline and the checker found no emitted body for the method
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -104,7 +104,7 @@ void hkPackedVector3_pack(hkPackedVector3* self, hkVector4fParameter vIn)
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175aeb0
+// @f4 0x14175aeb0  Havok/common/base/math/vector/hkPackedVector3.inl:110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x14175aeb0 (hkPackedVector8_3::_pack); body from the twin 0x14175ab70: hkPackedVector8_3::_pack generic-int-vector branch, Havok 2014.1 SDK Source/Common/Base/Math/Vector/hkPackedVector3.inl:109-166 (and :199-204 for the double overload), ported by hand; constants bound as DAT_<addr> externs
 
@@ -185,7 +185,7 @@ void hkPackedVector8_3_pack(hkPackedVector8_3* pThis, const hkVector4f& vIn)
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175afa0
+// @f4 0x14175afa0  Havok/common/base/math/vector/sse/hkssevector4util_d.inl:542
 struct DoubleQuad
 {
     double x;
@@ -201,7 +201,7 @@ void hkVector4UtilImpl_double_convertVector(const DoubleQuad* src, __m128* dst)
     *dst = _mm_movelh_ps(lo, hi);
 }
 
-// @f4 0x14175afb0
+// @f4 0x14175afb0  Havok/common/base/math/vector/sse/hksseintvector.inl:49
 // A 32-byte block whose first 16 bytes form an aligned 128-bit field.
 struct Unk32 {
     __m128i unk00;
@@ -214,7 +214,7 @@ void hkIntVector_loadAsFloat32BitRepresentation(Unk32* dst, const Unk32* src) {
     dst->unk00 = src->unk00;
 }
 
-// @f4 0x14175afc0
+// @f4 0x14175afc0  Havok/common/base/math/vector/sse/hksseintvector.inl:675
 namespace ns_hkIntVector_setSubU32 {
 // src: PC_PDB_2019 0x14175afc0
 

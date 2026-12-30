@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e07170
+// @f4 0x141e07170  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:62
 namespace ns_hknpTyremarkPoint_staticClass {
 extern unsigned char hknpTyremarkPointClass[];
 
@@ -20,7 +20,7 @@ void* hknpTyremarkPoint_staticClass()
 }
 }   // namespace ns_hknpTyremarkPoint_staticClass
 
-// @f4 0x141e07180
+// @f4 0x141e07180  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:187
 extern unsigned char hknpTyremarksWheelClass[];
 
 void* hknpTyremarksWheel_staticClass()
@@ -28,7 +28,7 @@ void* hknpTyremarksWheel_staticClass()
     return hknpTyremarksWheelClass;
 }
 
-// @f4 0x141e07190
+// @f4 0x141e07190  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:118
 namespace ns_hknpTyremarksInfo_staticClass {
 extern unsigned char hknpTyremarksInfoClass[];
 
@@ -38,17 +38,17 @@ void* hknpTyremarksInfo_staticClass()
 }
 }   // namespace ns_hknpTyremarksInfo_staticClass
 
-// @f4 0x141e071a0
+// @f4 0x141e071a0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpTyremarkPoint() {
 }
 
-// @f4 0x141e071b0
+// @f4 0x141e071b0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:75
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpTyremarkPoint() {
 }
 
-// @f4 0x141e071c0
+// @f4 0x141e071c0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:125
 extern uint8_t hknpTyremarksInfo_vftable;
 
 void finishLoadedObjecthknpTyremarksInfo(void* p)
@@ -59,7 +59,7 @@ void finishLoadedObjecthknpTyremarksInfo(void* p)
     }
 }
 
-// @f4 0x141e071e0
+// @f4 0x141e071e0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:131
 namespace ns_cleanupLoadedObjecthknpTyremarksInfo {
 struct hknpTyremarksInfo;
 
@@ -75,7 +75,7 @@ void cleanupLoadedObjecthknpTyremarksInfo(hknpTyremarksInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpTyremarksInfo
 
-// @f4 0x141e071f0
+// @f4 0x141e071f0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:135
 namespace ns_getVtablehknpTyremarksInfo {
 extern unsigned char hknpTyremarksInfo_vftable[];
 
@@ -85,7 +85,7 @@ void* getVtablehknpTyremarksInfo()
 }
 }   // namespace ns_getVtablehknpTyremarksInfo
 
-// @f4 0x141e07200
+// @f4 0x141e07200  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:194
 extern uint8_t hknpTyremarksWheel_vftable;
 
 void finishLoadedObjecthknpTyremarksWheel(void* p)
@@ -96,7 +96,7 @@ void finishLoadedObjecthknpTyremarksWheel(void* p)
     }
 }
 
-// @f4 0x141e07220
+// @f4 0x141e07220  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:200
 namespace ns_cleanupLoadedObjecthknpTyremarksWheel {
 struct hknpTyremarksWheel;
 
@@ -112,7 +112,7 @@ void cleanupLoadedObjecthknpTyremarksWheel(hknpTyremarksWheel* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpTyremarksWheel
 
-// @f4 0x141e07230
+// @f4 0x141e07230  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:204
 namespace ns_getVtablehknpTyremarksWheel {
 extern unsigned char hknpTyremarksWheel_vftable[];
 
@@ -122,17 +122,17 @@ void* getVtablehknpTyremarksWheel()
 }
 }   // namespace ns_getVtablehknpTyremarksWheel
 
-// @f4 0x141e07240
+// @f4 0x141e07240  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpTyremarksWheel() {
 }
 
-// @f4 0x141e07250
+// @f4 0x141e07250  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpTyremarkPoint() {
 }
 
-// @f4 0x141e07260
+// @f4 0x141e07260  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_ctor {
 struct Obj
 {
@@ -145,7 +145,7 @@ void* Obj::hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_ctor()
 }
 }   // namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_ctor
 
-// @f4 0x141e07270
+// @f4 0x141e07270  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor {
 struct Obj
 {
@@ -158,7 +158,7 @@ void* Obj::hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor()
 }
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor
 
-// @f4 0x141e07280
+// @f4 0x141e07280  Havok/common/base/container/array/hkarray.h:291
 class hknpTyremarkPoint {
 public:
     hknpTyremarkPoint(class hkFinishLoadedObjectFlag);
@@ -168,7 +168,7 @@ hknpTyremarkPoint::hknpTyremarkPoint(class hkFinishLoadedObjectFlag)
 {
 }
 
-// @f4 0x141e07290
+// @f4 0x141e07290  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hknpTyremarkPoint_ctor {
 struct Obj
 {
@@ -181,7 +181,7 @@ void* Obj::hkArrayBase_hknpTyremarkPoint_ctor()
 }
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_ctor
 
-// @f4 0x141e072a0
+// @f4 0x141e072a0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:36
 namespace ns_hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag {
 struct hknpTyremarkPoint
 {
@@ -194,7 +194,7 @@ void* hknpTyremarkPoint::hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag()
 }
 }   // namespace ns_hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e072b0
+// @f4 0x141e072b0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:104
 namespace ns_hknpTyremarksInfo_ctor_hkFinishLoadedObjectFlag {
 struct hknpTyremarksInfo;
 
@@ -212,7 +212,7 @@ hknpTyremarksInfo* hknpTyremarksInfo_ctor(hknpTyremarksInfo* apArg1)
 }
 }   // namespace ns_hknpTyremarksInfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e072c0
+// @f4 0x141e072c0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:65
 namespace ns_hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag {
 struct hknpTyremarksWheel;
 
@@ -230,7 +230,7 @@ hknpTyremarksWheel* hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag(hknpTyremar
 }
 }   // namespace ns_hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e072d0
+// @f4 0x141e072d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e072d0)
 
@@ -268,7 +268,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e07330
+// @f4 0x141e07330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e07330)
 
@@ -306,7 +306,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e073b0
+// @f4 0x141e073b0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:68
 namespace ns_hknpTyremarksWheel_dtor {
 struct hknpTyremarksWheel;
 struct hkMemoryAllocator;
@@ -350,7 +350,7 @@ void* hknpTyremarksWheel_dtor(hknpTyremarksWheel* apArg1)
 }
 }   // namespace ns_hknpTyremarksWheel_dtor
 
-// @f4 0x141e07450
+// @f4 0x141e07450  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:97
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -365,7 +365,7 @@ void hknpTyremarksInfo_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141e074a0
+// @f4 0x141e074a0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:58
 namespace ns_hknpTyremarksWheel_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -411,7 +411,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpTyremarksInfo_scalar_deleting_dtor
 
-// @f4 0x141e07600
+// @f4 0x141e07600  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpTyremarksWheel_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -439,7 +439,7 @@ void hkArrayBase_hknpTyremarksWheel_clearAndDeallocate(ValueBuffer* buffer, hkMe
 }
 }   // namespace ns_hkArrayBase_hknpTyremarksWheel_clearAndDeallocate
 
-// @f4 0x141e07660
+// @f4 0x141e07660  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpTyremarkPoint_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141e07660)
 
@@ -474,7 +474,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_clearAndDeallocate
 
-// @f4 0x141e076e0
+// @f4 0x141e076e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e076e0)
 
@@ -512,7 +512,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141e07740
+// @f4 0x141e07740  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e07740)
 
@@ -550,7 +550,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142b11b60
+// @f4 0x142b11b60  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:59
 extern unsigned char hknpTyremarkPointClass_Members[];
 extern unsigned char hknpTyremarkPointClass[];
 
@@ -561,7 +561,7 @@ void init_hknpTyremarkPointClass()
     hkClass_ctor(hknpTyremarkPointClass, "hknpTyremarkPoint", 0, 32, 0, 0, 0, 0, hknpTyremarkPointClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11bc0
+// @f4 0x142b11bc0  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:115
 namespace ns_init_hknpTyremarksInfoClass {
 extern unsigned char hknpTyremarksInfoClass_Members[];
 extern unsigned char hknpTyremarksInfoClass[];
@@ -575,7 +575,7 @@ void init_hknpTyremarksInfoClass()
 }
 }   // namespace ns_init_hknpTyremarksInfoClass
 
-// @f4 0x142b11c30
+// @f4 0x142b11c30  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:157
 extern uint64_t hknpTyremarksInfoTypeInfo_m_size;
 extern const char* hknpTyremarksInfoTypeInfo;
 extern void* hknpTyremarksInfoTypeInfo_m_vtable;
@@ -599,7 +599,7 @@ void init_hknpTyremarksInfoTypeInfo()
     hknpTyremarksInfoTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142b11c90
+// @f4 0x142b11c90  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:184
 namespace ns_init_hknpTyremarksWheelClass {
 extern unsigned char hknpTyremarksWheelClass_Members[];
 extern unsigned char hknpTyremarksWheelClass[];
@@ -613,7 +613,7 @@ void init_hknpTyremarksWheelClass()
 }
 }   // namespace ns_init_hknpTyremarksWheelClass
 
-// @f4 0x142b11d00
+// @f4 0x142b11d00  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:226
 extern uint64_t hknpTyremarksWheelTypeInfo_m_size;
 extern const char* hknpTyremarksWheelTypeInfo;
 extern void* hknpTyremarksWheelTypeInfo_m_vtable;

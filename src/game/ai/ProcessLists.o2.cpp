@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 #include "NiAVObject.h"
 
-// @f4 0x140f125d0
+// @f4 0x140f125d0  game/ai/ProcessLists.cpp:1541
 namespace ns_ProcessListJobs_AddMuzzleFlashJob {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -78,7 +78,7 @@ void AddMuzzleFlashJob(BSJobs::JobList& arJobList, MuzzleFlash* apFlash, float a
 } // namespace ProcessListJobs
 }   // namespace ns_ProcessListJobs_AddMuzzleFlashJob
 
-// @f4 0x140f12690
+// @f4 0x140f12690  game/ai/ProcessLists.cpp:1553
 namespace ns_ProcessListJobs_AddRagdollVelocityUpdateJob {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

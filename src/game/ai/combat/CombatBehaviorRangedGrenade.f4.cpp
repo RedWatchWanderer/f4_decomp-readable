@@ -29,7 +29,7 @@
 #include "Actor.h"
 #include "types/CombatBehaviorContextGrenade.h"
 
-// @f4 0x140886f80
+// @f4 0x140886f80  game/ai/combat/CombatBehaviorRangedGrenade.cpp:103
 namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem {
 class NiAVObject;
 class BGSEquipSlot;
@@ -319,7 +319,7 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
 }
 }   // namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem
 
-// @f4 0x140887340
+// @f4 0x140887340  game/ai/combat/CombatBehaviorRangedGrenade.cpp:134
 namespace ns_CombatBehaviorContextGrenade_StartThrow {
 class HandleManager;
 
@@ -805,7 +805,7 @@ bool CombatBehaviorContextGrenade::StartThrow()
 }
 }   // namespace ns_CombatBehaviorContextGrenade_StartThrow
 
-// @f4 0x140887850
+// @f4 0x140887850  game/ai/combat/CombatBehaviorRangedGrenade.cpp:225
 namespace ns_CombatBehaviorContextGrenade_ProcessEvent {
 
 
@@ -1048,7 +1048,7 @@ void CombatBehaviorContextGrenade::ProcessEvent(
 }
 }   // namespace ns_CombatBehaviorContextGrenade_ProcessEvent
 
-// @f4 0x140887ca0
+// @f4 0x140887ca0  game/ai/combat/CombatBehaviorRangedGrenade.cpp:279
 namespace ns_CombatBehaviorGrenadeThrow_Enter {
 class TESObjectCELL;
 
@@ -1285,7 +1285,7 @@ void CombatBehaviorGrenadeThrow::Enter() {
 }
 }   // namespace ns_CombatBehaviorGrenadeThrow_Enter
 
-// @f4 0x1408881d0
+// @f4 0x1408881d0  game/ai/combat/CombatBehaviorRangedGrenade.cpp:343
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorGrenadeThrowAtGroup_Enter {
@@ -1643,7 +1643,7 @@ void CombatBehaviorGrenadeThrowAtGroup::Enter() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140889610
+// @f4 0x140889610  game/ai/combat/CombatBehaviorTree.inl:41
 namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1 {
 struct BSFixedString {
     const char* data;
@@ -1675,7 +1675,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1(void* re
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorFunc1
 
-// @f4 0x1408896c0
+// @f4 0x1408896c0  game/ai/combat/CombatBehaviorTree.inl:56
 namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
@@ -1796,7 +1796,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(con
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade
 
-// @f4 0x14088bb10
+// @f4 0x14088bb10  game/ai/combat/CombatDefs.h:146
 namespace ns_CombatHandlePtrProxy_Actor_operator_cast_Actor_CombatBehaviorRangedGrenade {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)

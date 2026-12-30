@@ -33,7 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x1402fce40
+// @f4 0x1402fce40  shared/tesforms/objects/BGSStaticCollection.cpp:264
 namespace ns_BGSStaticCollection_InitItemImpl {
 class MemoryManager {
 public:
@@ -239,7 +239,7 @@ void BGSStaticCollection::InitItemImpl()
 }
 }   // namespace ns_BGSStaticCollection_InitItemImpl
 
-// @f4 0x1402fd9d0
+// @f4 0x1402fd9d0  shared/tesforms/objects/BGSStaticCollection.cpp:465
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSStaticCollection_QueueFiles {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -557,7 +557,7 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
 }   // namespace ns_BGSStaticCollection_QueueFiles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1402fe090
+// @f4 0x1402fe090  shared/tesforms/objects/BGSStaticCollection.cpp:524
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSStaticCollection_Build3D {
@@ -1265,7 +1265,7 @@ BSFadeNode* BGSStaticCollection::Build3D(bool abLOD, bool abMergeShapes) const
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403009e0
+// @f4 0x1403009e0  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd {
 
 
@@ -1357,7 +1357,7 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd
 
-// @f4 0x140301c60
+// @f4 0x140301c60  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 37 (0x25); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -1400,7 +1400,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_ctor
 
-// @f4 0x140302000
+// @f4 0x140302000  shared/tesforms/objects/BGSStaticCollection.cpp:97
 namespace ns_BGSStaticCollection_RootFacade_ctor_uint {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -1452,7 +1452,7 @@ BGSStaticCollection::RootFacade::RootFacade(uint32_t auiHandleCount)
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_ctor_uint
 
-// @f4 0x1403023b0
+// @f4 0x1403023b0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
@@ -1609,7 +1609,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSStaticColle
 template void ConcreteFormFactory<BGSStaticCollection, 37>::ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor
 
-// @f4 0x140302950
+// @f4 0x140302950  Havok/common/base/container/localarray/hklocalarray.h:54
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
     __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
@@ -1643,7 +1643,7 @@ template <class T> hkLocalArray<T>::~hkLocalArray() {
 
 template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
 
-// @f4 0x140302c50
+// @f4 0x140302c50  shared/tesforms/objects/BGSStaticCollection.cpp:452
 namespace ns_QueuedBGSStaticCollection_dtor {
 class NiNode;
 

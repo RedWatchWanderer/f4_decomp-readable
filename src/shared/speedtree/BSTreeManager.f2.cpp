@@ -18,7 +18,7 @@
 #include "types/BSCullingProcess.h"
 #include "enums/etWindType.h"
 
-// @f4 0x140695b50
+// @f4 0x140695b50  shared/speedtree/BSTreeManager.cpp:128
 namespace ns_BSTreeManager_Update {
 // The updater: two enable flags, a pending task, the scale and the time the last update took.
 struct BSTreeManager {
@@ -83,7 +83,7 @@ void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)
 }
 }   // namespace ns_BSTreeManager_Update
 
-// @f4 0x140696160
+// @f4 0x140696160  shared/speedtree/BSTreeManager.cpp:714
 // BSTreeManager::SetWindMagnitude  // src: PDB 1.10.155
 
 
@@ -97,7 +97,7 @@ void BSTreeManager_SetWindMagnitude(BSTreeManager *treeManager, float afWindStre
     BSShaderManager_St->fWindMagnitude = afWindStrength;
 }
 
-// @f4 0x1406968e0
+// @f4 0x1406968e0  shared/speedtree/bstreemanager_static.cxx:41
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -253,7 +253,7 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1406972e0
+// @f4 0x1406972e0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
 class BSTreeNode {
 public:

@@ -4,7 +4,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x1418733a0
+// @f4 0x1418733a0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:39
 namespace ns_hkaSkeletonMapper_dtor {
 // src: PC_PDB_2019 0x1418733a0
 
@@ -29,7 +29,7 @@ hkaSkeletonMapper::~hkaSkeletonMapper()
 }
 }   // namespace ns_hkaSkeletonMapper_dtor
 
-// @f4 0x141874150
+// @f4 0x141874150  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:809
 namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_short_float {
 // src: Havok stack-backed array semantics
 template <typename T>
@@ -124,7 +124,7 @@ void hkaSkeletonMapper::mapPoseLocalSpace(const hkQsTransformf* poseALocalSpaceO
 }
 }   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_short_float
 
-// @f4 0x1418743d0
+// @f4 0x1418743d0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1122
 namespace ns_hkaSkeletonMapper_initializeBindingMaps {
 // Havok 2014.1 hkaBone.h
 class hkaBone
@@ -308,7 +308,7 @@ void hkaSkeletonMapper::initializeBindingMaps( const hkaAnimationBinding* bindin
 }
 }   // namespace ns_hkaSkeletonMapper_initializeBindingMaps
 
-// @f4 0x141874af0
+// @f4 0x141874af0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:908
 namespace ns_hkaSkeletonMapper_checkMapping {
 extern "C" {
     void hkError_messageWarning(int id, const char* msg, const char* file, int line);
@@ -374,7 +374,7 @@ void hkaSkeletonMapperData::checkMapping() const {
 }
 }   // namespace ns_hkaSkeletonMapper_checkMapping
 
-// @f4 0x141874d00
+// @f4 0x141874d00  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:957
 namespace ns_hkaSkeletonMapper_checkMappingLocalSpace {
 // Havok 2014.1 hkLocalArray.h
 template <typename T>
@@ -617,7 +617,7 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& m_ma
 }
 }   // namespace ns_hkaSkeletonMapper_checkMappingLocalSpace
 
-// @f4 0x1418770c0
+// @f4 0x1418770c0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkaSkeleton_Partition {
 
 class hkaSkeleton

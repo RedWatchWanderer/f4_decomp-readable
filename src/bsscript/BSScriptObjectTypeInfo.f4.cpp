@@ -11,7 +11,7 @@
 #include "BSScrapArray.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x1426f45d0
+// @f4 0x1426f45d0  bsscript/BSScriptObjectTypeInfo.cpp:1416
 namespace ns_BSScript_ObjectTypeInfo_ConstructObjectMemberVars {
 struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
@@ -151,7 +151,7 @@ void ObjectTypeInfo::ConstructObjectMemberVars(Variable* apVars) const
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_ConstructObjectMemberVars
 
-// @f4 0x1426f4780
+// @f4 0x1426f4780  bsscript/BSScriptObjectTypeInfo.cpp:1345
 namespace ns_BSScript_ObjectTypeInfo_GetVariableIndex {
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -267,7 +267,7 @@ unsigned int ObjectTypeInfo::GetVariableIndex(const BSFixedString& asName) const
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIndex
 
-// @f4 0x1426f74e0
+// @f4 0x1426f74e0  bsscript/BSScriptObjectTypeInfo.cpp:446
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroupsImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -488,7 +488,7 @@ void ObjectTypeInfo::MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGr
 }   // namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroupsImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426f7790
+// @f4 0x1426f7790  bsscript/BSScriptObjectTypeInfo.cpp:509
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_ObjectTypeInfo_FindOrCreatePropertyGroupForMerge {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -597,7 +597,7 @@ void BSScript::ObjectTypeInfo::FindOrCreatePropertyGroupForMerge(PropertyGroupIn
 }   // namespace ns_BSScript_ObjectTypeInfo_FindOrCreatePropertyGroupForMerge
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426f7b60
+// @f4 0x1426f7b60  bsscript/BSScriptObjectTypeInfo.cpp:458
 namespace ns_BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -762,7 +762,7 @@ int ObjectTypeInfo::MergePropertyGroupLambda::operator()(PropertyGroupData* cons
 }
 }   // namespace ns_BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call
 
-// @f4 0x1426f7e90
+// @f4 0x1426f7e90  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSScriptObjectTypeInfo {
 // src: PC_PDB_2019 0x1426f7e90
@@ -833,7 +833,7 @@ template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::AppendTo<BSFixedSt
 }   // namespace ns_BSTArray_AppendTo_BSScriptObjectTypeInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426f81a0
+// @f4 0x1426f81a0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_PropertyInfo {
 // A script function object with an intrusive reference count.
 class ScriptFunction
@@ -910,7 +910,7 @@ template void BSSwap<BSScript::ObjectTypeInfo::PropertyInfo>(
     BSScript::ObjectTypeInfo::PropertyInfo& at1, BSScript::ObjectTypeInfo::PropertyInfo& at2);
 }   // namespace ns_BSSwap_BSScript_ObjectTypeInfo_PropertyInfo
 
-// @f4 0x1426f9290
+// @f4 0x1426f9290  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo {
 class BSFixedString {
     const char* data;
@@ -972,7 +972,7 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo
 
-// @f4 0x1426f95e0
+// @f4 0x1426f95e0  bsscript/BSScriptObjectTypeInfo.cpp:1498
 namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_VariableInfo {
 class BSFixedString {
     const char* data;
@@ -1091,7 +1091,7 @@ ObjectTypeInfo::PropertyInfo::~PropertyInfo() {
 } // namespace BSScript
 }   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_dtor
 
-// @f4 0x1426fab10
+// @f4 0x1426fab10  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BSScriptObjectTypeInfo {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

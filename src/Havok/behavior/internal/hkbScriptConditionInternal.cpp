@@ -6,7 +6,7 @@
 #include <new>
 #include "hkbContext.h"
 
-// @f4 0x141ef29b0
+// @f4 0x141ef29b0  Havok/behavior/internal/hkbScriptConditionInternal.cpp:16
 extern "C" DWORD hkMonitorStream_m_instance;
 extern "C" const char str_Et[];
 

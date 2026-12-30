@@ -45,7 +45,7 @@
 #include "types/hkCommand.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x1416e36f0
+// @f4 0x1416e36f0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:650
 namespace ns_hknpBodyManager_PropertyBuffer_construct {
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(int) throw();
@@ -110,7 +110,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, v
 }
 }   // namespace ns_hknpBodyManager_PropertyBuffer_construct
 
-// @f4 0x1416e3840
+// @f4 0x1416e3840  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:681
 namespace ns_hknpBodyManager_PropertyBuffer_destruct {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -142,7 +142,7 @@ void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* buffer)
 }
 }   // namespace ns_hknpBodyManager_PropertyBuffer_destruct
 
-// @f4 0x1416e4280
+// @f4 0x1416e4280  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:272
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBodyManager_allocateBody_hknpBodyId {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -192,7 +192,7 @@ hkResult hknpBodyManager::allocateBody(hknpBodyId bodyId)
 }   // namespace ns_hknpBodyManager_allocateBody_hknpBodyId
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e4330
+// @f4 0x1416e4330  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:306
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBodyManager_initializeStaticBody {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -399,7 +399,7 @@ void hknpBodyManager::initializeStaticBody(hknpBody * __restrict body, hknpBodyI
 }   // namespace ns_hknpBodyManager_initializeStaticBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e43c0
+// @f4 0x1416e43c0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:317
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBodyManager_initializeDynamicBody {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -605,7 +605,7 @@ void hknpBodyManager::initializeDynamicBody(hknpBody * __restrict body, hknpBody
 }   // namespace ns_hknpBodyManager_initializeDynamicBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e4450
+// @f4 0x1416e4450  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:346
 namespace ns_hknpBodyManager_freeDestroyedBodyIds {
 struct hknpBodyId
 {
@@ -718,7 +718,7 @@ int hknpBodyManager::freeDestroyedBodyIds()
 }
 }   // namespace ns_hknpBodyManager_freeDestroyedBodyIds
 
-// @f4 0x1416e4550
+// @f4 0x1416e4550  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:403
 namespace ns_hknpBodyManager_rebuildFreeList {
 struct hknpBody {
     uint32_t next;
@@ -766,7 +766,7 @@ void hknpBodyManager::rebuildFreeList()
 }
 }   // namespace ns_hknpBodyManager_rebuildFreeList
 
-// @f4 0x1416e45e0
+// @f4 0x1416e45e0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:327
 namespace ns_hknpBodyManager_getBodyCinfo {
 class hknpWorld;
 class hknpMotionManager;
@@ -859,7 +859,7 @@ void hknpBodyManager::getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo& cinfoOut) c
 }
 }   // namespace ns_hknpBodyManager_getBodyCinfo
 
-// @f4 0x1416e4820
+// @f4 0x1416e4820  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:948
 namespace ns_hknpBodyManager_findBodyByName {
 int32_t hkString_strCmp(const char* a, const char* b);
 
@@ -914,7 +914,7 @@ SlotIndex hknpBodyManager::hknpBodyManager_findBodyByName(const char* name) cons
 }
 }   // namespace ns_hknpBodyManager_findBodyByName
 
-// @f4 0x1416e48e0
+// @f4 0x1416e48e0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:686
 namespace ns_hknpBodyManager_clearProperty {
 // src: PC_PDB_2019 0x1416e48e0
 // hknpBodyManager::clearProperty: drops the body's property of the given key (clears its occupancy bit), when the
@@ -960,7 +960,7 @@ void hknpBodyManager::clearProperty(hknpBodyId bodyId, hkUint16 key)
 }
 }   // namespace ns_hknpBodyManager_clearProperty
 
-// @f4 0x1416e4940
+// @f4 0x1416e4940  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:714
 namespace ns_hknpBodyManager_clearPropertyFromAllBodies {
 struct Key {
     uint32_t unk00;
@@ -993,7 +993,7 @@ void hknpBodyManager::clearPropertyFromAllBodies(uint16_t key)
 }
 }   // namespace ns_hknpBodyManager_clearPropertyFromAllBodies
 
-// @f4 0x1416e49a0
+// @f4 0x1416e49a0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:701
 namespace ns_hknpBodyManager_clearAllPropertiesFromBody {
 class hknpWorld;
 class hknpMotionManager;
@@ -1040,7 +1040,7 @@ void hknpBodyManager::clearAllPropertiesFromBody(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBodyManager_clearAllPropertiesFromBody
 
-// @f4 0x1416e4a60
+// @f4 0x1416e4a60  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:724
 namespace ns_hknpBodyManager_clearAllPropertiesFromAllBodies {
 struct hknpBodyManager {
   struct PropertyBuffer {
@@ -1064,7 +1064,7 @@ void hknpBodyManager::clearAllPropertiesFromAllBodies() {
 }
 }   // namespace ns_hknpBodyManager_clearAllPropertiesFromAllBodies
 
-// @f4 0x1416e4b20
+// @f4 0x1416e4b20  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:392
 // The active-body array held at +0x68 in hknpBodyManager.  // src: PDB 1.10.155
 struct ActiveBodyArray
 {
@@ -1090,7 +1090,7 @@ ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
     return array;
 }
 
-// @f4 0x1416e4b50
+// @f4 0x1416e4b50  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:383
 namespace ns_hknpBodyManager_prefetchActiveBodies {
 
 struct hknpBodyManager
@@ -1119,7 +1119,7 @@ void hknpBodyManager::prefetchActiveBodies()
 }
 }   // namespace ns_hknpBodyManager_prefetchActiveBodies
 
-// @f4 0x1416e4b80
+// @f4 0x1416e4b80  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:433
 namespace ns_hknpBodyManager_rebuildActiveBodyArray {
 struct hknpBody {
     uint8_t unk00[0x40];
@@ -1159,7 +1159,7 @@ void hknpBodyManager::rebuildActiveBodyArray()
 }
 }   // namespace ns_hknpBodyManager_rebuildActiveBodyArray
 
-// @f4 0x1416e4be0
+// @f4 0x1416e4be0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:448
 namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap {
 struct hknpBody
 {
@@ -1207,7 +1207,7 @@ void hknpBodyManager::hknpBodyManager_rebuildBodyIdToCellIndexMap()
 }
 }   // namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap
 
-// @f4 0x1416e4c60
+// @f4 0x1416e4c60  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:468
 
 // A 144-byte source record; its vector at +0x50 is gathered.
 struct SourceRecord
@@ -1262,7 +1262,7 @@ void Gatherer::hknpBodyManager_updatePreviousAabbsOfActiveBodies()
 	}
 }
 
-// @f4 0x1416e4d20
+// @f4 0x1416e4d20  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:493
 struct Body
 {
 	char pad00[0x40];
@@ -1319,13 +1319,13 @@ void World::hknpBodyManager_resetPreviousAabbsAndFlagsOfStaticBodies()
 	}
 }
 
-// @f4 0x1416e4db0
+// @f4 0x1416e4db0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:795
 // Does nothing (an empty override or callback).
 void hknpBodyManager_checkConsistency()
 {
 }
 
-// @f4 0x1416e4dc0
+// @f4 0x1416e4dc0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:961
 namespace ns_hknpBodyManager_ScheduledBodyChange_clear {
 struct ScheduledBodyChange
 {
@@ -1345,7 +1345,7 @@ void ScheduledBodyChange::clear()
 }
 }   // namespace ns_hknpBodyManager_ScheduledBodyChange_clear
 
-// @f4 0x1416e4de0
+// @f4 0x1416e4de0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:565
 namespace ns_hknpBodyManager_addActiveBodyGroup {
 
 
@@ -1415,7 +1415,7 @@ void hknpBodyManager::addActiveBodyGroup(hknpBodyId firstId)
 }
 }   // namespace ns_hknpBodyManager_addActiveBodyGroup
 
-// @f4 0x1416e4e80
+// @f4 0x1416e4e80  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:626
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBodyManager_removeActiveBodyGroup {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1578,7 +1578,7 @@ void hknpBodyManager::removeActiveBodyGroup(hknpBodyId firstId)
 }   // namespace ns_hknpBodyManager_removeActiveBodyGroup
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e4f10
+// @f4 0x1416e4f10  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:517
 namespace ns_hknpBodyManager_addSingleBodyToActiveGroup {
 
 
@@ -1625,7 +1625,7 @@ void hknpBodyManager::addSingleBodyToActiveGroup(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBodyManager_addSingleBodyToActiveGroup
 
-// @f4 0x1416e4f80
+// @f4 0x1416e4f80  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:538
 namespace ns_hknpBodyManager_addBodyGroupToActiveGroup {
 struct hknpBody
 {
@@ -1685,7 +1685,7 @@ void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId first
 }
 }   // namespace ns_hknpBodyManager_addBodyGroupToActiveGroup
 
-// @f4 0x1416e5010
+// @f4 0x1416e5010  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:596
 namespace ns_hknpBodyManager_removeSingleBodyFromActiveList {
 struct hknpBodyIdBaseDiscriminant {};
 
@@ -1760,7 +1760,7 @@ void hknpBodyManager::removeSingleBodyFromActiveList(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpBodyManager_removeSingleBodyFromActiveList
 
-// @f4 0x1416e5090
+// @f4 0x1416e5090  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:743
 namespace ns_hknpBodyManager_appendToPendingAddList {
 // src: PC_PDB_2019 (hknpBodyId)
 
@@ -1854,7 +1854,7 @@ void hknpBodyManager::appendToPendingAddList(const hknpBodyId* ids, int numIds, 
 }
 }   // namespace ns_hknpBodyManager_appendToPendingAddList
 
-// @f4 0x1416e5200
+// @f4 0x1416e5200  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:783
 namespace ns_hknpBodyManager_clearPendingAddLists {
 class hknpWorld;
 
@@ -1899,7 +1899,7 @@ void hknpBodyManager::clearPendingAddLists()
 }
 }   // namespace ns_hknpBodyManager_clearPendingAddLists
 
-// @f4 0x1416e5250
+// @f4 0x1416e5250  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:734
 namespace ns_hknpBodyManager_clearAllScheduledBodyChanges {
 struct hknpBodyManager
 {
@@ -1933,31 +1933,31 @@ void hknpBodyManager::clearAllScheduledBodyChanges()
 }
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges
 
-// @f4 0x1416e52b0
+// @f4 0x1416e52b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // src: REASONED returns the larger of two signed integers.
 int MaximumSignedInt(int a, int b) {
     return a > b ? a : b;
 }
 
-// @f4 0x1416e52c0
+// @f4 0x1416e52c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // src: REASONED returns the smaller of two signed integers.
 int MinimumSignedInt(int a, int b) {
     return a < b ? a : b;
 }
 
-// @f4 0x1416e52d0
+// @f4 0x1416e52d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // src: REASONED returns the smaller of two unsigned integers.
 unsigned MinimumUnsignedInt(unsigned a, unsigned b) {
     return a < b ? a : b;
 }
 
-// @f4 0x1416e52e0
+// @f4 0x1416e52e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // src: REASONED returns the larger of two unsigned integers.
 unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
     return a > b ? a : b;
 }
 
-// @f4 0x1416e52f0
+// @f4 0x1416e52f0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:217
 namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
@@ -1973,7 +1973,7 @@ void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
-// @f4 0x1416e5300
+// @f4 0x1416e5300  Havok/common/base/memory/allocator/hkMemoryAllocator.h:223
 namespace ns_hkMemoryAllocator_blockFree_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
@@ -1990,13 +1990,13 @@ void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 
-// @f4 0x1416e5310
+// @f4 0x1416e5310  Havok/common/base/container/array/hkArrayUtil.inl:15
 // Does nothing (an empty override or callback).
 void hkArrayUtil_construct_hkAabb16()
 {
 }
 
-// @f4 0x1416e5320
+// @f4 0x1416e5320  Havok/common/base/container/bitfield/hkBitField.inl:578
 // The source array.  src: reasoned name
 struct Src
 {
@@ -2030,25 +2030,25 @@ void hkBitFieldBase_copy(Dst* dst, Src* src)
     } while (--n);
 }
 
-// @f4 0x1416e5360
+// @f4 0x1416e5360  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hknpBodyManager_ScheduledBodyChange()
 {
 }
 
-// @f4 0x1416e5370
+// @f4 0x1416e5370  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkAabb16()
 {
 }
 
-// @f4 0x1416e5380
+// @f4 0x1416e5380  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hknpBody()
 {
 }
 
-// @f4 0x1416e5390
+// @f4 0x1416e5390  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_hknpBody {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2069,7 +2069,7 @@ void* hkAlignedAllocate_hknpBody(unsigned int alignment, unsigned int numberOfOb
 }
 }   // namespace ns_hkAlignedAllocate_hknpBody
 
-// @f4 0x1416e53d0
+// @f4 0x1416e53d0  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_hknpBody {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2086,7 +2086,7 @@ void hkAlignedDeallocate_hknpBody(void* ptr) {
 }
 }   // namespace ns_hkAlignedDeallocate_hknpBody
 
-// @f4 0x1416e5400
+// @f4 0x1416e5400  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockAlloc_unsigned_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2111,7 +2111,7 @@ void* hkMemHeapBlockAlloc_unsigned_char(unsigned int n)
 }
 }   // namespace ns_hkMemHeapBlockAlloc_unsigned_char
 
-// @f4 0x1416e5430
+// @f4 0x1416e5430  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockFree_unsigned_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2132,7 +2132,7 @@ extern "C" void hkMemHeapBlockFree_unsigned_char(void* t, uint32_t n)
 }
 }   // namespace ns_hkMemHeapBlockFree_unsigned_char
 
-// @f4 0x1416e5570
+// @f4 0x1416e5570  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_ushort {
 // The table this map is built from.  src: reasoned name
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -2157,7 +2157,7 @@ Map::Map(int32_t nelem) : m_pData(NULL), m_uiSize(0), m_uiIndex(0xFFFFFFFF)
 }
 }   // namespace ns_hkMap_ctor_ushort
 
-// @f4 0x1416e55c0
+// @f4 0x1416e55c0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_ushort {
 void hkMapBase_init_ushort(void* apThis);
 
@@ -2168,7 +2168,7 @@ void* hkMapBase_ctor_ushort(void* apThis)
 }
 }   // namespace ns_hkMapBase_ctor_ushort
 
-// @f4 0x1416e5620
+// @f4 0x1416e5620  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpBodyManager {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -2189,7 +2189,7 @@ void hkArray_dtor_hknpBodyManager(hkArray48* self) {
 }
 }   // namespace ns_hkArray_dtor_hknpBodyManager
 
-// @f4 0x1416e5680
+// @f4 0x1416e5680  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -2225,7 +2225,7 @@ void SixteenByteArray::hkArray_hkAabb16_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416e56e0
+// @f4 0x1416e56e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_dtor {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -2250,7 +2250,7 @@ void Arr::Clear() {
 }
 }   // namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416e5790
+// @f4 0x1416e5790  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_new_ushort {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2278,7 +2278,7 @@ void* hkMapBase_operator_new_ushort()
 }
 }   // namespace ns_hkMapBase_operator_new_ushort
 
-// @f4 0x1416e57f0
+// @f4 0x1416e57f0  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_delete_ushort {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2309,7 +2309,7 @@ void hkMapBase_operator_delete_ushort(void* p)
 }
 }   // namespace ns_hkMapBase_operator_delete_ushort
 
-// @f4 0x1416e5850
+// @f4 0x1416e5850  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
@@ -2327,7 +2327,7 @@ void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(
 }
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate
 
-// @f4 0x1416e58a0
+// @f4 0x1416e58a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate {
 
 struct hkMemoryAllocator
@@ -2356,7 +2356,7 @@ void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate
 
-// @f4 0x1416e5900
+// @f4 0x1416e5900  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBody_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
@@ -2374,7 +2374,7 @@ void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hknpBody_clearAndDeallocate
 
-// @f4 0x1416e5950
+// @f4 0x1416e5950  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkAabb16_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -2396,7 +2396,7 @@ int32_t* hkArrayBase_hkAabb16_reserve(hkArray16* self, int32_t* res, void* alloc
 }
 }   // namespace ns_hkArrayBase_hkAabb16_reserve
 
-// @f4 0x1416e59c0
+// @f4 0x1416e59c0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkAabb16_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -2411,7 +2411,7 @@ void hkArrayBase_hkAabb16_setSize(hkArray16* self, void* alloc, int numElem) {
 }
 }   // namespace ns_hkArrayBase_hkAabb16_setSize
 
-// @f4 0x1416e5b50
+// @f4 0x1416e5b50  Havok/common/base/container/pointermap/hkMap.cxx:56
 void hkMapBase_clear_ushort(int64_t *self)
 
 {
@@ -2448,7 +2448,7 @@ void hkMapBase_clear_ushort(int64_t *self)
 
 }
 
-// @f4 0x1416e5b90
+// @f4 0x1416e5b90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -2488,7 +2488,7 @@ void LocalArray::hkArray_clearAndDeallocate_hknpBodyManager()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpBodyManager
 
-// @f4 0x1416e5bf0
+// @f4 0x1416e5bf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -2510,7 +2510,7 @@ void hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArraySt
 }
 }   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1416e5c50
+// @f4 0x1416e5c50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_clearAndDeallocate {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -2535,7 +2535,7 @@ void Arr::Clear() {
 }
 }   // namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1416e5cb0
+// @f4 0x1416e5cb0  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_ushort {
 extern "C" void hkMapBase_clear_ushort(void* self);
 
@@ -2562,7 +2562,7 @@ extern "C" void hkMapBase_clearAndDeallocate_ushort(Cls* self, void* alloc)
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_ushort
 
-// @f4 0x1416e5da0
+// @f4 0x1416e5da0  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_ushort {
 struct Cls {
     uint8_t* data;
@@ -2593,7 +2593,7 @@ extern "C" int64_t hkMapBase_findKey_ushort(Cls* self, uint16_t key)
 }
 }   // namespace ns_hkMapBase_findKey_ushort
 
-// @f4 0x1416e5e00
+// @f4 0x1416e5e00  Havok/common/base/container/pointermap/hkMap.cxx:167
 namespace ns_hkMapBase_findOrInsertKey_ushort {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2686,7 +2686,7 @@ public:
 template Dummy* hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapOperations<unsigned short> >::findOrInsertKey(hkMemoryAllocator& alloc, unsigned short key, hknpBodyManager::PropertyBuffer* def);
 }   // namespace ns_hkMapBase_findOrInsertKey_ushort
 
-// @f4 0x1416e5ec0
+// @f4 0x1416e5ec0  Havok/common/base/container/pointermap/hkMap.cxx:200
 namespace ns_hkMapBase_get_ushort {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -2767,7 +2767,7 @@ public:
 template hkResult hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapOperations<unsigned short> >::get(unsigned short key, hknpBodyManager::PropertyBuffer** out) const;
 }   // namespace ns_hkMapBase_get_ushort
 
-// @f4 0x1416e6080
+// @f4 0x1416e6080  Havok/common/base/container/pointermap/hkMap.cxx:212
 struct HashEntry {
     uint16_t key;
     uint8_t pad02[6];
@@ -2798,7 +2798,7 @@ void* HashTable::hkMapBase_getWithDefault_ushort(uint16_t key, void* defaultValu
     return defaultValue;
 }
 
-// @f4 0x1416e6110
+// @f4 0x1416e6110  Havok/common/base/container/pointermap/hkMap.h:125
 namespace ns_hkMapBase_hasKey_ushort {
 uint64_t hkMapBase_findKey_ushort(uint64_t, uint32_t);
 
@@ -2811,7 +2811,7 @@ uint64_t hkMapBase_hasKey_ushort(uint64_t arg1, uint64_t arg2, uint64_t key)
 }
 }   // namespace ns_hkMapBase_hasKey_ushort
 
-// @f4 0x1416e6150
+// @f4 0x1416e6150  Havok/common/base/container/pointermap/hkMap.cxx:39
 namespace ns_hkMapBase_init_ushort {
 struct Entry
 {
@@ -2846,7 +2846,7 @@ void hkMapBase_init_ushort(Result* result, Entry* ptr, uint32_t sizeInBytes)
 }
 }   // namespace ns_hkMapBase_init_ushort
 
-// @f4 0x1416e61a0
+// @f4 0x1416e61a0  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_insert_ushort {
 // Reference: FNV hkarrayutil.cpp open-addressed map insertion; target ushort keys and 64-bit values.
 struct Allocator;
@@ -2855,7 +2855,7 @@ struct Map {Entry* entries;int countFlags,mask;void hkMapBase_resizeTable_ushort
 int Map::hkMapBase_insert_ushort(Allocator& alloc,unsigned short key,unsigned __int64 val){int count=countFlags&0x7fffffff;if(count+count>mask){int result;hkMapBase_resizeTable_ushort(&result,alloc,mask+mask+2);}unsigned int i;int newKey=1;for(i=((unsigned int)(key>>4)*0x9e3779b1)&mask;entries[i].key!=0xffff;i=(i+1)&mask){if(entries[i].key==key){newKey=0;break;}}countFlags+=newKey;entries[i].key=key;entries[i].value=val;return newKey;}
 }   // namespace ns_hkMapBase_insert_ushort
 
-// @f4 0x1416e6270
+// @f4 0x1416e6270  Havok/common/base/container/pointermap/hkMap.cxx:371
 namespace ns_hkMapBase_isOk_ushort {
 
 
@@ -2909,7 +2909,7 @@ public:
 template hkBool hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapOperations<unsigned short> >::isOk() const;
 }   // namespace ns_hkMapBase_isOk_ushort
 
-// @f4 0x1416e6360
+// @f4 0x1416e6360  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations {
 // The container this function works on: an open-addressed table whose buckets are 16 bytes
 // (a 16-bit key at +0, where 0xffff marks an empty bucket, and a payload at +8), with an
@@ -2955,7 +2955,7 @@ unsigned int* hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperat
 }
 }   // namespace ns_hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations
 
-// @f4 0x1416e63c0
+// @f4 0x1416e63c0  Havok/common/base/container/pointermap/hkMap.cxx:236
 namespace ns_hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -3033,7 +3033,7 @@ public:
 template void hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapOperations<unsigned short> >::remove(Dummy* it);
 }   // namespace ns_hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_Dummy
 
-// @f4 0x1416e64b0
+// @f4 0x1416e64b0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -3050,7 +3050,7 @@ int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray32* self, in
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve
 
-// @f4 0x1416e6520
+// @f4 0x1416e6520  Havok/common/base/container/pointermap/hkMap.cxx:316
 void* hkMapBase_resizeTable_ushort(void* a1, int* out, void* a2, int cap);
 
 void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
@@ -3063,7 +3063,7 @@ void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
     return hkMapBase_resizeTable_ushort(self, &out, alloc, cap);
 }
 
-// @f4 0x1416e6550
+// @f4 0x1416e6550  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_ushort {
 // src: PC_PDB_2019 0x1416e6550 hkMapBase<u16,PropertyBuffer*,...>::resizeTable
 struct hkResult { int res; };
@@ -3096,7 +3096,7 @@ hkResult* hkMapBase_resizeTable_ushort(hkMapU16* self, hkResult* ret, hkMemoryAl
 }
 }   // namespace ns_hkMapBase_resizeTable_ushort
 
-// @f4 0x1416e66b0
+// @f4 0x1416e66b0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -3112,7 +3112,7 @@ void hkArray_hkAabb16_hkContainerHeapAllocator_setSize(hkArray16* self, int numE
 }
 }   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_setSize
 
-// @f4 0x1416e6710
+// @f4 0x1416e6710  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hknpBodyManager {
 struct hkStringPtr {
     void* m_stringAndFlag;
@@ -3159,7 +3159,7 @@ void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int new
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hknpBodyManager
 
-// @f4 0x1416e67e0
+// @f4 0x1416e67e0  Havok/common/base/container/pointermap/hkMap.cxx:124
 namespace ns_hkMapBase_tryInsert_ushort {
 struct hknpBodyManager { struct PropertyBuffer; };
 

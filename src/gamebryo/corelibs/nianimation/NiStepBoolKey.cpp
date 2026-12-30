@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x141c4fef0
+// @f4 0x141c4fef0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:23
 namespace ns_NiStepBoolKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_35)();
 extern void* NiAnimationKey_ms_curves_35;
@@ -55,7 +55,7 @@ uint32_t NiStepBoolKey_RegisterLoader()
 }
 }   // namespace ns_NiStepBoolKey_RegisterLoader
 
-// @f4 0x141c4ffb0
+// @f4 0x141c4ffb0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:28
 extern "C" {
 void NiStepBoolKey_Interpolate(void);
 void NiStepBoolKey_Equal(void);
@@ -83,11 +83,11 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_inserts[idx] = (void*)&NiStepBoolKey_Insert;
 }
 
-// @f4 0x141c50130
+// @f4 0x141c50130  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:132
 void NiBoolKey_SaveBinary(void* self, void** e);
 void ProcessElements(void* self, void** p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiBoolKey_SaveBinary(self, p + i); }
 
-// @f4 0x141c50190
+// @f4 0x141c50190  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:51
 namespace ns_NiStepBoolKey_Copy {
 struct Record { unsigned id; unsigned char flag; };
 
@@ -98,7 +98,7 @@ void NiStepBoolKey_Copy(Record* pkNewKey, const Record* pkOrigKey)
 }
 }   // namespace ns_NiStepBoolKey_Copy
 
-// @f4 0x141c50250
+// @f4 0x141c50250  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:65
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -117,7 +117,7 @@ void NiStepBoolKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c50450
+// @f4 0x141c50450  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:40
 namespace ns_NiStepBoolKey_Interpolate {
 struct Entry { unsigned unknown; unsigned char value; };
 extern const float real_3f800000;
@@ -131,7 +131,7 @@ void NiStepBoolKey_Interpolate(float fTime, const Entry* pKey0, const Entry* pKe
 }
 }   // namespace ns_NiStepBoolKey_Interpolate
 
-// @f4 0x141c50490
+// @f4 0x141c50490  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:23
 namespace ns_NiStepBoolKeyautoloader_ctor {
 struct NiStepBoolKeyautoloader;
 extern int NiStepBoolKeyautoloaderresult;
@@ -175,7 +175,7 @@ void* NiStepBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x141c50550
+// @f4 0x141c50550  gamebryo/corelibs/nianimation/NiStepBoolKey.inl:28
 namespace ns_NiStepBoolKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolKey_Equal();
@@ -187,7 +187,7 @@ void NiStepBoolKey_Equal(void)
 }
 }   // namespace ns_NiStepBoolKey_Equal
 
-// @f4 0x141c50560
+// @f4 0x141c50560  gamebryo/corelibs/nianimation/NiStepBoolKey.inl:34
 namespace ns_NiStepBoolKey_FillDerivedVals {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -196,7 +196,7 @@ void NiStepBoolKey_FillDerivedVals()
 }
 }   // namespace ns_NiStepBoolKey_FillDerivedVals
 
-// @f4 0x142af2130
+// @f4 0x142af2130  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:23
 namespace ns_init_theNiStepBoolKeyautoloader {
 extern uint32_t NiStepBoolKeyautoloaderresult;
 uint32_t NiStepBoolKey_RegisterLoader();

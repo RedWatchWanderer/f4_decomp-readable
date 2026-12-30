@@ -14,7 +14,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkLocalFrameCollector.h"
 
-// @f4 0x14198b590
+// @f4 0x14198b590  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:13
 namespace ns_hkLocalFrame_getTransformToRoot {
 struct hkTransformf {
     uint8_t unk00[0x40];
@@ -54,7 +54,7 @@ void hkLocalFrame::getTransformToRoot(void* transform)
 }
 }   // namespace ns_hkLocalFrame_getTransformToRoot
 
-// @f4 0x14198b620
+// @f4 0x14198b620  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:36
 namespace ns_hkLocalFrame_getPositionInRoot {
 typedef void (*Callback0V)(void);
 typedef uint64_t (*Callback1R)(uint64_t);
@@ -76,7 +76,7 @@ void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
 }
 }   // namespace ns_hkLocalFrame_getPositionInRoot
 
-// @f4 0x14198b690
+// @f4 0x14198b690  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:51
 namespace ns_hkLocalFrame_getLocalPosition {
 // src: PC_PDB_2019 0x14198b690
 // hkLocalFrame::getLocalPosition
@@ -107,7 +107,7 @@ void hkLocalFrame::getLocalPosition(hkVector4f& position) const
 }
 }   // namespace ns_hkLocalFrame_getLocalPosition
 
-// @f4 0x14198b6c0
+// @f4 0x14198b6c0  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:62
 namespace ns_hkLocalFrame_getDescendants {
 typedef float hkReal;
 
@@ -151,7 +151,7 @@ void hkLocalFrame::getDescendants(hkArrayBase<const hkLocalFrame*>& descendants,
 }
 }   // namespace ns_hkLocalFrame_getDescendants
 
-// @f4 0x14198b8a0
+// @f4 0x14198b8a0  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:98
 struct SourceData {
     uint8_t unknown000[0x10];
     __m128 unknown010;
@@ -168,7 +168,7 @@ void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destinatio
     destination[3] = source->unknown040;
 }
 
-// @f4 0x14198b8d0
+// @f4 0x14198b8d0  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:103
 namespace ns_hkSimpleLocalFrame_setLocalTransform {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -187,7 +187,7 @@ void hkSimpleLocalFrame_setLocalTransform(hkSimpleLocalFrame* object, const hkTr
 }
 }   // namespace ns_hkSimpleLocalFrame_setLocalTransform
 
-// @f4 0x14198b900
+// @f4 0x14198b900  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:108
 namespace ns_hkSimpleLocalFrame_getLocalPosition {
 
 class hkTransformf
@@ -215,7 +215,7 @@ void hkSimpleLocalFrame::getLocalPosition(hkVector4f& position) const
 }
 }   // namespace ns_hkSimpleLocalFrame_getLocalPosition
 
-// @f4 0x14198b910
+// @f4 0x14198b910  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:113
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -259,7 +259,7 @@ void hkSimpleLocalFrame::getNearbyFrames(hkVector4f const & target, float maxDis
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14198ba10
+// @f4 0x14198ba10  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:155
 // src: PC_PDB_2019 0x14198ba10  virtual int hkSimpleLocalFrame::getNumChildFrames() const
 struct hkSimpleLocalFrame_getNumChildFrames
 {
@@ -273,7 +273,7 @@ int hkSimpleLocalFrame_getNumChildFrames::get() const
     return value;
 }
 
-// @f4 0x14198ba20
+// @f4 0x14198ba20  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:160
 namespace ns_hkSimpleLocalFrame_getChildFrame {
 // src: PC_PDB_2019 0x14198ba20
 //
@@ -296,7 +296,7 @@ hkLocalFrame* hkSimpleLocalFrame::getChildFrame(int i) const
 }
 }   // namespace ns_hkSimpleLocalFrame_getChildFrame
 
-// @f4 0x14198ba40
+// @f4 0x14198ba40  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:139
 namespace ns_hkSimpleLocalFrame_setGroup {
 struct hkSimpleLocalFrame;
 
@@ -355,7 +355,7 @@ void hkSimpleLocalFrame_setGroup(hkSimpleLocalFrame* apArg1, void* group)
 }
 }   // namespace ns_hkSimpleLocalFrame_setGroup
 
-// @f4 0x14198bb10
+// @f4 0x14198bb10  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:133
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -399,7 +399,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkSimpleLocalFrame_scalar_deleting_dtor
 
-// @f4 0x14198bbe0
+// @f4 0x14198bbe0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkLocalFrame_pushBack {
 
 class hkArrayUtil
@@ -445,7 +445,7 @@ public:
 template void hkArrayBase<const hkLocalFrame*>::_pushBack(hkMemoryAllocator& alloc, const hkLocalFrame* const& t);
 }   // namespace ns_hkArrayBase_hkLocalFrame_pushBack
 
-// @f4 0x14198bc40
+// @f4 0x14198bc40  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:172
 namespace ns_hkSimpleLocalFrame_getGroup {
 struct hkSimpleLocalFrame
 {
@@ -459,7 +459,7 @@ __int64 hkSimpleLocalFrame_getGroup(const hkSimpleLocalFrame* p)
 }
 }   // namespace ns_hkSimpleLocalFrame_getGroup
 
-// @f4 0x14198bc50
+// @f4 0x14198bc50  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:157
 struct UnkObject {
     uint8_t unk00[0x70];
     uint64_t unk70;
@@ -470,7 +470,7 @@ uint64_t hkSimpleLocalFrame_getName(UnkObject* obj)
     return obj->unk70 & ~1ull;
 }
 
-// @f4 0x14198bc60
+// @f4 0x14198bc60  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:160
 namespace ns_hkSimpleLocalFrame_getParentFrame {
 struct hkSimpleLocalFrame
 {
@@ -485,7 +485,7 @@ __int64 hkSimpleLocalFrame::hkSimpleLocalFrame_getParentFrame()
 }
 }   // namespace ns_hkSimpleLocalFrame_getParentFrame
 
-// @f4 0x14198bc70
+// @f4 0x14198bc70  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:163
 namespace ns_hkSimpleLocalFrame_setParentFrame {
 class hkLocalFrame;
 class hkSimpleLocalFrame { public: unsigned __int64 prefix[11]; const hkLocalFrame* m_parentFrame; virtual void setParentFrame(const hkLocalFrame*); };

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de86e0
+// @f4 0x141de86e0  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:185
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthkbTransformVectorModifier(void* apThis)
 		hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de8700
+// @f4 0x141de8700  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:191
 namespace ns_cleanupLoadedObjecthkbTransformVectorModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkbTransformVectorModifier(hkbTransformVectorModifier* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbTransformVectorModifier
 
-// @f4 0x141de8710
+// @f4 0x141de8710  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:195
 namespace ns_getVtablehkbTransformVectorModifier {
 // src: PC_PDB_2019 0x141de8710
 // No name is bound to this address in the shared symbol map, so the entry keeps
@@ -62,7 +62,7 @@ void* getVtablehkbTransformVectorModifier()
 }
 }   // namespace ns_getVtablehkbTransformVectorModifier
 
-// @f4 0x142b002b0
+// @f4 0x142b002b0  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:175
 extern const char hkbTransformVectorModifier_Default[];
 extern unsigned char hkbTransformVectorModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -75,7 +75,7 @@ void init_hkbTransformVectorModifierClass()
     hkClass_ctor(hkbTransformVectorModifierClass, "hkbTransformVectorModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbTransformVectorModifierClass_Members, 8, hkbTransformVectorModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b00320
+// @f4 0x142b00320  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierReflection.cpp:217
 extern const void* hkbTransformVectorModifierTypeInfo;
 extern const void* hkbTransformVectorModifierTypeInfo_m_scopedName;
 extern void (*hkbTransformVectorModifierTypeInfo_m_finishLoadedObjectFunction)();

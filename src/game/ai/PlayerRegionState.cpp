@@ -13,7 +13,7 @@
 #include "shared/NiRefObj.h"
 #include "BSReadWriteLock.h"
 
-// @f4 0x140f01870
+// @f4 0x140f01870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -26,7 +26,7 @@ bool PlayerRegionState_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_PlayerRegionState_lambda_3917b636_operator_call
 
-// @f4 0x140f018c0
+// @f4 0x140f018c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerRegionState_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -53,7 +53,7 @@ bool PlayerRegionState_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_PlayerRegionState_lambda_4b841932_operator_call
 
-// @f4 0x140f01a00
+// @f4 0x140f01a00  game/ai/PlayerRegionState.cpp:63
 namespace ns_PlayerRegionState_dtor {
 uint64_t BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(uint64_t, uint64_t);
 uint64_t PlayerRegionState_Data_dtor(uint64_t);
@@ -89,7 +89,7 @@ uint64_t PlayerRegionState_dtor(uint64_t self)
 }
 }   // namespace ns_PlayerRegionState_dtor
 
-// @f4 0x140f01c20
+// @f4 0x140f01c20  game/ai/PlayerRegionState.cpp:343
 namespace ns_PlayerRegionState_GetRegionSoundsCopy {
 
 // Holds a read lock for its lifetime.
@@ -136,7 +136,7 @@ void PlayerRegionState::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& arOu
 }
 }   // namespace ns_PlayerRegionState_GetRegionSoundsCopy
 
-// @f4 0x140f023a0
+// @f4 0x140f023a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerRegionState_lambda_fe015366_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -149,7 +149,7 @@ bool PlayerRegionState_lambda_fe015366_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_PlayerRegionState_lambda_fe015366_operator_call
 
-// @f4 0x140f02420
+// @f4 0x140f02420  bsmain/BSQueuedResourceCollection.h:216
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, void* item, uint32_t id);
@@ -172,7 +172,7 @@ bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* 
     return false;
 }
 
-// @f4 0x140f024b0
+// @f4 0x140f024b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -185,7 +185,7 @@ bool PlayerRegionState_lambda_4afbf95b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayerRegionState_lambda_4afbf95b_operator_call
 
-// @f4 0x140f024d0
+// @f4 0x140f024d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -197,7 +197,7 @@ bool PlayerRegionState_lambda_4afbf95b_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerRegionState_lambda_4afbf95b_helper_func_cdecl
 
-// @f4 0x140f02520
+// @f4 0x140f02520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerRegionState_lambda_917d5d84_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -217,7 +217,7 @@ bool PlayerRegionState_lambda_917d5d84_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_PlayerRegionState_lambda_917d5d84_operator_call
 
-// @f4 0x140f02570
+// @f4 0x140f02570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl {
 struct Asset
 {
@@ -253,7 +253,7 @@ bool PlayerRegionState_lambda_917d5d84_helper_func_cdecl(Asset* const& aHandle)
 }
 }   // namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl
 
-// @f4 0x140f02640
+// @f4 0x140f02640  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_TESRegionSound {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -367,7 +367,7 @@ bool BSTArray_CopyTo_TESRegionSound(const Unknown_Array* source, Unknown_Array* 
 }
 }   // namespace ns_BSTArray_CopyTo_TESRegionSound
 
-// @f4 0x140f027d0
+// @f4 0x140f027d0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_TESRegion {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
@@ -491,7 +491,7 @@ void* ScalarDeletingDestructor(PlayerRegionState* object, unsigned int flags)
 }
 }   // namespace ns_PlayerRegionState_scalar_deleting_dtor
 
-// @f4 0x140f02aa0
+// @f4 0x140f02aa0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add {
 // vftable of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -532,7 +532,7 @@ uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRe
 }
 }   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f02b00
+// @f4 0x140f02b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized {
 struct TESRegion;  // TESRegion
 
@@ -550,7 +550,7 @@ uint32_t TESRegionPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140f02ba0
+// @f4 0x140f02ba0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -585,7 +585,7 @@ bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142aacf60
+// @f4 0x142aacf60  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState();
 int atexit_atonexit(void (*callback)());
@@ -603,7 +603,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState);
 }
 
-// @f4 0x142aacf90
+// @f4 0x142aacf90  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -612,7 +612,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aacfa0
+// @f4 0x142aacfa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState();
@@ -623,7 +623,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState
 
-// @f4 0x142aacfb0
+// @f4 0x142aacfb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState();
@@ -634,7 +634,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerR
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState
 
-// @f4 0x142aacfc0
+// @f4 0x142aacfc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState();
@@ -645,7 +645,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionSt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState
 
-// @f4 0x142aacfd0
+// @f4 0x142aacfd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState();
@@ -656,7 +656,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionStat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState
 
-// @f4 0x142aacfe0
+// @f4 0x142aacfe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState();
@@ -667,7 +667,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState
 
-// @f4 0x142aacff0
+// @f4 0x142aacff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerRegionState {
 extern float DEG_1_PlayerRegionState;
 extern float real_41700000;
@@ -679,7 +679,7 @@ void init_DEG_15_PlayerRegionState()
 }
 }   // namespace ns_init_DEG_15_PlayerRegionState
 
-// @f4 0x142aad010
+// @f4 0x142aad010  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PlayerRegionState;
 extern float DEG_1_PlayerRegionState;
 
@@ -688,7 +688,7 @@ void init_DEG_1_PlayerRegionState()
     DEG_1_PlayerRegionState = DEG_TO_RAD_PlayerRegionState;
 }
 
-// @f4 0x142aad030
+// @f4 0x142aad030  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PlayerRegionState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -697,7 +697,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerRegionState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerRegionState, 0);
 }
 
-// @f4 0x142aad040
+// @f4 0x142aad040  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState {
 extern float fHk2BSScaleSC_PlayerRegionState;
 extern float fBS2HkScaleSC_PlayerRegionState;
@@ -709,7 +709,7 @@ float init_bhkConvert_fBS2HkScaleSC_PlayerRegionState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState
 
-// @f4 0x142aad060
+// @f4 0x142aad060  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState {
 extern float DEG_15_PlayerRegionState;
 extern float fMaxAngleToConsiderForwardC_PlayerRegionState;
@@ -720,7 +720,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState
 
-// @f4 0x142aad080
+// @f4 0x142aad080  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PlayerRegionState {
 extern float DEG_1_PlayerRegionState;
 extern float fSmallAngleS_PlayerRegionState;
@@ -731,7 +731,7 @@ void init_Movement_Constants_fSmallAngleS_PlayerRegionState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PlayerRegionState
 
-// @f4 0x142aad0a0
+// @f4 0x142aad0a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState {
 extern float DEG_1_PlayerRegionState;
 extern float fSmallAngleSpeedS_PlayerRegionState;
@@ -742,7 +742,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerRegionState
 
-// @f4 0x142aad0c0
+// @f4 0x142aad0c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerRegionState {
 extern float fBS2HkScaleSC_PlayerRegionState;
 extern float vBS2HkScaleSC_PlayerRegionState;
@@ -757,7 +757,7 @@ void init_bhkConvert_vBS2HkScaleSC_PlayerRegionState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerRegionState
 
-// @f4 0x142aad0f0
+// @f4 0x142aad0f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerRegionState {
 extern float fHk2BSScaleSC_PlayerRegionState;
 extern float vHk2BSScaleSC_PlayerRegionState;

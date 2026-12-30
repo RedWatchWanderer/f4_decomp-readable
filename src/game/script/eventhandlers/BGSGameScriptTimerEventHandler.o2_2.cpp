@@ -10,7 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "types/Calendar.h"
 
-// @f4 0x14146d670
+// @f4 0x14146d670  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:522
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_TimerEventHandler_WaitLatent {
 // TimerEventHandler::WaitLatent: AutoMemContext(0x12) over the TLS memory context, a BSAutoLock over WaitTimerLock and
@@ -236,7 +236,7 @@ namespace GameScript
 }   // namespace ns_GameScript_TimerEventHandler_WaitLatent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14146d820
+// @f4 0x14146d820  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:542
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_TimerEventHandler_WaitMenuModeLatent {
 // TimerEventHandler::WaitMenuModeLatent: AutoMemContext(0x12) over the TLS memory context, a BSAutoLock over WaitTimerLock and
@@ -462,7 +462,7 @@ namespace GameScript
 }   // namespace ns_GameScript_TimerEventHandler_WaitMenuModeLatent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14146d9d0
+// @f4 0x14146d9d0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:562
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_TimerEventHandler_WaitGameTimeLatent {
 // TimerEventHandler::WaitGameTimeLatent: AutoMemContext(0x12) over the TLS memory context, a BSAutoLock over WaitTimerLock and
@@ -691,7 +691,7 @@ namespace GameScript
 }   // namespace ns_GameScript_TimerEventHandler_WaitGameTimeLatent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14146db90
+// @f4 0x14146db90  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:582
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_TimerEventHandler_StartTimer {
 // TimerEventHandler::StartTimer: restarts the object's timer with this ID in the timer queue, or queues a new one.
@@ -994,7 +994,7 @@ namespace GameScript
 }   // namespace ns_GameScript_TimerEventHandler_StartTimer
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14146dfc0
+// @f4 0x14146dfc0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:644
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_TimerEventHandler_StartGameTimeTimer {
 // TimerEventHandler::StartGameTimeTimer: restarts the object's game-time timer with this ID, or queues a new one.

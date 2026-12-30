@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_SysAllocStatic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14203aa40
+// @f4 0x14203aa40  Scaleform/kernel/sf_sysalloc.h:166
 namespace ns_Scaleform_SysAllocPaged_ctor {
 struct SysAllocPaged;
 
@@ -19,7 +19,7 @@ SysAllocPaged* Scaleform_SysAllocPaged_ctor(SysAllocPaged* apArg1)
 }
 }   // namespace ns_Scaleform_SysAllocPaged_ctor
 
-// @f4 0x14203aa50
+// @f4 0x14203aa50  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:34
 extern uint8_t Scaleform_SysAllocStatic_vftable[];
 extern void Scaleform_SysAllocStatic_AddMemSegment(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
@@ -53,7 +53,7 @@ uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,in
   return self;
 }
 
-// @f4 0x14203ab20
+// @f4 0x14203ab20  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:50
 namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2 {
 extern void* Scaleform_SysAllocStatic_vftable;
 
@@ -130,7 +130,7 @@ void* Scaleform_SysAllocStatic_scalar_deleting_dtor(SysAllocStatic* apArg1, unsi
 }
 }   // namespace ns_Scaleform_SysAllocStatic_scalar_deleting_dtor
 
-// @f4 0x14203abe0
+// @f4 0x14203abe0  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:59
 namespace ns_Scaleform_SysAllocStatic_AddMemSegment {
 namespace Scaleform {
 
@@ -188,7 +188,7 @@ void SysAllocStatic::AddMemSegment(void* mem, unsigned __int64 size)
 }
 }   // namespace ns_Scaleform_SysAllocStatic_AddMemSegment
 
-// @f4 0x14203ac50
+// @f4 0x14203ac50  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:86
 namespace ns_Scaleform_SysAllocStatic_Alloc {
 struct SysAllocStatic;
 
@@ -207,7 +207,7 @@ void Scaleform_SysAllocStatic_Alloc(SysAllocStatic* apArg1, void* size, void* al
 }
 }   // namespace ns_Scaleform_SysAllocStatic_Alloc
 
-// @f4 0x14203ac70
+// @f4 0x14203ac70  Scaleform/kernel/sf_sysalloc.h:186
 namespace ns_Scaleform_SysAllocPaged_AllocSysDirect {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -220,7 +220,7 @@ int BGSActionData::Scaleform_SysAllocPaged_AllocSysDirect() {
 }
 }   // namespace ns_Scaleform_SysAllocPaged_AllocSysDirect
 
-// @f4 0x14203ac80
+// @f4 0x14203ac80  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:115
 namespace ns_Scaleform_SysAllocStatic_Free {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_SysAllocStatic.cpp, SysAllocStatic::Free
 // src: PC_PDB_2019 0x14203ac80
@@ -287,14 +287,14 @@ bool SysAllocStatic::Free(void* ptr, UPInt size, UPInt alignment)
 } // Scaleform
 }   // namespace ns_Scaleform_SysAllocStatic_Free
 
-// @f4 0x14203ad00
+// @f4 0x14203ad00  Scaleform/kernel/sf_sysalloc.h:187
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_SysAllocPaged_FreeSysDirect()
 {
     return false;
 }
 
-// @f4 0x14203ad10
+// @f4 0x14203ad10  Scaleform/kernel/sf_sysalloc.h:189
 namespace ns_Scaleform_SysAllocPaged_GetBase {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -307,7 +307,7 @@ int BGSActionData::Scaleform_SysAllocPaged_GetBase() {
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetBase
 
-// @f4 0x14203ad20
+// @f4 0x14203ad20  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:141
 struct Slot
 {
     uint64_t unk00;
@@ -358,7 +358,7 @@ uint64_t Scaleform_SysAllocStatic_GetBase(Container* container)
     return result;
 }
 
-// @f4 0x14203ad60
+// @f4 0x14203ad60  Scaleform/kernel/sf_sysalloc.h:192
 namespace ns_Scaleform_SysAllocPaged_GetFootprint {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -371,7 +371,7 @@ int BGSActionData::Scaleform_SysAllocPaged_GetFootprint() {
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetFootprint
 
-// @f4 0x14203ad70
+// @f4 0x14203ad70  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:169
 namespace ns_Scaleform_SysAllocStatic_GetFootprint {
 struct SysAllocStatic;
 
@@ -388,7 +388,7 @@ void* Scaleform_SysAllocStatic_GetFootprint(SysAllocStatic* apArg1)
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetFootprint
 
-// @f4 0x14203ad80
+// @f4 0x14203ad80  Scaleform/kernel/heappt/HeapPT_AllocLite.h:152
 namespace ns_Scaleform_HeapPT_AllocLite_GetFreeBytes {
 // src: PC_PDB_2019 0x14203ad80
 //
@@ -416,7 +416,7 @@ unsigned __int64 Scaleform::HeapPT::AllocLite::GetFreeBytes() const
 }
 }   // namespace ns_Scaleform_HeapPT_AllocLite_GetFreeBytes
 
-// @f4 0x14203ad90
+// @f4 0x14203ad90  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:76
 namespace ns_Scaleform_SysAllocStatic_GetInfo {
 struct SysAllocStatic;
 struct AllocLite;
@@ -455,7 +455,7 @@ int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* i)
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetInfo
 
-// @f4 0x14203adb0
+// @f4 0x14203adb0  Scaleform/kernel/heappt/HeapPT_AllocLite.h:151
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -476,7 +476,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HeapPT_AllocLite_GetMi
     return form;
 }
 
-// @f4 0x14203adc0
+// @f4 0x14203adc0  Scaleform/kernel/sf_sysalloc.h:190
 namespace ns_Scaleform_SysAllocPaged_GetSize {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -489,7 +489,7 @@ int BGSActionData::Scaleform_SysAllocPaged_GetSize() {
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetSize
 
-// @f4 0x14203add0
+// @f4 0x14203add0  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:157
 namespace ns_Scaleform_SysAllocStatic_GetSize {
 // src: PC_PDB_2019 0x14203add0
 namespace Scaleform
@@ -541,7 +541,7 @@ unsigned __int64 SysAllocStatic::GetSize() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_SysAllocStatic_GetSize
 
-// @f4 0x14203ae40
+// @f4 0x14203ae40  Scaleform/kernel/sf_sysalloc.h:193
 namespace ns_Scaleform_SysAllocPaged_GetUsedSpace {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -554,7 +554,7 @@ int BGSActionData::Scaleform_SysAllocPaged_GetUsedSpace() {
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetUsedSpace
 
-// @f4 0x14203ae50
+// @f4 0x14203ae50  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:175
 namespace ns_Scaleform_SysAllocStatic_GetUsedSpace {
 struct AllocLite
 {
@@ -624,14 +624,14 @@ uint64_t Scaleform_SysAllocStatic_GetUsedSpace(SysAllocStatic* obj)
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetUsedSpace
 
-// @f4 0x14203ae70
+// @f4 0x14203ae70  Scaleform/kernel/sf_sysalloc.h:180
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_SysAllocPaged_ReallocInPlace()
 {
     return false;
 }
 
-// @f4 0x14203ae80
+// @f4 0x14203ae80  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:95
 namespace ns_Scaleform_SysAllocStatic_ReallocInPlace {
 namespace Scaleform
 {
@@ -688,12 +688,12 @@ bool SysAllocStatic::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsi
 }
 }   // namespace ns_Scaleform_SysAllocStatic_ReallocInPlace
 
-// @f4 0x14203af20
+// @f4 0x14203af20  Scaleform/kernel/sf_sysalloc.h:194
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SysAllocPaged_VisitMem() {
 }
 
-// @f4 0x14203af30
+// @f4 0x14203af30  Scaleform/kernel/heappt/HeapPT_SysAllocStatic.cpp:133
 namespace ns_Scaleform_SysAllocStatic_VisitMem {
 struct SysAllocStatic;
 
@@ -711,7 +711,7 @@ void Scaleform_SysAllocStatic_VisitMem(SysAllocStatic* apArg1, void* visitor)
 }
 }   // namespace ns_Scaleform_SysAllocStatic_VisitMem
 
-// @f4 0x14203af40
+// @f4 0x14203af40  Scaleform/kernel/sf_sysalloc.h:195
 // Empty stub: returns immediately without touching any state.
 void Scaleform_SysAllocPaged_VisitSegments() {
 }

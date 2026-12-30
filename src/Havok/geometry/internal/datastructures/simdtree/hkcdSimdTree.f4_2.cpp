@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[64]; }
 
-// @f4 0x141837e80
+// @f4 0x141837e80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:971
 #pragma push_macro("HKCD_CHECK_ERROR")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

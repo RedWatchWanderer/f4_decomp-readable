@@ -9,7 +9,7 @@
 #include "shared/CFilter.h"
 #include "types/bhkICharOrientationController.h"
 
-// @f4 0x141e173f0
+// @f4 0x141e173f0  bshavok/bhkQuadOrientationController.cpp:539
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -7,7 +7,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 
-// @f4 0x1405911d0
+// @f4 0x1405911d0  shared/tesforms/character/BGSScene.cpp:2346
 namespace ns_BGSScene_FindCenterPointFunctor_operator_call {
 class TESObjectREFR;
 class TESQuest;

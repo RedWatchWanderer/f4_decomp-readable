@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkxMeshSection.h"
 
-// @f4 0x141a88060
+// @f4 0x141a88060  Havok/common/scenedata/mesh/hkxMesh.cpp:18
 // src: PC_PDB_2019 0x141a88060
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];

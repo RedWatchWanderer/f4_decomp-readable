@@ -3,7 +3,7 @@
 #include <float.h>
 #include "enums/BSContainer.h"
 
-// @f4 0x1402a2c70
+// @f4 0x1402a2c70  shared/tesforms/character/BGSCharacterMorph.cpp:41
 struct FloatCompareStruct
 {
     float field_00;
@@ -35,7 +35,7 @@ extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct
     return false;
 }
 
-// @f4 0x1402a3060
+// @f4 0x1402a3060  shared/tesforms/character/BGSCharacterMorph.cpp:87
 struct MorphPoint {
   float x, y, z;
 };
@@ -92,7 +92,7 @@ void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &arStream) {
     morph.extra[1] = 0.0f;
 }
 
-// @f4 0x1402a3730
+// @f4 0x1402a3730  shared/tesforms/character/BGSCharacterMorph.cpp:155
 struct Arg2;
 struct Object;
 struct Type2_0;

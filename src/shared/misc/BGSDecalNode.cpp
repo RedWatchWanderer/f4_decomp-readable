@@ -24,7 +24,7 @@
 #include "types/SkinnedDecalCSData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14018a5d0
+// @f4 0x14018a5d0  shared/misc/BGSDecalNode.cpp:239
 namespace ns_BGSDecalNode_CreateClone {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 void BGSDecalManager_CreateDecalNode(void*, int, int);
@@ -35,13 +35,13 @@ void BGSDecalNode_CreateClone()
 }
 }   // namespace ns_BGSDecalNode_CreateClone
 
-// @f4 0x14018a5f0
+// @f4 0x14018a5f0  shared/misc/BGSDecalNode.cpp:255
 // Does nothing (an empty override or callback).
 void BGSDecalNode_CopyMembers()
 {
 }
 
-// @f4 0x14018a8e0
+// @f4 0x14018a8e0  shared/misc/BGSDecalNode.cpp:82
 struct Obj
 {
     void** m_pVt;
@@ -56,7 +56,7 @@ void BGSDecalNode_AttachChildEffect(void* self, Obj* apDecal, bool bFirstAvail)
     NiNode_AttachChild(self, ((VFunc)apDecal->m_pVt[0x2c])(apDecal), bFirstAvail);
 }
 
-// @f4 0x14018a920
+// @f4 0x14018a920  shared/misc/BGSDecalNode.cpp:189
 namespace ns_BGSDecalNode_RemoveTempDecals {
 void RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(uint64_t* object, uint64_t* source, uint64_t* output, uint8_t flag);
 
@@ -78,7 +78,7 @@ void BGSDecalNode::RemoveTempDecals(uint64_t apAVObj)
 }
 }   // namespace ns_BGSDecalNode_RemoveTempDecals
 
-// @f4 0x14018a960
+// @f4 0x14018a960  shared/misc/BGSDecalNode.cpp:182
 namespace ns_BGSDecalNode_RemoveFromDecalList {
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(uint64_t* object, uint64_t* source, uint64_t* output, uint8_t flag);
 
@@ -100,7 +100,7 @@ void BGSDecalNode::RemoveFromDecalList(uint64_t apDecal)
 }
 }   // namespace ns_BGSDecalNode_RemoveFromDecalList
 
-// @f4 0x14018a9a0
+// @f4 0x14018a9a0  shared/misc/BGSDecalNode.cpp:195
 namespace ns_BGSDecalNode_DetachChildEffect {
 struct Object;
 struct BGSDecalNode;
@@ -222,7 +222,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
 }
 }   // namespace ns_BGSDecalNode_DetachChildEffect
 
-// @f4 0x14018aa50
+// @f4 0x14018aa50  shared/misc/BGSDecalNode.cpp:201
 namespace ns_BGSDecalNode_DetachChildEffect_NiPointer {
 class BSTempEffect;
 struct BGSDecalNode;
@@ -349,7 +349,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 }
 }   // namespace ns_BGSDecalNode_DetachChildEffect_NiPointer
 
-// @f4 0x14018ab00
+// @f4 0x14018ab00  shared/misc/BGSDecalNode.cpp:213
 // rewrite: select (insights buffy-p48)
 
 // src: PC_PDB_2019 0x14018ab00 (declaration types; members are read and written at byte offsets)
@@ -397,13 +397,13 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     }
 }
 
-// @f4 0x14018aba0
+// @f4 0x14018aba0  shared/misc/BGSDecalNode.cpp:247
 // Does nothing (an empty override or callback).
 void BGSDecalNode_ProcessClone()
 {
 }
 
-// @f4 0x14018abb0
+// @f4 0x14018abb0  shared/misc/BGSDecalNode.cpp:68
 namespace ns_BGSDecalNode_AddDecal {
 // A reference-counted engine object (refCount at +8); the third virtual returns its type descriptor.
 class BSTempEffect {
@@ -476,7 +476,7 @@ void BGSDecalNode::AddDecal(BSTempEffect* apDecal)
 }
 }   // namespace ns_BGSDecalNode_AddDecal
 
-// @f4 0x14018acc0
+// @f4 0x14018acc0  shared/misc/BGSDecalNode.cpp:265
 namespace ns_BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex {
 
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
@@ -534,7 +534,7 @@ unsigned int BGSDecalNode::GetOldestSkinnedDecalCreationFrameIndex(unsigned int&
 }
 }   // namespace ns_BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex
 
-// @f4 0x14018ada0
+// @f4 0x14018ada0  shared/misc/BGSDecalNode.cpp:168
 namespace ns_BGSDecalNode_FadeSkinnedDecalAtIndex {
 extern "C" void* BSTempEffectGeometryDecal_ms_RTTI;
 extern "C" void BSTempEffectGeometryDecal_StartFading(void* self);
@@ -571,7 +571,7 @@ extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(BGSDecalNode* self, uint32_
 }
 }   // namespace ns_BGSDecalNode_FadeSkinnedDecalAtIndex
 
-// @f4 0x14018ae10
+// @f4 0x14018ae10  shared/misc/BGSDecalNode.cpp:145
 namespace ns_RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor {
 
 
@@ -683,7 +683,7 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveDecalFunctor>(
     const RemoveDecalFunctor& arFunctor, bool bSkinnedNode);
 }   // namespace ns_RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor
 
-// @f4 0x14018af70
+// @f4 0x14018af70  shared/misc/BGSDecalNode.cpp:145
 namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor {
 // The class names and the RTTI test are from the symbols; the field at +0x48 and the manager's counter at +0x10
 // are reasoned names (guesses).
@@ -795,7 +795,7 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveTempDecalFunctor>(
     const RemoveTempDecalFunctor& arFunctor, bool bSkinnedNode);
 }   // namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor
 
-// @f4 0x14018b0d0
+// @f4 0x14018b0d0  bscore/BSTArray.inl:629
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -827,7 +827,7 @@ unsigned int BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEff
     return index;
 }
 
-// @f4 0x14018b190
+// @f4 0x14018b190  gamebryo/corelibs/nimain/NiAVObject.h:63
 namespace ns_NiAVObject_operator_delete {
 class MemoryManager;
 
@@ -846,7 +846,7 @@ void NiAVObject_operator_delete(void* ptr)
 }
 }   // namespace ns_NiAVObject_operator_delete
 
-// @f4 0x14018b230
+// @f4 0x14018b230  shared/misc/BGSDecalNode.cpp:116
 namespace ns_RemoveTempDecalFunctor_operator_call {
 struct BSTempEffect {
     virtual void Unk_00();
@@ -907,7 +907,7 @@ void* BGSDecalNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14018b300
+// @f4 0x14018b300  bscore/BSTArray.inl:602
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode {
 // BSTArray<uint, BSTArrayHeapAllocator>
 struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -925,7 +925,7 @@ uint32_t UintArray::Add(uint32_t&& amValue)
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Add_BGSDecalNode
 
-// @f4 0x14018b370
+// @f4 0x14018b370  shared/misc/BGSDecalNode.h:47
 namespace ns_BGSDecalNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BGSDecalNode_ms_RTTI;
@@ -942,7 +942,7 @@ const NiRTTI* BGSDecalNode::GetRTTI() const
 }
 }   // namespace ns_BGSDecalNode_GetRTTI
 
-// @f4 0x14018b380
+// @f4 0x14018b380  shared/tempeffects/BSTempEffectGeometryDecal.h:148
 // movzx eax, byte ptr [rcx + 0xca]. // src: reasoned name
 
 unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
@@ -950,7 +950,7 @@ unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
     return *(unsigned char *)&((fields::BSTempEffectGeometryDecal *)self)->bFading;
 }
 
-// @f4 0x14018b390
+// @f4 0x14018b390  gamebryo/corelibs/nimain/NiNode.h:122
 class BGSDecalNode;
 
 BGSDecalNode* NiNode_IsNode_BGSDecalNode(BGSDecalNode* self)
@@ -958,7 +958,7 @@ BGSDecalNode* NiNode_IsNode_BGSDecalNode(BGSDecalNode* self)
     return self;
 }
 
-// @f4 0x14018b3a0
+// @f4 0x14018b3a0  gamebryo/corelibs/nimain/NiNode.h:123
 namespace ns_NiNode_IsNode_BGSDecalNode_2 {
 class BGSDecalNode;
 
@@ -968,7 +968,7 @@ BGSDecalNode* NiNode_IsNode_BGSDecalNode_2(BGSDecalNode* self)
 }
 }   // namespace ns_NiNode_IsNode_BGSDecalNode_2
 
-// @f4 0x14018b3b0
+// @f4 0x14018b3b0  gamebryo/corelibs/nimain/NiAVObject.inl:392
 struct C {
     long long unk00;
     long long unk08;
@@ -1005,7 +1005,7 @@ unsigned int NiAVObject_IsVisualObjectI(C* self)
     return self->unkbc;
 }
 
-// @f4 0x14018b3c0
+// @f4 0x14018b3c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<uint, BSTArrayHeapAllocator>
 struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1019,7 +1019,7 @@ void UintArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14018b460
+// @f4 0x14018b460  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast_BGSDecalNode {
 // BSTArray<uint, BSTArrayHeapAllocator>
 struct UintArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1036,7 +1036,7 @@ void UintArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast(uint32_t 
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_RemoveFast_BGSDecalNode
 
-// @f4 0x1429ae0c0
+// @f4 0x1429ae0c0  shared/misc/BGSDecalNode.cpp:31
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BGSDecalNode_ms_RTTI;

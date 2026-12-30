@@ -15,7 +15,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
 
-// @f4 0x140bdacb0
+// @f4 0x140bdacb0  game/interface/menus/VATSMenu.cpp:2357
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_VATSMenuPrivate_VatsMenuObj_SelectTarget {

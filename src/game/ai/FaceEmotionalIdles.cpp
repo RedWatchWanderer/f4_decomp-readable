@@ -12,7 +12,7 @@
 #include "MemoryManager.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 
-// @f4 0x1409c1030
+// @f4 0x1409c1030  game/ai/FaceEmotionalIdles.cpp:628
 struct Object
 {
     Object* FaceEmotionalIdles_InstanceData_ctor();
@@ -27,7 +27,7 @@ Object* Object::FaceEmotionalIdles_InstanceData_ctor()
     return this;
 }
 
-// @f4 0x1409c1040
+// @f4 0x1409c1040  game/ai/FaceEmotionalIdles.cpp:630
 namespace ns_FaceEmotionalIdles_InstanceData_dtor {
 void ReleaseInternalHandle_uint(int index);
 
@@ -37,7 +37,7 @@ void FaceEmotionalIdles_InstanceData_dtor(unsigned* value)
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_dtor
 
-// @f4 0x1409c1050
+// @f4 0x1409c1050  game/ai/FaceEmotionalIdles.cpp:636
 namespace ns_FaceEmotionalIdles_InstanceData_ctor_2 {
 // src: reasoned name. The fields this function touches.
 struct InstanceData {
@@ -53,7 +53,7 @@ InstanceData* FaceEmotionalIdles_InstanceData_ctor_2(InstanceData* record, Insta
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_ctor_2
 
-// @f4 0x1409c1070
+// @f4 0x1409c1070  game/ai/FaceEmotionalIdles.cpp:642
 namespace ns_FaceEmotionalIdles_InstanceData_operator_assign {
 void ReleaseInternalHandle_uint(uint32_t handle);  // releases a handle
 
@@ -73,7 +73,7 @@ HeldHandle* FaceEmotionalIdles_InstanceData_operator_assign(HeldHandle* held, He
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_operator_assign
 
-// @f4 0x1409c10b0
+// @f4 0x1409c10b0  game/ai/FaceEmotionalIdles.cpp:657
 void ReleaseInternalHandle_uint(uint32_t id);  // releases the old id
 uint32_t RetrieveInternalHandle_FaceEmotionalIdles();         // takes a new id
 
@@ -86,7 +86,7 @@ int32_t FaceEmotionalIdles_RequestInstanceHandle(uint32_t* id)
     return (fresh != 0xffffffff) - 1;
 }
 
-// @f4 0x1409c10e0
+// @f4 0x1409c10e0  game/ai/FaceEmotionalIdles.cpp:682
 namespace ns_FaceEmotionalIdles_TransitionToState {
 struct GraphState {
   unsigned active;
@@ -165,7 +165,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
 }
 }   // namespace ns_FaceEmotionalIdles_TransitionToState
 
-// @f4 0x1409c1330
+// @f4 0x1409c1330  game/ai/FaceEmotionalIdles.cpp:871
 namespace ns_FaceEmotionalIdles_GetValuesForState {
 struct Record {
     uint32_t words[0x36];
@@ -190,7 +190,7 @@ bool FaceEmotionalIdles_GetValuesForState(uint64_t* arState, Record* apInto)
 }
 }   // namespace ns_FaceEmotionalIdles_GetValuesForState
 
-// @f4 0x1409c1400
+// @f4 0x1409c1400  game/ai/FaceEmotionalIdles.cpp:740
 namespace ns_FaceEmotionalIdles_TransitionForDialogue {
 namespace BSStringPool
 {
@@ -305,7 +305,7 @@ namespace FaceEmotionalIdles
 }
 }   // namespace ns_FaceEmotionalIdles_TransitionForDialogue
 
-// @f4 0x1409c15c0
+// @f4 0x1409c15c0  game/ai/FaceEmotionalIdles.cpp:666
 namespace ns_FaceEmotionalIdles_UpdateInstance {
 namespace FaceEmotionalIdles
 {
@@ -349,7 +349,7 @@ void FaceEmotionalIdles::UpdateInstance(float* apCurrentValues, InstanceData con
 }
 }   // namespace ns_FaceEmotionalIdles_UpdateInstance
 
-// @f4 0x1409c1640
+// @f4 0x1409c1640  game/ai/FaceEmotionalIdles.cpp:781
 namespace ns_FaceEmotionalIdles_InitSDM {
 // src: reasoned name. One 0x24-byte slot of a fixed table: its id first.
 struct NumberedSlot {
@@ -372,7 +372,7 @@ void FaceEmotionalIdles_InitSDM()
 }
 }   // namespace ns_FaceEmotionalIdles_InitSDM
 
-// @f4 0x1409c1680
+// @f4 0x1409c1680  game/ai/FaceEmotionalIdles.cpp:859
 namespace ns_FaceEmotionalIdles_KillSDM {
 void FreeRawData();
 
@@ -383,7 +383,7 @@ void FaceEmotionalIdles_KillSDM(void)
 }
 }   // namespace ns_FaceEmotionalIdles_KillSDM
 
-// @f4 0x1409c1690
+// @f4 0x1409c1690  game/ai/FaceEmotionalIdles.cpp:885
 namespace ns_FaceEmotionalIdles_GetCurrentExpression {
 // One slot of the shared face-morph pool: the row index the slot currently
 // names, the slot kind, and the rest of the per-slot state.
@@ -434,7 +434,7 @@ BSFixedString* FaceEmotionalIdles_GetCurrentExpression(uint32_t* arData)
 }
 }   // namespace ns_FaceEmotionalIdles_GetCurrentExpression
 
-// @f4 0x1409c1720
+// @f4 0x1409c1720  game/ai/FaceEmotionalIdles.cpp:461
 namespace ns_PickNewTransition {
 // src: PC_PDB_2019 0x1409c1720
 struct InternalInstanceData
@@ -480,7 +480,7 @@ void PickNewTransition(InternalInstanceData& arData)
 }
 }   // namespace ns_PickNewTransition
 
-// @f4 0x1409c1800
+// @f4 0x1409c1800  game/ai/FaceEmotionalIdles.cpp:93
 namespace ns_StartBlendInState {
 struct TargetStruct
 {
@@ -501,7 +501,7 @@ extern "C" void StartBlendInState(uint32_t auiState, uint32_t* apSourceTransitio
 }
 }   // namespace ns_StartBlendInState
 
-// @f4 0x1409c1a20
+// @f4 0x1409c1a20  game/ai/FaceEmotionalIdles.cpp:163
 namespace ns_BlendIn {
 namespace
 {
@@ -553,7 +553,7 @@ namespace
 }
 }   // namespace ns_BlendIn
 
-// @f4 0x1409c1a60
+// @f4 0x1409c1a60  game/ai/FaceEmotionalIdles.cpp:175
 namespace ns_StartSinusoidState {
 namespace BSRandom { unsigned int UnsignedInt(); }
 struct SinusoidState { unsigned int id; unsigned int elapsed; unsigned int frequency; float amplitude; };
@@ -576,7 +576,7 @@ void StartSinusoidState(unsigned int auiState, void* apSourceTransitionData, Int
 }
 }   // namespace ns_StartSinusoidState
 
-// @f4 0x1409c1ac0
+// @f4 0x1409c1ac0  game/ai/FaceEmotionalIdles.cpp:189
 namespace ns_Sinusoid {
 extern float* state_pStateDataA;
 extern const float TWOPI_FaceEmotionalIdles; // TWOPI
@@ -645,7 +645,7 @@ namespace
 }
 }   // namespace ns_Sinusoid
 
-// @f4 0x1409c1cd0
+// @f4 0x1409c1cd0  game/ai/FaceEmotionalIdles.cpp:228
 // Fills a message record: kind 2, the given id, no flags, and the value read from the pointer.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -665,7 +665,7 @@ void StartMaintainState(uint32_t id, const uint32_t* value, Message* message)
     message->value = *value;
 }
 
-// @f4 0x1409c1d00
+// @f4 0x1409c1d00  game/ai/FaceEmotionalIdles.cpp:237
 namespace ns_Maintain {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 
@@ -695,7 +695,7 @@ unsigned __int64 Maintain(void* apCurrentValues, InternalInstanceData& arData, f
 }
 }   // namespace ns_Maintain
 
-// @f4 0x1409c1d60
+// @f4 0x1409c1d60  game/ai/FaceEmotionalIdles.cpp:252
 namespace ns_StartDialogueState {
 struct TargetStruct
 {
@@ -717,7 +717,7 @@ extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransiti
 }
 }   // namespace ns_StartDialogueState
 
-// @f4 0x1409c1d90
+// @f4 0x1409c1d90  game/ai/FaceEmotionalIdles.cpp:259
 extern "C" float real_3f800000;
 
 struct StartMaintainThenBlendState_Struct {
@@ -743,7 +743,7 @@ extern "C" void StartMaintainThenBlendState(uint32_t ecx, uint32_t* rdx, StartMa
     }
 }
 
-// @f4 0x1409c1de0
+// @f4 0x1409c1de0  game/ai/FaceEmotionalIdles.cpp:274
 namespace ns_MaintainThenBlend {
 namespace
 {
@@ -805,7 +805,7 @@ namespace
 }
 }   // namespace ns_MaintainThenBlend
 
-// @f4 0x1409c1e50
+// @f4 0x1409c1e50  game/ai/FaceEmotionalIdles.cpp:297
 namespace ns_EnterCatmullRomSplineStart {
 // src: PC_PDB_2019 0x1409c1e50
 
@@ -855,7 +855,7 @@ namespace
 }
 }   // namespace ns_EnterCatmullRomSplineStart
 
-// @f4 0x1409c1ea0
+// @f4 0x1409c1ea0  game/ai/FaceEmotionalIdles.cpp:315
 struct Src
 {
     float    m_f0;
@@ -886,7 +886,7 @@ void EnterCatmullRomSplineContinue(uint32_t auiState, Src* src, Dst* dst)
     dst->m_u0 = auiState;
 }
 
-// @f4 0x1409c1ee0
+// @f4 0x1409c1ee0  game/ai/FaceEmotionalIdles.cpp:332
 namespace ns_EnterCatmullRomSplineEnd {
 // src: PDB 1.10.155
 struct InternalInstanceData
@@ -912,7 +912,7 @@ void EnterCatmullRomSplineEnd(unsigned int auiState, unsigned int *apSourceTrans
 }
 }   // namespace ns_EnterCatmullRomSplineEnd
 
-// @f4 0x1409c1f20
+// @f4 0x1409c1f20  game/ai/FaceEmotionalIdles.cpp:351
 namespace ns_CatmullRomInterpolate {
 union ChannelValue {
     float scalar;
@@ -960,7 +960,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
 }
 }   // namespace ns_CatmullRomInterpolate
 
-// @f4 0x1409c2340
+// @f4 0x1409c2340  game/ai/FaceEmotionalIdles.cpp:411
 namespace ns_CatmullRomSplineEnd {
 // src: reasoned name. A tracked value: an id, a part at +8, the value at +0xc and a limit at +0x10.
 struct LimitedValue {
@@ -984,7 +984,7 @@ uint32_t CatmullRomSplineEnd_float_InternalInstanceData(void* apCurrentValues, L
 }
 }   // namespace ns_CatmullRomSplineEnd
 
-// @f4 0x1409c2390
+// @f4 0x1409c2390  game/ai/FaceEmotionalIdles.cpp:424
 namespace ns_CatmullRomSplineStartOrContinue {
 enum StateTransitionResult {
     STATE_TRANSITION_CONTINUE = 0,
@@ -1048,7 +1048,7 @@ StateTransitionResult CatmullRomSplineStartOrContinue(
 }
 }   // namespace ns_CatmullRomSplineStartOrContinue
 
-// @f4 0x1409c24c0
+// @f4 0x1409c24c0  game/ai/FaceEmotionalIdles.cpp:507
 namespace ns_RetrieveInternalHandle_FaceEmotionalIdles {
 extern BSSpinLock ProtectInternalDataLock;
 
@@ -1103,7 +1103,7 @@ uint32_t RetrieveInternalHandle_FaceEmotionalIdles()
 }
 }   // namespace ns_RetrieveInternalHandle_FaceEmotionalIdles
 
-// @f4 0x1409c2550
+// @f4 0x1409c2550  game/ai/FaceEmotionalIdles.cpp:539
 namespace ns_ReleaseInternalHandle_uint {
 struct Slot {
     uint32_t f[9];
@@ -1126,7 +1126,7 @@ void __fastcall ReleaseInternalHandle_uint(uint32_t auiHandle) {
 }
 }   // namespace ns_ReleaseInternalHandle_uint
 
-// @f4 0x1409c27e0
+// @f4 0x1409c27e0  game/ai/FaceEmotionalIdles.cpp:612
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* arg);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
@@ -1176,7 +1176,7 @@ extern "C" void FreeRawData()
     state_pTransitionData = nullptr;
 }
 
-// @f4 0x1409c28e0
+// @f4 0x1409c28e0  game/ai/FaceEmotionalIdles.cpp:788
 namespace ns_FaceEmotionalIdles_ReplaceStateValues {
 extern unsigned int state_uiNumStates;   // state count
 extern BSFixedString *state_pStateNamesA; // state names
@@ -1198,7 +1198,7 @@ void FaceEmotionalIdles::ReplaceStateValues(const char *apStateName, float *afVa
 }
 }   // namespace ns_FaceEmotionalIdles_ReplaceStateValues
 
-// @f4 0x1409c2a40
+// @f4 0x1409c2a40  game/ai/FaceEmotionalIdles.cpp:800
 namespace ns_FaceEmotionalIdles_FillPhonemesAndModifiersFromStates {
 
 extern void LipSynchUtility_UpdateOldPhoneme(unsigned int auiPhoneme, const float *apData,
@@ -1297,7 +1297,7 @@ void* BSFixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BSFixedString_vector_deleting_dtor
 
-// @f4 0x142a73bd0
+// @f4 0x142a73bd0  game/ai/FaceEmotionalIdles.cpp:487
 extern int ProtectInternalDataLock_uiLockCount_FaceEmotionalIdles;
 
 void init_ProtectInternalDataLock_FaceEmotionalIdles()

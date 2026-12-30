@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141d7e3e0
+// @f4 0x141d7e3e0  bshavok/bhkNPCollisionObject.cpp:1202
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -147,7 +147,7 @@ void bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify(const NiTransform
 }
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141d805c0
+// @f4 0x141d805c0  bshavok/bhkNPCollisionObject.cpp:953
 // The entry selected by the owner's current cursor carries the index of a record.
 struct hknpBodyCinfo {
     uint32_t unused0;

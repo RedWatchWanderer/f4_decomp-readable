@@ -6,7 +6,7 @@
 #include <string.h>
 #include "types/NiBlendTransformInterpolator.h"
 
-// @f4 0x141c1c4a0
+// @f4 0x141c1c4a0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:318
 namespace ns_NiMultiTargetTransformController_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -75,7 +75,7 @@ NiObject* NiMultiTargetTransformController::CreateObject()
 }
 }   // namespace ns_NiMultiTargetTransformController_CreateObject
 
-// @f4 0x141c1cfa0
+// @f4 0x141c1cfa0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:162
 namespace ns_NiMultiTargetTransformController_AllocateStorage {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd7ea0
+// @f4 0x141bd7ea0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:62
 namespace ns_NiVectorExtraData_CopyMembers {
 struct NiVectorExtraData;
 struct Arg1;
@@ -43,7 +43,7 @@ void NiVectorExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiVectorExtraData_CopyMembers
 
-// @f4 0x141bd7ee0
+// @f4 0x141bd7ee0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:79
 namespace ns_NiVectorExtraData_LoadBinary {
 // The binary input of a stream.
 struct NiBinaryStream
@@ -97,7 +97,7 @@ void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiVectorExtraData_LoadBinary
 
-// @f4 0x141bd7f90
+// @f4 0x141bd7f90  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:89
 void NiExtraData_LinkObject();
 
 void NiVectorExtraData_LinkObject(void)
@@ -106,7 +106,7 @@ void NiVectorExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd7fa0
+// @f4 0x141bd7fa0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:94
 void NiExtraData_RegisterStreamables();
 
 void NiVectorExtraData_RegisterStreamables(void)
@@ -115,7 +115,7 @@ void NiVectorExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd7fb0
+// @f4 0x141bd7fb0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:99
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -176,7 +176,7 @@ void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value24);
 }
 
-// @f4 0x141bd8150
+// @f4 0x141bd8150  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:28
 namespace ns_NiVectorExtraData_ctor_float {
 extern "C" void NiExtraData_ctor(void* self);
 extern "C" void* NiVectorExtraData_vftable;
@@ -203,7 +203,7 @@ extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* se
 }
 }   // namespace ns_NiVectorExtraData_ctor_float
 
-// @f4 0x141bd81a0
+// @f4 0x141bd81a0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:33
 namespace ns_NiVectorExtraData_ctor_NiPoint3 {
 struct NiVectorExtraData;
 struct Arg1;
@@ -243,7 +243,7 @@ NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Ar
 }
 }   // namespace ns_NiVectorExtraData_ctor_NiPoint3
 
-// @f4 0x141bd8240
+// @f4 0x141bd8240  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:23
 namespace ns_NiVectorExtraData_ctor {
 struct NiVectorExtraData
 {
@@ -298,7 +298,7 @@ void* NiVectorExtraData::NiVectorExtraData_scalar_deleting_dtor(unsigned int fla
 }
 }   // namespace ns_NiVectorExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd8300
+// @f4 0x141bd8300  gamebryo/corelibs/nimain/NiVectorExtraData.h:26
 namespace ns_NiVectorExtraData_GetRTTI {
 extern const NiRTTI NiVectorExtraData_ms_RTTI;
 
@@ -314,7 +314,7 @@ const NiRTTI* NiVectorExtraData::GetRTTI() const
 }
 }   // namespace ns_NiVectorExtraData_GetRTTI
 
-// @f4 0x142af0220
+// @f4 0x142af0220  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiVectorExtraData_ms_RTTI;

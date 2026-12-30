@@ -4,7 +4,7 @@
 #include "types/hclSimClothInstance.h"
 #include "types/hclConstraintStiffnessModelUtil.h"
 
-// @f4 0x141dd9c90
+// @f4 0x141dd9c90  Havok/cloth/cloth/utilities/constraintstiffness/hclConstraintStiffnessModelUtil.cpp:58
 
 
 void hclConstraintStiffnessModelUtil::setStiffnessModel(hclSimClothInstance* params, int mode, float valueA, float valueB)
@@ -20,7 +20,7 @@ void hclConstraintStiffnessModelUtil::setStiffnessModel(hclSimClothInstance* par
 }
 
 
-// @f4 0x141dd9cd0
+// @f4 0x141dd9cd0  Havok/cloth/cloth/utilities/constraintstiffness/hclConstraintStiffnessModelUtil.cpp:79
 namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance {
 struct EffectParams;
 

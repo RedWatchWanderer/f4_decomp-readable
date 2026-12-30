@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141611750
+// @f4 0x141611750  bsanimation/AnimationClipDataSingleton.cpp:1086
 namespace ns_AddDataToBoundAnimArray {
 // src: PC_PDB_2019 (class names)
 class NiPoint3 {
@@ -85,7 +85,7 @@ namespace {
 }
 }   // namespace ns_AddDataToBoundAnimArray
 
-// @f4 0x141612d80
+// @f4 0x141612d80  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor {
 
 template <class K, class V>
@@ -139,7 +139,7 @@ unsigned ArrayPartitionRecursive(BSTArray<StringEntry, BSScrapArrayAllocator>& a
 }
 }   // namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor
 
-// @f4 0x141617170
+// @f4 0x141617170  gamebryo/corelibs/nimain/NiQuaternion.inl:141
 // True when the four floats of both values are equal, compared in order.
 // Written after the matched Skyrim SE source of a function with the same shape (skyrim_decomp, CC0).
 

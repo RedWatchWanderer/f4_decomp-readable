@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "types/BSThread.h"
 
-// @f4 0x141b09c40
+// @f4 0x141b09c40  bscompanion/BSCompanionThread.cpp:22
 extern const void* const BSCompanionThread_vftable[];
 extern uint8_t* BSThread_ctor(uint8_t*);
 
@@ -19,7 +19,7 @@ uint8_t* InitializeBSCompanionThread(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x141b09c80
+// @f4 0x141b09c80  bscompanion/BSCompanionThread.cpp:28
 // src: reasoned layout: a worker thread with its function and context at +0x50
 struct Thread {
     char unk00[0x50];
@@ -38,7 +38,7 @@ void* BSCompanionThread_Start(void* thread, void* apThreadFuncCb, void* apThread
     return BSThread_Initialize(thread, BSThread::SS_16K, apName);
 }
 
-// @f4 0x141b09ca0
+// @f4 0x141b09ca0  bscompanion/BSCompanionThread.cpp:38
 struct P8 { int a; int b; };
 struct S {
     void* u0;
@@ -81,7 +81,7 @@ void* ScalarDeletingDestructor(BSCompanionThread* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x141b09d30
+// @f4 0x141b09d30  bscompanion/BSCompanionThread.h:39
 struct BSCompanionThread
 {
     void BSCompanionThread_ThreadProc();

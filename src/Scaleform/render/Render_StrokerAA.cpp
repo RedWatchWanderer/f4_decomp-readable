@@ -6,7 +6,7 @@
 #include <string.h>
 #include "enums/Scaleform_Render_StrokerTypes.h"
 
-// @f4 0x1423898a0
+// @f4 0x1423898a0  Scaleform/render/Render_StrokerAA.cpp:50
 namespace ns_Scaleform_Render_StrokerAA_ctor {
 extern char Scaleform_Render_StrokerAA_vftable[];
 namespace Scaleform { namespace Render {
@@ -73,7 +73,7 @@ StrokerAA::StrokerAA(LinearHeap* heap)
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_ctor
 
-// @f4 0x142389980
+// @f4 0x142389980  Scaleform/render/Render_StrokerAA.h:58
 namespace ns_Scaleform_Render_StrokerAA_VertexType_ctor {
 struct VertexType {
     float    x;      // 0x0
@@ -92,7 +92,7 @@ VertexType* Scaleform_Render_StrokerAA_VertexType_ctor(VertexType* self, float x
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_VertexType_ctor
 
-// @f4 0x1423899a0
+// @f4 0x1423899a0  Scaleform/render/Render_StrokerAA.h:154
 struct InputState
 {
     uint64_t inputSlots[7];
@@ -107,7 +107,7 @@ InputState* Scaleform_Render_StrokerAA_WidthsType_ctor(InputState* state)
     return state;
 }
 
-// @f4 0x1423899d0
+// @f4 0x1423899d0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -129,7 +129,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_Triangle
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA
 
-// @f4 0x1423899f0
+// @f4 0x1423899f0  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2 {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -151,7 +151,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_Triangle
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_TriangleType_16_Render_StrokerAA_2
 
-// @f4 0x142389a10
+// @f4 0x142389a10  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -173,7 +173,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexTy
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA
 
-// @f4 0x142389a30
+// @f4 0x142389a30  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_StrokerAA_VertexType_16_Render_StrokerAA_2 {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -207,7 +207,7 @@ void** Scaleform_Render_StrokerAA_scalar_deleting_dtor(void** apThis, unsigned i
 	return apThis;
 }
 
-// @f4 0x142389a80
+// @f4 0x142389a80  Scaleform/render/Render_StrokerAA.h:321
 // Applies the point to the owner's sub-object.  src: reasoned name
 extern "C" void Scaleform_Render_StrokePath_AddVertex(void* aSub, float* aPoint);
 
@@ -228,7 +228,7 @@ void Scaleform_Render_StrokerAA_AddVertex(Self* self, float x, float y)
     Scaleform_Render_StrokePath_AddVertex((char*)self + 0x40, point);
 }
 
-// @f4 0x142389ab0
+// @f4 0x142389ab0  Scaleform/render/Render_StrokerAA.cpp:54
 namespace ns_Scaleform_Render_StrokerAA_Clear {
 struct StrokePath
 {
@@ -277,7 +277,7 @@ void Scaleform_Render_StrokerAA_Clear(StrokerAA* apThis)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_Clear
 
-// @f4 0x142389b70
+// @f4 0x142389b70  Scaleform/render/Render_StrokerAA.cpp:75
 namespace ns_Scaleform_Render_StrokerAA_ClosePath {
 struct StrokePath
 {
@@ -300,7 +300,7 @@ void Scaleform_Render_StrokerAA_ClosePath(StrokerAA* apThis)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_ClosePath
 
-// @f4 0x142389b90
+// @f4 0x142389b90  Scaleform/render/Render_StrokerAA.cpp:1287
 namespace ns_Scaleform_Render_StrokerAA_FinalizePath {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      FinalizePath and the same-unit bodies tagged below need)
@@ -1531,7 +1531,7 @@ void StrokerAA::FinalizePath(unsigned, unsigned, bool, bool)
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_FinalizePath
 
-// @f4 0x14238a580
+// @f4 0x14238a580  Scaleform/render/Render_StrokerAA.h:94
 struct Scaleform_Render_StrokerAA_GetLastX_Entry
 {
     float    value;
@@ -1555,7 +1555,7 @@ float Scaleform_Render_StrokerAA_GetLastX_Deque::Scaleform_Render_StrokerAA_GetL
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x14238a5b0
+// @f4 0x14238a5b0  Scaleform/render/Render_StrokerAA.h:95
 struct Scaleform_Render_StrokerAA_GetLastY_Entry
 {
     float    first;
@@ -1580,7 +1580,7 @@ float Scaleform_Render_StrokerAA_GetLastY_Deque::Scaleform_Render_StrokerAA_GetL
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x14238a5e0
+// @f4 0x14238a5e0  Scaleform/render/Render_StrokerAA.cpp:1479
 namespace ns_Scaleform_Render_StrokerAA_GetMesh {
 struct Arg2;
 struct Object;
@@ -1613,7 +1613,7 @@ void Scaleform_Render_StrokerAA_GetMesh(Object* apThis, void*, Arg2* mesh)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMesh
 
-// @f4 0x14238a600
+// @f4 0x14238a600  Scaleform/render/Render_StrokerAA.h:106
 namespace ns_Scaleform_Render_StrokerAA_GetMeshCount {
 struct StrokerAA {
     char m_pad_0x0[0x98];
@@ -1629,7 +1629,7 @@ bool Scaleform_Render_StrokerAA_GetMeshCount(StrokerAA* self) { return self->m_v
 #endif
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMeshCount
 
-// @f4 0x14238a610
+// @f4 0x14238a610  Scaleform/render/Render_StrokerAA.h:108
 namespace ns_Scaleform_Render_StrokerAA_GetMeshTriangleCount {
 struct StrokerAA {
     char m_pad[0x98];
@@ -1639,7 +1639,7 @@ struct StrokerAA {
 int Scaleform_Render_StrokerAA_GetMeshTriangleCount(StrokerAA* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMeshTriangleCount
 
-// @f4 0x14238a620
+// @f4 0x14238a620  Scaleform/render/Render_StrokerAA.h:107
 namespace ns_Scaleform_Render_StrokerAA_GetMeshVertexCount {
 struct StrokerAA
 {
@@ -1679,7 +1679,7 @@ int Scaleform_Render_StrokerAA_GetMeshVertexCount(const StrokerAA* record)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMeshVertexCount
 
-// @f4 0x14238a630
+// @f4 0x14238a630  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType {
 struct UnkObject {
     uint64_t unk00;
@@ -1691,7 +1691,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType(UnkObject* self
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_TriangleType
 
-// @f4 0x14238a640
+// @f4 0x14238a640  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType {
 struct UnkObject {
     uint64_t unk00;
@@ -1703,7 +1703,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType(UnkObject* self) 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokerAA_VertexType
 
-// @f4 0x14238a650
+// @f4 0x14238a650  Scaleform/render/Render_StrokerAA.cpp:1510
 namespace ns_Scaleform_Render_StrokerAA_GetTrianglesI16 {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp, StrokerAA::GetTrianglesI16
 // src: PC_PDB_2019 0x14238a650
@@ -1772,7 +1772,7 @@ void StrokerAA::GetTrianglesI16(unsigned, UInt16* idx, unsigned start, unsigned 
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetTrianglesI16
 
-// @f4 0x14238a6d0
+// @f4 0x14238a6d0  Scaleform/render/Render_StrokerAA.h:105
 namespace ns_Scaleform_Render_StrokerAA_GetVertexCount {
 struct StrokerAA
 {
@@ -1812,7 +1812,7 @@ int Scaleform_Render_StrokerAA_GetVertexCount(const StrokerAA* record)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetVertexCount
 
-// @f4 0x14238a6e0
+// @f4 0x14238a6e0  Scaleform/render/Render_Stroker.h:119
 namespace ns_Scaleform_Render_StrokePath_GetVertexForw {
 struct StrokePath
 {
@@ -1834,7 +1834,7 @@ uint32_t* StrokePath::GetVertexForw(uint64_t i)
 }
 }   // namespace ns_Scaleform_Render_StrokePath_GetVertexForw
 
-// @f4 0x14238a710
+// @f4 0x14238a710  Scaleform/render/Render_StrokerAA.cpp:1491
 namespace ns_Scaleform_Render_StrokerAA_GetVertices {
 namespace Scaleform {
 
@@ -1927,7 +1927,7 @@ uint32_t StrokerAA::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t n
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StrokerAA_GetVertices
 
-// @f4 0x14238a9a0
+// @f4 0x14238a9a0  Scaleform/render/Render_StrokerAA.cpp:986
 namespace ns_Scaleform_Render_StrokerAA_MitersIntersect {
 // src: PC_PDB_2019 0x14238a9a0
 
@@ -1965,7 +1965,7 @@ bool StrokerAA::MitersIntersect(float ax, float ay, float bx, float by,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StrokerAA_MitersIntersect
 
-// @f4 0x14238aab0
+// @f4 0x14238aab0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType {
 struct TriangleType
 {
@@ -2002,7 +2002,7 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType(Container* cont
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_TriangleType
 
-// @f4 0x14238ab20
+// @f4 0x14238ab20  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType {
 struct VertexType
 {
@@ -2039,14 +2039,14 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Container* contai
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType
 
-// @f4 0x14238ab90
+// @f4 0x14238ab90  Scaleform/render/Render_StrokerAA.cpp:67
 // src: REASONED copies the observed fields in order.
 void CopyDword4To30AndCTo34(uint32_t* dest, const uint32_t* src) {
     dest[12] = src[1];
     dest[13] = src[3];
 }
 
-// @f4 0x14238aba0
+// @f4 0x14238aba0  Scaleform/render/Render_StrokerAA.cpp:1444
 namespace ns_Scaleform_Render_StrokerAA_StretchTo {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp, StrokerAA::StretchTo
 // src: PC_PDB_2019 0x14238aba0
@@ -2200,7 +2200,7 @@ Matrix2F StrokerAA::StretchTo(float x1, float y1, float x2, float y2)
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_StretchTo
 
-// @f4 0x14238ae70
+// @f4 0x14238ae70  Scaleform/render/Render_StrokerAA.cpp:1424
 namespace ns_Scaleform_Render_StrokerAA_Transform {
 namespace Scaleform
 {
@@ -2311,7 +2311,7 @@ void Scaleform_Render_StrokerAA_Transform(Scaleform::Render::StrokerAA* stroker,
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_Transform
 
-// @f4 0x14238afa0
+// @f4 0x14238afa0  Scaleform/render/Render_StrokerAA.h:224
 namespace ns_Scaleform_Render_StrokerAA_addTriangle {
 // One 12-byte record stored in the chunked table.  src: reasoned name
 struct TriangleType
@@ -2359,7 +2359,7 @@ void StrokerAA::addTriangle(uint32_t v1, uint32_t v2, uint32_t v3)
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_addTriangle
 
-// @f4 0x14238b020
+// @f4 0x14238b020  Scaleform/render/Render_StrokerAA.h:218
 namespace ns_Scaleform_Render_StrokerAA_addVertex {
 namespace Scaleform { namespace Render {
 
@@ -2422,7 +2422,7 @@ unsigned int StrokerAA::addVertex(float x, float y, unsigned int style, unsigned
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_addVertex
 
-// @f4 0x14238b0c0
+// @f4 0x14238b0c0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType {
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
@@ -2445,7 +2445,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t nb) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType
 
-// @f4 0x14238b160
+// @f4 0x14238b160  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -2466,7 +2466,7 @@ void InsertArenaPointerTableBlockOfSizeC0(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x14238b200
+// @f4 0x14238b200  Scaleform/render/Render_StrokerAA.cpp:501
 namespace ns_Scaleform_Render_StrokerAA_calcBevelJoin {
 struct StrokeVertex { float x, y; };
 struct WidthsType {
@@ -2712,7 +2712,7 @@ void StrokerAA::calcBevelJoin(const StrokeVertex* v1, const WidthsType* w, const
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_calcBevelJoin
 
-// @f4 0x14238bcc0
+// @f4 0x14238bcc0  Scaleform/render/Render_StrokerAA.cpp:87
 namespace ns_Scaleform_Render_StrokerAA_calcButtCap {
 namespace Scaleform {
 namespace Render {
@@ -2876,7 +2876,7 @@ void Scaleform::Render::StrokerAA::calcButtCap(
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_calcButtCap
 
-// @f4 0x14238c120
+// @f4 0x14238c120  Scaleform/render/Render_StrokerAA.cpp:814
 namespace ns_Scaleform_Render_StrokerAA_calcButtJoin {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp, StrokerAA::calcButtJoin
 // src: PC_PDB_2019 0x14238c120
@@ -2979,7 +2979,7 @@ void StrokerAA::calcButtJoin(const StrokeVertex& v0,
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_calcButtJoin
 
-// @f4 0x14238c4d0
+// @f4 0x14238c4d0  Scaleform/render/Render_StrokerAA.cpp:1228
 namespace ns_Scaleform_Render_StrokerAA_calcJoin {
 struct StrokerAA;
 
@@ -3024,7 +3024,7 @@ void StrokerAA::calcJoin(unsigned __int64 auiArg1, unsigned __int64 v2, unsigned
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_calcJoin
 
-// @f4 0x14238c570
+// @f4 0x14238c570  Scaleform/render/Render_StrokerAA.cpp:1005
 namespace ns_Scaleform_Render_StrokerAA_calcJoinParam {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp, StrokerAA::calcJoinParam
 // src: PC_PDB_2019 0x14238c570
@@ -3368,7 +3368,7 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_calcJoinParam
 
-// @f4 0x14238ce90
+// @f4 0x14238ce90  Scaleform/render/Render_StrokerAA.cpp:872
 namespace ns_Scaleform_Render_StrokerAA_calcMiterJoin {
 // Scaleform::Render::StrokerAA::calcMiterJoin
 // src: PDB 1.10.155 (0x14238ce90)
@@ -3551,7 +3551,7 @@ void StrokerAA::calcMiterJoin(const StrokeVertex& v1, const WidthsType& w,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StrokerAA_calcMiterJoin
 
-// @f4 0x14238d2e0
+// @f4 0x14238d2e0  Scaleform/render/Render_StrokerAA.cpp:163
 namespace ns_Scaleform_Render_StrokerAA_calcRoundCap {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp, StrokerAA::calcRoundCap
 // src: PC_PDB_2019 0x14238d2e0
@@ -3737,7 +3737,7 @@ void StrokerAA::calcRoundCap(const StrokeVertex& v0, const StrokeVertex& v1, Coo
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_calcRoundCap
 
-// @f4 0x14238d8d0
+// @f4 0x14238d8d0  Scaleform/render/Render_StrokerAA.cpp:282
 namespace ns_Scaleform_Render_StrokerAA_calcRoundJoin {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StrokerAA.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4097,7 +4097,7 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
 }}
 }   // namespace ns_Scaleform_Render_StrokerAA_calcRoundJoin
 
-// @f4 0x14238e130
+// @f4 0x14238e130  Scaleform/render/Render_StrokerAA.cpp:1250
 namespace ns_Scaleform_Render_StrokerAA_calcWidths {
 // src: PC_PDB_2019 0x14238e130 (function name, class names)
 // src: PDB 1.10.155 (members, WidthsType with its members, layouts, base classes)
@@ -4197,7 +4197,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_calcWidths
 
-// @f4 0x14238e2a0
+// @f4 0x14238e2a0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType {
 struct TriangleType
 {
@@ -4230,7 +4230,7 @@ TriangleType* Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType(Object*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_TriangleType
 
-// @f4 0x14238e2f0
+// @f4 0x14238e2f0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_StrokerAA_VertexType {
 struct VertexType
 {

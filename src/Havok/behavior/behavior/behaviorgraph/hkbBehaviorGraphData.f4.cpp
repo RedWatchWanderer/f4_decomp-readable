@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419af5b0
+// @f4 0x1419af5b0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraphData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -72,7 +72,7 @@ hkbBehaviorGraphData::hkbBehaviorGraphData()
 }   // namespace ns_hkbBehaviorGraphData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419af6a0
+// @f4 0x1419af6a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:21
 namespace ns_hkbBehaviorGraphData_dtor {
 // src: PC_PDB_2019 0x1419af6a0
 
@@ -129,7 +129,7 @@ hkbBehaviorGraphData::~hkbBehaviorGraphData() {
 }
 }   // namespace ns_hkbBehaviorGraphData_dtor
 
-// @f4 0x1419afc60
+// @f4 0x1419afc60  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:71
 namespace ns_hkbBehaviorGraphData_addCharacterProperty {
 struct hkbRoleAttribute {
   short m_role, m_flags;

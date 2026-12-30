@@ -6,7 +6,7 @@
 #include <atomic>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141e00ac0
+// @f4 0x141e00ac0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:85
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthknpExternMeshShape(void* apThis)
 		hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e00ae0
+// @f4 0x141e00ae0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:91
 namespace ns_cleanupLoadedObjecthknpExternMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthknpExternMeshShape(hknpExternMeshShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpExternMeshShape
 
-// @f4 0x141e00af0
+// @f4 0x141e00af0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:95
 namespace ns_getVtablehknpExternMeshShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -53,7 +53,7 @@ void* getVtablehknpExternMeshShape()
 }
 }   // namespace ns_getVtablehknpExternMeshShape
 
-// @f4 0x142b0e0d0
+// @f4 0x142b0e0d0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:75
 extern unsigned char hknpExternMeshShape_Members[];
 extern unsigned char hknpExternMeshShapeEnums[];
 extern unsigned char hknpCompositeShapeClass[];
@@ -66,7 +66,7 @@ void init_hknpExternMeshShapeClass()
     hkClass_ctor(hknpExternMeshShapeClass, "hknpExternMeshShape", hknpCompositeShapeClass, 112, 0, 0, hknpExternMeshShapeEnums, 1, hknpExternMeshShape_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0e140
+// @f4 0x142b0e140  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:139
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpExternMeshShapeGeometryClass[];
 
@@ -77,7 +77,7 @@ void init_hknpExternMeshShapeGeometryClass()
     hkClass_ctor(hknpExternMeshShapeGeometryClass, "hknpExternMeshShapeGeometry", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0e1a0
+// @f4 0x142b0e1a0  Havok/physics/physics/classes/reflections/hknpExternMeshShapeReflection.cpp:117
 extern hkTypeInfo hknpExternMeshShapeTypeInfo;
 const void* getVtablehknpExternMeshShape();
 void finishLoadedObjecthknpExternMeshShape(void* object, int finishing);

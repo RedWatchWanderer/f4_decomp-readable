@@ -5,7 +5,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkStepInfo.h"
 
-// @f4 0x1419bfa40
+// @f4 0x1419bfa40  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.cpp:64
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbnpCharacterProxyController_integrate {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -122,7 +122,7 @@ void hkbnpCharacterProxyController::integrate(const hkVector4f &newVelocity,
 }   // namespace ns_hkbnpCharacterProxyController_integrate
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1419c0160
+// @f4 0x1419c0160  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.inl:63
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCharacterProxy_integrate {
 #define g_vectorfConstants g_vectorfConstants_2

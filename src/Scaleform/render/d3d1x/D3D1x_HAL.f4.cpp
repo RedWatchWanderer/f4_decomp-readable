@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 
-// @f4 0x142146430
+// @f4 0x142146430  Scaleform/render/d3d1x/d3d1x_sync.h:37
 namespace ns_Scaleform_Render_D3D1x_FenceWrapper_ctor {
 // Scaleform::Render::D3D1x::FenceWrapper vftable
 extern const void* const Scaleform_Render_D3D1x_FenceWrapper_vftable[];
@@ -158,7 +158,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_ctor
 
-// @f4 0x142146e10
+// @f4 0x142146e10  Scaleform/render/d3d1x/d3d1x_sync.h:141
 namespace ns_Scaleform_Render_D3D1x_RenderSync_ctor {
 struct ID3D11Device;
 struct ID3D11DeviceContext;
@@ -332,7 +332,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_ctor
 
-// @f4 0x142147430
+// @f4 0x142147430  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_BlendStackEntry {
 namespace Scaleform {
 class MemoryHeap {
@@ -809,7 +809,7 @@ RenderTargetEntry* Scaleform_Render_HAL_RenderTargetEntry_scalar_deleting_dtor(R
 }
 }   // namespace ns_Scaleform_Render_HAL_RenderTargetEntry_scalar_deleting_dtor
 
-// @f4 0x14214a4d0
+// @f4 0x14214a4d0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:754
 namespace ns_Scaleform_Render_D3D1x_HAL_CreateTempRenderTarget {
 // src: PC_PDB_2019 0x14214a4d0 (function name; parameter names size and needsStencil; local name prtView)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -1106,7 +1106,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_CreateTempRenderTarget
 
-// @f4 0x14214a660
+// @f4 0x14214a660  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_RenderTargetEntry_Destruct {
 extern "C" void Scaleform_RefCountImplCore_dtor(void*);
 
@@ -1275,7 +1275,7 @@ void ConstructorMov<Render::HAL::RenderTargetEntry>::Destruct(Render::HAL::Rende
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_RenderTargetEntry_Destruct
 
-// @f4 0x14214a6b0
+// @f4 0x14214a6b0  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_BlendStackEntry {
 // src: PC_PDB_2019 0x14214a6b0
 // Scaleform ConstructorMov<Render::HAL::BlendStackEntry>::DestructArray: destroys count blend-stack entries, last
@@ -1354,7 +1354,7 @@ void ConstructorMov<Render::HAL::BlendStackEntry>::DestructArray(Render::HAL::Bl
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_BlendStackEntry
 
-// @f4 0x14214a710
+// @f4 0x14214a710  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_FilterStackEntry {
 // src: PC_PDB_2019 0x14214a710
 // Scaleform ConstructorMov<Render::HAL::FilterStackEntry>::DestructArray: destroys count filter-stack entries (render
@@ -1425,7 +1425,7 @@ void ConstructorMov<Render::HAL::FilterStackEntry>::DestructArray(Render::HAL::F
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_FilterStackEntry
 
-// @f4 0x14214a7c0
+// @f4 0x14214a7c0  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_RenderTargetEntry {
 namespace Scaleform
 {
@@ -1590,7 +1590,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_RenderTargetEntry
 
-// @f4 0x14214b320
+// @f4 0x14214b320  Scaleform/render/render_shaderhal.h:750
 namespace ns_Scaleform_Render_ShaderHAL_DrawProcessedPrimitive {
 // src: PC_PDB_2019 0x14214b320 (function name, parameter names, local name fillFlags)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -2320,7 +2320,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawProcessedPrimitive
 
-// @f4 0x14214b6f0
+// @f4 0x14214b6f0  Scaleform/render/render_shaderhal.h:979
 namespace ns_Scaleform_Render_ShaderHAL_DrawableCompare {
 // ---------------------------------------------------------------------------
 // Engine types this function touches (stand-ins for the Scaleform headers that
@@ -2615,7 +2615,7 @@ template class ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>;
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCompare
 
-// @f4 0x14214b820
+// @f4 0x14214b820  Scaleform/render/render_shaderhal.h:998
 namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyPixels {
 namespace Scaleform {
 class MemoryHeap;
@@ -2715,7 +2715,7 @@ template<> void ShaderHAL<D3D1x::ShaderManager,D3D1x::ShaderInterface>::Drawable
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyPixels
 
-// @f4 0x14214bbb0
+// @f4 0x14214bbb0  Scaleform/render/render_shaderhal.h:970
 namespace ns_Scaleform_Render_ShaderHAL_DrawableCxform {
 namespace Scaleform {
 
@@ -2980,7 +2980,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::DrawableCxform(Tex
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCxform
 
-// @f4 0x14214bfc0
+// @f4 0x14214bfc0  Scaleform/render/render_shaderhal.h:988
 namespace ns_Scaleform_Render_ShaderHAL_DrawableMerge {
 namespace Scaleform {
 
@@ -3245,7 +3245,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::DrawableMerge(Text
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableMerge
 
-// @f4 0x14214c0f0
+// @f4 0x14214c0f0  Scaleform/render/render_shaderhal.h:1009
 namespace ns_Scaleform_Render_ShaderHAL_DrawablePaletteMap {
 // src: PC_PDB_2019 0x14214c0f0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -3764,7 +3764,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawablePaletteMap
 
-// @f4 0x14214e410
+// @f4 0x14214e410  Scaleform/render/d3d1x/D3D1x_HAL.cpp:878
 namespace ns_Scaleform_Render_D3D1x_HAL_PopRenderTarget {
 struct ID3D11RenderTargetView;
 struct ID3D11ShaderResourceView;
@@ -4241,7 +4241,7 @@ void Scaleform::Render::D3D1x::HAL::PopRenderTarget(unsigned int flags)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_PopRenderTarget
 
-// @f4 0x14214f600
+// @f4 0x14214f600  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry {
 namespace Scaleform
 {
@@ -4368,7 +4368,7 @@ void ArrayDataBase<Render::HAL::BlendStackEntry, AllocatorLH<Render::HAL::BlendS
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry
 
-// @f4 0x142152900
+// @f4 0x142152900  Scaleform/render/d3d1x/D3D1x_HAL.cpp:380
 namespace ns_Scaleform_Render_D3D1x_HAL_applyDepthStencilMode {
 namespace Scaleform {
 class MemoryHeap {
@@ -4486,7 +4486,7 @@ void HAL::applyDepthStencilMode(DepthStencilMode mode, unsigned stencilReference
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_applyDepthStencilMode
 
-// @f4 0x142152a40
+// @f4 0x142152a40  Scaleform/render/d3d1x/D3D1x_HAL.cpp:399
 namespace ns_Scaleform_Render_D3D1x_HAL_checkDepthStencilBufferCaps {
 extern bool warned_D3D1x_HAL;
 
@@ -4559,7 +4559,7 @@ bool HAL::checkDepthStencilBufferCaps()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_checkDepthStencilBufferCaps
 
-// @f4 0x1421544c0
+// @f4 0x1421544c0  Scaleform/render/render_shaderhal.h:1112
 namespace ns_Scaleform_Render_ShaderHAL_drawMaskClearRectangles {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShaderHAL.h, ShaderHAL::drawMaskClearRectangles (D3D1x instantiation)
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Shader.h (ShaderInterfaceBase::BeginPrimitive/SetUniform/SetUniform0), Render_Color.h (GetRGBAFloat)

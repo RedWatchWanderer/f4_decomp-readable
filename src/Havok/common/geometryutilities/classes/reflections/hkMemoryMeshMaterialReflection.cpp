@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0230
+// @f4 0x141df0230  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:78
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkMemoryMeshMaterial(void* apThis)
 		hkMemoryMeshMaterial_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0250
+// @f4 0x141df0250  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkMemoryMeshMaterial(hkMemoryMeshMaterial* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshMaterial
 
-// @f4 0x141df0260
+// @f4 0x141df0260  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:88
 namespace ns_getVtablehkMemoryMeshMaterial {
 // src: REASONED 0x141df0260
 //
@@ -62,7 +62,7 @@ void* getVtablehkMemoryMeshMaterial()
 }
 }   // namespace ns_getVtablehkMemoryMeshMaterial
 
-// @f4 0x142b05d40
+// @f4 0x142b05d40  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:68
 extern unsigned char hkMemoryMeshMaterialClass_Members[];
 extern unsigned char hkMeshMaterialClass[];
 extern unsigned char hkMemoryMeshMaterialClass[];
@@ -74,7 +74,7 @@ void init_hkMemoryMeshMaterialClass()
     hkClass_ctor(hkMemoryMeshMaterialClass, "hkMemoryMeshMaterial", hkMeshMaterialClass, 128, 0, 0, 0, 0, hkMemoryMeshMaterialClass_Members, 9, 0, 0, 0, 2);
 }
 
-// @f4 0x142b05db0
+// @f4 0x142b05db0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshMaterialReflection.cpp:110
 extern const void* hkMemoryMeshMaterialTypeInfo;
 extern const void* hkMemoryMeshMaterialTypeInfo_m_scopedName;
 extern void (*hkMemoryMeshMaterialTypeInfo_m_finishLoadedObjectFunction)();

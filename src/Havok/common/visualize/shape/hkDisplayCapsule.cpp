@@ -13,7 +13,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141928e60
+// @f4 0x141928e60  Havok/common/visualize/shape/hkDisplayCapsule.cpp:16
 namespace ns_hkDisplayCapsule_ctor {
 struct hkDisplayCapsule;
 struct hkVector4f;
@@ -77,7 +77,7 @@ hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector
 }
 }   // namespace ns_hkDisplayCapsule_ctor
 
-// @f4 0x141928ef0
+// @f4 0x141928ef0  Havok/common/visualize/shape/hkDisplayCapsule.cpp:23
 namespace ns_hkDisplayCapsule_buildGeometry {
 struct Object;
 struct hkMemoryAllocator;
@@ -153,7 +153,7 @@ void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
 }
 }   // namespace ns_hkDisplayCapsule_buildGeometry
 
-// @f4 0x141928fa0
+// @f4 0x141928fa0  Havok/common/visualize/shape/hkDisplayCapsule.cpp:30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplayCapsule_getWireframeGeometry {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -316,7 +316,7 @@ void hkDisplayCapsule::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMe
 }   // namespace ns_hkDisplayCapsule_getWireframeGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141929210
+// @f4 0x141929210  Havok/common/visualize/shape/hkDisplayCapsule.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

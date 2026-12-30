@@ -59,7 +59,7 @@ NiParticlesData::SortData::~SortData()
 }
 }   // namespace ns_NiParticlesData_SortData_dtor
 
-// @f4 0x141d2f7c0
+// @f4 0x141d2f7c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_BSGraphicsUtility {
 // src: PC_PDB_2019 0x141d2f7c0 (BSGraphics/BSGraphicsUtility.cpp)
 // BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::AddUninitialized()

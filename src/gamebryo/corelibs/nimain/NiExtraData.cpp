@@ -23,7 +23,7 @@
 #include "types/BSDynamicTriShape.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x141b963c0
+// @f4 0x141b963c0  gamebryo/corelibs/nimain/NiExtraData.cpp:311
 namespace ns_NiExtraData_CopyMembers {
 // Inserts an entry into an intrusive container.  src: reasoned name (0x141b949a0)
 extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
@@ -49,7 +49,7 @@ void* NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 }
 }   // namespace ns_NiExtraData_CopyMembers
 
-// @f4 0x141b96400
+// @f4 0x141b96400  gamebryo/corelibs/nimain/NiExtraData.cpp:324
 namespace ns_NiExtraData_LoadBinary {
 class NiExtraData;
 
@@ -74,14 +74,14 @@ void NiExtraData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiExtraData_LoadBinary
 
-// @f4 0x141b96440
+// @f4 0x141b96440  gamebryo/corelibs/nimain/NiExtraData.cpp:330
 class BGSRetargetOnDeleteExtraData;
 
 void NiExtraData_LinkObject(BGSRetargetOnDeleteExtraData*)
 {
 }
 
-// @f4 0x141b96450
+// @f4 0x141b96450  gamebryo/corelibs/nimain/NiExtraData.cpp:334
 namespace ns_NiExtraData_RegisterStreamables {
 // Registers extra data with the stream: its base object, then its name as a fixed string.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -193,7 +193,7 @@ bool NiExtraData::NiExtraData_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiExtraData_RegisterStreamables
 
-// @f4 0x141b964a0
+// @f4 0x141b964a0  gamebryo/corelibs/nimain/NiExtraData.cpp:348
 namespace ns_NiExtraData_SaveBinary {
 class NiExtraData;
 
@@ -218,7 +218,7 @@ void NiExtraData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiExtraData_SaveBinary
 
-// @f4 0x141b964e0
+// @f4 0x141b964e0  gamebryo/corelibs/nimain/NiExtraData.cpp:355
 namespace ns_NiExtraData_IsEqual {
 // Equal when the base comparison holds and the names match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -318,7 +318,7 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiExtraData_IsEqual
 
-// @f4 0x141b965e0
+// @f4 0x141b965e0  gamebryo/corelibs/nimain/NiExtraData.cpp:257
 namespace ns_NiExtraData_ctor {
 struct BSFixedString
 {
@@ -344,7 +344,7 @@ NiExtraData* NiExtraData_ctor(NiExtraData* apThis)
 }
 }   // namespace ns_NiExtraData_ctor
 
-// @f4 0x141b96610
+// @f4 0x141b96610  gamebryo/corelibs/nimain/NiExtraData.cpp:262
 namespace ns_NiExtraData_ctor_BSFixedString {
 struct NiExtraData;
 
@@ -370,7 +370,7 @@ NiExtraData* NiExtraData_ctor_BSFixedString(NiExtraData* apThis, unsigned __int6
 }
 }   // namespace ns_NiExtraData_ctor_BSFixedString
 
-// @f4 0x141b96670
+// @f4 0x141b96670  gamebryo/corelibs/nimain/NiExtraData.cpp:268
 namespace ns_NiExtraData_dtor {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 
@@ -397,7 +397,7 @@ NiExtraData::~NiExtraData() throw()
 }
 }   // namespace ns_NiExtraData_dtor
 
-// @f4 0x141b966b0
+// @f4 0x141b966b0  gamebryo/corelibs/nimain/NiExtraData.cpp:273
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -408,7 +408,7 @@ void* NiExtraData_GetName(UnkObject* self) {
     return &self->unk10;
 }
 
-// @f4 0x141b966c0
+// @f4 0x141b966c0  gamebryo/corelibs/nimain/NiExtraData.cpp:278
 namespace ns_NiExtraData_SetName {
 struct NiExtraData;
 
@@ -427,7 +427,7 @@ void NiExtraData::SetName()
 }
 }   // namespace ns_NiExtraData_SetName
 
-// @f4 0x141b966d0
+// @f4 0x141b966d0  gamebryo/corelibs/nimain/NiExtraData.cpp:291
 namespace ns_NiExtraData_IsStreamable {
 namespace BSConnectPoint {
 class ChildOrigin;
@@ -439,7 +439,7 @@ bool NiExtraData_IsStreamable(const BSConnectPoint::ChildOrigin*)
 }
 }   // namespace ns_NiExtraData_IsStreamable
 
-// @f4 0x141b966e0
+// @f4 0x141b966e0  gamebryo/corelibs/nimain/NiExtraData.cpp:286
 namespace ns_NiExtraData_IsCloneable {
 namespace BSConnectPoint {
 class ChildOrigin;
@@ -451,13 +451,13 @@ bool NiExtraData_IsCloneable(const BSConnectPoint::ChildOrigin*)
 }
 }   // namespace ns_NiExtraData_IsCloneable
 
-// @f4 0x141b966f0
+// @f4 0x141b966f0  gamebryo/corelibs/nimain/NiExtraData.cpp:303
 void NiExtraData_ClearName(void* rcx)
 {
     *(void* *)&((fields::NiExtraData *)rcx)->m_kName_pData = nullptr;
 }
 
-// @f4 0x141b96910
+// @f4 0x141b96910  gamebryo/corelibs/nimain/NiExtraData.cpp:66
 class Argument;
 class Element;
 
@@ -521,7 +521,7 @@ void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
     }
 }
 
-// @f4 0x141b96980
+// @f4 0x141b96980  gamebryo/corelibs/nimain/NiExtraData.cpp:83
 namespace ns_NiExtraDataContainer_Remove {
 class BSReadWriteLock
 {
@@ -567,7 +567,7 @@ bool NiExtraDataContainer::NiExtraDataContainer_Remove(uint32_t auiIndex)
 }
 }   // namespace ns_NiExtraDataContainer_Remove
 
-// @f4 0x141b96aa0
+// @f4 0x141b96aa0  gamebryo/corelibs/nimain/NiExtraData.cpp:151
 namespace ns_NiExtraDataContainer_RemoveExtra {
 // src: reasoned name. Removes an item from a write-locked collection: under the lock at +0x18, finds the item
 // (NiExtraDataContainer_FindIndex) and removes it at that index (BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast); returns whether it was there.
@@ -613,7 +613,7 @@ bool LockedCollection141b96aa0::Remove(LockedItem* arKey)
 }
 }   // namespace ns_NiExtraDataContainer_RemoveExtra
 
-// @f4 0x141b96bd0
+// @f4 0x141b96bd0  gamebryo/corelibs/nimain/NiExtraData.cpp:183
 namespace ns_NiExtraDataContainer_RegisterStreamables {
 class NiExtraData {
 public:
@@ -724,13 +724,13 @@ void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* arStre
 }
 }   // namespace ns_NiExtraDataContainer_RegisterStreamables
 
-// @f4 0x141b96e80
+// @f4 0x141b96e80  gamebryo/corelibs/nimain/NiExtraData.cpp:245
 // Does nothing (an empty override or callback).
 void NiExtraDataContainer_CheckLargeSize()
 {
 }
 
-// @f4 0x141b96e90
+// @f4 0x141b96e90  gamebryo/corelibs/nimain/NiExtraData.cpp:321
 void NiExtraData_CreateObject();
 
 void CreateNS_NiExtraData_Create(void)
@@ -772,7 +772,7 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
 }
 }   // namespace ns_NiExtraData_scalar_deleting_dtor
 
-// @f4 0x141b97130
+// @f4 0x141b97130  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add {
 
 
@@ -795,7 +795,7 @@ uint32_t NiExtraDataNiPtrArray::Add(const NiPointer<NiExtraData>& aValue)
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b971a0
+// @f4 0x141b971a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerNiExtraData;  // NiPointer<NiExtraData>
 
@@ -811,7 +811,7 @@ void NiPointerNiExtraDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIn
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141b971e0
+// @f4 0x141b971e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast {
 
 template <class T>
@@ -847,7 +847,7 @@ void PointerArray_141b971e0::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141b97280
+// @f4 0x141b97280  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -866,7 +866,7 @@ void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(ui
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142aee9d0
+// @f4 0x142aee9d0  gamebryo/corelibs/nimain/NiExtraData.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiExtraData_ms_RTTI;

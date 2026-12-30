@@ -13,7 +13,7 @@
 #include "types/BSTempEffect.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x14072e410
+// @f4 0x14072e410  shared/tempeffects/BSTempEffect.cpp:55
 namespace ns_ITempEffectFactory_GetFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
@@ -32,7 +32,7 @@ extern "C" void* ITempEffectFactory_GetFactory(uint8_t aucType)
 }
 }   // namespace ns_ITempEffectFactory_GetFactory
 
-// @f4 0x14072e470
+// @f4 0x14072e470  shared/tempeffects/BSTempEffect.cpp:70
 namespace ns_ITempEffectFactory_RegisterFactory {
 class ITempEffectFactory;
 extern "C" void* memset_2(void* dest, int value, size_t count);
@@ -51,7 +51,7 @@ extern "C" void ITempEffectFactory_RegisterFactory(uint8_t aucType, ITempEffectF
 }
 }   // namespace ns_ITempEffectFactory_RegisterFactory
 
-// @f4 0x14072e4d0
+// @f4 0x14072e4d0  shared/tempeffects/BSTempEffect.cpp:80
 namespace ns_ITempEffectFactory_UnregisterFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
@@ -69,7 +69,7 @@ extern "C" void ITempEffectFactory_UnregisterFactory(uint8_t aucType)
 }
 }   // namespace ns_ITempEffectFactory_UnregisterFactory
 
-// @f4 0x14072e530
+// @f4 0x14072e530  shared/tempeffects/BSTempEffect.cpp:105
 namespace ns_BSTempEffect_ctor {
 struct BSTempEffect
 {
@@ -99,7 +99,7 @@ BSTempEffect* BSTempEffect_ctor(BSTempEffect* apThis)
 }
 }   // namespace ns_BSTempEffect_ctor
 
-// @f4 0x14072e570
+// @f4 0x14072e570  shared/tempeffects/BSTempEffect.cpp:115
 namespace ns_BSTempEffect_ctor_TESObjectCELL {
 struct BSTempEffect;
 
@@ -134,7 +134,7 @@ BSTempEffect* BSTempEffect_ctor_TESObjectCELL(BSTempEffect* apThis, unsigned __i
 }
 }   // namespace ns_BSTempEffect_ctor_TESObjectCELL
 
-// @f4 0x14072e5f0
+// @f4 0x14072e5f0  shared/tempeffects/BSTempEffect.cpp:125
 namespace ns_BSTempEffect_dtor {
 // src: RTTI
 struct NiRefObject {
@@ -160,7 +160,7 @@ void BSTempEffect_dtor(NiRefObject* object)
 }
 }   // namespace ns_BSTempEffect_dtor
 
-// @f4 0x14072e620
+// @f4 0x14072e620  shared/tempeffects/BSTempEffect.cpp:136
 namespace ns_BSTempEffect_Update {
 // Ages the effect by the elapsed time; whether it is still within its lifetime.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -187,7 +187,7 @@ bool BSTempEffect::Update(float afTimeDelta)
 }
 }   // namespace ns_BSTempEffect_Update
 
-// @f4 0x14072e640
+// @f4 0x14072e640  shared/tempeffects/BSTempEffect.cpp:210
 namespace ns_BSTempEffect_Get3D {
 class BSTempEffect;
 
@@ -197,7 +197,7 @@ int BSTempEffect_Get3D(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_Get3D
 
-// @f4 0x14072e650
+// @f4 0x14072e650  shared/tempeffects/BSTempEffect.cpp:161
 namespace ns_BSTempEffect_SaveGame {
 struct BSTempEffect
 {
@@ -251,7 +251,7 @@ void BSTempEffect_SaveGame(BSTempEffect* location, Writer* apSaveGameBuffer)
 }
 }   // namespace ns_BSTempEffect_SaveGame
 
-// @f4 0x14072e730
+// @f4 0x14072e730  shared/tempeffects/BSTempEffect.cpp:173
 namespace ns_BSTempEffect_LoadGame {
 struct BSTempEffect;
 
@@ -290,13 +290,13 @@ void BSTempEffect_LoadGame(BSTempEffect* apThis, unsigned __int64 apLoadGameBuff
 }
 }   // namespace ns_BSTempEffect_LoadGame
 
-// @f4 0x14072e7b0
+// @f4 0x14072e7b0  shared/tempeffects/BSTempEffect.cpp:183
 // Does nothing (an empty override or callback).
 void BSTempEffect_FinishLoadGame()
 {
 }
 
-// @f4 0x14072e7c0
+// @f4 0x14072e7c0  shared/tempeffects/BSTempEffect.cpp:146
 namespace ns_BSTempEffect_CreateEffectForLoadGame {
 class ITempEffectFactory {
 public:
@@ -329,7 +329,7 @@ uint64_t BSTempEffect_CreateEffectForLoadGame(uint32_t aeType)
 }
 }   // namespace ns_BSTempEffect_CreateEffectForLoadGame
 
-// @f4 0x14072e830
+// @f4 0x14072e830  shared/tempeffects/BSTempEffect.cpp:189
 namespace ns_BSTempEffect_IsInterfaceEffect {
 namespace {
 class BSTempEffectScreenSpaceDecal;
@@ -341,7 +341,7 @@ bool BSTempEffect_IsInterfaceEffect(const BSTempEffectScreenSpaceDecal*)
 }
 }   // namespace ns_BSTempEffect_IsInterfaceEffect
 
-// @f4 0x14072e840
+// @f4 0x14072e840  shared/tempeffects/BSTempEffect.cpp:201
 namespace ns_BSTempEffect_GetStackable {
 namespace {
 class BSTempEffectScreenSpaceDecal;
@@ -353,7 +353,7 @@ bool BSTempEffect_GetStackable(const BSTempEffectScreenSpaceDecal*)
 }
 }   // namespace ns_BSTempEffect_GetStackable
 
-// @f4 0x14072e850
+// @f4 0x14072e850  shared/tempeffects/BSTempEffect.cpp:206
 namespace ns_BSTempEffect_GetStackableMatch {
 namespace {
 class BSTempEffectScreenSpaceDecal;
@@ -365,19 +365,19 @@ bool BSTempEffect_GetStackableMatch(const BSTempEffectScreenSpaceDecal*)
 }
 }   // namespace ns_BSTempEffect_GetStackableMatch
 
-// @f4 0x14072e860
+// @f4 0x14072e860  shared/tempeffects/BSTempEffect.cpp:196
 // Does nothing (an empty override or callback).
 void BSTempEffect_Push()
 {
 }
 
-// @f4 0x14072e870
+// @f4 0x14072e870  shared/tempeffects/BSTempEffect.cpp:197
 // Does nothing (an empty override or callback).
 void BSTempEffect_Pop()
 {
 }
 
-// @f4 0x14072e880
+// @f4 0x14072e880  shared/tempeffects/BSTempEffect.cpp:217
 
 
 void BSTempEffect::HandleDeferredDelete()
@@ -386,10 +386,10 @@ void BSTempEffect::HandleDeferredDelete()
 	HandleDeferredDeleteImpl();
 }
 
-// @f4 0x14072e8a0
+// @f4 0x14072e8a0  bsresource/BSResourceEntryDB.h:971
 void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x14072e8b0
+// @f4 0x14072e8b0  bsresource/BSResourceEntryDB.h:971
 void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void*);
 
 void BSTempEffect_lambda_36026d71_operator_call(void* apArg1)
@@ -397,10 +397,10 @@ void BSTempEffect_lambda_36026d71_operator_call(void* apArg1)
     BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(*(void**)apArg1);
 }
 
-// @f4 0x14072e8c0
+// @f4 0x14072e8c0  bsresource/BSResourceEntryDB.h:971
 void* BSTempEffect_lambda_d22cca8f_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x14072e8d0
+// @f4 0x14072e8d0  bsresource/BSResourceEntryDB.h:971
 void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void*);
 
 void BSTempEffect_lambda_d22cca8f_operator_call(void* apArg1)
@@ -408,7 +408,7 @@ void BSTempEffect_lambda_d22cca8f_operator_call(void* apArg1)
     BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(*(void**)apArg1);
 }
 
-// @f4 0x14072e8e0
+// @f4 0x14072e8e0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_ctor {
 struct Object;
 
@@ -438,7 +438,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_1_ctor(Object* __restrict apArg1)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_ctor
 
-// @f4 0x14072e940
+// @f4 0x14072e940  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_ctor {
 extern "C" void* ConcreteTempEffectFactory_BSTempEffect_4_vftable;
 extern "C" void memset_2(void* dst, int value, size_t size);
@@ -465,7 +465,7 @@ extern "C" ConcreteTempEffectFactory* ConcreteTempEffectFactory_BSTempEffect_4_c
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_ctor
 
-// @f4 0x14072e9a0
+// @f4 0x14072e9a0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_ctor {
 struct Object;
 
@@ -495,7 +495,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_ctor(Object* __restrict apArg1)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_ctor
 
-// @f4 0x14072ea00
+// @f4 0x14072ea00  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_ctor {
 struct Object;
 
@@ -525,7 +525,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_7_ctor(Object* __restrict apArg1)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_ctor
 
-// @f4 0x14072ea60
+// @f4 0x14072ea60  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_dtor {
 extern unsigned char bTempEffectFactoriesInitialized;
 extern unsigned char pTempEffectFactoriesA[];
@@ -549,7 +549,7 @@ void ConcreteTempEffectFactory_BSTempEffect_1_dtor(void* __restrict apArg1)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_dtor
 
-// @f4 0x14072eab0
+// @f4 0x14072eab0  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_dtor {
 // The vtable installed first, from the inlined construction of the concrete
 // factory.  src: RTTI (??_7?$ConcreteTempEffectFactory@VBSTempEffect@@$03@@6B@)
@@ -577,7 +577,7 @@ void ConcreteTempEffectFactory_BSTempEffect_4_dtor(void** self)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_dtor
 
-// @f4 0x14072eb00
+// @f4 0x14072eb00  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_dtor {
 extern unsigned char bTempEffectFactoriesInitialized;
 extern unsigned char pTempEffectFactoriesA[];
@@ -601,7 +601,7 @@ void ConcreteTempEffectFactory_BSTempEffect_5_dtor(void* __restrict apArg1)
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_dtor
 
-// @f4 0x14072eb50
+// @f4 0x14072eb50  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_dtor {
 extern unsigned char bTempEffectFactoriesInitialized;
 extern unsigned char pTempEffectFactoriesA[];
@@ -835,7 +835,7 @@ void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apAr
 }
 }   // namespace ns_BSTempEffect_scalar_deleting_dtor
 
-// @f4 0x14072ee90
+// @f4 0x14072ee90  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_Create {
 // The temporary effect's virtual table.
 extern const void* const BSTempEffect_vftable[];
@@ -884,7 +884,7 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_1_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_Create
 
-// @f4 0x14072ef10
+// @f4 0x14072ef10  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_Create {
 struct BSTempEffect;
 
@@ -929,7 +929,7 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_4_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_Create
 
-// @f4 0x14072ef90
+// @f4 0x14072ef90  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_Create {
 struct BSTempEffect;
 
@@ -974,7 +974,7 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_5_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_Create
 
-// @f4 0x14072f010
+// @f4 0x14072f010  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_Create {
 struct HeapManager;
 
@@ -1019,7 +1019,7 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_Create
 
-// @f4 0x14072f090
+// @f4 0x14072f090  shared/tempeffects/BSTempEffect.h:121
 extern const NiRTTI BSTempEffect_ms_RTTI;
 
 
@@ -1029,7 +1029,7 @@ const NiRTTI* BSTempEffect::GetRTTI() const
     return &BSTempEffect_ms_RTTI;
 }
 
-// @f4 0x14072f0a0
+// @f4 0x14072f0a0  shared/tempeffects/BSTempEffect.h:167
 namespace ns_BSTempEffect_GetType {
 // src: RTTI .?AVBSTempEffect@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1045,7 +1045,7 @@ uint32_t BSTempEffect::GetType()
 }
 }   // namespace ns_BSTempEffect_GetType
 
-// @f4 0x14072f0b0
+// @f4 0x14072f0b0  shared/tempeffects/BSTempEffect.cpp:41
 namespace ns_InitializeFactories_BSTempEffect {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
@@ -1064,7 +1064,7 @@ void InitializeFactories_BSTempEffect()
 }
 }   // namespace ns_InitializeFactories_BSTempEffect
 
-// @f4 0x142a63bc0
+// @f4 0x142a63bc0  shared/tempeffects/BSTempEffect.cpp:30
 namespace ns_init_BSTempEffect_ms_RTTI {
 extern unsigned char BSTempEffect_ms_RTTI[];
 void NiRTTI_ctor(void*, const char*, int);
@@ -1075,7 +1075,7 @@ void init_BSTempEffect_ms_RTTI()
 }
 }   // namespace ns_init_BSTempEffect_ms_RTTI
 
-// @f4 0x142a63be0
+// @f4 0x142a63be0  shared/tempeffects/BSTempEffect.cpp:90
 namespace ns_init_sDebrisTempEffectFactory {
 struct TempEffectRegistry
 {
@@ -1104,7 +1104,7 @@ void init_sDebrisTempEffectFactory()
 }
 }   // namespace ns_init_sDebrisTempEffectFactory
 
-// @f4 0x142a63c30
+// @f4 0x142a63c30  shared/tempeffects/BSTempEffect.cpp:87
 namespace ns_init_sDefaultTempEffectFactory {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1129,7 +1129,7 @@ void init_sDefaultTempEffectFactory()
 }
 }   // namespace ns_init_sDefaultTempEffectFactory
 
-// @f4 0x142a63c80
+// @f4 0x142a63c80  shared/tempeffects/BSTempEffect.cpp:89
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -1152,7 +1152,7 @@ void init_sParticleTempEffectFactory()
     atexit_atonexit(atexit_sParticleTempEffectFactory);
 }
 
-// @f4 0x142a63cd0
+// @f4 0x142a63cd0  shared/tempeffects/BSTempEffect.cpp:88
 namespace ns_init_sWeaponBloodTempEffectFactory {
 // Dynamic initializer for sWeaponBloodTempEffectFactory // src: PDB 1.10.155
 

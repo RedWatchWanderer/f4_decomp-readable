@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x140c89a80
+// @f4 0x140c89a80  game/magic/TelekinesisEffect.cpp:438
 extern float fMagicTelekinesisThrowMax_uValue_str;
 extern float fMagicTelekinesisThrowAccelerate_uValue_str;
 extern float fMagicTelekinesisMoveBase_uValue_str;
@@ -43,7 +43,7 @@ void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float afSecondsElap
     }
 }
 
-// @f4 0x140c89b30
+// @f4 0x140c89b30  game/magic/TelekinesisEffect.cpp:117
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* pPlayer_2;
 extern "C" int uiTelekinesisNoRecastReason;
@@ -83,7 +83,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, 
     return false;
 }
 
-// @f4 0x140c8a230
+// @f4 0x140c8a230  game/magic/MagicCaster.h:178
 struct MagicCaster
 {
     bool MagicCaster_GetIsReRelease() const;

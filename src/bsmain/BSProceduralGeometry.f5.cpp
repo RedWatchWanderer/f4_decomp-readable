@@ -1,7 +1,7 @@
 // Functions of bsmain/BSProceduralGeometry in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142af4e20
+// @f4 0x142af4e20  bsmain/BSProceduralGeometry.cpp:29
 namespace ns_init_fBendableSplineSagPct {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fBendableSplineSagPct
 
-// @f4 0x142af4e90
+// @f4 0x142af4e90  bsmain/BSProceduralGeometry.cpp:157
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

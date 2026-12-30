@@ -15,7 +15,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141c58cc0
+// @f4 0x141c58cc0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:702
 namespace ns_NiPSysMeshEmitter_IsEqual {
 // NiPSysMeshEmitter::IsEqual (vtable slot 31): equal when the base emitter
 // data matches, both hold equal emitter meshes, and the velocity type,
@@ -63,7 +63,7 @@ bool NiPSysMeshEmitter_IsEqual(NiPSysMeshEmitter* self, NiPSysMeshEmitter* pkObj
 }
 }   // namespace ns_NiPSysMeshEmitter_IsEqual
 
-// @f4 0x141c599c0
+// @f4 0x141c599c0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:380
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -230,7 +230,7 @@ void NiPSysMeshEmitter::TransformIntoCoordinateSpace(NiAVObject *pkObj, NiPoint3
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c59ce0
+// @f4 0x141c59ce0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:478
 namespace ns_NiPSysMeshEmitter_EmitFromSkinnedVertex {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -288,7 +288,7 @@ bool NiPSysMeshEmitter::EmitFromSkinnedVertex(BSTriShape* pkGeomEmitter, NiPoint
 }
 }   // namespace ns_NiPSysMeshEmitter_EmitFromSkinnedVertex
 
-// @f4 0x141c5abf0
+// @f4 0x141c5abf0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:430
 namespace ns_GetSkinnedVertex {
 struct __declspec(align(16)) Point {
   float x, y, z;
@@ -412,7 +412,7 @@ void Geometry::GetSkinnedVertex(unsigned auiIndex, Point &aVertex, Point &aNorma
 }
 }   // namespace ns_GetSkinnedVertex
 
-// @f4 0x142af2420
+// @f4 0x142af2420  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter;
@@ -428,7 +428,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysMeshEmitter = result;
 }
 
-// @f4 0x142af2440
+// @f4 0x142af2440  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

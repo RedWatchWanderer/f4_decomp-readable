@@ -12,7 +12,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/Script.h"
 
-// @f4 0x1404eaed0
+// @f4 0x1404eaed0  shared/tesforms/gameplay/TESScriptCompiler.cpp:3682
 namespace ns_ScriptCompiler_MessageBoxCompile_bool {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -251,7 +251,7 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
 }
 }   // namespace ns_ScriptCompiler_MessageBoxCompile_bool
 
-// @f4 0x1404eb9d0
+// @f4 0x1404eb9d0  shared/tesforms/gameplay/TESScriptCompiler.cpp:1281
 namespace ns_ScriptCompiler_CompileLine {
 class ScriptCompileData;
 struct SCRIPT_LINE;

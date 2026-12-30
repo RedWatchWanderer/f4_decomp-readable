@@ -45,7 +45,7 @@
 #include "types/NiProperty.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c6b950
+// @f4 0x141c6b950  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:53
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiPSysBoundUpdateModifier_Update {
@@ -368,7 +368,7 @@ bool NiPSysBoundUpdateModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c6be50
+// @f4 0x141c6be50  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:171
 namespace ns_NiPSysBoundUpdateModifier_UpdateMeshBounds {
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound {
@@ -438,7 +438,7 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_UpdateMeshBounds
 
-// @f4 0x141c6c0e0
+// @f4 0x141c6c0e0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:231
 namespace ns_NiPSysBoundUpdateModifier_UpdateStripBounds {
 class NiParticlesData;
 class NiPSysData;
@@ -704,7 +704,7 @@ void NiPSysBoundUpdateModifier::UpdateStripBounds(float, BSStripPSysData *pkStri
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_UpdateStripBounds
 
-// @f4 0x142af3010
+// @f4 0x142af3010  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier {
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
@@ -722,7 +722,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier()
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysBoundUpdateModifier
 
-// @f4 0x142af3030
+// @f4 0x142af3030  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern const float real_3f758559;
 extern const float real_bf000000;
 extern const float real_3f800a31;

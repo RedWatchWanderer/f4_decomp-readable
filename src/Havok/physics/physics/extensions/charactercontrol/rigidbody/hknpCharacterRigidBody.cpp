@@ -32,7 +32,7 @@
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hkCommand.h"
 
-// @f4 0x141a71080
+// @f4 0x141a71080  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -90,7 +90,7 @@ __m128 hkMath_quadCos_hknpCharacterRigidBody(__m128 value)
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
 
-// @f4 0x141a711b0
+// @f4 0x141a711b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hknpCharacterRigidBody {
 struct VectorConstant
 {
@@ -164,7 +164,7 @@ __m128 hkMath_cos_hknpCharacterRigidBody(float r)
 }
 }   // namespace ns_hkMath_cos_hknpCharacterRigidBody
 
-// @f4 0x141a712f0
+// @f4 0x141a712f0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:76
 namespace ns_hknpCharacterRigidBodyCinfo_ctor {
 // src: PC_PDB_2019 0x141a712f0
 
@@ -230,7 +230,7 @@ hknpCharacterRigidBodyCinfo::hknpCharacterRigidBodyCinfo()
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_ctor
 
-// @f4 0x141a71bb0
+// @f4 0x141a71bb0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:226
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterRigidBody_onCollisionDetected {
 // The game's Havok is built with HK_DISABLE_MATH_CONSTRUCTORS (no user copy constructor on hkVector4f).
@@ -499,7 +499,7 @@ void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& in
 }   // namespace ns_hknpCharacterRigidBody_onCollisionDetected
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a71f90
+// @f4 0x141a71f90  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:340
 namespace ns_hknpCharacterRigidBody_setListener {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -525,7 +525,7 @@ void hknpCharacterRigidBody::setListener(hknpCharacterRigidBodyListener* listene
 }
 }   // namespace ns_hknpCharacterRigidBody_setListener
 
-// @f4 0x141a721c0
+// @f4 0x141a721c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:434
 namespace ns_hknpCharacterRigidBody_findSupportingContacts {
 struct hknpCharacterRigidBody;
 
@@ -543,7 +543,7 @@ void hknpCharacterRigidBody_findSupportingContacts(hknpCharacterRigidBody* apArg
 }
 }   // namespace ns_hknpCharacterRigidBody_findSupportingContacts
 
-// @f4 0x141a721d0
+// @f4 0x141a721d0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:626
 namespace ns_hknpCharacterRigidBody_getGround {
 struct hknpCharacterRigidBody;
 
@@ -561,7 +561,7 @@ void hknpCharacterRigidBody_getGround(hknpCharacterRigidBody* apArg1, void* cont
 }
 }   // namespace ns_hknpCharacterRigidBody_getGround
 
-// @f4 0x141a721e0
+// @f4 0x141a721e0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:790
 // An object holding a 16-byte vector at +0x50 (its earlier fields are not known here).
 struct VectorHolder
 {
@@ -586,7 +586,7 @@ void VectorHolder::hknpCharacterRigidBody_setLinearAccelerationToMassModifier(co
 	m_vector = a_vector;
 }
 
-// @f4 0x141a721f0
+// @f4 0x141a721f0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:741
 namespace ns_hknpCharacterRigidBody_setLinearVelocity {
 class hkBlockStreamAllocator;
 class hkPrimaryCommandDispatcher;
@@ -839,7 +839,7 @@ void hknpCharacterRigidBody::setLinearVelocity(const hkVector4f& newVel, const h
 }
 }   // namespace ns_hknpCharacterRigidBody_setLinearVelocity
 
-// @f4 0x141a72390
+// @f4 0x141a72390  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:766
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterRigidBody_setAngularVelocity {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1740,7 +1740,7 @@ void hknpCharacterRigidBody::setAngularVelocity(hkVector4f const & newAVel)
 }   // namespace ns_hknpCharacterRigidBody_setAngularVelocity
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a724e0
+// @f4 0x141a724e0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:778
 namespace ns_hknpCharacterRigidBody_setPosition {
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* self);
@@ -1782,7 +1782,7 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition
 
-// @f4 0x141a725c0
+// @f4 0x141a725c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:736
 // Same code as 0x141f6acc0 (matched). Original name unknown.
 struct Obj {
     char m_pad_0x0[0x70];
@@ -1791,7 +1791,7 @@ struct Obj {
 
 void hknpCharacterRigidBody_onPreCollideSignal(Obj* self) { self->m_value = 0; }
 
-// @f4 0x141a72890
+// @f4 0x141a72890  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:411
 namespace ns_hknpCharacterRigidBody_onPostSolveSignal {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -1827,7 +1827,7 @@ void hknpCharacterRigidBody::onPostSolveSignal()
 }
 }   // namespace ns_hknpCharacterRigidBody_onPostSolveSignal
 
-// @f4 0x141a728b0
+// @f4 0x141a728b0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:221
 // Same code as 0x1400d9800 (matched). Original name unknown.
 struct vc0 {
     virtual void s0();
@@ -1844,7 +1844,7 @@ void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
     return;
 }
 
-// @f4 0x141a728c0
+// @f4 0x141a728c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:633
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_TIMER_BEGIN")
@@ -2180,7 +2180,7 @@ void hknpCharacterRigidBody::getGround(const hkArray<int, hkContainerHeapAllocat
 #pragma pop_macro("HK_TIMER_BEGIN")
 #pragma pop_macro("HK_TIMER_END")
 
-// @f4 0x141a73630
+// @f4 0x141a73630  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpEventHandlerInput_hknpCharacterRigidBody {
 // hkSignal2_subscribe_hknpEventHandlerInput_hknpCharacterRigidBody: subscribes a member function of a hknpCharacterRigidBody to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -2298,7 +2298,7 @@ typedef void (hknpCharacterRigidBody::*SlotMethod)(const hknpEventHandlerInput&,
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpEventHandlerInput_hknpCharacterRigidBody<hknpCharacterRigidBody, SlotMethod>(hknpCharacterRigidBody* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpEventHandlerInput_hknpCharacterRigidBody
 
-// @f4 0x141a736c0
+// @f4 0x141a736c0  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal1_subscribe_hknpWorld_hknpCharacterRigidBody {
 // hkSignal1_subscribe_hknpWorld_hknpCharacterRigidBody: subscribes a member function of a hknpCharacterRigidBody to a Havok one-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -2415,7 +2415,7 @@ typedef void (hknpCharacterRigidBody::*SlotMethod)(hknpWorld*);
 template SignalType::Slot* SignalType::hkSignal1_subscribe_hknpWorld_hknpCharacterRigidBody<hknpCharacterRigidBody, SlotMethod>(hknpCharacterRigidBody* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal1_subscribe_hknpWorld_hknpCharacterRigidBody
 
-// @f4 0x141a73750
+// @f4 0x141a73750  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpStepInput_hknpCharacterRigidBody {
 // hkSignal2_subscribe_hknpStepInput_hknpCharacterRigidBody: subscribes a member function of a hknpCharacterRigidBody to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -2532,7 +2532,7 @@ typedef void (hknpCharacterRigidBody::*SlotMethod)(hknpWorld*, const hknpStepInp
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpStepInput_hknpCharacterRigidBody<hknpCharacterRigidBody, SlotMethod>(hknpCharacterRigidBody* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpStepInput_hknpCharacterRigidBody
 
-// @f4 0x141a737e0
+// @f4 0x141a737e0  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpSolverData_hknpCharacterRigidBody {
 // hkSignal2_subscribe_hknpSolverData_hknpCharacterRigidBody: subscribes a member function of a hknpCharacterRigidBody to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -2650,7 +2650,7 @@ typedef void (hknpCharacterRigidBody::*SlotMethod)(hknpWorld*, hknpSolverData*);
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpSolverData_hknpCharacterRigidBody<hknpCharacterRigidBody, SlotMethod>(hknpCharacterRigidBody* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpSolverData_hknpCharacterRigidBody
 
-// @f4 0x141a73a40
+// @f4 0x141a73a40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpCharacterRigidBody {
 struct PhysicsArrayStorage {
     void* data;
@@ -2672,7 +2672,7 @@ void hkArray_dtor_hknpCharacterRigidBody(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_hknpCharacterRigidBody
 
-// @f4 0x141a73ab0
+// @f4 0x141a73ab0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCharacterRigidBodyListener_dtor(SharedObject** slot)
@@ -2691,7 +2691,7 @@ void hkRefPtr_hknpCharacterRigidBodyListener_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141a73b20
+// @f4 0x141a73b20  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpEventHandlerInput_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2719,7 +2719,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpEventHandlerInput_hknpCharacterRigid
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpEventHandlerInput_hknpCharacterRigidBody
 
-// @f4 0x141a73b50
+// @f4 0x141a73b50  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_new_hknpWorld_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2747,7 +2747,7 @@ void* hkSignal1_MemberSlot_operator_new_hknpWorld_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_hknpWorld_hknpCharacterRigidBody
 
-// @f4 0x141a73b80
+// @f4 0x141a73b80  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2775,7 +2775,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpCharacterRigidBody
 
-// @f4 0x141a73bb0
+// @f4 0x141a73bb0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2803,7 +2803,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpSolverData_hknpCharacterRigidBody
 
-// @f4 0x141a73be0
+// @f4 0x141a73be0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpEventHandlerInput_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2834,7 +2834,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpEventHandlerInput_hknpCharacterRig
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpEventHandlerInput_hknpCharacterRigidBody
 
-// @f4 0x141a73c20
+// @f4 0x141a73c20  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_delete_hknpWorld_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2865,7 +2865,7 @@ void hkSignal1_MemberSlot_operator_delete_hknpWorld_hknpCharacterRigidBody(void*
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_delete_hknpWorld_hknpCharacterRigidBody
 
-// @f4 0x141a73c60
+// @f4 0x141a73c60  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2896,7 +2896,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpCharacterRigidBody(v
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpCharacterRigidBody
 
-// @f4 0x141a73ca0
+// @f4 0x141a73ca0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpCharacterRigidBody {
 extern "C" {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2929,7 +2929,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpCharacterRigidBody(
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSolverData_hknpCharacterRigidBody
 
-// @f4 0x141a73ce0
+// @f4 0x141a73ce0  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hknpSolverData {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2960,7 +2960,7 @@ void hkSignal2_Slot_operator_delete_hknpSolverData(void* p)
 }
 }   // namespace ns_hkSignal2_Slot_operator_delete_hknpSolverData
 
-// @f4 0x141a73d20
+// @f4 0x141a73d20  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.h:90
 namespace ns_hknpCharacterRigidBody_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3001,7 +3001,7 @@ void hknpCharacterRigidBody_operator_delete(hkReferencedHeader* p, size_t nbytes
 }
 }   // namespace ns_hknpCharacterRigidBody_operator_delete
 
-// @f4 0x141a73d80
+// @f4 0x141a73d80  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpCharacterRigidBodyListener_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3231,7 +3231,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCharacterRigidBody_scalar_deleting_dtor
 
-// @f4 0x141a74020
+// @f4 0x141a74020  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate {
 struct ContactPointInfo { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
@@ -3261,7 +3261,7 @@ void Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDealloca
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate
 
-// @f4 0x141a74080
+// @f4 0x141a74080  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkSurfaceConstraintInfo_expandOne {
 struct hkSurfaceConstraintInfo { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct Allocator;
@@ -3284,7 +3284,7 @@ hkSurfaceConstraintInfo& Array::hkArrayBase_hkSurfaceConstraintInfo_expandOne(Al
 }
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInfo_expandOne
 
-// @f4 0x141a740d0
+// @f4 0x141a740d0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack {
 // Havok's memory allocator interface (only passed through here).
 struct hkMemoryAllocator;
@@ -3323,7 +3323,7 @@ void Matrix4Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack
 
-// @f4 0x141a74140
+// @f4 0x141a74140  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -3345,7 +3345,7 @@ int32_t* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve(hkArray16* 
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve
 
-// @f4 0x141a74190
+// @f4 0x141a74190  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpEventHandlerInput_hknpCharacterRigidBody {
 struct Object
 {
@@ -3363,7 +3363,7 @@ void Object::hkSignal2_MemberSlot_call_hknpEventHandlerInput_hknpCharacterRigidB
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpEventHandlerInput_hknpCharacterRigidBody
 
-// @f4 0x141a741a0
+// @f4 0x141a741a0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal1_MemberSlot_call_hknpWorld_hknpCharacterRigidBody {
 struct Object
 {
@@ -3381,7 +3381,7 @@ void Object::hkSignal1_MemberSlot_call_hknpWorld_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal1_MemberSlot_call_hknpWorld_hknpCharacterRigidBody
 
-// @f4 0x141a741b0
+// @f4 0x141a741b0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpStepInput_hknpCharacterRigidBody {
 struct Object
 {
@@ -3399,7 +3399,7 @@ void Object::hkSignal2_MemberSlot_call_hknpStepInput_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpStepInput_hknpCharacterRigidBody
 
-// @f4 0x141a741c0
+// @f4 0x141a741c0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpSolverData_hknpCharacterRigidBody {
 struct Object
 {
@@ -3417,7 +3417,7 @@ void Object::hkSignal2_MemberSlot_call_hknpSolverData_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpSolverData_hknpCharacterRigidBody
 
-// @f4 0x141a741d0
+// @f4 0x141a741d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear {
 // hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
@@ -3434,7 +3434,7 @@ void Object::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear()
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear
 
-// @f4 0x141a741e0
+// @f4 0x141a741e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -3474,7 +3474,7 @@ void LocalArray::hkArray_clearAndDeallocate_hknpCharacterRigidBody()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody
 
-// @f4 0x141a74240
+// @f4 0x141a74240  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(const void** alloc, void* arr, int elemSize);
@@ -3488,7 +3488,7 @@ hkSurfaceConstraintInfo* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocato
 }
 }   // namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141a742d0
+// @f4 0x141a742d0  Havok/physics/physics/collide/narrowphase/hknpManifold.inl:94
 extern "C" {
 extern __declspec(align(16)) const __m128 g_vectorfConstants_2_m128_f32_0;
 extern __declspec(align(16)) const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -3558,7 +3558,7 @@ void hknpPaddedManifold0::init(const Vec4& normal, const Vec4& position, float d
     m_normal.m_quad = normal.m_quad;
 }
 
-// @f4 0x141a74360
+// @f4 0x141a74360  Havok/physics/physics/collide/narrowphase/hknpManifold.inl:45
 namespace ns_hknpPaddedManifold_0_initCommon {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -3591,7 +3591,7 @@ extern "C" void hknpPaddedManifold_0_initCommon(Blk* self)
 }
 }   // namespace ns_hknpPaddedManifold_0_initCommon
 
-// @f4 0x141a743b0
+// @f4 0x141a743b0  Havok/physics/physics/collide/event/hknpCollideEvents.inl:39
 struct Record {
     char unk00[0x24];
     unsigned int flags;  // 24
@@ -3608,7 +3608,7 @@ unsigned int hknpManifoldProcessedEvent_involvesTriggerMaterial(const View* view
     return view->record->flags & 0x200000;
 }
 
-// @f4 0x141a743c0
+// @f4 0x141a743c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.inl:14
 namespace ns_hknpCharacterRigidBody_isActive {
 struct Object;
 struct Object2;
@@ -3688,7 +3688,7 @@ void* hknpCharacterRigidBody_isActive(Object* apArg1, Object6* apArg2)
 }
 }   // namespace ns_hknpCharacterRigidBody_isActive
 
-// @f4 0x141a74470
+// @f4 0x141a74470  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3702,7 +3702,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_hknpCharacterRigidBod
     return 0;
 }
 
-// @f4 0x141a74490
+// @f4 0x141a74490  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3716,7 +3716,7 @@ int hkSignal1_MemberSlot_matchMethod_hknpWorld_hknpCharacterRigidBody(void* a, v
     return 0;
 }
 
-// @f4 0x141a744b0
+// @f4 0x141a744b0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3730,7 +3730,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpCharacterRigidBody(void* 
     return 0;
 }
 
-// @f4 0x141a744d0
+// @f4 0x141a744d0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -3744,7 +3744,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void*
     return 0;
 }
 
-// @f4 0x141a744f0
+// @f4 0x141a744f0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpCharacterRigidBody {
 struct ContactPointInfo
 {
@@ -3772,7 +3772,7 @@ void hkArray_pushBack_hknpCharacterRigidBody(MatrixArray* array, const ContactPo
 }
 }   // namespace ns_hkArray_pushBack_hknpCharacterRigidBody
 
-// @f4 0x141a74560
+// @f4 0x141a74560  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hknpCharacterRigidBody {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);

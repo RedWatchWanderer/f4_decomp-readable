@@ -21,7 +21,7 @@
 #include "types/BGSConstructibleObject.h"
 #include "types/TaskQueueInterface.h"
 
-// @f4 0x1401f5900
+// @f4 0x1401f5900  shared/misc/Workshop.cpp:5675
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Workshop_RefillSharedWorkshopContainer {
@@ -139,7 +139,7 @@ void Workshop::RefillSharedWorkshopContainer()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401f7440
+// @f4 0x1401f7440  shared/misc/Workshop.cpp:17033
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Workshop_ExtraData_RemoveConnection {
@@ -485,7 +485,7 @@ void Workshop::ExtraData::RemoveConnection(TESObjectREFR& arRefr0, TESObjectREFR
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14023cd40
+// @f4 0x14023cd40  shared/misc/Workshop.cpp:8540
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Workshop_RequestRepairCallback_operator_call {
@@ -680,7 +680,7 @@ void Workshop::RequestRepairCallback::operator()(char acButtonPressed) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14024cf40
+// @f4 0x14024cf40  shared/misc/Workshop.cpp:2326
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_Split {

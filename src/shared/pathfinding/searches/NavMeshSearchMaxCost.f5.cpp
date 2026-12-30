@@ -10,7 +10,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x14078c250
+// @f4 0x14078c250  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:126
 namespace ns_NavMeshSearchMaxCost_BuildNodePath {
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;

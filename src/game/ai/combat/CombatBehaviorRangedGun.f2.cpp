@@ -22,7 +22,7 @@
 #include "types/CombatBehaviorContextGun.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x14088e990
+// @f4 0x14088e990  game/ai/combat/CombatBehaviorRangedGun.cpp:170
 namespace ns_CombatBehaviorContextGun_Update {
 // CombatBehaviorContextGun::Update (0x14088e990, 1351 bytes).
 // src: PC_PDB_2019 0x14088e990
@@ -719,7 +719,7 @@ void CombatBehaviorContextGun::Update()
 }
 }   // namespace ns_CombatBehaviorContextGun_Update
 
-// @f4 0x14088f7e0
+// @f4 0x14088f7e0  game/ai/combat/CombatBehaviorRangedGun.cpp:326
 namespace ns_CombatBehaviorContextGun_CheckDetection {
 class TESObjectCELL;
 
@@ -969,7 +969,7 @@ bool CombatBehaviorContextGun::CheckDetection() const {
 }
 }   // namespace ns_CombatBehaviorContextGun_CheckDetection
 
-// @f4 0x14088fb00
+// @f4 0x14088fb00  game/ai/combat/CombatBehaviorRangedGun.cpp:367
 namespace ns_CombatBehaviorContextGun_CheckShouldReload {
 
 
@@ -1189,7 +1189,7 @@ bool CombatBehaviorContextGun::CheckShouldReload() const {
 }
 }   // namespace ns_CombatBehaviorContextGun_CheckShouldReload
 
-// @f4 0x140890760
+// @f4 0x140890760  game/ai/combat/CombatBehaviorRangedGun.cpp:552
 namespace ns_CombatBehaviorGunBurstFire_Update {
 // src: PC_PDB_2019 0x140890760
 // CombatBehaviorGunBurstFire::Update
@@ -1583,7 +1583,7 @@ void CombatBehaviorGunBurstFire::Update()
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_Update
 
-// @f4 0x140890da0
+// @f4 0x140890da0  game/ai/combat/CombatBehaviorRangedGun.cpp:673
 namespace ns_CombatBehaviorGunFire_Update {
 enum ATTACK_STATE_ENUM {};
 
@@ -1779,7 +1779,7 @@ void CombatBehaviorGunFire::Update() throw() {
 }
 }   // namespace ns_CombatBehaviorGunFire_Update
 
-// @f4 0x1408977a0
+// @f4 0x1408977a0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Exit {
 class CombatBehaviorGunFire;
 extern void CombatBehaviorContextGun_StopFiring(CombatBehaviorGunFire*);

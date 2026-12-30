@@ -15,7 +15,7 @@
 #include "types/ControlsRemappedEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141276af0
+// @f4 0x141276af0  game/interface/HelpMessageManager.cpp:118
 struct Actor_141276af0;
 struct Object_141276af0 {
     int HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(int, float, Actor_141276af0*);
@@ -27,7 +27,7 @@ void Object_141276af0::HelpMessageManager_ResetHelpMessage(int arg, float value,
     HelpMessageManager_DeactivateMessageIndex(HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString(arg, value, actor));
 }
 
-// @f4 0x141276b20
+// @f4 0x141276b20  game/interface/HelpMessageManager.cpp:129
 namespace ns_HelpMessageManager_DeactivateHelpMessage {
 class HelpMessageManager;
 // The key value passed by address.
@@ -46,7 +46,7 @@ extern "C" void HelpMessageManager_DeactivateHelpMessage(HelpMessageManager* a, 
 }
 }   // namespace ns_HelpMessageManager_DeactivateHelpMessage
 
-// @f4 0x141276b50
+// @f4 0x141276b50  game/interface/HelpMessageManager.cpp:136
 namespace ns_HelpMessageManager_ClearHelpMessages {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -110,7 +110,7 @@ void HelpMessageManager::HelpMessageManager_ClearHelpMessages() throw()
 }
 }   // namespace ns_HelpMessageManager_ClearHelpMessages
 
-// @f4 0x141276bf0
+// @f4 0x141276bf0  game/interface/HelpMessageManager.cpp:182
 namespace ns_HelpMessageManager_UpdateHelpMessages {
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&) throw();
@@ -237,7 +237,7 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
 }
 }   // namespace ns_HelpMessageManager_UpdateHelpMessages
 
-// @f4 0x141276e30
+// @f4 0x141276e30  game/interface/HelpMessageManager.cpp:309
 namespace ns_HelpMessageManager_SaveGame {
 struct BGSSaveGameBuffer;
 // The save-game buffer written by the serializers below.
@@ -327,7 +327,7 @@ void HelpMessageManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_HelpMessageManager_SaveGame
 
-// @f4 0x141277120
+// @f4 0x141277120  game/interface/HelpMessageManager.cpp:374
 // HelpMessageManager::FinishLoadGame  src: PDB 1.10.155
 struct HelpMessageManager {
     char pad[0x30];                      // base classes and the active array header
@@ -371,7 +371,7 @@ void HelpMessageManager::FinishLoadGame(void* aUnused)
     }
 }
 
-// @f4 0x141277320
+// @f4 0x141277320  game/interface/HelpMessageManager.cpp:296
 namespace ns_HelpMessageManager_EndCurrentShowing {
 struct HelpMessageData
 {
@@ -412,7 +412,7 @@ void HelpMessageManager::EndCurrentShowing()
 }
 }   // namespace ns_HelpMessageManager_EndCurrentShowing
 
-// @f4 0x141277470
+// @f4 0x141277470  game/interface/HelpMessageManager.cpp:172
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -431,7 +431,7 @@ int HelpMessageManager_ProcessEvent(UnkObject* obj)
     return 0;
 }
 
-// @f4 0x141277480
+// @f4 0x141277480  game/interface/HelpMessageManager.cpp:59
 namespace ns_HelpMessageManager_Data_ctor_BGSMessage {
 class BSFixedString {
 public:
@@ -490,7 +490,7 @@ HelpMessageManager::Data::Data(const BGSMessage* apMsg, const BSFixedString& arE
 }
 }   // namespace ns_HelpMessageManager_Data_ctor_BGSMessage
 
-// @f4 0x141277530
+// @f4 0x141277530  game/interface/HelpMessageManager.cpp:65
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -503,7 +503,7 @@ void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
     }
 }
 
-// @f4 0x141277600
+// @f4 0x141277600  game/interface/HelpMessageManager.cpp:318
 namespace ns_HelpMessageManager_Data_SaveGame {
 
 // src: PC_PDB_2019
@@ -590,7 +590,7 @@ void HelpMessageManager::Data::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) con
 }
 }   // namespace ns_HelpMessageManager_Data_SaveGame
 
-// @f4 0x1412777a0
+// @f4 0x1412777a0  game/interface/HelpMessageManager.cpp:348
 namespace ns_HelpMessageManager_Data_LoadGame {
 TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 BGSMessage* ReadMessage(BGSLoadGameBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
@@ -598,7 +598,7 @@ struct Data{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f3
 void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
-// @f4 0x1412778c0
+// @f4 0x1412778c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -619,7 +619,7 @@ int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* ta
     return 1;
 }
 
-// @f4 0x1412778f0
+// @f4 0x1412778f0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -640,7 +640,7 @@ int HelpMessageManager_lambda_987a7f71_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x141277930
+// @f4 0x141277930  game/interface/HelpMessageManager.cpp:190
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -654,7 +654,7 @@ uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arDa
     return 1;
 }
 
-// @f4 0x141277a10
+// @f4 0x141277a10  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSMessage {
 struct Entry
 {
@@ -687,7 +687,7 @@ int Find_BGSMessage(Container* arArray, SearchValue* arValue, uint32_t aiStartIn
 }
 }   // namespace ns_Find_BGSMessage
 
-// @f4 0x141277a60
+// @f4 0x141277a60  bscore/bstarrayalg.h:197
 uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 16);
@@ -701,7 +701,7 @@ uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_
     return idx;
 }
 
-// @f4 0x141277ab0
+// @f4 0x141277ab0  bscore/bstarrayalg.h:220
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage {
 struct Element
 {
@@ -736,7 +736,7 @@ uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(Array* ar
 }
 }   // namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage
 
-// @f4 0x141277b00
+// @f4 0x141277b00  bscore/bstarrayalg.h:220
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString {
 
 // HelpMessageManager::Data is 64 bytes with a BSFixedString member at offset 8
@@ -775,7 +775,7 @@ int Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString(const HelpM
 }
 }   // namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString
 
-// @f4 0x141277b50
+// @f4 0x141277b50  game/interface/HelpMessageManager.h:119
 namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage {
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
@@ -816,7 +816,7 @@ uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t
 }
 }   // namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage
 
-// @f4 0x141277c10
+// @f4 0x141277c10  game/interface/HelpMessageManager.h:119
 namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString {
 namespace BSStringPool {
 struct Entry;
@@ -879,7 +879,7 @@ uint32_t HelpMessageManager::FindDataAndPreventCompletionEvent<BSFixedString>(co
 }
 }   // namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BSFixedString
 
-// @f4 0x141277cd0
+// @f4 0x141277cd0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_HelpMessageManager {
 struct Element
 {
@@ -912,7 +912,7 @@ uint32_t BSTArray_ForEach_HelpMessageManager(Container* container)
 }
 }   // namespace ns_BSTArray_ForEach_HelpMessageManager
 
-// @f4 0x141277d30
+// @f4 0x141277d30  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSMessage_HelpMessageManager {
 
 struct Reader;
@@ -959,7 +959,7 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
     return self;
 }
 
-// @f4 0x141277e30
+// @f4 0x141277e30  game/interface/HelpMessageManager.h:73
 namespace ns_HelpMessageManager_Data_ctor_2 {
 struct Data {
     uint64_t unk00;
@@ -995,7 +995,7 @@ Data* HelpMessageManager_Data_ctor_2(Data* record)
 }
 }   // namespace ns_HelpMessageManager_Data_ctor_2
 
-// @f4 0x141277f40
+// @f4 0x141277f40  bscore/BSTArray.inl:584
 extern void BSTArray_ConstructItems_HelpMessageManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -1010,7 +1010,7 @@ uint32_t InsertHeapArrayValueOfSize40(uint8_t* fields, const void* value) {
     return index;
 }
 
-// @f4 0x141277fb0
+// @f4 0x141277fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized {
 struct HelpMessageManager_Data;  // HelpMessageManager::Data
 
@@ -1028,7 +1028,7 @@ uint32_t HelpMessageManager_DataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141277ff0
+// @f4 0x141277ff0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager {
 struct BSFixedString_ctor_
 {
@@ -1084,7 +1084,7 @@ void ElementArray::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t ai
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager
 
-// @f4 0x141278080
+// @f4 0x141278080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems {
 struct HelpMessageManager_Data;  // HelpMessageManager::Data
 
@@ -1100,7 +1100,7 @@ void HelpMessageManager_DataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1412780c0
+// @f4 0x1412780c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Remove {
 class BGSMessage;
 class BSFixedString;
@@ -1156,7 +1156,7 @@ void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Remove(unsigned 
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Remove
 
-// @f4 0x142ac8c30
+// @f4 0x142ac8c30  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

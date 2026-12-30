@@ -13,7 +13,7 @@
 #include <string.h>
 #include "fields/LoadedReferenceMap.h"
 
-// @f4 0x140379a70
+// @f4 0x140379a70  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:46
 namespace ns_LoadedReferenceMap_AddReference {
 // LoadedReferenceMap::AddReference
 // src: PC_PDB_2019 0x140379a70
@@ -210,7 +210,7 @@ void LoadedReferenceMap::AddReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_LoadedReferenceMap_AddReference
 
-// @f4 0x140379b50
+// @f4 0x140379b50  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:56
 namespace ns_LoadedReferenceMap_RemoveReference {
 class TESObjectREFR;
 void BSReadWriteLock_LockForWrite(void*);
@@ -310,7 +310,7 @@ bool LoadedReferenceMap::RemoveReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_LoadedReferenceMap_RemoveReference
 
-// @f4 0x14037a500
+// @f4 0x14037a500  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:308
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSLoadedReferenceCollection_GatherObjects {
@@ -607,7 +607,7 @@ void BGSLoadedReferenceCollection::GatherObjects(FindObjectIterator& arIterator,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14037b140
+// @f4 0x14037b140  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_FindObjectIterator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -701,7 +701,7 @@ uint32_t Unknown_Array::BSTArray_Add_FindObjectIterator(Unknown_Handle aP0, BGSO
 }
 }   // namespace ns_BSTArray_Add_FindObjectIterator
 
-// @f4 0x14037b580
+// @f4 0x14037b580  bscore/BSTArray.inl:1380
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -764,7 +764,7 @@ void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32
     }
 }
 
-// @f4 0x14037bb10
+// @f4 0x14037bb10  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator {
 struct Manager;
 struct BSReadWriteLock {
@@ -826,7 +826,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator
 
-// @f4 0x14037bda0
+// @f4 0x14037bda0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSLoadedReferenceCollection {
 struct HandleVal {
     uint32_t raw;

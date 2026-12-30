@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89530
+// @f4 0x141a89530  Havok/physics/constraint/classes/reflections/hkpConstraintDataReflection.cpp:121
 extern unsigned char hkpConstraintDataClass[];
 
 void* hkpConstraintData_staticClass()
@@ -14,7 +14,7 @@ void* hkpConstraintData_staticClass()
     return hkpConstraintDataClass;
 }
 
-// @f4 0x142ae9190
+// @f4 0x142ae9190  Havok/physics/constraint/classes/reflections/hkpConstraintDataReflection.cpp:118
 extern unsigned char hkpConstraintDataEnums[];
 extern unsigned char hkpConstraintDataClass_Members[];
 extern unsigned char hkpConstraintData_Default[];

@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141def6e0
+// @f4 0x141def6e0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:287
 namespace ns_hkVariableTweakingHelper_staticClass {
 extern unsigned char hkVariableTweakingHelperClass[];
 
@@ -16,7 +16,7 @@ void* hkVariableTweakingHelper_staticClass()
 }
 }   // namespace ns_hkVariableTweakingHelper_staticClass
 
-// @f4 0x141def6f0
+// @f4 0x141def6f0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:65
 namespace ns_hkVariableTweakingHelper_BoolVariableInfo_staticClass {
 extern unsigned char hkVariableTweakingHelperBoolVariableInfoClass[];
 
@@ -26,7 +26,7 @@ void* hkVariableTweakingHelper_BoolVariableInfo_staticClass()
 }
 }   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_staticClass
 
-// @f4 0x141def700
+// @f4 0x141def700  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:118
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_staticClass {
 extern unsigned char hkVariableTweakingHelperIntVariableInfoClass[];
 
@@ -36,7 +36,7 @@ void* hkVariableTweakingHelper_IntVariableInfo_staticClass()
 }
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_staticClass
 
-// @f4 0x141def710
+// @f4 0x141def710  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:171
 extern unsigned char hkVariableTweakingHelperRealVariableInfoClass[];
 
 void* hkVariableTweakingHelper_RealVariableInfo_staticClass()
@@ -44,7 +44,7 @@ void* hkVariableTweakingHelper_RealVariableInfo_staticClass()
     return hkVariableTweakingHelperRealVariableInfoClass;
 }
 
-// @f4 0x141def720
+// @f4 0x141def720  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:227
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_staticClass {
 extern unsigned char hkVariableTweakingHelperVector4VariableInfoClass[];
 
@@ -54,7 +54,7 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_staticClass()
 }
 }   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_staticClass
 
-// @f4 0x141def730
+// @f4 0x141def730  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:72
 namespace ns_finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -65,7 +65,7 @@ void finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkVariableTweakingHelperBoolVariableInfo
 
-// @f4 0x141def750
+// @f4 0x141def750  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperBoolVariableInfo {
 void hkStringPtr_dtor();
 
@@ -76,7 +76,7 @@ void cleanupLoadedObjecthkVariableTweakingHelperBoolVariableInfo(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperBoolVariableInfo
 
-// @f4 0x141def760
+// @f4 0x141def760  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:125
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelperIntVariableInfo(void* object)
@@ -85,7 +85,7 @@ void finishLoadedObjecthkVariableTweakingHelperIntVariableInfo(void* object)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141def780
+// @f4 0x141def780  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperIntVariableInfo {
 void hkStringPtr_dtor();
 
@@ -96,7 +96,7 @@ void cleanupLoadedObjecthkVariableTweakingHelperIntVariableInfo(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperIntVariableInfo
 
-// @f4 0x141def790
+// @f4 0x141def790  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:178
 namespace ns_finishLoadedObjecthkVariableTweakingHelperRealVariableInfo {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -107,7 +107,7 @@ void finishLoadedObjecthkVariableTweakingHelperRealVariableInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkVariableTweakingHelperRealVariableInfo
 
-// @f4 0x141def7b0
+// @f4 0x141def7b0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:184
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperRealVariableInfo {
 void hkStringPtr_dtor();
 
@@ -118,7 +118,7 @@ void cleanupLoadedObjecthkVariableTweakingHelperRealVariableInfo(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperRealVariableInfo
 
-// @f4 0x141def7c0
+// @f4 0x141def7c0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:234
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void* object)
@@ -127,7 +127,7 @@ void finishLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void* object)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141def7e0
+// @f4 0x141def7e0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:240
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo {
 void hkStringPtr_dtor();
 
@@ -138,7 +138,7 @@ void cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelperVector4VariableInfo
 
-// @f4 0x141def7f0
+// @f4 0x141def7f0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:294
 void hkVariableTweakingHelper_ctor(void* object);
 
 void finishLoadedObjecthkVariableTweakingHelper(void* object)
@@ -147,7 +147,7 @@ void finishLoadedObjecthkVariableTweakingHelper(void* object)
         hkVariableTweakingHelper_ctor(object);
 }
 
-// @f4 0x141def810
+// @f4 0x141def810  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:300
 namespace ns_cleanupLoadedObjecthkVariableTweakingHelper {
 void hkVariableTweakingHelper_dtor();
 
@@ -158,7 +158,7 @@ void cleanupLoadedObjecthkVariableTweakingHelper(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkVariableTweakingHelper
 
-// @f4 0x141def820
+// @f4 0x141def820  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:71
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -167,7 +167,7 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor_hkFinishLoadedObjectFlag(vo
     return apArg1;
 }
 
-// @f4 0x141def840
+// @f4 0x141def840  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:85
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
@@ -178,7 +178,7 @@ void* hkVariableTweakingHelper_IntVariableInfo_ctor_hkFinishLoadedObjectFlag(voi
 }
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141def860
+// @f4 0x141def860  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:99
 namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
@@ -189,7 +189,7 @@ void* hkVariableTweakingHelper_RealVariableInfo_ctor_hkFinishLoadedObjectFlag(vo
 }
 }   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141def880
+// @f4 0x141def880  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:116
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
@@ -200,7 +200,7 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_ctor_hkFinishLoadedObjectFlag
 }
 }   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141def930
+// @f4 0x141def930  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:62
 namespace ns_hkVariableTweakingHelper_BoolVariableInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -230,7 +230,7 @@ void hkVariableTweakingHelper_BoolVariableInfo_operator_delete(void* p, uint64_t
 }
 }   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_operator_delete
 
-// @f4 0x141def970
+// @f4 0x141def970  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:76
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -260,7 +260,7 @@ void hkVariableTweakingHelper_IntVariableInfo_operator_delete(void* p, uint64_t 
 }
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_operator_delete
 
-// @f4 0x141def9b0
+// @f4 0x141def9b0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:90
 namespace ns_hkVariableTweakingHelper_RealVariableInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -290,7 +290,7 @@ void hkVariableTweakingHelper_RealVariableInfo_operator_delete(void* p, uint64_t
 }
 }   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_operator_delete
 
-// @f4 0x141def9f0
+// @f4 0x141def9f0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:104
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -308,7 +308,7 @@ void hkVariableTweakingHelper_Vector4VariableInfo_operator_delete(int64_t p)
 }
 }   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_operator_delete
 
-// @f4 0x141defa30
+// @f4 0x141defa30  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:34
 namespace ns_hkVariableTweakingHelper_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -487,7 +487,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkVariableTweakingHelper_scalar_deleting_dtor
 
-// @f4 0x142b05450
+// @f4 0x142b05450  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:62
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -511,7 +511,7 @@ void hkClassInit_hkVariableTweakingHelperBoolVariableInfo()
                   0, 0, 0, 0, hkVariableTweakingHelper_BoolVariableInfoClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b054b0
+// @f4 0x142b054b0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:284
 namespace ns_init_hkVariableTweakingHelperClass {
 struct hkClass;
 struct hkClassMember;
@@ -532,7 +532,7 @@ void init_hkVariableTweakingHelperClass()
 }
 }   // namespace ns_init_hkVariableTweakingHelperClass
 
-// @f4 0x142b05510
+// @f4 0x142b05510  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:115
 namespace ns_init_hkVariableTweakingHelperIntVariableInfoClass {
 extern unsigned char hkVariableTweakingHelper_IntVariableInfoClass_Members[];
 extern unsigned char hkVariableTweakingHelperIntVariableInfoClass[];
@@ -545,7 +545,7 @@ void init_hkVariableTweakingHelperIntVariableInfoClass()
 }
 }   // namespace ns_init_hkVariableTweakingHelperIntVariableInfoClass
 
-// @f4 0x142b05570
+// @f4 0x142b05570  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:168
 namespace ns_init_hkVariableTweakingHelperRealVariableInfoClass {
 extern unsigned char hkVariableTweakingHelper_RealVariableInfoClass_Members[];
 extern unsigned char hkVariableTweakingHelperRealVariableInfoClass[];
@@ -558,7 +558,7 @@ void init_hkVariableTweakingHelperRealVariableInfoClass()
 }
 }   // namespace ns_init_hkVariableTweakingHelperRealVariableInfoClass
 
-// @f4 0x142b055d0
+// @f4 0x142b055d0  Havok/behavior/utilities/classes/reflections/hkVariableTweakingHelperReflection.cpp:224
 extern unsigned char hkVariableTweakingHelper_Vector4VariableInfoClass_Members[];
 extern unsigned char hkVariableTweakingHelperVector4VariableInfoClass[];
 

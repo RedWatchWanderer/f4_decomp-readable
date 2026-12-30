@@ -10,7 +10,7 @@
 #include <type_traits>
 #include "types/hkbBlendCurveUtils.h"
 
-// @f4 0x14172a880
+// @f4 0x14172a880  Havok/behavior/behavior/utils/hkbBlendCurveUtils.cpp:13
 namespace ns_hkbBlendCurveUtils_evaluateBlendCurve {
 struct hkbBlendCurveUtils {
 	enum BlendCurve { BLEND_CURVE_SMOOTH, BLEND_CURVE_LINEAR, BLEND_CURVE_LINEAR_TO_SMOOTH, BLEND_CURVE_SMOOTH_TO_LINEAR };
@@ -40,7 +40,7 @@ float hkbBlendCurveUtils::evaluateBlendCurve(int blendCurve, float t)
 }
 }   // namespace ns_hkbBlendCurveUtils_evaluateBlendCurve
 
-// @f4 0x14172a910
+// @f4 0x14172a910  Havok/behavior/behavior/utils/hkbBlendCurveUtils.cpp:47
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

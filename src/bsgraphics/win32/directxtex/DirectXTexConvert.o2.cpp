@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include <algorithm>
 
-// @f4 0x141d44d50
+// @f4 0x141d44d50  bsgraphics/win32/directxtex/DirectXTexConvert.cpp:1704
 // Scale applied to the squared component before the table lookup.
 extern float real_437e0000;
 // Lookup table of 256 values, linearly interpolated.

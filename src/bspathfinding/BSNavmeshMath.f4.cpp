@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "types/BSNavmeshMath.h"
 
-// @f4 0x1424c7680
+// @f4 0x1424c7680  bspathfinding/BSNavmeshMath.cpp:1326
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

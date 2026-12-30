@@ -11,7 +11,7 @@
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x14252a7b0
+// @f4 0x14252a7b0  bspathfinding/BSPathSmootherRayCast.cpp:494
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

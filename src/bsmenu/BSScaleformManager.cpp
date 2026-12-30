@@ -16,7 +16,7 @@
 #include "types/BSStreamParserData.h"
 #include "types/BSFixedStringWCS.h"
 
-// @f4 0x142110970
+// @f4 0x142110970  bsmenu/BSScaleformManager.cpp:278
 namespace ns_BSScaleformManager_dtor {
 extern "C" const unsigned char BSTEventSink_SFRendererInitializedEvent_vftable[];
 extern "C" const unsigned char BSScaleformManager_vftable[];
@@ -113,7 +113,7 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
 }
 }   // namespace ns_BSScaleformManager_dtor
 
-// @f4 0x142110df0
+// @f4 0x142110df0  bsmenu/BSScaleformManager.cpp:310
 namespace ns_BSScaleformManager_GetTextManager {
 // src: reasoned (a counted object: count at 0x08, not atomic)
 struct DrawTextManager
@@ -144,7 +144,7 @@ void BSScaleformManager::BSScaleformManager_GetTextManager(DrawTextManager** asp
 }
 }   // namespace ns_BSScaleformManager_GetTextManager
 
-// @f4 0x142110f30
+// @f4 0x142110f30  bsmenu/BSScaleformManager.cpp:640
 namespace ns_BSScaleformManager_IsNameValid {
 namespace Scaleform {
 namespace UTF8Util {
@@ -210,7 +210,7 @@ bool BSScaleformManager::IsNameValid(const char* apName)
 }
 }   // namespace ns_BSScaleformManager_IsNameValid
 
-// @f4 0x1421110a0
+// @f4 0x1421110a0  bsmenu/BSScaleformManager.cpp:484
 namespace ns_BSScaleformManager_GetMovieFilename {
 uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(uint64_t, uint64_t, uint64_t);
 uint64_t BSScaleformFileOpener_ExistsIn(uint64_t);
@@ -251,7 +251,7 @@ uint64_t BSScaleformManager_GetMovieFilename(uint64_t self, uint64_t apMenuName,
 }
 }   // namespace ns_BSScaleformManager_GetMovieFilename
 
-// @f4 0x142111190
+// @f4 0x142111190  bsmenu/BSScaleformManager.cpp:535
 namespace ns_BSScaleformManager_LoadMovieDef {
 namespace Scaleform { namespace GFx {
 
@@ -293,7 +293,7 @@ bool BSScaleformManager::BSScaleformManager_LoadMovieDef(Scaleform::GFx::MovieDe
 }
 }   // namespace ns_BSScaleformManager_LoadMovieDef
 
-// @f4 0x142111a90
+// @f4 0x142111a90  bsmenu/BSScaleformManager.cpp:672
 namespace ns_BSScaleformManager_IsNameValidANSI {
 extern const char str_empty[];
 
@@ -336,7 +336,7 @@ bool BSScaleformManager::BSScaleformManager_IsNameValidANSI(const char* astrName
 }
 }   // namespace ns_BSScaleformManager_IsNameValidANSI
 
-// @f4 0x142111b60
+// @f4 0x142111b60  bsmenu/BSScaleformManager.cpp:693
 namespace ns_BSScaleformManager_IsNameValidUTF8 {
 namespace Scaleform
 {
@@ -386,7 +386,7 @@ bool BSScaleformManager::IsNameValidUTF8(const char* astrName)
 }
 }   // namespace ns_BSScaleformManager_IsNameValidUTF8
 
-// @f4 0x142111d30
+// @f4 0x142111d30  bssystem/BSStreamParser.inl:22
 namespace ns_BSStreamParser_char_ctor {
 // src: reasoned
 struct StreamInfo {
@@ -435,7 +435,7 @@ BSStreamParser<T>::BSStreamParser(BSStreamParserData* apParserData)
 template BSStreamParser<char>::BSStreamParser(BSStreamParserData*);
 }   // namespace ns_BSStreamParser_char_ctor
 
-// @f4 0x142111db0
+// @f4 0x142111db0  bssystem/BSStreamParser.inl:22
 namespace ns_BSStreamParser_wchar_t_ctor {
 // Types below follow the 1.10.155 PDB layouts.  // src: PDB 1.10.155
 
@@ -508,7 +508,7 @@ BSStreamParser<wchar_t>* BSStreamParser<wchar_t>::BSStreamParser_wchar_t_ctor(BS
 }
 }   // namespace ns_BSStreamParser_wchar_t_ctor
 
-// @f4 0x142112080
+// @f4 0x142112080  bsmain/BSResourceStreamParser.h:29
 namespace ns_BSResourceStreamParser_ctor {
 struct BSResourceStreamParser;
 
@@ -532,7 +532,7 @@ BSResourceStreamParser* BSResourceStreamParser_ctor(BSResourceStreamParser* apTh
 }
 }   // namespace ns_BSResourceStreamParser_ctor
 
-// @f4 0x1421120c0
+// @f4 0x1421120c0  bsmenu/BSScaleformManager.cpp:158
 namespace ns_BSScaleformAllocatorPaged_ctor {
 extern const void* const Scaleform_SysAllocPaged_vftable;
 extern const void* const BSScaleformAllocatorPaged_vftable;
@@ -587,7 +587,7 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_ctor
 
-// @f4 0x142112360
+// @f4 0x142112360  bssystem/BSStreamParser.inl:37
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSStreamParser_char_dtor(char* self)
 {
@@ -599,7 +599,7 @@ void BSStreamParser_char_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x108)) = 0;
 }
 
-// @f4 0x142112390
+// @f4 0x142112390  bssystem/BSStreamParser.inl:37
 namespace ns_BSStreamParser_wchar_t_dtor {
 struct BSStreamParserData;
 
@@ -657,7 +657,7 @@ void BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_dtor(Obje
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_dtor
 
-// @f4 0x142112470
+// @f4 0x142112470  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BSFixedStringWCS {
 
 struct Object
@@ -676,7 +676,7 @@ void BSTScatterTableEntry_dtor_BSFixedStringWCS(Object* apThis)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSFixedStringWCS
 
-// @f4 0x142112570
+// @f4 0x142112570  bsmenu/BSScaleformManager.cpp:163
 namespace ns_BSScaleformAllocatorPaged_dtor {
 extern "C" void* BSScaleformAllocatorPaged_vftable;
 extern "C" void* Scaleform_SysMemMapper_vftable;
@@ -706,7 +706,7 @@ extern "C" void BSScaleformAllocatorPaged_dtor(BSScaleformAllocatorPaged* self)
 }
 }   // namespace ns_BSScaleformAllocatorPaged_dtor
 
-// @f4 0x142112690
+// @f4 0x142112690  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -728,7 +728,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSSca
 }
 }   // namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager
 
-// @f4 0x1421126d0
+// @f4 0x1421126d0  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -752,7 +752,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSSca
 }
 }   // namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2
 
-// @f4 0x142112710
+// @f4 0x142112710  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager {
 struct Object;
 void Scaleform_RefCountNTSImpl_Release(Object* object);
@@ -774,7 +774,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assig
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager
 
-// @f4 0x142112750
+// @f4 0x142112750  Scaleform/src/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_2 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
@@ -794,7 +794,7 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assi
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_2
 
-// @f4 0x142112790
+// @f4 0x142112790  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3 {
 
 struct Holder
@@ -818,7 +818,7 @@ Holder* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformM
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3
 
-// @f4 0x1421127e0
+// @f4 0x1421127e0  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager {
 struct Object;
 void Scaleform_GFx_Movie_Release(Object* object);
@@ -840,7 +840,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScalef
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager
 
-// @f4 0x142112820
+// @f4 0x142112820  Scaleform/src/kernel/SF_RefCount.h:447
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_GFx_Movie_Release(void* object);
 
@@ -856,7 +856,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager
     return destination;
 }
 
-// @f4 0x142112860
+// @f4 0x142112860  Scaleform/src/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager {
 struct Object;
 void Scaleform_GFx_Resource_Release(Object* object);
@@ -878,7 +878,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSSca
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager
 
-// @f4 0x1421128a0
+// @f4 0x1421128a0  Scaleform/src/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager_2 {
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
@@ -1422,7 +1422,7 @@ void* Scaleform_GFx_ZlibSupportBase_scalar_deleting_dtor(ZlibSupportBase* apArg1
 }
 }   // namespace ns_Scaleform_GFx_ZlibSupportBase_scalar_deleting_dtor
 
-// @f4 0x142112ef0
+// @f4 0x142112ef0  bsmenu/BSScaleformManager.cpp:184
 namespace ns_BSScaleformAllocatorPaged_Alloc {
 struct BSScaleformAllocatorPaged;
 struct SysAllocMapper;
@@ -1450,7 +1450,7 @@ void BSScaleformAllocatorPaged::Alloc()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Alloc
 
-// @f4 0x142112f00
+// @f4 0x142112f00  bssystem/BSStreamParser.h:53
 namespace ns_BSStreamParser_char_BeginParse {
 struct Object;
 
@@ -1470,7 +1470,7 @@ void BSStreamParser_char_BeginParse(Object* apArg1)
 }
 }   // namespace ns_BSStreamParser_char_BeginParse
 
-// @f4 0x142112f20
+// @f4 0x142112f20  bssystem/BSStreamParser.inl:47
 namespace ns_BSStreamParser_char_BufferStream {
 struct BSStreamParserData {
     virtual void unk00();
@@ -1520,7 +1520,7 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
 }
 }   // namespace ns_BSStreamParser_char_BufferStream
 
-// @f4 0x142113000
+// @f4 0x142113000  Scaleform/src/gfx/gfx_player.h:292
 namespace ns_Scaleform_GFx_MovieDef_CreateInstance {
 extern float real_3e800000;
 
@@ -1593,7 +1593,7 @@ void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initF
 }
 }   // namespace ns_Scaleform_GFx_MovieDef_CreateInstance
 
-// @f4 0x142113090
+// @f4 0x142113090  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1610,7 +1610,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS
 
-// @f4 0x1421130e0
+// @f4 0x1421130e0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedStringWCS {
 struct Object;
 
@@ -1632,7 +1632,7 @@ void BSTScatterTableKernel_DestructEntry_BSFixedStringWCS(Object* apEntry)
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedStringWCS
 
-// @f4 0x142113110
+// @f4 0x142113110  bssystem/BSStreamParser.h:54
 namespace ns_BSStreamParser_char_EndParse {
 struct Object;
 
@@ -1652,7 +1652,7 @@ void BSStreamParser_char_EndParse(Object* apArg1)
 }
 }   // namespace ns_BSStreamParser_char_EndParse
 
-// @f4 0x142113140
+// @f4 0x142113140  bsmenu/BSScaleformManager.cpp:205
 namespace ns_BSScaleformAllocatorPaged_Free {
 struct BSScaleformAllocatorPaged;
 struct SysAllocMapper;
@@ -1681,7 +1681,7 @@ void BSScaleformAllocatorPaged::Free()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
-// @f4 0x142113150
+// @f4 0x142113150  Scaleform/src/gfx/GFx_Loader.h:285
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -1692,7 +1692,7 @@ int BGSActionData::Scaleform_GFx_Translator_GetCaps() {
     return 0;
 }
 
-// @f4 0x142113160
+// @f4 0x142113160  bssystem/BSStreamParser.inl:72
 namespace ns_BSStreamParser_char_GetDelimiterBit {
 extern __declspec(thread) uint32_t uiMatchTableG[8];
 
@@ -1717,7 +1717,7 @@ unsigned int BSStreamParser<char>::GetDelimiterBit(unsigned int auiCharValue)
 }
 }   // namespace ns_BSStreamParser_char_GetDelimiterBit
 
-// @f4 0x1421131a0
+// @f4 0x1421131a0  Scaleform/src/gfx/GFx_FontLib.h:114
 namespace ns_Scaleform_GFx_StateBag_GetFontLib {
 struct StateBag;
 struct Object2;
@@ -1743,7 +1743,7 @@ void* Scaleform_GFx_StateBag_GetFontLib(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontLib
 
-// @f4 0x1421131c0
+// @f4 0x1421131c0  Scaleform/src/gfx/GFx_Loader.h:1393
 namespace ns_Scaleform_GFx_StateBag_GetFontMap {
 struct StateBag;
 struct Object2;
@@ -1769,7 +1769,7 @@ void* Scaleform_GFx_StateBag_GetFontMap(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontMap
 
-// @f4 0x1421131e0
+// @f4 0x1421131e0  bsmenu/BSScaleformManager.cpp:212
 namespace ns_BSScaleformAllocatorPaged_GetFootprint {
 struct BSScaleformAllocatorPaged;
 struct SysAllocMapper;
@@ -1804,7 +1804,7 @@ void BSScaleformAllocatorPaged::GetFootprint()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetFootprint
 
-// @f4 0x1421131f0
+// @f4 0x1421131f0  bsmenu/BSScaleformManager.cpp:175
 namespace ns_BSScaleformAllocatorPaged_GetInfo {
 struct BSScaleformAllocatorPaged;
 struct SysAllocMapper;
@@ -1831,7 +1831,7 @@ void BSScaleformAllocatorPaged::GetInfo()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetInfo
 
-// @f4 0x142113200
+// @f4 0x142113200  bsmenu/BSScaleformManager.cpp:100
 // src: PC_PDB_2019 0x142113200
 // `anonymous namespace'::BSScaleformSysMemMapper::GetPageSize() const
 unsigned __int64 BSScaleformSysMemMapper_GetPageSize()
@@ -1839,7 +1839,7 @@ unsigned __int64 BSScaleformSysMemMapper_GetPageSize()
     return 0x10000;
 }
 
-// @f4 0x142113210
+// @f4 0x142113210  bssystem/BSStreamParser.inl:100
 namespace ns_BSStreamParser_char_GetToken {
 // src: PC_PDB_2019 0x142113210 (function name, the parameters arToken and apDelimiters)
 // src: PDB 1.10.155 (class, member, method and template names, layouts and template arguments of the stand-in types;
@@ -1984,7 +1984,7 @@ template bool BSStreamParser<char>::GetToken(BSStringT<char, -1, DynamicMemoryMa
                                              const char* apDelimiters);
 }   // namespace ns_BSStreamParser_char_GetToken
 
-// @f4 0x142113470
+// @f4 0x142113470  bsmenu/BSScaleformManager.cpp:219
 namespace ns_BSScaleformAllocatorPaged_GetUsedSpace {
 struct BSScaleformAllocatorPaged;
 struct SysAllocMapper;
@@ -2020,7 +2020,7 @@ void BSScaleformAllocatorPaged::GetUsedSpace()
 }
 }   // namespace ns_BSScaleformAllocatorPaged_GetUsedSpace
 
-// @f4 0x1421134c0
+// @f4 0x1421134c0  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSScaleformAllocatorPaged_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
 void* BSScaleformAllocatorPaged_ctor(void*);
@@ -2033,7 +2033,7 @@ void BSTSingletonSDM_InitSDM_BSScaleformAllocatorPaged()
     }
 }
 
-// @f4 0x1421134f0
+// @f4 0x1421134f0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSScaleformAllocatorPaged {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSScaleformAllocatorPaged_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;
@@ -2048,7 +2048,7 @@ void BSTSingletonSDMBase_InitSDM_BSScaleformAllocatorPaged()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSScaleformAllocatorPaged
 
-// @f4 0x142113520
+// @f4 0x142113520  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSScaleformAllocatorPaged {
 // `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
 class BSScaleformAllocatorPaged {
@@ -2074,7 +2074,7 @@ void Anonymous_namespace_BSScaleformAllocatorPagedSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSScaleformAllocatorPaged
 
-// @f4 0x142113550
+// @f4 0x142113550  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformAllocatorPaged {
 // `anonymous_namespace'::BSScaleformAllocatorPaged: the singleton object (destroyed through its virtual destructor).
 class BSScaleformAllocatorPaged {
@@ -2100,13 +2100,13 @@ void Anonymous_namespace_BSScaleformAllocatorPagedSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSScaleformAllocatorPaged
 
-// @f4 0x142113580
+// @f4 0x142113580  bsmenu/BSScaleformManager.cpp:230
 // Does nothing (an empty override or callback).
 void LoggingDisabler_LogMessageVarg()
 {
 }
 
-// @f4 0x142113590
+// @f4 0x142113590  bsmenu/BSScaleformManager.cpp:126
 extern void* imp_VirtualAlloc;
 
 void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
@@ -2115,14 +2115,14 @@ void* BSScaleformSysMemMapper_MapPages(void* unused, void* address, SIZE_T size)
     return (result != 0) ? address : 0;
 }
 
-// @f4 0x1421135d0
+// @f4 0x1421135d0  bscore/BSTScatterTable.h:148
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS()
 {
 }
 
-// @f4 0x142113670
+// @f4 0x142113670  bsmenu/BSScaleformManager.cpp:195
 namespace ns_BSScaleformAllocatorPaged_ReallocInPlace {
 struct SysAllocMapper
 {
@@ -2151,7 +2151,7 @@ bool BSScaleformAllocatorPaged::ReallocInPlace(void* apOldPtr, unsigned __int64 
 }
 }   // namespace ns_BSScaleformAllocatorPaged_ReallocInPlace
 
-// @f4 0x142113680
+// @f4 0x142113680  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink {
 
 template <typename T, typename Alloc>
@@ -2231,20 +2231,20 @@ void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRen
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink
 
-// @f4 0x142113830
+// @f4 0x142113830  bsmenu/BSScaleformManager.cpp:116
 bool BSScaleformSysMemMapper_ReleaseAddrSpace(void* unused, void* address)
 {
     VirtualFree(address, 0, MEM_RELEASE);
     return true;
 }
 
-// @f4 0x142113850
+// @f4 0x142113850  bsmenu/BSScaleformManager.cpp:108
 void* BSScaleformSysMemMapper_ReserveAddrSpace(void* object, uint64_t size)
 {
     return VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_READWRITE);
 }
 
-// @f4 0x142113870
+// @f4 0x142113870  Scaleform/src/gfx/GFx_Loader.h:1440
 namespace ns_Scaleform_GFx_StateBag_SetAS3Support {
 struct StateBag;
 
@@ -2263,7 +2263,7 @@ void StateBag::SetAS3Support(void* ptr)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetAS3Support
 
-// @f4 0x142113880
+// @f4 0x142113880  Scaleform/src/render/Render_Color.h:209
 namespace ns_Scaleform_Render_Color_SetColorRGB {
 // src: PC_PDB_2019 0x142113880
 
@@ -2299,7 +2299,7 @@ void Color::SetColorRGB(const Color& c)
 }
 }   // namespace ns_Scaleform_Render_Color_SetColorRGB
 
-// @f4 0x142113890
+// @f4 0x142113890  bssystem/BSStreamParser.inl:90
 namespace ns_BSStreamParser_char_SetDelimiterBit {
 extern __declspec(thread) unsigned uiMatchTableG[8];
 
@@ -2316,7 +2316,7 @@ void BSStreamParser<char>::SetDelimiterBit(unsigned auiCharValue)
 }
 }   // namespace ns_BSStreamParser_char_SetDelimiterBit
 
-// @f4 0x1421138d0
+// @f4 0x1421138d0  Scaleform/src/gfx/GFx_FontLib.h:110
 namespace ns_Scaleform_GFx_StateBag_SetFontLib {
 struct StateBag;
 
@@ -2335,7 +2335,7 @@ void StateBag::SetFontLib(void* pri)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontLib
 
-// @f4 0x1421138e0
+// @f4 0x1421138e0  Scaleform/src/gfx/GFx_Loader.h:1392
 namespace ns_Scaleform_GFx_StateBag_SetFontMap {
 struct StateBag;
 
@@ -2354,7 +2354,7 @@ void StateBag::SetFontMap(void* ptr)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontMap
 
-// @f4 0x1421138f0
+// @f4 0x1421138f0  Scaleform/src/gfx/GFx_ImageCreator.h:192
 namespace ns_Scaleform_GFx_StateBag_SetImageCreator {
 struct StateBag;
 
@@ -2373,7 +2373,7 @@ void StateBag::SetImageCreator(void* ptr)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetImageCreator
 
-// @f4 0x142113900
+// @f4 0x142113900  Scaleform/src/gfx/GFx_Loader.h:1299
 namespace ns_Scaleform_GFx_StateBag_SetTranslator {
 struct StateBag;
 
@@ -2392,18 +2392,18 @@ void StateBag::SetTranslator(void* ptr)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetTranslator
 
-// @f4 0x142113910
+// @f4 0x142113910  Scaleform/src/gfx/GFx_Loader.h:354
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Translator_Translate() {
 }
 
-// @f4 0x142113920
+// @f4 0x142113920  bsmenu/BSScaleformManager.cpp:143
 bool BSScaleformSysMemMapper_UnmapPages(void* object, void* address, SIZE_T size)
 {
     return VirtualFree(address, size, MEM_DECOMMIT) == 1;
 }
 
-// @f4 0x142113950
+// @f4 0x142113950  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SFRendererInitializedEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 

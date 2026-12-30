@@ -11,7 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 
-// @f4 0x141b5aaa0
+// @f4 0x141b5aaa0  bssystem/Archive.cpp:623
 
 class BSFile
 {

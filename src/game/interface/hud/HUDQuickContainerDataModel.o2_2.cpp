@@ -23,7 +23,7 @@
 #include "types/InventoryItemDisplayData.h"
 #include "types/MenuModeChangeEvent.h"
 
-// @f4 0x140a91080
+// @f4 0x140a91080  game/interface/hud/HUDQuickContainerDataModel.cpp:1217
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
 class BSFixedString {
 public:
@@ -124,7 +124,7 @@ bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent
 
-// @f4 0x140a91570
+// @f4 0x140a91570  game/interface/hud/HUDQuickContainerDataModel.cpp:838
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -285,7 +285,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const MenuOpenClos
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140a91600
+// @f4 0x140a91600  game/interface/hud/HUDQuickContainerDataModel.cpp:863
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x218];
@@ -303,7 +303,7 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, vo
     return 0;
 }
 
-// @f4 0x140a918f0
+// @f4 0x140a918f0  game/interface/hud/HUDQuickContainerDataModel.cpp:935
 struct Source;
 
 // src: reasoned name
@@ -347,7 +347,7 @@ int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, 
     return 0;
 }
 
-// @f4 0x140a91a40
+// @f4 0x140a91a40  game/interface/hud/HUDQuickContainerDataModel.cpp:949
 namespace ns_HUDQuickContainerDataModel_ShouldOpenQuickContainer {
 // src: PC_PDB_2019 0x140a91a40 (reference handle types)
 template <unsigned IndexBits, unsigned AgeBits>
@@ -556,7 +556,7 @@ bool HUDQuickContainerDataModel::ShouldOpenQuickContainer(ObjectRefHandle ahPick
 }
 }   // namespace ns_HUDQuickContainerDataModel_ShouldOpenQuickContainer
 
-// @f4 0x140a91cd0
+// @f4 0x140a91cd0  game/interface/hud/HUDQuickContainerDataModel.cpp:781
 namespace ns_HUDQuickContainerDataModel_CalculateMode {
 class Actor;
 

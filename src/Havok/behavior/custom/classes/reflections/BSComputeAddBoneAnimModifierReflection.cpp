@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0e80
+// @f4 0x141df0e80  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:146
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSComputeAddBoneAnimModifier(void* apThis)
 		BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0ea0
+// @f4 0x141df0ea0  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:152
 namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSComputeAddBoneAnimModifier(BSComputeAddBoneAnimModifie
 }
 }   // namespace ns_cleanupLoadedObjectBSComputeAddBoneAnimModifier
 
-// @f4 0x141df0eb0
+// @f4 0x141df0eb0  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:156
 namespace ns_getVtableBSComputeAddBoneAnimModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSComputeAddBoneAnimModifier()
 }
 }   // namespace ns_getVtableBSComputeAddBoneAnimModifier
 
-// @f4 0x142b06820
+// @f4 0x142b06820  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:136
 extern unsigned char BSComputeAddBoneAnimModifier_Members[];
 extern unsigned char BSComputeAddBoneAnimModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -63,7 +63,7 @@ void init_BSComputeAddBoneAnimModifierClass()
     hkClass_ctor(BSComputeAddBoneAnimModifierClass, "BSComputeAddBoneAnimModifier", hkbModifierClass, 160, 0, 0, 0, 0, BSComputeAddBoneAnimModifier_Members, 5, BSComputeAddBoneAnimModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b06890
+// @f4 0x142b06890  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:178
 extern const void* BSComputeAddBoneAnimModifierTypeInfo;
 extern const void* BSComputeAddBoneAnimModifierTypeInfo_m_scopedName;
 extern void (*BSComputeAddBoneAnimModifierTypeInfo_m_finishLoadedObjectFunction)();

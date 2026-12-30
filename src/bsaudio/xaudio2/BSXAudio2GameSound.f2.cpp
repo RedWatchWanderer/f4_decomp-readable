@@ -24,7 +24,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "types/X3DAUDIO_LISTENER.h"
 
-// @f4 0x141afb760
+// @f4 0x141afb760  bsaudio/xaudio2/BSXAudio2GameSound.cpp:815
 #pragma push_macro("X3DAUDIO_PI")
 namespace ns_BSXAudio2GameSound_UpdateEmitterPosition {
 // BSXAudio2GameSound::UpdateEmitterPosition, virtual slot 12 of BSGameSound
@@ -421,7 +421,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
 }   // namespace ns_BSXAudio2GameSound_UpdateEmitterPosition
 #pragma pop_macro("X3DAUDIO_PI")
 
-// @f4 0x141afbc90
+// @f4 0x141afbc90  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1076
 namespace ns_BSXAudio2GameSound_DoApplyFrequency {
 // Largest and smallest frequency ratios passed to the source voice.
 extern const float real_40000000;
@@ -481,7 +481,7 @@ void BSXAudio2GameSound::UpdateFrequency()
 }
 }   // namespace ns_BSXAudio2GameSound_DoApplyFrequency
 
-// @f4 0x141afd890
+// @f4 0x141afd890  bsaudio/xaudio2/BSXAudio2GameSound.cpp:925
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1099,7 +1099,7 @@ void BSXAudio2GameSound::SetEmitterPositionImpl(const NiPoint3& arPosition)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141afdbf0
+// @f4 0x141afdbf0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:483
 // src: reasoned; three floats
 struct Point {
     float x;

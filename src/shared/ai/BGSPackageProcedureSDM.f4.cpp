@@ -11,7 +11,7 @@
 #include "types/BGSPackageFlagOverrides.h"
 #include "types/BGSTopicSubtypeUnion.h"
 
-// @f4 0x1406b8720
+// @f4 0x1406b8720  shared/ai/BGSProcedureTree.h:526
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -57,7 +57,7 @@ BGSProcedureTreeRandomExecState::BGSProcedureTreeRandomExecState() : iPermutatio
 }
 }   // namespace ns_BGSProcedureTreeRandomExecState_ctor
 
-// @f4 0x1406b8820
+// @f4 0x1406b8820  shared/ai/BGSProcedureTree.h:350
 namespace ns_BGSProcedureTreeSimultaneous_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -119,7 +119,7 @@ BGSProcedureTreeSimultaneous::BGSProcedureTreeSimultaneous() : pFlagOverrides(0)
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_ctor
 
-// @f4 0x1406b9760
+// @f4 0x1406b9760  shared/ai/BGSProcedureTree.h:394
 namespace ns_BGSProcedureTreeSimultaneousExecState_dtor {
 class IProcedureTreeExecState {
 public:
@@ -157,7 +157,7 @@ BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState()
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_dtor
 
-// @f4 0x1406bd610
+// @f4 0x1406bd610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -233,7 +233,7 @@ IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureDialogueExecState, IProce
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState
 
-// @f4 0x1406bdfe0
+// @f4 0x1406bdfe0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

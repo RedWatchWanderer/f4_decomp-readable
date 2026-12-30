@@ -22,7 +22,7 @@
 #include "types/BSNavmeshWaypoint.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1424b1450
+// @f4 0x1424b1450  bspathfinding/BSNavmesh.cpp:1436
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_AddTrianglesToGrid {

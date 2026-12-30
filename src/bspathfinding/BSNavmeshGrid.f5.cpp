@@ -9,7 +9,7 @@
 #include <limits.h>
 #include "types/BSNavmeshGrid.h"
 
-// @f4 0x14250c530
+// @f4 0x14250c530  bspathfinding/BSNavmeshGrid.cpp:201
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

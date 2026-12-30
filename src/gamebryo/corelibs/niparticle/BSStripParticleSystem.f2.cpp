@@ -3,7 +3,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x142af27b0
+// @f4 0x142af27b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSStripParticleSystem;
@@ -19,7 +19,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSStripParticleSystem()
     ISQRT_ADDITIVE_CONSTANT_BSStripParticleSystem = result;
 }
 
-// @f4 0x142af27d0
+// @f4 0x142af27d0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

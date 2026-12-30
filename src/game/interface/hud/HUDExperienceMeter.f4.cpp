@@ -15,7 +15,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/ExperienceMeterDisplayEvent.h"
 
-// @f4 0x140a2e380
+// @f4 0x140a2e380  game/interface/hud/HUDExperienceMeter.cpp:36
 namespace ns_HUDExperienceMeter_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -273,7 +273,7 @@ HUDExperienceMeter::HUDExperienceMeter(const Scaleform::GFx::Value& arFlashObjec
 }
 }   // namespace ns_HUDExperienceMeter_ctor
 
-// @f4 0x140a2e5d0
+// @f4 0x140a2e5d0  game/interface/hud/HUDExperienceMeter.cpp:51
 namespace ns_HUDExperienceMeter_UpdateDisplayObject {
 namespace Scaleform
 {
@@ -548,7 +548,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
 }
 }   // namespace ns_HUDExperienceMeter_UpdateDisplayObject
 
-// @f4 0x140a2f2d0
+// @f4 0x140a2f2d0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -618,7 +618,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >:
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2f380
+// @f4 0x140a2f380  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -688,7 +688,7 @@ BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>::EventSource(void* mana
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor
 
-// @f4 0x142a79e30
+// @f4 0x142a79e30  game/interface/hud/HUDExperienceMeter.cpp:27
 namespace ns_init_bWrapLevelPercentBetween {
 // src: PC_PDB_2019 0x142a79e30: bWrapLevelPercentBetween. One definition, two functions: its dynamic initializer 0x142a79e30 and its atexit
 // destructor 0x142bc8a80.

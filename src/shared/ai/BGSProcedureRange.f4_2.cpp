@@ -19,7 +19,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/RangeFollowerInfo.h"
 
-// @f4 0x140017bb0
+// @f4 0x140017bb0  shared/ai/BGSProcedureRange.cpp:1597
 namespace ns_BGSProcedureRangeExecState_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -241,7 +241,7 @@ BGSProcedureRangeExecState::BGSProcedureRangeExecState()
 }
 }   // namespace ns_BGSProcedureRangeExecState_ctor
 
-// @f4 0x1400189c0
+// @f4 0x1400189c0  shared/ai/BGSProcedureRange.cpp:1923
 namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints {
 // A 3-float point with member-wise copy.  src: PC_PDB_2019 (NiPoint3)
 struct NiPoint3 {
@@ -403,7 +403,7 @@ void BGSProcedureRangeExecState::UpdateInvalidWaypoints(float afCurrentTime)
 }
 }   // namespace ns_BGSProcedureRangeExecState_UpdateInvalidWaypoints
 
-// @f4 0x14001a3b0
+// @f4 0x14001a3b0  shared/ai/BGSProcedureRange.cpp:2300
 namespace ns_BGSRangeFormationsSingleton_AddFollower {
 // src: PC_PDB_2019 0x14001a3b0 (Shared/AI/BGSProcedureRange.cpp)
 
@@ -611,7 +611,7 @@ void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandl
 }
 }   // namespace ns_BGSRangeFormationsSingleton_AddFollower
 
-// @f4 0x140022920
+// @f4 0x140022920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

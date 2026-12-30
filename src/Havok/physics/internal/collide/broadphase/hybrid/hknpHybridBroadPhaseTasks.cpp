@@ -27,7 +27,7 @@
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpHBPUpdateTreeTask.h"
 
-// @f4 0x14191aa90
+// @f4 0x14191aa90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:217
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpHybridBroadPhaseTaskContext_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -168,7 +168,7 @@ hknpHybridBroadPhaseTaskContext::hknpHybridBroadPhaseTaskContext()
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14191ac10
+// @f4 0x14191ac10  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:232
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
@@ -208,7 +208,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
   return;
 }
 
-// @f4 0x14191b540
+// @f4 0x14191b540  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:44
 namespace ns_hknpHBPUpdateDirtyBodiesTask_process {
 struct Object2;
 struct Object;
@@ -317,7 +317,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 }
 }   // namespace ns_hknpHBPUpdateDirtyBodiesTask_process
 
-// @f4 0x14191b6a0
+// @f4 0x14191b6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:80
 
 
 struct Object;
@@ -425,7 +425,7 @@ void hknpHBPUpdateTreeTask::process()
 }
 
 
-// @f4 0x14191b820
+// @f4 0x14191b820  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:133
 namespace ns_hknpHBPTreeVsTreeTask_process {
 extern const char str_Et[];  // src: STRING "Et"
 
@@ -677,7 +677,7 @@ void hknpHBPTreeVsTreeTask::process()  // src: PC_PDB_2019 0x14191b820
 }
 }   // namespace ns_hknpHBPTreeVsTreeTask_process
 
-// @f4 0x14191ba70
+// @f4 0x14191ba70  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:189
 namespace ns_hknpHBPFinishUpdateTask_process {
 extern unsigned long hkThreadNumber;
 extern unsigned long hkMonitorStream_m_instance;
@@ -771,7 +771,7 @@ void hknpHBPFinishUpdateTask_process(hknpHBPFinishUpdateTask *task) {
 }
 }   // namespace ns_hknpHBPFinishUpdateTask_process
 
-// @f4 0x14191bd00
+// @f4 0x14191bd00  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
@@ -790,7 +790,7 @@ void hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState(void* pA
 }
 }   // namespace ns_hkAlgorithm_quickSort_TreePairState_hkAlgorithm_less_TreePairState
 
-// @f4 0x14191bd40
+// @f4 0x14191bd40  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState {
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
@@ -809,7 +809,7 @@ void hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState(void* pArr, int 
 }
 }   // namespace ns_hkAlgorithm_quickSort_TreeState_hkAlgorithm_less_TreeState
 
-// @f4 0x14191bd60
+// @f4 0x14191bd60  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_TreePairState {
 // src: PC_PDB_2019 0x14191bd60
 namespace {
@@ -857,7 +857,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_TreePairState
 
-// @f4 0x14191bea0
+// @f4 0x14191bea0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_TreeState_hkAlgorithm_less_TreeState {
 // src: PC_PDB_2019 0x14191bea0
 // hkAlgorithm::quickSortRecursive<TreeState, hkAlgorithm::less<TreeState> >
@@ -932,7 +932,7 @@ loop:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_TreeState_hkAlgorithm_less_TreeState
 
-// @f4 0x14191c170
+// @f4 0x14191c170  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTask_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c170)
 
@@ -970,7 +970,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTask_hkContainerTempAllocator_dtor
 
-// @f4 0x14191c1d0
+// @f4 0x14191c1d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1000,7 +1000,7 @@ void hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor(ValueBuffer* b
 }
 }   // namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor
 
-// @f4 0x14191c230
+// @f4 0x14191c230  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_TreePairState_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c230)
 
@@ -1038,7 +1038,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_TreePairState_hkContainerTempAllocator_dtor
 
-// @f4 0x14191c290
+// @f4 0x14191c290  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_TreeState_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c290)
 
@@ -1076,7 +1076,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_TreeState_hkContainerTempAllocator_dtor
 
-// @f4 0x14191c320
+// @f4 0x14191c320  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkTask_26_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c320)
 
@@ -1114,7 +1114,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkTask_26_hkContainerTempAllocator_dtor
 
-// @f4 0x14191c380
+// @f4 0x14191c380  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkTaskGraph_Dependency_56_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c380)
 
@@ -1260,7 +1260,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpHBPUpdateTreeTask_scalar_deleting_dtor
 
-// @f4 0x14191c690
+// @f4 0x14191c690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTask_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1288,7 +1288,7 @@ void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocato
 }
 }   // namespace ns_hkArrayBase_hkTask_clearAndDeallocate
 
-// @f4 0x14191c6f0
+// @f4 0x14191c6f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_TreePairState_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14191c6f0)
 
@@ -1323,7 +1323,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_TreePairState_clearAndDeallocate
 
-// @f4 0x14191c750
+// @f4 0x14191c750  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_TreeState_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1351,7 +1351,7 @@ void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
 }
 }   // namespace ns_hkArrayBase_TreeState_clearAndDeallocate
 
-// @f4 0x14191c7b0
+// @f4 0x14191c7b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_TreePairState_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1386,7 +1386,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_TreePairState_reserve
 
-// @f4 0x14191c800
+// @f4 0x14191c800  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_TreeState_reserve {
 enum hkResultEnum {
     HK_SUCCESS = 0,
@@ -1438,7 +1438,7 @@ struct TreeState {
 template hkResult hkArrayBase<TreeState>::_reserve(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_TreeState_reserve
 
-// @f4 0x14191c8a0
+// @f4 0x14191c8a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkTask_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c8a0)
 
@@ -1476,7 +1476,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTask_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x14191c900
+// @f4 0x14191c900  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTaskGraph_Dependency_hkContainerTempAllocator {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -1536,7 +1536,7 @@ void hkArray<hkTaskGraph::Dependency, hkContainerTempAllocator>::clearAndDealloc
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkTaskGraph_Dependency_hkContainerTempAllocator
 
-// @f4 0x14191c960
+// @f4 0x14191c960  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_TreePairState_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c960)
 
@@ -1574,7 +1574,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_TreePairState_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x14191c9c0
+// @f4 0x14191c9c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_TreeState_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14191c9c0)
 
@@ -1612,7 +1612,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_TreeState_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x14191ca90
+// @f4 0x14191ca90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:179
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
@@ -1620,7 +1620,7 @@ void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Broad phase: Export new pairs");
 }
 
-// @f4 0x14191caa0
+// @f4 0x14191caa0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:116
 extern void hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
@@ -1634,7 +1634,7 @@ void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
   return;
 }
 
-// @f4 0x14191cad0
+// @f4 0x14191cad0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:34
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
@@ -1642,7 +1642,7 @@ void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Broad phase: Update dirty bodies");
 }
 
-// @f4 0x14191cae0
+// @f4 0x14191cae0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:69
 namespace ns_hknpHBPUpdateTreeTask_getName {
 
 
@@ -1654,7 +1654,7 @@ void hknpHBPUpdateTreeTask_getName(hknpHBPUpdateTreeTask* apArg1, void* nameOut)
 }
 }   // namespace ns_hknpHBPUpdateTreeTask_getName
 
-// @f4 0x14191cb00
+// @f4 0x14191cb00  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_TreePairState_getSize {
 // src: PC_PDB_2019 0x14191cb00  int hkArrayBase<`anonymous namespace'::TreeState>::getSize() const
 struct hkArrayBase
@@ -1670,7 +1670,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_TreePairState_getSize
 
-// @f4 0x14191cb10
+// @f4 0x14191cb10  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_TreeState_getSize {
 // src: PC_PDB_2019 0x14191cb10  int hkArrayBase<`anonymous namespace'::TreeState>::getSize() const
 struct hkArrayBase
@@ -1686,7 +1686,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_TreeState_getSize
 
-// @f4 0x14191cb20
+// @f4 0x14191cb20  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_TreePairState_hkContainerTempAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1722,7 +1722,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_TreePairState_hkContainerTempAllocator_reserve
 
-// @f4 0x14191cb80
+// @f4 0x14191cb80  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_TreeState_hkContainerTempAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;

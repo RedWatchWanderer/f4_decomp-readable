@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0f60
+// @f4 0x141df0f60  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:216
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* apThis)
 		BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0f80
+// @f4 0x141df0f80  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:222
 namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSCyclicBlendTransitionGenerator(BSCyclicBlendTransition
 }
 }   // namespace ns_cleanupLoadedObjectBSCyclicBlendTransitionGenerator
 
-// @f4 0x141df0f90
+// @f4 0x141df0f90  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:226
 namespace ns_getVtableBSCyclicBlendTransitionGenerator {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSCyclicBlendTransitionGenerator()
 }
 }   // namespace ns_getVtableBSCyclicBlendTransitionGenerator
 
-// @f4 0x142b069c0
+// @f4 0x142b069c0  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:163
 extern void* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* BSCyclicBlendTransitionGenerator_Members_7_m_enum;
 
@@ -60,7 +60,7 @@ void* init_BSCyclicBlendTransitionGenerator_Members()
     return hkbBlendCurveUtilsBlendCurveEnum;
 }
 
-// @f4 0x142b069d0
+// @f4 0x142b069d0  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:206
 extern unsigned char BSCyclicBlendTransitionGeneratorEnums[];
 extern unsigned char BSCyclicBlendTransitionGenerator_Default[];
 extern unsigned char BSCyclicBlendTransitionGenerator_Members[];
@@ -74,7 +74,7 @@ void init_BSCyclicBlendTransitionGeneratorClass()
     hkClass_ctor(BSCyclicBlendTransitionGeneratorClass, "BSCyclicBlendTransitionGenerator", hkbGeneratorClass, 288, 0, 0, BSCyclicBlendTransitionGeneratorEnums, 1, BSCyclicBlendTransitionGenerator_Members, 12, BSCyclicBlendTransitionGenerator_Default, 0, 0, 1);
 }
 
-// @f4 0x142b06a50
+// @f4 0x142b06a50  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:248
 extern const void* BSCyclicBlendTransitionGeneratorTypeInfo;
 extern const void* BSCyclicBlendTransitionGeneratorTypeInfo_m_scopedName;
 extern void (*BSCyclicBlendTransitionGeneratorTypeInfo_m_finishLoadedObjectFunction)();

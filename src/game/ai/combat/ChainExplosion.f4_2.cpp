@@ -15,7 +15,7 @@
 #include "Actor.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140d20130
+// @f4 0x140d20130  game/ai/combat/ChainExplosion.cpp:63
 namespace ns_ChainExplosion_ctor {
 // A data record.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BaseFormComponent {

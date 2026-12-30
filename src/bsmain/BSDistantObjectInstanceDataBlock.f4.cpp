@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141d02700
+// @f4 0x141d02700  bsmain/BSDistantObjectInstanceDataBlock.cpp:27
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -42,7 +42,7 @@ BSDistantObjectInstanceDataBlock::~BSDistantObjectInstanceDataBlock() {
     GetMemoryManager().Deallocate(oldTransforms, false);
 }
 
-// @f4 0x141d02c40
+// @f4 0x141d02c40  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
 namespace ns_BSDistantObjectInstanceDataBlock_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

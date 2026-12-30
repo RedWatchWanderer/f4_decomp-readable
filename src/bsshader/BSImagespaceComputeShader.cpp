@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x1428d9170
+// @f4 0x1428d9170  bsshader/BSImagespaceComputeShader.cpp:7
 namespace ns_BSImagespaceComputeShader_ctor {
 struct BSImagespaceComputeShader
 {
@@ -33,7 +33,7 @@ BSImagespaceComputeShader* BSImagespaceComputeShader_ctor(BSImagespaceComputeSha
 }
 }   // namespace ns_BSImagespaceComputeShader_ctor
 
-// @f4 0x1428d91c0
+// @f4 0x1428d91c0  bsshader/BSImagespaceComputeShader.cpp:13
 namespace ns_BSImagespaceComputeShader_dtor {
 struct BSImagespaceComputeShader
 {

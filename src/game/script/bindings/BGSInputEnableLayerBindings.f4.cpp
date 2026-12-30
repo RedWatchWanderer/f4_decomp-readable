@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "types/BSInputEnableLayer.h"
 
-// @f4 0x1413cfe20
+// @f4 0x1413cfe20  game/script/bindings/BGSInputEnableLayerBindings.cpp:26
 namespace BSScript { class IVirtualMachine; }
 
 
@@ -96,7 +96,7 @@ BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtua
 }
 }
 
-// @f4 0x1413d3410
+// @f4 0x1413d3410  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -153,7 +153,7 @@ VarType* ResolveScriptVarType(VarType* out, LocalVM* vm) {
 }
 }   // namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings
 
-// @f4 0x1413d34b0
+// @f4 0x1413d34b0  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_QTypeInfo_GameScript_Internal_BSInputEnableLayerWrapper_BGSInputEnableLayerBindings_2 {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

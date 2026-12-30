@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f777b0
+// @f4 0x141f777b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -21,7 +21,7 @@ __m128 hkMath_quadReciprocalSquareRoot_BSLookAtModifierBoneData(const __m128& r)
     return _mm_mul_ps(ree, scaledE);
 }
 
-// @f4 0x141f777e0
+// @f4 0x141f777e0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:52
 namespace ns_BSLookAtModifierBoneData_ctor_2 {
 // src: PC_PDB_2019 0x141f777e0
 // BSLookAtModifierBoneData::BSLookAtModifierBoneData()
@@ -131,7 +131,7 @@ BSLookAtModifierBoneData::BSLookAtModifierBoneData()
 }
 }   // namespace ns_BSLookAtModifierBoneData_ctor_2
 
-// @f4 0x141f77970
+// @f4 0x141f77970  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:75
 namespace ns_BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag {
 extern __m128 xmm_00000000000000003f80000000000000;
 extern __m128 xmm_000000003f8000000000000000000000;
@@ -204,7 +204,7 @@ BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag
 }
 }   // namespace ns_BSLookAtModifierBoneData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f77d50
+// @f4 0x141f77d50  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:123
 namespace ns_BSLookAtModifierBoneData_Reset {
 // (0, 0, 0, 1)
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
@@ -250,7 +250,7 @@ void BSLookAtModifierBoneData::Reset()
 }
 }   // namespace ns_BSLookAtModifierBoneData_Reset
 
-// @f4 0x141f77d80
+// @f4 0x141f77d80  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:138
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -303,7 +303,7 @@ void BSLookAtModifierBoneData::GetFwdAxisMS(const hkQsTransformf &arBoneMS, hkVe
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f77e00
+// @f4 0x141f77e00  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:147
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -356,7 +356,7 @@ void BSLookAtModifierBoneData::GetUpAxisMS(const hkQsTransformf &arBoneMS, hkVec
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f77e80
+// @f4 0x141f77e80  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierBoneData.cpp:156
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

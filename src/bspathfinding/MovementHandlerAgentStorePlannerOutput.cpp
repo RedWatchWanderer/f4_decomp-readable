@@ -17,7 +17,7 @@
 #include "types/IPipelineStageInterface.h"
 #include "types/IMovementQueryDesiredDeltas.h"
 
-// @f4 0x1425509b0
+// @f4 0x1425509b0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:26
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
 struct MovementHandlerAgentStorePlannerOutput;
 
@@ -68,7 +68,7 @@ void* MovementHandlerAgentStorePlannerOutput_ctor(MovementHandlerAgentStorePlann
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_ctor
 
-// @f4 0x142550a50
+// @f4 0x142550a50  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:41
 namespace ns_MovementHandlerAgentStorePlannerOutput_QClassAgentType {
 extern uint32_t S4_MovementHandlerAgentStorePlannerOutput;
 extern FixedString typeString_MovementHandlerAgentStorePlannerOutput;
@@ -90,7 +90,7 @@ const FixedString* MovementHandlerAgentStorePlannerOutput_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_QClassAgentType
 
-// @f4 0x142550ac0
+// @f4 0x142550ac0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:33
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetAgentType {
 extern int S4_MovementHandlerAgentStorePlannerOutput;
 extern unsigned char typeString_MovementHandlerAgentStorePlannerOutput[];
@@ -110,13 +110,13 @@ void* MovementHandlerAgentStorePlannerOutput_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetAgentType
 
-// @f4 0x142550b20
+// @f4 0x142550b20  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:50
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetAgentSaveType {
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStorePlannerOutput_GetAgentSaveType() { return 21; }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetAgentSaveType
 
-// @f4 0x142550b30
+// @f4 0x142550b30  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:66
 namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController {
 class MovementHandlerAgentStorePlannerOutput;
 
@@ -137,7 +137,7 @@ void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandl
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController
 
-// @f4 0x142550b60
+// @f4 0x142550b60  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:79
 namespace ns_MovementHandlerAgentStorePlannerOutput_UnregisterWithController {
 class MovementHandlerAgentStorePlannerOutput;
 
@@ -163,7 +163,7 @@ void MovementHandlerAgentStorePlannerOutput_UnregisterWithController(MovementHan
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_UnregisterWithController
 
-// @f4 0x142550ba0
+// @f4 0x142550ba0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:94
 namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateSmallDelta {
 // MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta  // src: PC_PDB_2019 0x142550ba0
 
@@ -320,14 +320,14 @@ void MovementHandlerAgentStorePlannerOutput::UpdateSmallDelta(MovementHandlerAge
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateSmallDelta
 
-// @f4 0x142550c60
+// @f4 0x142550c60  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:106
 class MovementHandlerAgentStorePlannerOutput;
 
 void MovementHandlerAgentStorePlannerOutput_UpdateLargeDelta(MovementHandlerAgentStorePlannerOutput*)
 {
 }
 
-// @f4 0x142550c70
+// @f4 0x142550c70  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:112
 struct Obj {
     char m_pad[0x20];
     float m_value;
@@ -335,7 +335,7 @@ struct Obj {
 
 float MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed(Obj* self) { return self->m_value; }
 
-// @f4 0x142550c80
+// @f4 0x142550c80  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:118
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle {
 class MovementHandlerAgentStorePlannerOutput;
 struct MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub {
@@ -364,7 +364,7 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(v
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle
 
-// @f4 0x142550cd0
+// @f4 0x142550cd0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:127
 struct Vec3 {
     float x;
     float y;
@@ -392,7 +392,7 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self
     out->z -= tmp.z;
 }
 
-// @f4 0x142550d40
+// @f4 0x142550d40  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:136
 namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame {
 class BSPathingStreamWrite {
 public:
@@ -425,7 +425,7 @@ void MovementHandlerAgentStorePlannerOutput_SaveGame(const MovementHandlerAgentS
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 
-// @f4 0x142550dd0
+// @f4 0x142550dd0  bspathfinding/MovementHandlerAgentStorePlannerOutput.cpp:144
 class Stream
 {
 public:
@@ -462,7 +462,7 @@ void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
     stream->Value(&g);
 }
 
-// @f4 0x142550e80
+// @f4 0x142550e80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStorePlannerOutput {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -531,7 +531,7 @@ AutoRegisterCreator<MovementHandlerAgentStorePlannerOutput, BSTCreateFactoryMana
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142550ed0
+// @f4 0x142550ed0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput {
 class MovementHandlerAgentStorePlannerOutput;
 
@@ -578,7 +578,7 @@ StorePlannerOutputFactory* StorePlannerOutputFactory::AutoRegisterFactory_ctor_M
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142550f20
+// @f4 0x142550f20  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentStorePlannerOutput {
 
 // BSTFactoryManager<BSFixedString,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> // src: PDB 1.10.155
@@ -803,7 +803,7 @@ void* MovementHandlerAgentStorePlannerOutput_scalar_deleting_dtor(uint8_t* self,
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_scalar_deleting_dtor
 
-// @f4 0x142551230
+// @f4 0x142551230  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentStorePlannerOutput {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -834,7 +834,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142551280
+// @f4 0x142551280  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -848,7 +848,7 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, Mov
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3f480
+// @f4 0x142b3f480  bscore/bscoremath.h:47
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
 extern float real_41700000;
 extern float DEG_15_MovementHandlerAgentStorePlannerOutput;
@@ -858,7 +858,7 @@ void init_DEG_15_MovementHandlerAgentStorePlannerOutput()
 	DEG_15_MovementHandlerAgentStorePlannerOutput = real_41700000 * DEG_1_MovementHandlerAgentStorePlannerOutput;
 }
 
-// @f4 0x142b3f4a0
+// @f4 0x142b3f4a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentStorePlannerOutput {
 extern float DEG_TO_RAD_MovementHandlerAgentStorePlannerOutput;
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
@@ -869,7 +869,7 @@ void init_DEG_1_MovementHandlerAgentStorePlannerOutput()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142b3f5e0
+// @f4 0x142b3f5e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStorePlannerOutput {
 extern float DEG_15_MovementHandlerAgentStorePlannerOutput;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentStorePlannerOutput;
@@ -880,7 +880,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSto
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142b3f600
+// @f4 0x142b3f600  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStorePlannerOutput {
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
 extern float fSmallAngleS_MovementHandlerAgentStorePlannerOutput;
@@ -891,7 +891,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStorePlannerOutput
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStorePlannerOutput
 
-// @f4 0x142b3f620
+// @f4 0x142b3f620  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementHandlerAgentStorePlannerOutput;
 extern float fSmallAngleSpeedS_MovementHandlerAgentStorePlannerOutput;
 

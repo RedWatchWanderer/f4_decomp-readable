@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x1401c9860
+// @f4 0x1401c9860  shared/misc/BSBipNode.cpp:31
 namespace ns_BSTransCon_UpdateTarget {
 
 class NiQuaternion
@@ -145,7 +145,7 @@ void BSTransCon::UpdateTarget(unsigned short asIndex, float afTime)
 }
 }   // namespace ns_BSTransCon_UpdateTarget
 
-// @f4 0x1401c99d0
+// @f4 0x1401c99d0  shared/misc/BSBipNode.cpp:68
 namespace ns_BSTransCon_UpdateAllButTarget {
 struct NiPoint3 {
   float x, y, z;

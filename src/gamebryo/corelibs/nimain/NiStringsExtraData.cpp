@@ -13,7 +13,7 @@
 #include "types/NiStringsExtraData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd4bf0
+// @f4 0x141bd4bf0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:117
 namespace ns_NiStringsExtraData_CopyMembers {
 // Reference: FNV nistringsextradata.cpp; target preserves null entries.
 
@@ -56,7 +56,7 @@ void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDes
 }
 }   // namespace ns_NiStringsExtraData_CopyMembers
 
-// @f4 0x141bd4cf0
+// @f4 0x141bd4cf0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:157
 namespace ns_NiStringsExtraData_LoadBinary {
 // Reference: saved FNV nistringsextradata.cpp nullable string-array load; stream ABI helper from task-0930; target uses x64 virtual stream Read and position accounting.
 struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 position;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);position+=read;return read;}};
@@ -185,7 +185,7 @@ struct NiStringsExtraData {void* field0;void* field8;void* field10;unsigned int 
 void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& kStream){NiExtraData_LoadBinary(kStream);Load(kStream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;kStream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace ns_NiStringsExtraData_LoadBinary
 
-// @f4 0x141bd4db0
+// @f4 0x141bd4db0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:178
 void NiExtraData_LinkObject();
 
 void NiStringsExtraData_LinkObject(void)
@@ -194,7 +194,7 @@ void NiStringsExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd4dc0
+// @f4 0x141bd4dc0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:183
 void NiExtraData_RegisterStreamables();
 
 void NiStringsExtraData_RegisterStreamables(void)
@@ -203,7 +203,7 @@ void NiStringsExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd4dd0
+// @f4 0x141bd4dd0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:188
 struct SaveStream {
     virtual void Unk00();
     virtual void Unk08();
@@ -243,7 +243,7 @@ void ObjectList::Save(SaveContext* context)
         NiStream_SaveCString(context, objects[i]);
 }
 
-// @f4 0x141bd4e60
+// @f4 0x141bd4e60  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:200
 struct Data { unsigned long long unk00,unk08,unk10;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
 bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
 
@@ -291,7 +291,7 @@ bool Data::NiStringsExtraData_IsEqual(Data* pkObject)
 
 }
 
-// @f4 0x141bd4f40
+// @f4 0x141bd4f40  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:153
 namespace ns_NiStringsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -347,7 +347,7 @@ NiStringsExtraData* NiStringsExtraData_CreateObject()
 }
 }   // namespace ns_NiStringsExtraData_CreateObject
 
-// @f4 0x141bd5000
+// @f4 0x141bd5000  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:24
 namespace ns_NiStringsExtraData_ctor_uint {
 struct NiStringsExtraData;
 
@@ -375,7 +375,7 @@ NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, uns
 }
 }   // namespace ns_NiStringsExtraData_ctor_uint
 
-// @f4 0x141bd5060
+// @f4 0x141bd5060  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:32
 // src: PC_PDB_2019 0x141bd5060
 
 extern void* NiMalloc(size_t stSizeInBytes);
@@ -407,7 +407,7 @@ void NiStringsExtraData::SetArray(uint32_t uiSize, const char** ppcValue) {
     }
 }
 
-// @f4 0x141bd5160
+// @f4 0x141bd5160  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:75
 namespace ns_NiStringsExtraData_SetValue {
 void NiFree(void* memory);
 void* NiMalloc_uint64(size_t size);
@@ -439,12 +439,12 @@ bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t uiIndex, const cha
 }
 }   // namespace ns_NiStringsExtraData_SetValue
 
-// @f4 0x141bd5250
+// @f4 0x141bd5250  gamebryo/corelibs/nimain/NiStringsExtraData.inl:18
 namespace ns_NiStringsExtraData_ctor {
 extern void* NiStringsExtraData_vftable[];struct NiStringsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiStringsExtraData* NiStringsExtraData_ctor();};NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
 }   // namespace ns_NiStringsExtraData_ctor
 
-// @f4 0x141bd5280
+// @f4 0x141bd5280  gamebryo/corelibs/nimain/NiStringsExtraData.inl:24
 namespace ns_NiStringsExtraData_dtor {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 extern int NiStringsExtraData_vftable;
@@ -532,7 +532,7 @@ NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_scalar_deleting_dtor(
 }
 }   // namespace ns_NiStringsExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd5390
+// @f4 0x141bd5390  gamebryo/corelibs/nimain/NiStringsExtraData.h:23
 namespace ns_NiStringsExtraData_GetRTTI {
 extern const NiRTTI NiStringsExtraData_ms_RTTI;
 
@@ -548,7 +548,7 @@ const NiRTTI* NiStringsExtraData::GetRTTI() const
 }
 }   // namespace ns_NiStringsExtraData_GetRTTI
 
-// @f4 0x142af0130
+// @f4 0x142af0130  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiStringsExtraData_ms_RTTI;

@@ -4,7 +4,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141bda990
+// @f4 0x141bda990  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:34
 namespace ns_NiBackToFrontAccumulator_dtor {
 void NiFree(void* p);
 extern volatile long NiRefObject_ms_uiObjects;   // NiRefObject::ms_uiObjects

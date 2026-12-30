@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1404ac380
+// @f4 0x1404ac380  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSImpactData, 103, 44, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 103 (0x67); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -80,7 +80,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSImpactData_
 template void ConcreteFormFactory<BGSImpactData, 103>::ConcreteObjectFormFactory_BGSImpactData_103_44_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_dtor
 
-// @f4 0x1429cfd00
+// @f4 0x1429cfd00  shared/tesforms/gameplay/BGSImpactData.cpp:32
 namespace ns_init_fDefaultFootstepParticleMaxDist {
 // src: PC_PDB_2019 0x1429cfd00: fDefaultFootstepParticleMaxDist. One definition, two functions: its dynamic initializer 0x1429cfd00 and its atexit
 // destructor 0x142b6ba30.

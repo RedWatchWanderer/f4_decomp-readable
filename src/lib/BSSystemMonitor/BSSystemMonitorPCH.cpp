@@ -5,7 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x142b505f0
+// @f4 0x142b505f0  VC/xmemory0:627
 namespace ns_init_std_Error_objects_int_Generic_object_BSSystemMonitorPCH {
 void atexit_atonexit(void (*)());
 void atexit_std_Error_objects_int_Generic_object_BSSystemMonitorPCH();
@@ -16,7 +16,7 @@ void init_std_Error_objects_int_Generic_object_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_std_Error_objects_int_Generic_object_BSSystemMonitorPCH
 
-// @f4 0x142b50600
+// @f4 0x142b50600  VC/xmemory0:627
 namespace ns_init_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH {
 void atexit_atonexit(void* object);
 extern char atexit_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH;
@@ -27,7 +27,7 @@ void init_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_BSSystemMonitorPCH
 
-// @f4 0x142b50610
+// @f4 0x142b50610  VC/xmemory0:627
 namespace ns_init_std_Error_objects_int_System_object_BSSystemMonitorPCH {
 void atexit_atonexit(void* object);
 extern char atexit_std_Error_objects_int_System_object_BSSystemMonitorPCH;
@@ -38,7 +38,7 @@ void init_std_Error_objects_int_System_object_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_std_Error_objects_int_System_object_BSSystemMonitorPCH
 
-// @f4 0x142b50620
+// @f4 0x142b50620  VC/xlocmon:232
 // std::locale::id with dllimport constructor to force DLL import calls.
 // src: PDB 1.10.155
 namespace std {
@@ -63,7 +63,7 @@ void init_std_num_put_id_char_BSSystemMonitorPCH()
     new (std_num_put_id_char) std::locale::id(0);
 }
 
-// @f4 0x142b50640
+// @f4 0x142b50640  bscore/bscoremath.h:46
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41200000;
 extern float DEG_10_BSSystemMonitorPCH;
@@ -73,7 +73,7 @@ void init_DEG_10_BSSystemMonitorPCH()
 	DEG_10_BSSystemMonitorPCH = real_41200000 * DEG_1_BSSystemMonitorPCH;
 }
 
-// @f4 0x142b50660
+// @f4 0x142b50660  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42f00000;
@@ -85,7 +85,7 @@ void init_DEG_120_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_120_BSSystemMonitorPCH
 
-// @f4 0x142b50680
+// @f4 0x142b50680  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_43070000;
@@ -97,7 +97,7 @@ void init_DEG_135_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_135_BSSystemMonitorPCH
 
-// @f4 0x142b506a0
+// @f4 0x142b506a0  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_43160000;
@@ -109,7 +109,7 @@ void init_DEG_150_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_150_BSSystemMonitorPCH
 
-// @f4 0x142b506c0
+// @f4 0x142b506c0  bscore/bscoremath.h:47
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41700000;
 extern float DEG_15_BSSystemMonitorPCH;
@@ -119,7 +119,7 @@ void init_DEG_15_BSSystemMonitorPCH()
 	DEG_15_BSSystemMonitorPCH = real_41700000 * DEG_1_BSSystemMonitorPCH;
 }
 
-// @f4 0x142b506e0
+// @f4 0x142b506e0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_43340000;
@@ -131,7 +131,7 @@ void init_DEG_180_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_180_BSSystemMonitorPCH
 
-// @f4 0x142b50700
+// @f4 0x142b50700  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSSystemMonitorPCH {
 extern float DEG_TO_RAD_BSSystemMonitorPCH;
 extern float DEG_1_BSSystemMonitorPCH;
@@ -142,7 +142,7 @@ void init_DEG_1_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_1_BSSystemMonitorPCH
 
-// @f4 0x142b50720
+// @f4 0x142b50720  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_43870000;
@@ -154,7 +154,7 @@ void init_DEG_270_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_270_BSSystemMonitorPCH
 
-// @f4 0x142b50740
+// @f4 0x142b50740  bscore/bscoremath.h:48
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_41f00000;
 extern float DEG_30_BSSystemMonitorPCH;
@@ -164,7 +164,7 @@ void init_DEG_30_BSSystemMonitorPCH()
 	DEG_30_BSSystemMonitorPCH = real_41f00000 * DEG_1_BSSystemMonitorPCH;
 }
 
-// @f4 0x142b50760
+// @f4 0x142b50760  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_43b40000;
@@ -176,7 +176,7 @@ void init_DEG_360_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_360_BSSystemMonitorPCH
 
-// @f4 0x142b50780
+// @f4 0x142b50780  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42340000;
@@ -188,7 +188,7 @@ void init_DEG_45_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_45_BSSystemMonitorPCH
 
-// @f4 0x142b507a0
+// @f4 0x142b507a0  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_40a00000;
@@ -200,7 +200,7 @@ void init_DEG_5_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_5_BSSystemMonitorPCH
 
-// @f4 0x142b507c0
+// @f4 0x142b507c0  bscore/bscoremath.h:50
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42700000;
 extern float DEG_60_BSSystemMonitorPCH;
@@ -210,7 +210,7 @@ void init_DEG_60_BSSystemMonitorPCH()
 	DEG_60_BSSystemMonitorPCH = real_42700000 * DEG_1_BSSystemMonitorPCH;
 }
 
-// @f4 0x142b507e0
+// @f4 0x142b507e0  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42960000;
@@ -222,7 +222,7 @@ void init_DEG_75_BSSystemMonitorPCH()
 }
 }   // namespace ns_init_DEG_75_BSSystemMonitorPCH
 
-// @f4 0x142b50800
+// @f4 0x142b50800  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSSystemMonitorPCH {
 extern float DEG_1_BSSystemMonitorPCH;
 extern float real_42b40000;

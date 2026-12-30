@@ -10,7 +10,7 @@
 #include "types/BSPathingCell.h"
 #include "BSPathingLocation.h"
 
-// @f4 0x142531df0
+// @f4 0x142531df0  bspathfinding/MovementNavmeshBoundsManager.cpp:42
 namespace ns_MovementNavmeshBoundsManager_AddOperation {
 class NavmeshBoundsBuildObstacleOperation {
 public:
@@ -71,7 +71,7 @@ bool MovementNavmeshBoundsManager::AddOperation(OperationPtr& aspObstacleQuery)
 }
 }   // namespace ns_MovementNavmeshBoundsManager_AddOperation
 
-// @f4 0x142531fc0
+// @f4 0x142531fc0  bspathfinding/MovementNavmeshBoundsManager.cpp:72
 struct TriggerEnterEventSink;
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -162,7 +162,7 @@ void MovementNavmeshBoundsManager::Update()
     }
 }
 
-// @f4 0x142532740
+// @f4 0x142532740  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -231,7 +231,7 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 }
 }   // namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation
 
-// @f4 0x1425328d0
+// @f4 0x1425328d0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_NavmeshBoundsBuildObstacleOperation {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;

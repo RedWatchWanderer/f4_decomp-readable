@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a5e480
+// @f4 0x141a5e480  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:135
 void hknpMaterial_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpMaterial(void* object)
@@ -16,7 +16,7 @@ void finishLoadedObjecthknpMaterial(void* object)
         hknpMaterial_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141a5e4a0
+// @f4 0x141a5e4a0  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:141
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthknpMaterial(void)
@@ -25,7 +25,7 @@ void cleanupLoadedObjecthknpMaterial(void)
     return;
 }
 
-// @f4 0x141a5e4b0
+// @f4 0x141a5e4b0  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:189
 void hknpMaterialDescriptor_ctor(void* object);
 
 void finishLoadedObjecthknpMaterialDescriptor(void* object)
@@ -34,7 +34,7 @@ void finishLoadedObjecthknpMaterialDescriptor(void* object)
         hknpMaterialDescriptor_ctor(object);
 }
 
-// @f4 0x141a5e4d0
+// @f4 0x141a5e4d0  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:195
 namespace ns_cleanupLoadedObjecthknpMaterialDescriptor {
 struct Object;
 
@@ -76,7 +76,7 @@ void cleanupLoadedObjecthknpMaterialDescriptor(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialDescriptor
 
-// @f4 0x141a5e530
+// @f4 0x141a5e530  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:242
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpRefMaterial_ctor(void* apThis);
@@ -87,7 +87,7 @@ void finishLoadedObjecthknpRefMaterial(void* apThis)
 		hknpRefMaterial_ctor(apThis);
 }
 
-// @f4 0x141a5e550
+// @f4 0x141a5e550  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:248
 namespace ns_cleanupLoadedObjecthknpRefMaterial {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -104,7 +104,7 @@ void cleanupLoadedObjecthknpRefMaterial(hknpRefMaterial* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpRefMaterial
 
-// @f4 0x141a5e560
+// @f4 0x141a5e560  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:252
 namespace ns_getVtablehknpRefMaterial {
 // src: REASONED 0x141a5e560
 
@@ -175,7 +175,7 @@ void hknpMaterialDescriptor_dtor(hknpMaterialDescriptor* apArg1)
 }
 }   // namespace ns_hknpMaterialDescriptor_dtor
 
-// @f4 0x141a5e610
+// @f4 0x141a5e610  Havok/physics/physics/dynamics/material/hknpMaterial.h:298
 namespace ns_hknpMaterialDescriptor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -260,7 +260,7 @@ hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterial
 }
 }   // namespace ns_hknpMaterialDescriptor_scalar_deleting_dtor
 
-// @f4 0x142ae7410
+// @f4 0x142ae7410  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:91
 extern void* hknpMaterialCombinePolicyEnum;
 extern void* hknpMaterialMassChangerCategoryEnum;
 extern void* hknpMaterialTriggerTypeEnum;
@@ -278,7 +278,7 @@ void* init_hknpMaterial_Members()
     return hknpMaterialMassChangerCategoryEnum;
 }
 
-// @f4 0x142ae7450
+// @f4 0x142ae7450  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:125
 namespace ns_init_hknpMaterialClass {
 extern unsigned char hknpMaterialEnums[];
 extern unsigned char hknpMaterial_Members[];
@@ -292,7 +292,7 @@ void init_hknpMaterialClass()
 }
 }   // namespace ns_init_hknpMaterialClass
 
-// @f4 0x142ae74c0
+// @f4 0x142ae74c0  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:179
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -315,7 +315,7 @@ void hkClassInit_hknpMaterialDescriptor()
     hkClass_ctor(&hknpMaterialDescriptorClass, "hknpMaterialDescriptor", 0, 0x18, 0, 0, 0, 0, hknpMaterialDescriptorClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae7520
+// @f4 0x142ae7520  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:232
 namespace ns_init_hknpRefMaterialClass {
 extern unsigned char hknpRefMaterialClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -329,7 +329,7 @@ void init_hknpRefMaterialClass()
 }
 }   // namespace ns_init_hknpRefMaterialClass
 
-// @f4 0x142ae7590
+// @f4 0x142ae7590  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:274
 extern const char* hknpRefMaterialTypeInfo;
 extern const char* hknpRefMaterialTypeInfo_m_scopedName;
 extern void* hknpRefMaterialTypeInfo_m_finishLoadedObjectFunction;

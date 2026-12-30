@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/TESPackage.h"
 
-// @f4 0x140597dd0
+// @f4 0x140597dd0  shared/tesforms/character/BGSSceneActionPackage.h:30
 // src: PC_PDB_2019 0x140597dd0
 // BGSSceneActionPackage::BGSSceneActionPackage() (Shared/TESForms/Character/BGSSceneAction.cpp).
 

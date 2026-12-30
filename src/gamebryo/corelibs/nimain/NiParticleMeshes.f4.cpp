@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141bd41f0
+// @f4 0x141bd41f0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:140
 namespace ns_NiParticleMeshes_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

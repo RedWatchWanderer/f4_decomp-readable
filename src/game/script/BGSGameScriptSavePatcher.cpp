@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141353a70
+// @f4 0x141353a70  game/script/BGSGameScriptSavePatcher.cpp:17
 namespace ns_GameScript_SavePatcher_dtor {
 extern const char GameScript_SavePatcher_vftable[];
 void BSScript_ISavePatcherInterface_dtor(DispatchObject* self);
@@ -16,7 +16,7 @@ void GameScript_SavePatcher_dtor(DispatchObject* self)
 }
 }   // namespace ns_GameScript_SavePatcher_dtor
 
-// @f4 0x141353a90
+// @f4 0x141353a90  game/script/BGSGameScriptSavePatcher.cpp:23
 // Does nothing (an empty override or callback).
 void GameScript_SavePatcher_PatchStackFrame()
 {
@@ -58,7 +58,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_SavePatcher_scalar_deleting_dtor
 
-// @f4 0x142ad43d0
+// @f4 0x142ad43d0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptSavePatcher;
@@ -74,7 +74,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher
 
-// @f4 0x142ad4400
+// @f4 0x142ad4400  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptSavePatcher[];
 void BSFixedString_ctor_char(void*, void*);
@@ -87,7 +87,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher);
 }
 
-// @f4 0x142ad4430
+// @f4 0x142ad4430  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptSavePatcher {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptSavePatcher;
@@ -103,7 +103,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptSavePatcher()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptSavePatcher
 
-// @f4 0x142ad4460
+// @f4 0x142ad4460  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptSavePatcher;
@@ -119,7 +119,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher
 
-// @f4 0x142ad4490
+// @f4 0x142ad4490  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher[];

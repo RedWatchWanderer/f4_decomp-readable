@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include "fields/hkaPose.h"
 
-// @f4 0x1418bc810
+// @f4 0x1418bc810  Havok/animation/animation/rig/hkaPose.cpp:23
 namespace ns_hkaPose_ctor_hkArrayBase {
 class hkaSkeleton
 {
@@ -64,7 +64,7 @@ hkaPose::hkaPose(PoseSpace space, hkaSkeleton const* skeleton, hkArrayBase<hkQsT
 }
 }   // namespace ns_hkaPose_ctor_hkArrayBase
 
-// @f4 0x1418bc870
+// @f4 0x1418bc870  Havok/animation/animation/rig/hkaPose.cpp:30
 namespace ns_hkaPose_ctor_int {
 template <typename T> class hkArray : public hkArrayBase<T> {};
 class hkaSkeleton;
@@ -91,7 +91,7 @@ hkaPose::hkaPose(PoseSpace space, const hkaSkeleton* skeleton, const hkQsTransfo
 }
 }   // namespace ns_hkaPose_ctor_int
 
-// @f4 0x1418bc8f0
+// @f4 0x1418bc8f0  Havok/animation/animation/rig/hkaPose.cpp:147
 namespace ns_hkaPose_getSyncedPoseLocalSpace {
 struct hkaPose;
 
@@ -111,7 +111,7 @@ void* hkaPose::getSyncedPoseLocalSpace()
 }
 }   // namespace ns_hkaPose_getSyncedPoseLocalSpace
 
-// @f4 0x1418bc910
+// @f4 0x1418bc910  Havok/animation/animation/rig/hkaPose.cpp:193
 namespace ns_hkaPose_getSyncedPoseModelSpace {
 struct hkaPose;
 
@@ -131,7 +131,7 @@ void* hkaPose::getSyncedPoseModelSpace()
 }
 }   // namespace ns_hkaPose_getSyncedPoseModelSpace
 
-// @f4 0x1418bc930
+// @f4 0x1418bc930  Havok/animation/animation/rig/hkaPose.cpp:242
 namespace ns_hkaPose_setPoseLocalSpace {
 class hkaBone
 {
@@ -184,7 +184,7 @@ void hkaPose::setPoseLocalSpace(hkArrayBase<hkQsTransformf> const& poseLocal)
 }
 }   // namespace ns_hkaPose_setPoseLocalSpace
 
-// @f4 0x1418bc9a0
+// @f4 0x1418bc9a0  Havok/animation/animation/rig/hkaPose.cpp:262
 namespace ns_hkaPose_setPoseModelSpace {
 class hkaBone;
 
@@ -227,7 +227,7 @@ void hkaPose::setPoseModelSpace(const hkArrayBase<hkQsTransformf>& poseModel)
 }
 }   // namespace ns_hkaPose_setPoseModelSpace
 
-// @f4 0x1418bca10
+// @f4 0x1418bca10  Havok/animation/animation/rig/hkaPose.cpp:156
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaPose_syncLocalSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -344,7 +344,7 @@ void hkaPose::syncLocalSpace() const
 }   // namespace ns_hkaPose_syncLocalSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418bccc0
+// @f4 0x1418bccc0  Havok/animation/animation/rig/hkaPose.cpp:202
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaPose_syncModelSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -459,7 +459,7 @@ void hkaPose::syncModelSpace() const
 }   // namespace ns_hkaPose_syncModelSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418bce80
+// @f4 0x1418bce80  Havok/animation/animation/rig/hkaPose.cpp:284
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaPose_accessBoneLocalSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -580,7 +580,7 @@ hkQsTransformf &hkaPose::accessBoneLocalSpace(int boneIdx) {
 }   // namespace ns_hkaPose_accessBoneLocalSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418bd380
+// @f4 0x1418bd380  Havok/animation/animation/rig/hkaPose.cpp:300
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaPose_accessBoneModelSpace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -675,7 +675,7 @@ hkQsTransformf &hkaPose::accessBoneModelSpace(int boneIdx, PropagateOrNot propag
 }   // namespace ns_hkaPose_accessBoneModelSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418bd750
+// @f4 0x1418bd750  Havok/animation/animation/rig/hkaPose.cpp:326
 void hkaPose_syncLocalSpace(void*);
 void hkaPose_accessUnsyncedPoseLocalSpace(void*);
 
@@ -685,7 +685,7 @@ void hkaPose_accessSyncedPoseLocalSpace(void* apArg1)
     hkaPose_accessUnsyncedPoseLocalSpace(apArg1);
 }
 
-// @f4 0x1418bd780
+// @f4 0x1418bd780  Havok/animation/animation/rig/hkaPose.cpp:334
 void hkaPose_syncModelSpace(void*);
 void hkaPose_accessUnsyncedPoseModelSpace(void*);
 
@@ -695,7 +695,7 @@ void hkaPose_accessSyncedPoseModelSpace(void* apArg1)
     hkaPose_accessUnsyncedPoseModelSpace(apArg1);
 }
 
-// @f4 0x1418bd7b0
+// @f4 0x1418bd7b0  Havok/animation/animation/rig/hkaPose.cpp:342
 namespace ns_hkaPose_accessUnsyncedPoseLocalSpace {
 struct hkaSkeleton
 {
@@ -725,7 +725,7 @@ hkaPose*hkaPose::accessUnsyncedPoseLocalSpace()
 }
 }   // namespace ns_hkaPose_accessUnsyncedPoseLocalSpace
 
-// @f4 0x1418bd7f0
+// @f4 0x1418bd7f0  Havok/animation/animation/rig/hkaPose.cpp:358
 namespace ns_hkaPose_accessUnsyncedPoseModelSpace {
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
@@ -766,7 +766,7 @@ hkArray<hkQsTransformf, hkContainerHeapAllocator>& hkaPose::accessUnsyncedPoseMo
 }
 }   // namespace ns_hkaPose_accessUnsyncedPoseModelSpace
 
-// @f4 0x1418bd830
+// @f4 0x1418bd830  Havok/animation/animation/rig/hkaPose.cpp:452
 namespace ns_hkaPose_setToReferencePose {
 class hkaBone;
 
@@ -825,7 +825,7 @@ void hkaPose::setToReferencePose()
 }
 }   // namespace ns_hkaPose_setToReferencePose
 
-// @f4 0x1418bd8d0
+// @f4 0x1418bd8d0  Havok/animation/animation/rig/hkaPose.cpp:474
 namespace ns_hkaPose_enforceSkeletonConstraintsLocalSpace {
 // Havok 2014.1 hkaBone.h
 class hkaBone
@@ -927,7 +927,7 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace()
 }
 }   // namespace ns_hkaPose_enforceSkeletonConstraintsLocalSpace
 
-// @f4 0x1418bdb20
+// @f4 0x1418bdb20  Havok/animation/animation/rig/hkaPose.cpp:564
 namespace ns_hkaPose_getModelSpaceAabb {
 // src: PC_PDB_2019 0x1418bdb20
 // The bounding box of a pose in the skeleton's model space: starts empty, makes sure the model pose is
@@ -995,7 +995,7 @@ void hkaPose::getModelSpaceAabb(hkAabb& aabbOut) const
 }
 }   // namespace ns_hkaPose_getModelSpaceAabb
 
-// @f4 0x1418bdbc0
+// @f4 0x1418bdbc0  Havok/animation/animation/rig/hkaPose.cpp:41
 namespace ns_hkaPose_init {
 // 0x1418bdbc0
 
@@ -1041,7 +1041,7 @@ extern "C" void hkaPose_init(hkaPose* self, int32_t space, void*, const hkArrayB
 }
 }   // namespace ns_hkaPose_init
 
-// @f4 0x1418bdd50
+// @f4 0x1418bdd50  Havok/animation/animation/rig/hkaPose.cpp:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1156,7 +1156,7 @@ const hkQsTransformf& hkaPose::calculateBoneModelSpace(int theBoneIdx) const
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418bdfa0
+// @f4 0x1418bdfa0  Havok/animation/animation/rig/hkaPose.cpp:376
 struct Flags {
     uint32_t unk00;
     uint32_t unk04;
@@ -1230,7 +1230,7 @@ Result* hkaPose_checkPoseValidity(Flags* obj, Result* result)
     return result;
 }
 
-// @f4 0x1418be050
+// @f4 0x1418be050  Havok/animation/animation/rig/hkaPose.cpp:422
 namespace ns_hkaPose_checkPoseTransformsValidity {
 // src: PC_PDB_2019 0x1418be050
 // Havok/Animation/Animation/Rig/hkaPose.cpp: a pose is valid when no bone is dirty in both spaces and
@@ -1298,7 +1298,7 @@ hkBool hkaPose::checkPoseTransformsValidity() const
 }
 }   // namespace ns_hkaPose_checkPoseTransformsValidity
 
-// @f4 0x1418be120
+// @f4 0x1418be120  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_float_reserveExactly {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -1347,7 +1347,7 @@ hkResult hkArrayBase<T>::_reserveExactly(hkMemoryAllocator& alloc, int n)
 template hkResult hkArrayBase<float>::_reserveExactly(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_float_reserveExactly
 
-// @f4 0x1418be1c0
+// @f4 0x1418be1c0  Havok/animation/animation/rig/hkaPose.inl:173
 extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
 
 void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
@@ -1371,7 +1371,7 @@ void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
   return;
 }
 
-// @f4 0x1418be260
+// @f4 0x1418be260  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly {
 // The static member hkContainerHeapAllocator::s_alloc, declared as a placeholder global because the checker binds only placeholders.
 

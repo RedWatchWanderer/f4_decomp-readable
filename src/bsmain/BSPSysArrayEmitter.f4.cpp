@@ -10,7 +10,7 @@
 #include "NiPointer.h"
 #include "shared/NiTMallocInterface.h"
 
-// @f4 0x141cc1920
+// @f4 0x141cc1920  bsmain/BSPSysArrayEmitter.cpp:94
 
 
 
@@ -90,7 +90,7 @@ BSPSysArrayEmitter::BSPSysArrayEmitter(const char* name, NiAVObject* emitterObje
     SetupArray();
 }
 
-// @f4 0x141cc1a50
+// @f4 0x141cc1a50  bsmain/BSPSysArrayEmitter.cpp:181
 namespace ns_BSPSysArrayEmitter_ProcessClone {
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b10830
@@ -270,7 +270,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
 }
 }   // namespace ns_BSPSysArrayEmitter_ProcessClone
 
-// @f4 0x141cc2a50
+// @f4 0x141cc2a50  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface {
 
 

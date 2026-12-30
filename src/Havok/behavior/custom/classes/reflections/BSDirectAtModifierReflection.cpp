@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1100
+// @f4 0x141df1100  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:567
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSDirectAtModifier(void* apThis)
 		BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1120
+// @f4 0x141df1120  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:573
 namespace ns_cleanupLoadedObjectBSDirectAtModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSDirectAtModifier(BSDirectAtModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSDirectAtModifier
 
-// @f4 0x141df1130
+// @f4 0x141df1130  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:577
 namespace ns_getVtableBSDirectAtModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSDirectAtModifier()
 }
 }   // namespace ns_getVtableBSDirectAtModifier
 
-// @f4 0x142b06cc0
+// @f4 0x142b06cc0  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:460
 extern uint64_t BSDirectAtModifierTARGETEnum;
 extern uint64_t BSDirectAtModifier_Members_1_m_enum;
 extern uint64_t BSDirectAtModifierCONTEXTEnum;
@@ -61,7 +61,7 @@ void init_BSDirectAtModifier_Members() {
     BSDirectAtModifier_Members_2_m_enum = BSDirectAtModifierCONTEXTEnum;
 }
 
-// @f4 0x142b06ce0
+// @f4 0x142b06ce0  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:557
 extern unsigned char BSDirectAtModifierEnums[];
 extern unsigned char BSDirectAtModifier_Default[];
 extern unsigned char BSDirectAtModifier_Members[];
@@ -75,7 +75,7 @@ void init_BSDirectAtModifierClass()
     hkClass_ctor(BSDirectAtModifierClass, "BSDirectAtModifier", hkbModifierClass, 432, 0, 0, BSDirectAtModifierEnums, 2, BSDirectAtModifier_Members, 45, BSDirectAtModifier_Default, 0, 0, 3);
 }
 
-// @f4 0x142b06d60
+// @f4 0x142b06d60  Havok/behavior/custom/classes/reflections/BSDirectAtModifierReflection.cpp:599
 extern const char* BSDirectAtModifierTypeInfo;
 extern const char* BSDirectAtModifierTypeInfo_m_scopedName;
 extern void* BSDirectAtModifierTypeInfo_m_finishLoadedObjectFunction;

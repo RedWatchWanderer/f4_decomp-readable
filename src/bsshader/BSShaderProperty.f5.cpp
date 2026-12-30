@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "NiPointer.h"
 
-// @f4 0x1427bbd90
+// @f4 0x1427bbd90  bsshader/BSShaderProperty.cpp:187
 class BSGeometry;
 class BSLight;
 class BSRenderPass;

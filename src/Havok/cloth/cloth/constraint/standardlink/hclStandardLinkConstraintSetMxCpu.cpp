@@ -7,7 +7,7 @@
 #include "types/hclClothInstance.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f8a140
+// @f4 0x141f8a140  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMxCpu.cpp:30
 extern void* hclStandardLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
@@ -54,14 +54,14 @@ ConstraintSet* ConstraintSet::hclStandardLinkConstraintSetMx_ctor()
     return this;
 }
 
-// @f4 0x141f8a190
+// @f4 0x141f8a190  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMxCpu.cpp:34
 unsigned char* hclStandardLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f8a1a0
+// @f4 0x141f8a1a0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMxCpu.cpp:39
 class hclStandardLinkConstraintSetMx;
 
 unsigned int hclStandardLinkConstraintSetMx_spuElfsSupported(const hclStandardLinkConstraintSetMx*)
@@ -69,7 +69,7 @@ unsigned int hclStandardLinkConstraintSetMx_spuElfsSupported(const hclStandardLi
     return 0x1u;
 }
 
-// @f4 0x141f8a1b0
+// @f4 0x141f8a1b0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMxCpu.cpp:45
 namespace ns_hclStandardLinkConstraintSetMx_apply {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -169,7 +169,7 @@ void hclStandardLinkConstraintSetMx::apply(hclSimClothInstance* simClothInstance
 }
 }   // namespace ns_hclStandardLinkConstraintSetMx_apply
 
-// @f4 0x141f8a2b0
+// @f4 0x141f8a2b0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMx.cxx:16
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclStandardLinkConstraintSetMx_solveBatches {
 // src: PC_PDB_2019 0x141f8a2b0

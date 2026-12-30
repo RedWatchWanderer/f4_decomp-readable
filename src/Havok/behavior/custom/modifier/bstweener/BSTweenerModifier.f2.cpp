@@ -5,7 +5,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141f76470
+// @f4 0x141f76470  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:97
 class BSTweenerModifier;
 
 // src: RTTI (slot 25 of BSTweenerModifier's vtable); the function's name is not known. Takes the tween duration
@@ -23,7 +23,7 @@ void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, c
     }
 }
 
-// @f4 0x141f764b0
+// @f4 0x141f764b0  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:115
 namespace ns_BSTweenerModifier_modify {
 extern unsigned long hkMonitorStream_m_instance;
 

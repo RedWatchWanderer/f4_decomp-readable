@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hclClothInstance.h"
 
-// @f4 0x141e201f0
+// @f4 0x141e201f0  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJobCpu.cpp:28
 namespace ns_hclClothRunTimeSequence_ctor {
 class hclClothInstance;
 class hclWorld;
@@ -71,7 +71,7 @@ hclClothRunTimeSequence::hclClothRunTimeSequence(const hclOperatorExecutionData&
 }
 }   // namespace ns_hclClothRunTimeSequence_ctor
 
-// @f4 0x141e202f0
+// @f4 0x141e202f0  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJobCpu.cpp:50
 namespace ns_hclOperatorSequenceJob_ctor {
 // src: PC_PDB_2019 0x141e202f0
 struct hclOperatorExecutionData
@@ -135,7 +135,7 @@ hclOperatorSequenceJob::hclOperatorSequenceJob(const hclOperatorExecutionData& d
 }
 }   // namespace ns_hclOperatorSequenceJob_ctor
 
-// @f4 0x141e206a0
+// @f4 0x141e206a0  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJob.inl:16
 struct Cls {
     void* unk00;
     uint32_t unk08;
@@ -168,7 +168,7 @@ extern "C" Cls* hclClothRunTimeSequence_Entry_ctor(Cls* self, Obj* obj)
     return self;
 }
 
-// @f4 0x141e20720
+// @f4 0x141e20720  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJob.h:26
 namespace ns_hclClothRunTimeSequence_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -196,7 +196,7 @@ void* hclClothRunTimeSequence_operator_new()
 }
 }   // namespace ns_hclClothRunTimeSequence_operator_new
 
-// @f4 0x141e20750
+// @f4 0x141e20750  Havok/cloth/cloth/job/operatorsequence/hclOperatorSequenceJob.h:26
 namespace ns_hclClothRunTimeSequence_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

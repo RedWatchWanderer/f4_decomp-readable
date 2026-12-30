@@ -4,7 +4,7 @@
 #include "types/hkSeekableStreamReader.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141997700
+// @f4 0x141997700  Havok/common/base/system/io/socket/hkSocket.cpp:160
 
 
 // hkSocket::s_platformNetInitialized (not in the shared map)

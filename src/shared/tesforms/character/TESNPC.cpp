@@ -103,7 +103,7 @@
 #include "enums/BSVisit.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x1405ae4c0
+// @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -117,7 +117,7 @@ bool TESNPC_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_3917b636_operator_call
 
-// @f4 0x1405ae510
+// @f4 0x1405ae510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -145,7 +145,7 @@ bool TESNPC_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_4b841932_operator_call
 
-// @f4 0x1405ae580
+// @f4 0x1405ae580  bsmain/Setting.h:704
 namespace ns_TESNPC_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -172,7 +172,7 @@ int TESNPC_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, voi
 }
 }   // namespace ns_TESNPC_lambda_b4f61d57_operator_call
 
-// @f4 0x1405ae5e0
+// @f4 0x1405ae5e0  bsmain/Setting.h:728
 namespace ns_TESNPC_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -200,7 +200,7 @@ int TESNPC_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
 }
 }   // namespace ns_TESNPC_lambda_8070c6ed_operator_call
 
-// @f4 0x1405ae620
+// @f4 0x1405ae620  shared/tesforms/character/TESNPC.cpp:180
 namespace ns_NPCUtils_GetFemaleKeyword {
 extern char* FemaleKeyword_pForm;
 
@@ -213,7 +213,7 @@ char* NPCUtils_GetFemaleKeyword()
 }
 }   // namespace ns_NPCUtils_GetFemaleKeyword
 
-// @f4 0x1405ae640
+// @f4 0x1405ae640  shared/tesforms/character/TESNPC.cpp:220
 namespace ns_HeadPart_HideShowHair {
 class NiAVObject;
 extern "C" uint32_t BSGeometrySegmentData_GetNumSegments(void* self);
@@ -257,7 +257,7 @@ extern "C" void HeadPart_HideShowHair(NiAVObject* apObj, uint32_t auiObjectNumbe
 }
 }   // namespace ns_HeadPart_HideShowHair
 
-// @f4 0x1405ae730
+// @f4 0x1405ae730  shared/tesforms/character/TESNPC.cpp:251
 namespace ns_HeadPart_HideHeadPartFunctor_operator_call {
 struct SceneObject;
 struct MaterialNode;
@@ -333,7 +333,7 @@ int MaterialVisitor::HeadPart_HideHeadPartFunctor_operator_call(MaterialNode* ap
 }
 }   // namespace ns_HeadPart_HideHeadPartFunctor_operator_call
 
-// @f4 0x1405aea20
+// @f4 0x1405aea20  shared/tesforms/character/TESNPC.cpp:583
 namespace ns_TESNPC_dtor {
 struct TESNPC;
 extern BSSimpleList<TESNPC*> TESNPC_CharGenPresetFaceList;
@@ -477,7 +477,7 @@ BSFixedStringCS_dtor(&field298);BGSAttachParentArray_dtor(&field220);field218=BS
 }
 }   // namespace ns_TESNPC_dtor
 
-// @f4 0x1405b0ea0
+// @f4 0x1405b0ea0  shared/tesforms/character/TESNPC.cpp:2724
 namespace ns_TESNPC_Copy {
 // A form component that copies itself from another form's.
 class Items
@@ -830,7 +830,7 @@ void TESNPC_Copy(ActorBaseForm* form, ActorBaseForm* source)
 }
 }   // namespace ns_TESNPC_Copy
 
-// @f4 0x1405b1810
+// @f4 0x1405b1810  shared/tesforms/character/TESNPC.cpp:6742
 namespace ns_TESNPC_ScaleFaceBones_NiAVObject {
 struct Object;
 struct Target;
@@ -851,7 +851,7 @@ void TESNPC_ScaleFaceBones_NiAVObject(Object* object, Target* apRoot, bool aUpda
 }
 }   // namespace ns_TESNPC_ScaleFaceBones_NiAVObject
 
-// @f4 0x1405b1850
+// @f4 0x1405b1850  shared/tesforms/character/TESNPC.cpp:6756
 namespace ns_TESNPC_ScaleFaceBones_BSSkin {
 
 const char* BSstristr(const char* apStr, const char* apSubStr);
@@ -917,7 +917,7 @@ void TESNPC::ScaleFaceBones(BSSkin::Instance* apSkin) const
 }
 }   // namespace ns_TESNPC_ScaleFaceBones_BSSkin
 
-// @f4 0x1405b2990
+// @f4 0x1405b2990  shared/tesforms/character/TESNPC.cpp:7449
 namespace ns_TESNPC_InstanceData_PostAttach3D {
 struct NiAVObject
 {
@@ -967,7 +967,7 @@ void TESNPC_InstanceData_PostAttach3D(void* a, NiAVObject* obj, Form* apRef)
 }
 }   // namespace ns_TESNPC_InstanceData_PostAttach3D
 
-// @f4 0x1405b2a10
+// @f4 0x1405b2a10  shared/tesforms/character/TESNPC.cpp:7523
 namespace ns_TESNPC_InstanceData_GetKeywordData {
 class BGSKeywordForm;
 struct InstanceData {
@@ -984,7 +984,7 @@ void* TESNPC_InstanceData_GetKeywordData(InstanceData* self) {
 }
 }   // namespace ns_TESNPC_InstanceData_GetKeywordData
 
-// @f4 0x1405b2a20
+// @f4 0x1405b2a20  shared/tesforms/character/TESNPC.cpp:7529
 namespace ns_TESNPC_InstanceData_CreateKeywordData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -1021,7 +1021,7 @@ extern "C" void TESNPC_InstanceData_CreateKeywordData(InstanceData* self)
 }
 }   // namespace ns_TESNPC_InstanceData_CreateKeywordData
 
-// @f4 0x1405b2a90
+// @f4 0x1405b2a90  shared/tesforms/character/TESNPC.cpp:7536
 class NPCInstanceExtra {
 public:
   virtual ~NPCInstanceExtra();
@@ -1035,7 +1035,7 @@ void ClearNPCInstanceExtra(void *instance) {
   *extra = 0;
 }
 
-// @f4 0x1405b2ac0
+// @f4 0x1405b2ac0  shared/tesforms/character/TESNPC.cpp:7544
 namespace ns_TESNPC_InstanceData_GetEnchantmentArray {
 struct InstanceData {
     uint64_t unk00;
@@ -1049,7 +1049,7 @@ void* TESNPC_InstanceData_GetEnchantmentArray(InstanceData* self) {
 }
 }   // namespace ns_TESNPC_InstanceData_GetEnchantmentArray
 
-// @f4 0x1405b2ad0
+// @f4 0x1405b2ad0  shared/tesforms/character/TESNPC.cpp:7550
 namespace ns_TESNPC_InstanceData_CreateEnchantmentArray {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -1081,7 +1081,7 @@ extern "C" void TESNPC_InstanceData_CreateEnchantmentArray(InstanceData* self)
 }
 }   // namespace ns_TESNPC_InstanceData_CreateEnchantmentArray
 
-// @f4 0x1405b2b60
+// @f4 0x1405b2b60  shared/tesforms/character/TESNPC.cpp:7557
 namespace ns_TESNPC_InstanceData_DeleteEnchantmentArray {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1137,7 +1137,7 @@ void InstanceData::TESNPC_InstanceData_DeleteEnchantmentArray()
 }
 }   // namespace ns_TESNPC_InstanceData_DeleteEnchantmentArray
 
-// @f4 0x1405b2c00
+// @f4 0x1405b2c00  shared/tesforms/character/TESNPC.cpp:7565
 namespace ns_TESNPC_InstanceData_GetMaterialSwapArray {
 struct InstanceData {
     uint64_t unk00;
@@ -1152,7 +1152,7 @@ void* TESNPC_InstanceData_GetMaterialSwapArray(InstanceData* self) {
 }
 }   // namespace ns_TESNPC_InstanceData_GetMaterialSwapArray
 
-// @f4 0x1405b2c10
+// @f4 0x1405b2c10  shared/tesforms/character/TESNPC.cpp:7571
 namespace ns_TESNPC_InstanceData_CreateMaterialSwapArray {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool a);
@@ -1185,7 +1185,7 @@ extern "C" void TESNPC_InstanceData_CreateMaterialSwapArray(InstanceData* self)
 }
 }   // namespace ns_TESNPC_InstanceData_CreateMaterialSwapArray
 
-// @f4 0x1405b2ca0
+// @f4 0x1405b2ca0  shared/tesforms/character/TESNPC.cpp:7578
 namespace ns_TESNPC_InstanceData_DeleteMaterialSwapArray {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1229,7 +1229,7 @@ void TESNPC_InstanceData_DeleteMaterialSwapArray(InstanceData* holder)
 }
 }   // namespace ns_TESNPC_InstanceData_DeleteMaterialSwapArray
 
-// @f4 0x1405b2d40
+// @f4 0x1405b2d40  shared/tesforms/character/TESNPC.cpp:7586
 namespace ns_TESNPC_InstanceData_GetColorRemappingIndex {
 // src: reasoned name - one instance's data block whose scale field this accessor returns.
 class InstanceData
@@ -1250,7 +1250,7 @@ float TESNPC_InstanceData_GetColorRemappingIndex(InstanceData* instance)
 }
 }   // namespace ns_TESNPC_InstanceData_GetColorRemappingIndex
 
-// @f4 0x1405b2d50
+// @f4 0x1405b2d50  shared/tesforms/character/tesnpcbridge.cxx:137
 namespace ns_TESNPC_CreateInstanceData {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1399,7 +1399,7 @@ TBO_InstanceData* TESNPC::CreateInstanceData(const TBO_InstanceData* apCopyFrom)
 }
 }   // namespace ns_TESNPC_CreateInstanceData
 
-// @f4 0x1405b2e00
+// @f4 0x1405b2e00  shared/tesforms/character/TESNPC.cpp:7288
 namespace ns_TESNPC_HasKeyword {
 class BGSKeyword;
 class TBO_InstanceData;
@@ -1430,7 +1430,7 @@ bool TESNPC_HasKeyword(const TESNPC* self, const BGSKeyword* apKeyword, const TB
 }
 }   // namespace ns_TESNPC_HasKeyword
 
-// @f4 0x1405b2e90
+// @f4 0x1405b2e90  shared/tesforms/character/TESNPC.cpp:7310
 // Looks up an entry in the member container at +0x60 and returns it, or null.
 // src: reasoned name
 extern "C" void* BGSSoundTagComponent_LookupTag(void* container);
@@ -1460,7 +1460,7 @@ void Host_Dispatch(Host* self, void* argument)
     TESRace_GetSoundForTag(object, argument);
 }
 
-// @f4 0x1405b2ee0
+// @f4 0x1405b2ee0  shared/tesforms/character/TESNPC.cpp:726
 namespace ns_TESNPC_GetModel {
 
 struct FaceData;
@@ -1486,7 +1486,7 @@ const char* TESNPC::GetModel(bool abChargen) {
 }
 }   // namespace ns_TESNPC_GetModel
 
-// @f4 0x1405b2f30
+// @f4 0x1405b2f30  shared/tesforms/character/TESNPC.cpp:751
 namespace ns_TESNPC_GetBehaviorGraphName {
 
 class BSFixedString
@@ -1529,7 +1529,7 @@ void TESNPC::GetBehaviorGraphName(BSFixedString& aOutFileName) const
 }
 }   // namespace ns_TESNPC_GetBehaviorGraphName
 
-// @f4 0x1405b2fa0
+// @f4 0x1405b2fa0  shared/tesforms/character/TESNPC.cpp:761
 namespace ns_TESNPC_GetRootBehaviorGraphName {
 extern "C" uint32_t TESActorBase_GetSex(void* self);
 extern "C" bool TESNPC_GetRootBehaviorGraphName_TESRace(void* self, uint32_t a, void* b, uint32_t c);
@@ -1553,7 +1553,7 @@ extern "C" bool TESNPC_GetRootBehaviorGraphName(TESNPC* self, void* arOutFileNam
 }
 }   // namespace ns_TESNPC_GetRootBehaviorGraphName
 
-// @f4 0x1405b31a0
+// @f4 0x1405b31a0  shared/tesforms/character/TESNPC.cpp:809
 namespace ns_TESNPC_GetChargenModelName {
 // TESNPC_GetChargenModelName: builds a face-bones model path from a model path by dropping its 4-character
 // extension and appending "_female" (when asked) and "_faceBones.nif".
@@ -1577,7 +1577,7 @@ void TESNPC_GetChargenModelName(char* apBuffer, unsigned int auiBufferLength, co
 }
 }   // namespace ns_TESNPC_GetChargenModelName
 
-// @f4 0x1405b3240
+// @f4 0x1405b3240  shared/tesforms/character/TESNPC.cpp:6852
 namespace ns_TESNPC_GetXPValue {
 class TESRace {
 public:
@@ -1623,7 +1623,7 @@ short TESNPC::GetXPValue(const InstanceData* apData) const
 }
 }   // namespace ns_TESNPC_GetXPValue
 
-// @f4 0x1405b36e0
+// @f4 0x1405b36e0  shared/tesforms/character/TESNPC.cpp:3611
 namespace ns_TESNPC_CopyMorphAndHeadDataFromNPC {
 // addr: 0x1405b36e0
 // src: PC_PDB_2019 0x1405b36e0
@@ -1720,7 +1720,7 @@ void TESNPC::TESNPC_CopyMorphAndHeadDataFromNPC(const TESNPC* apSource)
 }
 }   // namespace ns_TESNPC_CopyMorphAndHeadDataFromNPC
 
-// @f4 0x1405b3770
+// @f4 0x1405b3770  shared/tesforms/character/TESNPC.cpp:3589
 namespace ns_TESNPC_GetRootFaceNPC {
 class TESFileArray;
 class BGSTransform;
@@ -1829,7 +1829,7 @@ TESNPC* TESNPC_GetRootFaceNPC(TESNPC* node)
 }
 }   // namespace ns_TESNPC_GetRootFaceNPC
 
-// @f4 0x1405b37a0
+// @f4 0x1405b37a0  shared/tesforms/character/TESNPC.cpp:3600
 namespace ns_TESNPC_GetRootFaceNPC_2 {
 class TESFileArray;
 class BGSTransform;
@@ -1938,7 +1938,7 @@ TESNPC* TESNPC_GetRootFaceNPC_2(TESNPC* node)
 }
 }   // namespace ns_TESNPC_GetRootFaceNPC_2
 
-// @f4 0x1405b37d0
+// @f4 0x1405b37d0  shared/tesforms/character/TESNPC.cpp:5766
 namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage {
 class TESNPC;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
@@ -1958,7 +1958,7 @@ extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Ac
 }
 }   // namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage
 
-// @f4 0x1405b3830
+// @f4 0x1405b3830  shared/tesforms/character/TESNPC.cpp:5779
 namespace ns_TESNPC_ComputeCorpseOverrideInteruptPackage {
 uint64_t ExtraDataList_GetExtraAliasInstanceArray(uint64_t);
 uint64_t ExtraAliasInstanceArray_FindCorpseOverrideInteruptPackage(uint64_t, uint64_t);
@@ -1978,7 +1978,7 @@ void TESNPC_ComputeCorpseOverrideInteruptPackage(int64_t self,int64_t apActor)
 }
 }   // namespace ns_TESNPC_ComputeCorpseOverrideInteruptPackage
 
-// @f4 0x1405b3890
+// @f4 0x1405b3890  shared/tesforms/character/TESNPC.cpp:5792
 namespace ns_TESNPC_ComputeGuardWarnOverrideInteruptPackage {
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(void* extraData, void* ref);
@@ -2002,7 +2002,7 @@ extern "C" void TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* self, Act
 }
 }   // namespace ns_TESNPC_ComputeGuardWarnOverrideInteruptPackage
 
-// @f4 0x1405b38f0
+// @f4 0x1405b38f0  shared/tesforms/character/TESNPC.cpp:5805
 namespace ns_TESNPC_ComputeEnterCombatOverrideInteruptPackage {
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage(void* extraData, void* obj);
@@ -2030,7 +2030,7 @@ extern "C" void TESNPC_ComputeEnterCombatOverrideInteruptPackage(TESNPC* self, A
 }
 }   // namespace ns_TESNPC_ComputeEnterCombatOverrideInteruptPackage
 
-// @f4 0x1405b3950
+// @f4 0x1405b3950  shared/tesforms/character/TESNPC.cpp:5818
 namespace ns_TESNPC_ComputeFollowerCommandPackage {
 class Actor;
 struct TESNPC;
@@ -2053,7 +2053,7 @@ void TESNPC::TESNPC_ComputeFollowerCommandPackage(Actor* apActor)
 }
 }   // namespace ns_TESNPC_ComputeFollowerCommandPackage
 
-// @f4 0x1405b3970
+// @f4 0x1405b3970  shared/tesforms/character/TESNPC.cpp:5826
 namespace ns_TESNPC_ComputePlayerOnElevatorOverridePackage {
 class Actor;
 struct TESNPC;
@@ -2076,7 +2076,7 @@ void TESNPC::TESNPC_ComputePlayerOnElevatorOverridePackage(Actor* apActor)
 }
 }   // namespace ns_TESNPC_ComputePlayerOnElevatorOverridePackage
 
-// @f4 0x1405b3a30
+// @f4 0x1405b3a30  shared/tesforms/character/TESNPC.cpp:5548
 namespace ns_TESNPC_RemoveRelationship {
 struct Target;
 
@@ -2117,7 +2117,7 @@ void TESNPC::RemoveRelationship(Target* apRel)
 }
 }   // namespace ns_TESNPC_RemoveRelationship
 
-// @f4 0x1405b3ac0
+// @f4 0x1405b3ac0  shared/tesforms/character/TESNPC.cpp:5597
 namespace ns_TESNPC_HasAssociationType {
 class BGSAssociationType;
 class TESNPC;
@@ -2190,7 +2190,7 @@ bool TESNPC::HasAssociationType(BGSAssociationType* apType) const
 }
 }   // namespace ns_TESNPC_HasAssociationType
 
-// @f4 0x1405b3b20
+// @f4 0x1405b3b20  shared/tesforms/character/TESNPC.cpp:5640
 namespace ns_TESNPC_HasFamilyRelationship {
 class BGSAssociationType {
 public:
@@ -2271,7 +2271,7 @@ bool TESNPC::HasFamilyRelationship() const
 }
 }   // namespace ns_TESNPC_HasFamilyRelationship
 
-// @f4 0x1405b3b80
+// @f4 0x1405b3b80  shared/tesforms/character/TESNPC.cpp:5693
 namespace ns_TESNPC_GetBestRelationship {
 class BGSRelationship {
 public:
@@ -2326,7 +2326,7 @@ const BGSRelationship* TESNPC::GetBestRelationship() const
 }
 }   // namespace ns_TESNPC_GetBestRelationship
 
-// @f4 0x1405b3c40
+// @f4 0x1405b3c40  shared/tesforms/character/TESNPC.cpp:5710
 namespace ns_TESNPC_GetWorstRelationship {
 class BGSRelationship {
 public:
@@ -2381,7 +2381,7 @@ const BGSRelationship* TESNPC::GetWorstRelationship() const
 }
 }   // namespace ns_TESNPC_GetWorstRelationship
 
-// @f4 0x1405b3d00
+// @f4 0x1405b3d00  shared/tesforms/character/TESNPC.cpp:5752
 namespace ns_TESNPC_MakeFriendIntoEnemyofPlayer {
 struct Actor;
 struct ActorBase;
@@ -2544,7 +2544,7 @@ void TESNPC::TESNPC_MakeFriendIntoEnemyofPlayer()
 }
 }   // namespace ns_TESNPC_MakeFriendIntoEnemyofPlayer
 
-// @f4 0x1405b3da0
+// @f4 0x1405b3da0  shared/tesforms/character/TESNPC.cpp:4068
 namespace ns_TESNPC_ProcessEvent {
 class BSFixedString {
 public:
@@ -2647,7 +2647,7 @@ BSEventNotifyControl TESNPC::ProcessEvent(const MenuOpenCloseEvent& arEvent, BST
 }
 }   // namespace ns_TESNPC_ProcessEvent
 
-// @f4 0x1405b3e30
+// @f4 0x1405b3e30  shared/tesforms/character/TESNPC.cpp:309
 namespace ns_TESNPC_StoreUniqueActor {
 extern unsigned char UniqueActorMap_at_8[];
 extern unsigned char UniqueActorMap_pTable[];
@@ -2723,7 +2723,7 @@ void TESNPC_StoreUniqueActor(__int64 apActor)
 }
 }   // namespace ns_TESNPC_StoreUniqueActor
 
-// @f4 0x1405b40b0
+// @f4 0x1405b40b0  shared/tesforms/character/TESNPC.cpp:703
 namespace ns_TESNPC_GetShortName {
 uint64_t BGSLocalizedString_QString(uint64_t);
 class TESFullName {
@@ -2754,7 +2754,7 @@ uint64_t TESNPC_GetShortName(uint64_t self)
 }
 }   // namespace ns_TESNPC_GetShortName
 
-// @f4 0x1405b40f0
+// @f4 0x1405b40f0  shared/tesforms/character/TESNPC.cpp:5907
 namespace ns_TESNPC_AddMorphPreset {
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 __int64 operator_new(int);
@@ -2887,7 +2887,7 @@ unsigned char TESNPC_AddMorphPreset(__int64 self, unsigned int auiPresetID, floa
 }
 }   // namespace ns_TESNPC_AddMorphPreset
 
-// @f4 0x1405b4270
+// @f4 0x1405b4270  shared/tesforms/character/TESNPC.cpp:5948
 namespace ns_TESNPC_GetMorphPreset {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -3228,7 +3228,7 @@ BGSCharacterMorph::Preset* TESNPC::GetMorphPreset(const BSFixedString& arcGroupN
 }
 }   // namespace ns_TESNPC_GetMorphPreset
 
-// @f4 0x1405b43e0
+// @f4 0x1405b43e0  shared/tesforms/character/TESNPC.cpp:5892
 namespace ns_TESNPC_ResetMorphSliderValues {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3257,7 +3257,7 @@ void TESNPC_ResetMorphSliderValues(void** self) {
 }
 }   // namespace ns_TESNPC_ResetMorphSliderValues
 
-// @f4 0x1405b4470
+// @f4 0x1405b4470  shared/tesforms/character/TESNPC.cpp:5980
 namespace ns_TESNPC_GetMorphSliderValue {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -3415,7 +3415,7 @@ float TESNPC::GetMorphSliderValue(uint32_t auiSliderID)
 }
 }   // namespace ns_TESNPC_GetMorphSliderValue
 
-// @f4 0x1405b4790
+// @f4 0x1405b4790  shared/tesforms/character/TESNPC.cpp:7326
 namespace ns_TESNPC_GetFacialBoneRegionTransform {
 extern unsigned char NiPoint3_ZERO[];
 extern unsigned char NiPoint3_ZERO_y[];
@@ -3491,7 +3491,7 @@ void TESNPC_GetFacialBoneRegionTransform(__int64 self, unsigned int auiRegionID,
 }
 }   // namespace ns_TESNPC_GetFacialBoneRegionTransform
 
-// @f4 0x1405b4890
+// @f4 0x1405b4890  shared/tesforms/character/TESNPC.cpp:7347
 namespace ns_TESNPC_SetFacialBoneRegionTransform {
 class TESNPC;
 namespace BGSCharacterMorph {
@@ -3756,7 +3756,7 @@ void TESNPC::SetFacialBoneRegionTransform(unsigned int auiRegionID, const BGSCha
 }
 }   // namespace ns_TESNPC_SetFacialBoneRegionTransform
 
-// @f4 0x1405b4ad0
+// @f4 0x1405b4ad0  shared/tesforms/character/TESNPC.cpp:6770
 namespace ns_TESNPC_CalcFacialBoneTransform {
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -3818,7 +3818,7 @@ void TESNPC::CalcFacialBoneTransform(Transform& outXform, const void* arcBone) c
 }
 }   // namespace ns_TESNPC_CalcFacialBoneTransform
 
-// @f4 0x1405b4da0
+// @f4 0x1405b4da0  shared/tesforms/character/TESNPC.cpp:6807
 namespace ns_TESNPC_GetFacialBoneMorphIntensity {
 // src: RTTI (class key)
 class TESNPC;
@@ -3894,7 +3894,7 @@ float TESNPC::GetFacialBoneMorphIntensity() const
 }
 }   // namespace ns_TESNPC_GetFacialBoneMorphIntensity
 
-// @f4 0x1405b4e40
+// @f4 0x1405b4e40  shared/tesforms/character/TESNPC.cpp:5899
 namespace ns_TESNPC_ResetFacialBoneValues {
 struct Entry { uint32_t field00; uint32_t key; uint64_t field08; uint64_t field10; uint64_t field18; uint64_t field20; void* object; };
 struct Table { void* field00; uint32_t field08; uint32_t count; uint32_t size; uint32_t occupied; void* field18; void* field20; Entry* entries; };
@@ -4040,7 +4040,7 @@ void TESNPC::ResetFacialBoneValues()
 }
 }   // namespace ns_TESNPC_ResetFacialBoneValues
 
-// @f4 0x1405b4ec0
+// @f4 0x1405b4ec0  shared/tesforms/character/TESNPC.cpp:5836
 namespace ns_TESNPC_SetDefaultOutfit {
 class TESNPC;
 
@@ -4075,7 +4075,7 @@ void TESNPC::SetDefaultOutfit(unsigned __int64 apOutfit)
 }
 }   // namespace ns_TESNPC_SetDefaultOutfit
 
-// @f4 0x1405b4ee0
+// @f4 0x1405b4ee0  shared/tesforms/character/TESNPC.cpp:5846
 namespace ns_TESNPC_SetSleepOutfit {
 class TESNPC;
 
@@ -4110,7 +4110,7 @@ void TESNPC::SetSleepOutfit(unsigned __int64 apOutfit)
 }
 }   // namespace ns_TESNPC_SetSleepOutfit
 
-// @f4 0x1405b4f00
+// @f4 0x1405b4f00  shared/tesforms/character/TESNPC.cpp:827
 namespace ns_TESNPC_GetDefaultPackList {
 // src: reasoned name
 struct Defaults {
@@ -4139,7 +4139,7 @@ void* TESNPC::TESNPC_GetDefaultPackList() const
 }
 }   // namespace ns_TESNPC_GetDefaultPackList
 
-// @f4 0x1405b4f30
+// @f4 0x1405b4f30  shared/tesforms/character/TESNPC.cpp:884
 namespace ns_TESNPC_SetClass {
 class TESNPC;
 
@@ -4174,7 +4174,7 @@ void TESNPC::SetClass(unsigned __int64 apClass)
 }
 }   // namespace ns_TESNPC_SetClass
 
-// @f4 0x1405b4f50
+// @f4 0x1405b4f50  shared/tesforms/character/TESNPC.cpp:5216
 struct TESNPC_GetSkin_Target
 {
     uint8_t unk00[0x150];
@@ -4203,7 +4203,7 @@ extern "C" void* TESNPC_GetSkin(TESNPC_GetSkin_Target* self)
     return rax_val;
 }
 
-// @f4 0x1405b4f80
+// @f4 0x1405b4f80  shared/tesforms/character/TESNPC.cpp:2205
 namespace ns_TESNPC_GetSexFaceOffset {
 // -2.0 for an NPC whose sex is 0, 2.0 otherwise.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -4230,7 +4230,7 @@ float TESNPC::GetSexFaceOffset()
 }
 }   // namespace ns_TESNPC_GetSexFaceOffset
 
-// @f4 0x1405b4fb0
+// @f4 0x1405b4fb0  shared/tesforms/character/TESNPC.cpp:2211
 namespace ns_TESNPC_GetHeadPart {
 extern uint64_t pPlayer_2;
 uint32_t TESActorBase_GetSex(void);
@@ -4263,7 +4263,7 @@ uint64_t TESNPC_GetHeadPart(int64_t self, int aeType)
 }
 }   // namespace ns_TESNPC_GetHeadPart
 
-// @f4 0x1405b5040
+// @f4 0x1405b5040  shared/tesforms/character/TESNPC.cpp:5855
 namespace ns_TESNPC_GetHairColor {
 // src: PC_PDB_2019 0x1405b5040 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, bases, layouts)
@@ -4342,7 +4342,7 @@ const BGSColorForm* TESNPC::GetHairColor() const
 }
 }   // namespace ns_TESNPC_GetHairColor
 
-// @f4 0x1405b50b0
+// @f4 0x1405b50b0  shared/tesforms/character/TESNPC.cpp:445
 namespace ns_TESNPC_SetHairColor {
 struct TESNPC;
 struct HeadRelatedData;
@@ -4406,7 +4406,7 @@ HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
 }
 }   // namespace ns_TESNPC_SetHairColor
 
-// @f4 0x1405b5140
+// @f4 0x1405b5140  shared/tesforms/character/TESNPC.cpp:5866
 namespace ns_TESNPC_GetFacialHairColor {
 // src: PC_PDB_2019 0x1405b5140
 
@@ -4472,7 +4472,7 @@ const BGSColorForm* TESNPC::GetFacialHairColor() const
 }
 }   // namespace ns_TESNPC_GetFacialHairColor
 
-// @f4 0x1405b51c0
+// @f4 0x1405b51c0  shared/tesforms/character/TESNPC.cpp:457
 namespace ns_TESNPC_SetFacialHairColor {
 class BGSColorForm;
 // The object owning the lazily allocated record.  src: reasoned name
@@ -4526,7 +4526,7 @@ void TESNPC::SetFacialHairColor(BGSColorForm* apCol)
 }
 }   // namespace ns_TESNPC_SetFacialHairColor
 
-// @f4 0x1405b5250
+// @f4 0x1405b5250  shared/tesforms/character/TESNPC.cpp:469
 namespace ns_TESNPC_SetFaceDetails {
 class BGSTextureSet;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4578,7 +4578,7 @@ void TESNPC::SetFaceDetails(BGSTextureSet* apFaceDetails)
 }
 }   // namespace ns_TESNPC_SetFaceDetails
 
-// @f4 0x1405b5730
+// @f4 0x1405b5730  shared/tesforms/character/TESNPC.cpp:6195
 namespace ns_TESNPC_GetHeadPart_2 {
 // A head part.  src: PC_PDB_2019 BGSHeadPart
 class BGSHeadPart {
@@ -4721,7 +4721,7 @@ BGSHeadPart* TESNPC::GetHeadPart(BGSHeadPart::HeadPartType aeType)
 }
 }   // namespace ns_TESNPC_GetHeadPart_2
 
-// @f4 0x1405b5780
+// @f4 0x1405b5780  shared/tesforms/character/TESNPC.cpp:5231
 namespace ns_TESNPC_CanUseHeadPart {
 
 
@@ -4754,7 +4754,7 @@ bool TESNPC::CanUseHeadPart(BGSHeadPart* apPart)
 }
 }   // namespace ns_TESNPC_CanUseHeadPart
 
-// @f4 0x1405b57f0
+// @f4 0x1405b57f0  shared/tesforms/character/TESNPC.cpp:2630
 namespace ns_TESNPC_GetFaceCustomizationTextureFileName {
 struct SourceFile
 {
@@ -4820,7 +4820,7 @@ bool TESNPC_GetFaceCustomizationTextureFileName(TESNPC* face, char* apFileName, 
 }
 }   // namespace ns_TESNPC_GetFaceCustomizationTextureFileName
 
-// @f4 0x1405b5bb0
+// @f4 0x1405b5bb0  shared/tesforms/character/TESNPC.cpp:5353
 namespace ns_TESNPC_GetBodyTextureSet {
 class BGSTextureSet;
 enum BIPED_OBJECT : int;
@@ -4910,7 +4910,7 @@ BGSTextureSet* TESNPC::GetBodyTextureSet() const
 }
 }   // namespace ns_TESNPC_GetBodyTextureSet
 
-// @f4 0x1405b5cb0
+// @f4 0x1405b5cb0  shared/tesforms/character/TESNPC.cpp:5009
 namespace ns_TESNPC_ApplyWeightFaceMorph_BSFaceGenNiNode {
 // Does nothing (an empty override or callback).
 void TESNPC_ApplyWeightFaceMorph_BSFaceGenNiNode()
@@ -4918,13 +4918,13 @@ void TESNPC_ApplyWeightFaceMorph_BSFaceGenNiNode()
 }
 }   // namespace ns_TESNPC_ApplyWeightFaceMorph_BSFaceGenNiNode
 
-// @f4 0x1405b5cc0
+// @f4 0x1405b5cc0  shared/tesforms/character/TESNPC.cpp:5019
 // Does nothing (an empty override or callback).
 void TESNPC_ApplyWeightFaceMorph_BSTriShape()
 {
 }
 
-// @f4 0x1405b5cd0
+// @f4 0x1405b5cd0  shared/tesforms/character/TESNPC.cpp:5024
 namespace ns_TESNPC_ApplyAllCustomizationMorphs_BSScrapArray {
 class BGSHeadPart;
 class BSFaceGenNiNode;
@@ -5007,7 +5007,7 @@ void TESNPC::ApplyAllCustomizationMorphs(const BSScrapArray<BGSHeadPart*>& arHea
 }
 }   // namespace ns_TESNPC_ApplyAllCustomizationMorphs_BSScrapArray
 
-// @f4 0x1405b6f40
+// @f4 0x1405b6f40  shared/tesforms/character/TESNPC.cpp:7414
 namespace ns_TESNPC_GetActivateOverrideText {
 struct HashEntry {
     uint32_t key;
@@ -5057,7 +5057,7 @@ bool TESNPC::GetActivateOverrideText(void* arOutString)
 }
 }   // namespace ns_TESNPC_GetActivateOverrideText
 
-// @f4 0x1405b74a0
+// @f4 0x1405b74a0  shared/tesforms/character/TESNPC.cpp:3709
 namespace ns_TESNPC_CalculateDoFavor {
 class Actor;
 class BGSDialogueBranch;
@@ -5137,7 +5137,7 @@ COMMAND_REFUSAL_TYPE TESNPC::CalculateDoFavor(Actor* apActor, bool, TESObjectREF
 }
 }   // namespace ns_TESNPC_CalculateDoFavor
 
-// @f4 0x1405b75e0
+// @f4 0x1405b75e0  shared/tesforms/character/TESNPC.cpp:7420
 namespace ns_TESNPC_ClearStaticData {
 // addr: 0x1405b75e0
 // src: public symbol PC_PDB_2019 0x1405b75e0
@@ -5195,7 +5195,7 @@ void TESNPC_ClearStaticData()
 }
 }   // namespace ns_TESNPC_ClearStaticData
 
-// @f4 0x1405b80d0
+// @f4 0x1405b80d0  shared/tesforms/character/TESNPC.cpp:2849
 namespace ns_TESNPC_UpdateAttachPointsFromRace {
 struct TESRace {
     uint8_t unk000[0x390];
@@ -5237,7 +5237,7 @@ void TESNPC::UpdateAttachPointsFromRace(TESRace* apOldRace)
 }
 }   // namespace ns_TESNPC_UpdateAttachPointsFromRace
 
-// @f4 0x1405b8d20
+// @f4 0x1405b8d20  shared/tesforms/character/TESNPC.cpp:3277
 void TESObject_UnClone3D();
 
 void TESNPC_UnClone3D(void)
@@ -5246,7 +5246,7 @@ void TESNPC_UnClone3D(void)
     return;
 }
 
-// @f4 0x1405b8d30
+// @f4 0x1405b8d30  shared/tesforms/character/TESNPC.cpp:2230
 namespace ns_TESNPC_InitValues {
 extern "C" void TESNPC_AutoCalcSkillsAttributes(void* self);
 
@@ -5277,7 +5277,7 @@ extern "C" void TESNPC_InitValues(TESNPC* self)
 }
 }   // namespace ns_TESNPC_InitValues
 
-// @f4 0x1405b8d90
+// @f4 0x1405b8d90  shared/tesforms/character/TESNPC.cpp:3452
 namespace ns_TESNPC_InitParts {
 class TESObjectARMO;
 class TESRace {
@@ -5597,7 +5597,7 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
 }
 }   // namespace ns_TESNPC_InitParts
 
-// @f4 0x1405b8f90
+// @f4 0x1405b8f90  shared/tesforms/character/TESNPC.cpp:3563
 namespace ns_TESNPC_GetFaceGenGeomFileName {
 struct TESFile;
 struct TESForm;
@@ -5644,7 +5644,7 @@ bool TESNPC::GetFaceGenGeomFileName(char* apFileName) const
 }
 }   // namespace ns_TESNPC_GetFaceGenGeomFileName
 
-// @f4 0x1405b9050
+// @f4 0x1405b9050  shared/tesforms/character/TESNPC.cpp:3627
 namespace ns_TESNPC_GenerateFlattenedHeadPartArray {
 template <class T>
 class BSScrapArray;
@@ -5751,7 +5751,7 @@ void TESNPC::GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& arScrapH
 }
 }   // namespace ns_TESNPC_GenerateFlattenedHeadPartArray
 
-// @f4 0x1405b97c0
+// @f4 0x1405b97c0  shared/tesforms/character/TESNPC.cpp:540
 namespace ns_TESNPC_ClearHeadParts {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -5777,7 +5777,7 @@ __int64 TESNPC_ClearHeadParts(__int64 obj)
 }
 }   // namespace ns_TESNPC_ClearHeadParts
 
-// @f4 0x1405b9850
+// @f4 0x1405b9850  shared/tesforms/character/TESNPC.cpp:548
 namespace ns_TESNPC_ClearHeadParts_BGSHeadPart {
 struct MemoryManager
 {
@@ -5817,7 +5817,7 @@ void TESNPC::TESNPC_ClearHeadParts_BGSHeadPart(void** apHeadPartsA, uint32_t* au
 }
 }   // namespace ns_TESNPC_ClearHeadParts_BGSHeadPart
 
-// @f4 0x1405b9a60
+// @f4 0x1405b9a60  shared/tesforms/character/TESNPC.cpp:533
 namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray_uint {
 uint64_t TESNPC_CopyHeadPartsFrom_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
@@ -5833,7 +5833,7 @@ void TESNPC_CopyHeadPartsFrom_BSScrapArray_uint(uint64_t self, uint64_t arHeadPa
 }
 }   // namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray_uint
 
-// @f4 0x1405b9a90
+// @f4 0x1405b9a90  shared/tesforms/character/TESNPC.cpp:483
 namespace ns_TESNPC_CopyHeadPartsFrom_uint_2 {
 // Passes the given head parts, with the NPC's head-part array and its count, to the callee, which may replace the
 // array and changes the count; then stores the new count.
@@ -5865,7 +5865,7 @@ void TESNPC::CopyHeadPartsFrom(BGSHeadPart* const* apHeadParts, uint32_t auiNumH
 }
 }   // namespace ns_TESNPC_CopyHeadPartsFrom_uint_2
 
-// @f4 0x1405b9ae0
+// @f4 0x1405b9ae0  shared/tesforms/character/TESNPC.cpp:524
 namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray {
 struct Source
 {
@@ -5896,7 +5896,7 @@ void TESNPC::CopyHeadPartsFrom(Source* source)
 }
 }   // namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray
 
-// @f4 0x1405ba130
+// @f4 0x1405ba130  shared/tesforms/character/TESNPC.cpp:3688
 namespace ns_TESNPC_GetCombatStyle {
 class TESCombatStyle;
 struct TESNPC {
@@ -5907,7 +5907,7 @@ struct TESNPC {
 TESCombatStyle* TESNPC_GetCombatStyle(TESNPC* self) { return self->pCombatStyle; }
 }   // namespace ns_TESNPC_GetCombatStyle
 
-// @f4 0x1405ba140
+// @f4 0x1405ba140  shared/tesforms/character/TESNPC.cpp:5209
 namespace ns_TESNPC_GetSoundLevelValue {
 struct TESNPC;
 
@@ -5926,7 +5926,7 @@ void TESNPC::GetSoundLevelValue()
 }
 }   // namespace ns_TESNPC_GetSoundLevelValue
 
-// @f4 0x1405ba160
+// @f4 0x1405ba160  shared/tesforms/character/TESNPC.cpp:5197
 struct LinkedObject
 {
     uint8_t objectState[0x70];
@@ -5952,7 +5952,7 @@ LinkedObject* TESNPC_GetEffectiveCreatureSounds(LinkedObject* object)
     return result;
 }
 
-// @f4 0x1405ba1b0
+// @f4 0x1405ba1b0  shared/tesforms/character/TESNPC.cpp:7133
 namespace ns_TESNPC_RemoveInvalidHeadParts {
 enum SEX { kMale, kFemale };
 
@@ -6019,7 +6019,7 @@ void TESNPC::RemoveInvalidHeadParts(bool, bool abReplaceWithDefaults, bool abAdd
 }
 }   // namespace ns_TESNPC_RemoveInvalidHeadParts
 
-// @f4 0x1405ba430
+// @f4 0x1405ba430  shared/tesforms/character/TESNPC.cpp:7247
 namespace ns_TESNPC_RemoveInvalidSliderValues {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6100,7 +6100,7 @@ void TESNPC::RemoveInvalidSliderValues(bool abWarn)
 }
 }   // namespace ns_TESNPC_RemoveInvalidSliderValues
 
-// @f4 0x1405ba690
+// @f4 0x1405ba690  shared/tesforms/character/TESNPC.cpp:2596
 namespace ns_TESNPC_GetRaceHeight {
 // src: PC_PDB_2019 0x1405ba690
 extern "C" float real_3f800000;
@@ -6123,7 +6123,7 @@ float TESNPC::GetRaceHeight(TESRace* apOverrideRace) {
 }
 }   // namespace ns_TESNPC_GetRaceHeight
 
-// @f4 0x1405bac40
+// @f4 0x1405bac40  shared/tesforms/character/TESNPC.cpp:6994
 namespace ns_TESNPC_SetMorphWeight {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To278And4To27CAnd8To280(uint32_t* dest, const uint32_t* arkWeight) {
@@ -6133,7 +6133,7 @@ void CopyDword0To278And4To27CAnd8To280(uint32_t* dest, const uint32_t* arkWeight
 }
 }   // namespace ns_TESNPC_SetMorphWeight
 
-// @f4 0x1405bac70
+// @f4 0x1405bac70  shared/tesforms/character/TESNPC.cpp:6961
 namespace ns_TESNPC_ConvertFloatToMorphWeight {
 // addr: 0x1405bac70
 // src: PC_PDB_2019 0x1405bac70
@@ -6176,7 +6176,7 @@ void LocalTESNPC::TESNPC_ConvertFloatToMorphWeight(float afWeight, NiPoint3& ark
 }
 }   // namespace ns_TESNPC_ConvertFloatToMorphWeight
 
-// @f4 0x1405bad50
+// @f4 0x1405bad50  shared/tesforms/character/TESNPC.cpp:6986
 extern void* kDefaultMorphWeight;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143715478.
@@ -6185,7 +6185,7 @@ void* TESNPC_QDefaultMorphWeight()
     return &kDefaultMorphWeight;
 }
 
-// @f4 0x1405bad60
+// @f4 0x1405bad60  shared/tesforms/character/TESNPC.cpp:2663
 namespace ns_TESNPC_GetObjectVoiceType {
 extern "C" int TESActorBase_GetSex(void* self);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -6233,7 +6233,7 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
 }
 }   // namespace ns_TESNPC_GetObjectVoiceType
 
-// @f4 0x1405badf0
+// @f4 0x1405badf0  shared/tesforms/character/TESNPC.cpp:2524
 namespace ns_TESNPC_AutoCalcSkillsAttributes {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -6360,7 +6360,7 @@ void TESNPC::AutoCalcSkillsAttributes()
 }
 }   // namespace ns_TESNPC_AutoCalcSkillsAttributes
 
-// @f4 0x1405bafe0
+// @f4 0x1405bafe0  shared/tesforms/character/TESNPC.cpp:2569
 namespace ns_TESNPC_ModAutoCalcActorValue {
 struct ActorValueInfo;
 
@@ -6406,7 +6406,7 @@ __int64 TESNPC::ModAutoCalcActorValue(const ActorValueInfo* arInfo, int aiAmount
 }
 }   // namespace ns_TESNPC_ModAutoCalcActorValue
 
-// @f4 0x1405bb060
+// @f4 0x1405bb060  shared/tesforms/character/TESNPC.cpp:3645
 namespace ns_TESNPC_GetActorValue {
 struct Actor
 {
@@ -6552,7 +6552,7 @@ float TESNPC::TESNPC_GetActorValue(Actor* arInfo)
 }
 }   // namespace ns_TESNPC_GetActorValue
 
-// @f4 0x1405bb160
+// @f4 0x1405bb160  shared/tesforms/character/TESNPC.cpp:3677
 namespace ns_TESNPC_SetActorValue {
 struct TESNPC {
     void* vtable;
@@ -6572,7 +6572,7 @@ extern "C" void TESNPC_SetActorValue(TESNPC* self, uint8_t* arInfo)
 }
 }   // namespace ns_TESNPC_SetActorValue
 
-// @f4 0x1405bb1b0
+// @f4 0x1405bb1b0  shared/tesforms/character/TESNPC.cpp:5452
 namespace ns_TESNPC_GetTextForParsedSubTag {
 uint64_t TESForm_GetTextForParsedSubTag();
 uint64_t TESNPC_GetShortName();
@@ -6682,7 +6682,7 @@ uint64_t TESNPC_GetTextForParsedSubTag(uint64_t self, const BSFixedString* aSubT
 }
 }   // namespace ns_TESNPC_GetTextForParsedSubTag
 
-// @f4 0x1405bb310
+// @f4 0x1405bb310  shared/tesforms/character/TESNPC.cpp:4155
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESNPC_SaveGame {
 // src: PC_PDB_2019 0x1405bb310
@@ -7021,7 +7021,7 @@ void TESNPC::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }   // namespace ns_TESNPC_SaveGame
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1405bcb90
+// @f4 0x1405bcb90  shared/tesforms/character/TESNPC.cpp:4262
 namespace ns_TESNPC_SaveSharedPlayerData {
 namespace BSStreamer {
 class ScrapStreamer {
@@ -7190,7 +7190,7 @@ afterTint:
 }
 }   // namespace ns_TESNPC_SaveSharedPlayerData
 
-// @f4 0x1405bda10
+// @f4 0x1405bda10  shared/tesforms/character/TESNPC.cpp:4822
 namespace ns_TESNPC_FindInFileFast {
 class Actor;
 
@@ -7228,7 +7228,7 @@ bool Owner::IsEligibleActor(Actor* apFile)
 }
 }   // namespace ns_TESNPC_FindInFileFast
 
-// @f4 0x1405bda90
+// @f4 0x1405bda90  shared/tesforms/character/TESNPC.cpp:7375
 namespace ns_TESNPC_ApplyChangesToTemplatedNPCs {
 uint64_t TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(uint64_t, uint32_t, uint64_t);
 
@@ -7244,7 +7244,7 @@ uint64_t TESNPC_ApplyChangesToTemplatedNPCs(uint64_t self)
 }
 }   // namespace ns_TESNPC_ApplyChangesToTemplatedNPCs
 
-// @f4 0x1405bdac0
+// @f4 0x1405bdac0  shared/tesforms/character/TESNPC.cpp:869
 namespace ns_TESNPC_ComputePackage {
 namespace BSContainer
 {
@@ -7338,7 +7338,7 @@ TESPackage* TESNPC::ComputePackage(Actor* apActor, BGSListForm* apFormList)
 }
 }   // namespace ns_TESNPC_ComputePackage
 
-// @f4 0x1405bdb50
+// @f4 0x1405bdb50  shared/tesforms/character/TESNPC.cpp:6100
 namespace ns_TESNPC_FreeTintingData {
 // src: PC_PDB_2019 0x1405bdb50 (declaration types; members are read and written at byte offsets)
 
@@ -7529,7 +7529,7 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
 }
 }   // namespace ns_TESNPC_FreeTintingData
 
-// @f4 0x1405bdd00
+// @f4 0x1405bdd00  shared/tesforms/character/TESNPC.cpp:6125
 namespace ns_TESNPC_SetTintingData {
 class MemoryManager;
 
@@ -7616,7 +7616,7 @@ void TESNPC::SetTintingData(uint16_t ausID, float afValue, uint32_t auiColor)
 }
 }   // namespace ns_TESNPC_SetTintingData
 
-// @f4 0x1405bde40
+// @f4 0x1405bde40  shared/tesforms/character/TESNPC.cpp:6094
 namespace ns_TESNPC_GetTintingTemplate {
 extern "C" int32_t TESActorBase_GetSex(void* self);
 
@@ -7641,7 +7641,7 @@ extern "C" void* TESNPC_GetTintingTemplate(TESNPC* self)
 }
 }   // namespace ns_TESNPC_GetTintingTemplate
 
-// @f4 0x1405bde80
+// @f4 0x1405bde80  shared/tesforms/character/TESNPC.cpp:7395
 namespace ns_TESNPC_CopyMorphSlidersFrom {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -7718,7 +7718,7 @@ void CopyMorphSlidersFrom(TESNPC* apThis, const Map* arCopyFrom)
 }
 }   // namespace ns_TESNPC_CopyMorphSlidersFrom
 
-// @f4 0x1405bdf80
+// @f4 0x1405bdf80  shared/tesforms/character/TESNPC.cpp:7003
 namespace ns_TESNPC_InitMorphRegionDefinitions {
 enum class SkinRegion : uint32_t {
     Head = 0,
@@ -8440,7 +8440,7 @@ void TESNPC_InitMorphRegionDefinitions()
 }
 }   // namespace ns_TESNPC_InitMorphRegionDefinitions
 
-// @f4 0x1405bfdb0
+// @f4 0x1405bfdb0  shared/tesforms/character/TESNPC.cpp:7062
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESNPC_GetBodyMorphRegionValue_BSFixedString {
 // TESNPC::GetBodyMorphRegionValue (0x1405bfdb0): the NPC's slider value for a named body morph region.
@@ -8781,7 +8781,7 @@ float TESNPC::GetBodyMorphRegionValue(const BSFixedString& arcBoneName) const
 }   // namespace ns_TESNPC_GetBodyMorphRegionValue_BSFixedString
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405bfe90
+// @f4 0x1405bfe90  shared/tesforms/character/TESNPC.cpp:7077
 namespace ns_TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph {
 struct TESNPC {
     uint8_t unk00[0x2d8];
@@ -8803,7 +8803,7 @@ extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(const TESNPC* 
 }
 }   // namespace ns_TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph
 
-// @f4 0x1405c00e0
+// @f4 0x1405c00e0  shared/tesforms/character/TESNPC.cpp:2713
 namespace ns_TESNPC_FreeDefaultNPC {
 struct TESNPC {
     virtual void unk00(int flags) = 0;
@@ -8820,7 +8820,7 @@ void TESNPC_FreeDefaultNPC()
 }
 }   // namespace ns_TESNPC_FreeDefaultNPC
 
-// @f4 0x1405c0110
+// @f4 0x1405c0110  shared/tesforms/character/TESNPC.cpp:6209
 namespace ns_TESNPC_QUsingAlternateHeadPartList {
 class TESNPC;
 
@@ -8927,7 +8927,7 @@ bool TESNPC::QUsingAlternateHeadPartList() const
 }
 }   // namespace ns_TESNPC_QUsingAlternateHeadPartList
 
-// @f4 0x1405c0230
+// @f4 0x1405c0230  shared/tesforms/character/TESNPC.cpp:6226
 namespace ns_TESNPC_GetAlternateHeadPartList {
 class TESNPC;
 struct Target {
@@ -8981,7 +8981,7 @@ void* TESNPC_GetAlternateHeadPartList(void* key)
 }
 }   // namespace ns_TESNPC_GetAlternateHeadPartList
 
-// @f4 0x1405c02e0
+// @f4 0x1405c02e0  shared/tesforms/character/TESNPC.cpp:6242
 namespace ns_TESNPC_GetAlternateHeadPartListSize {
 class TESNPC;
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);  // CRC32 of the key
@@ -9054,7 +9054,7 @@ uint32_t TESNPC_GetAlternateHeadPartListSize(void* apNPC)
 }
 }   // namespace ns_TESNPC_GetAlternateHeadPartListSize
 
-// @f4 0x1405c0690
+// @f4 0x1405c0690  shared/tesforms/character/TESNPC.cpp:2513
 namespace ns_TESNPC_ClearThreadLocalStorage {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -9084,7 +9084,7 @@ extern "C" void TESNPC_ClearThreadLocalStorage()
 }
 }   // namespace ns_TESNPC_ClearThreadLocalStorage
 
-// @f4 0x1405c0700
+// @f4 0x1405c0700  shared/tesforms/character/TESNPC.cpp:5087
 // src: PC_PDB_2019 0x1405c0700 (declaration types; members are read and written at byte offsets)
 
 void NiNode_ForEachChild_lambda_eff6b177(uint8_t*, uint8_t*);
@@ -9115,7 +9115,7 @@ void TESNPC_BakeChargenMorphs(uint8_t* self, uint8_t* apDestFaceNode, uint64_t a
     }
 }
 
-// @f4 0x1405c07a0
+// @f4 0x1405c07a0  shared/tesforms/character/TESNPC.cpp:3695
 namespace ns_TESNPC_SetCombatStyle {
 class TESCombatStyle;
 struct TESNPC {
@@ -9126,7 +9126,7 @@ struct TESNPC {
 void TESNPC_SetCombatStyle(TESNPC* self, TESCombatStyle* apCombatStyle) { self->pCombatStyle = apCombatStyle; }
 }   // namespace ns_TESNPC_SetCombatStyle
 
-// @f4 0x1405c07b0
+// @f4 0x1405c07b0  shared/tesforms/character/TESNPC.cpp:2697
 namespace ns_TESNPC_GetDefaultNPC {
 struct TESActorBase {
     virtual void Unk_00();
@@ -9184,7 +9184,7 @@ __int64 TESNPC_GetDefaultNPC(void)
 }
 }   // namespace ns_TESNPC_GetDefaultNPC
 
-// @f4 0x1405c0950
+// @f4 0x1405c0950  shared/tesforms/character/TESNPC.cpp:5380
 namespace ns_TESNPC_IntegrityCheckForPackFormLists {
 class TESNPC;
 extern "C" void* TESForm_GetFile(void* self, int32_t id);
@@ -9209,7 +9209,7 @@ extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, 
 }
 }   // namespace ns_TESNPC_IntegrityCheckForPackFormLists
 
-// @f4 0x1405c0ef0
+// @f4 0x1405c0ef0  shared/tesforms/character/TESNPC.cpp:5173
 namespace ns_TESNPC_SetSoundCreature {
 struct ItemArray : BSTArrayHeapAllocator {
     BSTArrayBase items;
@@ -9256,7 +9256,7 @@ void TESNPC::SetSoundCreature(ItemArray* apCreature)
 }
 }   // namespace ns_TESNPC_SetSoundCreature
 
-// @f4 0x1405c10b0
+// @f4 0x1405c10b0  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_TESNPC_lambda_aca36f50_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
@@ -9279,7 +9279,7 @@ int TESNPC_lambda_aca36f50_operator_call(void* self, BGSBaseAlias* apAlias)
 }
 }   // namespace ns_TESNPC_lambda_aca36f50_operator_call
 
-// @f4 0x1405c10e0
+// @f4 0x1405c10e0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -9300,7 +9300,7 @@ int TESNPC_lambda_aca36f50_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1405c1160
+// @f4 0x1405c1160  game/ai/AIProcess.h:1380
 namespace ns_TESNPC_lambda_abcb7d41_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -9313,7 +9313,7 @@ int TESNPC_lambda_abcb7d41_operator_call(Target** slot)
 }
 }   // namespace ns_TESNPC_lambda_abcb7d41_operator_call
 
-// @f4 0x1405c1190
+// @f4 0x1405c1190  game/ai/AIProcess.h:1395
 namespace ns_TESNPC_lambda_98d7f784_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -9326,7 +9326,7 @@ int TESNPC_lambda_98d7f784_operator_call(Target** slot)
 }
 }   // namespace ns_TESNPC_lambda_98d7f784_operator_call
 
-// @f4 0x1405c11b0
+// @f4 0x1405c11b0  shared/tesforms/character/tesnpcbridge.cxx:34
 namespace ns_ModKeywords_TESNPC {
 void BGSKeywordForm_ModKeywords();
 
@@ -9337,7 +9337,7 @@ void ModKeywords_TESNPC(void)
 }
 }   // namespace ns_ModKeywords_TESNPC
 
-// @f4 0x1405c11c0
+// @f4 0x1405c11c0  shared/tesforms/character/tesnpcbridge.cxx:44
 namespace ns_ModForcedInventory {
 // The constructors, destructors and InitialReserve of the BSTArray parts are not declared in BSTArray.h yet; they are
 // called by placeholder with the address of the part.
@@ -9709,7 +9709,7 @@ void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mo
 }  // namespace
 }   // namespace ns_ModForcedInventory
 
-// @f4 0x1405c14b0
+// @f4 0x1405c14b0  shared/tesforms/character/tesnpcbridge.cxx:101
 void EnchantmentItem_ModEnchantments();
 
 void ModEnchantments_TESNPC(void)
@@ -9718,7 +9718,7 @@ void ModEnchantments_TESNPC(void)
     return;
 }
 
-// @f4 0x1405c14c0
+// @f4 0x1405c14c0  shared/tesforms/character/tesnpcbridge.cxx:111
 void BGSMaterialSwap_ModMaterialSwaps();
 
 void ModMaterialSwaps_TESNPC(void)
@@ -9727,7 +9727,7 @@ void ModMaterialSwaps_TESNPC(void)
     return;
 }
 
-// @f4 0x1405c14d0
+// @f4 0x1405c14d0  shared/tesforms/character/tesnpcbridge.cxx:116
 namespace ns_ModsXPOffset {
 class TESBoundObject;
 extern "C" uint16_t BGSMod_Property_Mod_StepValue_int(void* a, int32_t b, int32_t c, uint8_t d);
@@ -9763,7 +9763,7 @@ extern "C" void ModsXPOffset(InstanceData* arData, void* arMod, void* apObj, uin
 }
 }   // namespace ns_ModsXPOffset
 
-// @f4 0x1405c1550
+// @f4 0x1405c1550  shared/tesforms/character/tesnpcbridge.cxx:117
 struct GetsXPOffset_Result
 {
     uint32_t kind;  // 0x00
@@ -9788,7 +9788,7 @@ bool GetsXPOffset_Object::GetsXPOffset(GetsXPOffset_Result* result) const
     return true;
 }
 
-// @f4 0x1405c1570
+// @f4 0x1405c1570  shared/tesforms/character/tesnpcbridge.cxx:118
 namespace ns_ModfColorRemappingIndex_TESNPC {
 // A small record whose interesting member is a float at +0x30.
 struct InstanceData
@@ -9905,7 +9905,7 @@ void ModfColorRemappingIndex_TESNPC(InstanceData* arData, void* arMod, TESBoundO
 }
 }   // namespace ns_ModfColorRemappingIndex_TESNPC
 
-// @f4 0x1405c15f0
+// @f4 0x1405c15f0  shared/tesforms/character/tesnpcbridge.cxx:119
 struct GetfColorRemappingIndex_TESNPC_Result
 {
     uint32_t kind;  // 0x00
@@ -9930,7 +9930,7 @@ bool GetfColorRemappingIndex_TESNPC_Object::GetfColorRemappingIndex_TESNPC(GetfC
     return true;
 }
 
-// @f4 0x1405c1610
+// @f4 0x1405c1610  shared/tesforms/character/TESNPC.cpp:283
 namespace ns_GetComponentsNPC {
 struct Subsystem;
 
@@ -10035,10 +10035,10 @@ void* GetComponentsNPC(TESBoundObject* apForm, uint32_t auiType)
 }
 }   // namespace ns_GetComponentsNPC
 
-// @f4 0x1405c1690
+// @f4 0x1405c1690  shared/tesforms/character/TESNPC.cpp:649
 void* TESNPC_lambda_52269e97_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1405c16a0
+// @f4 0x1405c16a0  shared/tesforms/character/TESNPC.cpp:646
 namespace ns_TESNPC_lambda_52269e97_operator_call {
 struct Object;
 
@@ -10056,7 +10056,7 @@ unsigned int TESNPC_lambda_52269e97_operator_call(Object* apThis, unsigned __int
 }
 }   // namespace ns_TESNPC_lambda_52269e97_operator_call
 
-// @f4 0x1405c16f0
+// @f4 0x1405c16f0  shared/tesforms/character/TESNPC.cpp:1175
 namespace ns_TESNPC_lambda_6cba09bc_operator_call {
 void BGSPropertySheet_SetPropertyValue(void* target, void* key, float value);
 
@@ -10090,7 +10090,7 @@ int Reader::TESNPC_lambda_6cba09bc_operator_call(void* arInfo)
 }
 }   // namespace ns_TESNPC_lambda_6cba09bc_operator_call
 
-// @f4 0x1405c1740
+// @f4 0x1405c1740  shared/tesforms/character/TESNPC.cpp:1585
 namespace ns_PresetIndexSortFunction {
 class TESFullName {
 public:
@@ -10122,7 +10122,7 @@ int PresetIndexSortFunction(TESNPC* const& apPtr1, TESNPC* const& apPtr2)
 }
 }   // namespace ns_PresetIndexSortFunction
 
-// @f4 0x1405c17c0
+// @f4 0x1405c17c0  shared/tesforms/character/TESNPC.cpp:2290
 namespace ns_NPCAutoCalc_Initialize {
 
 struct AVWeightPair
@@ -10199,7 +10199,7 @@ int32_t AVWeightPairList::NPCAutoCalc_Initialize(AVWeightPair* arPair, Actor* ar
 }
 }   // namespace ns_NPCAutoCalc_Initialize
 
-// @f4 0x1405c1b20
+// @f4 0x1405c1b20  shared/tesforms/character/TESNPC.cpp:2502
 namespace ns_NPCAutoCalc_ClearThreadLocalStorage {
 // One node of the global pending list.  src: reasoned name
 struct PendingNode {
@@ -10231,7 +10231,7 @@ void NPCAutoCalc_ClearThreadLocalStorage()
 }
 }   // namespace ns_NPCAutoCalc_ClearThreadLocalStorage
 
-// @f4 0x1405c1ba0
+// @f4 0x1405c1ba0  shared/tesforms/character/TESNPC.cpp:2857
 namespace ns_TESNPC_lambda_3816f566_operator_call {
 extern "C" {
     void BGSTypedKeywordValueArray_2_RemoveKeyword(void* param_rcx);
@@ -10248,7 +10248,7 @@ int32_t TESNPC_lambda_3816f566_operator_call(void* self)
 }
 }   // namespace ns_TESNPC_lambda_3816f566_operator_call
 
-// @f4 0x1405c1be0
+// @f4 0x1405c1be0  shared/tesforms/character/TESNPC.cpp:2865
 extern "C" {
     void BGSTypedKeywordValueArray_2_AddKeyword(void* param_rcx);
 }
@@ -10263,7 +10263,7 @@ int32_t TESNPC_lambda_82f0185d_operator_call(void* self)
     return 1;
 }
 
-// @f4 0x1405c1c30
+// @f4 0x1405c1c30  shared/tesforms/character/TESNPC.cpp:2922
 namespace ns_TESNPC_lambda_7de9b697_operator_call {
 struct TESNPC
 {
@@ -10337,7 +10337,7 @@ Entry* Closure::TESNPC_lambda_7de9b697_operator_call(int aeFlag)
 }
 }   // namespace ns_TESNPC_lambda_7de9b697_operator_call
 
-// @f4 0x1405c1d10
+// @f4 0x1405c1d10  shared/tesforms/character/TESNPC.cpp:4210
 namespace ns_TESNPC_lambda_5638f28c_operator_call {
 // src: RTTI
 class BGSSaveGameBuffer
@@ -10388,7 +10388,7 @@ int TESNPC_lambda_5638f28c_operator_call(const SaveValueCallback& callback, uint
 }
 }   // namespace ns_TESNPC_lambda_5638f28c_operator_call
 
-// @f4 0x1405c1dd0
+// @f4 0x1405c1dd0  shared/tesforms/character/TESNPC.cpp:4222
 namespace ns_TESNPC_lambda_4623e97c_operator_call {
 // addr: 0x1405c1dd0
 // src: reasoned name, PC_PDB_2019 0x1405c1dd0, save game transform writer lambda
@@ -10448,7 +10448,7 @@ int SaveTransformClosure::TESNPC_lambda_4623e97c_operator_call(unsigned int auiI
 }
 }   // namespace ns_TESNPC_lambda_4623e97c_operator_call
 
-// @f4 0x1405c1f20
+// @f4 0x1405c1f20  shared/tesforms/character/TESNPC.cpp:4318
 namespace ns_TESNPC_lambda_e2fb1b88_operator_call {
 namespace BSStreamer {
 class ScrapStreamer
@@ -10495,7 +10495,7 @@ int SaveTransformFunctor::operator()(uint32_t auiID, const BGSCharacterMorph::Tr
 }
 }   // namespace ns_TESNPC_lambda_e2fb1b88_operator_call
 
-// @f4 0x1405c21b0
+// @f4 0x1405c21b0  shared/tesforms/character/TESNPC.cpp:5101
 namespace ns_TESNPC_lambda_eff6b177_operator_call {
 struct NiObject;
 struct Object2;
@@ -10654,7 +10654,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
 }
 }   // namespace ns_TESNPC_lambda_eff6b177_operator_call
 
-// @f4 0x1405c2330
+// @f4 0x1405c2330  shared/tesforms/character/TESNPC.cpp:5111
 namespace ns_TESNPC_lambda_3566300a_operator_call {
 class NiObject {
 public:
@@ -10697,7 +10697,7 @@ bool TESNPC_lambda_3566300a_operator_call(uint64_t self, uint64_t apCustChild)
 }
 }   // namespace ns_TESNPC_lambda_3566300a_operator_call
 
-// @f4 0x1405c23f0
+// @f4 0x1405c23f0  shared/tesforms/character/TESNPC.cpp:5918
 namespace ns_TESNPC_lambda_515a81c7_operator_call {
 // src: PC_PDB_2019 0x1405c23f0 (declaration types; members are read and written at byte offsets)
 
@@ -10737,7 +10737,7 @@ bool TESNPC_lambda_515a81c7_operator_call(uint8_t* self, uint32_t auiTestID)
 }
 }   // namespace ns_TESNPC_lambda_515a81c7_operator_call
 
-// @f4 0x1405c2460
+// @f4 0x1405c2460  shared/tesforms/character/TESNPC.cpp:6016
 namespace ns_TESNPC_lambda_b294399e_operator_call {
 void TESNPC_RemoveHeadPart(void* object, void* context, bool flag);
 
@@ -10748,7 +10748,7 @@ int TESNPC_lambda_b294399e_operator_call(void** object, void* apExtra)
 }
 }   // namespace ns_TESNPC_lambda_b294399e_operator_call
 
-// @f4 0x1405c2490
+// @f4 0x1405c2490  shared/tesforms/character/TESNPC.cpp:6163
 namespace ns_TESNPC_lambda_fdc2ba58_operator_call {
 uint64_t TESNPC_AddHeadPart(uint64_t, uint64_t, uint8_t, uint32_t, uint8_t);
 
@@ -10760,7 +10760,7 @@ uint32_t TESNPC_lambda_fdc2ba58_operator_call(uint64_t self, uint64_t apExtra)
 }
 }   // namespace ns_TESNPC_lambda_fdc2ba58_operator_call
 
-// @f4 0x1405c2980
+// @f4 0x1405c2980  shared/tesforms/character/TESNPC.cpp:6497
 namespace ns_TESNPC_lambda_f273d939_operator_call {
 
 struct TESNPC {
@@ -10825,7 +10825,7 @@ int TemplateLambda::operator()(ActorForm*& arItem) const
 }
 }   // namespace ns_TESNPC_lambda_f273d939_operator_call
 
-// @f4 0x1405c2a80
+// @f4 0x1405c2a80  shared/tesforms/character/TESNPC.cpp:6528
 namespace ns_TESNPC_lambda_b806f3b0_operator_call {
 class NiRefObject {
 public:
@@ -10886,7 +10886,7 @@ bool TESNPC_lambda_b806f3b0_operator_call(Context* context, void* unused, Source
 }
 }   // namespace ns_TESNPC_lambda_b806f3b0_operator_call
 
-// @f4 0x1405c2b50
+// @f4 0x1405c2b50  shared/tesforms/character/TESNPC.cpp:6571
 namespace ns_TESNPC_lambda_58b78af5_operator_call {
 struct BSTDefaultScatterTable;
 template <class K, class V, class T> class BSTHashMap;
@@ -11027,7 +11027,7 @@ BSVisit::BSVisitControl TESNPC_lambda_58b78af5_operator_call(ScaleSkinClosure* a
 }
 }   // namespace ns_TESNPC_lambda_58b78af5_operator_call
 
-// @f4 0x1405c2d60
+// @f4 0x1405c2d60  shared/tesforms/character/TESNPC.cpp:6658
 namespace ns_GetIsFaceBone {
 
 struct SceneObject
@@ -11052,7 +11052,7 @@ bool GetIsFaceBone(const SceneObject* apObj)
 }
 }   // namespace ns_GetIsFaceBone
 
-// @f4 0x1405c2db0
+// @f4 0x1405c2db0  shared/tesforms/character/TESNPC.cpp:6665
 namespace ns_ResetFaceBones {
 // The owner the value is looked up from.  src: reasoned name
 struct Owner {
@@ -11069,7 +11069,7 @@ void ResetFaceBones(Owner* apRoot)
 }
 }   // namespace ns_ResetFaceBones
 
-// @f4 0x1405c2dd0
+// @f4 0x1405c2dd0  shared/tesforms/character/TESNPC.cpp:6667
 namespace ns_TESNPC_lambda_989850a1_operator_call {
 
 struct SceneObject
@@ -11097,7 +11097,7 @@ uint32_t TESNPC_lambda_989850a1_operator_call(SceneVisitor*, SceneObject* apObj)
 }
 }   // namespace ns_TESNPC_lambda_989850a1_operator_call
 
-// @f4 0x1405c2e40
+// @f4 0x1405c2e40  shared/tesforms/character/TESNPC.cpp:6673
 namespace ns_TESNPC_lambda_989850a1_helper_func_cdecl {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
@@ -11121,7 +11121,7 @@ uint32_t TESNPC_lambda_989850a1_helper_func_cdecl(uint64_t apObj)
 }
 }   // namespace ns_TESNPC_lambda_989850a1_helper_func_cdecl
 
-// @f4 0x1405c2ee0
+// @f4 0x1405c2ee0  shared/tesforms/character/TESNPC.cpp:6744
 namespace ns_TESNPC_lambda_e90c382f_operator_call {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
@@ -11147,7 +11147,7 @@ uint32_t TESNPC_lambda_e90c382f_operator_call(uint64_t self, uint64_t apObj)
 }
 }   // namespace ns_TESNPC_lambda_e90c382f_operator_call
 
-// @f4 0x1405c2f90
+// @f4 0x1405c2f90  shared/tesforms/character/TESNPC.cpp:6782
 namespace ns_TESNPC_lambda_5c4cb3bf_operator_call {
 bool TESRace_CalcFacialBoneTransform(void* source, void* delta, void* key, int32_t eventType, void* eventData, float scale);
 void BGSCharacterMorph_Transform_operator_add_assign(void* accumulator, void* delta);
@@ -11174,7 +11174,7 @@ int32_t TESNPC_lambda_5c4cb3bf_operator_call(TransformEventSink* sink, int32_t a
 }
 }   // namespace ns_TESNPC_lambda_5c4cb3bf_operator_call
 
-// @f4 0x1405c3020
+// @f4 0x1405c3020  shared/tesforms/character/TESNPC.cpp:7176
 namespace ns_TESNPC_lambda_0ff3e5d8_operator_call {
 // src: PC_PDB_2019 0x1405c3020
 
@@ -11277,7 +11277,7 @@ int TESNPC_lambda_0ff3e5d8_operator_call(Context* self, uint32_t auiSlider, uint
 }
 }   // namespace ns_TESNPC_lambda_0ff3e5d8_operator_call
 
-// @f4 0x1405c3160
+// @f4 0x1405c3160  shared/tesforms/character/TESNPC.cpp:7255
 namespace ns_TESNPC_lambda_c93269ff_operator_call {
 struct Inner;
 
@@ -11300,7 +11300,7 @@ int TESNPC_lambda_c93269ff_operator_call(Outer** self, uint32_t auiSlider, void*
 }
 }   // namespace ns_TESNPC_lambda_c93269ff_operator_call
 
-// @f4 0x1405c31e0
+// @f4 0x1405c31e0  shared/tesforms/character/TESNPC.cpp:7376
 namespace ns_TESNPC_lambda_3e80dd2d_operator_call {
 extern "C" void* TESActorBaseData_GetTemplateForm(void* self, uint32_t index);
 extern "C" void TESActorBaseData_SetCopiedTemplate(void* self, uint32_t index);
@@ -11340,7 +11340,7 @@ extern "C" uint32_t TESNPC_lambda_3e80dd2d_operator_call(Cls* self, Cls_rdx* apF
 }
 }   // namespace ns_TESNPC_lambda_3e80dd2d_operator_call
 
-// @f4 0x1405c3260
+// @f4 0x1405c3260  shared/tesforms/character/TESNPC.cpp:7469
 #pragma push_macro("VPAD")
 #pragma push_macro("VPAD10")
 namespace ns_TESNPC_lambda_20415c28_operator_call {
@@ -11454,7 +11454,7 @@ BSVisit::BSVisitControl TESNPC_lambda_20415c28_operator_call(const SegmentVisito
 #pragma pop_macro("VPAD")
 #pragma pop_macro("VPAD10")
 
-// @f4 0x1405c33f0
+// @f4 0x1405c33f0  shared/tesforms/character/TESNPC.cpp:7487
 namespace ns_TESNPC_lambda_9a560339_operator_call {
 // src: PDB 1.10.155 (BGSHeadPart::GetHeadPartForRace)
 class BGSBodyPartData;
@@ -11510,7 +11510,7 @@ bool TESNPC_lambda_9a560339_operator_call(BodyPartOwner* owner, HeadPartContext*
 }
 }   // namespace ns_TESNPC_lambda_9a560339_operator_call
 
-// @f4 0x1405c34e0
+// @f4 0x1405c34e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_9048c390_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -11526,7 +11526,7 @@ bool TESNPC_lambda_9048c390_operator_call(const uint32_t& key, void* const& aHan
 }
 }   // namespace ns_TESNPC_lambda_9048c390_operator_call
 
-// @f4 0x1405c3560
+// @f4 0x1405c3560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_a2aed6b5_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -11540,7 +11540,7 @@ bool TESNPC_lambda_a2aed6b5_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_a2aed6b5_operator_call
 
-// @f4 0x1405c35e0
+// @f4 0x1405c35e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_d9cfe4d5_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
@@ -11554,7 +11554,7 @@ bool TESNPC_lambda_d9cfe4d5_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_d9cfe4d5_operator_call
 
-// @f4 0x1405c3660
+// @f4 0x1405c3660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_703fb4a3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -11568,7 +11568,7 @@ bool TESNPC_lambda_703fb4a3_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_703fb4a3_operator_call
 
-// @f4 0x1405c36e0
+// @f4 0x1405c36e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_af4f023f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -11582,7 +11582,7 @@ bool TESNPC_lambda_af4f023f_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_af4f023f_operator_call
 
-// @f4 0x1405c3760
+// @f4 0x1405c3760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_1e85a525_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -11596,7 +11596,7 @@ bool TESNPC_lambda_1e85a525_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_1e85a525_operator_call
 
-// @f4 0x1405c37f0
+// @f4 0x1405c37f0  shared/tesforms/objects/BGSMod_Bridge.h:107
 namespace ns_TESNPC_lambda_01f69bba_operator_call {
 struct ContainerSlot {
     void* value;
@@ -11668,7 +11668,7 @@ int TESNPC_lambda_01f69bba_operator_call(HandlerContainer* container, StatusObje
 }
 }   // namespace ns_TESNPC_lambda_01f69bba_operator_call
 
-// @f4 0x1405c3880
+// @f4 0x1405c3880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_1d7565dc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -11680,7 +11680,7 @@ bool TESNPC_lambda_1d7565dc_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESNPC_lambda_1d7565dc_operator_call
 
-// @f4 0x1405c38a0
+// @f4 0x1405c38a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_1d7565dc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -11694,7 +11694,7 @@ bool TESNPC_lambda_1d7565dc_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESNPC_lambda_1d7565dc_helper_func_cdecl
 
-// @f4 0x1405c38f0
+// @f4 0x1405c38f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_5ae331fd_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -11722,7 +11722,7 @@ bool TESNPC_lambda_5ae331fd_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_5ae331fd_operator_call
 
-// @f4 0x1405c3940
+// @f4 0x1405c3940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_5ae331fd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -11742,7 +11742,7 @@ bool TESNPC_lambda_5ae331fd_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESNPC_lambda_5ae331fd_helper_func_cdecl
 
-// @f4 0x1405c39e0
+// @f4 0x1405c39e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_ccff83c5_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -11770,7 +11770,7 @@ bool TESNPC_lambda_ccff83c5_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_ccff83c5_operator_call
 
-// @f4 0x1405c3a30
+// @f4 0x1405c3a30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_ccff83c5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
@@ -11790,7 +11790,7 @@ bool TESNPC_lambda_ccff83c5_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESNPC_lambda_ccff83c5_helper_func_cdecl
 
-// @f4 0x1405c3af0
+// @f4 0x1405c3af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_c47771f7_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -11818,7 +11818,7 @@ bool TESNPC_lambda_c47771f7_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_c47771f7_operator_call
 
-// @f4 0x1405c3b40
+// @f4 0x1405c3b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_c47771f7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -11838,7 +11838,7 @@ bool TESNPC_lambda_c47771f7_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESNPC_lambda_c47771f7_helper_func_cdecl
 
-// @f4 0x1405c3ba0
+// @f4 0x1405c3ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_47654ae8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -11851,7 +11851,7 @@ bool TESNPC_lambda_47654ae8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESNPC_lambda_47654ae8_operator_call
 
-// @f4 0x1405c3bc0
+// @f4 0x1405c3bc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_47654ae8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
@@ -11863,7 +11863,7 @@ bool TESNPC_lambda_47654ae8_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_47654ae8_helper_func_cdecl
 
-// @f4 0x1405c3bf0
+// @f4 0x1405c3bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_f76362ca_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -11876,7 +11876,7 @@ bool TESNPC_lambda_f76362ca_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESNPC_lambda_f76362ca_operator_call
 
-// @f4 0x1405c3c10
+// @f4 0x1405c3c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESNPC_lambda_f76362ca_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
@@ -11888,7 +11888,7 @@ bool TESNPC_lambda_f76362ca_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_TESNPC_lambda_f76362ca_helper_func_cdecl
 
-// @f4 0x1405c3cb0
+// @f4 0x1405c3cb0  game/ai/AIProcess.h:1441
 namespace ns_TESNPC_lambda_ed01a8b5_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -11904,7 +11904,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_TESNPC_lambda_ed01a8b5_operator_call
 
-// @f4 0x1405c3cf0
+// @f4 0x1405c3cf0  game/ai/AIProcess.h:1453
 namespace ns_TESNPC_lambda_161bbcd6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -11916,7 +11916,7 @@ int TESNPC_lambda_161bbcd6_operator_call(void* apArg1)
 }
 }   // namespace ns_TESNPC_lambda_161bbcd6_operator_call
 
-// @f4 0x1405c3d30
+// @f4 0x1405c3d30  shared/ai/ActorValue.h:345
 namespace ns_TESNPC_lambda_2b5e59b9_operator_call {
 // src: PC_PDB_2019 0x1405c3d30 (declaration types; members are read and written at byte offsets)
 
@@ -11947,7 +11947,7 @@ uint32_t TESNPC_lambda_2b5e59b9_operator_call(uint8_t* self, uint8_t* apForm)
 }
 }   // namespace ns_TESNPC_lambda_2b5e59b9_operator_call
 
-// @f4 0x1405c3da0
+// @f4 0x1405c3da0  shared/ai/ActorValue.h:345
 namespace ns_TESNPC_lambda_42c641d7_operator_call {
 class ActorValueInfo {
 public:
@@ -12009,7 +12009,7 @@ ForEachResult LoadSkillFunctor::TESNPC_lambda_42c641d7_operator_call(ActorValueI
 }
 }   // namespace ns_TESNPC_lambda_42c641d7_operator_call
 
-// @f4 0x1405c3e20
+// @f4 0x1405c3e20  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_TESNPC_lambda_0af681fb_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int TESNPC_lambda_f273d939_operator_call(void*, void*);
@@ -12021,7 +12021,7 @@ int TESNPC_lambda_0af681fb_operator_call(void** self, void* arItem) {
 }
 }   // namespace ns_TESNPC_lambda_0af681fb_operator_call
 
-// @f4 0x1405c3ea0
+// @f4 0x1405c3ea0  shared/extradata/BGSObjectInstanceExtra.h:212
 namespace ns_TESNPC_lambda_fee5c5e4_operator_call {
 // src: reasoned. A lambda body from TESNPC.cpp, written as a plain function over its by-reference captures:
 // for each entry it notes which of the two entry kinds it has seen, and for entries of the wanted kind
@@ -12113,7 +12113,7 @@ int TESNPC_lambda_fee5c5e4_operator_call(Captures* apCaptures, PackedEntry* arPr
 }
 }   // namespace ns_TESNPC_lambda_fee5c5e4_operator_call
 
-// @f4 0x1405c4040
+// @f4 0x1405c4040  shared/extradata/BGSObjectInstanceExtra.h:289
 namespace ns_TESNPC_lambda_3fd26022_operator_call {
 struct VisitContext;
 
@@ -12152,7 +12152,7 @@ uint32_t TESNPC_lambda_3fd26022_operator_call(CategoryVisitor* visitor, VisitedI
 }
 }   // namespace ns_TESNPC_lambda_3fd26022_operator_call
 
-// @f4 0x1405c4110
+// @f4 0x1405c4110  game/ai/AIProcess.h:1441
 namespace ns_TESNPC_lambda_caa849f6_operator_call {
 struct Target;
 
@@ -12173,7 +12173,7 @@ int TESNPC_lambda_caa849f6_operator_call(TypeMatcher* matcher, Form** arEquipped
 }
 }   // namespace ns_TESNPC_lambda_caa849f6_operator_call
 
-// @f4 0x1405c41d0
+// @f4 0x1405c41d0  shared/extradata/BGSObjectInstanceExtra.h:190
 namespace ns_TESNPC_lambda_31775d25_operator_call {
 struct WorkItem;
 
@@ -12245,7 +12245,7 @@ int TESNPC_lambda_31775d25_operator_call(WorkerContext* context, WorkItem* arMod
 }
 }   // namespace ns_TESNPC_lambda_31775d25_operator_call
 
-// @f4 0x1405c4270
+// @f4 0x1405c4270  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESNPC_lambda_b05b8bcf_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -12303,7 +12303,7 @@ int32_t EntryVisitor::TESNPC_lambda_b05b8bcf_operator_call(const Entry* arData)
 }
 }   // namespace ns_TESNPC_lambda_b05b8bcf_operator_call
 
-// @f4 0x1405c42f0
+// @f4 0x1405c42f0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESNPC_lambda_2a6cbed1_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int TESNPC_lambda_31775d25_operator_call(void* object, void* found, uint32_t* source);
@@ -12317,7 +12317,7 @@ int TESNPC_lambda_2a6cbed1_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_TESNPC_lambda_2a6cbed1_operator_call
 
-// @f4 0x1405c4340
+// @f4 0x1405c4340  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3 {
 struct BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Struct
 {
@@ -12351,7 +12351,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3_Str
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3
 
-// @f4 0x1405c43c0
+// @f4 0x1405c43c0  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_NiAVObject_6 {
 struct Object;
 struct Object2;
@@ -12407,7 +12407,7 @@ int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
 }
 }   // namespace ns_BSTObjectArena_Add_NiAVObject_6
 
-// @f4 0x1405c4410
+// @f4 0x1405c4410  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BGSHeadPart_BSScrapArrayAllocator {
 class ScrapHeap;
 
@@ -12453,7 +12453,7 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }
 }   // namespace ns_AddUnique_BGSHeadPart_BSScrapArrayAllocator
 
-// @f4 0x1405c44c0
+// @f4 0x1405c44c0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BGSRelationship_BSTArrayHeapAllocator {
 struct Element;
 
@@ -12488,7 +12488,7 @@ uint32_t AddUnique_BGSRelationship_BSTArrayHeapAllocator(ElementArray* arArray, 
 }
 }   // namespace ns_AddUnique_BGSRelationship_BSTArrayHeapAllocator
 
-// @f4 0x1405c4570
+// @f4 0x1405c4570  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_short {
 struct Arg2;
 struct Arg1;
@@ -12513,7 +12513,7 @@ void BGSMod_Property_Mod_Apply_short(unsigned __int64 auiArg0, Arg1* arData, Arg
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_short
 
-// @f4 0x1405c4590
+// @f4 0x1405c4590  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_TESNPC {
 struct SortItem;
 
@@ -12561,7 +12561,7 @@ uint32_t ArrayPartitionRecursive_TESNPC(SortArray* arArray, ItemCompare arFuncto
 }
 }   // namespace ns_ArrayPartitionRecursive_TESNPC
 
-// @f4 0x1405c4660
+// @f4 0x1405c4660  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_TESNPC {
 uint32_t ArrayPartitionRecursive_TESNPC(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
@@ -12581,7 +12581,7 @@ void ArrayQuickSortRecursive_TESNPC(Sorter* arArray, void* arFunctor, uint32_t a
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESNPC
 
-// @f4 0x1405c4710
+// @f4 0x1405c4710  shared/tesforms/character/TESNPC.cpp:7434
 namespace ns_CheckUpSceneGraph_lambda_9a560339 {
 struct SceneObject
 {
@@ -12608,7 +12608,7 @@ SceneObject* CheckUpSceneGraph_lambda_9a560339(SceneObject* apObject, NodeSearch
 }
 }   // namespace ns_CheckUpSceneGraph_lambda_9a560339
 
-// @f4 0x1405c4770
+// @f4 0x1405c4770  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_BGSCharacterMorph {
 // A node in the managed list; its successor link sits at offset 0x30.
 struct ListNode {
@@ -12642,7 +12642,7 @@ void BSTBTreePolicy_ClearEachImpl_BGSCharacterMorph(Owner* self, void* arFunctor
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BGSCharacterMorph
 
-// @f4 0x1405c47d0
+// @f4 0x1405c47d0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BGSCharacterMorph {
 struct TreeNode;
 
@@ -12689,7 +12689,7 @@ void BSTBTreePolicy_ClearNode_BGSCharacterMorph(TreeOwner* owner, TreeNode** app
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BGSCharacterMorph
 
-// @f4 0x1405c48d0
+// @f4 0x1405c48d0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_AlwaysMatchExtractValueFunctor {
 struct ScatterEntry
 {
@@ -12754,7 +12754,7 @@ bool ScatterKernel::BSTScatterTableKernel_ConditionalRemoveAt_float_AlwaysMatchE
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_AlwaysMatchExtractValueFunctor
 
-// @f4 0x1405c49b0
+// @f4 0x1405c49b0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSHeadPart {
 struct ScatterTableEntry
 {
@@ -12806,7 +12806,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSHeadPart
 
-// @f4 0x1405c4a90
+// @f4 0x1405c4a90  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_Actor {
 struct ScatterTableEntry
 {
@@ -12858,7 +12858,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_Actor
 
-// @f4 0x1405c4b70
+// @f4 0x1405c4b70  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCharacterMorph {
 struct ScatterEntry {
     uint32_t key;
@@ -12917,7 +12917,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCharacterMorph
 
-// @f4 0x1405c4c40
+// @f4 0x1405c4c40  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_float {
 struct ScatterEntry {
     const void* key;
@@ -12967,7 +12967,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_float(ScatterTable* table,
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESNPC_float
 
-// @f4 0x1405c4d10
+// @f4 0x1405c4d10  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_0ff3e5d8 {
 extern "C" {
     int __fastcall TESNPC_lambda_0ff3e5d8_operator_call(void* ctx, uint32_t key, float val, bool* removeFlag);
@@ -13058,7 +13058,7 @@ void Table::ForEachRemovable(void* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_0ff3e5d8
 
-// @f4 0x1405c4e80
+// @f4 0x1405c4e80  bscore/BSTScatterTable.h:1181
 extern "C" {
 void* __fastcall TESRace_GetMorphSlider(void* owner, uint32_t key);
 void* __fastcall TESRace_GetMorphPreset(void* owner, uint32_t key);
@@ -13129,7 +13129,7 @@ void IterTable::PruneMissingMorphs(void*** ctx) {
     }
 }
 
-// @f4 0x1405c5110
+// @f4 0x1405c5110  bscore/BSTArray.inl:166
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHeapAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -13231,7 +13231,7 @@ bool Unknown_Array::BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHe
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHeapAllocator
 
-// @f4 0x1405c5290
+// @f4 0x1405c5290  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_TESBoundObject {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -13345,7 +13345,7 @@ bool BSTArray_CopyTo_TESBoundObject(const Unknown_Array* source, Unknown_Array* 
 }
 }   // namespace ns_BSTArray_CopyTo_TESBoundObject
 
-// @f4 0x1405c5420
+// @f4 0x1405c5420  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_float {
 // The 16-byte element walked by the clear loop.
 struct Entry {
@@ -13401,7 +13401,7 @@ void BSTHashMapBase_CopyTo_float(Container* self, Container* arRhs)
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_float
 
-// @f4 0x1405c54c0
+// @f4 0x1405c54c0  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_BGSCharacterMorph {
 struct Object;
 struct Object2;
@@ -13472,7 +13472,7 @@ void BSTHashMapBase_CopyTo_BGSCharacterMorph(Object3* arRhs, Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_BGSCharacterMorph
 
-// @f4 0x1405c5560
+// @f4 0x1405c5560  bscore/bstarrayalg.h:197
 namespace ns_Find_MenuOpenCloseEvent_ArrayEqualFunctor {
 struct Object;
 
@@ -13497,7 +13497,7 @@ int32_t Find_MenuOpenCloseEvent_ArrayEqualFunctor(const ObjectArray* arArray, Ob
 }
 }   // namespace ns_Find_MenuOpenCloseEvent_ArrayEqualFunctor
 
-// @f4 0x1405c55b0
+// @f4 0x1405c55b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MenuOpenCloseEvent {
 struct PointerArray {
     void** elements;
@@ -13517,7 +13517,7 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_MenuOpenCloseEvent
 
-// @f4 0x1405c5600
+// @f4 0x1405c5600  bscore/bstarrayalg.h:197
 int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -13532,7 +13532,7 @@ int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t*
     return idx;
 }
 
-// @f4 0x1405c5650
+// @f4 0x1405c5650  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSHeadPart_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -13550,7 +13550,7 @@ int32_t Find_BGSHeadPart_ArrayEqualFunctor(BSTPointerArray* arArray, void* const
 }
 }   // namespace ns_Find_BGSHeadPart_ArrayEqualFunctor
 
-// @f4 0x1405c56a0
+// @f4 0x1405c56a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_TESNPC {
 struct Entry;
 
@@ -13587,7 +13587,7 @@ uint32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_TESNPC(const EntryLi
 }
 }   // namespace ns_Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_TESNPC
 
-// @f4 0x1405c56f0
+// @f4 0x1405c56f0  bscore/bstarrayalg.h:215
 int32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_uint(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -13602,7 +13602,7 @@ int32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_uint(const void* self
     return idx;
 }
 
-// @f4 0x1405c5740
+// @f4 0x1405c5740  bscore/bstarrayalg.h:215
 namespace ns_Find_BGSHeadPart_BSTArrayHeapAllocator_BGSHeadPart_uint {
 struct PointerArray
 {
@@ -13626,7 +13626,7 @@ uint32_t PointerArray::Find_BGSHeadPart_BSTArrayHeapAllocator_BGSHeadPart_uint(v
 }
 }   // namespace ns_Find_BGSHeadPart_BSTArrayHeapAllocator_BGSHeadPart_uint
 
-// @f4 0x1405c5790
+// @f4 0x1405c5790  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSRelationship {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -13644,7 +13644,7 @@ int32_t Find_BGSRelationship(BSTPointerArray* arArray, void* const* arValue, uin
 }
 }   // namespace ns_Find_BGSRelationship
 
-// @f4 0x1405c57e0
+// @f4 0x1405c57e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSRelationship_BSTArrayHeapAllocator_BGSRelationship {
 struct PointerArray {
     void** elements;
@@ -13664,7 +13664,7 @@ int32_t Find_BGSRelationship_BSTArrayHeapAllocator_BGSRelationship(PointerArray*
 }
 }   // namespace ns_Find_BGSRelationship_BSTArrayHeapAllocator_BGSRelationship
 
-// @f4 0x1405c5830
+// @f4 0x1405c5830  bscore/bstarrayalg.h:226
 namespace ns_Find_BSGeometry_6 {
 // Segmented array: blocks of 6 elements, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk, cursors at +0x28/+0x30)
@@ -13730,7 +13730,7 @@ int SegmentedPointerArray_IndexOf(SegmentedArray* arObjectArena, const void** ar
 }
 }   // namespace ns_Find_BSGeometry_6
 
-// @f4 0x1405c5900
+// @f4 0x1405c5900  bscore/bstarrayalg.h:226
 namespace ns_Find_NiNode_6 {
 // Segmented array: blocks of 6 elements, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk, cursors at +0x28/+0x30)
@@ -13796,7 +13796,7 @@ int SegmentedPointerArray_IndexOf(SegmentedArray* arObjectArena, const void** ar
 }
 }   // namespace ns_Find_NiNode_6
 
-// @f4 0x1405c59f0
+// @f4 0x1405c59f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESNPC {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -13814,7 +13814,7 @@ int32_t Find_TESNPC(BSTPointerArray* arArray, void* const* arValue, uint32_t aiS
 }
 }   // namespace ns_Find_TESNPC
 
-// @f4 0x1405c5b40
+// @f4 0x1405c5b40  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FindMinMaxRelationships {
 namespace BSContainer {
     enum ForEachResult {
@@ -13880,7 +13880,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BGSRelationship*, BSTArrayHeapAllocator>::ForEach(FindMinMaxRelationships&);
 }   // namespace ns_BSTArray_ForEach_FindMinMaxRelationships
 
-// @f4 0x1405c5bd0
+// @f4 0x1405c5bd0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_MakeFriendanEnemyofPlayerfunctor {
 namespace BSContainer
 {
@@ -13948,7 +13948,7 @@ BSContainer::ForEachResult BSTArray<BGSRelationship*, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_ForEach_MakeFriendanEnemyofPlayerfunctor
 
-// @f4 0x1405c5c60
+// @f4 0x1405c5c60  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSHeadPart_BSScrapArrayAllocator_TESNPCHelper_MergeHeadPartsFunctor {
 class Item;
 
@@ -13986,7 +13986,7 @@ uint32_t ItemArray::BSTArray_ForEach_BGSHeadPart_BSScrapArrayAllocator_TESNPCHel
 }
 }   // namespace ns_BSTArray_ForEach_BGSHeadPart_BSScrapArrayAllocator_TESNPCHelper_MergeHeadPartsFunctor
 
-// @f4 0x1405c5cd0
+// @f4 0x1405c5cd0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_BGSHeadPart {
 struct Item;
 struct Context;
@@ -14018,7 +14018,7 @@ uint32_t BSTArray_ForEach_BGSHeadPart(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_BGSHeadPart
 
-// @f4 0x1405c5d40
+// @f4 0x1405c5d40  bscore/BSTArray.h:676
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_RemovePartsFromList {
 class Item;
 
@@ -14056,7 +14056,7 @@ uint32_t ItemArray::BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_RemovePar
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_RemovePartsFromList
 
-// @f4 0x1405c5db0
+// @f4 0x1405c5db0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0af681fb {
 struct Element {
     uint64_t field_00;
@@ -14094,7 +14094,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0af681fb(Elem
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0af681fb
 
-// @f4 0x1405c5e40
+// @f4 0x1405c5e40  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_0af681fb {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -14124,7 +14124,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_0af681fb(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0af681fb
 
-// @f4 0x1405c5f50
+// @f4 0x1405c5f50  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_978094a8 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_fb4f32e8_lambda_af8432db(void* element, void* first, void* second);
@@ -14141,7 +14141,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_978094a8(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_978094a8
 
-// @f4 0x1405c5fd0
+// @f4 0x1405c5fd0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_b294399e {
 class Node;
 
@@ -14167,7 +14167,7 @@ uint32_t NodeArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_b2
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_b294399e
 
-// @f4 0x1405c6040
+// @f4 0x1405c6040  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_fdc2ba58 {
 struct Form;
 struct FormVisitor;
@@ -14207,7 +14207,7 @@ uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_fdc2ba58(cons
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_fdc2ba58
 
-// @f4 0x1405c60b0
+// @f4 0x1405c60b0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_52269e97 {
 class TESForm {}; // Partial base declaration.
 class ActorValueInfo;
@@ -14560,7 +14560,7 @@ void ActorValue::ForEachActorValue<lambda_52269e97c076955c498720647ab1a299>(cons
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_52269e97
 
-// @f4 0x1405c61b0
+// @f4 0x1405c61b0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_6cba09bc {
 template <class T>
 struct Array {
@@ -14652,7 +14652,7 @@ void Loader::ActorValue_ForEachActorValue_lambda_6cba09bc(int32_t aeType) {
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_6cba09bc
 
-// @f4 0x1405c6270
+// @f4 0x1405c6270  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_14c9fea1 {
 struct Holder
 {
@@ -14672,7 +14672,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_14c9fea1(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_14c9fea1
 
-// @f4 0x1405c62a0
+// @f4 0x1405c62a0  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3fd26022 {
 struct Holder
 {
@@ -14692,7 +14692,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3fd26022(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_3fd26022
 
-// @f4 0x1405c62d0
+// @f4 0x1405c62d0  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_fb4f32e8_lambda_af8432db {
 struct BGSEquipSlot;
 struct Key;
@@ -14735,7 +14735,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_fb4f32e8_lambda_af8432db(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_fb4f32e8_lambda_af8432db
 
-// @f4 0x1405c6450
+// @f4 0x1405c6450  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_20415c28 {
 namespace BSContainer
 {
@@ -14998,7 +14998,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_20415c28(const NiNode* apN
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_20415c28
 
-// @f4 0x1405c65b0
+// @f4 0x1405c65b0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_3566300a {
 struct BSTriShape
 {
@@ -15074,7 +15074,7 @@ uint32_t NiNode_ForEachChild_lambda_3566300a(NiNode* container, Context* aFuncto
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_3566300a
 
-// @f4 0x1405c67e0
+// @f4 0x1405c67e0  shared/tesforms/world/TESObjectREFR.h:1068
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_f273d939 {
 // Read lock taken around the walk.  src: reasoned (lock/unlock pair on +0x78)
 struct EntryLock {
@@ -15143,7 +15143,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_f273d939
 
-// @f4 0x1405c68a0
+// @f4 0x1405c68a0  shared/tesforms/character/BGSHeadPart.h:140
 namespace ns_BGSHeadPart_ForEachExtraHeadPart_lambda_b294399e {
 class BGSHeadPart;
 
@@ -15173,7 +15173,7 @@ void BGSHeadPart::ForEachExtraHeadPart(TESNPC* const& t)
 }
 }   // namespace ns_BGSHeadPart_ForEachExtraHeadPart_lambda_b294399e
 
-// @f4 0x1405c6910
+// @f4 0x1405c6910  shared/tesforms/character/BGSHeadPart.h:140
 namespace ns_BGSHeadPart_ForEachExtraHeadPart_lambda_fdc2ba58 {
 struct TESForm;
 
@@ -15229,7 +15229,7 @@ void BGSHeadPart::BGSHeadPart_ForEachExtraHeadPart_lambda_fdc2ba58(FormProcessor
 }
 }   // namespace ns_BGSHeadPart_ForEachExtraHeadPart_lambda_fdc2ba58
 
-// @f4 0x1405c6980
+// @f4 0x1405c6980  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_AddNpcsToListFunctor {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -15255,7 +15255,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_AddNpcsToListFunctor
 
-// @f4 0x1405c69f0
+// @f4 0x1405c69f0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2b5e59b9 {
 struct UpdateState;
 
@@ -15337,7 +15337,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_2b5e59b9(int32_t ae
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_2b5e59b9
 
-// @f4 0x1405c6a90
+// @f4 0x1405c6a90  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_3e80dd2d {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -15402,7 +15402,7 @@ void TESDataHandler::ResetNPCTemplateForms(int32_t aeType, TESForm** arFunc) {
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_3e80dd2d
 
-// @f4 0x1405c6b60
+// @f4 0x1405c6b60  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_42c641d7 {
 struct Item {
     uint8_t pad[0x16c];
@@ -15456,7 +15456,7 @@ void Holder::Run(int aeType, Context* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_42c641d7
 
-// @f4 0x1405c6c20
+// @f4 0x1405c6c20  shared/tesforms/character/TESNPC.h:507
 namespace ns_TESNPC_ForEachHeadPart_TESNPCHelper_MergeHeadPartsFunctor {
 struct TESNPC {
     uint8_t pad0[0x2d0];
@@ -15493,7 +15493,7 @@ void TESNPC::ForEachHeadPart(void* t)
 }
 }   // namespace ns_TESNPC_ForEachHeadPart_TESNPCHelper_MergeHeadPartsFunctor
 
-// @f4 0x1405c6cc0
+// @f4 0x1405c6cc0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_float_BSTDefaultScatterTable {
 extern "C" {
     void BSCRC32_GenerateCRC_2(void* outHash, uint32_t key, int seed);
@@ -15575,7 +15575,7 @@ void SrcTable::ScatterTable_CopyTo(DstWrap* aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_float_BSTDefaultScatterTable
 
-// @f4 0x1405c6de0
+// @f4 0x1405c6de0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSCharacterMorph_Transform {
 extern "C" {
     void BSCRC32_GenerateCRC_2(void* outHash, uint32_t key, int seed);
@@ -15659,7 +15659,7 @@ void SrcTable::ForEachImpl(DstWrap* aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSCharacterMorph_Transform
 
-// @f4 0x1405c6f00
+// @f4 0x1405c6f00  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_14cb63bb {
 struct BGSFormStreamer {
     uint64_t Streamer_BufferA;
@@ -15759,7 +15759,7 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_14cb63bb(const WriteEn
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_14cb63bb
 
-// @f4 0x1405c7000
+// @f4 0x1405c7000  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_33965105 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -15858,7 +15858,7 @@ void FloatTable::BSTScatterTableBase_ForEachImpl_lambda_33965105<Work33965105>(W
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_33965105
 
-// @f4 0x1405c70a0
+// @f4 0x1405c70a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4623e97c {
 namespace BGSCharacterMorph
 {
@@ -15987,7 +15987,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_4623e97c(const MorphTable* apTable, 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4623e97c
 
-// @f4 0x1405c7220
+// @f4 0x1405c7220  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_515a81c7 {
 // BSTScatterTableBase_ForEachImpl_lambda_515a81c7
 // src: PC_PDB_2019 0x1405c7220
@@ -16080,7 +16080,7 @@ void MorphIterTable::ForEachMorph(MorphParam* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_515a81c7
 
-// @f4 0x1405c7310
+// @f4 0x1405c7310  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5638f28c {
 // BSTScatterTableEntry<unsigned int, float, BSTScatterTableDefaultKVStorage>  // src: PDB 1.10.155
 struct ScatterEntry
@@ -16143,7 +16143,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5638f28c(ScatterTable* table, SaveGa
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5638f28c
 
-// @f4 0x1405c73b0
+// @f4 0x1405c73b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf {
 struct TESRace;         // src: PDB 1.10.155
 
@@ -16244,7 +16244,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf(ScatterTable* table, const 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf
 
-// @f4 0x1405c7510
+// @f4 0x1405c7510  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7372973e {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -16343,7 +16343,7 @@ void FloatTable::BSTScatterTableBase_ForEachImpl_lambda_7372973e<Work7372973e>(W
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7372973e
 
-// @f4 0x1405c75b0
+// @f4 0x1405c75b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e2fb1b88 {
 // BGSCharacterMorph::Transform  // src: PDB 1.10.155
 struct Transform
@@ -16444,7 +16444,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e2fb1b88(ScatterTable* table, const 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e2fb1b88
 
-// @f4 0x1405c7700
+// @f4 0x1405c7700  shared/tesforms/gameplay/BGSListForm.h:64
 namespace ns_BGSListForm_ForEachInList_FindPackageFunctor {
 struct Entry_TESPackage_QualifyAsCurrentPackage {
     uint8_t unk00[8];
@@ -16486,7 +16486,7 @@ void List_BGSListForm_ForEachInList_FindPackageFunctor::FindMatch(Query_BGSListF
 }
 }   // namespace ns_BGSListForm_ForEachInList_FindPackageFunctor
 
-// @f4 0x1405c7780
+// @f4 0x1405c7780  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_3816f566 {
 struct Source
 {
@@ -16518,7 +16518,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_3816f566(Source* source, 
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_3816f566
 
-// @f4 0x1405c77e0
+// @f4 0x1405c77e0  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_82f0185d {
 struct Source
 {
@@ -16550,7 +16550,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_82f0185d(Source* source, 
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_82f0185d
 
-// @f4 0x1405c7840
+// @f4 0x1405c7840  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_31775d25 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1(void* owner, void* value);
@@ -16562,7 +16562,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_31775d25(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_31775d25
 
-// @f4 0x1405c7860
+// @f4 0x1405c7860  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(void* owner, void* value);
@@ -16574,7 +16574,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_8cc97a24
 
-// @f4 0x1405c7880
+// @f4 0x1405c7880  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1 {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -16644,7 +16644,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_2a6cbed1
 
-// @f4 0x1405c7950
+// @f4 0x1405c7950  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf {
 struct Header {
     uint32_t size : 24;
@@ -16728,7 +16728,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b05b8bcf
 
-// @f4 0x1405c7f50
+// @f4 0x1405c7f50  shared/formcomponents/BGSMod_Container.h:312
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4 {
 struct TableEntry {
     uint64_t unk00;
@@ -16786,7 +16786,7 @@ scanLoop:
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fee5c5e4
 
-// @f4 0x1405c80c0
+// @f4 0x1405c80c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TESNPC {
 struct Node {
     uint64_t key;
@@ -16825,7 +16825,7 @@ bool Map::BSTScatterTableKernel_GetAt_TESNPC(Node* apTable, uint32_t auiHashValu
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESNPC
 
-// @f4 0x1405c8130
+// @f4 0x1405c8130  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_BSTArray_TESNPC {
 struct Node {
     uint64_t key;
@@ -16864,7 +16864,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_BSTArray_TESN
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_BSTArray_TESNPC
 
-// @f4 0x1405c81a0
+// @f4 0x1405c81a0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC {
 struct Node {
     uint64_t key;
@@ -16903,7 +16903,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC(
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC
 
-// @f4 0x1405c8210
+// @f4 0x1405c8210  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Transform_TESNPC {
 struct HashBucket
 {
@@ -16956,7 +16956,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Transfo
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Transform_TESNPC
 
-// @f4 0x1405c82f0
+// @f4 0x1405c82f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TESNPC_2 {
 struct Entry {
     uint64_t key;
@@ -16993,7 +16993,7 @@ bool BSTScatterTableKernel_GetAt_TESNPC_2(Table* t, Entry* apTable, uint32_t aui
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESNPC_2
 
-// @f4 0x1405c8360
+// @f4 0x1405c8360  shared/fileio/TESFile.h:685
 namespace ns_TESFile_GetChunkDataMap_unsigned_int_float {
 class S8360Loader;
 
@@ -17098,7 +17098,7 @@ bool TESFile_GetChunkDataMap_unsigned_int_float(S8360Loader* loader, uint32_t ae
 }
 }   // namespace ns_TESFile_GetChunkDataMap_unsigned_int_float
 
-// @f4 0x1405c8520
+// @f4 0x1405c8520  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_FACTION_RANK {
 // Stage a chunk described by its source record and pass it on to the caller's sink.
 // src: reasoned name
@@ -17138,7 +17138,7 @@ bool readChunkStage(ChunkSource* source, void* aStruct)
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_FACTION_RANK
 
-// @f4 0x1405c86a0
+// @f4 0x1405c86a0  shared/fileio/TESFile.h:600
 namespace ns_TESFile_GetChunkFormID_TESFurniture {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
@@ -17153,7 +17153,7 @@ extern "C" bool TESFile_GetChunkFormID_TESFurniture(void* self, uint64_t* arpFor
 }
 }   // namespace ns_TESFile_GetChunkFormID_TESFurniture
 
-// @f4 0x1405c8760
+// @f4 0x1405c8760  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_BGSHeadPart_TESForm_DefaultFormIDResolver_BGSHeadPart {
 class TESFile;
 
@@ -17173,7 +17173,7 @@ bool TESForm_InitItemTT_BGSHeadPart_TESForm_DefaultFormIDResolver_BGSHeadPart(BG
 }
 }   // namespace ns_TESForm_InitItemTT_BGSHeadPart_TESForm_DefaultFormIDResolver_BGSHeadPart
 
-// @f4 0x1405c87e0
+// @f4 0x1405c87e0  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_TESFurniture {
 class TESFile;
 
@@ -17207,7 +17207,7 @@ bool TESForm_InitItemTT_TESFurniture(TESFurniture** apData, unsigned int& auiID,
 }
 }   // namespace ns_TESForm_InitItemTT_TESFurniture
 
-// @f4 0x1405c8860
+// @f4 0x1405c8860  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect {
 namespace BGSCharacterMorph {
 struct Group;
@@ -17324,7 +17324,7 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValue
 } // namespace CharacterMorphGroupSet
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_PreviousValueInvokedDetect
 
-// @f4 0x1405c8b40
+// @f4 0x1405c8b40  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
@@ -17386,7 +17386,7 @@ bool BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet(Cls* self, N
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSCharacterMorph_Group_BSTScrapSet
 
-// @f4 0x1405c8c20
+// @f4 0x1405c8c20  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSCharacterMorph {
 struct Node {
     char field_00[0x30];
@@ -17424,7 +17424,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSCharacterMorph(Pool* pool, void* arKey,
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BGSCharacterMorph
 
-// @f4 0x1405c8cc0
+// @f4 0x1405c8cc0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -17444,7 +17444,7 @@ bool IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor(PointerArray* arArray, void*
 }
 }   // namespace ns_IsInArray_MenuOpenCloseEvent_ArrayEqualFunctor
 
-// @f4 0x1405c8d20
+// @f4 0x1405c8d20  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_MenuOpenCloseEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -17464,7 +17464,7 @@ bool IsInArray_BSTEventSink_MenuOpenCloseEvent(PointerArray* arArray, void** arV
 }
 }   // namespace ns_IsInArray_BSTEventSink_MenuOpenCloseEvent
 
-// @f4 0x1405c8d80
+// @f4 0x1405c8d80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_float {
 extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
 extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
@@ -17525,7 +17525,7 @@ void OwnerStub::ClearEntries(void (*aFunctor)(NodeStub *, unsigned int *), unsig
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_float
 
-// @f4 0x1405c8e40
+// @f4 0x1405c8e40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_Transform {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -17567,7 +17567,7 @@ void BSTScatterTableBase_KillTable_Transform(uint8_t* self, void (*aFunctor)(voi
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_Transform
 
-// @f4 0x1405c8f00
+// @f4 0x1405c8f00  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESNPC_float {
 struct PoolAllocator;
 
@@ -17607,7 +17607,7 @@ void BSTScatterTableBase_KillTable_TESNPC_float(PoolOwner* owner, void (*aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESNPC_float
 
-// @f4 0x1405c8fc0
+// @f4 0x1405c8fc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart {
 extern "C" {
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -17662,7 +17662,7 @@ void BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart(ClearableArray* self, void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart
 
-// @f4 0x1405c9080
+// @f4 0x1405c9080  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESNPC_Actor {
 struct PoolAllocator;
 
@@ -17702,7 +17702,7 @@ void BSTScatterTableBase_KillTable_TESNPC_Actor(PoolOwner* owner, void (*aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESNPC_Actor
 
-// @f4 0x1405c9140
+// @f4 0x1405c9140  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BODY_MORPH_REGION {
 struct Slot {
     void* field_00;
@@ -17759,7 +17759,7 @@ void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(Container* container, void 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BODY_MORPH_REGION
 
-// @f4 0x1405c9200
+// @f4 0x1405c9200  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSColorForm {
 
 struct Reader;
@@ -17776,7 +17776,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSColorForm(Reader* reader, BGSColorForm** ou
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSColorForm
 
-// @f4 0x1405c9260
+// @f4 0x1405c9260  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHeadPart {
 
 struct Reader;
@@ -17793,7 +17793,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSHeadPart(Reader* reader, BGSHeadPart** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSHeadPart
 
-// @f4 0x1405c92c0
+// @f4 0x1405c92c0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSOutfit {
 
 struct Reader;
@@ -17810,7 +17810,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSOutfit(Reader* reader, BGSOutfit** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSOutfit
 
-// @f4 0x1405c9320
+// @f4 0x1405c9320  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSTextureSet {
 struct LoadBuffer;
 
@@ -17833,7 +17833,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSe
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSTextureSet
 
-// @f4 0x1405c9380
+// @f4 0x1405c9380  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESClass {
 
 struct Reader;
@@ -17850,7 +17850,7 @@ bool BGSLoadGameBuffer_LoadFormID_TESClass(Reader* reader, TESClass** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESClass
 
-// @f4 0x1405c93e0
+// @f4 0x1405c93e0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESRace {
 
 struct Reader;
@@ -17867,7 +17867,7 @@ bool BGSLoadGameBuffer_LoadFormID_TESRace(Reader* reader, TESRace** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESRace
 
-// @f4 0x1405c9440
+// @f4 0x1405c9440  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_TESNPC_int_cdecl_TESNPC_TESNPC_BSScrapArrayAllocator {
 uint32_t ArrayPartitionRecursive_TESNPC(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_TESNPC(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -17891,7 +17891,7 @@ void QuickSort_TESNPC_int_cdecl_TESNPC_TESNPC_BSScrapArrayAllocator(SortList* ar
 }
 }   // namespace ns_QuickSort_TESNPC_int_cdecl_TESNPC_TESNPC_BSScrapArrayAllocator
 
-// @f4 0x1405c9590
+// @f4 0x1405c9590  shared/tesforms/objects/BGSFormStreamer.h:85
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
@@ -17903,7 +17903,7 @@ void BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm(void* self, void* dest)
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm
 
-// @f4 0x1405c95c0
+// @f4 0x1405c95c0  shared/tesforms/objects/BGSFormStreamer.h:85
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
@@ -17915,7 +17915,7 @@ void BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart(void* self, void* dest)
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart
 
-// @f4 0x1405c95f0
+// @f4 0x1405c95f0  shared/tesforms/objects/BGSFormStreamer.h:85
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
@@ -17927,7 +17927,7 @@ void BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet(void* self, void* dest)
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet
 
-// @f4 0x1405c9710
+// @f4 0x1405c9710  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_TESBoundObject {
 struct PointerArray
 {
@@ -17966,7 +17966,7 @@ bool RemoveFirstEqual_TESBoundObject(PointerArray* arArray, void* const* arValue
 }
 }   // namespace ns_RemoveFirstEqual_TESBoundObject
 
-// @f4 0x1405c97b0
+// @f4 0x1405c97b0  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -17998,7 +17998,7 @@ bool RemoveFirstEqual_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject(Pointe
 }
 }   // namespace ns_RemoveFirstEqual_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject
 
-// @f4 0x1405c9850
+// @f4 0x1405c9850  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BGSCharacterMorph {
 // addr: 0x140063c60
 // src: reasoned from disassembly
@@ -18052,7 +18052,7 @@ bool BSTBTreePolicy_Search_BGSCharacterMorph(BTreeSearchNode const * apNode, TES
 }
 }   // namespace ns_BSTBTreePolicy_Search_BGSCharacterMorph
 
-// @f4 0x1405c98d0
+// @f4 0x1405c98d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC {
 struct ScatterEntry {
     uint64_t key;
@@ -18127,7 +18127,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC
 
-// @f4 0x1405c9a50
+// @f4 0x1405c9a50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -18208,7 +18208,7 @@ bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(HashTable* table
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor
 
-// @f4 0x1405c9d70
+// @f4 0x1405c9d70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESNPC_float_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -18289,7 +18289,7 @@ bool BSTScatterTableKernel_SetAt_TESNPC_float_NoOpPreviousValueFunctor(HashTable
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESNPC_float_NoOpPreviousValueFunctor
 
-// @f4 0x1405c9ee0
+// @f4 0x1405c9ee0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -18364,7 +18364,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_No
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor
 
-// @f4 0x1405ca050
+// @f4 0x1405ca050  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESNPC {
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
@@ -18443,7 +18443,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESNPC
 
-// @f4 0x1405ca1c0
+// @f4 0x1405ca1c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_Actor {
 void BSTScatterTableBase_Rehash_TESNPC_Actor(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -18461,7 +18461,7 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_Actor(ScatterTable* table, const uint6
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_Actor
 
-// @f4 0x1405ca250
+// @f4 0x1405ca250  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_BGSCharacterMorph_Group_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_BGSCharacterMorph(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
@@ -18473,7 +18473,7 @@ void BSTBTreePolicy_SetAtImpl_BGSCharacterMorph_Group_NoOpFunctor(Arg* a, Arg* a
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BGSCharacterMorph_Group_NoOpFunctor
 
-// @f4 0x1405ca270
+// @f4 0x1405ca270  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -18499,7 +18499,7 @@ void BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableKernel(Object* obje
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableKernel
 
-// @f4 0x1405ca300
+// @f4 0x1405ca300  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Transform_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -18525,7 +18525,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Transform_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Transform_BSTScatterTableKernel
 
-// @f4 0x1405ca390
+// @f4 0x1405ca390  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_float_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESNPC_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -18543,7 +18543,7 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_float_BSTScatterTableKernel(ScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_float_BSTScatterTableKernel
 
-// @f4 0x1405ca420
+// @f4 0x1405ca420  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESNPC_BGSHeadPart(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -18561,7 +18561,7 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_BSTArray_BGSHeadPart_BSTScatterTableKernel
 
-// @f4 0x1405ca4b0
+// @f4 0x1405ca4b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC {
 void BSTScatterTableBase_Rehash_BODY_MORPH_REGION(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -18579,7 +18579,7 @@ void BSTScatterTableBase_SetAtImpl_TESNPC(ScatterTable* table, const uint64_t* a
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC
 
-// @f4 0x1405ca540
+// @f4 0x1405ca540  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_58b78af5 {
 struct Node;
 struct Leaf;
@@ -18629,7 +18629,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_58b78af5(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_58b78af5
 
-// @f4 0x1405ca600
+// @f4 0x1405ca600  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_989850a1 {
 // BSVisit_TraverseScenegraphNodes_lambda_989850a1: walks a scene graph depth first. Each node is handed to TESNPC_lambda_989850a1_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -18700,7 +18700,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_989850a1(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_989850a1
 
-// @f4 0x1405ca6c0
+// @f4 0x1405ca6c0  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_7ea81543 {
 // BSVisit_TraverseScenegraphNodes_lambda_7ea81543: walks a scene graph depth first. Each node is handed to TESNPC_lambda_7ea81543_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -18771,7 +18771,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_7ea81543(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_7ea81543
 
-// @f4 0x1405ca780
+// @f4 0x1405ca780  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e90c382f {
 // BSVisit_TraverseScenegraphNodes_lambda_e90c382f: walks a scene graph depth first. Each node is handed to TESNPC_lambda_e90c382f_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -18842,7 +18842,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_e90c382f(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e90c382f
 
-// @f4 0x1405ca8f0
+// @f4 0x1405ca8f0  shared/tesforms/objects/BGSFormStreamer.h:66
 namespace ns_BSStreamer_BGSFormStreamer_WriteData_NiPoint3 {
 extern "C" void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3(void* self, const float* vec);
 
@@ -18856,7 +18856,7 @@ extern "C" void BSStreamer_BGSFormStreamer_WriteData_NiPoint3(void* self, const 
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_WriteData_NiPoint3
 
-// @f4 0x1405ca970
+// @f4 0x1405ca970  shared/tesforms/objects/BGSObjectInstance.h:64
 namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_BGSObjectInstance {
 struct BGSObjectInstance;
 
@@ -18875,7 +18875,7 @@ unsigned __int64 BGSObjectInstanceT_TESObjectARMO_ctor_BGSObjectInstance(unsigne
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectARMO_ctor_BGSObjectInstance
 
-// @f4 0x1405ca990
+// @f4 0x1405ca990  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BGSHeadPart_ctor_uint {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
@@ -18906,7 +18906,7 @@ ScrapArray* BSScrapArray_BGSHeadPart_ctor_uint(ScrapArray* array, uint32_t auiRe
 }
 }   // namespace ns_BSScrapArray_BGSHeadPart_ctor_uint
 
-// @f4 0x1405caa30
+// @f4 0x1405caa30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_TESNPC {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -18937,7 +18937,7 @@ extern "C" LocalBSTArray* BSTArray_float_BSTArrayHeapAllocator_ctor_uint(LocalBS
 }
 }   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_TESNPC
 
-// @f4 0x1405caa90
+// @f4 0x1405caa90  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_uint {
 class BGSHeadPart;
 class ScrapHeap;
@@ -18967,7 +18967,7 @@ BGSHeadPartPtrScrapBSTArray* BGSHeadPartPtrScrapBSTArray::BSTArray(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x1405cab00
+// @f4 0x1405cab00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSRelationship_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -18981,7 +18981,7 @@ Obj* BSTArray_BGSRelationship_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSRelationship_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405cab20
+// @f4 0x1405cab20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -18995,7 +18995,7 @@ Obj* BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405cab40
+// @f4 0x1405cab40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ctor_TESNPC {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -19009,7 +19009,7 @@ Obj* BSTArray_TESBoundObject_BSTArrayHeapAllocator_ctor_TESNPC(Obj* self)
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ctor_TESNPC
 
-// @f4 0x1405cab60
+// @f4 0x1405cab60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -19023,7 +19023,7 @@ Obj* BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405cabe0
+// @f4 0x1405cabe0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BGSCharacterMorph {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -19044,7 +19044,7 @@ BlockTree* BSTBTree_ctor_BGSCharacterMorph(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_BGSCharacterMorph
 
-// @f4 0x1405cac30
+// @f4 0x1405cac30  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BGSCharacterMorph {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -19065,7 +19065,7 @@ BlockTree* BSTBTreePolicy_ctor_BGSCharacterMorph(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BGSCharacterMorph
 
-// @f4 0x1405cae50
+// @f4 0x1405cae50  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BGSCharacterMorph {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -19086,7 +19086,7 @@ BlockTree* BSTHashMapBase_ctor_BGSCharacterMorph(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSCharacterMorph
 
-// @f4 0x1405caf20
+// @f4 0x1405caf20  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -19117,7 +19117,7 @@ void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor
 
-// @f4 0x1405cb190
+// @f4 0x1405cb190  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BODY_MORPH_REGION {
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
@@ -19129,7 +19129,7 @@ uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BODY_MORPH_REGION
 
-// @f4 0x1405cb290
+// @f4 0x1405cb290  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BODY_MORPH_REGION {
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
@@ -19142,7 +19142,7 @@ uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const vo
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BODY_MORPH_REGION
 
-// @f4 0x1405cb3f0
+// @f4 0x1405cb3f0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_BGSCharacterMorph_Group_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -19163,7 +19163,7 @@ BlockTree* BSTScrapSet_BGSCharacterMorph_Group_ctor(BlockTree* tree)
 }
 }   // namespace ns_BSTScrapSet_BGSCharacterMorph_Group_ctor
 
-// @f4 0x1405cb450
+// @f4 0x1405cb450  shared/tesforms/objects/TESObject.h:147
 namespace ns_ConcreteBoundObjectFormFactory_TESNPC_45_13_0_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
@@ -19181,7 +19181,7 @@ uint64_t ConcreteBoundObjectFormFactory_TESNPC_45_13_0_ctor(uint64_t self, uint6
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESNPC_45_13_0_ctor
 
-// @f4 0x1405cb4a0
+// @f4 0x1405cb4a0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESNPC_45_ctor {
 class TESNPC;
 
@@ -19224,7 +19224,7 @@ ConcreteFormFactory<TESNPC, 45>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESNPC_45_ctor
 
-// @f4 0x1405cb600
+// @f4 0x1405cb600  shared/misc/BSTransformExtra.h:35
 namespace ns_BSTransformExtra_ctor {
 // src: RTTI BSTransformExtra; reasoned initialization of the named extra data.
 extern const char BSTransformExtra_TagS[];
@@ -19249,7 +19249,7 @@ BSTransformExtra* BSTransformExtra_ctor(BSTransformExtra* self)
 }
 }   // namespace ns_BSTransformExtra_ctor
 
-// @f4 0x1405cb670
+// @f4 0x1405cb670  shared/tesforms/character/CreatureSounds.h:46
 namespace ns_CreatureSounds_ctor {
 struct Member10
 {
@@ -19274,7 +19274,7 @@ CreatureSounds* CreatureSounds_ctor(CreatureSounds* apThis)
 }
 }   // namespace ns_CreatureSounds_ctor
 
-// @f4 0x1405cb6a0
+// @f4 0x1405cb6a0  shared/tesforms/character/BGSCharacterTint.h:57
 namespace ns_BGSCharacterTint_Entries_ctor {
 struct Entries;
 
@@ -19297,7 +19297,7 @@ Entries* BGSCharacterTint_Entries_ctor(Entries* apThis, unsigned int auiInitialS
 }
 }   // namespace ns_BGSCharacterTint_Entries_ctor
 
-// @f4 0x1405cbab0
+// @f4 0x1405cbab0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESNPC_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -19323,7 +19323,7 @@ void BSSimpleList_TESNPC_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_TESNPC_dtor
 
-// @f4 0x1405cbb50
+// @f4 0x1405cbb50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSRelationship_BSTArrayHeapAllocator_dtor {
 struct BGSRelationship;  // BGSRelationship
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -19348,7 +19348,7 @@ void BGSRelationshipPtrArray::BSTArray_BGSRelationship_BSTArrayHeapAllocator_dto
 }
 }   // namespace ns_BSTArray_BGSRelationship_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1405cbb90
+// @f4 0x1405cbb90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_dtor {
 struct BGSCharacterTint_Entry;  // BGSCharacterTint::Entry
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -19373,7 +19373,7 @@ void BGSCharacterTint_EntryPtrArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHea
 }
 }   // namespace ns_BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1405cbbd0
+// @f4 0x1405cbbd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_dtor_TESNPC {
 struct TESBoundObject;  // TESBoundObject
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -19398,7 +19398,7 @@ void TESBoundObjectPtrArray::BSTArray_TESBoundObject_BSTArrayHeapAllocator_dtor_
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_dtor_TESNPC
 
-// @f4 0x1405cbc10
+// @f4 0x1405cbc10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_dtor {
 struct CREATURE_SOUND;  // CREATURE_SOUND
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -19423,7 +19423,7 @@ void CREATURE_SOUNDArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1405cbcc0
+// @f4 0x1405cbcc0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_BGSCharacterMorph {
 struct Node {
     uint8_t unk00[0x30];
@@ -19477,7 +19477,7 @@ void Tree::BSTBTreePolicy_dtor_BGSCharacterMorph() {
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BGSCharacterMorph
 
-// @f4 0x1405cbec0
+// @f4 0x1405cbec0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -19540,7 +19540,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor
 
-// @f4 0x1405cc030
+// @f4 0x1405cc030  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_float {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -19580,7 +19580,7 @@ void BSTScatterTableBase_dtor_uint_float(uint8_t* self) {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_float
 
-// @f4 0x1405cc0f0
+// @f4 0x1405cc0f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_Transform {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_Transform(void* entry, void* val);
@@ -19618,7 +19618,7 @@ void BSTScatterTableBase_dtor_Transform(uint8_t* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_Transform
 
-// @f4 0x1405cc1b0
+// @f4 0x1405cc1b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESNPC_float {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19675,7 +19675,7 @@ void EntryTable::BSTScatterTableBase_dtor_TESNPC_float()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESNPC_float
 
-// @f4 0x1405cc270
+// @f4 0x1405cc270  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESNPC_BGSHeadPart {
 struct Entry {
     void* value;
@@ -19728,7 +19728,7 @@ void BSTScatterTableBase_dtor_TESNPC_BGSHeadPart(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESNPC_BGSHeadPart
 
-// @f4 0x1405cc330
+// @f4 0x1405cc330  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESNPC_Actor {
 struct MemoryManager;
 
@@ -19793,7 +19793,7 @@ void OwnedMap::BSTScatterTableBase_dtor_TESNPC_Actor()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESNPC_Actor
 
-// @f4 0x1405cc3f0
+// @f4 0x1405cc3f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BODY_MORPH_REGION {
 struct TableEntry
 {
@@ -19862,7 +19862,7 @@ void BSTScatterTableBase_dtor_BODY_MORPH_REGION(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BODY_MORPH_REGION
 
-// @f4 0x1405cc630
+// @f4 0x1405cc630  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESNPC_45_dtor {
 class TESNPC;
 
@@ -19922,7 +19922,7 @@ void CreatureSounds_dtor(CreatureSounds* self)
 }
 }   // namespace ns_CreatureSounds_dtor
 
-// @f4 0x1405cc700
+// @f4 0x1405cc700  shared/tesforms/character/BGSCharacterTint.h:58
 namespace ns_BGSCharacterTint_Entries_dtor {
 uint64_t BGSCharacterTint_Entries_Clear();
 uint64_t BSTArrayBase_dtor(uint64_t);
@@ -19942,7 +19942,7 @@ uint64_t BGSCharacterTint_Entries_dtor(uint64_t self)
 }
 }   // namespace ns_BGSCharacterTint_Entries_dtor
 
-// @f4 0x1405cc760
+// @f4 0x1405cc760  shared/tesforms/character/TESNPC.h:230
 namespace ns_TESNPC_InstanceData_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t TESNPC_InstanceData_vftable[];
@@ -20064,7 +20064,7 @@ extern "C" void TESActorBase_dtor(TESActorBase* self)
 }
 }   // namespace ns_TESActorBase_dtor
 
-// @f4 0x1405cc9f0
+// @f4 0x1405cc9f0  shared/tesforms/character/TESNPC.h:237
 namespace ns_TESNPC_InstanceData_operator_assign {
 class MemoryManager;
 uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *a1);
@@ -20221,7 +20221,7 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
 }
 }   // namespace ns_TESNPC_InstanceData_operator_assign
 
-// @f4 0x1405ccdc0
+// @f4 0x1405ccdc0  shared/tesforms/objects/BGSMod_Bridge.h:326
 namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESNPC {
 extern int (__cdecl *imp_stricmp)(const char*, const char*);
 
@@ -20246,7 +20246,7 @@ uint8_t Named::BGSMod_Property_Bridge_Entry_operator_eq_TESNPC(const char* apNam
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESNPC
 
-// @f4 0x1405cd0d0
+// @f4 0x1405cd0d0  bscore/bsthashmap.h:435
 namespace ns_BSTHashMapBase_CopyKV_operator_call_float {
 void BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(void*);
 
@@ -20259,7 +20259,7 @@ int BSTHashMapBase_CopyKV_operator_call_float(void* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_CopyKV_operator_call_float
 
-// @f4 0x1405cd0f0
+// @f4 0x1405cd0f0  bscore/bsthashmap.h:435
 void BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Transform_BSTScatterTableHeapAllocator(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_BGSCharacterMorph(void* apArg1)
@@ -20270,7 +20270,7 @@ int BSTHashMapBase_CopyKV_operator_call_BGSCharacterMorph(void* apArg1)
     return 1;
 }
 
-// @f4 0x1405cd110
+// @f4 0x1405cd110  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSHeadPart_operator_call {
 
 struct Context;
@@ -20283,7 +20283,7 @@ BGSHeadPart* TESForm_DefaultFormIDResolver_BGSHeadPart_operator_call(Context* co
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSHeadPart_operator_call
 
-// @f4 0x1405cd140
+// @f4 0x1405cd140  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESFurniture_operator_call {
 // src: RTTI
 class TESFurniture : public TESForm {
@@ -20299,7 +20299,7 @@ TESFurniture* TESForm_DefaultFormIDResolver_TESFurniture_operator_call(Context* 
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESFurniture_operator_call
 
-// @f4 0x1405cd170
+// @f4 0x1405cd170  shared/tesforms/character/TESNPC.cpp:1599
 namespace ns_AddNpcsToListFunctor_operator_call {
 
 class TESNPC {
@@ -20347,7 +20347,7 @@ int Collector::AddNpcsToListFunctor_operator_call(TESNPC* apForm)
 }
 }   // namespace ns_AddNpcsToListFunctor_operator_call
 
-// @f4 0x1405cd280
+// @f4 0x1405cd280  shared/tesforms/objects/BGSMod_Bridge.h:298
 namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESNPC {
 extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESNPC(void* self, void* arData, void* arMod, void* apObj, uint8_t acRank)
 {
@@ -20359,7 +20359,7 @@ extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESNPC(void* self, vo
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESNPC
 
-// @f4 0x1405cd320
+// @f4 0x1405cd320  shared/tesforms/character/TESNPC.cpp:5665
 namespace ns_FindMinMaxRelationships_operator_call {
 extern "C" int BGSRelationship_GetRelationshipLevel(void* self);
 extern "C" int BGSRelationship_GetRelationshipValue(int value);
@@ -20389,7 +20389,7 @@ extern "C" int FindMinMaxRelationships_operator_call(Cls* self, void* apRel)
 }
 }   // namespace ns_FindMinMaxRelationships_operator_call
 
-// @f4 0x1405cd370
+// @f4 0x1405cd370  shared/tesforms/character/TESNPC.cpp:848
 namespace ns_FindPackageFunctor_operator_call {
 extern "C" bool TESPackage_QualifyAsCurrentPackage(void* self, void* arg);
 
@@ -20410,7 +20410,7 @@ extern "C" int FindPackageFunctor_operator_call(FindPackageFunctor_operator_call
 }
 }   // namespace ns_FindPackageFunctor_operator_call
 
-// @f4 0x1405cd3c0
+// @f4 0x1405cd3c0  shared/tesforms/character/TESNPC.cpp:5736
 namespace ns_MakeFriendanEnemyofPlayerfunctor_operator_call {
 extern "C" int BGSRelationship_GetRelationshipLevel(void* self);
 extern "C" void* Actor_GetNPC(void* self);
@@ -20431,7 +20431,7 @@ extern "C" int MakeFriendanEnemyofPlayerfunctor_operator_call(void* self, void* 
 }
 }   // namespace ns_MakeFriendanEnemyofPlayerfunctor_operator_call
 
-// @f4 0x1405cd410
+// @f4 0x1405cd410  shared/tesforms/character/TESNPC.h:836
 namespace ns_TESNPCHelper_MergeHeadPartsFunctor_operator_call {
 bool IsSelectedValue(int value);
 
@@ -20486,7 +20486,7 @@ int Collector::TESNPCHelper_MergeHeadPartsFunctor_operator_call(void* apPart)
 }
 }   // namespace ns_TESNPCHelper_MergeHeadPartsFunctor_operator_call
 
-// @f4 0x1405cd510
+// @f4 0x1405cd510  shared/tesforms/character/TESNPC.cpp:4499
 namespace ns_RemovePartsFromList_operator_call {
 class BGSHeadPart;
 

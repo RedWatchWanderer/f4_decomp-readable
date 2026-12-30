@@ -12,7 +12,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectHDRCS.h"
 
-// @f4 0x1428d3790
+// @f4 0x1428d3790  bsshader/ImageSpaceEffectHDRCS.cpp:39
 namespace ns_ImageSpaceEffectHDRCS_ctor {
 struct ImageSpaceEffectHDRCS;
 
@@ -39,7 +39,7 @@ ImageSpaceEffectHDRCS* ImageSpaceEffectHDRCS_ctor(ImageSpaceEffectHDRCS* apThis)
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_ctor
 
-// @f4 0x1428d37d0
+// @f4 0x1428d37d0  bsshader/ImageSpaceEffectHDRCS.cpp:45
 namespace ns_ImageSpaceEffectHDRCS_dtor {
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T>
@@ -110,7 +110,7 @@ ImageSpaceEffectHDRCS::~ImageSpaceEffectHDRCS() throw()
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_dtor
 
-// @f4 0x1428d3880
+// @f4 0x1428d3880  bsshader/ImageSpaceEffectHDRCS.cpp:57
 namespace ns_ImageSpaceEffectHDRCS_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -237,7 +237,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageSpaceEffectHDRCS* effect, ImageSpaceManage
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_Setup
 
-// @f4 0x1428d4a80
+// @f4 0x1428d4a80  bsshader/ImageSpaceEffectHDRCS.cpp:432
 
 extern unsigned char ImageSpaceEffectHDRCS_spAdaptedLight[];
 extern int32_t ImageSpaceEffectHDRCS_spAdaptedLight_iRenderTarget;
@@ -254,7 +254,7 @@ void ImageSpaceEffectHDRCS::ClearAdaptedLight()
 }
 
 
-// @f4 0x1428d4ab0
+// @f4 0x1428d4ab0  bsshader/ImageSpaceEffectHDRCS.cpp:442
 namespace ns_ImageSpaceEffectHDRCS_UpdateParams {
 class ImageSpaceManager;
 struct EffectDesc;
@@ -391,7 +391,7 @@ void* ImageSpaceEffectHDRCS_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428d4dd0
+// @f4 0x1428d4dd0  bsshader/ImageSpaceEffectHDRCS.h:57
 namespace ns_ImageSpaceEffectHDRCS_Shutdown {
 extern unsigned char ImageSpaceEffectHDRCS_spAdaptedLight[];
 extern int32_t ImageSpaceEffectHDRCS_spAdaptedLight_iRenderTarget;
@@ -408,7 +408,7 @@ void ImageSpaceEffectHDRCS_Shutdown()
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_Shutdown
 
-// @f4 0x142b50040
+// @f4 0x142b50040  bsshader/ImageSpaceEffectHDRCS.cpp:23
 void atexit_atonexit(void (*)());
 void atexit_ImageSpaceEffectHDRCS_spAdaptedLight();
 

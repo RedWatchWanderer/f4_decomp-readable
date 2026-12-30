@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141517420
+// @f4 0x141517420  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:140
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -154,7 +154,7 @@ int __cdecl hkcdGskBase::findClosestTriangle( const hkVector4& a0, const hkVecto
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14151c8e0
+// @f4 0x14151c8e0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:524
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

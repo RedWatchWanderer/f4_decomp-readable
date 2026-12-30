@@ -9,7 +9,7 @@
 #include "NiBound.h"
 #include "types/NiParticleSystem.h"
 
-// @f4 0x141c6b550
+// @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
 // NiPSysBoundUpdateModifier::CreateClone (vtable slot 26): makes a new modifier
 // on the game heap (memory context 0x3E), copies the base modifier members, then
@@ -71,7 +71,7 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CreateClone
 
-// @f4 0x141c6b630
+// @f4 0x141c6b630  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:368
 namespace ns_NiPSysBoundUpdateModifier_CopyMembers {
 struct NiPSysBoundUpdateModifier;
 
@@ -92,7 +92,7 @@ void NiPSysBoundUpdateModifier::CopyMembers(unsigned __int64 pkDest)
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CopyMembers
 
-// @f4 0x141c6b670
+// @f4 0x141c6b670  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:381
 namespace ns_NiPSysBoundUpdateModifier_LoadBinary {
 // NiPSysBoundUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, then the update skip count and applies it.
@@ -147,7 +147,7 @@ void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStr
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_LoadBinary
 
-// @f4 0x141c6b700
+// @f4 0x141c6b700  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:400
 void NiPSysModifier_LinkObject();
 
 void NiPSysBoundUpdateModifier_LinkObject(void)
@@ -156,7 +156,7 @@ void NiPSysBoundUpdateModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c6b710
+// @f4 0x141c6b710  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:405
 namespace ns_NiPSysBoundUpdateModifier_RegisterStreamables {
 // src: PC_PDB_2019 0x141c6b710
 class NiStream;
@@ -180,7 +180,7 @@ bool NiPSysBoundUpdateModifier::RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_RegisterStreamables
 
-// @f4 0x141c6b720
+// @f4 0x141c6b720  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:410
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_2c {
 public:
@@ -202,7 +202,7 @@ uint64_t NiPSysBoundUpdateModifier_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult2;
 }
 
-// @f4 0x141c6b770
+// @f4 0x141c6b770  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:417
 namespace ns_NiPSysBoundUpdateModifier_IsEqual {
 // NiPSysBoundUpdateModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both use the same update skip count.
@@ -225,7 +225,7 @@ bool NiPSysBoundUpdateModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBo
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_IsEqual
 
-// @f4 0x141c6b7b0
+// @f4 0x141c6b7b0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:378
 namespace ns_NiPSysBoundUpdateModifier_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -280,7 +280,7 @@ NiObject* NiPSysBoundUpdateModifier::CreateObject()
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CreateObject
 
-// @f4 0x141c6b870
+// @f4 0x141c6b870  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:32
 namespace ns_NiPSysBoundUpdateModifier_ctor_char {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
 class BSFixedString
@@ -328,7 +328,7 @@ NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* pcName, uint16_
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor_char
 
-// @f4 0x141c6b8e0
+// @f4 0x141c6b8e0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:37
 namespace ns_NiPSysBoundUpdateModifier_dtor {
 // The vftable stamped onto this object.  src: RTTI (??_7NiPSysBoundUpdateModifier@@6B@)
 extern "C" char NiPSysBoundUpdateModifier_vftable;
@@ -360,7 +360,7 @@ void DestroyNiPSysBoundUpdateModifier(NiPSysBoundUpdateModifier* self)
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_dtor
 
-// @f4 0x141c6bdf0
+// @f4 0x141c6bdf0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:347
 // Sets the modifier's particle system: clears the byte at +0x19D of the old system, sets it on the new one, then
 // sets the system as any particle-system modifier.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -393,7 +393,7 @@ void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
     NiPSysModifier::SetSystemPointer(system);
 }
 
-// @f4 0x141c6be20
+// @f4 0x141c6be20  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:43
 namespace ns_NiPSysBoundUpdateModifier_ctor {
 struct NiPSysBoundUpdateModifier
 {
@@ -416,7 +416,7 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier_ctor(NiPSysBoundUpdateModif
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor
 
-// @f4 0x141c6c5c0
+// @f4 0x141c6c5c0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:378
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBoundUpdateModifier_CreateObject();
 
@@ -485,7 +485,7 @@ void* NiPSysBoundUpdateModifier_scalar_deleting_dtor(NiPSysBoundUpdateModifier* 
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_scalar_deleting_dtor
 
-// @f4 0x141c6c6c0
+// @f4 0x141c6c6c0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.h:31
 namespace ns_NiPSysBoundUpdateModifier_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysBoundUpdateModifier_ms_RTTI;
@@ -502,7 +502,7 @@ const NiRTTI* NiPSysBoundUpdateModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_GetRTTI
 
-// @f4 0x141c6c6d0
+// @f4 0x141c6c6d0  gamebryo/corelibs/niparticle/BSStripPSysData.h:141
 namespace ns_BSStripPSysData_StripData_NextIndex {
 struct WrappedRange
 {
@@ -520,14 +520,14 @@ int WrappedRange_Next(const WrappedRange* range, int aiIndex)
 }
 }   // namespace ns_BSStripPSysData_StripData_NextIndex
 
-// @f4 0x141c6c6f0
+// @f4 0x141c6c6f0  gamebryo/corelibs/nimain/win32/NiMath.inl:137
 // Returns the smaller of two signed values.
 int NiMin(int a, int b)
 {
     return a < b ? a : b;
 }
 
-// @f4 0x141c6c700
+// @f4 0x141c6c700  gamebryo/corelibs/niparticle/BSStripPSysData.h:132
 namespace ns_BSStripPSysData_StripData_NormalizeIndex {
 struct WrappedRange
 {
@@ -545,7 +545,7 @@ int WrappedRange_Wrap(const WrappedRange* range, int aiIndex)
 }
 }   // namespace ns_BSStripPSysData_StripData_NormalizeIndex
 
-// @f4 0x141c6c720
+// @f4 0x141c6c720  gamebryo/corelibs/nimain/NiParticlesData.h:172
 struct C {
     long long unk00;
     long long unk08;
@@ -559,7 +559,7 @@ void* NiParticlesData_QBound(C* self)
     return &self->unk20;
 }
 
-// @f4 0x141c6c730
+// @f4 0x141c6c730  gamebryo/corelibs/niparticle/NiParticleSystem.inl:121
 struct Obj {
     char m_pad[0x19d];
     unsigned char m_value;
@@ -567,7 +567,7 @@ struct Obj {
 
 void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char v) { self->m_value = v; }
 
-// @f4 0x141c6c740
+// @f4 0x141c6c740  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.inl:21
 namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -624,7 +624,7 @@ void NiPSysBoundUpdateModifier::SetUpdateSkip(short sUpdateSkip) {
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip
 
-// @f4 0x142af2ff0
+// @f4 0x142af2ff0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBoundUpdateModifier_ms_RTTI;

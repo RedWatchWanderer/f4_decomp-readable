@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x14198bf70
+// @f4 0x14198bf70  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:32
 namespace ns_hkbCharacterControllerDriver_ctor {
 class hkbCharacterController;
 template <class T> struct hkRefPtr { T* ptr; hkRefPtr() : ptr(0) {} };
@@ -39,7 +39,7 @@ hkbCharacterControllerDriver::hkbCharacterControllerDriver()
 {}
 }   // namespace ns_hkbCharacterControllerDriver_ctor
 
-// @f4 0x14198bfe0
+// @f4 0x14198bfe0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:36
 namespace ns_hkbCharacterControllerDriver_dtor {
 struct hkbCharacterControllerDriver;
 
@@ -86,7 +86,7 @@ void* hkbCharacterControllerDriver_dtor(hkbCharacterControllerDriver* apArg1)
 }
 }   // namespace ns_hkbCharacterControllerDriver_dtor
 
-// @f4 0x14198c2d0
+// @f4 0x14198c2d0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:147
 namespace ns_hkbCharacterControllerDriver_postPhysics {
 class hkbFootIkDriver {
 public:
@@ -197,7 +197,7 @@ void hkbCharacterControllerDriver::postPhysics(float timestep, const hkbContext 
 }
 }   // namespace ns_hkbCharacterControllerDriver_postPhysics
 
-// @f4 0x14198c450
+// @f4 0x14198c450  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:190
 namespace ns_hkbCharacterControllerDriver_isIntegratedWithPhysics {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -228,7 +228,7 @@ bool hkbCharacterControllerDriver::isIntegratedWithPhysics() const
 }
 }   // namespace ns_hkbCharacterControllerDriver_isIntegratedWithPhysics
 
-// @f4 0x14198c4a0
+// @f4 0x14198c4a0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:200
 namespace ns_hkbCharacterControllerDriver_getLinearVelocity {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -253,7 +253,7 @@ hkVector4f const& hkbCharacterControllerDriver::getLinearVelocity() const
 }
 }   // namespace ns_hkbCharacterControllerDriver_getLinearVelocity
 
-// @f4 0x14198c4c0
+// @f4 0x14198c4c0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:205
 namespace ns_hkbCharacterControllerDriver_isSupported {
 struct hkbCharacterControllerDriver;
 
@@ -271,7 +271,7 @@ bool hkbCharacterControllerDriver::isSupported()
 }
 }   // namespace ns_hkbCharacterControllerDriver_isSupported
 
-// @f4 0x14198c4d0
+// @f4 0x14198c4d0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:210
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -293,7 +293,7 @@ uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
     return &object->unk50;
 }
 
-// @f4 0x14198c4e0
+// @f4 0x14198c4e0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:215
 namespace ns_hkbCharacterControllerDriver_reset {
 class hkbCharacterController;
 struct hkbCharacterControllerDriver
@@ -349,7 +349,7 @@ void hkbCharacterControllerDriver::hkbCharacterControllerDriver_reset()
 }
 }   // namespace ns_hkbCharacterControllerDriver_reset
 
-// @f4 0x14198c580
+// @f4 0x14198c580  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:54
 namespace ns_hkbCharacterControllerDriver_createController {
 struct hkbCharacterControllerSetup { char pad[0x20]; void *m_marker; };
 struct hkbCharacterControllerInstanceSetup {
@@ -402,7 +402,7 @@ void hkbCharacterControllerDriver::createController(hkbPhysicsInterface *physics
 }
 }   // namespace ns_hkbCharacterControllerDriver_createController
 
-// @f4 0x14198c6a0
+// @f4 0x14198c6a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbCharacterController_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -440,7 +440,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbCharacterController_dtor
 
-// @f4 0x14198c700
+// @f4 0x14198c700  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -455,7 +455,7 @@ void hkbCharacterControllerDriver_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14198c750
+// @f4 0x14198c750  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbCharacterController_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -509,7 +509,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbCharacterControllerDriver_scalar_deleting_dtor
 
-// @f4 0x14198c880
+// @f4 0x14198c880  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbCharacterController_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

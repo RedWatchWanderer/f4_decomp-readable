@@ -12,7 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScriptObjectRef.h"
 
-// @f4 0x1413bf3f0
+// @f4 0x1413bf3f0  game/script/bindings/BGSEnchantmentItemBindings.cpp:20
 // src: STRING "Enchantment" (the script object type name it passes); reasoned name. It forwards the type id 0x18 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindEnchantmentItemTypeToScript(void** owner)
@@ -22,7 +22,7 @@ void GameScript_BindEnchantmentItemTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x18, "Enchantment");
 }
 
-// @f4 0x1413bf510
+// @f4 0x1413bf510  game/script/bindings/BGSEnchantmentItemBindings.cpp:29
 struct Record { unsigned char unknown[0xb0]; int count; };
 
 bool GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantment_IsHostile(void*, void*, const Record* self)
@@ -30,7 +30,7 @@ bool GameScript_BindEnchantmentItemToScript_mem_Enchantment_IsHostile_Enchantmen
     return self->count > 0;
 }
 
-// @f4 0x1413bf540
+// @f4 0x1413bf540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEnchantmentItemBindings_lambda_375af456_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -43,7 +43,7 @@ bool BGSEnchantmentItemBindings_lambda_375af456_operator_call(unsigned int* apVa
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_375af456_operator_call
 
-// @f4 0x1413bf5c0
+// @f4 0x1413bf5c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEnchantmentItemBindings_lambda_dffa382e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -56,7 +56,7 @@ bool BGSEnchantmentItemBindings_lambda_dffa382e_operator_call(unsigned int* apVa
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_dffa382e_operator_call
 
-// @f4 0x1413bf650
+// @f4 0x1413bf650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEnchantmentItemBindings_lambda_43758ad8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -69,7 +69,7 @@ bool BGSEnchantmentItemBindings_lambda_43758ad8_operator_call(void*, void** aHan
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_43758ad8_operator_call
 
-// @f4 0x1413bf670
+// @f4 0x1413bf670  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -79,7 +79,7 @@ bool BGSEnchantmentItemBindings_lambda_43758ad8_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x1413bf6a0
+// @f4 0x1413bf6a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -99,7 +99,7 @@ bool BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call(void* context, Man
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call
 
-// @f4 0x1413bf6f0
+// @f4 0x1413bf6f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -119,7 +119,7 @@ bool BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl(ManagedObject*
 }
 }   // namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl
 
-// @f4 0x1413bf750
+// @f4 0x1413bf750  bsscript/bsscriptnativefunctionimpl.inl:56
 extern char BSScript_NativeFunction0_EnchantmentItem_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
@@ -186,7 +186,7 @@ void* BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor(void* a
     return apArg1;
 }
 
-// @f4 0x1413bf840
+// @f4 0x1413bf840  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem {
 // src: RTTI
 class Actor;
@@ -283,7 +283,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem(LocalVariable
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem
 
-// @f4 0x1413bf900
+// @f4 0x1413bf900  bsscript/bsscripttypetraitsobject.inl:318
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -317,7 +317,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var) {
     return result;
 }
 
-// @f4 0x1413bf9c0
+// @f4 0x1413bf9c0  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -330,7 +330,7 @@ bool BSScript_NativeFunction0_EnchantmentItem_bool_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413bf9d0
+// @f4 0x1413bf9d0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_EnchantmentItem_IsValid();
@@ -343,7 +343,7 @@ bool NiObject::BSScript_SelfTraits_EnchantmentItem_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413bf9e0
+// @f4 0x1413bf9e0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_MarshallAndDispatch {
 class EnchantmentItem;
 
@@ -410,7 +410,7 @@ template bool NativeFunction0<EnchantmentItem, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_EnchantmentItem_bool_MarshallAndDispatch
 
-// @f4 0x1413bfa40
+// @f4 0x1413bfa40  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_EnchantmentItem_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -440,7 +440,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_EnchantmentItem_TypeMatches
 
-// @f4 0x142ad8be0
+// @f4 0x142ad8be0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSEnchantmentItemBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSEnchantmentItemBindings;
@@ -456,7 +456,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSEnchantmentItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSEnchantmentItemBindings
 
-// @f4 0x142ad8c10
+// @f4 0x142ad8c10  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSEnchantmentItemBindings[];
@@ -471,7 +471,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSEnchantmentItemBindings
 
-// @f4 0x142ad8c40
+// @f4 0x142ad8c40  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSEnchantmentItemBindings;
@@ -487,7 +487,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSEnchantmentItemBindings
 
-// @f4 0x142ad8c70
+// @f4 0x142ad8c70  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSEnchantmentItemBindings;
 
@@ -501,7 +501,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSEnchantmentItemBindings);
 }
 
-// @f4 0x142ad8ca0
+// @f4 0x142ad8ca0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSEnchantmentItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSEnchantmentItemBindings[];

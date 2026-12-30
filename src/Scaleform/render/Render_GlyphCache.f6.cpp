@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142433e00
+// @f4 0x142433e00  Scaleform/render/Render_GlyphCache.cpp:83
 namespace ns_Scaleform_Render_GlyphTextureMapper_Create {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -634,7 +634,7 @@ bool GlyphTextureMapper::Create(unsigned method, MemoryHeap* heap,
 }}
 }   // namespace ns_Scaleform_Render_GlyphTextureMapper_Create
 
-// @f4 0x142438000
+// @f4 0x142438000  Scaleform/render/Render_GlyphCache.cpp:944
 namespace ns_Scaleform_Render_GlyphCache_copyAndTransformShape {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

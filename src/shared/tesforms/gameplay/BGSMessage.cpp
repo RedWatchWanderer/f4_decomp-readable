@@ -22,7 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404b4d30
+// @f4 0x1404b4d30  bsmain/Setting.h:704
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -39,7 +39,7 @@ PairB220* BGSMessage_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _Th
 }
 }   // namespace ns_BGSMessage_lambda_b4f61d57_ctor
 
-// @f4 0x1404b4d50
+// @f4 0x1404b4d50  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -64,7 +64,7 @@ int BGSMessage_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     return true;
 }
 
-// @f4 0x1404b4db0
+// @f4 0x1404b4db0  bsmain/Setting.h:728
 // BGSMessage_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -95,7 +95,7 @@ uint32_t Callback::BGSMessage_lambda_8070c6ed_operator_call(void* a_key, Item* a
     return 1;
 }
 
-// @f4 0x1404b4df0
+// @f4 0x1404b4df0  shared/tesforms/gameplay/BGSMessage.cpp:55
 namespace ns_BGSMessage_ctor {
 // src: PC_PDB_2019 0x1404b4df0
 extern "C" void TESForm_ctor(void* self);
@@ -137,7 +137,7 @@ Msg::Msg() {
 }
 }   // namespace ns_BGSMessage_ctor
 
-// @f4 0x1404b4e90
+// @f4 0x1404b4e90  shared/tesforms/gameplay/BGSMessage.cpp:61
 namespace ns_BGSMessage_dtor {
 // BGSMessage (src: RTTI)
 struct BGSMessage {
@@ -183,7 +183,7 @@ void BGSMessage_Destructor(BGSMessage* object)
 }
 }   // namespace ns_BGSMessage_dtor
 
-// @f4 0x1404b4f10
+// @f4 0x1404b4f10  shared/tesforms/gameplay/BGSMessage.cpp:127
 namespace ns_BGSMessage_Load {
 // src: RTTI (BGSMessage). Loads a message record from the plugin file:
 // reads every chunk, including the list of buttons with their conditions.
@@ -386,7 +386,7 @@ bool BGSMessage::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMessage_Load
 
-// @f4 0x1404b5310
+// @f4 0x1404b5310  shared/tesforms/gameplay/BGSMessage.cpp:85
 namespace ns_BGSMessage_InitItemImpl {
 // src: checked FO4 form resolution reference. BGSMenuIcon/TESQuest bindings recovered from target RTTI; embedded list and component offsets independently reconstructed.
 class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,flags,field14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
@@ -395,7 +395,7 @@ struct BGSMessage:TESForm{void* field18;void* field20;void* field28;void* field3
 void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned itempInt=(unsigned)(size_t)icon;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)quest;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(itempInt));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
 }   // namespace ns_BGSMessage_InitItemImpl
 
-// @f4 0x1404b5410
+// @f4 0x1404b5410  shared/tesforms/gameplay/BGSMessage.cpp:76
 namespace ns_BGSMessage_ClearData {
 // Static empty string BSFixedStringCS::QEmptyString returns, its initialization guard,
 // and the empty string literal both it and ClearData pass as the source.
@@ -444,7 +444,7 @@ void BGSMessage::ClearData()
 }
 }   // namespace ns_BGSMessage_ClearData
 
-// @f4 0x1404b5490
+// @f4 0x1404b5490  shared/tesforms/gameplay/BGSMessage.cpp:67
 // Sets a message form's data to its defaults: no icon, no owner quest, no flags, display time 2.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -474,7 +474,7 @@ void BGSMessage::InitializeData()
     displayTime = 2;
 }
 
-// @f4 0x1404b54b0
+// @f4 0x1404b54b0  shared/tesforms/gameplay/BGSMessage.cpp:211
 namespace ns_BGSMessage_ClearButtonList {
 extern "C" void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void* self, void* a, void* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -525,14 +525,14 @@ extern "C" void BGSMessage_ClearButtonList(BGSMessage* self)
 }
 }   // namespace ns_BGSMessage_ClearButtonList
 
-// @f4 0x1404b55b0
+// @f4 0x1404b55b0  shared/tesforms/gameplay/BGSMessage.cpp:224
 namespace ns_BGSMessage_AddButton {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct List{void* item;List* next;List(void* value):item(value),next(0){}static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}};
 struct BGSMessage{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;List head;void BGSMessage_AddButton(void*);};void BGSMessage::BGSMessage_AddButton(void* apItem){if(!apItem)return;List* node=&head;while(node->next)node=node->next;if(node->item)node->next=new List(apItem);else node->item=apItem;}
 }   // namespace ns_BGSMessage_AddButton
 
-// @f4 0x1404b5670
+// @f4 0x1404b5670  shared/tesforms/gameplay/BGSMessage.cpp:238
 namespace ns_BGSMessage_InsertButtonAfter {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
@@ -647,7 +647,7 @@ void BGSMessage::InsertButtonAfter(MESSAGEBOX_BUTTON* apItem, MESSAGEBOX_BUTTON*
 }
 }   // namespace ns_BGSMessage_InsertButtonAfter
 
-// @f4 0x1404b58f0
+// @f4 0x1404b58f0  shared/tesforms/gameplay/BGSMessage.cpp:279
 namespace ns_BGSMessage_RemoveButton {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -697,7 +697,7 @@ void BGSMessage_RemoveButton(__int64 self, __int64 apItem)
 }
 }   // namespace ns_BGSMessage_RemoveButton
 
-// @f4 0x1404b5cf0
+// @f4 0x1404b5cf0  shared/tesforms/gameplay/BGSMessage.cpp:333
 extern "C" __declspec(dllimport) int isdigit(int c);
 
 // src: PC_PDB_2019 0x1404b5cf0
@@ -805,7 +805,7 @@ trueReturn:
     return true;
 }
 
-// @f4 0x1404b5e30
+// @f4 0x1404b5e30  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSMessage_lambda_8117d819_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct BGSBaseAlias {
@@ -828,7 +828,7 @@ int BGSMessage_lambda_8117d819_operator_call(void* self, BGSBaseAlias* apAlias)
 }
 }   // namespace ns_BGSMessage_lambda_8117d819_operator_call
 
-// @f4 0x1404b5e60
+// @f4 0x1404b5e60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -849,7 +849,7 @@ int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1404b5ee0
+// @f4 0x1404b5ee0  shared/formcomponents/TESForm.h:1165
 class TESFile;
 
 
@@ -868,7 +868,7 @@ bool TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon(BG
     return true;
 }
 
-// @f4 0x1404b5f90
+// @f4 0x1404b5f90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMessage_108_ctor {
 class BGSMessage;
 
@@ -893,7 +893,7 @@ ConcreteFormFactory<BGSMessage, 108>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_ctor
 
-// @f4 0x1404b6000
+// @f4 0x1404b6000  shared/tesforms/gameplay/BGSMessage.h:51
 namespace ns_MESSAGEBOX_BUTTON_ctor {
 // MESSAGEBOX_BUTTON_ctor: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
@@ -919,7 +919,7 @@ MESSAGEBOX_BUTTON* MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_ctor()
 }
 }   // namespace ns_MESSAGEBOX_BUTTON_ctor
 
-// @f4 0x1404b6020
+// @f4 0x1404b6020  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -945,7 +945,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_dtor
 
-// @f4 0x1404b60c0
+// @f4 0x1404b60c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMessage_108_dtor {
 class BGSMessage;
 
@@ -994,7 +994,7 @@ void MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_dtor()
 }
 }   // namespace ns_MESSAGEBOX_BUTTON_dtor
 
-// @f4 0x1404b6140
+// @f4 0x1404b6140  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSMenuIcon_operator_call {
 
 struct Context;
@@ -1138,7 +1138,7 @@ void* MESSAGEBOX_BUTTON_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MESSAGEBOX_BUTTON_scalar_deleting_dtor
 
-// @f4 0x1404b63a0
+// @f4 0x1404b63a0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1174,7 +1174,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_AddHead(ValueChainNode* head, void** item, V
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddHead
 
-// @f4 0x1404b6440
+// @f4 0x1404b6440  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -1228,7 +1228,7 @@ void ListNode::BSSimpleList_MESSAGEBOX_BUTTON_AddTail(void* const& value, ListNo
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddTail
 
-// @f4 0x1404b6510
+// @f4 0x1404b6510  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMessage_108_Create {
 class MemoryManager;
 class BGSMessage;
@@ -1267,7 +1267,7 @@ BGSMessage* ConcreteFormFactory<BGSMessage, static_cast<ENUM_FORM_ID>(108)>::DoC
 }
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_Create
 
-// @f4 0x1404b6570
+// @f4 0x1404b6570  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1279,7 +1279,7 @@ ENUM_FORM_ID GetBGSMessageFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormID
 
-// @f4 0x1404b6580
+// @f4 0x1404b6580  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1291,11 +1291,11 @@ void* ConcreteFormFactory_BGSMessage_108_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormName
 
-// @f4 0x1404b6590
+// @f4 0x1404b6590  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_MESSAGEBOX_BUTTON_GetItem(void* self) { return self; }
 
-// @f4 0x1404b65a0
+// @f4 0x1404b65a0  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -1307,7 +1307,7 @@ void* BSSimpleList_MESSAGEBOX_BUTTON_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_GetNext
 
-// @f4 0x1404b65b0
+// @f4 0x1404b65b0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1319,7 +1319,7 @@ OBJECT_CATEGORY_TYPE GetBGSMessageFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectCategory
 
-// @f4 0x1404b65c0
+// @f4 0x1404b65c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1331,7 +1331,7 @@ void* ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectName
 
-// @f4 0x1404b65d0
+// @f4 0x1404b65d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectType {
 class BGSMessage;
 
@@ -1350,7 +1350,7 @@ unsigned ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectType() cons
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectType
 
-// @f4 0x1404b65e0
+// @f4 0x1404b65e0  bscore/BSSimpleList.inl:46
 
 extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
 {
@@ -1361,7 +1361,7 @@ extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
     return true;
 }
 
-// @f4 0x1404b6600
+// @f4 0x1404b6600  bscore/bsstring.h:509
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QByteLengthWithNull {
 template <class T, int N, class Alloc>
 class BSStringT {
@@ -1388,7 +1388,7 @@ size_t BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() co
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QByteLengthWithNull
 
-// @f4 0x1404b6630
+// @f4 0x1404b6630  shared/tesforms/gameplay/BGSMessage.h:98
 namespace ns_BGSMessage_QOwnerQuest {
 class TESQuest;
 struct BGSMessage {
@@ -1411,7 +1411,7 @@ TESQuest* BGSMessage::QOwnerQuest() {
 }
 }   // namespace ns_BGSMessage_QOwnerQuest
 
-// @f4 0x1404b6640
+// @f4 0x1404b6640  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1482,7 +1482,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_Remove(ListNode* list, void* const* item, No
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_Remove
 
-// @f4 0x1404b6770
+// @f4 0x1404b6770  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1521,7 +1521,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(void** self, void (*apDeallocateFn
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll
 
-// @f4 0x1404b6840
+// @f4 0x1404b6840  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead {
 struct ListNode
 {
@@ -1575,7 +1575,7 @@ void BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead(ItemList* list, NodeCallback apDe
 }
 }   // namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_RemoveHead
 
-// @f4 0x1429cffa0
+// @f4 0x1429cffa0  shared/tesforms/gameplay/BGSMessage.cpp:48
 namespace ns_init_sMessageFactory {
 extern void* sMessageFactory;
 extern void* ConcreteObjectFormFactory_BGSMessage_108_62_4_vftable[];

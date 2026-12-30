@@ -8,7 +8,7 @@
 #include "types/BSLight.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x1428254a0
+// @f4 0x1428254a0  bsshader/shaders/BSGrassShaderProperty.cpp:154
 namespace ns_BSGrassShaderProperty_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -91,7 +91,7 @@ NiObject* BSGrassShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSGrassShaderProperty_CreateClone
 
-// @f4 0x142825790
+// @f4 0x142825790  bsshader/shaders/BSGrassShaderProperty.cpp:125
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGrassShaderProperty_dtor {

@@ -3,7 +3,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ActorCause.h"
 
-// @f4 0x140fbb520
+// @f4 0x140fbb520  game/ai/combat/Hazard.cpp:470
 namespace ns_Hazard_Spawn {
 class NiPoint3 {
 public:
@@ -148,7 +148,7 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
 }
 }   // namespace ns_Hazard_Spawn
 
-// @f4 0x140fbc0c0
+// @f4 0x140fbc0c0  game/ai/combat/Hazard.cpp:1027
 struct Object;
 
 struct Object

@@ -5,7 +5,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141f67cf0
+// @f4 0x141f67cf0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:25
 namespace ns_BSIStateManagerModifier_ctor {
 // src: RTTI (BSIStateManagerModifier : hkbModifier, BSIStateManagerModifier::BSIStateManagerStateListener) and
 // Havok's class shape. Constructor: the node part for node type 0x72, modifier enabled, state 0, an empty state
@@ -94,7 +94,7 @@ BSIStateManagerModifier::BSIStateManagerModifier() : hkbModifier(0x72)
 }
 }   // namespace ns_BSIStateManagerModifier_ctor
 
-// @f4 0x141f67d60
+// @f4 0x141f67d60  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:35
 namespace ns_BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (BSIStateManagerModifier, BSIStateManagerModifier::BSIStateManagerStateListener) and Havok's
 // serialization shape: the hkFinishLoadedObjectFlag constructor. Rebuilds the node part (hkbNode_ctor_hkFinishLoadedObjectFlag), the
@@ -190,7 +190,7 @@ BSIStateManagerModifier::BSIStateManagerModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f67e30
+// @f4 0x141f67e30  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:64
 namespace ns_BSIStateManagerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -210,13 +210,13 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSIStateManagerModifier_cloneNode
 
-// @f4 0x141f67fe0
+// @f4 0x141f67fe0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:133
 void* BSIStateManagerModifier_BSIStateManagerStateListener_clone(void* value)
 {
     return value;
 }
 
-// @f4 0x141f67ff0
+// @f4 0x141f67ff0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:141
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* a, void* b);
 extern "C" void BSIStateManagerModifier_OnStateEntry(void* self, void* a, void* b);
 
@@ -245,7 +245,7 @@ extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImpl
     }
 }
 
-// @f4 0x141f68060
+// @f4 0x141f68060  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:112
 namespace ns_BSIStateManagerModifier_OnStateEntry {
 class hkbNode;
 class hkbBehaviorGraph
@@ -329,7 +329,7 @@ void BSIStateManagerModifier::OnStateEntry(const hkbContext& arContext, hkbState
 }
 }   // namespace ns_BSIStateManagerModifier_OnStateEntry
 
-// @f4 0x141f68330
+// @f4 0x141f68330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_BSIStateManagerModifier {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -369,7 +369,7 @@ void HavokArray::hkArray_dtor_BSIStateManagerModifier()
 }
 }   // namespace ns_hkArray_dtor_BSIStateManagerModifier
 
-// @f4 0x141f683a0
+// @f4 0x141f683a0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.h:35
 namespace ns_BSIStateManagerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -397,7 +397,7 @@ void* BSIStateManagerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSIStateManagerModifier_operator_new
 
-// @f4 0x141f683d0
+// @f4 0x141f683d0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.h:35
 namespace ns_BSIStateManagerModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -425,7 +425,7 @@ void BSIStateManagerModifier_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_BSIStateManagerModifier_operator_delete
 
-// @f4 0x141f68420
+// @f4 0x141f68420  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_BSIStateManagerModifier {
 struct Entry{void* first;void* second;Entry(const Entry& e):first(e.first),second(e.second){}};
 struct Array;struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
@@ -458,7 +458,7 @@ void* DeleteBSIStateManagerModifier(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSIStateManagerModifier_scalar_deleting_dtor
 
-// @f4 0x141f685a0
+// @f4 0x141f685a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate {
 struct BSiStateData { void* agent; void* collidable; };
 
@@ -488,7 +488,7 @@ void Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(
 }
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate
 
-// @f4 0x141f68600
+// @f4 0x141f68600  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -510,7 +510,7 @@ int32_t* hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve(hkArray16* sel
 }
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve
 
-// @f4 0x141f68660
+// @f4 0x141f68660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier {
 struct PhysicsArrayStorage {
     void* data;
@@ -532,7 +532,7 @@ void hkArray_clearAndDeallocate_BSIStateManagerModifier(PhysicsArrayStorage* arr
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier
 
-// @f4 0x141f686f0
+// @f4 0x141f686f0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray {
 // Reference: FNV Havok array assignment; explicit allocator and result-out ABI from target.
 struct BSiStateData {void* first;void* second;};

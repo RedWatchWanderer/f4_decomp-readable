@@ -14,7 +14,7 @@
 #include "types/hkProcessContext.h"
 #include "types/hkProcessHandler.h"
 
-// @f4 0x141a775e0
+// @f4 0x141a775e0  Havok/common/visualize/hkServerProcessHandler.cpp:32
 namespace ns_hkServerProcessHandler_dtor {
 class hkDebugDisplayHandler
 {
@@ -77,7 +77,7 @@ hkServerProcessHandler::~hkServerProcessHandler() throw()
 }
 }   // namespace ns_hkServerProcessHandler_dtor
 
-// @f4 0x141a77750
+// @f4 0x141a77750  Havok/common/visualize/hkServerProcessHandler.cpp:48
 namespace ns_hkServerProcessHandler_getConsumableCommands {
 class hkServerProcessHandler;
 struct Object;
@@ -103,7 +103,7 @@ void* hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg
 }
 }   // namespace ns_hkServerProcessHandler_getConsumableCommands
 
-// @f4 0x141a77770
+// @f4 0x141a77770  Havok/common/visualize/hkServerProcessHandler.cpp:54
 namespace ns_hkServerProcessHandler_consumeCommand {
 
 
@@ -176,7 +176,7 @@ void hkServerProcessHandler::consumeCommand(unsigned char command)
 }
 }   // namespace ns_hkServerProcessHandler_consumeCommand
 
-// @f4 0x141a77820
+// @f4 0x141a77820  Havok/common/visualize/hkServerProcessHandler.cpp:164
 namespace ns_hkServerProcessHandler_registerProcess {
 struct hkResult
 {
@@ -224,7 +224,7 @@ hkResult hkServerProcessHandler::registerProcess(const char* name, int id)
 }
 }   // namespace ns_hkServerProcessHandler_registerProcess
 
-// @f4 0x141a778d0
+// @f4 0x141a778d0  Havok/common/visualize/hkServerProcessHandler.cpp:198
 extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write32(uint64_t, uint64_t);
 
@@ -237,7 +237,7 @@ uint32_t * hkServerProcessHandler_selectProcess(int64_t argument1,uint32_t *argu
   return argument2;
 }
 
-// @f4 0x141a77930
+// @f4 0x141a77930  Havok/common/visualize/hkServerProcessHandler.cpp:80
 namespace ns_hkServerProcessHandler_createProcess {
 struct hkResult {
     int m_enum;
@@ -355,7 +355,7 @@ hkResult hkServerProcessHandler::createProcess(int id)
 }
 }   // namespace ns_hkServerProcessHandler_createProcess
 
-// @f4 0x141a77a40
+// @f4 0x141a77a40  Havok/common/visualize/hkServerProcessHandler.cpp:119
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkServerProcessHandler_deleteProcess {
 // src: PC_PDB_2019 0x141a77a40
@@ -432,7 +432,7 @@ hkResult hkServerProcessHandler::deleteProcess(int id) {
 }   // namespace ns_hkServerProcessHandler_deleteProcess
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a77af0
+// @f4 0x141a77af0  Havok/common/visualize/hkServerProcessHandler.cpp:136
 namespace ns_hkServerProcessHandler_getProcessByName {
 typedef uint64_t (*Callback0R)(void);
 extern uint64_t hkServerProcessHandler_findProcessByTag(uint64_t, uint32_t);
@@ -452,7 +452,7 @@ uint64_t hkServerProcessHandler_getProcessByName(int64_t *self)
 }
 }   // namespace ns_hkServerProcessHandler_getProcessByName
 
-// @f4 0x141a77b40
+// @f4 0x141a77b40  Havok/common/visualize/hkServerProcessHandler.cpp:151
 namespace ns_hkServerProcessHandler_getProcessesByType {
 class hkProcess;
 class hkProcessContext;
@@ -537,7 +537,7 @@ void hkServerProcessHandler::getProcessesByType( int type, hkArray<hkProcess*>& 
 }
 }   // namespace ns_hkServerProcessHandler_getProcessesByType
 
-// @f4 0x141a77bf0
+// @f4 0x141a77bf0  Havok/common/visualize/hkServerProcessHandler.cpp:210
 namespace ns_hkServerProcessHandler_step {
 class hkDisplaySerializeIStream;
 
@@ -611,7 +611,7 @@ void hkServerProcessHandler_step(hkServerProcessHandler* self, float frameTimeIn
 }
 }   // namespace ns_hkServerProcessHandler_step
 
-// @f4 0x141a77c80
+// @f4 0x141a77c80  Havok/common/visualize/hkServerProcessHandler.cpp:184
 namespace ns_hkServerProcessHandler_registerAllAvailableProcesss {
 struct hkResult
 {
@@ -662,7 +662,7 @@ hkResult hkServerProcessHandler::registerAllAvailableProcesss()
 }
 }   // namespace ns_hkServerProcessHandler_registerAllAvailableProcesss
 
-// @f4 0x141a77d10
+// @f4 0x141a77d10  Havok/common/visualize/hkServerProcessHandler.cpp:108
 namespace ns_hkServerProcessHandler_findProcessByTag {
 struct hkProcess {
     virtual int unk00();
@@ -694,7 +694,7 @@ int hkServerProcessHandler::findProcessByTag(int tag)
 }
 }   // namespace ns_hkServerProcessHandler_findProcessByTag
 
-// @f4 0x141a77d80
+// @f4 0x141a77d80  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 struct Allocator {
     virtual void unk00();
     virtual void unk08();
@@ -710,7 +710,7 @@ void* hkMemoryAllocator_bufAlloc_hkProcessContext(Allocator* allocator, uint32_t
     return result;
 }
 
-// @f4 0x141a77e00
+// @f4 0x141a77e00  Havok/common/base/container/pointermultimap/hkpointermultimap.h:78
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
 
 void* hkPointerMultiMap_unsigned_char_hkProcess_ctor(void* apArg1)
@@ -765,7 +765,7 @@ void* hkCommandRouter_dtor(hkCommandRouter* apArg1)
 }
 }   // namespace ns_hkCommandRouter_dtor
 
-// @f4 0x141a77eb0
+// @f4 0x141a77eb0  Havok/common/visualize/serialize/hkDisplaySerializeIStream.h:26
 namespace ns_hkDisplaySerializeIStream_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -784,7 +784,7 @@ void* hkDisplaySerializeOStream::operator new(size_t nbytes)
 }
 }   // namespace ns_hkDisplaySerializeIStream_operator_new
 
-// @f4 0x141a77ee0
+// @f4 0x141a77ee0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.h:27
 namespace ns_hkDisplaySerializeOStream_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -814,7 +814,7 @@ void hkDisplaySerializeOStream_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDisplaySerializeOStream_operator_new
 
-// @f4 0x141a77f10
+// @f4 0x141a77f10  Havok/common/visualize/hkServerDebugDisplayHandler.h:20
 namespace ns_hkServerDebugDisplayHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -844,7 +844,7 @@ void hkServerDebugDisplayHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkServerDebugDisplayHandler_operator_new
 
-// @f4 0x141a77f40
+// @f4 0x141a77f40  Havok/common/visualize/hkCommandRouter.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -859,7 +859,7 @@ void hkCommandRouter_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a77f90
+// @f4 0x141a77f90  Havok/common/visualize/hkServerProcessHandler.h:31
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -874,7 +874,7 @@ void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a77fe0
+// @f4 0x141a77fe0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -1006,7 +1006,7 @@ void* hkServerProcessHandler_scalar_deleting_dtor(hkServerProcessHandler* self, 
 }
 }   // namespace ns_hkServerProcessHandler_scalar_deleting_dtor
 
-// @f4 0x141a781c0
+// @f4 0x141a781c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkProcess_pushBack {
 
 class hkArrayUtil
@@ -1053,7 +1053,7 @@ public:
 template void hkArrayBase<hkProcess*>::_pushBack(hkMemoryAllocator& alloc, hkProcess* const& t);
 }   // namespace ns_hkArrayBase_hkProcess_pushBack
 
-// @f4 0x141a78240
+// @f4 0x141a78240  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkProcessContext_copyFromArray {
 // src: PC_PDB_2019 0x141a78240
 
@@ -1093,7 +1093,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }
 }   // namespace ns_hkArrayBase_hkProcessContext_copyFromArray
 
-// @f4 0x141a78300
+// @f4 0x141a78300  Havok/common/visualize/hkServerProcessHandler.h:50
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessId(void*);
 
@@ -1102,7 +1102,7 @@ void hkServerProcessHandler_getProcessId()
     hkProcessFactory_getProcessId(hkSingleton_hkProcessFactory_s_instance);
 }
 
-// @f4 0x141a78310
+// @f4 0x141a78310  Havok/common/visualize/hkServerProcessHandler.h:51
 extern void* hkSingleton_hkProcessFactory_s_instance;
 void hkProcessFactory_getProcessName(void*);
 
@@ -1111,7 +1111,7 @@ void hkServerProcessHandler_getProcessName()
     hkProcessFactory_getProcessName(hkSingleton_hkProcessFactory_s_instance);
 }
 
-// @f4 0x141a78320
+// @f4 0x141a78320  Havok/common/visualize/hkServerProcessHandler.h:59
 extern int hkServerProcessHandler_m_tag;
 
 class hkServerProcessHandler {
@@ -1124,7 +1124,7 @@ int hkServerProcessHandler::getProcessTag() {
     return hkServerProcessHandler_m_tag;
 }
 
-// @f4 0x141a78330
+// @f4 0x141a78330  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

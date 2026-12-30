@@ -11,7 +11,7 @@
 #include "types/BSTempEffectParticle.h"
 #include "types/BSTempEffectDebris.h"
 
-// @f4 0x1402eadf0
+// @f4 0x1402eadf0  shared/tesforms/objects/BGSDebris.cpp:245
 namespace ns_BGSDebris_SpawnDebris {
 class NiPoint3 {
 public:

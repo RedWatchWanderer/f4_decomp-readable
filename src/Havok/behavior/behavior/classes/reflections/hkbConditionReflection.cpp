@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae7d70
+// @f4 0x142ae7d70  Havok/behavior/behavior/classes/reflections/hkbConditionReflection.cpp:52
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

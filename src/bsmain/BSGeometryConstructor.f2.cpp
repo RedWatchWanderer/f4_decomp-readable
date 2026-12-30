@@ -24,7 +24,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x141ce2760
+// @f4 0x141ce2760  bsmain/BSGeometryConstructor.cpp:181
 namespace ns_BSGeometryConstructor_AddWireCapsule {
 class NiPoint3
 {
@@ -94,7 +94,7 @@ void BSGeometryConstructor::AddWireCapsule(float afRadius, const NiPoint3& arPoi
 }
 }   // namespace ns_BSGeometryConstructor_AddWireCapsule
 
-// @f4 0x141ce3770
+// @f4 0x141ce3770  bsmain/BSGeometryConstructor.cpp:567
 namespace ns_BSGeometryConstructor_AddAxisArrows {
 class NiColorA {
 public:
@@ -225,7 +225,7 @@ void BSGeometryConstructor::AddAxisArrows(const NiPoint3& arStart, float afScale
 }
 }   // namespace ns_BSGeometryConstructor_AddAxisArrows
 
-// @f4 0x141ce3ed0
+// @f4 0x141ce3ed0  bsmain/BSGeometryConstructor.cpp:495
 namespace ns_BSGeometryConstructor_TransformVertices_uint {
 // src: PDB 1.10.155
 class NiPoint3
@@ -337,7 +337,7 @@ void BSGeometryConstructor::TransformVertices(NiPoint3 *apVertexArray, unsigned 
 }
 }   // namespace ns_BSGeometryConstructor_TransformVertices_uint
 
-// @f4 0x141ce43b0
+// @f4 0x141ce43b0  bsmain/BSGeometryConstructor.cpp:529
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

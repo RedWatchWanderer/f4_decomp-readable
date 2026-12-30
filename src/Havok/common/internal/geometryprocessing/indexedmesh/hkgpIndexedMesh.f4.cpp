@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419789d0
+// @f4 0x1419789d0  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:146
 namespace ns_hkgpIndexedMesh_collapseEdge {
 struct hkgpIndexedMeshDefinitions {
     struct Triangle;
@@ -30,7 +30,7 @@ void hkgpIndexedMesh::collapseEdge(hkgpIndexedMeshDefinitions::Edge edge, hkgpIn
 }
 }   // namespace ns_hkgpIndexedMesh_collapseEdge
 
-// @f4 0x141979d50
+// @f4 0x141979d50  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:435
 namespace ns_hkgpIndexedMesh_generateStrips {
 namespace hkgpTopology {
 template <class E, class V, class T, class P> struct Edge {
@@ -189,7 +189,7 @@ void hkgpIndexedMesh::generateStrips(hkArray<hkArray<int>> &strips, hkArray<int>
 }
 }   // namespace ns_hkgpIndexedMesh_generateStrips
 
-// @f4 0x14197a430
+// @f4 0x14197a430  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:514
 namespace ns_hkgpIndexedMesh_computeSets {
 namespace hkgpIndexedMeshDefinitions {
 struct Vertex {
@@ -333,7 +333,7 @@ void hkgpIndexedMesh::computeSets(const EdgeBarrier &barriers) {
 }
 }   // namespace ns_hkgpIndexedMesh_computeSets
 
-// @f4 0x14197a880
+// @f4 0x14197a880  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.cpp:571
 namespace ns_hkgpIndexedMesh_getSetVertices {
 namespace hkgpIndexedMeshDefinitions {
     struct Vertex;

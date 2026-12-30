@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 
-// @f4 0x141942860
+// @f4 0x141942860  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:465
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_ENDIAN_BIG")

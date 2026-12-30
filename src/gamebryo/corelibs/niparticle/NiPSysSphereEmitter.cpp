@@ -5,7 +5,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c794f0
+// @f4 0x141c794f0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:75
 struct Object;
 struct Arg1;
 
@@ -30,7 +30,7 @@ void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u78 = u782;
 }
 
-// @f4 0x141c79520
+// @f4 0x141c79520  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:94
 namespace ns_NiPSysSphereEmitter_LoadBinary {
 // NiPSysSphereEmitter::LoadBinary (vtable slot 27): loads the base volume
 // emitter data, then the radius.
@@ -77,7 +77,7 @@ void NiPSysSphereEmitter_LoadBinary(NiPSysSphereEmitter* self, NiStream& kStream
 }
 }   // namespace ns_NiPSysSphereEmitter_LoadBinary
 
-// @f4 0x141c79570
+// @f4 0x141c79570  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:101
 void NiPSysVolumeEmitter_LinkObject();
 
 void NiPSysSphereEmitter_LinkObject(void)
@@ -86,7 +86,7 @@ void NiPSysSphereEmitter_LinkObject(void)
     return;
 }
 
-// @f4 0x141c79580
+// @f4 0x141c79580  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:106
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void NiPSysSphereEmitter_RegisterStreamables(void)
@@ -95,7 +95,7 @@ void NiPSysSphereEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c79590
+// @f4 0x141c79590  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:111
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -132,7 +132,7 @@ void Record::NiPSysSphereEmitter_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x141c796e0
+// @f4 0x141c796e0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:33
 class NiAVObject;
 
 class NiPSysVolumeEmitter
@@ -162,7 +162,7 @@ NiPSysSphereEmitter::NiPSysSphereEmitter(const char* pcName, NiAVObject* pkEmitt
 {
 }
 
-// @f4 0x141c797d0
+// @f4 0x141c797d0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:82
 void NiPSysVolumeEmitter_ProcessClone();
 
 void NiPSysSphereEmitter_ProcessClone(void)
@@ -171,7 +171,7 @@ void NiPSysSphereEmitter_ProcessClone(void)
     return;
 }
 
-// @f4 0x141c797e0
+// @f4 0x141c797e0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:38
 namespace ns_NiPSysSphereEmitter_ctor {
 // The constructor of NiPSysSphereEmitter: builds the base part, sets its own vtable and clears the 32-bit value at +0x78.
 // src: RTTI (the vtable it stores)
@@ -215,7 +215,7 @@ NiPSysSphereEmitter::NiPSysSphereEmitter() : value(0)
 }
 }   // namespace ns_NiPSysSphereEmitter_ctor
 
-// @f4 0x141c79a40
+// @f4 0x141c79a40  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:91
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysSphereEmitter_CreateObject();
 
@@ -246,7 +246,7 @@ void* NiPSysSphereEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c79ac0
+// @f4 0x141c79ac0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.h:23
 namespace ns_NiPSysSphereEmitter_GetRTTI {
 extern const NiRTTI NiPSysSphereEmitter_ms_RTTI;
 
@@ -262,7 +262,7 @@ const NiRTTI* NiPSysSphereEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysSphereEmitter_GetRTTI
 
-// @f4 0x142af3d30
+// @f4 0x142af3d30  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysSphereEmitter_ms_RTTI;

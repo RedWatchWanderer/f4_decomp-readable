@@ -24,7 +24,7 @@
 #include "types/BGSBodyPart.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14055b7d0
+// @f4 0x14055b7d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -39,7 +39,7 @@ PairB220* BGSBodyPart_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     return self;
 }
 
-// @f4 0x14055b7f0
+// @f4 0x14055b7f0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -63,7 +63,7 @@ bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14055b830
+// @f4 0x14055b830  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -71,7 +71,7 @@ unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigne
     return self;
 }
 
-// @f4 0x14055b840
+// @f4 0x14055b840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPart_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -85,7 +85,7 @@ bool BGSBodyPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_BGSBodyPart_lambda_3917b636_operator_call
 
-// @f4 0x14055b890
+// @f4 0x14055b890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -113,7 +113,7 @@ bool BGSBodyPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSBodyPart_lambda_4b841932_operator_call
 
-// @f4 0x14055b970
+// @f4 0x14055b970  shared/tesforms/character/BGSBodyPart.cpp:74
 namespace ns_PART_DATA_Initialize {
 class NiPoint3
 {
@@ -207,7 +207,7 @@ void PART_DATA::Initialize()
 }
 }   // namespace ns_PART_DATA_Initialize
 
-// @f4 0x14055ba40
+// @f4 0x14055ba40  shared/tesforms/character/BGSBodyPart.cpp:111
 namespace ns_PART_DATA_LoadFrom {
 struct ScrapStreamer {
     const unsigned char* BufferA;
@@ -305,7 +305,7 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
 }
 }   // namespace ns_PART_DATA_LoadFrom
 
-// @f4 0x14055c1b0
+// @f4 0x14055c1b0  shared/tesforms/character/BGSBodyPart.cpp:185
 namespace ns_BGSBodyPart_dtor {
 // src: RTTI
 struct BSFixedString {
@@ -387,7 +387,7 @@ void BGSBodyPart_dtor(BGSBodyPart* self)
 }
 }   // namespace ns_BGSBodyPart_dtor
 
-// @f4 0x14055c250
+// @f4 0x14055c250  shared/tesforms/character/BGSBodyPart.cpp:191
 namespace ns_BGSBodyPart_InitializeData {
 struct TESModel
 {
@@ -423,7 +423,7 @@ void BGSBodyPart::InitializeData()
 }
 }   // namespace ns_BGSBodyPart_InitializeData
 
-// @f4 0x14055c2a0
+// @f4 0x14055c2a0  shared/tesforms/character/BGSBodyPart.cpp:207
 namespace ns_BGSBodyPart_ClearData {
 // The sub-object's vtable; slot 3 is called here.  src: reasoned name
 struct SubVtbl
@@ -458,7 +458,7 @@ void BGSBodyPart::ClearData()
 }
 }   // namespace ns_BGSBodyPart_ClearData
 
-// @f4 0x14055cae0
+// @f4 0x14055cae0  shared/tesforms/character/BGSBodyPart.cpp:217
 namespace ns_BGSBodyPart_InitItem {
 class BGSExplosion : public TESForm {};
 class BGSArtObject : public TESForm {};
@@ -535,7 +535,7 @@ void BGSBodyPart_InitItem(BodyPart* part, FormSource* source)
 }
 }   // namespace ns_BGSBodyPart_InitItem
 
-// @f4 0x14055d030
+// @f4 0x14055d030  shared/tesforms/character/BGSBodyPart.cpp:694
 struct UnknownData
 {
     uint8_t unknown000[0x170];
@@ -557,7 +557,7 @@ bool BGSBodyPart_IsDamageable(ObjectData* object)
     return result;
 }
 
-// @f4 0x14055d060
+// @f4 0x14055d060  shared/tesforms/character/BGSBodyPart.cpp:766
 
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_692286e6(void* object, uint8_t** valuePtr);
@@ -572,7 +572,7 @@ void BGSBodyPart::HideLimb(uint8_t value, NiAVObject* object)
 }
 
 
-// @f4 0x14055d0a0
+// @f4 0x14055d0a0  shared/tesforms/character/BGSBodyPart.cpp:793
 
 class NiAVObject;
 // The wrapper carrying the value pointer.  src: reasoned name
@@ -596,7 +596,7 @@ void BGSBodyPart::HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
 }
 
 
-// @f4 0x14055d0e0
+// @f4 0x14055d0e0  shared/tesforms/character/BGSBodyPart.cpp:869
 
 class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(void* object, uint8_t** valuePtr);
@@ -611,7 +611,7 @@ void BGSBodyPart::ShowLimb(uint8_t value, NiAVObject* object)
 }
 
 
-// @f4 0x14055d120
+// @f4 0x14055d120  shared/tesforms/character/BGSBodyPart.cpp:900
 namespace ns_BGSBodyPart_HideShowMeatcap {
 struct NiAVObject { char pad[8]; };
 
@@ -626,7 +626,7 @@ void BGSBodyPart_HideShowMeatcap(NiAVObject* apObj, uint32_t aiShowIndex, uint32
 }
 }   // namespace ns_BGSBodyPart_HideShowMeatcap
 
-// @f4 0x14055d2f0
+// @f4 0x14055d2f0  shared/tesforms/character/BGSBodyPart.cpp:712
 typedef void vcall_t(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
 class TESModel;
@@ -691,7 +691,7 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     return;
 }
 
-// @f4 0x14055d460
+// @f4 0x14055d460  shared/tesforms/character/BGSBodyPart.cpp:736
 namespace ns_BGSBodyPart_TestHavokLayer {
 class TESModel
 {
@@ -752,7 +752,7 @@ void BGSBodyPart::BGSBodyPart_TestHavokLayer()
 }
 }   // namespace ns_BGSBodyPart_TestHavokLayer
 
-// @f4 0x14055d510
+// @f4 0x14055d510  shared/tesforms/character/BGSBodyPart.cpp:771
 namespace ns_BGSBodyPart_lambda_692286e6_operator_call {
 typedef uint64_t code_t(...);
 
@@ -784,7 +784,7 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeo
 }
 }   // namespace ns_BGSBodyPart_lambda_692286e6_operator_call
 
-// @f4 0x14055d5a0
+// @f4 0x14055d5a0  shared/tesforms/character/BGSBodyPart.cpp:798
 namespace ns_BGSBodyPart_lambda_85893f47_operator_call {
 int BSGeometrySegmentData_GetNumSegments(__int64);
 void BSGeometrySegmentData_DisableSegment(__int64, int, int, int);
@@ -848,7 +848,7 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeomet
 }
 }   // namespace ns_BGSBodyPart_lambda_85893f47_operator_call
 
-// @f4 0x14055d6a0
+// @f4 0x14055d6a0  shared/tesforms/character/BGSBodyPart.cpp:840
 
 // Reference with a virtual type query in slot 47 and a parent pointer at +0xb8.
 class TESObjectREFR {
@@ -934,7 +934,7 @@ int32_t ReferenceCollector::BGSBodyPart_lambda_7b2d1e90_operator_call(TESObjectR
     return 1;
 }
 
-// @f4 0x14055d720
+// @f4 0x14055d720  shared/tesforms/character/BGSBodyPart.cpp:874
 namespace ns_BGSBodyPart_lambda_472c18a3_operator_call {
 // BGSBodyPart_lambda_472c18a3_operator_call: name unknown, no shared symbol binds this address.
 // The first argument points at a byte flag; the second yields a per-instance list
@@ -1021,7 +1021,7 @@ int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry
 }
 }   // namespace ns_BGSBodyPart_lambda_472c18a3_operator_call
 
-// @f4 0x14055d7d0
+// @f4 0x14055d7d0  shared/tesforms/character/BGSBodyPart.cpp:905
 namespace ns_BGSBodyPart_lambda_74dd28ad_operator_call {
 struct WorkList;
 
@@ -1135,7 +1135,7 @@ int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGe
 }
 }   // namespace ns_BGSBodyPart_lambda_74dd28ad_operator_call
 
-// @f4 0x14055d960
+// @f4 0x14055d960  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPart_lambda_2d950ffb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1151,7 +1151,7 @@ bool BGSBodyPart_lambda_2d950ffb_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_BGSBodyPart_lambda_2d950ffb_operator_call
 
-// @f4 0x14055d9e0
+// @f4 0x14055d9e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBodyPart_lambda_e5216d89_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -1165,7 +1165,7 @@ bool BGSBodyPart_lambda_e5216d89_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_BGSBodyPart_lambda_e5216d89_operator_call
 
-// @f4 0x14055da60
+// @f4 0x14055da60  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1177,7 +1177,7 @@ bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x14055daf0
+// @f4 0x14055daf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_b1354c4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1189,7 +1189,7 @@ bool BGSBodyPart_lambda_b1354c4f_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSBodyPart_lambda_b1354c4f_operator_call
 
-// @f4 0x14055db10
+// @f4 0x14055db10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_b1354c4f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1203,7 +1203,7 @@ bool BGSBodyPart_lambda_b1354c4f_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSBodyPart_lambda_b1354c4f_helper_func_cdecl
 
-// @f4 0x14055db40
+// @f4 0x14055db40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_52601282_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1231,7 +1231,7 @@ bool BGSBodyPart_lambda_52601282_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSBodyPart_lambda_52601282_operator_call
 
-// @f4 0x14055db90
+// @f4 0x14055db90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_52601282_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1251,7 +1251,7 @@ bool BGSBodyPart_lambda_52601282_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_BGSBodyPart_lambda_52601282_helper_func_cdecl
 
-// @f4 0x14055dc10
+// @f4 0x14055dc10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_adb759bc_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1279,7 +1279,7 @@ bool BGSBodyPart_lambda_adb759bc_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSBodyPart_lambda_adb759bc_operator_call
 
-// @f4 0x14055dc60
+// @f4 0x14055dc60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBodyPart_lambda_adb759bc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1299,7 +1299,7 @@ bool BGSBodyPart_lambda_adb759bc_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_BGSBodyPart_lambda_adb759bc_helper_func_cdecl
 
-// @f4 0x14055de00
+// @f4 0x14055de00  game/ai/ProcessLists.h:496
 // ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90: runs the update on the list at +0x118 while holding the spin lock at +0x130.
 
 void BSSpinLock_Lock(BSSpinLock* a_lock, const char* a_name) throw();
@@ -1350,7 +1350,7 @@ void LockedListOwner::ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* 
     list.BSTArray_ForEach_lambda_7b2d1e90(a_arg);
 }
 
-// @f4 0x14055df80
+// @f4 0x14055df80  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_472c18a3 {
 struct Node;
 struct Leaf;
@@ -1400,7 +1400,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_472c18a3
 
-// @f4 0x14055e040
+// @f4 0x14055e040  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_692286e6 {
 struct Node;
 struct Leaf;
@@ -1450,7 +1450,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_692286e6
 
-// @f4 0x14055e100
+// @f4 0x14055e100  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad {
 struct Node;
 struct Leaf;
@@ -1500,7 +1500,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad
 
-// @f4 0x14055e1c0
+// @f4 0x14055e1c0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_85893f47 {
 struct Node;
 struct Leaf;
@@ -1603,7 +1603,7 @@ void BSScrapList_ModelReferenceEffect_dtor(int64_t *self)
 }
 }   // namespace ns_BSScrapList_ModelReferenceEffect_dtor
 
-// @f4 0x14055e420
+// @f4 0x14055e420  bscore/bstlist.inl:138
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor {
 struct MemoryManager
 {
@@ -1661,7 +1661,7 @@ uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t self)
     return BSFixedString_dtor(self);
 }
 
-// @f4 0x14055e540
+// @f4 0x14055e540  bscore/bstlist.inl:156
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront {
 // src: PC_PDB_2019 0x14055e540
 
@@ -1715,7 +1715,7 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(List* list, Mod
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront
 
-// @f4 0x14055e5f0
+// @f4 0x14055e5f0  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Allocate {
 class MemoryManager;
 
@@ -1738,7 +1738,7 @@ void* BSTListScrapAllocator_ModelReferenceEffect_Allocate()
 }
 }   // namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Allocate
 
-// @f4 0x14055e660
+// @f4 0x14055e660  bscore/bstlist.inl:970
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear {
 // One node of a circular doubly linked list.  src: reasoned name
 struct ListNode {
@@ -1781,7 +1781,7 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(ListOwner* self)
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear
 
-// @f4 0x14055e6f0
+// @f4 0x14055e6f0  shared/tesforms/character/BGSBodyPart.cpp:450
 // Copies a decal record (a different layout) into the object that owns the decal state, field by field. The two
 // layouts do not line up, so every field is copied on its own; the last field is the result of a lookup by one of the
 // source flags, and only the id of that result is kept.
@@ -1905,7 +1905,7 @@ void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* state)
     state->form_id = form ? form->form_id : 0;
 }
 
-// @f4 0x14055e800
+// @f4 0x14055e800  bscore/bstlist.inl:1057
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList {
 // The scrap heap the small blocks come from.  src: reasoned name
 class ScrapHeap;
@@ -1952,7 +1952,7 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(ListNode** pp
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList
 
-// @f4 0x14055e870
+// @f4 0x14055e870  bscore/bstlist.inl:1095
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode {
 struct ScrapHeap;
 
@@ -1996,7 +1996,7 @@ BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTLi
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode
 
-// @f4 0x14055e8d0
+// @f4 0x14055e8d0  bscore/bsscraplist.h:58
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2018,7 +2018,7 @@ void BSTListScrapAllocator_ModelReferenceEffect_Deallocate(ScrapAllocator*, void
     ScrapHeap_Deallocate(heap, block);
 }
 
-// @f4 0x14055e920
+// @f4 0x14055e920  bscore/bstlist.inl:1077
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_DestroyList {
 // Memory-manager state and the notifier that brings it up.
 // src: reasoned name
@@ -2059,7 +2059,7 @@ void ResetPtr(PtrHolder* self)
 }
 }   // namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_DestroyList
 
-// @f4 0x14055ea30
+// @f4 0x14055ea30  shared/tesforms/character/BGSBodyPart.cpp:424
 namespace ns_OLD_PART_DATA_LoadFrom {
 struct ScrapStreamer {
     const unsigned char* BufferA;
@@ -2127,7 +2127,7 @@ void OLD_PART_DATA::OLD_PART_DATA_LoadFrom(ScrapStreamer* arStreamer) {
 }
 }   // namespace ns_OLD_PART_DATA_LoadFrom
 
-// @f4 0x1429d2b40
+// @f4 0x1429d2b40  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {
 void atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart();
 void atexit_atonexit(void (*cleanup)());
@@ -2139,7 +2139,7 @@ void init_BSAttachTechniques_AttachTechniqueM_BGSBodyPart()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_BGSBodyPart
 
-// @f4 0x1429d2b50
+// @f4 0x1429d2b50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSBodyPart {
 extern float DEG_1_BGSBodyPart;
 extern float real_41700000;
@@ -2151,7 +2151,7 @@ void init_DEG_15_BGSBodyPart()
 }
 }   // namespace ns_init_DEG_15_BGSBodyPart
 
-// @f4 0x1429d2b70
+// @f4 0x1429d2b70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSBodyPart {
 extern float DEG_TO_RAD_BGSBodyPart;
 extern float DEG_1_BGSBodyPart;
@@ -2162,7 +2162,7 @@ void init_DEG_1_BGSBodyPart()
 }
 }   // namespace ns_init_DEG_1_BGSBodyPart
 
-// @f4 0x1429d2b90
+// @f4 0x1429d2b90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSBodyPart[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2171,7 +2171,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBodyPart()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBodyPart, 0);
 }
 
-// @f4 0x1429d2ba0
+// @f4 0x1429d2ba0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float fBS2HkScaleSC_BGSBodyPart;
@@ -2183,7 +2183,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart
 
-// @f4 0x1429d2bc0
+// @f4 0x1429d2bc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBodyPart {
 extern float DEG_15_BGSBodyPart;
 extern float fMaxAngleToConsiderForwardC_BGSBodyPart;
@@ -2194,7 +2194,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBodyPart()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBodyPart
 
-// @f4 0x1429d2be0
+// @f4 0x1429d2be0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSBodyPart {
 extern float DEG_1_BGSBodyPart;
 extern float fSmallAngleS_BGSBodyPart;
@@ -2205,7 +2205,7 @@ void init_Movement_Constants_fSmallAngleS_BGSBodyPart()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSBodyPart
 
-// @f4 0x1429d2c00
+// @f4 0x1429d2c00  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSBodyPart;
 extern float fSmallAngleSpeedS_BGSBodyPart;
 
@@ -2214,7 +2214,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSBodyPart()
     fSmallAngleSpeedS_BGSBodyPart = DEG_1_BGSBodyPart;
 }
 
-// @f4 0x1429d2c20
+// @f4 0x1429d2c20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBodyPart {
 extern float fBS2HkScaleSC_BGSBodyPart;
 extern float vBS2HkScaleSC_BGSBodyPart;
@@ -2229,7 +2229,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSBodyPart()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBodyPart
 
-// @f4 0x1429d2c50
+// @f4 0x1429d2c50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float vHk2BSScaleSC_BGSBodyPart;

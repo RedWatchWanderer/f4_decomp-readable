@@ -7,7 +7,7 @@
 #include "IMovementState.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142543c00
+// @f4 0x142543c00  bspathfinding/MovementAgentActorAvoider.cpp:175
 // MovementAgentActorAvoider_dtor: 240 bytes.
 // Real name (PC_PDB_2019): MovementAgentActorAvoider::~MovementAgentActorAvoider
 // Declaration: virtual MovementAgentActorAvoider::~MovementAgentActorAvoider()

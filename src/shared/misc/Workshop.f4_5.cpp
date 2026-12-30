@@ -9,7 +9,7 @@
 #include "TESObjectREFR.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140242160
+// @f4 0x140242160  shared/misc/Workshop.cpp:2528
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_GatherAndCachePowered {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -180,7 +180,7 @@ void PowerUtils::PowerGrid::GatherAndCachePowered(BSTScrapSet<TESObjectREFR*>& a
 }   // namespace ns_PowerUtils_PowerGrid_GatherAndCachePowered
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140244150
+// @f4 0x140244150  shared/misc/Workshop.cpp:3316
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_InitItem {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -498,7 +498,7 @@ void PowerUtils::PowerGrid::InitItem(TESForm* apOwner)
 }   // namespace ns_PowerUtils_PowerGrid_InitItem
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1402443d0
+// @f4 0x1402443d0  shared/misc/Workshop.cpp:3364
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_InitLoadGameData {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

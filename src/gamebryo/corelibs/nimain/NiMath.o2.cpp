@@ -5,7 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 
-// @f4 0x141ba88a0
+// @f4 0x141ba88a0  gamebryo/corelibs/nimain/NiMath.cpp:100
 // src: PC_PDB_2019
 extern const float NI_TWO_PI_NiMath;
 

@@ -8,7 +8,7 @@
 #include "types/ID3D11Buffer.h"
 #include "types/ID3D11DeviceContext.h"
 
-// @f4 0x142862870
+// @f4 0x142862870  bsshader/shaders/BSDFPrePassShader.cpp:443
 // BSDFPrePassShader::SetupMaterial: binds a lighting material for the deferred pre-pass. It fetches the material
 // constant groups of the current domain, hull and pixel shaders, then, by the bits of the current technique: writes
 // the texture transform to the vertex shader (once while it stays the identity), binds the diffuse, normal and

@@ -1,7 +1,7 @@
 // Functions of bsshader/BSPSysLODModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1428c7dd0
+// @f4 0x1428c7dd0  bsshader/BSPSysLODModifier.cpp:146
 extern "C" bool NiPSysModifier_IsEqual(void* self, void* other);
 
 struct Cls {

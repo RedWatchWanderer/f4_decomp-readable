@@ -8,7 +8,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpLimitedForceConstraintMotor.h"
 
-// @f4 0x141ef6d80
+// @f4 0x141ef6d80  Havok/physics/constraint/motor/velocity/hkpVelocityConstraintMotor.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpVelocityConstraintMotor_clone {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -52,7 +52,7 @@ hkpConstraintMotor* hkpVelocityConstraintMotor::clone() const
 }   // namespace ns_hkpVelocityConstraintMotor_clone
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef6e60
+// @f4 0x141ef6e60  Havok/physics/constraint/motor/velocity/hkpVelocityConstraintMotor.h:22
 namespace ns_hkpVelocityConstraintMotor_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

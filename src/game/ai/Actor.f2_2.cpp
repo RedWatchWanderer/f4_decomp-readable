@@ -11,7 +11,7 @@
 #include "TESObjectREFR.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[16 * 4]; }
 
-// @f4 0x140d77fd0
+// @f4 0x140d77fd0  game/ai/Actor.cpp:35925
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 

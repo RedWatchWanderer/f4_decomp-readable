@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/IMemoryStoreBase.h"
 
-// @f4 0x141b17060
+// @f4 0x141b17060  bscore/CompactingStore.cpp:1172
 namespace ns_CompactingStore_Store_AllocateAlign {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
@@ -288,7 +288,7 @@ namespace CompactingStore {
 }
 }   // namespace ns_CompactingStore_Store_AllocateAlign
 
-// @f4 0x141b18490
+// @f4 0x141b18490  bscore/CompactingStore.cpp:1458
 namespace ns_CompactingStore_Store_ProcessBatchDeallocate {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();

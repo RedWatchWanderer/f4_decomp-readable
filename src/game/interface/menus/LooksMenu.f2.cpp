@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 
-// @f4 0x140b42800
+// @f4 0x140b42800  game/interface/menus/LooksMenu.cpp:2500
 extern BSFixedString BodyCameraRotationSC;     // BodyCameraRotationSC
 extern const float real_3f800000;       // 1.0f
 
@@ -51,7 +51,7 @@ void LooksMenu::MoveAroundBody(float aDelta)
     player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC, frotation);
 }
 
-// @f4 0x140b42890
+// @f4 0x140b42890  game/interface/menus/LooksMenu.cpp:2515
 extern float LooksMenuUtils_HeadTrackYaw;
 extern float LooksMenuUtils_HeadTrackPitch;
 extern float fLooksMenuHeadTrackYawMax_uValue_str;

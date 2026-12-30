@@ -10,7 +10,7 @@
 #include "types/BGSQuestObjective.h"
 #include "types/MapMarkerData.h"
 
-// @f4 0x140b37bc0
+// @f4 0x140b37bc0  game/interface/menus/HUDTypes.cpp:69
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsHUDTypes_NotificationInfo_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -12,7 +12,7 @@
 #include "types/hknpSetBodyMassCommand.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x141d741b0
+// @f4 0x141d741b0  bshavok/bhkWorld.cpp:3030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 // src: PC_PDB_2019 0x141d741b0

@@ -9,7 +9,7 @@
 #include "enums/COMPILER_NAME.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b331e0
+// @f4 0x140b331e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GenericMenu_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -23,7 +23,7 @@ bool GenericMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b33230
+// @f4 0x140b33230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -50,7 +50,7 @@ bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b33420
+// @f4 0x140b33420  game/interface/menus/GenericMenu.cpp:92
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -86,7 +86,7 @@ void GenericMenu_dtor(char* self)
     GameMenuBase_dtor(self);
 }
 
-// @f4 0x140b335f0
+// @f4 0x140b335f0  game/interface/menus/GenericMenu.cpp:143
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void GenericMenu_MapCodeObjectFunctions(void* apArg1)
@@ -96,7 +96,7 @@ void GenericMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlaySound", 3);
 }
 
-// @f4 0x140b33710
+// @f4 0x140b33710  game/interface/menus/GenericMenu.cpp:175
 extern uint8_t GenericMenu_bRendersOnGeometry;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -111,7 +111,7 @@ void GenericMenu_PreDisplay(char* self)
     }
 }
 
-// @f4 0x140b33740
+// @f4 0x140b33740  game/interface/menus/GenericMenu.cpp:199
 namespace ns_GenericMenu_HideGenericMenu {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -178,7 +178,7 @@ void GenericMenu_HideGenericMenu()
 }
 }   // namespace ns_GenericMenu_HideGenericMenu
 
-// @f4 0x140b33a90
+// @f4 0x140b33a90  game/interface/menus/GenericMenu.cpp:214
 namespace ns_GenericMenu_ShowGenericMenu {
 uint64_t GenericMenu_ShowGenericMenu_uint(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint64_t, uint64_t, uint8_t, uint8_t);
 
@@ -191,7 +191,7 @@ uint64_t GenericMenu_ShowGenericMenu(uint64_t apFileName, uint64_t apAnimName)
 }
 }   // namespace ns_GenericMenu_ShowGenericMenu
 
-// @f4 0x140b33ad0
+// @f4 0x140b33ad0  game/interface/menus/GenericMenu.cpp:256
 extern uint32_t GenericMenu_uiOverrideFlags;
 
 void GenericMenu_ShowGenericMenu_uint(const char*, int, int, uint32_t, int, int64_t, int64_t, bool, uint8_t);
@@ -202,7 +202,7 @@ void GenericMenu_ShowPipboyPlugin()
     GenericMenu_uiOverrideFlags = 0x1300;
 }
 
-// @f4 0x140b33b20
+// @f4 0x140b33b20  game/interface/menus/GenericMenu.cpp:262
 namespace ns_GenericMenu_ShowPipboyBootSequence {
 extern const char str_empty[];
 
@@ -215,7 +215,7 @@ void GenericMenu_ShowPipboyBootSequence()
 }
 }   // namespace ns_GenericMenu_ShowPipboyBootSequence
 
-// @f4 0x140b33b70
+// @f4 0x140b33b70  game/interface/menus/GenericMenu.cpp:270
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QGenericMenu();
@@ -227,7 +227,7 @@ void GenericMenu_ProcessConsoleLog()
     UIMessageQueue_AddMessage(value, InterfaceStrings_QGenericMenu(), UIMT_UPDATE);
 }
 
-// @f4 0x140b33ba0
+// @f4 0x140b33ba0  game/interface/menus/GenericMenu.cpp:186
 extern "C" void Script_ctor(void* self);
 extern "C" void TESForm_SetTemporary(void* self);
 extern "C" void Script_SetText(void* self, void* arg);
@@ -255,7 +255,7 @@ extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
     Script_dtor(buf);
 }
 
-// @f4 0x140b33c20
+// @f4 0x140b33c20  game/interface/menus/GenericMenu.cpp:281
 namespace ns_PipboyOpeningSequenceMenu_dtor {
 extern "C" void* PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
 extern "C" void* PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
@@ -284,7 +284,7 @@ extern "C" void PipboyOpeningSequenceMenu_dtor(PipboyOpeningSequenceMenu* self)
 }
 }   // namespace ns_PipboyOpeningSequenceMenu_dtor
 
-// @f4 0x140b33d10
+// @f4 0x140b33d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GenericMenu_lambda_57425a1d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -298,7 +298,7 @@ bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_57425a1d_operator_call
 
-// @f4 0x140b33d90
+// @f4 0x140b33d90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -310,7 +310,7 @@ bool GenericMenu_lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b33e10
+// @f4 0x140b33e10  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -322,7 +322,7 @@ bool GenericMenu_lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b33e90
+// @f4 0x140b33e90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -334,7 +334,7 @@ bool GenericMenu_lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b33f10
+// @f4 0x140b33f10  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -346,7 +346,7 @@ bool GenericMenu_lambda_0ed49d34_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b33f80
+// @f4 0x140b33f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_656d89e1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -373,7 +373,7 @@ bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_GenericMenu_lambda_656d89e1_operator_call
 
-// @f4 0x140b33fd0
+// @f4 0x140b33fd0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

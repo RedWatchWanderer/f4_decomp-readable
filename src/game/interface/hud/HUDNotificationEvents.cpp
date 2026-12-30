@@ -17,7 +17,7 @@
 #include "types/ExperienceMeterDisplayData.h"
 #include "types/BGSBaseAlias.h"
 
-// @f4 0x140a64330
+// @f4 0x140a64330  game/interface/hud/HUDNotificationEvents.cpp:34
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
 ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, bool first, bool second)
@@ -29,7 +29,7 @@ ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDispl
     return record;
 }
 
-// @f4 0x140a64380
+// @f4 0x140a64380  game/interface/hud/HUDNotificationEvents.cpp:56
 namespace ns_ExperienceModelData_ctor {
 struct XPChangeData;
 struct ExperienceModelData;
@@ -77,7 +77,7 @@ void* ExperienceModelData_ctor(ExperienceModelData* apThis, const XPChangeData& 
 }
 }   // namespace ns_ExperienceModelData_ctor
 
-// @f4 0x140a644a0
+// @f4 0x140a644a0  game/interface/hud/HUDNotificationEvents.cpp:61
 namespace ns_ExperienceModelData_ConvertProgressToExperience {
 // src: reasoned name. The fields this function touches.
 struct ExperienceModelData {
@@ -97,7 +97,7 @@ float ExperienceModelData::ConvertProgressToExperience(float aProgress) const
 }
 }   // namespace ns_ExperienceModelData_ConvertProgressToExperience
 
-// @f4 0x140a644c0
+// @f4 0x140a644c0  game/interface/hud/HUDNotificationEvents.cpp:88
 namespace ns_HUDNotificationEvent_ctor_BSFixedString_TESQuest {
 struct HUDNotificationEvent;
 struct TESQuest;
@@ -207,7 +207,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
 }
 }   // namespace ns_HUDNotificationEvent_ctor_BSFixedString_TESQuest
 
-// @f4 0x140a64710
+// @f4 0x140a64710  game/interface/hud/HUDNotificationEvents.cpp:126
 namespace ns_HUDNotificationEvent_ctor_BGSQuestObjective {
 
 // HUD notification event and the quest objective it names. The layouts are copied from the type information of the
@@ -363,7 +363,7 @@ HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, B
 }
 }   // namespace ns_HUDNotificationEvent_ctor_BGSQuestObjective
 
-// @f4 0x140a648d0
+// @f4 0x140a648d0  game/interface/hud/HUDNotificationEvents.cpp:173
 namespace ns_HUDNotificationEvent_ctor_MapMarkerData {
 class BSFixedString
 {
@@ -427,7 +427,7 @@ HUDNotificationEvent::HUDNotificationEvent(const MapMarkerData& arMarkerData, co
 }
 }   // namespace ns_HUDNotificationEvent_ctor_MapMarkerData
 
-// @f4 0x140a64970
+// @f4 0x140a64970  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -454,7 +454,7 @@ uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(Slo
     return 1;
 }
 
-// @f4 0x140a649a0
+// @f4 0x140a649a0  shared/tesforms/character/BGSBaseAlias.h:166
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -466,7 +466,7 @@ uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* o
     return 1;
 }
 
-// @f4 0x140a649e0
+// @f4 0x140a649e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDNotificationEvents_lambda_9bccf1dd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -480,7 +480,7 @@ bool HUDNotificationEvents_lambda_9bccf1dd_operator_call(uint32_t* key, uint64_t
 }
 }   // namespace ns_HUDNotificationEvents_lambda_9bccf1dd_operator_call
 
-// @f4 0x140a64a60
+// @f4 0x140a64a60  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -492,7 +492,7 @@ bool HUDNotificationEvents_lambda_d3b5c3f1_operator_call(uint32_t* key, uint64_t
     return false;
 }
 
-// @f4 0x140a64af0
+// @f4 0x140a64af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -505,7 +505,7 @@ bool HUDNotificationEvents_lambda_6fb94c48_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDNotificationEvents_lambda_6fb94c48_operator_call
 
-// @f4 0x140a64b10
+// @f4 0x140a64b10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -515,7 +515,7 @@ bool HUDNotificationEvents_lambda_6fb94c48_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140a64b80
+// @f4 0x140a64b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationEvents_lambda_0d555866_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -542,7 +542,7 @@ bool HUDNotificationEvents_lambda_0d555866_operator_call(void* context, Entry** 
 }
 }   // namespace ns_HUDNotificationEvents_lambda_0d555866_operator_call
 
-// @f4 0x140a64bd0
+// @f4 0x140a64bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDNotificationEvents_lambda_0d555866_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -562,7 +562,7 @@ bool HUDNotificationEvents_lambda_0d555866_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_HUDNotificationEvents_lambda_0d555866_helper_func_cdecl
 
-// @f4 0x142a7fca0
+// @f4 0x142a7fca0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents();
 int atexit_atonexit(void (*callback)());
@@ -580,7 +580,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNot
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationEvents);
 }
 
-// @f4 0x142a7fcd0
+// @f4 0x142a7fcd0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -589,7 +589,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7fce0
+// @f4 0x142a7fce0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents;
 
@@ -598,7 +598,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificati
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents);
 }
 
-// @f4 0x142a7fcf0
+// @f4 0x142a7fcf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents;
@@ -609,7 +609,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents
 
-// @f4 0x142a7fd00
+// @f4 0x142a7fd00  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents;
 
@@ -618,7 +618,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEven
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents);
 }
 
-// @f4 0x142a7fd10
+// @f4 0x142a7fd10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDNotificationEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

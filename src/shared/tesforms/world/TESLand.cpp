@@ -75,7 +75,7 @@
 #include "types/INTERIOR_DATA.h"
 #include "types/NavMeshArray.h"
 
-// @f4 0x14039c3b0
+// @f4 0x14039c3b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLand_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -91,7 +91,7 @@ bool TESLand_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESLand_lambda_3917b636_operator_call
 
-// @f4 0x14039c400
+// @f4 0x14039c400  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLand_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -119,7 +119,7 @@ bool TESLand_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESLand_lambda_4b841932_operator_call
 
-// @f4 0x14039c450
+// @f4 0x14039c450  shared/tesforms/world/TESLand.cpp:566
 namespace ns_TESObjectLAND_ctor {
 // src: PC_PDB_2019 0x14039c450
 // Shared/Forms/TESObjectLAND.cpp
@@ -186,7 +186,7 @@ TESObjectLAND::TESObjectLAND() throw()
 }
 }   // namespace ns_TESObjectLAND_ctor
 
-// @f4 0x14039c4c0
+// @f4 0x14039c4c0  shared/tesforms/world/TESLand.cpp:589
 namespace ns_TESObjectLAND_dtor {
 struct TESObjectLAND;
 struct QueuedFile;
@@ -242,7 +242,7 @@ void TESObjectLAND_dtor(TESObjectLAND* apArg1)
 }
 }   // namespace ns_TESObjectLAND_dtor
 
-// @f4 0x14039c570
+// @f4 0x14039c570  shared/tesforms/world/TESLand.cpp:880
 namespace ns_TESObjectLAND_CreateDuplicateForm {
 // Duplicates the land as any form does (never with an editor ID) and returns the copy as land.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -273,7 +273,7 @@ TESForm* TESObjectLAND::TESObjectLAND_CreateDuplicateForm(bool abCreateEditorID,
 }
 }   // namespace ns_TESObjectLAND_CreateDuplicateForm
 
-// @f4 0x14039cf00
+// @f4 0x14039cf00  shared/tesforms/world/TESLand.cpp:2810
 namespace ns_TESObjectLAND_SetFormID {
 // src: PC_PDB_2019 0x14039cf00
 
@@ -373,7 +373,7 @@ void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
 }
 }   // namespace ns_TESObjectLAND_SetFormID
 
-// @f4 0x14039cfc0
+// @f4 0x14039cfc0  shared/tesforms/world/TESLand.cpp:890
 namespace ns_TESObjectLAND_ClearData {
 class TESObjectLAND;
 void TESForm_ClearData(void*);
@@ -386,7 +386,7 @@ void TESObjectLAND_ClearData(TESObjectLAND* apArg1)
 }
 }   // namespace ns_TESObjectLAND_ClearData
 
-// @f4 0x14039cff0
+// @f4 0x14039cff0  shared/tesforms/world/TESLand.cpp:3203
 namespace ns_TESObjectLAND_SetAltered {
 // Marks the land altered or not as any form does; when altered, its parent cell is marked altered too.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -510,7 +510,7 @@ void TESObjectLAND::TESObjectLAND_SetAltered(bool abVal)
 }
 }   // namespace ns_TESObjectLAND_SetAltered
 
-// @f4 0x14039d030
+// @f4 0x14039d030  shared/tesforms/world/TESLand.cpp:3221
 namespace ns_TESObjectLAND_BelongsInGroup {
 extern uint32_t formEnumString_2_iFormString;
 
@@ -555,7 +555,7 @@ bool TESObjectLAND_BelongsInGroup(TESObjectLAND* self, FORM* apGroupFORM, bool a
 }
 }   // namespace ns_TESObjectLAND_BelongsInGroup
 
-// @f4 0x14039d0a0
+// @f4 0x14039d0a0  shared/tesforms/world/TESLand.cpp:3283
 namespace ns_TESObjectLAND_CreateGroupData {
 
 class TESObjectLAND : public TESForm, public TESChildCell {
@@ -604,7 +604,7 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGr
 }
 }   // namespace ns_TESObjectLAND_CreateGroupData
 
-// @f4 0x14039d150
+// @f4 0x14039d150  shared/tesforms/world/TESLand.cpp:4845
 namespace ns_TESObjectLAND_FillLands8 {
 class TESDataHandler;
 class TESWorldSpace;
@@ -778,7 +778,7 @@ void TESObjectLAND::FillLands8(TESObjectLAND **pL8, bool abForceLoad, bool *apLo
 }
 }   // namespace ns_TESObjectLAND_FillLands8
 
-// @f4 0x14039d6c0
+// @f4 0x14039d6c0  shared/tesforms/world/TESLand.cpp:3454
 namespace ns_TESObjectLAND_AssignTexture {
 // Reads the record into the local buffer.  src: reasoned name
 extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
@@ -807,7 +807,7 @@ void TESObjectLAND::AssignTexture(void* aCoord)
 }
 }   // namespace ns_TESObjectLAND_AssignTexture
 
-// @f4 0x14039d760
+// @f4 0x14039d760  shared/tesforms/world/TESLand.cpp:3511
 namespace ns_TESObjectLAND_GetMainTexture_NiPoint3 {
 extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* arg, int count);
 #ifdef __clang__
@@ -841,7 +841,7 @@ int TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* aCoord)
 }
 }   // namespace ns_TESObjectLAND_GetMainTexture_NiPoint3
 
-// @f4 0x14039d7b0
+// @f4 0x14039d7b0  shared/tesforms/world/TESLand.cpp:3525
 namespace ns_TESObjectLAND_GetMainTexture_uchar {
 // Per-slot data: weights for 4 groups x 289 entries x 12 choices, then the chosen objects.
 struct LoadedLandData
@@ -914,7 +914,7 @@ void* TESObjectLAND::TESObjectLAND_GetMainTexture_uchar(uint8_t acBlock, uint16_
 }
 }   // namespace ns_TESObjectLAND_GetMainTexture_uchar
 
-// @f4 0x14039d910
+// @f4 0x14039d910  shared/tesforms/world/TESLand.cpp:3594
 uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTexture)
 
 {
@@ -949,7 +949,7 @@ uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTe
 
 }
 
-// @f4 0x14039d960
+// @f4 0x14039d960  shared/tesforms/world/TESLand.cpp:3618
 namespace ns_TESObjectLAND_GetFirstFreeIndex {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1181,7 +1181,7 @@ int32_t TESObjectLAND::TESObjectLAND_GetFirstFreeIndex(uint8_t acBlock, const TE
 }
 }   // namespace ns_TESObjectLAND_GetFirstFreeIndex
 
-// @f4 0x14039dbd0
+// @f4 0x14039dbd0  shared/tesforms/world/TESLand.cpp:3681
 struct TerrainWeights
 {
     char terrainData[0x1230];
@@ -1219,7 +1219,7 @@ float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t 
     return total;
 }
 
-// @f4 0x14039dcd0
+// @f4 0x14039dcd0  shared/tesforms/world/TESLand.cpp:3703
 namespace ns_TESObjectLAND_GetTexturePercent {
 // addr: 0x14039dcd0
 // src: reasoned
@@ -1245,7 +1245,7 @@ float TESObjectLAND::TESObjectLAND_GetTexturePercent(uint8_t acBlock, uint16_t a
 }
 }   // namespace ns_TESObjectLAND_GetTexturePercent
 
-// @f4 0x14039dd40
+// @f4 0x14039dd40  shared/tesforms/world/TESLand.cpp:3720
 namespace ns_TESObjectLAND_SetTexturePercent {
 // addr: 0x14039dd40
 // src: reasoned
@@ -1274,7 +1274,7 @@ void TESObjectLAND::TESObjectLAND_SetTexturePercent(uint8_t acBlock, uint16_t as
 }
 }   // namespace ns_TESObjectLAND_SetTexturePercent
 
-// @f4 0x14039e3c0
+// @f4 0x14039e3c0  shared/tesforms/world/TESLand.cpp:3898
 namespace ns_TESObjectLAND_AddTexturePercent {
 
 class TESObjectLAND
@@ -1363,7 +1363,7 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
 }
 }   // namespace ns_TESObjectLAND_AddTexturePercent
 
-// @f4 0x14039e600
+// @f4 0x14039e600  shared/tesforms/world/TESLand.cpp:3982
 namespace ns_TESObjectLAND_AddTexturePercentAll {
 class TESLandTexture;
 class TESObjectLAND;
@@ -1564,7 +1564,7 @@ void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short a
 }
 }   // namespace ns_TESObjectLAND_AddTexturePercentAll
 
-// @f4 0x14039ed80
+// @f4 0x14039ed80  shared/tesforms/world/TESLand.cpp:4261
 namespace ns_TESObjectLAND_FreeLowUseTextures {
 // src: PC_PDB_2019 0x14039ed80
 // Reciprocal of 255, used to normalise an 8-bit usage sample.
@@ -1612,7 +1612,7 @@ bool TESObjectLAND::FreeLowUseTextures(unsigned char acBlock, float afMinUsage)
 }
 }   // namespace ns_TESObjectLAND_FreeLowUseTextures
 
-// @f4 0x1403a06b0
+// @f4 0x1403a06b0  shared/tesforms/world/TESLand.cpp:694
 namespace ns_TESObjectLAND_GetWorldCellXY {
 extern "C" void TESObjectCELL_GetDataXandY(void* a, void* b, void* c);
 
@@ -1650,7 +1650,7 @@ extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* o
 }
 }   // namespace ns_TESObjectLAND_GetWorldCellXY
 
-// @f4 0x1403a0730
+// @f4 0x1403a0730  shared/tesforms/world/TESLand.cpp:703
 namespace ns_TESObjectLAND_GetWorldCellX {
 extern "C" uint32_t TESObjectCELL_GetDataX(void* self);
 
@@ -1678,7 +1678,7 @@ extern "C" float TESObjectLAND_GetWorldCellX(const TESObjectLAND* self)
 }
 }   // namespace ns_TESObjectLAND_GetWorldCellX
 
-// @f4 0x1403a0790
+// @f4 0x1403a0790  shared/tesforms/world/TESLand.cpp:712
 namespace ns_TESObjectLAND_GetWorldCellY {
 extern "C" int TESObjectCELL_GetDataY(void* self);
 
@@ -1711,7 +1711,7 @@ extern "C" float TESObjectLAND_GetWorldCellY(const TESObjectLAND* self)
 }
 }   // namespace ns_TESObjectLAND_GetWorldCellY
 
-// @f4 0x1403a0810
+// @f4 0x1403a0810  shared/tesforms/world/TESLand.cpp:728
 namespace ns_TESObjectLAND_SetCell {
 extern void TESObjectCELL_GetDataXandY(uint64_t, uint64_t, uint64_t);
 extern uint64_t TESWorldSpace_GetParentWorld(uint64_t, uint64_t);
@@ -1740,7 +1740,7 @@ void TESObjectLAND_SetCell(int64_t self,int64_t apCell)
 }
 }   // namespace ns_TESObjectLAND_SetCell
 
-// @f4 0x1403a1880
+// @f4 0x1403a1880  shared/tesforms/world/TESLand.cpp:1790
 namespace ns_TESObjectLAND_UnLoadVertices {
 struct TESObjectLAND;
 
@@ -1770,7 +1770,7 @@ unsigned char TESObjectLAND::UnLoadVertices()
 }
 }   // namespace ns_TESObjectLAND_UnLoadVertices
 
-// @f4 0x1403a2230
+// @f4 0x1403a2230  shared/tesforms/world/TESLand.cpp:3108
 namespace ns_TESObjectLAND_ShouldQuadBeCulled {
 // Bit 2 of this global setting asks for land quads to be culled.
 extern const uint32_t TESObjectCELL_iNodeCullFlags;
@@ -1831,7 +1831,7 @@ bool TESObjectLAND::ShouldQuadBeCulled(uint32_t auiQuad, bool abAllowAttaching) 
 }
 }   // namespace ns_TESObjectLAND_ShouldQuadBeCulled
 
-// @f4 0x1403a22c0
+// @f4 0x1403a22c0  shared/tesforms/world/TESLand.cpp:3126
 namespace ns_TESObjectLAND_UpdateCullState {
 extern uint32_t TESObjectCELL_iNodeCullFlags;      // land/terrain settings flags
 
@@ -1933,7 +1933,7 @@ void TESObjectLAND::UpdateCullState()
 }
 }   // namespace ns_TESObjectLAND_UpdateCullState
 
-// @f4 0x1403a28e0
+// @f4 0x1403a28e0  shared/tesforms/world/TESLand.cpp:4480
 namespace ns_TESObjectLAND_GetCoordData_int {
 class NiPoint3 {
 public:
@@ -2036,7 +2036,7 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, int quadrant, int vertex, in
 }
 }   // namespace ns_TESObjectLAND_GetCoordData_int
 
-// @f4 0x1403a2ac0
+// @f4 0x1403a2ac0  shared/tesforms/world/TESLand.cpp:4304
 namespace ns_TESObjectLAND_GetVertexLocation {
 // src: PC_PDB_2019 0x1403a2ac0
 
@@ -2086,7 +2086,7 @@ void TESObjectLAND::GetVertexLocation(
 }
 }   // namespace ns_TESObjectLAND_GetVertexLocation
 
-// @f4 0x1403a2f70
+// @f4 0x1403a2f70  shared/tesforms/world/TESLand.cpp:4589
 #pragma push_macro("FORM_SLOTS")
 namespace ns_TESObjectLAND_GetGrassParameters {
 extern SettingT<INISettingCollection> fTexturePctThreshold;
@@ -2342,7 +2342,7 @@ int TESObjectLAND::GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassArea
 }   // namespace ns_TESObjectLAND_GetGrassParameters
 #pragma pop_macro("FORM_SLOTS")
 
-// @f4 0x1403a37e0
+// @f4 0x1403a37e0  shared/tesforms/world/TESLand.cpp:5159
 namespace ns_TESObjectLAND_GetLandHeight_COORD_DATA {
 
 struct COORD_DATA
@@ -2412,7 +2412,7 @@ bool TESObjectLAND::GetLandHeight(const COORD_DATA& cdata, float& height)
 }
 }   // namespace ns_TESObjectLAND_GetLandHeight_COORD_DATA
 
-// @f4 0x1403a3930
+// @f4 0x1403a3930  shared/tesforms/world/TESLand.cpp:5142
 namespace ns_TESObjectLAND_GetLandHeight_NiPoint3 {
 extern float real_c5000000;
 
@@ -2482,7 +2482,7 @@ bool TESObjectLAND::GetLandHeight(void* coord, float* height)
 }
 }   // namespace ns_TESObjectLAND_GetLandHeight_NiPoint3
 
-// @f4 0x1403a39c0
+// @f4 0x1403a39c0  shared/tesforms/world/TESLand.cpp:5200
 struct TESObjectLAND_GetLandHeight_int_Result
 {
     uint64_t unk00;
@@ -2501,7 +2501,7 @@ bool TESObjectLAND_GetLandHeight_int(void* a, void* b, void* c, float* value)
     return true;
 }
 
-// @f4 0x1403a39f0
+// @f4 0x1403a39f0  shared/tesforms/world/TESLand.cpp:5215
 namespace ns_TESObjectLAND_GetMinBlockHeight {
 extern "C" float real_7f7fffff;
 extern "C" float real_c5000000;
@@ -2561,7 +2561,7 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 }
 }   // namespace ns_TESObjectLAND_GetMinBlockHeight
 
-// @f4 0x1403a3ce0
+// @f4 0x1403a3ce0  shared/tesforms/world/TESLand.cpp:5351
 struct Target;
 struct Arg;
 
@@ -2575,7 +2575,7 @@ bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& sou
     return true;
 }
 
-// @f4 0x1403a3d00
+// @f4 0x1403a3d00  shared/tesforms/world/TESLand.cpp:5297
 namespace ns_TESObjectLAND_GetLandColor_NiPoint3 {
 extern "C" float fmodf(float dividend, float divisor);
 
@@ -2660,7 +2660,7 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& aCoord, NiColorA& aColor)
 }
 }   // namespace ns_TESObjectLAND_GetLandColor_NiPoint3
 
-// @f4 0x1403a4560
+// @f4 0x1403a4560  shared/tesforms/world/TESLand.cpp:855
 namespace ns_TESObjectLAND_GetColorA {
 
 extern NiColorA NiColorA_WHITE;
@@ -2693,7 +2693,7 @@ void TESObjectLAND::GetColorA(int32_t iblock, int32_t index, NiColorA* color) co
 }
 }   // namespace ns_TESObjectLAND_GetColorA
 
-// @f4 0x1403a4620
+// @f4 0x1403a4620  shared/tesforms/world/TESLand.cpp:869
 // src: PC_PDB_2019 (TESObjectLAND, reduced)
 class TESObjectLAND
 {
@@ -2726,7 +2726,7 @@ void TESObjectLAND::SetColorA(int aiBlock, int index, const NiColorA& arColor)
     pLoadedData->ucVertexColors[aiBlock][index][2] = (unsigned char)(arColor.b * 255.0f);
 }
 
-// @f4 0x1403a46b0
+// @f4 0x1403a46b0  shared/tesforms/world/TESLand.cpp:4984
 namespace ns_TESObjectLAND_GetGeometry_NiPoint3 {
 extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* a3, uint32_t a4);
 
@@ -2761,7 +2761,7 @@ extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, void* a
 }
 }   // namespace ns_TESObjectLAND_GetGeometry_NiPoint3
 
-// @f4 0x1403a4710
+// @f4 0x1403a4710  shared/tesforms/world/TESLand.cpp:4996
 uint64_t TESObjectLAND_GetGeometry_uint(uint64_t self, uint64_t auiBlock)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
@@ -2781,7 +2781,7 @@ uint64_t TESObjectLAND_GetGeometry_uint(uint64_t self, uint64_t auiBlock)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x1403a5350
+// @f4 0x1403a5350  shared/tesforms/world/TESLand.cpp:4831
 namespace ns_TESObjectLAND_GetLandNormal_TESLand {
 // Reads a record of kind 5 from the source into a stack record (TESObjectLAND_GetCoordData) and, when that works, applies it with
 // the two extra arguments (TESObjectLAND_GetLandNormal_COORD_DATA). Real names unknown.
@@ -2807,7 +2807,7 @@ bool TESObjectLAND::TESObjectLAND_GetLandNormal_TESLand(void* aCoord, void* aNor
 }
 }   // namespace ns_TESObjectLAND_GetLandNormal_TESLand
 
-// @f4 0x1403a5e10
+// @f4 0x1403a5e10  shared/tesforms/world/TESLand.cpp:4952
 namespace ns_TESObjectLAND_VertexInRect {
 // addr: 0x1403a5e10
 // src: reasoned, PC_PDB_2019 0x1403a5e10
@@ -2855,13 +2855,13 @@ bool TESObjectLAND::TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& 
 }
 }   // namespace ns_TESObjectLAND_VertexInRect
 
-// @f4 0x1403a5f20
+// @f4 0x1403a5f20  shared/tesforms/world/TESLand.cpp:3354
 // src: REASONED tests whether any selected bits of the field are set.
 bool ByteAt28HasMaskBitsWith27(const uint8_t* fields) {
     return (fields[40] & 0x27) != 0;
 }
 
-// @f4 0x1403a5f30
+// @f4 0x1403a5f30  shared/tesforms/world/TESLand.cpp:3362
 struct Flags
 {
 	char pad00[0x28];
@@ -2874,7 +2874,7 @@ bool TESObjectLAND_IsLoaded(const Flags* apThis)
 	return apThis->ucField;
 }
 
-// @f4 0x1403a5f40
+// @f4 0x1403a5f40  shared/tesforms/world/TESLand.cpp:3373
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2884,7 +2884,7 @@ void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1403a5f60
+// @f4 0x1403a5f60  shared/tesforms/world/TESLand.cpp:605
 namespace ns_TESObjectLAND_GetDefaultTexture {
 class TESLandTexture;
 extern void* pDefText;
@@ -2895,7 +2895,7 @@ void* TESObjectLAND_GetDefaultTexture()
 }
 }   // namespace ns_TESObjectLAND_GetDefaultTexture
 
-// @f4 0x1403a5f70
+// @f4 0x1403a5f70  shared/tesforms/world/TESLand.cpp:611
 namespace ns_TESObjectLAND_GetDefTriListBLOCK {
 extern void* pDefTriListBLOCK;
 
@@ -2905,7 +2905,7 @@ void* TESObjectLAND_GetDefTriListBLOCK()
 }
 }   // namespace ns_TESObjectLAND_GetDefTriListBLOCK
 
-// @f4 0x1403a5f80
+// @f4 0x1403a5f80  shared/tesforms/world/TESLand.cpp:5546
 namespace ns_TESObjectLAND_RunGeometryEnum_NiPoint3 {
 struct TESObjectLAND;
 struct Localm18;
@@ -2944,7 +2944,7 @@ void TESObjectLAND::RunGeometryEnum(const NiPoint3& epicenter, float affectradiu
 }
 }   // namespace ns_TESObjectLAND_RunGeometryEnum_NiPoint3
 
-// @f4 0x1403a5fd0
+// @f4 0x1403a5fd0  shared/tesforms/world/TESLand.cpp:5561
 namespace ns_TESObjectLAND_RunGeometryEnum_NiBound {
 extern float NiPoint3_ZERO;
 
@@ -3017,7 +3017,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
 }
 }   // namespace ns_TESObjectLAND_RunGeometryEnum_NiBound
 
-// @f4 0x1403a60e0
+// @f4 0x1403a60e0  shared/tesforms/world/TESLand.cpp:1307
 namespace ns_TESObjectLAND_GetWorldOffsetForBlock {
 extern "C" int TESObjectCELL_GetDataX(void* self);
 extern "C" int TESObjectCELL_GetDataY(void* self);
@@ -3073,7 +3073,7 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* self, floa
 }
 }   // namespace ns_TESObjectLAND_GetWorldOffsetForBlock
 
-// @f4 0x1403a61a0
+// @f4 0x1403a61a0  shared/tesforms/world/TESLand.cpp:623
 namespace ns_TESObjectLAND_InitializeStatics {
 extern unsigned char TESObjectLAND_bStaticsDefined;
 void TESObjectLAND_LoadedLandData_InitSDM();
@@ -3085,7 +3085,7 @@ void TESObjectLAND_InitializeStatics()
 }
 }   // namespace ns_TESObjectLAND_InitializeStatics
 
-// @f4 0x1403a61c0
+// @f4 0x1403a61c0  shared/tesforms/world/TESLand.cpp:634
 namespace ns_TESObjectLAND_KillStatics {
 extern unsigned char TESObjectLAND_bStaticsDefined;
 void TESObjectLAND_LoadedLandData_KillSDM();
@@ -3100,7 +3100,7 @@ void TESObjectLAND_KillStatics()
 }
 }   // namespace ns_TESObjectLAND_KillStatics
 
-// @f4 0x1403a67a0
+// @f4 0x1403a67a0  shared/tesforms/world/TESLand.cpp:1856
 namespace ns_TESObjectLAND_MergeMatchingTextures {
 struct TextureSet;
 
@@ -3161,7 +3161,7 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
 }
 }   // namespace ns_TESObjectLAND_MergeMatchingTextures
 
-// @f4 0x1403a6a60
+// @f4 0x1403a6a60  shared/tesforms/world/TESLand.cpp:3002
 namespace ns_TESObjectLAND_CreateCellHfCollision {
 class NiNode;
 class NiNode {
@@ -3272,7 +3272,7 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
 }
 }   // namespace ns_TESObjectLAND_CreateCellHfCollision
 
-// @f4 0x1403a6d30
+// @f4 0x1403a6d30  shared/tesforms/world/TESLand.cpp:3102
 namespace ns_TESObjectLAND_IsLandMarkedHiRes {
 struct TESObjectLAND
 {
@@ -3290,7 +3290,7 @@ uint32_t TESObjectLAND::TESObjectLAND_IsLandMarkedHiRes() const
 }
 }   // namespace ns_TESObjectLAND_IsLandMarkedHiRes
 
-// @f4 0x1403a6e40
+// @f4 0x1403a6e40  shared/tesforms/world/TESLand.cpp:798
 namespace ns_TESObjectLAND_GetVertex {
 extern float real_c5000000;
 extern float lambda_1472f570_operator_call_helper[];
@@ -3346,7 +3346,7 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
 }
 }   // namespace ns_TESObjectLAND_GetVertex
 
-// @f4 0x1403a6f20
+// @f4 0x1403a6f20  shared/tesforms/world/TESLand.cpp:821
 namespace ns_TESObjectLAND_GetNormal {
 
 struct CHAR_NORM {
@@ -3378,7 +3378,7 @@ void TESObjectLAND::GetNormal(int32_t iblock, int32_t index, NiPoint3* norm) con
 }
 }   // namespace ns_TESObjectLAND_GetNormal
 
-// @f4 0x1403a6fc0
+// @f4 0x1403a6fc0  shared/tesforms/world/TESLand.cpp:813
 extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* r9)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -3393,7 +3393,7 @@ extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* 
     }
 }
 
-// @f4 0x1403a7000
+// @f4 0x1403a7000  shared/tesforms/world/TESLand.cpp:835
 void TESObjectLAND_SetNormal_CHAR_NORM(uint64_t self, uint64_t aiBlock, uint64_t index, uint64_t arNorm)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
@@ -3409,7 +3409,7 @@ void TESObjectLAND_SetNormal_CHAR_NORM(uint64_t self, uint64_t aiBlock, uint64_t
     }
 }
 
-// @f4 0x1403a7060
+// @f4 0x1403a7060  shared/tesforms/world/TESLand.cpp:845
 namespace ns_TESObjectLAND_SetNormal_NiPoint3 {
 // addr: 0x1403a7060
 // src: reasoned
@@ -3437,7 +3437,7 @@ void TESObjectLAND::TESObjectLAND_SetNormal_NiPoint3(int32_t aiBlock, int32_t in
 }
 }   // namespace ns_TESObjectLAND_SetNormal_NiPoint3
 
-// @f4 0x1403a70e0
+// @f4 0x1403a70e0  shared/tesforms/world/TESLand.cpp:5581
 namespace ns_TESObjectLAND_RunGeometryEnumBlock {
 class NiBound {
 public:
@@ -3505,7 +3505,7 @@ void TESObjectLAND::RunGeometryEnumBlock(int iblock, const NiBound& affectbound,
 }
 }   // namespace ns_TESObjectLAND_RunGeometryEnumBlock
 
-// @f4 0x1403a7850
+// @f4 0x1403a7850  shared/tesforms/world/TESLand.cpp:5949
 namespace ns_TESObjectLAND_LoadedLandData_KillSDM {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryManager {
@@ -3576,7 +3576,7 @@ void TESObjectLAND_LoadedLandData_KillSDM() {
 }
 }   // namespace ns_TESObjectLAND_LoadedLandData_KillSDM
 
-// @f4 0x1403a7be0
+// @f4 0x1403a7be0  shared/tesforms/world/TESLand.cpp:6030
 namespace ns_TESObjectLAND_LoadedLandData_Release {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3667,7 +3667,7 @@ void TESObjectLAND::LoadedLandData::Release(LoadedLandData *apLoadedLandData) th
 }
 }   // namespace ns_TESObjectLAND_LoadedLandData_Release
 
-// @f4 0x1403a7d70
+// @f4 0x1403a7d70  shared/tesforms/world/TESLand.cpp:6066
 namespace ns_TESObjectLAND_LoadedLandData_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -3755,37 +3755,37 @@ TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
 }
 }   // namespace ns_TESObjectLAND_LoadedLandData_ctor
 
-// @f4 0x1403a7ff0
+// @f4 0x1403a7ff0  shared/tesforms/world/TESLand.cpp:2158
 // Does nothing (an empty override or callback).
 void TESObjectLAND_RemoveFromLandShaderBuffers()
 {
 }
 
-// @f4 0x1403a8000
+// @f4 0x1403a8000  shared/tesforms/world/TESLand.cpp:2232
 // Does nothing (an empty override or callback).
 void TESObjectLAND_UpdateGPUShaderBuffers()
 {
 }
 
-// @f4 0x1403a8010
+// @f4 0x1403a8010  shared/tesforms/world/TESLand.cpp:2250
 // Does nothing (an empty override or callback).
 void TESObjectLAND_ClearLandShaderBuffers()
 {
 }
 
-// @f4 0x1403a8020
+// @f4 0x1403a8020  shared/tesforms/world/TESLand.cpp:2270
 // Does nothing (an empty override or callback).
 void TESObjectLAND_CullLandShaderBuffers()
 {
 }
 
-// @f4 0x1403a8030
+// @f4 0x1403a8030  shared/tesforms/world/TESLand.cpp:2313
 // Does nothing (an empty override or callback).
 void TESObjectLAND_DebugOutputLandShaderData()
 {
 }
 
-// @f4 0x1403a9110
+// @f4 0x1403a9110  shared/tesforms/world/TESLand.cpp:3831
 namespace ns_TESObjectLAND_RemoveTextureFromArrays {
 
 
@@ -3841,7 +3841,7 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned shor
 }
 }   // namespace ns_TESObjectLAND_RemoveTextureFromArrays
 
-// @f4 0x1403a9200
+// @f4 0x1403a9200  shared/tesforms/world/TESLand.cpp:144
 namespace ns_UpdateGrassVisibility {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -3854,7 +3854,7 @@ void UpdateGrassVisibility(void* apCell)
 }
 }   // namespace ns_UpdateGrassVisibility
 
-// @f4 0x1403a93a0
+// @f4 0x1403a93a0  shared/tesforms/world/TESLand.cpp:5431
 namespace ns_TESLand_lambda_b263f41a_operator_call {
 // src: reasoned name for the four color channels selected for each line
 struct LineColor
@@ -3911,7 +3911,7 @@ void lambda_b263f41a68e6cbde357721d9bf9f9d52::operator()(unsigned int auiLineIdx
 }
 }   // namespace ns_TESLand_lambda_b263f41a_operator_call
 
-// @f4 0x1403a9460
+// @f4 0x1403a9460  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESLand_lambda_a0a545db_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -3919,7 +3919,7 @@ unsigned int* TESLand_lambda_a0a545db_ctor(unsigned int* self, const unsigned in
     return self;
 }
 
-// @f4 0x1403a9470
+// @f4 0x1403a9470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLand_lambda_a0a545db_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3935,7 +3935,7 @@ bool TESLand_lambda_a0a545db_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESLand_lambda_a0a545db_operator_call
 
-// @f4 0x1403a94f0
+// @f4 0x1403a94f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLand_lambda_11ed22cd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -3951,7 +3951,7 @@ bool TESLand_lambda_11ed22cd_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESLand_lambda_11ed22cd_operator_call
 
-// @f4 0x1403a9580
+// @f4 0x1403a9580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLand_lambda_baca713c_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -3979,7 +3979,7 @@ bool TESLand_lambda_baca713c_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESLand_lambda_baca713c_operator_call
 
-// @f4 0x1403a95d0
+// @f4 0x1403a95d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLand_lambda_baca713c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3999,7 +3999,7 @@ bool TESLand_lambda_baca713c_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESLand_lambda_baca713c_helper_func_cdecl
 
-// @f4 0x1403a9650
+// @f4 0x1403a9650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLand_lambda_9c53c1ee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -4011,7 +4011,7 @@ bool TESLand_lambda_9c53c1ee_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESLand_lambda_9c53c1ee_operator_call
 
-// @f4 0x1403a9670
+// @f4 0x1403a9670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLand_lambda_9c53c1ee_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4025,7 +4025,7 @@ bool TESLand_lambda_9c53c1ee_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESLand_lambda_9c53c1ee_helper_func_cdecl
 
-// @f4 0x1403a9740
+// @f4 0x1403a9740  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BGSTextureSet_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -4079,7 +4079,7 @@ uint32_t AddUnique_BGSTextureSet_BSScrapArrayAllocator(FunctorArray* arArray, Sc
 }
 }   // namespace ns_AddUnique_BGSTextureSet_BSScrapArrayAllocator
 
-// @f4 0x1403a97f0
+// @f4 0x1403a97f0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_TESGrass_BSScrapArrayAllocator {
 class ScrapHeap;
 
@@ -4125,7 +4125,7 @@ uint32_t BSScrapArrayOfPointers::AddUnique(void* const& arValue)
 }
 }   // namespace ns_AddUnique_TESGrass_BSScrapArrayAllocator
 
-// @f4 0x1403a9900
+// @f4 0x1403a9900  bscore/bstarrayalg.h:197
 int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -4140,7 +4140,7 @@ int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_
     return idx;
 }
 
-// @f4 0x1403a9950
+// @f4 0x1403a9950  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet {
 struct PointerArray {
     void* vtbl;
@@ -4164,7 +4164,7 @@ int Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet(PointerArray* arArray
 }
 }   // namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet
 
-// @f4 0x1403a99a0
+// @f4 0x1403a99a0  bscore/bstarrayalg.h:197
 int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -4179,7 +4179,7 @@ int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) 
     return idx;
 }
 
-// @f4 0x1403a99f0
+// @f4 0x1403a99f0  bscore/bstarrayalg.h:220
 namespace ns_Find_TESGrass_BSScrapArrayAllocator_TESGrass {
 struct PointerArray {
     void* vtbl;
@@ -4203,7 +4203,7 @@ int Find_TESGrass_BSScrapArrayAllocator_TESGrass(PointerArray* arArray, LookupKe
 }
 }   // namespace ns_Find_TESGrass_BSScrapArrayAllocator_TESGrass
 
-// @f4 0x1403a9a40
+// @f4 0x1403a9a40  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpBSMaterial {
 // The element's virtual table; slot 0 clears it.  src: reasoned name
 struct VTable {
@@ -4224,7 +4224,7 @@ void hkArrayUtil_destruct_hknpBSMaterial(hknpBSMaterial* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hknpBSMaterial
 
-// @f4 0x1403a9aa0
+// @f4 0x1403a9aa0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BGSTextureSet_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -4250,7 +4250,7 @@ Cls* Cls::BSScrapArray_BGSTextureSet_ctor()
 }
 }   // namespace ns_BSScrapArray_BGSTextureSet_ctor
 
-// @f4 0x1403a9ad0
+// @f4 0x1403a9ad0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_TESGrass_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -4276,7 +4276,7 @@ Cls* Cls::BSScrapArray_TESGrass_ctor()
 }
 }   // namespace ns_BSScrapArray_TESGrass_ctor
 
-// @f4 0x1403a9b00
+// @f4 0x1403a9b00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -4302,7 +4302,7 @@ Cls* Cls::BSTArray_BGSTextureSet_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_ctor
 
-// @f4 0x1403a9b30
+// @f4 0x1403a9b30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -4328,7 +4328,7 @@ Cls* Cls::BSTArray_TESGrass_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_ctor
 
-// @f4 0x1403a9b60
+// @f4 0x1403a9b60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4342,7 +4342,7 @@ Obj* BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1403a9ba0
+// @f4 0x1403a9ba0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_ctor {
 class TESObjectLAND;
 
@@ -4416,7 +4416,7 @@ void TESGrassPtrArrayScrap::BSScrapArray_TESGrass_dtor()
 }
 }   // namespace ns_BSScrapArray_TESGrass_dtor
 
-// @f4 0x1403a9d20
+// @f4 0x1403a9d20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -4442,7 +4442,7 @@ void AllocatorArray::BSTArray_BGSTextureSet_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_dtor
 
-// @f4 0x1403a9d50
+// @f4 0x1403a9d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -4468,7 +4468,7 @@ void AllocatorArray::BSTArray_TESGrass_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_dtor
 
-// @f4 0x1403a9d80
+// @f4 0x1403a9d80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_dtor {
 void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -4482,7 +4482,7 @@ void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_dtor(void* apArg1)
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1403a9db0
+// @f4 0x1403a9db0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_dtor {
 class TESObjectLAND;
 
@@ -4525,7 +4525,7 @@ ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_dtor
 
-// @f4 0x1403a9e20
+// @f4 0x1403a9e20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor {
 
 // A dynamic array of Element: block pointer at +0x0, element count at +0x8, and a capacity
@@ -4568,7 +4568,7 @@ void hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor(Container* self) {
 }
 }   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor
 
-// @f4 0x1403a9fa0
+// @f4 0x1403a9fa0  Havok/physics/custom/collide/shape/material/hknpBSMaterial.h:35
 namespace ns_hknpBSMaterialProperties_operator_new_TESLand {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -4592,7 +4592,7 @@ void* hknpBSMaterialProperties_operator_new_TESLand(hk_size_t nbytes)
 }
 }   // namespace ns_hknpBSMaterialProperties_operator_new_TESLand
 
-// @f4 0x1403a9fe0
+// @f4 0x1403a9fe0  Havok/physics/custom/collide/shape/material/hknpBSMaterial.h:35
 namespace ns_hknpBSMaterialProperties_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -4791,7 +4791,7 @@ void* hknpBSMaterialProperties_scalar_deleting_dtor(hkReferencedObject* self, un
 }
 }   // namespace ns_hknpBSMaterialProperties_scalar_deleting_dtor
 
-// @f4 0x1403aa340
+// @f4 0x1403aa340  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand {
 class BSScrapArrayAllocator {
 public:
@@ -4813,7 +4813,7 @@ uint32_t ScrapArrayPushBack(ScrapArray* self, uint64_t* amValue) {
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand
 
-// @f4 0x1403aa3a0
+// @f4 0x1403aa3a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand_2 {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -4835,7 +4835,7 @@ uint32_t BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add(ScrapArray* array, voi
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand_2
 
-// @f4 0x1403aa400
+// @f4 0x1403aa400  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -4857,7 +4857,7 @@ uint32_t BSTArray_TESGrass_BSScrapArrayAllocator_Add(ScrapArray* array, void** a
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Add
 
-// @f4 0x1403aa460
+// @f4 0x1403aa460  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -4875,7 +4875,7 @@ uint32_t Array::BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1403aa4a0
+// @f4 0x1403aa4a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_AddUninitialized {
 struct TESGrass;  // TESGrass
 class ScrapHeap;
@@ -4894,7 +4894,7 @@ uint32_t TESGrassPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1403aa4e0
+// @f4 0x1403aa4e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -4920,7 +4920,7 @@ void NiCamera::BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Clear
 
-// @f4 0x1403aa510
+// @f4 0x1403aa510  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -4946,7 +4946,7 @@ void NiCamera::BSTArray_TESGrass_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_Clear
 
-// @f4 0x1403aa540
+// @f4 0x1403aa540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear {
 
 
@@ -4972,7 +4972,7 @@ void HavokPointerArray::BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(
 }
 }   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1403aa5f0
+// @f4 0x1403aa5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create {
 struct TESObjectLAND;
 struct MemoryManager;
@@ -4999,7 +4999,7 @@ TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create
 
-// @f4 0x1403aa660
+// @f4 0x1403aa660  bscore/BSTArray.inl:1452
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -5017,7 +5017,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int coun
     }
 }
 
-// @f4 0x1403aa760
+// @f4 0x1403aa760  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -5029,7 +5029,7 @@ ENUM_FORM_ID GetTESObjectLANDFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormID
 
-// @f4 0x1403aa770
+// @f4 0x1403aa770  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -5039,11 +5039,11 @@ void* ConcreteFormFactory_TESObjectLAND_75_GetFormName(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1403aa780
+// @f4 0x1403aa780  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_TESGrass_GetItem(void* self) { return self; }
 
-// @f4 0x1403aa790
+// @f4 0x1403aa790  shared/tesforms/world/TESObjectCELL.h:1290
 extern "C" void* TESObjectCELL_Get3D(void* self);
 
 struct Mid {
@@ -5072,7 +5072,7 @@ extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t index)
     return nullptr;
 }
 
-// @f4 0x1403aa810
+// @f4 0x1403aa810  shared/tesforms/world/TESLand.h:432
 namespace ns_TESObjectLAND_GetSaveParentCell {
 class TESObjectCELL;
 
@@ -5095,7 +5095,7 @@ TESObjectCELL* TESObjectLAND::TESObjectLAND_GetSaveParentCell() const
 }
 }   // namespace ns_TESObjectLAND_GetSaveParentCell
 
-// @f4 0x1403aa820
+// @f4 0x1403aa820  shared/tesforms/world/TESLandTexture.h:85
 namespace ns_TESLandTexture_GetTextureSet {
 class BGSTextureSet;
 struct TESLandTexture {
@@ -5112,7 +5112,7 @@ BGSTextureSet* TESLandTexture::GetTextureSet() {
 }
 }   // namespace ns_TESLandTexture_GetTextureSet
 
-// @f4 0x1403aa830
+// @f4 0x1403aa830  shared/tesforms/objects/TESGrass.h:171
 namespace ns_TESGrass_GetWaveOffsetRange {
 extern float TESGrass_fWaveOffsetRange_uValue_str;
 
@@ -5122,7 +5122,7 @@ float TESGrass_GetWaveOffsetRange()
 }
 }   // namespace ns_TESGrass_GetWaveOffsetRange
 
-// @f4 0x1403aa840
+// @f4 0x1403aa840  shared/distantterrain/BGSTerrainNode.h:147
 namespace ns_BGSTerrainNode_GetX {
 struct BGSTerrainNode {
     uint64_t pManager;
@@ -5143,7 +5143,7 @@ unsigned int BGSTerrainNode::GetX() {
 }
 }   // namespace ns_BGSTerrainNode_GetX
 
-// @f4 0x1403aa850
+// @f4 0x1403aa850  shared/distantterrain/BGSTerrainNode.h:148
 namespace ns_BGSTerrainNode_GetY {
 struct BGSTerrainNode {
     uint64_t pManager;
@@ -5165,7 +5165,7 @@ unsigned int BGSTerrainNode::GetY() {
 }
 }   // namespace ns_BGSTerrainNode_GetY
 
-// @f4 0x1403aa860
+// @f4 0x1403aa860  shared/tesforms/world/TESObjectCELL.h:855
 namespace ns_TESObjectCELL_HasReferences {
 // TESObjectCELL_HasReferences: whether the 32-bit value at +0x80 is not zero.
 // src: reasoned (name unknown)
@@ -5197,7 +5197,7 @@ bool TESObjectCELL::TESObjectCELL_HasReferences()
 }
 }   // namespace ns_TESObjectCELL_HasReferences
 
-// @f4 0x1403aa870
+// @f4 0x1403aa870  bscore/BSSimpleList.inl:46
 
 extern "C" bool BSSimpleList_TESGrass_IsEmpty(TargetStruct* self)
 {
@@ -5208,7 +5208,7 @@ extern "C" bool BSSimpleList_TESGrass_IsEmpty(TargetStruct* self)
     return true;
 }
 
-// @f4 0x1403aa890
+// @f4 0x1403aa890  shared/tesforms/world/TESObjectCELL.h:1327
 namespace ns_TESObjectCELL_IsNodeCulled {
 extern uint32_t TESObjectCELL_iNodeCullFlags; // a global flag word
 
@@ -5219,7 +5219,7 @@ bool TESObjectCELL_IsNodeCulled(uint32_t aiNode)
 }
 }   // namespace ns_TESObjectCELL_IsNodeCulled
 
-// @f4 0x1403aa8a0
+// @f4 0x1403aa8a0  bsmain/BSMultiBoundAABB.h:57
 namespace ns_BSMultiBoundAABB_QCenter {
 struct BSMultiBoundAABB {
     uint64_t unk00;
@@ -5235,7 +5235,7 @@ void* BSMultiBoundAABB::QCenter() {
 }
 }   // namespace ns_BSMultiBoundAABB_QCenter
 
-// @f4 0x1403aa8b0
+// @f4 0x1403aa8b0  bsmain/BSMultiBoundAABB.h:60
 namespace ns_BSMultiBoundAABB_QHalfExtents {
 struct BSMultiBoundAABB {
     uint64_t unk00;
@@ -5253,7 +5253,7 @@ void* BSMultiBoundAABB::QHalfExtents() {
 }
 }   // namespace ns_BSMultiBoundAABB_QHalfExtents
 
-// @f4 0x1403aa8c0
+// @f4 0x1403aa8c0  gamebryo/corelibs/nimain/nismartpointer.h:82
 class SharedReferencedObject {
 public:
   virtual ~SharedReferencedObject();
@@ -5268,7 +5268,7 @@ void ReleaseSharedObjectReference(void *context,
   }
 }
 
-// @f4 0x1403aa8e0
+// @f4 0x1403aa8e0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiAlphaProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -5293,7 +5293,7 @@ void Object::NiPointer_NiAlphaProperty_Release(NiAlphaProperty* a_object)
     }
 }
 
-// @f4 0x1403aa900
+// @f4 0x1403aa900  gamebryo/corelibs/nimain/NiBound.inl:58
 namespace ns_NiBound_SetCenterAndRadius {
 struct NiPoint3;
 struct NiBound;
@@ -5324,7 +5324,7 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 }
 }   // namespace ns_NiBound_SetCenterAndRadius
 
-// @f4 0x1403aa920
+// @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiShadeProperty {
@@ -5355,14 +5355,14 @@ void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* apProp)
 }
 }   // namespace ns_BSGeometry_SetProperty
 
-// @f4 0x1403aa960
+// @f4 0x1403aa960  shared/tesforms/world/TESLandTexture.h:87
 class BGSTextureSet;
 
 void TESLandTexture::SetTextureSet(BGSTextureSet* value) {
     pTextureSet = value;
 }
 
-// @f4 0x1403aa970
+// @f4 0x1403aa970  gamebryo/corelibs/nimain/NiPoint2.inl:143
 struct Vector2
 {
     float x;
@@ -5374,7 +5374,7 @@ float NiPoint2_SqrLength(const Vector2* vector)
     return vector->x * vector->x + vector->y * vector->y;
 }
 
-// @f4 0x1403aa990
+// @f4 0x1403aa990  WindowsKits/8.0/include/um/directxpackedvector.inl:103
 // Converts a 32-bit float to a 16-bit half-precision value.
 uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
 {
@@ -5403,7 +5403,7 @@ uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
     return (uint16_t)(Result | Sign);
 }
 
-// @f4 0x1403aaa10
+// @f4 0x1403aaa10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBSMaterial_clearAndDeallocate {
 
 
@@ -5428,7 +5428,7 @@ void hkArrayBase_hknpBSMaterial_clearAndDeallocate(Array* self, hkMemoryAllocato
 }
 }   // namespace ns_hkArrayBase_hknpBSMaterial_clearAndDeallocate
 
-// @f4 0x1403aaac0
+// @f4 0x1403aaac0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpBSMaterial_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -5489,7 +5489,7 @@ public:
 template void hkArrayBase<hknpBSMaterial>::clear();
 }   // namespace ns_hkArrayBase_hknpBSMaterial_clear
 
-// @f4 0x1403aab30
+// @f4 0x1403aab30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate {
 // clearAndDeallocate: empties a Havok array of 24-byte objects with a virtual destructor and frees its buffer (the SDK's
 // hkArray::clearAndDeallocate): each element is destroyed from the last to the first, the size becomes 0, the buffer
@@ -5585,7 +5585,7 @@ public:
 template void hkArray<hknpBSMaterial>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1429cb5b0
+// @f4 0x1429cb5b0  shared/tesforms/world/TESLand.cpp:546
 namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture {
 // dynamic initializer for 'TESObjectLAND::sDefaultLandDiffuseTexture'  // src: PDB 1.10.155
 
@@ -5617,7 +5617,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture
 
-// @f4 0x1429cb610
+// @f4 0x1429cb610  shared/tesforms/world/TESLand.cpp:547
 namespace ns_init_TESObjectLAND_sDefaultLandNormalTexture {
 
 
@@ -5641,7 +5641,7 @@ void InitINISetting_sDefaultLandNormalTexture_Landscape()
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandNormalTexture
 
-// @f4 0x1429cb670
+// @f4 0x1429cb670  shared/tesforms/world/TESLand.cpp:548
 namespace ns_init_TESObjectLAND_sDefaultLandSpecularTexture {
 
 
@@ -5665,7 +5665,7 @@ void InitINISetting_sDefaultLandSpecularTexture_Landscape()
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandSpecularTexture
 
-// @f4 0x1429cb6d0
+// @f4 0x1429cb6d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESLand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5674,7 +5674,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLand, 0);
 }
 
-// @f4 0x1429cb6e0
+// @f4 0x1429cb6e0  shared/tesforms/world/TESLand.cpp:5763
 extern int LoadedLandDataCacheLock_uiLockCount;
 
 void init_LoadedLandDataCacheLock()
@@ -5682,7 +5682,7 @@ void init_LoadedLandDataCacheLock()
     LoadedLandDataCacheLock_uiLockCount = 0;
 }
 
-// @f4 0x1429cb810
+// @f4 0x1429cb810  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand {
 extern float fHk2BSScaleSC_TESLand;
 extern float fBS2HkScaleSC_TESLand;
@@ -5694,7 +5694,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESLand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand
 
-// @f4 0x1429cbe20
+// @f4 0x1429cbe20  shared/tesforms/world/TESLand.cpp:123
 namespace ns_init_sLandFactory {
 extern unsigned char sLandFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
@@ -5708,7 +5708,7 @@ void init_sLandFactory()
 }
 }   // namespace ns_init_sLandFactory
 
-// @f4 0x1429cbe50
+// @f4 0x1429cbe50  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLand {
 extern "C" float fBS2HkScaleSC_TESLand;
 extern "C" float vBS2HkScaleSC_TESLand;
@@ -5725,7 +5725,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESLand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLand
 
-// @f4 0x1429cbe80
+// @f4 0x1429cbe80  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLand {
 extern "C" float fHk2BSScaleSC_TESLand;
 extern "C" float vHk2BSScaleSC_TESLand;

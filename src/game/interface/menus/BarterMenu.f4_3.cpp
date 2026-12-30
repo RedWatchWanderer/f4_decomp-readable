@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "types/BGSInventoryItem.h"
 
-// @f4 0x140affb60
+// @f4 0x140affb60  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

@@ -5,7 +5,7 @@
 #include "types/XAPO_REGISTRATION_PROPERTIES.h"
 #include "types/CXAPOBase.h"
 
-// @f4 0x141b00f54
+// @f4 0x141b00f54  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:215
 
 
 extern "C" void* (*imp_CoTaskMemAlloc)(uint64_t size);
@@ -24,7 +24,7 @@ int32_t CXAPOBase_GetRegistrationProperties(CXAPOBase* self, XAPO_REGISTRATION_P
     return status;
 }
 
-// @f4 0x141b00fe8
+// @f4 0x141b00fe8  dxsdk/audio/shared/channelmatrix.cpp:120
 extern "C" float (__stdcall *imp_floorf)(float);
 
 float NORMANG(float ang)
@@ -32,7 +32,7 @@ float NORMANG(float ang)
     return ang - imp_floorf(ang / 360.0f) * 360.0f;
 }
 
-// @f4 0x141b01690
+// @f4 0x141b01690  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:947
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void* memory);
 
 struct CXAPOParametersBase {

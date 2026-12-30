@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141dedde0
+// @f4 0x141dedde0  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:98
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbClientCharacterState_ctor(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbClientCharacterState(void* apThis)
 		hkbClientCharacterState_ctor(apThis);
 }
 
-// @f4 0x141dede00
+// @f4 0x141dede00  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:104
 namespace ns_cleanupLoadedObjecthkbClientCharacterState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbClientCharacterState(hkbClientCharacterState* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbClientCharacterState
 
-// @f4 0x141dede10
+// @f4 0x141dede10  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:108
 namespace ns_getVtablehkbClientCharacterState {
 // src: REASONED 0x141dede10
 //
@@ -64,7 +64,7 @@ void* getVtablehkbClientCharacterState()
 }
 }   // namespace ns_getVtablehkbClientCharacterState
 
-// @f4 0x142b03d40
+// @f4 0x142b03d40  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:88
 extern unsigned char hkbClientCharacterStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbClientCharacterStateClass[];
@@ -76,7 +76,7 @@ void init_hkbClientCharacterStateClass()
     hkClass_ctor(hkbClientCharacterStateClass, "hkbClientCharacterState", hkReferencedObjectClass_2, 288, 0, 0, 0, 0, hkbClientCharacterStateClass_Members, 21, 0, 0, 0, 2);
 }
 
-// @f4 0x142b03db0
+// @f4 0x142b03db0  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:130
 extern const char* hkbClientCharacterStateTypeInfo;
 extern const char* hkbClientCharacterStateTypeInfo_m_scopedName;
 extern void* hkbClientCharacterStateTypeInfo_m_finishLoadedObjectFunction;

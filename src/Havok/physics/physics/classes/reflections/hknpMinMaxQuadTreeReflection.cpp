@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a1c0
+// @f4 0x141e0a1c0  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:62
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_staticClass {
 extern unsigned char hknpMinMaxQuadTreeMinMaxLevelClass[];
 
@@ -14,7 +14,7 @@ void* hknpMinMaxQuadTree_MinMaxLevel_staticClass()
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_staticClass
 
-// @f4 0x141e0a1d0
+// @f4 0x141e0a1d0  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:117
 namespace ns_hknpMinMaxQuadTree_staticClass {
 extern unsigned char hknpMinMaxQuadTreeClass[];
 
@@ -24,14 +24,14 @@ void* hknpMinMaxQuadTree_staticClass()
 }
 }   // namespace ns_hknpMinMaxQuadTree_staticClass
 
-// @f4 0x141e0a1e0
+// @f4 0x141e0a1e0  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:69
 namespace ns_finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel() {
 }
 }   // namespace ns_finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel
 
-// @f4 0x141e0a1f0
+// @f4 0x141e0a1f0  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel {
 // src: PC_PDB_2019 0x141e0a1f0
 
@@ -70,19 +70,19 @@ void cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel(MinMaxLevelArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel
 
-// @f4 0x141e0a260
+// @f4 0x141e0a260  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:124
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpMinMaxQuadTree() {
 }
 
-// @f4 0x141e0a270
+// @f4 0x141e0a270  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:130
 namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree {
 extern "C" void hknpMinMaxQuadTree_dtor(void* self);
 // src: PC_PDB_2019 0x141e0a270
 void cleanupLoadedObjecthknpMinMaxQuadTree(void* p) { hknpMinMaxQuadTree_dtor(p); }
 }   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree
 
-// @f4 0x141e0a280
+// @f4 0x141e0a280  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.inl:26
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_ctor {
 struct MinMaxLevel
 {
@@ -95,7 +95,7 @@ void* MinMaxLevel::hknpMinMaxQuadTree_MinMaxLevel_ctor()
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_ctor
 
-// @f4 0x141e0a290
+// @f4 0x141e0a290  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.h:29
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_new {
 // src: PC_PDB_2019 0x141e0a290
 namespace hknpMinMaxQuadTree {
@@ -111,7 +111,7 @@ void * hknpMinMaxQuadTree::MinMaxLevel::operator new(unsigned __int64, void * ar
 }
 }   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_new
 
-// @f4 0x141e0a2a0
+// @f4 0x141e0a2a0  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.h:56
 namespace ns_hknpMinMaxQuadTree_operator_new {
 // src: PC_PDB_2019 0x141e0a2a0
 class hknpMinMaxQuadTree {
@@ -125,7 +125,7 @@ void * hknpMinMaxQuadTree::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_hknpMinMaxQuadTree_operator_new
 
-// @f4 0x141e0a2b0
+// @f4 0x141e0a2b0  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.h:56
 namespace ns_hknpMinMaxQuadTree_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -170,7 +170,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hknpMinMaxQuadTree_scalar_deleting_dtor
 
-// @f4 0x142b13150
+// @f4 0x142b13150  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:114
 namespace ns_init_hknpMinMaxQuadTreeClass {
 class hkClass;
 class hkClassEnum;
@@ -194,7 +194,7 @@ void init_hknpMinMaxQuadTreeClass()
 }
 }   // namespace ns_init_hknpMinMaxQuadTreeClass
 
-// @f4 0x142b131b0
+// @f4 0x142b131b0  Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection.cpp:59
 namespace ns_init_hknpMinMaxQuadTreeMinMaxLevelClass {
 extern unsigned char hknpMinMaxQuadTree_MinMaxLevelClass_Members[];
 extern unsigned char hknpMinMaxQuadTreeMinMaxLevelClass[];

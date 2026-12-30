@@ -10,7 +10,7 @@
 #include "shared/HandleManager.h"
 #include "types/IMovementSetSprinting.h"
 
-// @f4 0x140f398f0
+// @f4 0x140f398f0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:140
 // Starts the sprint action when the agent wants to sprint and the path ahead allows it, and stops it again when the
 // actor can no longer run or the path is no longer good for sprinting.
 

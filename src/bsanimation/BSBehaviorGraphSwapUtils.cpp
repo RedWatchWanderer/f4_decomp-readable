@@ -14,7 +14,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "shared/SubgraphHandle.h"
 
-// @f4 0x1416fcb70
+// @f4 0x1416fcb70  bsanimation/BSBehaviorGraphSwapUtils.cpp:124
 namespace ns_BSBehaviorGraphSwapUtils_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_StateMachineDefaultConstruction[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
@@ -29,7 +29,7 @@ void BSBehaviorGraphSwapUtils_InitSDM()
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_InitSDM
 
-// @f4 0x1416fcba0
+// @f4 0x1416fcba0  bsanimation/BSBehaviorGraphSwapUtils.cpp:129
 namespace ns_BSBehaviorGraphSwapUtils_KillSDM {
 uint64_t hkbGenerator_dtor(uint64_t);
 uint64_t hkbStateMachine_dtor(uint64_t);
@@ -49,7 +49,7 @@ void BSBehaviorGraphSwapUtils_KillSDM()
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_KillSDM
 
-// @f4 0x1416fcbe0
+// @f4 0x1416fcbe0  bsanimation/BSBehaviorGraphSwapUtils.cpp:135
 namespace ns_BSBehaviorGraphSwapUtils_GetTemplateStateMachine {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
@@ -60,7 +60,7 @@ unsigned __int64 BSBehaviorGraphSwapUtils_GetTemplateStateMachine()
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_GetTemplateStateMachine
 
-// @f4 0x1416fcc00
+// @f4 0x1416fcc00  bsanimation/BSBehaviorGraphSwapUtils.cpp:142
 namespace ns_BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap {
 struct Object;
 
@@ -108,7 +108,7 @@ void BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap(void* arCharacte
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_OncePerLoadSetUpBehaviorGraphSwap
 
-// @f4 0x1416fcc70
+// @f4 0x1416fcc70  bsanimation/BSBehaviorGraphSwapUtils.cpp:155
 namespace ns_BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance {
 struct StackObj20
 {
@@ -148,7 +148,7 @@ int BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance(void* arCharacter
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_InitializeBehaviorSwapForInstance
 
-// @f4 0x1416fccd0
+// @f4 0x1416fccd0  bsanimation/BSBehaviorGraphSwapUtils.cpp:169
 namespace ns_BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState {
 struct Target;
 struct Registry;
@@ -246,7 +246,7 @@ bool hkbCharacter::BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState() co
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState
 
-// @f4 0x1416fcd20
+// @f4 0x1416fcd20  bsanimation/BSBehaviorGraphSwapUtils.cpp:180
 namespace ns_BSBehaviorGraphSwapUtils_GetIDForContext {
 struct BehaviorGraphProjectData // src: PDB 1.10.155
 {
@@ -334,7 +334,7 @@ bool GetIDForContext(const hkbContext& arContext, SubgraphIdentifier& arIdentifi
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_GetIDForContext
 
-// @f4 0x1416fcde0
+// @f4 0x1416fcde0  bsanimation/BSBehaviorGraphSwapUtils.cpp:201
 namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphIDToHandle {
 
 
@@ -360,7 +360,7 @@ bool BSBehaviorGraphSwapUtils::ConvertFromSubGraphIDToHandle(SubgraphIdentifier 
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphIDToHandle
 
-// @f4 0x1416fce30
+// @f4 0x1416fce30  bsanimation/BSBehaviorGraphSwapUtils.cpp:210
 namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID {
 struct Handle {
     uint64_t value;
@@ -379,7 +379,7 @@ bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const uint64_t* self
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID
 
-// @f4 0x1416fce90
+// @f4 0x1416fce90  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -390,7 +390,7 @@ bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValu
 	return false;
 }
 
-// @f4 0x1416fcf20
+// @f4 0x1416fcf20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -410,7 +410,7 @@ bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call(void* context, Manag
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call
 
-// @f4 0x1416fcf70
+// @f4 0x1416fcf70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -430,7 +430,7 @@ bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl
 
-// @f4 0x1416fd050
+// @f4 0x1416fd050  bsanimation/BSBehaviorGraphSwapUtils.cpp:106
 namespace ns_StateMachineDefaultConstruction_ctor {
 void hkbStateMachine_ctor(void* self) throw();
 void hkbReferencePoseGenerator_ctor(void* self) throw();
@@ -499,7 +499,7 @@ void StateMachineDefaultConstruction_dtor(StateMachineDefaultConstruction* apThi
 }
 }   // namespace ns_StateMachineDefaultConstruction_dtor
 
-// @f4 0x1416fd190
+// @f4 0x1416fd190  bsanimation/BSBehaviorGraphSwapUtils.cpp:82
 namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call {
 struct BehaviorGraph;
 struct BehaviorGraphManager;
@@ -536,7 +536,7 @@ void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphS
 }
 }   // namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call
 
-// @f4 0x1416fd1e0
+// @f4 0x1416fd1e0  bsanimation/BSBehaviorGraphSwapUtils.cpp:36
 void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
@@ -678,7 +678,7 @@ void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultCo
 }
 }   // namespace ns_StateMachineDefaultConstruction_scalar_deleting_dtor
 
-// @f4 0x1416fd370
+// @f4 0x1416fd370  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy {
 struct StateMachineDefaultConstruction;
 
@@ -713,7 +713,7 @@ void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(State
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy
 
-// @f4 0x1416fd3a0
+// @f4 0x1416fd3a0  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_StateMachineDefaultConstruction[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 void* StateMachineDefaultConstruction_ctor(void*);
@@ -726,7 +726,7 @@ void BSTSingletonSDM_InitSDM_StateMachineDefaultConstruction()
     }
 }
 
-// @f4 0x1416fd3d0
+// @f4 0x1416fd3d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_StateMachineDefaultConstruction {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_StateMachineDefaultConstruction[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
@@ -741,7 +741,7 @@ void BSTSingletonSDMBase_InitSDM_StateMachineDefaultConstruction()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_StateMachineDefaultConstruction
 
-// @f4 0x1416fd400
+// @f4 0x1416fd400  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction {
 uint64_t hkbGenerator_dtor(uint64_t);
 uint64_t hkbStateMachine_dtor(uint64_t);
@@ -761,7 +761,7 @@ void BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_StateMachineDefaultConstruction
 
-// @f4 0x1416fd440
+// @f4 0x1416fd440  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction {
 uint64_t hkbGenerator_dtor(uint64_t);
 uint64_t hkbStateMachine_dtor(uint64_t);
@@ -781,7 +781,7 @@ void BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_StateMachineDefaultConstruction
 
-// @f4 0x142ae0fd0
+// @f4 0x142ae0fd0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -791,7 +791,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSBehaviorGraphSwapUtils);
 }
 
-// @f4 0x142ae0fe0
+// @f4 0x142ae0fe0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSBehaviorGraphSwapUtils {
 extern unsigned char EmptyIdentifierSC_BSBehaviorGraphSwapUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);

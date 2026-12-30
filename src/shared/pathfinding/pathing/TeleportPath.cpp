@@ -15,7 +15,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ParentSpaceNode.h"
 
-// @f4 0x14077ff40
+// @f4 0x14077ff40  shared/pathfinding/pathing/TeleportPath.cpp:18
 namespace ns_TeleportPath_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -47,7 +47,7 @@ TeleportPath::TeleportPath() : valid(false)
 }
 }   // namespace ns_TeleportPath_ctor
 
-// @f4 0x14077ff90
+// @f4 0x14077ff90  shared/pathfinding/pathing/TeleportPath.cpp:30
 namespace ns_TeleportPath_ctor_2 {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -87,7 +87,7 @@ extern "C" TeleportPath* TeleportPath_ctor_2(TeleportPath* self, TeleportPath* a
 }
 }   // namespace ns_TeleportPath_ctor_2
 
-// @f4 0x140780030
+// @f4 0x140780030  shared/pathfinding/pathing/TeleportPath.cpp:24
 namespace ns_TeleportPath_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -121,7 +121,7 @@ void TeleportPath_dtor(TeleportPath* pair)
 }
 }   // namespace ns_TeleportPath_dtor
 
-// @f4 0x1407800a0
+// @f4 0x1407800a0  shared/pathfinding/pathing/TeleportPath.cpp:41
 struct Part
 {
     void BSTArray_CopyTo_TeleportLink(Part* target) const; // copies into the target
@@ -159,7 +159,7 @@ Record* Record::TeleportPath_operator_assign(const Record* source)
     return this;
 }
 
-// @f4 0x140780110
+// @f4 0x140780110  shared/pathfinding/pathing/TeleportPath.cpp:53
 // A BSTArray: allocator then base.
 struct Array
 {
@@ -185,7 +185,7 @@ void Object::TeleportPath_Clear()
     unk48 = false;
 }
 
-// @f4 0x140780300
+// @f4 0x140780300  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportPath_lambda_c140cca9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -199,7 +199,7 @@ bool TeleportPath_lambda_c140cca9_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_TeleportPath_lambda_c140cca9_operator_call
 
-// @f4 0x140780380
+// @f4 0x140780380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TeleportPath_lambda_41ef18d4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -213,7 +213,7 @@ bool TeleportPath_lambda_41ef18d4_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_TeleportPath_lambda_41ef18d4_operator_call
 
-// @f4 0x140780410
+// @f4 0x140780410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportPath_lambda_ad5c88d4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -233,7 +233,7 @@ bool TeleportPath_lambda_ad5c88d4_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TeleportPath_lambda_ad5c88d4_operator_call
 
-// @f4 0x140780460
+// @f4 0x140780460  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -251,7 +251,7 @@ bool TeleportPath_lambda_ad5c88d4_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x1407804e0
+// @f4 0x1407804e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportPath_lambda_878b6190_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -264,7 +264,7 @@ bool TeleportPath_lambda_878b6190_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TeleportPath_lambda_878b6190_operator_call
 
-// @f4 0x140780500
+// @f4 0x140780500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TeleportPath_lambda_878b6190_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -278,7 +278,7 @@ bool TeleportPath_lambda_878b6190_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TeleportPath_lambda_878b6190_helper_func_cdecl
 
-// @f4 0x140780530
+// @f4 0x140780530  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_ParentSpaceNode {
 class TESWorldSpace;
 
@@ -363,7 +363,7 @@ bool BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::CopyTo<ParentSpaceNode, B
 }
 }   // namespace ns_BSTArray_CopyTo_ParentSpaceNode
 
-// @f4 0x140780690
+// @f4 0x140780690  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_TeleportLink {
 
 // The game's NiPoint3 has its own copy assignment; the shared header leaves it out, so it is written here.
@@ -466,7 +466,7 @@ bool BSTArray<TeleportLink, BSTArrayHeapAllocator>::CopyTo<TeleportLink, BSTArra
 }
 }   // namespace ns_BSTArray_CopyTo_TeleportLink
 
-// @f4 0x140780800
+// @f4 0x140780800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -480,7 +480,7 @@ Obj* BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140780820
+// @f4 0x140780820  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -494,7 +494,7 @@ Obj* BSTArray_TeleportLink_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140780860
+// @f4 0x140780860  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_dtor {
 struct ArrayStorage
 {
@@ -529,7 +529,7 @@ void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_dtor(HeapArray* array)
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1407808a0
+// @f4 0x1407808a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_dtor {
 struct TeleportLink;  // TeleportLink
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -554,7 +554,7 @@ void TeleportLinkArray::BSTArray_TeleportLink_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1407809c0
+// @f4 0x1407809c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetSize {
 struct ParentSpaceNode;  // ParentSpaceNode
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -592,7 +592,7 @@ bool ParentSpaceNodeArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140780a50
+// @f4 0x140780a50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize {
 struct TeleportLink;  // TeleportLink
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -630,7 +630,7 @@ bool TeleportLinkArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142a65ba0
+// @f4 0x142a65ba0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath();
 void atexit_atonexit(void (*cleanup)());
@@ -642,7 +642,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath
 
-// @f4 0x142a65bb0
+// @f4 0x142a65bb0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath();
 void atexit_atonexit(void (*cleanup)());
 
@@ -652,7 +652,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath);
 }
 
-// @f4 0x142a65bc0
+// @f4 0x142a65bc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TeleportPath[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

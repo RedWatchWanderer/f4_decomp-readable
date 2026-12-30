@@ -13,7 +13,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/INSTANCE_FILTER.h"
 
-// @f4 0x14004a8d0
+// @f4 0x14004a8d0  shared/formcomponents/BGSMod_Container.cpp:751
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSMod_Container_MakeInstance {
@@ -510,7 +510,7 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14004baa0
+// @f4 0x14004baa0  shared/formcomponents/BGSMod_Container.cpp:491
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSMod_CollectModsFromModInstance {

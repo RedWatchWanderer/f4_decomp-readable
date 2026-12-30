@@ -4,13 +4,13 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141e01500
+// @f4 0x141e01500  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:84
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSkinOperatorBoneInfluence()
 {
 }
 
-// @f4 0x141e01550
+// @f4 0x141e01550  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:153
 namespace ns_cleanupLoadedObjecthclSkinOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void cleanupLoadedObjecthclSkinOperator(hclSkinOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclSkinOperator
 
-// @f4 0x141e015c0
+// @f4 0x141e015c0  Havok/cloth/cloth/operator/skin/hclSkinOperator.h:173
 // The default constructor of hclSkinOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (8).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -64,7 +64,7 @@ hclSkinOperator::hclSkinOperator()
     type = 8;
 }
 
-// @f4 0x141e01600
+// @f4 0x141e01600  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -85,7 +85,7 @@ void hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor(hkArray
 }
 }   // namespace ns_hkArray_hclSkinOperator_BoneInfluence_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e01680
+// @f4 0x141e01680  Havok/cloth/cloth/operator/skin/hclSkinOperator.h:37
 namespace ns_hclSkinOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -135,7 +135,7 @@ void* DeletehclSkinOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSkinOperator_scalar_deleting_dtor
 
-// @f4 0x141e01730
+// @f4 0x141e01730  Havok/common/base/container/array/hkarray.inl:169
 typedef unsigned short Element;
 struct Allocator {
     virtual void slot0();
@@ -159,7 +159,7 @@ void Array::hkArrayBase_hclSkinOperator_BoneInfluence_clearAndDeallocate(Allocat
     capacity = 0x80000000;
 }
 
-// @f4 0x141e017a0
+// @f4 0x141e017a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclSkinOperator {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -180,7 +180,7 @@ void hkArray_clearAndDeallocate_hclSkinOperator(hkArray48* self) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclSkinOperator
 
-// @f4 0x142b0e810
+// @f4 0x142b0e810  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:74
 extern unsigned char hclSkinOperator_BoneInfluenceClass_Members[];
 extern unsigned char hclSkinOperatorBoneInfluenceClass[];
 
@@ -191,7 +191,7 @@ void init_hclSkinOperatorBoneInfluenceClass()
     hkClass_ctor(hclSkinOperatorBoneInfluenceClass, "hclSkinOperatorBoneInfluence", 0, 2, 0, 0, 0, 0, hclSkinOperator_BoneInfluenceClass_Members, 2, 0, 0, 0, 2);
 }
 
-// @f4 0x142b0e880
+// @f4 0x142b0e880  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:137
 extern unsigned char hclSkinOperatorEnums[];
 extern unsigned char hclSkinOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
@@ -204,7 +204,7 @@ void init_hclSkinOperatorClass()
     hkClass_ctor(hclSkinOperatorClass, "hclSkinOperator", hclOperatorClass, 120, 0, 0, hclSkinOperatorEnums, 1, hclSkinOperatorClass_Members, 16, 0, 0, 0, 4);
 }
 
-// @f4 0x142b0e8f0
+// @f4 0x142b0e8f0  Havok/cloth/cloth/classes/reflections/hclSkinOperatorReflection.cpp:179
 extern const void* hclSkinOperatorTypeInfo;
 extern const void* hclSkinOperatorTypeInfo_m_scopedName;
 extern void (*hclSkinOperatorTypeInfo_m_finishLoadedObjectFunction)();

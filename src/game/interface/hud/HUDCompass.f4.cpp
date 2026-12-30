@@ -27,7 +27,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a1be10
+// @f4 0x140a1be10  game/interface/hud/HUDCompass.cpp:123
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -446,7 +446,7 @@ void HUDCompassBase::ProcessCompassMarkerFunctor() {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a1c990
+// @f4 0x140a1c990  game/interface/hud/HUDCompass.cpp:42
 namespace ns_HUDCompass_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -557,7 +557,7 @@ HUDCompass::HUDCompass(const Scaleform::GFx::Value& arFlashObject, const char* a
 }
 }   // namespace ns_HUDCompass_ctor
 
-// @f4 0x140a1d1e0
+// @f4 0x140a1d1e0  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -831,7 +831,7 @@ HUDCompassMarker& BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDCompa
 }
 }   // namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker
 
-// @f4 0x142a789f0
+// @f4 0x142a789f0  game/interface/hud/HUDCompass.cpp:37
 namespace ns_init_bShowCompass {
 // src: PC_PDB_2019 0x142a789f0: bShowCompass. One definition, two functions: its dynamic initializer 0x142a789f0 and its atexit
 // destructor 0x142bc8280.

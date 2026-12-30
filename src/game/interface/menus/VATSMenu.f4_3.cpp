@@ -14,7 +14,7 @@
 #include "types/BGSConstructibleObject.h"
 #include "types/BGSBodyPart.h"
 
-// @f4 0x140bd69b0
+// @f4 0x140bd69b0  game/interface/menus/VATSMenu.cpp:1313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_VATSMenuPrivate_VatsMenuObj_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS

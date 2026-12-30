@@ -13,7 +13,7 @@
 #include "BSTArray_inst.h"
 #include "enums/ARCHIVE_TYPE.h"
 
-// @f4 0x141b4ec90
+// @f4 0x141b4ec90  bssystem/FileFinder.cpp:54
 namespace ns_FileFinder_ctor {
 class FileFinder;
 // The singleton being built: two base subobjects.  src: reasoned name
@@ -65,7 +65,7 @@ void* FileFinder_ctor(FileFinder* self, void* apBasePath, void* aiFileLogging, b
 }
 }   // namespace ns_FileFinder_ctor
 
-// @f4 0x141b4ef00
+// @f4 0x141b4ef00  bssystem/FileFinder.cpp:153
 void FileFinder_GetFile_2(void*, void*, void*, int);
 
 void FileFinder_GetFile(void* apArg1, void* apArg2, void* apArg3)
@@ -73,7 +73,7 @@ void FileFinder_GetFile(void* apArg1, void* apArg2, void* apArg3)
     FileFinder_GetFile_2(apArg1, apArg2, apArg3, 0xffff);
 }
 
-// @f4 0x141b4f240
+// @f4 0x141b4f240  bssystem/FileFinder.cpp:595
 namespace ns_FileFinder_BuildFileList {
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -126,7 +126,7 @@ UnkResult* FileFinder_BuildFileList(const char* apSearchName, const char* apBase
 }
 }   // namespace ns_FileFinder_BuildFileList
 
-// @f4 0x141b4f5b0
+// @f4 0x141b4f5b0  bssystem/FileFinder.cpp:690
 namespace ns_FileFinder_DeleteFileNameList {
 struct Object;
 struct Object2;
@@ -228,7 +228,7 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
 }
 }   // namespace ns_FileFinder_DeleteFileNameList
 
-// @f4 0x141b4f6e0
+// @f4 0x141b4f6e0  bssystem/FileFinder.cpp:270
 int FileFinder_LookForFile(void* context, const char* path, uint32_t flags, uint32_t limit);
 
 int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t flags, uint32_t limit)
@@ -263,7 +263,7 @@ int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t f
     return result;
 }
 
-// @f4 0x141b4f930
+// @f4 0x141b4f930  bssystem/FileFinder.cpp:709
 namespace ns_FileFinder_GetFileTime {
 struct Target;
 // A handle written by the query.
@@ -300,7 +300,7 @@ void Object::FileFinder_GetFileTime(_FILETIME* arFileTime)
 }
 }   // namespace ns_FileFinder_GetFileTime
 
-// @f4 0x141b4f980
+// @f4 0x141b4f980  bssystem/FileFinder.cpp:717
 namespace ns_FileFinder_GetFileTime_uint {
 struct Target;
 // A handle written by the query.
@@ -337,7 +337,7 @@ void Object::FileFinder_GetFileTime_uint(_FILETIME* arFileTime, int aiArchiveTyp
 }
 }   // namespace ns_FileFinder_GetFileTime_uint
 
-// @f4 0x141b4f9d0
+// @f4 0x141b4f9d0  bssystem/FileFinder.cpp:730
 class FileFinder {
 public:
     static void CombineFileNames(char* apBase, char* apAddition, char* apOutput);
@@ -376,7 +376,7 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
     }
 }
 
-// @f4 0x141b4fb50
+// @f4 0x141b4fb50  bssystem/FileFinder.cpp:458
 namespace ns_FileFinder_LookForFile {
 
 enum ARCHIVE_TYPE
@@ -445,7 +445,7 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
 }
 }   // namespace ns_FileFinder_LookForFile
 
-// @f4 0x141b4fcb0
+// @f4 0x141b4fcb0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_char {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -466,7 +466,7 @@ uint32_t BSTArray_char_BSTArrayHeapAllocator_Add_char(PointerArray* array, void*
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Add_char
 
-// @f4 0x141b4fd10
+// @f4 0x141b4fd10  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFixedString_BSTArrayHeapAllocator {
 struct BSFixedString;  // BSFixedString
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -488,7 +488,7 @@ void AllocateSufficient(BSFixedStringArray& arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_BSFixedString_BSTArrayHeapAllocator
 
-// @f4 0x141b4fd80
+// @f4 0x141b4fd80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -510,7 +510,7 @@ RecordArray* BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder(RecordArray* se
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder
 
-// @f4 0x141b4fda0
+// @f4 0x141b4fda0  bscore/BSSimpleList.inl:40
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -534,7 +534,7 @@ void BSSimpleList_char_dtor_FileFinder(ListNode* list)
     list->field_0 = 0;
 }
 
-// @f4 0x141b4fe40
+// @f4 0x141b4fe40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_dtor_FileFinder {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -581,7 +581,7 @@ void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(void* apArg1, int apArg2
 }
 }   // namespace ns_BSSimpleList_char_scalar_deleting_dtor_FileFinder
 
-// @f4 0x141b4fef0
+// @f4 0x141b4fef0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_FileFinder {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -597,7 +597,7 @@ uint32_t CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_AddUninitialized()
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_AddUninitialized_FileFinder
 
-// @f4 0x141b4ff40
+// @f4 0x141b4ff40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_FileFinder {
 // BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
 // then the element count.  src: modding community (array layout)
@@ -616,7 +616,7 @@ void BSTArray_char_BSTArrayHeapAllocator_Clear(BSTArrayOfPointerEntries* self, b
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_Clear_FileFinder
 
-// @f4 0x141b4ffa0
+// @f4 0x141b4ffa0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_FileFinder {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -629,7 +629,7 @@ void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t
 }
 }   // namespace ns_BSTArray_char_BSTArrayHeapAllocator_MoveItems_FileFinder
 
-// @f4 0x141b50000
+// @f4 0x141b50000  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_char_RemoveAll_FileFinder {
 
 struct ItemList
@@ -659,7 +659,7 @@ void BSSimpleList_char_RemoveAll_FileFinder(ItemList* list, NodeCallback apDeall
 }
 }   // namespace ns_BSSimpleList_char_RemoveAll_FileFinder
 
-// @f4 0x141b50090
+// @f4 0x141b50090  bscore/BSTArray.inl:1146
 // Removes count items from index on in an array of pointers without keeping the order: the gap is filled from
 // the end of the array.
 
@@ -684,7 +684,7 @@ void ItemArray::BSTArray_char_BSTArrayHeapAllocator_RemoveFast_FileFinder(uint32
     items.size -= count;
 }
 
-// @f4 0x141b500f0
+// @f4 0x141b500f0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_char_RemoveHead_FileFinder {
 extern "C" void BSSimpleList_char_dtor_FileFinder(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -724,7 +724,7 @@ extern "C" void BSSimpleList_char_RemoveHead_FileFinder(List* self, void (*apDea
 }
 }   // namespace ns_BSSimpleList_char_RemoveHead_FileFinder
 
-// @f4 0x141b50170
+// @f4 0x141b50170  bssystem/FileFinder.h:183
 namespace ns_FileFinder_RemovePath {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

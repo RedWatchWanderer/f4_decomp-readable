@@ -4,7 +4,7 @@
 #include <vector>
 #include <set>
 
-// @f4 0x1414a1000
+// @f4 0x1414a1000  jsoncpp/src/lib_json/jsoncpp.cpp:4468
 namespace ns_Json_StyledWriter_unindent {
 // src: PC_PDB_2019 0x1414a1000
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::unindent)
@@ -37,7 +37,7 @@ void StyledWriter::unindent() {
 }
 }   // namespace ns_Json_StyledWriter_unindent
 
-// @f4 0x1414a1070
+// @f4 0x1414a1070  VC/ios:355
 struct Record_1414a1070 { unsigned char unknown[0x18]; unsigned flags; };
 
 Record_1414a1070* std_uppercase(Record_1414a1070* self)
@@ -46,7 +46,7 @@ Record_1414a1070* std_uppercase(Record_1414a1070* self)
     return self;
 }
 
-// @f4 0x1414a1080
+// @f4 0x1414a1080  jsoncpp/src/lib_json/jsoncpp.cpp:2108
 namespace ns_Json_CharReaderBuilder_validate {
 // src: PC_PDB_2019 0x1414a1080
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (CharReaderBuilder::validate)
@@ -155,7 +155,7 @@ bool CharReaderBuilder::validate(Value* invalid) const {
 }
 }   // namespace ns_Json_CharReaderBuilder_validate
 
-// @f4 0x1414a1430
+// @f4 0x1414a1430  jsoncpp/src/lib_json/jsoncpp.cpp:5057
 namespace ns_Json_StreamWriterBuilder_validate {
 // src: PC_PDB_2019 0x1414a1430
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StreamWriterBuilder::validate)

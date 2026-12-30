@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include "types/hclShape.h"
 
-// @f4 0x141ec0250
+// @f4 0x141ec0250  Havok/cloth/cloth/collide/hclCollidable.inl:48
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 // hclCollidable_stepForward: 390 bytes.

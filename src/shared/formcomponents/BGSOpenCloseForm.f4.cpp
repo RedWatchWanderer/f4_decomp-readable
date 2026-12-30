@@ -19,7 +19,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x1401430f0
+// @f4 0x1401430f0  shared/formcomponents/BGSOpenCloseForm.cpp:656
 namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool {
 class TESObjectREFR;
 extern NiRTTI BSAutoCloseController_ms_RTTI;
@@ -255,7 +255,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR *apAnimRef, bool abOpen) {
 }
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool
 
-// @f4 0x1401435d0
+// @f4 0x1401435d0  shared/formcomponents/BGSOpenCloseForm.cpp:410
 typedef uint64_t vfunc_t(...);
 
 
@@ -322,7 +322,7 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     return;
 }
 
-// @f4 0x140143c30
+// @f4 0x140143c30  shared/formcomponents/BGSOpenCloseForm.cpp:781
 namespace ns_BGSOpenCloseForm_DoSetOpenState {
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {
@@ -849,7 +849,7 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
 }
 }   // namespace ns_BGSOpenCloseForm_DoSetOpenState
 
-// @f4 0x140145990
+// @f4 0x140145990  shared/formcomponents/BGSOpenCloseForm.cpp:246
 namespace ns_BSAutoCloseController_Update {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -1010,14 +1010,14 @@ void BSAutoCloseController::Update(NiUpdateData&)
 }
 }   // namespace ns_BSAutoCloseController_Update
 
-// @f4 0x1429aafe0
+// @f4 0x1429aafe0  shared/formcomponents/BGSOpenCloseForm.cpp:45
 namespace ns_init_bAnimateDoorPhysics {
 // src: PC_PDB_2019 0x1429aafe0: bAnimateDoorPhysics. One definition, two functions: its dynamic initializer 0x1429aafe0 and its atexit
 // destructor 0x142b574c0.
 SettingT<INISettingCollection> bAnimateDoorPhysics("bAnimateDoorPhysics:General", false);
 }   // namespace ns_init_bAnimateDoorPhysics
 
-// @f4 0x1429ab040
+// @f4 0x1429ab040  shared/formcomponents/BGSOpenCloseForm.cpp:46
 namespace ns_init_fAutoCloseDelay {
 // src: PC_PDB_2019 0x1429ab040: fAutoCloseDelay. One definition, two functions: its dynamic initializer 0x1429ab040 and its atexit
 // destructor 0x142b57500.

@@ -7,7 +7,7 @@
 #include "shared/Member40_Object.h"
 #include "shared/ObjectSlot.h"
 
-// @f4 0x142301c10
+// @f4 0x142301c10  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor {
 struct Object;
 
@@ -26,7 +26,7 @@ Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned 
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor
 
-// @f4 0x142301c40
+// @f4 0x142301c40  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_768_ctor {
 struct Object;
 
@@ -45,7 +45,7 @@ Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned _
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_768_ctor
 
-// @f4 0x142301c70
+// @f4 0x142301c70  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_1024_ctor {
 struct Object;
 
@@ -64,7 +64,7 @@ Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned 
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_1024_ctor
 
-// @f4 0x142301ca0
+// @f4 0x142301ca0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor {
 struct Object;
 
@@ -83,7 +83,7 @@ Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned 
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor
 
-// @f4 0x142301cd0
+// @f4 0x142301cd0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(ObjectSlot* slot, void* replacement)
@@ -94,7 +94,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(Ob
     return slot;
 }
 
-// @f4 0x142301d10
+// @f4 0x142301d10  Scaleform/gfx/GFx_ImageSupport.h:116
 namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor {
 struct ImageDecoder;
 struct ImageUpdateSync;
@@ -155,7 +155,7 @@ MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlib
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor
 
-// @f4 0x142301db0
+// @f4 0x142301db0  Scaleform/gfx/GFx_ImageSupport.cpp:108
 namespace ns_Scaleform_GFx_Params_ctor {
 struct Params;
 struct Object2;
@@ -250,7 +250,7 @@ Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width,
 }
 }   // namespace ns_Scaleform_GFx_Params_ctor
 
-// @f4 0x142301f60
+// @f4 0x142301f60  Scaleform/gfx/GFx_ImageSupport.cpp:564
 namespace ns_Scaleform_GFx_ZlibImageSource_ctor {
 struct ZlibImageSource;
 struct Arg3;
@@ -433,7 +433,7 @@ uint64_t Scaleform_GFx_Params_dtor(uint64_t self)
     return Scaleform_Render_ImageScanlineBufferImpl_dtor(self);
 }
 
-// @f4 0x1423021c0
+// @f4 0x1423021c0  Scaleform/gfx/GFx_ImageSupport.h:92
 namespace ns_Scaleform_GFx_ZlibImageSource_dtor {
 extern const void* const Scaleform_GFx_ZlibImageSource_vftable[];  // this class's vtable (no RTTI name in the executable)
 
@@ -604,7 +604,7 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSou
 }
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor
 
-// @f4 0x1423025a0
+// @f4 0x1423025a0  Scaleform/gfx/GFx_ImageSupport.cpp:569
 namespace ns_Scaleform_GFx_ZlibImageSource_Decode {
 namespace Scaleform {
 typedef struct {
@@ -713,25 +713,25 @@ bool ZlibImageSource::Decode(Render::ImageData* pdest, CopyScanline copyScanline
 }
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_Decode
 
-// @f4 0x1423026b0
+// @f4 0x1423026b0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:48
 // Returns zero.
 int Scaleform_Render_FileImageSource_GetAsImage() { return 0; }
 
-// @f4 0x1423026c0
+// @f4 0x1423026c0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:91
 // Returns its argument unchanged.
 void* Scaleform_Render_MemoryBufferImage_GetAsImage(void* object)
 {
     return object;
 }
 
-// @f4 0x1423026d0
+// @f4 0x1423026d0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:92
 // Returns its argument unchanged.
 void* Scaleform_Render_MemoryBufferImage_GetAsMemoryImage(void* object)
 {
     return object;
 }
 
-// @f4 0x1423026e0
+// @f4 0x1423026e0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:44
 namespace ns_Scaleform_Render_FileImageSource_GetFormat {
 struct FileImageSource
 {
@@ -746,7 +746,7 @@ uint32_t Scaleform_Render_FileImageSource_GetFormat(const FileImageSource* objec
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_GetFormat
 
-// @f4 0x1423026f0
+// @f4 0x1423026f0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:81
 namespace ns_Scaleform_Render_MemoryBufferImage_GetFormat {
 struct MemoryBufferImage
 {
@@ -761,7 +761,7 @@ uint32_t Scaleform_Render_MemoryBufferImage_GetFormat(const MemoryBufferImage* o
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetFormat
 
-// @f4 0x142302700
+// @f4 0x142302700  Scaleform/render/Render_Image.h:1583
 namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap {
 struct ImageCreateArgs
 {
@@ -781,13 +781,13 @@ void* ImageCreateArgs::GetHeap()
 }
 }   // namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap
 
-// @f4 0x142302720
+// @f4 0x142302720  Scaleform/render/imagefiles/Render_ImageFileUtil.h:85
 int Scaleform_Render_MemoryBufferImage_GetMipmapCount(void* self) { return 1; }
 
-// @f4 0x142302730
+// @f4 0x142302730  Scaleform/gfx/GFx_ImageSupport.h:98
 int Scaleform_GFx_ZlibImageSource_GetMipmapCount(void* self) { return 1; }
 
-// @f4 0x142302740
+// @f4 0x142302740  Scaleform/render/imagefiles/Render_ImageFileUtil.h:177
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer {
 // Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer: returns the pointer field at offset 0x10.
 // src: reasoned name from the field access shape.
@@ -803,7 +803,7 @@ void* ImageScanlineBufferImpl::GetReadBuffer() {
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer
 
-// @f4 0x142302750
+// @f4 0x142302750  Scaleform/render/imagefiles/Render_ImageFileUtil.h:178
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize {
 // Scaleform_Render_ImageScanlineBufferImpl_GetReadSize: returns the pointer field at offset 0x20.
 // src: reasoned name from the field access shape.
@@ -821,7 +821,7 @@ void* ImageScanlineBufferImpl::GetReadSize() {
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize
 
-// @f4 0x142302760
+// @f4 0x142302760  Scaleform/kernel/sf_array.h:451
 // Scaleform_ArrayBase_GetSize_uchar_AllocatorLH: returns the pointer field at offset 0x8.
 // src: reasoned name from the field access shape.
 struct Unk {
@@ -833,7 +833,7 @@ void* Scaleform_ArrayBase_GetSize_uchar_AllocatorLH(Unk* self) {
     return self->value08;
 }
 
-// @f4 0x142302770
+// @f4 0x142302770  Scaleform/render/imagefiles/Render_ImageFileUtil.h:46
 struct Value
 {
     float element1;
@@ -853,7 +853,7 @@ Value* Scaleform_Render_FileImageSource_GetSize(const Source* source, Value* des
     return destination;
 }
 
-// @f4 0x142302780
+// @f4 0x142302780  Scaleform/render/imagefiles/Render_ImageFileUtil.h:83
 namespace ns_Scaleform_Render_MemoryBufferImage_GetSize {
 struct Object;
 struct Arg1;
@@ -879,7 +879,7 @@ Arg1* Scaleform_Render_MemoryBufferImage_GetSize(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetSize
 
-// @f4 0x142302790
+// @f4 0x142302790  Scaleform/render/imagefiles/Render_ImageFileUtil.h:45
 namespace ns_Scaleform_Render_FileImageSource_GetUse {
 struct FileImageSource
 {
@@ -894,7 +894,7 @@ uint32_t Scaleform_Render_FileImageSource_GetUse(const FileImageSource* object)
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_GetUse
 
-// @f4 0x1423027a0
+// @f4 0x1423027a0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:82
 namespace ns_Scaleform_Render_MemoryBufferImage_GetUse {
 struct MemoryBufferImage
 {
@@ -909,7 +909,7 @@ uint32_t Scaleform_Render_MemoryBufferImage_GetUse(const MemoryBufferImage* obje
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetUse
 
-// @f4 0x1423027b0
+// @f4 0x1423027b0  Scaleform/gfx/GFx_ImageSupport.cpp:69
 extern const uint16_t GFx_UndoPremultiplyTable[256];
 
 void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
@@ -920,7 +920,7 @@ void Scaleform_GFx_UndoPremultiplyAlpha(uint8_t* rgb, uint8_t alpha)
     rgb[2] = static_cast<uint8_t>(((rgb[2] <= alpha ? rgb[2] : alpha) * scale) >> 8);
 }
 
-// @f4 0x142302820
+// @f4 0x142302820  Scaleform/gfx/GFx_ImageSupport.cpp:117
 namespace ns_Scaleform_GFx_UndoPremultiplyAlphaScanline {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageSupport.cpp (reduced to what this function needs)
 const unsigned short GFx_UndoPremultiplyTable[256] =

@@ -7,7 +7,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x1422f7150
+// @f4 0x1422f7150  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(int64_t arr,uint64_t val,uint64_t less)
@@ -16,7 +16,7 @@ void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPol
   return;
 }
 
-// @f4 0x1422f7170
+// @f4 0x1422f7170  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(int64_t arr,uint64_t val,uint64_t less)
@@ -25,7 +25,7 @@ void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPol
   return;
 }
 
-// @f4 0x1422f7190
+// @f4 0x1422f7190  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_Array_TextKeyMap_KeyMapEntry_uint {
 // src: PC_PDB_2019 0x1422f7190
 
@@ -65,7 +65,7 @@ unsigned __int64 Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Array_TextKeyMap_KeyMapEntry_uint
 
-// @f4 0x1422f7230
+// @f4 0x1422f7230  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry {
 struct TextKeyMapKeyMapEntry {
     uint32_t Action;
@@ -100,7 +100,7 @@ uint64_t Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_Array
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry
 
-// @f4 0x1422f7370
+// @f4 0x1422f7370  Scaleform/gfx/GFx_TextFieldDef.cpp:334
 namespace ns_Scaleform_GFx_Clipboard_ctor {
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_GFx_Clipboard_vftable[];
@@ -147,7 +147,7 @@ Clipboard* Clipboard::Scaleform_GFx_Clipboard_ctor()
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_ctor
 
-// @f4 0x1422f73b0
+// @f4 0x1422f73b0  Scaleform/gfx/GFx_Loader.h:1067
 namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_KeyAction {
 // src: PC_PDB_2019 0x1422f73b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -193,7 +193,7 @@ Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry(Scaleform::GFx::TextKeyMap:
 }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_KeyAction
 
-// @f4 0x1422f73d0
+// @f4 0x1422f73d0  Scaleform/gfx/GFx_Loader.h:1065
 namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_GFx_TextFieldDef {
 struct KeyMapEntry;
 
@@ -211,7 +211,7 @@ KeyMapEntry* Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor(KeyMapEntry* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_GFx_TextFieldDef
 
-// @f4 0x1422f73e0
+// @f4 0x1422f73e0  Scaleform/gfx/GFx_TextFieldDef.cpp:45
 namespace ns_Scaleform_GFx_TextFieldDef_ctor {
 // Scaleform::GFx::Resource vftable
 extern const void* const Scaleform_GFx_Resource_vftable[];
@@ -397,7 +397,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_ctor
 
-// @f4 0x1422f74a0
+// @f4 0x1422f74a0  Scaleform/gfx/GFx_TextFieldDef.cpp:181
 namespace ns_Scaleform_GFx_TextKeyMap_ctor {
 struct State
 {
@@ -561,7 +561,7 @@ void Scaleform_ArrayData_dtor_TextKeyMap(ArrayDataBase* pThis)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_TextKeyMap
 
-// @f4 0x1422f7540
+// @f4 0x1422f7540  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_TextKeyMap {
 
 // Pointer to the heap the engine allocates arrays through.
@@ -602,7 +602,7 @@ void Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor(Object* object)
 }
 }   // namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor
 
-// @f4 0x1422f7580
+// @f4 0x1422f7580  Scaleform/gfx/GFx_TextFieldDef.cpp:338
 namespace ns_Scaleform_GFx_Clipboard_dtor {
 struct Object;
 
@@ -640,7 +640,7 @@ void Scaleform_GFx_Clipboard_dtor(Clipboard* object)
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_dtor
 
-// @f4 0x1422f75d0
+// @f4 0x1422f75d0  Scaleform/gfx/GFx_TextFieldDef.cpp:50
 namespace ns_Scaleform_GFx_TextFieldDef_dtor {
 // Scaleform::GFx::TextFieldDef::~TextFieldDef
 // src: PC_PDB_2019 0x1422f75d0
@@ -1060,7 +1060,7 @@ TextKeyMap* Scaleform_GFx_TextKeyMap_scalar_deleting_dtor(TextKeyMap* apArg1, in
 }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_scalar_deleting_dtor
 
-// @f4 0x1422f77d0
+// @f4 0x1422f77d0  Scaleform/gfx/GFx_TextFieldDef.cpp:213
 namespace ns_Scaleform_GFx_TextKeyMap_AddKeyEntry {
 namespace Scaleform {
 
@@ -1146,17 +1146,17 @@ void TextKeyMap::AddKeyEntry(const KeyMapEntry& keyMapEntry) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TextKeyMap_AddKeyEntry
 
-// @f4 0x1422f7850
+// @f4 0x1422f7850  Scaleform/gfx/GFx_Loader.h:1014
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Clipboard_Clear() {
 }
 
-// @f4 0x1422f7860
+// @f4 0x1422f7860  Scaleform/gfx/GFx_Loader.h:1015
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Clipboard_ClearData() {
 }
 
-// @f4 0x1422f7870
+// @f4 0x1422f7870  Scaleform/gfx/GFx_TextFieldDef.cpp:202
 namespace ns_Scaleform_GFx_KeyCodeComparator_Compare {
 // Scaleform::GFx::TextKeyMap::KeyMapEntry layout (from the 2019-10-20 PC symbols).
 struct KeyMapEntry
@@ -1174,7 +1174,7 @@ int Scaleform_GFx_KeyCodeComparator_Compare(KeyMapEntry const& p1, unsigned int 
 }
 }   // namespace ns_Scaleform_GFx_KeyCodeComparator_Compare
 
-// @f4 0x1422f7880
+// @f4 0x1422f7880  Scaleform/gfx/GFx_TextFieldDef.cpp:190
 namespace ns_Scaleform_GFx_KeyMapEntryComparator_Compare {
 // src: PC_PDB_2019 0x1422f7880
 //
@@ -1224,7 +1224,7 @@ int KeyMapEntryComparator::Compare(const TextKeyMap::KeyMapEntry& p1, const Text
 }
 }   // namespace ns_Scaleform_GFx_KeyMapEntryComparator_Compare
 
-// @f4 0x1422f7890
+// @f4 0x1422f7890  Scaleform/kernel/sf_allocator.h:321
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef {
 struct Object
 {
@@ -1239,7 +1239,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef
 
-// @f4 0x1422f78a0
+// @f4 0x1422f78a0  Scaleform/kernel/sf_allocator.h:326
 void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *p,uint32_t *source)
 {
   if (p != (uint32_t *)0x0) {
@@ -1251,7 +1251,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
   return;
 }
 
-// @f4 0x1422f78c0
+// @f4 0x1422f78c0  Scaleform/kernel/sf_allocator.h:338
 void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
 {
   for (; count != 0; count = count + -1) {
@@ -1263,7 +1263,7 @@ void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
   return;
 }
 
-// @f4 0x1422f78e0
+// @f4 0x1422f78e0  Scaleform/gfx/GFx_Loader.h:1008
 namespace ns_Scaleform_GFx_Clipboard_ContainsRichText {
 struct Clipboard;
 
@@ -1280,7 +1280,7 @@ bool Scaleform_GFx_Clipboard_ContainsRichText(Clipboard* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_ContainsRichText
 
-// @f4 0x1422f78f0
+// @f4 0x1422f78f0  Scaleform/kernel/sf_allocator.h:377
 void memmove_2(void* dest, const void* src, size_t count);
 
 void Scaleform_ConstructorMov_CopyArrayBackward_GFx(void* dest, const void* src, size_t count)
@@ -1288,17 +1288,17 @@ void Scaleform_ConstructorMov_CopyArrayBackward_GFx(void* dest, const void* src,
     memmove_2(dest, src, count << 4);
 }
 
-// @f4 0x1422f7900
+// @f4 0x1422f7900  Scaleform/kernel/sf_allocator.h:359
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Destruct() {
 }
 
-// @f4 0x1422f7910
+// @f4 0x1422f7910  Scaleform/kernel/sf_allocator.h:365
 // Empty stub: returns immediately without touching any state.
 void Scaleform_ConstructorMov_DestructArray_TextKeyMap() {
 }
 
-// @f4 0x1422f7920
+// @f4 0x1422f7920  Scaleform/gfx/GFx_TextFieldDef.cpp:237
 namespace ns_Scaleform_GFx_TextKeyMap_Find {
 namespace Scaleform {
 class KeyModifiers { public: uint8_t States; };
@@ -1339,7 +1339,7 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::Find(unsigned keyCode, const KeyModif
 }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_Find
 
-// @f4 0x1422f79a0
+// @f4 0x1422f79a0  Scaleform/gfx/GFx_TextFieldDef.cpp:219
 namespace ns_Scaleform_GFx_TextKeyMap_FindFirstEntry {
 namespace Scaleform { namespace GFx {
 
@@ -1408,7 +1408,7 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::FindFirstEntry(unsigned int keyCode) 
 } }
 }   // namespace ns_Scaleform_GFx_TextKeyMap_FindFirstEntry
 
-// @f4 0x1422f7de0
+// @f4 0x1422f7de0  Scaleform/gfx/GFx_Loader.h:984
 namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -1421,20 +1421,20 @@ int BGSActionData::Scaleform_GFx_Clipboard_GetAvailableFormats() {
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats
 
-// @f4 0x1422f7df0
+// @f4 0x1422f7df0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextKeyMap(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422f7e00
+// @f4 0x1422f7e00  Scaleform/gfx/GFx_TextFieldDef.h:147
 // src: PC_PDB_2019 0x1422f7e00
 unsigned int Scaleform_GFx_TextFieldDef_GetResourceTypeCode()
 {
     return 0x8300u;
 }
 
-// @f4 0x1422f7e10
+// @f4 0x1422f7e10  Scaleform/kernel/sf_array.h:451
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1455,7 +1455,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Text
     return form;
 }
 
-// @f4 0x1422f7e20
+// @f4 0x1422f7e20  Scaleform/gfx/GFx_TextFieldDef.cpp:395
 namespace ns_Scaleform_GFx_Clipboard_GetStyledText {
 struct Clipboard
 {
@@ -1469,7 +1469,7 @@ __int64 Scaleform_GFx_Clipboard_GetStyledText(Clipboard* p)
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetStyledText
 
-// @f4 0x1422f7e30
+// @f4 0x1422f7e30  Scaleform/gfx/GFx_Loader.h:983
 namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -1482,7 +1482,7 @@ int BGSActionData::Scaleform_GFx_Clipboard_GetSupportedFormats() {
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats
 
-// @f4 0x1422f7e40
+// @f4 0x1422f7e40  Scaleform/gfx/GFx_TextFieldDef.cpp:373
 namespace ns_Scaleform_GFx_Clipboard_GetText {
 struct Clipboard
 {
@@ -1497,21 +1497,21 @@ void* Clipboard::Scaleform_GFx_Clipboard_GetText()
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetText
 
-// @f4 0x1422f7e50
+// @f4 0x1422f7e50  Scaleform/gfx/GFx_TextFieldDef.h:85
 // Fixed result: always reports four.
 int Scaleform_GFx_TextFieldDef_GetType()
 {
     return 4;
 }
 
-// @f4 0x1422f7e60
+// @f4 0x1422f7e60  Scaleform/gfx/GFx_Loader.h:985
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_Clipboard_HasFormat()
 {
     return false;
 }
 
-// @f4 0x1422f7e70
+// @f4 0x1422f7e70  Scaleform/gfx/GFx_TextFieldDef.cpp:148
 namespace ns_Scaleform_GFx_TextFieldDef_InitEmptyTextDef {
 struct Color
 {
@@ -1546,7 +1546,7 @@ void TextFieldDef::InitEmptyTextDef()
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_InitEmptyTextDef
 
-// @f4 0x1422f7eb0
+// @f4 0x1422f7eb0  Scaleform/gfx/GFx_TextFieldDef.cpp:281
 void Scaleform_GFx_TextKeyMap_InitWindowsKeyMap();
 
 void Scaleform_GFx_TextKeyMap_InitMacKeyMap(void)
@@ -1555,7 +1555,7 @@ void Scaleform_GFx_TextKeyMap_InitMacKeyMap(void)
     return;
 }
 
-// @f4 0x1422f8e10
+// @f4 0x1422f8e10  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_TextKeyMap {
 namespace Scaleform {
 namespace GFx {
@@ -1600,12 +1600,12 @@ void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMa
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_TextKeyMap
 
-// @f4 0x1422f8ec0
+// @f4 0x1422f8ec0  Scaleform/gfx/GFx_Loader.h:1013
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Clipboard_OnTextStore() {
 }
 
-// @f4 0x1422f9640
+// @f4 0x1422f9640  Scaleform/gfx/GFx_Stream.h:321
 namespace ns_Scaleform_GFx_Stream_ReadS16 {
 // src: PC_PDB_2019 0x1422f9640
 
@@ -1641,7 +1641,7 @@ short Scaleform::GFx::Stream::ReadS16() {
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadS16
 
-// @f4 0x1422f9690
+// @f4 0x1422f9690  Scaleform/gfx/GFx_TextFieldDef.cpp:343
 namespace ns_Scaleform_GFx_Clipboard_ReleaseStyledText {
 struct Clipboard;
 
@@ -1664,7 +1664,7 @@ void Clipboard::ReleaseStyledText()
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_ReleaseStyledText
 
-// @f4 0x1422f96c0
+// @f4 0x1422f96c0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextKeyMap {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -1785,7 +1785,7 @@ void ArrayDataBase<Scaleform::GFx::TextKeyMap::KeyMapEntry, AllocatorGH<Scalefor
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextKeyMap
 
-// @f4 0x1422f9760
+// @f4 0x1422f9760  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_TextKeyMap {
 namespace Scaleform {
 
@@ -1853,7 +1853,7 @@ void KeyMapArrayData::Resize(UPInt newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_TextKeyMap
 
-// @f4 0x1422f97f0
+// @f4 0x1422f97f0  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextKeyMap(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -1867,7 +1867,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x1422f98e0
+// @f4 0x1422f98e0  Scaleform/gfx/GFx_ResourceHandle.h:177
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_SetFromHandle {
 // src: PC_PDB_2019 0x1422f98e0
 
@@ -1931,7 +1931,7 @@ template class ResourcePtr<FontResource>;
 }
 }   // namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_SetFromHandle
 
-// @f4 0x1422f99b0
+// @f4 0x1422f99b0  Scaleform/gfx/GFx_TextFieldDef.cpp:352
 namespace ns_Scaleform_GFx_Clipboard_SetPlainText {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t str_empty_69[];
@@ -1951,7 +1951,7 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetPlainText
 
-// @f4 0x1422f9b30
+// @f4 0x1422f9b30  Scaleform/gfx/GFx_TextFieldDef.cpp:358
 namespace ns_Scaleform_GFx_Clipboard_SetText_String {
 struct Clipboard;
 struct Arg;
@@ -2002,7 +2002,7 @@ void Clipboard::SetText(Arg* arg)
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetText_String
 
-// @f4 0x1422f9bd0
+// @f4 0x1422f9bd0  Scaleform/gfx/GFx_TextFieldDef.cpp:367
 namespace ns_Scaleform_GFx_Clipboard_SetText_wchar_t {
 namespace Scaleform {
 
@@ -2069,7 +2069,7 @@ void Clipboard::SetText(const wchar_t* ptext, unsigned __int64 len)
 }}
 }   // namespace ns_Scaleform_GFx_Clipboard_SetText_wchar_t
 
-// @f4 0x1422f9c50
+// @f4 0x1422f9c50  Scaleform/gfx/GFx_TextFieldDef.cpp:389
 void Scaleform_GFx_Clipboard_SetStyledText(void*, void*, void*, void*);
 void Scaleform_GFx_Clipboard_SetText_wchar_t(void*, void*, void*);
 
@@ -2079,7 +2079,7 @@ void Scaleform_GFx_Clipboard_SetTextAndStyledText(void* apArg1, void* apArg2, vo
     Scaleform_GFx_Clipboard_SetText_wchar_t(apArg1, apArg2, apArg3);
 }
 
-// @f4 0x142b24460
+// @f4 0x142b24460  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -25,7 +25,7 @@
 #include "types/hkbRagdollSceneModifier.h"
 #include "types/hkbCharacterControllerSceneModifier.h"
 
-// @f4 0x1419b7f90
+// @f4 0x1419b7f90  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:27
 namespace ns_hkbAttachmentSceneModifier_ctor {
 struct hkbAttachmentSceneModifier;
 
@@ -48,7 +48,7 @@ hkbAttachmentSceneModifier* hkbAttachmentSceneModifier_ctor(hkbAttachmentSceneMo
 }
 }   // namespace ns_hkbAttachmentSceneModifier_ctor
 
-// @f4 0x1419b7fc0
+// @f4 0x1419b7fc0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:31
 namespace ns_hkbAttachmentSceneModifier_modify {
 // src: PC_PDB_2019 0x1419b7fc0
 
@@ -90,7 +90,7 @@ void hkbAttachmentSceneModifier::modify(hkbSceneCharacters &sceneCharacters, flo
 }
 }   // namespace ns_hkbAttachmentSceneModifier_modify
 
-// @f4 0x1419b7ff0
+// @f4 0x1419b7ff0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:40
 namespace ns_hkbAttachmentFixupSceneModifier_ctor {
 struct hkbAttachmentFixupSceneModifier;
 
@@ -113,7 +113,7 @@ hkbAttachmentFixupSceneModifier* hkbAttachmentFixupSceneModifier_ctor(hkbAttachm
 }
 }   // namespace ns_hkbAttachmentFixupSceneModifier_ctor
 
-// @f4 0x1419b8020
+// @f4 0x1419b8020  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:44
 namespace ns_hkbAttachmentFixupSceneModifier_modify {
 // src: PC_PDB_2019 0x1419b8020
 
@@ -155,7 +155,7 @@ void hkbAttachmentFixupSceneModifier::modify(hkbSceneCharacters &sceneCharacters
 }
 }   // namespace ns_hkbAttachmentFixupSceneModifier_modify
 
-// @f4 0x1419b8050
+// @f4 0x1419b8050  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:53
 namespace ns_hkbRagdollSceneModifier_ctor {
 struct hkbRagdollSceneModifier;
 
@@ -178,7 +178,7 @@ hkbRagdollSceneModifier* hkbRagdollSceneModifier_ctor(hkbRagdollSceneModifier* a
 }
 }   // namespace ns_hkbRagdollSceneModifier_ctor
 
-// @f4 0x1419b8080
+// @f4 0x1419b8080  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:57
 namespace ns_hkbRagdollSceneModifier_modify {
 struct Object;
 struct Object2;
@@ -310,7 +310,7 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
 }
 }   // namespace ns_hkbRagdollSceneModifier_modify
 
-// @f4 0x1419b81f0
+// @f4 0x1419b81f0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:99
 namespace ns_hkbCharacterControllerSceneModifier_ctor {
 struct hkbCharacterControllerSceneModifier;
 
@@ -335,7 +335,7 @@ hkbCharacterControllerSceneModifier* hkbCharacterControllerSceneModifier_ctor(hk
 }
 }   // namespace ns_hkbCharacterControllerSceneModifier_ctor
 
-// @f4 0x1419b8220
+// @f4 0x1419b8220  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:103
 namespace ns_hkbCharacterControllerSceneModifier_modify {
 struct Object;
 struct Object2;
@@ -477,7 +477,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
 }
 }   // namespace ns_hkbCharacterControllerSceneModifier_modify
 
-// @f4 0x1419b83b0
+// @f4 0x1419b83b0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:148
 namespace ns_hkbFootIkSceneModifier_modify {
 extern "C" unsigned long hkMonitorStream_m_instance;
 
@@ -594,7 +594,7 @@ void hkbFootIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float t
 }
 }   // namespace ns_hkbFootIkSceneModifier_modify
 
-// @f4 0x1419b84c0
+// @f4 0x1419b84c0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:168
 namespace ns_hkbHandIkSceneModifier_modify {
 extern "C" unsigned long hkMonitorStream_m_instance;
 
@@ -693,7 +693,7 @@ void hkbHandIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float t
 }
 }   // namespace ns_hkbHandIkSceneModifier_modify
 
-// @f4 0x1419b85b0
+// @f4 0x1419b85b0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:190
 namespace ns_hkbHandIkFixupSceneModifier_modify {
 struct MonitorEvent {
     const char* name;
@@ -796,7 +796,7 @@ void hkbHandIkFixupSceneModifier::modify(hkbSceneCharacters& sceneCharacters, fl
 }
 }   // namespace ns_hkbHandIkFixupSceneModifier_modify
 
-// @f4 0x1419b86a0
+// @f4 0x1419b86a0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:213
 namespace ns_hkbDockingSceneModifier_modify {
 // src: PC_PDB_2019 0x1419b86a0 (Havok/Behavior/Behavior/Utils/hkbSceneModifierUtils.cpp)
 
@@ -922,7 +922,7 @@ void hkbDockingSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float 
 }
 }   // namespace ns_hkbDockingSceneModifier_modify
 
-// @f4 0x1419b8770
+// @f4 0x1419b8770  Havok/behavior/behavior/utils/hkbSceneModifierUtils.cpp:238
 
 // src: PC_PDB_2019 0x1419b8770
 void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharacters, hkbSceneModifier** sceneModifiers, int numSceneModifiers, float timestep) {
@@ -932,7 +932,7 @@ void hkbSceneModifierUtils::applySceneModifiers(hkbSceneCharacters& sceneCharact
     }
 }
 
-// @f4 0x1419b8810
+// @f4 0x1419b8810  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -947,7 +947,7 @@ void hkbAttachmentFixupSceneModifier_operator_delete(GameObject* object, uint64_
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419b8860
+// @f4 0x1419b8860  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:45
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -962,7 +962,7 @@ void hkbAttachmentSceneModifier_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419b88b0
+// @f4 0x1419b88b0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:94
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -977,7 +977,7 @@ void hkbCharacterControllerSceneModifier_operator_delete(GameObject* object, uin
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419b8900
+// @f4 0x1419b8900  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:76
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

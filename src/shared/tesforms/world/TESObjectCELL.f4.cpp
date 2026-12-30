@@ -118,7 +118,7 @@
 #include "enums/BSContainer.h"
 #include "enums/ENUM_LOD_MULT.h"
 
-// @f4 0x1403ac3c0
+// @f4 0x1403ac3c0  shared/tesforms/world/TESObjectCELL.cpp:571
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
 // addr: 0x1403ac3c0
 // src: public symbol, PC_PDB_2019 0x1403ac3c0
@@ -160,7 +160,7 @@ void CELLJobs_BuildParticleUpdateJobList(JobList* apJobList) {
 }
 }   // namespace ns_CELLJobs_BuildParticleUpdateJobList
 
-// @f4 0x1403ac500
+// @f4 0x1403ac500  shared/tesforms/world/TESObjectCELL.cpp:935
 namespace ns_CELLJobs_Queue3D {
 template <int A, int B> class BSUntypedPointerHandle {};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -227,7 +227,7 @@ void CELLJobs::Queue3D(NiAVObject* ap3D, const RunAnimationsParams& arParams, bo
 }
 }   // namespace ns_CELLJobs_Queue3D
 
-// @f4 0x1403ac9c0
+// @f4 0x1403ac9c0  shared/tesforms/world/TESObjectCELL.cpp:697
 namespace ns_CELLJobs_AddJobData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -338,7 +338,7 @@ uint32_t CELLJobs::AddJobData(float aElapsedTime, BSPointerHandle<TESObjectREFR,
 }
 }   // namespace ns_CELLJobs_AddJobData
 
-// @f4 0x1403ae880
+// @f4 0x1403ae880  shared/tesforms/world/TESObjectCELL.cpp:9677
 namespace ns_TESObjectCELL_UpdateManagedNodes {
 extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContextScope {
@@ -659,7 +659,7 @@ void TESObjectCELL::UpdateManagedNodes(float afTime) {
 }
 }   // namespace ns_TESObjectCELL_UpdateManagedNodes
 
-// @f4 0x1403af060
+// @f4 0x1403af060  shared/tesforms/world/TESObjectCELL.cpp:10918
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_RunAnimations {
@@ -894,7 +894,7 @@ void TESObjectCELL::RunAnimations(const RunAnimationsParams &arParams) const {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403af440
+// @f4 0x1403af440  shared/tesforms/world/TESObjectCELL.cpp:9383
 namespace ns_TESObjectCELL_SetFormEditorID {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -923,7 +923,7 @@ bool TESObjectCELL_SetFormEditorID(TESObjectCELL* self, const char* apEditorID)
 }
 }   // namespace ns_TESObjectCELL_SetFormEditorID
 
-// @f4 0x1403aff30
+// @f4 0x1403aff30  shared/tesforms/world/TESObjectCELL.cpp:2791
 namespace ns_TESObjectCELL_CreateCellData {
 // src: PC_PDB_2019 0x1403aff30
 
@@ -993,7 +993,7 @@ void TESObjectCELL::CreateCellData()
 }
 }   // namespace ns_TESObjectCELL_CreateCellData
 
-// @f4 0x1403b15f0
+// @f4 0x1403b15f0  shared/tesforms/world/TESObjectCELL.cpp:4910
 namespace ns_TESObjectCELL_SetLand {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1028,7 +1028,7 @@ void TESObjectCELL::SetLand(TESObjectLAND* apLand)
 }
 }   // namespace ns_TESObjectCELL_SetLand
 
-// @f4 0x1403b17d0
+// @f4 0x1403b17d0  shared/tesforms/world/TESObjectCELL.cpp:12432
 namespace ns_TESObjectCELL_ReplaceNavmeshByID {
 class TESFile;
 class NavMesh;
@@ -1148,7 +1148,7 @@ bool TESObjectCELL::ReplaceNavmeshByID(unsigned int auiOldNavmeshID, const NavMe
 }
 }   // namespace ns_TESObjectCELL_ReplaceNavmeshByID
 
-// @f4 0x1403b1af0
+// @f4 0x1403b1af0  shared/tesforms/world/TESObjectCELL.cpp:10165
 namespace ns_TESObjectCELL_AttachToWorld {
 // Switches the thread's memory context; Restore puts the previous one back.
 struct MemoryContextScope {
@@ -1388,7 +1388,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
 }
 }   // namespace ns_TESObjectCELL_AttachToWorld
 
-// @f4 0x1403b39a0
+// @f4 0x1403b39a0  shared/tesforms/world/TESObjectCELL.cpp:4633
 namespace ns_TESObjectCELL_IsLastLockListActorLeaving {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1515,7 +1515,7 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
 }
 }   // namespace ns_TESObjectCELL_IsLastLockListActorLeaving
 
-// @f4 0x1403b42e0
+// @f4 0x1403b42e0  shared/tesforms/world/TESObjectCELL.cpp:14500
 namespace ns_TESObjectCELL_DetachCombinedObjectArt {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks; // thread flag at TLS offset 0x1539: the world is already locked
 
@@ -1892,7 +1892,7 @@ void TESObjectCELL::DetachCombinedObjectArt()
 }
 }   // namespace ns_TESObjectCELL_DetachCombinedObjectArt
 
-// @f4 0x1403b4c90
+// @f4 0x1403b4c90  shared/tesforms/world/TESObjectCELL.cpp:4961
 namespace ns_TESObjectCELL_SetRegionList {
 // addr: 0x1403b4c90
 // src: reasoned from region list ownership and TLS state save/restore
@@ -1930,7 +1930,7 @@ void TESObjectCELL::SetRegionList(TESRegionList* apList)
 }
 }   // namespace ns_TESObjectCELL_SetRegionList
 
-// @f4 0x1403b5b00
+// @f4 0x1403b5b00  shared/tesforms/world/TESObjectCELL.cpp:12185
 namespace ns_TESObjectCELL_QueueReferences {
 // src: PC_PDB_2019 0x1403b5b00
 // src: ext/fnv_decomp/src/fallout_shared/tesobjectcell_decl_variant.cpp:32
@@ -2379,7 +2379,7 @@ void TESObjectCELL::QueueReferences(bool abHighPriorityOnly)
 }
 }   // namespace ns_TESObjectCELL_QueueReferences
 
-// @f4 0x1403b6390
+// @f4 0x1403b6390  shared/tesforms/world/TESObjectCELL.cpp:14120
 namespace ns_TESObjectCELL_IDecalRefFunctor_operator_call {
 // addr: 0x1403b6390
 // src: RTTI, PC_PDB_2019 0x1403b6390
@@ -2420,7 +2420,7 @@ int IDecalRefFunctor::TESObjectCELL_IDecalRefFunctor_operator_call(const uint32_
 }
 }   // namespace ns_TESObjectCELL_IDecalRefFunctor_operator_call
 
-// @f4 0x1403b6850
+// @f4 0x1403b6850  shared/tesforms/world/TESObjectCELL.cpp:6824
 namespace ns_TESObjectCELL_RemoveReference_BSPointerHandle {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -2629,7 +2629,7 @@ void TESObjectCELL::RemoveReference(BSPointerHandle<TESObjectREFR, BSUntypedPoin
 }
 }   // namespace ns_TESObjectCELL_RemoveReference_BSPointerHandle
 
-// @f4 0x1403b8330
+// @f4 0x1403b8330  shared/tesforms/world/TESObjectCELL.cpp:12315
 namespace ns_TESObjectCELL_RemoveObstaclesAndDoors {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -2737,7 +2737,7 @@ void fun_1403b8330(Self1403b8330* self) {
 }
 }   // namespace ns_TESObjectCELL_RemoveObstaclesAndDoors
 
-// @f4 0x1403b8440
+// @f4 0x1403b8440  shared/tesforms/world/TESObjectCELL.cpp:12338
 namespace ns_TESObjectCELL_RegisterAllWaterRefs {
 struct BSIntrusiveRefCounted {
     virtual void Unk0() throw();
@@ -2816,7 +2816,7 @@ void TESObjectCELL_RegisterAllWaterRefs(Actor* actor)
 }
 }   // namespace ns_TESObjectCELL_RegisterAllWaterRefs
 
-// @f4 0x1403b8510
+// @f4 0x1403b8510  shared/tesforms/world/TESObjectCELL.cpp:12357
 namespace ns_TESObjectCELL_UnregisterAllWaterRefs {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -3059,7 +3059,7 @@ void TESObjectCELL::UnregisterAllWaterRefs()
 }
 }   // namespace ns_TESObjectCELL_UnregisterAllWaterRefs
 
-// @f4 0x1403b88d0
+// @f4 0x1403b88d0  shared/tesforms/world/TESObjectCELL.cpp:6238
 namespace ns_TESObjectCELL_ResetSounds {
 // src: PC_PDB_2019 0x1403b88d0
 
@@ -3119,7 +3119,7 @@ void TESObjectCELL::ResetSounds() {
 }
 }   // namespace ns_TESObjectCELL_ResetSounds
 
-// @f4 0x1403b9210
+// @f4 0x1403b9210  shared/tesforms/world/TESObjectCELL.cpp:6200
 namespace ns_TESObjectCELL_AddMapMarkersToList_BSTArray {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -3290,7 +3290,7 @@ void TESObjectCELL::AddMapMarkersToList(Unknown_Array& arOutArray)
 }
 }   // namespace ns_TESObjectCELL_AddMapMarkersToList_BSTArray
 
-// @f4 0x1403b93a0
+// @f4 0x1403b93a0  shared/tesforms/world/TESObjectCELL.cpp:6219
 namespace ns_TESObjectCELL_AddMapMarkersToList_BSScrapArray {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -3464,7 +3464,7 @@ void TESObjectCELL::AddMapMarkersToList(Unknown_ScrapArray& arOutArray)
 }
 }   // namespace ns_TESObjectCELL_AddMapMarkersToList_BSScrapArray
 
-// @f4 0x1403b95f0
+// @f4 0x1403b95f0  shared/tesforms/world/TESObjectCELL.cpp:6322
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_UpdateReferences3DandProcess {
@@ -3716,7 +3716,7 @@ void TESObjectCELL::UpdateReferences3DandProcess()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403b98c0
+// @f4 0x1403b98c0  shared/tesforms/world/TESObjectCELL.cpp:12156
 namespace ns_TESObjectCELL_UpdateTrees {
 
 template <class T, class Allocator>
@@ -3830,7 +3830,7 @@ void TESObjectCELL::UpdateTrees() {
 }
 }   // namespace ns_TESObjectCELL_UpdateTrees
 
-// @f4 0x1403b99d0
+// @f4 0x1403b99d0  shared/tesforms/world/TESObjectCELL.cpp:6448
 namespace ns_TESObjectCELL_AttachModels {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -4361,7 +4361,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
 }
 }   // namespace ns_TESObjectCELL_AttachModels
 
-// @f4 0x1403b9e00
+// @f4 0x1403b9e00  shared/tesforms/world/TESObjectCELL.cpp:6709
 namespace ns_TESObjectCELL_UpdateActivateParents {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4563,7 +4563,7 @@ void TESObjectCELL::UpdateActivateParents()
 }
 }   // namespace ns_TESObjectCELL_UpdateActivateParents
 
-// @f4 0x1403b9f60
+// @f4 0x1403b9f60  shared/tesforms/world/TESObjectCELL.cpp:6749
 namespace ns_TESObjectCELL_AssignPersistentRefsToCellsInWorld {
 
 template <class T, class Allocator>
@@ -4659,7 +4659,7 @@ void TESObjectCELL::AssignPersistentRefsToCellsInWorld(TESWorldSpace* apWorld) {
 }
 }   // namespace ns_TESObjectCELL_AssignPersistentRefsToCellsInWorld
 
-// @f4 0x1403ba0d0
+// @f4 0x1403ba0d0  shared/tesforms/world/TESObjectCELL.cpp:6778
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_AssignPersistentRefsToCell {
@@ -4888,7 +4888,7 @@ void TESObjectCELL::AssignPersistentRefsToCell(TESObjectCELL* apCell)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403baab0
+// @f4 0x1403baab0  shared/tesforms/world/TESObjectCELL.cpp:7418
 namespace ns_TESObjectCELL_BuildTeleportDoorList {
 class TESObjectCELL;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -5031,7 +5031,7 @@ void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObje
 }
 }   // namespace ns_TESObjectCELL_BuildTeleportDoorList
 
-// @f4 0x1403bbb30
+// @f4 0x1403bbb30  shared/tesforms/world/TESObjectCELL.cpp:7831
 namespace ns_TESObjectCELL_HandleExpiredReferences {
 class Actor;
 class BGSEncounterZone;
@@ -5549,7 +5549,7 @@ void TESObjectCELL::HandleExpiredReferences() {
 }
 }   // namespace ns_TESObjectCELL_HandleExpiredReferences
 
-// @f4 0x1403bcfc0
+// @f4 0x1403bcfc0  shared/tesforms/world/TESObjectCELL.cpp:1492
 namespace ns_TESObjectCELL_ClearPreCalcedData {
 // src: PC_PDB_2019 0x1403bcfc0
 // Shared/TESForms/World/TESObjectCELL.cpp
@@ -5655,7 +5655,7 @@ void TESObjectCELL::ClearPreCalcedData()
 }
 }   // namespace ns_TESObjectCELL_ClearPreCalcedData
 
-// @f4 0x1403bd370
+// @f4 0x1403bd370  shared/tesforms/world/TESObjectCELL.cpp:9215
 namespace ns_TESObjectCELL_CreateLootBagAtRef {
 extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -5768,7 +5768,7 @@ TESObjectREFR* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESObjectCELL_CreateLootBagAtRef
 
-// @f4 0x1403bd6a0
+// @f4 0x1403bd6a0  shared/tesforms/world/TESObjectCELL.cpp:8501
 namespace ns_TESObjectCELL_LoadAllTempData {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BGSEncounterZone;
@@ -5923,7 +5923,7 @@ bool TESObjectCELL::LoadAllTempData() {
 }
 }   // namespace ns_TESObjectCELL_LoadAllTempData
 
-// @f4 0x1403bd910
+// @f4 0x1403bd910  shared/tesforms/world/TESObjectCELL.cpp:8579
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_LoadTempDataFromFile {
@@ -6176,7 +6176,7 @@ recordsDone:
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403bea10
+// @f4 0x1403bea10  shared/tesforms/world/TESObjectCELL.cpp:12806
 namespace ns_TESObjectCELL_RenderTestCell {
 class NiPoint3 {
 public:
@@ -6470,7 +6470,7 @@ void TESObjectCELL::RenderTestCell(TESObjectCELL* apCell, RENDER_TEST_DATA* apTe
 }
 }   // namespace ns_TESObjectCELL_RenderTestCell
 
-// @f4 0x1403bf7f0
+// @f4 0x1403bf7f0  shared/tesforms/world/TESObjectCELL.cpp:13116
 namespace ns_TESObjectCELL_LoadRenderFailureData {
 extern const char str_X_f_f_f_f_f_f_I64u_u_u_u_u[];
 class BSFile {
@@ -6575,7 +6575,7 @@ void TESObjectCELL::LoadRenderFailureData(
 }
 }   // namespace ns_TESObjectCELL_LoadRenderFailureData
 
-// @f4 0x1403bfbc0
+// @f4 0x1403bfbc0  shared/tesforms/world/TESObjectCELL.cpp:1141
 namespace ns_TESObjectCELL_LightMarkerNode {
 inline long AtomicDecrement(volatile long* v)
 {
@@ -6631,7 +6631,7 @@ NiNode* TESObjectCELL::LightMarkerNode()
 }
 }   // namespace ns_TESObjectCELL_LightMarkerNode
 
-// @f4 0x1403bfc70
+// @f4 0x1403bfc70  shared/tesforms/world/TESObjectCELL.cpp:1147
 
 
 
@@ -6643,7 +6643,7 @@ NiNode* TESObjectCELL::SoundMarkerNode() const
     return pLoadedData ? pLoadedData->spSoundMarkerNode : nullptr;
 }
 
-// @f4 0x1403bfd20
+// @f4 0x1403bfd20  shared/tesforms/world/TESObjectCELL.cpp:1153
 namespace ns_TESObjectCELL_CombinedObjectNode {
 // addr: 0x1403bfd20
 // src: reasoned; PC_PDB_2019 0x1403bfd20 (TESObjectCELL::CombinedObjectNode)
@@ -6754,7 +6754,7 @@ NiNode* TESObjectCELL::TESObjectCELL_CombinedObjectNode() const {
 }
 }   // namespace ns_TESObjectCELL_CombinedObjectNode
 
-// @f4 0x1403bfdd0
+// @f4 0x1403bfdd0  shared/tesforms/world/TESObjectCELL.cpp:13426
 namespace ns_TESObjectCELL_CullNonMarkerNodeMarkers {
 
 class TESFileArray;
@@ -6799,7 +6799,7 @@ void TESObjectCELL::CullNonMarkerNodeMarkers(bool abCull)
 }
 }   // namespace ns_TESObjectCELL_CullNonMarkerNodeMarkers
 
-// @f4 0x1403c0770
+// @f4 0x1403c0770  shared/tesforms/world/TESObjectCELL.cpp:10720
 namespace ns_TESObjectCELL_InitHavok {
 class CellHfCollision;
 class TESObjectCELL;
@@ -6893,7 +6893,7 @@ void TESObjectCELL::InitHavok() {
 }
 }   // namespace ns_TESObjectCELL_InitHavok
 
-// @f4 0x1403c0d10
+// @f4 0x1403c0d10  shared/tesforms/world/TESObjectCELL.cpp:11628
 namespace ns_TESObjectCELL_Revert {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -6959,7 +6959,7 @@ void TESObjectCELL::TESObjectCELL_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_TESObjectCELL_Revert
 
-// @f4 0x1403c19d0
+// @f4 0x1403c19d0  shared/tesforms/world/TESObjectCELL.cpp:12089
 namespace ns_TESObjectCELL_GetIntSeenSection {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -7054,7 +7054,7 @@ IntSeenData* TESObjectCELL::GetIntSeenSection(char acSectionX, char acSectionY, 
 }
 }   // namespace ns_TESObjectCELL_GetIntSeenSection
 
-// @f4 0x1403c23e0
+// @f4 0x1403c23e0  shared/tesforms/world/TESObjectCELL.cpp:5889
 namespace ns_TESObjectCELL_AttachObjectToMultibounds_BSPointerHandle {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -7225,7 +7225,7 @@ void TESObjectCELL::AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR, BSU
 }
 }   // namespace ns_TESObjectCELL_AttachObjectToMultibounds_BSPointerHandle
 
-// @f4 0x1403c2470
+// @f4 0x1403c2470  shared/tesforms/world/TESObjectCELL.cpp:5899
 namespace ns_TESObjectCELL_AttachObjectToMultibounds {
 class NiAVObject {
 public:
@@ -7392,7 +7392,7 @@ void TESObjectCELL::AttachObjectToMultibounds(TESObjectREFR *apRef,
 }
 }   // namespace ns_TESObjectCELL_AttachObjectToMultibounds
 
-// @f4 0x1403c2a00
+// @f4 0x1403c2a00  shared/tesforms/world/TESObjectCELL.cpp:3994
 namespace ns_TESObjectCELL_CreatePortalGraph {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -7469,7 +7469,7 @@ BSPortalGraph* TESObjectCELL::CreatePortalGraph()
 }
 }   // namespace ns_TESObjectCELL_CreatePortalGraph
 
-// @f4 0x1403c2b40
+// @f4 0x1403c2b40  shared/tesforms/world/TESObjectCELL.cpp:4023
 namespace ns_TESObjectCELL_ClearPortalGraph {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -7527,7 +7527,7 @@ void TESObjectCELL::ClearPortalGraph()
 }
 }   // namespace ns_TESObjectCELL_ClearPortalGraph
 
-// @f4 0x1403c33d0
+// @f4 0x1403c33d0  shared/tesforms/world/TESObjectCELL.cpp:5014
 namespace ns_TESObjectCELL_GetWaterHeightForLoadedData {
 
 class TESObjectREFR;
@@ -8179,7 +8179,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
 }
 }   // namespace ns_TESObjectCELL_GetWaterHeightForLoadedData
 
-// @f4 0x1403c39b0
+// @f4 0x1403c39b0  shared/tesforms/world/TESObjectCELL.cpp:10008
 namespace ns_TESObjectCELL_AttachToWorldRefHelper {
 class TESObjectREFR;
 class TESObjectCELL;
@@ -8747,7 +8747,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
 }
 }   // namespace ns_TESObjectCELL_AttachToWorldRefHelper
 
-// @f4 0x1403c4120
+// @f4 0x1403c4120  shared/tesforms/world/TESObjectCELL.cpp:5703
 namespace ns_TESObjectCELL_AttachObjectToRoom {
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 
@@ -9022,7 +9022,7 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
 }
 }   // namespace ns_TESObjectCELL_AttachObjectToRoom
 
-// @f4 0x1403c47f0
+// @f4 0x1403c47f0  shared/tesforms/world/TESObjectCELL.cpp:3818
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_CreateLoadedData {
@@ -9248,7 +9248,7 @@ void TESObjectCELL::CreateLoadedData() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403c5280
+// @f4 0x1403c5280  shared/tesforms/world/TESObjectCELL.cpp:11175
 namespace ns_TESObjectCELL_CreateWorld {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -9406,7 +9406,7 @@ bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
 }
 }   // namespace ns_TESObjectCELL_CreateWorld
 
-// @f4 0x1403c55d0
+// @f4 0x1403c55d0  shared/tesforms/world/TESObjectCELL.cpp:11242
 namespace ns_TESObjectCELL_MoveExteriorWorld {
 class NiPoint3;
 class TESObjectCELL;
@@ -9446,7 +9446,7 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
 }
 }   // namespace ns_TESObjectCELL_MoveExteriorWorld
 
-// @f4 0x1403c5670
+// @f4 0x1403c5670  shared/tesforms/world/TESObjectCELL.cpp:10772
 namespace ns_TESObjectCELL_DetachHavok {
 class bhkWorld;
 extern class bhkWorld * ExtraDataList_GetbhkWorld(ExtraDataList const *self);
@@ -9525,7 +9525,7 @@ void TESObjectCELL::DetachHavok()
 }
 }   // namespace ns_TESObjectCELL_DetachHavok
 
-// @f4 0x1403c7be0
+// @f4 0x1403c7be0  shared/tesforms/world/TESObjectCELL.cpp:663
 namespace ns_CELLJobs_TransUpdateWithParticlesAndMorphs {
 // src: PC_PDB_2019 0x1403c7be0
 
@@ -9716,7 +9716,7 @@ namespace CELLJobs
 }
 }   // namespace ns_CELLJobs_TransUpdateWithParticlesAndMorphs
 
-// @f4 0x1403c7e30
+// @f4 0x1403c7e30  shared/tesforms/world/TESObjectCELL.cpp:875
 namespace ns_CELLJobs_QueueRef {
 class TESObjectREFR;
 
@@ -10066,7 +10066,7 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
 }
 }   // namespace ns_CELLJobs_QueueRef
 
-// @f4 0x1403c8140
+// @f4 0x1403c8140  shared/tesforms/world/TESObjectCELL.cpp:967
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CELLJobs_FlickerngLightJob {
 struct REFR_LIGHT;
@@ -10183,7 +10183,7 @@ namespace CELLJobs
 }   // namespace ns_CELLJobs_FlickerngLightJob
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403c8230
+// @f4 0x1403c8230  shared/tesforms/world/TESObjectCELL.cpp:987
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CELLJobs_QueueFlickeringLight {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -10297,7 +10297,7 @@ namespace CELLJobs
 }   // namespace ns_CELLJobs_QueueFlickeringLight
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403c9b10
+// @f4 0x1403c9b10  shared/tesforms/world/TESObjectCELL.cpp:10947
 namespace ns_TESObjectCELL_lambda_1aedf1d0_operator_call {
 // Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -10450,7 +10450,7 @@ int AnimationCapture::TESObjectCELL_lambda_1aedf1d0_operator_call(BSPointerHandl
 }
 }   // namespace ns_TESObjectCELL_lambda_1aedf1d0_operator_call
 
-// @f4 0x1403ca2c0
+// @f4 0x1403ca2c0  shared/tesforms/world/TESObjectCELL.cpp:14420
 namespace ns_TESObjectCELL_lambda_27a7d64a_operator_call {
 namespace BSVisit {
     enum BSVisitControl {
@@ -10749,7 +10749,7 @@ BSVisit::BSVisitControl lambda_27a7d64a6e564e677e0644a5f7a222ad::operator()(BSGe
 }
 }   // namespace ns_TESObjectCELL_lambda_27a7d64a_operator_call
 
-// @f4 0x1403ca960
+// @f4 0x1403ca960  shared/tesforms/world/TESObjectCELL.cpp:15167
 namespace ns_TESObjectCELL_lambda_40eac6fc_operator_call {
 class TESObjectCELL;
 class BGSStaticCollection;
@@ -11147,7 +11147,7 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
 }
 }   // namespace ns_TESObjectCELL_lambda_40eac6fc_operator_call
 
-// @f4 0x1403cd810
+// @f4 0x1403cd810  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_0a52b60d {
 // src: PC_PDB_2019 0x1403cd810
 // BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::ConditionalRemove<lambda> (Shared/TESForms/World/TESObjectCELL.cpp):
@@ -11236,7 +11236,7 @@ template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Conditi
     const CellReferenceRemoveFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_0a52b60d
 
-// @f4 0x1403ce530
+// @f4 0x1403ce530  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_TESObjectCELL {
 namespace BSContainer {
     enum ForEachResult {
@@ -11332,7 +11332,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>::ForEach(TESObjectCELL::IDecalRefFunctor&);
 }   // namespace ns_BSTArray_ForEach_TESObjectCELL
 
-// @f4 0x1403ce980
+// @f4 0x1403ce980  bscore/BSTArray.h:700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_6fc55f35 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -11451,7 +11451,7 @@ BSContainer::ForEachResult BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::F
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_6fc55f35
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1403ced20
+// @f4 0x1403ced20  bscore/BSTArray.h:700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_f046df7c {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -11570,7 +11570,7 @@ BSContainer::ForEachResult BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::F
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_f046df7c
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1403cf060
+// @f4 0x1403cf060  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_838016af {
 // src: PDB 1.10.155 (function name and parameter name, written under ForEachChild)
 // src: PDB 1.10.155 (class, member, method, enumerator and template argument names, bases, virtual slots and
@@ -11940,7 +11940,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const lambda_838016aff36c66bc8d9
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_838016af
 
-// @f4 0x1403cf160
+// @f4 0x1403cf160  gamebryo/corelibs/nimain/NiNode.inl:64
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_NiNode_ForEachChild_lambda_0693e0c7 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -12217,7 +12217,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_0693e0c7(const NiNode *sel
 }   // namespace ns_NiNode_ForEachChild_lambda_0693e0c7
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1403cf570
+// @f4 0x1403cf570  shared/tesforms/world/TESObjectCELL.h:833
 namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_30bdec80 {
 // src: PC_PDB_2019 0x1403cf570
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
@@ -12348,7 +12348,7 @@ void TESObjectCELL::ForEachCombinedRef(const ForEachCombinedRefFunctor& arFuncto
 }
 }   // namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_30bdec80
 
-// @f4 0x1403cf660
+// @f4 0x1403cf660  shared/tesforms/world/TESObjectCELL.h:833
 namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_b622a7c2 {
 // src: PC_PDB_2019 0x1403cf660
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
@@ -12462,7 +12462,7 @@ void TESObjectCELL::ForEachCombinedRef(const ForEachCombinedRefFunctor& arFuncto
 }
 }   // namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_b622a7c2
 
-// @f4 0x1403cfed0
+// @f4 0x1403cfed0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_BSContainer {
 namespace BSContainer {
 enum ForEachResult {
@@ -12529,7 +12529,7 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<BSContainer::ForEachR
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_BSContainer
 
-// @f4 0x1403d0140
+// @f4 0x1403d0140  shared/tesforms/world/TESObjectCELL.h:798
 namespace ns_TESObjectCELL_ForEachReference_lambda_40eac6fc {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TESObjectCELL_lambda_40eac6fc_operator_call(void* context, void* item);
@@ -12575,7 +12575,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_40eac6fc
 
-// @f4 0x1403d01e0
+// @f4 0x1403d01e0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_47e2fdd8 {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TESObjectCELL_lambda_47e2fdd8_operator_call(void* context, void* item);
@@ -12621,7 +12621,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_47e2fdd8
 
-// @f4 0x1403d0280
+// @f4 0x1403d0280  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_e34f493e {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TESObjectCELL_lambda_e34f493e_operator_call(void* context, void* item);
@@ -12667,7 +12667,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_e34f493e
 
-// @f4 0x1403d05e0
+// @f4 0x1403d05e0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d3d174a3 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -12734,7 +12734,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(co
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d3d174a3
 
-// @f4 0x1403d4b20
+// @f4 0x1403d4b20  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor {
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
@@ -12858,7 +12858,7 @@ BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectA
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x1403d8db0
+// @f4 0x1403d8db0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear {
 // src: PC_PDB_2019 0x1403d8db0
 
@@ -12943,7 +12943,7 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear(BSTObj
 }
 }   // namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear
 
-// @f4 0x1403de4c0
+// @f4 0x1403de4c0  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiAVObject_NiTNewInterface {
 
 
@@ -13006,79 +13006,79 @@ void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::
 }
 }   // namespace ns_NiTArray_SetSize_NiAVObject_NiTNewInterface
 
-// @f4 0x1429cc4b0
+// @f4 0x1429cc4b0  shared/tesforms/world/TESObjectCELL.cpp:189
 namespace ns_init_bAllowPluginPreCalcDataWipe {
 // src: PC_PDB_2019 0x1429cc4b0: bAllowPluginPreCalcDataWipe. One definition, two functions: its dynamic initializer 0x1429cc4b0 and its atexit
 // destructor 0x142b69360.
 SettingT<INISettingCollection> bAllowPluginPreCalcDataWipe("bAllowPluginPreCalcDataWipe:General", true);
 }   // namespace ns_init_bAllowPluginPreCalcDataWipe
 
-// @f4 0x1429cc510
+// @f4 0x1429cc510  shared/tesforms/world/TESObjectCELL.cpp:208
 // src: PC_PDB_2019 0x1429cc510: bDefaultCOCPlacement. One definition, two functions: its dynamic initializer 0x1429cc510 and its atexit
 // destructor 0x142b693a0.
 SettingT<INISettingCollection> bDefaultCOCPlacement("bDefaultCOCPlacement:General", false);
 
-// @f4 0x1429cc570
+// @f4 0x1429cc570  shared/tesforms/world/TESObjectCELL.cpp:188
 namespace ns_init_bUseCombinedObjects {
 // src: PC_PDB_2019 0x1429cc570: bUseCombinedObjects. One definition, two functions: its dynamic initializer 0x1429cc570 and its atexit
 // destructor 0x142b693e0.
 SettingT<INISettingCollection> bUseCombinedObjects("bUseCombinedObjects:General", true);
 }   // namespace ns_init_bUseCombinedObjects
 
-// @f4 0x1429cc5d0
+// @f4 0x1429cc5d0  shared/tesforms/world/TESObjectCELL.cpp:190
 // src: PC_PDB_2019 0x1429cc5d0: bUseMultibounds. One definition, two functions: its dynamic initializer 0x1429cc5d0 and its atexit
 // destructor 0x142b69420.
 SettingT<INISettingCollection> bUseMultibounds("bUseMultibounds:General", true);
 
-// @f4 0x1429cc650
+// @f4 0x1429cc650  shared/tesforms/world/TESObjectCELL.cpp:202
 namespace ns_init_fFlickeringLightDistance {
 // src: PC_PDB_2019 0x1429cc650: fFlickeringLightDistance. One definition, two functions: its dynamic initializer 0x1429cc650 and its atexit
 // destructor 0x142b69500.
 SettingT<INISettingCollection> fFlickeringLightDistance("fFlickeringLightDistance:General", 1024.0f);
 }   // namespace ns_init_fFlickeringLightDistance
 
-// @f4 0x1429cc740
+// @f4 0x1429cc740  shared/tesforms/world/TESObjectCELL.cpp:203
 // src: PC_PDB_2019 0x1429cc740: fSmallObjectSize. One definition, two functions: its dynamic initializer 0x1429cc740 and its atexit
 // destructor 0x142b69540.
 SettingT<INISettingCollection> fSmallObjectSize("fSmallObjectSize:General", 100.0f);
 
-// @f4 0x1429cc7b0
+// @f4 0x1429cc7b0  shared/tesforms/world/TESObjectCELL.cpp:193
 namespace ns_init_iMaxAnimatedRefDelayFrames {
 // src: PC_PDB_2019 0x1429cc7b0: iMaxAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc7b0 and its atexit
 // destructor 0x142b69580.
 SettingT<INISettingCollection> iMaxAnimatedRefDelayFrames("iMaxAnimatedRefDelayFrames:Animation", 1);
 }   // namespace ns_init_iMaxAnimatedRefDelayFrames
 
-// @f4 0x1429cc810
+// @f4 0x1429cc810  shared/tesforms/world/TESObjectCELL.cpp:194
 // src: PC_PDB_2019 0x1429cc810: iMaxAnimatedRefPhysicsDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc810 and its atexit
 // destructor 0x142b695c0.
 SettingT<INISettingCollection> iMaxAnimatedRefPhysicsDelayFrames("iMaxAnimatedRefPhysicsDelayFrames:Animation", 1);
 
-// @f4 0x1429cc870
+// @f4 0x1429cc870  shared/tesforms/world/TESObjectCELL.cpp:192
 namespace ns_init_iMinAnimatedRefDelayFrames {
 // src: PC_PDB_2019 0x1429cc870: iMinAnimatedRefDelayFrames. One definition, two functions: its dynamic initializer 0x1429cc870 and its atexit
 // destructor 0x142b69600.
 SettingT<INISettingCollection> iMinAnimatedRefDelayFrames("iMinAnimatedRefDelayFrames:Animation", 1);
 }   // namespace ns_init_iMinAnimatedRefDelayFrames
 
-// @f4 0x1429cc8d0
+// @f4 0x1429cc8d0  shared/tesforms/world/TESObjectCELL.cpp:191
 // src: PC_PDB_2019 0x1429cc8d0: iNumCellWorldExtents. One definition, two functions: its dynamic initializer 0x1429cc8d0 and its atexit
 // destructor 0x142b69640.
 SettingT<INISettingCollection> iNumCellWorldExtents("iNumCellWorldExtents:Havok", 128);
 
-// @f4 0x1429cc9f0
+// @f4 0x1429cc9f0  shared/tesforms/world/TESObjectCELL.cpp:14693
 namespace ns_init_uDefaultCombinedObjectLevelsXY {
 // src: PC_PDB_2019 0x1429cc9f0: uDefaultCombinedObjectLevelsXY. One definition, two functions: its dynamic initializer 0x1429cc9f0 and its atexit
 // destructor 0x142b69700.
 SettingT<INISettingCollection> uDefaultCombinedObjectLevelsXY("uDefaultCombinedObjectLevelsXY:General", 2u);
 }   // namespace ns_init_uDefaultCombinedObjectLevelsXY
 
-// @f4 0x1429cca50
+// @f4 0x1429cca50  shared/tesforms/world/TESObjectCELL.cpp:14694
 // src: PC_PDB_2019 0x1429cca50: uDefaultCombinedObjectLevelsZ. One definition, two functions: its dynamic initializer 0x1429cca50 and its atexit
 // destructor 0x142b69740.
 SettingT<INISettingCollection> uDefaultCombinedObjectLevelsZ("uDefaultCombinedObjectLevelsZ:General", 4u);
 
-// @f4 0x1429ccab0
+// @f4 0x1429ccab0  shared/tesforms/world/TESObjectCELL.cpp:195
 namespace ns_init_uDistantObjectExtraHideDelayMS {
 // src: PC_PDB_2019 0x1429ccab0: uDistantObjectExtraHideDelayMS. One definition, two functions: its dynamic initializer 0x1429ccab0 and its atexit
 // destructor 0x142b69780.

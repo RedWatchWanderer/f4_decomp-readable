@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141a7f0b0
+// @f4 0x141a7f0b0  Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.cpp:18
 struct Object;
 
 struct Object
@@ -50,7 +50,7 @@ Object* hkbLineDockingTarget_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141a7f110
+// @f4 0x141a7f110  Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.cpp:24
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -104,7 +104,7 @@ void hkbLineDockingTarget::getDockedTransform(const hkQsTransformf &undockedTran
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141a7f310
+// @f4 0x141a7f310  Havok/behavior/behavior/driver/docking/target/hkbDockingTarget.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -119,7 +119,7 @@ void hkbDockingTarget_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a7f360
+// @f4 0x141a7f360  Havok/behavior/behavior/driver/docking/target/line/hkbLineDockingTarget.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

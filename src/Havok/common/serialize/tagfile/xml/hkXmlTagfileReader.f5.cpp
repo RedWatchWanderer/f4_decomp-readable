@@ -11,7 +11,7 @@
 #include "types/hkDataClass_MemberInfo.h"
 #include "types/hkDataObject_Value.h"
 
-// @f4 0x1417ed300
+// @f4 0x1417ed300  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1187
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

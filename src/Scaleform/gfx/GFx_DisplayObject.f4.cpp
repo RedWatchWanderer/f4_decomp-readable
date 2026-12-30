@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1421e3a50
+// @f4 0x1421e3a50  Scaleform/gfx/GFx_DisplayObject.cpp:2066
 namespace ns_Scaleform_GFx_CharacterHandle_ctor {
 namespace Scaleform
 {
@@ -194,7 +194,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ctor
 
-// @f4 0x1421e64a0
+// @f4 0x1421e64a0  Scaleform/gfx/GFx_DisplayObject.cpp:1597
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetRendererFloat {
 namespace Scaleform {
 namespace Render {
@@ -243,7 +243,7 @@ float Scaleform::GFx::DisplayObjectBase::GetRendererFloat() {
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRendererFloat
 
-// @f4 0x1421e7bf0
+// @f4 0x1421e7bf0  Scaleform/gfx/GFx_DisplayObject.cpp:1513
 namespace ns_Scaleform_GFx_DisplayObjectBase_RemoveIndirectTransform {
 // src: PC_PDB_2019 0x1421e7bf0 (function name, class names)
 // src: PDB 1.10.155 (members, local and helper names, layouts, base classes, template arguments, slots)
@@ -505,7 +505,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_RemoveIndirectTransform
 
-// @f4 0x1421e8330
+// @f4 0x1421e8330  Scaleform/gfx/GFx_DisplayObject.cpp:524
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetCacheAsBitmap {
 namespace Scaleform {
 class AllocInfo;
@@ -587,7 +587,7 @@ void Scaleform::GFx::DisplayObjectBase::SetCacheAsBitmap(bool enable)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetCacheAsBitmap
 
-// @f4 0x1421e8c10
+// @f4 0x1421e8c10  Scaleform/gfx/GFx_DisplayObject.cpp:1473
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetIndirectTransform {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1380,7 +1380,7 @@ Ptr<Render::TreeNode> DisplayObjectBase::SetIndirectTransform(Render::TreeNode* 
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetIndirectTransform
 
-// @f4 0x1421e9890
+// @f4 0x1421e9890  Scaleform/gfx/GFx_DisplayObject.cpp:1712
 namespace ns_Scaleform_GFx_DisplayObject_SetName {
 namespace Scaleform {
     typedef size_t UPInt;
@@ -1543,7 +1543,7 @@ void Scaleform::GFx::DisplayObject::SetName(const ASString& name)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetName
 
-// @f4 0x1421e9a30
+// @f4 0x1421e9a30  Scaleform/gfx/GFx_DisplayObject.cpp:436
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetProjectionCenter {
 namespace Scaleform {
 struct AllocInfo {

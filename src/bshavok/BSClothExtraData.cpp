@@ -34,7 +34,7 @@
 #include "types/NiRTTI.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141da6040
+// @f4 0x141da6040  bshavok/BSClothExtraData.cpp:109
 void NiExtraData_LinkObject();
 
 void BSClothExtraData_LinkObject(void)
@@ -43,7 +43,7 @@ void BSClothExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141da6050
+// @f4 0x141da6050  bshavok/BSClothExtraData.cpp:116
 void NiExtraData_RegisterStreamables();
 
 void BSClothExtraData_RegisterStreamables(void)
@@ -52,7 +52,7 @@ void BSClothExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141da6230
+// @f4 0x141da6230  bshavok/BSClothExtraData.cpp:123
 void NiObject_IsEqual();
 
 void BSClothExtraData_IsEqual(void)
@@ -61,7 +61,7 @@ void BSClothExtraData_IsEqual(void)
     return;
 }
 
-// @f4 0x141da6240
+// @f4 0x141da6240  bshavok/BSClothExtraData.cpp:101
 namespace ns_BSClothExtraData_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -106,7 +106,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_BSClothExtraData_CreateObject
 
-// @f4 0x141da6410
+// @f4 0x141da6410  bshavok/BSClothExtraData.cpp:37
 namespace ns_BSClothExtraData_ctor {
 class BSClothExtraData;
 extern unsigned char BSClothExtraData_vftable[];
@@ -138,7 +138,7 @@ void* BSClothExtraData_ctor(BSClothExtraData* self)
 }
 }   // namespace ns_BSClothExtraData_ctor
 
-// @f4 0x141da6880
+// @f4 0x141da6880  bshavok/BSClothExtraData.cpp:163
 namespace ns_BSClothExtraData_KeepForExport {
 class BSClothExtraData;
 
@@ -148,7 +148,7 @@ bool BSClothExtraData_KeepForExport(const BSClothExtraData*)
 }
 }   // namespace ns_BSClothExtraData_KeepForExport
 
-// @f4 0x141da6c00
+// @f4 0x141da6c00  bshavok/BSClothExtraData.cpp:458
 namespace ns_BSClothExtraData_ReleaseInstances {
 void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(void* member, bool flag);
 
@@ -161,7 +161,7 @@ bool BSClothExtraData_ReleaseInstances(char* object)
 }
 }   // namespace ns_BSClothExtraData_ReleaseInstances
 
-// @f4 0x141da6e10
+// @f4 0x141da6e10  bshavok/BSClothExtraData.cpp:414
 namespace ns_BSClothExtraData_HasWorld {
 // BSClothExtraData_HasWorld: whether the pointer at +0x78 is set.
 // src: reasoned (name unknown)
@@ -192,7 +192,7 @@ bool BSClothExtraData::BSClothExtraData_HasWorld()
 }
 }   // namespace ns_BSClothExtraData_HasWorld
 
-// @f4 0x141da6e20
+// @f4 0x141da6e20  bshavok/BSClothExtraData.cpp:245
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class hkBitField;
@@ -223,7 +223,7 @@ void BSClothExtraData::Teleport(const hkQsTransformf& transform)
         BSClothUtils::Teleport(*current, hkQsTransformf_identityStorage_2, transform, 0, 0);
 }
 
-// @f4 0x141da6eb0
+// @f4 0x141da6eb0  bshavok/BSClothExtraData.cpp:254
 namespace ns_BSClothExtraData_TeleportToMatchBoneTransform {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -446,7 +446,7 @@ void BSClothExtraData::TeleportToMatchBoneTransform(const BSFixedString &arBoneN
 }
 }   // namespace ns_BSClothExtraData_TeleportToMatchBoneTransform
 
-// @f4 0x141da7920
+// @f4 0x141da7920  bshavok/BSClothExtraData.cpp:371
 namespace ns_BSClothExtraData_ScaleSkinBones {
 class Entry;
 class Target;
@@ -476,7 +476,7 @@ void BSClothExtraData::BSClothExtraData_ScaleSkinBones(Target* arBoneScaleMap)
 }
 }   // namespace ns_BSClothExtraData_ScaleSkinBones
 
-// @f4 0x141da7980
+// @f4 0x141da7980  bshavok/BSClothExtraData.cpp:381
 namespace ns_BSClothExtraData_GetTimingData {
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -527,7 +527,7 @@ float BSClothExtraData::GetTimingData() const
 }
 }   // namespace ns_BSClothExtraData_GetTimingData
 
-// @f4 0x141da79f0
+// @f4 0x141da79f0  bshavok/BSClothExtraData.cpp:396
 namespace ns_BSClothExtraData_SetTargetLODLevel {
 struct SimClothInstance {
     uint8_t pad00[0x194];
@@ -576,7 +576,7 @@ void BSClothExtraData::SetTargetLODLevel(uint32_t aeClothLodLevel) {
 }
 }   // namespace ns_BSClothExtraData_SetTargetLODLevel
 
-// @f4 0x141da7a40
+// @f4 0x141da7a40  bshavok/BSClothExtraData.cpp:441
 namespace ns_BSClothExtraData_SetSettleOnTransitionToSim {
 template <class Entry>
 struct EntryArray
@@ -631,7 +631,7 @@ void BSClothExtraData::BSClothExtraData_SetSettleOnTransitionToSim(bool abSettle
 }
 }   // namespace ns_BSClothExtraData_SetSettleOnTransitionToSim
 
-// @f4 0x141da7a90
+// @f4 0x141da7a90  bshavok/BSClothExtraData.cpp:423
 struct SceneResource;
 struct ResourceCollector;
 
@@ -698,7 +698,7 @@ void ResourceGroups::BSClothExtraData_GatherDeformationBones(ResourceCollector* 
     }
 }
 
-// @f4 0x141da7b10
+// @f4 0x141da7b10  bshavok/BSClothExtraData.cpp:47
 namespace ns_BSClothExtraData_lambda_85e82267_operator_call {
 union RefCountWord {
     long raw;
@@ -792,7 +792,7 @@ int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(hkReferenc
 }
 }   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
 
-// @f4 0x141da7ec0
+// @f4 0x141da7ec0  bshavok/BSClothExtraData.cpp:105
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSClothExtraData_CreateObject();
 
@@ -802,7 +802,7 @@ void CreateNS_BSClothExtraData_Create(void)
     return;
 }
 
-// @f4 0x141da7ed0
+// @f4 0x141da7ed0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData {
 // An object whose low 16 bits at +08 hold the reference count.
 class hclClothData {
@@ -850,7 +850,7 @@ uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(R
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData
 
-// @f4 0x141da7f60
+// @f4 0x141da7f60  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_hclClothInstance {
 // An object whose low 16 bits at +08 hold the reference count.
 class hclClothInstance {
@@ -898,7 +898,7 @@ uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, hclClothIn
 }
 }   // namespace ns_BSTArray_Add_hclClothInstance
 
-// @f4 0x141da7ff0
+// @f4 0x141da7ff0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -911,7 +911,7 @@ uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSClothExtraData(uint64_t* value, uint
     return hash;
 }
 
-// @f4 0x141da8010
+// @f4 0x141da8010  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -923,7 +923,7 @@ uint32_t BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType(uint64_t* aData, uint32_t 
 }
 }   // namespace ns_BSCRC32_CRC_hkRefPtr_hkaSkeleton_BSIntToType
 
-// @f4 0x141da8150
+// @f4 0x141da8150  bscore/bstset.h:107
 namespace ns_BSTSetBase_CopyTo_hkRefPtr {
 // src: PC_PDB_2019 0x141da8150
 // BSTSetBase<BSTSetTraits<hkRefPtr<hkaSkeleton>,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::CopyTo<BSTSetTraits<hkRefPtr<hkaSkeleton>,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >
@@ -1036,7 +1036,7 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
 }
 }   // namespace ns_BSTSetBase_CopyTo_hkRefPtr
 
-// @f4 0x141da8230
+// @f4 0x141da8230  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_hkRefPtr {
 class hclClothData : public hkReferencedObject {};
 
@@ -1106,7 +1106,7 @@ template bool BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>::CopyTo<hk
     BSTArray<hkRefPtr<hclClothData>, BSTArrayHeapAllocator>& arDestArray) const;
 }   // namespace ns_BSTArray_CopyTo_hkRefPtr
 
-// @f4 0x141da8450
+// @f4 0x141da8450  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_hkRefPtr_hkaSkeleton {
 void BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton(void* self, void** value);
 
@@ -1117,7 +1117,7 @@ void BSTSetBase_ForEach_hkRefPtr_hkaSkeleton(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_hkRefPtr_hkaSkeleton
 
-// @f4 0x141da8470
+// @f4 0x141da8470  bscore/BSTArray.h:700
 struct Item;
 struct Context;
 
@@ -1147,7 +1147,7 @@ uint32_t BSTArray_ForEach_hclClothData(ItemArray* items, Context* context)
     return result;
 }
 
-// @f4 0x141da84e0
+// @f4 0x141da84e0  bscore/bstscrapset.h:82
 namespace ns_BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267 {
 // Walks the node's slot table: each slot's object is offered to the first callee, then the paired
 // leading slot is offered to the second callee, and the walk stops at the first refusal. The slot
@@ -1198,7 +1198,7 @@ void BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267(SlotOwner* owner, 
 }
 }   // namespace ns_BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267
 
-// @f4 0x141da8570
+// @f4 0x141da8570  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_aad48b3b {
 extern "C" uint32_t BSClothExtraData_lambda_aad48b3b_operator_call(void* visitor, uint64_t key);
 
@@ -1261,7 +1261,7 @@ void TraverseEntries(Table* table, void* arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_aad48b3b
 
-// @f4 0x141da8620
+// @f4 0x141da8620  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton {
 extern "C" {
     void BSCRC32_GenerateCRC_uint64(void* outHash, uint64_t key, int seed);
@@ -1341,7 +1341,7 @@ void SrcTable::CopyTo(DstWrap* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_hkRefPtr_hkaSkeleton
 
-// @f4 0x141da8740
+// @f4 0x141da8740  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aad48b3b {
 extern "C" uint32_t BSClothExtraData_lambda_aad48b3b_operator_call(void* visitor, uint64_t key);
 
@@ -1404,7 +1404,7 @@ void TraverseEntries(Table* table, void** aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_aad48b3b
 
-// @f4 0x141da87e0
+// @f4 0x141da87e0  bscore/bstbtree.h:1018
 namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr {
 int BSClothExtraData_lambda_85e82267_operator_call(void* a, void* b);
 
@@ -1444,7 +1444,7 @@ int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr
 
-// @f4 0x141da8870
+// @f4 0x141da8870  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hkRefPtr {
 struct Object;
 struct Object2;
@@ -1546,7 +1546,7 @@ void BSTScatterTableBase_KillTable_hkRefPtr(Object* apArg1, void* aFunctor, unsi
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_hkRefPtr
 
-// @f4 0x141da8970
+// @f4 0x141da8970  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 namespace BSCRC32
 {
@@ -1679,7 +1679,7 @@ template bool SkeletonSetKernel_t::SetAt<SkeletonSetKernel_t::NoOpPreviousValueF
     SkeletonSetKernel_t::NoOpPreviousValueFunctor& arPreviousValueHandler);
 }   // namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x141da8b00
+// @f4 0x141da8b00  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_hkRefPtr(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1697,7 +1697,7 @@ void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BST
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x141da8b90
+// @f4 0x141da8b90  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant {
 // Copies one member object.  src: traced callee
 extern "C" void* hkStringPtr_ctor_2(void* destination, const void* source);
@@ -1761,7 +1761,7 @@ void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(NamedVarian
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant
 
-// @f4 0x141da8c30
+// @f4 0x141da8c30  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1775,7 +1775,7 @@ void* BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141da8c50
+// @f4 0x141da8c50  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1866,7 +1866,7 @@ void AllocatorArray::BSScrapArray_BSDynamicTriShape_dtor()
 }
 }   // namespace ns_BSScrapArray_BSDynamicTriShape_dtor
 
-// @f4 0x141da9100
+// @f4 0x141da9100  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1892,7 +1892,7 @@ void AllocatorArray::BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_dtor
 
-// @f4 0x141da9130
+// @f4 0x141da9130  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_dtor {
 void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -1906,7 +1906,7 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_dtor(void* apArg1)
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141da9160
+// @f4 0x141da9160  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_dtor {
 // A BSTArray of Havok reference-counted pointers (hkRefPtr): its clear() drops each
 // element's 16-bit reference count and calls the object's deleteThis when it reaches zero.
@@ -1931,7 +1931,7 @@ HkRefPtrArray::~HkRefPtrArray()
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141da91c0
+// @f4 0x141da91c0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSClothUtils {
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -2004,7 +2004,7 @@ MeshArena::~MeshArena() {
 }
 }   // namespace ns_BSTObjectArena_dtor_BSClothUtils
 
-// @f4 0x141da9320
+// @f4 0x141da9320  bscore/BSTScatterTable.h:73
 // Releases a handle: clears its second word, then, when the object is live (upper half of its count word set),
 // atomically decrements the 16-bit reference count in the low half of +8 and destroys the object (virtual slot 3)
 // when it reaches zero; finally clears the object pointer. Real names unknown.
@@ -2067,7 +2067,7 @@ void Handle::Release()
     ptr.Reset();
 }
 
-// @f4 0x141da9400
+// @f4 0x141da9400  bscore/bstset.h:31
 namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_dtor {
 class hkClass;
 
@@ -2110,7 +2110,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_dtor
 
-// @f4 0x141da9460
+// @f4 0x141da9460  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothData_dtor(SharedObject** slot)
@@ -2129,7 +2129,7 @@ void hkRefPtr_hclClothData_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141da94c0
+// @f4 0x141da94c0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothInstance_dtor(SharedObject** slot)
@@ -2193,7 +2193,7 @@ void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 
-// @f4 0x141da95e0
+// @f4 0x141da95e0  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hclBSWorld_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2218,7 +2218,7 @@ void hkRefPtr_hclBSWorld_operator_assign(SharedObject** slot, SharedObject* obje
     *slot = object;
 }
 
-// @f4 0x141da9670
+// @f4 0x141da9670  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hclClothData_operator_assign {
 // A reference-counted object with a packed 32-bit word: the low half is the
 // reference count and the high half is a lock/flag word.
@@ -2268,7 +2268,7 @@ void RefHandle::assign(const RefHandle& rp)
 }
 }   // namespace ns_hkRefPtr_hclClothData_operator_assign
 
-// @f4 0x141da9850
+// @f4 0x141da9850  bscore/bstset.h:171
 namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr {
 void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis, void* apA, void* apB);
 
@@ -2279,7 +2279,7 @@ int BSTSetBase_CopyValues_operator_call_hkRefPtr(char** apThis, void* aValue)
 }
 }   // namespace ns_BSTSetBase_CopyValues_operator_call_hkRefPtr
 
-// @f4 0x141da9870
+// @f4 0x141da9870  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_operator_call_hkRefPtr {
 struct Field
 {
@@ -2444,7 +2444,7 @@ extern "C" void* BSClothUtils_BSInstantiationUtil_Mesh_scalar_deleting_dtor(Mesh
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_scalar_deleting_dtor
 
-// @f4 0x141da9ad0
+// @f4 0x141da9ad0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add {
 
 class hkReferencedObject : public hkBaseObject
@@ -2499,7 +2499,7 @@ uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add(ArrayStorage* 
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add
 
-// @f4 0x141da9b70
+// @f4 0x141da9b70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_AddUninitialized {
 struct HkRefPtrHclClothData;  // hkRefPtr<hclClothData>
 
@@ -2517,7 +2517,7 @@ uint32_t HkRefPtrHclClothDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141da9bb0
+// @f4 0x141da9bb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hclClothInstance {
 struct HkRefPtrHclClothInstance;  // hkRefPtr<hclClothInstance>
 
@@ -2535,7 +2535,7 @@ uint32_t HkRefPtrHclClothInstanceArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_hclClothInstance
 
-// @f4 0x141da9bf0
+// @f4 0x141da9bf0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr {
 class MemoryManager;
 class ArrayAllocator;
@@ -2556,7 +2556,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr
 
-// @f4 0x141da9c40
+// @f4 0x141da9c40  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2585,7 +2585,7 @@ Cursor* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin(C
     return result;
 }
 
-// @f4 0x141da9cf0
+// @f4 0x141da9cf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2611,7 +2611,7 @@ void NiCamera::BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear(bool abFre
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_Clear
 
-// @f4 0x141da9d20
+// @f4 0x141da9d20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear {
 // An object whose low 16 bits at +08 hold the reference count.
 class hkReferencedObject {
@@ -2663,7 +2663,7 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray*
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141da9dd0
+// @f4 0x141da9dd0  bscore/BSTArray.inl:1188
 // A reference-counted element: slot 3 destroys it, and the low word of the
 // state field is the count with the flag word above it.  src: reasoned name
 struct Element {
@@ -2720,7 +2720,7 @@ void ReleaseAll(ElementArray* self, bool deallocate)
     }
 }
 
-// @f4 0x141da9e80
+// @f4 0x141da9e80  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSClothUtils {
 extern "C" {
 void __fastcall BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -2797,7 +2797,7 @@ void MeshArena::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_BSClothUtils
 
-// @f4 0x141daa010
+// @f4 0x141daa010  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSClothUtils {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
@@ -2838,7 +2838,7 @@ extern "C" void BSTObjectArena_ClearFront_BSClothUtils(Cls* self, uint8_t abFree
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSClothUtils
 
-// @f4 0x141daa0c0
+// @f4 0x141daa0c0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_hkRefPtr {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
@@ -2868,7 +2868,7 @@ void ConstructHavokReferencePair(void* apEntry, void* apNext, const LocalHkRefPt
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_hkRefPtr
 
-// @f4 0x141daa110
+// @f4 0x141daa110  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr {
 class MemoryManager;
 
@@ -2887,7 +2887,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkRefPtr(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr
 
-// @f4 0x141daa170
+// @f4 0x141daa170  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_DestructItems {
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
@@ -2907,7 +2907,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned i
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141daa1f0
+// @f4 0x141daa1f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems {
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
@@ -2927,7 +2927,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned i
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141daa2e0
+// @f4 0x141daa2e0  bscore/BSTScatterTable.h:236
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -2960,7 +2960,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntr
     return result;
 }
 
-// @f4 0x141daa330
+// @f4 0x141daa330  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_hkRefPtr {
 // BSTScatterTableKernel_GetOccupied_hkRefPtr: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -2984,7 +2984,7 @@ Entry* BSTScatterTableKernel_GetOccupied_hkRefPtr(Entry* apStart, Entry* apEnd)
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_hkRefPtr
 
-// @f4 0x141daa350
+// @f4 0x141daa350  bshavok/BSClothExtraData.h:54
 namespace ns_BSClothExtraData_GetRTTI {
 extern const NiRTTI BSClothExtraData_ms_RTTI;
 
@@ -3000,7 +3000,7 @@ const NiRTTI* BSClothExtraData::GetRTTI() const
 }
 }   // namespace ns_BSClothExtraData_GetRTTI
 
-// @f4 0x141daa360
+// @f4 0x141daa360  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused, const uint64_t* value)
@@ -3010,7 +3010,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_hkRefPtr_hkaSkeleton_Hash(void* unused
     return hash;
 }
 
-// @f4 0x141daa3d0
+// @f4 0x141daa3d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_hkRefPtr()
@@ -3018,19 +3018,19 @@ void BSTScatterTableKernel_NoOpFunctor_hkRefPtr()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkRefPtr
 
-// @f4 0x141daa3e0
+// @f4 0x141daa3e0  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_PageEnd(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
 
-// @f4 0x141daa3f0
+// @f4 0x141daa3f0  bscore/BSTObjectArena.h:68
 void* BSTObjectArena_PageEndT_hkRefPtr(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
 
-// @f4 0x141daa400
+// @f4 0x141daa400  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
     int unk00;
@@ -3042,32 +3042,32 @@ int BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_QAllocSize(const Unknow
     return record->unk08;
 }
 
-// @f4 0x141daa410
+// @f4 0x141daa410  bscore/BSTObjectArena.h:157
 bool BSTObjectArena_QEmpty_BSClothUtils(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x38) == 0;
 }
 
-// @f4 0x141daa420
+// @f4 0x141daa420  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_hkRefPtr(void* value)
 {
     return value;
 }
 
-// @f4 0x141daa430
+// @f4 0x141daa430  bscore/bstset.h:32
 void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x141daa440
+// @f4 0x141daa440  bscore/bstscrapset.h:41
 // Returns its argument unchanged.
 void* BSTScrapSet_Entry_QKey_hkRefPtr(void* object)
 {
     return object;
 }
 
-// @f4 0x141daa450
+// @f4 0x141daa450  bshavok/bhkWorld.h:541
 // mov eax, dword ptr [rip -> bhkWorld_uiNumClothStepsS]. // src: reasoned name
 
 extern "C" { extern int bhkWorld_uiNumClothStepsS; }
@@ -3077,7 +3077,7 @@ int bhkWorld_QNumClothUpdateSteps(void)
     return bhkWorld_uiNumClothStepsS;
 }
 
-// @f4 0x141daa460
+// @f4 0x141daa460  bshavok/BSClothUtils.h:201
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
 void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
@@ -3085,32 +3085,32 @@ void* BSClothUtils_BSTransformSet_QSkeleton(void* self, void* a2)
     return *(void**)((char*)self + 0x30);
 }
 
-// @f4 0x141daa470
+// @f4 0x141daa470  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr {
 extern char BSTScatterTableKernel_deadbeef_hkRefPtr;
 
 char *BSTScatterTableKernel_QTerminatorAddr_hkRefPtr() { return &BSTScatterTableKernel_deadbeef_hkRefPtr; }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkRefPtr
 
-// @f4 0x141daa480
+// @f4 0x141daa480  bscore/BSTScatterTable.h:78
 void* BSTScatterTableEntry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
 
-// @f4 0x141daa490
+// @f4 0x141daa490  bscore/bstset.h:33
 void* BSTSetKeyValuePolicy_hkRefPtr_hkaSkeleton_hkRefPtr_hkaSkeleton_QValue(void* value)
 {
     return value;
 }
 
-// @f4 0x141daa4a0
+// @f4 0x141daa4a0  bscore/bstscrapset.h:43
 void* BSTScrapSet_Entry_QValue_hkRefPtr(void* value)
 {
     return value;
 }
 
-// @f4 0x141daa4b0
+// @f4 0x141daa4b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_hkRefPtr {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -3187,7 +3187,7 @@ void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefP
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hkRefPtr
 
-// @f4 0x141daa5c0
+// @f4 0x141daa5c0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSClothUtils {
 // Scrap-arena page. The link / cell pointer sits at offset 0x500.
 struct ClothArenaPage
@@ -3248,7 +3248,7 @@ void BSTObjectArena_RemoveHeadPage_BSClothUtils(ClothObjectArena* arena, bool ab
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSClothUtils
 
-// @f4 0x141daa640
+// @f4 0x141daa640  bscore/BSTArray.inl:451
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3267,7 +3267,7 @@ void Array::BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize(ui
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141daa680
+// @f4 0x141daa680  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -3336,7 +3336,7 @@ bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTSc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x141daa820
+// @f4 0x141daa820  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3353,7 +3353,7 @@ void BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BST
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x141daa8c0
+// @f4 0x141daa8c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -3468,7 +3468,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141daab80
+// @f4 0x141daab80  bscore/BSTObjectArena.h:555
 struct StreamBlock
 {
     uint8_t bytes[256];
@@ -3523,7 +3523,7 @@ StreamCursor StreamReader::BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaSc
         : StreamCursor(source ? limit : 0, source);
 }
 
-// @f4 0x141daace0
+// @f4 0x141daace0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkRootLevelContainer {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int) throw();
@@ -3564,7 +3564,7 @@ void hkArray::pushBack(const NamedVariant& e)
 }
 }   // namespace ns_hkArray_pushBack_hkRootLevelContainer
 
-// @f4 0x142af7ed0
+// @f4 0x142af7ed0  bshavok/BSClothExtraData.cpp:32
 namespace ns_init_BSClothExtraData_ExtraDataStr {
 class BSFixedString;
 
@@ -3581,7 +3581,7 @@ void InitializeCEDFixedString()
 }
 }   // namespace ns_init_BSClothExtraData_ExtraDataStr
 
-// @f4 0x142af7f00
+// @f4 0x142af7f00  bshavok/BSClothExtraData.cpp:34
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSClothExtraData_ms_RTTI;
@@ -3594,7 +3594,7 @@ void init_BSClothExtraData_ms_RTTI()
     NiRTTI_ctor(&BSClothExtraData_ms_RTTI, "BSClothExtraData", &NiExtraData_ms_RTTI);
 }
 
-// @f4 0x142af7f20
+// @f4 0x142af7f20  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothExtraData {
 extern float fHk2BSScaleSC_BSClothExtraData;
 extern float fBS2HkScaleSC_BSClothExtraData;
@@ -3606,7 +3606,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSClothExtraData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothExtraData
 
-// @f4 0x142af7f40
+// @f4 0x142af7f40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSClothExtraData {
 extern float fBS2HkScaleSC_BSClothExtraData;
 extern float vBS2HkScaleSC_BSClothExtraData;

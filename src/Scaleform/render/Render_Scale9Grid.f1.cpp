@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Scale9Grid in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142368740
+// @f4 0x142368740  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD {
 namespace Scaleform {
 namespace Alg {
@@ -119,7 +119,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD
 
-// @f4 0x142368bf0
+// @f4 0x142368bf0  Scaleform/render/Render_Scale9Grid.cpp:61
 namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Rect {
 // src: PC_PDB_2019 0x142368bf0
 // Scaleform::Render::Scale9GridInfo::Scale9GridInfo, from
@@ -265,7 +265,7 @@ Scale9GridInfo::Scale9GridInfo(const RectF& s9Rect,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Rect
 
-// @f4 0x142368fb0
+// @f4 0x142368fb0  Scaleform/render/Render_Scale9Grid.cpp:75
 namespace ns_Scaleform_Render_Scale9GridInfo_ctor_Scale9GridData {
 // src: PC_PDB_2019 0x142368fb0
 // Scaleform::Render::Scale9GridInfo::Scale9GridInfo, from

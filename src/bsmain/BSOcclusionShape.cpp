@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x141cbee40
+// @f4 0x141cbee40  bsmain/BSOcclusionShape.cpp:50
 class BSOcclusionShape;
 
 int BSOcclusionShape_CreateClone(const BSOcclusionShape*)
@@ -15,7 +15,7 @@ int BSOcclusionShape_CreateClone(const BSOcclusionShape*)
     return 0;
 }
 
-// @f4 0x141cbee50
+// @f4 0x141cbee50  bsmain/BSOcclusionShape.cpp:60
 struct Object;
 struct Object2;
 
@@ -95,7 +95,7 @@ void BSOcclusionShape_CopyMembers(Object* apArg1, Object2* apArg2)
     apArg2->m50 = apArg1->m50;
 }
 
-// @f4 0x141cbeef0
+// @f4 0x141cbeef0  bsmain/BSOcclusionShape.cpp:31
 namespace ns_BSOcclusionShape_ctor {
 class NiObject {
 public:
@@ -139,7 +139,7 @@ BSOcclusionShape::BSOcclusionShape()
     : kCenter(NiPoint3_ZERO),kRotation(NiMatrix3_IDENTITY),kCullResult(0),bDirtyVertices(true) {}
 }   // namespace ns_BSOcclusionShape_ctor
 
-// @f4 0x141cbfb00
+// @f4 0x141cbfb00  bsmain/BSOcclusionShape.cpp:517
 extern unsigned char BSOcclusionShape_kAdjustedViewPlanes[];
 void NiFrustumPlanes_CopyToViewOffset(void*, void*, void*);
 
@@ -169,7 +169,7 @@ extern "C" void* BSOcclusionShape_scalar_deleting_dtor(void* self, uint8_t flags
     return self;
 }
 
-// @f4 0x141cbfb70
+// @f4 0x141cbfb70  gamebryo/corelibs/nimain/NiFrustumPlanes.inl:122
 // src: PC_PDB_2019 0x141cbfb70
 
 struct NiPlane {
@@ -211,7 +211,7 @@ void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& dst, const NiPoint3& off
     dst.m_akPlanes[5].m_fConstant = 0.0f;
 }
 
-// @f4 0x141cbfca0
+// @f4 0x141cbfca0  bsmain/BSOcclusionShape.h:50
 namespace ns_BSOcclusionShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSOcclusionShape_ms_RTTI;
@@ -228,7 +228,7 @@ const NiRTTI* BSOcclusionShape::GetRTTI() const
 }
 }   // namespace ns_BSOcclusionShape_GetRTTI
 
-// @f4 0x141cbfcb0
+// @f4 0x141cbfcb0  bsmain/BSOcclusionShape.h:79
 struct UnknownRecord
 {
     int unk00;
@@ -258,7 +258,7 @@ void BSOcclusionShape_SetCullResult(UnknownRecord* record, int value)
     record->unk50 = value;
 }
 
-// @f4 0x142af47f0
+// @f4 0x142af47f0  bsmain/BSOcclusionShape.cpp:25
 namespace ns_init_BSOcclusionShape_kAdjustedViewPlanes {
 struct NiPlane
 {
@@ -290,7 +290,7 @@ void init_BSOcclusionShape_kAdjustedViewPlanes()
 }
 }   // namespace ns_init_BSOcclusionShape_kAdjustedViewPlanes
 
-// @f4 0x142af4840
+// @f4 0x142af4840  bsmain/BSOcclusionShape.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSOcclusionShape_ms_RTTI;

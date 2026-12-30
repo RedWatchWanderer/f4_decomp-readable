@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_DrawText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422ec000
+// @f4 0x1422ec000  Scaleform/gfx/GFx_DrawText.cpp:151
 namespace ns_Scaleform_GFx_DrawTextImpl_GetRect {
 namespace Scaleform {
 
@@ -82,7 +82,7 @@ Scaleform::Render::Rect<float> Scaleform::GFx::DrawTextImpl::GetRect() const
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetRect
 
-// @f4 0x1422ed1d0
+// @f4 0x1422ed1d0  Scaleform/gfx/GFx_DrawText.cpp:156
 namespace ns_Scaleform_GFx_DrawTextImpl_SetMatrix {
 extern const float real_41a00000;
 
@@ -146,7 +146,7 @@ void DrawTextImpl::SetMatrix(const Render::Matrix2x4<float>& matrix)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetMatrix
 
-// @f4 0x1422ed280
+// @f4 0x1422ed280  Scaleform/gfx/GFx_DrawText.cpp:147
 struct Object;
 struct Object2;
 
@@ -187,7 +187,7 @@ void Object2::Scaleform_GFx_DrawTextImpl_SetRect(Object* __restrict apArg2)
     Scaleform_Render_TreeText_SetBounds(value2, &tmp, 2e+01f);
 }
 
-// @f4 0x1422ed610
+// @f4 0x1422ed610  Scaleform/gfx/GFx_DrawText.cpp:968
 namespace ns_Scaleform_GFx_DrawTextManager_SetViewport {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

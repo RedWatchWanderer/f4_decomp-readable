@@ -17,7 +17,7 @@
 #include "types/hknpIdxRange.h"
 #include "types/hkpSolverElemTemp.h"
 
-// @f4 0x1417a0db0
+// @f4 0x1417a0db0  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:41
 extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 
 void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
@@ -29,7 +29,7 @@ void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_
   return;
 }
 
-// @f4 0x1417a0e00
+// @f4 0x1417a0e00  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:794
 namespace ns_hknpConstraintAtomSolver_solveJacobians {
 class hknpSolverVelocity;
 struct hknpSolverStep;
@@ -126,7 +126,7 @@ const void* hknpConstraintAtomSolver::solveJacobians(const hknpSimulationThreadC
 }
 }   // namespace ns_hknpConstraintAtomSolver_solveJacobians
 
-// @f4 0x1417a2920
+// @f4 0x1417a2920  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:154
 namespace ns_hknpAtomSolverFunctions_computeAngularInverseMass {
 namespace hknpAtomSolverFunctions
 {
@@ -218,7 +218,7 @@ namespace hknpAtomSolverFunctions
 }
 }   // namespace ns_hknpAtomSolverFunctions_computeAngularInverseMass
 
-// @f4 0x1417a2aa0
+// @f4 0x1417a2aa0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:295
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_computeInverseVirtualMass3D_hkSymmetricMatrix3Impl {
 // src: PC_PDB_2019 0x1417a2aa0
@@ -272,7 +272,7 @@ void hknpAtomSolverFunctions::computeInverseVirtualMass3D(const hkQuaternionf& r
 }   // namespace ns_hknpAtomSolverFunctions_computeInverseVirtualMass3D_hkSymmetricMatrix3Impl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a2e30
+// @f4 0x1417a2e30  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:816
 extern void hknpConstraintAtomSolver_solveJacobiansImpl(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t threadContext,int64_t solverStepInfo,uint64_t solverStepRef,int64_t jacobianRange, uint64_t solverVelocityA,uint64_t solverVelocityB,int *motionIdxRangeA,int *motionIdxRangeB)
@@ -281,7 +281,7 @@ void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t thread
   return;
 }
 
-// @f4 0x1417a2eb0
+// @f4 0x1417a2eb0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:144
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSymmetricMatrixUtilImpl_float_solve_4 {
 // hkSymmetricMatrixUtilImpl<float>::_solve<4>  // src: PC_PDB_2019 0x1417a2eb0
@@ -419,7 +419,7 @@ template void hkSymmetricMatrixUtilImpl<float>::_solve<4>(const hkSymmetricMatri
 }   // namespace ns_hkSymmetricMatrixUtilImpl_float_solve_4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a3d50
+// @f4 0x1417a3d50  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:385
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -497,7 +497,7 @@ template void getFuturePositions<hknpVelocityAccumulator, hkpSolverInfo>(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1417a3f90
+// @f4 0x1417a3f90  Havok/physics/constraintsolver/solve/fpu/hkpfpusolverinternal.h:137
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSolver_getLinearDv0UserTau_hknpVelocityAccumulator_hkpSolverInfo {
@@ -632,7 +632,7 @@ namespace hkSolver
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4070
+// @f4 0x1417a4070  Havok/physics/constraintsolver/solve/fpu/hkpfpusolverinternal.h:31
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSolver_getLinearDv0UserTauWithCustomRhs {
@@ -765,7 +765,7 @@ namespace hkSolver
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4220
+// @f4 0x1417a4220  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:65
 typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
@@ -782,7 +782,7 @@ uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t 
     return jacRange_;
 }
 
-// @f4 0x1417a4510
+// @f4 0x1417a4510  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:115
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solve1dAngLimits {
@@ -945,7 +945,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4650
+// @f4 0x1417a4650  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1100
 namespace ns_hknpAtomSolverFunctions_solve1dAngular {
 struct hkpSolverInfo;
 struct hknpAtomSolverStep;
@@ -1024,7 +1024,7 @@ namespace hknpAtomSolverFunctions
 }
 }   // namespace ns_hknpAtomSolverFunctions_solve1dAngular
 
-// @f4 0x1417a46f0
+// @f4 0x1417a46f0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1584
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -1245,7 +1245,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1417a4870
+// @f4 0x1417a4870  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:145
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solve1dBilateral {
@@ -1373,7 +1373,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4960
+// @f4 0x1417a4960  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1089
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solve1dBilateralUserTau {
@@ -1534,7 +1534,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4ae0
+// @f4 0x1417a4ae0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1070
 namespace ns_hknpAtomSolverFunctions_solve1dBilateralWithImpulseLimit {
 struct hkpSolverInfo;
 struct hknpAtomSolverStep;
@@ -1624,7 +1624,7 @@ namespace hknpAtomSolverFunctions
 }
 }   // namespace ns_hknpAtomSolverFunctions_solve1dBilateralWithImpulseLimit
 
-// @f4 0x1417a4bf0
+// @f4 0x1417a4bf0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1510
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solve1dFriction {
@@ -1758,7 +1758,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a4d30
+// @f4 0x1417a4d30  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:85
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -1889,7 +1889,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1417a4ee0
+// @f4 0x1417a4ee0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1638
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -2128,7 +2128,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1417a5ca0
+// @f4 0x1417a5ca0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:986
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableAngConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2142,7 +2142,7 @@ void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t solverI
   return;
 }
 
-// @f4 0x1417a5d40
+// @f4 0x1417a5d40  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:777
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraint {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2346,7 +2346,7 @@ void solveDeformableLinConstraint<hknpVelocityAccumulator>(const hkQTransform& c
 }   // namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a6440
+// @f4 0x1417a6440  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:966
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableLinConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -2360,7 +2360,7 @@ void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t solverI
   return;
 }
 
-// @f4 0x1417a64e0
+// @f4 0x1417a64e0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:327
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solveLinear3D_hknpVelocityAccumulator_restrict {
@@ -2547,7 +2547,7 @@ void solveLinear3D<AccumulatorPtr>(const hkMatrix3f &axes, const hkSimdFloat32 &
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a6960
+// @f4 0x1417a6960  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1154
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpAtomSolverFunctions_solvePulley {
@@ -2666,7 +2666,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a73b0
+// @f4 0x1417a73b0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:730
 namespace ns_hknpAtomSolverFunctions_solveStableAngularConstraint3d {
 struct __declspec(align(16)) Vec4
 {
@@ -2723,7 +2723,7 @@ void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* solverInfo, vo
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveStableAngularConstraint3d
 
-// @f4 0x1417a74c0
+// @f4 0x1417a74c0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:1010
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpAtomSolverFunctions_solveStableBallSocket {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2799,7 +2799,7 @@ template void solveStableBallSocket<hknpVelocityAccumulator *__restrict,
 }   // namespace ns_hknpAtomSolverFunctions_solveStableBallSocket
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417a7e40
+// @f4 0x1417a7e40  Havok/common/base/math/matrix/hkmatrix3util.inl:198
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMatrix3UtilImpl_float_computeCrossProduct {
 // hkMatrix3UtilImpl<float>::_computeCrossProduct  // src: PC_PDB_2019 0x1417a7e40
@@ -2848,7 +2848,7 @@ template class hkMatrix3UtilImpl<float>;
 }   // namespace ns_hkMatrix3UtilImpl_float_computeCrossProduct
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a7eb0
+// @f4 0x1417a7eb0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSymmetricMatrixUtilImpl_float_computeInverse {
 // hkSymmetricMatrixUtilImpl<float>::_computeInverse  // src: PC_PDB_2019 0x1417a7eb0
@@ -2924,7 +2924,7 @@ template class hkSymmetricMatrixUtilImpl<float>;
 }   // namespace ns_hkSymmetricMatrixUtilImpl_float_computeInverse
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a7ff0
+// @f4 0x1417a7ff0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:42
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSymmetricMatrixUtilImpl_float_computeInverseBasisTransform {
 // hkSymmetricMatrixUtilImpl<float>::_computeInverseBasisTransform  // src: PC_PDB_2019 0x1417a7ff0
@@ -2965,7 +2965,7 @@ template class hkSymmetricMatrixUtilImpl<float>;
 }   // namespace ns_hkSymmetricMatrixUtilImpl_float_computeInverseBasisTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a81d0
+// @f4 0x1417a81d0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:130
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 // Bind the Havok constant tables to the game's data symbols.
@@ -3043,7 +3043,7 @@ void hkSymmetricMatrixUtilImpl_float_solve(const hkSymmetricMatrix3Impl<float>& 
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1417a83c0
+// @f4 0x1417a83c0  Havok/common/base/container/commandstream/hkCommandStream.inl:25
 namespace ns_hkBlockStreamCommandWriter_allocBuffer {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/CommandStream/hkCommandStream.h and hkCommandStream.inl,
 // Common/Base/Container/BlockStream/hkBlockStream.h and hkBlockStream.inl,
@@ -3178,7 +3178,7 @@ void* hkBlockStreamCommandWriter::allocBuffer(int size)
 }
 }   // namespace ns_hkBlockStreamCommandWriter_allocBuffer
 
-// @f4 0x1417a8460
+// @f4 0x1417a8460  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.inl:37
 namespace ns_hknpSimulationThreadContext_beginCommand {
 class hkCommand;
 struct hkBlockStreamBase {
@@ -3347,7 +3347,7 @@ hkCommand* hknpSimulationThreadContext::beginCommand(int size) const {
 }
 }   // namespace ns_hknpSimulationThreadContext_beginCommand
 
-// @f4 0x1417a84c0
+// @f4 0x1417a84c0  Havok/physics/constraintsolver/jacobian/hkpstableschemas.inl:209
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpDeformableAngSchema_computeMaxImpulse {
@@ -3434,7 +3434,7 @@ void hkpDeformableAngSchema::computeMaxImpulse(const hkVector4f& vRotationAxis, 
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a8680
+// @f4 0x1417a8680  Havok/physics/constraintsolver/jacobian/hkpstableschemas.inl:177
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpDeformableLinSchema_computeMaxImpulse {
@@ -3522,7 +3522,7 @@ void hkpDeformableLinSchema::computeMaxImpulse(const hkVector4f& vMovementDir, h
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a8f50
+// @f4 0x1417a8f50  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:457
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_ExportAccumulators_use {
@@ -3670,7 +3670,7 @@ void ExportAccumulators::use(const hknpSolverInfo& npInfo, const hkSimdFloat32& 
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417a90f0
+// @f4 0x1417a90f0  Havok/common/base/types/hkBaseTypes.h:868
 namespace ns_hkPadSpu_hknpSolverVelocity_val {
 // src: PC_PDB_2019 0x1417a90f0  hkPadSpu<hknpSolverSumVelocity const*>::val
 struct hkPadSpu
@@ -3685,7 +3685,7 @@ void* hkPadSpu::val() const
 }
 }   // namespace ns_hkPadSpu_hknpSolverVelocity_val
 
-// @f4 0x1417a9100
+// @f4 0x1417a9100  Havok/common/base/types/hkBaseTypes.h:868
 namespace ns_hkPadSpu_hknpSolverSumVelocity_val {
 // src: PC_PDB_2019 0x1417a9100  hkPadSpu<hknpSolverSumVelocity const*>::val
 struct hkPadSpu
@@ -3700,7 +3700,7 @@ void* hkPadSpu::val() const
 }
 }   // namespace ns_hkPadSpu_hknpSolverSumVelocity_val
 
-// @f4 0x1417a9110
+// @f4 0x1417a9110  Havok/common/base/math/vector/sse/hkssesimdreal.inl:351
 void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* src)
 {
     *dst = _mm_andnot_ps(*src, *dst);

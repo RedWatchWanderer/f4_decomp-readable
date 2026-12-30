@@ -9,7 +9,7 @@
 #include <windows.h>
 #include "shared/BSEventFlag.h"
 
-// @f4 0x141b83bb0
+// @f4 0x141b83bb0  bsresource/BSResourceLooseFiles.cpp:1293
 namespace ns_BSResource_LooseFileLocation_CreateStreamFromNames {
 // src: PC_PDB_2019 0x141b83bb0
 
@@ -133,7 +133,7 @@ ErrorCode LooseFileLocation::CreateStreamFromNames(const char* apDirName, const 
 }
 }   // namespace ns_BSResource_LooseFileLocation_CreateStreamFromNames
 
-// @f4 0x141b83dd0
+// @f4 0x141b83dd0  bsresource/BSResourceLooseFiles.cpp:1336
 namespace ns_BSResource_LooseFileLocation_CreateAsyncStreamFromNames {
 // src: PC_PDB_2019 0x141b83dd0
 
@@ -271,7 +271,7 @@ ErrorCode LooseFileLocation::CreateAsyncStreamFromNames(const char* apDirName, c
 }
 }   // namespace ns_BSResource_LooseFileLocation_CreateAsyncStreamFromNames
 
-// @f4 0x141b84690
+// @f4 0x141b84690  bsresource/BSResourceLooseFiles.cpp:1509
 namespace ns_BSResource_LooseFileLocation_DoGetInfo_LocationTraverser {
 struct _FILETIME
 {
@@ -418,7 +418,7 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoGetInfo(
 }
 }   // namespace ns_BSResource_LooseFileLocation_DoGetInfo_LocationTraverser
 
-// @f4 0x141b85410
+// @f4 0x141b85410  bsresource/BSResourceLooseFiles.cpp:784
 namespace ns_BSResource_LooseFileStream_ctor_BSFixedString {
 // Source: disassembly of 0x141b85410 (and the sibling constructors 0x141b85350, 0x141b85510) + PDB class layouts
 // (LooseFileStream, LooseFileStreamBase, Stream, StreamBase, BSSystemFile, BSSystemFileStreamer::ID) and PDB function
@@ -530,7 +530,7 @@ LooseFileStream::LooseFileStream(const BSFixedString& aPrefix, const BSFixedStri
 }
 }   // namespace ns_BSResource_LooseFileStream_ctor_BSFixedString
 
-// @f4 0x141b85830
+// @f4 0x141b85830  bsresource/BSResourceLooseFiles.cpp:796
 namespace ns_BSResource_LooseFileStream_dtor {
 struct BSFixedString
 {
@@ -605,7 +605,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileStream_dtor
 
-// @f4 0x141b858b0
+// @f4 0x141b858b0  bsresource/BSResourceLooseFiles.cpp:248
 namespace ns_BSResource_LooseFileStreamBase_dtor {
 // src: PC_PDB_2019 0x141b858b0
 // BSResource::(anonymous namespace)::LooseFileStreamBase::~LooseFileStreamBase() (BSResource/BSResourceLooseFiles.cpp):
@@ -667,7 +667,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileStreamBase_dtor
 
-// @f4 0x141b85bb0
+// @f4 0x141b85bb0  bsresource/BSResourceLooseFiles.cpp:837
 namespace ns_BSResource_LooseFileStream_CreateBuffer {
 extern __declspec(thread) unsigned int etMemContextS;   // the thread's current memory context
 
@@ -801,7 +801,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileStream_CreateBuffer
 
-// @f4 0x141b860c0
+// @f4 0x141b860c0  bsresource/BSResourceLooseFiles.cpp:598
 namespace ns_BSResource_LooseFileAsyncStream_DoOpen {
 // src: PC_PDB_2019 0x141b860c0
 
@@ -954,7 +954,7 @@ ErrorCode LooseFileAsyncStream::DoOpen()
 }
 }   // namespace ns_BSResource_LooseFileAsyncStream_DoOpen
 
-// @f4 0x141b86c10
+// @f4 0x141b86c10  bsresource/BSResourceLooseFiles.cpp:293
 namespace ns_BSResource_LooseFileStreamBase_GetFileInfo {
 class BSSystemFile {
 public:

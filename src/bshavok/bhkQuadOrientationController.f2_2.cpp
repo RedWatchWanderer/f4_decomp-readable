@@ -10,7 +10,7 @@ extern "C"
     extern const float real_00800000;                               // smallest positive float
 }
 
-// @f4 0x141e169a0
+// @f4 0x141e169a0  bshavok/bhkQuadOrientationController.cpp:205
 #pragma push_macro("HK_MASKTOCMP_F")
 // Mask table of this unit's Havok build: 16 entries of four lanes, indexed by
 // the comparison mask in hkVector4fComparison::set().

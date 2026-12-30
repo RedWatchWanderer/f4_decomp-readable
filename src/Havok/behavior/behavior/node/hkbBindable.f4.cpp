@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418baaa0
+// @f4 0x1418baaa0  Havok/behavior/behavior/node/hkbBindable.cpp:15
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBindable_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

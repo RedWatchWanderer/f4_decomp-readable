@@ -21,7 +21,7 @@
 #include "Setting.h"
 #include "IMovementState.h"
 
-// @f4 0x14254f480
+// @f4 0x14254f480  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:66
 namespace ns_MovementTweenerAgentTargetPosAndVel_ctor {
 // src: PC_PDB_2019 0x14254f480
 extern "C" {
@@ -73,7 +73,7 @@ MovementTweenerAgentTargetPosAndVel::MovementTweenerAgentTargetPosAndVel()
     : u48(0), u7c(0), u80(0), u84(0), u90(0), b94(0), q98(0) {}
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_ctor
 
-// @f4 0x14254f5e0
+// @f4 0x14254f5e0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:72
 namespace ns_MovementTweenerAgentTargetPosAndVel_dtor {
 uint64_t IMovementQueryTweenerState_dtor(uint64_t);
 uint64_t IMovementSetCorrectionData_dtor(uint64_t);
@@ -124,7 +124,7 @@ uint64_t MovementTweenerAgentTargetPosAndVel_dtor(uint64_t self)
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_dtor
 
-// @f4 0x14254f690
+// @f4 0x14254f690  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:79
 namespace ns_MovementTweenerAgentTargetPosAndVel_Activate {
 class MovementTweenerAgentTargetPosAndVel;
 
@@ -142,7 +142,7 @@ void MovementTweenerAgentTargetPosAndVel_Activate(MovementTweenerAgentTargetPosA
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_Activate
 
-// @f4 0x14254f6c0
+// @f4 0x14254f6c0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:92
 namespace ns_MovementTweenerAgentTargetPosAndVel_Init {
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -227,7 +227,7 @@ void MovementTweenerAgentTargetPosAndVel::Init(BSPathingStreamRead& arInitStream
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_Init
 
-// @f4 0x14254f7e0
+// @f4 0x14254f7e0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:112
 namespace ns_MovementTweenerAgentTargetPosAndVel_RegisterWithController {
 class MovementTweenerAgentTargetPosAndVel;
 
@@ -250,7 +250,7 @@ void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerA
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_RegisterWithController
 
-// @f4 0x14254f830
+// @f4 0x14254f830  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:127
 namespace ns_MovementTweenerAgentTargetPosAndVel_UnregisterWithController {
 // UnregisterWithController: MovementTweenerAgentTargetPosAndVel, virtual function slot 10: removes the
 // agent's two interfaces from the movement controller and detaches from it.
@@ -292,7 +292,7 @@ void MovementTweenerAgentTargetPosAndVel::UnregisterWithController()
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_UnregisterWithController
 
-// @f4 0x14254f880
+// @f4 0x14254f880  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:146
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetAgentType {
 extern uint32_t S4_MovementTweenerAgentTargetPosAndVel;  // initialization guard bits
 extern BSFixedString typeString_MovementTweenerAgentTargetPosAndVel;
@@ -313,7 +313,7 @@ BSFixedString* GetTargetPosAndVelName()
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetAgentType
 
-// @f4 0x14254f8e0
+// @f4 0x14254f8e0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:154
 namespace ns_MovementTweenerAgentTargetPosAndVel_QClassAgentType {
 extern int S4_MovementTweenerAgentTargetPosAndVel;
 extern unsigned char typeString_MovementTweenerAgentTargetPosAndVel[];
@@ -333,15 +333,15 @@ void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_QClassAgentType
 
-// @f4 0x14254f940
+// @f4 0x14254f940  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:163
 // Returns a fixed byte-sized constant.
 unsigned char MovementTweenerAgentTargetPosAndVel_GetAgentSaveType() { return 20; }
 
-// @f4 0x14254f950
+// @f4 0x14254f950  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:171
 // Returns a fixed byte-sized constant.
 unsigned char MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType() { return 20; }
 
-// @f4 0x14254ffb0
+// @f4 0x14254ffb0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:414
 namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame {
 struct MovementTweenerAgentTargetPosAndVel;
 class BSPathingStreamWrite;
@@ -424,7 +424,7 @@ void MovementTweenerAgentTargetPosAndVel_SaveGame(const MovementTweenerAgentTarg
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame
 
-// @f4 0x142550140
+// @f4 0x142550140  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:434
 namespace ns_MovementTweenerAgentTargetPosAndVel_LoadGame {
 class BSPathingStreamRead
 {
@@ -509,7 +509,7 @@ void MovementTweenerAgentTargetPosAndVel::LoadGame(BSPathingStreamRead& arStream
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_LoadGame
 
-// @f4 0x1425502d0
+// @f4 0x1425502d0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:355
 namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrectionData {
 
 struct MovementCorrectionData
@@ -545,7 +545,7 @@ void Tweener::MovementTweenerAgentTargetPosAndVel_SetCorrectionData(MovementCorr
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrectionData
 
-// @f4 0x142550330
+// @f4 0x142550330  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:363
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerActive {
 class MovementTweenerAgentTargetPosAndVel;
 
@@ -559,7 +559,7 @@ bool MovementTweenerAgentTargetPosAndVel_GetTweenerActive(const MovementTweenerA
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerActive
 
-// @f4 0x142550350
+// @f4 0x142550350  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:370
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining {
 class MovementTweenerAgentTargetPosAndVel;
 
@@ -576,7 +576,7 @@ float MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining(const Movement
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining
 
-// @f4 0x142550370
+// @f4 0x142550370  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:393
 namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection {
 struct NiPoint3;
 struct MovementTweenerAgentTargetPosAndVel;
@@ -677,7 +677,7 @@ void MovementTweenerAgentTargetPosAndVel::SetCorrection(const NiPoint3& arGoalLo
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection
 
-// @f4 0x142550440
+// @f4 0x142550440  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:325
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetCorrectionLocations {
 extern "C" {
 extern float NiPoint3_ZERO;
@@ -801,7 +801,7 @@ void MovementTweenerAgentTargetPosAndVel::GetCorrectionLocations(
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_GetCorrectionLocations
 
-// @f4 0x142550560
+// @f4 0x142550560  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -835,7 +835,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x1425505b0
+// @f4 0x1425505b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentTargetPosAndVel {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -886,7 +886,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, Movem
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x142550600
+// @f4 0x142550600  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementTweenerAgentTargetPosAndVel {
 // src: RTTI - vtables of AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>,
 // BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> and AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>
@@ -1064,7 +1064,7 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor
 
-// @f4 0x1425508e0
+// @f4 0x1425508e0  bssystem/bstcreatefactory.h:110
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1092,7 +1092,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, Mov
     return 0;
 }
 
-// @f4 0x142550930
+// @f4 0x142550930  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1106,7 +1106,7 @@ void BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel(void*, Moveme
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142550950
+// @f4 0x142550950  bspathfinding/MovementTweenerAgentTargetPosAndVel.h:121
 namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init {
 struct StateData;
 
@@ -1139,7 +1139,7 @@ void StateData::Init()
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init
 
-// @f4 0x142b3f240
+// @f4 0x142b3f240  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
 extern float real_41700000;
@@ -1151,7 +1151,7 @@ void init_DEG_15_MovementTweenerAgentTargetPosAndVel()
 }
 }   // namespace ns_init_DEG_15_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x142b3f260
+// @f4 0x142b3f260  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_TO_RAD_MovementTweenerAgentTargetPosAndVel;
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
@@ -1162,7 +1162,7 @@ void init_DEG_1_MovementTweenerAgentTargetPosAndVel()
 }
 }   // namespace ns_init_DEG_1_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x142b3f3a0
+// @f4 0x142b3f3a0  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:49
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1184,7 +1184,7 @@ void InitINISetting_bContinueTweeingAfterTweenerEnd_Pathfinding()
     atexit_atonexit(atexit_bContinueTweeningAfterTweenerEndS);
 }
 
-// @f4 0x142b3f400
+// @f4 0x142b3f400  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_15_MovementTweenerAgentTargetPosAndVel;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerAgentTargetPosAndVel;
@@ -1195,7 +1195,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTar
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x142b3f420
+// @f4 0x142b3f420  bspathfinding/MovementTweenerAgentTargetPosAndVel.cpp:47
 extern float TWOPI_MovementTweenerAgentTargetPosAndVel;
 extern float fMaxTweeningRotSpeedSC;
 
@@ -1204,7 +1204,7 @@ void init_fMaxTweeningRotSpeedSC()
     fMaxTweeningRotSpeedSC = TWOPI_MovementTweenerAgentTargetPosAndVel;
 }
 
-// @f4 0x142b3f440
+// @f4 0x142b3f440  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel {
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
 extern float fSmallAngleS_MovementTweenerAgentTargetPosAndVel;
@@ -1215,7 +1215,7 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentTargetPosAndVel
 
-// @f4 0x142b3f460
+// @f4 0x142b3f460  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementTweenerAgentTargetPosAndVel;
 extern float fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndVel;
 

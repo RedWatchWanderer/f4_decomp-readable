@@ -6,7 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x1418916b0
+// @f4 0x1418916b0  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:77
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthknpDynamicCompoundShape(void* apThis)
 		hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x1418916d0
+// @f4 0x1418916d0  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthknpDynamicCompoundShape(hknpDynamicCompoundShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape
 
-// @f4 0x1418916e0
+// @f4 0x1418916e0  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:87
 namespace ns_getVtablehknpDynamicCompoundShape {
 // src: PC_PDB_2019 0x1418916e0
 
@@ -61,7 +61,7 @@ void* getVtablehknpDynamicCompoundShape()
 }
 }   // namespace ns_getVtablehknpDynamicCompoundShape
 
-// @f4 0x142ae20c0
+// @f4 0x142ae20c0  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:67
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -86,7 +86,7 @@ void init_hknpDynamicCompoundShapeClass()
                   0, 0, 0, 0, &hknpDynamicCompoundShape_Members, 1, 0, &hknpDynamicCompoundShape_Attributes, 0, 1);
 }
 
-// @f4 0x142ae2130
+// @f4 0x142ae2130  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:109
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

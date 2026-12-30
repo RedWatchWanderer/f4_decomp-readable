@@ -23,7 +23,7 @@
 #include "types/TESActionData.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140ffa4a0
+// @f4 0x140ffa4a0  game/ai/combat/CombatAnimation.cpp:435
 namespace ns_CombatAnimation_CalculateEventTime {
 namespace BSStringPool {
 struct Entry;
@@ -232,7 +232,7 @@ float CombatAnimation::CalculateEventTime(const Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_CombatAnimation_CalculateEventTime
 
-// @f4 0x140ffa6b0
+// @f4 0x140ffa6b0  game/ai/combat/CombatAnimation.cpp:191
 namespace ns_CombatAnimation_LoadClipData {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -332,7 +332,7 @@ bool CombatAnimation::LoadClipData()
 }
 }   // namespace ns_CombatAnimation_LoadClipData
 
-// @f4 0x140ffad90
+// @f4 0x140ffad90  game/ai/combat/CombatAnimation.cpp:375
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatAnimation_FindAnimation_lambda_0dd91ace {

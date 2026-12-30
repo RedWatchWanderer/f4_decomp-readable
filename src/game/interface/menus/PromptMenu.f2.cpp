@@ -6,7 +6,7 @@
 #include "types/ButtonEvent.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140ba90c0
+// @f4 0x140ba90c0  game/interface/menus/PromptMenu.cpp:160
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -69,7 +69,7 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
     }
 }
 
-// @f4 0x140ba9360
+// @f4 0x140ba9360  game/interface/menus/PromptMenu.cpp:215
 namespace ns_PromptMenu_HandleEvent {
 
 // src: modding community (UIMessageQueue; UIMessageQueue_AddMessage is AddMessage)

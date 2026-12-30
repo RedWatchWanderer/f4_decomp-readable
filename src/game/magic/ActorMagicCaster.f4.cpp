@@ -14,7 +14,7 @@
 #include "types/EffectItem.h"
 #include "types/WeaponEnchantmentController.h"
 
-// @f4 0x140c52c60
+// @f4 0x140c52c60  game/magic/ActorMagicCaster.cpp:809
 namespace ns_ActorMagicCaster_Update {
 class Actor;
 class ActorMagicCaster;
@@ -345,7 +345,7 @@ void ActorMagicCaster::Update(float afDelta) {
 }
 }   // namespace ns_ActorMagicCaster_Update
 
-// @f4 0x140c53c20
+// @f4 0x140c53c20  game/magic/ActorMagicCaster.cpp:599
 namespace ns_ActorMagicCaster_DetachEnchantmentVisuals {
 namespace BSContainer
 {
@@ -511,7 +511,7 @@ void ActorMagicCaster::DetachEnchantmentVisuals()
 }
 }   // namespace ns_ActorMagicCaster_DetachEnchantmentVisuals
 
-// @f4 0x140c55970
+// @f4 0x140c55970  game/ai/ProcessLists.h:486
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);

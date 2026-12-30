@@ -6,7 +6,7 @@
 #include "types/hkbHandle.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141edf0c0
+// @f4 0x141edf0c0  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:18
 namespace ns_hkbHandIkControlsModifier_ctor {
 // src: Fallout 4 HKX reflection, hkbBindable, hkbNode and hkbModifier
 class hkbVariableBindingSet;
@@ -79,7 +79,7 @@ hkbHandIkControlsModifier::hkbHandIkControlsModifier(const hkbHandIkControlsModi
 }
 }   // namespace ns_hkbHandIkControlsModifier_ctor
 
-// @f4 0x141edf8f0
+// @f4 0x141edf8f0  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:45
 class hkbCharacter;
 
 void hkString_memSet(void* dst, int c, int n);

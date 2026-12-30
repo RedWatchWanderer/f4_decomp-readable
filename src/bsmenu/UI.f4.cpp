@@ -38,7 +38,7 @@
 #include "types/MenuModeChangeEvent.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x142041d60
+// @f4 0x142041d60  bsmenu/UI.cpp:102
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_UI_PreShutdown_ForceCloseAllMenus {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -253,7 +253,7 @@ void UI::PreShutdown_ForceCloseAllMenus() {
 }   // namespace ns_UI_PreShutdown_ForceCloseAllMenus
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x142042340
+// @f4 0x142042340  bsmenu/UI.cpp:1225
 namespace ns_UI_GetTopMenu {
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -379,7 +379,7 @@ void UI::GetTopMenu(Scaleform::Ptr<IMenu>& aspMenu, UI_DEPTH_PRIORITY aeIgnorePr
 }
 }   // namespace ns_UI_GetTopMenu
 
-// @f4 0x142042430
+// @f4 0x142042430  bsmenu/UI.cpp:294
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UI_ProcessMessages {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1140,7 +1140,7 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
 }   // namespace ns_UI_ProcessMessages
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142043530
+// @f4 0x142043530  bsmenu/UI.cpp:757
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UI_AdvanceMenus {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1408,7 +1408,7 @@ void UI::AdvanceMenus()
 }   // namespace ns_UI_AdvanceMenus
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142043cf0
+// @f4 0x142043cf0  bsmenu/UI.cpp:1087
 namespace ns_UI_RegisterMenu {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
@@ -1567,7 +1567,7 @@ void UI::RegisterMenu(const char* apMenu, CreateMenu afCreate, UpdateMenu afStat
 }
 }   // namespace ns_UI_RegisterMenu
 
-// @f4 0x142044260
+// @f4 0x142044260  bsmenu/UI.cpp:1242
 namespace ns_UI_DisplayLoadingText {
 // src: PC_PDB_2019 0x142044260
 
@@ -1660,7 +1660,7 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
 }
 }   // namespace ns_UI_DisplayLoadingText
 
-// @f4 0x1420447e0
+// @f4 0x1420447e0  bsmenu/UI.cpp:243
 namespace ns_UI_OnMenuStackChanged {
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -1884,7 +1884,7 @@ void UI::OnMenuStackChanged()
 }
 }   // namespace ns_UI_OnMenuStackChanged
 
-// @f4 0x1420449c0
+// @f4 0x1420449c0  bsmenu/UI.cpp:711
 namespace ns_UI_PerformInputProcessing {
 
 namespace Scaleform {
@@ -2017,7 +2017,7 @@ void UI::PerformInputProcessing(const InputEvent* apQueueHead)
 }
 }   // namespace ns_UI_PerformInputProcessing
 
-// @f4 0x142044c80
+// @f4 0x142044c80  bsmenu/UI.cpp:806
 namespace ns_UI_RemoveMoviesQueuedForRemoval {
 class BSFixedString {
 public:
@@ -2317,7 +2317,7 @@ void UI::RemoveMoviesQueuedForRemoval()
 }
 }   // namespace ns_UI_RemoveMoviesQueuedForRemoval
 
-// @f4 0x142045010
+// @f4 0x142045010  bsmenu/UI.cpp:736
 namespace ns_UI_GetMenuOpen_BSTArrayIterator {
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -2407,7 +2407,7 @@ bool UI::GetMenuOpen(IMenu* apMenu, BSTArrayIterator<Scaleform::Ptr<IMenu> >& ar
 }
 }   // namespace ns_UI_GetMenuOpen_BSTArrayIterator
 
-// @f4 0x1420458d0
+// @f4 0x1420458d0  bscore/BSTArray.inl:121
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_ctor {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2540,7 +2540,7 @@ Unknown_ScrapArray* Unknown_ScrapArray::BSTArray_Scaleform_Ptr_IMenu_BSScrapArra
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_ctor
 
-// @f4 0x142045a10
+// @f4 0x142045a10  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_Scaleform {
 namespace BSContainer
 {
@@ -2695,7 +2695,7 @@ template void BSTArray<Scaleform::Ptr<IMenu> >::ConditionalRemove<lambda_9442a51
     lambda_9442a515b248f98a0933759081dda7a4& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_Scaleform
 
-// @f4 0x142045ba0
+// @f4 0x142045ba0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Scaleform {
 namespace Scaleform
 {
@@ -2754,7 +2754,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructItems<const Scaleform::Ptr<IMenu>&>(unsigned int aiStartIndex, unsigned int aiCount, const Scaleform::Ptr<IMenu>& aP0);
 }   // namespace ns_BSTArray_ConstructItems_Scaleform
 
-// @f4 0x142045cc0
+// @f4 0x142045cc0  bsmenu/UI.cpp:883
 namespace ns_UI_EnumerateMenuStack_lambda_608bdc14 {
 
 class BSAutoReadLock
@@ -2876,7 +2876,7 @@ void UI::EnumerateMenuStack(const RenderFunc& apfRenderFunc)
 }
 }   // namespace ns_UI_EnumerateMenuStack_lambda_608bdc14
 
-// @f4 0x142045db0
+// @f4 0x142045db0  bsmenu/UI.cpp:883
 namespace ns_UI_EnumerateMenuStack_lambda_714bde53 {
 namespace Scaleform
 {
@@ -3018,7 +3018,7 @@ struct lambda_714bde5306120dbcdb8cf2ecc49cc075
 template void UI::EnumerateMenuStack<lambda_714bde5306120dbcdb8cf2ecc49cc075>(const lambda_714bde5306120dbcdb8cf2ecc49cc075& apfRenderFunc);
 }   // namespace ns_UI_EnumerateMenuStack_lambda_714bde53
 
-// @f4 0x142046a80
+// @f4 0x142046a80  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor {
 extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
@@ -3111,7 +3111,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor
 
-// @f4 0x1420486b0
+// @f4 0x1420486b0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry {
 
 struct IMenu

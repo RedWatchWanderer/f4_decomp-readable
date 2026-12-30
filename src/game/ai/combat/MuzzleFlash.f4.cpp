@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
 
-// @f4 0x140fc6ef0
+// @f4 0x140fc6ef0  game/ai/combat/MuzzleFlash.cpp:70
 class NiAVObject {
 public:
   virtual ~NiAVObject();

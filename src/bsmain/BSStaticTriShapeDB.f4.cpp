@@ -15,7 +15,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x141c815d0
+// @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -131,7 +131,7 @@ void BSStaticTriShapeDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BS
 }
 }   // namespace ns_BSStaticTriShapeDB_DBTraits_Create
 
-// @f4 0x141c81830
+// @f4 0x141c81830  bsmain/BSStaticTriShapeDB.cpp:780
 namespace ns_BSStaticTriShapeDB_Register {
 namespace BSResource
 {
@@ -233,7 +233,7 @@ namespace BSStaticTriShapeDB
 }
 }   // namespace ns_BSStaticTriShapeDB_Register
 
-// @f4 0x141c81950
+// @f4 0x141c81950  bsmain/BSStaticTriShapeDB.cpp:833
 namespace ns_BSStaticTriShapeDB_Demand {
 namespace BSResource {
 enum ErrorCode { Success = 0, NotExist = 1, Busy = 6, Unavailable = 8 };
@@ -516,7 +516,7 @@ BSResource::ErrorCode Demand(const ShapeID &aID, CpuBuffer *&aOutTriShape, bool 
 } // namespace BSStaticTriShapeDB
 }   // namespace ns_BSStaticTriShapeDB_Demand
 
-// @f4 0x141c81d10
+// @f4 0x141c81d10  bsmain/BSStaticTriShapeDB.cpp:890
 namespace ns_BSStaticTriShapeDB_Demand_uint64 {
 namespace BSResource {
     enum ErrorCode { kNone = 0, kNotFound = 1, kBusy = 6, kInvalid = 8 };
@@ -983,7 +983,7 @@ void BSStaticTriShapeDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BS
 }
 }   // namespace ns_BSStaticTriShapeDB_Demand_uint64
 
-// @f4 0x141c82570
+// @f4 0x141c82570  bsmain/BSStaticTriShapeDB.cpp:1107
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSStaticTriShapeDB_QueuedHandles_BatchRequest {
 // BatchRequest of the static tri-shape database's queued handles: for every id the iterator yields, it looks the id
@@ -1604,7 +1604,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
 }   // namespace ns_BSStaticTriShapeDB_QueuedHandles_BatchRequest
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141c82f00
+// @f4 0x141c82f00  bsmain/BSStaticTriShapeDB.cpp:1222
 namespace ns_BSStaticTriShapeDB_Builder_ctor_BSSystemFile {
 // src: PC_PDB_2019 0x141c82f00
 
@@ -1918,7 +1918,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
 }
 }   // namespace ns_BSStaticTriShapeDB_Builder_ctor_BSSystemFile
 
-// @f4 0x141c83410
+// @f4 0x141c83410  bsmain/BSStaticTriShapeDB.cpp:1393
 namespace ns_BSStaticTriShapeDB_Builder_AddShape_BSGraphics {
 // Copies a shape's vertex and index data into a scratch buffer (from the GPU buffers' CPU copies when they match,
 // otherwise through the renderer) and adds the packed data to the database.
@@ -2043,7 +2043,7 @@ bool BSStaticTriShapeDB::Builder::AddShape(BSGraphics::TriShape* apShape, unsign
 }
 }   // namespace ns_BSStaticTriShapeDB_Builder_AddShape_BSGraphics
 
-// @f4 0x141c83970
+// @f4 0x141c83970  bsmain/BSStaticTriShapeDB.cpp:706
 namespace ns_BSStaticTriShapeDB_RegisterID {
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
 template<class T, template<class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -2174,7 +2174,7 @@ void RegisterID(const BSResource::ID& aID, const StreamPtr& aStream) {
 }
 }   // namespace ns_BSStaticTriShapeDB_RegisterID
 
-// @f4 0x141c83d00
+// @f4 0x141c83d00  bsmain/BSStaticTriShapeDB.cpp:712
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSStaticTriShapeDB_lambda_d4be7055_operator_call {
 // src: PC_PDB_2019 0x141c83d00
@@ -2491,7 +2491,7 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
 }   // namespace ns_BSStaticTriShapeDB_lambda_d4be7055_operator_call
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141c86c80
+// @f4 0x141c86c80  bsmain/BSStaticTriShapeDB.cpp:508
 namespace ns_BSStaticTriShapeDB_CsgStream_ctor {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -2664,7 +2664,7 @@ BSStaticTriShapeDB::CsgStream::CsgStream(const BSTSmartPointer<BSResource::Strea
 }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_ctor
 
-// @f4 0x141c87b40
+// @f4 0x141c87b40  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSStaticTriShapeDB {
 
 namespace BSStaticTriShapeDB {
@@ -2745,7 +2745,7 @@ BSQueuedResourceCollection<TriShapeDB, 2>::HandleEntry::~HandleEntry() {
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSStaticTriShapeDB
 
-// @f4 0x141c88940
+// @f4 0x141c88940  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BSStaticTriShapeDB {
 
 namespace BSStaticTriShapeDB
@@ -2977,7 +2977,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTra
 template void TriShapeCollection::Add(TriShapeCollection::HandleType&&, bool, BSFixedString&&);
 }   // namespace ns_BSQueuedResourceCollection_Add_BSStaticTriShapeDB
 
-// @f4 0x141c88ce0
+// @f4 0x141c88ce0  bssystem/BSTBTreeFile.h:1894
 namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSStaticTriShapeDB {
 // src: PC_PDB_2019 0x141c88ce0
 template<class T>
@@ -3174,7 +3174,7 @@ bool PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::BalancedIn
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSStaticTriShapeDB
 
-// @f4 0x141c89220
+// @f4 0x141c89220  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSStaticTriShapeDB_48 {
 
 namespace BSStaticTriShapeDB { struct DBTraits {}; struct CpuBuffer; }
@@ -3279,7 +3279,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSStaticTriShapeDB_48
 
-// @f4 0x141c8a150
+// @f4 0x141c8a150  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSStaticTriShapeDB {
 namespace BSStaticTriShapeDB { struct DBTraits; }
 
@@ -3361,7 +3361,7 @@ void BSTArray<StaticTriShapeHandleEntry, BSTSmallArrayHeapAllocator<48> >::Destr
 }
 }   // namespace ns_BSTArray_DestructItems_BSStaticTriShapeDB
 
-// @f4 0x141c8a7c0
+// @f4 0x141c8a7c0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSStaticTriShapeDB {
 // src: PDB 1.10.155
 
@@ -3447,7 +3447,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTra
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSStaticTriShapeDB
 
-// @f4 0x141c8ac90
+// @f4 0x141c8ac90  bssystem/BSTBTreeFile.h:1857
 namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSStaticTriShapeDB {
 namespace BSResource {
 struct FileID {
@@ -3527,7 +3527,7 @@ void PGFSEDL<TriShapeEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restr
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSStaticTriShapeDB
 
-// @f4 0x141c8b5d0
+// @f4 0x141c8b5d0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BSStaticTriShapeDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3683,7 +3683,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BSStaticTriShapeDB
 
-// @f4 0x141c8b880
+// @f4 0x141c8b880  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSStaticTriShapeDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -3839,7 +3839,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSStaticTriShapeDB
 
-// @f4 0x141c8c400
+// @f4 0x141c8c400  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BSStaticTriShapeDB {
 
 struct RingQueue;
@@ -3952,7 +3952,7 @@ bool BSResource::Streamer<BSResource::TargetHandle, 16384>::Request(
 }
 }   // namespace ns_BSResource_Streamer_Request_BSStaticTriShapeDB
 
-// @f4 0x141c8d220
+// @f4 0x141c8d220  bssystem/BSTBTreeFile.h:1837
 namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BSStaticTriShapeDB {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

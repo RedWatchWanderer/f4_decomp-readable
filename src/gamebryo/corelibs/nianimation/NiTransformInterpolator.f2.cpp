@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c1fde0
+// @f4 0x141c1fde0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:545
 namespace ns_NiTransformInterpolator_LoadBinary {
 inline long AtomicDecrement(volatile long* v)
 {
@@ -73,7 +73,7 @@ void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, Tran
 }
 }   // namespace ns_NiTransformInterpolator_LoadBinary
 
-// @f4 0x141c20210
+// @f4 0x141c20210  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:269
 namespace ns_NiTransformInterpolator_Update_NiQuatTransform {
 struct Position {
     float x, y, z;
@@ -188,7 +188,7 @@ bool NiTransformInterpolator_Update_NiQuatTransform(Interpolator* self, float fT
 }
 }   // namespace ns_NiTransformInterpolator_Update_NiQuatTransform
 
-// @f4 0x141c20600
+// @f4 0x141c20600  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:344
 extern "C" { extern float real_ff7fffff; }
 
 struct InterpBase {
@@ -295,7 +295,7 @@ bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const
     }
 }
 
-// @f4 0x141c206b0
+// @f4 0x141c206b0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:368
 namespace ns_NiTransformInterpolator_Collapse {
 struct NiPoint3 {
   float x, y, z;
@@ -484,7 +484,7 @@ void NiTransformInterpolator::Collapse() {
 }
 }   // namespace ns_NiTransformInterpolator_Collapse
 
-// @f4 0x141c20d60
+// @f4 0x141c20d60  gamebryo/corelibs/nianimation/NiQuatTransform.inl:172
 // NiQuatTransform_operator_ne - NiQuatTransform::operator!=  // src: PDB 1.10.155
 // Tests two transforms for inequality across translation, rotation and scale.
 bool NiQuatTransform_operator_ne(const void* thisTransform, const void* otherTransform)
@@ -511,7 +511,7 @@ bool NiQuatTransform_operator_ne(const void* thisTransform, const void* otherTra
     return (unsigned char)different == 0;
 }
 
-// @f4 0x141c20dd0
+// @f4 0x141c20dd0  gamebryo/corelibs/nimain/NiQuaternion.inl:147
 struct Vector4
 {
     float x;
@@ -527,7 +527,7 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
     return true;
 }
 
-// @f4 0x141c20fa0
+// @f4 0x141c20fa0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:140
 // name: compares to -FLT_MAX
 
 extern float real_ff7fffff;
@@ -541,7 +541,7 @@ bool IsBoundUnset(const float* values)
     return false;
 }
 
-// @f4 0x142af0ae0
+// @f4 0x142af0ae0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator;
@@ -551,7 +551,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiTransformInterpolator = real_3f800a31 / sqrtf(real_3f758559);
 }
 
-// @f4 0x142af0b00
+// @f4 0x142af0b00  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

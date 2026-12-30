@@ -11,7 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140f5f710
+// @f4 0x140f5f710  game/ai/detection/DetectionListener.cpp:28
 struct Object
 {
     virtual void unk00();
@@ -41,7 +41,7 @@ void Object::DetectionCollector_Start()
     flags |= 1;
 }
 
-// @f4 0x140f5f7b0
+// @f4 0x140f5f7b0  game/ai/detection/DetectionListener.cpp:54
 namespace ns_DetectionCollector_DetectionUpdated {
 // src: PC_PDB_2019 0x140f5f7b0
 
@@ -164,7 +164,7 @@ DETECTION_PRIORITY DetectionCollector::DetectionUpdated(ActorKnowledge* apKnowle
 }
 }   // namespace ns_DetectionCollector_DetectionUpdated
 
-// @f4 0x140f5f880
+// @f4 0x140f5f880  game/ai/detection/DetectionListener.cpp:74
 struct UnknownRecord
 {
     int unk00;
@@ -217,7 +217,7 @@ extern "C" DetectionCollector* DetectionCollector_scalar_deleting_dtor(Detection
 }
 }   // namespace ns_DetectionCollector_scalar_deleting_dtor
 
-// @f4 0x142ab2890
+// @f4 0x142ab2890  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionListener();
 int atexit_atonexit(void (*callback)());

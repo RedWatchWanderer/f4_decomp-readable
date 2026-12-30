@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1421e3390
+// @f4 0x1421e3390  Scaleform/gfx/GFx_Shape.cpp:29
 struct Object;
 
 struct Object
@@ -23,7 +23,7 @@ Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
     return apArg1;
 }
 
-// @f4 0x1421e33b0
+// @f4 0x1421e33b0  Scaleform/gfx/GFx_Shape.cpp:33
 namespace ns_Scaleform_GFx_PathAllocator_dtor {
 class MemoryHeap;
 
@@ -72,7 +72,7 @@ void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
 }
 }   // namespace ns_Scaleform_GFx_PathAllocator_dtor
 
-// @f4 0x1421e3400
+// @f4 0x1421e3400  Scaleform/gfx/GFx_Shape.cpp:99
 namespace ns_Scaleform_GFx_PathAllocator_AllocMemoryBlock {
 // src: PC_PDB_2019 0x1421e3400
 
@@ -173,7 +173,7 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_PathAllocator_AllocMemoryBlock
 
-// @f4 0x1421e34c0
+// @f4 0x1421e34c0  Scaleform/gfx/GFx_Shape.cpp:56
 namespace ns_Scaleform_GFx_PathAllocator_AllocPath {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Shape.cpp, PathAllocator::AllocPath
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Shape.h (PathAllocator, Page)
@@ -246,7 +246,7 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_PathAllocator_AllocPath
 
-// @f4 0x1421e35a0
+// @f4 0x1421e35a0  Scaleform/gfx/GFx_Shape.cpp:94
 void Scaleform_GFx_PathAllocator_AllocMemoryBlock(void*, int, int);
 
 void Scaleform_GFx_PathAllocator_AllocRawPath(void* apArg1, int apArg2)
@@ -254,7 +254,7 @@ void Scaleform_GFx_PathAllocator_AllocRawPath(void* apArg1, int apArg2)
     Scaleform_GFx_PathAllocator_AllocMemoryBlock(apArg1, apArg2, apArg2);
 }
 
-// @f4 0x1421e35b0
+// @f4 0x1421e35b0  Scaleform/gfx/GFx_Shape.cpp:38
 namespace ns_Scaleform_GFx_PathAllocator_Clear {
 namespace Scaleform {
 namespace GFx {
@@ -291,7 +291,7 @@ void Scaleform::GFx::PathAllocator::Clear()
 }
 }   // namespace ns_Scaleform_GFx_PathAllocator_Clear
 
-// @f4 0x1421e3600
+// @f4 0x1421e3600  Scaleform/gfx/GFx_Shape.cpp:172
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape {
 namespace Scaleform {
 namespace GFx {
@@ -390,7 +390,7 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
 }
 }   // namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape
 
-// @f4 0x1421e37d0
+// @f4 0x1421e37d0  Scaleform/gfx/GFx_Shape.cpp:145
 namespace ns_Scaleform_GFx_PathAllocator_ReallocLastBlock {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Shape.cpp, PathAllocator::ReallocLastBlock
 // src: PC_PDB_2019 0x1421e37d0
@@ -446,7 +446,7 @@ bool PathAllocator::ReallocLastBlock(UByte* ptr, unsigned long oldSize, unsigned
 } }
 }   // namespace ns_Scaleform_GFx_PathAllocator_ReallocLastBlock
 
-// @f4 0x142b1af10
+// @f4 0x142b1af10  Scaleform/kernel/sf_hash.h:518
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "types/hkLocalFrameCollector.h"
 
-// @f4 0x14198bc80
+// @f4 0x14198bc80  Havok/behavior/behavior/utils/hkbHandleUtils.cpp:15
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbHandleUtils_getHandleOnSkeleton {
 #define g_vectorfConstants g_vectorfConstants_2

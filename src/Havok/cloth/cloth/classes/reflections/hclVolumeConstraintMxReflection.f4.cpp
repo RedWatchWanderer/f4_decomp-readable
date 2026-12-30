@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141e05110
+// @f4 0x141e05110  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:264
 namespace ns_finishLoadedObjecthclVolumeConstraintMx {
 // finishLoadedObjecthclVolumeConstraintMx: finishes a loaded hclVolumeConstraintMx in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclVolumeConstraintMx(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclVolumeConstraintMx
 
-// @f4 0x141e05160
+// @f4 0x141e05160  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:274
 namespace ns_getVtablehclVolumeConstraintMx {
 // getVtablehclVolumeConstraintMx: returns the vtable of hclVolumeConstraintMx (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

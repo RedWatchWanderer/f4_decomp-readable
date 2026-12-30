@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 
-// @f4 0x141ed55f0
+// @f4 0x141ed55f0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:48
 namespace ns_hkbExtrapolatingTransitionEffect_activate {
 class hkbContext;
 
@@ -37,7 +37,7 @@ void hkbExtrapolatingTransitionEffect::activate(hkbContext const& context)
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_activate
 
-// @f4 0x141ed5630
+// @f4 0x141ed5630  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:262
 namespace ns_hkbExtrapolatingTransitionEffect_update {
 struct hkbExtrapolatingTransitionEffect
 {
@@ -72,7 +72,7 @@ void hkbExtrapolatingTransitionEffect_update(hkbExtrapolatingTransitionEffect* s
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_update
 
-// @f4 0x141ed56a0
+// @f4 0x141ed56a0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:330
 namespace ns_hkbExtrapolatingTransitionEffect_deactivate {
 struct hkQsTransformf {
     uint8_t data[0x30];
@@ -121,7 +121,7 @@ void hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect_deactiva
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_deactivate
 
-// @f4 0x141ed5950
+// @f4 0x141ed5950  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:415
 namespace ns_hkbExtrapolatingTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -142,7 +142,7 @@ void hkbExtrapolatingTransitionEffect_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_cloneNode
 
-// @f4 0x141ed6af0
+// @f4 0x141ed6af0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:278
 namespace ns_hkbExtrapolatingTransitionEffect_computePartitionInfo {
 struct hkbExtrapolatingTransitionEffect;
 struct hkbContext;
@@ -196,7 +196,7 @@ void hkbExtrapolatingTransitionEffect_computePartitionInfo(hkbExtrapolatingTrans
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_computePartitionInfo
 
-// @f4 0x141ed6b50
+// @f4 0x141ed6b50  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:273
 namespace ns_hkbExtrapolatingTransitionEffect_canRecycleOutput {
 struct hkbExtrapolatingTransitionEffect;
 
@@ -213,7 +213,7 @@ bool hkbExtrapolatingTransitionEffect_canRecycleOutput(const hkbExtrapolatingTra
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_canRecycleOutput
 
-// @f4 0x141ed6b70
+// @f4 0x141ed6b70  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:404
 namespace ns_hkbExtrapolatingTransitionEffect_isDone {
 // addr: 0x141ed6b70
 // src: reasoned
@@ -248,7 +248,7 @@ LABEL_FALSE:
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_isDone
 
-// @f4 0x141ed6cc0
+// @f4 0x141ed6cc0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:314
 // src: PC_PDB_2019 0x141ed6cc0
 
 namespace hkString {
@@ -304,7 +304,7 @@ hkbGeneratorSyncInfo const& hkbExtrapolatingTransitionEffect::getFromGeneratorSy
     return m_fromGeneratorSyncInfo;
 }
 
-// @f4 0x141ed6d30
+// @f4 0x141ed6d30  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:325
 namespace ns_hkbExtrapolatingTransitionEffect_getTransitionDuration {
 struct hkbExtrapolatingTransitionEffect;
 
@@ -328,7 +328,7 @@ float hkbExtrapolatingTransitionEffect_getTransitionDuration(const hkbExtrapolat
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_getTransitionDuration
 
-// @f4 0x141ed6d50
+// @f4 0x141ed6d50  Havok/common/base/math/qstransform/hkQsTransformf.inl:73
 namespace ns_hkQsTransformf_ctor {
 // src: PC_PDB_2019 0x141ed6d50 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -371,7 +371,7 @@ hkQsTransformf::hkQsTransformf(hkQsTransformf::ZeroInitializer __formal)
 }
 }   // namespace ns_hkQsTransformf_ctor
 
-// @f4 0x141ed6d70
+// @f4 0x141ed6d70  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.h:29
 namespace ns_hkbExtrapolatingTransitionEffect_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

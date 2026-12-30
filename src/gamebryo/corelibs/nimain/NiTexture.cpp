@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "types/IRendererResourceManager.h"
 
-// @f4 0x141ba4af0
+// @f4 0x141ba4af0  gamebryo/corelibs/nimain/NiTexture.cpp:182
 namespace ns_NiTexture_dtor {
 extern "C" void NiTexture_RemoveTextureFromList(void* self);
 extern "C" void BSFixedString_dtor(void* self);
@@ -69,7 +69,7 @@ extern "C" void NiTexture_dtor(NiTexture* self)
 }
 }   // namespace ns_NiTexture_dtor
 
-// @f4 0x141ba5050
+// @f4 0x141ba5050  gamebryo/corelibs/nimain/NiTexture.cpp:145
 namespace ns_NiTexture_CreateStreaming {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
@@ -225,7 +225,7 @@ NiTexture* NiTexture::CreateStreaming(const void* apUserDataIn, void* apUserData
 }
 }   // namespace ns_NiTexture_CreateStreaming
 
-// @f4 0x141ba5220
+// @f4 0x141ba5220  gamebryo/corelibs/nimain/NiTexture.cpp:171
 namespace ns_NiTexture_CreateEmpty {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -281,7 +281,7 @@ NiTexture* NiTexture_CreateEmpty(void* kFileName, uint8_t abIsSRGB)
 }
 }   // namespace ns_NiTexture_CreateEmpty
 
-// @f4 0x141ba5300
+// @f4 0x141ba5300  gamebryo/corelibs/nimain/NiTexture.cpp:197
 namespace ns_NiTexture_IsBSTextureArray {
 class NiTexture;
 
@@ -291,7 +291,7 @@ int NiTexture_IsBSTextureArray(const NiTexture*)
 }
 }   // namespace ns_NiTexture_IsBSTextureArray
 
-// @f4 0x141ba5310
+// @f4 0x141ba5310  gamebryo/corelibs/nimain/NiTexture.cpp:273
 namespace ns_NiTexture_GetMemorySize {
 extern char BSGraphics_gRenderer;
 
@@ -314,7 +314,7 @@ void* NiTexture::GetMemorySize() const
 }
 }   // namespace ns_NiTexture_GetMemorySize
 
-// @f4 0x141ba5330
+// @f4 0x141ba5330  gamebryo/corelibs/nimain/NiTexture.cpp:291
 namespace ns_NiTexture_GetTotalSize {
 extern char BSGraphics_gRenderer;
 
@@ -337,7 +337,7 @@ void* NiTexture::GetTotalSize() const
 }
 }   // namespace ns_NiTexture_GetTotalSize
 
-// @f4 0x141ba5350
+// @f4 0x141ba5350  gamebryo/corelibs/nimain/NiTexture.cpp:202
 struct Renderer {
     virtual void v00();
     virtual void v08();
@@ -417,7 +417,7 @@ const char* LocalFn(const void* tex) {
     return ppixelFormatNamesA[idx];
 }
 
-// @f4 0x141ba54a0
+// @f4 0x141ba54a0  gamebryo/corelibs/nimain/NiTexture.cpp:334
 namespace ns_NiTexture_GetDimensions {
 class NiTexture;
 extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(void* self, void* a, void* b, void* c, void* d);
@@ -436,7 +436,7 @@ extern "C" void NiTexture_GetDimensions(void* self, uint32_t* arWidth, uint32_t*
 }
 }   // namespace ns_NiTexture_GetDimensions
 
-// @f4 0x141ba54e0
+// @f4 0x141ba54e0  gamebryo/corelibs/nimain/NiTexture.cpp:361
 namespace ns_NiTexture_GetDimensions_2 {
 struct RenderResource;
 struct RenderDevice;
@@ -469,7 +469,7 @@ void NiTexture::GetDimensions(uint32_t* arWidth, uint32_t* arHeight,
 }
 }   // namespace ns_NiTexture_GetDimensions_2
 
-// @f4 0x141ba5530
+// @f4 0x141ba5530  gamebryo/corelibs/nimain/NiTexture.cpp:387
 namespace ns_NiTexture_GetMinLOD {
 namespace BSGraphics { class Texture; }
 class NiTexture
@@ -492,7 +492,7 @@ unsigned short NiTexture::GetMinLOD() const
 }
 }   // namespace ns_NiTexture_GetMinLOD
 
-// @f4 0x141ba5550
+// @f4 0x141ba5550  gamebryo/corelibs/nimain/NiTexture.cpp:244
 namespace ns_NiTexture_SetLoadLevel {
 extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
 
@@ -503,7 +503,7 @@ void NiTexture_SetLoadLevel(unsigned int aiLoadLevel)
 }
 }   // namespace ns_NiTexture_SetLoadLevel
 
-// @f4 0x141ba5580
+// @f4 0x141ba5580  gamebryo/corelibs/nimain/NiTexture.cpp:248
 extern __declspec(thread) unsigned int NiTextureThreadData_iLoadLevel;
 
 // src: reasoned; the thread-local value. Name unknown.
@@ -512,7 +512,7 @@ unsigned int NiTexture_QLoadLevel()
     return NiTextureThreadData_iLoadLevel;
 }
 
-// @f4 0x141ba55b0
+// @f4 0x141ba55b0  gamebryo/corelibs/nimain/NiTexture.cpp:253
 namespace ns_NiTexture_SetAllowDegrade {
 extern __declspec(thread) unsigned char NiTextureThreadData_AllowDegrade;
 
@@ -523,7 +523,7 @@ void NiTexture_SetAllowDegrade(bool aAllowDegrade)
 }
 }   // namespace ns_NiTexture_SetAllowDegrade
 
-// @f4 0x141ba55e0
+// @f4 0x141ba55e0  gamebryo/corelibs/nimain/NiTexture.cpp:56
 namespace ns_IsNameDDX {
 extern unsigned char str_ddx[];
 extern int (*imp_stricmp)(const char*, const char*);
@@ -545,7 +545,7 @@ bool IsNameDDX(const char* apName)
 }
 }   // namespace ns_IsNameDDX
 
-// @f4 0x141ba5670
+// @f4 0x141ba5670  gamebryo/corelibs/nimain/NiTexture.inl:17
 namespace ns_NiTexture_ctor {
 // src: PC_PDB_2019 0x141ba5670
 // NiTexture::NiTexture()
@@ -628,7 +628,7 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 }
 }   // namespace ns_NiTexture_scalar_deleting_dtor
 
-// @f4 0x141ba5720
+// @f4 0x141ba5720  gamebryo/corelibs/nimain/NiTexture.inl:45
 extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
 extern uint64_t NiTexture_ms_pkTail;
@@ -651,7 +651,7 @@ void NiTexture_AddTextureToList(uint64_t self)
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
 }
 
-// @f4 0x141ba5790
+// @f4 0x141ba5790  gamebryo/corelibs/nimain/NiTexture.h:90
 namespace ns_NiTexture_GetRTTI {
 class NiRTTI;
 extern char NiTexture_ms_RTTI;
@@ -668,7 +668,7 @@ const void* BGSProcedureRangeExecState::NiTexture_GetRTTI() const
 }
 }   // namespace ns_NiTexture_GetRTTI
 
-// @f4 0x141ba57a0
+// @f4 0x141ba57a0  gamebryo/corelibs/nimain/NiTexture.inl:64
 namespace ns_NiTexture_RemoveTextureFromList {
 extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
@@ -708,7 +708,7 @@ void NiTexture::RemoveTextureFromList()
 }
 }   // namespace ns_NiTexture_RemoveTextureFromList
 
-// @f4 0x142aeecd0
+// @f4 0x142aeecd0  gamebryo/corelibs/nimain/NiTexture.cpp:24
 namespace ns_init_NiTexture_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -723,7 +723,7 @@ void init_NiTexture_ms_RTTI()
 }
 }   // namespace ns_init_NiTexture_ms_RTTI
 
-// @f4 0x142aeecf0
+// @f4 0x142aeecf0  gamebryo/corelibs/nimain/NiTexture.cpp:28
 namespace ns_init_NiTexture_ms_kTextureListCriticalSection {
 extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern unsigned char atexit_NiTexture_ms_kTextureListCriticalSection[];

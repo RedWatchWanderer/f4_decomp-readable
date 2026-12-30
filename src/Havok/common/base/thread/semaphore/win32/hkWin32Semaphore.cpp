@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x1418e7290
+// @f4 0x1418e7290  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:83
 namespace ns_hkSemaphore_ctor {
 // src: PC_PDB_2019 0x1418e7290
 //
@@ -31,7 +31,7 @@ hkSemaphore::hkSemaphore(int initialCount, int maxCount, int numSpinIterations)
 }
 }   // namespace ns_hkSemaphore_ctor
 
-// @f4 0x1418e72c0
+// @f4 0x1418e72c0  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:103
 namespace ns_hkSemaphore_dtor {
 // src: PC_PDB_2019 0x1418e72c0
 
@@ -52,13 +52,13 @@ hkSemaphore::~hkSemaphore()
 }
 }   // namespace ns_hkSemaphore_dtor
 
-// @f4 0x1418e72d0
+// @f4 0x1418e72d0  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:108
 void hkSemaphore_acquire_hkWin32Semaphore(void** handleHolder)
 {
     WaitForSingleObject(*handleHolder, INFINITE);
 }
 
-// @f4 0x1418e72f0
+// @f4 0x1418e72f0  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:119
 // src: PC_PDB_2019 0x1418e72f0
 // hkSemaphore::release
 
@@ -70,7 +70,7 @@ void hkSemaphore::release(int count)
     ReleaseSemaphore(m_semaphore, count, 0);
 }
 
-// @f4 0x1418e7310
+// @f4 0x1418e7310  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:128
 void hkSemaphore_acquire_hkWin32Semaphore();
 
 void hkSemaphore_acquire_hkWin32Semaphore_2(void)
@@ -79,7 +79,7 @@ void hkSemaphore_acquire_hkWin32Semaphore_2(void)
     return;
 }
 
-// @f4 0x1418e7320
+// @f4 0x1418e7320  Havok/common/base/thread/semaphore/win32/hkWin32Semaphore.cpp:134
 void hkSemaphore_release_hkWin32Semaphore();
 
 void hkSemaphore_release_hkWin32Semaphore_2(void)

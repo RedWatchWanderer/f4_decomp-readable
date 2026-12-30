@@ -52,7 +52,7 @@
 #include "types/BShkbAnimationGraphSwapData.h"
 #include "types/hkbnpPhysicsInterface.h"
 
-// @f4 0x14161b790
+// @f4 0x14161b790  bsanimation/BShkbAnimationGraph.cpp:623
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BShkbAnimationGraph_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -290,7 +290,7 @@ BShkbAnimationGraph::BShkbAnimationGraph(unsigned __int64 auiHolderID, bool abSe
 }   // namespace ns_BShkbAnimationGraph_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14161ca50
+// @f4 0x14161ca50  bsanimation/BShkbAnimationGraph.cpp:1143
 namespace ns_BShkbAnimationGraph_UpdateHavokState {
 class hkbCharacter;
 class BShkbAnimationGraph;
@@ -392,7 +392,7 @@ void BShkbAnimationGraph::UpdateHavokState(float afDeltaTime)
 }
 }   // namespace ns_BShkbAnimationGraph_UpdateHavokState
 
-// @f4 0x14161cb60
+// @f4 0x14161cb60  bsanimation/BShkbAnimationGraph.cpp:1168
 namespace ns_BShkbAnimationGraph_GenerateHavokBones {
 struct BShkbAnimationGraph;
 struct bhkWorld;
@@ -539,7 +539,7 @@ void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
 }
 }   // namespace ns_BShkbAnimationGraph_GenerateHavokBones
 
-// @f4 0x14161d140
+// @f4 0x14161d140  bsanimation/BShkbAnimationGraph.cpp:3371
 namespace ns_BShkbAnimationGraph_GenerateNonTransControllers {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -763,7 +763,7 @@ void BShkbAnimationGraph::GenerateNonTransControllers()
 }
 }   // namespace ns_BShkbAnimationGraph_GenerateNonTransControllers
 
-// @f4 0x14161d710
+// @f4 0x14161d710  bsanimation/BShkbAnimationGraph.cpp:3313
 namespace ns_BShkbAnimationGraph_SetupGeneratorOutputs {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1028,7 +1028,7 @@ void BShkbAnimationGraph::BShkbAnimationGraph_SetupGeneratorOutputs()
 }
 }   // namespace ns_BShkbAnimationGraph_SetupGeneratorOutputs
 
-// @f4 0x14161eb80
+// @f4 0x14161eb80  bsanimation/BShkbAnimationGraph.cpp:1553
 namespace ns_BShkbAnimationGraph_RemoveStateMachineFromContourQueue {
 // src: PC_PDB_2019 0x14161eb80
 
@@ -1189,7 +1189,7 @@ bool BShkbAnimationGraph::RemoveStateMachineFromContourQueue(const hkbContext& a
 }
 }   // namespace ns_BShkbAnimationGraph_RemoveStateMachineFromContourQueue
 
-// @f4 0x141620dc0
+// @f4 0x141620dc0  bsanimation/BShkbAnimationGraph.cpp:874
 namespace ns_BShkbAnimationGraph_ActivateImpl {
 namespace BShkbHkxDB {
     class ProjectDBData;
@@ -1355,7 +1355,7 @@ bool BShkbAnimationGraph::ActivateImpl()
 }
 }   // namespace ns_BShkbAnimationGraph_ActivateImpl
 
-// @f4 0x1416216e0
+// @f4 0x1416216e0  bsanimation/BShkbAnimationGraph.cpp:1653
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_BShkbAnimationGraph_ReceiveRequestImpl {
@@ -1513,7 +1513,7 @@ bool BShkbAnimationGraph::ReceiveRequestImpl(const BSFixedString &arRequest, BSS
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141622430
+// @f4 0x141622430  bsanimation/BShkbAnimationGraph.cpp:2304
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_BShkbAnimationGraph_SaveImpl {
@@ -2478,7 +2478,7 @@ bool BShkbAnimationGraph::SaveImpl(IAnimationStreamWrite& arWriteTo, bool abSave
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x1416240f0
+// @f4 0x1416240f0  bsanimation/BShkbAnimationGraph.cpp:2574
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3971,7 +3971,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416268c0
+// @f4 0x1416268c0  bsanimation/BShkbAnimationGraph.cpp:3020
 namespace ns_BShkbAnimationGraph_DeactivateImpl {
 // The per-thread script-operation flag this routine raises (TLS offset 0x9c0).
 extern "C" __declspec(thread) uint32_t etMemContextS;
@@ -4064,7 +4064,7 @@ bool BShkbAnimationGraph::DeactivateImpl(void* apEventQueue)
 }
 }   // namespace ns_BShkbAnimationGraph_DeactivateImpl
 
-// @f4 0x141626c80
+// @f4 0x141626c80  bsanimation/BShkbAnimationGraph.cpp:3676
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BShkbAnimationGraph_AddRagdollToPhysicsWorldImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -4296,7 +4296,7 @@ bool BShkbAnimationGraph::AddRagdollToPhysicsWorldImpl() {
 }   // namespace ns_BShkbAnimationGraph_AddRagdollToPhysicsWorldImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141627080
+// @f4 0x141627080  bsanimation/BShkbAnimationGraph.cpp:3745
 #pragma push_macro("VSLOT")
 namespace ns_BShkbAnimationGraph_RemoveRagdollFromPhysicsWorldImpl {
 // stand-in for the Bethesda hknpWorld subclass (only the members used here)
@@ -4433,7 +4433,7 @@ bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
 }   // namespace ns_BShkbAnimationGraph_RemoveRagdollFromPhysicsWorldImpl
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1416271b0
+// @f4 0x1416271b0  bsanimation/BShkbAnimationGraph.cpp:3809
 namespace ns_BShkbAnimationGraph_InitRagdollImpl {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];
@@ -4739,7 +4739,7 @@ void BShkbAnimationGraph::InitRagdollImpl() {
 }
 }   // namespace ns_BShkbAnimationGraph_InitRagdollImpl
 
-// @f4 0x141628a00
+// @f4 0x141628a00  bsanimation/BShkbAnimationGraph.cpp:1962
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_ReplaceRagdoll {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -5136,7 +5136,7 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
 }   // namespace ns_ReplaceRagdoll
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141629b40
+// @f4 0x141629b40  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BShkbAnimationGraph {
 namespace BSContainer
 {
@@ -5257,7 +5257,7 @@ void PushedSpeedContourArray::BSTArray_ConditionalRemove_BShkbAnimationGraph(con
 }
 }   // namespace ns_BSTArray_ConditionalRemove_BShkbAnimationGraph
 
-// @f4 0x14162aa60
+// @f4 0x14162aa60  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal {
 
 
@@ -5367,7 +5367,7 @@ void ChannelTable::ForEachImpl(const PublishChannelsFunctor& aFunctor) const
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal
 
-// @f4 0x14162c140
+// @f4 0x14162c140  bsanimation/BShkbAnimationGraph.cpp:2553
 namespace ns_ReadNodeData_float {
 class BSFixedString {
 public:
@@ -5513,7 +5513,7 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, ScrapHashMap &arDataMap,
 }
 }   // namespace ns_ReadNodeData_float
 
-// @f4 0x14162f030
+// @f4 0x14162f030  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeleton_Partition {
 
 class hkaSkeleton
@@ -5543,7 +5543,7 @@ void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partit
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaSkeleton_Partition
 
-// @f4 0x14162f090
+// @f4 0x14162f090  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkStringPtr {
 
 inline void* operator new(size_t, void* address) { return address; }
@@ -5568,7 +5568,7 @@ void hkArrayUtil_constructWithArray_hkStringPtr(int64_t t,uint32_t n,int64_t tco
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkStringPtr
 
-// @f4 0x14162f0e0
+// @f4 0x14162f0e0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkaBone {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -5623,7 +5623,7 @@ public:
 template void hkArrayUtil::constructWithArray<hkaBone>(hkaBone* t, int n, const hkaBone* tcopy, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaBone
 
-// @f4 0x14162fbb0
+// @f4 0x14162fbb0  bscore/BSTArray.inl:102
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ctor_BShkbAnimationGraph {
 // The shared header's own switch: it declares the array base's constructor and the allocator functor's virtual
@@ -5716,7 +5716,7 @@ BSTArray<BShkbUtils::SavedLookAtModifierBoneData, BSScrapArrayAllocator>::BSTArr
 }   // namespace ns_BSTArray_ctor_BShkbAnimationGraph
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141634190
+// @f4 0x141634190  Havok/animation/animation/rig/hkaSkeleton.inl:24
 namespace ns_hkaSkeleton_ctor_BShkbAnimationGraph {
 // hkaSkeleton copy constructor (src: RTTI vtable ??_7hkaSkeleton@@6B@).
 // Havok container code written out from the game: every hkArray member is
@@ -6069,7 +6069,7 @@ hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
 }
 }   // namespace ns_hkaSkeleton_ctor_BShkbAnimationGraph
 
-// @f4 0x141634ef0
+// @f4 0x141634ef0  bscore/BSTArray.inl:155
 
 struct NamePair {
     BSFixedString first;
@@ -6105,7 +6105,7 @@ void NamePairArray::BSTArray_dtor_SavedIntervalTransitionInfo() {
     BSTArrayBase_dtor(&base);
 }
 
-// @f4 0x1416367e0
+// @f4 0x1416367e0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
@@ -6233,7 +6233,7 @@ BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 
 }
 }   // namespace ns_BSTObjectArena_dtor_SavedActiveTransitionInfo
 
-// @f4 0x141637fa0
+// @f4 0x141637fa0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_short_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -6342,7 +6342,7 @@ hkLocalArray<short>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_short_dtor
 
-// @f4 0x1416395d0
+// @f4 0x1416395d0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_operator_assign {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 class hkaSkeleton{public:struct Partition{hkStringPtr name;unsigned short startBone,numBones;};};template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
@@ -6359,7 +6359,7 @@ template<>PartitionArray&PartitionArray::operator=(const PartitionArray&other){
 }
 }   // namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141639930
+// @f4 0x141639930  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkaBone_hkContainerHeapAllocator_operator_assign {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 class hkaBone{public:hkStringPtr name;char lockTranslation;hkaBone(const hkaBone&o){*this=o;}hkaBone&operator=(const hkaBone&o){if(this!=&o){name=o.name;lockTranslation=o.lockTranslation;}return *this;}};template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
@@ -6376,7 +6376,7 @@ template<>BoneArray&BoneArray::operator=(const BoneArray&other){
 }
 }   // namespace ns_hkArray_hkaBone_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x14163c4f0
+// @f4 0x14163c4f0  bsanimation/BShkbAnimationGraph.cpp:371
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GraphPhysicsStepListener_AddGraphToUpdate {
@@ -6527,7 +6527,7 @@ void GraphPhysicsStepListener::AddGraphToUpdate(BShkbAnimationGraph* apGraph)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14163f080
+// @f4 0x14163f080  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 
@@ -6631,7 +6631,7 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
 }
 }   // namespace ns_BSTObjectArena_Clear_SavedActiveTransitionInfo
 
-// @f4 0x141640140
+// @f4 0x141640140  bscore/BSTScatterTable.h:209
 
 struct NamedBounds {
     uint32_t values[5];
@@ -6652,7 +6652,7 @@ void BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData(void* memory,
     }
 }
 
-// @f4 0x141642590
+// @f4 0x141642590  bscore/BSTArray.inl:880
 namespace ns_BSTArray_Insert_PushedSpeedContourInfo_BSTArrayIterator {
 // src: PC_PDB_2019 0x141642590
 
@@ -6767,7 +6767,7 @@ BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_Insert_PushedSpeedContourInfo_BSTArrayIterator
 
-// @f4 0x141642640
+// @f4 0x141642640  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo {
 
 
@@ -6831,7 +6831,7 @@ bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo
 
-// @f4 0x1416498b0
+// @f4 0x1416498b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray {
 
 
@@ -6911,7 +6911,7 @@ hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray
 
-// @f4 0x141649ae0
+// @f4 0x141649ae0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
 // Allocator interface used by the array below.
 class hkMemoryAllocator {
@@ -7015,7 +7015,7 @@ StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMe
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_copyFromArray
 
-// @f4 0x141649bf0
+// @f4 0x141649bf0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkaBone_copyFromArray {
 
 

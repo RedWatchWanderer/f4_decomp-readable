@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c50dc0
+// @f4 0x141c50dc0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:128
 namespace ns_NiStepFloatKey_CreateFromStream {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -63,7 +63,7 @@ NiAnimationKey* NiStepFloatKey::CreateFromStream(NiStream& stream, unsigned int 
 }
 }   // namespace ns_NiStepFloatKey_CreateFromStream
 
-// @f4 0x141c50f40
+// @f4 0x141c50f40  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:72
 namespace ns_NiStepFloatKey_CreateArray {
 // The memory manager's one-time construction flag.  src: reasoned name
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -104,7 +104,7 @@ Entry* NiStepFloatKey_CreateArray(uint32_t uiNumKeys)
 }
 }   // namespace ns_NiStepFloatKey_CreateArray
 
-// @f4 0x141c51040
+// @f4 0x141c51040  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:84
 namespace ns_NiStepFloatKey_Insert {
 class MemoryManager;
 MemoryManager& GetMemoryManager();

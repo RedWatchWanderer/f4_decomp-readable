@@ -12,7 +12,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSPathingGoal.h"
 
-// @f4 0x1407994a0
+// @f4 0x1407994a0  shared/pathfinding/builders/PathBuilderClosePoint.cpp:26
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

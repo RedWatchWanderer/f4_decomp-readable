@@ -12,7 +12,7 @@
 #include "NiObjectNET.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141cde2d0
+// @f4 0x141cde2d0  bsmain/BSSceneGraph.cpp:47
 namespace ns_BSSceneGraph_ctor {
 // The game's pooled string; the shared header lacks its constructor and destructor.
 class BSFixedString
@@ -234,28 +234,28 @@ BSSceneGraph::BSSceneGraph(const char* apSceneGraphName, bool abMenuSceneGraph, 
 }
 }   // namespace ns_BSSceneGraph_ctor
 
-// @f4 0x142af5280
+// @f4 0x142af5280  bsmain/BSSceneGraph.cpp:160
 namespace ns_init_bAutoViewDistance {
 // src: PC_PDB_2019 0x142af5280: bAutoViewDistance. One definition, two functions: its dynamic initializer 0x142af5280 and its atexit
 // destructor 0x142bfe9a0.
 SettingT<INISettingCollection> bAutoViewDistance("bAutoViewDistance:Display", false);
 }   // namespace ns_init_bAutoViewDistance
 
-// @f4 0x142af52e0
+// @f4 0x142af52e0  bsmain/BSSceneGraph.cpp:162
 namespace ns_init_iAutoViewHiFrameRate {
 // src: PC_PDB_2019 0x142af52e0: iAutoViewHiFrameRate. One definition, two functions: its dynamic initializer 0x142af52e0 and its atexit
 // destructor 0x142bfe9e0.
 SettingT<INISettingCollection> iAutoViewHiFrameRate("iAutoViewHiFrameRate:Display", 40);
 }   // namespace ns_init_iAutoViewHiFrameRate
 
-// @f4 0x142af5340
+// @f4 0x142af5340  bsmain/BSSceneGraph.cpp:161
 namespace ns_init_iAutoViewLowFrameRate {
 // src: PC_PDB_2019 0x142af5340: iAutoViewLowFrameRate. One definition, two functions: its dynamic initializer 0x142af5340 and its atexit
 // destructor 0x142bfea20.
 SettingT<INISettingCollection> iAutoViewLowFrameRate("iAutoViewLowFrameRate:Display", 20);
 }   // namespace ns_init_iAutoViewLowFrameRate
 
-// @f4 0x142af53a0
+// @f4 0x142af53a0  bsmain/BSSceneGraph.cpp:163
 namespace ns_init_iAutoViewMinDistance {
 // src: PC_PDB_2019 0x142af53a0: iAutoViewMinDistance. One definition, two functions: its dynamic initializer 0x142af53a0 and its atexit
 // destructor 0x142bfea60.

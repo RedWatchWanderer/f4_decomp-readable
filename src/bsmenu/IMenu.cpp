@@ -14,7 +14,7 @@
 #include "fields/IDEvent.h"
 #include "types/IUIMessageData.h"
 
-// @f4 0x14210ed80
+// @f4 0x14210ed80  bsmenu/IMenu.cpp:51
 // src: PC_PDB_2019 0x14210ed80 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSInputEventUser_vftable[];
@@ -65,7 +65,7 @@ void IMenu_dtor(uint8_t* self)
     SWFToCodeFunctionHandler_dtor(self);
 }
 
-// @f4 0x14210ee50
+// @f4 0x14210ee50  bsmenu/IMenu.cpp:205
 struct ContainerMovie;
 struct ContainerMessageData;
 
@@ -110,7 +110,7 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
     }
 }
 
-// @f4 0x14210eed0
+// @f4 0x14210eed0  bsmenu/IMenu.cpp:431
 namespace ns_IMenu_AdvanceMovie {
 // A Scaleform movie view: slot 24 advances it.  src: modding community (CommonLibF4 Scaleform::GFx::Movie)
 class Movie {
@@ -168,7 +168,7 @@ void GameMenuBase::AdvanceMovie(float afTimeDelta, uint32_t currentTime)
 }
 }   // namespace ns_IMenu_AdvanceMovie
 
-// @f4 0x14210ef10
+// @f4 0x14210ef10  bsmenu/IMenu.cpp:468
 namespace ns_IMenu_DoAdvanceMovie {
 class Movie
 {
@@ -216,7 +216,7 @@ void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
-// @f4 0x14210f0d0
+// @f4 0x14210f0d0  bsmenu/IMenu.cpp:413
 namespace ns_IMenu_OnSetSafeRect {
 extern "C" const char str_SetSafeRect[]; // "SetSafeRect"
 
@@ -320,7 +320,7 @@ void IMenu::OnSetSafeRect()
 }
 }   // namespace ns_IMenu_OnSetSafeRect
 
-// @f4 0x14210f210
+// @f4 0x14210f210  bsmenu/IMenu.cpp:352
 namespace ns_IMenu_SetMenuCodeObject {
 struct IMenu;
 
@@ -341,7 +341,7 @@ void IMenu::SetMenuCodeObject(unsigned __int64 arMovie)
 }
 }   // namespace ns_IMenu_SetMenuCodeObject
 
-// @f4 0x14210f260
+// @f4 0x14210f260  bsmenu/IMenu.cpp:361
 namespace ns_IMenu_ReleaseMenuCodeObject {
 void SWFToCodeFunctionHandler_UnregisterCodeObject(void* first, void* second);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, void* second, void* third);
@@ -378,7 +378,7 @@ void IMenu::ReleaseMenuCodeObject()
 }
 }   // namespace ns_IMenu_ReleaseMenuCodeObject
 
-// @f4 0x14210f2b0
+// @f4 0x14210f2b0  bsmenu/IMenu.cpp:334
 namespace ns_IMenu_SetCaptureThreadID {
 extern "C" void* Scaleform_GetCurrentThreadId();
 extern "C" void Scaleform_MemoryHeap_AssignToCurrentThread(void* self);
@@ -403,7 +403,7 @@ extern "C" void IMenu_SetCaptureThreadID(IMenu* self)
 }
 }   // namespace ns_IMenu_SetCaptureThreadID
 
-// @f4 0x14210f310
+// @f4 0x14210f310  bsmenu/IMenu.cpp:150
 namespace ns_IMenu_PassesRenderConditionText {
 
 class UI {
@@ -488,7 +488,7 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
 }
 }   // namespace ns_IMenu_PassesRenderConditionText
 
-// @f4 0x14210f450
+// @f4 0x14210f450  bsmenu/IMenu.cpp:189
 namespace ns_IMenu_DisplayMenu {
 class IMenu;
 struct Settings {
@@ -533,7 +533,7 @@ extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 }
 }   // namespace ns_IMenu_DisplayMenu
 
-// @f4 0x14210f4f0
+// @f4 0x14210f4f0  bsmenu/IMenu.cpp:129
 extern "C" {
     void IMenu_ShutdownRendering_VirtualMethod(void* rcx, uint32_t edx);
 }
@@ -562,7 +562,7 @@ extern "C" void IMenu_ShutdownRendering(void* rcx)
     }
 }
 
-// @f4 0x14210f510
+// @f4 0x14210f510  bsmenu/IMenu.cpp:137
 class IMenu_IsShutdownRenderingComplete_Check
 {
 public:
@@ -613,7 +613,7 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
     return true;
 }
 
-// @f4 0x14210f530
+// @f4 0x14210f530  bsmenu/IMenu.cpp:79
 namespace ns_IMenu_UpdateFlag {
 // An object with 32-bit flags at +0x58.  src: reasoned name
 struct IMenu {
@@ -633,7 +633,7 @@ void IMenu::IMenu_UpdateFlag(uint32_t auiFlag, bool aOn)
 }
 }   // namespace ns_IMenu_UpdateFlag
 
-// @f4 0x14210f550
+// @f4 0x14210f550  bsmenu/IMenu.cpp:91
 namespace ns_IMenu_OnMenuStackChanged {
 // A pooled string (one pointer); equal strings share one entry.  src: Fallout 3 twin (BSFixedString)
 class BSFixedString {
@@ -680,7 +680,7 @@ void GameMenuBase::OnMenuStackChanged(const BSFixedString& arTopMenuName, bool a
 }
 }   // namespace ns_IMenu_OnMenuStackChanged
 
-// @f4 0x14210f5b0
+// @f4 0x14210f5b0  bsmenu/IMenu.cpp:59
 namespace ns_IMenu_OnAddedToMenuStack {
 class IMenu;
 
@@ -710,7 +710,7 @@ void IMenu_OnAddedToMenuStack(IMenu* apThis)
 }
 }   // namespace ns_IMenu_OnAddedToMenuStack
 
-// @f4 0x14210f5d0
+// @f4 0x14210f5d0  bsmenu/IMenu.cpp:66
 namespace ns_IMenu_OnRemovedFromMenuStack {
 class IMenu;
 
@@ -740,7 +740,7 @@ void IMenu_OnRemovedFromMenuStack(IMenu* apThis)
 }
 }   // namespace ns_IMenu_OnRemovedFromMenuStack
 
-// @f4 0x14210f5f0
+// @f4 0x14210f5f0  bsmenu/IMenu.cpp:73
 namespace ns_IMenu_ReleaseMenu {
 class IMenu {
 public:
@@ -777,7 +777,7 @@ uint32_t IMenu_ReleaseMenu(uint64_t self)
 }
 }   // namespace ns_IMenu_ReleaseMenu
 
-// @f4 0x14210f680
+// @f4 0x14210f680  bsmenu/IMenu.cpp:115
 // Reasoned: whether both flags (0x60, 0x61) are set.
 struct IMenu_IsMenuDisplayEnabled_Object
 {
@@ -795,7 +795,7 @@ bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
     return false;
 }
 
-// @f4 0x14210f6a0
+// @f4 0x14210f6a0  bsmenu/IMenu.cpp:120
 // A menu: flags at 0x58, depth at 0x64.  src: modding community (F4SE IMenu)
 class GameMenuBase {
 public:
@@ -814,7 +814,7 @@ bool GameMenuBase::CanAdvanceMovie(bool paused)
     return !paused || depth >= 11 || (flags & 0x100000) > 0;
 }
 
-// @f4 0x14210f6c0
+// @f4 0x14210f6c0  bsmenu/IMenu.cpp:106
 // Reasoned: sets the flag at 0x61 and notifies (virtual 0x50) when it changes.
 class IMenu_SetMenuCanBeVisible_Object
 {
@@ -845,7 +845,7 @@ void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool value)
     }
 }
 
-// @f4 0x14210f6e0
+// @f4 0x14210f6e0  bsmenu/IMenu.cpp:258
 class BarterMenu;
 
 bool IMenu_CanHandleWhenDisabled(const BarterMenu*)
@@ -853,7 +853,7 @@ bool IMenu_CanHandleWhenDisabled(const BarterMenu*)
     return false;
 }
 
-// @f4 0x14210f9c0
+// @f4 0x14210f9c0  bsmenu/IMenu.cpp:344
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -882,7 +882,7 @@ uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
     return callResult1;
 }
 
-// @f4 0x14210f9f0
+// @f4 0x14210f9f0  bsmenu/IMenu.cpp:299
 namespace ns_IMenu_ProcessScaleformEvent {
 enum UI_MESSAGE_RESULTS {
     kHandled = 0,
@@ -1027,7 +1027,7 @@ ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(cons
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu
 
-// @f4 0x14210fb00
+// @f4 0x14210fb00  Scaleform/src/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1049,7 +1049,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_Handle
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor
 
-// @f4 0x14210fb40
+// @f4 0x14210fb40  Scaleform/src/render/Render_Context.h:163
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1094,7 +1094,7 @@ void *IMenu::IMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_IMenu_scalar_deleting_dtor
 
-// @f4 0x14210fbc0
+// @f4 0x14210fbc0  bsmenu/IMenu.h:130
 class IMenu;
 
 bool IMenu_CacheShaderFXQuadsForRenderer_Impl(const IMenu*)
@@ -1102,7 +1102,7 @@ bool IMenu_CacheShaderFXQuadsForRenderer_Impl(const IMenu*)
     return false;
 }
 
-// @f4 0x14210fbd0
+// @f4 0x14210fbd0  bsmenu/IMenu.h:93
 class IMenu;
 
 // src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -1110,7 +1110,7 @@ void IMenu_OnMenuDisplayStateChanged(IMenu* object)
 {
 }
 
-// @f4 0x14210fbe0
+// @f4 0x14210fbe0  bsdevices/BSInputEvent.h:101
 // movzx eax, byte ptr [rcx + 0x34]. // src: reasoned name
 
 unsigned char IDEvent_QDisabled(void* self, void* a2)
@@ -1118,7 +1118,7 @@ unsigned char IDEvent_QDisabled(void* self, void* a2)
     return *(unsigned char *)&((fields::IDEvent *)self)->bDisabled;
 }
 
-// @f4 0x14210fbf0
+// @f4 0x14210fbf0  bsmenu/IMenu.h:105
 // movzx eax, byte ptr [rcx + 0x60]. // src: reasoned name
 
 unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
@@ -1126,7 +1126,7 @@ unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
     return *(unsigned char *)&((fields::IMenu *)self)->bPassesTopMenuTest;
 }
 
-// @f4 0x14210fc00
+// @f4 0x14210fc00  bsmenu/IMenu.h:91
 class IMenu;
 
 // src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -1134,7 +1134,7 @@ void IMenu_SetIsTopButtonBar(IMenu* object)
 {
 }
 
-// @f4 0x14210fc10
+// @f4 0x14210fc10  bsmenu/IMenu.h:133
 class IMenu;
 
 // src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -1142,7 +1142,7 @@ void IMenu_SetViewportRect(IMenu* object)
 {
 }
 
-// @f4 0x14210fc20
+// @f4 0x14210fc20  bsmenu/IMenu.h:132
 class IMenu;
 
 // src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).

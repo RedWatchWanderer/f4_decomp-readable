@@ -6,7 +6,7 @@
 #include <cmath>
 #include "shared/NiFrustum.h"
 
-// @f4 0x141d216f0
+// @f4 0x141d216f0  bsgraphics/BSGraphicsState.cpp:306
 
 namespace DirectX {
 struct __declspec(align(16)) XMMATRIX {
@@ -109,7 +109,7 @@ void State::CalculateCameraViewProj(DirectX::XMMATRIX &aViewMat, DirectX::XMMATR
 }
 }
 
-// @f4 0x141d22af0
+// @f4 0x141d22af0  bsgraphics/BSGraphicsState.cpp:475
 // Radical inverse (van der Corput) of index in the given base.
 float BSGraphics_State_Halton(float base, float index)
 {
@@ -125,7 +125,7 @@ float BSGraphics_State_Halton(float base, float index)
     return result;
 }
 
-// @f4 0x141d22bd0
+// @f4 0x141d22bd0  bsgraphics/BSGraphicsState.cpp:178
 struct CameraPoint {
     float x, y, z;
     CameraPoint& operator=(const CameraPoint& other) {
@@ -209,7 +209,7 @@ void UpdateCameraState(GraphicsState* state, CameraState& arCameraStateData, con
     arCameraStateData.useJitter = aAddJitter;
 }
 
-// @f4 0x142af67e0
+// @f4 0x142af67e0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSGraphicsState;
@@ -225,7 +225,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsState()
     ISQRT_ADDITIVE_CONSTANT_BSGraphicsState = result;
 }
 
-// @f4 0x142af6800
+// @f4 0x142af6800  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern float ISQRT_FACTOR_BSGraphicsState;
 
 void init_ISQRT_FACTOR_BSGraphicsState()

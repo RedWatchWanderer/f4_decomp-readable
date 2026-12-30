@@ -12,7 +12,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141dc1f50
+// @f4 0x141dc1f50  bshavok/hknpBSMouseSpringAction.cpp:37
 namespace ns_hknpBSMouseSpringAction_ctor {
 struct Cinfo;
 struct hknpBSMouseSpringAction;
@@ -94,7 +94,7 @@ hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* a
 }
 }   // namespace ns_hknpBSMouseSpringAction_ctor
 
-// @f4 0x141dc2020
+// @f4 0x141dc2020  bshavok/hknpBSMouseSpringAction.cpp:160
 void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, unsigned char);
 
 int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3)
@@ -103,7 +103,7 @@ int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3
     return 0;
 }
 
-// @f4 0x141dc2040
+// @f4 0x141dc2040  bshavok/hknpBSMouseSpringAction.cpp:148
 void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, int);
 
 int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apArg2, void* apArg3)
@@ -112,7 +112,7 @@ int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apAr
     return 0;
 }
 
-// @f4 0x141dc2060
+// @f4 0x141dc2060  bshavok/hknpBSMouseSpringAction.cpp:170
 namespace ns_hknpBSMouseSpringAction_setWorldPosition {
 struct hknpBSMouseSpringAction
 {
@@ -127,7 +127,7 @@ void hknpBSMouseSpringAction::setWorldPosition(const __m128* worldPosition)
 }
 }   // namespace ns_hknpBSMouseSpringAction_setWorldPosition
 
-// @f4 0x141dc2080
+// @f4 0x141dc2080  bshavok/hknpBSMouseSpringAction.cpp:196
 struct Float4
 {
     __m128 v;
@@ -167,7 +167,7 @@ void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* second,
     output->result = local.rows;
 }
 
-// @f4 0x141dc20e0
+// @f4 0x141dc20e0  bshavok/hknpBSMouseSpringAction.cpp:178
 namespace ns_hknpBSMouseSpringAction_getWorldPosition {
 struct hknpBSMouseSpringAction;
 
@@ -185,7 +185,7 @@ void* hknpBSMouseSpringAction::getWorldPosition()
 }
 }   // namespace ns_hknpBSMouseSpringAction_getWorldPosition
 
-// @f4 0x141dc20f0
+// @f4 0x141dc20f0  bshavok/hknpBSMouseSpringAction.cpp:186
 namespace ns_hknpBSMouseSpringAction_getLocalPosition {
 struct hknpBSMouseSpringAction;
 
@@ -203,7 +203,7 @@ void* hknpBSMouseSpringAction::getLocalPosition()
 }
 }   // namespace ns_hknpBSMouseSpringAction_getLocalPosition
 
-// @f4 0x141dc2640
+// @f4 0x141dc2640  bshavok/hknpBSMouseSpringAction.h:59
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -262,7 +262,7 @@ void* hknpBSMouseSpringAction_ScalarDeletingDestructor(hknpBSMouseSpringAction* 
 }
 }   // namespace ns_hknpBSMouseSpringAction_scalar_deleting_dtor
 
-// @f4 0x142af8bc0
+// @f4 0x142af8bc0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_hknpBSMouseSpringAction;
 extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
 
@@ -272,7 +272,7 @@ void init_bhkConvert_fBS2HkScaleSC_hknpBSMouseSpringAction()
     fBS2HkScaleSC_hknpBSMouseSpringAction = 1.0f / fHk2BSScaleSC_hknpBSMouseSpringAction;
 }
 
-// @f4 0x142af8be0
+// @f4 0x142af8be0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_hknpBSMouseSpringAction;
 extern float vBS2HkScaleSC_hknpBSMouseSpringAction;
 extern float vBS2HkScaleSC_m128_f32_1_hknpBSMouseSpringAction;

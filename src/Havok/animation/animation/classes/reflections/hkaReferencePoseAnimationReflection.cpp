@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141e13b40
+// @f4 0x141e13b40  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:69
 namespace ns_finishLoadedObjecthkaReferencePoseAnimation {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkaReferencePoseAnimation(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaReferencePoseAnimation
 
-// @f4 0x141e13b60
+// @f4 0x141e13b60  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkaReferencePoseAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkaReferencePoseAnimation(hkaReferencePoseAnimation* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaReferencePoseAnimation
 
-// @f4 0x141e13b70
+// @f4 0x141e13b70  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:79
 namespace ns_getVtablehkaReferencePoseAnimation {
 extern unsigned char hkaReferencePoseAnimation_vftable[];
 
@@ -46,7 +46,7 @@ void* getVtablehkaReferencePoseAnimation()
 }
 }   // namespace ns_getVtablehkaReferencePoseAnimation
 
-// @f4 0x141e13b80
+// @f4 0x141e13b80  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:89
 namespace ns_hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag {
 struct hkaReferencePoseAnimation;
 
@@ -64,7 +64,7 @@ hkaReferencePoseAnimation* hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFl
 }
 }   // namespace ns_hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e13b90
+// @f4 0x141e13b90  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 // src: PC_PDB_2019 0x141e13b90
 class hkaReferencePoseAnimation {
 public:
@@ -76,7 +76,7 @@ void * hkaReferencePoseAnimation::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b14600
+// @f4 0x142b14600  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:59
 extern unsigned char hkaReferencePoseAnimation_Members[];
 extern unsigned char hkaAnimationClass[];
 extern unsigned char hkaReferencePoseAnimationClass[];
@@ -88,7 +88,7 @@ void init_hkaReferencePoseAnimationClass()
     hkClass_ctor(hkaReferencePoseAnimationClass, "hkaReferencePoseAnimation", hkaAnimationClass, 64, 0, 0, 0, 0, hkaReferencePoseAnimation_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b14670
+// @f4 0x142b14670  Havok/animation/animation/classes/reflections/hkaReferencePoseAnimationReflection.cpp:101
 namespace ns_init_hkaReferencePoseAnimationTypeInfo {
 extern const char* hkaReferencePoseAnimationTypeInfo;
 extern const char* hkaReferencePoseAnimationTypeInfo_m_scopedName;

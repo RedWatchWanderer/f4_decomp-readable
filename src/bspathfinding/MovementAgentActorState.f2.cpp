@@ -10,7 +10,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementParameters.h"
 
-// @f4 0x142502ca0
+// @f4 0x142502ca0  bspathfinding/MovementAgentActorState.cpp:237
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
 extern float real_40490fdb,real_c0490fdb,real_40c90fdb,fBackPedalAngle_uValue_str,DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
@@ -47,7 +47,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
 }
 }   // namespace ns_MovementAgentActorState_CanIgnoreFaceTarget
 
-// @f4 0x142502e90
+// @f4 0x142502e90  bspathfinding/MovementAgentActorState.cpp:296
 namespace ns_MovementAgentActorState_LoadGame {
 
 
@@ -132,7 +132,7 @@ void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathin
 }
 }   // namespace ns_MovementAgentActorState_LoadGame
 
-// @f4 0x142502fa0
+// @f4 0x142502fa0  bspathfinding/MovementAgentActorState.cpp:311
 namespace ns_MovementAgentActorState_ComputeOutputAngle {
 // src: PC_PDB_2019 NiPoint3A (a 16-byte aligned NiPoint3, no fields of its own)
 class __declspec(align(16)) NiPoint3A : public NiPoint3

@@ -21,7 +21,7 @@
 #include "types/EffectItem.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c57080
+// @f4 0x140c57080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -34,7 +34,7 @@ bool CloakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CloakEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c570d0
+// @f4 0x140c570d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -61,7 +61,7 @@ bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_CloakEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c57120
+// @f4 0x140c57120  game/magic/CloakEffect.cpp:44
 namespace ns_CloakEffect_ctor {
 struct CloakEffect
 {
@@ -81,7 +81,7 @@ CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
 }
 }   // namespace ns_CloakEffect_ctor
 
-// @f4 0x140c57160
+// @f4 0x140c57160  game/magic/CloakEffect.cpp:53
 namespace ns_CloakEffect_Instantiate {
 class MagicItem;
 struct MemoryManager {
@@ -120,7 +120,7 @@ void* CloakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* a
 }
 }   // namespace ns_CloakEffect_Instantiate
 
-// @f4 0x140c57230
+// @f4 0x140c57230  game/magic/CloakEffect.cpp:62
 namespace ns_CloakEffect_Start {
 class CloakEffect;
 
@@ -130,7 +130,7 @@ void CloakEffect_Start(CloakEffect* object)
 }
 }   // namespace ns_CloakEffect_Start
 
-// @f4 0x140c57240
+// @f4 0x140c57240  game/magic/CloakEffect.cpp:69
 namespace ns_CloakEffect_Update {
 // Updates the cloak: once the tick count reaches the next check time at +0x98, it looks for targets.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -165,7 +165,7 @@ void CloakEffect::Update(float afSecondsElapsed)
 }
 }   // namespace ns_CloakEffect_Update
 
-// @f4 0x140c57690
+// @f4 0x140c57690  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CloakEffect_lambda_e91a370d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -178,7 +178,7 @@ bool CloakEffect_lambda_e91a370d_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CloakEffect_lambda_e91a370d_operator_call
 
-// @f4 0x140c57710
+// @f4 0x140c57710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CloakEffect_lambda_177cc764_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -191,7 +191,7 @@ bool CloakEffect_lambda_177cc764_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CloakEffect_lambda_177cc764_operator_call
 
-// @f4 0x140c57790
+// @f4 0x140c57790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CloakEffect_lambda_adf91ab5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -204,7 +204,7 @@ bool CloakEffect_lambda_adf91ab5_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CloakEffect_lambda_adf91ab5_operator_call
 
-// @f4 0x140c57820
+// @f4 0x140c57820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_ec34e0b9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -217,7 +217,7 @@ bool CloakEffect_lambda_ec34e0b9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CloakEffect_lambda_ec34e0b9_operator_call
 
-// @f4 0x140c57840
+// @f4 0x140c57840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -229,7 +229,7 @@ bool CloakEffect_lambda_ec34e0b9_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CloakEffect_lambda_ec34e0b9_helper_func_cdecl
 
-// @f4 0x140c57890
+// @f4 0x140c57890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_77f1fb54_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -256,7 +256,7 @@ bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_CloakEffect_lambda_77f1fb54_operator_call
 
-// @f4 0x140c578e0
+// @f4 0x140c578e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -274,7 +274,7 @@ bool CloakEffect_lambda_77f1fb54_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140c57940
+// @f4 0x140c57940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_27489beb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -294,7 +294,7 @@ bool CloakEffect_lambda_27489beb_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_CloakEffect_lambda_27489beb_operator_call
 
-// @f4 0x140c57990
+// @f4 0x140c57990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CloakEffect_lambda_27489beb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -314,7 +314,7 @@ bool CloakEffect_lambda_27489beb_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_CloakEffect_lambda_27489beb_helper_func_cdecl
 
-// @f4 0x140c579f0
+// @f4 0x140c579f0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint {
 class ScrapHeap;
 
@@ -343,7 +343,7 @@ NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t auiRes
 }
 }   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint
 
-// @f4 0x140c57a60
+// @f4 0x140c57a60  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
@@ -372,7 +372,7 @@ NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x140c57b80
+// @f4 0x140c57b80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_dtor {
 // src: PC_PDB_2019 0x140c57b80
 // BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::~BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>()
@@ -520,7 +520,7 @@ void* MagicTarget_IPostCreationModification_scalar_deleting_dtor(void* apArg1, i
 }
 }   // namespace ns_MagicTarget_IPostCreationModification_scalar_deleting_dtor
 
-// @f4 0x140c57d50
+// @f4 0x140c57d50  bscore/BSTArray.inl:1188
 struct RefCountedObject {
     virtual void vslot_0();
     virtual void vslot_1();
@@ -563,7 +563,7 @@ void BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear(ItemContainer* contain
     }
 }
 
-// @f4 0x140c57de0
+// @f4 0x140c57de0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
 // src: PC_PDB_2019 0x140c57de0
 // void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
@@ -596,7 +596,7 @@ public:
 template void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x140c57e40
+// @f4 0x140c57e40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -617,7 +617,7 @@ bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialRe
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140c57e80
+// @f4 0x140c57e80  game/magic/CloakEffect.cpp:80
 void ActiveEffect_EnableAudioVisuals(char*, uint32_t);
 void ActiveEffect_Adjust(char*, float, uint32_t);
 extern float real_3f800000;
@@ -636,7 +636,7 @@ void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
     }
 }
 
-// @f4 0x142a948e0
+// @f4 0x142a948e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect();
@@ -656,7 +656,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakE
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CloakEffect
 
-// @f4 0x142a94910
+// @f4 0x142a94910  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -665,7 +665,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94920
+// @f4 0x142a94920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -677,7 +677,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
 
-// @f4 0x142a94930
+// @f4 0x142a94930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -689,7 +689,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect
 
-// @f4 0x142a94940
+// @f4 0x142a94940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -701,7 +701,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect
 
-// @f4 0x142a94950
+// @f4 0x142a94950  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CloakEffect {
 extern float DEG_1_CloakEffect;
 extern float real_41700000;
@@ -713,7 +713,7 @@ void init_DEG_15_CloakEffect()
 }
 }   // namespace ns_init_DEG_15_CloakEffect
 
-// @f4 0x142a94970
+// @f4 0x142a94970  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CloakEffect {
 extern float DEG_TO_RAD_CloakEffect;
 extern float DEG_1_CloakEffect;
@@ -724,7 +724,7 @@ void init_DEG_1_CloakEffect()
 }
 }   // namespace ns_init_DEG_1_CloakEffect
 
-// @f4 0x142a94990
+// @f4 0x142a94990  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CloakEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -733,7 +733,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CloakEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CloakEffect, 0);
 }
 
-// @f4 0x142a949a0
+// @f4 0x142a949a0  game/magic/CloakEffect.cpp:36
 namespace ns_init_cloakRegistrar {
 extern unsigned char cloakRegistrar[];
 
@@ -746,7 +746,7 @@ void init_cloakRegistrar()
 }
 }   // namespace ns_init_cloakRegistrar
 
-// @f4 0x142a949d0
+// @f4 0x142a949d0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_CloakEffect;
 extern float fBS2HkScaleSC_CloakEffect;
 
@@ -756,7 +756,7 @@ float init_bhkConvert_fBS2HkScaleSC_CloakEffect()
     return 1.0f / fHk2BSScaleSC_CloakEffect;
 }
 
-// @f4 0x142a94a60
+// @f4 0x142a94a60  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect {
 extern float DEG_15_CloakEffect;
 extern float fMaxAngleToConsiderForwardC_CloakEffect;
@@ -767,7 +767,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CloakEffect
 
-// @f4 0x142a94a80
+// @f4 0x142a94a80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CloakEffect {
 extern float DEG_1_CloakEffect;
 extern float fSmallAngleS_CloakEffect;
@@ -778,7 +778,7 @@ void init_Movement_Constants_fSmallAngleS_CloakEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CloakEffect
 
-// @f4 0x142a94aa0
+// @f4 0x142a94aa0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CloakEffect {
 extern float DEG_1_CloakEffect;
 extern float fSmallAngleSpeedS_CloakEffect;
@@ -789,7 +789,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CloakEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CloakEffect
 
-// @f4 0x142a94ac0
+// @f4 0x142a94ac0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CloakEffect {
 extern float fBS2HkScaleSC_CloakEffect;
 extern float vBS2HkScaleSC_CloakEffect;
@@ -804,7 +804,7 @@ void init_bhkConvert_vBS2HkScaleSC_CloakEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CloakEffect
 
-// @f4 0x142a94af0
+// @f4 0x142a94af0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CloakEffect {
 extern float fHk2BSScaleSC_CloakEffect;
 extern float vHk2BSScaleSC_CloakEffect;

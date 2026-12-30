@@ -7,7 +7,7 @@
 #include "types/BSMagicShaderParticles.h"
 #include "types/BSEffectShaderData.h"
 
-// @f4 0x140c80570
+// @f4 0x140c80570  game/magic/ShaderReferenceEffect.cpp:544
 namespace ns_ShaderReferenceEffect_Update {
 class BSHandleRefObject : public NiRefObject {
 public:

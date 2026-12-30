@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de47c0
+// @f4 0x141de47c0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:138
 namespace ns_finishLoadedObjecthkbHandle {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbHandle(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbHandle
 
-// @f4 0x141de47e0
+// @f4 0x141de47e0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:144
 namespace ns_cleanupLoadedObjecthkbHandle {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbHandle(hkbHandle* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandle
 
-// @f4 0x141de47f0
+// @f4 0x141de47f0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:148
 namespace ns_getVtablehkbHandle {
 extern unsigned char hkbHandle_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehkbHandle()
 }
 }   // namespace ns_getVtablehkbHandle
 
-// @f4 0x141de4800
+// @f4 0x141de4800  Havok/behavior/behavior/utils/hkbHandle.h:87
 namespace ns_hkbHandle_ctor {
 struct hkbHandle;
 
@@ -66,7 +66,7 @@ hkbHandle* hkbHandle_ctor(hkbHandle* apArg1)
 }
 }   // namespace ns_hkbHandle_ctor
 
-// @f4 0x141de4810
+// @f4 0x141de4810  Havok/behavior/behavior/utils/hkbHandle.h:29
 class hkbHandle {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -77,7 +77,7 @@ void * hkbHandle::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142afd0a0
+// @f4 0x142afd0a0  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:128
 extern unsigned char hkbHandleClass_Members[];
 extern unsigned char hkbHandle_Default[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -90,7 +90,7 @@ void init_hkbHandleClass()
     hkClass_ctor(hkbHandleClass, "hkbHandle", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbHandleClass_Members, 4, hkbHandle_Default, 0, 0, 2);
 }
 
-// @f4 0x142afd110
+// @f4 0x142afd110  Havok/behavior/behavior/classes/reflections/hkbHandleReflection.cpp:170
 namespace ns_init_hkbHandleTypeInfo {
 extern const char* hkbHandleTypeInfo;
 extern const char* hkbHandleTypeInfo_m_scopedName;

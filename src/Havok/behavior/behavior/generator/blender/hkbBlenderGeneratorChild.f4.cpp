@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419b9a60
+// @f4 0x1419b9a60  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.cpp:19
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBlenderGeneratorChild_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -137,7 +137,7 @@ hkbBlenderGeneratorChild::hkbBlenderGeneratorChild(const hkbBlenderGeneratorChil
 }   // namespace ns_hkbBlenderGeneratorChild_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419b9d60
+// @f4 0x1419b9d60  Havok/behavior/behavior/character/hkbBoneWeightArray.h:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBoneWeightArray_ctor_hkbBlenderGeneratorChild {
 // Havok's forced inlining.  src: modding community (Havok headers)

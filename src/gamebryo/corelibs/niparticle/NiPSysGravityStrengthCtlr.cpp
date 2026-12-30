@@ -4,7 +4,7 @@
 #include "shared/DispatchObject.h"
 #include "types/NiPSysGravityModifier.h"
 
-// @f4 0x141c73510
+// @f4 0x141c73510  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:61
 namespace ns_NiPSysGravityStrengthCtlr_CreateClone {
 // NiPSysGravityStrengthCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -55,7 +55,7 @@ NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self,
 }
 }   // namespace ns_NiPSysGravityStrengthCtlr_CreateClone
 
-// @f4 0x141c735f0
+// @f4 0x141c735f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysGravityStrengthCtlr_LoadBinary(void)
@@ -64,7 +64,7 @@ void NiPSysGravityStrengthCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c73600
+// @f4 0x141c73600  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysGravityStrengthCtlr_LinkObject(void)
@@ -73,7 +73,7 @@ void NiPSysGravityStrengthCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c73610
+// @f4 0x141c73610  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysGravityStrengthCtlr_RegisterStreamables(void)
@@ -82,7 +82,7 @@ void NiPSysGravityStrengthCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c73620
+// @f4 0x141c73620  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysGravityStrengthCtlr_SaveBinary(void)
@@ -91,7 +91,7 @@ void NiPSysGravityStrengthCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c73630
+// @f4 0x141c73630  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysGravityStrengthCtlr_IsEqual(void)
@@ -100,7 +100,7 @@ void NiPSysGravityStrengthCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c736f0
+// @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25
 extern const char NiPSysGravityStrengthCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -111,7 +111,7 @@ DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c73720
+// @f4 0x141c73720  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:29
 namespace ns_NiPSysGravityStrengthCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysGravityStrengthCtlr_vftable[];
@@ -133,7 +133,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysGravityStrengthCtlr_ctor()
 }
 }   // namespace ns_NiPSysGravityStrengthCtlr_ctor
 
-// @f4 0x141c73750
+// @f4 0x141c73750  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:34
 extern "C" extern const void* NiPSysGravityModifier_ms_RTTI[];
 
 struct RTTI {
@@ -187,7 +187,7 @@ bool NiPSysGravityStrengthCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     return false;
 }
 
-// @f4 0x141c737f0
+// @f4 0x141c737f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:48
 struct Inner
 {
     uint8_t unk00[0x48];
@@ -208,14 +208,14 @@ void Object::NiPSysGravityStrengthCtlr_GetTargetFloatValue(uint32_t* value) cons
     *value = inner->value;
 }
 
-// @f4 0x141c73800
+// @f4 0x141c73800  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:53
 void NiPSysGravityStrengthCtlr_SetTargetFloatValue(void *object, float value) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 0x58);
   *reinterpret_cast<float *>(static_cast<char *>(nested) + 0x48) = value;
 }
 
-// @f4 0x141c73810
+// @f4 0x141c73810  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:73
 void NiPSysGravityStrengthCtlr_CreateObject();
 
 void CreateNS_NiPSysGravityStrengthCtlr_Create(void)
@@ -254,7 +254,7 @@ void* NiPSysGravityStrengthCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c73890
+// @f4 0x141c73890  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.h:24
 namespace ns_NiPSysGravityStrengthCtlr_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysGravityStrengthCtlr_ms_RTTI;
@@ -271,7 +271,7 @@ const NiRTTI* NiPSysGravityStrengthCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysGravityStrengthCtlr_GetRTTI
 
-// @f4 0x141c738a0
+// @f4 0x141c738a0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:46
 namespace ns_NiPSysGravityModifier_GetStrength {
 struct NiPSysGravityModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
@@ -286,7 +286,7 @@ float NiPSysGravityModifier::GetStrength()
 }
 }   // namespace ns_NiPSysGravityModifier_GetStrength
 
-// @f4 0x141c738b0
+// @f4 0x141c738b0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:51
 
 // src: reasoned - float accessor at offset 0x48
 void NiPSysGravityModifier::SetStrength(float value)
@@ -294,7 +294,7 @@ void NiPSysGravityModifier::SetStrength(float value)
     m_fStrength = value;
 }
 
-// @f4 0x142af3780
+// @f4 0x142af3780  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityStrengthCtlr_ms_RTTI;

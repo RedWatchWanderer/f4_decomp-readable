@@ -8,12 +8,12 @@
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
 #include "fields/hknpVehicleWheelCollide.h"
 
-// @f4 0x141e09b80
+// @f4 0x141e09b80  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:73
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleLinearCastWheelCollideWheelState() {
 }
 
-// @f4 0x141e09b90
+// @f4 0x141e09b90  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:124
 namespace ns_finishLoadedObjecthknpVehicleLinearCastWheelCollide {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleLinearCastWheelCollide_vftable[];
@@ -34,7 +34,7 @@ void finishLoadedObjecthknpVehicleLinearCastWheelCollide(uint64_t *p,int finishi
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09bd0
+// @f4 0x141e09bd0  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:130
 namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollide {
 struct hknpVehicleLinearCastWheelCollide;
 
@@ -50,7 +50,7 @@ void cleanupLoadedObjecthknpVehicleLinearCastWheelCollide(hknpVehicleLinearCastW
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09be0
+// @f4 0x141e09be0  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:134
 namespace ns_getVtablehknpVehicleLinearCastWheelCollide {
 extern unsigned char hknpVehicleLinearCastWheelCollide_vftable[];
 
@@ -60,12 +60,12 @@ void* getVtablehknpVehicleLinearCastWheelCollide()
 }
 }   // namespace ns_getVtablehknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09bf0
+// @f4 0x141e09bf0  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleLinearCastWheelCollide_WheelState() {
 }
 
-// @f4 0x141e09c00
+// @f4 0x141e09c00  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollide {
 struct Obj
 {
@@ -78,7 +78,7 @@ void* Obj::hkArray_ctor_hknpVehicleLinearCastWheelCollide()
 }
 }   // namespace ns_hkArray_ctor_hknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09c10
+// @f4 0x141e09c10  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_ctor {
 struct Obj
 {
@@ -91,7 +91,7 @@ void* Obj::hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_ctor()
 }
 }   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_ctor
 
-// @f4 0x141e09c20
+// @f4 0x141e09c20  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hknpVehicleWheelCollide_WheelCollideType_unsigned_char_ctor {
 struct Obj
 {
@@ -104,7 +104,7 @@ void* Obj::hkEnum_hknpVehicleWheelCollide_WheelCollideType_unsigned_char_ctor()
 }
 }   // namespace ns_hkEnum_hknpVehicleWheelCollide_WheelCollideType_unsigned_char_ctor
 
-// @f4 0x141e09c30
+// @f4 0x141e09c30  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.h:51
 namespace ns_hknpVehicleLinearCastWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleLinearCastWheelCollide_vftable[];
@@ -123,7 +123,7 @@ uint64_t * hknpVehicleLinearCastWheelCollide_ctor(uint64_t *self,int f)
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_ctor
 
-// @f4 0x141e09c60
+// @f4 0x141e09c60  Havok/physics/physics/extensions/vehicle/wheelcollide/hknpVehicleWheelCollide.h:75
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 
 uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *self,int f)
@@ -135,7 +135,7 @@ uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *self,int f)
   return self;
 }
 
-// @f4 0x141e09c80
+// @f4 0x141e09c80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e09c80)
 
@@ -173,7 +173,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09d10
+// @f4 0x141e09d10  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.h:43
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -188,7 +188,7 @@ void hknpVehicleLinearCastWheelCollide_operator_delete(GameObject* object, uint6
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141e09d60
+// @f4 0x141e09d60  Havok/physics/physics/extensions/vehicle/wheelcollide/hknpVehicleWheelCollide.h:70
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -261,7 +261,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleWheelCollide_scalar_deleting_dtor
 
-// @f4 0x141e09e80
+// @f4 0x141e09e80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141e09e80)
 
@@ -296,7 +296,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09ef0
+// @f4 0x141e09ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e09ef0)
 
@@ -334,12 +334,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleLinearCastWheelCollide
 
-// @f4 0x141e09f60
+// @f4 0x141e09f60  Havok/physics/physics/extensions/vehicle/wheelcollide/hknpVehicleWheelCollide.h:113
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleWheelCollide_wheelCollideCallback() {
 }
 
-// @f4 0x142b12cc0
+// @f4 0x142b12cc0  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:114
 extern unsigned char hknpVehicleLinearCastWheelCollideClass_Members[];
 extern unsigned char hknpVehicleWheelCollideClass[];
 extern unsigned char hknpVehicleLinearCastWheelCollideClass[];
@@ -351,7 +351,7 @@ void init_hknpVehicleLinearCastWheelCollideClass()
     hkClass_ctor(hknpVehicleLinearCastWheelCollideClass, "hknpVehicleLinearCastWheelCollide", hknpVehicleWheelCollideClass, 56, 0, 0, 0, 0, hknpVehicleLinearCastWheelCollideClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b12d30
+// @f4 0x142b12d30  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:156
 namespace ns_init_hknpVehicleLinearCastWheelCollideTypeInfo {
 extern const void* hknpVehicleLinearCastWheelCollideTypeInfo;
 extern const void* hknpVehicleLinearCastWheelCollideTypeInfo_m_scopedName;
@@ -377,7 +377,7 @@ void init_hknpVehicleLinearCastWheelCollideTypeInfo()
 }
 }   // namespace ns_init_hknpVehicleLinearCastWheelCollideTypeInfo
 
-// @f4 0x142b12d90
+// @f4 0x142b12d90  Havok/physics/physics/classes/reflections/hknpVehicleLinearCastWheelCollideReflection.cpp:63
 extern unsigned char hknpVehicleLinearCastWheelCollide_WheelStateClass_Members[];
 extern unsigned char hknpVehicleLinearCastWheelCollideWheelStateClass[];
 

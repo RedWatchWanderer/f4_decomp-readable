@@ -34,7 +34,7 @@
 #include "types/NiPSysRotationModifier.h"
 #include "types/BSPSysHavokUpdateModifier.h"
 
-// @f4 0x141c605d0
+// @f4 0x141c605d0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:151
 uint64_t NiPSysMeshUpdateModifier_CopyMembers();
 class DispatchInterface_2c {
 public:
@@ -109,7 +109,7 @@ uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, u
     }
 }
 
-// @f4 0x141c60640
+// @f4 0x141c60640  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:176
 void NiStream_ReadLinkID(void*);
 void NiPSysMeshUpdateModifier_LoadBinary(void*, void*);
 
@@ -119,7 +119,7 @@ void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
 }
 
-// @f4 0x141c60670
+// @f4 0x141c60670  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:185
 
 
 struct LoadSource;
@@ -155,7 +155,7 @@ void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_source)
 	m_object = NiStream_GetObjectFromLinkID(a_source);
 }
 
-// @f4 0x141c606d0
+// @f4 0x141c606d0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:195
 namespace ns_BSPSysHavokUpdateModifier_RegisterStreamables {
 struct Event;
 
@@ -214,7 +214,7 @@ bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Ev
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_RegisterStreamables
 
-// @f4 0x141c60720
+// @f4 0x141c60720  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:207
 namespace ns_BSPSysHavokUpdateModifier_SaveBinary {
 // Writes a Havok update modifier: its base class's data, then a link to its modifier.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -289,7 +289,7 @@ void BSPSysHavokUpdateModifier::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_SaveBinary
 
-// @f4 0x141c60760
+// @f4 0x141c60760  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:217
 
 
 
@@ -309,7 +309,7 @@ bool BSPSysHavokUpdateModifier::IsEqual(NiObject* apObject)
     return bEqual;
 }
 
-// @f4 0x141c608c0
+// @f4 0x141c608c0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:23
 namespace ns_BSPSysHavokUpdateModifier_ctor {
 struct BSPSysHavokUpdateModifier;
 
@@ -337,7 +337,7 @@ BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier_ctor(BSPSysHavokUpdateModif
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ctor
 
-// @f4 0x141c60910
+// @f4 0x141c60910  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:28
 namespace ns_BSPSysHavokUpdateModifier_dtor {
 uint64_t NiTNewInterface_NiPointer_NiAVObject_Deallocate(uint64_t);
 uint64_t NiPSysModifier_dtor(uint64_t);
@@ -407,7 +407,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_dtor
 
-// @f4 0x141c60980
+// @f4 0x141c60980  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:57
 class DispatchInterface_26 {
 public:
 
@@ -426,7 +426,7 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t
     }
 }
 
-// @f4 0x141c60a00
+// @f4 0x141c60a00  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:110
 namespace ns_BSPSysHavokUpdateModifier_Update {
 // src: modding community (Gamebryo NiUpdateData: time, culler, flags)
 struct NiUpdateData {
@@ -596,7 +596,7 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float afTime, ParticleData* apD
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_Update
 
-// @f4 0x141c60ab0
+// @f4 0x141c60ab0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:76
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSPSysHavokUpdateModifier_Initialize {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -811,7 +811,7 @@ void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short au
 }   // namespace ns_BSPSysHavokUpdateModifier_Initialize
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c60cb0
+// @f4 0x141c60cb0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:235
 namespace ns_BSPSysHavokUpdateModifier_PostLinkObject {
 struct Target;
 
@@ -853,7 +853,7 @@ void BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_PostLinkObject()
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_PostLinkObject
 
-// @f4 0x141c60cf0
+// @f4 0x141c60cf0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:161
 namespace ns_BSPSysHavokUpdateModifier_ProcessClone {
 uint64_t NiPSysMeshUpdateModifier_ProcessClone();
 class NiPSysModifier {
@@ -905,7 +905,7 @@ uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t self, uint64_t arClonin
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ProcessClone
 
-// @f4 0x141c60d30
+// @f4 0x141c60d30  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:35
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1040,7 +1040,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshMo
     return;
 }
 
-// @f4 0x141c60e60
+// @f4 0x141c60e60  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:171
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysHavokUpdateModifier_CreateObject();
 
@@ -1073,7 +1073,7 @@ void NiPSysMeshUpdateModifier_dtor(NiPSysMeshUpdateModifier* apThis)
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_dtor
 
-// @f4 0x141c60ed0
+// @f4 0x141c60ed0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1090,7 +1090,7 @@ OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateMod
     return destination;
 }
 
-// @f4 0x141c60f10
+// @f4 0x141c60f10  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1194,7 +1194,7 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_scalar_deleting_dtor
 
-// @f4 0x141c61080
+// @f4 0x141c61080  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.h:26
 namespace ns_BSPSysHavokUpdateModifier_GetRTTI {
 extern const NiRTTI BSPSysHavokUpdateModifier_ms_RTTI;
 
@@ -1210,7 +1210,7 @@ const NiRTTI* BSPSysHavokUpdateModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_GetRTTI
 
-// @f4 0x141c61090
+// @f4 0x141c61090  gamebryo/corelibs/nimain/NiParticlesData.inl:58
 struct C {
     long long unk00;
     long long unk08;
@@ -1232,7 +1232,7 @@ void* NiParticlesData_GetRotationAxes(C* self)
     return self->unk60;
 }
 
-// @f4 0x141c610a0
+// @f4 0x141c610a0  gamebryo/corelibs/niparticle/NiPSysData.inl:26
 namespace ns_NiPSysData_GetRotationSpeeds {
 struct NiPSysData {
     uint8_t pad0[0x98];
@@ -1246,7 +1246,7 @@ void* NiPSysData::GetRotationSpeeds()
 }
 }   // namespace ns_NiPSysData_GetRotationSpeeds
 
-// @f4 0x141c610b0
+// @f4 0x141c610b0  gamebryo/corelibs/niparticle/NiParticleInfo.h:58
 struct NiParticleInfo {
     void* f000; int f008;
     float m_fAge;
@@ -1259,13 +1259,13 @@ float NiParticleInfo::QAge()
     return m_fAge;
 }
 
-// @f4 0x141c610c0
+// @f4 0x141c610c0  gamebryo/corelibs/niparticle/NiParticleInfo.h:41
 void* NiParticleInfo_QVelocity(void* value)
 {
     return value;
 }
 
-// @f4 0x141c610d0
+// @f4 0x141c610d0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiPSysRotationModifier_Release {
 // NiPointer_NiPSysRotationModifier_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -1292,7 +1292,7 @@ void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* ap
 }
 }   // namespace ns_NiPointer_NiPSysRotationModifier_Release
 
-// @f4 0x141c610f0
+// @f4 0x141c610f0  gamebryo/corelibs/niparticle/NiParticleInfo.h:74
 namespace ns_NiParticleInfo_SetLastUpdate {
 struct NiParticleInfo {
     void* f000; void* f008; int f010;
@@ -1307,7 +1307,7 @@ void NiParticleInfo::SetLastUpdate(float aLastUpdate)
 }
 }   // namespace ns_NiParticleInfo_SetLastUpdate
 
-// @f4 0x142af25c0
+// @f4 0x142af25c0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:18
 namespace ns_init_BSPSysHavokUpdateModifier_HavokUpdateModTagS {
 class BSFixedString;
 
@@ -1324,7 +1324,7 @@ void InitializeBSPSysHavokUpdateModifierFixedString()
 }
 }   // namespace ns_init_BSPSysHavokUpdateModifier_HavokUpdateModTagS
 
-// @f4 0x142af25f0
+// @f4 0x142af25f0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:16
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysHavokUpdateModifier_ms_RTTI;

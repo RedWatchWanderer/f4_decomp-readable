@@ -6,7 +6,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
-// @f4 0x14175b610
+// @f4 0x14175b610  Havok/common/base/object/hkSingleton.cpp:14
 
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
@@ -77,7 +77,7 @@ void hkSingletonInitNode::populate(hkSingletonInitNode* dstBase, const hkSinglet
 }
 
 
-// @f4 0x14175b6e0
+// @f4 0x14175b6e0  Havok/common/base/object/hkSingleton.cpp:34
 namespace ns_hkSingletonInitNode_depopulate {
 typedef uint64_t hkUlong;
 

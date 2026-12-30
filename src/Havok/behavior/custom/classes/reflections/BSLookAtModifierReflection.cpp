@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1870
+// @f4 0x141df1870  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:512
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSLookAtModifier(void* apThis)
 		BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1890
+// @f4 0x141df1890  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:518
 namespace ns_cleanupLoadedObjectBSLookAtModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSLookAtModifier(BSLookAtModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSLookAtModifier
 
-// @f4 0x141df18a0
+// @f4 0x141df18a0  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:522
 namespace ns_getVtableBSLookAtModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSLookAtModifier()
 }
 }   // namespace ns_getVtableBSLookAtModifier
 
-// @f4 0x142b07990
+// @f4 0x142b07990  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:502
 extern unsigned char BSLookAtModifierEnums[];
 extern unsigned char BSLookAtModifier_Default[];
 extern unsigned char BSLookAtModifierClass_Members[];
@@ -63,7 +63,7 @@ void init_BSLookAtModifierClass()
     hkClass_ctor(BSLookAtModifierClass, "BSLookAtModifier", hkbModifierClass, 816, 0, 0, BSLookAtModifierEnums, 2, BSLookAtModifierClass_Members, 38, BSLookAtModifier_Default, 0, 0, 5);
 }
 
-// @f4 0x142b07a10
+// @f4 0x142b07a10  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:419
 extern uint64_t BSLookAtModifierTARGETEnum;
 extern uint64_t BSLookAtModifierClass_Members_2_m_enum;
 extern uint64_t BSLookAtModifierCHARACTER_TYPEEnum;
@@ -75,7 +75,7 @@ void init_BSLookAtModifierClass_Members() {
     BSLookAtModifierClass_Members_5_m_enum = BSLookAtModifierCHARACTER_TYPEEnum;
 }
 
-// @f4 0x142b07a30
+// @f4 0x142b07a30  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:544
 extern const char* BSLookAtModifierTypeInfo;
 extern const char* BSLookAtModifierTypeInfo_m_scopedName;
 extern void* BSLookAtModifierTypeInfo_m_finishLoadedObjectFunction;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x141cd77f0
+// @f4 0x141cd77f0  bsmain/BSBound.cpp:109
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 {

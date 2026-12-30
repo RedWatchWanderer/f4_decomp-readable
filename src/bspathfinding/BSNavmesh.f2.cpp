@@ -28,7 +28,7 @@
 #include "types/BSNavmeshClosedDoorInfo.h"
 #include "types/BSNavmeshCoverEdge.h"
 
-// @f4 0x1424b06b0
+// @f4 0x1424b06b0  bspathfinding/BSNavmesh.cpp:1189
 namespace ns_BSNavmesh_ComputeLogicalBounds {
 struct BSNavmeshVertex {
     NiPoint3 location;
@@ -87,7 +87,7 @@ bool BSNavmesh::ComputeLogicalBounds(NiPoint3& arRetMin, NiPoint3& arRetMax) {
 }
 }   // namespace ns_BSNavmesh_ComputeLogicalBounds
 
-// @f4 0x1424b1cd0
+// @f4 0x1424b1cd0  bspathfinding/BSNavmesh.cpp:1580
 namespace ns_BSNavmesh_GetBounds {
 extern float real_7f7fffff;
 
@@ -117,7 +117,7 @@ bool BSNavmesh::GetBounds(NiPoint3& aRetMin, NiPoint3& aRetMax)
 }
 }   // namespace ns_BSNavmesh_GetBounds
 
-// @f4 0x1424b2160
+// @f4 0x1424b2160  bspathfinding/BSNavmesh.cpp:1901
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_GetClosestVertex {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -245,7 +245,7 @@ NiPoint3 BSNavmesh::GetClosestVertex(unsigned short apTriangle, unsigned short a
 }   // namespace ns_BSNavmesh_GetClosestVertex
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b2700
+// @f4 0x1424b2700  bspathfinding/BSNavmesh.cpp:1603
 namespace ns_BSNavmesh_FindTriangleForLocation_float {
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -326,7 +326,7 @@ unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, Fi
 }
 }   // namespace ns_BSNavmesh_FindTriangleForLocation_float
 
-// @f4 0x1424b28d0
+// @f4 0x1424b28d0  bspathfinding/BSNavmesh.cpp:1683
 namespace ns_BSNavmesh_FindClosestTriangleForLocation_FindTriangleForLocationFilter {
 class NiPoint3 {
 public:
@@ -490,7 +490,7 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindT
 }
 }   // namespace ns_BSNavmesh_FindClosestTriangleForLocation_FindTriangleForLocationFilter
 
-// @f4 0x1424b2d30
+// @f4 0x1424b2d30  bspathfinding/BSNavmesh.cpp:1822
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_FindClosestOpenEdgeForLocation {
@@ -586,7 +586,7 @@ bool BSNavmesh::FindClosestOpenEdgeForLocation(const NiPoint3 &aLocation,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b3360
+// @f4 0x1424b3360  bspathfinding/BSNavmesh.cpp:2328
 
 
 class BSNavmesh : public BSIntrusiveRefCounted
@@ -634,7 +634,7 @@ bool BSNavmesh::ComputeTriangleZForLocation(unsigned short ausTriangleIndex, con
     return false;
 }
 
-// @f4 0x1424b3720
+// @f4 0x1424b3720  bspathfinding/BSNavmesh.cpp:2431
 namespace ns_BSNavmesh_FindRandomPointAroundRadius {
 // src: PDB 1.10.155
 class BSNavmesh
@@ -699,7 +699,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
 }
 }   // namespace ns_BSNavmesh_FindRandomPointAroundRadius
 
-// @f4 0x1424b3900
+// @f4 0x1424b3900  bspathfinding/BSNavmesh.cpp:2470
 namespace ns_BSNavmesh_FindRandomPointWithinRadius {
 
 
@@ -751,7 +751,7 @@ bool BSNavmesh::FindRandomPointWithinRadius(const NiPoint3& aStartLocation, floa
 }
 }   // namespace ns_BSNavmesh_FindRandomPointWithinRadius
 
-// @f4 0x1424b3ab0
+// @f4 0x1424b3ab0  bspathfinding/BSNavmesh.cpp:2502
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -921,7 +921,7 @@ NiPoint3 BSNavmesh::MoveAwayFromEdge(const NiPoint3 &aLocation,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b46f0
+// @f4 0x1424b46f0  bspathfinding/BSNavmesh.cpp:2635
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1029,7 +1029,7 @@ int BSNavmesh::FindExitEdge(unsigned short aTriIndex, const NiPoint3& arRayStart
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b4a60
+// @f4 0x1424b4a60  bspathfinding/BSNavmesh.cpp:2701
 namespace ns_BSNavmesh_FindInterectingEdge2 {
 
 struct BSNavmeshTriangle {
@@ -1094,7 +1094,7 @@ void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult& arResult, uin
 }
 }   // namespace ns_BSNavmesh_FindInterectingEdge2
 
-// @f4 0x1424b4c10
+// @f4 0x1424b4c10  bspathfinding/BSNavmesh.cpp:2737
 namespace Edge2994 {
 struct NiPoint3 { float x,y,z; NiPoint3(){} NiPoint3& operator=(const NiPoint3& p){x=p.x;y=p.y;z=p.z;return *this;} };
 struct NavMeshTriangle {unsigned short indices[3];short neighbors[3];unsigned traversalData[3];unsigned short GetIndex(int i){return indices[i];}};
@@ -1141,7 +1141,7 @@ int Mesh::BSNavmesh_FindIntersectingEdgeFast(unsigned short ausTri, int aIgnoreE
 
 }
 
-// @f4 0x1424b5aa0
+// @f4 0x1424b5aa0  bspathfinding/BSNavmesh.cpp:3011
 namespace ns_BSNavmesh_IsTriangleOverlapped {
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -1304,7 +1304,7 @@ bool BSNavmesh::IsTriangleOverlapped(uint16_t ausTriangleIndex, const NiPointer<
 }
 }   // namespace ns_BSNavmesh_IsTriangleOverlapped
 
-// @f4 0x1424b6dd0
+// @f4 0x1424b6dd0  bspathfinding/BSNavmesh.cpp:3601
 namespace ns_BSNavmesh_GetClosedDoorClosestToPoint {
 class NiPoint3 {
 public:
@@ -1426,7 +1426,7 @@ bool BSNavmesh::GetClosedDoorClosestToPoint(
 }
 }   // namespace ns_BSNavmesh_GetClosedDoorClosestToPoint
 
-// @f4 0x1424bfbe0
+// @f4 0x1424bfbe0  bspathfinding/BSNavmeshGrid.h:136
 
 // src: PC_PDB_2019 0x1424bfbe0
 unsigned int BSNavmeshGrid::GetGridIndex(const NiPoint3& aLoc) const
@@ -1448,7 +1448,7 @@ unsigned int BSNavmeshGrid::GetGridIndex(const NiPoint3& aLoc) const
     return column + iGridSize * row;
 }
 
-// @f4 0x1424bfc90
+// @f4 0x1424bfc90  bspathfinding/BSNavmeshGrid.h:115
 struct Grid
 {
     int count;
@@ -1477,7 +1477,7 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const float* p, int* outY, int* out
         *outY = y < 0 ? 0 : y;
 }
 
-// @f4 0x1424c0050
+// @f4 0x1424c0050  bspathfinding/BSNavmeshGrid.h:51
 extern const float real_7f7fffff;  // a float constant
 
 // Answers true unless the 32-bit mode in the first field is 0 and the float at +0xC equals real_7f7fffff.

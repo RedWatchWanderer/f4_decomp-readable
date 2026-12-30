@@ -14,7 +14,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "types/BSCullingProcess.h"
 
-// @f4 0x1428c9580
+// @f4 0x1428c9580  bsshader/BSShadowLight.cpp:111
 namespace ns_BSShadowLight_AccumulateShadowMap {
 template<class T, class Allocator, unsigned N>
 class BSTObjectArena : private Allocator {
@@ -125,7 +125,7 @@ void BSShadowLight::AccumulateShadowMap(ShadowMapData& aData, BSCullingGroup* ap
 }
 }   // namespace ns_BSShadowLight_AccumulateShadowMap
 
-// @f4 0x1428c9e00
+// @f4 0x1428c9e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_Clear {
 
 
@@ -174,7 +174,7 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::Clear(bool a
 }
 }   // namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1428c9e90
+// @f4 0x1428c9e90  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSShadowLight {
 class NiPlane {
 public:
@@ -244,7 +244,7 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::ConstructDef
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSShadowLight
 
-// @f4 0x1428ca090
+// @f4 0x1428ca090  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_SetSize {
 
 

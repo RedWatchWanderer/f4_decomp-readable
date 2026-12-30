@@ -11,7 +11,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbRagdollInterface.h"
 
-// @f4 0x141735f50
+// @f4 0x141735f50  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:30
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData {
 // Private types: not yet in the shared headers.
 class hknpRagdollData;
@@ -93,7 +93,7 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData
 
-// @f4 0x1417361c0
+// @f4 0x1417361c0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:67
 namespace ns_hkbnpRagdollInterface_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -181,7 +181,7 @@ hkbnpRagdollInterface::~hkbnpRagdollInterface() {
 }
 }   // namespace ns_hkbnpRagdollInterface_dtor
 
-// @f4 0x141736400
+// @f4 0x141736400  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:81
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbnpRagdollInterface_clone {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -237,7 +237,7 @@ hkbRagdollInterface* hkbnpRagdollInterface::clone() const {
 }   // namespace ns_hkbnpRagdollInterface_clone
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141736aa0
+// @f4 0x141736aa0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:464
 namespace ns_hkbnpRagdollInterface_updateConstraints {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;

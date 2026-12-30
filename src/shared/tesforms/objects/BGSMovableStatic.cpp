@@ -22,7 +22,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x1402f0c20
+// @f4 0x1402f0c20  shared/tesforms/objects/BGSMovableStatic.cpp:65
 namespace ns_BGSMovableStatic_ctor {
 extern uint8_t BGSMovableStatic_vftable_TESBoundObject[];
 extern uint8_t BGSMovableStatic_vftable_BGSModelMaterialSwap[];
@@ -55,7 +55,7 @@ uint64_t * BGSMovableStatic_ctor(uint64_t *self)
 }
 }   // namespace ns_BGSMovableStatic_ctor
 
-// @f4 0x1402f0ce0
+// @f4 0x1402f0ce0  shared/tesforms/objects/BGSMovableStatic.cpp:74
 namespace ns_BGSMovableStatic_dtor {
 // BGSMovableStatic (src: RTTI)
 struct BGSMovableStatic {
@@ -107,7 +107,7 @@ void BGSMovableStatic_Destructor(BGSMovableStatic* object)
 }
 }   // namespace ns_BGSMovableStatic_dtor
 
-// @f4 0x1402f0d80
+// @f4 0x1402f0d80  shared/tesforms/objects/BGSMovableStatic.cpp:79
 // BGSMovableStatic_InitializeData: clears the pointer at +0x118.
 // src: reasoned (name unknown)
 struct Object {
@@ -156,7 +156,7 @@ void Object::BGSMovableStatic_InitializeData()
     value = 0;
 }
 
-// @f4 0x1402f1160
+// @f4 0x1402f1160  shared/tesforms/objects/BGSMovableStatic.cpp:86
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -180,7 +180,7 @@ void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
     }
 }
 
-// @f4 0x1402f11c0
+// @f4 0x1402f11c0  shared/tesforms/objects/BGSMovableStatic.cpp:46
 namespace ns_GetComponentsBGSMovableStatic {
 class TESBoundObject : public TESForm
 {
@@ -238,7 +238,7 @@ BaseFormComponent* GetComponentsMSTT(TESForm* apForm, unsigned int auiType)
 }
 }   // namespace ns_GetComponentsBGSMovableStatic
 
-// @f4 0x1402f1200
+// @f4 0x1402f1200  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_ctor {
 class BGSMovableStatic;
 
@@ -263,7 +263,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_ctor
 
-// @f4 0x1402f1280
+// @f4 0x1402f1280  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_dtor {
 class BGSMovableStatic;
 
@@ -414,7 +414,7 @@ void* BGSMovableStatic_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSMovableStatic_scalar_deleting_dtor
 
-// @f4 0x1402f1460
+// @f4 0x1402f1460  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_Create {
 class MemoryManager;
 class BGSMovableStatic;
@@ -452,7 +452,7 @@ BGSMovableStatic* ConcreteFormFactory<BGSMovableStatic, static_cast<ENUM_FORM_ID
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_Create
 
-// @f4 0x1402f14b0
+// @f4 0x1402f14b0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -464,7 +464,7 @@ ENUM_FORM_ID GetBGSMovableStaticFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormID
 
-// @f4 0x1402f14c0
+// @f4 0x1402f14c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -476,7 +476,7 @@ void* ConcreteFormFactory_BGSMovableStatic_38_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormName
 
-// @f4 0x1402f14d0
+// @f4 0x1402f14d0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -488,7 +488,7 @@ OBJECT_CATEGORY_TYPE GetBGSMovableStaticFactoryObjectCategory(const IFormFactory
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectCategory
 
-// @f4 0x1402f14e0
+// @f4 0x1402f14e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -500,7 +500,7 @@ void* ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectName
 
-// @f4 0x1402f14f0
+// @f4 0x1402f14f0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -512,7 +512,7 @@ OBJECT_TYPE GetBGSMovableStaticFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectType
 
-// @f4 0x1402f1500
+// @f4 0x1402f1500  shared/tesforms/objects/TESObjectSTAT.h:116
 class BGSMovableStatic;
 
 bool TESObjectSTAT_GetPlayable(const BGSMovableStatic*)
@@ -520,7 +520,7 @@ bool TESObjectSTAT_GetPlayable(const BGSMovableStatic*)
     return true;
 }
 
-// @f4 0x1402f1510
+// @f4 0x1402f1510  shared/tesforms/objects/TESObjectSTAT.h:115
 // Reasoned: whether flag bit 2 (at 0x10) is set or the type (0x14) is 0x34.
 struct TESObjectSTAT_IsHeadingMarker_Object
 {
@@ -539,13 +539,13 @@ bool TESObjectSTAT_IsHeadingMarker_Object::TESObjectSTAT_IsHeadingMarker() const
     return false;
 }
 
-// @f4 0x1402f1530
+// @f4 0x1402f1530  shared/tesforms/objects/TESObjectSTAT.h:117
 uint8_t TESObjectSTAT_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
 
-// @f4 0x1402f1540
+// @f4 0x1402f1540  shared/tesforms/objects/BGSMovableStatic.h:86
 struct Obj {
     char m_pad_0x0[0x118];
     void* m_value;
@@ -553,7 +553,7 @@ struct Obj {
 
 void BGSMovableStatic_SetLoopingSound(Obj* self, void* v) { self->m_value = v; }
 
-// @f4 0x1429c17f0
+// @f4 0x1429c17f0  shared/tesforms/objects/BGSMovableStatic.cpp:60
 extern unsigned char BGSMovableStaticRegister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsBGSMovableStatic();
@@ -563,7 +563,7 @@ void init_BGSMovableStaticRegister()
     RegisterComponentAccessFunction_ctor(BGSMovableStaticRegister, 0x26, GetComponentsBGSMovableStatic);
 }
 
-// @f4 0x1429c1810
+// @f4 0x1429c1810  shared/tesforms/objects/BGSMovableStatic.cpp:35
 namespace ns_init_ExplodableCar_DO {
 extern unsigned char ExplodableCar_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -577,7 +577,7 @@ void init_ExplodableCar_DO()
 }
 }   // namespace ns_init_ExplodableCar_DO
 
-// @f4 0x1429c1850
+// @f4 0x1429c1850  shared/tesforms/objects/BGSMovableStatic.cpp:39
 namespace ns_init_sMovableStaticFactory {
 extern void* sMovableStaticFactory;
 extern void* ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_vftable[];

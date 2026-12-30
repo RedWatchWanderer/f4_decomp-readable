@@ -10,7 +10,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c1eea0
+// @f4 0x141c1eea0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:280
 namespace ns_NiColorInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
@@ -50,7 +50,7 @@ bool IsEqual(NiColorInterpolator* interpolator, NiColorInterpolator* pkObject)
 }
 }   // namespace ns_NiColorInterpolator_IsEqual
 
-// @f4 0x141c1f0f0
+// @f4 0x141c1f0f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:193
 namespace ns_NiColorInterpolator_Update_NiColorA {
 class NiColorA
 {
@@ -169,7 +169,7 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiCol
 }
 }   // namespace ns_NiColorInterpolator_Update_NiColorA
 
-// @f4 0x141c1f360
+// @f4 0x141c1f360  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:105
 namespace ns_NiColorInterpolator_GetChannelPosed {
 struct NiColorInterpolator {
     char base[0x18];
@@ -198,7 +198,7 @@ bool NiColorInterpolator_GetChannelPosed(const NiColorInterpolator* interpolator
 }
 }   // namespace ns_NiColorInterpolator_GetChannelPosed
 
-// @f4 0x141c1f3b0
+// @f4 0x141c1f3b0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:115
 namespace ns_NiColorInterpolator_Collapse {
 // src: PC_PDB_2019 0x141c1f3b0 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts, virtual slots)

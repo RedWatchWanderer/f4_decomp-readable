@@ -5,7 +5,7 @@
 #include "types/hkaAnimation.h"
 #include "types/hkbClipGeneratorUtils.h"
 
-// @f4 0x1419acf50
+// @f4 0x1419acf50  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:204
 class hkaAnimationBinding : public hkReferencedObject {
 public:
   hkStringPtr m_originalSkeletonName;

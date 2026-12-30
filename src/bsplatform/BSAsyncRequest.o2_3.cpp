@@ -8,7 +8,7 @@
 #include <bitset>
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x1425e6000
+// @f4 0x1425e6000  bsplatform/BSAsyncRequest.cpp:69
 namespace ns_BSPlatform_BSUploadRequest_operator_assign {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSPlatform_BSAsyncRequest_operator_assign();
@@ -85,7 +85,7 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t rhs
 }
 }   // namespace ns_BSPlatform_BSUploadRequest_operator_assign
 
-// @f4 0x1425e60f0
+// @f4 0x1425e60f0  bsplatform/BSAsyncRequest.cpp:102
 struct Target {
     virtual void unk00();
     virtual void unk08();
@@ -137,7 +137,7 @@ bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
     return result;
 }
 
-// @f4 0x1425e6170
+// @f4 0x1425e6170  bsplatform/BSAsyncRequest.cpp:136
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSDownloadRequest_ctor_bnet {
 #define _VARIADIC_MAX 10
@@ -277,7 +277,7 @@ BSDownloadRequest::BSDownloadRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Do
 }   // namespace ns_BSPlatform_BSDownloadRequest_ctor_bnet
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425e6250
+// @f4 0x1425e6250  bsplatform/BSAsyncRequest.cpp:150
 uint64_t BSPlatform_BSAsyncRequest_ctor_char();
 
 extern unsigned char BSPlatform_BSDownloadRequest_vftable[];
@@ -310,7 +310,7 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
     return self;
 }
 
-// @f4 0x1425e6300
+// @f4 0x1425e6300  bsplatform/BSAsyncRequest.cpp:161
 namespace ns_BSPlatform_BSDownloadRequest_operator_assign {
 // A reference-counted object whose first virtual method drops one reference.
 struct BSStorage {
@@ -392,7 +392,7 @@ SwapTarget* SwapTarget::relocate(SwapTarget* rhs) {
 }
 }   // namespace ns_BSPlatform_BSDownloadRequest_operator_assign
 
-// @f4 0x1425e6440
+// @f4 0x1425e6440  bsplatform/BSAsyncRequest.h:175
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor {
 // Move constructor of an async request that carries a std::function completion callback:
@@ -434,7 +434,7 @@ template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64)> 
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425e64c0
+// @f4 0x1425e64c0  bsplatform/BSAsyncRequest.h:175
 #pragma push_macro("_VARIADIC_MAX")
 namespace ns_BSPlatform_BSAsyncRequest_ctor_char {
 // Move constructor of an async request that carries a std::function completion callback:
@@ -476,7 +476,7 @@ template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, c
 }   // namespace ns_BSPlatform_BSAsyncRequest_ctor_char
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x1425e65b0
+// @f4 0x1425e65b0  bsplatform/BSAsyncRequest.h:63
 namespace ns_BSPlatform_BSAsyncRequestBase_ctor {
 // BSPlatform::BSAsyncRequestBase's move constructor: moves the bnet operation proxy and the name, copies the rest.
 // src: the class and constructor names are from the shared map; member names are reasoned.
@@ -553,7 +553,7 @@ void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 }
 }   // namespace ns_BSPlatform_BSUploadRequest_dtor
 
-// @f4 0x1425e6740
+// @f4 0x1425e6740  bsplatform/BSAsyncRequest.h:182
 namespace ns_BSPlatform_BSAsyncRequest_operator_assign {
 struct Object;
 struct Object2;
@@ -630,7 +630,7 @@ Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* rhs)
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign
 
-// @f4 0x1425e67e0
+// @f4 0x1425e67e0  bsplatform/BSAsyncRequest.h:182
 namespace ns_BSPlatform_BSAsyncRequest_operator_assign_char {
 struct Callable
 {
@@ -682,7 +682,7 @@ Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& rhs
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign_char
 
-// @f4 0x1425e6880
+// @f4 0x1425e6880  VC/functional:679
 namespace ns_std_function_operator_assign_BSPlatform_BNetResult {
 extern "C" void std_Func_class_Resetm_BSPlatform_BNetResult(void* self, void* other);
 
@@ -707,7 +707,7 @@ extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cl
 }
 }   // namespace ns_std_function_operator_assign_BSPlatform_BNetResult
 
-// @f4 0x1425e68d0
+// @f4 0x1425e68d0  VC/functional:679
 namespace ns_std_function_operator_assign_char {
 extern "C" void std_Func_class_Resetm_BSPlatform_char(void* self, void* other);
 
@@ -732,7 +732,7 @@ extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* _Right)
 }
 }   // namespace ns_std_function_operator_assign_char
 
-// @f4 0x1425e6920
+// @f4 0x1425e6920  bsplatform/BSAsyncRequest.h:75
 namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign {
 extern "C" void bnet_AsyncOperationProxy_operator_assign(void* a, void* b);
 extern "C" void BSFixedString_operator_assign_2(void* a, void* b);

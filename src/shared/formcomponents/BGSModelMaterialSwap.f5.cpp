@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 
-// @f4 0x1400532a0
+// @f4 0x1400532a0  shared/formcomponents/BGSModelMaterialSwap.cpp:347
 class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_ctor_char(BSFixedString *, const char *);

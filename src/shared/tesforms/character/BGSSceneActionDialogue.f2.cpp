@@ -4,7 +4,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x14059b6d0
+// @f4 0x14059b6d0  shared/tesforms/character/BGSSceneActionDialogue.h:154
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);

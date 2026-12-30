@@ -8,7 +8,7 @@
 #include "types/BSPathingSpace.h"
 #include "types/BSPathingStreamWrite.h"
 
-// @f4 0x14248a8d0
+// @f4 0x14248a8d0  bspathfinding/BSPathingLocation.cpp:412
 namespace ns_BSPathingLocation_GetIsValid {
 class NiPoint3 {
 public:
@@ -164,7 +164,7 @@ bool BSPathingLocation::GetIsValid() const
 }
 }   // namespace ns_BSPathingLocation_GetIsValid
 
-// @f4 0x14248b5b0
+// @f4 0x14248b5b0  bspathfinding/BSPathingLocation.cpp:1072
 namespace ns_BSPathingLocation_AreAllMeshesReachable {
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);

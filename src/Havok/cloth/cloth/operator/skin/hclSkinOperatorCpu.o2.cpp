@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141e397b0
+// @f4 0x141e397b0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -640,7 +640,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e3ae50
+// @f4 0x141e3ae50  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1275,7 +1275,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e3c4e0
+// @f4 0x141e3c4e0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1907,7 +1907,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e3dbc0
+// @f4 0x141e3dbc0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -2541,7 +2541,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e3f170
+// @f4 0x141e3f170  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -3173,7 +3173,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e40790
+// @f4 0x141e40790  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -3869,7 +3869,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e41dd0
+// @f4 0x141e41dd0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -4566,7 +4566,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e433c0
+// @f4 0x141e433c0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -5265,7 +5265,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e44900
+// @f4 0x141e44900  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -5963,7 +5963,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e45e30
+// @f4 0x141e45e30  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -6658,7 +6658,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e47210
+// @f4 0x141e47210  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -7359,7 +7359,7 @@ template void skinBatch<LinearBlendSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e48660
+// @f4 0x141e48660  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -7873,7 +7873,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e48fe0
+// @f4 0x141e48fe0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -8387,7 +8387,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e499a0
+// @f4 0x141e499a0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -8902,7 +8902,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4a360
+// @f4 0x141e4a360  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -9418,7 +9418,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4ad30
+// @f4 0x141e4ad30  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -9949,7 +9949,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4b5b0
+// @f4 0x141e4b5b0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -10461,7 +10461,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4be70
+// @f4 0x141e4be70  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -10973,7 +10973,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4c700
+// @f4 0x141e4c700  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -11488,7 +11488,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4ce80
+// @f4 0x141e4ce80  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_skinBatch_hclSkinOperatorCpu_12 {
@@ -11841,7 +11841,7 @@ void skinBatch_hclSkinOperatorCpu_12(const hclSkinningParameters* parameters)
 #pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4d620
+// @f4 0x141e4d620  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -12353,7 +12353,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4ddc0
+// @f4 0x141e4ddc0  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -12868,7 +12868,7 @@ template void skinBatch<DualQuaternionSkinning,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e4e430
+// @f4 0x141e4e430  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:711
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

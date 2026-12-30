@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x1427ad040
+// @f4 0x1427ad040  bsshader/visibility/BSPrecomputedVisibility.cpp:719
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_ClearData {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -31,7 +31,7 @@ void CellVisibilityData::ClearData()
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_ClearData
 
-// @f4 0x1427ad0a0
+// @f4 0x1427ad0a0  bsshader/visibility/BSPrecomputedVisibility.cpp:732
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome {
 struct CellVisibilityData;
 
@@ -68,7 +68,7 @@ unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 apBuffer)
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome
 
-// @f4 0x1427ad340
+// @f4 0x1427ad340  bsshader/visibility/BSPrecomputedVisibility.cpp:2114
 namespace ns_BSPrecomputedVisibility_TomeCollection_dtor {
 class MemoryManager;
 void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self);
@@ -113,7 +113,7 @@ void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self)
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_dtor
 
-// @f4 0x1427ad490
+// @f4 0x1427ad490  bsshader/visibility/BSPrecomputedVisibility.cpp:2133
 namespace ns_BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData {
 // src: PC_PDB_2019 0x1427ad490
 // The engine keeps the marker of the build pass that is running in a
@@ -182,7 +182,7 @@ bool BSPrecomputedVisibility::TomeCollection::UsesCellVisibilityData(uint32_t aC
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData
 
-// @f4 0x1427adbf0
+// @f4 0x1427adbf0  bsshader/visibility/BSPrecomputedVisibility.cpp:1197
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_dtor {
 // src: PC_PDB_2019 0x1427adbf0 (declaration types; members are read and written at byte offsets)
 
@@ -323,7 +323,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_dtor
 
-// @f4 0x1427adec0
+// @f4 0x1427adec0  bsshader/visibility/BSPrecomputedVisibility.cpp:1210
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData {
 class MemoryManager {
 public:
@@ -452,7 +452,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::ClearCurrentVisibilityDat
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData
 
-// @f4 0x1427adfb0
+// @f4 0x1427adfb0  bsshader/visibility/BSPrecomputedVisibility.cpp:1223
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData {
 struct MultiCellVisibilityData;
 struct Object2;

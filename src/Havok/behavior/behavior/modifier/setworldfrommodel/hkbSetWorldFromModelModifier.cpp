@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ef5d20
+// @f4 0x141ef5d20  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:19
 namespace ns_hkbSetWorldFromModelModifier_ctor {
 class hkbNode_ctor_hkbNodeType_ {
 public:
@@ -57,7 +57,7 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier() throw()
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_ctor
 
-// @f4 0x141ef5d70
+// @f4 0x141ef5d70  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:24
 namespace ns_hkbSetWorldFromModelModifier_ctor_2 {
 struct hkbSetWorldFromModelModifier;
 struct Object2;
@@ -95,7 +95,7 @@ void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelMod
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_ctor_2
 
-// @f4 0x141ef5dd0
+// @f4 0x141ef5dd0  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:38
 namespace ns_hkbSetWorldFromModelModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -116,7 +116,7 @@ void hkbSetWorldFromModelModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_cloneNode
 
-// @f4 0x141ef5e20
+// @f4 0x141ef5e20  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:43
 namespace ns_hkbSetWorldFromModelModifier_modify {
 struct hkbSetWorldFromModelModifier
 {
@@ -151,7 +151,7 @@ void hkbSetWorldFromModelModifier_modify(hkbSetWorldFromModelModifier* obj, void
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_modify
 
-// @f4 0x141ef5e60
+// @f4 0x141ef5e60  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:56
 namespace ns_hkbSetWorldFromModelModifier_predictiveModify {
 struct hkbSetWorldFromModelModifier;
 
@@ -190,7 +190,7 @@ void hkbSetWorldFromModelModifier_predictiveModify(hkbSetWorldFromModelModifier*
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_predictiveModify
 
-// @f4 0x141ef5e70
+// @f4 0x141ef5e70  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:30
 // src: PC_PDB_2019 0x141ef5e70
 
 
@@ -241,7 +241,7 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier(hkFinishLoadedObjectF
     }
 }
 
-// @f4 0x141ef5eb0
+// @f4 0x141ef5eb0  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.h:21
 namespace ns_hkbSetWorldFromModelModifier_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -259,7 +259,7 @@ void* hkbSetWorldFromModelModifier::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_operator_new
 
-// @f4 0x141ef5ee0
+// @f4 0x141ef5ee0  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

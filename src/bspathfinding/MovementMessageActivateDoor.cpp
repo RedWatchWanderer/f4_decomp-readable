@@ -19,7 +19,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142534ac0
+// @f4 0x142534ac0  bspathfinding/MovementMessageActivateDoor.cpp:53
 namespace ns_MovementMessageDoor_dtor {
 extern "C" void* MovementMessageDoor_vftable;
 extern "C" void MovementMessage_dtor(void* self);
@@ -49,7 +49,7 @@ extern "C" void MovementMessageDoor_dtor(MovementMessageDoor* self)
 }
 }   // namespace ns_MovementMessageDoor_dtor
 
-// @f4 0x142534b00
+// @f4 0x142534b00  bspathfinding/MovementMessageActivateDoor.cpp:60
 namespace ns_MovementMessageDoor_Write {
 class BSPathingDoor;
 struct MovementMessageDoor {
@@ -80,7 +80,7 @@ extern "C" void MovementMessageDoor_Write(const MovementMessageDoor* self, void*
 }
 }   // namespace ns_MovementMessageDoor_Write
 
-// @f4 0x142534b90
+// @f4 0x142534b90  bspathfinding/MovementMessageActivateDoor.cpp:74
 // The second argument's type is a stand-in whose virtual method at vtable slot 10
 // (offset 0x50) reports a flag through its out parameter.
 struct DoorMessage {
@@ -113,7 +113,7 @@ void MovementMessageDoor_Read(DoorState* state, DoorMessage* msg) {
     }
 }
 
-// @f4 0x142534be0
+// @f4 0x142534be0  bspathfinding/MovementMessageActivateDoor.cpp:88
 namespace ns_MovementMessageDoor_FixupNumericID {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -142,7 +142,7 @@ void MovementMessageDoor::MovementMessageDoor_FixupNumericID(Arg* arVisitor)
 }
 }   // namespace ns_MovementMessageDoor_FixupNumericID
 
-// @f4 0x142534c00
+// @f4 0x142534c00  bspathfinding/MovementMessageActivateDoor.cpp:37
 namespace ns_MovementMessageDoor_ctor_MovementMessageActivateDoor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
@@ -152,7 +152,7 @@ struct MovementMessageDoor : RC { virtual ~MovementMessageDoor(); W<void*> m10; 
 MovementMessageDoor::MovementMessageDoor() : m10(0) {}
 }   // namespace ns_MovementMessageDoor_ctor_MovementMessageActivateDoor
 
-// @f4 0x142534c20
+// @f4 0x142534c20  bspathfinding/MovementMessageActivateDoor.cpp:46
 namespace ns_MovementMessageDoor_ctor_BSTSmartPointer {
 struct RefObj8 { void* vt; volatile long refCount; };
 struct DoorPtr { RefObj8* p; DoorPtr(const DoorPtr& o) : p(o.p) { if (o.p) _InterlockedIncrement(&o.p->refCount); } };
@@ -161,7 +161,7 @@ class MovementMessageDoor : public MovementMessage { public: MovementMessageDoor
 MovementMessageDoor::MovementMessageDoor(const DoorPtr& aspDoor) : door(aspDoor) {}
 }   // namespace ns_MovementMessageDoor_ctor_BSTSmartPointer
 
-// @f4 0x142534c50
+// @f4 0x142534c50  bspathfinding/MovementMessageActivateDoor.cpp:99
 // MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor: MovementMessageApproachingDoor constructor: clears the message fields and
 // installs the vtable.
 
@@ -185,7 +185,7 @@ MovementMessageApproachingDoor* MovementMessageApproachingDoor::MovementMessageA
     return this;
 }
 
-// @f4 0x142534c70
+// @f4 0x142534c70  bspathfinding/MovementMessageActivateDoor.cpp:107
 namespace ns_MovementMessageApproachingDoor_ctor_BSTSmartPointer {
 extern uint8_t MovementMessageDoor_vftable[];
 extern uint8_t MovementMessageApproachingDoor_vftable[];
@@ -207,7 +207,7 @@ uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,in
 }
 }   // namespace ns_MovementMessageApproachingDoor_ctor_BSTSmartPointer
 
-// @f4 0x142534cb0
+// @f4 0x142534cb0  bspathfinding/MovementMessageActivateDoor.cpp:113
 namespace ns_MovementMessageApproachingDoor_dtor {
 extern "C" void* MovementMessageDoor_vftable;
 extern "C" void MovementMessage_dtor(void* self);
@@ -237,7 +237,7 @@ extern "C" void MovementMessageApproachingDoor_dtor(MovementMessageApproachingDo
 }
 }   // namespace ns_MovementMessageApproachingDoor_dtor
 
-// @f4 0x142534cf0
+// @f4 0x142534cf0  bspathfinding/MovementMessageActivateDoor.cpp:120
 extern int icrc_MovementMessageActivateDoor;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -250,7 +250,7 @@ int MovementMessageApproachingDoor_GetType()
     return icrc_MovementMessageActivateDoor;
 }
 
-// @f4 0x142534d30
+// @f4 0x142534d30  bspathfinding/MovementMessageActivateDoor.cpp:128
 namespace ns_MovementMessageApproachingDoor_GetClassType {
 extern int icrc_MovementMessageActivateDoor;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -265,7 +265,7 @@ int MovementMessageApproachingDoor_GetClassType()
 }
 }   // namespace ns_MovementMessageApproachingDoor_GetClassType
 
-// @f4 0x142534da0
+// @f4 0x142534da0  bspathfinding/MovementMessageActivateDoor.cpp:149
 extern uint8_t MovementMessageDoor_vftable[];
 extern uint8_t MovementMessageActivateDoor_vftable_MovementMessageDoor[];
 extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
@@ -287,7 +287,7 @@ uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
   return self;
 }
 
-// @f4 0x142534df0
+// @f4 0x142534df0  bspathfinding/MovementMessageActivateDoor.cpp:155
 namespace ns_MovementMessageActivateDoor_dtor {
 extern "C" void* MovementMessageActivateDoor_vftable_MovementMessageDoor;
 extern "C" void* MovementMessageActivateDoor_vftable_IPathFollowerAction;
@@ -324,7 +324,7 @@ extern "C" void MovementMessageActivateDoor_dtor(MovementMessageActivateDoor* se
 }
 }   // namespace ns_MovementMessageActivateDoor_dtor
 
-// @f4 0x142534e50
+// @f4 0x142534e50  bspathfinding/MovementMessageActivateDoor.cpp:162
 namespace ns_MovementMessageActivateDoor_GetType {
 extern int icrc_MovementMessageActivateDoor_2;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -339,7 +339,7 @@ int MovementMessageActivateDoor_GetType()
 }
 }   // namespace ns_MovementMessageActivateDoor_GetType
 
-// @f4 0x142534e90
+// @f4 0x142534e90  bspathfinding/MovementMessageActivateDoor.cpp:170
 extern int icrc_MovementMessageActivateDoor_2;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -352,13 +352,13 @@ int MovementMessageActivateDoor_GetClassType()
     return icrc_MovementMessageActivateDoor_2;
 }
 
-// @f4 0x142534ed0
+// @f4 0x142534ed0  bspathfinding/MovementMessageActivateDoor.cpp:180
 struct Obj {
     char m_pad[1];
 };
 Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x18) : 0; }
 
-// @f4 0x142534ef0
+// @f4 0x142534ef0  bspathfinding/MovementMessageActivateDoor.cpp:191
 namespace ns_MovementMessageActivateDoor_Init {
 // src: PC_PDB_2019 0x142534ef0
 
@@ -475,7 +475,7 @@ bool MovementMessageActivateDoor::Init(const PathFollowerStateUpdateData& arUpda
 }
 }   // namespace ns_MovementMessageActivateDoor_Init
 
-// @f4 0x142534fd0
+// @f4 0x142534fd0  bspathfinding/MovementMessageActivateDoor.cpp:219
 namespace ns_MovementMessageActivateDoor_Prepare {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -600,14 +600,14 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 }
 }   // namespace ns_MovementMessageActivateDoor_Prepare
 
-// @f4 0x142535140
+// @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
 // src: REASONED copies the selected field to the output and reports success.
 bool CopyDwordAt48ToOutput0(const void*, const uint32_t* fields, uint32_t* output) {
     output[0] = fields[18];
     return true;
 }
 
-// @f4 0x142535150
+// @f4 0x142535150  bssystem/BSTSmartPointer.h:152
 struct Counted {
     void* vtable;
     volatile long refCount;
@@ -623,7 +623,7 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     return target;
 }
 
-// @f4 0x142535170
+// @f4 0x142535170  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor {
 class MovementMessageActivateDoor;
 
@@ -683,7 +683,7 @@ AutoRegisterCreator<MovementMessageActivateDoor, MessageFactory>::AutoRegisterCr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor
 
-// @f4 0x1425351c0
+// @f4 0x1425351c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageActivateDoor {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -735,7 +735,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor, MovementMessa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageActivateDoor
 
-// @f4 0x142535210
+// @f4 0x142535210  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActivateDoor {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActivateDoor;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActivateDoor;
@@ -1010,7 +1010,7 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
 }
 }   // namespace ns_MovementMessageDoor_scalar_deleting_dtor
 
-// @f4 0x142535670
+// @f4 0x142535670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1064,7 +1064,7 @@ MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_Movement
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create
 
-// @f4 0x1425356e0
+// @f4 0x1425356e0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1078,7 +1078,7 @@ void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142535700
+// @f4 0x142535700  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageApproachingDoor_Release {
 struct MovementMessageApproachingDoor
 {
@@ -1094,7 +1094,7 @@ void BSTSmartPointerIntrusiveRefCount_MovementMessageApproachingDoor_Release(Mov
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageApproachingDoor_Release
 
-// @f4 0x142b3c3c0
+// @f4 0x142b3c3c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementMessageActivateDoor {
 extern float DEG_1_MovementMessageActivateDoor;
 extern float real_41700000;
@@ -1106,7 +1106,7 @@ void init_DEG_15_MovementMessageActivateDoor()
 }
 }   // namespace ns_init_DEG_15_MovementMessageActivateDoor
 
-// @f4 0x142b3c3e0
+// @f4 0x142b3c3e0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementMessageActivateDoor;
 extern float DEG_1_MovementMessageActivateDoor;
 
@@ -1115,7 +1115,7 @@ void init_DEG_1_MovementMessageActivateDoor()
     DEG_1_MovementMessageActivateDoor = DEG_TO_RAD_MovementMessageActivateDoor;
 }
 
-// @f4 0x142b3c400
+// @f4 0x142b3c400  bspathfinding/MovementMessageActivateDoor.cpp:29
 namespace ns_init_autoRegisterMovementMessageActivateDoor {
 extern int icrc_MovementMessageActivateDoor_2;
 extern unsigned char autoRegisterMovementMessageActivateDoor[];
@@ -1135,7 +1135,7 @@ void init_autoRegisterMovementMessageActivateDoor()
 }
 }   // namespace ns_init_autoRegisterMovementMessageActivateDoor
 
-// @f4 0x142b3c450
+// @f4 0x142b3c450  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementMessageActivateDoor;
 extern float fMaxAngleToConsiderForwardC_MovementMessageActivateDoor;
 
@@ -1144,7 +1144,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementMessageActivate
     fMaxAngleToConsiderForwardC_MovementMessageActivateDoor = DEG_15_MovementMessageActivateDoor;
 }
 
-// @f4 0x142b3c470
+// @f4 0x142b3c470  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor {
 extern float DEG_1_MovementMessageActivateDoor;
 extern float fSmallAngleS_MovementMessageActivateDoor;
@@ -1155,7 +1155,7 @@ void init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementMessageActivateDoor
 
-// @f4 0x142b3c490
+// @f4 0x142b3c490  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementMessageActivateDoor;
 extern float fSmallAngleSpeedS_MovementMessageActivateDoor;
 

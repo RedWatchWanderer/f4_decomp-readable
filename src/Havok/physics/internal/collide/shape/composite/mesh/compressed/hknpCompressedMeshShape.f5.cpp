@@ -18,7 +18,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x1415807a0
+// @f4 0x1415807a0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:900
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToConvex {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -288,7 +288,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
 }   // namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToConvex
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14158ebd0
+// @f4 0x14158ebd0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuilder.inl:402
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdStaticMeshTree_Utilities_buildStep3 {
 // Q14: the game's Havok library was built with this switch, kept for the bytes; 15374 B with it (exact), 15374 B without it with 4445 bytes differing
@@ -1837,7 +1837,7 @@ bool MeshTree::Utilities::buildStep3<MeshProvider>(const BuildConfig& config, Qu
 }   // namespace ns_hkcdStaticMeshTree_Utilities_buildStep3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14159d7c0
+// @f4 0x14159d7c0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:300
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2921,7 +2921,7 @@ void hkcdStaticTree4::processLeaf<hkcdDynamicQueries64::AabbCastWrapperExternal<
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415a4900
+// @f4 0x1415a4900  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:1129
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4006,7 +4006,7 @@ void hkcdDynamicQueries64::AabbCastWrapperExternal<ShapeCastQueryUnscaledT>::pro
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415aba20
+// @f4 0x1415aba20  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:1311
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -5073,7 +5073,7 @@ unsigned int hknpCompressedMeshShapeInternals::GetClosestPointsToHeightFieldQuer
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1415ace00
+// @f4 0x1415ace00  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -6163,7 +6163,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 0>::processLeaf
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b3f10
+// @f4 0x1415b3f10  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:319
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -7268,7 +7268,7 @@ void hkcdDynamicQueries64::UnaryTrampoline<hkcdDynamicQueries64, 0>::processLeaf
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b5280
+// @f4 0x1415b5280  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:300
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -8314,7 +8314,7 @@ void hkcdStaticTree4::processLeaf<hknpCompressedMeshShapeInternals::ShapeCastQue
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415b7e50
+// @f4 0x1415b7e50  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:812
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -9510,7 +9510,7 @@ void hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryBase::processL
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1415c6b80
+// @f4 0x1415c6b80  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_Tree_DynamicStorage5_Slot_ClosestFromAabbWrapper {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
@@ -9876,7 +9876,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<hkcd
 }   // namespace ns_hkcdTreeQueries_unary_hkcdStaticMeshTreeBase_Section_hkcdStaticTree_Tree_DynamicStorage5_Slot_ClosestFromAabbWrapper
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 
-// @f4 0x1415e5280
+// @f4 0x1415e5280  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:67
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_FLOAT_MAX")
 #pragma push_macro("HK_REAL_MAX")
@@ -10215,7 +10215,7 @@ void hknpCompressedMeshShapeInternals::GeometryProvider::getCustomPrimitiveInfos
 #pragma pop_macro("HK_FLOAT_MAX")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x1415f7700
+// @f4 0x1415f7700  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:554
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11237,7 +11237,7 @@ void hknpCompressedMeshShapeInternals::ShapeCastQueryBase::processLeaf(int primi
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415f8a70
+// @f4 0x1415f8a70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:452
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -12268,7 +12268,7 @@ void hknpCompressedMeshShapeInternals::ShapeCastQueryUnscaled::processLeaf(const
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415ff690
+// @f4 0x1415ff690  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:458
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

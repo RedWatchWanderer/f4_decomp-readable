@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 
-// @f4 0x141fcd310
+// @f4 0x141fcd310  Havok/behavior/behavior/modifier/ragdoll/hkbRagdollModifierUtils.cpp:475
 // Track headers follow the aligned master header in the same allocation.
 class hkbGeneratorOutput
 {
@@ -75,13 +75,13 @@ void hkbRagdollModifierUtils::setRealTrackData(hkbGeneratorOutput& output, int t
     }
 }
 
-// @f4 0x141fcd350
+// @f4 0x141fcd350  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkbRagdollModifierUtils(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141fcd360
+// @f4 0x141fcd360  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hkbGeneratorOutput_TrackTypes_signed_char_ctor {
 struct Obj
 {
@@ -94,7 +94,7 @@ void* Obj::hkEnum_hkbGeneratorOutput_TrackTypes_signed_char_ctor()
 }
 }   // namespace ns_hkEnum_hkbGeneratorOutput_TrackTypes_signed_char_ctor
 
-// @f4 0x141fcd370
+// @f4 0x141fcd370  Havok/common/base/types/hkBaseTypes.h:792
 namespace ns_hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor {
 struct Obj
 {
@@ -107,7 +107,7 @@ void* Obj::hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor()
 }
 }   // namespace ns_hkFlags_hkbGeneratorOutput_TrackFlags_signed_char_ctor
 
-// @f4 0x141fcd380
+// @f4 0x141fcd380  Havok/common/base/container/pointermap/hkpointermap.h:120
 void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
@@ -116,7 +116,7 @@ void* hkPointerMap_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcd3b0
+// @f4 0x141fcd3b0  Havok/behavior/behavior/modifier/ragdoll/hkbRagdollModifierUtils.cpp:97
 void hkMapBase_ctor_uint64(void*);
 
 void* hkbRealToIntMap_ctor(void* apArg1)
@@ -136,7 +136,7 @@ void hkbRealToIntMap_dtor(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141fcd460
+// @f4 0x141fcd460  Havok/behavior/behavior/modifier/ragdoll/hkbRagdollModifierUtils.cpp:113
 // src: PC_PDB_2019 0x141fcd460
 // hkbRealToIntMap::hasKey(float key)
 // The bit pattern of the float key is used as the map's integer key.

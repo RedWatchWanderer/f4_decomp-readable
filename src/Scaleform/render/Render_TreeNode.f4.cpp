@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x1421cc140
+// @f4 0x1421cc140  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_TreeContainer_ContextImpl {
 namespace Scaleform {
 
@@ -75,7 +75,7 @@ template Render::TreeContainer::NodeData* ConstructAlt<Render::TreeContainer::No
 }
 }   // namespace ns_Scaleform_ConstructAlt_TreeContainer_ContextImpl
 
-// @f4 0x1421cef00
+// @f4 0x1421cef00  Scaleform/render/Render_TreeNode.cpp:404
 namespace ns_Scaleform_Render_TreeNode_SetFilters {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -553,7 +553,7 @@ void TreeNode::SetFilters(const FilterSet* filters)
 }}
 }   // namespace ns_Scaleform_Render_TreeNode_SetFilters
 
-// @f4 0x1421cf560
+// @f4 0x1421cf560  Scaleform/render/Render_TreeNode.cpp:527
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_TreeNode_SetRendererFloat {
 #define SF_NOVTABLE __declspec(novtable)
@@ -861,7 +861,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeNode_SetRendererFloat
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421cf690
+// @f4 0x1421cf690  Scaleform/render/Render_TreeNode.cpp:498
 namespace ns_Scaleform_Render_TreeNode_SetRendererString {
 extern const void* const Scaleform_Render_UserDataState_Data_vftable[];
 

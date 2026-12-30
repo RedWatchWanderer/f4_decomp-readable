@@ -20,7 +20,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/InputEvent.h"
 
-// @f4 0x140c60970
+// @f4 0x140c60970  game/magic/JetpackEffect.cpp:182
 namespace ns_JetpackEffect_HandleEvent {
 class ActorValueInfo;
 class MenuModeChangeEvent;
@@ -360,7 +360,7 @@ void JetpackEffect::HandleEvent(ButtonEvent const* apEvent)
 }
 }   // namespace ns_JetpackEffect_HandleEvent
 
-// @f4 0x140c60eb0
+// @f4 0x140c60eb0  game/magic/JetpackEffect.cpp:87
 namespace ns_JetpackEffect_Update {
 class JetpackController;
 class JetpackTargetActor;
@@ -410,7 +410,7 @@ void JetpackEffect_Update(JetpackEffect* effect, float afSecondsElapsed)
 }
 }   // namespace ns_JetpackEffect_Update
 
-// @f4 0x140c61110
+// @f4 0x140c61110  game/magic/JetpackEffect.cpp:299
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

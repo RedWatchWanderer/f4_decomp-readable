@@ -19,7 +19,7 @@
 #include "types/BGSTerrainNode.h"
 #include "enums/BGSTerrainUpdateType.h"
 
-// @f4 0x1407c8530
+// @f4 0x1407c8530  shared/distantterrain/BGSTerrainUpdateManager.cpp:429
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
 // addr: 0x1407c8530
 // src: reasoned name, PC_PDB_2019 0x1407c8530, terrain upgrade request constructor
@@ -75,7 +75,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_ctor
 
-// @f4 0x1407c8600
+// @f4 0x1407c8600  shared/distantterrain/BGSTerrainUpdateManager.cpp:446
 // src: PC_PDB_2019 0x1407c8600
 
 struct TESForm
@@ -126,7 +126,7 @@ bool FormList::AreAllReferences() const
     return true;
 }
 
-// @f4 0x1407c8680
+// @f4 0x1407c8680  shared/distantterrain/BGSTerrainUpdateManager.cpp:455
 namespace ns_BGSQueuedTerrainUpgrade_Perform {
 
 namespace BGSBtrDB {
@@ -249,7 +249,7 @@ void BGSQueuedTerrainUpgrade::Perform()
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Perform
 
-// @f4 0x1407c8780
+// @f4 0x1407c8780  shared/distantterrain/BGSTerrainUpdateManager.cpp:500
 namespace ns_BGSQueuedTerrainUpgrade_Cancel {
 struct DeferredResource;
 struct RetirementList
@@ -316,7 +316,7 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Cancel
 
-// @f4 0x1407c8870
+// @f4 0x1407c8870  shared/distantterrain/BGSTerrainUpdateManager.cpp:371
 namespace ns_BGSQueuedTerrainDowngrade_ctor {
 extern "C" uint8_t BGSQueuedTerrainDowngrade_vftable[];
 void BGSBtrDB_Request(uint64_t, uint64_t, uint32_t, uint64_t, uint16_t);
@@ -333,7 +333,7 @@ uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_ctor
 
-// @f4 0x1407c88d0
+// @f4 0x1407c88d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:383
 namespace ns_BGSQueuedTerrainDowngrade_QReady {
 // Tests whether the queued task is in either of its two downgrade states (bits 28-30 of its state word).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -367,7 +367,7 @@ bool BGSQueuedTerrainDowngrade::QReady() const
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_QReady
 
-// @f4 0x1407c8900
+// @f4 0x1407c8900  shared/distantterrain/BGSTerrainUpdateManager.cpp:389
 namespace ns_BGSQueuedTerrainDowngrade_Perform {
 struct BGSTerrainNode
 {
@@ -424,7 +424,7 @@ void BGSQueuedTerrainDowngrade_Perform(BGSQueuedTerrainDowngrade* self)
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_Perform
 
-// @f4 0x1407c8980
+// @f4 0x1407c8980  shared/distantterrain/BGSTerrainUpdateManager.cpp:422
 namespace ns_BGSQueuedTerrainDowngrade_Cancel {
 struct BGSQueuedTerrainDowngrade;
 
@@ -446,7 +446,7 @@ void BGSQueuedTerrainDowngrade_Cancel(BGSQueuedTerrainDowngrade* apThis)
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_Cancel
 
-// @f4 0x1407c8a00
+// @f4 0x1407c8a00  shared/distantterrain/BGSTerrainUpdateManager.cpp:331
 // The load task holding the object.  src: RTTI (BGSQueuedTerrainInitialLoad)
 struct QueuedTerrainInitialLoad {
     uint8_t m_pad00[0x18];
@@ -467,7 +467,7 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
     return (char)(uintptr_t)pObject;
 }
 
-// @f4 0x1407c8a30
+// @f4 0x1407c8a30  shared/distantterrain/BGSTerrainUpdateManager.cpp:355
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
 uint64_t BGSTerrainChunk_Attach(uint64_t);
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(uint64_t, uint64_t);
@@ -507,7 +507,7 @@ void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
 }
 }   // namespace ns_BGSQueuedTerrainInitialLoad_Perform
 
-// @f4 0x1407c8b00
+// @f4 0x1407c8b00  shared/distantterrain/BGSTerrainUpdateManager.cpp:624
 namespace ns_BGSQueuedObjectUpgrade_ctor {
 // src: PC_PDB_2019 0x1407c8b00
 // Stand-ins for the resource handles and node types used by the upgrade queue.
@@ -615,7 +615,7 @@ BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade(BGSTerrainNode* apNode) : bInvali
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_ctor
 
-// @f4 0x1407c8c10
+// @f4 0x1407c8c10  shared/distantterrain/BGSTerrainUpdateManager.cpp:647
 namespace ns_BGSQueuedObjectUpgrade_QReady {
 struct Entry {
     uint64_t unk00;
@@ -647,7 +647,7 @@ bool BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade_QReady() const
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_QReady
 
-// @f4 0x1407c8cb0
+// @f4 0x1407c8cb0  shared/distantterrain/BGSTerrainUpdateManager.cpp:656
 namespace ns_BGSQueuedObjectUpgrade_Perform {
 // src: PC_PDB_2019 0x1407c8cb0
 // BGSQueuedObjectUpgrade::Perform (Shared/DistantTerrain/BGSTerrainUpdateManager.cpp)
@@ -827,7 +827,7 @@ void BGSQueuedObjectUpgrade::Perform()
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_Perform
 
-// @f4 0x1407c8de0
+// @f4 0x1407c8de0  shared/distantterrain/BGSTerrainUpdateManager.cpp:704
 
 namespace BGSBtoDB {
     struct DBTraits {};
@@ -915,7 +915,7 @@ void BGSQueuedObjectUpgrade::Cancel() {
     bCancelled = true;
 }
 
-// @f4 0x1407c8f40
+// @f4 0x1407c8f40  shared/distantterrain/BGSTerrainUpdateManager.cpp:576
 // The downgrade task holding the object.  src: RTTI (BGSQueuedObjectDowngrade)
 struct QueuedObjectDowngrade {
     uint8_t m_pad00[0x18];
@@ -936,7 +936,7 @@ char BGSQueuedObjectDowngrade_QReady(QueuedObjectDowngrade* self)
     return (char)(uintptr_t)pObject;
 }
 
-// @f4 0x1407c8f70
+// @f4 0x1407c8f70  shared/distantterrain/BGSTerrainUpdateManager.cpp:582
 namespace ns_BGSQueuedObjectDowngrade_Perform {
 struct BGSTerrainNode { char pad[0x50]; };
 
@@ -987,7 +987,7 @@ void BGSQueuedObjectDowngrade::Perform()
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Perform
 
-// @f4 0x1407c9000
+// @f4 0x1407c9000  shared/distantterrain/BGSTerrainUpdateManager.cpp:617
 namespace ns_BGSQueuedObjectDowngrade_Cancel {
 struct BGSQueuedObjectDowngrade;
 
@@ -1009,7 +1009,7 @@ void BGSQueuedObjectDowngrade_Cancel(BGSQueuedObjectDowngrade* apThis)
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Cancel
 
-// @f4 0x1407c9080
+// @f4 0x1407c9080  shared/distantterrain/BGSTerrainUpdateManager.cpp:522
 // The initial-load task holding the object.  src: RTTI (BGSQueuedObjectInitialLoad)
 struct QueuedObjectInitialLoad {
     uint8_t m_pad00[0x18];
@@ -1030,7 +1030,7 @@ char BGSQueuedObjectInitialLoad_QReady(QueuedObjectInitialLoad* self)
     return (char)(uintptr_t)pObject;
 }
 
-// @f4 0x1407c90b0
+// @f4 0x1407c90b0  shared/distantterrain/BGSTerrainUpdateManager.cpp:546
 namespace ns_BGSQueuedObjectInitialLoad_Perform {
 uint64_t BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(uint64_t, uint64_t);
 uint64_t BGSDistantObjectBlock_Attach(uint64_t);
@@ -1074,7 +1074,7 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 }
 }   // namespace ns_BGSQueuedObjectInitialLoad_Perform
 
-// @f4 0x1407c91a0
+// @f4 0x1407c91a0  shared/distantterrain/BGSTerrainUpdateManager.cpp:23
 bool BGSTerrainUpdateManager_RequestTerrainExistence(void* a, void* b, int* c);
 bool BGSTerrainUpdateManager_RequestObjectExistence(void* a, void* b, int* c);
 
@@ -1092,7 +1092,7 @@ bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
     return false;
 }
 
-// @f4 0x1407c91c0
+// @f4 0x1407c91c0  shared/distantterrain/BGSTerrainUpdateManager.cpp:232
 struct Item
 {
     virtual void unk00(int flags) = 0;
@@ -1156,7 +1156,7 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
         TES_InitDistantTextureBlending(tes_2);
 }
 
-// @f4 0x1407c92d0
+// @f4 0x1407c92d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:286
 // An array element with a virtual release entry point.  src: reasoned name
 struct Element {
     virtual void DeleteThis(int32_t freeMemory);
@@ -1183,7 +1183,7 @@ void ReleaseAll(ElementArray* self)
     }
 }
 
-// @f4 0x1407c9330
+// @f4 0x1407c9330  shared/distantterrain/BGSTerrainUpdateManager.cpp:36
 namespace ns_BGSTerrainUpdateManager_RequestTerrainExistence {
 class BGSTerrainChunk;
 class BGSTerrainNode;
@@ -1417,7 +1417,7 @@ bool BGSTerrainUpdateManager::RequestTerrainExistence(
 }
 }   // namespace ns_BGSTerrainUpdateManager_RequestTerrainExistence
 
-// @f4 0x1407c99d0
+// @f4 0x1407c99d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:296
 namespace ns_BGSTerrainUpdateManager_CheckForRedundantUpdates {
 struct BGSQueuedTerrainUpdate {
     virtual void unk00();
@@ -1456,7 +1456,7 @@ bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* l
 }
 }   // namespace ns_BGSTerrainUpdateManager_CheckForRedundantUpdates
 
-// @f4 0x1407c9ad0
+// @f4 0x1407c9ad0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedObjectDowngrade {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1477,7 +1477,7 @@ uint32_t BSTArray_Add_BGSQueuedObjectDowngrade(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectDowngrade
 
-// @f4 0x1407c9b30
+// @f4 0x1407c9b30  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedObjectInitialLoad {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1498,7 +1498,7 @@ uint32_t BSTArray_Add_BGSQueuedObjectInitialLoad(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectInitialLoad
 
-// @f4 0x1407c9b90
+// @f4 0x1407c9b90  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedObjectUpgrade {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1519,7 +1519,7 @@ uint32_t BSTArray_Add_BGSQueuedObjectUpgrade(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedObjectUpgrade
 
-// @f4 0x1407c9bf0
+// @f4 0x1407c9bf0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedTerrainDowngrade {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1540,7 +1540,7 @@ uint32_t BSTArray_Add_BGSQueuedTerrainDowngrade(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainDowngrade
 
-// @f4 0x1407c9c50
+// @f4 0x1407c9c50  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedTerrainInitialLoad {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1561,7 +1561,7 @@ uint32_t BSTArray_Add_BGSQueuedTerrainInitialLoad(PointerArray* array, void* aP0
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainInitialLoad
 
-// @f4 0x1407c9cb0
+// @f4 0x1407c9cb0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSQueuedTerrainUpgrade {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -1582,7 +1582,7 @@ uint32_t BSTArray_Add_BGSQueuedTerrainUpgrade(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BGSQueuedTerrainUpgrade
 
-// @f4 0x1407c9e30
+// @f4 0x1407c9e30  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_54adc901 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2036,7 +2036,7 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_dtor()
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_dtor
 
-// @f4 0x1407ca290
+// @f4 0x1407ca290  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager {
 // addr: 0x1407ca290
 // src: PC_PDB_2019 0x1407ca290
@@ -2102,7 +2102,7 @@ RHandle* RHandle::BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_B
 }
 }   // namespace ns_BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager
 
-// @f4 0x1407ca320
+// @f4 0x1407ca320  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager {
 // src: PC_PDB_2019 0x1407ca320
 
@@ -2381,7 +2381,7 @@ void* BGSQueuedTerrainUpgrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_scalar_deleting_dtor
 
-// @f4 0x1407ca650
+// @f4 0x1407ca650  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
 
@@ -2399,7 +2399,7 @@ uint32_t BGSQueuedTerrainUpdatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1407ca690
+// @f4 0x1407ca690  shared/distantterrain/BGSTerrainUpdateManager.h:148
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(unsigned __int64, unsigned int);
 
 void BGSQueuedObjectInitialLoad_Cancel(unsigned __int64 auiArg0)
@@ -2407,7 +2407,7 @@ void BGSQueuedObjectInitialLoad_Cancel(unsigned __int64 auiArg0)
 	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(auiArg0 + 0x18, 0);
 }
 
-// @f4 0x1407ca6a0
+// @f4 0x1407ca6a0  shared/distantterrain/BGSTerrainUpdateManager.h:101
 namespace ns_BGSQueuedTerrainInitialLoad_Cancel {
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(unsigned __int64, unsigned int);
 
@@ -2417,7 +2417,7 @@ void BGSQueuedTerrainInitialLoad_Cancel(unsigned __int64 auiArg0)
 }
 }   // namespace ns_BGSQueuedTerrainInitialLoad_Cancel
 
-// @f4 0x1407ca6b0
+// @f4 0x1407ca6b0  shared/distantterrain/BGSTerrainUpdateManager.h:131
 namespace ns_BGSQueuedObjectDowngrade_CheckValid {
 struct BGSQueuedObjectDowngrade;
 
@@ -2444,7 +2444,7 @@ unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apTh
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_CheckValid
 
-// @f4 0x1407ca6d0
+// @f4 0x1407ca6d0  shared/distantterrain/BGSTerrainUpdateManager.h:147
 namespace ns_BGSQueuedObjectInitialLoad_CheckValid {
 class BGSTerrainManager;
 class BGSTerrainChunk;
@@ -2532,7 +2532,7 @@ bool BGSQueuedObjectInitialLoad::CheckValid() {
 }
 }   // namespace ns_BGSQueuedObjectInitialLoad_CheckValid
 
-// @f4 0x1407ca730
+// @f4 0x1407ca730  shared/distantterrain/BGSTerrainUpdateManager.h:115
 namespace ns_BGSQueuedObjectUpgrade_CheckValid {
 // Stand-in for the per-block record held by the update manager.
 struct BGSTerrainNode {
@@ -2588,7 +2588,7 @@ bool BGSQueuedObjectUpgrade::CheckValid() {
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_CheckValid
 
-// @f4 0x1407ca790
+// @f4 0x1407ca790  shared/distantterrain/BGSTerrainUpdateManager.h:84
 namespace ns_BGSQueuedTerrainDowngrade_CheckValid {
 struct BGSQueuedTerrainDowngrade;
 
@@ -2615,7 +2615,7 @@ unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* ap
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_CheckValid
 
-// @f4 0x1407ca7b0
+// @f4 0x1407ca7b0  shared/distantterrain/BGSTerrainUpdateManager.h:100
 namespace ns_BGSQueuedTerrainInitialLoad_CheckValid {
 class BGSTerrainManager;
 class BGSTerrainChunk;
@@ -2703,7 +2703,7 @@ bool BGSQueuedTerrainInitialLoad::CheckValid() {
 }
 }   // namespace ns_BGSQueuedTerrainInitialLoad_CheckValid
 
-// @f4 0x1407ca800
+// @f4 0x1407ca800  shared/distantterrain/BGSTerrainUpdateManager.h:69
 struct CellNode
 {
     std::aligned_storage<0x30, 8>::type nodeData;
@@ -2753,7 +2753,7 @@ notReady:
     return false;
 }
 
-// @f4 0x1407ca850
+// @f4 0x1407ca850  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems {
 struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
 
@@ -2769,7 +2769,7 @@ void BGSQueuedTerrainUpdatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t ai
 }
 }   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1407ca8d0
+// @f4 0x1407ca8d0  shared/distantterrain/BGSTerrainUpdateManager.h:133
 // src: RTTI .?AVBGSQueuedObjectDowngrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedObjectDowngrade {
@@ -2783,7 +2783,7 @@ uint32_t BGSQueuedObjectDowngrade::QUpdateType()
     return 4;
 }
 
-// @f4 0x1407ca8e0
+// @f4 0x1407ca8e0  shared/distantterrain/BGSTerrainUpdateManager.h:149
 // src: RTTI .?AVBGSQueuedObjectInitialLoad@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedObjectInitialLoad {
@@ -2797,7 +2797,7 @@ uint32_t BGSQueuedObjectInitialLoad::QUpdateType()
     return 5;
 }
 
-// @f4 0x1407ca8f0
+// @f4 0x1407ca8f0  shared/distantterrain/BGSTerrainUpdateManager.h:117
 namespace ns_BGSQueuedObjectUpgrade_QUpdateType {
 // src: RTTI .?AVBGSQueuedObjectUpgrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2813,7 +2813,7 @@ uint32_t BGSQueuedObjectUpgrade::QUpdateType()
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_QUpdateType
 
-// @f4 0x1407ca900
+// @f4 0x1407ca900  shared/distantterrain/BGSTerrainUpdateManager.h:86
 // src: RTTI .?AVBGSQueuedTerrainDowngrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedTerrainDowngrade {
@@ -2827,7 +2827,7 @@ uint32_t BGSQueuedTerrainDowngrade::QUpdateType()
     return 1;
 }
 
-// @f4 0x1407ca910
+// @f4 0x1407ca910  shared/distantterrain/BGSTerrainUpdateManager.h:102
 // src: RTTI .?AVBGSQueuedTerrainInitialLoad@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSQueuedTerrainInitialLoad {
@@ -2841,7 +2841,7 @@ uint32_t BGSQueuedTerrainInitialLoad::QUpdateType()
     return 2;
 }
 
-// @f4 0x1407ca920
+// @f4 0x1407ca920  shared/distantterrain/BGSTerrainUpdateManager.h:71
 namespace ns_BGSQueuedTerrainUpgrade_QUpdateType {
 class BGSQueuedTerrainUpgrade;
 
@@ -2851,7 +2851,7 @@ int BGSQueuedTerrainUpgrade_QUpdateType(const BGSQueuedTerrainUpgrade*)
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_QUpdateType
 
-// @f4 0x1407ca930
+// @f4 0x1407ca930  bscore/BSTArray.inl:1040
 void BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {

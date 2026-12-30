@@ -26,7 +26,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/IBSTCreator.h"
 
-// @f4 0x140f3c9d0
+// @f4 0x140f3c9d0  bsmain/BSModelDB.h:365
 TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -34,7 +34,7 @@ TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, voi
     return ptr;
 }
 
-// @f4 0x140f3c9f0
+// @f4 0x140f3c9f0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -58,7 +58,7 @@ bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **i
     return *this->slot == 0;
 }
 
-// @f4 0x140f3ca30
+// @f4 0x140f3ca30  bsmain/BSQueuedResourceCollection.h:216
 // MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -67,7 +67,7 @@ Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
     return self;
 }
 
-// @f4 0x140f3ca40
+// @f4 0x140f3ca40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -80,7 +80,7 @@ bool MovementPlannerAgentWarp_lambda_3917b636_operator_call(unsigned int* apValu
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call
 
-// @f4 0x140f3ca90
+// @f4 0x140f3ca90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -107,7 +107,7 @@ bool MovementPlannerAgentWarp_lambda_4b841932_operator_call(void* context, Entry
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call
 
-// @f4 0x140f3cc70
+// @f4 0x140f3cc70  game/ai/movement/MovementPlannerAgentWarp.cpp:86
 namespace ns_MovementPlannerAgentWarp_dtor {
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, int flag);
 extern "C" void BSPathingLocation_dtor(void* self);
@@ -173,7 +173,7 @@ extern "C" void MovementPlannerAgentWarp_dtor(MovementPlannerAgentWarp* self)
 }
 }   // namespace ns_MovementPlannerAgentWarp_dtor
 
-// @f4 0x140f3cd40
+// @f4 0x140f3cd40  game/ai/movement/MovementPlannerAgentWarp.cpp:129
 namespace ns_MovementPlannerAgentWarp_RegisterWithController {
 class MovementPlannerArbiter;
 
@@ -194,7 +194,7 @@ void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* obj
 }
 }   // namespace ns_MovementPlannerAgentWarp_RegisterWithController
 
-// @f4 0x140f3cd70
+// @f4 0x140f3cd70  game/ai/movement/MovementPlannerAgentWarp.cpp:140
 namespace ns_MovementPlannerAgentWarp_UnregisterWithController {
 class MovementPlannerArbiter;
 
@@ -220,7 +220,7 @@ void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* o
 }
 }   // namespace ns_MovementPlannerAgentWarp_UnregisterWithController
 
-// @f4 0x140f3cdb0
+// @f4 0x140f3cdb0  game/ai/movement/MovementPlannerAgentWarp.cpp:151
 namespace ns_MovementPlannerAgentWarp_Init {
 // Init: MovementPlannerAgentWarp, virtual function slot 7. Resolves the controlled
 // object by form ID; when it exists, caches it as an actor (null if it is not one) and records
@@ -270,13 +270,13 @@ void MovementPlannerAgentWarp::Init()
 }
 }   // namespace ns_MovementPlannerAgentWarp_Init
 
-// @f4 0x140f3ce00
+// @f4 0x140f3ce00  game/ai/movement/MovementPlannerAgentWarp.cpp:165
 void MovementPlannerAgentWarp_Kill(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x90) = 0;
 }
 
-// @f4 0x140f3ce20
+// @f4 0x140f3ce20  game/ai/movement/MovementPlannerAgentWarp.cpp:94
 namespace ns_MovementPlannerAgentWarp_GetAgentType {
 extern int S19_MovementPlannerAgentWarp;
 extern unsigned char typeString_MovementPlannerAgentWarp[];
@@ -296,7 +296,7 @@ void* MovementPlannerAgentWarp_GetAgentType()
 }
 }   // namespace ns_MovementPlannerAgentWarp_GetAgentType
 
-// @f4 0x140f3ce80
+// @f4 0x140f3ce80  game/ai/movement/MovementPlannerAgentWarp.cpp:102
 namespace ns_MovementPlannerAgentWarp_QClassAgentType {
 extern int S19_MovementPlannerAgentWarp;
 extern unsigned char typeString_MovementPlannerAgentWarp[];
@@ -316,20 +316,20 @@ void* MovementPlannerAgentWarp_QClassAgentType()
 }
 }   // namespace ns_MovementPlannerAgentWarp_QClassAgentType
 
-// @f4 0x140f3cee0
+// @f4 0x140f3cee0  game/ai/movement/MovementPlannerAgentWarp.cpp:111
 unsigned char MovementPlannerAgentWarp_GetAgentSaveType()
 {
     return 0x8b;
 }
 
-// @f4 0x140f3cef0
+// @f4 0x140f3cef0  game/ai/movement/MovementPlannerAgentWarp.cpp:119
 // MovementPlannerAgentWarp_QClassAgentSaveType: returns the constant 139 in an 8-bit result.
 unsigned char MovementPlannerAgentWarp_QClassAgentSaveType()
 {
 	return 139;
 }
 
-// @f4 0x140f3d7d0
+// @f4 0x140f3d7d0  game/ai/movement/MovementPlannerAgentWarp.cpp:388
 namespace ns_MovementPlannerAgentWarp_UpdateLargeDelta {
 class MovementPlannerAgentWarp;
 
@@ -339,7 +339,7 @@ void MovementPlannerAgentWarp_UpdateLargeDelta(MovementPlannerAgentWarp* object)
 }
 }   // namespace ns_MovementPlannerAgentWarp_UpdateLargeDelta
 
-// @f4 0x140f3da50
+// @f4 0x140f3da50  game/ai/movement/MovementPlannerAgentWarp.cpp:585
 namespace ns_MovementPlannerAgentWarp_OnNewPath {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
@@ -402,7 +402,7 @@ void MovementPlannerAgentWarp::OnNewPath(const PathingRequestPtr* aspRequest)
 }
 }   // namespace ns_MovementPlannerAgentWarp_OnNewPath
 
-// @f4 0x140f3dae0
+// @f4 0x140f3dae0  game/ai/movement/MovementPlannerAgentWarp.cpp:599
 namespace ns_MovementPlannerAgentWarp_OnPathComplete {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -470,13 +470,13 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, Wa
 }
 }   // namespace ns_MovementPlannerAgentWarp_OnPathComplete
 
-// @f4 0x140f3db70
+// @f4 0x140f3db70  game/ai/movement/MovementPlannerAgentWarp.cpp:612
 void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 {
     *reinterpret_cast<uint32_t*>(static_cast<unsigned char*>(self) + 0x94) = 0;
 }
 
-// @f4 0x140f3db90
+// @f4 0x140f3db90  game/ai/movement/MovementPlannerAgentWarp.cpp:621
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
 class WarpSaveStream {
 public:
@@ -527,7 +527,7 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
     stream->WriteUInt32(agent->unkB4);
 }
 
-// @f4 0x140f3dc20
+// @f4 0x140f3dc20  game/ai/movement/MovementPlannerAgentWarp.cpp:634
 namespace ns_MovementPlannerAgentWarp_LoadGame {
 struct EffectTransform;
 
@@ -613,7 +613,7 @@ void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathin
 }
 }   // namespace ns_MovementPlannerAgentWarp_LoadGame
 
-// @f4 0x140f3e300
+// @f4 0x140f3e300  game/ai/movement/MovementPlannerAgentWarp.cpp:480
 namespace ns_MovementPlannerAgentWarp_BuildForwardRequest {
 class BSIntrusiveRefCounted
 {
@@ -784,7 +784,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
 }
 }   // namespace ns_MovementPlannerAgentWarp_BuildForwardRequest
 
-// @f4 0x140f3e450
+// @f4 0x140f3e450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -797,7 +797,7 @@ bool MovementPlannerAgentWarp_lambda_df918afb_operator_call(unsigned int* apValu
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call
 
-// @f4 0x140f3e4d0
+// @f4 0x140f3e4d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementPlannerAgentWarp_lambda_c02cab9e_operator_call {
 // MovementPlannerAgentWarp_lambda_c02cab9e_operator_call: visitor body. Registers each visited item under the visitor's ID in the
 // global table. Returns false.
@@ -832,7 +832,7 @@ bool RegisterItemsVisitor::MovementPlannerAgentWarp_lambda_c02cab9e_operator_cal
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_c02cab9e_operator_call
 
-// @f4 0x140f3e560
+// @f4 0x140f3e560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -845,7 +845,7 @@ bool MovementPlannerAgentWarp_lambda_2b1331f6_operator_call(void*, void** aHandl
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_operator_call
 
-// @f4 0x140f3e580
+// @f4 0x140f3e580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -859,7 +859,7 @@ char MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl
 
-// @f4 0x140f3e5d0
+// @f4 0x140f3e5d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -879,7 +879,7 @@ bool MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call(void* context, Manag
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call
 
-// @f4 0x140f3e620
+// @f4 0x140f3e620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -899,7 +899,7 @@ bool MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl
 
-// @f4 0x140f3e6a0
+// @f4 0x140f3e6a0  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_AVOID_NODE_TYPE {
 struct Object;
 struct NiPoint3;
@@ -952,7 +952,7 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 }
 }   // namespace ns_BSTArray_Add_AVOID_NODE_TYPE
 
-// @f4 0x140f3e750
+// @f4 0x140f3e750  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE {
 class NiPoint3 {
 public:
@@ -990,7 +990,7 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const N
 }
 }   // namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE
 
-// @f4 0x140f3e8b0
+// @f4 0x140f3e8b0  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -1009,7 +1009,7 @@ void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source
     return status;
 }
 
-// @f4 0x140f3e8e0
+// @f4 0x140f3e8e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1078,7 +1078,7 @@ AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp
 
-// @f4 0x140f3e930
+// @f4 0x140f3e930  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1130,7 +1130,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp
 
-// @f4 0x140f3e980
+// @f4 0x140f3e980  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentWarp;
@@ -1455,7 +1455,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 }
 }   // namespace ns_MovementPlannerAgentWarp_scalar_deleting_dtor
 
-// @f4 0x140f3ecc0
+// @f4 0x140f3ecc0  game/ai/movement/MovementPlannerAgentWarp.h:123
 namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping {
 struct MovementPlannerAgentWarp {
     char m_pad[0xa0];
@@ -1465,7 +1465,7 @@ struct MovementPlannerAgentWarp {
 void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWarp* self, bool aValue) { self->m_value = aValue; }
 }   // namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping
 
-// @f4 0x140f3ecd0
+// @f4 0x140f3ecd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Create {
 class MemoryManager;
 class MovementPlannerAgentWarp;
@@ -1504,7 +1504,7 @@ MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAg
 }
 }   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Create
 
-// @f4 0x140f3ed20
+// @f4 0x140f3ed20  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1524,7 +1524,7 @@ void Destroy(BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>* creator
 }
 }   // namespace ns_BSTDerivedCreator_MovementPlannerAgentWarp_MovementAgent_Destroy
 
-// @f4 0x140f3ed40
+// @f4 0x140f3ed40  bspathfinding/BSPathingSolution.h:548
 // src: PC_PDB_2019 BSVirtualPathingNode
 class BSVirtualPathingNode
 {
@@ -1570,7 +1570,7 @@ const BSVirtualPathingNode* BSPathingSolution::GetLastLoadedVirtualNode() const
     return 0;
 }
 
-// @f4 0x140f3ed70
+// @f4 0x140f3ed70  bspathfinding/BSPathingSolution.h:555
 struct Elem {
     char data[0x38];
 };
@@ -1610,13 +1610,13 @@ Elem* BSPathingSolution_GetLastLoadedVirtualNode(Holder* self)
     return self->Current();
 }
 
-// @f4 0x140f3eda0
+// @f4 0x140f3eda0  bspathfinding/BSVirtualPathingNode.h:114
 void* BSVirtualPathingNode_GetLocation_MovementPlannerAgentWarp(void* value)
 {
     return value;
 }
 
-// @f4 0x140f3edb0
+// @f4 0x140f3edb0  bspathfinding/BSPathingActorAttributes.h:191
 namespace ns_BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure {
 struct BSPathingActorAttributes
 {
@@ -1634,7 +1634,7 @@ uint32_t BSPathingActorAttributes::BSPathingActorAttributes_QAllowWarpOnConsecut
 }
 }   // namespace ns_BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure
 
-// @f4 0x140f3edc0
+// @f4 0x140f3edc0  bspathfinding/BSPathingRequest.h:324
 namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure {
 struct BSPathingRequest {
     char m_pad_0x0[0xd8];
@@ -1645,7 +1645,7 @@ struct BSPathingRequest {
 unsigned BSPathingRequest::QAllowWarpOnConsecutiveFailure() { return (ActorAttributes_uiData >> 10) & 1; }
 }   // namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure
 
-// @f4 0x142aaf880
+// @f4 0x142aaf880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp();
@@ -1665,7 +1665,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
-// @f4 0x142aaf8b0
+// @f4 0x142aaf8b0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1674,7 +1674,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aaf8c0
+// @f4 0x142aaf8c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp();
@@ -1685,7 +1685,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlann
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp
 
-// @f4 0x142aaf8d0
+// @f4 0x142aaf8d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp();
@@ -1696,7 +1696,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlanne
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp
 
-// @f4 0x142aaf8e0
+// @f4 0x142aaf8e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp();
@@ -1707,7 +1707,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp
 
-// @f4 0x142aaf8f0
+// @f4 0x142aaf8f0  game/ai/movement/MovementPlannerAgentWarp.cpp:44
 namespace ns_init_IMovementSetWarp_TypeString {
 class BSFixedString;
 
@@ -1724,7 +1724,7 @@ void InitializeIMovementSetWarpFixedString()
 }
 }   // namespace ns_init_IMovementSetWarp_TypeString
 
-// @f4 0x142aaf920
+// @f4 0x142aaf920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerAgentWarp {
 extern float DEG_1_MovementPlannerAgentWarp;
 extern float real_41700000;
@@ -1736,7 +1736,7 @@ void init_DEG_15_MovementPlannerAgentWarp()
 }
 }   // namespace ns_init_DEG_15_MovementPlannerAgentWarp
 
-// @f4 0x142aaf940
+// @f4 0x142aaf940  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPlannerAgentWarp {
 extern float DEG_TO_RAD_MovementPlannerAgentWarp;
 extern float DEG_1_MovementPlannerAgentWarp;
@@ -1747,7 +1747,7 @@ void init_DEG_1_MovementPlannerAgentWarp()
 }
 }   // namespace ns_init_DEG_1_MovementPlannerAgentWarp
 
-// @f4 0x142aaf960
+// @f4 0x142aaf960  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementPlannerAgentWarp[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1756,7 +1756,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementPlannerAgentWarp, 0);
 }
 
-// @f4 0x142aafa90
+// @f4 0x142aafa90  game/ai/movement/MovementPlannerAgentWarp.cpp:50
 namespace ns_init_bWarpOnConsecutiveFailuresSC {
 // dynamic initializer for 'bWarpOnConsecutiveFailuresSC'  // src: PDB 1.10.155
 
@@ -1787,7 +1787,7 @@ __int64 init_bWarpOnConsecutiveFailuresSC()
 }
 }   // namespace ns_init_bWarpOnConsecutiveFailuresSC
 
-// @f4 0x142aafaf0
+// @f4 0x142aafaf0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementPlannerAgentWarp {
 extern float fHk2BSScaleSC_MovementPlannerAgentWarp;
 extern float fBS2HkScaleSC_MovementPlannerAgentWarp;
@@ -1798,7 +1798,7 @@ void init_bhkConvert_fBS2HkScaleSC_MovementPlannerAgentWarp()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementPlannerAgentWarp
 
-// @f4 0x142aafb10
+// @f4 0x142aafb10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentWarp {
 extern float DEG_15_MovementPlannerAgentWarp;
 extern float fMaxAngleToConsiderForwardC_MovementPlannerAgentWarp;
@@ -1809,7 +1809,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentWar
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerAgentWarp
 
-// @f4 0x142aafba0
+// @f4 0x142aafba0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementPlannerAgentWarp;
 extern float fSmallAngleS_MovementPlannerAgentWarp;
 
@@ -1818,7 +1818,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerAgentWarp()
     fSmallAngleS_MovementPlannerAgentWarp = DEG_1_MovementPlannerAgentWarp;
 }
 
-// @f4 0x142aafbc0
+// @f4 0x142aafbc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp {
 extern float DEG_1_MovementPlannerAgentWarp;
 extern float fSmallAngleSpeedS_MovementPlannerAgentWarp;
@@ -1829,7 +1829,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp
 
-// @f4 0x142aafd30
+// @f4 0x142aafd30  game/ai/movement/MovementPlannerAgentWarp.cpp:51
 namespace ns_init_iWarpMaxPathFailureCountSC {
 
 
@@ -1853,7 +1853,7 @@ void InitINISetting_iWarpMaxPathFailureCount_Pathfinding()
 }
 }   // namespace ns_init_iWarpMaxPathFailureCountSC
 
-// @f4 0x142aafd90
+// @f4 0x142aafd90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementPlannerAgentWarp {
 extern float fBS2HkScaleSC_MovementPlannerAgentWarp;
 extern float vBS2HkScaleSC_MovementPlannerAgentWarp;
@@ -1868,7 +1868,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementPlannerAgentWarp()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementPlannerAgentWarp
 
-// @f4 0x142aafdc0
+// @f4 0x142aafdc0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp {
 extern float fHk2BSScaleSC_MovementPlannerAgentWarp;
 extern float vHk2BSScaleSC_MovementPlannerAgentWarp;

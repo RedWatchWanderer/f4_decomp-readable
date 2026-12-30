@@ -15,7 +15,7 @@
 #include "types/NiBillboardNode.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141bb78a0
+// @f4 0x141bb78a0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:275
 namespace ns_NiBillboardNode_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -79,7 +79,7 @@ NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& 
 }
 }   // namespace ns_NiBillboardNode_CreateClone
 
-// @f4 0x141bb7990
+// @f4 0x141bb7990  gamebryo/corelibs/nimain/NiBillboardNode.cpp:279
 namespace ns_NiBillboardNode_CopyMembers {
 struct NiBillboardNode;
 struct Arg1;
@@ -107,7 +107,7 @@ void NiBillboardNode::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
 
-// @f4 0x141bb79d0
+// @f4 0x141bb79d0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:291
 namespace ns_NiBillboardNode_LoadBinary {
 // Reads a billboard node: the node's own data, then its billboard mode.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -166,7 +166,7 @@ void NiBillboardNode::NiBillboardNode_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBillboardNode_LoadBinary
 
-// @f4 0x141bb7a20
+// @f4 0x141bb7a20  gamebryo/corelibs/nimain/NiBillboardNode.cpp:297
 void NiNode_LinkObject();
 
 void NiBillboardNode_LinkObject(void)
@@ -175,7 +175,7 @@ void NiBillboardNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141bb7a30
+// @f4 0x141bb7a30  gamebryo/corelibs/nimain/NiBillboardNode.cpp:302
 void NiNode_RegisterStreamables();
 
 void NiBillboardNode_RegisterStreamables(void)
@@ -184,7 +184,7 @@ void NiBillboardNode_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bb7a40
+// @f4 0x141bb7a40  gamebryo/corelibs/nimain/NiBillboardNode.cpp:307
 namespace ns_NiBillboardNode_SaveBinary {
 // Writes a billboard node: the node's own data, then its billboard mode.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -243,7 +243,7 @@ void NiBillboardNode::NiBillboardNode_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBillboardNode_SaveBinary
 
-// @f4 0x141bb7a90
+// @f4 0x141bb7a90  gamebryo/corelibs/nimain/NiBillboardNode.cpp:313
 namespace ns_NiBillboardNode_IsEqual {
 // Equal when the base comparison holds and the low three bits of the field at +0x140 match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -283,7 +283,7 @@ bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiBillboardNode_IsEqual
 
-// @f4 0x141bb7ae0
+// @f4 0x141bb7ae0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:288
 namespace ns_NiBillboardNode_CreateObject {
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -319,7 +319,7 @@ void* NiBillboardNode_CreateObject()
 }
 }   // namespace ns_NiBillboardNode_CreateObject
 
-// @f4 0x141bb7c30
+// @f4 0x141bb7c30  gamebryo/corelibs/nimain/NiBillboardNode.cpp:238
 namespace ns_NiBillboardNode_UpdateWorldData {
 // src: PC_PDB_2019 0x141bb7c30 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts; NiPoint3A and NiTransform::operator* as brief
@@ -448,7 +448,7 @@ void NiBillboardNode::UpdateWorldData(NiUpdateData* apData)
 }
 }   // namespace ns_NiBillboardNode_UpdateWorldData
 
-// @f4 0x141bb8e20
+// @f4 0x141bb8e20  gamebryo/corelibs/nimain/NiBillboardNode.cpp:219
 struct NiCullingProcess;
 
 struct NiCullingProcess
@@ -471,7 +471,7 @@ void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& apArg
 	NiNode_OnVisible(auiArg0, &apArg1);
 }
 
-// @f4 0x141bb8e70
+// @f4 0x141bb8e70  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 struct Stream
 {
 	virtual void F0();
@@ -488,7 +488,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* apThis, 
 	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 
-// @f4 0x141bb8e90
+// @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
 // src: RTTI (class key)
 
@@ -539,7 +539,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiBillboardNode>>(NiBinaryStream& str
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x141bb8eb0
+// @f4 0x141bb8eb0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode {
 struct NiBinaryStream
 {
@@ -566,7 +566,7 @@ void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStrea
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode
 
-// @f4 0x141bb8ee0
+// @f4 0x141bb8ee0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode {
 struct NiStream
 {
@@ -582,7 +582,7 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* kStrea
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode
 
-// @f4 0x142aef3b0
+// @f4 0x142aef3b0  gamebryo/corelibs/nimain/NiBillboardNode.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBillboardNode_ms_RTTI;

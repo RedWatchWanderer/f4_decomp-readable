@@ -6,7 +6,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkbAttachmentManager.h"
 
-// @f4 0x1418cbf70
+// @f4 0x1418cbf70  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:157
 // hkbBlenderGenerator::updateSync  // src: PDB 1.10.155 ?updateSync@hkbBlenderGenerator@@UEAAXAEBVhkbContext@@@Z
 // Layouts from PC_PDB_2019 facts (same unit as verified donors 1418cbf40/1418cbea0/1418ccca0/1418cd0d0);
 // hkLocalArray body from Havok 2014.1.0 Source/Common/Base/Container/LocalArray/hkLocalArray.h.

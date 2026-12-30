@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x141b180c0
+// @f4 0x141b180c0  bscore/CompactingStore.cpp:395
 namespace ns_CompactingStore_Store_NewStoreBlock {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect);
 
@@ -89,7 +89,7 @@ namespace CompactingStore
 }
 }   // namespace ns_CompactingStore_Store_NewStoreBlock
 
-// @f4 0x141b181b0
+// @f4 0x141b181b0  bscore/CompactingStore.cpp:1061
 namespace ns_CompactingStore_Store_AddPages {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, size_t size, unsigned long type, unsigned long protect);
 

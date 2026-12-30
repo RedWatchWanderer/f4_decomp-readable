@@ -1,7 +1,7 @@
 // Functions of shared/audio/BGSAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a6d840
+// @f4 0x142a6d840  shared/audio/BGSAudio.cpp:291
 namespace ns_init_fPipboyRadioMaxFrequency {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fPipboyRadioMaxFrequency
 
-// @f4 0x142a6d8b0
+// @f4 0x142a6d8b0  shared/audio/BGSAudio.cpp:290
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -41,7 +41,7 @@ void RegisterGameSetting() {
     atexit_atonexit(atexit_fPipboyRadioMinFrequency);
 }
 
-// @f4 0x142a6d920
+// @f4 0x142a6d920  shared/audio/BGSAudio.cpp:288
 namespace ns_init_fRadioStationFuzzyRange {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -62,7 +62,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fRadioStationFuzzyRange
 
-// @f4 0x142a6d990
+// @f4 0x142a6d990  shared/audio/BGSAudio.cpp:265
 namespace ns_init_fSidechainAttackSecs {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -92,7 +92,7 @@ int init_fSidechainAttackSecs()
 }
 }   // namespace ns_init_fSidechainAttackSecs
 
-// @f4 0x142a6da00
+// @f4 0x142a6da00  shared/audio/BGSAudio.cpp:266
 namespace ns_init_fSidechainReleaseSecs {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -122,7 +122,7 @@ int init_fSidechainReleaseSecs()
 }
 }   // namespace ns_init_fSidechainReleaseSecs
 
-// @f4 0x142a6da70
+// @f4 0x142a6da70  shared/audio/BGSAudio.cpp:268
 namespace ns_init_fSidechainThresholdMaxDB {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -152,7 +152,7 @@ int init_fSidechainThresholdMaxDB()
 }
 }   // namespace ns_init_fSidechainThresholdMaxDB
 
-// @f4 0x142a6dae0
+// @f4 0x142a6dae0  shared/audio/BGSAudio.cpp:267
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

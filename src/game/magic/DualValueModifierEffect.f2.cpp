@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x140c5cdc0
+// @f4 0x140c5cdc0  game/magic/DualValueModifierEffect.cpp:140
 class ActorValueInfo;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: the health value's info.
@@ -99,7 +99,7 @@ bool DualValueModifierEffect::IsCausingHealthDamage()
     return bHealth && CheckDealsDamage();
 }
 
-// @f4 0x140c5ce90
+// @f4 0x140c5ce90  game/magic/DualValueModifierEffect.cpp:150
 struct Object
 {
     uint8_t unk00[0x1d0];

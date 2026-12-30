@@ -17,7 +17,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141fa3a80
+// @f4 0x141fa3a80  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:309
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkeleton {
 struct hkaAnimationBinding;
 struct hkaPredictiveCompressedAnimation;
@@ -71,7 +71,7 @@ void* hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding(hkaPredictiveCom
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkeleton
 
-// @f4 0x141fa3b20
+// @f4 0x141fa3b20  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:316
 namespace ns_hkaPredictiveCompressedAnimation_ctor_CompressionParams {
 template <typename T>
 struct hkArray
@@ -127,7 +127,7 @@ hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation(const hkaAnim
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_ctor_CompressionParams
 
-// @f4 0x141fa3bc0
+// @f4 0x141fa3bc0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:325
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
 struct hkaPredictiveCompressedAnimation;
 
@@ -150,7 +150,7 @@ void* hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag(hkaPredicti
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141fa5dd0
+// @f4 0x141fa5dd0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:713
 namespace ns_hkaPredictiveCompressedAnimation_computeMaxCompressedBytesPerFrame {
 class hkaSkeleton;
 class hkaAnnotationTrack;
@@ -245,7 +245,7 @@ void hkaPredictiveCompressedAnimation::computeMaxCompressedBytesPerFrame()
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_computeMaxCompressedBytesPerFrame
 
-// @f4 0x141fa5e60
+// @f4 0x141fa5e60  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:736
 namespace ns_hkaPredictiveCompressedAnimation_addArray_ushort {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayBase_unsigned_short_append(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -258,7 +258,7 @@ void hkaPredictiveCompressedAnimation_addArray_ushort(int64_t self,uint64_t *arr
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_ushort
 
-// @f4 0x141fa5e90
+// @f4 0x141fa5e90  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:744
 namespace ns_hkaPredictiveCompressedAnimation_addArray_float {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayBase_float_append(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -271,7 +271,7 @@ void hkaPredictiveCompressedAnimation_addArray_float(int64_t self,uint64_t *arr,
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_float
 
-// @f4 0x141fa5ec0
+// @f4 0x141fa5ec0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2, int apArg3)
 {
     if (apArg1 < apArg2)
@@ -281,13 +281,13 @@ int hkMath_clamp_int_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, in
     return (apArg1 > apArg3 ? apArg3 : apArg1);
 }
 
-// @f4 0x141fa5ee0
+// @f4 0x141fa5ee0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141fa5ef0
+// @f4 0x141fa5ef0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkEnum {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -305,7 +305,7 @@ void* hkMemoryAllocator_bufAlloc_hkEnum(hkMemoryAllocator* object, int& reqNumIn
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkEnum
 
-// @f4 0x141fa5f30
+// @f4 0x141fa5f30  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -322,7 +322,7 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Rang
     return static_cast<hkMatrix3f*>(memory);
 }
 
-// @f4 0x141fa6010
+// @f4 0x141fa6010  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x141fa6010
 class hkContainerHeapAllocator
@@ -390,7 +390,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkArray<short, hkContainerTempAllocator>>(hkArray<short, hkContainerTempAllocator>* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkArray_short_hkContainerTempAllocator
 
-// @f4 0x141fa65c0
+// @f4 0x141fa65c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkaPredictiveCompressedAnimation_TrackCompressionParams {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fa65c0)
 
@@ -428,7 +428,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkaPredictiveCompressedAnimation_TrackCompressionParams
 
-// @f4 0x141fa6620
+// @f4 0x141fa6620  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_short_hkContainerTempAllocator {
 
 class hkContainerTempAllocator
@@ -494,7 +494,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_short_hkContainerTempAllocator
 
-// @f4 0x141fa66e0
+// @f4 0x141fa66e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_StorageClass {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -524,7 +524,7 @@ void hkArray_dtor_hkaPredictiveCompressedAnimation(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_dtor_StorageClass
 
-// @f4 0x141fa6740
+// @f4 0x141fa6740  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkaPredictiveCompressedAnimationUtil {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141fa6740)
 
@@ -715,7 +715,7 @@ hkaPredictiveCompressedAnimation::~hkaPredictiveCompressedAnimation() throw()
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_dtor
 
-// @f4 0x141fa6a00
+// @f4 0x141fa6a00  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.h:36
 namespace ns_hkaPredictiveCompressedAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -820,7 +820,7 @@ void* hkaPredictiveCompressedAnimation_scalar_deleting_dtor(void* object, unsign
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_scalar_deleting_dtor
 
-// @f4 0x141fa6ba0
+// @f4 0x141fa6ba0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fa6ba0)
 
@@ -855,7 +855,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams
 
-// @f4 0x141fa6c00
+// @f4 0x141fa6c00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x141fa6c00
 class hkMemoryAllocator
@@ -914,7 +914,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkArray<short, hkContainerTempAllocator>>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x141fa6cd0
+// @f4 0x141fa6cd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_StorageClass {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fa6cd0)
 
@@ -942,7 +942,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_StorageClass
 
-// @f4 0x141fa6d30
+// @f4 0x141fa6d30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil {
 // src: PC_PDB_2019 0x141fa6d30
 
@@ -970,7 +970,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil
 
-// @f4 0x141fa6d80
+// @f4 0x141fa6d80  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_float_optimizeCapacity {
 
 struct hkResult
@@ -1059,7 +1059,7 @@ public:
 template void hkArrayBase<float>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_float_optimizeCapacity
 
-// @f4 0x141fa6df0
+// @f4 0x141fa6df0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_reserve {
 struct hkResult {
     int m_enum;
@@ -1093,7 +1093,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_reserve
 
-// @f4 0x141fa6e60
+// @f4 0x141fa6e60  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_setSize {
 
 
@@ -1225,7 +1225,7 @@ public:
 template void hkArrayBase<hkArray<short, hkContainerTempAllocator> >::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_setSize
 
-// @f4 0x141fa7040
+// @f4 0x141fa7040  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_clear {
 
 
@@ -1274,7 +1274,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkArray<short, hkContainerTempAllocator>>::clear();
 }   // namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_clear
 
-// @f4 0x141fa7100
+// @f4 0x141fa7100  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fa7100)
 
@@ -1312,7 +1312,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams
 
-// @f4 0x141fa7160
+// @f4 0x141fa7160  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_short_hkContainerTempAllocator {
 
 class hkContainerTempAllocator
@@ -1378,7 +1378,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_short_hkContainerTempAllocator
 
-// @f4 0x141fa7220
+// @f4 0x141fa7220  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_StorageClass {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fa7220)
 
@@ -1393,7 +1393,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StorageClass
 
-// @f4 0x141fa7280
+// @f4 0x141fa7280  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141fa7280)
 
@@ -1431,7 +1431,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil
 
-// @f4 0x141fa7330
+// @f4 0x141fa7330  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:65
 namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiveCompressedAnimationCtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
@@ -1487,7 +1487,7 @@ void hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiv
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiveCompressedAnimationCtor
 
-// @f4 0x141fa73d0
+// @f4 0x141fa73d0  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:57
 namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiveCompressedAnimationCtor_2 {
 struct Object;
 struct Object2;
@@ -1543,7 +1543,7 @@ void hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiv
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiveCompressedAnimationCtor_2
 
-// @f4 0x141fa7440
+// @f4 0x141fa7440  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:257
 namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_frameValue {
 namespace hkaPredictiveCompressedAnimationUtil {
 class Remapper;
@@ -1571,7 +1571,7 @@ float hkaPredictiveCompressedAnimationUtil::Remapper::frameValue(int frame, int 
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_frameValue
 
-// @f4 0x141fa7620
+// @f4 0x141fa7620  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:199
 namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getDynamicTolerance {
 struct hkaBone;
 class hkaAnimationBinding;
@@ -1674,7 +1674,7 @@ float hkaPredictiveCompressedAnimationUtil::Remapper::getDynamicTolerance(int ch
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getDynamicTolerance
 
-// @f4 0x141fa7720
+// @f4 0x141fa7720  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:54
 struct DynamicTolerance
 {
     uint8_t unknown000[0x10];
@@ -1695,7 +1695,7 @@ float hkaPredictiveCompressedAnimation_CompressionParams_getDynamicTranslationTo
     return params->entries[params->count > index ? params->indices[index] : 0].tolerance;
 }
 
-// @f4 0x141fa7760
+// @f4 0x141fa7760  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:22
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1721,7 +1721,7 @@ unsigned int hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackP
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getFloatTrackPaletteIndex
 
-// @f4 0x141fa7780
+// @f4 0x141fa7780  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:250
 // addr: 0x141fa7780
 // src: reasoned from disassembly
 
@@ -1732,7 +1732,7 @@ int32_t hkaPredictiveCompressedAnimationUtil_Remapper_getOutputBonePos(int32_t u
     return q * 12 + r / 3 + r;
 }
 
-// @f4 0x141fa77c0
+// @f4 0x141fa77c0  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:49
 // One entry of the table the lookup reads; only the value at +0xC is known.
 struct LookupEntry {
     int iUnknown00;
@@ -1767,7 +1767,7 @@ float IndexedValueTable::hkaPredictiveCompressedAnimation_CompressionParams_getS
     return m_entries.m_data[iEntry].fValue;
 }
 
-// @f4 0x141fa7800
+// @f4 0x141fa7800  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:39
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance {
 struct TrackCompressionParams
 {
@@ -1797,7 +1797,7 @@ float CompressionParams::getStaticRotationTolerance(int32_t track)
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance
 
-// @f4 0x141fa7840
+// @f4 0x141fa7840  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:44
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance {
 struct TrackCompressionParams
 {
@@ -1826,7 +1826,7 @@ float CompressionParams::getStaticScaleTolerance(int32_t track)
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance
 
-// @f4 0x141fa7880
+// @f4 0x141fa7880  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:171
 namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getStaticTolerance {
 // src: PC_PDB_2019 0x141fa7880
 
@@ -1890,7 +1890,7 @@ float target(const Remapper* self, int32_t channel) {
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getStaticTolerance
 
-// @f4 0x141fa7990
+// @f4 0x141fa7990  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.inl:34
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticTranslationTolerance {
 // src: Havok 2014.1.0 SDK, Animation/Animation/Animation/PredictiveCompressed/hkaPredictiveCompressedAnimation.h and
 // hkaPredictiveCompressedAnimation.inl, Common/Base/Container/Array/hkArray.h and hkArray.inl,
@@ -1976,7 +1976,7 @@ hkReal hkaPredictiveCompressedAnimation::CompressionParams::getStaticTranslation
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticTranslationTolerance
 
-// @f4 0x141fa79d0
+// @f4 0x141fa79d0  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:169
 namespace ns_hkaPredictiveCompressedAnimationUtil_Range_getStorageClass {
 // src: PC_PDB_2019 0x141fa79d0
 
@@ -2034,7 +2034,7 @@ hkaPredictiveCompressedAnimationUtil::Range::getStorageClass(hkSimdFloat32 const
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Range_getStorageClass
 
-// @f4 0x141fa7a20
+// @f4 0x141fa7a20  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:134
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getTransformChannel {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2079,7 +2079,7 @@ float hkaPredictiveCompressedAnimationUtil::Remapper::getTransformChannel(const 
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_getTransformChannel
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141fa7c00
+// @f4 0x141fa7c00  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_float_hkContainerHeapAllocator_optimizeCapacity {
 extern void* hkContainerHeapAllocator_s_alloc;
 
@@ -2118,7 +2118,7 @@ void hkArray_float_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* arra
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_optimizeCapacity
 
-// @f4 0x141fa7c70
+// @f4 0x141fa7c70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_short_hkContainerTempAllocator_pushBack {
 class hkMemoryAllocator
 {
@@ -2196,7 +2196,7 @@ public:
 template void hkArray<short, hkContainerTempAllocator>::pushBack(short const& e);
 }   // namespace ns_hkArray_short_hkContainerTempAllocator_pushBack
 
-// @f4 0x141fa7f10
+// @f4 0x141fa7f10  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:35
 namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_store {
 class hkMemoryAllocator
 {
@@ -2233,7 +2233,7 @@ void hkaPredictiveCompressedAnimationUtil::BitmapWriteIterator<1, unsigned short
 }
 }   // namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_store
 
-// @f4 0x141fa7f70
+// @f4 0x141fa7f70  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:47
 namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_write {
 // src: PC_PDB_2019 0x141fa7f70
 // hkaPredictiveCompressedAnimationUtil::BitmapWriteIterator<1,unsigned short>::write

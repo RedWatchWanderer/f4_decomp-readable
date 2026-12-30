@@ -4,7 +4,7 @@
 #include "types/hkMeshBody.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141a95130
+// @f4 0x141a95130  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:93
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

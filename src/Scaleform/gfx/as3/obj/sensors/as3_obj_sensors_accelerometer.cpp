@@ -13,7 +13,7 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 
-// @f4 0x1424184f0
+// @f4 0x1424184f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0 {
 struct Accelerometer : NativeBaseA, NativeBaseB
 {
@@ -42,7 +42,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0_bool(void* sel
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0
 
-// @f4 0x142418560
+// @f4 0x142418560  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:183
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits {
 struct Traits {
     void* vtable;
@@ -116,7 +116,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits
 
-// @f4 0x142418650
+// @f4 0x142418650  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors {
 struct VM {
     char pad[0xa8];
@@ -157,7 +157,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors(void* first, VM* vm, Value* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors
 
-// @f4 0x1424186e0
+// @f4 0x1424186e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer {
 struct Accelerometer : NativeBaseA, NativeBaseB
 {
@@ -186,7 +186,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer
 
-// @f4 0x142418750
+// @f4 0x142418750  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_fl_sensors(void* apThis)
@@ -195,7 +195,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_fl_sensors(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142418780
+// @f4 0x142418780  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_fl_sensors: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -207,7 +207,7 @@ void Scaleform_GFx_AS3_Value_Pick_fl_sensors(void* a_first, void* a_last, Less a
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x1424187a0
+// @f4 0x1424187a0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:176
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_ctor {
 struct Accelerometer;
 
@@ -231,7 +231,7 @@ Accelerometer* Accelerometer::Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerom
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_ctor
 
-// @f4 0x1424187d0
+// @f4 0x1424187d0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:142
 namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable[];
@@ -253,7 +253,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_A
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor
 
-// @f4 0x142418800
+// @f4 0x142418800  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:122
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_vftable[];
@@ -275,7 +275,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_se
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_ctor
 
-// @f4 0x142418830
+// @f4 0x142418830  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:44
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_ctor {
 // The subsystem the object registers with.
 struct System
@@ -363,7 +363,7 @@ void Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_dtor(Accelerometer* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_dtor
 
-// @f4 0x142418910
+// @f4 0x142418910  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:77
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_dtor {
 struct Accelerometer;
 struct Type1_40;
@@ -617,7 +617,7 @@ Accelerometer* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_delet
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_deleting_dtor
 
-// @f4 0x142418b00
+// @f4 0x142418b00  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.h:139
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(uint64_t, uint64_t);
@@ -649,7 +649,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance(
     return arg1;
 }
 
-// @f4 0x142418ba0
+// @f4 0x142418ba0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:129
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject {
 struct Result0;
 struct Type1_40;
@@ -707,7 +707,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject(void*,
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject
 
-// @f4 0x142418c30
+// @f4 0x142418c30  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:92
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener {
 struct Accelerometer;
 struct DisplayObjectList;
@@ -755,7 +755,7 @@ void Accelerometer::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEven
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener
 
-// @f4 0x142418c90
+// @f4 0x142418c90  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:147
 uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
@@ -769,7 +769,7 @@ uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint6
     return callResult1;
 }
 
-// @f4 0x142418cc0
+// @f4 0x142418cc0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:53
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet {
 struct Accelerometer;
 struct Type1_40;
@@ -811,7 +811,7 @@ void Accelerometer::mutedGet(Arg1* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet
 
-// @f4 0x142418cf0
+// @f4 0x142418cf0  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval {
 // The Scaleform value the conversion reads.  src: reasoned name (RTTI family)
 struct Value {
@@ -869,7 +869,7 @@ void Accelerometer::setRequestedUpdateInterval(double result, double number)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval
 
-// @f4 0x142b37cf0
+// @f4 0x142b37cf0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -881,7 +881,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
 
-// @f4 0x142b37d30
+// @f4 0x142b37d30  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -902,7 +902,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer
 
-// @f4 0x142b37d60
+// @f4 0x142b37d60  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:34
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -923,7 +923,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0
 
-// @f4 0x142b37d90
+// @f4 0x142b37d90  Scaleform/gfx/as3/obj/sensors/as3_obj_sensors_accelerometer.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};

@@ -10,7 +10,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141f770b0
+// @f4 0x141f770b0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:24
 // Minimal stand-ins for Havok generator types; fields sit at their exact offsets.
 struct GeneratorPartitionInfoStandIn {
     unsigned char bytes[0x28];
@@ -45,7 +45,7 @@ GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) 
     return self;
 }
 
-// @f4 0x141f77110
+// @f4 0x141f77110  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:33
 namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
 
 
@@ -88,7 +88,7 @@ DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoade
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f77160
+// @f4 0x141f77160  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:54
 namespace ns_DynamicAnimationTaggingGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -108,7 +108,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_cloneNode
 
-// @f4 0x141f771b0
+// @f4 0x141f771b0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:61
 namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren {
 class hkbGenerator;
 struct DynamicAnimationTaggingGenerator {
@@ -126,7 +126,7 @@ bool DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingG
 #endif
 }   // namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren
 
-// @f4 0x141f771d0
+// @f4 0x141f771d0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:70
 namespace ns_DynamicAnimationTaggingGenerator_getChildren {
 // src: PC_PDB_2019 0x141f771d0
 // DynamicAnimationTaggingGenerator::getChildren (Havok/Behavior/Custom/Generator/DynamicAnimationTaggingGenerator):
@@ -192,7 +192,7 @@ void DynamicAnimationTaggingGenerator::getChildren(int, hkbNode::ChildrenInfo& a
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_getChildren
 
-// @f4 0x141f772b0
+// @f4 0x141f772b0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:84
 namespace ns_DynamicAnimationTaggingGenerator_isValid {
 class hkbCharacter;
 struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* f90; };
@@ -207,7 +207,7 @@ bool DynamicAnimationTaggingGenerator_isValid(const DynamicAnimationTaggingGener
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_isValid
 
-// @f4 0x141f772f0
+// @f4 0x141f772f0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:100
 namespace ns_DynamicAnimationTaggingGenerator_generate {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -273,7 +273,7 @@ void DynamicAnimationTaggingGenerator::generate(const hkbContext&, const hkbGene
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_generate
 
-// @f4 0x141f773a0
+// @f4 0x141f773a0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:114
 class DynamicAnimationTaggingGenerator;
 
 bool DynamicAnimationTaggingGenerator_canRecycleOutput(const DynamicAnimationTaggingGenerator*)
@@ -281,7 +281,7 @@ bool DynamicAnimationTaggingGenerator_canRecycleOutput(const DynamicAnimationTag
     return true;
 }
 
-// @f4 0x141f773b0
+// @f4 0x141f773b0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:120
 namespace ns_DynamicAnimationTaggingGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -346,7 +346,7 @@ void DynamicAnimationTaggingGenerator_updateSync(DynamicAnimationTaggingGenerato
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_updateSync
 
-// @f4 0x141f77460
+// @f4 0x141f77460  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.cpp:47
 namespace ns_DynamicAnimationTaggingGenerator_ctor_2 {
 // hkbGenerator vftable  // src: PDB 1.10.155
 extern const unsigned char hkbGenerator_vftable[];
@@ -392,7 +392,7 @@ DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_2(
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_ctor_2
 
-// @f4 0x141f774d0
+// @f4 0x141f774d0  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.h:29
 namespace ns_DynamicAnimationTaggingGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -420,7 +420,7 @@ void* DynamicAnimationTaggingGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_operator_new
 
-// @f4 0x141f77500
+// @f4 0x141f77500  Havok/behavior/custom/generator/dynamicanimationtagginggenerator/dynamicanimationtagginggenerator.h:29
 namespace ns_DynamicAnimationTaggingGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

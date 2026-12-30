@@ -17,7 +17,7 @@
 #include "TESForm.h"
 #include "types/BGSRefCollectionAlias.h"
 
-// @f4 0x1413b37e0
+// @f4 0x1413b37e0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -156,7 +156,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings
 
-// @f4 0x1413b3be0
+// @f4 0x1413b3be0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSRefCollectionAlias_int_TESObjectREFR_ctor {
 extern "C" long _InterlockedDecrement(volatile long* a_value);
 
@@ -220,7 +220,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefCol
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSRefCollectionAlias_int_TESObjectREFR_ctor
 
-// @f4 0x1413b3ce0
+// @f4 0x1413b3ce0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSRefCollectionAlias {
 // src: PC_PDB_2019 0x1413b3ce0
 
@@ -423,7 +423,7 @@ template NativeFunction1<BGSRefCollectionAlias, TESObjectREFR*, unsigned int>::N
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSRefCollectionAlias
 
-// @f4 0x1413b3df0
+// @f4 0x1413b3df0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413b3df0
 // A native script function constructor, ported from the byte-matched 0x1413965b0.
@@ -490,7 +490,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSRefCol
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor
 
-// @f4 0x1413b4120
+// @f4 0x1413b4120  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_int {
 // src: PC_PDB_2019 0x1413b4120
 
@@ -657,7 +657,7 @@ template bool NativeFunction1<BGSRefCollectionAlias, int, TESObjectREFR*>::StubH
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_int
 
-// @f4 0x1413b41e0
+// @f4 0x1413b41e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefCollectionAlias_0_BGSBGSRefCollectionAliasBindings {
 // src: PC_PDB_2019 0x1413b41e0
 
@@ -1105,7 +1105,7 @@ template bool NativeFunction0<BGSRefCollectionAlias, unsigned int>::StubHandler<
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefCollectionAlias_0_BGSBGSRefCollectionAliasBindings
 
-// @f4 0x1413b42a0
+// @f4 0x1413b42a0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi {
 // The object the native function is bound to.
 struct Self_1413b42a0;

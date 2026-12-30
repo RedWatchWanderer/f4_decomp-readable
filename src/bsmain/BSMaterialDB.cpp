@@ -27,7 +27,7 @@
 #include "shared/RefObject.h"
 #include "enums/BSResource.h"
 
-// @f4 0x141c9cb60
+// @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -56,14 +56,14 @@ void BSMaterialDB_DBTraits_Destroy(void** arpMaterialData) {
 }
 }   // namespace ns_BSMaterialDB_DBTraits_Destroy
 
-// @f4 0x141c9cbe0
+// @f4 0x141c9cbe0  bsmain/BSMaterialDB.cpp:106
 // Always true (a trivial override).
 bool BSMaterialDB_DBTraits_IsReleasable()
 {
     return true;
 }
 
-// @f4 0x141c9cca0
+// @f4 0x141c9cca0  bsmain/BSMaterialDB.cpp:127
 namespace ns_BSMaterialDB_KillSDM {
 // BSMaterialDB_KillSDM: shuts the job manager down. Stops it, posts 32 stop requests to its queue so
 // every worker wakes up and exits, releases its two thread-local slots, then destroys the manager
@@ -117,7 +117,7 @@ void BSMaterialDB_KillSDM()
 }
 }   // namespace ns_BSMaterialDB_KillSDM
 
-// @f4 0x141c9cd40
+// @f4 0x141c9cd40  bsmain/BSMaterialDB.cpp:198
 namespace ns_BSMaterialDB_ClearCache {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern "C" void BSResource_REntryCache_Clear_BSShaderData(void* self);
@@ -137,7 +137,7 @@ extern "C" void BSMaterialDB_ClearCache()
 }
 }   // namespace ns_BSMaterialDB_ClearCache
 
-// @f4 0x141c9cdb0
+// @f4 0x141c9cdb0  bsmain/BSMaterialDB.cpp:164
 namespace ns_BSMaterialDB_Request_ID {
 namespace BSResource {
 enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
@@ -181,7 +181,7 @@ BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHan
 }
 }   // namespace ns_BSMaterialDB_Request_ID
 
-// @f4 0x141c9cfd0
+// @f4 0x141c9cfd0  bsmain/BSMaterialDB.cpp:175
 namespace ns_BSMaterialDB_Demand_BSResource {
 class BSShaderData;
 
@@ -292,7 +292,7 @@ ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) 
 } // namespace BSMaterialDB
 }   // namespace ns_BSMaterialDB_Demand_BSResource
 
-// @f4 0x141c9d210
+// @f4 0x141c9d210  bsmain/BSMaterialDB.cpp:226
 namespace ns_BSMaterialDB_QueuedHandles_ctor {
 class QueuedFile;
 // BSMaterialDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2> (primary vtable at +0,
@@ -334,7 +334,7 @@ QueuedHandles* ConstructBSMaterialDB_QueuedHandles(QueuedHandles* handles, void*
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_ctor
 
-// @f4 0x141c9d280
+// @f4 0x141c9d280  bsmain/BSMaterialDB.cpp:229
 namespace ns_BSMaterialDB_QueuedHandles_dtor {
 // The queue's vtables (primary, then the lock base's).  src: RTTI BSMaterialDB::QueuedHandles
 extern void* BSMaterialDB_QueuedHandles_vftable_QueuedFile[];
@@ -398,7 +398,7 @@ void BSMaterialDB_QueuedHandles_dtor(QueuedHandles* self)
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_dtor
 
-// @f4 0x141c9d2f0
+// @f4 0x141c9d2f0  bsmain/BSMaterialDB.cpp:238
 namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource {
 class BSShaderData;
 
@@ -759,13 +759,13 @@ namespace BSMaterialDB
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource
 
-// @f4 0x141c9d7c0
+// @f4 0x141c9d7c0  bsmain/BSMaterialDB.cpp:291
 // Does nothing (an empty override or callback).
 void BSMaterialDB_QueuedHandles_OnErrorImpl()
 {
 }
 
-// @f4 0x141c9d7d0
+// @f4 0x141c9d7d0  bsmain/BSMaterialDB.cpp:298
 namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask {
 struct Object {
     uint8_t unk00[0x78];
@@ -783,7 +783,7 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(Object* self)
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
 
-// @f4 0x141c9d800
+// @f4 0x141c9d800  bsmain/BSMaterialDB.cpp:37
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
@@ -792,13 +792,13 @@ void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apName)
 	return apThis;
 }
 
-// @f4 0x141c9d840
+// @f4 0x141c9d840  bsmain/BSMaterialDB.cpp:39
 // Does nothing (an empty override or callback).
 void BSMaterialDB_NameContext_dtor()
 {
 }
 
-// @f4 0x141c9d850
+// @f4 0x141c9d850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -806,7 +806,7 @@ unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsign
     return self;
 }
 
-// @f4 0x141c9d860
+// @f4 0x141c9d860  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -817,7 +817,7 @@ bool BSMaterialDB_lambda_f80d9ef2_operator_call(unsigned int* apValue, void** ap
 	return false;
 }
 
-// @f4 0x141c9d8e0
+// @f4 0x141c9d8e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMaterialDB_lambda_25672203_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -830,7 +830,7 @@ bool BSMaterialDB_lambda_25672203_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_BSMaterialDB_lambda_25672203_operator_call
 
-// @f4 0x141c9d950
+// @f4 0x141c9d950  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -841,7 +841,7 @@ bool BSMaterialDB_lambda_d3b361bb_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141c9d970
+// @f4 0x141c9d970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -856,7 +856,7 @@ bool BSMaterialDB_lambda_d3b361bb_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl
 
-// @f4 0x141c9d9c0
+// @f4 0x141c9d9c0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -867,7 +867,7 @@ bool BSMaterialDB_lambda_a4564b34_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141c9d9e0
+// @f4 0x141c9d9e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMaterialDB_lambda_a4564b34_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -879,7 +879,7 @@ bool BSMaterialDB_lambda_a4564b34_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSMaterialDB_lambda_a4564b34_helper_func_cdecl
 
-// @f4 0x141c9da50
+// @f4 0x141c9da50  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB {
 // Shader entry cache: a lock-free-read, open-addressed table of resource entries keyed by ID.
 // src: PC_PDB_2019 0x141c9da50
@@ -1088,7 +1088,7 @@ ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMat
 }
 }   // namespace ns_BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB
 
-// @f4 0x141c9dde0
+// @f4 0x141c9dde0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1301,7 +1301,7 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc
 
-// @f4 0x141c9e190
+// @f4 0x141c9e190  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd0b21bd {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1370,7 +1370,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSin
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd0b21bd
 
-// @f4 0x141c9e280
+// @f4 0x141c9e280  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203 {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -1427,7 +1427,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203
 
-// @f4 0x141c9e3a0
+// @f4 0x141c9e3a0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern "C" void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* db, void* handle);
@@ -1484,7 +1484,7 @@ uint32_t QueuedResourceList::DrainPending() {
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb
 
-// @f4 0x141c9e550
+// @f4 0x141c9e550  bsmain/BSQueuedResourceCollection.h:134
 namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_2 {
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>: queued resource collection (primary vtable
 // at +0, BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
@@ -1521,7 +1521,7 @@ BSQueuedResourceCollection_BSMaterialDB* ConstructBSQueuedResourceCollection_BSM
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_2
 
-// @f4 0x141c9e5a0
+// @f4 0x141c9e5a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSMaterialDB_48 {
 void BSTArrayBase_ctor(uint32_t*);
 
@@ -1537,7 +1537,7 @@ void* BSTArray_ctor_BSMaterialDB_48(Object* obj)
 }
 }   // namespace ns_BSTArray_ctor_BSMaterialDB_48
 
-// @f4 0x141c9e5d0
+// @f4 0x141c9e5d0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSShaderData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1568,7 +1568,7 @@ void* BSTObjectArena_ctor_BSShaderData(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BSShaderData
 
-// @f4 0x141c9e680
+// @f4 0x141c9e680  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ctor_BSMaterialDB_2 {
 void BSTArrayBase_ctor(uint32_t*);
 
@@ -1584,7 +1584,7 @@ void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 }
 }   // namespace ns_BSTSmallArray_ctor_BSMaterialDB_2
 
-// @f4 0x141c9e6b0
+// @f4 0x141c9e6b0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSShaderData {
 void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 
@@ -1607,7 +1607,7 @@ void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_BSShaderData
 
-// @f4 0x141c9e710
+// @f4 0x141c9e710  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BSMaterialDB(void* p);
@@ -1643,7 +1643,7 @@ Derived::Derived() {
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_ctor
 
-// @f4 0x141c9e780
+// @f4 0x141c9e780  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_BSMaterialDB {
 namespace BSMaterialDB
 {
@@ -1750,7 +1750,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141c9e880
+// @f4 0x141c9e880  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData {
 struct Entry {
     int64_t f00;
@@ -1805,7 +1805,7 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData
 
-// @f4 0x141c9ea60
+// @f4 0x141c9ea60  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x20000];
@@ -1831,7 +1831,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData()
     return this;
 }
 
-// @f4 0x141c9eaa0
+// @f4 0x141c9eaa0  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_BSShaderData {
 void* BSResource_DAP_Allocate(uint64_t size);
 
@@ -1871,7 +1871,7 @@ SlotTable::SlotTable()
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BSShaderData
 
-// @f4 0x141c9eb00
+// @f4 0x141c9eb00  bsresource/bsresourcestreamer.h:441
 namespace ns_BSResource_Streamer_ctor_BSShaderData {
 extern const uint32_t BSResource_Streamer_deadbeef_BSShaderData;    // the 0xDEADBEEF end-of-chain sentinel
 
@@ -1946,7 +1946,7 @@ Pool_BSResource_Streamer_ctor_BSShaderData::Pool_BSResource_Streamer_ctor_BSShad
 }
 }   // namespace ns_BSResource_Streamer_ctor_BSShaderData
 
-// @f4 0x141c9ec00
+// @f4 0x141c9ec00  bsresource/BSResourceEntryDB.h:436
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType {
 void BSFixedString_ctor_2(void* string, void* other);
 
@@ -1965,7 +1965,7 @@ Entry* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType(Entry* entry, v
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType
 
-// @f4 0x141c9ec30
+// @f4 0x141c9ec30  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB {
 
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
@@ -1983,7 +1983,7 @@ FlaggedHolder* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB(FlaggedHolder* s
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB
 
-// @f4 0x141c9ec60
+// @f4 0x141c9ec60  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2 {
 struct Object
 {
@@ -2005,7 +2005,7 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2(Object* desti
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2
 
-// @f4 0x141c9ecb0
+// @f4 0x141c9ecb0  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_RHandleType_BSShaderData {
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
@@ -2071,7 +2071,7 @@ Owner::~Owner()
 }
 }   // namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_2
 
-// @f4 0x141c9ed90
+// @f4 0x141c9ed90  bscore/BSTArray.inl:155
 void BSTArray_Clear_BSMaterialDB_48(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
@@ -2081,7 +2081,7 @@ void BSTArray_dtor_BSMaterialDB_48(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
 
-// @f4 0x141c9edb0
+// @f4 0x141c9edb0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSShaderData {
 struct QueueBlock {
     void* items[128];
@@ -2169,7 +2169,7 @@ void BSTSmallArray_dtor_BSMaterialDB_2(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_dtor_BSMaterialDB_2
 
-// @f4 0x141c9ef30
+// @f4 0x141c9ef30  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor {
 // src: RTTI identifies BSResource::EntryDB<BSMaterialDB::DBTraits>; BSFixedString destructor is in official symbols.
 // Reference: FNV hkfreelistallocator.cpp reverse destruction. This is a sparse ABI view; large tail offsets are measured from the target, not filler arrays.
@@ -2240,7 +2240,7 @@ Pool pool;~EntryDB();};}
 template<>BSResource::EntryDB<BSMaterialDB::DBTraits>::~EntryDB(){vtable=BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;{Pool* current=&pool;current->BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();Pool* context=current;for(unsigned __int64 i=32;i;--i)current->Drains().BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(&context);BSTSingletonSDMBase_pinstanceS_BSMaterialDB=0;StringEntry* end=current->StringEnd();for(int i=8191;i>=0;--i)(--end)->name.~BSFixedString();current->field80.BSResource_REntryCache_Clear_BSShaderData();BSResource_DAP_Deallocate(current->allocation);}BSResource_IEntryDB_dtor(this);}
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor
 
-// @f4 0x141c9eff0
+// @f4 0x141c9eff0  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_BSMaterialDB {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSResource_REntryCache_Clear_BSShaderData(void* self);
@@ -2267,7 +2267,7 @@ extern "C" void BSResource_EntryDBBase_dtor_BSMaterialDB(Cls* self)
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSMaterialDB
 
-// @f4 0x141c9f080
+// @f4 0x141c9f080  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BSShaderData {
 class NiAVObject {
 public:
@@ -2285,7 +2285,7 @@ void BSResource_REntryCache_dtor_BSShaderData(NiAVObject* object)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BSShaderData
 
-// @f4 0x141c9f0a0
+// @f4 0x141c9f0a0  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_BSShaderData {
 void BSFixedString_dtor(void* string);
 
@@ -2310,7 +2310,7 @@ void BSResource_Streamer_dtor_BSShaderData(Table* table)
 }
 }   // namespace ns_BSResource_Streamer_dtor_BSShaderData
 
-// @f4 0x141c9f0e0
+// @f4 0x141c9f0e0  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_2 {
 // src: PDB 1.10.155
 struct BSMaterialEntry;
@@ -2369,7 +2369,7 @@ void BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB(MaterialEntryHandl
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_2
 
-// @f4 0x141c9f140
+// @f4 0x141c9f140  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_BSShaderData {
 // src: PC_PDB_2019 0x141c9f140
 
@@ -2741,7 +2741,7 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_scalar_deleting_dtor
 
-// @f4 0x141c9f5c0
+// @f4 0x141c9f5c0  bsresource/bsresourceentrycache.h:534
 namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2802,7 +2802,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData
 
-// @f4 0x141c9f670
+// @f4 0x141c9f670  bsresource/bsresourceentrycache.h:254
 namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData {
 struct Key {
     uint32_t a;
@@ -2844,7 +2844,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData
 
-// @f4 0x141c9f6f0
+// @f4 0x141c9f6f0  bsresource/bsresourceentrycache.h:548
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2909,7 +2909,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData
 
-// @f4 0x141c9f7a0
+// @f4 0x141c9f7a0  bsresource/bsresourceentrycache.h:275
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData {
 struct Key {
     uint32_t a;
@@ -2951,7 +2951,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData
 
-// @f4 0x141c9f820
+// @f4 0x141c9f820  bsresource/bsresourceentrycache.h:562
 namespace ns_BSResource_REntryCache_AcquireIfExist_BSShaderData {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -2999,7 +2999,7 @@ void Lock::WithReadLock(void* arg) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_BSShaderData
 
-// @f4 0x141c9f8d0
+// @f4 0x141c9f8d0  bsresource/bsresourceentrycache.h:296
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSShaderData {
 struct Key
 {
@@ -3037,7 +3037,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(void* a_map, const
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSShaderData
 
-// @f4 0x141c9f950
+// @f4 0x141c9f950  bsresource/bsresourceentrycache.h:92
 namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -3083,7 +3083,7 @@ void BSResource_REntryCache_AcquireReadCtrl_BSShaderData(volatile long* lock, ui
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSShaderData
 
-// @f4 0x141c9f9e0
+// @f4 0x141c9f9e0  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3111,7 +3111,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_BSShaderData(Ctrl* apCtrl, BSSafeSl
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSShaderData
 
-// @f4 0x141c9fb60
+// @f4 0x141c9fb60  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSMaterialDB_48 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -3188,7 +3188,7 @@ uint32_t Unknown::BSTArray_Add_BSMaterialDB_48(Unknown_Item& amValue)
 }
 }   // namespace ns_BSTArray_Add_BSMaterialDB_48
 
-// @f4 0x141c9fc10
+// @f4 0x141c9fc10  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSShaderData {
 void** BSTObjectArena_Reserve_BSShaderData(PointerBlockPool* pool);
 
@@ -3202,7 +3202,7 @@ uint32_t BSTObjectArena_Add_BSShaderData(PointerBlockPool* pool, void* const* ar
 }
 }   // namespace ns_BSTObjectArena_Add_BSShaderData
 
-// @f4 0x141c9fc80
+// @f4 0x141c9fc80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMaterialDB_48 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -3229,7 +3229,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSMaterialDB_2()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSMaterialDB_48
 
-// @f4 0x141c9fcd0
+// @f4 0x141c9fcd0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_BSShaderData {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -3260,7 +3260,7 @@ Cursor* BSTObjectArena_Begin_BSShaderData(Container* container, Cursor* result)
 }
 }   // namespace ns_BSTObjectArena_Begin_BSShaderData
 
-// @f4 0x141c9fd40
+// @f4 0x141c9fd40  bsresource/BSResourceEntryDB.h:1664
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt {
 struct Node;
 
@@ -3300,7 +3300,7 @@ bool Owner::BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt(Node* arNameID,
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt
 
-// @f4 0x141c9fdb0
+// @f4 0x141c9fdb0  bsresource/BSResourceEntryDB.h:830
 namespace ns_BSResource_EntryDBBase_CachedGetAt_BSMaterialDB {
 // BSResource_EntryDBBase_CachedGetAt_BSMaterialDB: finds the object for a key in the owner's table (BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData or, when the flag is clear,
 // BSResource_REntryCache_AcquireIfAvail_BSShaderData), stores it through the given pointer and returns whether there is one. The owner, its table and the
@@ -3331,7 +3331,7 @@ bool TableOwner::BSResource_EntryDBBase_CachedGetAt_BSMaterialDB(void* arNameID,
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSMaterialDB
 
-// @f4 0x141c9fe00
+// @f4 0x141c9fe00  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSMaterialDB {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSShaderData(void* apQueue, EntryNode* apEntry);
@@ -3371,7 +3371,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BSMaterialDB
 
-// @f4 0x141c9fe50
+// @f4 0x141c9fe50  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CancelLoads {
 struct Object;
 
@@ -3389,7 +3389,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CancelLoads
 
-// @f4 0x141c9ff30
+// @f4 0x141c9ff30  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSShaderData {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
@@ -3461,7 +3461,7 @@ void BSTObjectArena_Clear_BSShaderData(ObjectArena* arena, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_Clear_BSShaderData
 
-// @f4 0x141ca0080
+// @f4 0x141ca0080  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -3483,7 +3483,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData
 
-// @f4 0x141ca00c0
+// @f4 0x141ca00c0  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3553,7 +3553,7 @@ void BSResource_REntryCache_Clear_BSShaderData(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_BSShaderData
 
-// @f4 0x141ca01a0
+// @f4 0x141ca01a0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSShaderData {
 // A block of queued pointers; the link to the next block follows the items.
 struct QueueBlock
@@ -3606,7 +3606,7 @@ void BlockQueue::BSTObjectArena_ClearFront_BSShaderData(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSShaderData
 
-// @f4 0x141ca0240
+// @f4 0x141ca0240  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BSShaderData {
 struct HeapObject {
     uint8_t field_00[0x18];
@@ -3638,7 +3638,7 @@ HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* arID)
 }
 }   // namespace ns_BSResource_REntryCache_Create_BSShaderData
 
-// @f4 0x141ca02c0
+// @f4 0x141ca02c0  bsresource/BSResourceEntryDB.h:1604
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Demand {
 // The owner whose +0x100 list is forwarded.  src: reasoned name
 struct Owner {
@@ -3655,7 +3655,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_Demand(Owner* self, void* arNameID
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Demand
 
-// @f4 0x141ca02f0
+// @f4 0x141ca02f0  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData {
 struct BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData_Owner
 {
@@ -3705,7 +3705,7 @@ found:
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData
 
-// @f4 0x141ca0400
+// @f4 0x141ca0400  bsresource/BSResourceEntryDB.h:1078
 namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType {
 void BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
@@ -3715,7 +3715,7 @@ void BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType(unsigne
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType
 
-// @f4 0x141ca0430
+// @f4 0x141ca0430  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSMaterialDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
@@ -3795,7 +3795,7 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* apN
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSMaterialDB
 
-// @f4 0x141ca05f0
+// @f4 0x141ca05f0  bsmain/BSQueuedResourceCollection.h:237
 namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2 {
 void BSTArray_Clear_BSMaterialDB_48(void*, bool);
 
@@ -3805,7 +3805,7 @@ void BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2(void* apArg1)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2
 
-// @f4 0x141ca0600
+// @f4 0x141ca0600  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(void* apThis, void* apOut);
 
@@ -3817,7 +3817,7 @@ void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2(char* apThis)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2
 
-// @f4 0x141ca0620
+// @f4 0x141ca0620  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2 {
 struct UnkTarget
 {
@@ -3899,13 +3899,13 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2(UnkSlotList* 
 }
 }   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2
 
-// @f4 0x141ca06c0
+// @f4 0x141ca06c0  bsresource/BSResourceEntryDB.h:1371
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoLoadIfSameOrBetter {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB(char*, int, unsigned char);
 void BSResource_EntryDB_BSMaterialDB_DBTraits_DoLoadIfSameOrBetter(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB(self + 0x100, aPriority, 1); }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoLoadIfSameOrBetter
 
-// @f4 0x141ca06d0
+// @f4 0x141ca06d0  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo {
 struct Object;
 
@@ -3923,7 +3923,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo
 
-// @f4 0x141ca06e0
+// @f4 0x141ca06e0  bsmain/BSQueuedResourceCollection.h:213
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(void* apThis, int* apValue);
 
@@ -3934,7 +3934,7 @@ void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2(void* apThis, void* a
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2
 
-// @f4 0x141ca0700
+// @f4 0x141ca0700  bsmain/BSQueuedResourceCollection.h:230
 namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2 {
 struct Object
 {
@@ -3955,7 +3955,7 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2(Object* objec
 }
 }   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2
 
-// @f4 0x141ca0810
+// @f4 0x141ca0810  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases {
 void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(void* object, char** base);
 
@@ -3973,7 +3973,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases(Object* object)
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases
 
-// @f4 0x141ca0840
+// @f4 0x141ca0840  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(void* apThis, void* apOut);
 
@@ -3985,7 +3985,7 @@ void BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2(char* apThis)
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2
 
-// @f4 0x141ca0860
+// @f4 0x141ca0860  bsresource/BSResourceEntryDB.h:1737
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget {
 struct Arg1;
 
@@ -4005,7 +4005,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_Forget(unsigned __int64 auiArg0, A
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget
 
-// @f4 0x141ca0890
+// @f4 0x141ca0890  bsmain/BSQueuedResourceCollection.h:182
 namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_2 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
@@ -4034,7 +4034,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_2
 
-// @f4 0x141ca08e0
+// @f4 0x141ca08e0  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BSMaterialDB {
 struct Handle {
     void* value;
@@ -4076,7 +4076,7 @@ bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* arNameID, 
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSMaterialDB
 
-// @f4 0x141ca09a0
+// @f4 0x141ca09a0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSMaterialDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -4091,7 +4091,7 @@ void BSTSingletonSDM_InitSDM_BSMaterialDB()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSMaterialDB
 
-// @f4 0x141ca09d0
+// @f4 0x141ca09d0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -4106,7 +4106,7 @@ void BSTSingletonSDMBase_InitSDM_BSMaterialDB()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialDB
 
-// @f4 0x141ca0a00
+// @f4 0x141ca0a00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSMaterialDB {
 // BSResource::EntryDB<BSMaterialDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSMaterialDB_DBTraits {
@@ -4132,7 +4132,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSMaterialDB
 
-// @f4 0x141ca0a30
+// @f4 0x141ca0a30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSMaterialDB {
 // BSResource::EntryDB<BSMaterialDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSMaterialDB_DBTraits {
@@ -4158,7 +4158,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSMaterialDB
 
-// @f4 0x141ca0a70
+// @f4 0x141ca0a70  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -4167,7 +4167,7 @@ void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 }
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData
 
-// @f4 0x141ca0a80
+// @f4 0x141ca0a80  bsmain/BSQueuedResourceCollection.h:244
 namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData {
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData()
@@ -4175,7 +4175,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData()
 }
 }   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData
 
-// @f4 0x141ca0a90
+// @f4 0x141ca0a90  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSShaderData {
 void* BSTObjectArena_PageEnd_BSShaderData(void* apPage)
 {
@@ -4183,7 +4183,7 @@ void* BSTObjectArena_PageEnd_BSShaderData(void* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEnd_BSShaderData
 
-// @f4 0x141ca0aa0
+// @f4 0x141ca0aa0  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_BSShaderData {
 void* BSTObjectArena_PageEndT_BSShaderData(void* apPage)
 {
@@ -4191,7 +4191,7 @@ void* BSTObjectArena_PageEndT_BSShaderData(void* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEndT_BSShaderData
 
-// @f4 0x141ca0f30
+// @f4 0x141ca0f30  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BSShaderData {
 struct TrackedTreeObj {
     uint32_t fields0[3];
@@ -4265,7 +4265,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHe
 }
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BSShaderData
 
-// @f4 0x141ca10d0
+// @f4 0x141ca10d0  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB {
 namespace BSResource {
 
@@ -4331,7 +4331,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB
 
-// @f4 0x141ca11e0
+// @f4 0x141ca11e0  bsresource/bsresourceentrycache.h:725
 namespace ns_BSResource_REntryCache_Remove_BSShaderData {
 // addr: 0x14036ea70
 // src: PC_PDB_2019 0x14036ea70
@@ -4417,7 +4417,7 @@ void LocalREntryCache::BSResource_REntryCache_Remove_BSShaderData(Entry* apEntry
 }
 }   // namespace ns_BSResource_REntryCache_Remove_BSShaderData
 
-// @f4 0x141ca12b0
+// @f4 0x141ca12b0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderData {
 struct Entry
 {
@@ -4470,7 +4470,7 @@ void BSTObjectArena_RemoveHeadPage_BSShaderData(List* list, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderData
 
-// @f4 0x141ca1330
+// @f4 0x141ca1330  bsresource/bsresourceentrycache.h:881
 namespace ns_BSResource_REntryCache_RemoveTombstones_BSShaderData {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
@@ -4631,7 +4631,7 @@ void BSTScatterTable::RehashClearTombstones() {
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_BSShaderData
 
-// @f4 0x141ca15b0
+// @f4 0x141ca15b0  bsresource/bsresourceentry.h:207
 namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData {
 class NiTexture;
 
@@ -4679,7 +4679,7 @@ EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSShaderData()
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData
 
-// @f4 0x141ca1600
+// @f4 0x141ca1600  bsresource/bsresourceentry.h:223
 namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -4746,7 +4746,7 @@ BSResource::Entry<BGSCombinedCellGeometryDB::Data*,
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData
 
-// @f4 0x141ca1650
+// @f4 0x141ca1650  bsresource/BSResourceEntryDB.h:1429
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Request {
 struct Object
 {
@@ -4769,7 +4769,7 @@ uint32_t BSResource_EntryDB_BSMaterialDB_DBTraits_Request(Object* object, uint64
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Request
 
-// @f4 0x141ca16a0
+// @f4 0x141ca16a0  bsresource/BSResourceEntryDB.h:877
 namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData {
 struct Container {
     char field_00[0x80];
@@ -4812,7 +4812,7 @@ int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* 
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData
 
-// @f4 0x141ca17a0
+// @f4 0x141ca17a0  bsresource/BSResourceEntryDB.h:1001
 namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType {
 struct ResourceManager;
 struct ResourceRequest;
@@ -4831,7 +4831,7 @@ uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(Re
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType
 
-// @f4 0x141ca17d0
+// @f4 0x141ca17d0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BSShaderData {
 extern "C" void BSFixedString_ctor_2(void* dst, const void* src);
 
@@ -4909,7 +4909,7 @@ extern "C" bool BSResource_Streamer_Request_BSShaderData(LocalSr::Streamer* self
 }
 }   // namespace ns_BSResource_Streamer_Request_BSShaderData
 
-// @f4 0x141ca18d0
+// @f4 0x141ca18d0  bsresource/BSResourceEntryDB.h:696
 namespace ns_BSResource_EntryDBBase_RequestEntry_BSMaterialDB {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
 void BSResource_RHandleType_operator_assign_BSShaderData(void* other, uint64_t key);
@@ -4927,7 +4927,7 @@ int BSResource_EntryDBBase_RequestEntry_BSMaterialDB(void* object, void* apNameT
 }
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BSMaterialDB
 
-// @f4 0x141ca1960
+// @f4 0x141ca1960  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -5158,7 +5158,7 @@ void BSResource_Streamer_Reschedule_BSShaderData(Streamer* queue, unsigned aOld,
 }
 }   // namespace ns_BSResource_Streamer_Reschedule_BSShaderData
 
-// @f4 0x141ca1d50
+// @f4 0x141ca1d50  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSShaderData {
 struct SlotQueue {
     char pad[0x10];
@@ -5199,7 +5199,7 @@ void** BSTObjectArena_Reserve_BSShaderData(SlotQueue* queue)
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSShaderData
 
-// @f4 0x141ca1de0
+// @f4 0x141ca1de0  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_BSShaderData {
 struct TreeNode {
     uint64_t keyHi;
@@ -5244,7 +5244,7 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_BSShaderData
 
-// @f4 0x141ca1ea0
+// @f4 0x141ca1ea0  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BSShaderData {
 struct TreeKey {
     uint64_t high;
@@ -5304,7 +5304,7 @@ TreeNode* BSTIntrusiveRBTree_Search_BSShaderData(TreeNode* apTreeRoot, const Tre
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BSShaderData
 
-// @f4 0x141ca1fd0
+// @f4 0x141ca1fd0  bsresource/bsresourceentrycache.h:814
 namespace ns_BSResource_REntryCache_Search_BSShaderData {
 struct HashKey
 {
@@ -5359,7 +5359,7 @@ HashKey** BSResource_REntryCache_Search_BSShaderData(HashTable* table, const Has
 }
 }   // namespace ns_BSResource_REntryCache_Search_BSShaderData
 
-// @f4 0x141ca20d0
+// @f4 0x141ca20d0  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -5403,7 +5403,7 @@ bool LockWord::BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData(ui
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData
 
-// @f4 0x141ca21a0
+// @f4 0x141ca21a0  bsresource/BSResourceEntryDB.h:1377
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush {
 // Returns a null pointer.
 void *BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush()
@@ -5412,7 +5412,7 @@ void *BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush()
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush
 
-// @f4 0x142af43a0
+// @f4 0x142af43a0  bsmain/BSMaterialDB.cpp:111
 namespace ns_init_BSMaterialDB_MaterialIDBGEM {
 extern unsigned char BSMaterialDB_MaterialIDBGEM[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -5423,7 +5423,7 @@ void init_BSMaterialDB_MaterialIDBGEM()
 }
 }   // namespace ns_init_BSMaterialDB_MaterialIDBGEM
 
-// @f4 0x142af43c0
+// @f4 0x142af43c0  bsmain/BSMaterialDB.cpp:110
 namespace ns_init_BSMaterialDB_MaterialIDBGSM {
 extern unsigned char BSMaterialDB_MaterialIDBGSM[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);

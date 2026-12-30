@@ -11,7 +11,7 @@
 #include <xmmintrin.h>
 #include "types/hkClass.h"
 
-// @f4 0x141d7dda0
+// @f4 0x141d7dda0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -28,7 +28,7 @@ int32_t* hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve(hkArray32* sel
 }
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_reserve
 
-// @f4 0x141d7de00
+// @f4 0x141d7de00  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:442
 namespace ns_hkMultiMap_resizeTable_uint {
 // src: PC_PDB_2019 0x141d7de00 hkMultiMap<u32,u32,...>::resizeTable
 struct hkResult { int res; };
@@ -59,7 +59,7 @@ hkResult* hkMultiMap_resizeTable_uint(hkMultiMapU32* self, hkResult* ret, int ne
 }
 }   // namespace ns_hkMultiMap_resizeTable_uint
 
-// @f4 0x141d7df20
+// @f4 0x141d7df20  Havok/common/base/types/hkrefptr.inl:139
 
 // src: Havok 2014.1.0 SDK
 namespace hkAtomic {
@@ -94,7 +94,7 @@ void hkRefPtr<TYPE>::setAndDontIncrementRefCount(TYPE* e) {
 
 template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject* e);
 
-// @f4 0x141d7df90
+// @f4 0x141d7df90  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hclBSWorld
@@ -134,7 +134,7 @@ void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(hclBSWorld** slot, hclBSWor
     *slot = object;
 }
 
-// @f4 0x141d7e000
+// @f4 0x141d7e000  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkTaskQueue
@@ -174,7 +174,7 @@ void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(hkTaskQueue** slot, hkTask
     *slot = object;
 }
 
-// @f4 0x141d7e070
+// @f4 0x141d7e070  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hkbnpPhysicsInterface
@@ -214,7 +214,7 @@ void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(hkbnpPhysicsInte
     *slot = object;
 }
 
-// @f4 0x141d7e0e0
+// @f4 0x141d7e0e0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class hknpBSWorld
@@ -254,7 +254,7 @@ void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(hknpBSWorld** slot, hknpBS
     *slot = object;
 }
 
-// @f4 0x141d7e150
+// @f4 0x141d7e150  Havok/common/base/types/hkrefptr.inl:139
 struct hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -285,7 +285,7 @@ void hkRefPtr_hknpBroadPhaseConfig_setAndDontIncrementRefCount(hkRefPtr_hknpBroa
     pointer->object = object;
 }
 
-// @f4 0x141d7e280
+// @f4 0x141d7e280  Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary.inl:19
 namespace ns_hknpBodyQualityLibrary_updateEntry {
 struct hknpBodyQualityId {
     unsigned char m_value;
@@ -369,7 +369,7 @@ void hknpBodyQualityLibrary::updateEntry(hknpBodyQualityId id, const hknpBodyQua
 }
 }   // namespace ns_hknpBodyQualityLibrary_updateEntry
 
-// @f4 0x142af73f0
+// @f4 0x142af73f0  bshavok/bhkWorld.cpp:457
 namespace ns_init_bhkTaskSchedule_TaskArrayLock {
 extern unsigned char bhkTaskSchedule_TaskArrayLock[];
 extern unsigned char atexit_bhkTaskSchedule_TaskArrayLock[];
@@ -384,7 +384,7 @@ void init_bhkTaskSchedule_TaskArrayLock()
 }
 }   // namespace ns_init_bhkTaskSchedule_TaskArrayLock
 
-// @f4 0x142af7420
+// @f4 0x142af7420  bshavok/bhkWorld.cpp:462
 namespace ns_init_bhkTaskSchedule_TasksAvailSema {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -402,7 +402,7 @@ void init_bhkTaskSchedule_TasksAvailSema()
 }
 }   // namespace ns_init_bhkTaskSchedule_TasksAvailSema
 
-// @f4 0x142af7450
+// @f4 0x142af7450  bshavok/bhkWorld.cpp:744
 namespace ns_init_bhkWorld_WindActionPoolA {
 extern unsigned char bhkWorld_WindActionPoolA[];
 extern unsigned char bhkWorld_WindActionPoolA_iSize[];
@@ -419,7 +419,7 @@ void init_bhkWorld_WindActionPoolA()
 }
 }   // namespace ns_init_bhkWorld_WindActionPoolA
 
-// @f4 0x142af7480
+// @f4 0x142af7480  bshavok/bhkWorld.cpp:748
 namespace ns_init_bhkWorld_bFindContactPointsOnAddS {
 
 
@@ -443,7 +443,7 @@ void InitINISetting_bFindContactPointsOnAdd_HAVOK()
 }
 }   // namespace ns_init_bhkWorld_bFindContactPointsOnAddS
 
-// @f4 0x142af74e0
+// @f4 0x142af74e0  bshavok/bhkWorld.cpp:123
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkWorld_ms_RTTI;
@@ -456,7 +456,7 @@ void init_bhkWorld_ms_RTTI()
     NiRTTI_ctor(&bhkWorld_ms_RTTI, "bhkWorld", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142af7500
+// @f4 0x142af7500  bshavok/bhkWorld.cpp:528
 namespace ns_init_BSClothJobs_ClothJobA {
 void atexit_BSClothJobs_ClothJobA();
 void atexit_atonexit(void (*cleanup)());
@@ -468,7 +468,7 @@ void init_BSClothJobs_ClothJobA()
 }
 }   // namespace ns_init_BSClothJobs_ClothJobA
 
-// @f4 0x142af7510
+// @f4 0x142af7510  bshavok/bhkWorld.cpp:3018
 namespace ns_init_DeferredPhysicsWorld_CommandA {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -487,7 +487,7 @@ void init_DeferredPhysicsWorld_CommandA()
 }
 }   // namespace ns_init_DeferredPhysicsWorld_CommandA
 
-// @f4 0x142af7540
+// @f4 0x142af7540  bshavok/bhkWorld.cpp:216
 extern unsigned char TheadLocalColObjDeferredReleaseA[];
 extern unsigned char TheadLocalColObjDeferredReleaseA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -502,7 +502,7 @@ void init_TheadLocalColObjDeferredReleaseA()
     atexit_atonexit(atexit_TheadLocalColObjDeferredReleaseA);
 }
 
-// @f4 0x142af7570
+// @f4 0x142af7570  bshavok/bhkWorld.cpp:3061
 extern uint32_t DeferredPhysicsWorld_ThreadRegisterationLock_uiLockCount;
 
 void init_DeferredPhysicsWorld_ThreadRegisterationLock()
@@ -510,7 +510,7 @@ void init_DeferredPhysicsWorld_ThreadRegisterationLock()
     DeferredPhysicsWorld_ThreadRegisterationLock_uiLockCount = 0;
 }
 
-// @f4 0x142af7580
+// @f4 0x142af7580  bshavok/bhkWorld.cpp:141
 namespace ns_init_bDebugMultithreaded {
 
 
@@ -534,7 +534,7 @@ void InitINISetting_bDebugMultithreaded_HAVOK()
 }
 }   // namespace ns_init_bDebugMultithreaded
 
-// @f4 0x142af75e0
+// @f4 0x142af75e0  bshavok/bhkWorld.cpp:148
 namespace ns_init_bEnableContactCaching {
 
 
@@ -558,7 +558,7 @@ void InitINISetting_bEnableContactCaching_HAVOK()
 }
 }   // namespace ns_init_bEnableContactCaching
 
-// @f4 0x142af7640
+// @f4 0x142af7640  bshavok/bhkWorld.cpp:108
 namespace ns_init_bEnableThreadSafetyChecks {
 extern unsigned tls_index;                        // _tls_index
 extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // game-settings collection pointer
@@ -589,7 +589,7 @@ __int64 init_bEnableThreadSafetyChecks()
 }
 }   // namespace ns_init_bEnableThreadSafetyChecks
 
-// @f4 0x142af76a0
+// @f4 0x142af76a0  bshavok/bhkWorld.cpp:144
 namespace ns_init_bUseWorldLockS {
 
 
@@ -613,7 +613,7 @@ void InitINISetting_bUseWorldLock_HAVOK()
 }
 }   // namespace ns_init_bUseWorldLockS
 
-// @f4 0x142af7700
+// @f4 0x142af7700  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkWorld {
 extern float fHk2BSScaleSC_bhkWorld;
 extern float fBS2HkScaleSC_bhkWorld;
@@ -624,7 +624,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkWorld()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkWorld
 
-// @f4 0x142af7870
+// @f4 0x142af7870  bshavok/bhkWorld.cpp:177
 namespace ns_init_spBodyQualityLibrary {
 void atexit_spBodyQualityLibrary();
 void atexit_atonexit(void (*cleanup)());
@@ -636,7 +636,7 @@ void init_spBodyQualityLibrary()
 }
 }   // namespace ns_init_spBodyQualityLibrary
 
-// @f4 0x142af7880
+// @f4 0x142af7880  bshavok/bhkWorld.cpp:543
 namespace ns_init_BSClothJobs_uNumSimSettleSteps {
 
 
@@ -660,7 +660,7 @@ void InitINISetting_uNumSimSettleSteps_Cloth()
 }
 }   // namespace ns_init_BSClothJobs_uNumSimSettleSteps
 
-// @f4 0x142af78e0
+// @f4 0x142af78e0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkWorld;
 extern float vBS2HkScaleSC_bhkWorld;
 extern float vBS2HkScaleSC_m128_f32_1_bhkWorld;

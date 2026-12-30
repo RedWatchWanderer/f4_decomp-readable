@@ -16,7 +16,7 @@
 #include "types/hkbBehaviorGraphStringData.h"
 #include "types/hkbEventInfo.h"
 
-// @f4 0x1419af870
+// @f4 0x1419af870  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:26
 class hkbBehaviorGraphData {
 public:
     void setStringData(hkbBehaviorGraphStringData* stringData);
@@ -41,7 +41,7 @@ void hkbBehaviorGraphData::setStringData(hkbBehaviorGraphStringData* stringData)
     m_stringData = stringData;
 }
 
-// @f4 0x1419afa20
+// @f4 0x1419afa20  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:49
 namespace ns_hkbBehaviorGraphData_removeLastVariable {
 struct hkbRoleAttribute
 {
@@ -152,7 +152,7 @@ void hkbBehaviorGraphData::removeLastVariable()
 }
 }   // namespace ns_hkbBehaviorGraphData_removeLastVariable
 
-// @f4 0x1419afe50
+// @f4 0x1419afe50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419afe50)
 
@@ -167,7 +167,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419afeb0
+// @f4 0x1419afeb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -197,7 +197,7 @@ void hkArray_hkbEventInfo_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419aff30
+// @f4 0x1419aff30  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbBehaviorGraphStringData_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -235,7 +235,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbBehaviorGraphStringData_dtor
 
-// @f4 0x1419aff90
+// @f4 0x1419aff90  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -250,7 +250,7 @@ void hkbBehaviorGraphData_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419affe0
+// @f4 0x1419affe0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -304,7 +304,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbBehaviorGraphData_scalar_deleting_dtor
 
-// @f4 0x1419b00e0
+// @f4 0x1419b00e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbVariableBounds_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -332,7 +332,7 @@ void hkArrayBase_hkbVariableBounds_clearAndDeallocate(ValueBuffer* buffer, hkMem
 }
 }   // namespace ns_hkArrayBase_hkbVariableBounds_clearAndDeallocate
 
-// @f4 0x1419b0140
+// @f4 0x1419b0140  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate {
 
 
@@ -360,7 +360,7 @@ void hkArrayBase<hkbEventInfo>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate
 
-// @f4 0x1419b01b0
+// @f4 0x1419b01b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419b01b0)
 
@@ -375,7 +375,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419b0210
+// @f4 0x1419b0210  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -405,7 +405,7 @@ void hkArray_hkbEventInfo_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffe
 }
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419b03d0
+// @f4 0x1419b03d0  Havok/behavior/behavior/variables/hkbVariableValueSet.inl:139
 namespace ns_hkbVariableValueSet_removeLastObject {
 // Removing the last object variable of a behavior variable value set: its word value gives the variant entry, which
 // is released and removed (the last entry moves into its place), then the word value itself is removed.

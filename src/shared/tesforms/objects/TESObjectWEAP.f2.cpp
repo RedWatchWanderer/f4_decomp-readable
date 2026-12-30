@@ -17,7 +17,7 @@
 #include "types/TBO_InstanceData.h"
 #include "enums/WEAPON_RUMBLE_PATTERN.h"
 
-// @f4 0x140348370
+// @f4 0x140348370  shared/tesforms/objects/TESObjectWEAP.cpp:2915
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
 struct Cls {
     uint64_t unk00;
@@ -53,7 +53,7 @@ extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls*
 }
 }   // namespace ns_TESObjectWEAP_RangedData_operator_eq
 
-// @f4 0x140348cd0
+// @f4 0x140348cd0  shared/tesforms/objects/TESObjectWEAP.cpp:975
 namespace ns_TESObjectWEAP_InstanceData_operator_eq {
 class ActorValueInfo;
 class SpellItem;
@@ -180,7 +180,7 @@ bool TESObjectWEAP::InstanceData::operator==(const InstanceData& rhs) const {
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_operator_eq
 
-// @f4 0x140349150
+// @f4 0x140349150  shared/tesforms/objects/TESObjectWEAP.cpp:1033
 namespace ns_TESObjectWEAP_InstanceData_SetupBowData {
 // src: PC_PDB_2019 0x140349150
 // Copy the bow ranged data into the instance, allocating a default block first
@@ -271,7 +271,7 @@ void TESObjectWEAP::InstanceData::SetupBowData(const RangedData& arRangedData)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_SetupBowData
 
-// @f4 0x14034c910
+// @f4 0x14034c910  shared/tesforms/objects/TESObjectWEAP.cpp:2082
 namespace ns_TESObjectWEAP_SetIronSightFOV {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -346,7 +346,7 @@ void TESObjectWEAP::SetIronSightFOV(float afVal)
 }
 }   // namespace ns_TESObjectWEAP_SetIronSightFOV
 
-// @f4 0x14034ca00
+// @f4 0x14034ca00  shared/tesforms/objects/TESObjectWEAP.cpp:2936
 namespace ns_TESObjectWEAP_CalcSightsAdjustedFOV {
 extern float BGSZoomData_fDefaultFOVMult;     // "unset" sentinel
 extern float DEG_TO_RAD_TESObjectWEAP;
@@ -391,7 +391,7 @@ float TESObjectWEAP::TESObjectWEAP_CalcSightsAdjustedFOV(float afDefaultFOV, Ins
 }
 }   // namespace ns_TESObjectWEAP_CalcSightsAdjustedFOV
 
-// @f4 0x140352b60
+// @f4 0x140352b60  shared/tesforms/objects/TESObjectWEAP.cpp:338
 namespace ns_WeaponUtils_GetAnimationTimes {
 enum WeaponFlagBit {
   unusedInCombat = 6,
@@ -515,7 +515,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
 }
 }   // namespace ns_WeaponUtils_GetAnimationTimes
 
-// @f4 0x140357150
+// @f4 0x140357150  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_2a93d11d_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
@@ -581,7 +581,7 @@ void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_
 }
 }   // namespace ns_SetRangedData_lambda_2a93d11d_float
 
-// @f4 0x140357360
+// @f4 0x140357360  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_4275b6a0_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
@@ -647,7 +647,7 @@ void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_
 }
 }   // namespace ns_SetRangedData_lambda_4275b6a0_float
 
-// @f4 0x140357470
+// @f4 0x140357470  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_434967b2_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
@@ -713,7 +713,7 @@ void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_
 }
 }   // namespace ns_SetRangedData_lambda_434967b2_float
 
-// @f4 0x140357680
+// @f4 0x140357680  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_8727fdf5_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
@@ -779,7 +779,7 @@ void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_
 }
 }   // namespace ns_SetRangedData_lambda_8727fdf5_float
 
-// @f4 0x140357990
+// @f4 0x140357990  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_e6c73420_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
@@ -845,7 +845,7 @@ void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_
 }
 }   // namespace ns_SetRangedData_lambda_e6c73420_float
 
-// @f4 0x140357aa0
+// @f4 0x140357aa0  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_e82e9064_float {
 class HeapManager;
 

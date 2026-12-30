@@ -37,7 +37,7 @@
 #include "types/NiTriStrips.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141dd5d30
+// @f4 0x141dd5d30  bshavok/bhkBipedOrientationController.cpp:16
 namespace ns_bhkBipedOrientationController_ctor {
 extern "C" void* bhkICharOrientationController_vftable;
 extern "C" void* bhkBipedOrientationController_vftable;
@@ -62,7 +62,7 @@ extern "C" bhkICharOrientationController* bhkBipedOrientationController_ctor(bhk
 }
 }   // namespace ns_bhkBipedOrientationController_ctor
 
-// @f4 0x141dd5d80
+// @f4 0x141dd5d80  bshavok/bhkBipedOrientationController.cpp:19
 namespace ns_bhkBipedOrientationController_dtor {
 struct bhkBipedOrientationController;
 
@@ -83,7 +83,7 @@ void bhkBipedOrientationController_dtor(bhkBipedOrientationController* apThis)
 }
 }   // namespace ns_bhkBipedOrientationController_dtor
 
-// @f4 0x141dd5e30
+// @f4 0x141dd5e30  bshavok/bhkBipedOrientationController.cpp:141
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 2 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -91,7 +91,7 @@ void bhkBipedOrientationController_UpdateSupportQueryLocationsImpl(bhkBipedOrien
 {
 }
 
-// @f4 0x141dd5e40
+// @f4 0x141dd5e40  bshavok/bhkBipedOrientationController.cpp:147
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 3 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -99,14 +99,14 @@ void bhkBipedOrientationController_AddToClosestSupportImpl(bhkBipedOrientationCo
 {
 }
 
-// @f4 0x141dd5e50
+// @f4 0x141dd5e50  bshavok/bhkBipedOrientationController.cpp:157
 // Always returns -1.
 int32_t bhkBipedOrientationController_AdjustCastBasedOnSupportImpl()
 {
     return -1;
 }
 
-// @f4 0x141dd5e60
+// @f4 0x141dd5e60  bshavok/bhkBipedOrientationController.cpp:57
 namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl {
 // src: PC_PDB_2019 0x141dd5e60 (function name, parameter names, the local pos)
 // src: PDB 1.10.155 (class, member and virtual slot names and layouts of the stand-in types below); the vector code is
@@ -212,7 +212,7 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
 }
 }   // namespace ns_bhkBipedOrientationController_AdjustMovingBumpedObjectImpl
 
-// @f4 0x141dd5f30
+// @f4 0x141dd5f30  bshavok/bhkBipedOrientationController.cpp:168
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 6 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -220,7 +220,7 @@ void bhkBipedOrientationController_ApplyRotationForBumpedCharacterImpl(bhkBipedO
 {
 }
 
-// @f4 0x141dd5f40
+// @f4 0x141dd5f40  bshavok/bhkBipedOrientationController.cpp:181
 class bhkBipedOrientationController;
 
 bool bhkBipedOrientationController_IsContactPointTooHighImpl(const bhkBipedOrientationController*)
@@ -228,7 +228,7 @@ bool bhkBipedOrientationController_IsContactPointTooHighImpl(const bhkBipedOrien
     return true;
 }
 
-// @f4 0x141dd60f0
+// @f4 0x141dd60f0  bshavok/bhkBipedOrientationController.cpp:135
 class bhkBipedOrientationController;
 
 // src: RTTI (slot 9 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -236,7 +236,7 @@ void bhkBipedOrientationController_ResetSupportImpl(bhkBipedOrientationControlle
 {
 }
 
-// @f4 0x141dd6100
+// @f4 0x141dd6100  bshavok/bhkBipedOrientationController.cpp:130
 class bhkBipedOrientationController;
 
 bool bhkBipedOrientationController_IsReleasableImpl(const bhkBipedOrientationController*)
@@ -244,7 +244,7 @@ bool bhkBipedOrientationController_IsReleasableImpl(const bhkBipedOrientationCon
     return false;
 }
 
-// @f4 0x141dd6110
+// @f4 0x141dd6110  bscore/bstsingleton.h:173
 namespace ns_BSTSingletonSDM_ctor {
 struct Head {
     char bytes[0x8];
@@ -268,7 +268,7 @@ Interface* BSTSingletonSDM_ctor(Interface* object)
 }
 }   // namespace ns_BSTSingletonSDM_ctor
 
-// @f4 0x141dd6140
+// @f4 0x141dd6140  bscore/bstsingleton.h:85
 namespace ns_BSTSingletonSDMBase_ctor_bhkBipedOrientationController {
 struct Head {
     char bytes[0x8];
@@ -292,13 +292,13 @@ Interface* BSTSingletonSDMBase_ctor_bhkBipedOrientationController(Interface* obj
 }
 }   // namespace ns_BSTSingletonSDMBase_ctor_bhkBipedOrientationController
 
-// @f4 0x141dd6170
+// @f4 0x141dd6170  bscore/bstsingleton.h:209
 void* BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x141dd6180
+// @f4 0x141dd6180  bshavok/bhkICharOrientationController.h:62
 extern const char bhkICharOrientationController_vftable[];
 
 DispatchObject* bhkICharOrientationController_ctor(DispatchObject* self)
@@ -307,7 +307,7 @@ DispatchObject* bhkICharOrientationController_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141dd6190
+// @f4 0x141dd6190  bscore/bstsingleton.h:179
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void BSTSingletonSDM_dtor_bhkBipedOrientationController()
@@ -315,7 +315,7 @@ void BSTSingletonSDM_dtor_bhkBipedOrientationController()
     BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = 0;
 }
 
-// @f4 0x141dd61a0
+// @f4 0x141dd61a0  bscore/bstsingleton.h:92
 extern void* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void BSTSingletonSDMBase_dtor_bhkBipedOrientationController()
@@ -323,7 +323,7 @@ void BSTSingletonSDMBase_dtor_bhkBipedOrientationController()
     BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = 0;
 }
 
-// @f4 0x141dd61b0
+// @f4 0x141dd61b0  bscore/bstsingleton.h:210
 // Does nothing (an empty override or callback).
 void BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_dtor()
 {

@@ -26,7 +26,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x141c56f90
+// @f4 0x141c56f90  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:406
 namespace ns_NiParticleSystem_CopyMembers {
 
 class NiObject {
@@ -169,7 +169,7 @@ void NiParticleSystem::CopyMembers(NiParticleSystem *pkDest, NiCloningProcess &k
 }
 }   // namespace ns_NiParticleSystem_CopyMembers
 
-// @f4 0x141c57220
+// @f4 0x141c57220  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:488
 namespace ns_NiParticleSystem_LinkObject {
 
 class NiParticleSystem;
@@ -281,7 +281,7 @@ void NiParticleSystem::LinkObject(NiStream &kStream)
 }
 }   // namespace ns_NiParticleSystem_LinkObject
 
-// @f4 0x141c57610
+// @f4 0x141c57610  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:469
 namespace ns_NiParticleSystem_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -337,7 +337,7 @@ NiObject* NiParticleSystem::CreateObject()
 }
 }   // namespace ns_NiParticleSystem_CreateObject
 
-// @f4 0x141c576a0
+// @f4 0x141c576a0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:69
 namespace ns_NiParticleSystem_ctor_ushort {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned MemoryManager_Instance_uiinitFence;
@@ -428,7 +428,7 @@ NiParticleSystem::NiParticleSystem(unsigned short usMaxNumParticles, bool bHasCo
 }
 }   // namespace ns_NiParticleSystem_ctor_ushort
 
-// @f4 0x141c579f0
+// @f4 0x141c579f0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:212
 namespace ns_NiParticleSystem_AddModifier {
 
 

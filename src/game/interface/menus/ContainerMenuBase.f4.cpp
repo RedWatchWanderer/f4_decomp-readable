@@ -49,7 +49,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b09790
+// @f4 0x140b09790  game/interface/menus/ContainerMenuBase.cpp:94
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -329,7 +329,7 @@ void DisableHeavyItemsFunc::FindEncumbrance(BSPointerHandle<TESObjectREFR> arCon
 }
 }   // namespace ns_DisableHeavyItemsFunc_FindEncumbrance
 
-// @f4 0x140b09860
+// @f4 0x140b09860  game/interface/menus/ContainerMenuBase.cpp:535
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1073,7 +1073,7 @@ ContainerMenuBase::~ContainerMenuBase()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140b0a3a0
+// @f4 0x140b0a3a0  game/interface/menus/ContainerMenuBase.cpp:708
 namespace ns_ContainerMenuBase_Call {
 
 namespace Scaleform {
@@ -1376,7 +1376,7 @@ void ContainerMenuBase::Call(const Params& params) {
 }
 }   // namespace ns_ContainerMenuBase_Call
 
-// @f4 0x140b0ab50
+// @f4 0x140b0ab50  game/interface/menus/ContainerMenuBase.cpp:926
 namespace ns_ContainerMenuBase_ProcessEvent_InvInterfaceStateChangeEvent {
 namespace Scaleform {
 namespace GFx {
@@ -1629,7 +1629,7 @@ BSEventNotifyControl ContainerMenuBase::ProcessEvent(const InvInterfaceStateChan
 }
 }   // namespace ns_ContainerMenuBase_ProcessEvent_InvInterfaceStateChangeEvent
 
-// @f4 0x140b0ae40
+// @f4 0x140b0ae40  game/interface/menus/ContainerMenuBase.cpp:1109
 namespace ns_ContainerMenuBase_SetMessageBoxMode {
 class GFxValue;
 
@@ -1683,7 +1683,7 @@ void ContainerMenuBase::ContainerMenuBase_SetMessageBoxMode(bool aMessageBoxMode
 }
 }   // namespace ns_ContainerMenuBase_SetMessageBoxMode
 
-// @f4 0x140b0b840
+// @f4 0x140b0b840  game/interface/menus/ContainerMenuBase.cpp:1042
 namespace ns_ContainerMenuBase_InspectItem {
 namespace Scaleform {
 namespace GFx {
@@ -1890,7 +1890,7 @@ void ContainerMenuBase::InspectItem()
 }
 }   // namespace ns_ContainerMenuBase_InspectItem
 
-// @f4 0x140b0bca0
+// @f4 0x140b0bca0  game/interface/menus/ContainerMenuBase.cpp:856
 namespace ns_ContainerMenuBase_PopulateMenuObj {
 namespace Scaleform {
 namespace GFx {
@@ -2092,7 +2092,7 @@ void ContainerMenuBase::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInvento
 }
 }   // namespace ns_ContainerMenuBase_PopulateMenuObj
 
-// @f4 0x140b0be70
+// @f4 0x140b0be70  game/interface/menus/ContainerMenuBase.cpp:1072
 namespace ns_ContainerMenuBase_SetMenuSuppressed {
 namespace Scaleform {
 namespace GFx {
@@ -2213,7 +2213,7 @@ void ContainerMenuBase::SetMenuSuppressed(bool aSuppressed)
 }
 }   // namespace ns_ContainerMenuBase_SetMenuSuppressed
 
-// @f4 0x140b0bf90
+// @f4 0x140b0bf90  game/interface/menus/ContainerMenuBase.cpp:877
 namespace ns_ContainerMenuBase_UpdateEncumbranceAndCaps {
 namespace Scaleform {
 namespace GFx {
@@ -2433,7 +2433,7 @@ void ContainerMenuBase::UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDi
 }
 }   // namespace ns_ContainerMenuBase_UpdateEncumbranceAndCaps
 
-// @f4 0x140b0c110
+// @f4 0x140b0c110  game/interface/menus/ContainerMenuBase.cpp:1087
 namespace ns_ContainerMenuBase_UpdatePlayerHasJunk {
 namespace BSContainer
 {
@@ -2722,7 +2722,7 @@ void ContainerMenuBase::UpdatePlayerHasJunk()
 }
 }   // namespace ns_ContainerMenuBase_UpdatePlayerHasJunk
 
-// @f4 0x140b0c430
+// @f4 0x140b0c430  game/interface/menus/ContainerMenuBase.cpp:523
 #pragma push_macro("SF_INLINE")
 namespace ns_ContainerMenuBase_FXQuantityMenu_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -2982,7 +2982,7 @@ ContainerMenuBase::FXQuantityMenu::FXQuantityMenu(const BSGFxDisplayObject& arFl
 }   // namespace ns_ContainerMenuBase_FXQuantityMenu_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b0ca50
+// @f4 0x140b0ca50  game/interface/menus/ContainerMenuBase.cpp:264
 namespace ns_ContainerMenuBase_lambda_45b371ad_operator_call {
 // src: PC_PDB_2019 0x140b0ca50
 
@@ -3123,7 +3123,7 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
 }
 }   // namespace ns_ContainerMenuBase_lambda_45b371ad_operator_call
 
-// @f4 0x140b0d8d0
+// @f4 0x140b0d8d0  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3372,7 +3372,7 @@ int ContainerMenuBase_lambda_3dafc956_operator_call(const lambda_3dafc9562918b24
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b0dc60
+// @f4 0x140b0dc60  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3622,7 +3622,7 @@ int ContainerMenuBase_lambda_dfe16f1f_operator_call(const lambda_dfe16f1f34cd310
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b0e5e0
+// @f4 0x140b0e5e0  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_lambda_7fe1c1d2 {
 class TESBoundObject;
 
@@ -3894,7 +3894,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_lambda_7fe1c1d2
 
-// @f4 0x140b0e6d0
+// @f4 0x140b0e6d0  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_IValidFunc {
 class TESBoundObject;
 
@@ -4166,7 +4166,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_IValidFunc
 
-// @f4 0x140b0e9c0
+// @f4 0x140b0e9c0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_ae555a86 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4393,7 +4393,7 @@ template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ae555a86
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b0f180
+// @f4 0x140b0f180  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1 {
 struct Manager;
 struct Inner {
@@ -4451,7 +4451,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1
 
-// @f4 0x140b0f210
+// @f4 0x140b0f210  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3dafc956 {
 struct Manager;
 struct Inner {
@@ -4509,7 +4509,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3dafc956
 
-// @f4 0x140b0f2a0
+// @f4 0x140b0f2a0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f {
 struct Manager;
 struct Inner {
@@ -4567,7 +4567,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f
 
-// @f4 0x140b0f620
+// @f4 0x140b0f620  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_626af7a8 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4786,7 +4786,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_626af7a893d6016
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_626af7a8
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b0f870
+// @f4 0x140b0f870  game/interface/InventoryUserUIInterface.h:210
 namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_1726fa33 {
 namespace BSContainer
 {
@@ -4928,7 +4928,7 @@ void InventoryUserUIInterface::RemoveEntries(const F& arRemovalFunc)
 template void InventoryUserUIInterface::RemoveEntries<lambda_1726fa33ba5fe02f2861e3f0136c0e87>(const lambda_1726fa33ba5fe02f2861e3f0136c0e87& arRemovalFunc);
 }   // namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_1726fa33
 
-// @f4 0x140b0fab0
+// @f4 0x140b0fab0  game/interface/InventoryUserUIInterface.h:235
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -5047,19 +5047,19 @@ void InventoryUserUIInterface::UpdateInventory_Partial<ContainerMenuBase::IValid
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x142a83130
+// @f4 0x142a83130  game/interface/menus/ContainerMenuBase.cpp:56
 namespace ns_init_fUIHUDGlass_TranslateY {
 // src: PC_PDB_2019 0x142a83130: fUIHUDGlass_TranslateY. One definition, two functions: its dynamic initializer 0x142a83130 and its atexit
 // destructor 0x142bcbd50.
 SettingT<INISettingCollection> fUIHUDGlass_TranslateY("fUIHUDGlass_TranslateY:Interface", 350.0f);
 }   // namespace ns_init_fUIHUDGlass_TranslateY
 
-// @f4 0x142a83210
+// @f4 0x142a83210  game/interface/menus/ContainerMenuBase.cpp:54
 // src: PC_PDB_2019 0x142a83210: sHUDGlassMesh_Shadow. One definition, two functions: its dynamic initializer 0x142a83210 and its atexit
 // destructor 0x142bcbdd0.
 SettingT<INISettingCollection> sHUDGlassMesh_Shadow("sHUDGlassMesh_Shadow:Interface", "HUDShadow");
 
-// @f4 0x142a83270
+// @f4 0x142a83270  game/interface/menus/ContainerMenuBase.cpp:53
 namespace ns_init_sHUDGlassNif {
 // src: PC_PDB_2019 0x142a83270: sHUDGlassNif. One definition, two functions: its dynamic initializer 0x142a83270 and its atexit
 // destructor 0x142bcbe10.

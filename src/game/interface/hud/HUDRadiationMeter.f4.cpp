@@ -10,7 +10,7 @@
 #include "types/CurrentRadsDisplayMagnitude.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140aa7360
+// @f4 0x140aa7360  game/interface/hud/HUDRadiationMeter.cpp:39
 namespace ns_HUDRadiationMeter_ctor {
 class GFxObjectInterface;
 
@@ -148,7 +148,7 @@ HUDRadiationMeter::HUDRadiationMeter(const GFxValue& arFlashObject, void* apMemb
 }
 }   // namespace ns_HUDRadiationMeter_ctor
 
-// @f4 0x140aa75c0
+// @f4 0x140aa75c0  game/interface/hud/HUDRadiationMeter.cpp:67
 namespace ns_HUDRadiationMeter_UpdateRadsCounter {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -235,7 +235,7 @@ void HUDRadiationMeter::Update() {
 }
 }   // namespace ns_HUDRadiationMeter_UpdateRadsCounter
 
-// @f4 0x140aa8350
+// @f4 0x140aa8350  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -305,7 +305,7 @@ BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>::EventSource(void* mana
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor
 
-// @f4 0x140aa8400
+// @f4 0x140aa8400  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -375,14 +375,14 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >:
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude
 
-// @f4 0x142a80ee0
+// @f4 0x142a80ee0  game/interface/hud/HUDRadiationMeter.cpp:27
 namespace ns_init_uRadCounterFadeInDurationMS {
 // src: PC_PDB_2019 0x142a80ee0: uRadCounterFadeInDurationMS. One definition, two functions: its dynamic initializer 0x142a80ee0 and its atexit
 // destructor 0x142bcacc0.
 SettingT<INISettingCollection> uRadCounterFadeInDurationMS("uRadCounterFadeInDurationMS:Interface", 100u);
 }   // namespace ns_init_uRadCounterFadeInDurationMS
 
-// @f4 0x142a80f40
+// @f4 0x142a80f40  game/interface/hud/HUDRadiationMeter.cpp:28
 namespace ns_init_uRadCounterFadeOutDurationMS {
 // src: PC_PDB_2019 0x142a80f40: uRadCounterFadeOutDurationMS. One definition, two functions: its dynamic initializer 0x142a80f40 and its atexit
 // destructor 0x142bcad00.

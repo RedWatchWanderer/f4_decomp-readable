@@ -19,7 +19,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x142818510
+// @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
 struct BSLensFlareSpriteRenderData {
     char pad00[0x38];
@@ -36,7 +36,7 @@ void BSLensFlareSpriteRenderData_StartTextureLoad(BSLensFlareSpriteRenderData* o
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad
 
-// @f4 0x142818560
+// @f4 0x142818560  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:81
 namespace ns_BSLensFlareSpriteRenderData_FinishTextureLoad {
 // src: PC_PDB_2019 0x142818560
 
@@ -126,7 +126,7 @@ void BSLensFlareSpriteRenderData::FinishTextureLoad()
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_FinishTextureLoad
 
-// @f4 0x142819450
+// @f4 0x142819450  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:134
 namespace ns_BSImagespaceShaderLensFlare_ShutdownLensFlare {
 extern "C" {
 extern unsigned __int64 BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
@@ -186,7 +186,7 @@ void BSImagespaceShaderLensFlare_ShutdownLensFlare()
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_ShutdownLensFlare
 
-// @f4 0x142819510
+// @f4 0x142819510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:189
 extern "C" void ImageSpaceEffect_SetTexture(void* self, int a, void* b, int c);
 
 extern "C" void BSImagespaceShaderLensFlare_SetupStaticParameters(void* self)
@@ -196,7 +196,7 @@ extern "C" void BSImagespaceShaderLensFlare_SetupStaticParameters(void* self)
     ImageSpaceEffect_SetTexture(p + 0x118, 2, p + 0x320, 0);
 }
 
-// @f4 0x142819de0
+// @f4 0x142819de0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:386
 namespace ns_BSImagespaceShaderLensFlare_RenderLensFlareSprite {
 // src: PC_PDB_2019 0x142819de0
 // BSImagespaceShaderLensFlare::RenderLensFlareSprite
@@ -344,7 +344,7 @@ void BSImagespaceShaderLensFlare::RenderLensFlareSprite(const NiCamera& arCamera
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_RenderLensFlareSprite
 
-// @f4 0x142819f40
+// @f4 0x142819f40  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:362
 namespace ns_BSImagespaceShaderLensFlare_SetupRenderState {
 // Per-thread graphics state pointer (TLS offset 0xB20).  src: reasoned name
 extern "C" __declspec(thread) void* BSGraphics_pCurContext;
@@ -408,7 +408,7 @@ void RefreshRenderState()
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupRenderState
 
-// @f4 0x14281a010
+// @f4 0x14281a010  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:372
 namespace BSGraphics {
 enum SetRenderTargetMode { kRestoreTarget = 3 };
 enum AlphaBlendWriteMode { kDefaultColorWrites = 1 };
@@ -498,7 +498,7 @@ void BSImagespaceShaderLensFlare::RestoreRenderState()
     BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
 }
 
-// @f4 0x14281a100
+// @f4 0x14281a100  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:581
 namespace ns_BSImagespaceShaderLensFlareVisibility_ctor {
 struct BSImagespaceShaderLensFlareVisibility;
 
@@ -538,7 +538,7 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility_cto
 }
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_ctor
 
-// @f4 0x14281a180
+// @f4 0x14281a180  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:594
 namespace ns_BSImagespaceShaderLensFlareVisibility_Render {
 struct IUnknown {
   virtual long QueryInterface(const void *, void **) throw() = 0;
@@ -734,7 +734,7 @@ void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
 }
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_Render
 
-// @f4 0x14281a490
+// @f4 0x14281a490  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:656
 namespace ns_BSImagespaceShaderLensFlareVisibility_SetupGeometry {
 class BSImagespaceShaderLensFlareVisibility;
 
@@ -743,7 +743,7 @@ void BSImagespaceShaderLensFlareVisibility_SetupGeometry(BSImagespaceShaderLensF
 }
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_SetupGeometry
 
-// @f4 0x14281a4a0
+// @f4 0x14281a4a0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:661
 
 class BSImagespaceShaderLensFlareVisibility {
 public:
@@ -755,13 +755,13 @@ void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* curren
 {
 }
 
-// @f4 0x14281a4b0
+// @f4 0x14281a4b0  bsmain/BSQueuedResourceCollection.h:216
 uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
   *destination = *source;
   return destination;
 }
 
-// @f4 0x14281a4c0
+// @f4 0x14281a4c0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_Streamer_RescheduleEntry_NiTexture(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
@@ -779,7 +779,7 @@ bool BSImagespaceShaderLensFlare_lambda_35017239_operator_call(void* aHandle, vo
     return false;
 }
 
-// @f4 0x14281a550
+// @f4 0x14281a550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -792,7 +792,7 @@ bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call(void*, void** aHa
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call
 
-// @f4 0x14281a570
+// @f4 0x14281a570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -921,7 +921,7 @@ void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, i
 }
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor
 
-// @f4 0x14281a740
+// @f4 0x14281a740  bsshader/shaders/BSImagespaceShaderLensFlare.h:263
 struct Table;
 extern const Table str_empty;
 
@@ -945,7 +945,7 @@ Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describe
     return out;
 }
 
-// @f4 0x14281a770
+// @f4 0x14281a770  bsshader/shaders/BSImagespaceShaderLensFlare.h:83
 namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture {
 struct BSLensFlareSpriteRenderData;
 struct Object2;
@@ -1022,7 +1022,7 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture
 
-// @f4 0x142b4b650
+// @f4 0x142b4b650  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:39
 extern unsigned char BSImagespaceShaderLensFlare_SceneLights[];
 extern unsigned char BSImagespaceShaderLensFlare_SceneLights_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -1037,7 +1037,7 @@ void init_BSImagespaceShaderLensFlare_SceneLights()
     atexit_atonexit(atexit_BSImagespaceShaderLensFlare_SceneLights);
 }
 
-// @f4 0x142b4b680
+// @f4 0x142b4b680  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:53
 namespace ns_init_LightPosData {
 extern uint64_t LightPosData_0_b;
 
@@ -1054,7 +1054,7 @@ void init_LightPosData()
 }
 }   // namespace ns_init_LightPosData
 
-// @f4 0x142b4b6b0
+// @f4 0x142b4b6b0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:35
 namespace ns_init_bLensFlare {
 // The thread-local memory-context id the CRT guards around collection updates.
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1087,7 +1087,7 @@ int InitINIPrefSetting_bLensFlare_ImageSpace() {
 }
 }   // namespace ns_init_bLensFlare
 
-// @f4 0x142b4b780
+// @f4 0x142b4b780  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:46
 namespace ns_init_spLensFlareSprite {
 void atexit_atonexit(void (*)());
 void atexit_spLensFlareSprite();

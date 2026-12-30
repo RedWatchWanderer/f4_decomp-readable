@@ -9,7 +9,7 @@
 #include "types/BGSSoundCategorySnapshot.h"
 #include "types/BGSPerk.h"
 
-// @f4 0x1401e2830
+// @f4 0x1401e2830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_Shared_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -25,7 +25,7 @@ bool PowerArmor_Shared_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_PowerArmor_Shared_lambda_3917b636_operator_call
 
-// @f4 0x1401e2880
+// @f4 0x1401e2880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_Shared_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool PowerArmor_Shared_lambda_4b841932_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_PowerArmor_Shared_lambda_4b841932_operator_call
 
-// @f4 0x1401e28f0
+// @f4 0x1401e28f0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -70,7 +70,7 @@ int PowerArmor_Shared_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* 
     return true;
 }
 
-// @f4 0x1401e2950
+// @f4 0x1401e2950  bsmain/Setting.h:728
 // PowerArmor_Shared_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -101,7 +101,7 @@ uint32_t Callback::PowerArmor_Shared_lambda_8070c6ed_operator_call(void* a_key, 
     return 1;
 }
 
-// @f4 0x1401e2990
+// @f4 0x1401e2990  shared/misc/PowerArmor_Shared.cpp:78
 extern char* PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC_pForm;
 
 char* PowerArmor_GetLinkedFurnitureKeyword()
@@ -112,7 +112,7 @@ char* PowerArmor_GetLinkedFurnitureKeyword()
 	return 0;
 }
 
-// @f4 0x1401e29b0
+// @f4 0x1401e29b0  shared/misc/PowerArmor_Shared.cpp:84
 extern char* PowerArmor_BatteryKeywordDO_SC_pForm;
 
 char* PowerArmor_GetBatteryKeyword()
@@ -123,7 +123,7 @@ char* PowerArmor_GetBatteryKeyword()
 	return 0;
 }
 
-// @f4 0x1401e29d0
+// @f4 0x1401e29d0  shared/misc/PowerArmor_Shared.cpp:90
 extern char* PowerArmor_FurnitureKeywordDO_SC_pForm;
 
 char* PowerArmor_GetFurnitureKeyword()
@@ -134,7 +134,7 @@ char* PowerArmor_GetFurnitureKeyword()
 	return 0;
 }
 
-// @f4 0x1401e29f0
+// @f4 0x1401e29f0  shared/misc/PowerArmor_Shared.cpp:96
 extern char* PowerArmor_PipboyLightOverrideKeywordDO_SC_pForm;
 
 char* PowerArmor_GetPipboyLightOverrideKeyword()
@@ -145,7 +145,7 @@ char* PowerArmor_GetPipboyLightOverrideKeyword()
 	return 0;
 }
 
-// @f4 0x1401e2a10
+// @f4 0x1401e2a10  shared/misc/PowerArmor_Shared.cpp:102
 extern char* PowerArmor_ArmorKeywordDO_SC_pForm;
 
 char* PowerArmor_GetArmorKeyword()
@@ -156,7 +156,7 @@ char* PowerArmor_GetArmorKeyword()
 	return 0;
 }
 
-// @f4 0x1401e2a30
+// @f4 0x1401e2a30  shared/misc/PowerArmor_Shared.cpp:108
 extern char* PowerArmor_FrameKeywordDO_SC_pForm;
 
 char* PowerArmor_GetFrameKeyword()
@@ -167,7 +167,7 @@ char* PowerArmor_GetFrameKeyword()
 	return 0;
 }
 
-// @f4 0x1401e2a50
+// @f4 0x1401e2a50  shared/misc/PowerArmor_Shared.cpp:114
 extern char* PowerArmor_PreventCoreStealingKeywordDO_SC_pForm;
 
 char* PowerArmor_GetPreventCoreStealingKeyword()
@@ -178,7 +178,7 @@ char* PowerArmor_GetPreventCoreStealingKeyword()
 	return 0;
 }
 
-// @f4 0x1401e2a70
+// @f4 0x1401e2a70  shared/misc/PowerArmor_Shared.cpp:120
 extern char* PowerArmor_PreventArmorDamage_SC_pForm;
 
 char* PowerArmor_GetPreventArmorDamageKeyword()
@@ -189,7 +189,7 @@ char* PowerArmor_GetPreventArmorDamageKeyword()
 	return 0;
 }
 
-// @f4 0x1401e2a90
+// @f4 0x1401e2a90  shared/misc/PowerArmor_Shared.cpp:126
 struct Object {
     uint8_t unk00[0x1a];
     uint8_t type;
@@ -206,7 +206,7 @@ Object* PowerArmor_GetPreventExitTriggerKeyword()
     return nullptr;
 }
 
-// @f4 0x1401e2ab0
+// @f4 0x1401e2ab0  shared/misc/PowerArmor_Shared.cpp:132
 extern char* PowerArmor_CoreEjectCountdownStartSoundDO_SC_pForm;
 
 char* PowerArmor_GetCoreEjectCountdownStartSound()
@@ -217,7 +217,7 @@ char* PowerArmor_GetCoreEjectCountdownStartSound()
 	return 0;
 }
 
-// @f4 0x1401e2ad0
+// @f4 0x1401e2ad0  shared/misc/PowerArmor_Shared.cpp:138
 extern char* PowerArmor_CoreEjectCountdownSoundDO_SC_pForm;
 
 char* PowerArmor_GetCoreEjectCountdownSound()
@@ -228,7 +228,7 @@ char* PowerArmor_GetCoreEjectCountdownSound()
 	return 0;
 }
 
-// @f4 0x1401e2af0
+// @f4 0x1401e2af0  shared/misc/PowerArmor_Shared.cpp:144
 extern char* PowerArmor_CoreEjectSoundDO_SC_pForm;
 
 char* PowerArmor_GetCoreEjectSound()
@@ -239,7 +239,7 @@ char* PowerArmor_GetCoreEjectSound()
 	return 0;
 }
 
-// @f4 0x1401e2b10
+// @f4 0x1401e2b10  shared/misc/PowerArmor_Shared.cpp:150
 extern char* PowerArmor_PowerDownSoundDO_SC_pForm;
 
 char* PowerArmor_GetPowerDownSoundSound()
@@ -250,7 +250,7 @@ char* PowerArmor_GetPowerDownSoundSound()
 	return 0;
 }
 
-// @f4 0x1401e2b30
+// @f4 0x1401e2b30  shared/misc/PowerArmor_Shared.cpp:156
 extern char* PowerArmor_BatteryCritcalSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryCriticalSound()
@@ -261,7 +261,7 @@ char* PowerArmor_GetBatteryCriticalSound()
 	return 0;
 }
 
-// @f4 0x1401e2b50
+// @f4 0x1401e2b50  shared/misc/PowerArmor_Shared.cpp:162
 extern char* PowerArmor_BatteryRechargeSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryRechargeSound()
@@ -272,7 +272,7 @@ char* PowerArmor_GetBatteryRechargeSound()
 	return 0;
 }
 
-// @f4 0x1401e2b70
+// @f4 0x1401e2b70  shared/misc/PowerArmor_Shared.cpp:168
 extern char* PowerArmor_BatteryDrainSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryDrainSound()
@@ -283,7 +283,7 @@ char* PowerArmor_GetBatteryDrainSound()
 	return 0;
 }
 
-// @f4 0x1401e2b90
+// @f4 0x1401e2b90  shared/misc/PowerArmor_Shared.cpp:174
 extern char* PowerArmor_BatteryMaximumSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryMaximumSound()
@@ -294,7 +294,7 @@ char* PowerArmor_GetBatteryMaximumSound()
 	return 0;
 }
 
-// @f4 0x1401e2bb0
+// @f4 0x1401e2bb0  shared/misc/PowerArmor_Shared.cpp:180
 extern char* PowerArmor_BatteryDepletedSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryDepletedSound()
@@ -305,7 +305,7 @@ char* PowerArmor_GetBatteryDepletedSound()
 	return 0;
 }
 
-// @f4 0x1401e2bd0
+// @f4 0x1401e2bd0  shared/misc/PowerArmor_Shared.cpp:186
 extern char* PowerArmor_InteriorHumSoundDO_SC_pForm;
 
 char* PowerArmor_GetInteriorHumSound()
@@ -316,7 +316,7 @@ char* PowerArmor_GetInteriorHumSound()
 	return 0;
 }
 
-// @f4 0x1401e2bf0
+// @f4 0x1401e2bf0  shared/misc/PowerArmor_Shared.cpp:192
 extern char* PowerArmor_BatteryAutoLoadSoundDO_SC_pForm;
 
 char* PowerArmor_GetBatteryAutoLoadSound()
@@ -327,7 +327,7 @@ char* PowerArmor_GetBatteryAutoLoadSound()
 	return 0;
 }
 
-// @f4 0x1401e2c10
+// @f4 0x1401e2c10  shared/misc/PowerArmor_Shared.cpp:198
 namespace ns_PowerArmor_GetPowerArmorRace {
 // src: RTTI
 class TESForm {
@@ -355,7 +355,7 @@ TESRace* GetPowerArmorRace()
 }
 }   // namespace ns_PowerArmor_GetPowerArmorRace
 
-// @f4 0x1401e2c30
+// @f4 0x1401e2c30  shared/misc/PowerArmor_Shared.cpp:204
 namespace ns_PowerArmor_GetPipboyLightOverride {
 // src: RTTI
 class TESForm {
@@ -384,7 +384,7 @@ TESObjectLIGH* GetPipboyLightOverride()
 }
 }   // namespace ns_PowerArmor_GetPipboyLightOverride
 
-// @f4 0x1401e2c50
+// @f4 0x1401e2c50  shared/misc/PowerArmor_Shared.cpp:210
 namespace ns_PowerArmor_GetDefaultFrame {
 // src: RTTI
 class TESForm {
@@ -413,7 +413,7 @@ TESObjectARMO* GetDefaultFrame()
 }
 }   // namespace ns_PowerArmor_GetDefaultFrame
 
-// @f4 0x1401e2c70
+// @f4 0x1401e2c70  shared/misc/PowerArmor_Shared.cpp:216
 namespace ns_PowerArmor_GetDefaultFrameFurniture {
 // src: RTTI
 class TESForm {
@@ -442,7 +442,7 @@ TESFurniture* GetDefaultFrameFurniture()
 }
 }   // namespace ns_PowerArmor_GetDefaultFrameFurniture
 
-// @f4 0x1401e2c90
+// @f4 0x1401e2c90  shared/misc/PowerArmor_Shared.cpp:222
 namespace ns_PowerArmor_GetBatteryDamageRateValue {
 // src: RTTI
 class TESForm {
@@ -471,7 +471,7 @@ ActorValueInfo* GetBatteryDamageRateValue()
 }
 }   // namespace ns_PowerArmor_GetBatteryDamageRateValue
 
-// @f4 0x1401e2cb0
+// @f4 0x1401e2cb0  shared/misc/PowerArmor_Shared.cpp:228
 namespace ns_PowerArmor_GetCombatStyle {
 // src: RTTI
 class TESForm {
@@ -499,7 +499,7 @@ TESCombatStyle* GetCombatStyle()
 }
 }   // namespace ns_PowerArmor_GetCombatStyle
 
-// @f4 0x1401e2cd0
+// @f4 0x1401e2cd0  shared/misc/PowerArmor_Shared.cpp:234
 namespace ns_PowerArmor_GetDefaultBatteryObject {
 // src: RTTI
 class TESForm {
@@ -528,7 +528,7 @@ TESAmmo* GetDefaultBatteryObject()
 }
 }   // namespace ns_PowerArmor_GetDefaultBatteryObject
 
-// @f4 0x1401e2cf0
+// @f4 0x1401e2cf0  shared/misc/PowerArmor_Shared.cpp:240
 namespace ns_PowerArmor_GetInteriorSoundCategorySnapshot {
 // src: RTTI
 class TESForm {
@@ -556,7 +556,7 @@ BGSSoundCategorySnapshot* GetInteriorSoundCategorySnapshot()
 }
 }   // namespace ns_PowerArmor_GetInteriorSoundCategorySnapshot
 
-// @f4 0x1401e2d10
+// @f4 0x1401e2d10  shared/misc/PowerArmor_Shared.cpp:246
 namespace ns_PowerArmor_GetFusionCoreLaunchPerk {
 // src: RTTI
 class TESForm {
@@ -584,7 +584,7 @@ BGSPerk* GetFusionCoreLaunchPerk()
 }
 }   // namespace ns_PowerArmor_GetFusionCoreLaunchPerk
 
-// @f4 0x1401e2d30
+// @f4 0x1401e2d30  shared/misc/PowerArmor_Shared.cpp:252
 namespace ns_PowerArmor_GetFusionCoreLaunchWeapon {
 // src: RTTI
 class TESForm {
@@ -612,7 +612,7 @@ TESObjectWEAP* GetFusionCoreLaunchWeapon()
 }
 }   // namespace ns_PowerArmor_GetFusionCoreLaunchWeapon
 
-// @f4 0x1401e2d50
+// @f4 0x1401e2d50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* PowerArmor_Shared_lambda_892eecda_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -620,7 +620,7 @@ unsigned int* PowerArmor_Shared_lambda_892eecda_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x1401e2d60
+// @f4 0x1401e2d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_Shared_lambda_892eecda_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -636,7 +636,7 @@ bool PowerArmor_Shared_lambda_892eecda_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_PowerArmor_Shared_lambda_892eecda_operator_call
 
-// @f4 0x1401e2de0
+// @f4 0x1401e2de0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -650,7 +650,7 @@ bool PowerArmor_Shared_lambda_3d655005_operator_call(const uint32_t& key, void* 
     return false;
 }
 
-// @f4 0x1401e2e70
+// @f4 0x1401e2e70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_Shared_lambda_3c715dfc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -670,7 +670,7 @@ bool PowerArmor_Shared_lambda_3c715dfc_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_PowerArmor_Shared_lambda_3c715dfc_operator_call
 
-// @f4 0x1401e2ec0
+// @f4 0x1401e2ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_Shared_lambda_3c715dfc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -690,7 +690,7 @@ bool PowerArmor_Shared_lambda_3c715dfc_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_PowerArmor_Shared_lambda_3c715dfc_helper_func_cdecl
 
-// @f4 0x1401e2f40
+// @f4 0x1401e2f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_Shared_lambda_a6a07223_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -702,7 +702,7 @@ bool PowerArmor_Shared_lambda_a6a07223_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_PowerArmor_Shared_lambda_a6a07223_operator_call
 
-// @f4 0x1401e2f60
+// @f4 0x1401e2f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PowerArmor_Shared_lambda_a6a07223_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -715,7 +715,7 @@ bool PowerArmor_Shared_lambda_a6a07223_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_PowerArmor_Shared_lambda_a6a07223_helper_func_cdecl
 
-// @f4 0x1429b2ee0
+// @f4 0x1429b2ee0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared;
 void* atexit_atonexit(void*);
@@ -725,7 +725,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_S
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PowerArmor_Shared
 
-// @f4 0x1429b2ef0
+// @f4 0x1429b2ef0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared;
 void* atexit_atonexit(void*);
@@ -735,7 +735,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Sh
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PowerArmor_Shared
 
-// @f4 0x1429b2f00
+// @f4 0x1429b2f00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared;
 void* atexit_atonexit(void*);
@@ -745,7 +745,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PowerArmor_Shared
 
-// @f4 0x1429b2f10
+// @f4 0x1429b2f10  shared/misc/PowerArmor_Shared.cpp:34
 extern unsigned char PowerArmor_ArmorKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -757,7 +757,7 @@ void init_PowerArmor_ArmorKeywordDO_SC()
     atexit_atonexit(atexit_PowerArmor_ArmorKeywordDO_SC);
 }
 
-// @f4 0x1429b2f50
+// @f4 0x1429b2f50  shared/misc/PowerArmor_Shared.cpp:50
 namespace ns_init_PowerArmor_BatteryAutoLoadSoundDO_SC {
 extern unsigned char PowerArmor_BatteryAutoLoadSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -771,7 +771,7 @@ void init_PowerArmor_BatteryAutoLoadSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryAutoLoadSoundDO_SC
 
-// @f4 0x1429b2f90
+// @f4 0x1429b2f90  shared/misc/PowerArmor_Shared.cpp:44
 namespace ns_init_PowerArmor_BatteryCritcalSoundDO_SC {
 extern unsigned char PowerArmor_BatteryCritcalSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -785,7 +785,7 @@ void init_PowerArmor_BatteryCritcalSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryCritcalSoundDO_SC
 
-// @f4 0x1429b2fd0
+// @f4 0x1429b2fd0  shared/misc/PowerArmor_Shared.cpp:58
 namespace ns_init_PowerArmor_BatteryDamageRateValueDO_SC {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -804,7 +804,7 @@ void init_PowerArmor_BatteryDamageRateValueDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryDamageRateValueDO_SC
 
-// @f4 0x1429b3010
+// @f4 0x1429b3010  shared/misc/PowerArmor_Shared.cpp:48
 namespace ns_init_PowerArmor_BatteryDepletedSoundDO_SC {
 extern unsigned char PowerArmor_BatteryDepletedSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -818,7 +818,7 @@ void init_PowerArmor_BatteryDepletedSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryDepletedSoundDO_SC
 
-// @f4 0x1429b3050
+// @f4 0x1429b3050  shared/misc/PowerArmor_Shared.cpp:46
 namespace ns_init_PowerArmor_BatteryDrainSoundDO_SC {
 extern unsigned char PowerArmor_BatteryDrainSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -832,7 +832,7 @@ void init_PowerArmor_BatteryDrainSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryDrainSoundDO_SC
 
-// @f4 0x1429b3090
+// @f4 0x1429b3090  shared/misc/PowerArmor_Shared.cpp:31
 namespace ns_init_PowerArmor_BatteryKeywordDO_SC {
 extern unsigned char PowerArmor_BatteryKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -846,7 +846,7 @@ void init_PowerArmor_BatteryKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryKeywordDO_SC
 
-// @f4 0x1429b30d0
+// @f4 0x1429b30d0  shared/misc/PowerArmor_Shared.cpp:47
 namespace ns_init_PowerArmor_BatteryMaximumSoundDO_SC {
 extern unsigned char PowerArmor_BatteryMaximumSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -860,7 +860,7 @@ void init_PowerArmor_BatteryMaximumSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_BatteryMaximumSoundDO_SC
 
-// @f4 0x1429b3110
+// @f4 0x1429b3110  shared/misc/PowerArmor_Shared.cpp:45
 extern unsigned char PowerArmor_BatteryRechargeSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -872,7 +872,7 @@ void init_PowerArmor_BatteryRechargeSoundDO_SC()
     atexit_atonexit(atexit_PowerArmor_BatteryRechargeSoundDO_SC);
 }
 
-// @f4 0x1429b3150
+// @f4 0x1429b3150  shared/misc/PowerArmor_Shared.cpp:63
 namespace ns_init_PowerArmor_CombatStyleDO_SC {
 extern unsigned char PowerArmor_CombatStyleDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -886,7 +886,7 @@ void init_PowerArmor_CombatStyleDO_SC()
 }
 }   // namespace ns_init_PowerArmor_CombatStyleDO_SC
 
-// @f4 0x1429b3190
+// @f4 0x1429b3190  shared/misc/PowerArmor_Shared.cpp:41
 namespace ns_init_PowerArmor_CoreEjectCountdownSoundDO_SC {
 extern unsigned char PowerArmor_CoreEjectCountdownSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -900,7 +900,7 @@ void init_PowerArmor_CoreEjectCountdownSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_CoreEjectCountdownSoundDO_SC
 
-// @f4 0x1429b31d0
+// @f4 0x1429b31d0  shared/misc/PowerArmor_Shared.cpp:40
 namespace ns_init_PowerArmor_CoreEjectCountdownStartSoundDO_SC {
 extern unsigned char PowerArmor_CoreEjectCountdownStartSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -914,7 +914,7 @@ void init_PowerArmor_CoreEjectCountdownStartSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_CoreEjectCountdownStartSoundDO_SC
 
-// @f4 0x1429b3210
+// @f4 0x1429b3210  shared/misc/PowerArmor_Shared.cpp:42
 namespace ns_init_PowerArmor_CoreEjectSoundDO_SC {
 extern unsigned char PowerArmor_CoreEjectSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -928,7 +928,7 @@ void init_PowerArmor_CoreEjectSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_CoreEjectSoundDO_SC
 
-// @f4 0x1429b3250
+// @f4 0x1429b3250  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PowerArmor_Shared {
 extern float DEG_1_PowerArmor_Shared;
 extern float real_41700000;
@@ -940,7 +940,7 @@ void init_DEG_15_PowerArmor_Shared()
 }
 }   // namespace ns_init_DEG_15_PowerArmor_Shared
 
-// @f4 0x1429b3270
+// @f4 0x1429b3270  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PowerArmor_Shared {
 extern float DEG_TO_RAD_PowerArmor_Shared;
 extern float DEG_1_PowerArmor_Shared;
@@ -951,7 +951,7 @@ void init_DEG_1_PowerArmor_Shared()
 }
 }   // namespace ns_init_DEG_1_PowerArmor_Shared
 
-// @f4 0x1429b3290
+// @f4 0x1429b3290  shared/misc/PowerArmor_Shared.cpp:65
 namespace ns_init_PowerArmor_DefaultBatteryObject_SC {
 extern unsigned char PowerArmor_DefaultBatteryObject_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -965,7 +965,7 @@ void init_PowerArmor_DefaultBatteryObject_SC()
 }
 }   // namespace ns_init_PowerArmor_DefaultBatteryObject_SC
 
-// @f4 0x1429b32d0
+// @f4 0x1429b32d0  shared/misc/PowerArmor_Shared.cpp:54
 extern unsigned char PowerArmor_DefaultFrameDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -977,7 +977,7 @@ void init_PowerArmor_DefaultFrameDO_SC()
     atexit_atonexit(atexit_PowerArmor_DefaultFrameDO_SC);
 }
 
-// @f4 0x1429b3310
+// @f4 0x1429b3310  shared/misc/PowerArmor_Shared.cpp:56
 namespace ns_init_PowerArmor_DefaultFrameFurnitureDO_SC {
 extern unsigned char PowerArmor_DefaultFrameFurnitureDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -991,7 +991,7 @@ void init_PowerArmor_DefaultFrameFurnitureDO_SC()
 }
 }   // namespace ns_init_PowerArmor_DefaultFrameFurnitureDO_SC
 
-// @f4 0x1429b3350
+// @f4 0x1429b3350  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PowerArmor_Shared[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1000,7 +1000,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PowerArmor_Shared()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PowerArmor_Shared, 0);
 }
 
-// @f4 0x1429b3360
+// @f4 0x1429b3360  shared/misc/PowerArmor_Shared.cpp:35
 namespace ns_init_PowerArmor_FrameKeywordDO_SC {
 extern unsigned char PowerArmor_FrameKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1014,7 +1014,7 @@ void init_PowerArmor_FrameKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_FrameKeywordDO_SC
 
-// @f4 0x1429b33a0
+// @f4 0x1429b33a0  shared/misc/PowerArmor_Shared.cpp:32
 namespace ns_init_PowerArmor_FurnitureKeywordDO_SC {
 extern unsigned char PowerArmor_FurnitureKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1028,7 +1028,7 @@ void init_PowerArmor_FurnitureKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_FurnitureKeywordDO_SC
 
-// @f4 0x1429b33e0
+// @f4 0x1429b33e0  shared/misc/PowerArmor_Shared.cpp:69
 namespace ns_init_PowerArmor_FusionCoreLaunchPerkDO_SC {
 extern unsigned char PowerArmor_FusionCoreLaunchPerkDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1042,7 +1042,7 @@ void init_PowerArmor_FusionCoreLaunchPerkDO_SC()
 }
 }   // namespace ns_init_PowerArmor_FusionCoreLaunchPerkDO_SC
 
-// @f4 0x1429b3420
+// @f4 0x1429b3420  shared/misc/PowerArmor_Shared.cpp:71
 namespace ns_init_PowerArmor_FusionCoreLaunchWeaponDO_SC {
 extern unsigned char PowerArmor_FusionCoreLaunchWeaponDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1056,7 +1056,7 @@ void init_PowerArmor_FusionCoreLaunchWeaponDO_SC()
 }
 }   // namespace ns_init_PowerArmor_FusionCoreLaunchWeaponDO_SC
 
-// @f4 0x1429b3460
+// @f4 0x1429b3460  shared/misc/PowerArmor_Shared.cpp:49
 namespace ns_init_PowerArmor_InteriorHumSoundDO_SC {
 extern unsigned char PowerArmor_InteriorHumSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1070,7 +1070,7 @@ void init_PowerArmor_InteriorHumSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_InteriorHumSoundDO_SC
 
-// @f4 0x1429b34a0
+// @f4 0x1429b34a0  shared/misc/PowerArmor_Shared.cpp:67
 extern unsigned char PowerArmor_InteriorSoundCategorySnapshot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1082,7 +1082,7 @@ void init_PowerArmor_InteriorSoundCategorySnapshot()
     atexit_atonexit(atexit_PowerArmor_InteriorSoundCategorySnapshot);
 }
 
-// @f4 0x1429b34e0
+// @f4 0x1429b34e0  shared/misc/PowerArmor_Shared.cpp:61
 namespace ns_init_PowerArmor_PipboyLightOverrideDO_SC {
 extern unsigned char PowerArmor_PipboyLightOverrideDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1096,7 +1096,7 @@ void init_PowerArmor_PipboyLightOverrideDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PipboyLightOverrideDO_SC
 
-// @f4 0x1429b3520
+// @f4 0x1429b3520  shared/misc/PowerArmor_Shared.cpp:33
 namespace ns_init_PowerArmor_PipboyLightOverrideKeywordDO_SC {
 extern unsigned char PowerArmor_PipboyLightOverrideKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1110,7 +1110,7 @@ void init_PowerArmor_PipboyLightOverrideKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PipboyLightOverrideKeywordDO_SC
 
-// @f4 0x1429b3560
+// @f4 0x1429b3560  shared/misc/PowerArmor_Shared.cpp:30
 namespace ns_init_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC {
 extern unsigned char PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1124,7 +1124,7 @@ void init_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PowerArmorLinkedFurnitureKeywordDO_SC
 
-// @f4 0x1429b35a0
+// @f4 0x1429b35a0  shared/misc/PowerArmor_Shared.cpp:52
 namespace ns_init_PowerArmor_PowerArmorRaceDO_SC {
 extern unsigned char PowerArmor_PowerArmorRaceDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1138,7 +1138,7 @@ void init_PowerArmor_PowerArmorRaceDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PowerArmorRaceDO_SC
 
-// @f4 0x1429b35e0
+// @f4 0x1429b35e0  shared/misc/PowerArmor_Shared.cpp:43
 namespace ns_init_PowerArmor_PowerDownSoundDO_SC {
 extern unsigned char PowerArmor_PowerDownSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1152,7 +1152,7 @@ void init_PowerArmor_PowerDownSoundDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PowerDownSoundDO_SC
 
-// @f4 0x1429b3620
+// @f4 0x1429b3620  shared/misc/PowerArmor_Shared.cpp:37
 namespace ns_init_PowerArmor_PreventArmorDamage_SC {
 extern unsigned char PowerArmor_PreventArmorDamage_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1166,7 +1166,7 @@ void init_PowerArmor_PreventArmorDamage_SC()
 }
 }   // namespace ns_init_PowerArmor_PreventArmorDamage_SC
 
-// @f4 0x1429b3660
+// @f4 0x1429b3660  shared/misc/PowerArmor_Shared.cpp:36
 namespace ns_init_PowerArmor_PreventCoreStealingKeywordDO_SC {
 extern unsigned char PowerArmor_PreventCoreStealingKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1180,7 +1180,7 @@ void init_PowerArmor_PreventCoreStealingKeywordDO_SC()
 }
 }   // namespace ns_init_PowerArmor_PreventCoreStealingKeywordDO_SC
 
-// @f4 0x1429b36a0
+// @f4 0x1429b36a0  shared/misc/PowerArmor_Shared.cpp:38
 extern unsigned char PowerArmor_PreventExitTriggerKeywordDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1192,7 +1192,7 @@ void init_PowerArmor_PreventExitTriggerKeywordDO_SC()
     atexit_atonexit(atexit_PowerArmor_PreventExitTriggerKeywordDO_SC);
 }
 
-// @f4 0x1429b36e0
+// @f4 0x1429b36e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor_Shared {
 extern float DEG_15_PowerArmor_Shared;
 extern float fMaxAngleToConsiderForwardC_PowerArmor_Shared;
@@ -1203,7 +1203,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor_Shared()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PowerArmor_Shared
 
-// @f4 0x1429b3700
+// @f4 0x1429b3700  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PowerArmor_Shared {
 extern float DEG_1_PowerArmor_Shared;
 extern float fSmallAngleS_PowerArmor_Shared;
@@ -1214,7 +1214,7 @@ void init_Movement_Constants_fSmallAngleS_PowerArmor_Shared()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PowerArmor_Shared
 
-// @f4 0x1429b3720
+// @f4 0x1429b3720  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PowerArmor_Shared {
 extern float DEG_1_PowerArmor_Shared;
 extern float fSmallAngleSpeedS_PowerArmor_Shared;

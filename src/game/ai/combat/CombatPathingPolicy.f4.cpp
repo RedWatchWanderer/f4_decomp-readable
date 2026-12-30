@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1411ece80
+// @f4 0x1411ece80  game/ai/combat/CombatPathingPolicy.cpp:216
 class BGSSaveGameBuffer
 {
 public:

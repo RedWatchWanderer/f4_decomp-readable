@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141df1640
+// @f4 0x141df1640  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:138
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSInterpValueModifier(void* apThis)
 		BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1660
+// @f4 0x141df1660  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:144
 namespace ns_cleanupLoadedObjectBSInterpValueModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSInterpValueModifier(BSInterpValueModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSInterpValueModifier
 
-// @f4 0x141df1670
+// @f4 0x141df1670  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:148
 namespace ns_getVtableBSInterpValueModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSInterpValueModifier()
 }
 }   // namespace ns_getVtableBSInterpValueModifier
 
-// @f4 0x142b07580
+// @f4 0x142b07580  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:128
 extern unsigned char BSInterpValueModifierClass_Members[];
 extern unsigned char BSInterpValueModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -63,7 +63,7 @@ void init_BSInterpValueModifierClass()
     hkClass_ctor(BSInterpValueModifierClass, "BSInterpValueModifier", hkbModifierClass, 112, 0, 0, 0, 0, BSInterpValueModifierClass_Members, 5, BSInterpValueModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b075f0
+// @f4 0x142b075f0  Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection.cpp:170
 extern hkTypeInfo BSInterpValueModifierTypeInfo;
 const void* getVtableBSInterpValueModifier();
 void finishLoadedObjectBSInterpValueModifier(void* object, int finishing);

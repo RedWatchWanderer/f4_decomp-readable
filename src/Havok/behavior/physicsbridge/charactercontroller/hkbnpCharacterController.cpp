@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "types/hkbCharacterController.h"
 
-// @f4 0x141a6b740
+// @f4 0x141a6b740  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbnpCharacterController(const __m128* values)
 {
@@ -18,7 +18,7 @@ __m128 hkMath_quadReciprocal_hkbnpCharacterController(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141a6b760
+// @f4 0x141a6b760  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -32,7 +32,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbnpCharacterController(const __m128& r)
     return _mm_mul_ps(ree, scaledE);
 }
 
-// @f4 0x141a6b790
+// @f4 0x141a6b790  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkbnpCharacterController(const __m128& v)
@@ -41,7 +41,7 @@ __m128 hkMath_quadFabs_hkbnpCharacterController(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x141a6b7b0
+// @f4 0x141a6b7b0  Havok/common/base/math/functions/hkmathfuncs.h:871
 bool hkMath_isFinite(float value)
 {
     unsigned int bits;
@@ -50,7 +50,7 @@ bool hkMath_isFinite(float value)
     return (bits & 0x7f800000) != 0x7f800000;
 }
 
-// @f4 0x141a6b7d0
+// @f4 0x141a6b7d0  Havok/behavior/physicsbridge/charactercontroller/hkbnpCharacterController.cpp:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -103,7 +103,7 @@ hkbnpCharacterController::hkbnpCharacterController(const hkbnpPhysicsInterface& 
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a6b810
+// @f4 0x141a6b810  Havok/behavior/physicsbridge/charactercontroller/hkbnpCharacterController.cpp:33
 namespace ns_hkbnpCharacterController_dtor {
 struct hkbnpCharacterController;
 
@@ -121,7 +121,7 @@ void* hkbnpCharacterController_dtor(hkbnpCharacterController* apArg1)
 }
 }   // namespace ns_hkbnpCharacterController_dtor
 
-// @f4 0x141a6bcc0
+// @f4 0x141a6bcc0  Havok/behavior/physicsbridge/charactercontroller/hkbnpCharacterController.cpp:184
 namespace ns_hkbnpCharacterController_setCollisionFilterInfo {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
@@ -139,7 +139,7 @@ void hkbnpCharacterController_setCollisionFilterInfo(int64_t *self,uint32_t filt
 }
 }   // namespace ns_hkbnpCharacterController_setCollisionFilterInfo
 
-// @f4 0x141a6be90
+// @f4 0x141a6be90  Havok/behavior/utilities/physics/interface/hkbCharacterController.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -154,7 +154,7 @@ void hkbCharacterController_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a6bee0
+// @f4 0x141a6bee0  Havok/behavior/physicsbridge/charactercontroller/hkbnpCharacterController.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

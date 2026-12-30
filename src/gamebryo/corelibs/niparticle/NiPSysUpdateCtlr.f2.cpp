@@ -11,7 +11,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c67750
+// @f4 0x141c67750  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:30
 namespace ns_NiPSysUpdateCtlr_Update {
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiRTTI.h
 class NiRTTI
@@ -300,7 +300,7 @@ void NiPSysUpdateCtlr::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiPSysUpdateCtlr_Update
 
-// @f4 0x142af2d00
+// @f4 0x142af2d00  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr;
@@ -316,7 +316,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr()
     ISQRT_ADDITIVE_CONSTANT_NiPSysUpdateCtlr = result;
 }
 
-// @f4 0x142af2d20
+// @f4 0x142af2d20  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 
-// @f4 0x141cfb120
+// @f4 0x141cfb120  bsmain/BSMasterParticleSystem.cpp:160
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

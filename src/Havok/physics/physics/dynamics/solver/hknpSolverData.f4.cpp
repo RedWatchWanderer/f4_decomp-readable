@@ -22,7 +22,7 @@
 #include "types/hkCommand.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x1418f3df0
+// @f4 0x1418f3df0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:35
 namespace ns_hknpSolverData_ctor {
 extern "C" hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 class hkBlockStreamAllocator;
@@ -255,7 +255,7 @@ hknpSolverData::hknpSolverData(const hknpSimulationThreadContext &tl,
 }
 }   // namespace ns_hknpSolverData_ctor
 
-// @f4 0x1418f4f70
+// @f4 0x1418f4f70  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:301
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSolverData_addImmediateConstraint {
 // src: PC_PDB_2019 0x1418f4f70
@@ -1192,7 +1192,7 @@ void hknpSolverData::addImmediateConstraint(hknpBodyId bodyIdA, hknpBodyId bodyI
 }   // namespace ns_hknpSolverData_addImmediateConstraint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418f59a0
+// @f4 0x1418f59a0  Havok/common/base/container/blockstream/hkblockstream.inl:33
 namespace ns_hkBlockStream_hknpCollisionPair_dtor {
 class hkMemoryAllocator {
 public:
@@ -1310,7 +1310,7 @@ hknpSolverData::ThreadData::~ThreadData()
 }
 }   // namespace ns_hknpSolverData_ThreadData_dtor
 
-// @f4 0x1418f5d90
+// @f4 0x1418f5d90  Havok/physics/physics/dynamics/solver/hknpSolverData.h:64
 namespace ns_hknpSolverData_dtor {
 // src: PC_PDB_2019 0x1418f5d90
 

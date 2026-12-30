@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "types/BGSLocationRefType.h"
 
-// @f4 0x140049d80
+// @f4 0x140049d80  shared/formcomponents/BGSForcedLocRefType.cpp:33
 namespace ns_BGSForcedLocRefType_ctor {
 class BGSForcedLocRefType {
 public:
@@ -25,19 +25,19 @@ BGSForcedLocRefType* BGSForcedLocRefType_ctor(BGSForcedLocRefType* self)
 }
 }   // namespace ns_BGSForcedLocRefType_ctor
 
-// @f4 0x140049da0
+// @f4 0x140049da0  shared/formcomponents/BGSForcedLocRefType.cpp:40
 void BGSForcedLocRefType_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x140049db0
+// @f4 0x140049db0  shared/formcomponents/BGSForcedLocRefType.cpp:48
 // Does nothing (an empty override or callback).
 void BGSForcedLocRefType_ClearDataComponent()
 {
 }
 
-// @f4 0x140049dc0
+// @f4 0x140049dc0  shared/formcomponents/BGSForcedLocRefType.cpp:68
 namespace ns_BGSForcedLocRefType_InitComponent {
 extern "C" uint64_t TESForm_GetFile(void*, int32_t);
 extern "C" void TESForm_AddCompileIndex(uint32_t*, uint64_t);
@@ -55,7 +55,7 @@ void BGSForcedLocRefType_InitComponent(BGSForcedLocRefType* self, void* apForm)
 }
 }   // namespace ns_BGSForcedLocRefType_InitComponent
 
-// @f4 0x140049e30
+// @f4 0x140049e30  shared/formcomponents/BGSForcedLocRefType.cpp:79
 void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
 {
     void** vt = *(void***)arg;
@@ -65,7 +65,7 @@ void BGSForcedLocRefType_CopyComponent_TESForm(void* self, void* arg)
     }
 }
 
-// @f4 0x140049e90
+// @f4 0x140049e90  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSLocationRefType_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSLocationRefType {
@@ -103,7 +103,7 @@ bool TESForm_InitItemTT_BGSLocationRefType(FormReference<BGSLocationRefType>& ap
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSLocationRefType_DEFINED")
 
-// @f4 0x140049f20
+// @f4 0x140049f20  shared/formcomponents/TESForm.h:1147
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" char TESForm_RTTI_Type_Descriptor[];
 extern "C" char BGSLocationRefType_RTTI_Type_Descriptor[];
@@ -142,13 +142,13 @@ BaseFormComponent* BGSForcedLocRefType_scalar_deleting_dtor(BaseFormComponent* c
 }
 }   // namespace ns_BGSForcedLocRefType_scalar_deleting_dtor
 
-// @f4 0x140049fa0
+// @f4 0x140049fa0  shared/formcomponents/BGSForcedLocRefType.h:45
 // Does nothing (an empty override or callback).
 void BGSForcedLocRefType_CopyComponent()
 {
 }
 
-// @f4 0x140049fb0
+// @f4 0x140049fb0  shared/formcomponents/BGSForcedLocRefType.h:32
 class BGSForcedLocRefType;
 
 unsigned int BGSForcedLocRefType_GetFormComponentType(const BGSForcedLocRefType*)

@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "types/bhkICharOrientationController.h"
 
-// @f4 0x141e165c0
+// @f4 0x141e165c0  bshavok/bhkQuadOrientationController.cpp:51
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
 namespace bhkQuadOrientationControllerUnit {

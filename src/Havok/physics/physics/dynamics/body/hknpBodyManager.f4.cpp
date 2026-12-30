@@ -28,7 +28,7 @@
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hkCommand.h"
 
-// @f4 0x1416e3880
+// @f4 0x1416e3880  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:45
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBodyManager_ctor {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1209,7 +1209,7 @@ hknpBodyManager::hknpBodyManager(hknpWorld* world, hknpBody* userBodyBuffer, uns
 }   // namespace ns_hknpBodyManager_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e41c0
+// @f4 0x1416e41c0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:234
 namespace ns_hknpBodyManager_allocateBody {
 class hknpWorld;
 class hknpMotionManager;
@@ -1276,7 +1276,7 @@ hknpBodyId hknpBodyManager::allocateBody()
 }
 }   // namespace ns_hknpBodyManager_allocateBody
 
-// @f4 0x1416e46e0
+// @f4 0x1416e46e0  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:930
 namespace ns_hknpBodyManager_setBodyName {
 // The container heap allocator instance, by its placeholder (havok_base.h).
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
@@ -1316,7 +1316,7 @@ void hknpBodyManager::setBodyName(hknpBodyId bodyId, const char* name)
 }
 }   // namespace ns_hknpBodyManager_setBodyName
 
-// @f4 0x1416e5a20
+// @f4 0x1416e5a20  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkStringPtr_setSize_hknpBodyManager {
 
 

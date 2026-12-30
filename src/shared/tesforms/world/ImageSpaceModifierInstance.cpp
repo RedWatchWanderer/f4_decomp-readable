@@ -21,7 +21,7 @@
 #include "types/ImageSpaceModifierInstance.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140396300
+// @f4 0x140396300  shared/tesforms/world/ImageSpaceModifierInstance.cpp:37
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
@@ -40,7 +40,7 @@ uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t self)
     return (value1 >> 3);
 }
 
-// @f4 0x140396340
+// @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
 namespace ns_ImageSpaceModifierInstance_Stop {
 extern uint64_t tes_2;
 
@@ -68,7 +68,7 @@ void ImageSpaceModifierInstance_Stop(uint64_t apInstance)
 }
 }   // namespace ns_ImageSpaceModifierInstance_Stop
 
-// @f4 0x140396370
+// @f4 0x140396370  shared/tesforms/world/ImageSpaceModifierInstance.cpp:72
 namespace ns_ImageSpaceModifierInstanceForm_ctor {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void* ImageSpaceModifierInstanceForm_vftable;
@@ -107,7 +107,7 @@ extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor(I
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_ctor
 
-// @f4 0x1403963c0
+// @f4 0x1403963c0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:81
 // src: PC_PDB_2019 0x1403963c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -153,7 +153,7 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
     fTransitionTime = 0.0f;
 }
 
-// @f4 0x140396520
+// @f4 0x140396520  shared/tesforms/world/ImageSpaceModifierInstance.cpp:104
 struct ImageSpaceModifierInstanceForm_IsExpired_Object
 {
     uint8_t unk00[0x20];
@@ -174,7 +174,7 @@ extern "C" void ImageSpaceModifierInstanceForm_IsExpired(ImageSpaceModifierInsta
     }
 }
 
-// @f4 0x140396580
+// @f4 0x140396580  shared/tesforms/world/ImageSpaceModifierInstance.cpp:417
 namespace ns_ImageSpaceModifierInstanceForm_PrintInfo {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 
@@ -213,7 +213,7 @@ extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstan
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_PrintInfo
 
-// @f4 0x140396630
+// @f4 0x140396630  shared/tesforms/world/ImageSpaceModifierInstance.cpp:398
 struct Object;
 struct Object2;
 struct Object3;
@@ -341,7 +341,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     return value9;
 }
 
-// @f4 0x140396c50
+// @f4 0x140396c50  shared/tesforms/world/ImageSpaceModifierInstance.cpp:211
 namespace ns_ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier {
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
@@ -434,7 +434,7 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier
 
-// @f4 0x140396df0
+// @f4 0x140396df0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:236
 namespace ns_ImageSpaceModifierInstanceForm_Stop_BSFixedString {
 // addr: 0x140396df0
 // src: PC_PDB_2019 0x140396df0
@@ -582,7 +582,7 @@ void BSFixedString::ImageSpaceModifierInstanceForm_Stop_BSFixedString(LocalBSFix
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_Stop_BSFixedString
 
-// @f4 0x140396ea0
+// @f4 0x140396ea0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:263
 extern "C" {
 void BSSpinLock_Lock(void* lock, int id);
 extern void* ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
@@ -608,7 +608,7 @@ void ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(void* object)
     }
 }
 
-// @f4 0x140396f00
+// @f4 0x140396f00  shared/tesforms/world/ImageSpaceModifierInstance.cpp:269
 extern "C" {
 void BSSpinLock_Lock(void* lock, int id);
 extern void* ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
@@ -634,7 +634,7 @@ void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* objec
     }
 }
 
-// @f4 0x140396f60
+// @f4 0x140396f60  shared/tesforms/world/ImageSpaceModifierInstance.cpp:282
 namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade {
 struct NiRefObject {
     virtual void Unk_00();
@@ -701,7 +701,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade
 
-// @f4 0x1403971f0
+// @f4 0x1403971f0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:365
 namespace ns_ImageSpaceModifierInstanceForm_StopCrossFade {
 // src: PC_PDB_2019 0x1403971f0 (declaration types; members are read and written at byte offsets)
 
@@ -768,7 +768,7 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_StopCrossFade
 
-// @f4 0x1403972e0
+// @f4 0x1403972e0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:614
 namespace ns_ImageSpaceModifierInstanceTemp_ctor {
 class NiObject_ctor_
 {
@@ -826,7 +826,7 @@ ImageSpaceModifierInstanceTemp::ImageSpaceModifierInstanceTemp(float afStrength,
 }
 }   // namespace ns_ImageSpaceModifierInstanceTemp_ctor
 
-// @f4 0x140397380
+// @f4 0x140397380  shared/tesforms/world/ImageSpaceModifierInstance.cpp:626
 namespace ns_ImageSpaceModifierInstanceTemp_PrintInfo {
 // Prints what this image space modifier instance is: "  Temp".
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -848,7 +848,7 @@ void ImageSpaceModifierInstanceTemp::PrintInfo(char* apBuffer)
 }
 }   // namespace ns_ImageSpaceModifierInstanceTemp_PrintInfo
 
-// @f4 0x1403973a0
+// @f4 0x1403973a0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:438
 namespace ns_ImageSpaceModifierInstanceDOF_ctor {
 // addr: 0x1403973a0
 // src: PC_PDB_2019 0x1403973a0
@@ -930,7 +930,7 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF_ctor(ImageSpaceModi
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_ctor
 
-// @f4 0x140397540
+// @f4 0x140397540  shared/tesforms/world/ImageSpaceModifierInstance.cpp:525
 namespace ns_ImageSpaceModifierInstanceDOF_PrintInfo {
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -957,7 +957,7 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* apBuffer)
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_PrintInfo
 
-// @f4 0x1403975b0
+// @f4 0x1403975b0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:496
 namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1083,7 +1083,7 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDis
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger
 
-// @f4 0x1403977f0
+// @f4 0x1403977f0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:514
 namespace ns_ImageSpaceModifierInstanceDOF_Trigger_NiAVObject {
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
@@ -1186,7 +1186,7 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject
 }
 }   // namespace ns_ImageSpaceModifierInstanceDOF_Trigger_NiAVObject
 
-// @f4 0x140397b00
+// @f4 0x140397b00  shared/tesforms/world/ImageSpaceModifierInstance.cpp:603
 namespace ns_ImageSpaceModifierInstanceRB_PrintInfo {
 extern "C" const char str_RB_Rampup_f_Start_f_Rampdown_f_DownStart[];
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -1207,7 +1207,7 @@ int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, c
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 
-// @f4 0x140397d70
+// @f4 0x140397d70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:592
 namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2 {
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
@@ -1335,7 +1335,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStre
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2
 
-// @f4 0x140397f80
+// @f4 0x140397f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceModifierInstance_lambda_0daa8d07_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1351,7 +1351,7 @@ bool ImageSpaceModifierInstance_lambda_0daa8d07_operator_call(const uint32_t& ke
 }
 }   // namespace ns_ImageSpaceModifierInstance_lambda_0daa8d07_operator_call
 
-// @f4 0x140398010
+// @f4 0x140398010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1363,7 +1363,7 @@ bool ImageSpaceModifierInstance_lambda_5c477bcd_operator_call(void*, void* aHand
 }
 }   // namespace ns_ImageSpaceModifierInstance_lambda_5c477bcd_operator_call
 
-// @f4 0x140398030
+// @f4 0x140398030  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1375,7 +1375,7 @@ bool ImageSpaceModifierInstance_lambda_5c477bcd_helper_func_cdecl(void* const& i
     return true;
 }
 
-// @f4 0x140398150
+// @f4 0x140398150  shared/tesforms/world/ImageSpaceModifierInstance.h:48
 namespace ns_ImageSpaceModifierInstance_ctor {
 // src: PC_PDB_2019 0x140398150
 
@@ -1405,7 +1405,7 @@ ImageSpaceModifierInstance::ImageSpaceModifierInstance(float afStrength, NiAVObj
 }
 }   // namespace ns_ImageSpaceModifierInstance_ctor
 
-// @f4 0x1403981b0
+// @f4 0x1403981b0  shared/tesforms/world/ImageSpaceModifierInstance.h:53
 namespace ns_ImageSpaceModifierInstance_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1452,7 +1452,7 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
 }
 }   // namespace ns_ImageSpaceModifierInstance_dtor
 
-// @f4 0x140398250
+// @f4 0x140398250  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1487,7 +1487,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* sel
     return self;
 }
 
-// @f4 0x1403982d0
+// @f4 0x1403982d0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:146
 namespace ns_ImageSpaceModifierFinder_operator_call {
 extern "C" bool operator_eq_BSFixedString_char(void* a, void* b);
 
@@ -1637,7 +1637,7 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_dtor(void* object, uint32_t
     return object;
 }
 
-// @f4 0x140398510
+// @f4 0x140398510  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1715,7 +1715,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(ObjectNode* head,
 }
 }   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail
 
-// @f4 0x140398650
+// @f4 0x140398650  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_GetRTTI {
 class NiRTTI;
 class ImageSpaceModifierInstance;
@@ -1728,7 +1728,7 @@ const NiRTTI* ImageSpaceModifierInstance_GetRTTI(const ImageSpaceModifierInstanc
 }
 }   // namespace ns_NiObject_GetRTTI
 
-// @f4 0x140398660
+// @f4 0x140398660  bscore/BSSimpleList.inl:46
 
 extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(TargetStruct* self)
 {
@@ -1739,7 +1739,7 @@ extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(Target
     return true;
 }
 
-// @f4 0x140398680
+// @f4 0x140398680  shared/tesforms/world/ImageSpaceModifierInstance.h:57
 
 
 bool ImageSpaceModifierInstance::IsExpired()
@@ -1748,7 +1748,7 @@ bool ImageSpaceModifierInstance::IsExpired()
 }
 
 
-// @f4 0x140398690
+// @f4 0x140398690  shared/tesforms/world/ImageSpaceModifierInstance.h:60
 class ImageSpaceModifierInstance;
 
 int ImageSpaceModifierInstance_IsForm(const ImageSpaceModifierInstance*)
@@ -1756,7 +1756,7 @@ int ImageSpaceModifierInstance_IsForm(const ImageSpaceModifierInstance*)
     return 0;
 }
 
-// @f4 0x1403986a0
+// @f4 0x1403986a0  shared/tesforms/world/ImageSpaceModifierInstance.h:133
 namespace ns_ImageSpaceModifierInstanceForm_IsForm {
 class ImageSpaceModifierInstanceForm;
 
@@ -1766,7 +1766,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_IsForm(ImageSpace
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_IsForm
 
-// @f4 0x1403986b0
+// @f4 0x1403986b0  shared/tesforms/world/ImageSpaceModifierInstance.h:102
 struct Record
 {
     unsigned int unk00;
@@ -1785,7 +1785,7 @@ bool ImageSpaceModifierInstance_QFlagSet(const Record* record, unsigned int mask
     return (record->unk24 & mask) != 0;
 }
 
-// @f4 0x1403986c0
+// @f4 0x1403986c0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove {
 // BSSimpleList<NiPointer<ImageSpaceModifierInstance> >::Remove
 // src: PC_PDB_2019 0x1403986c0
@@ -1905,7 +1905,7 @@ void BSSimpleList<T>::Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<
 template void BSSimpleList<NiPointer<ImageSpaceModifierInstance> >::Remove(const NiPointer<ImageSpaceModifierInstance>&, void (*)(BSSimpleList<NiPointer<ImageSpaceModifierInstance> >*, void*), void*);
 }   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove
 
-// @f4 0x1429cb2a0
+// @f4 0x1429cb2a0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:30
 namespace ns_init_CrossFadeLock {
 extern int CrossFadeLock_uiLockCount;
 

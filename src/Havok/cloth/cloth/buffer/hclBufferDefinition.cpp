@@ -9,7 +9,7 @@
 #include "shared/Member10_Object.h"
 #include "shared/Member28_Object.h"
 
-// @f4 0x141f80440
+// @f4 0x141f80440  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:15
 struct hclBufferDefinition;
 
 struct hclBufferDefinition
@@ -41,7 +41,7 @@ hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 	return apThis;
 }
 
-// @f4 0x141f804a0
+// @f4 0x141f804a0  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:68
 namespace ns_hclBufferDefinition_checkBufferValidity {
 struct Object;
 struct Object2;
@@ -134,7 +134,7 @@ Object2* hclBufferDefinition_checkBufferValidity(Object3* apArg1, Object2* __res
 }
 }   // namespace ns_hclBufferDefinition_checkBufferValidity
 
-// @f4 0x141f80710
+// @f4 0x141f80710  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:21
 // Returns the part of the object for the slot: +0x38, +0x50 or +0x68 for slots 1 to 3, +0x10 for any other slot.
 char* getVectorBuffer(char* object, int slot)
 {
@@ -151,7 +151,7 @@ char* getVectorBuffer(char* object, int slot)
     return object + 0x10;
 }
 
-// @f4 0x141f80740
+// @f4 0x141f80740  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:55
 namespace ns_buffersOverlap {
 struct Arg1;
 struct Object;
@@ -181,7 +181,7 @@ unsigned char buffersOverlap(Object* bufferA, Arg1* bufferB)
 }
 }   // namespace ns_buffersOverlap
 
-// @f4 0x141f80770
+// @f4 0x141f80770  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // Returns the larger of two unsigned values.
 unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned int a, unsigned int b)
 {
@@ -191,13 +191,13 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned 
     return b;
 }
 
-// @f4 0x141f80780
+// @f4 0x141f80780  Havok/common/base/types/hkBaseTypes.h:759
 unsigned char hkEnum_operator_enum_hclBufferLayout_TriangleFormat(const unsigned char* value)
 {
     return *value;
 }
 
-// @f4 0x141f80790
+// @f4 0x141f80790  Havok/cloth/cloth/buffer/usage/hclBufferUsage.inl:41
 namespace ns_hclBufferUsage_areTrianglesRead {
 struct Object;
 struct Arg1;
@@ -220,7 +220,7 @@ Arg1* hclBufferUsage_areTrianglesRead(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_hclBufferUsage_areTrianglesRead
 
-// @f4 0x141f807a0
+// @f4 0x141f807a0  Havok/cloth/cloth/buffer/usage/hclBufferUsage.inl:36
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}

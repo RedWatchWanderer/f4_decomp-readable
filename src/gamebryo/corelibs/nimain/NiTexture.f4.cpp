@@ -5,7 +5,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x141ba4b90
+// @f4 0x141ba4b90  gamebryo/corelibs/nimain/NiTexture.cpp:74
 namespace ns_NiTexture_Create_BSFixedString {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -176,7 +176,7 @@ NiTexture* NiTexture::Create(const BSFixedString& kFileName, bool, bool aAllowDe
 }
 }   // namespace ns_NiTexture_Create_BSFixedString
 
-// @f4 0x141ba4e70
+// @f4 0x141ba4e70  gamebryo/corelibs/nimain/NiTexture.cpp:91
 namespace ns_NiTexture_Create_BSTSmartPointer {
 namespace BSResource {
 class Stream;

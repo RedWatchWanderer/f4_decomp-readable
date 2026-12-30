@@ -16,7 +16,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140b34630
+// @f4 0x140b34630  game/interface/menus/HUDFlashObjects.cpp:32
 #pragma push_macro("SF_INLINE")
 namespace ns_FlashHitIndicator_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -308,7 +308,7 @@ FlashHitIndicator::FlashHitIndicator(const Scaleform::GFx::Value& arFlashObject,
 }   // namespace ns_FlashHitIndicator_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b347e0
+// @f4 0x140b347e0  game/interface/menus/HUDFlashObjects.cpp:75
 namespace ns_FlashStealth_SetStealthMeterValues {
 namespace Scaleform {
 namespace GFx {
@@ -423,7 +423,7 @@ void FlashStealth::SetStealthMeterValues(const char* apSneakText, float afPercen
 }
 }   // namespace ns_FlashStealth_SetStealthMeterValues
 
-// @f4 0x140b34b60
+// @f4 0x140b34b60  game/interface/menus/HUDFlashObjects.cpp:135
 namespace ns_FlashVaultBoyCondition_UpdateDisplayObject {
 extern SettingT<INISettingCollection> uVaultBoyConditionDisplayTime;
 
@@ -580,7 +580,7 @@ void FlashVaultBoyCondition::UpdateDisplayObject()
 }
 }   // namespace ns_FlashVaultBoyCondition_UpdateDisplayObject
 
-// @f4 0x140b350c0
+// @f4 0x140b350c0  game/interface/menus/HUDFlashObjects.cpp:249
 namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -816,7 +816,7 @@ FlashExplosiveIndicators::SingleExplosiveIndicator::SingleExplosiveIndicator(BSG
 }
 }   // namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_ctor
 
-// @f4 0x140b35e50
+// @f4 0x140b35e50  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1094,7 +1094,7 @@ FlashDirectionalHitIndicators::SingleDirectionalHitIndicator& BSGFxDisplayObject
 }
 }   // namespace ns_BSGFxDisplayObject_AddChild_FlashDirectionalHitIndicators
 
-// @f4 0x140b35fd0
+// @f4 0x140b35fd0  bsmenu/components/BSGFxFunctionHandler.h:116
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_FlashHitIndicator {
 // src: PC_PDB_2019 0x140b35fd0 (Game/Interface/Menus/HUDFlashObjects.cpp)
 // UsesBSGFXFunctionHandler::AddFunction<FlashHitIndicator>: wraps a member function of the owner as a named Flash
@@ -1238,7 +1238,7 @@ template void UsesBSGFXFunctionHandler::AddFunction<FlashHitIndicator>(
     const BSFixedStringCS& arFuncName);
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_FlashHitIndicator
 
-// @f4 0x140b36670
+// @f4 0x140b36670  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ConditionBoyEvent_dtor {
 
 
@@ -1312,7 +1312,7 @@ BSTValueEventSink<ConditionBoyEvent>::~BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_ConditionBoyEvent_dtor
 
-// @f4 0x142a84390
+// @f4 0x142a84390  game/interface/menus/HUDFlashObjects.cpp:20
 namespace ns_init_uVaultBoyConditionDisplayTime {
 // src: PC_PDB_2019 0x142a84390: uVaultBoyConditionDisplayTime. One definition, two functions: its dynamic initializer 0x142a84390 and its atexit
 // destructor 0x142bcc5d0.

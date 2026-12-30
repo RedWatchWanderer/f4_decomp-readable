@@ -11,7 +11,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x1402daeb0
+// @f4 0x1402daeb0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:188
 namespace ns_BGSSoundKeywordMapping_GetSortedKeywordArray {
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
@@ -230,7 +230,7 @@ void BGSSoundKeywordMapping::GetSortedKeywordArray(BSScrapArray<const BGSKeyword
 }
 }   // namespace ns_BGSSoundKeywordMapping_GetSortedKeywordArray
 
-// @f4 0x1402db780
+// @f4 0x1402db780  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:144
 namespace ns_BGSSoundKeywordMapping_InitItemImpl {
 class TESFile;
 class BGSKeyword;
@@ -568,7 +568,7 @@ void BGSSoundKeywordMapping::InitItemImpl()
 }
 }   // namespace ns_BGSSoundKeywordMapping_InitItemImpl
 
-// @f4 0x1402dd2f0
+// @f4 0x1402dd2f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSSoundKeywordMapping, 148, 115, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 148 (0x94); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -644,7 +644,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSSoundKeywor
 template void ConcreteFormFactory<BGSSoundKeywordMapping, 148>::ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_dtor
 
-// @f4 0x1429c0d60
+// @f4 0x1429c0d60  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:19
 namespace ns_init_fDefaultVATSDescriptorThreshold {
 // src: PC_PDB_2019 0x1429c0d60: fDefaultVATSDescriptorThreshold. One definition, two functions: its dynamic initializer 0x1429c0d60 and its atexit
 // destructor 0x142b62660.

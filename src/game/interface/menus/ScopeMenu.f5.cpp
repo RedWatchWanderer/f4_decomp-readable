@@ -19,7 +19,7 @@
 #include "types/Perks.h"
 #include "types/BipedAnim.h"
 
-// @f4 0x140bb77b0
+// @f4 0x140bb77b0  game/interface/menus/ScopeMenu.cpp:376
 namespace ns_ScopeMenu_HandleEvent {
 class BSFixedString;
 

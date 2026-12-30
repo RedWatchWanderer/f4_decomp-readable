@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x1424d6210
+// @f4 0x1424d6210  bspathfinding/BSPathingSpline.cpp:32
 // src: PC_PDB_2019 0x1424d6210
 // BSPathingSpline::FindPointOnSpline(float, float, bool, float&, NiPoint3&, float)
 
@@ -46,7 +46,7 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
         afDistance, abForward, arfReturnParameter, arReturnPoint, afEpsilon);
 }
 
-// @f4 0x142b39370
+// @f4 0x142b39370  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingSpline;
 extern float real_41700000;
 extern float DEG_15_BSPathingSpline;
@@ -56,7 +56,7 @@ void init_DEG_15_BSPathingSpline()
 	DEG_15_BSPathingSpline = real_41700000 * DEG_1_BSPathingSpline;
 }
 
-// @f4 0x142b39390
+// @f4 0x142b39390  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPathingSpline;
 extern float DEG_1_BSPathingSpline;
 
@@ -65,7 +65,7 @@ void init_DEG_1_BSPathingSpline()
     DEG_1_BSPathingSpline = DEG_TO_RAD_BSPathingSpline;
 }
 
-// @f4 0x142b393b0
+// @f4 0x142b393b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSPathingSpline;
 extern float fMaxAngleToConsiderForwardC_BSPathingSpline;
 
@@ -74,7 +74,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSpline()
     fMaxAngleToConsiderForwardC_BSPathingSpline = DEG_15_BSPathingSpline;
 }
 
-// @f4 0x142b393d0
+// @f4 0x142b393d0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSPathingSpline;
 extern float fSmallAngleS_BSPathingSpline;
 
@@ -83,7 +83,7 @@ void init_Movement_Constants_fSmallAngleS_BSPathingSpline()
     fSmallAngleS_BSPathingSpline = DEG_1_BSPathingSpline;
 }
 
-// @f4 0x142b393f0
+// @f4 0x142b393f0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSPathingSpline;
 extern float fSmallAngleSpeedS_BSPathingSpline;
 

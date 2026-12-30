@@ -7,7 +7,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x141a10f10
+// @f4 0x141a10f10  Havok/script/vm/debugger/Breakpoint.cpp:43
 namespace ns_hkbInternal_hks_Breakpoint_SameFileAs {
 namespace hkbInternal
 {
@@ -79,7 +79,7 @@ bool Breakpoint::SameFileAs(const char* file) const
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_SameFileAs
 
-// @f4 0x141a13290
+// @f4 0x141a13290  Havok/script/vm/debugger/Breakpoint.cpp:35
 namespace ns_hkbInternal_hks_same_char {
 namespace hkbInternal
 {
@@ -108,7 +108,7 @@ int same_char(char a, char b)
 }
 }   // namespace ns_hkbInternal_hks_same_char
 
-// @f4 0x141a151b0
+// @f4 0x141a151b0  Havok/script/vm/luaplus/luastate_dumpobject.cpp:305
 namespace ns_hkbInternal_LuaPlus_LuaState_DumpObject {
 // src: PC_PDB_2019 0x141a151b0
 
@@ -533,7 +533,7 @@ bool LuaState::DumpObject(LuaStateOutFile& file, LuaObject& key, LuaObject& valu
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_LuaPlus_LuaState_DumpObject
 
-// @f4 0x141a18600
+// @f4 0x141a18600  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:2789
 #pragma push_macro("CHUNK_ALIGN_MASK")
 #pragma push_macro("CHUNK_OVERHEAD")
 #pragma push_macro("CINUSE_BIT")
@@ -841,7 +841,7 @@ void hkbInternal_hks_dlmalloc_add_segment(mstate m, char* tbase, size_t tsize, f
 #pragma pop_macro("treebin_at")
 #pragma pop_macro("treemap_is_marked")
 
-// @f4 0x141a18870
+// @f4 0x141a18870  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:2844
 #pragma push_macro("CINUSE")
 #pragma push_macro("FLAG4")
 #pragma push_macro("FLAG_BITS")
@@ -1085,7 +1085,7 @@ void* sys_alloc(mstate m, unsigned __int64 nb)
 #pragma pop_macro("mem2chunk")
 #pragma pop_macro("next_chunk")
 
-// @f4 0x141a18e00
+// @f4 0x141a18e00  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3089
 namespace ns_hkbInternal_hks_dlmalloc_sys_trim {
 namespace hkbInternal
 {
@@ -1208,7 +1208,7 @@ int hkbInternal_hks_dlmalloc_sys_trim(malloc_state* m, size_t pad)
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_sys_trim
 
-// @f4 0x141a194f0
+// @f4 0x141a194f0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3272
 namespace ns_hkbInternal_hks_dlmalloc_internal_realloc {
 namespace hkbInternal
 {
@@ -1359,7 +1359,7 @@ void* hkbInternal_hks_dlmalloc_internal_realloc(malloc_state* m, void* oldmem, s
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_internal_realloc
 
-// @f4 0x141a196a0
+// @f4 0x141a196a0  Havok/script/vm/platform/memory/hks_dlmalloc.cpp:3360
 namespace ns_hkbInternal_hks_dlmalloc_init_user_mstate {
 namespace hkbInternal
 {
@@ -1497,7 +1497,7 @@ malloc_state* hkbInternal_hks_dlmalloc_init_user_mstate(char* tbase, size_t tsiz
 }
 }   // namespace ns_hkbInternal_hks_dlmalloc_init_user_mstate
 
-// @f4 0x141a1baa0
+// @f4 0x141a1baa0  Havok/script/vm/virtualmachine/kstable/table.cpp:712
 namespace ns_hkbInternal_hks_HashTable_getByString {
 namespace hkbInternal
 {
@@ -1599,7 +1599,7 @@ HksObject HashTable::getByString(HksObject key) const
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getByString
 
-// @f4 0x141a1bb70
+// @f4 0x141a1bb70  Havok/script/vm/virtualmachine/kstable/table.cpp:638
 namespace ns_hkbInternal_hks_HashTable_getByNumber {
 namespace hkbInternal
 {
@@ -1711,7 +1711,7 @@ HksObject HashTable::getByNumber(float number) const
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getByNumber
 
-// @f4 0x141a1bfa0
+// @f4 0x141a1bfa0  Havok/script/vm/virtualmachine/kstable/table.cpp:615
 namespace ns_hkbInternal_hks_HashTable_getNext {
 namespace hkbInternal
 {
@@ -1806,7 +1806,7 @@ HksObject HashTable::getNext(HksObject* key)
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getNext
 
-// @f4 0x141a1c170
+// @f4 0x141a1c170  Havok/script/vm/virtualmachine/kstable/table.cpp:748
 namespace ns_hkbInternal_hks_HashTable_getArrayValue {
 namespace hkbInternal
 {
@@ -1905,7 +1905,7 @@ HksObject HashTable::getArrayValue(int k) const
 }
 }   // namespace ns_hkbInternal_hks_HashTable_getArrayValue
 
-// @f4 0x141a1c540
+// @f4 0x141a1c540  Havok/script/vm/virtualmachine/kstable/table.cpp:1278
 namespace ns_hkbInternal_hks_HashTable_findKeyIntegerPosition {
 namespace hkbInternal
 {
@@ -1996,7 +1996,7 @@ HashTable::Node* HashTable::findKeyIntegerPosition(int kvalue) const
 }
 }   // namespace ns_hkbInternal_hks_HashTable_findKeyIntegerPosition
 
-// @f4 0x141a1c5c0
+// @f4 0x141a1c5c0  Havok/script/vm/virtualmachine/kstable/table.cpp:1295
 namespace ns_hkbInternal_hks_HashTable_findKeyStringPosition {
 namespace hkbInternal
 {
@@ -2087,7 +2087,7 @@ HashTable::Node* HashTable::findKeyStringPosition(InternString* const kvalue) co
 }
 }   // namespace ns_hkbInternal_hks_HashTable_findKeyStringPosition
 
-// @f4 0x141a1c640
+// @f4 0x141a1c640  Havok/script/vm/virtualmachine/kstable/table.cpp:1078
 namespace ns_hkbInternal_hks_HashTable_insertNewKey {
 namespace hkbInternal
 {
@@ -2341,7 +2341,7 @@ HashTable::Node* HashTable::insertNewKey(lua_State* s, const HksObject* key, con
 }
 }   // namespace ns_hkbInternal_hks_HashTable_insertNewKey
 
-// @f4 0x141a1caa0
+// @f4 0x141a1caa0  Havok/script/vm/virtualmachine/kstable/table.cpp:1320
 namespace ns_hkbInternal_hks_HashTable_doRehash {
 // src: reasoned name (hks log2 table: ceil(log2(x + 1)) of one byte)
 extern const unsigned char s_log_2[256];
@@ -2597,7 +2597,7 @@ void HashTable::doRehash(lua_State* s, const HksObject* key)
 }
 }   // namespace ns_hkbInternal_hks_HashTable_doRehash
 
-// @f4 0x141a21760
+// @f4 0x141a21760  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:969
 namespace ns_hkbInternal_hks_Parser_parsePrimaryExpression {
 namespace hkbInternal {
 struct lua_State;
@@ -2855,7 +2855,7 @@ void Parser::parsePrimaryExpression(int& isExpressionCall)
 }
 }   // namespace ns_hkbInternal_hks_Parser_parsePrimaryExpression
 
-// @f4 0x141a262f0
+// @f4 0x141a262f0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:3481
 namespace ns_hkbInternal_hks_CodeGenerator_FunctionGenerationState_resolveVariable {
 namespace hkbInternal
 {
@@ -3090,7 +3090,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_FunctionGenerationState_resolveVariable
 
-// @f4 0x141a361a0
+// @f4 0x141a361a0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:108
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_HashTable {
 namespace hkbInternal
 {
@@ -3252,7 +3252,7 @@ void HeapVisualizer::pre(HashTable* obj)
 }
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_pre_HashTable
 
-// @f4 0x141a36490
+// @f4 0x141a36490  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:188
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_HksClosure {
 extern const char str_upvalues_count_d[];   // the closure's upvalue-count line format
 extern const char str_object_2[];   // the object end line
@@ -3364,7 +3364,7 @@ void HeapVisualizer::pre(HksClosure* obj)
 }
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_pre_HksClosure
 
-// @f4 0x141a36da0
+// @f4 0x141a36da0  Havok/script/vm/virtualmachine/kstable/table.cpp:224
 namespace ns_hkbInternal_hks_updateIntegerCounts {
 extern const unsigned char s_log_2[256];   // hks log2 table: ceil(log2(x + 1)) of one byte
 
@@ -3435,7 +3435,7 @@ bool updateIntegerCounts(const HksObject* key, int* slicedIntCount)
 }
 }   // namespace ns_hkbInternal_hks_updateIntegerCounts
 
-// @f4 0x141a3a260
+// @f4 0x141a3a260  Havok/script/vm/virtualmachine/lib/lib-debug.cpp:733
 namespace ns_hkbInternal_hks_debug_inspect {
 
 extern const char str_d_2[];
@@ -3925,7 +3925,7 @@ namespace hkbInternal { namespace hks {
 }}
 }   // namespace ns_hkbInternal_hks_debug_inspect
 
-// @f4 0x141a3f1d0
+// @f4 0x141a3f1d0  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:510
 namespace ns_hkbInternal_hks_parse_pattern {
 namespace hkbInternal {
 struct lua_State;
@@ -4269,7 +4269,7 @@ rg_state *parse_pattern(lua_State *s, const char *unsafePattern, size_t len, int
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_parse_pattern
 
-// @f4 0x141a3fc10
+// @f4 0x141a3fc10  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:428
 namespace ns_hkbInternal_hks_create_repeat {
 namespace hkbInternal
 {
@@ -4334,7 +4334,7 @@ State* create_repeat(lua_State* s, State** fsp, State* start, State* current, in
 }
 }   // namespace ns_hkbInternal_hks_create_repeat
 
-// @f4 0x141a3fc80
+// @f4 0x141a3fc80  Havok/script/vm/virtualmachine/lib/lib-string-regex.cpp:869
 namespace ns_hkbInternal_hks_match {
 namespace hkbInternal {
 namespace hks {
@@ -4515,7 +4515,7 @@ int match(rg_state *start, const char *p, size_t index, size_t len,
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_match
 
-// @f4 0x141a45290
+// @f4 0x141a45290  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:192
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction {
 namespace hkbInternal
 {
@@ -4604,7 +4604,7 @@ void BytecodeWriter::dumpVector<hksInstruction>(const hksInstruction* vector, un
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction
 
-// @f4 0x141a4d630
+// @f4 0x141a4d630  Havok/script/vm/virtualmachine/kstable/table.cpp:1522
 namespace ns_hkbInternal_hks_HashTable_countHashKeys {
 // src: reasoned name (hks log2 table: ceil(log2(x + 1)) of one byte)
 extern const unsigned char s_log_2[256];
@@ -4740,7 +4740,7 @@ void HashTable::countHashKeys(unsigned int* const slicedIntCount, unsigned int& 
 }
 }   // namespace ns_hkbInternal_hks_HashTable_countHashKeys
 
-// @f4 0x142c0c000
+// @f4 0x142c0c000  Havok/script/vm/virtualmachine/kernel/interpreter.cpp:347
 #pragma push_macro("GET_OPCODE")
 #pragma push_macro("GET_OPERAND_A")
 #pragma push_macro("GET_OPERAND_B")
@@ -6725,7 +6725,7 @@ int hkbInternal_hks_execute_1(lua_State* s, const hksInstruction* init_pc, int c
 #pragma pop_macro("GET_OPERAND_C")
 #pragma pop_macro("GET_OPERAND_SBX")
 
-// @f4 0x142c0f310
+// @f4 0x142c0f310  Havok/script/vm/virtualmachine/kernel/interpreter.cpp:347
 #pragma push_macro("ADVANCE_INSTRUCTION_POINTER")
 #pragma push_macro("CHECK_INSTRUCTION_POINTER")
 #pragma push_macro("GET_OPCODE")
@@ -8955,7 +8955,7 @@ int hkbInternal_hks_execute_2(lua_State* s, const hksInstruction* init_pc, int c
 #pragma pop_macro("GET_OPCODE")
 #pragma pop_macro("GET_OPERAND_CK")
 
-// @f4 0x142c12c10
+// @f4 0x142c12c10  Havok/script/vm/virtualmachine/kernel/interpreter.cpp:347
 #pragma push_macro("ADVANCE_INSTRUCTION_POINTER")
 #pragma push_macro("CHECK_INSTRUCTION_POINTER")
 #pragma push_macro("GET_OPCODE")

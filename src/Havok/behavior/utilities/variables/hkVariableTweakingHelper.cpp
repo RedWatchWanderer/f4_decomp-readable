@@ -21,7 +21,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "fields/hkVariableTweakingHelper.h"
 
-// @f4 0x141f54ed0
+// @f4 0x141f54ed0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:28
 namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 via hklayout); no SDK .cpp exists; the real-value read hkbVariableValue_getReal is the Havok 2013 kit (projectanarchy_2013) Source/Behavior/Behavior/Variables/hkbVariableValue.inl:37-53 hkbVariableValue::get<hkReal> (HK_FORCE_INLINE, union copied verbatim) written as a free helper
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -540,7 +540,7 @@ hkVariableTweakingHelper::hkVariableTweakingHelper(hkbBehaviorGraph* behavior) t
 }
 }   // namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph
 
-// @f4 0x141f556b0
+// @f4 0x141f556b0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:23
 struct hkEmptyArray
 {
     void Reset()
@@ -573,7 +573,7 @@ ArrayGroup* hkVariableTweakingHelper_ctor(ArrayGroup* group)
     return group;
 }
 
-// @f4 0x141f55700
+// @f4 0x141f55700  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:172
 namespace ns_hkVariableTweakingHelper_updateVariables {
 struct hkbVariableValue {
   int m_value;
@@ -681,7 +681,7 @@ void hkVariableTweakingHelper::updateVariables() {
 }
 }   // namespace ns_hkVariableTweakingHelper_updateVariables
 
-// @f4 0x141f55940
+// @f4 0x141f55940  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:229
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
@@ -704,7 +704,7 @@ int hkVariableTweakingHelper_getBoolVariableIndex(int64_t *self,int64_t name)
   return -1;
 }
 
-// @f4 0x141f559c0
+// @f4 0x141f559c0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:245
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
@@ -728,7 +728,7 @@ int hkVariableTweakingHelper_getIntVariableIndex(int64_t self,int64_t name)
   return -1;
 }
 
-// @f4 0x141f55a40
+// @f4 0x141f55a40  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:261
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
@@ -752,7 +752,7 @@ int hkVariableTweakingHelper_getRealVariableIndex(int64_t self,int64_t name)
   return -1;
 }
 
-// @f4 0x141f55ac0
+// @f4 0x141f55ac0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:277
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
@@ -776,7 +776,7 @@ int hkVariableTweakingHelper_getVector4VariableIndex(int64_t self,int64_t name)
   return -1;
 }
 
-// @f4 0x141f55b40
+// @f4 0x141f55b40  Havok/behavior/utilities/variables/hkVariableTweakingHelper.cpp:132
 extern uint64_t hkVariableTweakingHelper_getBoolVariableIndex(void);
 extern uint64_t hkVariableTweakingHelper_getIntVariableIndex(uint64_t, uint64_t);
 extern uint64_t hkVariableTweakingHelper_getRealVariableIndex(uint64_t, uint64_t);
@@ -806,7 +806,7 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   return;
 }
 
-// @f4 0x141f55d80
+// @f4 0x141f55d80  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_BoolVariableInfo {
 
 class hkUnnamedElement
@@ -841,7 +841,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_BoolVariableInfo
 
-// @f4 0x141f55dc0
+// @f4 0x141f55dc0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_IntVariableInfo {
 
 class hkUnnamedElement
@@ -876,7 +876,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_IntVariableInfo
 
-// @f4 0x141f55e00
+// @f4 0x141f55e00  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_RealVariableInfo {
 
 class hkUnnamedElement
@@ -911,7 +911,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_RealVariableInfo
 
-// @f4 0x141f55e40
+// @f4 0x141f55e40  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_Vector4VariableInfo {
 typedef int hkBool;
 
@@ -989,7 +989,7 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor(Object2* apArg1, BoolVariab
 }
 }   // namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor
 
-// @f4 0x141f56080
+// @f4 0x141f56080  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:65
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_BoolVariableInfo_ctor_2(void* apArg1)
@@ -1028,7 +1028,7 @@ void* hkVariableTweakingHelper_IntVariableInfo_ctor(Object2* apArg1, IntVariable
 }
 }   // namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor
 
-// @f4 0x141f560d0
+// @f4 0x141f560d0  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:79
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_IntVariableInfo_ctor_2(void* apArg1)
@@ -1067,7 +1067,7 @@ void* hkVariableTweakingHelper_RealVariableInfo_ctor(Object2* apArg1, RealVariab
 }
 }   // namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor
 
-// @f4 0x141f56120
+// @f4 0x141f56120  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:93
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_RealVariableInfo_ctor_2(void* apArg1)
@@ -1115,7 +1115,7 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_ctor(Object2* apArg1, Vector4
 }
 }   // namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor
 
-// @f4 0x141f56190
+// @f4 0x141f56190  Havok/behavior/utilities/variables/hkVariableTweakingHelper.h:107
 void hkStringPtr_ctor(void*);
 
 void* hkVariableTweakingHelper_Vector4VariableInfo_ctor_2(void* apArg1)
@@ -1124,7 +1124,7 @@ void* hkVariableTweakingHelper_Vector4VariableInfo_ctor_2(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141f56330
+// @f4 0x141f56330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_Vector4VariableInfo {
 class hkMemoryAllocator {
 public:
@@ -1175,7 +1175,7 @@ hkArray<V4Info, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_dtor_Vector4VariableInfo
 
-// @f4 0x141f56430
+// @f4 0x141f56430  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate {
 
 namespace hkVariableTweakingHelper
@@ -1227,7 +1227,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate
 
-// @f4 0x141f564c0
+// @f4 0x141f564c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate {
 
 namespace hkVariableTweakingHelper
@@ -1279,7 +1279,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate
 
-// @f4 0x141f56550
+// @f4 0x141f56550  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate {
 
 namespace hkVariableTweakingHelper
@@ -1331,7 +1331,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate
 
-// @f4 0x141f565e0
+// @f4 0x141f565e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1381,7 +1381,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper
 
-// @f4 0x141f56670
+// @f4 0x141f56670  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack {
 struct IntArray;
 struct Object;
@@ -1422,7 +1422,7 @@ void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array
 }
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack
 
-// @f4 0x141f566e0
+// @f4 0x141f566e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack {
 struct IntArray;
 
@@ -1461,7 +1461,7 @@ void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* a
 }
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack
 
-// @f4 0x141f56750
+// @f4 0x141f56750  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack {
 struct Object;
 struct RealVariableInfo;
@@ -1508,7 +1508,7 @@ void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(Object* apAr
 }
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack
 
-// @f4 0x141f567c0
+// @f4 0x141f567c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack {
 struct IntArray;
 struct Object;
@@ -1552,7 +1552,7 @@ void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArra
 }
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack
 
-// @f4 0x141f56840
+// @f4 0x141f56840  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear {
 
 namespace hkArrayUtil
@@ -1593,7 +1593,7 @@ namespace hkVariableTweakingHelper { struct BoolVariableInfo
 template void hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>::clear();
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear
 
-// @f4 0x141f56890
+// @f4 0x141f56890  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear {
 
 namespace hkVariableTweakingHelper
@@ -1625,7 +1625,7 @@ void hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>::clear()  // src: PC
 }
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear
 
-// @f4 0x141f568e0
+// @f4 0x141f568e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear {
 
 namespace hkArrayUtil
@@ -1666,7 +1666,7 @@ namespace hkVariableTweakingHelper { struct RealVariableInfo
 template void hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>::clear();
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear
 
-// @f4 0x141f56930
+// @f4 0x141f56930  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1727,7 +1727,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear
 
-// @f4 0x141f56980
+// @f4 0x141f56980  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BoolVariableInfo {
 
 class hkVariableTweakingHelper
@@ -1792,7 +1792,7 @@ void hkArray<hkVariableTweakingHelper::BoolVariableInfo, hkContainerHeapAllocato
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BoolVariableInfo
 
-// @f4 0x141f56b00
+// @f4 0x141f56b00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Vector4VariableInfo {
 class hkMemoryAllocator
 {
@@ -1845,7 +1845,7 @@ void hkArray<hkVariableTweakingHelper::Vector4VariableInfo, hkContainerHeapAlloc
 }
 }   // namespace ns_hkArray_clearAndDeallocate_Vector4VariableInfo
 
-// @f4 0x141f56c00
+// @f4 0x141f56c00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_BoolVariableInfo {
 struct IntArray;
 struct Object;
@@ -1888,7 +1888,7 @@ void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const BoolVariableInfo
 }
 }   // namespace ns_hkArray_pushBack_BoolVariableInfo
 
-// @f4 0x141f56c70
+// @f4 0x141f56c70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_IntVariableInfo {
 struct IntArray;
 struct Object;
@@ -1928,7 +1928,7 @@ void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* 
 }
 }   // namespace ns_hkArray_pushBack_IntVariableInfo
 
-// @f4 0x141f56ce0
+// @f4 0x141f56ce0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_RealVariableInfo {
 struct Object;
 struct RealVariableInfo;
@@ -1976,7 +1976,7 @@ void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* e)
 }
 }   // namespace ns_hkArray_pushBack_RealVariableInfo
 
-// @f4 0x141f56d50
+// @f4 0x141f56d50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_Vector4VariableInfo {
 struct IntArray;
 struct Object;

@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkMeshTexture.h"
 
-// @f4 0x141f599f0
+// @f4 0x141f599f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:32
 // src: PC_PDB_2019 0x141f599f0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -47,7 +47,7 @@ hkMemoryMeshMaterial::hkMemoryMeshMaterial(hkFinishLoadedObjectFlag flag)
 {
 }
 
-// @f4 0x141f59a20
+// @f4 0x141f59a20  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:36
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkMemoryMeshMaterial_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

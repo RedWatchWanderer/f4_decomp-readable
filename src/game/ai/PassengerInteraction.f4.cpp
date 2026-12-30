@@ -27,7 +27,7 @@
 #include "types/TaskQueueInterface.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x1409c5600
+// @f4 0x1409c5600  game/ai/PassengerInteraction.cpp:629
 namespace ns_PassengerInteraction_InitHavok {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -282,7 +282,7 @@ void PassengerInteraction::InitHavok()
 }
 }   // namespace ns_PassengerInteraction_InitHavok
 
-// @f4 0x1409c5b30
+// @f4 0x1409c5b30  game/ai/PassengerInteraction.cpp:281
 namespace ns_PassengerInteraction_BeginInteractionImpl {
 class BSHandleRefObject {
 public:
@@ -474,7 +474,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::BeginInteractionImpl(TESActionDa
 }
 }   // namespace ns_PassengerInteraction_BeginInteractionImpl
 
-// @f4 0x1409c5d10
+// @f4 0x1409c5d10  game/ai/PassengerInteraction.cpp:331
 namespace ns_PassengerInteraction_EndInteractionImpl {
 class BSHandleRefObject {
 public:
@@ -658,7 +658,7 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
 }
 }   // namespace ns_PassengerInteraction_EndInteractionImpl
 
-// @f4 0x1409c60c0
+// @f4 0x1409c60c0  game/ai/PassengerInteraction.cpp:446
 namespace ns_PassengerInteraction_QueuedSync {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -905,7 +905,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::QueuedSync()
 }
 }   // namespace ns_PassengerInteraction_QueuedSync
 
-// @f4 0x1409c61e0
+// @f4 0x1409c61e0  game/ai/PassengerInteraction.cpp:584
 namespace ns_PassengerInteraction_FinishLoadGameImpl {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -1123,7 +1123,7 @@ void PassengerInteraction::FinishLoadGameImpl()
 }
 }   // namespace ns_PassengerInteraction_FinishLoadGameImpl
 
-// @f4 0x1409c65f0
+// @f4 0x1409c65f0  game/ai/PassengerInteraction.cpp:546
 namespace ns_PassengerInteraction_EndMountState {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1374,7 +1374,7 @@ void PassengerInteraction::EndMountState()
 }
 }   // namespace ns_PassengerInteraction_EndMountState
 
-// @f4 0x1409c6870
+// @f4 0x1409c6870  game/ai/PassengerInteraction.cpp:107
 namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call {
 
 
@@ -1442,7 +1442,7 @@ BSVisit::BSVisitControl PassengerAttachLambda::PassengerInteraction_lambda_1f95e
 }
 }   // namespace ns_PassengerInteraction_lambda_1f95e83f_operator_call
 
-// @f4 0x1409c7760
+// @f4 0x1409c7760  game/ai/PassengerInteraction.h:46
 namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20 {
 // PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20: looks up the entry with key 0xa9 in the table at +0x8 of the container at +0x100 (BaseExtraList_GetExtraData,
 // under the container's read lock) and, when there is one, has the entry's part at +0x18 (BSTArray_ForEach_lambda_6b1d99af) pass its

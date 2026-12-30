@@ -8,7 +8,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiFloatExtraData.h"
 
-// @f4 0x141c257b0
+// @f4 0x141c257b0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:110
 namespace ns_NiFloatExtraDataController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -54,7 +54,7 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
 }
 }   // namespace ns_NiFloatExtraDataController_CreateClone
 
-// @f4 0x141c25890
+// @f4 0x141c25890  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:125
 void NiExtraDataController_LoadBinary();
 
 void NiFloatExtraDataController_LoadBinary(void)
@@ -63,7 +63,7 @@ void NiFloatExtraDataController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c258a0
+// @f4 0x141c258a0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:130
 void NiExtraDataController_LinkObject();
 
 void NiFloatExtraDataController_LinkObject(void)
@@ -72,7 +72,7 @@ void NiFloatExtraDataController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c258b0
+// @f4 0x141c258b0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:135
 void NiExtraDataController_RegisterStreamables();
 
 void NiFloatExtraDataController_RegisterStreamables(void)
@@ -81,7 +81,7 @@ void NiFloatExtraDataController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c258c0
+// @f4 0x141c258c0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:140
 void NiExtraDataController_SaveBinary();
 
 void NiFloatExtraDataController_SaveBinary(void)
@@ -90,7 +90,7 @@ void NiFloatExtraDataController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c258d0
+// @f4 0x141c258d0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:145
 void NiExtraDataController_IsEqual();
 
 void NiFloatExtraDataController_IsEqual(void)
@@ -99,7 +99,7 @@ void NiFloatExtraDataController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c258e0
+// @f4 0x141c258e0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:122
 namespace ns_NiFloatExtraDataController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -146,7 +146,7 @@ void* Create_NiFloatExtraDataController()
 }
 }   // namespace ns_NiFloatExtraDataController_CreateObject
 
-// @f4 0x141c25990
+// @f4 0x141c25990  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:30
 namespace ns_NiFloatExtraDataController_ctor_BSFixedString {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiFloatExtraDataController_vftable[];
@@ -168,7 +168,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixe
 }
 }   // namespace ns_NiFloatExtraDataController_ctor_BSFixedString
 
-// @f4 0x141c259c0
+// @f4 0x141c259c0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:72
 namespace ns_NiFloatExtraDataController_Update {
 class NiObjectNET;
 
@@ -280,7 +280,7 @@ void Update(NiFloatExtraDataController* controller, const float& UpdateData)
 }
 }   // namespace ns_NiFloatExtraDataController_Update
 
-// @f4 0x141c25a50
+// @f4 0x141c25a50  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:39
 namespace ns_NiFloatExtraDataController_CreatePoseInterpolator {
 struct NiFloatExtraDataController;
 struct Type1_58;
@@ -317,7 +317,7 @@ void NiFloatExtraDataController_CreatePoseInterpolator(NiFloatExtraDataControlle
 }
 }   // namespace ns_NiFloatExtraDataController_CreatePoseInterpolator
 
-// @f4 0x141c25ac0
+// @f4 0x141c25ac0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:48
 namespace ns_NiFloatExtraDataController_SynchronizePoseInterpolator {
 struct NiRTTI {
     const char* name;
@@ -370,7 +370,7 @@ void NiFloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInter
 }
 }   // namespace ns_NiFloatExtraDataController_SynchronizePoseInterpolator
 
-// @f4 0x141c25b30
+// @f4 0x141c25b30  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:63
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -390,7 +390,7 @@ void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t i
         NiBlendFloatInterpolator_ctor_bool(slot, flag, value, extra);
 }
 
-// @f4 0x141c25ba0
+// @f4 0x141c25ba0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:34
 namespace ns_NiFloatExtraDataController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiFloatExtraDataController_vftable[];
@@ -412,7 +412,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
 }
 }   // namespace ns_NiFloatExtraDataController_ctor
 
-// @f4 0x141c25bd0
+// @f4 0x141c25bd0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:100
 namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType {
 // NiFloatExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
@@ -480,7 +480,7 @@ void NiFloatExtraDataController::NiFloatExtraDataController_InterpolatorIsCorrec
 }
 }   // namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType
 
-// @f4 0x141c25bf0
+// @f4 0x141c25bf0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:122
 void NiFloatExtraDataController_CreateObject();
 
 void CreateNS_NiFloatExtraDataController_Create(void)
@@ -521,7 +521,7 @@ void* NiFloatExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiFloatExtraDataController_scalar_deleting_dtor
 
-// @f4 0x141c25d00
+// @f4 0x141c25d00  gamebryo/corelibs/nianimation/NiFloatExtraDataController.h:23
 namespace ns_NiFloatExtraDataController_GetRTTI {
 extern const NiRTTI NiFloatExtraDataController_ms_RTTI;
 
@@ -537,7 +537,7 @@ const NiRTTI* NiFloatExtraDataController::GetRTTI() const
 }
 }   // namespace ns_NiFloatExtraDataController_GetRTTI
 
-// @f4 0x141c25d10
+// @f4 0x141c25d10  gamebryo/corelibs/nimain/NiFloatExtraData.inl:32
 namespace ns_NiFloatExtraData_GetValue {
 struct NiFloatExtraData {
     void* f000; void* f008; void* f010;
@@ -552,7 +552,7 @@ float NiFloatExtraData::GetValue()
 }
 }   // namespace ns_NiFloatExtraData_GetValue
 
-// @f4 0x141c25d20
+// @f4 0x141c25d20  gamebryo/corelibs/nimain/NiFloatExtraData.inl:37
 
 // src: reasoned - float accessor at offset 0x18
 void NiFloatExtraData::SetValue(float value)
@@ -560,7 +560,7 @@ void NiFloatExtraData::SetValue(float value)
     m_fValue = value;
 }
 
-// @f4 0x141c25d30
+// @f4 0x141c25d30  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_NiExtraData_getPtr {
 struct Object
 {
@@ -574,7 +574,7 @@ uint64_t NiPointer_NiExtraData_getPtr(const Object* object)
 }
 }   // namespace ns_NiPointer_NiExtraData_getPtr
 
-// @f4 0x142af0c30
+// @f4 0x142af0c30  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatExtraDataController_ms_RTTI;

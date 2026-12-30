@@ -13,7 +13,7 @@
 #include "types/BSRenderPass.h"
 #include "types/BSLightingShaderMaterial.h"
 
-// @f4 0x14282fd80
+// @f4 0x14282fd80  bsshader/BSDistantObjectInstanceRenderer.cpp:46
 namespace ns_BSDistantObjectInstanceRenderer_AddBlock {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -281,7 +281,7 @@ BSDistantObjectInstanceRenderer::InstancedGeom::~InstancedGeom()
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_dtor
 
-// @f4 0x142831250
+// @f4 0x142831250  bscore/BSTArray.inl:584
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -333,7 +333,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSDistantObjectInstanceRenderer(const BSDis
     return index;
 }
 
-// @f4 0x142831450
+// @f4 0x142831450  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSDistantObjectInstanceRenderer {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);

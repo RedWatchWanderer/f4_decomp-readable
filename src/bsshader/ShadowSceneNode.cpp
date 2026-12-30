@@ -63,7 +63,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/BSShadowLight.h"
 
-// @f4 0x14280f220
+// @f4 0x14280f220  bsshader/ShadowSceneNode.cpp:524
 namespace ns_ShadowSceneNode_PreOnVisible {
 struct BSCullingProcess;
 struct ShadowSceneNode;
@@ -95,7 +95,7 @@ void ShadowSceneNode::PreOnVisible(BSCullingProcess& arCuller)
 }
 }   // namespace ns_ShadowSceneNode_PreOnVisible
 
-// @f4 0x14280f280
+// @f4 0x14280f280  bsshader/ShadowSceneNode.cpp:665
 namespace ns_ShadowSceneNode_AddLight_bool {
 // src: PC_PDB_2019 0x14280f280 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
@@ -201,7 +201,7 @@ BSLight* ShadowSceneNode::AddLight(NiLight* apLight, bool abDynamic)
 }
 }   // namespace ns_ShadowSceneNode_AddLight_bool
 
-// @f4 0x14280f890
+// @f4 0x14280f890  bsshader/ShadowSceneNode.cpp:814
 namespace ns_ShadowSceneNode_AddLight_BSLight {
 class BSLight {
 public:
@@ -261,7 +261,7 @@ void ShadowSceneNode::AddLight(BSLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_AddLight_BSLight
 
-// @f4 0x14280fa80
+// @f4 0x14280fa80  bsshader/ShadowSceneNode.cpp:892
 namespace ns_ShadowSceneNode_AddDecal {
 namespace BSDeferredDecal {
 
@@ -322,7 +322,7 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* apDecal)
 }
 }   // namespace ns_ShadowSceneNode_AddDecal
 
-// @f4 0x14280fb60
+// @f4 0x14280fb60  bsshader/ShadowSceneNode.cpp:901
 namespace ns_ShadowSceneNode_RemoveDecal {
 extern void (*imp_Sleep)(unsigned long);
 
@@ -394,7 +394,7 @@ void ShadowSceneNode::RemoveDecal(BSDFDecal* apDecal)
 }
 }   // namespace ns_ShadowSceneNode_RemoveDecal
 
-// @f4 0x14280fc30
+// @f4 0x14280fc30  bsshader/ShadowSceneNode.cpp:920
 namespace ns_ShadowSceneNode_AddAllLightsFromNode_Recurse {
 class NiRTTI {public:
 	const char* name;
@@ -503,7 +503,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float
 }
 }   // namespace ns_ShadowSceneNode_AddAllLightsFromNode_Recurse
 
-// @f4 0x14280fd90
+// @f4 0x14280fd90  bsshader/ShadowSceneNode.cpp:1067
 namespace ns_ShadowSceneNode_RemoveLight_NiLight {
 class NiLight;
 struct Item
@@ -577,7 +577,7 @@ void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(NiLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_RemoveLight_NiLight
 
-// @f4 0x142810020
+// @f4 0x142810020  bsshader/ShadowSceneNode.cpp:1165
 namespace ns_ShadowSceneNode_RemoveQueuedLight {
 
 
@@ -833,7 +833,7 @@ void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
 }
 }   // namespace ns_ShadowSceneNode_RemoveQueuedLight
 
-// @f4 0x142810180
+// @f4 0x142810180  bsshader/ShadowSceneNode.cpp:1221
 namespace ns_ShadowSceneNode_RemoveLightsFromObject {
 struct BSFadeNode {
     char pad00[8];
@@ -857,7 +857,7 @@ bool ShadowSceneNode_RemoveLightsFromObject(ShadowSceneNode* self, BSFadeNode* a
 }
 }   // namespace ns_ShadowSceneNode_RemoveLightsFromObject
 
-// @f4 0x1428103c0
+// @f4 0x1428103c0  bsshader/ShadowSceneNode.cpp:1240
 namespace ns_ShadowSceneNode_ProcessQueuedRemovals {
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -948,7 +948,7 @@ void ShadowSceneNode::ProcessQueuedRemovals()
 }
 }   // namespace ns_ShadowSceneNode_ProcessQueuedRemovals
 
-// @f4 0x1428104d0
+// @f4 0x1428104d0  bsshader/ShadowSceneNode.cpp:1479
 namespace ns_ShadowSceneNode_ProcessAllQueuedLights {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -1095,7 +1095,7 @@ void ShadowSceneNode_ProcessAllQueuedLights(RenderView *apCullingProcess) {
 }
 }   // namespace ns_ShadowSceneNode_ProcessAllQueuedLights
 
-// @f4 0x142810740
+// @f4 0x142810740  bsshader/ShadowSceneNode.cpp:1503
 namespace ns_ShadowSceneNode_RemoveAllLights {
 
 class BSShadowLight {
@@ -1183,7 +1183,7 @@ inline void ShadowSceneNode::InvalidateShadowAccumFlags()
 }
 }   // namespace ns_ShadowSceneNode_RemoveAllLights
 
-// @f4 0x142810c00
+// @f4 0x142810c00  bsshader/ShadowSceneNode.cpp:2002
 
 inline uint8_t * acc_0x238_2(uint8_t *r) { return *(uint8_t * *)(r + 0x238); }
 
@@ -1224,7 +1224,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     return;
 }
 
-// @f4 0x142810ce0
+// @f4 0x142810ce0  bsshader/ShadowSceneNode.cpp:2038
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
 // Three single-precision components.  src: reasoned name
 struct NiPoint3A {
@@ -1282,7 +1282,7 @@ void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* a
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight
 
-// @f4 0x142810d50
+// @f4 0x142810d50  bsshader/ShadowSceneNode.cpp:2212
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingStart_NiAVObject {
 namespace BSStringPool { struct Entry; }
 class NiObject : public NiRefObject {
@@ -1328,7 +1328,7 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(NiAVObject* apObject, Shad
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingStart_NiAVObject
 
-// @f4 0x142811510
+// @f4 0x142811510  bsshader/ShadowSceneNode.cpp:2441
 namespace ns_ShadowSceneNode_SetCloudSunLight {
 namespace BSDeferredDecal {
 class BSDFDecal;
@@ -1434,7 +1434,7 @@ void ShadowSceneNode::SetCloudSunLight(NiDirectionalLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_SetCloudSunLight
 
-// @f4 0x142811650
+// @f4 0x142811650  bsshader/ShadowSceneNode.cpp:2469
 namespace ns_ShadowSceneNode_SetLocalSunLight {
 // src: PC_PDB_2019 0x142811650 (declaration types; members are read and written at byte offsets)
 
@@ -1480,7 +1480,7 @@ void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
 }
 }   // namespace ns_ShadowSceneNode_SetLocalSunLight
 
-// @f4 0x142811700
+// @f4 0x142811700  bsshader/ShadowSceneNode.cpp:2490
 namespace ns_ShadowSceneNode_GetLight_NiLight {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -1549,7 +1549,7 @@ BSLight* ShadowSceneNode::GetLight(NiLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_GetLight_NiLight
 
-// @f4 0x142811790
+// @f4 0x142811790  bsshader/ShadowSceneNode.cpp:2519
 namespace ns_ShadowSceneNode_GetQueuedLight {
 class NiLight;  // src: RTTI
 
@@ -1592,7 +1592,7 @@ BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(NiLight* apLight) const
 }
 }   // namespace ns_ShadowSceneNode_GetQueuedLight
 
-// @f4 0x1428117e0
+// @f4 0x1428117e0  bsshader/ShadowSceneNode.cpp:2537
 namespace ns_ShadowSceneNode_GetLight_uint {
 class BSLight;
 // ShadowSceneNode_GetLight_uint: returns entry a_index of the pointer array whose data is at +0x158.
@@ -1652,7 +1652,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetLight_uint(uint32_t auiIndex)
 }
 }   // namespace ns_ShadowSceneNode_GetLight_uint
 
-// @f4 0x142811800
+// @f4 0x142811800  bsshader/ShadowSceneNode.cpp:2546
 namespace ns_ShadowSceneNode_GetShadowLight {
 class BSShadowLight;
 // ShadowSceneNode_GetShadowLight: returns entry a_index of the pointer array whose data is at +0x170.
@@ -1715,7 +1715,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetShadowLight(uint32_t auiIndex)
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLight
 
-// @f4 0x142811820
+// @f4 0x142811820  bsshader/ShadowSceneNode.cpp:2555
 namespace ns_ShadowSceneNode_GetAmbientLight {
 class BSLight;
 // ShadowSceneNode_GetAmbientLight: returns entry a_index of the pointer array whose data is at +0x188.
@@ -1781,7 +1781,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetAmbientLight(uint32_t auiIndex)
 }
 }   // namespace ns_ShadowSceneNode_GetAmbientLight
 
-// @f4 0x142811c00
+// @f4 0x142811c00  bsshader/ShadowSceneNode.cpp:2671
 namespace ns_ShadowSceneNode_GetActiveLightCount {
 // ShadowSceneNode::GetActiveLightCount  // src: PDB 1.10.155
 
@@ -1832,7 +1832,7 @@ uint16_t ShadowSceneNode::GetActiveLightCount()
 }
 }   // namespace ns_ShadowSceneNode_GetActiveLightCount
 
-// @f4 0x142811c60
+// @f4 0x142811c60  bsshader/ShadowSceneNode.cpp:2691
 namespace ns_ShadowSceneNode_SetShadowAccumFlag {
 struct ShadowSceneNode {
     char pad00[0x240];
@@ -1853,7 +1853,7 @@ void ShadowSceneNode::SetShadowAccumFlag(BSShadowLight* apLight, uint32_t auiInd
 }
 }   // namespace ns_ShadowSceneNode_SetShadowAccumFlag
 
-// @f4 0x142811cc0
+// @f4 0x142811cc0  bsshader/ShadowSceneNode.cpp:2707
 namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex {
 class BSShadowLight;
 // ShadowSceneNode_GetShadowLightForAccumIndex: returns entry a_index of the pointer array whose data is at +0x240.
@@ -1942,7 +1942,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t auiA
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex
 
-// @f4 0x142811ce0
+// @f4 0x142811ce0  bsshader/ShadowSceneNode.cpp:2715
 namespace ns_ShadowSceneNode_InvalidateShadowAccumFlags {
 class BSShadowLight {
 public:
@@ -1978,7 +1978,7 @@ void ShadowSceneNode::InvalidateShadowAccumFlags()
 }
 }   // namespace ns_ShadowSceneNode_InvalidateShadowAccumFlags
 
-// @f4 0x142811d30
+// @f4 0x142811d30  bsshader/ShadowSceneNode.cpp:2732
 namespace ns_ShadowSceneNode_GetShadowAccumCount {
 class BSShadowLight;
 
@@ -2022,7 +2022,7 @@ unsigned int ShadowSceneNode::GetShadowAccumCount()
 }
 }   // namespace ns_ShadowSceneNode_GetShadowAccumCount
 
-// @f4 0x142811d90
+// @f4 0x142811d90  bsshader/ShadowSceneNode.cpp:2754
 namespace ns_ShadowSceneNode_IsShadowLightActive {
 class NiLight;
 
@@ -2068,7 +2068,7 @@ bool ShadowSceneNode::IsShadowLightActive(NiLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_IsShadowLightActive
 
-// @f4 0x142811de0
+// @f4 0x142811de0  bsshader/ShadowSceneNode.cpp:2660
 // Reasoned: does the work only when given an object.
 struct ShadowSceneNode_FindAndCullLight_Owner
 {
@@ -2082,19 +2082,19 @@ void ShadowSceneNode_FindAndCullLight_Owner::ShadowSceneNode_FindAndCullLight(vo
         ShadowSceneNode_FindAndCullLightRecurse(object);
 }
 
-// @f4 0x142811e00
+// @f4 0x142811e00  bsshader/ShadowSceneNode.cpp:2777
 // Does nothing (an empty override or callback).
 void ShadowSceneNode_EnableTestLight()
 {
 }
 
-// @f4 0x142811e10
+// @f4 0x142811e10  bsshader/ShadowSceneNode.cpp:2914
 void ShadowSceneNode_ClearVisibilityData(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x238) = 0;
 }
 
-// @f4 0x1428126c0
+// @f4 0x1428126c0  bsshader/ShadowSceneNode.cpp:3295
 namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum {
 // src: PC_PDB_2019 0x1428126c0
 
@@ -2193,7 +2193,7 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 }
 }   // namespace ns_ShadowSceneNode_BuildSharedCompoundFrustum
 
-// @f4 0x142812a10
+// @f4 0x142812a10  bsshader/ShadowSceneNode.cpp:3468
 extern float BSShaderManager_St_fTimerValues_4;
 void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(void* context, void* value);
 
@@ -2204,7 +2204,7 @@ void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, 
     object->fLastAccumTime = BSShaderManager_St_fTimerValues_4;
 }
 
-// @f4 0x142812a50
+// @f4 0x142812a50  bsshader/ShadowSceneNode.cpp:3402
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape {
 // src: PC_PDB_2019 0x142812a50
 
@@ -2327,7 +2327,7 @@ void ShadowSceneNode::UpdateMultiboundVisibility(BSMultiBoundShape* apMultibound
 }
 }   // namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape
 
-// @f4 0x142813310
+// @f4 0x142813310  bsshader/ShadowSceneNode.cpp:4168
 namespace ns_ShadowSceneNode_SetPortalGraph {
 class NiRefObject {
 public:
@@ -2554,7 +2554,7 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph *apBSPortalGraph) {
 }
 }   // namespace ns_ShadowSceneNode_SetPortalGraph
 
-// @f4 0x142813780
+// @f4 0x142813780  bsshader/ShadowSceneNode.cpp:986
 namespace ns_ShadowSceneNode_RemoveQueuedObject {
 
 
@@ -2600,7 +2600,7 @@ void ShadowSceneNode::RemoveQueuedObject(NiAVObject* apObject) throw()
 }
 }   // namespace ns_ShadowSceneNode_RemoveQueuedObject
 
-// @f4 0x1428137f0
+// @f4 0x1428137f0  bsshader/ShadowSceneNode.cpp:1012
 namespace ns_ShadowSceneNode_RemoveObjectRecurse {
 // ShadowSceneNode::RemoveObjectRecurse  // src: PDB 1.10.155
 // Walks a scene graph subtree: fade nodes hand their light data to the
@@ -2691,7 +2691,7 @@ void ShadowSceneNode::RemoveObjectRecurse(BSFadeNode *apNode)
 }
 }   // namespace ns_ShadowSceneNode_RemoveObjectRecurse
 
-// @f4 0x1428138a0
+// @f4 0x1428138a0  bsshader/ShadowSceneNode.cpp:2628
 namespace ns_ShadowSceneNode_FindAndCullLightRecurse {
 class NiNode;
 class NiLight;
@@ -2756,7 +2756,7 @@ void ShadowSceneNode::FindAndCullLightRecurse(NiNode* apNode, bool abCull, bool 
 }
 }   // namespace ns_ShadowSceneNode_FindAndCullLightRecurse
 
-// @f4 0x142813990
+// @f4 0x142813990  bsshader/ShadowSceneNode.cpp:1327
 namespace ns_ShadowSceneNode_UpdateLightList {
 struct __declspec(align(16)) Vector4 {
   float x, y, z, w;
@@ -2876,7 +2876,7 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
 }
 }   // namespace ns_ShadowSceneNode_UpdateLightList
 
-// @f4 0x142813ce0
+// @f4 0x142813ce0  bsshader/ShadowSceneNode.cpp:1388
 namespace ns_ShadowSceneNode_lambda_024759aa_operator_call {
 class NiPoint3 {
 public:
@@ -3037,7 +3037,7 @@ unsigned UpdateLightListVisitor::operator()(BSLight *const &pscenelight,
 }
 }   // namespace ns_ShadowSceneNode_lambda_024759aa_operator_call
 
-// @f4 0x142814010
+// @f4 0x142814010  bsshader/ShadowSceneNode.cpp:1537
 // src: PC_PDB_2019 0x142814010 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3069,7 +3069,7 @@ void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
     }
 }
 
-// @f4 0x1428140a0
+// @f4 0x1428140a0  bsshader/ShadowSceneNode.cpp:2061
 struct QueuedObject
 {
     void* object;
@@ -3086,7 +3086,7 @@ int CompareLightLum(const void* left, const void* right)
     return rightPriority > leftPriority;
 }
 
-// @f4 0x142814180
+// @f4 0x142814180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ShadowSceneNode_lambda_59a0ba7f_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -3108,7 +3108,7 @@ bool ShadowSceneNode_lambda_59a0ba7f_operator_call(HandleOwner* owner, void** aH
 }
 }   // namespace ns_ShadowSceneNode_lambda_59a0ba7f_operator_call
 
-// @f4 0x142814210
+// @f4 0x142814210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ShadowSceneNode_lambda_79393ea8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3121,7 +3121,7 @@ bool ShadowSceneNode_lambda_79393ea8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ShadowSceneNode_lambda_79393ea8_operator_call
 
-// @f4 0x142814230
+// @f4 0x142814230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ShadowSceneNode_lambda_79393ea8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -3133,7 +3133,7 @@ bool ShadowSceneNode_lambda_79393ea8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ShadowSceneNode_lambda_79393ea8_helper_func_cdecl
 
-// @f4 0x142814260
+// @f4 0x142814260  bscore/BSTArray.inl:629
 // An object counted by reference (the count at +8).
 struct CountedObject
 {
@@ -3173,7 +3173,7 @@ uint32_t CountedPointerArray::BSTArray_Add_BSDeferredDecal(CountedObject* a_obje
 	return index;
 }
 
-// @f4 0x1428142d0
+// @f4 0x1428142d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight {
 struct BSLight {
     void* field_00;
@@ -3207,7 +3207,7 @@ unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArr
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight
 
-// @f4 0x142814340
+// @f4 0x142814340  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSPortalSharedNode {
 struct BSPortalSharedNode {
     void* field_00;
@@ -3241,7 +3241,7 @@ unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, BSPortalSharedNode
 }
 }   // namespace ns_BSTArray_Add_BSPortalSharedNode
 
-// @f4 0x142814520
+// @f4 0x142814520  bsshader/ShadowSceneNode.cpp:2240
 void BSLight_AddFadeNodeLocked(void*, void*);
 uint8_t BSDynamicObjectQueryManager_QEnabled();
 uint8_t BSDynamicObjectQueryManager_QActive();
@@ -3258,7 +3258,7 @@ void AddFadeNodeHelper_1(void* object, void* object2)
     BSLight_AddFadeNodeLocked(object, object2);
 }
 
-// @f4 0x142814570
+// @f4 0x142814570  bsshader/ShadowSceneNode.cpp:2227
 namespace ns_AddFadeNodeHelper_0 {
 extern "C" bool BSDynamicObjectQueryManager_QEnabled();
 extern "C" bool BSDynamicObjectQueryManager_QActive();
@@ -3276,7 +3276,7 @@ void PassesCombinedCheck(void* apLight, void* apFadeNode) {
 }
 }   // namespace ns_AddFadeNodeHelper_0
 
-// @f4 0x142814b20
+// @f4 0x142814b20  bscore/bstarrayalg.h:197
 namespace ns_Find_BSLight_ArrayEqualFunctor {
 struct BSLight;  // BSLight
 
@@ -3303,7 +3303,7 @@ uint32_t Find(BSLightPtrArray& arArray, BSLight*& arValue, uint32_t aiStartIndex
 }
 }   // namespace ns_Find_BSLight_ArrayEqualFunctor
 
-// @f4 0x142814b70
+// @f4 0x142814b70  bscore/bstarrayalg.h:220
 namespace ns_Find_BSLight_BSTArrayHeapAllocator_BSLight {
 struct BSLight;  // BSLight
 
@@ -3325,7 +3325,7 @@ uint32_t Find(BSLightPtrArray& arArray, BSLight*& arValue)
 }
 }   // namespace ns_Find_BSLight_BSTArrayHeapAllocator_BSLight
 
-// @f4 0x142814bc0
+// @f4 0x142814bc0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3346,7 +3346,7 @@ int32_t BSTPointerArray::Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* 
 }
 }   // namespace ns_Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom
 
-// @f4 0x142814c10
+// @f4 0x142814c10  bscore/bstarrayalg.h:220
 namespace ns_Find_BSMultiBoundNode_BSTArrayHeapAllocator_NiPointer_BSMultiBoundRoom {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -3370,7 +3370,7 @@ uint32_t Find_BSMultiBoundNode_BSTArrayHeapAllocator_NiPointer_BSMultiBoundRoom(
 }
 }   // namespace ns_Find_BSMultiBoundNode_BSTArrayHeapAllocator_NiPointer_BSMultiBoundRoom
 
-// @f4 0x142814c60
+// @f4 0x142814c60  bscore/bstarrayalg.h:197
 namespace ns_Find_BSPortal {
 struct BSPortal;  // BSPortal
 
@@ -3397,7 +3397,7 @@ uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue, uint32_t aiStartInd
 }
 }   // namespace ns_Find_BSPortal
 
-// @f4 0x142814cb0
+// @f4 0x142814cb0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSPortal_BSTArrayHeapAllocator_BSPortal {
 struct BSPortal;  // BSPortal
 
@@ -3419,7 +3419,7 @@ uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue)
 }
 }   // namespace ns_Find_BSPortal_BSTArrayHeapAllocator_BSPortal
 
-// @f4 0x142814d00
+// @f4 0x142814d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -3433,7 +3433,7 @@ int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* k
     return result;
 }
 
-// @f4 0x142814d50
+// @f4 0x142814d50  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -3457,7 +3457,7 @@ uint32_t Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray(BSTEventSinkMovementM
 }
 }   // namespace ns_Find_NiPointer_BSDeferredDecal_BSDFDecal_BSTArray
 
-// @f4 0x142814da0
+// @f4 0x142814da0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_BSLight {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3478,7 +3478,7 @@ int32_t BSTPointerArray::Find_BSLight(void* const& arValue, uint32_t aiStartInde
 }
 }   // namespace ns_Find_NiPointer_BSLight
 
-// @f4 0x142814df0
+// @f4 0x142814df0  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_BSLight_BSTArrayHeapAllocator_NiPointer_BSLight {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -3502,7 +3502,7 @@ uint32_t Find_NiPointer_BSLight_BSTArrayHeapAllocator_NiPointer_BSLight(BSTEvent
 }
 }   // namespace ns_Find_NiPointer_BSLight_BSTArrayHeapAllocator_NiPointer_BSLight
 
-// @f4 0x142814e40
+// @f4 0x142814e40  bscore/bstarrayalg.h:197
 namespace ns_Find_BSPortalSharedNode {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3523,7 +3523,7 @@ int32_t BSTPointerArray::Find_BSPortalSharedNode(void* const& arValue, uint32_t 
 }
 }   // namespace ns_Find_BSPortalSharedNode
 
-// @f4 0x142814e90
+// @f4 0x142814e90  bscore/bstarrayalg.h:215
 namespace ns_Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPortalSharedNode {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3544,7 +3544,7 @@ int32_t BSTPointerArray::Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPorta
 }
 }   // namespace ns_Find_NiPointer_NiAVObject_BSTArrayHeapAllocator_BSPortalSharedNode
 
-// @f4 0x142815f20
+// @f4 0x142815f20  bsshader/ShadowSceneNode.cpp:2364
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_1 {
 
 // One step of the fade list: the light to process, followed by the engine's
@@ -3601,7 +3601,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* apFadeNode, L
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_1
 
-// @f4 0x142815fe0
+// @f4 0x142815fe0  bsshader/ShadowSceneNode.cpp:2364
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0 {
 
 // One step of the fade list: the light to process, followed by the engine's
@@ -3659,7 +3659,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, L
 
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0
 
-// @f4 0x142816830
+// @f4 0x142816830  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSMultiBoundRoom_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -3689,7 +3689,7 @@ Holder* Holder::BSScrapArray_BSMultiBoundRoom_ctor()
 }
 }   // namespace ns_BSScrapArray_BSMultiBoundRoom_ctor
 
-// @f4 0x142816860
+// @f4 0x142816860  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSPortal_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -3719,7 +3719,7 @@ Holder* Holder::BSScrapArray_BSPortal_ctor()
 }
 }   // namespace ns_BSScrapArray_BSPortal_ctor
 
-// @f4 0x142816890
+// @f4 0x142816890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -3749,7 +3749,7 @@ Holder* Holder::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor
 
-// @f4 0x1428168c0
+// @f4 0x1428168c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -3779,7 +3779,7 @@ Holder* Holder::BSTArray_BSPortal_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor
 
-// @f4 0x1428168f0
+// @f4 0x1428168f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -3801,7 +3801,7 @@ RecordArray* BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor(RecordArray* self
 }
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142816910
+// @f4 0x142816910  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3815,7 +3815,7 @@ void* BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor(vo
     return array;
 }
 
-// @f4 0x142816930
+// @f4 0x142816930  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -3839,7 +3839,7 @@ PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(Po
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x142816990
+// @f4 0x142816990  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3905,7 +3905,7 @@ void AllocatorArray::BSScrapArray_BSPortal_dtor()
 }
 }   // namespace ns_BSScrapArray_BSPortal_dtor
 
-// @f4 0x142816a90
+// @f4 0x142816a90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -3931,7 +3931,7 @@ void AllocatorArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor
 
-// @f4 0x142816ac0
+// @f4 0x142816ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -3957,7 +3957,7 @@ void AllocatorArray::BSTArray_BSPortal_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor
 
-// @f4 0x142816af0
+// @f4 0x142816af0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor {
 struct BSShadowLight;  // BSShadowLight
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3982,7 +3982,7 @@ void BSShadowLightPtrArray::BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142816b30
+// @f4 0x142816b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_dtor {
 struct NiRefObject
 {
@@ -4033,7 +4033,7 @@ void Array::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_d
 }
 }   // namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142816ba0
+// @f4 0x142816ba0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -4071,7 +4071,7 @@ void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142816c70
+// @f4 0x142816c70  bsshader/BSLight.h:205
 namespace ns_BSLight_operator_new {
 class MemoryManager;
 
@@ -4090,7 +4090,7 @@ void* BSLight_operator_new(size_t blocksize)
 }
 }   // namespace ns_BSLight_operator_new
 
-// @f4 0x142816cc0
+// @f4 0x142816cc0  bsshader/BSShadowDirectionalLight.h:32
 namespace ns_BSShadowDirectionalLight_operator_new {
 class MemoryManager;
 
@@ -4109,7 +4109,7 @@ void* BSShadowDirectionalLight_operator_new(size_t blocksize)
 }
 }   // namespace ns_BSShadowDirectionalLight_operator_new
 
-// @f4 0x142816d10
+// @f4 0x142816d10  bsshader/ShadowSceneNode.h:83
 namespace ns_BSDeferredDecal_BSDFDecal_operator_delete {
 class MemoryManager;
 
@@ -4128,7 +4128,7 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_delete
 
-// @f4 0x142816d60
+// @f4 0x142816d60  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4247,7 +4247,7 @@ void* ShadowSceneNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_ShadowSceneNode_scalar_deleting_dtor
 
-// @f4 0x142817100
+// @f4 0x142817100  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Add {
 struct BSLight;  // BSLight
 
@@ -4268,7 +4268,7 @@ uint32_t BSLightPtrArray::Add(BSLight* const& aValue)
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Add
 
-// @f4 0x142817160
+// @f4 0x142817160  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -4299,7 +4299,7 @@ uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode
 
-// @f4 0x1428171c0
+// @f4 0x1428171c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2 {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -4331,7 +4331,7 @@ uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2(S
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2
 
-// @f4 0x142817220
+// @f4 0x142817220  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -4354,7 +4354,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArr
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Add
 
-// @f4 0x142817280
+// @f4 0x142817280  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
 
 
@@ -4376,7 +4376,7 @@ uint32_t BSLightNiPtrArray::Add(const NiPointer<BSLight>& aValue)
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add
 
-// @f4 0x1428172f0
+// @f4 0x1428172f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_AddUninitialized {
 struct BSLight;  // BSLight
 
@@ -4394,7 +4394,7 @@ uint32_t BSLightPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142817330
+// @f4 0x142817330  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_AddUninitialized {
 struct BSMultiBoundNode;  // BSMultiBoundNode
 
@@ -4412,7 +4412,7 @@ uint32_t BSMultiBoundNodePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142817370
+// @f4 0x142817370  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_AddUninitialized {
 struct BSMultiBoundRoom;  // BSMultiBoundRoom
 class ScrapHeap;
@@ -4431,7 +4431,7 @@ uint32_t BSMultiBoundRoomPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1428173b0
+// @f4 0x1428173b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPortal;  // BSPortal
 
@@ -4449,7 +4449,7 @@ uint32_t BSPortalPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1428173f0
+// @f4 0x1428173f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_BSDeferredDecal_BSDFDecal {
 struct NiPointerBSDeferredDecal_BSDFDecal;  // NiPointer<BSDeferredDecal::BSDFDecal>
 
@@ -4467,7 +4467,7 @@ uint32_t NiPointerBSDeferredDecal_BSDFDecalArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_BSDeferredDecal_BSDFDecal
 
-// @f4 0x142817430
+// @f4 0x142817430  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSLight;  // NiPointer<BSLight>
 
@@ -4485,7 +4485,7 @@ uint32_t NiPointerBSLightArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142817470
+// @f4 0x142817470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Clear {
 struct BSMultiBoundNode;  // BSMultiBoundNode
 
@@ -4506,7 +4506,7 @@ void BSMultiBoundNodePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1428174a0
+// @f4 0x1428174a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -4532,7 +4532,7 @@ void NiCamera::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool abFree
 }
 }   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear
 
-// @f4 0x1428174d0
+// @f4 0x1428174d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -4558,7 +4558,7 @@ void NiCamera::BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_Clear
 
-// @f4 0x142817500
+// @f4 0x142817500  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Clear {
 struct BSPortal;  // BSPortal
 
@@ -4579,7 +4579,7 @@ void BSPortalPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142817530
+// @f4 0x142817530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_Clear {
 struct BSShadowLight;  // BSShadowLight
 
@@ -4600,7 +4600,7 @@ void BSShadowLightPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142817560
+// @f4 0x142817560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -4641,7 +4641,7 @@ void ScrapArr::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1428175e0
+// @f4 0x1428175e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -4682,7 +4682,7 @@ void ScrapArr::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool abFre
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1428176c0
+// @f4 0x1428176c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSDeferredDecal {
 struct NiRefObject
 {
@@ -4703,7 +4703,7 @@ void BSTArray_DestructItems_BSDeferredDecal(NiRefObject*** apThis, unsigned int 
 }
 }   // namespace ns_BSTArray_DestructItems_BSDeferredDecal
 
-// @f4 0x142817710
+// @f4 0x142817710  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -4724,7 +4724,7 @@ void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(NiRefObject*
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x142817800
+// @f4 0x142817800  bsshader/ShadowSceneNode.h:143
 namespace ns_ShadowSceneNode_GetRTTI {
 extern const NiRTTI ShadowSceneNode_ms_RTTI;
 
@@ -4740,7 +4740,7 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
 }
 }   // namespace ns_ShadowSceneNode_GetRTTI
 
-// @f4 0x142817810
+// @f4 0x142817810  gamebryo/corelibs/nimain/NiDirectionalLight.inl:18
 namespace ns_NiDirectionalLight_GetWorldDirection {
     struct NiDirectionalLight { char m_pad[1];
     NiDirectionalLight* GetWorldDirection();
@@ -4748,7 +4748,7 @@ namespace ns_NiDirectionalLight_GetWorldDirection {
 NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return (NiDirectionalLight*)(this + 0x170); }
 }   // namespace ns_NiDirectionalLight_GetWorldDirection
 
-// @f4 0x142817820
+// @f4 0x142817820  gamebryo/corelibs/nimain/NiPointLight.inl:49
 namespace ns_NiPointLight_GetWorldLocation {
     struct NiPointLight { char m_pad[1];
     NiPointLight* GetWorldLocation();
@@ -4756,7 +4756,7 @@ namespace ns_NiPointLight_GetWorldLocation {
 NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)(this + 0xa0); }
 }   // namespace ns_NiPointLight_GetWorldLocation
 
-// @f4 0x142817830
+// @f4 0x142817830  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4776,7 +4776,7 @@ void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x142817880
+// @f4 0x142817880  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
 class NiRTTI;
 class NiCullingProcess {
@@ -4793,7 +4793,7 @@ bool NiCullingProcess::IsExactKindOf(const NiRTTI* pkRTTI)
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode
 
-// @f4 0x1428178a0
+// @f4 0x1428178a0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2 {
 class NiRTTI;
 class NiCullingProcess {
@@ -4811,7 +4811,7 @@ bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* pkRTTI, NiCullingPro
 }
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2
 
-// @f4 0x1428178d0
+// @f4 0x1428178d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems {
 struct BSMultiBoundNode;  // BSMultiBoundNode
 
@@ -4827,7 +4827,7 @@ void BSMultiBoundNodePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInd
 }
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142817900
+// @f4 0x142817900  bscore/BSTArray.inl:1478
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -4852,7 +4852,7 @@ void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* sel
     );
 }
 
-// @f4 0x142817930
+// @f4 0x142817930  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems {
 struct BSPortal;  // BSPortal
 
@@ -4868,7 +4868,7 @@ void BSPortalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142817960
+// @f4 0x142817960  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSDeferredDecal {
 struct NiPointerBSDeferredDecal_BSDFDecal;  // NiPointer<BSDeferredDecal::BSDFDecal>
 
@@ -4884,7 +4884,7 @@ void NiPointerBSDeferredDecal_BSDFDecalArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_BSDeferredDecal
 
-// @f4 0x142817990
+// @f4 0x142817990  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerBSLight;  // NiPointer<BSLight>
 
@@ -4900,7 +4900,7 @@ void NiPointerBSLightArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex,
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142817b30
+// @f4 0x142817b30  bscore/BSTArray.inl:1040
 void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4919,7 +4919,7 @@ void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove(void* storage, uint3
     }
 }
 
-// @f4 0x142817b90
+// @f4 0x142817b90  bscore/BSTArray.inl:1040
 void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -4934,7 +4934,7 @@ void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove(void* self, uint32_t
     }
 }
 
-// @f4 0x142817c00
+// @f4 0x142817c00  bscore/BSTArray.inl:1040
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -4958,7 +4958,7 @@ void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t
     }
 }
 
-// @f4 0x142817c60
+// @f4 0x142817c60  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSDeferredDecal {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -5001,7 +5001,7 @@ void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Rem
 }
 }   // namespace ns_BSTArray_Remove_BSDeferredDecal
 
-// @f4 0x142817d40
+// @f4 0x142817d40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove {
 
 
@@ -5035,7 +5035,7 @@ void NiPointerBSLightArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove
 
-// @f4 0x142817e20
+// @f4 0x142817e20  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveAt {
 // A reference-counted light pointer: the element of the light array.
 struct LightPtr {
@@ -5080,7 +5080,7 @@ LightIterator* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveAt(LightAr
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x142817e90
+// @f4 0x142817e90  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class BSIntrusiveRefCounted {
 public:
@@ -5137,7 +5137,7 @@ Iterator SmartPtrArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveF
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x142817f50
+// @f4 0x142817f50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint {
 
 template <class T>
@@ -5173,7 +5173,7 @@ void PointerArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_u
 }
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x142818210
+// @f4 0x142818210  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -5208,7 +5208,7 @@ bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, u
 }
 }   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142b4b550
+// @f4 0x142b4b550  bsshader/ShadowSceneNode.cpp:88
 namespace ns_init_ShadowSceneNode_HEMISPHERE_FOV_RAD {
 extern float DEG_TO_RAD_ShadowSceneNode;
 extern float real_43340000;
@@ -5220,7 +5220,7 @@ void init_ShadowSceneNode_HEMISPHERE_FOV_RAD()
 }
 }   // namespace ns_init_ShadowSceneNode_HEMISPHERE_FOV_RAD
 
-// @f4 0x142b4b570
+// @f4 0x142b4b570  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode();
@@ -5231,7 +5231,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode
 
-// @f4 0x142b4b580
+// @f4 0x142b4b580  bsshader/ShadowSceneNode.cpp:89
 namespace ns_init_ShadowSceneNode_OMNI_FOV_RAD {
 extern float DEG_TO_RAD_ShadowSceneNode;
 extern float real_43b40000;
@@ -5243,7 +5243,7 @@ void init_ShadowSceneNode_OMNI_FOV_RAD()
 }
 }   // namespace ns_init_ShadowSceneNode_OMNI_FOV_RAD
 
-// @f4 0x142b4b5a0
+// @f4 0x142b4b5a0  bsshader/ShadowSceneNode.cpp:80
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration ShadowSceneNode_ms_RTTI;
@@ -5256,7 +5256,7 @@ void init_ShadowSceneNode_ms_RTTI()
     NiRTTI_ctor(&ShadowSceneNode_ms_RTTI, "ShadowSceneNode", &NiNode_ms_RTTI);
 }
 
-// @f4 0x142b4b620
+// @f4 0x142b4b620  bsshader/ShadowSceneNode.cpp:2924
 namespace ns_init_kTempFrustum {
 struct GlobalObject;
 extern GlobalObject kTempFrustum;

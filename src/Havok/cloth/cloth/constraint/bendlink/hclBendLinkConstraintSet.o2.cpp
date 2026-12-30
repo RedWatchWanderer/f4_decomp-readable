@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclBendLinkConstraintSet[16*4]; }
 
-// @f4 0x141f799f0
+// @f4 0x141f799f0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSet.cpp:52
 #pragma push_macro("HK_MASKTOCMP_F")
 // This unit's float comparison mask table, declared 16-byte aligned.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclBendLinkConstraintSet

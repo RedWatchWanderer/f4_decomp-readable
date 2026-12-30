@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140623f50
+// @f4 0x140623f50  shared/tesforms/character/TESTopicInfo.cpp:2211
 class BSFixedString
 {
 public:

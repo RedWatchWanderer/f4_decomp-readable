@@ -11,7 +11,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1403640e0
+// @f4 0x1403640e0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:880
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs {
 class ExtraCombinedRefs;
 enum IO_TASK_PRIORITY : int;
@@ -154,7 +154,7 @@ LoadTask::LoadTask(GeometryHandle&& amHandle, unsigned int cellID, const ExtraCo
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs
 
-// @f4 0x1403641f0
+// @f4 0x1403641f0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:895
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor {
 // src: PC_PDB_2019 0x1403641f0
 
@@ -317,7 +317,7 @@ namespace BGSCombinedCellGeometryDB {
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor
 
-// @f4 0x140364600
+// @f4 0x140364600  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1794
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_ThreadData_ctor {
 extern const void* BSTCommonStaticMessageQueue_vftable_ModelDB[];
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(void*);
@@ -363,7 +363,7 @@ ThreadData::ThreadData():TaskSema(0,0x40000000),AvailSema(8192,8192),bPauseSigna
 } }
 }   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_ThreadData_ctor
 
-// @f4 0x140372380
+// @f4 0x140372380  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1966
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_Update {
 // Shared/TESForms/World/BGSCombinedCellGeometryDB.cpp
 // src: PC_PDB_2019 0x140372380

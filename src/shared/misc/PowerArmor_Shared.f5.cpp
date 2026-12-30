@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429b3740
+// @f4 0x1429b3740  shared/misc/PowerArmor_Shared.cpp:74
 struct SettingMgr {
     virtual void v0();
     virtual void Register(void* setting);

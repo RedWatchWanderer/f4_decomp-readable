@@ -14,7 +14,7 @@
 #include "types/hclBufferUsageTracker.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f85330
+// @f4 0x141f85330  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:36
 extern void* hclLocalRangeConstraintSet_vftable[]; // ??_7hclLocalRangeConstraintSet@@6B@
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
@@ -56,7 +56,7 @@ LocalHclLocalRangeConstraintSet* LocalHclLocalRangeConstraintSet::hclLocalRangeC
     return this;
 }
 
-// @f4 0x141f85380
+// @f4 0x141f85380  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:42
 namespace ns_hclLocalRangeConstraintSet_dtor {
 // src: Havok SDK (hkMemoryAllocator virtual order)
 class hkMemoryAllocator
@@ -125,14 +125,14 @@ hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() throw()
 }
 }   // namespace ns_hclLocalRangeConstraintSet_dtor
 
-// @f4 0x141f853f0
+// @f4 0x141f853f0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:191
 unsigned char* hclLocalRangeConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f85400
+// @f4 0x141f85400  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:203
 namespace ns_hclLocalRangeConstraintSet_getBufferUsage {
 struct hclBufferUsage {enum Component {Position=0,Normal=1};};
 enum hclConstraintSetType {UnknownConstraintSet=0};
@@ -153,7 +153,7 @@ void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)c
 }
 }   // namespace ns_hclLocalRangeConstraintSet_getBufferUsage
 
-// @f4 0x141f85490
+// @f4 0x141f85490  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:197
 class hclLocalRangeConstraintSet;
 
 unsigned int hclLocalRangeConstraintSet_spuElfsSupported(const hclLocalRangeConstraintSet*)
@@ -161,7 +161,7 @@ unsigned int hclLocalRangeConstraintSet_spuElfsSupported(const hclLocalRangeCons
     return 0x1u;
 }
 
-// @f4 0x141f854a0
+// @f4 0x141f854a0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:89
 namespace ns_hclLocalRangeConstraintSet_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
@@ -328,7 +328,7 @@ void hclLocalRangeConstraintSet::apply(hclSimClothInstance* simClothInstance, co
 }
 }   // namespace ns_hclLocalRangeConstraintSet_apply
 
-// @f4 0x141f856c0
+// @f4 0x141f856c0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -486,7 +486,7 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclSimdVectorAccessor, NoOffset
 }   // namespace ns_executeLocalRangePN_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f858d0
+// @f4 0x141f858d0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -634,7 +634,7 @@ void _executeLocalRangePNCylinder<hclSimdVectorAccessor, hclSimdVectorAccessor, 
 }   // namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f85ac0
+// @f4 0x141f85ac0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -773,7 +773,7 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclSimdVectorAccessor, NoOffset
 }   // namespace ns_executeLocalRangePN_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f85ca0
+// @f4 0x141f85ca0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -876,7 +876,7 @@ void _executeLocalRangePNCylinder<hclSimdVectorAccessor, hclSimdVectorAccessor,
 }   // namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f85e70
+// @f4 0x141f85e70  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclSimdVectorAccessor_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1018,7 +1018,7 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclFloatVectorAccessor, NoOffse
 }   // namespace ns_executeLocalRangePN_hclSimdVectorAccessor_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f86280
+// @f4 0x141f86280  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1161,7 +1161,7 @@ void _executeLocalRangePN<hclSimdVectorAccessor, hclFloatVectorAccessor, NoOffse
 }   // namespace ns_executeLocalRangePN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f86630
+// @f4 0x141f86630  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1338,7 +1338,7 @@ void _executeLocalRangePN<hclFloatVectorAccessor, hclSimdVectorAccessor, NoOffse
 }   // namespace ns_executeLocalRangePN_hclFloatVectorAccessor_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f86830
+// @f4 0x141f86830  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_hclSimdVectorAccessor_PreserveVelocityFunctor {
 // Local-range cylinder constraint kernel: projects a cloth particle back onto the
 // surface of a cylinder centred at a reference mesh vertex along its world-space normal,
@@ -1476,7 +1476,7 @@ void _executeLocalRangePNCylinder<hclFloatVectorAccessor, hclSimdVectorAccessor,
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_hclSimdVectorAccessor_PreserveVelocityFunctor
 
-// @f4 0x141f86a20
+// @f4 0x141f86a20  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1614,7 +1614,7 @@ void _executeLocalRangePN<hclFloatVectorAccessor, hclSimdVectorAccessor, NoOffse
 }   // namespace ns_executeLocalRangePN_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f86c00
+// @f4 0x141f86c00  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor {
 struct hclBufferRange
 {
@@ -1740,7 +1740,7 @@ void _executeLocalRangePNCylinder<hclFloatVectorAccessor, hclSimdVectorAccessor,
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor
 
-// @f4 0x141f86dd0
+// @f4 0x141f86dd0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1877,7 +1877,7 @@ void _executeLocalRangePN<hclFloatVectorAccessor, hclFloatVectorAccessor, NoOffs
 }   // namespace ns_executeLocalRangePN_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f86fd0
+// @f4 0x141f86fd0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1982,7 +1982,7 @@ void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(
 }   // namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f871c0
+// @f4 0x141f871c0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_executeLocalRangePN_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2115,7 +2115,7 @@ void _executeLocalRangePN<hclFloatVectorAccessor, hclFloatVectorAccessor, NoOffs
 }   // namespace ns_executeLocalRangePN_hclFloatVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f873a0
+// @f4 0x141f873a0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:87
 namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_EmptyFunctor {
 struct hclBufferRange
 {
@@ -2227,7 +2227,7 @@ void _executeLocalRangePNCylinder<hclFloatVectorAccessor, hclFloatVectorAccessor
 }
 }   // namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_EmptyFunctor
 
-// @f4 0x141f87730
+// @f4 0x141f87730  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:146
 namespace ns_executeLocalRangeP_hclFloatVectorAccessor_PreserveVelocityFunctor {
 // The two constants of the local range constraint: HK_QUADREAL_EPS (added to the direction before it is
 // normalised) and HK_QUADREAL_0 (the correction is never a push).
@@ -2324,7 +2324,7 @@ void _executeLocalRangeP<hclFloatVectorAccessor, NoOffsetCalc, hclConstraintSet:
 }
 }   // namespace ns_executeLocalRangeP_hclFloatVectorAccessor_PreserveVelocityFunctor
 
-// @f4 0x141f87820
+// @f4 0x141f87820  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.cxx:146
 namespace ns_executeLocalRangeP_hclFloatVectorAccessor_EmptyFunctor {
 // src: PC_PDB_2019
 
@@ -2400,7 +2400,7 @@ void _executeLocalRangeP<hclFloatVectorAccessor, NoOffsetCalc, hclConstraintSet:
 }
 }   // namespace ns_executeLocalRangeP_hclFloatVectorAccessor_EmptyFunctor
 
-// @f4 0x141f878f0
+// @f4 0x141f878f0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyFunctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -2517,7 +2517,7 @@ void hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyFunctor(
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87980
+// @f4 0x141f87980  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -2625,7 +2625,7 @@ void hclLocalRangeConstraintSet::_applyCpu_P<hclFloatVectorAccessor, hclConstrai
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87a20
+// @f4 0x141f87a20  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_EmptyFunctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -2752,7 +2752,7 @@ void hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_EmptyFunctor(
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87ab0
+// @f4 0x141f87ab0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -2860,7 +2860,7 @@ void hclLocalRangeConstraintSet::_applyCpu_P<hclSimdVectorAccessor, hclConstrain
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87b50
+// @f4 0x141f87b50  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3024,7 +3024,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87c30
+// @f4 0x141f87c30  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3317,7 +3317,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87d10
+// @f4 0x141f87d10  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3481,7 +3481,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87df0
+// @f4 0x141f87df0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3645,7 +3645,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclFloatVectorAccessor_hclSimdVectorAccessor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87ed0
+// @f4 0x141f87ed0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3809,7 +3809,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f87fb0
+// @f4 0x141f87fb0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3986,7 +3986,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclSimdVectorAccessor, hclSimdVect
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f880a0
+// @f4 0x141f880a0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -4150,7 +4150,7 @@ void hclLocalRangeConstraintSet::_applyCpu_PN<hclFloatVectorAccessor, hclFloatVe
 }   // namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f88180
+// @f4 0x141f88180  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor {
 #define HK_DISABLE_MATH_CONSTRUCTORS

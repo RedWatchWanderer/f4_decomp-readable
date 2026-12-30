@@ -8,7 +8,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x140bc10d0
+// @f4 0x140bc10d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_Settings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -21,7 +21,7 @@ bool StartMenu_Settings_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_StartMenu_Settings_lambda_3917b636_operator_call
 
-// @f4 0x140bc1120
+// @f4 0x140bc1120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_Settings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -41,7 +41,7 @@ bool StartMenu_Settings_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_StartMenu_Settings_lambda_4b841932_operator_call
 
-// @f4 0x140bc41e0
+// @f4 0x140bc41e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_Settings_lambda_88faa18a_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -63,7 +63,7 @@ bool StartMenu_Settings_lambda_88faa18a_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_StartMenu_Settings_lambda_88faa18a_operator_call
 
-// @f4 0x140bc4260
+// @f4 0x140bc4260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_Settings_lambda_75af4ba4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -76,7 +76,7 @@ bool StartMenu_Settings_lambda_75af4ba4_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_StartMenu_Settings_lambda_75af4ba4_operator_call
 
-// @f4 0x140bc42f0
+// @f4 0x140bc42f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_Settings_lambda_b1befb81_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -89,7 +89,7 @@ bool StartMenu_Settings_lambda_b1befb81_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_StartMenu_Settings_lambda_b1befb81_operator_call
 
-// @f4 0x140bc4310
+// @f4 0x140bc4310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_Settings_lambda_b1befb81_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -105,7 +105,7 @@ bool StartMenu_Settings_lambda_b1befb81_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_StartMenu_Settings_lambda_b1befb81_helper_func_cdecl
 
-// @f4 0x140bc4360
+// @f4 0x140bc4360  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_Settings_lambda_2ded6589_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -125,7 +125,7 @@ bool StartMenu_Settings_lambda_2ded6589_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_StartMenu_Settings_lambda_2ded6589_operator_call
 
-// @f4 0x140bc43b0
+// @f4 0x140bc43b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -143,7 +143,7 @@ bool StartMenu_Settings_lambda_2ded6589_helper_func_cdecl(ManagedObject* const& 
     return true;
 }
 
-// @f4 0x140bc4430
+// @f4 0x140bc4430  shared/fileio/TESDataHandler.h:384
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
     void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
@@ -166,7 +166,7 @@ void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(Li
     }
 }
 
-// @f4 0x142a8afa0
+// @f4 0x142a8afa0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings();
@@ -186,7 +186,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_Settings
 
-// @f4 0x142a8afd0
+// @f4 0x142a8afd0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -195,7 +195,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8afe0
+// @f4 0x142a8afe0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -209,7 +209,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8b030
+// @f4 0x142a8b030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Settings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Settings();
@@ -220,7 +220,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Set
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Settings
 
-// @f4 0x142a8b040
+// @f4 0x142a8b040  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_Settings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_Settings();
@@ -231,7 +231,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_Sett
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_Settings
 
-// @f4 0x142a8b050
+// @f4 0x142a8b050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenu_Settings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenu_Settings();
@@ -242,7 +242,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenu_Settings()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenu_Settings
 
-// @f4 0x142a8b060
+// @f4 0x142a8b060  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_StartMenu_Settings {
 extern float DEG_1_StartMenu_Settings;
 extern float DEG_15_StartMenu_Settings;
@@ -254,7 +254,7 @@ void init_DEG_15_StartMenu_Settings()
 }
 }   // namespace ns_init_DEG_15_StartMenu_Settings
 
-// @f4 0x142a8b080
+// @f4 0x142a8b080  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_StartMenu_Settings;
 extern float DEG_1_StartMenu_Settings;
 
@@ -263,7 +263,7 @@ void init_DEG_1_StartMenu_Settings()
     DEG_1_StartMenu_Settings = DEG_TO_RAD_StartMenu_Settings;
 }
 
-// @f4 0x142a8b0a0
+// @f4 0x142a8b0a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_StartMenu_Settings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -272,7 +272,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenu_Settings, 0);
 }
 
-// @f4 0x142a8b0b0
+// @f4 0x142a8b0b0  game/interface/menus/StartMenu_Settings.cpp:104
 namespace ns_init_bCrosshairEnabled {
 
 
@@ -296,7 +296,7 @@ void InitINIPrefSetting_bCrosshairEnabled()
 }
 }   // namespace ns_init_bCrosshairEnabled
 
-// @f4 0x142a8b490
+// @f4 0x142a8b490  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StartMenu_Settings {
 extern float fHk2BSScaleSC_StartMenu_Settings;
 extern float fBS2HkScaleSC_StartMenu_Settings;
@@ -308,7 +308,7 @@ void init_bhkConvert_fBS2HkScaleSC_StartMenu_Settings()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StartMenu_Settings
 
-// @f4 0x142a8b7c0
+// @f4 0x142a8b7c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StartMenu_Settings {
 extern float DEG_15_StartMenu_Settings;
 extern float fMaxAngleToConsiderForwardC_StartMenu_Settings;
@@ -319,7 +319,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_StartMenu_Settings()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StartMenu_Settings
 
-// @f4 0x142a8ba80
+// @f4 0x142a8ba80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_StartMenu_Settings {
 extern float DEG_1_StartMenu_Settings;
 extern float fSmallAngleS_StartMenu_Settings;
@@ -330,7 +330,7 @@ void init_Movement_Constants_fSmallAngleS_StartMenu_Settings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_StartMenu_Settings
 
-// @f4 0x142a8baa0
+// @f4 0x142a8baa0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StartMenu_Settings {
 extern float DEG_1_StartMenu_Settings;
 extern float fSmallAngleSpeedS_StartMenu_Settings;
@@ -341,7 +341,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_StartMenu_Settings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StartMenu_Settings
 
-// @f4 0x142a8bba0
+// @f4 0x142a8bba0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_StartMenu_Settings {
 extern float fBS2HkScaleSC_StartMenu_Settings;
 extern float vBS2HkScaleSC_StartMenu_Settings;
@@ -357,7 +357,7 @@ void init_bhkConvert_vBS2HkScaleSC_StartMenu_Settings()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StartMenu_Settings
 
-// @f4 0x142a8bbd0
+// @f4 0x142a8bbd0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_StartMenu_Settings;
 extern float vHk2BSScaleSC_StartMenu_Settings;
 extern float vHk2BSScaleSC_m128_f32_1_StartMenu_Settings;

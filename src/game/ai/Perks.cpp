@@ -20,7 +20,7 @@
 #include "types/BGSPerk.h"
 #include "types/PerkRankData.h"
 
-// @f4 0x1409c87e0
+// @f4 0x1409c87e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Perks_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -40,7 +40,7 @@ bool Perks_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* c
 }
 }   // namespace ns_Perks_lambda_3917b636_operator_call
 
-// @f4 0x1409c8830
+// @f4 0x1409c8830  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -58,7 +58,7 @@ bool Perks_lambda_4b841932_operator_call(void* context, ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x1409c8880
+// @f4 0x1409c8880  game/ai/Perks.cpp:33
 namespace ns_Perks_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -131,7 +131,7 @@ void Perks_dtor(int64_t *self)
 }
 }   // namespace ns_Perks_dtor
 
-// @f4 0x1409c8a00
+// @f4 0x1409c8a00  game/ai/Perks.cpp:212
 namespace ns_Perks_AddPerk {
 class BGSPerk;
 class PerkRankData;
@@ -223,7 +223,7 @@ void Perks::AddPerk(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
 }
 }   // namespace ns_Perks_AddPerk
 
-// @f4 0x1409c8b30
+// @f4 0x1409c8b30  game/ai/Perks.cpp:248
 namespace ns_Perks_RemovePerk {
 class BGSPerk;
 extern "C" void* TaskQueueInterface_pInstance;
@@ -264,7 +264,7 @@ extern "C" void Perks_RemovePerk(Perks* self, void* arOwner, BGSPerk* apPerk)
 }
 }   // namespace ns_Perks_RemovePerk
 
-// @f4 0x1409c8b80
+// @f4 0x1409c8b80  game/ai/Perks.cpp:300
 namespace ns_Perks_AddTemporaryPerk {
 
 struct ReferenceCountedPerk {
@@ -351,7 +351,7 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
 }
 }   // namespace ns_Perks_AddTemporaryPerk
 
-// @f4 0x1409c8cf0
+// @f4 0x1409c8cf0  game/ai/Perks.cpp:324
 class EventSource;
 class EventSink;
 class EventManager;
@@ -368,7 +368,7 @@ void Perks_RemoveTemporaryPerk(void* unused, EventSource* source, EventSink* sin
     }
 }
 
-// @f4 0x1409c8d10
+// @f4 0x1409c8d10  game/ai/Perks.cpp:50
 namespace ns_Perks_ForEachPerk {
 void BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(void* apObject);
 
@@ -379,7 +379,7 @@ void Perks_ForEachPerk(void** apThis)
 }
 }   // namespace ns_Perks_ForEachPerk
 
-// @f4 0x1409c8d30
+// @f4 0x1409c8d30  game/ai/Perks.cpp:333
 namespace ns_Perks_ApplyPerksFromBase {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator; Q14: nothrow
 void BSTArrayBase_ctor(BSTArrayBase* apThis) throw();            // BSTArrayBase::BSTArrayBase; Q14: nothrow
@@ -459,7 +459,7 @@ void Perks::ApplyPerksFromBase(Actor& arOwner)
 }
 }   // namespace ns_Perks_ApplyPerksFromBase
 
-// @f4 0x1409c8e50
+// @f4 0x1409c8e50  game/ai/Perks.cpp:259
 namespace ns_Perks_DoRemovePerk {
 
 struct ReferenceCountedPerk {
@@ -536,7 +536,7 @@ void Perks::DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary) {
 }
 }   // namespace ns_Perks_DoRemovePerk
 
-// @f4 0x1409c9020
+// @f4 0x1409c9020  game/ai/Perks.cpp:344
 namespace ns_Perks_SaveGame {
 
 
@@ -659,7 +659,7 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_Perks_SaveGame
 
-// @f4 0x1409c9190
+// @f4 0x1409c9190  game/ai/Perks.cpp:363
 namespace ns_Perks_LoadGame {
 class BGSLoadFormBuffer;
 // Loads three perk lists from a save stream: perks with a rank, plain perks, and perks with a value.
@@ -820,7 +820,7 @@ void Perks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Perks_LoadGame
 
-// @f4 0x1409c95d0
+// @f4 0x1409c95d0  game/ai/Perks.cpp:165
 namespace ns_Perks_AddPerkImpl {
 // src: PC_PDB_2019 0x1409c95d0
 
@@ -958,7 +958,7 @@ bool Perks::AddPerkImpl(Actor& arOwner, BGSPerk* apPerk, unsigned char acRank)
 }
 }   // namespace ns_Perks_AddPerkImpl
 
-// @f4 0x1409c97f0
+// @f4 0x1409c97f0  game/ai/Perks.cpp:226
 namespace ns_Perks_RemovePerkImpl {
 
 namespace BSContainer
@@ -1054,13 +1054,13 @@ void Perks::RemovePerkImpl(Actor& arOwner, BGSPerk* apPerk)
 }
 }   // namespace ns_Perks_RemovePerkImpl
 
-// @f4 0x1409c98c0
+// @f4 0x1409c98c0  game/ai/Perks.cpp:156
 bool FindReferenceCountedPerk(void** slot, void* value)
 {
     return *slot == value;
 }
 
-// @f4 0x1409c98d0
+// @f4 0x1409c98d0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& Perks_lambda_fd7265fe_ctor(const Handle32& other);
@@ -1075,7 +1075,7 @@ Handle32& Handle32::Perks_lambda_fd7265fe_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x1409c98e0
+// @f4 0x1409c98e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Perks_lambda_fd7265fe_operator_call {
 class RegistryItem;
 
@@ -1095,7 +1095,7 @@ bool Perks_lambda_fd7265fe_operator_call(const RegistryKey* key, RegistryItem* c
 }
 }   // namespace ns_Perks_lambda_fd7265fe_operator_call
 
-// @f4 0x1409c9960
+// @f4 0x1409c9960  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -1113,7 +1113,7 @@ bool Perks_lambda_32fe06de_operator_call(const RegistryKey* key, RegistryItem* c
     return false;
 }
 
-// @f4 0x1409c99f0
+// @f4 0x1409c99f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Perks_lambda_b94a1f94_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1126,7 +1126,7 @@ bool Perks_lambda_b94a1f94_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Perks_lambda_b94a1f94_operator_call
 
-// @f4 0x1409c9a10
+// @f4 0x1409c9a10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -1136,7 +1136,7 @@ bool Perks_lambda_b94a1f94_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x1409c9a60
+// @f4 0x1409c9a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Perks_lambda_57839150_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1163,7 +1163,7 @@ bool Perks_lambda_57839150_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Perks_lambda_57839150_operator_call
 
-// @f4 0x1409c9ab0
+// @f4 0x1409c9ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Perks_lambda_57839150_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1183,7 +1183,7 @@ bool Perks_lambda_57839150_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Perks_lambda_57839150_helper_func_cdecl
 
-// @f4 0x1409c9b10
+// @f4 0x1409c9b10  bscore/BSTArray.inl:629
 struct Object;
 struct Elem1_0;
 
@@ -1217,7 +1217,7 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	return r0;
 }
 
-// @f4 0x1409c9b70
+// @f4 0x1409c9b70  game/ai/Perks.cpp:63
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -1242,7 +1242,7 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 	return auiArg0;
 }
 
-// @f4 0x1409c9be0
+// @f4 0x1409c9be0  game/ai/Perks.cpp:63
 namespace ns_CheckAllocArray_BGSPerk {
 // Global registry object and its initialization flag (named from the call pattern).
 extern char MemoryManager_Instance_cbuffer;
@@ -1266,7 +1266,7 @@ void* GetOrCreateTypeHandler(void* apArray, int auiInitialSize) {
 }
 }   // namespace ns_CheckAllocArray_BGSPerk
 
-// @f4 0x1409c9c50
+// @f4 0x1409c9c50  game/ai/Perks.cpp:63
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -1291,7 +1291,7 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 	return auiArg0;
 }
 
-// @f4 0x1409c9d50
+// @f4 0x1409c9d50  bscore/bstarrayalg.h:197
 namespace ns_Find_PerkRankData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1311,7 +1311,7 @@ int32_t Find_PerkRankData(const PointerArray* arArray, void* const& arValue, uin
 }
 }   // namespace ns_Find_PerkRankData
 
-// @f4 0x1409c9da0
+// @f4 0x1409c9da0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSPerk_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1331,7 +1331,7 @@ int32_t Find_BGSPerk_ArrayEqualFunctor(const PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BGSPerk_ArrayEqualFunctor
 
-// @f4 0x1409c9df0
+// @f4 0x1409c9df0  bscore/bstarrayalg.h:215
 namespace ns_Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1351,7 +1351,7 @@ int32_t Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk(const PointerArray* arArray, 
 }
 }   // namespace ns_Find_BGSPerk_BSTArrayHeapAllocator_BGSPerk
 
-// @f4 0x1409c9e40
+// @f4 0x1409c9e40  bscore/bstarrayalg.h:197
 namespace ns_Find_ReferenceCountedPerk {
 struct KeyedEntry
 {
@@ -1384,7 +1384,7 @@ uint32_t Find_ReferenceCountedPerk(const KeyedArray* arArray, const void* const&
 }
 }   // namespace ns_Find_ReferenceCountedPerk
 
-// @f4 0x1409c9f10
+// @f4 0x1409c9f10  bscore/BSTArray.h:676
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor {
 struct VisitEntry;
 
@@ -1419,7 +1419,7 @@ int BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor(const Vi
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ForEach_PerkRankVisitor
 
-// @f4 0x1409c9ff0
+// @f4 0x1409c9ff0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PerkRankData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1438,7 +1438,7 @@ bool IsInArray_PerkRankData(const PointerArray* arArray, void* const& arValue)
 }
 }   // namespace ns_IsInArray_PerkRankData
 
-// @f4 0x1409ca050
+// @f4 0x1409ca050  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1457,7 +1457,7 @@ bool IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData(const PointerArra
 }
 }   // namespace ns_IsInArray_PerkRankData_BSTArrayHeapAllocator_PerkRankData
 
-// @f4 0x1409ca0b0
+// @f4 0x1409ca0b0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSPerk {
 
 struct Reader;
@@ -1474,7 +1474,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSPerk(Reader* reader, BGSPerk** out)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSPerk
 
-// @f4 0x1409ca110
+// @f4 0x1409ca110  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_PerkRankData {
 class ListedItem;
 
@@ -1507,7 +1507,7 @@ bool RemoveFirstEqual_PerkRankData(ListedItemArray* arArray, ListedItem* const* 
 }
 }   // namespace ns_RemoveFirstEqual_PerkRankData
 
-// @f4 0x1409ca1b0
+// @f4 0x1409ca1b0  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData {
 // ArrayRemovePointer: removes the pointer element equal to *value. // src: reasoned name
 struct PointerArray {
@@ -1546,7 +1546,7 @@ bool ArrayRemovePointer(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_PerkRankData_BSTArrayHeapAllocator_PerkRankData
 
-// @f4 0x1409ca250
+// @f4 0x1409ca250  bscore/BSTArray.inl:56
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1570,7 +1570,7 @@ PointerEntryArray* BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(PointerEntry
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1409ca2b0
+// @f4 0x1409ca2b0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1594,7 +1594,7 @@ PointerEntryArray* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint(PointerEntry
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1409ca310
+// @f4 0x1409ca310  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -1612,7 +1612,7 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1409ca460
+// @f4 0x1409ca460  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_dtor {
 struct PerkRankData;  // PerkRankData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1637,7 +1637,7 @@ void PerkRankDataPtrArray::BSTArray_PerkRankData_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1409ca4a0
+// @f4 0x1409ca4a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_Perks {
 struct BGSPerk;  // BGSPerk
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1662,7 +1662,7 @@ void BGSPerkPtrArray::BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_Perks()
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_Perks
 
-// @f4 0x1409ca4e0
+// @f4 0x1409ca4e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_dtor {
 struct ReferenceCountedPerk;  // ReferenceCountedPerk
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1799,7 +1799,7 @@ void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(A
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor
 
-// @f4 0x1409ca800
+// @f4 0x1409ca800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1822,7 +1822,7 @@ uint32_t BSTArray_PerkRankData_BSTArrayHeapAllocator_Add(PointerArray* array, vo
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Add
 
-// @f4 0x1409ca860
+// @f4 0x1409ca860  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1845,7 +1845,7 @@ uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks(PointerArray* array, v
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_Perks
 
-// @f4 0x1409ca8c0
+// @f4 0x1409ca8c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1861,7 +1861,7 @@ uint32_t BSTArray_PerkRankData_BSTArrayHeapAllocator_AddUninitialized(PointerArr
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1409ca900
+// @f4 0x1409ca900  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_Perks {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1877,7 +1877,7 @@ uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized(PointerArray* a
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_Perks
 
-// @f4 0x1409ca940
+// @f4 0x1409ca940  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1893,7 +1893,7 @@ uint32_t BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_AddUninitialized(He
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1409ca980
+// @f4 0x1409ca980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Clear {
 struct PerkRankData;  // PerkRankData
 
@@ -1914,7 +1914,7 @@ void PerkRankDataPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1409ca9b0
+// @f4 0x1409ca9b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_Perks {
 struct BGSPerk;  // BGSPerk
 
@@ -1935,7 +1935,7 @@ void BGSPerkPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_Perks
 
-// @f4 0x1409ca9e0
+// @f4 0x1409ca9e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Clear {
 struct ReferenceCountedPerk;  // ReferenceCountedPerk
 
@@ -1956,7 +1956,7 @@ void ReferenceCountedPerkArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1409caa90
+// @f4 0x1409caa90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -1975,7 +1975,7 @@ void BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* 
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1409caad0
+// @f4 0x1409caad0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -1994,7 +1994,7 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1409cab10
+// @f4 0x1409cab10  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -2013,7 +2013,7 @@ void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve(HeapArra
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1409cab50
+// @f4 0x1409cab50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2027,7 +2027,7 @@ void BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1409cab80
+// @f4 0x1409cab80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2041,7 +2041,7 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint3
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1409cabb0
+// @f4 0x1409cabb0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2055,7 +2055,7 @@ void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems(HeapArray10* 
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1409cac60
+// @f4 0x1409cac60  bscore/BSTArray.inl:1040
 void BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2074,7 +2074,7 @@ void BSTArray_PerkRankData_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
     }
 }
 
-// @f4 0x1409cacc0
+// @f4 0x1409cacc0  bscore/BSTArray.inl:1146
 void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2089,7 +2089,7 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t f
     array->elements.size -= count;
 }
 
-// @f4 0x1409cad20
+// @f4 0x1409cad20  bscore/BSTArray.inl:1146
 void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2104,7 +2104,7 @@ void BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_RemoveFast(void* storag
     array->elements.size -= count;
 }
 
-// @f4 0x1409cad80
+// @f4 0x1409cad80  bscore/BSTArray.inl:380
 namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -2139,7 +2139,7 @@ bool BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize(PointerArray* array, ui
 }
 }   // namespace ns_BSTArray_PerkRankData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1409cae10
+// @f4 0x1409cae10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -2174,7 +2174,7 @@ bool BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1409caea0
+// @f4 0x1409caea0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize {
 
 // The element type named by the PDB declaration of SetSize (a struct). Its layout is inferred, not a
@@ -2258,7 +2258,7 @@ bool ReferenceCountedPerkArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142a740a0
+// @f4 0x142a740a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks();
@@ -2278,7 +2278,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks(
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks
 
-// @f4 0x142a740d0
+// @f4 0x142a740d0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2287,7 +2287,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a740e0
+// @f4 0x142a740e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks;
@@ -2298,7 +2298,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks
 
-// @f4 0x142a740f0
+// @f4 0x142a740f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks;
 
@@ -2307,7 +2307,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks);
 }
 
-// @f4 0x142a74100
+// @f4 0x142a74100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks;
@@ -2318,7 +2318,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks
 
-// @f4 0x142a74110
+// @f4 0x142a74110  bscore/bscoremath.h:47
 extern float DEG_1_Perks;
 extern float real_41700000;
 extern float DEG_15_Perks;
@@ -2328,7 +2328,7 @@ void init_DEG_15_Perks()
 	DEG_15_Perks = real_41700000 * DEG_1_Perks;
 }
 
-// @f4 0x142a74130
+// @f4 0x142a74130  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Perks {
 extern float DEG_TO_RAD_Perks;
 extern float DEG_1_Perks;
@@ -2339,7 +2339,7 @@ void init_DEG_1_Perks()
 }
 }   // namespace ns_init_DEG_1_Perks
 
-// @f4 0x142a74150
+// @f4 0x142a74150  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Perks[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2348,7 +2348,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Perks()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Perks, 0);
 }
 
-// @f4 0x142a74160
+// @f4 0x142a74160  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Perks {
 extern float fHk2BSScaleSC_Perks;
 extern float fBS2HkScaleSC_Perks;
@@ -2360,7 +2360,7 @@ float init_bhkConvert_fBS2HkScaleSC_Perks()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Perks
 
-// @f4 0x142a74180
+// @f4 0x142a74180  bspathfinding/MovementDefines.h:247
 extern float DEG_15_Perks;
 extern float fMaxAngleToConsiderForwardC_Perks;
 
@@ -2369,7 +2369,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Perks()
     fMaxAngleToConsiderForwardC_Perks = DEG_15_Perks;
 }
 
-// @f4 0x142a741a0
+// @f4 0x142a741a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Perks {
 extern float DEG_1_Perks;
 extern float fSmallAngleS_Perks;
@@ -2380,7 +2380,7 @@ void init_Movement_Constants_fSmallAngleS_Perks()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Perks
 
-// @f4 0x142a741c0
+// @f4 0x142a741c0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_Perks;
 extern float fSmallAngleSpeedS_Perks;
 
@@ -2389,7 +2389,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Perks()
     fSmallAngleSpeedS_Perks = DEG_1_Perks;
 }
 
-// @f4 0x142a741e0
+// @f4 0x142a741e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Perks {
 extern float fBS2HkScaleSC_Perks;
 extern float vBS2HkScaleSC_Perks;
@@ -2404,7 +2404,7 @@ void init_bhkConvert_vBS2HkScaleSC_Perks()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Perks
 
-// @f4 0x142a74210
+// @f4 0x142a74210  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_Perks;
 extern float vHk2BSScaleSC_Perks;
 extern float vHk2BSScaleSC_m128_f32_1_Perks;

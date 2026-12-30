@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkInertiaTensorComputer[64];
 
-// @f4 0x141767590
+// @f4 0x141767590  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1452
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 

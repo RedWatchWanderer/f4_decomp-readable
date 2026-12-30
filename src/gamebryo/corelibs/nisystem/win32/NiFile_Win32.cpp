@@ -8,7 +8,7 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b3e8f0
+// @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
 extern "C" void* NiFile_vftable;
 extern "C" void NiFile_Flush(void* self);
@@ -36,7 +36,7 @@ extern "C" void NiFile_dtor(NiFile* self)
 }
 }   // namespace ns_NiFile_dtor
 
-// @f4 0x141b3e940
+// @f4 0x141b3e940  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:160
 namespace ns_NiFile_Seek_int {
 // src: RTTI (.?AVNiFile@@, a NiBinaryStream); fields from this function, names from the modding community (Gamebryo NiFile)
 struct NiFile {
@@ -89,7 +89,7 @@ void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
 }
 }   // namespace ns_NiFile_Seek_int
 
-// @f4 0x141b3ea00
+// @f4 0x141b3ea00  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:369
 uint64_t BSSystemFile_DoGetSize(uint64_t, uint64_t);
 
 uint64_t NiFile_GetFileSize(uint64_t self)
@@ -102,7 +102,7 @@ uint64_t NiFile_GetFileSize(uint64_t self)
     return value4;
 }
 
-// @f4 0x141b3ea30
+// @f4 0x141b3ea30  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:211
 namespace ns_NiFile_DoRead {
 class NiFile;
 void NiFile_Flush(NiFile* file);
@@ -157,7 +157,7 @@ uint64_t NiFile::DoRead(void* pBuffer, uint64_t uiBytes)
 }
 }   // namespace ns_NiFile_DoRead
 
-// @f4 0x141b3eb20
+// @f4 0x141b3eb20  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:257
 namespace ns_NiFile_DoWrite {
 
 class NiFile : public NiBinaryStream
@@ -220,7 +220,7 @@ unsigned __int64 NiFile::DoWrite(void const* pBuffer, unsigned __int64 uiBytes)
 }
 }   // namespace ns_NiFile_DoWrite
 
-// @f4 0x141b3ec10
+// @f4 0x141b3ec10  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:311
 uint64_t BSSystemFile_DoRead(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
@@ -235,7 +235,7 @@ uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
     return value5;
 }
 
-// @f4 0x141b3ec60
+// @f4 0x141b3ec60  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:438
 extern "C" uint32_t BSSystemFile_DoSeek(void* self, uint32_t a, uint32_t b, void* out);
 
 extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
@@ -247,7 +247,7 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
     return out;
 }
 
-// @f4 0x141b3eca0
+// @f4 0x141b3eca0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:44
 namespace ns_NiFile_ctor_NiFile_Win32 {
 struct NiFile;
 
@@ -286,7 +286,7 @@ NiFile* NiFile_ctor_NiFile_Win32(NiFile* apThis)
 }
 }   // namespace ns_NiFile_ctor_NiFile_Win32
 
-// @f4 0x141b3ed00
+// @f4 0x141b3ed00  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:337
 namespace ns_NiFile_Flush {
 struct NiFile;
 
@@ -334,7 +334,7 @@ bool NiFile::Flush()
 }
 }   // namespace ns_NiFile_Flush
 
-// @f4 0x141b3ed80
+// @f4 0x141b3ed80  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:299
 uint64_t BSSystemFile_DoWrite(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
@@ -348,11 +348,11 @@ uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
     return value5;
 }
 
-// @f4 0x141b3edc0
+// @f4 0x141b3edc0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:389
 extern "C" int BSSystemDir_MakeDir();
 bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == 0; }
 
-// @f4 0x141b3ede0
+// @f4 0x141b3ede0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:422
 void BSSystemDir_ctor(void* info, void* path);
 void BSSystemDir_dtor(void* info);
 

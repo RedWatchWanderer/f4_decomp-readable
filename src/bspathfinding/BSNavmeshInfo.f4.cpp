@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/BSNavmeshBounds.h"
 
-// @f4 0x14250e890
+// @f4 0x14250e890  bspathfinding/BSNavmeshInfo.cpp:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshInfo_Write {
@@ -262,7 +262,7 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14250ee60
+// @f4 0x14250ee60  bspathfinding/BSNavmeshInfo.cpp:75
 namespace ns_BSNavmeshInfo_SetBounds {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

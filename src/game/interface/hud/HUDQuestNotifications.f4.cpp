@@ -28,7 +28,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDNotificationDisplayEvent.h"
 
-// @f4 0x140a83bc0
+// @f4 0x140a83bc0  game/interface/hud/HUDQuestNotifications.cpp:39
 namespace ns_HUDQuestVaultBoy_dtor {
 class BSFixedString {void* pData;public: ~BSFixedString();};
 class HUDQuestVaultBoySwfName;
@@ -62,7 +62,7 @@ public:
 HUDQuestVaultBoy::~HUDQuestVaultBoy() {}
 }   // namespace ns_HUDQuestVaultBoy_dtor
 
-// @f4 0x140a83c50
+// @f4 0x140a83c50  game/interface/hud/HUDQuestNotifications.cpp:44
 namespace ns_HUDQuestVaultBoy_UpdateDisplayObject {
 namespace Scaleform {
 namespace GFx {
@@ -186,7 +186,7 @@ void HUDQuestVaultBoy::UpdateDisplayObject() {
 }
 }   // namespace ns_HUDQuestVaultBoy_UpdateDisplayObject
 
-// @f4 0x140a83dd0
+// @f4 0x140a83dd0  game/interface/hud/HUDQuestNotifications.cpp:78
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDObjectiveUpdates_ctor {
@@ -459,7 +459,7 @@ HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& arFlashObj
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a84330
+// @f4 0x140a84330  game/interface/hud/HUDQuestNotifications.cpp:98
 namespace ns_HUDObjectiveUpdates_UpdateDisplayObject {
 class BSFixedStringCS {
 public:
@@ -688,7 +688,7 @@ static_assert(offsetof(HUDObjectiveUpdates,ShowingExperience)==512,"XP sink offs
 static_assert(offsetof(HUDObjectiveUpdates,QueueClearObjectivesAfterFadeOut)==616,"Clear flag offset");
 }   // namespace ns_HUDObjectiveUpdates_UpdateDisplayObject
 
-// @f4 0x140a84740
+// @f4 0x140a84740  game/interface/hud/HUDQuestNotifications.cpp:150
 namespace ns_HUDQuestUpdates_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -948,7 +948,7 @@ HUDQuestUpdates::HUDQuestUpdates(const Scaleform::GFx::Value& arFlashObject, con
 }
 }   // namespace ns_HUDQuestUpdates_ctor
 
-// @f4 0x140a848a0
+// @f4 0x140a848a0  game/interface/hud/HUDQuestNotifications.cpp:161
 namespace ns_HUDQuestUpdates_dtor {
 class BSFixedStringCS {const char* data;public:~BSFixedStringCS();};
 struct HUDNotificationDisplayData {BSFixedStringCS PrefixText,MessageText;};
@@ -973,7 +973,7 @@ public:virtual ~HUDQuestUpdates();
 HUDQuestUpdates::~HUDQuestUpdates() {}
 }   // namespace ns_HUDQuestUpdates_dtor
 
-// @f4 0x140a84960
+// @f4 0x140a84960  game/interface/hud/HUDQuestNotifications.cpp:166
 namespace ns_HUDQuestUpdates_UpdateDisplayObject {
 class BSFixedStringCS {
 public:
@@ -1099,7 +1099,7 @@ void HUDQuestUpdates::UpdateDisplayObject() {
 }
 }   // namespace ns_HUDQuestUpdates_UpdateDisplayObject
 
-// @f4 0x140a862a0
+// @f4 0x140a862a0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1478,7 +1478,7 @@ void* BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValueEv
 }
 }   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor
 
-// @f4 0x140a89470
+// @f4 0x140a89470  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent {
 struct LockedValue
 {
@@ -1529,7 +1529,7 @@ bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(LockedVa
 }
 }   // namespace ns_BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent
 
-// @f4 0x140a89520
+// @f4 0x140a89520  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent {
 struct LockedValue
 {

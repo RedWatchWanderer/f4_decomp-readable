@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e08700
+// @f4 0x141e08700  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:76
 namespace ns_finishLoadedObjecthknpVehicleDefaultEngine {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpVehicleDefaultEngine(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultEngine
 
-// @f4 0x141e08720
+// @f4 0x141e08720  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:82
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultEngine {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpVehicleDefaultEngine(hknpVehicleDefaultEngine* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultEngine
 
-// @f4 0x141e08730
+// @f4 0x141e08730  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:86
 namespace ns_getVtablehknpVehicleDefaultEngine {
 extern unsigned char hknpVehicleDefaultEngine_vftable[];
 
@@ -49,7 +49,7 @@ void* getVtablehknpVehicleDefaultEngine()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultEngine
 
-// @f4 0x141e08740
+// @f4 0x141e08740  Havok/physics/physics/extensions/vehicle/engine/default/hknpVehicleDefaultEngine.h:31
 namespace ns_hknpVehicleDefaultEngine_ctor {
 struct hknpVehicleDefaultEngine;
 
@@ -67,7 +67,7 @@ hknpVehicleDefaultEngine* hknpVehicleDefaultEngine_ctor(hknpVehicleDefaultEngine
 }
 }   // namespace ns_hknpVehicleDefaultEngine_ctor
 
-// @f4 0x141e08750
+// @f4 0x141e08750  Havok/physics/physics/extensions/vehicle/engine/hknpVehicleEngine.h:44
 namespace ns_hknpVehicleEngine_ctor {
 struct hknpVehicleEngine;
 
@@ -121,7 +121,7 @@ void* hknpVehicleEngine_dtor(hknpVehicleEngine* apArg1)
 }
 }   // namespace ns_hknpVehicleEngine_dtor
 
-// @f4 0x141e08780
+// @f4 0x141e08780  Havok/physics/physics/extensions/vehicle/engine/default/hknpVehicleDefaultEngine.h:24
 // src: PC_PDB_2019 0x141e08780
 class hknpVehicleDefaultEngine {
 public:
@@ -133,7 +133,7 @@ void * hknpVehicleDefaultEngine::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141e08790
+// @f4 0x141e08790  Havok/physics/physics/extensions/vehicle/engine/default/hknpVehicleDefaultEngine.h:24
 namespace ns_hknpVehicleDefaultEngine_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -150,7 +150,7 @@ void hknpVehicleDefaultEngine_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpVehicleDefaultEngine_operator_delete
 
-// @f4 0x141e087e0
+// @f4 0x141e087e0  Havok/physics/physics/extensions/vehicle/engine/hknpVehicleEngine.h:40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -223,7 +223,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleEngine_scalar_deleting_dtor
 
-// @f4 0x142b12230
+// @f4 0x142b12230  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:66
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -246,7 +246,7 @@ void InitHknpVehicleDefaultEngineClass()
                   0, 0);
 }
 
-// @f4 0x142b122a0
+// @f4 0x142b122a0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultEngineReflection.cpp:108
 namespace ns_init_hknpVehicleDefaultEngineTypeInfo {
 extern const void* hknpVehicleDefaultEngineTypeInfo;
 extern const void* hknpVehicleDefaultEngineTypeInfo_m_scopedName;

@@ -22,7 +22,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 
-// @f4 0x1402d1b70
+// @f4 0x1402d1b70  shared/tesforms/gameplay/BGSDefaultObject.cpp:52
 namespace ns_BGSDefaultObject_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -160,7 +160,7 @@ BGSDefaultObject::BGSDefaultObject(const char* apEditorID, uint8_t aeType, const
 }
 }   // namespace ns_BGSDefaultObject_ctor
 
-// @f4 0x1402d1cf0
+// @f4 0x1402d1cf0  shared/tesforms/gameplay/BGSDefaultObject.cpp:74
 namespace ns_BGSDefaultObject_dtor {
 class BSFixedString {
 public:
@@ -201,7 +201,7 @@ BGSDefaultObject::~BGSDefaultObject() {
 
 }   // namespace ns_BGSDefaultObject_dtor
 
-// @f4 0x1402d1db0
+// @f4 0x1402d1db0  shared/tesforms/gameplay/BGSDefaultObject.cpp:81
 namespace ns_BGSDefaultObject_Load {
 // src: PC_PDB_2019 0x1402d1db0
 class TESFile{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void*f140;void*f148;void*f150;void*f158;void*f160;void*f168;void*f170;void*f178;void*f180;void*f188;void*f190;void*f198;void*f1a0;void*f1a8;void*f1b0;void*f1b8;void*f1c0;void*f1c8;void*f1d0;void*f1d8;void*f1e0;void*f1e8;void*f1f0;void*f1f8;void*f200;void*f208;void*f210;void*f218;void*f220;void*f228;void*f230;void*f238;void*f240;void*f248;void*f250;void*f258;void*f260;void*f268;void*f270;void*f278;void*f280;void*f288;void*f290;void*f298;void*f2a0;void*f2a8;void*f2b0;unsigned m_actualChunkSize;};

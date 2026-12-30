@@ -30,7 +30,7 @@
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
 
-// @f4 0x141c1dbf0
+// @f4 0x141c1dbf0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:230
 namespace ns_NiFloatInterpolator_CopyMembers {
 
 
@@ -69,7 +69,7 @@ void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* pkDest, NiCloningProc
 }
 }   // namespace ns_NiFloatInterpolator_CopyMembers
 
-// @f4 0x141c1dc50
+// @f4 0x141c1dc50  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:245
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface141c1dc50_31 {
 public:
@@ -121,7 +121,7 @@ uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     }
 }
 
-// @f4 0x141c1dcd0
+// @f4 0x141c1dcd0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:253
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiFloatInterpolator_LinkObject(void)
@@ -130,7 +130,7 @@ void NiFloatInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1dce0
+// @f4 0x141c1dce0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:258
 namespace ns_NiFloatInterpolator_RegisterStreamables {
 // Registers a float interpolator with the stream: its base class's objects, then its float data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -172,7 +172,7 @@ bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStr
 }
 }   // namespace ns_NiFloatInterpolator_RegisterStreamables
 
-// @f4 0x141c1dd30
+// @f4 0x141c1dd30  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:271
 namespace ns_NiFloatInterpolator_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot0();
@@ -225,7 +225,7 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
 
-// @f4 0x141c1de10
+// @f4 0x141c1de10  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 namespace ns_NiFloatInterpolator_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -280,7 +280,7 @@ NiFloatInterpolator* NiFloatInterpolator_CreateObject()
 }
 }   // namespace ns_NiFloatInterpolator_CreateObject
 
-// @f4 0x141c1ded0
+// @f4 0x141c1ded0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:25
 namespace ns_NiFloatInterpolator_ctor_NiFloatData {
 // Interpolator's "no value yet" marker (-FLT_MAX).
 extern float NiInterpolator_INVALID_FLOAT;
@@ -335,7 +335,7 @@ NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor_NiFloatData(N
 }
 }   // namespace ns_NiFloatInterpolator_ctor_NiFloatData
 
-// @f4 0x141c1df30
+// @f4 0x141c1df30  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:30
 namespace ns_NiFloatInterpolator_ctor_float {
 struct NiFloatInterpolator;
 
@@ -363,14 +363,14 @@ NiFloatInterpolator* NiFloatInterpolator_ctor_float(NiFloatInterpolator* apThis,
 }
 }   // namespace ns_NiFloatInterpolator_ctor_float
 
-// @f4 0x141c1e030
+// @f4 0x141c1e030  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:34
 // Always true (a trivial override).
 bool NiFloatInterpolator_IsFloatValueSupported()
 {
     return true;
 }
 
-// @f4 0x141c1e040
+// @f4 0x141c1e040  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:157
 class RefCountedObject
 {
 public:
@@ -402,14 +402,14 @@ void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float value)
     self->value = value;
 }
 
-// @f4 0x141c1e090
+// @f4 0x141c1e090  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:39
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int NiFloatInterpolator_GetKeyChannelCount()
 {
     return 1;
 }
 
-// @f4 0x141c1e0a0
+// @f4 0x141c1e0a0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:44
 namespace ns_NiFloatInterpolator_GetKeyCount {
 // Returns the number of keys of the float interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -446,7 +446,7 @@ uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyCount(uint16_t usChannel
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyCount
 
-// @f4 0x141c1e0c0
+// @f4 0x141c1e0c0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:54
 namespace ns_NiFloatInterpolator_GetKeyType {
 // Returns the key type of the float interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -483,14 +483,14 @@ uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t usChannel)
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyType
 
-// @f4 0x141c1e0e0
+// @f4 0x141c1e0e0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:68
 // Virtual function slot 63 of the NiFloatInterpolator vtable (RTTI): returns zero.
 int NiFloatInterpolator_GetKeyContent()
 {
     return 0;
 }
 
-// @f4 0x141c1e0f0
+// @f4 0x141c1e0f0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:75
 namespace ns_NiFloatInterpolator_GetKeyArray {
 // Returns the key array of the float interpolator's data (any channel), or null when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -527,7 +527,7 @@ void* NiFloatInterpolator::NiFloatInterpolator_GetKeyArray(uint16_t usChannel) c
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyArray
 
-// @f4 0x141c1e110
+// @f4 0x141c1e110  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:90
 namespace ns_NiFloatInterpolator_GetKeyStride {
 // Returns the size of one key of the float interpolator's data (any channel), or 0 when it has no data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -564,7 +564,7 @@ uint8_t NiFloatInterpolator::NiFloatInterpolator_GetKeyStride(uint16_t usChannel
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyStride
 
-// @f4 0x141c1e240
+// @f4 0x141c1e240  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:164
 namespace ns_NiFloatInterpolator_GuaranteeTimeRange {
 // Makes the interpolator's data cover a time range, when it has data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -594,7 +594,7 @@ void NiFloatInterpolator::NiFloatInterpolator_GuaranteeTimeRange(float fStartTim
 }
 }   // namespace ns_NiFloatInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c1e260
+// @f4 0x141c1e260  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:177
 namespace ns_NiFloatInterpolator_GetSequenceInterpolator {
 
 template <class T> class NiPointer_141c1e260 {
@@ -658,7 +658,7 @@ NiInterpolator* NiFloatInterpolator::GetSequenceInterpolator(float aStartTime, f
 }
 }   // namespace ns_NiFloatInterpolator_GetSequenceInterpolator
 
-// @f4 0x141c1e320
+// @f4 0x141c1e320  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiFloatInterpolator_CreateObject();
 
@@ -688,7 +688,7 @@ void NiFloatInterpolator_dtor(char* apThis)
 }
 }   // namespace ns_NiFloatInterpolator_dtor
 
-// @f4 0x141c1e360
+// @f4 0x141c1e360  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -771,7 +771,7 @@ void* ScalarDeletingDestructor(NiFloatInterpolatorDtorView* object, unsigned int
 }
 }   // namespace ns_NiFloatInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c1e480
+// @f4 0x141c1e480  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:27
 namespace ns_NiFloatInterpolator_GetRTTI {
 extern const NiRTTI NiFloatInterpolator_ms_RTTI;
 
@@ -787,14 +787,14 @@ const NiRTTI* NiFloatInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiFloatInterpolator_GetRTTI
 
-// @f4 0x141c1e490
+// @f4 0x141c1e490  gamebryo/corelibs/nianimation/NiInterpolator.h:98
 // NiFloatInterpolator virtual slot 58: returns zero.
 int NiInterpolator_IsNiBoolInterpolator()
 {
     return 0;
 }
 
-// @f4 0x141c1e4a0
+// @f4 0x141c1e4a0  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:22
 namespace ns_NiFloatInterpolator_SetFloatData {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
@@ -830,7 +830,7 @@ void NiFloatInterpolator::SetFloatData(NiFloatData* pkFloatData)
 }
 }   // namespace ns_NiFloatInterpolator_SetFloatData
 
-// @f4 0x141c1e4e0
+// @f4 0x141c1e4e0  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:85
 void NiInterpolator_Update_NiColorA();
 
 void NiFloatInterpolator_Update_NiColorA(void)
@@ -839,7 +839,7 @@ void NiFloatInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c1e4f0
+// @f4 0x141c1e4f0  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:84
 void NiInterpolator_Update_NiPoint3();
 
 void NiFloatInterpolator_Update_NiPoint3(void)
@@ -848,7 +848,7 @@ void NiFloatInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c1e500
+// @f4 0x141c1e500  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:86
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiFloatInterpolator_Update_NiQuatTransform(void)
@@ -857,7 +857,7 @@ void NiFloatInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c1e510
+// @f4 0x141c1e510  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:83
 void NiInterpolator_Update_NiQuaternion();
 
 void NiFloatInterpolator_Update_NiQuaternion(void)
@@ -866,7 +866,7 @@ void NiFloatInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c1e520
+// @f4 0x141c1e520  gamebryo/corelibs/nianimation/NiFloatInterpolator.h:82
 void NiInterpolator_Update_bool();
 
 void NiFloatInterpolator_Update_bool(void)
@@ -875,7 +875,7 @@ void NiFloatInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0a40
+// @f4 0x142af0a40  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatInterpolator_ms_RTTI;

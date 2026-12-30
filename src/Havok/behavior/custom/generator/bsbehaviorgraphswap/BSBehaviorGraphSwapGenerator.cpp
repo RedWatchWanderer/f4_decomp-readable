@@ -9,7 +9,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x1418a4790
+// @f4 0x1418a4790  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:28
 // The destructor of IBehaviorGraphSwapSingleton: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 // src: RTTI
@@ -22,7 +22,7 @@ IBehaviorGraphSwapSingleton::~IBehaviorGraphSwapSingleton()
 {
 }
 
-// @f4 0x1418a47b0
+// @f4 0x1418a47b0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:37
 namespace ns_BSBehaviorGraphSwapGenerator_ctor {
 // src: RTTI (BSBehaviorGraphSwapGenerator : hkbGenerator : hkbNode) and Havok's class shape. Constructor: the
 // generator part for node type 0x16 (its vtable is stored before the member at +0x50 is built by hkbGeneratorPartitionInfo_ctor, so
@@ -79,7 +79,7 @@ BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator() : hkbGenerator(0x16
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_ctor
 
-// @f4 0x1418a4810
+// @f4 0x1418a4810  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:46
 namespace ns_BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag {
 struct hkFinishLoadedObjectFlag
 {
@@ -135,7 +135,7 @@ BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapG
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418a4860
+// @f4 0x1418a4860  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:66
 namespace ns_BSBehaviorGraphSwapGenerator_activate {
 class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
@@ -158,7 +158,7 @@ void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender,
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_activate
 
-// @f4 0x1418a4880
+// @f4 0x1418a4880  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:72
 namespace ns_BSBehaviorGraphSwapGenerator_deactivate {
 class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
@@ -181,7 +181,7 @@ void BSBehaviorGraphSwapGenerator_deactivate(BSBehaviorGraphSwapGenerator* sende
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_deactivate
 
-// @f4 0x1418a48a0
+// @f4 0x1418a48a0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:79
 namespace ns_BSBehaviorGraphSwapGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -201,7 +201,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_cloneNode
 
-// @f4 0x1418a48f0
+// @f4 0x1418a48f0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:86
 struct Obj {
     char m_pad_0x0[0x90];
     void* m_value;
@@ -216,7 +216,7 @@ int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_v
 bool BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
 #endif
 
-// @f4 0x1418a4910
+// @f4 0x1418a4910  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:96
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -268,7 +268,7 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
     }
 }
 
-// @f4 0x1418a49f0
+// @f4 0x1418a49f0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:112
 extern "C" {
 extern uint32_t hkMonitorStream_m_instance;
 extern char str_TtBSBehaviorGraphSwapGenerator_generate[];
@@ -380,7 +380,7 @@ void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, v
     profilePush(str_Et);
 }
 
-// @f4 0x1418a4b30
+// @f4 0x1418a4b30  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:138
 class BSBehaviorGraphSwapGenerator;
 
 bool BSBehaviorGraphSwapGenerator_canRecycleOutput(const BSBehaviorGraphSwapGenerator*)
@@ -388,7 +388,7 @@ bool BSBehaviorGraphSwapGenerator_canRecycleOutput(const BSBehaviorGraphSwapGene
     return true;
 }
 
-// @f4 0x1418a4b40
+// @f4 0x1418a4b40  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:145
 namespace ns_BSBehaviorGraphSwapGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -453,7 +453,7 @@ void BSBehaviorGraphSwapGenerator_updateSync(BSBehaviorGraphSwapGenerator* self,
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_updateSync
 
-// @f4 0x1418a4bf0
+// @f4 0x1418a4bf0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:60
 namespace ns_BSBehaviorGraphSwapGenerator_ctor_2 {
 struct VariableBindingSet;
 struct BehaviorGraph;
@@ -505,7 +505,7 @@ BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapG
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_ctor_2
 
-// @f4 0x1418a4c60
+// @f4 0x1418a4c60  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.h:29
 namespace ns_BSBehaviorGraphSwapGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -533,7 +533,7 @@ void* BSBehaviorGraphSwapGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_operator_new
 
-// @f4 0x1418a4c90
+// @f4 0x1418a4c90  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.h:29
 namespace ns_BSBehaviorGraphSwapGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

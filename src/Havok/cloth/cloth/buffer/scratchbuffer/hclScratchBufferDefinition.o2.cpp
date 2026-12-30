@@ -8,7 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141f898e0
+// @f4 0x141f898e0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBufferDefinition.cpp:14
 struct hclScratchBufferDefinition
 {
 	void** pVtable;

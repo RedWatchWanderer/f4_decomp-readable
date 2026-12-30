@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 
-// @f4 0x141cfd830
+// @f4 0x141cfd830  bsmain/BSPSysStripUpdateModifier.cpp:26
 class BSFixedString
 {
 public:

@@ -5,7 +5,7 @@
 #include <float.h>
 #include <algorithm>
 
-// @f4 0x141d59430
+// @f4 0x141d59430  bsgraphics/win32/directxtex/BC4BC5.cpp:374
 namespace ns_DirectX_D3DXDecodeBC4U {
 // src: DirectXTex (BC4BC5.cpp), the public BC4 block decoder D3DXDecodeBC4U: for each of the 16 texels it
 // reads the 3-bit palette index and expands the red value into (r, 0, 0, 1).
@@ -58,7 +58,7 @@ void DirectX::D3DXDecodeBC4U(XMVECTOR* pColor, const uint8_t* pBC)
 }
 }   // namespace ns_DirectX_D3DXDecodeBC4U
 
-// @f4 0x141d594a0
+// @f4 0x141d594a0  bsgraphics/win32/directxtex/BC4BC5.cpp:387
 namespace ns_DirectX_D3DXDecodeBC4S {
 // src: DirectXTex (BC4BC5.cpp), the public signed BC4 block decoder D3DXDecodeBC4S: for each of the 16 texels it
 // reads the 3-bit palette index and expands the signed red value into (r, 0, 0, 1).
@@ -111,7 +111,7 @@ void DirectX::D3DXDecodeBC4S(XMVECTOR* pColor, const uint8_t* pBC)
 }
 }   // namespace ns_DirectX_D3DXDecodeBC4S
 
-// @f4 0x141d595c0
+// @f4 0x141d595c0  bsgraphics/win32/directxtex/BC4BC5.cpp:458
 namespace ns_DirectX_D3DXDecodeBC5S {
 struct Vec4
 {
@@ -136,7 +136,7 @@ void DirectX_D3DXDecodeBC5S(Vec4* pColor, Packed* pBC)
 }
 }   // namespace ns_DirectX_D3DXDecodeBC5S
 
-// @f4 0x141d59670
+// @f4 0x141d59670  bsgraphics/win32/directxtex/BC4BC5.cpp:400
 namespace ns_DirectX_D3DXEncodeBC4U {
 // src: DirectXTex (BC4BC5.cpp), the public BC4 block encoder D3DXEncodeBC4U: takes the red channel of 16
 // texels, finds the BC4 end points, then picks the closest palette index per texel.
@@ -193,7 +193,7 @@ void DirectX::D3DXEncodeBC4U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long
 }
 }   // namespace ns_DirectX_D3DXEncodeBC4U
 
-// @f4 0x141d596c0
+// @f4 0x141d596c0  bsgraphics/win32/directxtex/BC4BC5.cpp:420
 namespace ns_DirectX_D3DXEncodeBC4S {
 // src: DirectXTex (BC4BC5.cpp), the public signed BC4 block encoder D3DXEncodeBC4S: takes the red channel
 // of 16 texels, finds the BC4 end points, then picks the closest palette index per texel.
@@ -257,7 +257,7 @@ void DirectX::D3DXEncodeBC4S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long
 }
 }   // namespace ns_DirectX_D3DXEncodeBC4S
 
-// @f4 0x141d59710
+// @f4 0x141d59710  bsgraphics/win32/directxtex/BC4BC5.cpp:472
 namespace ns_DirectX_D3DXEncodeBC5U {
 // src: DirectXTex (BC4BC5.cpp), the public BC5 block encoder D3DXEncodeBC5U: splits 16 texels into their
 // red and green channels, finds BC4 end points per channel, then picks the closest palette index per texel.
@@ -320,7 +320,7 @@ void DirectX::D3DXEncodeBC5U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long
 }
 }   // namespace ns_DirectX_D3DXEncodeBC5U
 
-// @f4 0x141d597b0
+// @f4 0x141d597b0  bsgraphics/win32/directxtex/BC4BC5.cpp:505
 namespace ns_DirectX_D3DXEncodeBC5S {
 // src: DirectXTex (BC4BC5.cpp), the public signed BC5 block encoder D3DXEncodeBC5S: splits 16 texels into their
 // red and green channels, finds BC4 end points per channel, then picks the closest palette index per texel.
@@ -390,7 +390,7 @@ void DirectX::D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long
 }
 }   // namespace ns_DirectX_D3DXEncodeBC5S
 
-// @f4 0x141d59850
+// @f4 0x141d59850  bsgraphics/win32/directxtex/BC4BC5.cpp:163
 extern const float real_3f800000;  // upper bound
 extern const float real_bf800000;  // lower bound
 extern const float real_42fe0000;  // scale
@@ -414,7 +414,7 @@ void DirectX_FloatToSNorm(float value, int8_t* packed)
     *packed = static_cast<int8_t>(value);
 }
 
-// @f4 0x141d5a7b0
+// @f4 0x141d5a7b0  bsgraphics/win32/directxtex/BC4BC5.cpp:299
 // DirectX_FindEndPointsBC5U: applies the same operation to two targets, each with its own pair of
 // arguments.
 
@@ -427,7 +427,7 @@ void* DirectX_FindEndPointsBC5U(void* a_targetA, void* a_targetB, void* a_firstA
     return DirectX_FindEndPointsBC4U(a_targetB, a_firstB, a_secondB);
 }
 
-// @f4 0x141d5a7f0
+// @f4 0x141d5a7f0  bsgraphics/win32/directxtex/BC4BC5.cpp:307
 void DirectX_FindEndPointsBC4S(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void DirectX_FindEndPointsBC5S(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
@@ -436,7 +436,7 @@ void DirectX_FindEndPointsBC5S(unsigned __int64 auiArg0, unsigned __int64 auiArg
 	DirectX_FindEndPointsBC4S(auiArg1, auiArg4, auiArg5);
 }
 
-// @f4 0x141d5b3b0
+// @f4 0x141d5b3b0  bsgraphics/win32/directxtex/BC4BC5.cpp:53
 namespace ns_DirectX_BC4_UNORM_DecodeFromIndex {
 // src: PC_PDB_2019 0x141d5b3b0
 
@@ -479,7 +479,7 @@ float DirectX::BC4_UNORM::DecodeFromIndex(unsigned long long uIndex) const
 }
 }   // namespace ns_DirectX_BC4_UNORM_DecodeFromIndex
 
-// @f4 0x141d5b4c0
+// @f4 0x141d5b4c0  bsgraphics/win32/directxtex/BC4BC5.cpp:136
 uint32_t DirectX_BC4_SNORM_GetIndex(uint64_t* bits, uint8_t index)
 {
     uint8_t scaled = (uint8_t)(index * 3);
@@ -487,7 +487,7 @@ uint32_t DirectX_BC4_SNORM_GetIndex(uint64_t* bits, uint8_t index)
     return (uint32_t)(*bits >> shift) & 7;
 }
 
-// @f4 0x141d5b4e0
+// @f4 0x141d5b4e0  bsgraphics/win32/directxtex/BC4BC5.cpp:77
 uint32_t DirectX_BC4_UNORM_GetIndex(uint64_t* bits, uint8_t index)
 {
     uint8_t doubled = (uint8_t)(index + index);
@@ -496,7 +496,7 @@ uint32_t DirectX_BC4_UNORM_GetIndex(uint64_t* bits, uint8_t index)
     return (uint32_t)((*bits >> shift) & 7);
 }
 
-// @f4 0x141d5b500
+// @f4 0x141d5b500  bsgraphics/win32/directxtex/BC4BC5.cpp:103
 namespace ns_DirectX_BC4_SNORM_R {
 class BitPacked;
 
@@ -518,7 +518,7 @@ uint32_t BitPacked::ExtractField(uint8_t uOffset)
 }
 }   // namespace ns_DirectX_BC4_SNORM_R
 
-// @f4 0x141d5b520
+// @f4 0x141d5b520  bsgraphics/win32/directxtex/BC4BC5.cpp:47
 void DirectX_BC4_UNORM_DecodeFromIndex(void *object, uint32_t value);
 
 void DirectX_BC4_UNORM_R(void *object, unsigned char index) {
@@ -529,14 +529,14 @@ void DirectX_BC4_UNORM_R(void *object, unsigned char index) {
   DirectX_BC4_UNORM_DecodeFromIndex(object, static_cast<uint32_t>((bits >> shift) & 7));
 }
 
-// @f4 0x141d5b540
+// @f4 0x141d5b540  bsgraphics/win32/directxtex/BC4BC5.cpp:141
 void DirectX_BC4_SNORM_SetIndex(uint64_t* value, uint64_t bitOffset, uint64_t bits)
 {
     uint64_t mask = ~(7ULL << (bitOffset * 3 + 16));
     *value = (*value & mask) | (bits << (bitOffset * 3 + 16));
 }
 
-// @f4 0x141d5b570
+// @f4 0x141d5b570  bsgraphics/win32/directxtex/BC4BC5.cpp:82
 void DirectX_BC4_UNORM_SetIndex(uint64_t* value, uint64_t bitOffset, uint64_t bits)
 {
     uint64_t mask = ~(7ULL << (bitOffset * 3 + 16));

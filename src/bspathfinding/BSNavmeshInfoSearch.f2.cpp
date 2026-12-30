@@ -13,7 +13,7 @@
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/BSPathingSpace.h"
 
-// @f4 0x1424fc480
+// @f4 0x1424fc480  bspathfinding/BSNavmeshInfoSearch.cpp:289
 namespace ns_BSNavmeshInfoSearch_Pathfind {
 struct PathingCellHandle;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION : int; }
@@ -209,7 +209,7 @@ bool BSNavmeshInfoSearch::Pathfind(BSPathingLockData* apActorLockData,
 }
 }   // namespace ns_BSNavmeshInfoSearch_Pathfind
 
-// @f4 0x1424fc820
+// @f4 0x1424fc820  bspathfinding/astarsearch.h:610
 namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch {
 struct Node;
 
@@ -319,7 +319,7 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch
 
-// @f4 0x1424fe150
+// @f4 0x1424fe150  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BuildPathStep_BSNavmeshInfo {
 struct Node {
     float f00;

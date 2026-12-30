@@ -22,7 +22,7 @@
 #include "types/BGSAnimationSequencer.h"
 #include "types/ActionOutput.h"
 
-// @f4 0x14016adf0
+// @f4 0x14016adf0  shared/misc/BGSAnimationSequencer.cpp:48
 namespace ns_BGSAnimationSequencer_dtor {
 class BGSActionData
 {
@@ -85,7 +85,7 @@ void BGSAnimationSequencer_dtor(BGSAnimationSequencer* registry)
 }
 }   // namespace ns_BGSAnimationSequencer_dtor
 
-// @f4 0x14016ae90
+// @f4 0x14016ae90  shared/misc/BGSAnimationSequencer.cpp:59
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern const char str_NA[];
 
@@ -131,7 +131,7 @@ bool BGSAnimationSequencer::EvaluateSequence(BGSActionData& arData)
     return arData.Output.iResult > result;
 }
 
-// @f4 0x14016b150
+// @f4 0x14016b150  shared/misc/BGSAnimationSequencer.cpp:174
 namespace ns_BGSAnimationSequencer_AddSequence {
 namespace BSCRC32
 {
@@ -217,7 +217,7 @@ void BGSAnimationSequencer::AddSequence(const BGSActionData& arData)
 }
 }   // namespace ns_BGSAnimationSequencer_AddSequence
 
-// @f4 0x14016b200
+// @f4 0x14016b200  shared/misc/BGSAnimationSequencer.cpp:214
 namespace ns_BGSAnimationSequencer_NoAnimationEvent {
 class BSFixedString;
 const char* BSFixedString_QString(const BSFixedString* name);
@@ -229,7 +229,7 @@ bool HasNAPrefix(const BSFixedString* arEvent)
 }
 }   // namespace ns_BGSAnimationSequencer_NoAnimationEvent
 
-// @f4 0x14016b230
+// @f4 0x14016b230  shared/misc/BGSAnimationSequencer.cpp:188
 namespace ns_BGSAnimationSequencer_RemoveSequence {
 namespace BSCRC32
 {
@@ -306,7 +306,7 @@ BGSActionData* BGSAnimationSequencer::RemoveSequence(const BSFixedString& arEven
 }
 }   // namespace ns_BGSAnimationSequencer_RemoveSequence
 
-// @f4 0x14016b2d0
+// @f4 0x14016b2d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimationSequencer_lambda_1ea7fd10_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -322,7 +322,7 @@ bool BGSAnimationSequencer_lambda_1ea7fd10_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_1ea7fd10_operator_call
 
-// @f4 0x14016b350
+// @f4 0x14016b350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimationSequencer_lambda_b665ccfd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -338,7 +338,7 @@ bool BGSAnimationSequencer_lambda_b665ccfd_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_b665ccfd_operator_call
 
-// @f4 0x14016b3e0
+// @f4 0x14016b3e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAnimationSequencer_lambda_d9fed013_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -358,7 +358,7 @@ bool BGSAnimationSequencer_lambda_d9fed013_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_d9fed013_operator_call
 
-// @f4 0x14016b430
+// @f4 0x14016b430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAnimationSequencer_lambda_d9fed013_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -378,7 +378,7 @@ bool BGSAnimationSequencer_lambda_d9fed013_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_d9fed013_helper_func_cdecl
 
-// @f4 0x14016b4b0
+// @f4 0x14016b4b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAnimationSequencer_lambda_2490fbff_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -390,7 +390,7 @@ bool BGSAnimationSequencer_lambda_2490fbff_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_2490fbff_operator_call
 
-// @f4 0x14016b4d0
+// @f4 0x14016b4d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAnimationSequencer_lambda_2490fbff_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -403,7 +403,7 @@ bool BGSAnimationSequencer_lambda_2490fbff_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSAnimationSequencer_lambda_2490fbff_helper_func_cdecl
 
-// @f4 0x14016b520
+// @f4 0x14016b520  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSActionData {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
@@ -466,7 +466,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSActionData
 
-// @f4 0x14016b630
+// @f4 0x14016b630  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearFunctor {
 
 struct BGSActionData
@@ -545,7 +545,7 @@ void BSTScatterTableBase_KillTable_ClearFunctor(HashTable* table, void* aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearFunctor
 
-// @f4 0x14016b700
+// @f4 0x14016b700  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -643,7 +643,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpP
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor
 
-// @f4 0x14016b870
+// @f4 0x14016b870  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BGSActionData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -659,7 +659,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableKe
     }
 }
 
-// @f4 0x14016b900
+// @f4 0x14016b900  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -671,7 +671,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor(void* apA
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSActionData_ctor
 
-// @f4 0x14016b930
+// @f4 0x14016b930  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -691,7 +691,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSActionData(uint64_t a, const vo
     return this;
 }
 
-// @f4 0x14016b9c0
+// @f4 0x14016b9c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSActionData {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -733,7 +733,7 @@ void* BSFixedStringBGSActionDataEntryAllocator::BSTScatterTableHeapAllocator_All
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSActionData
 
-// @f4 0x14016ba10
+// @f4 0x14016ba10  shared/misc/BGSActionData.h:110
 namespace ns_ActionOutput_ClearAnimEvent {
 struct ActionOutput;
 
@@ -771,7 +771,7 @@ void ActionOutput::ClearAnimEvent()
 }
 }   // namespace ns_ActionOutput_ClearAnimEvent
 
-// @f4 0x14016bab0
+// @f4 0x14016bab0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSActionData {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -786,7 +786,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSActionData(ChainTarget* apEntry, vo
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSActionData
 
-// @f4 0x14016bb00
+// @f4 0x14016bb00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSActionData {
 // BSTScatterTableEntry<BSFixedString, BGSActionData*>: one slot of the hash table.
 struct BSFixedStringBGSActionDataEntry {
@@ -824,7 +824,7 @@ BSFixedStringBGSActionDataEntry* BSFixedStringBGSActionDataEntryKernel::BSTScatt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSActionData
 
-// @f4 0x14016bbe0
+// @f4 0x14016bbe0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSActionData {
@@ -885,7 +885,7 @@ void BSTScatterTableBase_Rehash_BGSActionData(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x14016bcf0
+// @f4 0x14016bcf0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BGSActionData {
 // BSTHashMapBase_RemoveAt_BGSActionData: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -920,7 +920,7 @@ void Owner::BSTHashMapBase_RemoveAt_BGSActionData(void* const& aKey, void* a_val
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BGSActionData
 
-// @f4 0x14016bd50
+// @f4 0x14016bd50  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BGSActionData {
 struct Arg;
 
@@ -940,7 +940,7 @@ void BSTScatterTableKernel_RemoveAt_BGSActionData(Arg* a, Arg* apTable, Arg* aui
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSActionData
 
-// @f4 0x14016bd80
+// @f4 0x14016bd80  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSActionData {
 struct BSTScatterTableBase_RemoveAtImpl_BGSActionData_Table {
     uint8_t base[0x20];
@@ -964,7 +964,7 @@ void* BSTScatterTableBase_RemoveAtImpl_BGSActionData(BSTScatterTableBase_RemoveA
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSActionData
 
-// @f4 0x14016be00
+// @f4 0x14016be00  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSActionData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -1002,7 +1002,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator
 
-// @f4 0x14016bf50
+// @f4 0x14016bf50  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSActionData(HashMap* map);
@@ -1017,7 +1017,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableHe
         BSTScatterTableBase_Rehash_BGSActionData(map);
 }
 
-// @f4 0x1429ad0c0
+// @f4 0x1429ad0c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer;
 void* atexit_atonexit(void*);
@@ -1027,7 +1027,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimation
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSequencer
 
-// @f4 0x1429ad0d0
+// @f4 0x1429ad0d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSequencer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSequencer;
 void* atexit_atonexit(void*);
@@ -1037,7 +1037,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAnimationSequencer
 
-// @f4 0x1429ad0e0
+// @f4 0x1429ad0e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAnimationSequencer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

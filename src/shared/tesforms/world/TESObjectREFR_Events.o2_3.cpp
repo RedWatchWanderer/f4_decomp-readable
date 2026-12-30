@@ -9,7 +9,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/FixedString.h"
 
-// @f4 0x140454110
+// @f4 0x140454110  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
@@ -27,7 +27,7 @@ uint32_t BSTEventSinkTESTopicInfoEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent
 
-// @f4 0x140454150
+// @f4 0x140454150  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
@@ -45,7 +45,7 @@ uint32_t BSTEventSinkTESTrackedStatsEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTrackedStatsEvent
 
-// @f4 0x140454190
+// @f4 0x140454190  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTrapHitEvent {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
@@ -63,7 +63,7 @@ uint32_t BSTEventSinkTESTrapHitEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTrapHitEvent
 
-// @f4 0x1404541d0
+// @f4 0x1404541d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
@@ -81,7 +81,7 @@ uint32_t BSTEventSinkTESTriggerEnterEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTriggerEnterEvent
 
-// @f4 0x140454210
+// @f4 0x140454210  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTriggerEvent {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
@@ -99,7 +99,7 @@ uint32_t BSTEventSinkTESTriggerEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTriggerEvent
 
-// @f4 0x140454250
+// @f4 0x140454250  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
@@ -117,7 +117,7 @@ uint32_t BSTEventSinkTESTriggerLeaveEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESTriggerLeaveEvent
 
-// @f4 0x140454290
+// @f4 0x140454290  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
@@ -135,7 +135,7 @@ uint32_t BSTEventSinkTESUniqueIDChangeEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESUniqueIDChangeEvent
 
-// @f4 0x1404542d0
+// @f4 0x1404542d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESWaitStartEvent {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
@@ -153,7 +153,7 @@ uint32_t BSTEventSinkTESWaitStartEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESWaitStartEvent
 
-// @f4 0x140454310
+// @f4 0x140454310  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESWaitStopEvent {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
@@ -171,7 +171,7 @@ uint32_t BSTEventSinkTESWaitStopEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESWaitStopEvent
 
-// @f4 0x140454350
+// @f4 0x140454350  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
@@ -189,7 +189,7 @@ uint32_t BSTEventSinkTerminalMenuItemRunEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TerminalMenuItemRunEvent
 
-// @f4 0x140454390
+// @f4 0x140454390  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
@@ -207,7 +207,7 @@ uint32_t BSTEventSinkWorkshopNPCTransferEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_WorkshopNPCTransferEvent
 
-// @f4 0x1404543d0
+// @f4 0x1404543d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
@@ -225,7 +225,7 @@ uint32_t BSTEventSinkTESHitEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140454410
+// @f4 0x140454410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
@@ -246,7 +246,7 @@ void BSTEventSinkBGSEventProcessedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSEventProcessedEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454440
+// @f4 0x140454440  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
@@ -267,7 +267,7 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454470
+// @f4 0x140454470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
@@ -288,7 +288,7 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerCompanionDismiss
 
-// @f4 0x1404544a0
+// @f4 0x1404544a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
@@ -309,7 +309,7 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerCreateRobotEvent
 
-// @f4 0x1404544d0
+// @f4 0x1404544d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
@@ -330,7 +330,7 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerEnterVertibirdEvent
 
-// @f4 0x140454500
+// @f4 0x140454500  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
@@ -351,7 +351,7 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerFallLongDistances
 
-// @f4 0x140454530
+// @f4 0x140454530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
@@ -372,7 +372,7 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerFireWeaponEvent
 
-// @f4 0x140454560
+// @f4 0x140454560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
@@ -393,7 +393,7 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerHealTeammateEvent
 
-// @f4 0x140454590
+// @f4 0x140454590  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
@@ -414,7 +414,7 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerModArmorWeaponEvent
 
-// @f4 0x1404545c0
+// @f4 0x1404545c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
@@ -435,7 +435,7 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerModRobotEvent
 
-// @f4 0x1404545f0
+// @f4 0x1404545f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
@@ -456,7 +456,7 @@ void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerSwimmingEvent
 
-// @f4 0x140454620
+// @f4 0x140454620  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
@@ -477,7 +477,7 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnPlayerUseWorkBenchEvent
 
-// @f4 0x140454650
+// @f4 0x140454650  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
@@ -498,7 +498,7 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSOnSpeechChallengeAvailable
 
-// @f4 0x140454680
+// @f4 0x140454680  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
@@ -519,7 +519,7 @@ void BSTEventSinkBGSRadiationDamageEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSRadiationDamageEvent
 
-// @f4 0x1404546b0
+// @f4 0x1404546b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
@@ -540,7 +540,7 @@ void BSTEventSinkHolotapeChatterEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapeChatterEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404546e0
+// @f4 0x1404546e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
@@ -561,7 +561,7 @@ void BSTEventSinkHolotapePlayEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454710
+// @f4 0x140454710  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
@@ -582,7 +582,7 @@ void BSTEventSinkTESActivateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454740
+// @f4 0x140454740  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
@@ -603,7 +603,7 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_TESActiveEffectApplyRemoveEvent
 
-// @f4 0x140454770
+// @f4 0x140454770  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
@@ -624,7 +624,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESActorLocationChangeEvent
 
-// @f4 0x1404547a0
+// @f4 0x1404547a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
@@ -645,7 +645,7 @@ void BSTEventSinkTESBookReadEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404547d0
+// @f4 0x1404547d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
@@ -666,7 +666,7 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESCellAttachDetachEvent
 
-// @f4 0x140454800
+// @f4 0x140454800  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
@@ -687,7 +687,7 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESCellFullyLoadedEvent
 
-// @f4 0x140454830
+// @f4 0x140454830  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
@@ -708,7 +708,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_TESCellReadyToApplyDecalsEvent
 
-// @f4 0x140454860
+// @f4 0x140454860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
@@ -729,7 +729,7 @@ void BSTEventSinkTESCombatEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454890
+// @f4 0x140454890  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
@@ -750,7 +750,7 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_Clear_TESCommandModeCompleteCommandEvent
 
-// @f4 0x1404548c0
+// @f4 0x1404548c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
@@ -771,7 +771,7 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESCommandModeEnterEvent
 
-// @f4 0x1404548f0
+// @f4 0x1404548f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
@@ -792,7 +792,7 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESCommandModeExitEvent
 
-// @f4 0x140454920
+// @f4 0x140454920  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
@@ -813,7 +813,7 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_TESCommandModeGiveCommandEvent
 
-// @f4 0x140454950
+// @f4 0x140454950  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
@@ -834,7 +834,7 @@ void BSTEventSinkTESConsciousnessEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454980
+// @f4 0x140454980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
@@ -855,7 +855,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESContainerChangedEvent
 
-// @f4 0x1404549b0
+// @f4 0x1404549b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
@@ -876,7 +876,7 @@ void BSTEventSinkTESDeathEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404549e0
+// @f4 0x1404549e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
@@ -897,7 +897,7 @@ void BSTEventSinkTESDeferredKillEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454a10
+// @f4 0x140454a10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
@@ -918,7 +918,7 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_TESDestructionStageChangedEvent
 
-// @f4 0x140454a40
+// @f4 0x140454a40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
@@ -939,7 +939,7 @@ void BSTEventSinkTESEnterBleedoutEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454a70
+// @f4 0x140454a70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
@@ -960,7 +960,7 @@ void BSTEventSinkTESEnterSneakingEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEnterSneakingEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454aa0
+// @f4 0x140454aa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
@@ -981,7 +981,7 @@ void BSTEventSinkTESEquipEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454ad0
+// @f4 0x140454ad0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
@@ -1002,7 +1002,7 @@ void BSTEventSinkTESEscortWaitStartEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESEscortWaitStartEvent
 
-// @f4 0x140454b00
+// @f4 0x140454b00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
@@ -1023,7 +1023,7 @@ void BSTEventSinkTESEscortWaitStopEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEscortWaitStopEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454b30
+// @f4 0x140454b30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
@@ -1044,7 +1044,7 @@ void BSTEventSinkTESExitFurnitureEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESExitFurnitureEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454b60
+// @f4 0x140454b60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
@@ -1065,7 +1065,7 @@ void BSTEventSinkTESFormDeleteEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454b90
+// @f4 0x140454b90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
@@ -1086,7 +1086,7 @@ void BSTEventSinkTESFormIDRemapEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormIDRemapEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454bc0
+// @f4 0x140454bc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
@@ -1107,7 +1107,7 @@ void BSTEventSinkTESFurnitureEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454bf0
+// @f4 0x140454bf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
@@ -1128,7 +1128,7 @@ void BSTEventSinkTESGrabReleaseEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESGrabReleaseEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454c20
+// @f4 0x140454c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
@@ -1149,7 +1149,7 @@ void BSTEventSinkTESInitScriptEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454c50
+// @f4 0x140454c50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
@@ -1170,7 +1170,7 @@ void BSTEventSinkTESLimbCrippleEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLimbCrippleEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454c80
+// @f4 0x140454c80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
@@ -1191,7 +1191,7 @@ void BSTEventSinkTESLoadGameEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454cb0
+// @f4 0x140454cb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
@@ -1212,7 +1212,7 @@ void BSTEventSinkTESLocationClearedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESLocationClearedEvent
 
-// @f4 0x140454ce0
+// @f4 0x140454ce0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
@@ -1233,7 +1233,7 @@ void BSTEventSinkTESLockChangedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454d10
+// @f4 0x140454d10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
@@ -1254,7 +1254,7 @@ void BSTEventSinkTESMagicEffectApplyEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESMagicEffectApplyEvent
 
-// @f4 0x140454d40
+// @f4 0x140454d40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
@@ -1275,7 +1275,7 @@ void BSTEventSinkTESMagicWardHitEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454d70
+// @f4 0x140454d70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
@@ -1296,7 +1296,7 @@ void BSTEventSinkTESObjectLoadedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454da0
+// @f4 0x140454da0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
@@ -1317,7 +1317,7 @@ void BSTEventSinkTESObjectREFRTranslationEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESObjectREFRTranslationEvent
 
-// @f4 0x140454dd0
+// @f4 0x140454dd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
@@ -1338,7 +1338,7 @@ void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESOnPCDialogueTargetEvent
 
-// @f4 0x140454e00
+// @f4 0x140454e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
@@ -1359,7 +1359,7 @@ void BSTEventSinkTESOpenCloseEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454e30
+// @f4 0x140454e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
@@ -1380,7 +1380,7 @@ void BSTEventSinkTESPackageEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454e60
+// @f4 0x140454e60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
@@ -1401,7 +1401,7 @@ void BSTEventSinkTESPerkEntryRunEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPerkEntryRunEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454e90
+// @f4 0x140454e90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
@@ -1422,7 +1422,7 @@ void BSTEventSinkTESPickNewIdleEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454ec0
+// @f4 0x140454ec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
@@ -1443,7 +1443,7 @@ void BSTEventSinkTESPickpocketFailedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESPickpocketFailedEvent
 
-// @f4 0x140454ef0
+// @f4 0x140454ef0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
@@ -1464,7 +1464,7 @@ void BSTEventSinkTESQuestInitEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454f20
+// @f4 0x140454f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
@@ -1485,7 +1485,7 @@ void BSTEventSinkTESQuestStageEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454f50
+// @f4 0x140454f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
@@ -1506,7 +1506,7 @@ void BSTEventSinkTESQuestStageItemDoneEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESQuestStageItemDoneEvent
 
-// @f4 0x140454f80
+// @f4 0x140454f80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
@@ -1527,7 +1527,7 @@ void BSTEventSinkTESQuestStartStopEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454fb0
+// @f4 0x140454fb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
@@ -1548,7 +1548,7 @@ void BSTEventSinkTESResetEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140454fe0
+// @f4 0x140454fe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
@@ -1569,7 +1569,7 @@ void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESResolveNPCTemplatesEvent
 
-// @f4 0x140455010
+// @f4 0x140455010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
@@ -1590,7 +1590,7 @@ void BSTEventSinkTESSceneActionEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455040
+// @f4 0x140455040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
@@ -1611,7 +1611,7 @@ void BSTEventSinkTESSceneEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455070
+// @f4 0x140455070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
@@ -1632,7 +1632,7 @@ void BSTEventSinkTESScenePhaseEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404550a0
+// @f4 0x1404550a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
@@ -1653,7 +1653,7 @@ void BSTEventSinkTESSellEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404550d0
+// @f4 0x1404550d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
@@ -1674,7 +1674,7 @@ void BSTEventSinkTESSleepStartEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455100
+// @f4 0x140455100  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
@@ -1695,7 +1695,7 @@ void BSTEventSinkTESSleepStopEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455130
+// @f4 0x140455130  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
@@ -1716,7 +1716,7 @@ void BSTEventSinkTESSpellCastEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455160
+// @f4 0x140455160  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
@@ -1737,7 +1737,7 @@ void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TESSwitchRaceCompleteEvent
 
-// @f4 0x140455190
+// @f4 0x140455190  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
@@ -1758,7 +1758,7 @@ void BSTEventSinkTESTopicInfoEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404551c0
+// @f4 0x1404551c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
@@ -1779,7 +1779,7 @@ void BSTEventSinkTESTrackedStatsEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrackedStatsEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404551f0
+// @f4 0x1404551f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
@@ -1800,7 +1800,7 @@ void BSTEventSinkTESTrapHitEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455220
+// @f4 0x140455220  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
@@ -1821,7 +1821,7 @@ void BSTEventSinkTESTriggerEnterEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEnterEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455250
+// @f4 0x140455250  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
@@ -1842,7 +1842,7 @@ void BSTEventSinkTESTriggerEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455280
+// @f4 0x140455280  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
@@ -1863,7 +1863,7 @@ void BSTEventSinkTESTriggerLeaveEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerLeaveEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404552b0
+// @f4 0x1404552b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
@@ -1884,7 +1884,7 @@ void BSTEventSinkTESUniqueIDChangeEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESUniqueIDChangeEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404552e0
+// @f4 0x1404552e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
@@ -1905,7 +1905,7 @@ void BSTEventSinkTESWaitStartEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455310
+// @f4 0x140455310  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
@@ -1926,7 +1926,7 @@ void BSTEventSinkTESWaitStopEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455340
+// @f4 0x140455340  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
@@ -1947,7 +1947,7 @@ void BSTEventSinkTerminalMenuItemRunEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_TerminalMenuItemRunEvent
 
-// @f4 0x140455370
+// @f4 0x140455370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
@@ -1968,7 +1968,7 @@ void BSTEventSinkWorkshopNPCTransferEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_WorkshopNPCTransferEvent
 
-// @f4 0x1404553a0
+// @f4 0x1404553a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
@@ -1989,7 +1989,7 @@ void BSTEventSinkTESHitEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140455910
+// @f4 0x140455910  bssystem/BSStorage.h:357
 namespace ns_BSStorage_FlushStreamBuffer {
 // addr: 0x140455910
 // src: FUN
@@ -2036,7 +2036,7 @@ ErrorCode BSStorage::BSStorage_FlushStreamBuffer()
 }
 }   // namespace ns_BSStorage_FlushStreamBuffer
 
-// @f4 0x140455960
+// @f4 0x140455960  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSEventProcessedEvent {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2049,7 +2049,7 @@ void BSTArray_MoveItems_BGSEventProcessedEvent(CharPtrArray* array, uint32_t aiD
 }
 }   // namespace ns_BSTArray_MoveItems_BGSEventProcessedEvent
 
-// @f4 0x140455990
+// @f4 0x140455990  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
@@ -2065,7 +2065,7 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_BGSLocationLoadedEvent
 
-// @f4 0x1404559c0
+// @f4 0x1404559c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
@@ -2081,7 +2081,7 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCompanionDismiss
 
-// @f4 0x1404559f0
+// @f4 0x1404559f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
@@ -2097,7 +2097,7 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerCreateRobotEvent
 
-// @f4 0x140455a20
+// @f4 0x140455a20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
@@ -2113,7 +2113,7 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerEnterVertibirdEvent
 
-// @f4 0x140455a50
+// @f4 0x140455a50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
@@ -2129,7 +2129,7 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::MoveItems(uint32_t aiDest
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFallLongDistances
 
-// @f4 0x140455a80
+// @f4 0x140455a80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
@@ -2145,7 +2145,7 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerFireWeaponEvent
 
-// @f4 0x140455ab0
+// @f4 0x140455ab0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
@@ -2161,7 +2161,7 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::MoveItems(uint32_t aiDest
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerHealTeammateEvent
 
-// @f4 0x140455ae0
+// @f4 0x140455ae0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
@@ -2177,7 +2177,7 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModArmorWeaponEvent
 
-// @f4 0x140455b10
+// @f4 0x140455b10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
@@ -2193,7 +2193,7 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerModRobotEvent
 
-// @f4 0x140455b40
+// @f4 0x140455b40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
@@ -2209,7 +2209,7 @@ void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerSwimmingEvent
 
-// @f4 0x140455b70
+// @f4 0x140455b70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
@@ -2225,7 +2225,7 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::MoveItems(uint32_t aiDest
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnPlayerUseWorkBenchEvent
 
-// @f4 0x140455ba0
+// @f4 0x140455ba0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
@@ -2241,7 +2241,7 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::MoveItems(uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_BGSOnSpeechChallengeAvailable
 
-// @f4 0x140455bd0
+// @f4 0x140455bd0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
@@ -2257,7 +2257,7 @@ void BSTEventSinkBGSRadiationDamageEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_BGSRadiationDamageEvent
 
-// @f4 0x140455c00
+// @f4 0x140455c00  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
@@ -2273,7 +2273,7 @@ void BSTEventSinkHolotapeChatterEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_HolotapeChatterEvent
 
-// @f4 0x140455c30
+// @f4 0x140455c30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
@@ -2289,7 +2289,7 @@ void BSTEventSinkHolotapePlayEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140455c60
+// @f4 0x140455c60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
@@ -2305,7 +2305,7 @@ void BSTEventSinkTESActivateEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140455c90
+// @f4 0x140455c90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
@@ -2321,7 +2321,7 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::MoveItems(uint32_t aiD
 }
 }   // namespace ns_BSTArray_MoveItems_TESActiveEffectApplyRemoveEvent
 
-// @f4 0x140455cc0
+// @f4 0x140455cc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
@@ -2337,7 +2337,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_TESActorLocationChangeEvent
 
-// @f4 0x140455cf0
+// @f4 0x140455cf0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
@@ -2353,7 +2353,7 @@ void BSTEventSinkTESBookReadEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140455d20
+// @f4 0x140455d20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
@@ -2369,7 +2369,7 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellAttachDetachEvent
 
-// @f4 0x140455d50
+// @f4 0x140455d50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
@@ -2385,7 +2385,7 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellFullyLoadedEvent
 
-// @f4 0x140455d80
+// @f4 0x140455d80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
@@ -2401,7 +2401,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_TESCellReadyToApplyDecalsEvent
 
-// @f4 0x140455db0
+// @f4 0x140455db0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
@@ -2417,7 +2417,7 @@ void BSTEventSinkTESCombatEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140455de0
+// @f4 0x140455de0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
@@ -2433,7 +2433,7 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::MoveItems(uint32_t 
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeCompleteCommandEvent
 
-// @f4 0x140455e10
+// @f4 0x140455e10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
@@ -2449,7 +2449,7 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeEnterEvent
 
-// @f4 0x140455e40
+// @f4 0x140455e40  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
@@ -2465,7 +2465,7 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeExitEvent
 
-// @f4 0x140455e70
+// @f4 0x140455e70  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
@@ -2481,7 +2481,7 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::MoveItems(uint32_t aiDe
 }
 }   // namespace ns_BSTArray_MoveItems_TESCommandModeGiveCommandEvent
 
-// @f4 0x140455ea0
+// @f4 0x140455ea0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
@@ -2497,7 +2497,7 @@ void BSTEventSinkTESConsciousnessEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_TESConsciousnessEvent
 
-// @f4 0x140455ed0
+// @f4 0x140455ed0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
@@ -2513,7 +2513,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TESContainerChangedEvent
 
-// @f4 0x140455f00
+// @f4 0x140455f00  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
@@ -2529,7 +2529,7 @@ void BSTEventSinkTESDeathEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140455f30
+// @f4 0x140455f30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
@@ -2545,7 +2545,7 @@ void BSTEventSinkTESDeferredKillEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESDeferredKillEvent
 
-// @f4 0x140455f60
+// @f4 0x140455f60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
@@ -2561,7 +2561,7 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::MoveItems(uint32_t aiD
 }
 }   // namespace ns_BSTArray_MoveItems_TESDestructionStageChangedEvent
 
-// @f4 0x140455f90
+// @f4 0x140455f90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
@@ -2577,7 +2577,7 @@ void BSTEventSinkTESEnterBleedoutEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_TESEnterBleedoutEvent
 
-// @f4 0x140455fc0
+// @f4 0x140455fc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
@@ -2593,7 +2593,7 @@ void BSTEventSinkTESEnterSneakingEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_TESEnterSneakingEvent
 
-// @f4 0x140455ff0
+// @f4 0x140455ff0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
@@ -2609,7 +2609,7 @@ void BSTEventSinkTESEquipEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456020
+// @f4 0x140456020  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
@@ -2625,7 +2625,7 @@ void BSTEventSinkTESEscortWaitStartEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_TESEscortWaitStartEvent
 
-// @f4 0x140456050
+// @f4 0x140456050  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
@@ -2641,7 +2641,7 @@ void BSTEventSinkTESEscortWaitStopEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_TESEscortWaitStopEvent
 
-// @f4 0x140456080
+// @f4 0x140456080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
@@ -2657,7 +2657,7 @@ void BSTEventSinkTESExitFurnitureEventPtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_TESExitFurnitureEvent
 
-// @f4 0x1404560b0
+// @f4 0x1404560b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
@@ -2673,7 +2673,7 @@ void BSTEventSinkTESFormDeleteEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFormDeleteEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404560e0
+// @f4 0x1404560e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
@@ -2689,7 +2689,7 @@ void BSTEventSinkTESFormIDRemapEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESFormIDRemapEvent
 
-// @f4 0x140456110
+// @f4 0x140456110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
@@ -2705,7 +2705,7 @@ void BSTEventSinkTESFurnitureEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456140
+// @f4 0x140456140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
@@ -2721,7 +2721,7 @@ void BSTEventSinkTESGrabReleaseEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESGrabReleaseEvent
 
-// @f4 0x140456170
+// @f4 0x140456170  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
@@ -2737,7 +2737,7 @@ void BSTEventSinkTESInitScriptEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESInitScriptEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404561a0
+// @f4 0x1404561a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
@@ -2753,7 +2753,7 @@ void BSTEventSinkTESLimbCrippleEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESLimbCrippleEvent
 
-// @f4 0x1404561d0
+// @f4 0x1404561d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
@@ -2769,7 +2769,7 @@ void BSTEventSinkTESLoadGameEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456200
+// @f4 0x140456200  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
@@ -2785,7 +2785,7 @@ void BSTEventSinkTESLocationClearedEventPtrArray::MoveItems(uint32_t aiDestIndex
 }
 }   // namespace ns_BSTArray_MoveItems_TESLocationClearedEvent
 
-// @f4 0x140456230
+// @f4 0x140456230  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
@@ -2801,7 +2801,7 @@ void BSTEventSinkTESLockChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESLockChangedEvent
 
-// @f4 0x140456260
+// @f4 0x140456260  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
@@ -2817,7 +2817,7 @@ void BSTEventSinkTESMagicEffectApplyEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TESMagicEffectApplyEvent
 
-// @f4 0x140456290
+// @f4 0x140456290  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
@@ -2833,7 +2833,7 @@ void BSTEventSinkTESMagicWardHitEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESMagicWardHitEvent
 
-// @f4 0x1404562c0
+// @f4 0x1404562c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
@@ -2849,7 +2849,7 @@ void BSTEventSinkTESObjectLoadedEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESObjectLoadedEvent
 
-// @f4 0x1404562f0
+// @f4 0x1404562f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
@@ -2865,7 +2865,7 @@ void BSTEventSinkTESObjectREFRTranslationEventPtrArray::MoveItems(uint32_t aiDes
 }
 }   // namespace ns_BSTArray_MoveItems_TESObjectREFRTranslationEvent
 
-// @f4 0x140456320
+// @f4 0x140456320  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
@@ -2881,7 +2881,7 @@ void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_TESOnPCDialogueTargetEvent
 
-// @f4 0x140456350
+// @f4 0x140456350  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
@@ -2897,7 +2897,7 @@ void BSTEventSinkTESOpenCloseEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456380
+// @f4 0x140456380  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
@@ -2913,7 +2913,7 @@ void BSTEventSinkTESPackageEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESPackageEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404563b0
+// @f4 0x1404563b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
@@ -2929,7 +2929,7 @@ void BSTEventSinkTESPerkEntryRunEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESPerkEntryRunEvent
 
-// @f4 0x1404563e0
+// @f4 0x1404563e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
@@ -2945,7 +2945,7 @@ void BSTEventSinkTESPickNewIdleEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESPickNewIdleEvent
 
-// @f4 0x140456410
+// @f4 0x140456410  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
@@ -2961,7 +2961,7 @@ void BSTEventSinkTESPickpocketFailedEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TESPickpocketFailedEvent
 
-// @f4 0x140456440
+// @f4 0x140456440  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
@@ -2977,7 +2977,7 @@ void BSTEventSinkTESQuestInitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456470
+// @f4 0x140456470  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
@@ -2993,7 +2993,7 @@ void BSTEventSinkTESQuestStageEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404564a0
+// @f4 0x1404564a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
@@ -3009,7 +3009,7 @@ void BSTEventSinkTESQuestStageItemDoneEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_TESQuestStageItemDoneEvent
 
-// @f4 0x1404564d0
+// @f4 0x1404564d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
@@ -3025,7 +3025,7 @@ void BSTEventSinkTESQuestStartStopEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_TESQuestStartStopEvent
 
-// @f4 0x140456500
+// @f4 0x140456500  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
@@ -3041,7 +3041,7 @@ void BSTEventSinkTESResetEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456530
+// @f4 0x140456530  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
@@ -3057,7 +3057,7 @@ void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_TESResolveNPCTemplatesEvent
 
-// @f4 0x140456560
+// @f4 0x140456560  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
@@ -3073,7 +3073,7 @@ void BSTEventSinkTESSceneActionEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_TESSceneActionEvent
 
-// @f4 0x140456590
+// @f4 0x140456590  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
@@ -3089,7 +3089,7 @@ void BSTEventSinkTESSceneEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSceneEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404565c0
+// @f4 0x1404565c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
@@ -3105,7 +3105,7 @@ void BSTEventSinkTESScenePhaseEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESScenePhaseEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404565f0
+// @f4 0x1404565f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
@@ -3121,7 +3121,7 @@ void BSTEventSinkTESSellEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSellEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456620
+// @f4 0x140456620  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
@@ -3137,7 +3137,7 @@ void BSTEventSinkTESSleepStartEventPtrArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStartEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456650
+// @f4 0x140456650  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
@@ -3153,7 +3153,7 @@ void BSTEventSinkTESSleepStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSleepStopEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456680
+// @f4 0x140456680  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
@@ -3169,7 +3169,7 @@ void BSTEventSinkTESSpellCastEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404566b0
+// @f4 0x1404566b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
@@ -3185,7 +3185,7 @@ void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::MoveItems(uint32_t aiDestIn
 }
 }   // namespace ns_BSTArray_MoveItems_TESSwitchRaceCompleteEvent
 
-// @f4 0x1404566e0
+// @f4 0x1404566e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
@@ -3201,7 +3201,7 @@ void BSTEventSinkTESTopicInfoEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456710
+// @f4 0x140456710  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESTrackedStatsEvent {
 struct BSTEventSinkTESTrackedStatsEvent;  // BSTEventSink<TESTrackedStatsEvent>
 
@@ -3217,7 +3217,7 @@ void BSTEventSinkTESTrackedStatsEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESTrackedStatsEvent
 
-// @f4 0x140456740
+// @f4 0x140456740  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESTrapHitEvent;  // BSTEventSink<TESTrapHitEvent>
 
@@ -3233,7 +3233,7 @@ void BSTEventSinkTESTrapHitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTrapHitEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456770
+// @f4 0x140456770  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESTriggerEnterEvent {
 struct BSTEventSinkTESTriggerEnterEvent;  // BSTEventSink<TESTriggerEnterEvent>
 
@@ -3249,7 +3249,7 @@ void BSTEventSinkTESTriggerEnterEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESTriggerEnterEvent
 
-// @f4 0x1404567a0
+// @f4 0x1404567a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESTriggerEvent;  // BSTEventSink<TESTriggerEvent>
 
@@ -3265,7 +3265,7 @@ void BSTEventSinkTESTriggerEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESTriggerEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1404567d0
+// @f4 0x1404567d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESTriggerLeaveEvent {
 struct BSTEventSinkTESTriggerLeaveEvent;  // BSTEventSink<TESTriggerLeaveEvent>
 
@@ -3281,7 +3281,7 @@ void BSTEventSinkTESTriggerLeaveEventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_TESTriggerLeaveEvent
 
-// @f4 0x140456800
+// @f4 0x140456800  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESUniqueIDChangeEvent {
 struct BSTEventSinkTESUniqueIDChangeEvent;  // BSTEventSink<TESUniqueIDChangeEvent>
 
@@ -3297,7 +3297,7 @@ void BSTEventSinkTESUniqueIDChangeEventPtrArray::MoveItems(uint32_t aiDestIndex,
 }
 }   // namespace ns_BSTArray_MoveItems_TESUniqueIDChangeEvent
 
-// @f4 0x140456830
+// @f4 0x140456830  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESWaitStartEvent;  // BSTEventSink<TESWaitStartEvent>
 
@@ -3313,7 +3313,7 @@ void BSTEventSinkTESWaitStartEventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStartEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456860
+// @f4 0x140456860  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESWaitStopEvent;  // BSTEventSink<TESWaitStopEvent>
 
@@ -3329,7 +3329,7 @@ void BSTEventSinkTESWaitStopEventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456890
+// @f4 0x140456890  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 
@@ -3345,7 +3345,7 @@ void BSTEventSinkTerminalMenuItemRunEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_TerminalMenuItemRunEvent
 
-// @f4 0x1404568c0
+// @f4 0x1404568c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 
@@ -3361,7 +3361,7 @@ void BSTEventSinkWorkshopNPCTransferEventPtrArray::MoveItems(uint32_t aiDestInde
 }
 }   // namespace ns_BSTArray_MoveItems_WorkshopNPCTransferEvent
 
-// @f4 0x1404568f0
+// @f4 0x1404568f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTESHitEvent;  // BSTEventSink<TESHitEvent>
 
@@ -3377,7 +3377,7 @@ void BSTEventSinkTESHitEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140456920
+// @f4 0x140456920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSEventProcessedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3519,7 +3519,7 @@ void Unknown::BSTEventSource_BGSEventProcessedEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_BGSEventProcessedEvent_Notify
 
-// @f4 0x140456c20
+// @f4 0x140456c20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSLocationLoadedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3661,7 +3661,7 @@ void Unknown::BSTEventSource_BGSLocationLoadedEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_BGSLocationLoadedEvent_Notify
 
-// @f4 0x140456f20
+// @f4 0x140456f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3803,7 +3803,7 @@ void Unknown::BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_Notify
 
-// @f4 0x140457220
+// @f4 0x140457220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3945,7 +3945,7 @@ void Unknown::BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify
 
-// @f4 0x140457520
+// @f4 0x140457520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4087,7 +4087,7 @@ void Unknown::BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(const Unknown
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify
 
-// @f4 0x140457820
+// @f4 0x140457820  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerFallLongDistances_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4229,7 +4229,7 @@ void Unknown::BSTEventSource_BGSOnPlayerFallLongDistances_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFallLongDistances_Notify
 
-// @f4 0x140457b20
+// @f4 0x140457b20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4371,7 +4371,7 @@ void Unknown::BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify
 
-// @f4 0x140457e20
+// @f4 0x140457e20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4513,7 +4513,7 @@ void Unknown::BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify
 
-// @f4 0x140458120
+// @f4 0x140458120  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4655,7 +4655,7 @@ void Unknown::BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(const Unknown
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify
 
-// @f4 0x140458420
+// @f4 0x140458420  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerModRobotEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4797,7 +4797,7 @@ void Unknown::BSTEventSource_BGSOnPlayerModRobotEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModRobotEvent_Notify
 
-// @f4 0x140458720
+// @f4 0x140458720  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerSwimmingEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4939,7 +4939,7 @@ void Unknown::BSTEventSource_BGSOnPlayerSwimmingEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerSwimmingEvent_Notify
 
-// @f4 0x140458a20
+// @f4 0x140458a20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5081,7 +5081,7 @@ void Unknown::BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(const UnknownEv
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify
 
-// @f4 0x140458d20
+// @f4 0x140458d20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSOnSpeechChallengeAvailable_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5223,7 +5223,7 @@ void Unknown::BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(const UnknownE
 }
 }   // namespace ns_BSTEventSource_BGSOnSpeechChallengeAvailable_Notify
 
-// @f4 0x140459020
+// @f4 0x140459020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BGSRadiationDamageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5365,7 +5365,7 @@ void Unknown::BSTEventSource_BGSRadiationDamageEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_BGSRadiationDamageEvent_Notify
 
-// @f4 0x140459320
+// @f4 0x140459320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HolotapeChatterEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5507,7 +5507,7 @@ void Unknown::BSTEventSource_HolotapeChatterEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_HolotapeChatterEvent_Notify
 
-// @f4 0x140459620
+// @f4 0x140459620  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HolotapePlayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5649,7 +5649,7 @@ void Unknown::BSTEventSource_HolotapePlayEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_HolotapePlayEvent_Notify
 
-// @f4 0x140459920
+// @f4 0x140459920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESActivateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5791,7 +5791,7 @@ void Unknown::BSTEventSource_TESActivateEvent_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_TESActivateEvent_Notify
 
-// @f4 0x140459c20
+// @f4 0x140459c20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5933,7 +5933,7 @@ void Unknown::BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(const Unknow
 }
 }   // namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify
 
-// @f4 0x140459f20
+// @f4 0x140459f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESActorLocationChangeEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6075,7 +6075,7 @@ void Unknown::BSTEventSource_TESActorLocationChangeEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_TESActorLocationChangeEvent_Notify
 
-// @f4 0x14045a220
+// @f4 0x14045a220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESBookReadEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6217,7 +6217,7 @@ void Unknown::BSTEventSource_TESBookReadEvent_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_TESBookReadEvent_Notify
 
-// @f4 0x14045a520
+// @f4 0x14045a520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCellAttachDetachEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6359,7 +6359,7 @@ void Unknown::BSTEventSource_TESCellAttachDetachEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TESCellAttachDetachEvent_Notify
 
-// @f4 0x14045a820
+// @f4 0x14045a820  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCellFullyLoadedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6501,7 +6501,7 @@ void Unknown::BSTEventSource_TESCellFullyLoadedEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_TESCellFullyLoadedEvent_Notify
 
-// @f4 0x14045ab20
+// @f4 0x14045ab20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6643,7 +6643,7 @@ void Unknown::BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(const Unknown
 }
 }   // namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify
 
-// @f4 0x14045ae20
+// @f4 0x14045ae20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCombatEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6785,7 +6785,7 @@ void Unknown::BSTEventSource_TESCombatEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESCombatEvent_Notify
 
-// @f4 0x14045b120
+// @f4 0x14045b120  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -6927,7 +6927,7 @@ void Unknown::BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(const Unk
 }
 }   // namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_Notify
 
-// @f4 0x14045b420
+// @f4 0x14045b420  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCommandModeEnterEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7069,7 +7069,7 @@ void Unknown::BSTEventSource_TESCommandModeEnterEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TESCommandModeEnterEvent_Notify
 
-// @f4 0x14045b720
+// @f4 0x14045b720  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCommandModeExitEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7211,7 +7211,7 @@ void Unknown::BSTEventSource_TESCommandModeExitEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_TESCommandModeExitEvent_Notify
 
-// @f4 0x14045ba20
+// @f4 0x14045ba20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7353,7 +7353,7 @@ void Unknown::BSTEventSource_TESCommandModeGiveCommandEvent_Notify(const Unknown
 }
 }   // namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_Notify
 
-// @f4 0x14045bd20
+// @f4 0x14045bd20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESConsciousnessEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7495,7 +7495,7 @@ void Unknown::BSTEventSource_TESConsciousnessEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_TESConsciousnessEvent_Notify
 
-// @f4 0x14045c020
+// @f4 0x14045c020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESContainerChangedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7637,7 +7637,7 @@ void Unknown::BSTEventSource_TESContainerChangedEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TESContainerChangedEvent_Notify
 
-// @f4 0x14045c320
+// @f4 0x14045c320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESDeathEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7779,7 +7779,7 @@ void Unknown::BSTEventSource_TESDeathEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESDeathEvent_Notify
 
-// @f4 0x14045c620
+// @f4 0x14045c620  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESDeferredKillEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7921,7 +7921,7 @@ void Unknown::BSTEventSource_TESDeferredKillEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESDeferredKillEvent_Notify
 
-// @f4 0x14045c920
+// @f4 0x14045c920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESDestructionStageChangedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8063,7 +8063,7 @@ void Unknown::BSTEventSource_TESDestructionStageChangedEvent_Notify(const Unknow
 }
 }   // namespace ns_BSTEventSource_TESDestructionStageChangedEvent_Notify
 
-// @f4 0x14045cc20
+// @f4 0x14045cc20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESEnterBleedoutEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8205,7 +8205,7 @@ void Unknown::BSTEventSource_TESEnterBleedoutEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_TESEnterBleedoutEvent_Notify
 
-// @f4 0x14045cf20
+// @f4 0x14045cf20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESEnterSneakingEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8347,7 +8347,7 @@ void Unknown::BSTEventSource_TESEnterSneakingEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_TESEnterSneakingEvent_Notify
 
-// @f4 0x14045d220
+// @f4 0x14045d220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESEquipEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8489,7 +8489,7 @@ void Unknown::BSTEventSource_TESEquipEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESEquipEvent_Notify
 
-// @f4 0x14045d520
+// @f4 0x14045d520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESEscortWaitStartEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8631,7 +8631,7 @@ void Unknown::BSTEventSource_TESEscortWaitStartEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStartEvent_Notify
 
-// @f4 0x14045d820
+// @f4 0x14045d820  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESEscortWaitStopEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8773,7 +8773,7 @@ void Unknown::BSTEventSource_TESEscortWaitStopEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStopEvent_Notify
 
-// @f4 0x14045db20
+// @f4 0x14045db20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESExitFurnitureEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8915,7 +8915,7 @@ void Unknown::BSTEventSource_TESExitFurnitureEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_TESExitFurnitureEvent_Notify
 
-// @f4 0x14045de20
+// @f4 0x14045de20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESFormDeleteEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9057,7 +9057,7 @@ void Unknown::BSTEventSource_TESFormDeleteEvent_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_TESFormDeleteEvent_Notify
 
-// @f4 0x14045e120
+// @f4 0x14045e120  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESFormIDRemapEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9199,7 +9199,7 @@ void Unknown::BSTEventSource_TESFormIDRemapEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESFormIDRemapEvent_Notify
 
-// @f4 0x14045e420
+// @f4 0x14045e420  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESFurnitureEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9341,7 +9341,7 @@ void Unknown::BSTEventSource_TESFurnitureEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESFurnitureEvent_Notify
 
-// @f4 0x14045e720
+// @f4 0x14045e720  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESGrabReleaseEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9483,7 +9483,7 @@ void Unknown::BSTEventSource_TESGrabReleaseEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESGrabReleaseEvent_Notify
 
-// @f4 0x14045ea20
+// @f4 0x14045ea20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESInitScriptEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9625,7 +9625,7 @@ void Unknown::BSTEventSource_TESInitScriptEvent_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_TESInitScriptEvent_Notify
 
-// @f4 0x14045ed20
+// @f4 0x14045ed20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESLimbCrippleEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9767,7 +9767,7 @@ void Unknown::BSTEventSource_TESLimbCrippleEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESLimbCrippleEvent_Notify
 
-// @f4 0x14045f020
+// @f4 0x14045f020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESLoadGameEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9909,7 +9909,7 @@ void Unknown::BSTEventSource_TESLoadGameEvent_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_TESLoadGameEvent_Notify
 
-// @f4 0x14045f320
+// @f4 0x14045f320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESLocationClearedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10051,7 +10051,7 @@ void Unknown::BSTEventSource_TESLocationClearedEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_TESLocationClearedEvent_Notify
 
-// @f4 0x14045f620
+// @f4 0x14045f620  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESLockChangedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10193,7 +10193,7 @@ void Unknown::BSTEventSource_TESLockChangedEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESLockChangedEvent_Notify
 
-// @f4 0x14045f920
+// @f4 0x14045f920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESMagicEffectApplyEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10335,7 +10335,7 @@ void Unknown::BSTEventSource_TESMagicEffectApplyEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TESMagicEffectApplyEvent_Notify
 
-// @f4 0x14045fc20
+// @f4 0x14045fc20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESMagicWardHitEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10477,7 +10477,7 @@ void Unknown::BSTEventSource_TESMagicWardHitEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESMagicWardHitEvent_Notify
 
-// @f4 0x14045ff20
+// @f4 0x14045ff20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESObjectLoadedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10619,7 +10619,7 @@ void Unknown::BSTEventSource_TESObjectLoadedEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESObjectLoadedEvent_Notify
 
-// @f4 0x140460220
+// @f4 0x140460220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10761,7 +10761,7 @@ void Unknown::BSTEventSource_TESObjectREFRTranslationEvent_Notify(const UnknownE
 }
 }   // namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_Notify
 
-// @f4 0x140460520
+// @f4 0x140460520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -10903,7 +10903,7 @@ void Unknown::BSTEventSource_TESOnPCDialogueTargetEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_Notify
 
-// @f4 0x140460820
+// @f4 0x140460820  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESOpenCloseEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11045,7 +11045,7 @@ void Unknown::BSTEventSource_TESOpenCloseEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESOpenCloseEvent_Notify
 
-// @f4 0x140460b20
+// @f4 0x140460b20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESPackageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11187,7 +11187,7 @@ void Unknown::BSTEventSource_TESPackageEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESPackageEvent_Notify
 
-// @f4 0x140460e20
+// @f4 0x140460e20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESPerkEntryRunEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11329,7 +11329,7 @@ void Unknown::BSTEventSource_TESPerkEntryRunEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESPerkEntryRunEvent_Notify
 
-// @f4 0x140461120
+// @f4 0x140461120  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESPickNewIdleEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11471,7 +11471,7 @@ void Unknown::BSTEventSource_TESPickNewIdleEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESPickNewIdleEvent_Notify
 
-// @f4 0x140461420
+// @f4 0x140461420  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESPickpocketFailedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11613,7 +11613,7 @@ void Unknown::BSTEventSource_TESPickpocketFailedEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TESPickpocketFailedEvent_Notify
 
-// @f4 0x140461720
+// @f4 0x140461720  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESQuestInitEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11755,7 +11755,7 @@ void Unknown::BSTEventSource_TESQuestInitEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESQuestInitEvent_Notify
 
-// @f4 0x140461a20
+// @f4 0x140461a20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESQuestStageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -11897,7 +11897,7 @@ void Unknown::BSTEventSource_TESQuestStageEvent_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_TESQuestStageEvent_Notify
 
-// @f4 0x140461d20
+// @f4 0x140461d20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12039,7 +12039,7 @@ void Unknown::BSTEventSource_TESQuestStageItemDoneEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_Notify
 
-// @f4 0x140462020
+// @f4 0x140462020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESQuestStartStopEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12181,7 +12181,7 @@ void Unknown::BSTEventSource_TESQuestStartStopEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_TESQuestStartStopEvent_Notify
 
-// @f4 0x140462320
+// @f4 0x140462320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESResetEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12323,7 +12323,7 @@ void Unknown::BSTEventSource_TESResetEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESResetEvent_Notify
 
-// @f4 0x140462620
+// @f4 0x140462620  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12465,7 +12465,7 @@ void Unknown::BSTEventSource_TESResolveNPCTemplatesEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_Notify
 
-// @f4 0x140462920
+// @f4 0x140462920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSceneActionEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12607,7 +12607,7 @@ void Unknown::BSTEventSource_TESSceneActionEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_TESSceneActionEvent_Notify
 
-// @f4 0x140462c20
+// @f4 0x140462c20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSceneEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12749,7 +12749,7 @@ void Unknown::BSTEventSource_TESSceneEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESSceneEvent_Notify
 
-// @f4 0x140462f20
+// @f4 0x140462f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESScenePhaseEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -12891,7 +12891,7 @@ void Unknown::BSTEventSource_TESScenePhaseEvent_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_TESScenePhaseEvent_Notify
 
-// @f4 0x140463220
+// @f4 0x140463220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSellEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13033,7 +13033,7 @@ void Unknown::BSTEventSource_TESSellEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESSellEvent_Notify
 
-// @f4 0x140463520
+// @f4 0x140463520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSleepStartEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13175,7 +13175,7 @@ void Unknown::BSTEventSource_TESSleepStartEvent_Notify(const UnknownEvent* arEve
 }
 }   // namespace ns_BSTEventSource_TESSleepStartEvent_Notify
 
-// @f4 0x140463820
+// @f4 0x140463820  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSleepStopEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13317,7 +13317,7 @@ void Unknown::BSTEventSource_TESSleepStopEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESSleepStopEvent_Notify
 
-// @f4 0x140463b20
+// @f4 0x140463b20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSpellCastEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13459,7 +13459,7 @@ void Unknown::BSTEventSource_TESSpellCastEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESSpellCastEvent_Notify
 
-// @f4 0x140463e20
+// @f4 0x140463e20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13601,7 +13601,7 @@ void Unknown::BSTEventSource_TESSwitchRaceCompleteEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_Notify
 
-// @f4 0x140464120
+// @f4 0x140464120  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTopicInfoEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13743,7 +13743,7 @@ void Unknown::BSTEventSource_TESTopicInfoEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESTopicInfoEvent_Notify
 
-// @f4 0x140464420
+// @f4 0x140464420  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTrackedStatsEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -13885,7 +13885,7 @@ void Unknown::BSTEventSource_TESTrackedStatsEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESTrackedStatsEvent_Notify
 
-// @f4 0x140464720
+// @f4 0x140464720  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTrapHitEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14027,7 +14027,7 @@ void Unknown::BSTEventSource_TESTrapHitEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESTrapHitEvent_Notify
 
-// @f4 0x140464a20
+// @f4 0x140464a20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTriggerEnterEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14169,7 +14169,7 @@ void Unknown::BSTEventSource_TESTriggerEnterEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESTriggerEnterEvent_Notify
 
-// @f4 0x140464d20
+// @f4 0x140464d20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTriggerEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14311,7 +14311,7 @@ void Unknown::BSTEventSource_TESTriggerEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESTriggerEvent_Notify
 
-// @f4 0x140465020
+// @f4 0x140465020  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESTriggerLeaveEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14453,7 +14453,7 @@ void Unknown::BSTEventSource_TESTriggerLeaveEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_TESTriggerLeaveEvent_Notify
 
-// @f4 0x140465320
+// @f4 0x140465320  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESUniqueIDChangeEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14595,7 +14595,7 @@ void Unknown::BSTEventSource_TESUniqueIDChangeEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_TESUniqueIDChangeEvent_Notify
 
-// @f4 0x140465620
+// @f4 0x140465620  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESWaitStartEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14737,7 +14737,7 @@ void Unknown::BSTEventSource_TESWaitStartEvent_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_TESWaitStartEvent_Notify
 
-// @f4 0x140465920
+// @f4 0x140465920  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESWaitStopEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14879,7 +14879,7 @@ void Unknown::BSTEventSource_TESWaitStopEvent_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_TESWaitStopEvent_Notify
 
-// @f4 0x140465c20
+// @f4 0x140465c20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TerminalMenuItemRunEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -15021,7 +15021,7 @@ void Unknown::BSTEventSource_TerminalMenuItemRunEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_TerminalMenuItemRunEvent_Notify
 
-// @f4 0x140465f20
+// @f4 0x140465f20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_WorkshopNPCTransferEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -15163,7 +15163,7 @@ void Unknown::BSTEventSource_WorkshopNPCTransferEvent_Notify(const UnknownEvent*
 }
 }   // namespace ns_BSTEventSource_WorkshopNPCTransferEvent_Notify
 
-// @f4 0x140466220
+// @f4 0x140466220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_TESHitEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -15305,7 +15305,7 @@ void Unknown::BSTEventSource_TESHitEvent_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_TESHitEvent_Notify
 
-// @f4 0x140466520
+// @f4 0x140466520  bssystem/BSStorage.h:335
 namespace ns_BSStorage_PrepareStreamBuffer {
 namespace BSStorageDefs
 {
@@ -15373,7 +15373,7 @@ BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 }
 }   // namespace ns_BSStorage_PrepareStreamBuffer
 
-// @f4 0x140466660
+// @f4 0x140466660  bssystem/BSStorage.h:232
 struct StringEntry;
 struct BinaryReader;
 
@@ -15403,7 +15403,7 @@ uint32_t BSStorage_ReadString_BSFixedString(BinaryReader* reader, FixedString* d
     return result;
 }
 
-// @f4 0x1404667b0
+// @f4 0x1404667b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSEventProcessedEvent_RegisterSink {
 struct PointerArray
 {
@@ -15473,7 +15473,7 @@ void BSTEventSource_BGSEventProcessedEvent_RegisterSink(RegistrationLists* lists
 }
 }   // namespace ns_BSTEventSource_BGSEventProcessedEvent_RegisterSink
 
-// @f4 0x140466960
+// @f4 0x140466960  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSLocationLoadedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15553,7 +15553,7 @@ void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_BGSLocationLoadedEvent_RegisterSink
 
-// @f4 0x140466b10
+// @f4 0x140466b10  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink {
 struct IAllocatorFunctor;
 
@@ -15679,7 +15679,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink
 
-// @f4 0x140466cc0
+// @f4 0x140466cc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink {
 struct PointerArray
 {
@@ -15749,7 +15749,7 @@ void BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(RegistrationLists* 
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink
 
-// @f4 0x140466e70
+// @f4 0x140466e70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15829,7 +15829,7 @@ void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(EventSinkLists* 
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink
 
-// @f4 0x140467020
+// @f4 0x140467020  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink {
 struct PointerArray
 {
@@ -15899,7 +15899,7 @@ void BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(RegistrationLists*
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink
 
-// @f4 0x1404671d0
+// @f4 0x1404671d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -15979,7 +15979,7 @@ void BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink
 
-// @f4 0x140467380
+// @f4 0x140467380  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -16089,7 +16089,7 @@ void BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(BSTEventSource* th
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink
 
-// @f4 0x140467530
+// @f4 0x140467530  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink {
 struct PointerArray
 {
@@ -16159,7 +16159,7 @@ void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink(RegistrationList
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModArmorWeaponEvent_RegisterSink
 
-// @f4 0x1404676e0
+// @f4 0x1404676e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -16239,7 +16239,7 @@ void BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink
 
-// @f4 0x140467890
+// @f4 0x140467890  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink {
 struct WorldObject;
 struct ArrayOperations;
@@ -16367,7 +16367,7 @@ void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, 
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink
 
-// @f4 0x140467a40
+// @f4 0x140467a40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink {
 struct PointerArray
 {
@@ -16437,7 +16437,7 @@ void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(RegistrationLists*
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink
 
-// @f4 0x140467bf0
+// @f4 0x140467bf0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -16517,7 +16517,7 @@ void BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink
 
-// @f4 0x140467da0
+// @f4 0x140467da0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BGSRadiationDamageEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -16597,7 +16597,7 @@ void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_BGSRadiationDamageEvent_RegisterSink
 
-// @f4 0x140467f50
+// @f4 0x140467f50  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HolotapeChatterEvent_RegisterSink {
 struct Entry;
 
@@ -16721,7 +16721,7 @@ void EntryRegistry::BSTEventSource_HolotapeChatterEvent_RegisterSink(Entry* pSin
 }
 }   // namespace ns_BSTEventSource_HolotapeChatterEvent_RegisterSink
 
-// @f4 0x140468100
+// @f4 0x140468100  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HolotapePlayEvent_RegisterSink {
 struct PointerArray
 {
@@ -16791,7 +16791,7 @@ void BSTEventSource_HolotapePlayEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_HolotapePlayEvent_RegisterSink
 
-// @f4 0x1404682b0
+// @f4 0x1404682b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESActivateEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -16871,7 +16871,7 @@ void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_TESActivateEvent_RegisterSink
 
-// @f4 0x140468460
+// @f4 0x140468460  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink {
 
 class IAllocatorFunctor
@@ -16986,7 +16986,7 @@ void BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(RegistrationLis
 }
 }   // namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink
 
-// @f4 0x140468610
+// @f4 0x140468610  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESActorLocationChangeEvent_RegisterSink {
 struct PointerArray
 {
@@ -17056,7 +17056,7 @@ void BSTEventSource_TESActorLocationChangeEvent_RegisterSink(RegistrationLists* 
 }
 }   // namespace ns_BSTEventSource_TESActorLocationChangeEvent_RegisterSink
 
-// @f4 0x1404687c0
+// @f4 0x1404687c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESBookReadEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17136,7 +17136,7 @@ void BSTEventSource_TESBookReadEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_TESBookReadEvent_RegisterSink
 
-// @f4 0x140468970
+// @f4 0x140468970  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCellAttachDetachEvent_RegisterSink {
 struct PointerArray
 {
@@ -17206,7 +17206,7 @@ void BSTEventSource_TESCellAttachDetachEvent_RegisterSink(RegistrationLists* lis
 }
 }   // namespace ns_BSTEventSource_TESCellAttachDetachEvent_RegisterSink
 
-// @f4 0x140468b20
+// @f4 0x140468b20  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCellFullyLoadedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17286,7 +17286,7 @@ void BSTEventSource_TESCellFullyLoadedEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_TESCellFullyLoadedEvent_RegisterSink
 
-// @f4 0x140468cd0
+// @f4 0x140468cd0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_RegisterSink {
 struct PointerArray
 {
@@ -17356,7 +17356,7 @@ void BSTEventSource_TESCellReadyToApplyDecalsEvent_RegisterSink(RegistrationList
 }
 }   // namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_RegisterSink
 
-// @f4 0x140468e80
+// @f4 0x140468e80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCombatEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17436,7 +17436,7 @@ void BSTEventSource_TESCombatEvent_RegisterSink(EventSinkLists* source, void* pS
 }
 }   // namespace ns_BSTEventSource_TESCombatEvent_RegisterSink
 
-// @f4 0x140469030
+// @f4 0x140469030  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink {
 struct PointerArray
 {
@@ -17506,7 +17506,7 @@ void BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink(Registration
 }
 }   // namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_RegisterSink
 
-// @f4 0x1404691e0
+// @f4 0x1404691e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCommandModeEnterEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17586,7 +17586,7 @@ void BSTEventSource_TESCommandModeEnterEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_TESCommandModeEnterEvent_RegisterSink
 
-// @f4 0x140469390
+// @f4 0x140469390  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCommandModeExitEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17666,7 +17666,7 @@ void BSTEventSource_TESCommandModeExitEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_TESCommandModeExitEvent_RegisterSink
 
-// @f4 0x140469540
+// @f4 0x140469540  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink {
 struct PointerArray
 {
@@ -17736,7 +17736,7 @@ void BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink(RegistrationList
 }
 }   // namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_RegisterSink
 
-// @f4 0x1404696f0
+// @f4 0x1404696f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESConsciousnessEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17816,7 +17816,7 @@ void BSTEventSource_TESConsciousnessEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_TESConsciousnessEvent_RegisterSink
 
-// @f4 0x1404698a0
+// @f4 0x1404698a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESContainerChangedEvent_RegisterSink {
 struct PointerArray
 {
@@ -17886,7 +17886,7 @@ void BSTEventSource_TESContainerChangedEvent_RegisterSink(RegistrationLists* lis
 }
 }   // namespace ns_BSTEventSource_TESContainerChangedEvent_RegisterSink
 
-// @f4 0x140469a50
+// @f4 0x140469a50  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESDeathEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -17966,7 +17966,7 @@ void BSTEventSource_TESDeathEvent_RegisterSink(EventSinkLists* source, void* pSi
 }
 }   // namespace ns_BSTEventSource_TESDeathEvent_RegisterSink
 
-// @f4 0x140469c00
+// @f4 0x140469c00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESDeferredKillEvent_RegisterSink {
 struct PointerArray
 {
@@ -18036,7 +18036,7 @@ void BSTEventSource_TESDeferredKillEvent_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_TESDeferredKillEvent_RegisterSink
 
-// @f4 0x140469db0
+// @f4 0x140469db0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESDestructionStageChangedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18116,7 +18116,7 @@ void BSTEventSource_TESDestructionStageChangedEvent_RegisterSink(EventSinkLists*
 }
 }   // namespace ns_BSTEventSource_TESDestructionStageChangedEvent_RegisterSink
 
-// @f4 0x140469f60
+// @f4 0x140469f60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESEnterBleedoutEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18196,7 +18196,7 @@ void BSTEventSource_TESEnterBleedoutEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_TESEnterBleedoutEvent_RegisterSink
 
-// @f4 0x14046a110
+// @f4 0x14046a110  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESEnterSneakingEvent_RegisterSink {
 struct PointerArray
 {
@@ -18266,7 +18266,7 @@ void BSTEventSource_TESEnterSneakingEvent_RegisterSink(RegistrationLists* lists,
 }
 }   // namespace ns_BSTEventSource_TESEnterSneakingEvent_RegisterSink
 
-// @f4 0x14046a2c0
+// @f4 0x14046a2c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESEquipEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18346,7 +18346,7 @@ void BSTEventSource_TESEquipEvent_RegisterSink(EventSinkLists* source, void* pSi
 }
 }   // namespace ns_BSTEventSource_TESEquipEvent_RegisterSink
 
-// @f4 0x14046a470
+// @f4 0x14046a470  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESEscortWaitStartEvent_RegisterSink {
 struct PointerArray
 {
@@ -18416,7 +18416,7 @@ void BSTEventSource_TESEscortWaitStartEvent_RegisterSink(RegistrationLists* list
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStartEvent_RegisterSink
 
-// @f4 0x14046a620
+// @f4 0x14046a620  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESEscortWaitStopEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18496,7 +18496,7 @@ void BSTEventSource_TESEscortWaitStopEvent_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStopEvent_RegisterSink
 
-// @f4 0x14046a7d0
+// @f4 0x14046a7d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESExitFurnitureEvent_RegisterSink {
 struct PointerArray
 {
@@ -18566,7 +18566,7 @@ void BSTEventSource_TESExitFurnitureEvent_RegisterSink(RegistrationLists* lists,
 }
 }   // namespace ns_BSTEventSource_TESExitFurnitureEvent_RegisterSink
 
-// @f4 0x14046a980
+// @f4 0x14046a980  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESFormDeleteEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18646,7 +18646,7 @@ void BSTEventSource_TESFormDeleteEvent_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_TESFormDeleteEvent_RegisterSink
 
-// @f4 0x14046ab30
+// @f4 0x14046ab30  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESFormIDRemapEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18726,7 +18726,7 @@ void BSTEventSource_TESFormIDRemapEvent_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_TESFormIDRemapEvent_RegisterSink
 
-// @f4 0x14046ace0
+// @f4 0x14046ace0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESFurnitureEvent_RegisterSink {
 struct PointerArray
 {
@@ -18796,7 +18796,7 @@ void BSTEventSource_TESFurnitureEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESFurnitureEvent_RegisterSink
 
-// @f4 0x14046ae90
+// @f4 0x14046ae90  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESGrabReleaseEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -18876,7 +18876,7 @@ void BSTEventSource_TESGrabReleaseEvent_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_TESGrabReleaseEvent_RegisterSink
 
-// @f4 0x14046b040
+// @f4 0x14046b040  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESInitScriptEvent_RegisterSink {
 struct PointerArray
 {
@@ -18946,7 +18946,7 @@ void BSTEventSource_TESInitScriptEvent_RegisterSink(RegistrationLists* lists, vo
 }
 }   // namespace ns_BSTEventSource_TESInitScriptEvent_RegisterSink
 
-// @f4 0x14046b1f0
+// @f4 0x14046b1f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESLimbCrippleEvent_RegisterSink {
 struct Entry;
 
@@ -19070,7 +19070,7 @@ void EntryRegistry::BSTEventSource_TESLimbCrippleEvent_RegisterSink(Entry* pSink
 }
 }   // namespace ns_BSTEventSource_TESLimbCrippleEvent_RegisterSink
 
-// @f4 0x14046b3a0
+// @f4 0x14046b3a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESLoadGameEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19150,7 +19150,7 @@ void BSTEventSource_TESLoadGameEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_TESLoadGameEvent_RegisterSink
 
-// @f4 0x14046b550
+// @f4 0x14046b550  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESLocationClearedEvent_RegisterSink {
 struct PointerArray
 {
@@ -19220,7 +19220,7 @@ void BSTEventSource_TESLocationClearedEvent_RegisterSink(RegistrationLists* list
 }
 }   // namespace ns_BSTEventSource_TESLocationClearedEvent_RegisterSink
 
-// @f4 0x14046b700
+// @f4 0x14046b700  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESLockChangedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19300,7 +19300,7 @@ void BSTEventSource_TESLockChangedEvent_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_TESLockChangedEvent_RegisterSink
 
-// @f4 0x14046b8b0
+// @f4 0x14046b8b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESMagicEffectApplyEvent_RegisterSink {
 struct PointerArray
 {
@@ -19370,7 +19370,7 @@ void BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(RegistrationLists* lis
 }
 }   // namespace ns_BSTEventSource_TESMagicEffectApplyEvent_RegisterSink
 
-// @f4 0x14046ba60
+// @f4 0x14046ba60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESMagicWardHitEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19450,7 +19450,7 @@ void BSTEventSource_TESMagicWardHitEvent_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_TESMagicWardHitEvent_RegisterSink
 
-// @f4 0x14046bc10
+// @f4 0x14046bc10  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESObjectLoadedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19530,7 +19530,7 @@ void BSTEventSource_TESObjectLoadedEvent_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_TESObjectLoadedEvent_RegisterSink
 
-// @f4 0x14046bdc0
+// @f4 0x14046bdc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink {
 struct PointerArray
 {
@@ -19600,7 +19600,7 @@ void BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink(RegistrationLists
 }
 }   // namespace ns_BSTEventSource_TESObjectREFRTranslationEvent_RegisterSink
 
-// @f4 0x14046bf70
+// @f4 0x14046bf70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19680,7 +19680,7 @@ void BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink
 
-// @f4 0x14046c120
+// @f4 0x14046c120  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESOpenCloseEvent_RegisterSink {
 struct PointerArray
 {
@@ -19750,7 +19750,7 @@ void BSTEventSource_TESOpenCloseEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESOpenCloseEvent_RegisterSink
 
-// @f4 0x14046c2d0
+// @f4 0x14046c2d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESPackageEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19830,7 +19830,7 @@ void BSTEventSource_TESPackageEvent_RegisterSink(EventSinkLists* source, void* p
 }
 }   // namespace ns_BSTEventSource_TESPackageEvent_RegisterSink
 
-// @f4 0x14046c480
+// @f4 0x14046c480  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESPerkEntryRunEvent_RegisterSink {
 struct PointerArray
 {
@@ -19900,7 +19900,7 @@ void BSTEventSource_TESPerkEntryRunEvent_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_TESPerkEntryRunEvent_RegisterSink
 
-// @f4 0x14046c630
+// @f4 0x14046c630  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESPickNewIdleEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -19980,7 +19980,7 @@ void BSTEventSource_TESPickNewIdleEvent_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_TESPickNewIdleEvent_RegisterSink
 
-// @f4 0x14046c7e0
+// @f4 0x14046c7e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESPickpocketFailedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20060,7 +20060,7 @@ void BSTEventSource_TESPickpocketFailedEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_TESPickpocketFailedEvent_RegisterSink
 
-// @f4 0x14046c990
+// @f4 0x14046c990  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESQuestInitEvent_RegisterSink {
 struct PointerArray
 {
@@ -20130,7 +20130,7 @@ void BSTEventSource_TESQuestInitEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESQuestInitEvent_RegisterSink
 
-// @f4 0x14046cb40
+// @f4 0x14046cb40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESQuestStageEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20210,7 +20210,7 @@ void BSTEventSource_TESQuestStageEvent_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_TESQuestStageEvent_RegisterSink
 
-// @f4 0x14046ccf0
+// @f4 0x14046ccf0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink {
 struct PointerArray
 {
@@ -20280,7 +20280,7 @@ void BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink(RegistrationLists* l
 }
 }   // namespace ns_BSTEventSource_TESQuestStageItemDoneEvent_RegisterSink
 
-// @f4 0x14046cea0
+// @f4 0x14046cea0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESQuestStartStopEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20360,7 +20360,7 @@ void BSTEventSource_TESQuestStartStopEvent_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_TESQuestStartStopEvent_RegisterSink
 
-// @f4 0x14046d050
+// @f4 0x14046d050  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESResetEvent_RegisterSink {
 struct PointerArray
 {
@@ -20430,7 +20430,7 @@ void BSTEventSource_TESResetEvent_RegisterSink(RegistrationLists* lists, void* p
 }
 }   // namespace ns_BSTEventSource_TESResetEvent_RegisterSink
 
-// @f4 0x14046d200
+// @f4 0x14046d200  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20510,7 +20510,7 @@ void BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_TESResolveNPCTemplatesEvent_RegisterSink
 
-// @f4 0x14046d3b0
+// @f4 0x14046d3b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSceneActionEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20590,7 +20590,7 @@ void BSTEventSource_TESSceneActionEvent_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_TESSceneActionEvent_RegisterSink
 
-// @f4 0x14046d560
+// @f4 0x14046d560  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSceneEvent_RegisterSink {
 struct PointerArray
 {
@@ -20660,7 +20660,7 @@ void BSTEventSource_TESSceneEvent_RegisterSink(RegistrationLists* lists, void* p
 }
 }   // namespace ns_BSTEventSource_TESSceneEvent_RegisterSink
 
-// @f4 0x14046d710
+// @f4 0x14046d710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESScenePhaseEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20740,7 +20740,7 @@ void BSTEventSource_TESScenePhaseEvent_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_TESScenePhaseEvent_RegisterSink
 
-// @f4 0x14046d8c0
+// @f4 0x14046d8c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSellEvent_RegisterSink {
 struct PointerArray
 {
@@ -20810,7 +20810,7 @@ void BSTEventSource_TESSellEvent_RegisterSink(RegistrationLists* lists, void* pS
 }
 }   // namespace ns_BSTEventSource_TESSellEvent_RegisterSink
 
-// @f4 0x14046da70
+// @f4 0x14046da70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSleepStartEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -20890,7 +20890,7 @@ void BSTEventSource_TESSleepStartEvent_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_TESSleepStartEvent_RegisterSink
 
-// @f4 0x14046dc20
+// @f4 0x14046dc20  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSleepStopEvent_RegisterSink {
 struct PointerArray
 {
@@ -20960,7 +20960,7 @@ void BSTEventSource_TESSleepStopEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESSleepStopEvent_RegisterSink
 
-// @f4 0x14046ddd0
+// @f4 0x14046ddd0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSpellCastEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -21040,7 +21040,7 @@ void BSTEventSource_TESSpellCastEvent_RegisterSink(EventSinkLists* source, void*
 }
 }   // namespace ns_BSTEventSource_TESSpellCastEvent_RegisterSink
 
-// @f4 0x14046df80
+// @f4 0x14046df80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -21120,7 +21120,7 @@ void BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_TESSwitchRaceCompleteEvent_RegisterSink
 
-// @f4 0x14046e130
+// @f4 0x14046e130  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTopicInfoEvent_RegisterSink {
 struct PointerArray
 {
@@ -21190,7 +21190,7 @@ void BSTEventSource_TESTopicInfoEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESTopicInfoEvent_RegisterSink
 
-// @f4 0x14046e2e0
+// @f4 0x14046e2e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTrackedStatsEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -21270,7 +21270,7 @@ void BSTEventSource_TESTrackedStatsEvent_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_TESTrackedStatsEvent_RegisterSink
 
-// @f4 0x14046e490
+// @f4 0x14046e490  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTrapHitEvent_RegisterSink {
 struct PointerArray
 {
@@ -21340,7 +21340,7 @@ void BSTEventSource_TESTrapHitEvent_RegisterSink(RegistrationLists* lists, void*
 }
 }   // namespace ns_BSTEventSource_TESTrapHitEvent_RegisterSink
 
-// @f4 0x14046e640
+// @f4 0x14046e640  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTriggerEnterEvent_RegisterSink {
 struct Entry;
 
@@ -21432,7 +21432,7 @@ void BSTEventSource_TESTriggerEnterEvent_RegisterSink(EntryRegistry* registry, E
 }
 }   // namespace ns_BSTEventSource_TESTriggerEnterEvent_RegisterSink
 
-// @f4 0x14046e7f0
+// @f4 0x14046e7f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTriggerEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -21512,7 +21512,7 @@ void BSTEventSource_TESTriggerEvent_RegisterSink(EventSinkLists* source, void* p
 }
 }   // namespace ns_BSTEventSource_TESTriggerEvent_RegisterSink
 
-// @f4 0x14046e9a0
+// @f4 0x14046e9a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESTriggerLeaveEvent_RegisterSink {
 struct PointerArray
 {
@@ -21582,7 +21582,7 @@ void BSTEventSource_TESTriggerLeaveEvent_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_TESTriggerLeaveEvent_RegisterSink
 
-// @f4 0x14046eb50
+// @f4 0x14046eb50  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESUniqueIDChangeEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -21662,7 +21662,7 @@ void BSTEventSource_TESUniqueIDChangeEvent_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_TESUniqueIDChangeEvent_RegisterSink
 
-// @f4 0x14046ed00
+// @f4 0x14046ed00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESWaitStartEvent_RegisterSink {
 struct PointerArray
 {
@@ -21732,7 +21732,7 @@ void BSTEventSource_TESWaitStartEvent_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_TESWaitStartEvent_RegisterSink
 
-// @f4 0x14046eeb0
+// @f4 0x14046eeb0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESWaitStopEvent_RegisterSink {
 struct PointerArray
 {
@@ -21802,7 +21802,7 @@ void BSTEventSource_TESWaitStopEvent_RegisterSink(RegistrationLists* lists, void
 }
 }   // namespace ns_BSTEventSource_TESWaitStopEvent_RegisterSink
 
-// @f4 0x14046f060
+// @f4 0x14046f060  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TerminalMenuItemRunEvent_RegisterSink {
 struct PointerArray
 {
@@ -21872,7 +21872,7 @@ void BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(RegistrationLists* lis
 }
 }   // namespace ns_BSTEventSource_TerminalMenuItemRunEvent_RegisterSink
 
-// @f4 0x14046f210
+// @f4 0x14046f210  bscore/bstevent.h:131
 namespace ns_BSTEventSource_WorkshopNPCTransferEvent_RegisterSink {
 struct PointerArray
 {
@@ -21942,7 +21942,7 @@ void BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(RegistrationLists* lis
 }
 }   // namespace ns_BSTEventSource_WorkshopNPCTransferEvent_RegisterSink
 
-// @f4 0x14046f3c0
+// @f4 0x14046f3c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TESHitEvent_RegisterSink {
 struct PointerArray
 {
@@ -22012,7 +22012,7 @@ void BSTEventSource_TESHitEvent_RegisterSink(RegistrationLists* lists, void* pSi
 }
 }   // namespace ns_BSTEventSource_TESHitEvent_RegisterSink
 
-// @f4 0x14046f590
+// @f4 0x14046f590  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSEventProcessedEvent {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
@@ -22031,7 +22031,7 @@ void BSTEventSinkBGSEventProcessedEventPtrArray::BSTArray_RemoveFast_BGSEventPro
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSEventProcessedEvent
 
-// @f4 0x14046f5f0
+// @f4 0x14046f5f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
@@ -22050,7 +22050,7 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_RemoveFast_BGSLocation
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSLocationLoadedEvent
 
-// @f4 0x14046f650
+// @f4 0x14046f650  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
@@ -22069,7 +22069,7 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_RemoveFast_BGSOnP
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCompanionDismiss
 
-// @f4 0x14046f6b0
+// @f4 0x14046f6b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
@@ -22088,7 +22088,7 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_RemoveFast_BGSOnP
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerCreateRobotEvent
 
-// @f4 0x14046f710
+// @f4 0x14046f710  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
@@ -22107,7 +22107,7 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_RemoveFast_BGS
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerEnterVertibirdEvent
 
-// @f4 0x14046f770
+// @f4 0x14046f770  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
@@ -22126,7 +22126,7 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_RemoveFast_BGSOn
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFallLongDistances
 
-// @f4 0x14046f7d0
+// @f4 0x14046f7d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
@@ -22145,7 +22145,7 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_RemoveFast_BGSOnPl
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerFireWeaponEvent
 
-// @f4 0x14046f830
+// @f4 0x14046f830  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
@@ -22164,7 +22164,7 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_RemoveFast_BGSOn
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerHealTeammateEvent
 
-// @f4 0x14046f890
+// @f4 0x14046f890  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
@@ -22183,7 +22183,7 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_RemoveFast_BGS
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModArmorWeaponEvent
 
-// @f4 0x14046f8f0
+// @f4 0x14046f8f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
@@ -22202,7 +22202,7 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_RemoveFast_BGSOnPlay
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerModRobotEvent
 
-// @f4 0x14046f950
+// @f4 0x14046f950  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
@@ -22221,7 +22221,7 @@ void BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_RemoveFast_BGSOnPlay
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerSwimmingEvent
 
-// @f4 0x14046f9b0
+// @f4 0x14046f9b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
@@ -22240,7 +22240,7 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_RemoveFast_BGSOn
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnPlayerUseWorkBenchEvent
 
-// @f4 0x14046fa10
+// @f4 0x14046fa10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
@@ -22259,7 +22259,7 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_RemoveFast_BGSO
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSOnSpeechChallengeAvailable
 
-// @f4 0x14046fa70
+// @f4 0x14046fa70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
@@ -22278,7 +22278,7 @@ void BSTEventSinkBGSRadiationDamageEventPtrArray::BSTArray_RemoveFast_BGSRadiati
 }
 }   // namespace ns_BSTArray_RemoveFast_BGSRadiationDamageEvent
 
-// @f4 0x14046fad0
+// @f4 0x14046fad0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
@@ -22297,7 +22297,7 @@ void BSTEventSinkHolotapeChatterEventPtrArray::BSTArray_RemoveFast_HolotapeChatt
 }
 }   // namespace ns_BSTArray_RemoveFast_HolotapeChatterEvent
 
-// @f4 0x14046fb30
+// @f4 0x14046fb30  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
@@ -22316,7 +22316,7 @@ void BSTEventSinkHolotapePlayEventPtrArray::BSTArray_BSTEventSink_HolotapePlayEv
 }
 }   // namespace ns_BSTArray_BSTEventSink_HolotapePlayEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14046fb90
+// @f4 0x14046fb90  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
@@ -22335,7 +22335,7 @@ void BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14046fbf0
+// @f4 0x14046fbf0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
@@ -22354,7 +22354,7 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_RemoveFast_TE
 }
 }   // namespace ns_BSTArray_RemoveFast_TESActiveEffectApplyRemoveEvent
 
-// @f4 0x14046fc50
+// @f4 0x14046fc50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
@@ -22373,7 +22373,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_RemoveFast_TESAct
 }
 }   // namespace ns_BSTArray_RemoveFast_TESActorLocationChangeEvent
 
-// @f4 0x14046fcb0
+// @f4 0x14046fcb0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
@@ -22392,7 +22392,7 @@ void BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14046fd10
+// @f4 0x14046fd10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
@@ -22411,7 +22411,7 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_RemoveFast_TESCellAt
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellAttachDetachEvent
 
-// @f4 0x14046fd70
+// @f4 0x14046fd70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
@@ -22430,7 +22430,7 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_RemoveFast_TESCellFul
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellFullyLoadedEvent
 
-// @f4 0x14046fdd0
+// @f4 0x14046fdd0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
@@ -22449,7 +22449,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_RemoveFast_TES
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCellReadyToApplyDecalsEvent
 
-// @f4 0x14046fe30
+// @f4 0x14046fe30  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
@@ -22468,7 +22468,7 @@ void BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BS
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14046fe90
+// @f4 0x14046fe90  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
@@ -22487,7 +22487,7 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_RemoveFast
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeCompleteCommandEvent
 
-// @f4 0x14046fef0
+// @f4 0x14046fef0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
@@ -22506,7 +22506,7 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_RemoveFast_TESComman
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeEnterEvent
 
-// @f4 0x14046ff50
+// @f4 0x14046ff50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
@@ -22525,7 +22525,7 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_RemoveFast_TESCommand
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeExitEvent
 
-// @f4 0x14046ffb0
+// @f4 0x14046ffb0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
@@ -22544,7 +22544,7 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_RemoveFast_TES
 }
 }   // namespace ns_BSTArray_RemoveFast_TESCommandModeGiveCommandEvent
 
-// @f4 0x140470010
+// @f4 0x140470010  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
@@ -22563,7 +22563,7 @@ void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_RemoveFast_TESConscious
 }
 }   // namespace ns_BSTArray_RemoveFast_TESConsciousnessEvent
 
-// @f4 0x140470070
+// @f4 0x140470070  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
@@ -22582,7 +22582,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_RemoveFast_TESContai
 }
 }   // namespace ns_BSTArray_RemoveFast_TESContainerChangedEvent
 
-// @f4 0x1404700d0
+// @f4 0x1404700d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
@@ -22601,7 +22601,7 @@ void BSTEventSinkTESDeathEventPtrArray::BSTArray_BSTEventSink_TESDeathEvent_BSTA
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140470130
+// @f4 0x140470130  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
@@ -22620,7 +22620,7 @@ void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_RemoveFast_TESDeferredKi
 }
 }   // namespace ns_BSTArray_RemoveFast_TESDeferredKillEvent
 
-// @f4 0x140470190
+// @f4 0x140470190  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
@@ -22639,7 +22639,7 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_RemoveFast_TE
 }
 }   // namespace ns_BSTArray_RemoveFast_TESDestructionStageChangedEvent
 
-// @f4 0x1404701f0
+// @f4 0x1404701f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
@@ -22658,7 +22658,7 @@ void BSTEventSinkTESEnterBleedoutEventPtrArray::BSTArray_RemoveFast_TESEnterBlee
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEnterBleedoutEvent
 
-// @f4 0x140470250
+// @f4 0x140470250  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
@@ -22677,7 +22677,7 @@ void BSTEventSinkTESEnterSneakingEventPtrArray::BSTArray_RemoveFast_TESEnterSnea
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEnterSneakingEvent
 
-// @f4 0x1404702b0
+// @f4 0x1404702b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
@@ -22696,7 +22696,7 @@ void BSTEventSinkTESEquipEventPtrArray::BSTArray_BSTEventSink_TESEquipEvent_BSTA
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESEquipEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140470310
+// @f4 0x140470310  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
@@ -22715,7 +22715,7 @@ void BSTEventSinkTESEscortWaitStartEventPtrArray::BSTArray_RemoveFast_TESEscortW
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStartEvent
 
-// @f4 0x140470370
+// @f4 0x140470370  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
@@ -22734,7 +22734,7 @@ void BSTEventSinkTESEscortWaitStopEventPtrArray::BSTArray_RemoveFast_TESEscortWa
 }
 }   // namespace ns_BSTArray_RemoveFast_TESEscortWaitStopEvent
 
-// @f4 0x1404703d0
+// @f4 0x1404703d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
@@ -22753,7 +22753,7 @@ void BSTEventSinkTESExitFurnitureEventPtrArray::BSTArray_RemoveFast_TESExitFurni
 }
 }   // namespace ns_BSTArray_RemoveFast_TESExitFurnitureEvent
 
-// @f4 0x140470430
+// @f4 0x140470430  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESFormDeleteEvent {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
@@ -22772,7 +22772,7 @@ void BSTEventSinkTESFormDeleteEventPtrArray::BSTArray_RemoveFast_TESFormDeleteEv
 }
 }   // namespace ns_BSTArray_RemoveFast_TESFormDeleteEvent
 
-// @f4 0x140470490
+// @f4 0x140470490  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
@@ -22791,7 +22791,7 @@ void BSTEventSinkTESFormIDRemapEventPtrArray::BSTArray_RemoveFast_TESFormIDRemap
 }
 }   // namespace ns_BSTArray_RemoveFast_TESFormIDRemapEvent
 
-// @f4 0x1404704f0
+// @f4 0x1404704f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
@@ -22810,7 +22810,7 @@ void BSTEventSinkTESFurnitureEventPtrArray::BSTArray_BSTEventSink_TESFurnitureEv
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESFurnitureEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140470550
+// @f4 0x140470550  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
@@ -22829,7 +22829,7 @@ void BSTEventSinkTESGrabReleaseEventPtrArray::BSTArray_RemoveFast_TESGrabRelease
 }
 }   // namespace ns_BSTArray_RemoveFast_TESGrabReleaseEvent
 
-// @f4 0x1404705b0
+// @f4 0x1404705b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESInitScriptEvent {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
@@ -22848,7 +22848,7 @@ void BSTEventSinkTESInitScriptEventPtrArray::BSTArray_RemoveFast_TESInitScriptEv
 }
 }   // namespace ns_BSTArray_RemoveFast_TESInitScriptEvent
 
-// @f4 0x140470610
+// @f4 0x140470610  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
@@ -22867,7 +22867,7 @@ void BSTEventSinkTESLimbCrippleEventPtrArray::BSTArray_RemoveFast_TESLimbCripple
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLimbCrippleEvent
 
-// @f4 0x140470670
+// @f4 0x140470670  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
@@ -22886,7 +22886,7 @@ void BSTEventSinkTESLoadGameEventPtrArray::BSTArray_BSTEventSink_TESLoadGameEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_TESLoadGameEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x1404706d0
+// @f4 0x1404706d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
@@ -22905,7 +22905,7 @@ void BSTEventSinkTESLocationClearedEventPtrArray::BSTArray_RemoveFast_TESLocatio
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLocationClearedEvent
 
-// @f4 0x140470730
+// @f4 0x140470730  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
@@ -22924,7 +22924,7 @@ void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_RemoveFast_TESLockChanged
 }
 }   // namespace ns_BSTArray_RemoveFast_TESLockChangedEvent
 
-// @f4 0x140470790
+// @f4 0x140470790  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 

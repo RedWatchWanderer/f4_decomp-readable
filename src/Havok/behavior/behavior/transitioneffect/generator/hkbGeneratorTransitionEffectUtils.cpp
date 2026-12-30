@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "types/hkbGeneratorTransitionEffect.h"
 
-// @f4 0x1419bec40
+// @f4 0x1419bec40  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectUtils.cpp:91
 
 void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(const hkbGeneratorTransitionEffect& gen, float* blendInDuration, float* blendOutDuration)
 {
@@ -25,7 +25,7 @@ void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(const
     }
 }
 
-// @f4 0x1419bec90
+// @f4 0x1419bec90  Havok/common/base/types/hkBaseTypes.h:759
 // src: PC_PDB_2019 0x1419bec90  hkEnum<hkbGeneratorTransitionEffect::ChildState,signed char>::operator hkbGeneratorTransitionEffect::ChildState() const
 struct hkEnum_operator_enum_hkbGeneratorTransitionEffect_ChildState
 {

@@ -14,7 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSStorage.h"
 
-// @f4 0x14271da00
+// @f4 0x14271da00  bsscript/BSScriptCompiledScriptLoader.cpp:42
 namespace ns_BSScript_CompiledScriptLoader_Clone {
 // src: PC_PDB_2019 0x14271da00
 
@@ -111,7 +111,7 @@ ILoader* CompiledScriptLoader::Clone() const
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_Clone
 
-// @f4 0x14271db70
+// @f4 0x14271db70  bsscript/BSScriptCompiledScriptLoader.cpp:61
 namespace ns_BSScript_CompiledScriptLoader_GetClass {
 // BSScript::CompiledScriptLoader::GetClass: loads the named compiled script into arUnlinkedClass under the script
 // loader memory context. Notes the thread's error/fatal counts, clears the class, opens the script through the
@@ -290,7 +290,7 @@ bool BSScript::CompiledScriptLoader::GetClass(const char* asName, UnlinkedTypes:
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_GetClass
 
-// @f4 0x142720400
+// @f4 0x142720400  bsscript/BSScriptCompiledScriptLoader.cpp:656
 namespace ns_BSScript_CompiledScriptLoader_ReadUserFlagInfo {
 struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -548,7 +548,7 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_ReadUserFlagInfo
 
-// @f4 0x142720760
+// @f4 0x142720760  bsscript/BSScriptCompiledScriptLoader.cpp:692
 namespace ns_BSScript_CompiledScriptLoader_FindObject {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -724,7 +724,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
 } // namespace BSScript
 }   // namespace ns_BSScript_CompiledScriptLoader_FindObject
 
-// @f4 0x142722d70
+// @f4 0x142722d70  bsscript/BSScriptCompiledScriptLoader.cpp:1089
 namespace ns_BSScript_CompiledScriptLoader_ReadVariable {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -900,7 +900,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
 } // namespace BSScript
 }   // namespace ns_BSScript_CompiledScriptLoader_ReadVariable
 
-// @f4 0x142723bb0
+// @f4 0x142723bb0  bsscript/BSScriptCompiledScriptLoader.cpp:1339
 namespace ns_BSScript_CompiledScriptLoader_ReadFunctionData {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -1144,7 +1144,7 @@ bool CompiledScriptLoader::ReadFunctionData(const BSFixedString& asName, Unlinke
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_ReadFunctionData
 
-// @f4 0x142723e00
+// @f4 0x142723e00  bsscript/BSScriptCompiledScriptLoader.cpp:1383
 namespace ns_BSScript_CompiledScriptLoader_VerifyFunctionSignatures {
 // src: PC_PDB_2019 0x142723e00 BSScript::CompiledScriptLoader::VerifyFunctionSignatures (BSScript/BSScriptCompiledScriptLoader.cpp)
 
@@ -1711,7 +1711,7 @@ BSScript::UnlinkedTypes::PropertyGroupInfo::~PropertyGroupInfo()
 }
 }   // namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor
 
-// @f4 0x14272c3e0
+// @f4 0x14272c3e0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_Property {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
 
@@ -1743,7 +1743,7 @@ void BSTScatterTableKernel_ConstructEntry_Property(void* apEntry, void* apNext, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_Property
 
-// @f4 0x14272c430
+// @f4 0x14272c430  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
 
@@ -1775,7 +1775,7 @@ void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function(void* apEntry
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function
 
-// @f4 0x14272c480
+// @f4 0x14272c480  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
 
@@ -1807,7 +1807,7 @@ void BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function(void* apEntry, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function
 
-// @f4 0x14272c4d0
+// @f4 0x14272c4d0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_ObjVariable {
 class BSFixedString
 {
@@ -1847,7 +1847,7 @@ void ObjVariableTableKernel::BSTScatterTableKernel_ConstructEntry_ObjVariable(Ob
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_ObjVariable
 
-// @f4 0x14272ce20
+// @f4 0x14272ce20  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1920,7 +1920,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg
 
-// @f4 0x14272ced0
+// @f4 0x14272ced0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1993,7 +1993,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg
 
-// @f4 0x14272d300
+// @f4 0x14272d300  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -2066,7 +2066,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg
 
-// @f4 0x142730220
+// @f4 0x142730220  bsscript/BSScriptUnlinkedTypes.h:454
 namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_Swap {
 // BSFixedString: a pooled engine string, one pointer wide. The members the unit's other functions use, then the
 // destructor (bound by name) and the move construction and move assignment, called by their addresses.

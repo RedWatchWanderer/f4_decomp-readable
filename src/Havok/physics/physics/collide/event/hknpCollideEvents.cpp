@@ -25,7 +25,7 @@
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hknpManifoldProcessedEvent.h"
 
-// @f4 0x141739a00
+// @f4 0x141739a00  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:92
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved0Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -33,7 +33,7 @@ void hknpReserved0Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
 
-// @f4 0x141739a20
+// @f4 0x141739a20  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:97
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved1Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -41,7 +41,7 @@ void hknpReserved1Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
 
-// @f4 0x141739a40
+// @f4 0x141739a40  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:102
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved2Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -49,7 +49,7 @@ void hknpReserved2Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
 
-// @f4 0x141739a60
+// @f4 0x141739a60  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:107
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
 void hknpReserved3Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
@@ -57,7 +57,7 @@ void hknpReserved3Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
     hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
 }
 
-// @f4 0x141739a80
+// @f4 0x141739a80  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:29
 namespace ns_hknpManifoldStatusEvent_getStatusAsString {
 extern void* text_hknpCollideEvents[];
 
@@ -75,7 +75,7 @@ void*hknpManifoldStatusEvent::getStatusAsString() const
 }
 }   // namespace ns_hknpManifoldStatusEvent_getStatusAsString
 
-// @f4 0x141739aa0
+// @f4 0x141739aa0  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:74
 namespace ns_hknpManifoldStatusEvent_printCommand {
 class hknpWorld;
 extern "C" void* hknpManifoldStatusEvent_getStatusAsString(void* self);
@@ -103,7 +103,7 @@ extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* s
 }
 }   // namespace ns_hknpManifoldStatusEvent_printCommand
 
-// @f4 0x141739b30
+// @f4 0x141739b30  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:36
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpManifoldProcessedEvent_getManifold {
 // src: rebuilt from the listing and PDB layouts (no SDK source for hknpManifoldProcessedEvent); hkl_ReadCheck idiom from work/141755e60
@@ -950,7 +950,7 @@ void hknpManifoldProcessedEvent::getManifold(const hknpWorld& world, hkcdManifol
 }   // namespace ns_hknpManifoldProcessedEvent_getManifold
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141739d60
+// @f4 0x141739d60  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:58
 // src: PC_PDB_2019 0x141739d60  hknpManifoldProcessedEvent::printCommand (Havok 2014.1, hknpEvents.cpp)
 
 class hknpWorld;
@@ -973,7 +973,7 @@ void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) 
     }
 }
 
-// @f4 0x141739e80
+// @f4 0x141739e80  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:79
 class hknpWorld;
 extern char str_empty_14[];
 extern char str_TriggerEvent_bodyIds[];

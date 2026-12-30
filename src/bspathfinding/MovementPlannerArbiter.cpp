@@ -23,7 +23,7 @@
 #include "types/MovementPlannerAgent.h"
 #include "IMovementState.h"
 
-// @f4 0x14253afe0
+// @f4 0x14253afe0  bspathfinding/MovementPlannerArbiter.cpp:115
 namespace ns_MovementPlannerArbiter_ctor {
 class MovementArbiter;
 class MovementPlannerArbiter;
@@ -102,7 +102,7 @@ MovementPlannerArbiter* MovementPlannerArbiter::MovementPlannerArbiter_ctor()
 }
 }   // namespace ns_MovementPlannerArbiter_ctor
 
-// @f4 0x14253b060
+// @f4 0x14253b060  bspathfinding/MovementPlannerArbiter.cpp:121
 namespace ns_MovementPlannerArbiter_dtor {
 extern const unsigned char IMovementPlannerSetArbitration_vftable[];
 extern const unsigned char MovementPlannerArbiter_vftable_MovementArbiter[];
@@ -190,7 +190,7 @@ void MovementPlannerArbiter_dtor(MovementPlannerArbiter* self)
 }
 }   // namespace ns_MovementPlannerArbiter_dtor
 
-// @f4 0x14253b150
+// @f4 0x14253b150  bspathfinding/MovementPlannerArbiter.cpp:130
 namespace ns_MovementPlannerArbiter_GetPipelineStage {
 extern char IMovementPlannerAgent_StageString;
 
@@ -206,7 +206,7 @@ const void* BGSProcedureRangeExecState::MovementPlannerArbiter_GetPipelineStage(
 }
 }   // namespace ns_MovementPlannerArbiter_GetPipelineStage
 
-// @f4 0x14253b160
+// @f4 0x14253b160  bspathfinding/MovementPlannerArbiter.cpp:140
 namespace ns_MovementPlannerArbiter_GetArbiterType {
 extern int S4_MovementPlannerArbiter;
 extern unsigned char typeString_MovementPlannerArbiter[];
@@ -226,7 +226,7 @@ void* MovementPlannerArbiter_GetArbiterType()
 }
 }   // namespace ns_MovementPlannerArbiter_GetArbiterType
 
-// @f4 0x14253b1c0
+// @f4 0x14253b1c0  bspathfinding/MovementPlannerArbiter.cpp:150
 namespace ns_MovementPlannerArbiter_QClassArbiterType {
 extern int S4_MovementPlannerArbiter;
 extern unsigned char typeString_MovementPlannerArbiter[];
@@ -246,20 +246,20 @@ void* MovementPlannerArbiter_QClassArbiterType()
 }
 }   // namespace ns_MovementPlannerArbiter_QClassArbiterType
 
-// @f4 0x14253b220
+// @f4 0x14253b220  bspathfinding/MovementPlannerArbiter.cpp:159
 unsigned char MovementPlannerArbiter_GetArbiterSaveType()
 {
     return 2;
 }
 
-// @f4 0x14253b230
+// @f4 0x14253b230  bspathfinding/MovementPlannerArbiter.cpp:167
 // Returns a small constant stage index.
 unsigned char MovementPlannerArbiter_QClassArbiterSaveType()
 {
     return 2;
 }
 
-// @f4 0x14253b240
+// @f4 0x14253b240  bspathfinding/MovementPlannerArbiter.cpp:174
 namespace ns_MovementPlannerArbiter_Activate {
 struct RefObject
 {
@@ -335,7 +335,7 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
 }
 }   // namespace ns_MovementPlannerArbiter_Activate
 
-// @f4 0x14253b340
+// @f4 0x14253b340  bspathfinding/MovementPlannerArbiter.cpp:187
 namespace ns_MovementPlannerArbiter_Init {
 struct MovementPlannerArbiter {
     char m_pad_0x0[0x20];
@@ -345,7 +345,7 @@ struct MovementPlannerArbiter {
 void MovementPlannerArbiter_Init(MovementPlannerArbiter* self) { self->State_fTimeSinceLastUnblockedTranslation = 0; }
 }   // namespace ns_MovementPlannerArbiter_Init
 
-// @f4 0x14253b350
+// @f4 0x14253b350  bspathfinding/MovementPlannerArbiter.cpp:197
 namespace ns_MovementPlannerArbiter_RegisterWithController {
 class MovementPlannerArbiter;
 
@@ -366,7 +366,7 @@ void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* objec
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController
 
-// @f4 0x14253b380
+// @f4 0x14253b380  bspathfinding/MovementPlannerArbiter.cpp:210
 namespace ns_MovementPlannerArbiter_UnregisterWithController {
 class MovementPlannerArbiter;
 
@@ -392,7 +392,7 @@ void MovementPlannerArbiter_UnregisterWithController(MovementPlannerArbiter* obj
 }
 }   // namespace ns_MovementPlannerArbiter_UnregisterWithController
 
-// @f4 0x14253b3c0
+// @f4 0x14253b3c0  bspathfinding/MovementPlannerArbiter.cpp:337
 namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta {
 class MovementPlannerArbiter;
 
@@ -406,7 +406,7 @@ void MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta(Moveme
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta
 
-// @f4 0x14253b3e0
+// @f4 0x14253b3e0  bspathfinding/MovementPlannerArbiter.cpp:347
 namespace ns_MovementPlannerArbiter_UpdateLargeDelta {
 struct MovementUpdateDataLargeDelta
 {
@@ -465,7 +465,7 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpd
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta
 
-// @f4 0x14253b450
+// @f4 0x14253b450  bspathfinding/MovementPlannerArbiter.cpp:617
 namespace ns_MovementPlannerArbiter_AddAgent {
 
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
@@ -546,7 +546,7 @@ bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSm
 }
 }   // namespace ns_MovementPlannerArbiter_AddAgent
 
-// @f4 0x14253b510
+// @f4 0x14253b510  bspathfinding/MovementPlannerArbiter.cpp:644
 namespace ns_MovementPlannerArbiter_RemoveAgent {
 struct MovementAgent {
     virtual void V0();
@@ -591,7 +591,7 @@ bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, MovementAge
 }
 }   // namespace ns_MovementPlannerArbiter_RemoveAgent
 
-// @f4 0x14253b5e0
+// @f4 0x14253b5e0  bspathfinding/MovementPlannerArbiter.cpp:669
 namespace ns_MovementPlannerArbiter_RemoveAllAgents {
 struct MovementPlannerArbiter {
     char m_pad_0x0[0x30];
@@ -603,7 +603,7 @@ struct MovementPlannerArbiter {
 void MovementPlannerArbiter_RemoveAllAgents(MovementPlannerArbiter* self) { if (self->pAgentsA_pBuffer) self->pAgentsA_iSize = 0; }
 }   // namespace ns_MovementPlannerArbiter_RemoveAllAgents
 
-// @f4 0x14253b600
+// @f4 0x14253b600  bspathfinding/MovementPlannerArbiter.cpp:236
 // Intrusive-refcounted object: vtable at +0x00, atomic refcount at +0x08.
 // src: reasoned name (refcount slot at +0x08 and virtual release at slot 0 in the setter).
 struct RefCountedObject
@@ -644,7 +644,7 @@ void LocalMovementPlannerArbiter::SetCurrentPlan(RefCountedObject*& a_plan)
     }
 }
 
-// @f4 0x14253b640
+// @f4 0x14253b640  bspathfinding/MovementPlannerArbiter.cpp:246
 namespace ns_MovementPlannerArbiter_SetAngleArbitration {
 class RefCounted
 {
@@ -687,7 +687,7 @@ void MovementPlannerArbiter::SetAngleArbitration(RefCounted* const& aspAngleArbi
 }
 }   // namespace ns_MovementPlannerArbiter_SetAngleArbitration
 
-// @f4 0x14253b680
+// @f4 0x14253b680  bspathfinding/MovementPlannerArbiter.cpp:255
 namespace ns_MovementPlannerArbiter_SetMovementParametersArbitration {
 class MovementPlannerArbiter;
 
@@ -715,7 +715,7 @@ void MovementPlannerArbiter_SetMovementParametersArbitration(MovementPlannerArbi
 }
 }   // namespace ns_MovementPlannerArbiter_SetMovementParametersArbitration
 
-// @f4 0x14253b6c0
+// @f4 0x14253b6c0  bspathfinding/MovementPlannerArbiter.cpp:265
 struct UnkObject {
     uint64_t unk00;
     uint32_t unk08;
@@ -726,7 +726,7 @@ void MovementPlannerArbiter_DoNotArbitrateNextFrame(UnkObject* self) {
     self->unk0C = 0;
 }
 
-// @f4 0x14253b6d0
+// @f4 0x14253b6d0  bspathfinding/MovementPlannerArbiter.cpp:272
 struct Getter {
     void* f00;
     int f08;
@@ -737,7 +737,7 @@ unsigned char MovementPlannerArbiter_GetArbitrateNextFrame(Getter* self) {
     return self->value0c;
 }
 
-// @f4 0x14253b6e0
+// @f4 0x14253b6e0  bspathfinding/MovementPlannerArbiter.cpp:1073
 // movss xmm0, dword ptr [rcx + 8]. // src: reasoned name
 
 float MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation(void* self, void* a2)
@@ -745,7 +745,7 @@ float MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation(void* self, vo
     return *(float *)&((fields::MovementPlannerArbiter *)self)->uiRefCount;
 }
 
-// @f4 0x14253b6f0
+// @f4 0x14253b6f0  bspathfinding/MovementPlannerArbiter.cpp:746
 namespace ns_MovementPlannerArbiter_SaveGame {
 class MovementPlannerArbiter;
 
@@ -773,7 +773,7 @@ void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPat
 }
 }   // namespace ns_MovementPlannerArbiter_SaveGame
 
-// @f4 0x14253b730
+// @f4 0x14253b730  bspathfinding/MovementPlannerArbiter.cpp:755
 extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* obj)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -785,7 +785,7 @@ extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* obj)
     reinterpret_cast<Func8>(vtable2[1])(obj, p + 0x20);
 }
 
-// @f4 0x14253ccd0
+// @f4 0x14253ccd0  bspathfinding/MovementPlannerArbiter.cpp:51
 namespace ns_MovementPlannerAgent_ctor {
 extern void* MovementPlannerAgent_vftable_MovementAgent[];
 extern void* MovementPlannerAgent_vftable_IMovementPlannerAgent[];
@@ -800,7 +800,7 @@ void** MovementPlannerAgent_ctor(void** apThis)
 }
 }   // namespace ns_MovementPlannerAgent_ctor
 
-// @f4 0x14253cd10
+// @f4 0x14253cd10  bspathfinding/MovementPlannerArbiter.cpp:56
 namespace ns_MovementPlannerAgent_dtor {
 // IMovementPlannerAgent subobject of MovementPlannerAgent: only its vtable is touched here
 struct MovementPlannerAgent_IMovementPlannerAgent {
@@ -832,7 +832,7 @@ void DestroyMovementPlannerAgent(MovementPlannerAgent* agent)
 }
 }   // namespace ns_MovementPlannerAgent_dtor
 
-// @f4 0x14253cd50
+// @f4 0x14253cd50  bspathfinding/MovementPlannerArbiter.cpp:63
 extern "C" {
     extern const void* IMovementPlannerAgent_StageString;
 }
@@ -854,7 +854,7 @@ extern "C" void* MovementPlannerAgent_GetPipelineStageInterface(TargetObject* se
     return nullptr;
 }
 
-// @f4 0x14253cd70
+// @f4 0x14253cd70  bspathfinding/MovementPlannerArbiter.cpp:69
 struct Virtual2
 {
 	virtual void F0();
@@ -866,7 +866,7 @@ void MovementPlannerAgent_GetPlannerAgentType(char* apThis)
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
 
-// @f4 0x14253cd90
+// @f4 0x14253cd90  bspathfinding/MovementPlannerArbiter.cpp:94
 namespace ns_MovementPlannerAgentReturnDataSmallDelta_ctor {
 // Default position (three consecutive floats).
 extern const float NiPoint3_ZERO;
@@ -921,7 +921,7 @@ MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDel
 }
 }   // namespace ns_MovementPlannerAgentReturnDataSmallDelta_ctor
 
-// @f4 0x14253cdf0
+// @f4 0x14253cdf0  bspathfinding/MovementPlannerArbiter.cpp:99
 namespace ns_MovementPlannerAgentReturnDataSmallDelta_dtor {
 struct IMovementParameters {
     virtual void DeletingDestructor(uint32_t flags);
@@ -938,7 +938,7 @@ void MovementPlannerAgentReturnDataSmallDelta_dtor(char* object)
 }
 }   // namespace ns_MovementPlannerAgentReturnDataSmallDelta_dtor
 
-// @f4 0x14253ce20
+// @f4 0x14253ce20  bspathfinding/MovementPlannerArbiter.cpp:370
 namespace ns_ComputeAccelerationDeceleration {
 namespace Movement
 {
@@ -1041,7 +1041,7 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
 }
 }   // namespace ns_ComputeAccelerationDeceleration
 
-// @f4 0x14253cf60
+// @f4 0x14253cf60  bspathfinding/MovementPlannerArbiter.cpp:417
 namespace ns_ComputeRotationSpeed {
 class NiPoint3 {
 public:
@@ -1113,7 +1113,7 @@ void ComputeRotationSpeed(const IMovementState& arState, const IMovementParamete
 }
 }   // namespace ns_ComputeRotationSpeed
 
-// @f4 0x14253d1d0
+// @f4 0x14253d1d0  bspathfinding/MovementPlannerArbiter.cpp:835
 namespace ns_CheckVelocityAgainstObstacles {
 struct NiPoint3
 {
@@ -1161,7 +1161,7 @@ bool DirectionalProbe::CheckVelocityAgainstObstacles(void* arLocation, const Pro
 }
 }   // namespace ns_CheckVelocityAgainstObstacles
 
-// @f4 0x14253d330
+// @f4 0x14253d330  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta {
 struct Object : BSTArrayBase
 {
@@ -1261,7 +1261,7 @@ uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(Object* apArg1, v
 }
 }   // namespace ns_BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253d3f0
+// @f4 0x14253d3f0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_VelocitySample {
 // src: PC_PDB_2019 0x14253d3f0
 
@@ -1322,7 +1322,7 @@ public:
 template unsigned int BSTArray<VelocitySample, BSTSmallArrayHeapAllocator<120>>::Add<float, float, bool>(float, float, bool);
 }   // namespace ns_BSTArray_Add_VelocitySample
 
-// @f4 0x14253d5a0
+// @f4 0x14253d5a0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1338,7 +1338,7 @@ int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uin
     return index;
 }
 
-// @f4 0x14253d5f0
+// @f4 0x14253d5f0  bscore/bstarrayalg.h:220
 namespace ns_Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovementPlannerAgent {
 struct TrackedObject;
 
@@ -1363,7 +1363,7 @@ uint32_t ObjectArray::Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovement
 }
 }   // namespace ns_Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovementPlannerAgent
 
-// @f4 0x14253d640
+// @f4 0x14253d640  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1432,7 +1432,7 @@ AutoRegisterCreator<MovementPlannerArbiter, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerArbiter
 
-// @f4 0x14253d690
+// @f4 0x14253d690  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPlannerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1484,7 +1484,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerArbiter
 
-// @f4 0x14253d6e0
+// @f4 0x14253d6e0  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerArbiter;
@@ -1508,7 +1508,7 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor(Cr
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor
 
-// @f4 0x14253d750
+// @f4 0x14253d750  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1522,7 +1522,7 @@ void* BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x14253d770
+// @f4 0x14253d770  bscore/BSTArray.inl:56
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -1552,7 +1552,7 @@ extern "C" BSTSmallArray* BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor
 
-// @f4 0x14253d7e0
+// @f4 0x14253d7e0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_MovementPlannerAgentReturnDataSmallDelta {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
@@ -1570,7 +1570,7 @@ uint8_t* InitializeAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t a
 }
 }   // namespace ns_BSTArray_ctor_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253d880
+// @f4 0x14253d880  bscore/BSTSmallArray.inl:141
 namespace ns_BSTSmallArray_VelocitySample_10_ctor {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -1611,7 +1611,7 @@ char* VelocityObstacle_ObstaclePolygon_ctor_MovementPlannerArbiter(char* object,
     return object;
 }
 
-// @f4 0x14253db90
+// @f4 0x14253db90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor {
 struct IMovementPlannerAgent;  // IMovementPlannerAgent
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1636,7 +1636,7 @@ void IMovementPlannerAgentPtrArray::BSTArray_IMovementPlannerAgent_BSTArrayHeapA
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14253dbd0
+// @f4 0x14253dbd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor {
 // BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1687,7 +1687,7 @@ void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor()
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor
 
-// @f4 0x14253dc10
+// @f4 0x14253dc10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementPlannerAgentReturnDataSmallDelta {
 struct IMovementParameters
 {
@@ -1797,7 +1797,7 @@ void SmallArray::BSTSmallArray_VelocitySample_10_dtor()
 }
 }   // namespace ns_BSTSmallArray_VelocitySample_10_dtor
 
-// @f4 0x14253de00
+// @f4 0x14253de00  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
@@ -1833,7 +1833,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationS
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters
 
-// @f4 0x14253de40
+// @f4 0x14253de40  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_MovementVector {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
@@ -1869,7 +1869,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementVector(const
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementVector
 
-// @f4 0x14253de80
+// @f4 0x14253de80  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NiPoint3 {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
@@ -2468,7 +2468,7 @@ void* MovementPlannerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementPlannerArbiter_scalar_deleting_dtor
 
-// @f4 0x14253e650
+// @f4 0x14253e650  bscore/BSTArray.inl:584
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -2493,7 +2493,7 @@ uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* ar
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add
 
-// @f4 0x14253e6b0
+// @f4 0x14253e6b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_AddUninitialized {
 struct IMovementPlannerAgent;  // IMovementPlannerAgent
 
@@ -2511,7 +2511,7 @@ uint32_t IMovementPlannerAgentPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14253e6f0
+// @f4 0x14253e6f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_AddUninitialized {
 // The storage of a small array: elements live in place until they outgrow the in-place buffer.  src: RTTI (functor's
 // template argument)
@@ -2539,7 +2539,7 @@ uint32_t SmallRecordArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_12
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_AddUninitialized
 
-// @f4 0x14253e730
+// @f4 0x14253e730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementPlannerAgentReturnDataSmallDelta {
 extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -2552,7 +2552,7 @@ uint32_t AppendAlignedScrapEntryOfSize80(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253e770
+// @f4 0x14253e770  bscore/BSTObjectArena.h:554
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -2579,7 +2579,7 @@ uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* res
     return result;
 }
 
-// @f4 0x14253e7e0
+// @f4 0x14253e7e0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_ObstaclePolygon {
 struct Page
 {
@@ -2616,7 +2616,7 @@ Position* PagedBuffer::BSTObjectArena_Begin_VelocityObstacle(Position* result) c
 }
 }   // namespace ns_BSTObjectArena_Begin_ObstaclePolygon
 
-// @f4 0x14253e850
+// @f4 0x14253e850  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Clear {
 struct IMovementPlannerAgent;  // IMovementPlannerAgent
 
@@ -2637,7 +2637,7 @@ void IMovementPlannerAgentPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14253e880
+// @f4 0x14253e880  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear {
 // BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -2687,7 +2687,7 @@ void SmallArray::BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear(bo
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear
 
-// @f4 0x14253e8c0
+// @f4 0x14253e8c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementPlannerAgentReturnDataSmallDelta {
 struct IMovementParameters
 {
@@ -2745,7 +2745,7 @@ void Container::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253e940
+// @f4 0x14253e940  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Create {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -2776,7 +2776,7 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbite
 }
 }   // namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Create
 
-// @f4 0x14253e990
+// @f4 0x14253e990  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2790,19 +2790,19 @@ void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, Mov
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
-// @f4 0x14253e9b0
+// @f4 0x14253e9b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14253e9c0
+// @f4 0x14253e9c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_DestructItems()
 {
 }
 
-// @f4 0x14253e9d0
+// @f4 0x14253e9d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementPlannerAgentReturnDataSmallDelta {
 class IMovementParameters {
 public:
@@ -2851,7 +2851,7 @@ void BSTArray<Delta, BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItem
 }
 }   // namespace ns_BSTArray_DestructItems_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253eaa0
+// @f4 0x14253eaa0  bspathfinding/MovementPlannerArbiter.cpp:299
 namespace ns_VisitReturnData_GetFirst_BSTSmartPointer {
 
 // The visited container: byte data block at +8, element count at +0x18.
@@ -2917,7 +2917,7 @@ bool VisitReturnData::GetFirst(VisitOut* arRetModifier)
 }
 }   // namespace ns_VisitReturnData_GetFirst_BSTSmartPointer
 
-// @f4 0x14253eb10
+// @f4 0x14253eb10  bspathfinding/MovementPlannerArbiter.cpp:299
 // src: PC_PDB_2019 0x14253eb10
 struct W4Mod
 {
@@ -2958,7 +2958,7 @@ bool VisitReturnData_GetFirst_MovementVector(W4Self* self, W4Mod* out) {
     return !empty;
 }
 
-// @f4 0x14253eb50
+// @f4 0x14253eb50  bspathfinding/MovementPlannerArbiter.cpp:299
 namespace ns_VisitReturnData_GetFirst_NiPoint3 {
 struct Values
 {
@@ -3002,7 +3002,7 @@ bool VisitReturnData_GetFirst_NiPoint3(Object* object, Values* arRetModifier)
 }
 }   // namespace ns_VisitReturnData_GetFirst_NiPoint3
 
-// @f4 0x14253eb90
+// @f4 0x14253eb90  bspathfinding/MovementPlannerArbiter.cpp:313
 namespace ns_VisitReturnData_GetNext_BSTSmartPointer {
 struct IMovementParameters
 {
@@ -3081,7 +3081,7 @@ bool VisitReturnData_GetNext_BSTSmartPointer(VisitData* self, WeightedModifier* 
 }
 }   // namespace ns_VisitReturnData_GetNext_BSTSmartPointer
 
-// @f4 0x14253ec00
+// @f4 0x14253ec00  bspathfinding/MovementPlannerArbiter.cpp:313
 namespace ns_VisitReturnData_GetNext_MovementVector {
 template <int Alignment>
 struct BSTAlignedScrapArrayAllocator
@@ -3173,7 +3173,7 @@ bool VisitReturnData<MovementVector, BSTAlignedScrapArrayAllocator<16>::Allocato
 }
 }   // namespace ns_VisitReturnData_GetNext_MovementVector
 
-// @f4 0x14253ec40
+// @f4 0x14253ec40  bspathfinding/MovementPlannerArbiter.cpp:313
 struct VisitReturnData_GetNext_NiPoint3_Inner {
     uint64_t unk00;
     uint64_t unk08;
@@ -3208,7 +3208,7 @@ extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint
     return valid;
 }
 
-// @f4 0x14253ec90
+// @f4 0x14253ec90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -3220,7 +3220,7 @@ bool ReserveInlineArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 }
 }   // namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_InitialReserve
 
-// @f4 0x14253ecd0
+// @f4 0x14253ecd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MovementPlannerAgentReturnDataSmallDelta {
 extern const void* const BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -3232,7 +3232,7 @@ bool ReserveAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_InitialReserve_MovementPlannerAgentReturnDataSmallDelta
 
-// @f4 0x14253ed10
+// @f4 0x14253ed10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_MoveItems {
 struct IMovementPlannerAgent;  // IMovementPlannerAgent
 
@@ -3248,7 +3248,7 @@ void IMovementPlannerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14253ed80
+// @f4 0x14253ed80  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_IMovementPlannerAgent {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3300,7 +3300,7 @@ StaticObject* BSTSingletonImplicit_QInstance_IMovementPlannerAgent()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_IMovementPlannerAgent
 
-// @f4 0x14253eec0
+// @f4 0x14253eec0  bscore/BSTArray.inl:1146
 void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3315,7 +3315,7 @@ void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_RemoveFast(void* stora
     array->elements.size -= count;
 }
 
-// @f4 0x14253ef40
+// @f4 0x14253ef40  bspathfinding/movementagentdatatracker.h:73
 namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent {
 struct IMovementPlannerAgent;
 class MovementPlannerAgentReturnDataSmallDelta;
@@ -3327,7 +3327,7 @@ void MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent(MovementAgent
 }
 }   // namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent
 
-// @f4 0x14253ef50
+// @f4 0x14253ef50  bscore/BSTArray.inl:286
 namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -3348,7 +3348,7 @@ void* BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin(Source* self, v
 }
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin
 
-// @f4 0x14253ef70
+// @f4 0x14253ef70  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_ObstacleMovingSphere {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* result) {
@@ -3377,7 +3377,7 @@ uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* res
 }
 }   // namespace ns_BSTObjectArena_begin_ObstacleMovingSphere
 
-// @f4 0x14253efe0
+// @f4 0x14253efe0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_ObstaclePolygon {
 struct Page
 {
@@ -3414,7 +3414,7 @@ Position* PagedBuffer::BSTObjectArena_begin_VelocityObstacle(Position* result) c
 }
 }   // namespace ns_BSTObjectArena_begin_ObstaclePolygon
 
-// @f4 0x142b3cb10
+// @f4 0x142b3cb10  bspathfinding/MovementPlannerArbiter.cpp:75
 namespace ns_init_IMovementPlannerAgent_StageString {
 class BSFixedString;
 
@@ -3430,7 +3430,7 @@ void init_IMovementPlannerAgent_StageString()
 }
 }   // namespace ns_init_IMovementPlannerAgent_StageString
 
-// @f4 0x142b3cb40
+// @f4 0x142b3cb40  bspathfinding/MovementPlannerArbiter.cpp:74
 namespace ns_init_IMovementPlannerSetArbitration_TypeString {
 class BSFixedString;
 
@@ -3447,7 +3447,7 @@ void InitializeIMovementPlannerSetArbitrationFixedString()
 }
 }   // namespace ns_init_IMovementPlannerSetArbitration_TypeString
 
-// @f4 0x142b3cb70
+// @f4 0x142b3cb70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float real_41700000;
@@ -3459,7 +3459,7 @@ void init_DEG_15_MovementPlannerArbiter()
 }
 }   // namespace ns_init_DEG_15_MovementPlannerArbiter
 
-// @f4 0x142b3cb90
+// @f4 0x142b3cb90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPlannerArbiter {
 extern float DEG_TO_RAD_MovementPlannerArbiter;
 extern float DEG_1_MovementPlannerArbiter;
@@ -3470,7 +3470,7 @@ void init_DEG_1_MovementPlannerArbiter()
 }
 }   // namespace ns_init_DEG_1_MovementPlannerArbiter
 
-// @f4 0x142b3cbb0
+// @f4 0x142b3cbb0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float real_43b40000;
@@ -3482,7 +3482,7 @@ void init_DEG_360_MovementPlannerArbiter()
 }
 }   // namespace ns_init_DEG_360_MovementPlannerArbiter
 
-// @f4 0x142b3cbd0
+// @f4 0x142b3cbd0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float real_42340000;
@@ -3494,7 +3494,7 @@ void init_DEG_45_MovementPlannerArbiter()
 }
 }   // namespace ns_init_DEG_45_MovementPlannerArbiter
 
-// @f4 0x142b3cbf0
+// @f4 0x142b3cbf0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float real_42b40000;
@@ -3506,7 +3506,7 @@ void init_DEG_90_MovementPlannerArbiter()
 }
 }   // namespace ns_init_DEG_90_MovementPlannerArbiter
 
-// @f4 0x142b3cd90
+// @f4 0x142b3cd90  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementPlannerArbiter;
 extern float fMaxAngleToConsiderForwardC_MovementPlannerArbiter;
 
@@ -3515,7 +3515,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPlannerArbiter(
     fMaxAngleToConsiderForwardC_MovementPlannerArbiter = DEG_15_MovementPlannerArbiter;
 }
 
-// @f4 0x142b3cf00
+// @f4 0x142b3cf00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float fSmallAngleS_MovementPlannerArbiter;
@@ -3526,7 +3526,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPlannerArbiter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPlannerArbiter
 
-// @f4 0x142b3cf20
+// @f4 0x142b3cf20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerArbiter {
 extern float DEG_1_MovementPlannerArbiter;
 extern float fSmallAngleSpeedS_MovementPlannerArbiter;

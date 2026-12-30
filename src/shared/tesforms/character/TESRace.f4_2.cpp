@@ -26,7 +26,7 @@
 #include "enums/ACTOR_STANCE.h"
 #include "enums/ACTOR_STANCE_MODIFIER.h"
 
-// @f4 0x1405fe110
+// @f4 0x1405fe110  shared/tesforms/character/TESRace.cpp:207
 namespace ns_TESRace_dtor {
 class BSFixedString { public: const char* data; ~BSFixedString(); };
 class BSFixedStringCS { public: const char* data; ~BSFixedStringCS(); };
@@ -123,7 +123,7 @@ TESRace::~TESRace() {
 }
 }   // namespace ns_TESRace_dtor
 
-// @f4 0x1406009e0
+// @f4 0x1406009e0  shared/tesforms/character/TESRace.cpp:1439
 namespace ns_TESRace_InitItemImpl {
 class TESForm {
 public:
@@ -643,7 +643,7 @@ void TESRace_InitItemImpl(TESRace* race) {
 }
 }   // namespace ns_TESRace_InitItemImpl
 
-// @f4 0x140604040
+// @f4 0x140604040  shared/tesforms/character/TESRace.cpp:4194
 namespace ns_TESRace_AddTintGroup {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -956,7 +956,7 @@ BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX aeSex, const char* 
 }
 }   // namespace ns_TESRace_AddTintGroup
 
-// @f4 0x140607030
+// @f4 0x140607030  shared/tesforms/character/TESRace.cpp:2877
 namespace ns_TESRace_FaceRelatedData_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

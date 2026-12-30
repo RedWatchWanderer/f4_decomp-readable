@@ -12,7 +12,7 @@
 #include "types/CombatGroup.h"
 #include "TESForm.h"
 
-// @f4 0x140ffc1a0
+// @f4 0x140ffc1a0  game/ai/combat/CombatArea.cpp:389
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

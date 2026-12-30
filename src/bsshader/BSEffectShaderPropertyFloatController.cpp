@@ -8,7 +8,7 @@
 #include "NiObject.h"
 #include "types/BSEffectShaderPropertyFloatController.h"
 
-// @f4 0x1428c5b20
+// @f4 0x1428c5b20  bsshader/BSEffectShaderPropertyFloatController.cpp:23
 namespace ns_BSEffectShaderPropertyFloatController_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -69,7 +69,7 @@ BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Cr
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_CreateClone
 
-// @f4 0x1428c5c00
+// @f4 0x1428c5c00  bsshader/BSEffectShaderPropertyFloatController.cpp:31
 extern "C" {
     void NiFloatInterpController_CopyMembers(void* param);
 }
@@ -125,7 +125,7 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
     target->unk_field_50 = self->unk_field_50;
 }
 
-// @f4 0x1428c5c30
+// @f4 0x1428c5c30  bsshader/BSEffectShaderPropertyFloatController.cpp:44
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -163,7 +163,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
 
-// @f4 0x1428c5c80
+// @f4 0x1428c5c80  bsshader/BSEffectShaderPropertyFloatController.cpp:56
 namespace ns_BSEffectShaderPropertyFloatController_LinkObject {
 struct BSEffectShaderPropertyFloatController;
 struct NiStream;
@@ -180,7 +180,7 @@ void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloa
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LinkObject
 
-// @f4 0x1428c5cd0
+// @f4 0x1428c5cd0  bsshader/BSEffectShaderPropertyFloatController.cpp:67
 void NiFloatInterpController_RegisterStreamables();
 
 void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
@@ -189,7 +189,7 @@ void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c5ce0
+// @f4 0x1428c5ce0  bsshader/BSEffectShaderPropertyFloatController.cpp:78
 namespace ns_BSEffectShaderPropertyFloatController_SaveBinary {
 class NiBinaryStream
 {
@@ -260,7 +260,7 @@ void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
 
-// @f4 0x1428c5d30
+// @f4 0x1428c5d30  bsshader/BSEffectShaderPropertyFloatController.cpp:90
 namespace ns_BSEffectShaderPropertyFloatController_IsEqual {
 class BSEffectShaderPropertyFloatController;
 
@@ -277,7 +277,7 @@ bool BSEffectShaderPropertyFloatController::IsEqual(NiObject* pkObject) {
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_IsEqual
 
-// @f4 0x1428c5e00
+// @f4 0x1428c5e00  bsshader/BSEffectShaderPropertyFloatController.cpp:112
 namespace ns_BSEffectShaderPropertyFloatController_ctor {
 // The constructor of BSEffectShaderPropertyFloatController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
@@ -316,7 +316,7 @@ BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController() :
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_ctor
 
-// @f4 0x1428c5e30
+// @f4 0x1428c5e30  bsshader/BSEffectShaderPropertyFloatController.cpp:141
 namespace ns_BSEffectShaderPropertyFloatController_Update {
 // src: RTTI (BSEffectShaderPropertyFloatController, virtual slot 42 = Update).
 // Samples the float interpolator and writes the value into the effect shader
@@ -422,7 +422,7 @@ void BSEffectShaderPropertyFloatController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_Update
 
-// @f4 0x1428c5f40
+// @f4 0x1428c5f40  bsshader/BSEffectShaderPropertyFloatController.cpp:184
 namespace ns_BSEffectShaderPropertyFloatController_InitSDM {
 extern uint32_t BSEffectShaderPropertyFloatController_uiFloatOffsetTableA;
 extern uint32_t BSEffectShaderPropertyFloatController_uiFloatOffsetTableA_1;
@@ -450,7 +450,7 @@ void BSEffectShaderPropertyFloatController_InitSDM()
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_InitSDM
 
-// @f4 0x1428c5fb0
+// @f4 0x1428c5fb0  bsshader/BSEffectShaderPropertyFloatController.cpp:122
 namespace ns_BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo BSEffectShaderProperty_ms_RTTI;
@@ -466,7 +466,7 @@ bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatControlle
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType
 
-// @f4 0x1428c6000
+// @f4 0x1428c6000  bsshader/BSEffectShaderPropertyFloatController.cpp:132
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
 uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self, uint64_t fValue)
@@ -480,7 +480,7 @@ uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self
     return value5;
 }
 
-// @f4 0x1428c6030
+// @f4 0x1428c6030  bsshader/BSEffectShaderPropertyFloatController.cpp:24
 // src: PC_PDB_2019 0x1428c6030
 
 
@@ -566,7 +566,7 @@ void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, ui
     return self;
 }
 
-// @f4 0x1428c60e0
+// @f4 0x1428c60e0  bsshader/BSEffectShaderPropertyFloatController.h:75
 extern void* BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[];
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb230.
@@ -575,7 +575,7 @@ void* BSEffectShaderPropertyFloatController_GetCtlrID(BSEffectShaderPropertyFloa
     return BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[object->uiType];
 }
 
-// @f4 0x1428c60f0
+// @f4 0x1428c60f0  bsshader/BSEffectShaderPropertyFloatController.h:31
 namespace ns_BSEffectShaderPropertyFloatController_GetRTTI {
 class NiRTTI;
 class BSEffectShaderPropertyFloatController;
@@ -588,7 +588,7 @@ const NiRTTI* BSEffectShaderPropertyFloatController_GetRTTI(const BSEffectShader
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_GetRTTI
 
-// @f4 0x1428c6100
+// @f4 0x1428c6100  bsshader/BSEffectShaderPropertyFloatController.h:118
 namespace ns_BSEffectShaderPropertyFloatController_QTarget {
 extern uint32_t BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 struct Inner {
@@ -611,7 +611,7 @@ uint32_t* BSEffectShaderPropertyFloatController::QTarget()
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QTarget
 
-// @f4 0x1428c6120
+// @f4 0x1428c6120  bsshader/BSEffectShaderPropertyFloatController.h:106
 namespace ns_BSEffectShaderPropertyFloatController_QType {
 struct BSEffectShaderPropertyFloatController {
     uint64_t unk00;
@@ -633,13 +633,13 @@ int BSEffectShaderPropertyFloatController::QType() {
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QType
 
-// @f4 0x1428c6130
+// @f4 0x1428c6130  bsshader/BSEffectShaderPropertyFloatController.h:112
 
 void BSEffectShaderPropertyFloatController::SetType(unsigned int value) {
     uiType = value;
 }
 
-// @f4 0x142b4fbe0
+// @f4 0x142b4fbe0  bsshader/BSEffectShaderPropertyFloatController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSEffectShaderPropertyFloatController_ms_RTTI;

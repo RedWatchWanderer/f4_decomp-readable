@@ -64,7 +64,7 @@
 #include "types/hknpActionManager.h"
 #include "types/hkSimplePropertyValue.h"
 
-// @f4 0x1418d42c0
+// @f4 0x1418d42c0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:177
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorldCinfo {
 class hkTaskQueue : public hkReferencedObject {};
 struct hkMultiThreadCheck {
@@ -138,7 +138,7 @@ hkbnpPhysicsInterface::hkbnpPhysicsInterface(
 }
 }   // namespace ns_hkbnpPhysicsInterface_ctor_hknpWorldCinfo
 
-// @f4 0x1418d4510
+// @f4 0x1418d4510  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:269
 namespace ns_hkbnpPhysicsInterface_dtor {
 extern "C" {
     __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
@@ -283,7 +283,7 @@ hkbnpPhysicsInterface::~hkbnpPhysicsInterface() {
 }
 }   // namespace ns_hkbnpPhysicsInterface_dtor
 
-// @f4 0x1418d4b60
+// @f4 0x1418d4b60  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:349
 namespace ns_hkbnpPhysicsInterface_onBodyCreatedSignal {
 class hkTaskQueue;
 class hknpMotionManager;
@@ -496,7 +496,7 @@ void hkbnpPhysicsInterface::onBodyCreatedSignal(hknpWorld* world, const hknpBody
 }
 }   // namespace ns_hkbnpPhysicsInterface_onBodyCreatedSignal
 
-// @f4 0x1418d4e70
+// @f4 0x1418d4e70  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:442
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -730,7 +730,7 @@ hkbCharacterController* hkbnpPhysicsInterface::createCharacterController(
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418d5830
+// @f4 0x1418d5830  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:659
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -955,7 +955,7 @@ void hkbnpPhysicsInterface::getNearbyRigidBodies(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418d5bb0
+// @f4 0x1418d5bb0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:717
 namespace ns_hkbnpPhysicsInterface_isRigidBodyInWorld {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -1238,7 +1238,7 @@ hkBool hkbnpPhysicsInterface::isRigidBodyInWorld(hkReferencedObject* handle) con
 }
 }   // namespace ns_hkbnpPhysicsInterface_isRigidBodyInWorld
 
-// @f4 0x1418d61e0
+// @f4 0x1418d61e0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:861
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbnpPhysicsInterface_getRigidBodyTransformImpl {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1334,7 +1334,7 @@ void hkbnpPhysicsInterface::getRigidBodyTransformImpl(hkReferencedObject* handle
 }   // namespace ns_hkbnpPhysicsInterface_getRigidBodyTransformImpl
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418d6e60
+// @f4 0x1418d6e60  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:1160
 namespace ns_hkbnpPhysicsInterface_disableRigidBodyCollisionImpl {
 struct ReadAccess {
   hknpThreadSafetyCheck &check;
@@ -1431,7 +1431,7 @@ void hkbnpPhysicsInterface::disableRigidBodyCollisionImpl(
 }
 }   // namespace ns_hkbnpPhysicsInterface_disableRigidBodyCollisionImpl
 
-// @f4 0x1418d7060
+// @f4 0x1418d7060  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:1226
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkbnpPhysicsInterface_getRigidBodyPropertyImpl {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -1554,7 +1554,7 @@ hkbnpPhysicsInterface::getRigidBodyPropertyImpl(hkReferencedObject *handle,
 }   // namespace ns_hkbnpPhysicsInterface_getRigidBodyPropertyImpl
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418d7300
+// @f4 0x1418d7300  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:1265
 namespace ns_hkbnpPhysicsInterface_setRigidBodyPropertyImpl {
 
 class hknpThreadSafetyCheck {
@@ -1648,7 +1648,7 @@ void hkbnpPhysicsInterface::setRigidBodyPropertyImpl(hkReferencedObject* handle,
 }
 }   // namespace ns_hkbnpPhysicsInterface_setRigidBodyPropertyImpl
 
-// @f4 0x1418d7bb0
+// @f4 0x1418d7bb0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:209
 namespace ns_hkbnpPhysicsInterface_init {
 class hkTaskQueue : public hkReferencedObject {};
 class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator {
@@ -1741,7 +1741,7 @@ void hkbnpPhysicsInterface::init(
 }
 }   // namespace ns_hkbnpPhysicsInterface_init
 
-// @f4 0x1418d8610
+// @f4 0x1418d8610  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_hkLocalFrame {
 class hkLocalFrame;
 
@@ -1808,7 +1808,7 @@ hkLocalFrame** hknpWorld::getBodyProperty<hkLocalFrame*>(hknpBodyId bodyId, hkUi
 }
 }   // namespace ns_hknpWorld_getBodyProperty_hkLocalFrame
 
-// @f4 0x1418d86b0
+// @f4 0x1418d86b0  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_hkSimplePropertyValue {
 class hkSimplePropertyValue {
 public:
@@ -1878,7 +1878,7 @@ hkSimplePropertyValue* hknpWorld::getBodyProperty<hkSimplePropertyValue>(hknpBod
 }
 }   // namespace ns_hknpWorld_getBodyProperty_hkSimplePropertyValue
 
-// @f4 0x1418d8750
+// @f4 0x1418d8750  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_hkbnpStoredMotionInfo {
 namespace {
     // 12 bytes per body; contents not read here.
@@ -1945,7 +1945,7 @@ hkbnpStoredMotionInfo* hknpWorld::getBodyProperty<hkbnpStoredMotionInfo>(hknpBod
 }
 }   // namespace ns_hknpWorld_getBodyProperty_hkbnpStoredMotionInfo
 
-// @f4 0x1418da8b0
+// @f4 0x1418da8b0  Havok/physics/physics/dynamics/world/hknpWorld.inl:450
 namespace ns_hknpWorld_clearBodyProperty {
 
 class hknpThreadSafetyCheck

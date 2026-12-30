@@ -10,7 +10,7 @@
 #include <cmath>
 #include "types/ExtraDataList.h"
 
-// @f4 0x140c0ac70
+// @f4 0x140c0ac70  game/interface/PipboyInventoryData.cpp:334
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PipboyInventoryUtils_FillDamageTypeInfo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -380,7 +380,7 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
 }   // namespace ns_PipboyInventoryUtils_FillDamageTypeInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c0b0d0
+// @f4 0x140c0b0d0  game/interface/PipboyInventoryData.cpp:445
 namespace ns_PipboyInventoryUtils_FillResistTypeInfo {
 class TESForm;
 class ActorValueInfo;

@@ -8,7 +8,7 @@
 #include "shared/BSInputEventUser.h"
 #include "types/UIMessage.h"
 
-// @f4 0x141263490
+// @f4 0x141263490  bsmenu/tmenufactory.h:49
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedMemoryContext

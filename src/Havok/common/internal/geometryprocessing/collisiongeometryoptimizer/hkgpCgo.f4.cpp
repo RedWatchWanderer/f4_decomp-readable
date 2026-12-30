@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 
-// @f4 0x14197de40
+// @f4 0x14197de40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgo.cpp:14
 namespace ns_hkgpCgo_optimize {
 struct hkGeometry;
 class hkgpCgoInternal;
@@ -127,7 +127,7 @@ void hkgpCgo::optimize(const hkgpCgo::Config &config, hkGeometry &geometry,
 }
 }   // namespace ns_hkgpCgo_optimize
 
-// @f4 0x14197e8c0
+// @f4 0x14197e8c0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:230
 namespace ns_hkgpCgoInternal_dtor {
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION *);
 class hkCriticalSection {

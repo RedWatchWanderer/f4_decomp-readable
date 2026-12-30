@@ -11,7 +11,7 @@
 #include "types/NiBox.h"
 #include "types/NiStream.h"
 
-// @f4 0x141be2b10
+// @f4 0x141be2b10  gamebryo/corelibs/nicollision/NiBoxBV.cpp:85
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
 // A box with a center, three unit axes and the half extent along each axis.
 struct NiBox {
@@ -95,7 +95,7 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* boxShape, const Vecto
 }
 }   // namespace ns_NiBoxBV_BoxSphereTestIntersect
 
-// @f4 0x141be2d00
+// @f4 0x141be2d00  gamebryo/corelibs/nicollision/NiBoxBV.cpp:147
 namespace ns_NiBoxBV_BoxBoxTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
@@ -545,7 +545,7 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 }
 }   // namespace ns_NiBoxBV_BoxBoxTestIntersect
 
-// @f4 0x141be40f0
+// @f4 0x141be40f0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:533
 namespace ns_NiBoxBV_BoxCapsuleTestIntersect {
 extern float real_38d1b717;
 extern float real_3a83126f;
@@ -617,7 +617,7 @@ bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, NiBoxBV* kBV0, void* kV0,
 }
 }   // namespace ns_NiBoxBV_BoxCapsuleTestIntersect
 
-// @f4 0x141be4250
+// @f4 0x141be4250  gamebryo/corelibs/nicollision/NiBoxBV.cpp:568
 namespace ns_NiBoxBV_BoxTriTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
@@ -1291,7 +1291,7 @@ bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
 }
 }   // namespace ns_NiBoxBV_BoxTriTestIntersect
 
-// @f4 0x141be5540
+// @f4 0x141be5540  gamebryo/corelibs/nicollision/NiBoxBV.cpp:737
 namespace ns_NiBoxBV_BoxBoxFindIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
@@ -2771,7 +2771,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 }
 }   // namespace ns_NiBoxBV_BoxBoxFindIntersect
 
-// @f4 0x141be8ab0
+// @f4 0x141be8ab0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:1609
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -4291,7 +4291,7 @@ bool NiBoxBV::BoxTriFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bebd30
+// @f4 0x141bebd30  gamebryo/corelibs/nicollision/NiBoxBV.cpp:1511
 namespace ns_NiBoxBV_GetNormal {
 struct NiPoint3 {
   float x, y, z;

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "shared/ReferenceHandle.h"
 
-// @f4 0x1405e3b80
+// @f4 0x1405e3b80  shared/tesforms/character/TESQuest.cpp:4124
 // src: modding community
 struct BSHandleRefObject {
     virtual void Destroy();

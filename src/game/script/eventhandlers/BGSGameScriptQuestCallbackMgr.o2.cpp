@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 
-// @f4 0x14134b960
+// @f4 0x14134b960  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:163
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_WaitingOnQuestStageItemScripts_ClearWait {
@@ -126,7 +126,7 @@ void GameScript::WaitingOnQuestStageItemScripts::ClearWait(unsigned int auiStack
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134bff0
+// @f4 0x14134bff0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:363
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts {

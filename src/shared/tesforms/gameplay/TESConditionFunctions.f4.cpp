@@ -35,7 +35,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSStoryEvent.h"
 
-// @f4 0x1404c94e0
+// @f4 0x1404c94e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1831
 namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction {
 class Actor;
 class TESObjectREFR;
@@ -319,7 +319,7 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
 }
 }   // namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction
 
-// @f4 0x1404cc190
+// @f4 0x1404cc190  shared/tesforms/gameplay/TESConditionFunctions.cpp:3801
 namespace ns_Script_GetWeaponAnimTypeConditionFunction {
 
 class TESFileArray;
@@ -446,7 +446,7 @@ bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& arData, vo
 }
 }   // namespace ns_Script_GetWeaponAnimTypeConditionFunction
 
-// @f4 0x1404cddf0
+// @f4 0x1404cddf0  shared/tesforms/gameplay/TESConditionFunctions.cpp:4895
 namespace ns_Script_GetVATSTargetHeightConditionFunction {
 class Actor;
 
@@ -823,7 +823,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
 }
 }   // namespace ns_Script_GetVATSTargetHeightConditionFunction
 
-// @f4 0x1404d17e0
+// @f4 0x1404d17e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7277
 namespace ns_Script_WornCoversBipedSlotConditionFunction {
 
 struct BSAutoReadLock
@@ -908,7 +908,7 @@ bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams
 }
 }   // namespace ns_Script_WornCoversBipedSlotConditionFunction
 
-// @f4 0x1404d2a30
+// @f4 0x1404d2a30  shared/tesforms/gameplay/TESConditionFunctions.cpp:8185
 namespace ns_Script_IsFurnitureEntryTypeConditionFunction {
 // the per-thread switch that echoes condition results to the console
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -1050,7 +1050,7 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arData,
 }
 }   // namespace ns_Script_IsFurnitureEntryTypeConditionFunction
 
-// @f4 0x1404d2ba0
+// @f4 0x1404d2ba0  shared/tesforms/gameplay/TESConditionFunctions.cpp:8221
 namespace ns_Script_IsFurnitureExitTypeConditionFunction {
 // the per-thread switch that echoes condition results to the console
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -1192,7 +1192,7 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arData, 
 }
 }   // namespace ns_Script_IsFurnitureExitTypeConditionFunction
 
-// @f4 0x1404d6eb0
+// @f4 0x1404d6eb0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11600
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Script_GetIsWeaponOutConditionFunction {
@@ -1369,7 +1369,7 @@ bool Script::GetIsWeaponOutConditionFunction(ConditionCheckParams& arData, void*
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1404d7850
+// @f4 0x1404d7850  shared/tesforms/gameplay/TESConditionFunctions.cpp:12027
 namespace ns_Script_GetCombatTargetHasKeywordConditionFunction {
 class TBO_InstanceData;
 class CombatGroup;
@@ -1603,7 +1603,7 @@ bool Script::GetCombatTargetHasKeywordConditionFunction(ConditionCheckParams &ar
 }
 }   // namespace ns_Script_GetCombatTargetHasKeywordConditionFunction
 
-// @f4 0x1404d8890
+// @f4 0x1404d8890  shared/tesforms/gameplay/TESConditionFunctions.cpp:12815
 namespace ns_Script_GetCommandLocationDistanceConditionFunction {
 // the per-thread switch that echoes condition results to the console
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -1701,7 +1701,7 @@ bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& a
 }
 }   // namespace ns_Script_GetCommandLocationDistanceConditionFunction
 
-// @f4 0x1404dae10
+// @f4 0x1404dae10  shared/tesforms/gameplay/TESConditionFunctions.cpp:1925
 #pragma push_macro("VSLOT")
 namespace ns_TESConditionFunctions_lambda_f95be250_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -1935,7 +1935,7 @@ BSContainer::ForEachResult lambda_f95be250e8271d8ad375030edbfb2dd7::operator()(B
 }   // namespace ns_TESConditionFunctions_lambda_f95be250_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1404dc570
+// @f4 0x1404dc570  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_1d513bb3 {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -2048,7 +2048,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_1d513bb3
 
-// @f4 0x1404dcbe0
+// @f4 0x1404dcbe0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetItemCountFunctor {
 struct Manager;
 struct Inner {
@@ -2106,7 +2106,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GetItemCountFunctor
 
-// @f4 0x1404de3d0
+// @f4 0x1404de3d0  game/ai/Actor.h:2414
 namespace ns_Actor_IsBeingRidden {
 template <class T>
 struct BSReadLockPolicy {
@@ -2276,7 +2276,7 @@ bool Actor::IsBeingRidden() const {
 }
 }   // namespace ns_Actor_IsBeingRidden
 
-// @f4 0x1429d0fe0
+// @f4 0x1429d0fe0  shared/tesforms/gameplay/TESConditionFunctions.cpp:9099
 namespace ns_init_bTestLeftSideCameras {
 // src: PC_PDB_2019 0x1429d0fe0: bTestLeftSideCameras. One definition, two functions: its dynamic initializer 0x1429d0fe0 and its atexit
 // destructor 0x142b6c2b0.

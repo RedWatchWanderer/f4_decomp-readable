@@ -26,7 +26,7 @@
 #include "types/TESImageSpace.h"
 #include "types/TESTexture.h"
 
-// @f4 0x1404883f0
+// @f4 0x1404883f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -41,7 +41,7 @@ PairB220* TESWaterForm_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     return self;
 }
 
-// @f4 0x140488410
+// @f4 0x140488410  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -65,7 +65,7 @@ bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140488450
+// @f4 0x140488450  shared/tesforms/world/TESWaterForm.cpp:108
 namespace ns_WaterShaderData_ctor {
 struct WaterShaderData;
 void WaterShaderData_Initialize(void* apThis);
@@ -77,7 +77,7 @@ void* WaterShaderData_ctor(WaterShaderData* apThis)
 }
 }   // namespace ns_WaterShaderData_ctor
 
-// @f4 0x140488470
+// @f4 0x140488470  shared/tesforms/world/TESWaterForm.cpp:113
 namespace ns_WaterShaderData_Initialize {
 // src: PC_PDB_2019 0x140488470
 
@@ -185,7 +185,7 @@ void WaterShaderData::Initialize()
 }
 }   // namespace ns_WaterShaderData_Initialize
 
-// @f4 0x1404885d0
+// @f4 0x1404885d0  shared/tesforms/world/TESWaterForm.cpp:726
 struct WaterVisualData {
     float depthAmount;
     uint32_t shallowColor;
@@ -378,7 +378,7 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
     }
 }
 
-// @f4 0x140489cd0
+// @f4 0x140489cd0  shared/tesforms/world/TESWaterForm.cpp:205
 namespace ns_TESWaterForm_dtor {
 struct TESWaterForm;
 struct NiTexture;
@@ -522,7 +522,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
 }
 }   // namespace ns_TESWaterForm_dtor
 
-// @f4 0x140489e30
+// @f4 0x140489e30  shared/tesforms/world/TESWaterForm.cpp:225
 namespace ns_TESWaterForm_InitializeData {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -635,7 +635,7 @@ void TESWaterForm_InitializeData(TESWaterForm* object)
 }
 }   // namespace ns_TESWaterForm_InitializeData
 
-// @f4 0x140489ef0
+// @f4 0x140489ef0  shared/tesforms/world/TESWaterForm.cpp:245
 namespace ns_TESWaterForm_Load {
 class BSFile;
 class TESObjectCELL;
@@ -958,7 +958,7 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
 }
 }   // namespace ns_TESWaterForm_Load
 
-// @f4 0x14048a400
+// @f4 0x14048a400  shared/tesforms/world/TESWaterForm.cpp:378
 namespace ns_TESWaterForm_InitSpellItem {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -989,7 +989,7 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 }
 }   // namespace ns_TESWaterForm_InitSpellItem
 
-// @f4 0x14048a470
+// @f4 0x14048a470  shared/tesforms/world/TESWaterForm.cpp:402
 namespace ns_TESWaterForm_InitItemImpl {
 struct PluginFile;
 struct SoundDescriptor;
@@ -1140,13 +1140,13 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
 }
 }   // namespace ns_TESWaterForm_InitItemImpl
 
-// @f4 0x14048a6c0
+// @f4 0x14048a6c0  shared/tesforms/world/TESWaterForm.cpp:445
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskByteAt99By1(const uint8_t* fields) {
     return static_cast<uint32_t>(fields[153]) & 0x1;
 }
 
-// @f4 0x14048a6e0
+// @f4 0x14048a6e0  shared/tesforms/world/TESWaterForm.cpp:452
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1156,7 +1156,7 @@ void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14048a700
+// @f4 0x14048a700  shared/tesforms/world/TESWaterForm.cpp:462
 // An object with packed flags at +0x99.  src: reasoned name
 struct Flags {
     char unknown000[0x99];
@@ -1171,7 +1171,7 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
     return (bits >> 2) & 1;
 }
 
-// @f4 0x14048a720
+// @f4 0x14048a720  shared/tesforms/world/TESWaterForm.cpp:469
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -1181,7 +1181,7 @@ void SetByteBitAt99Mask4(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x14048a740
+// @f4 0x14048a740  shared/tesforms/world/TESWaterForm.cpp:479
 int BSFixedString_QLength(uint8_t* object);
 
 int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
@@ -1198,7 +1198,7 @@ int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
     return 0;
 }
 
-// @f4 0x14048a780
+// @f4 0x14048a780  shared/tesforms/world/TESWaterForm.cpp:499
 #ifdef __clang__
 // Texture requests consume the string address, not a 32-bit string ID.
 const char* BSFixedString_QString(uint8_t*)
@@ -1224,7 +1224,7 @@ int TESWaterForm_GetNoiseTextureName(uint8_t* object, uint32_t index)
     return 0;
 }
 
-// @f4 0x14048a7c0
+// @f4 0x14048a7c0  shared/tesforms/world/TESWaterForm.cpp:519
 namespace ns_TESWaterForm_SetNoiseTextureName {
 
 
@@ -1280,7 +1280,7 @@ void TESWaterForm::SetNoiseTextureName(unsigned int auiWhich, const char* apText
 }
 }   // namespace ns_TESWaterForm_SetNoiseTextureName
 
-// @f4 0x14048a990
+// @f4 0x14048a990  shared/tesforms/world/TESWaterForm.cpp:579
 namespace ns_TESWaterForm_GetProceduralWater {
 struct MemoryManager;
 
@@ -1337,7 +1337,7 @@ TESObjectACTI* TESWaterForm::TESWaterForm_GetProceduralWater()
 }
 }   // namespace ns_TESWaterForm_GetProceduralWater
 
-// @f4 0x14048aad0
+// @f4 0x14048aad0  shared/tesforms/world/TESWaterForm.cpp:643
 namespace ns_TESWaterForm_UpdateWaterMaterial {
 struct WaterShaderData
 {
@@ -1496,7 +1496,7 @@ void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* apMaterial) const
 }
 }   // namespace ns_TESWaterForm_UpdateWaterMaterial
 
-// @f4 0x14048b080
+// @f4 0x14048b080  shared/tesforms/world/TESWaterForm.cpp:700
 extern "C" void BSMaterialManager_UnregisterMaterial(void* manager, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
@@ -1516,7 +1516,7 @@ extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
     }
 }
 
-// @f4 0x14048b0d0
+// @f4 0x14048b0d0  shared/tesforms/world/TESWaterForm.cpp:715
 namespace ns_TESWaterForm_TryReleaseWaterMaterial {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
@@ -1537,7 +1537,7 @@ extern "C" void TESWaterForm_TryReleaseWaterMaterial(TESWaterForm* self)
 }
 }   // namespace ns_TESWaterForm_TryReleaseWaterMaterial
 
-// @f4 0x14048b110
+// @f4 0x14048b110  shared/tesforms/world/TESWaterForm.cpp:625
 struct ResultObject;
 
 struct SourceObject
@@ -1695,7 +1695,7 @@ bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
     return true;
 }
 
-// @f4 0x14048b1a0
+// @f4 0x14048b1a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWaterForm_lambda_b9636a3d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1711,7 +1711,7 @@ bool TESWaterForm_lambda_b9636a3d_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESWaterForm_lambda_b9636a3d_operator_call
 
-// @f4 0x14048b220
+// @f4 0x14048b220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWaterForm_lambda_9794e00d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1727,7 +1727,7 @@ bool TESWaterForm_lambda_9794e00d_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESWaterForm_lambda_9794e00d_operator_call
 
-// @f4 0x14048b2a0
+// @f4 0x14048b2a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWaterForm_lambda_f7abc91d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1743,7 +1743,7 @@ bool TESWaterForm_lambda_f7abc91d_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_TESWaterForm_lambda_f7abc91d_operator_call
 
-// @f4 0x14048b330
+// @f4 0x14048b330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWaterForm_lambda_65b077ff_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1771,7 +1771,7 @@ bool TESWaterForm_lambda_65b077ff_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_TESWaterForm_lambda_65b077ff_operator_call
 
-// @f4 0x14048b380
+// @f4 0x14048b380  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1789,7 +1789,7 @@ bool TESWaterForm_lambda_65b077ff_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x14048b400
+// @f4 0x14048b400  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWaterForm_lambda_d88537a3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1801,7 +1801,7 @@ bool TESWaterForm_lambda_d88537a3_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESWaterForm_lambda_d88537a3_operator_call
 
-// @f4 0x14048b420
+// @f4 0x14048b420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWaterForm_lambda_d88537a3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1815,7 +1815,7 @@ bool TESWaterForm_lambda_d88537a3_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESWaterForm_lambda_d88537a3_helper_func_cdecl
 
-// @f4 0x14048b450
+// @f4 0x14048b450  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWaterForm_lambda_42b07610_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1843,7 +1843,7 @@ bool TESWaterForm_lambda_42b07610_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_TESWaterForm_lambda_42b07610_operator_call
 
-// @f4 0x14048b4a0
+// @f4 0x14048b4a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESWaterForm_lambda_42b07610_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1863,7 +1863,7 @@ bool TESWaterForm_lambda_42b07610_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESWaterForm_lambda_42b07610_helper_func_cdecl
 
-// @f4 0x14048b5e0
+// @f4 0x14048b5e0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSMaterialType_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSMaterialType {
@@ -1901,7 +1901,7 @@ bool TESForm_InitItemTT_BGSMaterialType(FormReference<BGSMaterialType>& apData, 
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSMaterialType_DEFINED")
 
-// @f4 0x14048b660
+// @f4 0x14048b660  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESImageSpace_DEFINED")
 namespace ns_TESForm_InitItemTT_TESImageSpace {
@@ -1939,7 +1939,7 @@ bool TESForm_InitItemTT_TESImageSpace(FormReference<TESImageSpace>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESImageSpace_DEFINED")
 
-// @f4 0x14048b6e0
+// @f4 0x14048b6e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESWaterForm_87_ctor {
 class TESWaterForm;
 
@@ -1964,7 +1964,7 @@ ConcreteFormFactory<TESWaterForm, 87>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_ctor
 
-// @f4 0x14048b750
+// @f4 0x14048b750  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESWaterForm_87_dtor {
 class TESWaterForm;
 
@@ -1989,7 +1989,7 @@ ConcreteFormFactory<TESWaterForm, 87>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_dtor
 
-// @f4 0x14048b7b0
+// @f4 0x14048b7b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call {
 
 struct Context;
@@ -2002,7 +2002,7 @@ BGSMaterialType* TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call(Con
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialType_operator_call
 
-// @f4 0x14048b7e0
+// @f4 0x14048b7e0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESImageSpace_operator_call {
 
 struct Context;
@@ -2109,7 +2109,7 @@ void* TESWaterForm_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x14048b960
+// @f4 0x14048b960  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESWaterForm_87_Create {
 class MemoryManager;
 class TESWaterForm;
@@ -2148,7 +2148,7 @@ TESWaterForm* ConcreteFormFactory<TESWaterForm, static_cast<ENUM_FORM_ID>(87)>::
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_Create
 
-// @f4 0x14048b9b0
+// @f4 0x14048b9b0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2160,7 +2160,7 @@ ENUM_FORM_ID GetTESWaterFormFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormID
 
-// @f4 0x14048b9c0
+// @f4 0x14048b9c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2172,7 +2172,7 @@ void* ConcreteFormFactory_TESWaterForm_87_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormName
 
-// @f4 0x14048b9d0
+// @f4 0x14048b9d0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2184,7 +2184,7 @@ OBJECT_CATEGORY_TYPE GetTESWaterFormFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectCategory
 
-// @f4 0x14048b9e0
+// @f4 0x14048b9e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2196,7 +2196,7 @@ void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName
 
-// @f4 0x14048b9f0
+// @f4 0x14048b9f0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -2206,12 +2206,12 @@ OBJECT_TYPE GetTESWaterFormFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x1d);
 }
 
-// @f4 0x14048ba00
+// @f4 0x14048ba00  bssystem/BSBasicStreamer.h:248
 // BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer: the difference of two 32-bit words at the head of a block,
 // the second sitting 0x10 bytes ahead of the first.
 int BSStreamer_BaseT_BSStreamer_ScrapAllocator_InBuffer(uint32_t* block) { return block[4] - block[0]; }
 
-// @f4 0x14048ba10
+// @f4 0x14048ba10  gamebryo/corelibs/nimain/NiColor.inl:307
 float powf_2(float, float);
 
 extern float real_400ccccd;
@@ -2235,7 +2235,7 @@ uint64_t NiColorA_Linearize(uint64_t arg1, uint64_t arg2)
     return arg2;
 }
 
-// @f4 0x1429ce830
+// @f4 0x1429ce830  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm();
@@ -2255,7 +2255,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm
 
-// @f4 0x1429ce860
+// @f4 0x1429ce860  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2264,7 +2264,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429ce870
+// @f4 0x1429ce870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
@@ -2276,7 +2276,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm
 
-// @f4 0x1429ce880
+// @f4 0x1429ce880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
@@ -2288,7 +2288,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm
 
-// @f4 0x1429ce890
+// @f4 0x1429ce890  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm();
 void atexit_atonexit(void (*cleanup)());
@@ -2300,7 +2300,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm
 
-// @f4 0x1429ce8a0
+// @f4 0x1429ce8a0  shared/tesforms/world/TESWaterForm.cpp:71
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2322,7 +2322,7 @@ void InitINISetting_iWaterNoiseResolution_Water()
     atexit_atonexit(atexit_TESWaterForm_iWaterNoiseResolution);
 }
 
-// @f4 0x1429ce900
+// @f4 0x1429ce900  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESWaterForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2331,7 +2331,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWaterForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWaterForm, 0);
 }
 
-// @f4 0x1429ce910
+// @f4 0x1429ce910  shared/tesforms/world/TESWaterForm.cpp:66
 namespace ns_init_sWaterTypeFactory {
 extern void* sWaterTypeFactory;
 extern void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_vftable[];
@@ -2436,7 +2436,7 @@ void DestroyINISetting_iWaterNoiseResolution_Water()
 }
 }   // namespace ns_atexit_TESWaterForm_iWaterNoiseResolution
 
-// @f4 0x14048aa30
+// @f4 0x14048aa30  shared/tesforms/world/TESWaterForm.cpp:602
 namespace ns_TESWaterForm_GetPlaceableLODWater {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;

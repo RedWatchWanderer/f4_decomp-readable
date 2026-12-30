@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 
-// @f4 0x140a3be70
+// @f4 0x140a3be70  game/interface/hud/HUDMarkerUtils.cpp:35
 namespace ns_CompassLocationComparator_operator_call {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}

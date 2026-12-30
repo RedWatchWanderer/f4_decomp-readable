@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "fields/hclTransformSetUsageTracker.h"
 
-// @f4 0x141fb1540
+// @f4 0x141fb1540  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:66
 namespace ns_hclTransformSetUsageTracker_flagAllTransformsRead {
 class hkBitField
 {
@@ -57,7 +57,7 @@ void hclTransformSetUsageTracker::flagAllTransformsRead(unsigned int transformSe
 
 }   // namespace ns_hclTransformSetUsageTracker_flagAllTransformsRead
 
-// @f4 0x141fb15e0
+// @f4 0x141fb15e0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:82
 namespace ns_hclTransformSetUsageTracker_flagAllTransformsWritten {
 struct ComponentTransformTrackers
 {
@@ -85,7 +85,7 @@ void hclTransformSetUsageTracker::hclTransformSetUsageTracker_flagAllTransformsW
 }
 }   // namespace ns_hclTransformSetUsageTracker_flagAllTransformsWritten
 
-// @f4 0x141fb1620
+// @f4 0x141fb1620  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:89
 // Stand-in layout for the owning table: entries follow a pointer at +0x08.
 struct BitTableEntry {
     uint32_t* bitsA;     // +0x00
@@ -116,7 +116,7 @@ void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bi
     }
 }
 
-// @f4 0x141fb1680
+// @f4 0x141fb1680  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:100
 void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transformSetIndex,int transformIndex,int component)
 {
   uint32_t *value1;
@@ -129,13 +129,13 @@ void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transform
   return;
 }
 
-// @f4 0x141fb16c0
+// @f4 0x141fb16c0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:61
 __int64 hclTransformSetUsageTracker_getClothData(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141fb18d0
+// @f4 0x141fb18d0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:163
 // src: PC_PDB_2019 0x141fb18d0
 
 
@@ -217,7 +217,7 @@ void hclTransformSetUsageTracker::getTransformSetUsageResult(unsigned int transf
     }
 }
 
-// @f4 0x141fb1a00
+// @f4 0x141fb1a00  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:107
 // hclTransformSetUsageTracker_isRead: reports whether any bit is set in the bit set for (a_row, a_column) (two
 // columns per row).
 
@@ -256,7 +256,7 @@ AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int a_row, int a_column
     return result;
 }
 
-// @f4 0x141fb1a70
+// @f4 0x141fb1a70  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:121
 namespace ns_hclTransformSetUsageTracker_isReadBeforeWrite {
 struct ComponentTransformTrackers {
     uint8_t unk00[0x18];
@@ -288,7 +288,7 @@ bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isReadBeforeWrite
 }
 }   // namespace ns_hclTransformSetUsageTracker_isReadBeforeWrite
 
-// @f4 0x141fb1ae0
+// @f4 0x141fb1ae0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:135
 namespace ns_hclTransformSetUsageTracker_isWritten {
 struct ComponentTransformTrackers {
     uint8_t unk00[0x30];
@@ -320,7 +320,7 @@ bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isWritten(bool* o
 }
 }   // namespace ns_hclTransformSetUsageTracker_isWritten
 
-// @f4 0x141fb1b50
+// @f4 0x141fb1b50  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:149
 namespace ns_hclTransformSetUsageTracker_isFullyWritten {
 struct Result {
     bool value;
@@ -353,7 +353,7 @@ Result hclTransformSetUsageTracker::hclTransformSetUsageTracker_isFullyWritten(i
 }
 }   // namespace ns_hclTransformSetUsageTracker_isFullyWritten
 
-// @f4 0x141fb1bb0
+// @f4 0x141fb1bb0  Havok/common/base/container/array/hkArrayUtil.inl:15
 struct Element
 {
     uint64_t unk00;
@@ -405,7 +405,7 @@ void hkArrayUtil_construct_hclTransformSetUsageTracker(Element* elements, int co
     } while (--n != 0);
 }
 
-// @f4 0x141fb1d30
+// @f4 0x141fb1d30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclTransformSetUsageTracker {
 extern "C" void hclTransformSetUsage_TransformTracker_dtor(void* a) throw();
 
@@ -471,7 +471,7 @@ void Destroy2SlotsInReverse(SlotStorage48* slots) {
 }
 }   // namespace ns_hclTransformSetUsageTracker_ComponentTransformTrackers_dtor
 
-// @f4 0x141fb1f10
+// @f4 0x141fb1f10  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.h:58
 namespace ns_hclTransformSetUsageTracker_ComponentTransformTrackers_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -560,7 +560,7 @@ ComponentTransformTrackers* ComponentTransformTrackers::hclTransformSetUsageTrac
 }
 }   // namespace ns_hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor
 
-// @f4 0x141fb20d0
+// @f4 0x141fb20d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 
@@ -606,7 +606,7 @@ hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTrackers>::_
 }
 }   // namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker
 
-// @f4 0x141fb23d0
+// @f4 0x141fb23d0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:78
 void hkBitFieldBase_setSizeAndFill(void* array, int value, int count, int flags);
 
 // Sets up the object's three 0x18-byte arrays (hkBitFieldBase_setSizeAndFill) for `count` entries each.

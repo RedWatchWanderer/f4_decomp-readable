@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b59380
+// @f4 0x141b59380  bssystem/BSTBTreeFile.cpp:133
 namespace ns_BSBTreeFile_PageFile_dtor {
 // BSBTreeFile::PageFile destructor  // src: PDB 1.10.155
 
@@ -50,7 +50,7 @@ void BSBTreeFile_PageFile_dtor(PageFile* thisPtr)
 }
 }   // namespace ns_BSBTreeFile_PageFile_dtor
 
-// @f4 0x141b59470
+// @f4 0x141b59470  bssystem/BSTBTreeFile.cpp:181
 namespace ns_BSBTreeFile_PageFile_Read {
 class BSSystemFile
 {
@@ -103,7 +103,7 @@ namespace BSBTreeFile
 }
 }   // namespace ns_BSBTreeFile_PageFile_Read
 
-// @f4 0x141b594d0
+// @f4 0x141b594d0  bssystem/BSTBTreeFile.cpp:198
 namespace ns_BSBTreeFile_PageFile_Write {
 // src: PC_PDB_2019 0x141b594d0 (BSBTreeFile::PageFile::Write in BSSystem/BSTBTreeFile.cpp)
 
@@ -195,7 +195,7 @@ BSSystemFile::ErrorCode PageFile::Write(const void* apSrc, unsigned __int64 auiP
 }
 }   // namespace ns_BSBTreeFile_PageFile_Write
 
-// @f4 0x141b59590
+// @f4 0x141b59590  bssystem/BSTBTreeFile.cpp:226
 // Reasoned: the power-of-two capacity for 1.5 times the count (at most 2^31).
 uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 {
@@ -207,7 +207,7 @@ uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
     return size;
 }
 
-// @f4 0x141b595c0
+// @f4 0x141b595c0  bssystem/BSTBTreeFile.cpp:267
 uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint32_t auiTableSize,uint64_t apInfoA,uint32_t auiPageCount)
 {
   uint64_t *value1;
@@ -235,13 +235,13 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
   return self;
 }
 
-// @f4 0x141b59630
+// @f4 0x141b59630  bssystem/BSTBTreeFile.cpp:286
 // Does nothing (an empty override or callback).
 void BSBTreeFile_PageInfoTable_dtor()
 {
 }
 
-// @f4 0x141b59640
+// @f4 0x141b59640  bssystem/BSTBTreeFile.cpp:402
 namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile {
 namespace BSBTreeFile {
 struct PageInfo {
@@ -358,7 +358,7 @@ bool PageInfoTable::AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageInde
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile
 
-// @f4 0x141b59810
+// @f4 0x141b59810  bssystem/BSTBTreeFile.cpp:494
 namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile_2 {
 namespace BSBTreeFile {
 struct PageInfo;
@@ -435,7 +435,7 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile_2
 
-// @f4 0x141b59900
+// @f4 0x141b59900  bssystem/BSTBTreeFile.cpp:534
 namespace ns_BSBTreeFile_PageInfoTable_ReleaseInfo {
 namespace BSBTreeFile
 {
@@ -500,7 +500,7 @@ void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_ReleaseInfo
 
-// @f4 0x141b599b0
+// @f4 0x141b599b0  bssystem/BSTBTreeFile.cpp:582
 namespace ns_BSBTreeFile_PageInfoTable_RemoveUnusedDirtyPages {
 namespace BSBTreeFile
 {
@@ -655,7 +655,7 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_RemoveUnusedDirtyPages
 
-// @f4 0x141b59bc0
+// @f4 0x141b59bc0  bssystem/BSTBTreeFile.cpp:366
 namespace ns_BSBTreeFile_PageInfoTable_AllocatePage {
 struct PageInfo
 {
@@ -699,7 +699,7 @@ PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_AllocatePage(size_t& aruiDirt
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_AllocatePage
 
-// @f4 0x141b59c30
+// @f4 0x141b59c30  bssystem/BSTBTreeFile.cpp:348
 namespace ns_BSBTreeFile_PageInfoTable_PopLRU {
 // Cached entry: ring links, state flags (bit 30 queued, bit 31 pinned) and its hash.
 struct PageInfo
@@ -768,7 +768,7 @@ PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_PopLRU()
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_PopLRU
 
-// @f4 0x141b59d30
+// @f4 0x141b59d30  bssystem/BSTBTreeFile.cpp:292
 namespace ns_BSBTreeFile_PageInfoTable_RemoveFromTable {
 // The open-addressed slot table: the slot block at 0x10, the capacity at 0x20
 // (a power of two) and the live count at 0x24.  src: reasoned name
@@ -810,7 +810,7 @@ void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* ap
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_RemoveFromTable
 
-// @f4 0x141b59d90
+// @f4 0x141b59d90  bssystem/BSTBTreeFile.cpp:686
 // A small record whose first field is a 32-bit value.
 struct Record
 {
@@ -824,13 +824,13 @@ Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned
     return self;
 }
 
-// @f4 0x141b59da0
+// @f4 0x141b59da0  bssystem/BSTBTreeFile.cpp:688
 // Does nothing (an empty override or callback).
 void BSBTreeFile_MemoryPager_dtor()
 {
 }
 
-// @f4 0x141b59db0
+// @f4 0x141b59db0  bssystem/BSTBTreeFile.cpp:690
 void* BSBTreeFile_MemoryPager_AllocatePage(void* a, void* b, void* c, int* done);
 
 // src: reasoned; sets *done, then forwards everything to BSBTreeFile_MemoryPager_AllocatePage. Name unknown.
@@ -840,7 +840,7 @@ void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* b, void* c, int* done)
     return BSBTreeFile_MemoryPager_AllocatePage(a, b, c, done);
 }
 
-// @f4 0x141b59dd0
+// @f4 0x141b59dd0  bssystem/BSTBTreeFile.cpp:695
 namespace ns_BSBTreeFile_MemoryPager_AllocatePage {
 struct MemoryManager;
 
@@ -888,7 +888,7 @@ bool MemoryPager::AllocatePage(void*& arpPage, uint64_t& aruiPageIndex) {
 }
 }   // namespace ns_BSBTreeFile_MemoryPager_AllocatePage
 
-// @f4 0x141b59e80
+// @f4 0x141b59e80  bssystem/BSTBTreeFile.cpp:706
 namespace ns_BSBTreeFile_MemoryPager_DeallocatePage {
 struct MemoryManager;
 struct HeapAllocator;

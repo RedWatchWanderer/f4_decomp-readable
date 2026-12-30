@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c628c0
+// @f4 0x141c628c0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:64
 namespace ns_BSStripParticleSystem_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -81,7 +81,7 @@ NiObject* BSStripParticleSystem::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSStripParticleSystem_CreateClone
 
-// @f4 0x141c62a00
+// @f4 0x141c62a00  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:74
 namespace ns_BSStripParticleSystem_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

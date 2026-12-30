@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x141e20f60
+// @f4 0x141e20f60  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:227
 namespace ns_hkThreadMemory_blockAlloc {
 
 struct hkThreadMemory : hkMemoryAllocator
@@ -49,7 +49,7 @@ void* hkThreadMemory::blockAlloc(int nbytes)
 }
 }   // namespace ns_hkThreadMemory_blockAlloc
 
-// @f4 0x141e20fc0
+// @f4 0x141e20fc0  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:250
 namespace ns_hkThreadMemory_blockFree {
 typedef uint64_t vfunc_t(...);
 
@@ -88,7 +88,7 @@ void hkThreadMemory::blockFree(void * p, int nbytes)
 }
 }   // namespace ns_hkThreadMemory_blockFree
 
-// @f4 0x141e21030
+// @f4 0x141e21030  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:13
 namespace ns_hkThreadMemory_bufAlloc {
 struct hkThreadMemory;
 struct Object2;
@@ -111,7 +111,7 @@ void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* reqNumInOut)
 }
 }   // namespace ns_hkThreadMemory_bufAlloc
 
-// @f4 0x141e21040
+// @f4 0x141e21040  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:17
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -126,7 +126,7 @@ void hkThreadMemory_bufFree(__int64 self)
     return;
 }
 
-// @f4 0x141e21050
+// @f4 0x141e21050  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:21
 namespace ns_hkThreadMemory_bufRealloc {
 struct hkThreadMemory
 {
@@ -157,7 +157,7 @@ void* hkThreadMemory::bufRealloc(void* pold, int oldNum, int& reqNumInOut)
 }
 }   // namespace ns_hkThreadMemory_bufRealloc
 
-// @f4 0x141e210d0
+// @f4 0x141e210d0  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:31
 namespace ns_hkThreadMemory_blockAllocBatch {
 
 class hkThreadMemory : public hkMemoryAllocator
@@ -188,7 +188,7 @@ void hkThreadMemory::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 }
 }   // namespace ns_hkThreadMemory_blockAllocBatch
 
-// @f4 0x141e21170
+// @f4 0x141e21170  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:45
 namespace ns_hkThreadMemory_blockFreeBatch {
 
 class hkThreadMemory : public hkMemoryAllocator
@@ -219,7 +219,7 @@ void hkThreadMemory::blockFreeBatch(void** ptrsIn, int numPtrs, int blockSize)
 }
 }   // namespace ns_hkThreadMemory_blockFreeBatch
 
-// @f4 0x141e21210
+// @f4 0x141e21210  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:62
 namespace ns_hkThreadMemory_ctor {
 extern const char hkThreadMemory_vftable;
 
@@ -257,7 +257,7 @@ hkThreadMemory* hkThreadMemory_ctor(hkThreadMemory* self)
 }
 }   // namespace ns_hkThreadMemory_ctor
 
-// @f4 0x141e21270
+// @f4 0x141e21270  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:68
 namespace ns_hkThreadMemory_ctor_hkMemoryAllocator {
 class hkMemoryAllocator;
 extern const char hkThreadMemory_vftable;
@@ -293,7 +293,7 @@ hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, hkMe
 }
 }   // namespace ns_hkThreadMemory_ctor_hkMemoryAllocator
 
-// @f4 0x141e212e0
+// @f4 0x141e212e0  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:124
 namespace ns_hkThreadMemory_setMemory {
 class hkMemoryAllocator;
 struct hkThreadMemory;
@@ -319,7 +319,7 @@ void hkThreadMemory::setMemory(hkMemoryAllocator* memoryInstance, int maxNumElem
 }
 }   // namespace ns_hkThreadMemory_setMemory
 
-// @f4 0x141e21300
+// @f4 0x141e21300  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:138
 namespace ns_hkThreadMemory_releaseCachedMemory {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -351,7 +351,7 @@ void hkThreadMemory_releaseCachedMemory(hkThreadMemory* object)
 }
 }   // namespace ns_hkThreadMemory_releaseCachedMemory
 
-// @f4 0x141e21350
+// @f4 0x141e21350  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:112
 namespace ns_hkThreadMemory_getCachedSizeUnchecked {
 // src: PC_PDB_2019 (class name and member names; layout from the pack)
 class hkThreadMemory : public hkMemoryAllocator {
@@ -387,7 +387,7 @@ hk_size_t hkThreadMemory::getCachedSizeUnchecked()
 }
 }   // namespace ns_hkThreadMemory_getCachedSizeUnchecked
 
-// @f4 0x141e213c0
+// @f4 0x141e213c0  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:75
 namespace ns_hkThreadMemory_getMemoryStatistics {
 
 class hkThreadMemory : public hkMemoryAllocator
@@ -423,7 +423,7 @@ void hkThreadMemory::getMemoryStatistics(MemoryStatistics& u) const
 }
 }   // namespace ns_hkThreadMemory_getMemoryStatistics
 
-// @f4 0x141e21460
+// @f4 0x141e21460  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:279
 
 struct hkThreadMemory : hkMemoryAllocator
 {
@@ -464,7 +464,7 @@ int hkThreadMemory::getAllocatedSize(void const* obj, int numBytes) const
     return m_memory->getAllocatedSize(obj, numBytes);
 }
 
-// @f4 0x141e214c0
+// @f4 0x141e214c0  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:150
 namespace ns_hkThreadMemory_onRowEmpty {
 // Havok 2014.1 hkThreadMemory.h
 class hkThreadMemory : public hkMemoryAllocator
@@ -533,7 +533,7 @@ void* hkThreadMemory::onRowEmpty(int rowIndex)
 }
 }   // namespace ns_hkThreadMemory_onRowEmpty
 
-// @f4 0x141e21570
+// @f4 0x141e21570  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:174
 namespace ns_hkThreadMemory_onRowFull {
 // Havok 2014.1 hkThreadMemory.h
 class hkThreadMemory : public hkMemoryAllocator
@@ -621,7 +621,7 @@ void hkThreadMemory::onRowFull(int rowIndex, void* p)
 }
 }   // namespace ns_hkThreadMemory_onRowFull
 
-// @f4 0x141e21680
+// @f4 0x141e21680  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:207
 namespace ns_hkThreadMemory_clearRow {
 // Havok's per-thread small-block cache: returns every cached block of one size row to the parent allocator.
 
@@ -687,7 +687,7 @@ void hkThreadMemory::clearRow(int rowIndex)
 }
 }   // namespace ns_hkThreadMemory_clearRow
 
-// @f4 0x141e21730
+// @f4 0x141e21730  Havok/common/base/memory/allocator/thread/hkThreadMemory.cpp:92
 namespace ns_hkThreadMemory_initLookupTables {
 // Per-thread small-block memory: free lists per size row plus the size/row lookup tables.
 class hkMemoryAllocator;
@@ -767,14 +767,14 @@ void hkThreadMemory::initLookupTables()
 }
 }   // namespace ns_hkThreadMemory_initLookupTables
 
-// @f4 0x141e21990
+// @f4 0x141e21990  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // The smaller of two integers.
 int32_t hkMath_min2_int_int_hkThreadMemory(int32_t a, int32_t b)
 {
     return a < b ? a : b;
 }
 
-// @f4 0x141e219a0
+// @f4 0x141e219a0  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:40
 void** hkThreadMemory_FreeList_ctor(void** apThis)
 {
 	apThis[0] = 0;
@@ -782,7 +782,7 @@ void** hkThreadMemory_FreeList_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x141e219b0
+// @f4 0x141e219b0  Havok/common/base/memory/allocator/thread/hkThreadMemory.inl:30
 // Reference: FNV hkpconstraintatomutil.cpp bucket thresholds. Target returns ordinal and breaks on unsupported size.
 int hkThreadMemory_constSizeToRow(int size){
 if(size<=16)return 1;
@@ -804,7 +804,7 @@ if(size<=8192)return 16;
 __debugbreak();return -1;
 }
 
-// @f4 0x141e21a90
+// @f4 0x141e21a90  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:49
 namespace ns_hkThreadMemory_FreeList_get {
 struct FreeList {
     void** head;
@@ -825,7 +825,7 @@ void** FreeList::get()
 }
 }   // namespace ns_hkThreadMemory_FreeList_get
 
-// @f4 0x141e21ab0
+// @f4 0x141e21ab0  Havok/common/base/memory/allocator/thread/hkThreadMemory.inl:10
 struct LookupTable
 {
     uint8_t unk000[0x16c];
@@ -847,7 +847,7 @@ int hkThreadMemory_getRow(LookupTable* table, int index)
     }
 }
 
-// @f4 0x141e21af0
+// @f4 0x141e21af0  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:42
 // A node of an intrusive singly linked list: the link is its first member.
 struct ListNode
 {
@@ -871,7 +871,7 @@ void NodeStack::hkThreadMemory_FreeList_put(ListNode* a_node)
 	m_head = a_node;
 }
 
-// @f4 0x141e21b00
+// @f4 0x141e21b00  Havok/common/base/memory/allocator/thread/hkThreadMemory.inl:25
 namespace ns_hkThreadMemory_rowToSize {
 struct hkThreadMemory
 {

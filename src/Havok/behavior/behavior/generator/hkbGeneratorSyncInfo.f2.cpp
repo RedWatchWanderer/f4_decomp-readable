@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418bbe20
+// @f4 0x1418bbe20  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:157
 class hkbGeneratorSyncInfo
 {
 public:
@@ -151,7 +151,7 @@ void hkbGeneratorSyncInfo::computeLocalTimeFromOther(const hkbGeneratorSyncInfo&
     }
 }
 
-// @f4 0x1418bc230
+// @f4 0x1418bc230  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:256
 float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float localTime,float endTime,float startTime)
 {
   float value1;

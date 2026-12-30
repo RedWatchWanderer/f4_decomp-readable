@@ -11,7 +11,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c408d0
+// @f4 0x141c408d0  gamebryo/corelibs/nianimation/NiPathController.cpp:726
 namespace ns_NiPathController_IsEqual {
 // src: PC_PDB_2019 0x141c408d0
 // NiPathController equality: the controller base state has to agree, the path and the
@@ -103,7 +103,7 @@ bool NiPathController::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiPathController_IsEqual
 
-// @f4 0x141c41e90
+// @f4 0x141c41e90  gamebryo/corelibs/nianimation/NiPathController.cpp:181
 namespace ns_NiPathController_GetPercentLoc {
 struct NiPoint3 {
   float x, y, z;
@@ -185,7 +185,7 @@ void NiPathController_GetPercentLoc(NiPathController *controller, float fPercent
 }
 }   // namespace ns_NiPathController_GetPercentLoc
 
-// @f4 0x141c420e0
+// @f4 0x141c420e0  gamebryo/corelibs/nianimation/NiPathController.cpp:253
 namespace ns_NiPathController_GetLoc {
 class NiPosKey {
 public:
@@ -275,7 +275,7 @@ void NiPathController::GetLoc(float fTime, unsigned &uiI1, unsigned &uiI2, float
 }
 }   // namespace ns_NiPathController_GetLoc
 
-// @f4 0x141c42280
+// @f4 0x141c42280  gamebryo/corelibs/nianimation/NiPathController.cpp:524
 namespace ns_NiPathController_PathSpeed {
 // src: PC_PDB_2019 0x141c42280
 
@@ -350,7 +350,7 @@ float NiPathController::PathSpeed(int iI0, int iI1, float fTime) const
 }
 }   // namespace ns_NiPathController_PathSpeed
 
-// @f4 0x141c42300
+// @f4 0x141c42300  gamebryo/corelibs/nianimation/NiPathController.cpp:543
 namespace ns_NiPathController_PathLength {
 // src: PC_PDB_2019 0x141c42300
 
@@ -436,7 +436,7 @@ float NiPathController::PathLength(int iI0, int iI1, float fTime) const
 }
 }   // namespace ns_NiPathController_PathLength
 
-// @f4 0x142af1af0
+// @f4 0x142af1af0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPathController;
@@ -452,7 +452,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPathController()
     ISQRT_ADDITIVE_CONSTANT_NiPathController = result;
 }
 
-// @f4 0x142af1b10
+// @f4 0x142af1b10  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

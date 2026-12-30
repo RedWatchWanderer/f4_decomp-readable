@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <string.h>
 
-// @f4 0x142040910
+// @f4 0x142040910  Scaleform/kernel/SF_System.cpp:81
 namespace ns_Scaleform_System_Destroy {
 struct SysAllocBase {
     virtual void unk00();
@@ -31,7 +31,7 @@ void Scaleform_System_Destroy()
 }
 }   // namespace ns_Scaleform_System_Destroy
 
-// @f4 0x142040960
+// @f4 0x142040960  Scaleform/kernel/SF_System.cpp:55
 namespace ns_Scaleform_System_Init_MemoryHeap {
 struct SysAllocBase;
 

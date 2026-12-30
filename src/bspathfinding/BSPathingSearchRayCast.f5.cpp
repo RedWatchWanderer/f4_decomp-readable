@@ -23,7 +23,7 @@
 #include "types/BSPathingNode.h"
 #include "types/MovementMessage.h"
 
-// @f4 0x142555720
+// @f4 0x142555720  bspathfinding/BSPathingSearchRayCast.cpp:68
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -341,7 +341,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1425560c0
+// @f4 0x1425560c0  bspathfinding/BSPathingSearchRayCast.cpp:256
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

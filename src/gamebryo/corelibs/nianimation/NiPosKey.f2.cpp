@@ -5,7 +5,7 @@
 #include <math.h>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c2e680
+// @f4 0x141c2e680  gamebryo/corelibs/nianimation/NiPosKey.cpp:135
 namespace ns_NiPosKey_Equal {
 
 class NiPosKey : public NiAnimationKey
@@ -27,7 +27,7 @@ bool NiPosKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 }
 }   // namespace ns_NiPosKey_Equal
 
-// @f4 0x141c2e6f0
+// @f4 0x141c2e6f0  gamebryo/corelibs/nianimation/NiPosKey.cpp:44
 namespace ns_NiPosKey_GenInterp {
 extern float real_ff7fffff;
 
@@ -102,7 +102,7 @@ NiPoint3 NiPosKey::GenInterp(float fTime, NiPosKey* pkKeys,
 }
 }   // namespace ns_NiPosKey_GenInterp
 
-// @f4 0x141c2e8f0
+// @f4 0x141c2e8f0  gamebryo/corelibs/nianimation/NiPosKey.cpp:148
 namespace ns_NiPosKey_CoordinateFrame {
 struct NiPoint3 {
   float x, y, z;

@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "enums/BSContainer.h"
 
-// @f4 0x140e290b0
+// @f4 0x140e290b0  game/ai/AIProcess.cpp:2700
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
 // real_45610000 over the value of global 0x3a (TESForm_GetFormByNumericID; value at +0x30). The current hour comes from the
 // calendar in BSTSingletonSDMBase_pinstanceS_Calendar (Calendar_GetHour). Real names unknown.
@@ -41,7 +41,7 @@ float Timer::GetElapsed() const
     return (real_45610000 / global->value) * (now - startHour);
 }
 
-// @f4 0x140e33a70
+// @f4 0x140e33a70  game/ai/AIProcess.cpp:3214
 struct Heap;
 extern Heap MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

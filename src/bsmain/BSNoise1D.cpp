@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141cd3650
+// @f4 0x141cd3650  bsmain/BSNoise1D.cpp:39
 extern bool bready;
 extern int ipermutation[514];
 extern float fg1[514];

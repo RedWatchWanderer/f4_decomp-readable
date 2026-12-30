@@ -24,7 +24,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/PathingRequestSafeStraightLine.h"
 
-// @f4 0x14078d480
+// @f4 0x14078d480  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:54
 namespace ns_NavMeshSearchSLPoint_FindStraightLinePath {
 class BSPathingAvoidNodeArray;
 class BSTSmallArrayHeapAllocatorCore;
@@ -254,7 +254,7 @@ bool NavMeshSearchSLPoint::FindStraightLinePath(BSFastNavmeshTriLocation &arStar
 }
 }   // namespace ns_NavMeshSearchSLPoint_FindStraightLinePath
 
-// @f4 0x14078d980
+// @f4 0x14078d980  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:278
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

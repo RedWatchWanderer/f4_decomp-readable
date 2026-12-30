@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a9df50
+// @f4 0x141a9df50  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:19
 namespace ns_hkVdbCommandWriter_ctor {
 class hkMemoryAllocator
 {
@@ -50,7 +50,7 @@ hkVdbCommandWriter::hkVdbCommandWriter(hkStreamWriter* writer, unsigned char com
 }
 }   // namespace ns_hkVdbCommandWriter_ctor
 
-// @f4 0x141a9e170
+// @f4 0x141a9e170  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:70
 namespace ns_hkVdbCommandWriter_writeCommand {
 // src: PC_PDB_2019 0x141a9e170
 // Minimal stand-ins for the Havok types used by hkVdbCommandWriter::writeCommand.

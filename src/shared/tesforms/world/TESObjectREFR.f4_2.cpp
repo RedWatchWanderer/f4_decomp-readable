@@ -19,7 +19,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1403fa2b0
+// @f4 0x1403fa2b0  shared/tesforms/world/TESObjectREFR.cpp:19426
 namespace ns_TESObjectREFR_RemoveStolenItems {
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
@@ -423,7 +423,7 @@ void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
 }
 }   // namespace ns_TESObjectREFR_RemoveStolenItems
 
-// @f4 0x1403fa9c0
+// @f4 0x1403fa9c0  shared/tesforms/world/TESObjectREFR.cpp:23474
 namespace ns_TESObjectREFR_PayGoldToContainer {
 class TESBoundObject; // src: PDB 1.10.155
 
@@ -652,7 +652,7 @@ void TESObjectREFR::PayGoldToContainer(TESObjectREFR* apRef, int aiAmount)
 }
 }   // namespace ns_TESObjectREFR_PayGoldToContainer
 
-// @f4 0x1403faaa0
+// @f4 0x1403faaa0  shared/tesforms/world/TESObjectREFR.cpp:18959
 namespace ns_TESObjectREFR_RemoveOutfitItems {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -802,7 +802,7 @@ void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
 }
 }   // namespace ns_TESObjectREFR_RemoveOutfitItems
 
-// @f4 0x1403fd5a0
+// @f4 0x1403fd5a0  shared/tesforms/world/TESObjectREFR.cpp:17182
 namespace ns_TESObjectREFR_RemoveAllFromLeveledItem {
 class TESForm;
 struct TBO_InstanceData {
@@ -1094,7 +1094,7 @@ void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
 }
 }   // namespace ns_TESObjectREFR_RemoveAllFromLeveledItem
 
-// @f4 0x1403fe8d0
+// @f4 0x1403fe8d0  shared/tesforms/world/TESObjectREFR.cpp:17833
 namespace ns_TESObjectREFR_RemoveMostValuableItem {
 class TESBoundObject;
 class TESObjectREFR;
@@ -1478,7 +1478,7 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
 }
 }   // namespace ns_TESObjectREFR_RemoveMostValuableItem
 
-// @f4 0x140428930
+// @f4 0x140428930  shared/tesforms/world/TESObjectREFR.cpp:20028
 namespace ns_InventoryScoringFunctor_operator_call {
 class BGSInventoryItem;
 // src: PC_PDB_2019 0x140428930

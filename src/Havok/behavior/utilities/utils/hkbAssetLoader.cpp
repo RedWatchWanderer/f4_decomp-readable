@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x1418a99c0
+// @f4 0x1418a99c0  Havok/behavior/utilities/utils/hkbAssetLoader.cpp:13
 namespace ns_hkbAssetLoader_loadUniqueAsset {
 struct hkbAssetLoader {
     virtual void s0();
@@ -23,7 +23,7 @@ void hkbAssetLoader_loadUniqueAsset(__int64 self)
 }
 }   // namespace ns_hkbAssetLoader_loadUniqueAsset
 
-// @f4 0x1418a99d0
+// @f4 0x1418a99d0  Havok/behavior/utilities/utils/hkbAssetLoader.cpp:22
 namespace ns_hkbAssetLoader_unloadUniqueAsset {
 struct hkbAssetLoader {
     virtual void s0();

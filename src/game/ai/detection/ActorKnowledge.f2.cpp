@@ -1,7 +1,7 @@
 // Functions of game/ai/detection/ActorKnowledge in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140f5d620
+// @f4 0x140f5d620  game/ai/detection/ActorKnowledge.cpp:180
 namespace ns_ActorKnowledge_RequestDetectionState {
 // Returns the request's cached result (+0x28), asking the manager in pDetectionManager (DetectionManager_QueueDetectionRequest) to refresh it
 // when there is none, or when the request has no fixed time (+0x4c == -FLT_MAX) and the result is older than the
@@ -68,7 +68,7 @@ Result* Request::GetResult(int aePriority)
 }
 }   // namespace ns_ActorKnowledge_RequestDetectionState
 
-// @f4 0x140f5dad0
+// @f4 0x140f5dad0  game/ai/detection/ActorKnowledge.cpp:354
 extern float real_ff7fffff;
 extern void* pDetectionManager;
 

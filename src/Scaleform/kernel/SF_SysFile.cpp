@@ -45,7 +45,7 @@ int storeAttributeValue(void *parser, const ENCODING *enc, unsigned char isCdata
 }
 }   // namespace f4m_14235a2a0
 
-// @f4 0x14235e7f0
+// @f4 0x14235e7f0  Scaleform/kernel/SF_SysFile.cpp:92
 extern "C" {
     extern void* Scaleform_RefCountImplCore_vftable;
     extern float Scaleform_SysFile_vftable;
@@ -158,7 +158,7 @@ extern "C" UnopenedFile* Scaleform_UnopenedFile_scalar_deleting_dtor(UnopenedFil
 }
 }   // namespace ns_Scaleform_UnopenedFile_scalar_deleting_dtor
 
-// @f4 0x14235e9e0
+// @f4 0x14235e9e0  Scaleform/kernel/SF_File.h:319
 namespace ns_Scaleform_DelegatedFile_BytesAvailable {
 // Scaleform_DelegatedFile_BytesAvailable: calls virtual function 12 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -193,11 +193,11 @@ void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 }
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
-// @f4 0x14235e9f0
+// @f4 0x14235e9f0  Scaleform/kernel/SF_SysFile.cpp:54
 // Returns zero.
 int Scaleform_UnopenedFile_BytesAvailable() { return 0; }
 
-// @f4 0x14235ea00
+// @f4 0x14235ea00  Scaleform/kernel/SF_File.h:328
 namespace ns_Scaleform_DelegatedFile_ChangeSize {
 struct File {
     virtual void a0();
@@ -227,14 +227,14 @@ struct DelegatedFile {
 void Scaleform_DelegatedFile_ChangeSize(DelegatedFile* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_DelegatedFile_ChangeSize
 
-// @f4 0x14235ea10
+// @f4 0x14235ea10  Scaleform/kernel/SF_SysFile.cpp:59
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_ChangeSize()
 {
     return false;
 }
 
-// @f4 0x14235ea20
+// @f4 0x14235ea20  Scaleform/kernel/SF_File.h:332
 // The object reached through the field at 0x10 is polymorphic; the call is made
 // through vtable slot 0x98 (index 19).
 struct ForwardTarget {
@@ -271,7 +271,7 @@ void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
     holder->target->forward();
 }
 
-// @f4 0x14235ea30
+// @f4 0x14235ea30  Scaleform/kernel/SF_SysFile.cpp:142
 namespace ns_Scaleform_SysFile_Close {
 extern const void* const Scaleform_UnopenedFile_vftable[];   // Scaleform::UnopenedFile vtable
 
@@ -387,21 +387,21 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_SysFile_Close
 
-// @f4 0x14235eac0
+// @f4 0x14235eac0  Scaleform/kernel/SF_SysFile.cpp:61
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_Close()
 {
     return false;
 }
 
-// @f4 0x14235ead0
+// @f4 0x14235ead0  Scaleform/kernel/SF_SysFile.cpp:62
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_CloseCancel()
 {
     return false;
 }
 
-// @f4 0x14235eae0
+// @f4 0x14235eae0  Scaleform/kernel/SF_File.h:329
 namespace ns_Scaleform_DelegatedFile_CopyFromStream {
 struct File {
     virtual void a0();
@@ -432,13 +432,13 @@ struct DelegatedFile {
 void Scaleform_DelegatedFile_CopyFromStream(DelegatedFile* self) { self->pFile->target(); }
 }   // namespace ns_Scaleform_DelegatedFile_CopyFromStream
 
-// @f4 0x14235eaf0
+// @f4 0x14235eaf0  Scaleform/kernel/SF_SysFile.cpp:60
 int Scaleform_UnopenedFile_CopyFromStream()
 {
     return -1;
 }
 
-// @f4 0x14235eb00
+// @f4 0x14235eb00  Scaleform/kernel/SF_File.h:321
 namespace ns_Scaleform_DelegatedFile_Flush {
 // Scaleform_DelegatedFile_Flush: calls virtual function 13 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -474,14 +474,14 @@ void DelegatedFile::Scaleform_DelegatedFile_Flush()
 }
 }   // namespace ns_Scaleform_DelegatedFile_Flush
 
-// @f4 0x14235eb10
+// @f4 0x14235eb10  Scaleform/kernel/SF_SysFile.cpp:55
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_Flush()
 {
     return false;
 }
 
-// @f4 0x14235eb20
+// @f4 0x14235eb20  Scaleform/kernel/SF_File.h:311
 namespace ns_Scaleform_DelegatedFile_GetErrorCode {
 // Scaleform_DelegatedFile_GetErrorCode: calls virtual function 8 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -512,7 +512,7 @@ void DelegatedFile::Scaleform_DelegatedFile_GetErrorCode()
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetErrorCode
 
-// @f4 0x14235eb30
+// @f4 0x14235eb30  Scaleform/kernel/SF_SysFile.cpp:131
 struct VirtualObject
 {
     virtual void unknown000();
@@ -540,14 +540,14 @@ uint32_t Scaleform_SysFile_GetErrorCode(Container* container)
     return 0x1001;
 }
 
-// @f4 0x14235eb50
+// @f4 0x14235eb50  Scaleform/kernel/SF_SysFile.cpp:48
 // Returns the fixed value 0x1001; what the value means is not known yet.
 int Scaleform_UnopenedFile_GetErrorCode()
 {
     return 0x1001;
 }
 
-// @f4 0x14235eb60
+// @f4 0x14235eb60  Scaleform/kernel/SF_File.h:296
 namespace ns_Scaleform_DelegatedFile_GetFilePath {
 // Scaleform_DelegatedFile_GetFilePath: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -571,15 +571,15 @@ void DelegatedFile::Scaleform_DelegatedFile_GetFilePath()
 }
 }   // namespace ns_Scaleform_DelegatedFile_GetFilePath
 
-// @f4 0x14235eb70
+// @f4 0x14235eb70  Scaleform/kernel/SF_SysFile.cpp:35
 // Returns zero.
 int Scaleform_UnopenedFile_GetFilePath() { return 0; }
 
-// @f4 0x14235eb80
+// @f4 0x14235eb80  Scaleform/kernel/SF_SysFile.cpp:44
 // Returns zero.
 int Scaleform_UnopenedFile_GetLength() { return 0; }
 
-// @f4 0x14235eb90
+// @f4 0x14235eb90  Scaleform/kernel/SF_File.h:299
 namespace ns_Scaleform_DelegatedFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
 struct File {
@@ -603,7 +603,7 @@ bool DelegatedFile::Scaleform_DelegatedFile_IsValid() const
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsValid
 
-// @f4 0x14235ebc0
+// @f4 0x14235ebc0  Scaleform/kernel/SF_SysFile.cpp:138
 namespace ns_Scaleform_SysFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
 struct File {
@@ -627,14 +627,14 @@ bool SysFile::Scaleform_SysFile_IsValid() const
 }
 }   // namespace ns_Scaleform_SysFile_IsValid
 
-// @f4 0x14235ebf0
+// @f4 0x14235ebf0  Scaleform/kernel/SF_SysFile.cpp:38
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_IsValid()
 {
     return false;
 }
 
-// @f4 0x14235ec00
+// @f4 0x14235ec00  Scaleform/kernel/SF_File.h:300
 namespace ns_Scaleform_DelegatedFile_IsWritable {
 // Scaleform_DelegatedFile_IsWritable: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -660,18 +660,18 @@ void DelegatedFile::Scaleform_DelegatedFile_IsWritable()
 }
 }   // namespace ns_Scaleform_DelegatedFile_IsWritable
 
-// @f4 0x14235ec10
+// @f4 0x14235ec10  Scaleform/kernel/SF_SysFile.cpp:39
 // Always false (a trivial override).
 bool Scaleform_UnopenedFile_IsWritable()
 {
     return false;
 }
 
-// @f4 0x14235ec20
+// @f4 0x14235ec20  Scaleform/kernel/SF_SysFile.cpp:45
 // Returns zero.
 int Scaleform_UnopenedFile_LGetLength() { return 0; }
 
-// @f4 0x14235ec30
+// @f4 0x14235ec30  Scaleform/kernel/SF_File.h:325
 namespace ns_Scaleform_DelegatedFile_LSeek {
 // Scaleform_DelegatedFile_LSeek: calls virtual function 15 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -709,14 +709,14 @@ void DelegatedFile::Scaleform_DelegatedFile_LSeek()
 }
 }   // namespace ns_Scaleform_DelegatedFile_LSeek
 
-// @f4 0x14235ec40
+// @f4 0x14235ec40  Scaleform/kernel/SF_SysFile.cpp:57
 // Returns the not-found marker used by the lookups of this file.
 int64_t Scaleform_UnopenedFile_LSeek(void)
 {
     return -1;
 }
 
-// @f4 0x14235ec50
+// @f4 0x14235ec50  Scaleform/kernel/SF_File.h:304
 namespace ns_Scaleform_DelegatedFile_LTell {
 // Scaleform_DelegatedFile_LTell: calls virtual function 5 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -744,11 +744,11 @@ void DelegatedFile::Scaleform_DelegatedFile_LTell()
 }
 }   // namespace ns_Scaleform_DelegatedFile_LTell
 
-// @f4 0x14235ec60
+// @f4 0x14235ec60  Scaleform/kernel/SF_SysFile.cpp:43
 // Returns zero.
 int Scaleform_UnopenedFile_LTell() { return 0; }
 
-// @f4 0x14235ec70
+// @f4 0x14235ec70  Scaleform/kernel/SF_SysFile.cpp:100
 namespace ns_Scaleform_SysFile_Open {
 // Scaleform's global heap: slot 10 allocates.  src: modding community (Scaleform::MemoryHeap)
 class MemoryHeap {
@@ -829,13 +829,13 @@ bool SysFile::Open(void* path, int flags, int mode)
 }
 }   // namespace ns_Scaleform_SysFile_Open
 
-// @f4 0x14235ed80
+// @f4 0x14235ed80  Scaleform/kernel/SF_SysFile.cpp:52
 int Scaleform_UnopenedFile_Read()
 {
     return -1;
 }
 
-// @f4 0x14235ed90
+// @f4 0x14235ed90  Scaleform/kernel/SF_File.h:324
 namespace ns_Scaleform_DelegatedFile_Seek {
 // Scaleform_DelegatedFile_Seek: calls virtual function 14 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -872,14 +872,14 @@ void DelegatedFile::Scaleform_DelegatedFile_Seek()
 }
 }   // namespace ns_Scaleform_DelegatedFile_Seek
 
-// @f4 0x14235eda0
+// @f4 0x14235eda0  Scaleform/kernel/SF_SysFile.cpp:56
 // Always returns -1.
 int32_t Scaleform_UnopenedFile_Seek()
 {
     return -1;
 }
 
-// @f4 0x14235edb0
+// @f4 0x14235edb0  Scaleform/kernel/SF_File.h:317
 namespace ns_Scaleform_DelegatedFile_SkipBytes {
 // Scaleform_DelegatedFile_SkipBytes: calls virtual function 11 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -913,11 +913,11 @@ void DelegatedFile::Scaleform_DelegatedFile_SkipBytes()
 }
 }   // namespace ns_Scaleform_DelegatedFile_SkipBytes
 
-// @f4 0x14235edc0
+// @f4 0x14235edc0  Scaleform/kernel/SF_SysFile.cpp:53
 // Returns zero.
 int Scaleform_UnopenedFile_SkipBytes() { return 0; }
 
-// @f4 0x14235edd0
+// @f4 0x14235edd0  Scaleform/kernel/SF_File.h:303
 namespace ns_Scaleform_DelegatedFile_Tell {
 // Scaleform_DelegatedFile_Tell: calls virtual function 4 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -944,11 +944,11 @@ void DelegatedFile::Scaleform_DelegatedFile_Tell()
 }
 }   // namespace ns_Scaleform_DelegatedFile_Tell
 
-// @f4 0x14235ede0
+// @f4 0x14235ede0  Scaleform/kernel/SF_SysFile.cpp:42
 // Returns zero.
 int Scaleform_UnopenedFile_Tell() { return 0; }
 
-// @f4 0x14235edf0
+// @f4 0x14235edf0  Scaleform/kernel/SF_SysFile.cpp:51
 int Scaleform_UnopenedFile_Write()
 {
     return -1;

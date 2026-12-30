@@ -4,13 +4,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df1430
+// @f4 0x141df1430  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:124
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjectBSIStateManagerModifierBSiStateData()
 {
 }
 
-// @f4 0x141df1440
+// @f4 0x141df1440  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:171
 namespace ns_finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener {
 extern unsigned char BSIStateManagerModifier_BSIStateManagerStateListener_vftable[];
 
@@ -23,7 +23,7 @@ void finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener(uint6
 }
 }   // namespace ns_finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener
 
-// @f4 0x141df1460
+// @f4 0x141df1460  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:177
 namespace ns_cleanupLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener {
 struct BSIStateManagerStateListener
 {
@@ -39,7 +39,7 @@ void BSIStateManagerStateListener::cleanupLoadedObjectBSIStateManagerModifierBSI
 }
 }   // namespace ns_cleanupLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener
 
-// @f4 0x141df1470
+// @f4 0x141df1470  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:181
 namespace ns_getVtableBSIStateManagerModifierBSIStateManagerStateListener {
 // src: reasoned name
 
@@ -51,7 +51,7 @@ void* getVtableBSIStateManagerModifierBSIStateManagerStateListener()
 }
 }   // namespace ns_getVtableBSIStateManagerModifierBSIStateManagerStateListener
 
-// @f4 0x141df1480
+// @f4 0x141df1480  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:285
 void BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
 void finishLoadedObjectBSIStateManagerModifier(void* apThis)
@@ -60,7 +60,7 @@ void finishLoadedObjectBSIStateManagerModifier(void* apThis)
 		BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df14a0
+// @f4 0x141df14a0  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:291
 namespace ns_cleanupLoadedObjectBSIStateManagerModifier {
 struct BSIStateManagerModifier
 {
@@ -76,7 +76,7 @@ void BSIStateManagerModifier::cleanupLoadedObjectBSIStateManagerModifier()
 }
 }   // namespace ns_cleanupLoadedObjectBSIStateManagerModifier
 
-// @f4 0x141df14b0
+// @f4 0x141df14b0  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:295
 namespace ns_getVtableBSIStateManagerModifier {
 // Stack workspace BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag initialises in place; 0x98 bytes, first slot holds the
 // object's vtable pointer after construction.  src: layout from the constructor's stores.
@@ -112,7 +112,7 @@ void* getVtableBSIStateManagerModifier()
 }
 }   // namespace ns_getVtableBSIStateManagerModifier
 
-// @f4 0x141df1520
+// @f4 0x141df1520  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.h:77
 namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -162,7 +162,7 @@ void* DeleteBSIStateManagerModifierBSIStateManagerStateListener(void* object, ui
 }
 }   // namespace ns_BSIStateManagerModifier_BSIStateManagerStateListener_scalar_deleting_dtor
 
-// @f4 0x142b072a0
+// @f4 0x142b072a0  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:161
 namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerClass {
 struct hkClass;
 struct hkClassMember;
@@ -185,7 +185,7 @@ void init_BSIStateManagerModifierBSIStateManagerStateListenerClass()
 }
 }   // namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerClass
 
-// @f4 0x142b07310
+// @f4 0x142b07310  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:203
 namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo {
 extern const char* BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo;
 extern const char* BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo_m_scopedName;
@@ -209,7 +209,7 @@ void init_BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo()
 }
 }   // namespace ns_init_BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo
 
-// @f4 0x142b07370
+// @f4 0x142b07370  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:114
 namespace ns_init_BSIStateManagerModifierBSiStateDataClass {
 extern unsigned char BSIStateManagerModifier_BSiStateDataClass_Members[];
 extern unsigned char BSIStateManagerModifierBSiStateData_Default[];
@@ -223,7 +223,7 @@ void init_BSIStateManagerModifierBSiStateDataClass()
 }
 }   // namespace ns_init_BSIStateManagerModifierBSiStateDataClass
 
-// @f4 0x142b073e0
+// @f4 0x142b073e0  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:275
 extern unsigned char BSIStateManagerModifier_Default[];
 extern unsigned char BSIStateManagerModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -236,7 +236,7 @@ void init_BSIStateManagerModifierClass()
     hkClass_ctor(BSIStateManagerModifierClass, "BSIStateManagerModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSIStateManagerModifier_Members, 3, BSIStateManagerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b07450
+// @f4 0x142b07450  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:317
 namespace ns_init_BSIStateManagerModifierTypeInfo {
 struct HavokTypeInfo
 {

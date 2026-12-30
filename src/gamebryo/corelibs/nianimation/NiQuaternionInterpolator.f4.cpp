@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRotData.h"
 
-// @f4 0x141c433a0
+// @f4 0x141c433a0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:234
 namespace ns_NiQuaternionInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -101,7 +101,7 @@ NiObject* NiQuaternionInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiQuaternionInterpolator_CreateClone
 
-// @f4 0x141c43cf0
+// @f4 0x141c43cf0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:183
 namespace ns_NiQuaternionInterpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c43cf0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

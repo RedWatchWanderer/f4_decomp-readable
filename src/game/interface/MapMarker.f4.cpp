@@ -15,7 +15,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/ParentSpaceNode.h"
 
-// @f4 0x140af8790
+// @f4 0x140af8790  game/interface/MapMarker.cpp:55
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_MapMarker_GetTrackingRef {
 // The checkParents closure of GetTrackingRef, written out as the closure type the compiler generates: its one reference capture and its call operator.
@@ -334,7 +334,7 @@ ObjectHandle MapMarker::GetTrackingRef(ObjectHandle ahTarget, const TeleportPath
 }   // namespace ns_MapMarker_GetTrackingRef
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140af9200
+// @f4 0x140af9200  game/interface/MapMarker.cpp:33
 namespace ns_MapMarker_CreatePlayerMarker {
 // src: PC_PDB_2019 0x140af9200
 
@@ -423,7 +423,7 @@ void MapMarker::CreatePlayerMarker()
 }
 }   // namespace ns_MapMarker_CreatePlayerMarker
 
-// @f4 0x140af9300
+// @f4 0x140af9300  game/interface/MapMarker.cpp:65
 namespace ns_MapMarker_lambda_4960f988_operator_call {
 class TESWorldSpace;
 

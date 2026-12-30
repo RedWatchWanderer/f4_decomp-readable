@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141bdba60
+// @f4 0x141bdba60  gamebryo/corelibs/nicollision/NiPick.cpp:125
 class NiPick {
 public:
     class Record {

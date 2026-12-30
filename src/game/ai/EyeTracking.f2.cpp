@@ -50,7 +50,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "NiAVObject.h"
 
-// @f4 0x1409bdf80
+// @f4 0x1409bdf80  game/ai/EyeTracking.cpp:122
 namespace ns_GetSinAndReciprocalFromSetting {
 extern "C" float sinf_2(float x);
 extern "C" float DEG_TO_RAD_EyeTracking;
@@ -69,7 +69,7 @@ extern "C" void GetSinAndReciprocalFromSetting(void* arSetting, float* apValue, 
 }
 }   // namespace ns_GetSinAndReciprocalFromSetting
 
-// @f4 0x1409bdfd0
+// @f4 0x1409bdfd0  game/ai/EyeTracking.cpp:129
 extern "C" float sinf_2(float x);
 
 extern "C" float DEG_TO_RAD_EyeTracking;
@@ -89,7 +89,7 @@ extern "C" void UpdateEyeUpMaximumAngleConstants(void* self)
     }
 }
 
-// @f4 0x1409be030
+// @f4 0x1409be030  game/ai/EyeTracking.cpp:134
 namespace ns_UpdateEyeDownMaximumAngleConstants {
 extern "C" float sinf_2(float x);
 
@@ -111,7 +111,7 @@ extern "C" void UpdateEyeDownMaximumAngleConstants(void* arSetting)
 }
 }   // namespace ns_UpdateEyeDownMaximumAngleConstants
 
-// @f4 0x1409be090
+// @f4 0x1409be090  game/ai/EyeTracking.cpp:139
 namespace ns_UpdateEyeLeftRightMaximumAngleConstants {
 extern "C" float sinf_2(float x);
 
@@ -133,7 +133,7 @@ extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* arSetting)
 }
 }   // namespace ns_UpdateEyeLeftRightMaximumAngleConstants
 
-// @f4 0x1409be130
+// @f4 0x1409be130  game/ai/EyeTracking.cpp:154
 namespace ns_UpdateMinTimeOnTargetBeforeSaccade {
 extern SettingT<GameSettingCollection> fEyeMaxTimeOnTargetBeforeSaccade;
 extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
@@ -152,7 +152,7 @@ void UpdateEyeMinTimeOnTargetBeforeSaccadeConstants(const Setting& arSetting)
 }
 }   // namespace ns_UpdateMinTimeOnTargetBeforeSaccade
 
-// @f4 0x1409be180
+// @f4 0x1409be180  game/ai/EyeTracking.cpp:159
 namespace ns_UpdateMaxTimeOnTargetBeforeSaccade {
 extern SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade;
 extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
@@ -171,7 +171,7 @@ void UpdateEyeMaxTimeOnTargetBeforeSaccadeConstants(const Setting& arSetting)
 }
 }   // namespace ns_UpdateMaxTimeOnTargetBeforeSaccade
 
-// @f4 0x1409be1d0
+// @f4 0x1409be1d0  game/ai/EyeTracking.cpp:164
 namespace ns_UpdateMinTimeOnSaccadeBeforeTransition {
 extern SettingT<GameSettingCollection> fEyeMaxTimeOnSaccadeBeforeTransition;
 extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
@@ -190,7 +190,7 @@ void UpdateEyeMinTimeOnSaccadeBeforeTransitionConstants(const Setting& arSetting
 }
 }   // namespace ns_UpdateMinTimeOnSaccadeBeforeTransition
 
-// @f4 0x1409be220
+// @f4 0x1409be220  game/ai/EyeTracking.cpp:169
 namespace ns_UpdateMaxTimeOnSaccadeBeforeTransition {
 extern SettingT<GameSettingCollection> fEyeMinTimeOnSaccadeBeforeTransition;
 extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
@@ -209,7 +209,7 @@ void UpdateEyeMaxTimeOnSaccadeBeforeTransitionConstants(const Setting& arSetting
 }
 }   // namespace ns_UpdateMaxTimeOnSaccadeBeforeTransition
 
-// @f4 0x1409be270
+// @f4 0x1409be270  game/ai/EyeTracking.cpp:174
 namespace ns_UpdateLeftRightEyeSaccadePositions {
 extern float fRandomLeftRightPositionsA[16];    // sideways offsets of a saccade, from smallest to largest
 
@@ -227,7 +227,7 @@ void UpdateEyeLeftRightMaximumSaccadeCoordOffsetConstants(const Setting& arSetti
 }
 }   // namespace ns_UpdateLeftRightEyeSaccadePositions
 
-// @f4 0x1409be2c0
+// @f4 0x1409be2c0  game/ai/EyeTracking.cpp:179
 namespace ns_UpdateUpDownEyeSaccadePositions {
 extern SettingT<GameSettingCollection> fEyeUpMaximumSaccadeCoordOffset;
 extern SettingT<GameSettingCollection> fEyeDownMaximumSaccadeCoordOffset;
@@ -246,7 +246,7 @@ void UpdateEyeUpDownMaximumSaccadeCoordOffsetConstants(const Setting&)
 }
 }   // namespace ns_UpdateUpDownEyeSaccadePositions
 
-// @f4 0x1409becb0
+// @f4 0x1409becb0  game/ai/EyeTracking.cpp:266
 // src: PC_PDB_2019 0x1409becb0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
@@ -325,7 +325,7 @@ namespace
     }
 }
 
-// @f4 0x1409beee0
+// @f4 0x1409beee0  game/ai/EyeTracking.cpp:299
 namespace ns_GenerateSmallSaccade {
 extern uint32_t BSRandom_UnsignedInt();
 extern float fRandomLeftRightPositionsA[16];
@@ -375,7 +375,7 @@ void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& apSaccadeTar
 }
 }   // namespace ns_GenerateSmallSaccade
 
-// @f4 0x1409beff0
+// @f4 0x1409beff0  game/ai/EyeTracking.cpp:329
 namespace ns_UpdateExtentsDiscomfort {
 // Eye texture coordinate limits and the timers of the discomfort state.  src: PDB 1.10.155
 extern float fEyeLeftRightMaximumTexCoordOffset_uValue_str;   // fEyeLeftRightMaximumTexCoordOffset
@@ -455,7 +455,7 @@ void UpdateExtentsDiscomfort(const NiPoint2* apTargetTexCoordsA, const bool* apR
 } // namespace
 }   // namespace ns_UpdateExtentsDiscomfort
 
-// @f4 0x1409bf0e0
+// @f4 0x1409bf0e0  game/ai/EyeTracking.cpp:381
 namespace ns_UpdateState {
 
 
@@ -611,7 +611,7 @@ void UpdateState(float afTime, const bool* apHitTargetA, const NiPoint2* apCurre
 }
 }   // namespace ns_UpdateState
 
-// @f4 0x1409c0410
+// @f4 0x1409c0410  game/ai/EyeTracking.cpp:795
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -851,7 +851,7 @@ void EyeTrackingService::UpdateEyeTracking(float afTime) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409c0fd0
+// @f4 0x1409c0fd0  bsshader/BSShaderProperty.h:514
 namespace ns_BSShaderProperty_SetTexCoordOffset {
 
 struct BSShaderMaterial

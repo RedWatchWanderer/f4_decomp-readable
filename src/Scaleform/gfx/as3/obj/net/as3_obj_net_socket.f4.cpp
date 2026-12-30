@@ -8,7 +8,7 @@
 #include "shared/CheckResult.h"
 #include "shared/ThunkInfo.h"
 
-// @f4 0x1421ba750
+// @f4 0x1421ba750  Scaleform/gfx/as3/obj/net/as3_obj_net_urlstream.cpp:102
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
 struct MemoryHeap
@@ -172,7 +172,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits(VM*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits
 
-// @f4 0x1421ba830
+// @f4 0x1421ba830  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_29 {
 // src: PC_PDB_2019 0x1421ba830
 // Scaleform AS3 thunk for Socket method 29 (a uint argument, returning a String): the result starts as the empty
@@ -345,7 +345,7 @@ void ThunkFunc1<Instances::fl_net::Socket, 29, ASString, unsigned long>::Func(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_29
 
-// @f4 0x1421ba8e0
+// @f4 0x1421ba8e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_14 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_14)(void* self, void* out);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_14_at_8;
@@ -446,7 +446,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 14, ASString>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_14
 
-// @f4 0x1421ba9b0
+// @f4 0x1421ba9b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_15 {
 // src: PC_PDB_2019 0x1421ba9b0
 // Scaleform AS3 thunk for URLRequest method 15 (one String argument, result written straight into the result value):
@@ -643,7 +643,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 15, const Value, const ASString&>
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_15
 
-// @f4 0x1421baab0
+// @f4 0x1421baab0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_Array {
 // src: PC_PDB_2019 0x1421baab0
 // Scaleform AS3 thunk for URLRequest method 16 (a no-argument method returning a Array): unboxes the receiver, calls the
@@ -805,7 +805,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 16, SPtr<Instances::fl::Array> >:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_Array
 
-// @f4 0x1421babd0
+// @f4 0x1421babd0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlvariables.cpp:240
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
 struct MemoryHeap
@@ -914,7 +914,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits
 
-// @f4 0x1421bad90
+// @f4 0x1421bad90  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLVariables {
 // src: PC_PDB_2019 0x1421bad90
 // Scaleform AS3 thunk for URLVariables method 0 (one String argument, result written straight into the result value):
@@ -1111,7 +1111,7 @@ void ThunkFunc1<Instances::fl_net::URLVariables, 0, const Value, const ASString&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLVariables
 
-// @f4 0x1421bae90
+// @f4 0x1421bae90  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_17_Array {
 // src: PC_PDB_2019 0x1421bae90
 // Scaleform AS3 thunk for URLRequest method 17 (one Array argument, result written straight into the result value):
@@ -1273,7 +1273,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 17, const Value, Instances::fl::A
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_17_Array
 
-// @f4 0x1421bb070
+// @f4 0x1421bb070  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLVariables {
 namespace Scaleform {
 namespace GFx {
@@ -1412,7 +1412,7 @@ void ThunkFunc0<Instances::fl_net::URLVariables, 1, ASString>::Func(const ThunkI
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLVariables
 
-// @f4 0x1421bb0e0
+// @f4 0x1421bb0e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_18 {
 namespace Scaleform {
 namespace GFx {
@@ -1551,7 +1551,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 18, ASString>::Func(const ThunkIn
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_18
 
-// @f4 0x1421bb1e0
+// @f4 0x1421bb1e0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -1769,7 +1769,7 @@ void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, Lo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net
 
-// @f4 0x1421bb480
+// @f4 0x1421bb480  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_19 {
 // src: PC_PDB_2019 0x1421bb480
 // Scaleform AS3 thunk for URLRequest method 19 (one String argument, result written straight into the result value):
@@ -1966,7 +1966,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 19, const Value, const ASString&>
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_19
 
-// @f4 0x1421bb630
+// @f4 0x1421bb630  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -2057,7 +2057,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Machine& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20
 
-// @f4 0x1421bb710
+// @f4 0x1421bb710  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLLoader {
 // src: PC_PDB_2019 0x1421bb710
 // Scaleform AS3 thunk for URLLoader method 2 (one URLRequest argument, result written straight into the result value):
@@ -2219,7 +2219,7 @@ void ThunkFunc1<Instances::fl_net::URLLoader, 2, const Value, Instances::fl_net:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLLoader
 
-// @f4 0x1421bb940
+// @f4 0x1421bb940  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_22 {
 namespace Scaleform {
 namespace GFx {
@@ -2358,7 +2358,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 22, ASString>::Func(const ThunkIn
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_22
 
-// @f4 0x1421bb9b0
+// @f4 0x1421bb9b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_SharedObject_0_Object {
 // src: PC_PDB_2019 0x1421bb9b0
 // Scaleform AS3 thunk for SharedObject method 0 (a no-argument method returning a Object): unboxes the receiver, calls the
@@ -2520,7 +2520,7 @@ void ThunkFunc0<Instances::fl_net::SharedObject, 0, SPtr<Instances::fl::Object> 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_SharedObject_0_Object
 
-// @f4 0x1421bba60
+// @f4 0x1421bba60  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_37 {
 namespace Scaleform
 {
@@ -2664,7 +2664,7 @@ void ThunkFunc1<Instances::fl_net::Socket, 37, Value const, Value const&>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_37
 
-// @f4 0x1421bbba0
+// @f4 0x1421bbba0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_23 {
 // src: PC_PDB_2019 0x1421bbba0
 // Scaleform AS3 thunk for URLRequest method 23 (one String argument, result written straight into the result value):
@@ -2861,7 +2861,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 23, const Value, const ASString&>
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_23
 
-// @f4 0x1421bbca0
+// @f4 0x1421bbca0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_SharedObject_1 {
 namespace Scaleform
 {
@@ -3005,7 +3005,7 @@ void ThunkFunc1<Instances::fl_net::SharedObject, 1, Value const, Value const&>::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_SharedObject_1
 
-// @f4 0x1421bbe50
+// @f4 0x1421bbe50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_SharedObject_2_Object {
 // src: PC_PDB_2019 0x1421bbe50
 // Scaleform AS3 thunk for SharedObject method 2 (a no-argument method returning a Object): unboxes the receiver, calls the
@@ -3167,7 +3167,7 @@ void ThunkFunc0<Instances::fl_net::SharedObject, 2, SPtr<Instances::fl::Object> 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_SharedObject_2_Object
 
-// @f4 0x1421bbfe0
+// @f4 0x1421bbfe0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_40 {
 // src: PC_PDB_2019 0x1421bbfe0
 // Scaleform AS3 thunk for Socket method 40 (one String argument, result written straight into the result value):
@@ -3364,7 +3364,7 @@ void ThunkFunc1<Instances::fl_net::Socket, 40, const Value, const ASString&>::Fu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_40
 
-// @f4 0x1421bc0e0
+// @f4 0x1421bc0e0  Scaleform/gfx/as3/obj/net/as3_obj_net_xmlsocket.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits {
 struct ClassTraits;
 struct InstanceTraits;
@@ -3531,7 +3531,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits(VM*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits
 
-// @f4 0x1421bc1c0
+// @f4 0x1421bc1c0  Scaleform/gfx/as3/obj/net/as3_obj_net_netconnection.cpp:273
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_NetConnection_MakeClassTraits {
 namespace Scaleform {
 
@@ -3706,7 +3706,7 @@ Pickable<Traits> NetConnection::MakeClassTraits(VM& vm)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_NetConnection_MakeClassTraits
 
-// @f4 0x1421bc3a0
+// @f4 0x1421bc3a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_41 {
 // src: PC_PDB_2019 0x1421bc3a0
 // Scaleform AS3 thunk for Socket method 41 (one String argument, result written straight into the result value):
@@ -3903,7 +3903,7 @@ void ThunkFunc1<Instances::fl_net::Socket, 41, const Value, const ASString&>::Fu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_41
 
-// @f4 0x1421bc580
+// @f4 0x1421bc580  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_2 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -3994,7 +3994,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Machine& vm, c
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_2
 
-// @f4 0x1421bc660
+// @f4 0x1421bc660  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_3 {
 namespace Scaleform {
 namespace GFx {
@@ -4133,7 +4133,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 3, ASString>::Func(const ThunkInfo& t
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_3
 
-// @f4 0x1421bc740
+// @f4 0x1421bc740  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_Object {
 // src: PC_PDB_2019 0x1421bc740
 // Scaleform AS3 thunk for NetConnection method 0 (a no-argument method returning a Object): unboxes the receiver, calls the
@@ -4295,7 +4295,7 @@ void ThunkFunc0<Instances::fl_net::NetConnection, 0, SPtr<Instances::fl::Object>
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_Object
 
-// @f4 0x1421bc810
+// @f4 0x1421bc810  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_4 {
 // src: PC_PDB_2019 0x1421bc810
 // Scaleform AS3 thunk for Socket method 4 (one String argument, result written straight into the result value):
@@ -4492,7 +4492,7 @@ void ThunkFunc1<Instances::fl_net::Socket, 4, const Value, const ASString&>::Fun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_4
 
-// @f4 0x1421bc930
+// @f4 0x1421bc930  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_5 {
 namespace Scaleform {
 namespace GFx {
@@ -4631,7 +4631,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 5, ASString>::Func(const ThunkInfo& t
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_5
 
-// @f4 0x1421bc9a0
+// @f4 0x1421bc9a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_NetConnection {
 namespace Scaleform
 {
@@ -4775,7 +4775,7 @@ void ThunkFunc1<Instances::fl_net::NetConnection, 1, Value const, Value const&>:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_NetConnection
 
-// @f4 0x1421bcb50
+// @f4 0x1421bcb50  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_SharedObject_NetConnection {
 namespace Scaleform
 {
@@ -5144,7 +5144,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_SharedObject_NetConnection
 
-// @f4 0x1421bcd50
+// @f4 0x1421bcd50  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:1234
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits {
 struct ClassTraits;
 struct LocalClassTraits;
@@ -5259,7 +5259,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits(VM* vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits
 
-// @f4 0x1421bce30
+// @f4 0x1421bce30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_NetConnection {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -5350,7 +5350,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Machine
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_NetConnection
 
-// @f4 0x1421bcf10
+// @f4 0x1421bcf10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_11 {
 // src: PC_PDB_2019 0x1421bcf10 (Scaleform/GFx/AS3/Obj/Net/AS3_Obj_Net_All.cpp)
 // ThunkFunc1<fl_net::SharedObject, 11, ASString, long>::Func: unboxes the int argument (default 0) and calls the
@@ -5529,7 +5529,7 @@ template void ThunkFunc1<Instances::fl_net::SharedObject, 11, ASString, long>::F
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_11
 
-// @f4 0x1421bcfc0
+// @f4 0x1421bcfc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_3 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_3)(void* self, void* out);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_3_at_8;
@@ -5630,7 +5630,7 @@ void ThunkFunc0<Instances::fl_net::NetConnection, 3, ASString>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_3
 
-// @f4 0x1421bd0c0
+// @f4 0x1421bd0c0  Scaleform/gfx/as3/obj/net/as3_obj_net_filereference.cpp:87
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits {
 struct ClassTraits;
 struct InstanceTraits;
@@ -5797,7 +5797,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits
 
-// @f4 0x1421bd210
+// @f4 0x1421bd210  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_9 {
 namespace Scaleform {
 namespace GFx {
@@ -5936,7 +5936,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 9, ASString>::Func(const ThunkInfo& t
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_9
 
-// @f4 0x1421bd280
+// @f4 0x1421bd280  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_13 {
 // src: PC_PDB_2019 0x1421bd280
 // Scaleform AS3 thunk for SharedObject method 13 (one String argument, result written straight into the result value):
@@ -6133,7 +6133,7 @@ void ThunkFunc1<Instances::fl_net::SharedObject, 13, const Value, const ASString
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_13
 
-// @f4 0x1421bd560
+// @f4 0x1421bd560  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_SharedObject_14 {
 namespace Scaleform {
 namespace GFx {
@@ -6344,7 +6344,7 @@ template void ThunkFunc2<Instances::fl_net::SharedObject, 14, const Value, const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_SharedObject_14
 
-// @f4 0x1421bd830
+// @f4 0x1421bd830  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_7 {
 namespace Scaleform {
 namespace GFx {
@@ -6483,7 +6483,7 @@ void ThunkFunc0<Instances::fl_net::NetConnection, 7, ASString>::Func(const Thunk
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_7
 
-// @f4 0x1421bd910
+// @f4 0x1421bd910  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_8 {
 // src: PC_PDB_2019 0x1421bd910
 // Scaleform AS3 thunk for NetConnection method 8 (one String argument, result written straight into the result value):
@@ -6680,7 +6680,7 @@ void ThunkFunc1<Instances::fl_net::NetConnection, 8, const Value, const ASString
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_8
 
-// @f4 0x1421bdb20
+// @f4 0x1421bdb20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_9 {
 namespace Scaleform {
 namespace GFx {
@@ -6819,7 +6819,7 @@ void ThunkFunc0<Instances::fl_net::NetConnection, 9, ASString>::Func(const Thunk
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_9
 
-// @f4 0x1421bdb90
+// @f4 0x1421bdb90  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_Socket {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -6961,7 +6961,7 @@ void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_Socket
 
-// @f4 0x1421bdce0
+// @f4 0x1421bdce0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -7052,7 +7052,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machin
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10
 
-// @f4 0x1421bdd50
+// @f4 0x1421bdd50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_0 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -7143,7 +7143,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_0
 
-// @f4 0x1421bdde0
+// @f4 0x1421bdde0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -7234,7 +7234,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Machine& vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16
 
-// @f4 0x1421bdeb0
+// @f4 0x1421bdeb0  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_NetConnection {
 namespace Scaleform {
 namespace GFx {
@@ -7393,7 +7393,7 @@ void ThunkFunc3<NetConnection, 11, const Value, const ASString &, bool,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_NetConnection
 
-// @f4 0x1421be140
+// @f4 0x1421be140  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_2 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -7484,7 +7484,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Machine& v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_2
 
-// @f4 0x1421be380
+// @f4 0x1421be380  Scaleform/gfx/as3/obj/net/as3_obj_net_filereferencelist.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTraits {
 struct ClassTraits;
 struct InstanceTraits;
@@ -7651,7 +7651,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTraits
 
-// @f4 0x1421be460
+// @f4 0x1421be460  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequestheader.cpp:106
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTraits {
 struct LocalClassTraits;
 struct LocalClass;
@@ -7764,7 +7764,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTraits
 
-// @f4 0x1421be540
+// @f4 0x1421be540  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_4 {
 namespace Scaleform {
 namespace GFx {
@@ -7903,7 +7903,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 4, ASString>::Func(const ThunkInf
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_4
 
-// @f4 0x1421be5d0
+// @f4 0x1421be5d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_19 {
 // src: PC_PDB_2019 0x1421be5d0
 // Scaleform AS3 thunk for Socket method 19 (a no-argument method returning a Number): unboxes the receiver, calls the
@@ -8023,7 +8023,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 19, double>::Func(const ThunkInfo& ti
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_19
 
-// @f4 0x1421be640
+// @f4 0x1421be640  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_SharedObject {
 namespace Scaleform
 {
@@ -8390,7 +8390,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_SharedObject
 
-// @f4 0x1421be7a0
+// @f4 0x1421be7a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_5 {
 // src: PC_PDB_2019 0x1421be7a0
 // Scaleform AS3 thunk for URLRequest method 5 (one String argument, result written straight into the result value):
@@ -8587,7 +8587,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 5, const Value, const ASString&>:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_5
 
-// @f4 0x1421be8a0
+// @f4 0x1421be8a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_20 {
 // src: PC_PDB_2019 0x1421be8a0
 // Scaleform AS3 thunk for Socket method 20 (a no-argument method returning a Number): unboxes the receiver, calls the
@@ -8707,7 +8707,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 20, double>::Func(const ThunkInfo& ti
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_20
 
-// @f4 0x1421be9f0
+// @f4 0x1421be9f0  Scaleform/gfx/as3/as3_marshalling.h:2690
 namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_fl_net {
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* self);
 
@@ -9013,7 +9013,7 @@ void ThunkFunc4<
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc4_Func_fl_net
 
-// @f4 0x1421bec80
+// @f4 0x1421bec80  Scaleform/gfx/as3/obj/net/as3_obj_net_idynamicpropertyoutput.cpp:58
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeClassTraits {
 struct Machine;
 
@@ -9178,7 +9178,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeCl
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeClassTraits
 
-// @f4 0x1421bed60
+// @f4 0x1421bed60  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_7 {
 namespace Scaleform
 {
@@ -9322,7 +9322,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 7, Value const, Value const&>::Fu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_7
 
-// @f4 0x1421beea0
+// @f4 0x1421beea0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22 {
 struct ASStringNode;
 struct ASString;
@@ -9470,7 +9470,7 @@ void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22
 
-// @f4 0x1421bf030
+// @f4 0x1421bf030  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_8 {
 namespace Scaleform {
 namespace GFx {
@@ -9609,7 +9609,7 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 8, ASString>::Func(const ThunkInf
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_8
 
-// @f4 0x1421bf1f0
+// @f4 0x1421bf1f0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_9 {
 // src: PC_PDB_2019 0x1421bf1f0
 // Scaleform AS3 thunk for URLRequest method 9 (one String argument, result written straight into the result value):
@@ -9806,7 +9806,7 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 9, const Value, const ASString&>:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_9
 
-// @f4 0x1421bf360
+// @f4 0x1421bf360  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:276
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits {
 struct ClassTraits;
 struct LocalClassTraits;
@@ -9921,7 +9921,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits(VM*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits
 
-// @f4 0x1421bf440
+// @f4 0x1421bf440  Scaleform/gfx/as3/obj/net/as3_obj_net_idynamicpropertywriter.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeClassTraits {
 struct InstanceTraits;
 struct Machine;
@@ -10088,7 +10088,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeCl
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeClassTraits
 
-// @f4 0x1421bf520
+// @f4 0x1421bf520  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -10179,7 +10179,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Machine& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10
 
-// @f4 0x1421bf600
+// @f4 0x1421bf600  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:401
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits {
 struct LocalClassTraits;
 struct LocalClass;
@@ -10292,7 +10292,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits(VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits
 
-// @f4 0x1421bf6e0
+// @f4 0x1421bf6e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_26 {
 namespace Scaleform {
 namespace GFx {
@@ -10405,7 +10405,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 26, unsigned long>::Func(const ThunkI
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_26
 
-// @f4 0x1421bf820
+// @f4 0x1421bf820  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12 {
 // The script machine; only its pending-exception flag is used here.
 struct Machine
@@ -10496,7 +10496,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Machine& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12
 
-// @f4 0x1421bf980
+// @f4 0x1421bf980  Scaleform/gfx/as3/obj/net/as3_obj_net_localconnection.cpp:72
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTraits {
 struct ClassTraits;
 struct InstanceTraits;
@@ -10663,7 +10663,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTrai
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTraits
 
-// @f4 0x1421bfa60
+// @f4 0x1421bfa60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_28 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_28)(void* self, void* out);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_28_at_8;
@@ -10764,7 +10764,7 @@ void ThunkFunc0<Instances::fl_net::Socket, 28, ASString>::Func(const ThunkInfo& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_28
 
-// @f4 0x1421bfd90
+// @f4 0x1421bfd90  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_Array {
 namespace Scaleform {
 namespace GFx {
@@ -10849,7 +10849,7 @@ void Convert<Instances::fl::Array*, Value>(VM& vm, Instances::fl::Array*& to, co
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Convert_Array
 
-// @f4 0x1421bfdf0
+// @f4 0x1421bfdf0  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_NetConnection {
 namespace Scaleform {
 namespace GFx {
@@ -10934,7 +10934,7 @@ void Convert<Instances::fl_net::NetConnection*, Value>(VM& vm, Instances::fl_net
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Convert_NetConnection
 
-// @f4 0x1421c12b0
+// @f4 0x1421c12b0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Array {
 // Scaleform GFx AS3: coerces a value to an object of the target class through a temporary value.
 
@@ -11031,7 +11031,7 @@ Impl::Coerce<Value, Instances::fl::Array*>::Coerce(VM& vm, Instances::fl::Array*
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Array
 
-// @f4 0x1421c1330
+// @f4 0x1421c1330  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_NetConnection {
 // Scaleform GFx AS3: coerces a value to an object of the target class through a temporary value.
 
@@ -11128,7 +11128,7 @@ Impl::Coerce<Value, Instances::fl_net::NetConnection*>::Coerce(VM& vm, Instances
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_NetConnection
 
-// @f4 0x1421c13e0
+// @f4 0x1421c13e0  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_net {
 // Scaleform GFx AS3: stores an object reference in a value; the by-value reference is released on return.
 
@@ -11248,7 +11248,7 @@ Impl::ConvertUnsafe<SPtr<Instances::fl_net::SharedObject>, Value>::ConvertUnsafe
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_net
 
-// @f4 0x1421c1dc0
+// @f4 0x1421c1dc0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SharedObject {
 namespace Scaleform {
 namespace GFx {
@@ -11642,7 +11642,7 @@ AS3::DefArgs3<const ASString&, bool, const AS3::Value&>::~DefArgs3() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_DefArgs3_dtor_bool_Value
 
-// @f4 0x1421c39b0
+// @f4 0x1421c39b0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_fl_net {
 // src: PC_PDB_2019 0x1421c39b0
 // Scaleform HashSetBase<HashNode<ASString, SPtr<SharedObject>>>::~HashSetBase: drops the shared objects and names
@@ -12511,7 +12511,7 @@ void* ClassTraits::fl_net::URLStream::Scaleform_GFx_AS3_ClassTraits_fl_net_URLSt
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_scalar_deleting_dtor
 
-// @f4 0x1421c5ed0
+// @f4 0x1421c5ed0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:1019
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_AS3Constructor {
 // src: PC_PDB_2019 0x1421c5ed0 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -13045,7 +13045,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_AS3Constructor
 
-// @f4 0x1421c6200
+// @f4 0x1421c6200  Scaleform/gfx/as3/obj/net/as3_obj_net_urlvariables.cpp:177
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_AS3Constructor {
 // src: PC_PDB_2019 0x1421c6200
 // Scaleform::GFx::AS3::Instances::fl_net::URLVariables::AS3Constructor (Scaleform/GFx/AS3/Obj/Net/AS3_Obj_Net_All.cpp):
@@ -13214,7 +13214,7 @@ namespace Instances { namespace fl_net {
 }}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_AS3Constructor
 
-// @f4 0x1421c6970
+// @f4 0x1421c6970  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_fl_net {
 // src: PC_PDB_2019 0x1421c6970
 // Scaleform HashSetBase<HashNode<ASString, SPtr<SharedObject>>>::Clear: drops the shared objects and names
@@ -13404,7 +13404,7 @@ void HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::Clear()
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_fl_net
 
-// @f4 0x1421c6f10
+// @f4 0x1421c6f10  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -13615,7 +13615,7 @@ void LoaderInfo::ExecuteOpenEvent()  // src: PC_PDB_2019 0x1421c6f10
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent
 
-// @f4 0x1421c70a0
+// @f4 0x1421c70a0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:1085
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteSocketDataEvent {
 // src: PC_PDB_2019 0x1421c70a0
 // Socket::ExecuteSocketDataEvent: send a "socketData" progress event to the listeners.
@@ -13805,7 +13805,7 @@ void Socket::ExecuteSocketDataEvent(unsigned long bytesLoaded, unsigned long tot
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteSocketDataEvent
 
-// @f4 0x1421c7b20
+// @f4 0x1421c7b20  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:720
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_MakeObject {
 extern const void* Scaleform_GFx_AS3_Instances_fl_net_SharedObject_vftable[];
 
@@ -13938,7 +13938,7 @@ void InstanceTraits::fl_net::SharedObject::MakeObject(Value& result, InstanceTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_MakeObject
 
-// @f4 0x1421c7c10
+// @f4 0x1421c7c10  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:254
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLLoader_MakeObject {
 extern "C++" {
 extern const void* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable[];
@@ -14138,7 +14138,7 @@ void URLLoader::MakeObject(Value& result, InstanceTraits::Traits& t)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLLoader_MakeObject
 
-// @f4 0x1421c7e70
+// @f4 0x1421c7e70  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:105
 namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PushArray {
 // src: PC_PDB_2019 0x1421c80f0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, template arguments, virtual slots)
@@ -14537,7 +14537,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PushArray
 
-// @f4 0x1421c80f0
+// @f4 0x1421c80f0  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:78
 namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PushObject {
 // src: PC_PDB_2019 0x1421c80f0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, template arguments, virtual slots)
@@ -14935,7 +14935,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ASSharedObjectLoader_PushObject
 
-// @f4 0x1421c86f0
+// @f4 0x1421c86f0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:199
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetBinaryData {
 // src: PC_PDB_2019 0x1421c86f0
 
@@ -15131,7 +15131,7 @@ void URLLoader::SetBinaryData(const Scaleform::ArrayPOD<unsigned char, 2, Scalef
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetBinaryData
 
-// @f4 0x1421c8ab0
+// @f4 0x1421c8ab0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:172
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString {
 // src: PC_PDB_2019 0x1421c8ab0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -15460,7 +15460,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString
 
-// @f4 0x1421c8d00
+// @f4 0x1421c8d00  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:1052
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ThrowIOError {
 namespace Scaleform
 {
@@ -15605,7 +15605,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ThrowIOError
 
-// @f4 0x1421c9a30
+// @f4 0x1421c9a30  Scaleform/gfx/as3/obj/net/as3_obj_net_urlvariables.cpp:49
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_decode {
 // src: PC_PDB_2019 0x1421c9a30 (function name, parameter names, local names name, pstr and value)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -16142,7 +16142,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_decode
 
-// @f4 0x1421ca0b0
+// @f4 0x1421ca0b0  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:407
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_flush {
 // src: PC_PDB_2019 0x1421ca0b0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
@@ -16548,7 +16548,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_flush
 
-// @f4 0x1421ca2b0
+// @f4 0x1421ca2b0  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:738
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_getLocal {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Net/AS3_Obj_Net_SharedObject.cpp:737 (Classes::fl_net::SharedObject::getLocal),
 //      :43 (ASSharedObjectLoader), :321 (Instances::fl_net::SharedObject ctor); AS3_Obj_Net_SharedObject.h;
@@ -17555,7 +17555,7 @@ void SharedObject::getLocal(SPtr<Instances::fl_net::SharedObject>& result, const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_getLocal
 
-// @f4 0x1421ca740
+// @f4 0x1421ca740  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.cpp:75
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_load {
 // src: PC_PDB_2019 0x1421ca740
 
@@ -17805,7 +17805,7 @@ void Scaleform::GFx::AS3::Instances::fl_net::URLLoader::load(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLLoader_load
 
-// @f4 0x1421ca910
+// @f4 0x1421ca910  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.h:225
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_methodGet_AS3_Obj_Net_All {
 namespace Scaleform {
 namespace GFx {
@@ -17895,7 +17895,7 @@ ASString URLRequest::methodGet()
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_methodGet_AS3_Obj_Net_All
 
-// @f4 0x1421cafb0
+// @f4 0x1421cafb0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_fl_net {
 // src: PC_PDB_2019 0x1421cafb0
 // Scaleform/GFx/AS3/Obj/Net/AS3_Obj_Net_All.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -18313,7 +18313,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_fl_net
 
-// @f4 0x1421cb190
+// @f4 0x1421cb190  Scaleform/gfx/as3/obj/net/as3_obj_net_urlvariables.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLVariables_toString {
 // src: PC_PDB_2019 0x1421cb190 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, union, member and method names, layouts and template arguments of the stand-in types; the gaps are named by offset)

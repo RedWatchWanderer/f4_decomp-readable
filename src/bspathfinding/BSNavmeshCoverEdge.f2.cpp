@@ -5,7 +5,7 @@
 #include "types/BSNavmeshCoverEdgeBase.h"
 #include "types/BSNavmeshCoverEdge.h"
 
-// @f4 0x1424f9d90
+// @f4 0x1424f9d90  bspathfinding/BSNavmeshCoverEdge.cpp:120
 extern float BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE;
 extern uint8_t BSNavmeshCoverEdgeBase_HEIGHT_MAX;
 extern uint32_t BSNavmeshCoverEdgeBase_HEIGHT_MASK_uiGranularity;

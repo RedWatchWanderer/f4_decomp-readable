@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/hclShape.h"
 
-// @f4 0x141f83ce0
+// @f4 0x141f83ce0  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:28
 namespace ns_hclConvexHeightFieldShape_dtor {
 // Data references bound by address: the two vtables and the shared allocator.
 extern uint64_t hclConvexHeightFieldShape_vftable;  // ??_7hclConvexHeightFieldShape@@6B@  (src: RTTI)
@@ -54,7 +54,7 @@ void hclConvexHeightFieldShape_dtor(hclConvexHeightFieldShape* self)
 }
 }   // namespace ns_hclConvexHeightFieldShape_dtor
 
-// @f4 0x141f83d50
+// @f4 0x141f83d50  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:39
 namespace ns_hclConvexHeightFieldShape_setResolution {
 // src: PC_PDB_2019 0x141f83d50 (function name, parameter names)
 // src: PDB 1.10.155 (class, member and method names and layouts of the stand-in types below); the cloth library is
@@ -91,7 +91,7 @@ void hclConvexHeightFieldShape::setResolution(int res)
 }
 }   // namespace ns_hclConvexHeightFieldShape_setResolution
 
-// @f4 0x141f83e50
+// @f4 0x141f83e50  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:76
 namespace ns_hclConvexHeightFieldShape_createTransformedShape {
 class hclConvexHeightFieldShape;
 extern "C" void hkString_memCpy(void* dst, void* src, uint32_t size);
@@ -117,7 +117,7 @@ extern "C" hclShapeBufferStorage* hclConvexHeightFieldShape_createTransformedSha
 }
 }   // namespace ns_hclConvexHeightFieldShape_createTransformedShape
 
-// @f4 0x141f83ec0
+// @f4 0x141f83ec0  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:213
 namespace ns_hclConvexHeightFieldShape_getClosestPoint {
 // src: PDB 1.10.155
 class hclConvexHeightFieldShape
@@ -149,7 +149,7 @@ void hclConvexHeightFieldShape::getClosestPoint(const hkVector4f& localPos,
 }
 }   // namespace ns_hclConvexHeightFieldShape_getClosestPoint
 
-// @f4 0x141f83f30
+// @f4 0x141f83f30  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:223
 namespace ns_hclConvexHeightFieldShape_getClosestPoint4 {
 // src: PC_PDB_2019 0x141f83f30
 // Havok/Cloth/Cloth/Collide/Shape/ConvexHeightfield/hclConvexHeightFieldShape.cpp
@@ -192,7 +192,7 @@ void hclConvexHeightFieldShape::getClosestPoint4(hkVector4f const* const localPo
 }
 }   // namespace ns_hclConvexHeightFieldShape_getClosestPoint4
 
-// @f4 0x141f840b0
+// @f4 0x141f840b0  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:89
 struct Transform
 {
 	__m128 m_row00;
@@ -237,7 +237,7 @@ PositionAndRadius& hclConvexHeightFieldShape_BoundingVolume_ctor(PositionAndRadi
 	return a_result;
 }
 
-// @f4 0x141f84710
+// @f4 0x141f84710  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:136
 extern const unsigned char hkVector4Comparison_maskToLastIndex_2[16];  // src: reasoned name, last set component
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;  // src: reasoned name, half scale
 extern const __m128 magicQuad_hclConvexHeightFieldShape;  // src: PC_PDB_2019, magicQuad

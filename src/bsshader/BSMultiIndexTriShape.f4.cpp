@@ -9,7 +9,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x1428bdd40
+// @f4 0x1428bdd40  bsshader/BSMultiIndexTriShape.cpp:37
 namespace ns_BSMultiIndexTriShape_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -72,7 +72,7 @@ NiObject* BSMultiIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSMultiIndexTriShape_CreateClone
 
-// @f4 0x1428bdeb0
+// @f4 0x1428bdeb0  bsshader/BSMultiIndexTriShape.cpp:75
 namespace ns_BSMultiIndexTriShape_ctor_BSTriShape {
 // src: PC_PDB_2019 0x1428bdeb0
 

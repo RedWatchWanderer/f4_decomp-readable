@@ -18,7 +18,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140a36c20
+// @f4 0x140a36c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -32,7 +32,7 @@ bool HUDFloatingQuestMarkers_lambda_3917b636_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call
 
-// @f4 0x140a36c70
+// @f4 0x140a36c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFloatingQuestMarkers_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry*
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_4b841932_operator_call
 
-// @f4 0x140a36cc0
+// @f4 0x140a36cc0  game/interface/hud/HUDFloatingQuestMarkers.cpp:77
 namespace ns_HUDFloatingQuestMarkers_ctor {
 struct HUDFloatingQuestMarkers;
 
@@ -108,7 +108,7 @@ HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* a
 }
 }   // namespace ns_HUDFloatingQuestMarkers_ctor
 
-// @f4 0x140a36d50
+// @f4 0x140a36d50  game/interface/hud/HUDFloatingQuestMarkers.cpp:142
 namespace ns_HUDFloatingQuestMarkers_UpdateDisplayObject {
 extern "C" uint8_t bShowFloatingQuestMarkers_uValue_str;
 extern "C" void HUDComponentBase_SetWidgetDisplayEnabled(void* self, uint8_t value);
@@ -137,7 +137,7 @@ extern "C" void HUDFloatingQuestMarkers_UpdateDisplayObject(HUDFloatingQuestMark
 }
 }   // namespace ns_HUDFloatingQuestMarkers_UpdateDisplayObject
 
-// @f4 0x140a36db0
+// @f4 0x140a36db0  game/interface/hud/HUDFloatingQuestMarkers.cpp:82
 namespace ns_HUDFloatingQuestMarkers_SetColor {
 namespace Scaleform {
 namespace GFx {
@@ -327,7 +327,7 @@ void HUDFloatingQuestMarkers::SetColor()
 }
 }   // namespace ns_HUDFloatingQuestMarkers_SetColor
 
-// @f4 0x140a37360
+// @f4 0x140a37360  game/interface/hud/HUDFloatingQuestMarkers.cpp:31
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_ctor {
 struct QuestMarker;
 
@@ -364,7 +364,7 @@ QuestMarker* HUDFloatingQuestMarkers_QuestMarker_ctor(QuestMarker* apThis)
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_ctor
 
-// @f4 0x140a37520
+// @f4 0x140a37520  game/interface/hud/HUDFloatingQuestMarkers.cpp:67
 // src: reasoned name. A temporary view of a display object, built from a member (0x1d0 bytes on the stack).
 struct DisplayObjectView {
     char unk[0x1d0];
@@ -391,7 +391,7 @@ void HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid(FadedDispla
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
 
-// @f4 0x140a375a0
+// @f4 0x140a375a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -405,7 +405,7 @@ bool HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call
 
-// @f4 0x140a37620
+// @f4 0x140a37620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -419,7 +419,7 @@ bool HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call
 
-// @f4 0x140a376b0
+// @f4 0x140a376b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -439,7 +439,7 @@ bool HUDFloatingQuestMarkers_lambda_fe708001_operator_call(void* context, Manage
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_operator_call
 
-// @f4 0x140a37700
+// @f4 0x140a37700  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -459,7 +459,7 @@ bool HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl
 
-// @f4 0x140a37780
+// @f4 0x140a37780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -472,7 +472,7 @@ bool HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call(void*, void** aHandle
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call
 
-// @f4 0x140a377a0
+// @f4 0x140a377a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -484,7 +484,7 @@ bool HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl
 
-// @f4 0x140a377d0
+// @f4 0x140a377d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -505,7 +505,7 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(Po
 }
 }   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker
 
-// @f4 0x140a37830
+// @f4 0x140a37830  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
 struct ArrayEntry;
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -544,7 +544,7 @@ uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 }
 }   // namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
-// @f4 0x140a37890
+// @f4 0x140a37890  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers {
 // Globals used by the function.
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;            // MemoryManager init fence
@@ -615,7 +615,7 @@ QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, B
 }
 }   // namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers
 
-// @f4 0x140a37a20
+// @f4 0x140a37a20  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -639,7 +639,7 @@ ScrapArray8* BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers(ScrapArray8
 }
 }   // namespace ns_BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers
 
-// @f4 0x140a37a90
+// @f4 0x140a37a90  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor {
 // Scrap-heap block of a BSScrapArray.
 class BSScrapArrayAllocator
@@ -672,7 +672,7 @@ ScrapPointerArray* ScrapPointerArray::BSScrapArray_HUDFloatingQuestMarkers_Quest
 }
 }   // namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor
 
-// @f4 0x140a37b00
+// @f4 0x140a37b00  bscore/BSTArray.inl:56
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestMarkers {
 // A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -696,7 +696,7 @@ ScrapArray8* BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestM
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_ctor_HUDFloatingQuestMarkers
 
-// @f4 0x140a37b70
+// @f4 0x140a37b70  bscore/BSTArray.inl:56
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor {
 // Constructors and array helpers that are not declared in the shared headers yet.
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -725,7 +725,7 @@ BSScrapArrayAllocator* BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArray
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor
 
-// @f4 0x140a37be0
+// @f4 0x140a37be0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDFloatingQuestMarkers {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -787,7 +787,7 @@ void HUDFloatingQuestMarkers_QuestMarkerPtrArrayScrap::BSScrapArray_HUDFloatingQ
 }
 }   // namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_dtor
 
-// @f4 0x140a37cf0
+// @f4 0x140a37cf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers {
 struct AllocatorArray {
     void* allocator;
@@ -813,7 +813,7 @@ void AllocatorArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloati
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers
 
-// @f4 0x140a37d20
+// @f4 0x140a37d20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -839,7 +839,7 @@ void AllocatorArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAl
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor
 
-// @f4 0x140a37d50
+// @f4 0x140a37d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDFloatingQuestMarkers {
 struct QuestMarker
 {
@@ -1058,7 +1058,7 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* obje
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor
 
-// @f4 0x140a380c0
+// @f4 0x140a380c0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1088,7 +1088,7 @@ uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add(ScrapPointerArray* arr
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add
 
-// @f4 0x140a38120
+// @f4 0x140a38120  bscore/BSTArray.inl:602
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add {
 class ArrayItem;
 
@@ -1109,7 +1109,7 @@ uint32_t ScrapItemArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArr
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Add
 
-// @f4 0x140a38180
+// @f4 0x140a38180  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1125,7 +1125,7 @@ uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloati
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers
 
-// @f4 0x140a381c0
+// @f4 0x140a381c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1141,7 +1141,7 @@ uint32_t BSTArray_AddUninitialized_HUDFloatingQuestMarkers(ScrapPointerArray* ar
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator
 
-// @f4 0x140a38200
+// @f4 0x140a38200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
 struct Std_unique_ptrHUDFloatingQuestMarkers_QuestMarker;  // std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker>
 
@@ -1159,7 +1159,7 @@ uint32_t Std_unique_ptrHUDFloatingQuestMarkers_QuestMarkerArray::AddUninitialize
 }
 }   // namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
-// @f4 0x140a38240
+// @f4 0x140a38240  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers {
 class NiAVObject {
 public:
@@ -1185,7 +1185,7 @@ void NiCamera::BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQue
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers
 
-// @f4 0x140a38270
+// @f4 0x140a38270  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear {
 struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
     void BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear(bool freeMemory);
@@ -1202,7 +1202,7 @@ void ScrapArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAlloca
 }
 }   // namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_Clear
 
-// @f4 0x140a382a0
+// @f4 0x140a382a0  bscore/BSTArray.inl:1188
 struct OwnedObject
 {
     virtual ~OwnedObject();
@@ -1244,7 +1244,7 @@ void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorag
     }
 }
 
-// @f4 0x140a38340
+// @f4 0x140a38340  bscore/BSTArray.inl:1452
 // src: reasoned name. An object owned through a pointer slot (virtual destructor in slot 0).
 class OwnedSlotObject {
 public:
@@ -1270,7 +1270,7 @@ void BSTArray_DestructItems_HUDFloatingQuestMarkers(OwnedSlotArray* array, uint3
     }
 }
 
-// @f4 0x140a383b0
+// @f4 0x140a383b0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1291,7 +1291,7 @@ bool ScrapPointerArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialRese
 }
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDFloatingQuestMarkers
 
-// @f4 0x140a383f0
+// @f4 0x140a383f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1312,7 +1312,7 @@ bool ScrapPointerArray::BSTArray_InitialReserve_HUDFloatingQuestMarkers(uint32_t
 }
 }   // namespace ns_BSTArray_InitialReserve_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a500
+// @f4 0x142a7a500  bscore/bscoremath.h:47
 extern float DEG_1_HUDFloatingQuestMarkers;
 extern float real_41700000;
 extern float DEG_15_HUDFloatingQuestMarkers;
@@ -1322,7 +1322,7 @@ void init_DEG_15_HUDFloatingQuestMarkers()
 	DEG_15_HUDFloatingQuestMarkers = real_41700000 * DEG_1_HUDFloatingQuestMarkers;
 }
 
-// @f4 0x142a7a520
+// @f4 0x142a7a520  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDFloatingQuestMarkers {
 extern float DEG_TO_RAD_HUDFloatingQuestMarkers;
 extern float DEG_1_HUDFloatingQuestMarkers;
@@ -1333,7 +1333,7 @@ void init_DEG_1_HUDFloatingQuestMarkers()
 }
 }   // namespace ns_init_DEG_1_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a540
+// @f4 0x142a7a540  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDFloatingQuestMarkers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1342,7 +1342,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFloatingQuestMarkers, 0);
 }
 
-// @f4 0x142a7a550
+// @f4 0x142a7a550  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers {
 extern float fHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float fBS2HkScaleSC_HUDFloatingQuestMarkers;
@@ -1354,7 +1354,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a570
+// @f4 0x142a7a570  bspathfinding/MovementDefines.h:247
 extern float DEG_15_HUDFloatingQuestMarkers;
 extern float fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers;
 
@@ -1363,7 +1363,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers
     fMaxAngleToConsiderForwardC_HUDFloatingQuestMarkers = DEG_15_HUDFloatingQuestMarkers;
 }
 
-// @f4 0x142a7a590
+// @f4 0x142a7a590  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDFloatingQuestMarkers {
 extern float DEG_1_HUDFloatingQuestMarkers;
 extern float fSmallAngleS_HUDFloatingQuestMarkers;
@@ -1374,7 +1374,7 @@ void init_Movement_Constants_fSmallAngleS_HUDFloatingQuestMarkers()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a5b0
+// @f4 0x142a7a5b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDFloatingQuestMarkers {
 extern float DEG_1_HUDFloatingQuestMarkers;
 extern float fSmallAngleSpeedS_HUDFloatingQuestMarkers;
@@ -1385,7 +1385,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDFloatingQuestMarkers()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a5d0
+// @f4 0x142a7a5d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDFloatingQuestMarkers {
 extern float fBS2HkScaleSC_HUDFloatingQuestMarkers;
 extern float vBS2HkScaleSC_HUDFloatingQuestMarkers;
@@ -1400,7 +1400,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDFloatingQuestMarkers()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDFloatingQuestMarkers
 
-// @f4 0x142a7a600
+// @f4 0x142a7a600  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float vHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float vHk2BSScaleSC_m128_f32_1_HUDFloatingQuestMarkers;

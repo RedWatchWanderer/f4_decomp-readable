@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/EffectItem.h"
 
-// @f4 0x140c4d0d0
+// @f4 0x140c4d0d0  game/magic/AccumulatingValueModifierEffect.cpp:44
 namespace ns_AccumulatingValueModifierEffect_ctor {
 // src: PC_PDB_2019 0x140c4d0d0
 class ActorValueInfo
@@ -84,7 +84,7 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ctor
 
-// @f4 0x140c4d180
+// @f4 0x140c4d180  game/magic/AccumulatingValueModifierEffect.cpp:63
 // AccumulatingValueModifierEffect_Instantiate: 173 bytes.
 // Allocates a 0xb8-byte object through the memory manager, constructs it with
 // the three given arguments, and returns it.  The allocation runs under the
@@ -130,7 +130,7 @@ void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void
     return memory;
 }
 
-// @f4 0x140c4d4b0
+// @f4 0x140c4d4b0  game/magic/AccumulatingValueModifierEffect.cpp:196
 namespace ns_AccumulatingValueModifierEffect_Finish {
 namespace BSContainer
 {

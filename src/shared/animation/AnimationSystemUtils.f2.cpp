@@ -14,7 +14,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/SyncPointTypes.h"
 
-// @f4 0x1407fff40
+// @f4 0x1407fff40  shared/animation/AnimationSystemUtils.cpp:424
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
 
 class ClipGeneratorData {
@@ -107,7 +107,7 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
 } // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent
 
-// @f4 0x140800140
+// @f4 0x140800140  shared/animation/AnimationSystemUtils.cpp:457
 namespace ns_AnimationSystemUtils_GetAnimationEndTime {
 // Scrap-heap allocator block of a BSScrapArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
 class BSScrapArrayAllocator {
@@ -158,7 +158,7 @@ float GetAnimationEndTime(const BSScrapArray<UtilsClipData>& arClipData) {
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationEndTime
 
-// @f4 0x1408002e0
+// @f4 0x1408002e0  shared/animation/AnimationSystemUtils.cpp:474
 namespace ns_AnimationSystemUtils_GetAnimationMaxDuration {
 struct QueueAllocator {
   void *heap;
@@ -286,7 +286,7 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
 } // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_GetAnimationMaxDuration
 
-// @f4 0x140801450
+// @f4 0x140801450  shared/animation/AnimationSystemUtils.cpp:707
 namespace ns_AnimationSystemUtils_GetAnimationTimeForDistance {
 const NiPoint3& BSTInterpolatorData_NiPoint3_GetZeroItem(const void*); // BSTInterpolatorData<NiPoint3>::GetZeroItem
 float BSUtilities_ConvertHalfToFloat(unsigned short); // BSUtilities::ConvertHalfToFloat
@@ -465,7 +465,7 @@ bool AnimationSystemUtils::GetAnimationTimeForDistance(
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationTimeForDistance
 
-// @f4 0x140801d30
+// @f4 0x140801d30  shared/animation/AnimationSystemUtils.cpp:811
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct Object
 {
@@ -516,7 +516,7 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
     return positive;
 }
 
-// @f4 0x140801dc0
+// @f4 0x140801dc0  shared/animation/AnimationSystemUtils.cpp:832
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -641,7 +641,7 @@ bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float af
 }   // namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140803da0
+// @f4 0x140803da0  shared/animation/AnimationSystemUtils.cpp:333
 namespace ns_GetAnimationDataAtTime {
 class NiQuaternion {
 public:
@@ -774,7 +774,7 @@ bool GetAnimationDataAtTime(
 }
 }   // namespace ns_GetAnimationDataAtTime
 
-// @f4 0x1408067e0
+// @f4 0x1408067e0  gamebryo/corelibs/nimain/NiQuaternion.inl:264
 extern "C" float ISQRT_FACTOR_AnimationSystemUtils;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils;
 
@@ -807,7 +807,7 @@ void NiQuaternion::FastNormalize()
     m_fW *= k;
 }
 
-// @f4 0x142a6be50
+// @f4 0x142a6be50  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -820,7 +820,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils()
     ISQRT_ADDITIVE_CONSTANT_AnimationSystemUtils = real_3f800a31 / sqrtf(real_3f758559);
 }
 
-// @f4 0x142a6be70
+// @f4 0x142a6be70  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

@@ -6,7 +6,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141c77e40
+// @f4 0x141c77e40  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:29
 // The sentinel value marking an unset timer.  src: reasoned name
 extern "C" float real_ff7fffff;
 
@@ -51,7 +51,7 @@ void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, float* UpdateData
     self->m_fLastScaledTime = self->m_fScaledTime;
 }
 
-// @f4 0x142af3c00
+// @f4 0x142af3c00  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr;
@@ -67,7 +67,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr()
     ISQRT_ADDITIVE_CONSTANT_NiPSysResetOnLoopCtlr = result;
 }
 
-// @f4 0x142af3c20
+// @f4 0x142af3c20  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

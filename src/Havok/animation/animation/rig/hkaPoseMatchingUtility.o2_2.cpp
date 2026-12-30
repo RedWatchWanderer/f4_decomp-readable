@@ -5,7 +5,7 @@
 #include "havok_base.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaPoseMatchingUtility[64];
 
-// @f4 0x1418a5700
+// @f4 0x1418a5700  Havok/animation/animation/rig/hkaPoseMatchingUtility.cpp:148
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_intVectorConstants")
 #pragma push_macro("g_vectorfConstants")

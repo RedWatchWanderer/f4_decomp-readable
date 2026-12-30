@@ -12,7 +12,7 @@
 #include "types/NiCamera.h"
 #include "types/LOADED_REF_DATA.h"
 
-// @f4 0x140fc4b80
+// @f4 0x140fc4b80  game/ai/combat/MissileProjectile.cpp:509
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

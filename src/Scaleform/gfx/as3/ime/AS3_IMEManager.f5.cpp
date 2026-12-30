@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x14241b790
+// @f4 0x14241b790  Scaleform/gfx/as3/ime/AS3_IMEManager.h:95
 namespace Scaleform {
     struct AllocInfo {
         unsigned int StatId;

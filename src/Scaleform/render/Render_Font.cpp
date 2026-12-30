@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Font in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1424686a0
+// @f4 0x1424686a0  Scaleform/render/Render_Font.cpp:44
 namespace ns_Scaleform_Render_Font_calcLowerUpperTop {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Font.cpp, Font::calcLowerUpperTop
 // src: PC_PDB_2019 0x1424686a0
@@ -140,7 +140,7 @@ void Font::calcLowerUpperTop(GlyphCache* log)
 }}
 }   // namespace ns_Scaleform_Render_Font_calcLowerUpperTop
 
-// @f4 0x142468830
+// @f4 0x142468830  Scaleform/render/Render_Font.cpp:28
 namespace ns_Scaleform_Render_Font_calcTopBound {
 // Scaleform::Render::Font::calcTopBound: the height of a glyph above the baseline (the negated top of its bounds),
 // 0 for a character the font does not have.

@@ -23,7 +23,7 @@
 #include "types/hkResourceMap.h"
 #include "types/hkResourceBase.h"
 
-// @f4 0x141ef7940
+// @f4 0x141ef7940  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:224
 namespace ns_hkResourceContainer_findAllResourceRecursively {
 class hkStringBuf;
 
@@ -75,7 +75,7 @@ void hkResourceContainer::findAllResourceRecursively(hkArray<hkResourceHandle*>&
 }
 }   // namespace ns_hkResourceContainer_findAllResourceRecursively
 
-// @f4 0x141ef7a10
+// @f4 0x141ef7a10  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:237
 namespace ns_hkResourceContainer_findAllContainersRecursively {
 class hkStringBuf;
 
@@ -124,7 +124,7 @@ void hkResourceContainer::findAllContainersRecursively(hkArray<hkResourceContain
 }
 }   // namespace ns_hkResourceContainer_findAllContainersRecursively
 
-// @f4 0x141ef7ab0
+// @f4 0x141ef7ab0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:209
 namespace ns_hkResourceContainer_getPath {
 struct Object
 {
@@ -201,7 +201,7 @@ void hkResourceContainer::getPath(void* pathOut)
 }
 }   // namespace ns_hkResourceContainer_getPath
 
-// @f4 0x141ef7b70
+// @f4 0x141ef7b70  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:198
 namespace ns_hkResourceContainer_tryToResolveLinks {
 class hkResourceContainer;
 class hkMemoryAllocator {
@@ -264,7 +264,7 @@ void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* ma
 }
 }   // namespace ns_hkResourceContainer_tryToResolveLinks
 
-// @f4 0x141ef7c30
+// @f4 0x141ef7c30  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:15
 extern uint8_t hkMemoryResourceHandle_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
@@ -280,7 +280,7 @@ uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *self)
   return self;
 }
 
-// @f4 0x141ef7da0
+// @f4 0x141ef7da0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:37
 namespace ns_hkMemoryResourceHandle_getName {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -303,7 +303,7 @@ char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object,
 }
 }   // namespace ns_hkMemoryResourceHandle_getName
 
-// @f4 0x141ef7dc0
+// @f4 0x141ef7dc0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:47
 namespace ns_hkMemoryResourceHandle_setName {
 struct hkMemoryResourceHandle;
 
@@ -321,13 +321,13 @@ void hkMemoryResourceHandle_setName(hkMemoryResourceHandle* apArg1)
 }
 }   // namespace ns_hkMemoryResourceHandle_setName
 
-// @f4 0x141ef7dd0
+// @f4 0x141ef7dd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:53
 uint64_t hkMemoryResourceHandle_getObject(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x141ef7de0
+// @f4 0x141ef7de0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:59
 namespace ns_hkMemoryResourceHandle_getClass {
 struct hkMemoryResourceHandle;
 
@@ -345,7 +345,7 @@ void hkMemoryResourceHandle_getClass(hkMemoryResourceHandle* apArg1)
 }
 }   // namespace ns_hkMemoryResourceHandle_getClass
 
-// @f4 0x141ef7df0
+// @f4 0x141ef7df0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:65
 namespace ns_hkMemoryResourceHandle_setObject {
 struct hkMemoryResourceHandle;
 
@@ -363,7 +363,7 @@ void hkMemoryResourceHandle_setObject(hkMemoryResourceHandle* apArg1)
 }
 }   // namespace ns_hkMemoryResourceHandle_setObject
 
-// @f4 0x141ef7e00
+// @f4 0x141ef7e00  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:71
 namespace ns_hkMemoryResourceHandle_addExternalLink {
 struct PairEntryArray;
 
@@ -415,7 +415,7 @@ void hkMemoryResourceHandle_addExternalLink(hkMemoryResourceHandle* owner, const
 }
 }   // namespace ns_hkMemoryResourceHandle_addExternalLink
 
-// @f4 0x141ef82b0
+// @f4 0x141ef82b0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:248
 extern uint8_t hkMemoryResourceContainer_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t);
 
@@ -434,7 +434,7 @@ uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *self)
   return self;
 }
 
-// @f4 0x141ef84f0
+// @f4 0x141ef84f0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:336
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -446,7 +446,7 @@ uint64_t hkMemoryResourceContainer_getName(UnkObject* obj)
     return obj->unk10 & ~(uint64_t)1;
 }
 
-// @f4 0x141ef88c0
+// @f4 0x141ef88c0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:326
 namespace ns_hkMemoryResourceContainer_destroyResource {
 
 
@@ -481,7 +481,7 @@ void hkMemoryResourceContainer::destroyResource(hkResourceHandle* resourceHandle
 }
 }   // namespace ns_hkMemoryResourceContainer_destroyResource
 
-// @f4 0x141ef8b90
+// @f4 0x141ef8b90  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:359
 
 class hkMemoryResourceContainer : public hkResourceContainer
 {
@@ -503,7 +503,7 @@ void hkMemoryResourceContainer::destroyContainer(hkResourceContainer* container2
     }
 }
 
-// @f4 0x141ef8cc0
+// @f4 0x141ef8cc0  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:369
 namespace ns_hkMemoryResourceContainer_getNumContainers {
 // src: PC_PDB_2019 0x141ef8cc0
 class hkMemoryResourceContainer {
@@ -517,7 +517,7 @@ int hkMemoryResourceContainer::getNumContainers()
 }
 }   // namespace ns_hkMemoryResourceContainer_getNumContainers
 
-// @f4 0x141ef9010
+// @f4 0x141ef9010  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:374
 namespace ns_hkMemoryResourceContainer_findContainerByName {
 // src: PC_PDB_2019 0x141ef9010
 namespace hkString { int strCmp(const char* string1, const char* string2); }
@@ -556,7 +556,7 @@ hkResourceContainer* hkMemoryResourceContainer::findContainerByName(const char* 
 }
 }   // namespace ns_hkMemoryResourceContainer_findContainerByName
 
-// @f4 0x141ef9230
+// @f4 0x141ef9230  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:445
 namespace ns_hkContainerResourceMap_findObjectByName {
 struct hkResourceHandle
 {
@@ -594,7 +594,7 @@ void* hkContainerResourceMap_findObjectByName(hkContainerResourceMap* source, vo
 }
 }   // namespace ns_hkContainerResourceMap_findObjectByName
 
-// @f4 0x141ef9290
+// @f4 0x141ef9290  Havok/common/base/container/array/hkArrayUtil.inl:15
 extern void hkStringPtr_ctor(uint64_t);
 
 void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_t n)
@@ -615,7 +615,7 @@ void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_
   return;
 }
 
-// @f4 0x141ef9470
+// @f4 0x141ef9470  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer {
 // hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -641,7 +641,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer
 
-// @f4 0x141ef94f0
+// @f4 0x141ef94f0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle {
 // hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -667,7 +667,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle
 
-// @f4 0x141ef9850
+// @f4 0x141ef9850  Havok/common/base/container/stringmap/hkstringmap.h:48
 // src: PC_PDB_2019 0x141ef9850
 
 
@@ -687,7 +687,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 
 template class hkStringMap<hkResourceHandle *, hkContainerHeapAllocator>;
 
-// @f4 0x141ef9870
+// @f4 0x141ef9870  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:262
 namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkResourceHandle {
 struct ExternalLink;
 
@@ -707,7 +707,7 @@ void* hkMemoryResourceHandle_ExternalLink_ctor(ExternalLink* apArg1)
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_ctor_hkResourceHandle
 
-// @f4 0x141ef9950
+// @f4 0x141ef9950  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ef9950)
 
@@ -745,7 +745,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ef9a40
+// @f4 0x141ef9a40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkResourceHandle_Link_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ef9a40)
 
@@ -783,7 +783,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkResourceHandle_Link_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ef9aa0
+// @f4 0x141ef9aa0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkMemoryResourceContainer_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -880,7 +880,7 @@ hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator>::~hkArray
 }
 }   // namespace ns_hkArray_hkRefPtr_hkMemoryResourceContainer_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ef9b70
+// @f4 0x141ef9b70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkMemoryResourceHandle_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -977,7 +977,7 @@ hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkMemoryResourceHandle_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ef9c90
+// @f4 0x141ef9c90  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMemoryResourceContainer_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1015,7 +1015,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkMemoryResourceContainer_dtor
 
-// @f4 0x141ef9cf0
+// @f4 0x141ef9cf0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMemoryResourceHandle_dtor {
 
 class hkMemoryResourceHandle : public hkReferencedObject
@@ -1050,7 +1050,7 @@ void hkContainerResourceMap_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x141ef9dd0
+// @f4 0x141ef9dd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:318
 namespace ns_hkMemoryResourceContainer_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1080,7 +1080,7 @@ void hkMemoryResourceContainer_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryResourceContainer_operator_new
 
-// @f4 0x141ef9e00
+// @f4 0x141ef9e00  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:243
 namespace ns_hkMemoryResourceHandle_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1110,7 +1110,7 @@ void hkMemoryResourceHandle_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkMemoryResourceHandle_operator_new
 
-// @f4 0x141ef9e50
+// @f4 0x141ef9e50  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:364
 namespace ns_hkContainerResourceMap_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1128,7 +1128,7 @@ void hkContainerResourceMap_operator_delete(int64_t p)
 }
 }   // namespace ns_hkContainerResourceMap_operator_delete
 
-// @f4 0x141ef9e90
+// @f4 0x141ef9e90  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:318
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1143,7 +1143,7 @@ void hkMemoryResourceContainer_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ef9ee0
+// @f4 0x141ef9ee0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:243
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1158,7 +1158,7 @@ void hkMemoryResourceHandle_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ef9f30
+// @f4 0x141ef9f30  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:39
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1173,7 +1173,7 @@ void hkResourceBase_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ef9f80
+// @f4 0x141ef9f80  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:132
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1188,7 +1188,7 @@ void hkResourceContainer_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ef9fd0
+// @f4 0x141ef9fd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:68
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1203,7 +1203,7 @@ void hkResourceHandle_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141efa020
+// @f4 0x141efa020  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:218
 namespace ns_hkResourceMap_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1474,7 +1474,7 @@ uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argum
 }
 }   // namespace ns_hkResourceMap_scalar_deleting_dtor
 
-// @f4 0x141efa450
+// @f4 0x141efa450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkResourceHandle_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1502,7 +1502,7 @@ void hkArrayBase_hkResourceHandle_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_clearAndDeallocate
 
-// @f4 0x141efa540
+// @f4 0x141efa540  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141efa540)
 
@@ -1530,7 +1530,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate
 
-// @f4 0x141efa5a0
+// @f4 0x141efa5a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1596,7 +1596,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clearAndDeallocate
 
-// @f4 0x141efa670
+// @f4 0x141efa670  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1662,7 +1662,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clearAndDeallocate
 
-// @f4 0x141efa740
+// @f4 0x141efa740  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne {
 struct ExternalLink
 {
@@ -1696,7 +1696,7 @@ ExternalLink* hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne(PairEntr
 }
 }   // namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_expandOne
 
-// @f4 0x141efa7b0
+// @f4 0x141efa7b0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkResourceContainer_pushBack {
 class hkMemoryAllocator
 {
@@ -1748,7 +1748,7 @@ public:
 template void hkArrayBase<hkResourceContainer*>::_pushBack(hkMemoryAllocator& alloc, hkResourceContainer* const& t);
 }   // namespace ns_hkArrayBase_hkResourceContainer_pushBack
 
-// @f4 0x141efa800
+// @f4 0x141efa800  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkResourceHandle_pushBack {
 
 class hkArrayUtil
@@ -1794,7 +1794,7 @@ public:
 template void hkArrayBase<hkResourceHandle*>::_pushBack(hkMemoryAllocator& alloc, hkResourceHandle* const& t);
 }   // namespace ns_hkArrayBase_hkResourceHandle_pushBack
 
-// @f4 0x141efa850
+// @f4 0x141efa850  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_pushBack {
 
 
@@ -1848,7 +1848,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefPtr<hkMemoryResourceContainer>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_pushBack
 
-// @f4 0x141efa8e0
+// @f4 0x141efa8e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_pushBack {
 // src: PC_PDB_2019 0x141efa8e0
 class hkMemoryAllocator
@@ -1908,7 +1908,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_pushBack
 
-// @f4 0x141efa970
+// @f4 0x141efa970  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -1943,7 +1943,7 @@ LocalHashSlot* hkArrayBase_hkResourceHandle_Link_reserve(LocalHashTable* table, 
     return slot;
 }
 
-// @f4 0x141efaa40
+// @f4 0x141efaa40  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1996,7 +1996,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clear
 
-// @f4 0x141efaaf0
+// @f4 0x141efaaf0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clear {
 class hkMemoryAllocator {
 public:
@@ -2068,7 +2068,7 @@ void hkArrayBase<hkRefPtr<hkMemoryResourceHandle> >::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clear
 
-// @f4 0x141efaba0
+// @f4 0x141efaba0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141efaba0)
 
@@ -2106,7 +2106,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141efac90
+// @f4 0x141efac90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkResourceHandle {
 // src: PC_PDB_2019 0x140060630 (twin 0x141efac90)
 
@@ -2144,7 +2144,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkResourceHandle
 
-// @f4 0x141efacf0
+// @f4 0x141efacf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMemoryResourceContainer {
 class hkMemoryAllocator
 {
@@ -2242,7 +2242,7 @@ void hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator>::cle
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryResourceContainer
 
-// @f4 0x141efadc0
+// @f4 0x141efadc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkMemoryResourceHandle {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -2373,7 +2373,7 @@ void hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator>::clearA
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkMemoryResourceHandle
 
-// @f4 0x141efaeb0
+// @f4 0x141efaeb0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkMemoryResourceHandle {
 struct PairEntryArray;
 
@@ -2410,7 +2410,7 @@ ExternalLink* hkArray_expandOne_hkMemoryResourceHandle(LocalPairEntryArray* arra
 }
 }   // namespace ns_hkArray_expandOne_hkMemoryResourceHandle
 
-// @f4 0x141efaf80
+// @f4 0x141efaf80  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:331
 namespace ns_hkMemoryResourceContainer_getNumResources {
 struct hkMemoryResourceContainer
 {
@@ -2424,7 +2424,7 @@ int hkMemoryResourceContainer_getNumResources(hkMemoryResourceContainer* p)
 }
 }   // namespace ns_hkMemoryResourceContainer_getNumResources
 
-// @f4 0x141efaf90
+// @f4 0x141efaf90  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:337
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class Unk {
@@ -2440,7 +2440,7 @@ void* Unk::hkMemoryResourceContainer_getParent() {
     return unk18;
 }
 
-// @f4 0x141efafa0
+// @f4 0x141efafa0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResourceHandle_getSize {
 struct Obj
 {
@@ -2455,7 +2455,7 @@ int Obj::hkArrayBase_hkResourceHandle_getSize()
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_getSize
 
-// @f4 0x141efafb0
+// @f4 0x141efafb0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize {
 struct Obj
 {
@@ -2470,7 +2470,7 @@ int Obj::hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize()
 }
 }   // namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize
 
-// @f4 0x141efafc0
+// @f4 0x141efafc0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResourceHandle_Link_getSize {
 struct Obj
 {
@@ -2485,7 +2485,7 @@ int Obj::hkArrayBase_hkResourceHandle_Link_getSize()
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_getSize
 
-// @f4 0x141efafd0
+// @f4 0x141efafd0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize {
 struct Obj
 {
@@ -2500,7 +2500,7 @@ int Obj::hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize
 
-// @f4 0x141efafe0
+// @f4 0x141efafe0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize {
 struct Obj
 {
@@ -2515,7 +2515,7 @@ int Obj::hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize
 
-// @f4 0x141efaff0
+// @f4 0x141efaff0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:135
 namespace ns_hkResourceContainer_getType {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -2528,7 +2528,7 @@ int BGSActionData::hkResourceContainer_getType() {
 }
 }   // namespace ns_hkResourceContainer_getType
 
-// @f4 0x141efb000
+// @f4 0x141efb000  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:70
 namespace ns_hkResourceHandle_getType {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -2541,7 +2541,7 @@ int BGSActionData::hkResourceHandle_getType() {
 }
 }   // namespace ns_hkResourceHandle_getType
 
-// @f4 0x141efb010
+// @f4 0x141efb010  Havok/common/base/container/stringmap/hkstringmap.h:87
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
@@ -2550,7 +2550,7 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
     return;
 }
 
-// @f4 0x141efb020
+// @f4 0x141efb020  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2582,7 +2582,7 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf(const hkArrayBase<hkR
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf
 
-// @f4 0x141efb060
+// @f4 0x141efb060  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2614,7 +2614,7 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf(const hkArrayBase<hkRemo
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf
 
-// @f4 0x141efb0a0
+// @f4 0x141efb0a0  Havok/common/base/container/stringmap/hkstringmap.h:56
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
 
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
@@ -2623,7 +2623,7 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
     return;
 }
 
-// @f4 0x141efb0b0
+// @f4 0x141efb0b0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkResourceHandle_Link_popBack {
 struct Obj
 {
@@ -2638,7 +2638,7 @@ void Obj::hkArrayBase_hkResourceHandle_Link_popBack(int numToRemove)
 }
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_popBack
 
-// @f4 0x141efb0c0
+// @f4 0x141efb0c0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResourceContainer_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2702,7 +2702,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkResourceContainer_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141efb120
+// @f4 0x141efb120  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2766,7 +2766,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141efb180
+// @f4 0x141efb180  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkMemoryResourceContainer {
 
 class hkMemoryAllocator
@@ -2834,7 +2834,7 @@ void hkArray<T, A>::pushBack(const T& e)
 template class hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_pushBack_hkMemoryResourceContainer
 
-// @f4 0x141efb210
+// @f4 0x141efb210  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkMemoryResourceHandle {
 
 class hkMemoryAllocator
@@ -2902,7 +2902,7 @@ void hkArray<T, A>::pushBack(const T& e)
 template class hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_pushBack_hkMemoryResourceHandle
 
-// @f4 0x141efb330
+// @f4 0x141efb330  Havok/common/base/container/array/hkarray.inl:202
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_removeAt {
 #define HK_FORCE_INLINE __forceinline
@@ -2963,7 +2963,7 @@ template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer> >::removeAt(int in
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_removeAt
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141efb490
+// @f4 0x141efb490  Havok/common/base/container/array/hkarray.inl:215
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_removeAtAndCopy {
 class hkMemoryResourceHandle;
 
@@ -3009,7 +3009,7 @@ void hkArrayBase<hkRefPtr<hkMemoryResourceHandle> >::removeAtAndCopy(int index)
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_removeAtAndCopy
 
-// @f4 0x141efb550
+// @f4 0x141efb550  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkResourceHandle_Link_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {
 public:

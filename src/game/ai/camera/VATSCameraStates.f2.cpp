@@ -14,7 +14,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/PlayerCamera.h"
 
-// @f4 0x14083e560
+// @f4 0x14083e560  game/ai/camera/VATSCameraStates.cpp:106
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

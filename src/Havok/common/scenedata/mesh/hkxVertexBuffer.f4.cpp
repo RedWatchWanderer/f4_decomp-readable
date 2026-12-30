@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141ab4ba0
+// @f4 0x141ab4ba0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:55
 namespace ns_hkxVertexBuffer_setNumVertices {
 class hkxVertexDescription {
 public:
@@ -105,7 +105,7 @@ void hkxVertexBuffer::setNumVertices(int n,
 }
 }   // namespace ns_hkxVertexBuffer_setNumVertices
 
-// @f4 0x141ab56f0
+// @f4 0x141ab56f0  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkxVertexDescription_ElementDecl {
 
 namespace hkTrait
@@ -210,7 +210,7 @@ template <class T> void ConstructInPlace(void* where) { ::new (where) T; }
 template void ConstructInPlace<hkxVertexBuffer>(void*);
 }   // namespace ns_hkxVertexBuffer_scalar_deleting_dtor
 
-// @f4 0x141ab5910
+// @f4 0x141ab5910  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne {
 typedef unsigned short hkUint16;
 
@@ -293,7 +293,7 @@ public:
 template hkxVertexDescription::ElementDecl& hkArrayBase<hkxVertexDescription::ElementDecl>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne
 
-// @f4 0x141ab5a00
+// @f4 0x141ab5a00  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkxVertexDescription {
 typedef unsigned short hkUint16;
 

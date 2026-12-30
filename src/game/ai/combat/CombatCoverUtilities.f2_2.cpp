@@ -31,7 +31,7 @@
 #include "types/CombatState.h"
 #include "types/CombatAnimation.h"
 
-// @f4 0x141011200
+// @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
 struct NiPoint3 {
   float x, y, z;
@@ -196,7 +196,7 @@ bool CheckCoverLocation(const Actor *apActor,
 } // namespace CombatCoverActorUtilities
 }   // namespace ns_CombatCoverActorUtilities_CheckCoverLocation
 
-// @f4 0x141012220
+// @f4 0x141012220  game/ai/combat/CombatCoverUtilities.cpp:3057
 namespace ns_CombatPathingGoalPolicyFindCover_GetHeuristic {
 struct CombatCoverSearch
 {
@@ -240,7 +240,7 @@ float CombatPathingGoalPolicyFindCover_GetHeuristic(const CombatPathingGoalPolic
 }
 }   // namespace ns_CombatPathingGoalPolicyFindCover_GetHeuristic
 
-// @f4 0x141012930
+// @f4 0x141012930  game/ai/combat/CombatCoverUtilities.cpp:3204
 typedef int64_t code_t(...);
 
 extern float real_ff7fffff;
@@ -278,7 +278,7 @@ void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
   }
 }
 
-// @f4 0x141015300
+// @f4 0x141015300  bscore/bstarrayalg.h:197
 namespace ns_Find_bhkCollisionQueryResultHandle {
 extern "C" float fCombatCoverMantleCollisionQueryHeightThreshold_uValue_str;
 
@@ -362,7 +362,7 @@ done:
 }
 }   // namespace ns_Find_bhkCollisionQueryResultHandle
 
-// @f4 0x141015490
+// @f4 0x141015490  game/ai/combat/CombatCoverUtilities.cpp:1633
 // src: PC_PDB_2019 0x141015490
 
 struct CoverSearchData
@@ -473,7 +473,7 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
     }
 }
 
-// @f4 0x14101b510
+// @f4 0x14101b510  game/ai/combat/CombatPathBuilder.inl:266
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -706,7 +706,7 @@ SearchNode* CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindCover(Fi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14101b890
+// @f4 0x14101b890  game/ai/combat/CombatPathBuilder.inl:266
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -925,7 +925,7 @@ CombatAStarNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPa
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14101bc50
+// @f4 0x14101bc50  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 // src: PC_PDB_2019 0x14101bc50
 // CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddNode
@@ -1084,7 +1084,7 @@ AStarNode* CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPo
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14101bdf0
+// @f4 0x14101bdf0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 class BSNavmesh {
 public:
@@ -1197,7 +1197,7 @@ void CombatNavmeshSearch::CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFi
 }
 }   // namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x14101bf70
+// @f4 0x14101bf70  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
@@ -1277,7 +1277,7 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14101c0f0
+// @f4 0x14101c0f0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
@@ -1357,7 +1357,7 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x14101c7f0
+// @f4 0x14101c7f0  game/ai/combat/CombatDefs.h:123
 struct Data
 {
     float unknown000;
@@ -1377,7 +1377,7 @@ float CombatRange_CalculateDistanceFromRangeSquared(Data* object, float value)
     return 0.0f;
 }
 
-// @f4 0x14101d440
+// @f4 0x14101d440  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -1563,7 +1563,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_Com
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14101d7d0
+// @f4 0x14101d7d0  game/ai/combat/CombatPathBuilder.inl:503
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 struct PathTriangle {
   NavMeshInfo *mesh;
@@ -1741,7 +1741,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_Com
 }
 }   // namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x14101e900
+// @f4 0x14101e900  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
@@ -2076,7 +2076,7 @@ bool CombatNavmeshSearchT<
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14101eef0
+// @f4 0x14101eef0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
@@ -2402,7 +2402,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,
 }
 }   // namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x14101fbb0
+// @f4 0x14101fbb0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 // src: PC_PDB_2019 0x14101fbb0
 
@@ -2743,7 +2743,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchP
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14101fc70
+// @f4 0x14101fc70  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x14101fc70
 
@@ -3084,7 +3084,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchP
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410208d0
+// @f4 0x1410208d0  game/ai/combat/CombatPathUtilities.h:249
 // Reasoned: whether the value at 0x28 has not passed the limit at 0x2c.
 struct CombatPathingTweener_QFinished_Object
 {
@@ -3100,7 +3100,7 @@ bool CombatPathingTweener_QFinished_Object::CombatPathingTweener_QFinished() con
     return value <= limit;
 }
 
-// @f4 0x141020930
+// @f4 0x141020930  game/ai/combat/CombatCoverUtilities.h:507
 
 struct MovementTracker {
     bool CombatCoverLocation_QHasAttackLocation() const;
@@ -3115,7 +3115,7 @@ bool MovementTracker::CombatCoverLocation_QHasAttackLocation() const {
     return !(previous == current);
 }
 
-// @f4 0x1410219a0
+// @f4 0x1410219a0  game/ai/combat/CombatTunnelPath.inl:103
 namespace ns_CombatNavmeshSearchTunnel_Search_CombatPathingGoalPolicyFindCover {
 extern "C" {
 int CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindCover(void* self);

@@ -13,7 +13,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140324310
+// @f4 0x140324310  shared/tesforms/objects/TESObject.cpp:780
 namespace ns_TESBoundObject_ctor {
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -82,7 +82,7 @@ TESBoundObject::TESBoundObject() {
 
 }   // namespace ns_TESBoundObject_ctor
 
-// @f4 0x1403252b0
+// @f4 0x1403252b0  shared/tesforms/objects/TESObject.cpp:1166
 namespace ns_TESBoundObject_Clone3DMarker {
 extern __declspec(thread) uint32_t etMemContextS;
 

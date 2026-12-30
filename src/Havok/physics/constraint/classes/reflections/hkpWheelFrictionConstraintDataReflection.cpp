@@ -6,7 +6,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df3350
+// @f4 0x141df3350  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:59
 namespace ns_hkpWheelFrictionConstraintData_Runtime_staticClass {
 extern unsigned char hkpWheelFrictionConstraintDataRuntimeClass[];
 
@@ -16,7 +16,7 @@ void* hkpWheelFrictionConstraintData_Runtime_staticClass()
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_Runtime_staticClass
 
-// @f4 0x141df3360
+// @f4 0x141df3360  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:105
 extern unsigned char hkpWheelFrictionConstraintDataAtomsClass[];
 
 void* hkpWheelFrictionConstraintData_Atoms_staticClass()
@@ -24,7 +24,7 @@ void* hkpWheelFrictionConstraintData_Atoms_staticClass()
     return hkpWheelFrictionConstraintDataAtomsClass;
 }
 
-// @f4 0x141df3370
+// @f4 0x141df3370  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:159
 namespace ns_hkpWheelFrictionConstraintData_staticClass {
 extern unsigned char hkpWheelFrictionConstraintDataClass[];
 
@@ -34,12 +34,12 @@ void* hkpWheelFrictionConstraintData_staticClass()
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_staticClass
 
-// @f4 0x141df3380
+// @f4 0x141df3380  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:66
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime() {
 }
 
-// @f4 0x141df3390
+// @f4 0x141df3390  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:112
 void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishing)
 {
   if ((p != 0) && (finishing != 0)) {
@@ -49,12 +49,12 @@ void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishi
   return;
 }
 
-// @f4 0x141df33c0
+// @f4 0x141df33c0  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:118
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpWheelFrictionConstraintDataAtoms() {
 }
 
-// @f4 0x141df33d0
+// @f4 0x141df33d0  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:166
 namespace ns_finishLoadedObjecthkpWheelFrictionConstraintData {
 extern uint8_t hkpWheelFrictionConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
@@ -73,7 +73,7 @@ void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *p,int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintData
 
-// @f4 0x141df3420
+// @f4 0x141df3420  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:172
 namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -90,7 +90,7 @@ void cleanupLoadedObjecthkpWheelFrictionConstraintData(hkpWheelFrictionConstrain
 }
 }   // namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintData
 
-// @f4 0x141df3430
+// @f4 0x141df3430  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:176
 namespace ns_getVtablehkpWheelFrictionConstraintData {
 // src: PC_PDB_2019 0x141df3430
 
@@ -124,7 +124,7 @@ const void* getVtablehkpWheelFrictionConstraintData()
 }
 }   // namespace ns_getVtablehkpWheelFrictionConstraintData
 
-// @f4 0x141df34a0
+// @f4 0x141df34a0  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.h:50
 namespace ns_hkpWheelFrictionConstraintData_ctor {
 
 class hkpConstraintData {
@@ -202,7 +202,7 @@ hkpWheelFrictionConstraintData::hkpWheelFrictionConstraintData(hkFinishLoadedObj
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_ctor
 
-// @f4 0x141df3510
+// @f4 0x141df3510  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.h:46
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -246,7 +246,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_scalar_deleting_dtor
 
-// @f4 0x142b09640
+// @f4 0x142b09640  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:102
 namespace ns_init_hkpWheelFrictionConstraintDataAtomsClass {
 extern unsigned char hkpWheelFrictionConstraintData_AtomsClass_Members[];
 extern unsigned char hkpWheelFrictionConstraintDataAtomsClass[];
@@ -259,7 +259,7 @@ void init_hkpWheelFrictionConstraintDataAtomsClass()
 }
 }   // namespace ns_init_hkpWheelFrictionConstraintDataAtomsClass
 
-// @f4 0x142b096a0
+// @f4 0x142b096a0  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:156
 extern unsigned char hkpWheelFrictionConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpWheelFrictionConstraintDataClass[];
@@ -271,7 +271,7 @@ void init_hkpWheelFrictionConstraintDataClass()
     hkClass_ctor(hkpWheelFrictionConstraintDataClass, "hkpWheelFrictionConstraintData", hkpConstraintDataClass, 224, 0, 0, 0, 0, hkpWheelFrictionConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b09710
+// @f4 0x142b09710  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:56
 namespace ns_init_hkpWheelFrictionConstraintDataRuntimeClass {
 extern unsigned char hkpWheelFrictionConstraintDataRuntimeClass[];
 
@@ -283,7 +283,7 @@ void init_hkpWheelFrictionConstraintDataRuntimeClass()
 }
 }   // namespace ns_init_hkpWheelFrictionConstraintDataRuntimeClass
 
-// @f4 0x142b09770
+// @f4 0x142b09770  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:198
 extern "C" {
 extern uint64_t hkpWheelFrictionConstraintDataTypeInfo;
 extern uint64_t hkpWheelFrictionConstraintDataTypeInfo_m_scopedName;

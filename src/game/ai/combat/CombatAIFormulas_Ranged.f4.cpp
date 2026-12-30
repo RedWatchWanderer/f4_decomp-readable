@@ -13,7 +13,7 @@
 #include "types/EquippedItemData.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x141240f90
+// @f4 0x141240f90  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0ace15a6 {
 class TESBoundObject : public TESObject {};
 class TESObjectWEAP : public TESBoundObject {};
@@ -109,7 +109,7 @@ template BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator
     const lambda_0ace15a66bf5689397887321cb2b1a74& functor) const;
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0ace15a6
 
-// @f4 0x141241030
+// @f4 0x141241030  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_4a42bf54 {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

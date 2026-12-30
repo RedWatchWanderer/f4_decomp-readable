@@ -19,7 +19,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142485000
+// @f4 0x142485000  bsmovie/win32/MoviePlayer_Win32.cpp:851
 namespace ns_Movie_OpenBink {
 // src: Bink SDK (bink.h)
 struct BINK;
@@ -203,7 +203,7 @@ bool Movie::OpenBink(const PlaybackSettings& arSettings)
 }
 }   // namespace ns_Movie_OpenBink
 
-// @f4 0x142485200
+// @f4 0x142485200  bsmovie/win32/MoviePlayer_Win32.cpp:940
 namespace ns_Movie_LoadBink {
 // src: PC_PDB_2019 0x142485200
 //
@@ -276,7 +276,7 @@ bool Movie::LoadBink(PlaybackSettings const& arSettings)
 }
 }   // namespace ns_Movie_LoadBink
 
-// @f4 0x142485310
+// @f4 0x142485310  bsmovie/win32/MoviePlayer_Win32.cpp:976
 namespace ns_Movie_Update {
 struct BINK {
     uint32_t width;
@@ -387,7 +387,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
 }
 }   // namespace ns_Movie_Update
 
-// @f4 0x1424854f0
+// @f4 0x1424854f0  bsmovie/win32/MoviePlayer_Win32.cpp:968
 void Close_RAD_3D_image_pow2();
 
 void Movie_HandleDelete(void)
@@ -396,7 +396,7 @@ void Movie_HandleDelete(void)
     return;
 }
 
-// @f4 0x142485500
+// @f4 0x142485500  bsmovie/win32/MoviePlayer_Win32.cpp:1061
 // src: Bink imports (declared by hand)
 extern "C" __declspec(dllimport) void* __stdcall BinkOpenDirectSound(uint64_t param);
 extern "C" __declspec(dllimport) int __stdcall BinkSetSoundSystem(void* open, uint64_t param);
@@ -408,7 +408,7 @@ void MoviePlayer_Initialize(void* unused, bool enable)
         BinkSetSoundSystem(BinkOpenDirectSound, 0);
 }
 
-// @f4 0x142485520
+// @f4 0x142485520  bsmovie/win32/MoviePlayer_Win32.cpp:1066
 extern unsigned char BSGraphics_gRenderer[];
 extern void* pVertexShader_2;
 extern void* pPixelShader;
@@ -426,7 +426,7 @@ void MoviePlayer_Shutdown()
     }
 }
 
-// @f4 0x142485570
+// @f4 0x142485570  bsmovie/win32/MoviePlayer_Win32.cpp:1101
 namespace ns_MoviePlayer_GetPlayingSequence {
 extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(void* handle, uint32_t* exitCode);
 
@@ -443,7 +443,7 @@ extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer* self)
 }
 }   // namespace ns_MoviePlayer_GetPlayingSequence
 
-// @f4 0x1424855b0
+// @f4 0x1424855b0  bsmovie/win32/MoviePlayer_Win32.cpp:1076
 extern void *pMoviePlayer;
 void MoviePlayer_PlaySequence(void *manager, void *object);
 
@@ -453,7 +453,7 @@ int MoviePlayer_PlaySequenceThread(void *object)
     return 0;
 }
 
-// @f4 0x1424855d0
+// @f4 0x1424855d0  bsmovie/win32/MoviePlayer_Win32.cpp:1083
 namespace ns_MoviePlayer_StartSequence {
 extern void* imp_CreateThread;
 extern void* imp_ResumeThread;
@@ -507,7 +507,7 @@ void MoviePlayer::StartSequence(char const* apString, bool abLetterBoxed, int ai
 }
 }   // namespace ns_MoviePlayer_StartSequence
 
-// @f4 0x142485670
+// @f4 0x142485670  bsmovie/win32/MoviePlayer_Win32.cpp:1113
 namespace ns_MoviePlayer_WaitForSequenceToEnd {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 
@@ -535,7 +535,7 @@ extern "C" void MoviePlayer_WaitForSequenceToEnd(MoviePlayer* self)
 }
 }   // namespace ns_MoviePlayer_WaitForSequenceToEnd
 
-// @f4 0x1424856b0
+// @f4 0x1424856b0  bsmovie/win32/MoviePlayer_Win32.cpp:1126
 namespace ns_MoviePlayer_SetSequenceThreadPriority {
 class Movie;
 
@@ -593,7 +593,7 @@ void MoviePlayer::SetSequenceThreadPriority(int aiPriority) {
 }
 }   // namespace ns_MoviePlayer_SetSequenceThreadPriority
 
-// @f4 0x142485770
+// @f4 0x142485770  bsmovie/win32/MoviePlayer_Win32.cpp:1148
 namespace ns_MoviePlayer_ThreadLoadMovie {
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*, size_t, unsigned long (__stdcall *)(void*), void*, unsigned long, unsigned long*);
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void*);
@@ -623,7 +623,7 @@ void MoviePlayer::ThreadLoadMovie(const char* apFileName, void (*afpCallback)())
 }
 }   // namespace ns_MoviePlayer_ThreadLoadMovie
 
-// @f4 0x1424857d0
+// @f4 0x1424857d0  bsmovie/win32/MoviePlayer_Win32.cpp:1168
 namespace ns_MoviePlayer_ThreadLoadMovieWithSettings {
 extern "C" void* __imp_CreateThread;
 extern "C" void* __imp_ResumeThread;
@@ -649,7 +649,7 @@ extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void*
 }
 }   // namespace ns_MoviePlayer_ThreadLoadMovieWithSettings
 
-// @f4 0x142485850
+// @f4 0x142485850  bsmovie/win32/MoviePlayer_Win32.cpp:54
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CreateScreenQuadShape {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -691,7 +691,7 @@ namespace
 }   // namespace ns_CreateScreenQuadShape
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142485990
+// @f4 0x142485990  bsmovie/win32/MoviePlayer_Win32.cpp:87
 extern unsigned char MoviePlayer_v[];
 extern unsigned char MoviePlayer_p[];
 extern unsigned char BSGraphics_gRenderer[];
@@ -707,7 +707,7 @@ void CreateShaders()
     pPixelShader = BSGraphics_Renderer_CreatePixelShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_p, 696, 0, 0, 0);
 }
 
-// @f4 0x142485a10
+// @f4 0x142485a10  bsmovie/win32/MoviePlayer_Win32.cpp:136
 // Rounds a size up to the next bucket: values up to 2 are kept, then 4, 8, 16, 32, 64, 128, 256, 512, and 1024
 // for anything larger.  src: reasoned name
 unsigned int RoundUpToBucketSize(unsigned int size)
@@ -730,7 +730,7 @@ unsigned int RoundUpToBucketSize(unsigned int size)
     return size > 2 ? 4 : size;
 }
 
-// @f4 0x1424862c0
+// @f4 0x1424862c0  bsmovie/win32/MoviePlayer_Win32.cpp:419
 namespace ns_Close_RAD_3D_image_pow2 {
 namespace BSGraphics
 {
@@ -850,7 +850,7 @@ void Close_RAD_3D_image_pow2(BINKTEXTURESET* rad_image)
 }
 }   // namespace ns_Close_RAD_3D_image_pow2
 
-// @f4 0x1424863b0
+// @f4 0x1424863b0  bsmovie/win32/MoviePlayer_Win32.cpp:462
 namespace ns_Lock_RAD_3D_image_pow2 {
 // src: PC_PDB_2019 0x1424863b0
 
@@ -933,7 +933,7 @@ int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, un
 }
 }   // namespace ns_Lock_RAD_3D_image_pow2
 
-// @f4 0x142486500
+// @f4 0x142486500  bsmovie/win32/MoviePlayer_Win32.cpp:550
 namespace ns_Setup_Renderstate {
 struct F4Ctx {
     uint32_t flags00;       // +0x00
@@ -989,7 +989,7 @@ void Setup_Renderstate()
 }
 }   // namespace ns_Setup_Renderstate
 
-// @f4 0x1424865c0
+// @f4 0x1424865c0  bsmovie/win32/MoviePlayer_Win32.cpp:563
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_Blit_RAD_3D_image_pow2 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1131,7 +1131,7 @@ void Blit_RAD_3D_image_pow2(BINKTEXTURESET *rad_image) {
 }   // namespace ns_Blit_RAD_3D_image_pow2
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x142486970
+// @f4 0x142486970  bsmovie/win32/MoviePlayer_Win32.cpp:677
 namespace ns_Decompress_frame {
 extern "C" __declspec(dllimport) void BinkDoFrame(void* bink);
 extern "C" __declspec(dllimport) uint32_t BinkShouldSkip(void* bink);
@@ -1200,7 +1200,7 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
 }
 }   // namespace ns_Decompress_frame
 
-// @f4 0x142486b20
+// @f4 0x142486b20  bscore/BSTArray.inl:629
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -1232,7 +1232,7 @@ unsigned int BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Add_BSTriShape(
     return index;
 }
 
-// @f4 0x142486bc0
+// @f4 0x142486bc0  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor {
 struct Object;
 
@@ -1251,7 +1251,7 @@ Object* BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor(Object* apTh
 }
 }   // namespace ns_BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor
 
-// @f4 0x142486c20
+// @f4 0x142486c20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSTriShape;  // NiPointer<BSTriShape>
 

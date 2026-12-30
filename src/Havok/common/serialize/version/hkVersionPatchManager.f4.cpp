@@ -26,7 +26,7 @@
 #include "types/UidItem.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417f4ea0
+// @f4 0x1417f4ea0  Havok/common/serialize/version/hkVersionPatchManager.cpp:174
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkVersionPatchManager_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -150,7 +150,7 @@ hkVersionPatchManager::hkVersionPatchManager() : m_section(0)
 }   // namespace ns_hkVersionPatchManager_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417f5030
+// @f4 0x1417f5030  Havok/common/serialize/version/hkVersionPatchManager.cpp:1021
 namespace ns_hkVersionPatchManager_applyPatches {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -255,7 +255,7 @@ hkResult hkVersionPatchManager::applyPatches(hkDataWorld& worldToUpdate, ClassWr
 }
 }   // namespace ns_hkVersionPatchManager_applyPatches
 
-// @f4 0x1417f6080
+// @f4 0x1417f6080  Havok/common/serialize/version/hkVersionPatchManager.cpp:179
 namespace ns_hkVersionPatchManager_clearPatches {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -317,7 +317,7 @@ void hkVersionPatchManager::clearPatches() {
 }
 }   // namespace ns_hkVersionPatchManager_clearPatches
 
-// @f4 0x1417f6290
+// @f4 0x1417f6290  Havok/common/serialize/version/hkVersionPatchManager.cpp:128
 namespace ns_hkVersionPatchManager_UidFromClassVersion_dtor {
 // src: PC_PDB_2019 0x1417f6290 (symbol map: hkVersionPatchManager::UidFromClassVersion::~UidFromClassVersion();
 //      hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> getIterator, isValid, getNext, getValue and
@@ -382,7 +382,7 @@ hkVersionPatchManager::UidFromClassVersion::~UidFromClassVersion()
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_dtor
 
-// @f4 0x1417f64d0
+// @f4 0x1417f64d0  Havok/common/serialize/version/hkVersionPatchManager.cpp:737
 namespace ns_hkVersionPatchManager_preparePatches {
 // src: Havok 2013.2 Common/Serialize/Version/hkVersionPatchManager.cpp:736 (preparePatches)
 // src: PC_PDB_2019 0x1417f64d0
@@ -1021,7 +1021,7 @@ hkResult hkVersionPatchManager::preparePatches(hkDataWorld& worldToUpdate, Class
 }
 }   // namespace ns_hkVersionPatchManager_preparePatches
 
-// @f4 0x1417f7080
+// @f4 0x1417f7080  Havok/common/serialize/version/hkVersionPatchManager.cpp:42
 namespace ns_hkDefaultClassWrapper_ctor {
 
 
@@ -1082,7 +1082,7 @@ hkDefaultClassWrapper::hkDefaultClassWrapper(const hkClassNameRegistry* nameReg)
 }
 }   // namespace ns_hkDefaultClassWrapper_ctor
 
-// @f4 0x1417f7590
+// @f4 0x1417f7590  Havok/common/serialize/version/hkVersionPatchManager.cpp:1054
 namespace ns_applyPatchesFinally {
 // src: Havok 2014.1.0 SDK, hkDataObject.h (hkDataWorld, hkDataClass and hkDataObject layouts and virtual order)
 // src: Havok 2014.1.0 SDK, hkDataObjectImpl.h (hkDataRefCounted reference counting)

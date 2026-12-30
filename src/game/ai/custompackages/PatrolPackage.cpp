@@ -29,7 +29,7 @@
 #include "enums/PTYPE.h"
 #include "types/PatrolActorPackageData.h"
 
-// @f4 0x140f57380
+// @f4 0x140f57380  bsmain/BSModelDB.h:365
 TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -37,7 +37,7 @@ TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, v
     return ptr;
 }
 
-// @f4 0x140f573a0
+// @f4 0x140f573a0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -61,7 +61,7 @@ bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140f573e0
+// @f4 0x140f573e0  bsmain/BSQueuedResourceCollection.h:216
 // PatrolPackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -70,7 +70,7 @@ Self* PatrolPackage_lambda_3917b636_ctor(Self* self, Self* other) {
     return self;
 }
 
-// @f4 0x140f573f0
+// @f4 0x140f573f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PatrolPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -83,7 +83,7 @@ bool PatrolPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_PatrolPackage_lambda_3917b636_operator_call
 
-// @f4 0x140f57440
+// @f4 0x140f57440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PatrolPackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -103,7 +103,7 @@ bool PatrolPackage_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_PatrolPackage_lambda_4b841932_operator_call
 
-// @f4 0x140f57490
+// @f4 0x140f57490  game/ai/custompackages/PatrolPackage.cpp:31
 namespace ns_PatrolActorPackageData_ctor {
 // The entry's vtable.  src: RTTI (??_7PatrolActorPackageData@@6B@)
 extern "C" unsigned char PatrolActorPackageData_vftable[];
@@ -160,7 +160,7 @@ PatrolActorPackageData::PatrolActorPackageData()
 }
 }   // namespace ns_PatrolActorPackageData_ctor
 
-// @f4 0x140f574f0
+// @f4 0x140f574f0  game/ai/custompackages/PatrolPackage.cpp:40
 namespace ns_PatrolActorPackageData_dtor {
 extern uint8_t PatrolActorPackageData_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -194,7 +194,7 @@ void PatrolActorPackageData_dtor(uint64_t *self)
 }
 }   // namespace ns_PatrolActorPackageData_dtor
 
-// @f4 0x140f57590
+// @f4 0x140f57590  game/ai/custompackages/PatrolPackage.cpp:72
 namespace ns_PatrolActorPackageData_Init {
 struct PatrolActorPackageData
 {
@@ -260,7 +260,7 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
 }
 }   // namespace ns_PatrolActorPackageData_Init
 
-// @f4 0x140f57860
+// @f4 0x140f57860  game/ai/custompackages/PatrolPackage.cpp:183
 namespace ns_PatrolActorPackageData_QHasPatrolPoints {
 struct PatrolActorPackageData {
     void* f00; void* f08; void* f10; void* f18; void* f20;
@@ -275,7 +275,7 @@ bool PatrolActorPackageData::QHasPatrolPoints()
 }
 }   // namespace ns_PatrolActorPackageData_QHasPatrolPoints
 
-// @f4 0x140f57870
+// @f4 0x140f57870  game/ai/custompackages/PatrolPackage.cpp:521
 namespace ns_PatrolActorPackageData_GetCurrentReference {
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -304,7 +304,7 @@ ReferenceHandle PatrolActorPackageData::PatrolActorPackageData_GetCurrentReferen
 }
 }   // namespace ns_PatrolActorPackageData_GetCurrentReference
 
-// @f4 0x140f578b0
+// @f4 0x140f578b0  game/ai/custompackages/PatrolPackage.cpp:531
 namespace ns_PatrolActorPackageData_GetFutureReference {
 
 template <int IndexBits, int HandleBits>
@@ -382,7 +382,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PatrolActorPackag
 }
 }   // namespace ns_PatrolActorPackageData_GetFutureReference
 
-// @f4 0x140f579c0
+// @f4 0x140f579c0  game/ai/custompackages/PatrolPackage.cpp:566
 namespace ns_PatrolActorPackageData_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -554,7 +554,7 @@ void PatrolActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_PatrolActorPackageData_SaveGame
 
-// @f4 0x140f57b50
+// @f4 0x140f57b50  game/ai/custompackages/PatrolPackage.cpp:583
 namespace ns_PatrolActorPackageData_LoadGame {
 // Reads a 32-bit value from the stream.  src: traced callee
 extern "C" void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* reader, void* value);
@@ -612,7 +612,7 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCust
 }
 }   // namespace ns_PatrolActorPackageData_LoadGame
 
-// @f4 0x140f57c50
+// @f4 0x140f57c50  game/ai/custompackages/PatrolPackage.cpp:605
 namespace ns_PatrolActorPackageData_InitLoadGame {
 class ExtraDataList;
 
@@ -799,7 +799,7 @@ void PatrolActorPackageData::InitLoadGame(ActorPackageLoadFormBuffer* apActorPac
 }
 }   // namespace ns_PatrolActorPackageData_InitLoadGame
 
-// @f4 0x140f57f20
+// @f4 0x140f57f20  game/ai/custompackages/PatrolPackage.cpp:137
 namespace ns_PatrolActorPackageData_BuildReferenceArray {
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -963,7 +963,7 @@ bool PatrolActorPackageData::BuildReferenceArray(RefHandle ahCurrentReference,
 }
 }   // namespace ns_PatrolActorPackageData_BuildReferenceArray
 
-// @f4 0x140f582a0
+// @f4 0x140f582a0  game/ai/custompackages/PatrolPackage.cpp:370
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_PatrolActorPackageData_StartAtNearestPoint {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -1128,7 +1128,7 @@ void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
 }   // namespace ns_PatrolActorPackageData_StartAtNearestPoint
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140f58640
+// @f4 0x140f58640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1141,7 +1141,7 @@ bool PatrolPackage_lambda_f0dfc6ba_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call
 
-// @f4 0x140f586c0
+// @f4 0x140f586c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PatrolPackage_lambda_84e7187a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1154,7 +1154,7 @@ bool PatrolPackage_lambda_84e7187a_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_PatrolPackage_lambda_84e7187a_operator_call
 
-// @f4 0x140f58750
+// @f4 0x140f58750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PatrolPackage_lambda_1ed5d831_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1167,7 +1167,7 @@ bool PatrolPackage_lambda_1ed5d831_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PatrolPackage_lambda_1ed5d831_operator_call
 
-// @f4 0x140f58770
+// @f4 0x140f58770  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1177,7 +1177,7 @@ bool PatrolPackage_lambda_1ed5d831_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x140f587c0
+// @f4 0x140f587c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PatrolPackage_lambda_11577cf9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1204,7 +1204,7 @@ bool PatrolPackage_lambda_11577cf9_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_PatrolPackage_lambda_11577cf9_operator_call
 
-// @f4 0x140f58810
+// @f4 0x140f58810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PatrolPackage_lambda_11577cf9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1250,7 +1250,7 @@ void* ScalarDeletingDestructor(PatrolActorPackageData* object, unsigned int flag
 }
 }   // namespace ns_PatrolActorPackageData_scalar_deleting_dtor
 
-// @f4 0x140f588d0
+// @f4 0x140f588d0  game/ai/custompackages/PatrolPackage.h:59
 namespace ns_PatrolActorPackageData_GetPackageType {
 class PatrolActorPackageData;
 
@@ -1260,7 +1260,7 @@ unsigned int PatrolActorPackageData_GetPackageType(const PatrolActorPackageData*
 }
 }   // namespace ns_PatrolActorPackageData_GetPackageType
 
-// @f4 0x142ab20c0
+// @f4 0x142ab20c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage();
@@ -1280,7 +1280,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Patrol
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage
 
-// @f4 0x142ab20f0
+// @f4 0x142ab20f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1289,7 +1289,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab2100
+// @f4 0x142ab2100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage();
@@ -1300,7 +1300,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage
 
-// @f4 0x142ab2110
+// @f4 0x142ab2110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage();
@@ -1311,7 +1311,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage
 
-// @f4 0x142ab2120
+// @f4 0x142ab2120  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage();
 
@@ -1320,7 +1320,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage);
 }
 
-// @f4 0x142ab2130
+// @f4 0x142ab2130  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PatrolPackage {
 extern float DEG_1_PatrolPackage;
 extern float DEG_15_PatrolPackage;
@@ -1332,7 +1332,7 @@ void init_DEG_15_PatrolPackage()
 }
 }   // namespace ns_init_DEG_15_PatrolPackage
 
-// @f4 0x142ab2150
+// @f4 0x142ab2150  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PatrolPackage {
 extern float DEG_TO_RAD_PatrolPackage;
 extern float DEG_1_PatrolPackage;
@@ -1343,7 +1343,7 @@ void init_DEG_1_PatrolPackage()
 }
 }   // namespace ns_init_DEG_1_PatrolPackage
 
-// @f4 0x142ab2170
+// @f4 0x142ab2170  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PatrolPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1352,7 +1352,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PatrolPackage, 0);
 }
 
-// @f4 0x142ab2180
+// @f4 0x142ab2180  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PatrolPackage {
 extern float fHk2BSScaleSC_PatrolPackage;
 extern float fBS2HkScaleSC_PatrolPackage;
@@ -1364,7 +1364,7 @@ void init_bhkConvert_fBS2HkScaleSC_PatrolPackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PatrolPackage
 
-// @f4 0x142ab21a0
+// @f4 0x142ab21a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PatrolPackage {
 extern float DEG_15_PatrolPackage;
 extern float fMaxAngleToConsiderForwardC_PatrolPackage;
@@ -1375,7 +1375,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PatrolPackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PatrolPackage
 
-// @f4 0x142ab21c0
+// @f4 0x142ab21c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PatrolPackage {
 extern float DEG_1_PatrolPackage;
 extern float fSmallAngleS_PatrolPackage;
@@ -1386,7 +1386,7 @@ void init_Movement_Constants_fSmallAngleS_PatrolPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PatrolPackage
 
-// @f4 0x142ab21e0
+// @f4 0x142ab21e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PatrolPackage {
 extern float DEG_1_PatrolPackage;
 extern float fSmallAngleSpeedS_PatrolPackage;
@@ -1397,7 +1397,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PatrolPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PatrolPackage
 
-// @f4 0x142ab2200
+// @f4 0x142ab2200  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_PatrolPackage;
 extern float vBS2HkScaleSC_PatrolPackage;
 extern float vBS2HkScaleSC_m128_f32_1_PatrolPackage;
@@ -1411,7 +1411,7 @@ void init_bhkConvert_vBS2HkScaleSC_PatrolPackage()
     vBS2HkScaleSC_m128_f32_2_PatrolPackage = fBS2HkScaleSC_PatrolPackage;
 }
 
-// @f4 0x142ab2230
+// @f4 0x142ab2230  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PatrolPackage {
 extern float fHk2BSScaleSC_PatrolPackage;
 extern float vHk2BSScaleSC_PatrolPackage;

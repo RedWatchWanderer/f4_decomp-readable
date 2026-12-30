@@ -7,7 +7,7 @@
 #include <new>
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140381ae0
+// @f4 0x140381ae0  shared/tesforms/world/BGSLocation.cpp:2116
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

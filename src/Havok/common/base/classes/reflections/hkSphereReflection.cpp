@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8d20
+// @f4 0x141de8d20  Havok/common/base/classes/reflections/hkSphereReflection.cpp:58
 extern unsigned char hkSphereClass[];
 
 void* hkSphere_staticClass()
@@ -10,12 +10,12 @@ void* hkSphere_staticClass()
     return hkSphereClass;
 }
 
-// @f4 0x141de8d30
+// @f4 0x141de8d30  Havok/common/base/classes/reflections/hkSphereReflection.cpp:65
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSphere() {
 }
 
-// @f4 0x142b00be0
+// @f4 0x142b00be0  Havok/common/base/classes/reflections/hkSphereReflection.cpp:55
 extern unsigned char hkSphere_Members[];
 extern unsigned char hkSphereClass[];
 

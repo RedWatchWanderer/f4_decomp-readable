@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 
-// @f4 0x141a4ed60
+// @f4 0x141a4ed60  Havok/script/vm/virtualmachine/hksstruct.h:256
 namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State {
 namespace hkbInternal {
 struct lua_State;
@@ -54,7 +54,7 @@ const StructSlot* StructProto::findSlot(lua_State* s, Metamethod m) const
 }}
 }   // namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State
 
-// @f4 0x141a4edb0
+// @f4 0x141a4edb0  Havok/script/vm/virtualmachine/hksstruct.h:243
 namespace ns_hkbInternal_hks_StructProto_findSlot_InternString {
 uint64_t * hkbInternal_hks_StructProto_findSlot_InternString(uint64_t *self,uint64_t name)
 {
@@ -76,7 +76,7 @@ uint64_t * hkbInternal_hks_StructProto_findSlot_InternString(uint64_t *self,uint
 }
 }   // namespace ns_hkbInternal_hks_StructProto_findSlot_InternString
 
-// @f4 0x141a4edf0
+// @f4 0x141a4edf0  Havok/script/vm/virtualmachine/kernel/Method.h:118
 namespace ns_hkbInternal_hks_Method_fixLineInfoPointer {
 struct Object;
 
@@ -96,7 +96,7 @@ void* hkbInternal_hks_Method_fixLineInfoPointer(Object* d)
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLineInfoPointer
 
-// @f4 0x141a4ee00
+// @f4 0x141a4ee00  Havok/script/vm/virtualmachine/kernel/Method.h:125
 namespace ns_hkbInternal_hks_Method_fixLocalInfoPointer {
 struct DebugInfo
 {
@@ -114,7 +114,7 @@ void hkbInternal_hks_Method_fixLocalInfoPointer(DebugInfo* d)
 }
 }   // namespace ns_hkbInternal_hks_Method_fixLocalInfoPointer
 
-// @f4 0x141a4ee10
+// @f4 0x141a4ee10  Havok/script/vm/virtualmachine/kernel/Method.h:133
 void hkbInternal_hks_Method_fixUpvalInfoPointer(int64_t d)
 {
   *(uint64_t *)(d + 0x20) =
@@ -123,7 +123,7 @@ void hkbInternal_hks_Method_fixUpvalInfoPointer(int64_t d)
   return;
 }
 
-// @f4 0x141a4ee30
+// @f4 0x141a4ee30  Havok/script/vm/virtualmachine/memory/MemoryManager.h:99
 namespace ns_hkbInternal_hks_MemoryManager_freeExternal {
 struct MemoryManager
 {
@@ -139,7 +139,7 @@ void MemoryManager::freeExternal(void* ptr, void* size)
 }
 }   // namespace ns_hkbInternal_hks_MemoryManager_freeExternal
 
-// @f4 0x141a4ee40
+// @f4 0x141a4ee40  Havok/script/vm/virtualmachine/memoryutils.h:81
 struct CallbackHolder
 {
     void* unk00;
@@ -159,7 +159,7 @@ void hkbInternal_hks_freeMemoryExternal(CallbackHolder* holder, void* ptr, void*
     target->fn(target->context, ptr, size, 0);
 }
 
-// @f4 0x141a4ee50
+// @f4 0x141a4ee50  Havok/script/vm/virtualmachine/memoryutils.h:63
 namespace ns_hkbInternal_hks_freeMemoryNoHeader {
 struct lua_State;
 
@@ -177,7 +177,7 @@ void hkbInternal_hks_freeMemoryNoHeader(lua_State* s)
 }
 }   // namespace ns_hkbInternal_hks_freeMemoryNoHeader
 
-// @f4 0x141a4ee60
+// @f4 0x141a4ee60  Havok/script/vm/virtualmachine/memoryutils.h:58
 namespace ns_hkbInternal_hks_freeNoSweeper {
 struct lua_State;
 
@@ -195,7 +195,7 @@ void hkbInternal_hks_freeNoSweeper(lua_State* s)
 }
 }   // namespace ns_hkbInternal_hks_freeNoSweeper
 
-// @f4 0x141a4ee70
+// @f4 0x141a4ee70  VC/math.h:523
 namespace ns_frexp {
 float frexp_float_int(float _X, int * _Y)
 {
@@ -204,7 +204,7 @@ float frexp_float_int(float _X, int * _Y)
 }
 }   // namespace ns_frexp
 
-// @f4 0x141a4ee90
+// @f4 0x141a4ee90  Havok/script/vm/virtualmachine/kernel/CallStack.inl:205
 namespace ns_hkbInternal_hks_CallStack_functionReturn_hkbScriptInternal {
 // src: PC_PDB_2019 0x141a4ee90
 
@@ -318,7 +318,7 @@ hkbInternal::HksObject* hkbInternal::hks::CallStack::functionReturn(
 }
 }   // namespace ns_hkbInternal_hks_CallStack_functionReturn_hkbScriptInternal
 
-// @f4 0x141a4efa0
+// @f4 0x141a4efa0  Havok/script/vm/virtualmachine/kernel/CallStack.inl:267
 namespace ns_hkbInternal_hks_CallStack_functionReturn_HksClosure {
 // 0x141a4efa0
 
@@ -394,7 +394,7 @@ extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state,
 }
 }   // namespace ns_hkbInternal_hks_CallStack_functionReturn_HksClosure
 
-// @f4 0x141a4f0e0
+// @f4 0x141a4f0e0  Havok/script/vm/virtualmachine/compiler/compilerinterface.cpp:192
 namespace ns_hkbInternal_hks_CompilerFuncObject_getAcceptor {
 namespace hkbInternal {
 class HksCompilerSettings { public: size_t getStripSize() const; };
@@ -444,7 +444,7 @@ hkbInternal::hks::CompilerParseAcceptor* hkbInternal::hks::CompilerFuncObject::g
 }
 }   // namespace ns_hkbInternal_hks_CompilerFuncObject_getAcceptor
 
-// @f4 0x141a4f200
+// @f4 0x141a4f200  Havok/script/vm/virtualmachine/hksstruct.inl:130
 namespace ns_hkbInternal_hks_StructInst_getArrayValue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -484,7 +484,7 @@ hkbInternal::HksObject hkbInternal::hks::StructInst::getArrayValue(int k) const
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getArrayValue
 
-// @f4 0x141a4f240
+// @f4 0x141a4f240  Havok/script/vm/virtualmachine/hksstruct.h:489
 namespace ns_hkbInternal_hks_StructInst_getAsRegister {
 namespace hkbInternal
 {
@@ -547,7 +547,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getAsRegister
 
-// @f4 0x141a4f2b0
+// @f4 0x141a4f2b0  Havok/script/vm/virtualmachine/hksstruct.inl:143
 namespace ns_hkbInternal_hks_StructInst_getByNumber {
 namespace hkbInternal {
 
@@ -588,7 +588,7 @@ hkbInternal::HksObject hkbInternal::hks::StructInst::getByNumber(float key) cons
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getByNumber
 
-// @f4 0x141a4f2f0
+// @f4 0x141a4f2f0  Havok/script/vm/virtualmachine/hksstruct.inl:70
 namespace ns_hkbInternal_hks_StructInst_getByString {
 namespace hkbInternal
 {
@@ -718,7 +718,7 @@ HksObject StructInst::getByString(HksObject key) const
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getByString
 
-// @f4 0x141a4f3f0
+// @f4 0x141a4f3f0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.h:65
 namespace ns_hkbInternal_hks_CodeGenerator_getCompiledFunction {
 struct CodeGenerator;
 
@@ -735,7 +735,7 @@ void* hkbInternal_hks_CodeGenerator_getCompiledFunction(CodeGenerator* apArg1)
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_getCompiledFunction
 
-// @f4 0x141a4f400
+// @f4 0x141a4f400  Havok/script/vm/virtualmachine/hksinternal.h:23
 namespace ns_hkbInternal_hks_getCompilerTypeName {
 // src: PC_PDB_2019 0x141a4f400
 //
@@ -759,7 +759,7 @@ const char* hks::getCompilerTypeName(int t)
 }
 }   // namespace ns_hkbInternal_hks_getCompilerTypeName
 
-// @f4 0x141a4f410
+// @f4 0x141a4f410  Havok/script/vm/debugger/Breakpoint.h:197
 namespace ns_hkbInternal_hks_Breakpoint_getCoroutine {
 struct Breakpoint;
 
@@ -777,7 +777,7 @@ void* Breakpoint::getCoroutine()
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_getCoroutine
 
-// @f4 0x141a4f420
+// @f4 0x141a4f420  Havok/script/vm/virtualmachine/string/InternString.h:239
 namespace ns_hkbInternal_hks_StringTable_getCount {
 // src: PC_PDB_2019 0x141a4f420  unsigned int hkbInternal::hks::StringTable::getCount() const
 struct StringTable
@@ -793,7 +793,7 @@ int StringTable::hkbInternal_hks_StringTable_getCount() const
 }
 }   // namespace ns_hkbInternal_hks_StringTable_getCount
 
-// @f4 0x141a4f430
+// @f4 0x141a4f430  Havok/script/vm/virtualmachine/kernel/CallStack.inl:220
 namespace ns_hkbInternal_hks_CallStack_getCurrentFunction {
 // src: REASONED 0x141a4f430
 //
@@ -823,7 +823,7 @@ HksObject* hkbInternal_hks_CallStack_getCurrentFunction(const void* apUnused, co
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getCurrentFunction
 
-// @f4 0x141a4f440
+// @f4 0x141a4f440  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:244
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentLine {
 struct PreprocessorStateProxy;
 struct Preprocessor;
@@ -854,7 +854,7 @@ int hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentLine(Preproces
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentLine
 
-// @f4 0x141a4f450
+// @f4 0x141a4f450  Havok/script/vm/virtualmachine/kernel/CallStack.inl:231
 // src: PC_PDB_2019 0x141a4f450
 // The helper has no name in the development build's symbols; it returns the
 // pointer stored just before the end of the array the caller holds.
@@ -870,7 +870,7 @@ extern "C" void* hkbInternal_hks_CallStack_getCurrentLuaFunction(void* owner, co
     return holder->m_end[-1];
 }
 
-// @f4 0x141a4f460
+// @f4 0x141a4f460  Havok/script/vm/virtualmachine/kernel/CallStack.inl:242
 namespace ns_hkbInternal_hks_CallStack_getCurrentNumVarArgs {
 struct CallStack;
 struct ActivationRecord;
@@ -895,7 +895,7 @@ int CallStack::getCurrentNumVarArgs()
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getCurrentNumVarArgs
 
-// @f4 0x141a4f470
+// @f4 0x141a4f470  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:256
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentToken {
 struct Preprocessor
 {
@@ -928,7 +928,7 @@ void* hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentToken(Prepro
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getCurrentToken
 
-// @f4 0x141a4f480
+// @f4 0x141a4f480  Havok/script/vm/virtualmachine/compiler/CompilerStateInterface.h:66
 namespace ns_hkbInternal_hks_SimpleCompilerState_getCurrentToken {
 struct SimpleCompilerState;
 
@@ -946,7 +946,7 @@ void hkbInternal_hks_SimpleCompilerState_getCurrentToken(SimpleCompilerState* ap
 }
 }   // namespace ns_hkbInternal_hks_SimpleCompilerState_getCurrentToken
 
-// @f4 0x141a4f490
+// @f4 0x141a4f490  Havok/script/vm/virtualmachine/string/InternString.h:106
 namespace ns_hkbInternal_hks_InternString_getData {
 struct InternString {
     int unk00;
@@ -963,7 +963,7 @@ int* InternString::getData() {
 }
 }   // namespace ns_hkbInternal_hks_InternString_getData
 
-// @f4 0x141a4f4a0
+// @f4 0x141a4f4a0  Havok/script/vm/virtualmachine/UserData.h:39
 namespace ns_hkbInternal_hks_UserData_getData {
 // src: PC_PDB_2019 0x141a4f4a0
 namespace hkbInternal {
@@ -981,7 +981,7 @@ void * hkbInternal::hks::UserData::getData()
 }
 }   // namespace ns_hkbInternal_hks_UserData_getData
 
-// @f4 0x141a4f4b0
+// @f4 0x141a4f4b0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:717
 namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_BlockState {
 // hkbInternal::hks::HksDynamicVector<BlockState, 16, 2>::getEndIterator
 // src: PC_PDB_2019 0x141a4f4b0
@@ -1074,7 +1074,7 @@ template VectorType::iterator VectorType::getEndIterator();
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_BlockState
 
-// @f4 0x141a4f550
+// @f4 0x141a4f550  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:717
 namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_ExpDescription {
 // hkbInternal::hks::HksDynamicVector<ExpDescription, 4, 2>::getEndIterator
 // src: PC_PDB_2019 0x141a4f550
@@ -1167,7 +1167,7 @@ template VectorType::iterator VectorType::getEndIterator();
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_ExpDescription
 
-// @f4 0x141a4f5f0
+// @f4 0x141a4f5f0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:717
 namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_FunctionGenerationState_4 {
 // hkbInternal::hks::HksDynamicVector<FunctionGenerationState, 4, 4>::getEndIterator
 // src: PC_PDB_2019 0x141a4f5f0
@@ -1260,7 +1260,7 @@ template VectorType::iterator VectorType::getEndIterator();
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_FunctionGenerationState_4
 
-// @f4 0x141a4f690
+// @f4 0x141a4f690  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:717
 namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_TypeInfo {
 // hkbInternal::hks::HksDynamicVector<TypeInfo, 4, 2>::getEndIterator
 // src: PC_PDB_2019 0x141a4f690
@@ -1356,7 +1356,7 @@ template VectorType::iterator VectorType::getEndIterator();
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getEndIterator_TypeInfo
 
-// @f4 0x141a4f8a0
+// @f4 0x141a4f8a0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.h:896
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLHS(void)
@@ -1367,7 +1367,7 @@ int64_t hkbInternal_hks_CodeGenerator_getLHS(void)
   return topFun + 0x1138;
 }
 
-// @f4 0x141a4f8c0
+// @f4 0x141a4f8c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:249
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine {
 struct PreprocessorStateProxy;
 struct Preprocessor;
@@ -1398,7 +1398,7 @@ int hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine(Preprocessor
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getLastLine
 
-// @f4 0x141a4f8d0
+// @f4 0x141a4f8d0  Havok/script/vm/virtualmachine/compiler/CompilerLexer.h:256
 // src: PC_PDB_2019 0x141a4f8d0  unsigned int hkbInternal::hks::CompilerLexer::getLastLineNumber() const
 struct hkbInternal_hks_CompilerLexer_getLastLineNumber
 {
@@ -1412,7 +1412,7 @@ int hkbInternal_hks_CompilerLexer_getLastLineNumber::get() const
     return value;
 }
 
-// @f4 0x141a4f8e0
+// @f4 0x141a4f8e0  Havok/script/vm/virtualmachine/compiler/BytecodeReader.h:165
 namespace ns_hkbInternal_hks_LookaheadReader_getLastReadData {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
@@ -1463,7 +1463,7 @@ void * LookaheadReader::hkbInternal_hks_LookaheadReader_getLastReadData()
 }
 }   // namespace ns_hkbInternal_hks_LookaheadReader_getLastReadData
 
-// @f4 0x141a4f8f0
+// @f4 0x141a4f8f0  Havok/script/vm/virtualmachine/compiler/BytecodeReader.h:170
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -1480,7 +1480,7 @@ uint64_t hkbInternal_hks_LookaheadReader_getLastReadSize(Word28Holder* object)
     return object->unk28;
 }
 
-// @f4 0x141a4f900
+// @f4 0x141a4f900  Havok/script/vm/virtualmachine/string/InternString.h:58
 namespace ns_hkbInternal_hks_InternString_getLength {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1505,7 +1505,7 @@ uint64_t InternString::getLength() const
 }
 }   // namespace ns_hkbInternal_hks_InternString_getLength
 
-// @f4 0x141a4f920
+// @f4 0x141a4f920  Havok/script/vm/virtualmachine/kernel/CallStack.h:99
 namespace ns_hkbInternal_hks_CallStack_getLevel {
 int64_t hkbInternal_hks_CallStack_getLevel(int64_t *self)
 {
@@ -1513,7 +1513,7 @@ int64_t hkbInternal_hks_CallStack_getLevel(int64_t *self)
 }
 }   // namespace ns_hkbInternal_hks_CallStack_getLevel
 
-// @f4 0x141a4f950
+// @f4 0x141a4f950  Havok/script/vm/virtualmachine/compiler/CompilerStateInterface.h:71
 namespace ns_hkbInternal_hks_SimpleCompilerState_getLexer {
 namespace hkbInternal {
 
@@ -1555,7 +1555,7 @@ CompilerLexer* SimpleCompilerState::getLexer() const
 // src: PC_PDB_2019 0x141a4f950
 }   // namespace ns_hkbInternal_hks_SimpleCompilerState_getLexer
 
-// @f4 0x141a4f960
+// @f4 0x141a4f960  Havok/script/vm/debugger/Breakpoint.h:177
 namespace ns_hkbInternal_hks_Breakpoint_getLineNumber {
 namespace hkbInternal {
 namespace hks {
@@ -1587,7 +1587,7 @@ int hkbInternal_hks_Breakpoint_getLineNumber(const hkbInternal::hks::Breakpoint*
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_getLineNumber
 
-// @f4 0x141a4f970
+// @f4 0x141a4f970  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.h:900
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLoopStack(void)
@@ -1598,7 +1598,7 @@ int64_t hkbInternal_hks_CodeGenerator_getLoopStack(void)
   return topFun + 0x1708;
 }
 
-// @f4 0x141a4fa40
+// @f4 0x141a4fa40  Havok/script/vm/virtualmachine/compiler/BytecodeReader.cpp:801
 namespace ns_hkbInternal_hks_getNextInstruction {
 namespace hkbInternal {
 struct lua_State;
@@ -1628,7 +1628,7 @@ hksInstruction* hks::getNextInstruction(lua_State* s, const Method* fun, hksInst
 }
 }   // namespace ns_hkbInternal_hks_getNextInstruction
 
-// @f4 0x141a4fb90
+// @f4 0x141a4fb90  Havok/script/vm/virtualmachine/hksstruct.h:484
 namespace ns_hkbInternal_hks_StructInst_getPosOffset {
 // addr: 0x141a4fb90
 
@@ -1681,7 +1681,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getPosOffset
 
-// @f4 0x141a4fe50
+// @f4 0x141a4fe50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:229
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName {
 void hkbInternal_hks_SimpleCompilerState_getSourceName();
 
@@ -1692,7 +1692,7 @@ void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 
-// @f4 0x141a4fe60
+// @f4 0x141a4fe60  Havok/script/vm/debugger/Debugger.h:168
 int64_t hkbInternal_hks_Debugger_getStackLevelLineNum(int64_t self,uint32_t level)
 {
   level = level & 0x8000003f;
@@ -1702,7 +1702,7 @@ int64_t hkbInternal_hks_Debugger_getStackLevelLineNum(int64_t self,uint32_t leve
   return self + ((int64_t)(int)level + 8) * 4;
 }
 
-// @f4 0x141a4fe80
+// @f4 0x141a4fe80  Havok/script/vm/virtualmachine/memory/memorychunk.h:122
 namespace ns_hkbInternal_hks_ChunkList_getStart {
 class EnchantmentItem;
 
@@ -1725,7 +1725,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_hks_ChunkList_getSta
 }
 }   // namespace ns_hkbInternal_hks_ChunkList_getStart
 
-// @f4 0x141a4fe90
+// @f4 0x141a4fe90  Havok/script/vm/virtualmachine/hksstruct.h:403
 namespace ns_hkbInternal_hks_StructInst_getStart {
 // src: PC_PDB_2019 0x141a4fe90
 namespace hkbInternal {
@@ -1743,7 +1743,7 @@ unsigned char * hkbInternal::hks::StructInst::getStart() const
 }
 }   // namespace ns_hkbInternal_hks_StructInst_getStart
 
-// @f4 0x141a4fea0
+// @f4 0x141a4fea0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Method_8 {
 // addr: 0x141a4fea0
 // src: hkbInternal_hks_HksDynamicVector_getStartIterator_Method_8 game code layout
@@ -1808,7 +1808,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_Method_8(Source* sourc
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Method_8
 
-// @f4 0x141a4fee0
+// @f4 0x141a4fee0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Action {
 struct Node
 {
@@ -1850,7 +1850,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_Action(Node* __restric
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Action
 
-// @f4 0x141a4ff20
+// @f4 0x141a4ff20  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_LocalInfo {
 struct Inner
 {
@@ -1896,7 +1896,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_LocalInfo(Owner* owner
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_LocalInfo
 
-// @f4 0x141a4ff60
+// @f4 0x141a4ff60  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart {
 // addr: 0x141a4fea0
 // src: hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart game code layout
@@ -1961,7 +1961,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart(Source* sourc
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart
 
-// @f4 0x141a4ffa0
+// @f4 0x141a4ffa0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Statement {
 struct Node
 {
@@ -2003,7 +2003,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_Statement(Node* node, 
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_Statement
 
-// @f4 0x141a4ffe0
+// @f4 0x141a4ffe0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_BlockState {
 struct Inner
 {
@@ -2049,7 +2049,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_BlockState(Owner* owne
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_BlockState
 
-// @f4 0x141a50020
+// @f4 0x141a50020  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState {
 struct Node
 {
@@ -2089,7 +2089,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState(Node*
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ConstructorState
 
-// @f4 0x141a50060
+// @f4 0x141a50060  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_4 {
 struct Node
 {
@@ -2131,7 +2131,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_4(Node*
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_4
 
-// @f4 0x141a500a0
+// @f4 0x141a500a0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_8 {
 struct Owner
 {
@@ -2173,7 +2173,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_8(Owner
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_8
 
-// @f4 0x141a500e0
+// @f4 0x141a500e0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry {
 struct Node
 {
@@ -2213,7 +2213,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry(Node* __r
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_ExpListEntry
 
-// @f4 0x141a50120
+// @f4 0x141a50120  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationState_4 {
 struct Node
 {
@@ -2253,7 +2253,7 @@ Object* hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationStat
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationState_4
 
-// @f4 0x141a50160
+// @f4 0x141a50160  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_LoopState {
 struct Nested
 {
@@ -2300,7 +2300,7 @@ Result Source::hkbInternal_hks_HksDynamicVector_getStartIterator_LoopState()
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_LoopState
 
-// @f4 0x141a501a0
+// @f4 0x141a501a0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationState_TypeInfo {
 namespace hkbInternal
 {
@@ -2376,7 +2376,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_FunctionGenerationState_TypeInfo
 
-// @f4 0x141a501e0
+// @f4 0x141a501e0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_TypeInfo_16 {
 struct Owner
 {
@@ -2418,7 +2418,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_TypeInfo(Owner* __rest
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_TypeInfo_16
 
-// @f4 0x141a50220
+// @f4 0x141a50220  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_UpvalueDescription {
 struct Node
 {
@@ -2464,7 +2464,7 @@ Result* hkbInternal_hks_HksDynamicVector_getStartIterator_UpvalueDescription(Own
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_UpvalueDescription
 
-// @f4 0x141a50260
+// @f4 0x141a50260  Havok/script/vm/virtualmachine/memory/memorychunk.h:127
 // src: PC_PDB_2019 0x141a50260  hkbInternal::hks::ChunkHeader* hkbInternal::hks::ChunkList::getStartPrev()
 struct hkbInternal_hks_ChunkList_getStartPrev
 {
@@ -2475,7 +2475,7 @@ hkbInternal_hks_ChunkList_getStartPrev::hkbInternal_hks_ChunkList_getStartPrev()
 {
 }
 
-// @f4 0x141a50270
+// @f4 0x141a50270  Havok/script/vm/virtualmachine/compiler/CompilerLexer.h:144
 namespace ns_hkbInternal_hks_CompilerToken_getStr {
 class EnchantmentItem;
 
@@ -2498,13 +2498,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_hks_CompilerToken_ge
 }
 }   // namespace ns_hkbInternal_hks_CompilerToken_getStr
 
-// @f4 0x141a50280
+// @f4 0x141a50280  Havok/script/vm/virtualmachine/string/StaticString.h:82
 uint64_t hkbInternal_hks_StaticStringCache_getStringObject(uint64_t base, int32_t index)
 {
     return (uint64_t)(int64_t)index * 16 + base;
 }
 
-// @f4 0x141a50290
+// @f4 0x141a50290  Havok/script/vm/virtualmachine/hksextendedapi.h:164
 namespace ns_hkbInternal_HksCompilerSettings_getStrip {
 class EnchantmentItem;
 
@@ -2527,7 +2527,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_HksCompilerSettings_
 }
 }   // namespace ns_hkbInternal_HksCompilerSettings_getStrip
 
-// @f4 0x141a502a0
+// @f4 0x141a502a0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.h:526
 namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex {
 struct Object;
 struct Object2;
@@ -2554,7 +2554,7 @@ Object2* hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex(Object* apA
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_ExpDescription_getStructIndex
 
-// @f4 0x141a502c0
+// @f4 0x141a502c0  Havok/script/vm/virtualmachine/Metatable.h:368
 namespace ns_hkbInternal_hks_getTableWeakness {
 namespace hkbInternal {
 
@@ -2640,7 +2640,7 @@ int hkbInternal_hks_getTableWeakness(hkbInternal::lua_State* s, hkbInternal::hks
 }
 }   // namespace ns_hkbInternal_hks_getTableWeakness
 
-// @f4 0x141a50470
+// @f4 0x141a50470  Havok/script/vm/virtualmachine/hksstruct.inl:49
 namespace ns_hkbInternal_hks_StructInst_getValue {
 namespace hkbInternal {
 
@@ -2754,7 +2754,7 @@ HksObject StructInst::getValue(const HksObject* key) const
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_StructInst_getValue
 
-// @f4 0x141a50710
+// @f4 0x141a50710  Havok/script/vm/virtualmachine/Metatable.h:53
 namespace ns_hkbInternal_hks_getmetatable {
 namespace hkbInternal {
 
@@ -2954,7 +2954,7 @@ Metatable* getmetatable(lua_State* s, HksObject const* object)
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_getmetatable
 
-// @f4 0x141a507d0
+// @f4 0x141a507d0  Havok/script/vm/virtualmachine/Metatable.h:30
 namespace ns_hkbInternal_hks_getmetatable_register {
 namespace hkbInternal {
 
@@ -3154,7 +3154,7 @@ Metatable* getmetatable_register(lua_State* s, HksObject object)
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_getmetatable_register
 
-// @f4 0x141a50890
+// @f4 0x141a50890  Havok/script/vm/virtualmachine/Metatable.h:144
 namespace ns_hkbInternal_hks_gettable_event {
 namespace hkbInternal {
 
@@ -3275,7 +3275,7 @@ hkbInternal::HksObject gettable_event(
 }
 }   // namespace ns_hkbInternal_hks_gettable_event
 
-// @f4 0x141a509d0
+// @f4 0x141a509d0  Havok/script/vm/virtualmachine/Metatable.h:229
 namespace ns_hkbInternal_hks_gettable_event_number {
 namespace hkbInternal {
 
@@ -3360,7 +3360,7 @@ hkbInternal::HksObject gettable_event_number(
 }
 }   // namespace ns_hkbInternal_hks_gettable_event_number
 
-// @f4 0x141a50b40
+// @f4 0x141a50b40  Havok/script/vm/virtualmachine/Metatable.h:186
 namespace ns_hkbInternal_hks_gettable_event_string {
 namespace hkbInternal {
 
@@ -3481,7 +3481,7 @@ hkbInternal::HksObject gettable_event_string(
 }
 }   // namespace ns_hkbInternal_hks_gettable_event_string
 
-// @f4 0x141a50d70
+// @f4 0x141a50d70  Havok/script/vm/debugger/Breakpoint.h:120
 namespace ns_hkbInternal_hks_Breakpoint_hitCountMatch {
 namespace hkbInternal { namespace hks {
 class Breakpoint {
@@ -3643,7 +3643,7 @@ int hkbInternal::hks::Breakpoint::hitCountMatch() {
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_hitCountMatch
 
-// @f4 0x141a50dd0
+// @f4 0x141a50dd0  Havok/script/vm/platform/memory/Memory.cpp:18
 extern void (*imp_aligned_malloc)(void);
 
 void hkbInternal_hksAlloc(void)
@@ -3652,7 +3652,7 @@ void hkbInternal_hksAlloc(void)
     return;
 }
 
-// @f4 0x141a50de0
+// @f4 0x141a50de0  Havok/script/vm/platform/memory/Memory.cpp:23
 namespace ns_hkbInternal_hksFree {
 extern void (*imp_aligned_free)(void);
 
@@ -3663,7 +3663,7 @@ void hkbInternal_hksFree(void)
 }
 }   // namespace ns_hkbInternal_hksFree
 
-// @f4 0x141a50df0
+// @f4 0x141a50df0  Havok/script/vm/virtualmachine/lua_impl_struct.inl:390
 void hkbInternal_hksi_hks_createstruct();
 
 void hkbInternal_hks_createstruct(void)
@@ -3672,7 +3672,7 @@ void hkbInternal_hks_createstruct(void)
     return;
 }
 
-// @f4 0x141a50e00
+// @f4 0x141a50e00  Havok/script/vm/platform/timers/hkstimerswin.inl:31
 namespace ns_hkbInternal_hks_getCycles {
 uint64_t hkbInternal_hks_getCycles(void)
 {
@@ -3680,7 +3680,7 @@ uint64_t hkbInternal_hks_getCycles(void)
 }
 }   // namespace ns_hkbInternal_hks_getCycles
 
-// @f4 0x141a50e10
+// @f4 0x141a50e10  Havok/script/vm/platform/timers/hkstimerswin.inl:44
 void hkbInternal_hks_calculateFrequency();
 
 void hkbInternal_hks_getFrequencyInKilohertz(void)
@@ -3689,7 +3689,7 @@ void hkbInternal_hks_getFrequencyInKilohertz(void)
     return;
 }
 
-// @f4 0x141a50e20
+// @f4 0x141a50e20  Havok/script/vm/debugger/networkserialization.h:123
 namespace ns_hkbInternal_hks_hks_htonll {
 extern "C" {
 typedef unsigned long (*HtonlFn)(unsigned long);
@@ -3707,7 +3707,7 @@ uint64_t hkbInternal_hks_hks_htonll(uint64_t value)
 }
 }   // namespace ns_hkbInternal_hks_hks_htonll
 
-// @f4 0x141a50e70
+// @f4 0x141a50e70  Havok/script/vm/debugger/networkserialization.h:138
 extern "C" {
 typedef unsigned long (*HtonlFn)(unsigned long);
 extern HtonlFn imp_ntohl;
@@ -3723,7 +3723,7 @@ uint64_t hkbInternal_hks_hks_ntohll(uint64_t value)
     return result;
 }
 
-// @f4 0x141a50eb0
+// @f4 0x141a50eb0  Havok/script/vm/virtualmachine/HksObject.inl:273
 namespace ns_hkbInternal_hks_obj_getstack {
 // src: PC_PDB_2019 0x141a50eb0
 
@@ -3801,7 +3801,7 @@ void hks_obj_getstack(lua_State* s, int stackidx, HksObject* ret) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_obj_getstack
 
-// @f4 0x141a50fa0
+// @f4 0x141a50fa0  Havok/script/vm/virtualmachine/HksObject.inl:30
 namespace ns_hkbInternal_hks_obj_isboolean {
 struct HksObject
 {
@@ -3814,7 +3814,7 @@ int hkbInternal_hks_obj_isboolean(HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_isboolean
 
-// @f4 0x141a50fb0
+// @f4 0x141a50fb0  Havok/script/vm/virtualmachine/HksObject.inl:51
 namespace ns_hkbInternal_hks_obj_iscfunction {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3832,14 +3832,14 @@ int hkbInternal_hks_obj_iscfunction(const hkbInternal::HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_iscfunction
 
-// @f4 0x141a50fc0
+// @f4 0x141a50fc0  Havok/script/vm/virtualmachine/HksObject.inl:65
 uint32_t hkbInternal_hks_obj_isfunction(const uint32_t* object)
 {
     uint32_t value = *object & 0xf;
     return value - 9 <= 1;
 }
 
-// @f4 0x141a50fe0
+// @f4 0x141a50fe0  Havok/script/vm/virtualmachine/HksObject.inl:58
 namespace ns_hkbInternal_hks_obj_isifunction {
 struct HksObject
 {
@@ -3852,7 +3852,7 @@ int hkbInternal_hks_obj_isifunction(HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_isifunction
 
-// @f4 0x141a50ff0
+// @f4 0x141a50ff0  Havok/script/vm/virtualmachine/HksObject.inl:37
 namespace ns_hkbInternal_hks_obj_isnil {
 // src: PC_PDB_2019 0x141a50ff0
 
@@ -3873,14 +3873,14 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_obj_isnil
 
-// @f4 0x141a51000
+// @f4 0x141a51000  Havok/script/vm/virtualmachine/HksObject.inl:72
 int hkbInternal_hks_obj_isstring(const uint32_t* object)
 {
     uint32_t value = *object & 0xf;
     return value - 3 <= 1;
 }
 
-// @f4 0x141a51020
+// @f4 0x141a51020  Havok/script/vm/virtualmachine/HksObject.inl:91
 namespace ns_hkbInternal_hks_obj_isstruct {
 struct HksObject
 {
@@ -3893,7 +3893,7 @@ int hkbInternal_hks_obj_isstruct(HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_isstruct
 
-// @f4 0x141a51030
+// @f4 0x141a51030  Havok/script/vm/virtualmachine/HksObject.inl:79
 namespace ns_hkbInternal_hks_obj_istable {
 struct HksObject;
 
@@ -3916,7 +3916,7 @@ int hkbInternal_hks_obj_istable(HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_istable
 
-// @f4 0x141a51050
+// @f4 0x141a51050  Havok/script/vm/virtualmachine/HksObject.inl:99
 namespace ns_hkbInternal_hks_obj_isthread {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3934,7 +3934,7 @@ int hkbInternal_hks_obj_isthread(const hkbInternal::HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_isthread
 
-// @f4 0x141a51060
+// @f4 0x141a51060  Havok/script/vm/virtualmachine/HksObject.inl:106
 namespace ns_hkbInternal_hks_obj_isuserdata {
 struct HksObject;
 
@@ -3957,7 +3957,7 @@ int hkbInternal_hks_obj_isuserdata(HksObject* x)
 }
 }   // namespace ns_hkbInternal_hks_obj_isuserdata
 
-// @f4 0x141a51080
+// @f4 0x141a51080  Havok/script/vm/virtualmachine/HksObject.inl:113
 namespace ns_hkbInternal_hks_obj_newboolean {
 struct HksObject;
 
@@ -3977,7 +3977,7 @@ bool hkbInternal_hks_obj_newboolean(int b, HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_newboolean
 
-// @f4 0x141a510a0
+// @f4 0x141a510a0  Havok/script/vm/virtualmachine/HksObject.inl:128
 namespace ns_hkbInternal_hks_obj_newinteger {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4001,7 +4001,7 @@ void hkbInternal::hks_obj_newinteger(int n, HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_newinteger
 
-// @f4 0x141a510c0
+// @f4 0x141a510c0  Havok/script/vm/virtualmachine/HksObject.inl:133
 namespace ns_hkbInternal_hks_obj_newlightuserdata {
 struct HksObject;
 
@@ -4020,7 +4020,7 @@ void hkbInternal_hks_obj_newlightuserdata(void* p, HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_newlightuserdata
 
-// @f4 0x141a510d0
+// @f4 0x141a510d0  Havok/script/vm/virtualmachine/HksObject.inl:118
 namespace ns_hkbInternal_hks_obj_newnil {
 namespace hkbInternal {
 
@@ -4047,7 +4047,7 @@ void hkbInternal::hks_obj_newnil(hkbInternal::HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_newnil
 
-// @f4 0x141a510e0
+// @f4 0x141a510e0  Havok/script/vm/virtualmachine/HksObject.inl:123
 namespace ns_hkbInternal_hks_obj_newnumber {
 namespace hkbInternal
 {
@@ -4082,7 +4082,7 @@ void hkbInternal::hks_obj_newnumber(float n, hkbInternal::HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_newnumber
 
-// @f4 0x141a510f0
+// @f4 0x141a510f0  Havok/script/vm/virtualmachine/HksObject.inl:267
 namespace ns_hkbInternal_hks_obj_pop {
 // Havok Script interpreter types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141a510f0
@@ -4142,7 +4142,7 @@ void hks_obj_pop(lua_State* s, HksObject* ret)
 }
 }   // namespace ns_hkbInternal_hks_obj_pop
 
-// @f4 0x141a51110
+// @f4 0x141a51110  Havok/script/vm/virtualmachine/HksObject.inl:259
 namespace ns_hkbInternal_hks_obj_push {
 struct lua_State;
 struct HksObject;
@@ -4178,7 +4178,7 @@ void* hkbInternal_hks_obj_push(lua_State* s, HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_push
 
-// @f4 0x141a51130
+// @f4 0x141a51130  Havok/script/vm/virtualmachine/HksObject.inl:138
 namespace ns_hkbInternal_hks_obj_toboolean {
 // addr: 0x141a51130
 // src: reasoned from tagged layout
@@ -4202,7 +4202,7 @@ int hkbInternal_hks_obj_toboolean(const HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_toboolean
 
-// @f4 0x141a51150
+// @f4 0x141a51150  Havok/script/vm/virtualmachine/HksObject.inl:287
 namespace ns_hkbInternal_hks_obj_tointeger {
 // src: PC_PDB_2019 0x141a51150
 
@@ -4220,7 +4220,7 @@ int hks_obj_tointeger(lua_State* s, const HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_tointeger
 
-// @f4 0x141a51170
+// @f4 0x141a51170  Havok/script/vm/virtualmachine/HksObject.inl:217
 namespace ns_hkbInternal_hks_obj_topointer {
 struct HksObject {
     uint32_t flags;
@@ -4253,7 +4253,7 @@ void* hkbInternal_hks_obj_topointer(HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_topointer
 
-// @f4 0x141a511e0
+// @f4 0x141a511e0  Havok/script/vm/virtualmachine/HksObject.inl:239
 namespace ns_hkbInternal_hks_obj_tothread {
 // Returns the pointer payload when the low four type bits of the header equal 8, else null. Name unknown.
 struct HksObject
@@ -4272,7 +4272,7 @@ void* hkbInternal_hks_obj_tothread(const HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_tothread
 
-// @f4 0x141a511f0
+// @f4 0x141a511f0  Havok/script/vm/virtualmachine/HksObject.inl:143
 namespace ns_hkbInternal_hks_obj_touserdata {
 // For type 7 returns the block inside the payload at offset 0x20, for type 2 the payload itself, else null. Name unknown.
 struct cclosure
@@ -4302,7 +4302,7 @@ void* hkbInternal_hks_obj_touserdata(const HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_obj_touserdata
 
-// @f4 0x141a51210
+// @f4 0x141a51210  Havok/script/vm/virtualmachine/HksObject.inl:22
 // Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
 struct hkbInternal_hks_obj_type_Value
 {
@@ -4319,7 +4319,7 @@ unsigned int hkbInternal_hks_obj_type(const hkbInternal_hks_obj_type_Value* apVa
     return uiType;
 }
 
-// @f4 0x141a51230
+// @f4 0x141a51230  Havok/script/vm/virtualmachine/lua_impl.inl:314
 namespace ns_hkbInternal_hksi_hks_isstruct {
 namespace hkbInternal {
 
@@ -4396,7 +4396,7 @@ int hksi_hks_isstruct(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_hks_isstruct
 
-// @f4 0x141a51320
+// @f4 0x141a51320  Havok/script/vm/virtualmachine/HksObject.inl:251
 namespace ns_hkbInternal_hksi_hks_obj_push {
 struct lua_State;
 struct HksObject;
@@ -4432,7 +4432,7 @@ void* hkbInternal_hksi_hks_obj_push(lua_State* s, HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hksi_hks_obj_push
 
-// @f4 0x141a51340
+// @f4 0x141a51340  Havok/script/vm/virtualmachine/lua_impl.inl:1122
 namespace ns_hkbInternal_hksi_lua_checkstack {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4473,7 +4473,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hksi_lua_checkstack
 
-// @f4 0x141a51380
+// @f4 0x141a51380  Havok/script/vm/virtualmachine/lua_impl.inl:1021
 namespace ns_hkbInternal_hksi_lua_equal {
 namespace hkbInternal {
 
@@ -4566,7 +4566,7 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int index1, int index2) {
 }
 }   // namespace ns_hkbInternal_hksi_lua_equal
 
-// @f4 0x141a51520
+// @f4 0x141a51520  Havok/script/vm/virtualmachine/lua_impl.inl:1059
 namespace ns_hkbInternal_hksi_lua_getfenv {
 namespace hkbInternal {
 
@@ -4657,7 +4657,7 @@ pushNil:
 }
 }   // namespace ns_hkbInternal_hksi_lua_getfenv
 
-// @f4 0x141a51610
+// @f4 0x141a51610  Havok/script/vm/virtualmachine/lua_impl.inl:1103
 namespace ns_hkbInternal_hksi_lua_getfield {
 struct HksObject
 {
@@ -4769,7 +4769,7 @@ void hkbInternal_hksi_lua_getfield(lua_State* s, int index, const char* k)
 }
 }   // namespace ns_hkbInternal_hksi_lua_getfield
 
-// @f4 0x141a51740
+// @f4 0x141a51740  Havok/script/vm/virtualmachine/lua_impl.inl:1165
 namespace ns_hkbInternal_hksi_lua_getglobal {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?hksi_lua_getglobal@hkbInternal@@YAXPEAUlua_State@1@PEBD@Z
@@ -5014,7 +5014,7 @@ void hksi_lua_getglobal(lua_State* s, const char* k)
 }
 }   // namespace ns_hkbInternal_hksi_lua_getglobal
 
-// @f4 0x141a517d0
+// @f4 0x141a517d0  Havok/script/vm/virtualmachine/lua_impl.inl:1191
 namespace ns_hkbInternal_hksi_lua_getmetatable {
 struct HksObject {
     uint64_t a;
@@ -5080,7 +5080,7 @@ fail:
 }
 }   // namespace ns_hkbInternal_hksi_lua_getmetatable
 
-// @f4 0x141a518c0
+// @f4 0x141a518c0  Havok/script/vm/virtualmachine/lua_impl.inl:1238
 namespace ns_hkbInternal_hksi_lua_gettable {
 namespace hkbInternal
 {
@@ -5176,7 +5176,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hksi_lua_gettable
 
-// @f4 0x141a519b0
+// @f4 0x141a519b0  Havok/script/vm/virtualmachine/lua_impl.inl:895
 namespace ns_hkbInternal_hksi_lua_insert {
 namespace hkbInternal {
 namespace hks {
@@ -5245,7 +5245,7 @@ void hksi_lua_insert(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_insert
 
-// @f4 0x141a51a30
+// @f4 0x141a51a30  Havok/script/vm/virtualmachine/lua_impl.inl:160
 namespace ns_hkbInternal_hksi_lua_isboolean {
 namespace hkbInternal {
 
@@ -5322,7 +5322,7 @@ int hksi_lua_isboolean(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_isboolean
 
-// @f4 0x141a51b20
+// @f4 0x141a51b20  Havok/script/vm/virtualmachine/lua_impl.inl:228
 namespace ns_hkbInternal_hksi_lua_iscfunction {
 namespace hkbInternal {
 
@@ -5399,7 +5399,7 @@ int hksi_lua_iscfunction(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_iscfunction
 
-// @f4 0x141a51c10
+// @f4 0x141a51c10  Havok/script/vm/virtualmachine/lua_impl.inl:262
 namespace ns_hkbInternal_hksi_lua_isfunction {
 struct HksObject {
     uint32_t t;
@@ -5457,7 +5457,7 @@ int hkbInternal_hksi_lua_isfunction(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_isfunction
 
-// @f4 0x141a51d10
+// @f4 0x141a51d10  Havok/script/vm/virtualmachine/lua_impl.inl:245
 namespace ns_hkbInternal_hksi_lua_isifunction {
 namespace hkbInternal {
 
@@ -5534,7 +5534,7 @@ int hksi_lua_isifunction(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_isifunction
 
-// @f4 0x141a51e00
+// @f4 0x141a51e00  Havok/script/vm/virtualmachine/lua_impl.inl:177
 namespace ns_hkbInternal_hksi_lua_isnil {
 // src: PC_PDB_2019 0x141a51e00
 
@@ -5611,7 +5611,7 @@ int hksi_lua_isnil(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_isnil
 
-// @f4 0x141a51ee0
+// @f4 0x141a51ee0  Havok/script/vm/virtualmachine/lua_impl.inl:366
 namespace ns_hkbInternal_hksi_lua_isnone {
 namespace hkbInternal {
 namespace hks {
@@ -5680,7 +5680,7 @@ int hksi_lua_isnone(lua_State* s, int index) {
 }
 }   // namespace ns_hkbInternal_hksi_lua_isnone
 
-// @f4 0x141a51f60
+// @f4 0x141a51f60  Havok/script/vm/virtualmachine/lua_impl.inl:194
 namespace ns_hkbInternal_hksi_lua_isnumber {
 // src: PC_PDB_2019 0x141a51f60
 
@@ -5759,7 +5759,7 @@ int hksi_lua_isnumber(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_isnumber
 
-// @f4 0x141a52020
+// @f4 0x141a52020  Havok/script/vm/virtualmachine/lua_impl.inl:279
 namespace ns_hkbInternal_hksi_lua_isstring {
 namespace hkbInternal
 {
@@ -5876,7 +5876,7 @@ check_type:
 }
 }   // namespace ns_hkbInternal_hksi_lua_isstring
 
-// @f4 0x141a52120
+// @f4 0x141a52120  Havok/script/vm/virtualmachine/lua_impl.inl:296
 namespace ns_hkbInternal_hksi_lua_istable {
 // src: PC_PDB_2019 0x141a52120
 
@@ -5953,7 +5953,7 @@ int hksi_lua_istable(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_istable
 
-// @f4 0x141a521e0
+// @f4 0x141a521e0  Havok/script/vm/virtualmachine/lua_impl.inl:332
 namespace ns_hkbInternal_hksi_lua_isthread {
 namespace hkbInternal {
 
@@ -6030,7 +6030,7 @@ int hksi_lua_isthread(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_isthread
 
-// @f4 0x141a522d0
+// @f4 0x141a522d0  Havok/script/vm/virtualmachine/lua_impl.inl:349
 namespace ns_hkbInternal_hksi_lua_isuserdata {
 struct HksObject {
     uint32_t t;
@@ -6091,7 +6091,7 @@ int hkbInternal_hksi_lua_isuserdata(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_isuserdata
 
-// @f4 0x141a52390
+// @f4 0x141a52390  Havok/script/vm/virtualmachine/lua_impl.inl:1002
 namespace ns_hkbInternal_hksi_lua_lessthan {
 namespace hkbInternal {
 
@@ -6184,7 +6184,7 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
 }
 }   // namespace ns_hkbInternal_hksi_lua_lessthan
 
-// @f4 0x141a52530
+// @f4 0x141a52530  Havok/script/vm/virtualmachine/lua_impl.inl:1372
 namespace ns_hkbInternal_hksi_lua_next {
 // src: PC_PDB_2019 0x141a52530
 
@@ -6310,7 +6310,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hksi_lua_next
 
-// @f4 0x141a52620
+// @f4 0x141a52620  Havok/script/vm/virtualmachine/lua_impl.inl:1397
 namespace ns_hkbInternal_hksi_lua_objlen {
 // src: PC_PDB_2019 0x141a52620
 
@@ -6389,7 +6389,7 @@ size_t hksi_lua_objlen(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_objlen
 
-// @f4 0x141a526e0
+// @f4 0x141a526e0  Havok/script/vm/virtualmachine/lua_impl.inl:821
 namespace ns_hkbInternal_hksi_lua_pop {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -6408,7 +6408,7 @@ void hkbInternal_hksi_lua_pop(hkbInternal::lua_State* s, int n)
 }
 }   // namespace ns_hkbInternal_hksi_lua_pop
 
-// @f4 0x141a526f0
+// @f4 0x141a526f0  Havok/script/vm/virtualmachine/lua_impl.inl:382
 namespace ns_hkbInternal_hksi_lua_pushboolean {
 struct lua_State;
 struct Object2;
@@ -6439,7 +6439,7 @@ void* hkbInternal_hksi_lua_pushboolean(lua_State* s, int b)
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushboolean
 
-// @f4 0x141a52710
+// @f4 0x141a52710  Havok/script/vm/virtualmachine/lua_impl.inl:430
 namespace ns_hkbInternal_hksi_lua_pushinteger {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -6469,7 +6469,7 @@ void hkbInternal_hksi_lua_pushinteger(hkbInternal::lua_State* s, int n)
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushinteger
 
-// @f4 0x141a52730
+// @f4 0x141a52730  Havok/script/vm/virtualmachine/lua_impl.inl:446
 namespace ns_hkbInternal_hksi_lua_pushlightuserdata {
 void hkbInternal_hksi_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
@@ -6483,7 +6483,7 @@ void hkbInternal_hksi_lua_pushlightuserdata(int64_t s,uint64_t p)
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushlightuserdata
 
-// @f4 0x141a52750
+// @f4 0x141a52750  Havok/script/vm/virtualmachine/lua_impl.inl:478
 namespace ns_hkbInternal_hksi_lua_pushlstring {
 namespace hkbInternal {
 
@@ -6577,7 +6577,7 @@ void hksi_lua_pushlstring(lua_State* s, const char* str, size_t l) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_pushlstring
 
-// @f4 0x141a529d0
+// @f4 0x141a529d0  Havok/script/vm/virtualmachine/lua_impl.inl:462
 namespace ns_hkbInternal_hksi_lua_pushlstring_forceinlined {
 namespace hkbInternal {
 
@@ -6671,7 +6671,7 @@ void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_pushlstring_forceinlined
 
-// @f4 0x141a52cf0
+// @f4 0x141a52cf0  Havok/script/vm/virtualmachine/lua_impl.inl:836
 namespace ns_hkbInternal_hksi_lua_pushvalue {
 namespace hkbInternal {
 
@@ -6751,7 +6751,7 @@ void hksi_lua_pushvalue(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_pushvalue
 
-// @f4 0x141a52da0
+// @f4 0x141a52da0  Havok/script/vm/virtualmachine/lua_impl.inl:1040
 namespace ns_hkbInternal_hksi_lua_rawequal {
 namespace hkbInternal {
 
@@ -6844,7 +6844,7 @@ int hksi_lua_cmp(hkbInternal::lua_State* s, int ix1, int ix2) {
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawequal
 
-// @f4 0x141a52f40
+// @f4 0x141a52f40  Havok/script/vm/virtualmachine/lua_impl.inl:1275
 namespace ns_hkbInternal_hksi_lua_rawget {
 struct HksObject
 {
@@ -6913,7 +6913,7 @@ void hksi_lua_rawget(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawget
 
-// @f4 0x141a530b0
+// @f4 0x141a530b0  Havok/script/vm/virtualmachine/lua_impl.inl:1290
 namespace ns_hkbInternal_hksi_lua_rawgeti {
 // Stand-in types: only the members this function touches.
 namespace hkbInternal
@@ -7003,7 +7003,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawgeti
 
-// @f4 0x141a53170
+// @f4 0x141a53170  Havok/script/vm/virtualmachine/lua_impl.inl:1415
 namespace ns_hkbInternal_hksi_lua_rawlength {
 // src: PC_PDB_2019 0x141a53170
 
@@ -7073,7 +7073,7 @@ size_t hksi_lua_rawlength(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_rawlength
 
-// @f4 0x141a53220
+// @f4 0x141a53220  Havok/script/vm/virtualmachine/lua_impl.inl:1307
 namespace ns_hkbInternal_hksi_lua_rawset {
 namespace hkbInternal {
 
@@ -7145,7 +7145,7 @@ void hksi_lua_rawset(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawset
 
-// @f4 0x141a532d0
+// @f4 0x141a532d0  Havok/script/vm/virtualmachine/lua_impl.inl:1362
 namespace ns_hkbInternal_hksi_lua_rawset_array {
 namespace hkbInternal {
 
@@ -7217,7 +7217,7 @@ void hksi_lua_rawset_array(lua_State* s, int index, int arrayIndex)
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawset_array
 
-// @f4 0x141a53380
+// @f4 0x141a53380  Havok/script/vm/virtualmachine/lua_impl.inl:1353
 namespace ns_hkbInternal_hksi_lua_rawset_array_lud {
 // src: PC_PDB_2019 (Havok Script internals). Stand-in types: only the members this function touches.
 namespace hkbInternal
@@ -7309,7 +7309,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawset_array_lud
 
-// @f4 0x141a53430
+// @f4 0x141a53430  Havok/script/vm/virtualmachine/lua_impl.inl:1325
 namespace ns_hkbInternal_hksi_lua_rawseti {
 namespace hkbInternal {
 
@@ -7381,7 +7381,7 @@ void hksi_lua_rawseti(lua_State* s, int index, int n)
 }
 }   // namespace ns_hkbInternal_hksi_lua_rawseti
 
-// @f4 0x141a534e0
+// @f4 0x141a534e0  Havok/script/vm/virtualmachine/lua_impl.inl:854
 namespace ns_hkbInternal_hksi_lua_remove {
 namespace hkbInternal
 {
@@ -7458,7 +7458,7 @@ void hksi_lua_remove(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_remove
 
-// @f4 0x141a53550
+// @f4 0x141a53550  Havok/script/vm/virtualmachine/lua_impl.inl:948
 namespace ns_hkbInternal_hksi_lua_replace {
 // src: PC_PDB_2019 0x141a53550
 
@@ -7559,7 +7559,7 @@ void hkbInternal_hksi_lua_replace(lua_State* s, int index) {
 }
 }   // namespace ns_hkbInternal_hksi_lua_replace
 
-// @f4 0x141a536b0
+// @f4 0x141a536b0  Havok/script/vm/virtualmachine/lua_impl.inl:1084
 namespace ns_hkbInternal_hksi_lua_setfenv {
 namespace hkbInternal
 {
@@ -7756,7 +7756,7 @@ popEnvironment:
 }
 }   // namespace ns_hkbInternal_hksi_lua_setfenv
 
-// @f4 0x141a53780
+// @f4 0x141a53780  Havok/script/vm/virtualmachine/lua_impl.inl:1145
 namespace ns_hkbInternal_hksi_lua_setfield {
 // src: PC_PDB_2019 0x141a53780
 namespace hkbInternal {
@@ -7816,7 +7816,7 @@ void hksi_lua_setfield(lua_State* s, int index, const char* k)
 }
 }   // namespace ns_hkbInternal_hksi_lua_setfield
 
-// @f4 0x141a53850
+// @f4 0x141a53850  Havok/script/vm/virtualmachine/lua_impl.inl:1215
 namespace ns_hkbInternal_hksi_lua_setmetatable {
 struct lua_State
 {
@@ -7900,7 +7900,7 @@ int hkbInternal_hksi_lua_setmetatable(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_setmetatable
 
-// @f4 0x141a53930
+// @f4 0x141a53930  Havok/script/vm/virtualmachine/lua_impl.inl:1257
 namespace ns_hkbInternal_hksi_lua_settable {
 namespace hkbInternal {
 
@@ -7972,7 +7972,7 @@ void hksi_lua_settable(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_settable
 
-// @f4 0x141a539e0
+// @f4 0x141a539e0  Havok/script/vm/virtualmachine/lua_impl.inl:792
 namespace ns_hkbInternal_hksi_lua_settop {
 struct HksObject
 {
@@ -8009,7 +8009,7 @@ void hksi_lua_settop(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_settop
 
-// @f4 0x141a53a50
+// @f4 0x141a53a50  Havok/script/vm/virtualmachine/lua_impl.inl:533
 namespace ns_hkbInternal_hksi_lua_toboolean {
 struct HksObject
 {
@@ -8115,7 +8115,7 @@ int hkbInternal_hksi_lua_toboolean(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_toboolean
 
-// @f4 0x141a53b20
+// @f4 0x141a53b20  Havok/script/vm/virtualmachine/lua_impl.inl:567
 namespace ns_hkbInternal_hksi_lua_tointeger {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -8592,7 +8592,7 @@ int hksi_lua_tointeger(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_tointeger
 
-// @f4 0x141a53c20
+// @f4 0x141a53c20  Havok/script/vm/virtualmachine/lua_impl.inl:710
 namespace ns_hkbInternal_hksi_lua_tolstring {
 // src: PC_PDB_2019 0x141a53c20
 
@@ -8671,7 +8671,7 @@ const char* hksi_lua_tolstring(lua_State* s, int index, size_t* len) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_tolstring
 
-// @f4 0x141a53ce0
+// @f4 0x141a53ce0  Havok/script/vm/virtualmachine/lua_impl.inl:550
 namespace ns_hkbInternal_hksi_lua_tonumber {
 // src: PC_PDB_2019 0x141a53ce0
 
@@ -8750,7 +8750,7 @@ float hksi_lua_tonumber(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_tonumber
 
-// @f4 0x141a53da0
+// @f4 0x141a53da0  Havok/script/vm/virtualmachine/lua_impl.inl:744
 namespace ns_hkbInternal_hksi_lua_topointer {
 namespace hkbInternal {
 
@@ -8826,7 +8826,7 @@ const void* hksi_lua_topointer(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_topointer
 
-// @f4 0x141a53e60
+// @f4 0x141a53e60  Havok/script/vm/virtualmachine/lua_impl.inl:727
 namespace ns_hkbInternal_hksi_lua_tostring {
 // src: PC_PDB_2019 0x141a53e60
 
@@ -8905,7 +8905,7 @@ const char* hksi_lua_tostring(lua_State* s, int index) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hksi_lua_tostring
 
-// @f4 0x141a53f30
+// @f4 0x141a53f30  Havok/script/vm/virtualmachine/lua_impl.inl:761
 namespace ns_hkbInternal_hksi_lua_tothread {
 // src: PC_PDB_2019 0x141a53f30
 namespace hkbInternal {
@@ -8993,7 +8993,7 @@ lua_State* hksi_lua_tothread(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_hksi_lua_tothread
 
-// @f4 0x141a53ff0
+// @f4 0x141a53ff0  Havok/script/vm/virtualmachine/lua_impl.inl:584
 namespace ns_hkbInternal_hksi_lua_touserdata {
 // hkbInternal::hksi_lua_touserdata(lua_State*, int)
 // src: PC_PDB_2019 0x141a53ff0 (Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp)
@@ -9141,7 +9141,7 @@ namespace hks
 }
 }   // namespace ns_hkbInternal_hksi_lua_touserdata
 
-// @f4 0x141a540c0
+// @f4 0x141a540c0  Havok/script/vm/virtualmachine/lua_impl.inl:143
 namespace ns_hkbInternal_hksi_lua_type {
 namespace hkbInternal {
 namespace hks {
@@ -9191,7 +9191,7 @@ invalid:
 }
 }   // namespace ns_hkbInternal_hksi_lua_type
 
-// @f4 0x141a54180
+// @f4 0x141a54180  Havok/script/vm/virtualmachine/lua_impl.inl:1453
 namespace ns_hkbInternal_hksi_lua_xmove {
 struct lua_State
 {
@@ -9225,7 +9225,7 @@ void hkbInternal_hksi_lua_xmove(lua_State* from, lua_State* to, int count)
 }
 }   // namespace ns_hkbInternal_hksi_lua_xmove
 
-// @f4 0x141a541e0
+// @f4 0x141a541e0  Havok/script/vm/platform/string/hksstring.h:49
 namespace ns_hkbInternal_hkss_memoryCopy {
 // src: PC_PDB_2019 0x141a541e0
 // hkbInternal::hkss_memoryCopy
@@ -9242,7 +9242,7 @@ void hkss_memoryCopy(char* __restrict destination, char const* __restrict source
 }   // namespace hkbInternal
 }   // namespace ns_hkbInternal_hkss_memoryCopy
 
-// @f4 0x141a54200
+// @f4 0x141a54200  Havok/script/vm/platform/string/hksstring.h:76
 namespace ns_hkbInternal_hkss_objectCopy {
 // src: PC_PDB_2019 0x141a54200
 // hkbInternal::hkss_objectCopy (Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp): copies script objects.
@@ -9272,7 +9272,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hkss_objectCopy
 
-// @f4 0x141a54260
+// @f4 0x141a54260  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:123
 namespace ns_hkbInternal_hks_GettableProfiler_NodeB_inc {
 namespace hkbInternal {
 
@@ -9325,7 +9325,7 @@ void GettableProfiler::NodeB::inc(lua_State* s, unsigned int b, bool hasMt, unsi
 }
 }   // namespace ns_hkbInternal_hks_GettableProfiler_NodeB_inc
 
-// @f4 0x141a542f0
+// @f4 0x141a542f0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_short_16_2_increment {
 namespace hkbInternal
 {
@@ -9398,7 +9398,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_short_16_2_increment
 
-// @f4 0x141a54390
+// @f4 0x141a54390  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_increment {
 namespace hkbInternal
 {
@@ -9472,7 +9472,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_increment
 
-// @f4 0x141a54470
+// @f4 0x141a54470  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_increment {
 namespace hkbInternal
 {
@@ -9547,7 +9547,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_increment
 
-// @f4 0x141a54510
+// @f4 0x141a54510  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_Action {
 namespace hkbInternal {
 struct lua_State;
@@ -9614,7 +9614,7 @@ template class HksDynamicVector<Preprocessor::Action, 32, 2>;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_Action
 
-// @f4 0x141a545f0
+// @f4 0x141a545f0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_increment {
 namespace hkbInternal
 {
@@ -9689,7 +9689,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_increment
 
-// @f4 0x141a546d0
+// @f4 0x141a546d0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_Method {
 namespace hkbInternal
 {
@@ -9764,7 +9764,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_Method
 
-// @f4 0x141a547b0
+// @f4 0x141a547b0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_NamePart {
 namespace hkbInternal
 {
@@ -9839,7 +9839,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_NamePart
 
-// @f4 0x141a54850
+// @f4 0x141a54850  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_Statement {
 namespace hkbInternal
 {
@@ -9914,7 +9914,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_Statement
 
-// @f4 0x141a54930
+// @f4 0x141a54930  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_hksInstruction {
 namespace hkbInternal
 {
@@ -9989,7 +9989,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_hksInstruction
 
-// @f4 0x141a54a10
+// @f4 0x141a54a10  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_BlockState {
 namespace hkbInternal
 {
@@ -10064,7 +10064,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_BlockState
 
-// @f4 0x141a54af0
+// @f4 0x141a54af0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_ConstructorState {
 namespace hkbInternal
 {
@@ -10139,7 +10139,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_ConstructorState
 
-// @f4 0x141a54bd0
+// @f4 0x141a54bd0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4 {
 namespace hkbInternal
 {
@@ -10214,7 +10214,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4
 
-// @f4 0x141a54cb0
+// @f4 0x141a54cb0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8 {
 namespace hkbInternal
 {
@@ -10289,7 +10289,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8
 
-// @f4 0x141a54d90
+// @f4 0x141a54d90  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpListEntry {
 namespace hkbInternal {
 
@@ -10367,7 +10367,7 @@ HksDynamicVector<CodeGenerator::FunctionGenerationState::ExpListEntry, 4, 2>::in
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_ExpListEntry
 
-// @f4 0x141a54e70
+// @f4 0x141a54e70  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4 {
 namespace hkbInternal
 {
@@ -10442,7 +10442,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4
 
-// @f4 0x141a54f50
+// @f4 0x141a54f50  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_LoopState {
 namespace hkbInternal
 {
@@ -10517,7 +10517,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_LoopState
 
-// @f4 0x141a55010
+// @f4 0x141a55010  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_TypeInfo {
 namespace hkbInternal
 {
@@ -10592,7 +10592,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_TypeInfo
 
-// @f4 0x141a550d0
+// @f4 0x141a550d0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_TypeInfo_16 {
 namespace hkbInternal
 {
@@ -10667,7 +10667,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_TypeInfo_16
 
-// @f4 0x141a551b0
+// @f4 0x141a551b0  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:435
 namespace ns_hkbInternal_hks_HksDynamicVector_increment_UpvalueDescription {
 namespace hkbInternal
 {
@@ -10742,7 +10742,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_increment_UpvalueDescription
 
-// @f4 0x141a55410
+// @f4 0x141a55410  Havok/script/vm/virtualmachine/string/InternString.h:92
 namespace ns_hkbInternal_hks_InternString_init {
 namespace hkbInternal { namespace hks {
 
@@ -10771,7 +10771,7 @@ void hkbInternal::hks::InternString::init(unsigned __int64 length, unsigned int 
 }
 }   // namespace ns_hkbInternal_hks_InternString_init
 
-// @f4 0x141a55450
+// @f4 0x141a55450  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:58
 namespace ns_hkbInternal_hks_Visitor_Node_insert {
 struct Node
 {
@@ -10823,7 +10823,7 @@ void hkbInternal_hks_Visitor_Node_insert(TreeRoot* root, Node* n)
 }
 }   // namespace ns_hkbInternal_hks_Visitor_Node_insert
 
-// @f4 0x141a55490
+// @f4 0x141a55490  Havok/script/vm/virtualmachine/string/InternString.cpp:150
 namespace ns_hkbInternal_hks_StringTable_insert {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -10847,7 +10847,7 @@ void StringTable::insert(InternString* datum, const uint32_t hash)
 }
 }   // namespace ns_hkbInternal_hks_StringTable_insert
 
-// @f4 0x141a554d0
+// @f4 0x141a554d0  Havok/script/vm/virtualmachine/hksstruct.inl:88
 namespace ns_hkbInternal_hks_StructInst_insert {
 namespace hkbInternal {
 
@@ -10965,7 +10965,7 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
 }
 }   // namespace ns_hkbInternal_hks_StructInst_insert
 
-// @f4 0x141a55640
+// @f4 0x141a55640  Havok/script/vm/virtualmachine/hksstruct.inl:156
 void* hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(void* self, void* a, uint32_t b, uint32_t c, float d);
 void hkbInternal_hks_HashTable_insertNumber(void* result, void* a, float b, void* c);
 
@@ -10975,7 +10975,7 @@ void hkbInternal_hks_StructInst_insertNumber(void* self, void* a, float b, void*
     hkbInternal_hks_HashTable_insertNumber(result, a, b, c);
 }
 
-// @f4 0x141a55690
+// @f4 0x141a55690  Havok/script/vm/virtualmachine/hksstruct.inl:161
 namespace ns_hkbInternal_hks_StructInst_insertString {
 namespace hkbInternal
 {
@@ -11141,7 +11141,7 @@ after:
 }
 }   // namespace ns_hkbInternal_hks_StructInst_insertString
 
-// @f4 0x141a557c0
+// @f4 0x141a557c0  Havok/script/vm/virtualmachine/string/InternString.h:199
 namespace ns_hkbInternal_hks_StringTable_intern {
 namespace hks {
 
@@ -11228,7 +11228,7 @@ void* StringTable::intern(lua_State* s, const char* data, size_t length) {
 } // namespace hks
 }   // namespace ns_hkbInternal_hks_StringTable_intern
 
-// @f4 0x141a55a10
+// @f4 0x141a55a10  Havok/script/vm/virtualmachine/State.h:464
 namespace ns_hkbInternal_hks_intern_string {
 namespace hkbInternal {
 namespace hks {
@@ -11345,7 +11345,7 @@ InternString *intern_string(lua_State *s, const char *ss, size_t len) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_intern_string
 
-// @f4 0x141a55df0
+// @f4 0x141a55df0  VC/math.h:525
 namespace ns_ldexp {
 // src: PC_PDB_2019 0x141a55df0
 
@@ -11358,7 +11358,7 @@ float ldexp(float _X, int _Y)
 }
 }   // namespace ns_ldexp
 
-// @f4 0x141a55f20
+// @f4 0x141a55f20  Havok/script/vm/virtualmachine/lua_impl.inl:1136
 // A Lua state: the call stack at +0x18, the API stack bounds at +0x48 and +0x58.
 struct LuaState {
     void* unk00;
@@ -11387,7 +11387,7 @@ int hkbInternal_lua_checkstack(LuaState* s, int extra)
     return 1;
 }
 
-// @f4 0x141a55f80
+// @f4 0x141a55f80  Havok/script/vm/virtualmachine/lua_impl.inl:1115
 void hkbInternal_hksi_lua_getfield();
 
 void hkbInternal_lua_getfield(void)
@@ -11396,7 +11396,7 @@ void hkbInternal_lua_getfield(void)
     return;
 }
 
-// @f4 0x141a55f90
+// @f4 0x141a55f90  Havok/script/vm/virtualmachine/lua_impl.inl:1171
 namespace ns_hkbInternal_lua_getglobal {
 void hkbInternal_hksi_lua_getglobal();
 
@@ -11407,7 +11407,7 @@ void hkbInternal_lua_getglobal(void)
 }
 }   // namespace ns_hkbInternal_lua_getglobal
 
-// @f4 0x141a55fa0
+// @f4 0x141a55fa0  Havok/script/vm/virtualmachine/lua_impl.inl:1207
 void hkbInternal_hksi_lua_getmetatable();
 
 void hkbInternal_lua_getmetatable(void)
@@ -11416,7 +11416,7 @@ void hkbInternal_lua_getmetatable(void)
     return;
 }
 
-// @f4 0x141a55fb0
+// @f4 0x141a55fb0  Havok/script/vm/virtualmachine/lua_impl.inl:1250
 void hkbInternal_hksi_lua_gettable();
 
 void hkbInternal_lua_gettable(void)
@@ -11425,7 +11425,7 @@ void hkbInternal_lua_gettable(void)
     return;
 }
 
-// @f4 0x141a55fc0
+// @f4 0x141a55fc0  Havok/script/vm/virtualmachine/lua_impl.inl:784
 namespace ns_hkbInternal_lua_gettop {
 struct lua_State {
     uint8_t unk00[0x48];
@@ -11439,7 +11439,7 @@ int64_t hkbInternal_lua_gettop(lua_State* s)
 }
 }   // namespace ns_hkbInternal_lua_gettop
 
-// @f4 0x141a55fd0
+// @f4 0x141a55fd0  Havok/script/vm/virtualmachine/lua_impl.inl:941
 void hkbInternal_hksi_lua_insert();
 
 void hkbInternal_lua_insert(void)
@@ -11448,7 +11448,7 @@ void hkbInternal_lua_insert(void)
     return;
 }
 
-// @f4 0x141a55fe0
+// @f4 0x141a55fe0  Havok/script/vm/virtualmachine/lua_impl.inl:169
 void hkbInternal_hksi_lua_isboolean();
 
 void hkbInternal_lua_isboolean(void)
@@ -11457,7 +11457,7 @@ void hkbInternal_lua_isboolean(void)
     return;
 }
 
-// @f4 0x141a55ff0
+// @f4 0x141a55ff0  Havok/script/vm/virtualmachine/lua_impl.inl:237
 void hkbInternal_hksi_lua_iscfunction();
 
 void hkbInternal_lua_iscfunction(void)
@@ -11466,7 +11466,7 @@ void hkbInternal_lua_iscfunction(void)
     return;
 }
 
-// @f4 0x141a56000
+// @f4 0x141a56000  Havok/script/vm/virtualmachine/lua_impl.inl:271
 namespace ns_hkbInternal_lua_isfunction {
 void hkbInternal_hksi_lua_isfunction();
 
@@ -11477,7 +11477,7 @@ void hkbInternal_lua_isfunction(void)
 }
 }   // namespace ns_hkbInternal_lua_isfunction
 
-// @f4 0x141a56010
+// @f4 0x141a56010  Havok/script/vm/virtualmachine/lua_impl.inl:254
 void hkbInternal_hksi_lua_isifunction();
 
 void hkbInternal_lua_isifunction(void)
@@ -11486,7 +11486,7 @@ void hkbInternal_lua_isifunction(void)
     return;
 }
 
-// @f4 0x141a56020
+// @f4 0x141a56020  Havok/script/vm/virtualmachine/lua_impl.inl:186
 namespace ns_hkbInternal_lua_isnil {
 void hkbInternal_hksi_lua_isnil();
 
@@ -11497,7 +11497,7 @@ void hkbInternal_lua_isnil(void)
 }
 }   // namespace ns_hkbInternal_lua_isnil
 
-// @f4 0x141a56030
+// @f4 0x141a56030  Havok/script/vm/virtualmachine/lua_impl.inl:374
 void hkbInternal_hksi_lua_isnone();
 
 void hkbInternal_lua_isnone(void)
@@ -11506,7 +11506,7 @@ void hkbInternal_lua_isnone(void)
     return;
 }
 
-// @f4 0x141a56040
+// @f4 0x141a56040  Havok/script/vm/virtualmachine/lua_impl.inl:203
 namespace ns_hkbInternal_lua_isnumber {
 void hkbInternal_hksi_lua_isnumber();
 
@@ -11517,7 +11517,7 @@ void hkbInternal_lua_isnumber(void)
 }
 }   // namespace ns_hkbInternal_lua_isnumber
 
-// @f4 0x141a56050
+// @f4 0x141a56050  Havok/script/vm/virtualmachine/lua_impl.inl:288
 void hkbInternal_hksi_lua_isstring();
 
 void hkbInternal_lua_isstring(void)
@@ -11526,7 +11526,7 @@ void hkbInternal_lua_isstring(void)
     return;
 }
 
-// @f4 0x141a56060
+// @f4 0x141a56060  Havok/script/vm/virtualmachine/lua_impl.inl:305
 namespace ns_hkbInternal_lua_istable {
 void hkbInternal_hksi_lua_istable();
 
@@ -11537,7 +11537,7 @@ void hkbInternal_lua_istable(void)
 }
 }   // namespace ns_hkbInternal_lua_istable
 
-// @f4 0x141a56070
+// @f4 0x141a56070  Havok/script/vm/virtualmachine/lua_impl.inl:341
 void hkbInternal_hksi_lua_isthread();
 
 void hkbInternal_lua_isthread(void)
@@ -11546,7 +11546,7 @@ void hkbInternal_lua_isthread(void)
     return;
 }
 
-// @f4 0x141a56080
+// @f4 0x141a56080  Havok/script/vm/virtualmachine/lua_impl.inl:358
 namespace ns_hkbInternal_lua_isuserdata {
 void hkbInternal_hksi_lua_isuserdata();
 
@@ -11557,7 +11557,7 @@ void hkbInternal_lua_isuserdata(void)
 }
 }   // namespace ns_hkbInternal_lua_isuserdata
 
-// @f4 0x141a56090
+// @f4 0x141a56090  Havok/script/vm/virtualmachine/lua_impl.inl:1013
 void hkbInternal_hksi_lua_lessthan();
 
 void hkbInternal_lua_lessthan(void)
@@ -11566,7 +11566,7 @@ void hkbInternal_lua_lessthan(void)
     return;
 }
 
-// @f4 0x141a560a0
+// @f4 0x141a560a0  Havok/script/vm/virtualmachine/lua_impl.inl:1389
 void hkbInternal_hksi_lua_next();
 
 void hkbInternal_lua_next(void)
@@ -11575,7 +11575,7 @@ void hkbInternal_lua_next(void)
     return;
 }
 
-// @f4 0x141a560b0
+// @f4 0x141a560b0  Havok/script/vm/virtualmachine/lua_impl.inl:1407
 void hkbInternal_hksi_lua_objlen();
 
 void hkbInternal_lua_objlen(void)
@@ -11584,7 +11584,7 @@ void hkbInternal_lua_objlen(void)
     return;
 }
 
-// @f4 0x141a560c0
+// @f4 0x141a560c0  Havok/script/vm/virtualmachine/lua_impl.inl:829
 namespace ns_hkbInternal_lua_pop {
 namespace hkbInternal {
 namespace hks { struct HksObject { uint32_t t; uint32_t pad; void* v; }; }
@@ -11609,7 +11609,7 @@ void hkbInternal::lua_pop(lua_State* s, int n) {
 }
 }   // namespace ns_hkbInternal_lua_pop
 
-// @f4 0x141a560d0
+// @f4 0x141a560d0  Havok/script/vm/virtualmachine/lua_impl.inl:391
 namespace ns_hkbInternal_lua_pushboolean {
 struct lua_State;
 struct Object2;
@@ -11640,7 +11640,7 @@ void* hkbInternal_lua_pushboolean(lua_State* s, int b)
 }
 }   // namespace ns_hkbInternal_lua_pushboolean
 
-// @f4 0x141a560f0
+// @f4 0x141a560f0  Havok/script/vm/virtualmachine/lua_impl.inl:439
 namespace ns_hkbInternal_lua_pushinteger {
 // Havok Script interpreter types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141a560f0
@@ -11705,7 +11705,7 @@ void lua_pushinteger(lua_State* s, int n)
 }
 }   // namespace ns_hkbInternal_lua_pushinteger
 
-// @f4 0x141a56110
+// @f4 0x141a56110  Havok/script/vm/virtualmachine/lua_impl.inl:455
 void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
   uint32_t *value1;
@@ -11717,7 +11717,7 @@ void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
   return;
 }
 
-// @f4 0x141a56130
+// @f4 0x141a56130  Havok/script/vm/virtualmachine/lua_impl.inl:483
 void hkbInternal_hksi_lua_pushlstring();
 
 void hkbInternal_lua_pushlstring(void)
@@ -11726,7 +11726,7 @@ void hkbInternal_lua_pushlstring(void)
     return;
 }
 
-// @f4 0x141a56140
+// @f4 0x141a56140  Havok/script/vm/virtualmachine/lua_impl.inl:471
 namespace ns_hkbInternal_lua_pushlstring_forceinlined {
 namespace hkbInternal {
 
@@ -11820,7 +11820,7 @@ void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_lua_pushlstring_forceinlined
 
-// @f4 0x141a563e0
+// @f4 0x141a563e0  Havok/script/vm/virtualmachine/lua_impl.inl:423
 namespace ns_hkbInternal_lua_pushnumber {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -11850,7 +11850,7 @@ void hkbInternal_lua_pushnumber(hkbInternal::lua_State* s, float n)
 }
 }   // namespace ns_hkbInternal_lua_pushnumber
 
-// @f4 0x141a56400
+// @f4 0x141a56400  Havok/script/vm/virtualmachine/lua_impl.inl:503
 namespace ns_hkbInternal_lua_pushstring {
 namespace hkbInternal
 {
@@ -11927,7 +11927,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_lua_pushstring
 
-// @f4 0x141a56430
+// @f4 0x141a56430  Havok/script/vm/virtualmachine/lua_impl.inl:525
 namespace ns_hkbInternal_lua_pushthread {
 namespace hkbInternal
 {
@@ -12065,7 +12065,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_lua_pushthread
 
-// @f4 0x141a56460
+// @f4 0x141a56460  Havok/script/vm/virtualmachine/lua_impl.inl:847
 namespace ns_hkbInternal_lua_pushvalue {
 void hkbInternal_hksi_lua_pushvalue();
 
@@ -12076,7 +12076,7 @@ void hkbInternal_lua_pushvalue(void)
 }
 }   // namespace ns_hkbInternal_lua_pushvalue
 
-// @f4 0x141a56470
+// @f4 0x141a56470  Havok/script/vm/virtualmachine/lua_impl.inl:1051
 void hkbInternal_hksi_lua_rawequal();
 
 void hkbInternal_lua_rawequal(void)
@@ -12085,7 +12085,7 @@ void hkbInternal_lua_rawequal(void)
     return;
 }
 
-// @f4 0x141a56480
+// @f4 0x141a56480  Havok/script/vm/virtualmachine/lua_impl.inl:1283
 namespace ns_hkbInternal_lua_rawget {
 void hkbInternal_hksi_lua_rawget();
 
@@ -12096,7 +12096,7 @@ void hkbInternal_lua_rawget(void)
 }
 }   // namespace ns_hkbInternal_lua_rawget
 
-// @f4 0x141a56490
+// @f4 0x141a56490  Havok/script/vm/virtualmachine/lua_impl.inl:1300
 void hkbInternal_hksi_lua_rawgeti();
 
 void hkbInternal_lua_rawgeti(void)
@@ -12105,7 +12105,7 @@ void hkbInternal_lua_rawgeti(void)
     return;
 }
 
-// @f4 0x141a564a0
+// @f4 0x141a564a0  Havok/script/vm/virtualmachine/lua_impl.inl:1318
 void hkbInternal_hksi_lua_rawset();
 
 void hkbInternal_lua_rawset(void)
@@ -12114,7 +12114,7 @@ void hkbInternal_lua_rawset(void)
     return;
 }
 
-// @f4 0x141a564b0
+// @f4 0x141a564b0  Havok/script/vm/virtualmachine/lua_impl.inl:1334
 void hkbInternal_hksi_lua_rawseti();
 
 void hkbInternal_lua_rawseti(void)
@@ -12123,7 +12123,7 @@ void hkbInternal_lua_rawseti(void)
     return;
 }
 
-// @f4 0x141a564c0
+// @f4 0x141a564c0  Havok/script/vm/virtualmachine/lua_impl.inl:888
 namespace ns_hkbInternal_lua_remove {
 namespace hkbInternal
 {
@@ -12200,7 +12200,7 @@ void lua_remove(lua_State* s, int index)
 }
 }   // namespace ns_hkbInternal_lua_remove
 
-// @f4 0x141a56530
+// @f4 0x141a56530  Havok/script/vm/virtualmachine/lua_impl.inl:995
 namespace ns_hkbInternal_lua_replace {
 void hkbInternal_hksi_lua_replace();
 
@@ -12211,7 +12211,7 @@ void hkbInternal_lua_replace(void)
 }
 }   // namespace ns_hkbInternal_lua_replace
 
-// @f4 0x141a56540
+// @f4 0x141a56540  Havok/script/vm/virtualmachine/lua_impl.inl:1095
 void hkbInternal_hksi_lua_setfenv();
 
 void hkbInternal_lua_setfenv(void)
@@ -12220,7 +12220,7 @@ void hkbInternal_lua_setfenv(void)
     return;
 }
 
-// @f4 0x141a56550
+// @f4 0x141a56550  Havok/script/vm/virtualmachine/lua_impl.inl:1158
 namespace ns_hkbInternal_lua_setfield {
 void hkbInternal_hksi_lua_setfield();
 
@@ -12231,7 +12231,7 @@ void hkbInternal_lua_setfield(void)
 }
 }   // namespace ns_hkbInternal_lua_setfield
 
-// @f4 0x141a56560
+// @f4 0x141a56560  Havok/script/vm/virtualmachine/lua_impl.inl:1230
 void hkbInternal_hksi_lua_setmetatable();
 
 void hkbInternal_lua_setmetatable(void)
@@ -12240,7 +12240,7 @@ void hkbInternal_lua_setmetatable(void)
     return;
 }
 
-// @f4 0x141a56570
+// @f4 0x141a56570  Havok/script/vm/virtualmachine/lua_impl.inl:1268
 void hkbInternal_hksi_lua_settable();
 
 void hkbInternal_lua_settable(void)
@@ -12249,7 +12249,7 @@ void hkbInternal_lua_settable(void)
     return;
 }
 
-// @f4 0x141a56580
+// @f4 0x141a56580  Havok/script/vm/virtualmachine/lua_impl.inl:814
 namespace ns_hkbInternal_lua_settop {
 struct lua_State
 {
@@ -12291,7 +12291,7 @@ void hkbInternal_lua_settop(lua_State* s, int32_t index)
 }
 }   // namespace ns_hkbInternal_lua_settop
 
-// @f4 0x141a565c0
+// @f4 0x141a565c0  Havok/script/vm/virtualmachine/lua_impl.inl:542
 void hkbInternal_hksi_lua_toboolean();
 
 void hkbInternal_lua_toboolean(void)
@@ -12300,7 +12300,7 @@ void hkbInternal_lua_toboolean(void)
     return;
 }
 
-// @f4 0x141a565d0
+// @f4 0x141a565d0  Havok/script/vm/virtualmachine/lua_impl.inl:576
 namespace ns_hkbInternal_lua_tointeger {
 void hkbInternal_hksi_lua_tointeger();
 
@@ -12311,7 +12311,7 @@ void hkbInternal_lua_tointeger(void)
 }
 }   // namespace ns_hkbInternal_lua_tointeger
 
-// @f4 0x141a565e0
+// @f4 0x141a565e0  Havok/script/vm/virtualmachine/lua_impl.inl:719
 void hkbInternal_hksi_lua_tolstring();
 
 void hkbInternal_lua_tolstring(void)
@@ -12320,7 +12320,7 @@ void hkbInternal_lua_tolstring(void)
     return;
 }
 
-// @f4 0x141a565f0
+// @f4 0x141a565f0  Havok/script/vm/virtualmachine/lua_impl.inl:559
 void hkbInternal_hksi_lua_tonumber();
 
 void hkbInternal_lua_tonumber(void)
@@ -12329,7 +12329,7 @@ void hkbInternal_lua_tonumber(void)
     return;
 }
 
-// @f4 0x141a56600
+// @f4 0x141a56600  Havok/script/vm/virtualmachine/lua_impl.inl:753
 void hkbInternal_hksi_lua_topointer();
 
 void hkbInternal_lua_topointer(void)
@@ -12338,7 +12338,7 @@ void hkbInternal_lua_topointer(void)
     return;
 }
 
-// @f4 0x141a56610
+// @f4 0x141a56610  Havok/script/vm/virtualmachine/lua_impl.inl:736
 namespace ns_hkbInternal_lua_tostring {
 void hkbInternal_hksi_lua_tostring();
 
@@ -12349,7 +12349,7 @@ void hkbInternal_lua_tostring(void)
 }
 }   // namespace ns_hkbInternal_lua_tostring
 
-// @f4 0x141a56620
+// @f4 0x141a56620  Havok/script/vm/virtualmachine/lua_impl.inl:770
 void hkbInternal_hksi_lua_tothread();
 
 void hkbInternal_lua_tothread(void)
@@ -12358,7 +12358,7 @@ void hkbInternal_lua_tothread(void)
     return;
 }
 
-// @f4 0x141a56630
+// @f4 0x141a56630  Havok/script/vm/virtualmachine/lua_impl.inl:593
 namespace ns_hkbInternal_lua_touserdata {
 void hkbInternal_hksi_lua_touserdata();
 
@@ -12369,7 +12369,7 @@ void hkbInternal_lua_touserdata(void)
 }
 }   // namespace ns_hkbInternal_lua_touserdata
 
-// @f4 0x141a56640
+// @f4 0x141a56640  Havok/script/vm/virtualmachine/lua_impl.inl:152
 void hkbInternal_hksi_lua_type();
 
 void hkbInternal_lua_type(void)
@@ -12378,7 +12378,7 @@ void hkbInternal_lua_type(void)
     return;
 }
 
-// @f4 0x141a56650
+// @f4 0x141a56650  Havok/script/vm/virtualmachine/lua_impl.inl:1476
 namespace ns_hkbInternal_lua_xmove {
 struct lua_State
 {
@@ -12412,7 +12412,7 @@ void hkbInternal_lua_xmove(lua_State* from, lua_State* to, int count)
 }
 }   // namespace ns_hkbInternal_lua_xmove
 
-// @f4 0x141a566b0
+// @f4 0x141a566b0  Havok/script/vm/virtualmachine/metamethod.h:68
 namespace ns_hkbInternal_hks_Metatable_make {
 struct HksObject {
     uint32_t tag;
@@ -12431,7 +12431,7 @@ uint64_t hkbInternal_hks_Metatable_make(const HksObject* obj)
 }
 }   // namespace ns_hkbInternal_hks_Metatable_make
 
-// @f4 0x141a566d0
+// @f4 0x141a566d0  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:845
 namespace ns_hkbInternal_hks_GarbageCollector_markCClosure_resume {
 namespace hkbInternal {
 
@@ -12476,7 +12476,7 @@ void GarbageCollector::markClosure_resume(ResumeData_Entry* resumeState, uint64_
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markCClosure_resume
 
-// @f4 0x141a56710
+// @f4 0x141a56710  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:758
 namespace ns_hkbInternal_hks_GarbageCollector_markClosure_resume {
 namespace hkbInternal {
 
@@ -12521,7 +12521,7 @@ void GarbageCollector::markClosure_resume(ResumeData_Entry* resumeState, uint64_
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markClosure_resume
 
-// @f4 0x141a56750
+// @f4 0x141a56750  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:511
 namespace ns_hkbInternal_hks_GarbageCollector_markState_resume {
 namespace hkbInternal
 {
@@ -12566,7 +12566,7 @@ void GarbageCollector::markState_resume(ResumeData_Entry* resumeState, size_t de
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markState_resume
 
-// @f4 0x141a567a0
+// @f4 0x141a567a0  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:924
 namespace ns_hkbInternal_hks_GarbageCollector_markStruct_resume {
 namespace hkbInternal
 {
@@ -12631,7 +12631,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markStruct_resume
 
-// @f4 0x141a567e0
+// @f4 0x141a567e0  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:1056
 namespace ns_hkbInternal_hks_GarbageCollector_markTable_resume {
 namespace hkbInternal
 {
@@ -12678,7 +12678,7 @@ namespace hks
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_markTable_resume
 
-// @f4 0x141a56870
+// @f4 0x141a56870  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:698
 extern void hkbInternal_hks_GarbageCollector_markUserdata_common(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t *resumeState,uint64_t depthCount)
@@ -12692,7 +12692,7 @@ void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t
   return;
 }
 
-// @f4 0x141a57000
+// @f4 0x141a57000  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentBodyEnd {
 namespace hkbInternal { namespace hks {
 class CompilerStateInterface;
@@ -12862,7 +12862,7 @@ void Preprocessor::onAssignmentBodyEnd(unsigned int arg1)
 }}
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentBodyEnd
 
-// @f4 0x141a57080
+// @f4 0x141a57080  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 #pragma push_macro("VPAD1")
 #pragma push_macro("VPAD25")
 #pragma push_macro("VPAD5")
@@ -12910,7 +12910,7 @@ void target(Prep* self) {
 #pragma pop_macro("VPAD25")
 #pragma pop_macro("VPAD5")
 
-// @f4 0x141a570f0
+// @f4 0x141a570f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentEnd {
 namespace hkbInternal
 {
@@ -13098,7 +13098,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentEnd
 
-// @f4 0x141a57170
+// @f4 0x141a57170  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -13254,7 +13254,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextEnd
 
-// @f4 0x141a571e0
+// @f4 0x141a571e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -13409,7 +13409,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentNextStart
 
-// @f4 0x141a57250
+// @f4 0x141a57250  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onAssignmentStart {
 namespace hkbInternal
 {
@@ -13596,7 +13596,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onAssignmentStart
 
-// @f4 0x141a572d0
+// @f4 0x141a572d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onBreak {
 struct Action {
     uint8_t unk00[0x10];
@@ -13699,7 +13699,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onBreak
 
-// @f4 0x141a57340
+// @f4 0x141a57340  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConditionalEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -13864,7 +13864,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConditionalEnd
 
-// @f4 0x141a573b0
+// @f4 0x141a573b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConditionalStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -14028,7 +14028,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConditionalStart
 
-// @f4 0x141a57420
+// @f4 0x141a57420  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConstructorEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -14150,7 +14150,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorEnd
 
-// @f4 0x141a57490
+// @f4 0x141a57490  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -14275,7 +14275,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldEnd
 
-// @f4 0x141a57500
+// @f4 0x141a57500  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -14399,7 +14399,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorListFieldStart
 
-// @f4 0x141a57570
+// @f4 0x141a57570  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConstructorNextField {
 struct Action {
     uint8_t unk00[0x10];
@@ -14522,7 +14522,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorNextField
 
-// @f4 0x141a575e0
+// @f4 0x141a575e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onConstructorStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -14643,7 +14643,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onConstructorStart
 
-// @f4 0x141a57650
+// @f4 0x141a57650  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onDefstruct {
 namespace hkbInternal
 {
@@ -14847,7 +14847,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstruct
 
-// @f4 0x141a576e0
+// @f4 0x141a576e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onDefstructBacktable {
 struct Action {
     uint8_t unk00[0x10];
@@ -15018,7 +15018,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructBacktable
 
-// @f4 0x141a57750
+// @f4 0x141a57750  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onDefstructDefSlot {
 namespace hkbInternal { namespace hks {
 
@@ -15223,7 +15223,7 @@ void hkbInternal::hks::Preprocessor::onDefstructDefSlot(InternString* arg1, Inte
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructDefSlot
 
-// @f4 0x141a577f0
+// @f4 0x141a577f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onDefstructEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -15397,7 +15397,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructEnd
 
-// @f4 0x141a57860
+// @f4 0x141a57860  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onDefstructMetaslot {
 namespace hkbInternal
 {
@@ -15603,7 +15603,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onDefstructMetaslot
 
-// @f4 0x141a578f0
+// @f4 0x141a578f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onElseEnd {
 namespace hkbInternal
 {
@@ -15679,7 +15679,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onElseEnd
 
-// @f4 0x141a57960
+// @f4 0x141a57960  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onElseStart {
 namespace hkbInternal
 {
@@ -15754,7 +15754,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onElseStart
 
-// @f4 0x141a579d0
+// @f4 0x141a579d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onElseifStart {
 namespace hkbInternal
 {
@@ -15828,7 +15828,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onElseifStart
 
-// @f4 0x141a57a40
+// @f4 0x141a57a40  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onEnterBlock {
 namespace hkbInternal {
 namespace hks {
@@ -15899,7 +15899,7 @@ void hkbInternal::hks::Preprocessor::onEnterBlock(int arg1)
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onEnterBlock
 
-// @f4 0x141a57ac0
+// @f4 0x141a57ac0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionDots {
 struct Action {
     uint8_t unk00[0x10];
@@ -16037,7 +16037,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionDots
 
-// @f4 0x141a57b30
+// @f4 0x141a57b30  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -16168,7 +16168,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionEnd
 
-// @f4 0x141a57ba0
+// @f4 0x141a57ba0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionFalse {
 struct Action {
     uint8_t unk00[0x10];
@@ -16305,7 +16305,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionFalse
 
-// @f4 0x141a57c10
+// @f4 0x141a57c10  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -16454,7 +16454,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexEnd
 
-// @f4 0x141a57c80
+// @f4 0x141a57c80  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -16602,7 +16602,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionIndexStart
 
-// @f4 0x141a57cf0
+// @f4 0x141a57cf0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionIntLiteral {
 // src: PC_PDB_2019 0x141a57cf0 (symbol map: hkbInternal::hks::Preprocessor::onExpressionIntLiteral(unsigned __int64, int);
 //      Action::initUint64Tid, Preprocessor::onIncomingAction(Action) taking the action by value)
@@ -16774,7 +16774,7 @@ void Preprocessor::onExpressionIntLiteral(uint64_t arg1, int arg2)
 }  // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionIntLiteral
 
-// @f4 0x141a57d90
+// @f4 0x141a57d90  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionListNext {
 struct Action {
     uint8_t unk00[0x10];
@@ -16913,7 +16913,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionListNext
 
-// @f4 0x141a57e00
+// @f4 0x141a57e00  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionNil {
 struct Action {
     uint8_t unk00[0x10];
@@ -17048,7 +17048,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionNil
 
-// @f4 0x141a57e70
+// @f4 0x141a57e70  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionNumber {
 struct CompilerStateInterface;
 
@@ -17183,7 +17183,7 @@ void hkbInternal_hks_Preprocessor_onExpressionNumber(Preprocessor* self, float a
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionNumber
 
-// @f4 0x141a57f00
+// @f4 0x141a57f00  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -17313,7 +17313,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionStart
 
-// @f4 0x141a57f70
+// @f4 0x141a57f70  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionString {
 namespace hkbInternal
 {
@@ -17480,7 +17480,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionString
 
-// @f4 0x141a58000
+// @f4 0x141a58000  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onExpressionTrue {
 struct Action {
     uint8_t unk00[0x10];
@@ -17616,7 +17616,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onExpressionTrue
 
-// @f4 0x141a58070
+// @f4 0x141a58070  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onField {
 namespace hkbInternal
 {
@@ -17758,7 +17758,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onField
 
-// @f4 0x141a58100
+// @f4 0x141a58100  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFieldSeparator {
 struct Action {
     uint8_t unk00[0x10];
@@ -17865,7 +17865,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFieldSeparator
 
-// @f4 0x141a58170
+// @f4 0x141a58170  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForBody {
 struct Action {
     uint8_t unk00[0x10];
@@ -17917,7 +17917,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBody
 
-// @f4 0x141a581e0
+// @f4 0x141a581e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForBodyEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -17971,7 +17971,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBodyEnd
 
-// @f4 0x141a58250
+// @f4 0x141a58250  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForBodyStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -18024,7 +18024,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForBodyStart
 
-// @f4 0x141a582c0
+// @f4 0x141a582c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -18075,7 +18075,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForEnd
 
-// @f4 0x141a58330
+// @f4 0x141a58330  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -18141,7 +18141,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListEnd
 
-// @f4 0x141a583a0
+// @f4 0x141a583a0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListIterSourceEnd {
 namespace hkbInternal
 {
@@ -18246,7 +18246,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIterSourceEnd
 
-// @f4 0x141a58420
+// @f4 0x141a58420  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListIterSourceStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -18316,7 +18316,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIterSourceStart
 
-// @f4 0x141a58490
+// @f4 0x141a58490  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListIterator {
 namespace hkbInternal
 {
@@ -18419,7 +18419,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIterator
 
-// @f4 0x141a58520
+// @f4 0x141a58520  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorTyped {
 namespace hkbInternal { namespace hks {
 
@@ -18618,7 +18618,7 @@ void hkbInternal::hks::Preprocessor::onForListIteratorTyped(InternString* arg1, 
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorTyped
 
-// @f4 0x141a585c0
+// @f4 0x141a585c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -18686,7 +18686,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsEnd
 
-// @f4 0x141a58630
+// @f4 0x141a58630  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -18753,7 +18753,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListIteratorsStart
 
-// @f4 0x141a586a0
+// @f4 0x141a586a0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForListStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -18818,7 +18818,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForListStart
 
-// @f4 0x141a58710
+// @f4 0x141a58710  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericDefaultStep {
 struct Action {
     uint8_t unk00[0x10];
@@ -18882,7 +18882,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericDefaultStep
 
-// @f4 0x141a58780
+// @f4 0x141a58780  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -18938,7 +18938,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericEnd
 
-// @f4 0x141a587f0
+// @f4 0x141a587f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -18997,7 +18997,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueEnd
 
-// @f4 0x141a58860
+// @f4 0x141a58860  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -19055,7 +19055,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericInitValueStart
 
-// @f4 0x141a588d0
+// @f4 0x141a588d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericIterator {
 namespace hkbInternal {
 namespace hks {
@@ -19156,7 +19156,7 @@ void Preprocessor::onForNumericIterator(InternString* arg1) // src: PC_PDB_2019 
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIterator
 
-// @f4 0x141a58960
+// @f4 0x141a58960  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped {
 struct Action
 {
@@ -19209,7 +19209,7 @@ uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* co
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericIteratorTyped
 
-// @f4 0x141a58a00
+// @f4 0x141a58a00  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -19270,7 +19270,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueEnd
 
-// @f4 0x141a58a70
+// @f4 0x141a58a70  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -19330,7 +19330,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericLimitValueStart
 
-// @f4 0x141a58ae0
+// @f4 0x141a58ae0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericStart {
 namespace hkbInternal
 {
@@ -19419,7 +19419,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericStart
 
-// @f4 0x141a58b60
+// @f4 0x141a58b60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -19482,7 +19482,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueEnd
 
-// @f4 0x141a58bd0
+// @f4 0x141a58bd0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -19544,7 +19544,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForNumericStepValueStart
 
-// @f4 0x141a58c40
+// @f4 0x141a58c40  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onForStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -19594,7 +19594,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onForStart
 
-// @f4 0x141a58cb0
+// @f4 0x141a58cb0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEmpty {
 struct Action {
     uint8_t unk00[0x10];
@@ -19681,7 +19681,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEmpty
 
-// @f4 0x141a58d20
+// @f4 0x141a58d20  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -19765,7 +19765,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistEnd
 
-// @f4 0x141a58d90
+// @f4 0x141a58d90  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -19848,7 +19848,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArglistStart
 
-// @f4 0x141a58e00
+// @f4 0x141a58e00  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsEmpty {
 struct Action {
     uint8_t unk00[0x10];
@@ -19961,7 +19961,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsEmpty
 
-// @f4 0x141a58e70
+// @f4 0x141a58e70  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsEnd {
 namespace hkbInternal
 {
@@ -20107,7 +20107,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsEnd
 
-// @f4 0x141a58ef0
+// @f4 0x141a58ef0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -20224,7 +20224,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListEnd
 
-// @f4 0x141a58f60
+// @f4 0x141a58f60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -20340,7 +20340,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsListStart
 
-// @f4 0x141a58fd0
+// @f4 0x141a58fd0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsLiteral {
 namespace hkbInternal
 {
@@ -20489,7 +20489,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsLiteral
 
-// @f4 0x141a59060
+// @f4 0x141a59060  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -20600,7 +20600,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsStart
 
-// @f4 0x141a590d0
+// @f4 0x141a590d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsTable {
 struct Action {
     uint8_t unk00[0x10];
@@ -20714,7 +20714,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionArgumentsTable
 
-// @f4 0x141a59140
+// @f4 0x141a59140  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -20803,7 +20803,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyEnd
 
-// @f4 0x141a591b0
+// @f4 0x141a591b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -20891,7 +20891,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodyStart
 
-// @f4 0x141a59220
+// @f4 0x141a59220  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -21010,7 +21010,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatEnd
 
-// @f4 0x141a59290
+// @f4 0x141a59290  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatStart {
 struct Message
 {
@@ -21136,7 +21136,7 @@ void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, i
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionBodystatStart
 
-// @f4 0x141a59330
+// @f4 0x141a59330  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionCall {
 struct Action {
     uint8_t unk00[0x10];
@@ -21226,7 +21226,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionCall
 
-// @f4 0x141a593a0
+// @f4 0x141a593a0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionEnd {
 namespace hkbInternal
 {
@@ -21339,7 +21339,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionEnd
 
-// @f4 0x141a59420
+// @f4 0x141a59420  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionFirstName {
 namespace hkbInternal
 {
@@ -21453,7 +21453,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionFirstName
 
-// @f4 0x141a594b0
+// @f4 0x141a594b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionNameField {
 namespace hkbInternal
 {
@@ -21568,7 +21568,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionNameField
 
-// @f4 0x141a59540
+// @f4 0x141a59540  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionNameParsed {
 struct Action {
     uint8_t unk00[0x10];
@@ -21688,7 +21688,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionNameParsed
 
-// @f4 0x141a595b0
+// @f4 0x141a595b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionNeedsSelf {
 namespace hkbInternal
 {
@@ -21804,7 +21804,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionNeedsSelf
 
-// @f4 0x141a59640
+// @f4 0x141a59640  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionParam {
 namespace hkbInternal
 {
@@ -21923,7 +21923,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionParam
 
-// @f4 0x141a596d0
+// @f4 0x141a596d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionParamTyped {
 // src: PC_PDB_2019 0x141a596d0
 namespace hkbInternal { namespace hks {
@@ -21984,7 +21984,7 @@ void Preprocessor::onFunctionParamTyped(InternString* arg1, InternString* arg2)
 } }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionParamTyped
 
-// @f4 0x141a59770
+// @f4 0x141a59770  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionParamVararg {
 struct Action {
     uint8_t unk00[0x10];
@@ -22070,7 +22070,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionParamVararg
 
-// @f4 0x141a597e0
+// @f4 0x141a597e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onFunctionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -22148,7 +22148,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onFunctionStart
 
-// @f4 0x141a59850
+// @f4 0x141a59850  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIfBranch {
 namespace hkbInternal
 {
@@ -22218,7 +22218,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIfBranch
 
-// @f4 0x141a598c0
+// @f4 0x141a598c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIfEnd {
 namespace hkbInternal
 {
@@ -22295,7 +22295,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIfEnd
 
-// @f4 0x141a59930
+// @f4 0x141a59930  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIfStart {
 namespace hkbInternal
 {
@@ -22368,7 +22368,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIfStart
 
-// @f4 0x141a599a0
+// @f4 0x141a599a0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIfThenEnd {
 namespace hkbInternal
 {
@@ -22440,7 +22440,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIfThenEnd
 
-// @f4 0x141a59a10
+// @f4 0x141a59a10  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIfThenStart {
 namespace hkbInternal
 {
@@ -22511,7 +22511,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIfThenStart
 
-// @f4 0x141a59a80
+// @f4 0x141a59a80  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIndexEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -22621,7 +22621,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIndexEnd
 
-// @f4 0x141a59af0
+// @f4 0x141a59af0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onIndexStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -22730,7 +22730,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onIndexStart
 
-// @f4 0x141a59b60
+// @f4 0x141a59b60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onInfixOperatorEnd {
 namespace hkbInternal
 {
@@ -22910,7 +22910,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onInfixOperatorEnd
 
-// @f4 0x141a59be0
+// @f4 0x141a59be0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onInfixOperatorStart {
 namespace hkbInternal
 {
@@ -23089,7 +23089,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onInfixOperatorStart
 
-// @f4 0x141a59c60
+// @f4 0x141a59c60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLeaveBlock {
 namespace hkbInternal
 {
@@ -23158,7 +23158,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLeaveBlock
 
-// @f4 0x141a59cd0
+// @f4 0x141a59cd0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefAssignmentEnd {
 namespace hkbInternal
 {
@@ -23290,7 +23290,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefAssignmentEnd
 
-// @f4 0x141a59d50
+// @f4 0x141a59d50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefAssignmentStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -23387,7 +23387,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefAssignmentStart
 
-// @f4 0x141a59dc0
+// @f4 0x141a59dc0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -23482,7 +23482,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefEnd
 
-// @f4 0x141a59e30
+// @f4 0x141a59e30  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefNoAssignment {
 struct Action {
     uint8_t unk00[0x10];
@@ -23581,7 +23581,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefNoAssignment
 
-// @f4 0x141a59ea0
+// @f4 0x141a59ea0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -23675,7 +23675,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefStart
 
-// @f4 0x141a59f10
+// @f4 0x141a59f10  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefined {
 namespace hkbInternal
 {
@@ -23805,7 +23805,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefined
 
-// @f4 0x141a59fa0
+// @f4 0x141a59fa0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onLocalDefinedTyped {
 // src: PC_PDB_2019 0x141a59fa0
 namespace hkbInternal { namespace hks {
@@ -23866,7 +23866,7 @@ void Preprocessor::onLocalDefinedTyped(InternString* arg1, InternString* arg2)
 } }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalDefinedTyped
 
-// @f4 0x141a5a040
+// @f4 0x141a5a040  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -23959,7 +23959,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionEnd
 
-// @f4 0x141a5a0b0
+// @f4 0x141a5a0b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionName {
 namespace hkbInternal
 {
@@ -24085,7 +24085,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionName
 
-// @f4 0x141a5a140
+// @f4 0x141a5a140  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -24176,7 +24176,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onLocalFunctionStart
 
-// @f4 0x141a5a1b0
+// @f4 0x141a5a1b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onMkStructEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -24352,7 +24352,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onMkStructEnd
 
-// @f4 0x141a5a220
+// @f4 0x141a5a220  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:408
 namespace ns_hkbInternal_hks_Preprocessor_onMkStructStart {
 namespace hkbInternal
 {
@@ -24561,7 +24561,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onMkStructStart
 
-// @f4 0x141a5a2b0
+// @f4 0x141a5a2b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onParseEnd {
 namespace hkbInternal
 {
@@ -24628,7 +24628,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onParseEnd
 
-// @f4 0x141a5a320
+// @f4 0x141a5a320  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onParseStart {
 namespace hkbInternal { namespace hks {
 class CompilerStateInterface;
@@ -24667,7 +24667,7 @@ void hkbInternal::hks::Preprocessor::onParseStart() {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onParseStart
 
-// @f4 0x141a5a390
+// @f4 0x141a5a390  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onPrefixIdent {
 namespace hkbInternal
 {
@@ -24807,7 +24807,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrefixIdent
 
-// @f4 0x141a5a420
+// @f4 0x141a5a420  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onPrefixSubExpressionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -24912,7 +24912,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrefixSubExpressionEnd
 
-// @f4 0x141a5a490
+// @f4 0x141a5a490  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onPrefixSubExpressionStart {
 namespace hkbInternal {
 
@@ -25043,7 +25043,7 @@ void Preprocessor::onPrefixSubExpressionStart() // src: PC_PDB_2019 0x141a5a490
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrefixSubExpressionStart
 
-// @f4 0x141a5a500
+// @f4 0x141a5a500  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -25194,7 +25194,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionEnd
 
-// @f4 0x141a5a570
+// @f4 0x141a5a570  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -25344,7 +25344,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onPrimaryExpressionStart
 
-// @f4 0x141a5a5e0
+// @f4 0x141a5a5e0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldAssignment {
 struct Action {
     uint8_t unk00[0x10];
@@ -25473,7 +25473,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldAssignment
 
-// @f4 0x141a5a650
+// @f4 0x141a5a650  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -25600,7 +25600,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldEnd
 
-// @f4 0x141a5a6c0
+// @f4 0x141a5a6c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldIdent {
 namespace hkbInternal
 {
@@ -25762,7 +25762,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldIdent
 
-// @f4 0x141a5a750
+// @f4 0x141a5a750  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -25888,7 +25888,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRecordFieldStart
 
-// @f4 0x141a5a7c0
+// @f4 0x141a5a7c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -25963,7 +25963,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyEnd
 
-// @f4 0x141a5a830
+// @f4 0x141a5a830  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -26037,7 +26037,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatBodyStart
 
-// @f4 0x141a5a8a0
+// @f4 0x141a5a8a0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -26114,7 +26114,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalEnd
 
-// @f4 0x141a5a910
+// @f4 0x141a5a910  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -26190,7 +26190,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatConditionalStart
 
-// @f4 0x141a5a980
+// @f4 0x141a5a980  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -26263,7 +26263,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatEnd
 
-// @f4 0x141a5a9f0
+// @f4 0x141a5a9f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onRepeatStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -26335,7 +26335,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onRepeatStart
 
-// @f4 0x141a5aa60
+// @f4 0x141a5aa60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onReturnEmpty {
 struct Action {
     uint8_t unk00[0x10];
@@ -26435,7 +26435,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onReturnEmpty
 
-// @f4 0x141a5aad0
+// @f4 0x141a5aad0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onReturnListEnd {
 namespace hkbInternal
 {
@@ -26571,7 +26571,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onReturnListEnd
 
-// @f4 0x141a5ab50
+// @f4 0x141a5ab50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onReturnListStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -26672,7 +26672,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onReturnListStart
 
-// @f4 0x141a5abc0
+// @f4 0x141a5abc0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSelfCall {
 namespace hkbInternal
 {
@@ -26858,7 +26858,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSelfCall
 
-// @f4 0x141a5ac50
+// @f4 0x141a5ac50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -27020,7 +27020,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementEnd
 
-// @f4 0x141a5acc0
+// @f4 0x141a5acc0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementFuncall {
 struct Action {
     uint8_t unk00[0x10];
@@ -27183,7 +27183,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementFuncall
 
-// @f4 0x141a5ad30
+// @f4 0x141a5ad30  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -27344,7 +27344,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSimpleStatementStart
 
-// @f4 0x141a5ada0
+// @f4 0x141a5ada0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -27485,7 +27485,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionEnd
 
-// @f4 0x141a5ae10
+// @f4 0x141a5ae10  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -27625,7 +27625,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSingleExpressionStart
 
-// @f4 0x141a5ae80
+// @f4 0x141a5ae80  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onStatementEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -27785,7 +27785,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onStatementEnd
 
-// @f4 0x141a5aef0
+// @f4 0x141a5aef0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onStatementStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -27944,7 +27944,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onStatementStart
 
-// @f4 0x141a5af60
+// @f4 0x141a5af60  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -28091,7 +28091,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionEnd
 
-// @f4 0x141a5afd0
+// @f4 0x141a5afd0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -28233,7 +28233,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onSubexpressionStart
 
-// @f4 0x141a5b040
+// @f4 0x141a5b040  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onUnaryOperatorEnd {
 namespace hkbInternal
 {
@@ -28411,7 +28411,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onUnaryOperatorEnd
 
-// @f4 0x141a5b0c0
+// @f4 0x141a5b0c0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onUnaryOperatorStart {
 namespace hkbInternal
 {
@@ -28588,7 +28588,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onUnaryOperatorStart
 
-// @f4 0x141a5b180
+// @f4 0x141a5b180  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyEnd {
 struct Action {
     uint8_t unk00[0x10];
@@ -28637,7 +28637,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyEnd
 
-// @f4 0x141a5b1f0
+// @f4 0x141a5b1f0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyStart {
 struct Action {
     uint8_t unk00[0x10];
@@ -28685,7 +28685,7 @@ void target(Prep* self) {
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileBodyStart
 
-// @f4 0x141a5b260
+// @f4 0x141a5b260  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileConditionEnd {
 namespace hkbInternal
 {
@@ -28759,7 +28759,7 @@ void Preprocessor::onWhileConditionEnd()
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileConditionEnd
 
-// @f4 0x141a5b2d0
+// @f4 0x141a5b2d0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileConditionStart {
 namespace hkbInternal
 {
@@ -28839,7 +28839,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileConditionStart
 
-// @f4 0x141a5b340
+// @f4 0x141a5b340  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileEnd {
 namespace hkbInternal
 {
@@ -28918,7 +28918,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_onWhileEnd
 
-// @f4 0x141a5b3b0
+// @f4 0x141a5b3b0  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407
 namespace ns_hkbInternal_hks_Preprocessor_onWhileStart {
 namespace hkbInternal
 {

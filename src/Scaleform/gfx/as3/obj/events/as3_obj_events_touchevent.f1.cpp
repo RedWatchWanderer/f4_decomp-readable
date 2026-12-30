@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x14221f0a0
+// @f4 0x14221f0a0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1211
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject {
 struct ReleaseRecord14221F0A0
 {
@@ -73,7 +73,7 @@ uint64_t* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject
 
-// @f4 0x14221fe80
+// @f4 0x14221fe80  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1521
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEventObject {
 struct VM;
 struct Traits;
@@ -157,7 +157,7 @@ void* EventDispatcher::CreateProgressEventObject(void** result, void* type)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEventObject
 
-// @f4 0x1422213c0
+// @f4 0x1422213c0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:729
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DoDispatchEvent {
 namespace Scaleform {
 namespace GFx {
@@ -339,7 +339,7 @@ done:
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DoDispatchEvent
 
-// @f4 0x1422254d0
+// @f4 0x1422254d0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:436
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_SetStageCoords {
 // src: PC_PDB_2019 0x1422254d0
 // Scaleform/GFx/AS3/Obj/Events/AS3_Obj_Events_All.cpp: stores the stage point as the event's local coordinates
@@ -545,7 +545,7 @@ namespace fl_events
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_SetStageCoords
 
-// @f4 0x142228c00
+// @f4 0x142228c00  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:251
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_stageXGet {
 // src: PC_PDB_2019 0x142228c00
 // Scaleform/GFx/AS3/Obj/Events/AS3_Obj_Events_All.cpp: the stageX getter: the event's local point taken to stage
@@ -755,7 +755,7 @@ namespace fl_events
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_stageXGet
 
-// @f4 0x142228d90
+// @f4 0x142228d90  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:273
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_stageYGet {
 // src: PC_PDB_2019 0x142228d90
 // Scaleform/GFx/AS3/Obj/Events/AS3_Obj_Events_All.cpp: the stageY getter: the event's local point taken to stage

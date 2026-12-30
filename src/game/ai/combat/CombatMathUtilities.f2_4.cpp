@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x1408c8080
+// @f4 0x1408c8080  game/ai/combat/CombatMathUtilities.cpp:1141
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateIntersection_SweptShape {
@@ -80,7 +80,7 @@ bool CalculateIntersection(const SweptShape<Sphere>& arSweptSphere1, const Swept
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408c85f0
+// @f4 0x1408c85f0  game/ai/combat/CombatMathUtilities.cpp:1282
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateClosestPoint_Triangle {

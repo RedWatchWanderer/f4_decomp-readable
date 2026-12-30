@@ -12,7 +12,7 @@
 #include "types/NiNode.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140077740
+// @f4 0x140077740  shared/magic/MagicItem.cpp:106
 namespace ns_MagicItem_dtor {
 // Destroys a magic item: removes its effects, releases its preloaded file and frees its effect list.
 
@@ -153,7 +153,7 @@ MagicItem::~MagicItem()
 }
 }   // namespace ns_MagicItem_dtor
 
-// @f4 0x140077e20
+// @f4 0x140077e20  shared/magic/MagicItem.cpp:398
 namespace ns_MagicItem_LoadEffectItemList {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -241,7 +241,7 @@ void MagicItem::LoadEffectItemList(TESFile *apFile, const char *apSpellName) {
 }
 }   // namespace ns_MagicItem_LoadEffectItemList
 
-// @f4 0x140078740
+// @f4 0x140078740  shared/magic/MagicItem.cpp:618
 namespace ns_MagicItem_RemoveEffect {
 class Effect
 {
@@ -367,7 +367,7 @@ void MagicItem::RemoveEffect(EffectItem* apEffect)
 }
 }   // namespace ns_MagicItem_RemoveEffect
 
-// @f4 0x140079080
+// @f4 0x140079080  shared/magic/MagicItem.cpp:873
 namespace ns_MagicItem_GetCostliestEffect {
 class EffectItem;
 namespace MagicSystem { enum Delivery { DELIVERY_SELF = 0 }; }
@@ -460,7 +460,7 @@ EffectItem* MagicItem::GetCostliestEffect(MagicSystem::Delivery aeDelivery, bool
 }
 }   // namespace ns_MagicItem_GetCostliestEffect
 
-// @f4 0x1400791e0
+// @f4 0x1400791e0  shared/magic/MagicItem.cpp:968
 namespace ns_MagicItem_GetLongestDuration {
 class EffectItem;
 
@@ -545,7 +545,7 @@ int MagicItem::GetLongestDuration() const
 }
 }   // namespace ns_MagicItem_GetLongestDuration
 
-// @f4 0x140079270
+// @f4 0x140079270  shared/magic/MagicItem.cpp:996
 namespace ns_MagicItem_GetLargestArea {
 class EffectItem;
 
@@ -630,7 +630,7 @@ int MagicItem::GetLargestArea() const
 }
 }   // namespace ns_MagicItem_GetLargestArea
 
-// @f4 0x140079300
+// @f4 0x140079300  shared/magic/MagicItem.cpp:884
 namespace ns_MagicItem_GetEffectItemIndex {
 class EffectItem;
 
@@ -729,7 +729,7 @@ unsigned int MagicItem::GetEffectItemIndex(EffectItem* apEffect) const
 }
 }   // namespace ns_MagicItem_GetEffectItemIndex
 
-// @f4 0x14007a0e0
+// @f4 0x14007a0e0  shared/animation/AnimationSystemFileLoadUtils.h:63
 namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_ctor {
 enum IO_TASK_PRIORITY
 {
@@ -855,7 +855,7 @@ namespace AnimationSystemUtils
 }
 }   // namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_ctor
 
-// @f4 0x14007afa0
+// @f4 0x14007afa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSModelDB_48 {
 class BSFixedString {
 public:
@@ -965,7 +965,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSModelDB_48
 
-// @f4 0x14007b0c0
+// @f4 0x14007b0c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSModelDB_2 {
 namespace BSModelDB { struct DBTraits; }
 class BSFixedString {

@@ -7,7 +7,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x141cd7b20
+// @f4 0x141cd7b20  bsmain/BSMergeInstancedTriShape.cpp:62
 namespace ns_BSMergeInstancedTriShape_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -113,7 +113,7 @@ NiObject* BSMergeInstancedTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSMergeInstancedTriShape_CreateClone
 
-// @f4 0x141cd7d30
+// @f4 0x141cd7d30  bsmain/BSMergeInstancedTriShape.cpp:83
 namespace ns_BSMergeInstancedTriShape_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

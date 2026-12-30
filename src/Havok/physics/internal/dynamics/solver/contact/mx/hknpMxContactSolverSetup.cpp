@@ -8,7 +8,7 @@
 #include "shared/hkBlockStreamBase.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x14191cca0
+// @f4 0x14191cca0  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1390
 // hkMxVectorUtil::hkMxVectorfUtil_Implementation::rotateInverseDirectionH
 // Rotates the three directions of vIn by the inverse of the rotation part
 // of the 4x3 matrix, storing the three results in vOut.
@@ -69,7 +69,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
     }
 }
 
-// @f4 0x14191cdd0
+// @f4 0x14191cdd0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.cpp:20
 namespace ns_hknpMxContactSolverSetup_initConstants {
 // src: PC_PDB_2019 0x14191cdd0
 // hknpMxContactSolverSetup::initConstants
@@ -91,7 +91,7 @@ void hknpMxContactSolverSetup::initConstants(float linearErrorRecoveryVelocity, 
 }
 }   // namespace ns_hknpMxContactSolverSetup_initConstants
 
-// @f4 0x14191ce00
+// @f4 0x14191ce00  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.cpp:26
 namespace ns_hknpMxContactSolverSetup_getConstants {
 extern float hknpContactJacobianSetupLinearErrorRecoveryVelocity;
 extern float hknpContactJacobianSetupExponentialErrorRecoveryVelocityNeg;
@@ -109,7 +109,7 @@ void hknpMxContactSolverSetup::getConstants(hkSimdFloat32& linearErrorRecoveryVe
 }
 }   // namespace ns_hknpMxContactSolverSetup_getConstants
 
-// @f4 0x14191ce40
+// @f4 0x14191ce40  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.cpp:67
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMxContactSolverSetup_BuildConfig_init_2 {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -236,7 +236,7 @@ void hknpMxContactSolverSetup::BuildConfig::init(hknpMotion const * motionA, hkn
 }   // namespace ns_hknpMxContactSolverSetup_BuildConfig_init_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14191f7e0
+// @f4 0x14191f7e0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:291
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?
@@ -301,7 +301,7 @@ void hknpCalculateCorrectedDistances(const hkVector4f& velocities, const hkVecto
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14191f8f0
+// @f4 0x14191f8f0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:370
 // src: PC_PDB_2019 0x14191f8f0
 
 template <int M, int N>
@@ -355,7 +355,7 @@ template void hknpContactSolverSetup_setRhsSubLastVelocity<4, 1>(
     const hkVector4f& rhs,
     hkVector4f& updatedRhs);
 
-// @f4 0x14191f9e0
+// @f4 0x14191f9e0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:61
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -685,7 +685,7 @@ void hknpContactSolverSetup_buildFrictionJacobian<1>(const hknpSolverInfo& solve
 }   // namespace ns_hknpContactSolverSetup_buildFrictionJacobian_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141920850
+// @f4 0x141920850  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:61
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1015,7 +1015,7 @@ void hknpContactSolverSetup_buildFrictionJacobian<2>(const hknpSolverInfo& solve
 }   // namespace ns_hknpContactSolverSetup_buildFrictionJacobian_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141920eb0
+// @f4 0x141920eb0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactSolverSetup.inl:61
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_3 {
 #define HK_DISABLE_MATH_CONSTRUCTORS

@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include <type_traits>
 
-// @f4 0x141f65830
+// @f4 0x141f65830  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:72
 namespace ns_BSDirectAtModifier_ctor {
 // src: PC_PDB_2019 0x141f65830
 // BSDirectAtModifier::BSDirectAtModifier()
@@ -168,7 +168,7 @@ BSDirectAtModifier::BSDirectAtModifier()
 }
 }   // namespace ns_BSDirectAtModifier_ctor
 
-// @f4 0x141f659e0
+// @f4 0x141f659e0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:93
 namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbVariableBindingSet : public hkReferencedObject {};
 class hkbBindable : public hkReferencedObject {
@@ -261,7 +261,7 @@ BSDirectAtModifier::BSDirectAtModifier(hkFinishLoadedObjectFlag flag):hkbModifie
 
 }   // namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f65ad0
+// @f4 0x141f65ad0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:154
 float BSDirectAtModifier_activate(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
@@ -277,7 +277,7 @@ float BSDirectAtModifier_activate(uint64_t self)
     return value3;
 }
 
-// @f4 0x141f65b20
+// @f4 0x141f65b20  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:169
 struct Cls {
     uint8_t unk00[0xb1];
     uint8_t unk_b1;
@@ -306,7 +306,7 @@ extern "C" void BSDirectAtModifier_deactivate(Cls* self)
     self->unk_b4 = zero;
 }
 
-// @f4 0x141f65b60
+// @f4 0x141f65b60  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:188
 namespace ns_BSDirectAtModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -326,7 +326,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSDirectAtModifier_cloneNode
 
-// @f4 0x141f65bb0
+// @f4 0x141f65bb0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:195
 namespace ns_BSDirectAtModifier_getActiveEvents {
 struct BSDirectAtModifier;
 
@@ -356,7 +356,7 @@ void BSDirectAtModifier_getActiveEvents(const BSDirectAtModifier* apThis, unsign
 }
 }   // namespace ns_BSDirectAtModifier_getActiveEvents
 
-// @f4 0x141f65c20
+// @f4 0x141f65c20  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:204
 extern "C" uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint32_t* id)
@@ -374,7 +374,7 @@ extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint
     }
 }
 
-// @f4 0x141f65c70
+// @f4 0x141f65c70  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:221
 namespace ns_BSDirectAtModifier_update {
 class hkaSkeleton {
 public:
@@ -533,7 +533,7 @@ void BSDirectAtModifier::update(const hkbContext& context, float timestep)
 }
 }   // namespace ns_BSDirectAtModifier_update
 
-// @f4 0x141f65de0
+// @f4 0x141f65de0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:262
 namespace ns_BSDirectAtModifier_modify {
 // src: PC_PDB_2019 0x141f65de0
 // virtual void BSDirectAtModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
@@ -761,7 +761,7 @@ void BSDirectAtModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 }
 }   // namespace ns_BSDirectAtModifier_modify
 
-// @f4 0x141f65f80
+// @f4 0x141f65f80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:148
 namespace ns_BSDirectAtModifier_ctor_2 {
 // src: RTTI, copy constructors in the modifier hierarchy.
 class hkbNode_ctor_ {
@@ -948,7 +948,7 @@ void BSDirectAtModifier_dtor(BSDirectAtModifier* object)
 }
 }   // namespace ns_BSDirectAtModifier_dtor
 
-// @f4 0x141f662c0
+// @f4 0x141f662c0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.h:29
 namespace ns_BSDirectAtModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -976,7 +976,7 @@ void* BSDirectAtModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSDirectAtModifier_operator_new
 
-// @f4 0x141f662f0
+// @f4 0x141f662f0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.h:29
 namespace ns_BSDirectAtModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1016,7 +1016,7 @@ struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual voi
 BSDirectAtModifier* BSDirectAtModifier::BSDirectAtModifier_scalar_deleting_dtor(unsigned flags){array.release(2);hkbNode_dtor();if(flags&1){unsigned bytes=size==0xffff?0x1b0:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_BSDirectAtModifier_scalar_deleting_dtor
 
-// @f4 0x141f66410
+// @f4 0x141f66410  Havok/behavior/custom/modifier/bsdirectat/BSIDirectAtModifierSingleton.h:33
 namespace ns_BSIDirectAtModifierSingleton_GetTargetInfo {
 struct BSIDirectAtModifierSingleton {
     virtual void Unused0();

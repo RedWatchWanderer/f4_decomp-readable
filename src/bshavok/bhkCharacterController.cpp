@@ -65,7 +65,7 @@
 #include "enums/SHAPE_TYPES.h"
 #include "types/hknpCharacterState.h"
 
-// @f4 0x141d959d0
+// @f4 0x141d959d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_bhkCharacterController {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -145,7 +145,7 @@ __m128 hkMath_quadSin_bhkCharacterController(const __m128* inX)
 }
 }   // namespace ns_hkMath_quadSin_bhkCharacterController
 
-// @f4 0x141d95b20
+// @f4 0x141d95b20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_bhkCharacterController {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -205,7 +205,7 @@ __m128 hkMath_quadCos_bhkCharacterController(__m128 inX)
 }
 }   // namespace ns_hkMath_quadCos_bhkCharacterController
 
-// @f4 0x141d95c50
+// @f4 0x141d95c50  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_bhkCharacterController {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -295,7 +295,7 @@ float sin(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_sin_bhkCharacterController
 
-// @f4 0x141d95da0
+// @f4 0x141d95da0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_bhkCharacterController {
 // hkMath::cos  // src: PDB 1.10.155 (bhkCharacterController.obj)
 // Scalar cosine from the Havok SSE math library: reduce the angle to a
@@ -374,7 +374,7 @@ float hkMath_cos_bhkCharacterController(const float r)
 }
 }   // namespace ns_hkMath_cos_bhkCharacterController
 
-// @f4 0x141d95f00
+// @f4 0x141d95f00  bshavok/bhkCharacterController.cpp:535
 namespace ns_bhkCharacterState_update {
 class bhkCharacterState;
 
@@ -384,7 +384,7 @@ void bhkCharacterState_update(bhkCharacterState* object)
 }
 }   // namespace ns_bhkCharacterState_update
 
-// @f4 0x141d95f10
+// @f4 0x141d95f10  bshavok/bhkCharacterController.cpp:541
 namespace ns_bhkCharacterState_change {
 class bhkCharacterState;
 
@@ -394,7 +394,7 @@ void bhkCharacterState_change(bhkCharacterState* object)
 }
 }   // namespace ns_bhkCharacterState_change
 
-// @f4 0x141d95f20
+// @f4 0x141d95f20  bshavok/bhkCharacterController.cpp:479
 namespace ns_DamageImpactData_ctor_bhkCharacterController {
 struct DamageImpactData;
 
@@ -436,7 +436,7 @@ DamageImpactData* DamageImpactData_ctor(DamageImpactData* apThis)
 }
 }   // namespace ns_DamageImpactData_ctor_bhkCharacterController
 
-// @f4 0x141d95fb0
+// @f4 0x141d95fb0  bshavok/bhkCharacterController.cpp:489
 namespace ns_DamageImpactData_ctor_bhkCharacterController_2 {
 class bhkNPCollisionObject
 {
@@ -493,7 +493,7 @@ DamageImpactData::DamageImpactData(const DamageImpactData& arSource)
 }
 }   // namespace ns_DamageImpactData_ctor_bhkCharacterController_2
 
-// @f4 0x141d95ff0
+// @f4 0x141d95ff0  bshavok/bhkCharacterController.cpp:497
 namespace ns_DamageImpactData_operator_assign {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -534,7 +534,7 @@ uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
 }
 }   // namespace ns_DamageImpactData_operator_assign
 
-// @f4 0x141d96060
+// @f4 0x141d96060  bshavok/bhkCharacterController.cpp:1156
 namespace ns_hknpBSMoveLimitModifier_getEnabledFunctions {
 class hknpBSMoveLimitModifier {
 public:
@@ -548,7 +548,7 @@ int hknpBSMoveLimitModifier::getEnabledFunctions()
 }
 }   // namespace ns_hknpBSMoveLimitModifier_getEnabledFunctions
 
-// @f4 0x141d96070
+// @f4 0x141d96070  bshavok/bhkCharacterController.cpp:1171
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpBSMoveLimitModifier_manifoldProcessCallback {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -622,7 +622,7 @@ void hknpBSMoveLimitModifier::manifoldProcessCallback(const hknpSimulationThread
 }   // namespace ns_hknpBSMoveLimitModifier_manifoldProcessCallback
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141d97b20
+// @f4 0x141d97b20  bshavok/bhkCharacterController.cpp:640
 namespace ns_bhkCharacterControllerCinfo_SetManager {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
@@ -696,7 +696,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* apManager)
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetManager
 
-// @f4 0x141d97bb0
+// @f4 0x141d97bb0  bshavok/bhkCharacterController.cpp:649
 namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultManager {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -753,7 +753,7 @@ void bhkCharacterControllerCinfo_ReleaseDefaultManager()
 }
 }   // namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultManager
 
-// @f4 0x141d97c40
+// @f4 0x141d97c40  bshavok/bhkCharacterController.cpp:1219
 namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultShape {
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
@@ -809,7 +809,7 @@ void ReleaseHavokReference()
 }
 }   // namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultShape
 
-// @f4 0x141d97ca0
+// @f4 0x141d97ca0  bshavok/bhkCharacterController.cpp:1316
 namespace ns_bhkCharacterController_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
@@ -1168,7 +1168,7 @@ bhkCharacterController::bhkCharacterController(const bhkCharacterControllerCinfo
 }
 }   // namespace ns_bhkCharacterController_ctor
 
-// @f4 0x141d984f0
+// @f4 0x141d984f0  bshavok/bhkCharacterController.cpp:3141
 namespace ns_bhkCharacterController_InitSDM {
 extern int S3_bhkCharacterController;
 extern unsigned char hknpBSMoveLimitModifier_vftable[];
@@ -1208,7 +1208,7 @@ void bhkCharacterController_InitSDM()
 }
 }   // namespace ns_bhkCharacterController_InitSDM
 
-// @f4 0x141d985a0
+// @f4 0x141d985a0  bshavok/bhkCharacterController.cpp:3152
 namespace ns_bhkCharacterController_KillSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
 void bhkCharacterControllerShapeManager_dtor(void*);
@@ -1223,7 +1223,7 @@ void bhkCharacterController_KillSDM()
 }
 }   // namespace ns_bhkCharacterController_KillSDM
 
-// @f4 0x141d985d0
+// @f4 0x141d985d0  bshavok/bhkCharacterController.cpp:3373
 namespace ns_bhkCharacterController_SetPosition_hkVector4f {
 struct bhkCharacterController;
 
@@ -1292,7 +1292,7 @@ void bhkCharacterController::SetPosition()
 }
 }   // namespace ns_bhkCharacterController_SetPosition_hkVector4f
 
-// @f4 0x141d985e0
+// @f4 0x141d985e0  bshavok/bhkCharacterController.cpp:3364
 namespace ns_bhkCharacterController_SetPosition_NiPoint3 {
 extern float fBS2HkScaleSC_bhkCharacterController;
 
@@ -1377,7 +1377,7 @@ void bhkCharacterController::bhkCharacterController_SetPosition_NiPoint3(const N
 }
 }   // namespace ns_bhkCharacterController_SetPosition_NiPoint3
 
-// @f4 0x141d98640
+// @f4 0x141d98640  bshavok/bhkCharacterController.cpp:3356
 namespace ns_bhkCharacterController_SetPosition_NiPoint3A {
 extern __m128 vBS2HkScaleSC_bhkCharacterController;   // vBS2HkScaleSC
 extern __m128 DirectX_g_XMMask3;
@@ -1462,7 +1462,7 @@ void bhkCharacterController::SetPosition(const NiPoint3A& arPos)
 }
 }   // namespace ns_bhkCharacterController_SetPosition_NiPoint3A
 
-// @f4 0x141d98680
+// @f4 0x141d98680  bshavok/bhkCharacterController.cpp:3379
 namespace ns_bhkCharacterController_SetTransform {
 struct bhkCharacterController;
 
@@ -1535,7 +1535,7 @@ void bhkCharacterController::SetTransform()
 }
 }   // namespace ns_bhkCharacterController_SetTransform
 
-// @f4 0x141d98690
+// @f4 0x141d98690  bshavok/bhkCharacterController.cpp:3384
 namespace ns_bhkCharacterController_ClearPreviousStepCachedData {
 struct bhkCharacterController;
 struct bhkNPCollisionObject;
@@ -1662,7 +1662,7 @@ void bhkCharacterController::ClearPreviousStepCachedData()
 }
 }   // namespace ns_bhkCharacterController_ClearPreviousStepCachedData
 
-// @f4 0x141d98ca0
+// @f4 0x141d98ca0  bshavok/bhkCharacterController.cpp:1368
 namespace ns_bhkCharacterController_SetWorld {
 // src: PC_PDB_2019 0x141d98ca0
 // bhkCharacterController::SetWorld (BSHavok/bhkCharacterController.cpp): moves the controller to another world (or out
@@ -1877,7 +1877,7 @@ void bhkCharacterController::SetWorld(bhkWorld* apWorld)
 }
 }   // namespace ns_bhkCharacterController_SetWorld
 
-// @f4 0x141d98de0
+// @f4 0x141d98de0  bshavok/bhkCharacterController.cpp:1654
 namespace ns_bhkCharacterController_Jump {
 struct bhkCharacterController;
 
@@ -1900,7 +1900,7 @@ void bhkCharacterController::Jump(float afHeight)
 }
 }   // namespace ns_bhkCharacterController_Jump
 
-// @f4 0x141d98e10
+// @f4 0x141d98e10  bshavok/bhkCharacterController.cpp:2509
 namespace ns_bhkCharacterController_SetCollisionGroup {
 // bhkCharacterController::SetCollisionGroup: moves the controller into another collision group. The group goes into the
 // upper 16 bits of the body's collision filter info (the collision layer in the lower 16 bits stays) and into the
@@ -2041,7 +2041,7 @@ void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
 }
 }   // namespace ns_bhkCharacterController_SetCollisionGroup
 
-// @f4 0x141d98eb0
+// @f4 0x141d98eb0  bshavok/bhkCharacterController.cpp:3283
 namespace ns_bhkCharacterController_SetOrientationController {
 class bhkICharOrientationController
 {
@@ -2076,7 +2076,7 @@ void bhkCharacterController::bhkCharacterController_SetOrientationController(bhk
 }
 }   // namespace ns_bhkCharacterController_SetOrientationController
 
-// @f4 0x141d98f20
+// @f4 0x141d98f20  bshavok/bhkCharacterController.cpp:3453
 namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects {
 class bhkCharacterController;
 
@@ -2174,7 +2174,7 @@ void bhkCharacterController::ReleaseCachedCollisionObjects()
 }
 }   // namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects
 
-// @f4 0x141d98f60
+// @f4 0x141d98f60  bshavok/bhkCharacterController.cpp:3305
 namespace ns_bhkCharacterController_SetTrueState {
 struct Pair {
     uint32_t a;
@@ -2220,7 +2220,7 @@ void bhkCharacterController::bhkCharacterController_SetTrueState(uint32_t aeType
 }
 }   // namespace ns_bhkCharacterController_SetTrueState
 
-// @f4 0x141d98ff0
+// @f4 0x141d98ff0  bshavok/bhkCharacterController.cpp:3091
 namespace ns_bhkCharacterController_SetSize {
 struct bhkCharacterController;
 class bhkICharOrientationController;
@@ -2246,7 +2246,7 @@ void bhkCharacterController::SetSize(float afNewSize)
 }
 }   // namespace ns_bhkCharacterController_SetSize
 
-// @f4 0x141d99010
+// @f4 0x141d99010  bshavok/bhkCharacterController.cpp:1546
 namespace ns_bhkCharacterController_GetRadius {
 class hknpShape
 {
@@ -2282,7 +2282,7 @@ float bhkCharacterController::bhkCharacterController_GetRadius()
 }
 }   // namespace ns_bhkCharacterController_GetRadius
 
-// @f4 0x141d99080
+// @f4 0x141d99080  bshavok/bhkCharacterController.cpp:1497
 namespace ns_bhkCharacterController_SetShapeType {
 // Fallout 4 x64: bhkCharacterController_SetShapeType = bhkCharacterController::SetShapeType (94 bytes)
 // src: PDB 1.10.155 bhkCharacterController::SetShapeType
@@ -2405,7 +2405,7 @@ void bhkCharacterController::SetShapeType(SHAPE_TYPES aeType)
 }
 }   // namespace ns_bhkCharacterController_SetShapeType
 
-// @f4 0x141d99390
+// @f4 0x141d99390  bshavok/bhkCharacterController.cpp:2533
 namespace ns_bhkCharacterController_SetNiObject {
 struct bhkCharacterController;
 
@@ -2462,7 +2462,7 @@ void bhkCharacterController::SetNiObject()
 }
 }   // namespace ns_bhkCharacterController_SetNiObject
 
-// @f4 0x141d993a0
+// @f4 0x141d993a0  bshavok/bhkCharacterController.cpp:3411
 namespace ns_bhkCharacterController_IsRBController {
 struct bhkCharacterController;
 
@@ -2493,7 +2493,7 @@ extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController* se
 }
 }   // namespace ns_bhkCharacterController_IsRBController
 
-// @f4 0x141d99710
+// @f4 0x141d99710  bshavok/bhkCharacterController.cpp:3297
 namespace ns_bhkCharacterController_GetBSReference {
 struct Info
 {
@@ -2592,13 +2592,13 @@ void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t aiK
 }
 }   // namespace ns_bhkCharacterController_GetBSReference
 
-// @f4 0x141d99810
+// @f4 0x141d99810  bshavok/bhkCharacterController.cpp:2453
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt37CToBF800000(uint32_t* fields) {
     fields[223] = 0xbf800000;
 }
 
-// @f4 0x141d9a530
+// @f4 0x141d9a530  bshavok/bhkCharacterController.cpp:1766
 namespace ns_bhkCharacterController_MoveImmobile {
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
@@ -2723,7 +2723,7 @@ MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllow
 }
 }   // namespace ns_bhkCharacterController_MoveImmobile
 
-// @f4 0x141d9a5e0
+// @f4 0x141d9a5e0  bshavok/bhkCharacterController.cpp:3444
 namespace ns_bhkCharacterController_EnableStepHeightMod {
 struct bhkCharacterController
 {
@@ -2742,7 +2742,7 @@ void bhkCharacterController::EnableStepHeightMod()
 }
 }   // namespace ns_bhkCharacterController_EnableStepHeightMod
 
-// @f4 0x141d9a610
+// @f4 0x141d9a610  bshavok/bhkCharacterController.cpp:3079
 namespace ns_bhkCharacterController_Reset {
 struct bhkICharOrientationController {
     virtual void Unused0();
@@ -2766,7 +2766,7 @@ void bhkCharacterController_Reset(char* object)
 }
 }   // namespace ns_bhkCharacterController_Reset
 
-// @f4 0x141d9a640
+// @f4 0x141d9a640  bshavok/bhkCharacterController.cpp:1664
 namespace ns_bhkCharacterController_UpdateState {
 extern "C" uint32_t hknpCharacterContext_getState(void* self);
 extern "C" void BSTEventSource_bhkCharacterStateChangeEvent_Notify(void* self, void* arg);
@@ -2798,7 +2798,7 @@ extern "C" void bhkCharacterController_UpdateState(bhkCharacterController* self)
 }
 }   // namespace ns_bhkCharacterController_UpdateState
 
-// @f4 0x141d9a6a0
+// @f4 0x141d9a6a0  bshavok/bhkCharacterController.cpp:1683
 namespace ns_bhkCharacterController_UpdateFalling {
 // Partial layout of the character controller, enough for the fall timer.
 struct bhkCharacterController
@@ -2817,7 +2817,7 @@ void bhkCharacterController::UpdateFalling() // src: PDB 1.10.155
 }
 }   // namespace ns_bhkCharacterController_UpdateFalling
 
-// @f4 0x141d9a6c0
+// @f4 0x141d9a6c0  bshavok/bhkCharacterController.cpp:1693
 struct bhkCharacterController {
     char unknown0[0x180];
     __m128 velocity;
@@ -2853,7 +2853,7 @@ void bhkCharacterController::SetVelocityModifier(const __m128* input, float time
     }
 }
 
-// @f4 0x141d9a750
+// @f4 0x141d9a750  bshavok/bhkCharacterController.cpp:1746
 namespace ns_bhkCharacterController_ApplyVelocityMod {
 struct bhkCharacterController
 {
@@ -2884,7 +2884,7 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* 
 }
 }   // namespace ns_bhkCharacterController_ApplyVelocityMod
 
-// @f4 0x141d9a850
+// @f4 0x141d9a850  bshavok/bhkCharacterController.cpp:2459
 namespace ns_bhkCharacterController_SetSupportBody {
 // A reference-counted object that frees itself.  src: reasoned name
 struct bhkNPCollisionObject {
@@ -2915,7 +2915,7 @@ void bhkCharacterController::bhkCharacterController_SetSupportBody(bhkNPCollisio
 }
 }   // namespace ns_bhkCharacterController_SetSupportBody
 
-// @f4 0x141d9a890
+// @f4 0x141d9a890  bshavok/bhkCharacterController.cpp:2465
 namespace ns_bhkCharacterController_GetSupportBody {
 class bhkNPCollisionObject;
 struct bhkCharacterController {
@@ -2927,7 +2927,7 @@ struct bhkCharacterController {
 bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSupportBody; }
 }   // namespace ns_bhkCharacterController_GetSupportBody
 
-// @f4 0x141d9a8a0
+// @f4 0x141d9a8a0  bshavok/bhkCharacterController.cpp:2471
 namespace ns_bhkCharacterController_SetBumpedBody {
 // A reference-counted object that frees itself.  src: reasoned name
 struct bhkNPCollisionObject {
@@ -2958,7 +2958,7 @@ void bhkCharacterController::bhkCharacterController_SetBumpedBody(bhkNPCollision
 }
 }   // namespace ns_bhkCharacterController_SetBumpedBody
 
-// @f4 0x141d9a8e0
+// @f4 0x141d9a8e0  bshavok/bhkCharacterController.cpp:2477
 namespace ns_bhkCharacterController_GetBumpedBody {
 class bhkNPCollisionObject;
 struct bhkCharacterController {
@@ -2970,7 +2970,7 @@ struct bhkCharacterController {
 bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedBody; }
 }   // namespace ns_bhkCharacterController_GetBumpedBody
 
-// @f4 0x141d9a8f0
+// @f4 0x141d9a8f0  bshavok/bhkCharacterController.cpp:2483
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
 // A reference-counted object that frees itself.  src: reasoned name
 struct bhkNPCollisionObject {
@@ -3001,7 +3001,7 @@ void bhkCharacterController::bhkCharacterController_SetBumpedCharacterController
 }
 }   // namespace ns_bhkCharacterController_SetBumpedCharacterController
 
-// @f4 0x141d9a930
+// @f4 0x141d9a930  bshavok/bhkCharacterController.cpp:2488
 namespace ns_bhkCharacterController_GetBumpedCharacterController {
 class bhkNPCollisionObject;
 struct bhkCharacterController {
@@ -3013,7 +3013,7 @@ struct bhkCharacterController {
 void* bhkCharacterController::GetBumpedCharacterController() { return spBumpedCharCollisionObject; }
 }   // namespace ns_bhkCharacterController_GetBumpedCharacterController
 
-// @f4 0x141d9b5c0
+// @f4 0x141d9b5c0  bshavok/bhkCharacterController.cpp:2421
 namespace ns_bhkCharacterController_ClearHurtfulHits {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3110,7 +3110,7 @@ void bhkCharacterController::ClearHurtfulHits() throw()
 }
 }   // namespace ns_bhkCharacterController_ClearHurtfulHits
 
-// @f4 0x141d9b6c0
+// @f4 0x141d9b6c0  bshavok/bhkCharacterController.cpp:3291
 namespace ns_bhkCharacterController_SetNoSim {
 struct bhkICharOrientationController {
     virtual void Unused0();
@@ -3143,7 +3143,7 @@ void bhkCharacterController_SetNoSim(char* object, bool abNoSim)
 }
 }   // namespace ns_bhkCharacterController_SetNoSim
 
-// @f4 0x141d9b700
+// @f4 0x141d9b700  bshavok/bhkCharacterController.cpp:1224
 namespace ns_bhkCharacterController_FindBSReference {
 // Havok 2014.1 types, as far as this function needs them.
 class hknpThreadSafetyCheck
@@ -3238,7 +3238,7 @@ void* bhkCharacterController::FindBSReference(unsigned int aiKey, const hknpBSWo
 }
 }   // namespace ns_bhkCharacterController_FindBSReference
 
-// @f4 0x141d9b7c0
+// @f4 0x141d9b7c0  bshavok/bhkCharacterController.cpp:1244
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_bhkCharacterController_IsHurtfulBody {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -3285,7 +3285,7 @@ bool bhkCharacterController::IsHurtfulBody(const hknpBody& arBody, const hknpMot
 }   // namespace ns_bhkCharacterController_IsHurtfulBody
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141d9b830
+// @f4 0x141d9b830  bshavok/bhkCharacterController.cpp:2958
 namespace ns_bhkCharacterController_CheckLayerForGoodPos {
 // Tells whether a kind (1 to 39) is enabled by a set of four switches; kinds outside that range are always enabled.
 
@@ -3355,7 +3355,7 @@ bool bhkCharacterController_CheckLayerForGoodPos(int aeLayer, const CheckGoodTyp
 }
 }   // namespace ns_bhkCharacterController_CheckLayerForGoodPos
 
-// @f4 0x141d9c690
+// @f4 0x141d9c690  bshavok/bhkCharacterController.cpp:3073
 namespace ns_bhkCharacterController_GetCharController {
 class hknpBSWorld;
 void bhkCharacterController_FindBSReference(int, void*, void*);
@@ -3366,7 +3366,7 @@ void bhkCharacterController_GetCharController(void* apWorld, void* arBodyId)
 }
 }   // namespace ns_bhkCharacterController_GetCharController
 
-// @f4 0x141d9c6b0
+// @f4 0x141d9c6b0  bshavok/bhkCharacterController.cpp:3396
 uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint64_t, uint64_t);
 
 void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
@@ -3387,7 +3387,7 @@ void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t
     }
 }
 
-// @f4 0x141d9c720
+// @f4 0x141d9c720  bshavok/bhkCharacterController.cpp:1339
 namespace ns_bhkCharacterController_Init {
 
 // Character setup description filled in by the caller.  // src: PDB 1.10.155
@@ -3532,7 +3532,7 @@ void bhkCharacterController::Init(bhkCharacterControllerCinfo const& arInfo)
 }
 }   // namespace ns_bhkCharacterController_Init
 
-// @f4 0x141d9cd50
+// @f4 0x141d9cd50  bshavok/bhkCharacterController.cpp:2182
 namespace ns_bhkCharacterController_SetSupportMaterial {
 struct WorldLock
 {
@@ -3682,7 +3682,7 @@ void bhkCharacterController::SetSupportMaterial(const hknpCharacterProxy::Contac
 }
 }   // namespace ns_bhkCharacterController_SetSupportMaterial
 
-// @f4 0x141d9dcd0
+// @f4 0x141d9dcd0  bshavok/bhkCharacterController.cpp:2547
 namespace ns_bhkCharacterController_IsShapeConsideredPenetrating {
 // src: PC_PDB_2019 0x141d9dcd0 (symbol map: bhkCharacterController::IsShapeConsideredPenetrating,
 //      bhkUtilFunctions::GetMaterialForShape and GetMaterialIsStairs)
@@ -3724,7 +3724,7 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* apW
 }
 }   // namespace ns_bhkCharacterController_IsShapeConsideredPenetrating
 
-// @f4 0x141d9dd30
+// @f4 0x141d9dd30  bshavok/bhkCharacterController.cpp:2875
 bool bhkCharacterController_CheckLayerPenetration(int type)
 {
     if (type == 4 || type == 5 || type == 6 || type == 7 ||
@@ -3737,7 +3737,7 @@ bool bhkCharacterController_CheckLayerPenetration(int type)
     return true;
 }
 
-// @f4 0x141d9dda0
+// @f4 0x141d9dda0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 namespace ns_notImplementedClosestPoints_bhkCharacterController {
 // Does nothing (an empty override or callback).
 void notImplementedClosestPoints_bhkCharacterController()
@@ -3745,7 +3745,7 @@ void notImplementedClosestPoints_bhkCharacterController()
 }
 }   // namespace ns_notImplementedClosestPoints_bhkCharacterController
 
-// @f4 0x141d9ddb0
+// @f4 0x141d9ddb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 namespace ns_nopClosestPoints_bhkCharacterController {
 // Does nothing (an empty override or callback).
 void nopClosestPoints_bhkCharacterController()
@@ -3753,7 +3753,7 @@ void nopClosestPoints_bhkCharacterController()
 }
 }   // namespace ns_nopClosestPoints_bhkCharacterController
 
-// @f4 0x141d9ddc0
+// @f4 0x141d9ddc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 namespace ns_notImplementedShapeCast_bhkCharacterController {
 // Does nothing (an empty override or callback).
 void notImplementedShapeCast_bhkCharacterController()
@@ -3761,13 +3761,13 @@ void notImplementedShapeCast_bhkCharacterController()
 }
 }   // namespace ns_notImplementedShapeCast_bhkCharacterController
 
-// @f4 0x141d9ddd0
+// @f4 0x141d9ddd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // Does nothing (an empty override or callback).
 void nopShapeCast_bhkCharacterController()
 {
 }
 
-// @f4 0x141d9dde0
+// @f4 0x141d9dde0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_bhkCharacterController {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -4157,7 +4157,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_bhkCharacterController
 
-// @f4 0x141d9e840
+// @f4 0x141d9e840  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -4255,7 +4255,7 @@ void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* quer
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController
 
-// @f4 0x141d9ea80
+// @f4 0x141d9ea80  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_bhkCharacterController {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -4481,7 +4481,7 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_bhkCharacterController
 
-// @f4 0x141d9edc0
+// @f4 0x141d9edc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -4493,7 +4493,7 @@ void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* objec
         hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141d9ee30
+// @f4 0x141d9ee30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_bhkCharacterController {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -5041,7 +5041,7 @@ void hknpCastShapeFuncs_castShapeConvex_bhkCharacterController(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_bhkCharacterController
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141d9fa00
+// @f4 0x141d9fa00  bshavok/bhkCharacterController.cpp:514
 namespace ns_bhkICharOrientationController_dtor {
 // src: RTTI
 class bhkICharOrientationController
@@ -5060,7 +5060,7 @@ void bhkICharOrientationController::bhkICharOrientationController_dtor()
 }
 }   // namespace ns_bhkICharOrientationController_dtor
 
-// @f4 0x141d9fa20
+// @f4 0x141d9fa20  bshavok/bhkCharacterController.cpp:518
 namespace ns_bhkICharOrientationController_UpdateSupportedImpl {
 class bhkICharOrientationController;
 
@@ -5070,7 +5070,7 @@ void bhkICharOrientationController_UpdateSupportedImpl(bhkICharOrientationContro
 }
 }   // namespace ns_bhkICharOrientationController_UpdateSupportedImpl
 
-// @f4 0x141d9fa30
+// @f4 0x141d9fa30  bshavok/bhkCharacterController.cpp:522
 namespace ns_bhkICharOrientationController_SetWorldImpl {
 class bhkICharOrientationController;
 
@@ -5080,7 +5080,7 @@ void bhkICharOrientationController_SetWorldImpl(bhkICharOrientationController* o
 }
 }   // namespace ns_bhkICharOrientationController_SetWorldImpl
 
-// @f4 0x141d9fa40
+// @f4 0x141d9fa40  bshavok/bhkCharacterController.cpp:525
 
 
 // src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -5089,7 +5089,7 @@ void bhkICharOrientationController::UpdateNoSimImpl()
 }
 
 
-// @f4 0x141d9fa50
+// @f4 0x141d9fa50  bshavok/bhkCharacterController.cpp:529
 namespace ns_bhkICharOrientationController_EnableNoSimImpl {
 class bhkICharOrientationController;
 
@@ -5099,7 +5099,7 @@ void bhkICharOrientationController_EnableNoSimImpl(bhkICharOrientationController
 }
 }   // namespace ns_bhkICharOrientationController_EnableNoSimImpl
 
-// @f4 0x141d9fa60
+// @f4 0x141d9fa60  bshavok/bhkCharacterController.cpp:456
 namespace ns_GetCharacterBumperLayer {
 struct Object;
 
@@ -5140,7 +5140,7 @@ bool GetCharacterBumperLayer(Object* areBumperLayer)
 }
 }   // namespace ns_GetCharacterBumperLayer
 
-// @f4 0x141da0650
+// @f4 0x141da0650  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
 // A reference-counted object the array keeps pointers to.
 struct bhkNPCollisionObject {
@@ -5187,7 +5187,7 @@ uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator(Objec
 }
 }   // namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
 
-// @f4 0x141da06c0
+// @f4 0x141da06c0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -5200,7 +5200,7 @@ uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController(uint64_t* value
     return hash;
 }
 
-// @f4 0x141da06e0
+// @f4 0x141da06e0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -5213,7 +5213,7 @@ uint32_t BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController(uin
 }
 }   // namespace ns_BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController
 
-// @f4 0x141da07b0
+// @f4 0x141da07b0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController {
 struct Node {
     uint64_t key;
@@ -5252,7 +5252,7 @@ bool Map::BSTScatterTableKernel_GetAt_bhkCharacterController(Node* apTable, uint
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController
 
-// @f4 0x141da0870
+// @f4 0x141da0870  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
@@ -5292,7 +5292,7 @@ void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
 
-// @f4 0x141da0930
+// @f4 0x141da0930  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSContainer {
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
 extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
@@ -5374,7 +5374,7 @@ void ScatterTableBase::KillTable(Deleter& aFunctor, bool abFreeMemory) {
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSContainer
 
-// @f4 0x141da0a40
+// @f4 0x141da0a40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -5449,7 +5449,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_DamageImpactData(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_NoOpPreviousValueFunctor
 
-// @f4 0x141da0bb0
+// @f4 0x141da0bb0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel {
 // Owner of the concurrent lookup table.  src: reasoned name — the routine reads a
 // table pointer at +0x20 and waits on the owner between lookup attempts.
@@ -5481,7 +5481,7 @@ void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel
 
-// @f4 0x141da0c40
+// @f4 0x141da0c40  bsmain/bsnodevisitation.h:284
 namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor {
 struct Node;
 struct Context;
@@ -5532,7 +5532,7 @@ int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apA
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor
 
-// @f4 0x141da0e00
+// @f4 0x141da0e00  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController {
 struct hkVector4
 {
@@ -5625,7 +5625,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(Collis
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController
 
-// @f4 0x141da0f80
+// @f4 0x141da0f80  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:276
 namespace ns_hknpBodyManager_getProperty_void {
 struct hknpBodyId
 {
@@ -5683,7 +5683,7 @@ T* hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 template void** hknpBodyManager::getProperty<void*>(hknpBodyId, unsigned short) const;
 }   // namespace ns_hknpBodyManager_getProperty_void
 
-// @f4 0x141da0ff0
+// @f4 0x141da0ff0  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_void {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
@@ -5725,7 +5725,7 @@ void hknpWorld::hknpWorld_setBodyProperty_void(hknpBodyId bodyId, unsigned short
 }
 }   // namespace ns_hknpWorld_setBodyProperty_void
 
-// @f4 0x141da1060
+// @f4 0x141da1060  Havok/physics/physics/dynamics/body/hknpBodyManager.inl:244
 namespace ns_hknpBodyManager_setProperty_void {
 // src: PC_PDB_2019 0x141da1060
 // Stores a pointer property for one body, creating or growing the property's buffer first when needed.
@@ -5847,7 +5847,7 @@ void hknpBodyManager::setProperty<void*>(hknpBodyId bodyId, unsigned short key, 
 }
 }   // namespace ns_hknpBodyManager_setProperty_void
 
-// @f4 0x141da1140
+// @f4 0x141da1140  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_hknpBody_ctor {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -5882,7 +5882,7 @@ void* BSScrapArray_hknpBody_ctor(BSScrapArray* array, uint32_t auiReserveSize)
 }
 }   // namespace ns_BSScrapArray_hknpBody_ctor
 
-// @f4 0x141da11b0
+// @f4 0x141da11b0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_bhkNPCollisionObject_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -5896,7 +5896,7 @@ InitializedOwner* BSScrapArray_NiPointer_bhkNPCollisionObject_ctor(InitializedOw
 }
 }   // namespace ns_BSScrapArray_NiPointer_bhkNPCollisionObject_ctor
 
-// @f4 0x141da11e0
+// @f4 0x141da11e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkCharacterMoveFinishEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -5912,7 +5912,7 @@ void* BSTArray_ctor_bhkCharacterMoveFinishEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_bhkCharacterMoveFinishEvent
 
-// @f4 0x141da1200
+// @f4 0x141da1200  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkCharacterStateChangeEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -5928,7 +5928,7 @@ void* BSTArray_ctor_bhkCharacterStateChangeEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_bhkCharacterStateChangeEvent
 
-// @f4 0x141da1220
+// @f4 0x141da1220  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkNonSupportContactEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -5944,7 +5944,7 @@ void* BSTArray_ctor_bhkNonSupportContactEvent(void* array)
 }
 }   // namespace ns_BSTArray_ctor_bhkNonSupportContactEvent
 
-// @f4 0x141da1240
+// @f4 0x141da1240  bscore/BSTArray.inl:56
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -5979,7 +5979,7 @@ void* BSTArray_hknpBody_BSScrapArrayAllocator_ctor(BSScrapArray* array, uint32_t
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_ctor
 
-// @f4 0x141da12b0
+// @f4 0x141da12b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -6002,7 +6002,7 @@ PointerListB* BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor
 
-// @f4 0x141da1300
+// @f4 0x141da1300  bscore/bstevent.h:126
 namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -6045,7 +6045,7 @@ LockedLists141DA1300::LockedLists141DA1300() : flag(false)
 }
 }   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_ctor
 
-// @f4 0x141da1370
+// @f4 0x141da1370  bscore/bstevent.h:126
 namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_ctor {
 struct ArrayStorage
 {
@@ -6112,7 +6112,7 @@ WorkLists* WorkLists::BSTEventSource_bhkCharacterStateChangeEvent_ctor()
 }
 }   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_ctor
 
-// @f4 0x141da13e0
+// @f4 0x141da13e0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_bhkNonSupportContactEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -6155,7 +6155,7 @@ LockedLists141DA13E0::LockedLists141DA13E0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_ctor
 
-// @f4 0x141da1690
+// @f4 0x141da1690  bshavok/bhkCharacterController.cpp:669
 namespace ns_FindCharacterWorldObjFunctor_ctor {
 // Initializes a BSTArrayBase's element count.  src: shared header note
 extern "C" void* BSTArrayBase_ctor(void* base);
@@ -6197,7 +6197,7 @@ void* ScrapArray_Init(BSScrapArrayAllocator* self)
 }
 }   // namespace ns_FindCharacterWorldObjFunctor_ctor
 
-// @f4 0x141da1710
+// @f4 0x141da1710  bshavok/bhkCharacterController.cpp:64
 namespace ns_bhkCharacterControllerShapeManager_ctor {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
 
@@ -6289,7 +6289,7 @@ bhkCharacterControllerShapeManager* bhkCharacterControllerShapeManager_ctor(bhkC
 }
 }   // namespace ns_bhkCharacterControllerShapeManager_ctor
 
-// @f4 0x141da1860
+// @f4 0x141da1860  bshavok/bhkNPCollisionObject.h:360
 namespace ns_bhkNPCollisionObjectUnlinked_ctor_bhkCharacterController {
 struct bhkNPCollisionObjectUnlinked
 {
@@ -6340,7 +6340,7 @@ void AllocatorArray::BSScrapArray_hknpBody_dtor()
 }
 }   // namespace ns_BSScrapArray_hknpBody_dtor
 
-// @f4 0x141da19d0
+// @f4 0x141da19d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharacterMoveFinishEvent {
 struct BSTEventSinkBhkCharacterMoveFinishEvent;  // BSTEventSink<bhkCharacterMoveFinishEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6365,7 +6365,7 @@ void BSTEventSinkBhkCharacterMoveFinishEventPtrArray::BSTArray_dtor_bhkCharacter
 }
 }   // namespace ns_BSTArray_dtor_bhkCharacterMoveFinishEvent
 
-// @f4 0x141da1a10
+// @f4 0x141da1a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharacterStateChangeEvent {
 struct BSTEventSinkBhkCharacterStateChangeEvent;  // BSTEventSink<bhkCharacterStateChangeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6390,7 +6390,7 @@ void BSTEventSinkBhkCharacterStateChangeEventPtrArray::BSTArray_dtor_bhkCharacte
 }
 }   // namespace ns_BSTArray_dtor_bhkCharacterStateChangeEvent
 
-// @f4 0x141da1a50
+// @f4 0x141da1a50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6415,7 +6415,7 @@ void BSTEventSinkBhkNonSupportContactEventPtrArray::BSTArray_dtor_bhkNonSupportC
 }
 }   // namespace ns_BSTArray_dtor_bhkNonSupportContactEvent
 
-// @f4 0x141da1a90
+// @f4 0x141da1a90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -6441,7 +6441,7 @@ void AllocatorArray::BSTArray_hknpBody_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_dtor
 
-// @f4 0x141da1ac0
+// @f4 0x141da1ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor {
 class ScrapHeap;
 
@@ -6632,7 +6632,7 @@ void BSTEventSource_bhkNonSupportContactEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_dtor
 
-// @f4 0x141da1d50
+// @f4 0x141da1d50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DamageImpactData {
 struct Entry {
     void* value;
@@ -6685,7 +6685,7 @@ void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_DamageImpactData
 
-// @f4 0x141da1eb0
+// @f4 0x141da1eb0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
@@ -6704,7 +6704,7 @@ void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141da1f10
+// @f4 0x141da1f10  Havok/common/base/types/hkrefptr.inl:61
 struct hkRefPtr_hknpCapsuleShape_dtor_Object {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -6731,7 +6731,7 @@ void hkRefPtr_hknpCapsuleShape_dtor(hkRefPtr_hknpCapsuleShape_dtor_Object** poin
     *pointer = 0;
 }
 
-// @f4 0x141da1f70
+// @f4 0x141da1f70  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpCharacterStateManager_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
@@ -6752,7 +6752,7 @@ void hkRefPtr_hknpCharacterStateManager_dtor(SharedObject** slot)
 }
 }   // namespace ns_hkRefPtr_hknpCharacterStateManager_dtor
 
-// @f4 0x141da1fd0
+// @f4 0x141da1fd0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpConvexShape_dtor_bhkCharacterController {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
@@ -6833,7 +6833,7 @@ void bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager_dtor
 }
 }   // namespace ns_bhkCharacterControllerShapeManager_dtor
 
-// @f4 0x141da21c0
+// @f4 0x141da21c0  bshavok/bhkCharacterController.h:135
 namespace ns_DamageImpactData_operator_new {
 class MemoryManager;
 
@@ -6852,7 +6852,7 @@ void* DamageImpactData_operator_new(size_t blocksize)
 }
 }   // namespace ns_DamageImpactData_operator_new
 
-// @f4 0x141da2210
+// @f4 0x141da2210  bshavok/bhkQuadOrientationController.h:26
 namespace ns_bhkQuadOrientationController_operator_new {
 class MemoryManager;
 
@@ -6871,7 +6871,7 @@ void* bhkQuadOrientationController_operator_new(size_t blocksize)
 }
 }   // namespace ns_bhkQuadOrientationController_operator_new
 
-// @f4 0x141da2270
+// @f4 0x141da2270  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterState.h:49
 namespace ns_hknpCharacterState_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -6957,7 +6957,7 @@ void* hknpCharacterState_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpCharacterState_operator_new
 
-// @f4 0x141da22a0
+// @f4 0x141da22a0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.h:25
 namespace ns_hknpCharacterStateManager_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -7043,7 +7043,7 @@ void* hknpCharacterStateManager_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpCharacterStateManager_operator_new
 
-// @f4 0x141da22d0
+// @f4 0x141da22d0  bshavok/bhkCharacterController.h:135
 namespace ns_DamageImpactData_operator_delete {
 class MemoryManager;
 
@@ -7062,7 +7062,7 @@ void DamageImpactData_operator_delete(void* ptr)
 }
 }   // namespace ns_DamageImpactData_operator_delete
 
-// @f4 0x141da2310
+// @f4 0x141da2310  bshavok/bhkCharacterController.h:474
 namespace ns_bhkCharacterController_operator_delete {
 class MemoryManager;
 
@@ -7081,7 +7081,7 @@ void bhkCharacterController_operator_delete(void* ptr)
 }
 }   // namespace ns_bhkCharacterController_operator_delete
 
-// @f4 0x141da2350
+// @f4 0x141da2350  bshavok/bhkCharacterController.h:171
 namespace ns_bhkCharacterControllerCinfo_operator_delete {
 class MemoryManager;
 
@@ -7100,7 +7100,7 @@ void bhkCharacterControllerCinfo_operator_delete(void* ptr)
 }
 }   // namespace ns_bhkCharacterControllerCinfo_operator_delete
 
-// @f4 0x141da2390
+// @f4 0x141da2390  bshavok/bhkCharacterController.h:150
 namespace ns_hknpBSMoveLimitModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -7189,7 +7189,7 @@ void hknpBSMoveLimitModifier_operator_delete(void* p)
 }
 }   // namespace ns_hknpBSMoveLimitModifier_operator_delete
 
-// @f4 0x141da23d0
+// @f4 0x141da23d0  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterState.h:49
 namespace ns_hknpCharacterState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -7242,7 +7242,7 @@ void IndexedObject::hknpCharacterState_operator_delete(size_t nbytes)
 }
 }   // namespace ns_hknpCharacterState_operator_delete
 
-// @f4 0x141da2420
+// @f4 0x141da2420  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign {
 void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject* e)
 {
@@ -7269,7 +7269,7 @@ void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject
 }
 }   // namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign
 
-// @f4 0x141da24b0
+// @f4 0x141da24b0  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7294,7 +7294,7 @@ void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, Sha
     *slot = object;
 }
 
-// @f4 0x141da2540
+// @f4 0x141da2540  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7319,7 +7319,7 @@ void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObjec
     *slot = object;
 }
 
-// @f4 0x141da25d0
+// @f4 0x141da25d0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController {
 struct hkReferencedObject {
     virtual void Unk_00();
@@ -7374,7 +7374,7 @@ void hkRefPtr_hknpShape_operator_assign_bhkCharacterController(RefPtr* self, Ref
 }
 }   // namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController
 
-// @f4 0x141da2890
+// @f4 0x141da2890  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject {
 struct Arg2;
 class NiRefObject;
@@ -7420,7 +7420,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject
 
-// @f4 0x141da28f0
+// @f4 0x141da28f0  bshavok/bhkCharacterController.cpp:679
 namespace ns_FindCharacterWorldObjFunctor_operator_call {
 // src: PC_PDB_2019 0x141da28f0
 
@@ -7836,7 +7836,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCharacterState_scalar_deleting_dtor
 
-// @f4 0x141da2df0
+// @f4 0x141da2df0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add {
 // bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
 // types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
@@ -8020,7 +8020,7 @@ class bhkNPCollisionObject : public NiRefObject {
 template uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(const NiPointer<bhkNPCollisionObject>&);
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add
 
-// @f4 0x141da2e80
+// @f4 0x141da2e80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -8046,7 +8046,7 @@ uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUn
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
 
-// @f4 0x141da2ee0
+// @f4 0x141da2ee0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -8063,7 +8063,7 @@ void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t self,uint32
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData
 
-// @f4 0x141da2f90
+// @f4 0x141da2f90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharacterMoveFinishEvent {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -8082,7 +8082,7 @@ void BSTArray_Clear_bhkCharacterMoveFinishEvent(BGSKeywordPtrArray* array, bool 
 }
 }   // namespace ns_BSTArray_Clear_bhkCharacterMoveFinishEvent
 
-// @f4 0x141da2fc0
+// @f4 0x141da2fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkNonSupportContactEvent {
 struct Object;
 
@@ -8108,7 +8108,7 @@ void BSTArray_Clear_bhkNonSupportContactEvent(Object* apArg1, unsigned char abFr
 }
 }   // namespace ns_BSTArray_Clear_bhkNonSupportContactEvent
 
-// @f4 0x141da2ff0
+// @f4 0x141da2ff0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear {
 struct Object;
 
@@ -8135,7 +8135,7 @@ void BSTArray_hknpBody_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear
 
-// @f4 0x141da3020
+// @f4 0x141da3020  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear {
 struct Object;
 struct Object2;
@@ -8202,7 +8202,7 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear(Object*
 }
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear
 
-// @f4 0x141da3110
+// @f4 0x141da3110  bshavok/bhkCharacterController.cpp:196
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_bhkCharacterControllerShapeManager_CreatePencilShape {
@@ -8549,7 +8549,7 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141da3d80
+// @f4 0x141da3d80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -8566,7 +8566,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData
 
-// @f4 0x141da3e00
+// @f4 0x141da3e00  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
 
 
@@ -8601,7 +8601,7 @@ void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructI
 }
 }   // namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator
 
-// @f4 0x141da3ed0
+// @f4 0x141da3ed0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2 {
 struct HashTable
 {
@@ -8636,7 +8636,7 @@ HashNode* BSTScatterTableKernel_GetAt_bhkCharacterController_2(HashTable* table,
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2
 
-// @f4 0x141da3f50
+// @f4 0x141da3f50  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_DamageImpactData {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -8689,7 +8689,7 @@ bool BSTScatterTableBase_GetAtImpl_DamageImpactData(HashTable *table, const void
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DamageImpactData
 
-// @f4 0x141da4480
+// @f4 0x141da4480  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DamageImpactData {
 template <class K, class V, class S>
 struct BSTScatterTableEntry {
@@ -8736,7 +8736,7 @@ ImpactTraits::EntryType* BSTScatterTableKernel<ImpactTraits>::GetNewEntry(EntryT
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DamageImpactData
 
-// @f4 0x141da4880
+// @f4 0x141da4880  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController {
 // Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
@@ -8750,7 +8750,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacter
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController
 
-// @f4 0x141da4900
+// @f4 0x141da4900  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_bhkCharacterControllerShapeManager {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkCharacterControllerShapeManager[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
@@ -8765,7 +8765,7 @@ void BSTSingletonSDM_InitSDM_bhkCharacterControllerShapeManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_bhkCharacterControllerShapeManager
 
-// @f4 0x141da4960
+// @f4 0x141da4960  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_bhkCharacterControllerShapeManager {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkCharacterControllerShapeManager[];
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
@@ -8780,7 +8780,7 @@ void BSTSingletonSDMBase_InitSDM_bhkCharacterControllerShapeManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkCharacterControllerShapeManager
 
-// @f4 0x141da49c0
+// @f4 0x141da49c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve {
 struct StackObj20
 {
@@ -8808,7 +8808,7 @@ void BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve(Object* apArg1, int 
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x141da4a50
+// @f4 0x141da4a50  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_bhkCharacterControllerShapeManager {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
 void bhkCharacterControllerShapeManager_dtor(void*);
@@ -8823,7 +8823,7 @@ void BSTSingletonSDM_KillSDM_bhkCharacterControllerShapeManager()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_bhkCharacterControllerShapeManager
 
-// @f4 0x141da4a80
+// @f4 0x141da4a80  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_bhkCharacterControllerShapeManager {
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
 void bhkCharacterControllerShapeManager_dtor(void*);
@@ -8838,14 +8838,14 @@ void BSTSingletonSDMBase_KillSDM_bhkCharacterControllerShapeManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkCharacterControllerShapeManager
 
-// @f4 0x141da4ab0
+// @f4 0x141da4ab0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DamageImpactData {
 // Empty stub: returns immediately without touching any state.
 void BSTScatterTableKernel_NoOpFunctor_DamageImpactData() {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DamageImpactData
 
-// @f4 0x141da4ac0
+// @f4 0x141da4ac0  bshavok/bhkCharacterController.h:294
 namespace ns_bhkCharacterControllerCinfo_QAVObject {
 class EnchantmentItem;
 
@@ -8868,7 +8868,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::bhkCharacterControllerCinfo_QAVO
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QAVObject
 
-// @f4 0x141da4ad0
+// @f4 0x141da4ad0  bshavok/bhkCharacterController.h:204
 namespace ns_bhkCharacterControllerCinfo_QAcrobatics {
 // Unknown class; bhkCharacterControllerCinfo_QAcrobatics returns the float stored at offset 0x20.  src: placeholder
 struct bhkCharacterControllerCinfo
@@ -8891,7 +8891,7 @@ float bhkCharacterControllerCinfo::QAcrobatics()
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QAcrobatics
 
-// @f4 0x141da4ae0
+// @f4 0x141da4ae0  bshavok/bhkCharacterController.inl:16
 namespace ns_bhkCharacterController_QActorHeight {
 struct bhkCharacterController;
 
@@ -8909,7 +8909,7 @@ float bhkCharacterController::QActorHeight()
 }
 }   // namespace ns_bhkCharacterController_QActorHeight
 
-// @f4 0x141da4af0
+// @f4 0x141da4af0  bshavok/bhkCharacterController.h:320
 struct Record
 {
     unsigned __int64 unk00;
@@ -8931,7 +8931,7 @@ float bhkCharacterControllerCinfo_QActorHeight(const Record* record)
     return record->value;
 }
 
-// @f4 0x141da4b00
+// @f4 0x141da4b00  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_bhkCharacterControllerShapeManager[];
 
@@ -8941,7 +8941,7 @@ void* BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer
 
-// @f4 0x141da4b10
+// @f4 0x141da4b10  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer_cBuffer[];
 
@@ -8951,7 +8951,7 @@ void* BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer
 
-// @f4 0x141da4b20
+// @f4 0x141da4b20  bshavok/bhkCharacterController.inl:116
 namespace ns_bhkCharacterController_QBumpedForce {
 struct bhkCharacterController;
 
@@ -8969,7 +8969,7 @@ float bhkCharacterController::QBumpedForce()
 }
 }   // namespace ns_bhkCharacterController_QBumpedForce
 
-// @f4 0x141da4b30
+// @f4 0x141da4b30  bshavok/bhkCharacterController.cpp:673
 namespace ns_FindCharacterWorldObjFunctor_QBumper {
 class bhkNPCollisionObject;
 // Stand-in for the object whose layout is not yet in the shared headers:
@@ -9021,7 +9021,7 @@ void * FindCharacterWorldObjFunctor::FindCharacterWorldObjFunctor_QBumper()
 }
 }   // namespace ns_FindCharacterWorldObjFunctor_QBumper
 
-// @f4 0x141da4b40
+// @f4 0x141da4b40  bshavok/bhkCharacterController.h:930
 namespace ns_bhkCharacterController_QBumperMaterial {
 extern unsigned int bhkCharacterController_uiBumperMaterialIDS;
 unsigned int bhkCharacterController_QBumperMaterial()
@@ -9030,7 +9030,7 @@ unsigned int bhkCharacterController_QBumperMaterial()
 }
 }   // namespace ns_bhkCharacterController_QBumperMaterial
 
-// @f4 0x141da4b50
+// @f4 0x141da4b50  bshavok/bhkCharacterController.h:325
 namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter {
 struct bhkCharacterControllerCinfo;
 
@@ -9048,7 +9048,7 @@ int bhkCharacterControllerCinfo::QCalculateRotationCenter()
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter
 
-// @f4 0x141da4b60
+// @f4 0x141da4b60  bshavok/bhkCharacterController.h:316
 namespace ns_bhkCharacterControllerCinfo_QCenter {
 // Object whose stored float this getter returns; fields named at their offsets.
 struct bhkCharacterControllerCinfo {
@@ -9076,7 +9076,7 @@ float bhkCharacterControllerCinfo::QCenter() const
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCenter
 
-// @f4 0x141da4b70
+// @f4 0x141da4b70  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_uint_float {
 struct Object;
 
@@ -9094,7 +9094,7 @@ void BSTHashMapBase_QContainsKey_uint_float(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_uint_float
 
-// @f4 0x141da4b80
+// @f4 0x141da4b80  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_float_BSTScatterTableHeapAllocator {
 struct BSTScatterTableEntryUnsignedFloat {
     uint32_t key;
@@ -9133,7 +9133,7 @@ bool BSTScatterTableKernelUnsignedFloat::QContainsKey(BSTScatterTableEntryUnsign
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_float_BSTScatterTableHeapAllocator
 
-// @f4 0x141da4bd0
+// @f4 0x141da4bd0  bscore/BSTScatterTable.h:1138
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct BSTScatterTableEntry_uint_float_8 {
@@ -9174,7 +9174,7 @@ bool BSTScatterTableBase_uint_float_8::QContainsKeyImpl(const uint32_t& aKey) co
     return result ? true : false;
 }
 
-// @f4 0x141da4e10
+// @f4 0x141da4e10  bshavok/bhkCharacterController.h:620
 namespace ns_bhkCharacterController_QUseZ {
 // src: PC_PDB_2019 0x141da4e10
 // bhkCharacterController::QUseZ
@@ -9213,7 +9213,7 @@ bool bhkCharacterController::QUseZ() const
 }
 }   // namespace ns_bhkCharacterController_QUseZ
 
-// @f4 0x141da4e30
+// @f4 0x141da4e30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_DamageImpactData {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
@@ -9368,7 +9368,7 @@ typedef BSTScatterTableTraits<bhkNPCollisionObject*, DamageImpactData*, BSTScatt
 template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_DamageImpactData
 
-// @f4 0x141da4f40
+// @f4 0x141da4f40  bscore/bsthashmap.h:410
 namespace ns_BSTHashMapBase_RemoveAt_float_BSTScatterTableBase {
 struct Object;
 
@@ -9387,7 +9387,7 @@ void* BSTHashMapBase_RemoveAt_float_BSTScatterTableBase(Object* apArg1, void* ap
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_float_BSTScatterTableBase
 
-// @f4 0x141da4f80
+// @f4 0x141da4f80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_bhkNPCollisionObject {
 extern "C" bool BSTArrayBase_SetAllocSize(void* self, void* functor, unsigned int n, unsigned int allocSize, unsigned int elemSize);
 extern "C" char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -9418,7 +9418,7 @@ bool BSTArray::SetAllocSize(unsigned int aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_bhkNPCollisionObject
 
-// @f4 0x141da4fd0
+// @f4 0x141da4fd0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint64_t key;
@@ -9475,7 +9475,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
 
-// @f4 0x141da5120
+// @f4 0x141da5120  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
 // Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
 // insertion succeeds.
@@ -9523,7 +9523,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
 
-// @f4 0x141da5290
+// @f4 0x141da5290  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpBSMaterial_pushBack {
 extern void* hknpBSMaterial_vftable;
 
@@ -9572,7 +9572,7 @@ void hkArrayBase_hknpBSMaterial_pushBack(hknpBSMaterialTable* table, void* alloc
 }
 }   // namespace ns_hkArrayBase_hknpBSMaterial_pushBack
 
-// @f4 0x141da5300
+// @f4 0x141da5300  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpShapeInstance_reserve {
 struct HashTable
 {
@@ -9602,12 +9602,12 @@ HashSlot* hkArrayBase_hknpShapeInstance_reserve(HashTable* table, HashSlot* slot
 }
 }   // namespace ns_hkArrayBase_hknpShapeInstance_reserve
 
-// @f4 0x141da5510
+// @f4 0x141da5510  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterState.h:61
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterState_enterState() {
 }
 
-// @f4 0x141da5520
+// @f4 0x141da5520  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_bhkNPCollisionObject_getPtr {
 // src: PC_PDB_2019 0x141da5520  bhkNPCollisionObject* NiPointer<bhkNPCollisionObject>::getPtr() const
 struct NiPointer_bhkNPCollisionObject_getPtr
@@ -9622,12 +9622,12 @@ void* NiPointer_bhkNPCollisionObject_getPtr::getPtr() const
 }
 }   // namespace ns_NiPointer_bhkNPCollisionObject_getPtr
 
-// @f4 0x141da5530
+// @f4 0x141da5530  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterState.h:64
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterState_leaveState() {
 }
 
-// @f4 0x141da5540
+// @f4 0x141da5540  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack {
 extern void* hkContainerHeapAllocator_s_alloc;
 extern void* hknpBSMaterial_vftable;
@@ -9677,7 +9677,7 @@ void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hknpBSMaterialTabl
 }
 }   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141da55c0
+// @f4 0x141da55c0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -9719,7 +9719,7 @@ void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(bhkCharacterState** 
 }
 }   // namespace ns_hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount
 
-// @f4 0x141da5630
+// @f4 0x141da5630  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize {
 // A four-float SIMD vector whose last lane can also hold a packed integer.
 union hkVector4f {
@@ -9843,7 +9843,7 @@ void ShapeInstanceArray::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setS
 }
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize
 
-// @f4 0x142af7b20
+// @f4 0x142af7b20  bshavok/bhkCharacterController.cpp:1211
 namespace ns_init_bhkCharacterController_DownVecSC {
 extern __m128 xmm_00000000bf8000000000000000000000;
 extern __m128 bhkCharacterController_DownVecSC;
@@ -9854,7 +9854,7 @@ void init_bhkCharacterController_DownVecSC() {
 }
 }   // namespace ns_init_bhkCharacterController_DownVecSC
 
-// @f4 0x142af7b30
+// @f4 0x142af7b30  bshavok/bhkCharacterController.cpp:1210
 namespace ns_init_bhkCharacterController_UpVecSC {
 extern __m128 xmm_000000003f8000000000000000000000;
 extern __m128 bhkCharacterController_UpVecSC;
@@ -9865,7 +9865,7 @@ void init_bhkCharacterController_UpVecSC() {
 }
 }   // namespace ns_init_bhkCharacterController_UpVecSC
 
-// @f4 0x142af7b40
+// @f4 0x142af7b40  bshavok/bhkCharacterController.cpp:1213
 namespace ns_init_bhkCharacterController_bUseCharacterRBS {
 class Setting;
 
@@ -9897,7 +9897,7 @@ void InitINISetting_bUseCharacterRB_HAVOK()
 }
 }   // namespace ns_init_bhkCharacterController_bUseCharacterRBS
 
-// @f4 0x142af7c10
+// @f4 0x142af7c10  bshavok/bhkCharacterController.cpp:547
 namespace ns_init_bhkCharacterControllerCinfo_spDefaultConvexShape {
 void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape();
 void atexit_atonexit(void (*cleanup)());
@@ -9909,7 +9909,7 @@ void init_bhkCharacterControllerCinfo_spDefaultConvexShape()
 }
 }   // namespace ns_init_bhkCharacterControllerCinfo_spDefaultConvexShape
 
-// @f4 0x142af7c20
+// @f4 0x142af7c20  bshavok/bhkCharacterController.cpp:451
 extern __m128 xmm_00000000000000003f8000003f800000;
 extern __m128 CharNonVertSC;
 
@@ -9918,7 +9918,7 @@ void init_CharNonVertSC() {
     CharNonVertSC = xmm_00000000000000003f8000003f800000;
 }
 
-// @f4 0x142af7c30
+// @f4 0x142af7c30  bshavok/bhkCharacterController.cpp:715
 namespace ns_init_bAllowCharacterBumper {
 class Setting;
 
@@ -9950,7 +9950,7 @@ void InitINISetting_bAllowCharacterBumper_HAVOK()
 }
 }   // namespace ns_init_bAllowCharacterBumper
 
-// @f4 0x142af7c90
+// @f4 0x142af7c90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterController {
 extern float fHk2BSScaleSC_bhkCharacterController;
 extern float fBS2HkScaleSC_bhkCharacterController;
@@ -9962,7 +9962,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterController()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterController
 
-// @f4 0x142af7cb0
+// @f4 0x142af7cb0  bshavok/bhkCharacterController.cpp:446
 namespace ns_init_fCheckDistanceSC {
 extern float fBS2HkScaleSC_bhkCharacterController;
 extern float fCheckDistanceSC;
@@ -9974,7 +9974,7 @@ void init_fCheckDistanceSC()
 }
 }   // namespace ns_init_fCheckDistanceSC
 
-// @f4 0x142af7e20
+// @f4 0x142af7e20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterController {
 extern float fBS2HkScaleSC_bhkCharacterController;
 extern float vBS2HkScaleSC_bhkCharacterController;
@@ -9989,7 +9989,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterController()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharacterController
 
-// @f4 0x142af7e50
+// @f4 0x142af7e50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkCharacterController {
 extern float fHk2BSScaleSC_bhkCharacterController;
 extern float vHk2BSScaleSC_bhkCharacterController;

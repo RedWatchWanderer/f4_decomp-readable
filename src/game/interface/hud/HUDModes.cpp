@@ -11,7 +11,7 @@
 #include "shared/StringHandle.h"
 #include "types/HUDModeType.h"
 
-// @f4 0x140a4ede0
+// @f4 0x140a4ede0  game/interface/hud/HUDModes.cpp:512
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -29,7 +29,7 @@ bool ContainsHUDMode(PointerArray* array, void** key) {
     return index != -1;
 }
 
-// @f4 0x140a4ee40
+// @f4 0x140a4ee40  game/interface/hud/HUDModes.cpp:517
 namespace ns_GetTopMode {
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void atexit_atonexit(void* self);
@@ -62,7 +62,7 @@ extern "C" void* GetTopMode(Cls* arModesA)
 }
 }   // namespace ns_GetTopMode
 
-// @f4 0x140a4eeb0
+// @f4 0x140a4eeb0  game/interface/hud/HUDModes.cpp:483
 namespace ns_HUDModes_ctor {
 // The allocator constructor at 0x141b10fd0: clears the block pointer and capacity.  src: shared header note
 extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator);
@@ -90,7 +90,7 @@ void* InitArrayHolder(ArrayHolder* self)
 }
 }   // namespace ns_HUDModes_ctor
 
-// @f4 0x140a4f4a0
+// @f4 0x140a4f4a0  game/interface/hud/HUDModes.cpp:556
 namespace ns_nsHUDModes_GetCharGenHUDMode {
 class BSFixedString
 {
@@ -146,7 +146,7 @@ HUDModeType const& nsHUDModes::GetCharGenHUDMode(unsigned int aModeIndex)
 }
 }   // namespace ns_nsHUDModes_GetCharGenHUDMode
 
-// @f4 0x140a4f520
+// @f4 0x140a4f520  game/interface/hud/HUDModes.cpp:465
 namespace ns_nsHUDModes_QHealthMeterModesA {
 extern int HealthMeterModesSC_NumHUDModes;
 extern int HealthMeterModesSC_ePowerArmorHUDVisibilityRule;
@@ -167,7 +167,7 @@ void* nsHUDModes_QHealthMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QHealthMeterModesA
 
-// @f4 0x140a4f570
+// @f4 0x140a4f570  game/interface/hud/HUDModes.cpp:451
 namespace ns_nsHUDModes_QActionPointsMeterModesA {
 extern int ActionPointsMeterModesSC_NumHUDModes;
 extern int ActionPointsMeterModesSC_ePowerArmorHUDVisibilityRule;
@@ -188,7 +188,7 @@ void* nsHUDModes_QActionPointsMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QActionPointsMeterModesA
 
-// @f4 0x140a4f5c0
+// @f4 0x140a4f5c0  game/interface/hud/HUDModes.cpp:452
 namespace ns_nsHUDModes_QActiveEffectsWidgetModesA {
 extern unsigned char pActiveEffectsWidgetModesA[];
 extern void* ActiveEffectsWidgetModesSC;
@@ -206,7 +206,7 @@ void* nsHUDModes_QActiveEffectsWidgetModesA()
 }
 }   // namespace ns_nsHUDModes_QActiveEffectsWidgetModesA
 
-// @f4 0x140a4f600
+// @f4 0x140a4f600  game/interface/hud/HUDModes.cpp:453
 namespace ns_nsHUDModes_QAmmoTextModesA {
 extern int AmmoTextModesSC_NumHUDModes;
 extern int AmmoTextModesSC_ePowerArmorHUDVisibilityRule;
@@ -227,7 +227,7 @@ void* nsHUDModes_QAmmoTextModesA()
 }
 }   // namespace ns_nsHUDModes_QAmmoTextModesA
 
-// @f4 0x140a4f650
+// @f4 0x140a4f650  game/interface/hud/HUDModes.cpp:454
 namespace ns_nsHUDModes_QCompassModesA {
 extern int CompassModesSC_NumHUDModes;
 extern int CompassModesSC_ePowerArmorHUDVisibilityRule;
@@ -248,7 +248,7 @@ void* nsHUDModes_QCompassModesA()
 }
 }   // namespace ns_nsHUDModes_QCompassModesA
 
-// @f4 0x140a4f6a0
+// @f4 0x140a4f6a0  game/interface/hud/HUDModes.cpp:455
 namespace ns_nsHUDModes_QCritMeterModesA {
 extern unsigned char pCritMeterModesA[];
 extern void* CritMeterModesSC;
@@ -266,7 +266,7 @@ void* nsHUDModes_QCritMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QCritMeterModesA
 
-// @f4 0x140a4f6e0
+// @f4 0x140a4f6e0  game/interface/hud/HUDModes.cpp:456
 namespace ns_nsHUDModes_QCrosshairModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -291,7 +291,7 @@ HUDModeInitParams* nsHUDModes_QCrosshairModesA()
 }
 }   // namespace ns_nsHUDModes_QCrosshairModesA
 
-// @f4 0x140a4f720
+// @f4 0x140a4f720  game/interface/hud/HUDModes.cpp:457
 namespace ns_nsHUDModes_QDefaultModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -316,7 +316,7 @@ HUDModeInitParams* nsHUDModes_QDefaultModesA()
 }
 }   // namespace ns_nsHUDModes_QDefaultModesA
 
-// @f4 0x140a4f760
+// @f4 0x140a4f760  game/interface/hud/HUDModes.cpp:458
 namespace ns_nsHUDModes_QDirectionalHitIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -341,7 +341,7 @@ HUDModeInitParams* nsHUDModes_QDirectionalHitIndicatorsModesA()
 }
 }   // namespace ns_nsHUDModes_QDirectionalHitIndicatorsModesA
 
-// @f4 0x140a4f7a0
+// @f4 0x140a4f7a0  game/interface/hud/HUDModes.cpp:459
 namespace ns_nsHUDModes_QEnemyHealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -367,7 +367,7 @@ HUDModeInitParams* nsHUDModes_QEnemyHealthMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QEnemyHealthMeterModesA
 
-// @f4 0x140a4f7e0
+// @f4 0x140a4f7e0  game/interface/hud/HUDModes.cpp:460
 namespace ns_nsHUDModes_QExperienceMeterModesA {
 extern unsigned char pExperienceMeterModesA[];
 extern void* ExperienceMeterModesSC;
@@ -385,7 +385,7 @@ void* nsHUDModes_QExperienceMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QExperienceMeterModesA
 
-// @f4 0x140a4f820
+// @f4 0x140a4f820  game/interface/hud/HUDModes.cpp:461
 namespace ns_nsHUDModes_QExplosiveIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -411,7 +411,7 @@ HUDModeInitParams* nsHUDModes_QExplosiveIndicatorsModesA()
 }
 }   // namespace ns_nsHUDModes_QExplosiveIndicatorsModesA
 
-// @f4 0x140a4f860
+// @f4 0x140a4f860  game/interface/hud/HUDModes.cpp:462
 namespace ns_nsHUDModes_QExplosiveAmmoTextModesA {
 extern unsigned char pExplosiveAmmoTextModesA[];
 extern void* ExplosiveAmmoTextModesSC;
@@ -429,7 +429,7 @@ void* nsHUDModes_QExplosiveAmmoTextModesA()
 }
 }   // namespace ns_nsHUDModes_QExplosiveAmmoTextModesA
 
-// @f4 0x140a4f8a0
+// @f4 0x140a4f8a0  game/interface/hud/HUDModes.cpp:463
 namespace ns_nsHUDModes_QFQMModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -455,7 +455,7 @@ HUDModeInitParams* nsHUDModes_QFQMModesA()
 }
 }   // namespace ns_nsHUDModes_QFQMModesA
 
-// @f4 0x140a4f8e0
+// @f4 0x140a4f8e0  game/interface/hud/HUDModes.cpp:464
 namespace ns_nsHUDModes_QFlashLightWidgetModesA {
 extern int FlashLightWidgetModesSC_NumHUDModes;
 extern int FlashLightWidgetModesSC_ePowerArmorHUDVisibilityRule;
@@ -476,7 +476,7 @@ void* nsHUDModes_QFlashLightWidgetModesA()
 }
 }   // namespace ns_nsHUDModes_QFlashLightWidgetModesA
 
-// @f4 0x140a4f930
+// @f4 0x140a4f930  game/interface/hud/HUDModes.cpp:466
 namespace ns_nsHUDModes_QHitIndicatorModesA {
 extern unsigned char pHitIndicatorModesA[];
 extern void* HitIndicatorModesSC;
@@ -494,7 +494,7 @@ void* nsHUDModes_QHitIndicatorModesA()
 }
 }   // namespace ns_nsHUDModes_QHitIndicatorModesA
 
-// @f4 0x140a4f970
+// @f4 0x140a4f970  game/interface/hud/HUDModes.cpp:467
 namespace ns_nsHUDModes_QLocationTextModesA {
 extern unsigned char pLocationTextModesA[];
 extern void* LocationTextModesSC;
@@ -512,7 +512,7 @@ void* nsHUDModes_QLocationTextModesA()
 }
 }   // namespace ns_nsHUDModes_QLocationTextModesA
 
-// @f4 0x140a4f9b0
+// @f4 0x140a4f9b0  game/interface/hud/HUDModes.cpp:468
 namespace ns_nsHUDModes_QMessagesModesA {
 extern unsigned char pMessagesModesA[];
 extern void* MessagesModesSC;
@@ -530,7 +530,7 @@ void* nsHUDModes_QMessagesModesA()
 }
 }   // namespace ns_nsHUDModes_QMessagesModesA
 
-// @f4 0x140a4f9f0
+// @f4 0x140a4f9f0  game/interface/hud/HUDModes.cpp:469
 namespace ns_nsHUDModes_QPowerArmorGeometryModesA {
 extern int PowerArmorGeometryModesSC_NumHUDModes;
 extern int PowerArmorGeometryModesSC_ePowerArmorHUDVisibilityRule;
@@ -551,7 +551,7 @@ void* nsHUDModes_QPowerArmorGeometryModesA()
 }
 }   // namespace ns_nsHUDModes_QPowerArmorGeometryModesA
 
-// @f4 0x140a4fa40
+// @f4 0x140a4fa40  game/interface/hud/HUDModes.cpp:471
 namespace ns_nsHUDModes_QQuestUpdateModesA {
 extern unsigned char pQuestUpdateModesA[];
 extern void* QuestUpdateModesSC;
@@ -569,7 +569,7 @@ void* nsHUDModes_QQuestUpdateModesA()
 }
 }   // namespace ns_nsHUDModes_QQuestUpdateModesA
 
-// @f4 0x140a4fa80
+// @f4 0x140a4fa80  game/interface/hud/HUDModes.cpp:470
 namespace ns_nsHUDModes_QPerkVaultBoyModesA {
 extern unsigned char pPerkVaultBoyModesA[];
 extern void* PerkVaultBoyModesSC;
@@ -587,7 +587,7 @@ void* nsHUDModes_QPerkVaultBoyModesA()
 }
 }   // namespace ns_nsHUDModes_QPerkVaultBoyModesA
 
-// @f4 0x140a4fac0
+// @f4 0x140a4fac0  game/interface/hud/HUDModes.cpp:472
 namespace ns_nsHUDModes_QRadiationMeterModesA {
 extern int RadiationMeterModesSC_NumHUDModes;
 extern int RadiationMeterModesSC_ePowerArmorHUDVisibilityRule;
@@ -608,7 +608,7 @@ void* nsHUDModes_QRadiationMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QRadiationMeterModesA
 
-// @f4 0x140a4fb10
+// @f4 0x140a4fb10  game/interface/hud/HUDModes.cpp:473
 namespace ns_nsHUDModes_QActivatePromptModesA {
 // Returns the static ten-entry table descriptor, filling it on first use.
 // src: reasoned name unknown; kept as the placeholder.
@@ -633,7 +633,7 @@ HUDModeInitParams* nsHUDModes_QActivatePromptModesA()
 }
 }   // namespace ns_nsHUDModes_QActivatePromptModesA
 
-// @f4 0x140a4fb50
+// @f4 0x140a4fb50  game/interface/hud/HUDModes.cpp:474
 namespace ns_nsHUDModes_QStealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
 struct HUDModeInitParams {
@@ -659,7 +659,7 @@ HUDModeInitParams* nsHUDModes_QStealthMeterModesA()
 }
 }   // namespace ns_nsHUDModes_QStealthMeterModesA
 
-// @f4 0x140a4fb90
+// @f4 0x140a4fb90  game/interface/hud/HUDModes.cpp:475
 namespace ns_nsHUDModes_QSubtitlesModesA {
 extern unsigned char pSubtitlesModesA[];
 extern void* SubtitlesModesSC;
@@ -677,7 +677,7 @@ void* nsHUDModes_QSubtitlesModesA()
 }
 }   // namespace ns_nsHUDModes_QSubtitlesModesA
 
-// @f4 0x140a4fbd0
+// @f4 0x140a4fbd0  game/interface/hud/HUDModes.cpp:476
 namespace ns_nsHUDModes_QTutorialTextModesA {
 extern unsigned char pTutorialTextModesA[];
 extern void* TutorialTextModesSC;
@@ -695,7 +695,7 @@ void* nsHUDModes_QTutorialTextModesA()
 }
 }   // namespace ns_nsHUDModes_QTutorialTextModesA
 
-// @f4 0x140a4fc10
+// @f4 0x140a4fc10  game/interface/hud/HUDModes.cpp:477
 namespace ns_nsHUDModes_QVaultBoyConditionImageModesA {
 extern int VaultBoyConditionImageModesSC_NumHUDModes;
 extern int VaultBoyConditionImageModesSC_ePowerArmorHUDVisibilityRule;
@@ -716,7 +716,7 @@ void* nsHUDModes_QVaultBoyConditionImageModesA()
 }
 }   // namespace ns_nsHUDModes_QVaultBoyConditionImageModesA
 
-// @f4 0x140a4fc60
+// @f4 0x140a4fc60  game/interface/hud/HUDModes.cpp:23
 namespace ns_HUDMode_QActivateTypeMode {
 extern int S2_HUDModes;
 extern unsigned char ActivateTypeModeMode[];
@@ -736,7 +736,7 @@ void* HUDMode_QActivateTypeMode()
 }
 }   // namespace ns_HUDMode_QActivateTypeMode
 
-// @f4 0x140a4fcc0
+// @f4 0x140a4fcc0  game/interface/hud/HUDModes.cpp:24
 namespace ns_HUDMode_QAll {
 extern int S3_HUDModes;
 extern unsigned char AllMode[];
@@ -756,7 +756,7 @@ void* HUDMode_QAll()
 }
 }   // namespace ns_HUDMode_QAll
 
-// @f4 0x140a4fd20
+// @f4 0x140a4fd20  game/interface/hud/HUDModes.cpp:25
 namespace ns_HUDMode_QAutoVanity {
 extern int S4_HUDModes;
 extern unsigned char AutoVanityMode[];
@@ -776,7 +776,7 @@ void* HUDMode_QAutoVanity()
 }
 }   // namespace ns_HUDMode_QAutoVanity
 
-// @f4 0x140a4fd80
+// @f4 0x140a4fd80  game/interface/hud/HUDModes.cpp:26
 namespace ns_HUDMode_QBookMode {
 extern int S5_HUDModes;
 extern unsigned char BookModeMode[];
@@ -796,7 +796,7 @@ void* HUDMode_QBookMode()
 }
 }   // namespace ns_HUDMode_QBookMode
 
-// @f4 0x140a4fde0
+// @f4 0x140a4fde0  game/interface/hud/HUDModes.cpp:27
 namespace ns_HUDMode_QCharGen_Init {
 extern int S6_HUDModes;
 extern unsigned char CharGen_InitMode[];
@@ -816,7 +816,7 @@ void* HUDMode_QCharGen_Init()
 }
 }   // namespace ns_HUDMode_QCharGen_Init
 
-// @f4 0x140a4fe40
+// @f4 0x140a4fe40  game/interface/hud/HUDModes.cpp:28
 namespace ns_HUDMode_QCharGen_WalkingToVault {
 extern int S7_HUDModes;
 extern unsigned char CharGen_WalkingToVaultMode[];
@@ -836,7 +836,7 @@ void* HUDMode_QCharGen_WalkingToVault()
 }
 }   // namespace ns_HUDMode_QCharGen_WalkingToVault
 
-// @f4 0x140a4fea0
+// @f4 0x140a4fea0  game/interface/hud/HUDModes.cpp:29
 namespace ns_HUDMode_QContainerMode {
 extern int S8_HUDModes;
 extern unsigned char ContainerModeMode[];
@@ -856,7 +856,7 @@ void* HUDMode_QContainerMode()
 }
 }   // namespace ns_HUDMode_QContainerMode
 
-// @f4 0x140a4ff00
+// @f4 0x140a4ff00  game/interface/hud/HUDModes.cpp:30
 namespace ns_HUDMode_QDialogueCameraMode {
 extern int S9_HUDModes;
 extern unsigned char DialogueCameraModeMode[];
@@ -876,7 +876,7 @@ void* HUDMode_QDialogueCameraMode()
 }
 }   // namespace ns_HUDMode_QDialogueCameraMode
 
-// @f4 0x140a4ff60
+// @f4 0x140a4ff60  game/interface/hud/HUDModes.cpp:31
 namespace ns_HUDMode_QDialogueMode {
 extern int S10_HUDModes;
 extern unsigned char DialogueModeMode[];
@@ -896,7 +896,7 @@ void* HUDMode_QDialogueMode()
 }
 }   // namespace ns_HUDMode_QDialogueMode
 
-// @f4 0x140a4ffc0
+// @f4 0x140a4ffc0  game/interface/hud/HUDModes.cpp:32
 namespace ns_HUDMode_QFavor {
 extern int S11_HUDModes;
 extern unsigned char FavorMode[];
@@ -916,7 +916,7 @@ void* HUDMode_QFavor()
 }
 }   // namespace ns_HUDMode_QFavor
 
-// @f4 0x140a50020
+// @f4 0x140a50020  game/interface/hud/HUDModes.cpp:33
 namespace ns_HUDMode_QFurnitureEnterExit {
 extern int S12_HUDModes;
 extern unsigned char FurnitureEnterExitMode[];
@@ -936,7 +936,7 @@ void* HUDMode_QFurnitureEnterExit()
 }
 }   // namespace ns_HUDMode_QFurnitureEnterExit
 
-// @f4 0x140a50080
+// @f4 0x140a50080  game/interface/hud/HUDModes.cpp:34
 namespace ns_HUDMode_QHolotape {
 extern int S13_HUDModes;
 extern unsigned char HolotapeMode[];
@@ -956,7 +956,7 @@ void* HUDMode_QHolotape()
 }
 }   // namespace ns_HUDMode_QHolotape
 
-// @f4 0x140a500e0
+// @f4 0x140a500e0  game/interface/hud/HUDModes.cpp:36
 namespace ns_HUDMode_QInsideMemory {
 extern int S15_HUDModes;
 extern unsigned char InsideMemoryMode[];
@@ -976,7 +976,7 @@ void* HUDMode_QInsideMemory()
 }
 }   // namespace ns_HUDMode_QInsideMemory
 
-// @f4 0x140a50140
+// @f4 0x140a50140  game/interface/hud/HUDModes.cpp:35
 namespace ns_HUDMode_QInspectMode {
 extern int S14_HUDModes;
 extern unsigned char InspectModeMode[];
@@ -996,7 +996,7 @@ void* HUDMode_QInspectMode()
 }
 }   // namespace ns_HUDMode_QInspectMode
 
-// @f4 0x140a501a0
+// @f4 0x140a501a0  game/interface/hud/HUDModes.cpp:37
 namespace ns_HUDMode_QIronSights {
 extern int S16_HUDModes;
 extern unsigned char IronSightsMode[];
@@ -1016,7 +1016,7 @@ void* HUDMode_QIronSights()
 }
 }   // namespace ns_HUDMode_QIronSights
 
-// @f4 0x140a50200
+// @f4 0x140a50200  game/interface/hud/HUDModes.cpp:38
 namespace ns_HUDMode_QLoading {
 extern int S17_HUDModes;
 extern unsigned char LoadingMode[];
@@ -1036,7 +1036,7 @@ void* HUDMode_QLoading()
 }
 }   // namespace ns_HUDMode_QLoading
 
-// @f4 0x140a50260
+// @f4 0x140a50260  game/interface/hud/HUDModes.cpp:39
 namespace ns_HUDMode_QLockpickingMode {
 extern int S18_HUDModes;
 extern unsigned char LockpickingModeMode[];
@@ -1056,7 +1056,7 @@ void* HUDMode_QLockpickingMode()
 }
 }   // namespace ns_HUDMode_QLockpickingMode
 
-// @f4 0x140a502c0
+// @f4 0x140a502c0  game/interface/hud/HUDModes.cpp:40
 namespace ns_HUDMode_QLooksMenu {
 extern int S19_HUDModes;
 extern unsigned char LooksMenuMode[];
@@ -1076,7 +1076,7 @@ void* HUDMode_QLooksMenu()
 }
 }   // namespace ns_HUDMode_QLooksMenu
 
-// @f4 0x140a50320
+// @f4 0x140a50320  game/interface/hud/HUDModes.cpp:41
 namespace ns_HUDMode_QMessageMode {
 extern uint32_t S20_HUDModes;
 extern FixedString MessageModeMode;
@@ -1098,7 +1098,7 @@ const FixedString* HUDMode_QMessageMode()
 }
 }   // namespace ns_HUDMode_QMessageMode
 
-// @f4 0x140a50380
+// @f4 0x140a50380  game/interface/hud/HUDModes.cpp:42
 namespace ns_HUDMode_QMovementDisabled {
 extern int S21_HUDModes;
 extern unsigned char MovementDisabledMode[];
@@ -1118,7 +1118,7 @@ void* HUDMode_QMovementDisabled()
 }
 }   // namespace ns_HUDMode_QMovementDisabled
 
-// @f4 0x140a503e0
+// @f4 0x140a503e0  game/interface/hud/HUDModes.cpp:43
 namespace ns_HUDMode_QNone {
 extern int S22_HUDModes;
 extern unsigned char NoneMode[];
@@ -1138,7 +1138,7 @@ void* HUDMode_QNone()
 }
 }   // namespace ns_HUDMode_QNone
 
-// @f4 0x140a50440
+// @f4 0x140a50440  game/interface/hud/HUDModes.cpp:44
 namespace ns_HUDMode_QPauseMode {
 extern int S23_HUDModes;
 extern unsigned char PauseModeMode[];
@@ -1158,7 +1158,7 @@ void* HUDMode_QPauseMode()
 }
 }   // namespace ns_HUDMode_QPauseMode
 
-// @f4 0x140a504a0
+// @f4 0x140a504a0  game/interface/hud/HUDModes.cpp:45
 namespace ns_HUDMode_QPipboy {
 extern int S24_HUDModes;
 extern unsigned char PipboyMode[];
@@ -1178,7 +1178,7 @@ void* HUDMode_QPipboy()
 }
 }   // namespace ns_HUDMode_QPipboy
 
-// @f4 0x140a50500
+// @f4 0x140a50500  game/interface/hud/HUDModes.cpp:46
 namespace ns_HUDMode_QPowerArmor {
 extern int S25_HUDModes;
 extern unsigned char PowerArmorMode[];
@@ -1198,7 +1198,7 @@ void* HUDMode_QPowerArmor()
 }
 }   // namespace ns_HUDMode_QPowerArmor
 
-// @f4 0x140a50560
+// @f4 0x140a50560  game/interface/hud/HUDModes.cpp:47
 namespace ns_HUDMode_QScopeMenu {
 extern int S26_HUDModes;
 extern unsigned char ScopeMenuMode[];
@@ -1218,7 +1218,7 @@ void* HUDMode_QScopeMenu()
 }
 }   // namespace ns_HUDMode_QScopeMenu
 
-// @f4 0x140a505c0
+// @f4 0x140a505c0  game/interface/hud/HUDModes.cpp:48
 namespace ns_HUDMode_QSitWaitMode {
 extern int S27_HUDModes;
 extern unsigned char SitWaitModeMode[];
@@ -1238,7 +1238,7 @@ void* HUDMode_QSitWaitMode()
 }
 }   // namespace ns_HUDMode_QSitWaitMode
 
-// @f4 0x140a50620
+// @f4 0x140a50620  game/interface/hud/HUDModes.cpp:49
 namespace ns_HUDMode_QSleepWaitMode {
 extern int S28_HUDModes;
 extern unsigned char SleepWaitModeMode[];
@@ -1258,7 +1258,7 @@ void* HUDMode_QSleepWaitMode()
 }
 }   // namespace ns_HUDMode_QSleepWaitMode
 
-// @f4 0x140a50680
+// @f4 0x140a50680  game/interface/hud/HUDModes.cpp:50
 namespace ns_HUDMode_QSpecialMode {
 extern int S29_HUDModes;
 extern unsigned char SpecialModeMode[];
@@ -1278,7 +1278,7 @@ void* HUDMode_QSpecialMode()
 }
 }   // namespace ns_HUDMode_QSpecialMode
 
-// @f4 0x140a506e0
+// @f4 0x140a506e0  game/interface/hud/HUDModes.cpp:51
 namespace ns_HUDMode_QTerminalMode {
 extern int S30_HUDModes;
 extern unsigned char TerminalModeMode[];
@@ -1298,7 +1298,7 @@ void* HUDMode_QTerminalMode()
 }
 }   // namespace ns_HUDMode_QTerminalMode
 
-// @f4 0x140a50740
+// @f4 0x140a50740  game/interface/hud/HUDModes.cpp:52
 namespace ns_HUDMode_QVATS {
 extern int S31_HUDModes;
 extern unsigned char VATSMode[];
@@ -1318,7 +1318,7 @@ void* HUDMode_QVATS()
 }
 }   // namespace ns_HUDMode_QVATS
 
-// @f4 0x140a507a0
+// @f4 0x140a507a0  game/interface/hud/HUDModes.cpp:53
 namespace ns_HUDMode_QVATSPlayback {
 extern int S32_HUDModes;
 extern unsigned char VATSPlaybackMode[];
@@ -1338,7 +1338,7 @@ void* HUDMode_QVATSPlayback()
 }
 }   // namespace ns_HUDMode_QVATSPlayback
 
-// @f4 0x140a50800
+// @f4 0x140a50800  game/interface/hud/HUDModes.cpp:54
 namespace ns_HUDMode_QVertibirdMode {
 extern int S33_HUDModes;
 extern unsigned char VertibirdModeMode[];
@@ -1358,7 +1358,7 @@ void* HUDMode_QVertibirdMode()
 }
 }   // namespace ns_HUDMode_QVertibirdMode
 
-// @f4 0x140a50860
+// @f4 0x140a50860  game/interface/hud/HUDModes.cpp:55
 namespace ns_HUDMode_QWorkshopMode {
 extern int S34_HUDModes;
 extern unsigned char WorkshopModeMode[];
@@ -1378,7 +1378,7 @@ void* HUDMode_QWorkshopMode()
 }
 }   // namespace ns_HUDMode_QWorkshopMode
 
-// @f4 0x140a508c0
+// @f4 0x140a508c0  game/interface/hud/HUDModes.cpp:56
 namespace ns_HUDMode_QWorkshopCaravanMode {
 extern int S35_HUDModes;
 extern unsigned char WorkshopCaravanModeMode[];
@@ -1398,7 +1398,7 @@ void* HUDMode_QWorkshopCaravanMode()
 }
 }   // namespace ns_HUDMode_QWorkshopCaravanMode
 
-// @f4 0x140a50920
+// @f4 0x140a50920  game/interface/hud/HUDModes.cpp:57
 namespace ns_HUDMode_QEndingVideo {
 extern int S36_HUDModes;
 extern unsigned char EndingVideoMode[];
@@ -1418,7 +1418,7 @@ void* HUDMode_QEndingVideo()
 }
 }   // namespace ns_HUDMode_QEndingVideo
 
-// @f4 0x140a50980
+// @f4 0x140a50980  game/interface/hud/HUDModes.cpp:58
 namespace ns_HUDMode_QInvalid {
 extern int S37_HUDModes;
 extern unsigned char InvalidMode[];
@@ -1438,7 +1438,7 @@ void* HUDMode_QInvalid()
 }
 }   // namespace ns_HUDMode_QInvalid
 
-// @f4 0x140a509f0
+// @f4 0x140a509f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1462,7 +1462,7 @@ PointerEntryArray* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint(PointerE
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x140a50a50
+// @f4 0x140a50a50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1476,7 +1476,7 @@ Obj* BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes(Obj* self)
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_HUDModes
 
-// @f4 0x140a50a80
+// @f4 0x140a50a80  game/interface/hud/HUDModes.h:33
 namespace ns_HUDModeType_ctor_HUDModes {
 void BSFixedString_ctor_2(void* apThis);
 
@@ -1487,7 +1487,7 @@ void* HUDModeType_ctor_HUDModes(void* apThis)
 }
 }   // namespace ns_HUDModeType_ctor_HUDModes
 
-// @f4 0x140a50aa0
+// @f4 0x140a50aa0  game/interface/hud/HUDModes.h:32
 namespace ns_HUDModeType_ctor_char {
 void BSFixedString_ctor_char(void*);
 
@@ -1498,7 +1498,7 @@ void* HUDModeType_ctor_char(void* apArg1)
 }
 }   // namespace ns_HUDModeType_ctor_char
 
-// @f4 0x140a50b40
+// @f4 0x140a50b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized {
 struct HUDModeType;  // HUDModeType
 
@@ -1516,7 +1516,7 @@ uint32_t HUDModeTypeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140a50b90
+// @f4 0x140a50b90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -1535,7 +1535,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* a
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140a50be0
+// @f4 0x140a50be0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1554,7 +1554,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize*
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142a7b0b0
+// @f4 0x142a7b0b0  game/interface/hud/HUDModes.cpp:169
 namespace ns_init_pActivatePromptModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -1679,7 +1679,7 @@ void init_pActivatePromptModesA()
 }
 }   // namespace ns_init_pActivatePromptModesA
 
-// @f4 0x142a7b380
+// @f4 0x142a7b380  game/interface/hud/HUDModes.cpp:303
 namespace ns_init_pActiveEffectsWidgetModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -1793,7 +1793,7 @@ void init_pActiveEffectsWidgetModesA()
 }
 }   // namespace ns_init_pActiveEffectsWidgetModesA
 
-// @f4 0x142a7b610
+// @f4 0x142a7b610  game/interface/hud/HUDModes.cpp:316
 namespace ns_init_pAmmoTextModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -1896,7 +1896,7 @@ void init_pAmmoTextModesA()
 }
 }   // namespace ns_init_pAmmoTextModesA
 
-// @f4 0x142a7b850
+// @f4 0x142a7b850  game/interface/hud/HUDModes.cpp:210
 namespace ns_init_pCompassModesA {
 // Callees
 void __fastcall BSFixedString_ctor_char(void* dst, const char* text);  // BSFixedString ctor from const char*
@@ -1972,7 +1972,7 @@ void __fastcall init_pCompassModesA(void)
 }
 }   // namespace ns_init_pCompassModesA
 
-// @f4 0x142a7b980
+// @f4 0x142a7b980  game/interface/hud/HUDModes.cpp:423
 namespace ns_init_pCritMeterModesA {
 // Static initializer: sets the three camera state names ("All", "VATS", "VATSPlayback") from their lazily created
 // constant strings, then registers the names' exit-time teardown.
@@ -2032,7 +2032,7 @@ void init_pCritMeterModesA()
 }
 }   // namespace ns_init_pCritMeterModesA
 
-// @f4 0x142a7ba70
+// @f4 0x142a7ba70  game/interface/hud/HUDModes.cpp:111
 namespace ns_init_pCrosshairModesA {
 // Forward declarations for callees
 void __fastcall BSFixedString_ctor_char(void* dst, const char* src);  // BSFixedString ctor from const char*
@@ -2187,7 +2187,7 @@ void __fastcall init_pCrosshairModesA(void)
 }
 }   // namespace ns_init_pCrosshairModesA
 
-// @f4 0x142a7bd40
+// @f4 0x142a7bd40  game/interface/hud/HUDModes.cpp:66
 namespace ns_init_pDefaultModesA {
 extern int S3_HUDModes;
 extern unsigned char AllMode[];
@@ -2211,7 +2211,7 @@ void init_pDefaultModesA()
 }
 }   // namespace ns_init_pDefaultModesA
 
-// @f4 0x142a7bda0
+// @f4 0x142a7bda0  game/interface/hud/HUDModes.cpp:439
 extern int S2_HUDModes;
 extern int S3_HUDModes;
 extern int S16_HUDModes;
@@ -2277,7 +2277,7 @@ void init_pDirectionalHitIndicatorsModesA()
     atexit_atonexit(atexit_pDirectionalHitIndicatorsModesA);
 }
 
-// @f4 0x142a7bf10
+// @f4 0x142a7bf10  game/interface/hud/HUDModes.cpp:97
 namespace ns_init_pEnemyHealthMeterModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -2403,7 +2403,7 @@ void init_pEnemyHealthMeterModesA()
 }
 }   // namespace ns_init_pEnemyHealthMeterModesA
 
-// @f4 0x142a7c1e0
+// @f4 0x142a7c1e0  game/interface/hud/HUDModes.cpp:405
 namespace ns_init_pExperienceMeterModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -2573,7 +2573,7 @@ void init_pExperienceMeterModesA()
 }
 }   // namespace ns_init_pExperienceMeterModesA
 
-// @f4 0x142a7c5c0
+// @f4 0x142a7c5c0  game/interface/hud/HUDModes.cpp:328
 namespace ns_init_pExplosiveAmmoTextModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -2687,7 +2687,7 @@ void init_pExplosiveAmmoTextModesA()
 }
 }   // namespace ns_init_pExplosiveAmmoTextModesA
 
-// @f4 0x142a7c850
+// @f4 0x142a7c850  game/interface/hud/HUDModes.cpp:430
 namespace ns_init_pExplosiveIndicatorsModesA {
 extern int S2_HUDModes;
 extern int S3_HUDModes;
@@ -2755,7 +2755,7 @@ void init_pExplosiveIndicatorsModesA()
 }
 }   // namespace ns_init_pExplosiveIndicatorsModesA
 
-// @f4 0x142a7c9c0
+// @f4 0x142a7c9c0  game/interface/hud/HUDModes.cpp:218
 namespace ns_init_pFQMModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -2880,7 +2880,7 @@ void init_pFQMModesA()
 }
 }   // namespace ns_init_pFQMModesA
 
-// @f4 0x142a7cc90
+// @f4 0x142a7cc90  game/interface/hud/HUDModes.cpp:341
 namespace ns_init_pFlashLightWidgetModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -2983,7 +2983,7 @@ void init_pFlashLightWidgetModesA()
 }
 }   // namespace ns_init_pFlashLightWidgetModesA
 
-// @f4 0x142a7ced0
+// @f4 0x142a7ced0  game/interface/hud/HUDModes.cpp:84
 namespace ns_init_pHealthMeterModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -3086,7 +3086,7 @@ void init_pHealthMeterModesA()
 }
 }   // namespace ns_init_pHealthMeterModesA
 
-// @f4 0x142a7d110
+// @f4 0x142a7d110  game/interface/hud/HUDModes.cpp:193
 namespace ns_init_pHitIndicatorModesA {
 extern int S3_HUDModes;
 extern int S16_HUDModes;
@@ -3143,7 +3143,7 @@ void init_pHitIndicatorModesA()
 }
 }   // namespace ns_init_pHitIndicatorModesA
 
-// @f4 0x142a7d240
+// @f4 0x142a7d240  game/interface/hud/HUDModes.cpp:183
 namespace ns_init_pItemInfoListModesA {
 extern int S3_HUDModes;
 extern int S9_HUDModes;
@@ -3222,7 +3222,7 @@ void init_pItemInfoListModesA()
 }
 }   // namespace ns_init_pItemInfoListModesA
 
-// @f4 0x142a7d400
+// @f4 0x142a7d400  game/interface/hud/HUDModes.cpp:281
 namespace ns_init_pLocationTextModesA {
 class BSFixedString;
 
@@ -3310,7 +3310,7 @@ void init_pLocationTextModesA()
 }
 }   // namespace ns_init_pLocationTextModesA
 
-// @f4 0x142a7d600
+// @f4 0x142a7d600  game/interface/hud/HUDModes.cpp:125
 namespace ns_init_pMessagesModesA {
 // Builds a table of interface mode names (VATS, VATSPlayback, ActivateTypeMode, ...): each name is a function-local static
 // string (constructed once, destroyed at exit) copied into its slot, and the table itself is destroyed at exit.
@@ -3441,7 +3441,7 @@ int init_pMessagesModesA()
 }
 }   // namespace ns_init_pMessagesModesA
 
-// @f4 0x142a7dbc0
+// @f4 0x142a7dbc0  game/interface/hud/HUDModes.cpp:232
 namespace ns_init_pPerkVaultBoyModesA {
 struct BSFixedString;
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -3568,7 +3568,7 @@ int init_pPerkVaultBoyModesA()
 }
 }   // namespace ns_init_pPerkVaultBoyModesA
 
-// @f4 0x142a7e140
+// @f4 0x142a7e140  game/interface/hud/HUDModes.cpp:71
 namespace ns_init_pPowerArmorGeometryModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -3682,7 +3682,7 @@ void init_pPowerArmorGeometryModesA()
 }
 }   // namespace ns_init_pPowerArmorGeometryModesA
 
-// @f4 0x142a7e3d0
+// @f4 0x142a7e3d0  game/interface/hud/HUDModes.cpp:257
 namespace ns_init_pQuestUpdateModesA {
 struct BSFixedString;
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -3809,7 +3809,7 @@ int init_pQuestUpdateModesA()
 }
 }   // namespace ns_init_pQuestUpdateModesA
 
-// @f4 0x142a7e950
+// @f4 0x142a7e950  game/interface/hud/HUDModes.cpp:388
 namespace ns_init_pRadiationMeterModesA {
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -3935,7 +3935,7 @@ void init_pRadiationMeterModesA()
 }
 }   // namespace ns_init_pRadiationMeterModesA
 
-// @f4 0x142a7ec20
+// @f4 0x142a7ec20  game/interface/hud/HUDModes.cpp:201
 namespace ns_init_pStealthMeterModesA {
 extern int S2_HUDModes;
 extern int S3_HUDModes;
@@ -4003,7 +4003,7 @@ void init_pStealthMeterModesA()
 }
 }   // namespace ns_init_pStealthMeterModesA
 
-// @f4 0x142a7ed90
+// @f4 0x142a7ed90  game/interface/hud/HUDModes.cpp:150
 namespace ns_init_pSubtitlesModesA {
 // Builds the table of interface mode names (MovementDisabled, DialogueMode, VATS, ...): each name is a function-local static string
 // (constructed once, destroyed at exit) copied into its slot, and the table itself is destroyed at exit.
@@ -4172,7 +4172,7 @@ int init_pSubtitlesModesA()
 }
 }   // namespace ns_init_pSubtitlesModesA
 
-// @f4 0x142a7f1b0
+// @f4 0x142a7f1b0  game/interface/hud/HUDModes.cpp:353
 namespace ns_init_pTutorialTextModesA {
 struct BSFixedString;
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -4304,7 +4304,7 @@ int init_pTutorialTextModesA()
 }
 }   // namespace ns_init_pTutorialTextModesA
 
-// @f4 0x142a7f770
+// @f4 0x142a7f770  game/interface/hud/HUDModes.cpp:378
 namespace ns_init_pVaultBoyConditionImageModesA {
 extern int S2_HUDModes;
 extern int S3_HUDModes;

@@ -14,7 +14,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ACTOR_BASE_DATA.h"
 
-// @f4 0x140148280
+// @f4 0x140148280  shared/formcomponents/TESActorBaseData.cpp:703
 namespace ns_TESActorBaseData_CopyComponent {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -171,7 +171,7 @@ void TESActorBaseData::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_TESActorBaseData_CopyComponent
 
-// @f4 0x140149340
+// @f4 0x140149340  shared/formcomponents/TESActorBaseData.cpp:576
 namespace ns_TESActorBaseData_CreateTemplateActorBase {
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -281,7 +281,7 @@ TESActorBase* TESActorBaseData::CreateTemplateActorBase(TESActorBase* apOriginal
 }
 }   // namespace ns_TESActorBaseData_CreateTemplateActorBase
 
-// @f4 0x140149ad0
+// @f4 0x140149ad0  shared/formcomponents/TESActorBaseData.cpp:900
 namespace ns_TESActorBaseData_SetFactionRank {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -364,7 +364,7 @@ void TESActorBaseData::SetFactionRank(TESFaction* apFaction, char acRank)
 }
 }   // namespace ns_TESActorBaseData_SetFactionRank
 
-// @f4 0x140149dc0
+// @f4 0x140149dc0  shared/formcomponents/TESActorBaseData.cpp:2850
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESActorBaseData_LoadGame {
 // TESActorBaseData::LoadGame (0x140149dc0): reads the actor base data and the faction list from a save.
@@ -555,7 +555,7 @@ void TESActorBaseData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_TESActorBaseData_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14014a7c0
+// @f4 0x14014a7c0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_58c5dc61 {
 struct Elem { void* ptr; uint64_t pad; };
 struct Ctx {
@@ -618,19 +618,19 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_58c5dc61
 
-// @f4 0x1429ab590
+// @f4 0x1429ab590  shared/formcomponents/TESActorBaseData.cpp:98
 namespace ns_init_fAlignMaxKarma {
 // src: PC_PDB_2019 0x1429ab590: fAlignMaxKarma. One definition, two functions: its dynamic initializer 0x1429ab590 and its atexit
 // destructor 0x142b577d0.
 SettingT<GameSettingCollection> fAlignMaxKarma("fAlignMaxKarma", 1000.0f);
 }   // namespace ns_init_fAlignMaxKarma
 
-// @f4 0x1429ab600
+// @f4 0x1429ab600  shared/formcomponents/TESActorBaseData.cpp:97
 // src: PC_PDB_2019 0x1429ab600: fAlignMinKarma. One definition, two functions: its dynamic initializer 0x1429ab600 and its atexit
 // destructor 0x142b57810.
 SettingT<GameSettingCollection> fAlignMinKarma("fAlignMinKarma", -1000.0f);
 
-// @f4 0x1429ab6f0
+// @f4 0x1429ab6f0  shared/formcomponents/TESActorBaseData.cpp:95
 namespace ns_init_uLegendaryRarity {
 // src: PC_PDB_2019 0x1429ab6f0: uLegendaryRarity. One definition, two functions: its dynamic initializer 0x1429ab6f0 and its atexit
 // destructor 0x142b57850.

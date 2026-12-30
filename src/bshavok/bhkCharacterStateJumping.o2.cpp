@@ -37,7 +37,7 @@
 #include "types/NiUpdateData.h"
 #include "NiPointer.h"
 
-// @f4 0x141e155b0
+// @f4 0x141e155b0  bshavok/bhkCharacterStateJumping.cpp:35
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterStateJumping

@@ -14,7 +14,7 @@
 #include "types/hkSecondaryCommandDispatcher.h"
 #include "types/hkCommand.h"
 
-// @f4 0x1417696d0
+// @f4 0x1417696d0  Havok/common/base/container/commandstream/hkCommandStream.cpp:16
 namespace ns_hkBlockStreamCommandWriter_ctor {
 // src: PC_PDB_2019 0x1417696d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -42,7 +42,7 @@ hkBlockStreamCommandWriter::hkBlockStreamCommandWriter()
 }
 }   // namespace ns_hkBlockStreamCommandWriter_ctor
 
-// @f4 0x141769700
+// @f4 0x141769700  Havok/common/base/container/commandstream/hkCommandStream.cpp:35
 namespace ns_hkBlockStreamCommandWriter_exec {
 struct hkBlockStreamCommandWriter;
 struct Object3;
@@ -105,7 +105,7 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
 }
 }   // namespace ns_hkBlockStreamCommandWriter_exec
 
-// @f4 0x141769780
+// @f4 0x141769780  Havok/common/base/container/commandstream/hkCommandStream.cpp:22
 namespace ns_hkBlockStreamCommandWriter_append {
 struct hkBlockStreamCommandWriter;
 struct Object3;
@@ -169,7 +169,7 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
 }
 }   // namespace ns_hkBlockStreamCommandWriter_append
 
-// @f4 0x141769950
+// @f4 0x141769950  Havok/common/base/container/commandstream/hkCommandStream.cpp:74
 namespace ns_hkPrimaryCommandDispatcher_registerDispatcher {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
@@ -194,7 +194,7 @@ void SetHavokReference(LocalHkRefPtr* references, int type, hkReferencedObject* 
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_registerDispatcher
 
-// @f4 0x1417699f0
+// @f4 0x1417699f0  Havok/common/base/container/commandstream/hkCommandStream.cpp:80
 namespace ns_hkPrimaryCommandDispatcher_exec {
 // src: reasoned; a message whose byte at +3 selects the handler
 struct Message {
@@ -223,7 +223,7 @@ void* hkPrimaryCommandDispatcher::exec(const Message* command) const
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
-// @f4 0x141769a10
+// @f4 0x141769a10  Havok/common/base/container/commandstream/hkCommandStream.cpp:86
 namespace ns_hkPrimaryCommandDispatcher_print {
 // src: reasoned; a message whose byte at +3 selects the handler
 struct Message {
@@ -317,7 +317,7 @@ void hkBaseObject::hkBlockStreamCommandWriter_dtor()
 }
 }   // namespace ns_hkBlockStreamCommandWriter_dtor
 
-// @f4 0x141769a80
+// @f4 0x141769a80  Havok/common/base/container/commandstream/hkCommandStream.h:86
 namespace ns_hkBlockStreamCommandWriter_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -396,21 +396,21 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkBlockStreamCommandWriter_scalar_deleting_dtor
 
-// @f4 0x141769bb0
+// @f4 0x141769bb0  Havok/common/base/container/commandstream/hkCommandStream.cpp:48
 class ErrorCommandDispatcher;
 
 void ErrorCommandDispatcher_exec(ErrorCommandDispatcher*)
 {
 }
 
-// @f4 0x141769bc0
+// @f4 0x141769bc0  Havok/common/base/container/commandstream/hkCommandStream.cpp:52
 class ErrorCommandDispatcher;
 
 void ErrorCommandDispatcher_print(ErrorCommandDispatcher*)
 {
 }
 
-// @f4 0x141769bd0
+// @f4 0x141769bd0  Havok/common/base/container/blockstream/hkblockstream.inl:96
 namespace ns_hkBlockStream_Writer_reserve {
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(void* buffer, int size);
 
@@ -431,7 +431,7 @@ void* hkBlockStream_Writer_reserve(Buffer* buffer, int numBytes)
 }
 }   // namespace ns_hkBlockStream_Writer_reserve
 
-// @f4 0x142ae1a40
+// @f4 0x142ae1a40  Havok/common/base/container/commandstream/hkCommandStream.cpp:55
 void atexit_g_errorDispatcher();
 int atexit_atonexit(void (*fn)());
 

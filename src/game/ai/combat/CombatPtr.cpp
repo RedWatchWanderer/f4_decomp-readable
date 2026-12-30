@@ -9,7 +9,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/CombatPtr.h"
 
-// @f4 0x1409b3b40
+// @f4 0x1409b3b40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPtr_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -29,7 +29,7 @@ bool CombatPtr_lambda_3917b636_operator_call(const RegistryKey* key, RegistryIte
 }
 }   // namespace ns_CombatPtr_lambda_3917b636_operator_call
 
-// @f4 0x1409b3b90
+// @f4 0x1409b3b90  bsmain/BSQueuedResourceCollection.h:251
 // CombatPtr_lambda_4b841932_operator_call: no real name for this routine is known from the available
 // symbols. Its second argument is a handle to an object whose 32-bit state
 // word begins at offset 0x0c.
@@ -58,7 +58,7 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
     return true;
 }
 
-// @f4 0x1409b3be0
+// @f4 0x1409b3be0  game/ai/combat/CombatPtr.cpp:20
 
 // src: reasoned name. Takes the pointer with no index (-1) and returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
@@ -68,7 +68,7 @@ CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
     return record;
 }
 
-// @f4 0x1409b3c00
+// @f4 0x1409b3c00  game/ai/combat/CombatPtr.cpp:27
 
 // src: reasoned name. Keeps the base and the value relative to it; returns the record (a constructor, written out).
 CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* base, uint32_t value)
@@ -78,7 +78,7 @@ CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t
     return record;
 }
 
-// @f4 0x1409b3c20
+// @f4 0x1409b3c20  game/ai/combat/CombatPtr.cpp:34
 // src: reasoned name. A position: a pointer to a base and an offset from it (-1 when the base itself is meant).
 struct BasedPosition {
     char* const* base;  // 00
@@ -95,7 +95,7 @@ char* CombatPtr_GetObjectA(const BasedPosition* position)
     return *position->base + offset;
 }
 
-// @f4 0x1409b3c40
+// @f4 0x1409b3c40  game/ai/combat/CombatPtr.cpp:42
 namespace ns_AutoSetCurrentCombatBehaviorThread_ctor {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -118,7 +118,7 @@ AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(Auto
 }
 }   // namespace ns_AutoSetCurrentCombatBehaviorThread_ctor
 
-// @f4 0x1409b3c70
+// @f4 0x1409b3c70  game/ai/combat/CombatPtr.cpp:48
 namespace ns_AutoSetCurrentCombatBehaviorThread_dtor {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -137,7 +137,7 @@ void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread*
 }
 }   // namespace ns_AutoSetCurrentCombatBehaviorThread_dtor
 
-// @f4 0x1409b3ca0
+// @f4 0x1409b3ca0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other);
@@ -152,7 +152,7 @@ Handle32& Handle32::CombatPtr_lambda_13c8b9a4_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x1409b3cb0
+// @f4 0x1409b3cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPtr_lambda_13c8b9a4_operator_call {
 class RegistryItem;
 
@@ -172,7 +172,7 @@ bool CombatPtr_lambda_13c8b9a4_operator_call(const RegistryKey* key, RegistryIte
 }
 }   // namespace ns_CombatPtr_lambda_13c8b9a4_operator_call
 
-// @f4 0x1409b3d30
+// @f4 0x1409b3d30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPtr_lambda_759e7201_operator_call {
 class RegistryItem;
 
@@ -192,7 +192,7 @@ bool CombatPtr_lambda_759e7201_operator_call(const RegistryKey* key, RegistryIte
 }
 }   // namespace ns_CombatPtr_lambda_759e7201_operator_call
 
-// @f4 0x1409b3dc0
+// @f4 0x1409b3dc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPtr_lambda_27900660_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -204,7 +204,7 @@ bool CombatPtr_lambda_27900660_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatPtr_lambda_27900660_operator_call
 
-// @f4 0x1409b3de0
+// @f4 0x1409b3de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPtr_lambda_27900660_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -216,7 +216,7 @@ bool CombatPtr_lambda_27900660_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CombatPtr_lambda_27900660_helper_func_cdecl
 
-// @f4 0x1409b3e30
+// @f4 0x1409b3e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPtr_lambda_d395b7c4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -236,7 +236,7 @@ bool CombatPtr_lambda_d395b7c4_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_CombatPtr_lambda_d395b7c4_operator_call
 
-// @f4 0x1409b3e80
+// @f4 0x1409b3e80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPtr_lambda_d395b7c4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -256,7 +256,7 @@ bool CombatPtr_lambda_d395b7c4_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_CombatPtr_lambda_d395b7c4_helper_func_cdecl
 
-// @f4 0x142a72f10
+// @f4 0x142a72f10  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr();
@@ -276,7 +276,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPtr
 
-// @f4 0x142a72f40
+// @f4 0x142a72f40  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -285,7 +285,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a72f50
+// @f4 0x142a72f50  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr;
 
@@ -294,7 +294,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr);
 }
 
-// @f4 0x142a72f60
+// @f4 0x142a72f60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr;
@@ -305,7 +305,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr
 
-// @f4 0x142a72f70
+// @f4 0x142a72f70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr;
@@ -316,7 +316,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr
 
-// @f4 0x142a72f80
+// @f4 0x142a72f80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatPtr {
 extern float DEG_1_CombatPtr;
 extern float real_41700000;
@@ -328,7 +328,7 @@ void init_DEG_15_CombatPtr()
 }
 }   // namespace ns_init_DEG_15_CombatPtr
 
-// @f4 0x142a72fa0
+// @f4 0x142a72fa0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CombatPtr;
 extern float DEG_1_CombatPtr;
 
@@ -337,7 +337,7 @@ void init_DEG_1_CombatPtr()
     DEG_1_CombatPtr = DEG_TO_RAD_CombatPtr;
 }
 
-// @f4 0x142a72fc0
+// @f4 0x142a72fc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatPtr[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -346,7 +346,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPtr()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPtr, 0);
 }
 
-// @f4 0x142a72fd0
+// @f4 0x142a72fd0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPtr {
 extern float fHk2BSScaleSC_CombatPtr;
 extern float fBS2HkScaleSC_CombatPtr;
@@ -358,7 +358,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatPtr()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPtr
 
-// @f4 0x142a72ff0
+// @f4 0x142a72ff0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPtr {
 extern float DEG_15_CombatPtr;
 extern float fMaxAngleToConsiderForwardC_CombatPtr;
@@ -369,7 +369,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPtr()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPtr
 
-// @f4 0x142a73010
+// @f4 0x142a73010  bspathfinding/MovementDefines.h:205
 extern float DEG_1_CombatPtr;
 extern float fSmallAngleS_CombatPtr;
 
@@ -378,7 +378,7 @@ void init_Movement_Constants_fSmallAngleS_CombatPtr()
     fSmallAngleS_CombatPtr = DEG_1_CombatPtr;
 }
 
-// @f4 0x142a73030
+// @f4 0x142a73030  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPtr {
 extern float DEG_1_CombatPtr;
 extern float fSmallAngleSpeedS_CombatPtr;
@@ -389,7 +389,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatPtr()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatPtr
 
-// @f4 0x142a73050
+// @f4 0x142a73050  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatPtr {
 extern float fBS2HkScaleSC_CombatPtr;
 extern float vBS2HkScaleSC_CombatPtr;
@@ -404,7 +404,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatPtr()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatPtr
 
-// @f4 0x142a73080
+// @f4 0x142a73080  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatPtr {
 extern float fHk2BSScaleSC_CombatPtr;
 extern float vHk2BSScaleSC_CombatPtr;

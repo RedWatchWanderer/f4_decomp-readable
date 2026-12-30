@@ -4,7 +4,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x142aba9f0
+// @f4 0x142aba9f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -13,7 +13,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abaa00
+// @f4 0x142abaa00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap();
@@ -24,7 +24,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetM
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap
 
-// @f4 0x142abaa10
+// @f4 0x142abaa10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap();
@@ -35,7 +35,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap
 
-// @f4 0x142abaa20
+// @f4 0x142abaa20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap();
@@ -46,7 +46,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap
 
-// @f4 0x142abaa30
+// @f4 0x142abaa30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatTargetMap {
 extern float DEG_1_CombatTargetMap;
 extern float DEG_15_CombatTargetMap;
@@ -58,7 +58,7 @@ void init_DEG_15_CombatTargetMap()
 }
 }   // namespace ns_init_DEG_15_CombatTargetMap
 
-// @f4 0x142abaa50
+// @f4 0x142abaa50  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatTargetMap {
 extern float DEG_1_CombatTargetMap;
 extern float DEG_180_CombatTargetMap;
@@ -70,7 +70,7 @@ void init_DEG_180_CombatTargetMap()
 }
 }   // namespace ns_init_DEG_180_CombatTargetMap
 
-// @f4 0x142abaa70
+// @f4 0x142abaa70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatTargetMap {
 extern float DEG_TO_RAD_CombatTargetMap;
 extern float DEG_1_CombatTargetMap;
@@ -81,7 +81,7 @@ void init_DEG_1_CombatTargetMap()
 }
 }   // namespace ns_init_DEG_1_CombatTargetMap
 
-// @f4 0x142abaa90
+// @f4 0x142abaa90  bscore/bscoremath.h:58
 extern float DEG_1_CombatTargetMap;
 extern float DEG_360_CombatTargetMap;
 
@@ -91,7 +91,7 @@ void init_DEG_360_CombatTargetMap()
     DEG_360_CombatTargetMap = DEG_1_CombatTargetMap * 360.0f;
 }
 
-// @f4 0x142abaab0
+// @f4 0x142abaab0  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_CombatTargetMap {
 extern float DEG_1_CombatTargetMap;
 extern float DEG_60_CombatTargetMap;
@@ -103,7 +103,7 @@ void init_DEG_60_CombatTargetMap()
 }
 }   // namespace ns_init_DEG_60_CombatTargetMap
 
-// @f4 0x142abaad0
+// @f4 0x142abaad0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatTargetMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -112,7 +112,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetMap()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetMap, 0);
 }
 
-// @f4 0x142abaae0
+// @f4 0x142abaae0  game/ai/combat/CombatTargetMap.cpp:1114
 namespace ns_init_autoRegisterCombatPathingRequestFindTargetLocation {
 struct StaticSlot {
     void* vtable;
@@ -153,7 +153,7 @@ void init_autoRegisterCombatPathingRequestFindTargetLocation() {
 }
 }   // namespace ns_init_autoRegisterCombatPathingRequestFindTargetLocation
 
-// @f4 0x142ababe0
+// @f4 0x142ababe0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTargetMap {
 extern float fHk2BSScaleSC_CombatTargetMap;
 extern float fBS2HkScaleSC_CombatTargetMap;
@@ -165,7 +165,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatTargetMap()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTargetMap
 
-// @f4 0x142abac00
+// @f4 0x142abac00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetMap {
 extern float DEG_15_CombatTargetMap;
 extern float fMaxAngleToConsiderForwardC_CombatTargetMap;
@@ -176,7 +176,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetMap()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetMap
 
-// @f4 0x142abac20
+// @f4 0x142abac20  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatTargetMap {
 extern float DEG_1_CombatTargetMap;
 extern float fSmallAngleS_CombatTargetMap;
@@ -187,7 +187,7 @@ void init_Movement_Constants_fSmallAngleS_CombatTargetMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatTargetMap
 
-// @f4 0x142abac40
+// @f4 0x142abac40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatTargetMap {
 extern float DEG_1_CombatTargetMap;
 extern float fSmallAngleSpeedS_CombatTargetMap;
@@ -198,7 +198,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatTargetMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatTargetMap
 
-// @f4 0x142abac60
+// @f4 0x142abac60  game/ai/combat/CombatTargetMap.cpp:49
 namespace ns_init_registerCombatTargetLocation {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetLocation;
@@ -214,7 +214,7 @@ int init_registerCombatTargetLocation()
 }
 }   // namespace ns_init_registerCombatTargetLocation
 
-// @f4 0x142abac80
+// @f4 0x142abac80  game/ai/combat/CombatTargetMap.cpp:50
 struct GlobalObject;
 extern GlobalObject registerCombatTargetLocationSearch;
 void AutoRegisterCombatObject_CombatTargetLocationSearch_ctor(GlobalObject* object);
@@ -228,7 +228,7 @@ int init_registerCombatTargetLocationSearch()
     return atexit_atonexit(atexit_registerCombatTargetLocationSearch);
 }
 
-// @f4 0x142abaca0
+// @f4 0x142abaca0  game/ai/combat/CombatTargetMap.cpp:51
 namespace ns_init_registerCombatTargetLocationSearchResult {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetLocationSearchResult;
@@ -244,7 +244,7 @@ int init_registerCombatTargetLocationSearchResult()
 }
 }   // namespace ns_init_registerCombatTargetLocationSearchResult
 
-// @f4 0x142abacc0
+// @f4 0x142abacc0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTargetMap {
 extern float fBS2HkScaleSC_CombatTargetMap;
 extern float vBS2HkScaleSC_CombatTargetMap;
@@ -259,7 +259,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatTargetMap()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTargetMap
 
-// @f4 0x142abacf0
+// @f4 0x142abacf0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetMap {
 extern float fHk2BSScaleSC_CombatTargetMap;
 extern float vHk2BSScaleSC_CombatTargetMap;

@@ -43,7 +43,7 @@
 #include "types/BSStateMachineCallbackSingleton.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1407ff740
+// @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -57,7 +57,7 @@ bool AnimationSystemUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call
 
-// @f4 0x1407ff790
+// @f4 0x1407ff790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -84,7 +84,7 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** a
 }
 }   // namespace ns_AnimationSystemUtils_lambda_4b841932_operator_call
 
-// @f4 0x1407ff7e0
+// @f4 0x1407ff7e0  shared/animation/AnimationSystemUtils.cpp:129
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -94,7 +94,7 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x1407ff800
+// @f4 0x1407ff800  shared/animation/AnimationSystemUtils.cpp:141
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData {
 struct UtilsClipData;
 
@@ -118,7 +118,7 @@ UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAn
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData
 
-// @f4 0x1407ff820
+// @f4 0x1407ff820  shared/animation/AnimationSystemUtils.cpp:157
 // Two pointers followed by three floats.
 struct Record {
     void* first;
@@ -139,7 +139,7 @@ Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* first,
     return self;
 }
 
-// @f4 0x1407ff850
+// @f4 0x1407ff850  shared/animation/AnimationSystemUtils.cpp:177
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2 {
 struct UtilsClipData
 {
@@ -162,7 +162,7 @@ extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData*
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2
 
-// @f4 0x1407ff880
+// @f4 0x1407ff880  shared/animation/AnimationSystemUtils.cpp:183
 struct DataBlock
 {
     uint64_t field00;
@@ -183,7 +183,7 @@ extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlo
     return dest;
 }
 
-// @f4 0x1407ff8b0
+// @f4 0x1407ff8b0  shared/animation/AnimationSystemUtils.cpp:162
 namespace ns_AnimationSystemUtils_UtilsClipData_dtor {
 struct UtilsClipData;
 
@@ -204,7 +204,7 @@ void AnimationSystemUtils_UtilsClipData_dtor(UtilsClipData* apThis)
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_dtor
 
-// @f4 0x1407ffd20
+// @f4 0x1407ffd20  shared/animation/AnimationSystemUtils.cpp:320
 namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent {
 struct StackObj38
 {
@@ -270,7 +270,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
 
-// @f4 0x1407ffe10
+// @f4 0x1407ffe10  shared/animation/AnimationSystemUtils.cpp:390
 namespace ns_AnimationSystemUtils_SumAnimationDataToTime {
 // A point (three floats), copied float by float.
 struct NiPoint3 {
@@ -315,7 +315,7 @@ bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* arClipData, float
 }
 }   // namespace ns_AnimationSystemUtils_SumAnimationDataToTime
 
-// @f4 0x140800120
+// @f4 0x140800120  shared/animation/AnimationSystemUtils.cpp:412
 class MeasureSource;
 class MeasureTarget;
 
@@ -329,7 +329,7 @@ bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* source, Measur
     return AnimationSystemUtils_GetTimesForClipDataFromEvent(source, target, primary, &unused, flag);
 }
 
-// @f4 0x140800520
+// @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
 namespace ns_AnimationSystemUtils_GetAnimationTranslation {
 struct NiPoint3 {
     float x, y, z;
@@ -405,7 +405,7 @@ bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* arClipData,
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationTranslation
 
-// @f4 0x140800dc0
+// @f4 0x140800dc0  shared/animation/AnimationSystemUtils.cpp:628
 namespace ns_AnimationSystemUtils_GetTranslationFromClipData {
 class NiPoint3 {
 public:
@@ -515,7 +515,7 @@ void GetTranslationFromClipData(const BSScrapArray<UtilsClipData> &arClipData,
 } // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_GetTranslationFromClipData
 
-// @f4 0x140800fc0
+// @f4 0x140800fc0  shared/animation/AnimationSystemUtils.cpp:648
 namespace ns_AnimationSystemUtils_GetVelocityFromClipData {
 struct NiPoint3 {
     float x, y, z;
@@ -588,7 +588,7 @@ void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* arClipDataC
 }
 }   // namespace ns_AnimationSystemUtils_GetVelocityFromClipData
 
-// @f4 0x1408011d0
+// @f4 0x1408011d0  shared/animation/AnimationSystemUtils.cpp:676
 namespace ns_AnimationSystemUtils_GetRotSpeedFromClipData {
 extern "C" {
 extern float real_3d08850a;
@@ -726,7 +726,7 @@ void GetRotSpeedFromClipData(const ClipDataArray* arClipDataC, float afTime, NiP
 }  // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_GetRotSpeedFromClipData
 
-// @f4 0x140801950
+// @f4 0x140801950  shared/animation/AnimationSystemUtils.cpp:303
 namespace ns_AnimationSystemUtils_CreateAnimationClipInfoFromStoredData {
 uint64_t AnimationClipDataSingleton_GetClipInformation_2(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTArray_Add_AnimationSystemUtils(uint64_t, uint64_t, uint64_t);
@@ -754,7 +754,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
 }
 }   // namespace ns_AnimationSystemUtils_CreateAnimationClipInfoFromStoredData
 
-// @f4 0x1408019b0
+// @f4 0x1408019b0  shared/animation/AnimationSystemUtils.cpp:1593
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint_NiQuaternion {
 // A three component vector scaled in place.  src: reasoned name
 struct Vec3 {
@@ -789,7 +789,7 @@ bool ScaleByMeasurement(float afScale, MeasuredObject* arClipData, Vec3* arEndPo
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationEndpoint_NiQuaternion
 
-// @f4 0x140801a40
+// @f4 0x140801a40  shared/animation/AnimationSystemUtils.cpp:1618
 namespace ns_AnimationSystemUtils_GetAnimationEndpoint {
 static const float sampleInterval = 0.03333f;
 struct NiPoint3 {
@@ -879,7 +879,7 @@ bool AnimationSystemUtils_GetAnimationEndpoint(float afScale, Movement *arClipDa
 }
 }   // namespace ns_AnimationSystemUtils_GetAnimationEndpoint
 
-// @f4 0x140802090
+// @f4 0x140802090  shared/animation/AnimationSystemUtils.cpp:883
 namespace ns_AnimationSystemUtils_GetContourInformation {
 class IAnimationGraphManagerHolder
 {
@@ -955,7 +955,7 @@ bool AnimationSystemUtils::GetContourInformation(IAnimationGraphManagerHolder co
 }
 }   // namespace ns_AnimationSystemUtils_GetContourInformation
 
-// @f4 0x140802260
+// @f4 0x140802260  shared/animation/AnimationSystemUtils.cpp:917
 // A point in the lookup result.  src: reasoned name
 struct Point {
     float x, y, z;
@@ -987,7 +987,7 @@ bool AnimationSystemUtils_GetProjectFromModel(void* path, void* name)
     return false;
 }
 
-// @f4 0x1408025e0
+// @f4 0x1408025e0  shared/animation/AnimationSystemUtils.cpp:991
 namespace ns_AnimationSystemUtils_ActivateGamebryoSequence {
 void* NiControllerManager_GetSequenceByName(void*, void*);
 void* NiControllerManager_GetNiControllerManager();
@@ -1008,7 +1008,7 @@ bool AnimationSystemUtils_ActivateGamebryoSequence(void*, void* arSequenceNameC)
 }
 }   // namespace ns_AnimationSystemUtils_ActivateGamebryoSequence
 
-// @f4 0x140802650
+// @f4 0x140802650  shared/animation/AnimationSystemUtils.cpp:1000
 namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences {
 // An entry of the searched array.  src: reasoned name
 struct Entry {
@@ -1042,7 +1042,7 @@ bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 }
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 
-// @f4 0x1408026b0
+// @f4 0x1408026b0  shared/animation/AnimationSystemUtils.cpp:1553
 class VisitedItem6B0;
 void BShkbAnimationGraph_SyncFromTargetImpl(VisitedItem6B0* item);  // visits the item
 
@@ -1062,7 +1062,7 @@ uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0*
     return 1;
 }
 
-// @f4 0x1408026e0
+// @f4 0x1408026e0  shared/animation/AnimationSystemUtils.cpp:1566
 // src: reasoned name. An owner with a member at +0x1c8 that callers take the address of.
 struct MemberOwner1C8 {
     char unk000[0x1c8];
@@ -1078,7 +1078,7 @@ uint32_t AnimationSystemUtils_GetAnimCharacterFunctor_operator_call(char** resul
     return member == 0;
 }
 
-// @f4 0x140802700
+// @f4 0x140802700  shared/animation/AnimationSystemUtils.cpp:1573
 class TestedItem700;
 bool BShkbAnimationGraph_GetStateImpl(TestedItem700* item, void* argument);  // the test
 
@@ -1097,7 +1097,7 @@ void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* fu
     }
 }
 
-// @f4 0x140802730
+// @f4 0x140802730  shared/animation/AnimationSystemUtils.cpp:1580
 namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call {
 class NamedObject;
 
@@ -1114,7 +1114,7 @@ void AnimationSystemUtils_GetNameFunctor_operator_call(BSFixedString** target, N
 }
 }   // namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call
 
-// @f4 0x1408029f0
+// @f4 0x1408029f0  shared/animation/AnimationSystemUtils.cpp:1207
 namespace ns_AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D {
 
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
@@ -1143,7 +1143,7 @@ bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* ar3D, void*
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D
 
-// @f4 0x140802ab0
+// @f4 0x140802ab0  shared/animation/AnimationSystemUtils.cpp:1265
 namespace ns_AnimationSystemUtils_QMotionDrivenEvent {
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
@@ -1181,7 +1181,7 @@ BSAnimationGraphEvent* AnimationSystemUtils_QMotionDrivenEvent()
 }
 }   // namespace ns_AnimationSystemUtils_QMotionDrivenEvent
 
-// @f4 0x140802b30
+// @f4 0x140802b30  shared/animation/AnimationSystemUtils.cpp:1272
 namespace ns_AnimationSystemUtils_QAnimationDrivenEvent {
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
@@ -1219,7 +1219,7 @@ BSAnimationGraphEvent* AnimationSystemUtils_QAnimationDrivenEvent()
 }
 }   // namespace ns_AnimationSystemUtils_QAnimationDrivenEvent
 
-// @f4 0x140802bb0
+// @f4 0x140802bb0  shared/animation/AnimationSystemUtils.cpp:1279
 namespace ns_AnimationSystemUtils_QAllowRotationEvent {
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
@@ -1257,7 +1257,7 @@ BSAnimationGraphEvent* AnimationSystemUtils_QAllowRotationEvent()
 }
 }   // namespace ns_AnimationSystemUtils_QAllowRotationEvent
 
-// @f4 0x140802c30
+// @f4 0x140802c30  shared/animation/AnimationSystemUtils.cpp:1286
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1278,7 +1278,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState
 
-// @f4 0x140802c50
+// @f4 0x140802c50  shared/animation/AnimationSystemUtils.cpp:1292
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1299,7 +1299,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseSt
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState
 
-// @f4 0x140802c70
+// @f4 0x140802c70  shared/animation/AnimationSystemUtils.cpp:1298
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1320,7 +1320,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionInstantAttackReset
 
-// @f4 0x140802c90
+// @f4 0x140802c90  shared/animation/AnimationSystemUtils.cpp:1304
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1341,7 +1341,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor
 
-// @f4 0x140802cb0
+// @f4 0x140802cb0  shared/animation/AnimationSystemUtils.cpp:1310
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1362,7 +1362,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype
 
-// @f4 0x140802cd0
+// @f4 0x140802cd0  shared/animation/AnimationSystemUtils.cpp:1316
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1383,7 +1383,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor
 
-// @f4 0x140802cf0
+// @f4 0x140802cf0  shared/animation/AnimationSystemUtils.cpp:1322
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1404,7 +1404,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState(
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState
 
-// @f4 0x140802d10
+// @f4 0x140802d10  shared/animation/AnimationSystemUtils.cpp:1328
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionDeferredKill {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1425,7 +1425,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionDeferredKill()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionDeferredKill
 
-// @f4 0x140802d30
+// @f4 0x140802d30  shared/animation/AnimationSystemUtils.cpp:1334
 namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1446,7 +1446,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateStart
 
-// @f4 0x140802d50
+// @f4 0x140802d50  shared/animation/AnimationSystemUtils.cpp:1340
 namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1467,7 +1467,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForUnconsciousStateEnd
 
-// @f4 0x140802d70
+// @f4 0x140802d70  shared/animation/AnimationSystemUtils.cpp:1346
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1488,7 +1488,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkCannibal
 
-// @f4 0x140802d90
+// @f4 0x140802d90  shared/animation/AnimationSystemUtils.cpp:1352
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkSandman {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1509,7 +1509,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionPerkSandman()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionPerkSandman
 
-// @f4 0x140802db0
+// @f4 0x140802db0  shared/animation/AnimationSystemUtils.cpp:1358
 namespace ns_AnimationSystemUtils_GetDefaultObjectForActionFlinchStart {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1530,7 +1530,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForActionFlinchStart()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForActionFlinchStart
 
-// @f4 0x140802dd0
+// @f4 0x140802dd0  shared/animation/AnimationSystemUtils.cpp:1363
 namespace ns_AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch {
 // src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
 class TESForm {
@@ -1551,7 +1551,7 @@ TESForm* AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch()
 }
 }   // namespace ns_AnimationSystemUtils_GetDefaultObjectForRobotModCameraSwitch
 
-// @f4 0x140802df0
+// @f4 0x140802df0  shared/animation/AnimationSystemUtils.cpp:1369
 namespace ns_AnimationSystemUtils_GetFemaleToMirrorFrontIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1571,7 +1571,7 @@ TESForm* AnimationSystemUtils_GetFemaleToMirrorFrontIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetFemaleToMirrorFrontIdle
 
-// @f4 0x140802e10
+// @f4 0x140802e10  shared/animation/AnimationSystemUtils.cpp:1375
 namespace ns_AnimationSystemUtils_GetMaleToMirrorFrontIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1591,7 +1591,7 @@ TESForm* AnimationSystemUtils_GetMaleToMirrorFrontIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetMaleToMirrorFrontIdle
 
-// @f4 0x140802e30
+// @f4 0x140802e30  shared/animation/AnimationSystemUtils.cpp:1381
 namespace ns_AnimationSystemUtils_GetFemaleFrontBodyMenuIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1611,7 +1611,7 @@ TESForm* AnimationSystemUtils_GetFemaleFrontBodyMenuIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetFemaleFrontBodyMenuIdle
 
-// @f4 0x140802e50
+// @f4 0x140802e50  shared/animation/AnimationSystemUtils.cpp:1387
 namespace ns_AnimationSystemUtils_GetMaleFrontBodyMenuIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1631,7 +1631,7 @@ TESForm* AnimationSystemUtils_GetMaleFrontBodyMenuIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetMaleFrontBodyMenuIdle
 
-// @f4 0x140802e70
+// @f4 0x140802e70  shared/animation/AnimationSystemUtils.cpp:1393
 namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1651,7 +1651,7 @@ TESForm* AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamStartIdle
 
-// @f4 0x140802e90
+// @f4 0x140802e90  shared/animation/AnimationSystemUtils.cpp:1399
 namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle {
 // src: modding community (TESForm: form type byte at +0x1a)
 class TESForm {
@@ -1671,7 +1671,7 @@ TESForm* AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle()
 }
 }   // namespace ns_AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle
 
-// @f4 0x140803230
+// @f4 0x140803230  shared/animation/AnimationSystemUtils.cpp:1461
 namespace ns_AnimationSystemUtils_KillSDM {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -1812,7 +1812,7 @@ void KillSDM()
 }
 }   // namespace ns_AnimationSystemUtils_KillSDM
 
-// @f4 0x140803440
+// @f4 0x140803440  shared/animation/AnimationSystemUtils.cpp:1522
 namespace ns_AnimationSystemUtils_PreloadAnimationData {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1953,7 +1953,7 @@ void PreloadAnimationData() {
 }
 }   // namespace ns_AnimationSystemUtils_PreloadAnimationData
 
-// @f4 0x1408035f0
+// @f4 0x1408035f0  shared/animation/AnimationSystemUtils.cpp:1544
 namespace ns_AnimationSystemUtils_ClearPreloadedAnimationData {
 // src: reasoned name. A counted object (count at +0x30, deleted through its virtual destructor at zero).
 class IOTask {
@@ -1979,7 +1979,7 @@ void AnimationSystemUtils_ClearPreloadedAnimationData()
 }
 }   // namespace ns_AnimationSystemUtils_ClearPreloadedAnimationData
 
-// @f4 0x140803620
+// @f4 0x140803620  shared/animation/AnimationSystemUtils.cpp:1670
 namespace ns_AnimationSystemUtils_IsFileInHkxDB {
 // src: PC_PDB_2019 0x140803620 (AnimationSystemUtils::IsFileInHkxDB, Shared/Animation/AnimationSystemUtils.cpp)
 
@@ -2096,7 +2096,7 @@ namespace AnimationSystemUtils
 }
 }   // namespace ns_AnimationSystemUtils_IsFileInHkxDB
 
-// @f4 0x140803be0
+// @f4 0x140803be0  shared/animation/AnimationSystemUtils.cpp:1839
 namespace ns_AnimationSystemUtils_ReleaseSubGraph {
 class ElementWalker;
 
@@ -2124,7 +2124,7 @@ void AnimationSystemUtils_ReleaseSubGraph(ElementWalkFunctor* arspGraphManager, 
 }
 }   // namespace ns_AnimationSystemUtils_ReleaseSubGraph
 
-// @f4 0x140804140
+// @f4 0x140804140  shared/animation/AnimationSystemUtils.cpp:891
 namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call {
 class TrackedElement;
 
@@ -2146,7 +2146,7 @@ uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* a
 }
 }   // namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call
 
-// @f4 0x140804170
+// @f4 0x140804170  shared/animation/AnimationSystemUtils.cpp:1505
 namespace ns_QueuedTextDataCallback {
 void WeaponUtils_FillWeaponAnimationTimes(Actor* actor);
 
@@ -2206,7 +2206,7 @@ void QueuedTextDataCallback() {
 }
 }   // namespace ns_QueuedTextDataCallback
 
-// @f4 0x1408041d0
+// @f4 0x1408041d0  shared/animation/AnimationSystemUtils.cpp:1512
 namespace ns_AnimationSystemUtils_lambda_c5973651_operator_call {
 void WeaponUtils_FillWeaponAnimationTimes(void*, void*);
 
@@ -2220,7 +2220,7 @@ int AnimationSystemUtils_lambda_c5973651_operator_call(void* apArg1, void* apWea
 }
 }   // namespace ns_AnimationSystemUtils_lambda_c5973651_operator_call
 
-// @f4 0x140804200
+// @f4 0x140804200  shared/animation/AnimationSystemUtils.cpp:1516
 namespace ns_AnimationSystemUtils_lambda_c5973651_helper_func_cdecl {
 void WeaponUtils_FillWeaponAnimationTimes(void*);
 
@@ -2234,7 +2234,7 @@ int AnimationSystemUtils_lambda_c5973651_helper_func_cdecl(void* apWeapon)
 }
 }   // namespace ns_AnimationSystemUtils_lambda_c5973651_helper_func_cdecl
 
-// @f4 0x140804240
+// @f4 0x140804240  shared/animation/AnimationSystemUtils.cpp:1529
 namespace ns_AnimationSystemUtils_lambda_d21a29df_operator_call {
 struct Object;
 struct Object2;
@@ -2273,7 +2273,7 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* arI
 }
 }   // namespace ns_AnimationSystemUtils_lambda_d21a29df_operator_call
 
-// @f4 0x1408042c0
+// @f4 0x1408042c0  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
@@ -2291,7 +2291,7 @@ bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, 
     return false;
 }
 
-// @f4 0x140804340
+// @f4 0x140804340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_d9f693eb_operator_call {
 class RegistryItem;
 
@@ -2311,7 +2311,7 @@ bool AnimationSystemUtils_lambda_d9f693eb_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_AnimationSystemUtils_lambda_d9f693eb_operator_call
 
-// @f4 0x1408043d0
+// @f4 0x1408043d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemUtils_lambda_f091e8c5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2331,7 +2331,7 @@ bool AnimationSystemUtils_lambda_f091e8c5_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_AnimationSystemUtils_lambda_f091e8c5_operator_call
 
-// @f4 0x140804420
+// @f4 0x140804420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemUtils_lambda_f091e8c5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2351,7 +2351,7 @@ bool AnimationSystemUtils_lambda_f091e8c5_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_AnimationSystemUtils_lambda_f091e8c5_helper_func_cdecl
 
-// @f4 0x1408044a0
+// @f4 0x1408044a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemUtils_lambda_016a79b4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2363,7 +2363,7 @@ bool AnimationSystemUtils_lambda_016a79b4_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_AnimationSystemUtils_lambda_016a79b4_operator_call
 
-// @f4 0x1408044c0
+// @f4 0x1408044c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemUtils_lambda_016a79b4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2377,7 +2377,7 @@ bool AnimationSystemUtils_lambda_016a79b4_helper_func_cdecl(void* const& aHandle
 }
 }   // namespace ns_AnimationSystemUtils_lambda_016a79b4_helper_func_cdecl
 
-// @f4 0x1408044f0
+// @f4 0x1408044f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationSystemUtils {
 class ClipGeneratorData;
 class BoundAnimationData;
@@ -2421,7 +2421,7 @@ uint32_t BSTArray_Add_AnimationSystemUtils(ScrapArray* array, const ClipGenerato
 }
 }   // namespace ns_BSTArray_Add_AnimationSystemUtils
 
-// @f4 0x140804570
+// @f4 0x140804570  bscore/BSTArray.inl:677
 namespace ns_BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ClipGeneratorData_BoundAnimationData_float {
 struct Object;
 struct Elem1_8;
@@ -2463,7 +2463,7 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 }
 }   // namespace ns_BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ClipGeneratorData_BoundAnimationData_float
 
-// @f4 0x140804610
+// @f4 0x140804610  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier {
 struct Node {
     uint8_t unk00[0x30];
@@ -2497,7 +2497,7 @@ void BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier(Pool* pool, void* arFunctor
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_SubgraphIdentifier
 
-// @f4 0x140804670
+// @f4 0x140804670  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_SubgraphIdentifier {
 struct TreeNode;
 
@@ -2544,7 +2544,7 @@ void BSTBTreePolicy_ClearNode_SubgraphIdentifier(TreeOwner* owner, TreeNode** ap
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_SubgraphIdentifier
 
-// @f4 0x140804750
+// @f4 0x140804750  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFixedString_32 {
 void BSFixedString_ctor_2(void* element, void* argument);
 
@@ -2572,7 +2572,7 @@ void BSTArray_ConstructItems_BSFixedString_32(ElementArray* object, uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFixedString_32
 
-// @f4 0x140804850
+// @f4 0x140804850  bscore/BSTArray.h:700
 // src: reasoned name. One 0x20-byte entry of the walked array.
 struct WalkedEntry20 {
     char bytes[0x20];
@@ -2613,7 +2613,7 @@ uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker
     return result;
 }
 
-// @f4 0x1408048c0
+// @f4 0x1408048c0  bscore/bstscrapset.h:82
 extern "C" {
     void BSTBTreePolicy_IterateNode_SubgraphIdentifier(void* param_rcx, void* param_rdx);
 }
@@ -2629,7 +2629,7 @@ void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* self, void* ar
     }
 }
 
-// @f4 0x140804900
+// @f4 0x140804900  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
@@ -2692,7 +2692,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
 
-// @f4 0x140804a20
+// @f4 0x140804a20  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils {
 // Under memory context 0x73 and the owner's lock: walks the owner's small
 // array and hands each element whose object has the wanted exact type to the
@@ -2755,7 +2755,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimat
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils
 
-// @f4 0x140804b40
+// @f4 0x140804b40  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c5973651 {
 
 void WeaponUtils_FillWeaponAnimationTimes(TESForm* form);
@@ -2792,7 +2792,7 @@ void TESDataHandler::ForEachFormOfType(int32_t aeType)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_c5973651
 
-// @f4 0x140804bd0
+// @f4 0x140804bd0  bscore/bstbtree.h:1018
 namespace ns_BSTBTreePolicy_IterateNode_SubgraphIdentifier {
 struct FormKey
 {
@@ -2859,7 +2859,7 @@ int BSTBTreePolicy_IterateNode_SubgraphIdentifier(TreeNode* apNode, KeyVisitor* 
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_SubgraphIdentifier
 
-// @f4 0x140804cb0
+// @f4 0x140804cb0  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_16c84ab0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2928,7 +2928,7 @@ void BSResource_EntryBucketQueue_Process_lambda_16c84ab0(SlotRing* ring, NodeSin
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_16c84ab0
 
-// @f4 0x1408050a0
+// @f4 0x1408050a0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils {
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
@@ -3018,7 +3018,7 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils
 
-// @f4 0x1408051c0
+// @f4 0x1408051c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -3030,7 +3030,7 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor
 
-// @f4 0x1408051f0
+// @f4 0x1408051f0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_SubgraphIdentifier {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -3051,7 +3051,7 @@ BlockTree* BSTBTree_ctor_SubgraphIdentifier(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_SubgraphIdentifier
 
-// @f4 0x140805240
+// @f4 0x140805240  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_SubgraphIdentifier {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -3072,7 +3072,7 @@ BlockTree* BSTBTreePolicy_ctor_SubgraphIdentifier(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_SubgraphIdentifier
 
-// @f4 0x140805290
+// @f4 0x140805290  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_SubgraphIdentifier {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -3093,7 +3093,7 @@ BlockTree* BSTHashMapBase_ctor_SubgraphIdentifier(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_SubgraphIdentifier
 
-// @f4 0x1408052e0
+// @f4 0x1408052e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_AnimationGraphData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -3124,7 +3124,7 @@ void* BSTObjectArena_ctor_AnimationGraphData(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_AnimationGraphData
 
-// @f4 0x140805320
+// @f4 0x140805320  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_SubgraphIdentifier_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -3145,7 +3145,7 @@ BlockTree* BSTScrapSet_SubgraphIdentifier_ctor(BlockTree* tree)
 }
 }   // namespace ns_BSTScrapSet_SubgraphIdentifier_ctor
 
-// @f4 0x140805370
+// @f4 0x140805370  bscore/BSTSmallArray.inl:165
 void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(void* apThis);
 
 void* BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils(void* apThis)
@@ -3154,7 +3154,7 @@ void* BSTSmallArray_SubgraphHandle_2_ctor_AnimationSystemUtils(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140805390
+// @f4 0x140805390  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSFixedString_4_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -3166,7 +3166,7 @@ void* BSTSmallArray_BSFixedString_4_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_BSFixedString_4_ctor
 
-// @f4 0x1408054b0
+// @f4 0x1408054b0  shared/animation/AnimationSystemUtils.cpp:1749
 namespace ns_SubBehaviorLoadedQueryFunctor_ctor {
 // src: reasoned name. A named value: the name part, then an optional 32-bit value (+0x20, flag +0x24).
 struct SubBehaviorLoadedQueryFunctor {
@@ -3188,7 +3188,7 @@ SubBehaviorLoadedQueryFunctor* SubBehaviorLoadedQueryFunctor_ctor(SubBehaviorLoa
 }
 }   // namespace ns_SubBehaviorLoadedQueryFunctor_ctor
 
-// @f4 0x140805500
+// @f4 0x140805500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_dtor {
 extern "C" {
 void BSFixedString_dtor(void* elem);
@@ -3230,7 +3230,7 @@ void SmallArr::Clear() {
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_dtor
 
-// @f4 0x140805590
+// @f4 0x140805590  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_SubgraphIdentifier {
 struct Node {
     uint8_t unk00[0x30];
@@ -3284,7 +3284,7 @@ void Tree::BSTBTreePolicy_dtor_SubgraphIdentifier() {
 }
 }   // namespace ns_BSTBTreePolicy_dtor_SubgraphIdentifier
 
-// @f4 0x140805660
+// @f4 0x140805660  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_AnimationGraphData {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -3420,7 +3420,7 @@ void AnimationGraphData_WeightedClipData_dtor(WeightedClipData* self)
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_dtor
 
-// @f4 0x1408058b0
+// @f4 0x1408058b0  gamebryo/corelibs/nimain/NiQuaternion.inl:38
 namespace ns_NiQuaternion_operator_mul_AnimationSystemUtils {
 extern "C" void* NiQuaternion_operator_mul_assign(void*, const void*);
 
@@ -3445,7 +3445,7 @@ NiQuaternion NiQuaternion::NiQuaternion_operator_mul_AnimationSystemUtils(const 
 }
 }   // namespace ns_NiQuaternion_operator_mul_AnimationSystemUtils
 
-// @f4 0x140805960
+// @f4 0x140805960  bscore/bstscrapset.h:125
 namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3495,7 +3495,7 @@ int BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call(Object*
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call
 
-// @f4 0x1408059c0
+// @f4 0x1408059c0  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor {
 extern unsigned __int64 BShkbAnimationGraph_GraphTypeName;
 
@@ -3552,7 +3552,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor(V
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetSyncInfoFunctor
 
-// @f4 0x140805a50
+// @f4 0x140805a50  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor {
 enum ForEachResult
 {
@@ -3611,7 +3611,7 @@ ForEachResult LocalVisithkbGraphFunctor::AnimationSystemUtils_VisithkbGraphFunct
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GraphInTransitionFunctor
 
-// @f4 0x140805ac0
+// @f4 0x140805ac0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor {
 struct UnkTyped
 {
@@ -3642,7 +3642,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQue
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorLoadedQueryFunctor
 
-// @f4 0x140805b20
+// @f4 0x140805b20  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor {
 struct UnkTyped
 {
@@ -3673,7 +3673,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFu
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SubBehaviorReleaseFunctor
 
-// @f4 0x140805b80
+// @f4 0x140805b80  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeStateFunctor {
 extern "C" void** BShkbAnimationGraph_GetGraphTypeImpl(void* object);
 extern "C" bool BShkbUtils_WillEventChangeState(void* map, void* key, void* value);
@@ -3725,7 +3725,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeState
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_WillEventChangeStateFunctor
 
-// @f4 0x140805c00
+// @f4 0x140805c00  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -3762,7 +3762,7 @@ uint32_t Visitor::AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_oper
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_lambda_a3494641_operator_call
 
-// @f4 0x140805c70
+// @f4 0x140805c70  shared/animation/AnimationSystemUtils.cpp:793
 namespace ns_GetSyncInfoFunctor_operator_call {
 uint64_t BShkbUtils_GetActiveSyncInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -3781,7 +3781,7 @@ uint32_t GetSyncInfoFunctor_operator_call(uint64_t arg1, uint64_t arGraph)
 }
 }   // namespace ns_GetSyncInfoFunctor_operator_call
 
-// @f4 0x140805cc0
+// @f4 0x140805cc0  shared/animation/AnimationSystemUtils.cpp:1238
 // src: reasoned name. An element whose part at +0x1c8 is tested.
 struct TestedPartOwner {
     char unk000[0x1c8];
@@ -3803,7 +3803,7 @@ uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedP
     return 1;
 }
 
-// @f4 0x140805d10
+// @f4 0x140805d10  shared/animation/AnimationSystemUtils.cpp:1755
 namespace ns_SubBehaviorLoadedQueryFunctor_operator_call {
 struct SmallArr {
     uint32_t capacity;
@@ -3846,7 +3846,7 @@ uint32_t SubBehaviorLoadedQueryFunctor_operator_call(SmallArr* arr, void* arAnim
 }
 }   // namespace ns_SubBehaviorLoadedQueryFunctor_operator_call
 
-// @f4 0x140805e10
+// @f4 0x140805e10  shared/animation/AnimationSystemUtils.cpp:1815
 namespace ns_SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils {
 // src: PC_PDB_2019 0x140805e10
 
@@ -3929,7 +3929,7 @@ BSContainer::ForEachResult SubBehaviorReleaseFunctor::operator()(BShkbAnimationG
 }
 }   // namespace ns_SubBehaviorReleaseFunctor_operator_call_AnimationSystemUtils
 
-// @f4 0x140805f10
+// @f4 0x140805f10  shared/animation/AnimationSystemUtils.cpp:204
 namespace ns_WillEventChangeStateFunctor_operator_call {
 struct Sub
 {
@@ -3970,7 +3970,7 @@ int WillEventChangeStateFunctor_operator_call(Context* self, Object* arGraph)
 }
 }   // namespace ns_WillEventChangeStateFunctor_operator_call
 
-// @f4 0x140805f60
+// @f4 0x140805f60  gamebryo/corelibs/nimain/NiQuaternion.inl:44
 namespace ns_NiQuaternion_operator_mul_assign {
 class NiQuaternion
 {
@@ -4054,7 +4054,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor
 
-// @f4 0x140806200
+// @f4 0x140806200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils {
 // A BSTArray of 0x20-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray20 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4070,7 +4070,7 @@ uint32_t BSTArray_AddUninitialized_AnimationSystemUtils(ScrapArray20* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils
 
-// @f4 0x140806240
+// @f4 0x140806240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -4100,7 +4100,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
-// @f4 0x140806280
+// @f4 0x140806280  bscore/BSTObjectArena.h:554
 // src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
 struct QueueBlock200 {
     char items[0x200];    // 000
@@ -4154,7 +4154,7 @@ QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
                                          : QueuePosition(first ? writePosition : 0, first);
 }
 
-// @f4 0x1408062f0
+// @f4 0x1408062f0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {
 struct Page
 {
@@ -4190,7 +4190,7 @@ Position PagedBuffer::BSTObjectArena_Begin_AnimationGraphData() const
 }
 }   // namespace ns_BSTObjectArena_Begin_AnimationGraphData
 
-// @f4 0x140806360
+// @f4 0x140806360  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Clear {
 extern "C" {
 void BSFixedString_dtor(void* elem);
@@ -4243,7 +4243,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Clear
 
-// @f4 0x1408063e0
+// @f4 0x1408063e0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_AnimationGraphData {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -4328,7 +4328,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_AnimationGraphData
 
-// @f4 0x140806540
+// @f4 0x140806540  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_AnimationGraphData {
 // src: modding community (BSFixedString: one pooled string handle).
 struct PooledStringHandle {
@@ -4372,7 +4372,7 @@ void BSTObjectArena_ClearFront_AnimationGraphData(NamedEntryStack30* stack, bool
 }
 }   // namespace ns_BSTObjectArena_ClearFront_AnimationGraphData
 
-// @f4 0x1408065a0
+// @f4 0x1408065a0  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_SubgraphIdentifier {
 extern void BSTBTreePolicy_ClearNode_SubgraphIdentifier(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -4393,7 +4393,7 @@ void BSTBTreePolicy_ClearImpl_SubgraphIdentifier(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_SubgraphIdentifier
 
-// @f4 0x140806670
+// @f4 0x140806670  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_SubgraphIdentifier {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
@@ -4415,7 +4415,7 @@ void BSTBTreePolicy_DeleteNode_SubgraphIdentifier(void* apArg1, void* apNode, ui
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_SubgraphIdentifier
 
-// @f4 0x140806710
+// @f4 0x140806710  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems {
 // Destroys the fixed string at `item`.
 void BSFixedString_dtor(BSFixedString* item);
@@ -4454,7 +4454,7 @@ void BSFixedStringArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount)
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems
 
-// @f4 0x1408069c0
+// @f4 0x1408069c0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_AnimationClipDataSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4473,7 +4473,7 @@ void BSTSingletonSDM_InitSDM_AnimationClipDataSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_AnimationClipDataSingleton
 
-// @f4 0x1408069f0
+// @f4 0x1408069f0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSAnimationSubGraphDataSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4492,7 +4492,7 @@ void BSTSingletonSDM_InitSDM_BGSAnimationSubGraphDataSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSAnimationSubGraphDataSingleton
 
-// @f4 0x140806a20
+// @f4 0x140806a20  bscore/bstsingleton.h:184
 struct LazyStatic;
 struct LazyResult;
 
@@ -4509,7 +4509,7 @@ void BSTSingletonSDM_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton()
     }
 }
 
-// @f4 0x140806a50
+// @f4 0x140806a50  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSSynchronizedAnimationManager {
 struct LazyStatic;
 struct LazyResult;
@@ -4528,7 +4528,7 @@ void BSTSingletonSDM_InitSDM_BGSSynchronizedAnimationManager()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSSynchronizedAnimationManager
 
-// @f4 0x140806a80
+// @f4 0x140806a80  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSLimbIKModifierUtility {
 struct LazyStatic;
 struct LazyResult;
@@ -4547,7 +4547,7 @@ void BSTSingletonSDM_InitSDM_BSLimbIKModifierUtility()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSLimbIKModifierUtility
 
-// @f4 0x140806ab0
+// @f4 0x140806ab0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSStateMachineCallbackSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4566,7 +4566,7 @@ void BSTSingletonSDM_InitSDM_BSStateMachineCallbackSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSStateMachineCallbackSingleton
 
-// @f4 0x140806ae0
+// @f4 0x140806ae0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSiStateTaggingListenerSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4585,7 +4585,7 @@ void BSTSingletonSDM_InitSDM_BSiStateTaggingListenerSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSiStateTaggingListenerSingleton
 
-// @f4 0x140806b10
+// @f4 0x140806b10  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationClipDataSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4604,7 +4604,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationClipDataSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationClipDataSingleton
 
-// @f4 0x140806b40
+// @f4 0x140806b40  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSAnimationSubGraphDataSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4623,7 +4623,7 @@ void BSTSingletonSDMBase_InitSDM_BGSAnimationSubGraphDataSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSAnimationSubGraphDataSingleton
 
-// @f4 0x140806b70
+// @f4 0x140806b70  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4642,7 +4642,7 @@ void BSTSingletonSDMBase_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSGamebryoSequenceGeneratorHolderSingleton
 
-// @f4 0x140806ba0
+// @f4 0x140806ba0  bscore/bstsingleton.h:101
 struct LazyStatic;
 struct LazyResult;
 
@@ -4659,7 +4659,7 @@ void BSTSingletonSDMBase_InitSDM_BGSSynchronizedAnimationManager()
     }
 }
 
-// @f4 0x140806bd0
+// @f4 0x140806bd0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSLimbIKModifierUtility {
 struct LazyStatic;
 struct LazyResult;
@@ -4678,7 +4678,7 @@ void BSTSingletonSDMBase_InitSDM_BSLimbIKModifierUtility()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSLimbIKModifierUtility
 
-// @f4 0x140806c00
+// @f4 0x140806c00  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSStateMachineCallbackSingleton {
 struct LazyStatic;
 struct LazyResult;
@@ -4697,7 +4697,7 @@ void BSTSingletonSDMBase_InitSDM_BSStateMachineCallbackSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSStateMachineCallbackSingleton
 
-// @f4 0x140806c30
+// @f4 0x140806c30  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSiStateTaggingListenerSingleton {
 struct BSiStateTaggingListenerSingleton;
 
@@ -4715,7 +4715,7 @@ void BSTSingletonSDMBase_InitSDM_BSiStateTaggingListenerSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSiStateTaggingListenerSingleton
 
-// @f4 0x140806c60
+// @f4 0x140806c60  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.h:61
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BGSGamebryoSequenceGeneratorHolderSingleton[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
@@ -4735,7 +4735,7 @@ void BGSGamebryoSequenceGeneratorHolderSingleton_InitSDM()
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_InitSDM
 
-// @f4 0x140806c90
+// @f4 0x140806c90  shared/animation/BSLimbIKModifierUtility.h:101
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
 extern void* BSTSingletonSDMOpStaticBuffer_BSLimbIKModifierUtility_QBuffer_cBuffer;
@@ -4753,7 +4753,7 @@ void BSLimbIKModifierUtility::InitSDM()
 }
 
 
-// @f4 0x140806cc0
+// @f4 0x140806cc0  bsanimation/BSStateMachineCallbackSingleton.h:48
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSStateMachineCallbackSingleton;
@@ -4771,7 +4771,7 @@ void BSStateMachineCallbackSingleton::InitSDM()
 }
 
 
-// @f4 0x140806cf0
+// @f4 0x140806cf0  bsanimation/BSiStateTaggingListenerSingleton.h:52
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSiStateTaggingListenerSingleton;
@@ -4789,7 +4789,7 @@ void BSiStateTaggingListenerSingleton::InitSDM()
 }
 
 
-// @f4 0x140806d20
+// @f4 0x140806d20  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -4822,7 +4822,7 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve(SmallA
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve
 
-// @f4 0x140806d80
+// @f4 0x140806d80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationClipDataSingleton {
 
 extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton_global;  // the singleton, constructed in a static buffer
@@ -4843,7 +4843,7 @@ void AnimationClipDataSingletonSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationClipDataSingleton
 
-// @f4 0x140806db0
+// @f4 0x140806db0  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 void BGSAnimationSubGraphDataSingleton_dtor(void*);
 
@@ -4856,7 +4856,7 @@ void BSTSingletonSDM_KillSDM_BGSAnimationSubGraphDataSingleton()
     }
 }
 
-// @f4 0x140806de0
+// @f4 0x140806de0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
 
 extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton_global;  // the singleton, constructed in a static buffer
@@ -4877,7 +4877,7 @@ void BGSGamebryoSequenceGeneratorHolderSingletonSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton
 
-// @f4 0x140806e10
+// @f4 0x140806e10  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSSynchronizedAnimationManager {
 
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager_global;  // the singleton, constructed in a static buffer
@@ -4898,7 +4898,7 @@ void BGSSynchronizedAnimationManagerSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSSynchronizedAnimationManager
 
-// @f4 0x140806e40
+// @f4 0x140806e40  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSLimbIKModifierUtility {
 
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility_global;  // the singleton, constructed in a static buffer
@@ -4919,7 +4919,7 @@ void BSLimbIKModifierUtilitySingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSLimbIKModifierUtility
 
-// @f4 0x140806e70
+// @f4 0x140806e70  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSiStateTaggingListenerSingleton {
 
 extern BSiStateTaggingListenerSingleton* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton_global;  // the singleton, constructed in a static buffer
@@ -4940,7 +4940,7 @@ void BSiStateTaggingListenerSingletonSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSiStateTaggingListenerSingleton
 
-// @f4 0x140806ea0
+// @f4 0x140806ea0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationClipDataSingleton {
 
 extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton_global;  // the singleton, constructed in a static buffer
@@ -4961,7 +4961,7 @@ void AnimationClipDataSingletonSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationClipDataSingleton
 
-// @f4 0x140806ed0
+// @f4 0x140806ed0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSAnimationSubGraphDataSingleton {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 void BGSAnimationSubGraphDataSingleton_dtor(void*);
@@ -4976,7 +4976,7 @@ void BSTSingletonSDMBase_KillSDM_BGSAnimationSubGraphDataSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSAnimationSubGraphDataSingleton
 
-// @f4 0x140806f00
+// @f4 0x140806f00  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton {
 
 extern BGSGamebryoSequenceGeneratorHolderSingleton* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton_global;  // the singleton, constructed in a static buffer
@@ -4997,7 +4997,7 @@ void BGSGamebryoSequenceGeneratorHolderSingletonSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSGamebryoSequenceGeneratorHolderSingleton
 
-// @f4 0x140806f30
+// @f4 0x140806f30  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSSynchronizedAnimationManager {
 
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager_global;  // the singleton, constructed in a static buffer
@@ -5018,7 +5018,7 @@ void BGSSynchronizedAnimationManagerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSSynchronizedAnimationManager
 
-// @f4 0x140806f60
+// @f4 0x140806f60  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSLimbIKModifierUtility {
 
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility_global;  // the singleton, constructed in a static buffer
@@ -5039,7 +5039,7 @@ void BSLimbIKModifierUtilitySDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSLimbIKModifierUtility
 
-// @f4 0x140806f90
+// @f4 0x140806f90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSiStateTaggingListenerSingleton {
 
 extern BSiStateTaggingListenerSingleton* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton_global;  // the singleton, constructed in a static buffer
@@ -5060,7 +5060,7 @@ void BSiStateTaggingListenerSingletonSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSiStateTaggingListenerSingleton
 
-// @f4 0x140806fc0
+// @f4 0x140806fc0  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.h:67
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM {
 struct BGSGamebryoSequenceGeneratorHolderSingleton
 {
@@ -5082,7 +5082,7 @@ void BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM()
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_KillSDM
 
-// @f4 0x140807000
+// @f4 0x140807000  shared/animation/BSLimbIKModifierUtility.h:108
 namespace ns_BSLimbIKModifierUtility_KillSDM {
 struct LazyStatic;
 struct LazyResult;
@@ -5108,7 +5108,7 @@ void BSLimbIKModifierUtility_KillSDM()
 }
 }   // namespace ns_BSLimbIKModifierUtility_KillSDM
 
-// @f4 0x140807040
+// @f4 0x140807040  bsanimation/BSiStateTaggingListenerSingleton.h:58
 namespace ns_BSiStateTaggingListenerSingleton_KillSDM {
 struct LazyStatic;
 struct LazyResult;
@@ -5134,7 +5134,7 @@ void BSiStateTaggingListenerSingleton_KillSDM()
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_KillSDM
 
-// @f4 0x140807080
+// @f4 0x140807080  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -5163,7 +5163,7 @@ void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems(SmallArray1
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems
 
-// @f4 0x140807330
+// @f4 0x140807330  bscore/BSTArray.inl:1146
 struct SmallArray
 {
     uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
@@ -5192,7 +5192,7 @@ void SmallArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFas
     base.size -= total;
 }
 
-// @f4 0x140807390
+// @f4 0x140807390  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
@@ -5234,7 +5234,7 @@ void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData
 
-// @f4 0x140807490
+// @f4 0x140807490  bscore/BSTObjectArena.h:555
 // src: reasoned name. A block of a chunked queue: 0x600 bytes of items, then the link to the next block.
 struct QueueBlock600 {
     char items[0x600];    // 000
@@ -5288,7 +5288,7 @@ QueuePosition600 ChunkedQueue600Reader::BSTObjectArena_begin_AnimationGraphData(
                                          : QueuePosition600(first ? writePosition : 0, first);
 }
 
-// @f4 0x142a6ba90
+// @f4 0x142a6ba90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils;
 void* atexit_atonexit(void*);
@@ -5298,7 +5298,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSys
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils
 
-// @f4 0x142a6baa0
+// @f4 0x142a6baa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils;
 void* atexit_atonexit(void*);
@@ -5308,7 +5308,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSyst
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
-// @f4 0x142a6bab0
+// @f4 0x142a6bab0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils;
 void* atexit_atonexit(void*);
@@ -5318,7 +5318,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
-// @f4 0x142a6bac0
+// @f4 0x142a6bac0  shared/animation/AnimationSystemUtils.cpp:72
 namespace ns_init_ActionChangeAnimArchetypeDO_SC {
 extern unsigned char ActionChangeAnimArchetypeDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5332,7 +5332,7 @@ void init_ActionChangeAnimArchetypeDO_SC()
 }
 }   // namespace ns_init_ActionChangeAnimArchetypeDO_SC
 
-// @f4 0x142a6bb00
+// @f4 0x142a6bb00  shared/animation/AnimationSystemUtils.cpp:73
 namespace ns_init_ActionChangeAnimFlavorDO_SC {
 extern unsigned char ActionChangeAnimFlavorDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5346,7 +5346,7 @@ void init_ActionChangeAnimFlavorDO_SC()
 }
 }   // namespace ns_init_ActionChangeAnimFlavorDO_SC
 
-// @f4 0x142a6bb40
+// @f4 0x142a6bb40  shared/animation/AnimationSystemUtils.cpp:75
 namespace ns_init_ActionDeferredKillDO_SC {
 extern unsigned char ActionDeferredKillDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5360,7 +5360,7 @@ void init_ActionDeferredKillDO_SC()
 }
 }   // namespace ns_init_ActionDeferredKillDO_SC
 
-// @f4 0x142a6bb80
+// @f4 0x142a6bb80  shared/animation/AnimationSystemUtils.cpp:74
 extern unsigned char ActionEnterDialogueCameraStateDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5372,7 +5372,7 @@ void init_ActionEnterDialogueCameraStateDO_SC()
     atexit_atonexit(atexit_ActionEnterDialogueCameraStateDO_SC);
 }
 
-// @f4 0x142a6bbc0
+// @f4 0x142a6bbc0  shared/animation/AnimationSystemUtils.cpp:81
 namespace ns_init_ActionFlinchStartDO_SC {
 extern unsigned char ActionFlinchStartDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5386,7 +5386,7 @@ void init_ActionFlinchStartDO_SC()
 }
 }   // namespace ns_init_ActionFlinchStartDO_SC
 
-// @f4 0x142a6bc00
+// @f4 0x142a6bc00  shared/animation/AnimationSystemUtils.cpp:71
 namespace ns_init_ActionIdleFlavorDO_SC {
 extern unsigned char ActionIdleFlavorDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5400,7 +5400,7 @@ void init_ActionIdleFlavorDO_SC()
 }
 }   // namespace ns_init_ActionIdleFlavorDO_SC
 
-// @f4 0x142a6bc40
+// @f4 0x142a6bc40  shared/animation/AnimationSystemUtils.cpp:69
 namespace ns_init_ActionInitializeToBaseStateDO_SC {
 extern unsigned char ActionInitializeToBaseStateDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5414,7 +5414,7 @@ void init_ActionInitializeToBaseStateDO_SC()
 }
 }   // namespace ns_init_ActionInitializeToBaseStateDO_SC
 
-// @f4 0x142a6bc80
+// @f4 0x142a6bc80  shared/animation/AnimationSystemUtils.cpp:78
 namespace ns_init_ActionInstantAttackReset_DO {
 extern unsigned char ActionInstantAttackReset_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5428,7 +5428,7 @@ void init_ActionInstantAttackReset_DO()
 }
 }   // namespace ns_init_ActionInstantAttackReset_DO
 
-// @f4 0x142a6bcc0
+// @f4 0x142a6bcc0  shared/animation/AnimationSystemUtils.cpp:70
 namespace ns_init_ActionInstantInitializeToBaseStateDO_SC {
 extern unsigned char ActionInstantInitializeToBaseStateDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5442,7 +5442,7 @@ void init_ActionInstantInitializeToBaseStateDO_SC()
 }
 }   // namespace ns_init_ActionInstantInitializeToBaseStateDO_SC
 
-// @f4 0x142a6bd00
+// @f4 0x142a6bd00  shared/animation/AnimationSystemUtils.cpp:79
 namespace ns_init_ActionPerkCannibalDO_SC {
 extern unsigned char ActionPerkCannibalDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5456,7 +5456,7 @@ void init_ActionPerkCannibalDO_SC()
 }
 }   // namespace ns_init_ActionPerkCannibalDO_SC
 
-// @f4 0x142a6bd40
+// @f4 0x142a6bd40  shared/animation/AnimationSystemUtils.cpp:80
 namespace ns_init_ActionPerkSandmanDO_SC {
 extern unsigned char ActionPerkSandmanDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5470,7 +5470,7 @@ void init_ActionPerkSandmanDO_SC()
 }
 }   // namespace ns_init_ActionPerkSandmanDO_SC
 
-// @f4 0x142a6bd80
+// @f4 0x142a6bd80  shared/animation/AnimationSystemUtils.cpp:77
 extern unsigned char ActionUnconsciousStateEndDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5482,7 +5482,7 @@ void init_ActionUnconsciousStateEndDO_SC()
     atexit_atonexit(atexit_ActionUnconsciousStateEndDO_SC);
 }
 
-// @f4 0x142a6bdc0
+// @f4 0x142a6bdc0  shared/animation/AnimationSystemUtils.cpp:76
 namespace ns_init_ActionUnconsciousStateStartDO_SC {
 extern unsigned char ActionUnconsciousStateStartDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5496,7 +5496,7 @@ void init_ActionUnconsciousStateStartDO_SC()
 }
 }   // namespace ns_init_ActionUnconsciousStateStartDO_SC
 
-// @f4 0x142a6be00
+// @f4 0x142a6be00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AnimationSystemUtils {
 extern float DEG_1_AnimationSystemUtils;
 extern float DEG_15_AnimationSystemUtils;
@@ -5508,7 +5508,7 @@ void init_DEG_15_AnimationSystemUtils()
 }
 }   // namespace ns_init_DEG_15_AnimationSystemUtils
 
-// @f4 0x142a6be20
+// @f4 0x142a6be20  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AnimationSystemUtils {
 extern float DEG_TO_RAD_AnimationSystemUtils;
 extern float DEG_1_AnimationSystemUtils;
@@ -5519,7 +5519,7 @@ void init_DEG_1_AnimationSystemUtils()
 }
 }   // namespace ns_init_DEG_1_AnimationSystemUtils
 
-// @f4 0x142a6be40
+// @f4 0x142a6be40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5528,7 +5528,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSystemUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSystemUtils, 0);
 }
 
-// @f4 0x142a6bea0
+// @f4 0x142a6bea0  shared/animation/AnimationSystemUtils.cpp:86
 namespace ns_init_IdleFemaleFrontBodyMenuDO_SC {
 extern unsigned char IdleFemaleFrontBodyMenuDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5542,7 +5542,7 @@ void init_IdleFemaleFrontBodyMenuDO_SC()
 }
 }   // namespace ns_init_IdleFemaleFrontBodyMenuDO_SC
 
-// @f4 0x142a6bee0
+// @f4 0x142a6bee0  shared/animation/AnimationSystemUtils.cpp:84
 namespace ns_init_IdleFemaleToMaleSwitchDO_SC {
 extern unsigned char IdleFemaleToMaleSwitchDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5556,7 +5556,7 @@ void init_IdleFemaleToMaleSwitchDO_SC()
 }
 }   // namespace ns_init_IdleFemaleToMaleSwitchDO_SC
 
-// @f4 0x142a6bf20
+// @f4 0x142a6bf20  shared/animation/AnimationSystemUtils.cpp:87
 namespace ns_init_IdleMaleFrontBodyMenuDO_SC {
 extern unsigned char IdleMaleFrontBodyMenuDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5570,7 +5570,7 @@ void init_IdleMaleFrontBodyMenuDO_SC()
 }
 }   // namespace ns_init_IdleMaleFrontBodyMenuDO_SC
 
-// @f4 0x142a6bf60
+// @f4 0x142a6bf60  shared/animation/AnimationSystemUtils.cpp:85
 extern unsigned char IdleMaleToFemaleSwitchDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5582,7 +5582,7 @@ void init_IdleMaleToFemaleSwitchDO_SC()
     atexit_atonexit(atexit_IdleMaleToFemaleSwitchDO_SC);
 }
 
-// @f4 0x142a6bfa0
+// @f4 0x142a6bfa0  shared/animation/AnimationSystemUtils.cpp:89
 namespace ns_init_IdleSurgeryMenuBodyCamEndDO_SC {
 extern unsigned char IdleSurgeryMenuBodyCamEndDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5596,7 +5596,7 @@ void init_IdleSurgeryMenuBodyCamEndDO_SC()
 }
 }   // namespace ns_init_IdleSurgeryMenuBodyCamEndDO_SC
 
-// @f4 0x142a6bfe0
+// @f4 0x142a6bfe0  shared/animation/AnimationSystemUtils.cpp:88
 namespace ns_init_IdleSurgeryMenuBodyCamStartDO_SC {
 extern unsigned char IdleSurgeryMenuBodyCamStartDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5610,7 +5610,7 @@ void init_IdleSurgeryMenuBodyCamStartDO_SC()
 }
 }   // namespace ns_init_IdleSurgeryMenuBodyCamStartDO_SC
 
-// @f4 0x142a6c020
+// @f4 0x142a6c020  shared/animation/AnimationSystemUtils.cpp:82
 namespace ns_init_RobotModCameraSwitchDO_SC {
 extern unsigned char RobotModCameraSwitchDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5624,7 +5624,7 @@ void init_RobotModCameraSwitchDO_SC()
 }
 }   // namespace ns_init_RobotModCameraSwitchDO_SC
 
-// @f4 0x142a6c060
+// @f4 0x142a6c060  shared/animation/AnimationSystemUtils.cpp:100
 namespace ns_init_SyncPointEventNames {
 struct GlobalObject;
 extern GlobalObject SyncPointEventNames_iSize;
@@ -5640,7 +5640,7 @@ int init_SyncPointEventNames()
 }
 }   // namespace ns_init_SyncPointEventNames
 
-// @f4 0x142a6c080
+// @f4 0x142a6c080  shared/animation/AnimationSystemUtils.cpp:91
 namespace ns_init_bApplyFootSyncVelocityChangeS {
 
 
@@ -5664,7 +5664,7 @@ void InitINISetting_bApplyFootSyncVelocityChange_Animation()
 }
 }   // namespace ns_init_bApplyFootSyncVelocityChangeS
 
-// @f4 0x142a6c0e0
+// @f4 0x142a6c0e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AnimationSystemUtils {
 extern float fHk2BSScaleSC_AnimationSystemUtils;
 extern float fBS2HkScaleSC_AnimationSystemUtils;
@@ -5676,7 +5676,7 @@ void init_bhkConvert_fBS2HkScaleSC_AnimationSystemUtils()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AnimationSystemUtils
 
-// @f4 0x142a6c100
+// @f4 0x142a6c100  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationSystemUtils {
 extern float DEG_15_AnimationSystemUtils;
 extern float fMaxAngleToConsiderForwardC_AnimationSystemUtils;
@@ -5687,7 +5687,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationSystemUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationSystemUtils
 
-// @f4 0x142a6c120
+// @f4 0x142a6c120  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_AnimationSystemUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils;
 
@@ -5696,7 +5696,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSystemUtils = DEG_15_AnimationSystemUtils;
 }
 
-// @f4 0x142a6c1b0
+// @f4 0x142a6c1b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AnimationSystemUtils {
 extern float DEG_1_AnimationSystemUtils;
 extern float fSmallAngleS_AnimationSystemUtils;
@@ -5707,7 +5707,7 @@ void init_Movement_Constants_fSmallAngleS_AnimationSystemUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AnimationSystemUtils
 
-// @f4 0x142a6c1d0
+// @f4 0x142a6c1d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AnimationSystemUtils {
 extern float DEG_1_AnimationSystemUtils;
 extern float fSmallAngleSpeedS_AnimationSystemUtils;
@@ -5718,7 +5718,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AnimationSystemUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AnimationSystemUtils
 
-// @f4 0x142a6c1f0
+// @f4 0x142a6c1f0  shared/animation/AnimationSystemUtils.cpp:1502
 namespace ns_init_spQueuedAnimationTextData {
 extern uint8_t atexit_spQueuedAnimationTextData;
 void* atexit_atonexit(void*);
@@ -5728,7 +5728,7 @@ void* init_spQueuedAnimationTextData(void) {
 }
 }   // namespace ns_init_spQueuedAnimationTextData
 
-// @f4 0x142a6c2c0
+// @f4 0x142a6c2c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AnimationSystemUtils {
 extern float fBS2HkScaleSC_AnimationSystemUtils;
 extern float vBS2HkScaleSC_AnimationSystemUtils;
@@ -5744,7 +5744,7 @@ void init_bhkConvert_vBS2HkScaleSC_AnimationSystemUtils()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AnimationSystemUtils
 
-// @f4 0x142a6c2f0
+// @f4 0x142a6c2f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AnimationSystemUtils {
 extern float fHk2BSScaleSC_AnimationSystemUtils;
 extern float vHk2BSScaleSC_AnimationSystemUtils;

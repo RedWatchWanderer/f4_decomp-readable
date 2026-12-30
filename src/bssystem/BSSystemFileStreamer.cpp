@@ -20,7 +20,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x141b48000
+// @f4 0x141b48000  bssystem/BSSystemFileStreamer.cpp:2690
 namespace ns_BSSystemFileStreamer_Enable {
 void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 void BSSystemFileStreamer_Streamer_Enable(void* context, bool flag);
@@ -32,7 +32,7 @@ void BSSystemFileStreamer_Enable(bool abEnable)
 }
 }   // namespace ns_BSSystemFileStreamer_Enable
 
-// @f4 0x141b48030
+// @f4 0x141b48030  bssystem/BSSystemFileStreamer.cpp:2695
 namespace ns_BSSystemFileStreamer_QEnabled {
 // src: reasoned; the current context keeps a flag byte at +0x275
 struct Context {
@@ -49,7 +49,7 @@ unsigned char BSSystemFileStreamer_QEnabled()
 }
 }   // namespace ns_BSSystemFileStreamer_QEnabled
 
-// @f4 0x141b48050
+// @f4 0x141b48050  bssystem/BSSystemFileStreamer.cpp:2725
 namespace ns_BSSystemFileStreamer_Signal {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
@@ -72,7 +72,7 @@ void BSSystemFileStreamer_Signal()
 }
 }   // namespace ns_BSSystemFileStreamer_Signal
 
-// @f4 0x141b48090
+// @f4 0x141b48090  bssystem/BSSystemFileStreamer.cpp:2701
 namespace ns_BSSystemFileStreamer_UncacheAll {
 class BSSystemFileStreamerManager;
 
@@ -90,7 +90,7 @@ void UncacheAll(bool abBlock)
 }
 }   // namespace ns_BSSystemFileStreamer_UncacheAll
 
-// @f4 0x141b480c0
+// @f4 0x141b480c0  bssystem/BSSystemFileStreamer.cpp:2708
 extern "C" {
     void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(void* param_rcx);
     void BSSystemFileStreamer_Streamer_RegisterPath(void* param_rcx, void* param_rdx, void* param_r8);
@@ -105,7 +105,7 @@ void BSSystemFileStreamer_GetIDForPath_BSFixedString(void* arID, void* arPath) {
     BSSystemFileStreamer_Streamer_RegisterPath(arg_rcx, arg_rdx, arg_r8);
 }
 
-// @f4 0x141b48100
+// @f4 0x141b48100  bssystem/BSSystemFileStreamer.cpp:2717
 namespace ns_BSSystemFileStreamer_GetIDForPath_char {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
 class BSFixedString
@@ -127,7 +127,7 @@ void BSSystemFileStreamer_GetIDForPath_char(const char* arID, const char* apPath
 }
 }   // namespace ns_BSSystemFileStreamer_GetIDForPath_char
 
-// @f4 0x141b48150
+// @f4 0x141b48150  bssystem/BSSystemFileStreamer.cpp:2750
 namespace ns_BSSystemFileStreamer_RequestAt {
 
 
@@ -157,7 +157,7 @@ bool BSSystemFileStreamer::RequestAt(const BSSystemFile* apFile, const ID& arID,
 }
 }   // namespace ns_BSSystemFileStreamer_RequestAt
 
-// @f4 0x141b481e0
+// @f4 0x141b481e0  bssystem/BSSystemFileStreamer.cpp:2809
 namespace ns_BSSystemFileStreamer_ReadAt {
 class BSSystemFile
 {
@@ -354,7 +354,7 @@ BSSystemFile::ErrorCode BSSystemFileStreamer::ReadAt(const BSSystemFile* apFile,
 }
 }   // namespace ns_BSSystemFileStreamer_ReadAt
 
-// @f4 0x141b48350
+// @f4 0x141b48350  bssystem/BSSystemFileStreamer.cpp:2763
 namespace ns_BSSystemFileStreamer_ReadAtAsync_AsyncParams {
 class BSSystemFile;
 // src: PC_PDB_2019 0x141b48350
@@ -374,7 +374,7 @@ int32_t ReadAtAsync(const BSSystemFile* apFile, const uint64_t& arID, void* apBu
 }
 }   // namespace ns_BSSystemFileStreamer_ReadAtAsync_AsyncParams
 
-// @f4 0x141b483f0
+// @f4 0x141b483f0  bssystem/BSSystemFileStreamer.cpp:2786
 namespace ns_BSSystemFileStreamer_ReadAtAsync_uint {
 // src: PC_PDB_2019 (layout)
 class BSSystemFile
@@ -429,7 +429,7 @@ namespace BSSystemFileStreamer
 }
 }   // namespace ns_BSSystemFileStreamer_ReadAtAsync_uint
 
-// @f4 0x141b484d0
+// @f4 0x141b484d0  bssystem/BSSystemFileStreamer.cpp:2828
 namespace ns_BSSystemFileStreamer_WaitOnSignalCount {
 class BSEventFlag;
 extern "C" void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
@@ -442,7 +442,7 @@ extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* apSignal, uint32_t 
 }
 }   // namespace ns_BSSystemFileStreamer_WaitOnSignalCount
 
-// @f4 0x141b48530
+// @f4 0x141b48530  bssystem/BSSystemFileStreamer.cpp:2839
 namespace ns_BSSystemFileStreamer_WaitInactive {
 // src: PC_PDB_2019 0x141b48530
 
@@ -521,7 +521,7 @@ void WaitInactive(unsigned int aWaitTimeMS)
 }
 }   // namespace ns_BSSystemFileStreamer_WaitInactive
 
-// @f4 0x141b485a0
+// @f4 0x141b485a0  bssystem/BSSystemFileStreamer.cpp:2862
 uint64_t BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 
 uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint64_t aPinHit, uint64_t aPinMiss)
@@ -539,7 +539,7 @@ uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, u
     return value9;
 }
 
-// @f4 0x141b48620
+// @f4 0x141b48620  bssystem/BSSystemFileStreamer.cpp:2851
 namespace ns_BSSystemFileStreamer_UpdateFileVersion {
 struct BSReadWriteLock
 {
@@ -590,7 +590,7 @@ void ID::BSSystemFileStreamer_UpdateFileVersion()
 }
 }   // namespace ns_BSSystemFileStreamer_UpdateFileVersion
 
-// @f4 0x141b48680
+// @f4 0x141b48680  bssystem/BSSystemFileStreamer.cpp:2881
 namespace ns_BSSystemFileStreamer_SetThreadEventFlag {
 extern "C" void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(void* self);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
@@ -610,7 +610,7 @@ extern "C" void* BSSystemFileStreamer_SetThreadEventFlag(Cls* apEventFlag)
 }
 }   // namespace ns_BSSystemFileStreamer_SetThreadEventFlag
 
-// @f4 0x141b486e0
+// @f4 0x141b486e0  bssystem/BSSystemFileStreamer.cpp:2886
 namespace ns_BSSystemFileStreamer_GetThreadEventFlag {
 struct ThreadState;
 
@@ -633,7 +633,7 @@ ThreadState* BSSystemFileStreamer_GetThreadEventFlag()
 }
 }   // namespace ns_BSSystemFileStreamer_GetThreadEventFlag
 
-// @f4 0x141b48700
+// @f4 0x141b48700  bssystem/BSSystemFileStreamer.cpp:2892
 namespace ns_BSSystemFileStreamer_SetThreadAffinityEnabled {
 void BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 
@@ -644,13 +644,13 @@ void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 }
 }   // namespace ns_BSSystemFileStreamer_SetThreadAffinityEnabled
 
-// @f4 0x141b48710
+// @f4 0x141b48710  bssystem/BSSystemFileStreamer.cpp:2899
 // Does nothing (an empty override or callback).
 void BSSystemFileStreamer_EnableBulkLoading()
 {
 }
 
-// @f4 0x141b48720
+// @f4 0x141b48720  bssystem/BSSystemFileStreamer.cpp:2683
 namespace ns_BSSystemFileStreamer_AsyncParams_dtor {
 
 
@@ -682,7 +682,7 @@ void AsyncParams::Wait() const volatile
 }
 }   // namespace ns_BSSystemFileStreamer_AsyncParams_dtor
 
-// @f4 0x141b48760
+// @f4 0x141b48760  bssystem/BSSystemFileStreamer.cpp:2662
 namespace ns_BSSystemFileStreamer_AsyncParams_Wait {
 
 namespace BSSystemFileStreamer
@@ -712,7 +712,7 @@ void BSSystemFileStreamer::AsyncParams::Wait() const volatile
 }
 }   // namespace ns_BSSystemFileStreamer_AsyncParams_Wait
 
-// @f4 0x141b487a0
+// @f4 0x141b487a0  bssystem/BSSystemFileStreamer.cpp:2669
 namespace ns_BSSystemFileStreamer_AsyncParams_Reset {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
@@ -740,13 +740,13 @@ extern "C" AsyncParams* BSSystemFileStreamer_AsyncParams_Reset(AsyncParams* self
 }
 }   // namespace ns_BSSystemFileStreamer_AsyncParams_Reset
 
-// @f4 0x141b48800
+// @f4 0x141b48800  bssystem/BSSystemFileStreamer.cpp:2657
 // Does nothing (an empty override or callback).
 void BSSystemFileStreamer_ID_dtor()
 {
 }
 
-// @f4 0x141b48810
+// @f4 0x141b48810  bssystem/BSSystemFileStreamer.cpp:2631
 namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ThreadProc {
 void BSSystemFileStreamer_Streamer_RunControl(void* streamer);
 
@@ -768,7 +768,7 @@ unsigned int BSSystemFileStreamer_Streamer_ControlThread_ThreadProc(ControlThrea
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ThreadProc
 
-// @f4 0x141b48840
+// @f4 0x141b48840  bssystem/BSSystemFileStreamer.cpp:2644
 namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ThreadProc {
 void BSSystemFileStreamer_Streamer_RunPhysicalRead(void* streamer);
 
@@ -790,7 +790,7 @@ unsigned int BSSystemFileStreamer_Streamer_PhysicalReadThread_ThreadProc(Physica
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ThreadProc
 
-// @f4 0x141b48900
+// @f4 0x141b48900  bssystem/BSSystemFileStreamer.cpp:1995
 namespace ns_BSSystemFileStreamer_lambda_1892d44c_operator_call {
 struct DrainTask;
 void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self);
@@ -885,7 +885,7 @@ void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self)
 }
 }   // namespace ns_BSSystemFileStreamer_lambda_1892d44c_operator_call
 
-// @f4 0x141b48a80
+// @f4 0x141b48a80  bscore/bstintrusiverbtree.h:45
 // Node in the linked hierarchy walked by this routine. Field offsets are taken
 // from the accesses performed here; the untouched bytes are named stand-ins.
 struct FunNode {
@@ -934,7 +934,7 @@ FunNode* BSTIntrusiveRBTree_Iterate_FileKey(FunNode* a) {
     return result;
 }
 
-// @f4 0x141b48af0
+// @f4 0x141b48af0  bscore/bstintrusiverbtree.h:45
 // Tree node layout as used by this function: left child, right child, an unused slot, and the parent
 // pointer with the color flag packed into its low bit.
 struct BSTreeNode {
@@ -974,7 +974,7 @@ BSTreeNode* BSTIntrusiveRBTree_Iterate_PrioAccess(BSTreeNode* node) {
     return found;
 }
 
-// @f4 0x141b48b60
+// @f4 0x141b48b60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint {
 struct Slot {
     void* field_00;
@@ -1031,7 +1031,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_uint(Container* container, void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint
 
-// @f4 0x141b48c20
+// @f4 0x141b48c20  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -1132,7 +1132,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer
 
-// @f4 0x141b48d60
+// @f4 0x141b48d60  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -1221,7 +1221,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer
 
-// @f4 0x141b48f10
+// @f4 0x141b48f10  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2 {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -1322,7 +1322,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2
 
-// @f4 0x141b49050
+// @f4 0x141b49050  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2 {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -1411,7 +1411,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2
 
-// @f4 0x141b49200
+// @f4 0x141b49200  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer {
 struct ControlRequest {
     void* m_f00;            // 0x00
@@ -1504,7 +1504,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer(RbTree* arpTre
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer
 
-// @f4 0x141b49340
+// @f4 0x141b49340  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer {
 struct ControlRequest
 {
@@ -1605,7 +1605,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer
 
-// @f4 0x141b49480
+// @f4 0x141b49480  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2 {
 struct ControlRequest {
     void* m_f00;            // 0x00
@@ -1698,7 +1698,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2(RbTree* arpT
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2
 
-// @f4 0x141b495c0
+// @f4 0x141b495c0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2 {
 struct ControlRequest
 {
@@ -1793,7 +1793,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2
 
-// @f4 0x141b49700
+// @f4 0x141b49700  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
@@ -1820,7 +1820,7 @@ void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 
-// @f4 0x141b49770
+// @f4 0x141b49770  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight {
 struct ControlRequest
 {
@@ -1866,7 +1866,7 @@ void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_Contro
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight
 
-// @f4 0x141b497d0
+// @f4 0x141b497d0  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
@@ -1893,7 +1893,7 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 
-// @f4 0x141b49840
+// @f4 0x141b49840  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
@@ -1920,7 +1920,7 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     pivot[3] = (pivot[3] & 1) | oldParent;
 }
 
-// @f4 0x141b498a0
+// @f4 0x141b498a0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer {
 extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
@@ -1996,7 +1996,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer
 
-// @f4 0x141b49a10
+// @f4 0x141b49a10  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
 
@@ -2033,7 +2033,7 @@ bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void*
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint
 
-// @f4 0x141b49b60
+// @f4 0x141b49b60  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor {
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
@@ -2045,7 +2045,7 @@ uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor
 
-// @f4 0x141b49b90
+// @f4 0x141b49b90  bscore/BSTScatterTable.h:70
 extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 
 // src: REASONED retains the source name and initializes the accompanying fields.
@@ -2065,7 +2065,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141b49c30
+// @f4 0x141b49c30  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest {
 class BSEventFlag;
 class BSSystemFile;
@@ -2157,7 +2157,7 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest
 
-// @f4 0x141b49de0
+// @f4 0x141b49de0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons {
 class BSSystemFile;
 namespace BSSystemFileStreamer {
@@ -2242,7 +2242,7 @@ void* BSTLocklessQueue_ObjSingleProdCons_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141b49fe0
+// @f4 0x141b49fe0  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x20000];
@@ -2268,7 +2268,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer()
     return this;
 }
 
-// @f4 0x141b4a020
+// @f4 0x141b4a020  bscore/bstlocklessqueue.h:92
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_ctor {
 // src: REASONED clears the ring storage and resets its indices.
 uint32_t* ClearRingStorage10000And2Indices(uint32_t* fields) {
@@ -2279,7 +2279,7 @@ uint32_t* ClearRingStorage10000And2Indices(uint32_t* fields) {
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_ctor
 
-// @f4 0x141b4a0b0
+// @f4 0x141b4a0b0  bssystem/BSSystemFileStreamer.cpp:602
 namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ctor {
 class BSThread {
 public:
@@ -2325,7 +2325,7 @@ public:
 BSSystemFileStreamer::Streamer::ControlThread::ControlThread() {}
 }   // namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ctor
 
-// @f4 0x141b4a140
+// @f4 0x141b4a140  bssystem/BSSystemFileStreamer.cpp:614
 namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ctor {
 class BSThread {
 public:
@@ -2371,7 +2371,7 @@ public:
 BSSystemFileStreamer::Streamer::PhysicalReadThread::PhysicalReadThread() {}
 }   // namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ctor
 
-// @f4 0x141b4a3a0
+// @f4 0x141b4a3a0  bssystem/BSSystemFileStreamer.cpp:583
 namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_ctor {
 struct StreamerThread
 {
@@ -2393,7 +2393,7 @@ StreamerThread* BSSystemFileStreamer_Streamer_StreamerThread_ctor(StreamerThread
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_ctor
 
-// @f4 0x141b4a410
+// @f4 0x141b4a410  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_uint {
 // One chained hash-table slot.
 struct HashEntry
@@ -2683,7 +2683,7 @@ namespace BSSystemFileStreamer
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor
 
-// @f4 0x141b4a9e0
+// @f4 0x141b4a9e0  bssystem/BSSystemFileStreamer.cpp:969
 struct CacheEntryConcurrentState { volatile unsigned int state; };
 extern void** BSSystemFileStreamer_Streamer_FindSlot(void* cache, unsigned int key, unsigned __int64 tag);
 // src: reasoned name; acquires a matching live cache entry and records hits or misses.
@@ -2715,7 +2715,7 @@ void* AcquireMatchingCacheEntry(void* cache, const unsigned int* key, unsigned _
     return result;
 }
 
-// @f4 0x141b4aab0
+// @f4 0x141b4aab0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer {
 struct LockFreeQueue {
     void* items[0x4000];
@@ -2802,7 +2802,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(v
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer
 
-// @f4 0x141b4ab80
+// @f4 0x141b4ab80  bscore/bstlocklessqueue.h:112
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add {
 namespace BSSystemFileStreamer {
 struct Entry;
@@ -2842,7 +2842,7 @@ void PtrSingleProdCons<BSSystemFileStreamer::Entry, 8192>::Add(BSSystemFileStrea
 } // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add
 
-// @f4 0x141b4ac20
+// @f4 0x141b4ac20  bscore/bstlocklessqueue.h:112
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer {
 // src: PC_PDB_2019 0x141b4ac20
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -2867,7 +2867,7 @@ void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(PtrSingleProdCo
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer
 
-// @f4 0x141b4ad10
+// @f4 0x141b4ad10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer {
 class MemoryManager;
 class ArrayAllocator;
@@ -2888,7 +2888,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer
 
-// @f4 0x141b4add0
+// @f4 0x141b4add0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -2910,7 +2910,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer
 
-// @f4 0x141b4ae10
+// @f4 0x141b4ae10  bscore/bstlocklessqueue.h:101
 // src: REASONED clears the ring storage and resets its indices.
 void ClearRingStorage10000And2Indices(uint32_t* fields) {
     memset(fields, 0, 0x10000);
@@ -2918,7 +2918,7 @@ void ClearRingStorage10000And2Indices(uint32_t* fields) {
     fields[16416] = 0;
 }
 
-// @f4 0x141b4ae90
+// @f4 0x141b4ae90  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -2941,7 +2941,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(BSFixedS
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint
 
-// @f4 0x141b4af20
+// @f4 0x141b4af20  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint {
 class MemoryManager;
 
@@ -2960,7 +2960,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint
 
-// @f4 0x141b4b560
+// @f4 0x141b4b560  bssystem/BSSystemFileStreamer.cpp:1303
 namespace ns_BSSystemFileStreamer_Streamer_FindBestRequest {
 namespace BSSystemFileStreamer {
 
@@ -3045,7 +3045,7 @@ ControlRequest* Streamer::FindBestRequest(unsigned int aLastID, unsigned __int64
 } // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_FindBestRequest
 
-// @f4 0x141b4b640
+// @f4 0x141b4b640  bssystem/BSSystemFileStreamer.cpp:1489
 namespace ns_BSSystemFileStreamer_Streamer_FindSlot {
 // Cache entry of the system file streamer. // src: PDB 1.10.155
 struct Entry
@@ -3117,7 +3117,7 @@ Entry**Streamer::FindSlot(unsigned int auiID, uint64_t auiPageNo)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_FindSlot
 
-// @f4 0x141b4b710
+// @f4 0x141b4b710  bssystem/BSSystemFileStreamer.cpp:1340
 namespace ns_BSSystemFileStreamer_Streamer_GetEntry {
 extern "C" __declspec(dllimport) void *__stdcall
 VirtualAlloc(void *, size_t, unsigned long, unsigned long);
@@ -3300,7 +3300,7 @@ Entry *Streamer::GetEntry(unsigned aID, unsigned __int64 aPageNo,
 } // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetEntry
 
-// @f4 0x141b4ba50
+// @f4 0x141b4ba50  bssystem/BSSystemFileStreamer.cpp:623
 namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -3344,7 +3344,7 @@ void* Streamer::GetFileVersion(uint32_t auiID)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion
 
-// @f4 0x141b4baa0
+// @f4 0x141b4baa0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, uint>: one slot of the hash table.
 struct BSFixedStringUintEntry {
     void* key;
@@ -3380,7 +3380,7 @@ BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringU
     return entry;
 }
 
-// @f4 0x141b4bb10
+// @f4 0x141b4bb10  bscore/bstintrusiverbtree.h:381
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3410,7 +3410,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141b4bb80
+// @f4 0x141b4bb80  bssystem/BSSystemFileStreamer.cpp:799
 namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag {
 class BSEventFlag;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -3429,7 +3429,7 @@ void* Streamer::GetThreadEventFlag() const
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
 
-// @f4 0x141b4bb90
+// @f4 0x141b4bb90  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -3441,14 +3441,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTa
     return rdx + (offset * 8);
 }
 
-// @f4 0x141b4bbb0
+// @f4 0x141b4bbb0  bscore/bscoremath.h:144
 // src: reasoned; atomically increments the 64-bit counter and returns the new value. Name unknown.
 long long BSTAtomicValue_unsigned_int64_Increment(volatile long long* counter)
 {
     return _InterlockedIncrement64(counter);
 }
 
-// @f4 0x141b4bbc0
+// @f4 0x141b4bbc0  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -3471,7 +3471,7 @@ void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, 
     }
 }
 
-// @f4 0x141b4bbe0
+// @f4 0x141b4bbe0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_FileKey {
 
 // src: PC_PDB_2019 0x141b4bbe0
@@ -3651,7 +3651,7 @@ void BSTIntrusiveRBTree<ControlRequest, ControlRequestTree::FileKey, ControlRequ
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_FileKey
 
-// @f4 0x141b4bd50
+// @f4 0x141b4bd50  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_PrioAccess {
 namespace BSSystemFileStreamer
 {
@@ -3776,7 +3776,7 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_PrioAccess
 
-// @f4 0x141b4bf60
+// @f4 0x141b4bf60  bssystem/BSSystemFileStreamer.cpp:1828
 namespace ns_BSSystemFileStreamer_Streamer_MakeHot {
 // BSSystemFileStreamer::Entry layout.
 struct Entry
@@ -3824,7 +3824,7 @@ void Streamer::MakeHot(Entry* apEntry)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_MakeHot
 
-// @f4 0x141b4bfd0
+// @f4 0x141b4bfd0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
 // src: reasoned name
@@ -3867,7 +3867,7 @@ void* RingQueuePop(RingQueue* q)
     return item;
 }
 
-// @f4 0x141b4c090
+// @f4 0x141b4c090  bscore/bstlocklessqueue.h:144
 struct QueueItem;
 
 struct QueueCursor
@@ -3894,7 +3894,7 @@ QueueItem* BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Ne
     return item;
 }
 
-// @f4 0x141b4c0d0
+// @f4 0x141b4c0d0  bscore/bstlocklessqueue.h:144
 // src: reasoned; an eight-entry single-consumer ring (items, then read and write positions)
 struct Ring {
     void* items[8];                // 00
@@ -3916,7 +3916,7 @@ void* BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer(Ring* ring)
     return item;
 }
 
-// @f4 0x141b4c110
+// @f4 0x141b4c110  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint()
@@ -3924,7 +3924,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint
 
-// @f4 0x141b4c120
+// @f4 0x141b4c120  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest {
 struct Object;
 
@@ -3942,7 +3942,7 @@ void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest
 
-// @f4 0x141b4c130
+// @f4 0x141b4c130  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons {
 struct Object;
 
@@ -3960,7 +3960,7 @@ void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 
-// @f4 0x141b4c140
+// @f4 0x141b4c140  bssystem/BSSystemFileStreamer.h:98
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3970,7 +3970,7 @@ void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x141b4c150
+// @f4 0x141b4c150  bssystem/BSSystemFileStreamer.h:96
 // src: reasoned layout: two 32-bit positions
 struct Queue {
     char unk00[0x10];
@@ -3985,7 +3985,7 @@ bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
     return queue->head == queue->tail;
 }
 
-// @f4 0x141b4c160
+// @f4 0x141b4c160  bssystem/BSSystemFileStreamer.cpp:689
 // movzx eax, byte ptr [rcx + 0x275]. // src: reasoned name
 
 unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
@@ -3993,7 +3993,7 @@ unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
     return *(unsigned char*)((char*)self + 0x275);
 }
 
-// @f4 0x141b4c170
+// @f4 0x141b4c170  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance {
 struct LS { volatile long v; };
 extern LS BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier;
@@ -4042,7 +4042,7 @@ void* Factory::BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance
 
-// @f4 0x141b4c460
+// @f4 0x141b4c460  bssystem/BSSystemFile.h:127
 namespace ns_BSSystemFile_ReadAt {
 struct BSSystemFile;
 
@@ -4063,7 +4063,7 @@ void BSSystemFile::ReadAt(unsigned __int64 apvBuffer, unsigned __int64 auiBytes,
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
-// @f4 0x141b4c490
+// @f4 0x141b4c490  bssystem/BSSystemFileStreamer.cpp:1193
 namespace ns_BSSystemFileStreamer_Streamer_ReadAt {
 class BSSystemFile;
 struct AsyncParams;
@@ -4094,7 +4094,7 @@ bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* apFile, void* arID
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReadAt
 
-// @f4 0x141b4c540
+// @f4 0x141b4c540  bssystem/BSSystemFileStreamer.cpp:1153
 namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_AsyncParams {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
@@ -4153,7 +4153,7 @@ namespace BSSystemFileStreamer {
 }  // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_AsyncParams
 
-// @f4 0x141b4c5f0
+// @f4 0x141b4c5f0  bssystem/BSSystemFileStreamer.cpp:1174
 namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint {
 class BSEventFlag {public:HANDLE hEvent;void Set(){SetEvent(hEvent);}};
 namespace BSSystemFileStreamer {
@@ -4164,7 +4164,7 @@ bool Streamer::ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apB
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint
 
-// @f4 0x141b4c7d0
+// @f4 0x141b4c7d0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint {
 // MemoryManager instance storage and init fence. // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4249,7 +4249,7 @@ void BSTScatterTableBase_Rehash_BSFixedString_uint(ScatterTable* aTable)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint
 
-// @f4 0x141b4c8f0
+// @f4 0x141b4c8f0  bssystem/BSSystemFileStreamer.cpp:1631
 namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest {
 extern unsigned char imp_SetEvent[];
 __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __int64);
@@ -4296,7 +4296,7 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 self, __int64 apReq
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
 
-// @f4 0x141b4c950
+// @f4 0x141b4c950  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_FileKey {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -4441,7 +4441,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_FileKey
 
-// @f4 0x141b4caf0
+// @f4 0x141b4caf0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_PrioAccess {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -4582,7 +4582,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_PrioAccess
 
-// @f4 0x141b4ccb0
+// @f4 0x141b4ccb0  bscore/bstintrusiverbtree.h:388
 namespace ns_BSTIntrusiveRBTree_ReplaceTreeNode {
 struct ControlRequest {
     char pad[0x20];
@@ -4625,7 +4625,7 @@ void BSTIntrusiveRBTree_ReplaceTreeNode(ControlRequest** arpTreeRoot, ControlReq
 }
 }   // namespace ns_BSTIntrusiveRBTree_ReplaceTreeNode
 
-// @f4 0x141b4cd30
+// @f4 0x141b4cd30  bssystem/BSSystemFileStreamer.cpp:1139
 namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams {
 struct AsyncParams;
 
@@ -4662,7 +4662,7 @@ void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0,
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams
 
-// @f4 0x141b4cda0
+// @f4 0x141b4cda0  bssystem/BSSystemFileStreamer.cpp:1039
 namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag {
 
 class BSAutoReadLock
@@ -4801,7 +4801,7 @@ bool Streamer::Request(const BSSystemFile* apFile, const ID& arID, void* apBuffe
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag
 
-// @f4 0x141b4d070
+// @f4 0x141b4d070  bssystem/BSSystemFileStreamer.cpp:884
 namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag_2 {
 // Real name: BSSystemFileStreamer::Streamer::Request  // src: PDB 1.10.155
 
@@ -4911,7 +4911,7 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEve
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag_2
 
-// @f4 0x141b4d1c0
+// @f4 0x141b4d1c0  bssystem/BSSystemFileStreamer.cpp:942
 namespace ns_BSSystemFileStreamer_Streamer_RequestAt {
 class BSTDefaultScatterTable;
 
@@ -5140,7 +5140,7 @@ bool BSSystemFileStreamer::Streamer::RequestAt(const BSSystemFile* apFile, const
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_RequestAt
 
-// @f4 0x141b4d330
+// @f4 0x141b4d330  bssystem/BSSystemFileStreamer.cpp:1204
 namespace ns_BSSystemFileStreamer_Streamer_RequestUncache {
 // src: PC_PDB_2019 0x141b4d330
 
@@ -5199,7 +5199,7 @@ void BSSystemFileStreamer::Streamer::RequestUncache(bool abBlock)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_RequestUncache
 
-// @f4 0x141b4d3c0
+// @f4 0x141b4d3c0  bssystem/BSSystemFileStreamer.cpp:1896
 namespace ns_BSSystemFileStreamer_Streamer_RunControl {
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void *, unsigned long, int);
@@ -5547,7 +5547,7 @@ void Streamer::RunControl() {
 } // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_RunControl
 
-// @f4 0x141b4dc30
+// @f4 0x141b4dc30  bssystem/BSSystemFileStreamer.cpp:2485
 namespace ns_BSSystemFileStreamer_Streamer_RunPhysicalRead {
 extern "C" __declspec(dllimport) unsigned long __stdcall
 WaitForSingleObjectEx(void *, unsigned long, int);
@@ -5686,7 +5686,7 @@ void Streamer::RunPhysicalRead() {
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_RunPhysicalRead
 
-// @f4 0x141b4def0
+// @f4 0x141b4def0  bssystem/BSSystemFileStreamer.cpp:1537
 namespace ns_BSSystemFileStreamer_Streamer_Schedule {
 namespace BSSystemFileStreamer {
 
@@ -5772,7 +5772,7 @@ void BSSystemFileStreamer::Streamer::Schedule(ControlRequest* apReq)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Schedule
 
-// @f4 0x141b4e000
+// @f4 0x141b4e000  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BSSystemFileStreamer {
 // src: PC_PDB_2019 0x141b4e000 (BSSystem/BSSystemFileStreamer.cpp)
 // BSTIntrusiveRBTree<ControlRequest, FileKey, FileAccess>::Search: walks the file-ordered request tree and returns the
@@ -5886,7 +5886,7 @@ template class BSTIntrusiveRBTree<BSSystemFileStreamer::ControlRequest, BSSystem
     BSSystemFileStreamer::ControlRequestTree::FileAccess>;
 }   // namespace ns_BSTIntrusiveRBTree_Search_BSSystemFileStreamer
 
-// @f4 0x141b4e0f0
+// @f4 0x141b4e0f0  bssystem/BSSystemFileStreamer.cpp:1653
 namespace ns_BSSystemFileStreamer_Streamer_ServiceRequestFromCache {
 // src: PC_PDB_2019 0x141b4e0f0
 
@@ -5988,7 +5988,7 @@ bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ServiceRequestFromCache
 
-// @f4 0x141b4e220
+// @f4 0x141b4e220  bssystem/BSSystemFileStreamer.cpp:1714
 namespace ns_BSSystemFileStreamer_Streamer_ServiceRequestsFromCache {
 struct ControlRequest
 {
@@ -6114,7 +6114,7 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ServiceRequestsFromCache
 
-// @f4 0x141b4e3b0
+// @f4 0x141b4e3b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer {
 struct ScatterTable
 {
@@ -6164,7 +6164,7 @@ bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(ScatterTable* table, Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer
 
-// @f4 0x141b4e680
+// @f4 0x141b4e680  bscore/BSTArray.inl:380
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
@@ -6197,7 +6197,7 @@ bool BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize(PointerArray* array, 
     return ok;
 }
 
-// @f4 0x141b4e770
+// @f4 0x141b4e770  bssystem/BSSystemFileStreamer.cpp:804
 namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag {
 class BSEventFlag;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -6216,7 +6216,7 @@ extern "C" void* BSSystemFileStreamer_Streamer_SetThreadEventFlag(Streamer* self
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag
 
-// @f4 0x141b4e800
+// @f4 0x141b4e800  bssystem/BSSystemFileStreamer.cpp:1583
 namespace ns_BSSystemFileStreamer_Streamer_Unschedule {
 class BSEventFlag;
 class BSSystemFile;
@@ -6362,7 +6362,7 @@ BSSystemFileStreamer::ControlRequest* BSSystemFileStreamer::Streamer::Unschedule
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Unschedule
 
-// @f4 0x141b4e950
+// @f4 0x141b4e950  bssystem/BSSystemFileStreamer.cpp:1786
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 void BSReadWriteLock_LockForRead(void*);
@@ -6467,7 +6467,7 @@ extern "C" bool BSSystemFileStreamer_Streamer_UpdateEntryFileVersion(CacheManage
     return changed;
 }
 
-// @f4 0x141b4eab0
+// @f4 0x141b4eab0  bssystem/BSSystemFileStreamer.cpp:2561
 extern void BSReadWriteLock_LockForRead(uint64_t);
 extern void BSReadWriteLock_UnlockRead(uint64_t);
 
@@ -6488,7 +6488,7 @@ _InterlockedIncrement64((__int64 *)(value2));
   return;
 }
 
-// @f4 0x141b4eb00
+// @f4 0x141b4eb00  bssystem/BSSystemFileStreamer.cpp:1222
 namespace ns_BSSystemFileStreamer_Streamer_WaitInactive {
 // The Win32 functions used here (kernel32), declared by hand: the build has no Windows SDK headers.
 struct BSCriticalSection
@@ -6537,7 +6537,7 @@ void Streamer::BSSystemFileStreamer_Streamer_WaitInactive(DWORD aWaitTimeMS)
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_WaitInactive
 
-// @f4 0x141b4eb70
+// @f4 0x141b4eb70  bssystem/BSSystemFileStreamer.cpp:1233
 namespace ns_BSSystemFileStreamer_Streamer_WaitOnSignalCount {
 extern uint32_t BSSystemFileStreamer_SignalCountWaitMS;
 
@@ -6602,7 +6602,7 @@ void Streamer::BSSystemFileStreamer_Streamer_WaitOnSignalCount(volatile uint32_t
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_WaitOnSignalCount
 
-// @f4 0x142aee080
+// @f4 0x142aee080  bssystem/BSSystemFileStreamer.cpp:101
 namespace ns_init_BSSystemFileStreamer_AllocNameC {
 class BSFixedString;
 

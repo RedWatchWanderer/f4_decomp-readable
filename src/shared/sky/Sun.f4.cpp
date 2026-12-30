@@ -5,7 +5,7 @@
 #include "types/NiCamera.h"
 #include "types/SkyObject.h"
 
-// @f4 0x1406599a0
+// @f4 0x1406599a0  shared/sky/Sun.cpp:71
 namespace ns_Sun_ctor {
 struct NiNode {
     virtual void Unused() = 0;
@@ -69,7 +69,7 @@ Sun::Sun()
 }
 }   // namespace ns_Sun_ctor
 
-// @f4 0x14065b8d0
+// @f4 0x14065b8d0  shared/sky/Sun.cpp:558
 namespace ns_Sun_CalculateSunGlare {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -196,7 +196,7 @@ void Sun::CalculateSunGlare(unsigned int aiTestNumber, BSShaderAccumulator* apAc
 }
 }   // namespace ns_Sun_CalculateSunGlare
 
-// @f4 0x1429dbfe0
+// @f4 0x1429dbfe0  shared/sky/Sun.cpp:62
 namespace ns_init_fSunDirXExtreme {
 // src: PC_PDB_2019 0x1429dbfe0: fSunDirXExtreme. One definition, two functions: its dynamic initializer 0x1429dbfe0 and its atexit
 // destructor 0x142b71a50.

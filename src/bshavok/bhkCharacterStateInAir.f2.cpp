@@ -8,7 +8,7 @@ extern "C"
     extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 }
 
-// @f4 0x141e14e40
+// @f4 0x141e14e40  bshavok/bhkCharacterStateInAir.cpp:52
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

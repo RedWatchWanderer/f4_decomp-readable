@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "shared/BSPathingStreamRead.h"
 
-// @f4 0x140791610
+// @f4 0x140791610  shared/pathfinding/searches/PathingRequestCover.cpp:240
 namespace ns_PathingCoverLocation_GetDynamicCoverObstacleTimeStamp {
 // The reference count shared by the engine's intrusively counted classes.
 class BSIntrusiveRefCounted
@@ -104,7 +104,7 @@ unsigned long long PathingCoverLocation::GetDynamicCoverObstacleTimeStamp()
 }
 }   // namespace ns_PathingCoverLocation_GetDynamicCoverObstacleTimeStamp
 
-// @f4 0x1407916c0
+// @f4 0x1407916c0  shared/pathfinding/searches/PathingRequestCover.cpp:221
 namespace ns_PathingCoverLocation_CheckDynamicCoverValid {
 
 template <class T>

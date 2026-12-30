@@ -6,7 +6,7 @@
 #include "Actor.h"
 #include "shared/CombatRange.h"
 
-// @f4 0x14100b7f0
+// @f4 0x14100b7f0  game/ai/combat/CombatCoverUtilities.cpp:1150
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatCoverLocation_ctor {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

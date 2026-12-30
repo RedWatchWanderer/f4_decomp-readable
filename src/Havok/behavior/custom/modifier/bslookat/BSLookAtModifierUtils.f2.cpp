@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "shared/hkbEventProperty.h"
 
-// @f4 0x14200a250
+// @f4 0x14200a250  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1071
 namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetFwd {
 class hkVector4f
 {
@@ -55,7 +55,7 @@ void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData
 }
 }   // namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetFwd
 
-// @f4 0x14200a320
+// @f4 0x14200a320  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1099
 namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert {
 struct Node;
 
@@ -88,7 +88,7 @@ void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node* arBoneC, Node* arBoneMSC
 }
 }   // namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert
 
-// @f4 0x14200a3e0
+// @f4 0x14200a3e0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:860
 namespace ns_BSLookAtModifierUtils_ApplyLookToBone {
 extern const unsigned int hkColor_YELLOW;
 extern const unsigned int hkColor_BLACK;
@@ -446,7 +446,7 @@ void BSLookAtModifierUtils::ApplyLookToBone(BSLookAtModifier& arLookAtModifier, 
 }
 }   // namespace ns_BSLookAtModifierUtils_ApplyLookToBone
 
-// @f4 0x14200b910
+// @f4 0x14200b910  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:112
 namespace ns_GetBoneLimitsFwd {
 class hkaPose;
 extern const hkQsTransformf &hkaPose_calculateBoneModelSpace(const hkaPose *, int);
@@ -513,7 +513,7 @@ void GetBoneLimitsFwd(const BSLookAtModifier &arModifierC, const hkaPose &arPose
 }
 }   // namespace ns_GetBoneLimitsFwd
 
-// @f4 0x14200bb90
+// @f4 0x14200bb90  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:154
 namespace ns_GetBoneLimitsVert {
 class hkaPose {
 public:
@@ -596,7 +596,7 @@ void GetBoneLimitsVert(const BSLookAtModifier &arModifierC,
 }
 }   // namespace ns_GetBoneLimitsVert
 
-// @f4 0x14200c1e0
+// @f4 0x14200c1e0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:275
 namespace ns_GetTargetInLimits {
 class hkbNodeInfo;
 
@@ -730,7 +730,7 @@ void GetTargetInLimits(const BSLookAtModifier& arModifierC, const BSLookAtModifi
 }
 }   // namespace ns_GetTargetInLimits
 
-// @f4 0x14200c340
+// @f4 0x14200c340  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:309
 namespace ns_GetBoneTargetAngles {
 class hkaPose;
 struct BSLookAtModifierBoneData {
@@ -807,7 +807,7 @@ void GetBoneTargetAngles(const BSLookAtModifier &arModifierC,
 }
 }   // namespace ns_GetBoneTargetAngles
 
-// @f4 0x14200c710
+// @f4 0x14200c710  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:395
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -879,7 +879,7 @@ void GetBoneTargetRotation(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14200c9f0
+// @f4 0x14200c9f0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:453
 namespace ns_DrawDebugBoneLimitsCone {
 class hkDebugDisplay
 {

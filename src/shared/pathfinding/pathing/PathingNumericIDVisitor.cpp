@@ -8,7 +8,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/BSPathingNumericIDVisitor.h"
 
-// @f4 0x14077b420
+// @f4 0x14077b420  shared/pathfinding/pathing/PathingNumericIDVisitor.cpp:35
 // src: PC_PDB_2019 0x14077b420
 
 namespace BSCRC32

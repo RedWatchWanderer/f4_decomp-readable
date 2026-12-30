@@ -13,7 +13,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x1401b3400
+// @f4 0x1401b3400  shared/misc/BGSLocalizedString.cpp:2833
 namespace ns_BGSLocalizedStringDL_GetText {
 extern const char pTagPrefixC[];
 extern "C" __declspec(thread) int etMemContextS;
@@ -105,7 +105,7 @@ ScrapStringBuffer BGSLocalizedStringDL::GetText(TESFile& arFile) const
 }
 }   // namespace ns_BGSLocalizedStringDL_GetText
 
-// @f4 0x1401b3520
+// @f4 0x1401b3520  shared/misc/BGSLocalizedString.cpp:2802
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSLocalizedStringDL_ResolveID {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -245,7 +245,7 @@ BGSLocalizedStrings::ScrapStringBuffer BGSLocalizedStringDL::ResolveID(const TES
 }   // namespace ns_BGSLocalizedStringDL_ResolveID
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1401b37a0
+// @f4 0x1401b37a0  shared/misc/BGSLocalizedString.cpp:2938
 namespace ns_BGSLocalizedStringIL_LoadChunk {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
@@ -354,7 +354,7 @@ void BGSLocalizedStringIL::LoadChunk(TESFile& arFile)
 }
 }   // namespace ns_BGSLocalizedStringIL_LoadChunk
 
-// @f4 0x1401b3930
+// @f4 0x1401b3930  shared/misc/BGSLocalizedString.cpp:2965
 namespace ns_BGSLocalizedStringIL_ResolveID {
 namespace BSStringPool
 {
@@ -528,7 +528,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
 }
 }   // namespace ns_BGSLocalizedStringIL_ResolveID
 
-// @f4 0x1401b4330
+// @f4 0x1401b4330  shared/misc/BGSLocalizedString.cpp:1319
 namespace ns_UpdateTaggedString {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
@@ -603,7 +603,7 @@ namespace
 }
 }   // namespace ns_UpdateTaggedString
 
-// @f4 0x1401b4490
+// @f4 0x1401b4490  shared/misc/BGSLocalizedString.cpp:1365
 namespace ns_TagifyString {
 class BSFixedStringCS {
 public:
@@ -658,7 +658,7 @@ bool TagifyString(BSFixedStringCS* arString, uint32_t auiID)
 }
 }   // namespace ns_TagifyString
 
-// @f4 0x1401b5780
+// @f4 0x1401b5780  shared/misc/BGSLocalizedString.cpp:1763
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PersistentStringInfo_ctor {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -902,7 +902,7 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
 }   // namespace ns_PersistentStringInfo_ctor
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1401b79d0
+// @f4 0x1401b79d0  shared/misc/BGSLocalizedString.cpp:1555
 namespace ns_StringFileInfo_ResolveID_BGSLocalizedString {
 extern const char str_empty[];
 extern const char pTagPrefixC[];
@@ -1110,7 +1110,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
 }
 }   // namespace ns_StringFileInfo_ResolveID_BGSLocalizedString
 
-// @f4 0x1401b7e70
+// @f4 0x1401b7e70  shared/misc/BGSLocalizedString.cpp:1652
 namespace ns_StringFileInfo_ResolveID_BSFixedStringCS {
 class BSStringPool
 {

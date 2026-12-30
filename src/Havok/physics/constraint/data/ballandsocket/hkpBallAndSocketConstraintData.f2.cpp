@@ -1,7 +1,7 @@
 // Functions of Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14192d500
+// @f4 0x14192d500  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:45
 // src: PC_PDB_2019 0x14192d500
 
 class hkpBallAndSocketConstraintData
@@ -24,7 +24,7 @@ void hkpBallAndSocketConstraintData::setMaximumLinearImpulse(float maxLinearImpu
     m_maxLinearImpulseSet = maxLinearImpulse < 3.40282e38f;
 }
 
-// @f4 0x14192d5f0
+// @f4 0x14192d5f0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:77
 extern float real_7f7fffee;
 
 struct ConstraintData {

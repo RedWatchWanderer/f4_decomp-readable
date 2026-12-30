@@ -3,7 +3,7 @@
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysFieldModifier.h"
 
-// @f4 0x141c71c40
+// @f4 0x141c71c40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:61
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
 // NiPSysFieldAttenuationCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -54,7 +54,7 @@ NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* sel
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_CreateClone
 
-// @f4 0x141c71d20
+// @f4 0x141c71d20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldAttenuationCtlr_LoadBinary(void)
@@ -63,7 +63,7 @@ void NiPSysFieldAttenuationCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c71d30
+// @f4 0x141c71d30  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldAttenuationCtlr_LinkObject(void)
@@ -72,7 +72,7 @@ void NiPSysFieldAttenuationCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c71d40
+// @f4 0x141c71d40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:86
 namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables {
 // src: PC_PDB_2019 0x141c71d40
 class NiStream;
@@ -97,7 +97,7 @@ bool NiPSysFieldAttenuationCtlr::RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables
 
-// @f4 0x141c71d50
+// @f4 0x141c71d50  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldAttenuationCtlr_SaveBinary(void)
@@ -106,7 +106,7 @@ void NiPSysFieldAttenuationCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c71d60
+// @f4 0x141c71d60  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldAttenuationCtlr_IsEqual(void)
@@ -115,7 +115,7 @@ void NiPSysFieldAttenuationCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c71e20
+// @f4 0x141c71e20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:25
 namespace ns_NiPSysFieldAttenuationCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysFieldAttenuationCtlr_vftable[];
@@ -137,7 +137,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char()
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_ctor_char
 
-// @f4 0x141c71e50
+// @f4 0x141c71e50  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:29
 extern const char NiPSysFieldAttenuationCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -148,7 +148,7 @@ DispatchObject* NiPSysFieldAttenuationCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c71e80
+// @f4 0x141c71e80  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:34
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -202,7 +202,7 @@ bool NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTa
     return false;
 }
 
-// @f4 0x141c71f20
+// @f4 0x141c71f20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:48
 namespace ns_NiPSysFieldAttenuationCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -225,7 +225,7 @@ void NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr_GetTargetFloatValue(
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_GetTargetFloatValue
 
-// @f4 0x141c71f30
+// @f4 0x141c71f30  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:53
 namespace ns_NiPSysFieldAttenuationCtlr_SetTargetFloatValue {
 // NiPSysFieldAttenuationCtlr_SetTargetFloatValue: sets the float at +0x3C of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -264,7 +264,7 @@ void NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr_SetTargetFloatValue(
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_SetTargetFloatValue
 
-// @f4 0x141c71f40
+// @f4 0x141c71f40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:73
 void NiPSysFieldAttenuationCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldAttenuationCtlr_Create(void)
@@ -304,7 +304,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPS
     return controller;
 }
 
-// @f4 0x141c71fd0
+// @f4 0x141c71fd0  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.h:24
 namespace ns_NiPSysFieldAttenuationCtlr_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysFieldAttenuationCtlr_ms_RTTI;
@@ -321,7 +321,7 @@ const NiRTTI* NiPSysFieldAttenuationCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_GetRTTI
 
-// @f4 0x141c71fe0
+// @f4 0x141c71fe0  gamebryo/corelibs/niparticle/NiPSysFieldModifier.inl:41
 // movss dword ptr [rcx + 0x3c], xmm1. // src: reasoned name
 
 void NiPSysFieldModifier_SetAttenuation(void* self, float fAttenuation)
@@ -329,7 +329,7 @@ void NiPSysFieldModifier_SetAttenuation(void* self, float fAttenuation)
     ((fields::NiPSysFieldModifier *)self)->m_fAttenuation = fAttenuation;
 }
 
-// @f4 0x142af35c0
+// @f4 0x142af35c0  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldAttenuationCtlr_ms_RTTI;

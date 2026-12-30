@@ -46,7 +46,7 @@
 #include "types/NiStream.h"
 #include "types/BSGeometrySegmentFlagData.h"
 
-// @f4 0x141bcdab0
+// @f4 0x141bcdab0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:100
 namespace ns_NiSkinInstance_CreateClone {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -84,7 +84,7 @@ unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned _
 }
 }   // namespace ns_NiSkinInstance_CreateClone
 
-// @f4 0x141bcdb60
+// @f4 0x141bcdb60  gamebryo/corelibs/nimain/NiSkinInstance.cpp:138
 namespace ns_NiSkinInstance_CopyMembers {
 class NiObject;
 
@@ -120,7 +120,7 @@ void NiSkinInstance::CopyMembers(NiSkinInstance* pkDest, NiCloningProcess& kClon
 }
 }   // namespace ns_NiSkinInstance_CopyMembers
 
-// @f4 0x141bcdbf0
+// @f4 0x141bcdbf0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:176
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 void NiStream_ReadMultipleLinkIDs(void*);
@@ -134,7 +134,7 @@ void NiSkinInstance_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadMultipleLinkIDs(apArg2);
 }
 
-// @f4 0x141bcdc30
+// @f4 0x141bcdc30  gamebryo/corelibs/nimain/NiSkinInstance.cpp:188
 namespace ns_NiSkinInstance_LinkObject {
 // src: PC_PDB_2019 0x141bcdc30 (declaration types; members are read and written at byte offsets)
 
@@ -249,7 +249,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
 }
 }   // namespace ns_NiSkinInstance_LinkObject
 
-// @f4 0x141bcdd60
+// @f4 0x141bcdd60  gamebryo/corelibs/nimain/NiSkinInstance.cpp:214
 namespace ns_NiSkinInstance_RegisterStreamables {
 // Registers a skin instance and then its skin data, partition, skeleton root and every bone with the stream.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -340,7 +340,7 @@ bool NiSkinInstance::NiSkinInstance_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiSkinInstance_RegisterStreamables
 
-// @f4 0x141bcde10
+// @f4 0x141bcde10  gamebryo/corelibs/nimain/NiSkinInstance.cpp:236
 namespace ns_NiSkinInstance_SaveBinary {
 // Writes a skin instance: its base class's data, links to its skin data, partition and skeleton root, the bone
 // count, then a link for each bone.
@@ -457,7 +457,7 @@ void NiSkinInstance::NiSkinInstance_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiSkinInstance_SaveBinary
 
-// @f4 0x141bcdec0
+// @f4 0x141bcdec0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:255
 namespace ns_NiSkinInstance_IsEqual {
 // Compares a skin instance with another: equal when their base objects, their skin data and their skin partitions
 // (both absent, or equal) are equal.
@@ -558,7 +558,7 @@ bool NiSkinInstance::NiSkinInstance_IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiSkinInstance_IsEqual
 
-// @f4 0x141bcdfd0
+// @f4 0x141bcdfd0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:43
 namespace ns_NiSkinInstance_ctor_NiCloningProcess {
 class NiCloningProcess;
 
@@ -637,7 +637,7 @@ NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInsta
 }
 }   // namespace ns_NiSkinInstance_ctor_NiCloningProcess
 
-// @f4 0x141bce1e0
+// @f4 0x141bce1e0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:53
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -843,7 +843,7 @@ void NiSkinInstance::UpdateModelBound(NiBound &kBound) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141bce5f0
+// @f4 0x141bce5f0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:353
 namespace ns_NiSkinInstance_GetBoneToRootParentTransform {
 
 class NiAVObject
@@ -892,7 +892,7 @@ done:
 }
 }   // namespace ns_NiSkinInstance_GetBoneToRootParentTransform
 
-// @f4 0x141bce670
+// @f4 0x141bce670  gamebryo/corelibs/nimain/NiSkinInstance.cpp:368
 struct Matrix44 {
     uint32_t f0;
     float f1, f2, f3;
@@ -931,7 +931,7 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* node, BoneNode* end
     }
 }
 
-// @f4 0x141bce750
+// @f4 0x141bce750  gamebryo/corelibs/nimain/NiSkinInstance.cpp:387
 struct Node
 {
     uint8_t unknown000[0x28];
@@ -954,14 +954,14 @@ Node* NiSkinInstance_GetLowestCommonAncestor(Node* object, Node* first, Node* se
     return 0;
 }
 
-// @f4 0x141bce780
+// @f4 0x141bce780  gamebryo/corelibs/nimain/NiSkinInstance.cpp:210
 class NiSkinInstance;
 
 void NiSkinInstance_PostLinkObject(NiSkinInstance*)
 {
 }
 
-// @f4 0x141bce790
+// @f4 0x141bce790  gamebryo/corelibs/nimain/NiSkinInstance.cpp:148
 namespace ns_NiSkinInstance_NeedClone {
 // src: PC_PDB_2019 0x141bce790 (function name and its parameter)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched
@@ -1302,7 +1302,7 @@ bool NiSkinInstance::NeedClone(NiCloningProcess& kCloning) const
 }
 }   // namespace ns_NiSkinInstance_NeedClone
 
-// @f4 0x141bce8b0
+// @f4 0x141bce8b0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:112
 namespace ns_NiSkinInstance_PostCopy {
 namespace BSCRC32
 {
@@ -1418,7 +1418,7 @@ void NiSkinInstance::PostCopy(NiSkinInstance* pkSkinInstance, NiCloningProcess& 
 }
 }   // namespace ns_NiSkinInstance_PostCopy
 
-// @f4 0x141bcea60
+// @f4 0x141bcea60  gamebryo/corelibs/nimain/NiSkinInstance.cpp:413
 namespace ns_NiSkinInstance_BuildBoneWorldTranformArray {
 void* NiMalloc_uint64(uint64_t size);
 
@@ -1450,7 +1450,7 @@ void NiSkinInstance::BuildBoneWorldTranformArray()
 }
 }   // namespace ns_NiSkinInstance_BuildBoneWorldTranformArray
 
-// @f4 0x141bceb20
+// @f4 0x141bceb20  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer {
 
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;
@@ -1598,7 +1598,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneRef
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer
 
-// @f4 0x141bced20
+// @f4 0x141bced20  gamebryo/corelibs/nimain/win32/NiSkinInstance.inl:49
 namespace ns_NiSkinInstance_ctor {
 // src: PC_PDB_2019 0x141bced20
 // NiSkinInstance::NiSkinInstance (Gamebryo/CoreLibs/NiMain/NiSkinInstance.cpp): an unbound skin instance, no data,
@@ -1681,7 +1681,7 @@ NiSkinInstance::NiSkinInstance()
 }
 }   // namespace ns_NiSkinInstance_ctor
 
-// @f4 0x141bcede0
+// @f4 0x141bcede0  gamebryo/corelibs/nimain/NiSkinInstance.h:45
 namespace ns_NiSkinInstance_operator_new {
 class MemoryManager;
 
@@ -1700,7 +1700,7 @@ void* NiSkinInstance_operator_new(size_t blocksize)
 }
 }   // namespace ns_NiSkinInstance_operator_new
 
-// @f4 0x141bcee30
+// @f4 0x141bcee30  gamebryo/corelibs/nimain/NiSkinInstance.h:45
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1717,7 +1717,7 @@ void NiSkinInstance_operator_delete(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
 }
 
-// @f4 0x141bcee70
+// @f4 0x141bcee70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1734,7 +1734,7 @@ OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destin
     return destination;
 }
 
-// @f4 0x141bceeb0
+// @f4 0x141bceeb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1771,7 +1771,7 @@ RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* se
 }
 }   // namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2
 
-// @f4 0x141bceef0
+// @f4 0x141bceef0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1788,7 +1788,7 @@ OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** d
     return destination;
 }
 
-// @f4 0x141bcef30
+// @f4 0x141bcef30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1825,7 +1825,7 @@ RefCell42a* NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2(RefCell42
 }
 }   // namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2
 
-// @f4 0x141bcefb0
+// @f4 0x141bcefb0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:442
 namespace ns_FindFlattenedBoneReferenceFromWorldPointer_operator_call {
 // A transform is 0xA0 bytes apart in the flattened bone array.
 struct NiTransform
@@ -1959,7 +1959,7 @@ void* NiSkinInstance_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiSkinInstance_scalar_deleting_dtor
 
-// @f4 0x141bcf1d0
+// @f4 0x141bcf1d0  gamebryo/corelibs/nimain/NiSkinInstance.h:39
 namespace ns_NiSkinInstance_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiSkinInstance_ms_RTTI;
@@ -1976,7 +1976,7 @@ const NiRTTI* NiSkinInstance::GetRTTI() const
 }
 }   // namespace ns_NiSkinInstance_GetRTTI
 
-// @f4 0x141bcf1e0
+// @f4 0x141bcf1e0  gamebryo/corelibs/nimain/win32/NiSkinInstance.inl:61
 namespace ns_NiSkinInstance_GetRootParent {
 class NiAVObject;
 struct NiSkinInstance {
@@ -1993,7 +1993,7 @@ NiAVObject* NiSkinInstance::GetRootParent() {
 }
 }   // namespace ns_NiSkinInstance_GetRootParent
 
-// @f4 0x141bcf1f0
+// @f4 0x141bcf1f0  gamebryo/corelibs/nimain/NiSkinData.inl:42
 namespace ns_NiSkinData_GetRootParentToSkin {
 struct NiSkinData {
     uint64_t unk00;
@@ -2007,7 +2007,7 @@ void* NiSkinData::GetRootParentToSkin() {
 }
 }   // namespace ns_NiSkinData_GetRootParentToSkin
 
-// @f4 0x141bcf200
+// @f4 0x141bcf200  gamebryo/corelibs/nimain/win32/NiSkinInstance.inl:76
 namespace ns_NiSkinInstance_GetSkinPartition {
 class NiSkinPartition;
 struct NiSkinInstance {
@@ -2023,7 +2023,7 @@ NiSkinPartition* NiSkinInstance::GetSkinPartition() {
 }
 }   // namespace ns_NiSkinInstance_GetSkinPartition
 
-// @f4 0x141bcf210
+// @f4 0x141bcf210  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiSkinData_Release {
 // NiPointer_NiSkinData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2050,7 +2050,7 @@ void Object::NiPointer_NiSkinData_Release(NiSkinData* apObject)
 }
 }   // namespace ns_NiPointer_NiSkinData_Release
 
-// @f4 0x141bcf230
+// @f4 0x141bcf230  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiSkinPartition_Release {
 // NiPointer_NiSkinPartition_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2077,7 +2077,7 @@ void Object::NiPointer_NiSkinPartition_Release(NiSkinPartition* apObject)
 }
 }   // namespace ns_NiPointer_NiSkinPartition_Release
 
-// @f4 0x141bcf250
+// @f4 0x141bcf250  gamebryo/corelibs/nimain/NiBound.inl:157
 namespace ns_NiBound_Update_NiSkinInstance {
 // Reference: FNV nibound.inl, NiBound::Update; adapted to target in-place operation.
 struct NiPoint3 {float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}NiPoint3& operator=(__m128 packed){x=packed.m128_f32[0];y=packed.m128_f32[1];z=packed.m128_f32[2];return *this;}NiPoint3& operator+=(const NiPoint3& b){x=b.x+x;y=b.y+y;z=b.z+z;return *this;}};
@@ -2088,7 +2088,7 @@ struct NiBound {NiPoint3 center;float radius;void NiBound_Update_NiSkinInstance(
 void NiBound::NiBound_Update_NiSkinInstance(const NiTransform& xform){center=(xform.rotation*center)*xform.scale;center+=xform.translation;_mm_store_ss(&radius,_mm_mul_ss(_mm_load_ss(&xform.scale),_mm_load_ss(&radius)));}
 }   // namespace ns_NiBound_Update_NiSkinInstance
 
-// @f4 0x142aefcb0
+// @f4 0x142aefcb0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSkinInstance_ms_RTTI;

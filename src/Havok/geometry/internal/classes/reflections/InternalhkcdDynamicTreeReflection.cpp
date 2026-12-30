@@ -7,12 +7,12 @@
 #include "shared/AllocatorVtable.h"
 #include "shared/hkArr.h"
 
-// @f4 0x141a5e840
+// @f4 0x141a5e840  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:91
 void finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage()
 {
 }
 
-// @f4 0x141a5e850
+// @f4 0x141a5e850  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:97
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree32Storage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5e850)
 
@@ -50,12 +50,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree32Storage
 
-// @f4 0x141a5e8c0
+// @f4 0x141a5e8c0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:141
 void finishLoadedObjecthkcdDynamicTreeDefaultTree48Storage()
 {
 }
 
-// @f4 0x141a5e8d0
+// @f4 0x141a5e8d0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree48Storage {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a5e8d0)
 
@@ -93,12 +93,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTree48Storage
 
-// @f4 0x141a5e940
+// @f4 0x141a5e940  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:191
 void finishLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage()
 {
 }
 
-// @f4 0x141a5e950
+// @f4 0x141a5e950  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:197
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5e950)
 
@@ -136,7 +136,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreeInt16Storage
 
-// @f4 0x141a5e9c0
+// @f4 0x141a5e9c0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:241
 // src: PC_PDB_2019 0x141a5e9c0
 class hkBaseObject {
 public:
@@ -145,7 +145,7 @@ public:
 
 void hkBaseObject::finishLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage() {}
 
-// @f4 0x141a5e9d0
+// @f4 0x141a5e9d0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:247
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5e9d0)
 
@@ -183,12 +183,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeDefaultTreePtrStorage
 
-// @f4 0x141a5ea40
+// @f4 0x141a5ea40  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:296
 void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16()
 {
 }
 
-// @f4 0x141a5ea50
+// @f4 0x141a5ea50  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:302
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5ea50)
 
@@ -226,12 +226,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16
 
-// @f4 0x141a5eac0
+// @f4 0x141a5eac0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:351
 void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32()
 {
 }
 
-// @f4 0x141a5ead0
+// @f4 0x141a5ead0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:357
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32 {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a5ead0)
 
@@ -269,7 +269,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32
 
-// @f4 0x141a5eb40
+// @f4 0x141a5eb40  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:406
 // src: PC_PDB_2019 0x141a5eb40
 // Havok reflection "finish loaded object" hook for the dynamic tree storage
 // type. The reflection metadata needs no post-load fixup for this type, so
@@ -279,7 +279,7 @@ void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16(
 {
 }
 
-// @f4 0x141a5eb50
+// @f4 0x141a5eb50  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:412
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5eb50)
 
@@ -317,7 +317,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16
 
-// @f4 0x141a5ebc0
+// @f4 0x141a5ebc0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:461
 // src: PC_PDB_2019 0x141a5ebc0
 // Havok reflection "finish loaded object" hook for the dynamic tree storage
 // type. The reflection metadata needs no post-load fixup for this type, so
@@ -327,7 +327,7 @@ void finishLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr(
 {
 }
 
-// @f4 0x141a5ebd0
+// @f4 0x141a5ebd0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:467
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5ebd0)
 
@@ -479,7 +479,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_dtor
 
-// @f4 0x141a5eeb0
+// @f4 0x141a5eeb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdDynamicTree_CodecInt16_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5eeb0)
 
@@ -669,7 +669,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdDynamicTree_DynamicStorageInt16_dtor
 
-// @f4 0x141a5f120
+// @f4 0x141a5f120  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:87
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -690,7 +690,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete(void*
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete
 
-// @f4 0x141a5f160
+// @f4 0x141a5f160  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:87
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -711,7 +711,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete(void*
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete
 
-// @f4 0x141a5f1a0
+// @f4 0x141a5f1a0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:87
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -732,7 +732,7 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete(vo
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete
 
-// @f4 0x141a5f1e0
+// @f4 0x141a5f1e0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:529
 namespace ns_hkcdDynamicTree_DefaultTree32Storage_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -753,7 +753,7 @@ void hkcdDynamicTree_DefaultTree32Storage_operator_delete(void* p)
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree32Storage_operator_delete
 
-// @f4 0x141a5f220
+// @f4 0x141a5f220  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:518
 namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -774,7 +774,7 @@ void hkcdDynamicTree_DefaultTree48Storage_operator_delete(void* p)
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_delete
 
-// @f4 0x141a5f260
+// @f4 0x141a5f260  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:540
 namespace ns_hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -795,7 +795,7 @@ void hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete(void* p)
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete
 
-// @f4 0x141a5f2a0
+// @f4 0x141a5f2a0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h:507
 namespace ns_hkcdDynamicTree_DefaultTreePtrStorage_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1182,7 +1182,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTreePtrStorage_scalar_deleting_dtor
 
-// @f4 0x141a5f660
+// @f4 0x141a5f660  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdDynamicTree_CodecInt16_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141a5f660)
 
@@ -1217,7 +1217,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdDynamicTree_CodecInt16_clearAndDeallocate
 
-// @f4 0x141a5f6d0
+// @f4 0x141a5f6d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CodecInt16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a5f6d0)
 
@@ -1255,7 +1255,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_CodecInt16
 
-// @f4 0x142ae76f0
+// @f4 0x142ae76f0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:81
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -1279,7 +1279,7 @@ void hkClassInit_hkcdDynamicTreeDefaultTree32Storage()
                   0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae7750
+// @f4 0x142ae7750  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:131
 namespace ns_init_hkcdDynamicTreeDefaultTree48StorageClass {
 class hkClass;
 class hkClassEnum;
@@ -1305,7 +1305,7 @@ void hkClassInit_hkcdDynamicTreeDefaultTree48Storage()
 }
 }   // namespace ns_init_hkcdDynamicTreeDefaultTree48StorageClass
 
-// @f4 0x142ae77b0
+// @f4 0x142ae77b0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:181
 namespace ns_init_hkcdDynamicTreeDefaultTreeInt16StorageClass {
 class hkClass;
 class hkClassEnum;
@@ -1331,7 +1331,7 @@ void hkClassInit_hkcdDynamicTreeDefaultTreeInt16Storage()
 }
 }   // namespace ns_init_hkcdDynamicTreeDefaultTreeInt16StorageClass
 
-// @f4 0x142ae7810
+// @f4 0x142ae7810  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:231
 namespace ns_init_hkcdDynamicTreeDefaultTreePtrStorageClass {
 class hkClass;
 class hkClassEnum;
@@ -1357,7 +1357,7 @@ void hkClassInit_hkcdDynamicTreeDefaultTreePtrStorage()
 }
 }   // namespace ns_init_hkcdDynamicTreeDefaultTreePtrStorageClass
 
-// @f4 0x142ae7870
+// @f4 0x142ae7870  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:290
 namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1379,7 +1379,7 @@ void init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class()
 }
 }   // namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage16Class
 
-// @f4 0x142ae78e0
+// @f4 0x142ae78e0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:345
 namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32Class {
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32_typenameClass_Members[];
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32Class[];
@@ -1393,7 +1393,7 @@ void init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32Class()
 }
 }   // namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorage32Class
 
-// @f4 0x142ae7950
+// @f4 0x142ae7950  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:400
 namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16Class {
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16_typenameClass_Members[];
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16Class[];
@@ -1407,7 +1407,7 @@ void init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16Class()
 }
 }   // namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStorageInt16Class
 
-// @f4 0x142ae79c0
+// @f4 0x142ae79c0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:455
 namespace ns_init_hkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtrClass {
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtr_typenameClass_Members[];
 extern unsigned char hkcdDynamicTreeTreehkcdDynamicTreeDynamicStoragePtrClass[];

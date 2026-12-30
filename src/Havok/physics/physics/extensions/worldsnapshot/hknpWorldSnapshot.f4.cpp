@@ -16,7 +16,7 @@
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpShapeTagCodec.h"
 
-// @f4 0x141dd7e10
+// @f4 0x141dd7e10  Havok/physics/physics/extensions/worldsnapshot/hknpWorldSnapshot.cpp:226
 namespace ns_hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141dd7e10 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -57,7 +57,7 @@ hknpWorldSnapshot::hknpWorldSnapshot(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141dd7e40
+// @f4 0x141dd7e40  Havok/physics/physics/extensions/worldsnapshot/hknpWorldSnapshot.cpp:230
 namespace ns_hknpWorldSnapshot_dtor {
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -186,7 +186,7 @@ hknpWorldSnapshot::~hknpWorldSnapshot() {
 }
 }   // namespace ns_hknpWorldSnapshot_dtor
 
-// @f4 0x141dd8350
+// @f4 0x141dd8350  Havok/physics/physics/extensions/worldsnapshot/hknpWorldSnapshot.cpp:283
 namespace ns_hknpWorldSnapshot_createWorld {
 typedef unsigned int hknpCollisionFlags;
 typedef unsigned char hknpBodyQualityId;

@@ -58,7 +58,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSListForm.h"
 
-// @f4 0x140bede90
+// @f4 0x140bede90  game/interface/menus/WorkshopMenu.cpp:384
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_WorkshopMenu_ctor {
@@ -687,7 +687,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140bef1e0
+// @f4 0x140bef1e0  game/interface/menus/WorkshopMenu.cpp:636
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WorkshopMenu_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1058,7 +1058,7 @@ WorkshopMenu::~WorkshopMenu() {
 }   // namespace ns_WorkshopMenu_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bef5e0
+// @f4 0x140bef5e0  game/interface/menus/WorkshopMenu.cpp:693
 namespace ns_WorkshopMenu_ProcessMessage {
 
 
@@ -1986,7 +1986,7 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
 }
 }   // namespace ns_WorkshopMenu_ProcessMessage
 
-// @f4 0x140befd00
+// @f4 0x140befd00  game/interface/menus/WorkshopMenu.cpp:879
 namespace ns_WorkshopMenu_ShowWorkshopMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -2041,7 +2041,7 @@ void WorkshopMenu::ShowWorkshopMenu()
 }
 }   // namespace ns_WorkshopMenu_ShowWorkshopMenu
 
-// @f4 0x140befd70
+// @f4 0x140befd70  game/interface/menus/WorkshopMenu.cpp:894
 namespace ns_WorkshopMenu_HideWorkshopMenu {
 class IPromptMenuRequest;
 class MemoryManager;
@@ -2103,7 +2103,7 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 }
 }   // namespace ns_WorkshopMenu_HideWorkshopMenu
 
-// @f4 0x140bf1b20
+// @f4 0x140bf1b20  game/interface/menus/WorkshopMenu.cpp:2958
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -2166,7 +2166,7 @@ void WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl(Obj* self) {
     GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(self);
 }
 
-// @f4 0x140bf1ee0
+// @f4 0x140bf1ee0  game/interface/menus/WorkshopMenu.cpp:2615
 namespace ns_WorkshopMenu_DPadDown {
 namespace Scaleform {
 namespace GFx {
@@ -2383,7 +2383,7 @@ void WorkshopMenu::DPadDown() {
 }
 }   // namespace ns_WorkshopMenu_DPadDown
 
-// @f4 0x140bf28f0
+// @f4 0x140bf28f0  game/interface/menus/WorkshopMenu.cpp:2104
 namespace ns_WorkshopMenu_UpdateDisplayName {
 namespace Scaleform {
 namespace GFx {
@@ -2650,7 +2650,7 @@ void WorkshopMenu::UpdateDisplayName() {
 }
 }   // namespace ns_WorkshopMenu_UpdateDisplayName
 
-// @f4 0x140bf30d0
+// @f4 0x140bf30d0  game/interface/menus/WorkshopMenu.cpp:3007
 namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2715,7 +2715,7 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const UserEventEnabledEvent& arE
 }
 }   // namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent
 
-// @f4 0x140bf31c0
+// @f4 0x140bf31c0  game/interface/menus/WorkshopMenu.cpp:2259
 namespace ns_WorkshopMenu_InitialLoadDisplay3D {
 extern uint8_t Workshop_RootNode[];
 extern __declspec(thread) int32_t etMemContextS;
@@ -2760,7 +2760,7 @@ void WorkshopMenu::InitialLoadDisplay3D()
 }
 }   // namespace ns_WorkshopMenu_InitialLoadDisplay3D
 
-// @f4 0x140bf3be0
+// @f4 0x140bf3be0  game/interface/menus/WorkshopMenu.cpp:2930
 class Unknown_Interface;
 
 // A script value with a type tag; managed values hold a reference through the interface.
@@ -2842,7 +2842,7 @@ void Unknown::WorkshopMenu_UpdateValidDirectionArrows()
     Scaleform_GFx_Value_ObjectInterface_Invoke(movie, target, nullptr, "SetValidDirections", args, 4, IsDisplayObject());
 }
 
-// @f4 0x140bf3d80
+// @f4 0x140bf3d80  game/interface/menus/WorkshopMenu.cpp:1714
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_WorkshopMenu_UpdateRequirements {
@@ -4019,7 +4019,7 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bf5a60
+// @f4 0x140bf5a60  game/interface/menus/WorkshopMenu.cpp:2546
 namespace ns_WorkshopMenu_SetItemCount {
 namespace Scaleform {
 namespace GFx {
@@ -4137,7 +4137,7 @@ void WorkshopMenu::SetItemCount(uint32_t auiCount)
 }
 }   // namespace ns_WorkshopMenu_SetItemCount
 
-// @f4 0x140bf5ef0
+// @f4 0x140bf5ef0  game/interface/menus/WorkshopMenu.cpp:2418
 namespace ns_WorkshopMenu_UpdateHappinessBar {
 class BSHandleRefObject
 {
@@ -4472,7 +4472,7 @@ void WorkshopMenu::UpdateHappinessBar()
 }
 }   // namespace ns_WorkshopMenu_UpdateHappinessBar
 
-// @f4 0x140bf78f0
+// @f4 0x140bf78f0  game/interface/menus/WorkshopMenu.cpp:920
 namespace ns_WorkshopMenuGeometry_SetGeometryAlpha {
 class BSFixedString
 {
@@ -4628,7 +4628,7 @@ void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
 }
 }   // namespace ns_WorkshopMenuGeometry_SetGeometryAlpha
 
-// @f4 0x140bf8260
+// @f4 0x140bf8260  game/interface/menus/WorkshopMenu.cpp:1042
 namespace ns_Workshop_CanNavigate {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -4801,7 +4801,7 @@ bool Workshop::CanNavigate()
 }
 }   // namespace ns_Workshop_CanNavigate
 
-// @f4 0x140bf9040
+// @f4 0x140bf9040  game/interface/menus/WorkshopMenu.cpp:2024
 namespace ns_WorkshopMenu_lambda_2aeb1de8_operator_call {
 namespace BSStringPool { class Entry; }
 
@@ -4981,7 +4981,7 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
 }
 }   // namespace ns_WorkshopMenu_lambda_2aeb1de8_operator_call
 
-// @f4 0x140bfd0b0
+// @f4 0x140bfd0b0  shared/extradata/ExtraDataList.h:1266
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_94233652 {
 // ExtraDataList_ForEachPowerLink_lambda_94233652: under the owner's read lock, finds the owner's item of kind 0xD0; then hands each of its entries to
 // WorkshopMenu_lambda_94233652_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
@@ -5072,7 +5072,7 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visito
 }
 }   // namespace ns_ExtraDataList_ForEachPowerLink_lambda_94233652
 
-// @f4 0x140bfd180
+// @f4 0x140bfd180  shared/extradata/ExtraDataList.h:1266
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a {
 // ExtraDataList_ForEachPowerLink_lambda_9946887a: under the owner's read lock, finds the owner's item of kind 0xD0; then hands each of its entries to
 // WorkshopMenu_lambda_9946887a_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
@@ -5163,7 +5163,7 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visito
 }
 }   // namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a
 
-// @f4 0x140bff920
+// @f4 0x140bff920  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_DisplayItemModel {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -5233,7 +5233,7 @@ uint32_t Unknown_Array::BSTArray_Add_DisplayItemModel(const Unknown_Tuple& aValu
 
 }   // namespace ns_BSTArray_Add_DisplayItemModel
 
-// @f4 0x140bffcc0
+// @f4 0x140bffcc0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -5308,14 +5308,14 @@ IMenu* TMenuFactory<WorkshopMenu, &g_pWorkshopMenuName>::CreateMenu(UIMessage& a
 }
 }   // namespace ns_TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu
 
-// @f4 0x142a8dcd0
+// @f4 0x142a8dcd0  game/interface/menus/WorkshopMenu.cpp:633
 namespace ns_init_bWorkshopAutoSaveOnExit {
 // src: PC_PDB_2019 0x142a8dcd0: bWorkshopAutoSaveOnExit. One definition, two functions: its dynamic initializer 0x142a8dcd0 and its atexit
 // destructor 0x142bd1e70.
 SettingT<INISettingCollection> bWorkshopAutoSaveOnExit("bWorkshopAutoSaveOnExit:Workshop", false);
 }   // namespace ns_init_bWorkshopAutoSaveOnExit
 
-// @f4 0x142a8e410
+// @f4 0x142a8e410  game/interface/menus/WorkshopMenu.cpp:1712
 namespace ns_init_iWorkshopMenuBuildRequirementsFormat {
 // src: PC_PDB_2019 0x142a8e410: iWorkshopMenuBuildRequirementsFormat. One definition, two functions: its dynamic initializer 0x142a8e410 and its atexit
 // destructor 0x142bd2230.

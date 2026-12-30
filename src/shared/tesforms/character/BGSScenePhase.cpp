@@ -32,7 +32,7 @@
 #include "types/BGSScene.h"
 #include "types/BGSNumericIDIndex.h"
 
-// @f4 0x14059ec90
+// @f4 0x14059ec90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -46,7 +46,7 @@ bool BGSScenePhase_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_BGSScenePhase_lambda_3917b636_operator_call
 
-// @f4 0x14059ece0
+// @f4 0x14059ece0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSScenePhase_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -74,7 +74,7 @@ bool BGSScenePhase_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSScenePhase_lambda_4b841932_operator_call
 
-// @f4 0x14059ed30
+// @f4 0x14059ed30  shared/tesforms/character/BGSScenePhase.cpp:97
 namespace ns_BGSScenePhase_ctor {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
@@ -119,7 +119,7 @@ BGSScenePhase::BGSScenePhase()
 }
 }   // namespace ns_BGSScenePhase_ctor
 
-// @f4 0x14059ed90
+// @f4 0x14059ed90  shared/tesforms/character/BGSScenePhase.cpp:115
 namespace ns_BGSScenePhase_dtor {
 struct BGSScenePhase {
     uint8_t pad0[0x8];
@@ -135,7 +135,7 @@ void BGSScenePhase_dtor(BGSScenePhase* obj)
 }
 }   // namespace ns_BGSScenePhase_dtor
 
-// @f4 0x14059edc0
+// @f4 0x14059edc0  shared/tesforms/character/BGSScenePhase.cpp:119
 namespace ns_BGSScenePhase_Load {
 // Reads one scene phase from a plugin file: its start and completion conditions, flags and quest stages, until
 // the phase's end marker.
@@ -233,7 +233,7 @@ bool BGSScenePhase::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSScenePhase_Load
 
-// @f4 0x14059eec0
+// @f4 0x14059eec0  shared/tesforms/character/BGSScenePhase.cpp:195
 struct Owner;
 
 struct Link {
@@ -287,7 +287,7 @@ void Registration::BGSScenePhase_InitItem(Owner* owner) {
     }
 }
 
-// @f4 0x14059ef50
+// @f4 0x14059ef50  shared/tesforms/character/BGSScenePhase.cpp:219
 namespace ns_BGSScenePhase_ClearData {
 extern "C" void TESCondition_ClearAllConditionItems(void* self);
 extern "C" void BGSScenePhase_SetQuestStages(void* self, uint16_t a, uint16_t b);
@@ -309,7 +309,7 @@ extern "C" void BGSScenePhase_ClearData(BGSScenePhase* self)
 }
 }   // namespace ns_BGSScenePhase_ClearData
 
-// @f4 0x14059ef90
+// @f4 0x14059ef90  shared/tesforms/character/BGSScenePhase.cpp:272
 namespace ns_BGSScenePhase_Copy {
 
 struct SCENE_QUESTSTAGEDATA
@@ -408,7 +408,7 @@ void BGSScenePhase::Copy(BGSScenePhase* apCopy)
 }
 }   // namespace ns_BGSScenePhase_Copy
 
-// @f4 0x14059f1d0
+// @f4 0x14059f1d0  shared/tesforms/character/BGSScenePhase.cpp:232
 namespace ns_BGSScenePhase_GetQuestStages {
 // Hash map at 0x143714c10: capacity +0x04, end sentinel +0x10, entry array +0x20.
 extern unsigned char AllQuestStageDataMap_uiSize[]; // unsigned int capacity (power of two)
@@ -457,7 +457,7 @@ int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* outLow, unsigned 
 }
 }   // namespace ns_BGSScenePhase_GetQuestStages
 
-// @f4 0x14059f280
+// @f4 0x14059f280  shared/tesforms/character/BGSScenePhase.cpp:248
 namespace ns_BGSScenePhase_SetQuestStages {
 namespace BSCRC32
 {
@@ -630,7 +630,7 @@ void BGSScenePhase::SetQuestStages(uint16_t ausBeginStage, uint16_t ausEndStage)
 }
 }   // namespace ns_BGSScenePhase_SetQuestStages
 
-// @f4 0x14059f600
+// @f4 0x14059f600  shared/tesforms/character/BGSScenePhase.cpp:349
 namespace ns_BGSScenePhase_EndPhase {
 // Forward declarations
 
@@ -692,7 +692,7 @@ char __fastcall BGSScenePhase_EndPhase(
 }
 }   // namespace ns_BGSScenePhase_EndPhase
 
-// @f4 0x14059f6e0
+// @f4 0x14059f6e0  shared/tesforms/character/BGSScenePhase.cpp:403
 namespace ns_BGSScenePhase_ScriptCallback {
 extern void *TESForm_GetFormByNumericID(uint32_t formID);
 // src: reasoned — marks the indexed entry of an enabled form list.
@@ -708,7 +708,7 @@ void MarkIndexedFormListEntry(uint32_t auiSceneId, uint32_t auiPhaseID) {
 }
 }   // namespace ns_BGSScenePhase_ScriptCallback
 
-// @f4 0x14059f720
+// @f4 0x14059f720  shared/tesforms/character/BGSScenePhase.cpp:298
 namespace ns_BGSScenePhase_CheckStartConditions {
 class BGSScenePhase;
 extern "C" void* pPlayer_2;
@@ -729,7 +729,7 @@ extern "C" void BGSScenePhase_CheckStartConditions(void* self, BGSScene* apParen
 }
 }   // namespace ns_BGSScenePhase_CheckStartConditions
 
-// @f4 0x14059f770
+// @f4 0x14059f770  shared/tesforms/character/BGSScenePhase.cpp:416
 namespace ns_BGSScenePhase_LoadGame {
 struct BGSScenePhase;
 
@@ -767,7 +767,7 @@ void BGSScenePhase::LoadGame(unsigned __int64 apLoadGameBuffer)
 }
 }   // namespace ns_BGSScenePhase_LoadGame
 
-// @f4 0x14059f7d0
+// @f4 0x14059f7d0  shared/tesforms/character/BGSScenePhase.cpp:424
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
@@ -812,7 +812,7 @@ extern "C" void BGSScenePhase_SaveGame(Src* src, Dst* dst)
     dst->size = idx;
 }
 
-// @f4 0x14059f880
+// @f4 0x14059f880  shared/tesforms/character/BGSScenePhase.cpp:432
 // Reasoned: clears three state bytes (0x12-0x14).
 struct BGSScenePhase_Revert_Object
 {
@@ -831,7 +831,7 @@ void BGSScenePhase_Revert_Object::BGSScenePhase_Revert()
     unk12 = 0;
 }
 
-// @f4 0x14059f8a0
+// @f4 0x14059f8a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -852,7 +852,7 @@ int BGSScenePhase_lambda_c5a9fa57_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x14059f8d0
+// @f4 0x14059f8d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -873,7 +873,7 @@ int BGSScenePhase_lambda_c5a9fa57_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x14059f910
+// @f4 0x14059f910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScenePhase_lambda_6f7afdf1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -887,7 +887,7 @@ bool BGSScenePhase_lambda_6f7afdf1_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_BGSScenePhase_lambda_6f7afdf1_operator_call
 
-// @f4 0x14059f990
+// @f4 0x14059f990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScenePhase_lambda_ed24befc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -903,7 +903,7 @@ bool BGSScenePhase_lambda_ed24befc_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSScenePhase_lambda_ed24befc_operator_call
 
-// @f4 0x14059fa20
+// @f4 0x14059fa20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSScenePhase_lambda_35707c0f_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -931,7 +931,7 @@ bool BGSScenePhase_lambda_35707c0f_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSScenePhase_lambda_35707c0f_operator_call
 
-// @f4 0x14059fa70
+// @f4 0x14059fa70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSScenePhase_lambda_35707c0f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -951,7 +951,7 @@ bool BGSScenePhase_lambda_35707c0f_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSScenePhase_lambda_35707c0f_helper_func_cdecl
 
-// @f4 0x14059faf0
+// @f4 0x14059faf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSScenePhase_lambda_0980ae06_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -963,7 +963,7 @@ bool BGSScenePhase_lambda_0980ae06_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSScenePhase_lambda_0980ae06_operator_call
 
-// @f4 0x14059fb10
+// @f4 0x14059fb10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSScenePhase_lambda_0980ae06_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -977,7 +977,7 @@ bool BGSScenePhase_lambda_0980ae06_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSScenePhase_lambda_0980ae06_helper_func_cdecl
 
-// @f4 0x14059fb60
+// @f4 0x14059fb60  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -990,7 +990,7 @@ uint32_t BSCRC32_CRC_BGSScenePhase(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x14059fb80
+// @f4 0x14059fb80  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSScenePhase_BSIntToType {
 struct Key;
 struct Context;
@@ -1011,7 +1011,7 @@ uint32_t BSCRC32_CRC_BGSScenePhase_BSIntToType(Key** aData, int aInitialValue, C
 }
 }   // namespace ns_BSCRC32_CRC_BGSScenePhase_BSIntToType
 
-// @f4 0x14059fba0
+// @f4 0x14059fba0  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1061,7 +1061,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x14059fc70
+// @f4 0x14059fc70  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSScenePhase {
 struct Entry {
     uint64_t key;
@@ -1098,7 +1098,7 @@ bool BSTScatterTableKernel_GetAt_BGSScenePhase(Table* t, Entry* apTable, uint32_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSScenePhase
 
-// @f4 0x14059fce0
+// @f4 0x14059fce0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSScenePhase {
 struct PoolAllocator;
 
@@ -1138,7 +1138,7 @@ void BSTScatterTableBase_KillTable_BGSScenePhase(PoolOwner* owner, void (*aFunct
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSScenePhase
 
-// @f4 0x14059fda0
+// @f4 0x14059fda0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1219,7 +1219,7 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPrevious
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor
 
-// @f4 0x14059ff10
+// @f4 0x14059ff10  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSScenePhase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1237,7 +1237,7 @@ void BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel
 
-// @f4 0x1405a00b0
+// @f4 0x1405a00b0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseResultsCallBack {
 extern "C" void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack;
 extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* self);
@@ -1258,7 +1258,7 @@ extern "C" Cls* REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseR
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseResultsCallBack
 
-// @f4 0x1405a0180
+// @f4 0x1405a0180  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSScenePhase {
 struct Entry {
     void* value;
@@ -1311,7 +1311,7 @@ void BSTScatterTableBase_dtor_BGSScenePhase(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSScenePhase
 
-// @f4 0x1405a0280
+// @f4 0x1405a0280  shared/tesforms/world/TESObjectREFR_Events.h:96
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_ScenePhaseResultsCallBack {
 extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack[];
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
@@ -1325,7 +1325,7 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_ScenePhaseResultsCallB
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_ScenePhaseResultsCallBack
 
-// @f4 0x1405a02e0
+// @f4 0x1405a02e0  shared/tesforms/character/BGSScenePhase.cpp:43
 namespace ns_ScenePhaseResultsCallBack_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
@@ -1434,7 +1434,7 @@ void* ScenePhaseResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flag
 }
 }   // namespace ns_ScenePhaseResultsCallBack_scalar_deleting_dtor
 
-// @f4 0x1405a0450
+// @f4 0x1405a0450  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScenePhase {
 class MemoryManager;
 class ArrayAllocator;
@@ -1455,7 +1455,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSScenePhase(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScenePhase
 
-// @f4 0x1405a04c0
+// @f4 0x1405a04c0  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_ScenePhaseResultsCallBack {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1560,7 +1560,7 @@ public:
 template class REFREventCallbacks::ConcreteEventCallbackFactory<ScenePhaseResultsCallBack>;
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_ScenePhaseResultsCallBack
 
-// @f4 0x1405a0560
+// @f4 0x1405a0560  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase {
 class MemoryManager;
 
@@ -1579,7 +1579,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase
 
-// @f4 0x1405a05c0
+// @f4 0x1405a05c0  bscore/BSTScatterTable.h:301
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1621,7 +1621,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSScenePhase_2(ScatterTable24* tabl
     return result;
 }
 
-// @f4 0x1405a0620
+// @f4 0x1405a0620  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -1652,7 +1652,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSScenePhase(uint8_t* self, const uint64_t* 
     return ok;
 }
 
-// @f4 0x1405a06c0
+// @f4 0x1405a06c0  shared/tesforms/world/TESObjectREFR_Events.h:104
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack {
 struct UnkObject {
     uint64_t unk00;
@@ -1664,7 +1664,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhase
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack
 
-// @f4 0x1405a06d0
+// @f4 0x1405a06d0  bscore/BSTScatterTable.h:236
 struct ScatterSlot {
     void* key;
     void* value;
@@ -1699,7 +1699,7 @@ ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* slots) {
     return result;
 }
 
-// @f4 0x1405a0730
+// @f4 0x1405a0730  shared/tesforms/world/TESObjectREFR_Events.h:108
 struct ObjectWithPointer58 {
   void *unk00;
   void *unk08;
@@ -1717,7 +1717,7 @@ struct ObjectWithPointer58 {
 
 void *REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_ScenePhaseResultsCallBack(ObjectWithPointer58 *object) { return object->pointer58; }
 
-// @f4 0x1405a0740
+// @f4 0x1405a0740  shared/tesforms/character/BGSScenePhase.cpp:63
 namespace ns_ScenePhaseResultsCallBack_GetType {
 extern void* ScenePhaseResultsCallBack_sCallbackTypeC;
 
@@ -1728,7 +1728,7 @@ void* ScenePhaseResultsCallBack_GetType()
 }
 }   // namespace ns_ScenePhaseResultsCallBack_GetType
 
-// @f4 0x1405a0750
+// @f4 0x1405a0750  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1740,7 +1740,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash(void* unused, const
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash
 
-// @f4 0x1405a07e0
+// @f4 0x1405a07e0  shared/tesforms/character/BGSScenePhase.cpp:66
 namespace ns_ScenePhaseResultsCallBack_Load {
 
 
@@ -1779,7 +1779,7 @@ char ScenePhaseResultsCallBack::Load(BSStorage* akStorage)
 }
 }   // namespace ns_ScenePhaseResultsCallBack_Load
 
-// @f4 0x1405a0880
+// @f4 0x1405a0880  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScenePhase {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase()
@@ -1787,7 +1787,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScenePhase
 
-// @f4 0x1405a0890
+// @f4 0x1405a0890  shared/tesforms/character/BGSScenePhase.h:109
 namespace ns_BGSScenePhase_QCompletionConditions {
 struct BGSScenePhase {
     uint64_t StartConditions;
@@ -1800,19 +1800,19 @@ void* BGSScenePhase::QCompletionConditions() {
 }
 }   // namespace ns_BGSScenePhase_QCompletionConditions
 
-// @f4 0x1405a08a0
+// @f4 0x1405a08a0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BGSScenePhase_SCENE_QUESTSTAGEDATA_QKey(void* self) { return self; }
 
-// @f4 0x1405a08b0
+// @f4 0x1405a08b0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSScenePhase(void* self) { return self; }
 
-// @f4 0x1405a08c0
+// @f4 0x1405a08c0  shared/tesforms/character/BGSScenePhase.h:108
 // Returns the object itself.
 void* BGSScenePhase_QStartConditions(void* self) { return self; }
 
-// @f4 0x1405a08d0
+// @f4 0x1405a08d0  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_BGSScenePhase;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714c38.
@@ -1821,7 +1821,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSScenePhase()
     return &BSTScatterTableKernel_deadbeef_BGSScenePhase;
 }
 
-// @f4 0x1405a08e0
+// @f4 0x1405a08e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase {
 struct UnkObject {
     uint64_t unk00;
@@ -1833,7 +1833,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase
 
-// @f4 0x1405a08f0
+// @f4 0x1405a08f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase {
 struct UnkObject {
     uint64_t unk00;
@@ -1845,7 +1845,7 @@ void* BSTScatterTableEntry_QValue_BGSScenePhase(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase
 
-// @f4 0x1405a0900
+// @f4 0x1405a0900  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSScenePhase {
 // src: modding community
 struct MemoryManager;
@@ -1951,7 +1951,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSScenePhase
 
-// @f4 0x1405a0a10
+// @f4 0x1405a0a10  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSScenePhase {
 struct UnkTable
 {
@@ -1981,7 +1981,7 @@ void BSTHashMapBase_Remove_BGSScenePhase(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSScenePhase
 
-// @f4 0x1405a0a60
+// @f4 0x1405a0a60  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -1992,7 +1992,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSScenePhase(void* self, void* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase
 
-// @f4 0x1405a0a80
+// @f4 0x1405a0a80  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -2006,7 +2006,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSScenePhase(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase
 
-// @f4 0x1405a0ad0
+// @f4 0x1405a0ad0  shared/tesforms/character/BGSScenePhase.cpp:48
 namespace ns_ScenePhaseResultsCallBack_Save {
 // ScenePhaseResultsCallBack_Save: saves the object: its base part, then the 3-byte index of the form ID at +0x10, then the 32-bit
 // value at +0x14. Returns false on the first failed write.
@@ -2089,7 +2089,7 @@ bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage& arkSto
 }
 }   // namespace ns_ScenePhaseResultsCallBack_Save
 
-// @f4 0x1405a0be0
+// @f4 0x1405a0be0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2127,7 +2127,7 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator
 
-// @f4 0x1405a0d30
+// @f4 0x1405a0d30  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2144,7 +2144,7 @@ void BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator
 
-// @f4 0x1405a0de0
+// @f4 0x1405a0de0  shared/tesforms/world/TESObjectREFR_Events.h:115
 // Replaces the handler stored at +0x58, handing the previous one to the new handler first.
 
 struct Handler58
@@ -2180,7 +2180,7 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_ScenePhaseResultsCa
 	a_this->current = a_new;
 }
 
-// @f4 0x1429d5430
+// @f4 0x1429d5430  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase();
@@ -2200,7 +2200,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase
 
-// @f4 0x1429d5460
+// @f4 0x1429d5460  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2208,7 +2208,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d5470
+// @f4 0x1429d5470  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase;
 void* atexit_atonexit(void*);
@@ -2218,7 +2218,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhas
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScenePhase
 
-// @f4 0x1429d5480
+// @f4 0x1429d5480  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase;
 void* atexit_atonexit(void*);
@@ -2228,7 +2228,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScenePhase
 
-// @f4 0x1429d5490
+// @f4 0x1429d5490  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase;
 void* atexit_atonexit(void*);
 
@@ -2236,7 +2236,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScenePhase);
 }
 
-// @f4 0x1429d54a0
+// @f4 0x1429d54a0  shared/tesforms/character/BGSScenePhase.cpp:85
 namespace ns_init_ScenePhaseResultsCallBack_sCallbackTypeC {
 class BSFixedString;
 
@@ -2252,7 +2252,7 @@ void init_ScenePhaseResultsCallBack_sCallbackTypeC()
 }
 }   // namespace ns_init_ScenePhaseResultsCallBack_sCallbackTypeC
 
-// @f4 0x1429d54d0
+// @f4 0x1429d54d0  shared/tesforms/character/BGSScenePhase.cpp:92
 namespace ns_init_ScenePhaseInternal_AllQuestStageDataMap {
 extern uint8_t atexit_ScenePhaseInternal_AllQuestStageDataMap;
 void* atexit_atonexit(void*);
@@ -2262,7 +2262,7 @@ void* init_ScenePhaseInternal_AllQuestStageDataMap(void) {
 }
 }   // namespace ns_init_ScenePhaseInternal_AllQuestStageDataMap
 
-// @f4 0x1429d54e0
+// @f4 0x1429d54e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSScenePhase {
 extern float DEG_1_BGSScenePhase;
 extern float real_41700000;
@@ -2274,7 +2274,7 @@ void init_DEG_15_BGSScenePhase()
 }
 }   // namespace ns_init_DEG_15_BGSScenePhase
 
-// @f4 0x1429d5500
+// @f4 0x1429d5500  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSScenePhase {
 extern float DEG_TO_RAD_BGSScenePhase;
 extern float DEG_1_BGSScenePhase;
@@ -2285,7 +2285,7 @@ void init_DEG_1_BGSScenePhase()
 }
 }   // namespace ns_init_DEG_1_BGSScenePhase
 
-// @f4 0x1429d5520
+// @f4 0x1429d5520  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSScenePhase[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2294,7 +2294,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSScenePhase()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSScenePhase, 0);
 }
 
-// @f4 0x1429d5530
+// @f4 0x1429d5530  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScenePhase {
 extern float fHk2BSScaleSC_BGSScenePhase;
 extern float fBS2HkScaleSC_BGSScenePhase;
@@ -2306,7 +2306,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSScenePhase()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSScenePhase
 
-// @f4 0x1429d5550
+// @f4 0x1429d5550  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSScenePhase {
 extern float DEG_15_BGSScenePhase;
 extern float fMaxAngleToConsiderForwardC_BGSScenePhase;
@@ -2317,7 +2317,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSScenePhase()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSScenePhase
 
-// @f4 0x1429d5570
+// @f4 0x1429d5570  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSScenePhase {
 extern float DEG_1_BGSScenePhase;
 extern float fSmallAngleS_BGSScenePhase;
@@ -2328,7 +2328,7 @@ void init_Movement_Constants_fSmallAngleS_BGSScenePhase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSScenePhase
 
-// @f4 0x1429d5590
+// @f4 0x1429d5590  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSScenePhase {
 extern float DEG_1_BGSScenePhase;
 extern float fSmallAngleSpeedS_BGSScenePhase;
@@ -2339,7 +2339,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSScenePhase()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSScenePhase
 
-// @f4 0x1429d55b0
+// @f4 0x1429d55b0  shared/tesforms/character/BGSScenePhase.cpp:86
 namespace ns_init_sScenPhaseResultsCallbackFactory {
 const char* BSFixedString_QString(void* name);
 void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* factory);
@@ -2364,7 +2364,7 @@ void init_sScenPhaseResultsCallbackFactory()
 }
 }   // namespace ns_init_sScenPhaseResultsCallbackFactory
 
-// @f4 0x1429d5610
+// @f4 0x1429d5610  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSScenePhase {
 extern float fBS2HkScaleSC_BGSScenePhase;
 extern float vBS2HkScaleSC_BGSScenePhase;
@@ -2379,7 +2379,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSScenePhase()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSScenePhase
 
-// @f4 0x1429d5640
+// @f4 0x1429d5640  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSScenePhase {
 extern float fHk2BSScaleSC_BGSScenePhase;
 extern float vHk2BSScaleSC_BGSScenePhase;

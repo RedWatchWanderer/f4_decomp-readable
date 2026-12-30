@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14286d950
+// @f4 0x14286d950  bsshader/BSShadowDirectionalLight_Compute.cpp:47
 class BSIStream;
 
 extern char MemoryManager_Instance_cbuffer[];

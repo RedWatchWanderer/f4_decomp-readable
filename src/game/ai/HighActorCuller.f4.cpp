@@ -13,7 +13,7 @@
 #include "Actor.h"
 #include "types/HighActorCuller.h"
 
-// @f4 0x140e92c00
+// @f4 0x140e92c00  game/ai/HighActorCuller.cpp:39
 namespace ns_HighActorCuller_dtor {
 // Thread-local marker manipulated by the destructor.  // src: PDB 1.10.155
 extern unsigned tls_index;
@@ -100,7 +100,7 @@ HighActorCuller::~HighActorCuller()
 }
 }   // namespace ns_HighActorCuller_dtor
 
-// @f4 0x140e92d30
+// @f4 0x140e92d30  game/ai/HighActorCuller.cpp:52
 namespace ns_HighActorCuller_Init {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -210,7 +210,7 @@ void HighActorCuller::Init(NiCamera *apCamera) {
 }
 }   // namespace ns_HighActorCuller_Init
 
-// @f4 0x140e93480
+// @f4 0x140e93480  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_HighActorCuller_lambda_264b3742_operator_call {
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
@@ -315,7 +315,7 @@ BSContainer::ForEachResult HighActorCullerEditorDeadLambda::operator()(const uin
 }
 }   // namespace ns_HighActorCuller_lambda_264b3742_operator_call
 
-// @f4 0x140e93520
+// @f4 0x140e93520  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_264b3742 {
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)

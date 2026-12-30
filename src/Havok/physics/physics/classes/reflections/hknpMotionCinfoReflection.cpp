@@ -5,17 +5,17 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a710
+// @f4 0x141a6a710  Havok/physics/physics/classes/reflections/hknpMotionCinfoReflection.cpp:107
 void finishLoadedObjecthknpMotionCinfo()
 {
 }
 
-// @f4 0x141a6a720
+// @f4 0x141a6a720  Havok/physics/physics/classes/reflections/hknpMotionCinfoReflection.cpp:113
 void cleanupLoadedObjecthknpMotionCinfo()
 {
 }
 
-// @f4 0x141a6a730
+// @f4 0x141a6a730  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.h:31
 // src: PC_PDB_2019 0x141a6a730
 struct hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag
 {
@@ -26,14 +26,14 @@ hknpMotionCinfo_ctor_hkFinishLoadedObjectFlag::hknpMotionCinfo_ctor_hkFinishLoad
 {
 }
 
-// @f4 0x141a6a740
+// @f4 0x141a6a740  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.h:24
 // src: PC_PDB_2019 0x141a6a740  static void* hknpMotionCinfo::operator new(unsigned __int64, void* p)
 void* hknpMotionCinfo_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae8500
+// @f4 0x142ae8500  Havok/physics/physics/classes/reflections/hknpMotionCinfoReflection.cpp:97
 extern unsigned char hknpMotionCinfoClass_Members[];
 extern unsigned char hknpMotionCinfo_Default[];
 extern unsigned char hknpMotionCinfoClass[];

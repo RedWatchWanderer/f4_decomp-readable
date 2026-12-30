@@ -19,7 +19,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x140433f90
+// @f4 0x140433f90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,7 +34,7 @@ PairB220* TESObjectREFR_Events_lambda_3763db3e_ctor(PairB220* self, void* first,
     return self;
 }
 
-// @f4 0x140433fb0
+// @f4 0x140433fb0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -58,7 +58,7 @@ bool HolderStub::TESObjectREFR_Events_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140433ff0
+// @f4 0x140433ff0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -66,7 +66,7 @@ unsigned int* TESObjectREFR_Events_lambda_3917b636_ctor(unsigned int* self, cons
     return self;
 }
 
-// @f4 0x140434000
+// @f4 0x140434000  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -80,7 +80,7 @@ bool TESObjectREFR_Events_lambda_3917b636_operator_call(const uint32_t& key, voi
     return false;
 }
 
-// @f4 0x140434050
+// @f4 0x140434050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Events_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -108,7 +108,7 @@ bool TESObjectREFR_Events_lambda_4b841932_operator_call(void* unused, Record** a
 }
 }   // namespace ns_TESObjectREFR_Events_lambda_4b841932_operator_call
 
-// @f4 0x1404340a0
+// @f4 0x1404340a0  shared/tesforms/world/TESObjectREFR_Events.cpp:27
 // Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallback).
 struct REFREventCallbacks_IEventCallback {
     const void* const* vtable;
@@ -123,7 +123,7 @@ void ConstructREFREventCallbacks_IEventCallback(REFREventCallbacks_IEventCallbac
     object->vtable = REFREventCallbacks_IEventCallback_vftable;
 }
 
-// @f4 0x1404340c0
+// @f4 0x1404340c0  shared/tesforms/world/TESObjectREFR_Events.cpp:34
 namespace ns_REFREventCallbacks_IEventCallback_Save {
 // addr: 0x1404340c0
 // src: PC_PDB_2019 0x1404340c0
@@ -217,14 +217,14 @@ bool IEventCallback::REFREventCallbacks_IEventCallback_Save(BSStorage& arkStorag
 }
 }   // namespace ns_REFREventCallbacks_IEventCallback_Save
 
-// @f4 0x140434350
+// @f4 0x140434350  shared/tesforms/world/TESObjectREFR_Events.cpp:71
 // Always true (a trivial override).
 bool REFREventCallbacks_IEventCallback_Load()
 {
     return true;
 }
 
-// @f4 0x140434360
+// @f4 0x140434360  shared/tesforms/world/TESObjectREFR_Events.cpp:78
 // Object whose vtable is installed here (src: RTTI REFREventCallbacks::IEventCallbackFactory).
 struct REFREventCallbacks_IEventCallbackFactory {
     const void* const* vtable;
@@ -239,7 +239,7 @@ void ConstructREFREventCallbacks_IEventCallbackFactory(REFREventCallbacks_IEvent
     object->vtable = REFREventCallbacks_IEventCallbackFactory_vftable;
 }
 
-// @f4 0x140434380
+// @f4 0x140434380  shared/tesforms/world/TESObjectREFR_Events.cpp:85
 namespace ns_REFREventCallbacks_IEventCallbackFactory_GetFactory {
 // src: PC_PDB_2019 0x140434380 (symbol map: REFREventCallbacks::IEventCallbackFactory::GetFactory(char const*);
 //      the factories form a list headed by pHead, compared with _strnicmp over 0x50 characters)
@@ -279,7 +279,7 @@ namespace REFREventCallbacks
 }
 }   // namespace ns_REFREventCallbacks_IEventCallbackFactory_GetFactory
 
-// @f4 0x140434400
+// @f4 0x140434400  shared/tesforms/world/TESObjectREFR_Events.cpp:106
 namespace ns_REFREventCallbacks_IEventCallbackFactory_RegisterFactory {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t count);
 
@@ -315,7 +315,7 @@ void REFREventCallbacks::IEventCallbackFactory::RegisterFactory(IEventCallbackFa
 }
 }   // namespace ns_REFREventCallbacks_IEventCallbackFactory_RegisterFactory
 
-// @f4 0x140434490
+// @f4 0x140434490  shared/tesforms/world/TESObjectREFR_Events.cpp:130
 namespace ns_REFREventCallbacks_IEventCallbackFactory_UnregisterFactory {
 // An intrusive-list node: the first three virtuals occupy the vtable slots the engine reserves;
 // GetNext (slot 3) walks the list and SetNext (slot 4) relinks it.  The call offsets in the
@@ -351,7 +351,7 @@ void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(IEventCallbackFa
 }
 }   // namespace ns_REFREventCallbacks_IEventCallbackFactory_UnregisterFactory
 
-// @f4 0x140434510
+// @f4 0x140434510  shared/tesforms/world/TESObjectREFR_Events.cpp:2091
 namespace ns_TESHitEvent_GetTarget {
 struct LocalId
 {
@@ -387,7 +387,7 @@ void* TESHitEvent::TESHitEvent_GetTarget()
 }
 }   // namespace ns_TESHitEvent_GetTarget
 
-// @f4 0x140434560
+// @f4 0x140434560  shared/tesforms/world/TESObjectREFR_Events.cpp:2101
 namespace ns_TESHitEvent_GetCause {
 
 // Opaque handle used by the pointer-handle manager. // src: PDB 1.10.155
@@ -430,7 +430,7 @@ TESObjectREFR* TESHitEvent::GetCause()
 }
 }   // namespace ns_TESHitEvent_GetCause
 
-// @f4 0x1404345b0
+// @f4 0x1404345b0  shared/tesforms/world/TESObjectREFR_Events.cpp:2111
 namespace ns_TESHitEvent_GetMaterial {
 struct TESHitEvent;
 struct BGSMaterialType;
@@ -484,7 +484,7 @@ void* TESHitEvent::GetMaterial()
 }
 }   // namespace ns_TESHitEvent_GetMaterial
 
-// @f4 0x140434740
+// @f4 0x140434740  shared/tesforms/world/TESObjectREFR_Events.cpp:2155
 // What the lookup returns: the cached value sits at +0x14.  src: reasoned name
 struct LookupResult
 {
@@ -524,7 +524,7 @@ uint32_t CachedValue::GetValue()
     return m_uiCached;
 }
 
-// @f4 0x1404347b0
+// @f4 0x1404347b0  shared/tesforms/world/TESObjectREFR_Events.cpp:173
 struct Object;
 struct Owner;
 Owner* QSource_BGSEventProcessedEvent(Object* object);
@@ -536,7 +536,7 @@ void TESObjectREFR_Events_RegisterForEventProcessed(Object* object)
     BSTEventSource_BGSEventProcessedEvent_RegisterSink(QSource_BGSEventProcessedEvent(object), object);
 }
 
-// @f4 0x1404347e0
+// @f4 0x1404347e0  shared/tesforms/world/TESObjectREFR_Events.cpp:180
 namespace ns_TESObjectREFR_Events_UnregisterForEventProcessed {
 struct Object;
 struct Owner;
@@ -550,7 +550,7 @@ void TESObjectREFR_Events_UnregisterForEventProcessed(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForEventProcessed
 
-// @f4 0x140434810
+// @f4 0x140434810  shared/tesforms/world/TESObjectREFR_Events.cpp:188
 namespace ns_TESObjectREFR_Events_SendEventProcessed {
 struct BGSEventProcessedEvent {
     uint32_t uiEventID;     // 00
@@ -569,7 +569,7 @@ void TESObjectREFR_Events_SendEventProcessed(uint32_t auiEventID, bool abStarted
 }
 }   // namespace ns_TESObjectREFR_Events_SendEventProcessed
 
-// @f4 0x140434840
+// @f4 0x140434840  shared/tesforms/world/TESObjectREFR_Events.cpp:195
 struct Object;
 struct Owner;
 Owner* QSource_TerminalMenuItemRunEvent(Object* object);
@@ -581,7 +581,7 @@ void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(Object* object)
     BSTEventSource_TerminalMenuItemRunEvent_RegisterSink(QSource_TerminalMenuItemRunEvent(object), object);
 }
 
-// @f4 0x140434870
+// @f4 0x140434870  shared/tesforms/world/TESObjectREFR_Events.cpp:202
 namespace ns_TESObjectREFR_Events_UnregisterForTerminalMenuItemRun {
 struct Object;
 struct Owner;
@@ -595,7 +595,7 @@ void TESObjectREFR_Events_UnregisterForTerminalMenuItemRun(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTerminalMenuItemRun
 
-// @f4 0x1404348a0
+// @f4 0x1404348a0  shared/tesforms/world/TESObjectREFR_Events.cpp:213
 namespace ns_TESObjectREFR_Events_SendTerminalMenuItemRun {
 extern "C" void* QSource_TerminalMenuItemRunEvent();
 extern "C" void BSTEventSource_TerminalMenuItemRunEvent_Notify(void* self, void* arg);
@@ -636,7 +636,7 @@ extern "C" void TESObjectREFR_Events_SendTerminalMenuItemRun(uint32_t auiTermina
 }
 }   // namespace ns_TESObjectREFR_Events_SendTerminalMenuItemRun
 
-// @f4 0x140434900
+// @f4 0x140434900  shared/tesforms/world/TESObjectREFR_Events.cpp:220
 struct Object;
 struct Owner;
 Owner* QSource_TESActivateEvent(Object* object);
@@ -648,7 +648,7 @@ void TESObjectREFR_Events_RegisterForActivate(Object* object)
     BSTEventSource_TESActivateEvent_RegisterSink(QSource_TESActivateEvent(object), object);
 }
 
-// @f4 0x140434930
+// @f4 0x140434930  shared/tesforms/world/TESObjectREFR_Events.cpp:227
 namespace ns_TESObjectREFR_Events_UnregisterForActivate {
 struct Object;
 struct Owner;
@@ -662,7 +662,7 @@ void TESObjectREFR_Events_UnregisterForActivate(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActivate
 
-// @f4 0x140434960
+// @f4 0x140434960  shared/tesforms/world/TESObjectREFR_Events.cpp:235
 namespace ns_TESObjectREFR_Events_SendActivate {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -749,7 +749,7 @@ void TESObjectREFR_Events_SendActivate(SmartPointer& ahObjectActivated, SmartPoi
 }
 }   // namespace ns_TESObjectREFR_Events_SendActivate
 
-// @f4 0x140434a00
+// @f4 0x140434a00  shared/tesforms/world/TESObjectREFR_Events.cpp:242
 struct Object;
 struct Owner;
 Owner* QSource_TESExitFurnitureEvent(Object* object);
@@ -761,7 +761,7 @@ void TESObjectREFR_Events_RegisterForExitFurniture(Object* object)
     BSTEventSource_TESExitFurnitureEvent_RegisterSink(QSource_TESExitFurnitureEvent(object), object);
 }
 
-// @f4 0x140434a30
+// @f4 0x140434a30  shared/tesforms/world/TESObjectREFR_Events.cpp:249
 namespace ns_TESObjectREFR_Events_UnregisterForExitFurniture {
 struct Object;
 struct Owner;
@@ -775,7 +775,7 @@ void TESObjectREFR_Events_UnregisterForExitFurniture(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForExitFurniture
 
-// @f4 0x140434a60
+// @f4 0x140434a60  shared/tesforms/world/TESObjectREFR_Events.cpp:257
 namespace ns_TESObjectREFR_Events_SendExitFurniture {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -862,7 +862,7 @@ void TESObjectREFR_Events_SendExitFurniture(SmartPointer& aspFurnitureExited, Sm
 }
 }   // namespace ns_TESObjectREFR_Events_SendExitFurniture
 
-// @f4 0x140434b00
+// @f4 0x140434b00  shared/tesforms/world/TESObjectREFR_Events.cpp:264
 struct Object;
 struct Owner;
 Owner* QSource_TESActiveEffectApplyRemoveEvent(Object* object);
@@ -874,7 +874,7 @@ void TESObjectREFR_Events_RegisterForActiveEffectApplyRemoveEvent(Object* object
     BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(QSource_TESActiveEffectApplyRemoveEvent(object), object);
 }
 
-// @f4 0x140434b30
+// @f4 0x140434b30  shared/tesforms/world/TESObjectREFR_Events.cpp:271
 namespace ns_TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent {
 struct Object;
 struct Owner;
@@ -888,7 +888,7 @@ void TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent(Object* apSi
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActiveEffectApplyRemoveEvent
 
-// @f4 0x140434b60
+// @f4 0x140434b60  shared/tesforms/world/TESObjectREFR_Events.cpp:281
 namespace ns_TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent {
 struct Object;
 struct Object3;
@@ -1000,7 +1000,7 @@ void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* ahCaster, Obj
 }
 }   // namespace ns_TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent
 
-// @f4 0x140434c10
+// @f4 0x140434c10  shared/tesforms/world/TESObjectREFR_Events.cpp:288
 struct Entry;
 struct EntryRegistry;
 
@@ -1012,7 +1012,7 @@ void TESObjectREFR_Events_RegisterForActorLocationChange(Entry* entry)
     BSTEventSource_TESActorLocationChangeEvent_RegisterSink(QSource_TESActorLocationChangeEvent(), entry);
 }
 
-// @f4 0x140434c40
+// @f4 0x140434c40  shared/tesforms/world/TESObjectREFR_Events.cpp:295
 namespace ns_TESObjectREFR_Events_UnregisterForActorLocationChange {
 struct Object;
 struct Owner;
@@ -1026,7 +1026,7 @@ void TESObjectREFR_Events_UnregisterForActorLocationChange(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForActorLocationChange
 
-// @f4 0x140434c70
+// @f4 0x140434c70  shared/tesforms/world/TESObjectREFR_Events.cpp:304
 namespace ns_TESObjectREFR_Events_SendActorLocationChange {
 class BGSLocation;
 // addr: 0x140434c70
@@ -1086,7 +1086,7 @@ void TESObjectREFR_Events_SendActorLocationChange(Obj** ahRef, BGSLocation* apOl
 }
 }   // namespace ns_TESObjectREFR_Events_SendActorLocationChange
 
-// @f4 0x140434ce0
+// @f4 0x140434ce0  shared/tesforms/world/TESObjectREFR_Events.cpp:311
 struct Object;
 struct Owner;
 Owner* QSource_TESBookReadEvent(Object* object);
@@ -1098,7 +1098,7 @@ void TESObjectREFR_Events_RegisterForBookRead(Object* object)
     BSTEventSource_TESBookReadEvent_RegisterSink(QSource_TESBookReadEvent(object), object);
 }
 
-// @f4 0x140434d10
+// @f4 0x140434d10  shared/tesforms/world/TESObjectREFR_Events.cpp:318
 namespace ns_TESObjectREFR_Events_UnregisterForBookRead {
 struct Object;
 struct Owner;
@@ -1112,7 +1112,7 @@ void TESObjectREFR_Events_UnregisterForBookRead(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForBookRead
 
-// @f4 0x140434e10
+// @f4 0x140434e10  shared/tesforms/world/TESObjectREFR_Events.cpp:342
 struct Object;
 struct Owner;
 Owner* QSource_TESCellAttachDetachEvent(Object* object);
@@ -1124,7 +1124,7 @@ void TESObjectREFR_Events_UnregisterForCellAttachDetach(Object* object)
     BSTEventSource_TESCellAttachDetachEvent_UnregisterSink(QSource_TESCellAttachDetachEvent(object), object);
 }
 
-// @f4 0x140434e40
+// @f4 0x140434e40  shared/tesforms/world/TESObjectREFR_Events.cpp:350
 namespace ns_TESObjectREFR_Events_SendCellAttachDetach {
 // addr: 0x140434e40
 // src: reasoned from the disassembly of the cell attach dispatch
@@ -1181,7 +1181,7 @@ void TESObjectREFR_Events_SendCellAttachDetach(Obj** ahObj, bool abAttached)
 }
 }   // namespace ns_TESObjectREFR_Events_SendCellAttachDetach
 
-// @f4 0x140434f00
+// @f4 0x140434f00  shared/tesforms/world/TESObjectREFR_Events.cpp:365
 namespace ns_TESObjectREFR_Events_UnregisterForCellFullyLoaded {
 struct Object;
 struct Owner;
@@ -1195,7 +1195,7 @@ void TESObjectREFR_Events_UnregisterForCellFullyLoaded(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellFullyLoaded
 
-// @f4 0x140434f30
+// @f4 0x140434f30  shared/tesforms/world/TESObjectREFR_Events.cpp:372
 void* QSource_TESCellFullyLoadedEvent();
 void BSTEventSource_TESCellFullyLoadedEvent_Notify(void* apThis, void** apValue);
 
@@ -1205,7 +1205,7 @@ void TESObjectREFR_Events_SendCellFullyLoaded(void* apValue)
 	BSTEventSource_TESCellFullyLoadedEvent_Notify(QSource_TESCellFullyLoadedEvent(), &pValue);
 }
 
-// @f4 0x140434fc0
+// @f4 0x140434fc0  shared/tesforms/world/TESObjectREFR_Events.cpp:387
 namespace ns_TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals {
 struct Object;
 struct Owner;
@@ -1219,7 +1219,7 @@ void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals
 
-// @f4 0x140434ff0
+// @f4 0x140434ff0  shared/tesforms/world/TESObjectREFR_Events.cpp:394
 void* QSource_TESCellReadyToApplyDecalsEvent();
 void BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(void* apThis, void** apValue);
 
@@ -1229,7 +1229,7 @@ void TESObjectREFR_Events_SendCellReadyToApplyDecals(void* apValue)
 	BSTEventSource_TESCellReadyToApplyDecalsEvent_Notify(QSource_TESCellReadyToApplyDecalsEvent(), &pValue);
 }
 
-// @f4 0x140435020
+// @f4 0x140435020  shared/tesforms/world/TESObjectREFR_Events.cpp:401
 namespace ns_TESObjectREFR_Events_RegisterForCombat {
 struct Object;
 struct Owner;
@@ -1243,7 +1243,7 @@ void TESObjectREFR_Events_RegisterForCombat(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCombat
 
-// @f4 0x140435050
+// @f4 0x140435050  shared/tesforms/world/TESObjectREFR_Events.cpp:408
 struct Object;
 struct Owner;
 Owner* QSource_TESCombatEvent(Object* object);
@@ -1255,7 +1255,7 @@ void TESObjectREFR_Events_UnregisterForCombat(Object* object)
     BSTEventSource_TESCombatEvent_UnregisterSink(QSource_TESCombatEvent(object), object);
 }
 
-// @f4 0x140435080
+// @f4 0x140435080  shared/tesforms/world/TESObjectREFR_Events.cpp:417
 namespace ns_TESObjectREFR_Events_SendCombat {
 // Builds a two-reference event on the stack and dispatches it through its event source.
 
@@ -1321,7 +1321,7 @@ void TESObjectREFR_Events_SendCombat(const NiPointer<TESObjectREFR>& ahActor, co
 }
 }   // namespace ns_TESObjectREFR_Events_SendCombat
 
-// @f4 0x140435120
+// @f4 0x140435120  shared/tesforms/world/TESObjectREFR_Events.cpp:636
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeCompleteCommand {
 struct Object;
 struct Owner;
@@ -1335,7 +1335,7 @@ void TESObjectREFR_Events_RegisterForCommandModeCompleteCommand(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeCompleteCommand
 
-// @f4 0x140435150
+// @f4 0x140435150  shared/tesforms/world/TESObjectREFR_Events.cpp:643
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeCompleteCommandEvent(Object* object);
@@ -1347,7 +1347,7 @@ void TESObjectREFR_Events_UnregisterForCommandModeCompleteCommand(Object* object
     BSTEventSource_TESCommandModeCompleteCommandEvent_UnregisterSink(QSource_TESCommandModeCompleteCommandEvent(object), object);
 }
 
-// @f4 0x140435180
+// @f4 0x140435180  shared/tesforms/world/TESObjectREFR_Events.cpp:651
 namespace ns_TESObjectREFR_Events_SendCommandModeCompleteCommand {
 // Builds a two-reference event on the stack and dispatches it through its event source.
 
@@ -1413,7 +1413,7 @@ void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObje
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeCompleteCommand
 
-// @f4 0x140435220
+// @f4 0x140435220  shared/tesforms/world/TESObjectREFR_Events.cpp:658
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeEnter {
 struct Object;
 struct Owner;
@@ -1427,7 +1427,7 @@ void TESObjectREFR_Events_RegisterForCommandModeEnter(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeEnter
 
-// @f4 0x140435250
+// @f4 0x140435250  shared/tesforms/world/TESObjectREFR_Events.cpp:665
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeEnterEvent(Object* object);
@@ -1439,7 +1439,7 @@ void TESObjectREFR_Events_UnregisterForCommandModeEnter(Object* object)
     BSTEventSource_TESCommandModeEnterEvent_UnregisterSink(QSource_TESCommandModeEnterEvent(object), object);
 }
 
-// @f4 0x1404352e0
+// @f4 0x1404352e0  shared/tesforms/world/TESObjectREFR_Events.cpp:679
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeExit {
 struct Object;
 struct Owner;
@@ -1453,7 +1453,7 @@ void TESObjectREFR_Events_RegisterForCommandModeExit(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeExit
 
-// @f4 0x140435310
+// @f4 0x140435310  shared/tesforms/world/TESObjectREFR_Events.cpp:686
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeExitEvent(Object* object);
@@ -1465,7 +1465,7 @@ void TESObjectREFR_Events_UnregisterForCommandModeExit(Object* object)
     BSTEventSource_TESCommandModeExitEvent_UnregisterSink(QSource_TESCommandModeExitEvent(object), object);
 }
 
-// @f4 0x1404353a0
+// @f4 0x1404353a0  shared/tesforms/world/TESObjectREFR_Events.cpp:700
 namespace ns_TESObjectREFR_Events_RegisterForCommandModeGiveCommand {
 struct Object;
 struct Owner;
@@ -1479,7 +1479,7 @@ void TESObjectREFR_Events_RegisterForCommandModeGiveCommand(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForCommandModeGiveCommand
 
-// @f4 0x1404353d0
+// @f4 0x1404353d0  shared/tesforms/world/TESObjectREFR_Events.cpp:707
 struct Object;
 struct Owner;
 Owner* QSource_TESCommandModeGiveCommandEvent(Object* object);
@@ -1491,7 +1491,7 @@ void TESObjectREFR_Events_UnregisterForCommandModeGiveCommand(Object* object)
     BSTEventSource_TESCommandModeGiveCommandEvent_UnregisterSink(QSource_TESCommandModeGiveCommandEvent(object), object);
 }
 
-// @f4 0x140435400
+// @f4 0x140435400  shared/tesforms/world/TESObjectREFR_Events.cpp:715
 namespace ns_TESObjectREFR_Events_SendCommandModeGiveCommand {
 // Builds a two-reference event on the stack and dispatches it through its event source.
 
@@ -1557,7 +1557,7 @@ void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectRE
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeGiveCommand
 
-// @f4 0x1404354a0
+// @f4 0x1404354a0  shared/tesforms/world/TESObjectREFR_Events.cpp:425
 namespace ns_TESObjectREFR_Events_RegisterForContainerChanged {
 struct Object;
 struct Owner;
@@ -1571,7 +1571,7 @@ void TESObjectREFR_Events_RegisterForContainerChanged(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForContainerChanged
 
-// @f4 0x1404354d0
+// @f4 0x1404354d0  shared/tesforms/world/TESObjectREFR_Events.cpp:432
 struct Object;
 struct Owner;
 Owner* QSource_TESContainerChangedEvent(Object* object);
@@ -1583,7 +1583,7 @@ void TESObjectREFR_Events_UnregisterForContainerChanged(Object* object)
     BSTEventSource_TESContainerChangedEvent_UnregisterSink(QSource_TESContainerChangedEvent(object), object);
 }
 
-// @f4 0x140435500
+// @f4 0x140435500  shared/tesforms/world/TESObjectREFR_Events.cpp:445
 namespace ns_TESObjectREFR_Events_SendContainerChanged {
 extern "C" void* QSource_TESContainerChangedEvent();
 extern "C" void BSTEventSource_TESContainerChangedEvent_Notify(void* self, void* params);
@@ -1609,7 +1609,7 @@ extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t auiOldContain
 }
 }   // namespace ns_TESObjectREFR_Events_SendContainerChanged
 
-// @f4 0x140435550
+// @f4 0x140435550  shared/tesforms/world/TESObjectREFR_Events.cpp:453
 struct Object;
 struct Owner;
 Owner* QSource_BGSLocationLoadedEvent(Object* object);
@@ -1621,7 +1621,7 @@ void TESObjectREFR_Events_RegisterForLocationLoaded(Object* object)
     BSTEventSource_BGSLocationLoadedEvent_RegisterSink(QSource_BGSLocationLoadedEvent(object), object);
 }
 
-// @f4 0x140435580
+// @f4 0x140435580  shared/tesforms/world/TESObjectREFR_Events.cpp:460
 namespace ns_TESObjectREFR_Events_UnregisterForLocationLoaded {
 struct Object;
 struct Owner;
@@ -1635,7 +1635,7 @@ void TESObjectREFR_Events_UnregisterForLocationLoaded(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationLoaded
 
-// @f4 0x1404355b0
+// @f4 0x1404355b0  shared/tesforms/world/TESObjectREFR_Events.cpp:467
 struct Object;
 struct Owner;
 Owner* QSource_BGSLocationLoadedEvent(Object* object);
@@ -1647,7 +1647,7 @@ void TESObjectREFR_Events_SendLocationLoaded(Object* object)
     BSTEventSource_BGSLocationLoadedEvent_Notify(QSource_BGSLocationLoadedEvent(object), object);
 }
 
-// @f4 0x1404355e0
+// @f4 0x1404355e0  shared/tesforms/world/TESObjectREFR_Events.cpp:474
 namespace ns_TESObjectREFR_Events_RegisterForDeferredKill {
 struct Object;
 struct Owner;
@@ -1661,7 +1661,7 @@ void TESObjectREFR_Events_RegisterForDeferredKill(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeferredKill
 
-// @f4 0x140435610
+// @f4 0x140435610  shared/tesforms/world/TESObjectREFR_Events.cpp:481
 struct Object;
 struct Owner;
 Owner* QSource_TESDeferredKillEvent(Object* object);
@@ -1673,7 +1673,7 @@ void TESObjectREFR_Events_UnregisterForDeferredKill(Object* object)
     BSTEventSource_TESDeferredKillEvent_UnregisterSink(QSource_TESDeferredKillEvent(object), object);
 }
 
-// @f4 0x140435640
+// @f4 0x140435640  shared/tesforms/world/TESObjectREFR_Events.cpp:489
 namespace ns_TESObjectREFR_Events_SendDeferredKill {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -1760,7 +1760,7 @@ void TESObjectREFR_Events_SendDeferredKill(SmartPointer& arActorKilled, SmartPoi
 }
 }   // namespace ns_TESObjectREFR_Events_SendDeferredKill
 
-// @f4 0x1404356e0
+// @f4 0x1404356e0  shared/tesforms/world/TESObjectREFR_Events.cpp:496
 namespace ns_TESObjectREFR_Events_RegisterForDeath {
 struct Object;
 struct Owner;
@@ -1774,7 +1774,7 @@ void TESObjectREFR_Events_RegisterForDeath(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDeath
 
-// @f4 0x140435710
+// @f4 0x140435710  shared/tesforms/world/TESObjectREFR_Events.cpp:503
 struct Object;
 struct Owner;
 Owner* QSource_TESDeathEvent(Object* object);
@@ -1786,7 +1786,7 @@ void TESObjectREFR_Events_UnregisterForDeath(Object* object)
     BSTEventSource_TESDeathEvent_UnregisterSink(QSource_TESDeathEvent(object), object);
 }
 
-// @f4 0x140435740
+// @f4 0x140435740  shared/tesforms/world/TESObjectREFR_Events.cpp:511
 namespace ns_TESObjectREFR_Events_SendDeath {
 class TESObjectREFR {
 public:
@@ -1840,7 +1840,7 @@ void TESObjectREFR_Events::SendDeath(const NiPointer<TESObjectREFR>& ahActorDyin
 }
 }   // namespace ns_TESObjectREFR_Events_SendDeath
 
-// @f4 0x1404357e0
+// @f4 0x1404357e0  shared/tesforms/world/TESObjectREFR_Events.cpp:519
 namespace ns_TESObjectREFR_Events_SendDying {
 struct TESObjectREFR;
 
@@ -1906,7 +1906,7 @@ void SendDying(const NiPointer<TESObjectREFR>& ahActorDying, const NiPointer<TES
 }  // namespace TESObjectREFR_Events
 }   // namespace ns_TESObjectREFR_Events_SendDying
 
-// @f4 0x140435880
+// @f4 0x140435880  shared/tesforms/world/TESObjectREFR_Events.cpp:526
 namespace ns_TESObjectREFR_Events_RegisterForDestructionStageChanged {
 struct Object;
 struct Owner;
@@ -1920,7 +1920,7 @@ void TESObjectREFR_Events_RegisterForDestructionStageChanged(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForDestructionStageChanged
 
-// @f4 0x1404358b0
+// @f4 0x1404358b0  shared/tesforms/world/TESObjectREFR_Events.cpp:533
 struct Object;
 struct Owner;
 Owner* QSource_TESDestructionStageChangedEvent(Object* object);
@@ -1932,7 +1932,7 @@ void TESObjectREFR_Events_UnregisterForDestructionStageChanged(Object* object)
     BSTEventSource_TESDestructionStageChangedEvent_UnregisterSink(QSource_TESDestructionStageChangedEvent(object), object);
 }
 
-// @f4 0x1404358e0
+// @f4 0x1404358e0  shared/tesforms/world/TESObjectREFR_Events.cpp:542
 namespace ns_TESObjectREFR_Events_SendDestructionStageChanged {
 struct Object;
 struct TESObjectREFR;
@@ -2002,7 +2002,7 @@ void TESObjectREFR_Events_SendDestructionStageChanged(Object* ahObject, unsigned
 }
 }   // namespace ns_TESObjectREFR_Events_SendDestructionStageChanged
 
-// @f4 0x140435950
+// @f4 0x140435950  shared/tesforms/world/TESObjectREFR_Events.cpp:549
 namespace ns_TESObjectREFR_Events_RegisterForEnterBleedout {
 struct Object;
 struct Owner;
@@ -2016,7 +2016,7 @@ void TESObjectREFR_Events_RegisterForEnterBleedout(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterBleedout
 
-// @f4 0x140435980
+// @f4 0x140435980  shared/tesforms/world/TESObjectREFR_Events.cpp:556
 struct Object;
 struct Owner;
 Owner* QSource_TESEnterBleedoutEvent(Object* object);
@@ -2028,7 +2028,7 @@ void TESObjectREFR_Events_UnregisterForEnterBleedout(Object* object)
     BSTEventSource_TESEnterBleedoutEvent_UnregisterSink(QSource_TESEnterBleedoutEvent(object), object);
 }
 
-// @f4 0x140435a10
+// @f4 0x140435a10  shared/tesforms/world/TESObjectREFR_Events.cpp:571
 namespace ns_TESObjectREFR_Events_RegisterForEnterSneaking {
 struct Object;
 struct Owner;
@@ -2042,7 +2042,7 @@ void TESObjectREFR_Events_RegisterForEnterSneaking(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEnterSneaking
 
-// @f4 0x140435a40
+// @f4 0x140435a40  shared/tesforms/world/TESObjectREFR_Events.cpp:578
 struct Object;
 struct Owner;
 Owner* QSource_TESEnterSneakingEvent(Object* object);
@@ -2054,7 +2054,7 @@ void TESObjectREFR_Events_UnregisterForEnterSneaking(Object* object)
     BSTEventSource_TESEnterSneakingEvent_UnregisterSink(QSource_TESEnterSneakingEvent(object), object);
 }
 
-// @f4 0x140435ad0
+// @f4 0x140435ad0  shared/tesforms/world/TESObjectREFR_Events.cpp:593
 namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStart {
 struct Object;
 struct Owner;
@@ -2068,7 +2068,7 @@ void TESObjectREFR_Events_RegisterForEscortWaitStart(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStart
 
-// @f4 0x140435b00
+// @f4 0x140435b00  shared/tesforms/world/TESObjectREFR_Events.cpp:600
 struct Object;
 struct Owner;
 Owner* QSource_TESEscortWaitStartEvent(Object* object);
@@ -2080,7 +2080,7 @@ void TESObjectREFR_Events_UnregisterForEscortWaitStart(Object* object)
     BSTEventSource_TESEscortWaitStartEvent_UnregisterSink(QSource_TESEscortWaitStartEvent(object), object);
 }
 
-// @f4 0x140435b90
+// @f4 0x140435b90  shared/tesforms/world/TESObjectREFR_Events.cpp:614
 namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStop {
 struct Object;
 struct Owner;
@@ -2094,7 +2094,7 @@ void TESObjectREFR_Events_RegisterForEscortWaitStop(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEscortWaitStop
 
-// @f4 0x140435bc0
+// @f4 0x140435bc0  shared/tesforms/world/TESObjectREFR_Events.cpp:621
 struct Object;
 struct Owner;
 Owner* QSource_TESEscortWaitStopEvent(Object* object);
@@ -2106,7 +2106,7 @@ void TESObjectREFR_Events_UnregisterForEscortWaitStop(Object* object)
     BSTEventSource_TESEscortWaitStopEvent_UnregisterSink(QSource_TESEscortWaitStopEvent(object), object);
 }
 
-// @f4 0x140435c50
+// @f4 0x140435c50  shared/tesforms/world/TESObjectREFR_Events.cpp:723
 namespace ns_TESObjectREFR_Events_RegisterForEquip {
 struct Object;
 struct Owner;
@@ -2120,7 +2120,7 @@ void TESObjectREFR_Events_RegisterForEquip(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForEquip
 
-// @f4 0x140435c80
+// @f4 0x140435c80  shared/tesforms/world/TESObjectREFR_Events.cpp:730
 struct Object;
 struct Owner;
 Owner* QSource_TESEquipEvent(Object* object);
@@ -2132,7 +2132,7 @@ void TESObjectREFR_Events_UnregisterForEquip(Object* object)
     BSTEventSource_TESEquipEvent_UnregisterSink(QSource_TESEquipEvent(object), object);
 }
 
-// @f4 0x140435cb0
+// @f4 0x140435cb0  shared/tesforms/world/TESObjectREFR_Events.cpp:742
 namespace ns_TESObjectREFR_Events_SendEquip {
 extern "C" void* QSource_TESEquipEvent();
 extern "C" void BSTEventSource_TESEquipEvent_Notify(void* self, void* arg);
@@ -2182,7 +2182,7 @@ extern "C" void TESObjectREFR_Events_SendEquip(Cls* ahActor, uint32_t auiBaseObj
 }
 }   // namespace ns_TESObjectREFR_Events_SendEquip
 
-// @f4 0x140435d30
+// @f4 0x140435d30  shared/tesforms/world/TESObjectREFR_Events.cpp:749
 namespace ns_TESObjectREFR_Events_RegisterForFormDeleteEvent {
 struct Object;
 struct Owner;
@@ -2196,7 +2196,7 @@ void TESObjectREFR_Events_RegisterForFormDeleteEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormDeleteEvent
 
-// @f4 0x140435d60
+// @f4 0x140435d60  shared/tesforms/world/TESObjectREFR_Events.cpp:756
 struct Object;
 struct Owner;
 Owner* QSource_TESFormDeleteEvent(Object* object);
@@ -2208,7 +2208,7 @@ void TESObjectREFR_Events_UnregisterForFormDeleteEvent(Object* object)
     BSTEventSource_TESFormDeleteEvent_UnregisterSink(QSource_TESFormDeleteEvent(object), object);
 }
 
-// @f4 0x140435d90
+// @f4 0x140435d90  shared/tesforms/world/TESObjectREFR_Events.cpp:770
 namespace ns_TESObjectREFR_Events_RegisterForFormIDRemap {
 struct Object;
 struct Owner;
@@ -2222,7 +2222,7 @@ void TESObjectREFR_Events_RegisterForFormIDRemap(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForFormIDRemap
 
-// @f4 0x140435dc0
+// @f4 0x140435dc0  shared/tesforms/world/TESObjectREFR_Events.cpp:777
 struct Object;
 struct Owner;
 Owner* QSource_TESFormIDRemapEvent(Object* object);
@@ -2234,7 +2234,7 @@ void TESObjectREFR_Events_UnregisterForFormIDRemap(Object* object)
     BSTEventSource_TESFormIDRemapEvent_UnregisterSink(QSource_TESFormIDRemapEvent(object), object);
 }
 
-// @f4 0x140435df0
+// @f4 0x140435df0  shared/tesforms/world/TESObjectREFR_Events.cpp:785
 namespace ns_TESObjectREFR_Events_SendFormIDRemapEvent {
 struct TESFormIDRemapEvent {
     uint32_t uiOldID;     // 00
@@ -2253,7 +2253,7 @@ void TESObjectREFR_Events_SendFormIDRemapEvent(uint32_t auiOldID, uint32_t auiNe
 }
 }   // namespace ns_TESObjectREFR_Events_SendFormIDRemapEvent
 
-// @f4 0x140435e20
+// @f4 0x140435e20  shared/tesforms/world/TESObjectREFR_Events.cpp:763
 namespace ns_TESObjectREFR_Events_SendFormDeleteEvent {
 void* QSource_TESFormDeleteEvent();
 void BSTEventSource_TESFormDeleteEvent_Notify(void* apThis, int* apValue);
@@ -2265,7 +2265,7 @@ void TESObjectREFR_Events_SendFormDeleteEvent(unsigned int aiValue)
 }
 }   // namespace ns_TESObjectREFR_Events_SendFormDeleteEvent
 
-// @f4 0x140435e50
+// @f4 0x140435e50  shared/tesforms/world/TESObjectREFR_Events.cpp:792
 struct Object;
 struct Owner;
 Owner* QSource_TESFurnitureEvent(Object* object);
@@ -2277,7 +2277,7 @@ void TESObjectREFR_Events_RegisterForFurniture(Object* object)
     BSTEventSource_TESFurnitureEvent_RegisterSink(QSource_TESFurnitureEvent(object), object);
 }
 
-// @f4 0x140435e80
+// @f4 0x140435e80  shared/tesforms/world/TESObjectREFR_Events.cpp:799
 namespace ns_TESObjectREFR_Events_UnregisterForFurniture {
 struct Object;
 struct Owner;
@@ -2291,7 +2291,7 @@ void TESObjectREFR_Events_UnregisterForFurniture(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForFurniture
 
-// @f4 0x140435eb0
+// @f4 0x140435eb0  shared/tesforms/world/TESObjectREFR_Events.cpp:807
 namespace ns_TESObjectREFR_Events_SendFurniture {
 struct EventSource;
 
@@ -2368,7 +2368,7 @@ void TESObjectREFR_Events_SendFurniture(const ReferencePointer& ahActor, const R
 }
 }   // namespace ns_TESObjectREFR_Events_SendFurniture
 
-// @f4 0x140435f50
+// @f4 0x140435f50  shared/tesforms/world/TESObjectREFR_Events.cpp:813
 struct Object;
 struct Owner;
 Owner* QSource_TESGrabReleaseEvent(Object* object);
@@ -2380,7 +2380,7 @@ void TESObjectREFR_Events_RegisterForGrabReleaseEvent(Object* object)
     BSTEventSource_TESGrabReleaseEvent_RegisterSink(QSource_TESGrabReleaseEvent(object), object);
 }
 
-// @f4 0x140435f80
+// @f4 0x140435f80  shared/tesforms/world/TESObjectREFR_Events.cpp:820
 namespace ns_TESObjectREFR_Events_UnregisterForGrabReleaseEvent {
 struct Object;
 struct Owner;
@@ -2394,7 +2394,7 @@ void TESObjectREFR_Events_UnregisterForGrabReleaseEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForGrabReleaseEvent
 
-// @f4 0x140435fb0
+// @f4 0x140435fb0  shared/tesforms/world/TESObjectREFR_Events.cpp:828
 namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent {
 struct NiRefObject
 {
@@ -2466,7 +2466,7 @@ void TESObjectREFR_Events_SendGrabReleaseEvent(ReferencePointer* apRef, bool abI
 }
 }   // namespace ns_TESObjectREFR_Events_SendGrabReleaseEvent
 
-// @f4 0x140436010
+// @f4 0x140436010  shared/tesforms/world/TESObjectREFR_Events.cpp:835
 struct Object;
 struct Owner;
 Owner* QSource_TESHitEvent(Object* object);
@@ -2478,7 +2478,7 @@ void TESObjectREFR_Events_RegisterForHit(Object* object)
     BSTEventSource_TESHitEvent_RegisterSink(QSource_TESHitEvent(object), object);
 }
 
-// @f4 0x140436040
+// @f4 0x140436040  shared/tesforms/world/TESObjectREFR_Events.cpp:842
 namespace ns_TESObjectREFR_Events_UnregisterForHit {
 struct Object;
 struct Owner;
@@ -2492,7 +2492,7 @@ void TESObjectREFR_Events_UnregisterForHit(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHit
 
-// @f4 0x140436070
+// @f4 0x140436070  shared/tesforms/world/TESObjectREFR_Events.cpp:855
 namespace ns_TESObjectREFR_Events_SendHit_NiPointer {
 struct NiRefObject {
     virtual void s0();
@@ -2618,7 +2618,7 @@ void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, unsigned in
 }
 }   // namespace ns_TESObjectREFR_Events_SendHit_NiPointer
 
-// @f4 0x140436270
+// @f4 0x140436270  shared/tesforms/world/TESObjectREFR_Events.cpp:870
 struct Object;
 struct Owner;
 Owner* QSource_HolotapeChatterEvent(Object* object);
@@ -2630,7 +2630,7 @@ void TESObjectREFR_Events_RegisterForHolotapeChatter(Object* object)
     BSTEventSource_HolotapeChatterEvent_RegisterSink(QSource_HolotapeChatterEvent(object), object);
 }
 
-// @f4 0x1404362a0
+// @f4 0x1404362a0  shared/tesforms/world/TESObjectREFR_Events.cpp:877
 namespace ns_TESObjectREFR_Events_UnregisterForHolotapeChatter {
 struct Object;
 struct Owner;
@@ -2644,7 +2644,7 @@ void TESObjectREFR_Events_UnregisterForHolotapeChatter(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHolotapeChatter
 
-// @f4 0x1404362d0
+// @f4 0x1404362d0  shared/tesforms/world/TESObjectREFR_Events.cpp:889
 namespace ns_TESObjectREFR_Events_SendHolotapeChatter {
 class TESObjectREFR {
 public:
@@ -2711,7 +2711,7 @@ void TESObjectREFR_Events::SendHolotapeChatter(const NiPointer<TESObjectREFR>& a
 }
 }   // namespace ns_TESObjectREFR_Events_SendHolotapeChatter
 
-// @f4 0x1404363c0
+// @f4 0x1404363c0  shared/tesforms/world/TESObjectREFR_Events.cpp:896
 struct Object;
 struct Owner;
 Owner* QSource_HolotapePlayEvent(Object* object);
@@ -2723,7 +2723,7 @@ void TESObjectREFR_Events_RegisterForHolotapePlay(Object* object)
     BSTEventSource_HolotapePlayEvent_RegisterSink(QSource_HolotapePlayEvent(object), object);
 }
 
-// @f4 0x1404363f0
+// @f4 0x1404363f0  shared/tesforms/world/TESObjectREFR_Events.cpp:903
 namespace ns_TESObjectREFR_Events_UnregisterForHolotapePlay {
 struct Object;
 struct Owner;
@@ -2737,7 +2737,7 @@ void TESObjectREFR_Events_UnregisterForHolotapePlay(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForHolotapePlay
 
-// @f4 0x140436420
+// @f4 0x140436420  shared/tesforms/world/TESObjectREFR_Events.cpp:913
 namespace ns_TESObjectREFR_Events_SendHolotapePlay {
 struct NiRefObject
 {
@@ -2814,7 +2814,7 @@ void TESObjectREFR_Events_SendHolotapePlay(TESObjectREFR* apHolotapeOriginalRef,
 }
 }   // namespace ns_TESObjectREFR_Events_SendHolotapePlay
 
-// @f4 0x1404364c0
+// @f4 0x1404364c0  shared/tesforms/world/TESObjectREFR_Events.cpp:920
 struct Object;
 struct Owner;
 Owner* QSource_WorkshopNPCTransferEvent(Object* object);
@@ -2826,7 +2826,7 @@ void TESObjectREFR_Events_RegisterForWNPCTransfer(Object* object)
     BSTEventSource_WorkshopNPCTransferEvent_RegisterSink(QSource_WorkshopNPCTransferEvent(object), object);
 }
 
-// @f4 0x1404364f0
+// @f4 0x1404364f0  shared/tesforms/world/TESObjectREFR_Events.cpp:927
 namespace ns_TESObjectREFR_Events_UnregisterForWNPCTransfer {
 struct Object;
 struct Owner;
@@ -2840,7 +2840,7 @@ void TESObjectREFR_Events_UnregisterForWNPCTransfer(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWNPCTransfer
 
-// @f4 0x140436520
+// @f4 0x140436520  shared/tesforms/world/TESObjectREFR_Events.cpp:936
 namespace ns_TESObjectREFR_Events_SendWNPCTransferEvent {
 class BGSKeyword;
 class BGSLocation;
@@ -2894,7 +2894,7 @@ void TESObjectREFR_Events_SendWNPCTransferEvent(JobArguments* aspWNPCRef, void* 
 }
 }   // namespace ns_TESObjectREFR_Events_SendWNPCTransferEvent
 
-// @f4 0x140436590
+// @f4 0x140436590  shared/tesforms/world/TESObjectREFR_Events.cpp:943
 struct Object;
 struct Owner;
 Owner* QSource_TESInitScriptEvent(Object* object);
@@ -2906,7 +2906,7 @@ void TESObjectREFR_Events_RegisterForInitScript(Object* object)
     BSTEventSource_TESInitScriptEvent_RegisterSink(QSource_TESInitScriptEvent(object), object);
 }
 
-// @f4 0x1404365c0
+// @f4 0x1404365c0  shared/tesforms/world/TESObjectREFR_Events.cpp:950
 namespace ns_TESObjectREFR_Events_UnregisterForInitScript {
 struct Object;
 struct Owner;
@@ -2920,7 +2920,7 @@ void TESObjectREFR_Events_UnregisterForInitScript(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForInitScript
 
-// @f4 0x140436650
+// @f4 0x140436650  shared/tesforms/world/TESObjectREFR_Events.cpp:964
 struct Object;
 struct Owner;
 Owner* QSource_TESLocationClearedEvent(Object* object);
@@ -2932,7 +2932,7 @@ void TESObjectREFR_Events_RegisterForLocationCleared(Object* object)
     BSTEventSource_TESLocationClearedEvent_RegisterSink(QSource_TESLocationClearedEvent(object), object);
 }
 
-// @f4 0x140436680
+// @f4 0x140436680  shared/tesforms/world/TESObjectREFR_Events.cpp:971
 namespace ns_TESObjectREFR_Events_UnregisterForLocationCleared {
 struct Object;
 struct Owner;
@@ -2946,7 +2946,7 @@ void TESObjectREFR_Events_UnregisterForLocationCleared(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForLocationCleared
 
-// @f4 0x1404366b0
+// @f4 0x1404366b0  shared/tesforms/world/TESObjectREFR_Events.cpp:978
 void* QSource_TESLocationClearedEvent();
 void BSTEventSource_TESLocationClearedEvent_Notify(void* apThis, void** apValue);
 
@@ -2956,7 +2956,7 @@ void TESObjectREFR_Events_SendLocationClearedChange(void* apValue)
 	BSTEventSource_TESLocationClearedEvent_Notify(QSource_TESLocationClearedEvent(), &pValue);
 }
 
-// @f4 0x1404366e0
+// @f4 0x1404366e0  shared/tesforms/world/TESObjectREFR_Events.cpp:985
 namespace ns_TESObjectREFR_Events_RegisterForLockChanged {
 struct Object;
 struct Owner;
@@ -2970,7 +2970,7 @@ void TESObjectREFR_Events_RegisterForLockChanged(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLockChanged
 
-// @f4 0x140436710
+// @f4 0x140436710  shared/tesforms/world/TESObjectREFR_Events.cpp:992
 struct Object;
 struct Owner;
 Owner* QSource_TESLockChangedEvent(Object* object);
@@ -2982,7 +2982,7 @@ void TESObjectREFR_Events_UnregisterForLockChanged(Object* object)
     BSTEventSource_TESLockChangedEvent_UnregisterSink(QSource_TESLockChangedEvent(object), object);
 }
 
-// @f4 0x140436740
+// @f4 0x140436740  shared/tesforms/world/TESObjectREFR_Events.cpp:999
 namespace ns_TESObjectREFR_Events_SendLockChanged {
 // TESObjectREFR_Events_SendLockChanged: builds an event holding one reference, sends it through the event source,
 // then drops the reference it took.
@@ -3056,7 +3056,7 @@ void TESObjectREFR_Events_SendLockChanged(const EventRefPtr& a_ref)
 }
 }   // namespace ns_TESObjectREFR_Events_SendLockChanged
 
-// @f4 0x1404367a0
+// @f4 0x1404367a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1006
 namespace ns_TESObjectREFR_Events_RegisterForLoadGame {
 struct Object;
 struct Owner;
@@ -3070,7 +3070,7 @@ void TESObjectREFR_Events_RegisterForLoadGame(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLoadGame
 
-// @f4 0x1404367d0
+// @f4 0x1404367d0  shared/tesforms/world/TESObjectREFR_Events.cpp:1013
 struct Object;
 struct Owner;
 Owner* QSource_TESLoadGameEvent(Object* object);
@@ -3082,7 +3082,7 @@ void TESObjectREFR_Events_UnregisterForLoadGame(Object* object)
     BSTEventSource_TESLoadGameEvent_UnregisterSink(QSource_TESLoadGameEvent(object), object);
 }
 
-// @f4 0x140436800
+// @f4 0x140436800  shared/tesforms/world/TESObjectREFR_Events.cpp:1019
 namespace ns_TESObjectREFR_Events_SendLoadGame {
 struct Manager;
 
@@ -3097,7 +3097,7 @@ void TESObjectREFR_Events_SendLoadGame()
 }
 }   // namespace ns_TESObjectREFR_Events_SendLoadGame
 
-// @f4 0x140436830
+// @f4 0x140436830  shared/tesforms/world/TESObjectREFR_Events.cpp:1026
 struct Object;
 struct Owner;
 Owner* QSource_TESMagicEffectApplyEvent(Object* object);
@@ -3109,7 +3109,7 @@ void TESObjectREFR_Events_RegisterForMagicEffectApply(Object* object)
     BSTEventSource_TESMagicEffectApplyEvent_RegisterSink(QSource_TESMagicEffectApplyEvent(object), object);
 }
 
-// @f4 0x140436860
+// @f4 0x140436860  shared/tesforms/world/TESObjectREFR_Events.cpp:1033
 namespace ns_TESObjectREFR_Events_UnregisterForMagicEffectApply {
 struct Object;
 struct Owner;
@@ -3123,7 +3123,7 @@ void TESObjectREFR_Events_UnregisterForMagicEffectApply(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForMagicEffectApply
 
-// @f4 0x140436890
+// @f4 0x140436890  shared/tesforms/world/TESObjectREFR_Events.cpp:1042
 namespace ns_TESObjectREFR_Events_SendMagicEffectApply {
 // Builds a two-reference event on the stack and dispatches it through its event source.
 
@@ -3189,7 +3189,7 @@ void TESObjectREFR_Events_SendMagicEffectApply(const NiPointer<TESObjectREFR>& a
 }
 }   // namespace ns_TESObjectREFR_Events_SendMagicEffectApply
 
-// @f4 0x140436930
+// @f4 0x140436930  shared/tesforms/world/TESObjectREFR_Events.cpp:1049
 struct Object;
 struct Owner;
 Owner* QSource_TESMagicWardHitEvent(Object* object);
@@ -3201,7 +3201,7 @@ void TESObjectREFR_Events_RegisterForMagicWardHit(Object* object)
     BSTEventSource_TESMagicWardHitEvent_RegisterSink(QSource_TESMagicWardHitEvent(object), object);
 }
 
-// @f4 0x140436960
+// @f4 0x140436960  shared/tesforms/world/TESObjectREFR_Events.cpp:1056
 namespace ns_TESObjectREFR_Events_UnregisterForMagicWardHit {
 struct Object;
 struct Owner;
@@ -3215,7 +3215,7 @@ void TESObjectREFR_Events_UnregisterForMagicWardHit(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForMagicWardHit
 
-// @f4 0x140436990
+// @f4 0x140436990  shared/tesforms/world/TESObjectREFR_Events.cpp:1065
 namespace ns_TESObjectREFR_Events_SendMagicWardHit {
 class NiRefObject
 {
@@ -3278,7 +3278,7 @@ void TESObjectREFR_Events_SendMagicWardHit(Ref* aspTarget, Ref* aspCaster, unsig
 }
 }   // namespace ns_TESObjectREFR_Events_SendMagicWardHit
 
-// @f4 0x140436a40
+// @f4 0x140436a40  shared/tesforms/world/TESObjectREFR_Events.cpp:1072
 struct Object;
 struct Owner;
 Owner* QSource_TESObjectLoadedEvent(Object* object);
@@ -3290,7 +3290,7 @@ void TESObjectREFR_Events_RegisterForObjectLoaded(Object* object)
     BSTEventSource_TESObjectLoadedEvent_RegisterSink(QSource_TESObjectLoadedEvent(object), object);
 }
 
-// @f4 0x140436a70
+// @f4 0x140436a70  shared/tesforms/world/TESObjectREFR_Events.cpp:1079
 namespace ns_TESObjectREFR_Events_UnregisterForObjectLoaded {
 struct Object;
 struct Owner;
@@ -3304,7 +3304,7 @@ void TESObjectREFR_Events_UnregisterForObjectLoaded(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForObjectLoaded
 
-// @f4 0x140436aa0
+// @f4 0x140436aa0  shared/tesforms/world/TESObjectREFR_Events.cpp:1087
 namespace ns_TESObjectREFR_Events_SendObjectLoaded {
 struct TESObjectLoadedEvent {
     uint32_t uiFormID;     // 00
@@ -3323,7 +3323,7 @@ void TESObjectREFR_Events_SendObjectLoaded(uint32_t auiFormID, bool abLoaded)
 }
 }   // namespace ns_TESObjectREFR_Events_SendObjectLoaded
 
-// @f4 0x140436ad0
+// @f4 0x140436ad0  shared/tesforms/world/TESObjectREFR_Events.cpp:1094
 struct Object;
 struct Owner;
 Owner* QSource_TESOpenCloseEvent(Object* object);
@@ -3335,7 +3335,7 @@ void TESObjectREFR_Events_RegisterForOpenCloseEvent(Object* object)
     BSTEventSource_TESOpenCloseEvent_RegisterSink(QSource_TESOpenCloseEvent(object), object);
 }
 
-// @f4 0x140436b00
+// @f4 0x140436b00  shared/tesforms/world/TESObjectREFR_Events.cpp:1101
 namespace ns_TESObjectREFR_Events_UnregisterForOpenCloseEvent {
 struct Object;
 struct Owner;
@@ -3349,7 +3349,7 @@ void TESObjectREFR_Events_UnregisterForOpenCloseEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOpenCloseEvent
 
-// @f4 0x140436b30
+// @f4 0x140436b30  shared/tesforms/world/TESObjectREFR_Events.cpp:1110
 namespace ns_TESObjectREFR_Events_SendOpenCloseEvent {
 // Reference-counted interface embedded at +0x20 of a managed object.
 // src: modding community
@@ -3408,7 +3408,7 @@ void TESObjectREFR_Events_SendOpenCloseEvent(TESObjectREFR** apRef, TESObjectREF
 }
 }   // namespace ns_TESObjectREFR_Events_SendOpenCloseEvent
 
-// @f4 0x140436bd0
+// @f4 0x140436bd0  shared/tesforms/world/TESObjectREFR_Events.cpp:1117
 struct Object;
 struct Owner;
 Owner* QSource_TESPackageEvent(Object* object);
@@ -3420,7 +3420,7 @@ void TESObjectREFR_Events_RegisterForPackage(Object* object)
     BSTEventSource_TESPackageEvent_RegisterSink(QSource_TESPackageEvent(object), object);
 }
 
-// @f4 0x140436c00
+// @f4 0x140436c00  shared/tesforms/world/TESObjectREFR_Events.cpp:1124
 namespace ns_TESObjectREFR_Events_UnregisterForPackage {
 struct Object;
 struct Owner;
@@ -3434,7 +3434,7 @@ void TESObjectREFR_Events_UnregisterForPackage(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPackage
 
-// @f4 0x140436c30
+// @f4 0x140436c30  shared/tesforms/world/TESObjectREFR_Events.cpp:1133
 namespace ns_TESObjectREFR_Events_SendPackage {
 struct Object;
 struct TESObjectREFR;
@@ -3504,7 +3504,7 @@ void TESObjectREFR_Events_SendPackage(unsigned int auiPackageFormID, Object* ahA
 }
 }   // namespace ns_TESObjectREFR_Events_SendPackage
 
-// @f4 0x140436ca0
+// @f4 0x140436ca0  shared/tesforms/world/TESObjectREFR_Events.cpp:1140
 struct Object;
 struct Owner;
 Owner* QSource_TESPerkEntryRunEvent(Object* object);
@@ -3516,7 +3516,7 @@ void TESObjectREFR_Events_RegisterForPerkEntryRun(Object* object)
     BSTEventSource_TESPerkEntryRunEvent_RegisterSink(QSource_TESPerkEntryRunEvent(object), object);
 }
 
-// @f4 0x140436cd0
+// @f4 0x140436cd0  shared/tesforms/world/TESObjectREFR_Events.cpp:1147
 namespace ns_TESObjectREFR_Events_UnregisterForPerkEntryRun {
 struct Object;
 struct Owner;
@@ -3530,7 +3530,7 @@ void TESObjectREFR_Events_UnregisterForPerkEntryRun(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPerkEntryRun
 
-// @f4 0x140436d00
+// @f4 0x140436d00  shared/tesforms/world/TESObjectREFR_Events.cpp:1156
 namespace ns_TESObjectREFR_Events_SendPerkEntryRun {
 struct FirstBase {
     virtual void unk00();
@@ -3592,7 +3592,7 @@ void TESObjectREFR_Events_SendPerkEntryRun(uint32_t auiPerkFormID, uint16_t ausP
 }
 }   // namespace ns_TESObjectREFR_Events_SendPerkEntryRun
 
-// @f4 0x140436db0
+// @f4 0x140436db0  shared/tesforms/world/TESObjectREFR_Events.cpp:1163
 struct Object;
 struct Owner;
 Owner* QSource_TESPickpocketFailedEvent(Object* object);
@@ -3604,7 +3604,7 @@ void TESObjectREFR_Events_RegisterForPickpocketFailed(Object* object)
     BSTEventSource_TESPickpocketFailedEvent_RegisterSink(QSource_TESPickpocketFailedEvent(object), object);
 }
 
-// @f4 0x140436de0
+// @f4 0x140436de0  shared/tesforms/world/TESObjectREFR_Events.cpp:1170
 namespace ns_TESObjectREFR_Events_UnregisterForPickpocketFailed {
 struct Object;
 struct Owner;
@@ -3618,7 +3618,7 @@ void TESObjectREFR_Events_UnregisterForPickpocketFailed(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPickpocketFailed
 
-// @f4 0x140436e70
+// @f4 0x140436e70  shared/tesforms/world/TESObjectREFR_Events.cpp:1184
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestInitEvent(Object* object);
@@ -3630,7 +3630,7 @@ void TESObjectREFR_Events_RegisterForQuestInit(Object* object)
     BSTEventSource_TESQuestInitEvent_RegisterSink(QSource_TESQuestInitEvent(object), object);
 }
 
-// @f4 0x140436ea0
+// @f4 0x140436ea0  shared/tesforms/world/TESObjectREFR_Events.cpp:1191
 namespace ns_TESObjectREFR_Events_UnregisterForQuestInit {
 struct Object;
 struct Owner;
@@ -3644,7 +3644,7 @@ void TESObjectREFR_Events_UnregisterForQuestInit(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForQuestInit
 
-// @f4 0x140436ed0
+// @f4 0x140436ed0  shared/tesforms/world/TESObjectREFR_Events.cpp:1198
 void* QSource_TESQuestInitEvent();
 void BSTEventSource_TESQuestInitEvent_Notify(void* apThis, int* apValue);
 
@@ -3654,7 +3654,7 @@ void TESObjectREFR_Events_SendQuestInit(int aiValue)
 	BSTEventSource_TESQuestInitEvent_Notify(QSource_TESQuestInitEvent(), &iValue);
 }
 
-// @f4 0x140436f00
+// @f4 0x140436f00  shared/tesforms/world/TESObjectREFR_Events.cpp:1205
 namespace ns_TESObjectREFR_Events_RegisterForQuestStage {
 struct Object;
 struct Owner;
@@ -3668,7 +3668,7 @@ void TESObjectREFR_Events_RegisterForQuestStage(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStage
 
-// @f4 0x140436f30
+// @f4 0x140436f30  shared/tesforms/world/TESObjectREFR_Events.cpp:1212
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStageEvent(Object* object);
@@ -3680,7 +3680,7 @@ void TESObjectREFR_Events_UnregisterForQuestStage(Object* object)
     BSTEventSource_TESQuestStageEvent_UnregisterSink(QSource_TESQuestStageEvent(object), object);
 }
 
-// @f4 0x140436f60
+// @f4 0x140436f60  shared/tesforms/world/TESObjectREFR_Events.cpp:1223
 namespace ns_TESObjectREFR_Events_SendQuestStage {
 uint64_t QSource_TESQuestStageEvent();
 uint64_t BSTEventSource_TESQuestStageEvent_Notify(uint64_t, uint64_t);
@@ -3729,7 +3729,7 @@ uint64_t TESObjectREFR_Events_SendQuestStage(uint64_t auiQuestFormID, uint64_t a
 }
 }   // namespace ns_TESObjectREFR_Events_SendQuestStage
 
-// @f4 0x140436fc0
+// @f4 0x140436fc0  shared/tesforms/world/TESObjectREFR_Events.cpp:1230
 namespace ns_TESObjectREFR_Events_RegisterForQuestStageItemDone {
 struct Object;
 struct Owner;
@@ -3743,7 +3743,7 @@ void TESObjectREFR_Events_RegisterForQuestStageItemDone(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStageItemDone
 
-// @f4 0x140436ff0
+// @f4 0x140436ff0  shared/tesforms/world/TESObjectREFR_Events.cpp:1237
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStageItemDoneEvent(Object* object);
@@ -3755,7 +3755,7 @@ void TESObjectREFR_Events_UnregisterForQuestStageItemDone(Object* object)
     BSTEventSource_TESQuestStageItemDoneEvent_UnregisterSink(QSource_TESQuestStageItemDoneEvent(object), object);
 }
 
-// @f4 0x140437020
+// @f4 0x140437020  shared/tesforms/world/TESObjectREFR_Events.cpp:1246
 namespace ns_TESObjectREFR_Events_SendQuestStageItemDone {
 struct Local20;
 
@@ -3781,7 +3781,7 @@ void TESObjectREFR_Events_SendQuestStageItemDone(unsigned int auiQuestFormID, un
 }
 }   // namespace ns_TESObjectREFR_Events_SendQuestStageItemDone
 
-// @f4 0x140437050
+// @f4 0x140437050  shared/tesforms/world/TESObjectREFR_Events.cpp:1253
 namespace ns_TESObjectREFR_Events_RegisterForQuestStartStop {
 struct Object;
 struct Owner;
@@ -3795,7 +3795,7 @@ void TESObjectREFR_Events_RegisterForQuestStartStop(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForQuestStartStop
 
-// @f4 0x140437080
+// @f4 0x140437080  shared/tesforms/world/TESObjectREFR_Events.cpp:1260
 struct Object;
 struct Owner;
 Owner* QSource_TESQuestStartStopEvent(Object* object);
@@ -3807,7 +3807,7 @@ void TESObjectREFR_Events_UnregisterForQuestStartStop(Object* object)
     BSTEventSource_TESQuestStartStopEvent_UnregisterSink(QSource_TESQuestStartStopEvent(object), object);
 }
 
-// @f4 0x1404370b0
+// @f4 0x1404370b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1269
 namespace ns_TESObjectREFR_Events_SendQuestStartStop {
 struct Local20;
 
@@ -3833,7 +3833,7 @@ void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiQuestFormID, bool a
 }
 }   // namespace ns_TESObjectREFR_Events_SendQuestStartStop
 
-// @f4 0x1404370e0
+// @f4 0x1404370e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1276
 namespace ns_TESObjectREFR_Events_RegisterForReset {
 struct Object;
 struct Owner;
@@ -3847,7 +3847,7 @@ void TESObjectREFR_Events_RegisterForReset(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForReset
 
-// @f4 0x140437110
+// @f4 0x140437110  shared/tesforms/world/TESObjectREFR_Events.cpp:1283
 struct Object;
 struct Owner;
 Owner* QSource_TESResetEvent(Object* object);
@@ -3859,7 +3859,7 @@ void TESObjectREFR_Events_UnregisterForReset(Object* object)
     BSTEventSource_TESResetEvent_UnregisterSink(QSource_TESResetEvent(object), object);
 }
 
-// @f4 0x1404371a0
+// @f4 0x1404371a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1297
 namespace ns_TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent {
 struct Object;
 struct Owner;
@@ -3873,7 +3873,7 @@ void TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent
 
-// @f4 0x1404371d0
+// @f4 0x1404371d0  shared/tesforms/world/TESObjectREFR_Events.cpp:1304
 struct Object;
 struct Owner;
 Owner* QSource_TESResolveNPCTemplatesEvent(Object* object);
@@ -3885,7 +3885,7 @@ void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(Object* object)
     BSTEventSource_TESResolveNPCTemplatesEvent_UnregisterSink(QSource_TESResolveNPCTemplatesEvent(object), object);
 }
 
-// @f4 0x140437200
+// @f4 0x140437200  shared/tesforms/world/TESObjectREFR_Events.cpp:1311
 namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent {
 void* QSource_TESResolveNPCTemplatesEvent();
 void BSTEventSource_TESResolveNPCTemplatesEvent_Notify(void* apThis, int* apValue);
@@ -3897,7 +3897,7 @@ void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(unsigned int aiValue)
 }
 }   // namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent
 
-// @f4 0x140437230
+// @f4 0x140437230  shared/tesforms/world/TESObjectREFR_Events.cpp:1318
 struct Object;
 struct Owner;
 Owner* QSource_TESSceneEvent(Object* object);
@@ -3909,7 +3909,7 @@ void TESObjectREFR_Events_RegisterForScene(Object* object)
     BSTEventSource_TESSceneEvent_RegisterSink(QSource_TESSceneEvent(object), object);
 }
 
-// @f4 0x140437260
+// @f4 0x140437260  shared/tesforms/world/TESObjectREFR_Events.cpp:1325
 namespace ns_TESObjectREFR_Events_UnregisterForScene {
 struct Object;
 struct Owner;
@@ -3923,7 +3923,7 @@ void TESObjectREFR_Events_UnregisterForScene(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForScene
 
-// @f4 0x140437290
+// @f4 0x140437290  shared/tesforms/world/TESObjectREFR_Events.cpp:1336
 namespace ns_TESObjectREFR_Events_SendScene {
 uint64_t QSource_TESSceneEvent();
 uint64_t BSTEventSource_TESSceneEvent_Notify(uint64_t, uint64_t);
@@ -3972,7 +3972,7 @@ uint64_t TESObjectREFR_Events_SendScene(uint64_t auiSceneFormID, uint64_t aeType
 }
 }   // namespace ns_TESObjectREFR_Events_SendScene
 
-// @f4 0x1404372f0
+// @f4 0x1404372f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1343
 struct Object;
 struct Owner;
 Owner* QSource_TESSceneActionEvent(Object* object);
@@ -3984,7 +3984,7 @@ void TESObjectREFR_Events_RegisterForSceneAction(Object* object)
     BSTEventSource_TESSceneActionEvent_RegisterSink(QSource_TESSceneActionEvent(object), object);
 }
 
-// @f4 0x140437320
+// @f4 0x140437320  shared/tesforms/world/TESObjectREFR_Events.cpp:1350
 namespace ns_TESObjectREFR_Events_UnregisterForSceneAction {
 struct Object;
 struct Owner;
@@ -3998,7 +3998,7 @@ void TESObjectREFR_Events_UnregisterForSceneAction(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSceneAction
 
-// @f4 0x140437350
+// @f4 0x140437350  shared/tesforms/world/TESObjectREFR_Events.cpp:1363
 namespace ns_TESObjectREFR_Events_SendSceneAction {
 uint64_t QSource_TESSceneActionEvent(uint64_t);
 uint64_t BSTEventSource_TESSceneActionEvent_Notify(uint64_t, uint64_t);
@@ -4051,7 +4051,7 @@ uint64_t TESObjectREFR_Events_SendSceneAction(uint64_t auiSceneFormID, uint64_t 
 }
 }   // namespace ns_TESObjectREFR_Events_SendSceneAction
 
-// @f4 0x1404373c0
+// @f4 0x1404373c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1370
 struct Object;
 struct Owner;
 Owner* QSource_TESScenePhaseEvent(Object* object);
@@ -4063,7 +4063,7 @@ void TESObjectREFR_Events_RegisterForScenePhase(Object* object)
     BSTEventSource_TESScenePhaseEvent_RegisterSink(QSource_TESScenePhaseEvent(object), object);
 }
 
-// @f4 0x1404373f0
+// @f4 0x1404373f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1377
 namespace ns_TESObjectREFR_Events_UnregisterForScenePhase {
 struct Object;
 struct Owner;
@@ -4077,7 +4077,7 @@ void TESObjectREFR_Events_UnregisterForScenePhase(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForScenePhase
 
-// @f4 0x140437420
+// @f4 0x140437420  shared/tesforms/world/TESObjectREFR_Events.cpp:1389
 namespace ns_TESObjectREFR_Events_SendScenePhase {
 // src: modding community (NiRefObject: reference count at 0x08)
 struct IEventCallback
@@ -4136,7 +4136,7 @@ void TESObjectREFR_Events_SendScenePhase(uint32_t auiSceneFormID, uint32_t auiPh
 }
 }   // namespace ns_TESObjectREFR_Events_SendScenePhase
 
-// @f4 0x140437490
+// @f4 0x140437490  shared/tesforms/world/TESObjectREFR_Events.cpp:1396
 struct Object;
 struct Owner;
 Owner* QSource_TESSellEvent(Object* object);
@@ -4148,7 +4148,7 @@ void TESObjectREFR_Events_RegisterForSellEvent(Object* object)
     BSTEventSource_TESSellEvent_RegisterSink(QSource_TESSellEvent(object), object);
 }
 
-// @f4 0x1404374c0
+// @f4 0x1404374c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1403
 namespace ns_TESObjectREFR_Events_UnregisterForSellEvent {
 struct Object;
 struct Owner;
@@ -4162,7 +4162,7 @@ void TESObjectREFR_Events_UnregisterForSellEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSellEvent
 
-// @f4 0x1404374f0
+// @f4 0x1404374f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1412
 namespace ns_TESObjectREFR_Events_SendSellEvent {
 extern "C" void* QSource_TESSellEvent();
 extern "C" void BSTEventSource_TESSellEvent_Notify(void* self, void* arg);
@@ -4213,7 +4213,7 @@ extern "C" void TESObjectREFR_Events_SendSellEvent(Cls* apSellerActor, uint32_t 
 }
 }   // namespace ns_TESObjectREFR_Events_SendSellEvent
 
-// @f4 0x140437560
+// @f4 0x140437560  shared/tesforms/world/TESObjectREFR_Events.cpp:1419
 struct Object;
 struct Owner;
 Owner* QSource_TESSleepStartEvent(Object* object);
@@ -4225,7 +4225,7 @@ void TESObjectREFR_Events_RegisterForSleepStartEvent(Object* object)
     BSTEventSource_TESSleepStartEvent_RegisterSink(QSource_TESSleepStartEvent(object), object);
 }
 
-// @f4 0x140437590
+// @f4 0x140437590  shared/tesforms/world/TESObjectREFR_Events.cpp:1426
 namespace ns_TESObjectREFR_Events_UnregisterForSleepStartEvent {
 struct Object;
 struct Owner;
@@ -4239,7 +4239,7 @@ void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSleepStartEvent
 
-// @f4 0x1404375c0
+// @f4 0x1404375c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1434
 namespace ns_TESObjectREFR_Events_SendSleepStartEvent {
 
 
@@ -4270,7 +4270,7 @@ void TESObjectREFR_Events::SendSleepStartEvent(float afStartTime, float afDesire
 }
 }   // namespace ns_TESObjectREFR_Events_SendSleepStartEvent
 
-// @f4 0x140437660
+// @f4 0x140437660  shared/tesforms/world/TESObjectREFR_Events.cpp:1441
 struct Object;
 struct Owner;
 Owner* QSource_TESSleepStopEvent(Object* object);
@@ -4282,7 +4282,7 @@ void TESObjectREFR_Events_RegisterForSleepStopEvent(Object* object)
     BSTEventSource_TESSleepStopEvent_RegisterSink(QSource_TESSleepStopEvent(object), object);
 }
 
-// @f4 0x140437690
+// @f4 0x140437690  shared/tesforms/world/TESObjectREFR_Events.cpp:1448
 namespace ns_TESObjectREFR_Events_UnregisterForSleepStopEvent {
 struct Object;
 struct Owner;
@@ -4296,7 +4296,7 @@ void TESObjectREFR_Events_UnregisterForSleepStopEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSleepStopEvent
 
-// @f4 0x1404376c0
+// @f4 0x1404376c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1456
 namespace ns_TESObjectREFR_Events_SendSleepStopEvent {
 struct Object;
 struct TESObjectREFR;
@@ -4389,7 +4389,7 @@ void TESObjectREFR_Events_SendSleepStopEvent(bool abInterrupted, Object* aBed)
 }
 }   // namespace ns_TESObjectREFR_Events_SendSleepStopEvent
 
-// @f4 0x140437750
+// @f4 0x140437750  shared/tesforms/world/TESObjectREFR_Events.cpp:1463
 struct Object;
 struct Owner;
 Owner* QSource_TESSpellCastEvent(Object* object);
@@ -4401,7 +4401,7 @@ void TESObjectREFR_Events_RegisterForSpellCast(Object* object)
     BSTEventSource_TESSpellCastEvent_RegisterSink(QSource_TESSpellCastEvent(object), object);
 }
 
-// @f4 0x140437780
+// @f4 0x140437780  shared/tesforms/world/TESObjectREFR_Events.cpp:1470
 namespace ns_TESObjectREFR_Events_UnregisterForSpellCast {
 struct Object;
 struct Owner;
@@ -4415,7 +4415,7 @@ void TESObjectREFR_Events_UnregisterForSpellCast(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForSpellCast
 
-// @f4 0x1404377b0
+// @f4 0x1404377b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1478
 namespace ns_TESObjectREFR_Events_SendSpellCast {
 extern "C" void* QSource_TESSpellCastEvent();
 extern "C" void BSTEventSource_TESSpellCastEvent_Notify(void* self, void* arg);
@@ -4465,7 +4465,7 @@ extern "C" void TESObjectREFR_Events_SendSpellCast(Cls* ahCaster, uint32_t auiSp
 }
 }   // namespace ns_TESObjectREFR_Events_SendSpellCast
 
-// @f4 0x140437810
+// @f4 0x140437810  shared/tesforms/world/TESObjectREFR_Events.cpp:1485
 struct Object;
 struct Owner;
 Owner* QSource_TESTopicInfoEvent(Object* object);
@@ -4477,7 +4477,7 @@ void TESObjectREFR_Events_RegisterForTopicInfo(Object* object)
     BSTEventSource_TESTopicInfoEvent_RegisterSink(QSource_TESTopicInfoEvent(object), object);
 }
 
-// @f4 0x140437840
+// @f4 0x140437840  shared/tesforms/world/TESObjectREFR_Events.cpp:1492
 namespace ns_TESObjectREFR_Events_UnregisterForTopicInfo {
 struct Object;
 struct Owner;
@@ -4491,7 +4491,7 @@ void TESObjectREFR_Events_UnregisterForTopicInfo(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTopicInfo
 
-// @f4 0x140437870
+// @f4 0x140437870  shared/tesforms/world/TESObjectREFR_Events.cpp:1504
 namespace ns_TESObjectREFR_Events_SendTopicInfo {
 // A reference header reached through a sub-object at +0x20 of the owning
 // object; the count is eight bytes in and slot 1 of its vtable destroys it.
@@ -4566,7 +4566,7 @@ void TESObjectREFR_Events_SendTopicInfo(unsigned int auiTopicInfoFormID, TESObje
 }
 }   // namespace ns_TESObjectREFR_Events_SendTopicInfo
 
-// @f4 0x140437910
+// @f4 0x140437910  shared/tesforms/world/TESObjectREFR_Events.cpp:1511
 struct Object;
 struct Owner;
 Owner* QSource_TESTrackedStatsEvent(Object* object);
@@ -4578,7 +4578,7 @@ void TESObjectREFR_Events_RegisterForTrackedStatsEvent(Object* object)
     BSTEventSource_TESTrackedStatsEvent_RegisterSink(QSource_TESTrackedStatsEvent(object), object);
 }
 
-// @f4 0x140437940
+// @f4 0x140437940  shared/tesforms/world/TESObjectREFR_Events.cpp:1518
 namespace ns_TESObjectREFR_Events_UnregisterForTrackedStatsEvent {
 struct Object;
 struct Owner;
@@ -4592,7 +4592,7 @@ void TESObjectREFR_Events_UnregisterForTrackedStatsEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForTrackedStatsEvent
 
-// @f4 0x140437970
+// @f4 0x140437970  shared/tesforms/world/TESObjectREFR_Events.cpp:1526
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 extern "C" void* QSource_TESTrackedStatsEvent();
 extern "C" void BSTEventSource_TESTrackedStatsEvent_Notify(void* self, void* item);
@@ -4608,7 +4608,7 @@ extern "C" void TESObjectREFR_Events_SendTrackedStatsEvent(void* src, uint32_t v
     BSFixedString_dtor(local);
 }
 
-// @f4 0x1404379c0
+// @f4 0x1404379c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1533
 namespace ns_TESObjectREFR_Events_RegisterForTranslationEvent {
 struct Object;
 struct Owner;
@@ -4622,7 +4622,7 @@ void TESObjectREFR_Events_RegisterForTranslationEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTranslationEvent
 
-// @f4 0x1404379f0
+// @f4 0x1404379f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1540
 struct Object;
 struct Owner;
 Owner* QSource_TESObjectREFRTranslationEvent(Object* object);
@@ -4634,7 +4634,7 @@ void TESObjectREFR_Events_UnregisterForTranslationEvent(Object* object)
     BSTEventSource_TESObjectREFRTranslationEvent_UnregisterSink(QSource_TESObjectREFRTranslationEvent(object), object);
 }
 
-// @f4 0x140437a20
+// @f4 0x140437a20  shared/tesforms/world/TESObjectREFR_Events.cpp:1548
 namespace ns_TESObjectREFR_Events_SendTranslationEvent {
 extern "C" void* QSource_TESObjectREFRTranslationEvent();
 extern "C" void BSTEventSource_TESObjectREFRTranslationEvent_Notify(void* self, void* arg);
@@ -4684,7 +4684,7 @@ extern "C" void TESObjectREFR_Events_SendTranslationEvent(Cls* aspRef, uint32_t 
 }
 }   // namespace ns_TESObjectREFR_Events_SendTranslationEvent
 
-// @f4 0x140437a80
+// @f4 0x140437a80  shared/tesforms/world/TESObjectREFR_Events.cpp:1555
 namespace ns_TESObjectREFR_Events_RegisterForTrapHit {
 struct Object;
 struct Owner;
@@ -4698,7 +4698,7 @@ void TESObjectREFR_Events_RegisterForTrapHit(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrapHit
 
-// @f4 0x140437ab0
+// @f4 0x140437ab0  shared/tesforms/world/TESObjectREFR_Events.cpp:1562
 struct Object;
 struct Owner;
 Owner* QSource_TESTrapHitEvent(Object* object);
@@ -4710,7 +4710,7 @@ void TESObjectREFR_Events_UnregisterForTrapHit(Object* object)
     BSTEventSource_TESTrapHitEvent_UnregisterSink(QSource_TESTrapHitEvent(object), object);
 }
 
-// @f4 0x140437ae0
+// @f4 0x140437ae0  shared/tesforms/world/TESObjectREFR_Events.cpp:1583
 namespace ns_TESObjectREFR_Events_SendTrapHit {
 // TESObjectREFR_Events_SendTrapHit: builds an event from the two references, the two positions and the extra
 // values, sends it through the event source, then drops the references it took.
@@ -4812,7 +4812,7 @@ void TESObjectREFR_Events_SendTrapHit(unsigned int aeEventType, const EventRefPt
 }
 }   // namespace ns_TESObjectREFR_Events_SendTrapHit
 
-// @f4 0x140437bc0
+// @f4 0x140437bc0  shared/tesforms/world/TESObjectREFR_Events.cpp:1590
 namespace ns_TESObjectREFR_Events_RegisterForTrigger {
 struct Object;
 struct Owner;
@@ -4826,7 +4826,7 @@ void TESObjectREFR_Events_RegisterForTrigger(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTrigger
 
-// @f4 0x140437bf0
+// @f4 0x140437bf0  shared/tesforms/world/TESObjectREFR_Events.cpp:1597
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerEvent(Object* object);
@@ -4838,7 +4838,7 @@ void TESObjectREFR_Events_UnregisterForTrigger(Object* object)
     BSTEventSource_TESTriggerEvent_UnregisterSink(QSource_TESTriggerEvent(object), object);
 }
 
-// @f4 0x140437c20
+// @f4 0x140437c20  shared/tesforms/world/TESObjectREFR_Events.cpp:1605
 namespace ns_TESObjectREFR_Events_SendTrigger {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -4925,7 +4925,7 @@ void TESObjectREFR_Events_SendTrigger(SmartPointer& ahTrigger, SmartPointer& ahA
 }
 }   // namespace ns_TESObjectREFR_Events_SendTrigger
 
-// @f4 0x140437cc0
+// @f4 0x140437cc0  shared/tesforms/world/TESObjectREFR_Events.cpp:1612
 namespace ns_TESObjectREFR_Events_RegisterForTriggerEnter {
 struct Object;
 struct Owner;
@@ -4939,7 +4939,7 @@ void TESObjectREFR_Events_RegisterForTriggerEnter(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerEnter
 
-// @f4 0x140437cf0
+// @f4 0x140437cf0  shared/tesforms/world/TESObjectREFR_Events.cpp:1619
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerEnterEvent(Object* object);
@@ -4951,7 +4951,7 @@ void TESObjectREFR_Events_UnregisterForTriggerEnter(Object* object)
     BSTEventSource_TESTriggerEnterEvent_UnregisterSink(QSource_TESTriggerEnterEvent(object), object);
 }
 
-// @f4 0x140437d20
+// @f4 0x140437d20  shared/tesforms/world/TESObjectREFR_Events.cpp:1627
 namespace ns_TESObjectREFR_Events_SendTriggerEnter {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -5038,7 +5038,7 @@ void TESObjectREFR_Events_SendTriggerEnter(SmartPointer& ahTrigger, SmartPointer
 }
 }   // namespace ns_TESObjectREFR_Events_SendTriggerEnter
 
-// @f4 0x140437dc0
+// @f4 0x140437dc0  shared/tesforms/world/TESObjectREFR_Events.cpp:1634
 namespace ns_TESObjectREFR_Events_RegisterForTriggerLeave {
 struct Object;
 struct Owner;
@@ -5052,7 +5052,7 @@ void TESObjectREFR_Events_RegisterForTriggerLeave(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForTriggerLeave
 
-// @f4 0x140437df0
+// @f4 0x140437df0  shared/tesforms/world/TESObjectREFR_Events.cpp:1641
 struct Object;
 struct Owner;
 Owner* QSource_TESTriggerLeaveEvent(Object* object);
@@ -5064,7 +5064,7 @@ void TESObjectREFR_Events_UnregisterForTriggerLeave(Object* object)
     BSTEventSource_TESTriggerLeaveEvent_UnregisterSink(QSource_TESTriggerLeaveEvent(object), object);
 }
 
-// @f4 0x140437e20
+// @f4 0x140437e20  shared/tesforms/world/TESObjectREFR_Events.cpp:1649
 namespace ns_TESObjectREFR_Events_SendTriggerLeave {
 // A reference-counted part of an object.  The count lives in the low bits of one word: the owner is only
 // deleted when the count reaches a multiple of 0x400.
@@ -5151,7 +5151,7 @@ void TESObjectREFR_Events_SendTriggerLeave(SmartPointer& ahTrigger, SmartPointer
 }
 }   // namespace ns_TESObjectREFR_Events_SendTriggerLeave
 
-// @f4 0x140437ec0
+// @f4 0x140437ec0  shared/tesforms/world/TESObjectREFR_Events.cpp:1656
 namespace ns_TESObjectREFR_Events_RegisterForUniqueIDChange {
 struct Object;
 struct Owner;
@@ -5165,7 +5165,7 @@ void TESObjectREFR_Events_RegisterForUniqueIDChange(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForUniqueIDChange
 
-// @f4 0x140437ef0
+// @f4 0x140437ef0  shared/tesforms/world/TESObjectREFR_Events.cpp:1663
 struct Object;
 struct Owner;
 Owner* QSource_TESUniqueIDChangeEvent(Object* object);
@@ -5177,7 +5177,7 @@ void TESObjectREFR_Events_UnregisterForUniqueIDChange(Object* object)
     BSTEventSource_TESUniqueIDChangeEvent_UnregisterSink(QSource_TESUniqueIDChangeEvent(object), object);
 }
 
-// @f4 0x140437f20
+// @f4 0x140437f20  shared/tesforms/world/TESObjectREFR_Events.cpp:1674
 namespace ns_TESObjectREFR_Events_SendUniqueIDChange {
 extern "C" void* QSource_TESUniqueIDChangeEvent();
 extern "C" void BSTEventSource_TESUniqueIDChangeEvent_Notify(void* self, void* params);
@@ -5202,7 +5202,7 @@ extern "C" void TESObjectREFR_Events_SendUniqueIDChange(uint16_t ausOldUniqueID,
 }
 }   // namespace ns_TESObjectREFR_Events_SendUniqueIDChange
 
-// @f4 0x140437f60
+// @f4 0x140437f60  shared/tesforms/world/TESObjectREFR_Events.cpp:1681
 struct Object;
 struct Owner;
 Owner* QSource_TESWaitStartEvent(Object* object);
@@ -5214,7 +5214,7 @@ void TESObjectREFR_Events_RegisterForWaitStartEvent(Object* object)
     BSTEventSource_TESWaitStartEvent_RegisterSink(QSource_TESWaitStartEvent(object), object);
 }
 
-// @f4 0x140437f90
+// @f4 0x140437f90  shared/tesforms/world/TESObjectREFR_Events.cpp:1688
 namespace ns_TESObjectREFR_Events_UnregisterForWaitStartEvent {
 struct Object;
 struct Owner;
@@ -5228,7 +5228,7 @@ void TESObjectREFR_Events_UnregisterForWaitStartEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWaitStartEvent
 
-// @f4 0x140437fc0
+// @f4 0x140437fc0  shared/tesforms/world/TESObjectREFR_Events.cpp:1696
 namespace ns_TESObjectREFR_Events_SendWaitStartEvent {
 struct TESWaitStartEvent {
   float fStartTime;
@@ -5245,7 +5245,7 @@ void TESObjectREFR_Events_SendWaitStartEvent(float afStartTime, float afDesiredE
 }
 }   // namespace ns_TESObjectREFR_Events_SendWaitStartEvent
 
-// @f4 0x140437ff0
+// @f4 0x140437ff0  shared/tesforms/world/TESObjectREFR_Events.cpp:1703
 struct Object;
 struct Owner;
 Owner* QSource_TESWaitStopEvent(Object* object);
@@ -5257,7 +5257,7 @@ void TESObjectREFR_Events_RegisterForWaitStopEvent(Object* object)
     BSTEventSource_TESWaitStopEvent_RegisterSink(QSource_TESWaitStopEvent(object), object);
 }
 
-// @f4 0x140438020
+// @f4 0x140438020  shared/tesforms/world/TESObjectREFR_Events.cpp:1710
 namespace ns_TESObjectREFR_Events_UnregisterForWaitStopEvent {
 struct Object;
 struct Owner;
@@ -5271,7 +5271,7 @@ void TESObjectREFR_Events_UnregisterForWaitStopEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForWaitStopEvent
 
-// @f4 0x140438050
+// @f4 0x140438050  shared/tesforms/world/TESObjectREFR_Events.cpp:1718
 uint64_t QSource_TESWaitStopEvent();
 uint64_t BSTEventSource_TESWaitStopEvent_Notify(uint64_t, uint64_t);
 
@@ -5284,7 +5284,7 @@ uint64_t TESObjectREFR_Events_SendWaitStopEvent(uint64_t abInterrupted)
     return callResult2;
 }
 
-// @f4 0x140438080
+// @f4 0x140438080  shared/tesforms/world/TESObjectREFR_Events.cpp:1725
 namespace ns_TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent {
 struct Object;
 struct Owner;
@@ -5298,7 +5298,7 @@ void TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForSwitchRaceCompleteEvent
 
-// @f4 0x1404380b0
+// @f4 0x1404380b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1732
 struct Object;
 struct Owner;
 Owner* QSource_TESSwitchRaceCompleteEvent(Object* object);
@@ -5310,7 +5310,7 @@ void TESObjectREFR_Events_UnregisterForSwitchRaceCompleteEvent(Object* object)
     BSTEventSource_TESSwitchRaceCompleteEvent_UnregisterSink(QSource_TESSwitchRaceCompleteEvent(object), object);
 }
 
-// @f4 0x140438140
+// @f4 0x140438140  shared/tesforms/world/TESObjectREFR_Events.cpp:1746
 namespace ns_TESObjectREFR_Events_RegisterForConsciousnessEvent {
 struct Object;
 struct Owner;
@@ -5324,7 +5324,7 @@ void TESObjectREFR_Events_RegisterForConsciousnessEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForConsciousnessEvent
 
-// @f4 0x140438170
+// @f4 0x140438170  shared/tesforms/world/TESObjectREFR_Events.cpp:1753
 struct Object;
 struct Owner;
 Owner* QSource_TESConsciousnessEvent(Object* object);
@@ -5336,7 +5336,7 @@ void TESObjectREFR_Events_UnregisterForConsciousnessEvent(Object* object)
     BSTEventSource_TESConsciousnessEvent_UnregisterSink(QSource_TESConsciousnessEvent(object), object);
 }
 
-// @f4 0x1404381a0
+// @f4 0x1404381a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1761
 namespace ns_TESObjectREFR_Events_SendConsciousnessEvent {
 struct Object;
 struct Object2;
@@ -5420,7 +5420,7 @@ void TESObjectREFR_Events_SendConsciousnessEvent(bool abUnconscious, Object* asp
 }
 }   // namespace ns_TESObjectREFR_Events_SendConsciousnessEvent
 
-// @f4 0x140438240
+// @f4 0x140438240  shared/tesforms/world/TESObjectREFR_Events.cpp:1768
 namespace ns_TESObjectREFR_Events_RegisterForLimbCrippleEvent {
 struct Object;
 struct Owner;
@@ -5434,7 +5434,7 @@ void TESObjectREFR_Events_RegisterForLimbCrippleEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForLimbCrippleEvent
 
-// @f4 0x140438270
+// @f4 0x140438270  shared/tesforms/world/TESObjectREFR_Events.cpp:1775
 struct Object;
 struct Owner;
 Owner* QSource_TESLimbCrippleEvent(Object* object);
@@ -5446,7 +5446,7 @@ void TESObjectREFR_Events_UnregisterForLimbCrippleEvent(Object* object)
     BSTEventSource_TESLimbCrippleEvent_UnregisterSink(QSource_TESLimbCrippleEvent(object), object);
 }
 
-// @f4 0x1404382a0
+// @f4 0x1404382a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1784
 namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent {
 void* QSource_TESLimbCrippleEvent(void* a, bool b, void** c, bool d);
 void BSTEventSource_TESLimbCrippleEvent_Notify(void* obj, void* args);
@@ -5492,7 +5492,7 @@ void TESObjectREFR_Events_SendLimbCrippleEvent(void* a, bool b, void** ahCripple
 }
 }   // namespace ns_TESObjectREFR_Events_SendLimbCrippleEvent
 
-// @f4 0x140438340
+// @f4 0x140438340  shared/tesforms/world/TESObjectREFR_Events.cpp:1791
 struct Object;
 struct Owner;
 Owner* QSource_TESPickNewIdleEvent(Object* object);
@@ -5504,7 +5504,7 @@ void TESObjectREFR_Events_RegisterForPickNewIdleEvent(Object* object)
     BSTEventSource_TESPickNewIdleEvent_RegisterSink(QSource_TESPickNewIdleEvent(object), object);
 }
 
-// @f4 0x140438370
+// @f4 0x140438370  shared/tesforms/world/TESObjectREFR_Events.cpp:1798
 namespace ns_TESObjectREFR_Events_UnregisterForPickNewIdleEvent {
 struct Object;
 struct Owner;
@@ -5518,7 +5518,7 @@ void TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForPickNewIdleEvent
 
-// @f4 0x1404383a0
+// @f4 0x1404383a0  shared/tesforms/world/TESObjectREFR_Events.cpp:1805
 namespace ns_TESObjectREFR_Events_SendPickNewIdleEvent {
 struct Object;
 struct Object3;
@@ -5576,7 +5576,7 @@ void TESObjectREFR_Events_SendPickNewIdleEvent(Object* aspActor)
 }
 }   // namespace ns_TESObjectREFR_Events_SendPickNewIdleEvent
 
-// @f4 0x140438400
+// @f4 0x140438400  shared/tesforms/world/TESObjectREFR_Events.cpp:1812
 struct Object;
 struct Owner;
 Owner* QSource_TESOnPCDialogueTargetEvent(Object* object);
@@ -5588,7 +5588,7 @@ void TESObjectREFR_Events_RegisterForOnPCDialogueTarget(Object* object)
     BSTEventSource_TESOnPCDialogueTargetEvent_RegisterSink(QSource_TESOnPCDialogueTargetEvent(object), object);
 }
 
-// @f4 0x140438430
+// @f4 0x140438430  shared/tesforms/world/TESObjectREFR_Events.cpp:1819
 namespace ns_TESObjectREFR_Events_UnregisterForOnPCDialogueTarget {
 struct Object;
 struct Owner;
@@ -5602,7 +5602,7 @@ void TESObjectREFR_Events_UnregisterForOnPCDialogueTarget(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPCDialogueTarget
 
-// @f4 0x1404384c0
+// @f4 0x1404384c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1834
 struct Object;
 struct Owner;
 Owner* QSource_BGSRadiationDamageEvent(Object* object);
@@ -5614,7 +5614,7 @@ void TESObjectREFR_Events_RegisterForRadiationDamage(Object* object)
     BSTEventSource_BGSRadiationDamageEvent_RegisterSink(QSource_BGSRadiationDamageEvent(object), object);
 }
 
-// @f4 0x1404384f0
+// @f4 0x1404384f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1841
 namespace ns_TESObjectREFR_Events_UnregisterForRadiationDamage {
 struct Object;
 struct Owner;
@@ -5628,7 +5628,7 @@ void TESObjectREFR_Events_UnregisterForRadiationDamage(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForRadiationDamage
 
-// @f4 0x140438520
+// @f4 0x140438520  shared/tesforms/world/TESObjectREFR_Events.cpp:1849
 namespace ns_TESObjectREFR_Events_SendRadiationDamage {
 struct NiRefObject {
     virtual void Destroy();
@@ -5691,7 +5691,7 @@ void TESObjectREFR_Events_SendRadiationDamage(const ObjectPtr* aspActor, bool ab
 }
 }   // namespace ns_TESObjectREFR_Events_SendRadiationDamage
 
-// @f4 0x140438580
+// @f4 0x140438580  shared/tesforms/world/TESObjectREFR_Events.cpp:1856
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerHealTeammateEvent(Object* object);
@@ -5703,7 +5703,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerHealTeammate(Object* object)
     BSTEventSource_BGSOnPlayerHealTeammateEvent_RegisterSink(QSource_BGSOnPlayerHealTeammateEvent(object), object);
 }
 
-// @f4 0x1404385b0
+// @f4 0x1404385b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1863
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate {
 struct Object;
 struct Owner;
@@ -5717,7 +5717,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerHealTeammate
 
-// @f4 0x140438640
+// @f4 0x140438640  shared/tesforms/world/TESObjectREFR_Events.cpp:1877
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerCompanionDismiss(Object* object);
@@ -5729,7 +5729,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerCompanionDismiss(Object* object)
     BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink(QSource_BGSOnPlayerCompanionDismiss(object), object);
 }
 
-// @f4 0x140438670
+// @f4 0x140438670  shared/tesforms/world/TESObjectREFR_Events.cpp:1884
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss {
 struct Object;
 struct Owner;
@@ -5743,7 +5743,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCompanionDismiss
 
-// @f4 0x140438700
+// @f4 0x140438700  shared/tesforms/world/TESObjectREFR_Events.cpp:1898
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerFallLongDistances(Object* object);
@@ -5755,7 +5755,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerFallLongDistance(Object* object)
     BSTEventSource_BGSOnPlayerFallLongDistances_RegisterSink(QSource_BGSOnPlayerFallLongDistances(object), object);
 }
 
-// @f4 0x140438730
+// @f4 0x140438730  shared/tesforms/world/TESObjectREFR_Events.cpp:1905
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance {
 struct Object;
 struct Owner;
@@ -5769,7 +5769,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFallLongDistance
 
-// @f4 0x140438760
+// @f4 0x140438760  shared/tesforms/world/TESObjectREFR_Events.cpp:1911
 uint64_t QSource_BGSOnPlayerFallLongDistances();
 uint64_t BSTEventSource_BGSOnPlayerFallLongDistances_Notify(uint64_t, uint64_t);
 
@@ -5782,7 +5782,7 @@ uint64_t TESObjectREFR_Events_SendOnPlayerFallLongDistance(float afDamage)
     return callResult2;
 }
 
-// @f4 0x140438790
+// @f4 0x140438790  shared/tesforms/world/TESObjectREFR_Events.cpp:1918
 namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon {
 struct Object;
 struct Owner;
@@ -5796,7 +5796,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerModArmorWeapon
 
-// @f4 0x1404387c0
+// @f4 0x1404387c0  shared/tesforms/world/TESObjectREFR_Events.cpp:1925
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerModArmorWeaponEvent(Object* object);
@@ -5808,7 +5808,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerModArmorWeapon(Object* object)
     BSTEventSource_BGSOnPlayerModArmorWeaponEvent_UnregisterSink(QSource_BGSOnPlayerModArmorWeaponEvent(object), object);
 }
 
-// @f4 0x1404387f0
+// @f4 0x1404387f0  shared/tesforms/world/TESObjectREFR_Events.cpp:1933
 namespace ns_TESObjectREFR_Events_SendOnPlayerModArmorWeapon {
 uint64_t QSource_BGSOnPlayerModArmorWeaponEvent();
 void BSTEventSource_BGSOnPlayerModArmorWeaponEvent_Notify(uint64_t object, uint64_t* values);
@@ -5821,7 +5821,7 @@ void TESObjectREFR_Events_SendOnPlayerModArmorWeapon(uint64_t apObject, uint64_t
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModArmorWeapon
 
-// @f4 0x140438820
+// @f4 0x140438820  shared/tesforms/world/TESObjectREFR_Events.cpp:1940
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerCreateRobotEvent(Object* object);
@@ -5833,7 +5833,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerCreateRobot(Object* object)
     BSTEventSource_BGSOnPlayerCreateRobotEvent_RegisterSink(QSource_BGSOnPlayerCreateRobotEvent(object), object);
 }
 
-// @f4 0x140438850
+// @f4 0x140438850  shared/tesforms/world/TESObjectREFR_Events.cpp:1947
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot {
 struct Object;
 struct Owner;
@@ -5847,7 +5847,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerCreateRobot
 
-// @f4 0x1404388e0
+// @f4 0x1404388e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1961
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerModRobotEvent(Object* object);
@@ -5859,7 +5859,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerModRobot(Object* object)
     BSTEventSource_BGSOnPlayerModRobotEvent_RegisterSink(QSource_BGSOnPlayerModRobotEvent(object), object);
 }
 
-// @f4 0x140438910
+// @f4 0x140438910  shared/tesforms/world/TESObjectREFR_Events.cpp:1968
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModRobot {
 struct Object;
 struct Owner;
@@ -5873,7 +5873,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerModRobot(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerModRobot
 
-// @f4 0x140438940
+// @f4 0x140438940  shared/tesforms/world/TESObjectREFR_Events.cpp:1976
 namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot {
 // Queues a {reference, value} message with the manager from QSource_BGSOnPlayerModRobotEvent (BSTEventSource_BGSOnPlayerModRobotEvent_Notify), keeping a handle
 // reference on the object for the message's lifetime. Real name unknown.
@@ -5900,7 +5900,7 @@ void TESObjectREFR_Events_SendOnPlayerModRobot(const NiPointer<TESObjectREFR>& a
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot
 
-// @f4 0x1404389b0
+// @f4 0x1404389b0  shared/tesforms/world/TESObjectREFR_Events.cpp:1983
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerFireWeaponEvent(Object* object);
@@ -5912,7 +5912,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerFireWeapon(Object* object)
     BSTEventSource_BGSOnPlayerFireWeaponEvent_RegisterSink(QSource_BGSOnPlayerFireWeaponEvent(object), object);
 }
 
-// @f4 0x1404389e0
+// @f4 0x1404389e0  shared/tesforms/world/TESObjectREFR_Events.cpp:1990
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon {
 struct Object;
 struct Owner;
@@ -5926,7 +5926,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerFireWeapon
 
-// @f4 0x140438a10
+// @f4 0x140438a10  shared/tesforms/world/TESObjectREFR_Events.cpp:1998
 void* QSource_BGSOnPlayerFireWeaponEvent();
 void BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(void* apThis, void** apValue);
 
@@ -5936,7 +5936,7 @@ void TESObjectREFR_Events_SendOnPlayerFireWeapon(void* apValue)
 	BSTEventSource_BGSOnPlayerFireWeaponEvent_Notify(QSource_BGSOnPlayerFireWeaponEvent(), &pValue);
 }
 
-// @f4 0x140438a40
+// @f4 0x140438a40  shared/tesforms/world/TESObjectREFR_Events.cpp:2006
 namespace ns_TESObjectREFR_Events_RegisterForOnPlayerSwimming {
 struct Object;
 struct Owner;
@@ -5950,7 +5950,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerSwimming(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_RegisterForOnPlayerSwimming
 
-// @f4 0x140438a70
+// @f4 0x140438a70  shared/tesforms/world/TESObjectREFR_Events.cpp:2013
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerSwimmingEvent(Object* object);
@@ -5962,7 +5962,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerSwimming(Object* object)
     BSTEventSource_BGSOnPlayerSwimmingEvent_UnregisterSink(QSource_BGSOnPlayerSwimmingEvent(object), object);
 }
 
-// @f4 0x140438aa0
+// @f4 0x140438aa0  shared/tesforms/world/TESObjectREFR_Events.cpp:2019
 namespace ns_TESObjectREFR_Events_SendOnPlayerSwimming {
 struct Manager;
 
@@ -5977,7 +5977,7 @@ void TESObjectREFR_Events_SendOnPlayerSwimming()
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerSwimming
 
-// @f4 0x140438ad0
+// @f4 0x140438ad0  shared/tesforms/world/TESObjectREFR_Events.cpp:2026
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerEnterVertibirdEvent(Object* object);
@@ -5989,7 +5989,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerEnterVertibird(Object* object)
     BSTEventSource_BGSOnPlayerEnterVertibirdEvent_RegisterSink(QSource_BGSOnPlayerEnterVertibirdEvent(object), object);
 }
 
-// @f4 0x140438b00
+// @f4 0x140438b00  shared/tesforms/world/TESObjectREFR_Events.cpp:2033
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird {
 struct Object;
 struct Owner;
@@ -6003,7 +6003,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerEnterVertibird
 
-// @f4 0x140438b90
+// @f4 0x140438b90  shared/tesforms/world/TESObjectREFR_Events.cpp:2047
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnPlayerUseWorkBenchEvent(Object* object);
@@ -6015,7 +6015,7 @@ void TESObjectREFR_Events_RegisterForOnPlayerUseWorkBench(Object* object)
     BSTEventSource_BGSOnPlayerUseWorkBenchEvent_RegisterSink(QSource_BGSOnPlayerUseWorkBenchEvent(object), object);
 }
 
-// @f4 0x140438bc0
+// @f4 0x140438bc0  shared/tesforms/world/TESObjectREFR_Events.cpp:2054
 namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench {
 struct Object;
 struct Owner;
@@ -6029,7 +6029,7 @@ void TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench(Object* apSink)
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnPlayerUseWorkBench
 
-// @f4 0x140438c50
+// @f4 0x140438c50  shared/tesforms/world/TESObjectREFR_Events.cpp:2068
 struct Object;
 struct Owner;
 Owner* QSource_BGSOnSpeechChallengeAvailable(Object* object);
@@ -6041,7 +6041,7 @@ void TESObjectREFR_Events_RegisterForOnSpeechChallengeAvailable(Object* object)
     BSTEventSource_BGSOnSpeechChallengeAvailable_RegisterSink(QSource_BGSOnSpeechChallengeAvailable(object), object);
 }
 
-// @f4 0x140438c80
+// @f4 0x140438c80  shared/tesforms/world/TESObjectREFR_Events.cpp:2075
 namespace ns_TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable {
 struct Object;
 struct Owner;
@@ -6055,7 +6055,7 @@ void TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable(Object* apSink
 }
 }   // namespace ns_TESObjectREFR_Events_UnregisterForOnSpeechChallengeAvailable
 
-// @f4 0x140438d20
+// @f4 0x140438d20  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -6069,7 +6069,7 @@ bool TESObjectREFR_Events_lambda_d2827e7c_operator_call(const uint32_t& key, voi
     return false;
 }
 
-// @f4 0x140438da0
+// @f4 0x140438da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_Events_lambda_3a83eca2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -6085,7 +6085,7 @@ bool TESObjectREFR_Events_lambda_3a83eca2_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_TESObjectREFR_Events_lambda_3a83eca2_operator_call
 
-// @f4 0x140438e30
+// @f4 0x140438e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Events_lambda_af581309_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -6113,7 +6113,7 @@ bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** a
 }
 }   // namespace ns_TESObjectREFR_Events_lambda_af581309_operator_call
 
-// @f4 0x140438e80
+// @f4 0x140438e80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6131,7 +6131,7 @@ bool TESObjectREFR_Events_lambda_af581309_helper_func_cdecl(ManagedObject* const
     return true;
 }
 
-// @f4 0x140438f00
+// @f4 0x140438f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -6143,7 +6143,7 @@ bool TESObjectREFR_Events_lambda_07fd786c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectREFR_Events_lambda_07fd786c_operator_call
 
-// @f4 0x140438f20
+// @f4 0x140438f20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -6155,7 +6155,7 @@ bool TESObjectREFR_Events_lambda_07fd786c_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140439f10
+// @f4 0x140439f10  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSEventProcessedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
@@ -6182,7 +6182,7 @@ uint32_t Find_BGSEventProcessedEvent_ArrayEqualFunctor(BSTEventSinkBGSEventProce
 }
 }   // namespace ns_Find_BGSEventProcessedEvent_ArrayEqualFunctor
 
-// @f4 0x140439f60
+// @f4 0x140439f60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSEventProcessedEvent {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
@@ -6204,7 +6204,7 @@ uint32_t Find_BSTEventSink_BGSEventProcessedEvent(BSTEventSinkBGSEventProcessedE
 }
 }   // namespace ns_Find_BSTEventSink_BGSEventProcessedEvent
 
-// @f4 0x140439fb0
+// @f4 0x140439fb0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSLocationLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
@@ -6231,7 +6231,7 @@ uint32_t Find_BGSLocationLoadedEvent_ArrayEqualFunctor(BSTEventSinkBGSLocationLo
 }
 }   // namespace ns_Find_BGSLocationLoadedEvent_ArrayEqualFunctor
 
-// @f4 0x14043a000
+// @f4 0x14043a000  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
@@ -6253,7 +6253,7 @@ uint32_t Find_BSTEventSink_BGSLocationLoadedEvent(BSTEventSinkBGSLocationLoadedE
 }
 }   // namespace ns_Find_BSTEventSink_BGSLocationLoadedEvent
 
-// @f4 0x14043a050
+// @f4 0x14043a050  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
@@ -6280,7 +6280,7 @@ uint32_t Find_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor(BSTEventSinkBGSOnPla
 }
 }   // namespace ns_Find_BGSOnPlayerCompanionDismiss_ArrayEqualFunctor
 
-// @f4 0x14043a0a0
+// @f4 0x14043a0a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
@@ -6302,7 +6302,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCo
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerCompanionDismiss
 
-// @f4 0x14043a0f0
+// @f4 0x14043a0f0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
@@ -6329,7 +6329,7 @@ uint32_t Find_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPla
 }
 }   // namespace ns_Find_BGSOnPlayerCreateRobotEvent_ArrayEqualFunctor
 
-// @f4 0x14043a140
+// @f4 0x14043a140  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
@@ -6351,7 +6351,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCr
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerCreateRobotEvent
 
-// @f4 0x14043a190
+// @f4 0x14043a190  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
@@ -6378,7 +6378,7 @@ uint32_t Find_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor(BSTEventSinkBGSOn
 }
 }   // namespace ns_Find_BGSOnPlayerEnterVertibirdEvent_ArrayEqualFunctor
 
-// @f4 0x14043a1e0
+// @f4 0x14043a1e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
@@ -6400,7 +6400,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlaye
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerEnterVertibirdEvent
 
-// @f4 0x14043a230
+// @f4 0x14043a230  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerFallLongDistances_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
@@ -6427,7 +6427,7 @@ uint32_t Find_BGSOnPlayerFallLongDistances_ArrayEqualFunctor(BSTEventSinkBGSOnPl
 }
 }   // namespace ns_Find_BGSOnPlayerFallLongDistances_ArrayEqualFunctor
 
-// @f4 0x14043a280
+// @f4 0x14043a280  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
@@ -6449,7 +6449,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerF
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerFallLongDistances
 
-// @f4 0x14043a2d0
+// @f4 0x14043a2d0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
@@ -6476,7 +6476,7 @@ uint32_t Find_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlay
 }
 }   // namespace ns_Find_BGSOnPlayerFireWeaponEvent_ArrayEqualFunctor
 
-// @f4 0x14043a320
+// @f4 0x14043a320  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
@@ -6498,7 +6498,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFir
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerFireWeaponEvent
 
-// @f4 0x14043a370
+// @f4 0x14043a370  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
@@ -6525,7 +6525,7 @@ uint32_t Find_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPl
 }
 }   // namespace ns_Find_BGSOnPlayerHealTeammateEvent_ArrayEqualFunctor
 
-// @f4 0x14043a3c0
+// @f4 0x14043a3c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
@@ -6547,7 +6547,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerH
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerHealTeammateEvent
 
-// @f4 0x14043a410
+// @f4 0x14043a410  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
@@ -6574,7 +6574,7 @@ uint32_t Find_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor(BSTEventSinkBGSOn
 }
 }   // namespace ns_Find_BGSOnPlayerModArmorWeaponEvent_ArrayEqualFunctor
 
-// @f4 0x14043a460
+// @f4 0x14043a460  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
@@ -6596,7 +6596,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlaye
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerModArmorWeaponEvent
 
-// @f4 0x14043a4b0
+// @f4 0x14043a4b0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerModRobotEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
@@ -6623,7 +6623,7 @@ uint32_t Find_BGSOnPlayerModRobotEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayer
 }
 }   // namespace ns_Find_BGSOnPlayerModRobotEvent_ArrayEqualFunctor
 
-// @f4 0x14043a500
+// @f4 0x14043a500  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
@@ -6645,7 +6645,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerModRobotEvent(BSTEventSinkBGSOnPlayerModRo
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerModRobotEvent
 
-// @f4 0x14043a550
+// @f4 0x14043a550  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
@@ -6672,7 +6672,7 @@ uint32_t Find_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPlayer
 }
 }   // namespace ns_Find_BGSOnPlayerSwimmingEvent_ArrayEqualFunctor
 
-// @f4 0x14043a5a0
+// @f4 0x14043a5a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
@@ -6694,7 +6694,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerSwimmingEvent(BSTEventSinkBGSOnPlayerSwimm
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerSwimmingEvent
 
-// @f4 0x14043a5f0
+// @f4 0x14043a5f0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
@@ -6721,7 +6721,7 @@ uint32_t Find_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor(BSTEventSinkBGSOnPl
 }
 }   // namespace ns_Find_BGSOnPlayerUseWorkBenchEvent_ArrayEqualFunctor
 
-// @f4 0x14043a640
+// @f4 0x14043a640  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
@@ -6743,7 +6743,7 @@ uint32_t Find_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerU
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnPlayerUseWorkBenchEvent
 
-// @f4 0x14043a690
+// @f4 0x14043a690  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
@@ -6770,7 +6770,7 @@ uint32_t Find_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor(BSTEventSinkBGSOnS
 }
 }   // namespace ns_Find_BGSOnSpeechChallengeAvailable_ArrayEqualFunctor
 
-// @f4 0x14043a6e0
+// @f4 0x14043a6e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
@@ -6792,7 +6792,7 @@ uint32_t Find_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeech
 }
 }   // namespace ns_Find_BSTEventSink_BGSOnSpeechChallengeAvailable
 
-// @f4 0x14043a730
+// @f4 0x14043a730  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSRadiationDamageEvent_ArrayEqualFunctor {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
@@ -6819,7 +6819,7 @@ uint32_t Find_BGSRadiationDamageEvent_ArrayEqualFunctor(BSTEventSinkBGSRadiation
 }
 }   // namespace ns_Find_BGSRadiationDamageEvent_ArrayEqualFunctor
 
-// @f4 0x14043a780
+// @f4 0x14043a780  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
@@ -6841,7 +6841,7 @@ uint32_t Find_BSTEventSink_BGSRadiationDamageEvent(BSTEventSinkBGSRadiationDamag
 }
 }   // namespace ns_Find_BSTEventSink_BGSRadiationDamageEvent
 
-// @f4 0x14043a7d0
+// @f4 0x14043a7d0  bscore/bstarrayalg.h:197
 namespace ns_Find_HolotapeChatterEvent_ArrayEqualFunctor {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
@@ -6868,7 +6868,7 @@ uint32_t Find_HolotapeChatterEvent_ArrayEqualFunctor(BSTEventSinkHolotapeChatter
 }
 }   // namespace ns_Find_HolotapeChatterEvent_ArrayEqualFunctor
 
-// @f4 0x14043a820
+// @f4 0x14043a820  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
@@ -6890,7 +6890,7 @@ uint32_t Find_BSTEventSink_HolotapeChatterEvent(BSTEventSinkHolotapeChatterEvent
 }
 }   // namespace ns_Find_BSTEventSink_HolotapeChatterEvent
 
-// @f4 0x14043a870
+// @f4 0x14043a870  bscore/bstarrayalg.h:197
 namespace ns_Find_HolotapePlayEvent_ArrayEqualFunctor {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
@@ -6917,7 +6917,7 @@ uint32_t Find_HolotapePlayEvent_ArrayEqualFunctor(BSTEventSinkHolotapePlayEventP
 }
 }   // namespace ns_Find_HolotapePlayEvent_ArrayEqualFunctor
 
-// @f4 0x14043a8c0
+// @f4 0x14043a8c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HolotapePlayEvent {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
@@ -6939,7 +6939,7 @@ uint32_t Find_BSTEventSink_HolotapePlayEvent(BSTEventSinkHolotapePlayEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_HolotapePlayEvent
 
-// @f4 0x14043a910
+// @f4 0x14043a910  bscore/bstarrayalg.h:197
 namespace ns_Find_TESActivateEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
@@ -6966,7 +6966,7 @@ uint32_t Find_TESActivateEvent_ArrayEqualFunctor(BSTEventSinkTESActivateEventPtr
 }
 }   // namespace ns_Find_TESActivateEvent_ArrayEqualFunctor
 
-// @f4 0x14043a960
+// @f4 0x14043a960  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESActivateEvent {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
@@ -6988,7 +6988,7 @@ uint32_t Find_BSTEventSink_TESActivateEvent(BSTEventSinkTESActivateEventPtrArray
 }
 }   // namespace ns_Find_BSTEventSink_TESActivateEvent
 
-// @f4 0x14043a9b0
+// @f4 0x14043a9b0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
@@ -7015,7 +7015,7 @@ uint32_t Find_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor(BSTEventSinkTESA
 }
 }   // namespace ns_Find_TESActiveEffectApplyRemoveEvent_ArrayEqualFunctor
 
-// @f4 0x14043aa00
+// @f4 0x14043aa00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
@@ -7037,7 +7037,7 @@ uint32_t Find_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActive
 }
 }   // namespace ns_Find_BSTEventSink_TESActiveEffectApplyRemoveEvent
 
-// @f4 0x14043aa50
+// @f4 0x14043aa50  bscore/bstarrayalg.h:197
 namespace ns_Find_TESActorLocationChangeEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
@@ -7064,7 +7064,7 @@ uint32_t Find_TESActorLocationChangeEvent_ArrayEqualFunctor(BSTEventSinkTESActor
 }
 }   // namespace ns_Find_TESActorLocationChangeEvent_ArrayEqualFunctor
 
-// @f4 0x14043aaa0
+// @f4 0x14043aaa0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
@@ -7086,7 +7086,7 @@ uint32_t Find_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocat
 }
 }   // namespace ns_Find_BSTEventSink_TESActorLocationChangeEvent
 
-// @f4 0x14043aaf0
+// @f4 0x14043aaf0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESBookReadEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
@@ -7113,7 +7113,7 @@ uint32_t Find_TESBookReadEvent_ArrayEqualFunctor(BSTEventSinkTESBookReadEventPtr
 }
 }   // namespace ns_Find_TESBookReadEvent_ArrayEqualFunctor
 
-// @f4 0x14043ab40
+// @f4 0x14043ab40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESBookReadEvent {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
@@ -7135,7 +7135,7 @@ uint32_t Find_BSTEventSink_TESBookReadEvent(BSTEventSinkTESBookReadEventPtrArray
 }
 }   // namespace ns_Find_BSTEventSink_TESBookReadEvent
 
-// @f4 0x14043ab90
+// @f4 0x14043ab90  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCellAttachDetachEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
@@ -7162,7 +7162,7 @@ uint32_t Find_TESCellAttachDetachEvent_ArrayEqualFunctor(BSTEventSinkTESCellAtta
 }
 }   // namespace ns_Find_TESCellAttachDetachEvent_ArrayEqualFunctor
 
-// @f4 0x14043abe0
+// @f4 0x14043abe0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
@@ -7184,7 +7184,7 @@ uint32_t Find_BSTEventSink_TESCellAttachDetachEvent(BSTEventSinkTESCellAttachDet
 }
 }   // namespace ns_Find_BSTEventSink_TESCellAttachDetachEvent
 
-// @f4 0x14043ac30
+// @f4 0x14043ac30  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCellFullyLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
@@ -7211,7 +7211,7 @@ uint32_t Find_TESCellFullyLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESCellFully
 }
 }   // namespace ns_Find_TESCellFullyLoadedEvent_ArrayEqualFunctor
 
-// @f4 0x14043ac80
+// @f4 0x14043ac80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
@@ -7233,7 +7233,7 @@ uint32_t Find_BSTEventSink_TESCellFullyLoadedEvent(BSTEventSinkTESCellFullyLoade
 }
 }   // namespace ns_Find_BSTEventSink_TESCellFullyLoadedEvent
 
-// @f4 0x14043acd0
+// @f4 0x14043acd0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
@@ -7260,7 +7260,7 @@ uint32_t Find_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor(BSTEventSinkTESCe
 }
 }   // namespace ns_Find_TESCellReadyToApplyDecalsEvent_ArrayEqualFunctor
 
-// @f4 0x14043ad20
+// @f4 0x14043ad20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
@@ -7282,7 +7282,7 @@ uint32_t Find_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellRea
 }
 }   // namespace ns_Find_BSTEventSink_TESCellReadyToApplyDecalsEvent
 
-// @f4 0x14043ad70
+// @f4 0x14043ad70  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCombatEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
@@ -7309,7 +7309,7 @@ uint32_t Find_TESCombatEvent_ArrayEqualFunctor(BSTEventSinkTESCombatEventPtrArra
 }
 }   // namespace ns_Find_TESCombatEvent_ArrayEqualFunctor
 
-// @f4 0x14043adc0
+// @f4 0x14043adc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCombatEvent {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
@@ -7331,7 +7331,7 @@ uint32_t Find_BSTEventSink_TESCombatEvent(BSTEventSinkTESCombatEventPtrArray& ar
 }
 }   // namespace ns_Find_BSTEventSink_TESCombatEvent
 
-// @f4 0x14043ae10
+// @f4 0x14043ae10  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
@@ -7358,7 +7358,7 @@ uint32_t Find_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor(BSTEventSinkT
 }
 }   // namespace ns_Find_TESCommandModeCompleteCommandEvent_ArrayEqualFunctor
 
-// @f4 0x14043ae60
+// @f4 0x14043ae60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
@@ -7380,7 +7380,7 @@ uint32_t Find_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCom
 }
 }   // namespace ns_Find_BSTEventSink_TESCommandModeCompleteCommandEvent
 
-// @f4 0x14043aeb0
+// @f4 0x14043aeb0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCommandModeEnterEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
@@ -7407,7 +7407,7 @@ uint32_t Find_TESCommandModeEnterEvent_ArrayEqualFunctor(BSTEventSinkTESCommandM
 }
 }   // namespace ns_Find_TESCommandModeEnterEvent_ArrayEqualFunctor
 
-// @f4 0x14043af00
+// @f4 0x14043af00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
@@ -7429,7 +7429,7 @@ uint32_t Find_BSTEventSink_TESCommandModeEnterEvent(BSTEventSinkTESCommandModeEn
 }
 }   // namespace ns_Find_BSTEventSink_TESCommandModeEnterEvent
 
-// @f4 0x14043af50
+// @f4 0x14043af50  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCommandModeExitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
@@ -7456,7 +7456,7 @@ uint32_t Find_TESCommandModeExitEvent_ArrayEqualFunctor(BSTEventSinkTESCommandMo
 }
 }   // namespace ns_Find_TESCommandModeExitEvent_ArrayEqualFunctor
 
-// @f4 0x14043afa0
+// @f4 0x14043afa0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
@@ -7478,7 +7478,7 @@ uint32_t Find_BSTEventSink_TESCommandModeExitEvent(BSTEventSinkTESCommandModeExi
 }
 }   // namespace ns_Find_BSTEventSink_TESCommandModeExitEvent
 
-// @f4 0x14043aff0
+// @f4 0x14043aff0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESCommandModeGiveCommandEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
@@ -7505,7 +7505,7 @@ uint32_t Find_TESCommandModeGiveCommandEvent_ArrayEqualFunctor(BSTEventSinkTESCo
 }
 }   // namespace ns_Find_TESCommandModeGiveCommandEvent_ArrayEqualFunctor
 
-// @f4 0x14043b040
+// @f4 0x14043b040  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
@@ -7527,7 +7527,7 @@ uint32_t Find_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommand
 }
 }   // namespace ns_Find_BSTEventSink_TESCommandModeGiveCommandEvent
 
-// @f4 0x14043b090
+// @f4 0x14043b090  bscore/bstarrayalg.h:197
 namespace ns_Find_TESConsciousnessEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
@@ -7554,7 +7554,7 @@ uint32_t Find_TESConsciousnessEvent_ArrayEqualFunctor(BSTEventSinkTESConsciousne
 }
 }   // namespace ns_Find_TESConsciousnessEvent_ArrayEqualFunctor
 
-// @f4 0x14043b0e0
+// @f4 0x14043b0e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
@@ -7576,7 +7576,7 @@ uint32_t Find_BSTEventSink_TESConsciousnessEvent(BSTEventSinkTESConsciousnessEve
 }
 }   // namespace ns_Find_BSTEventSink_TESConsciousnessEvent
 
-// @f4 0x14043b130
+// @f4 0x14043b130  bscore/bstarrayalg.h:197
 namespace ns_Find_TESContainerChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
@@ -7603,7 +7603,7 @@ uint32_t Find_TESContainerChangedEvent_ArrayEqualFunctor(BSTEventSinkTESContaine
 }
 }   // namespace ns_Find_TESContainerChangedEvent_ArrayEqualFunctor
 
-// @f4 0x14043b180
+// @f4 0x14043b180  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
@@ -7625,7 +7625,7 @@ uint32_t Find_BSTEventSink_TESContainerChangedEvent(BSTEventSinkTESContainerChan
 }
 }   // namespace ns_Find_BSTEventSink_TESContainerChangedEvent
 
-// @f4 0x14043b1d0
+// @f4 0x14043b1d0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESDeathEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
@@ -7652,7 +7652,7 @@ uint32_t Find_TESDeathEvent_ArrayEqualFunctor(BSTEventSinkTESDeathEventPtrArray&
 }
 }   // namespace ns_Find_TESDeathEvent_ArrayEqualFunctor
 
-// @f4 0x14043b220
+// @f4 0x14043b220  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESDeathEvent {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
@@ -7674,7 +7674,7 @@ uint32_t Find_BSTEventSink_TESDeathEvent(BSTEventSinkTESDeathEventPtrArray& arAr
 }
 }   // namespace ns_Find_BSTEventSink_TESDeathEvent
 
-// @f4 0x14043b270
+// @f4 0x14043b270  bscore/bstarrayalg.h:197
 namespace ns_Find_TESDeferredKillEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
@@ -7701,7 +7701,7 @@ uint32_t Find_TESDeferredKillEvent_ArrayEqualFunctor(BSTEventSinkTESDeferredKill
 }
 }   // namespace ns_Find_TESDeferredKillEvent_ArrayEqualFunctor
 
-// @f4 0x14043b2c0
+// @f4 0x14043b2c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
@@ -7723,7 +7723,7 @@ uint32_t Find_BSTEventSink_TESDeferredKillEvent(BSTEventSinkTESDeferredKillEvent
 }
 }   // namespace ns_Find_BSTEventSink_TESDeferredKillEvent
 
-// @f4 0x14043b310
+// @f4 0x14043b310  bscore/bstarrayalg.h:197
 namespace ns_Find_TESDestructionStageChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
@@ -7750,7 +7750,7 @@ uint32_t Find_TESDestructionStageChangedEvent_ArrayEqualFunctor(BSTEventSinkTESD
 }
 }   // namespace ns_Find_TESDestructionStageChangedEvent_ArrayEqualFunctor
 
-// @f4 0x14043b360
+// @f4 0x14043b360  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
@@ -7772,7 +7772,7 @@ uint32_t Find_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestru
 }
 }   // namespace ns_Find_BSTEventSink_TESDestructionStageChangedEvent
 
-// @f4 0x14043b3b0
+// @f4 0x14043b3b0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESEnterBleedoutEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
@@ -7799,7 +7799,7 @@ uint32_t Find_TESEnterBleedoutEvent_ArrayEqualFunctor(BSTEventSinkTESEnterBleedo
 }
 }   // namespace ns_Find_TESEnterBleedoutEvent_ArrayEqualFunctor
 
-// @f4 0x14043b400
+// @f4 0x14043b400  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
@@ -7821,7 +7821,7 @@ uint32_t Find_BSTEventSink_TESEnterBleedoutEvent(BSTEventSinkTESEnterBleedoutEve
 }
 }   // namespace ns_Find_BSTEventSink_TESEnterBleedoutEvent
 
-// @f4 0x14043b450
+// @f4 0x14043b450  bscore/bstarrayalg.h:197
 namespace ns_Find_TESEnterSneakingEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
@@ -7848,7 +7848,7 @@ uint32_t Find_TESEnterSneakingEvent_ArrayEqualFunctor(BSTEventSinkTESEnterSneaki
 }
 }   // namespace ns_Find_TESEnterSneakingEvent_ArrayEqualFunctor
 
-// @f4 0x14043b4a0
+// @f4 0x14043b4a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
@@ -7870,7 +7870,7 @@ uint32_t Find_BSTEventSink_TESEnterSneakingEvent(BSTEventSinkTESEnterSneakingEve
 }
 }   // namespace ns_Find_BSTEventSink_TESEnterSneakingEvent
 
-// @f4 0x14043b4f0
+// @f4 0x14043b4f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESEquipEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
@@ -7897,7 +7897,7 @@ uint32_t Find_TESEquipEvent_ArrayEqualFunctor(BSTEventSinkTESEquipEventPtrArray&
 }
 }   // namespace ns_Find_TESEquipEvent_ArrayEqualFunctor
 
-// @f4 0x14043b540
+// @f4 0x14043b540  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESEquipEvent {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
@@ -7919,7 +7919,7 @@ uint32_t Find_BSTEventSink_TESEquipEvent(BSTEventSinkTESEquipEventPtrArray& arAr
 }
 }   // namespace ns_Find_BSTEventSink_TESEquipEvent
 
-// @f4 0x14043b590
+// @f4 0x14043b590  bscore/bstarrayalg.h:197
 namespace ns_Find_TESEscortWaitStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
@@ -7946,7 +7946,7 @@ uint32_t Find_TESEscortWaitStartEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWai
 }
 }   // namespace ns_Find_TESEscortWaitStartEvent_ArrayEqualFunctor
 
-// @f4 0x14043b5e0
+// @f4 0x14043b5e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
@@ -7968,7 +7968,7 @@ uint32_t Find_BSTEventSink_TESEscortWaitStartEvent(BSTEventSinkTESEscortWaitStar
 }
 }   // namespace ns_Find_BSTEventSink_TESEscortWaitStartEvent
 
-// @f4 0x14043b630
+// @f4 0x14043b630  bscore/bstarrayalg.h:197
 namespace ns_Find_TESEscortWaitStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
@@ -7995,7 +7995,7 @@ uint32_t Find_TESEscortWaitStopEvent_ArrayEqualFunctor(BSTEventSinkTESEscortWait
 }
 }   // namespace ns_Find_TESEscortWaitStopEvent_ArrayEqualFunctor
 
-// @f4 0x14043b680
+// @f4 0x14043b680  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
@@ -8017,7 +8017,7 @@ uint32_t Find_BSTEventSink_TESEscortWaitStopEvent(BSTEventSinkTESEscortWaitStopE
 }
 }   // namespace ns_Find_BSTEventSink_TESEscortWaitStopEvent
 
-// @f4 0x14043b6d0
+// @f4 0x14043b6d0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESExitFurnitureEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
@@ -8044,7 +8044,7 @@ uint32_t Find_TESExitFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESExitFurnitu
 }
 }   // namespace ns_Find_TESExitFurnitureEvent_ArrayEqualFunctor
 
-// @f4 0x14043b720
+// @f4 0x14043b720  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
@@ -8066,7 +8066,7 @@ uint32_t Find_BSTEventSink_TESExitFurnitureEvent(BSTEventSinkTESExitFurnitureEve
 }
 }   // namespace ns_Find_BSTEventSink_TESExitFurnitureEvent
 
-// @f4 0x14043b770
+// @f4 0x14043b770  bscore/bstarrayalg.h:197
 namespace ns_Find_TESFormDeleteEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
@@ -8093,7 +8093,7 @@ uint32_t Find_TESFormDeleteEvent_ArrayEqualFunctor(BSTEventSinkTESFormDeleteEven
 }
 }   // namespace ns_Find_TESFormDeleteEvent_ArrayEqualFunctor
 
-// @f4 0x14043b7c0
+// @f4 0x14043b7c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESFormDeleteEvent {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
@@ -8115,7 +8115,7 @@ uint32_t Find_BSTEventSink_TESFormDeleteEvent(BSTEventSinkTESFormDeleteEventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_TESFormDeleteEvent
 
-// @f4 0x14043b810
+// @f4 0x14043b810  bscore/bstarrayalg.h:197
 namespace ns_Find_TESFormIDRemapEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
@@ -8142,7 +8142,7 @@ uint32_t Find_TESFormIDRemapEvent_ArrayEqualFunctor(BSTEventSinkTESFormIDRemapEv
 }
 }   // namespace ns_Find_TESFormIDRemapEvent_ArrayEqualFunctor
 
-// @f4 0x14043b860
+// @f4 0x14043b860  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
@@ -8164,7 +8164,7 @@ uint32_t Find_BSTEventSink_TESFormIDRemapEvent(BSTEventSinkTESFormIDRemapEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESFormIDRemapEvent
 
-// @f4 0x14043b8b0
+// @f4 0x14043b8b0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESFurnitureEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
@@ -8191,7 +8191,7 @@ uint32_t Find_TESFurnitureEvent_ArrayEqualFunctor(BSTEventSinkTESFurnitureEventP
 }
 }   // namespace ns_Find_TESFurnitureEvent_ArrayEqualFunctor
 
-// @f4 0x14043b900
+// @f4 0x14043b900  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESFurnitureEvent {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
@@ -8213,7 +8213,7 @@ uint32_t Find_BSTEventSink_TESFurnitureEvent(BSTEventSinkTESFurnitureEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_TESFurnitureEvent
 
-// @f4 0x14043b950
+// @f4 0x14043b950  bscore/bstarrayalg.h:197
 namespace ns_Find_TESGrabReleaseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
@@ -8240,7 +8240,7 @@ uint32_t Find_TESGrabReleaseEvent_ArrayEqualFunctor(BSTEventSinkTESGrabReleaseEv
 }
 }   // namespace ns_Find_TESGrabReleaseEvent_ArrayEqualFunctor
 
-// @f4 0x14043b9a0
+// @f4 0x14043b9a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
@@ -8262,7 +8262,7 @@ uint32_t Find_BSTEventSink_TESGrabReleaseEvent(BSTEventSinkTESGrabReleaseEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESGrabReleaseEvent
 
-// @f4 0x14043b9f0
+// @f4 0x14043b9f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESInitScriptEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
@@ -8289,7 +8289,7 @@ uint32_t Find_TESInitScriptEvent_ArrayEqualFunctor(BSTEventSinkTESInitScriptEven
 }
 }   // namespace ns_Find_TESInitScriptEvent_ArrayEqualFunctor
 
-// @f4 0x14043ba40
+// @f4 0x14043ba40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESInitScriptEvent {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
@@ -8311,7 +8311,7 @@ uint32_t Find_BSTEventSink_TESInitScriptEvent(BSTEventSinkTESInitScriptEventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_TESInitScriptEvent
 
-// @f4 0x14043ba90
+// @f4 0x14043ba90  bscore/bstarrayalg.h:197
 namespace ns_Find_TESLimbCrippleEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
@@ -8338,7 +8338,7 @@ uint32_t Find_TESLimbCrippleEvent_ArrayEqualFunctor(BSTEventSinkTESLimbCrippleEv
 }
 }   // namespace ns_Find_TESLimbCrippleEvent_ArrayEqualFunctor
 
-// @f4 0x14043bae0
+// @f4 0x14043bae0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
@@ -8360,7 +8360,7 @@ uint32_t Find_BSTEventSink_TESLimbCrippleEvent(BSTEventSinkTESLimbCrippleEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESLimbCrippleEvent
 
-// @f4 0x14043bb30
+// @f4 0x14043bb30  bscore/bstarrayalg.h:197
 namespace ns_Find_TESLoadGameEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
@@ -8387,7 +8387,7 @@ uint32_t Find_TESLoadGameEvent_ArrayEqualFunctor(BSTEventSinkTESLoadGameEventPtr
 }
 }   // namespace ns_Find_TESLoadGameEvent_ArrayEqualFunctor
 
-// @f4 0x14043bb80
+// @f4 0x14043bb80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESLoadGameEvent {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
@@ -8409,7 +8409,7 @@ uint32_t Find_BSTEventSink_TESLoadGameEvent(BSTEventSinkTESLoadGameEventPtrArray
 }
 }   // namespace ns_Find_BSTEventSink_TESLoadGameEvent
 
-// @f4 0x14043bbd0
+// @f4 0x14043bbd0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESLocationClearedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
@@ -8436,7 +8436,7 @@ uint32_t Find_TESLocationClearedEvent_ArrayEqualFunctor(BSTEventSinkTESLocationC
 }
 }   // namespace ns_Find_TESLocationClearedEvent_ArrayEqualFunctor
 
-// @f4 0x14043bc20
+// @f4 0x14043bc20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
@@ -8458,7 +8458,7 @@ uint32_t Find_BSTEventSink_TESLocationClearedEvent(BSTEventSinkTESLocationCleare
 }
 }   // namespace ns_Find_BSTEventSink_TESLocationClearedEvent
 
-// @f4 0x14043bc70
+// @f4 0x14043bc70  bscore/bstarrayalg.h:197
 namespace ns_Find_TESLockChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
@@ -8485,7 +8485,7 @@ uint32_t Find_TESLockChangedEvent_ArrayEqualFunctor(BSTEventSinkTESLockChangedEv
 }
 }   // namespace ns_Find_TESLockChangedEvent_ArrayEqualFunctor
 
-// @f4 0x14043bcc0
+// @f4 0x14043bcc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
@@ -8507,7 +8507,7 @@ uint32_t Find_BSTEventSink_TESLockChangedEvent(BSTEventSinkTESLockChangedEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESLockChangedEvent
 
-// @f4 0x14043bd10
+// @f4 0x14043bd10  bscore/bstarrayalg.h:197
 namespace ns_Find_TESMagicEffectApplyEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
@@ -8534,7 +8534,7 @@ uint32_t Find_TESMagicEffectApplyEvent_ArrayEqualFunctor(BSTEventSinkTESMagicEff
 }
 }   // namespace ns_Find_TESMagicEffectApplyEvent_ArrayEqualFunctor
 
-// @f4 0x14043bd60
+// @f4 0x14043bd60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
@@ -8556,7 +8556,7 @@ uint32_t Find_BSTEventSink_TESMagicEffectApplyEvent(BSTEventSinkTESMagicEffectAp
 }
 }   // namespace ns_Find_BSTEventSink_TESMagicEffectApplyEvent
 
-// @f4 0x14043bdb0
+// @f4 0x14043bdb0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESMagicWardHitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
@@ -8583,7 +8583,7 @@ uint32_t Find_TESMagicWardHitEvent_ArrayEqualFunctor(BSTEventSinkTESMagicWardHit
 }
 }   // namespace ns_Find_TESMagicWardHitEvent_ArrayEqualFunctor
 
-// @f4 0x14043be00
+// @f4 0x14043be00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
@@ -8605,7 +8605,7 @@ uint32_t Find_BSTEventSink_TESMagicWardHitEvent(BSTEventSinkTESMagicWardHitEvent
 }
 }   // namespace ns_Find_BSTEventSink_TESMagicWardHitEvent
 
-// @f4 0x14043be50
+// @f4 0x14043be50  bscore/bstarrayalg.h:197
 namespace ns_Find_TESObjectLoadedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
@@ -8632,7 +8632,7 @@ uint32_t Find_TESObjectLoadedEvent_ArrayEqualFunctor(BSTEventSinkTESObjectLoaded
 }
 }   // namespace ns_Find_TESObjectLoadedEvent_ArrayEqualFunctor
 
-// @f4 0x14043bea0
+// @f4 0x14043bea0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
@@ -8654,7 +8654,7 @@ uint32_t Find_BSTEventSink_TESObjectLoadedEvent(BSTEventSinkTESObjectLoadedEvent
 }
 }   // namespace ns_Find_BSTEventSink_TESObjectLoadedEvent
 
-// @f4 0x14043bef0
+// @f4 0x14043bef0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESObjectREFRTranslationEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
@@ -8681,7 +8681,7 @@ uint32_t Find_TESObjectREFRTranslationEvent_ArrayEqualFunctor(BSTEventSinkTESObj
 }
 }   // namespace ns_Find_TESObjectREFRTranslationEvent_ArrayEqualFunctor
 
-// @f4 0x14043bf40
+// @f4 0x14043bf40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
@@ -8703,7 +8703,7 @@ uint32_t Find_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectRE
 }
 }   // namespace ns_Find_BSTEventSink_TESObjectREFRTranslationEvent
 
-// @f4 0x14043bf90
+// @f4 0x14043bf90  bscore/bstarrayalg.h:197
 namespace ns_Find_TESOnPCDialogueTargetEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
@@ -8730,7 +8730,7 @@ uint32_t Find_TESOnPCDialogueTargetEvent_ArrayEqualFunctor(BSTEventSinkTESOnPCDi
 }
 }   // namespace ns_Find_TESOnPCDialogueTargetEvent_ArrayEqualFunctor
 
-// @f4 0x14043bfe0
+// @f4 0x14043bfe0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
@@ -8752,7 +8752,7 @@ uint32_t Find_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogu
 }
 }   // namespace ns_Find_BSTEventSink_TESOnPCDialogueTargetEvent
 
-// @f4 0x14043c030
+// @f4 0x14043c030  bscore/bstarrayalg.h:197
 namespace ns_Find_TESOpenCloseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
@@ -8779,7 +8779,7 @@ uint32_t Find_TESOpenCloseEvent_ArrayEqualFunctor(BSTEventSinkTESOpenCloseEventP
 }
 }   // namespace ns_Find_TESOpenCloseEvent_ArrayEqualFunctor
 
-// @f4 0x14043c080
+// @f4 0x14043c080  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESOpenCloseEvent {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
@@ -8801,7 +8801,7 @@ uint32_t Find_BSTEventSink_TESOpenCloseEvent(BSTEventSinkTESOpenCloseEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_TESOpenCloseEvent
 
-// @f4 0x14043c0d0
+// @f4 0x14043c0d0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESPackageEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
@@ -8828,7 +8828,7 @@ uint32_t Find_TESPackageEvent_ArrayEqualFunctor(BSTEventSinkTESPackageEventPtrAr
 }
 }   // namespace ns_Find_TESPackageEvent_ArrayEqualFunctor
 
-// @f4 0x14043c120
+// @f4 0x14043c120  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESPackageEvent {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
@@ -8850,7 +8850,7 @@ uint32_t Find_BSTEventSink_TESPackageEvent(BSTEventSinkTESPackageEventPtrArray& 
 }
 }   // namespace ns_Find_BSTEventSink_TESPackageEvent
 
-// @f4 0x14043c170
+// @f4 0x14043c170  bscore/bstarrayalg.h:197
 namespace ns_Find_TESPerkEntryRunEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
@@ -8877,7 +8877,7 @@ uint32_t Find_TESPerkEntryRunEvent_ArrayEqualFunctor(BSTEventSinkTESPerkEntryRun
 }
 }   // namespace ns_Find_TESPerkEntryRunEvent_ArrayEqualFunctor
 
-// @f4 0x14043c1c0
+// @f4 0x14043c1c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
@@ -8899,7 +8899,7 @@ uint32_t Find_BSTEventSink_TESPerkEntryRunEvent(BSTEventSinkTESPerkEntryRunEvent
 }
 }   // namespace ns_Find_BSTEventSink_TESPerkEntryRunEvent
 
-// @f4 0x14043c210
+// @f4 0x14043c210  bscore/bstarrayalg.h:197
 namespace ns_Find_TESPickNewIdleEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
@@ -8926,7 +8926,7 @@ uint32_t Find_TESPickNewIdleEvent_ArrayEqualFunctor(BSTEventSinkTESPickNewIdleEv
 }
 }   // namespace ns_Find_TESPickNewIdleEvent_ArrayEqualFunctor
 
-// @f4 0x14043c260
+// @f4 0x14043c260  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
@@ -8948,7 +8948,7 @@ uint32_t Find_BSTEventSink_TESPickNewIdleEvent(BSTEventSinkTESPickNewIdleEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESPickNewIdleEvent
 
-// @f4 0x14043c2b0
+// @f4 0x14043c2b0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESPickpocketFailedEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
@@ -8975,7 +8975,7 @@ uint32_t Find_TESPickpocketFailedEvent_ArrayEqualFunctor(BSTEventSinkTESPickpock
 }
 }   // namespace ns_Find_TESPickpocketFailedEvent_ArrayEqualFunctor
 
-// @f4 0x14043c300
+// @f4 0x14043c300  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
@@ -8997,7 +8997,7 @@ uint32_t Find_BSTEventSink_TESPickpocketFailedEvent(BSTEventSinkTESPickpocketFai
 }
 }   // namespace ns_Find_BSTEventSink_TESPickpocketFailedEvent
 
-// @f4 0x14043c350
+// @f4 0x14043c350  bscore/bstarrayalg.h:197
 namespace ns_Find_TESQuestInitEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
@@ -9024,7 +9024,7 @@ uint32_t Find_TESQuestInitEvent_ArrayEqualFunctor(BSTEventSinkTESQuestInitEventP
 }
 }   // namespace ns_Find_TESQuestInitEvent_ArrayEqualFunctor
 
-// @f4 0x14043c3a0
+// @f4 0x14043c3a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESQuestInitEvent {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
@@ -9046,7 +9046,7 @@ uint32_t Find_BSTEventSink_TESQuestInitEvent(BSTEventSinkTESQuestInitEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_TESQuestInitEvent
 
-// @f4 0x14043c3f0
+// @f4 0x14043c3f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESQuestStageEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
@@ -9073,7 +9073,7 @@ uint32_t Find_TESQuestStageEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStageEven
 }
 }   // namespace ns_Find_TESQuestStageEvent_ArrayEqualFunctor
 
-// @f4 0x14043c440
+// @f4 0x14043c440  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESQuestStageEvent {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
@@ -9095,7 +9095,7 @@ uint32_t Find_BSTEventSink_TESQuestStageEvent(BSTEventSinkTESQuestStageEventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_TESQuestStageEvent
 
-// @f4 0x14043c490
+// @f4 0x14043c490  bscore/bstarrayalg.h:197
 namespace ns_Find_TESQuestStageItemDoneEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
@@ -9122,7 +9122,7 @@ uint32_t Find_TESQuestStageItemDoneEvent_ArrayEqualFunctor(BSTEventSinkTESQuestS
 }
 }   // namespace ns_Find_TESQuestStageItemDoneEvent_ArrayEqualFunctor
 
-// @f4 0x14043c4e0
+// @f4 0x14043c4e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
@@ -9144,7 +9144,7 @@ uint32_t Find_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageI
 }
 }   // namespace ns_Find_BSTEventSink_TESQuestStageItemDoneEvent
 
-// @f4 0x14043c530
+// @f4 0x14043c530  bscore/bstarrayalg.h:197
 namespace ns_Find_TESQuestStartStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
@@ -9171,7 +9171,7 @@ uint32_t Find_TESQuestStartStopEvent_ArrayEqualFunctor(BSTEventSinkTESQuestStart
 }
 }   // namespace ns_Find_TESQuestStartStopEvent_ArrayEqualFunctor
 
-// @f4 0x14043c580
+// @f4 0x14043c580  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
@@ -9193,7 +9193,7 @@ uint32_t Find_BSTEventSink_TESQuestStartStopEvent(BSTEventSinkTESQuestStartStopE
 }
 }   // namespace ns_Find_BSTEventSink_TESQuestStartStopEvent
 
-// @f4 0x14043c5d0
+// @f4 0x14043c5d0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESResetEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
@@ -9220,7 +9220,7 @@ uint32_t Find_TESResetEvent_ArrayEqualFunctor(BSTEventSinkTESResetEventPtrArray&
 }
 }   // namespace ns_Find_TESResetEvent_ArrayEqualFunctor
 
-// @f4 0x14043c620
+// @f4 0x14043c620  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESResetEvent {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
@@ -9242,7 +9242,7 @@ uint32_t Find_BSTEventSink_TESResetEvent(BSTEventSinkTESResetEventPtrArray& arAr
 }
 }   // namespace ns_Find_BSTEventSink_TESResetEvent
 
-// @f4 0x14043c670
+// @f4 0x14043c670  bscore/bstarrayalg.h:197
 namespace ns_Find_TESResolveNPCTemplatesEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
@@ -9269,7 +9269,7 @@ uint32_t Find_TESResolveNPCTemplatesEvent_ArrayEqualFunctor(BSTEventSinkTESResol
 }
 }   // namespace ns_Find_TESResolveNPCTemplatesEvent_ArrayEqualFunctor
 
-// @f4 0x14043c6c0
+// @f4 0x14043c6c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
@@ -9291,7 +9291,7 @@ uint32_t Find_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPC
 }
 }   // namespace ns_Find_BSTEventSink_TESResolveNPCTemplatesEvent
 
-// @f4 0x14043c710
+// @f4 0x14043c710  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSceneActionEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
@@ -9318,7 +9318,7 @@ uint32_t Find_TESSceneActionEvent_ArrayEqualFunctor(BSTEventSinkTESSceneActionEv
 }
 }   // namespace ns_Find_TESSceneActionEvent_ArrayEqualFunctor
 
-// @f4 0x14043c760
+// @f4 0x14043c760  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
@@ -9340,7 +9340,7 @@ uint32_t Find_BSTEventSink_TESSceneActionEvent(BSTEventSinkTESSceneActionEventPt
 }
 }   // namespace ns_Find_BSTEventSink_TESSceneActionEvent
 
-// @f4 0x14043c7b0
+// @f4 0x14043c7b0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSceneEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
@@ -9367,7 +9367,7 @@ uint32_t Find_TESSceneEvent_ArrayEqualFunctor(BSTEventSinkTESSceneEventPtrArray&
 }
 }   // namespace ns_Find_TESSceneEvent_ArrayEqualFunctor
 
-// @f4 0x14043c800
+// @f4 0x14043c800  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSceneEvent {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
@@ -9389,7 +9389,7 @@ uint32_t Find_BSTEventSink_TESSceneEvent(BSTEventSinkTESSceneEventPtrArray& arAr
 }
 }   // namespace ns_Find_BSTEventSink_TESSceneEvent
 
-// @f4 0x14043c850
+// @f4 0x14043c850  bscore/bstarrayalg.h:197
 namespace ns_Find_TESScenePhaseEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
@@ -9416,7 +9416,7 @@ uint32_t Find_TESScenePhaseEvent_ArrayEqualFunctor(BSTEventSinkTESScenePhaseEven
 }
 }   // namespace ns_Find_TESScenePhaseEvent_ArrayEqualFunctor
 
-// @f4 0x14043c8a0
+// @f4 0x14043c8a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESScenePhaseEvent {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
@@ -9438,7 +9438,7 @@ uint32_t Find_BSTEventSink_TESScenePhaseEvent(BSTEventSinkTESScenePhaseEventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_TESScenePhaseEvent
 
-// @f4 0x14043c8f0
+// @f4 0x14043c8f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSellEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
@@ -9465,7 +9465,7 @@ uint32_t Find_TESSellEvent_ArrayEqualFunctor(BSTEventSinkTESSellEventPtrArray& a
 }
 }   // namespace ns_Find_TESSellEvent_ArrayEqualFunctor
 
-// @f4 0x14043c940
+// @f4 0x14043c940  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSellEvent {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
@@ -9487,7 +9487,7 @@ uint32_t Find_BSTEventSink_TESSellEvent(BSTEventSinkTESSellEventPtrArray& arArra
 }
 }   // namespace ns_Find_BSTEventSink_TESSellEvent
 
-// @f4 0x14043c990
+// @f4 0x14043c990  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSleepStartEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
@@ -9514,7 +9514,7 @@ uint32_t Find_TESSleepStartEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStartEven
 }
 }   // namespace ns_Find_TESSleepStartEvent_ArrayEqualFunctor
 
-// @f4 0x14043c9e0
+// @f4 0x14043c9e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSleepStartEvent {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
@@ -9536,7 +9536,7 @@ uint32_t Find_BSTEventSink_TESSleepStartEvent(BSTEventSinkTESSleepStartEventPtrA
 }
 }   // namespace ns_Find_BSTEventSink_TESSleepStartEvent
 
-// @f4 0x14043ca30
+// @f4 0x14043ca30  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSleepStopEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
@@ -9563,7 +9563,7 @@ uint32_t Find_TESSleepStopEvent_ArrayEqualFunctor(BSTEventSinkTESSleepStopEventP
 }
 }   // namespace ns_Find_TESSleepStopEvent_ArrayEqualFunctor
 
-// @f4 0x14043ca80
+// @f4 0x14043ca80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSleepStopEvent {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
@@ -9585,7 +9585,7 @@ uint32_t Find_BSTEventSink_TESSleepStopEvent(BSTEventSinkTESSleepStopEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_TESSleepStopEvent
 
-// @f4 0x14043cad0
+// @f4 0x14043cad0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSpellCastEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
@@ -9612,7 +9612,7 @@ uint32_t Find_TESSpellCastEvent_ArrayEqualFunctor(BSTEventSinkTESSpellCastEventP
 }
 }   // namespace ns_Find_TESSpellCastEvent_ArrayEqualFunctor
 
-// @f4 0x14043cb20
+// @f4 0x14043cb20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSpellCastEvent {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
@@ -9634,7 +9634,7 @@ uint32_t Find_BSTEventSink_TESSpellCastEvent(BSTEventSinkTESSpellCastEventPtrArr
 }
 }   // namespace ns_Find_BSTEventSink_TESSpellCastEvent
 
-// @f4 0x14043cb70
+// @f4 0x14043cb70  bscore/bstarrayalg.h:197
 namespace ns_Find_TESSwitchRaceCompleteEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
@@ -9661,7 +9661,7 @@ uint32_t Find_TESSwitchRaceCompleteEvent_ArrayEqualFunctor(BSTEventSinkTESSwitch
 }
 }   // namespace ns_Find_TESSwitchRaceCompleteEvent_ArrayEqualFunctor
 
-// @f4 0x14043cbc0
+// @f4 0x14043cbc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
@@ -9683,7 +9683,7 @@ uint32_t Find_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceC
 }
 }   // namespace ns_Find_BSTEventSink_TESSwitchRaceCompleteEvent
 
-// @f4 0x14043cc10
+// @f4 0x14043cc10  bscore/bstarrayalg.h:197
 namespace ns_Find_TESTopicInfoEvent_ArrayEqualFunctor {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 
@@ -9710,7 +9710,7 @@ uint32_t Find_TESTopicInfoEvent_ArrayEqualFunctor(BSTEventSinkTESTopicInfoEventP
 }
 }   // namespace ns_Find_TESTopicInfoEvent_ArrayEqualFunctor
 
-// @f4 0x14043cc60
+// @f4 0x14043cc60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TESTopicInfoEvent {
 struct BSTEventSinkTESTopicInfoEvent;  // BSTEventSink<TESTopicInfoEvent>
 

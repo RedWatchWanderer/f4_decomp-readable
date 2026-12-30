@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 
-// @f4 0x1428ddfd0
+// @f4 0x1428ddfd0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:231
 namespace ns_BSDFPrePassShaderMacros_Get {
 // One preprocessor define handed to the shader compiler: a name and its value, the list ending with an
 // all-null entry.
@@ -274,7 +274,7 @@ ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* a
 }
 }   // namespace ns_BSDFPrePassShaderMacros_Get
 
-// @f4 0x1428de4c0
+// @f4 0x1428de4c0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:390
 uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
 {
     flags &= 0xffff2fff;
@@ -283,7 +283,7 @@ uint32_t BSDFPrePassShaderMacros_GetVertexShaderID(uint32_t flags)
     return flags;
 }
 
-// @f4 0x1428de4f0
+// @f4 0x1428de4f0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:406
 uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
 {
     if ((flags & 0x10000) && (flags & 0x800))
@@ -293,7 +293,7 @@ uint32_t BSDFPrePassShaderMacros_GetHullShaderID(uint32_t flags)
     return 0;
 }
 
-// @f4 0x1428de520
+// @f4 0x1428de520  bsshader/shaders/BSDFPrePassShaderCommon.cpp:422
 uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
 {
     if ((flags & 0x10000) && (flags & 0x800))
@@ -303,13 +303,13 @@ uint32_t BSDFPrePassShaderMacros_GetDomainShaderID(uint32_t flags)
     return 0;
 }
 
-// @f4 0x1428de550
+// @f4 0x1428de550  bsshader/shaders/BSDFPrePassShaderCommon.cpp:438
 uint32_t BSDFPrePassShaderMacros_GetPixelShaderID(uint32_t value)
 {
     return value & 0xffffefe7;
 }
 
-// @f4 0x1428de560
+// @f4 0x1428de560  bsshader/shaders/BSDFPrePassShaderCommon.cpp:449
 // Reports a zero result for a lookup that found nothing.
 int BSDFPrePassShaderMacros_GetShaderVersion(int handle)
 {
@@ -317,7 +317,7 @@ int BSDFPrePassShaderMacros_GetShaderVersion(int handle)
     return 0;
 }
 
-// @f4 0x1428de570
+// @f4 0x1428de570  bsshader/shaders/BSDFPrePassShaderCommon.cpp:325
 extern unsigned char buffer_BSDFPrePassShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -327,7 +327,7 @@ void* BSDFPrePassShaderCommon_lambda_6a812fae_operator_call()
     return buffer_BSDFPrePassShaderCommon;
 }
 
-// @f4 0x1428de5b0
+// @f4 0x1428de5b0  bsshader/shaders/BSDFPrePassShaderCommon.cpp:329
 extern unsigned char buffer_BSDFPrePassShaderCommon[];
 void snprintf_s_20(void*, int, const char*, int);
 
@@ -337,7 +337,7 @@ void* BSDFPrePassShaderCommon_lambda_6a812fae_helper_func_cdecl()
     return buffer_BSDFPrePassShaderCommon;
 }
 
-// @f4 0x1428de600
+// @f4 0x1428de600  VC/stdio.h:305
 // Formats into a 20-character buffer.
 int snprintf_s_20(char* buffer, size_t count, const char* format, ...)
 {

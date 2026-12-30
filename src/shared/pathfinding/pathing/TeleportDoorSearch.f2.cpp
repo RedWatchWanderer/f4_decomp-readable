@@ -1,7 +1,7 @@
 // Functions of shared/pathfinding/pathing/TeleportDoorSearch in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14077d800
+// @f4 0x14077d800  bspathfinding/astarsearch.h:610
 unsigned char BSTBTreePolicy_GetAtImpl_ParentSpaceNode(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_ParentSpaceNode(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(__int64, __int64, __int64);
@@ -67,7 +67,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     return result;
 }
 
-// @f4 0x14077f100
+// @f4 0x14077f100  bspathfinding/astarsearch.h:521
 struct Node {
     float f00;
     float f04;

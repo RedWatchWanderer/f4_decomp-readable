@@ -8,7 +8,7 @@
 #include "NiObjectNET.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c2b8c0
+// @f4 0x141c2b8c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:147
 namespace ns_BSBlendTreadTransfInterpolator_StoreSingleValue {
 extern const float NiBlendInterpolator_INVALID_TIME;
 extern const float real_ff7fffff;
@@ -60,7 +60,7 @@ bool BSBlendTreadTransfInterpolator::StoreSingleValue(float fTime, NiObjectNET* 
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_StoreSingleValue
 
-// @f4 0x141c2ba20
+// @f4 0x141c2ba20  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:190
 #pragma push_macro("VF")
 namespace ns_BSBlendTreadTransfInterpolator_BlendValues {
 
@@ -175,7 +175,7 @@ bool BSBlendTreadTransfInterpolator::BlendValues(float fTime, NiObjectNET *pkInt
 }   // namespace ns_BSBlendTreadTransfInterpolator_BlendValues
 #pragma pop_macro("VF")
 
-// @f4 0x142af1060
+// @f4 0x142af1060  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator;
@@ -191,7 +191,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator()
     ISQRT_ADDITIVE_CONSTANT_BSBlendTreadTransfInterpolator = result;
 }
 
-// @f4 0x142af1080
+// @f4 0x142af1080  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

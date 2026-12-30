@@ -27,7 +27,7 @@
 #include "enums/ACQUIRE_TYPE.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
-// @f4 0x140e6eaf0
+// @f4 0x140e6eaf0  game/ai/AIProcess_MiddleHigh.cpp:703
 namespace ns_EquippedWeaponData_ctor_Actor {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -315,7 +315,7 @@ EquippedWeaponData::EquippedWeaponData(Actor* apActor, const BGSObjectInstanceT<
 }
 }   // namespace ns_EquippedWeaponData_ctor_Actor
 
-// @f4 0x140e7b990
+// @f4 0x140e7b990  game/ai/AIProcess_MiddleHigh.cpp:7355
 namespace ns_AIProcess_EvaluateOrderAcquireList_MiddleHigh {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -613,7 +613,7 @@ void AIProcess::EvaluateOrderAcquireList_MiddleHigh(EvaluateForAcquire_Results& 
 }
 }   // namespace ns_AIProcess_EvaluateOrderAcquireList_MiddleHigh
 
-// @f4 0x140e81200
+// @f4 0x140e81200  game/ai/AIProcess_MiddleHigh.cpp:8157
 namespace ns_AIProcess_ProcessAcquire_MiddleHigh {
 // src: PC_PDB_2019 0x140e81200
 

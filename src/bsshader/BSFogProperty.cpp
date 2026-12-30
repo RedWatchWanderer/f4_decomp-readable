@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x14289a650
+// @f4 0x14289a650  bsshader/BSFogProperty.cpp:86
 namespace ns_BSFogProperty_CreateClone {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -36,7 +36,7 @@ NiObject* BSFogProperty::BSFogProperty_CreateClone(void* arCloneData) {
 }
 }   // namespace ns_BSFogProperty_CreateClone
 
-// @f4 0x14289a6f0
+// @f4 0x14289a6f0  bsshader/BSFogProperty.cpp:35
 namespace ns_BSFogProperty_ctor {
 struct BSFogProperty;
 
@@ -82,7 +82,7 @@ void* BSFogProperty_ctor(BSFogProperty* apArg1)
 }
 }   // namespace ns_BSFogProperty_ctor
 
-// @f4 0x14289a7b0
+// @f4 0x14289a7b0  bsshader/BSFogProperty.cpp:57
 namespace ns_BSFogProperty_SetDepth {
 struct BSFogProperty;
 
@@ -101,7 +101,7 @@ void BSFogProperty::SetDepth(float afDepth)
 }
 }   // namespace ns_BSFogProperty_SetDepth
 
-// @f4 0x14289a7e0
+// @f4 0x14289a7e0  bsshader/BSFogProperty.cpp:106
 // Always false (a trivial override).
 bool BSFogProperty_GetFog()
 {
@@ -140,7 +140,7 @@ void* BSFogProperty::BSFogProperty_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_BSFogProperty_scalar_deleting_dtor
 
-// @f4 0x14289a850
+// @f4 0x14289a850  bsshader/BSFogProperty.h:49
 class NiRTTI;
 class BSFogProperty;
 extern const NiRTTI BSFogProperty_ms_RTTI;
@@ -151,7 +151,7 @@ const NiRTTI* BSFogProperty_GetRTTI(const BSFogProperty*)
     return &BSFogProperty_ms_RTTI;
 }
 
-// @f4 0x142b4f500
+// @f4 0x142b4f500  bsshader/BSFogProperty.cpp:25
 namespace ns_init_BSFogProperty_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

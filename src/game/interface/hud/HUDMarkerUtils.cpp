@@ -19,7 +19,7 @@
 #include "TESForm.h"
 #include "types/BGSBaseAlias.h"
 
-// @f4 0x140a3bcd0
+// @f4 0x140a3bcd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerUtils_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -33,7 +33,7 @@ bool HUDMarkerUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_HUDMarkerUtils_lambda_3917b636_operator_call
 
-// @f4 0x140a3bd20
+// @f4 0x140a3bd20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerUtils_lambda_4b841932_operator_call {
 struct QueuedEntry {
     char pad0[0xc];
@@ -71,7 +71,7 @@ bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedE
 }
 }   // namespace ns_HUDMarkerUtils_lambda_4b841932_operator_call
 
-// @f4 0x140a3bd70
+// @f4 0x140a3bd70  game/interface/hud/HUDMarkerUtils.cpp:211
 class ModeSource;
 
 extern ModeSource* pPlayer_2;  // the object asked
@@ -89,7 +89,7 @@ float HUDMarkerUtils_GetLocationMaxDistance()
     return fHUDCompassLocationMaxDist_uValue_str;
 }
 
-// @f4 0x140a3bdb0
+// @f4 0x140a3bdb0  game/interface/hud/HUDMarkerUtils.cpp:218
 namespace ns_HUDMarkerUtils_GetHostileEnemyMaxDistance {
 // src: PC_PDB_2019 0x140a3bdb0 (HUDMarkerUtils::GetHostileEnemyMaxDistance, Game/Interface/HUD/HUDMarkerUtils.cpp)
 // How far away hostile enemies show on the compass: the player's Perception scaled by the compass game settings
@@ -161,7 +161,7 @@ float HUDMarkerUtils::GetHostileEnemyMaxDistance()
 }
 }   // namespace ns_HUDMarkerUtils_GetHostileEnemyMaxDistance
 
-// @f4 0x140a3bff0
+// @f4 0x140a3bff0  game/interface/hud/HUDMarkerUtils.cpp:57
 namespace ns_CalculateCompassMarkersFunctor_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -196,7 +196,7 @@ Node::Node() : head(0), self(this), f10(0), f18(0), f20(0), f28(0), f30(0), size
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_ctor
 
-// @f4 0x140a3c150
+// @f4 0x140a3c150  game/interface/hud/HUDMarkerUtils.cpp:76
 namespace ns_CalculateCompassMarkersFunctor_operator_call {
 // addr: 0x140a3c150
 // src: PC_PDB_2019 0x140a3c150
@@ -294,7 +294,7 @@ LocalForEachResult LocalCalculateCompassMarkersFunctor::CalculateCompassMarkersF
 }
 }   // namespace ns_CalculateCompassMarkersFunctor_operator_call
 
-// @f4 0x140a3c910
+// @f4 0x140a3c910  game/interface/hud/HUDMarkerUtils.cpp:258
 struct Page
 {
     char data[0xa80];
@@ -368,7 +368,7 @@ void CalculateCompassMarkersFunctor::ClearParamList()
     HUDMarkerDataA.cursor = 0;
 }
 
-// @f4 0x140a3c9d0
+// @f4 0x140a3c9d0  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -395,7 +395,7 @@ uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObj
     return 1;
 }
 
-// @f4 0x140a3ca00
+// @f4 0x140a3ca00  shared/tesforms/character/BGSBaseAlias.h:166
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -407,7 +407,7 @@ uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(BGSBaseAlias* object)
     return 1;
 }
 
-// @f4 0x140a3cd00
+// @f4 0x140a3cd00  game/interface/hud/HUDMarkerUtils.cpp:232
 namespace ns_HUDMarkerUtils_lambda_67e68ebd_operator_call {
 
 // The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
@@ -489,7 +489,7 @@ uint32_t CollectFunctor::HUDMarkerUtils_lambda_67e68ebd_operator_call(const Obje
 }
 }   // namespace ns_HUDMarkerUtils_lambda_67e68ebd_operator_call
 
-// @f4 0x140a3cdd0
+// @f4 0x140a3cdd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerUtils_lambda_5b45d9f5_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -503,7 +503,7 @@ bool HUDMarkerUtils_lambda_5b45d9f5_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_HUDMarkerUtils_lambda_5b45d9f5_operator_call
 
-// @f4 0x140a3ce50
+// @f4 0x140a3ce50  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -515,7 +515,7 @@ bool HUDMarkerUtils_lambda_5c9cb2ab_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x140a3cee0
+// @f4 0x140a3cee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -528,7 +528,7 @@ bool HUDMarkerUtils_lambda_82d2024c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDMarkerUtils_lambda_82d2024c_operator_call
 
-// @f4 0x140a3cf00
+// @f4 0x140a3cf00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -538,7 +538,7 @@ bool HUDMarkerUtils_lambda_82d2024c_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140a3cf50
+// @f4 0x140a3cf50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerUtils_lambda_ad717e75_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -565,7 +565,7 @@ bool HUDMarkerUtils_lambda_ad717e75_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_HUDMarkerUtils_lambda_ad717e75_operator_call
 
-// @f4 0x140a3cfa0
+// @f4 0x140a3cfa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDMarkerUtils_lambda_ad717e75_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -585,7 +585,7 @@ bool HUDMarkerUtils_lambda_ad717e75_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_HUDMarkerUtils_lambda_ad717e75_helper_func_cdecl
 
-// @f4 0x140a3d000
+// @f4 0x140a3d000  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_CompassLocationComparator {
 class CompassLocationComparator;
 extern int CompassLocationComparator_operator_call(CompassLocationComparator const* self, unsigned int auiIndex1, unsigned int auiIndex2);
@@ -632,7 +632,7 @@ unsigned ArrayPartitionRecursive<unsigned, CompassLocationComparator, BSTArrayHe
 }
 }   // namespace ns_ArrayPartitionRecursive_CompassLocationComparator
 
-// @f4 0x140a3d0f0
+// @f4 0x140a3d0f0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_CompassLocationComparator {
 // BSTArray<T, BSTArrayHeapAllocator> with 8-byte items.
 struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -654,7 +654,7 @@ void ArrayQuickSortRecursive_CompassLocationComparator(SortableArray* arArray, v
 }
 }   // namespace ns_ArrayQuickSortRecursive_CompassLocationComparator
 
-// @f4 0x140a3d180
+// @f4 0x140a3d180  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_e16ddf27 {
 extern "C" int HUDMarkerUtils_lambda_e16ddf27_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -728,7 +728,7 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_e16ddf27
 
-// @f4 0x140a3d2f0
+// @f4 0x140a3d2f0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_lambda_67e68ebd {
 class Visitor
 {
@@ -762,7 +762,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_67e68ebd(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_67e68ebd
 
-// @f4 0x140a3d370
+// @f4 0x140a3d370  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_a1f1457e {
 class WalkedElement;
 
@@ -793,7 +793,7 @@ uint32_t BSTArray_ForEach_lambda_a1f1457e(WalkedElementArray* array, ElementWalk
 }
 }   // namespace ns_BSTArray_ForEach_lambda_a1f1457e
 
-// @f4 0x140a3d3e0
+// @f4 0x140a3d3e0  game/ai/PlayerCharacter.h:728
 namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -839,7 +839,7 @@ void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 }
 }   // namespace ns_PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd
 
-// @f4 0x140a3d470
+// @f4 0x140a3d470  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CompassLocationComparator(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -859,7 +859,7 @@ void QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator(Coun
     }
 }
 
-// @f4 0x140a3d540
+// @f4 0x140a3d540  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor {
 struct Slot {
     uint64_t f0, f1, f2, f3, f4, f5, f6;
@@ -928,7 +928,7 @@ void LocalBlockQueue::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dt
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor
 
-// @f4 0x140a3d640
+// @f4 0x140a3d640  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add {
 struct Block {
     uint32_t a;
@@ -978,7 +978,7 @@ int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self,
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add
 
-// @f4 0x140a3d6d0
+// @f4 0x140a3d6d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Clear {
 struct QueueElem {
     uint64_t payload[7];
@@ -1048,7 +1048,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Clear
 
-// @f4 0x140a3d800
+// @f4 0x140a3d800  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront {
 struct QueueRecord
 {
@@ -1119,7 +1119,7 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(PagedQue
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront
 
-// @f4 0x140a3d970
+// @f4 0x140a3d970  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
@@ -1156,7 +1156,7 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(Queu
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage
 
-// @f4 0x140a3d9f0
+// @f4 0x140a3d9f0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve {
 struct Record
 {
@@ -1214,7 +1214,7 @@ Record* RecordPool::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Rese
 }
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve
 
-// @f4 0x142a7a8f0
+// @f4 0x142a7a8f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils();
@@ -1234,7 +1234,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMar
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils
 
-// @f4 0x142a7a920
+// @f4 0x142a7a920  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1243,7 +1243,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7a930
+// @f4 0x142a7a930  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1257,7 +1257,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a7a980
+// @f4 0x142a7a980  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils;
 
@@ -1266,7 +1266,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtil
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils);
 }
 
-// @f4 0x142a7a990
+// @f4 0x142a7a990  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils;
@@ -1277,7 +1277,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils
 
-// @f4 0x142a7a9a0
+// @f4 0x142a7a9a0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils;
 
@@ -1286,7 +1286,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils);
 }
 
-// @f4 0x142a7a9b0
+// @f4 0x142a7a9b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDMarkerUtils {
 extern float DEG_1_HUDMarkerUtils;
 extern float real_41700000;
@@ -1298,7 +1298,7 @@ void init_DEG_15_HUDMarkerUtils()
 }
 }   // namespace ns_init_DEG_15_HUDMarkerUtils
 
-// @f4 0x142a7a9d0
+// @f4 0x142a7a9d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDMarkerUtils;
 extern float DEG_1_HUDMarkerUtils;
 
@@ -1307,7 +1307,7 @@ void init_DEG_1_HUDMarkerUtils()
     DEG_1_HUDMarkerUtils = DEG_TO_RAD_HUDMarkerUtils;
 }
 
-// @f4 0x142a7a9f0
+// @f4 0x142a7a9f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDMarkerUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1316,7 +1316,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDMarkerUtils, 0);
 }
 
-// @f4 0x142a7aa00
+// @f4 0x142a7aa00  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_HUDMarkerUtils;
 extern float fBS2HkScaleSC_HUDMarkerUtils;
 
@@ -1326,7 +1326,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils()
     return 1.0f / fHk2BSScaleSC_HUDMarkerUtils;
 }
 
-// @f4 0x142a7aa20
+// @f4 0x142a7aa20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils {
 extern float DEG_15_HUDMarkerUtils;
 extern float fMaxAngleToConsiderForwardC_HUDMarkerUtils;
@@ -1337,7 +1337,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDMarkerUtils
 
-// @f4 0x142a7aa40
+// @f4 0x142a7aa40  bspathfinding/MovementDefines.h:205
 extern float DEG_1_HUDMarkerUtils;
 extern float fSmallAngleS_HUDMarkerUtils;
 
@@ -1346,7 +1346,7 @@ void init_Movement_Constants_fSmallAngleS_HUDMarkerUtils()
     fSmallAngleS_HUDMarkerUtils = DEG_1_HUDMarkerUtils;
 }
 
-// @f4 0x142a7aa60
+// @f4 0x142a7aa60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils {
 extern float DEG_1_HUDMarkerUtils;
 extern float fSmallAngleSpeedS_HUDMarkerUtils;
@@ -1357,7 +1357,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDMarkerUtils
 
-// @f4 0x142a7aa80
+// @f4 0x142a7aa80  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_HUDMarkerUtils;
 extern float vBS2HkScaleSC_HUDMarkerUtils;
 extern float vBS2HkScaleSC_m128_f32_1_HUDMarkerUtils;
@@ -1370,7 +1370,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDMarkerUtils()
 	vBS2HkScaleSC_m128_f32_2_HUDMarkerUtils = fBS2HkScaleSC_HUDMarkerUtils;
 }
 
-// @f4 0x142a7aab0
+// @f4 0x142a7aab0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDMarkerUtils {
 extern float fHk2BSScaleSC_HUDMarkerUtils;
 extern float vHk2BSScaleSC_HUDMarkerUtils;

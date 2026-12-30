@@ -13,7 +13,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141897210
+// @f4 0x141897210  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:49
 namespace ns_hkBufferedStreamWriter_ctor_hkBool {
 void hkString_memSet(void* dst, int value, int size) throw();
 
@@ -52,7 +52,7 @@ hkBufferedStreamWriter::hkBufferedStreamWriter(void* mem, int memSize, hkBool me
 }
 }   // namespace ns_hkBufferedStreamWriter_ctor_hkBool
 
-// @f4 0x141897270
+// @f4 0x141897270  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:57
 namespace ns_hkBufferedStreamWriter_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -133,7 +133,7 @@ hkBufferedStreamWriter::~hkBufferedStreamWriter() throw()
 }
 }   // namespace ns_hkBufferedStreamWriter_dtor
 
-// @f4 0x141897310
+// @f4 0x141897310  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:94
 struct Object
 {
     uint8_t unk00[0x18];
@@ -169,7 +169,7 @@ int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* source, int size
     return size;
 }
 
-// @f4 0x1418973c0
+// @f4 0x1418973c0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:122
 namespace ns_hkBufferedStreamWriter_flush {
 class hkClass;
 
@@ -203,7 +203,7 @@ void hkBufferedStreamWriter::flush()
 }
 }   // namespace ns_hkBufferedStreamWriter_flush
 
-// @f4 0x1418973f0
+// @f4 0x1418973f0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:131
 namespace ns_hkBufferedStreamWriter_isOk {
 struct hkStreamWriter
 {
@@ -247,7 +247,7 @@ uint8_t* hkBufferedStreamWriter_isOk(Container* container, uint8_t* result)
 }
 }   // namespace ns_hkBufferedStreamWriter_isOk
 
-// @f4 0x141897450
+// @f4 0x141897450  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:138
 namespace ns_hkBufferedStreamWriter_seekTellSupported {
 struct Provider
 {
@@ -291,7 +291,7 @@ bool* hkBufferedStreamWriter_seekTellSupported(Holder* holder, bool* result)
 }
 }   // namespace ns_hkBufferedStreamWriter_seekTellSupported
 
-// @f4 0x1418974a0
+// @f4 0x1418974a0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:145
 namespace ns_hkBufferedStreamWriter_seek {
 // hkBufferedStreamWriter_seek: 155 bytes, hkBufferedStreamWriter, virtual function slot 8.
 // Real name (PC_PDB_2019): hkBufferedStreamWriter::seek
@@ -367,7 +367,7 @@ hkResult hkBufferedStreamWriter::seek(int relOffset, SeekWhence whence)
 }
 }   // namespace ns_hkBufferedStreamWriter_seek
 
-// @f4 0x141897550
+// @f4 0x141897550  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:185
 struct VirtualSource
 {
     virtual void unk00() = 0;
@@ -404,14 +404,14 @@ int32_t hkBufferedStreamWriter_tell(Owner* owner)
     return owner->value + delta;
 }
 
-// @f4 0x141897590
+// @f4 0x141897590  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:195
 unsigned char* hkBufferedStreamWriter_isBuffered(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x1418975a0
+// @f4 0x1418975a0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:70
 // Push the accumulated write buffer out through the wrapped stream. The buffer is handed to the
 // stream in chunks, each chunk starting where the previous write stopped, until the whole buffer
 // has been accepted. A write that accepts nothing stops the flush and reports the partial count
@@ -454,7 +454,7 @@ int hkBufferedStreamWriter::flushBuffer() {
     return 0;
 }
 
-// @f4 0x141897610
+// @f4 0x141897610  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -498,7 +498,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkBufferedStreamWriter_scalar_deleting_dtor
 
-// @f4 0x1418976c0
+// @f4 0x1418976c0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.h:55
 extern unsigned char hkBufferedStreamWriterClass[];
 
 void* hkBufferedStreamWriter_getClassType()
@@ -506,7 +506,7 @@ void* hkBufferedStreamWriter_getClassType()
     return hkBufferedStreamWriterClass;
 }
 
-// @f4 0x142ae21d0
+// @f4 0x142ae21d0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:25
 extern unsigned char hkBufferedStreamWriterClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);

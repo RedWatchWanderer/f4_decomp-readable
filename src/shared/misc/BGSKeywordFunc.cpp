@@ -25,7 +25,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x1401b14f0
+// @f4 0x1401b14f0  shared/misc/BGSKeywordFunc.cpp:47
 namespace ns_BGSKeywordFunc_RemapNode {
 struct FixedNodeName
 {
@@ -103,7 +103,7 @@ void BGSKeywordFunc_RemapNode(KeywordFunctionParameters* nodes)
 }
 }   // namespace ns_BGSKeywordFunc_RemapNode
 
-// @f4 0x1401b15e0
+// @f4 0x1401b15e0  shared/misc/BGSKeywordFunc.cpp:69
 namespace ns_BGSKeywordFunc_lambda_dc1c99ae_operator_call {
 class BSFixedString
 {
@@ -270,7 +270,7 @@ int lambda_dc1c99aed9882c89044fb1299498e518::operator()(NiAVObject* apObject) co
 }
 }   // namespace ns_BGSKeywordFunc_lambda_dc1c99ae_operator_call
 
-// @f4 0x1401b17f0
+// @f4 0x1401b17f0  shared/misc/BGSKeywordFunc.cpp:134
 namespace ns_BGSKeywordFunc_RegisterFunctions {
 // src: PDB 1.10.155 BGSKeywordFunc::RegisterFunctions
 // Registers the "remapNode" function in the global keyword scatter table once.
@@ -314,7 +314,7 @@ void BGSKeywordFunc_RegisterFunctions()
 }
 }   // namespace ns_BGSKeywordFunc_RegisterFunctions
 
-// @f4 0x1401b18d0
+// @f4 0x1401b18d0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc {
 struct Object;
 
@@ -370,7 +370,7 @@ bool ObjectTable::BSTScatterTableKernel_GetAt_BGSKeywordFunc(HashEntry* apTable,
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc
 
-// @f4 0x1401b1940
+// @f4 0x1401b1940  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSKeywordFunc {
 struct Slot {
     void* field_00;
@@ -427,7 +427,7 @@ void BSTScatterTableBase_KillTable_BGSKeywordFunc(Container* container, void (*a
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSKeywordFunc
 
-// @f4 0x1401b1a00
+// @f4 0x1401b1a00  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeywordFunc {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -525,7 +525,7 @@ bool ScatterTable_1401b1a00::BSTScatterTableKernel_SetAt_BGSKeywordFunc(ScatterE
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeywordFunc
 
-// @f4 0x1401b1b70
+// @f4 0x1401b1b70  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc {
 struct EntryValue;
 struct InsertResult;
@@ -562,7 +562,7 @@ void HashTable::BSTScatterTableBase_SetAtImpl_BGSKeywordFunc(const uint64_t* aKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc
 
-// @f4 0x1401b1c00
+// @f4 0x1401b1c00  bsmain/bsnodevisitation.h:468
 namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae {
 class NiNode;
 
@@ -876,7 +876,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae
 
-// @f4 0x1401b1e70
+// @f4 0x1401b1e70  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSFixedString_ctor_BGSKeywordFunc {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls1401b1e70 {
@@ -902,7 +902,7 @@ Cls1401b1e70* Cls1401b1e70::BSScrapArray_BSFixedString_ctor_BGSKeywordFunc()
 }
 }   // namespace ns_BSScrapArray_BSFixedString_ctor_BGSKeywordFunc
 
-// @f4 0x1401b1ea0
+// @f4 0x1401b1ea0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_BGSKeywordFunc {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls1401b1ea0 {
@@ -928,7 +928,7 @@ Cls1401b1ea0* Cls1401b1ea0::BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_BG
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_BGSKeywordFunc
 
-// @f4 0x1401b1f70
+// @f4 0x1401b1f70  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSKeywordFunc {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -940,7 +940,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_BGSKeywordFunc(void* apArg1, void* aK
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSKeywordFunc
 
-// @f4 0x1401b1fa0
+// @f4 0x1401b1fa0  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -960,7 +960,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t a, const v
     return this;
 }
 
-// @f4 0x1401b2030
+// @f4 0x1401b2030  bshavok/BSConnectPoint.h:299
 namespace ns_BSConnectPoint_ChildOrigin_ctor {
 struct ChildOrigin;
 
@@ -991,7 +991,7 @@ ChildOrigin* BSConnectPoint_ChildOrigin_ctor(ChildOrigin* apThis)
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_ctor
 
-// @f4 0x1401b2070
+// @f4 0x1401b2070  shared/misc/BGSKeywordFunc.cpp:34
 namespace ns_BGSKeywordFunc_KeywordFunctionParameters_ctor {
 class NiAVObject;
 void BSTArrayBase_ctor(BSTArrayBase* base); // constructor
@@ -1030,7 +1030,7 @@ KeywordFunctionParameters* KeywordFunctionParameters::BGSKeywordFunc_KeywordFunc
 }
 }   // namespace ns_BGSKeywordFunc_KeywordFunctionParameters_ctor
 
-// @f4 0x1401b2100
+// @f4 0x1401b2100  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSKeywordFunc {
 
 struct TableEntryValue;
@@ -1103,7 +1103,7 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSKeywordFunc
 
-// @f4 0x1401b2210
+// @f4 0x1401b2210  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSConnectPoint {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1138,7 +1138,7 @@ extern "C" void BSTSmartPointer_dtor_BSConnectPoint(BSTSmartPointer_dtor_BSConne
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSConnectPoint
 
-// @f4 0x1401b2290
+// @f4 0x1401b2290  bshavok/BSConnectPoint.h:303
 namespace ns_BSConnectPoint_ChildOrigin_dtor {
 uint64_t NiExtraData_dtor(uint64_t);
 class NiRefObject {
@@ -1261,7 +1261,7 @@ void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1401b2510
+// @f4 0x1401b2510  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1303,7 +1303,7 @@ void* BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator::
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc
 
-// @f4 0x1401b2560
+// @f4 0x1401b2560  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc {
 // A keyword-handler callback. // src: PDB 1.10.155 (BGSKeywordFunc::KeywordFunctionParameters const &)
 typedef void (*KeywordFunctionFn)(const class KeywordFunctionParameters& params);
@@ -1333,7 +1333,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc(KeywordFnEntry* apEntry
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc
 
-// @f4 0x1401b25b0
+// @f4 0x1401b25b0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc {
 class MemoryManager;
 
@@ -1352,7 +1352,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc
 
-// @f4 0x1401b2660
+// @f4 0x1401b2660  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1382,7 +1382,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSKeywordFunc_2(TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc_2
 
-// @f4 0x1401b26c0
+// @f4 0x1401b26c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeywordFunc {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1422,7 +1422,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeywordFunc(HashMap* map, const uint64_t* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeywordFunc
 
-// @f4 0x1401b2770
+// @f4 0x1401b2770  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc {
 // BSTScatterTableEntry<BSFixedString, void_(*)(BGSKeywordFunc::KeywordFunctionParameters&)>: one slot of the hash table.
 struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry {
@@ -1460,7 +1460,7 @@ BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry* BSFixedStringVo
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc
 
-// @f4 0x1401b27d0
+// @f4 0x1401b27d0  bshavok/BSConnectPoint.h:292
 namespace ns_BSConnectPoint_ChildOrigin_GetRTTI {
 class NiObject;
 class NiRTTI;
@@ -1474,7 +1474,7 @@ extern "C" const NiRTTI* BSConnectPoint_ChildOrigin_GetRTTI(const NiObject*)
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_GetRTTI
 
-// @f4 0x1401b27e0
+// @f4 0x1401b27e0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1486,7 +1486,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc(void* rcx, 
     return rdx + (offset * 8);
 }
 
-// @f4 0x1401b2800
+// @f4 0x1401b2800  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1498,14 +1498,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeywordFunc_2(void* rcx
     return rdx + (offset * 8);
 }
 
-// @f4 0x1401b2820
+// @f4 0x1401b2820  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSKeywordFunc(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1401b2830
+// @f4 0x1401b2830  bshavok/BSConnectPoint.h:345
 struct BSConnectPoint_ChildOrigin_IncOrigin_Object
 {
     uint64_t      unk00;
@@ -1524,7 +1524,7 @@ void BSConnectPoint_ChildOrigin_IncOrigin_Owner::BSConnectPoint_ChildOrigin_IncO
         _InterlockedIncrement(&object->refCount);
 }
 
-// @f4 0x1401b2840
+// @f4 0x1401b2840  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -1547,20 +1547,20 @@ void BSTScatterTableKernel_InitializeTable_BGSKeywordFunc(ArrayObject* obj, void
     }
 }
 
-// @f4 0x1401b2860
+// @f4 0x1401b2860  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc()
 {
 }
 
-// @f4 0x1401b2870
+// @f4 0x1401b2870  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSKeywordFunc(void* self) { return self; }
 
-// @f4 0x1401b2880
+// @f4 0x1401b2880  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSKeywordFunc(void* self) { return self; }
 
-// @f4 0x1401b2890
+// @f4 0x1401b2890  bshavok/BSConnectPoint.h:204
 namespace ns_BSConnectPoint_Parent_QPos {
 struct Parent {
     uint64_t unk00;
@@ -1577,7 +1577,7 @@ void* Parent::QPos() {
 }
 }   // namespace ns_BSConnectPoint_Parent_QPos
 
-// @f4 0x1401b28a0
+// @f4 0x1401b28a0  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSKeywordFunc[];
@@ -1587,7 +1587,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeywordFunc()
     return BSTScatterTableKernel_deadbeef_BGSKeywordFunc;
 }
 
-// @f4 0x1401b28b0
+// @f4 0x1401b28b0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSKeywordFunc {
 struct UnkObject {
     uint64_t unk00;
@@ -1599,7 +1599,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSKeywordFunc(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSKeywordFunc
 
-// @f4 0x1401b28c0
+// @f4 0x1401b28c0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSKeywordFunc {
 struct UnkObject {
     uint64_t unk00;
@@ -1611,7 +1611,7 @@ void* BSTScatterTableEntry_QValue_BGSKeywordFunc(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSKeywordFunc
 
-// @f4 0x1401b28d0
+// @f4 0x1401b28d0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc {
 
 struct ScatterEntry
@@ -1685,7 +1685,7 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc
 
-// @f4 0x1401b29e0
+// @f4 0x1401b29e0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1716,7 +1716,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(P
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release
 
-// @f4 0x1401b2a70
+// @f4 0x1401b2a70  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1752,7 +1752,7 @@ bool BSTScatterTableKernel_SetAt_BGSKeywordFunc_2(HashTable* table, HashEntry* e
     return inserted;
 }
 
-// @f4 0x1401b2bc0
+// @f4 0x1401b2bc0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeywordFunc(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -1769,7 +1769,7 @@ void BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2(HashMap* map, void** aKey, v
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2
 
-// @f4 0x1401b2c50
+// @f4 0x1401b2c50  bshavok/BSConnectPoint.h:316
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1802,7 +1802,7 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
     *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
 }
 
-// @f4 0x1429af290
+// @f4 0x1429af290  shared/misc/BGSKeywordFunc.cpp:130
 extern uint8_t atexit_BGSKeywordFunc_Process3DFunctionsM;
 void* atexit_atonexit(void*);
 

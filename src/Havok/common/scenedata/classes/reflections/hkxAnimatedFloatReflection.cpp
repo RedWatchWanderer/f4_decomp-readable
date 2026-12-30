@@ -8,7 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141ab9340
+// @f4 0x141ab9340  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:71
 namespace ns_finishLoadedObjecthkxAnimatedFloat {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkxAnimatedFloat(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxAnimatedFloat
 
-// @f4 0x141ab9360
+// @f4 0x141ab9360  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedFloat {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkxAnimatedFloat(hkxAnimatedFloat* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedFloat
 
-// @f4 0x141ab9370
+// @f4 0x141ab9370  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:81
 extern unsigned char hkxAnimatedFloat_vftable[];
 
 void* getVtablehkxAnimatedFloat()
@@ -48,7 +48,7 @@ void* getVtablehkxAnimatedFloat()
     return hkxAnimatedFloat_vftable;
 }
 
-// @f4 0x141ab9380
+// @f4 0x141ab9380  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ab9380  hkEnum<hkxAttribute::Hint,unsigned char>::hkEnum<hkxAttribute::Hint,unsigned char>()
 struct hkEnum_hkxAttribute_Hint_unsigned_char_ctor
 {
@@ -59,7 +59,7 @@ hkEnum_hkxAttribute_Hint_unsigned_char_ctor::hkEnum_hkxAttribute_Hint_unsigned_c
 {
 }
 
-// @f4 0x141ab9390
+// @f4 0x141ab9390  Havok/common/scenedata/attributes/hkxAnimatedFloat.h:27
 namespace ns_hkxAnimatedFloat_ctor {
 struct hkxAnimatedFloat;
 
@@ -118,7 +118,7 @@ void hkxAnimatedFloat_dtor(hkxAnimatedFloat* buffer)
 }
 }   // namespace ns_hkxAnimatedFloat_dtor
 
-// @f4 0x141ab9410
+// @f4 0x141ab9410  Havok/common/scenedata/attributes/hkxAnimatedFloat.h:23
 namespace ns_hkxAnimatedFloat_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -206,7 +206,7 @@ hkxAnimatedFloat* hkxAnimatedFloat_scalar_deleting_dtor(hkxAnimatedFloat* apArg1
 }
 }   // namespace ns_hkxAnimatedFloat_scalar_deleting_dtor
 
-// @f4 0x141ab9500
+// @f4 0x141ab9500  Havok/common/scenedata/attributes/hkxAnimatedFloat.h:29
 extern unsigned char hkxAnimatedFloatClass[];
 
 void* hkxAnimatedFloat_getClassType()
@@ -214,7 +214,7 @@ void* hkxAnimatedFloat_getClassType()
     return hkxAnimatedFloatClass;
 }
 
-// @f4 0x142aeaaf0
+// @f4 0x142aeaaf0  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:61
 namespace ns_init_hkxAnimatedFloatClass {
 extern unsigned char hkxAnimatedFloatClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -228,7 +228,7 @@ void init_hkxAnimatedFloatClass()
 }
 }   // namespace ns_init_hkxAnimatedFloatClass
 
-// @f4 0x142aeab60
+// @f4 0x142aeab60  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:44
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedFloatClass_Members_1_m_enum;
 
@@ -237,7 +237,7 @@ void init_hkxAnimatedFloatClass_Members()
     hkxAnimatedFloatClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
 
-// @f4 0x142aeab70
+// @f4 0x142aeab70  Havok/common/scenedata/classes/reflections/hkxAnimatedFloatReflection.cpp:103
 namespace ns_init_hkxAnimatedFloatTypeInfo {
 
 extern uint64_t hkxAnimatedFloatTypeInfo_m_size;

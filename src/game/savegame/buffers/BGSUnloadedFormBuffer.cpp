@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/BGSSaveLoadFile.h"
 
-// @f4 0x140d0a930
+// @f4 0x140d0a930  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:23
 enum SIZE_TYPE {
     SIZE_TYPE_0 = 0
 };
@@ -68,7 +68,7 @@ void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* file, uint32_
     }
 }
 
-// @f4 0x140d0aa30
+// @f4 0x140d0aa30  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:52
 namespace ns_BGSUnloadedFormBuffer_Load {
 struct Object;
 
@@ -127,7 +127,7 @@ void BGSUnloadedFormBuffer::Load(Object* apFile)
 }
 }   // namespace ns_BGSUnloadedFormBuffer_Load
 
-// @f4 0x140d0ab10
+// @f4 0x140d0ab10  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:112
 uint32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* data, uint32_t* out, uint32_t width);
 void BGSSaveLoadUtilities_DecompressBuffer(const uint8_t* src, uint32_t rawSize, void* dest, uint32_t size, bool flag);
 
@@ -152,7 +152,7 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* dest, uint
     return size;
 }
 
-// @f4 0x140d0afb0
+// @f4 0x140d0afb0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:137
 void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -171,7 +171,7 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
     return value5;
 }
 
-// @f4 0x140d0aff0
+// @f4 0x140d0aff0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:151
 // The reader: the packed-data pointer at +0x00.  src: reasoned name
 struct BGSUnloadedFormBuffer {
     uint8_t* Buffer;   // +0x00
@@ -202,7 +202,7 @@ int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
     return iSecond != 0 ? iSecond : iFirst;
 }
 
-// @f4 0x140d0b070
+// @f4 0x140d0b070  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:168
 uint64_t GetSizeTypeSize(uint32_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -213,13 +213,13 @@ uint64_t BGSUnloadedFormBuffer_GetOverhead(uint64_t self, uint64_t arg2, uint64_
     return (static_cast<uint64_t>((static_cast<uint32_t>(value3) + static_cast<uint32_t>(value3))) + 9);
 }
 
-// @f4 0x140d0b0b0
+// @f4 0x140d0b0b0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:312
 int BGSUnloadedFormBuffer_QBufferOffset()
 {
     return -1;
 }
 
-// @f4 0x140d0b0c0
+// @f4 0x140d0b0c0  game/savegame/buffers/BGSSaveFormBuffer.h:43
 struct BGSSaveFormBuffer;
 
 struct BGSSaveFormBuffer
@@ -236,7 +236,7 @@ void BGSSaveFormBuffer::GetFormType()
     BGSSaveLoadFormInfo_GetFormType(&Header_FormInfo);
 }
 
-// @f4 0x140d0b0d0
+// @f4 0x140d0b0d0  game/savegame/buffers/BGSUnloadedFormBuffer.h:69
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
@@ -246,7 +246,7 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
     return value3;
 }
 
-// @f4 0x140d0b0e0
+// @f4 0x140d0b0e0  game/savegame/buffers/BGSLoadGameBuffer.h:68
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -256,7 +256,7 @@ void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x140d0b0f0
+// @f4 0x140d0b0f0  game/savegame/buffers/BGSSaveLoadBuffer.h:83
 __int64 BGSSaveLoadScrapBuffer_QBufferPtr(const __int64* value)
 {
     return *value;

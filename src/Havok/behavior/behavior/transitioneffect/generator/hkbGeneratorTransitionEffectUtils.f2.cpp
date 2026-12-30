@@ -5,7 +5,7 @@
 #include "types/hkbGeneratorOutputUtils.h"
 #include "types/hkbGeneratorTransitionEffectUtils.h"
 
-// @f4 0x1419beb00
+// @f4 0x1419beb00  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectUtils.cpp:18
 class hkaSkeleton;
 
 

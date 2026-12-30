@@ -38,7 +38,7 @@
 #include "types/IUIMessageData.h"
 #include "types/BSUIMessageData.h"
 
-// @f4 0x14126f6c0
+// @f4 0x14126f6c0  game/interface/menus/FavoritesMenu.cpp:91
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FavoritesManager_ShouldHandleEvent {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -532,7 +532,7 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
 }   // namespace ns_FavoritesManager_ShouldHandleEvent
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14126fcb0
+// @f4 0x14126fcb0  game/interface/menus/FavoritesMenu.cpp:173
 namespace ns_FavoritesManager_UseQuickkeyItem {
 class ActorValueInfo;
 class Actor;
@@ -716,7 +716,7 @@ done:
 }
 }   // namespace ns_FavoritesManager_UseQuickkeyItem
 
-// @f4 0x141270140
+// @f4 0x141270140  game/interface/menus/FavoritesMenu.cpp:830
 namespace ns_FavoritesManager_QueueBufferedGeometry {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
 
@@ -877,7 +877,7 @@ void FavoritesManager::QueueBufferedGeometry(int aStoredSlot) {
 }
 }   // namespace ns_FavoritesManager_QueueBufferedGeometry
 
-// @f4 0x141270f30
+// @f4 0x141270f30  game/interface/menus/FavoritesMenu.cpp:567
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FavoritesManager_Revert {
 // src: PC_PDB_2019 0x141270f30 (function name and its parameter)
@@ -1330,7 +1330,7 @@ void FavoritesManager::Revert(BGSLoadGameBuffer*)
 }   // namespace ns_FavoritesManager_Revert
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1412710d0
+// @f4 0x1412710d0  game/interface/menus/FavoritesMenu.cpp:584
 namespace ns_FavoritesManager_FinishLoadGame {
 namespace BSContainer
 {
@@ -1479,7 +1479,7 @@ void FavoritesManager::FinishLoadGame(BGSLoadGameBuffer*)
 }
 }   // namespace ns_FavoritesManager_FinishLoadGame
 
-// @f4 0x1412711c0
+// @f4 0x1412711c0  game/interface/menus/FavoritesMenu.cpp:822
 namespace ns_FavoritesManager_PreloadFavoritesGeometry {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
 
@@ -1681,7 +1681,7 @@ void FavoritesManager::PreloadFavoritesGeometry() {
 }
 }   // namespace ns_FavoritesManager_PreloadFavoritesGeometry
 
-// @f4 0x141271790
+// @f4 0x141271790  game/interface/menus/FavoritesMenu.cpp:629
 namespace ns_FavoritesMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -1907,7 +1907,7 @@ FavoritesMenu::FavoritesMenu(const UIMessage&)
 }
 }   // namespace ns_FavoritesMenu_ctor
 
-// @f4 0x141271950
+// @f4 0x141271950  game/interface/menus/FavoritesMenu.cpp:655
 namespace ns_FavoritesMenu_dtor {
 extern "C" {
 extern const unsigned char FavoritesMenu_vftable_SWFToCodeFunctionHandler[];
@@ -1962,7 +1962,7 @@ void FavoritesMenu_dtor(FavoritesMenu* apThis)
 }
 }   // namespace ns_FavoritesMenu_dtor
 
-// @f4 0x141271a20
+// @f4 0x141271a20  game/interface/menus/FavoritesMenu.cpp:664
 namespace ns_FavoritesMenu_ProcessMessage {
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -2291,7 +2291,7 @@ UI_MESSAGE_RESULTS FavoritesMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_FavoritesMenu_ProcessMessage
 
-// @f4 0x141271f10
+// @f4 0x141271f10  game/interface/menus/FavoritesMenu.cpp:767
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FavoritesMenu_PopulateFavorites {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2509,7 +2509,7 @@ void FavoritesMenu::PopulateFavorites()
 }   // namespace ns_FavoritesMenu_PopulateFavorites
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1412725e0
+// @f4 0x1412725e0  game/interface/menus/FavoritesMenu.cpp:773
 namespace ns_FavoritesMenu_lambda_eaef85d2_operator_call {
 void BSCRC32_GenerateCRC_uint64(unsigned &hash, unsigned __int64 data, unsigned seed);
 
@@ -2724,7 +2724,7 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
 }
 }   // namespace ns_FavoritesMenu_lambda_eaef85d2_operator_call
 
-// @f4 0x141273680
+// @f4 0x141273680  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_91747953 {
 
 struct Manager;
@@ -2783,7 +2783,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_91747953
 
-// @f4 0x141274d90
+// @f4 0x141274d90  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_FavoritesMenu_g_pFavoritesMenuNameA_CreateMenu {
 namespace Scaleform {
 

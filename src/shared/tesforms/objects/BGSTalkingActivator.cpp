@@ -14,7 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140305d60
+// @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -30,7 +30,7 @@ bool BGSTalkingActivator_lambda_3917b636_operator_call(const uint32_t& key, void
 }
 }   // namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call
 
-// @f4 0x140305db0
+// @f4 0x140305db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTalkingActivator_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool BGSTalkingActivator_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_BGSTalkingActivator_lambda_4b841932_operator_call
 
-// @f4 0x140305e00
+// @f4 0x140305e00  shared/tesforms/objects/BGSTalkingActivator.cpp:62
 namespace ns_BGSTalkingActivator_ctor {
 extern const void* BGSTalkingActivator_vftable_TESBoundAnimObject;
 extern const void* BGSTalkingActivator_vftable_TESFullName;
@@ -143,7 +143,7 @@ BGSTalkingActivator* BGSTalkingActivator_ctor(BGSTalkingActivator* activator)
 }
 }   // namespace ns_BGSTalkingActivator_ctor
 
-// @f4 0x140305ec0
+// @f4 0x140305ec0  shared/tesforms/objects/BGSTalkingActivator.cpp:69
 namespace ns_BGSTalkingActivator_dtor {
 // Reference: saved FNV teskey.cpp destructor ordering; ABI storage-view approach from own task0988.
 // src: original RTTI vtable groups identify BGSTalkingActivator and component offsets.
@@ -209,7 +209,7 @@ vtable110=BGSTalkingActivator_vftable_BGSNativeTerminalForm;
 TESObjectACTI_ClearData();TESObjectACTI_dtor(this);}
 }   // namespace ns_BGSTalkingActivator_dtor
 
-// @f4 0x140305f70
+// @f4 0x140305f70  shared/tesforms/objects/BGSTalkingActivator.cpp:75
 // BGSTalkingActivator virtual slot 7: clears a field then delegates. // src: RTTI (owner in pack.json)
 
 extern "C" {
@@ -222,7 +222,7 @@ void BGSTalkingActivator_Clear(void* self)
     TESObjectACTI_InitializeData(self);
 }
 
-// @f4 0x140305f90
+// @f4 0x140305f90  shared/tesforms/objects/BGSTalkingActivator.cpp:115
 namespace ns_BGSTalkingActivator_Load {
 class TESFile;
 class BGSVoiceType;
@@ -265,7 +265,7 @@ bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* apFile)
 }
 }   // namespace ns_BGSTalkingActivator_Load
 
-// @f4 0x140306040
+// @f4 0x140306040  shared/tesforms/objects/BGSTalkingActivator.cpp:84
 // Engine helpers.  src: reasoned name
 extern "C" void TESObjectACTI_InitActivatorData(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t formID);
@@ -320,7 +320,7 @@ void BGSTalkingActivator_InitItemImpl(TESForm* self)
     TESForm_SetInitialized(self, true);
 }
 
-// @f4 0x140306340
+// @f4 0x140306340  shared/tesforms/objects/BGSTalkingActivator.cpp:196
 // src: reasoned — assigns an optional form of type 65 and updates its change
 // flag.
 void SetOptionalForm65(void *object, void *form) {
@@ -338,7 +338,7 @@ void SetOptionalForm65(void *object, void *form) {
     methods[14](object, 0x800000);
 }
 
-// @f4 0x140306380
+// @f4 0x140306380  shared/tesforms/objects/BGSTalkingActivator.cpp:209
 namespace ns_BGSTalkingActivator_GetTempRef {
 class Actor;
 class TESObjectREFR;
@@ -351,7 +351,7 @@ struct BGSTalkingActivator {
 void* BGSTalkingActivator::GetTempRef() { return pTempRef; }
 }   // namespace ns_BGSTalkingActivator_GetTempRef
 
-// @f4 0x140306390
+// @f4 0x140306390  shared/tesforms/objects/BGSTalkingActivator.cpp:217
 uint64_t TESObjectACTI_SaveGame();
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
@@ -367,7 +367,7 @@ void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     return;
 }
 
-// @f4 0x1403063e0
+// @f4 0x1403063e0  shared/tesforms/objects/BGSTalkingActivator.cpp:227
 namespace ns_BGSTalkingActivator_LoadGame {
 uint64_t TESObjectACTI_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
@@ -395,7 +395,7 @@ void BGSTalkingActivator_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_BGSTalkingActivator_LoadGame
 
-// @f4 0x140306460
+// @f4 0x140306460  shared/tesforms/objects/BGSTalkingActivator.cpp:237
 namespace ns_BGSTalkingActivator_Revert {
 extern "C" void TESForm_Revert(void* self);
 
@@ -420,7 +420,7 @@ extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFor
 }
 }   // namespace ns_BGSTalkingActivator_Revert
 
-// @f4 0x1403064a0
+// @f4 0x1403064a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -441,7 +441,7 @@ int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* t
     return 1;
 }
 
-// @f4 0x1403064d0
+// @f4 0x1403064d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -462,7 +462,7 @@ int BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140306510
+// @f4 0x140306510  game/ai/AIProcess.h:1380
 namespace ns_BGSTalkingActivator_lambda_d2c7115f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -475,7 +475,7 @@ int BGSTalkingActivator_lambda_d2c7115f_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTalkingActivator_lambda_d2c7115f_operator_call
 
-// @f4 0x140306540
+// @f4 0x140306540  game/ai/AIProcess.h:1395
 namespace ns_BGSTalkingActivator_lambda_7e6eeaeb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -488,7 +488,7 @@ int BGSTalkingActivator_lambda_7e6eeaeb_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTalkingActivator_lambda_7e6eeaeb_operator_call
 
-// @f4 0x140306570
+// @f4 0x140306570  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -502,7 +502,7 @@ bool BGSTalkingActivator_lambda_7f3217cc_operator_call(const uint32_t& key, void
     return false;
 }
 
-// @f4 0x1403065f0
+// @f4 0x1403065f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_d0f9c740_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -518,7 +518,7 @@ bool BGSTalkingActivator_lambda_d0f9c740_operator_call(const uint32_t& key, void
 }
 }   // namespace ns_BGSTalkingActivator_lambda_d0f9c740_operator_call
 
-// @f4 0x140306680
+// @f4 0x140306680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -530,7 +530,7 @@ bool BGSTalkingActivator_lambda_8d73318d_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call
 
-// @f4 0x1403066a0
+// @f4 0x1403066a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -543,7 +543,7 @@ bool BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl
 
-// @f4 0x1403066f0
+// @f4 0x1403066f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTalkingActivator_lambda_23243045_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -563,7 +563,7 @@ bool BGSTalkingActivator_lambda_23243045_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_BGSTalkingActivator_lambda_23243045_operator_call
 
-// @f4 0x140306740
+// @f4 0x140306740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTalkingActivator_lambda_23243045_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -583,7 +583,7 @@ bool BGSTalkingActivator_lambda_23243045_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_BGSTalkingActivator_lambda_23243045_helper_func_cdecl
 
-// @f4 0x1403067e0
+// @f4 0x1403067e0  game/ai/AIProcess.h:1441
 namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -599,7 +599,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call
 
-// @f4 0x140306820
+// @f4 0x140306820  game/ai/AIProcess.h:1453
 namespace ns_BGSTalkingActivator_lambda_ce6a7617_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -611,7 +611,7 @@ int BGSTalkingActivator_lambda_ce6a7617_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSTalkingActivator_lambda_ce6a7617_operator_call
 
-// @f4 0x140306860
+// @f4 0x140306860  game/ai/AIProcess.h:1441
 namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call {
 struct Target;
 
@@ -632,7 +632,7 @@ int BGSTalkingActivator_lambda_a16b0356_operator_call(TypeMatcher* matcher, Form
 }
 }   // namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call
 
-// @f4 0x140306890
+// @f4 0x140306890  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_ctor {
 class BGSTalkingActivator;
 
@@ -657,7 +657,7 @@ ConcreteFormFactory<BGSTalkingActivator, 28>::ConcreteFormFactory(const char* na
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_ctor
 
-// @f4 0x140306900
+// @f4 0x140306900  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_dtor {
 class BGSTalkingActivator;
 
@@ -813,7 +813,7 @@ void* BGSTalkingActivator_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x140306b20
+// @f4 0x140306b20  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_Create {
 class MemoryManager;
 class BGSTalkingActivator;
@@ -851,7 +851,7 @@ BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_F
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_Create
 
-// @f4 0x140306b70
+// @f4 0x140306b70  shared/tesforms/objects/BGSTalkingActivator.h:43
 namespace ns_BGSTalkingActivator_GetDangerous {
 class BGSTalkingActivator;
 
@@ -861,7 +861,7 @@ bool BGSTalkingActivator_GetDangerous(const BGSTalkingActivator*)
 }
 }   // namespace ns_BGSTalkingActivator_GetDangerous
 
-// @f4 0x140306b80
+// @f4 0x140306b80  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -873,7 +873,7 @@ ENUM_FORM_ID GetBGSTalkingActivatorFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormID
 
-// @f4 0x140306b90
+// @f4 0x140306b90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -885,7 +885,7 @@ void* ConcreteFormFactory_BGSTalkingActivator_28_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormName
 
-// @f4 0x140306ba0
+// @f4 0x140306ba0  shared/tesforms/objects/TESObjectACTI.h:233
 // Tells whether sandboxing ignores the activator: activator flag bit 1.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -906,14 +906,14 @@ bool TESObjectACTI::GetIgnoredBySandbox() const
     return ((flags >> 1) & 1) != 0;
 }
 
-// @f4 0x140306bb0
+// @f4 0x140306bb0  shared/formcomponents/TESForm.h:235
 // Virtual slot 6 of the talking activator object form factory; returns zero.
 int ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory()
 {
 	return 0;
 }
 
-// @f4 0x140306bc0
+// @f4 0x140306bc0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -925,7 +925,7 @@ void* ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName(UnkObj
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectName
 
-// @f4 0x140306bd0
+// @f4 0x140306bd0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -937,13 +937,13 @@ OBJECT_TYPE GetBGSTalkingActivatorFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectType
 
-// @f4 0x140306be0
+// @f4 0x140306be0  shared/tesforms/objects/BGSTalkingActivator.h:49
 void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x150);
 }
 
-// @f4 0x140306bf0
+// @f4 0x140306bf0  shared/tesforms/character/TESTopic.h:267
 class TESQuest;
 struct TESTopic {
     uint64_t unk00;
@@ -962,7 +962,7 @@ TESQuest* TESTopic::GetOwnerQuest() {
     return pOwnerQuest;
 }
 
-// @f4 0x140306c00
+// @f4 0x140306c00  shared/tesforms/objects/TESObjectACTI.h:164
 namespace ns_TESObjectACTI_GetPlayable {
 class BGSTalkingActivator;
 
@@ -972,7 +972,7 @@ bool TESObjectACTI_GetPlayable(const BGSTalkingActivator*)
 }
 }   // namespace ns_TESObjectACTI_GetPlayable
 
-// @f4 0x140306c10
+// @f4 0x140306c10  shared/tesforms/objects/BGSTalkingActivator.h:45
 class BGSTalkingActivator;
 
 bool BGSTalkingActivator_GetReflectedByAutoWater(const BGSTalkingActivator*)
@@ -980,38 +980,38 @@ bool BGSTalkingActivator_GetReflectedByAutoWater(const BGSTalkingActivator*)
     return false;
 }
 
-// @f4 0x140306c20
+// @f4 0x140306c20  shared/tesforms/objects/TESObjectACTI.h:152
 uintptr_t TESObjectACTI_GetWaterType(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
 
-// @f4 0x140306c30
+// @f4 0x140306c30  shared/formcomponents/BGSOpenCloseForm.h:75
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleCloseFinish()
 {
 }
 
-// @f4 0x140306c40
+// @f4 0x140306c40  shared/formcomponents/BGSOpenCloseForm.h:73
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleCloseStart()
 {
 }
 
-// @f4 0x140306c50
+// @f4 0x140306c50  shared/formcomponents/BGSOpenCloseForm.h:74
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleOpenFinish()
 {
 }
 
-// @f4 0x140306c60
+// @f4 0x140306c60  shared/formcomponents/BGSOpenCloseForm.h:72
 // Does nothing (an empty override or callback).
 void BGSOpenCloseForm_HandleOpenStart()
 {
 }
 
-// @f4 0x140306c70
+// @f4 0x140306c70  shared/tesforms/objects/TESObject.h:412
 namespace ns_TESBoundAnimObject_IsBoundAnimObject {
 class BGSTalkingActivator;
 
@@ -1021,7 +1021,7 @@ bool TESBoundAnimObject_IsBoundAnimObject(const BGSTalkingActivator*)
 }
 }   // namespace ns_TESBoundAnimObject_IsBoundAnimObject
 
-// @f4 0x140306c80
+// @f4 0x140306c80  shared/tesforms/objects/TESObjectACTI.h:163
 struct Record
 {
     unsigned __int64 unk00;
@@ -1034,13 +1034,13 @@ unsigned char TESObjectACTI_IsHeadingMarker(const Record* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x140306c90
+// @f4 0x140306c90  shared/tesforms/objects/TESObjectACTI.h:165
 uint8_t TESObjectACTI_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
 
-// @f4 0x140306ca0
+// @f4 0x140306ca0  shared/tesforms/objects/BGSTalkingActivator.h:48
 namespace ns_BGSTalkingActivator_SetObjectVoiceType {
 class BGSVoiceType;
 
@@ -1059,7 +1059,7 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 }
 }   // namespace ns_BGSTalkingActivator_SetObjectVoiceType
 
-// @f4 0x140306cb0
+// @f4 0x140306cb0  game/dialogue/MenuTopic.h:137
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[86];
@@ -1069,7 +1069,7 @@ struct Owner {
 // Stores the incoming value into the object's field.
 void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool value) { p->value = value; }
 
-// @f4 0x140306cc0
+// @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xe00;
@@ -1080,7 +1080,7 @@ extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)
     *target = (*target & 0xbf) | shifted_bit;
 }
 
-// @f4 0x140306ce0
+// @f4 0x140306ce0  shared/tesforms/objects/BGSTalkingActivator.h:47
 namespace ns_BGSTalkingActivator_SetVoiceType {
 class BGSVoiceType;
 
@@ -1099,7 +1099,7 @@ void BGSTalkingActivator::SetVoiceType(BGSVoiceType* apVoiceType)
 }
 }   // namespace ns_BGSTalkingActivator_SetVoiceType
 
-// @f4 0x1429c28e0
+// @f4 0x1429c28e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator();
@@ -1119,7 +1119,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTal
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator
 
-// @f4 0x1429c2910
+// @f4 0x1429c2910  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1127,7 +1127,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c2920
+// @f4 0x1429c2920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator;
 void* atexit_atonexit(void*);
@@ -1137,7 +1137,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingAc
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator
 
-// @f4 0x1429c2930
+// @f4 0x1429c2930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator;
 void* atexit_atonexit(void*);
@@ -1147,7 +1147,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingAct
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator
 
-// @f4 0x1429c2940
+// @f4 0x1429c2940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator;
 void* atexit_atonexit(void*);
@@ -1157,7 +1157,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivato
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator
 
-// @f4 0x1429c2950
+// @f4 0x1429c2950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator;
 void* atexit_atonexit(void*);
@@ -1167,7 +1167,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator
 
-// @f4 0x1429c2960
+// @f4 0x1429c2960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTalkingActivator {
 extern float DEG_1_BGSTalkingActivator;
 extern float real_41700000;
@@ -1179,7 +1179,7 @@ void init_DEG_15_BGSTalkingActivator()
 }
 }   // namespace ns_init_DEG_15_BGSTalkingActivator
 
-// @f4 0x1429c2980
+// @f4 0x1429c2980  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSTalkingActivator;
 extern float DEG_1_BGSTalkingActivator;
 
@@ -1188,7 +1188,7 @@ void init_DEG_1_BGSTalkingActivator()
     DEG_1_BGSTalkingActivator = DEG_TO_RAD_BGSTalkingActivator;
 }
 
-// @f4 0x1429c29a0
+// @f4 0x1429c29a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTalkingActivator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1197,7 +1197,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTalkingActivator, 0);
 }
 
-// @f4 0x1429c29b0
+// @f4 0x1429c29b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator {
 extern float fHk2BSScaleSC_BGSTalkingActivator;
 extern float fBS2HkScaleSC_BGSTalkingActivator;
@@ -1209,7 +1209,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTalkingActivator
 
-// @f4 0x1429c29d0
+// @f4 0x1429c29d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTalkingActivator {
 extern float DEG_15_BGSTalkingActivator;
 extern float fMaxAngleToConsiderForwardC_BGSTalkingActivator;
@@ -1220,7 +1220,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTalkingActivator()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTalkingActivator
 
-// @f4 0x1429c29f0
+// @f4 0x1429c29f0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTalkingActivator {
 extern float DEG_15_BGSTalkingActivator;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTalkingActivator;
@@ -1231,7 +1231,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTalkingActivator
 
-// @f4 0x1429c2a10
+// @f4 0x1429c2a10  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTalkingActivator {
 extern float DEG_1_BGSTalkingActivator;
 extern float fSmallAngleS_BGSTalkingActivator;
@@ -1242,7 +1242,7 @@ void init_Movement_Constants_fSmallAngleS_BGSTalkingActivator()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTalkingActivator
 
-// @f4 0x1429c2a30
+// @f4 0x1429c2a30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTalkingActivator {
 extern float DEG_1_BGSTalkingActivator;
 extern float fSmallAngleSpeedS_BGSTalkingActivator;
@@ -1253,7 +1253,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTalkingActivator()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTalkingActivator
 
-// @f4 0x1429c2a50
+// @f4 0x1429c2a50  shared/tesforms/objects/BGSTalkingActivator.cpp:57
 namespace ns_init_sTalkingActivatorFactory {
 extern const unsigned char ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_vftable[]; // src: PDB 1.10.155 (ConcreteObjectFormFactory<BGSTalkingActivator,28,33,0>::vftable)
 extern unsigned __int64 sTalkingActivatorFactory; // src: PDB 1.10.155 (sTalkingActivatorFactory)
@@ -1271,7 +1271,7 @@ __int64 init_sTalkingActivatorFactory()
 }
 }   // namespace ns_init_sTalkingActivatorFactory
 
-// @f4 0x1429c2a80
+// @f4 0x1429c2a80  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_BGSTalkingActivator;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSTalkingActivator;
@@ -1286,7 +1286,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTalkingActivator()
     vBS2HkScaleSC_m128_f32_2_BGSTalkingActivator = v;
 }
 
-// @f4 0x1429c2ab0
+// @f4 0x1429c2ab0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator {
 extern "C" float fHk2BSScaleSC_BGSTalkingActivator;
 extern "C" float vHk2BSScaleSC_BGSTalkingActivator;

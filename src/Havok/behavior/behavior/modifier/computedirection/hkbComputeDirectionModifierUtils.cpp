@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fca4a0
+// @f4 0x141fca4a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkbComputeDirectionModifierUtils {
 // src: PC_PDB_2019 0x141fca4a0 (hkMath::quadAsin, a copy inlined into hkbComputeDirectionModifierUtils.cpp; named after its
 // address like the other per-unit copies). Four-lane asin: |x| clamped to 1; near 0 it returns x itself, above 0.5
@@ -55,7 +55,7 @@ __m128 hkMath::LocalQuadAsin(__m128 xx)
 }
 }   // namespace ns_hkMath_quadAsin_hkbComputeDirectionModifierUtils
 
-// @f4 0x141fca5a0
+// @f4 0x141fca5a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2138
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_floatHalf;
 extern const __m128 hkMath_hkSse_signMask;

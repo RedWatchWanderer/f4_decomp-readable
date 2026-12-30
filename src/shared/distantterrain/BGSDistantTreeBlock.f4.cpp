@@ -31,7 +31,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x1407af600
+// @f4 0x1407af600  shared/distantterrain/BGSDistantTreeBlock.cpp:701
 namespace ns_BGSBttDB_DBTraits_Create {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -74,7 +74,7 @@ void BGSBttDB_DBTraits_Create(void* arspStream, void* b, ArgsType* arArgs, void*
 }
 }   // namespace ns_BGSBttDB_DBTraits_Create
 
-// @f4 0x1407afb00
+// @f4 0x1407afb00  shared/distantterrain/BGSDistantTreeBlock.cpp:226
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDistantTreeBlock_AddTree {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -374,7 +374,7 @@ void BGSDistantTreeBlock::AddTree(unsigned int uiType, InstanceData const& apIns
 }   // namespace ns_BGSDistantTreeBlock_AddTree
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407b00b0
+// @f4 0x1407b00b0  shared/distantterrain/BGSDistantTreeBlock.cpp:421
 namespace ns_BGSDistantTreeBlock_Attach {
 class NiAVObject;
 class NiNode;
@@ -753,7 +753,7 @@ void BGSDistantTreeBlock::Attach()
 }
 }   // namespace ns_BGSDistantTreeBlock_Attach
 
-// @f4 0x1407b04b0
+// @f4 0x1407b04b0  shared/distantterrain/BGSDistantTreeBlock.cpp:359
 namespace ns_BGSDistantTreeBlock_Read {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryScope {
@@ -843,7 +843,7 @@ void BGSDistantTreeBlock::Read(NiBinaryStream &arInputFile) {
 }
 }   // namespace ns_BGSDistantTreeBlock_Read
 
-// @f4 0x1407b0670
+// @f4 0x1407b0670  shared/distantterrain/BGSDistantTreeBlock.cpp:469
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDistantTreeBlock_ReadTypes {
 // src: PC_PDB_2019 0x1407b0670
@@ -944,7 +944,7 @@ void BGSDistantTreeBlock::ReadTypes(NiBinaryStream& arInputFile)
 }   // namespace ns_BGSDistantTreeBlock_ReadTypes
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407b0bb0
+// @f4 0x1407b0bb0  shared/distantterrain/BGSDistantTreeBlock.cpp:205
 namespace ns_BGSDistantTreeBlock_DeallocateStaticData {
 
 // src: modding community, the engine's resizable array.
@@ -1047,7 +1047,7 @@ void BGSDistantTreeBlock::DeallocateStaticData()
 }
 }   // namespace ns_BGSDistantTreeBlock_DeallocateStaticData
 
-// @f4 0x1407b0cf0
+// @f4 0x1407b0cf0  shared/distantterrain/BGSDistantTreeBlock.cpp:59
 namespace ns_BGSDistantTreeBlock_AllocateStaticData {
 extern __declspec(thread) int etMemContextS;        // thread-local load marker
 
@@ -1326,7 +1326,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
 }
 }   // namespace ns_BGSDistantTreeBlock_AllocateStaticData
 
-// @f4 0x1407b1290
+// @f4 0x1407b1290  shared/distantterrain/BGSDistantTreeBlock.cpp:526
 namespace ns_BGSDistantTreeBlock_SetupInstanceVB {
 // src: PC_PDB_2019 0x1407b1290
 
@@ -1460,7 +1460,7 @@ void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
 }
 }   // namespace ns_BGSDistantTreeBlock_SetupInstanceVB
 
-// @f4 0x1407b5210
+// @f4 0x1407b5210  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1577,7 +1577,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDistantTreeBlock
 
-// @f4 0x1407b5560
+// @f4 0x1407b5560  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBttDB {
 // src: PDB 1.10.155
 
@@ -1672,7 +1672,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSRes
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBttDB
 
-// @f4 0x1407b5d90
+// @f4 0x1407b5d90  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB {
 class BSFixedString {
 public:
@@ -1881,7 +1881,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB
 
-// @f4 0x1407b60e0
+// @f4 0x1407b60e0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BGSDistantTreeBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2033,7 +2033,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BGSDistantTreeBlock
 
-// @f4 0x1407b6390
+// @f4 0x1407b6390  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSDistantTreeBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2185,7 +2185,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSDistantTreeBlock
 
-// @f4 0x1407b6e60
+// @f4 0x1407b6e60  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock {
 class BSFixedString {
 public:
@@ -2302,7 +2302,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock
 
-// @f4 0x1407b75f0
+// @f4 0x1407b75f0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSDistantTreeBlock {
 namespace BSStringPool { class Entry; }
 
@@ -2444,7 +2444,7 @@ bool BSResource::Streamer<BSResource::TreeHandle, 1024>::Request(Entry<BGSDistan
 }
 }   // namespace ns_BSResource_Streamer_Request_BGSDistantTreeBlock
 
-// @f4 0x142a67220
+// @f4 0x142a67220  shared/distantterrain/BGSDistantTreeBlock.cpp:43
 namespace ns_init_uDistantTreeBlockCacheSizePerCell {
 // src: PC_PDB_2019 0x142a67220: uDistantTreeBlockCacheSizePerCell. One definition, two functions: its dynamic initializer 0x142a67220 and its atexit
 // destructor 0x142bbe9c0.

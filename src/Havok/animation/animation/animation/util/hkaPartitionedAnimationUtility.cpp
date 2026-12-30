@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "shared/StackAlloc.h"
 
-// @f4 0x141989030
+// @f4 0x141989030  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:19
 namespace ns_hkaPartitionedAnimationUtility_createPartitionedAnimation {
 class hkStringPtr;
 
@@ -87,7 +87,7 @@ void hkaPartitionedAnimationUtility::createPartitionedAnimation(const Input& inp
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_createPartitionedAnimation
 
-// @f4 0x1419894a0
+// @f4 0x1419894a0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:129
 namespace ns_hkaPartitionedAnimationUtility_setPartitionPoseToReference {
 // src: PC_PDB_2019 0x1419894a0
 // Havok/Animation/Animation/Animation/Util/hkaPartitionedAnimationUtility.cpp: fills the output pose with the
@@ -153,7 +153,7 @@ void hkaPartitionedAnimationUtility::setPartitionPoseToReference(const hkaSkelet
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_setPartitionPoseToReference
 
-// @f4 0x141989550
+// @f4 0x141989550  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:141
 namespace ns_hkaPartitionedAnimationUtility_getNumberOfBonesInPartitions {
 // src: PDB 1.10.155
 
@@ -188,7 +188,7 @@ int16_t hkaPartitionedAnimationUtility::getNumberOfBonesInPartitions() const
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_getNumberOfBonesInPartitions
 
-// @f4 0x141989580
+// @f4 0x141989580  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:152
 namespace ns_hkaPartitionedAnimationUtility_getNumMappedPartitionBones {
 struct Partition {
     char unk00[0xa];
@@ -213,7 +213,7 @@ short hkaPartitionedAnimationUtility_getNumMappedPartitionBones(const short* aTo
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_getNumMappedPartitionBones
 
-// @f4 0x1419895e0
+// @f4 0x1419895e0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:168
 namespace ns_hkaPartitionedAnimationUtility_getMappedPartitionIndices {
 void hkAlgorithm_insertionSort_short(short*, int);
 
@@ -242,7 +242,7 @@ void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBP
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_getMappedPartitionIndices
 
-// @f4 0x141989700
+// @f4 0x141989700  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:194
 struct Source {
     void* data;
     uint32_t count;
@@ -256,7 +256,7 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** ta
     hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, transformsIn, numTransformsIn, transformsOut);
 }
 
-// @f4 0x141989730
+// @f4 0x141989730  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:200
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short {
 typedef int16_t hkInt16;
 
@@ -326,7 +326,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkaSkeleto
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short
 
-// @f4 0x1419897e0
+// @f4 0x1419897e0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:216
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray {
 typedef int16_t hkInt16;
 
@@ -396,7 +396,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkArray<hk
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray
 
-// @f4 0x141989880
+// @f4 0x141989880  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:232
 struct Object {
     void* first;
     uint32_t second;
@@ -410,7 +410,7 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArra
     hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(*handle, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
 }
 
-// @f4 0x1419898d0
+// @f4 0x1419898d0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:238
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_short_uchar {
 // The byte-copy wrapper forwards to memcpy with a 32-bit byte count.
 extern void hkString_memCpy(void* destination, const void* source, int numBytes);
@@ -453,7 +453,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_short_uchar
 
-// @f4 0x1419899e0
+// @f4 0x1419899e0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:256
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_float {
 class hkaSkeleton
 {
@@ -501,7 +501,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_float
 
-// @f4 0x141989af0
+// @f4 0x141989af0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:274
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar {
 typedef int16_t hkInt16;
 
@@ -575,7 +575,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(const
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar
 
-// @f4 0x141989be0
+// @f4 0x141989be0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:291
 struct ShortArrayOwner
 {
     char unk00[0x40];
@@ -612,7 +612,7 @@ bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, L
     return true;
 }
 
-// @f4 0x141989f10
+// @f4 0x141989f10  Havok/common/base/container/array/hkArrayUtil.inl:15
 extern void hkStringPtr_ctor(uint64_t);
 
 void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
@@ -632,7 +632,7 @@ void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
   return;
 }
 
-// @f4 0x141989f50
+// @f4 0x141989f50  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkStringPtr {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141989f50)
 
@@ -654,7 +654,7 @@ void* hkAllocateStack_hkStringPtr(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkStringPtr
 
-// @f4 0x141989fa0
+// @f4 0x141989fa0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkStringPtr {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141989fa0)
 
@@ -684,7 +684,7 @@ void hkDeallocateStack_hkStringPtr(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkStringPtr
 
-// @f4 0x14198a010
+// @f4 0x14198a010  Havok/common/base/algorithm/sort/hkSort.h:174
 namespace ns_hkAlgorithm_insertionSort_short {
 void hkAlgorithm_insertionSort_short(int64_t pArr,int size)
 {
@@ -716,7 +716,7 @@ void hkAlgorithm_insertionSort_short(int64_t pArr,int size)
 }
 }   // namespace ns_hkAlgorithm_insertionSort_short
 
-// @f4 0x14198a080
+// @f4 0x14198a080  Havok/common/base/algorithm/sort/hkSort.inl:76
 void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int size)
 {
   short value1;
@@ -746,7 +746,7 @@ void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int siz
   return;
 }
 
-// @f4 0x14198a350
+// @f4 0x14198a350  Havok/animation/animation/rig/hkaSkeleton.inl:85
 typedef int16_t hkInt16;
 
 namespace hkString

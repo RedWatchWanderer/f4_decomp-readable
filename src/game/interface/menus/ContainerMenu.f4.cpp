@@ -84,7 +84,7 @@
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x141263750
+// @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform.  src: PC_PDB_2019 (class name)
@@ -215,7 +215,7 @@ ContainerMenu::ContainerMenu(const UIMessage&)
 }
 }   // namespace ns_ContainerMenu_ctor
 
-// @f4 0x1412638c0
+// @f4 0x1412638c0  game/interface/menus/ContainerMenu.cpp:365
 namespace ns_ContainerMenu_ProcessMessage {
 // ContainerMenu_ProcessMessage: the container menu's message handler (open, close, item changes, updates).
 
@@ -624,7 +624,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
 }
 }   // namespace ns_ContainerMenu_ProcessMessage
 
-// @f4 0x141264300
+// @f4 0x141264300  game/interface/menus/ContainerMenu.cpp:882
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ContainerMenu_TransferItem {
@@ -1232,7 +1232,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141264f40
+// @f4 0x141264f40  game/interface/menus/ContainerMenu.cpp:1196
 namespace ns_ContainerMenu_OpenContainerMenu {
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -1352,7 +1352,7 @@ void ContainerMenu::OpenContainerMenu(TESObjectREFR& arContainer, ContainerMenuM
 }
 }   // namespace ns_ContainerMenu_OpenContainerMenu
 
-// @f4 0x141265010
+// @f4 0x141265010  game/interface/menus/ContainerMenu.cpp:612
 namespace ns_ContainerMenu_PopulateMenuObj {
 namespace Scaleform {
 namespace GFx {
@@ -1592,7 +1592,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
 }
 }   // namespace ns_ContainerMenu_PopulateMenuObj
 
-// @f4 0x1412652a0
+// @f4 0x1412652a0  game/interface/menus/ContainerMenu.cpp:1244
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ContainerMenu_UpdateItemPickpocketInfo {
@@ -2620,7 +2620,7 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412655c0
+// @f4 0x1412655c0  game/interface/menus/ContainerMenu.cpp:1479
 namespace ns_ContainerMenu_UpdateList {
 // src: PC_PDB_2019 0x1412655c0 (function name, the parameter abInContainer and the locals listArray, containerValidFunc,
 // hplayerRef and playerValidFunc)
@@ -3258,7 +3258,7 @@ void ContainerMenu::UpdateList(bool abInContainer)
 }
 }   // namespace ns_ContainerMenu_UpdateList
 
-// @f4 0x141265810
+// @f4 0x141265810  game/interface/menus/ContainerMenu.cpp:703
 namespace ns_ContainerMenu_DoItemTransfer {
 // The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -3537,7 +3537,7 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
 }
 }   // namespace ns_ContainerMenu_DoItemTransfer
 
-// @f4 0x141265c80
+// @f4 0x141265c80  game/interface/menus/ContainerMenu.cpp:1375
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ContainerMenu_GetCanEquipItem {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -4140,7 +4140,7 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
 }   // namespace ns_ContainerMenu_GetCanEquipItem
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x141265f40
+// @f4 0x141265f40  game/interface/menus/ContainerMenu.cpp:1444
 namespace ns_ContainerMenu_ToggleItemEquipped {
 struct TESBoundObject;
 struct PlayerCharacter;
@@ -4381,7 +4381,7 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
 }
 }   // namespace ns_ContainerMenu_ToggleItemEquipped
 
-// @f4 0x141267580
+// @f4 0x141267580  game/interface/menus/ContainerMenu.cpp:994
 namespace ns_ContainerMenu_lambda_f62d03b7_operator_call {
 struct Value;
 struct Handle;
@@ -4523,7 +4523,7 @@ void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
 }
 }   // namespace ns_ContainerMenu_lambda_f62d03b7_operator_call
 
-// @f4 0x141268300
+// @f4 0x141268300  bscore/BSTArray.h:688
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ForEach_nsContainerMenu {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4679,7 +4679,7 @@ BSContainer::ForEachResult BSTArray_ForEach_nsContainerMenu(const BSTArray<BGSIn
 }   // namespace ns_BSTArray_ForEach_nsContainerMenu
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141268480
+// @f4 0x141268480  shared/formcomponents/TESContainer.h:183
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESContainer_ForEachContainerObject_lambda_32e381ea {
@@ -4927,7 +4927,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerObjectV
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141268950
+// @f4 0x141268950  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector {
 struct Manager;
 struct Inner {
@@ -4985,7 +4985,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector
 
-// @f4 0x141268f20
+// @f4 0x141268f20  game/interface/menus/ContainerMenu.cpp:196
 namespace ns_nsContainerMenu_ValidFunc_ctor {
 
 
@@ -5147,7 +5147,7 @@ ValidFunc::ValidFunc(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> 
 }
 }   // namespace ns_nsContainerMenu_ValidFunc_ctor
 
-// @f4 0x141269b10
+// @f4 0x141269b10  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -5222,7 +5222,7 @@ IMenu* TMenuFactory<ContainerMenu, &g_pContainerMenuName>::CreateMenu(UIMessage&
 }
 }   // namespace ns_TMenuFactory_ContainerMenu_g_pContainerMenuNameA_CreateMenu
 
-// @f4 0x142ac7b10
+// @f4 0x142ac7b10  game/interface/menus/ContainerMenu.cpp:558
 namespace ns_init_uConfirmContainerTakeAllMinimumItems {
 // src: PC_PDB_2019 0x142ac7b10: uConfirmContainerTakeAllMinimumItems. One definition, two functions: its dynamic initializer 0x142ac7b10 and its atexit
 // destructor 0x142bf1040.

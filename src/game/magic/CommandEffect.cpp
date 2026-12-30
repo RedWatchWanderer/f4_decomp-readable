@@ -17,7 +17,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140c57f40
+// @f4 0x140c57f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -30,7 +30,7 @@ bool CommandEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CommandEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c57f90
+// @f4 0x140c57f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool CommandEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_CommandEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c57fe0
+// @f4 0x140c57fe0  game/magic/CommandEffect.cpp:34
 namespace ns_CommandEffect_ctor {
 struct CommandEffect
 {
@@ -70,7 +70,7 @@ CommandEffect* CommandEffect_ctor(CommandEffect* apThis)
 }
 }   // namespace ns_CommandEffect_ctor
 
-// @f4 0x140c58020
+// @f4 0x140c58020  game/magic/CommandEffect.cpp:39
 namespace ns_CommandEffect_dtor {
 extern void* CommandEffect_vftable[];
 void ActiveEffect_ClearTarget(void* apThis);
@@ -84,7 +84,7 @@ void CommandEffect_dtor(void** apThis)
 }
 }   // namespace ns_CommandEffect_dtor
 
-// @f4 0x140c58140
+// @f4 0x140c58140  game/magic/CommandEffect.cpp:66
 namespace ns_CommandEffect_OnAdd {
 template <int A, int B> class BSUntypedPointerHandle
 {
@@ -154,7 +154,7 @@ void CommandEffect::OnAdd(MagicTarget* apOriginalTarget)
 }
 }   // namespace ns_CommandEffect_OnAdd
 
-// @f4 0x140c581a0
+// @f4 0x140c581a0  game/magic/CommandEffect.cpp:175
 namespace ns_CommandEffect_GetVisualsTarget {
 struct Object
 {
@@ -197,7 +197,7 @@ TESObjectREFR* CommandEffect_GetVisualsTarget(CommandEffect* container)
 }
 }   // namespace ns_CommandEffect_GetVisualsTarget
 
-// @f4 0x140c58310
+// @f4 0x140c58310  game/magic/CommandEffect.cpp:142
 namespace ns_CommandEffect_SaveGame {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -260,7 +260,7 @@ void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGame
 }
 }   // namespace ns_CommandEffect_SaveGame
 
-// @f4 0x140c583a0
+// @f4 0x140c583a0  game/magic/CommandEffect.cpp:151
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, char*);
 void ActiveEffect_LoadGame(char*, void*);
 
@@ -271,7 +271,7 @@ void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
     ActiveEffect_LoadGame(self, apLoadGameBuffer);
 }
 
-// @f4 0x140c583e0
+// @f4 0x140c583e0  game/magic/CommandEffect.cpp:159
 namespace ns_CommandEffect_FinishLoadGame {
 struct CommandEffect;
 struct Object2;
@@ -365,7 +365,7 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLo
 }
 }   // namespace ns_CommandEffect_FinishLoadGame
 
-// @f4 0x140c58650
+// @f4 0x140c58650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandEffect_lambda_524e1ab6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -378,7 +378,7 @@ bool CommandEffect_lambda_524e1ab6_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CommandEffect_lambda_524e1ab6_operator_call
 
-// @f4 0x140c586d0
+// @f4 0x140c586d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandEffect_lambda_f9e649fa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -391,7 +391,7 @@ bool CommandEffect_lambda_f9e649fa_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_CommandEffect_lambda_f9e649fa_operator_call
 
-// @f4 0x140c58760
+// @f4 0x140c58760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandEffect_lambda_4ee014d3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -404,7 +404,7 @@ bool CommandEffect_lambda_4ee014d3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CommandEffect_lambda_4ee014d3_operator_call
 
-// @f4 0x140c58780
+// @f4 0x140c58780  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -414,7 +414,7 @@ bool CommandEffect_lambda_4ee014d3_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140c587d0
+// @f4 0x140c587d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandEffect_lambda_ee3b429f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -434,7 +434,7 @@ bool CommandEffect_lambda_ee3b429f_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_CommandEffect_lambda_ee3b429f_operator_call
 
-// @f4 0x140c58820
+// @f4 0x140c58820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CommandEffect_lambda_ee3b429f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -483,7 +483,7 @@ CommandEffect* CommandEffect_scalar_deleting_dtor(CommandEffect* apThis, unsigne
 }
 }   // namespace ns_CommandEffect_scalar_deleting_dtor
 
-// @f4 0x142a94b20
+// @f4 0x142a94b20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect();
@@ -503,7 +503,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comman
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CommandEffect
 
-// @f4 0x142a94b50
+// @f4 0x142a94b50  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -512,7 +512,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94b60
+// @f4 0x142a94b60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -524,7 +524,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect
 
-// @f4 0x142a94b70
+// @f4 0x142a94b70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -536,7 +536,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect
 
-// @f4 0x142a94b80
+// @f4 0x142a94b80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -548,7 +548,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect
 
-// @f4 0x142a94b90
+// @f4 0x142a94b90  bscore/bscoremath.h:47
 extern float DEG_1_CommandEffect;
 extern float real_41700000;
 extern float DEG_15_CommandEffect;
@@ -558,7 +558,7 @@ void init_DEG_15_CommandEffect()
 	DEG_15_CommandEffect = real_41700000 * DEG_1_CommandEffect;
 }
 
-// @f4 0x142a94bb0
+// @f4 0x142a94bb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CommandEffect {
 extern float DEG_TO_RAD_CommandEffect;
 extern float DEG_1_CommandEffect;
@@ -569,7 +569,7 @@ void init_DEG_1_CommandEffect()
 }
 }   // namespace ns_init_DEG_1_CommandEffect
 
-// @f4 0x142a94bd0
+// @f4 0x142a94bd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CommandEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -578,7 +578,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CommandEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CommandEffect, 0);
 }
 
-// @f4 0x142a94be0
+// @f4 0x142a94be0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandEffect {
 extern float fHk2BSScaleSC_CommandEffect;
 extern float fBS2HkScaleSC_CommandEffect;
@@ -590,7 +590,7 @@ float init_bhkConvert_fBS2HkScaleSC_CommandEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CommandEffect
 
-// @f4 0x142a94c00
+// @f4 0x142a94c00  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CommandEffect;
 extern float fMaxAngleToConsiderForwardC_CommandEffect;
 
@@ -599,7 +599,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CommandEffect()
     fMaxAngleToConsiderForwardC_CommandEffect = DEG_15_CommandEffect;
 }
 
-// @f4 0x142a94c20
+// @f4 0x142a94c20  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CommandEffect {
 extern float DEG_1_CommandEffect;
 extern float fSmallAngleS_CommandEffect;
@@ -610,7 +610,7 @@ void init_Movement_Constants_fSmallAngleS_CommandEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CommandEffect
 
-// @f4 0x142a94c40
+// @f4 0x142a94c40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CommandEffect {
 extern float DEG_1_CommandEffect;
 extern float fSmallAngleSpeedS_CommandEffect;
@@ -621,7 +621,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CommandEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CommandEffect
 
-// @f4 0x142a94c60
+// @f4 0x142a94c60  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CommandEffect {
 extern float fBS2HkScaleSC_CommandEffect;
 extern float vBS2HkScaleSC_CommandEffect;
@@ -636,7 +636,7 @@ void init_bhkConvert_vBS2HkScaleSC_CommandEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CommandEffect
 
-// @f4 0x142a94c90
+// @f4 0x142a94c90  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CommandEffect;
 extern float vHk2BSScaleSC_CommandEffect;
 extern float vHk2BSScaleSC_m128_f32_1_CommandEffect;

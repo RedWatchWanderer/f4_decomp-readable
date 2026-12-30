@@ -44,7 +44,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f1ebd0
+// @f4 0x140f1ebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_3917b636_operator_call {
 struct ActorMover_lambda_3917b636_operator_call_Target;
 
@@ -67,7 +67,7 @@ bool ActorMover_lambda_3917b636_operator_call(const uint32_t* id, ActorMover_lam
 }
 }   // namespace ns_ActorMover_lambda_3917b636_operator_call
 
-// @f4 0x140f1ec20
+// @f4 0x140f1ec20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMover_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -87,7 +87,7 @@ bool ActorMover_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ActorMover_lambda_4b841932_operator_call
 
-// @f4 0x140f1ec90
+// @f4 0x140f1ec90  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -112,7 +112,7 @@ int ActorMover_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     return true;
 }
 
-// @f4 0x140f1ecf0
+// @f4 0x140f1ecf0  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -138,7 +138,7 @@ int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
     return 1;
 }
 
-// @f4 0x140f1ed30
+// @f4 0x140f1ed30  game/ai/movement/ActorMover.cpp:80
 namespace ns_ActorMover_ctor {
 struct ActorMover {
     void* m_vt;
@@ -149,7 +149,7 @@ extern "C" char ActorMover_vftable;
 ActorMover* ActorMover_ctor(ActorMover* self, Actor* apActor) { self->pActor = apActor; self->m_vt = &ActorMover_vftable; return self; }
 }   // namespace ns_ActorMover_ctor
 
-// @f4 0x140f1ed50
+// @f4 0x140f1ed50  game/ai/movement/ActorMover.cpp:86
 namespace ns_ActorMover_dtor {
 // src: RTTI
 class ActorMover
@@ -168,7 +168,7 @@ void ActorMover::ActorMover_dtor()
 }
 }   // namespace ns_ActorMover_dtor
 
-// @f4 0x140f1ed70
+// @f4 0x140f1ed70  game/ai/movement/ActorMover.cpp:100
 namespace ns_ActorMover_SetGoal_BSTSmartPointer {
 struct ActorMover;
 struct Object2;
@@ -233,7 +233,7 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* aspRequest)
 }
 }   // namespace ns_ActorMover_SetGoal_BSTSmartPointer
 
-// @f4 0x140f1f050
+// @f4 0x140f1f050  game/ai/movement/ActorMover.cpp:161
 namespace ns_ActorMover_SetGoal_TESObjectREFR {
 class BSPathingAvoidNodeArray;
 struct TESObjectREFR;
@@ -262,7 +262,7 @@ bool ActorMover_SetGoal_TESObjectREFR(ActorMover* object, TESObjectREFR* apRefer
 }
 }   // namespace ns_ActorMover_SetGoal_TESObjectREFR
 
-// @f4 0x140f1f270
+// @f4 0x140f1f270  game/ai/movement/ActorMover.cpp:240
 namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR {
 class BSPathingAvoidNodeArray;
 class TESObjectCELL;
@@ -293,7 +293,7 @@ void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* apRefe
 }
 }   // namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR
 
-// @f4 0x140f1f3c0
+// @f4 0x140f1f3c0  game/ai/movement/ActorMover.cpp:217
 namespace ns_ActorMover_SetRequestAndPath {
 struct Object2;
 struct MovementControllerNPC;
@@ -352,7 +352,7 @@ uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* aspRequest, void* 
 }
 }   // namespace ns_ActorMover_SetRequestAndPath
 
-// @f4 0x140f1f460
+// @f4 0x140f1f460  game/ai/movement/ActorMover.cpp:250
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_ActorMover_StopMoving {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -594,7 +594,7 @@ releaseController:
 }   // namespace ns_ActorMover_StopMoving
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140f1f820
+// @f4 0x140f1f820  game/ai/movement/ActorMover.cpp:289
 namespace ns_ActorMover_ClearPath {
 // ActorMover_ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
 
@@ -645,7 +645,7 @@ void ActorMover::ClearPath()
 }
 }   // namespace ns_ActorMover_ClearPath
 
-// @f4 0x140f1f920
+// @f4 0x140f1f920  game/ai/movement/ActorMover.cpp:347
 namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2 {
 class ActorMover;
 class ActorMover {
@@ -694,7 +694,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
 }
 }   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2
 
-// @f4 0x140f1fb40
+// @f4 0x140f1fb40  game/ai/movement/ActorMover.cpp:361
 namespace ns_ActorMover_HasLookAtTarget {
 typedef uint64_t vfunc_t(...);
 
@@ -738,7 +738,7 @@ bool ActorMover::HasLookAtTarget() const
 }
 }   // namespace ns_ActorMover_HasLookAtTarget
 
-// @f4 0x140f1fbc0
+// @f4 0x140f1fbc0  game/ai/movement/ActorMover.cpp:379
 namespace ns_ActorMover_ClearLookAtTarget {
 typedef uint64_t vfunc_t(...);
 
@@ -791,7 +791,7 @@ void ActorMover::ClearLookAtTarget()
 }
 }   // namespace ns_ActorMover_ClearLookAtTarget
 
-// @f4 0x140f20970
+// @f4 0x140f20970  game/ai/movement/ActorMover.cpp:587
 namespace ns_ActorMover_DidPathingFail {
 struct ActorMover;
 struct Object2;
@@ -863,7 +863,7 @@ uint8_t ActorMover::DidPathingFail()
 }
 }   // namespace ns_ActorMover_DidPathingFail
 
-// @f4 0x140f209f0
+// @f4 0x140f209f0  game/ai/movement/ActorMover.cpp:608
 namespace ns_ActorMover_IsPathingComplete {
 struct ActorMover;
 struct Object2;
@@ -936,7 +936,7 @@ uint8_t ActorMover::IsPathingComplete()
 }
 }   // namespace ns_ActorMover_IsPathingComplete
 
-// @f4 0x140f20ba0
+// @f4 0x140f20ba0  game/ai/movement/ActorMover.cpp:672
 namespace ns_ActorMover_IsRequestCompleteResend {
 extern uint8_t IMovementSetGoal_TypeString;
 extern uint8_t IMovementQueryPathingState_TypeString;
@@ -1045,7 +1045,7 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
 }
 }   // namespace ns_ActorMover_IsRequestCompleteResend
 
-// @f4 0x140f20cf0
+// @f4 0x140f20cf0  game/ai/movement/ActorMover.cpp:771
 namespace ns_ActorMover_IsWaitingOnPath {
 struct Controller;
 struct ControllerSource;
@@ -1121,7 +1121,7 @@ bool ActorMover::ActorMover_IsWaitingOnPath()
 }
 }   // namespace ns_ActorMover_IsWaitingOnPath
 
-// @f4 0x140f20d70
+// @f4 0x140f20d70  game/ai/movement/ActorMover.cpp:714
 namespace ns_ActorMover_IsPathing {
 struct ActorMover;
 struct Object2;
@@ -1217,7 +1217,7 @@ unsigned char ActorMover::IsPathing()
 }
 }   // namespace ns_ActorMover_IsPathing
 
-// @f4 0x140f20df0
+// @f4 0x140f20df0  game/ai/movement/ActorMover.cpp:725
 namespace ns_ActorMover_IsStopping {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1341,7 +1341,7 @@ bool ActorMover::IsStopping() const {
 }
 }   // namespace ns_ActorMover_IsStopping
 
-// @f4 0x140f20ee0
+// @f4 0x140f20ee0  game/ai/movement/ActorMover.cpp:749
 namespace ns_ActorMover_IsPathValid {
 struct ActorMover;
 struct Object2;
@@ -1416,7 +1416,7 @@ unsigned char ActorMover::ActorMover_IsPathValid()
 }
 }   // namespace ns_ActorMover_IsPathValid
 
-// @f4 0x140f21240
+// @f4 0x140f21240  game/ai/movement/ActorMover.cpp:917
 namespace ns_ActorMover_GetCurrentSolution {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1521,7 +1521,7 @@ bool ActorMover::GetCurrentSolution(BSTSmartPointer<BSPathingSolution>& arspRetP
 }
 }   // namespace ns_ActorMover_GetCurrentSolution
 
-// @f4 0x140f21660
+// @f4 0x140f21660  game/ai/movement/ActorMover.cpp:792
 namespace ns_ActorMover_SetFlee {
 struct LocalLookupResult;
 struct LocalRefObject;
@@ -1587,7 +1587,7 @@ bool ActorMover::SetFlee(RefObject** aspRequest)
 }
 }   // namespace ns_ActorMover_SetFlee
 
-// @f4 0x140f21710
+// @f4 0x140f21710  game/ai/movement/ActorMover.cpp:801
 namespace ns_ActorMover_SetHide {
 extern "C" char IMovementSetGoal_TypeString;
 
@@ -1651,7 +1651,7 @@ bool ActorMover::SetHide(LocalRefObject** aspRequest)
 }
 }   // namespace ns_ActorMover_SetHide
 
-// @f4 0x140f217c0
+// @f4 0x140f217c0  game/ai/movement/ActorMover.cpp:810
 namespace ns_ActorMover_SetGoalFromLOSRequest {
 // src: PC_PDB_2019 0x140f217c0
 class MovementControllerNPC { public: void** vtbl; };
@@ -1696,7 +1696,7 @@ bool ActorMover::SetGoalFromLOSRequest(BSTSmartPointer<PathingRequestLOS, BSTSma
 }
 }   // namespace ns_ActorMover_SetGoalFromLOSRequest
 
-// @f4 0x140f21870
+// @f4 0x140f21870  game/ai/movement/ActorMover.cpp:819
 namespace ns_ActorMover_SetSafeStraightLine {
 // src: PC_PDB_2019 0x140f21870
 
@@ -1766,7 +1766,7 @@ bool ActorMover::SetSafeStraightLine(const BSTSmartPointer<PathingRequestSafeStr
 }
 }   // namespace ns_ActorMover_SetSafeStraightLine
 
-// @f4 0x140f21920
+// @f4 0x140f21920  game/ai/movement/ActorMover.cpp:972
 namespace ns_ActorMover_BuildRequest_NiPoint3 {
 struct Localm38;
 
@@ -1789,7 +1789,7 @@ void ActorMover_BuildRequest_NiPoint3(unsigned __int64 apActor, unsigned __int64
 }
 }   // namespace ns_ActorMover_BuildRequest_NiPoint3
 
-// @f4 0x140f22c70
+// @f4 0x140f22c70  game/ai/AIProcess.h:1380
 namespace ns_ActorMover_lambda_f44117b8_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void *object);
 
@@ -1799,7 +1799,7 @@ int ActorMover_lambda_f44117b8_operator_call(void *object) {
 }
 }   // namespace ns_ActorMover_lambda_f44117b8_operator_call
 
-// @f4 0x140f22ca0
+// @f4 0x140f22ca0  game/ai/AIProcess.h:1395
 namespace ns_ActorMover_lambda_406d4f93_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1812,7 +1812,7 @@ int ActorMover_lambda_406d4f93_operator_call(Target** slot)
 }
 }   // namespace ns_ActorMover_lambda_406d4f93_operator_call
 
-// @f4 0x140f22cd0
+// @f4 0x140f22cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_d42345d7_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1834,7 +1834,7 @@ bool ActorMover_lambda_d42345d7_operator_call(HandleOwner* owner, void** aHandle
 }
 }   // namespace ns_ActorMover_lambda_d42345d7_operator_call
 
-// @f4 0x140f22d50
+// @f4 0x140f22d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_88cab728_operator_call {
 struct Manager {
     char pad000[0x200];
@@ -1861,7 +1861,7 @@ bool LocalVisitor::ActorMover_lambda_88cab728_operator_call(void* const* aHandle
 }
 }   // namespace ns_ActorMover_lambda_88cab728_operator_call
 
-// @f4 0x140f22de0
+// @f4 0x140f22de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMover_lambda_24e49ca5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1874,7 +1874,7 @@ bool ActorMover_lambda_24e49ca5_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorMover_lambda_24e49ca5_operator_call
 
-// @f4 0x140f22e00
+// @f4 0x140f22e00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMover_lambda_24e49ca5_helper_func_cdecl {
 // Callee declarations
 extern void __fastcall BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* a1, void* a2);
@@ -1887,7 +1887,7 @@ char __cdecl ActorMover_lambda_24e49ca5_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_ActorMover_lambda_24e49ca5_helper_func_cdecl
 
-// @f4 0x140f22e50
+// @f4 0x140f22e50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMover_lambda_d7ad0377_operator_call {
 // Singleton holding the animation entry database; the entry database base is at +0x100.
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1924,7 +1924,7 @@ bool ActorMover_lambda_d7ad0377_operator_call(void *aHandle, AnimationDBEntry **
 }
 }   // namespace ns_ActorMover_lambda_d7ad0377_operator_call
 
-// @f4 0x140f22ea0
+// @f4 0x140f22ea0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1944,7 +1944,7 @@ bool ActorMover_lambda_d7ad0377_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl
 
-// @f4 0x140f22f40
+// @f4 0x140f22f40  game/ai/AIProcess.h:1441
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1958,7 +1958,7 @@ int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void
     return 1;
 }
 
-// @f4 0x140f22f80
+// @f4 0x140f22f80  game/ai/AIProcess.h:1453
 namespace ns_ActorMover_lambda_c46ea825_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1970,7 +1970,7 @@ int ActorMover_lambda_c46ea825_operator_call(void* apArg1)
 }
 }   // namespace ns_ActorMover_lambda_c46ea825_operator_call
 
-// @f4 0x140f22fc0
+// @f4 0x140f22fc0  game/ai/AIProcess.h:1441
 namespace ns_ActorMover_lambda_d5ae8381_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1994,7 +1994,7 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** arEquipp
 }
 }   // namespace ns_ActorMover_lambda_d5ae8381_operator_call
 
-// @f4 0x140f23070
+// @f4 0x140f23070  bssystem/BSTSmartPointer.h:224
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2013,7 +2013,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 	return apThis;
 }
 
-// @f4 0x140f230b0
+// @f4 0x140f230b0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, bool resetCount)
@@ -2042,7 +2042,7 @@ void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, b
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x140f23140
+// @f4 0x140f23140  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover {
 struct HashEntry
 {
@@ -2123,7 +2123,7 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_ActorMover
 
-// @f4 0x140f232b0
+// @f4 0x140f232b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
@@ -2143,7 +2143,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorM
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover
 
-// @f4 0x140f23350
+// @f4 0x140f23350  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -2211,7 +2211,7 @@ AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMo
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementParameters
 
-// @f4 0x140f233a0
+// @f4 0x140f233a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -2279,7 +2279,7 @@ AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManage
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed
 
-// @f4 0x140f233f0
+// @f4 0x140f233f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -2323,7 +2323,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementParameters
 
-// @f4 0x140f23440
+// @f4 0x140f23440  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -2375,7 +2375,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParamete
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed
 
-// @f4 0x140f23490
+// @f4 0x140f23490  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters {
 extern const uint8_t AutoRegisterFactory_vftable_MovementParameters;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParameters;
@@ -2417,7 +2417,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(Factory*
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters
 
-// @f4 0x140f23550
+// @f4 0x140f23550  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed {
 extern const uint8_t AutoRegisterFactory_vftable_MovementParametersFixed;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParametersFixed;
@@ -2459,7 +2459,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(Fac
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed
 
-// @f4 0x140f23850
+// @f4 0x140f23850  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IMovementParameters {
 struct HashEntry {
     uint64_t key;      // 00
@@ -3064,7 +3064,7 @@ void* ActorMover::ScalarDeletingDestructor(unsigned int flags)
 }
 }   // namespace ns_ActorMover_scalar_deleting_dtor
 
-// @f4 0x140f23d30
+// @f4 0x140f23d30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -3142,7 +3142,7 @@ IMovementParameters* BSTDerivedCreator<MovementParameters, IMovementParameters>:
 }
 }   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create
 
-// @f4 0x140f23dc0
+// @f4 0x140f23dc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Create {
 class MemoryManager;
 class MovementParametersFixed;
@@ -3181,7 +3181,7 @@ MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementPar
 }
 }   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Create
 
-// @f4 0x140f23e20
+// @f4 0x140f23e20  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3207,7 +3207,7 @@ void Destroy(BSTDerivedCreator<MovementParameters, IMovementParameters>* creator
 }
 }   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Destroy
 
-// @f4 0x140f23e40
+// @f4 0x140f23e40  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3233,7 +3233,7 @@ void Destroy(BSTDerivedCreator<MovementParametersFixed, IMovementParameters>* cr
 }
 }   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy
 
-// @f4 0x140f23e60
+// @f4 0x140f23e60  bscore/BSTScatterTable.h:211
 struct Self {
     void* f0;
     void* f1;
@@ -3245,7 +3245,7 @@ void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* self)
     self->value = nullptr;
 }
 
-// @f4 0x140f23e70
+// @f4 0x140f23e70  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IBSTCreator<IMovementParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorIMovementParametersEntry {
     uint32_t key;
@@ -3281,7 +3281,7 @@ UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntry
     return entry;
 }
 
-// @f4 0x140f23f30
+// @f4 0x140f23f30  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IMovementParameters()
@@ -3289,7 +3289,7 @@ void BSTScatterTableKernel_NoOpFunctor_IMovementParameters()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters
 
-// @f4 0x140f23f40
+// @f4 0x140f23f40  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x140f23f40
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IMovementParameters>,64,BSTSingletonImplicit> >::QInstance
 // (Game/AI/Movement/ActorMover.cpp): waits on the init barrier, constructs the movement-parameters factory map once and
@@ -3371,7 +3371,7 @@ MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QIns
     return BSTSingletonImplicit_instance_IMovementParameters;
 }
 
-// @f4 0x140f24070
+// @f4 0x140f24070  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_IMovementParameters {
 struct Arg;
 
@@ -3397,7 +3397,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_IMovementParameters(Arg* arName, 
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IMovementParameters
 
-// @f4 0x140f24090
+// @f4 0x140f24090  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IMovementParameters {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_ActorMover_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -3437,7 +3437,7 @@ void BSTScatterTableBase_Rehash_IMovementParameters(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IMovementParameters
 
-// @f4 0x140f24170
+// @f4 0x140f24170  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2 {
 struct ScatterEntry
 {
@@ -3494,7 +3494,7 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2
 
-// @f4 0x140f242c0
+// @f4 0x140f242c0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_IMovementParameters(char* a_map);
@@ -3512,7 +3512,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorM
 	}
 }
 
-// @f4 0x142aadff0
+// @f4 0x142aadff0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover();
@@ -3532,7 +3532,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover
 
-// @f4 0x142aae020
+// @f4 0x142aae020  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3541,7 +3541,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aae030
+// @f4 0x142aae030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover();
@@ -3552,7 +3552,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover
 
-// @f4 0x142aae040
+// @f4 0x142aae040  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover();
@@ -3563,7 +3563,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover
 
-// @f4 0x142aae050
+// @f4 0x142aae050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover();
@@ -3574,7 +3574,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover
 
-// @f4 0x142aae060
+// @f4 0x142aae060  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover();
@@ -3585,7 +3585,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover
 
-// @f4 0x142aae070
+// @f4 0x142aae070  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorMover {
 extern float DEG_1_ActorMover;
 extern float real_41700000;
@@ -3597,7 +3597,7 @@ void init_DEG_15_ActorMover()
 }
 }   // namespace ns_init_DEG_15_ActorMover
 
-// @f4 0x142aae090
+// @f4 0x142aae090  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_ActorMover;
 extern float DEG_1_ActorMover;
 
@@ -3606,7 +3606,7 @@ void init_DEG_1_ActorMover()
     DEG_1_ActorMover = DEG_TO_RAD_ActorMover;
 }
 
-// @f4 0x142aae0b0
+// @f4 0x142aae0b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorMover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3615,7 +3615,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMover, 0);
 }
 
-// @f4 0x142aae0c0
+// @f4 0x142aae0c0  game/ai/movement/ActorMover.cpp:72
 namespace ns_init_autoRegisterMovementParameters {
 extern int MovementParameters_GetClassType_icrc;
 extern unsigned char autoRegisterMovementParameters[];
@@ -3635,7 +3635,7 @@ void init_autoRegisterMovementParameters()
 }
 }   // namespace ns_init_autoRegisterMovementParameters
 
-// @f4 0x142aae110
+// @f4 0x142aae110  game/ai/movement/ActorMover.cpp:73
 namespace ns_init_autoRegisterMovementParametersFixed {
 extern int MovementParametersFixed_GetClassType_icrc;
 extern unsigned char autoRegisterMovementParametersFixed[];
@@ -3655,7 +3655,7 @@ void init_autoRegisterMovementParametersFixed()
 }
 }   // namespace ns_init_autoRegisterMovementParametersFixed
 
-// @f4 0x142aae160
+// @f4 0x142aae160  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMover {
 extern float fHk2BSScaleSC_ActorMover;
 extern float fBS2HkScaleSC_ActorMover;
@@ -3667,7 +3667,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActorMover()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMover
 
-// @f4 0x142aae260
+// @f4 0x142aae260  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMover {
 extern float DEG_15_ActorMover;
 extern float fMaxAngleToConsiderForwardC_ActorMover;
@@ -3678,7 +3678,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMover()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMover
 
-// @f4 0x142aae280
+// @f4 0x142aae280  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMover {
 extern float DEG_15_ActorMover;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMover;
@@ -3689,7 +3689,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMover
 
-// @f4 0x142aae380
+// @f4 0x142aae380  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorMover {
 extern float DEG_1_ActorMover;
 extern float fSmallAngleS_ActorMover;
@@ -3700,7 +3700,7 @@ void init_Movement_Constants_fSmallAngleS_ActorMover()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorMover
 
-// @f4 0x142aae3a0
+// @f4 0x142aae3a0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ActorMover;
 extern float fSmallAngleSpeedS_ActorMover;
 
@@ -3709,7 +3709,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorMover()
     fSmallAngleSpeedS_ActorMover = DEG_1_ActorMover;
 }
 
-// @f4 0x142aae3c0
+// @f4 0x142aae3c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorMover {
 extern float fBS2HkScaleSC_ActorMover;
 extern float vBS2HkScaleSC_ActorMover;
@@ -3724,7 +3724,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActorMover()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorMover
 
-// @f4 0x142aae3f0
+// @f4 0x142aae3f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorMover {
 extern float fHk2BSScaleSC_ActorMover;
 extern float vHk2BSScaleSC_ActorMover;

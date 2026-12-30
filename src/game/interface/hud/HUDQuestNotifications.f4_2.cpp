@@ -5,7 +5,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140a85c60
+// @f4 0x140a85c60  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -75,7 +75,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ObjectivesInWayOfXP> >::EventSo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor
 
-// @f4 0x140a85d10
+// @f4 0x140a85d10  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

@@ -11,7 +11,7 @@
 #include "types/SFRendererInitializedEvent.h"
 #include "types/BSScaleformRenderer.h"
 
-// @f4 0x142111000
+// @f4 0x142111000  bsmenu/BSScaleformManager.cpp:301
 namespace ns_BSScaleformManager_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -128,7 +128,7 @@ BSEventNotifyControl BSScaleformManager::ProcessEvent(const SFRendererInitialize
 }
 }   // namespace ns_BSScaleformManager_ProcessEvent
 
-// @f4 0x1421113e0
+// @f4 0x1421113e0  bsmenu/BSScaleformManager.cpp:316
 namespace ns_BSScaleformManager_ParseFontConfig {
 // src: PC_PDB_2019 0x1421113e0
 
@@ -494,7 +494,7 @@ void BSScaleformManager::ParseFontConfig()
 }
 }   // namespace ns_BSScaleformManager_ParseFontConfig
 
-// @f4 0x142111960
+// @f4 0x142111960  bsmenu/BSScaleformManager.cpp:568
 namespace ns_BSScaleformManager_SetupTextManager {
 namespace Scaleform {
 class MemoryHeap
@@ -641,7 +641,7 @@ void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* apFontLib)
 }
 }   // namespace ns_BSScaleformManager_SetupTextManager
 
-// @f4 0x142111c40
+// @f4 0x142111c40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringWCS {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -766,21 +766,21 @@ template void BSTScatterTableBase<TableTraits>::KillTable(
     void (&functor)(BSFixedStringWCS const&, BSFixedStringWCS const&), bool freeEntries);
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringWCS
 
-// @f4 0x142b15540
+// @f4 0x142b15540  bsmenu/BSScaleformManager.cpp:51
 namespace ns_init_bFileUncacheOnMenuOpen {
 // src: PC_PDB_2019 0x142b15540: bFileUncacheOnMenuOpen. One definition, two functions: its dynamic initializer 0x142b15540 and its atexit
 // destructor 0x142c01220.
 SettingT<INISettingCollection> bFileUncacheOnMenuOpen("bFileUncacheOnMenuOpen:Interface", false);
 }   // namespace ns_init_bFileUncacheOnMenuOpen
 
-// @f4 0x142b158b0
+// @f4 0x142b158b0  bsmenu/BSScaleformManager.cpp:43
 namespace ns_init_sDebugTextFont {
 // src: PC_PDB_2019 0x142b158b0: sDebugTextFont. One definition, two functions: its dynamic initializer 0x142b158b0 and its atexit
 // destructor 0x142c01420.
 SettingT<INISettingCollection> sDebugTextFont("sDebugTextFont:Fonts", "$ConsoleFont");
 }   // namespace ns_init_sDebugTextFont
 
-// @f4 0x142b15910
+// @f4 0x142b15910  bsmenu/BSScaleformManager.cpp:41
 namespace ns_init_sFontConfigFile {
 // src: PC_PDB_2019 0x142b15910: sFontConfigFile. One definition, two functions: its dynamic initializer 0x142b15910 and its atexit
 // destructor 0x142c01460.

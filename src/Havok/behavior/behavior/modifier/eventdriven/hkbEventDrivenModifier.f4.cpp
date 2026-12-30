@@ -5,7 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ed39f0
+// @f4 0x141ed39f0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:87
 struct hkbContext;
 struct hkbGeneratorSyncInfo;
 struct hkbCharacter;

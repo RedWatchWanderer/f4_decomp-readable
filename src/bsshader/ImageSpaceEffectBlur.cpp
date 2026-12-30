@@ -7,7 +7,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142897730
+// @f4 0x142897730  bsshader/ImageSpaceEffectBlur.cpp:176
 namespace ns_ImageSpaceEffectBlur_ctor {
 // Initialises an image-space blur effect and its inherited effect arrays.
 // src: RTTI (??_7ImageSpaceEffectBlur@@6B@)
@@ -46,7 +46,7 @@ ImageSpaceEffectBlur::ImageSpaceEffectBlur() {
 }
 }   // namespace ns_ImageSpaceEffectBlur_ctor
 
-// @f4 0x142897780
+// @f4 0x142897780  bsshader/ImageSpaceEffectBlur.cpp:186
 namespace ns_ImageSpaceEffectBlur_dtor {
 extern "C" void* ImageSpaceEffectBlur_vftable;
 extern "C" void ImageSpaceEffect_dtor(void* self);
@@ -99,7 +99,7 @@ extern "C" void ImageSpaceEffectBlur_dtor(ImageSpaceEffectBlur* self)
 }
 }   // namespace ns_ImageSpaceEffectBlur_dtor
 
-// @f4 0x142898310
+// @f4 0x142898310  bsshader/ImageSpaceEffectBlur.cpp:351
 namespace ns_ImageSpaceEffectFullScreenBlur_ctor {
 struct EffectArray
 {
@@ -185,7 +185,7 @@ ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::ImageSpaceEffect
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_ctor
 
-// @f4 0x142898410
+// @f4 0x142898410  bsshader/ImageSpaceEffectBlur.cpp:358
 namespace ns_ImageSpaceEffectFullScreenBlur_dtor {
 extern "C" void ImageSpaceTexture_dtor(void* self);
 extern "C" void ImageSpaceEffect_dtor(void* self);
@@ -237,7 +237,7 @@ extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBl
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_dtor
 
-// @f4 0x142898510
+// @f4 0x142898510  bsshader/ImageSpaceEffectBlur.cpp:381
 namespace ns_ImageSpaceEffectFullScreenBlur_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -377,7 +377,7 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageSpaceEffectFullScreenBlur* effect
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_Setup
 
-// @f4 0x142899170
+// @f4 0x142899170  bsshader/ImageSpaceEffectBlur.cpp:615
 namespace ns_ImageSpaceEffectFullScreenBlur_BorrowTextures {
 
 
@@ -433,7 +433,7 @@ void ImageSpaceEffectFullScreenBlur::BorrowTextures(ImageSpaceEffectParam*)
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_BorrowTextures
 
-// @f4 0x142899260
+// @f4 0x142899260  bsshader/ImageSpaceEffectBlur.cpp:629
 namespace ns_ImageSpaceEffectFullScreenBlur_ReturnTextures {
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T>
@@ -490,7 +490,7 @@ void ImageSpaceEffectFullScreenBlur::ReturnTextures()
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_ReturnTextures
 
-// @f4 0x1428992d0
+// @f4 0x1428992d0  bsshader/ImageSpaceEffectBlur.cpp:640
 namespace ns_ImageSpaceEffectFullScreenBlur_CheckCamera {
 // src: PDB 1.10.155
 struct NiPoint3
@@ -629,7 +629,7 @@ void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apAr
     return apArg1;
 }
 
-// @f4 0x1428995b0
+// @f4 0x1428995b0  bsshader/ImageSpaceEffectBlur.h:76
 namespace ns_ImageSpaceEffectBlur_SetBrightPass {
 struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb4];
@@ -639,7 +639,7 @@ struct ImageSpaceEffectBlur {
 void ImageSpaceEffectBlur_SetBrightPass(ImageSpaceEffectBlur* self, bool abBrightPass) { self->bBrightPass = abBrightPass; }
 }   // namespace ns_ImageSpaceEffectBlur_SetBrightPass
 
-// @f4 0x1428995c0
+// @f4 0x1428995c0  bsshader/ImageSpaceEffectBlur.h:86
 namespace ns_ImageSpaceEffectBlur_SetComputeShader {
 struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb6];
@@ -649,7 +649,7 @@ struct ImageSpaceEffectBlur {
 void ImageSpaceEffectBlur_SetComputeShader(ImageSpaceEffectBlur* self, bool abComputeShader) { self->bComputeShader = abComputeShader; }
 }   // namespace ns_ImageSpaceEffectBlur_SetComputeShader
 
-// @f4 0x1428995d0
+// @f4 0x1428995d0  bsshader/ImageSpaceShaderParam.h:85
 struct Object {
     char pad00[0x80];
     uint32_t width;   // 80
@@ -663,7 +663,7 @@ void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t width, uin
     object->height = height;
 }
 
-// @f4 0x1428995e0
+// @f4 0x1428995e0  bsshader/ImageSpaceEffectBlur.h:81
 namespace ns_ImageSpaceEffectBlur_SetHDRPass {
 struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb5];
@@ -673,7 +673,7 @@ struct ImageSpaceEffectBlur {
 void ImageSpaceEffectBlur_SetHDRPass(ImageSpaceEffectBlur* self, bool abHDRPass) { self->bHDRPass = abHDRPass; }
 }   // namespace ns_ImageSpaceEffectBlur_SetHDRPass
 
-// @f4 0x1428995f0
+// @f4 0x1428995f0  bsshader/ImageSpaceEffectBlur.h:70
 namespace ns_ImageSpaceEffectBlur_SetRadius {
 struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb0];
@@ -683,7 +683,7 @@ struct ImageSpaceEffectBlur {
 void ImageSpaceEffectBlur_SetRadius(ImageSpaceEffectBlur* self, int aiRadius) { self->iRadius = aiRadius; }
 }   // namespace ns_ImageSpaceEffectBlur_SetRadius
 
-// @f4 0x142b4eee0
+// @f4 0x142b4eee0  bsshader/ImageSpaceEffectBlur.cpp:48
 struct BlurSample
 {
     float offsetX, offsetY;

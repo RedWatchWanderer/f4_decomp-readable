@@ -13,7 +13,7 @@
 #include "types/BSOcclusionShape.h"
 #include "types/BSOcclusionBox.h"
 
-// @f4 0x141cc7bd0
+// @f4 0x141cc7bd0  bsmain/BSOcclusionBox.cpp:62
 namespace ns_BSOcclusionBox_ctor {
 class NiPoint3
 {
@@ -83,7 +83,7 @@ BSOcclusionBox::BSOcclusionBox()
 }
 }   // namespace ns_BSOcclusionBox_ctor
 
-// @f4 0x141cc7ca0
+// @f4 0x141cc7ca0  bsmain/BSOcclusionBox.cpp:74
 namespace ns_BSOcclusionBox_ctor_NiPoint3 {
 class NiPlane { public: NiPlane(); float v[4]; };
 
@@ -132,7 +132,7 @@ BSOcclusionBox::BSOcclusionBox(const NiPoint3& arCenter, const NiPoint3& arHalfE
 }
 }   // namespace ns_BSOcclusionBox_ctor_NiPoint3
 
-// @f4 0x141cc7d70
+// @f4 0x141cc7d70  bsmain/BSOcclusionBox.cpp:123
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS
 

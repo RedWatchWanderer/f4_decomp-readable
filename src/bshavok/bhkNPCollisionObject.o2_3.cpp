@@ -21,7 +21,7 @@
 #include "types/bhkPhysicsSystem.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141d810a0
+// @f4 0x141d810a0  bshavok/bhkNPCollisionObject.cpp:1173
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalQwordAt20Offset18(const uint64_t* const* fields) {
     const uint64_t* values = fields[4];
@@ -31,7 +31,7 @@ bool HasOptionalQwordAt20Offset18(const uint64_t* const* fields) {
     return false;
 }
 
-// @f4 0x141d810c0
+// @f4 0x141d810c0  bshavok/bhkNPCollisionObject.cpp:620
 namespace ns_bhkNPCollisionObject_GetAabb {
 extern "C" void* bhkPhysicsSystem_getWorld(void* object);
 extern "C" int32_t* bhkPhysicsSystem_GetBodyId(void* object, int32_t* value, uint32_t index);
@@ -73,7 +73,7 @@ bool bhkNPCollisionObject::GetAabb(void* arAabbOut)
 }
 }   // namespace ns_bhkNPCollisionObject_GetAabb
 
-// @f4 0x141d81150
+// @f4 0x141d81150  bshavok/bhkNPCollisionObject.cpp:56
 namespace ns_bhkNPCollisionObject_ResetSim {
 struct Empty
 {
@@ -91,7 +91,7 @@ void NiAVObject::bhkNPCollisionObject_ResetSim(void* unused)
 }
 }   // namespace ns_bhkNPCollisionObject_ResetSim
 
-// @f4 0x141d817b0
+// @f4 0x141d817b0  bshavok/bhkNPCollisionObject.cpp:991
 struct Owner {
     uint8_t pad[1];
 };
@@ -129,7 +129,7 @@ bool bhkNPCollisionObject::RemoveProperty(uint16_t flags)
     return false;
 }
 
-// @f4 0x141d81840
+// @f4 0x141d81840  bshavok/bhkNPCollisionObject.cpp:1178
 namespace ns_bhkNPCollisionObject_ReleaseSystemInstance {
 
 
@@ -167,7 +167,7 @@ void bhkNPCollisionObject::ReleaseSystemInstance()
 }
 }   // namespace ns_bhkNPCollisionObject_ReleaseSystemInstance
 
-// @f4 0x141d81880
+// @f4 0x141d81880  bshavok/bhkNPCollisionObject.cpp:1193
 namespace ns_bhkNPCollisionObject_LockMotionImpl {
 // src: RTTI - bhkNPCollisionObject vtable slot 44 (LockMotionImpl)
 // Tail-call the base implementation with motion type 2.
@@ -181,7 +181,7 @@ void bhkNPCollisionObject_LockMotionImpl(bhkNPCollisionObject* self)
 }
 }   // namespace ns_bhkNPCollisionObject_LockMotionImpl
 
-// @f4 0x141d81890
+// @f4 0x141d81890  bshavok/bhkNPCollisionObject.cpp:1081
 namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_dtor {
 
 
@@ -344,7 +344,7 @@ bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData()
 }
 }   // namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_dtor
 
-// @f4 0x141d81930
+// @f4 0x141d81930  bshavok/bhkNPCollisionObject.cpp:1094
 namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint {
 
 
@@ -429,7 +429,7 @@ bhkNPCollisionObjectUnlinked::bhkNPCollisionObjectUnlinked(unsigned int auiSyste
 }
 }   // namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint
 
-// @f4 0x141d819b0
+// @f4 0x141d819b0  bshavok/bhkNPCollisionObject.cpp:1101
 namespace ns_bhkNPCollisionObjectUnlinked_SetSceneGraphObject {
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
@@ -572,7 +572,7 @@ inserted:
 }
 }   // namespace ns_bhkNPCollisionObjectUnlinked_SetSceneGraphObject
 
-// @f4 0x141d81c90
+// @f4 0x141d81c90  bshavok/bhkNPCollisionObject.cpp:1274
 namespace ns_bhkNPCollisionProxyObject_ctor {
 extern "C" void NiCollisionObject_ctor(void* object);  // NiCollisionObject::NiCollisionObject
 extern "C" {
@@ -627,7 +627,7 @@ bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObj
 }
 }   // namespace ns_bhkNPCollisionProxyObject_ctor
 
-// @f4 0x141d81eb0
+// @f4 0x141d81eb0  bshavok/bhkNPCollisionObject.cpp:1306
 namespace ns_bhkNPCollisionProxyObject_LockMotionImpl {
 class hknpBSWorld;
 struct PhysicsEntity;
@@ -694,7 +694,7 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
 }
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl
 
-// @f4 0x141d81f90
+// @f4 0x141d81f90  bshavok/bhkNPCollisionObject.cpp:141
 // Same code as 0x14019c020 (matched). Original name unknown.
 void bhkNPCollisionObject_CreateObject();
 
@@ -704,7 +704,7 @@ void CreateNS_bhkNPCollisionObject_Create(void)
     return;
 }
 
-// @f4 0x141d81ff0
+// @f4 0x141d81ff0  bshavok/bhkNPCollisionObject.cpp:1181
 namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call {
 struct PhysicsWorld;
 struct bhkPhysicsSystem

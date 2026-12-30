@@ -13,7 +13,7 @@
 #include "types/BSAnimNote.h"
 #include "types/BSLookIKNote.h"
 
-// @f4 0x141c48d60
+// @f4 0x141c48d60  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:51
 namespace ns_BSLookIKNote_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -91,7 +91,7 @@ NiObject* BSLookIKNote::CreateObject()
 }
 }   // namespace ns_BSLookIKNote_CreateObject
 
-// @f4 0x141c49010
+// @f4 0x141c49010  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:182
 
 // src: PC_PDB_2019 NiString, size 0x8: m_kHandle at 0x0
 class NiString

@@ -15,28 +15,28 @@
 #include "types/NiStream.h"
 #include "types/NiSearchPath.h"
 
-// @f4 0x141db9990
+// @f4 0x141db9990  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // Clears the top bit of each 32-bit lane of the vector (the absolute value of four floats) and returns it.
 __m128i hkMath_quadFabs_bhkStream(const __m128i* value)
 {
     return _mm_srli_epi32(_mm_slli_epi32(*value, 1), 1);
 }
 
-// @f4 0x141db99b0
+// @f4 0x141db99b0  bshavok/bhkStream.cpp:24
 extern unsigned int CurrentLayout;
 void bhkStream_SetSaveTargetLayout(unsigned int value)
 {
     CurrentLayout = value;
 }
 
-// @f4 0x141db99c0
+// @f4 0x141db99c0  bshavok/bhkStream.cpp:28
 extern unsigned int CurrentLayout;
 unsigned int bhkStream_GetSaveTargetLayout()
 {
     return CurrentLayout;
 }
 
-// @f4 0x141db99d0
+// @f4 0x141db99d0  bshavok/bhkStream.cpp:39
 namespace ns_bhkStream_SaveBinary_hkVector4f {
 // src: PC_PDB_2019 0x141db99d0
 
@@ -68,7 +68,7 @@ namespace bhkStream
 }
 }   // namespace ns_bhkStream_SaveBinary_hkVector4f
 
-// @f4 0x141db9a90
+// @f4 0x141db9a90  bshavok/bhkStream.cpp:63
 namespace ns_bhkStream_LoadBinary_hkVector4f {
 extern __declspec(thread) uint32_t etMemContextS;
 struct AllocationContext {
@@ -131,7 +131,7 @@ int LoadBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>
 }
 }   // namespace ns_bhkStream_LoadBinary_hkVector4f
 
-// @f4 0x141db9bc0
+// @f4 0x141db9bc0  bshavok/bhkStream.cpp:206
 namespace ns_bhkStream_SaveBinary_uint {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
@@ -166,7 +166,7 @@ int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
 }
 }   // namespace ns_bhkStream_SaveBinary_uint
 
-// @f4 0x141db9e00
+// @f4 0x141db9e00  bshavok/bhkStream.cpp:127
 namespace ns_bhkStream_SaveBinary_hknpShape {
 // src: PC_PDB_2019 0x141db9e00
 
@@ -374,7 +374,7 @@ int bhkStream::SaveBinary(NiStream& arStream, hknpShape const* apShape) throw()
 }
 }   // namespace ns_bhkStream_SaveBinary_hknpShape
 
-// @f4 0x141dba100
+// @f4 0x141dba100  bshavok/bhkStream.cpp:295
 class DispatchInterface_28 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -511,7 +511,7 @@ uint64_t bhkStream_SaveBinary_hkQsTransformf(uint64_t arStream, uint64_t arTrans
     return callResult10;
 }
 
-// @f4 0x141dba260
+// @f4 0x141dba260  bshavok/bhkStream.cpp:319
 namespace ns_bhkStream_LoadBinary_hkQsTransformf {
 // src: PC_PDB_2019 0x141dba260
 // void bhkStream::LoadBinary(NiStream& arStream, hkQsTransformf& arTransf) (BSHavok/bhkStream.cpp): reads a
@@ -548,7 +548,7 @@ void bhkStream::LoadBinary(NiStream& arStream, hkQsTransformf& arTransf)
 }
 }   // namespace ns_bhkStream_LoadBinary_hkQsTransformf
 
-// @f4 0x141dbac00
+// @f4 0x141dbac00  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_hkVector4f {
 
 
@@ -599,7 +599,7 @@ void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& stream, hkVector4f* values, 
 }
 }   // namespace ns_NiBinaryStreamSave_hkVector4f
 
-// @f4 0x141dbac20
+// @f4 0x141dbac20  gamebryo/corelibs/nimain/NiStream.inl:48
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -613,7 +613,7 @@ void NiStreamSaveBinary_hkVector4f(Object* object, void* context)
     vo->total += value;
 }
 
-// @f4 0x141dbac50
+// @f4 0x141dbac50  Havok/common/serialize/resource/hkObjectResource.h:43
 namespace ns_hkObjectResource_stealContents_hkRootLevelContainer {
 class hkBuiltinTypeRegistry {
 public:

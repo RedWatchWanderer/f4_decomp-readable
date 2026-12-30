@@ -4,7 +4,7 @@
 #include "types/hkSeekableStreamReader.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141943f50
+// @f4 0x141943f50  Havok/common/serialize/util/xml/hkXmlParser.cpp:361
 #pragma push_macro("RETURN_FAILURE_IF")
 // hkXmlParser::nextNode: returns the next XML node from a stream, buffering character
 // data until a real tag follows it.

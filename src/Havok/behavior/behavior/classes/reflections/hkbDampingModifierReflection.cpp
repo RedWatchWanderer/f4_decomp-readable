@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141de16b0
+// @f4 0x141de16b0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:273
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthkbDampingModifier(void* apThis)
 		hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de16d0
+// @f4 0x141de16d0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:279
 namespace ns_cleanupLoadedObjecthkbDampingModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkbDampingModifier(hkbDampingModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifier
 
-// @f4 0x141de16e0
+// @f4 0x141de16e0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:283
 namespace ns_getVtablehkbDampingModifier {
 void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* out, int value);
 
@@ -42,7 +42,7 @@ void* getVtablehkbDampingModifier()
 }
 }   // namespace ns_getVtablehkbDampingModifier
 
-// @f4 0x142afafe0
+// @f4 0x142afafe0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:263
 extern unsigned char hkbDampingModifier_Members[];
 extern const char hkbDampingModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -55,7 +55,7 @@ void init_hkbDampingModifierClass()
     hkClass_ctor(hkbDampingModifierClass, "hkbDampingModifier", hkbModifierClass, 192, 0, 0, 0, 0, hkbDampingModifier_Members, 13, hkbDampingModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142afb050
+// @f4 0x142afb050  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:305
 namespace ns_init_hkbDampingModifierTypeInfo {
 extern const char* hkbDampingModifierTypeInfo;
 extern const char* hkbDampingModifierTypeInfo_m_scopedName;

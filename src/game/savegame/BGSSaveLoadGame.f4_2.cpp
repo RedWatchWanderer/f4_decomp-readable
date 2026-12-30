@@ -8,7 +8,7 @@
 #include "types/BGSSaveLoadFormIDMap.h"
 #include "types/BGSSaveLoadHistory.h"
 
-// @f4 0x140cdb990
+// @f4 0x140cdb990  game/savegame/BGSSaveLoadGame.cpp:59
 namespace ns_BGSSaveLoadGame_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -164,7 +164,7 @@ BGSSaveLoadGame::BGSSaveLoadGame() : pOldChangesMap(0), iGlobalFlags(0), cCurren
 }
 }   // namespace ns_BGSSaveLoadGame_ctor
 
-// @f4 0x140cde4f0
+// @f4 0x140cde4f0  game/savegame/BGSSaveLoadGame.cpp:239
 namespace ns_BGSSaveLoadGame_SaveGame {
 extern __declspec(thread) uint32_t etMemContextS;
 

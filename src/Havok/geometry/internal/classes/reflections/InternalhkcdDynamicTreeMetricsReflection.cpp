@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a975c0
+// @f4 0x141a975c0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:161
 namespace ns_hkcdDynamicTree_CentroidMetric_staticClass {
 extern unsigned char hkcdDynamicTreeCentroidMetricClass[];
 
@@ -15,7 +15,7 @@ void* hkcdDynamicTree_CentroidMetric_staticClass()
 }
 }   // namespace ns_hkcdDynamicTree_CentroidMetric_staticClass
 
-// @f4 0x141a975d0
+// @f4 0x141a975d0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:113
 namespace ns_hkcdDynamicTree_BalanceMetric_staticClass {
 extern unsigned char hkcdDynamicTreeBalanceMetricClass[];
 
@@ -25,7 +25,7 @@ void* hkcdDynamicTree_BalanceMetric_staticClass()
 }
 }   // namespace ns_hkcdDynamicTree_BalanceMetric_staticClass
 
-// @f4 0x141a975e0
+// @f4 0x141a975e0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:65
 namespace ns_hkcdDynamicTree_AnisotropicMetric_staticClass {
 extern unsigned char hkcdDynamicTreeAnisotropicMetricClass[];
 
@@ -35,27 +35,27 @@ void* hkcdDynamicTree_AnisotropicMetric_staticClass()
 }
 }   // namespace ns_hkcdDynamicTree_AnisotropicMetric_staticClass
 
-// @f4 0x141a975f0
+// @f4 0x141a975f0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:72
 void finishLoadedObjecthkcdDynamicTreeAnisotropicMetric()
 {
 }
 
-// @f4 0x141a97600
+// @f4 0x141a97600  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:78
 void cleanupLoadedObjecthkcdDynamicTreeAnisotropicMetric()
 {
 }
 
-// @f4 0x141a97610
+// @f4 0x141a97610  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:120
 void finishLoadedObjecthkcdDynamicTreeBalanceMetric()
 {
 }
 
-// @f4 0x141a97620
+// @f4 0x141a97620  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:126
 void cleanupLoadedObjecthkcdDynamicTreeBalanceMetric()
 {
 }
 
-// @f4 0x141a97630
+// @f4 0x141a97630  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:168
 namespace ns_finishLoadedObjecthkcdDynamicTreeCentroidMetric {
 // src: PC_PDB_2019 0x141a97630
 class CentroidMetricCleanup {
@@ -66,7 +66,7 @@ public:
 void CentroidMetricCleanup::cleanupLoadedObjecthkcdDynamicTreeCentroidMetric() {}
 }   // namespace ns_finishLoadedObjecthkcdDynamicTreeCentroidMetric
 
-// @f4 0x141a97640
+// @f4 0x141a97640  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:174
 namespace ns_cleanupLoadedObjecthkcdDynamicTreeCentroidMetric {
 // Base object with a single virtual member; its trivial override has no work to do.
 class hkBaseObject {
@@ -78,7 +78,7 @@ public:
 void hkBaseObject::cleanupLoadedObjecthkcdDynamicTreeCentroidMetric() {}
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicTreeCentroidMetric
 
-// @f4 0x141a97650
+// @f4 0x141a97650  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:59
 // src: PC_PDB_2019 0x141a97650
 struct hkcdDynamicTree_BalanceMetric_ctor
 {
@@ -89,7 +89,7 @@ hkcdDynamicTree_BalanceMetric_ctor::hkcdDynamicTree_BalanceMetric_ctor()
 {
 }
 
-// @f4 0x141a97660
+// @f4 0x141a97660  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:28
 // src: PC_PDB_2019 0x141a97660  hkcdDynamicTree::CentroidMetric::CentroidMetric(hkFinishLoadedObjectFlag f)
 struct hkcdDynamicTree_CentroidMetric_ctor
 {
@@ -100,28 +100,28 @@ hkcdDynamicTree_CentroidMetric_ctor::hkcdDynamicTree_CentroidMetric_ctor()
 {
 }
 
-// @f4 0x141a97670
+// @f4 0x141a97670  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:86
 // src: PC_PDB_2019 0x141a97670  static void* hkcdDynamicTree::CentroidMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_AnisotropicMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141a97680
+// @f4 0x141a97680  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:54
 // src: PC_PDB_2019 0x141a97680  static void* hkcdDynamicTree::BalanceMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_BalanceMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141a97690
+// @f4 0x141a97690  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:23
 // src: PC_PDB_2019 0x141a97690  static void* hkcdDynamicTree::CentroidMetric::operator new(unsigned __int64 n, void* p)
 void* hkcdDynamicTree_CentroidMetric_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae97d0
+// @f4 0x142ae97d0  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:62
 namespace ns_init_hkcdDynamicTreeAnisotropicMetricClass {
 class hkClass;
 class hkClassEnum;
@@ -145,7 +145,7 @@ void hkClassInit_hkcdDynamicTreeAnisotropicMetric()
 }
 }   // namespace ns_init_hkcdDynamicTreeAnisotropicMetricClass
 
-// @f4 0x142ae9830
+// @f4 0x142ae9830  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:110
 // Havok reflection descriptors.
 struct hkClass;
 struct hkClassEnum;
@@ -166,7 +166,7 @@ void init_hkcdDynamicTreeBalanceMetricClass()
     hkClass_ctor(&hkcdDynamicTreeBalanceMetricClass, "hkcdDynamicTreeBalanceMetric", 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae9890
+// @f4 0x142ae9890  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeMetricsReflection.cpp:158
 namespace ns_init_hkcdDynamicTreeCentroidMetricClass {
 class hkClass;
 class hkClassEnum;

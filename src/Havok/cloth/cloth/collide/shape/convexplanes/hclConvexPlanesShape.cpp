@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141f84b50
+// @f4 0x141f84b50  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:39
 namespace ns_hclConvexPlanesShape_ctor_hkAabb {
 class LocalAllocator;
 
@@ -99,7 +99,7 @@ hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* ob
 }
 }   // namespace ns_hclConvexPlanesShape_ctor_hkAabb
 
-// @f4 0x141f84c60
+// @f4 0x141f84c60  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:87
 namespace ns_hclConvexPlanesShape_dtor {
 
 class hkMemoryAllocator {
@@ -151,7 +151,7 @@ void hclConvexPlanesShape_dtor(hclConvexPlanesShape* shape)
 }
 }   // namespace ns_hclConvexPlanesShape_dtor
 
-// @f4 0x141f84f10
+// @f4 0x141f84f10  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:164
 struct Transform
 {
     float values[4];

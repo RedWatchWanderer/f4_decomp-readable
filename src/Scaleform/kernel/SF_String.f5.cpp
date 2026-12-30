@@ -3,7 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x1421252f0
+// @f4 0x1421252f0  Scaleform/kernel/SF_String.cpp:1018
 namespace ns_Scaleform_StringBuffer_Insert {
 namespace Scaleform
 {
@@ -82,7 +82,7 @@ void Scaleform::StringBuffer::Insert(const char* substr, UPInt posAt, SPInt len)
 }
 }   // namespace ns_Scaleform_StringBuffer_Insert
 
-// @f4 0x142125b00
+// @f4 0x142125b00  Scaleform/kernel/SF_String.cpp:633
 namespace ns_Scaleform_String_UnescapeSpecialHTML {
 namespace Scaleform
 {

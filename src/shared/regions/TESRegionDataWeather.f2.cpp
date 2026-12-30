@@ -9,7 +9,7 @@
 #include "types/TESRegionData.h"
 #include "types/TESRegionDataWeather.h"
 
-// @f4 0x140290b10
+// @f4 0x140290b10  shared/regions/TESRegionDataWeather.cpp:106
 extern bool TESRegionData_SetPriority(TESRegionData *, unsigned char);
 
 // src: PC_PDB_2019 0x140290b10

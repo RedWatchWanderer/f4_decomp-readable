@@ -9,10 +9,10 @@
 #include "NiObject.h"
 #include <stddef.h>
 
-// @f4 0x141ba8a70
+// @f4 0x141ba8a70  gamebryo/corelibs/nimain/NiQuaternion.cpp:27
 struct Type { float x,y,z,w; Type(float a,float b,float c,float d); }; Type::Type(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
 
-// @f4 0x141ba8aa0
+// @f4 0x141ba8aa0  gamebryo/corelibs/nimain/NiQuaternion.cpp:31
 namespace ns_NiQuaternion_ctor_NiPoint3 {
 class NiQuaternion
 {
@@ -37,7 +37,7 @@ NiQuaternion::NiQuaternion(float fAngle, const NiPoint3& axis)
 }
 }   // namespace ns_NiQuaternion_ctor_NiPoint3
 
-// @f4 0x141ba8b20
+// @f4 0x141ba8b20  gamebryo/corelibs/nimain/NiQuaternion.cpp:36
 struct Vector4
 {
     float x;
@@ -59,11 +59,11 @@ Vector4 Vector4::NiQuaternion_operator_add(const Vector4& right) const
     return sum;
 }
 
-// @f4 0x141ba8b70
+// @f4 0x141ba8b70  gamebryo/corelibs/nimain/NiQuaternion.cpp:42
 struct Float4 { float x, y, z, w; Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4 operator-(const Float4& o) const; };
 Float4 Float4::operator-(const Float4& o) const { return Float4(x - o.x, y - o.y, z - o.z, w - o.w); }
 
-// @f4 0x141ba8bc0
+// @f4 0x141ba8bc0  gamebryo/corelibs/nimain/NiQuaternion.cpp:48
 namespace ns_NiQuaternion_operator_sub_2 {
 class NiQuaternion
 {
@@ -86,7 +86,7 @@ NiQuaternion NiQuaternion::NiQuaternion_operator_sub() const
 }
 }   // namespace ns_NiQuaternion_operator_sub_2
 
-// @f4 0x141ba8dd0
+// @f4 0x141ba8dd0  gamebryo/corelibs/nimain/NiQuaternion.cpp:98
 namespace ns_NiQuaternion_FromAngleAxis {
 struct NiQuaternion {
     float m_fW;
@@ -113,7 +113,7 @@ void NiQuaternion_FromAngleAxis(NiQuaternion* out, float angle, const NiPoint3* 
 }
 }   // namespace ns_NiQuaternion_FromAngleAxis
 
-// @f4 0x141ba8e50
+// @f4 0x141ba8e50  gamebryo/corelibs/nimain/NiQuaternion.cpp:54
 namespace ns_NiQuaternion_UnitInverse {
 struct NiQuaternion { float w,x,y,z; };
 // Preserves the scalar component and negates the vector part.
@@ -122,7 +122,7 @@ NiQuaternion NiQuaternion_UnitInverse(const NiQuaternion& p) {
 }
 }   // namespace ns_NiQuaternion_UnitInverse
 
-// @f4 0x141ba9200
+// @f4 0x141ba9200  gamebryo/corelibs/nimain/NiQuaternion.cpp:88
 void NiQuaternion_Slerp(void*, float, void*, void*);
 
 void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6)
@@ -134,12 +134,12 @@ void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, 
     NiQuaternion_Slerp(apArg1, (1.0f - apArg2) * (apArg2 * 2.0f), tmp, tmp2);
 }
 
-// @f4 0x141ba9370
+// @f4 0x141ba9370  gamebryo/corelibs/nimain/NiQuaternion.cpp:239
 namespace ns_NiQuaternion_FromEulerAnglesXYZ {
 struct NiQuaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void NiQuaternion::NiQuaternion_FromEulerAnglesXYZ(float afXAngle,float afYAngle,float afZAngle){afXAngle=afXAngle*-0.5f;float cx=cosf(afXAngle);afYAngle=afYAngle*0.5f;float cy=cosf(afYAngle);afZAngle=afZAngle*-0.5f;float cz=cosf(afZAngle);float sx=sinf(afXAngle);float sy=sinf(afYAngle);float sz=sinf(afZAngle);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
 }   // namespace ns_NiQuaternion_FromEulerAnglesXYZ
 
-// @f4 0x141ba9660
+// @f4 0x141ba9660  gamebryo/corelibs/nimain/NiQuaternion.cpp:174
 namespace ns_NiQuaternion_Snap {
 extern const float real_322bcc77;
 extern const float xmm_7fffffff7fffffff7fffffff7fffffff;
@@ -173,7 +173,7 @@ void NiQuaternion::NiQuaternion_Snap()
 }
 }   // namespace ns_NiQuaternion_Snap
 
-// @f4 0x141ba96e0
+// @f4 0x141ba96e0  gamebryo/corelibs/nimain/NiQuaternion.cpp:202
 class Stream_141ba96e0 {
 public:
     virtual void Unk00();
@@ -210,7 +210,7 @@ void NiQuaternion_LoadBinary(Values_141ba96e0* values, Loader_141ba96e0* loader)
     stream->position += stream->Read(&values->fourth, 4);
 }
 
-// @f4 0x141ba9790
+// @f4 0x141ba9790  gamebryo/corelibs/nimain/NiQuaternion.cpp:210
 namespace ns_NiQuaternion_SaveBinary {
 // NiQuaternion // src: PDB 1.10.155
 struct NiQuaternion

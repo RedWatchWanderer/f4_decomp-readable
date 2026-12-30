@@ -8,7 +8,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiAdditionalGeometryData.h"
 
-// @f4 0x141bae950
+// @f4 0x141bae950  gamebryo/corelibs/nimain/NiGeometryData.cpp:788
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_NiGeometryData_IsEqual {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -201,7 +201,7 @@ bool NiGeometryData::IsEqual(NiObject* pkObject)
 }   // namespace ns_NiGeometryData_IsEqual
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141bb03b0
+// @f4 0x141bb03b0  gamebryo/corelibs/nimain/NiBound.inl:66
 // A four-float vector.  src: reasoned name
 struct Vec4 {
     float m_fX, m_fY, m_fZ, m_fW;
@@ -216,7 +216,7 @@ bool NiBound_operator_ne(const Vec4* a, const Vec4* b)
     return (uint8_t)nEqual == 0;
 }
 
-// @f4 0x141bb03f0
+// @f4 0x141bb03f0  gamebryo/corelibs/nimain/NiColor.h:209
 namespace ns_NiColorA_operator_ne {
 struct Vector4 { float x; float y; float z; float w; };
 static __forceinline bool Equal4(const Vector4& a, const Vector4& b)

@@ -11,7 +11,7 @@
 #include "types/BSShaderProperty.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1428c6c10
+// @f4 0x1428c6c10  bsshader/BSPSysSimpleColorModifier.cpp:264
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
 struct BSPSysSimpleColorModifier;
 struct Arg1;
@@ -90,7 +90,7 @@ void BSPSysSimpleColorModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers
 
-// @f4 0x1428c6cb0
+// @f4 0x1428c6cb0  bsshader/BSPSysSimpleColorModifier.cpp:285
 namespace ns_BSPSysSimpleColorModifier_LoadBinary {
 // BSPSysSimpleColorModifier::LoadBinary  // src: RTTI (owner class, virtual slot 27) and the NiObject stream layout
 // Reads six floats and three colours after the base modifier data.
@@ -149,7 +149,7 @@ void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStr
 }
 }   // namespace ns_BSPSysSimpleColorModifier_LoadBinary
 
-// @f4 0x1428c6dc0
+// @f4 0x1428c6dc0  bsshader/BSPSysSimpleColorModifier.cpp:302
 void NiPSysModifier_LinkObject();
 
 void BSPSysSimpleColorModifier_LinkObject(void)
@@ -158,7 +158,7 @@ void BSPSysSimpleColorModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x1428c6dd0
+// @f4 0x1428c6dd0  bsshader/BSPSysSimpleColorModifier.cpp:307
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysSimpleColorModifier_RegisterStreamables(void)
@@ -167,7 +167,7 @@ void BSPSysSimpleColorModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c6de0
+// @f4 0x1428c6de0  bsshader/BSPSysSimpleColorModifier.cpp:312
 
 struct NiStream
 {
@@ -209,7 +209,7 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream& stream)
     NiColorA_SaveBinary(&colors[2], &stream);
 }
 
-// @f4 0x1428c6fb0
+// @f4 0x1428c6fb0  bsshader/BSPSysSimpleColorModifier.cpp:282
 namespace ns_BSPSysSimpleColorModifier_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -289,7 +289,7 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CreateObject
 
-// @f4 0x1428c7080
+// @f4 0x1428c7080  bsshader/BSPSysSimpleColorModifier.cpp:33
 namespace ns_BSPSysSimpleColorModifier_ctor_char {
 // The engine's pooled string.  src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
 class BSFixedString
@@ -357,7 +357,7 @@ BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* pcName, const N
 }
 }   // namespace ns_BSPSysSimpleColorModifier_ctor_char
 
-// @f4 0x1428c7460
+// @f4 0x1428c7460  bsshader/BSPSysSimpleColorModifier.cpp:245
 namespace ns_BSPSysSimpleColorModifier_SetSystemPointer {
 struct NiRTTI
 {
@@ -416,7 +416,7 @@ void BSPSysSimpleColorModifier::SetSystemPointer()
 }
 }   // namespace ns_BSPSysSimpleColorModifier_SetSystemPointer
 
-// @f4 0x1428c74d0
+// @f4 0x1428c74d0  bsshader/BSPSysSimpleColorModifier.cpp:67
 namespace ns_BSPSysSimpleColorModifier_ctor {
 struct BSPSysSimpleColorModifier
 {
@@ -454,7 +454,7 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier_ctor(BSPSysSimpleColorModif
 }
 }   // namespace ns_BSPSysSimpleColorModifier_ctor
 
-// @f4 0x1428c7520
+// @f4 0x1428c7520  bsshader/BSPSysSimpleColorModifier.cpp:202
 namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials {
 struct NiRTTI
 {
@@ -661,7 +661,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }
 }   // namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials
 
-// @f4 0x1428c7960
+// @f4 0x1428c7960  bsshader/BSPSysSimpleColorModifier.cpp:282
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysSimpleColorModifier_CreateObject();
 
@@ -671,7 +671,7 @@ void CreateNS_BSPSysSimpleColorModifier_Create(void)
     return;
 }
 
-// @f4 0x1428c7970
+// @f4 0x1428c7970  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_CreateUniqueMaterialFunctor {
 // src: PC_PDB_2019 0x1428c7970
 class NiNode;
@@ -760,7 +760,7 @@ struct CreateUniqueMaterialFunctor
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<CreateUniqueMaterialFunctor>(NiAVObject*, CreateUniqueMaterialFunctor&);
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_CreateUniqueMaterialFunctor
 
-// @f4 0x1428c7a50
+// @f4 0x1428c7a50  bsshader/BSPSysSimpleColorModifier.cpp:189
 namespace ns_CreateUniqueMaterialFunctor_operator_call {
 struct Inner {
     char pad00[0x58];
@@ -804,7 +804,7 @@ void* BSPSysSimpleColorModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428c7b00
+// @f4 0x1428c7b00  bsshader/BSPSysSimpleColorModifier.h:35
 namespace ns_BSPSysSimpleColorModifier_GetRTTI {
 class NiRTTI;
 class BSPSysSimpleColorModifier;
@@ -817,7 +817,7 @@ const NiRTTI* BSPSysSimpleColorModifier_GetRTTI(const BSPSysSimpleColorModifier*
 }
 }   // namespace ns_BSPSysSimpleColorModifier_GetRTTI
 
-// @f4 0x142b4fc40
+// @f4 0x142b4fc40  bsshader/BSPSysSimpleColorModifier.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysSimpleColorModifier_ms_RTTI;

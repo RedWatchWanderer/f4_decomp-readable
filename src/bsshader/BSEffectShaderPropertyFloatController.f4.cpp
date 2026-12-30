@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x1428c5d40
+// @f4 0x1428c5d40  bsshader/BSEffectShaderPropertyFloatController.cpp:24
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

@@ -31,7 +31,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
 
-// @f4 0x140198e80
+// @f4 0x140198e80  shared/misc/BGSInteractionUtils.cpp:399
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InteractionUtils_CollectInteractionData_IKeywordFormBase {
@@ -211,7 +211,7 @@ namespace InteractionUtils
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140199140
+// @f4 0x140199140  shared/misc/BGSInteractionUtils.cpp:427
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InteractionUtils_CollectInteractionData_BGSInteractionUtils {
@@ -398,7 +398,7 @@ namespace InteractionUtils
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14019bb20
+// @f4 0x14019bb20  shared/misc/BGSInteractionUtils.cpp:1280
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -539,7 +539,7 @@ bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TE
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14019c380
+// @f4 0x14019c380  shared/misc/BGSInteractionUtils.cpp:246
 namespace ns_CreateIdleRootArray {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString constructors and destructor)
 class BSFixedString {
@@ -653,7 +653,7 @@ bool CreateIdleRootArray(const TESRace& arRace, SEX aeSex, const Unknown_SubGrap
 }
 }   // namespace ns_CreateIdleRootArray
 
-// @f4 0x14019c530
+// @f4 0x14019c530  shared/misc/BGSInteractionUtils.cpp:275
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CollectQualifyingIdlesForBehaviors {
@@ -857,7 +857,7 @@ bool CollectQualifyingIdlesForBehaviors(const BSScrapArray<BGSBehaviorRootData>&
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14019cba0
+// @f4 0x14019cba0  shared/misc/BGSInteractionUtils.cpp:343
 namespace ns_CreateRootIdleArray {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -933,7 +933,7 @@ void CreateRootIdleArray(const char* apIdleManagerRootNameC, const char* apProje
 }
 }   // namespace ns_CreateRootIdleArray
 
-// @f4 0x14019e140
+// @f4 0x14019e140  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_InteractionCombatData {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1014,7 +1014,7 @@ template uint32_t Unknown_Array<InteractionUtils::InteractionCombatData>::BSTArr
     const AnimationClipDataSingleton::AnimationClipData& aP0, const SubgraphIdentifier& aP1, const BSFixedString& aP2, bool aP3);
 }   // namespace ns_BSTArray_Add_InteractionCombatData
 
-// @f4 0x14019e200
+// @f4 0x14019e200  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_BGSInteractionUtils {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1064,7 +1064,7 @@ uint32_t BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixed
 }
 }   // namespace ns_BSTArray_Add_BGSInteractionUtils
 
-// @f4 0x14019e340
+// @f4 0x14019e340  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_BGSInteractionUtils_3 {
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1117,7 +1117,7 @@ uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& 
 }
 }   // namespace ns_BSTArray_Add_BGSInteractionUtils_3
 
-// @f4 0x14019eb30
+// @f4 0x14019eb30  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_InteractionCombatData {
 class BSFixedString {
     const void* pData;
@@ -1170,7 +1170,7 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
 }
 }   // namespace ns_BSTArray_ConstructItems_InteractionCombatData
 
-// @f4 0x14019ee20
+// @f4 0x14019ee20  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData {
 class TESIdleForm;
 class BSFixedString {

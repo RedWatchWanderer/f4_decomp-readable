@@ -24,7 +24,7 @@
 #include "types/BGSTerrainVisibilityData.h"
 #include "enums/BSResource.h"
 
-// @f4 0x1407cbca0
+// @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -52,11 +52,11 @@ void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* arpData)
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy
 
-// @f4 0x1407cbd20
+// @f4 0x1407cbd20  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:98
 // Returns a fixed byte-sized constant.
 unsigned char BGSTerrainVisibilityDataDB_DBTraits_IsReleasable() { return 1; }
 
-// @f4 0x1407cbdd0
+// @f4 0x1407cbdd0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:117
 namespace ns_BGSTerrainVisibilityDataDB_KillSDM {
 namespace BSResource {
 class IEntryDB;
@@ -103,7 +103,7 @@ void KillSDM()
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_KillSDM
 
-// @f4 0x1407cbe60
+// @f4 0x1407cbe60  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:130
 namespace ns_BGSTerrainVisibilityDataDB_Request {
 // Loads a resource by name: builds the path under the "vis" folder, finds the entry in the
 // resource table, releases the caller's previous reference if it is the same entry and asks the
@@ -156,7 +156,7 @@ int BGSTerrainVisibilityDataDB_Request(const char* apNameText, void** arResult, 
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_Request
 
-// @f4 0x1407cbf50
+// @f4 0x1407cbf50  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:149
 namespace ns_BGSTerrainVisibilityDataDB_Demand {
 extern unsigned char BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address[];
 extern unsigned char str_vis[];
@@ -228,7 +228,7 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 apNameText, __int64 arResult, 
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_Demand
 
-// @f4 0x1407cc070
+// @f4 0x1407cc070  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB {
 namespace BSResource {
 
@@ -438,7 +438,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cc400
+// @f4 0x1407cc400  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_c93c53fb {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -746,7 +746,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 } // namespace anon
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_c93c53fb
 
-// @f4 0x1407cc7c0
+// @f4 0x1407cc7c0  bscore/bstintrusiverbtree.h:45
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
 TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
@@ -778,7 +778,7 @@ TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
     return result;
 }
 
-// @f4 0x1407cc830
+// @f4 0x1407cc830  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_6c1d3102 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -852,7 +852,7 @@ void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(SlotRing* ring, Owner* 
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_6c1d3102
 
-// @f4 0x1407cc920
+// @f4 0x1407cc920  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB {
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(TreeNode** root, TreeNode* node);
@@ -911,7 +911,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cca60
+// @f4 0x1407cca60  bscore/bstintrusiverbtree.h:547
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -968,7 +968,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
     return done;
 }
 
-// @f4 0x1407ccba0
+// @f4 0x1407ccba0  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1038,7 +1038,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     return true;
 }
 
-// @f4 0x1407cccf0
+// @f4 0x1407cccf0  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1108,7 +1108,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
     return true;
 }
 
-// @f4 0x1407cce40
+// @f4 0x1407cce40  bscore/bstintrusiverbtree.h:436
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -1147,7 +1147,7 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
 
-// @f4 0x1407cceb0
+// @f4 0x1407cceb0  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft {
 
 struct Tree
@@ -1177,7 +1177,7 @@ void Tree::BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibili
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft
 
-// @f4 0x1407ccf20
+// @f4 0x1407ccf20  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData {
 struct StreamBase
 {
@@ -1202,14 +1202,14 @@ void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* aEnt
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData
 
-// @f4 0x1407ccf40
+// @f4 0x1407ccf40  VC/type_traits:1790
 // Returns the object it is given unchanged.
 void* std_move_BGSTerrainVisibilityData(void* self)
 {
     return self;
 }
 
-// @f4 0x1407ccf50
+// @f4 0x1407ccf50  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BGSTerrainVisibilityData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1240,7 +1240,7 @@ void* BSTObjectArena_ctor_BGSTerrainVisibilityData(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd000
+// @f4 0x1407cd000  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainVisibilityData {
 void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 
@@ -1263,7 +1263,7 @@ void* BSResource_Entry_ctor_BGSTerrainVisibilityData(void* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd060
+// @f4 0x1407cd060  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BGSTerrainVisibilityDataDB(void* p);
@@ -1299,7 +1299,7 @@ Derived::Derived() {
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor
 
-// @f4 0x1407cd0d0
+// @f4 0x1407cd0d0  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_BGSTerrainVisibilityDataDB {
 void* BSResource_DAP_Allocate(uint32_t size);
 
@@ -1381,7 +1381,7 @@ void* InitAndReturnSelf(void* self) {
     return self;
 }
 
-// @f4 0x1407cd1d0
+// @f4 0x1407cd1d0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData {
 namespace BGSTerrainVisibilityDataDB {
 
@@ -1445,7 +1445,7 @@ BGSTerrainVisibilityDataDB::ObjQueueBase::ObjQueueBase() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd3e0
+// @f4 0x1407cd3e0  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
@@ -1460,7 +1460,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainVisibilityData(void* apAr
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd420
+// @f4 0x1407cd420  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_BGSTerrainVisibilityData {
 // addr: 0x14066f5a0
 // src: public symbol (BSResource::REntryCache constructor, DAP allocator, 64 buckets)
@@ -1505,7 +1505,7 @@ EntryCache* EntryCache::BSResource_REntryCache_ctor_BGSTerrainVisibilityData()
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd490
+// @f4 0x1407cd490  bsresource/bsresourcestreamer.h:441
 namespace ns_BSResource_Streamer_ctor_BGSTerrainVisibilityData {
 extern "C" unsigned char BSResource_Streamer_deadbeef_BGSTerrainVisibilityData[];
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData(void*);
@@ -1594,7 +1594,7 @@ Streamer::Streamer()
 }
 }   // namespace ns_BSResource_Streamer_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd580
+// @f4 0x1407cd580  bsresource/BSResourceEntryDB.h:436
 void BSFixedString_ctor_2(void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType(void* apArg1)
@@ -1604,7 +1604,7 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_ArgsType(vo
     return apArg1;
 }
 
-// @f4 0x1407cd5a0
+// @f4 0x1407cd5a0  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -1617,7 +1617,7 @@ void* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainV
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cd5c0
+// @f4 0x1407cd5c0  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB_2 {
 extern "C" void BSFixedString_ctor(void* string);
 
@@ -1644,7 +1644,7 @@ Self* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainV
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB_2
 
-// @f4 0x1407cd610
+// @f4 0x1407cd610  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:31
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apName)
@@ -1653,7 +1653,7 @@ void* BGSTerrainVisibilityDataDB_NameContext_ctor(char* apThis, const char* apNa
 	return apThis;
 }
 
-// @f4 0x1407cd680
+// @f4 0x1407cd680  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BGSTerrainVisibilityData {
 struct QueueBlock {
     void* items[128];
@@ -1729,7 +1729,7 @@ void BSTObjectArena_dtor_BGSTerrainVisibilityData(BlockQueue* queue)
 }
 }   // namespace ns_BSTObjectArena_dtor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd7e0
+// @f4 0x1407cd7e0  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor {
 struct Object;
 struct Object2;
@@ -1800,7 +1800,7 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor
 
-// @f4 0x1407cd8a0
+// @f4 0x1407cd8a0  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_BGSTerrainVisibilityDataDB {
 struct Slot
 {
@@ -1837,7 +1837,7 @@ void EntryDB::BSResource_EntryDBBase_dtor_BGSTerrainVisibilityDataDB() throw()
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cd930
+// @f4 0x1407cd930  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BGSTerrainVisibilityData {
 class NiAVObject {
 public:
@@ -1855,7 +1855,7 @@ void BSResource_REntryCache_dtor_BGSTerrainVisibilityData(NiAVObject* object)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd950
+// @f4 0x1407cd950  bsresource/BSResourceEntryDB.h:351
 namespace ns_BSResource_RHandleType_dtor_BGSTerrainVisibilityData {
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(void* apQueue, EntryNode* apEntry);
@@ -1904,7 +1904,7 @@ RHandle::~RHandle() {
 }
 }   // namespace ns_BSResource_RHandleType_dtor_BGSTerrainVisibilityData
 
-// @f4 0x1407cd9b0
+// @f4 0x1407cd9b0  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_BGSTerrainVisibilityData {
 // addr: 0x1407cd9b0
 // src: reasoned name (symbol map: ??1BSFixedString@@QEAA@XZ at 0x141b41e60)
@@ -1929,7 +1929,7 @@ void BSResource_Streamer_dtor_BGSTerrainVisibilityData(Self* self)
 }
 }   // namespace ns_BSResource_Streamer_dtor_BGSTerrainVisibilityData
 
-// @f4 0x1407cda10
+// @f4 0x1407cda10  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData {
 // src: PC_PDB_2019 0x1407cda10
 
@@ -2041,7 +2041,7 @@ RHandleType<
 } // namespace BSResource
 }   // namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData
 
-// @f4 0x1407cda90
+// @f4 0x1407cda90  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB {
 void BSFixedString_operator_assign(void*, void*);
 
@@ -2099,7 +2099,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDa
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cdcf0
+// @f4 0x1407cdcf0  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData {
 struct Node
 {
@@ -2135,7 +2135,7 @@ void* BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData(uint8_t* begin, 
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData
 
-// @f4 0x1407cdd40
+// @f4 0x1407cdd40  bsresource/bsresourceentrycache.h:562
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
@@ -2181,7 +2181,7 @@ void Lock::WithReadLock(void* arg) {
     _InterlockedDecrement(&lock.v);
 }
 
-// @f4 0x1407cddf0
+// @f4 0x1407cddf0  bsresource/bsresourceentrycache.h:296
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData {
 struct ID
 {
@@ -2219,7 +2219,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(void* 
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData
 
-// @f4 0x1407cde70
+// @f4 0x1407cde70  bsresource/bsresourceentrycache.h:92
 namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2257,7 +2257,7 @@ void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData(Ctrl* apCtr
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData
 
-// @f4 0x1407cdf00
+// @f4 0x1407cdf00  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2285,7 +2285,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData(Ctrl* apCt
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainVisibilityData
 
-// @f4 0x1407cdf80
+// @f4 0x1407cdf80  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BGSTerrainVisibilityData {
 struct TargetObject
 {
@@ -2314,7 +2314,7 @@ uint32_t BSTObjectArena_Add_BGSTerrainVisibilityData(TargetObject* object, Sourc
 }
 }   // namespace ns_BSTObjectArena_Add_BGSTerrainVisibilityData
 
-// @f4 0x1407cdfb0
+// @f4 0x1407cdfb0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2358,7 +2358,7 @@ void PushPointer(LockFreePointerRing* ring, void* apElement)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainVisibilityData
 
-// @f4 0x1407ce0c0
+// @f4 0x1407ce0c0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2387,7 +2387,7 @@ Cursor* BSTObjectArena_Begin_BGSTerrainVisibilityData(Container* container, Curs
     return result;
 }
 
-// @f4 0x1407ce130
+// @f4 0x1407ce130  bsresource/BSResourceEntryDB.h:615
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB {
 // The target reference passed by value.  src: reasoned name
 struct TargetRef
@@ -2406,7 +2406,7 @@ void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* s
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407ce170
+// @f4 0x1407ce170  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BGSTerrainVisibilityDataDB {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(void* apQueue, EntryNode* apEntry);
@@ -2446,7 +2446,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407ce1c0
+// @f4 0x1407ce1c0  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_CancelLoads {
 // src: PC_PDB_2019 0x1407ce1c0
 namespace BGSTerrainVisibilityDataDB
@@ -2491,7 +2491,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_CancelLoads
 
-// @f4 0x1407ce1d0
+// @f4 0x1407ce1d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BGSTerrainVisibilityData {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
@@ -2563,7 +2563,7 @@ void BSTObjectArena_Clear_BGSTerrainVisibilityData(ObjectArena* arena, bool abFr
 }
 }   // namespace ns_BSTObjectArena_Clear_BGSTerrainVisibilityData
 
-// @f4 0x1407ce320
+// @f4 0x1407ce320  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
@@ -2577,7 +2577,7 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainVisibilityData(void* apAr
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainVisibilityData
 
-// @f4 0x1407ce360
+// @f4 0x1407ce360  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2647,7 +2647,7 @@ void BSResource_REntryCache_Clear_BGSTerrainVisibilityData(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_BGSTerrainVisibilityData
 
-// @f4 0x1407ce420
+// @f4 0x1407ce420  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BGSTerrainVisibilityData {
 // BSTObjectArena_ClearFront_BGSTerrainVisibilityData: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -2701,7 +2701,7 @@ void SlotPool::BSTObjectArena_ClearFront_BGSTerrainVisibilityData(bool abFreeMem
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BGSTerrainVisibilityData
 
-// @f4 0x1407ce640
+// @f4 0x1407ce640  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BGSTerrainVisibilityData {
 struct HeapObject {
     uint8_t field_00[0x18];
@@ -2733,7 +2733,7 @@ HeapObject* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* owner, 
 }
 }   // namespace ns_BSResource_REntryCache_Create_BGSTerrainVisibilityData
 
-// @f4 0x1407ce6c0
+// @f4 0x1407ce6c0  bsresource/BSResourceEntryDB.h:1624
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* p0);
 extern "C" void* BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(void* a0, void* a1, void* a2, void* a3, unsigned char a4, void* a5);
 
@@ -2747,7 +2747,7 @@ void* forward_to_member(void* a0, void* a1, void* a2, unsigned char a3, void* a4
                  BSResource_ID_ctor_char_BSResourceID(&resolved[0]), a2, a3, a4);
 }
 
-// @f4 0x1407ce730
+// @f4 0x1407ce730  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData {
 struct BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData_Owner
 {
@@ -2797,7 +2797,7 @@ found:
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData
 
-// @f4 0x1407ce840
+// @f4 0x1407ce840  bsresource/BSResourceEntryDB.h:1099
 namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData {
 struct TempBuffer {
     uint8_t data[0x10];
@@ -2813,7 +2813,7 @@ void BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVis
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData
 
-// @f4 0x1407ce8a0
+// @f4 0x1407ce8a0  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct Stream {
@@ -2893,11 +2893,11 @@ int BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(void* first, c
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407ce9c0
+// @f4 0x1407ce9c0  bsresource/BSResourceEntryDB.h:1371
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(char*, int, unsigned char);
 void BSResource_EntryDB_DoLoadIfSameOrBetter_BGSTerrainVisibilityDataDB(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB(self + 0x100, a, 1); }
 
-// @f4 0x1407ce9d0
+// @f4 0x1407ce9d0  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB {
 struct Object;
 
@@ -2915,7 +2915,7 @@ void BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB(Object* ap
 }
 }   // namespace ns_BSResource_EntryDB_DoMergeLoadsFromTo_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407ceae0
+// @f4 0x1407ceae0  bsresource/BSResourceEntryDB.h:966
 void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(void* owner, void* value);
 
 void BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB(void* owner)
@@ -2924,7 +2924,7 @@ void BSResource_EntryDBBase_FlushReleaseQueue_BGSTerrainVisibilityDataDB(void* o
     BSResource_EntryBucketQueue_Process_lambda_6c1d3102((char*)owner + 0x2600, &saved);
 }
 
-// @f4 0x1407ceb00
+// @f4 0x1407ceb00  bsresource/BSResourceEntryDB.h:1700
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(void* target, void** pptr);
 
@@ -2955,7 +2955,7 @@ void FlushRange(Obj* self, bool abFullQueue) {
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases_bool
 
-// @f4 0x1407ceb80
+// @f4 0x1407ceb80  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases {
 void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(void* arg0, void* arg1);
 
@@ -2967,7 +2967,7 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases(void* 
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases
 
-// @f4 0x1407cebc0
+// @f4 0x1407cebc0  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB {
 struct Handle {
     void* value;
@@ -3009,7 +3009,7 @@ bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, vo
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cec80
+// @f4 0x1407cec80  bscore/bstsingleton.h:184
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
@@ -3023,7 +3023,7 @@ void BSTSingletonSDM_InitSDM_BGSTerrainVisibilityDataDB()
         BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB = BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BGSTerrainVisibilityDataDB);
 }
 
-// @f4 0x1407cecb0
+// @f4 0x1407cecb0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSTerrainVisibilityDataDB {
 struct Singleton;
 struct SingletonSource;
@@ -3039,7 +3039,7 @@ void BSTSingletonSDMBase_InitSDM_BGSTerrainVisibilityDataDB()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cece0
+// @f4 0x1407cece0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_BGSTerrainVisibilityData {
 class BGSTerrainVisibilityData;
 namespace BGSTerrainVisibilityDataDB { struct DBTraits {}; }
@@ -3186,7 +3186,7 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_BGSTerrainVisibilityData
 
-// @f4 0x1407ceef0
+// @f4 0x1407ceef0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSTerrainVisibilityDataDB {
 // BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBGSTerrainVisibilityDataDB_DBTraits {
@@ -3212,7 +3212,7 @@ void BSResource_EntryDBBGSTerrainVisibilityDataDB_DBTraitsSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cef20
+// @f4 0x1407cef20  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSTerrainVisibilityDataDB {
 // BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBGSTerrainVisibilityDataDB_DBTraits {
@@ -3238,7 +3238,7 @@ void BSResource_EntryDBBGSTerrainVisibilityDataDB_DBTraitsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cf0f0
+// @f4 0x1407cf0f0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData {
 // Lock-free ring of 128 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
@@ -3275,23 +3275,23 @@ void* PopPointer(LockFreePointerRing* ring)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainVisibilityData
 
-// @f4 0x1407cf1a0
+// @f4 0x1407cf1a0  bsresource/bsresourceentrycache.h:69
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData() {}
 
-// @f4 0x1407cf1b0
+// @f4 0x1407cf1b0  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_BGSTerrainVisibilityData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
 
-// @f4 0x1407cf1c0
+// @f4 0x1407cf1c0  bscore/BSTObjectArena.h:68
 void* BSTObjectArena_PageEndT_BGSTerrainVisibilityData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
 
-// @f4 0x1407cf1d0
+// @f4 0x1407cf1d0  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3338,7 +3338,7 @@ bool BSResource_EntryQueue_Pop_BGSTerrainVisibilityData(LockedQueue* queue, Queu
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BGSTerrainVisibilityData
 
-// @f4 0x1407cf6f0
+// @f4 0x1407cf6f0  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData {
 // src: PC_PDB_2019 0x1407cf6f0
 
@@ -3410,7 +3410,7 @@ TerrainStreamRequest* TerrainVisibilityStreamer::PruneHeadProcessed(TerrainStrea
 }
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSTerrainVisibilityData
 
-// @f4 0x1407cfa10
+// @f4 0x1407cfa10  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSTerrainVisibilityDataDB {
 // src: PC_PDB_2019 (BSFixedString, reduced)
 class BSFixedString
@@ -3577,7 +3577,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<TerrainVisibilityEntryDBTraits>::Q
 }
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cfb00
+// @f4 0x1407cfb00  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BGSTerrainVisibilityDataDB {
 // BSResource::EntryDBBase<...>::Release
 // src: PC_PDB_2019
@@ -3625,7 +3625,7 @@ void EntryDBBase::Release(Entry *apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBase_Release_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cfb50
+// @f4 0x1407cfb50  bsresource/BSResourceEntryDB.h:315
 namespace ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData {
 class TESForm;
 
@@ -3666,7 +3666,7 @@ void BSResource_RHandleType_Release_BGSTerrainVisibilityData(TESForm* apEntry)
 }
 }   // namespace ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData
 
-// @f4 0x1407cfd60
+// @f4 0x1407cfd60  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData {
 struct Node;
 extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(Node** root, Node** fixNode, Node** fixParent);
@@ -3785,7 +3785,7 @@ void UnlinkRBNode(Node* z) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData
 
-// @f4 0x1407cff00
+// @f4 0x1407cff00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData {
 struct Entry
 {
@@ -3838,7 +3838,7 @@ void BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData(List* list, bool abF
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSTerrainVisibilityData
 
-// @f4 0x1407cff80
+// @f4 0x1407cff80  bsresource/bsresourceentrycache.h:881
 namespace ns_BSResource_REntryCache_RemoveTombstones_BGSTerrainVisibilityData {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
@@ -3999,7 +3999,7 @@ void BSTScatterTable::RehashClearTombstones() {
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_BGSTerrainVisibilityData
 
-// @f4 0x1407d0200
+// @f4 0x1407d0200  bsresource/BSResourceEntryDB.h:1457
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request {
 struct Owner {
     uint8_t unk00[0x100];
@@ -4021,7 +4021,7 @@ int BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request(Owner* owner,
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request
 
-// @f4 0x1407d0290
+// @f4 0x1407d0290  bsresource/BSResourceEntryDB.h:877
 namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData {
 struct Container {
     char field_00[0x80];
@@ -4064,7 +4064,7 @@ int BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisib
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData
 
-// @f4 0x1407d0390
+// @f4 0x1407d0390  bsresource/BSResourceEntryDB.h:1020
 namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData {
 struct Object;
 
@@ -4084,7 +4084,7 @@ void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVi
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData
 
-// @f4 0x1407d0400
+// @f4 0x1407d0400  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSTerrainVisibilityData {
 // Provider with a virtual query in slot 3.
 struct StreamBase {
@@ -4164,7 +4164,7 @@ bool BSResource_Streamer_Request_BGSTerrainVisibilityData(Registry* registry, Bi
 }
 }   // namespace ns_BSResource_Streamer_Request_BGSTerrainVisibilityData
 
-// @f4 0x1407d04f0
+// @f4 0x1407d04f0  bsresource/BSResourceEntryDB.h:696
 namespace ns_BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
 void BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(void* other, uint64_t key);
@@ -4182,7 +4182,7 @@ int BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB(void* object,
 }
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407d0580
+// @f4 0x1407d0580  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -4415,7 +4415,7 @@ void BSResource_Streamer_Reschedule_BGSTerrainVisibilityData(Streamer* queue, un
 } // namespace TerrainVisibilityStreaming
 }   // namespace ns_BSResource_Streamer_Reschedule_BGSTerrainVisibilityData
 
-// @f4 0x1407d0970
+// @f4 0x1407d0970  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BGSTerrainVisibilityData {
 struct SlotQueue {
     char pad[0x10];
@@ -4456,7 +4456,7 @@ void** BSTObjectArena_Reserve_BGSTerrainVisibilityData(SlotQueue* queue)
 }
 }   // namespace ns_BSTObjectArena_Reserve_BGSTerrainVisibilityData
 
-// @f4 0x1407d0a00
+// @f4 0x1407d0a00  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData {
 // Ordered key of a tree node: compared by major, then by minor.
 struct TreeKey
@@ -4517,7 +4517,7 @@ void TreeOwner::BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData(Tre
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainVisibilityData
 
-// @f4 0x1407d0a90
+// @f4 0x1407d0a90  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainVisibilityData {
 struct TreeNode {
     uint64_t keyHi;
@@ -4562,7 +4562,7 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainVisibilityData
 
-// @f4 0x1407d0b50
+// @f4 0x1407d0b50  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData {
 struct TreeKey {
     uint64_t high;
@@ -4622,7 +4622,7 @@ TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData(TreeNode* apTreeRoo
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BGSTerrainVisibilityData
 
-// @f4 0x1407d0c80
+// @f4 0x1407d0c80  bsresource/bsresourceentrycache.h:814
 namespace ns_BSResource_REntryCache_Search_BGSTerrainVisibilityData {
 struct HashKey
 {
@@ -4677,7 +4677,7 @@ HashKey** BSResource_REntryCache_Search_BGSTerrainVisibilityData(HashTable* tabl
 }
 }   // namespace ns_BSResource_REntryCache_Search_BGSTerrainVisibilityData
 
-// @f4 0x1407d0ee0
+// @f4 0x1407d0ee0  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -4706,7 +4706,7 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData(
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainVisibilityData
 
-// @f4 0x1407d0fa0
+// @f4 0x1407d0fa0  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData {
 struct Object;
 
@@ -4730,14 +4730,14 @@ void BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData(Object* apTh
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData
 
-// @f4 0x1407d1010
+// @f4 0x1407d1010  bsresource/BSResourceEntryDB.h:1377
 // Returns the null value.
 int32_t BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_UserFlush()
 {
     return 0;
 }
 
-// @f4 0x142a67e20
+// @f4 0x142a67e20  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:40
 namespace ns_init_BGSTerrainVisibilityDataDB_ExtensionID {
 extern unsigned char BGSTerrainVisibilityDataDB_ExtensionID[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);

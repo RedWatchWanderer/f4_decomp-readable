@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141c35460
+// @f4 0x141c35460  gamebryo/corelibs/nianimation/NiBSplineData.cpp:206
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 

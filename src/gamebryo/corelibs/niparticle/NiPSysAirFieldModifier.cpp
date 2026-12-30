@@ -11,7 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c68230
+// @f4 0x141c68230  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:310
 namespace ns_NiPSysAirFieldModifier_CreateClone {
 // NiPSysAirFieldModifier::CreateClone (vtable slot 26): makes a new modifier
 // on the game heap (memory context 0x3E), copies the base field-modifier
@@ -63,7 +63,7 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 }
 }   // namespace ns_NiPSysAirFieldModifier_CreateClone
 
-// @f4 0x141c68300
+// @f4 0x141c68300  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:314
 struct NiPSysAirFieldModifier;
 
 
@@ -83,7 +83,7 @@ void NiPSysAirFieldModifier::CopyMembers(unsigned __int64 auiArg1)
 	NiPSysAirFieldModifier_SetDirection(auiArg1, &m_kDirection);
 }
 
-// @f4 0x141c68340
+// @f4 0x141c68340  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:351
 namespace ns_NiPSysAirFieldModifier_LoadBinary {
 // NiPSysAirFieldModifier::LoadBinary (vtable slot 27): loads the base field
 // modifier data and the direction (then sets it), air friction, inherit
@@ -151,7 +151,7 @@ void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream& k
 }
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary
 
-// @f4 0x141c68470
+// @f4 0x141c68470  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:378
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysAirFieldModifier_LinkObject(void)
@@ -160,7 +160,7 @@ void NiPSysAirFieldModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c68480
+// @f4 0x141c68480  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:383
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysAirFieldModifier_RegisterStreamables(void)
@@ -169,7 +169,7 @@ void NiPSysAirFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c68490
+// @f4 0x141c68490  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:388
 namespace ns_NiPSysAirFieldModifier_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
@@ -241,7 +241,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_NiPSysAirFieldModifier_SaveBinary
 
-// @f4 0x141c68610
+// @f4 0x141c68610  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:348
 namespace ns_NiPSysAirFieldModifier_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -286,7 +286,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_NiPSysAirFieldModifier_CreateObject
 
-// @f4 0x141c68f80
+// @f4 0x141c68f80  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:321
 namespace ns_NiPSysAirFieldModifier_ProcessClone {
 // NiPSysAirFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -358,7 +358,7 @@ void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloning
 }
 }   // namespace ns_NiPSysAirFieldModifier_ProcessClone
 
-// @f4 0x141c699a0
+// @f4 0x141c699a0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:348
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysAirFieldModifier_CreateObject();
 
@@ -391,7 +391,7 @@ void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
     return obj;
 }
 
-// @f4 0x141c69a30
+// @f4 0x141c69a30  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.h:28
 namespace ns_NiPSysAirFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysAirFieldModifier_ms_RTTI;
 
@@ -407,7 +407,7 @@ const NiRTTI* NiPSysAirFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysAirFieldModifier_GetRTTI
 
-// @f4 0x142af2e30
+// @f4 0x142af2e30  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldModifier_ms_RTTI;

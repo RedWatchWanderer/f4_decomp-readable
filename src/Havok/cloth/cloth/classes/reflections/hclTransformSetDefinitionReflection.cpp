@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e03b20
+// @f4 0x141e03b20  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:87
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -23,7 +23,7 @@ void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
     }
 }
 
-// @f4 0x141e03b50
+// @f4 0x141e03b50  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:93
 namespace ns_cleanupLoadedObjecthclTransformSetDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthclTransformSetDefinition(hclTransformSetDefinition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclTransformSetDefinition
 
-// @f4 0x141e03b60
+// @f4 0x141e03b60  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:97
 namespace ns_getVtablehclTransformSetDefinition {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*, int);
 
@@ -59,7 +59,7 @@ void* getVtablehclTransformSetDefinition()
 }
 }   // namespace ns_getVtablehclTransformSetDefinition
 
-// @f4 0x141e03b90
+// @f4 0x141e03b90  Havok/cloth/cloth/transformset/hclTransformSetDefinition.h:62
 namespace ns_hclTransformSetDefinition_ctor_hkFinishLoadedObjectFlag {
 extern void* hclTransformSetDefinition_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -84,7 +84,7 @@ void hclTransformSetDefinition_dtor(void** apThis)
 }
 }   // namespace ns_hclTransformSetDefinition_dtor
 
-// @f4 0x141e03c00
+// @f4 0x141e03c00  Havok/cloth/cloth/transformset/hclTransformSetDefinition.h:35
 namespace ns_hclTransformSetDefinition_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -167,7 +167,7 @@ hclTransformSetDefinition* hclTransformSetDefinition_scalar_deleting_dtor(hclTra
 }
 }   // namespace ns_hclTransformSetDefinition_scalar_deleting_dtor
 
-// @f4 0x142b0f830
+// @f4 0x142b0f830  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:77
 extern unsigned char hclTransformSetDefinitionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclTransformSetDefinitionClass[];
@@ -179,7 +179,7 @@ void init_hclTransformSetDefinitionClass()
     hkClass_ctor(hclTransformSetDefinitionClass, "hclTransformSetDefinition", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hclTransformSetDefinitionClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f8a0
+// @f4 0x142b0f8a0  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:119
 namespace ns_init_hclTransformSetDefinitionTypeInfo {
 // Havok runtime type information for a reflected class (hkTypeInfo layout).
 struct hkTypeInfo

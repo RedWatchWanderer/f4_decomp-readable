@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSMessage.h"
 
-// @f4 0x140049b10
+// @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
 class BGSFeaturedItemMessage {
 public:
@@ -24,7 +24,7 @@ BGSFeaturedItemMessage* BGSFeaturedItemMessage_ctor(BGSFeaturedItemMessage* self
 }
 }   // namespace ns_BGSFeaturedItemMessage_ctor
 
-// @f4 0x140049b30
+// @f4 0x140049b30  shared/formcomponents/BGSFeaturedItemMessage.cpp:31
 namespace ns_BGSFeaturedItemMessage_dtor {
 class BaseFormComponent {
 public:
@@ -41,19 +41,19 @@ void BGSFeaturedItemMessage_dtor(BaseFormComponent* self)
 }
 }   // namespace ns_BGSFeaturedItemMessage_dtor
 
-// @f4 0x140049b50
+// @f4 0x140049b50  shared/formcomponents/BGSFeaturedItemMessage.cpp:37
 void BGSFeaturedItemMessage_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x140049b60
+// @f4 0x140049b60  shared/formcomponents/BGSFeaturedItemMessage.cpp:43
 void BGSFeaturedItemMessage_ClearDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x140049b70
+// @f4 0x140049b70  shared/formcomponents/BGSFeaturedItemMessage.cpp:51
 namespace ns_BGSFeaturedItemMessage_CopyComponent {
 struct BSTArrayBase {
     uint32_t size;
@@ -67,7 +67,7 @@ void BGSFeaturedItemMessage_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCo
 }
 }   // namespace ns_BGSFeaturedItemMessage_CopyComponent
 
-// @f4 0x140049b90
+// @f4 0x140049b90  shared/formcomponents/BGSFeaturedItemMessage.cpp:60
 namespace ns_BGSFeaturedItemMessage_InitComponent {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -95,7 +95,7 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
 }
 }   // namespace ns_BGSFeaturedItemMessage_InitComponent
 
-// @f4 0x140049c00
+// @f4 0x140049c00  shared/formcomponents/BGSFeaturedItemMessage.cpp:73
 extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int flags);
 extern "C" char BGSFeaturedItemMessage_RTTI_Type_Descriptor;
 extern "C" char TESForm_RTTI_Type_Descriptor;
@@ -107,7 +107,7 @@ void* BGSFeaturedItemMessage_GetFeaturedItemMessage(void* p)
     return nullptr;
 }
 
-// @f4 0x140049c60
+// @f4 0x140049c60  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSMessage_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage {
@@ -145,7 +145,7 @@ bool TESForm_InitItemTT_BGSMessage_TESForm_DefaultFormIDResolver_BGSMessage(Form
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSMessage_DEFINED")
 
-// @f4 0x140049ce0
+// @f4 0x140049ce0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSMessage_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(int x);
 extern "C" void* __RTDynamicCast(void* p, long off, void* src, void* dst, int flags);

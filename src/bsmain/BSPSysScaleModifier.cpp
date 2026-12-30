@@ -16,7 +16,7 @@
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141cfe280
+// @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
 uint64_t NiPSysModifier_CopyMembers();
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -48,7 +48,7 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
     }
 }
 
-// @f4 0x141cfe2e0
+// @f4 0x141cfe2e0  bsmain/BSPSysScaleModifier.cpp:91
 namespace ns_BSPSysScaleModifier_LoadBinary {
 struct BSPSysScaleModifier;
 struct Object2;
@@ -119,7 +119,7 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 }
 }   // namespace ns_BSPSysScaleModifier_LoadBinary
 
-// @f4 0x141cfe380
+// @f4 0x141cfe380  bsmain/BSPSysScaleModifier.cpp:99
 void NiPSysModifier_LinkObject();
 
 void BSPSysScaleModifier_LinkObject(void)
@@ -128,7 +128,7 @@ void BSPSysScaleModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfe390
+// @f4 0x141cfe390  bsmain/BSPSysScaleModifier.cpp:104
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysScaleModifier_RegisterStreamables(void)
@@ -137,7 +137,7 @@ void BSPSysScaleModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cfe3a0
+// @f4 0x141cfe3a0  bsmain/BSPSysScaleModifier.cpp:109
 namespace ns_BSPSysScaleModifier_SaveBinary {
 // The effect modifier that owns the emitter this virtual slot forwards to.
 // src: RTTI (BSPSysScaleModifier, virtual function slot 30)
@@ -160,7 +160,7 @@ void InitializeScaleModifier(BSPSysScaleModifier* self, void* kStream)
 }
 }   // namespace ns_BSPSysScaleModifier_SaveBinary
 
-// @f4 0x141cfe3e0
+// @f4 0x141cfe3e0  bsmain/BSPSysScaleModifier.cpp:116
 extern uint64_t NiPSysModifier_IsEqual(void);
 
 uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
@@ -174,7 +174,7 @@ uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
   return (*(int64_t *)(pkObject + 0x30) == *(int64_t *)&((fields::BSPSysScaleModifier *)self)->spTableCurve_m_pObject);
 }
 
-// @f4 0x141cfe420
+// @f4 0x141cfe420  bsmain/BSPSysScaleModifier.cpp:88
 namespace ns_BSPSysScaleModifier_CreateObject {
 // BSPSysScaleModifier::CreateObject  // src: PDB 1.10.155
 // Creates a scale modifier through the game's memory manager.
@@ -226,7 +226,7 @@ void* BSPSysScaleModifier_CreateObject()
 }
 }   // namespace ns_BSPSysScaleModifier_CreateObject
 
-// @f4 0x141cfe4e0
+// @f4 0x141cfe4e0  bsmain/BSPSysScaleModifier.cpp:30
 extern uint8_t BSPSysScaleModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -249,7 +249,7 @@ uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *self,uint64_t pcName,int64_t 
   return self;
 }
 
-// @f4 0x141cfe540
+// @f4 0x141cfe540  bsmain/BSPSysScaleModifier.cpp:44
 namespace ns_BSPSysScaleModifier_dtor {
 
 template <class T>
@@ -299,7 +299,7 @@ void* BSPSysScaleModifier::BSPSysScaleModifier_dtor()
 }
 }   // namespace ns_BSPSysScaleModifier_dtor
 
-// @f4 0x141cfe5b0
+// @f4 0x141cfe5b0  bsmain/BSPSysScaleModifier.cpp:57
 namespace ns_BSPSysScaleModifier_Update {
 
 // src: reasoned layout. The particle data a modifier updates.
@@ -359,7 +359,7 @@ bool Update(BSPSysScaleModifier* modifier, float time, NiPSysData* pkData)
 }
 }   // namespace ns_BSPSysScaleModifier_Update
 
-// @f4 0x141cfe650
+// @f4 0x141cfe650  bsmain/BSPSysScaleModifier.cpp:37
 namespace ns_BSPSysScaleModifier_ctor {
 struct BSPSysScaleModifier
 {
@@ -379,7 +379,7 @@ BSPSysScaleModifier* BSPSysScaleModifier_ctor(BSPSysScaleModifier* apThis)
 }
 }   // namespace ns_BSPSysScaleModifier_ctor
 
-// @f4 0x141cfe680
+// @f4 0x141cfe680  bsmain/BSPSysScaleModifier.cpp:88
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysScaleModifier_CreateObject();
 
@@ -389,7 +389,7 @@ void CreateNS_BSPSysScaleModifier_Create(void)
     return;
 }
 
-// @f4 0x141cfe6d0
+// @f4 0x141cfe6d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -406,7 +406,7 @@ OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef**
     return destination;
 }
 
-// @f4 0x141cfe710
+// @f4 0x141cfe710  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -503,7 +503,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 }
 }   // namespace ns_BSPSysScaleModifier_scalar_deleting_dtor
 
-// @f4 0x141cfe820
+// @f4 0x141cfe820  bsmain/BSPSysScaleModifier.h:32
 namespace ns_BSPSysScaleModifier_GetRTTI {
 extern const NiRTTI BSPSysScaleModifier_ms_RTTI;
 
@@ -519,7 +519,7 @@ const NiRTTI* BSPSysScaleModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysScaleModifier_GetRTTI
 
-// @f4 0x141cfe830
+// @f4 0x141cfe830  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSTableCurve_Release {
 // NiPointer_BSTableCurve_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -546,7 +546,7 @@ void Object::NiPointer_BSTableCurve_Release(BSTableCurve* apObject)
 }
 }   // namespace ns_NiPointer_BSTableCurve_Release
 
-// @f4 0x142af59c0
+// @f4 0x142af59c0  bsmain/BSPSysScaleModifier.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysScaleModifier_ms_RTTI;

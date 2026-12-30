@@ -10,7 +10,7 @@
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c5c770
+// @f4 0x141c5c770  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:102
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
 struct BSPSysInheritVelocityModifier;
 struct Arg1;
@@ -44,7 +44,7 @@ void BSPSysInheritVelocityModifier::CopyMembers(Arg1* apDest)
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
 
-// @f4 0x141c5c7b0
+// @f4 0x141c5c7b0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:145
 uint64_t NiPSysModifier_LoadBinary();
 uint64_t NiStream_ReadLinkID(uint64_t);
 class DispatchInterface_39 {
@@ -91,7 +91,7 @@ uint64_t BSPSysInheritVelocityModifier_LoadBinary(uint64_t self, uint64_t arStre
     return callResult5;
 }
 
-// @f4 0x141c5c850
+// @f4 0x141c5c850  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:157
 namespace ns_BSPSysInheritVelocityModifier_LinkObject {
 struct BSPSysInheritVelocityModifier;
 
@@ -114,7 +114,7 @@ void BSPSysInheritVelocityModifier_LinkObject(BSPSysInheritVelocityModifier* apT
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_LinkObject
 
-// @f4 0x141c5c890
+// @f4 0x141c5c890  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:167
 void NiPSysModifier_RegisterStreamables();
 
 void BSPSysInheritVelocityModifier_RegisterStreamables(void)
@@ -123,7 +123,7 @@ void BSPSysInheritVelocityModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c5c8a0
+// @f4 0x141c5c8a0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:133
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -188,7 +188,7 @@ uint64_t BSPSysInheritVelocityModifier_SaveBinary(uint64_t self, uint64_t arStre
     return callResult5;
 }
 
-// @f4 0x141c5caa0
+// @f4 0x141c5caa0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:24
 struct BSFixedString;
 struct InheritVelocityModifier;
 
@@ -251,7 +251,7 @@ InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModif
     return self;
 }
 
-// @f4 0x141c5cba0
+// @f4 0x141c5cba0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:33
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     long long value;                 // 0x30
@@ -263,7 +263,7 @@ void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long value)
     self->value = value;
 }
 
-// @f4 0x141c5cc70
+// @f4 0x141c5cc70  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:62
 namespace ns_BSPSysInheritVelocityModifier_Initialize {
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
@@ -345,7 +345,7 @@ void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* apData, uns
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_Initialize
 
-// @f4 0x141c5cd30
+// @f4 0x141c5cd30  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:77
 namespace ns_BSPSysInheritVelocityModifier_HandleReset {
 struct BSPSysInheritVelocityModifier;
 
@@ -372,7 +372,7 @@ void BSPSysInheritVelocityModifier_HandleReset(BSPSysInheritVelocityModifier* ap
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_HandleReset
 
-// @f4 0x141c5cd70
+// @f4 0x141c5cd70  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:113
 namespace ns_BSPSysInheritVelocityModifier_ProcessClone {
 class NiObject;
 class NiAVObject;
@@ -465,7 +465,7 @@ void BSPSysInheritVelocityModifier::ProcessClone(NiCloningProcess& arCloning)
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_ProcessClone
 
-// @f4 0x141c5ce80
+// @f4 0x141c5ce80  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:128
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysInheritVelocityModifier_CreateObject();
 
@@ -508,7 +508,7 @@ void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleti
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_scalar_deleting_dtor
 
-// @f4 0x141c5cf30
+// @f4 0x141c5cf30  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.h:26
 namespace ns_BSPSysInheritVelocityModifier_GetRTTI {
 extern const NiRTTI BSPSysInheritVelocityModifier_ms_RTTI;
 
@@ -524,7 +524,7 @@ const NiRTTI* BSPSysInheritVelocityModifier::GetRTTI() const
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_GetRTTI
 
-// @f4 0x141c5cf40
+// @f4 0x141c5cf40  gamebryo/corelibs/niparticle/NiParticleInfo.h:44
 struct Value
 {
     uint32_t elements[3];
@@ -535,7 +535,7 @@ void NiParticleInfo_SetVelocity(Value* destination, const Value* source)
     *destination = *source;
 }
 
-// @f4 0x142af2470
+// @f4 0x142af2470  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:17
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysInheritVelocityModifier_ms_RTTI;

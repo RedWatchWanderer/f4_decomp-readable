@@ -8,7 +8,7 @@
 #include <atomic>
 #include "shared/ManagedObject.h"
 
-// @f4 0x14026ad40
+// @f4 0x14026ad40  shared/nvflex/PinnedArrayAllocator.cpp:25
 namespace ns_NVFlex_PinnedArrayAllocator_Allocate {
 // The game's allocator (import thunk).  src: shared symbol map
 extern "C" void* flexAlloc(int aSize);
@@ -35,7 +35,7 @@ bool PinnedArrayAllocator::Allocate(unsigned int auiMinNewSize, unsigned int aui
 }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Allocate
 
-// @f4 0x14026ad90
+// @f4 0x14026ad90  shared/nvflex/PinnedArrayAllocator.cpp:44
 namespace ns_NVFlex_PinnedArrayAllocator_Reallocate {
 extern "C" void* flexAlloc(unsigned int size);
 extern "C" void flexFree(void* ptr);
@@ -123,7 +123,7 @@ bool NVFlex::PinnedArrayAllocator::Reallocate(
 }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Reallocate
 
-// @f4 0x14026ae90
+// @f4 0x14026ae90  shared/nvflex/PinnedArrayAllocator.cpp:105
 uint64_t flexFree_2(uint64_t);
 
 uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
@@ -139,7 +139,7 @@ uint32_t NVFlex_PinnedArrayAllocator_Deallocate(uint64_t self)
     return 0;
 }
 
-// @f4 0x14026aee0
+// @f4 0x14026aee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PinnedArrayAllocator_lambda_95e10740_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -155,7 +155,7 @@ bool PinnedArrayAllocator_lambda_95e10740_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_95e10740_operator_call
 
-// @f4 0x14026af60
+// @f4 0x14026af60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PinnedArrayAllocator_lambda_4cd9fae4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -171,7 +171,7 @@ bool PinnedArrayAllocator_lambda_4cd9fae4_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_4cd9fae4_operator_call
 
-// @f4 0x14026aff0
+// @f4 0x14026aff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PinnedArrayAllocator_lambda_d1671a3f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -191,7 +191,7 @@ bool PinnedArrayAllocator_lambda_d1671a3f_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_d1671a3f_operator_call
 
-// @f4 0x14026b040
+// @f4 0x14026b040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PinnedArrayAllocator_lambda_d1671a3f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -211,7 +211,7 @@ bool PinnedArrayAllocator_lambda_d1671a3f_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_d1671a3f_helper_func_cdecl
 
-// @f4 0x14026b0c0
+// @f4 0x14026b0c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PinnedArrayAllocator_lambda_3ee16899_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -223,7 +223,7 @@ bool PinnedArrayAllocator_lambda_3ee16899_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_3ee16899_operator_call
 
-// @f4 0x14026b0e0
+// @f4 0x14026b0e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -236,7 +236,7 @@ bool PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl
 
-// @f4 0x1429bdcd0
+// @f4 0x1429bdcd0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
@@ -244,7 +244,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayA
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
 }
 
-// @f4 0x1429bdce0
+// @f4 0x1429bdce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
@@ -254,7 +254,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator
 
-// @f4 0x1429bdcf0
+// @f4 0x1429bdcf0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PinnedArrayAllocator[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

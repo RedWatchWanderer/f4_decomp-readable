@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1421aeba0
+// @f4 0x1421aeba0  Scaleform/gfx/GFx_ASUtils.cpp:920
 namespace ns_Scaleform_GFx_NumberUtil_StringToDouble {
 // src: PC_PDB_2019 0x1421aeba0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names and layout of the stand-in types)
@@ -165,7 +165,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_StringToDouble
 
-// @f4 0x1421af260
+// @f4 0x1421af260  Scaleform/gfx/GFx_ASUtils.cpp:522
 namespace ns_Scaleform_GFx_NumberUtil_ToString {
 namespace Scaleform
 {

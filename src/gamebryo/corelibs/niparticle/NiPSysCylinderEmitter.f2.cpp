@@ -9,7 +9,7 @@
 #include "types/NiPSysCylinderEmitter.h"
 #include "types/NiPSysVolumeEmitter.h"
 
-// @f4 0x141c623b0
+// @f4 0x141c623b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:118
 // NiPSysCylinderEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysCylinderEmitter fields are the same.
 
@@ -21,7 +21,7 @@ bool NiPSysCylinderEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEm
 	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterRadius == other->m_fEmitterRadius && self->m_fEmitterHeight == other->m_fEmitterHeight;
 }
 
-// @f4 0x141c625f0
+// @f4 0x141c625f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:44
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiPSysCylinderEmitter_ComputeVolumeInitialPositionAndVelocity {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -143,7 +143,7 @@ void NiPSysCylinderEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform&
 }   // namespace ns_NiPSysCylinderEmitter_ComputeVolumeInitialPositionAndVelocity
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142af2740
+// @f4 0x142af2740  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter;
@@ -159,7 +159,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysCylinderEmitter = result;
 }
 
-// @f4 0x142af2760
+// @f4 0x142af2760  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

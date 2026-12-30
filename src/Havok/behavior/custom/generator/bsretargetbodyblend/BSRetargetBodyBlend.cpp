@@ -10,7 +10,7 @@
 #include "shared/HashSlot.h"
 #include "havok_base.h"
 
-// @f4 0x141f72bf0
+// @f4 0x141f72bf0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:28
 // Havok node type tags.  src: PC_PDB_2019 (hkbNodeType)
 enum hkbNodeType
 {
@@ -78,7 +78,7 @@ BSRetargetBodyBlend::BSRetargetBodyBlend()
     m_pTargetGenerator = NULL;
 }
 
-// @f4 0x141f72c50
+// @f4 0x141f72c50  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:35
 namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag {
 // Vtables of the base and derived behaviour classes.  src: reasoned name
 extern "C" char hkbGenerator_vftable[];   // ??_7hkbGenerator@@6B@
@@ -120,7 +120,7 @@ BSRetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(BSRetarge
 }
 }   // namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f72ca0
+// @f4 0x141f72ca0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:54
 extern const char BSRetargetBodyBlend_vftable[];
 void hkbGenerator_dtor(DispatchObject* self);
 
@@ -130,7 +130,7 @@ void BSRetargetBodyBlend_dtor(DispatchObject* self)
     hkbGenerator_dtor(self);
 }
 
-// @f4 0x141f72cc0
+// @f4 0x141f72cc0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:73
 namespace ns_BSRetargetBodyBlend_getChildren {
 class Allocator;
 
@@ -202,7 +202,7 @@ void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, 
 }
 }   // namespace ns_BSRetargetBodyBlend_getChildren
 
-// @f4 0x141f72d40
+// @f4 0x141f72d40  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:86
 uint64_t hkStringPtr_getLength(uint64_t);
 uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
@@ -223,7 +223,7 @@ bool BSRetargetBodyBlend_isValid(uint64_t self, uint64_t arg2, uint64_t aspError
     return static_cast<uint32_t>(callResult691) == 0;
 }
 
-// @f4 0x141f72da0
+// @f4 0x141f72da0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:101
 namespace ns_BSRetargetBodyBlend_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -243,7 +243,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSRetargetBodyBlend_cloneNode
 
-// @f4 0x141f72df0
+// @f4 0x141f72df0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:114
 struct Arg2;
 
 struct Arg2
@@ -260,7 +260,7 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 	BSRetargetBodyBlendUtils_generateInternal(auiArg1, auiArg0, apArg2, auiArg3);
 }
 
-// @f4 0x141f72e50
+// @f4 0x141f72e50  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:49
 namespace ns_BSRetargetBodyBlend_ctor_2 {
 struct BSRetargetBodyBlend;
 struct Arg1;
@@ -312,7 +312,7 @@ BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1*
 }
 }   // namespace ns_BSRetargetBodyBlend_ctor_2
 
-// @f4 0x141f72ec0
+// @f4 0x141f72ec0  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:59
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -360,7 +360,7 @@ void AddChildInfo(int64_t *arChildrenInfo,int64_t apGenerator)
 
 }
 
-// @f4 0x141f72f40
+// @f4 0x141f72f40  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.h:28
 namespace ns_BSRetargetBodyBlend_operator_new {
 struct hkMemoryAllocator
 {
@@ -389,7 +389,7 @@ void* BSRetargetBodyBlend_operator_new(size_t nbytes)
 }
 }   // namespace ns_BSRetargetBodyBlend_operator_new
 
-// @f4 0x141f72f70
+// @f4 0x141f72f70  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.h:28
 namespace ns_BSRetargetBodyBlend_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -439,7 +439,7 @@ void* DeleteBSRetargetBodyBlend(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSRetargetBodyBlend_scalar_deleting_dtor
 
-// @f4 0x141f73020
+// @f4 0x141f73020  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);

@@ -11,7 +11,7 @@
 #include "types/hknpCsJacGridSchedulerInfo.h"
 #include "types/hknpSolverUtil.h"
 
-// @f4 0x141894b90
+// @f4 0x141894b90  Havok/physics/physics/dynamics/solver/hknpSolverUtil.cpp:38
 namespace ns_hknpSolverUtil_initSolverJacGrids {
 struct hknpCsAbstractJacGrid;
 struct hknpSolverData;
@@ -77,7 +77,7 @@ void hknpSolverUtil_initSolverJacGrids(hknpSolverData* solverData, hknpCsAbstrac
 }
 }   // namespace ns_hknpSolverUtil_initSolverJacGrids
 
-// @f4 0x1418951a0
+// @f4 0x1418951a0  Havok/physics/physics/dynamics/solver/hknpSolverUtil.cpp:57
 namespace ns_hknpSolverUtil_allocateSolverTemps {
 class hknpSolverStepInfo;
 
@@ -260,7 +260,7 @@ void hknpSolverUtil::allocateSolverTemps(const hknpSimulationThreadContext& tl, 
 }
 }   // namespace ns_hknpSolverUtil_allocateSolverTemps
 
-// @f4 0x141895300
+// @f4 0x141895300  Havok/physics/physics/dynamics/solver/hknpSolverUtil.cpp:266
 
 
 
@@ -299,7 +299,7 @@ void hknpSolverUtil::calculateProjectedPointVelocitiesUsingIntegratedVelocities(
     projectedPointVelocitiesOut->setAdd(rotational, speed);
 }
 
-// @f4 0x141895660
+// @f4 0x141895660  Havok/physics/physics/dynamics/solver/hknpSolverUtil.cpp:298
 
 
 
@@ -338,7 +338,7 @@ void hknpSolverUtil::calculateProjectedPointVelocities(const hkcdManifold4& mani
     projectedPointVelocitiesOut->setAdd(rotational, speed);
 }
 
-// @f4 0x141895a80
+// @f4 0x141895a80  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {
 // The priority comparator the Jacobian grid sorter orders its entries with.
 struct JacGridPrioritySorter {
@@ -355,7 +355,7 @@ void hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil(un
 }
 }   // namespace ns_hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil
 
-// @f4 0x141895aa0
+// @f4 0x141895aa0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {
 // src: PDB 1.10.155 (hkAlgorithm::quickSortRecursive<unsigned char, JacGridPrioritySorter>, sort/hksort.inl)
 
@@ -418,7 +418,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil
 
-// @f4 0x141895f20
+// @f4 0x141895f20  Havok/common/base/container/array/hkarray.h:389
 // addr: 0x141895f20
 // src: reasoned buffer release sequence
 

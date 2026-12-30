@@ -1,7 +1,7 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142af8440
+// @f4 0x142af8440  bshavok/bhkRagdollPenetrationUtil.cpp:51
 namespace ns_init_bhkRagdollPenetrationUtil_fDesiredVel {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_bhkRagdollPenetrationUtil_fDesiredVel
 
-// @f4 0x142af84b0
+// @f4 0x142af84b0  bshavok/bhkRagdollPenetrationUtil.cpp:55
 namespace ns_init_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -43,7 +43,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec
 
-// @f4 0x142af8520
+// @f4 0x142af8520  bshavok/bhkRagdollPenetrationUtil.cpp:53
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

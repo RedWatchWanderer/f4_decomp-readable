@@ -11,7 +11,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hkTaskGraph.h"
 
-// @f4 0x14151f340
+// @f4 0x14151f340  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:113
 namespace ns_hknpWorld_setShapeTagCodec {
 extern "C" long __cdecl _InterlockedCompareExchange(long* dest, long exchange, long comparand);
 
@@ -70,7 +70,7 @@ void hknpWorld::setShapeTagCodec(hknpShapeTagCodec* shapeTagCodec)
 }
 }   // namespace ns_hknpWorld_setShapeTagCodec
 
-// @f4 0x14151f5f0
+// @f4 0x14151f5f0  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:144
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_TIMER_BEGIN2")
 #pragma push_macro("HK_TIMER_END2")
@@ -603,7 +603,7 @@ void hknpWorld::queryAabb(const hknpAabbQuery& query, hknpCollisionQueryCollecto
 #pragma pop_macro("HK_TIME_CODE_BLOCK_JOIN")
 #pragma pop_macro("HK_TIME_CODE_BLOCK_JOIN2")
 
-// @f4 0x14151fc50
+// @f4 0x14151fc50  Havok/physics/physics/dynamics/world/hknpWorldQueries.cpp:21
 namespace ns_hknpWorld_castRay {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];

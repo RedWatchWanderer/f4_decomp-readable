@@ -8,7 +8,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "types/bhkWorld.h"
 
-// @f4 0x14050e120
+// @f4 0x14050e120  shared/tesforms/gameplay/TESScriptFunctions.cpp:22901
 namespace ns_Script_PlayImpactEffectFunction {
 class BGSImpactManager;
 class ConsoleLog;

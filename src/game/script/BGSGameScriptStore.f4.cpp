@@ -6,7 +6,7 @@
 #include <new>
 #include "types/BSStorage.h"
 
-// @f4 0x141357d20
+// @f4 0x141357d20  game/script/BGSGameScriptStore.cpp:153
 namespace ns_GameScript_PreloadScriptArchive {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
@@ -188,7 +188,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
 } // namespace GameScript
 }   // namespace ns_GameScript_PreloadScriptArchive
 
-// @f4 0x141358130
+// @f4 0x141358130  game/script/BGSGameScriptStore.cpp:236
 namespace ns_GameScript_Store_Open {
 class BSFixedString
 {
@@ -383,7 +383,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_Store_Open
 
-// @f4 0x1413582e0
+// @f4 0x1413582e0  game/script/BGSGameScriptStore.cpp:292
 namespace ns_GameScript_Store_Close {
 namespace BSStringPool
 {

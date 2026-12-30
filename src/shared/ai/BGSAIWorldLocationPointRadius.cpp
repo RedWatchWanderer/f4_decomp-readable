@@ -14,7 +14,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140007d40
+// @f4 0x140007d40  shared/ai/BGSAIWorldLocationPointRadius.cpp:51
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
 // src: PC_PDB_2019 0x140007d40 (class layout from the same build)
 class TESWorldSpace;
@@ -50,7 +50,7 @@ BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius()
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_ctor
 
-// @f4 0x140007d90
+// @f4 0x140007d90  shared/ai/BGSAIWorldLocationPointRadius.cpp:121
 namespace ns_BGSAIWorldLocationPointRadius_Clone {
 struct BGSAIWorldLocationPointRadius;
 
@@ -77,7 +77,7 @@ void BGSAIWorldLocationPointRadius_Clone(BGSAIWorldLocationPointRadius* apThis)
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Clone
 
-// @f4 0x140007e00
+// @f4 0x140007e00  shared/ai/BGSAIWorldLocationPointRadius.cpp:132
 namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom {
 class TESWorldSpace;
 
@@ -120,7 +120,7 @@ float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatR
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom
 
-// @f4 0x140007e80
+// @f4 0x140007e80  shared/ai/BGSAIWorldLocationPointRadius.cpp:148
 // BGSAIWorldLocationPointRadius_IsRefAt: BGSAIWorldLocationPointRadius, virtual function slot 5 (point within radius test).
 
 struct Actor
@@ -162,7 +162,7 @@ bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(A
     return result;
 }
 
-// @f4 0x140007f10
+// @f4 0x140007f10  shared/ai/BGSAIWorldLocationPointRadius.cpp:166
 // BGSAIWorldLocationPointRadius, virtual function slot 6 (src: RTTI):
 // returns the float member at offset 0x2c.
 class BGSAIWorldLocationPointRadius
@@ -189,7 +189,7 @@ float BGSAIWorldLocationPointRadius::GetOrientation(void)
     return fOrientation;
 }
 
-// @f4 0x140007f20
+// @f4 0x140007f20  shared/ai/BGSAIWorldLocationPointRadius.cpp:173
 namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord {
 struct BGSAIWorldLocationPointRadius
 {
@@ -204,7 +204,7 @@ uint8_t* BGSAIWorldLocationPointRadius_GetLocationCoord(BGSAIWorldLocationPointR
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord
 
-// @f4 0x140007f30
+// @f4 0x140007f30  shared/ai/BGSAIWorldLocationPointRadius.cpp:179
 namespace ns_BGSAIWorldLocationPointRadius_GetParentCell {
 struct BGSAIWorldLocationPointRadius
 {
@@ -219,7 +219,7 @@ uint64_t BGSAIWorldLocationPointRadius_GetParentCell(const BGSAIWorldLocationPoi
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetParentCell
 
-// @f4 0x140007f40
+// @f4 0x140007f40  shared/ai/BGSAIWorldLocationPointRadius.cpp:185
 namespace ns_BGSAIWorldLocationPointRadius_GetWorldSpace {
 struct BGSAIWorldLocationPointRadius
 {
@@ -234,14 +234,14 @@ uint64_t BGSAIWorldLocationPointRadius_GetWorldSpace(const BGSAIWorldLocationPoi
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetWorldSpace
 
-// @f4 0x140007f50
+// @f4 0x140007f50  shared/ai/BGSAIWorldLocationPointRadius.cpp:197
 // Always answers false.
 bool BGSAIWorldLocationPointRadius_IsMobile()
 {
     return false;
 }
 
-// @f4 0x140007f60
+// @f4 0x140007f60  shared/ai/BGSAIWorldLocationPointRadius.cpp:208
 namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd {
 struct BGSAIWorldLocationPointRadius {
     uint64_t unk00;
@@ -258,7 +258,7 @@ unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(const BGS
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd
 
-// @f4 0x140007f70
+// @f4 0x140007f70  shared/ai/BGSAIWorldLocationPointRadius.cpp:219
 extern float fDefaultAngleTolerance_uValue_str;
 extern const float DEG_TO_RAD_BGSAIWorldLocationPointRadius;
 
@@ -267,7 +267,7 @@ float BGSAIWorldLocationPointRadius_GetPathingOrientAtEndTolerance()
     return DEG_TO_RAD_BGSAIWorldLocationPointRadius * fDefaultAngleTolerance_uValue_str;
 }
 
-// @f4 0x140007f90
+// @f4 0x140007f90  shared/ai/BGSAIWorldLocationPointRadius.cpp:230
 struct WorldLocationPosition {
   WorldLocationPosition(float x, float y, float z) : x(x), y(y), z(z) {}
   float x;
@@ -299,7 +299,7 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
   return space != 0;
 }
 
-// @f4 0x140007fd0
+// @f4 0x140007fd0  shared/ai/BGSAIWorldLocationPointRadius.cpp:237
 namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing {
 struct BGSAIWorldLocationPointRadius {
     uint64_t unk00;
@@ -317,7 +317,7 @@ unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(const BGSAIWorld
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing
 
-// @f4 0x140007fe0
+// @f4 0x140007fe0  shared/ai/BGSAIWorldLocationPointRadius.cpp:243
 namespace ns_BGSAIWorldLocationPointRadius_SetRadius {
 // BGSAIWorldLocationPointRadius_SetRadius: float setter at offset 0x28.
 // src: reasoned â€” movss setter shape.
@@ -328,7 +328,7 @@ struct BGSAIWorldLocationPointRadius {
 void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self, float afRadius) { self->fRadius = afRadius; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SetRadius
 
-// @f4 0x140007ff0
+// @f4 0x140007ff0  shared/ai/BGSAIWorldLocationPointRadius.cpp:59
 namespace ns_BGSAIWorldLocationPointRadius_Allocate {
 class TESWorldSpace;
 struct TESObjectREFR {
@@ -399,7 +399,7 @@ void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* arPoint, TESObjectRE
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Allocate
 
-// @f4 0x1400080c0
+// @f4 0x1400080c0  shared/ai/BGSAIWorldLocationPointRadius.cpp:92
 namespace ns_BGSAIWorldLocationPointRadius_Allocate_2 {
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3
@@ -481,7 +481,7 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Allocate(const NiP
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_Allocate_2
 
-// @f4 0x140008180
+// @f4 0x140008180  shared/ai/BGSAIWorldLocationPointRadius.cpp:251
 namespace ns_BGSAIWorldLocationPointRadius_SaveGame {
 // src: RTTI; the class whose virtual slot 24 this is.
 class TESWorldSpace;
@@ -555,7 +555,7 @@ void BGSAIWorldLocationPointRadius_SaveGame(const BGSAIWorldLocationPointRadius*
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SaveGame
 
-// @f4 0x1400082d0
+// @f4 0x1400082d0  shared/ai/BGSAIWorldLocationPointRadius.cpp:264
 namespace ns_BGSAIWorldLocationPointRadius_LoadGame {
 
 class TESWorldSpace : public TESForm
@@ -608,12 +608,12 @@ void BGSAIWorldLocationPointRadius_LoadGame(BGSAIWorldLocationPointRadius* data,
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_LoadGame
 
-// @f4 0x1400083e0
+// @f4 0x1400083e0  shared/ai/BGSAIWorldLocationPointRadius.cpp:277
 // BGSAIWorldLocationPointRadius virtual slot 26: empty implementation, returns immediately.
 void BGSAIWorldLocationPointRadius_InitLoadGame() {
 }
 
-// @f4 0x1400083f0
+// @f4 0x1400083f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies a 32-bit value from source to destination and returns the destination.
 uint32_t* BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor(uint32_t* destination, const uint32_t* source)
 {
@@ -621,7 +621,7 @@ uint32_t* BGSAIWorldLocationPointRadius_lambda_b0fd01f3_ctor(uint32_t* destinati
     return destination;
 }
 
-// @f4 0x140008400
+// @f4 0x140008400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -637,7 +637,7 @@ bool BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call(const uint32_t&
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_b0fd01f3_operator_call
 
-// @f4 0x140008480
+// @f4 0x140008480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationPointRadius_lambda_75535eee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -653,7 +653,7 @@ bool BGSAIWorldLocationPointRadius_lambda_75535eee_operator_call(const uint32_t&
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_75535eee_operator_call
 
-// @f4 0x140008550
+// @f4 0x140008550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -673,7 +673,7 @@ bool BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call(void* context, 
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_36fae11d_operator_call
 
-// @f4 0x1400085a0
+// @f4 0x1400085a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -691,7 +691,7 @@ bool BGSAIWorldLocationPointRadius_lambda_36fae11d_helper_func_cdecl(ManagedObje
     return true;
 }
 
-// @f4 0x140008620
+// @f4 0x140008620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -703,7 +703,7 @@ bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call(void*, void* aH
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_operator_call
 
-// @f4 0x140008640
+// @f4 0x140008640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -716,7 +716,7 @@ bool BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl(void** aHan
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_lambda_dbda1aec_helper_func_cdecl
 
-// @f4 0x140008670
+// @f4 0x140008670  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESWorldSpace {
 class TESWorldSpace : public TESForm {
 };
@@ -734,7 +734,7 @@ bool ReadWorldSpace(void* stream, TESWorldSpace** worldSpace)
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESWorldSpace
 
-// @f4 0x1400086d0
+// @f4 0x1400086d0  game/savegame/buffers/BGSSaveGameBuffer.h:147
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_float {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t requiredCapacity);
 
@@ -803,7 +803,7 @@ void* BGSAIWorldLocationPointRadius_scalar_deleting_dtor(void* object, uint32_t 
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_scalar_deleting_dtor
 
-// @f4 0x140008860
+// @f4 0x140008860  shared/ai/BGSAIWorldLocationPointRadius.h:60
 namespace ns_BGSAIWorldLocationPointRadius_GetRadius {
 // BGSAIWorldLocationPointRadius_GetRadius: float getter at offset 0x28.
 // src: reasoned â€” movss getter shape.
@@ -814,7 +814,7 @@ struct BGSAIWorldLocationPointRadius {
 float BGSAIWorldLocationPointRadius_GetRadius(const BGSAIWorldLocationPointRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRadius
 
-// @f4 0x140008870
+// @f4 0x140008870  shared/tesforms/world/BGSWorldLocation.h:46
 struct BGSWorldLocation
 {
     uint8_t unk00[0x10];
@@ -828,7 +828,7 @@ uint64_t BGSWorldLocation::GetSpace() const
     return pSpace;
 }
 
-// @f4 0x140008880
+// @f4 0x140008880  shared/tesforms/world/TESObjectCELL.h:1053
 struct AIWorldLocation  // src: field offsets from the executable
 {
     uint8_t pad00[0x40];
@@ -845,7 +845,7 @@ void* TESObjectCELL_GetWorldSpace(AIWorldLocation* self)
     return self->linkedLocation;
 }
 
-// @f4 0x1400088a0
+// @f4 0x1400088a0  game/savegame/buffers/BGSLoadGameBuffer.h:87
 namespace ns_BGSLoadGameBuffer_LoadData_float {
 class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
@@ -856,7 +856,7 @@ void BGSLoadGameBuffer_LoadData_float(BGSLoadGameBuffer* apArg1, void* apData, v
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_float
 
-// @f4 0x1400088b0
+// @f4 0x1400088b0  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType {
 extern uint8_t BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName[];
 
@@ -867,7 +867,7 @@ void* BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType()
 }
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType
 
-// @f4 0x1400088c0
+// @f4 0x1400088c0  game/savegame/buffers/BGSSaveGameBuffer.h:91
 struct BGSSaveGameBuffer
 {
     void* vtable;
@@ -898,7 +898,7 @@ void BGSSaveGameBuffer::SaveData(const float& source, uint32_t byteCount, uint32
     }
 }
 
-// @f4 0x14299fe60
+// @f4 0x14299fe60  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius();
 int atexit_atonexit(void (*fn)());
 
@@ -908,7 +908,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLoca
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationPointRadius);
 }
 
-// @f4 0x14299fe70
+// @f4 0x14299fe70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPointRadius {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPointRadius();
 int atexit_atonexit(void (*fn)());
@@ -920,7 +920,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationPointRadius
 
-// @f4 0x14299fe80
+// @f4 0x14299fe80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius();
 int atexit_atonexit(void (*fn)());
@@ -932,7 +932,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationPointRadius
 
-// @f4 0x14299fe90
+// @f4 0x14299fe90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationPointRadius {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationPointRadius();
 int atexit_atonexit(void (*fn)());
@@ -944,7 +944,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationPointRadius
 
-// @f4 0x14299fea0
+// @f4 0x14299fea0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -959,7 +959,7 @@ void init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 
-// @f4 0x14299fec0
+// @f4 0x14299fec0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationPointRadius[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

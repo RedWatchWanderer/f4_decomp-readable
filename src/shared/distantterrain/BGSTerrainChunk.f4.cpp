@@ -13,7 +13,7 @@
 #include "types/BGSTerrainChunk.h"
 #include "types/BSMultiBound.h"
 
-// @f4 0x1407b8e10
+// @f4 0x1407b8e10  shared/distantterrain/BGSTerrainChunk.cpp:639
 namespace ns_BGSBtrDB_Request {
 class BGSTerrainNode;
 class BGSTerrainChunk;
@@ -265,7 +265,7 @@ BSResource::ErrorCode BGSBtrDB::Request(BGSBtrDB::ChunkHandle& arResult, BGSTerr
 }
 }   // namespace ns_BGSBtrDB_Request
 
-// @f4 0x1407b90e0
+// @f4 0x1407b90e0  shared/distantterrain/BGSTerrainChunk.cpp:72
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BGSTerrainChunk_ctor {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -441,7 +441,7 @@ BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStrea
 }   // namespace ns_BGSTerrainChunk_ctor
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1407b9e30
+// @f4 0x1407b9e30  shared/distantterrain/BGSTerrainChunk.cpp:340
 namespace ns_BGSTerrainChunk_QNoiseTexture {
 // src: PDB 1.10.155 (base)
 // src: PDB 1.10.155 (base)
@@ -559,7 +559,7 @@ NiTexture* BGSTerrainChunk::QNoiseTexture()
 }
 }   // namespace ns_BGSTerrainChunk_QNoiseTexture
 
-// @f4 0x1407b9ef0
+// @f4 0x1407b9ef0  shared/distantterrain/BGSTerrainChunk.cpp:346
 namespace ns_BGSTerrainChunk_QDetailNormalTexture {
 // src: PDB 1.10.155 (base)
 // src: PDB 1.10.155 (base)
@@ -677,7 +677,7 @@ NiTexture* BGSTerrainChunk::QDetailNormalTexture()
 }
 }   // namespace ns_BGSTerrainChunk_QDetailNormalTexture
 
-// @f4 0x1407bcc70
+// @f4 0x1407bcc70  shared/distantterrain/BGSTerrainChunk.h:47
 namespace ns_BGSBtrDB_DBTraits_ArgsType_dtor {
 class NiTexture;
 class BGSTerrainNode;
@@ -761,7 +761,7 @@ BGSBtrDB::DBTraits::ArgsType::~ArgsType() {
 }
 }   // namespace ns_BGSBtrDB_DBTraits_ArgsType_dtor
 
-// @f4 0x1407bdd20
+// @f4 0x1407bdd20  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -878,7 +878,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk
 
-// @f4 0x1407be240
+// @f4 0x1407be240  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtrDB {
 // src: PDB 1.10.155
 
@@ -978,7 +978,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSRes
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtrDB
 
-// @f4 0x1407be420
+// @f4 0x1407be420  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB {
 class BSFixedString {
 public:
@@ -1096,7 +1096,7 @@ void BSResource::EntryDBBase<BtrTraits>::ForceLoadEntry(BtrEntry* apEntry, IEntr
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB
 
-// @f4 0x1407be8c0
+// @f4 0x1407be8c0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB {
 class BSFixedString {
 public:
@@ -1308,7 +1308,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB
 
-// @f4 0x1407bec40
+// @f4 0x1407bec40  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainChunk {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1447,7 +1447,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainChunk
 
-// @f4 0x1407beff0
+// @f4 0x1407beff0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1586,7 +1586,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainChunk
 
-// @f4 0x1407bf810
+// @f4 0x1407bf810  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk {
 class BSFixedString {
 public:
@@ -1703,7 +1703,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainChunk
 
-// @f4 0x1407c0010
+// @f4 0x1407c0010  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSTerrainChunk {
 namespace BSStringPool { class Entry; }
 

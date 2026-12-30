@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140db7be0
+// @f4 0x140db7be0  game/ai/Actor.cpp:35073
 namespace ns_Actor_ShouldEscortPlayerToRef {
 class Actor;
 

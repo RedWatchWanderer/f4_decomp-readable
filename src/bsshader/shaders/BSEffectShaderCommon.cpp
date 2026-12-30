@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x1428df120
+// @f4 0x1428df120  bsshader/shaders/BSEffectShaderCommon.cpp:29
 extern uint8_t str_World[];
 extern uint8_t str_WorldViewProj[];
 extern uint8_t str_Bones[];
@@ -80,7 +80,7 @@ uint8_t * BSEffectShaderVertexConstants_GetString(uint32_t auiIndex)
   }
 }
 
-// @f4 0x1428df260
+// @f4 0x1428df260  bsshader/shaders/BSEffectShaderCommon.cpp:71
 int BSEffectShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t auiIndex) {
     switch (auiIndex) {
     case 0: return 4;
@@ -94,7 +94,7 @@ int BSEffectShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t auiIndex)
     }
 }
 
-// @f4 0x1428df2f0
+// @f4 0x1428df2f0  bsshader/shaders/BSEffectShaderCommon.cpp:112
 // src: PC_PDB_2019 0x1428df2f0
 namespace BSEffectShaderPixelConstants
 {
@@ -162,7 +162,7 @@ const char* GetString(unsigned int auiIndex)
 }
 }
 
-// @f4 0x1428df470
+// @f4 0x1428df470  bsshader/shaders/BSEffectShaderCommon.cpp:153
 uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t auiIndex)
 {
     switch (auiIndex)
@@ -193,7 +193,7 @@ uint32_t BSEffectShaderPixelConstants_GetSize(uint32_t auiIndex)
     }
 }
 
-// @f4 0x1428df510
+// @f4 0x1428df510  bsshader/shaders/BSEffectShaderCommon.cpp:194
 extern const char str_Add_your_constant_to_BSXShaderSamplers_G[];
 
 const char* BSEffectShaderSamplers_GetString(uint32_t auiIndex)
@@ -213,7 +213,7 @@ const char* BSEffectShaderSamplers_GetString(uint32_t auiIndex)
     }
 }
 
-// @f4 0x1428df5b0
+// @f4 0x1428df5b0  bsshader/shaders/BSEffectShaderCommon.cpp:228
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -382,13 +382,13 @@ ShaderMacro* BSEffectShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMa
     return apMacros;
 }
 
-// @f4 0x1428df990
+// @f4 0x1428df990  bsshader/shaders/BSEffectShaderCommon.cpp:306
 uint32_t BSEffectShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
     return auiID & 0xb7ff1fff;
 }
 
-// @f4 0x1428df9a0
+// @f4 0x1428df9a0  bsshader/shaders/BSEffectShaderCommon.cpp:320
 uint32_t BSEffectShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
     if ((auiID & 0x200) == 0)
@@ -396,5 +396,5 @@ uint32_t BSEffectShaderMacros_GetPixelShaderID(uint32_t auiID)
     return auiID & 0xdffbffff;
 }
 
-// @f4 0x1428df9c0
+// @f4 0x1428df9c0  bsshader/shaders/BSEffectShaderCommon.cpp:351
 int BSEffectShaderMacros_GetShaderVersion(void* self) { return 27; }

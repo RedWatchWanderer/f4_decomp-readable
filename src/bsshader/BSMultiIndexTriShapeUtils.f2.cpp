@@ -7,7 +7,7 @@
 #include "NiAVObject.h"
 #include "types/NiNode.h"
 
-// @f4 0x142841650
+// @f4 0x142841650  bsshader/BSMultiIndexTriShapeUtils.cpp:196
 namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry {
 // Sets the thread's memory context for a scope; Restore puts the previous one back.
 struct MemoryContextScope {

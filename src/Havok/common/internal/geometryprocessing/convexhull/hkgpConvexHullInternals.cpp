@@ -7,7 +7,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141980d80
+// @f4 0x141980d80  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_Vertex {
 // src: PC_PDB_2019 0x141980d80
 // hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>
@@ -46,7 +46,7 @@ public:
 template void hkAlgorithm::quickSort<hkgpConvexHullImpl::Vertex, hkAlgorithm::less<hkgpConvexHullImpl::Vertex>>(hkgpConvexHullImpl::Vertex* pArr, int iSize, hkAlgorithm::less<hkgpConvexHullImpl::Vertex> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_Vertex
 
-// @f4 0x141980da0
+// @f4 0x141980da0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkgpConvexHullImpl_Vertex {
 // src: PC_PDB_2019 0x141980da0
 
@@ -118,7 +118,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkgpConvexHullImpl_Vertex
 
-// @f4 0x1419810d0
+// @f4 0x1419810d0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkArray_operator_assign_hkgpConvexHullImpl {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1419810d0); algorithm per Havok 2014.1 SDK Common/Base/Container/Array/hkArray.inl:576 (hkArray::operator=(const hkArray&); PDB line map 583-586) calling copyFromArray TypeIsClass (hkArray.inl:136). Real name hkArray<hkgpConvexHullImpl::Vertex,hkContainerHeapAllocator>::operator=; written as FUN_ because the shared symbol map has no name for 0x1419810d0.
@@ -152,7 +152,7 @@ VertexArray& hkArray_operator_assign_hkgpConvexHullImpl(VertexArray& self, const
 }   // namespace ns_hkArray_operator_assign_hkgpConvexHullImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419815f0
+// @f4 0x1419815f0  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:50
 // src: PC_PDB_2019 0x1419815f0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(uint8_t*);
@@ -204,7 +204,7 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
     }
 }
 
-// @f4 0x141981670
+// @f4 0x141981670  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:50
 int64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(void);
 
 void Help_1(int64_t * pl1, int64_t * a1)
@@ -246,7 +246,7 @@ int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConve
     return ret_p2;
 }
 
-// @f4 0x1419816f0
+// @f4 0x1419816f0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals {
 struct Node
 {
@@ -356,7 +356,7 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle(Ow
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals
 
-// @f4 0x141981750
+// @f4 0x141981750  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Vertex_hkgpConvexHullInternals {
 struct Manager;
 
@@ -412,7 +412,7 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullInternals(Holder
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Vertex_hkgpConvexHullInternals
 
-// @f4 0x1419817b0
+// @f4 0x1419817b0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:784
 namespace ns_hkgpConvexHullImpl_clearHorizon {
 class hkgpConvexHull;
 class hkgpConvexHullImpl {
@@ -548,7 +548,7 @@ void hkgpConvexHullImpl::clearHorizon(const Vertex &vertex, const Edge &root,
 }
 }   // namespace ns_hkgpConvexHullImpl_clearHorizon
 
-// @f4 0x141981ad0
+// @f4 0x141981ad0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:601
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -604,7 +604,7 @@ void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int nu
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141981cf0
+// @f4 0x141981cf0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_copy {
 
 class hkgpConvexHull
@@ -663,7 +663,7 @@ public:
 template void hkArrayBase<hkgpConvexHullImpl::Vertex>::copy(hkgpConvexHullImpl::Vertex* dst, const hkgpConvexHullImpl::Vertex* src, int n);
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_copy
 
-// @f4 0x141983840
+// @f4 0x141983840  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:732
 namespace ns_hkgpConvexHullImpl_insert {
 namespace hkGeometryProcessing
 {
@@ -990,7 +990,7 @@ bool hkgpConvexHullImpl::insert(const Vertex& x)
 }
 }   // namespace ns_hkgpConvexHullImpl_insert
 
-// @f4 0x141983d70
+// @f4 0x141983d70  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:426
 namespace ns_hkgpConvexHullImpl_makeTriangle {
 struct hkgpConvexHullImpl
 {
@@ -1064,7 +1064,7 @@ bool hkgpConvexHullImpl::makeTriangle(Vertex* a, Vertex* b, Vertex* c, Triangle*
 }
 }   // namespace ns_hkgpConvexHullImpl_makeTriangle
 
-// @f4 0x141983ee0
+// @f4 0x141983ee0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:774
 namespace ns_hkgpConvexHullImpl_nextHorizon {
 class hkgpConvexHullImpl {
 public:
@@ -1117,7 +1117,7 @@ hkgpConvexHullImpl::Edge hkgpConvexHullImpl::nextHorizon(const Edge& horizon) {
 }
 }   // namespace ns_hkgpConvexHullImpl_nextHorizon
 
-// @f4 0x1419840c0
+// @f4 0x1419840c0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:439
 class hkgpConvexHullImpl;
 class hkgpConvexHullImpl {
 public:
@@ -1209,7 +1209,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     return;
 }
 
-// @f4 0x141984230
+// @f4 0x141984230  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1227,7 +1227,7 @@ void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *s
   return;
 }
 
-// @f4 0x141984260
+// @f4 0x141984260  Havok/common/internal/geometryprocessing/topology/hkgpTopology.inl:76
 namespace ns_hkgpTopology_Edge_unbind {
 namespace hkgpConvexHullImpl {
 struct Edge;

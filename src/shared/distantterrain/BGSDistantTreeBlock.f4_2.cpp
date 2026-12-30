@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "types/BGSTerrainNode.h"
 
-// @f4 0x1407afe80
+// @f4 0x1407afe80  shared/distantterrain/BGSDistantTreeBlock.cpp:298
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;

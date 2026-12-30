@@ -14,7 +14,7 @@
 #include "types/ExpiredNavmeshesReadLock.h"
 #include "types/CombatNavmeshSearchNode.h"
 
-// @f4 0x1411e6530
+// @f4 0x1411e6530  game/ai/combat/CombatPathBuilder.cpp:1351
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

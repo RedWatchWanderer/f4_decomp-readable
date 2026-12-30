@@ -6,7 +6,7 @@
 #include <new>
 #include "types/SafeZoneMenu.h"
 
-// @f4 0x1412afa20
+// @f4 0x1412afa20  game/interface/menus/SafeZoneMenu.cpp:17
 namespace ns_SafeZoneMenu_ctor {
 extern "C" void GameMenuBase_ctor(void* self);
 extern "C" void BSScaleformManager_LoadMovie(void* a, void* b, void* c, const char* d, void* e, int f, float g);
@@ -35,7 +35,7 @@ extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
 }
 }   // namespace ns_SafeZoneMenu_ctor
 
-// @f4 0x1412afa90
+// @f4 0x1412afa90  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_SafeZoneMenu_g_pSafeZoneMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -118,7 +118,7 @@ SafeZoneMenu* SafeZoneMenu_ScalarDeletingDestructor(SafeZoneMenu* menu, uint32_t
 }
 }   // namespace ns_SafeZoneMenu_scalar_deleting_dtor
 
-// @f4 0x142ace9d0
+// @f4 0x142ace9d0  game/interface/menus/SafeZoneMenu.cpp:14
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);

@@ -6,7 +6,7 @@
 #include "types/hknpPhysicsSystem.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141d839e0
+// @f4 0x141d839e0  bshavok/bhkPhysicsSystem.cpp:400
 class hknpPhysicsSystemData : public hkReferencedObject
 {
 };

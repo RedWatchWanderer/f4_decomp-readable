@@ -15,7 +15,7 @@
 #include "types/BSSpeedSampleStateData.h"
 #include "enums/AnimationSpeedInformationTypes.h"
 
-// @f4 0x1416ef000
+// @f4 0x1416ef000  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:97
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 
 namespace AnimationSpeedInformationTypes {
@@ -94,7 +94,7 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl
 
-// @f4 0x1416ef1c0
+// @f4 0x1416ef1c0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:128
 namespace ns_IndividualClipAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl {
 namespace AnimationSpeedInformationTypes
 {
@@ -140,7 +140,7 @@ bool IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl
 
-// @f4 0x1416ef2b0
+// @f4 0x1416ef2b0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:146
 extern unsigned char real_40490fdb[];
 extern unsigned char real_c0490fdb[];
 extern unsigned char real_40c90fdb[];
@@ -255,7 +255,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     return (unsigned char)(v1013);
 }
 
-// @f4 0x1416ef570
+// @f4 0x1416ef570  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:257
 namespace ns_SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 template <class T> struct ContourSamples : BSTArrayHeapAllocator, BSTArrayBase {
   const T &at(unsigned index) const {
@@ -352,7 +352,7 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl
 
-// @f4 0x1416ef7b0
+// @f4 0x1416ef7b0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:312
 namespace ns_SpeedSampledAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl {
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
@@ -427,7 +427,7 @@ bool SpeedSampledAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float a
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl
 
-// @f4 0x1416efa20
+// @f4 0x1416efa20  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:329
 namespace ns_SpeedSampledAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl {
 template <class T1, class T2>
 struct BSTTuple
@@ -564,7 +564,7 @@ bool SpeedSampledAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(Req
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
 
-// @f4 0x1416efe90
+// @f4 0x1416efe90  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:480
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_CollectionAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -738,7 +738,7 @@ bool CollectionAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(
 }   // namespace ns_CollectionAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1416f0340
+// @f4 0x1416f0340  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:581
 namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper {
 namespace AnimationSpeedInformationTypes
 {
@@ -869,7 +869,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
 }
 }   // namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper
 
-// @f4 0x1416f0bf0
+// @f4 0x1416f0bf0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:468
 extern float fDirectionAngleDifferenceToUseBinForSC;
 
 bool DirectionCloseEnough(float* a, float* b)
@@ -883,7 +883,7 @@ bool DirectionCloseEnough(float* a, float* b)
     return fDirectionAngleDifferenceToUseBinForSC > fabsf(d);
 }
 
-// @f4 0x1416f1200
+// @f4 0x1416f1200  bscore/bstarrayalg.h:197
 struct FloatArray
 {
     char pad00[8];

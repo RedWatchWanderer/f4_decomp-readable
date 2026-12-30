@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x142421d40
+// @f4 0x142421d40  Scaleform/render/imagefiles/PNG_ImageReader.cpp:423
 namespace ns_Scaleform_Render_PNG_MemoryBufferImage_Decode {
 // src: PC_PDB_2019 0x142421d40
 // virtual bool Scaleform::Render::PNG::MemoryBufferImage::Decode(Scaleform::Render::ImageData* pdest,
@@ -191,7 +191,7 @@ bool MemoryBufferImage::Decode(ImageData* pdest, CopyScanlineFunc copyScanline, 
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_Decode
 
-// @f4 0x142422180
+// @f4 0x142422180  Scaleform/render/imagefiles/PNG_ImageReader.cpp:466
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_ReadHeader {
 namespace Scaleform
 {

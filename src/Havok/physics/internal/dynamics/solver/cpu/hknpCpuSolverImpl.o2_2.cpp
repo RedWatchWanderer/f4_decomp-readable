@@ -8,7 +8,7 @@
 #include "types/hkUnionFind.h"
 #include "types/hknpCollisionCacheManager.h"
 
-// @f4 0x141a7c2b0
+// @f4 0x141a7c2b0  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:248
 namespace ns_hknpAddActiveBodyPairsProcess {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -99,7 +99,7 @@ void hknpAddActiveBodyPairsProcess(hknpSolverData const* solverData, hknpDeactiv
 }
 }   // namespace ns_hknpAddActiveBodyPairsProcess
 
-// @f4 0x141a7c3c0
+// @f4 0x141a7c3c0  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:273
 namespace ns_hknpGarbageCollectInactiveCachesProcess {
 // src: PC_PDB_2019 0x141a7c3c0
 

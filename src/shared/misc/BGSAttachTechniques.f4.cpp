@@ -27,7 +27,7 @@
 #include "types/NiTimeController.h"
 #include "types/bhkWorld.h"
 
-// @f4 0x140171470
+// @f4 0x140171470  shared/misc/BGSAttachTechniques.cpp:325
 namespace ns_BGSAttachTechniques_AttachItem {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -171,7 +171,7 @@ bool RefAttachTechniqueInput::BGSAttachTechniques_AttachItem()
 }
 }   // namespace ns_BGSAttachTechniques_AttachItem
 
-// @f4 0x140171780
+// @f4 0x140171780  shared/misc/BGSAttachTechniques.cpp:222
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSAttachTechniquesUtil_ProcessAttachTechniques {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -348,7 +348,7 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(RefAttachTechniqueInput& a
 }   // namespace ns_BGSAttachTechniquesUtil_ProcessAttachTechniques
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140171c30
+// @f4 0x140171c30  shared/misc/BGSAttachTechniques.cpp:646
 namespace ns_BGSParticleArrayAttach_Attach {
 
 // Attach: BGSParticleArrayAttach, virtual function slot 1. Collects the emitters of
@@ -455,7 +455,7 @@ bool BGSParticleArrayAttach::Attach(void* a_args)
 }
 }   // namespace ns_BGSParticleArrayAttach_Attach
 
-// @f4 0x140171d70
+// @f4 0x140171d70  shared/misc/BGSAttachTechniques.cpp:619
 namespace ns_BGSParticleArrayAttach_Init {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -543,7 +543,7 @@ void BGSParticleArrayAttach::Init()
 }
 }   // namespace ns_BGSParticleArrayAttach_Init
 
-// @f4 0x1401723f0
+// @f4 0x1401723f0  shared/misc/BGSAttachTechniques.cpp:1307
 namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call {
 namespace BSContainer {
     enum ForEachResult {
@@ -734,7 +734,7 @@ BSContainer::ForEachResult BGSAttachTechniques_lambda_7639f01d_operator_call(Att
 }
 }   // namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call
 
-// @f4 0x140172f50
+// @f4 0x140172f50  bscore/BSStringUtilities.h:33
 namespace ns_BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -817,7 +817,7 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator
 
-// @f4 0x140173d50
+// @f4 0x140173d50  shared/misc/BGSAttachTechniques.cpp:486
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
@@ -875,7 +875,7 @@ CollectEmitterPolicy::~CollectEmitterPolicy() {
 } // namespace BGSParticleArrayAttach
 }   // namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_dtor
 
-// @f4 0x140175320
+// @f4 0x140175320  shared/misc/BGSAttachTechniques.cpp:1040
 namespace ns_BGSMultiTechniqueAttach_PerformMultiAttach {
 class NiNode;
 class NiPoint3 {

@@ -8,7 +8,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 
-// @f4 0x1425193f0
+// @f4 0x1425193f0  bspathfinding/BSPathingAvoidNode.cpp:20
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -77,7 +77,7 @@ float BSPathingAvoidNode::GetCostForPoint(const NiPoint3& arPoint) const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1425197c0
+// @f4 0x1425197c0  bspathfinding/BSPathingAvoidNode.cpp:77
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

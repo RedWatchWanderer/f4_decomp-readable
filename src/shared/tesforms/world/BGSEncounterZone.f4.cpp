@@ -5,7 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/ENCOUNTER_ZONE_GAME_DATA.h"
 
-// @f4 0x140373020
+// @f4 0x140373020  shared/tesforms/world/BGSEncounterZone.cpp:264
 namespace ns_BGSEncounterZone_CreateNoZone {
 class TESForm;
 struct TESFormVtbl {
@@ -68,7 +68,7 @@ void BGSEncounterZone::CreateNoZone()
 }
 }   // namespace ns_BGSEncounterZone_CreateNoZone
 
-// @f4 0x1403733c0
+// @f4 0x1403733c0  shared/fileio/TESFile.h:638
 struct ScrapBuffer
 {
     void* data;
@@ -214,7 +214,7 @@ bool TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(RecordOwner* a_owner, 
     return result;
 }
 
-// @f4 0x1403735d0
+// @f4 0x1403735d0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 106 (0x6a); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -257,7 +257,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_ctor
 
-// @f4 0x140373620
+// @f4 0x140373620  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_dtor {
 // The destructor of ConcreteFormFactory<BGSEncounterZone, 106>: clears the factory slot of form type 106 (0x6a), then
 // destroys the base part.  src: RTTI (the vtable it stores)
@@ -315,7 +315,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSEncounterZo
 template void ConcreteFormFactory<BGSEncounterZone, 106>::ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_dtor
 
-// @f4 0x1429ca9b0
+// @f4 0x1429ca9b0  shared/tesforms/world/BGSEncounterZone.cpp:38
 namespace ns_init_fLevelScalingMult {
 // src: PC_PDB_2019 0x1429ca9b0: fLevelScalingMult. One definition, two functions: its dynamic initializer 0x1429ca9b0 and its atexit
 // destructor 0x142b67f90.

@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "types/PlayerCamera.h"
 
-// @f4 0x141242bf0
+// @f4 0x141242bf0  game/ai/camera/BleedoutCameraState.cpp:171
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

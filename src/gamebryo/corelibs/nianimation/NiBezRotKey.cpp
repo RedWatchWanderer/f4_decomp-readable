@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c4c5f0
+// @f4 0x141c4c5f0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:20
 extern uint8_t bRegistered_NiBezRotKey;
 extern unsigned char NiBezRotKey_CreateFromStream[];
 extern uint64_t NiAnimationKey_ms_loaders_14;
@@ -51,12 +51,12 @@ uint32_t NiBezRotKey_RegisterLoader()
     return static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1);
 }
 
-// @f4 0x141c4c6b0
+// @f4 0x141c4c6b0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:25
 void NiBezRotKey_Interpolate(); void NiBezRotKey_Equal(); void NiBezRotKey_FillDerivedVals(); void NiBezRotKey_Insert();
 extern void* NiAnimationKey_ms_interps[6][6]; extern void* NiAnimationKey_ms_curves[6][6]; extern void* NiAnimationKey_ms_equals[6][6]; extern void* NiAnimationKey_ms_interpd1s[6][6]; extern void* NiAnimationKey_ms_fillderived[6][6]; extern void* NiAnimationKey_ms_interpd2s[6][6]; extern void* NiAnimationKey_ms_inserts[6][6];
 void RegisterHandlerTable(int i, int j) { NiAnimationKey_ms_interps[i][j] = (void*)&NiBezRotKey_Interpolate; NiAnimationKey_ms_curves[i][j] = 0; NiAnimationKey_ms_equals[i][j] = (void*)&NiBezRotKey_Equal; NiAnimationKey_ms_interpd1s[i][j] = 0; NiAnimationKey_ms_fillderived[i][j] = (void*)&NiBezRotKey_FillDerivedVals; NiAnimationKey_ms_interpd2s[i][j] = 0; NiAnimationKey_ms_inserts[i][j] = (void*)&NiBezRotKey_Insert; }
 
-// @f4 0x141c4c840
+// @f4 0x141c4c840  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:170
 struct Entry36
 {
     uint8_t unk00[0x24];
@@ -79,7 +79,7 @@ void NiBezRotKey_SaveToStream(void* target, Entry36* entries, uint32_t count)
     } while (remaining != 0);
 }
 
-// @f4 0x141c4c8a0
+// @f4 0x141c4c8a0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:49
 // Same code as 0x1402a2c30 (matched). Original name unknown.
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
 void NiBezRotKey_Copy(LocalS* self, LocalS* src)
@@ -89,7 +89,7 @@ void NiBezRotKey_Copy(LocalS* self, LocalS* src)
     self->f6 = src->f6; self->f7 = src->f7; self->f8 = src->f8;
 }
 
-// @f4 0x141c4c9b0
+// @f4 0x141c4c9b0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:64
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -108,7 +108,7 @@ void NiBezRotKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c4cc50
+// @f4 0x141c4cc50  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:71
 namespace ns_NiBezRotKey_Interpolate {
 struct Arg2;
 struct Arg1;
@@ -155,7 +155,7 @@ void NiBezRotKey_Interpolate(float fTime, Arg1* pKey0, Arg2* pKey1, unsigned __i
 }
 }   // namespace ns_NiBezRotKey_Interpolate
 
-// @f4 0x141c4cd10
+// @f4 0x141c4cd10  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:80
 // src: PC_PDB_2019 0x141ba8f50
 class NiQuaternion {
 public:
@@ -208,7 +208,7 @@ void NiBezRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
     pkBezKeys[uiLast].SetIntQuat(NiQuaternion::Intermediate(pkBezKeys[uiNumKeys - 2].m_quat, pkBezKeys[uiLast].m_quat, pkBezKeys[uiLast].m_quat));
 }
 
-// @f4 0x141c4ce40
+// @f4 0x141c4ce40  gamebryo/corelibs/nianimation/NiBezRotKey.inl:17
 namespace ns_NiBezRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
@@ -226,7 +226,7 @@ NiBezRotKey* NiBezRotKey_ctor(NiBezRotKey* object)
 }
 }   // namespace ns_NiBezRotKey_ctor
 
-// @f4 0x141c4ce70
+// @f4 0x141c4ce70  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:20
 namespace ns_NiBezRotKeyautoloader_ctor {
 extern uint32_t NiBezRotKeyautoloaderresult;
 
@@ -275,7 +275,7 @@ void* NiBezRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x142af1fb0
+// @f4 0x142af1fb0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:20
 extern uint32_t NiBezRotKeyautoloaderresult;
 uint32_t NiBezRotKey_RegisterLoader();
 

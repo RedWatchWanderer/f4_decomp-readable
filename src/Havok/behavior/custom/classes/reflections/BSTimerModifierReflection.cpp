@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df2ba0
+// @f4 0x141df2ba0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:129
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSTimerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSTimerModifier(void* apThis)
 		BSTimerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df2bc0
+// @f4 0x141df2bc0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:135
 namespace ns_cleanupLoadedObjectBSTimerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSTimerModifier(BSTimerModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSTimerModifier
 
-// @f4 0x141df2bd0
+// @f4 0x141df2bd0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:139
 namespace ns_getVtableBSTimerModifier {
 
 class BSTimerModifier {
@@ -52,7 +52,7 @@ const void* getVtableBSTimerModifier() {
 }
 }   // namespace ns_getVtableBSTimerModifier
 
-// @f4 0x142b08e60
+// @f4 0x142b08e60  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:119
 extern unsigned char BSTimerModifierClass_Members[];
 extern unsigned char BSTimerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -65,7 +65,7 @@ void init_BSTimerModifierClass()
     hkClass_ctor(BSTimerModifierClass, "BSTimerModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSTimerModifierClass_Members, 4, BSTimerModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b08ed0
+// @f4 0x142b08ed0  Havok/behavior/custom/classes/reflections/BSTimerModifierReflection.cpp:161
 extern const void* BSTimerModifierTypeInfo;
 extern const void* BSTimerModifierTypeInfo_m_scopedName;
 extern void (*BSTimerModifierTypeInfo_m_finishLoadedObjectFunction)();

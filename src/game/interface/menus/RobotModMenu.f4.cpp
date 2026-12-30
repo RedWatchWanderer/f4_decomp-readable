@@ -47,7 +47,7 @@
 #include "types/BaseExtraList.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140baad50
+// @f4 0x140baad50  game/interface/menus/RobotModMenu.cpp:893
 namespace ns_RobotModMenu_FillModSlotList {
 // Refills a menu's Scaleform entry list: clears the "entryList" array of the
 // given object, converts every stored entry into it, resets the item filter
@@ -164,7 +164,7 @@ void RobotModMenu_FillModSlotList(RobotModMenu* menu, Value* arModList)
 }
 }   // namespace ns_RobotModMenu_FillModSlotList
 
-// @f4 0x140baafc0
+// @f4 0x140baafc0  game/interface/menus/RobotModMenu.cpp:363
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RobotModMenu_ShouldShowModSlot_uchar {
@@ -369,7 +369,7 @@ bool RobotModMenu::ShouldShowModSlot(const BGSKeyword* apKeyword, unsigned char 
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bab280
+// @f4 0x140bab280  game/interface/menus/RobotModMenu.cpp:1004
 namespace ns_RobotModMenu_SwitchMod {
 namespace Scaleform {
 namespace GFx {
@@ -619,7 +619,7 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
 }
 }   // namespace ns_RobotModMenu_SwitchMod
 
-// @f4 0x140babbd0
+// @f4 0x140babbd0  game/interface/menus/RobotModMenu.cpp:480
 namespace ns_RobotModMenu_BuildPossibleModList {
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
@@ -781,7 +781,7 @@ void RobotModMenu::BuildPossibleModList(TESBoundObject *apObj) {
 }
 }   // namespace ns_RobotModMenu_BuildPossibleModList
 
-// @f4 0x140babe10
+// @f4 0x140babe10  game/interface/menus/RobotModMenu.cpp:272
 namespace ns_RobotModMenu_RegisterMenuComponents {
 namespace Scaleform {
 namespace GFx {
@@ -1002,7 +1002,7 @@ void RobotModMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler:
 }
 }   // namespace ns_RobotModMenu_RegisterMenuComponents
 
-// @f4 0x140bac040
+// @f4 0x140bac040  game/interface/menus/RobotModMenu.cpp:300
 namespace ns_RobotModMenu_UpdateModSlotList {
 namespace Scaleform {
 namespace GFx {
@@ -1336,7 +1336,7 @@ void RobotModMenu::UpdateModSlotList()
 }
 }   // namespace ns_RobotModMenu_UpdateModSlotList
 
-// @f4 0x140bac360
+// @f4 0x140bac360  game/interface/menus/RobotModMenu.cpp:758
 namespace ns_RobotModMenu_FindWeaponMods {
 namespace Scaleform {
 namespace GFx {
@@ -1574,7 +1574,7 @@ void RobotModMenu::FindWeaponMods(TESBoundObject* apObject, Scaleform::GFx::Valu
 }
 }   // namespace ns_RobotModMenu_FindWeaponMods
 
-// @f4 0x140bac560
+// @f4 0x140bac560  game/interface/menus/RobotModMenu.cpp:602
 namespace ns_RobotModMenu_GetObjectInstanceExtra {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1833,7 +1833,7 @@ BGSObjectInstanceExtra* RobotModMenu::GetObjectInstanceExtra()
 }
 }   // namespace ns_RobotModMenu_GetObjectInstanceExtra
 
-// @f4 0x140bac660
+// @f4 0x140bac660  game/interface/menus/RobotModMenu.cpp:342
 namespace ns_RobotModMenu_GetCurrent3D {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -2157,7 +2157,7 @@ NiAVObject* RobotModMenu::GetCurrent3D() const
 }
 }   // namespace ns_RobotModMenu_GetCurrent3D
 
-// @f4 0x140bac740
+// @f4 0x140bac740  game/interface/menus/RobotModMenu.cpp:1264
 namespace ns_RobotModMenu_UpdateItemList {
 namespace Scaleform {
 namespace GFx {
@@ -2315,7 +2315,7 @@ void RobotModMenu::UpdateItemList(int aiIndex)
 }
 }   // namespace ns_RobotModMenu_UpdateItemList
 
-// @f4 0x140bac980
+// @f4 0x140bac980  game/interface/menus/RobotModMenu.cpp:1298
 namespace ns_RobotModMenu_GetCurrentName {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -2519,7 +2519,7 @@ const char* RobotModMenu::GetCurrentName()
 }
 }   // namespace ns_RobotModMenu_GetCurrentName
 
-// @f4 0x140baca10
+// @f4 0x140baca10  game/interface/menus/RobotModMenu.cpp:1309
 namespace ns_RobotModMenu_RenameCurrent {
 class ActorValueInfo;
 
@@ -2879,7 +2879,7 @@ void RobotModMenu::RenameCurrent(const char* apNewName)
 }
 }   // namespace ns_RobotModMenu_RenameCurrent
 
-// @f4 0x140baccc0
+// @f4 0x140baccc0  game/interface/menus/RobotModMenu.cpp:1720
 namespace ns_RobotModMenu_SetDataForConditionCheck {
 // src: PC_PDB_2019 0x140baccc0
 
@@ -3007,7 +3007,7 @@ void RobotModMenu::SetDataForConditionCheck()
 }
 }   // namespace ns_RobotModMenu_SetDataForConditionCheck
 
-// @f4 0x140bacd80
+// @f4 0x140bacd80  game/interface/menus/RobotModMenu.cpp:1340
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RobotModMenu_onUpdateItemCard {
@@ -3518,7 +3518,7 @@ void RobotModMenu::onUpdateItemCard()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140badc10
+// @f4 0x140badc10  game/interface/menus/RobotModMenu.cpp:1728
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RobotModMenu_CacheResistInfo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4358,7 +4358,7 @@ void RobotModMenu::CacheResistInfo()
 }   // namespace ns_RobotModMenu_CacheResistInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bade50
+// @f4 0x140bade50  game/interface/menus/RobotModMenu.cpp:1615
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_RobotModMenu_ShowBaseBotConfirm {
@@ -4738,7 +4738,7 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bae510
+// @f4 0x140bae510  game/interface/menus/RobotModMenu.cpp:383
 namespace ns_RobotModMenu_lambda_5eb30346_operator_call {
 namespace BSContainer
 {
@@ -4896,7 +4896,7 @@ BSContainer::ForEachResult lambda_5eb303462f2007a2af374d606f1108ad::operator()(c
 }
 }   // namespace ns_RobotModMenu_lambda_5eb30346_operator_call
 
-// @f4 0x140baf800
+// @f4 0x140baf800  game/interface/menus/RobotModMenu.cpp:901
 namespace ns_RobotModMenu_lambda_b2d2a9ef_operator_call {
 // Builds a Scaleform object (slotName, enabled, filterFlag, text) for one
 // equipment slot entry unless a visitor already handled it, and appends it
@@ -5127,7 +5127,7 @@ int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
 }
 }   // namespace ns_RobotModMenu_lambda_b2d2a9ef_operator_call
 
-// @f4 0x140bafc90
+// @f4 0x140bafc90  game/interface/menus/RobotModMenu.cpp:918
 namespace ns_RobotModMenu_lambda_3e9a314c_operator_call {
 // Perk list visitor for the Pipboy perks page: for a perk of the wanted
 // kind it builds the display text (name plus rank), fills the Scaleform
@@ -5350,7 +5350,7 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
 }
 }   // namespace ns_RobotModMenu_lambda_3e9a314c_operator_call
 
-// @f4 0x140bb05d0
+// @f4 0x140bb05d0  game/interface/menus/RobotModMenu.cpp:1392
 namespace ns_RobotModMenu_lambda_69949924_operator_call {
 class TESAmmo;
 class EnchantmentItem;
@@ -5555,7 +5555,7 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
 }
 }   // namespace ns_RobotModMenu_lambda_69949924_operator_call
 
-// @f4 0x140bb0bc0
+// @f4 0x140bb0bc0  game/interface/menus/RobotModMenu.cpp:1440
 namespace ns_RobotModMenu_lambda_8dff298f_operator_call {
 
 class TBO_InstanceData {
@@ -5651,7 +5651,7 @@ uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem*
 }
 }   // namespace ns_RobotModMenu_lambda_8dff298f_operator_call
 
-// @f4 0x140bb3450
+// @f4 0x140bb3450  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77 {
 
 struct Manager;
@@ -5710,7 +5710,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77
 
-// @f4 0x140bb43e0
+// @f4 0x140bb43e0  bscore/BSTArray.inl:102
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu {
 // src: PC_PDB_2019 0x140bb43e0
@@ -5780,7 +5780,7 @@ template BSTArray<BSTTuple<TESBoundObject*, unsigned int>, BSTArrayHeapAllocator
 }   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bb5780
+// @f4 0x140bb5780  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_CreateMenu {
 namespace Scaleform {
 

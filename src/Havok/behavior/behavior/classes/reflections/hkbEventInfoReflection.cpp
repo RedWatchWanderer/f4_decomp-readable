@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a4e0
+// @f4 0x141a6a4e0  Havok/behavior/behavior/classes/reflections/hkbEventInfoReflection.cpp:73
 extern unsigned char hkbEventInfoClass[];
 
 void* hkbEventInfo_staticClass()
@@ -13,12 +13,12 @@ void* hkbEventInfo_staticClass()
     return hkbEventInfoClass;
 }
 
-// @f4 0x141a6a4f0
+// @f4 0x141a6a4f0  Havok/behavior/behavior/classes/reflections/hkbEventInfoReflection.cpp:80
 void cleanupLoadedObjecthkbEventInfo()
 {
 }
 
-// @f4 0x142ae81c0
+// @f4 0x142ae81c0  Havok/behavior/behavior/classes/reflections/hkbEventInfoReflection.cpp:70
 extern unsigned char hkbEventInfoEnums[];
 extern unsigned char hkbEventInfoClass_Members[];
 extern unsigned char hkbEventInfoClass[];
@@ -30,7 +30,7 @@ void init_hkbEventInfoClass()
     hkClass_ctor(hkbEventInfoClass, "hkbEventInfo", 0, 4, 0, 0, hkbEventInfoEnums, 1, hkbEventInfoClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae8230
+// @f4 0x142ae8230  Havok/behavior/behavior/classes/reflections/hkbEventInfoReflection.cpp:53
 extern uint64_t hkbEventInfoFlagsEnum;
 extern uint64_t hkbEventInfoClass_Members_0_m_enum;
 

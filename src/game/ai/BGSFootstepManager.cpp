@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "enums/BSContainer.h"
 
-// @f4 0x140e8f480
+// @f4 0x140e8f480  game/ai/BGSFootstepManager.cpp:85
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
 extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
 
@@ -33,7 +33,7 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
     return 0;
 }
 
-// @f4 0x140e8f4d0
+// @f4 0x140e8f4d0  game/ai/BGSFootstepManager.cpp:99
 namespace ns_BGSFootstepManager_IsFootstepEvent {
 extern char ValidFootstepTags[];
 void BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
@@ -44,7 +44,7 @@ void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
 }
 }   // namespace ns_BGSFootstepManager_IsFootstepEvent
 
-// @f4 0x140e8f4f0
+// @f4 0x140e8f4f0  game/ai/BGSFootstepManager.cpp:107
 namespace ns_BGSFootstepManager_IsValidMidairFootstep {
 extern uint8_t ValidMidairTags;
 void* BSTSetBase_GetIsElement_BSFixedString(void*);
@@ -54,7 +54,7 @@ void* BGSFootstepManager_IsValidMidairFootstep(void) {
 }
 }   // namespace ns_BGSFootstepManager_IsValidMidairFootstep
 
-// @f4 0x140e8f950
+// @f4 0x140e8f950  game/ai/BGSFootstepManager.cpp:31
 namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call {
 uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint64_t, uint64_t, uint64_t);
@@ -74,7 +74,7 @@ uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_
 }
 }   // namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call
 
-// @f4 0x140e8f9b0
+// @f4 0x140e8f9b0  game/ai/BGSFootstepManager.cpp:38
 uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint64_t, uint64_t, uint64_t);
 
@@ -92,7 +92,7 @@ uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
     return 1;
 }
 
-// @f4 0x140e8fa30
+// @f4 0x140e8fa30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -105,7 +105,7 @@ bool BGSFootstepManager_lambda_53c48bf4_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call
 
-// @f4 0x140e8fac0
+// @f4 0x140e8fac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -118,7 +118,7 @@ bool BGSFootstepManager_lambda_e3e41769_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call
 
-// @f4 0x140e8fae0
+// @f4 0x140e8fae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -130,7 +130,7 @@ bool BGSFootstepManager_lambda_e3e41769_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl
 
-// @f4 0x140e8fb10
+// @f4 0x140e8fb10  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c1bcd173 {
 struct TESForm {
     bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
@@ -186,7 +186,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t ae
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_c1bcd173
 
-// @f4 0x140e8fba0
+// @f4 0x140e8fba0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -200,7 +200,7 @@ Obj* BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140e8fbc0
+// @f4 0x140e8fbc0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BGSFootstepEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -243,7 +243,7 @@ LockedLists140E8FBC0::LockedLists140E8FBC0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_ctor
 
-// @f4 0x140e8fca0
+// @f4 0x140e8fca0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -343,7 +343,7 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x142aa9200
+// @f4 0x142aa9200  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager();
 void atexit_atonexit(void (*cleanup)());
@@ -355,7 +355,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager
 
-// @f4 0x142aa9210
+// @f4 0x142aa9210  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSFootstepManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -364,7 +364,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSFootstepManager, 0);
 }
 
-// @f4 0x142aa9220
+// @f4 0x142aa9220  game/ai/BGSFootstepManager.cpp:20
 namespace ns_init_ValidFootstepTags {
 void atexit_ValidFootstepTags();
 void atexit_atonexit(void (*cleanup)());
@@ -376,7 +376,7 @@ void init_ValidFootstepTags()
 }
 }   // namespace ns_init_ValidFootstepTags
 
-// @f4 0x142aa9230
+// @f4 0x142aa9230  game/ai/BGSFootstepManager.cpp:21
 void atexit_ValidMidairTags();
 void atexit_atonexit(void (*cleanup)());
 

@@ -6,7 +6,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 
-// @f4 0x140311570
+// @f4 0x140311570  shared/tesforms/objects/TESEffectShader.cpp:428
 namespace ns_TESEffectShader_CreateEffectShaderData {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -66,7 +66,7 @@ BSEffectShaderData *TESEffectShader::CreateEffectShaderData(NiAVObject *apObject
 }
 }   // namespace ns_TESEffectShader_CreateEffectShaderData
 
-// @f4 0x140312d10
+// @f4 0x140312d10  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -111,7 +111,7 @@ bool TESFile_GetChunkDataStructStream_EffectShaderData(SaveSource* a_source, voi
     return result;
 }
 
-// @f4 0x140312dc0
+// @f4 0x140312dc0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_ctor {
 // The constructor of ConcreteObjectFormFactory<TESEffectShader, 88, 31, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 88 (0x58); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -187,7 +187,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESEffectShade
 template void ConcreteFormFactory<TESEffectShader, 88>::ConcreteObjectFormFactory_TESEffectShader_88_31_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_dtor
 
-// @f4 0x1429c3390
+// @f4 0x1429c3390  shared/tesforms/objects/TESEffectShader.cpp:62
 namespace ns_init_fEffectShaderFillEdgeMinFadeRate {
 // src: PC_PDB_2019 0x1429c3390: fEffectShaderFillEdgeMinFadeRate. One definition, two functions: its dynamic initializer 0x1429c3390 and its atexit
 // destructor 0x142b63c80.

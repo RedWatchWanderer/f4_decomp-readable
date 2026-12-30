@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "shared/AllocInfo.h"
 
-// @f4 0x1421aadb0
+// @f4 0x1421aadb0  Scaleform/kernel/sf_hash.h:392
 namespace ns_Scaleform_HashSetBase_GetAlt_ASStringKey {
 // src: PC_PDB_2019 0x1421aadb0
 // Scaleform HashSetBase<ASStringNode*>::GetAlt<ASStringKey>: looks a string key up by its precomputed hash; when found,
@@ -98,7 +98,7 @@ bool StringNodeSetBase::GetAlt<GFx::ASStringKey>(const GFx::ASStringKey& key, GF
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_ASStringKey
 
-// @f4 0x1421aae20
+// @f4 0x1421aae20  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_ASStringNode {
 // src: PC_PDB_2019 0x1421aae20
 // Scaleform::HashSetBase<ASStringNode*, ASStringNodeHashFunc, ..., HashsetEntry>::RemoveAlt<ASStringNode*>
@@ -225,7 +225,7 @@ template void HashSetBase<GFx::ASStringNode*, GFx::ASStringNodeHashFunc<GFx::ASS
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_ASStringNode
 
-// @f4 0x1421aaf10
+// @f4 0x1421aaf10  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ASStringNodeHashFunc_HashsetEntry {
 // src: PC_PDB_2019 0x1421aaf10
 // Scaleform/GFx/GFx_ASString.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -610,7 +610,7 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }
 }   // namespace ns_Scaleform_HashSetBase_add_ASStringNodeHashFunc_HashsetEntry
 
-// @f4 0x1421ab070
+// @f4 0x1421ab070  Scaleform/kernel/sf_hash.h:700
 __int64 strncmp_2(__int64, __int64, __int64, __int64);
 
 __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj2, __int64 value)
@@ -654,7 +654,7 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj
     return result;
 }
 
-// @f4 0x1421ab2e0
+// @f4 0x1421ab2e0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_ASStringNode_324 {
 struct Element
 {
@@ -710,7 +710,7 @@ void Scaleform_HashSet_dtor_ASStringNode_324(Object* object)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_ASStringNode_324
 
-// @f4 0x1421ab340
+// @f4 0x1421ab340  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc {
 struct Element
 {
@@ -766,7 +766,7 @@ void Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc(Object* object
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodeHashFunc
 
-// @f4 0x1421ab3a0
+// @f4 0x1421ab3a0  Scaleform/kernel/sf_hash.h:1082
 namespace ns_Scaleform_HashSetUncachedLH_dtor_ASStringNode {
 struct Element
 {
@@ -822,7 +822,7 @@ void Scaleform_HashSetUncachedLH_dtor_ASStringNode(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetUncachedLH_dtor_ASStringNode
 
-// @f4 0x1421ab6b0
+// @f4 0x1421ab6b0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString {
 struct Object;
 
@@ -849,7 +849,7 @@ void* Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString(Object* 
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LogState_operator_assign_GFx_ASString
 
-// @f4 0x1421ab6f0
+// @f4 0x1421ab6f0  Scaleform/gfx/GFx_ASString.cpp:239
 namespace ns_Scaleform_GFx_ASString_operator_assign_char {
 namespace Scaleform { namespace GFx {
 
@@ -893,7 +893,7 @@ void ASString::operator=(const char* pstr)
 } }
 }   // namespace ns_Scaleform_GFx_ASString_operator_assign_char
 
-// @f4 0x1421ab750
+// @f4 0x1421ab750  Scaleform/gfx/GFx_ASString.cpp:557
 namespace ns_Scaleform_GFx_operator_eq {
 // src: PC_PDB_2019 0x1421ab750
 namespace Scaleform { namespace GFx {
@@ -928,7 +928,7 @@ bool operator==(ASStringNode* pnode, const ASStringKey& str)
 }}
 }   // namespace ns_Scaleform_GFx_operator_eq
 
-// @f4 0x1421ab780
+// @f4 0x1421ab780  Scaleform/gfx/GFx_ASString.cpp:262
 namespace ns_Scaleform_GFx_ASString_operator_add {
 struct Object;
 struct Object2;
@@ -971,7 +971,7 @@ void* Scaleform_GFx_ASString_operator_add(Object* apArg1, Object3* apArg2, Objec
 }
 }   // namespace ns_Scaleform_GFx_ASString_operator_add
 
-// @f4 0x1421ab7c0
+// @f4 0x1421ab7c0  Scaleform/gfx/GFx_ASString.cpp:256
 namespace ns_Scaleform_GFx_ASString_operator_add_char {
 namespace Scaleform
 {
@@ -1028,7 +1028,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASString_operator_add_char
 
-// @f4 0x1421ab810
+// @f4 0x1421ab810  Scaleform/gfx/GFx_ASString.cpp:42
 namespace ns_Scaleform_GFx_ASString_operator_lt {
 struct Object;
 struct Object2;
@@ -1183,7 +1183,7 @@ void* Scaleform_GFx_ASStringManager_scalar_deleting_dtor(void* apArg1, int apArg
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_scalar_deleting_dtor
 
-// @f4 0x1421ab960
+// @f4 0x1421ab960  Scaleform/gfx/GFx_ASString.h:750
 namespace ns_Scaleform_GFx_ASStringManager_AllocStringNode {
 // src: PC_PDB_2019 0x1421ab960
 //
@@ -1258,7 +1258,7 @@ ASStringNode* ASStringManager::AllocStringNode()
 }}
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocStringNode
 
-// @f4 0x1421aba20
+// @f4 0x1421aba20  Scaleform/gfx/GFx_ASString.cpp:503
 namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer {
 struct ASStringManager;
 struct MemoryHeap;
@@ -1324,7 +1324,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
 
-// @f4 0x1421aba80
+// @f4 0x1421aba80  Scaleform/gfx/GFx_ASString.cpp:442
 namespace ns_Scaleform_GFx_ASStringManager_AllocateStringNodes {
 struct MemoryHeap
 {
@@ -1379,7 +1379,7 @@ void Scaleform_GFx_ASStringManager_AllocateStringNodes(ASStringManager* owner)
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocateStringNodes
 
-// @f4 0x1421abaf0
+// @f4 0x1421abaf0  Scaleform/gfx/GFx_ASString.cpp:472
 namespace ns_Scaleform_GFx_ASStringManager_AllocateTextBuffers {
 namespace Scaleform {
 namespace GFx {
@@ -1435,7 +1435,7 @@ void ASStringManager::AllocateTextBuffers()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocateTextBuffers
 
-// @f4 0x1421abb80
+// @f4 0x1421abb80  Scaleform/gfx/GFx_ASString.cpp:250
 namespace ns_Scaleform_GFx_ASString_Append {
 struct ASString;
 struct Object2;
@@ -1493,7 +1493,7 @@ void Scaleform_GFx_ASString_Append(Object2* apArg1, ASString* str)
 }
 }   // namespace ns_Scaleform_GFx_ASString_Append
 
-// @f4 0x1421abbe0
+// @f4 0x1421abbe0  Scaleform/gfx/GFx_ASString.cpp:244
 namespace ns_Scaleform_GFx_ASString_Append_char {
 struct ASString;
 struct ASStringNode;
@@ -1540,7 +1540,7 @@ void ASString::Append(void* str, uint64_t len)
 }
 }   // namespace ns_Scaleform_GFx_ASString_Append_char
 
-// @f4 0x1421abcd0
+// @f4 0x1421abcd0  Scaleform/gfx/GFx_ASString.cpp:268
 namespace ns_Scaleform_GFx_ASConstString_AppendStringNode {
 struct ASConstString;
 struct Object2;
@@ -1596,7 +1596,7 @@ Object5* ASConstString::AppendStringNode(Object2* str)
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_AppendStringNode
 
-// @f4 0x1421abd80
+// @f4 0x1421abd80  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ASStringNode_ASStringNodeHashFunc {
 struct Element
 {
@@ -1652,7 +1652,7 @@ void Scaleform_HashSetBase_Clear_ASStringNodeHashFunc_324(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ASStringNode_ASStringNodeHashFunc
 
-// @f4 0x1421abdf0
+// @f4 0x1421abdf0  Scaleform/gfx/GFx_ASString.cpp:37
 namespace ns_Scaleform_GFx_ASString_Clear {
 namespace Scaleform { namespace GFx {
 
@@ -1702,7 +1702,7 @@ void ASString::Clear()
 } }
 }   // namespace ns_Scaleform_GFx_ASString_Clear
 
-// @f4 0x1421abe30
+// @f4 0x1421abe30  Scaleform/gfx/GFx_ASString.h:808
 extern uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
@@ -1715,7 +1715,7 @@ int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int
   return argument2;
 }
 
-// @f4 0x1421abe60
+// @f4 0x1421abe60  Scaleform/gfx/GFx_ASString.cpp:565
 namespace ns_Scaleform_GFx_ASStringManager_CreateConstStringNode {
 namespace Scaleform
 {
@@ -1889,7 +1889,7 @@ ASStringNode* ASStringManager::CreateConstStringNode(
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateConstStringNode
 
-// @f4 0x1421abf60
+// @f4 0x1421abf60  Scaleform/gfx/GFx_ASString.cpp:629
 namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char {
 // src: PC_PDB_2019 0x1421abf60
 // Scaleform::GFx::ASStringManager::CreateStringNode
@@ -1929,7 +1929,7 @@ ASStringNode* ASStringManager::CreateStringNode(const char* pstr)
 } } // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char
 
-// @f4 0x1421abf80
+// @f4 0x1421abf80  Scaleform/gfx/GFx_ASString.cpp:694
 namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64 {
 // Scaleform::GFx::ASStringManager vftable
 extern const void* const Scaleform_GFx_ASStringManager_vftable[];
@@ -2295,7 +2295,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64
 
-// @f4 0x1421ac1a0
+// @f4 0x1421ac1a0  Scaleform/gfx/GFx_ASString.cpp:649
 namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2 {
 // Scaleform::GFx::ASStringManager vftable
 extern const void* const Scaleform_GFx_ASStringManager_vftable[];
@@ -2658,7 +2658,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2
 
-// @f4 0x1421ac390
+// @f4 0x1421ac390  Scaleform/gfx/GFx_ASString.cpp:595
 namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_3 {
 // Scaleform::GFx::ASStringManager vftable
 extern const void* const Scaleform_GFx_ASStringManager_vftable[];
@@ -2936,7 +2936,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_3
 
-// @f4 0x1421ac4c0
+// @f4 0x1421ac4c0  Scaleform/gfx/GFx_ASString.cpp:637
 namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t {
 struct FreeList;
 
@@ -2979,7 +2979,7 @@ void* Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(void* target, void*
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t
 
-// @f4 0x1421ac580
+// @f4 0x1421ac580  Scaleform/gfx/GFx_ASString.h:761
 namespace ns_Scaleform_GFx_ASStringManager_FreeStringNode {
 struct ASStringNode
 {
@@ -3049,7 +3049,7 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_FreeStringNode
 
-// @f4 0x1421ac610
+// @f4 0x1421ac610  Scaleform/gfx/GFx_ASString.cpp:67
 namespace ns_Scaleform_GFx_ASConstString_GetCharAt {
 // unsigned long Scaleform::GFx::ASConstString::GetCharAt(unsigned int index) const
 // src: PC_PDB_2019 0x1421ac610
@@ -3092,7 +3092,7 @@ unsigned long ASConstString::GetCharAt(unsigned int index) const
 }}
 }   // namespace ns_Scaleform_GFx_ASConstString_GetCharAt
 
-// @f4 0x1421ac650
+// @f4 0x1421ac650  Scaleform/gfx/GFx_ASString.cpp:98
 namespace ns_Scaleform_GFx_ASConstString_GetFirstCharAt {
 namespace Scaleform {
 namespace UTF8Util {
@@ -3141,7 +3141,7 @@ unsigned long ASConstString::GetFirstCharAt(uint64_t index, const char** offset)
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_GetFirstCharAt
 
-// @f4 0x1421ac6b0
+// @f4 0x1421ac6b0  Scaleform/gfx/GFx_ASString.cpp:54
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *self)
@@ -3162,7 +3162,7 @@ uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *self)
   return length;
 }
 
-// @f4 0x1421ac700
+// @f4 0x1421ac700  Scaleform/gfx/GFx_ASString.cpp:123
 namespace ns_Scaleform_GFx_ASConstString_GetNextChar {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3207,7 +3207,7 @@ unsigned long GFx::ASConstString::GetNextChar(char const ** offset) const
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_GetNextChar
 
-// @f4 0x1421ac750
+// @f4 0x1421ac750  Scaleform/gfx/GFx_ASString.cpp:31
 // addr: 0x1421ac750
 // src: public symbol map name at this address
 
@@ -3218,7 +3218,7 @@ unsigned __int64 Scaleform_GFx_ASConstString_HashFunction(char const* data, unsi
     return Scaleform_String_BernsteinHashFunctionCIS(data, length, 0x1505u) & 0xFFFFFFu;
 }
 
-// @f4 0x1421ac770
+// @f4 0x1421ac770  Scaleform/gfx/GFx_ASString.cpp:739
 namespace ns_Scaleform_GFx_ASStringManager_InitBuiltinArray {
 namespace Scaleform { namespace GFx {
 
@@ -3275,7 +3275,7 @@ void ASStringManager::InitBuiltinArray(ASStringNodeHolder* nodes, const char** s
 }}
 }   // namespace ns_Scaleform_GFx_ASStringManager_InitBuiltinArray
 
-// @f4 0x1421ac9b0
+// @f4 0x1421ac9b0  Scaleform/gfx/GFx_ASString.cpp:752
 namespace ns_Scaleform_GFx_ASStringManager_ReleaseBuiltinArray {
 struct RefCounted;
 
@@ -3305,7 +3305,7 @@ void Scaleform_GFx_ASStringManager_ReleaseBuiltinArray(void* unused, LocalRefCou
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_ReleaseBuiltinArray
 
-// @f4 0x1421aca00
+// @f4 0x1421aca00  Scaleform/gfx/GFx_ASString.cpp:336
 namespace ns_Scaleform_GFx_ASStringNode_ReleaseNode {
 // src: PC_PDB_2019 0x1421aca00
 
@@ -3388,7 +3388,7 @@ void Scaleform::GFx::ASStringNode::ReleaseNode()
 }
 }   // namespace ns_Scaleform_GFx_ASStringNode_ReleaseNode
 
-// @f4 0x1421acab0
+// @f4 0x1421acab0  Scaleform/gfx/GFx_ASString.cpp:322
 namespace ns_Scaleform_GFx_ASStringNode_ResolveLowercase_Impl {
 struct FreeList;
 
@@ -3483,7 +3483,7 @@ void Object::ResolveLowercase_Impl()
 }
 }   // namespace ns_Scaleform_GFx_ASStringNode_ResolveLowercase_Impl
 
-// @f4 0x1421acb90
+// @f4 0x1421acb90  Scaleform/gfx/GFx_ASString.cpp:436
 namespace ns_Scaleform_GFx_ASStringManager_SetLeakReportLog {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
@@ -3513,7 +3513,7 @@ void ASStringManager::SetLeakReportLog(void* plog, const char* pfilename)
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_SetLeakReportLog
 
-// @f4 0x1421acc00
+// @f4 0x1421acc00  Scaleform/gfx/GFx_ASString.cpp:162
 namespace ns_Scaleform_GFx_ASConstString_SubstringNode {
 namespace Scaleform
 {
@@ -3580,7 +3580,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_SubstringNode
 
-// @f4 0x1421accc0
+// @f4 0x1421accc0  Scaleform/gfx/GFx_ASString.cpp:230
 // addr: 0x1421accc0
 // src: reasoned from game routine layout
 
@@ -3611,7 +3611,7 @@ void* Scaleform_GFx_ASConstString_ToLowerNode(Wrapper* wrapper)
     return (uint8_t*)data->unk08 + 0x40;
 }
 
-// @f4 0x1421acdb0
+// @f4 0x1421acdb0  Scaleform/gfx/GFx_ASString.cpp:212
 namespace ns_Scaleform_GFx_ASConstString_TruncateWhitespaceNode {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3884,7 +3884,7 @@ ASStringNode* ASConstString::TruncateWhitespaceNode() const
 }}
 }   // namespace ns_Scaleform_GFx_ASConstString_TruncateWhitespaceNode
 
-// @f4 0x1421ace40
+// @f4 0x1421ace40  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ASStringNode_ASStringNodeHashFunc {
 class MemoryHeap {
 public:

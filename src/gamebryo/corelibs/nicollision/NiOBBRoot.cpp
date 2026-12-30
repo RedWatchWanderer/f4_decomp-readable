@@ -9,7 +9,7 @@
 #include <array>
 #include <string.h>
 
-// @f4 0x141bf3980
+// @f4 0x141bf3980  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:26
 namespace ns_NiOBBRoot_ctor {
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -83,7 +83,7 @@ NiOBBRoot::NiOBBRoot(unsigned short usTriangles, const unsigned short* pTriList,
 }
 }   // namespace ns_NiOBBRoot_ctor
 
-// @f4 0x141bf3b20
+// @f4 0x141bf3b20  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:53
 namespace ns_NiOBBRoot_Transform {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -155,7 +155,7 @@ void NiOBBRoot::Transform(const NiTransform& xform)
 }
 }   // namespace ns_NiOBBRoot_Transform
 
-// @f4 0x141bf3bf0
+// @f4 0x141bf3bf0  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:64
 // src: RTTI (NiOBBRoot, virtual slot 1) and Gamebryo's shape (an OBB root forwards collision tests to its root OBB
 // node, passing both roots' time stamps): false for a missing root or a test against itself. Real name unknown.
 
@@ -188,7 +188,7 @@ bool NiOBBRoot::TestCollision(NiOBBRoot* other, void* a, void* b, uint32_t c, ui
     return root->TestCollision(other->root, a, b, c, d, timeStamp, other->timeStamp);
 }
 
-// @f4 0x141bf3c50
+// @f4 0x141bf3c50  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:76
 namespace ns_NiOBBRoot_FindCollisions {
 class NiAVObject;
 class NiPoint3;
@@ -233,7 +233,7 @@ int NiOBBRoot::FindCollisions(NiOBBRoot* pTestRoot, NiAVObject* pThisRoot, NiAVO
 }
 }   // namespace ns_NiOBBRoot_FindCollisions
 
-// @f4 0x141bf3ce0
+// @f4 0x141bf3ce0  gamebryo/corelibs/nicollision/NiOBBRoot.cpp:88
 class NiOBBRoot_FindIntersections_Target
 {
 public:

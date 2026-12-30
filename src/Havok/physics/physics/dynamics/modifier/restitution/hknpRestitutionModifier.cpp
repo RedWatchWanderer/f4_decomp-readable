@@ -8,7 +8,7 @@
 #include <type_traits>
 
 class hknpRestitutionModifier;
-// @f4 0x14177eec0
+// @f4 0x14177eec0  Havok/physics/physics/dynamics/modifier/restitution/hknpRestitutionModifier.cpp:28
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 void* hknpManifoldCollisionCache_allocateProperty(void* allocator, uint32_t count, uint32_t size, uint32_t alignment);
@@ -25,7 +25,7 @@ void hknpRestitutionModifier_manifoldCreatedCallback(hknpRestitutionModifier* se
     values[1] = value;
 }
 
-// @f4 0x14177f3b0
+// @f4 0x14177f3b0  Havok/physics/physics/dynamics/modifier/restitution/hknpRestitutionModifier.cpp:52
 // Reorders values keyed by id: each output slot takes the value whose old id
 // matches the new id at that slot, or the default when the id is not found.
 // src: PC_PDB_2019 0x14177f3b0

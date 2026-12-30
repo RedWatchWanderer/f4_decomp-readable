@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkCommand.h"
 
-// @f4 0x141769bf0
+// @f4 0x141769bf0  Havok/common/visualize/container/commandstream/debugcommands/hkDebugCommands.cpp:16
 struct LocalizationRecord
 {
     uint32_t unk00;
@@ -33,7 +33,7 @@ void hkDebugCommandProcessor_exec(void* unused, LocalizationRecord* record)
     }
 }
 
-// @f4 0x141769c40
+// @f4 0x141769c40  Havok/common/visualize/container/commandstream/debugcommands/hkDebugCommands.cpp:41
 namespace ns_hkDebugCommandProcessor_print {
 // Havok 2014.1 hkColor.h
 class hkColor
@@ -109,7 +109,7 @@ void hkDebugCommandProcessor::print(const hkCommand& command, hkOstream& stream)
 }
 }   // namespace ns_hkDebugCommandProcessor_print
 
-// @f4 0x141769d30
+// @f4 0x141769d30  Havok/common/visualize/container/commandstream/debugcommands/hkDebugCommands.cpp:33
 namespace ns_hkDebugLineCommand_printCommand {
 
 

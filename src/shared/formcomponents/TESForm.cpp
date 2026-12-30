@@ -36,7 +36,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x140151af0
+// @f4 0x140151af0  shared/formcomponents/TESForm.cpp:386
 namespace ns_IFormFactory_dtor {
 // Object whose vtable is installed here (src: RTTI IFormFactory).
 struct IFormFactory {
@@ -53,7 +53,7 @@ void ConstructIFormFactory(IFormFactory* object)
 }
 }   // namespace ns_IFormFactory_dtor
 
-// @f4 0x140151b10
+// @f4 0x140151b10  shared/formcomponents/TESForm.cpp:449
 namespace ns_IFormFactory_GetObjectName {
 // IFormFactory, virtual function slot 4 (RTTI). Not implemented in this
 // build: returns 0.
@@ -69,28 +69,28 @@ int IFormFactory::GetObjectName()
 }
 }   // namespace ns_IFormFactory_GetObjectName
 
-// @f4 0x140151b20
+// @f4 0x140151b20  shared/formcomponents/TESForm.cpp:454
 // Number of bytes in this record's serialised form.
 uint32_t IFormFactory_GetObjectType()
 {
     return 0x7e;
 }
 
-// @f4 0x140151b30
+// @f4 0x140151b30  shared/formcomponents/TESForm.cpp:459
 // Returns the constant slot count 9.
 int IFormFactory_GetObjectCategory()
 {
     return 9;
 }
 
-// @f4 0x140151b40
+// @f4 0x140151b40  shared/formcomponents/TESForm.cpp:464
 // IFormFactory virtual slot 7 (src: RTTI): null stub that returns zero.
 int IFormFactory_GetPropertyBridge()
 {
     return 0;
 }
 
-// @f4 0x140151b50
+// @f4 0x140151b50  shared/formcomponents/TESForm.cpp:387
 namespace ns_IFormFactory_IFactoryVisitor_dtor {
 // Object whose vtable is installed here (src: RTTI IFormFactory::IFactoryVisitor).
 struct IFormFactory_IFactoryVisitor {
@@ -107,7 +107,7 @@ void ConstructIFormFactory_IFactoryVisitor(IFormFactory_IFactoryVisitor* object)
 }
 }   // namespace ns_IFormFactory_IFactoryVisitor_dtor
 
-// @f4 0x140151b70
+// @f4 0x140151b70  shared/formcomponents/TESForm.cpp:390
 namespace ns_IFormFactory_GetFormFactory {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" char bFormFactoriesInitialized;
@@ -126,7 +126,7 @@ extern "C" uint64_t IFormFactory_GetFormFactory(uint8_t aucType)
 }
 }   // namespace ns_IFormFactory_GetFormFactory
 
-// @f4 0x140151bd0
+// @f4 0x140151bd0  shared/formcomponents/TESForm.cpp:401
 namespace ns_IFormFactory_RegisterFormFactory {
 class IFormFactory;
 extern "C" void* memset_2(void* dest, int value, size_t count);
@@ -145,7 +145,7 @@ extern "C" void IFormFactory_RegisterFormFactory(uint8_t aucType, IFormFactory* 
 }
 }   // namespace ns_IFormFactory_RegisterFormFactory
 
-// @f4 0x140151c30
+// @f4 0x140151c30  shared/formcomponents/TESForm.cpp:410
 
 extern bool bFormFactoriesInitialized;              // the table has been cleared once
 extern void* pFormFactoriesA[0x9F];       // one entry per form type
@@ -163,7 +163,7 @@ void IFormFactory::UnregisterFormFactory(uint8_t formType)
 }
 
 
-// @f4 0x140151c90
+// @f4 0x140151c90  shared/formcomponents/TESForm.cpp:415
 namespace ns_IFormFactory_VisitFormFactories {
 class IFactoryVisitor {
 public:
@@ -207,7 +207,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
 }
 }   // namespace ns_IFormFactory_VisitFormFactories
 
-// @f4 0x140151d00
+// @f4 0x140151d00  shared/formcomponents/TESForm.cpp:431
 namespace ns_IFormFactory_VisitObjectFactories {
 // IFactoryVisitor vtable: VisitFactory is the second slot.
 struct IFactoryVisitorVtbl
@@ -254,7 +254,7 @@ void IFormFactory_VisitObjectFactories(void* arVisitor)
 }
 }   // namespace ns_IFormFactory_VisitObjectFactories
 
-// @f4 0x140151d80
+// @f4 0x140151d80  shared/formcomponents/TESForm.cpp:437
 namespace ns_IFormFactory_FindObjectTypeFactory {
 // The visitor walked over the registered object types.  src: RTTI
 // (??_7ObjectTypeFinder@?A0x19cde8d0@@6B@)
@@ -298,7 +298,7 @@ void* ObjectType_FindByType(int32_t aeType)
 }
 }   // namespace ns_IFormFactory_FindObjectTypeFactory
 
-// @f4 0x140151e10
+// @f4 0x140151e10  shared/formcomponents/TESForm.cpp:280
 namespace ns_RegisterComponentAccessFunction_ctor {
 extern void* pComponentAccessFuncA[]; // a global table indexed by a byte
 
@@ -315,7 +315,7 @@ RegisterComponentAccessFunction* RegisterComponentAccessFunction::RegisterCompon
 }
 }   // namespace ns_RegisterComponentAccessFunction_ctor
 
-// @f4 0x140152030
+// @f4 0x140152030  shared/formcomponents/TESForm.cpp:624
 void TESForm_dtor(uint8_t *self);
 
 extern uint8_t BaseFormComponent_vftable;
@@ -340,7 +340,7 @@ void TESForm_dtor(uint8_t *self)
     return;
 }
 
-// @f4 0x1401520b0
+// @f4 0x1401520b0  shared/formcomponents/TESForm.cpp:652
 namespace ns_TESForm_GetFormTypeName {
 class IFormFactory {
 public:
@@ -375,25 +375,25 @@ uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 }
 }   // namespace ns_TESForm_GetFormTypeName
 
-// @f4 0x140152130
+// @f4 0x140152130  shared/formcomponents/TESForm.cpp:715
 // Does nothing (an empty override or callback).
 void TESForm_InitializeData()
 {
 }
 
-// @f4 0x140152140
+// @f4 0x140152140  shared/formcomponents/TESForm.cpp:720
 // Does nothing (an empty override or callback).
 void TESForm_InitializeDataComponent()
 {
 }
 
-// @f4 0x140152220
+// @f4 0x140152220  shared/formcomponents/TESForm.cpp:761
 // Does nothing (an empty override or callback).
 void TESForm_ClearData()
 {
 }
 
-// @f4 0x140152230
+// @f4 0x140152230  shared/formcomponents/TESForm.cpp:766
 namespace ns_TESForm_ClearDataComponent {
 class TESForm;
 
@@ -471,7 +471,7 @@ void TESForm_ClearDataComponent(TESForm* apThis)
 }
 }   // namespace ns_TESForm_ClearDataComponent
 
-// @f4 0x140152250
+// @f4 0x140152250  shared/formcomponents/TESForm.cpp:772
 namespace ns_TESForm_ClearDataAllComponents {
 // src: PC_PDB_2019 0x140152250
 
@@ -613,7 +613,7 @@ void TESForm::ClearDataAllComponents()
 }
 }   // namespace ns_TESForm_ClearDataAllComponents
 
-// @f4 0x140152370
+// @f4 0x140152370  shared/formcomponents/TESForm.cpp:703
 namespace ns_TESForm_GetFormComponentFromForm {
 class TESForm;
 typedef uint32_t (*TESForm_GetFormComponentFromForm_Handler)(void* context, uint32_t value);
@@ -629,7 +629,7 @@ uint32_t TESForm_GetFormComponentFromForm(TESForm* apForm, uint32_t auiFormType,
 }
 }   // namespace ns_TESForm_GetFormComponentFromForm
 
-// @f4 0x140152520
+// @f4 0x140152520  shared/formcomponents/TESForm.cpp:4420
 class TESValueForm {
 public:
     virtual ~TESValueForm() {}
@@ -663,7 +663,7 @@ int TESForm_GetDataSizeAdded(TESForm* form) {
     return size;
 }
 
-// @f4 0x140152770
+// @f4 0x140152770  shared/formcomponents/TESForm.cpp:5373
 namespace ns_TESForm_MakeUniqueEditorID {
 class BSFixedString
 {
@@ -741,7 +741,7 @@ void TESForm::MakeUniqueEditorID(char* apBuf, unsigned int auiBufSize, bool abIn
 }
 }   // namespace ns_TESForm_MakeUniqueEditorID
 
-// @f4 0x140152950
+// @f4 0x140152950  shared/formcomponents/TESForm.cpp:1838
 
 
 extern void* pSaveLoadGame;
@@ -758,7 +758,7 @@ bool TESForm::AddChange(int b)
 }
 
 
-// @f4 0x140152980
+// @f4 0x140152980  shared/formcomponents/TESForm.cpp:1843
 namespace ns_TESForm_ForceChange {
 // name: forwards to global manager when registered (no map names)
 
@@ -776,7 +776,7 @@ void NotifyRegisteredManager(void* arg, uint32_t aiChangeFlags)
 }
 }   // namespace ns_TESForm_ForceChange
 
-// @f4 0x1401529b0
+// @f4 0x1401529b0  shared/formcomponents/TESForm.cpp:1853
 // Removes change flags from a form: the save-load system's change records drop them, when that system exists.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -792,21 +792,21 @@ void TESForm::RemoveChange(int changeFlags)
         BGSSaveLoadGame_RemoveChange(pSaveLoadGame, this, changeFlags);
 }
 
-// @f4 0x1401529e0
+// @f4 0x1401529e0  shared/formcomponents/TESForm.cpp:1864
 // Always false (a trivial override).
 bool TESForm_FindInFileFast()
 {
     return false;
 }
 
-// @f4 0x1401529f0
+// @f4 0x1401529f0  shared/formcomponents/TESForm.cpp:1872
 // Always true (a trivial override).
 bool TESForm_CheckSaveGame()
 {
     return true;
 }
 
-// @f4 0x140152a00
+// @f4 0x140152a00  shared/formcomponents/TESForm.cpp:1879
 namespace ns_TESForm_SaveGame {
 struct BGSSaveFormBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
@@ -856,7 +856,7 @@ void AlchemyItem::TESForm_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_TESForm_SaveGame
 
-// @f4 0x140152a90
+// @f4 0x140152a90  shared/formcomponents/TESForm.cpp:1890
 namespace ns_TESForm_LoadGame {
 struct BGSLoadFormBuffer
 {
@@ -955,25 +955,25 @@ void TESForm::TESForm_LoadGame(BGSLoadFormBuffer* a_buffer)
 }
 }   // namespace ns_TESForm_LoadGame
 
-// @f4 0x140152b90
+// @f4 0x140152b90  shared/formcomponents/TESForm.cpp:1923
 // Does nothing (an empty override or callback).
 void TESForm_InitLoadGame()
 {
 }
 
-// @f4 0x140152ba0
+// @f4 0x140152ba0  shared/formcomponents/TESForm.cpp:1929
 // Does nothing (an empty override or callback).
 void TESForm_FinishLoadGame()
 {
 }
 
-// @f4 0x140152bb0
+// @f4 0x140152bb0  shared/formcomponents/TESForm.cpp:1935
 // Does nothing (an empty override or callback).
 void TESForm_Revert()
 {
 }
 
-// @f4 0x140152bc0
+// @f4 0x140152bc0  shared/formcomponents/TESForm.cpp:2213
 namespace ns_TESForm_InitItem {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -1048,7 +1048,7 @@ void TESForm::TESForm_InitItem()
 }
 }   // namespace ns_TESForm_InitItem
 
-// @f4 0x140152c60
+// @f4 0x140152c60  shared/formcomponents/TESForm.cpp:815
 namespace ns_TESForm_GetFormTypeByNumericID {
 // TESForm_GetFormTypeByNumericID: 40 bytes.
 // Looks the id up through TESForm_GetFormByNumericID; on a hit it returns the byte
@@ -1079,7 +1079,7 @@ unsigned char TESForm_GetFormTypeByNumericID(unsigned int aiSearchID)
 }
 }   // namespace ns_TESForm_GetFormTypeByNumericID
 
-// @f4 0x140152c90
+// @f4 0x140152c90  shared/formcomponents/TESForm.cpp:833
 // src: PC_PDB_2019 0x140152c90
 // Shared/FormComponents/TESForm.cpp
 // Looks up a form by its numeric form ID in the global form table.
@@ -1163,7 +1163,7 @@ TESForm* TESForm::GetFormByNumericID(unsigned int aiSearchID)
     return pForm;
 }
 
-// @f4 0x140152d40
+// @f4 0x140152d40  shared/formcomponents/TESForm.cpp:846
 namespace ns_TESForm_GetFormByEditorID_BSFixedString {
 class BSReadWriteLock
 {
@@ -1273,7 +1273,7 @@ TESForm* TESForm::GetFormByEditorID(BSFixedString const& arSearchID)
 }
 }   // namespace ns_TESForm_GetFormByEditorID_BSFixedString
 
-// @f4 0x140152e70
+// @f4 0x140152e70  shared/formcomponents/TESForm.cpp:859
 namespace ns_TESForm_GetFormByEditorID_BSFixedStringCS {
 
 BSFixedString_dtor_* BSFixedString_ctor_BSFixedStringCS(BSFixedString_dtor_* self, const char* string) throw();
@@ -1288,7 +1288,7 @@ void* TESForm_GetFormByEditorID_BSFixedStringCS(const char* arSearchID)
 }
 }   // namespace ns_TESForm_GetFormByEditorID_BSFixedStringCS
 
-// @f4 0x140152eb0
+// @f4 0x140152eb0  shared/formcomponents/TESForm.cpp:866
 namespace ns_TESForm_GetFormByEditorID_char {
 extern "C" void* BSFixedString_ctor_char(void* self, void* arg);
 extern "C" void* TESForm_GetFormByEditorID_BSFixedString(void* self);
@@ -1304,7 +1304,7 @@ extern "C" void* TESForm_GetFormByEditorID_char(void* apSearchID)
 }
 }   // namespace ns_TESForm_GetFormByEditorID_char
 
-// @f4 0x140152ef0
+// @f4 0x140152ef0  shared/formcomponents/TESForm.cpp:7730
 namespace ns_TESForm_ReserveUnloadedFormID {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
@@ -1379,7 +1379,7 @@ void TESForm::ReserveUnloadedFormID(unsigned int aID)
 }
 }   // namespace ns_TESForm_ReserveUnloadedFormID
 
-// @f4 0x140152fb0
+// @f4 0x140152fb0  shared/formcomponents/TESForm.cpp:7738
 namespace ns_TESForm_ReleaseUnloadedFormID {
 
 extern BSReadWriteLock ReservedUnloadedFormSetLock;
@@ -1443,7 +1443,7 @@ void LocalFn(uint32_t aID) {
 }
 }   // namespace ns_TESForm_ReleaseUnloadedFormID
 
-// @f4 0x140153120
+// @f4 0x140153120  shared/formcomponents/TESForm.cpp:7755
 namespace ns_TESForm_SaveGameUnloadedFormData {
 
 class BGSSaveGameBuffer {
@@ -1527,7 +1527,7 @@ void TESForm_SaveGameUnloadedFormData(SaveBufferArg apSaveGameBuffer) {
 }
 }   // namespace ns_TESForm_SaveGameUnloadedFormData
 
-// @f4 0x140153200
+// @f4 0x140153200  shared/formcomponents/TESForm.cpp:7765
 namespace ns_TESForm_LoadGameUnloadedFormData {
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
@@ -1701,7 +1701,7 @@ void TESForm::LoadGameUnloadedFormData(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_TESForm_LoadGameUnloadedFormData
 
-// @f4 0x140153460
+// @f4 0x140153460  shared/formcomponents/TESForm.cpp:7787
 namespace ns_TESForm_RevertUnloadedFormData {
 // TESForm::RevertUnloadedFormData  // src: PDB 1.10.155
 
@@ -1750,7 +1750,7 @@ void TESForm_RevertUnloadedFormData(void* /*buffer*/)
 }
 }   // namespace ns_TESForm_RevertUnloadedFormData
 
-// @f4 0x140153500
+// @f4 0x140153500  shared/formcomponents/TESForm.cpp:879
 namespace ns_TESForm_GetFormByString {
 class TESForm;
 class TESFile;
@@ -1844,7 +1844,7 @@ TESForm* TESForm_GetFormByString(const char* text, char acDelimiter)
 }
 }   // namespace ns_TESForm_GetFormByString
 
-// @f4 0x140153690
+// @f4 0x140153690  shared/formcomponents/TESForm.cpp:2094
 namespace ns_TESForm_GetFile {
 class TESFile;
 
@@ -1882,7 +1882,7 @@ TESFile* TESForm::GetFile(int32_t aiIndex)
 }
 }   // namespace ns_TESForm_GetFile
 
-// @f4 0x1401536c0
+// @f4 0x1401536c0  shared/formcomponents/TESForm.cpp:2105
 // name: TESForm vtable slot 23 (12 form classes); last entry of the file array at +8
 
 struct PointerArray {
@@ -1907,7 +1907,7 @@ void* TESForm_GetLastSourceFile(PointerArrayHolder* holder)
     return nullptr;
 }
 
-// @f4 0x1401536f0
+// @f4 0x1401536f0  shared/formcomponents/TESForm.cpp:2112
 void TESFileContainer_GetMaster(unsigned __int64, unsigned int);
 
 void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
@@ -1915,7 +1915,7 @@ void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
 	TESFileContainer_GetMaster(auiArg0 + 8, 0);
 }
 
-// @f4 0x1401537f0
+// @f4 0x1401537f0  shared/formcomponents/TESForm.cpp:4554
 namespace ns_TESForm_GetFormTypeFromFormString {
 struct Entry
 {
@@ -1952,7 +1952,7 @@ uint32_t TESForm_GetFormTypeFromFormString(uint32_t aiFormString)
 }
 }   // namespace ns_TESForm_GetFormTypeFromFormString
 
-// @f4 0x140153840
+// @f4 0x140153840  shared/formcomponents/TESForm.cpp:4587
 namespace ns_TESForm_GetFormTypeFromString {
 struct Entry
 {
@@ -1981,7 +1981,7 @@ uint32_t TESForm_GetFormTypeFromString(const char* apFormTypeString)
 }
 }   // namespace ns_TESForm_GetFormTypeFromString
 
-// @f4 0x1401538c0
+// @f4 0x1401538c0  shared/formcomponents/TESForm.cpp:4599
 // TESForm::ChunkIDToString  // src: PDB 1.10.155
 // Writes the four bytes of a chunk id into a buffer as text, NUL terminated at [4].
 void TESForm_ChunkIDToString(int aeID, char *apBuffer, unsigned int uiBufSize)
@@ -1995,7 +1995,7 @@ void TESForm_ChunkIDToString(int aeID, char *apBuffer, unsigned int uiBufSize)
     }
 }
 
-// @f4 0x1401538f0
+// @f4 0x1401538f0  shared/formcomponents/TESForm.cpp:4616
 namespace ns_TESForm_GetFormDetailedString {
 struct ShaderDescriptionEntry {
     const char* name;
@@ -2021,7 +2021,7 @@ void TESForm_GetFormDetailedString(const TESEffectShader* shader, char* apDest, 
 }
 }   // namespace ns_TESForm_GetFormDetailedString
 
-// @f4 0x140153940
+// @f4 0x140153940  shared/formcomponents/TESForm.cpp:1009
 namespace ns_TESForm_RemoveFromDataStructures {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2162,7 +2162,7 @@ void TESForm::TESForm_RemoveFromDataStructures()
 }
 }   // namespace ns_TESForm_RemoveFromDataStructures
 
-// @f4 0x140153ae0
+// @f4 0x140153ae0  shared/formcomponents/TESForm.cpp:1578
 namespace ns_TESForm_SetNeedToChangeProcess {
 class TESFileArray;
 class TESForm {
@@ -2187,7 +2187,7 @@ void TESForm::SetNeedToChangeProcess(bool abChange)
 }
 }   // namespace ns_TESForm_SetNeedToChangeProcess
 
-// @f4 0x140153b00
+// @f4 0x140153b00  shared/formcomponents/TESForm.cpp:1499
 namespace ns_TESForm_SetHasSpokenFlag {
 struct TESForm
 {
@@ -2230,7 +2230,7 @@ void TESForm::TESForm_SetHasSpokenFlag(bool abSpoke)
 }
 }   // namespace ns_TESForm_SetHasSpokenFlag
 
-// @f4 0x140153b50
+// @f4 0x140153b50  shared/formcomponents/TESForm.cpp:1555
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 namespace ns_TESForm_SetHavokDeath {
 #ifndef F4_TESFORM_CHANGE_DECLARATIONS
@@ -2285,7 +2285,7 @@ void TESForm::SetHavokDeath(bool abDeath)
 }   // namespace ns_TESForm_SetHavokDeath
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 
-// @f4 0x140153ba0
+// @f4 0x140153ba0  shared/formcomponents/TESForm.cpp:1655
 namespace ns_TESForm_SetInPlaceableWater {
 struct TESForm
 {
@@ -2328,7 +2328,7 @@ void TESForm::TESForm_SetInPlaceableWater(bool abVal)
 }
 }   // namespace ns_TESForm_SetInPlaceableWater
 
-// @f4 0x140153bf0
+// @f4 0x140153bf0  shared/formcomponents/TESForm.cpp:1629
 struct Record {
     void* unk00;
     void* unk08;
@@ -2347,7 +2347,7 @@ bool TESForm_GetHiResFirstPerson(Record* record)
     return result;
 }
 
-// @f4 0x140153c10
+// @f4 0x140153c10  shared/formcomponents/TESForm.cpp:1646
 namespace ns_TESForm_SetOnLocalMap {
 class TESFileArray;
 class TESForm {
@@ -2376,7 +2376,7 @@ void AlchemyItem::TESForm_SetOnLocalMap(bool abVal)
 }
 }   // namespace ns_TESForm_SetOnLocalMap
 
-// @f4 0x140153c30
+// @f4 0x140153c30  shared/formcomponents/TESForm.cpp:1667
 bool TESForm_CanBeOnLocalMap(int32_t type)
 {
     switch (type) {
@@ -2392,7 +2392,7 @@ bool TESForm_CanBeOnLocalMap(int32_t type)
     }
 }
 
-// @f4 0x140153c60
+// @f4 0x140153c60  shared/formcomponents/TESForm.cpp:1424
 namespace ns_TESForm_SetFormRetainsID {
 struct TESForm
 {
@@ -2478,7 +2478,7 @@ void TESForm::TESForm_SetFormRetainsID(bool aVal)
 }
 }   // namespace ns_TESForm_SetFormRetainsID
 
-// @f4 0x140153cc0
+// @f4 0x140153cc0  shared/formcomponents/TESForm.cpp:1690
 namespace ns_TESForm_IsCreated {
 struct TESForm
 {
@@ -2495,7 +2495,7 @@ void TESForm::IsCreated()
 }
 }   // namespace ns_TESForm_IsCreated
 
-// @f4 0x140153ce0
+// @f4 0x140153ce0  shared/formcomponents/TESForm.cpp:1300
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2505,7 +2505,7 @@ void SetDwordBitAt10Mask10(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x140153d00
+// @f4 0x140153d00  shared/formcomponents/TESForm.cpp:1292
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2515,7 +2515,7 @@ void SetDwordBitAt10Mask1(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x140153d20
+// @f4 0x140153d20  shared/formcomponents/TESForm.cpp:1309
 namespace ns_TESForm_SetDelete {
 // Marks a form deleted or not; when that changes, the form records a change of its form flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -2566,7 +2566,7 @@ void TESForm::SetDelete(bool abDeleted)
 }
 }   // namespace ns_TESForm_SetDelete
 
-// @f4 0x140153d70
+// @f4 0x140153d70  shared/formcomponents/TESForm.cpp:1804
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2576,7 +2576,7 @@ void SetDwordBitAt10Mask8(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x140153d90
+// @f4 0x140153d90  shared/formcomponents/TESForm.cpp:1452
 namespace ns_TESForm_SetAltered {
 // src: RTTI (TESForm); name from the reconstructed 1.10.984 PDB (modding community), paired by vtable slot
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
@@ -2609,7 +2609,7 @@ void TESForm::SetAltered(bool abAltered)
 }
 }   // namespace ns_TESForm_SetAltered
 
-// @f4 0x140153de0
+// @f4 0x140153de0  shared/formcomponents/TESForm.cpp:1354
 namespace ns_TESForm_SetIgnore {
 class TESFileArray;
 class TESForm {
@@ -2634,7 +2634,7 @@ void TESForm::SetIgnore(bool abIgnore)
 }
 }   // namespace ns_TESForm_SetIgnore
 
-// @f4 0x140153e00
+// @f4 0x140153e00  shared/formcomponents/TESForm.cpp:1515
 class FlaggedObject
 {
 public:
@@ -2677,7 +2677,7 @@ void FlaggedObject::TESForm_SetKnownFlag(bool enable)
     }
 }
 
-// @f4 0x140153e50
+// @f4 0x140153e50  shared/formcomponents/TESForm.cpp:1531
 namespace ns_TESForm_SetUnlockedFlag {
 // src: reasoned name. Sets or clears a bit flag and notifies through a virtual method.
 struct TESForm
@@ -2703,7 +2703,7 @@ void TESForm::SetUnlockedFlag(bool abUnlocked)
 }
 }   // namespace ns_TESForm_SetUnlockedFlag
 
-// @f4 0x140153ea0
+// @f4 0x140153ea0  shared/formcomponents/TESForm.cpp:1547
 namespace ns_TESForm_SetTreatAsPowerFlag {
 class TESFileArray;
 class TESForm {
@@ -2728,7 +2728,7 @@ void TESForm::SetTreatAsPowerFlag(bool abPower)
 }
 }   // namespace ns_TESForm_SetTreatAsPowerFlag
 
-// @f4 0x140153ec0
+// @f4 0x140153ec0  shared/formcomponents/TESForm.cpp:1570
 namespace ns_TESForm_SetRandomAnim {
 class TESFileArray;
 class TESForm {
@@ -2753,7 +2753,7 @@ void TESForm::SetRandomAnim(bool abVal)
 }
 }   // namespace ns_TESForm_SetRandomAnim
 
-// @f4 0x140153ee0
+// @f4 0x140153ee0  shared/formcomponents/TESForm.cpp:1772
 namespace ns_TESForm_SetFireOff {
 class TESFileArray;
 class TESForm {
@@ -2778,7 +2778,7 @@ void TESForm::SetFireOff(bool abVal)
 }
 }   // namespace ns_TESForm_SetFireOff
 
-// @f4 0x140153f00
+// @f4 0x140153f00  shared/formcomponents/TESForm.cpp:1279
 namespace ns_TESForm_SetTemporary {
 class TESForm;
 
@@ -2807,7 +2807,7 @@ void TESForm::SetTemporary()
 }
 }   // namespace ns_TESForm_SetTemporary
 
-// @f4 0x140153f80
+// @f4 0x140153f80  shared/formcomponents/TESForm.cpp:1593
 namespace ns_TESForm_SetIgnoreFriendlyHits {
 class TESFileArray;
 class TESForm {
@@ -2832,7 +2832,7 @@ void TESForm::SetIgnoreFriendlyHits(bool abIgnoreFriendlyHits)
 }
 }   // namespace ns_TESForm_SetIgnoreFriendlyHits
 
-// @f4 0x140153fa0
+// @f4 0x140153fa0  shared/formcomponents/TESForm.cpp:1601
 namespace ns_TESForm_SetObstacle {
 class TESFileArray;
 struct TESForm
@@ -2856,7 +2856,7 @@ void TESForm::SetObstacle(bool abObstacle)
 }
 }   // namespace ns_TESForm_SetObstacle
 
-// @f4 0x140153fc0
+// @f4 0x140153fc0  shared/formcomponents/TESForm.cpp:1756
 namespace ns_TESForm_SetNoAIAcquire {
 class TESFileArray;
 class TESForm {
@@ -2881,7 +2881,7 @@ void TESForm::SetNoAIAcquire(bool abNoAcquire)
 }
 }   // namespace ns_TESForm_SetNoAIAcquire
 
-// @f4 0x140153fe0
+// @f4 0x140153fe0  shared/formcomponents/TESForm.cpp:1780
 namespace ns_TESForm_SetReflectedByAutoWater {
 class TESFileArray;
 class TESForm {
@@ -2906,7 +2906,7 @@ void TESForm::SetReflectedByAutoWater(bool abVal)
 }
 }   // namespace ns_TESForm_SetReflectedByAutoWater
 
-// @f4 0x140154000
+// @f4 0x140154000  shared/formcomponents/TESForm.cpp:1788
 namespace ns_TESForm_SetLockMultiBound {
 class TESFileArray;
 class TESForm {
@@ -2931,7 +2931,7 @@ void TESForm::SetLockMultiBound(bool abVal)
 }
 }   // namespace ns_TESForm_SetLockMultiBound
 
-// @f4 0x140154020
+// @f4 0x140154020  shared/formcomponents/TESForm.cpp:1796
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -2941,7 +2941,7 @@ void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x140154040
+// @f4 0x140154040  shared/formcomponents/TESForm.cpp:1608
 namespace ns_TESForm_SetChildCanUse {
 class TESFileArray;
 class TESForm {
@@ -2966,7 +2966,7 @@ void TESForm::SetChildCanUse(bool abChild)
 }
 }   // namespace ns_TESForm_SetChildCanUse
 
-// @f4 0x140154060
+// @f4 0x140154060  shared/formcomponents/TESForm.cpp:1616
 namespace ns_TESForm_SetPersistentFlag {
 class TESFileArray;
 class TESForm {
@@ -2991,7 +2991,7 @@ void TESForm::SetPersistentFlag(bool abValue)
 }
 }   // namespace ns_TESForm_SetPersistentFlag
 
-// @f4 0x140154080
+// @f4 0x140154080  shared/formcomponents/TESForm.cpp:1812
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 namespace ns_TESForm_SetDisabled {
 #ifndef F4_TESFORM_CHANGE_DECLARATIONS
@@ -3036,7 +3036,7 @@ void TESForm::SetDisabled(bool abDisabled)
 }   // namespace ns_TESForm_SetDisabled
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 
-// @f4 0x1401540d0
+// @f4 0x1401540d0  shared/formcomponents/TESForm.cpp:1364
 namespace ns_TESForm_SetEmpty {
 class TESFileArray;
 class TESForm {
@@ -3061,7 +3061,7 @@ void TESForm::SetEmpty(bool abEmpty)
 }
 }   // namespace ns_TESForm_SetEmpty
 
-// @f4 0x1401540f0
+// @f4 0x1401540f0  shared/formcomponents/TESForm.cpp:1376
 namespace ns_TESForm_SetResetDestruct {
 class TESFileArray;
 class TESForm {
@@ -3086,7 +3086,7 @@ void TESForm::SetResetDestruct(bool abVal)
 }
 }   // namespace ns_TESForm_SetResetDestruct
 
-// @f4 0x140154110
+// @f4 0x140154110  shared/formcomponents/TESForm.cpp:1388
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 namespace ns_TESForm_SetDestroyed {
 #ifndef F4_TESFORM_CHANGE_DECLARATIONS
@@ -3131,7 +3131,7 @@ void TESForm::SetDestroyed(bool abVal)
 }   // namespace ns_TESForm_SetDestroyed
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
 
-// @f4 0x140154160
+// @f4 0x140154160  shared/formcomponents/TESForm.cpp:1401
 namespace ns_TESForm_SetDestructible {
 class TESFileArray;
 class TESForm {
@@ -3156,7 +3156,7 @@ void TESForm::SetDestructible(bool abVal)
 }
 }   // namespace ns_TESForm_SetDestructible
 
-// @f4 0x140154180
+// @f4 0x140154180  shared/formcomponents/TESForm.cpp:1409
 class FlagOwner
 {
 public:
@@ -3196,7 +3196,7 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool state)
     }
 }
 
-// @f4 0x1401541d0
+// @f4 0x1401541d0  shared/formcomponents/TESForm.cpp:1444
 namespace ns_TESForm_SetHasResults {
 class TESFileArray;
 class TESForm {
@@ -3221,7 +3221,7 @@ void TESForm::SetHasResults(bool abHasResults)
 }
 }   // namespace ns_TESForm_SetHasResults
 
-// @f4 0x1401541f0
+// @f4 0x1401541f0  shared/formcomponents/TESForm.cpp:1827
 // Answers whether the value lies in the accepted window: one through 2047 inclusive.
 // Zero is not accepted, and neither is anything above the last accepted value, so the
 // window is written with both of its real bounds rather than as a pair of exclusions.
@@ -3235,7 +3235,7 @@ bool TESForm_IsDefaultForm_uint(unsigned int value)
     return false;
 }
 
-// @f4 0x140154210
+// @f4 0x140154210  shared/formcomponents/TESForm.cpp:2086
 // Reasoned: whether the id at 0x14 is in 1..2047.
 struct TESForm_IsDefaultForm_Object
 {
@@ -3250,7 +3250,7 @@ bool TESForm_IsDefaultForm_Object::TESForm_IsDefaultForm() const
     return id - 1 <= 0x7FE ? true : false;
 }
 
-// @f4 0x1401544d0
+// @f4 0x1401544d0  shared/formcomponents/TESForm.cpp:2079
 namespace ns_TESForm_LoadSoundTagComponent {
 class TESForm;
 
@@ -3347,7 +3347,7 @@ void TESForm::LoadSoundTagComponent(unsigned __int64 apFile)
 }
 }   // namespace ns_TESForm_LoadSoundTagComponent
 
-// @f4 0x140154520
+// @f4 0x140154520  shared/formcomponents/TESForm.cpp:2175
 // src: reasoned name
 
 void* TESFile_LoadForm(void*, void*);
@@ -3357,13 +3357,13 @@ void* TESForm_LoadForm(char* rcx, char* rdx)
     return TESFile_LoadForm(rdx, rcx);
 }
 
-// @f4 0x140154540
+// @f4 0x140154540  shared/formcomponents/TESForm.cpp:2237
 // Does nothing (an empty override or callback).
 void TESForm_Copy()
 {
 }
 
-// @f4 0x140154610
+// @f4 0x140154610  shared/formcomponents/TESForm.cpp:2256
 namespace ns_TESForm_CopyAllComponents {
 void FormComponentCollection_ctor(uint64_t);
 void FormComponentCollection_InitFormComponentArray(uint64_t, uint64_t);
@@ -3387,7 +3387,7 @@ void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 }
 }   // namespace ns_TESForm_CopyAllComponents
 
-// @f4 0x1401546a0
+// @f4 0x1401546a0  shared/formcomponents/TESForm.cpp:2267
 namespace ns_TESForm_InitAllComponents {
 class TESForm;
 extern "C" void FormComponentCollection_ctor(void* self);
@@ -3405,7 +3405,7 @@ extern "C" void TESForm_InitAllComponents(TESForm* arg)
 }
 }   // namespace ns_TESForm_InitAllComponents
 
-// @f4 0x1401546f0
+// @f4 0x1401546f0  shared/formcomponents/TESForm.cpp:2387
 namespace ns_TESForm_BelongsInGroup {
 
 struct ShaderLookupEntry {
@@ -3432,7 +3432,7 @@ bool TESForm_BelongsInGroup(const TESEffectShader* shader, const FORM* apGroupFO
 }
 }   // namespace ns_TESForm_BelongsInGroup
 
-// @f4 0x140154740
+// @f4 0x140154740  shared/formcomponents/TESForm.cpp:2409
 namespace ns_TESForm_CreateGroupData {
 // Fills a record header for the form when there is a header and no parent group: the form record's code, the form type's code as the flags, everything else zero.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -3489,21 +3489,21 @@ void TESForm::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
 }
 }   // namespace ns_TESForm_CreateGroupData
 
-// @f4 0x140154780
+// @f4 0x140154780  shared/formcomponents/TESForm.cpp:2645
 // Always false (a trivial override).
 bool TESForm_IsParentForm()
 {
     return false;
 }
 
-// @f4 0x140154790
+// @f4 0x140154790  shared/formcomponents/TESForm.cpp:2652
 // Always false (a trivial override).
 bool TESForm_IsParentFormTree()
 {
     return false;
 }
 
-// @f4 0x1401547a0
+// @f4 0x1401547a0  shared/formcomponents/TESForm.cpp:5356
 namespace ns_TESForm_SetInGameFormFlags {
 // Sets or clears bits in a word of the object it is given, then hands the object to one of the
 // slots of that object's own table and answers with what the slot answers.  The third argument
@@ -3545,13 +3545,13 @@ bool TESForm::SetInGameFormFlags(uint16_t ausFlags, bool abBool)
 }
 }   // namespace ns_TESForm_SetInGameFormFlags
 
-// @f4 0x1401547d0
+// @f4 0x1401547d0  shared/formcomponents/TESForm.cpp:3932
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt14ByFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[5]) & 0xffffff;
 }
 
-// @f4 0x1401547e0
+// @f4 0x1401547e0  shared/formcomponents/TESForm.cpp:3940
 // Reasoned: whether the form id at 0x14 matches in its low 24 bits (the same object in any file).
 struct TESForm_FormIDMatchesWithoutIndex_Form
 {
@@ -3566,7 +3566,7 @@ bool TESForm_FormIDMatchesWithoutIndex_Form::TESForm_FormIDMatchesWithoutIndex(u
     return ((formID ^ id) & 0xFFFFFF) == 0;
 }
 
-// @f4 0x1401549f0
+// @f4 0x1401549f0  shared/formcomponents/TESForm.cpp:4026
 class TESFile;
 
 TESFile* TESFile_GetIndexFile(TESFile* file, uint32_t index);
@@ -3585,7 +3585,7 @@ void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
     }
 }
 
-// @f4 0x140154a50
+// @f4 0x140154a50  shared/formcomponents/TESForm.cpp:977
 namespace ns_TESForm_ReleaseFormDataStructures {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3641,7 +3641,7 @@ void TESForm_ReleaseFormDataStructures()
 }
 }   // namespace ns_TESForm_ReleaseFormDataStructures
 
-// @f4 0x140154b40
+// @f4 0x140154b40  shared/formcomponents/TESForm.cpp:679
 namespace ns_TESForm_GetFormComponent {
 // src: RTTI
 class TESFileArray;
@@ -3671,7 +3671,7 @@ void* TESForm::GetFormComponent(uint32_t auiComponentType, void* request)
 }
 }   // namespace ns_TESForm_GetFormComponent
 
-// @f4 0x140154b60
+// @f4 0x140154b60  shared/formcomponents/TESForm.cpp:691
 namespace ns_TESForm_GetFormComponent_2 {
 // addr: 0x140154b60
 // src: reasoned name
@@ -3703,7 +3703,7 @@ int TESForm_GetFormComponent_2(TESForm* self, int auiComponentType, int b)
 }
 }   // namespace ns_TESForm_GetFormComponent_2
 
-// @f4 0x140154b80
+// @f4 0x140154b80  shared/formcomponents/TESForm.cpp:957
 namespace ns_TESForm_InitializeFormDataStructures {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3791,7 +3791,7 @@ void TESForm_InitializeFormDataStructures() {
 }
 }   // namespace ns_TESForm_InitializeFormDataStructures
 
-// @f4 0x140154db0
+// @f4 0x140154db0  shared/formcomponents/TESForm.cpp:2634
 namespace ns_TESForm_FreeFormBuffer {
 class MemoryManager;
 class TESForm;
@@ -3834,7 +3834,7 @@ void TESForm::FreeFormBuffer()
 }
 }   // namespace ns_TESForm_FreeFormBuffer
 
-// @f4 0x140154e40
+// @f4 0x140154e40  shared/formcomponents/TESForm.cpp:6473
 extern "C" void* BGSBipedObjectForm_GetFormAsBipedObject(void* obj);
 
 struct Cls;
@@ -3861,19 +3861,19 @@ extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
     return result;
 }
 
-// @f4 0x140154e80
+// @f4 0x140154e80  shared/formcomponents/TESForm.cpp:6492
 int TESForm_GetFilledSlotsImpl()
 {
     return -1;
 }
 
-// @f4 0x140154e90
+// @f4 0x140154e90  shared/formcomponents/TESForm.cpp:6501
 float TESForm_GetDesirability()
 {
     return 0.0f;
 }
 
-// @f4 0x140154ea0
+// @f4 0x140154ea0  shared/formcomponents/TESForm.cpp:7685
 namespace ns_GetAsActor_TESForm {
 struct TESForm
 {
@@ -3894,7 +3894,7 @@ extern "C" TESForm* GetAsActor_TESForm(TESForm* apForm)
 }
 }   // namespace ns_GetAsActor_TESForm
 
-// @f4 0x140154ec0
+// @f4 0x140154ec0  shared/formcomponents/TESForm.cpp:7693
 namespace ns_GetAsActor_TESForm_2 {
 
 extern "C" TESForm* GetAsActor_TESForm_2(TESForm* apForm)
@@ -3910,7 +3910,7 @@ extern "C" TESForm* GetAsActor_TESForm_2(TESForm* apForm)
 }
 }   // namespace ns_GetAsActor_TESForm_2
 
-// @f4 0x140154ee0
+// @f4 0x140154ee0  shared/formcomponents/TESForm.cpp:5334
 namespace ns_TESFormUtils_IsSpellForm {
 
 // True for forms of type 0x19 or 0x1A.
@@ -3926,7 +3926,7 @@ bool TESFormUtils_IsSpellForm(TESForm* apForm)
 }
 }   // namespace ns_TESFormUtils_IsSpellForm
 
-// @f4 0x140154f10
+// @f4 0x140154f10  shared/formcomponents/TESForm.cpp:6528
 struct KeyedEntry {
     void* key;
     void* value;
@@ -3956,7 +3956,7 @@ KeyedEntry* BGSTypedFormValuePair_GetFormValuePair(KeyedEntryArray* array, void*
     return array ? array->Find(key) : 0;
 }
 
-// @f4 0x140154f60
+// @f4 0x140154f60  shared/formcomponents/TESForm.cpp:6550
 namespace ns_BGSTypedFormValuePair_GetFormValue {
 
 template <class First, class Second>
@@ -4019,7 +4019,7 @@ unsigned int GetFormValue(FormValues* apPairs, const TESForm* apForm)
 }
 }   // namespace ns_BGSTypedFormValuePair_GetFormValue
 
-// @f4 0x140154fb0
+// @f4 0x140154fb0  shared/formcomponents/TESForm.cpp:6559
 namespace ns_BGSTypedFormValuePair_GetFormValueFloat {
 class TESForm;
 
@@ -4083,7 +4083,7 @@ float GetFormValueFloat(FormValues* apPairs, const TESForm* apForm)
 }
 }   // namespace ns_BGSTypedFormValuePair_GetFormValueFloat
 
-// @f4 0x140155280
+// @f4 0x140155280  shared/formcomponents/TESForm.cpp:6615
 namespace ns_BGSTypedFormValuePair_RemoveForm {
 void BSTArrayBase_dtor(void* apBase);        // BSTArrayBase::~BSTArrayBase
 void BSTArrayHeapAllocator_dtor(void* apAllocator);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
@@ -4171,7 +4171,7 @@ void BGSTypedFormValuePair::RemoveForm(PairArray*& arpPairs, const TESForm* apFo
 }
 }   // namespace ns_BGSTypedFormValuePair_RemoveForm
 
-// @f4 0x1401553b0
+// @f4 0x1401553b0  shared/formcomponents/TESForm.cpp:6869
 namespace ns_BGSTypedFormValuePair_Copy {
 // A heap block holding an item array: the heap allocator lives at offset 0 and
 // the element count at offset 0x10.
@@ -4214,7 +4214,7 @@ void CopyItemArray(ItemArray** arpPairs, ItemArray* apCopyPairs)
 }
 }   // namespace ns_BGSTypedFormValuePair_Copy
 
-// @f4 0x140155450
+// @f4 0x140155450  shared/formcomponents/TESForm.cpp:6685
 namespace ns_BGSTypedFormValuePair_Clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4249,7 +4249,7 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 }
 }   // namespace ns_BGSTypedFormValuePair_Clear
 
-// @f4 0x1401554f0
+// @f4 0x1401554f0  shared/formcomponents/TESForm.cpp:6696
 // src: REASONED reads the selected field, or returns zero for a null pointer.
 uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
     if (fields) {
@@ -4258,7 +4258,7 @@ uint32_t ReadDwordAt10OrZero(const uint32_t* fields) {
     return 0;
 }
 
-// @f4 0x140155510
+// @f4 0x140155510  shared/formcomponents/TESForm.cpp:6705
 namespace ns_BGSTypedFormValuePair_FindIndexForForm {
 class TESForm;
 
@@ -4311,7 +4311,7 @@ unsigned int FindIndexForForm(const TESForm* apForm, FormValues* apPairs)
 }
 }   // namespace ns_BGSTypedFormValuePair_FindIndexForForm
 
-// @f4 0x140155560
+// @f4 0x140155560  shared/formcomponents/TESForm.cpp:6731
 namespace ns_BGSTypedFormValuePair_GetPairAtIndex {
 struct RecordArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
@@ -4324,7 +4324,7 @@ void* GetArrayRecordIfInRange(const RecordArray* apPairs, uint32_t auiIndex)
 }
 }   // namespace ns_BGSTypedFormValuePair_GetPairAtIndex
 
-// @f4 0x140155580
+// @f4 0x140155580  shared/formcomponents/TESForm.cpp:6651
 namespace ns_BGSTypedFormValuePair_ModValues {
 struct Form;
 struct ModifierContext;
@@ -4392,7 +4392,7 @@ void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, con
 }
 }   // namespace ns_BGSTypedFormValuePair_ModValues
 
-// @f4 0x140155b50
+// @f4 0x140155b50  shared/formcomponents/TESForm.cpp:6857
 namespace ns_BGSTypedFormValuePair_ChangeIntToFloat {
 
 template <class First, class Second>
@@ -4441,7 +4441,7 @@ void ChangeIntToFloat(FormValues*& arpPairs)
 }
 }   // namespace ns_BGSTypedFormValuePair_ChangeIntToFloat
 
-// @f4 0x140155bb0
+// @f4 0x140155bb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESForm_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -4449,7 +4449,7 @@ unsigned int* TESForm_lambda_3917b636_ctor(unsigned int* self, const unsigned in
     return self;
 }
 
-// @f4 0x140155bc0
+// @f4 0x140155bc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4465,7 +4465,7 @@ bool TESForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESForm_lambda_3917b636_operator_call
 
-// @f4 0x140155c10
+// @f4 0x140155c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESForm_lambda_4b841932_operator_call {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -4486,7 +4486,7 @@ bool TESForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_TESForm_lambda_4b841932_operator_call
 
-// @f4 0x140155c60
+// @f4 0x140155c60  shared/formcomponents/TESForm.cpp:369
 namespace ns_GetFormFactory {
 // src: PC_PDB_2019 0x140155c60
 
@@ -4530,7 +4530,7 @@ namespace
 }
 }   // namespace ns_GetFormFactory
 
-// @f4 0x140155d70
+// @f4 0x140155d70  shared/formcomponents/TESForm.cpp:7759
 namespace ns_TESForm_lambda_e94a1810_operator_call {
 struct ObjectOperationContext {
     void** target;
@@ -4545,7 +4545,7 @@ uint32_t DispatchObjectOperation(ObjectOperationContext* context, void* aID)
 }
 }   // namespace ns_TESForm_lambda_e94a1810_operator_call
 
-// @f4 0x140155da0
+// @f4 0x140155da0  shared/formcomponents/TESForm.cpp:7777
 namespace ns_TESForm_lambda_88284715_operator_call {
 struct KeyedManager;
 extern KeyedManager* pSaveLoadGame;
@@ -4559,7 +4559,7 @@ uint32_t TESForm_lambda_88284715_operator_call(void* context, uint32_t aiID)
 }
 }   // namespace ns_TESForm_lambda_88284715_operator_call
 
-// @f4 0x140155dc0
+// @f4 0x140155dc0  shared/formcomponents/TESForm.cpp:7780
 namespace ns_TESForm_lambda_88284715_helper_func_cdecl {
 struct KeyedManager;
 extern KeyedManager* pSaveLoadGame;
@@ -4572,7 +4572,7 @@ uint32_t TESForm_lambda_88284715_helper_func_cdecl(uint32_t aiID)
 }
 }   // namespace ns_TESForm_lambda_88284715_helper_func_cdecl
 
-// @f4 0x140155e10
+// @f4 0x140155e10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESForm_lambda_eaa1f53e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4588,7 +4588,7 @@ bool TESForm_lambda_eaa1f53e_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESForm_lambda_eaa1f53e_operator_call
 
-// @f4 0x140155e90
+// @f4 0x140155e90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESForm_lambda_5796a19a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4604,7 +4604,7 @@ bool TESForm_lambda_5796a19a_operator_call(const uint32_t& key, void* const& aHa
 }
 }   // namespace ns_TESForm_lambda_5796a19a_operator_call
 
-// @f4 0x140155f20
+// @f4 0x140155f20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESForm_lambda_5094b736_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4618,7 +4618,7 @@ bool TESForm_lambda_5094b736_operator_call(void* context, void* const& aHandle)
 }
 }   // namespace ns_TESForm_lambda_5094b736_operator_call
 
-// @f4 0x140155f40
+// @f4 0x140155f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESForm_lambda_5094b736_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4632,7 +4632,7 @@ bool TESForm_lambda_5094b736_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESForm_lambda_5094b736_helper_func_cdecl
 
-// @f4 0x140155f90
+// @f4 0x140155f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESForm_lambda_e02b1662_operator_call {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -4653,7 +4653,7 @@ bool TESForm_lambda_e02b1662_operator_call(void* context, ManagedObject* const& 
 }
 }   // namespace ns_TESForm_lambda_e02b1662_operator_call
 
-// @f4 0x140155fe0
+// @f4 0x140155fe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESForm_lambda_e02b1662_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
@@ -4680,7 +4680,7 @@ bool TESForm_lambda_e02b1662_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESForm_lambda_e02b1662_helper_func_cdecl
 
-// @f4 0x140156080
+// @f4 0x140156080  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -4693,7 +4693,7 @@ uint32_t BSCRC32_CRC_TESForm(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1401560a0
+// @f4 0x1401560a0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESForm_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -4705,7 +4705,7 @@ uint32_t BSCRC32_CRC_TESForm_BSIntToType(uint64_t* aData, uint32_t aInitialValue
 }
 }   // namespace ns_BSCRC32_CRC_TESForm_BSIntToType
 
-// @f4 0x140156210
+// @f4 0x140156210  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor {
 struct ScatterTableEntry
 {
@@ -4757,7 +4757,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor
 
-// @f4 0x1401562e0
+// @f4 0x1401562e0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor {
 struct ScatterTableEntry
 {
@@ -4807,7 +4807,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor
 
-// @f4 0x1401563d0
+// @f4 0x1401563d0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_TESForm {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -4932,7 +4932,7 @@ bool BSTArray_CopyTo_TESForm(const Unknown& source, Unknown& arDestArray)
 }
 }   // namespace ns_BSTArray_CopyTo_TESForm
 
-// @f4 0x140156560
+// @f4 0x140156560  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_88284715 {
 extern "C" void* pSaveLoadGame;
 extern "C" void BGSSaveLoadGame_ClearFormID(void* g, uint32_t key);
@@ -4995,7 +4995,7 @@ void TraverseEntries(Table* table) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_88284715
 
-// @f4 0x140156600
+// @f4 0x140156600  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_e94a1810 {
 extern "C" void BGSSaveGameBuffer_SaveFormID(void* ctx, uint32_t key, uint32_t flag);
 struct Entry {
@@ -5057,7 +5057,7 @@ void TraverseEntries(Table* table, void*** arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_e94a1810
 
-// @f4 0x1401566a0
+// @f4 0x1401566a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_88284715 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -5167,7 +5167,7 @@ void FormIDSet::BSTScatterTableBase_ForEachImpl_lambda_88284715<ClearFormIDs8828
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_88284715
 
-// @f4 0x140156740
+// @f4 0x140156740  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e94a1810 {
 // src: PC_PDB_2019 0x140156740
 // Shared/FormComponents/TESForm.cpp
@@ -5260,7 +5260,7 @@ void BSTScatterTableBase::ForEachImpl(const FormIDSetForEachShim& aFunctor) cons
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e94a1810
 
-// @f4 0x140156840
+// @f4 0x140156840  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -5297,7 +5297,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESFor
     return ok;
 }
 
-// @f4 0x140156910
+// @f4 0x140156910  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm {
 struct Slot {
     void* field_00;
@@ -5354,7 +5354,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_TESForm(Container* container, v
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm
 
-// @f4 0x1401569d0
+// @f4 0x1401569d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESForm {
 struct HashEntry
 {
@@ -5435,7 +5435,7 @@ bool BSTScatterTableKernel_SetAt_TESForm(HashTable* table, HashEntry* entries, u
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESForm
 
-// @f4 0x140156b40
+// @f4 0x140156b40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_2 {
 
 struct BSTScatterTable;
@@ -5511,7 +5511,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_2(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_2
 
-// @f4 0x140156cb0
+// @f4 0x140156cb0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -5537,7 +5537,7 @@ void BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel(Object* ob
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel
 
-// @f4 0x140156d40
+// @f4 0x140156d40  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
@@ -5563,7 +5563,7 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel(ScatterTable* t
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel
 
-// @f4 0x140156dd0
+// @f4 0x140156dd0  bscore/bsstring.h:649
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_TESForm {
 struct Object;
 
@@ -5584,7 +5584,7 @@ Object* BSStringT_char_1_DynamicMemoryManagementPol_ctor_TESForm(Object* apThis,
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_TESForm
 
-// @f4 0x140156e00
+// @f4 0x140156e00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_TESForm {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5598,7 +5598,7 @@ Obj* BSTArray_ctor_TESForm(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_TESForm
 
-// @f4 0x140156e50
+// @f4 0x140156e50  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_TESForm_ctor {
 void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -5609,7 +5609,7 @@ void* BSTDefaultScatterTable_unsigned_int_TESForm_ctor(void* apThis)
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_TESForm_ctor
 
-// @f4 0x140156e70
+// @f4 0x140156e70  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor {
 void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -5620,7 +5620,7 @@ void* BSTDefaultScatterTable_BSFixedString_TESForm_ctor(void* apThis)
 }
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor
 
-// @f4 0x140156e90
+// @f4 0x140156e90  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
 
@@ -5632,7 +5632,7 @@ void* BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor(void* apArg1)
 }
 }   // namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor
 
-// @f4 0x140156eb0
+// @f4 0x140156eb0  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor {
 void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
 
@@ -5644,7 +5644,7 @@ void* BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor(void* apArg1)
 }
 }   // namespace ns_BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor
 
-// @f4 0x140156ed0
+// @f4 0x140156ed0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable {
 void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
 
@@ -5656,7 +5656,7 @@ void* BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable(void* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable
 
-// @f4 0x140156ef0
+// @f4 0x140156ef0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable {
 void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
 
@@ -5668,7 +5668,7 @@ void* BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable(void* apA
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable
 
-// @f4 0x140156f30
+// @f4 0x140156f30  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage {
 void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -5679,7 +5679,7 @@ void* BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140156f50
+// @f4 0x140156f50  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm {
 void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -5690,7 +5690,7 @@ void* BSTScatterTable_ctor_BSFixedString_TESForm(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm
 
-// @f4 0x140156f90
+// @f4 0x140156f90  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator {
 extern char BSTScatterTableKernel_deadbeef_uint_TESForm;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5757,7 +5757,7 @@ Table* BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(Table*
 }
 }   // namespace ns_BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140157070
+// @f4 0x140157070  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator {
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_TESForm;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5824,7 +5824,7 @@ Table* BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocat
 }
 }   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140157340
+// @f4 0x140157340  shared/formcomponents/TESForm.h:1000
 namespace ns_TESForm_AllFormsByEditorID_ctor {
 void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
 
@@ -5836,7 +5836,7 @@ void* TESForm_AllFormsByEditorID_ctor(void* apArg1)
 }
 }   // namespace ns_TESForm_AllFormsByEditorID_ctor
 
-// @f4 0x1401573c0
+// @f4 0x1401573c0  shared/formcomponents/TESForm.cpp:1968
 // addr: 0x1401573c0
 // src: RTTI (BSVMLoadTask vtable)
 
@@ -5856,7 +5856,7 @@ LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* a, unsigned int b, void* c, vo
     return self;
 }
 
-// @f4 0x1401574a0
+// @f4 0x1401574a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_TESForm {
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal;  // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5881,7 +5881,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_dtor_TESForm(
 }
 }   // namespace ns_BSTArray_dtor_TESForm
 
-// @f4 0x140157570
+// @f4 0x140157570  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_TESForm {
 struct Entry {
     void* value;
@@ -5934,7 +5934,7 @@ void BSTScatterTableBase_dtor_uint_TESForm(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_TESForm
 
-// @f4 0x140157630
+// @f4 0x140157630  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_TESForm {
 struct TableEntry
 {
@@ -6003,7 +6003,7 @@ void BSTScatterTableBase_dtor_BSFixedString_TESForm(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_TESForm
 
-// @f4 0x140157750
+// @f4 0x140157750  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_BSStorageDefs {
 struct MemoryManager;
 
@@ -6054,7 +6054,7 @@ void OwnedStatePointer::std_unique_ptr_dtor_BSStorageDefs()
 }
 }   // namespace ns_std_unique_ptr_dtor_BSStorageDefs
 
-// @f4 0x1401577a0
+// @f4 0x1401577a0  shared/formcomponents/TESForm.h:1001
 #pragma push_macro("LocalBSFixedString")
 namespace ns_TESForm_AllFormsByEditorID_dtor {
 // addr: 0x1401577a0
@@ -6151,7 +6151,7 @@ void TESForm::AllFormsByEditorID::TESForm_AllFormsByEditorID_dtor()
 }   // namespace ns_TESForm_AllFormsByEditorID_dtor
 #pragma pop_macro("LocalBSFixedString")
 
-// @f4 0x140157980
+// @f4 0x140157980  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88284715_operator_call {
 struct Arg1;
 
@@ -6170,7 +6170,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88284715_operator_call
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88284715_operator_call
 
-// @f4 0x1401579a0
+// @f4 0x1401579a0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_e94a1810_operator_call {
 struct Object;
 struct Arg1;
@@ -6206,7 +6206,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_e94a1810_operator_call
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_e94a1810_operator_call
 
-// @f4 0x1401579d0
+// @f4 0x1401579d0  VC/Memory:1149
 namespace ns_std_default_delete_BSStorageDefs_StreamBuffer_operator_call {
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -6553,7 +6553,7 @@ void* TESForm_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESForm_scalar_deleting_dtor
 
-// @f4 0x140157eb0
+// @f4 0x140157eb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_TESForm {
 // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal {
@@ -6585,7 +6585,7 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 }
 }   // namespace ns_BSTArray_Add_TESForm
 
-// @f4 0x140157f10
+// @f4 0x140157f10  shared/formcomponents/TESFileContainer.h:127
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
@@ -6602,7 +6602,7 @@ uint64_t TESFileContainer_Add(uint64_t self, uint64_t apFile)
     return callResult1;
 }
 
-// @f4 0x140157f40
+// @f4 0x140157f40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSTypedFormValuePair {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -6619,7 +6619,7 @@ uint32_t Array::BSTArray_AddUninitialized_TESForm()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSTypedFormValuePair
 
-// @f4 0x140157f80
+// @f4 0x140157f80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -6661,7 +6661,7 @@ void* UintTESFormEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESForm_B
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm
 
-// @f4 0x140157fd0
+// @f4 0x140157fd0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2 {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -6703,7 +6703,7 @@ void* TESFormTESFormEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESFor
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2
 
-// @f4 0x140158070
+// @f4 0x140158070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESForm {
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal;  // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 
@@ -6724,7 +6724,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_TESForm
 
-// @f4 0x140158120
+// @f4 0x140158120  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 
@@ -6744,7 +6744,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVSto
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage
 
-// @f4 0x1401581b0
+// @f4 0x1401581b0  shared/formcomponents/TESForm.cpp:1995
 extern void *pIOManager_2;
 void IOManager_AddPostProcessTask(void *manager, void *task);
 
@@ -6754,7 +6754,7 @@ void BSVMLoadTask_Finish(void *task)
     IOManager_AddPostProcessTask(pIOManager_2, task);
 }
 
-// @f4 0x1401581c0
+// @f4 0x1401581c0  shared/fileio/TESDataHandler.h:545
 namespace ns_TESDataHandler_GetActiveFile {
 class TESFile;
 struct TESDataHandler {
@@ -6766,7 +6766,7 @@ struct TESDataHandler {
 TESFile* TESDataHandler::GetActiveFile() { return pActiveFile; }
 }   // namespace ns_TESDataHandler_GetActiveFile
 
-// @f4 0x1401581d0
+// @f4 0x1401581d0  bscore/BSTArray.inl:481
 namespace ns_BSTArray_GetAt_BSTTuple {
 struct Item
 {
@@ -6788,7 +6788,7 @@ Item* Object::BSTArray_GetAt_BSTTuple(uint32_t aiIndex) const
 }
 }   // namespace ns_BSTArray_GetAt_BSTTuple
 
-// @f4 0x1401581e0
+// @f4 0x1401581e0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm {
 struct Object;
 
@@ -6806,7 +6806,7 @@ void BSTHashMapBase_GetAt_BSFixedString_TESForm(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm
 
-// @f4 0x1401581f0
+// @f4 0x1401581f0  bscore/BSTScatterTable.h:301
 struct HashEntry1581f0 {
     uint32_t key;
     uint32_t unk04;
@@ -6840,7 +6840,7 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTabl
     return found;
 }
 
-// @f4 0x140158240
+// @f4 0x140158240  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2 {
 
 struct ScatterTable
@@ -6878,7 +6878,7 @@ TableEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFi
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2
 
-// @f4 0x1401582a0
+// @f4 0x1401582a0  shared/formcomponents/TESForm.h:1003
 namespace ns_TESForm_AllFormsByEditorID_GetAt {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
@@ -6894,7 +6894,7 @@ extern "C" bool TESForm_AllFormsByEditorID_GetAt(void* self, const char* apStr, 
 }
 }   // namespace ns_TESForm_AllFormsByEditorID_GetAt
 
-// @f4 0x1401582f0
+// @f4 0x1401582f0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
@@ -6929,7 +6929,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy(const void* table, 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy
 
-// @f4 0x140158380
+// @f4 0x140158380  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -6970,7 +6970,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(HashMap* map, const uin
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm
 
-// @f4 0x140158420
+// @f4 0x140158420  shared/formcomponents/TESForm.cpp:1973
 namespace ns_BSVMLoadTask_GetDescription {
 // Describes the virtual machine's load task for the IO system's task list: copies its name into the caller's
 // buffer.
@@ -6993,7 +6993,7 @@ bool BSVMLoadTask::GetDescription(char* apDescription, uint32_t aiSize) const
 }
 }   // namespace ns_BSVMLoadTask_GetDescription
 
-// @f4 0x1401584b0
+// @f4 0x1401584b0  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_uint {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -7037,7 +7037,7 @@ bool ScatterSetContains(Owner* table, const uint32_t& arElem)
 }
 }   // namespace ns_BSTSetBase_GetIsElement_uint
 
-// @f4 0x140158530
+// @f4 0x140158530  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESForm {
 // BSTScatterTableEntry<uint, TESForm*>: one slot of the hash table.
 struct UintTESFormEntry {
@@ -7075,7 +7075,7 @@ UintTESFormEntry* UintTESFormEntryKernel::BSTScatterTableKernel_GetNewEntry_uint
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESForm
 
-// @f4 0x140158590
+// @f4 0x140158590  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator {
 // BSTScatterTableEntry<TESForm*, TESForm*>: one slot of the hash table.
 struct TESFormTESFormEntry {
@@ -7113,7 +7113,7 @@ TESFormTESFormEntry* TESFormTESFormEntryKernel::BSTScatterTableKernel_GetNewEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140158650
+// @f4 0x140158650  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -7125,7 +7125,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash(void* unused, const uint6
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash
 
-// @f4 0x1401586e0
+// @f4 0x1401586e0  shared/formcomponents/TESForm.cpp:322
 namespace ns_InitializeFactories_TESForm {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
@@ -7144,7 +7144,7 @@ void InitializeFactories_TESForm()
 }
 }   // namespace ns_InitializeFactories_TESForm
 
-// @f4 0x140158750
+// @f4 0x140158750  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESForm {
 // A BSTArray of 16-byte elements: the heap block first, then the element count.  src: modding community (BSTArray layout)
 struct Item16 {
@@ -7168,7 +7168,7 @@ void BSTArray<T>::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t 
 template class BSTArray<Item16>;
 }   // namespace ns_BSTArray_MoveItems_TESForm
 
-// @f4 0x140158780
+// @f4 0x140158780  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm()
@@ -7176,7 +7176,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm
 
-// @f4 0x140158790
+// @f4 0x140158790  shared/formcomponents/TESForm.cpp:2001
 namespace ns_BSVMLoadTask_PostProcess {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -7195,7 +7195,7 @@ extern "C" void BSVMLoadTask_PostProcess(BSVMLoadTask* self)
 }
 }   // namespace ns_BSVMLoadTask_PostProcess
 
-// @f4 0x140158810
+// @f4 0x140158810  bssystem/BSFixedString.h:104
 namespace ns_BSFixedString_QEmptyString {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
@@ -7216,7 +7216,7 @@ void* BSFixedString_QEmptyString()
 }
 }   // namespace ns_BSFixedString_QEmptyString
 
-// @f4 0x140158960
+// @f4 0x140158960  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_uint_TESForm {
@@ -7277,7 +7277,7 @@ void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140158a70
+// @f4 0x140158a70  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator {
@@ -7338,7 +7338,7 @@ void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned ch
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140158b80
+// @f4 0x140158b80  bscore/BSTArray.inl:1040
 void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7357,7 +7357,7 @@ void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
     }
 }
 
-// @f4 0x140158be0
+// @f4 0x140158be0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -7368,7 +7368,7 @@ uintptr_t BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140158c00
+// @f4 0x140158c00  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_TESForm {
 // src: PC_PDB_2019 0x140158c00
 // Shared/FormComponents/TESForm.cpp
@@ -7441,7 +7441,7 @@ typedef BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> FormValuePair;
 template BSTArrayIterator<FormValuePair> BSTArray<FormValuePair, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<FormValuePair> aWhere);
 }   // namespace ns_BSTArray_RemoveAt_TESForm
 
-// @f4 0x140158ca0
+// @f4 0x140158ca0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint_TESForm {
 struct Entry
 {
@@ -7486,7 +7486,7 @@ bool BSTHashMapBase_RemoveAt_uint_TESForm(EntryMap* map, const uint32_t* aKey, v
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_TESForm
 
-// @f4 0x140158d00
+// @f4 0x140158d00  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator {
 struct Arg;
 
@@ -7506,7 +7506,7 @@ void BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator(Arg* a,
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140158d30
+// @f4 0x140158d30  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_TESForm_BSTScatterTableHeapAllocator {
 struct Result {
     unsigned int value;
@@ -7529,7 +7529,7 @@ void BSTScatterTableBase_RemoveAtImpl_uint_TESForm(Owner* owner, unsigned int* a
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140158d90
+// @f4 0x140158d90  bscore/bstset.h:84
 namespace ns_BSTSetBase_RemoveElement_uint {
 struct UnkMap
 {
@@ -7559,7 +7559,7 @@ bool BSTSetBase_RemoveElement_uint(UnkOwner* a_this, const uint32_t* arElem)
 }
 }   // namespace ns_BSTSetBase_RemoveElement_uint
 
-// @f4 0x140158de0
+// @f4 0x140158de0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_BSTArrayIterator {
 namespace BGSTypedFormValuePair {
 union SharedVal {
@@ -7606,7 +7606,7 @@ FormValueIterator FormValueArray::RemoveFast(FormValueIterator aWhere)
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_BSTArrayIterator
 
-// @f4 0x140158e70
+// @f4 0x140158e70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_uint {
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal;  // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 
@@ -7625,7 +7625,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_RemoveFast_TE
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_uint
 
-// @f4 0x140158ed0
+// @f4 0x140158ed0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -7659,7 +7659,7 @@ bool BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy(HashTable* table, 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy
 
-// @f4 0x140158f20
+// @f4 0x140158f20  shared/formcomponents/TESFileContainer.h:135
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
 
 void TESFileContainer_RemoveLast(uint64_t self)
@@ -7676,7 +7676,7 @@ void TESFileContainer_RemoveLast(uint64_t self)
     return;
 }
 
-// @f4 0x140158f50
+// @f4 0x140158f50  shared/formcomponents/TESFileContainer.h:143
 namespace ns_TESFileContainer_RemoveNonMasters {
     struct TESFileContainer { void* p0;
     void RemoveNonMasters();
@@ -7690,7 +7690,7 @@ void TESFileContainer::RemoveNonMasters()
 }
 }   // namespace ns_TESFileContainer_RemoveNonMasters
 
-// @f4 0x140158fd0
+// @f4 0x140158fd0  shared/formcomponents/TESForm.cpp:1980
 namespace BSScript {
 struct IHandleReaderWriter;
 class ObjectBindPolicy;
@@ -7732,7 +7732,7 @@ void BSVMLoadTask::Run()
     return;
 }
 
-// @f4 0x140159080
+// @f4 0x140159080  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_TESForm {
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal;  // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -7752,7 +7752,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::SetAllocSize(uint32_t 
 }
 }   // namespace ns_BSTArray_SetAllocSize_TESForm
 
-// @f4 0x1401590e0
+// @f4 0x1401590e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_3 {
 
 struct ScatterTable
@@ -7803,7 +7803,7 @@ bool BSTScatterTableKernel_SetAt_TESForm_3(ScatterTable* table, ScatterEntry* en
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_3
 
-// @f4 0x140159230
+// @f4 0x140159230  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_4 {
 struct HashEntry
 {
@@ -7857,7 +7857,7 @@ bool BSTScatterTableKernel_SetAt_TESForm_4(HashTable* table, HashEntry* entries,
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_4
 
-// @f4 0x140159380
+// @f4 0x140159380  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
@@ -7894,7 +7894,7 @@ void IdMap::BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAlloca
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140159410
+// @f4 0x140159410  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator {
 struct HashMap
 {
@@ -7920,7 +7920,7 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator(HashMap*
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1401594c0
+// @f4 0x1401594c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_TESForm {
 struct BSTTupleTESFormBGSTypedFormValuePair_SharedVal;  // BSTTuple<TESForm*,BGSTypedFormValuePair::SharedVal>
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -7958,7 +7958,7 @@ bool BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::SetSize(uint32_t aiNew
 }
 }   // namespace ns_BSTArray_SetSize_TESForm
 
-// @f4 0x1401595b0
+// @f4 0x1401595b0  shared/formcomponents/TESForm.cpp:334
 class VisitedObject
 {
 public:
@@ -7995,7 +7995,7 @@ int SkipTypeVisitor::Visit(VisitedObject* object)
     return 1;
 }
 
-// @f4 0x140159600
+// @f4 0x140159600  shared/formcomponents/TESForm.cpp:354
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -8017,7 +8017,7 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
     return 1;
 }
 
-// @f4 0x140159640
+// @f4 0x140159640  VC/Memory:1442
 namespace ns_std_unique_ptr_Delete_BSStorageDefs {
 struct StreamBuffer
 {
@@ -8048,7 +8048,7 @@ void std_unique_ptr_Delete_BSStorageDefs(Reference* reference)
 }
 }   // namespace ns_std_unique_ptr_Delete_BSStorageDefs
 
-// @f4 0x1429abe00
+// @f4 0x1429abe00  shared/formcomponents/TESForm.cpp:482
 namespace ns_init_TESForm_AllFormsEditorIDMapLock {
 extern uint8_t TESForm_AllFormsEditorIDMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -8058,7 +8058,7 @@ void* init_TESForm_AllFormsEditorIDMapLock(void) {
 }
 }   // namespace ns_init_TESForm_AllFormsEditorIDMapLock
 
-// @f4 0x1429abe10
+// @f4 0x1429abe10  shared/formcomponents/TESForm.cpp:481
 namespace ns_init_TESForm_AllFormsMapLock {
 extern uint8_t TESForm_AllFormsMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -8068,7 +8068,7 @@ void* init_TESForm_AllFormsMapLock(void) {
 }
 }   // namespace ns_init_TESForm_AllFormsMapLock
 
-// @f4 0x1429abe20
+// @f4 0x1429abe20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm();
@@ -8088,7 +8088,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFor
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESForm
 
-// @f4 0x1429abe50
+// @f4 0x1429abe50  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESForm {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -8098,7 +8098,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESForm
 
-// @f4 0x1429abe60
+// @f4 0x1429abe60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm;
 void* atexit_atonexit(void*);
@@ -8108,7 +8108,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm(void
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESForm
 
-// @f4 0x1429abe70
+// @f4 0x1429abe70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm;
 void* atexit_atonexit(void*);
@@ -8118,7 +8118,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESForm
 
-// @f4 0x1429abe80
+// @f4 0x1429abe80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm;
 void* atexit_atonexit(void*);
@@ -8128,7 +8128,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESForm
 
-// @f4 0x1429abe90
+// @f4 0x1429abe90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm;
 void* atexit_atonexit(void*);
@@ -8138,7 +8138,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESForm
 
-// @f4 0x1429abea0
+// @f4 0x1429abea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm;
 void* atexit_atonexit(void*);
@@ -8148,7 +8148,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESForm
 
-// @f4 0x1429abeb0
+// @f4 0x1429abeb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESForm {
 extern float DEG_1_TESForm;
 extern float DEG_15_TESForm;
@@ -8160,7 +8160,7 @@ void init_DEG_15_TESForm()
 }
 }   // namespace ns_init_DEG_15_TESForm
 
-// @f4 0x1429abed0
+// @f4 0x1429abed0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESForm {
 extern float DEG_TO_RAD_TESForm;
 extern float DEG_1_TESForm;
@@ -8171,7 +8171,7 @@ void init_DEG_1_TESForm()
 }
 }   // namespace ns_init_DEG_1_TESForm
 
-// @f4 0x1429abef0
+// @f4 0x1429abef0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8180,7 +8180,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESForm, 0);
 }
 
-// @f4 0x1429abf00
+// @f4 0x1429abf00  shared/formcomponents/TESForm.cpp:7723
 namespace ns_init_ReservedUnloadedFormSet {
 extern uint8_t atexit_ReservedUnloadedFormSet;
 void* atexit_atonexit(void*);
@@ -8190,7 +8190,7 @@ void* init_ReservedUnloadedFormSet(void) {
 }
 }   // namespace ns_init_ReservedUnloadedFormSet
 
-// @f4 0x1429abf10
+// @f4 0x1429abf10  shared/formcomponents/TESForm.cpp:7724
 namespace ns_init_ReservedUnloadedFormSetLock {
 extern uint8_t ReservedUnloadedFormSetLock;
 void* BSReadWriteLock_ctor(void*);
@@ -8200,7 +8200,7 @@ void* init_ReservedUnloadedFormSetLock(void) {
 }
 }   // namespace ns_init_ReservedUnloadedFormSetLock
 
-// @f4 0x1429abf80
+// @f4 0x1429abf80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESForm {
 extern float fHk2BSScaleSC_TESForm;
 extern float fBS2HkScaleSC_TESForm;
@@ -8212,7 +8212,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESForm()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESForm
 
-// @f4 0x1429abfa0
+// @f4 0x1429abfa0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_TESForm;
 extern float fMaxAngleToConsiderForwardC_TESForm;
 
@@ -8221,7 +8221,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESForm()
     fMaxAngleToConsiderForwardC_TESForm = DEG_15_TESForm;
 }
 
-// @f4 0x1429abfc0
+// @f4 0x1429abfc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESForm {
 extern float DEG_1_TESForm;
 extern float fSmallAngleS_TESForm;
@@ -8232,7 +8232,7 @@ void init_Movement_Constants_fSmallAngleS_TESForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESForm
 
-// @f4 0x1429abfe0
+// @f4 0x1429abfe0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESForm {
 extern float DEG_1_TESForm;
 extern float fSmallAngleSpeedS_TESForm;
@@ -8243,7 +8243,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESForm
 
-// @f4 0x1429ac000
+// @f4 0x1429ac000  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESForm {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_TESForm;
@@ -8259,7 +8259,7 @@ int init_BSScript_Constants_sBaseObjectNameC_TESForm()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_TESForm
 
-// @f4 0x1429ac030
+// @f4 0x1429ac030  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESForm {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_TESForm[];
@@ -8274,7 +8274,7 @@ void init_BSScript_Constants_sEmptyStateNameC_TESForm()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_TESForm
 
-// @f4 0x1429ac060
+// @f4 0x1429ac060  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_TESForm {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_TESForm;
@@ -8290,7 +8290,7 @@ int init_BSScript_Constants_sSelfVarNameC_TESForm()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_TESForm
 
-// @f4 0x1429ac090
+// @f4 0x1429ac090  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_TESForm {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_TESForm;
@@ -8306,7 +8306,7 @@ int init_BSScript_Constants_sStateVarNameC_TESForm()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_TESForm
 
-// @f4 0x1429ac0c0
+// @f4 0x1429ac0c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_TESForm[];
@@ -8321,7 +8321,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_TESForm
 
-// @f4 0x1429ac0f0
+// @f4 0x1429ac0f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESForm {
 extern "C" float fBS2HkScaleSC_TESForm;
 extern "C" float vBS2HkScaleSC_TESForm;
@@ -8338,7 +8338,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESForm()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESForm
 
-// @f4 0x1429ac120
+// @f4 0x1429ac120  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESForm {
 extern "C" float fHk2BSScaleSC_TESForm;
 extern "C" float vHk2BSScaleSC_TESForm;

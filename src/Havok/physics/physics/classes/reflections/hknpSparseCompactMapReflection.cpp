@@ -9,12 +9,12 @@
 #include "BSSpinLock.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x1419325b0
+// @f4 0x1419325b0  Havok/physics/physics/classes/reflections/hknpSparseCompactMapReflection.cpp:68
 void finishLoadedObjecthknpSparseCompactMapunsignedshort()
 {
 }
 
-// @f4 0x1419325c0
+// @f4 0x1419325c0  Havok/physics/physics/classes/reflections/hknpSparseCompactMapReflection.cpp:74
 void hknpSparseCompactMap_unsigned_short_dtor();
 
 void cleanupLoadedObjecthknpSparseCompactMapunsignedshort(void)
@@ -23,14 +23,14 @@ void cleanupLoadedObjecthknpSparseCompactMapunsignedshort(void)
     return;
 }
 
-// @f4 0x1419325d0
+// @f4 0x1419325d0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.h:35
 // src: PC_PDB_2019 0x1419325d0  static void* hknpSparseCompactMap<unsigned short>::operator new(unsigned __int64, void* p)
 void* hknpSparseCompactMap_unsigned_short_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419325e0
+// @f4 0x1419325e0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.h:35
 namespace ns_hknpSparseCompactMap_unsigned_short_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -78,7 +78,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_scalar_deleting_dtor
 
-// @f4 0x142ae3140
+// @f4 0x142ae3140  Havok/physics/physics/classes/reflections/hknpSparseCompactMapReflection.cpp:62
 extern unsigned char hknpSparseCompactMapunsignedshort_typenameClass_Members[];
 extern unsigned char hknpSparseCompactMapunsignedshortClass[];
 

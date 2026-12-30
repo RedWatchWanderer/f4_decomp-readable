@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1402c98e0
+// @f4 0x1402c98e0  shared/tesforms/character/BGSScene.h:482
 float BGSScene_GetMaxDialogueDistanceRaw(uint64_t);
 
 extern float fAIInDialogueModeWithPlayerDistance_uValue_str;

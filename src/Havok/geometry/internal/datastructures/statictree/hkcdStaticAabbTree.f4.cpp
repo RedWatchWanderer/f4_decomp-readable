@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f3eab0
+// @f4 0x141f3eab0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:420
 namespace ns_hkcdTreeQueries_closest_hkcdStaticTree_DefaultTreeStorage6 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -143,7 +143,7 @@ hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest<
 }
 }   // namespace ns_hkcdTreeQueries_closest_hkcdStaticTree_DefaultTreeStorage6
 
-// @f4 0x141f3ec30
+// @f4 0x141f3ec30  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:15
 namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DefaultTree48Storage {
 extern "C" const hkVector4 g_vectorfConstants_33_m128_f32_0;
 
@@ -259,7 +259,7 @@ template void Tree<DynamicStorage6>::convertFromDynamicTree(const hkcdDynamicTre
 } // namespace hkcdStaticTree
 }   // namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DefaultTree48Storage
 
-// @f4 0x141f3eef0
+// @f4 0x141f3eef0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:761
 namespace ns_hkcdDynamicTree_Tree_copyTo_DefaultTree48Storage {
 namespace hkcdDynamicTree
 {
@@ -402,7 +402,7 @@ template void Tree<DynamicStorage32>::copyTo(DefaultTree48Storage&) const;
 } // namespace hkcdDynamicTree
 }   // namespace ns_hkcdDynamicTree_Tree_copyTo_DefaultTree48Storage
 
-// @f4 0x141f42270
+// @f4 0x141f42270  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_ctor_DefaultTreeStorage6 {
 // class key unknown (no RTTI)
 struct hkcdSlotPairStorage6 {
@@ -429,7 +429,7 @@ hkLocalArray<hkcdSlotPairStorage6>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_ctor_DefaultTreeStorage6
 
-// @f4 0x141f42420
+// @f4 0x141f42420  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_DefaultTreeStorage6 {
 extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // TlsGetValue import
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot

@@ -11,7 +11,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkSeekableStreamReader.h"
 
-// @f4 0x141749970
+// @f4 0x141749970  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:44
 namespace ns_hkBufferedStreamReader_ctor {
 struct hkBufferedStreamReader;
 struct hkStreamReader;
@@ -69,7 +69,7 @@ hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apAr
 }
 }   // namespace ns_hkBufferedStreamReader_ctor
 
-// @f4 0x1417499f0
+// @f4 0x1417499f0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:51
 namespace ns_hkBufferedStreamReader_dtor {
 struct hkBufferedStreamReader;
 
@@ -115,7 +115,7 @@ void* hkBufferedStreamReader_dtor(hkBufferedStreamReader* apArg1)
 }
 }   // namespace ns_hkBufferedStreamReader_dtor
 
-// @f4 0x141749a70
+// @f4 0x141749a70  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:82
 namespace ns_hkBufferedStreamReader_read {
 struct hkBufferedStreamReader
 {
@@ -157,7 +157,7 @@ int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* buf
 }
 }   // namespace ns_hkBufferedStreamReader_read
 
-// @f4 0x141749b20
+// @f4 0x141749b20  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:120
 namespace ns_hkBufferedStreamReader_skip {
 class hkStreamReader {
 public:
@@ -207,7 +207,7 @@ int hkBufferedStreamReader::skip(int nbytes) {
 }
 }   // namespace ns_hkBufferedStreamReader_skip
 
-// @f4 0x141749bd0
+// @f4 0x141749bd0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:165
 namespace ns_hkBufferedStreamReader_peek {
 int refillBuffer(hkStreamReader* stream, void* buf, int n);   // refillBuffer
 
@@ -264,7 +264,7 @@ int hkBufferedStreamReader::peek(void* buf, int nbytes)
 }
 }   // namespace ns_hkBufferedStreamReader_peek
 
-// @f4 0x141749cc0
+// @f4 0x141749cc0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:159
 namespace ns_hkBufferedStreamReader_isOk {
 struct Object;
 struct hkStreamReader;
@@ -316,7 +316,7 @@ void* hkBufferedStreamReader_isOk(Object* apArg1, Object4* apArg2)
 }
 }   // namespace ns_hkBufferedStreamReader_isOk
 
-// @f4 0x141749d10
+// @f4 0x141749d10  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:200
 namespace ns_hkBufferedStreamReader_isSeekTellSupported {
 struct hkBufferedStreamReader;
 
@@ -333,7 +333,7 @@ hkBufferedStreamReader* hkBufferedStreamReader_isSeekTellSupported(hkBufferedStr
 }
 }   // namespace ns_hkBufferedStreamReader_isSeekTellSupported
 
-// @f4 0x141749d30
+// @f4 0x141749d30  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:205
 namespace ns_hkBufferedStreamReader_seek {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -389,7 +389,7 @@ hkResult hkBufferedStreamReader_seek(hkBufferedStreamReader* object, uint64_t of
 }
 }   // namespace ns_hkBufferedStreamReader_seek
 
-// @f4 0x141749d60
+// @f4 0x141749d60  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:213
 
 
 
@@ -422,7 +422,7 @@ int hkBufferedStreamReader::tell() const
     return -1;
 }
 
-// @f4 0x141749da0
+// @f4 0x141749da0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:30
 namespace ns_hkBufferedStreamReader_Buffer_ctor {
 // addr: 0x141749da0
 // src: reasoned from aligned heap allocation and buffer initialization
@@ -457,7 +457,7 @@ Buffer* hkBufferedStreamReader_Buffer_ctor(Buffer* self, int cap)
 }
 }   // namespace ns_hkBufferedStreamReader_Buffer_ctor
 
-// @f4 0x141749df0
+// @f4 0x141749df0  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:35
 namespace ns_hkBufferedStreamReader_Buffer_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -475,7 +475,7 @@ void hkBufferedStreamReader_Buffer_dtor(uint64_t *self)
 }
 }   // namespace ns_hkBufferedStreamReader_Buffer_dtor
 
-// @f4 0x141749e20
+// @f4 0x141749e20  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.cpp:56
 namespace ns_refillBuffer {
 struct hkStreamReader;
 struct Object2;
@@ -528,7 +528,7 @@ int refillBuffer(hkStreamReader* apArg1, void* buf, int nbytes)
 }
 }   // namespace ns_refillBuffer
 
-// @f4 0x141749ed0
+// @f4 0x141749ed0  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
@@ -559,7 +559,7 @@ void hkAlignedAllocate_char(uint32_t alignment, uint32_t numberOfObjects)
 }
 }   // namespace ns_hkAlignedAllocate_char
 
-// @f4 0x141749f10
+// @f4 0x141749f10  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -575,7 +575,7 @@ void hkAlignedDeallocate_char(uint64_t ptr)
 }
 }   // namespace ns_hkAlignedDeallocate_char
 
-// @f4 0x141749f70
+// @f4 0x141749f70  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.h:26
 namespace ns_hkBufferedStreamReader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -592,7 +592,7 @@ void hkBufferedStreamReader_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkBufferedStreamReader_operator_delete
 
-// @f4 0x141749fc0
+// @f4 0x141749fc0  Havok/common/base/system/io/reader/hkStreamReader.h:53
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -665,7 +665,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkSeekableStreamReader_scalar_deleting_dtor
 
-// @f4 0x14174a0d0
+// @f4 0x14174a0d0  Havok/common/base/system/io/reader/hkStreamReader.h:55
 // src: PC_PDB_2019 0x14174a0d0  virtual hkSeekableStreamReader* hkSeekableStreamReader::isSeekTellSupported()
 struct hkSeekableStreamReader_isSeekTellSupported
 {

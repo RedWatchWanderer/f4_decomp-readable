@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a4df0
+// @f4 0x1418a4df0  Havok/behavior/behavior/generator/hkbGenerator.cpp:14
 extern void* hkbGenerator_vftable[];
 void hkbGenerator_discardSyncInfo(void* apThis);
 void hkbNode_dtor(void* apThis);
@@ -18,7 +18,7 @@ void hkbGenerator_dtor(void** apThis)
 	hkbNode_dtor(apThis);
 }
 
-// @f4 0x1418a4e20
+// @f4 0x1418a4e20  Havok/behavior/behavior/generator/hkbGenerator.cpp:19
 // src: PC_PDB_2019 (hkbGenerator), 136 bytes
 class hkbGenerator {
 public:
@@ -32,7 +32,7 @@ bool hkbGenerator::canRecycleOutput() const
     return false;
 }
 
-// @f4 0x1418a4e30
+// @f4 0x1418a4e30  Havok/behavior/behavior/generator/hkbGenerator.cpp:24
 namespace ns_hkbGenerator_updateSync {
 struct hkbGenerator;
 struct Object2;
@@ -96,7 +96,7 @@ void* hkbGenerator_updateSync(hkbGenerator* apArg1)
 }
 }   // namespace ns_hkbGenerator_updateSync
 
-// @f4 0x1418a4eb0
+// @f4 0x1418a4eb0  Havok/behavior/behavior/generator/hkbGenerator.cpp:51
 struct Obj
 {
     void hkbGenerator_setLocalTime();
@@ -106,7 +106,7 @@ void Obj::hkbGenerator_setLocalTime()
 {
 }
 
-// @f4 0x1418a4ec0
+// @f4 0x1418a4ec0  Havok/behavior/behavior/generator/hkbGenerator.cpp:29
 namespace ns_hkbGenerator_computePartitionInfo {
 class hkaSkeleton;
 class hkbGeneratorPartitionInfo {
@@ -159,7 +159,7 @@ void hkbGenerator::computePartitionInfo(const hkArray<hkbNodeChildInfo> &activeC
 }
 }   // namespace ns_hkbGenerator_computePartitionInfo
 
-// @f4 0x1418a4ff0
+// @f4 0x1418a4ff0  Havok/behavior/behavior/generator/hkbGenerator.cpp:55
 namespace ns_hkbGenerator_discardSyncInfo {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -216,7 +216,7 @@ void hkbGenerator::discardSyncInfo()
 }
 }   // namespace ns_hkbGenerator_discardSyncInfo
 
-// @f4 0x1418a5050
+// @f4 0x1418a5050  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.h:27
 namespace ns_hkbGeneratorSyncInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 

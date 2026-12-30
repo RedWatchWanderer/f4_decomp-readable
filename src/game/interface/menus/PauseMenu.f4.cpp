@@ -24,7 +24,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x140b7e6d0
+// @f4 0x140b7e6d0  game/interface/menus/PauseMenu.cpp:188
 #pragma push_macro("SF_INLINE")
 namespace ns_PauseMenu_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -527,7 +527,7 @@ PauseMenu::PauseMenu(const UIMessage&)
 }   // namespace ns_PauseMenu_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b7ee10
+// @f4 0x140b7ee10  game/interface/menus/PauseMenu.cpp:359
 namespace ns_PauseMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -875,7 +875,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
 }
 }   // namespace ns_PauseMenu_ProcessMessage
 
-// @f4 0x140b7f980
+// @f4 0x140b7f980  game/interface/menus/PauseMenu.cpp:786
 namespace ns_PauseMenu_TogglePauseMenu {
 class BSFixedString {
 public:
@@ -995,7 +995,7 @@ void PauseMenu::TogglePauseMenu()
 }
 }   // namespace ns_PauseMenu_TogglePauseMenu
 
-// @f4 0x140b7fac0
+// @f4 0x140b7fac0  game/interface/menus/PauseMenu.cpp:322
 #pragma push_macro("SF_INLINE")
 namespace ns_PauseMenu_InitMainList {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1212,7 +1212,7 @@ void PauseMenu::InitMainList()
 }   // namespace ns_PauseMenu_InitMainList
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b80020
+// @f4 0x140b80020  game/interface/menus/PauseMenu.cpp:740
 namespace ns_PauseMenu_OnBackOutFromLoadGame {
 class PauseMenu;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1246,7 +1246,7 @@ void PauseMenu_OnBackOutFromLoadGame(PauseMenu* self, bool aToMainState)
 }
 }   // namespace ns_PauseMenu_OnBackOutFromLoadGame
 
-// @f4 0x140b80ae0
+// @f4 0x140b80ae0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_BSUIMessageData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -1304,7 +1304,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 }
 }   // namespace ns_UIMessageQueue_AddMessage_BSUIMessageData
 
-// @f4 0x140b80bd0
+// @f4 0x140b80bd0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_BSUIMessageData {
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -1357,7 +1357,7 @@ MessageResult UIMessageDataFactory_CreateT_BSUIMessageData()
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_BSUIMessageData
 
-// @f4 0x140b819c0
+// @f4 0x140b819c0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PauseMenu_g_pPauseMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1432,7 +1432,7 @@ IMenu* TMenuFactory<PauseMenu, &g_pPauseMenuName>::CreateMenu(UIMessage& arMessa
 }
 }   // namespace ns_TMenuFactory_PauseMenu_g_pPauseMenuNameA_CreateMenu
 
-// @f4 0x142a86a20
+// @f4 0x142a86a20  game/interface/menus/PauseMenu.cpp:79
 namespace ns_init_bSaveGameOnQuitToMainMenu {
 // src: PC_PDB_2019 0x142a86a20: bSaveGameOnQuitToMainMenu. One definition, two functions: its dynamic initializer 0x142a86a20 and its atexit
 // destructor 0x142bce4b0.

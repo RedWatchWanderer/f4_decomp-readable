@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1416a5250
+// @f4 0x1416a5250  Havok/common/base/types/hkSignalSlots.cpp:81
 struct TaggedLink
 {
     uintptr_t full;
@@ -55,7 +55,7 @@ void hkSignal_unsubscribeAll(Container* obj, uintptr_t key)
     }
 }
 
-// @f4 0x1416a52e0
+// @f4 0x1416a52e0  Havok/common/base/types/hkSignalSlots.cpp:110
 namespace ns_hkSignal_unsubscribeInternal {
 // Havok 2014.1 hkPtrAndInt.h
 template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
@@ -120,7 +120,7 @@ hkBool hkSignal::unsubscribeInternal(void* object, const void* method, int lengt
 }
 }   // namespace ns_hkSignal_unsubscribeInternal
 
-// @f4 0x1416a53b0
+// @f4 0x1416a53b0  Havok/common/base/types/hkSignalSlots.cpp:136
 struct TaggedNode;
 
 struct NodeVTable {
@@ -152,7 +152,7 @@ TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t f
     return nullptr;
 }
 
-// @f4 0x1416a5430
+// @f4 0x1416a5430  Havok/common/base/types/hkSignalSlots.cpp:181
 extern uint8_t str_empty_7[];
 extern uint8_t str_empty_9[];
 extern uint8_t str_Unnamed[];
@@ -197,7 +197,7 @@ void hkSignal_printReport(uint64_t *self)
   return;
 }
 
-// @f4 0x1416a5580
+// @f4 0x1416a5580  Havok/common/base/types/hkSignalSlots.cpp:149
 // Reads the current flag.  src: reasoned name
 extern "C" void* hkBaseSystem_isInitialized(void* aOut);
 
@@ -217,7 +217,7 @@ void hkSignal_destroy(void* self)
     hkSignal_reset(self);
 }
 
-// @f4 0x1416a55c0
+// @f4 0x1416a55c0  Havok/common/base/types/hkSignalSlots.cpp:165
 namespace ns_hkSignal_reset {
 struct hkSlot
 {

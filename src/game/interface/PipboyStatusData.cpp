@@ -31,7 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140c442d0
+// @f4 0x140c442d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -44,7 +44,7 @@ bool PipboyStatusData_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_3917b636_operator_call
 
-// @f4 0x140c44320
+// @f4 0x140c44320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -64,7 +64,7 @@ bool PipboyStatusData_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_PipboyStatusData_lambda_4b841932_operator_call
 
-// @f4 0x140c449c0
+// @f4 0x140c449c0  game/interface/PipboyStatusData.cpp:145
 namespace ns_PipboyStatusData_Populate {
 // src: RTTI (PipboyStatusData, virtual function slot 1). Registers the status
 // data's event sinks, then refreshes the status object's boolean members.
@@ -667,7 +667,7 @@ void PipboyStatusData::Populate(bool abNewGame)
 }
 }   // namespace ns_PipboyStatusData_Populate
 
-// @f4 0x140c45140
+// @f4 0x140c45140  game/interface/PipboyStatusData.cpp:78
 namespace ns_PipboyStatusData_DoClearData {
 class BSFixedString
 {
@@ -799,7 +799,7 @@ void PipboyStatusData::DoClearData()
 }
 }   // namespace ns_PipboyStatusData_DoClearData
 
-// @f4 0x140c451e0
+// @f4 0x140c451e0  game/interface/PipboyStatusData.cpp:89
 namespace ns_PipboyStatusData_DoClearSink {
 struct Listener;
 struct Registry;
@@ -845,7 +845,7 @@ void PipboyStatusData_DoClearSink(PipboyStatusData* owner)
 }
 }   // namespace ns_PipboyStatusData_DoClearSink
 
-// @f4 0x140c45490
+// @f4 0x140c45490  game/interface/PipboyStatusData.cpp:116
 namespace ns_PipboyStatusData_IsDataAvailable {
 namespace BSCRC32
 {
@@ -968,7 +968,7 @@ bool PipboyStatusData::IsDataAvailable() const
 }
 }   // namespace ns_PipboyStatusData_IsDataAvailable
 
-// @f4 0x140c45530
+// @f4 0x140c45530  game/interface/PipboyStatusData.cpp:124
 namespace ns_PipboyStatusData_IsReadOnly {
 class BSFixedString {
 public:
@@ -1091,7 +1091,7 @@ bool PipboyStatusData::IsReadOnly() const
 }
 }   // namespace ns_PipboyStatusData_IsReadOnly
 
-// @f4 0x140c456e0
+// @f4 0x140c456e0  game/interface/PipboyStatusData.cpp:197
 namespace ns_PipboyStatusData_ProcessEvent_PlayerLifeStateChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1282,7 +1282,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerLifeStateChanged
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_PlayerLifeStateChanged
 
-// @f4 0x140c457a0
+// @f4 0x140c457a0  game/interface/PipboyStatusData.cpp:212
 namespace ns_PipboyStatusData_ProcessEvent_PlayerInDialogueChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1464,7 +1464,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerInDialogueChange
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_PlayerInDialogueChanged
 
-// @f4 0x140c45850
+// @f4 0x140c45850  game/interface/PipboyStatusData.cpp:222
 namespace ns_PipboyStatusData_ProcessEvent_MenuOpenCloseEvent {
 extern "C" void* InterfaceStrings_QVATSMenu();
 extern "C" void* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(void* self, void* key);
@@ -1499,7 +1499,7 @@ extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(PipboyStatusData
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140c458c0
+// @f4 0x140c458c0  game/interface/PipboyStatusData.cpp:257
 namespace ns_PipboyStatusData_ProcessEvent_BGSInventoryListEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1676,7 +1676,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_BGSInventoryListEvent
 
-// @f4 0x140c45950
+// @f4 0x140c45950  game/interface/PipboyStatusData.cpp:275
 namespace ns_PipboyStatusData_ProcessEvent_LoadingStatusChanged {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1864,7 +1864,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const LoadingStatusChanged::
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_LoadingStatusChanged
 
-// @f4 0x140c45a00
+// @f4 0x140c45a00  game/interface/PipboyStatusData.cpp:284
 void PipboyStatusData_UpdateInVatsPlayback(void* p);
 
 int PipboyStatusData_ProcessEvent_VATSEvents(char* thisPtr)
@@ -1873,7 +1873,7 @@ int PipboyStatusData_ProcessEvent_VATSEvents(char* thisPtr)
     return 0;
 }
 
-// @f4 0x140c45a20
+// @f4 0x140c45a20  game/interface/PipboyStatusData.cpp:241
 namespace ns_PipboyStatusData_ProcessEvent_UserEventEnabledEvent {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
@@ -1989,7 +1989,7 @@ int PipboyStatusData::ProcessEvent(const UserEventEnabledEvent& arEvent)
 }
 }   // namespace ns_PipboyStatusData_ProcessEvent_UserEventEnabledEvent
 
-// @f4 0x140c45b70
+// @f4 0x140c45b70  game/interface/PipboyStatusData.cpp:233
 namespace ns_PipboyStatusData_UpdateMenuOpened {
 // src: PC_PDB_2019 0x140c45b70
 
@@ -2113,7 +2113,7 @@ void PipboyStatusData::UpdateMenuOpened()
 }
 }   // namespace ns_PipboyStatusData_UpdateMenuOpened
 
-// @f4 0x140c45c30
+// @f4 0x140c45c30  game/interface/PipboyStatusData.cpp:297
 namespace ns_PipboyStatusData_UpdatePipboyNotEquipped {
 
 
@@ -2284,7 +2284,7 @@ void PipboyStatusData::UpdatePipboyNotEquipped()
 }
 }   // namespace ns_PipboyStatusData_UpdatePipboyNotEquipped
 
-// @f4 0x140c45d80
+// @f4 0x140c45d80  game/interface/PipboyStatusData.cpp:291
 namespace ns_PipboyStatusData_UpdateInVatsPlayback {
 namespace BSCRC32
 {
@@ -2434,7 +2434,7 @@ void PipboyStatusData::UpdateInVatsPlayback()
 }
 }   // namespace ns_PipboyStatusData_UpdateInVatsPlayback
 
-// @f4 0x140c45e40
+// @f4 0x140c45e40  game/interface/PipboyStatusData.cpp:322
 namespace ns_PipboyStatusData_IsObjectPipboy {
 class PipboyStatusData;
 struct Player;
@@ -2482,7 +2482,7 @@ uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* arO
 }
 }   // namespace ns_PipboyStatusData_IsObjectPipboy
 
-// @f4 0x140c45ea0
+// @f4 0x140c45ea0  game/interface/PipboyStatusData.cpp:331
 namespace ns_PipboyStatusData_IsObjectPipboy_BIPED_OBJECT {
 class PipboyStatusData;
 struct BGSBipedObjectForm
@@ -2525,7 +2525,7 @@ uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(const PipboyStatusData* con
 }
 }   // namespace ns_PipboyStatusData_IsObjectPipboy_BIPED_OBJECT
 
-// @f4 0x140c45ef0
+// @f4 0x140c45ef0  game/interface/PipboyStatusData.cpp:357
 namespace ns_PipboyStatusData_IsInAnimation {
 
 
@@ -2600,7 +2600,7 @@ bool PipboyStatusData::IsInAnimation() const
 }
 }   // namespace ns_PipboyStatusData_IsInAnimation
 
-// @f4 0x140c45fe0
+// @f4 0x140c45fe0  game/interface/PipboyStatusData.cpp:304
 namespace ns_PipboyStatusData_lambda_bf5eea74_operator_call {
 extern char* PipboyDusty_pForm;
 
@@ -2630,7 +2630,7 @@ uint32_t PipboyStatusData_lambda_bf5eea74_operator_call(char* self, char* arItem
 }
 }   // namespace ns_PipboyStatusData_lambda_bf5eea74_operator_call
 
-// @f4 0x140c46060
+// @f4 0x140c46060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_565ac508_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2643,7 +2643,7 @@ bool PipboyStatusData_lambda_565ac508_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_565ac508_operator_call
 
-// @f4 0x140c460e0
+// @f4 0x140c460e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_696ff3c3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -2656,7 +2656,7 @@ bool PipboyStatusData_lambda_696ff3c3_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_696ff3c3_operator_call
 
-// @f4 0x140c46160
+// @f4 0x140c46160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_996e1f85_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -2669,7 +2669,7 @@ bool PipboyStatusData_lambda_996e1f85_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_996e1f85_operator_call
 
-// @f4 0x140c461e0
+// @f4 0x140c461e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_36f178c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2682,7 +2682,7 @@ bool PipboyStatusData_lambda_36f178c1_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_36f178c1_operator_call
 
-// @f4 0x140c46260
+// @f4 0x140c46260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_04328f16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2695,7 +2695,7 @@ bool PipboyStatusData_lambda_04328f16_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_PipboyStatusData_lambda_04328f16_operator_call
 
-// @f4 0x140c462d0
+// @f4 0x140c462d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_a8deb537_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2715,7 +2715,7 @@ bool PipboyStatusData_lambda_a8deb537_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_PipboyStatusData_lambda_a8deb537_operator_call
 
-// @f4 0x140c46320
+// @f4 0x140c46320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_a8deb537_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2735,7 +2735,7 @@ bool PipboyStatusData_lambda_a8deb537_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_PipboyStatusData_lambda_a8deb537_helper_func_cdecl
 
-// @f4 0x140c46380
+// @f4 0x140c46380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_12a18adb_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -2748,7 +2748,7 @@ bool PipboyStatusData_lambda_12a18adb_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_12a18adb_operator_call
 
-// @f4 0x140c463a0
+// @f4 0x140c463a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_12a18adb_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -2764,7 +2764,7 @@ bool PipboyStatusData_lambda_12a18adb_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_12a18adb_helper_func_cdecl
 
-// @f4 0x140c463d0
+// @f4 0x140c463d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_604bea3b_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -2777,7 +2777,7 @@ bool PipboyStatusData_lambda_604bea3b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_604bea3b_operator_call
 
-// @f4 0x140c463f0
+// @f4 0x140c463f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_604bea3b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -2793,7 +2793,7 @@ bool PipboyStatusData_lambda_604bea3b_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_604bea3b_helper_func_cdecl
 
-// @f4 0x140c46440
+// @f4 0x140c46440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_e10f84fe_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2826,7 +2826,7 @@ char PipboyStatusData_lambda_e10f84fe_operator_call(void* aHandle, ResourceEntry
 }
 }   // namespace ns_PipboyStatusData_lambda_e10f84fe_operator_call
 
-// @f4 0x140c46490
+// @f4 0x140c46490  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_e10f84fe_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2846,7 +2846,7 @@ bool PipboyStatusData_lambda_e10f84fe_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_PipboyStatusData_lambda_e10f84fe_helper_func_cdecl
 
-// @f4 0x140c46510
+// @f4 0x140c46510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_6e70976e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2859,7 +2859,7 @@ bool PipboyStatusData_lambda_6e70976e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_6e70976e_operator_call
 
-// @f4 0x140c46530
+// @f4 0x140c46530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyStatusData_lambda_6e70976e_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -2875,7 +2875,7 @@ bool PipboyStatusData_lambda_6e70976e_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PipboyStatusData_lambda_6e70976e_helper_func_cdecl
 
-// @f4 0x140c46580
+// @f4 0x140c46580  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PipboyStatusData_lambda_95757d19_operator_call {
 // Interface embedded in the form at +0x1E0; slot 7 tests a count against it.
 struct BGSBipedObjectForm
@@ -2961,7 +2961,7 @@ uint32_t FindItemFunctor::operator()(InventoryEntry* a_entry)
 }
 }   // namespace ns_PipboyStatusData_lambda_95757d19_operator_call
 
-// @f4 0x140c46630
+// @f4 0x140c46630  game/interface/PipboyArray.h:158
 namespace ns_PipboyArray_CreateElement_float {
 struct Result1;
 
@@ -3003,7 +3003,7 @@ Result1* PipboyArray_CreateElement_float(unsigned __int64 auiArg0, float aValue)
 }
 }   // namespace ns_PipboyArray_CreateElement_float
 
-// @f4 0x140c466c0
+// @f4 0x140c466c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74 {
 // addr: 0x140c466c0
 // src: Fallout4 PC_PDB_2019 0x140c466c0 BSTArray ForEach over inventory items
@@ -3080,7 +3080,7 @@ int ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74
 
-// @f4 0x140c46780
+// @f4 0x140c46780  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_bf5eea74 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -3110,7 +3110,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_bf5eea74(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bf5eea74
 
-// @f4 0x140c467d0
+// @f4 0x140c467d0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_95757d19 {
 namespace BSContainer
 {
@@ -3484,7 +3484,7 @@ void* ScalarDeletingDestructor(PipboyStatusData* object, unsigned int flags)
 }
 }   // namespace ns_PipboyStatusData_scalar_deleting_dtor
 
-// @f4 0x142a93690
+// @f4 0x142a93690  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData();
@@ -3504,7 +3504,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData
 
-// @f4 0x142a936c0
+// @f4 0x142a936c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3513,7 +3513,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a936d0
+// @f4 0x142a936d0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3527,7 +3527,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a93720
+// @f4 0x142a93720  game/interface/PipboyStatusData.cpp:28
 namespace ns_init_PipboyStatusData_IsDataUnavailableKeySC {
 class BSFixedString;
 
@@ -3544,7 +3544,7 @@ void InitializeIsDataUnavailableFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsDataUnavailableKeySC
 
-// @f4 0x142a93750
+// @f4 0x142a93750  game/interface/PipboyStatusData.cpp:34
 namespace ns_init_PipboyStatusData_IsInAnimationKeySC {
 class BSFixedString;
 
@@ -3561,7 +3561,7 @@ void InitializeIsInAnimationFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsInAnimationKeySC
 
-// @f4 0x142a93780
+// @f4 0x142a93780  game/interface/PipboyStatusData.cpp:37
 namespace ns_init_PipboyStatusData_IsInAutoVanityKeySC {
 class BSFixedString;
 
@@ -3578,7 +3578,7 @@ void InitializeIsInAutoVanityFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsInAutoVanityKeySC
 
-// @f4 0x142a937b0
+// @f4 0x142a937b0  game/interface/PipboyStatusData.cpp:35
 class BSFixedString;
 
 extern BSFixedString PipboyStatusData_IsInVatsKeySC;
@@ -3593,7 +3593,7 @@ void InitializeIsInVatsFixedString()
     atexit_atonexit(atexit_PipboyStatusData_IsInVatsKeySC);
 }
 
-// @f4 0x142a937e0
+// @f4 0x142a937e0  game/interface/PipboyStatusData.cpp:36
 namespace ns_init_PipboyStatusData_IsInVatsPlaybackKeySC {
 class BSFixedString;
 
@@ -3610,7 +3610,7 @@ void InitializeIsInVatsPlaybackFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsInVatsPlaybackKeySC
 
-// @f4 0x142a93810
+// @f4 0x142a93810  game/interface/PipboyStatusData.cpp:29
 namespace ns_init_PipboyStatusData_IsLoadingKeySC {
 class BSFixedString;
 
@@ -3627,7 +3627,7 @@ void InitializeIsLoadingFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsLoadingKeySC
 
-// @f4 0x142a93840
+// @f4 0x142a93840  game/interface/PipboyStatusData.cpp:32
 namespace ns_init_PipboyStatusData_IsMenuOpenKeySC {
 class BSFixedString;
 
@@ -3644,7 +3644,7 @@ void InitializeIsMenuOpenFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsMenuOpenKeySC
 
-// @f4 0x142a93870
+// @f4 0x142a93870  game/interface/PipboyStatusData.cpp:33
 namespace ns_init_PipboyStatusData_IsPipboyNotEquippedKeySC {
 class BSFixedString;
 
@@ -3661,7 +3661,7 @@ void InitializeIsPipboyNotEquippedFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsPipboyNotEquippedKeySC
 
-// @f4 0x142a938a0
+// @f4 0x142a938a0  game/interface/PipboyStatusData.cpp:30
 namespace ns_init_PipboyStatusData_IsPlayerDeadKeySC {
 class BSFixedString;
 
@@ -3678,7 +3678,7 @@ void InitializeIsPlayerDeadFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsPlayerDeadKeySC
 
-// @f4 0x142a938d0
+// @f4 0x142a938d0  game/interface/PipboyStatusData.cpp:31
 namespace ns_init_PipboyStatusData_IsPlayerInDialogueKeySC {
 class BSFixedString;
 
@@ -3695,7 +3695,7 @@ void InitializeIsPlayerInDialogueFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsPlayerInDialogueKeySC
 
-// @f4 0x142a93900
+// @f4 0x142a93900  game/interface/PipboyStatusData.cpp:38
 namespace ns_init_PipboyStatusData_IsPlayerMovementLockedSC {
 class BSFixedString;
 
@@ -3712,7 +3712,7 @@ void InitializeIsPlayerMovementLockedFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_IsPlayerMovementLockedSC
 
-// @f4 0x142a93930
+// @f4 0x142a93930  game/interface/PipboyStatusData.cpp:39
 namespace ns_init_PipboyStatusData_IsPlayerPipboyLockedSC {
 
 extern FixedString PipboyStatusData_IsPlayerPipboyLockedSC;
@@ -3727,7 +3727,7 @@ void init_PipboyStatusData_IsPlayerPipboyLockedSC()
 }
 }   // namespace ns_init_PipboyStatusData_IsPlayerPipboyLockedSC
 
-// @f4 0x142a939b0
+// @f4 0x142a939b0  game/interface/PipboyStatusData.cpp:43
 namespace ns_init_PipboyStatusData_MinigameFormIdArrayKeySC {
 class BSFixedString;
 
@@ -3744,7 +3744,7 @@ void InitializeMinigameFormIdsFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_MinigameFormIdArrayKeySC
 
-// @f4 0x142a939e0
+// @f4 0x142a939e0  game/interface/PipboyStatusData.cpp:41
 namespace ns_init_PipboyStatusData_PipboyEffectColorKeySC {
 class BSFixedString;
 
@@ -3761,7 +3761,7 @@ void InitializeEffectColorFixedString()
 }
 }   // namespace ns_init_PipboyStatusData_PipboyEffectColorKeySC
 
-// @f4 0x142a93a10
+// @f4 0x142a93a10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyStatusData {
 extern float DEG_1_PipboyStatusData;
 extern float real_41700000;
@@ -3773,7 +3773,7 @@ void init_DEG_15_PipboyStatusData()
 }
 }   // namespace ns_init_DEG_15_PipboyStatusData
 
-// @f4 0x142a93a30
+// @f4 0x142a93a30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PipboyStatusData {
 extern float DEG_TO_RAD_PipboyStatusData;
 extern float DEG_1_PipboyStatusData;
@@ -3784,7 +3784,7 @@ void init_DEG_1_PipboyStatusData()
 }
 }   // namespace ns_init_DEG_1_PipboyStatusData
 
-// @f4 0x142a93a50
+// @f4 0x142a93a50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PipboyStatusData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3793,7 +3793,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyStatusData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyStatusData, 0);
 }
 
-// @f4 0x142a93a60
+// @f4 0x142a93a60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatusData {
 extern float fHk2BSScaleSC_PipboyStatusData;
 extern float fBS2HkScaleSC_PipboyStatusData;
@@ -3805,7 +3805,7 @@ float init_bhkConvert_fBS2HkScaleSC_PipboyStatusData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyStatusData
 
-// @f4 0x142a93a80
+// @f4 0x142a93a80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatusData {
 extern float DEG_15_PipboyStatusData;
 extern float fMaxAngleToConsiderForwardC_PipboyStatusData;
@@ -3816,7 +3816,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatusData()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyStatusData
 
-// @f4 0x142a93aa0
+// @f4 0x142a93aa0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PipboyStatusData;
 extern float fSmallAngleS_PipboyStatusData;
 
@@ -3825,7 +3825,7 @@ void init_Movement_Constants_fSmallAngleS_PipboyStatusData()
     fSmallAngleS_PipboyStatusData = DEG_1_PipboyStatusData;
 }
 
-// @f4 0x142a93ac0
+// @f4 0x142a93ac0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatusData {
 extern float DEG_1_PipboyStatusData;
 extern float fSmallAngleSpeedS_PipboyStatusData;
@@ -3836,7 +3836,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyStatusData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyStatusData
 
-// @f4 0x142a93ae0
+// @f4 0x142a93ae0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyStatusData {
 extern float fBS2HkScaleSC_PipboyStatusData;
 extern float vBS2HkScaleSC_PipboyStatusData;
@@ -3851,7 +3851,7 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyStatusData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyStatusData
 
-// @f4 0x142a93b10
+// @f4 0x142a93b10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyStatusData {
 extern float fHk2BSScaleSC_PipboyStatusData;
 extern float vHk2BSScaleSC_PipboyStatusData;

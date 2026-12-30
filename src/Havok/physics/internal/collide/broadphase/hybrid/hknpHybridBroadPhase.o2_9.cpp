@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14178afd0
+// @f4 0x14178afd0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:586
 
 struct hkBitField
 {
@@ -46,7 +46,7 @@ void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
     }
 }
 
-// @f4 0x141795110
+// @f4 0x141795110  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 struct Object {
     virtual void unknown000();
     virtual void blockAlloc();

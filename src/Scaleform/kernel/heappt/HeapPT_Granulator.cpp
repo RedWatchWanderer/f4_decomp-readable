@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include "shared/Pointer.h"
 
-// @f4 0x14241d590
+// @f4 0x14241d590  Scaleform/kernel/sf_list.h:362
 struct Object;
 
 struct Object
@@ -25,7 +25,7 @@ Object* Scaleform_List2_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x14241d5a0
+// @f4 0x14241d5a0  Scaleform/kernel/sf_list.h:133
 // Stand-in (Q5 flagged until include/ has the class).
 struct Cls {
     void* f00;              // +0x00
@@ -41,14 +41,14 @@ Cls* Cls::Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor(
     return this;
 }
 
-// @f4 0x14241d5b0
+// @f4 0x14241d5b0  Scaleform/kernel/sf_radixtree.h:66
 Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14241d6e0
+// @f4 0x14241d6e0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:238
 namespace ns_Scaleform_HeapPT_Granulator_Alloc {
 struct TreeSeg
 {
@@ -93,7 +93,7 @@ void* Granulator::Scaleform_HeapPT_Granulator_Alloc(void* size, void* alignSize)
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_Alloc
 
-// @f4 0x14241d7e0
+// @f4 0x14241d7e0  Scaleform/kernel/sf_radixtree.h:266
 namespace ns_Scaleform_RadixTree_FindLeEq_TreeSeg {
 namespace Scaleform
 {
@@ -239,7 +239,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_RadixTree_FindLeEq_TreeSeg
 
-// @f4 0x14241d890
+// @f4 0x14241d890  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:280
 namespace ns_Scaleform_HeapPT_Granulator_Free {
 struct TreeSeg {
     char pad00[0x30];
@@ -268,7 +268,7 @@ bool Granulator::Scaleform_HeapPT_Granulator_Free(void* ptr, void* size, void* a
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_Free
 
-// @f4 0x14241dac0
+// @f4 0x14241dac0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:298
 namespace ns_Scaleform_HeapPT_Granulator_ReallocInPlace {
 // Resizing a granulator block in place: the lite allocator tries first; when the
 // segment itself has to shrink or grow the system allocator reallocates it and
@@ -460,7 +460,7 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_Granulator_ReallocInPlace
 
-// @f4 0x14241ddd0
+// @f4 0x14241ddd0  Scaleform/kernel/sf_radixtree.h:157
 struct TreeNode
 {
     TreeNode* parent;
@@ -536,7 +536,7 @@ void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
     node->parent = nullptr;
 }
 
-// @f4 0x14241dee0
+// @f4 0x14241dee0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:403
 void Scaleform_HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, unsigned int);
 
 void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, void*, unsigned int auiArg3)
@@ -544,7 +544,7 @@ void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __i
 	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, (unsigned int)auiArg3);
 }
 
-// @f4 0x14241def0
+// @f4 0x14241def0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:427
 // Stand-in owner for the target (Q5 flagged until include/ has the class): an unknown
 // body, the heap block whose data pointer is passed along, and the spin lock subobject.
 class Scaleform_HeapPT_Granulator_VisitSegments_class {
@@ -583,7 +583,7 @@ void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulato
     return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, self, catSeg);
 }
 
-// @f4 0x14241df40
+// @f4 0x14241df40  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:81
 namespace ns_Scaleform_HeapPT_Granulator_allocSegment {
 extern const unsigned char Scaleform_Alg_UpperBitTable[256];
 
@@ -840,7 +840,7 @@ bool Granulator::allocSegment(unsigned __int64 size, unsigned __int64 alignSize)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_Granulator_allocSegment
 
-// @f4 0x14241e180
+// @f4 0x14241e180  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:177
 namespace ns_Scaleform_HeapPT_Granulator_freeSegment {
 // Releasing a granulator segment: detach it from the used-segment tree and the
 // free list, hand the payload stack back to the lite allocator, then release the
@@ -1097,7 +1097,7 @@ bool Granulator::freeSegment(TreeSeg* seg)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_Granulator_freeSegment
 
-// @f4 0x14241e460
+// @f4 0x14241e460  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:413
 namespace ns_Scaleform_HeapPT_Granulator_visitSegments {
 // Scaleform HeapPT granulator segment visitor.
 

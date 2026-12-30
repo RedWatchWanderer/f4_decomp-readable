@@ -14,7 +14,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1403444d0
+// @f4 0x1403444d0  shared/tesforms/objects/TESObjectMISC.cpp:64
 namespace ns_TESObjectMISC_dtor {
 class BaseFormComponent {
 public:
@@ -80,7 +80,7 @@ public:
 TESObjectMISC::~TESObjectMISC() { TESObjectMISC::ClearData(); }
 }   // namespace ns_TESObjectMISC_dtor
 
-// @f4 0x140345720
+// @f4 0x140345720  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectMISC, 35, 7, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 35 (0x23); then it sets its own vtable.  src: RTTI (the vtables it stores)

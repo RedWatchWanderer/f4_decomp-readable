@@ -4,12 +4,12 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df0320
+// @f4 0x141df0320  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:80
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMemoryMeshShapeSection() {
 }
 
-// @f4 0x141df0330
+// @f4 0x141df0330  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:86
 void hkMemoryMeshShape_Section_dtor();
 
 void cleanupLoadedObjecthkMemoryMeshShapeSection(void)
@@ -18,7 +18,7 @@ void cleanupLoadedObjecthkMemoryMeshShapeSection(void)
     return;
 }
 
-// @f4 0x141df0340
+// @f4 0x141df0340  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:137
 void hkMemoryMeshShape_ctor(void* object);
 
 void finishLoadedObjecthkMemoryMeshShape(void* object)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkMemoryMeshShape(void* object)
         hkMemoryMeshShape_ctor(object);
 }
 
-// @f4 0x141df0360
+// @f4 0x141df0360  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:143
 namespace ns_cleanupLoadedObjecthkMemoryMeshShape {
 struct hkMemoryMeshShape;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkMemoryMeshShape(hkMemoryMeshShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshShape
 
-// @f4 0x141df0370
+// @f4 0x141df0370  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:147
 namespace ns_getVtablehkMemoryMeshShape {
 // src: PC_PDB_2019 0x141df0370
 // getVtablehkMemoryMeshShape
@@ -67,7 +67,7 @@ void* getVtablehkMemoryMeshShape()
 }
 }   // namespace ns_getVtablehkMemoryMeshShape
 
-// @f4 0x141df03c0
+// @f4 0x141df03c0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMeshMaterial_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -105,7 +105,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkMeshMaterial_dtor
 
-// @f4 0x141df0420
+// @f4 0x141df0420  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMeshVertexBuffer_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -228,7 +228,7 @@ void hkMemoryMeshShape_Section_dtor(Section* handle)
 }
 }   // namespace ns_hkMemoryMeshShape_Section_dtor
 
-// @f4 0x141df0580
+// @f4 0x141df0580  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.h:31
 namespace ns_hkMemoryMeshShape_Section_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -273,7 +273,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkMemoryMeshShape_Section_scalar_deleting_dtor
 
-// @f4 0x142b05f00
+// @f4 0x142b05f00  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:127
 extern unsigned char hkMemoryMeshShape_Members[];
 extern unsigned char hkMeshShapeClass[];
 extern unsigned char hkMemoryMeshShapeClass[];
@@ -285,7 +285,7 @@ void init_hkMemoryMeshShapeClass()
     hkClass_ctor(hkMemoryMeshShapeClass, "hkMemoryMeshShape", hkMeshShapeClass, 72, 0, 0, 0, 0, hkMemoryMeshShape_Members, 4, 0, 0, 0, 1);
 }
 
-// @f4 0x142b05f70
+// @f4 0x142b05f70  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:70
 extern unsigned char hkMemoryMeshShape_SectionClass_Members[];
 extern unsigned char hkMemoryMeshShapeSectionClass[];
 
@@ -296,7 +296,7 @@ void init_hkMemoryMeshShapeSectionClass()
     hkClass_ctor(hkMemoryMeshShapeSectionClass, "hkMemoryMeshShapeSection", 0, 56, 0, 0, 0, 0, hkMemoryMeshShape_SectionClass_Members, 9, 0, 0, 0, 0);
 }
 
-// @f4 0x142b05fd0
+// @f4 0x142b05fd0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:169
 extern const void* hkMemoryMeshShapeTypeInfo;
 extern const void* hkMemoryMeshShapeTypeInfo_m_scopedName;
 extern void (*hkMemoryMeshShapeTypeInfo_m_finishLoadedObjectFunction)();
@@ -320,7 +320,7 @@ void init_hkMemoryMeshShapeTypeInfo()
 	hkMemoryMeshShapeTypeInfo_m_size = 0x48;
 }
 
-// @f4 0x142b06030
+// @f4 0x142b06030  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshShapeReflection.cpp:49
 extern uint64_t hkMeshSectionPrimitiveTypeEnum;
 extern uint64_t hkMemoryMeshShape_SectionClass_Members_3_m_enum;
 extern uint64_t hkMeshSectionMeshSectionIndexTypeEnum;

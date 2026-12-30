@@ -4,7 +4,7 @@
 #include "shared/Viewport.h"
 #include "types/ImageSpaceEffectRadialBlur.h"
 
-// @f4 0x142899fb0
+// @f4 0x142899fb0  bsshader/ImageSpaceEffectRadialBlur.cpp:91
 struct GlobalData
 {
     uint8_t unknown000[0xf0];
@@ -22,7 +22,7 @@ bool ImageSpaceEffectRadialBlur_IsActive()
     return false;
 }
 
-// @f4 0x14289a0b0
+// @f4 0x14289a0b0  bsshader/ImageSpaceEffectRadialBlur.cpp:100
 struct NiPoint2 {
     float x, y;
     NiPoint2 operator+(const NiPoint2 &p) const {

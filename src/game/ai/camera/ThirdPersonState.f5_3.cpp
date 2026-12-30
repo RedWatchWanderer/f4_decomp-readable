@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "Actor.h"
 
-// @f4 0x141254ff0
+// @f4 0x141254ff0  game/ai/camera/ThirdPersonState.cpp:1322
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_ThirdPersonState_UpdateAnimationDelta {

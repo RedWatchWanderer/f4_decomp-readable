@@ -3,7 +3,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x142510150
+// @f4 0x142510150  bspathfinding/BSNavmeshBounds.cpp:51
 // A 3-component float vector.
 struct BoundsCorner {
     BoundsCorner(float value) : x(value), y(value), z(value) {}

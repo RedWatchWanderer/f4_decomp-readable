@@ -11,7 +11,7 @@
 #include "types/hclSimdVectorAccessor.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f8f340
+// @f4 0x141f8f340  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:29
 namespace ns_hclTransitionConstraintInstanceData_ctor {
 
 extern uint8_t hclTransitionConstraintInstanceData_vftable[];
@@ -86,7 +86,7 @@ hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTra
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_ctor
 
-// @f4 0x141f8f400
+// @f4 0x141f8f400  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:44
 namespace ns_hclTransitionConstraintInstanceData_transitionToAnimation {
 // Sets the owner's state to 2 (+0x20; +0x24 = 0) and refills its value array (+0x10) up to its size with HK_REAL_MAX, using
 // the container allocator. src: Havok (hkArray<T>::setSize(n, fill)); the owner's real name is unknown.
@@ -150,7 +150,7 @@ void Owner::Reset()
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_transitionToAnimation
 
-// @f4 0x141f8f4a0
+// @f4 0x141f8f4a0  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:53
 namespace ns_hclTransitionConstraintInstanceData_forceSimulate {
 // Resets the owner's state (+0x20, +0x24 = 0) and refills its value array (+0x10) up to its size with HK_REAL_MAX, using
 // the container allocator. src: Havok (hkArray<T>::setSize(n, fill)); the owner's real name is unknown.
@@ -214,7 +214,7 @@ void Owner::Reset()
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_forceSimulate
 
-// @f4 0x141f8f530
+// @f4 0x141f8f530  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:62
 namespace ns_hclTransitionConstraintInstanceData_forceAnimate {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
@@ -249,7 +249,7 @@ void hclTransitionConstraintInstanceData::forceAnimate()
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_forceAnimate
 
-// @f4 0x141f8f610
+// @f4 0x141f8f610  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:106
 namespace ns_hclTransitionConstraintSet_ctor_hclTransitionConstraintSetCpu {
 extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t size);
 
@@ -276,7 +276,7 @@ extern "C" hclTransitionConstraintSet* hclTransitionConstraintSet_ctor(hclTransi
 }
 }   // namespace ns_hclTransitionConstraintSet_ctor_hclTransitionConstraintSetCpu
 
-// @f4 0x141f8f650
+// @f4 0x141f8f650  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:110
 namespace ns_hclTransitionConstraintSet_dtor {
 struct HavokAllocator;
 struct HavokAllocatorDispatch {
@@ -333,7 +333,7 @@ void hclTransitionConstraintSet::hclTransitionConstraintSet_dtor() {
 }
 }   // namespace ns_hclTransitionConstraintSet_dtor
 
-// @f4 0x141f8f6c0
+// @f4 0x141f8f6c0  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:114
 namespace ns_hclTransitionConstraintSet_createInstanceData {
 class hclSimClothInstance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -383,14 +383,14 @@ ConstraintSetState* hclTransitionConstraintSet::createInstanceData(void* simClot
 }
 }   // namespace ns_hclTransitionConstraintSet_createInstanceData
 
-// @f4 0x141f8f720
+// @f4 0x141f8f720  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:299
 unsigned char* hclTransitionConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f8f730
+// @f4 0x141f8f730  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:305
 class hclTransitionConstraintSet;
 
 unsigned int hclTransitionConstraintSet_spuElfsSupported(const hclTransitionConstraintSet*)
@@ -398,7 +398,7 @@ unsigned int hclTransitionConstraintSet_spuElfsSupported(const hclTransitionCons
     return 0x1u;
 }
 
-// @f4 0x141f8f740
+// @f4 0x141f8f740  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:311
 namespace ns_hclTransitionConstraintSet_getBufferUsage {
 // getBufferUsage: hclTransitionConstraintSet, virtual function slot 7.
 struct PerParticle {
@@ -435,7 +435,7 @@ void hclTransitionConstraintSet::getBufferUsage(void* tracker)
 }
 }   // namespace ns_hclTransitionConstraintSet_getBufferUsage
 
-// @f4 0x141f8f7b0
+// @f4 0x141f8f7b0  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:121
 namespace ns_hclTransitionConstraintSet_apply {
 class hclBuffer
 {
@@ -529,7 +529,7 @@ void hclTransitionConstraintSet::apply(hclSimClothInstance* simClothInstance, hc
 }
 }   // namespace ns_hclTransitionConstraintSet_apply
 
-// @f4 0x141f8f880
+// @f4 0x141f8f880  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:144
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -815,7 +815,7 @@ void hclTransitionConstraintSet::applyConstraintSetGeneric<hclFloatVectorAccesso
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f8fd00
+// @f4 0x141f8fd00  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:144
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclFloatVectorAccessor_PreserveVelocityFunctor {
@@ -1130,7 +1130,7 @@ void hclTransitionConstraintInstanceData_dtor(hclTransitionConstraintInstanceDat
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_dtor
 
-// @f4 0x141f90b50
+// @f4 0x141f90b50  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSet.h:28
 namespace ns_hclTransitionConstraintInstanceData_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1158,7 +1158,7 @@ void* hclTransitionConstraintInstanceData_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_operator_new
 
-// @f4 0x141f90b80
+// @f4 0x141f90b80  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSet.h:28
 namespace ns_hclTransitionConstraintInstanceData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

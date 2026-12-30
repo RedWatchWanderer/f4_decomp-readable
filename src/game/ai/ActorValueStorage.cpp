@@ -14,7 +14,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140e257e0
+// @f4 0x140e257e0  game/ai/ActorValueStorage.cpp:31
 void** Modifiers_ctor_ActorValueStorage(void** apThis)
 {
 	apThis[0] = 0;
@@ -22,7 +22,7 @@ void** Modifiers_ctor_ActorValueStorage(void** apThis)
 	return apThis;
 }
 
-// @f4 0x140e25800
+// @f4 0x140e25800  game/ai/ActorValueStorage.cpp:38
 uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32_t *source) {
   destination[0] = source[0];
   destination[1] = source[1];
@@ -30,7 +30,7 @@ uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32
   return destination;
 }
 
-// @f4 0x140e25820
+// @f4 0x140e25820  game/ai/ActorValueStorage.cpp:47
 struct TargetStruct
 {
     uint32_t unk00;
@@ -47,7 +47,7 @@ extern "C" TargetStruct* Modifiers_operator_assign(TargetStruct* dest, TargetStr
     return dest;
 }
 
-// @f4 0x140e25880
+// @f4 0x140e25880  game/ai/ActorValueStorage.cpp:67
 // src: reasoned - sums the first three scalar float components in order.
 float SumThreeFloatComponents(const float* values)
 {
@@ -57,7 +57,7 @@ float SumThreeFloatComponents(const float* values)
     return _mm_cvtss_f32(sum);
 }
 
-// @f4 0x140e258d0
+// @f4 0x140e258d0  game/ai/ActorValueStorage.cpp:91
 // addr: 0x140e258d0
 // src: public symbol name, PC_PDB_2019 0x140e258d0 Modifiers::SaveGame
 
@@ -130,7 +130,7 @@ void LocalModifiers::Modifiers_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         apSaveGameBuffer->SaveData(&fModifiers[i], sizeof(float), 1, 0);
 }
 
-// @f4 0x140e25980
+// @f4 0x140e25980  game/ai/ActorValueStorage.cpp:101
 namespace ns_Modifiers_LoadGame {
 
 
@@ -157,7 +157,7 @@ void Modifiers::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Modifiers_LoadGame
 
-// @f4 0x140e25a10
+// @f4 0x140e25a10  game/ai/ActorValueStorage.cpp:116
 struct Self {
     void* f00;
     int f08;
@@ -170,7 +170,7 @@ void Modifiers_Revert(Self* self)
     self->f08 = 0;
 }
 
-// @f4 0x140e25a20
+// @f4 0x140e25a20  game/ai/ActorValueStorage.cpp:149
 namespace ns_ActorValueStorage_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -219,7 +219,7 @@ private:
 ActorValueStorage::ActorValueStorage() : lock(BSReadWriteLock()) {}
 }   // namespace ns_ActorValueStorage_ctor
 
-// @f4 0x140e25a70
+// @f4 0x140e25a70  game/ai/ActorValueStorage.cpp:154
 extern void ActorValueStorage_ClearData(void);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -243,7 +243,7 @@ void ActorValueStorage_dtor(int64_t *self)
   return;
 }
 
-// @f4 0x140e25af0
+// @f4 0x140e25af0  game/ai/ActorValueStorage.cpp:143
 namespace ns_ActorValueStorage_IsEmpty {
 struct ActorValueStorage
 {
@@ -266,7 +266,7 @@ extern "C" bool ActorValueStorage_IsEmpty(const ActorValueStorage* self)
 }
 }   // namespace ns_ActorValueStorage_IsEmpty
 
-// @f4 0x140e25b10
+// @f4 0x140e25b10  game/ai/ActorValueStorage.cpp:161
 namespace ns_ActorValueStorage_GetBaseActorValue {
 struct BSAutoReadLock {
     BSAutoReadLock(BSReadWriteLock& l) : p(&l) { p->LockForRead(); }
@@ -306,7 +306,7 @@ float ActorValueStorage::GetBaseActorValue(const ActorValueInfo& arInfo) const
 }
 }   // namespace ns_ActorValueStorage_GetBaseActorValue
 
-// @f4 0x140e25ba0
+// @f4 0x140e25ba0  game/ai/ActorValueStorage.cpp:330
 namespace ns_ActorValueStorage_GetBaseValueAt {
 // addr: 0x140e25ba0
 // src: public symbol PC_PDB_2019 0x140e25ba0
@@ -403,7 +403,7 @@ bool ActorValueStorage::ActorValueStorage_GetBaseValueAt(const ActorValueInfo& a
 }
 }   // namespace ns_ActorValueStorage_GetBaseValueAt
 
-// @f4 0x140e25ec0
+// @f4 0x140e25ec0  game/ai/ActorValueStorage.cpp:179
 namespace ns_ActorValueStorage_GetModifiers {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
@@ -464,7 +464,7 @@ Modifiers const* ActorValueStorage::GetModifiers(ActorValueInfo const& arInfo) c
 }
 }   // namespace ns_ActorValueStorage_GetModifiers
 
-// @f4 0x140e260a0
+// @f4 0x140e260a0  game/ai/ActorValueStorage.cpp:225
 namespace ns_ActorValueStorage_DeleteModifiers {
 
 __declspec(nothrow) void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -615,7 +615,7 @@ void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* arInfo)
 }
 }   // namespace ns_ActorValueStorage_DeleteModifiers
 
-// @f4 0x140e263a0
+// @f4 0x140e263a0  game/ai/ActorValueStorage.cpp:312
 namespace ns_ActorValueStorage_LoadGame {
 class BGSLoadFormBuffer;
 // The per-thread heap lock flag (TLS offset 0x9c0).  src: reasoned name
@@ -675,7 +675,7 @@ void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ActorValueStorage_LoadGame
 
-// @f4 0x140e26440
+// @f4 0x140e26440  game/ai/ActorValueStorage.cpp:321
 namespace ns_ActorValueStorage_Revert {
 void ActorValueStorage_ClearData();
 
@@ -686,7 +686,7 @@ void ActorValueStorage_Revert(void)
 }
 }   // namespace ns_ActorValueStorage_Revert
 
-// @f4 0x140e26450
+// @f4 0x140e26450  game/ai/ActorValueStorage.cpp:387
 namespace ns_ActorValueStorage_CopyFrom {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);   // acquire write lock
@@ -732,7 +732,7 @@ void SomeClass::CopyArraysLocked(const SomeClass& arSource) {
 }
 }   // namespace ns_ActorValueStorage_CopyFrom
 
-// @f4 0x140e267c0
+// @f4 0x140e267c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorValueStorage_lambda_c51f2373_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -745,7 +745,7 @@ bool ActorValueStorage_lambda_c51f2373_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_ActorValueStorage_lambda_c51f2373_operator_call
 
-// @f4 0x140e26850
+// @f4 0x140e26850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorValueStorage_lambda_40c5c1bc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -758,7 +758,7 @@ bool ActorValueStorage_lambda_40c5c1bc_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorValueStorage_lambda_40c5c1bc_operator_call
 
-// @f4 0x140e26870
+// @f4 0x140e26870  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -768,7 +768,7 @@ bool ActorValueStorage_lambda_40c5c1bc_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140e26910
+// @f4 0x140e26910  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator {
 struct ArrayEntry;
 struct AllocatorOperations;
@@ -806,7 +806,7 @@ void AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator(EntryA
 }
 }   // namespace ns_AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator
 
-// @f4 0x140e26950
+// @f4 0x140e26950  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator {
 // The same machine code as AllocateSufficient<BSTTuple<bhkCollisionQueryResultHandle,float>,BSTArrayHeapAllocator>(BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>,BSTArrayHeapAllocator>&,uint) (0x1410146f0); the declarations below are named after that copy's types.
 
@@ -830,7 +830,7 @@ void AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator(BS
 }
 }   // namespace ns_AllocateSufficient_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator
 
-// @f4 0x140e26c30
+// @f4 0x140e26c30  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Modifiers {
 struct Modifiers {
     float fModifiers[3];
@@ -867,7 +867,7 @@ void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
 }
 }   // namespace ns_BSTArray_ConstructItems_Modifiers
 
-// @f4 0x140e26d40
+// @f4 0x140e26d40  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSTTuple_float {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -993,7 +993,7 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 }
 }   // namespace ns_BSTArray_CopyTo_BSTTuple_float
 
-// @f4 0x140e26ee0
+// @f4 0x140e26ee0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_Modifiers {
 
 template <class T1, class T2>
@@ -1091,7 +1091,7 @@ bool BSTArray<ModifierTuple, BSTArrayHeapAllocator>::CopyTo<ModifierTuple, BSTAr
 }
 }   // namespace ns_BSTArray_CopyTo_Modifiers
 
-// @f4 0x140e27370
+// @f4 0x140e27370  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_ActorValueInfo {
 // src: RTTI
 class ActorValueInfo : public TESForm {
@@ -1111,7 +1111,7 @@ bool BGSLoadGameBuffer_LoadFormID_ActorValueInfo(Reader* reader, ActorValueInfo*
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_ActorValueInfo
 
-// @f4 0x140e273d0
+// @f4 0x140e273d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1125,7 +1125,7 @@ Obj* BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140e274a0
+// @f4 0x140e274a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_dtor {
 struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1150,7 +1150,7 @@ void BSTTupleUintModifiersArray::BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArr
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140e275d0
+// @f4 0x140e275d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Add {
 // BSTTuple<uint,Modifiers>
 struct BSTTupleUintModifiers {
@@ -1186,7 +1186,7 @@ uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& aValue)
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Add
 
-// @f4 0x140e27650
+// @f4 0x140e27650  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Modifiers {
 struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
 
@@ -1204,7 +1204,7 @@ uint32_t BSTTupleUintModifiersArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Modifiers
 
-// @f4 0x140e27690
+// @f4 0x140e27690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Clear {
 struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
 
@@ -1225,7 +1225,7 @@ void BSTTupleUintModifiersArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140e27740
+// @f4 0x140e27740  game/ai/ActorValueStorage.cpp:273
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* src, uint32_t a, uint32_t b);
 
 extern "C" void LoadValueData(void* self, uint8_t* src)
@@ -1237,7 +1237,7 @@ extern "C" void LoadValueData(void* self, uint8_t* src)
     } while (--count);
 }
 
-// @f4 0x140e27790
+// @f4 0x140e27790  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems {
 struct BSTTupleUintModifiers;  // BSTTuple<uint,Modifiers>
 
@@ -1253,7 +1253,7 @@ void BSTTupleUintModifiersArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140e277e0
+// @f4 0x140e277e0  bscore/BSTArray.inl:1040
 void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1272,7 +1272,7 @@ void BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Remove(void* sto
     }
 }
 
-// @f4 0x140e27840
+// @f4 0x140e27840  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove {
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
@@ -1292,7 +1292,7 @@ void BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove(Array
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140e278a0
+// @f4 0x140e278a0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1340,7 +1340,7 @@ Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140e27940
+// @f4 0x140e27940  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_RemoveAt {
 
 // BSTTuple<unsigned int, Modifiers>  // src: PDB 1.10.155
@@ -1386,7 +1386,7 @@ BSTArrayIterator* BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140e279e0
+// @f4 0x140e279e0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1422,7 +1422,7 @@ Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140e27a70
+// @f4 0x140e27a70  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_Modifiers_BSTArrayIterator {
 template<class A, class B> struct BSTTuple { A first; B second; };
 typedef BSTTuple<unsigned, Modifiers> ModifierEntry;
@@ -1463,7 +1463,7 @@ ModifierEntryIterator ModifierEntryArray::RemoveFast(ModifierEntryIterator aWher
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_Modifiers_BSTArrayIterator
 
-// @f4 0x140e27b00
+// @f4 0x140e27b00  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_Modifiers(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1478,7 +1478,7 @@ void BSTArray_RemoveFast_Modifiers(void* storage, uint32_t first, uint32_t count
     array->elements.size -= count;
 }
 
-// @f4 0x140e27b80
+// @f4 0x140e27b80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1497,7 +1497,7 @@ void Array::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocS
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140e27bc0
+// @f4 0x140e27bc0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_Modifiers {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1516,7 +1516,7 @@ void Array::BSTArray_SetAllocSize_Modifiers(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_Modifiers
 
-// @f4 0x140e27c00
+// @f4 0x140e27c00  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1551,7 +1551,7 @@ bool BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize(PointerA
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140e27c90
+// @f4 0x140e27c90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* a, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* a, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1635,7 +1635,7 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142aa7cc0
+// @f4 0x142aa7cc0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorValueStorage();
 void atexit_atonexit(void (*cleanup)());
 

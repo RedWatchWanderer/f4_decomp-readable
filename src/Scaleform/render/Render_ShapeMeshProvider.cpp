@@ -10,7 +10,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x1421d0580
+// @f4 0x1421d0580  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -24,7 +24,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider
 
-// @f4 0x1421d0f60
+// @f4 0x1421d0f60  Scaleform/render/render_boundbox.h:616
 namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokes {
 namespace Scaleform { namespace Render {
 
@@ -82,7 +82,7 @@ template Rect<float> ComputeBoundsFillAndStrokes<Matrix2x4<float> >(const ShapeD
 } }
 }   // namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokes
 
-// @f4 0x1421d1000
+// @f4 0x1421d1000  Scaleform/render/render_boundbox.h:314
 namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokesSimplified {
 struct ShapeDataInterface;
 struct Object2;
@@ -126,7 +126,7 @@ void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface*
 }
 }   // namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokesSimplified
 
-// @f4 0x1421d1230
+// @f4 0x1421d1230  Scaleform/render/render_boundbox.h:339
 namespace ns_Scaleform_Render_ComputeBoundsRoundStrokeSorter {
 // src: PC_PDB_2019 0x1421d1230 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, base classes, template arguments)
@@ -455,7 +455,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ComputeBoundsRoundStrokeSorter
 
-// @f4 0x1421d2860
+// @f4 0x1421d2860  Scaleform/render/render_boundbox.h:88
 namespace ns_Scaleform_Render_ExpandBoundsToPath_Scaleform_Render_Matrix2x4_float {
 // src: PC_PDB_2019 0x1421d2860 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, base classes, template arguments)
@@ -757,7 +757,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ExpandBoundsToPath_Scaleform_Render_Matrix2x4_float
 
-// @f4 0x1421d3f20
+// @f4 0x1421d3f20  Scaleform/render/Render_HitTest.h:484
 namespace ns_Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase {
 struct ShapeDataInterface
 {
@@ -788,7 +788,7 @@ bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(Sha
 }
 }   // namespace ns_Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d43d0
+// @f4 0x1421d43d0  Scaleform/render/Render_HitTest.h:266
 namespace ns_Scaleform_Render_HitTestRoundJoinStroke_Scaleform_Render_TransformerBase {
 namespace Scaleform {
 namespace Render {
@@ -882,7 +882,7 @@ bool HitTestRoundJoinStroke<TransformerBase>(
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_HitTestRoundJoinStroke_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d4ec0
+// @f4 0x1421d4ec0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -894,7 +894,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destinatio
     return destination;
 }
 
-// @f4 0x1421d4f10
+// @f4 0x1421d4f10  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -907,7 +907,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot,
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor
 
-// @f4 0x1421d4f60
+// @f4 0x1421d4f60  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_2(ObjectSlot* destination, ObjectSlot* source)
@@ -919,7 +919,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
     return destination;
 }
 
-// @f4 0x1421d4fa0
+// @f4 0x1421d4fa0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -932,7 +932,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3
 
-// @f4 0x1421d51b0
+// @f4 0x1421d51b0  Scaleform/render/Render_ShapeMeshProvider.cpp:34
 namespace ns_Scaleform_Render_MorphInterpolator_ctor {
 struct MorphInterpolator;
 struct ShapePosInfo;
@@ -1081,7 +1081,7 @@ StrokeStyleType* Scaleform_Render_StrokeStyleType_ctor(StrokeStyleType* destinat
 }
 }   // namespace ns_Scaleform_Render_StrokeStyleType_ctor
 
-// @f4 0x1421d57b0
+// @f4 0x1421d57b0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_dtor {
 struct MemoryHeap
 {
@@ -1141,7 +1141,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_dtor(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_dtor
 
-// @f4 0x1421d5810
+// @f4 0x1421d5810  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_dtor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1191,7 +1191,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_dtor(ArrayStaticBuffPOD* con
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_dtor
 
-// @f4 0x1421d5870
+// @f4 0x1421d5870  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput {
 struct Object
 {
@@ -1240,7 +1240,7 @@ void Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_VertexOutput
 
-// @f4 0x1421d58d0
+// @f4 0x1421d58d0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_ShapeMeshProvider {
 struct MemoryHeap
 {
@@ -1307,7 +1307,7 @@ void Scaleform_Render_ShapeDataFloatTempl_dtor_ArrayLH_POD(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_dtor_ArrayLH_POD
 
-// @f4 0x1421d5a20
+// @f4 0x1421d5a20  Scaleform/render/Render_MeshKey.h:148
 namespace ns_Scaleform_Render_MeshProvider_KeySupport_dtor {
 extern uint8_t Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
 extern uint8_t Scaleform_Render_MeshProvider_KeySupport_vftable;
@@ -1411,7 +1411,7 @@ void Scaleform_Render_Scale9GridTess_dtor(Scale9GridTess* object)
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_dtor
 
-// @f4 0x1421d5bc0
+// @f4 0x1421d5bc0  Scaleform/render/Render_ShapeMeshProvider.h:114
 namespace ns_Scaleform_Render_ShapeMeshProvider_dtor {
 struct ShapeMeshProvider;
 struct MemoryHeap;
@@ -1480,7 +1480,7 @@ void Scaleform_Render_ShapeMeshProvider_dtor(ShapeMeshProvider* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_dtor
 
-// @f4 0x1421d5c70
+// @f4 0x1421d5c70  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_operator_assign {
 // src: PC_PDB_2019 0x1421d5c70
 namespace Scaleform
@@ -1510,7 +1510,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_operator_assign
 
-// @f4 0x1421d5cb0
+// @f4 0x1421d5cb0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Scale9GridInfo_operator_assign {
 // src: PC_PDB_2019 0x1421d5cb0
 namespace Scaleform
@@ -1540,7 +1540,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Scale9GridInfo_operator_assign
 
-// @f4 0x1421d5cf0
+// @f4 0x1421d5cf0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_operator_assign {
 struct Object;
 
@@ -2099,12 +2099,12 @@ void* Scaleform_Render_TransformerBase_scalar_deleting_dtor(TransformerBase* apA
 }
 }   // namespace ns_Scaleform_Render_TransformerBase_scalar_deleting_dtor
 
-// @f4 0x1421d62a0
+// @f4 0x1421d62a0  Scaleform/render/Render_Primitive.h:177
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_MeshProvider_AddRef() {
 }
 
-// @f4 0x1421d62b0
+// @f4 0x1421d62b0  Scaleform/render/Render_Primitive.h:241
 namespace ns_Scaleform_Render_MeshProvider_RCImpl_AddRef {
 namespace Scaleform {
 
@@ -2141,7 +2141,7 @@ void MeshProvider_RCImpl::AddRef() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshProvider_RCImpl_AddRef
 
-// @f4 0x1421d62c0
+// @f4 0x1421d62c0  Scaleform/render/Render_ShapeMeshProvider.cpp:192
 namespace ns_Scaleform_Render_ShapeMeshProvider_AttachShape {
 struct ShapeMeshProvider;
 struct MemoryHeap;
@@ -2221,7 +2221,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_AttachShape
 
-// @f4 0x1421d6370
+// @f4 0x1421d6370  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_uchar_AllocatorLH_POD {
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(void* self, void* arg, uint64_t flags);
 
@@ -2240,7 +2240,7 @@ void Scaleform_ArrayBase_Clear_uchar_AllocatorLH_POD(Container* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_uchar_AllocatorLH_POD
 
-// @f4 0x1421d63c0
+// @f4 0x1421d63c0  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_uint {
 struct MemoryHeap
 {
@@ -2285,7 +2285,7 @@ void Scaleform_ArrayBase_Clear_uint(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_uint
 
-// @f4 0x1421d6420
+// @f4 0x1421d6420  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_ShapeMeshProvider {
 struct MemoryHeap
 {
@@ -2330,7 +2330,7 @@ void Scaleform_ArrayBase_Clear_ShapeMeshProvider(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ShapeMeshProvider
 
-// @f4 0x1421d64a0
+// @f4 0x1421d64a0  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear {
 struct Object;
 struct MemoryHeap;
@@ -2378,7 +2378,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_Clear
 
-// @f4 0x1421d6500
+// @f4 0x1421d6500  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_Clear {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2428,7 +2428,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_Clear(ArrayStaticBuffPOD* co
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_Clear
 
-// @f4 0x1421d6560
+// @f4 0x1421d6560  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput {
 struct Object
 {
@@ -2477,7 +2477,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_VertexOutput
 
-// @f4 0x1421d65c0
+// @f4 0x1421d65c0  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider {
 struct Object;
 struct MemoryHeap;
@@ -2525,7 +2525,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_ShapeMeshProvider
 
-// @f4 0x1421d6620
+// @f4 0x1421d6620  Scaleform/render/render_shapedatafloat.h:70
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_Clear {
 namespace Scaleform {
 
@@ -2607,7 +2607,7 @@ void ShapeDataFloatTempl<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >::Cl
 }}
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_Clear
 
-// @f4 0x1421d66a0
+// @f4 0x1421d66a0  Scaleform/render/render_tessgen.h:67
 namespace ns_Scaleform_Render_MeshGenerator_Clear {
 struct MeshGenerator;
 struct Tessellator;
@@ -2688,7 +2688,7 @@ void MeshGenerator::Clear()
 }
 }   // namespace ns_Scaleform_Render_MeshGenerator_Clear
 
-// @f4 0x1421d6720
+// @f4 0x1421d6720  Scaleform/render/render_containers.h:1346
 namespace ns_Scaleform_Render_BitSet_Clr {
 struct LocalBitSet;
 
@@ -2709,7 +2709,7 @@ void BitSet::Clr(uint32_t bit)
 }
 }   // namespace ns_Scaleform_Render_BitSet_Clr
 
-// @f4 0x1421d68f0
+// @f4 0x1421d68f0  Scaleform/render/render_math2d.h:456
 namespace ns_Scaleform_Render_Math2D_CubicCurveExtremum {
 // src: PC_PDB_2019 0x1421d68f0 (function name)
 // src: PDB 1.10.155 (parameter names)
@@ -2760,7 +2760,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Math2D_CubicCurveExtremum
 
-// @f4 0x1421d6a20
+// @f4 0x1421d6a20  Scaleform/render/render_shapedatafloat.h:156
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_CubicTo {
 struct ArrayData
 {
@@ -2832,7 +2832,7 @@ reserveDone:
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_CubicTo
 
-// @f4 0x1421d6b50
+// @f4 0x1421d6b50  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_StrokeStyleType_Destruct {
 // StrokeStyleType and the pointer template live in Scaleform/Render/Render_ShapeMeshProvider.h.
 
@@ -2897,7 +2897,7 @@ void Scaleform::ConstructorMov<Scaleform::Render::StrokeStyleType>::Destruct(
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_StrokeStyleType_Destruct
 
-// @f4 0x1421d6ba0
+// @f4 0x1421d6ba0  Scaleform/render/render_shapedatafloat.h:177
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_EndPath_ArrayLH_POD {
 struct Object {
     uint8_t* data;
@@ -2938,7 +2938,7 @@ void Scaleform_Render_ShapeDataFloatTempl_EndPath_ArrayLH_POD(Owner* owner)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_EndPath_ArrayLH_POD
 
-// @f4 0x1421d6c20
+// @f4 0x1421d6c20  Scaleform/render/render_shapedatafloat.h:185
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_EndShape_ArrayLH_POD {
 extern "C" void Scaleform_Render_ShapeDataFloatTempl_EndPath_ArrayLH_POD(void* self);
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(void* array, void* oldData, unsigned __int64 capacity);
@@ -2991,7 +2991,7 @@ void Scaleform_Render_ShapeDataFloatTempl_EndShape_ArrayLH_POD(Shape* self)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_EndShape_ArrayLH_POD
 
-// @f4 0x1421d6cb0
+// @f4 0x1421d6cb0  Scaleform/render/Render_Primitive.h:192
 namespace ns_Scaleform_Render_MeshProvider_GetBounds {
 struct Object;
 
@@ -3010,7 +3010,7 @@ Object* Scaleform_Render_MeshProvider_GetBounds(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_Scaleform_Render_MeshProvider_GetBounds
 
-// @f4 0x1421d6fa0
+// @f4 0x1421d6fa0  Scaleform/render/Render_Primitive.h:197
 namespace ns_Scaleform_Render_MeshProvider_GetCorrectBounds {
 struct Object;
 
@@ -3029,7 +3029,7 @@ Object* Scaleform_Render_MeshProvider_GetCorrectBounds(void* apArg1, Object* apA
 }
 }   // namespace ns_Scaleform_Render_MeshProvider_GetCorrectBounds
 
-// @f4 0x1421d73d0
+// @f4 0x1421d73d0  Scaleform/render/Render_Primitive.h:216
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -3040,7 +3040,7 @@ int BGSActionData::Scaleform_Render_MeshProvider_GetFillCount() {
     return 0;
 }
 
-// @f4 0x1421d73e0
+// @f4 0x1421d73e0  Scaleform/render/Render_ShapeMeshProvider.cpp:1659
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillCount {
 struct MeshKeyManager {
     uint32_t unk00;
@@ -3063,12 +3063,12 @@ uint32_t Scaleform_Render_ShapeMeshProvider_GetFillCount(ShapeMeshProvider* cont
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillCount
 
-// @f4 0x1421d73f0
+// @f4 0x1421d73f0  Scaleform/render/Render_Primitive.h:220
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_MeshProvider_GetFillData() {
 }
 
-// @f4 0x1421d7400
+// @f4 0x1421d7400  Scaleform/render/Render_ShapeMeshProvider.cpp:1668
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillData {
 namespace Scaleform {
 namespace Render {
@@ -3215,12 +3215,12 @@ void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigne
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillData
 
-// @f4 0x1421d7570
+// @f4 0x1421d7570  Scaleform/render/Render_Primitive.h:225
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_MeshProvider_GetFillMatrix() {
 }
 
-// @f4 0x1421d7920
+// @f4 0x1421d7920  Scaleform/render/render_shapedatafloat.h:202
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3252,7 +3252,7 @@ void Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD(const ShapeDa
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetFillStyle_ArrayLH_POD
 
-// @f4 0x1421d7970
+// @f4 0x1421d7970  Scaleform/render/Render_ShapeMeshProvider.cpp:50
 namespace ns_Scaleform_Render_MorphInterpolator_GetFillStyle {
 struct ShapeDataInterface
 {
@@ -3332,7 +3332,7 @@ void Scaleform_Render_MorphInterpolator_GetFillStyle(MorphInterpolator* context,
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetFillStyle
 
-// @f4 0x1421d7a20
+// @f4 0x1421d7a20  Scaleform/render/Render_ShapeMeshProvider.cpp:723
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyle {
 struct FillStyleType;
 
@@ -3402,7 +3402,7 @@ void ShapeMeshProvider::GetFillStyle(unsigned int idx, FillStyleType* f1, float 
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyle
 
-// @f4 0x1421d7ad0
+// @f4 0x1421d7ad0  Scaleform/render/render_shapedatafloat.h:200
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetFillStyleCount_ArrayLH_POD {
 struct Obj
 {
@@ -3417,7 +3417,7 @@ int Obj::Scaleform_Render_ShapeDataFloatTempl_GetFillStyleCount_ArrayLH_POD()
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetFillStyleCount_ArrayLH_POD
 
-// @f4 0x1421d7ae0
+// @f4 0x1421d7ae0  Scaleform/render/Render_ShapeMeshProvider.cpp:38
 namespace ns_Scaleform_Render_MorphInterpolator_GetFillStyleCount {
 struct MorphInterpolator;
 struct ShapeDataInterface;
@@ -3442,7 +3442,7 @@ void Scaleform_Render_MorphInterpolator_GetFillStyleCount(MorphInterpolator* apA
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetFillStyleCount
 
-// @f4 0x1421d7af0
+// @f4 0x1421d7af0  Scaleform/render/Render_ShapeMeshProvider.h:145
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyleCount {
 struct ShapeMeshProvider;
 struct ShapeDataInterface;
@@ -3468,7 +3468,7 @@ void ShapeMeshProvider::GetFillStyleCount()
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillStyleCount
 
-// @f4 0x1421d7b00
+// @f4 0x1421d7b00  Scaleform/render/Render_Primitive.h:189
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
@@ -3478,7 +3478,7 @@ uint64_t Scaleform_Render_MeshProvider_GetIdentityBounds(int64_t *argument1,uint
   return argument2;
 }
 
-// @f4 0x1421d7b20
+// @f4 0x1421d7b20  Scaleform/render/Render_ShapeMeshProvider.h:123
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetIdentityBounds {
 struct Object;
 struct Object2;
@@ -3511,7 +3511,7 @@ Object2* Scaleform_Render_ShapeMeshProvider_GetIdentityBounds(Object* apArg1, Ob
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetIdentityBounds
 
-// @f4 0x1421d7b40
+// @f4 0x1421d7b40  Scaleform/render/Render_Scale9Grid.h:121
 namespace ns_Scaleform_Render_Scale9GridTess_GetIndexCount {
 namespace Scaleform
 {
@@ -3544,7 +3544,7 @@ unsigned int Scale9GridTess::GetIndexCount() const // src: PC_PDB_2019 0x1421d7b
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetIndexCount
 
-// @f4 0x1421d7b50
+// @f4 0x1421d7b50  Scaleform/render/Render_Scale9Grid.h:122
 namespace ns_Scaleform_Render_Scale9GridTess_GetIndices {
 struct Scale9GridTess;
 
@@ -3562,7 +3562,7 @@ void* Scale9GridTess::GetIndices()
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetIndices
 
-// @f4 0x1421d7b60
+// @f4 0x1421d7b60  Scaleform/render/Render_Matrix2x4.h:520
 namespace ns_Scaleform_Render_Matrix2x4_float_GetInverse {
 void Scaleform_Render_Matrix2x4_float_SetInverse(void* self, void* arg);
 
@@ -3587,14 +3587,14 @@ Transform* Scaleform_Render_Matrix2x4_float_GetInverse(void* arg, Transform* sel
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_GetInverse
 
-// @f4 0x1421d7bb0
+// @f4 0x1421d7bb0  Scaleform/render/Render_Primitive.h:207
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_MeshProvider_GetLayerCount()
 {
     return 1;
 }
 
-// @f4 0x1421d7bc0
+// @f4 0x1421d7bc0  Scaleform/render/Render_ShapeMeshProvider.h:137
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetLayerCount {
 struct ShapeMeshProvider
 {
@@ -3608,7 +3608,7 @@ int Scaleform_Render_ShapeMeshProvider_GetLayerCount(ShapeMeshProvider* p)
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetLayerCount
 
-// @f4 0x1421d7bd0
+// @f4 0x1421d7bd0  Scaleform/render/Render_ShapeMeshProvider.h:151
 struct Table {
     uint64_t unk00;
     uint64_t unk08;
@@ -3624,7 +3624,7 @@ uint32_t Scaleform_Render_ShapeMeshProvider_GetLayerStartPos(Table* table, uint3
     return table->rows[scaled];
 }
 
-// @f4 0x1421d7be0
+// @f4 0x1421d7be0  Scaleform/render/Render_ShapeMeshProvider.h:150
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetLayerStroke {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3650,7 +3650,7 @@ unsigned int Scaleform::Render::ShapeMeshProvider::GetLayerStroke(unsigned int d
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetLayerStroke
 
-// @f4 0x1421d7bf0
+// @f4 0x1421d7bf0  Scaleform/render/render_containers.h:129
 namespace ns_Scaleform_Render_LinearHeap_GetMemoryHeap {
 struct LinearHeap
 {
@@ -3664,7 +3664,7 @@ void* LinearHeap::Scaleform_Render_LinearHeap_GetMemoryHeap()
 }
 }   // namespace ns_Scaleform_Render_LinearHeap_GetMemoryHeap
 
-// @f4 0x1421d7c00
+// @f4 0x1421d7c00  Scaleform/render/Renderer2DImpl.h:86
 struct Renderer2DImpl
 {
     char pad[88];
@@ -3677,7 +3677,7 @@ void* Renderer2DImpl::GetMeshGen()
     return &f;
 }
 
-// @f4 0x1421d7c10
+// @f4 0x1421d7c10  Scaleform/render/Render_Primitive.h:288
 namespace ns_Scaleform_Render_MeshBase_GetMorphRatio {
 struct MeshBase;
 
@@ -3695,13 +3695,13 @@ float MeshBase::GetMorphRatio()
 }
 }   // namespace ns_Scaleform_Render_MeshBase_GetMorphRatio
 
-// @f4 0x1421d7c20
+// @f4 0x1421d7c20  Scaleform/render/render_tessdefs.h:142
 uint64_t Scaleform_Render_VertexPath_GetNumVertices(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1421d7c30
+// @f4 0x1421d7c30  Scaleform/render/Render_Stroker.h:385
 namespace ns_Scaleform_Render_StrokeSorter_GetPathCount {
 // src: PC_PDB_2019 0x1421d7c30
 
@@ -3737,7 +3737,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_GetPathCount
 
-// @f4 0x1421d7c40
+// @f4 0x1421d7c40  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_GetPtr {
 struct Obj
 {
@@ -3751,7 +3751,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_ComplexFill_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_GetPtr
 
-// @f4 0x1421d7c50
+// @f4 0x1421d7c50  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_DashArray_GetPtr {
 struct Obj
 {
@@ -3765,7 +3765,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_DashArray_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DashArray_GetPtr
 
-// @f4 0x1421d7c60
+// @f4 0x1421d7c60  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_GetPtr {
 struct Obj
 {
@@ -3779,7 +3779,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_MorphShapeData_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_GetPtr
 
-// @f4 0x1421d7c70
+// @f4 0x1421d7c70  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_GetPtr {
 struct Obj
 {
@@ -3793,7 +3793,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_GradientData_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_GetPtr
 
-// @f4 0x1421d7c80
+// @f4 0x1421d7c80  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_GetPtr {
 struct Obj
 {
@@ -3807,7 +3807,7 @@ void* Obj::Scaleform_Ptr_Scaleform_Render_Image_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_GetPtr
 
-// @f4 0x1421d7c90
+// @f4 0x1421d7c90  Scaleform/render/Render_Primitive.h:286
 namespace ns_Scaleform_Render_MeshBase_GetRenderer {
 struct MeshBase
 {
@@ -3822,7 +3822,7 @@ __int64 MeshBase::GetRenderer()
 }
 }   // namespace ns_Scaleform_Render_MeshBase_GetRenderer
 
-// @f4 0x1421d7ca0
+// @f4 0x1421d7ca0  Scaleform/render/Render_Primitive.h:292
 struct Record
 {
     unsigned __int64 unk00;
@@ -3844,7 +3844,7 @@ unsigned __int64 Scaleform_Render_MeshBase_GetScale9Grid(const Record* record)
     return record->value;
 }
 
-// @f4 0x1421d7cb0
+// @f4 0x1421d7cb0  Scaleform/render/Render_Matrix2x4.h:1021
 namespace ns_Scaleform_Render_Matrix2x4_float_GetScale {
 struct Object;
 
@@ -3865,7 +3865,7 @@ void Scaleform_Render_Matrix2x4_float_GetScale(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_GetScale
 
-// @f4 0x1421d7d00
+// @f4 0x1421d7d00  Scaleform/render/Render_ShapeMeshProvider.h:58
 namespace ns_Scaleform_Render_TransformerWrapper_GetScale_Scale9GridInfo {
 struct Object;
 
@@ -3883,7 +3883,7 @@ void Scaleform_Render_TransformerWrapper_GetScale_Scale9GridInfo(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetScale_Scale9GridInfo
 
-// @f4 0x1421d7d10
+// @f4 0x1421d7d10  Scaleform/render/Render_ShapeMeshProvider.h:58
 namespace ns_Scaleform_Render_TransformerWrapper_GetScale_Matrix2x4 {
 struct Object;
 struct Object2;
@@ -3911,7 +3911,7 @@ void Scaleform_Render_TransformerWrapper_GetScale_Matrix2x4(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetScale_Matrix2x4
 
-// @f4 0x1421d7d60
+// @f4 0x1421d7d60  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorLH_POD {
 class EnchantmentItem;
 
@@ -3934,7 +3934,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ucha
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_uchar_AllocatorLH_POD
 
-// @f4 0x1421d7d70
+// @f4 0x1421d7d70  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_uint {
 class EnchantmentItem;
 
@@ -3957,7 +3957,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_uint
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_uint
 
-// @f4 0x1421d7d80
+// @f4 0x1421d7d80  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_ShapeMeshProvider {
 class EnchantmentItem;
 
@@ -3980,7 +3980,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Shap
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_ShapeMeshProvider
 
-// @f4 0x1421d7d90
+// @f4 0x1421d7d90  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokeSorter_PathType {
 class EnchantmentItem;
 
@@ -4003,7 +4003,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_ArrayPaged_GetS
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_StrokeSorter_PathType
 
-// @f4 0x1421d7da0
+// @f4 0x1421d7da0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_SrcVertexType {
 class EnchantmentItem;
 
@@ -4026,7 +4026,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_ArrayPaged_GetS
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Tessellator_SrcVertexType
 
-// @f4 0x1421d7db0
+// @f4 0x1421d7db0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_GetSize {
 class EnchantmentItem;
 
@@ -4049,7 +4049,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_ArrayPaged_Scal
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_GetSize
 
-// @f4 0x1421d7dc0
+// @f4 0x1421d7dc0  Scaleform/kernel/sf_arraystaticbuff.h:74
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_GetSize {
 class EnchantmentItem;
 
@@ -4072,7 +4072,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayStaticBuffPOD_uns
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_GetSize
 
-// @f4 0x1421d7dd0
+// @f4 0x1421d7dd0  Scaleform/kernel/sf_arraystaticbuff.h:74
 namespace ns_Scaleform_ArrayStaticBuffPOD_GetSize_VertexOutput {
 class EnchantmentItem;
 
@@ -4095,7 +4095,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayStaticBuffPOD_Get
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_GetSize_VertexOutput
 
-// @f4 0x1421d7de0
+// @f4 0x1421d7de0  Scaleform/kernel/sf_arraystaticbuff.h:74
 namespace ns_Scaleform_ArrayStaticBuffPOD_GetSize_ShapeMeshProvider {
 class EnchantmentItem;
 
@@ -4118,7 +4118,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayStaticBuffPOD_Get
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_GetSize_ShapeMeshProvider
 
-// @f4 0x1421d7df0
+// @f4 0x1421d7df0  Scaleform/render/Render_Tessellator.h:298
 struct Tessellator
 {
     char pad[120];
@@ -4131,7 +4131,7 @@ int Tessellator::GetSrcVertexCount()
     return f;
 }
 
-// @f4 0x1421d7e00
+// @f4 0x1421d7e00  Scaleform/render/render_shapedatafloat.h:204
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStartingPos_ArrayLH_POD {
 struct Obj
 {
@@ -4146,7 +4146,7 @@ int Obj::Scaleform_Render_ShapeDataFloatTempl_GetStartingPos_ArrayLH_POD()
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStartingPos_ArrayLH_POD
 
-// @f4 0x1421d7ec0
+// @f4 0x1421d7ec0  Scaleform/render/render_shapedatafloat.h:203
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStrokeStyle_ArrayLH_POD {
 // src: PC_PDB_2019 0x1421d7ec0
 // Scaleform::Render::ShapeDataFloatTempl<
@@ -4223,7 +4223,7 @@ void ShapeDataFloatTempl<T>::GetStrokeStyle(unsigned int idx, StrokeStyleType* p
 template void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const;
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStrokeStyle_ArrayLH_POD
 
-// @f4 0x1421d80a0
+// @f4 0x1421d80a0  Scaleform/render/render_shapedatafloat.h:201
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStrokeStyleCount_ArrayLH_POD {
 struct Obj
 {
@@ -4238,7 +4238,7 @@ int Obj::Scaleform_Render_ShapeDataFloatTempl_GetStrokeStyleCount_ArrayLH_POD()
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_GetStrokeStyleCount_ArrayLH_POD
 
-// @f4 0x1421d80b0
+// @f4 0x1421d80b0  Scaleform/render/Render_ShapeMeshProvider.cpp:44
 namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyleCount {
 struct MorphInterpolator;
 struct ShapeDataInterface;
@@ -4264,7 +4264,7 @@ void Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* a
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyleCount
 
-// @f4 0x1421d80c0
+// @f4 0x1421d80c0  Scaleform/render/Render_ShapeMeshProvider.h:146
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount {
 struct ShapeMeshProvider;
 struct ShapeDataInterface;
@@ -4291,7 +4291,7 @@ void ShapeMeshProvider::GetStrokeStyleCount()
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 
-// @f4 0x1421d80d0
+// @f4 0x1421d80d0  Scaleform/render/Render_ShapeMeshProvider.h:154
 uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t self,uint64_t drawLayer,int fillIdx)
 {
   return *(uint32_t *)
@@ -4301,7 +4301,7 @@ uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t self,uint6
                 fillIdx) * 4);
 }
 
-// @f4 0x1421d80f0
+// @f4 0x1421d80f0  Scaleform/render/Render_Stroker.h:400
 namespace ns_Scaleform_Render_StrokeSorter_GetVertex {
 namespace Scaleform {
 namespace Render {
@@ -4359,14 +4359,14 @@ const StrokeSorter::VertexType& StrokeSorter::GetVertex(unsigned int pathIdx,
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_GetVertex
 
-// @f4 0x1421d8140
+// @f4 0x1421d8140  Scaleform/render/render_tessdefs.h:143
 int64_t Scaleform_Render_VertexPath_GetVertex(int64_t self,uint32_t idx)
 {
   return *(int64_t *)(*(int64_t *)(self + 0x28) + (uint64_t)(idx >> 4) * 8) +
          (uint64_t)(idx & 0xf) * 8;
 }
 
-// @f4 0x1421d8160
+// @f4 0x1421d8160  Scaleform/render/Render_Scale9Grid.h:119
 namespace ns_Scaleform_Render_Scale9GridTess_GetVertexCount {
 // src: PC_PDB_2019 0x1421d8160
 
@@ -4394,14 +4394,14 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetVertexCount
 
-// @f4 0x1421d8170
+// @f4 0x1421d8170  Scaleform/render/Render_Stroker.h:395
 uint32_t Scaleform_Render_StrokeSorter_GetVertexCount_uint(int64_t self,uint32_t pathIdx)
 {
   return *(uint32_t *)(*(int64_t *)(*(int64_t *)(self + 0xc0) + (uint64_t)(pathIdx >> 4) * 8) + 4
                   + (uint64_t)(pathIdx & 0xf) * 8) & 0xfffffff;
 }
 
-// @f4 0x1421d81a0
+// @f4 0x1421d81a0  Scaleform/render/Render_Scale9Grid.h:120
 namespace ns_Scaleform_Render_Scale9GridTess_GetVertices {
 // src: PC_PDB_2019 0x1421d81a0
 
@@ -4436,7 +4436,7 @@ Image9GridVertex* Scale9GridTess::GetVertices()
 } }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetVertices
 
-// @f4 0x1421d81b0
+// @f4 0x1421d81b0  Scaleform/render/Render_Primitive.h:287
 namespace ns_Scaleform_Render_MeshBase_GetViewMatrix {
 namespace Scaleform { namespace Render {
 template<class T> class Matrix2x4 { public: T data[2][4]; };
@@ -4446,7 +4446,7 @@ const Matrix2x4<float>& MeshBase::GetViewMatrix() const { return ViewMatrix; }
 } }
 }   // namespace ns_Scaleform_Render_MeshBase_GetViewMatrix
 
-// @f4 0x1421d81c0
+// @f4 0x1421d81c0  Scaleform/render/Render_Image.h:1837
 namespace ns_Scaleform_Render_ImageFillMode_GetWrapMode {
 // src: PC_PDB_2019 0x1421d81c0
 
@@ -4477,7 +4477,7 @@ WrapMode ImageFillMode::GetWrapMode() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ImageFillMode_GetWrapMode
 
-// @f4 0x1421d81d0
+// @f4 0x1421d81d0  Scaleform/render/Render_ShapeMeshProvider.h:59
 namespace ns_Scaleform_Render_TransformerWrapper_GetXScale_Scale9GridInfo {
 struct Object;
 
@@ -4495,7 +4495,7 @@ void Scaleform_Render_TransformerWrapper_GetXScale_Scale9GridInfo(Object* apArg1
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetXScale_Scale9GridInfo
 
-// @f4 0x1421d81e0
+// @f4 0x1421d81e0  Scaleform/render/Render_ShapeMeshProvider.h:59
 namespace ns_Scaleform_Render_TransformerWrapper_GetXScale_Matrix2x4 {
 struct Vec2Holder
 {
@@ -4519,7 +4519,7 @@ float Scaleform_Render_TransformerWrapper_GetXScale_Matrix2x4(Holder* holder)
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetXScale_Matrix2x4
 
-// @f4 0x1421d8200
+// @f4 0x1421d8200  Scaleform/render/Render_ShapeMeshProvider.h:60
 namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Scale9GridInfo {
 struct Object;
 
@@ -4537,7 +4537,7 @@ void Scaleform_Render_TransformerWrapper_GetYScale_Scale9GridInfo(Object* apArg1
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Scale9GridInfo
 
-// @f4 0x1421d8210
+// @f4 0x1421d8210  Scaleform/render/Render_ShapeMeshProvider.h:60
 namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4 {
 struct Vec2Holder
 {
@@ -4562,14 +4562,14 @@ float Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4(Holder* holder)
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4
 
-// @f4 0x1421d8230
+// @f4 0x1421d8230  Scaleform/render/Render_Primitive.h:203
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_MeshProvider_HitTestShape()
 {
     return false;
 }
 
-// @f4 0x1421d8240
+// @f4 0x1421d8240  Scaleform/render/Render_ShapeMeshProvider.cpp:1843
 namespace ns_Scaleform_Render_ShapeMeshProvider_HitTestShape_Scale9GridInfo {
 extern float real_3f800000;
 extern uint64_t Scaleform_Render_TransformerWrapper_vftable_Matrix2x4;
@@ -4711,7 +4711,7 @@ bool ShapeMeshProvider::HitTestShape(void* m, float x, float y,
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_HitTestShape_Scale9GridInfo
 
-// @f4 0x1421d83f0
+// @f4 0x1421d83f0  Scaleform/render/Render_ShapeMeshProvider.h:130
 namespace ns_Scaleform_Render_ShapeMeshProvider_HitTestShape {
 namespace Scaleform { namespace Render
 {
@@ -4770,7 +4770,7 @@ namespace Scaleform { namespace Render
 } }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_HitTestShape
 
-// @f4 0x1421d8430
+// @f4 0x1421d8430  Scaleform/render/Render_Matrix2x4.h:711
 namespace ns_Scaleform_Render_Matrix2x4_float_IsFreeRotation {
 namespace Scaleform {
 namespace Render {
@@ -4810,28 +4810,28 @@ bool Matrix2x4<float>::IsFreeRotation(float epsilon) const
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_IsFreeRotation
 
-// @f4 0x1421d8490
+// @f4 0x1421d8490  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_StrokeStyleType_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1421d84a0
+// @f4 0x1421d84a0  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_IsMovable_Render()
 {
     return true;
 }
 
-// @f4 0x1421d84b0
+// @f4 0x1421d84b0  Scaleform/render/Render_Primitive.h:231
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_Render_MeshProvider_IsValid()
 {
     return true;
 }
 
-// @f4 0x1421d84c0
+// @f4 0x1421d84c0  Scaleform/render/render_shapedatafloat.h:132
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_ArrayLH_POD {
 struct ArrayData
 {
@@ -4900,7 +4900,7 @@ reserveDone:
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_ArrayLH_POD
 
-// @f4 0x1421d8580
+// @f4 0x1421d8580  Scaleform/kernel/SF_Log.h:200
 struct LogInfo
 {
     uint32_t unknown000;
@@ -4921,7 +4921,7 @@ void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
     object->unknown008(&info, format, args);
 }
 
-// @f4 0x1421d85c0
+// @f4 0x1421d85c0  Scaleform/render/render_shapedatafloat.h:120
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_ArrayLH_POD {
 // src: PC_PDB_2019 0x1421d85c0 (function name)
 // src: PDB 1.10.155 (class, struct and member names and layouts of the stand-in types; the gaps are named by offset)
@@ -5061,17 +5061,17 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_ArrayLH_POD
 
-// @f4 0x1421d8680
+// @f4 0x1421d8680  Scaleform/render/Render_Primitive.h:184
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_MeshProvider_OnEvict() {
 }
 
-// @f4 0x1421d8690
+// @f4 0x1421d8690  Scaleform/render/Render_ShapeMeshProvider.h:122
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ShapeMeshProvider_OnEvict() {
 }
 
-// @f4 0x1421d86a0
+// @f4 0x1421d86a0  Scaleform/render/render_math2d.h:430
 namespace ns_Scaleform_Render_Math2D_PointOnCubicCurve {
 namespace Scaleform
 {
@@ -5103,7 +5103,7 @@ void Scaleform::Render::Math2D::PointOnCubicCurve(float x1, float y1, float x2, 
 }
 }   // namespace ns_Scaleform_Render_Math2D_PointOnCubicCurve
 
-// @f4 0x1421d87d0
+// @f4 0x1421d87d0  Scaleform/render/render_math2d.h:414
 namespace ns_Scaleform_Render_Math2D_PointOnQuadCurve {
 namespace Scaleform { namespace Render { namespace Math2D {
     void PointOnQuadCurve(float, float, float, float, float, float, float, float*, float*);
@@ -5123,7 +5123,7 @@ void Scaleform::Render::Math2D::PointOnQuadCurve(float x1, float y1, float x2, f
 }
 }   // namespace ns_Scaleform_Render_Math2D_PointOnQuadCurve
 
-// @f4 0x1421d8860
+// @f4 0x1421d8860  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_uchar_AllocatorLH_POD {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -5179,7 +5179,7 @@ void ArrayBase<UByteData>::PushBack(const unsigned char& val) {
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_uchar_AllocatorLH_POD
 
-// @f4 0x1421d88d0
+// @f4 0x1421d88d0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_uint_AllocatorLH_POD {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -5313,7 +5313,7 @@ void ArrayBase<ArrayData<unsigned int, AllocatorLH_POD<unsigned int, 2>, ArrayDe
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_uint_AllocatorLH_POD
 
-// @f4 0x1421d8950
+// @f4 0x1421d8950  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_uchar_AllocatorLH_POD {
 namespace Scaleform
 {
@@ -5386,7 +5386,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_uchar_AllocatorLH_POD
 
-// @f4 0x1421d89c0
+// @f4 0x1421d89c0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_uint_AllocatorLH_POD {
 namespace Scaleform
 {
@@ -5459,7 +5459,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_uint_AllocatorLH_POD
 
-// @f4 0x1421d8a30
+// @f4 0x1421d8a30  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ShapeMeshProvider {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -5609,7 +5609,7 @@ void ArrayData<Scaleform::Render::ShapeMeshProvider::DrawLayerType, AllocatorLH_
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ShapeMeshProvider
 
-// @f4 0x1421d8ac0
+// @f4 0x1421d8ac0  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_PushBack {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -5661,7 +5661,7 @@ void ArrayStaticBuffPOD::PushBack(const uint32_t& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_int_16_2_PushBack
 
-// @f4 0x1421d8bf0
+// @f4 0x1421d8bf0  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_VertexOutput {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -5714,7 +5714,7 @@ void ArrayStaticBuffPOD::PushBack(const Fill& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_VertexOutput
 
-// @f4 0x1421d8d70
+// @f4 0x1421d8d70  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_ShapeMeshProvider {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -5768,7 +5768,7 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_ShapeMeshProvider
 
-// @f4 0x1421d8f50
+// @f4 0x1421d8f50  Scaleform/render/render_shapedatafloat.h:143
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_QuadTo {
 // src: PC_PDB_2019 0x1421d8f50 (function name)
 // src: PDB 1.10.155 (class, struct and member names and layouts of the stand-in types; the gaps are named by offset)
@@ -5909,7 +5909,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_QuadTo
 
-// @f4 0x1421d9050
+// @f4 0x1421d9050  Scaleform/render/render_shapedatafloat.h:236
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_ReadEdge_ArrayLH_POD {
 // src: PC_PDB_2019 0x1421d9050
 // Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2,
@@ -6091,7 +6091,7 @@ template class ShapeDataFloatTempl<
 }} // Scaleform::Render
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_ReadEdge_ArrayLH_POD
 
-// @f4 0x1421d9400
+// @f4 0x1421d9400  Scaleform/render/render_shapedatafloat.h:207
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_ReadPathInfo_ArrayLH_POD {
 // src: PC_PDB_2019 0x1421d9400
 // Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char, 2,
@@ -6294,12 +6294,12 @@ template class ShapeDataFloatTempl<
 }} // Scaleform::Render
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_ReadPathInfo_ArrayLH_POD
 
-// @f4 0x1421d9870
+// @f4 0x1421d9870  Scaleform/render/Render_Primitive.h:178
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_MeshProvider_Release() {
 }
 
-// @f4 0x1421d9880
+// @f4 0x1421d9880  Scaleform/render/Render_Primitive.h:242
 namespace ns_Scaleform_Render_MeshProvider_RCImpl_Release {
 namespace Scaleform {
 
@@ -6336,7 +6336,7 @@ void MeshProvider_RCImpl::Release() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshProvider_RCImpl_Release
 
-// @f4 0x1421d9890
+// @f4 0x1421d9890  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -6437,7 +6437,7 @@ void ArrayDataBase<unsigned char, AllocatorLH_POD<unsigned char, 2>, ArrayDefaul
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD
 
-// @f4 0x1421d9930
+// @f4 0x1421d9930  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_uint_AllocatorLH_POD {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -6538,7 +6538,7 @@ void ArrayDataBase<unsigned int, AllocatorLH_POD<unsigned int, 2>, ArrayDefaultP
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_uint_AllocatorLH_POD
 
-// @f4 0x1421d99d0
+// @f4 0x1421d99d0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -6658,7 +6658,7 @@ void ArrayDataBase<Scaleform::Render::ShapeMeshProvider::DrawLayerType, Allocato
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider
 
-// @f4 0x1421d9a70
+// @f4 0x1421d9a70  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Render_StrokeStyleType {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -6784,7 +6784,7 @@ void ArrayDataBase<Scaleform::Render::StrokeStyleType, AllocatorLH<Scaleform::Re
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_StrokeStyleType
 
-// @f4 0x1421d9b20
+// @f4 0x1421d9b20  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD {
 namespace Scaleform
 {
@@ -6859,7 +6859,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uchar_AllocatorLH_POD
 
-// @f4 0x1421d9ba0
+// @f4 0x1421d9ba0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_uint {
 namespace Scaleform
 {
@@ -6934,7 +6934,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_uint
 
-// @f4 0x1421d9c20
+// @f4 0x1421d9c20  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_ShapeMeshProvider {
 namespace Scaleform {
 
@@ -6985,7 +6985,7 @@ void ArrayData<Render::ShapeMeshProvider::DrawLayerType, AllocatorLH_POD<Render:
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_ShapeMeshProvider
 
-// @f4 0x1421d9ca0
+// @f4 0x1421d9ca0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Render_FillStyleType {
 struct FillStyleType
 {
@@ -7019,7 +7019,7 @@ void Scaleform_ArrayData_Resize_Render_FillStyleType(Object* object, uint64_t ne
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Render_FillStyleType
 
-// @f4 0x1421d9d10
+// @f4 0x1421d9d10  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Render_StrokeStyleType {
 struct StrokeStyleType
 {
@@ -7057,7 +7057,7 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(ElementArray* array, uint
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Render_StrokeStyleType
 
-// @f4 0x1421d9d80
+// @f4 0x1421d9d80  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD {
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ArrData* self, void* heap, uint64_t newCap);
 
@@ -7073,7 +7073,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD
 
-// @f4 0x1421d9de0
+// @f4 0x1421d9de0  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_uint(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -7087,7 +7087,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x1421d9e40
+// @f4 0x1421d9e40  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeMeshProvider {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(ArrData* self, void* heap, uint64_t newCap);
 
@@ -7103,7 +7103,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeMeshProvider
 
-// @f4 0x1421d9f60
+// @f4 0x1421d9f60  Scaleform/render/Render_ShapeMeshProvider.cpp:156
 namespace ns_Scaleform_Render_MorphInterpolator_Rewind {
 struct MorphInterpolator;
 
@@ -7161,7 +7161,7 @@ int Scaleform_Render_MorphInterpolator_Rewind(MorphInterpolator* apArg1)
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_Rewind
 
-// @f4 0x1421d9fd0
+// @f4 0x1421d9fd0  Scaleform/render/render_containers.h:1339
 namespace ns_Scaleform_Render_BitSet_Set {
 struct BitSet {
     uint32_t size;
@@ -7181,7 +7181,7 @@ void BitSet::Set(uint32_t bit)
 }
 }   // namespace ns_Scaleform_Render_BitSet_Set
 
-// @f4 0x1421da280
+// @f4 0x1421da280  Scaleform/render/Render_Matrix2x4.h:1117
 namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToParl {
 namespace Scaleform { namespace Render
 {
@@ -7211,7 +7211,7 @@ namespace Scaleform { namespace Render
 } }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetRectToParl
 
-// @f4 0x1421da320
+// @f4 0x1421da320  Scaleform/render/Render_ShapeMeshProvider.cpp:144
 namespace ns_Scaleform_Render_MorphInterpolator_SkipPathData {
 // virtual void Scaleform::Render::MorphInterpolator::SkipPathData(Scaleform::Render::ShapePosInfo* pos1) const
 // src: PC_PDB_2019 0x1421da320
@@ -7262,7 +7262,7 @@ void MorphInterpolator::SkipPathData(ShapePosInfo* pos1) const
 }}
 }   // namespace ns_Scaleform_Render_MorphInterpolator_SkipPathData
 
-// @f4 0x1421da370
+// @f4 0x1421da370  Scaleform/render/render_shapedatafloat.h:99
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_StartLayer_ArrayLH_POD {
 struct Object {
     char* data;
@@ -7304,7 +7304,7 @@ void Scaleform_Render_ShapeDataFloatTempl_StartLayer(Owner* owner)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_StartLayer_ArrayLH_POD
 
-// @f4 0x1421da3f0
+// @f4 0x1421da3f0  Scaleform/render/render_shapedatafloat.h:107
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_StartPath_ArrayLH_POD {
 namespace Scaleform
 {
@@ -7433,7 +7433,7 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::ArrayLH_POD<unsigned char
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_StartPath_ArrayLH_POD
 
-// @f4 0x1421da550
+// @f4 0x1421da550  Scaleform/render/Render_ShapeMeshProvider.h:57
 namespace ns_Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo {
 struct Object;
 
@@ -7451,7 +7451,7 @@ void Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo(Object* apArg1
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo
 
-// @f4 0x1421da560
+// @f4 0x1421da560  Scaleform/render/Render_ShapeMeshProvider.h:57
 void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(int64_t self,float *x,float *y)
 {
   float value1;
@@ -7466,7 +7466,7 @@ void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(int64_t self,float 
   return;
 }
 
-// @f4 0x1421da5b0
+// @f4 0x1421da5b0  Scaleform/kernel/sf_array.h:480
 // A view over a byte table: the table pointer sits at offset 0.
 class ByteTable {
 public:
@@ -7481,7 +7481,7 @@ unsigned char ByteTable::Scaleform_ArrayBase_ValueAt_AllocatorLH_POD(size_t inde
     return entries[index];
 }
 
-// @f4 0x1421da5c0
+// @f4 0x1421da5c0  Scaleform/render/render_pathdatapacker.h:207
 namespace ns_Scaleform_Render_PathDataEncoder_WriteChar_ArrayLH_POD {
 namespace Scaleform {
 
@@ -7536,7 +7536,7 @@ void Scaleform::Render::PathDataEncoder<
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteChar_ArrayLH_POD
 
-// @f4 0x1421da630
+// @f4 0x1421da630  Scaleform/render/render_pathdatapacker.h:333
 namespace ns_Scaleform_Render_PathDataEncoder_WriteFloat_ArrayLH_POD {
 // src: PC_PDB_2019 0x1421da630 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, template arguments, helpers)
@@ -7660,7 +7660,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteFloat_ArrayLH_POD
 
-// @f4 0x1421da790
+// @f4 0x1421da790  Scaleform/render/render_pathdatapacker.h:419
 namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayLH_POD {
 namespace Scaleform {
 struct ArrayDefaultPolicy {
@@ -7745,7 +7745,7 @@ unsigned PathDataEncoder<PathBytes>::WriteUInt30(unsigned v) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayLH_POD
 
-// @f4 0x1421dbe30
+// @f4 0x1421dbe30  Scaleform/render/Render_ShapeMeshProvider.cpp:977
 namespace ns_Scaleform_Render_ShapeMeshProvider_addStroke {
 namespace Scaleform {
 namespace Render {
@@ -7849,7 +7849,7 @@ void ShapeMeshProvider::addStroke(MeshGenerator *gen,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_addStroke
 
-// @f4 0x1421dc090
+// @f4 0x1421dc090  Scaleform/render/Render_ShapeMeshProvider.cpp:932
 namespace ns_Scaleform_Render_ShapeMeshProvider_addStroke_TessBase {
 namespace Scaleform {
 namespace Render {
@@ -7947,7 +7947,7 @@ void ShapeMeshProvider::addStroke(MeshGenerator *gen, TessBase *stroker,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_addStroke_TessBase
 
-// @f4 0x1421de410
+// @f4 0x1421de410  Scaleform/render/Render_ShapeMeshProvider.cpp:711
 namespace ns_Scaleform_Render_fillStyleIsComplex {
 struct ShapeDataInterface
 {
@@ -7984,7 +7984,7 @@ bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* shape, unsigned int
 }
 }   // namespace ns_Scaleform_Render_fillStyleIsComplex
 
-// @f4 0x1421deb70
+// @f4 0x1421deb70  Scaleform/render/Render_ShapeMeshProvider.cpp:698
 namespace ns_Scaleform_Render_ShapeMeshProvider_perceiveImage9GridLayers {
 struct DrawLayerType {
     uint32_t StartPos;
@@ -8019,7 +8019,7 @@ void ShapeMeshProvider::perceiveImage9GridLayers()
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_perceiveImage9GridLayers
 
-// @f4 0x1421debe0
+// @f4 0x1421debe0  Scaleform/render/render_containers.h:1384
 namespace ns_Scaleform_Render_BitSet_resize {
 namespace Scaleform
 {
@@ -8082,7 +8082,7 @@ void BitSet::resize(unsigned int newSize)
 }
 }   // namespace ns_Scaleform_Render_BitSet_resize
 
-// @f4 0x142b1ae90
+// @f4 0x142b1ae90  Scaleform/kernel/SF_RefCount.h:402
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

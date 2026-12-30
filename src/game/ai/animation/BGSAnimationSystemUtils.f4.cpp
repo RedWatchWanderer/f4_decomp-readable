@@ -54,7 +54,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSAction.h"
 
-// @f4 0x140f90350
+// @f4 0x140f90350  game/ai/animation/BGSAnimationSystemUtils.cpp:192
 namespace ns_BGSAnimationSystemUtils_InitSDM {
 class BSFixedString;
 namespace AnimationEventHandlers { void InitSDM(); }
@@ -154,7 +154,7 @@ void BGSAnimationSystemUtils::InitSDM()
 }
 }   // namespace ns_BGSAnimationSystemUtils_InitSDM
 
-// @f4 0x140f90520
+// @f4 0x140f90520  game/ai/animation/BGSAnimationSystemUtils.cpp:210
 namespace ns_BGSAnimationSystemUtils_KillSDM {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -266,7 +266,7 @@ void KillSDM()
 }  // namespace BGSAnimationSystemUtils
 }   // namespace ns_BGSAnimationSystemUtils_KillSDM
 
-// @f4 0x140f90690
+// @f4 0x140f90690  game/ai/animation/BGSAnimationSystemUtils.cpp:242
 namespace ns_BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor {
 class BSFixedString {
 public:
@@ -437,7 +437,7 @@ void SaveActiveDynamicIdlesForActor(const Actor &arActorC,
 } // namespace BGSAnimationSystemUtils
 }   // namespace ns_BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor
 
-// @f4 0x140f90cc0
+// @f4 0x140f90cc0  game/ai/animation/BGSAnimationSystemUtils.cpp:320
 namespace ns_BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor {
 class AIProcess;
 
@@ -665,7 +665,7 @@ void BGSAnimationSystemUtils::SaveUnrecoverableSubgraphsForActor(const Actor& ar
 }
 }   // namespace ns_BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor
 
-// @f4 0x140f90e10
+// @f4 0x140f90e10  game/ai/animation/BGSAnimationSystemUtils.cpp:372
 namespace ns_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
 // Loads two lists of named entries from a save buffer. Each entry has a name, a list of
 // names and a flag byte (the second list also a 4-byte value, from version 0x27 on); only
@@ -862,7 +862,7 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
 }
 }   // namespace ns_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor
 
-// @f4 0x140f91420
+// @f4 0x140f91420  game/ai/animation/BGSAnimationSystemUtils.cpp:427
 namespace ns_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor {
 // Collects two entry lists from the owner's data, hands the second to the target and, when
 // the first is not empty, runs a visitor that fills a third list; the owner's data then gets
@@ -1112,7 +1112,7 @@ void Actor::Update(Entity_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjec
 }
 }   // namespace ns_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor
 
-// @f4 0x140f91d20
+// @f4 0x140f91d20  game/ai/animation/BGSAnimationSystemUtils.cpp:732
 namespace ns_BGSAnimationSystemUtils_GatherAnimationSubGraph {
 template <class T> class BSScrapArray;
 template <class T, unsigned int Count> class BSTSmallArray;
@@ -1238,7 +1238,7 @@ void GatherAnimationSubGraph(const Actor& actor, const BGSAnimationSubGraphDataS
 }
 }   // namespace ns_BGSAnimationSystemUtils_GatherAnimationSubGraph
 
-// @f4 0x140f91e50
+// @f4 0x140f91e50  game/ai/animation/BGSAnimationSystemUtils.cpp:764
 namespace ns_BGSAnimationSystemUtils_IsAnimationSubGraphLoaded {
 enum IO_TASK_PRIORITY
 {
@@ -1341,7 +1341,7 @@ namespace BGSAnimationSystemUtils
 }
 }   // namespace ns_BGSAnimationSystemUtils_IsAnimationSubGraphLoaded
 
-// @f4 0x140f91ee0
+// @f4 0x140f91ee0  game/ai/animation/BGSAnimationSystemUtils.cpp:840
 namespace ns_BGSAnimationSystemUtils_ReleaseSubGraph {
 inline long AtomicDecrement(volatile long* value)
 {
@@ -1419,7 +1419,7 @@ void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool abShouldPerfo
 }
 }   // namespace ns_BGSAnimationSystemUtils_ReleaseSubGraph
 
-// @f4 0x140f91f80
+// @f4 0x140f91f80  game/ai/animation/BGSAnimationSystemUtils.cpp:776
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSystemUtils_SwapSubGraphContainers {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1502,7 +1502,7 @@ void SmallItemArray::Swap(SmallItemArray& arSecondContainer)
 }   // namespace ns_BGSAnimationSystemUtils_SwapSubGraphContainers
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f921f0
+// @f4 0x140f921f0  game/ai/animation/BGSAnimationSystemUtils.cpp:1064
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSystemUtils_RunActionOnActorGetFile {
@@ -1900,7 +1900,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f925f0
+// @f4 0x140f925f0  game/ai/animation/BGSAnimationSystemUtils.cpp:1139
 namespace ns_BGSAnimationSystemUtils_InitializeActorInstant {
 namespace BSStringPool {
 class Entry;
@@ -2327,7 +2327,7 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
 }
 }   // namespace ns_BGSAnimationSystemUtils_InitializeActorInstant
 
-// @f4 0x140f928e0
+// @f4 0x140f928e0  game/ai/animation/BGSAnimationSystemUtils.cpp:1194
 namespace ns_BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary {
 class BSAnimationGraphManager {
 public:
@@ -2400,7 +2400,7 @@ void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& 
 }
 }   // namespace ns_BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary
 
-// @f4 0x140f937c0
+// @f4 0x140f937c0  game/ai/animation/BGSAnimationSystemUtils.cpp:333
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSystemUtils_lambda_338fdea3_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2576,7 +2576,7 @@ ForEachResult LocalLambda::operator()(const AnimationRootData* arRootData) const
 }   // namespace ns_BGSAnimationSystemUtils_lambda_338fdea3_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f939d0
+// @f4 0x140f939d0  game/ai/animation/BGSAnimationSystemUtils.cpp:351
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSAnimationSystemUtils_lambda_d31be99f_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2765,7 +2765,7 @@ ForEachResult lambda_d31be99fbe2e481d5d3d6764fbbcd177::operator()(const Animatio
 }   // namespace ns_BGSAnimationSystemUtils_lambda_d31be99f_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f93fb0
+// @f4 0x140f93fb0  game/ai/animation/BGSAnimationSystemUtils.cpp:880
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3017,7 +3017,7 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f95530
+// @f4 0x140f95530  bscore/BSTObjectArena.h:401
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTObjectArena_ForEach_lambda_338fdea3 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3180,7 +3180,7 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const Behavior
 }   // namespace ns_BSTObjectArena_ForEach_lambda_338fdea3
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f958b0
+// @f4 0x140f958b0  bscore/BSTObjectArena.h:401
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTObjectArena_ForEach_lambda_d31be99f {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3345,7 +3345,7 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const Behavior
 }   // namespace ns_BSTObjectArena_ForEach_lambda_d31be99f
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f96490
+// @f4 0x140f96490  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -3425,7 +3425,7 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphMa
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb
 
-// @f4 0x140f96550
+// @f4 0x140f96550  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3 {
 extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory-context id
 
@@ -3536,7 +3536,7 @@ void BSAnimationGraphManager::VisitActiveGraph<AnimationSystemUtils::VisithkbGra
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3
 
-// @f4 0x140f96790
+// @f4 0x140f96790  bsanimation/bstobjectdictionary.h:70
 namespace ns_BSTObjectDictionary_ctor {
 // src: PC_PDB_2019 0x140f96790
 // BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy> >,
@@ -3648,7 +3648,7 @@ BSTObjectDictionary<T, Key, MissPolicy, InitPolicy>::BSTObjectDictionary()
 template ResponseDictionary::BSTObjectDictionary();
 }   // namespace ns_BSTObjectDictionary_ctor
 
-// @f4 0x140f97cc0
+// @f4 0x140f97cc0  game/ai/animation/BGSAnimationSystemUtils.cpp:488
 namespace ns_SubBehaviorLoadingFunctor_operator_call {
 struct SubgraphIdentifier;
 class ScrapHeap;

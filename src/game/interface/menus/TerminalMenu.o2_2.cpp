@@ -8,7 +8,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x142a8c1a0
+// @f4 0x142a8c1a0  game/interface/menus/TerminalMenu.cpp:180
 namespace ns_init_TerminalRunResultsCallback_RunCallbackCS {
 extern unsigned char TerminalRunResultsCallback_RunCallbackCS[];
 extern unsigned char atexit_TerminalRunResultsCallback_RunCallbackCS[];
@@ -23,7 +23,7 @@ void init_TerminalRunResultsCallback_RunCallbackCS()
 }
 }   // namespace ns_init_TerminalRunResultsCallback_RunCallbackCS
 
-// @f4 0x142a8c1d0
+// @f4 0x142a8c1d0  game/interface/menus/TerminalMenu.cpp:178
 namespace ns_init_TerminalRunResultsCallback_sCallbackTypeC {
 class BSFixedString;
 
@@ -40,7 +40,7 @@ void InitializeTerminalRunResultsFixedString()
 }
 }   // namespace ns_init_TerminalRunResultsCallback_sCallbackTypeC
 
-// @f4 0x142a8c200
+// @f4 0x142a8c200  game/interface/menus/TerminalMenu.cpp:436
 namespace ns_init_HackingGame_AllWordsMap {
 extern unsigned char HackingGame_AllWordsMap[];
 extern unsigned char HackingGame_AllWordsMap_iSize[];
@@ -57,7 +57,7 @@ void init_HackingGame_AllWordsMap()
 }
 }   // namespace ns_init_HackingGame_AllWordsMap
 
-// @f4 0x142a8c230
+// @f4 0x142a8c230  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TerminalMenu {
 extern float DEG_1_TerminalMenu;
 extern float DEG_15_TerminalMenu;
@@ -69,7 +69,7 @@ void init_DEG_15_TerminalMenu()
 }
 }   // namespace ns_init_DEG_15_TerminalMenu
 
-// @f4 0x142a8c250
+// @f4 0x142a8c250  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TerminalMenu {
 extern float DEG_TO_RAD_TerminalMenu;
 extern float DEG_1_TerminalMenu;
@@ -80,7 +80,7 @@ void init_DEG_1_TerminalMenu()
 }
 }   // namespace ns_init_DEG_1_TerminalMenu
 
-// @f4 0x142a8c270
+// @f4 0x142a8c270  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TerminalMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -89,7 +89,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TerminalMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TerminalMenu, 0);
 }
 
-// @f4 0x142a8c280
+// @f4 0x142a8c280  game/interface/menus/TerminalMenu.cpp:437
 namespace ns_init_HackingGame_GameWordMap {
 extern unsigned char HackingGame_GameWordMap[];
 extern unsigned char HackingGame_GameWordMap_iSize[];
@@ -106,7 +106,7 @@ void init_HackingGame_GameWordMap()
 }
 }   // namespace ns_init_HackingGame_GameWordMap
 
-// @f4 0x142a8c2b0
+// @f4 0x142a8c2b0  game/interface/menus/TerminalMenu.cpp:438
 namespace ns_init_HackingGame_PastGuesses {
 extern unsigned char HackingGame_PastGuesses[];
 extern unsigned char HackingGame_PastGuesses_iSize[];
@@ -123,7 +123,7 @@ void init_HackingGame_PastGuesses()
 }
 }   // namespace ns_init_HackingGame_PastGuesses
 
-// @f4 0x142a8c2e0
+// @f4 0x142a8c2e0  game/interface/menus/TerminalMenu.cpp:433
 namespace ns_init_HackingGame_TerminalMenuObj {
 void atexit_atonexit(void (*)());
 void atexit_HackingGame_TerminalMenuObj();
@@ -134,7 +134,7 @@ void init_HackingGame_TerminalMenuObj()
 }
 }   // namespace ns_init_HackingGame_TerminalMenuObj
 
-// @f4 0x142a8c2f0
+// @f4 0x142a8c2f0  game/interface/menus/TerminalMenu.cpp:179
 namespace ns_init_TerminalRunResultsCallbackFactory {
 const char* BSFixedString_QString(void* name);
 void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* factory);
@@ -159,7 +159,7 @@ void init_TerminalRunResultsCallbackFactory()
 }
 }   // namespace ns_init_TerminalRunResultsCallbackFactory
 
-// @f4 0x142a8c350
+// @f4 0x142a8c350  game/interface/menus/TerminalMenu.cpp:439
 namespace ns_init_HackingGame_UsedBonuses {
 extern unsigned char HackingGame_UsedBonuses[];
 extern unsigned char HackingGame_UsedBonuses_iSize[];
@@ -176,7 +176,7 @@ void init_HackingGame_UsedBonuses()
 }
 }   // namespace ns_init_HackingGame_UsedBonuses
 
-// @f4 0x142a8c380
+// @f4 0x142a8c380  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TerminalMenu {
 extern float fHk2BSScaleSC_TerminalMenu;
 extern float fBS2HkScaleSC_TerminalMenu;
@@ -188,7 +188,7 @@ void init_bhkConvert_fBS2HkScaleSC_TerminalMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TerminalMenu
 
-// @f4 0x142a8c3a0
+// @f4 0x142a8c3a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TerminalMenu {
 extern float DEG_15_TerminalMenu;
 extern float fMaxAngleToConsiderForwardC_TerminalMenu;
@@ -199,7 +199,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TerminalMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TerminalMenu
 
-// @f4 0x142a8c3c0
+// @f4 0x142a8c3c0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TerminalMenu {
 extern float DEG_15_TerminalMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TerminalMenu;
@@ -210,7 +210,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TerminalMenu
 
-// @f4 0x142a8c3e0
+// @f4 0x142a8c3e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TerminalMenu {
 extern float DEG_1_TerminalMenu;
 extern float fSmallAngleS_TerminalMenu;
@@ -221,7 +221,7 @@ void init_Movement_Constants_fSmallAngleS_TerminalMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TerminalMenu
 
-// @f4 0x142a8c400
+// @f4 0x142a8c400  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TerminalMenu {
 extern float DEG_1_TerminalMenu;
 extern float fSmallAngleSpeedS_TerminalMenu;
@@ -232,7 +232,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TerminalMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TerminalMenu
 
-// @f4 0x142a8c420
+// @f4 0x142a8c420  game/interface/menus/TerminalMenu.cpp:55
 namespace ns_init_g_TerminalMenuButtonsFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -251,7 +251,7 @@ uint64_t init_g_TerminalMenuButtonsFactory()
 }
 }   // namespace ns_init_g_TerminalMenuButtonsFactory
 
-// @f4 0x142a8c460
+// @f4 0x142a8c460  game/interface/menus/TerminalMenu.cpp:54
 namespace ns_init_g_TerminalMenuFactory {
 struct LocalUI;
 // The UI singleton, its storage and creator.
@@ -276,7 +276,7 @@ void init_g_TerminalMenuFactory()
 }
 }   // namespace ns_init_g_TerminalMenuFactory
 
-// @f4 0x142a8c4a0
+// @f4 0x142a8c4a0  game/interface/menus/TerminalMenu.cpp:186
 namespace ns_init_TerminalMenuUtils_holotapeMenuItemHandler {
 struct GlobalObject;
 extern GlobalObject TerminalMenuUtils_holotapeMenuItemHandler;
@@ -292,7 +292,7 @@ int init_TerminalMenuUtils_holotapeMenuItemHandler()
 }
 }   // namespace ns_init_TerminalMenuUtils_holotapeMenuItemHandler
 
-// @f4 0x142a8c4c0
+// @f4 0x142a8c4c0  game/interface/menus/TerminalMenu.cpp:190
 namespace ns_init_TerminalMenuUtils_pHolotapeMovie {
 void atexit_atonexit(void (*)());
 void atexit_TerminalMenuUtils_pHolotapeMovie();
@@ -303,7 +303,7 @@ void init_TerminalMenuUtils_pHolotapeMovie()
 }
 }   // namespace ns_init_TerminalMenuUtils_pHolotapeMovie
 
-// @f4 0x142a8c4d0
+// @f4 0x142a8c4d0  game/interface/menus/TerminalMenu.cpp:187
 namespace ns_init_TerminalMenuUtils_spTerminalRef {
 void atexit_atonexit(void (*)());
 void atexit_TerminalMenuUtils_spTerminalRef();
@@ -314,7 +314,7 @@ void init_TerminalMenuUtils_spTerminalRef()
 }
 }   // namespace ns_init_TerminalMenuUtils_spTerminalRef
 
-// @f4 0x142a8c4e0
+// @f4 0x142a8c4e0  game/interface/menus/TerminalMenu.cpp:197
 namespace ns_init_TerminalMenuUtils_strBackLevel {
 class BSFixedString;
 
@@ -331,7 +331,7 @@ void InitializeBackLevelFixedString()
 }
 }   // namespace ns_init_TerminalMenuUtils_strBackLevel
 
-// @f4 0x142a8c510
+// @f4 0x142a8c510  game/interface/menus/TerminalMenu.cpp:440
 namespace ns_init_HackingGame_strGameBoard {
 void atexit_atonexit(void (*)());
 void atexit_HackingGame_strGameBoard();
@@ -342,7 +342,7 @@ void init_HackingGame_strGameBoard()
 }
 }   // namespace ns_init_HackingGame_strGameBoard
 
-// @f4 0x142a8c520
+// @f4 0x142a8c520  game/interface/menus/TerminalMenu.cpp:198
 namespace ns_init_TerminalMenuUtils_strHolotapeActivate {
 class BSFixedString;
 
@@ -359,7 +359,7 @@ void InitializeHolotapeActivateFixedString()
 }
 }   // namespace ns_init_TerminalMenuUtils_strHolotapeActivate
 
-// @f4 0x142a8c550
+// @f4 0x142a8c550  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TerminalMenu {
 extern float fBS2HkScaleSC_TerminalMenu;
 extern float vBS2HkScaleSC_TerminalMenu;
@@ -375,7 +375,7 @@ void init_bhkConvert_vBS2HkScaleSC_TerminalMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TerminalMenu
 
-// @f4 0x142a8c580
+// @f4 0x142a8c580  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TerminalMenu {
 extern float fHk2BSScaleSC_TerminalMenu;
 extern float vHk2BSScaleSC_TerminalMenu;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/NiInterpScalar.h"
 
-// @f4 0x141c56db0
+// @f4 0x141c56db0  gamebryo/corelibs/nianimation/NiInterpScalar.cpp:53
 
 void NiInterpScalar::AdjustBezier(float fLastValue, float fLastTime,
     float& fLastOut, float fNextValue, float fNextTime, float& fNextIn,

@@ -31,7 +31,7 @@
 #include "types/EquippedItemData.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140d84a60
+// @f4 0x140d84a60  game/ai/Actor.cpp:26091
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_TrespassAlarm {
@@ -352,7 +352,7 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d8fd20
+// @f4 0x140d8fd20  game/ai/Actor.cpp:11515
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_Disarm {
@@ -798,7 +798,7 @@ bool Actor::Disarm(Actor* apAttacker)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140daff70
+// @f4 0x140daff70  game/ai/Actor.cpp:21744
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_ModifyMovementTypeBasedOnAnimationState {
@@ -999,7 +999,7 @@ void Actor::ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& arInOutM
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140db8a90
+// @f4 0x140db8a90  game/ai/Actor.cpp:31405
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm {

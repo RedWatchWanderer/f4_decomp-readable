@@ -9,7 +9,7 @@
 #include "NiExtraData.h"
 #include "types/BSFurnitureMarker.h"
 
-// @f4 0x141cc6bf0
+// @f4 0x141cc6bf0  bsmain/BSFurnitureMarker.cpp:207
 namespace ns_BSFurnitureMarkerNode_CreateObject {
 class BSFixedString {
 public:
@@ -67,7 +67,7 @@ NiObject* BSFurnitureMarkerNode::CreateObject() {
 
 }   // namespace ns_BSFurnitureMarkerNode_CreateObject
 
-// @f4 0x141cc6f50
+// @f4 0x141cc6f50  bsmain/BSFurnitureMarker.cpp:78
 namespace ns_BSFurnitureMarkerNode_ctor {
 // src: PC_PDB_2019 0x141cc6f50
 
@@ -117,7 +117,7 @@ BSFurnitureMarkerNode::BSFurnitureMarkerNode()
 }
 }   // namespace ns_BSFurnitureMarkerNode_ctor
 
-// @f4 0x141cc6fa0
+// @f4 0x141cc6fa0  bsmain/BSFurnitureMarker.cpp:85
 namespace ns_BSFurnitureMarkerNode_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
 void BSTArrayBase_dtor(BSTArrayBase* array);

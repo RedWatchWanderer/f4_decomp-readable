@@ -10,7 +10,7 @@
 #include "types/PlayerCamera.h"
 #include "enums/BSJobs.h"
 
-// @f4 0x140cbe130
+// @f4 0x140cbe130  game/misc/JobListManager.cpp:1297
 extern "C" void* pPlayer_2;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void bhkWorld_FinishClothStep(void* self);
@@ -28,7 +28,7 @@ extern "C" void JobListManager_FinishClothStep()
     BSClothJobs_Clear();
 }
 
-// @f4 0x140cbe170
+// @f4 0x140cbe170  game/misc/JobListManager.cpp:1309
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern float appTimer_fDelta;
@@ -43,7 +43,7 @@ void JobListManager_UpdateProcessListsGlobalEffects() {
     ProcessLists_UpdateGlobalEffects(rcx, xmm1);
 }
 
-// @f4 0x140cbe190
+// @f4 0x140cbe190  game/misc/JobListManager.cpp:1318
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
     extern float appTimer_fDelta;
@@ -58,7 +58,7 @@ void JobListManager_UpdateProcessListsMagicEffects() {
     ProcessLists_UpdateMagicEffects(rcx, xmm1);
 }
 
-// @f4 0x140cbe1b0
+// @f4 0x140cbe1b0  game/misc/JobListManager.cpp:1324
 #pragma push_macro("_VARIADIC_MAX")
 #define _VARIADIC_MAX 10
 
@@ -149,7 +149,7 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 }
 #pragma pop_macro("_VARIADIC_MAX")
 
-// @f4 0x140cbe290
+// @f4 0x140cbe290  game/misc/JobListManager.cpp:1355
 namespace ns_JobListManager_AudioUpdate {
 extern void* appMain;
 void Main_OnIdle_UpdateAudio(void*);
@@ -160,7 +160,7 @@ void JobListManager_AudioUpdate()
 }
 }   // namespace ns_JobListManager_AudioUpdate
 
-// @f4 0x140cbe2b0
+// @f4 0x140cbe2b0  game/misc/JobListManager.cpp:1360
 void ActorKnowledge_UpdateQueuedDetectionListeners();
 
 void JobListManager_QueuedDetection(void)
@@ -169,7 +169,7 @@ void JobListManager_QueuedDetection(void)
     return;
 }
 
-// @f4 0x140cbe510
+// @f4 0x140cbe510  game/misc/JobListManager.cpp:1485
 extern "C" {
     extern uint32_t JobListManager_CellAttachJobListIndex;
     extern void* JobListManager_pJobListA;
@@ -184,7 +184,7 @@ void JobListManager_FillCellAttachJobList() {
     TESObjectCELL_DispatchQueuedChildAttachesToJobs(rcx);
 }
 
-// @f4 0x140cbe530
+// @f4 0x140cbe530  game/misc/JobListManager.cpp:1494
 namespace ns_JobListManager_ResetDynamicJobLists {
 uint64_t BSJobs_JobList_Wait(uint64_t);
 
@@ -216,7 +216,7 @@ void JobListManager_ResetDynamicJobLists()
 }
 }   // namespace ns_JobListManager_ResetDynamicJobLists
 
-// @f4 0x140cbe5a0
+// @f4 0x140cbe5a0  game/misc/JobListManager.cpp:1538
 void Main_StartOfFrameUpdate(char*);
 void JobListManager_ActorAndCellUpdates(uint32_t);
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
@@ -232,7 +232,7 @@ void JobListManager_AllRenderEndJob()
     BSThreadStagesManager_WaitOnThreadStage(value4, 6);
 }
 
-// @f4 0x140cbe5d0
+// @f4 0x140cbe5d0  game/misc/JobListManager.cpp:1550
 namespace ns_JobListManager_FillDynamicJobList {
 // addr: 0x140cbe5d0
 // src: reasoned from the 2019 symbol name JobListManager::FillDynamicJobList
@@ -267,7 +267,7 @@ void JobListManager_FillDynamicJobList(void*) {
 }
 }   // namespace ns_JobListManager_FillDynamicJobList
 
-// @f4 0x140cbe650
+// @f4 0x140cbe650  game/misc/JobListManager.cpp:1581
 struct JobListManager_SerializePipboyChanges_Object;
 extern JobListManager_SerializePipboyChanges_Object* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService; // a global singleton
 void PipboyCompanionService_SendDataUpdate(JobListManager_SerializePipboyChanges_Object* object);
@@ -279,7 +279,7 @@ void JobListManager_SerializePipboyChanges()
         PipboyCompanionService_SendDataUpdate(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);
 }
 
-// @f4 0x140cbe670
+// @f4 0x140cbe670  game/misc/JobListManager.cpp:1753
 namespace ns_JobListManager_lambda_edb63c29_operator_call {
 // <lambda_edb63c29c91c7529cb0f6df6ea9a212b>::operator()  // src: PC_PDB_2019 0x140cbe670
 // Counts the entries of a job table (a sig-sync job needs one extra slot, a
@@ -422,7 +422,7 @@ void* JobListManager_lambda_edb63c29_operator_call(void* apJobA, const JobEntry*
 }
 }   // namespace ns_JobListManager_lambda_edb63c29_operator_call
 
-// @f4 0x140cbe850
+// @f4 0x140cbe850  game/misc/JobListManager.cpp:1823
 namespace ns_JobListManager_lambda_edb63c29_helper_func_cdecl {
 extern "C" void JobListManager_lambda_edb63c29_operator_call(uint32_t aMode, void* aFirst, void* aSecond, uint8_t aFlag, uint32_t aValue);
 
@@ -433,7 +433,7 @@ void InvokeWithDefaultMode(void* apJobA, void* apName, uint8_t aPriority, uint32
 }
 }   // namespace ns_JobListManager_lambda_edb63c29_helper_func_cdecl
 
-// @f4 0x140cbe8a0
+// @f4 0x140cbe8a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_a348a1d2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -446,7 +446,7 @@ bool JobListManager_lambda_a348a1d2_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_JobListManager_lambda_a348a1d2_operator_call
 
-// @f4 0x140cbe920
+// @f4 0x140cbe920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_f0049097_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -459,7 +459,7 @@ bool JobListManager_lambda_f0049097_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_JobListManager_lambda_f0049097_operator_call
 
-// @f4 0x140cbe9a0
+// @f4 0x140cbe9a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_cdb1f2f4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -472,7 +472,7 @@ bool JobListManager_lambda_cdb1f2f4_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_JobListManager_lambda_cdb1f2f4_operator_call
 
-// @f4 0x140cbea20
+// @f4 0x140cbea20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_ad93d846_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -485,7 +485,7 @@ bool JobListManager_lambda_ad93d846_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_JobListManager_lambda_ad93d846_operator_call
 
-// @f4 0x140cbeaa0
+// @f4 0x140cbeaa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_e8fbcecc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -498,7 +498,7 @@ bool JobListManager_lambda_e8fbcecc_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_JobListManager_lambda_e8fbcecc_operator_call
 
-// @f4 0x140cbeb20
+// @f4 0x140cbeb20  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -509,7 +509,7 @@ bool JobListManager_lambda_1d1cdcb2_operator_call(unsigned int* apValue, void** 
 	return false;
 }
 
-// @f4 0x140cbeba0
+// @f4 0x140cbeba0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
@@ -520,7 +520,7 @@ bool JobListManager_lambda_9a0bb38a_operator_call(unsigned int* apValue, void** 
 	return false;
 }
 
-// @f4 0x140cbec30
+// @f4 0x140cbec30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_3cee8ed9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -547,7 +547,7 @@ bool JobListManager_lambda_3cee8ed9_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_JobListManager_lambda_3cee8ed9_operator_call
 
-// @f4 0x140cbec80
+// @f4 0x140cbec80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_3cee8ed9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -567,7 +567,7 @@ bool JobListManager_lambda_3cee8ed9_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_JobListManager_lambda_3cee8ed9_helper_func_cdecl
 
-// @f4 0x140cbed00
+// @f4 0x140cbed00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_9e74b186_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -580,7 +580,7 @@ bool JobListManager_lambda_9e74b186_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_JobListManager_lambda_9e74b186_operator_call
 
-// @f4 0x140cbed20
+// @f4 0x140cbed20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_9e74b186_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -592,7 +592,7 @@ bool JobListManager_lambda_9e74b186_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_JobListManager_lambda_9e74b186_helper_func_cdecl
 
-// @f4 0x140cbed50
+// @f4 0x140cbed50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_e1059a6a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -612,7 +612,7 @@ bool JobListManager_lambda_e1059a6a_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_JobListManager_lambda_e1059a6a_operator_call
 
-// @f4 0x140cbeda0
+// @f4 0x140cbeda0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_e1059a6a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -632,7 +632,7 @@ bool JobListManager_lambda_e1059a6a_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_JobListManager_lambda_e1059a6a_helper_func_cdecl
 
-// @f4 0x140cbee00
+// @f4 0x140cbee00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_ad7a689b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -645,7 +645,7 @@ bool JobListManager_lambda_ad7a689b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_JobListManager_lambda_ad7a689b_operator_call
 
-// @f4 0x140cbee20
+// @f4 0x140cbee20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -655,7 +655,7 @@ bool JobListManager_lambda_ad7a689b_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140cbee50
+// @f4 0x140cbee50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_a231e284_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -668,7 +668,7 @@ bool JobListManager_lambda_a231e284_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_JobListManager_lambda_a231e284_operator_call
 
-// @f4 0x140cbee70
+// @f4 0x140cbee70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_a231e284_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
@@ -680,7 +680,7 @@ bool JobListManager_lambda_a231e284_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_JobListManager_lambda_a231e284_helper_func_cdecl
 
-// @f4 0x140cbef80
+// @f4 0x140cbef80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_442e2362_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -707,7 +707,7 @@ bool JobListManager_lambda_442e2362_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_JobListManager_lambda_442e2362_operator_call
 
-// @f4 0x140cbefd0
+// @f4 0x140cbefd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JobListManager_lambda_442e2362_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 

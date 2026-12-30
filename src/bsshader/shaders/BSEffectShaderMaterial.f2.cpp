@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142885060
+// @f4 0x142885060  bsshader/shaders/BSEffectShaderMaterial.cpp:138
 // BSEffectShaderMaterial::DoIsCopy  // src: PDB 1.10.155
 // Layout of the fields this comparison touches; the game type is defined in the
 // shared headers' source tree, only the needed fields are reproduced here.

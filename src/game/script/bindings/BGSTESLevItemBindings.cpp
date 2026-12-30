@@ -12,7 +12,7 @@
 #include "shared/Sink.h"
 #include "shared/TESLeveledList.h"
 
-// @f4 0x1413f2d10
+// @f4 0x1413f2d10  game/script/bindings/BGSTESLevItemBindings.cpp:44
 struct Holder {
     Sink* sink;
 };
@@ -23,7 +23,7 @@ void GameScript_BindTESLevItemTypeToScript(Holder* holder)
     holder->sink->Report(56, "LeveledItem");
 }
 
-// @f4 0x1413f2ea0
+// @f4 0x1413f2ea0  game/script/bindings/BGSTESLevItemBindings.cpp:54
 #pragma push_macro("F4_LEVELED_LIST_DECL")
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
@@ -36,7 +36,7 @@ void GameScript_BindTESLevItemToScript_mem_LeveledItem_Revert_LeveledItem_Revert
 }
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
-// @f4 0x1413f2eb0
+// @f4 0x1413f2eb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESLevItem_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -131,7 +131,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_TESLevItem(void* apArg1, int
 }
 }   // namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_TESLevItem
 
-// @f4 0x1413f3150
+// @f4 0x1413f3150  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevItem {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -218,7 +218,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevItem(ItemSource* arSelf
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevItem
 
-// @f4 0x1413f3230
+// @f4 0x1413f3230  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem {
 // BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem: looks an entry up, hands it to a callback, then resets the caller's result value to an empty one
 // (a lazily built shared empty value). Returns whether the lookup found anything.
@@ -281,7 +281,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* arSelf, Foun
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem
 
-// @f4 0x1413f3330
+// @f4 0x1413f3330  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESLevItem_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -317,7 +317,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevItem_ExtractFromVariable
 
-// @f4 0x1413f33f0
+// @f4 0x1413f33f0  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
 class TESFile {
 public:
@@ -334,7 +334,7 @@ bool TESFile::BSScript_NativeFunction0_TESLevItem_void_HasStub()
     return handle != 0;
 }
 
-// @f4 0x1413f3400
+// @f4 0x1413f3400  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -347,7 +347,7 @@ bool BSScript_NativeFunction3_HasStub_TESLevItem(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413f3410
+// @f4 0x1413f3410  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevItem_IsValid();
@@ -360,7 +360,7 @@ bool NiObject::BSScript_SelfTraits_TESLevItem_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f3420
+// @f4 0x1413f3420  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESLevItem_void_MarshallAndDispatch {
 class TESLevItem;
 
@@ -427,7 +427,7 @@ template bool NativeFunction0<TESLevItem, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESLevItem_void_MarshallAndDispatch
 
-// @f4 0x1413f3480
+// @f4 0x1413f3480  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESLevItem {
 class TESForm;
 class TESLevItem;
@@ -507,7 +507,7 @@ bool BSScript::NativeFunction3<TESLevItem, void, TESForm*, unsigned int, unsigne
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESLevItem
 
-// @f4 0x1413f35c0
+// @f4 0x1413f35c0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESLevItem_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -537,7 +537,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevItem_TypeMatches
 
-// @f4 0x142adaf00
+// @f4 0x142adaf00  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevItemBindings {
 class BSFixedString;
 
@@ -553,7 +553,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevItemBindings
 
-// @f4 0x142adaf30
+// @f4 0x142adaf30  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevItemBindings[];
@@ -568,7 +568,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevItemBindings
 
-// @f4 0x142adaf60
+// @f4 0x142adaf60  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevItemBindings {
 class BSFixedString;
 
@@ -584,7 +584,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESLevItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESLevItemBindings
 
-// @f4 0x142adaf90
+// @f4 0x142adaf90  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevItemBindings {
 class BSFixedString;
 
@@ -600,7 +600,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevItemBindings
 
-// @f4 0x142adafc0
+// @f4 0x142adafc0  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -613,7 +613,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevItemBindings(
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevItemBindings);
 }
 
-// @f4 0x142adaff0
+// @f4 0x142adaff0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESLevItemBindings {
 class BSFixedString;
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x1422888d0
+// @f4 0x1422888d0  Scaleform/render/text/Text_DocView.cpp:3212
 namespace ns_Scaleform_Render_Text_DocView_GetCharBoundaries {
 namespace Scaleform {
 class RefCountNTSImpl {
@@ -204,7 +204,7 @@ bool DocView::GetCharBoundaries(Rect<float> *pCharRect, size_t indexOfChar) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_DocView_GetCharBoundaries
 
-// @f4 0x142288bb0
+// @f4 0x142288bb0  Scaleform/render/text/Text_DocView.cpp:2900
 namespace ns_Scaleform_Render_Text_DocView_GetCharIndexAtPoint {
 namespace Scaleform {
 class RefCountNTSImpl {

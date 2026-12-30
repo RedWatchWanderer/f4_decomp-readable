@@ -15,7 +15,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14172faa0
+// @f4 0x14172faa0  bsanimation/BShkbSaveLoadUtils.cpp:1099
 namespace ns_ValidateTransitionIndex {
 namespace BSStringPool { struct Entry; }
 class BSFixedString
@@ -226,7 +226,7 @@ void ValidateTransitionIndex(const hkbBehaviorGraph& arRootBehaviorC,
 }
 }   // namespace ns_ValidateTransitionIndex
 
-// @f4 0x141730000
+// @f4 0x141730000  bsanimation/BShkbSaveLoadUtils.cpp:1249
 namespace ns_ApplyLoadedPoseMatchingGeneratorData {
 // src: PC_PDB_2019 0x141730000 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -592,7 +592,7 @@ namespace
 }
 }   // namespace ns_ApplyLoadedPoseMatchingGeneratorData
 
-// @f4 0x141732390
+// @f4 0x141732390  bsanimation/BShkbSaveLoadUtils.cpp:765
 namespace ns_SaveDataRestoreFunctor_operator_call_hkbModifier {
 class BSFixedString {
 public:
@@ -1300,7 +1300,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* co
 }
 }   // namespace ns_SaveDataRestoreFunctor_operator_call_hkbModifier
 
-// @f4 0x141733510
+// @f4 0x141733510  bsanimation/BShkbSaveLoadUtils.cpp:726
 namespace ns_SaveDataRestoreFunctor_operator_call_float {
 namespace BSStringPool {
     class Entry;
@@ -1517,7 +1517,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& context, float, hkbCli
 }
 }   // namespace ns_SaveDataRestoreFunctor_operator_call_float
 
-// @f4 0x141733850
+// @f4 0x141733850  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils {
 // src: PC_PDB_2019 0x141733850
 // BSTObjectArena<BSTTuple<BSFixedString, float>>::Add: reserves a slot, copy-constructs the element into it and
@@ -1563,7 +1563,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapA
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils
 
-// @f4 0x1417338a0
+// @f4 0x1417338a0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_ClipGeneratorSaveData {
 // src: PC_PDB_2019 0x1417338a0
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>>::Add: reserves a slot,
@@ -1621,7 +1621,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSav
 }
 }   // namespace ns_BSTObjectArena_Add_ClipGeneratorSaveData
 
-// @f4 0x141733940
+// @f4 0x141733940  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_SavedLookAtModifierData {
 // src: PC_PDB_2019 0x141733940
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>>::Add: reserves a slot,
@@ -1695,7 +1695,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModif
 }
 }   // namespace ns_BSTObjectArena_Add_SavedLookAtModifierData
 
-// @f4 0x1417339c0
+// @f4 0x1417339c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData {
 // src: PC_PDB_2019 0x1417339c0
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchingGenData>>::Add: reserves a slot,
@@ -1753,7 +1753,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchin
 }
 }   // namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData
 
-// @f4 0x141733ab0
+// @f4 0x141733ab0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSFixedString_bool {
 class BSFixedString
 {

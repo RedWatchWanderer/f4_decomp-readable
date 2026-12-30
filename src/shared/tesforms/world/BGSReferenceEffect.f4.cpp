@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14038dc10
+// @f4 0x14038dc10  shared/fileio/TESFile.h:638
 
 struct ScrapBuffer
 {
@@ -154,7 +154,7 @@ bool TESFile_GetChunkDataStructStream_BGSReferenceEffect_Data(RecordOwner* a_own
 
 
 
-// @f4 0x14038dd70
+// @f4 0x14038dd70  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 60 (0x3c); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -197,7 +197,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_ctor
 
-// @f4 0x14038ddc0
+// @f4 0x14038ddc0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_dtor {
 // The destructor of ConcreteFormFactory<BGSReferenceEffect, 60>: clears the factory slot of form type 60 (0x3c), then
 // destroys the base part.  src: RTTI (the vtable it stores)

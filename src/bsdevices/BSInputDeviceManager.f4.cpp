@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "BSTSingletonSDM.h"
 
-// @f4 0x141b2c360
+// @f4 0x141b2c360  bsdevices/BSInputEvent.h:260
 namespace ns_BSInputEventQueue_ctor {
 // src: PC_PDB_2019 0x141b2c360 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts; the singleton template and its accessor)
@@ -269,67 +269,67 @@ BSInputEventQueue::BSInputEventQueue() : pQueueHead(0), pQueueTail(0), uiEventTi
 }
 }   // namespace ns_BSInputEventQueue_ctor
 
-// @f4 0x142aed2e0
+// @f4 0x142aed2e0  bsdevices/BSInputDeviceManager.cpp:23
 namespace ns_init_bGamepadEnable_G {
 // src: PC_PDB_2019 0x142aed2e0: bGamepadEnable_G. One definition, two functions: its dynamic initializer 0x142aed2e0 and its atexit
 // destructor 0x142bfd730.
 SettingT<INIPrefSettingCollection> bGamepadEnable_G("bGamepadEnable:General", true);
 }   // namespace ns_init_bGamepadEnable_G
 
-// @f4 0x142aed340
+// @f4 0x142aed340  bsdevices/BSInputDeviceManager.cpp:24
 // src: PC_PDB_2019 0x142aed340: bUseDebugGamepad. One definition, two functions: its dynamic initializer 0x142aed340 and its atexit
 // destructor 0x142bfd770.
 SettingT<INISettingCollection> bUseDebugGamepad("bUseDebugGamepad:General", false);
 
-// @f4 0x142aed3a0
+// @f4 0x142aed3a0  bsdevices/BSInputDeviceManager.cpp:37
 namespace ns_init_iGamepadLight_PipboyLightB {
 // src: PC_PDB_2019 0x142aed3a0: iGamepadLight_PipboyLightB. One definition, two functions: its dynamic initializer 0x142aed3a0 and its atexit
 // destructor 0x142bfd7b0.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightB("uiPipboyLightB:GamepadLight", 0u);
 }   // namespace ns_init_iGamepadLight_PipboyLightB
 
-// @f4 0x142aed400
+// @f4 0x142aed400  bsdevices/BSInputDeviceManager.cpp:36
 // src: PC_PDB_2019 0x142aed400: iGamepadLight_PipboyLightG. One definition, two functions: its dynamic initializer 0x142aed400 and its atexit
 // destructor 0x142bfd7f0.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightG("uiPipboyLightG:GamepadLight", 255u);
 
-// @f4 0x142aed460
+// @f4 0x142aed460  bsdevices/BSInputDeviceManager.cpp:35
 namespace ns_init_iGamepadLight_PipboyLightR {
 // src: PC_PDB_2019 0x142aed460: iGamepadLight_PipboyLightR. One definition, two functions: its dynamic initializer 0x142aed460 and its atexit
 // destructor 0x142bfd830.
 SettingT<INISettingCollection> iGamepadLight_PipboyLightR("uiPipboyLightR:GamepadLight", 0u);
 }   // namespace ns_init_iGamepadLight_PipboyLightR
 
-// @f4 0x142aed4c0
+// @f4 0x142aed4c0  bsdevices/BSInputDeviceManager.cpp:33
 // src: PC_PDB_2019 0x142aed4c0: iGamepadLight_PowerArmorB. One definition, two functions: its dynamic initializer 0x142aed4c0 and its atexit
 // destructor 0x142bfd870.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorB("uiPowerArmorB:GamepadLight", 0u);
 
-// @f4 0x142aed520
+// @f4 0x142aed520  bsdevices/BSInputDeviceManager.cpp:32
 namespace ns_init_iGamepadLight_PowerArmorG {
 // src: PC_PDB_2019 0x142aed520: iGamepadLight_PowerArmorG. One definition, two functions: its dynamic initializer 0x142aed520 and its atexit
 // destructor 0x142bfd8b0.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorG("uiPowerArmorG:GamepadLight", 173u);
 }   // namespace ns_init_iGamepadLight_PowerArmorG
 
-// @f4 0x142aed580
+// @f4 0x142aed580  bsdevices/BSInputDeviceManager.cpp:28
 // src: PC_PDB_2019 0x142aed580: iGamepadLight_PowerArmorLightB. One definition, two functions: its dynamic initializer 0x142aed580 and its atexit
 // destructor 0x142bfd8f0.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightB("uiPowerArmorLightB:GamepadLight", 255u);
 
-// @f4 0x142aed5e0
+// @f4 0x142aed5e0  bsdevices/BSInputDeviceManager.cpp:27
 namespace ns_init_iGamepadLight_PowerArmorLightG {
 // src: PC_PDB_2019 0x142aed5e0: iGamepadLight_PowerArmorLightG. One definition, two functions: its dynamic initializer 0x142aed5e0 and its atexit
 // destructor 0x142bfd930.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightG("uiPowerArmorLightG:GamepadLight", 255u);
 }   // namespace ns_init_iGamepadLight_PowerArmorLightG
 
-// @f4 0x142aed640
+// @f4 0x142aed640  bsdevices/BSInputDeviceManager.cpp:26
 // src: PC_PDB_2019 0x142aed640: iGamepadLight_PowerArmorLightR. One definition, two functions: its dynamic initializer 0x142aed640 and its atexit
 // destructor 0x142bfd970.
 SettingT<INISettingCollection> iGamepadLight_PowerArmorLightR("uiPowerArmorLightR:GamepadLight", 255u);
 
-// @f4 0x142aed6a0
+// @f4 0x142aed6a0  bsdevices/BSInputDeviceManager.cpp:31
 namespace ns_init_iGamepadLight_PowerArmorR {
 // src: PC_PDB_2019 0x142aed6a0: iGamepadLight_PowerArmorR. One definition, two functions: its dynamic initializer 0x142aed6a0 and its atexit
 // destructor 0x142bfd9b0.

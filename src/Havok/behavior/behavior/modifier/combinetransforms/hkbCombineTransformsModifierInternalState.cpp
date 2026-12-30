@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141fca0c0
+// @f4 0x141fca0c0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.cpp:16
 namespace ns_hkbCombineTransformsModifier_createInternalState {
 // src: PC_PDB_2019 0x141fca0c0 hkbCombineTransformsModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -29,7 +29,7 @@ hkbCombineTransformsModifierInternalState* hkbCombineTransformsModifier_createIn
 }
 }   // namespace ns_hkbCombineTransformsModifier_createInternalState
 
-// @f4 0x141fca110
+// @f4 0x141fca110  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.cpp:21
 namespace ns_hkbCombineTransformsModifier_getInternalState {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -54,7 +54,7 @@ void hkbCombineTransformsModifier_getInternalState(const hkbCombineTransformsMod
 }
 }   // namespace ns_hkbCombineTransformsModifier_getInternalState
 
-// @f4 0x141fca130
+// @f4 0x141fca130  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.cpp:29
 namespace ns_hkbCombineTransformsModifier_setInternalState {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -74,7 +74,7 @@ void hkbCombineTransformsModifier_setInternalState(hkbCombineTransformsModifier 
 }
 }   // namespace ns_hkbCombineTransformsModifier_setInternalState
 
-// @f4 0x141fca150
+// @f4 0x141fca150  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -92,7 +92,7 @@ Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fca170
+// @f4 0x141fca170  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierInternalState.h:24
 namespace ns_hkbCombineTransformsModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

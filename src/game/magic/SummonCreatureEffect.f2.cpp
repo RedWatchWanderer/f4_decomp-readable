@@ -3,7 +3,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x140c86110
+// @f4 0x140c86110  game/magic/SummonCreatureEffect.cpp:677
 struct NiPoint3 {
     float x, y, z;
     float length() const { return sqrtf(x*x + y*y + z*z); }

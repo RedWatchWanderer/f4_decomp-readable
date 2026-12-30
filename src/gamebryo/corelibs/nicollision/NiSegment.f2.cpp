@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiSegment in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c076a0
+// @f4 0x141c076a0  gamebryo/corelibs/nicollision/NiSegment.cpp:27
 extern "C" bool NiSegment_operator_eq(const float* self, const float* kSegment)
 {
     if (self[0] == kSegment[0] &&
@@ -16,7 +16,7 @@ extern "C" bool NiSegment_operator_eq(const float* self, const float* kSegment)
     return false;
 }
 
-// @f4 0x141c076f0
+// @f4 0x141c076f0  gamebryo/corelibs/nicollision/NiSegment.cpp:33
 class NiPoint3 {
 public:
     float x, y, z;

@@ -22,7 +22,7 @@
 #include "types/BSMagicShaderParticles.h"
 #include "types/EffectSetting.h"
 
-// @f4 0x140fc8fa0
+// @f4 0x140fc8fa0  game/ai/combat/Projectile.cpp:320
 namespace ns_Projectile_Manager_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
@@ -95,7 +95,7 @@ Projectile::Manager::Manager() : singleton(this), ProjectileLock() {
 }
 }   // namespace ns_Projectile_Manager_ctor
 
-// @f4 0x140fc99a0
+// @f4 0x140fc99a0  game/ai/combat/Projectile.cpp:731
 namespace ns_Projectile_ctor {
 class TESForm {
 public:
@@ -235,7 +235,7 @@ Projectile::Projectile()
 }
 }   // namespace ns_Projectile_ctor
 
-// @f4 0x140fc9bc0
+// @f4 0x140fc9bc0  game/ai/combat/Projectile.cpp:782
 namespace ns_Projectile_ctor_ProjectileLaunchData {
 class TESForm {
 public:

@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 
-// @f4 0x1414b2460
+// @f4 0x1414b2460  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpThreadSafetyCheck_ctor {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -70,7 +70,7 @@ hknpThreadSafetyCheck::hknpThreadSafetyCheck()
 }   // namespace ns_hknpThreadSafetyCheck_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b2640
+// @f4 0x1414b2640  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:60
 class hkCriticalSection
 {
 public:

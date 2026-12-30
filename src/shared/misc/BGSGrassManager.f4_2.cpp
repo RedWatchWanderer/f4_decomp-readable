@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/BSInstanceTriShape.h"
 
-// @f4 0x140190b70
+// @f4 0x140190b70  shared/misc/BGSGrassManager.cpp:741
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSGrassManager_AddCellGrassFromBuffer {
 #define BSTARRAY_SPECIAL_MEMBERS

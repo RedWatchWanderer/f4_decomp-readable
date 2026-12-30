@@ -37,7 +37,7 @@
 #include "enums/CameraStates.h"
 #include "types/hknpActivationMode.h"
 
-// @f4 0x141248a50
+// @f4 0x141248a50  game/ai/camera/PlayerCamera.cpp:206
 namespace ns_PlayerCamera_ctor {
 class TESObjectREFR;
 class TESCameraState;
@@ -253,7 +253,7 @@ PlayerCamera::PlayerCamera()
 }
 }   // namespace ns_PlayerCamera_ctor
 
-// @f4 0x141248c10
+// @f4 0x141248c10  game/ai/camera/PlayerCamera.cpp:215
 namespace ns_PlayerCamera_dtor {
 struct TESCameraState{virtual void Delete(unsigned);virtual void ShouldHandleEvent();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void Begin();virtual void Stop();unsigned long long unk08;long refs;void Drop(){if(!_InterlockedDecrement(&refs))Delete(1);}};
 struct Smart{TESCameraState* ptr;void reset(){TESCameraState* old=ptr;if(old){ptr=0;old->Drop();}}};
@@ -278,7 +278,7 @@ void PlayerCamera::PlayerCamera_dtor(){
 }
 }   // namespace ns_PlayerCamera_dtor
 
-// @f4 0x141248ee0
+// @f4 0x141248ee0  game/ai/camera/PlayerCamera.cpp:248
 namespace ns_PlayerCamera_SetCameraRoot {
 class TESCamera;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -483,7 +483,7 @@ void PlayerCamera::SetCameraRoot(NiNode *apCameraRoot) {
 }
 }   // namespace ns_PlayerCamera_SetCameraRoot
 
-// @f4 0x141249d70
+// @f4 0x141249d70  game/ai/camera/PlayerCamera.cpp:1220
 namespace ns_PlayerCamera_GetCameraPosition {
 // src: PC_PDB_2019 0x141249d70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
@@ -890,7 +890,7 @@ bool PlayerCamera::GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos)
 }
 }   // namespace ns_PlayerCamera_GetCameraPosition
 
-// @f4 0x14124a090
+// @f4 0x14124a090  game/ai/camera/PlayerCamera.cpp:1326
 namespace ns_PlayerCamera_UpdateCameraHeading {
 
 // vtable stand-ins: only the slots this function calls are named
@@ -1346,7 +1346,7 @@ void PlayerCamera::UpdateCameraHeading()
 }
 }   // namespace ns_PlayerCamera_UpdateCameraHeading
 
-// @f4 0x14124b180
+// @f4 0x14124b180  game/ai/camera/PlayerCamera.cpp:1444
 namespace ns_PlayerCamera_StartFurnitureMode {
 class Actor;
 class TESObjectREFR;
@@ -1529,7 +1529,7 @@ void PlayerCamera::StartFurnitureMode(const TESObjectREFR *apFurnitureREFR) {
 }
 }   // namespace ns_PlayerCamera_StartFurnitureMode
 
-// @f4 0x14124b320
+// @f4 0x14124b320  game/ai/camera/PlayerCamera.cpp:1513
 namespace ns_PlayerCamera_StopFurnitureMode {
 class Actor;
 class TESObjectREFR;
@@ -1740,7 +1740,7 @@ void PlayerCamera::StopFurnitureMode(bool abOnFurnitureEnter) {
 }
 }   // namespace ns_PlayerCamera_StopFurnitureMode
 
-// @f4 0x14124bc70
+// @f4 0x14124bc70  game/ai/camera/PlayerCamera.cpp:2126
 namespace ns_PlayerCamera_StartAnimatedMode {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -2229,7 +2229,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
 }
 }   // namespace ns_PlayerCamera_StartAnimatedMode
 
-// @f4 0x14124beb0
+// @f4 0x14124beb0  game/ai/camera/PlayerCamera.cpp:2182
 namespace ns_PlayerCamera_StopAnimatedMode {
 // "bDisableAutoVanityMode:Camera" (the dynamic initialiser at 0x142ac4640).
 extern Setting bDisableAutoVanityMode_G;
@@ -2408,7 +2408,7 @@ void PlayerCamera::StopAnimatedMode()
 }
 }   // namespace ns_PlayerCamera_StopAnimatedMode
 
-// @f4 0x14124caa0
+// @f4 0x14124caa0  game/ai/camera/PlayerCamera.cpp:1155
 #pragma push_macro("g_vectorfConstants")
 namespace ns_PlayerCamera_MovePhysicsBodyToWorld {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2698,7 +2698,7 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
 }   // namespace ns_PlayerCamera_MovePhysicsBodyToWorld
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14124d6f0
+// @f4 0x14124d6f0  game/ai/camera/PlayerCamera.cpp:1857
 namespace ns_PlayerCamera_SaveGame {
 class TESFileArray;
 class TESForm {
@@ -3063,7 +3063,7 @@ void PlayerCamera::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_PlayerCamera_SaveGame
 
-// @f4 0x14124e110
+// @f4 0x14124e110  game/ai/camera/PlayerCamera.cpp:2000
 namespace ns_PlayerCamera_Revert {
 // src: PC_PDB_2019 0x14124e110
 
@@ -3289,7 +3289,7 @@ void PlayerCamera::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_PlayerCamera_Revert
 
-// @f4 0x14124e410
+// @f4 0x14124e410  game/ai/camera/PlayerCamera.cpp:2093
 namespace ns_PlayerCamera_AllowCharacterRotation {
 struct GlobalState
 {
@@ -3403,7 +3403,7 @@ bool PlayerCamera::AllowCharacterRotation() const
 }
 }   // namespace ns_PlayerCamera_AllowCharacterRotation
 
-// @f4 0x14124ea20
+// @f4 0x14124ea20  game/ai/camera/PlayerCamera.cpp:1757
 namespace ns_ShouldAdjust1stPersonFOVOnly {
 class NiRefObject {
 public:
@@ -3504,7 +3504,7 @@ bool HandleOwner::ShouldAdjust1stPersonFOVOnly()
 }
 }   // namespace ns_ShouldAdjust1stPersonFOVOnly
 
-// @f4 0x141250390
+// @f4 0x141250390  Havok/physics/physics/dynamics/world/hknpWorld.inl:52
 namespace ns_hknpWorld_createDynamicBody {
 struct hknpMotionIdDiscriminant;
 typedef hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant> hknpBodyQualityId;
@@ -3606,47 +3606,47 @@ hknpBodyId hknpWorld::createDynamicBody(const hknpBodyCinfo& bodyCinfo, const hk
 }
 }   // namespace ns_hknpWorld_createDynamicBody
 
-// @f4 0x142ac4640
+// @f4 0x142ac4640  game/ai/camera/PlayerCamera.cpp:75
 namespace ns_init_bDisableAutoVanityMode_G {
 // src: PC_PDB_2019 0x142ac4640: bDisableAutoVanityMode_G. One definition, two functions: its dynamic initializer 0x142ac4640 and its atexit
 // destructor 0x142bef390.
 SettingT<INISettingCollection> bDisableAutoVanityMode_G("bDisableAutoVanityMode:Camera", false);
 }   // namespace ns_init_bDisableAutoVanityMode_G
 
-// @f4 0x142ac46a0
+// @f4 0x142ac46a0  game/ai/camera/PlayerCamera.cpp:76
 namespace ns_init_bForceAutoVanityMode_G {
 // src: PC_PDB_2019 0x142ac46a0: bForceAutoVanityMode_G. One definition, two functions: its dynamic initializer 0x142ac46a0 and its atexit
 // destructor 0x142bef3d0.
 SettingT<INISettingCollection> bForceAutoVanityMode_G("bForceAutoVanityMode:Camera", false);
 }   // namespace ns_init_bForceAutoVanityMode_G
 
-// @f4 0x142ac4b10
+// @f4 0x142ac4b10  game/ai/camera/PlayerCamera.cpp:84
 namespace ns_init_fLookingSpeed_G {
 // src: PC_PDB_2019 0x142ac4b10: fLookingSpeed_G. One definition, two functions: its dynamic initializer 0x142ac4b10 and its atexit
 // destructor 0x142bef650.
 SettingT<INISettingCollection> fLookingSpeed_G("fLookingSpeed:Camera", 0.1f);
 }   // namespace ns_init_fLookingSpeed_G
 
-// @f4 0x142ac4ce0
+// @f4 0x142ac4ce0  game/ai/camera/PlayerCamera.cpp:89
 // src: PC_PDB_2019 0x142ac4ce0: iAnimatedTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4ce0 and its atexit
 // destructor 0x142bef710.
 SettingT<INISettingCollection> iAnimatedTransitionMillis_G("iAnimatedTransitionMillis:Camera", 1000);
 
-// @f4 0x142ac4d40
+// @f4 0x142ac4d40  game/ai/camera/PlayerCamera.cpp:88
 namespace ns_init_iBleedoutTransitionMillis_G {
 // src: PC_PDB_2019 0x142ac4d40: iBleedoutTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4d40 and its atexit
 // destructor 0x142bef750.
 SettingT<INISettingCollection> iBleedoutTransitionMillis_G("iBleedoutTransitionMillis:Camera", 500);
 }   // namespace ns_init_iBleedoutTransitionMillis_G
 
-// @f4 0x142ac4da0
+// @f4 0x142ac4da0  game/ai/camera/PlayerCamera.cpp:90
 namespace ns_init_iDialogueTransitionMillis_G {
 // src: PC_PDB_2019 0x142ac4da0: iDialogueTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4da0 and its atexit
 // destructor 0x142bef790.
 SettingT<INISettingCollection> iDialogueTransitionMillis_G("iDialogueTransitionMillis:Camera", 500);
 }   // namespace ns_init_iDialogueTransitionMillis_G
 
-// @f4 0x142ac4e00
+// @f4 0x142ac4e00  game/ai/camera/PlayerCamera.cpp:87
 namespace ns_init_iHorseTransitionMillis_G {
 // src: PC_PDB_2019 0x142ac4e00: iHorseTransitionMillis_G. One definition, two functions: its dynamic initializer 0x142ac4e00 and its atexit
 // destructor 0x142bef7d0.

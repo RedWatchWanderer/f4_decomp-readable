@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <cmath>
 
-// @f4 0x141c73bd0
+// @f4 0x141c73bd0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:158
 // NiPSysGrowFadeModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and the grow/fade times and generations are the same.
 
@@ -27,7 +27,7 @@ bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFade
 	return NiPSysModifier_IsEqual(self, pkObject) && self->growTime == pkObject->growTime && self->growGeneration == pkObject->growGeneration && self->fadeTime == pkObject->fadeTime && self->baseScale == pkObject->baseScale && self->fadeGeneration == pkObject->fadeGeneration;
 }
 
-// @f4 0x141c73d90
+// @f4 0x141c73d90  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:49
 // Reference: FNV nipsysgrowfademodifier.cpp; target data layout and result adapted.
 extern const float NiPSysModifier_ms_fEpsilon;
 struct NiParticleInfo {float field0,field4,field8,age,lifeSpan,m_numElementsToReadInThisBlock;unsigned short generation,field1a;unsigned int field1c;};
@@ -135,7 +135,7 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* pkData)
     return true;
 }
 
-// @f4 0x142af3810
+// @f4 0x142af3810  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier;
@@ -148,7 +148,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysGrowFadeModifier = factor / sqrtf(divisor);
 }
 
-// @f4 0x142af3830
+// @f4 0x142af3830  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

@@ -10,7 +10,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x140723130
+// @f4 0x140723130  shared/ai/PackageDataEscort.cpp:39
 namespace ns_TESEscortPackageData_ctor_PackageDataEscort {
 struct TESEscortPackageData
 {
@@ -29,7 +29,7 @@ TESEscortPackageData* TESEscortPackageData_ctor_PackageDataEscort(TESEscortPacka
 }
 }   // namespace ns_TESEscortPackageData_ctor_PackageDataEscort
 
-// @f4 0x140723160
+// @f4 0x140723160  shared/ai/PackageDataEscort.cpp:45
 namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA {
 struct TESEscortPackageData;
 struct PACK_ESCORT_DATA;
@@ -57,7 +57,7 @@ TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackag
 }
 }   // namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA
 
-// @f4 0x1407231d0
+// @f4 0x1407231d0  shared/ai/PackageDataEscort.cpp:57
 namespace ns_TESEscortPackageData_Copy {
 struct TESEscortPackageData;
 struct PackageLocation;
@@ -127,7 +127,7 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
 }
 }   // namespace ns_TESEscortPackageData_Copy
 
-// @f4 0x1407232a0
+// @f4 0x1407232a0  shared/ai/PackageDataEscort.cpp:78
 namespace ns_TESEscortPackageData_Compare {
 class TESEscortPackageData { public: virtual ~TESEscortPackageData(); };
 struct LocationDescriptor;
@@ -156,7 +156,7 @@ bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* apCompare)
 }
 }   // namespace ns_TESEscortPackageData_Compare
 
-// @f4 0x140723330
+// @f4 0x140723330  shared/ai/PackageDataEscort.cpp:101
 // src: RTTI .?AVTESEscortPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESEscortPackageData {
@@ -169,7 +169,7 @@ void TESEscortPackageData::InitItem()
 {
 }
 
-// @f4 0x140723340
+// @f4 0x140723340  shared/ai/PackageDataEscort.cpp:149
 namespace ns_TESEscortPackageData_SaveGame {
 // src: PC_PDB_2019 0x140723340 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
@@ -255,7 +255,7 @@ void TESEscortPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESEscortPackageData_SaveGame
 
-// @f4 0x1407233e0
+// @f4 0x1407233e0  shared/ai/PackageDataEscort.cpp:161
 namespace ns_TESEscortPackageData_LoadGame {
 // src: pack owner (TESEscortPackageData, virtual function slot 5)
 

@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142aece60
+// @f4 0x142aece60  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_BSCorePCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
@@ -30,7 +30,7 @@ void init_std_num_put_id_char_BSCorePCH()
 }
 }   // namespace ns_init_std_num_put_id_char_BSCorePCH
 
-// @f4 0x142aece70
+// @f4 0x142aece70  VC/xlocmon:232
 namespace ns_init_std_num_put_id_wchar_t_BSCorePCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std

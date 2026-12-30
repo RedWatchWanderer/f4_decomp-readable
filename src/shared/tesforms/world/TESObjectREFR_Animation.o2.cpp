@@ -10,7 +10,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/NiCamera.h"
 
-// @f4 0x140430ae0
+// @f4 0x140430ae0  shared/tesforms/world/TESObjectREFR_Animation.cpp:95
 namespace ns_TESObjectREFR_InitAnimation {
 extern "C" {
 extern __declspec(thread) int etMemContextS;
@@ -180,7 +180,7 @@ void TESObjectREFR::InitAnimation()
 }
 }   // namespace ns_TESObjectREFR_InitAnimation
 
-// @f4 0x1404334f0
+// @f4 0x1404334f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent {
 struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
 
@@ -201,7 +201,7 @@ uint32_t BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::BSTArray_Add_BSActive
 }
 }   // namespace ns_BSTArray_Add_BSActiveGraphIfInactiveEvent
 
-// @f4 0x1404335f0
+// @f4 0x1404335f0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -219,7 +219,7 @@ uint32_t BSTArray_AddUninitialized_BSActiveGraphIfInactiveEvent(BhkNPCollisionOb
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x1404338f0
+// @f4 0x1404338f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -299,7 +299,7 @@ void BSTEventSource_BSAnimationGraphEvent_RegisterSink(EventSinkLists* source, v
 }
 }   // namespace ns_BSTEventSource_BSAnimationGraphEvent_RegisterSink
 
-// @f4 0x140433b90
+// @f4 0x140433b90  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink {
 struct ListedObject;
 
@@ -386,7 +386,7 @@ void BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink(ObjectLists* lis
 }
 }   // namespace ns_BSTEventSource_BSActiveGraphIfInactiveEvent_UnregisterSink
 
-// @f4 0x140433d30
+// @f4 0x140433d30  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSAnimationGraphEvent_UnregisterSink {
 struct ListedObject;
 

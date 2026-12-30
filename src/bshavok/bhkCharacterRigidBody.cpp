@@ -17,7 +17,7 @@
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x141e1d3f0
+// @f4 0x141e1d3f0  bshavok/bhkCharacterRigidBody.cpp:105
 namespace ns_hknpBSCharacterRigidBody_setWorld {
 class hknpBSWorld;
 struct hknpBSCharacterRigidBody;
@@ -89,7 +89,7 @@ void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apWorld)
 }
 }   // namespace ns_hknpBSCharacterRigidBody_setWorld
 
-// @f4 0x141e1e1a0
+// @f4 0x141e1e1a0  bshavok/bhkCharacterRigidBody.cpp:123
 namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions {
 uint64_t hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t hkSignal1_subscribe_hknpBSCharacterRigidBody(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -124,7 +124,7 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 }
 }   // namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions
 
-// @f4 0x141e1e240
+// @f4 0x141e1e240  bshavok/bhkCharacterRigidBody.cpp:135
 uint64_t hkSignal_unsubscribeAll(uint64_t, uint64_t);
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 
@@ -149,7 +149,7 @@ void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
     return;
 }
 
-// @f4 0x141e1e560
+// @f4 0x141e1e560  bshavok/bhkCharacterRigidBody.cpp:231
 namespace ns_hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve_Finish {
 template<int Alignment> class BSTAlignedHeapArrayAllocator {
 public:
@@ -282,7 +282,7 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve_Finish(const Comman
 }
 }   // namespace ns_hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve_Finish
 
-// @f4 0x141e1eae0
+// @f4 0x141e1eae0  bshavok/bhkCharacterRigidBody.cpp:294
 namespace ns_bhkCharacterRigidBody_AddContactConstraintImmediateMT {
 extern const float real_3f800000;               // 1.0f, the "unclipped impulse" fraction
 extern const unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];     // the allocator functor's vftable
@@ -474,7 +474,7 @@ void bhkCharacterRigidBody::AddContactConstraintImmediateMT(
 }
 }   // namespace ns_bhkCharacterRigidBody_AddContactConstraintImmediateMT
 
-// @f4 0x141e1eca0
+// @f4 0x141e1eca0  bshavok/bhkCharacterRigidBody.cpp:29
 namespace ns_CloneCritLock {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -505,7 +505,7 @@ extern "C" void CloneCritLock()
 }
 }   // namespace ns_CloneCritLock
 
-// @f4 0x141e1efa0
+// @f4 0x141e1efa0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_bhkCharRigidBodyManager {
 
 class hknpCharacterRigidBody;
@@ -557,7 +557,7 @@ void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCo
 template void BSTArray<bhkCharRigidBodyManager::SetCharRBLinVelCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<const bhkCharRigidBodyManager::SetCharRBLinVelCmd&>(uint32_t, uint32_t, const bhkCharRigidBodyManager::SetCharRBLinVelCmd&);
 }   // namespace ns_BSTArray_ConstructItems_bhkCharRigidBodyManager
 
-// @f4 0x141e1f0f0
+// @f4 0x141e1f0f0  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
 // G002 (havok): allocate-and-construct, 138 B. The thread-local memory-
 // router heap allocates a 0x20-byte slot object; on success the object is
@@ -603,7 +603,7 @@ void* hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* 
 }
 }   // namespace ns_hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody
 
-// @f4 0x141e1f180
+// @f4 0x141e1f180  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal1_subscribe_hknpBSCharacterRigidBody {
 // G002 (havok): allocate-and-construct, 138 B. The thread-local memory-
 // router heap allocates a 0x20-byte slot object; on success the object is
@@ -649,7 +649,7 @@ void* hkSignal1_subscribe_hknpBSCharacterRigidBody(void* owner, hkUptr object, h
 }
 }   // namespace ns_hkSignal1_subscribe_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f210
+// @f4 0x141e1f210  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody {
 // G002 (havok): allocate-and-construct, 138 B. The thread-local memory-
 // router heap allocates a 0x20-byte slot object; on success the object is
@@ -695,7 +695,7 @@ void* hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(void* owner, hk
 }
 }   // namespace ns_hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f410
+// @f4 0x141e1f410  bshavok/bhkCharacterRigidBody.h:49
 // The rigid body, with the base fields and the initialised block.
 struct Self
 {
@@ -739,7 +739,7 @@ extern "C" Self* hknpBSCharacterRigidBody_ctor(Self* self)
     return self;
 }
 
-// @f4 0x141e1f500
+// @f4 0x141e1f500  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -781,7 +781,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpBSCharacterRigidBody_hknpCharacterRi
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpBSCharacterRigidBody_hknpCharacterRigidBody
 
-// @f4 0x141e1f530
+// @f4 0x141e1f530  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_new_hknpBSCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -823,7 +823,7 @@ void* hkSignal1_MemberSlot_operator_new_hknpBSCharacterRigidBody()
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f560
+// @f4 0x141e1f560  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody {
 class hkMemoryAllocator
 {
@@ -848,7 +848,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpStepInput_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f590
+// @f4 0x141e1f590  bshavok/bhkCharacterRigidBody.h:44
 namespace ns_hknpBSCharacterRigidBody_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -890,7 +890,7 @@ void* hknpBSCharacterRigidBody_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hknpBSCharacterRigidBody_operator_new
 
-// @f4 0x141e1f5c0
+// @f4 0x141e1f5c0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -921,7 +921,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpBSCharacterRigidBody_hknpCharacter
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpBSCharacterRigidBody_hknpCharacterRigidBody
 
-// @f4 0x141e1f600
+// @f4 0x141e1f600  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_delete_hknpBSCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -952,7 +952,7 @@ void hkSignal1_MemberSlot_operator_delete_hknpBSCharacterRigidBody(void* p)
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_delete_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f640
+// @f4 0x141e1f640  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpBSCharacterRigidBody {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -983,7 +983,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpBSCharacterRigidBody
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpStepInput_hknpBSCharacterRigidBody
 
-// @f4 0x141e1f680
+// @f4 0x141e1f680  bshavok/bhkCharacterRigidBody.h:44
 namespace ns_hknpBSCharacterRigidBody_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1164,7 +1164,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpBSCharacterRigidBody_scalar_deleting_dtor
 
-// @f4 0x141e1f8b0
+// @f4 0x141e1f8b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AddConstraintImmediateCmd {
 struct Object;
 struct AddConstraintImmediateCmd;
@@ -1231,7 +1231,7 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediat
 }
 }   // namespace ns_BSTArray_Add_AddConstraintImmediateCmd
 
-// @f4 0x141e1f940
+// @f4 0x141e1f940  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_SetCharRBLinVelCmd {
 struct Object;
 struct SetCharRBLinVelCmd;
@@ -1289,7 +1289,7 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
 }
 }   // namespace ns_BSTArray_Add_SetCharRBLinVelCmd
 
-// @f4 0x141e1f9b0
+// @f4 0x141e1f9b0  bscore/BSTArray.inl:731
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -1300,7 +1300,7 @@ uint32_t AppendAlignedEntryOfSize40(uint8_t* fields) {
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x40);
 }
 
-// @f4 0x141e1f9f0
+// @f4 0x141e1f9f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SetCharRBLinVelCmd {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -1313,7 +1313,7 @@ uint32_t AppendAlignedEntryOfSize30(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_SetCharRBLinVelCmd
 
-// @f4 0x141e1fa30
+// @f4 0x141e1fa30  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_setSize {
 // src: Havok (hkArrayBase<T>::_setSize for a 64-byte element with a constructor): reserves max(n, twice the
 // capacity) through hkArrayUtil::_reserve when needed, constructs the new elements and sets the size to n. The
@@ -1370,7 +1370,7 @@ void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 template class LocalHkArrayBase<Element>;
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_setSize
 
-// @f4 0x141e1fb50
+// @f4 0x141e1fb50  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpBSCharacterRigidBody_hknpCharacterRigidBody {
 struct Object
 {
@@ -1388,7 +1388,7 @@ void Object::hkSignal2_MemberSlot_call_hknpBSCharacterRigidBody_hknpCharacterRig
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpBSCharacterRigidBody_hknpCharacterRigidBody
 
-// @f4 0x141e1fb60
+// @f4 0x141e1fb60  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal1_MemberSlot_call_hknpBSCharacterRigidBody {
 struct Object
 {
@@ -1406,7 +1406,7 @@ void Object::hkSignal1_MemberSlot_call_hknpBSCharacterRigidBody()
 }
 }   // namespace ns_hkSignal1_MemberSlot_call_hknpBSCharacterRigidBody
 
-// @f4 0x141e1fb70
+// @f4 0x141e1fb70  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpStepInput_hknpBSCharacterRigidBody {
 struct Object
 {
@@ -1424,7 +1424,7 @@ void Object::hkSignal2_MemberSlot_call_hknpStepInput_hknpBSCharacterRigidBody()
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpStepInput_hknpBSCharacterRigidBody
 
-// @f4 0x141e1fb80
+// @f4 0x141e1fb80  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_copy {
 typedef uint8_t hkUint8;
 typedef int8_t hkInt8;
@@ -1486,7 +1486,7 @@ public:
 template void hkArrayBase<hknpCharacterRigidBody::ContactPointInfo>::copy(hknpCharacterRigidBody::ContactPointInfo* dst, const hknpCharacterRigidBody::ContactPointInfo* src, int n);
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_copy
 
-// @f4 0x141e1fec0
+// @f4 0x141e1fec0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1500,7 +1500,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpBSCharacterRigidBody_hknpCharacterRigid
     return 0;
 }
 
-// @f4 0x141e1fee0
+// @f4 0x141e1fee0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1514,7 +1514,7 @@ int hkSignal1_MemberSlot_matchMethod_hknpBSCharacterRigidBody(void* a, void* b, 
     return 0;
 }
 
-// @f4 0x141e1ff00
+// @f4 0x141e1ff00  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void* a, void* b, int c)
 {
     if (c == 8)
@@ -1528,7 +1528,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpStepInput_hknpBSCharacterRigidBody(void
     return 0;
 }
 
-// @f4 0x141e1ff20
+// @f4 0x141e1ff20  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpCharacterRigidBody {
 class hkMemoryAllocator;
 
@@ -1591,7 +1591,7 @@ void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int size)
 }
 }   // namespace ns_hkArray_setSize_hknpCharacterRigidBody
 
-// @f4 0x142b14d50
+// @f4 0x142b14d50  bshavok/bhkCharacterRigidBody.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkCharacterRigidBody_ms_RTTI;
@@ -1604,7 +1604,7 @@ void init_bhkCharacterRigidBody_ms_RTTI()
     NiRTTI_ctor(&bhkCharacterRigidBody_ms_RTTI, "bhkCharacterRigidBody", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142b14d70
+// @f4 0x142b14d70  bshavok/bhkCharacterRigidBody.cpp:26
 extern int CloneCrit_uiLockCount;
 
 void init_CloneCrit()
@@ -1612,7 +1612,7 @@ void init_CloneCrit()
     CloneCrit_uiLockCount = 0;
 }
 
-// @f4 0x142b14d80
+// @f4 0x142b14d80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody {
 extern float fHk2BSScaleSC_bhkCharacterRigidBody;
 extern float fBS2HkScaleSC_bhkCharacterRigidBody;
@@ -1624,7 +1624,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharacterRigidBody
 
-// @f4 0x142b14da0
+// @f4 0x142b14da0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterRigidBody;
 extern float vBS2HkScaleSC_bhkCharacterRigidBody;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterRigidBody;

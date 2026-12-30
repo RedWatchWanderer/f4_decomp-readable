@@ -36,7 +36,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141003950
+// @f4 0x141003950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -58,7 +58,7 @@ bool CombatCoverMap_lambda_3917b636_operator_call(HandleOwner* owner, void** aHa
 }
 }   // namespace ns_CombatCoverMap_lambda_3917b636_operator_call
 
-// @f4 0x1410039a0
+// @f4 0x1410039a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatCoverMap_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -78,7 +78,7 @@ bool CombatCoverMap_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_CombatCoverMap_lambda_4b841932_operator_call
 
-// @f4 0x141003a30
+// @f4 0x141003a30  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatCoverMap_lambda_a5aa8a6a_operator_call {
 struct Node
 {
@@ -108,7 +108,7 @@ uint32_t CombatCoverMap_lambda_a5aa8a6a_operator_call(NodeRef* a_this, Node* arS
 }
 }   // namespace ns_CombatCoverMap_lambda_a5aa8a6a_operator_call
 
-// @f4 0x141003aa0
+// @f4 0x141003aa0  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatCoverMap_lambda_5e200629_operator_call {
 struct Node
 {
@@ -138,7 +138,7 @@ uint32_t CombatCoverMap_lambda_5e200629_operator_call(NodeRef* a_this, Node* arS
 }
 }   // namespace ns_CombatCoverMap_lambda_5e200629_operator_call
 
-// @f4 0x141003b10
+// @f4 0x141003b10  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatCoverMap_lambda_e34e79dd_operator_call {
 struct ShapeKey;
 
@@ -175,7 +175,7 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* arShape)
 }
 }   // namespace ns_CombatCoverMap_lambda_e34e79dd_operator_call
 
-// @f4 0x141003c00
+// @f4 0x141003c00  game/ai/combat/CombatCoverMap.cpp:62
 
 extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& other)
 {
@@ -190,7 +190,7 @@ extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, 
     return false;
 }
 
-// @f4 0x141003c30
+// @f4 0x141003c30  game/ai/combat/CombatCoverMap.cpp:70
 struct FloatRange
 {
     uint8_t m_auGap00[8];
@@ -208,7 +208,7 @@ float CombatCoverSegment_CalculateDistance(FloatRange* self, float value)
     return self->m_fMin - value;
 }
 
-// @f4 0x141003c60
+// @f4 0x141003c60  game/ai/combat/CombatCoverMap.cpp:85
 namespace ns_CombatCoverSegment_SetData {
 struct CombatCoverSegment;
 
@@ -228,7 +228,7 @@ void CombatCoverSegment::SetData(float afStart, float afEnd, unsigned __int64 ap
 }
 }   // namespace ns_CombatCoverSegment_SetData
 
-// @f4 0x141003c80
+// @f4 0x141003c80  game/ai/combat/CombatCoverMap.cpp:100
 namespace ns_CombatCoverReservation_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -296,7 +296,7 @@ CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge& arCoverEdg
 }
 }   // namespace ns_CombatCoverReservation_ctor
 
-// @f4 0x141004320
+// @f4 0x141004320  game/ai/combat/CombatCoverMap.cpp:247
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment {
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 
@@ -404,7 +404,7 @@ CombatCoverLocation* CombatCoverReservation::ReserveCover(const CombatCoverEdgeS
 }
 }   // namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment
 
-// @f4 0x1410044e0
+// @f4 0x1410044e0  game/ai/combat/CombatCoverMap.cpp:277
 namespace ns_CombatCoverReservation_UnreserveCover {
 // src: PC_PDB_2019 0x1410044e0
 
@@ -470,7 +470,7 @@ bool CombatCoverReservation::UnreserveCover(CombatCoverLocation* apCoverLocation
 }
 }   // namespace ns_CombatCoverReservation_UnreserveCover
 
-// @f4 0x141004840
+// @f4 0x141004840  game/ai/combat/CombatCoverMap.cpp:470
 namespace ns_CombatCoverReservation_FindUnreservedSegment {
 // addr: 0x141004840
 // src: PC_PDB_2019 0x141004840
@@ -565,7 +565,7 @@ void CombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(float 
 }
 }   // namespace ns_CombatCoverReservation_FindUnreservedSegment
 
-// @f4 0x141004900
+// @f4 0x141004900  game/ai/combat/CombatCoverMap.cpp:515
 namespace ns_CombatCoverReservation_ValidateCoverEdge {
 
 class CombatCoverEdge {
@@ -687,7 +687,7 @@ bool CombatCoverReservation::ValidateCoverEdge()
 }
 }   // namespace ns_CombatCoverReservation_ValidateCoverEdge
 
-// @f4 0x141004c20
+// @f4 0x141004c20  game/ai/combat/CombatCoverMap.cpp:387
 // Slack taken off each side of the span before it is compared with an entry.
 const float kTolerance = 0.0001f;
 
@@ -727,7 +727,7 @@ bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
     return result;
 }
 
-// @f4 0x141004e60
+// @f4 0x141004e60  game/ai/combat/CombatCoverMap.cpp:628
 namespace ns_CombatCoverMap_ctor {
 class CombatCoverMap;
 extern "C" CombatCoverMap* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
@@ -807,7 +807,7 @@ CombatCoverMap::CombatCoverMap()
 }
 }   // namespace ns_CombatCoverMap_ctor
 
-// @f4 0x141004eb0
+// @f4 0x141004eb0  game/ai/combat/CombatCoverMap.cpp:633
 namespace ns_CombatCoverMap_dtor {
 // src: reasoned layout from this function: the owner (the list at +0x10)
 struct CombatCoverMap {
@@ -831,7 +831,7 @@ void CombatCoverMap_dtor(CombatCoverMap* owner)
 }
 }   // namespace ns_CombatCoverMap_dtor
 
-// @f4 0x141005930
+// @f4 0x141005930  game/ai/combat/CombatCoverMap.cpp:109
 namespace ns_CalculateCoverDirection {
 // A 3D point.  src: modding community (NiPoint3)
 struct NiPoint3
@@ -870,7 +870,7 @@ uint32_t CombatCoverSearchData::CalculateCoverDirection(const CombatCoverSearchD
 }
 }   // namespace ns_CalculateCoverDirection
 
-// @f4 0x1410059c0
+// @f4 0x1410059c0  game/ai/combat/CombatCoverMap.cpp:122
 namespace ns_AddCoverOffset {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
 
@@ -906,7 +906,7 @@ void AddCoverOffset(Obj* arOffsetArray, float afOffset, uint32_t auiDirection, b
 }
 }   // namespace ns_AddCoverOffset
 
-// @f4 0x141005a60
+// @f4 0x141005a60  game/ai/combat/CombatCoverMap.cpp:525
 namespace ns_CombatCoverMap_lambda_df021635_operator_call {
 struct CombatCoverSegment;
 
@@ -940,7 +940,7 @@ __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegme
 }
 }   // namespace ns_CombatCoverMap_lambda_df021635_operator_call
 
-// @f4 0x141005b10
+// @f4 0x141005b10  game/ai/combat/CombatCoverMap.cpp:529
 struct TargetStruct
 {
     uint8_t unk00[0xac];
@@ -959,7 +959,7 @@ extern "C" int32_t CombatCoverMap_lambda_37417139_operator_call(void* rcx, Targe
     return 1;
 }
 
-// @f4 0x141005b30
+// @f4 0x141005b30  game/ai/combat/CombatCoverMap.cpp:529
 namespace ns_CombatCoverMap_lambda_37417139_helper_func_cdecl {
 struct CombatCoverMap_lambda_37417139_helper_func_cdecl_Struct {
     uint8_t unk00[0xac];
@@ -976,7 +976,7 @@ extern "C" int CombatCoverMap_lambda_37417139_helper_func_cdecl(CombatCoverMap_l
 }
 }   // namespace ns_CombatCoverMap_lambda_37417139_helper_func_cdecl
 
-// @f4 0x141005b50
+// @f4 0x141005b50  game/ai/combat/CombatCoverMap.cpp:529
 namespace ns_CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64 {
 // CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64: returns the address of CombatCoverMap_lambda_37417139_helper_func_cdecl.
 // src: reasoned â€” RIP-relative lea of a known function (L43).
@@ -984,10 +984,10 @@ extern "C" void CombatCoverMap_lambda_37417139_helper_func_cdecl();
 void* CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64(void* self) { return (void*)&CombatCoverMap_lambda_37417139_helper_func_cdecl; }
 }   // namespace ns_CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64
 
-// @f4 0x141005b60
+// @f4 0x141005b60  game/ai/combat/CombatCoverMap.cpp:758
 void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x141005b70
+// @f4 0x141005b70  game/ai/combat/CombatCoverMap.cpp:758
 namespace ns_CombatCoverMap_lambda_96b28801_operator_call {
 struct Object;
 struct Object2;
@@ -1042,7 +1042,7 @@ int CombatCoverMap_lambda_96b28801_operator_call(Object* apArg1, Object4* apRese
 }
 }   // namespace ns_CombatCoverMap_lambda_96b28801_operator_call
 
-// @f4 0x141005c20
+// @f4 0x141005c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverMap_lambda_c41c8535_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1055,7 +1055,7 @@ bool CombatCoverMap_lambda_c41c8535_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_CombatCoverMap_lambda_c41c8535_operator_call
 
-// @f4 0x141005ca0
+// @f4 0x141005ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverMap_lambda_537e6419_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1068,7 +1068,7 @@ bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_CombatCoverMap_lambda_537e6419_operator_call
 
-// @f4 0x141005d30
+// @f4 0x141005d30  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1079,7 +1079,7 @@ bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141005d50
+// @f4 0x141005d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatCoverMap_lambda_56edf268_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1091,7 +1091,7 @@ bool CombatCoverMap_lambda_56edf268_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatCoverMap_lambda_56edf268_helper_func_cdecl
 
-// @f4 0x141005da0
+// @f4 0x141005da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatCoverMap_lambda_ba9d2494_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1118,7 +1118,7 @@ bool CombatCoverMap_lambda_ba9d2494_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_CombatCoverMap_lambda_ba9d2494_operator_call
 
-// @f4 0x141005df0
+// @f4 0x141005df0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatCoverMap_lambda_ba9d2494_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1138,7 +1138,7 @@ bool CombatCoverMap_lambda_ba9d2494_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_CombatCoverMap_lambda_ba9d2494_helper_func_cdecl
 
-// @f4 0x141005ec0
+// @f4 0x141005ec0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation {
 struct ScatterTableEntry
 {
@@ -1189,7 +1189,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation
 
-// @f4 0x1410060b0
+// @f4 0x1410060b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_CombatCoverReservation {
 class Item;
 
@@ -1227,7 +1227,7 @@ uint32_t ItemArray::BSTArray_ForEach_CombatCoverReservation(ItemVisitor* functor
 }
 }   // namespace ns_BSTArray_ForEach_CombatCoverReservation
 
-// @f4 0x141006120
+// @f4 0x141006120  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_CombatCoverSegment {
 class CombatCoverLocation;
 struct CombatCoverSegment
@@ -1293,7 +1293,7 @@ int BSTArray_ForEach_CombatCoverSegment(CoverArray* arr, const void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_CombatCoverSegment
 
-// @f4 0x141006170
+// @f4 0x141006170  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap {
 struct TableEntry
 {
@@ -1337,7 +1337,7 @@ bool BSTScatterTableKernel_GetAt_CombatCoverMap(TableHeader* table, TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap
 
-// @f4 0x1410061e0
+// @f4 0x1410061e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_CombatCoverReservation {
 struct PoolAllocator;
 
@@ -1377,7 +1377,7 @@ void BSTScatterTableBase_KillTable_uint_CombatCoverReservation(PoolOwner* owner,
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_CombatCoverReservation
 
-// @f4 0x1410063d0
+// @f4 0x1410063d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1458,7 +1458,7 @@ bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor
 
-// @f4 0x141006540
+// @f4 0x141006540  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1484,7 +1484,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKernel
 
-// @f4 0x1410065e0
+// @f4 0x1410065e0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_CombatCoverReservation_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -1498,7 +1498,7 @@ InitializedOwner* BSScrapArray_CombatCoverReservation_ctor(InitializedOwner* sel
 }
 }   // namespace ns_BSScrapArray_CombatCoverReservation_ctor
 
-// @f4 0x141006610
+// @f4 0x141006610  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -1521,7 +1521,7 @@ PointerListB* BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor(Pointer
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_ctor
 
-// @f4 0x141006640
+// @f4 0x141006640  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1561,7 +1561,7 @@ void AllocatorArray::BSScrapArray_CombatCoverReservation_dtor()
 }
 }   // namespace ns_BSScrapArray_CombatCoverReservation_dtor
 
-// @f4 0x141006910
+// @f4 0x141006910  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1587,7 +1587,7 @@ void AllocatorArray::BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor(
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor
 
-// @f4 0x141006940
+// @f4 0x141006940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_dtor {
 struct CombatCoverSegment;  // CombatCoverSegment
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1612,7 +1612,7 @@ void CombatCoverSegmentArray::BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141006a00
+// @f4 0x141006a00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatCoverReservation {
 struct Entry {
     void* value;
@@ -1711,7 +1711,7 @@ void CombatCoverReservation::CombatCoverReservation_dtor()
 }
 }   // namespace ns_CombatCoverReservation_dtor
 
-// @f4 0x141006d10
+// @f4 0x141006d10  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatCoverReservation {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1862,7 +1862,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 }
 }   // namespace ns_CombatCoverReservation_scalar_deleting_dtor
 
-// @f4 0x141006e80
+// @f4 0x141006e80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add {
 // The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
 template <uint32_t N>
@@ -1899,7 +1899,7 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uin
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add
 
-// @f4 0x141006f00
+// @f4 0x141006f00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1931,7 +1931,7 @@ uint32_t BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add(ScrapPointerA
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add
 
-// @f4 0x141006f60
+// @f4 0x141006f60  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::Add(TESObjectARMO::ArmorAddon&&) (0x140335240); the declarations below are named after that copy's types.
 
@@ -1963,7 +1963,7 @@ uint32_t TESObjectARMO_ArmorAddonArray::BSTArray_CombatCoverSegment_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Add
 
-// @f4 0x141006fc0
+// @f4 0x141006fc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1990,7 +1990,7 @@ uint32_t Array::BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized()
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_AddUninitialized
 
-// @f4 0x141007000
+// @f4 0x141007000  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_AddUninitialized {
 struct CombatCoverReservation;  // CombatCoverReservation
 class ScrapHeap;
@@ -2009,7 +2009,7 @@ uint32_t CombatCoverReservationPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141007040
+// @f4 0x141007040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_AddUninitialized {
 struct CombatCoverSegment;  // CombatCoverSegment
 
@@ -2027,7 +2027,7 @@ uint32_t CombatCoverSegmentArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141007080
+// @f4 0x141007080  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation {
 class MemoryManager;
 class ArrayAllocator;
@@ -2048,7 +2048,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation(ArrayAllocato
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation
 
-// @f4 0x141007150
+// @f4 0x141007150  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear {
 struct SmallArray {
     uint32_t capacity;    // 0x00: high bit = inline storage
@@ -2073,7 +2073,7 @@ void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear(bool abFree
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Clear
 
-// @f4 0x141007190
+// @f4 0x141007190  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2099,7 +2099,7 @@ void NiCamera::BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear(bool 
 }
 }   // namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Clear
 
-// @f4 0x1410071c0
+// @f4 0x1410071c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Clear {
 struct CombatCoverSegment;  // CombatCoverSegment
 
@@ -2120,7 +2120,7 @@ void CombatCoverSegmentArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141007210
+// @f4 0x141007210  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation {
 class MemoryManager;
 
@@ -2139,7 +2139,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation(void*, void*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation
 
-// @f4 0x141007310
+// @f4 0x141007310  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap_2 {
 struct TableEntry {
     uint32_t key;
@@ -2176,7 +2176,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatCoverMap_2(TableEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatCoverMap_2
 
-// @f4 0x141007370
+// @f4 0x141007370  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatCoverReservation {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -2218,7 +2218,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatCoverReservation(const HashMap* a_map, 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatCoverReservation
 
-// @f4 0x141007440
+// @f4 0x141007440  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, CombatCoverReservation*>: one slot of the hash table.
 struct UintCombatCoverReservationEntry {
     uint32_t key;
@@ -2254,7 +2254,7 @@ UintCombatCoverReservationEntry* UintCombatCoverReservationEntryKernel::GetNewEn
     return entry;
 }
 
-// @f4 0x141007570
+// @f4 0x141007570  bscore/BSTArray.inl:763
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
 // BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
@@ -2285,7 +2285,7 @@ bool BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert(ElementArray* arra
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1410075f0
+// @f4 0x1410075f0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2305,7 +2305,7 @@ void Array::BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialize
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x141007630
+// @f4 0x141007630  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_MoveItems {
 struct CombatCoverSegment;  // CombatCoverSegment
 
@@ -2321,7 +2321,7 @@ void CombatCoverSegmentArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 }
 }   // namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141007660
+// @f4 0x141007660  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation()
@@ -2329,7 +2329,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation
 
-// @f4 0x141007670
+// @f4 0x141007670  game/ai/combat/CombatCoverUtilities.h:494
 namespace ns_CombatCoverLocation_QActor {
 // CombatCoverLocation_QActor: returns the 32-bit handle at +0xA4 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -2372,7 +2372,7 @@ Handle CombatCoverLocation::CombatCoverLocation_QActor()
 }
 }   // namespace ns_CombatCoverLocation_QActor
 
-// @f4 0x141007680
+// @f4 0x141007680  game/ai/combat/CombatCoverUtilities.h:266
 // An object holding a float value at +0x18.
 struct ScaledValueObject
 {
@@ -2390,13 +2390,13 @@ float ScaledValueObject::CombatCoverSearchData_QActorWidth() const
 	return m_value * 2.0f;
 }
 
-// @f4 0x141007690
+// @f4 0x141007690  game/ai/combat/CombatCoverMap.h:62
 void* CombatCoverReservation_QCoverEdge(void* value)
 {
     return value;
 }
 
-// @f4 0x1410076a0
+// @f4 0x1410076a0  game/ai/combat/CombatCoverUtilities.h:493
 namespace ns_CombatCoverLocation_QCoverEdgeSegment {
 struct CombatCoverLocation {
     uint64_t unk00;
@@ -2421,7 +2421,7 @@ void* CombatCoverLocation::QCoverEdgeSegment() {
 }
 }   // namespace ns_CombatCoverLocation_QCoverEdgeSegment
 
-// @f4 0x1410076b0
+// @f4 0x1410076b0  game/ai/combat/CombatCoverUtilities.h:501
 struct UnknownRecord
 {
     int unk00;
@@ -2454,13 +2454,13 @@ int CombatCoverLocation_QCoverKey(const UnknownRecord* record)
     return record->unk5c;
 }
 
-// @f4 0x1410076c0
+// @f4 0x1410076c0  game/ai/combat/CombatCoverMap.h:43
 __int64 CombatCoverSegment_QCoverLocation(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1410076d0
+// @f4 0x1410076d0  game/ai/combat/CombatCoverUtilities.h:502
 namespace ns_CombatCoverLocation_QCoverOffset {
 struct CombatCoverLocation {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
@@ -2475,7 +2475,7 @@ float CombatCoverLocation::QCoverOffset()
 }
 }   // namespace ns_CombatCoverLocation_QCoverOffset
 
-// @f4 0x1410076e0
+// @f4 0x1410076e0  game/ai/combat/CombatCoverUtilities.h:415
 namespace ns_CombatCoverSearch_QCurrentCoverOffset {
 struct CombatCoverSearch {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160;
@@ -2490,7 +2490,7 @@ float CombatCoverSearch::QCurrentCoverOffset()
 }
 }   // namespace ns_CombatCoverSearch_QCurrentCoverOffset
 
-// @f4 0x1410076f0
+// @f4 0x1410076f0  game/ai/combat/CombatCoverUtilities.h:172
 namespace ns_CombatCoverEdge_QEdgeVector {
 struct CombatCoverEdge {
     uint64_t hEdge_pNavMeshInfo;
@@ -2510,7 +2510,7 @@ void* CombatCoverEdge::QEdgeVector() {
 }
 }   // namespace ns_CombatCoverEdge_QEdgeVector
 
-// @f4 0x141007700
+// @f4 0x141007700  game/ai/combat/CombatCoverMap.h:46
 // The object whose third float member is read.
 struct FloatHolder
 {
@@ -2525,14 +2525,14 @@ float CombatCoverSegment_QEnd(FloatHolder* self)
     return self->value;
 }
 
-// @f4 0x141007710
+// @f4 0x141007710  game/ai/combat/CombatCoverUtilities.h:108
 // CombatCoverData_QFlag: true if any mask bit is set in the word at 0x6.
 // src: reasoned â€” test/setne pair is a bool bit test (Q4).
 bool CombatCoverData_QFlag(void* self, unsigned short mask) {
     return (*(unsigned short*)((char*)self + 6) & mask) != 0;
 }
 
-// @f4 0x141007720
+// @f4 0x141007720  game/ai/combat/CombatCoverMap.h:44
 namespace ns_CombatCoverSegment_QFree {
 class CombatCoverLocation;
 struct CombatCoverSegment {
@@ -2547,7 +2547,7 @@ bool CombatCoverSegment::QFree()
 }
 }   // namespace ns_CombatCoverSegment_QFree
 
-// @f4 0x141007730
+// @f4 0x141007730  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatCoverMap {
 extern char BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 
@@ -2563,26 +2563,26 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatC
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatCoverMap
 
-// @f4 0x141007740
+// @f4 0x141007740  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_unsigned_int_CombatCoverReservation_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x141007750
+// @f4 0x141007750  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_CombatCoverReservation(void* value)
 {
     return value;
 }
 
-// @f4 0x141007760
+// @f4 0x141007760  game/ai/combat/CombatCoverUtilities.h:114
 // CombatCoverData_QLeftEdgeOpen: low bit of the signed word at 0x6.
 // src: reasoned â€” movsx of a signed short field (Q4).
 int CombatCoverData_QLeftEdgeOpen(void* self) {
     return (*(short*)((char*)self + 6)) & 1;
 }
 
-// @f4 0x141007770
+// @f4 0x141007770  game/ai/combat/CombatCoverUtilities.h:173
 // The object whose float at 0x48 is read.
 struct WideFloatHolder
 {
@@ -2603,7 +2603,7 @@ float CombatCoverEdge_QLength(WideFloatHolder* self)
     return self->value;
 }
 
-// @f4 0x141007780
+// @f4 0x141007780  game/ai/combat/CombatCoverUtilities.h:216
 // An object holding a float interval at +0x8 (start) and +0xC (end).
 struct FloatInterval
 {
@@ -2620,7 +2620,7 @@ float FloatInterval::CombatCoverEdgeSegment_QLength() const
 	return m_end - m_start;
 }
 
-// @f4 0x141007790
+// @f4 0x141007790  game/ai/combat/CombatCoverUtilities.h:122
 // An object with a signed 16-bit flag word at +0x6 (its earlier fields are not known here).
 struct ShortFlagObject
 {
@@ -2637,7 +2637,7 @@ unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 	return (m_flags & 4u) >> 2;
 }
 
-// @f4 0x1410077a0
+// @f4 0x1410077a0  game/ai/combat/CombatCoverUtilities.h:213
 struct CombatCoverEdgeSegment {
     void* f00;
     float value;
@@ -2650,7 +2650,7 @@ float CombatCoverEdgeSegment::QOffset(unsigned int index)
     return (&value)[index];
 }
 
-// @f4 0x1410077b0
+// @f4 0x1410077b0  game/ai/combat/CombatCoverUtilities.h:115
 namespace ns_CombatCoverData_QRightEdgeOpen {
 struct Record
 {
@@ -2666,7 +2666,7 @@ int GetShortSecondFlag(const Record* record)
 }
 }   // namespace ns_CombatCoverData_QRightEdgeOpen
 
-// @f4 0x1410077c0
+// @f4 0x1410077c0  game/ai/combat/CombatCoverMap.h:45
 struct C {
     long long unk00;
     float unk08;
@@ -2677,7 +2677,7 @@ float CombatCoverSegment_QStart(C* self)
     return self->unk08;
 }
 
-// @f4 0x1410077d0
+// @f4 0x1410077d0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatCoverReservation {
 extern char BSTScatterTableKernel_deadbeef_CombatCoverReservation;
 
@@ -2693,7 +2693,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatCoverReservation
 
-// @f4 0x1410077e0
+// @f4 0x1410077e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation {
 struct UnkObject {
     uint64_t unk00;
@@ -2705,7 +2705,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation(UnkObject* s
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatCoverReservation
 
-// @f4 0x1410077f0
+// @f4 0x1410077f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_CombatCoverReservation {
 struct UnkObject {
     uint64_t unk00;
@@ -2717,7 +2717,7 @@ void* BSTScatterTableEntry_QValue_CombatCoverReservation(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatCoverReservation
 
-// @f4 0x141007800
+// @f4 0x141007800  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation {
 // src: modding community
 struct MemoryManager;
@@ -2810,7 +2810,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation
 
-// @f4 0x141007910
+// @f4 0x141007910  bscore/BSTArray.inl:1040
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2828,7 +2828,7 @@ void BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Remove(ArrayStorage* arra
     }
 }
 
-// @f4 0x141007970
+// @f4 0x141007970  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CombatCoverReservation {
 struct UnkMap
 {
@@ -2858,7 +2858,7 @@ bool BSTHashMapBase_Remove_CombatCoverReservation(UnkOwner* a_this, const uint32
 }
 }   // namespace ns_BSTHashMapBase_Remove_CombatCoverReservation
 
-// @f4 0x1410079c0
+// @f4 0x1410079c0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_CombatCoverReservation {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -2873,7 +2873,7 @@ bool BSTScatterTableKernel_Remove_CombatCoverReservation(ScatterTable64* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CombatCoverReservation
 
-// @f4 0x1410079e0
+// @f4 0x1410079e0  bscore/bsthashmap.h:410
 namespace ns_BSTHashMapBase_RemoveAt_CombatCoverReservation {
 void BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation(void*, void*);
 
@@ -2884,7 +2884,7 @@ void* BSTHashMapBase_RemoveAt_CombatCoverReservation(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_CombatCoverReservation
 
-// @f4 0x141007a00
+// @f4 0x141007a00  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation {
 // BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation: erases the entry an iterator points at from a scatter table keyed by 32-bit values and returns the
 // iterator to the next entry. At the end of a chain the entry is unlinked from its predecessor; otherwise its
@@ -2977,7 +2977,7 @@ ScatterTable::Iterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatCove
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatCoverReservation
 
-// @f4 0x141007b00
+// @f4 0x141007b00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatCoverReservation {
 struct UnkMap
 {
@@ -3000,7 +3000,7 @@ void* BSTScatterTableBase_RemoveImpl_CombatCoverReservation(UnkMap* map, const u
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatCoverReservation
 
-// @f4 0x141007b80
+// @f4 0x141007b80  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -3051,7 +3051,7 @@ bool BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator
 
-// @f4 0x141007cd0
+// @f4 0x141007cd0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -3075,7 +3075,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHeapAllocator
 
-// @f4 0x142ab7bb0
+// @f4 0x142ab7bb0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap();
 int atexit_atonexit(void (*callback)());
@@ -3093,7 +3093,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap);
 }
 
-// @f4 0x142ab7be0
+// @f4 0x142ab7be0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3102,7 +3102,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab7bf0
+// @f4 0x142ab7bf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMap();
@@ -3113,7 +3113,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverMap
 
-// @f4 0x142ab7c00
+// @f4 0x142ab7c00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap();
@@ -3124,7 +3124,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverMap
 
-// @f4 0x142ab7c10
+// @f4 0x142ab7c10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverMap {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverMap();
@@ -3135,7 +3135,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverMap()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverMap
 
-// @f4 0x142ab7c20
+// @f4 0x142ab7c20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatCoverMap {
 extern float DEG_1_CombatCoverMap;
 extern float DEG_15_CombatCoverMap;
@@ -3147,7 +3147,7 @@ void init_DEG_15_CombatCoverMap()
 }
 }   // namespace ns_init_DEG_15_CombatCoverMap
 
-// @f4 0x142ab7c40
+// @f4 0x142ab7c40  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatCoverMap {
 extern float DEG_TO_RAD_CombatCoverMap;
 extern float DEG_1_CombatCoverMap;
@@ -3158,7 +3158,7 @@ void init_DEG_1_CombatCoverMap()
 }
 }   // namespace ns_init_DEG_1_CombatCoverMap
 
-// @f4 0x142ab7c60
+// @f4 0x142ab7c60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatCoverMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3167,7 +3167,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatCoverMap()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatCoverMap, 0);
 }
 
-// @f4 0x142ab7cd0
+// @f4 0x142ab7cd0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_CombatCoverMap;
 extern float fBS2HkScaleSC_CombatCoverMap;
 
@@ -3177,7 +3177,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatCoverMap()
     fBS2HkScaleSC_CombatCoverMap = 1.0f / fHk2BSScaleSC_CombatCoverMap;
 }
 
-// @f4 0x142ab7cf0
+// @f4 0x142ab7cf0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatCoverMap {
 extern float DEG_15_CombatCoverMap;
 extern float fMaxAngleToConsiderForwardC_CombatCoverMap;
@@ -3188,7 +3188,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatCoverMap()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatCoverMap
 
-// @f4 0x142ab7d10
+// @f4 0x142ab7d10  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatCoverMap {
 extern float DEG_1_CombatCoverMap;
 extern float fSmallAngleS_CombatCoverMap;
@@ -3199,7 +3199,7 @@ void init_Movement_Constants_fSmallAngleS_CombatCoverMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatCoverMap
 
-// @f4 0x142ab7d30
+// @f4 0x142ab7d30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatCoverMap {
 extern float DEG_1_CombatCoverMap;
 extern float fSmallAngleSpeedS_CombatCoverMap;
@@ -3210,7 +3210,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatCoverMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatCoverMap
 
-// @f4 0x142ab7d50
+// @f4 0x142ab7d50  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatCoverMap {
 extern float fBS2HkScaleSC_CombatCoverMap;
 extern float vBS2HkScaleSC_CombatCoverMap;
@@ -3225,7 +3225,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatCoverMap()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatCoverMap
 
-// @f4 0x142ab7d80
+// @f4 0x142ab7d80  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatCoverMap {
 extern float fHk2BSScaleSC_CombatCoverMap;
 extern float vHk2BSScaleSC_CombatCoverMap;

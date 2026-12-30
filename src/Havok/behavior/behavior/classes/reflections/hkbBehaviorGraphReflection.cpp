@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418ba960
+// @f4 0x1418ba960  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:132
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbBehaviorGraph(void* apThis)
 		hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x1418ba980
+// @f4 0x1418ba980  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:138
 namespace ns_cleanupLoadedObjecthkbBehaviorGraph {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbBehaviorGraph(hkbBehaviorGraph* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraph
 
-// @f4 0x1418ba990
+// @f4 0x1418ba990  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:142
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
 void* getVtablehkbBehaviorGraph()
@@ -42,7 +42,7 @@ void* getVtablehkbBehaviorGraph()
     return *(void**)object;
 }
 
-// @f4 0x142ae24e0
+// @f4 0x142ae24e0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:73
 extern uint64_t hkbBehaviorGraphVariableModeEnum;
 extern uint64_t hkbBehaviorGraph_Members_0_m_enum;
 
@@ -51,7 +51,7 @@ void init_hkbBehaviorGraph_Members()
     hkbBehaviorGraph_Members_0_m_enum = hkbBehaviorGraphVariableModeEnum;
 }
 
-// @f4 0x142ae24f0
+// @f4 0x142ae24f0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:122
 // init_hkbBehaviorGraphClass: static initialiser for the reflection class record of hkbBehaviorGraph
 // (object size 0x1b0, one enum, 0x22 members, version 1).
 
@@ -76,7 +76,7 @@ void init_hkbBehaviorGraphClass()
                   hkbBehaviorGraph_Members, 0x22, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae2570
+// @f4 0x142ae2570  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:164
 namespace ns_init_hkbBehaviorGraphTypeInfo {
 void finishLoadedObjecthkbBehaviorGraph(void* object);
 void cleanupLoadedObjecthkbBehaviorGraph(void* object);

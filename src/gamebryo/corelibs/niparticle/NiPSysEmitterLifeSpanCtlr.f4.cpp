@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c70ec0
+// @f4 0x141c70ec0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:73
 
 struct NiObject {
     void* vtable;

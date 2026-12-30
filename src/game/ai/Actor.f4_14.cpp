@@ -7,7 +7,7 @@
 #include "types/NiRTTI.h"
 #include "types/HighProcessData.h"
 
-// @f4 0x140dc0050
+// @f4 0x140dc0050  game/ai/Actor.cpp:26199
 namespace ns_Actor_PrecacheData {
 // Actor::PrecacheData (0x140dc0050): touches the actor's cached data (equipped items, actor values, aim graph
 // variables, fight reactions, armor rating) so it is ready, and caches the face skinned node.

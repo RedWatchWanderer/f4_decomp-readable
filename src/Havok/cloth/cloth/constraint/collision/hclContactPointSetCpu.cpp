@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec30e0
+// @f4 0x141ec30e0  Havok/cloth/cloth/constraint/collision/hclContactPointSetCpu.cpp:24
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And28(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -17,7 +17,7 @@ uint8_t* InitializeFields0And8And28(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x141ec3100
+// @f4 0x141ec3100  Havok/cloth/cloth/constraint/collision/hclContactPointSetCpu.cpp:29
 // src: PC_PDB_2019 0x141ec3100
 // void hclContactPointSet::apply(hclSimClothInstance*, float) const (Havok/Cloth/.../hclContactPointSetCpu.cpp):
 // pushes every particle with a contact point back out of the contact plane and applies friction to its motion.

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "types/NiStream.h"
 
-// @f4 0x141c4eb60
+// @f4 0x141c4eb60  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:128
 namespace ns_NiLinFloatKey_CreateFromStream {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -55,7 +55,7 @@ NiAnimationKey* NiLinFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 }
 }   // namespace ns_NiLinFloatKey_CreateFromStream
 
-// @f4 0x141c4ece0
+// @f4 0x141c4ece0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:72
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -87,7 +87,7 @@ Elem* AllocFloatElemArray(uint32_t count)
     return new Elem[count];
 }
 
-// @f4 0x141c4ede0
+// @f4 0x141c4ede0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:84
 namespace ns_NiLinFloatKey_Insert {
 // src: PC_PDB_2019 0x141c4ede0
 // NiLinFloatKey::Insert: inserts a linear float key at fTime, growing the key array by one and filling the new key

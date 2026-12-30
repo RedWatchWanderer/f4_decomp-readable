@@ -84,7 +84,7 @@
 #include "shared/CombatPathingGoalPolicyWithdraw.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14086ead0
+// @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -97,7 +97,7 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_Combat
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x14086eaf0
+// @f4 0x14086eaf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -110,7 +110,7 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_Combat
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x14086eb10
+// @f4 0x14086eb10  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy {
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
@@ -123,73 +123,73 @@ void ObjectDeleter::BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_
 }
 }   // namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy
 
-// @f4 0x14086eb30
+// @f4 0x14086eb30  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSTSmallArray(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x14086eb40
+// @f4 0x14086eb40  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_CombatObjectBase(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x14086eb50
+// @f4 0x14086eb50  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_uchar(void *object) {
   char *bytes = static_cast<char *>(object);
   *reinterpret_cast<uint64_t *>(bytes + 8) = 0;
 }
 
-// @f4 0x14086eb60
+// @f4 0x14086eb60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_AStarNode()
 {
 }
 
-// @f4 0x14086eb70
+// @f4 0x14086eb70  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14086eb80
+// @f4 0x14086eb80  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatStaticBlackboardMemberBase()
 {
 }
 
-// @f4 0x14086eb90
+// @f4 0x14086eb90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_float_bool()
 {
 }
 
-// @f4 0x14086eba0
+// @f4 0x14086eba0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle()
 {
 }
 
-// @f4 0x14086ebb0
+// @f4 0x14086ebb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_DestructItems()
 {
 }
 
-// @f4 0x14086ebc0
+// @f4 0x14086ebc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14086ebd0
+// @f4 0x14086ebd0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatProblematicTargets()
 {
 }
 
-// @f4 0x14086ebe0
+// @f4 0x14086ebe0  bscore/BSTScatterTable.h:1340
 // src: modding community (BSTScatterTable entry, 0x10 bytes).
 struct ScatterEntry10 {
     char bytes[0x10];
@@ -227,7 +227,7 @@ ScatterIterator10 ScatterTable10Ends::BSTScatterTableBase_EndImpl_uchar()
     return ScatterIterator10(0, 0);
 }
 
-// @f4 0x14086ec10
+// @f4 0x14086ec10  game/ai/combat/CombatBehaviorFlowControl.inl:29
 namespace ns_CombatBehaviorChildSelector_RandomChanceChildSelector_Enter {
 // src: PC_PDB_2019 0x14086ec10 (declaration types; members are read and written at byte offsets)
 
@@ -258,7 +258,7 @@ void CombatBehaviorChildSelector_RandomChanceChildSelector_Enter(uint8_t* self)
 }
 }   // namespace ns_CombatBehaviorChildSelector_RandomChanceChildSelector_Enter
 
-// @f4 0x14086ec80
+// @f4 0x14086ec80  game/ai/combat/CombatBehaviorFlowControl.inl:205
 namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Enter {
 
 class CombatBehaviorThread
@@ -321,7 +321,7 @@ void CombatBehaviorDynamicSelector<ConditionalChildSelector>::Enter()
 }
 }   // namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_Enter
 
-// @f4 0x14086ed10
+// @f4 0x14086ed10  game/ai/combat/CombatBehaviorFlowControl.inl:79
 namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_Enter {
 // src: PC_PDB_2019 0x14086ed10 (declaration types; members are read and written at byte offsets)
 
@@ -355,7 +355,7 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Enter(uint8_t* self)
 }
 }   // namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_Enter
 
-// @f4 0x14086ed90
+// @f4 0x14086ed90  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc {
 typedef uint64_t (*Callback0R)(void);
 typedef void (*Callback0V)(void);
@@ -380,7 +380,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc(int64_t self,int
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc
 
-// @f4 0x14086ede0
+// @f4 0x14086ede0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1 {
 struct Object;
 
@@ -417,7 +417,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1
 
-// @f4 0x14086ee40
+// @f4 0x14086ee40  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
 // addr: 0x14088c6a0
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
@@ -519,7 +519,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement
 
-// @f4 0x14086eee0
+// @f4 0x14086eee0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
 // addr: 0x14088c6a0
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
@@ -621,7 +621,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2
 
-// @f4 0x14086ef80
+// @f4 0x14086ef80  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextChargingMovement {
 struct CombatBehaviorContextChargingMovement
 {
@@ -690,7 +690,7 @@ void CombatBehaviorTreeCreateContextNodeCombatBehaviorContextChargingMovement::E
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextChargingMovement
 
-// @f4 0x14086f000
+// @f4 0x14086f000  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector {
 
 
@@ -757,7 +757,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector
 
-// @f4 0x14086f110
+// @f4 0x14086f110  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter {
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
@@ -778,7 +778,7 @@ uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(uint64_t s
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter
 
-// @f4 0x14086f160
+// @f4 0x14086f160  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag {
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t, uint64_t, uint32_t);
@@ -800,7 +800,7 @@ uint64_t CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(uin
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag
 
-// @f4 0x14086f1b0
+// @f4 0x14086f1b0  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorWithdraw {
 struct Source_14086f1b0 {
     uint8_t unk00[0x28];
@@ -857,7 +857,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorWithdraw(Source_14086f1b0
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorWithdraw
 
-// @f4 0x14086f240
+// @f4 0x14086f240  game/ai/combat/CombatBehaviorTreeNode.inl:131
 namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate {
 struct CombatBehaviorThread;
 struct Object2;
@@ -925,7 +925,7 @@ void Object2::CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate(CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate
 
-// @f4 0x14086f350
+// @f4 0x14086f350  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorChildSelector_RandomChanceChildSelector {
 struct BehaviorChildArray;
 
@@ -979,7 +979,7 @@ void RandomChanceNode::CombatBehaviorTreeNodeObject_Enter_CombatBehaviorChildSel
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x14086f3f0
+// @f4 0x14086f3f0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChildSelector {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorFallbackSelector_NextChildSelector_Enter(void* pointer);
@@ -1014,7 +1014,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChild
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x14086f440
+// @f4 0x14086f440  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter {
 
 // Per-node frame: two cleared handles and two scores starting at the lowest float.
@@ -1055,7 +1055,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter(CombatBehaviorNo
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter
 
-// @f4 0x14086f4a0
+// @f4 0x14086f4a0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdvance_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -1134,7 +1134,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorAdvance>::Enter(CombatBehaviorTh
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdvance_Enter
 
-// @f4 0x14086f500
+// @f4 0x14086f500  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBackoff_Enter {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorBackoff_Enter(void* pointer);
@@ -1172,7 +1172,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorBackoff_Enter(void* context, Com
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBackoff_Enter
 
-// @f4 0x14086f5c0
+// @f4 0x14086f5c0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCircle_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -1249,7 +1249,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorCircle>::Enter(CombatBehaviorThr
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCircle_Enter
 
-// @f4 0x14086f620
+// @f4 0x14086f620  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFallback_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -1330,7 +1330,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorFallback>::Enter(CombatBehaviorT
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFallback_Enter
 
-// @f4 0x14086f700
+// @f4 0x14086f700  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_Enter {
 struct Arg1;
 
@@ -1356,7 +1356,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_Enter(void*, Arg1* apT
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_Enter
 
-// @f4 0x14086f760
+// @f4 0x14086f760  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1435,7 +1435,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorRepeat>::Enter(CombatBehaviorThr
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_Enter
 
-// @f4 0x14086f7e0
+// @f4 0x14086f7e0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter {
 // CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter: appends a zeroed 32-byte record to a growable buffer, then hands the header to a callee.
 struct Record_14086f7e0 {
@@ -1473,7 +1473,7 @@ void* Node_14086f7e0::CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Ente
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter
 
-// @f4 0x14086f840
+// @f4 0x14086f840  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSequence_Enter {
 // src: reasoned name. A byte stack of entries: the block, the byte offset past the top entry, and the offset of a
 // marked entry.
@@ -1508,7 +1508,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorSequence_Enter(void* owner, Comb
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSequence_Enter
 
-// @f4 0x14086f960
+// @f4 0x14086f960  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSurround_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -1581,7 +1581,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorSurround>::Enter(CombatBehaviorT
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSurround_Enter
 
-// @f4 0x14086fa30
+// @f4 0x14086fa30  game/ai/combat/CombatBehaviorFlowControl.h:420
 namespace ns_CombatBehaviorForceFail_Enter {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -1600,7 +1600,7 @@ void CombatBehaviorForceFail_Enter()
 }
 }   // namespace ns_CombatBehaviorForceFail_Enter
 
-// @f4 0x14086fab0
+// @f4 0x14086fab0  game/ai/combat/CombatBehaviorTreeNode.inl:332
 namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextChargingMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1721,7 +1721,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>:
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextChargingMovement
 
-// @f4 0x14086fbb0
+// @f4 0x14086fbb0  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1750,7 +1750,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast(Comba
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast
 
-// @f4 0x14086fc00
+// @f4 0x14086fc00  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingMovement {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1779,7 +1779,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingM
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextChargingMovement
 
-// @f4 0x14086fc50
+// @f4 0x14086fc50  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1808,7 +1808,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent(CombatP
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatMeleeAttackEvent
 
-// @f4 0x14086fca0
+// @f4 0x14086fca0  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1837,7 +1837,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObjec
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject
 
-// @f4 0x14086fcf0
+// @f4 0x14086fcf0  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1866,7 +1866,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe(Combat
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe
 
-// @f4 0x14086fd40
+// @f4 0x14086fd40  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -1895,7 +1895,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway(Comba
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway
 
-// @f4 0x14086fd90
+// @f4 0x14086fd90  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWithdraw {
 // Stand-in (Q5 flagged until include/ has the class).
 class CombatPtr {
@@ -1919,7 +1919,7 @@ void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWithd
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWithdraw
 
-// @f4 0x14086fdf0
+// @f4 0x14086fdf0  game/ai/combat/CombatBehaviorTreeNode.inl:297
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextChargingMovement {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1971,7 +1971,7 @@ void CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextChargingMovem
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextChargingMovement
 
-// @f4 0x14086fe70
+// @f4 0x14086fe70  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_RandomChanceChildSelector {
 // Virtual function slot 3 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomChanceChildSelector@@
 // (RTTI). Shrinks a signed counter at +0x0C of the given node by 8.
@@ -1993,7 +1993,7 @@ void CombatBehaviorTreeNodeObjectBase::ShrinkChildCount(void* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x14086fe80
+// @f4 0x14086fe80  game/ai/combat/CombatBehaviorTreeNode.inl:25
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorDynamicSelector(void* value);
 
 void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorDynamicSelector(void*, void* value)
@@ -2001,7 +2001,7 @@ void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorDynamicSelector(void*, 
     CombatBehaviorStack_Deallocate_CombatBehaviorDynamicSelector(value);
 }
 
-// @f4 0x14086fe90
+// @f4 0x14086fe90  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFallbackSelector_NextChildSelector {
 // stand-in for the per-thread data stack the combat behaviour nodes push their state on; only the size is known
 struct CombatBehaviorDataStack {
@@ -2029,7 +2029,7 @@ public:
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<NextChildSelector> >::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFallbackSelector_NextChildSelector(CombatBehaviorDataStack* stack);
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x14086ff00
+// @f4 0x14086ff00  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -2054,7 +2054,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Exit(void* owner, Co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Exit
 
-// @f4 0x14086ff30
+// @f4 0x14086ff30  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit {
 struct CombatBehaviorThread;
 struct Object2;
@@ -2112,7 +2112,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit(void* apArg1, C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Exit
 
-// @f4 0x14086ff90
+// @f4 0x14086ff90  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Exit {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -2153,7 +2153,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Exit(void* owner, Co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Exit
 
-// @f4 0x14086ffd0
+// @f4 0x14086ffd0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Exit {
 // src: reasoned name. A 0x40-byte element of a byte stack; 0x1408634b0 destroys one.
 struct StackElement_1408634b0 {
@@ -2178,7 +2178,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Exit(void* unused
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Exit
 
-// @f4 0x140870000
+// @f4 0x140870000  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -2219,7 +2219,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit(void* owner, Com
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit
 
-// @f4 0x140870040
+// @f4 0x140870040  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Exit {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -2260,7 +2260,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Exit(void* owner, C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_Exit
 
-// @f4 0x140870080
+// @f4 0x140870080  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Exit {
 // src: reasoned name. A 0x40-byte element of a byte stack; 0x140863590 destroys one.
 struct StackElement {
@@ -2285,7 +2285,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Exit(void*
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_Exit
 
-// @f4 0x1408700b0
+// @f4 0x1408700b0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Exit {
 // src: RTTI — vtable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorForceFail>, virtual function slot 3.
 
@@ -2310,7 +2310,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit(CombatBehaviorThread* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_Exit
 
-// @f4 0x1408700c0
+// @f4 0x1408700c0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // Virtual slot 3 of the combat idle behavior node
 // (?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorIdle, from the game's own type information).
 // Lowers the 32-bit state word at offset 0xC of the node's state by 8.
@@ -2319,7 +2319,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_Exit(void* a, int* b)
     b[3] -= 8;
 }
 
-// @f4 0x1408700d0
+// @f4 0x1408700d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Exit {
 // src: RTTI ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorRepeat
 class CombatBehaviorRepeat;
@@ -2347,7 +2347,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat>::Exit(CombatBehavior
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_Exit
 
-// @f4 0x1408700e0
+// @f4 0x1408700e0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -2372,7 +2372,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Exit(void* owner,
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_Exit
 
-// @f4 0x140870110
+// @f4 0x140870110  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Exit {
 // Memory block the combat behavior tree nodes allocate from.
 struct CombatBehaviorTreeMemory
@@ -2400,7 +2400,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSequence>::Exit(CombatBehavi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_Exit
 
-// @f4 0x140870120
+// @f4 0x140870120  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // src: RTTI — virtual function slot 3 of the class
 // CombatBehaviorTreeNodeObjectBase<VCombatBehaviorSetBlackboardFlag>.
 // Removes a 4-byte payload node from the node chain by moving the chain's
@@ -2417,7 +2417,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_Exit(void*
     apThread->unk0c -= 4;
 }
 
-// @f4 0x140870130
+// @f4 0x140870130  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Exit {
 // src: reasoned name. A 0x38-byte element of a byte stack; 0x140863640 destroys one.
 struct StackElement {
@@ -2442,7 +2442,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Exit(void* unused,
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_Exit
 
-// @f4 0x140870160
+// @f4 0x140870160  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Exit {
 // src: reasoned name. A 0x18-byte element of a byte stack; 0x140863720 destroys one.
 struct StackElement {
@@ -2467,7 +2467,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Exit(void* unused
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_Exit
 
-// @f4 0x140870190
+// @f4 0x140870190  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Exit {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -2508,7 +2508,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Exit(void* owner, C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_Exit
 
-// @f4 0x1408701d0
+// @f4 0x1408701d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // src: reasoned name. A 0x30-byte element of the stack; 0x140863820 destroys one.
 struct StackElement30 {
     char bytes[0x30];
@@ -2530,7 +2530,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Exit(void* unused, 
     stack->used -= 0x30;
 }
 
-// @f4 0x140870210
+// @f4 0x140870210  game/ai/combat/CombatBehaviorContext.inl:35
 namespace ns_CombatBehaviorContext_CombatBehaviorContextCloseMovement_Fail {
 struct ScrapStackEntry
 {
@@ -2583,7 +2583,7 @@ void CombatBehaviorContext_CombatBehaviorContextCloseMovement_Fail(void* address
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCloseMovement_Fail
 
-// @f4 0x140870280
+// @f4 0x140870280  game/ai/combat/CombatBehavior.h:62
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -2602,7 +2602,7 @@ void CombatBehaviorAccessors::Fail()
 }
 
 
-// @f4 0x140870310
+// @f4 0x140870310  game/ai/combat/CombatPathBuilder.inl:378
 struct Handler
 {
     virtual bool unk00();
@@ -2632,7 +2632,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathi
         self->status = 2;
 }
 
-// @f4 0x140870340
+// @f4 0x140870340  game/ai/combat/CombatPathBuilder.inl:378
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 class StateCheckOwner;
 
@@ -2670,7 +2670,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathi
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
-// @f4 0x140870370
+// @f4 0x140870370  game/ai/combat/CombatPathBuilder.inl:378
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
 class StateCheckOwner;
 
@@ -2708,7 +2708,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPat
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1408703a0
+// @f4 0x1408703a0  game/ai/combat/CombatPathBuilder.inl:378
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
 class StateCheckOwner;
 
@@ -2746,7 +2746,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPat
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
-// @f4 0x1408703f0
+// @f4 0x1408703f0  game/ai/combat/combatpathingrequestgeneric.inl:50
 namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyCharge {
 void CombatPathingRequest_FinishedBuilding();
 
@@ -2757,7 +2757,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyCharge(
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyCharge
 
-// @f4 0x140870400
+// @f4 0x140870400  game/ai/combat/combatpathingrequestgeneric.inl:50
 namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdraw {
 void CombatPathingRequest_FinishedBuilding();
 
@@ -2768,7 +2768,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdra
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140870410
+// @f4 0x140870410  game/ai/combat/CombatPathingPolicy.h:55
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -2782,7 +2782,7 @@ uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* name)
 }
 
 
-// @f4 0x140870440
+// @f4 0x140870440  game/ai/combat/CombatPathingRequest.h:129
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -2796,7 +2796,7 @@ uint32_t CombatPathingRequest::GenerateClassType(const char* name)
 }
 
 
-// @f4 0x140870470
+// @f4 0x140870470  game/ai/combat/CombatPathingPolicy.h:107
 
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -2810,7 +2810,7 @@ uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* name)
 }
 
 
-// @f4 0x1408704f0
+// @f4 0x1408704f0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -2853,7 +2853,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorChargingMovement_2
 
-// @f4 0x1408705a0
+// @f4 0x1408705a0  bscore/bstbtree.h:338
 struct BTreeEntry
 {
     uint64_t key;    // 00
@@ -2907,7 +2907,7 @@ bool BSTBTreePolicy_GetAtImpl_CombatNavmeshSearchNode(const BTreeMap* map, const
     return false;
 }
 
-// @f4 0x140870670
+// @f4 0x140870670  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatDelegateBase {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -2963,7 +2963,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatDelegateBase(HashTable* table, const ui
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatDelegateBase
 
-// @f4 0x140870700
+// @f4 0x140870700  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTTuple_uchar {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -3020,7 +3020,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTTuple_uchar(SmallHashTable* table, const u
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTTuple_uchar
 
-// @f4 0x140870860
+// @f4 0x140870860  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyCharge {
 // CombatPathingRequestStandard::GetBuilderType - class type of the path builder
 // this request builds.
@@ -3089,7 +3089,7 @@ unsigned int CombatPathingRequestStandard::GetBuilderType() const
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyCharge
 
-// @f4 0x140870940
+// @f4 0x140870940  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyWithdraw {
 namespace BSCRC32 {
 enum ForceCaseMode {};
@@ -3134,7 +3134,7 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyWithd
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140870a20
+// @f4 0x140870a20  bspathfinding/BSNavmesh.inl:200
 struct Vec3
 {
     float x, y, z;
@@ -3175,7 +3175,7 @@ Vec3 BSNavmesh_GetCenter(TriangleRef* ref)
     return Vec3((b.x + a.x + c.x) * real_3eaaaa9f, (b.y + a.y + c.y) * real_3eaaaa9f, (b.z + a.z + c.z) * real_3eaaaa9f);
 }
 
-// @f4 0x140870b20
+// @f4 0x140870b20  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc[];
@@ -3195,7 +3195,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc
 
-// @f4 0x140870b80
+// @f4 0x140870b80  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1 {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1[];
@@ -3215,7 +3215,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_fl
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1
 
-// @f4 0x140870be0
+// @f4 0x140870be0  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_2;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_2[];
@@ -3235,7 +3235,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_fl
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement
 
-// @f4 0x140870c40
+// @f4 0x140870c40  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
 extern uint32_t CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float;
 extern FixedString CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float;
@@ -3257,7 +3257,7 @@ const FixedString* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehavior
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2
 
-// @f4 0x140870ca0
+// @f4 0x140870ca0  game/ai/combat/CombatBehaviorTreeNode.h:214
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetClassType_float {
 extern int CombatBehaviorTreeNodeExecuteFunction_local_static_guard_float;
 extern unsigned char CombatBehaviorTreeNodeExecuteFunction_type_float[];
@@ -3277,7 +3277,7 @@ void* CombatBehaviorTreeNodeExecuteFunction_GetClassType_float()
 }
 }   // namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetClassType_float
 
-// @f4 0x140870d00
+// @f4 0x140870d00  game/ai/combat/CombatBehaviorTreeNode.h:214
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetClassType_CombatBehaviorMemberFunc {
 extern int CombatBehaviorTreeNodeExecuteFunction_local_static_guard_CombatBehaviorMemberFunc;
 extern unsigned char CombatBehaviorTreeNodeExecuteFunction_type_CombatBehaviorMemberFunc[];
@@ -3297,7 +3297,7 @@ void* CombatBehaviorTreeNodeExecuteFunction_GetClassType_CombatBehaviorMemberFun
 }
 }   // namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetClassType_CombatBehaviorMemberFunc
 
-// @f4 0x140870d60
+// @f4 0x140870d60  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChildSelector_RandomChanceChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChildSelector_RandomChanceChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChildSelector_RandomChanceChildSelector[];
@@ -3317,7 +3317,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChildSelector_
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x140870dc0
+// @f4 0x140870dc0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorDynamicSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDynamicSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDynamicSelector[];
@@ -3337,7 +3337,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorDynamicSelecto
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorDynamicSelector
 
-// @f4 0x140870e20
+// @f4 0x140870e20  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFallbackSelector_NextChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFallbackSelector_NextChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackSelector_NextChildSelector[];
@@ -3357,7 +3357,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFallbackSelect
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x140870e80
+// @f4 0x140870e80  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAOEAttack;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAOEAttack[];
@@ -3377,7 +3377,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetClassType
 
-// @f4 0x140870ee0
+// @f4 0x140870ee0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdvance;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetClassType_type[];
@@ -3397,7 +3397,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetClassType
 
-// @f4 0x140870f40
+// @f4 0x140870f40  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAnimate;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetClassType_type[];
@@ -3417,7 +3417,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetClassType
 
-// @f4 0x140870fa0
+// @f4 0x140870fa0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBackoff;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType_type[];
@@ -3437,7 +3437,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType
 
-// @f4 0x140871000
+// @f4 0x140871000  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChargePast;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChargePast[];
@@ -3457,7 +3457,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetClassType
 
-// @f4 0x140871060
+// @f4 0x140871060  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCircle;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetClassType_type[];
@@ -3477,7 +3477,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetClassType
 
-// @f4 0x1408710c0
+// @f4 0x1408710c0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFallback;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallback[];
@@ -3497,7 +3497,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetClassType
 
-// @f4 0x140871120
+// @f4 0x140871120  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFlipDynamicObject {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlipDynamicObject;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlipDynamicObject[];
@@ -3517,7 +3517,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFlipDynamicObj
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFlipDynamicObject
 
-// @f4 0x140871180
+// @f4 0x140871180  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceFail;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorForceFail[];
@@ -3537,7 +3537,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetClassType
 
-// @f4 0x1408711e0
+// @f4 0x1408711e0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType {
 struct StringEntry;
 
@@ -3560,7 +3560,7 @@ FixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType
 
-// @f4 0x140871240
+// @f4 0x140871240  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorRepeat;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetClassType_type[];
@@ -3580,7 +3580,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetClassType
 
-// @f4 0x1408712a0
+// @f4 0x1408712a0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorReposition;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorReposition[];
@@ -3600,7 +3600,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetClassType
 
-// @f4 0x140871300
+// @f4 0x140871300  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSequence;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSequence[];
@@ -3620,7 +3620,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetClassType
 
-// @f4 0x140871360
+// @f4 0x140871360  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorSetBlackboardFlag {
 struct StringEntry;
 
@@ -3643,7 +3643,7 @@ FixedString* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorSetBlac
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorSetBlackboardFlag
 
-// @f4 0x1408713c0
+// @f4 0x1408713c0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSideswipe;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSideswipe[];
@@ -3663,7 +3663,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetClassType
 
-// @f4 0x140871420
+// @f4 0x140871420  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSprintAway;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSprintAway[];
@@ -3683,7 +3683,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetClassType
 
-// @f4 0x140871480
+// @f4 0x140871480  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSurround;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSurround[];
@@ -3703,7 +3703,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetClassType
 
-// @f4 0x1408714e0
+// @f4 0x1408714e0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetClassType {
 extern const char str_CombatBehaviorTreeNodeObject[];  // "CombatBehaviorTreeNodeObject"
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWithdraw[];
@@ -3726,7 +3726,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetClassType
 
-// @f4 0x140871740
+// @f4 0x140871740  game/ai/combat/CombatPath.h:488
 namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -3779,7 +3779,7 @@ uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge()
 }
 }   // namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871820
+// @f4 0x140871820  game/ai/combat/CombatPath.h:488
 namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw {
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
@@ -3817,7 +3817,7 @@ uint32_t GetCombatPathRequestTypeId()
 }
 }   // namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140871900
+// @f4 0x140871900  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -3854,7 +3854,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871990
+// @f4 0x140871990  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatPathT_local_static_guard_2;
 extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
@@ -3883,7 +3883,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140871a20
+// @f4 0x140871a20  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 extern uint32_t CombatPathT_local_static_guard_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge;
 extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge;
@@ -3912,7 +3912,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871ab0
+// @f4 0x140871ab0  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatPathT_local_static_guard_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
 extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
@@ -3941,7 +3941,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140871b40
+// @f4 0x140871b40  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 extern uint32_t CombatPathDestinationActor_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationActor_GetClassType_local_static_guard;
@@ -3973,7 +3973,7 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871bf0
+// @f4 0x140871bf0  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
@@ -4005,7 +4005,7 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140871ca0
+// @f4 0x140871ca0  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 extern uint32_t CombatPathDestinationActor_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationActor_GetClassType_local_static_guard;
@@ -4037,7 +4037,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871d50
+// @f4 0x140871d50  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
@@ -4069,7 +4069,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140871e00
+// @f4 0x140871e00  game/ai/combat/combatpathingrequestgeneric.h:72
 namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const void* src, uint32_t mode, uint32_t seed);
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -4127,7 +4127,7 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge(
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge
 
-// @f4 0x140871f10
+// @f4 0x140871f10  game/ai/combat/combatpathingrequestgeneric.h:72
 namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -4190,7 +4190,7 @@ uint32_t CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdra
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140872020
+// @f4 0x140872020  game/ai/combat/CombatSharedPath.h:63
 namespace ns_CombatSharedPathT_CombatCoveredPath_GetClassType {
 extern uint32_t CombatCoveredPath_GetClassType_uiclassType;
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard;
@@ -4214,7 +4214,7 @@ uint32_t CombatSharedPathT_CombatCoveredPath_GetClassType()
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_GetClassType
 
-// @f4 0x1408720a0
+// @f4 0x1408720a0  game/ai/combat/CombatSharedPath.h:63
 namespace ns_CombatSharedPathT_CombatPath_GetClassType {
 extern uint32_t CombatPath_GetClassType_uiclassType;
 extern uint32_t CombatPath_GetClassType_local_static_guard;
@@ -4238,7 +4238,7 @@ uint32_t CombatSharedPathT_CombatPath_GetClassType()
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_GetClassType
 
-// @f4 0x140872120
+// @f4 0x140872120  game/ai/combat/CombatBehaviorTreeNode.h:326
 namespace ns_CombatBehaviorTreeCreateContextNodeBase_GetClassType {
 
 extern FixedString CombatBehaviorTreeCreateContextNodeBase_GetClassType_type;
@@ -4260,7 +4260,7 @@ const FixedString* CombatBehaviorTreeCreateContextNodeBase_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNodeBase_GetClassType
 
-// @f4 0x140872180
+// @f4 0x140872180  game/ai/combat/CombatBehaviorChargingMovement.cpp:1027
 namespace ns_CombatChargingSearchData_GetClassType {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -4281,7 +4281,7 @@ uint32_t CombatChargingSearchData_GetClassType()
 }
 }   // namespace ns_CombatChargingSearchData_GetClassType
 
-// @f4 0x1408721c0
+// @f4 0x1408721c0  game/ai/combat/CombatCoveredPath.h:75
 extern int32_t CombatCoveredPath_GetClassType_local_static_guard;
 extern int32_t CombatCoveredPath_GetClassType_uiclassType;
 
@@ -4301,7 +4301,7 @@ int32_t CombatCoveredPath_GetClassType()
     return CombatCoveredPath_GetClassType_uiclassType;
 }
 
-// @f4 0x140872200
+// @f4 0x140872200  game/ai/combat/CombatPathUtilities.h:181
 namespace ns_CombatFollowTargetPathController_GetClassType {
 extern int32_t CombatFollowTargetPathController_GetClassType_local_static_guard;
 extern int32_t CombatFollowTargetPathController_GetClassType_uiclassType;
@@ -4323,7 +4323,7 @@ int32_t CombatFollowTargetPathController_GetClassType()
 }
 }   // namespace ns_CombatFollowTargetPathController_GetClassType
 
-// @f4 0x140872240
+// @f4 0x140872240  game/ai/combat/CombatPath.h:188
 namespace ns_CombatPath_GetClassType {
 // Hash a type name into a type id.
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
@@ -4343,7 +4343,7 @@ uint32_t CombatPath_GetClassType()
 }
 }   // namespace ns_CombatPath_GetClassType
 
-// @f4 0x140872280
+// @f4 0x140872280  game/ai/combat/CombatPathBuilder.h:241
 namespace ns_CombatPathBuilderOpen_GetClassType {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -4364,7 +4364,7 @@ uint32_t CombatPathBuilderOpen_GetClassType()
 }
 }   // namespace ns_CombatPathBuilderOpen_GetClassType
 
-// @f4 0x1408722d0
+// @f4 0x1408722d0  game/ai/combat/CombatPathBuilder.h:203
 namespace ns_CombatPathBuilderStandard_GetClassType {
 extern int CombatPathBuilderStandard_GetClassType_local_static_guard;
 extern int CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -4383,7 +4383,7 @@ int CombatPathBuilderStandard_GetClassType()
 }
 }   // namespace ns_CombatPathBuilderStandard_GetClassType
 
-// @f4 0x140872320
+// @f4 0x140872320  game/ai/combat/CombatPath.h:619
 namespace ns_CombatPathDestinationActor_GetClassType {
 extern uint32_t CombatPathDestinationActor_GetClassType_local_static_guard, CombatPathDestinationActor_GetClassType_uiclassType;
 extern const char str_CombatPathDestinationActor[];
@@ -4399,7 +4399,7 @@ uint32_t CombatPathDestinationActor_GetClassType() {
 }
 }   // namespace ns_CombatPathDestinationActor_GetClassType
 
-// @f4 0x140872360
+// @f4 0x140872360  game/ai/combat/CombatPath.h:537
 namespace ns_CombatPathDestinationLocation_GetClassType {
 extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard, CombatPathDestinationLocation_GetClassType_uiclassType;
 extern const char str_CombatPathDestinationLocation[];
@@ -4415,7 +4415,7 @@ uint32_t CombatPathDestinationLocation_GetClassType() {
 }
 }   // namespace ns_CombatPathDestinationLocation_GetClassType
 
-// @f4 0x1408723a0
+// @f4 0x1408723a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:1145
 namespace ns_CombatPathingGoalPolicyCharge_GetClassType {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -4438,7 +4438,7 @@ uint32_t CombatPathingGoalPolicyCharge_GetClassType()
 }
 }   // namespace ns_CombatPathingGoalPolicyCharge_GetClassType
 
-// @f4 0x1408723f0
+// @f4 0x1408723f0  game/ai/combat/CombatBehaviorChargingMovement.cpp:1922
 
 extern const char str_CombatPathingGoalPolicyWithdraw[];  // "CombatPathingGoalPolicyWithdraw"
 extern unsigned CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType;
@@ -4462,7 +4462,7 @@ unsigned int CombatPathingGoalPolicyWithdraw::GetClassType()
 }
 
 
-// @f4 0x140872440
+// @f4 0x140872440  game/ai/combat/CombatBehaviorChargingMovement.cpp:1239
 namespace ns_CombatPathingSearchPolicyCharge_GetClassType {
 extern int CombatPathingSearchPolicyCharge_GetClassType_local_static_guard;
 extern int CombatPathingSearchPolicyCharge_GetClassType_uiclassType;
@@ -4481,7 +4481,7 @@ int CombatPathingSearchPolicyCharge_GetClassType()
 }
 }   // namespace ns_CombatPathingSearchPolicyCharge_GetClassType
 
-// @f4 0x140872490
+// @f4 0x140872490  game/ai/combat/CombatBehaviorChargingMovement.cpp:1846
 namespace ns_CombatPathingSearchPolicyWithdraw_GetClassType {
 extern int CombatPathingSearchPolicyWithdraw_GetClassType_local_static_guard;
 extern int CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType;
@@ -4500,7 +4500,7 @@ int CombatPathingSearchPolicyWithdraw_GetClassType()
 }
 }   // namespace ns_CombatPathingSearchPolicyWithdraw_GetClassType
 
-// @f4 0x140872590
+// @f4 0x140872590  game/ai/combat/CombatBehaviorContext.inl:16
 namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -4546,7 +4546,7 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovemen
 }
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement
 
-// @f4 0x1408725e0
+// @f4 0x1408725e0  game/ai/combat/CombatBehavior.h:59
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -4566,7 +4566,7 @@ bool CombatBehaviorAccessors::GetFailed()
 }
 
 
-// @f4 0x140872610
+// @f4 0x140872610  bscore/BSTArray.inl:510
 namespace ns_BSTArray_GetFirst_BSPointerHandle {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
@@ -4580,7 +4580,7 @@ void* BSTArray_GetFirst_BSPointerHandle(const FieldHolder_ptr_0* holder)
 }
 }   // namespace ns_BSTArray_GetFirst_BSPointerHandle
 
-// @f4 0x140872620
+// @f4 0x140872620  bscore/BSTArray.inl:519
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
@@ -4594,7 +4594,7 @@ void* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst(const Fiel
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst
 
-// @f4 0x140872630
+// @f4 0x140872630  game/ai/combat/CombatPathingPolicy.h:38
 extern float real_7f7fffff;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -4603,14 +4603,14 @@ float CombatPathingGoalPolicy_GetGoalHeuristic()
     return real_7f7fffff;
 }
 
-// @f4 0x140872640
+// @f4 0x140872640  game/ai/combat/CombatBehaviorChargingMovement.cpp:1916
 // Always false (a trivial override).
 bool CombatPathingGoalPolicyWithdraw_GetGoalLocation()
 {
     return false;
 }
 
-// @f4 0x140872650
+// @f4 0x140872650  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -4649,7 +4649,7 @@ CombatPathingGoalPolicy* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPol
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1408726d0
+// @f4 0x1408726d0  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 extern int CombatPathingGoalPolicyCharge_GetClassType_uiclassType;
 extern int CombatPathingGoalPolicyCharge_GetClassType_local_static_guard;
@@ -4672,7 +4672,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_CombatPat
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
-// @f4 0x140872750
+// @f4 0x140872750  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -4703,7 +4703,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatP
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1408727d0
+// @f4 0x1408727d0  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -4734,7 +4734,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatP
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
-// @f4 0x140872850
+// @f4 0x140872850  game/ai/combat/CombatPathBuilder.h:123
 void CombatPathBuilder_GetTargetRadius();
 
 void CombatPathBuilder_GetGoalRadius(void)
@@ -4743,14 +4743,14 @@ void CombatPathBuilder_GetGoalRadius(void)
     return;
 }
 
-// @f4 0x140872860
+// @f4 0x140872860  game/ai/combat/CombatPathingPolicy.h:39
 // Zero value for callers that query this entry.
 float CombatPathingGoalPolicy_GetHeuristic()
 {
     return 0.0f;
 }
 
-// @f4 0x1408728b0
+// @f4 0x1408728b0  bscore/BSTArray.inl:865
 struct BSSmallString {
     unsigned int flags;
     unsigned int unk04;
@@ -4772,7 +4772,7 @@ int64_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_GetIndex(BSSma
     return (*ptr - data) / 24;
 }
 
-// @f4 0x1408728f0
+// @f4 0x1408728f0  bscore/BSTArray.inl:865
 int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -4780,7 +4780,7 @@ int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(
     return (a - b) >> 3;
 }
 
-// @f4 0x140872900
+// @f4 0x140872900  bscore/BSTArray.inl:546
 // src: reasoned name. A 0x28-byte item.
 struct Item28 {
     char bytes[0x28];
@@ -4800,14 +4800,14 @@ Item28* BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetLast(Item28Arr
     return &array->data[array->size - 1];
 }
 
-// @f4 0x140872920
+// @f4 0x140872920  game/ai/combat/CombatDefs.h:41
 // Returns the bits of *value that are also set in mask.
 unsigned int CombatFlagsT_int_GetMasked(const unsigned int* value, unsigned int mask)
 {
     return *value & mask;
 }
 
-// @f4 0x140872930
+// @f4 0x140872930  game/ai/ActorState.h:56
 namespace ns_ActorState_GetMeleeAttackState {
 // src: reasoned name. The fields this function touches.
 struct ActorState {
@@ -4823,7 +4823,7 @@ uint32_t ActorState::GetMeleeAttackState() const
 }
 }   // namespace ns_ActorState_GetMeleeAttackState
 
-// @f4 0x140872940
+// @f4 0x140872940  game/ai/combat/CombatBlackboard.inl:733
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextCloseMovement {
 struct Object
 {
@@ -4840,7 +4840,7 @@ int CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextCloseM
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextCloseMovement
 
-// @f4 0x140872970
+// @f4 0x140872970  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, BSTSmallArray<CombatDelegateBase,2>*>: one slot of the hash table.
 struct UintBSTSmallArrayCombatDelegateBase2Entry {
     uint32_t key;
@@ -4876,7 +4876,7 @@ UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2E
     return entry;
 }
 
-// @f4 0x1408729d0
+// @f4 0x1408729d0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512 {
 struct ScatterTable
 {
@@ -4908,7 +4908,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatObjectBase_5
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512
 
-// @f4 0x140872a30
+// @f4 0x140872a30  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar {
 struct HashEntry
 {
@@ -4943,7 +4943,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(HashTable* table, Ha
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar
 
-// @f4 0x140872a80
+// @f4 0x140872a80  game/ai/combat/CombatBehavior.h:41
 namespace ns_CombatBehaviorAccessors_GetNode {
 class CombatBehaviorTreeNode;
 struct ThreadState {
@@ -4961,7 +4961,7 @@ void* CombatBehaviorAccessors_GetNode()
 }
 }   // namespace ns_CombatBehaviorAccessors_GetNode
 
-// @f4 0x140874c30
+// @f4 0x140874c30  game/ai/combat/CombatPathingPolicy.h:93
 // src: reasoned name. Gives a 16-bit high part (virtual slot 1).
 class HighPartSource {
 public:
@@ -4981,7 +4981,7 @@ uint32_t CombatPathingSearchPolicy_GetNodeKey(void* owner, const PackedIdParts* 
     return (parts->source->High() << 16) | parts->low;
 }
 
-// @f4 0x140874c60
+// @f4 0x140874c60  game/ai/combat/CombatBehaviorContext.inl:67
 namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextCloseMovement {
 class SizedSource;
 
@@ -5001,7 +5001,7 @@ uint32_t CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextCloseMove
 }
 }   // namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextCloseMovement
 
-// @f4 0x140874c80
+// @f4 0x140874c80  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 
@@ -5012,7 +5012,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathReq
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140874c90
+// @f4 0x140874c90  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 
@@ -5023,7 +5023,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathReq
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140874ca0
+// @f4 0x140874ca0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 
@@ -5034,7 +5034,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGen
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140874cb0
+// @f4 0x140874cb0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 
@@ -5045,7 +5045,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGen
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140874cc0
+// @f4 0x140874cc0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 
@@ -5056,7 +5056,7 @@ void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140874cd0
+// @f4 0x140874cd0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 
@@ -5067,7 +5067,7 @@ void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140874ce0
+// @f4 0x140874ce0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 
@@ -5078,7 +5078,7 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140874cf0
+// @f4 0x140874cf0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 
@@ -5089,7 +5089,7 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140874d00
+// @f4 0x140874d00  game/ai/combat/CombatBehaviorChargingMovement.cpp:1026
 namespace ns_CombatChargingSearchData_GetObjectType {
 extern int32_t CombatChargingSearchData_GetClassType_local_static_guard;
 extern int32_t CombatChargingSearchData_GetClassType_uiclassType;
@@ -5111,7 +5111,7 @@ int32_t CombatChargingSearchData_GetObjectType()
 }
 }   // namespace ns_CombatChargingSearchData_GetObjectType
 
-// @f4 0x140874d60
+// @f4 0x140874d60  bspathfinding/astarsearch.h:719
 void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper(void* object, void* first, void* second, void** member, void* third);
 
 // Calls AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper with the address of a local holding the object's member at +0x10.
@@ -5121,7 +5121,7 @@ void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeH
     AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_DefaultConstructNodeHelper(object, first, second, &member, third);
 }
 
-// @f4 0x140874d90
+// @f4 0x140874d90  bspathfinding/astarsearch.h:733
 namespace ns_AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem_2 {
 struct Pair {
     void* member;
@@ -5140,7 +5140,7 @@ void AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeH
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_CombatBehaviorChargingMovem_2
 
-// @f4 0x140874de0
+// @f4 0x140874de0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatBehaviorChargingMovement {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5175,7 +5175,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatBehaviorChargingMovement(Actor* ob
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatBehaviorChargingMovement
 
-// @f4 0x140874e50
+// @f4 0x140874e50  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatBehaviorChargingMovement_2 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5210,7 +5210,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatBehaviorChargingMovement_2(Locatio
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatBehaviorChargingMovement_2
 
-// @f4 0x140874ec0
+// @f4 0x140874ec0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 
 struct CombatPath
@@ -5239,7 +5239,7 @@ CombatPathDestinationActor* CombatPathT_GetPathDestination_CombatSharedPathT_Com
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140874f30
+// @f4 0x140874f30  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5275,7 +5275,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140874fa0
+// @f4 0x140874fa0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5311,7 +5311,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875010
+// @f4 0x140875010  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5347,7 +5347,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875080
+// @f4 0x140875080  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -5383,7 +5383,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408750f0
+// @f4 0x1408750f0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct CombatPathDestinationLocation;
 
@@ -5418,7 +5418,7 @@ CombatPathDestinationLocation* CombatPathT_GetPathDestination_CombatPath_CombatP
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875160
+// @f4 0x140875160  game/ai/combat/CombatSharedPath.inl:538
 namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDestination {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -5502,7 +5502,7 @@ bool CombatSharedPathT<CombatCoveredPath>::GetPathDestination(BSPathingLocation&
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDestination
 
-// @f4 0x1408751c0
+// @f4 0x1408751c0  game/ai/combat/CombatSharedPath.inl:538
 namespace ns_CombatSharedPathT_CombatPath_GetPathDestination {
 // src: PC_PDB_2019 0x1408751c0
 
@@ -5564,7 +5564,7 @@ bool CombatSharedPathT<CombatPath>::GetPathDestination(BSPathingLocation& arDest
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_GetPathDestination
 
-// @f4 0x140875220
+// @f4 0x140875220  game/ai/combat/CombatSharedPath.inl:552
 namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDistance {
 struct Object;
 struct BSPathingSolution;
@@ -5606,7 +5606,7 @@ bool CombatSharedPathT_CombatCoveredPath_GetPathDistance(Object* arfPathDistance
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDistance
 
-// @f4 0x140875250
+// @f4 0x140875250  game/ai/combat/CombatSharedPath.inl:552
 struct PathData {
     uint32_t GetCount() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xa0); }
 };
@@ -5632,7 +5632,7 @@ bool CombatSharedPath::CombatSharedPathT_CombatPath_GetPathDistance(uint32_t& va
     return result;
 }
 
-// @f4 0x140875280
+// @f4 0x140875280  game/ai/combat/CombatPath.h:140
 // src: reasoned name. An object that may give a float (vtable slot 10).
 class FloatGiver {
 public:
@@ -5659,7 +5659,7 @@ float CombatPath_GetPathDistance_CombatBehaviorChargingMovement(FloatGiver* give
     return -1.0f;
 }
 
-// @f4 0x1408752c0
+// @f4 0x1408752c0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object that may be of a given type; its type part starts at +0x110.
 struct TypedObject110 {
@@ -5680,7 +5680,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875300
+// @f4 0x140875300  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // The sub-object handed out at 0xD0.
 struct SubObject
@@ -5731,7 +5731,7 @@ SubObject* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_Combat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875340
+// @f4 0x140875340  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object that may be of a given type; its type part starts at +0xd8.
 struct TypedObjectd8 {
@@ -5752,7 +5752,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875380
+// @f4 0x140875380  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct Actor
 {
@@ -5770,7 +5770,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408753c0
+// @f4 0x1408753c0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object that may be of a given type; its type part starts at +0xb8.
 struct TypedObjectb8 {
@@ -5791,7 +5791,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875400
+// @f4 0x140875400  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct Actor
 {
@@ -5809,7 +5809,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_C
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875440
+// @f4 0x140875440  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object that may be of a given type; its type part starts at +0x80.
 struct TypedObject80 {
@@ -5830,7 +5830,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875480
+// @f4 0x140875480  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct Actor
 {
@@ -5848,7 +5848,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408754c0
+// @f4 0x1408754c0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -5859,7 +5859,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408754d0
+// @f4 0x1408754d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -5870,7 +5870,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408754e0
+// @f4 0x1408754e0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -5881,7 +5881,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408754f0
+// @f4 0x1408754f0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -5892,7 +5892,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875500
+// @f4 0x140875500  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -5908,7 +5908,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875540
+// @f4 0x140875540  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -5924,7 +5924,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875580
+// @f4 0x140875580  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -5940,7 +5940,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408755c0
+// @f4 0x1408755c0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -5956,7 +5956,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875620
+// @f4 0x140875620  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0x110.
 struct FieldHolder_ptr_110 {
@@ -5971,7 +5971,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875630
+// @f4 0x140875630  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatBehaviorChargingMovement {
 // src: reasoned name. An object with a void* field at +0xd0.
 struct FieldHolder_ptr_d0 {
@@ -5986,7 +5986,7 @@ void* CombatPathT_GetPathingRequest_CombatBehaviorChargingMovement(const FieldHo
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatBehaviorChargingMovement
 
-// @f4 0x140875640
+// @f4 0x140875640  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0xd8.
 struct FieldHolder_ptr_d8 {
@@ -6001,7 +6001,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875650
+// @f4 0x140875650  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x98.
 struct FieldHolder_ptr_98 {
@@ -6016,7 +6016,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875660
+// @f4 0x140875660  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0xb8.
 struct FieldHolder_ptr_b8 {
@@ -6031,7 +6031,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_C
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875670
+// @f4 0x140875670  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x78.
 struct FieldHolder_ptr_78 {
@@ -6046,7 +6046,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_C
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875680
+// @f4 0x140875680  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0x80.
 struct FieldHolder_ptr_80 {
@@ -6061,7 +6061,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875690
+// @f4 0x140875690  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x40.
 struct FieldHolder_ptr_40 {
@@ -6076,7 +6076,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408756a0
+// @f4 0x1408756a0  bssystem/BSTSmartPointer.h:74
 namespace ns_GetPtr_CombatPathingRequest {
 class CombatPathingRequest;
 // src: reasoned name. An object with a void* field at +0x0.
@@ -6091,7 +6091,7 @@ void* GetPtr_CombatPathingRequest(const FieldHolder_ptr_0* aPtr)
 }
 }   // namespace ns_GetPtr_CombatPathingRequest
 
-// @f4 0x1408756b0
+// @f4 0x1408756b0  game/ai/combat/CombatPath.h:293
 namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
@@ -6105,7 +6105,7 @@ void* CombatPathRequest_GetRequest_CombatPathingGoalPolicyCharge(const FieldHold
 }
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408756c0
+// @f4 0x1408756c0  game/ai/combat/CombatPath.h:293
 namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
@@ -6119,7 +6119,7 @@ void* CombatPathRequest_GetRequest_CombatPathingGoalPolicyWithdraw(const FieldHo
 }
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408756d0
+// @f4 0x1408756d0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0x110.
 struct FieldHolder_ptr_110 {
@@ -6134,7 +6134,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408756e0
+// @f4 0x1408756e0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0xd0.
 struct FieldHolder_ptr_d0 {
@@ -6149,7 +6149,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408756f0
+// @f4 0x1408756f0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0xd8.
 struct FieldHolder_ptr_d8 {
@@ -6164,7 +6164,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875700
+// @f4 0x140875700  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x98.
 struct FieldHolder_ptr_98 {
@@ -6179,7 +6179,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875710
+// @f4 0x140875710  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0xb8.
 struct FieldHolder_ptr_b8 {
@@ -6194,7 +6194,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875720
+// @f4 0x140875720  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x78.
 struct FieldHolder_ptr_78 {
@@ -6209,7 +6209,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875730
+// @f4 0x140875730  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 // src: reasoned name. An object with a void* field at +0x80.
 struct FieldHolder_ptr_80 {
@@ -6224,7 +6224,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGo
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875740
+// @f4 0x140875740  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // src: reasoned name. An object with a void* field at +0x40.
 struct FieldHolder_ptr_40 {
@@ -6239,7 +6239,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGo
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875750
+// @f4 0x140875750  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 
@@ -6250,7 +6250,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875760
+// @f4 0x140875760  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 
@@ -6261,7 +6261,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875770
+// @f4 0x140875770  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 
@@ -6272,7 +6272,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGe
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140875780
+// @f4 0x140875780  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 
@@ -6283,7 +6283,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGe
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140875790
+// @f4 0x140875790  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 
@@ -6294,7 +6294,7 @@ void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_Comba
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408757a0
+// @f4 0x1408757a0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 
@@ -6305,7 +6305,7 @@ void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_Comba
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408757b0
+// @f4 0x1408757b0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 
@@ -6316,7 +6316,7 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408757c0
+// @f4 0x1408757c0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 
@@ -6327,7 +6327,7 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408757d0
+// @f4 0x1408757d0  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -6358,7 +6358,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatP
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
 
-// @f4 0x140875850
+// @f4 0x140875850  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
@@ -6389,7 +6389,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatP
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
-// @f4 0x1408758d0
+// @f4 0x1408758d0  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -6427,7 +6427,7 @@ uint8_t* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_Co
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
-// @f4 0x140875950
+// @f4 0x140875950  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
 extern int CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType;
 extern int CombatPathingSearchPolicyWithdraw_GetClassType_local_static_guard;
@@ -6450,7 +6450,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_Comba
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
-// @f4 0x140875a80
+// @f4 0x140875a80  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc[];
@@ -6470,7 +6470,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc
 
-// @f4 0x140875ae0
+// @f4 0x140875ae0  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1 {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1[];
@@ -6490,7 +6490,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_C
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1
 
-// @f4 0x140875b40
+// @f4 0x140875b40  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_2;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_2[];
@@ -6510,7 +6510,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_C
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement
 
-// @f4 0x140875ba0
+// @f4 0x140875ba0  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float[];
@@ -6530,7 +6530,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_C
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2
 
-// @f4 0x140875c00
+// @f4 0x140875c00  game/ai/combat/CombatBehaviorTreeNode.h:213
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetType_float {
 extern int CombatBehaviorTreeNodeExecuteFunction_local_static_guard_float;
 extern unsigned char CombatBehaviorTreeNodeExecuteFunction_type_float[];
@@ -6550,7 +6550,7 @@ void* CombatBehaviorTreeNodeExecuteFunction_GetType_float()
 }
 }   // namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetType_float
 
-// @f4 0x140875c60
+// @f4 0x140875c60  game/ai/combat/CombatBehaviorTreeNode.h:213
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetType_CombatBehaviorMemberFunc {
 
 extern FixedString CombatBehaviorTreeNodeExecuteFunction_type_CombatBehaviorMemberFunc;
@@ -6572,7 +6572,7 @@ FixedString* CombatBehaviorTreeNodeExecuteFunction_GetType_CombatBehaviorMemberF
 }
 }   // namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetType_CombatBehaviorMemberFunc
 
-// @f4 0x140875cc0
+// @f4 0x140875cc0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChildSelector_RandomChanceChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChildSelector_RandomChanceChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChildSelector_RandomChanceChildSelector[];
@@ -6592,7 +6592,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChildSelector_Rando
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x140875d20
+// @f4 0x140875d20  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorDynamicSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDynamicSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDynamicSelector[];
@@ -6612,7 +6612,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorDynamicSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorDynamicSelector
 
-// @f4 0x140875d80
+// @f4 0x140875d80  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorFallbackSelector_NextChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFallbackSelector_NextChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallbackSelector_NextChildSelector[];
@@ -6632,7 +6632,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorFallbackSelector_Ne
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x140875de0
+// @f4 0x140875de0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetType {
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAOEAttack;
@@ -6655,7 +6655,7 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetType(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_GetType
 
-// @f4 0x140875e40
+// @f4 0x140875e40  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdvance;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetClassType_type[];
@@ -6675,7 +6675,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_GetType
 
-// @f4 0x140875ea0
+// @f4 0x140875ea0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAnimate;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetClassType_type[];
@@ -6695,7 +6695,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_GetType
 
-// @f4 0x140875f00
+// @f4 0x140875f00  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBackoff;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetClassType_type[];
@@ -6715,7 +6715,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_GetType
 
-// @f4 0x140875f60
+// @f4 0x140875f60  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetType {
 class BSFixedString {
 public:
@@ -6742,7 +6742,7 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetType
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_GetType
 
-// @f4 0x140875fc0
+// @f4 0x140875fc0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCircle;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetClassType_type[];
@@ -6762,7 +6762,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_GetType
 
-// @f4 0x140876020
+// @f4 0x140876020  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFallback;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFallback[];
@@ -6782,7 +6782,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType
 
-// @f4 0x140876080
+// @f4 0x140876080  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlipDynamicObject;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlipDynamicObject[];
@@ -6802,7 +6802,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_GetType
 
-// @f4 0x1408760e0
+// @f4 0x1408760e0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetType {
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorForceFail;
@@ -6824,7 +6824,7 @@ FixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetType
 
-// @f4 0x140876140
+// @f4 0x140876140  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorIdle;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType_type[];
@@ -6844,7 +6844,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetType
 
-// @f4 0x1408761a0
+// @f4 0x1408761a0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorRepeat;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetClassType_type[];
@@ -6864,7 +6864,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_GetType
 
-// @f4 0x140876200
+// @f4 0x140876200  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorReposition;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorReposition[];
@@ -6884,7 +6884,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_GetType
 
-// @f4 0x140876260
+// @f4 0x140876260  game/ai/combat/CombatBehaviorTreeNode.h:91
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSequence;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSequence[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -6902,7 +6902,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetType()
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSequence;
 }
 
-// @f4 0x1408762c0
+// @f4 0x1408762c0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSetBlackboardFlag;
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardFlag;
@@ -6921,7 +6921,7 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_GetType
 
-// @f4 0x140876320
+// @f4 0x140876320  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSideswipe;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSideswipe[];
@@ -6941,7 +6941,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_GetType
 
-// @f4 0x140876380
+// @f4 0x140876380  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSprintAway;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSprintAway[];
@@ -6961,7 +6961,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_GetType
 
-// @f4 0x1408763e0
+// @f4 0x1408763e0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSurround;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSurround[];
@@ -6981,7 +6981,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType
 
-// @f4 0x140876440
+// @f4 0x140876440  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWithdraw;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWithdraw[];
@@ -7001,7 +7001,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_GetType
 
-// @f4 0x1408764a0
+// @f4 0x1408764a0  game/ai/combat/CombatBehaviorTreeNode.h:272
 void CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
 
 void CombatBehaviorTreeValueNode_unsigned_int_GetType(void)
@@ -7010,7 +7010,7 @@ void CombatBehaviorTreeValueNode_unsigned_int_GetType(void)
     return;
 }
 
-// @f4 0x1408764b0
+// @f4 0x1408764b0  game/ai/combat/CombatBehaviorTreeNode.h:272
 void CombatBehaviorTreeValueNode_float_GetClassType();
 
 void CombatBehaviorTreeValueNode_float_GetType(void)
@@ -7019,7 +7019,7 @@ void CombatBehaviorTreeValueNode_float_GetType(void)
     return;
 }
 
-// @f4 0x1408764c0
+// @f4 0x1408764c0  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyCharge {
 void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyCharge();
 
@@ -7030,7 +7030,7 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyCharge(void)
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408764d0
+// @f4 0x1408764d0  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyWithdraw {
 void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyWithdraw();
 
@@ -7041,7 +7041,7 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyWithdraw(void)
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x1408764e0
+// @f4 0x1408764e0  game/ai/combat/CombatBehaviorTreeNode.h:325
 namespace ns_CombatBehaviorTreeCreateContextNodeBase_GetType {
 extern int CombatBehaviorTreeCreateContextNodeBase_GetClassType_local_static_guard;
 extern unsigned char CombatBehaviorTreeCreateContextNodeBase_GetClassType_type[];
@@ -7061,7 +7061,7 @@ void* CombatBehaviorTreeCreateContextNodeBase_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNodeBase_GetType
 
-// @f4 0x140876540
+// @f4 0x140876540  game/ai/combat/CombatBehaviorTreeNode.h:283
 // src: reasoned name. An object with a uint32_t field at +0x30.
 struct FieldHolder_u32_30 {
     char unk00[0x30];
@@ -7074,7 +7074,7 @@ uint32_t CombatBehaviorTreeValueNodeT_unsigned_int_int_GetValue(const FieldHolde
     return holder->field;
 }
 
-// @f4 0x140876550
+// @f4 0x140876550  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc1 {
 // addr: 0x140876550
 // src: reasoned name
@@ -7153,7 +7153,7 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_uint(const ValueNode* node)
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc1
 
-// @f4 0x1408765c0
+// @f4 0x1408765c0  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextChargingMovement_bool {
 // addr: 0x1408765c0
 // src: reasoned; PC_PDB_2019 0x1408765c0 (CombatBehaviorTreeValueNodeT::GetValue)
@@ -7227,7 +7227,7 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextChargingMovement_bool
 
-// @f4 0x140876620
+// @f4 0x140876620  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc {
 struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
@@ -7278,7 +7278,7 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc
 
-// @f4 0x140876680
+// @f4 0x140876680  game/ai/combat/CombatBehaviorTreeNode.h:283
 class StepTarget;
 
 // src: reasoned name. A step: what it is run on at +0x30 (a function) and the source of its argument at +0x38.
@@ -7296,7 +7296,7 @@ void CombatBehaviorTreeValueNodeT_GetValue_float_CombatBehaviorFunc1(DeferredCal
     call->run(CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(call->source));
 }
 
-// @f4 0x1408767a0
+// @f4 0x1408767a0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_bool {
 // A BSTArray on a scrap heap, seen as its allocator and base parts.
 struct ScrapArrayParts {
@@ -7315,7 +7315,7 @@ void BSTArray_InitialReserve_bool(ScrapArrayParts* array, uint32_t aiReserveSize
 }
 }   // namespace ns_BSTArray_InitialReserve_bool
 
-// @f4 0x1408767e0
+// @f4 0x1408767e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode {
 // A BSTArray on a scrap heap, seen as its allocator and base parts.
 struct ScrapArrayParts {
@@ -7334,7 +7334,7 @@ void BSTArray_InitialReserve_CombatNavmeshSearchNode(ScrapArrayParts* array, uin
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode
 
-// @f4 0x140876880
+// @f4 0x140876880  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_bool {
 // addr: 0x140876880
 // src: PC_PDB_2019 0x140876880
@@ -7389,7 +7389,7 @@ bool BSTArray_Insert_bool(ScrapTupleArray* self, uint32_t aiIndex, const OuterTu
 }
 }   // namespace ns_BSTArray_Insert_bool
 
-// @f4 0x140876910
+// @f4 0x140876910  bscore/BSTArray.inl:763
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert {
 struct BSFastNavmeshEdgeHandle {
     uint64_t pNavMesh;
@@ -7429,7 +7429,7 @@ bool BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(ScrapEntryArr
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1408769a0
+// @f4 0x1408769a0  bscore/BSTArray.inl:763
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert {
 struct Object;
 struct CombatNavmeshSearchNode;
@@ -7507,7 +7507,7 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(Object* apArg1
 }
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140876a60
+// @f4 0x140876a60  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_float_bool {
 // A BSTArray on the scrap heap (allocator first, then the count).
 struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -7527,7 +7527,7 @@ void BSTArray_InsertUninitialized_float_bool(ScrapArrayForResize* array, uint32_
 }
 }   // namespace ns_BSTArray_InsertUninitialized_float_bool
 
-// @f4 0x140876aa0
+// @f4 0x140876aa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7547,7 +7547,7 @@ void BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle(HeapArrayForResize* ar
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle
 
-// @f4 0x140876ae0
+// @f4 0x140876ae0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7567,7 +7567,7 @@ void BSTArray_InsertUninitialized_CombatNavmeshSearchNode(HeapArrayForResize* ar
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatNavmeshSearchNode
 
-// @f4 0x140876b20
+// @f4 0x140876b20  game/ai/combat/CombatBehaviorChargingMovement.cpp:1154
 namespace ns_CombatPathingGoalPolicyCharge_IsGoal {
 // src: PC_PDB_2019 0x140876b20
 // Game/AI/Combat/CombatBehaviorChargingMovement.cpp
@@ -7707,7 +7707,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyCharge::IsGoal(
 }
 }   // namespace ns_CombatPathingGoalPolicyCharge_IsGoal
 
-// @f4 0x140876c10
+// @f4 0x140876c10  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -7851,7 +7851,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolic
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
 
-// @f4 0x140876cd0
+// @f4 0x140876cd0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -7995,7 +7995,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolic
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
-// @f4 0x140876d90
+// @f4 0x140876d90  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
 
 struct SearchNode
@@ -8034,7 +8034,7 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathi
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
 
-// @f4 0x140876e00
+// @f4 0x140876e00  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
 // src: RTTI
 struct CombatNavmeshSearchT {
@@ -8067,7 +8067,7 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathi
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
-// @f4 0x140876e70
+// @f4 0x140876e70  bscore/BSSpinLock.h:156
 namespace ns_BSSpinLock_IsLockedByUs {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -8078,7 +8078,7 @@ bool BSSpinLock_IsLockedByUs(const uint32_t* threadId)
 }
 }   // namespace ns_BSSpinLock_IsLockedByUs
 
-// @f4 0x140876ea0
+// @f4 0x140876ea0  game/ai/combat/CombatState.h:164
 float CombatState_GetUnreachableTargetDistance(void* object);  // a measure of the object
 
 // src: reasoned name (one instance of a test template). Whether the measure is above zero.
@@ -8087,7 +8087,7 @@ bool CombatState_IsTargetUnreachable(void* object)
     return CombatState_GetUnreachableTargetDistance(object) > 0.0f;
 }
 
-// @f4 0x140876ed0
+// @f4 0x140876ed0  game/ai/combat/CombatBehaviorFlowControl.inl:314
 namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame {
 struct Object;
 struct Type;
@@ -8153,7 +8153,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(Object* apT
 }
 }   // namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame
 
-// @f4 0x140877090
+// @f4 0x140877090  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChildSelector_RandomChanceChildSelector {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* buffer, uint32_t capacity);
 extern "C" void RandomChanceChildSelector_LoadGame(void* source, void* out);
@@ -8185,7 +8185,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChildSelector_Rando
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x140877180
+// @f4 0x140877180  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_NextChildSelector {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void BGSLoadGameBuffer_LoadDataEndian(void* object, void* pointer, uint32_t count, uint32_t size);
@@ -8220,7 +8220,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_Ne
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x1408771f0
+// @f4 0x1408771f0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_LoadGame {
 // Scratch record appended into the behavior-tree arena; 0x18 bytes per node.
 struct AoeNodeState {
@@ -8327,7 +8327,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_LoadGame(void* sel
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_LoadGame
 
-// @f4 0x140877260
+// @f4 0x140877260  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_LoadGame {
 struct CombatBehaviorThread {
     unsigned char* Stack_pBuffer;
@@ -8364,7 +8364,7 @@ void CombatBehaviorAdvanceNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorA
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_LoadGame
 
-// @f4 0x1408772d0
+// @f4 0x1408772d0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame {
 extern void CombatBehaviorAnimate_LoadGame(uint64_t, uint64_t);
 extern void CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
@@ -8393,7 +8393,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame(uint64_t se
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame
 
-// @f4 0x140877350
+// @f4 0x140877350  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorBackoff_LoadGame(void* pointer, void* context);
@@ -8431,7 +8431,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_LoadGame(void* conte
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_LoadGame
 
-// @f4 0x140877430
+// @f4 0x140877430  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame {
 struct ReferenceObject;
 struct SourceController;
@@ -8480,7 +8480,7 @@ void ControllerFactory::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Lo
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame
 
-// @f4 0x1408774a0
+// @f4 0x1408774a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_LoadGame {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -8560,7 +8560,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::LoadGame(CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_LoadGame
 
-// @f4 0x1408775a0
+// @f4 0x1408775a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_LoadGame {
 struct CombatAction;
 
@@ -8581,7 +8581,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_LoadGame(CombatAct
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_LoadGame
 
-// @f4 0x1408775d0
+// @f4 0x1408775d0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorIdle_ctor(void* element, float value);
@@ -8618,7 +8618,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_LoadGame(void* context,
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_LoadGame
 
-// @f4 0x140877630
+// @f4 0x140877630  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_LoadGame {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -8696,7 +8696,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat>::LoadGame(CombatBeha
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_LoadGame
 
-// @f4 0x1408776a0
+// @f4 0x1408776a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_LoadGame {
 
 
@@ -8735,7 +8735,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_LoadGame
 
-// @f4 0x140877710
+// @f4 0x140877710  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_LoadGame {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -8807,7 +8807,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSequence>::LoadGame(CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_LoadGame
 
-// @f4 0x140877770
+// @f4 0x140877770  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardFlag {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 
@@ -8825,7 +8825,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardFlag(v
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardFlag
 
-// @f4 0x140877820
+// @f4 0x140877820  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_LoadGame {
 // Stand-in for the sink member; its constructor is CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway.
 class Sink_CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway
@@ -8868,7 +8868,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_LoadGame(void* no
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_LoadGame
 
-// @f4 0x140877890
+// @f4 0x140877890  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorSurround_LoadGame(void* pointer, void* source);
@@ -8902,7 +8902,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_LoadGame(void* cont
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_LoadGame
 
-// @f4 0x140877ab0
+// @f4 0x140877ab0  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
@@ -8977,7 +8977,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearch
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge
 
-// @f4 0x140877b20
+// @f4 0x140877b20  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw {
 uint64_t CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -8994,7 +8994,7 @@ uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint6
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140877bb0
+// @f4 0x140877bb0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9125,7 +9125,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140877d20
+// @f4 0x140877d20  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9258,7 +9258,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140877e90
+// @f4 0x140877e90  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9382,7 +9382,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x140878000
+// @f4 0x140878000  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9508,7 +9508,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140878170
+// @f4 0x140878170  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9628,7 +9628,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408782e0
+// @f4 0x1408782e0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9750,7 +9750,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140878450
+// @f4 0x140878450  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9863,7 +9863,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408785c0
+// @f4 0x1408785c0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9978,7 +9978,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140878730
+// @f4 0x140878730  game/ai/combat/combatpathingrequestgeneric.inl:73
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
@@ -10140,7 +10140,7 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSea
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge
 
-// @f4 0x1408787b0
+// @f4 0x1408787b0  game/ai/combat/combatpathingrequestgeneric.inl:73
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw {
 uint64_t CombatPathingRequest_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -10157,7 +10157,7 @@ uint64_t CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(ui
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140878bf0
+// @f4 0x140878bf0  game/ai/combat/CombatSharedPath.inl:39
 namespace ns_AcquirePartnerLock_Lock {
 // src: PC_PDB_2019 0x140878bf0
 
@@ -10204,7 +10204,7 @@ bool AcquirePartnerLock::Lock() {
 }
 }   // namespace ns_AcquirePartnerLock_Lock
 
-// @f4 0x140878c70
+// @f4 0x140878c70  game/ai/combat/CombatEvent.h:117
 namespace ns_CombatAutoSwapSpinlocks_Lock {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -10238,7 +10238,7 @@ void CombatAutoSwapSpinlocks::CombatAutoSwapSpinlocks_Lock(BSSpinLock* arSpinLoc
 }
 }   // namespace ns_CombatAutoSwapSpinlocks_Lock
 
-// @f4 0x140878ce0
+// @f4 0x140878ce0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -10267,7 +10267,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems(SmallAr
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_MoveItems
 
-// @f4 0x140878d20
+// @f4 0x140878d20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -10281,7 +10281,7 @@ void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems(Po
 }
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140878d50
+// @f4 0x140878d50  bscore/bstbtree.h:952
 // BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode: copies a run of slots from one store to another: count entries of the first array (16 bytes each)
 // and the matching count of entries of the second array (8 bytes each), from the source index to the destination
 // index. The store and its entries are private stand-ins in own words (fields by offset).
@@ -10310,7 +10310,7 @@ void BSTBTreePolicy_MoveToNode_CombatNavmeshSearchNode(Store* destination, uint3
     }
 }
 
-// @f4 0x140878df0
+// @f4 0x140878df0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_CombatNavmeshSearchNode {
 struct Object
 {
@@ -10349,19 +10349,19 @@ Object* BSTBTreePolicy_NewNode_CombatNavmeshSearchNode(Container* container)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_CombatNavmeshSearchNode
 
-// @f4 0x140878e40
+// @f4 0x140878e40  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatObjectBase_512()
 {
 }
 
-// @f4 0x140878e50
+// @f4 0x140878e50  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar()
 {
 }
 
-// @f4 0x140878e60
+// @f4 0x140878e60  bscore/BSTObjectArena.h:66
 // src: reasoned name. An owner with an embedded member at +0xd000.
 struct MemberOwnerd000 {
     char unk00[0xd000];
@@ -10374,14 +10374,14 @@ void* BSTObjectArena_PageEnd_AStarNode(MemberOwnerd000* owner)
     return owner->member;
 }
 
-// @f4 0x140878e70
+// @f4 0x140878e70  game/ai/combat/CombatBehaviorThread.h:91
 // Sets bit 0 of the flags word at +0x150.
 void CombatBehaviorThread_Pause(void* obj)
 {
     *(uint32_t *)&((fields::CombatBehaviorThread *)obj)->Flags_Flags |= 1u;
 }
 
-// @f4 0x140878e80
+// @f4 0x140878e80  bspathfinding/astarqueue.h:131
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront {
 
 
@@ -10430,7 +10430,7 @@ AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::PopFront() {
 }
 }   // namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront
 
-// @f4 0x140878ee0
+// @f4 0x140878ee0  game/ai/combat/CombatBehaviorThread.h:81
 namespace ns_CombatBehaviorThread_QAborted {
 // src: reasoned name. The fields this function touches.
 struct CombatBehaviorThread {
@@ -10446,7 +10446,7 @@ bool CombatBehaviorThread::QAborted() const
 }
 }   // namespace ns_CombatBehaviorThread_QAborted
 
-// @f4 0x140878ef0
+// @f4 0x140878ef0  game/ai/combat/CombatBehaviorMovementRequest.h:86
 namespace ns_CombatMovementRequest_QActive {
 struct Record
 {
@@ -10463,7 +10463,7 @@ bool IsUpperFlagFieldOne(const Record* record)
 }
 }   // namespace ns_CombatMovementRequest_QActive
 
-// @f4 0x140878f00
+// @f4 0x140878f00  game/ai/combat/CombatPath.h:110
 // Stand-in layout for the object whose state accessor this is.
 struct StateHolder {
     void* vtable;           // +0x00
@@ -10481,7 +10481,7 @@ bool CombatPath_QActive(StateHolder* self) {
     return state <= 3;
 }
 
-// @f4 0x140878f10
+// @f4 0x140878f10  game/ai/combat/CombatSharedPath.inl:43
 // src: reasoned name. An object with a void* field at +0x18.
 struct FieldHolder_ptr_18 {
     char unk00[0x18];
@@ -10494,7 +10494,7 @@ void* AcquirePartnerLock_QActor(const FieldHolder_ptr_18* holder)
     return holder->field;
 }
 
-// @f4 0x140878f20
+// @f4 0x140878f20  game/ai/combat/CombatPath.h:91
 namespace ns_CombatPath_QActor {
 // CombatPath_QActor: returns the 32-bit handle at +0x10 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -10518,7 +10518,7 @@ Handle CombatPath::CombatPath_QActor()
 }
 }   // namespace ns_CombatPath_QActor
 
-// @f4 0x140878f30
+// @f4 0x140878f30  bscore/BSTArray.inl:367
 // src: reasoned name. An object with a uint32_t field at +0x8.
 struct FieldHolder_u32_8 {
     char unk00[0x8];
@@ -10531,7 +10531,7 @@ uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_QAllocSize(const
     return holder->field;
 }
 
-// @f4 0x140878f40
+// @f4 0x140878f40  shared/misc/GlobalFunc.h:688
 namespace ns_FixedStrings_QAttackStopEvent {
 struct StaticObject;
 
@@ -10544,7 +10544,7 @@ StaticObject* FixedStrings_QAttackStopEvent()
 }
 }   // namespace ns_FixedStrings_QAttackStopEvent
 
-// @f4 0x140878f50
+// @f4 0x140878f50  game/ai/combat/CombatEvents.h:37
 namespace ns_CombatActorHitEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
 struct CombatActorHitEvent {
@@ -10559,7 +10559,7 @@ void* CombatActorHitEvent::QAttacker() const
 }
 }   // namespace ns_CombatActorHitEvent_QAttacker
 
-// @f4 0x140878f60
+// @f4 0x140878f60  game/ai/combat/CombatEvents.h:61
 namespace ns_CombatMeleeAttackEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
 struct CombatMeleeAttackEvent {
@@ -10574,7 +10574,7 @@ void* CombatMeleeAttackEvent::QAttacker() const
 }
 }   // namespace ns_CombatMeleeAttackEvent_QAttacker
 
-// @f4 0x140878f70
+// @f4 0x140878f70  game/ai/combat/CombatPathBuilder.h:118
 // src: reasoned name. An owner with an embedded member at +0x60.
 struct MemberOwner60 {
     char unk00[0x60];
@@ -10587,7 +10587,7 @@ void* CombatPathBuilder_QBadLinkArray(MemberOwner60* owner)
     return owner->member;
 }
 
-// @f4 0x140878f80
+// @f4 0x140878f80  bscore/BSTSmallArray.inl:77
 namespace ns_BSTSmallArrayHeapAllocator_256_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -10608,7 +10608,7 @@ void* Cls::BSTSmallArrayHeapAllocator_256_QBuffer()
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_256_QBuffer
 
-// @f4 0x140878fa0
+// @f4 0x140878fa0  bscore/BSTSmallArray.inl:77
 namespace ns_BSTSmallArrayHeapAllocator_320_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -10629,7 +10629,7 @@ void* Cls::BSTSmallArrayHeapAllocator_320_QBuffer()
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_320_QBuffer
 
-// @f4 0x140878fc0
+// @f4 0x140878fc0  game/ai/combat/CombatPathBuilder.h:317
 // src: reasoned name. An object with a void* field at +0x168.
 struct FieldHolder_ptr_168 {
     char unk00[0x168];
@@ -10642,19 +10642,19 @@ void* CombatNavmeshSearch_QBuilder(const FieldHolder_ptr_168* holder)
     return holder->field;
 }
 
-// @f4 0x140878fd0
+// @f4 0x140878fd0  game/ai/combat/CombatPathingPolicy.h:49
 void* CombatPathingGoalPolicy_QBuilder(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
 
-// @f4 0x140878fe0
+// @f4 0x140878fe0  game/ai/combat/CombatPathingPolicy.h:98
 void* CombatPathingSearchPolicy_QBuilder(char** apThis)
 {
 	return *reinterpret_cast<void**>(*apThis + 0x168);
 }
 
-// @f4 0x140878ff0
+// @f4 0x140878ff0  game/ai/combat/CombatPath.h:97
 namespace ns_CombatPath_QBuilding {
 // src: unknown; tests whether the kind value at +0x14 equals 1.
 struct CombatPath
@@ -10670,7 +10670,7 @@ bool CombatPath::QBuilding() const
 }
 }   // namespace ns_CombatPath_QBuilding
 
-// @f4 0x140879000
+// @f4 0x140879000  game/ai/combat/CombatPath.h:102
 namespace ns_CombatPath_QBuilt {
 // src: unknown; tests whether the kind value at +0x14 equals 8.
 struct CombatPath
@@ -10686,7 +10686,7 @@ bool CombatPath::QBuilt() const
 }
 }   // namespace ns_CombatPath_QBuilt
 
-// @f4 0x140879010
+// @f4 0x140879010  game/ai/combat/CombatBehaviorChargingMovement.cpp:1005
 // src: reasoned name. An object with a float field at +0x50.
 struct FieldHolder_f32_50 {
     char unk00[0x50];
@@ -10699,7 +10699,7 @@ float CombatChargingSearchData_QChargeDistance(const FieldHolder_f32_50* holder)
     return holder->field;
 }
 
-// @f4 0x140879020
+// @f4 0x140879020  game/ai/combat/CombatBehaviorTreeNode.h:41
 // src: reasoned name. An object with a uint32_t field at +0x20.
 struct FieldHolder_u32_20 {
     char unk00[0x20];
@@ -10712,7 +10712,7 @@ uint32_t CombatBehaviorTreeNode_QChildCount(const FieldHolder_u32_20* holder)
     return holder->field;
 }
 
-// @f4 0x140879030
+// @f4 0x140879030  game/ai/combat/CombatBehaviorChargingMovement.cpp:1016
 // src: reasoned name. An owner with an embedded member at +0x34.
 struct MemberOwner34 {
     char unk00[0x34];
@@ -10725,7 +10725,7 @@ void* CombatChargingSearchData_QChosenLocation(MemberOwner34* owner)
     return owner->member;
 }
 
-// @f4 0x140879040
+// @f4 0x140879040  bspathfinding/imovementstaticavoider.h:74
 namespace ns_IMovementQueryStaticAvoider_QClassType {
 struct StaticObject;
 
@@ -10738,7 +10738,7 @@ StaticObject* IMovementQueryStaticAvoider_QClassType()
 }
 }   // namespace ns_IMovementQueryStaticAvoider_QClassType
 
-// @f4 0x140879050
+// @f4 0x140879050  game/ai/combat/CombatController.h:121
 // src: reasoned name. An object with a void* field at +0x58.
 struct FieldHolder_ptr_58 {
     char unk00[0x58];
@@ -10751,7 +10751,7 @@ void* CombatController_QCombatBlackboard(const FieldHolder_ptr_58* holder)
     return holder->field;
 }
 
-// @f4 0x140879060
+// @f4 0x140879060  game/ai/combat/CombatBehaviorController.h:42
 // src: reasoned name. An object with a void* field at +0x68.
 struct FieldHolder_ptr_68 {
     char unk00[0x68];
@@ -10764,7 +10764,7 @@ void* CombatBehaviorController_QCombatController(const FieldHolder_ptr_68* holde
     return holder->field;
 }
 
-// @f4 0x140879070
+// @f4 0x140879070  game/ai/combat/CombatController.h:120
 // src: reasoned name. An object with a void* field at +0x50.
 struct FieldHolder_ptr_50 {
     char unk00[0x50];
@@ -10777,7 +10777,7 @@ void* CombatController_QCombatInventory(const FieldHolder_ptr_50* holder)
     return holder->field;
 }
 
-// @f4 0x140879080
+// @f4 0x140879080  game/ai/combat/CombatBehaviorThread.h:75
 namespace ns_CombatBehaviorThread_QCompleted {
 // src: reasoned name. The fields this function touches.
 struct CombatBehaviorThread {
@@ -10793,14 +10793,14 @@ bool CombatBehaviorThread::QCompleted() const
 }
 }   // namespace ns_CombatBehaviorThread_QCompleted
 
-// @f4 0x140879090
+// @f4 0x140879090  game/ai/combat/CombatBehaviorMovementRequest.h:88
 bool CombatMovementRequest_QCompleted(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     return (static_cast<uint8_t>((static_cast<int32_t>(value1) >> 0x1d)) & 7) == 2;
 }
 
-// @f4 0x1408790a0
+// @f4 0x1408790a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:1014
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -10821,7 +10821,7 @@ unsigned int CombatChargingSearchData_QConsiderDirectPath(UnkObject* self) {
     return self->unk5C;
 }
 
-// @f4 0x1408790b0
+// @f4 0x1408790b0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_uchar {
 struct Object;
 
@@ -10839,7 +10839,7 @@ void BSTHashMapBase_QContainsKey_uchar(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_uchar
 
-// @f4 0x1408790c0
+// @f4 0x1408790c0  bscore/BSTScatterTable.h:360
 struct BSTTuple8790c0 {
     uint8_t first;
     bool second;
@@ -10882,7 +10882,7 @@ bool BSTScatterTableKernel8790c0::QContainsKey(BSTScatterTableEntry8790c0 const*
     return result ? true : false;
 }
 
-// @f4 0x140879110
+// @f4 0x140879110  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_uchar {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -10921,7 +10921,7 @@ bool ScatterSetContains(Table* table, const uint32_t& aKey)
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_uchar
 
-// @f4 0x140879650
+// @f4 0x140879650  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x140879650
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<CombatObjectBase>,64,BSTSingletonImplicit> >::QInstance
 
@@ -11001,7 +11001,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     return BSTSingletonImplicit_instance_CombatObjectBase;
 }
 
-// @f4 0x140879730
+// @f4 0x140879730  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -11062,7 +11062,7 @@ BSTArrayHeapAllocator* BSTSingletonImplicit_QInstance_CombatBehaviorContextClose
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement
 
-// @f4 0x140879ee0
+// @f4 0x140879ee0  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyCharge {
 // Passes a_arg and a counted copy of this holder's object to the manager at BSTSingletonSDMBase_pinstanceS_CombatPathManager; returns its result.
 
@@ -11113,7 +11113,7 @@ bool RefHolder::CombatPathRequest_Queue_CombatPathingGoalPolicyCharge(void* apPa
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyCharge
 
-// @f4 0x140879f30
+// @f4 0x140879f30  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyWithdraw {
 class NiRefObject
 {
@@ -11159,7 +11159,7 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyWithdraw(const NiPointer<NiR
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x140879f80
+// @f4 0x140879f80  game/ai/combat/CombatSharedPath.inl:139
 namespace ns_CombatSharedPathT_CombatCoveredPath_Queue {
 // src: reasoned name. A request with a state at +0x14 and a second state word at +0xb8; virtual slot 26 cancels it.
 class StatedRequest_b8 {
@@ -11212,7 +11212,7 @@ void CombatSharedPathT_CombatCoveredPath_Queue(StatedRequest_b8* request)
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_Queue
 
-// @f4 0x140879fc0
+// @f4 0x140879fc0  game/ai/combat/CombatSharedPath.inl:139
 namespace ns_CombatSharedPathT_CombatPath_Queue {
 // src: reasoned name. A request with a state at +0x14 and a second state word at +0x80; virtual slot 26 cancels it.
 class StatedRequest_80 {
@@ -11265,7 +11265,7 @@ void CombatSharedPathT_CombatPath_Queue(StatedRequest_80* request)
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_Queue
 
-// @f4 0x14087a000
+// @f4 0x14087a000  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 struct CombatPathingRequest;
 struct CombatPathingManager;
@@ -11315,7 +11315,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x14087a060
+// @f4 0x14087a060  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
@@ -11362,7 +11362,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x14087a0c0
+// @f4 0x14087a0c0  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
@@ -11409,7 +11409,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x14087a120
+// @f4 0x14087a120  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
@@ -11456,7 +11456,7 @@ bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x14087a180
+// @f4 0x14087a180  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
@@ -11503,7 +11503,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x14087a1e0
+// @f4 0x14087a1e0  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
@@ -11550,7 +11550,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x14087a240
+// @f4 0x14087a240  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
 class RefCallManager;
 
@@ -11597,7 +11597,7 @@ bool CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge
 
-// @f4 0x14087a2a0
+// @f4 0x14087a2a0  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 class RefCallManager;
 
@@ -11644,7 +11644,7 @@ bool CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
-// @f4 0x14087a300
+// @f4 0x14087a300  bscore/BSRandom.h:111
 // src: reasoned name. An object whose 32-bit position is valid below 0x7fffffff.
 class PositionedValue {
 public:
@@ -11658,7 +11658,7 @@ bool PositionedValue::RandomBool_CombatBehaviorChargingMovement()
     return BSRandom_UnsignedInt() < 0x7fffffff;
 }
 
-// @f4 0x14087a320
+// @f4 0x14087a320  bscore/BSRandom.h:121
 float BSRandom_Float0To1();
 
 // Whether the given value is at least the number the call returns.
@@ -11667,7 +11667,7 @@ bool RandomBoolChance(float value)
     return value >= BSRandom_Float0To1();
 }
 
-// @f4 0x14087a550
+// @f4 0x14087a550  bssystem/bstfactory.h:100
 void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint64_t* next, uint64_t value, uint64_t* count);
 
 bool BSTFactoryManager_RegisterFactory_CombatObjectBase(uint64_t* object, uint64_t source, uint64_t count)
@@ -11676,7 +11676,7 @@ bool BSTFactoryManager_RegisterFactory_CombatObjectBase(uint64_t* object, uint64
     return true;
 }
 
-// @f4 0x14087a570
+// @f4 0x14087a570  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatDelegateBase {
 // Resizes a scatter table and re-inserts the occupied entries of the old table.
 // src: PDB 1.10.155 (BSTScatterTableBase<...>::Rehash)
@@ -11755,7 +11755,7 @@ void BSTScatterTableBase_Rehash_CombatDelegateBase(RehashTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatDelegateBase
 
-// @f4 0x14087a680
+// @f4 0x14087a680  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatObjectBase_512 {
 
 struct InlineTable
@@ -11807,7 +11807,7 @@ void InlineTable::BSTScatterTableBase_Rehash_CombatObjectBase_512()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatObjectBase_512
 
-// @f4 0x14087a730
+// @f4 0x14087a730  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSTTuple_uchar {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -11885,7 +11885,7 @@ void BSTScatterTableBase_Rehash_BSTTuple_uchar(Table_BSTScatterTableBase_Rehash_
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTTuple_uchar
 
-// @f4 0x14087aa20
+// @f4 0x14087aa20  bscore/BSTArray.inl:1040
 // 0x18-byte array element.
 struct Item
 {
@@ -11930,7 +11930,7 @@ void SmallItemArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_R
     }
 }
 
-// @f4 0x14087aaa0
+// @f4 0x14087aaa0  bscore/BSTArray.inl:1040
 void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -11949,7 +11949,7 @@ void BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_Remove(void*
     }
 }
 
-// @f4 0x14087ab00
+// @f4 0x14087ab00  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BSTSmallArray {
 struct UnkMap
 {
@@ -11979,7 +11979,7 @@ bool BSTHashMapBase_Remove_BSTSmallArray(UnkOwner* a_this, const uint32_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSTSmallArray
 
-// @f4 0x14087ab50
+// @f4 0x14087ab50  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSTSmallArray {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
@@ -12015,7 +12015,7 @@ bool ScatterTable::BSTScatterTableKernel_Remove_BSTSmallArray(Entry* apTable, ui
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTSmallArray
 
-// @f4 0x14087ab70
+// @f4 0x14087ab70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt {
 
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
@@ -12070,7 +12070,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48 > >::RemoveAt(BSTArrayIterator<CombatDelegateBase>);
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt
 
-// @f4 0x14087ac10
+// @f4 0x14087ac10  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -12118,7 +12118,7 @@ Iterator PointerArray::BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x14087acb0
+// @f4 0x14087acb0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_CombatProblematicTargets_Target_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -12154,7 +12154,7 @@ Iterator PointerArray::BSTArray_RemoveFast_CombatProblematicTargets_Target_BSTAr
 }
 }   // namespace ns_BSTArray_RemoveFast_CombatProblematicTargets_Target_BSTArrayIterator
 
-// @f4 0x14087ad40
+// @f4 0x14087ad40  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -12169,7 +12169,7 @@ void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uin
     array->elements.size -= count;
 }
 
-// @f4 0x14087ada0
+// @f4 0x14087ada0  bscore/BSTArray.h:588
 // Removes the first element of an array of 32-bit values (clearing it when that was the only one).
 
 struct UInt32Array
@@ -12191,7 +12191,7 @@ void UInt32Array::BSTArray_RemoveFirst_BSPointerHandle()
 	}
 }
 
-// @f4 0x14087adf0
+// @f4 0x14087adf0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode {
 
 // A stand-in for AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> (104 bytes, read from the page size).  src: reasoned
@@ -12247,7 +12247,7 @@ void BSTObjectArena<AStarNodeCombatNavmeshSearchNodeBSFastNavmeshEdgeHandleItem,
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CombatNavmeshSearchNode
 
-// @f4 0x14087ae70
+// @f4 0x14087ae70  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSTSmallArray {
 struct UnkMap
 {
@@ -12270,7 +12270,7 @@ void* BSTScatterTableBase_RemoveImpl_BSTSmallArray(UnkMap* map, const uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSTSmallArray
 
-// @f4 0x14087aef0
+// @f4 0x14087aef0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CombatNavmeshSearchNode {
 // One 0x68-byte pooled item.
 struct PoolItem
@@ -12329,7 +12329,7 @@ PoolItem* ItemPool::BSTObjectArena_Reserve_CombatNavmeshSearchNode()
 }
 }   // namespace ns_BSTObjectArena_Reserve_CombatNavmeshSearchNode
 
-// @f4 0x14087afd0
+// @f4 0x14087afd0  game/ai/combat/CombatSharedPath.inl:198
 namespace ns_CombatSharedPathT_CombatCoveredPath_RetryPath {
 extern float AITimer_fTimer;
 
@@ -12379,7 +12379,7 @@ void Cls::CombatSharedPathT_CombatCoveredPath_RetryPath()
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_RetryPath
 
-// @f4 0x14087b090
+// @f4 0x14087b090  game/ai/combat/CombatSharedPath.inl:198
 namespace ns_CombatSharedPathT_CombatPath_RetryPath {
 struct Object;
 
@@ -12434,7 +12434,7 @@ void CombatSharedPathT_CombatPath_RetryPath(Object* apThis)
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_RetryPath
 
-// @f4 0x14087b190
+// @f4 0x14087b190  game/ai/combat/CombatBehaviorFlowControl.inl:299
 namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_SaveGame {
 struct BGSSaveFormBuffer {
     uint64_t unk00;
@@ -12485,7 +12485,7 @@ void Record::CombatBehaviorDynamicSelector_ConditionalChildSelector_SaveGame(BGS
 }
 }   // namespace ns_CombatBehaviorDynamicSelector_ConditionalChildSelector_SaveGame
 
-// @f4 0x14087b230
+// @f4 0x14087b230  game/ai/combat/CombatBehaviorFlowControl.inl:113
 namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
@@ -12511,7 +12511,7 @@ void AppendValue(uint32_t* source, GrowBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_SaveGame
 
-// @f4 0x14087b280
+// @f4 0x14087b280  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextChargingMovement {
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::SaveGame  // src: PDB 1.10.155
 // Saves the active movement context on top of the behavior thread's stack.
@@ -12532,7 +12532,7 @@ void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextChargingM
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextChargingMovement
 
-// @f4 0x14087b2a0
+// @f4 0x14087b2a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_RandomChanceChildSelector {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -12554,7 +12554,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_Rando
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChildSelector_RandomChanceChildSelector
 
-// @f4 0x14087b2c0
+// @f4 0x14087b2c0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicSelector {
 void CombatBehaviorDynamicSelector_ConditionalChildSelector_SaveGame(uint64_t address, void* context);
 
@@ -12571,7 +12571,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicSelector(voi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicSelector
 
-// @f4 0x14087b2e0
+// @f4 0x14087b2e0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallbackSelector_NextChildSelector {
 struct CombatBehaviorThread
 {
@@ -12609,7 +12609,7 @@ void RecordCopier::CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallb
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallbackSelector_NextChildSelector
 
-// @f4 0x14087b340
+// @f4 0x14087b340  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_SaveGame {
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {

@@ -5,7 +5,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x1418a6420
+// @f4 0x1418a6420  Havok/behavior/behavior/utils/hkbLodUtils.cpp:91
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGeneratorPartitionInfo {
 // src: PC_PDB_2019 0x1418a6420 (names, params, local tempBoneWeights; layouts via Geiger-1 hklayout, hkbLodUtils.cpp:91-101)
 // src: Project Anarchy 2013 Source/Behavior/Behavior/Generator/hkbGeneratorOutput.inl (inline accessors, as in our verified 0x1418a6340)
@@ -141,7 +141,7 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(hkbGeneratorOutput const & output
 }
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGeneratorPartitionInfo
 
-// @f4 0x1418a6620
+// @f4 0x1418a6620  Havok/behavior/behavior/utils/hkbLodUtils.cpp:110
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkQsTransformf_float {
 class hkaSkeleton;
 

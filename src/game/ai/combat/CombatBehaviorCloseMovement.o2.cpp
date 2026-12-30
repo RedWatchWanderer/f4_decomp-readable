@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 
-// @f4 0x141100d80
+// @f4 0x141100d80  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel {
 // CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,
 //                      CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddStartNode
@@ -194,7 +194,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel
 
-// @f4 0x141100e80
+// @f4 0x141100e80  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard {
 // CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>::AddStartNode
 // Game/AI/Combat/CombatBehaviorCloseMovement.cpp (CombatBehaviorCloseMovement.obj)

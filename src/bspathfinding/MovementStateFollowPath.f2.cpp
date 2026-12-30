@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x14254ec30
+// @f4 0x14254ec30  bspathfinding/MovementStateFollowPath.cpp:163
 __declspec(align(16)) struct NiPoint3A
 {
     float x;

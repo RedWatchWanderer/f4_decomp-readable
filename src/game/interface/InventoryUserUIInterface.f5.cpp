@@ -15,7 +15,7 @@
 #include "Actor.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140aed830
+// @f4 0x140aed830  game/interface/InventoryUserUIInterface.cpp:701
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -708,7 +708,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af1350
+// @f4 0x140af1350  game/interface/InventoryUserUIInterface.cpp:1493
 namespace ns_InventoryUserUIUtils_TheBestFunctor_StoreBest {
 class TESForm;
 class TBO_InstanceData;
@@ -913,7 +913,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
 }
 }   // namespace ns_InventoryUserUIUtils_TheBestFunctor_StoreBest
 
-// @f4 0x140af17c0
+// @f4 0x140af17c0  game/interface/InventoryUserUIInterface.cpp:141
 namespace ns_IUUIIUtils_AddItemCardInfoEntry {
 // src: PC_PDB_2019 0x140af17c0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)

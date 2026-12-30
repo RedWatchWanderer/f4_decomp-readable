@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkbVariableBindingSet.h"
 
-// @f4 0x141ef68d0
+// @f4 0x141ef68d0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:95
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkbGeneratorOutput;

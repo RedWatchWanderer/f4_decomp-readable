@@ -10,7 +10,7 @@
 #include "shared/AStarSearchBase.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 
-// @f4 0x1411ee870
+// @f4 0x1411ee870  game/ai/combat/CombatPathingRequest.cpp:507
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
 // src: PC_PDB_2019 0x1411ee870
 

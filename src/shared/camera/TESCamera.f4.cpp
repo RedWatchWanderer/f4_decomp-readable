@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14082e820
+// @f4 0x14082e820  shared/camera/TESCamera.cpp:78
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

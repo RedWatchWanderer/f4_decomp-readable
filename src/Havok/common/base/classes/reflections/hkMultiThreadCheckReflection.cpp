@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8a40
+// @f4 0x141de8a40  Havok/common/base/classes/reflections/hkMultiThreadCheckReflection.cpp:86
 extern unsigned char hkMultiThreadCheckClass[];
 
 void* hkMultiThreadCheck_staticClass()
@@ -10,12 +10,12 @@ void* hkMultiThreadCheck_staticClass()
     return hkMultiThreadCheckClass;
 }
 
-// @f4 0x141de8a50
+// @f4 0x141de8a50  Havok/common/base/classes/reflections/hkMultiThreadCheckReflection.cpp:93
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMultiThreadCheck() {
 }
 
-// @f4 0x142b00700
+// @f4 0x142b00700  Havok/common/base/classes/reflections/hkMultiThreadCheckReflection.cpp:83
 extern unsigned char hkMultiThreadCheckEnums[];
 extern unsigned char hkMultiThreadCheck_Members[];
 extern unsigned char hkMultiThreadCheckClass[];

@@ -7,7 +7,7 @@ extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_FootIKUtils[16 * 4];     // this unit's float comparison mask table
 }
 
-// @f4 0x140fa1df0
+// @f4 0x140fa1df0  bshavok/bhkCharacterController.inl:151
 #pragma push_macro("HK_MASKTOCMP_F")
 
 

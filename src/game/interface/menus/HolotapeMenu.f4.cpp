@@ -27,7 +27,7 @@
 #include "types/BGSSoundOutput.h"
 #include "enums/TESAudio.h"
 
-// @f4 0x140b81e90
+// @f4 0x140b81e90  game/interface/menus/HolotapeMenu.cpp:75
 namespace ns_HolotapeDataManager_SetHolotapeData {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
@@ -112,7 +112,7 @@ void HolotapeDataManager::SetHolotapeData(const BSFixedString& astrKey, BSFixedS
 }
 }   // namespace ns_HolotapeDataManager_SetHolotapeData
 
-// @f4 0x140b82070
+// @f4 0x140b82070  game/interface/menus/HolotapeMenu.cpp:95
 namespace ns_HolotapeDataManager_LoadGame {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
@@ -220,7 +220,7 @@ void HolotapeDataManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_HolotapeDataManager_LoadGame
 
-// @f4 0x140b828a0
+// @f4 0x140b828a0  game/interface/menus/HolotapeMenu.cpp:243
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HolotapeMenu_Call {
@@ -966,7 +966,7 @@ void HolotapeMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b832b0
+// @f4 0x140b832b0  game/interface/menus/HolotapeMenu.cpp:507
 namespace ns_HolotapeMenu_HandleEvent {
 namespace Scaleform {
 namespace GFx {
@@ -1079,7 +1079,7 @@ void HolotapeMenu::HandleEvent(const ThumbstickEvent* apEvent) {
 }
 }   // namespace ns_HolotapeMenu_HandleEvent
 
-// @f4 0x140b83410
+// @f4 0x140b83410  game/interface/menus/HolotapeMenu.cpp:520
 namespace ns_HolotapeMenu_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1247,7 +1247,7 @@ BSEventNotifyControl HolotapeMenu::ProcessEvent(const MenuOpenCloseEvent& arEven
 }
 }   // namespace ns_HolotapeMenu_ProcessEvent
 
-// @f4 0x140b83550
+// @f4 0x140b83550  game/interface/menus/HolotapeMenu.cpp:413
 namespace ns_HolotapeMenu_GetTextReplaceForm {
 
 class BSFixedString
@@ -1312,7 +1312,7 @@ const TESForm* HolotapeMenu::GetTextReplaceForm(const char* apStringKey)
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceForm
 
-// @f4 0x140b83650
+// @f4 0x140b83650  game/interface/menus/HolotapeMenu.cpp:429
 namespace ns_HolotapeMenu_GetTextReplaceValue {
 class BSFixedString
 {
@@ -1473,7 +1473,7 @@ void HolotapeMenu::GetTextReplaceValue(const char* apStringKey, Scaleform::GFx::
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceValue
 
-// @f4 0x140b83dd0
+// @f4 0x140b83dd0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_HolotapeSaveData {
 // BSTArray_ConstructItems_HolotapeSaveData: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
@@ -1508,7 +1508,7 @@ void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t aiStartI
 }
 }   // namespace ns_BSTArray_ConstructItems_HolotapeSaveData
 
-// @f4 0x140b84050
+// @f4 0x140b84050  shared/tesforms/world/TESObjectREFR.h:1031
 struct Manager;
 struct Lock {
     uint32_t owningThread;
@@ -1567,7 +1567,7 @@ void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* va
     }
 }
 
-// @f4 0x140b84960
+// @f4 0x140b84960  bsmenu/tmenufactory.h:49
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct Allocator
@@ -1633,7 +1633,7 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
     return result;
 }
 
-// @f4 0x140b84a20
+// @f4 0x140b84a20  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };
@@ -1641,7 +1641,7 @@ struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uin
 void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140b84b20
+// @f4 0x140b84b20  game/interface/menus/HolotapeMenu.cpp:595
 namespace ns_TerminalHolotapeMenu_ProcessChatterImpl {
 namespace Scaleform {
 namespace GFx {

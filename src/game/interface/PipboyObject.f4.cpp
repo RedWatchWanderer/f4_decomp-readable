@@ -1,7 +1,7 @@
 // Functions of game/interface/PipboyObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140c31620
+// @f4 0x140c31620  game/interface/PipboyObject.cpp:115
 class BSFixedString
 {
 public:

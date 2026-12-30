@@ -14,7 +14,7 @@
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
 
-// @f4 0x140be9500
+// @f4 0x140be9500  game/interface/menus/VertibirdMenu.cpp:33
 namespace ns_VertibirdMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -196,7 +196,7 @@ VertibirdMenu::VertibirdMenu(const UIMessage&)
 }
 }   // namespace ns_VertibirdMenu_ctor
 
-// @f4 0x140be9660
+// @f4 0x140be9660  game/interface/menus/VertibirdMenu.cpp:65
 struct MountPtr {
     __int64 m_p;
     ~MountPtr();
@@ -258,7 +258,7 @@ void VertibirdMenu_Call(__int64 self, __int64 params)
     }
 }
 
-// @f4 0x140be9c30
+// @f4 0x140be9c30  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_VertibirdMenu_g_pVertibirdMenuNameA_CreateMenu {
 namespace Scaleform {
 

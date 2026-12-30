@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7180
+// @f4 0x141de7180  Havok/common/base/classes/reflections/hkContactPointMaterialReflection.cpp:100
 extern unsigned char hkContactPointMaterialClass[];
 
 void* hkContactPointMaterial_staticClass()
@@ -11,12 +11,12 @@ void* hkContactPointMaterial_staticClass()
     return hkContactPointMaterialClass;
 }
 
-// @f4 0x141de7190
+// @f4 0x141de7190  Havok/common/base/classes/reflections/hkContactPointMaterialReflection.cpp:107
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkContactPointMaterial() {
 }
 
-// @f4 0x142aff460
+// @f4 0x142aff460  Havok/common/base/classes/reflections/hkContactPointMaterialReflection.cpp:97
 extern unsigned char hkContactPointMaterial_Members[];
 extern unsigned char hkContactPointMaterialEnums[];
 extern unsigned char hkContactPointMaterial_Default[];

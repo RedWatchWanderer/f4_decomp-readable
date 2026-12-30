@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 
-// @f4 0x14286e580
+// @f4 0x14286e580  bsshader/visibility/BSDynamicObjectQueryManager.cpp:334
 namespace ns_BSDynamicObjectQueryManager_InitSDM {
 extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) void* BSDynamicObjectQueryManager_pJobDataTLS;
@@ -118,7 +118,7 @@ void BSDynamicObjectQueryManager_InitSDM()
 }
 }   // namespace ns_BSDynamicObjectQueryManager_InitSDM
 
-// @f4 0x14286f3e0
+// @f4 0x14286f3e0  bsshader/visibility/BSDynamicObjectQueryManager.cpp:293
 namespace ns_BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer {
 extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
@@ -250,7 +250,7 @@ template void ExecuteQueries<Umbra::OcclusionBuffer>(JobData& arJobData, const U
 }
 }   // namespace ns_BSDynamicObjectQueryManager_ExecuteQueries_Umbra_OcclusionBuffer
 
-// @f4 0x14286f520
+// @f4 0x14286f520  bsshader/visibility/BSDynamicObjectQueryManager.cpp:293
 namespace ns_BSDynamicObjectQueryManager_ExecuteQueries_Umbra_ShadowCullerExt {
 extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 

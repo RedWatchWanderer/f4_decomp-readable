@@ -15,7 +15,7 @@
 #include "types/hknpEventHandlerInput.h"
 #include "types/hknpEvent.h"
 
-// @f4 0x141e1d260
+// @f4 0x141e1d260  bshavok/bhkCharacterRigidBody.cpp:89
 namespace ns_hknpBSCharacterRigidBody_dtor {
 // Private types: not yet in the shared headers.
 class hknpBSWorld;
@@ -105,7 +105,7 @@ hknpBSCharacterRigidBody::~hknpBSCharacterRigidBody()
 }
 }   // namespace ns_hknpBSCharacterRigidBody_dtor
 
-// @f4 0x141e1d4a0
+// @f4 0x141e1d4a0  bshavok/bhkCharacterRigidBody.cpp:149
 namespace ns_hknpBSCharacterRigidBody_findSupportingContacts {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/LocalArray/hkLocalArray.h
 template <typename T>
@@ -246,7 +246,7 @@ hknpCharacterSurfaceInfo::SupportedState hknpBSCharacterRigidBody::findSupportin
 }
 }   // namespace ns_hknpBSCharacterRigidBody_findSupportingContacts
 
-// @f4 0x141e1db20
+// @f4 0x141e1db20  bshavok/bhkCharacterRigidBody.cpp:160
 namespace ns_hknpBSCharacterRigidBody_getGround {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/LocalArray/hkLocalArray.h
 template <typename T>
@@ -387,7 +387,7 @@ void hknpBSCharacterRigidBody::getGround(const hkArray<int, hkContainerHeapAlloc
 }
 }   // namespace ns_hknpBSCharacterRigidBody_getGround
 
-// @f4 0x141e1e2b0
+// @f4 0x141e1e2b0  bshavok/bhkCharacterRigidBody.cpp:176
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -556,7 +556,7 @@ void hknpBSCharacterRigidBody::BetweenPhysicsCollideAndSolve(hknpWorld*, hknpSol
 }   // namespace ns_hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141e1e7e0
+// @f4 0x141e1e7e0  bshavok/bhkCharacterRigidBody.cpp:46
 namespace ns_bhkCharacterRigidBody_dtor {
 // src: PC_PDB_2019 0x141e1e7e0
 extern long NiRefObject_ms_uiObjects;extern unsigned bhkCharacterRigidBody_uiCountS;
@@ -566,7 +566,7 @@ template<class T>class hkRefPtr{public:T*value;void Reset(){if(value)value->Remo
 bhkCharacterRigidBody::~bhkCharacterRigidBody(){if(spCharRigidObject.value)spCharRigidObject.value->hknpCharacterRigidBody_setListener(0);spCharRigidObject.Reset();--bhkCharacterRigidBody_uiCountS;}
 }   // namespace ns_bhkCharacterRigidBody_dtor
 
-// @f4 0x141e1e8c0
+// @f4 0x141e1e8c0  bshavok/bhkCharacterRigidBody.cpp:54
 namespace ns_bhkCharacterRigidBody_Init {
 class bhkCharacterRigidBody;
 

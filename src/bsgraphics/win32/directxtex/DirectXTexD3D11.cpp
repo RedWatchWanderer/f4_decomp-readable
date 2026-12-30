@@ -10,7 +10,7 @@
 #include "types/DXGI_SAMPLE_DESC.h"
 #include "enums/D3D11_USAGE.h"
 
-// @f4 0x141d47600
+// @f4 0x141d47600  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:158
 namespace ns_DirectX_IsSupportedTexture {
 enum DXGI_FORMAT {
     DXGI_FORMAT_UNKNOWN = 0,
@@ -275,7 +275,7 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
 } // namespace DirectX
 }   // namespace ns_DirectX_IsSupportedTexture
 
-// @f4 0x141d47930
+// @f4 0x141d47930  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:345
 namespace ns_DirectX_CreateTexture {
 void* operator new[](size_t size);
 
@@ -543,7 +543,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
 } // namespace DirectX
 }   // namespace ns_DirectX_CreateTexture
 
-// @f4 0x141d47d60
+// @f4 0x141d47d60  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:527
 #pragma push_macro("E_FAIL")
 #pragma push_macro("E_INVALIDARG")
 #pragma push_macro("FAILED")
@@ -782,7 +782,7 @@ HRESULT CreateShaderResourceView(ID3D11Device* pDevice, const Image* srcImages, 
 #pragma pop_macro("FAILED")
 #pragma pop_macro("S_OK")
 
-// @f4 0x141d47ed0
+// @f4 0x141d47ed0  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:611
 namespace ns_DirectX_CaptureTexture {
 typedef struct _GUID {
     uint32_t Data1;
@@ -1165,7 +1165,7 @@ long CaptureTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, ID3D11
 } // namespace DirectX
 }   // namespace ns_DirectX_CaptureTexture
 
-// @f4 0x141d48380
+// @f4 0x141d48380  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:29
 namespace ns_DirectX_Capture {
 struct ID3D11Resource;
 
@@ -1361,7 +1361,7 @@ extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* p
 }
 }   // namespace ns_DirectX_Capture
 
-// @f4 0x141d487d0
+// @f4 0x141d487d0  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_ID3D11Resource_dtor {
 struct IUnknown
 {
@@ -1380,7 +1380,7 @@ void ScopedObject_ID3D11Resource_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_ID3D11Resource_dtor
 
-// @f4 0x141d48800
+// @f4 0x141d48800  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_ID3D11Texture1D_dtor {
 struct IUnknown
 {
@@ -1399,7 +1399,7 @@ void ScopedObject_ID3D11Texture1D_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_ID3D11Texture1D_dtor
 
-// @f4 0x141d48830
+// @f4 0x141d48830  bsgraphics/win32/directxtex/scoped.h:48
 // Releases the held object through its virtual 0x10 and clears the pointer.
 
 class Releasable
@@ -1425,7 +1425,7 @@ void Holder::ScopedObject_ID3D11Texture2D_dtor()
 	}
 }
 
-// @f4 0x141d48860
+// @f4 0x141d48860  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_ID3D11Texture3D_dtor {
 struct IUnknown
 {
@@ -1444,7 +1444,7 @@ void ScopedObject_ID3D11Texture3D_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_ID3D11Texture3D_dtor
 
-// @f4 0x141d48890
+// @f4 0x141d48890  VC/Memory:1555
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1463,7 +1463,7 @@ void std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA(void* const* storage)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d48960
+// @f4 0x141d48960  VC/Memory:1169
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1480,7 +1480,7 @@ void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* bloc
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d489a0
+// @f4 0x141d489a0  bsgraphics/win32/directxtex/directxtex.inl:164
 uint64_t DirectX_ComputeScanlines(int32_t value, uint64_t fallback)
 {
     if (value >= 0x46)
@@ -1496,13 +1496,13 @@ uint64_t DirectX_ComputeScanlines(int32_t value, uint64_t fallback)
     return fallback;
 }
 
-// @f4 0x141d489f0
+// @f4 0x141d489f0  bsgraphics/win32/directxtex/scoped.h:64
 __int64 ScopedObject_ID3D11Resource_Get(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d48a00
+// @f4 0x141d48a00  bsgraphics/win32/directxtex/scoped.h:64
 struct Object
 {
     uint64_t value; // 0x00
@@ -1514,19 +1514,19 @@ uint64_t ScopedObject_ID3D11Texture1D_Get(const Object* object)
     return object->value;
 }
 
-// @f4 0x141d48a10
+// @f4 0x141d48a10  bsgraphics/win32/directxtex/scoped.h:64
 __int64 ScopedObject_ID3D11Texture2D_Get(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d48a20
+// @f4 0x141d48a20  bsgraphics/win32/directxtex/scoped.h:64
 __int64 ScopedObject_ID3D11Texture3D_Get(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d48a30
+// @f4 0x141d48a30  VC/Memory:1614
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

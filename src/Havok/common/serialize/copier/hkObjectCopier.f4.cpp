@@ -7,7 +7,7 @@
 #include "types/hkRelocationInfo.h"
 #include "types/hkClass.h"
 
-// @f4 0x1419c8e00
+// @f4 0x1419c8e00  Havok/common/serialize/copier/hkObjectCopier.cpp:1062
 namespace ns_hkObjectCopier_copyObject {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -96,7 +96,7 @@ hkResult hkObjectCopier::copyObject(const void *dataIn, const hkClass &klassIn,
 }
 }   // namespace ns_hkObjectCopier_copyObject
 
-// @f4 0x1419c9200
+// @f4 0x1419c9200  Havok/common/serialize/copier/hkObjectCopier.cpp:100
 namespace ns_hkObjectCopier_writeZero {
 // Havok 2014.1 hkLocalArray.h
 template <typename T>
@@ -277,7 +277,7 @@ void hkObjectCopier::writeZero( hkOArchive& oa, const hkClassMember& memberOut, 
 }
 }   // namespace ns_hkObjectCopier_writeZero
 
-// @f4 0x1419caed0
+// @f4 0x1419caed0  Havok/common/serialize/copier/hkObjectCopier.cpp:74
 namespace ns_objectCopierPadUp {
 // src: Havok (hkLocalArray<T>, an hkArray whose buffer comes from the thread's LIFO stack)
 template <typename T>
@@ -314,7 +314,7 @@ void objectCopierPadUp(hkStreamWriter* w, int pad)
 }
 }   // namespace ns_objectCopierPadUp
 
-// @f4 0x1419cb270
+// @f4 0x1419cb270  Havok/common/serialize/copier/hkObjectCopier.cpp:214
 namespace ns_writePodArray {
 class hkOArchive
 {
@@ -376,7 +376,7 @@ void writePodArray(hkOArchive& oa, hkClassMember::Type mtype, int elemsize,
 }
 }   // namespace ns_writePodArray
 
-// @f4 0x1419cb770
+// @f4 0x1419cb770  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_char_dtor_hkObjectCopier {
 
 

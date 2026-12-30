@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1413a8240
+// @f4 0x1413a8240  game/script/bindings/BGSBGSExplosionBindings.cpp:18
 // The interface this object forwards to. Only the slot this code calls is known.
 class EventRegistry {
 public:
@@ -28,7 +28,7 @@ void GameScript_BindBGSExplosionTypeToScript(ExplosionRegistrar* registrar) {
     registrar->registry->Register(0x5A, "Explosion");
 }
 
-// @f4 0x142ad6a10
+// @f4 0x142ad6a10  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSExplosionBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSExplosionBindings;
@@ -44,7 +44,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSExplosionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSExplosionBindings
 
-// @f4 0x142ad6a40
+// @f4 0x142ad6a40  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSExplosionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSExplosionBindings[];
@@ -59,7 +59,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSExplosionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSExplosionBindings
 
-// @f4 0x142ad6a70
+// @f4 0x142ad6a70  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSExplosionBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSExplosionBindings;
@@ -75,7 +75,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSExplosionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSExplosionBindings
 
-// @f4 0x142ad6aa0
+// @f4 0x142ad6aa0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSExplosionBindings;
 
@@ -89,7 +89,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSExplosionBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSExplosionBindings);
 }
 
-// @f4 0x142ad6ad0
+// @f4 0x142ad6ad0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSExplosionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSExplosionBindings[];

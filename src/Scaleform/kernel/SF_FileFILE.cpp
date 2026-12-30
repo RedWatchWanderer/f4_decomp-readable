@@ -8,7 +8,7 @@
 #include <errno.h>
 #include <stdio.h>
 
-// @f4 0x14241bfc0
+// @f4 0x14241bfc0  Scaleform/kernel/SF_FileFILE.cpp:207
 namespace ns_Scaleform_FILEFile_ctor_iobuf {
 // rewrite: vol (insights L0646)
 
@@ -46,7 +46,7 @@ uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileNa
 }
 }   // namespace ns_Scaleform_FILEFile_ctor_iobuf
 
-// @f4 0x14241c0b0
+// @f4 0x14241c0b0  Scaleform/kernel/SF_FileFILE.cpp:70
 struct DriveErrorMode
 {
     uint32_t active;
@@ -67,7 +67,7 @@ DriveErrorMode* Scaleform_SysErrorModeDisabler_ctor(DriveErrorMode* state, const
     return state;
 }
 
-// @f4 0x14241c100
+// @f4 0x14241c100  Scaleform/kernel/SF_FileFILE.cpp:152
 namespace ns_Scaleform_FILEFile_dtor {
 // Class vftable, addressed directly (checker compares resolved addresses).
 extern char Scaleform_FILEFile_vftable;
@@ -192,7 +192,7 @@ void* DestroyObject(RefObject* self, uint32_t flags)
 }
 }   // namespace ns_Scaleform_FILEFile_scalar_deleting_dtor
 
-// @f4 0x14241c1e0
+// @f4 0x14241c1e0  Scaleform/kernel/SF_FileFILE.cpp:427
 namespace ns_Scaleform_FILEFile_BytesAvailable {
 // _errno (direct CRT call, not through the import table)
 int* errno_2();
@@ -237,7 +237,7 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 }
 }   // namespace ns_Scaleform_FILEFile_BytesAvailable
 
-// @f4 0x14241c290
+// @f4 0x14241c290  Scaleform/kernel/SF_FileFILE.cpp:490
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -252,7 +252,7 @@ bool SetRecordState1003(Record* record)
     return false;
 }
 
-// @f4 0x14241c2a0
+// @f4 0x14241c2a0  Scaleform/kernel/SF_FileFILE.cpp:522
 namespace ns_Scaleform_FILEFile_Close {
 int fclose_2(FILE* file);
 int* errno_2();
@@ -290,7 +290,7 @@ bool Scaleform_FILEFile_Close(FILEFile* stream)
 }
 }   // namespace ns_Scaleform_FILEFile_Close
 
-// @f4 0x14241c400
+// @f4 0x14241c400  Scaleform/kernel/SF_FileFILE.cpp:610
 namespace ns_Scaleform_FileFILEOpen_String {
 // rewrite: vol (insights L0646)
 
@@ -331,7 +331,7 @@ uint8_t* Scaleform_FileFILEOpen(uint8_t* path, int32_t flags, int32_t mode)
 }
 }   // namespace ns_Scaleform_FileFILEOpen_String
 
-// @f4 0x14241c490
+// @f4 0x14241c490  Scaleform/kernel/SF_FileFILE.cpp:615
 namespace ns_Scaleform_FileFILEOpen_iobuf {
 // src: PC_PDB_2019 0x14241c490
 
@@ -370,7 +370,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_FileFILEOpen_iobuf
 
-// @f4 0x14241c500
+// @f4 0x14241c500  Scaleform/kernel/SF_FileFILE.cpp:445
 namespace ns_Scaleform_FILEFile_Flush {
 uint64_t fflush_2(uint64_t);
 
@@ -382,7 +382,7 @@ bool Scaleform_FILEFile_Flush(uint64_t self)
 }
 }   // namespace ns_Scaleform_FILEFile_Flush
 
-// @f4 0x14241c520
+// @f4 0x14241c520  Scaleform/kernel/SF_FileFILE.cpp:359
 namespace ns_Scaleform_FILEFile_GetErrorCode {
 struct FILEFile
 {
@@ -405,7 +405,7 @@ int Scaleform_FILEFile_GetErrorCode(const FILEFile* record)
 }
 }   // namespace ns_Scaleform_FILEFile_GetErrorCode
 
-// @f4 0x14241c530
+// @f4 0x14241c530  Scaleform/kernel/SF_FileFILE.cpp:303
 namespace ns_Scaleform_FILEFile_GetFilePath {
 struct FILEFile;
 
@@ -422,7 +422,7 @@ unsigned __int64 Scaleform_FILEFile_GetFilePath(FILEFile* apThis)
 }
 }   // namespace ns_Scaleform_FILEFile_GetFilePath
 
-// @f4 0x14241c610
+// @f4 0x14241c610  Scaleform/kernel/SF_FileFILE.cpp:342
 struct Interface {
     virtual int unk00() = 0;
     virtual int unk08() = 0;
@@ -454,7 +454,7 @@ int Scaleform_FILEFile_GetLength(Interface* self)
     return -1;
 }
 
-// @f4 0x14241c680
+// @f4 0x14241c680  Scaleform/kernel/SF_FileFILE.cpp:310
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -466,7 +466,7 @@ unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
     return self->unk18;
 }
 
-// @f4 0x14241c690
+// @f4 0x14241c690  Scaleform/kernel/SF_FileFILE.cpp:314
 namespace ns_Scaleform_FILEFile_IsWritable {
 class FILEFile;
 
@@ -496,7 +496,7 @@ unsigned char Scaleform_FILEFile_IsWritable(FILEFile* apThis)
 }
 }   // namespace ns_Scaleform_FILEFile_IsWritable
 
-// @f4 0x14241c6c0
+// @f4 0x14241c6c0  Scaleform/kernel/SF_FileFILE.cpp:354
 namespace ns_Scaleform_FILEFile_LGetLength {
 class FILEFile {
 public:
@@ -516,7 +516,7 @@ int64_t Scaleform_FILEFile_LGetLength(uint64_t self)
 }
 }   // namespace ns_Scaleform_FILEFile_LGetLength
 
-// @f4 0x14241c6e0
+// @f4 0x14241c6e0  Scaleform/kernel/SF_FileFILE.cpp:485
 namespace ns_Scaleform_FILEFile_LSeek {
 class FILEFile {
 public:
@@ -544,7 +544,7 @@ int64_t Scaleform_FILEFile_LSeek(uint64_t self)
 }
 }   // namespace ns_Scaleform_FILEFile_LSeek
 
-// @f4 0x14241c700
+// @f4 0x14241c700  Scaleform/kernel/SF_FileFILE.cpp:334
 namespace ns_Scaleform_FILEFile_LTell {
 extern "C" int ftell_2(void* stream);
 extern "C" int* errno_2();
@@ -604,7 +604,7 @@ __int64 Scaleform::FILEFile::LTell()
 }
 }   // namespace ns_Scaleform_FILEFile_LTell
 
-// @f4 0x14241c790
+// @f4 0x14241c790  Scaleform/kernel/SF_FileFILE.cpp:382
 void fflush_2(uint64_t);
 uint64_t fread_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
@@ -642,7 +642,7 @@ uint64_t Scaleform_FILEFile_Read(int64_t self,uint64_t pbuffer,int numBytes)
   return fread;
 }
 
-// @f4 0x14241c830
+// @f4 0x14241c830  Scaleform/kernel/SF_FileFILE.cpp:48
 namespace ns_Scaleform_SFerror {
 uint64_t errno_2();
 
@@ -672,7 +672,7 @@ uint32_t Scaleform_SFerror()
 }
 }   // namespace ns_Scaleform_SFerror
 
-// @f4 0x14241c880
+// @f4 0x14241c880  Scaleform/kernel/SF_FileFILE.cpp:450
 namespace ns_Scaleform_FILEFile_Seek {
 int fseek_2(void* stream, int offset, int whence);
 
@@ -732,7 +732,7 @@ Seek:
 }
 }   // namespace ns_Scaleform_FILEFile_Seek
 
-// @f4 0x14241c900
+// @f4 0x14241c900  Scaleform/kernel/SF_FileFILE.cpp:411
 // The object's vtable, addressed by the two slots the game calls.  src: reasoned name
 struct ObjectVtable {
     void* pad00[5];
@@ -758,7 +758,7 @@ int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t arg)
     return (int)(second - first);
 }
 
-// @f4 0x14241c970
+// @f4 0x14241c970  Scaleform/kernel/SF_FileFILE.cpp:326
 namespace ns_Scaleform_FILEFile_Tell {
 long ftell_2(FILE* file);
 int* errno_2();
@@ -799,7 +799,7 @@ long FILEFile::Scaleform_FILEFile_Tell()
 }
 }   // namespace ns_Scaleform_FILEFile_Tell
 
-// @f4 0x14241ca00
+// @f4 0x14241ca00  Scaleform/kernel/SF_FileFILE.cpp:365
 void fflush_2(uint64_t);
 uint64_t fwrite_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();

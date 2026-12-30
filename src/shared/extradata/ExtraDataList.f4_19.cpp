@@ -9,7 +9,7 @@
 #include "NiRefObject.h"
 #include "types/SeenData.h"
 
-// @f4 0x140094630
+// @f4 0x140094630  shared/extradata/ExtraDataList.cpp:10938
 namespace ns_ExtraDataList_SetSeenData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

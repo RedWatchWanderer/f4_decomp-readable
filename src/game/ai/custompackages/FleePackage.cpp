@@ -23,7 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x140f53b30
+// @f4 0x140f53b30  bsmain/BSModelDB.h:365
 TwoPointers* FleePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -31,7 +31,7 @@ TwoPointers* FleePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, voi
     return ptr;
 }
 
-// @f4 0x140f53b50
+// @f4 0x140f53b50  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +55,7 @@ bool HolderStub::FleePackage_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140f53b90
+// @f4 0x140f53b90  bsmain/BSQueuedResourceCollection.h:216
 // FleePackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
@@ -64,7 +64,7 @@ Self* FleePackage_lambda_3917b636_ctor(Self* self, Self* other) {
     return self;
 }
 
-// @f4 0x140f53ba0
+// @f4 0x140f53ba0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -75,7 +75,7 @@ bool FleePackage_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 	return false;
 }
 
-// @f4 0x140f53bf0
+// @f4 0x140f53bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FleePackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -102,7 +102,7 @@ bool FleePackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_FleePackage_lambda_4b841932_operator_call
 
-// @f4 0x140f545f0
+// @f4 0x140f545f0  game/ai/custompackages/FleePackage.cpp:105
 namespace ns_FleePackage_FindTeleportDoor {
 class BSHandleRefObject
 {
@@ -189,7 +189,7 @@ bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* apActor, TESObject
 }
 }   // namespace ns_FleePackage_FindTeleportDoor
 
-// @f4 0x140f54d30
+// @f4 0x140f54d30  game/ai/custompackages/FleePackage.cpp:320
 namespace ns_FleePackage_AddAvoidedRef {
 struct FleePackage;
 
@@ -208,7 +208,7 @@ void FleePackage::AddAvoidedRef()
 }
 }   // namespace ns_FleePackage_AddAvoidedRef
 
-// @f4 0x140f54d50
+// @f4 0x140f54d50  game/ai/custompackages/FleePackage.cpp:326
 namespace ns_FleePackage_RemoveAvoidedRef {
 
 class TESObjectREFR {
@@ -321,7 +321,7 @@ void FleePackage::RemoveAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPoint
 }
 }   // namespace ns_FleePackage_RemoveAvoidedRef
 
-// @f4 0x140f54e30
+// @f4 0x140f54e30  game/ai/custompackages/FleePackage.cpp:490
 namespace ns_FleePackage_FindGuardFriend {
 // src: PC_PDB_2019 0x140f54e30
 // Searches the references around the actor for a guard or friend to flee to and keeps a
@@ -411,7 +411,7 @@ void FleePackage::FindGuardFriend(Actor* apActor)
 }
 }   // namespace ns_FleePackage_FindGuardFriend
 
-// @f4 0x140f54ec0
+// @f4 0x140f54ec0  game/ai/custompackages/FleePackage.cpp:261
 namespace ns_FleePackage_SetRefFleeTo {
 // A 32-bit object handle.  src: reasoned name
 struct Handle {
@@ -444,7 +444,7 @@ void FleePackage::FleePackage_SetRefFleeTo(TESObjectREFR* apRef)
 }
 }   // namespace ns_FleePackage_SetRefFleeTo
 
-// @f4 0x140f55150
+// @f4 0x140f55150  game/ai/custompackages/FleePackage.cpp:384
 namespace ns_FleePackage_EvaluateReferenceforGuardorFriend {
 class Actor;
 class CombatController;
@@ -536,7 +536,7 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR *apRef, __int6
 }
 }   // namespace ns_FleePackage_EvaluateReferenceforGuardorFriend
 
-// @f4 0x140f55300
+// @f4 0x140f55300  game/ai/custompackages/FleePackage.cpp:254
 namespace ns_FleePackage_SetTeleportDoor {
 extern int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* out);
@@ -558,7 +558,7 @@ void FleePackage::FleePackage_SetTeleportDoor(TESObjectREFR* apdoor) {
 }
 }   // namespace ns_FleePackage_SetTeleportDoor
 
-// @f4 0x140f55540
+// @f4 0x140f55540  game/ai/custompackages/FleePackage.cpp:562
 namespace ns_FleePackage_SaveGame {
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
@@ -708,7 +708,7 @@ void FleePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_FleePackage_SaveGame
 
-// @f4 0x140f55820
+// @f4 0x140f55820  game/ai/custompackages/FleePackage.cpp:584
 namespace ns_FleePackage_LoadGame {
 // src: checked FO4 Buffer field serialization reference; target offsets, array resize and element loop independently recovered.
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
@@ -716,7 +716,7 @@ struct FleePackage{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;v
 void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
 }   // namespace ns_FleePackage_LoadGame
 
-// @f4 0x140f55980
+// @f4 0x140f55980  game/ai/AIProcess.h:1380
 namespace ns_FleePackage_lambda_eaee3ad7_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -729,7 +729,7 @@ int FleePackage_lambda_eaee3ad7_operator_call(Target** slot)
 }
 }   // namespace ns_FleePackage_lambda_eaee3ad7_operator_call
 
-// @f4 0x140f559b0
+// @f4 0x140f559b0  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -740,7 +740,7 @@ int FleePackage_lambda_8ad563ef_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140f55cc0
+// @f4 0x140f55cc0  game/ai/custompackages/FleePackage.cpp:503
 namespace ns_FleePackage_lambda_741ba3c7_operator_call {
 // Handle-counted base of a reference: the low ten bits of refCount count the strong references.
 struct BSHandleRefObject {
@@ -1016,7 +1016,7 @@ int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& h
 }
 }   // namespace ns_FleePackage_lambda_741ba3c7_operator_call
 
-// @f4 0x140f55dc0
+// @f4 0x140f55dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FleePackage_lambda_de502824_operator_call {
 struct ReferenceRegistry {};
 struct ObjectReference;
@@ -1045,7 +1045,7 @@ bool ReferenceVisitor::FleePackage_lambda_de502824_operator_call(ObjectReference
 }
 }   // namespace ns_FleePackage_lambda_de502824_operator_call
 
-// @f4 0x140f55e40
+// @f4 0x140f55e40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FleePackage_lambda_b15994ca_operator_call {
 struct Item;
 
@@ -1142,7 +1142,7 @@ bool RecordVisitor::FleePackage_lambda_b15994ca_operator_call(Item** aHandle)
 }
 }   // namespace ns_FleePackage_lambda_b15994ca_operator_call
 
-// @f4 0x140f55ed0
+// @f4 0x140f55ed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FleePackage_lambda_a9ba16e0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1155,7 +1155,7 @@ bool FleePackage_lambda_a9ba16e0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FleePackage_lambda_a9ba16e0_operator_call
 
-// @f4 0x140f55ef0
+// @f4 0x140f55ef0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1165,7 +1165,7 @@ bool FleePackage_lambda_a9ba16e0_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x140f55f40
+// @f4 0x140f55f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FleePackage_lambda_30032062_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1185,7 +1185,7 @@ bool FleePackage_lambda_30032062_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_FleePackage_lambda_30032062_operator_call
 
-// @f4 0x140f55f90
+// @f4 0x140f55f90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1203,7 +1203,7 @@ bool FleePackage_lambda_30032062_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140f56030
+// @f4 0x140f56030  game/ai/AIProcess.h:1441
 namespace ns_FleePackage_lambda_5217a6a1_operator_call {
 struct Target;
 
@@ -1224,7 +1224,7 @@ int FleePackage_lambda_5217a6a1_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_FleePackage_lambda_5217a6a1_operator_call
 
-// @f4 0x140f56070
+// @f4 0x140f56070  game/ai/AIProcess.h:1453
 namespace ns_FleePackage_lambda_9781e8c8_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1236,7 +1236,7 @@ int FleePackage_lambda_9781e8c8_operator_call(void* apArg1)
 }
 }   // namespace ns_FleePackage_lambda_9781e8c8_operator_call
 
-// @f4 0x140f560b0
+// @f4 0x140f560b0  game/ai/AIProcess.h:1441
 namespace ns_FleePackage_lambda_528704a5_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1260,7 +1260,7 @@ uint32_t FleePackage_lambda_528704a5_operator_call(Functor* self, Form** arEquip
 }
 }   // namespace ns_FleePackage_lambda_528704a5_operator_call
 
-// @f4 0x140f560e0
+// @f4 0x140f560e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_41e3272f {
 extern "C" int FleePackage_lambda_41e3272f_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -1334,7 +1334,7 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_41e3272f
 
-// @f4 0x140f56250
+// @f4 0x140f56250  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_741ba3c7 {
 extern "C" int FleePackage_lambda_741ba3c7_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -1408,7 +1408,7 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_741ba3c7
 
-// @f4 0x140f563c0
+// @f4 0x140f563c0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_9205c370 {
 extern "C" int FleePackage_lambda_9205c370_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -1506,7 +1506,7 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x140f56600
+// @f4 0x140f56600  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize {
 struct BSPathingAvoidNode;  // BSPathingAvoidNode
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -1544,7 +1544,7 @@ bool BSPathingAvoidNodeArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142ab1d10
+// @f4 0x142ab1d10  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage();
@@ -1564,7 +1564,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage
 
-// @f4 0x142ab1d40
+// @f4 0x142ab1d40  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1573,7 +1573,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab1d50
+// @f4 0x142ab1d50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage();
@@ -1584,7 +1584,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FleePackage
 
-// @f4 0x142ab1d60
+// @f4 0x142ab1d60  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage();
 
@@ -1593,7 +1593,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FleePackage);
 }
 
-// @f4 0x142ab1d70
+// @f4 0x142ab1d70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage();
@@ -1604,7 +1604,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FleePackage
 
-// @f4 0x142ab1d80
+// @f4 0x142ab1d80  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage();
 
@@ -1613,7 +1613,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FleePackage);
 }
 
-// @f4 0x142ab1d90
+// @f4 0x142ab1d90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FleePackage {
 extern float DEG_1_FleePackage;
 extern float DEG_15_FleePackage;
@@ -1625,7 +1625,7 @@ void init_DEG_15_FleePackage()
 }
 }   // namespace ns_init_DEG_15_FleePackage
 
-// @f4 0x142ab1db0
+// @f4 0x142ab1db0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_FleePackage;
 extern float DEG_1_FleePackage;
 
@@ -1634,7 +1634,7 @@ void init_DEG_1_FleePackage()
     DEG_1_FleePackage = DEG_TO_RAD_FleePackage;
 }
 
-// @f4 0x142ab1dd0
+// @f4 0x142ab1dd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FleePackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1643,7 +1643,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FleePackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FleePackage, 0);
 }
 
-// @f4 0x142ab1de0
+// @f4 0x142ab1de0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_FleePackage;
 extern float fBS2HkScaleSC_FleePackage;
 
@@ -1653,7 +1653,7 @@ void init_bhkConvert_fBS2HkScaleSC_FleePackage()
     fBS2HkScaleSC_FleePackage = 1.0f / fHk2BSScaleSC_FleePackage;
 }
 
-// @f4 0x142ab1e00
+// @f4 0x142ab1e00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage {
 extern float DEG_15_FleePackage;
 extern float fMaxAngleToConsiderForwardC_FleePackage;
@@ -1664,7 +1664,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FleePackage
 
-// @f4 0x142ab1e20
+// @f4 0x142ab1e20  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_FleePackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage;
 
@@ -1673,7 +1673,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_FleePackage = DEG_15_FleePackage;
 }
 
-// @f4 0x142ab1e40
+// @f4 0x142ab1e40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FleePackage {
 extern float DEG_1_FleePackage;
 extern float fSmallAngleS_FleePackage;
@@ -1684,7 +1684,7 @@ void init_Movement_Constants_fSmallAngleS_FleePackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FleePackage
 
-// @f4 0x142ab1e60
+// @f4 0x142ab1e60  bspathfinding/MovementDefines.h:208
 extern float DEG_1_FleePackage;
 extern float fSmallAngleSpeedS_FleePackage;
 
@@ -1693,7 +1693,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FleePackage()
     fSmallAngleSpeedS_FleePackage = DEG_1_FleePackage;
 }
 
-// @f4 0x142ab1e80
+// @f4 0x142ab1e80  game/ai/custompackages/FleePackage.cpp:41
 namespace ns_init_spstaticTeleportDoor_FleePackage {
 void atexit_atonexit(void (*)());
 void atexit_spstaticTeleportDoor_FleePackage();
@@ -1704,7 +1704,7 @@ void init_spstaticTeleportDoor_FleePackage()
 }
 }   // namespace ns_init_spstaticTeleportDoor_FleePackage
 
-// @f4 0x142ab1e90
+// @f4 0x142ab1e90  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_FleePackage;
 extern float vBS2HkScaleSC_FleePackage;
 extern float vBS2HkScaleSC_m128_f32_1_FleePackage;
@@ -1718,7 +1718,7 @@ void init_bhkConvert_vBS2HkScaleSC_FleePackage()
     vBS2HkScaleSC_m128_f32_2_FleePackage = fBS2HkScaleSC_FleePackage;
 }
 
-// @f4 0x142ab1ec0
+// @f4 0x142ab1ec0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FleePackage {
 extern float fHk2BSScaleSC_FleePackage;
 extern float vHk2BSScaleSC_FleePackage;

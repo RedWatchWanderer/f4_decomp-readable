@@ -24,7 +24,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x141e10610
+// @f4 0x141e10610  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection(const __m128* values)
 {
@@ -33,7 +33,7 @@ __m128 hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection(const __m128* 
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141e10630
+// @f4 0x141e10630  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -47,7 +47,7 @@ __m128 hkMath_quadReciprocalSquareRoot_InternalhkcdStaticMeshTreeReflection(cons
     return _mm_mul_ps(ree, scaledE);
 }
 
-// @f4 0x141e10660
+// @f4 0x141e10660  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection(const __m128& v)
@@ -56,27 +56,27 @@ __m128 hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x141e10680
+// @f4 0x141e10680  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 // Empty stub: returns immediately without touching any state.
 void notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection() {
 }
 
-// @f4 0x141e10690
+// @f4 0x141e10690  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 // Empty stub: returns immediately without touching any state.
 void nopClosestPoints_InternalhkcdStaticMeshTreeReflection() {
 }
 
-// @f4 0x141e106a0
+// @f4 0x141e106a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 // Empty stub: returns immediately without touching any state.
 void notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection() {
 }
 
-// @f4 0x141e106b0
+// @f4 0x141e106b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // Empty stub: returns immediately without touching any state.
 void nopShapeCast_InternalhkcdStaticMeshTreeReflection() {
 }
 
-// @f4 0x141e106c0
+// @f4 0x141e106c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhkcdStaticMeshTreeReflection {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -467,7 +467,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhkcdStaticMeshTreeReflection
 
-// @f4 0x141e11120
+// @f4 0x141e11120  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhkcdStaticMeshTreeReflection {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -565,7 +565,7 @@ void hknpClosestPointFuncs_externMeshVsShape_InternalhkcdStaticMeshTreeReflectio
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhkcdStaticMeshTreeReflection
 
-// @f4 0x141e11360
+// @f4 0x141e11360  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection {
 class hknpCollisionQueryCollector;
 // sets the first transform to the one from the query space into the instance space (not bound yet)
@@ -764,7 +764,7 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection
 
-// @f4 0x141e116a0
+// @f4 0x141e116a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -776,7 +776,7 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhkcdStaticMeshTreeReflecti
         hknpClosestPointFuncs_compoundVsShape_InternalhkcdStaticMeshTreeReflection(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141e11710
+// @f4 0x141e11710  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhkcdStaticMeshTreeReflection {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1321,12 +1321,12 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhkcdStaticMeshTreeReflection(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhkcdStaticMeshTreeReflection
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e122e0
+// @f4 0x141e122e0  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:76
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeDataRunData() {
 }
 
-// @f4 0x141e122f0
+// @f4 0x141e122f0  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:139
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
 void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hkn(void* object)
@@ -1335,7 +1335,7 @@ void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedi
         hkcdStaticMeshTreeBase_ctor(object);
 }
 
-// @f4 0x141e12310
+// @f4 0x141e12310  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:145
 void hkcdStaticMeshTree_dtor();
 
 void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hk(void)
@@ -1344,7 +1344,7 @@ void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsigned
     return;
 }
 
-// @f4 0x141e12320
+// @f4 0x141e12320  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection {
 // src: PC_PDB_2019 0x141e12320
 
@@ -1510,7 +1510,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeRef
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhkcdStaticMeshTreeReflection
 
-// @f4 0x141e124b0
+// @f4 0x141e124b0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.h:554
 namespace ns_hkcdStaticMeshTree_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1555,7 +1555,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdStaticMeshTree_scalar_deleting_dtor
 
-// @f4 0x142b13900
+// @f4 0x142b13900  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:70
 // Havok reflection metadata objects, declared as opaque types here.
 struct hkClass;
 struct hkClassMember;
@@ -1604,7 +1604,7 @@ void init_hkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressedMeshShapeTreeD
 		0);
 }
 
-// @f4 0x142b13960
+// @f4 0x142b13960  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:133
 extern unsigned char hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM[];
 extern unsigned char hkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompres_InternalhkcdStaticM_2[];
 extern unsigned char hkcdStaticMeshTreeBaseClass[];

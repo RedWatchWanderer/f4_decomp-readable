@@ -6,7 +6,7 @@
 #include <functional>
 #include "shared/FixedLengthMemoryManagementPol.h"
 
-// @f4 0x14271b860
+// @f4 0x14271b860  bsscript/BSScriptStruct.cpp:45
 namespace ns_BSScript_Struct_CastToString {
 extern "C" {
     extern size_t uiTerminatorLenC;
@@ -128,7 +128,7 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
 } // namespace BSScript
 }   // namespace ns_BSScript_Struct_CastToString
 
-// @f4 0x14271bb70
+// @f4 0x14271bb70  bsscript/BSScriptStruct.cpp:144
 namespace ns_BSScript_Struct_SaveStruct {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
@@ -367,7 +367,7 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
 }  // namespace BSScript
 }   // namespace ns_BSScript_Struct_SaveStruct
 
-// @f4 0x14271c590
+// @f4 0x14271c590  bsscript/BSScriptStruct.cpp:347
 namespace ns_BSScript_Struct_CountRefsToRef {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -419,7 +419,7 @@ uint32_t Node::BSScript_Struct_CountRefsToRef(void* auiRef, void* arCountedRefs,
 }
 }   // namespace ns_BSScript_Struct_CountRefsToRef
 
-// @f4 0x14271c950
+// @f4 0x14271c950  bsscript/BSScriptStruct.cpp:389
 namespace ns_BSScriptStruct_lambda_7f4e4e03_operator_call {
 extern "C" const char str_empty[];
 extern "C" const char str_s_s_14[];

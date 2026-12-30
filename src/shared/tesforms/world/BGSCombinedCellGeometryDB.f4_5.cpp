@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x14035deb0
+// @f4 0x14035deb0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1309
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

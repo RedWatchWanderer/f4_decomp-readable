@@ -12,7 +12,7 @@
 #include "BaseFormComponent.h"
 #include "types/BGSAttackDataMap.h"
 
-// @f4 0x140138050
+// @f4 0x140138050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -28,7 +28,7 @@ bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call
 
-// @f4 0x1401380a0
+// @f4 0x1401380a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -46,7 +46,7 @@ bool BGSAttackDataForm_lambda_4b841932_operator_call(void* context, ManagedObjec
     return true;
 }
 
-// @f4 0x1401380f0
+// @f4 0x1401380f0  shared/formcomponents/BGSAttackDataForm.cpp:19
 namespace ns_BGSAttackDataForm_ctor {
 struct BGSAttackDataForm
 {
@@ -63,7 +63,7 @@ BGSAttackDataForm* BGSAttackDataForm_ctor(BGSAttackDataForm* apThis)
 }
 }   // namespace ns_BGSAttackDataForm_ctor
 
-// @f4 0x140138110
+// @f4 0x140138110  shared/formcomponents/BGSAttackDataForm.cpp:24
 namespace ns_BGSAttackDataForm_dtor {
 class NiRefObject
 {
@@ -92,13 +92,13 @@ void BGSAttackDataForm_dtor(BGSAttackDataForm* apThis)
 }
 }   // namespace ns_BGSAttackDataForm_dtor
 
-// @f4 0x140138150
+// @f4 0x140138150  shared/formcomponents/BGSAttackDataForm.cpp:29
 // Does nothing (an empty override or callback).
 void BGSAttackDataForm_InitializeDataComponent()
 {
 }
 
-// @f4 0x140138160
+// @f4 0x140138160  shared/formcomponents/BGSAttackDataForm.cpp:34
 namespace ns_BGSAttackDataForm_ClearDataComponent {
 // Clears an attack data component's data: releases its attack data map.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -121,7 +121,7 @@ void BGSAttackDataForm::ClearDataComponent()
 }
 }   // namespace ns_BGSAttackDataForm_ClearDataComponent
 
-// @f4 0x140138190
+// @f4 0x140138190  shared/formcomponents/BGSAttackDataForm.cpp:41
 namespace ns_BGSAttackDataForm_CopyComponent {
 class AttackData {
 public:
@@ -165,7 +165,7 @@ void BGSAttackDataForm_CopyComponent(AttackHolder* self, BaseFormComponent* apCo
 }
 }   // namespace ns_BGSAttackDataForm_CopyComponent
 
-// @f4 0x140138210
+// @f4 0x140138210  shared/formcomponents/BGSAttackDataForm.cpp:64
 extern "C" void BGSAttackDataForm_AllocateData(void* self);
 extern "C" void BGSAttackDataMap_Load(void* self, void* a, void* b);
 
@@ -178,7 +178,7 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* a, void* b)
     BGSAttackDataMap_Load(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8), a, b);
 }
 
-// @f4 0x140138380
+// @f4 0x140138380  shared/formcomponents/BGSAttackDataForm.cpp:105
 namespace ns_BGSAttackDataForm_AllocateData {
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 struct BGSAttackDataMap {
@@ -227,7 +227,7 @@ void BGSAttackDataForm::AllocateData()
 }
 }   // namespace ns_BGSAttackDataForm_AllocateData
 
-// @f4 0x140138410
+// @f4 0x140138410  shared/formcomponents/BGSAttackDataForm.cpp:113
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
 // A reference-counted object that frees itself.  src: reasoned name
 struct BGSAttackDataMap {
@@ -258,7 +258,7 @@ void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* apA
 }
 }   // namespace ns_BGSAttackDataForm_SetAttackDataMap
 
-// @f4 0x140138450
+// @f4 0x140138450  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSAttackDataForm_lambda_3cae48f0_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -266,7 +266,7 @@ unsigned int* BGSAttackDataForm_lambda_3cae48f0_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x140138460
+// @f4 0x140138460  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -280,7 +280,7 @@ bool BGSAttackDataForm_lambda_3cae48f0_operator_call(const uint32_t& key, void* 
     return false;
 }
 
-// @f4 0x1401384e0
+// @f4 0x1401384e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -296,7 +296,7 @@ bool BGSAttackDataForm_lambda_e72898a3_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSAttackDataForm_lambda_e72898a3_operator_call
 
-// @f4 0x140138570
+// @f4 0x140138570  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -306,7 +306,7 @@ bool BGSAttackDataForm_lambda_cc7662ce_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140138590
+// @f4 0x140138590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -319,7 +319,7 @@ bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl
 
-// @f4 0x1401385e0
+// @f4 0x1401385e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -337,7 +337,7 @@ bool BGSAttackDataForm_lambda_f6c4be98_operator_call(void* context, ManagedObjec
     return true;
 }
 
-// @f4 0x140138630
+// @f4 0x140138630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl {
 struct Asset
 {
@@ -373,7 +373,7 @@ bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& aHandle)
 }
 }   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl
 
-// @f4 0x140138700
+// @f4 0x140138700  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -390,7 +390,7 @@ OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef
     return destination;
 }
 
-// @f4 0x140138740
+// @f4 0x140138740  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -477,7 +477,7 @@ BGSAttackDataForm* BGSAttackDataForm_scalar_deleting_dtor(BGSAttackDataForm* for
 }
 }   // namespace ns_BGSAttackDataForm_scalar_deleting_dtor
 
-// @f4 0x1429aa6e0
+// @f4 0x1429aa6e0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
@@ -485,7 +485,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDat
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackDataForm);
 }
 
-// @f4 0x1429aa6f0
+// @f4 0x1429aa6f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm;
 void* atexit_atonexit(void*);
@@ -495,7 +495,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackDataForm
 
-// @f4 0x1429aa700
+// @f4 0x1429aa700  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm;
 void* atexit_atonexit(void*);
 
@@ -503,7 +503,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm(voi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackDataForm);
 }
 
-// @f4 0x1429aa710
+// @f4 0x1429aa710  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAttackDataForm {
 extern float DEG_1_BGSAttackDataForm;
 extern float DEG_15_BGSAttackDataForm;
@@ -515,7 +515,7 @@ void init_DEG_15_BGSAttackDataForm()
 }
 }   // namespace ns_init_DEG_15_BGSAttackDataForm
 
-// @f4 0x1429aa730
+// @f4 0x1429aa730  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSAttackDataForm;
 extern float DEG_1_BGSAttackDataForm;
 
@@ -524,7 +524,7 @@ void init_DEG_1_BGSAttackDataForm()
     DEG_1_BGSAttackDataForm = DEG_TO_RAD_BGSAttackDataForm;
 }
 
-// @f4 0x1429aa750
+// @f4 0x1429aa750  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAttackDataForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -533,7 +533,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackDataForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttackDataForm, 0);
 }
 
-// @f4 0x1429aa760
+// @f4 0x1429aa760  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSAttackDataForm;
 extern float fMaxAngleToConsiderForwardC_BGSAttackDataForm;
 
@@ -542,7 +542,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAttackDataForm()
     fMaxAngleToConsiderForwardC_BGSAttackDataForm = DEG_15_BGSAttackDataForm;
 }
 
-// @f4 0x1429aa780
+// @f4 0x1429aa780  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSAttackDataForm {
 extern float DEG_1_BGSAttackDataForm;
 extern float fSmallAngleS_BGSAttackDataForm;
@@ -553,7 +553,7 @@ void init_Movement_Constants_fSmallAngleS_BGSAttackDataForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAttackDataForm
 
-// @f4 0x1429aa7a0
+// @f4 0x1429aa7a0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSAttackDataForm;
 extern float fSmallAngleSpeedS_BGSAttackDataForm;
 

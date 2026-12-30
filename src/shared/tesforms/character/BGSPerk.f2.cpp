@@ -6,7 +6,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "types/Script.h"
 
-// @f4 0x140570ef0
+// @f4 0x140570ef0  shared/tesforms/character/BGSPerk.cpp:1258
 // src: PC_PDB_2019 0x140570ef0
 // Walks perk conditions; for sex (0x46) runs GetIsSexConditionFunction and keeps the 1.0 result.
 

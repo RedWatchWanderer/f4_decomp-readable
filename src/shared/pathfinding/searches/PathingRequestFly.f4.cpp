@@ -10,7 +10,7 @@
 #include "BSPointerHandle.h"
 #include "shared/BSPathingStreamRead.h"
 
-// @f4 0x140792700
+// @f4 0x140792700  shared/pathfinding/searches/PathingRequestFly.cpp:92
 namespace ns_PathingRequestFly_Write {
 // src: RTTI (TESForm and TESIdleForm); modding community (TESForm layout)
 

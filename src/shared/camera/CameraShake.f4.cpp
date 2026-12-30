@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14082e300
+// @f4 0x14082e300  shared/camera/CameraShake.cpp:37
 namespace ns_ShakeData_ctor {
 // BSFixedString.h declares no members yet; this copy adds the constructor and destructor the function calls.
 class BSFixedString
@@ -138,7 +138,7 @@ namespace
 }
 }   // namespace ns_ShakeData_ctor
 
-// @f4 0x14082e420
+// @f4 0x14082e420  shared/camera/CameraShake.cpp:52
 namespace ns_ShakeData_dtor {
 
 
@@ -270,7 +270,7 @@ namespace
 }
 }   // namespace ns_ShakeData_dtor
 
-// @f4 0x142a6d0e0
+// @f4 0x142a6d0e0  shared/camera/CameraShake.cpp:28
 namespace ns_init_sCameraShakeFilename_G {
 // src: PC_PDB_2019 0x142a6d0e0: sCameraShakeFilename_G. One definition, two functions: its dynamic initializer 0x142a6d0e0 and its atexit
 // destructor 0x142bc2e70.

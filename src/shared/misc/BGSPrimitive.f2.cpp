@@ -7,7 +7,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x1401bbf60
+// @f4 0x1401bbf60  shared/misc/BGSPrimitive.cpp:180
 namespace ns_BGSPrimitive_CreateSphere {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -94,7 +94,7 @@ BGSPrimitiveSphere* BGSPrimitive::CreateSphere(float afRadius, const NiColorA& a
 }
 }   // namespace ns_BGSPrimitive_CreateSphere
 
-// @f4 0x1401bc2b0
+// @f4 0x1401bc2b0  shared/misc/BGSPrimitive.cpp:71
 // addr: 0x1401bc2b0
 // src: reasoned name
 
@@ -117,7 +117,7 @@ bool BGSPrimitive_Compare(Source* a, Source* b)
     return false;
 }
 
-// @f4 0x1401bc370
+// @f4 0x1401bc370  shared/misc/BGSPrimitive.cpp:295
 // Stand-in for the source record; the function reads two floats, at +0 and +8.
 struct SourcePair
 {
@@ -148,7 +148,7 @@ void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* 
     destination->secondAbs = bb;
 }
 
-// @f4 0x1401bc3a0
+// @f4 0x1401bc3a0  shared/misc/BGSPrimitive.cpp:304
 
 class BGSPrimitive
 {
@@ -181,7 +181,7 @@ bool BGSPrimitivePlane::IsInside(const NiPoint3& aPoint) const
     return true;
 }
 
-// @f4 0x1401bc660
+// @f4 0x1401bc660  shared/misc/BGSPrimitive.cpp:391
 namespace ns_BGSPrimitiveBox_SetRadii {
 class NiPoint3 {
 public:
@@ -222,7 +222,7 @@ void BGSPrimitiveBox::SetRadii(const NiPoint3& aRadii)
 }
 }   // namespace ns_BGSPrimitiveBox_SetRadii
 
-// @f4 0x1401bc6a0
+// @f4 0x1401bc6a0  shared/misc/BGSPrimitive.cpp:400
 namespace ns_BGSPrimitiveBox_IsInside {
 
 class BGSPrimitive
@@ -257,7 +257,7 @@ bool BGSPrimitiveBox::IsInside(const NiPoint3& aPoint) const
 }
 }   // namespace ns_BGSPrimitiveBox_IsInside
 
-// @f4 0x1401bcad0
+// @f4 0x1401bcad0  shared/misc/BGSPrimitive.cpp:217
 namespace ns_BGSPrimitiveLine_SetRadii {
 class NiPoint3 {
 public:
@@ -304,7 +304,7 @@ void BGSPrimitiveLine::SetRadii(const NiPoint3& aRadii)
 }
 }   // namespace ns_BGSPrimitiveLine_SetRadii
 
-// @f4 0x1401bcb70
+// @f4 0x1401bcb70  shared/misc/BGSPrimitive.cpp:668
 // src: reasoned — stores an absolute radius into all three primitive extents.
 void SetUniformPrimitiveRadius(void *primitive, float radius) {
   float *extents =
@@ -312,7 +312,7 @@ void SetUniformPrimitiveRadius(void *primitive, float radius) {
   extents[0] = extents[1] = extents[2] = fabsf(radius);
 }
 
-// @f4 0x1401bcce0
+// @f4 0x1401bcce0  shared/misc/BGSPrimitive.cpp:687
 namespace ns_BGSPrimitiveEllipsoid_SetRadii {
 class NiPoint3 {
 public:
@@ -354,7 +354,7 @@ void BGSPrimitiveEllipsoid::SetRadii(const NiPoint3& aRadii)
 }
 }   // namespace ns_BGSPrimitiveEllipsoid_SetRadii
 
-// @f4 0x1401bd480
+// @f4 0x1401bd480  shared/misc/BGSPrimitive.h:167
 // src: RTTI for BGSPrimitiveSphere, reasoned uniform extents from the first
 // coordinate.
 void SetSphereExtents(void *sphere, const float *extents) {

@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141804d10
+// @f4 0x141804d10  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:485
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkGeometryProcessing_generateUniformDistribution {
 // src: PC_PDB_2019 0x141804d10
@@ -555,7 +555,7 @@ bool hkGeometryProcessing::generateUniformDistribution(const hkGeometry& geometr
 }   // namespace ns_hkGeometryProcessing_generateUniformDistribution
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141806c90
+// @f4 0x141806c90  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:867
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1159,7 +1159,7 @@ void hkGeometryProcessing::generateClusters(const hkAabb *aabbs, int numAabbs, i
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1418078f0
+// @f4 0x1418078f0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:934
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1465,7 +1465,7 @@ void hkGeometryProcessing::computeCurvature(hkGeometry& geometry, hkSimdFloat32&
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141807d90
+// @f4 0x141807d90  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:977
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -2144,7 +2144,7 @@ void hkGeometryProcessing::fixTJunctions(hkGeometry& geometry, float maxDistance
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141808880
+// @f4 0x141808880  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:1047
 namespace ns_hkGeometryProcessing_subdivideGeometry {
 struct hkGeometry : public hkReferencedObject
 {
@@ -2271,7 +2271,7 @@ void hkGeometryProcessing::subdivideGeometry(hkGeometry& geometry)
 }
 }   // namespace ns_hkGeometryProcessing_subdivideGeometry
 
-// @f4 0x141808fd0
+// @f4 0x141808fd0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:1096
 namespace ns_hkGeometryProcessing_laplacianSmoothing {
 struct hkGeometry : hkReferencedObject {
   struct Triangle {
@@ -2426,7 +2426,7 @@ void hkGeometryProcessing::laplacianSmoothing(hkGeometry &geometry,
 }
 }   // namespace ns_hkGeometryProcessing_laplacianSmoothing
 
-// @f4 0x14180bd80
+// @f4 0x14180bd80  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:98
 namespace ns_hkGeometryProcessing_HashTable_ctor_hkGeometryProcessingInternals {
 namespace hkGeometryProcessingInternals
 {
@@ -2468,7 +2468,7 @@ hkGeometryProcessing::HashTable<T, ALLOCATOR>::HashTable(int numBuckets) : m_num
 template struct hkGeometryProcessing::HashTable<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocator>;
 }   // namespace ns_hkGeometryProcessing_HashTable_ctor_hkGeometryProcessingInternals
 
-// @f4 0x14180c3f0
+// @f4 0x14180c3f0  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:62
 namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -2532,7 +2532,7 @@ public:
 template class hkLocalArray<Elem>;
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_dtor
 
-// @f4 0x14180c4b0
+// @f4 0x14180c4b0  Havok/geometry/internal/algorithms/treequeries/hkcdTreeQueriesStacks.inl:62
 namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int64_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -2596,7 +2596,7 @@ public:
 template class hkLocalArray<Elem>;
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int64_dtor
 
-// @f4 0x14180cbe0
+// @f4 0x14180cbe0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_unsigned_int64_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

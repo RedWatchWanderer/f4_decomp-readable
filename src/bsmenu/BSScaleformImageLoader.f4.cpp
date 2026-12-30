@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "BSScaleformExternalTexture.h"
 
-// @f4 0x1422e58f0
+// @f4 0x1422e58f0  bsmenu/BSScaleformImageLoader.cpp:75
 namespace ns_BSScaleformImageLoader_LoadProtocolImage {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -377,7 +377,7 @@ Scaleform::Render::Image* BSScaleformImageLoader::LoadProtocolImage(const Scalef
 }
 }   // namespace ns_BSScaleformImageLoader_LoadProtocolImage
 
-// @f4 0x1422e5de0
+// @f4 0x1422e5de0  bsmenu/BSScaleformImageLoader.cpp:216
 namespace ns_BSScaleformImageLoader_RemoveTexture {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;

@@ -13,7 +13,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x14000b930
+// @f4 0x14000b930  shared/ai/BGSAIWorldLocationRefRadius.cpp:270
 namespace ns_BGSAIWorldLocationRefRadius_GetWorldSpace {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -176,7 +176,7 @@ TESWorldSpace* BGSAIWorldLocationRefRadius::GetWorldSpace() const
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetWorldSpace
 
-// @f4 0x14000b9a0
+// @f4 0x14000b9a0  shared/ai/BGSAIWorldLocationRefRadius.cpp:282
 namespace ns_BGSAIWorldLocationRefRadius_IsMobile {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -336,7 +336,7 @@ bool BGSAIWorldLocationRefRadius::IsMobile() const
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsMobile
 
-// @f4 0x14000ba20
+// @f4 0x14000ba20  shared/ai/BGSAIWorldLocationRefRadius.cpp:294
 namespace ns_BGSAIWorldLocationRefRadius_GetPathingShouldOrientAtEnd {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -492,7 +492,7 @@ bool BGSAIWorldLocationRefRadius::GetPathingShouldOrientAtEnd() const
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetPathingShouldOrientAtEnd
 
-// @f4 0x14000bcd0
+// @f4 0x14000bcd0  shared/ai/BGSAIWorldLocationRefRadius.cpp:371
 namespace ns_BGSAIWorldLocationRefRadius_SaveGame {
 // src: PC_PDB_2019 0x14000bcd0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)

@@ -19,7 +19,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x1412afc60
+// @f4 0x1412afc60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -32,7 +32,7 @@ bool SitWaitMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SitWaitMenu_lambda_3917b636_operator_call
 
-// @f4 0x1412afcb0
+// @f4 0x1412afcb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_4b841932_operator_call
 
-// @f4 0x1412afee0
+// @f4 0x1412afee0  game/interface/menus/SitWaitMenu.cpp:70
 namespace ns_SitWaitMenu_dtor {
 struct SitWaitMenu;
 struct Object2;
@@ -124,7 +124,7 @@ void SitWaitMenu_dtor(SitWaitMenu* apArg1)
 }
 }   // namespace ns_SitWaitMenu_dtor
 
-// @f4 0x1412aff90
+// @f4 0x1412aff90  game/interface/menus/SitWaitMenu.cpp:189
 namespace ns_SitWaitMenu_OnMenuStackChanged {
 void IMenu_OnMenuStackChanged();
 void SitWaitMenu_UpdateSitWaitVisibility(char*);
@@ -148,7 +148,7 @@ void SitWaitMenu_OnMenuStackChanged(char* self)
 }
 }   // namespace ns_SitWaitMenu_OnMenuStackChanged
 
-// @f4 0x1412afff0
+// @f4 0x1412afff0  game/interface/menus/SitWaitMenu.cpp:165
 namespace ns_SitWaitMenu_ProcessMessage {
 struct InputLayer;
 
@@ -200,7 +200,7 @@ uint32_t SitWaitMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_SitWaitMenu_ProcessMessage
 
-// @f4 0x1412b0080
+// @f4 0x1412b0080  game/interface/menus/SitWaitMenu.cpp:84
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "StartWaiting" and 0.  src: STRING "StartWaiting"
@@ -209,7 +209,7 @@ void CallStartWaiting(void* target)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "StartWaiting", 0);
 }
 
-// @f4 0x1412b00a0
+// @f4 0x1412b00a0  game/interface/menus/SitWaitMenu.cpp:92
 namespace ns_SitWaitMenu_Call {
 struct Params {
     char unknown[0x30];
@@ -264,7 +264,7 @@ void SitWaitMenu::Call(const Params& event)
 }
 }   // namespace ns_SitWaitMenu_Call
 
-// @f4 0x1412b02c0
+// @f4 0x1412b02c0  game/interface/menus/SitWaitMenu.cpp:153
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint32_t SitWaitMenu_hFurnitureRef;
@@ -282,7 +282,7 @@ uint32_t SitWaitMenu_OnExitFurniture()
     return BSUntypedPointerHandle_21_5_hNull;
 }
 
-// @f4 0x1412b0310
+// @f4 0x1412b0310  game/interface/menus/SitWaitMenu.cpp:76
 namespace ns_SitWaitMenu_UpdateSitWaitVisibility {
 
 enum UI_MESSAGE_TYPE
@@ -336,7 +336,7 @@ void SitWaitMenu::UpdateSitWaitVisibility()
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibility
 
-// @f4 0x1412b0390
+// @f4 0x1412b0390  game/interface/menus/SitWaitMenu.cpp:195
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
@@ -354,7 +354,7 @@ void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
     }
 }
 
-// @f4 0x1412b0400
+// @f4 0x1412b0400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -376,7 +376,7 @@ bool SitWaitMenu_lambda_2b934b1a_operator_call(HandleOwner* owner, void** aHandl
 }
 }   // namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call
 
-// @f4 0x1412b0480
+// @f4 0x1412b0480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -389,7 +389,7 @@ bool SitWaitMenu_lambda_84fa61b1_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SitWaitMenu_lambda_84fa61b1_operator_call
 
-// @f4 0x1412b0500
+// @f4 0x1412b0500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SitWaitMenu_lambda_2f416492_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -402,7 +402,7 @@ bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SitWaitMenu_lambda_2f416492_operator_call
 
-// @f4 0x1412b0580
+// @f4 0x1412b0580  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -413,7 +413,7 @@ bool SitWaitMenu_lambda_d9ff2aa7_operator_call(unsigned int* apValue, void** app
 	return false;
 }
 
-// @f4 0x1412b0600
+// @f4 0x1412b0600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -426,7 +426,7 @@ bool SitWaitMenu_lambda_3720a9e0_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SitWaitMenu_lambda_3720a9e0_operator_call
 
-// @f4 0x1412b0690
+// @f4 0x1412b0690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_111a945d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -439,7 +439,7 @@ bool SitWaitMenu_lambda_111a945d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_111a945d_operator_call
 
-// @f4 0x1412b06b0
+// @f4 0x1412b06b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -451,7 +451,7 @@ bool SitWaitMenu_lambda_111a945d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_111a945d_helper_func_cdecl
 
-// @f4 0x1412b0700
+// @f4 0x1412b0700  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_943e8778_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -478,7 +478,7 @@ bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_943e8778_operator_call
 
-// @f4 0x1412b0750
+// @f4 0x1412b0750  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -496,7 +496,7 @@ bool SitWaitMenu_lambda_943e8778_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1412b07b0
+// @f4 0x1412b07b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call {
 struct RefTarget {
     uint32_t unk00;
@@ -521,7 +521,7 @@ bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** aHandle
 }
 }   // namespace ns_SitWaitMenu_lambda_b71f9a50_operator_call
 
-// @f4 0x1412b0800
+// @f4 0x1412b0800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b71f9a50_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -541,7 +541,7 @@ bool SitWaitMenu_lambda_b71f9a50_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_SitWaitMenu_lambda_b71f9a50_helper_func_cdecl
 
-// @f4 0x1412b0860
+// @f4 0x1412b0860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -554,7 +554,7 @@ bool SitWaitMenu_lambda_b50bfb76_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_b50bfb76_operator_call
 
-// @f4 0x1412b0880
+// @f4 0x1412b0880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -566,7 +566,7 @@ bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_b50bfb76_helper_func_cdecl
 
-// @f4 0x1412b08b0
+// @f4 0x1412b08b0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -577,7 +577,7 @@ bool SitWaitMenu_lambda_b0b87be1_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1412b08d0
+// @f4 0x1412b08d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -589,7 +589,7 @@ bool SitWaitMenu_lambda_b0b87be1_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SitWaitMenu_lambda_b0b87be1_helper_func_cdecl
 
-// @f4 0x1412b0900
+// @f4 0x1412b0900  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -636,7 +636,7 @@ void *SitWaitMenu::SitWaitMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_SitWaitMenu_scalar_deleting_dtor
 
-// @f4 0x1412b09b0
+// @f4 0x1412b09b0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu {
 struct SitWaitMenu;
 struct MenuCreationContext;
@@ -692,7 +692,7 @@ SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuC
 }
 }   // namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu
 
-// @f4 0x142aceaf0
+// @f4 0x142aceaf0  game/interface/menus/SitWaitMenu.cpp:30
 namespace ns_init_SitWaitMenu_hFurnitureRef {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int SitWaitMenu_hFurnitureRef;
@@ -703,7 +703,7 @@ void init_SitWaitMenu_hFurnitureRef()
 }
 }   // namespace ns_init_SitWaitMenu_hFurnitureRef
 
-// @f4 0x142aceb00
+// @f4 0x142aceb00  bscore/bscoremath.h:47
 extern float DEG_1_SitWaitMenu;
 extern float real_41700000;
 extern float DEG_15_SitWaitMenu;
@@ -713,7 +713,7 @@ void init_DEG_15_SitWaitMenu()
 	DEG_15_SitWaitMenu = real_41700000 * DEG_1_SitWaitMenu;
 }
 
-// @f4 0x142aceb20
+// @f4 0x142aceb20  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SitWaitMenu {
 extern float DEG_TO_RAD_SitWaitMenu;
 extern float DEG_1_SitWaitMenu;
@@ -724,7 +724,7 @@ void init_DEG_1_SitWaitMenu()
 }
 }   // namespace ns_init_DEG_1_SitWaitMenu
 
-// @f4 0x142aceb40
+// @f4 0x142aceb40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SitWaitMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -733,7 +733,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SitWaitMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SitWaitMenu, 0);
 }
 
-// @f4 0x142aceb50
+// @f4 0x142aceb50  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu {
 extern float fHk2BSScaleSC_SitWaitMenu;
 extern float fBS2HkScaleSC_SitWaitMenu;
@@ -745,7 +745,7 @@ float init_bhkConvert_fBS2HkScaleSC_SitWaitMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SitWaitMenu
 
-// @f4 0x142aceb70
+// @f4 0x142aceb70  bspathfinding/MovementDefines.h:247
 extern float DEG_15_SitWaitMenu;
 extern float fMaxAngleToConsiderForwardC_SitWaitMenu;
 
@@ -754,7 +754,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SitWaitMenu()
     fMaxAngleToConsiderForwardC_SitWaitMenu = DEG_15_SitWaitMenu;
 }
 
-// @f4 0x142aceb90
+// @f4 0x142aceb90  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SitWaitMenu {
 extern float DEG_1_SitWaitMenu;
 extern float fSmallAngleS_SitWaitMenu;
@@ -765,7 +765,7 @@ void init_Movement_Constants_fSmallAngleS_SitWaitMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SitWaitMenu
 
-// @f4 0x142acebb0
+// @f4 0x142acebb0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SitWaitMenu {
 extern float DEG_1_SitWaitMenu;
 extern float fSmallAngleSpeedS_SitWaitMenu;
@@ -776,7 +776,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SitWaitMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SitWaitMenu
 
-// @f4 0x142acebd0
+// @f4 0x142acebd0  game/interface/menus/SitWaitMenu.cpp:29
 namespace ns_init_g_SitWaitMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -795,7 +795,7 @@ uint64_t init_g_SitWaitMenuFactory()
 }
 }   // namespace ns_init_g_SitWaitMenuFactory
 
-// @f4 0x142acec10
+// @f4 0x142acec10  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_SitWaitMenu;
 extern float vBS2HkScaleSC_SitWaitMenu;
 extern float vBS2HkScaleSC_m128_f32_1_SitWaitMenu;
@@ -808,7 +808,7 @@ void init_bhkConvert_vBS2HkScaleSC_SitWaitMenu()
 	vBS2HkScaleSC_m128_f32_2_SitWaitMenu = fBS2HkScaleSC_SitWaitMenu;
 }
 
-// @f4 0x142acec40
+// @f4 0x142acec40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SitWaitMenu {
 extern float fHk2BSScaleSC_SitWaitMenu;
 extern float vHk2BSScaleSC_SitWaitMenu;

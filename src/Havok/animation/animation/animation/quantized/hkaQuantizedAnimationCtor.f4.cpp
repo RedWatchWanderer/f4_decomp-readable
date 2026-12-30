@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141fa8070
+// @f4 0x141fa8070  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:20
 namespace ns_hkaQuantizedAnimation_ctor_hkaAnimationBinding_TrackCompressionParams {
 class hkaSkeleton;
 class hkaAnnotationTrack;
@@ -106,7 +106,7 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(
 }
 }   // namespace ns_hkaQuantizedAnimation_ctor_hkaAnimationBinding_TrackCompressionParams
 
-// @f4 0x141fa8270
+// @f4 0x141fa8270  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:34
 namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams {
 class hkaAnimation : public hkReferencedObject {
   protected:
@@ -216,7 +216,7 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(const hkaAnimationBinding &binding,
 }
 }   // namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams
 
-// @f4 0x141fa8540
+// @f4 0x141fa8540  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:67
 namespace ns_hkaQuantizedAnimation_ctor_hkArray {
 // src: PC_PDB_2019 0x141fa8540
 // Stand-ins for the Havok types used by hkaQuantizedAnimation's constructor.

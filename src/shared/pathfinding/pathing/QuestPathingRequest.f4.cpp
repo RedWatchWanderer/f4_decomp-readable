@@ -8,7 +8,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x140288d40
+// @f4 0x140288d40  bscore/BSTArray.inl:629
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

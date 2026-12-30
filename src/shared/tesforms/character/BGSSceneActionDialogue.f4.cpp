@@ -43,7 +43,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/DIALOGUE_DATA.h"
 
-// @f4 0x140598b30
+// @f4 0x140598b30  shared/tesforms/character/BGSSceneActionDialogue.cpp:900
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -259,7 +259,7 @@ bool BGSSceneActionDialogue::QFaceHeadTrackTarget(const BGSScene* apParentScene)
 }
 }   // namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget
 
-// @f4 0x140598c10
+// @f4 0x140598c10  shared/tesforms/character/BGSSceneActionDialogue.cpp:219
 namespace ns_BGSSceneActionDialogue_StartAction {
 class Actor;
 class BGSScene;
@@ -657,7 +657,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
 }
 }   // namespace ns_BGSSceneActionDialogue_StartAction
 
-// @f4 0x1405997e0
+// @f4 0x1405997e0  shared/tesforms/character/BGSSceneActionDialogue.cpp:529
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_BGSSceneActionDialogue_UpdateAction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -1418,7 +1418,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
 }   // namespace ns_BGSSceneActionDialogue_UpdateAction
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x14059a060
+// @f4 0x14059a060  shared/tesforms/character/BGSSceneActionDialogue.cpp:500
 namespace ns_BGSSceneActionDialogue_ComputeCurrentHeadtrackTarget {
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -1785,7 +1785,7 @@ void BGSSceneActionDialogue::ComputeCurrentHeadtrackTarget(BGSScene* apParentSce
 }
 }   // namespace ns_BGSSceneActionDialogue_ComputeCurrentHeadtrackTarget
 
-// @f4 0x14059a380
+// @f4 0x14059a380  shared/tesforms/character/BGSSceneActionDialogue.cpp:774
 namespace ns_BGSSceneActionDialogue_InitLoadGame {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -2007,7 +2007,7 @@ void BGSSceneActionNPCResponseDialogue::InitLoadGame(BGSScene* apParentScene, BG
 }
 }   // namespace ns_BGSSceneActionDialogue_InitLoadGame
 
-// @f4 0x14059a410
+// @f4 0x14059a410  shared/tesforms/character/BGSSceneActionDialogue.cpp:793
 namespace ns_BGSSceneActionDialogue_GetActionPercentDone {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred

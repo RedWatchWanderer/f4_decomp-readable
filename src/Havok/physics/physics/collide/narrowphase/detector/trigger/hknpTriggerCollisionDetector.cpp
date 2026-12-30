@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141788f30
+// @f4 0x141788f30  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionDetector.cpp:21
 namespace ns_hknpTriggerCollisionDetector_collide {
 class hknpShape;
 class hknpWorld;
@@ -167,7 +167,7 @@ void hknpTriggerCollisionDetector::collide(const hknpSimulationThreadContext& tl
 }
 }   // namespace ns_hknpTriggerCollisionDetector_collide
 
-// @f4 0x141788fb0
+// @f4 0x141788fb0  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionDetector.cpp:54
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpTriggerCollisionDetector_destructCollisionCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -286,7 +286,7 @@ void hknpTriggerCollisionDetector::destructCollisionCache(const hknpSimulationTh
 }   // namespace ns_hknpTriggerCollisionDetector_destructCollisionCache
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141789020
+// @f4 0x141789020  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionDetector.cpp:74
 class IForwarder
 {
 public:
@@ -300,7 +300,7 @@ void hknpTriggerCollisionDetector_destructAndKillJacobian(void* pThis, void* tl,
     ((IForwarder*)pThis)->Forward(tl, sharedData, cacheToDestruct, childCdCacheStream, childCdCacheStreamPpu, cdBodyA, cdBodyB, reason);
 }
 
-// @f4 0x141789030
+// @f4 0x141789030  Havok/physics/physics/collide/event/hknpCollideEvents.h:143
 namespace ns_hknpTriggerEvent_ctor {
 struct hkCommand
 {
@@ -343,7 +343,7 @@ hknpTriggerEvent* hknpTriggerEvent_ctor(hknpTriggerEvent* s, hknpBodyId idA, hkn
 }
 }   // namespace ns_hknpTriggerEvent_ctor
 
-// @f4 0x141789060
+// @f4 0x141789060  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionCache.h:49
 namespace ns_hknpTriggerCollisionCache_getState {
 // src: PC_PDB_2019 0x141789060
 class hknpTriggerCollisionCache {
@@ -357,7 +357,7 @@ unsigned char hknpTriggerCollisionCache::getState() const
 }
 }   // namespace ns_hknpTriggerCollisionCache_getState
 
-// @f4 0x141789070
+// @f4 0x141789070  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionCache.h:52
 // src: PC_PDB_2019 0x141789070  hknpTriggerCollisionCache::setState
 struct hknpTriggerCollisionCache
 {

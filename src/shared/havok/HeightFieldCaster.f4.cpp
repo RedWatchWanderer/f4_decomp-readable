@@ -8,7 +8,7 @@
 #include "types/bhkWorld.h"
 #include "types/hknpBSMaterialProperties.h"
 
-// @f4 0x140062bb0
+// @f4 0x140062bb0  shared/havok/HeightFieldCaster.cpp:273
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MakeNewHF {
 #define NIPOINT3A_SPECIAL_MEMBERS

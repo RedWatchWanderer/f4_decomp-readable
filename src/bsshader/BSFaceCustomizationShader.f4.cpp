@@ -7,7 +7,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSReloadShaderI.h"
 
-// @f4 0x1428839a0
+// @f4 0x1428839a0  bsshader/BSFaceCustomizationShader.cpp:46
 namespace ns_BSFaceCustomizationShader_ctor {
 
 

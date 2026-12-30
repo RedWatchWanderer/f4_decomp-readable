@@ -11,7 +11,7 @@
 #include "shared/IFormFactory.h"
 #include "fields/BGSVoiceType.h"
 
-// @f4 0x1405a1270
+// @f4 0x1405a1270  shared/tesforms/character/BGSVoiceType.cpp:43
 namespace ns_BGSVoiceType_ctor {
 extern uint8_t BGSVoiceType_vftable[];
 void TESForm_ctor();
@@ -29,7 +29,7 @@ uint64_t * BGSVoiceType_ctor(uint64_t *self)
 }
 }   // namespace ns_BGSVoiceType_ctor
 
-// @f4 0x1405a12b0
+// @f4 0x1405a12b0  shared/tesforms/character/BGSVoiceType.cpp:50
 namespace ns_BGSVoiceType_dtor {
 struct BGSVoiceType;
 
@@ -65,7 +65,7 @@ void BGSVoiceType_dtor(BGSVoiceType* apThis)
 }
 }   // namespace ns_BGSVoiceType_dtor
 
-// @f4 0x1405a1330
+// @f4 0x1405a1330  shared/tesforms/character/BGSVoiceType.cpp:60
 struct PluginFile
 {
     int32_t lastError;
@@ -118,7 +118,7 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;
 }
 
-// @f4 0x1405a1540
+// @f4 0x1405a1540  shared/tesforms/character/BGSVoiceType.cpp:37
 extern "C" {
     extern void* DefaultFemaleVoice_pForm;
     extern void* DefaultMaleVoice_pForm;
@@ -136,7 +136,7 @@ extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t input)
     return result;
 }
 
-// @f4 0x1405a1560
+// @f4 0x1405a1560  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_ctor {
 class BGSVoiceType;
 
@@ -161,7 +161,7 @@ ConcreteFormFactory<BGSVoiceType, 101>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_ctor
 
-// @f4 0x1405a15d0
+// @f4 0x1405a15d0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_dtor {
 class BGSVoiceType;
 
@@ -258,7 +258,7 @@ void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSVoiceType_scalar_deleting_dtor
 
-// @f4 0x1405a1770
+// @f4 0x1405a1770  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -323,7 +323,7 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<BGSVoiceType, 101>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create
 
-// @f4 0x1405a17f0
+// @f4 0x1405a17f0  shared/tesforms/character/BGSVoiceType.h:68
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x28, or "" when there is none.
@@ -340,7 +340,7 @@ const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() 
     return (uintptr_t)name >= 1 ? name : str_empty;
 }
 
-// @f4 0x1405a1810
+// @f4 0x1405a1810  shared/formcomponents/TESForm.h:219
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -354,7 +354,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSVoiceType, kVTYP>*)
     return kVTYP;
 }
 
-// @f4 0x1405a1820
+// @f4 0x1405a1820  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -366,7 +366,7 @@ void* ConcreteFormFactory_BGSVoiceType_101_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormName
 
-// @f4 0x1405a1830
+// @f4 0x1405a1830  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -387,7 +387,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSVoiceTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectCategory
 
-// @f4 0x1405a1840
+// @f4 0x1405a1840  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -399,7 +399,7 @@ void* ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName
 
-// @f4 0x1405a1850
+// @f4 0x1405a1850  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -420,7 +420,7 @@ OBJECT_TYPE GetObjectType(const BGSVoiceTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectType
 
-// @f4 0x1405a1860
+// @f4 0x1405a1860  shared/tesforms/character/BGSVoiceType.h:65
 namespace ns_BGSVoiceType_SetFormEditorID {
 // Sets a voice type's editor ID: the string takes a copy of the text (its length measured).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -456,7 +456,7 @@ bool BGSVoiceType::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_BGSVoiceType_SetFormEditorID
 
-// @f4 0x1429d5670
+// @f4 0x1429d5670  shared/tesforms/character/BGSVoiceType.cpp:32
 namespace ns_init_DefaultFemaleVoice {
 extern unsigned char DefaultFemaleVoice[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -470,7 +470,7 @@ void init_DefaultFemaleVoice()
 }
 }   // namespace ns_init_DefaultFemaleVoice
 
-// @f4 0x1429d56b0
+// @f4 0x1429d56b0  shared/tesforms/character/BGSVoiceType.cpp:33
 extern unsigned char DefaultMaleVoice[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -482,7 +482,7 @@ void init_DefaultMaleVoice()
     atexit_atonexit(atexit_DefaultMaleVoice);
 }
 
-// @f4 0x1429d56f0
+// @f4 0x1429d56f0  shared/tesforms/character/BGSVoiceType.cpp:28
 namespace ns_init_sVoiceTypeFactory {
 extern void* sVoiceTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSVoiceType_101_48_5_vftable[];

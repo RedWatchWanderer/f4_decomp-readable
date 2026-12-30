@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/hclOperator.h"
 
-// @f4 0x141eb1ae0
+// @f4 0x141eb1ae0  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:28
 struct Object;
 
 struct Object
@@ -40,7 +40,7 @@ void* hclMoveParticlesOperator_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141eb1b50
+// @f4 0x141eb1b50  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:140
 class hclMoveParticlesOperator;
 
 unsigned int hclMoveParticlesOperator_spuElfsSupported(const hclMoveParticlesOperator*)
@@ -48,7 +48,7 @@ unsigned int hclMoveParticlesOperator_spuElfsSupported(const hclMoveParticlesOpe
     return 1u;
 }
 
-// @f4 0x141eb1b60
+// @f4 0x141eb1b60  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:146
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -80,7 +80,7 @@ Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const 
     return Bool(true);
 }
 
-// @f4 0x141eb1b90
+// @f4 0x141eb1b90  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:161
 namespace ns_hclMoveParticlesOperator_getBufferUsage {
 struct ClothBufferUsage;
 
@@ -110,7 +110,7 @@ void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* tracker)
 }
 }   // namespace ns_hclMoveParticlesOperator_getBufferUsage
 
-// @f4 0x141eb1c00
+// @f4 0x141eb1c00  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:170
 class hclMoveParticlesOperator;
 
 // src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -118,7 +118,7 @@ void hclMoveParticlesOperator_getTransformSetUsage(hclMoveParticlesOperator* obj
 {
 }
 
-// @f4 0x141eb1c10
+// @f4 0x141eb1c10  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:33
 void hclMoveParticlesOperator_execute_simd(void* first, void* second, const char* record);
 void hclMoveParticlesOperator_execute_float(void* first, void* second, const char* record);
 
@@ -132,7 +132,7 @@ void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* 
     }
 }
 
-// @f4 0x141eb1e10
+// @f4 0x141eb1e10  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:51
 namespace ns_hclMoveParticlesOperator_execute_float {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 extern "C" unsigned long hkMonitorStream_m_instance;

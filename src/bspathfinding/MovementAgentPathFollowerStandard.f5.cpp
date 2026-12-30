@@ -52,7 +52,7 @@
 #include "types/PathFollowerStateShortcut.h"
 #include "types/BSPathingFaceTarget.h"
 
-// @f4 0x1425051d0
+// @f4 0x1425051d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1146
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MovementAgentPathFollowerStandard_SetNewPath {
@@ -535,7 +535,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x142508470
+// @f4 0x142508470  bspathfinding/MovementAgentPathFollowerStandard.cpp:917
 namespace ns_MovementAgentPathFollowerStandard_StartPlayEndIdleState {
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -817,7 +817,7 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartPlayEndIdleState
 
-// @f4 0x142508bc0
+// @f4 0x142508bc0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2610
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1350,7 +1350,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142509c80
+// @f4 0x142509c80  bspathfinding/MovementAgentPathFollowerStandard.cpp:2161
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_MovementAgentPathFollowerStandard_ShouldRotateTowardsMovementVector {

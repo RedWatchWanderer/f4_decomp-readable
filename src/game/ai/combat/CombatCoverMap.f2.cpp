@@ -20,7 +20,7 @@
 #include "types/CombatCoverSegment.h"
 #include "types/CombatCoverReservation.h"
 
-// @f4 0x141003ba0
+// @f4 0x141003ba0  game/ai/combat/CombatCoverMap.cpp:43
 struct TargetStruct
 {
     uint8_t unk00[8];
@@ -37,7 +37,7 @@ extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float value)
     return false;
 }
 
-// @f4 0x141003bc0
+// @f4 0x141003bc0  game/ai/combat/CombatCoverMap.cpp:52
 // src: PC_PDB_2019 0x141003bc0
 
 class Range
@@ -60,7 +60,7 @@ bool Range::Contains(float afStart, float afWidth)
     return true;
 }
 
-// @f4 0x141003d30
+// @f4 0x141003d30  game/ai/combat/CombatCoverMap.cpp:134
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatCoverReservation_FindCoverReservations {
 extern const float real_3f800000;
@@ -322,7 +322,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
 }   // namespace ns_CombatCoverReservation_FindCoverReservations
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141004a40
+// @f4 0x141004a40  game/ai/combat/CombatCoverMap.cpp:341
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_CombatCoverReservation_ReserveCoverSegment {
@@ -483,7 +483,7 @@ void CombatCoverReservation::ReserveCoverSegment(CombatCoverLocation* apCoverLoc
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x141004ca0
+// @f4 0x141004ca0  game/ai/combat/CombatCoverMap.cpp:411
 namespace ns_CombatCoverReservation_FindClosestFreeSegment {
 class CombatCoverLocation;
 
@@ -551,7 +551,7 @@ bool CombatCoverReservation::FindClosestFreeSegment(const CombatCoverSegment& ar
 }
 }   // namespace ns_CombatCoverReservation_FindClosestFreeSegment
 
-// @f4 0x141004de0
+// @f4 0x141004de0  game/ai/combat/CombatCoverMap.cpp:450
 struct CombatCoverLocation;
 
 

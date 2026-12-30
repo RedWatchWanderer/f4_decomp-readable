@@ -4,7 +4,7 @@
 #include <limits.h>
 #include <stdint.h>
 
-// @f4 0x141ac78b0
+// @f4 0x141ac78b0  Havok/common/base/memory/tracker/currentfunction/hkCurrentFunction.cpp:269
 void hkGetMsvcClassName();
 
 void hkCurrentFunctionUtil_getClassName(void)
@@ -13,7 +13,7 @@ void hkCurrentFunctionUtil_getClassName(void)
     return;
 }
 
-// @f4 0x141ac78c0
+// @f4 0x141ac78c0  Havok/common/base/memory/tracker/currentfunction/hkCurrentFunction.cpp:222
 // src: reasoned name — copies the part of a string before its last ':' into a buffer.
 // hkString_strLen is a strlen-style helper; hkString_strNcpy is a strncpy-style helper.
 extern "C" {

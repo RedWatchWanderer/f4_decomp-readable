@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/ScopedObject.h"
 
-// @f4 0x141d3ce10
+// @f4 0x141d3ce10  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:590
 namespace ns_DirectX_GetMetadataFromWICMemory {
 
 namespace DirectX
@@ -82,7 +82,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_GetMetadataFromWICMemory
 
-// @f4 0x141d3cfa0
+// @f4 0x141d3cfa0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:638
 namespace ns_DirectX_GetMetadataFromWICFile {
 // src: PC_PDB_2019 0x141d3cfa0 (DirectX::GetMetadataFromWICFile, DirectXTex/DirectXTexWIC.cpp), the public
 // DirectXTex routine: open the file with a WIC decoder, take its first frame and read the image metadata.
@@ -222,7 +222,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_GetMetadataFromWICFile
 
-// @f4 0x141d3d090
+// @f4 0x141d3d090  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:670
 namespace ns_DirectX_LoadFromWICMemory {
 // src: PC_PDB_2019 0x141d3d090 DirectX::LoadFromWICMemory (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp)
 
@@ -374,7 +374,7 @@ long DirectX_LoadFromWICMemory(const void* pSource, size_t size, unsigned long f
 }
 }   // namespace ns_DirectX_LoadFromWICMemory
 
-// @f4 0x141d3d2c0
+// @f4 0x141d3d2c0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:739
 namespace ns_DirectX_LoadFromWICFile {
 // src: PC_PDB_2019 0x141d3d2c0 DirectX::LoadFromWICFile (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp)
 
@@ -519,7 +519,7 @@ long DirectX_LoadFromWICFile(const wchar_t* szFile, unsigned long flags, DirectX
 }
 }   // namespace ns_DirectX_LoadFromWICFile
 
-// @f4 0x141d3d470
+// @f4 0x141d3d470  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:793
 namespace ns_DirectX_SaveToWICMemory_DirectXTexWIC {
 
 namespace DirectX
@@ -602,7 +602,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_SaveToWICMemory_DirectXTexWIC
 
-// @f4 0x141d3d5b0
+// @f4 0x141d3d5b0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:838
 namespace ns_DirectX_SaveToWICMemory_uint64 {
 struct _GUID {
     uint32_t Data1;
@@ -763,7 +763,7 @@ long SaveToWICMemory(const Image* images, uint64_t nimages, unsigned long flags,
 }
 }   // namespace ns_DirectX_SaveToWICMemory_uint64
 
-// @f4 0x141d3d720
+// @f4 0x141d3d720  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:891
 namespace ns_DirectX_SaveToWICFile_DirectXTexWIC {
 // src: Windows SDK (GUID)
 struct _GUID
@@ -896,7 +896,7 @@ long DirectX::SaveToWICFile(const Image& image, unsigned long flags, const _GUID
 }
 }   // namespace ns_DirectX_SaveToWICFile_DirectXTexWIC
 
-// @f4 0x141d3d7f0
+// @f4 0x141d3d7f0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:919
 namespace ns_DirectX_SaveToWICFile_uint64 {
 struct _GUID {
     unsigned long Data1;
@@ -999,7 +999,7 @@ long SaveToWICFile(const Image* images, unsigned __int64 nimages, unsigned long 
 } // namespace DirectX
 }   // namespace ns_DirectX_SaveToWICFile_uint64
 
-// @f4 0x141d3d900
+// @f4 0x141d3d900  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:100
 namespace ns_DirectX_DetermineFormat {
 // src: PC_PDB_2019 0x141d3d900 DirectX::_DetermineFormat (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp), body from open-source DirectXTex (2012)
 
@@ -1081,7 +1081,7 @@ DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags
 }
 }   // namespace ns_DirectX_DetermineFormat
 
-// @f4 0x141d3da80
+// @f4 0x141d3da80  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:174
 namespace ns_DirectX_DecodeMetadata {
 // DirectXTex (DirectXTexWIC.cpp, the version bundled with the engine): TexMetadata has no miscFlags2.
 namespace DirectX
@@ -1161,7 +1161,7 @@ HRESULT DirectX_DecodeMetadata(DWORD flags, IWICBitmapDecoder* decoder, IWICBitm
 }
 }   // namespace ns_DirectX_DecodeMetadata
 
-// @f4 0x141d3db90
+// @f4 0x141d3db90  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:221
 namespace ns_DirectX_DecodeSingleFrame {
 // src: PC_PDB_2019 0x141d3db90 DirectX::_DecodeSingleFrame (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp)
 
@@ -1303,7 +1303,7 @@ long DirectX_DecodeSingleFrame(unsigned long flags, const DirectX::TexMetadata& 
 }
 }   // namespace ns_DirectX_DecodeSingleFrame
 
-// @f4 0x141d3dd50
+// @f4 0x141d3dd50  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:268
 namespace ns_DirectX_DecodeMultiframe {
 // src: PC_PDB_2019 0x141d3dd50
 // src: DirectXTex (MIT, Microsoft) DirectXTexWIC.cpp, 2012 release: _DecodeMultiframe
@@ -1503,7 +1503,7 @@ HRESULT _DecodeMultiframe( DWORD flags, const TexMetadata& metadata,
 }
 }   // namespace ns_DirectX_DecodeMultiframe
 
-// @f4 0x141d3e150
+// @f4 0x141d3e150  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:377
 namespace ns_DirectX_EncodeImage {
 // src: PC_PDB_2019 0x141d3e150 DirectX::_EncodeImage (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp)
 // src: DirectXTex apr2014 DirectXTexWIC.cpp, _EncodeImage (MIT, Copyright (c) Microsoft Corporation); starting point: earlier contributor attempt in packet best_attempts
@@ -1714,7 +1714,7 @@ long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICB
 }
 }   // namespace ns_DirectX_EncodeImage
 
-// @f4 0x141d3e4c0
+// @f4 0x141d3e4c0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:470
 namespace ns_DirectX_EncodeSingleFrame {
 struct IStream;
 extern uint64_t GUID_ContainerFormatBmp_2;
@@ -1840,7 +1840,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
 }
 }   // namespace ns_DirectX_EncodeSingleFrame
 
-// @f4 0x141d3e680
+// @f4 0x141d3e680  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:528
 namespace ns_DirectX_EncodeMultiframe {
 // src: PC_PDB_2019 0x141d3e680 DirectX::_EncodeMultiframe (BSGraphics/Win32/DirectXTex/DirectXTexWIC.cpp)
 
@@ -1954,7 +1954,7 @@ long DirectX_EncodeMultiframe(const DirectX::Image* images, size_t nimages, unsi
 }
 }   // namespace ns_DirectX_EncodeMultiframe
 
-// @f4 0x141d3e920
+// @f4 0x141d3e920  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IPropertyBag2_dtor {
 struct IUnknown
 {
@@ -1973,7 +1973,7 @@ void ScopedObject_IPropertyBag2_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IPropertyBag2_dtor
 
-// @f4 0x141d3e950
+// @f4 0x141d3e950  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IStream_dtor {
 struct IUnknown
 {
@@ -1992,7 +1992,7 @@ void ScopedObject_IStream_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IStream_dtor
 
-// @f4 0x141d3e980
+// @f4 0x141d3e980  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmap_dtor {
 struct IUnknown
 {
@@ -2011,7 +2011,7 @@ void ScopedObject_IWICBitmap_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmap_dtor
 
-// @f4 0x141d3e9b0
+// @f4 0x141d3e9b0  bsgraphics/win32/directxtex/scoped.h:48
 class Resource
 {
 public:
@@ -2033,7 +2033,7 @@ void ScopedObject_IWICBitmapDecoder_dtor(ResourceOwner* owner)
     }
 }
 
-// @f4 0x141d3e9e0
+// @f4 0x141d3e9e0  bsgraphics/win32/directxtex/scoped.h:48
 // A reference-counted object whose third virtual slot drops a reference.
 struct RefCounted {
     virtual void AddRef() = 0;
@@ -2055,7 +2055,7 @@ void RefOwner::ScopedObject_IWICBitmapEncoder_dtor() {
     }
 }
 
-// @f4 0x141d3ea10
+// @f4 0x141d3ea10  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmapEncoderInfo_dtor {
 struct IUnknown
 {
@@ -2074,7 +2074,7 @@ void ScopedObject_IWICBitmapEncoderInfo_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmapEncoderInfo_dtor
 
-// @f4 0x141d3ea40
+// @f4 0x141d3ea40  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmapFrameDecode_dtor {
 struct IUnknown
 {
@@ -2093,7 +2093,7 @@ void ScopedObject_IWICBitmapFrameDecode_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmapFrameDecode_dtor
 
-// @f4 0x141d3ea70
+// @f4 0x141d3ea70  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmapFrameEncode_dtor {
 struct IUnknown
 {
@@ -2112,7 +2112,7 @@ void ScopedObject_IWICBitmapFrameEncode_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmapFrameEncode_dtor
 
-// @f4 0x141d3eaa0
+// @f4 0x141d3eaa0  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICBitmapScaler_dtor {
 struct IUnknown
 {
@@ -2131,7 +2131,7 @@ void ScopedObject_IWICBitmapScaler_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICBitmapScaler_dtor
 
-// @f4 0x141d3ead0
+// @f4 0x141d3ead0  bsgraphics/win32/directxtex/scoped.h:48
 namespace ns_ScopedObject_IWICFormatConverter_dtor {
 struct IUnknown
 {
@@ -2150,7 +2150,7 @@ void ScopedObject_IWICFormatConverter_dtor(IUnknown** apObject)
 }
 }   // namespace ns_ScopedObject_IWICFormatConverter_dtor
 
-// @f4 0x141d3eb00
+// @f4 0x141d3eb00  bsgraphics/win32/directxtex/scoped.h:48
 // COM-style interface released through its third virtual.
 class ComInterface
 {
@@ -2178,7 +2178,7 @@ void ComPointer::ScopedObject_IWICStream_dtor()
     }
 }
 
-// @f4 0x141d3ecf0
+// @f4 0x141d3ecf0  bsgraphics/win32/directxtex/scoped.h:62
 namespace ns_ScopedObject_IPropertyBag2_Reset {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), ScopedObject reset in
 // scoped.h: releases the held COM object and takes the new pointer.
@@ -2203,7 +2203,7 @@ void ScopedObject_IPropertyBag2_Reset(ScopedObject* self, IPropertyBag2* p)
 }
 }   // namespace ns_ScopedObject_IPropertyBag2_Reset
 
-// @f4 0x141d3ed30
+// @f4 0x141d3ed30  bsgraphics/win32/directxtex/directxtexp.h:78
 namespace ns_DirectX_GetWICDither {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _GetWICDither
 // in DirectXTexP.h: maps the dither filter flags to a WIC dither type.
@@ -2231,7 +2231,7 @@ WICBitmapDitherType DirectX_GetWICDither(unsigned long flags)
 }
 }   // namespace ns_DirectX_GetWICDither
 
-// @f4 0x141d3ed60
+// @f4 0x141d3ed60  bsgraphics/win32/directxtex/directxtexp.h:98
 uint32_t DirectX_GetWICInterp(uint32_t value)
 {
     if ((value & 0xf00000) != 0x100000) {

@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegionList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140292230
+// @f4 0x140292230  shared/regions/TESRegionList.cpp:74
 // Reference: saved FNV tesregionlist.cpp last-owner paired-cache teardown; target has eight pairs and an embedded list.
 struct Cache {virtual ~Cache();};struct CachePair {Cache* first;Cache* second;};extern CachePair TESRegionList_pCachedData[8];extern unsigned TESRegionList_iOwnLists;
 struct List_BSSimpleList_TESRegion_dtor {void* first;void* last;~List_BSSimpleList_TESRegion_dtor();};

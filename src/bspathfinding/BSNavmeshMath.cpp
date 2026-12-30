@@ -20,7 +20,7 @@
 #include "types/AngleSinCosArc.h"
 #include "enums/ANGLE_DIRECTION.h"
 
-// @f4 0x1424c4570
+// @f4 0x1424c4570  bspathfinding/BSNavmeshMath.cpp:2666
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
 namespace BSNavmeshMath
 {
@@ -127,7 +127,7 @@ bool BSNavmeshMath::OrientedBoundingBox::Contains2D(NiPoint3 const& arPoint) con
 }
 }   // namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D
 
-// @f4 0x1424c4760
+// @f4 0x1424c4760  bspathfinding/BSNavmeshMath.cpp:2563
 namespace ns_BSNavmeshMath_AxisAlignedBoundingBox_ctor {
 struct BoundsPoint {
   float x, y, z;
@@ -223,7 +223,7 @@ AxisBounds &ComputeWorldBoxBounds(AxisBounds &result,
 }
 }   // namespace ns_BSNavmeshMath_AxisAlignedBoundingBox_ctor
 
-// @f4 0x1424c49e0
+// @f4 0x1424c49e0  bspathfinding/BSNavmeshMath.cpp:613
 namespace ns_BSNavmeshMath_DistanceFromLine {
 
 class BSNavmeshMath {  // src: PC_PDB_2019 0x1424c49e0
@@ -263,7 +263,7 @@ float BSNavmeshMath::DistanceFromLine(const NiPoint3A& arPointC, const NiPoint3A
 }
 }   // namespace ns_BSNavmeshMath_DistanceFromLine
 
-// @f4 0x1424c4ae0
+// @f4 0x1424c4ae0  bspathfinding/BSNavmeshMath.cpp:853
 namespace ns_BSNavmeshMath_DistanceFromSegment {
 class NiPoint3 {
 public:
@@ -312,7 +312,7 @@ float BSNavmeshMath::DistanceFromSegment(const NiPoint3 &aPoint, const NiPoint3 
 }
 }   // namespace ns_BSNavmeshMath_DistanceFromSegment
 
-// @f4 0x1424c4ca0
+// @f4 0x1424c4ca0  bspathfinding/BSNavmeshMath.cpp:901
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshMath_DistanceFromSegment2D {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -356,7 +356,7 @@ float BSNavmeshMath::DistanceFromSegment2D(const NiPoint3& arPoint, const NiPoin
 }   // namespace ns_BSNavmeshMath_DistanceFromSegment2D
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c4df0
+// @f4 0x1424c4df0  bspathfinding/BSNavmeshMath.cpp:646
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshMath_GetInnerAngle {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -390,7 +390,7 @@ float BSNavmeshMath::GetInnerAngle(const NiPoint3& aVCenter, const NiPoint3& aV1
 }   // namespace ns_BSNavmeshMath_GetInnerAngle
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c4ef0
+// @f4 0x1424c4ef0  bspathfinding/BSNavmeshMath.cpp:702
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshMath_GetFullXYAngle {
@@ -432,7 +432,7 @@ float BSNavmeshMath::GetFullXYAngle(const NiPoint3& aVCenter, const NiPoint3& aV
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c5240
+// @f4 0x1424c5240  bspathfinding/BSNavmeshMath.cpp:582
 namespace ns_BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2 {
 struct NiPoint2
 {
@@ -468,7 +468,7 @@ bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2& aV0, const NiP
 }
 }   // namespace ns_BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2
 
-// @f4 0x1424c55a0
+// @f4 0x1424c55a0  bspathfinding/BSNavmeshMath.cpp:1007
 namespace ns_BSNavmeshMath_ProjectPointOntoSegment_float {
 // src: PC_PDB_2019 0x1424c55a0
 
@@ -522,7 +522,7 @@ void BSNavmeshMath::ProjectPointOntoSegment(const NiPoint3& arPoint, const NiPoi
 }
 }   // namespace ns_BSNavmeshMath_ProjectPointOntoSegment_float
 
-// @f4 0x1424c5970
+// @f4 0x1424c5970  bspathfinding/BSNavmeshMath.cpp:921
 namespace ns_BSNavmeshMath_GetIntersectionOfPlaneAndSegment {
 extern const float real_3c23d70a;
 
@@ -618,7 +618,7 @@ bool BSNavmeshMath::GetIntersectionOfPlaneAndSegment(
 }
 }   // namespace ns_BSNavmeshMath_GetIntersectionOfPlaneAndSegment
 
-// @f4 0x1424c6560
+// @f4 0x1424c6560  bspathfinding/BSNavmeshMath.cpp:1132
 namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3 {
 class BSNavmeshMath
 {
@@ -677,7 +677,7 @@ bool BSNavmeshMath::IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3
 }
 }   // namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3
 
-// @f4 0x1424c66e0
+// @f4 0x1424c66e0  bspathfinding/BSNavmeshMath.cpp:1192
 namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3A {
 class __declspec(align(16)) NiPoint3A {
 public:
@@ -748,7 +748,7 @@ bool BSNavmeshMath::IsPointInsideTriangle(const NiPoint3A &arTriPos0, const NiPo
 }
 }   // namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3A
 
-// @f4 0x1424c6880
+// @f4 0x1424c6880  bspathfinding/BSNavmeshMath.cpp:774
 namespace ns_BSNavmeshMath_SegmentPlaneIntersection {
 
 class BSNavmeshMath
@@ -783,7 +783,7 @@ int BSNavmeshMath::SegmentPlaneIntersection(const NiPoint3& aLineStart, const Ni
 }
 }   // namespace ns_BSNavmeshMath_SegmentPlaneIntersection
 
-// @f4 0x1424c69e0
+// @f4 0x1424c69e0  bspathfinding/BSNavmeshMath.cpp:816
 namespace ns_BSNavmeshMath_ClosestPointsBetweenLines {
 struct NavPoint3 {
     float x, y, z;
@@ -839,7 +839,7 @@ void ClosestPointsOnNavLines(const NavPoint3& aLine1Start, const NavPoint3& aLin
 }
 }   // namespace ns_BSNavmeshMath_ClosestPointsBetweenLines
 
-// @f4 0x1424c6c40
+// @f4 0x1424c6c40  bspathfinding/BSNavmeshMath.cpp:1245
 struct NavPoint2 {
     float x, y;
 
@@ -895,7 +895,7 @@ bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& a, const NavPoin
     return false;
 }
 
-// @f4 0x1424c70c0
+// @f4 0x1424c70c0  bspathfinding/BSNavmeshMath.cpp:1420
 bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmentEnd,float *aLineStart,float *aLineEnd)
 {
   return ((*aLineStart - *aSegmentStart) * (aLineEnd[1] - aSegmentStart[1]) -
@@ -904,7 +904,7 @@ bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmen
          (*aLineEnd - *aSegmentEnd) * (aLineStart[1] - aSegmentEnd[1])) <= 0.0;
 }
 
-// @f4 0x1424c7390
+// @f4 0x1424c7390  bspathfinding/BSNavmeshMath.cpp:1566
 namespace ns_BSNavmeshMath_LineToLineSegment2DIntersection {
 
 class BSNavmeshMath {
@@ -942,7 +942,7 @@ bool BSNavmeshMath::LineToLineSegment2DIntersection(const NiPoint3& arLine1, con
 }
 }   // namespace ns_BSNavmeshMath_LineToLineSegment2DIntersection
 
-// @f4 0x1424c74d0
+// @f4 0x1424c74d0  bspathfinding/BSNavmeshMath.cpp:1602
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -982,7 +982,7 @@ bool BSNavmeshMath::LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c75f0
+// @f4 0x1424c75f0  bspathfinding/BSNavmeshMath.cpp:1635
 namespace ns_BSNavmeshMath_LineSegmentToLine2DIntersection_float {
 class BSNavmeshMath
 {
@@ -1009,7 +1009,7 @@ bool BSNavmeshMath::LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, 
 }
 }   // namespace ns_BSNavmeshMath_LineSegmentToLine2DIntersection_float
 
-// @f4 0x1424c77c0
+// @f4 0x1424c77c0  bspathfinding/BSNavmeshMath.cpp:1390
 struct Point{float x,y,z;Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& b){x=b.x;y=b.y;z=b.z;return *this;}Point operator-(const Point& b)const{Point p(x-b.x,y-b.y,z-b.z);return p;}Point operator+(const Point& b)const{Point p(x+b.x,y+b.y,z+b.z);return p;}Point operator*(float t)const{Point p(x*t,y*t,z*t);return p;}};
 bool BSNavmeshMath_Find2DIntersectionStable(const Point& a,const Point& b,const Point& start,const Point& end,Point& output){
  float fa1=(a.x-end.x)*(b.y-end.y)-(a.y-end.y)*(b.x-end.x);
@@ -1019,7 +1019,7 @@ bool BSNavmeshMath_Find2DIntersectionStable(const Point& a,const Point& b,const 
  if(fa1*fa2<=0&&fa3*fa4<=0&&fa1!=0&&fa4!=0){float t=fa3/(fa3-fa4);output=(b-a)*t+a;return true;}return false;
 }
 
-// @f4 0x1424c7980
+// @f4 0x1424c7980  bspathfinding/BSNavmeshMath.cpp:1476
 namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint3 {
 struct NavPoint3 {
     float x, y, z;
@@ -1072,7 +1072,7 @@ void IntersectNavSegmentWithLine2D(const NavPoint3& aSegmentStart, const NavPoin
 }
 }   // namespace ns_BSNavmeshMath_ClosestPointOnSegmentToLine_NiPoint3
 
-// @f4 0x1424c7ba0
+// @f4 0x1424c7ba0  bspathfinding/BSNavmeshMath.cpp:1524
 namespace ns_BSNavmeshMath_ClosestPointBetweenSegments {
 struct NavPoint3 {
     float x, y, z;
@@ -1131,7 +1131,7 @@ void ClosestPointsOnNavSegments(const NavPoint3& arSegment1Start, const NavPoint
 }
 }   // namespace ns_BSNavmeshMath_ClosestPointBetweenSegments
 
-// @f4 0x1424c80d0
+// @f4 0x1424c80d0  bspathfinding/BSNavmeshMath.cpp:1752
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshMath_ComputeTangentPointsToCircleFromPoint {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1183,7 +1183,7 @@ bool BSNavmeshMath::ComputeTangentPointsToCircleFromPoint(const NiPoint3& aCircl
 }   // namespace ns_BSNavmeshMath_ComputeTangentPointsToCircleFromPoint
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1424c81f0
+// @f4 0x1424c81f0  bspathfinding/BSNavmeshMath.cpp:1789
 // src: PC_PDB_2019 0x1424c81f0 (function name, parameter names)
 // src: PDB 1.10.155 (class and struct keys, members, layouts and sizes of NiPoint2, Sphere and AngleSinCos; NiPoint2's
 // constructor from two floats and SqrLength with their parameter names; BSNavmeshMath's class key)
@@ -1224,7 +1224,7 @@ bool BSNavmeshMath::ComputeNormalAngleToTangentsFromPoint(const Sphere& arSphere
     return true;
 }
 
-// @f4 0x1424c8440
+// @f4 0x1424c8440  bspathfinding/BSNavmeshMath.cpp:1854
 namespace ns_BSNavmeshMath_ComputeTriangleXYArea {
 // src: reasoned name unknown; kept as the placeholder.
 // Area of the triangle a, b, c in the xy plane: half the length of the cross product of its edges.
@@ -1259,7 +1259,7 @@ float BSNavmeshMath_ComputeTriangleXYArea(const NiPoint3& aVert1, const NiPoint3
 }
 }   // namespace ns_BSNavmeshMath_ComputeTriangleXYArea
 
-// @f4 0x1424c84e0
+// @f4 0x1424c84e0  bspathfinding/BSNavmeshMath.cpp:1865
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1294,7 +1294,7 @@ void BSNavmeshMath::ComputeTriangleNormalAndXYArea(const NiPoint3& aVert1, const
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c8650
+// @f4 0x1424c8650  bspathfinding/BSNavmeshMath.cpp:1882
 namespace ns_BSNavmeshMath_IsSphereContained {
 struct NiPoint3 {
     float x;
@@ -1344,7 +1344,7 @@ bool BSNavmeshMath_IsSphereContained(
 }
 }   // namespace ns_BSNavmeshMath_IsSphereContained
 
-// @f4 0x1424c8830
+// @f4 0x1424c8830  bspathfinding/BSNavmeshMath.cpp:1924
 struct PlanePoint {
   float x, y;
   PlanePoint(float xValue, float yValue) : x(xValue), y(yValue) {}
@@ -1460,7 +1460,7 @@ bool BSNavmeshMath_CircleLineIntersection(const Circle3 &circle, const Segment3 
   return found;
 }
 
-// @f4 0x1424c8ce0
+// @f4 0x1424c8ce0  bspathfinding/BSNavmeshMath.cpp:2129
 namespace ns_BSNavmeshMath_ComputeTangentPoints {
 class NiPoint3
 {
@@ -1577,7 +1577,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
 }
 }   // namespace ns_BSNavmeshMath_ComputeTangentPoints
 
-// @f4 0x1424c8f40
+// @f4 0x1424c8f40  bspathfinding/BSNavmeshMath.cpp:2279
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -1636,7 +1636,7 @@ bool BSNavmeshMath::CheckArcAgainstCircle(const Sphere& aCircle1, const AngleSin
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1424c9160
+// @f4 0x1424c9160  bspathfinding/BSNavmeshMath.cpp:2251
 extern "C" const float TWOPI_BSNavmeshMath;
 
 bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool flag)
@@ -1660,7 +1660,7 @@ bool BSNavmeshMath_AngleWithinRange(float value, float first, float second, bool
     return value >= second && value <= first;
 }
 
-// @f4 0x1424c93a0
+// @f4 0x1424c93a0  bspathfinding/BSNavmeshMath.cpp:2382
 namespace ns_BSNavmeshMath_RaySphereIntersection {
 // src: PC_PDB_2019 BSNavmeshMath (static methods from the map)
 class BSNavmeshMath
@@ -1700,7 +1700,7 @@ unsigned int BSNavmeshMath::RaySphereIntersection(NiPoint3 const& arRayStart, Ni
 }
 }   // namespace ns_BSNavmeshMath_RaySphereIntersection
 
-// @f4 0x1424c94b0
+// @f4 0x1424c94b0  bspathfinding/BSNavmeshMath.cpp:2426
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1755,7 +1755,7 @@ bool BSNavmeshMath::FindPointOnCircleAtGivenOffsetFromLine(const NiPoint3& arPoi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424c9620
+// @f4 0x1424c9620  bspathfinding/BSNavmeshMath.cpp:2446
 namespace ns_BSNavmeshMath_SnapPointToPlane {
 
 // src: PC_PDB_2019 (BSNavmeshMath)
@@ -1782,7 +1782,7 @@ bool BSNavmeshMath::SnapPointToPlane(const NiPoint3& arPoint, const NiPoint3& ar
 }
 }   // namespace ns_BSNavmeshMath_SnapPointToPlane
 
-// @f4 0x1424c9720
+// @f4 0x1424c9720  bspathfinding/BSNavmeshMath.cpp:2501
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1868,7 +1868,7 @@ bool BSNavmeshMath::DoNavmeshTrianglesIntersect(const NiPoint3& arTriAP0, const 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424ca030
+// @f4 0x1424ca030  bspathfinding/BSNavmeshMath.cpp:2598
 namespace ns_BSNavmeshMath_DoTrianglesOverlap2D {
 struct NiPoint3 {
     float x, y, z;
@@ -1934,7 +1934,7 @@ bool BSNavmeshMath_DoTrianglesOverlap2D(const NiPoint3& arTriAPoint0, const NiPo
 }
 }   // namespace ns_BSNavmeshMath_DoTrianglesOverlap2D
 
-// @f4 0x1424ca750
+// @f4 0x1424ca750  bspathfinding/BSNavmeshMath.cpp:521
 namespace ns_BSNavmeshMath_ComputeIntervalIntersectionLine {
 class BSNavmeshMath
 {

@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 
-// @f4 0x141b97360
+// @f4 0x141b97360  gamebryo/corelibs/nimain/NiObjectNET.cpp:46
 namespace ns_NiObjectNET_CopyMembers {
 class NiObject;
 class NiCloningProcess;
@@ -259,7 +259,7 @@ void NiObjectNET::CopyMembers(NiObjectNET* pkDest, NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiObjectNET_CopyMembers
 
-// @f4 0x141b97c30
+// @f4 0x141b97c30  gamebryo/corelibs/nimain/NiObjectNET.cpp:291
 namespace ns_NiObjectNET_RemoveController {
 // NiObjectNET::RemoveController: unlinks a controller from the object's controller list.
 // src: symbol map (?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z)
@@ -315,7 +315,7 @@ void NiObjectNET::RemoveController(NiTimeController* pkControl)
 }
 }   // namespace ns_NiObjectNET_RemoveController
 
-// @f4 0x141b98220
+// @f4 0x141b98220  gamebryo/corelibs/nimain/NiExtraData.h:132
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -361,7 +361,7 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
     NiExtraDataContainer_CheckLargeSize(self);
 }
 
-// @f4 0x141b982b0
+// @f4 0x141b982b0  gamebryo/corelibs/nimain/NiExtraData.h:151
 namespace BSStringPool { struct Entry; }
 
 template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {

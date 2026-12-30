@@ -7,7 +7,7 @@
 #include "types/LinearBlendSkinning.h"
 #include "types/DualQuaternionSkinning.h"
 
-// @f4 0x141e36b10
+// @f4 0x141e36b10  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:33
 namespace ns_hclSkinOperator_dtor {
 // src: checked FO4 array-release reference. Destructor identities follow RTTI hclSkinOperator, hclOperator, hkBaseObject; field offsets and element strides recovered from target.
 struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void Free(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -17,7 +17,7 @@ struct hclOperator:hkBaseObject{unsigned short field8,fielda;unsigned fieldc;Str
 struct hclSkinOperator:hclOperator{Array<unsigned short> array20,array30;Array<Record64> array40;Array<unsigned short> array50;virtual ~hclSkinOperator();};hclSkinOperator::~hclSkinOperator(){}
 }   // namespace ns_hclSkinOperator_dtor
 
-// @f4 0x141e36df0
+// @f4 0x141e36df0  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:58
 namespace ns_hclSkinOperator_executeCpu_linear {
 extern "C" char hkContainerHeapAllocator_s_alloc;  // hkContainerHeapAllocator::s_alloc
 
@@ -246,7 +246,7 @@ void hclSkinOperator::executeCpu_linear(const hclBuffer& bufferIn, const hclTran
 }
 }   // namespace ns_hclSkinOperator_executeCpu_linear
 
-// @f4 0x141e374c0
+// @f4 0x141e374c0  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:82
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclSkinOperator_executeCpu_dual {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -443,7 +443,7 @@ void hclSkinOperator::executeCpu_dual(const hclBuffer& bufferIn, const hclTransf
 }   // namespace ns_hclSkinOperator_executeCpu_dual
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e5eed0
+// @f4 0x141e5eed0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hclDualQuaternion_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

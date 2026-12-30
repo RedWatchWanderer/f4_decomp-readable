@@ -17,7 +17,7 @@
 #include "types/HUDDirectionalHitIndicatorData.h"
 #include "types/DirectionalHitIndicatorResultEvent.h"
 
-// @f4 0x140a26e60
+// @f4 0x140a26e60  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:39
 namespace ns_HUDDirectionalHitIndicatorDataModel_dtor {
 // src: PC_PDB_2019 0x140a26e60
 // HUDDirectionalHitIndicatorDataModel::~HUDDirectionalHitIndicatorDataModel()
@@ -140,7 +140,7 @@ HUDDirectionalHitIndicatorDataModel::~HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_dtor
 
-// @f4 0x140a28d70
+// @f4 0x140a28d70  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -210,7 +210,7 @@ BSTGlobalEvent::EventSource<HUDModeEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ctor
 
-// @f4 0x140a28e20
+// @f4 0x140a28e20  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -280,7 +280,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEv
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28ed0
+// @f4 0x140a28ed0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -350,7 +350,7 @@ BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>::EventSource(voi
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor
 
-// @f4 0x140a29500
+// @f4 0x140a29500  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -442,7 +442,7 @@ BSTValueEventSource<DirectionalHitIndicatorResultEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor
 
-// @f4 0x140a2a1a0
+// @f4 0x140a2a1a0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -571,7 +571,7 @@ void BSTValueEventSource<DirectionalHitIndicatorResultEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ClearValue
 
-// @f4 0x140a2a8b0
+// @f4 0x140a2a8b0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ProcessEvent {
 void BSTArrayBase_dtor(BSTArrayBase* apThis);              // BSTArrayBase::~BSTArrayBase
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apThis);     // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
@@ -666,7 +666,7 @@ BSEventNotifyControl BSTValueEventSource<DirectionalHitIndicatorResultEvent>::Pr
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ProcessEvent
 
-// @f4 0x140a2b1e0
+// @f4 0x140a2b1e0  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent {
 // HUDDirectionalHitIndicatorDataModel.cpp: BSTOptional<T>::SetValueIfDifferent.
 
@@ -762,7 +762,7 @@ bool BSTOptional<HUDDirectionalHitIndicatorDataArray>::SetValueIfDifferent(const
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent
 
-// @f4 0x142a79a10
+// @f4 0x142a79a10  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:28
 namespace ns_init_uDirectionalHitIndicatorLifespan {
 // src: PC_PDB_2019 0x142a79a10: uDirectionalHitIndicatorLifespan. One definition, two functions: its dynamic initializer 0x142a79a10 and its atexit
 // destructor 0x142bc8830.

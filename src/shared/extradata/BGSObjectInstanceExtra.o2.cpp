@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x14003e510
+// @f4 0x14003e510  shared/extradata/BGSObjectInstanceExtra.cpp:771
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -5,7 +5,7 @@
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x142050220
+// @f4 0x142050220  bsmenu/UIMessage.cpp:32
 namespace ns_UIMessage_ctor_BSFixedString {
 extern "C" void* UIMessage_vftable;
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
@@ -25,7 +25,7 @@ extern "C" UIMessage* UIMessage_ctor_BSFixedString(UIMessage* self, const void* 
 }
 }   // namespace ns_UIMessage_ctor_BSFixedString
 
-// @f4 0x142050260
+// @f4 0x142050260  bsmenu/UIMessage.cpp:37
 namespace ns_UIMessage_dtor {
 extern void* UIMessage_vftable[]; // ??_7UIMessage@@6B@
 
@@ -54,7 +54,7 @@ void UIMessage::UIMessage_dtor()
 }
 }   // namespace ns_UIMessage_dtor
 
-// @f4 0x142050280
+// @f4 0x142050280  bsmenu/UIMessage.cpp:47
 struct Object;
 
 struct Object
@@ -73,7 +73,7 @@ void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int auiArg2)
 	apThis->u10 = (unsigned int)auiArg2;
 }
 
-// @f4 0x1420502b0
+// @f4 0x1420502b0  bsmenu/UIMessage.cpp:27
 namespace ns_UIMessage_ctor {
 
 struct UIMessage
@@ -120,7 +120,7 @@ void* UIMessage_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x142050350
+// @f4 0x142050350  bsmenu/UIMessage.h:47
 class UIMessage;
 
 int UIMessage_QData(const UIMessage*)
@@ -128,7 +128,7 @@ int UIMessage_QData(const UIMessage*)
     return 0;
 }
 
-// @f4 0x142050360
+// @f4 0x142050360  bsmenu/UIMessage.h:48
 class UIMessage;
 
 int UIMessage_QData_2(const UIMessage*)

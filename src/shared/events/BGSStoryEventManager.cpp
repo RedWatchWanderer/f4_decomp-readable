@@ -24,7 +24,7 @@
 #include "types/BGSStoryTeller.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1407ecf10
+// @f4 0x1407ecf10  shared/events/BGSStoryEventManager.cpp:34
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
 // Initialises the sub-record.  src: reasoned name
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* aSub, void* a2, void* a3);
@@ -61,7 +61,7 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* s
 }
 }   // namespace ns_BGSRegisteredStoryEvent_ctor_char
 
-// @f4 0x1407ecf50
+// @f4 0x1407ecf50  shared/events/BGSStoryEventManager.cpp:43
 namespace ns_BGSRegisteredStoryEvent_QName {
 extern const char str_empty[]; // ""
 
@@ -80,7 +80,7 @@ const char* BGSRegisteredStoryEvent::BGSRegisteredStoryEvent_QName() const
 }
 }   // namespace ns_BGSRegisteredStoryEvent_QName
 
-// @f4 0x1407ecf70
+// @f4 0x1407ecf70  shared/events/BGSStoryEventManager.cpp:55
 namespace ns_BGSRegisteredStoryEvent_GetMemberByID {
 struct BGSStoryEventMember
 {
@@ -126,7 +126,7 @@ BGSStoryEventMember* BGSRegisteredStoryEvent::GetMemberByID(uint32_t auiMemberID
 }
 }   // namespace ns_BGSRegisteredStoryEvent_GetMemberByID
 
-// @f4 0x1407ed0b0
+// @f4 0x1407ed0b0  shared/events/BGSStoryEventManager.cpp:95
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSStoryEventManager_RegisterEvent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -318,7 +318,7 @@ unsigned int BGSStoryEventManager::RegisterEvent(const char* apName, const char*
 }   // namespace ns_BGSStoryEventManager_RegisterEvent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407ed250
+// @f4 0x1407ed250  shared/events/BGSStoryEventManager.cpp:120
 namespace ns_BGSStoryEventManager_GetEventData {
 // A 40-byte record.
 struct BGSRegisteredStoryEvent {
@@ -341,7 +341,7 @@ BGSRegisteredStoryEvent* BGSStoryEventManager::GetEventData(uint32_t auiIndex)
 }
 }   // namespace ns_BGSStoryEventManager_GetEventData
 
-// @f4 0x1407ed270
+// @f4 0x1407ed270  shared/events/BGSStoryEventManager.cpp:130
 namespace ns_BGSStoryEventManager_GetEventIndex {
 // src: PC_PDB_2019 0x1407ed270
 // Shared/Events/BGSStoryEventManager.cpp
@@ -501,7 +501,7 @@ unsigned int BGSStoryEventManager::GetEventIndex(unsigned int auiUniqueID) const
 }
 }   // namespace ns_BGSStoryEventManager_GetEventIndex
 
-// @f4 0x1407ed300
+// @f4 0x1407ed300  shared/events/BGSStoryEventManager.cpp:143
 namespace ns_BGSStoryEventManager_GetEventMemberIndex {
 struct Elem {
     uint32_t pad;
@@ -536,7 +536,7 @@ int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t auiE
 }
 }   // namespace ns_BGSStoryEventManager_GetEventMemberIndex
 
-// @f4 0x1407ed350
+// @f4 0x1407ed350  shared/events/BGSStoryEventManager.cpp:162
 struct BGSStoryEventManager_GetEventMemberArray_Entry
 {
     uint64_t unk00;
@@ -556,7 +556,7 @@ void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEv
     return data[index].object;
 }
 
-// @f4 0x1407ed570
+// @f4 0x1407ed570  shared/events/BGSStoryEventManager.cpp:296
 extern const char str_empty_14[];
 
 struct Parts
@@ -582,7 +582,7 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, u
     }
 }
 
-// @f4 0x1407ed610
+// @f4 0x1407ed610  shared/events/BGSStoryEventManager.cpp:191
 namespace ns_BGSStoryEventManager_ProcessEvents {
 // src: PC_PDB_2019 0x1407ed610
 
@@ -640,7 +640,7 @@ void BGSStoryEventManager::ProcessEvents() throw() {
 }
 }   // namespace ns_BGSStoryEventManager_ProcessEvents
 
-// @f4 0x1407ed6e0
+// @f4 0x1407ed6e0  shared/events/BGSStoryEventManager.cpp:317
 namespace ns_BGSStoryEventManager_SaveGame {
 struct BGSSaveGameBuffer
 {
@@ -702,7 +702,7 @@ void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* apSa
 }
 }   // namespace ns_BGSStoryEventManager_SaveGame
 
-// @f4 0x1407ed790
+// @f4 0x1407ed790  shared/events/BGSStoryEventManager.cpp:326
 namespace ns_BGSStoryEventManager_LoadGame {
 extern char BGSStoryEvent_uiNextID[];
 
@@ -752,7 +752,7 @@ void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSStoryEventManager_LoadGame
 
-// @f4 0x1407ed820
+// @f4 0x1407ed820  shared/events/BGSStoryEventManager.cpp:335
 namespace ns_BGSStoryEventManager_Revert {
 extern uint32_t BGSStoryEvent_uiNextID;
 
@@ -775,7 +775,7 @@ void BGSStoryEventManager::BGSStoryEventManager_Revert()
 }
 }   // namespace ns_BGSStoryEventManager_Revert
 
-// @f4 0x1407ed840
+// @f4 0x1407ed840  shared/events/BGSStoryEventManager.cpp:174
 namespace ns_BGSStoryEventManager_AddEvent {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -848,7 +848,7 @@ uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t auiIndex, 
 }
 }   // namespace ns_BGSStoryEventManager_AddEvent
 
-// @f4 0x1407ed900
+// @f4 0x1407ed900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEventManager_lambda_03687292_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -862,7 +862,7 @@ bool BGSStoryEventManager_lambda_03687292_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_BGSStoryEventManager_lambda_03687292_operator_call
 
-// @f4 0x1407ed980
+// @f4 0x1407ed980  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEventManager_lambda_53d88bbd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -876,7 +876,7 @@ bool BGSStoryEventManager_lambda_53d88bbd_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_BGSStoryEventManager_lambda_53d88bbd_operator_call
 
-// @f4 0x1407eda10
+// @f4 0x1407eda10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEventManager_lambda_bb910095_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -896,7 +896,7 @@ bool BGSStoryEventManager_lambda_bb910095_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSStoryEventManager_lambda_bb910095_operator_call
 
-// @f4 0x1407eda60
+// @f4 0x1407eda60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEventManager_lambda_bb910095_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -916,7 +916,7 @@ bool BGSStoryEventManager_lambda_bb910095_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_BGSStoryEventManager_lambda_bb910095_helper_func_cdecl
 
-// @f4 0x1407edae0
+// @f4 0x1407edae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -929,7 +929,7 @@ bool BGSStoryEventManager_lambda_a786b224_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSStoryEventManager_lambda_a786b224_operator_call
 
-// @f4 0x1407edb00
+// @f4 0x1407edb00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -943,7 +943,7 @@ bool BGSStoryEventManager_lambda_a786b224_helper_func_cdecl(void* const& aHandle
 }
 }   // namespace ns_BGSStoryEventManager_lambda_a786b224_helper_func_cdecl
 
-// @f4 0x1407edbc0
+// @f4 0x1407edbc0  bscore/BSTArray.inl:1366
 // A record in the table walked below.
 struct TableEntry {
     uint32_t id;
@@ -967,7 +967,7 @@ void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t f
     }
 }
 
-// @f4 0x1407edc40
+// @f4 0x1407edc40  bscore/bsstring.h:660
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
@@ -983,7 +983,7 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(u
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
 
-// @f4 0x1407edc80
+// @f4 0x1407edc80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -997,7 +997,7 @@ Obj* BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1407edca0
+// @f4 0x1407edca0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1060,7 +1060,7 @@ BGSRegisteredStoryEvent::BGSRegisteredStoryEvent(BGSRegisteredStoryEvent& other)
 }
 }   // namespace ns_BGSRegisteredStoryEvent_ctor_BGSStoryEventManager
 
-// @f4 0x1407edd30
+// @f4 0x1407edd30  bscore/BSTArray.inl:155
 void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -1072,7 +1072,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_dtor(void* apArg1)
     BSTArrayHeapAllocator_dtor(apArg1);
 }
 
-// @f4 0x1407edd60
+// @f4 0x1407edd60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor {
 struct BGSStoryEvent;  // BGSStoryEvent
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1166,7 +1166,7 @@ BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_scalar_deleting_dtor(BGSRegiste
 }
 }   // namespace ns_BGSRegisteredStoryEvent_scalar_deleting_dtor
 
-// @f4 0x1407ee020
+// @f4 0x1407ee020  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1207,7 +1207,7 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *self,
 }
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407ee0d0
+// @f4 0x1407ee0d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear {
 struct BGSStoryEvent;  // BGSStoryEvent
 
@@ -1228,7 +1228,7 @@ void BGSStoryEventArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407ee100
+// @f4 0x1407ee100  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems {
 // BGSStoryEvent (56 bytes)
 struct BGSStoryEvent {
@@ -1256,7 +1256,7 @@ void BGSStoryEventArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x1407ee150
+// @f4 0x1407ee150  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_DestructItems {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1301,7 +1301,7 @@ void BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::DestructItems(uns
 }
 }   // namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1407ee200
+// @f4 0x1407ee200  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize {
 struct BGSStoryEvent;  // BGSStoryEvent
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -1346,7 +1346,7 @@ bool BGSStoryEventArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142a6af30
+// @f4 0x142a6af30  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager();
@@ -1366,7 +1366,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSto
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEventManager
 
-// @f4 0x142a6af60
+// @f4 0x142a6af60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager;
 void* atexit_atonexit(void*);
@@ -1376,7 +1376,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEven
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryEventManager
 
-// @f4 0x142a6af70
+// @f4 0x142a6af70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager;
 void* atexit_atonexit(void*);
@@ -1386,7 +1386,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEvent
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryEventManager
 
-// @f4 0x142a6af80
+// @f4 0x142a6af80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSStoryEventManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

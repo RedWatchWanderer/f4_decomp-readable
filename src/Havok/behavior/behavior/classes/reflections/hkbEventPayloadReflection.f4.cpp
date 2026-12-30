@@ -4,7 +4,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141986440
+// @f4 0x141986440  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:706
 namespace ns_getVtablehkbStringEventPayload {
 class hkbEventPayload : public hkReferencedObject {
 public:
@@ -26,7 +26,7 @@ const void* getVtablehkbStringEventPayload() {
 }
 }   // namespace ns_getVtablehkbStringEventPayload
 
-// @f4 0x1419864c0
+// @f4 0x1419864c0  Havok/behavior/behavior/event/hkbEventPayload.h:140
 namespace ns_hkbNamedEventPayload_ctor {
 // src: PC_PDB_2019 0x1419864c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -55,7 +55,7 @@ hkbNamedEventPayload::hkbNamedEventPayload(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbNamedEventPayload_ctor
 
-// @f4 0x1419865a0
+// @f4 0x1419865a0  Havok/behavior/behavior/event/hkbEventPayload.h:119
 // src: PC_PDB_2019 0x1419865a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

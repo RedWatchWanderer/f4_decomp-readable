@@ -3,7 +3,7 @@
 #include "NiAVObject.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x140052fc0
+// @f4 0x140052fc0  shared/formcomponents/BGSModelMaterialSwap.cpp:498
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
@@ -24,7 +24,7 @@ void BGSModelMaterialSwap::SwapMaterials(NiAVObject* p)
     BGSModelMaterialSwap_Apply(p, pSwapForm, fColorRemappingIndex, f, 0);
 }
 
-// @f4 0x1400531b0
+// @f4 0x1400531b0  shared/formcomponents/BGSModelMaterialSwap.cpp:344
 namespace ns_BGSModelMaterialSwap_Apply {
 class BGSMaterialSwap;
 class NiAVObject;

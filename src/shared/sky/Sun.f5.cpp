@@ -12,7 +12,7 @@
 #include "shared/NiColor.h"
 #include "NiPointer.h"
 
-// @f4 0x140659d00
+// @f4 0x140659d00  shared/sky/Sun.cpp:103
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

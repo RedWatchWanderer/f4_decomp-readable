@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416dc4c0
+// @f4 0x1416dc4c0  Havok/common/base/system/io/writer/hkStreamWriter.cpp:12
 namespace ns_hkStreamWriter_seekTellSupported {
 // src: PC_PDB_2019 0x1416dc4c0
 // hkStreamWriter::isBuffered - reports false by default.
@@ -20,7 +20,7 @@ hkBool hkStreamWriter::isBuffered() const
 }
 }   // namespace ns_hkStreamWriter_seekTellSupported
 
-// @f4 0x1416dc4d0
+// @f4 0x1416dc4d0  Havok/common/base/system/io/writer/hkStreamWriter.cpp:17
 struct Object;
 
 struct Object
@@ -35,7 +35,7 @@ Object* hkStreamWriter_seek(void* apArg1, Object* apArg2)
     return apArg2;
 }
 
-// @f4 0x1416dc4e0
+// @f4 0x1416dc4e0  Havok/common/base/system/io/writer/hkStreamWriter.cpp:23
 namespace ns_hkStreamWriter_tell {
 // src: PC_PDB_2019 0x1416dc4e0  hkStreamWriter::tell
 struct hkStreamWriter
@@ -50,7 +50,7 @@ int hkStreamWriter::tell() const
 }
 }   // namespace ns_hkStreamWriter_tell
 
-// @f4 0x1416dc4f0
+// @f4 0x1416dc4f0  Havok/common/base/system/io/writer/hkStreamWriter.cpp:29
 namespace ns_hkStreamWriter_isBuffered {
 // src: PC_PDB_2019 0x1416dc4f0
 

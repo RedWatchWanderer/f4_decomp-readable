@@ -11,7 +11,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/TESQuestStageItemDoneEvent.h"
 
-// @f4 0x1407f8ab0
+// @f4 0x1407f8ab0  shared/radiant story/BGSStoryTeller.cpp:83
 namespace ns_BGSStoryTeller_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -114,7 +114,7 @@ BGSStoryTeller::~BGSStoryTeller() {
 }
 }   // namespace ns_BGSStoryTeller_dtor
 
-// @f4 0x1407f9480
+// @f4 0x1407f9480  shared/radiant story/BGSStoryTeller.cpp:311
 namespace ns_BGSStoryTeller_BeginStartUpQuest {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern BSSpinLock QuestArrayLock;                     // QuestArrayLock
@@ -166,7 +166,7 @@ void BGSStoryTeller::BeginStartUpQuest(TESQuest* apQuest)
 }
 }   // namespace ns_BGSStoryTeller_BeginStartUpQuest
 
-// @f4 0x1407fa8e0
+// @f4 0x1407fa8e0  shared/radiant story/BGSStoryTeller.cpp:461
 namespace ns_BGSStoryTeller_GetRunningQuestTopicInfo {
 enum DIALOGUE_TYPE
 {

@@ -12,7 +12,7 @@
 #include "shared/NiQuaternion.h"
 #include "fields/BSLagBoneController.h"
 
-// @f4 0x141cfe9e0
+// @f4 0x141cfe9e0  bsmain/BSLagBoneController.cpp:84
 namespace ns_BSLagBoneController_LoadBinary {
 extern const float real_3fc8f5c3;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -82,7 +82,7 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSLagBoneController_LoadBinary
 
-// @f4 0x141cfead0
+// @f4 0x141cfead0  bsmain/BSLagBoneController.cpp:101
 namespace ns_BSLagBoneController_LinkObject {
 void NiTimeController_LinkObject(void*);
 void BSLagBoneController_SetTargetLocalData(void*);
@@ -94,7 +94,7 @@ void BSLagBoneController_LinkObject(void* apArg1)
 }
 }   // namespace ns_BSLagBoneController_LinkObject
 
-// @f4 0x141cfeb00
+// @f4 0x141cfeb00  bsmain/BSLagBoneController.cpp:115
 void NiTimeController_RegisterStreamables();
 
 void BSLagBoneController_RegisterStreamables(void)
@@ -103,7 +103,7 @@ void BSLagBoneController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cfeb10
+// @f4 0x141cfeb10  bsmain/BSLagBoneController.cpp:124
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -172,7 +172,7 @@ void SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value6C);
 }
 
-// @f4 0x141cfec90
+// @f4 0x141cfec90  bsmain/BSLagBoneController.cpp:36
 namespace ns_BSLagBoneController_ctor {
 
 extern NiQuaternion NiQuaternion_IDENTITY; // NiQuaternion::IDENTITY
@@ -218,7 +218,7 @@ BSLagBoneController* BSLagBoneController::BSLagBoneController_ctor()
 }
 }   // namespace ns_BSLagBoneController_ctor
 
-// @f4 0x141cff2f0
+// @f4 0x141cff2f0  bsmain/BSLagBoneController.cpp:202
 struct Node;
 
 struct Child
@@ -259,7 +259,7 @@ bool BSLagBoneController_TargetIsRequiredType(Object* object)
     return false;
 }
 
-// @f4 0x141cff340
+// @f4 0x141cff340  bsmain/BSLagBoneController.cpp:212
 namespace ns_BSLagBoneController_SetTarget {
 void NiTimeController_SetTarget(void*);
 void BSLagBoneController_SetTargetLocalData(void*);
@@ -271,7 +271,7 @@ void BSLagBoneController_SetTarget(void* apArg1)
 }
 }   // namespace ns_BSLagBoneController_SetTarget
 
-// @f4 0x141cff440
+// @f4 0x141cff440  bsmain/BSLagBoneController.cpp:165
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSLagBoneController_CreateObject();
 
@@ -302,7 +302,7 @@ void* BSLagBoneController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cff4d0
+// @f4 0x141cff4d0  bsmain/BSLagBoneController.h:48
 namespace ns_BSLagBoneController_GetRTTI {
 class NiRTTI;
 class BSLagBoneController;
@@ -315,7 +315,7 @@ const NiRTTI* BSLagBoneController_GetRTTI(const BSLagBoneController*)
 }
 }   // namespace ns_BSLagBoneController_GetRTTI
 
-// @f4 0x141cff4e0
+// @f4 0x141cff4e0  bsmain/BSLagBoneController.h:66
 // movss xmm0, dword ptr [rcx + 0x64]. // src: reasoned name
 
 float BSLagBoneController_QLinVelocity(void* self, void* a2)
@@ -323,7 +323,7 @@ float BSLagBoneController_QLinVelocity(void* self, void* a2)
     return ((fields::BSLagBoneController *)self)->fLinVelocity;
 }
 
-// @f4 0x141cff4f0
+// @f4 0x141cff4f0  bsmain/BSLagBoneController.h:69
 // lea rax, [rcx + 0x58]. // src: reasoned name
 
 void* BSLagBoneController_QLocalPosition(void* self)
@@ -331,7 +331,7 @@ void* BSLagBoneController_QLocalPosition(void* self)
     return (char*)self + 0x58;
 }
 
-// @f4 0x141cff500
+// @f4 0x141cff500  bsmain/BSLagBoneController.h:70
 // lea rax, [rcx + 0x48]. // src: reasoned name
 
 void* BSLagBoneController_QLocalRotation(void* self)
@@ -339,7 +339,7 @@ void* BSLagBoneController_QLocalRotation(void* self)
     return (char*)self + 0x48;
 }
 
-// @f4 0x141cff510
+// @f4 0x141cff510  bsmain/BSLagBoneController.h:72
 // movss xmm0, dword ptr [rcx + 0x6c]. // src: reasoned name
 
 float BSLagBoneController_QMaxDistance(void* self, void* a2)
@@ -347,7 +347,7 @@ float BSLagBoneController_QMaxDistance(void* self, void* a2)
     return ((fields::BSLagBoneController *)self)->fMaxDistance;
 }
 
-// @f4 0x141cff520
+// @f4 0x141cff520  bsmain/BSLagBoneController.h:67
 // movss xmm0, dword ptr [rcx + 0x68]. // src: reasoned name
 
 float BSLagBoneController_QRotVelocity(void* self, void* a2)
@@ -355,7 +355,7 @@ float BSLagBoneController_QRotVelocity(void* self, void* a2)
     return ((fields::BSLagBoneController *)self)->fRotVelocity;
 }
 
-// @f4 0x141cff530
+// @f4 0x141cff530  bsmain/BSLagBoneController.h:58
 // movss dword ptr [rcx + 0x64], xmm1. // src: reasoned name
 
 void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
@@ -363,7 +363,7 @@ void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
     ((fields::BSLagBoneController *)self)->fLinVelocity = afVelocity;
 }
 
-// @f4 0x141cff540
+// @f4 0x141cff540  bsmain/BSLagBoneController.h:61
 // src: REASONED copies the observed fields in order.
 void CopyDword0To58And4To5CAnd8To60(uint32_t* dest, const uint32_t* src) {
     dest[22] = src[0];
@@ -371,7 +371,7 @@ void CopyDword0To58And4To5CAnd8To60(uint32_t* dest, const uint32_t* src) {
     dest[24] = src[2];
 }
 
-// @f4 0x141cff560
+// @f4 0x141cff560  bsmain/BSLagBoneController.h:62
 // src: REASONED copies the observed fields in order.
 void CopyDword0To48And4To4CAnd8To50AndCTo54(uint32_t* dest, const uint32_t* src) {
     dest[18] = src[0];
@@ -380,7 +380,7 @@ void CopyDword0To48And4To4CAnd8To50AndCTo54(uint32_t* dest, const uint32_t* src)
     dest[21] = src[3];
 }
 
-// @f4 0x141cff580
+// @f4 0x141cff580  bsmain/BSLagBoneController.h:64
 // movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
 
 void BSLagBoneController_SetMaxDistance(void* self, float afMax)
@@ -388,7 +388,7 @@ void BSLagBoneController_SetMaxDistance(void* self, float afMax)
     ((fields::BSLagBoneController *)self)->fMaxDistance = afMax;
 }
 
-// @f4 0x142af59e0
+// @f4 0x142af59e0  bsmain/BSLagBoneController.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLagBoneController_ms_RTTI;

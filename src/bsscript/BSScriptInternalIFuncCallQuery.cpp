@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x142794870
+// @f4 0x142794870  bsscript/BSScriptInternalIFuncCallQuery.cpp:46
 namespace ns_BSScript_Internal_IFuncCallQuery_WriteQuery {
 class BSFixedString;
 extern "C" void BSFixedString_dtor(BSFixedString*);
@@ -291,7 +291,7 @@ bool BSScript::Internal::IFuncCallQuery::WriteQuery(
 }
 }   // namespace ns_BSScript_Internal_IFuncCallQuery_WriteQuery
 
-// @f4 0x142794f50
+// @f4 0x142794f50  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalIFuncCallQuery {
 class ScrapHeap;
 
@@ -320,7 +320,7 @@ BSScript_VariableScrapArray* BSScript_VariableScrapArray::BSScrapArray(uint32_t 
 }
 }   // namespace ns_BSScrapArray_BSScript_Variable_ctor_BSScriptInternalIFuncCallQuery
 
-// @f4 0x142794fc0
+// @f4 0x142794fc0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BSScriptInternalIFuncCallQuery {
 class ScrapHeap;
 
@@ -349,7 +349,7 @@ BSScript_VariableScrapBSTArray* BSScript_VariableScrapBSTArray::BSTArray(uint32_
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BSScriptInternalIFuncCallQuery
 
-// @f4 0x142b493d0
+// @f4 0x142b493d0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery {
 class BSFixedString;
 
@@ -365,7 +365,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalIFuncCallQuery
 
-// @f4 0x142b49400
+// @f4 0x142b49400  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalIFuncCallQuery[];
@@ -380,7 +380,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalIFuncCallQuery
 
-// @f4 0x142b49430
+// @f4 0x142b49430  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery {
 class BSFixedString;
 
@@ -396,7 +396,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptInternalIFuncCallQuery
 
-// @f4 0x142b49460
+// @f4 0x142b49460  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptInternalIFuncCallQuery;
@@ -410,7 +410,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalIFuncCallQuery);
 }
 
-// @f4 0x142b49490
+// @f4 0x142b49490  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalIFuncCallQuery[];

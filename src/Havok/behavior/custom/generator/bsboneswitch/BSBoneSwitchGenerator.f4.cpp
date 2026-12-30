@@ -4,7 +4,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141f5e700
+// @f4 0x141f5e700  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:67
 namespace ns_BSBoneSwitchGenerator_dtor {
 class hkbGenerator : public hkReferencedObject
 {
@@ -48,7 +48,7 @@ BSBoneSwitchGenerator::~BSBoneSwitchGenerator()
 }
 }   // namespace ns_BSBoneSwitchGenerator_dtor
 
-// @f4 0x141f5ea80
+// @f4 0x141f5ea80  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:147
 namespace ns_BSBoneSwitchGenerator_isValid {
 class hkbBindable : public hkReferencedObject {
   hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
@@ -158,7 +158,7 @@ bool BSBoneSwitchGenerator::isValid(const hkbCharacter *character,
 }
 }   // namespace ns_BSBoneSwitchGenerator_isValid
 
-// @f4 0x141f5ee70
+// @f4 0x141f5ee70  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:52
 namespace ns_BSBoneSwitchGenerator_ctor_2 {
 class hkbNode : public hkReferencedObject
 {

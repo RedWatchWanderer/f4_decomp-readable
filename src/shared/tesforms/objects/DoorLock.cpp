@@ -20,7 +20,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14030a220
+// @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -35,7 +35,7 @@ PairB220* DoorLock_lambda_3763db3e_ctor(PairB220* self, void* first, void* secon
     return self;
 }
 
-// @f4 0x14030a240
+// @f4 0x14030a240  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -59,7 +59,7 @@ bool HolderStub::DoorLock_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14030a280
+// @f4 0x14030a280  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* DoorLock_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -67,7 +67,7 @@ unsigned int* DoorLock_lambda_3917b636_ctor(unsigned int* self, const unsigned i
     return self;
 }
 
-// @f4 0x14030a290
+// @f4 0x14030a290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DoorLock_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool DoorLock_lambda_3917b636_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_DoorLock_lambda_3917b636_operator_call
 
-// @f4 0x14030a2e0
+// @f4 0x14030a2e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DoorLock_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -103,7 +103,7 @@ bool DoorLock_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_DoorLock_lambda_4b841932_operator_call
 
-// @f4 0x14030a330
+// @f4 0x14030a330  shared/tesforms/objects/DoorLock.cpp:40
 struct Object
 {
 	volatile unsigned char u0;
@@ -135,7 +135,7 @@ Object* DoorLock_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x14030a360
+// @f4 0x14030a360  shared/tesforms/objects/DoorLock.cpp:51
 namespace ns_DoorLock_ctor_TESObjectREFR {
 class TESKey;
 class TESObjectCELL;
@@ -212,7 +212,7 @@ DoorLock::DoorLock(TESObjectREFR* apDoorRef)
 }
 }   // namespace ns_DoorLock_ctor_TESObjectREFR
 
-// @f4 0x14030a420
+// @f4 0x14030a420  shared/tesforms/objects/DoorLock.cpp:105
 struct Info_14030a420
 {
     union { uint8_t b; uint64_t w; } kind;      // 0x00
@@ -267,7 +267,7 @@ void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
     f38 = TESObjectREFR_GetOwnershipGlobal(src);
 }
 
-// @f4 0x14030a4c0
+// @f4 0x14030a4c0  shared/tesforms/objects/DoorLock.cpp:144
 struct Actor;
 
 struct ActorGroup {
@@ -342,7 +342,7 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
     return result;
 }
 
-// @f4 0x14030aaf0
+// @f4 0x14030aaf0  shared/tesforms/objects/DoorLock.cpp:348
 // DoorLock_CanActorUnlockDoorLock_ActorLockData - DoorLock::CanActorUnlockDoorLock
 // src: PC_PDB_2019 0x14030aaf0
 
@@ -406,7 +406,7 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
     return false;
 }
 
-// @f4 0x14030acc0
+// @f4 0x14030acc0  shared/tesforms/objects/DoorLock.cpp:437
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -417,7 +417,7 @@ uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x14030afc0
+// @f4 0x14030afc0  shared/tesforms/objects/DoorLock.cpp:467
 namespace ns_ActorLockData_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -440,7 +440,7 @@ extern "C" void ActorLockData_dtor(ActorLockData* self)
 }
 }   // namespace ns_ActorLockData_dtor
 
-// @f4 0x14030b020
+// @f4 0x14030b020  shared/tesforms/objects/DoorLock.cpp:473
 namespace ns_ActorLockData_operator_assign {
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
@@ -517,7 +517,7 @@ ActorLockData& ActorLockData::operator=(const ActorLockData& other)
 }
 }   // namespace ns_ActorLockData_operator_assign
 
-// @f4 0x14030b1a0
+// @f4 0x14030b1a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DoorLock_lambda_14e3f424_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -533,7 +533,7 @@ bool DoorLock_lambda_14e3f424_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_DoorLock_lambda_14e3f424_operator_call
 
-// @f4 0x14030b220
+// @f4 0x14030b220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DoorLock_lambda_54bd2da8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -549,7 +549,7 @@ bool DoorLock_lambda_54bd2da8_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_DoorLock_lambda_54bd2da8_operator_call
 
-// @f4 0x14030b2d0
+// @f4 0x14030b2d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DoorLock_lambda_05e82cbb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -569,7 +569,7 @@ bool DoorLock_lambda_05e82cbb_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_DoorLock_lambda_05e82cbb_operator_call
 
-// @f4 0x14030b320
+// @f4 0x14030b320  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -587,7 +587,7 @@ bool DoorLock_lambda_05e82cbb_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14030b3a0
+// @f4 0x14030b3a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DoorLock_lambda_12bbc860_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -599,7 +599,7 @@ bool DoorLock_lambda_12bbc860_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_DoorLock_lambda_12bbc860_operator_call
 
-// @f4 0x14030b3c0
+// @f4 0x14030b3c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DoorLock_lambda_12bbc860_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -612,7 +612,7 @@ bool DoorLock_lambda_12bbc860_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_DoorLock_lambda_12bbc860_helper_func_cdecl
 
-// @f4 0x14030b490
+// @f4 0x14030b490  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_GatherKeysFunctor {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -731,7 +731,7 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_GatherKeysFunctor(GatherKeysFunct
 }
 }   // namespace ns_BSTArray_ForEach_GatherKeysFunctor
 
-// @f4 0x14030b550
+// @f4 0x14030b550  shared/misc/BGSInventoryList.h:147
 struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead() throw(); // locks for reading
@@ -777,7 +777,7 @@ void Owner::BGSInventoryList_ForEach_GatherKeysFunctor(void* argument)
     table.BSTArray_ForEach_GatherKeysFunctor(argument);
 }
 
-// @f4 0x14030b5a0
+// @f4 0x14030b5a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_2172e985 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -906,7 +906,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(Unknown& arFunc)
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_2172e985
 
-// @f4 0x14030b750
+// @f4 0x14030b750  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_TESKey_ctor {
@@ -945,7 +945,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESKey_ctor(ArrayStorage<BSScr
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14030b7c0
+// @f4 0x14030b7c0  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_ctor {
@@ -984,7 +984,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESKey_BSScrapArrayAllocator_ctor(
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x14030b830
+// @f4 0x14030b830  shared/tesforms/objects/DoorLock.cpp:523
 namespace ns_GatherKeysFunctor_ctor {
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -1038,7 +1038,7 @@ void TESKeyPtrArrayScrap::BSScrapArray_TESKey_dtor()
 }
 }   // namespace ns_BSScrapArray_TESKey_dtor
 
-// @f4 0x14030b8d0
+// @f4 0x14030b8d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1091,7 +1091,7 @@ void GatherKeysFunctor::GatherKeysFunctor_dtor()
 }
 }   // namespace ns_GatherKeysFunctor_dtor
 
-// @f4 0x14030b940
+// @f4 0x14030b940  shared/tesforms/objects/DoorLock.cpp:528
 namespace ns_GatherKeysFunctor_operator_call {
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
@@ -1141,7 +1141,7 @@ uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
 }
 }   // namespace ns_GatherKeysFunctor_operator_call
 
-// @f4 0x14030b9c0
+// @f4 0x14030b9c0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1171,7 +1171,7 @@ uint32_t BSTArray_TESKey_BSScrapArrayAllocator_Add(ScrapPointerArray* array, voi
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add
 
-// @f4 0x14030ba20
+// @f4 0x14030ba20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_AddUninitialized {
 struct TESKey;  // TESKey
 class ScrapHeap;
@@ -1190,7 +1190,7 @@ uint32_t TESKeyPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14030ba60
+// @f4 0x14030ba60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1216,7 +1216,7 @@ void NiCamera::BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Clear
 
-// @f4 0x14030bab0
+// @f4 0x14030bab0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -1237,7 +1237,7 @@ bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uin
 }
 }   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1429c2fb0
+// @f4 0x1429c2fb0  bscore/bscoremath.h:47
 extern float DEG_1_DoorLock;
 extern float real_41700000;
 extern float DEG_15_DoorLock;
@@ -1247,7 +1247,7 @@ void init_DEG_15_DoorLock()
 	DEG_15_DoorLock = real_41700000 * DEG_1_DoorLock;
 }
 
-// @f4 0x1429c2fd0
+// @f4 0x1429c2fd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DoorLock {
 extern float DEG_TO_RAD_DoorLock;
 extern float DEG_1_DoorLock;
@@ -1258,7 +1258,7 @@ void init_DEG_1_DoorLock()
 }
 }   // namespace ns_init_DEG_1_DoorLock
 
-// @f4 0x1429c2ff0
+// @f4 0x1429c2ff0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DoorLock[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1267,7 +1267,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DoorLock()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DoorLock, 0);
 }
 
-// @f4 0x1429c3000
+// @f4 0x1429c3000  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock {
 extern float fHk2BSScaleSC_DoorLock;
 extern float fBS2HkScaleSC_DoorLock;
@@ -1279,7 +1279,7 @@ float init_bhkConvert_fBS2HkScaleSC_DoorLock()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock
 
-// @f4 0x1429c3020
+// @f4 0x1429c3020  bspathfinding/MovementDefines.h:247
 extern float DEG_15_DoorLock;
 extern float fMaxAngleToConsiderForwardC_DoorLock;
 
@@ -1288,7 +1288,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DoorLock()
     fMaxAngleToConsiderForwardC_DoorLock = DEG_15_DoorLock;
 }
 
-// @f4 0x1429c3040
+// @f4 0x1429c3040  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DoorLock {
 extern float DEG_1_DoorLock;
 extern float fSmallAngleS_DoorLock;
@@ -1299,7 +1299,7 @@ void init_Movement_Constants_fSmallAngleS_DoorLock()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DoorLock
 
-// @f4 0x1429c3060
+// @f4 0x1429c3060  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DoorLock {
 extern float DEG_1_DoorLock;
 extern float fSmallAngleSpeedS_DoorLock;
@@ -1310,7 +1310,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DoorLock()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DoorLock
 
-// @f4 0x1429c3080
+// @f4 0x1429c3080  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DoorLock {
 extern "C" float fBS2HkScaleSC_DoorLock;
 extern "C" float vBS2HkScaleSC_DoorLock;
@@ -1327,7 +1327,7 @@ void init_bhkConvert_vBS2HkScaleSC_DoorLock()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DoorLock
 
-// @f4 0x1429c30b0
+// @f4 0x1429c30b0  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_DoorLock;
 extern "C" float vHk2BSScaleSC_DoorLock;
 extern "C" float vHk2BSScaleSC_m128_f32_1_DoorLock;

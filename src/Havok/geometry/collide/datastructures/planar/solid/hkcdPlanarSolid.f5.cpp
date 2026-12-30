@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f2cb50
+// @f4 0x141f2cb50  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:564
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarSolid_buildTree2D {
 // src: PC_PDB_2019 0x141f2cb50
@@ -370,7 +370,7 @@ void hkcdPlanarSolid::buildTree2D(hkcdPlanarGeometry& polySoup, hkPseudoRandomGe
 }   // namespace ns_hkcdPlanarSolid_buildTree2D
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f2e8b0
+// @f4 0x141f2e8b0  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:1194
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarSolid_classifyInsideOrBoundaryPolygons {
 // src: PC_PDB_2019 0x141f2e8b0

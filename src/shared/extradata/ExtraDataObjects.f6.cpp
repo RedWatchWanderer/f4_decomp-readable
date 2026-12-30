@@ -3,7 +3,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1400ba180
+// @f4 0x1400ba180  shared/extradata/ExtraDataObjects.cpp:1943
 namespace ns_ExtraLinkedRef_InitItem {
 class TESForm;
 class ExtraLinkedRef;
@@ -43,7 +43,7 @@ void ExtraLinkedRef::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_ExtraLinkedRef_InitItem
 
-// @f4 0x1400c96b0
+// @f4 0x1400c96b0  shared/extradata/ExtraDataObjects.cpp:1987
 namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor {
 class TESForm;
 class ExtraLinkedRef;
@@ -66,7 +66,7 @@ RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_c
 }
 }   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor
 
-// @f4 0x1400c96f0
+// @f4 0x1400c96f0  shared/extradata/ExtraDataObjects.cpp:1955
 namespace ns_ExtraDataObjects_lambda_72dbd5e1_operator_call {
 class TESFile;
 

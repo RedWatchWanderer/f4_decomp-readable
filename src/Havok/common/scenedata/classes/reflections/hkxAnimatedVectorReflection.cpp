@@ -8,7 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141ab9510
+// @f4 0x141ab9510  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:64
 namespace ns_hkxAnimatedVector_staticClass {
 extern unsigned char hkxAnimatedVectorClass[];
 
@@ -18,7 +18,7 @@ void* hkxAnimatedVector_staticClass()
 }
 }   // namespace ns_hkxAnimatedVector_staticClass
 
-// @f4 0x141ab9520
+// @f4 0x141ab9520  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:71
 extern uint8_t hkxAnimatedVector_vftable;
 
 void finishLoadedObjecthkxAnimatedVector(void* p)
@@ -29,7 +29,7 @@ void finishLoadedObjecthkxAnimatedVector(void* p)
     }
 }
 
-// @f4 0x141ab9540
+// @f4 0x141ab9540  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedVector {
 struct hkxAnimatedVector;
 
@@ -45,7 +45,7 @@ void cleanupLoadedObjecthkxAnimatedVector(hkxAnimatedVector* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedVector
 
-// @f4 0x141ab9550
+// @f4 0x141ab9550  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:81
 namespace ns_getVtablehkxAnimatedVector {
 extern unsigned char hkxAnimatedVector_vftable[];
 
@@ -55,7 +55,7 @@ void* getVtablehkxAnimatedVector()
 }
 }   // namespace ns_getVtablehkxAnimatedVector
 
-// @f4 0x141ab9560
+// @f4 0x141ab9560  Havok/common/scenedata/attributes/hkxAnimatedVector.h:27
 namespace ns_hkxAnimatedVector_ctor {
 struct hkxAnimatedVector;
 
@@ -114,7 +114,7 @@ void hkxAnimatedVector_dtor(hkxAnimatedVector* buffer)
 }
 }   // namespace ns_hkxAnimatedVector_dtor
 
-// @f4 0x141ab95e0
+// @f4 0x141ab95e0  Havok/common/scenedata/attributes/hkxAnimatedVector.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -200,7 +200,7 @@ hkxAnimatedVector* hkxAnimatedVector_scalar_deleting_dtor(hkxAnimatedVector* apA
 }
 }   // namespace ns_hkxAnimatedVector_scalar_deleting_dtor
 
-// @f4 0x142aeabd0
+// @f4 0x142aeabd0  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:61
 namespace ns_init_hkxAnimatedVectorClass {
 extern unsigned char hkxAnimatedVectorClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -214,7 +214,7 @@ void init_hkxAnimatedVectorClass()
 }
 }   // namespace ns_init_hkxAnimatedVectorClass
 
-// @f4 0x142aeac40
+// @f4 0x142aeac40  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:44
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedVectorClass_Members_1_m_enum;
 
@@ -223,7 +223,7 @@ void init_hkxAnimatedVectorClass_Members()
     hkxAnimatedVectorClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
 
-// @f4 0x142aeac50
+// @f4 0x142aeac50  Havok/common/scenedata/classes/reflections/hkxAnimatedVectorReflection.cpp:103
 namespace ns_init_hkxAnimatedVectorTypeInfo {
 
 extern uint64_t hkxAnimatedVectorTypeInfo_m_size;

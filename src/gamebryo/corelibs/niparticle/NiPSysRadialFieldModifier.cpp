@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 
-// @f4 0x141c771a0
+// @f4 0x141c771a0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:250
 namespace ns_NiPSysRadialFieldModifier_LoadBinary {
 // NiPSysRadialFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, then the radial type.
@@ -50,7 +50,7 @@ void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStr
 }
 }   // namespace ns_NiPSysRadialFieldModifier_LoadBinary
 
-// @f4 0x141c771f0
+// @f4 0x141c771f0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:257
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysRadialFieldModifier_LinkObject(void)
@@ -59,7 +59,7 @@ void NiPSysRadialFieldModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c77200
+// @f4 0x141c77200  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:262
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysRadialFieldModifier_RegisterStreamables(void)
@@ -68,7 +68,7 @@ void NiPSysRadialFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c77210
+// @f4 0x141c77210  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:267
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -105,7 +105,7 @@ void Record::NiPSysRadialFieldModifier_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x141c77260
+// @f4 0x141c77260  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:274
 // NiPSysRadialFieldModifier::IsEqual (vtable slot 31): equal when the base
 // field-modifier data matches.
 
@@ -120,7 +120,7 @@ bool NiPSysRadialFieldModifier_IsEqual(NiPSysRadialFieldModifier* self, NiPSysRa
 	return true;
 }
 
-// @f4 0x141c77760
+// @f4 0x141c77760  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:220
 namespace ns_NiPSysRadialFieldModifier_ProcessClone {
 // NiPSysRadialFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -193,7 +193,7 @@ void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiC
 }
 }   // namespace ns_NiPSysRadialFieldModifier_ProcessClone
 
-// @f4 0x141c77870
+// @f4 0x141c77870  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:35
 namespace ns_NiPSysRadialFieldModifier_ctor {
 // The constructor of NiPSysRadialFieldModifier: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
@@ -232,7 +232,7 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
 }
 }   // namespace ns_NiPSysRadialFieldModifier_ctor
 
-// @f4 0x141c77b70
+// @f4 0x141c77b70  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:247
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysRadialFieldModifier_CreateObject();
 
@@ -263,7 +263,7 @@ void* NiPSysRadialFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c77bf0
+// @f4 0x141c77bf0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.h:28
 namespace ns_NiPSysRadialFieldModifier_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysRadialFieldModifier_ms_RTTI;
@@ -280,7 +280,7 @@ const NiRTTI* NiPSysRadialFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysRadialFieldModifier_GetRTTI
 
-// @f4 0x141c77c00
+// @f4 0x141c77c00  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.inl:21
 struct Cls {
     uint8_t unk00[0x50];
     float value;
@@ -304,7 +304,7 @@ extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float v)
     }
 }
 
-// @f4 0x142af3b70
+// @f4 0x142af3b70  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysRadialFieldModifier_ms_RTTI;

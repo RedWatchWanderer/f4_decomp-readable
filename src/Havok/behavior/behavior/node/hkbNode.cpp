@@ -7,7 +7,7 @@
 #include "types/hkbBindableCollector.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x1418bb520
+// @f4 0x1418bb520  Havok/behavior/behavior/node/hkbNode.cpp:21
 namespace ns_hkbNode_ctor_hkbNodeType {
 // addr: 0x1418bb520
 // src: reasoned constructor sequence
@@ -71,7 +71,7 @@ hkbNode::hkbNode(int nodeType)
 }
 }   // namespace ns_hkbNode_ctor_hkbNodeType
 
-// @f4 0x1418bb680
+// @f4 0x1418bb680  Havok/behavior/behavior/node/hkbNode.cpp:52
 struct Object;
 
 struct Object
@@ -86,7 +86,7 @@ bool hkbNode_isValid(Object* apArg1)
     return (apArg1->m43 != 0);
 }
 
-// @f4 0x1418bb690
+// @f4 0x1418bb690  Havok/behavior/behavior/node/hkbNode.cpp:57
 class hkbBehaviorGraph;
 
 struct hkTypeInfoRegistryLike {
@@ -156,7 +156,7 @@ hkbNode *hkbNode::cloneNode(hkbBehaviorGraph &rootBehavior) const
   return clone;
 }
 
-// @f4 0x1418bb7b0
+// @f4 0x1418bb7b0  Havok/behavior/behavior/node/hkbNode.cpp:145
 struct Obj
 {
     void* hkbNode_createInternalState();
@@ -167,7 +167,7 @@ void* Obj::hkbNode_createInternalState()
     return 0;
 }
 
-// @f4 0x1418bb7c0
+// @f4 0x1418bb7c0  Havok/behavior/behavior/node/hkbNode.cpp:150
 extern void *hkbNode_BoundVariablesCollector_vftable;
 
 struct CollectorContext
@@ -213,7 +213,7 @@ void hkbNode_getActiveVariables(BehaviorNode *node, void *target)
     node->unkb0(target);
 }
 
-// @f4 0x1418bb810
+// @f4 0x1418bb810  Havok/behavior/behavior/node/hkbNode.cpp:161
 namespace ns_hkbNode_BoundVariablesCollector_collectBindable {
 // The interface of a Havok memory allocator.
 class hkMemoryAllocator {
@@ -286,7 +286,7 @@ void hkbNode::BoundVariablesCollector::collectBindable(hkbBindable* bindable)
 }
 }   // namespace ns_hkbNode_BoundVariablesCollector_collectBindable
 
-// @f4 0x1418bb890
+// @f4 0x1418bb890  Havok/behavior/behavior/node/hkbNode.cpp:44
 namespace ns_hkbNode_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418bb890 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -329,7 +329,7 @@ hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbNode_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418bb8e0
+// @f4 0x1418bb8e0  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_void {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -345,7 +345,7 @@ void hkAllocateChunk_void(uint32_t numberOfObjects)
 }
 }   // namespace ns_hkAllocateChunk_void
 
-// @f4 0x1418bb9a0
+// @f4 0x1418bb9a0  Havok/behavior/behavior/node/hkbNode.h:423
 namespace ns_hkbNode_BoundVariablesCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

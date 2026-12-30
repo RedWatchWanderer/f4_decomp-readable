@@ -15,7 +15,7 @@
 #include "types/DisplayFatigueWarningEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a349e0
+// @f4 0x140a349e0  game/interface/hud/HUDFatigueWarning.cpp:32
 namespace ns_HUDFatigueWarning_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -261,7 +261,7 @@ HUDFatigueWarning::HUDFatigueWarning(const Scaleform::GFx::Value& arFlashObject,
 }
 }   // namespace ns_HUDFatigueWarning_ctor
 
-// @f4 0x140a356b0
+// @f4 0x140a356b0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -331,7 +331,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent
 
-// @f4 0x140a35760
+// @f4 0x140a35760  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -507,7 +507,7 @@ void HUDFatigueWarning_dtor(HUDFatigueWarning* self)
 }
 }   // namespace ns_HUDFatigueWarning_dtor
 
-// @f4 0x142a7a3e0
+// @f4 0x142a7a3e0  game/interface/hud/HUDFatigueWarning.cpp:23
 namespace ns_init_uFatigueWarningDisplayDurationMS {
 // src: PC_PDB_2019 0x142a7a3e0: uFatigueWarningDisplayDurationMS. One definition, two functions: its dynamic initializer 0x142a7a3e0 and its atexit
 // destructor 0x142bc8cd0.

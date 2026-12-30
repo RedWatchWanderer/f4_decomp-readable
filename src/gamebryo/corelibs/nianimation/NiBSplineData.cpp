@@ -13,7 +13,7 @@
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c35240
+// @f4 0x141c35240  gamebryo/corelibs/nianimation/NiBSplineData.cpp:210
 namespace ns_NiBSplineData_LoadBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
@@ -54,7 +54,7 @@ void NiBSplineData_LoadBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_NiBSplineData_LoadBinary
 
-// @f4 0x141c35320
+// @f4 0x141c35320  gamebryo/corelibs/nianimation/NiBSplineData.cpp:231
 void NiObject_LinkObject();
 
 void NiBSplineData_LinkObject(void)
@@ -63,7 +63,7 @@ void NiBSplineData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c35330
+// @f4 0x141c35330  gamebryo/corelibs/nianimation/NiBSplineData.cpp:236
 void NiObject_RegisterStreamables();
 
 void NiBSplineData_RegisterStreamables(void)
@@ -72,7 +72,7 @@ void NiBSplineData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c35340
+// @f4 0x141c35340  gamebryo/corelibs/nianimation/NiBSplineData.cpp:241
 namespace ns_NiBSplineData_SaveBinary {
 // src: PC_PDB_2019 0x141c35340
 
@@ -134,7 +134,7 @@ void NiBSplineData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBSplineData_SaveBinary
 
-// @f4 0x141c35410
+// @f4 0x141c35410  gamebryo/corelibs/nianimation/NiBSplineData.cpp:259
 namespace ns_NiBSplineData_IsEqual {
 // src: RTTI (.?AVNiBSplineData@@); compared fields from this function
 class NiBSplineData {
@@ -168,7 +168,7 @@ bool IsEqual(NiBSplineData* object, NiBSplineData* pkObject)
 }
 }   // namespace ns_NiBSplineData_IsEqual
 
-// @f4 0x141c35520
+// @f4 0x141c35520  gamebryo/corelibs/nianimation/NiBSplineData.cpp:27
 namespace ns_NiBSplineData_ctor {
 struct NiBSplineData
 {
@@ -192,7 +192,7 @@ NiBSplineData* NiBSplineData_ctor(NiBSplineData* apThis)
 }
 }   // namespace ns_NiBSplineData_ctor
 
-// @f4 0x141c35560
+// @f4 0x141c35560  gamebryo/corelibs/nianimation/NiBSplineData.cpp:31
 namespace ns_NiBSplineData_dtor {
 extern "C" void* NiBSplineData_vftable;
 extern "C" void* NiRefObject_vftable;
@@ -216,7 +216,7 @@ extern "C" void NiBSplineData_dtor(NiBSplineData* self)
 }
 }   // namespace ns_NiBSplineData_dtor
 
-// @f4 0x141c355b0
+// @f4 0x141c355b0  gamebryo/corelibs/nianimation/NiBSplineData.cpp:39
 namespace ns_NiBSplineData_InsertControlPoints {
 extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -252,7 +252,7 @@ extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const
 }
 }   // namespace ns_NiBSplineData_InsertControlPoints
 
-// @f4 0x141c35670
+// @f4 0x141c35670  gamebryo/corelibs/nianimation/NiBSplineData.cpp:77
 namespace ns_NiBSplineData_InsertAndCompactControlPoints {
 // Converted block returned by value: the 16-bit data plus two float extents.
 struct ConvertedBlock
@@ -301,7 +301,7 @@ unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const vo
 }
 }   // namespace ns_NiBSplineData_InsertAndCompactControlPoints
 
-// @f4 0x141c357c0
+// @f4 0x141c357c0  gamebryo/corelibs/nianimation/NiBSplineData.cpp:142
 namespace ns_NiBSplineData_GetValueDegree3 {
 // Cubic B-spline basis: the weights of the four control points around one time.
 class CubicSplineBasis
@@ -350,7 +350,7 @@ void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int dime
 }
 }   // namespace ns_NiBSplineData_GetValueDegree3
 
-// @f4 0x141c359d0
+// @f4 0x141c359d0  gamebryo/corelibs/nianimation/NiBSplineData.cpp:170
 namespace ns_NiBSplineData_GetCompactedValueDegree3 {
 // src: Gamebryo 2.6 CoreLibs/NiAnimation/NiBSplineData.cpp:166, NiBSplineBasis.inl:162
 // src: PC_PDB_2019 0x141c359d0 (NiBSplineData::GetCompactedValueDegree3)
@@ -612,7 +612,7 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }
 }   // namespace ns_NiBSplineData_GetCompactedValueDegree3
 
-// @f4 0x141c35c50
+// @f4 0x141c35c50  gamebryo/corelibs/nianimation/NiBSplineData.cpp:206
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBSplineData_CreateObject();
 
@@ -622,7 +622,7 @@ void CreateNS_NiBSplineData_Create(void)
     return;
 }
 
-// @f4 0x141c35c60
+// @f4 0x141c35c60  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_short_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -678,7 +678,7 @@ void NiStreamLoadBinary<short>(NiStream& stream, short* values, uint32_t count)
 }
 }   // namespace ns_NiStreamLoadBinary_short_uint
 
-// @f4 0x141c35c90
+// @f4 0x141c35c90  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_short_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -785,7 +785,7 @@ NiBSplineData* NiBSplineData::NiBSplineData_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_NiBSplineData_scalar_deleting_dtor
 
-// @f4 0x141c35d40
+// @f4 0x141c35d40  gamebryo/corelibs/nianimation/nibsplinebasis.inl:166
 namespace ns_NiBSplineBasis_float_3_Compute {
 struct CubicSplineBasis
 {
@@ -933,7 +933,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
 }
 }   // namespace ns_NiBSplineBasis_float_3_Compute
 
-// @f4 0x141c362f0
+// @f4 0x141c362f0  gamebryo/corelibs/nianimation/NiBSplineData.h:43
 namespace ns_NiBSplineData_GetRTTI {
 extern const NiRTTI NiBSplineData_ms_RTTI;
 
@@ -949,7 +949,7 @@ const NiRTTI* NiBSplineData::GetRTTI() const
 }
 }   // namespace ns_NiBSplineData_GetRTTI
 
-// @f4 0x141c36300
+// @f4 0x141c36300  gamebryo/corelibs/nianimation/nibsplinebasis.inl:135
 struct Floats
 {
     float pad;
@@ -963,7 +963,7 @@ float Floats::NiBSplineBasis_float_3_GetValue(int i) const
     return values[i];
 }
 
-// @f4 0x142af15f0
+// @f4 0x142af15f0  gamebryo/corelibs/nianimation/NiBSplineData.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineData_ms_RTTI;

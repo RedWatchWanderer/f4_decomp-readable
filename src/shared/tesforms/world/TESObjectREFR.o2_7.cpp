@@ -5,7 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x140410140
+// @f4 0x140410140  shared/tesforms/world/TESObjectREFR.cpp:14512
 class TESForm
 {
 public:

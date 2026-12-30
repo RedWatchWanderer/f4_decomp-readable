@@ -26,7 +26,7 @@
 #include "types/BaseExtraList.h"
 #include "types/TESContainer.h"
 
-// @f4 0x14057a030
+// @f4 0x14057a030  shared/tesforms/character/BGSRefAlias.cpp:165
 namespace ns_BGSRefAlias_dtor {
 // BGSRefAlias destructor: frees the owned fill data, removes this alias from the global alias maps (deleting the
 // mapped values), then runs the base alias destructor.  src: RTTI (vtables of BGSRefAlias and BGSBaseAlias)
@@ -495,7 +495,7 @@ BGSRefAlias::~BGSRefAlias()
 }
 }   // namespace ns_BGSRefAlias_dtor
 
-// @f4 0x14057b100
+// @f4 0x14057b100  shared/tesforms/character/BGSRefAlias.cpp:251
 namespace ns_BGSRefAlias_ApplyToRef {
 // src: PDB 1.10.155
 class TESQuest;
@@ -822,7 +822,7 @@ void BGSRefAlias::ApplyToRef(RefHandle ahRef, bool abRecalc) const {
 }
 }   // namespace ns_BGSRefAlias_ApplyToRef
 
-// @f4 0x14057b600
+// @f4 0x14057b600  shared/tesforms/character/BGSRefAlias.cpp:370
 #pragma push_macro("AllDisplayNamesMap")
 #pragma push_macro("AllFactionArraysMap")
 #pragma push_macro("AllSpellArraysMap")

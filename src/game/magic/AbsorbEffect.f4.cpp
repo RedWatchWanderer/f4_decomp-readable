@@ -12,7 +12,7 @@
 #include "MagicTarget.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140c4ca20
+// @f4 0x140c4ca20  game/magic/AbsorbEffect.cpp:74
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

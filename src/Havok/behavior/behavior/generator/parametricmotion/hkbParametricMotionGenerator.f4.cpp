@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 
-// @f4 0x1419b11b0
+// @f4 0x1419b11b0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:66
 namespace ns_hkbParametricMotionGenerator_dtor {
 // src: PC_PDB_2019 0x1419b11b0
 
@@ -84,7 +84,7 @@ hkbParametricMotionGenerator::~hkbParametricMotionGenerator() {
 }
 }   // namespace ns_hkbParametricMotionGenerator_dtor
 
-// @f4 0x1419b1520
+// @f4 0x1419b1520  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:248
 namespace ns_hkbParametricMotionGenerator_precompute {
 class hkbCharacter;
 
@@ -243,7 +243,7 @@ void hkbParametricMotionGenerator::precompute(const hkbContext &context) {
 }
 }   // namespace ns_hkbParametricMotionGenerator_precompute
 
-// @f4 0x1419b18a0
+// @f4 0x1419b18a0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:71
 namespace ns_hkbParametricMotionGenerator_copyNode {
 class hkbGenerator : public hkReferencedObject {};
 class hkbBlenderGenerator;

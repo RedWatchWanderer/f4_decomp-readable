@@ -16,7 +16,7 @@
 #include "BSTArray.h"
 #include "shared/RefStub.h"
 
-// @f4 0x141b0a550
+// @f4 0x141b0a550  bscompanion/BSByteBuffer.cpp:31
 namespace ns_BSByteBuffer_ctor {
 extern "C" void* BSByteBuffer_vftable;
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
@@ -51,7 +51,7 @@ extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t aCapacit
 }
 }   // namespace ns_BSByteBuffer_ctor
 
-// @f4 0x141b0a5e0
+// @f4 0x141b0a5e0  bscompanion/BSByteBuffer.cpp:37
 // A byte buffer: a vtable word, an inline subobject at +0x08 and the heap block
 // that backs the bytes at +0x18.  src: RTTI (class key ??_7BSByteBuffer@@6B@)
 struct BSByteBuffer
@@ -83,7 +83,7 @@ BSByteBuffer::~BSByteBuffer()
     BSFixedString_dtor(this->subobject08);
 }
 
-// @f4 0x141b0a730
+// @f4 0x141b0a730  bscompanion/BSByteBuffer.cpp:74
 uint64_t BSByteBuffer_HandleExpansion(uint64_t, uint64_t);
 
 uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
@@ -98,13 +98,13 @@ uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
     return callResult2;
 }
 
-// @f4 0x141b0a790
+// @f4 0x141b0a790  bscompanion/BSByteBuffer.cpp:85
 void BSByteBuffer_Clear(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
 }
 
-// @f4 0x141b0a7a0
+// @f4 0x141b0a7a0  bscompanion/BSByteBuffer.cpp:93
 uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -112,7 +112,7 @@ uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize
     return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1)));
 }
 
-// @f4 0x141b0a880
+// @f4 0x141b0a880  bscompanion/BSByteBuffer.cpp:117
 namespace ns_BSByteBuffer_ExpandBy {
 struct BSByteBuffer;
 
@@ -160,7 +160,7 @@ void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 }
 }   // namespace ns_BSByteBuffer_ExpandBy
 
-// @f4 0x141b0a970
+// @f4 0x141b0a970  VC/functional:516
 namespace ns_std_Func_class_dtor_uchar_uint64 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -193,7 +193,7 @@ void std_Func_class_dtor_uchar_uint64(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_uchar_uint64
 
-// @f4 0x141b0a9a0
+// @f4 0x141b0a9a0  VC/functional:637
 struct ObjectStub
 {
     void *unk00;
@@ -220,7 +220,7 @@ void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_i
     }
 }
 
-// @f4 0x141b0a9f0
+// @f4 0x141b0a9f0  VC/functional:516
 // Invokes the stored callable with the two values.
 // src: reasoned name
 void std_Func_class_operator_call_uchar_uint64(std::function<void(void* const&, void* const&)>* handler,
@@ -270,7 +270,7 @@ BSByteBuffer* BSByteBuffer_scalar_deleting_dtor(BSByteBuffer* apArg1, int apArg2
 }
 }   // namespace ns_BSByteBuffer_scalar_deleting_dtor
 
-// @f4 0x141b0ab00
+// @f4 0x141b0ab00  VC/functional:516
 namespace ns_std_Func_class_Tidy_uchar_uint64 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -303,7 +303,7 @@ void std_Func_class_Tidy_uchar_uint64(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_Tidy_uchar_uint64
 
-// @f4 0x142aec7d0
+// @f4 0x142aec7d0  bscompanion/BSByteBuffer.cpp:19
 namespace ns_init_BSByteBuffer_DEFAULT_NAME {
 class BSFixedString;
 

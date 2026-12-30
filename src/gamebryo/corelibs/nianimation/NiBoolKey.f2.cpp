@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c4d1d0
+// @f4 0x141c4d1d0  gamebryo/corelibs/nianimation/NiBoolKey.cpp:44
 // src: PC_PDB_2019 0x141c4d1d0
 
 class NiAnimationKey {

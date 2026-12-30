@@ -13,7 +13,7 @@
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpTyremarksWheel.h"
 
-// @f4 0x141f94670
+// @f4 0x141f94670  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:35
 namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo {
 // src: PC_PDB_2019 0x141f94670
 //
@@ -37,7 +37,7 @@ hknpTyremarkPoint::hknpTyremarkPoint()
 }
 }   // namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo
 
-// @f4 0x141f94690
+// @f4 0x141f94690  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:49
 // Pathing movement parameter block (RTTI: MovementParameters).
 class MovementParameters {
 public:
@@ -56,7 +56,7 @@ float MovementParameters::hknpTyremarkPoint_getTyremarkStrength() {
     return fMaxSpeed;
 }
 
-// @f4 0x141f946a0
+// @f4 0x141f946a0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:15
 // hknpTyremarksWheel: refcounted tyre-mark container.  src: PC_PDB_2019 0x141f946a0
 struct Wheel {
     void* volatile vptr;             // +0x00
@@ -81,7 +81,7 @@ Wheel* hknpTyremarksWheel_ctor_hknpTyremarksInfo(Wheel* self)
     return self;
 }
 
-// @f4 0x141f946d0
+// @f4 0x141f946d0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:22
 namespace ns_hknpTyremarksWheel_setNumPoints {
 class hkMemoryAllocator;
 
@@ -144,7 +144,7 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
 }
 }   // namespace ns_hknpTyremarksWheel_setNumPoints
 
-// @f4 0x141f94760
+// @f4 0x141f94760  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:54
 namespace ns_hknpTyremarksWheel_addTyremarkPoint {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -187,7 +187,7 @@ void hknpTyremarksWheel::addTyremarkPoint(hknpTyremarkPoint& point)
 }
 }   // namespace ns_hknpTyremarksWheel_addTyremarkPoint
 
-// @f4 0x141f947d0
+// @f4 0x141f947d0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:41
 namespace ns_hknpTyremarksWheel_getTyremarkPoint {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -212,7 +212,7 @@ const hknpTyremarkPoint& hknpTyremarksWheel::getTyremarkPoint(int point) const
 }
 }   // namespace ns_hknpTyremarksWheel_getTyremarkPoint
 
-// @f4 0x141f94cb0
+// @f4 0x141f94cb0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:170
 class hknpVehicleInstance;
 
 struct hknpTyremarkPoint
@@ -245,7 +245,7 @@ void hknpTyremarksInfo::getWheelTyremarksStrips(const hknpVehicleInstance* vehic
     }
 }
 
-// @f4 0x141f94e10
+// @f4 0x141f94e10  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:58
 namespace ns_hknpTyremarksWheel_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -275,7 +275,7 @@ void hknpTyremarksWheel_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpTyremarksWheel_operator_new
 
-// @f4 0x141f94ec0
+// @f4 0x141f94ec0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -312,7 +312,7 @@ void hkArrayBase_hknpTyremarkPoint_pushBack(EntryArray* array, hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack
 
-// @f4 0x141f94f20
+// @f4 0x141f94f20  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -340,7 +340,7 @@ HashSlot* hkArrayBase_hknpTyremarksWheel_reserve(HashTable* table, HashSlot* slo
     return slot;
 }
 
-// @f4 0x141f94f70
+// @f4 0x141f94f70  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpTyremarksWheel_setSize {
 struct Elem {
     uint8_t unk00[8];
@@ -367,7 +367,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpTyremarksWheel_setSize
 
-// @f4 0x141f94fd0
+// @f4 0x141f94fd0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.inl:15
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_getChassisMotion {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -392,7 +392,7 @@ const hknpMotion& hknpVehicleInstance::getChassisMotion() const {return world->g
 }   // namespace ns_hknpVehicleInstance_getChassisMotion
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f95060
+// @f4 0x141f95060  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.inl:10
 struct Object;
 struct Object2;
 
@@ -425,7 +425,7 @@ void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
     return value3;
 }
 
-// @f4 0x141f950c0
+// @f4 0x141f950c0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
@@ -462,7 +462,7 @@ void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(EntryArray* arr
 }
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141f95120
+// @f4 0x141f95120  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -12,10 +12,10 @@
 #include "shared/Sink.h"
 #include "shared/TESLeveledList.h"
 
-// @f4 0x1413f2200
+// @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1413f2210
+// @f4 0x1413f2210  shared/formcomponents/TESLeveledList.h:263
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, char* apForm)
 {
@@ -26,7 +26,7 @@ uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, ch
     return value4;
 }
 
-// @f4 0x1413f2230
+// @f4 0x1413f2230  game/script/bindings/BGSTESLevCharacterBindings.cpp:27
 namespace ns_GameScript_mem_LeveledActor_AddForm {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -157,7 +157,7 @@ void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int aui
 }
 }   // namespace ns_GameScript_mem_LeveledActor_AddForm
 
-// @f4 0x1413f2330
+// @f4 0x1413f2330  game/script/bindings/BGSTESLevCharacterBindings.cpp:43
 struct Holder {
     Sink* sink;
 };
@@ -168,7 +168,7 @@ void GameScript_BindTESLevCharacterTypeToScript(Holder* holder)
     holder->sink->Report(46, "LeveledActor");
 }
 
-// @f4 0x1413f24c0
+// @f4 0x1413f24c0  game/script/bindings/BGSTESLevCharacterBindings.cpp:53
 #pragma push_macro("F4_LEVELED_LIST_DECL")
 #ifndef F4_LEVELED_LIST_DECL
 #define F4_LEVELED_LIST_DECL
@@ -181,7 +181,7 @@ void GameScript_BindTESLevCharacterToScript_mem_LeveledActor_Revert_LeveledActor
 }
 #pragma pop_macro("F4_LEVELED_LIST_DECL")
 
-// @f4 0x1413f24d0
+// @f4 0x1413f24d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -274,7 +274,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1
     return apArg1;
 }
 
-// @f4 0x1413f2750
+// @f4 0x1413f2750  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -361,7 +361,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter(ItemSource* a
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevCharacter
 
-// @f4 0x1413f2830
+// @f4 0x1413f2830  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -449,7 +449,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter(ItemSource* a
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter
 
-// @f4 0x1413f2930
+// @f4 0x1413f2930  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESLevCharacter_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -485,7 +485,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevCharacter_ExtractFromVariable
 
-// @f4 0x1413f29f0
+// @f4 0x1413f29f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub {
 class BSFile;
 class TESFile {
@@ -504,7 +504,7 @@ bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub
 
-// @f4 0x1413f2a00
+// @f4 0x1413f2a00  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter {
 class BSFile;
 class TESFile {
@@ -523,7 +523,7 @@ bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter
 
-// @f4 0x1413f2a10
+// @f4 0x1413f2a10  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESLevCharacter_IsValid();
@@ -536,7 +536,7 @@ bool NiObject::BSScript_SelfTraits_TESLevCharacter_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f2a20
+// @f4 0x1413f2a20  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_MarshallAndDispatch {
 class TESLevCharacter;
 
@@ -603,7 +603,7 @@ template bool NativeFunction0<TESLevCharacter, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_MarshallAndDispatch
 
-// @f4 0x1413f2a80
+// @f4 0x1413f2a80  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevCharacter {
 class TESForm;
 class TESLevCharacter;
@@ -682,7 +682,7 @@ bool BSScript::NativeFunction2<TESLevCharacter, void, TESForm*, unsigned int>::M
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevCharacter
 
-// @f4 0x1413f2b70
+// @f4 0x1413f2b70  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESLevCharacter_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -712,7 +712,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESLevCharacter_TypeMatches
 
-// @f4 0x142adade0
+// @f4 0x142adade0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings {
 class BSFixedString;
 
@@ -728,7 +728,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESLevCharacterBindings
 
-// @f4 0x142adae10
+// @f4 0x142adae10  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevCharacterBindings[];
@@ -743,7 +743,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevCharacterBindings
 
-// @f4 0x142adae40
+// @f4 0x142adae40  bsscript/bsscriptconstants.h:45
 extern const char str_self[];       // "self"
 extern unsigned char sSelfVarNameC_BGSTESLevCharacterBindings[];    // sSelfVarNameC
 
@@ -757,7 +757,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings()   // src
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESLevCharacterBindings);
 }
 
-// @f4 0x142adae70
+// @f4 0x142adae70  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings {
 class BSFixedString;
 
@@ -773,7 +773,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESLevCharacterBindings
 
-// @f4 0x142adaea0
+// @f4 0x142adaea0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings[];
@@ -788,7 +788,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBind
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevCharacterBindings
 
-// @f4 0x142adaed0
+// @f4 0x142adaed0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESLevCharacterBindings {
 class BSFixedString;
 

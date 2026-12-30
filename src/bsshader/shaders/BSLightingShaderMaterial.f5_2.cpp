@@ -41,7 +41,7 @@
 #include "types/BSLightingShaderMaterialEnvmap.h"
 #include "types/BSLightingShaderMaterialBase.h"
 
-// @f4 0x142826350
+// @f4 0x142826350  bsshader/shaders/BSLightingShaderMaterial.cpp:292
 // Copies the wetness control values from the root material named by a shader property when they are still at
 // their unset value, then lets this material receive the root values it uses.
 // src: PC_PDB_2019 0x142826350

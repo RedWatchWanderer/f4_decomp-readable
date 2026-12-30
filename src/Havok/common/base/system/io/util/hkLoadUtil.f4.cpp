@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141a82420
+// @f4 0x141a82420  Havok/common/base/system/io/util/hkLoadUtil.cpp:37
 namespace ns_hkLoadUtil_toArray_hkArrayBase {
 class hkSeekableStreamReader;
 
@@ -169,7 +169,7 @@ bool hkLoadUtil::toArray(hkArrayBase<char>& out, hkMemoryAllocator& mem)
 }
 }   // namespace ns_hkLoadUtil_toArray_hkArrayBase
 
-// @f4 0x141a82710
+// @f4 0x141a82710  Havok/common/base/system/io/util/hkLoadUtil.cpp:139
 namespace ns_hkLoadUtil_toAllocation {
 class hkMemoryAllocator
 {
@@ -253,7 +253,7 @@ void* hkLoadUtil::toAllocation(int* sizeOut, hkMemoryAllocator& mem)
 }
 }   // namespace ns_hkLoadUtil_toAllocation
 
-// @f4 0x141a828e0
+// @f4 0x141a828e0  Havok/common/base/system/io/util/hkLoadUtil.cpp:173
 namespace ns_hkLoadUtil_toString_char {
 // src: PC_PDB_2019 0x141a828e0
 

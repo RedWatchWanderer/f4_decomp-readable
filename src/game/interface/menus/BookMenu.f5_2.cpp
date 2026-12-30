@@ -29,7 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x141257b90
+// @f4 0x141257b90  game/interface/menus/BookMenu.cpp:336
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

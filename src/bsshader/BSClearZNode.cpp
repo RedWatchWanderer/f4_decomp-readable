@@ -4,14 +4,14 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x14289a480
+// @f4 0x14289a480  bsshader/BSClearZNode.cpp:48
 namespace ns_BSClearZNode_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 extern void* BSClearZNode_vftable[];struct Clone;struct BSClearZNode{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;bool flag140,flag141;unsigned short field142;float value144,value148;void NiNode_ctor(unsigned);void NiNode_CopyMembers(BSClearZNode*,Clone*);BSClearZNode* BSClearZNode_CreateClone(Clone&);};
 BSClearZNode* BSClearZNode::BSClearZNode_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSClearZNode* result=(BSClearZNode*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x150,16,true);if(result){result->NiNode_ctor(0);result->vtable=BSClearZNode_vftable;result->flag140=false;result->flag141=false;result->value148=100.0f;result->value144=283840.0f;}else result=0;NiNode_CopyMembers(result,&arCloneData);return result;}
 }   // namespace ns_BSClearZNode_CreateClone
 
-// @f4 0x14289a540
+// @f4 0x14289a540  bsshader/BSClearZNode.cpp:25
 // Layout stand-in for the NiNode base subobject; its real members are supplied by the engine headers.
 class NiNode {
 public:
@@ -118,7 +118,7 @@ void* BSClearZNode_scalar_deleting_dtor(BSClearZNode* apArg1, int apArg2)
 }
 }   // namespace ns_BSClearZNode_scalar_deleting_dtor
 
-// @f4 0x14289a640
+// @f4 0x14289a640  bsshader/BSClearZNode.h:31
 namespace ns_BSClearZNode_GetRTTI {
 class NiRTTI;
 class BSClearZNode;
@@ -131,7 +131,7 @@ const NiRTTI* BSClearZNode_GetRTTI(const BSClearZNode*)
 }
 }   // namespace ns_BSClearZNode_GetRTTI
 
-// @f4 0x142b4f4e0
+// @f4 0x142b4f4e0  bsshader/BSClearZNode.cpp:18
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSClearZNode_ms_RTTI;

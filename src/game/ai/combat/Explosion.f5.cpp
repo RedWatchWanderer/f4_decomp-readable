@@ -27,7 +27,7 @@
 #include "Setting.h"
 #include "shared/BGSPreloadable.h"
 
-// @f4 0x140faa9c0
+// @f4 0x140faa9c0  game/ai/combat/Explosion.cpp:426
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1150,7 +1150,7 @@ static_assert(offsetof(hknpCollisionResult::BodyInfo, shapeUserData) == 16,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x140fb1090
+// @f4 0x140fb1090  game/ai/combat/Explosion.cpp:2040
 namespace ns_Explosion_AddLimbTarget {
 class ActorValueInfo;
 class TESObjectREFR;

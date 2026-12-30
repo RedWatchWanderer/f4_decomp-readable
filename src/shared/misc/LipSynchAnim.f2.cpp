@@ -4,7 +4,7 @@
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
 
-// @f4 0x1401d51f0
+// @f4 0x1401d51f0  shared/misc/LipSynchAnim.cpp:326
 namespace ns_LipSynchUtility_UpdateOldModifier {
 
 struct ModifierTranslation { float values[54]; };
@@ -33,7 +33,7 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 }
 }   // namespace ns_LipSynchUtility_UpdateOldModifier
 
-// @f4 0x1401d5ba0
+// @f4 0x1401d5ba0  shared/misc/LipSynchAnim.cpp:1586
 
 namespace LipSynchUtility {
 void TranslateFrameFromOldLipToNewMorphs(const float* apSource, float* apDest, unsigned int auiNumChannels, SEX aeSex);

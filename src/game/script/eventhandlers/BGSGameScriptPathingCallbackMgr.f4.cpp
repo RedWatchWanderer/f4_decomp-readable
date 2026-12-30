@@ -17,7 +17,7 @@
 #include "shared/SmartPtr.h"
 #include "shared/RefObj.h"
 
-// @f4 0x14133fb80
+// @f4 0x14133fb80  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:69
 namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent {
 namespace BSScript
 {
@@ -163,7 +163,7 @@ void LatentPathingCallback::ResumeLatent(bool abResult) const
 }
 }   // namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent
 
-// @f4 0x14133fd50
+// @f4 0x14133fd50  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:104
 namespace ns_GameScript_PathingCallbackMgr_ctor {
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
 // header does not declare yet; this member type does the same.
@@ -279,7 +279,7 @@ PathingCallbackMgr::PathingCallbackMgr()
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_ctor
 
-// @f4 0x14133fe70
+// @f4 0x14133fe70  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:126
 namespace ns_GameScript_PathingCallbackMgr_AddLatent {
 struct IVirtualMachine {
     virtual void* Release(unsigned int flags);
@@ -350,7 +350,7 @@ bool PathingCallbackMgr::AddLatent(unsigned int auiUniqueID, IVirtualMachine* vm
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_AddLatent
 
-// @f4 0x141340230
+// @f4 0x141340230  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:159
 namespace ns_GameScript_PathingCallbackMgr_LoadGame {
 
 template <class T0, class T1, template <class, class> class T2>
@@ -644,7 +644,7 @@ bool PathingCallbackMgr::LoadGame(const BSStorage& akStorage)
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_LoadGame
 
-// @f4 0x141340430
+// @f4 0x141340430  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:180
 namespace ns_GameScript_PathingCallbackMgr_DropAllRunningData {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
@@ -715,7 +715,7 @@ void PathingCallbackMgr::DropAllRunningData() {
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_DropAllRunningData
 
-// @f4 0x141340540
+// @f4 0x141340540  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:191
 namespace ns_GameScript_PathingCallbackMgr_ProcessEvent {
 namespace BSCRC32
 {
@@ -1038,7 +1038,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_ProcessEvent
 
-// @f4 0x141340740
+// @f4 0x141340740  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback {
 
 
@@ -1094,7 +1094,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback
 
-// @f4 0x1413410e0
+// @f4 0x1413410e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_LatentPathingCallback {
 // Destroys the scatter table that maps latent pathing requests to their script callbacks: releases every used
 // entry, returns the entry block to the engine heap and empties the table.

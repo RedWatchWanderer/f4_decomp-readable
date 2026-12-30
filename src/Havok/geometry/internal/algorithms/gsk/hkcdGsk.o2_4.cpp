@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1415165b0
+// @f4 0x1415165b0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:383
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x1415165b0
 #define HK_DISABLE_MATH_CONSTRUCTORS

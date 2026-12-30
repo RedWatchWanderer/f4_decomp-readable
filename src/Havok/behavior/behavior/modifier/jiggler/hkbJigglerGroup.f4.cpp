@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141ee5690
+// @f4 0x141ee5690  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.cpp:26
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbJigglerGroup_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -216,7 +216,7 @@ hkbJigglerGroup::hkbJigglerGroup(const hkbJigglerGroup& group) : hkbBindable(gro
 }   // namespace ns_hkbJigglerGroup_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ee5910
+// @f4 0x141ee5910  Havok/behavior/behavior/character/hkbBoneIndexArray.h:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBoneIndexArray_ctor_hkbJigglerGroup {
 // Havok's forced inlining.  src: modding community (Havok headers)

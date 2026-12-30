@@ -19,12 +19,12 @@
 #include "types/NiControllerManager.h"
 #include "types/NiCullingProcess.h"
 
-// @f4 0x141bac250
+// @f4 0x141bac250  gamebryo/corelibs/nimain/NiCamera.cpp:999
 // src: FO3 base-plus-float equality reference; target helper and eleven scalar comparison offsets/order recovered independently.
 struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;float field160;float field164;float field168;float field16c;float field170;float field174;float field178;float field17c;float field180;float field184;float field188;float field18c;float field190;float field194;bool NiAVObject_IsEqual(Object*);bool NiCamera_IsEqual(Object*);};
 bool Object::NiCamera_IsEqual(Object* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;if(field160==pkObject->field160&&field164==pkObject->field164&&field168==pkObject->field168&&field16c==pkObject->field16c&&field170==pkObject->field170&&field174==pkObject->field174&&field184==pkObject->field184&&field188==pkObject->field188&&field18c==pkObject->field18c&&field190==pkObject->field190&&field194==pkObject->field194)return true;return false;}
 
-// @f4 0x141bac740
+// @f4 0x141bac740  gamebryo/corelibs/nimain/NiCamera.cpp:149
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -160,7 +160,7 @@ bool NiCamera::LookAtWorldPoint(const NiPoint3& kWorldPt, const NiPoint3& kWorld
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bace50
+// @f4 0x141bace50  gamebryo/corelibs/nimain/NiCamera.cpp:255
 struct CameraPoint {
     float x, y, z;
 
@@ -274,7 +274,7 @@ void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBoun
     clip(kMinBound.z, kMaxBound.z, 0.0f);
 }
 
-// @f4 0x142aef060
+// @f4 0x142aef060  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiCamera;
@@ -287,7 +287,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiCamera()
     ISQRT_ADDITIVE_CONSTANT_NiCamera = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aef080
+// @f4 0x142aef080  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

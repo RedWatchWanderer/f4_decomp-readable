@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141ab98a0
+// @f4 0x141ab98a0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:71
 namespace ns_finishLoadedObjecthkxAnimatedMatrix {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkxAnimatedMatrix(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxAnimatedMatrix
 
-// @f4 0x141ab98c0
+// @f4 0x141ab98c0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxAnimatedMatrix {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkxAnimatedMatrix(hkxAnimatedMatrix* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedMatrix
 
-// @f4 0x141ab98d0
+// @f4 0x141ab98d0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:81
 namespace ns_getVtablehkxAnimatedMatrix {
 extern unsigned char hkxAnimatedMatrix_vftable[];
 
@@ -51,7 +51,7 @@ void* getVtablehkxAnimatedMatrix()
 }
 }   // namespace ns_getVtablehkxAnimatedMatrix
 
-// @f4 0x141ab98e0
+// @f4 0x141ab98e0  Havok/common/scenedata/attributes/hkxAnimatedMatrix.h:27
 namespace ns_hkxAnimatedMatrix_ctor {
 struct hkxAnimatedMatrix;
 
@@ -110,7 +110,7 @@ void hkxAnimatedMatrix_dtor(hkxAnimatedMatrix* buffer)
 }
 }   // namespace ns_hkxAnimatedMatrix_dtor
 
-// @f4 0x141ab9960
+// @f4 0x141ab9960  Havok/common/scenedata/attributes/hkxAnimatedMatrix.h:23
 namespace ns_hkxAnimatedMatrix_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -212,7 +212,7 @@ void* hkxAnimatedMatrix::hkxAnimatedMatrix_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_hkxAnimatedMatrix_scalar_deleting_dtor
 
-// @f4 0x142aead80
+// @f4 0x142aead80  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:61
 extern unsigned char hkxAnimatedMatrixClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAnimatedMatrixClass[];
@@ -224,7 +224,7 @@ void init_hkxAnimatedMatrixClass()
     hkClass_ctor(hkxAnimatedMatrixClass, "hkxAnimatedMatrix", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkxAnimatedMatrixClass_Members, 2, 0, 0, 0, 2);
 }
 
-// @f4 0x142aeadf0
+// @f4 0x142aeadf0  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:44
 extern uint64_t hkxAttributeHintEnum;
 extern uint64_t hkxAnimatedMatrixClass_Members_1_m_enum;
 
@@ -233,7 +233,7 @@ void init_hkxAnimatedMatrixClass_Members()
     hkxAnimatedMatrixClass_Members_1_m_enum = hkxAttributeHintEnum;
 }
 
-// @f4 0x142aeae00
+// @f4 0x142aeae00  Havok/common/scenedata/classes/reflections/hkxAnimatedMatrixReflection.cpp:103
 namespace ns_init_hkxAnimatedMatrixTypeInfo {
 
 extern uint64_t hkxAnimatedMatrixTypeInfo_m_size;

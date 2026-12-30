@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141f65200
+// @f4 0x141f65200  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:25
 namespace ns_BSDirectAtCapturePoseModifier_ctor {
 struct BSDirectAtCapturePoseModifier;
 
@@ -36,7 +36,7 @@ void* BSDirectAtCapturePoseModifier_ctor(BSDirectAtCapturePoseModifier* apArg1)
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor
 
-// @f4 0x141f65240
+// @f4 0x141f65240  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:34
 namespace ns_BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
@@ -67,7 +67,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(hkFinishLoadedObjec
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f65280
+// @f4 0x141f65280  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:57
 namespace ns_BSDirectAtCapturePoseModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -87,7 +87,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_cloneNode
 
-// @f4 0x141f652d0
+// @f4 0x141f652d0  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:66
 namespace ns_BSDirectAtCapturePoseModifier_activate {
 // src: RTTI
 // BSDirectAtCapturePoseModifier, virtual function slot 7.
@@ -135,7 +135,7 @@ int BSDirectAtCapturePoseModifier::activate()
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_activate
 
-// @f4 0x141f652e0
+// @f4 0x141f652e0  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:75
 class BSDirectAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
@@ -152,7 +152,7 @@ void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier
     }
 }
 
-// @f4 0x141f65310
+// @f4 0x141f65310  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:85
 class BSDirectAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
@@ -169,7 +169,7 @@ void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* ob
     }
 }
 
-// @f4 0x141f656e0
+// @f4 0x141f656e0  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:48
 namespace ns_BSDirectAtCapturePoseModifier_ctor_2 {
 // src: RTTI (BSDirectAtCapturePoseModifier vftable at 0x142ea4678); copy
 // constructor of the Havok behavior modifier.
@@ -223,7 +223,7 @@ BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier(
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor_2
 
-// @f4 0x141f65750
+// @f4 0x141f65750  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.h:26
 namespace ns_BSDirectAtCapturePoseModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -251,7 +251,7 @@ void* BSDirectAtCapturePoseModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_operator_new
 
-// @f4 0x141f65780
+// @f4 0x141f65780  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.h:26
 namespace ns_BSDirectAtCapturePoseModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

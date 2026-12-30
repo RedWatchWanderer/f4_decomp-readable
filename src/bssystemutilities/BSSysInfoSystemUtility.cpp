@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include "types/BSSysInfoSystemUtility.h"
 
-// @f4 0x14292cf70
+// @f4 0x14292cf70  bssystemutilities/BSSysInfoSystemUtility.cpp:54
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -23,7 +23,7 @@ void BSSysInfoSystemUtility_dtor(void* self)
     *(void**)self = BSSysInfoSystemUtility_vftable;
 }
 
-// @f4 0x14292cf90
+// @f4 0x14292cf90  bssystemutilities/BSSysInfoSystemUtility.cpp:94
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -37,7 +37,7 @@ void BSSysInfoSystemUtility_Initialize(__int64 self)
     return;
 }
 
-// @f4 0x14292cfa0
+// @f4 0x14292cfa0  bssystemutilities/BSSysInfoSystemUtility.cpp:102
 namespace ns_BSSysInfoSystemUtility_Destroy {
 class BSSysInfoSystemUtility {
 public:
@@ -57,7 +57,7 @@ void BSSysInfoSystemUtility::Destroy()
 }
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
 
-// @f4 0x14292cfc0
+// @f4 0x14292cfc0  bssystemutilities/BSSysInfoSystemUtility.cpp:62
 // Returns the index of a name in the 21-entry lookup table, or 20 when not found.
 extern const char* BSSysInfoSystemUtility_LanguageStringsA[21];
 
@@ -75,7 +75,7 @@ int BSSysInfoSystemUtility_GetLanguage(const char* name)
     return index;
 }
 
-// @f4 0x14292d030
+// @f4 0x14292d030  bssystemutilities/BSSysInfoSystemUtility.cpp:81
 // Values up to 5 stay; 8 stays; everything else becomes 1.
 int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
 {
@@ -85,7 +85,7 @@ int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
     return value;
 }
 
-// @f4 0x14292d050
+// @f4 0x14292d050  bssystemutilities/BSSysInfoSystemUtility.cpp:47
 namespace ns_BSSysInfoSystemUtility_ctor {
 struct BSSysInfoSystemUtility
 {
@@ -132,14 +132,14 @@ void* BSSysInfoSystemUtility::BSSysInfoSystemUtility_scalar_deleting_dtor(unsign
 }
 }   // namespace ns_BSSysInfoSystemUtility_scalar_deleting_dtor
 
-// @f4 0x14292d0c0
+// @f4 0x14292d0c0  bssystemutilities/BSSysInfoSystemUtility.h:96
 class BSSysInfoSystemUtility;
 
 void BSSysInfoSystemUtility_DoDestroy(BSSysInfoSystemUtility*)
 {
 }
 
-// @f4 0x14292d0d0
+// @f4 0x14292d0d0  bssystemutilities/BSSysInfoSystemUtility.h:95
 class BSSysInfoSystemUtility;
 
 void BSSysInfoSystemUtility_DoInitialize(BSSysInfoSystemUtility*)
